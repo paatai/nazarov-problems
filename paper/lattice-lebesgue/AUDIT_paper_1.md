@@ -1,6 +1,6 @@
 # AUDIT_paper_1 — paper/lattice-lebesgue (paper auditor 1 of 2)
 
-**Status (2026-12-07 18:31 UTC): VERSION 2 AUDIT IN PROGRESS (section "Version 2 audit" at the end): numerics reproduced; v2 items of §§7–11 checked (all valid; one wrong digit in the proof of Lemma 9.3). Earlier: round 1 PASS WITH MINOR REVISIONS (R1–R4); re-review round 1: required R5 (Example O not open).**
+**Status (2026-12-07 18:36 UTC): VERSION 2 AUDIT: PASS WITH MINOR REVISIONS, required R6 (one digit in the proof of Lemma 9.3) and R7 (wording of the open case in the abstract and Problem 12.1); section "Version 2 audit" at the end. Earlier: round 1 PASS WITH MINOR REVISIONS (R1–R4); re-review round 1: required R5 (Example O not open), resolved in version 2.**
 
 Paper audited: `paper/lattice-lebesgue/main.tex` / `main.pdf` (15 pp.), as committed at the start of this audit.
 
@@ -420,9 +420,128 @@ constructor B's §8 numerics (halos, sampled T_{a,b}, "≤ 1.5 for a, b ≤ 4") 
 | v2-22 §8.4 intro, §8.1 last sentence | The corners of the square lie in the interior of D = conv{P₁, …, P₄} (ℓ¹ distance 1 < 3/2 from (½, ½)), so they are not extreme points of W_O in any direction; the heuristic is about the methods of §§4–6 only. | identical | **VALID** |
 | v2-23 §11 quadrant model | see duty 5 | — | **VALID** (reproduced) |
 
-**Finding (v2 duty 1/2, Lemma 9.3).** The proof of Lemma 9.3 (l. 851) writes "cot(9π/(8L)) ≥ x₀ cot x₀ · 8L/(9π) ≥ 0.93408·0.28294 L". In
+**Finding (v2 duty 1/2, Lemma 9.3).** The proof of Lemma 9.3 (l. 850) writes "cot(9π/(8L)) ≥ x₀ cot x₀ · 8L/(9π) ≥ 0.93408·0.28294 L". In
 fact x₀ cot x₀ = 0.9340790… < 0.93408 at x₀ = 9π/64 (30-digit check), so the middle inequality is false in the sixth digit; constructor B
 wrote "=" (an approximation), and the paper turned it into "≥". The conclusion is unaffected (0.9340790·0.2829421 = 0.26429 ≥ 0.2642).
 Required change R6 below.
 
-(in progress: v2-18 to v2-21, v2-24; duties 1, 3, 4, 6, 7)
+### V2 duty 2 — blind checks of the version-2 items (part 2: Remark 5.4, §§1.4–1.5, Remarks 7.10 and 10.8, §12)
+
+| Item | Own check (before reading the paper's justification) | Paper | Verdict |
+|---|---|---|---|
+| v2-18 Rem. 5.4(b), new sentence | In a Jordan curve made of segments every corner is the common endpoint of two segments of positive length, and the rest of the curve has positive distance from it (compactness, injectivity), so the corners are isolated and near each of them Ω and Ω̄ agree with an angle on a disc; a Lipschitz boundary is rectifiable, hence of finite upper Minkowski measure. Travaglini's definition (p. 110) also asks for a compact set, the closure of an open set, with the origin in its interior: true for Ω̄ after a translation, not for Ω itself. Second half: a clean corner (Definition 7.3) leaves the two boundary rays arbitrary, so Corollary 7.7(i) applies to every W with Ω ⊂ W ⊂ Ω̄. | the sentence is my R5(e) text; "in substance" covers the normalisations | **VALID** (optional O12) |
+| v2-19 §1.4, §1.5 wording | §1.4: "within distance N^{o(1)}" is Prop. 10.1(1) for every ε > 0; "positive weighted density … at almost all dyadic scales" is Prop. 10.1(2) (all but ε ln²N of the ≍ ln²N pairs); the quasi-periodic sentence matches Prop. 10.3, Lemma 10.4 and Remark 10.5 (proved for (θ, θ²), θ cubic; conditional otherwise); then Prop. 10.2, Problem 10.6 (marked open), and 0.95–1.12 from §11. §1.5: the caveat "for integer N and without translations" is right, since [Tr] and [LRZ] treat integer dilates about the origin; the known/new tags agree with `audit_hostile_B.md` and with the sources (duty 4). | — | **VALID** (the abstract's version of the open case is not: R7; optional O13) |
+| v2-20 Rem. 10.8, Kolomoitsev–Lomako | [KL18] (arXiv:1801.00608 source, /tmp), §4, Theorem 4.2: P a bounded convex polyhedron with [0,n₁]×⋯×[0,n_d] ⊂ P ⊂ ℝ^d₊, n_j ≥ 1 ⇒ Π_j log(n_j + 1) ≲ L(P). The whole proof: the polydisc Hardy inequality (Rudin, p. 69, cited there) gives L(P) ≳ Σ_{k∈P∩ℤ^d₊} Π_j (k_j + 1)⁻¹, and the sum is restricted to the box. Convexity is not used, only that P ∩ ℤ^d is a finite subset of ℤ^d₊; for d = 2 this is Corollary 7.9(ii). | identical | **VALID** |
+| v2-21 Rem. 7.10 | (a) [Li06, Lemma 4.2], labelled "([L2, LRZ])", is the localization lemma ‖L^ψ_K‖ ≥ C‖L^{ψφ}_{K∩B_δ(x₀)}‖ (φ supported in B_δ(x₀), with integrable Fourier transform); [Tr, p. 107]: a C^∞ cut-off Φ equal to 1 near a vertex, ‖D_N‖₁ ≥ c‖ψ_N ∗ D_N‖₁, "Now Yudin's proof works for the polynomial ψ_N ∗ D_N with minor changes"; the p. 110 quotation is verbatim. (b) Theorem 7.6 gives (C₀²/16)[ln₊²(λ(H − 2)) − ln²(e + λ)] − ι ≈ (C₀²/16)(2 ln λ ln H + ln²H) for λ ≫ 1, of order ln λ ln H when λ ≥ H. That is the true order: a triangular cap of this shape lies in an H × λH box, where [KL18, Theorem 4.1] gives L ≲ ln(H + 1) ln(λH + 1). So "only of the order of the trivial bound" (from constructor B's "reduces to the trivial") is misleading: no trivial argument gives ln λ ln H, and the bound is sharp in order (optional O14). (c) [Li06, Theorem 4.2] (LRZ): an open U with ∂S ∩ U = V, V of smoothness r > max(1, (n − 1)/2 + α) with non-vanishing principal curvatures ⇒ ‖L‖ ≥ C N^{(n−1)/2−α}; for partial sums (α = 0) in the plane, "smoothness greater than 1, non-vanishing curvature, N^{1/2}" ✓. Case 1 of Corollary 7.8(c) satisfies it near the chosen point (C² arc, curvature ≠ 0 nearby, regular embedded arcs) ✓; a cusp needs a curved arc, since two segments meeting at angle 0 or 2π overlap ✓. The list of uncovered cases is right: a union of several sectors is not an angle, and the graph of a primitive of the Cantor function is a convex C^{1, log 2/log 3} arc with curvature 0 a.e. that is not straight, outside LRZ and the polygon results. "Travaglini's remark covers sets that agree with one angle near some point" omits his normalisations (optional O15). (d) If (i) allowed r > N, R = Q_N (R ∖ Q_N = ∅) would give ‖Q_N‖ ≥ c ln²r for every r ✓. | identical | **VALID** (optional O14, O15) |
+| v2-24 Problem 12.1 | The first sentence restricts to protrusions that "are not quasi-periodic"; the second offers "Test cases that are still quasi-periodic", which the first sentence excludes. The settled class is narrower than "quasi-periodic": Prop. 10.3 needs a concave profile and a frequency with (BA), and (BA) is proved only for (θ, θ²), θ cubic. §10.4 (l. 1054) states the open class correctly ("not of the quasi-periodic form of Proposition 10.3 with a frequency satisfying (BA)"); the abstract (l. 51) and `STATUS.md` (l. 25–26) use the imprecise "not quasi-periodic". The third sentence (Problem 10.6 would settle all these cases) is right. | — | **VALID WITH FIXES** (R7) |
+
+All 24 version-2 items: 23 VALID, 1 VALID WITH FIXES (v2-24); none INVALID. Proposition 10.3 is stated under (BA) and proved
+unconditionally only for cubic (θ, θ²) (Lemma 10.4); general α is conditional on (S) in Remark 10.5 ("Conditionally on (S)", "this
+extension is conditional"; Schmidt not re-checked, said so). Constructor B's "≤ 1.5" and its §8 numerics are not used.
+
+### V2 duty 1 — statements against the verified record
+
+| Paper (v2) | Verified result (`constructor_B.md` v3, `AUDIT.md` 09:17 PT) | Differences, all checked above |
+|---|---|---|
+| Lemma 7.1, Lemma 7.2 | Lemma 1; weighted fibre step of Theorem C | written out (v2-1) |
+| Def. 7.3, Theorem 7.4, Cor. 7.5 | Theorem C; its right-angle case | ln₊, explicit steps, ι = 0/1; Cor. 7.5 for all r > 0 instead of r ≥ 45 (v2-2, v2-3) |
+| Theorem 7.6, Cor. 7.7 | C′, C1 | ln₊; ι = 0 for the convex type (v2-4, v2-5) |
+| Cor. 7.8, Cor. 7.9 | C3, C4 | hostile B's s₀ fix and regular embedded C² arcs; blind C's r ≤ N (v2-6) |
+| Theorem 1.10 | qualitative form of C1(i), C3(a) | v2-7 |
+| Cor. 8.2, Rem. 8.3 | C2 | via Cor. 7.5; positivity remark (v2-8) |
+| Theorems 9.1, 9.2, Lemma 9.3, Theorem 9.4, Lemma 9.5 | A₀, A, Q, B, W | frequency centres; complements of quadrants (v2-9, v2-10); one wrong digit (R6) |
+| Cor. 9.6–9.9 | B1–B4 | ε-form of B2; explicit ranges; hostile B's rewording of the cusp remark (v2-11, v2-12) |
+| Prop. 10.1, 10.2, 10.3, Lemma 10.4, Rem. 10.5, Problem 10.6 | D (item 2 weakened as required), Fact F, E (under (BA)), ML-B | v2-13 to v2-17 |
+
+No statement exceeds the verified record. The rewritten abstract, line by line: the lattice reformulation, descent, (H) bound and
+its classes, slab theorem and protrusions on few hyperplanes are v1 (verified); "lower bounds of order ln²λ from a single clean corner
+of a cone or a single convex cap …, uniformly over real dilations and translations" is Theorems 7.4 and 7.6; the W_O sentence is §8.2,
+Heuristic 8.4 (labelled heuristic) and Corollary 8.2; "clean right angles survive protrusions that are sparse, lie on few lines, or form
+thin wedges or cusps, at many dyadic scales" is Corollaries 9.6–9.9; the cubic sentence is Prop. 10.3 with Lemma 10.4. Only the
+open-case sentence is imprecise (R7). §1.3's multiscale paragraph: 0.00217 is Theorem 9.4, and "(0.0045 − o(1)) ln²r" for a clean
+right angle is Cor. 9.6 (lattice vertex) or Cor. 9.7 with the two boundary lines as protrusions (0.00217/ln²2 = 0.004517). §1.4 is
+correct (v2-19). §12: Problem 12.1 needs R7; Problems 12.2 (a disproof in dimension 2 disproves every n ≥ 2, by descent) and 12.3
+(the candidates [0,1)ⁿ ∪ Z are not closed) are correct, and 12.4, 12.5 are unchanged (v1-16).
+
+### V2 duty 3 — earlier required changes
+
+| Change | v2 location | Status |
+|---|---|---|
+| Audit 1 R1 (Cor. 2.6 "if W is bounded") | l. 274 | resolved |
+| Audit 1 R2 ((H) only in the direction ξ in case (d)) | l. 143 | resolved |
+| Audit 1 R3 (Table 1: 6.28, 16.00) | Table 1 | resolved (equal to the rerun output) |
+| Audit 1 R4 = audit 2 R3 (Travaglini: origin in the interior; attributed to Podkorytov) | §1.2, l. 143 | resolved |
+| Audit 1 R5(a)–(f) (Example O satisfies the conjecture) | abstract; §1.4; §8 (retitled, Cor. 8.2, Rem. 8.3, §8.4); old Problem 9.1 replaced by Problem 12.1; §1.2 and Rem. 5.4(b); §1.6 | resolved; the new Problem 12.1 needs R7 |
+| Audit 1 O9, O11 | l. 143; [JS23] | applied |
+| Audit 2 R1 (grid factor 8 in all rows of Table 1) | §11, Table 1 | resolved (rerun identical) |
+| Audit 2 R2 (single-point minima 0.245, 0.248; M = 64·2N) | l. 1110 | resolved |
+| Audit 2 RR1 (run time; printed checks) | l. 1078 | resolved: "about three minutes" (my rerun 3 min 5 s), and the output prints ‖{0,…,N}‖² beside the grid values and ‖Q₈‖ for M = 256, 1024 |
+
+### V2 duty 4 — citations
+
+- [Tr93] (/tmp copy): p. 107 (cut-off at a vertex, Yudin's proof "with minor changes"), p. 110 (definition of partially polygonal
+  sets and the quotation "range from log²(N) to N^{1/2}") match §1.2, Remark 7.10(a), Remark 8.3 and Remark 5.4(b) (up to O12).
+- [LRZ95]: through [Li06, Theorem 4.2] as above. Crossref (doi:10.1007/s00041-001-4033-4): J. Fourier Anal. Appl. 2 (1995), no. 3,
+  287–301, published June 1995; [Li06] itself writes 1996, so the paper's 1995 is right.
+- [Li06]: Lemma 4.2 ([L2, LRZ]), Theorem 1.3 ([L2,3]: smoothness [(n+2)/2] with a point of non-vanishing principal curvatures ⇒
+  ≥ C N^{(n−1)/2}) and Theorem 4.2 as cited in §1.2 and Remark 7.10(c).
+- [KL18]: Theorem 4.2 and its proof as above; Crossref (doi:10.1090/tran/7225): Trans. Amer. Math. Soc. 370 (2018), no. 10, 6909–6932.
+- [Sch70]: Crossref (doi:10.1007/BF02392334): Acta Math. 125 (1970), 189–201. Its content is used only in the conditional Remark 10.5,
+  which says that it was not checked.
+- [JS23]: Crossref (doi:10.21494/ISTE.OP.2024.1173): Adv. Pure Appl. Math. 15 (2024), no. 3, 12–76, now with a DOI link.
+- The other ten items are unchanged from version 1 (diff of the bibliography against ba7ea88), where I checked them in round 1. All 16
+  items are cited.
+
+### V2 duty 6 — build and metadata
+
+Three pdflatex passes of the committed `main.tex` in /tmp/llp_audit1/build_v2: exit status 0; the log has no warnings, no undefined
+references and no over- or underfull boxes; 29 pages. Normalising /CreationDate, /ModDate and /ID, the committed `main.pdf` is
+byte-identical to my build (607 195 bytes each), and the two pdftotext outputs are identical. pdfinfo (both PDFs): Author "Curated by
+Paata Ivanisvili", Creator and Producer empty, Title as in `\title`. The author line is exactly "Curated by Paata Ivanisvili" (l. 45
+and the running heads). Name check: a case-insensitive search of `main.tex` and of the PDF text for company, lab, product and agent
+names matches only the required acknowledgment sentence (l. 1141), which stands directly before the bibliography under the unnumbered
+heading "Acknowledgments".
+
+### V2 duty 7 — writing
+
+The new sections are precise and in plain mathematical English. Constants are explicit and checkable, conditional statements are
+marked as such ((BA), (S), "heuristic", "evidence only"), and the credits are careful and match the sources. Version 2 has two
+precision problems: a false digit (R6), and the description of the open case in the abstract and Problem 12.1 (R7). The remaining
+points are optional (O12–O15).
+
+### Required changes (version 2)
+
+- **R6 (proof of Lemma 9.3, l. 850).** Replace
+  `x_0\cot x_0\cdot\frac{8L}{9\pi}\ge0.93408\cdot0.28294\,L\ge0.2642L`
+  with
+  `x_0\cot x_0\cdot\frac{8L}{9\pi}\ge0.93407\cdot0.28294\,L\ge0.2642L`.
+  (x₀ cot x₀ = 0.9340790… at x₀ = 9π/64; 0.93407·0.28294 = 0.264286 ≥ 0.2642.)
+- **R7 (description of the open case).**
+  (a) Abstract (l. 51): replace "The planar case that remains open is that of protrusions of positive density near every corner at
+  almost all scales that are not quasi-periodic. We isolate a missing lemma on dyadic frequency boxes that would settle it." with "The
+  planar case remains open, for example for protrusions of positive density near every corner at almost all scales that are not
+  quasi-periodic. We isolate a missing lemma on dyadic frequency boxes that would settle the planar case."
+  (b) Problem 12.1 (l. 1117): replace "and are not quasi-periodic. Test cases that are still quasi-periodic are the sets" with "and are
+  not of the quasi-periodic form of Proposition~\ref{prop:E} with a frequency satisfying (BA). Test cases are the sets".
+  (c) The "Open:" line of `STATUS.md` (l. 25–26) should then be worded as in §10.4 (writer's file; I do not edit it).
+
+### Optional (version 2)
+
+- **O12 (Remark 5.4(b)).** "Such domains and their closures have isolated corners, so they are partially polygonal in Travaglini's
+  sense" → "Such domains have isolated corners, so their closures, translated so that the origin is an interior point, are partially
+  polygonal in Travaglini's sense". This is my own R5(e) wording, which left out his normalisations; Remark 8.3 states them.
+- **O13 (§1.5, l. 200).** "The curved case of Corollary~\ref{cor:tame}" → "The case of Corollary~\ref{cor:tame}(c) with a curved arc".
+  Remark 7.10(c) shows that the convex arcs of (a) are not covered by [LRZ] in general.
+- **O14 (Remark 7.10(b)).** "while for a long thin cap ($\lambda\gg1$) it is only of the order of the trivial bound $\ln\lambda\ln H$"
+  → "while for a long thin cap ($\lambda\ge H$) it is of order $\ln\lambda\ln H$". The bound is sharp in order there, and no trivial
+  argument gives it.
+- **O15 (Remark 7.10(c)).** "Travaglini's remark covers sets that agree with one angle near some point" → "Travaglini's remark covers,
+  up to his normalisations, sets that agree with one angle near some point".
+- From part 1: in Theorem 7.6, ln₊(0) for σ(H) = 0 is covered by "we may assume σ(H) > 0"; no change needed.
+
+### Verdict (version 2)
+
+**PASS WITH MINOR REVISIONS (required changes R6 and R7, with the exact replacement texts above).** All theorems, propositions and
+corollaries agree with the verified record. The 24 version-2 items are valid (v2-24 with the fixes of R7). The earlier required changes
+of both audits are resolved, the citations match the sources, the numerics reproduce byte for byte, and the build is clean with the
+required metadata. Once R6 and R7 are applied, I have no further objections to marking version 2 final.

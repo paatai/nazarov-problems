@@ -4,7 +4,8 @@
 duties done. Verdict: PASS WITH MINOR REVISIONS (R1–R3, O1–O9).**
 **Re-review (round 1), appended at the end (16:36–16:49 UTC): not yet PASS; one required change remains (RR1, the reproducibility
 sentence of §8).**
-**Version 2 audit, appended at the end: IN PROGRESS (started 18:10 UTC).**
+**Version 2 audit, appended at the end (18:10–19:00 UTC): PASS WITH MINOR REVISIONS (R1 open-case wording in the abstract, §1.4 and
+Problem 12.1; R2 one digit in the proof of Lemma 9.3; R3 Remark 7.10(b)).**
 
 Audited version: `paper/lattice-lebesgue/main.tex` / `main.pdf` as committed at the start of this audit (main.tex 685 lines, 76271 bytes).
 
@@ -441,7 +442,8 @@ citation issues.
 
 ## Version 2 audit
 
-**Status: IN PROGRESS (started 18:10 UTC). Duty 6 done; the other duties are under way.**
+**Status: FINAL (started 18:10 UTC, finished 19:00 UTC; saved after duty 6, after duties 1 and 5, and at the end). All seven duties
+done. Verdict: PASS WITH MINOR REVISIONS (R1–R3).**
 
 Audited files: `main.tex` md5 3b58a010742559d56d0dedf921ae073e, `main.pdf` md5 b560789ec3dea1aceb927255ee82b9ac (29 pp.), `code/lemma_q.py`
 md5 a93ad4a8…, `code/lemma_q.txt` md5 eb9faaf8…, `code/example_o.py` md5 dfa318c9…, `code/example_o.txt` md5 8ae7a9da…. The checksums of
@@ -458,3 +460,296 @@ md5 a93ad4a8…, `code/lemma_q.txt` md5 eb9faaf8…, `code/example_o.py` md5 dfa
 - **Acknowledgment and names.** The required acknowledgment sentence is the unnumbered "Acknowledgments" paragraph directly before
   `\begin{thebibliography}`, worded exactly as required. A search of the source and of the PDF text finds the names of companies, labs,
   products and agents only in that sentence.
+
+### Duty 5: numerics
+
+- **Reruns.** I ran copies of both scripts in `/tmp/llp_audit2/v2/rerun/` with `OMP_NUM_THREADS=1` and `python3 -B`. `lemma_q.py` exited
+  with code 0 after 88 s and `example_o.py` after 188 s, both with empty stderr. Both outputs are byte-identical to the committed
+  `code/lemma_q.txt` and `code/example_o.txt`. The run times match §11 ("about ninety seconds", "about three minutes").
+- **Table 1.** Every entry is a single rounding of the four-decimal values the script prints; no entry lies on a rounding boundary. The
+  ratio column (1.113, 1.012, 0.953, 0.953, 1.004, 1.043) comes from 1.1127, 1.0123, 0.9532, 0.9528, 1.0038 and 1.0430.
+- **Method and Reading.** I checked every number against the output:
+  - square errors at most 0.0035 (< 0.004);
+  - factor 4 against factor 8 for W_O: 0.037% and 0.017%, printed as 0.04% and 0.02%;
+  - ‖Q₈‖ = 3.357631 by quadrature, 3.3550 on the M = 256 grid, 3.35747 on the M = 1024 grid;
+  - ratio range 0.9528–1.1127; H(W_O)/ln N between 2.1550 and 2.2667;
+  - increments per doubling 2.487 → 3.746 (square), 1.720 → 2.310 (linear cusps), 1.299–1.493 (W_O);
+  - single-point minima 0.24524 and 0.24818, each changing by less than 0.0002 when M is doubled.
+- **Quadrant model (§11).**
+  - I(L): 0.224957 at L = 8, decreasing to 0.221900 at L = 512 (0.2219 from L = 128 on).
+  - min Im g_L/L: 0.15131 rising to 0.15957.
+  - T_{a,b} = I(2^a)I(2^b) ranges over [0.0492, 0.0506], hence "between 0.049 and 0.051". It is 2.8 to 2.9 times τ₀ = 0.0174.
+  - The series check at L = 8 and 16 agrees to six decimals.
+- **Own check of the constants of §§8–10** (`code_audit2/v2_constants.py`, output `v2_constants.txt`, under a second). Confirmed:
+  - A = (8/π)⁴ = 42.0495 and 2A/3 = 28.033; β̂² ≤ m on (0, 2000];
+  - Lemma 9.5(a) numerically; the right sides of (c)–(e) are 7.1923, 13.9742 and 46.5893 at L = 8 and decrease in L up to L = 1.7·10⁵; the
+    direct sums are 6.79, 12.96 and 44.0;
+  - (16/3)·28.04·(1 + 3/424) = 150.6 ≤ 151; (0.0174 − √(7.5·10⁻⁵))/4 = 0.002185;
+  - all constants of Corollaries 9.7–9.9 and Proposition 10.1 (listed under Duty 1); (96√2)^{1/3} = 5.13959 < 5.14 and the threshold
+    N ≥ 47.73; e^{√2.41}/0.0041 = 1151.9.
+  - **One failure:** x₀ cot x₀ = 0.9340790… for x₀ = 9π/64, which is *below* the stated 0.93408 (required change R2). The conclusion
+    0.2642L still holds, since the true product is 0.264290.
+
+### Duty 1: statements against the verified list, and the proofs of §§7–10
+
+**Scope.** I compared every result of §§7–10 with the coordinator's conclusion in `targets/lattice-lebesgue/AUDIT.md` (09:17 PT: hostile
+audit B, blind reconstructions C and D, with hostile B's fixes). Each result is either a verified item or a weakening or a routine
+completion of one; the routine additions are the version-2 items checked under Duty 2.
+
+| Version 2 | Verified item (`AUDIT.md`) | Within scope |
+|---|---|---|
+| Lemma 7.1, Lemma 7.2 | Lemma 1; constructor B's Fejér windows | yes |
+| Def. 7.3, Thm 7.4 | Theorem C | yes; ln₊ only makes the bound meaningful when ℓ_C is small |
+| Cor. 7.5 | right-angle case of Theorem C (r ≥ 45) | yes; for r < 44.51 the right side is negative |
+| Thm 7.6, Cor. 7.7 | Theorem C′, Corollary C1 | yes; ι = 0 for the convex type comes from Theorem 7.4's own ι |
+| Cor. 7.8 | Corollary C3 with fixes C3(a), C3(c) | yes; smaller s₀, and regular embedded arcs, are in the statement and proof |
+| Thm 1.10, Cor. 7.9 | C1(i) + C3(a); C4 with r ≤ N | yes |
+| Cor. 8.2, Rem. 8.3 | Corollary C2; Travaglini's remark | yes |
+| Thms 9.1, 9.2; Lemma 9.3; Thm 9.4; Lemma 9.5 | Theorems A₀/A; Lemma Q; Theorem B; Lemma W | yes |
+| Cors 9.6–9.9 | Corollaries B1–B4 | yes; the cusp remark (B3) is reworded as hostile B required |
+| Prop. 10.1 | Proposition D, item 2 weakened | yes; item (2) has exactly hostile B's weakening |
+| Prop. 10.2 | Fact F | yes |
+| Prop. 10.3, Lemma 10.4 | Proposition E; (BA) for cubic θ | yes; the only unconditional frequencies are (θ, θ²), θ cubic |
+| Rem. 10.5 | general α conditional on Schmidt | yes; "conditional" is in the title, in the text and in the last sentence |
+| Problem 10.6 | ML-B, open | stated as open |
+
+Constructor B's false sentence "≤ 1.5 for a, b ≤ 4" and the ratio 1.845 appear nowhere in `main.tex`. §11 reports only values printed by
+`code/lemma_q.py`, so none of constructor B's §8 numerics is used.
+
+**Proofs, line by line.** All of the following pass, apart from the three findings below.
+- **§7.**
+  - Lemma 7.1 (the localized series is a μ-average of shifted copies). The Fejér paragraph: ‖w‖ = 1, 0 ≤ w ≤ 1, w ≥ ¼ on |kᵢ − vᵢ| ≤ M/2,
+    w = 0 outside |kᵢ − vᵢ| ≤ M − 1. Lemma 7.2 for complex coefficients.
+  - Definition 7.3 and its "⟺".
+  - Theorem 7.4: M = ⌊r′/√2⌋ ≥ 12; I ≥ ω′r′/6; the case I < i₁; ln₊.
+  - Corollary 7.5: 1/(12φ²) > 0.0318, ln²(2 + e) < 2.41, 17φ² < 44.51, and the negative right side for r < 44.51.
+  - Theorem 7.6: M = ⌈2ρ⌉ + 2 with √2(2ρ + 5/2) < 3ρ + 4; the column {x₁ = m} meets int K; σ(h) ≥ λh by Brunn; i₁ = ⌈e/λ⌉ and
+    e ≤ λi₁ ≤ e + λ.
+  - Corollary 7.7: ι = 0 for the convex type; ρ = Nε/(4κ) ≥ 4.
+  - Corollary 7.8(a)–(c), with hostile B's choice of s₀ and Carathéodory in (b).
+  - Theorem 1.10 and its examples. Corollary 7.9: the two reflections, and r ≤ N.
+- **§8.**
+  - Corollary 8.2: the cusp half-width is at most e⁻¹, so the distance from the corners (1, 0) and (1, 1) exceeds 0.132; radius 0.13N;
+    0.0318·0.13 = 0.004134 > 0.0041; 0.0041·343 > 1; the right side is positive if and only if N > 1151.9.
+  - Remark 8.3 (Duty 4); the last sentence of §8.1 (four clean corners); the opening of §8.4.
+- **§9.**
+  - Theorems 9.1 and 9.2, including frequency centres with overlap ≤ 4.
+  - Lemma 9.3, apart from R2: Re g_L = ½ on S_L; the conjugate Poisson kernel and the uniform limit on ‖x‖ ≥ 3/(8L);
+    s − u ∈ [3/(8L), 9/(8L)].
+  - The quadrant identity and T(ℤ² ∖ S) = T(S).
+  - Theorem 9.4: (0.0174 − 0.00866)/4 > 0.00217.
+  - Lemma 9.5 (above). Corollary 9.6.
+  - Corollary 9.7:
+    - a line has at most one point per row or per column;
+    - 16/(3·1.5·10⁵) = 3.556·10⁻⁵ and 302·(4.9·10⁻³)³ = 3.553·10⁻⁵;
+    - 3.4·10⁻³ < 4.9·10⁻³/√2 = 3.46·10⁻³;
+    - for the ε-form: log₂(1.5·10⁵/3.4·10⁻³) = 25.395 < 25.4, 460/ln 2 = 663.6, 26.4 ≤ 0.04·663, and 0.00217·0.96²/ln²2 = 0.00416.
+  - Corollary 9.8:
+    - at most 2ψ + 1 points per column; Lemma 9.5(d), (e) give 28ϑL₁/L₂ and 94L₁²/(NL₂);
+    - each of the three terms is below 2.5·10⁻⁵ (2.424, 2.333, 2.444 and 2.306, times 10⁻⁵); the pair counts (½ − o(1)) log₂² r and
+      log₂² N;
+    - the remark after it: for two wedges, L₂ ≥ cL₁ and L₁ ≥ cL₂ together leave O(log r) pairs; the three-sector cone is admissible and
+      the corner is clean, of convex type.
+  - Corollary 9.9: by the layer-cake formula, {m₁ > s₁, m₂ > s₂} is a box; 7.2² = 51.84 < 51.9; 51.9·7·10⁻⁷ = 3.633·10⁻⁵.
+- **§10.**
+  - Proposition 10.1:
+    - (1) via Theorems 7.4 and 7.6 and Corollary 7.9(i) with r = min{N^ε, N};
+    - (2) R △ S ⊂ (R ∖ Q_N) ∪ (S ∖ Q_N), with S ∖ Q_N outside B(v, N), so its density is at most 302(3√2·10⁻³)³ = 2.306·10⁻⁵ < 2.31·10⁻⁵,
+      and 3.6 + 2.31 = 5.91 < 7.5 (times 10⁻⁵);
+    - (3) from Theorem 9.4;
+    - (4) via Corollary 1.9(i) with r = ⅓ and p + 1 ≤ 2N^{1−ε}, which gives a₂ ln²(N^ε/384).
+  - Proposition 10.2 (Poisson summation; C > 1 is needed for θ to exist) and consequences (i)–(iii).
+  - Proposition 10.3:
+    - Step 1: vol B_T = 8; k = 0 is impossible because T ≥ 1; λ³ ≥ c_α/2, so λ₁ ≥ Λ^{−1/2}; Minkowski gives λ₃ ≤ λ₁^{−2} ≤ Λ; the 3 × 3
+      determinant gives |det(u₁, u₂)| ≥ T²/(3Λ).
+    - Step 2: J_α by compactness; |a − (N/2, N/2)| ≤ J_α + 1; Cramer's rule; |y·ε| ≤ 12√2Λ³NT^{−3} = 1/8.
+    - Step 3: c + m·ε ∈ [1/8, 7/8]; the equivalence {k·α} < ϑ(k) ⟺ φ(k) > c + m·ε holds in all three ranges of φ; K is convex as a
+      superlevel set of a concave function; P ⊂ K; radius (N − 1)/(4ΛT) ≥ N^{2/3}/(21Λ²) for N ≥ 47.73.
+    - Step 4: coset lemma (Lemma 2.8); U^T preserves Haar measure; Proposition 4.1 with b₂ = 64.
+  - Lemma 10.4: a₃θ is an algebraic integer, and the norm of a₃²ξ₁ is a nonzero integer.
+  - Remark 10.5: under (S), Λ_T ≤ C′T^{2δ/(3+δ)} ≤ C′T^δ; T^{3−3δ} = 96√2C′³N; the radius exponent 1 − (1 + δ)/(3 − 3δ) → 2/3; and
+    (C₀²/12)(4/9) = C₀²/27. (S) does follow from Schmidt's linear-form theorem plus Roth's theorem if Schmidt's theorem is in the product
+    form I recall. I could not open the paper, so this stays conditional, as the paper says.
+  - §10.4 and Problem 10.6: Theorem 9.2 gives c²/K; θ = 0 and K = 4 under Theorem 9.4.
+  - Remark 10.7: the weight count. Remark 10.8: (2.1) and Lemma 2.4 with μ = 0; the Hardy route with constant π.
+
+**Findings.**
+- **F1 (abstract, §1.4, Problem 12.1: the open case is misdescribed).** The abstract says "The planar case that remains open is that of
+  protrusions of positive density near every corner at almost all scales that are not quasi-periodic". That presents all quasi-periodic
+  protrusions as settled. But Proposition 10.3 covers only a concave profile with a frequency satisfying (BA), and §10.4 correctly lists
+  the open case as "not of the quasi-periodic form of Proposition 10.3 with a frequency satisfying (BA)".
+  - Problem 12.1 contradicts itself: it asks for sets that "are not quasi-periodic", then names quasi-periodic test cases (a non-concave φ,
+    or α without (BA)), which fall outside the class it just defined.
+  - §1.4's sentence is literally true but invites the same reading.
+  - Required change R1. The same phrase occurs in `STATUS.md` (lines 26 and 139) and in `AUDIT.md`; the writer may wish to align them.
+- **F2 (Lemma 9.3, proof).** "x₀ cot x₀ ≥ 0.93408" is false in the seventh decimal (0.9340790…). Required change R2; nothing else
+  changes.
+- **F3 (Remark 7.10(b)).** λ = σ(H)/H is width over depth, so the bound of Theorem 7.6 grows with λ. For λ ≥ 1 it is about
+  (C₀²/16)(ln²H + 2 ln λ ln H), which is not weaker than for a fixed shape. "for a long thin cap (λ ≫ 1) it is only of the order of the
+  trivial bound ln λ ln H" is therefore wrong, or at best right only when ln λ ≫ ln H, and "trivial" is not justified. The weak regime is
+  the narrow cap (λH bounded). The remark repeats `constructor_B.md` lines 121–122, which the target's audits did not flag. Required change
+  R3.
+
+### Duty 2: the 24 version-2 items of `STATUS.md`, checked blind
+
+Each verdict rests on my own derivation, not on the writer's justification; the details are under Duty 1. Result: 21 VALID, 3 VALID WITH
+FIXES, 0 INVALID.
+
+| # | Item | Verdict |
+|---|---|---|
+| 1 | Lemma 7.2 and the Fejér paragraph | VALID |
+| 2 | Def. 7.3 "⟺"; ln₊ and the constants of Thm 7.4 | VALID |
+| 3 | Cor. 7.5 for all r > 0: for r < 44.51, ln₊²(0.0318r) < 0.121 < 2.41 | VALID |
+| 4 | Thm 7.6: ln₊, the window, the column meets int K, Brunn, complementary type | VALID (optional O4 on σ(H) = 0) |
+| 5 | Cor. 7.7: ι = 0 for the convex type; ρ ≥ 4 | VALID |
+| 6 | Cor. 7.8, proof details (a)–(c) | VALID |
+| 7 | Thm 1.10 and its examples | VALID |
+| 8 | Cor. 8.2 via Cor. 7.5; "positive only for N > 1151"; Rem. 8.3 | VALID |
+| 9 | Thm 9.2 with frequency centres | VALID |
+| 10 | Thm 9.4 with complements of quadrants | VALID |
+| 11 | Cor. 9.7, ε-form | VALID |
+| 12 | Cor. 9.8: ranges, counts, the remark after it | VALID |
+| 13 | Prop. 10.1, formulation and constants | VALID |
+| 14 | Prop. 10.2, consequences (i)–(iii) | VALID as commentary (optional O1 on "positive density") |
+| 15 | Prop. 10.3: N ≥ 48, Step 4, the example; the sentence after Rem. 10.5 | VALID |
+| 16 | Rem. 10.5, conditional formulas | VALID; conditional and clearly marked |
+| 17 | §10.4 and the paragraph after Problem 10.6 | VALID |
+| 18 | Rem. 5.4(b), new sentence | VALID (see below) |
+| 19 | §1.4 and §1.5 wording | VALID WITH FIXES: §1.4's open-case sentence (R1(b)); §1.5's caveat is right |
+| 20 | Rem. 10.8, sentences on Kolomoitsev–Lomako and Cor. 7.9(ii) | VALID (Duty 4) |
+| 21 | Rem. 7.10(a)–(d) | VALID WITH FIXES: (b) is wrong (R3); (a) and (c) are right; (d) is right but loosely worded (optional O2, O3) |
+| 22 | §8.4, opening sentences; the last sentence of §8.1 | VALID |
+| 23 | §11, the quadrant model | VALID (rerun identical; Duty 5) |
+| 24 | Problem 12.1 and its test cases | VALID WITH FIXES: internally inconsistent (R1(c)) |
+
+Notes on single items:
+- **Item 18.** Lipschitz boundaries have finite length, hence finite upper Minkowski measure. Each vertex of a polygonal boundary line is
+  isolated among the vertices, so near it the domain agrees with an angle on a small disc. Travaglini's other conditions (compact, closure
+  of an open set, origin inside after a translation) hold.
+- **Item 16, and Proposition E as the request requires.** Proposition 10.3 is proved for α satisfying (BA), and Lemma 10.4 proves (BA)
+  only for (θ, θ²) with θ real cubic. Remark 10.5 is titled "a conditional extension", states "Conditionally on (S)" in italics, and ends
+  "so this extension is conditional". No other frequency is claimed. Constructor B's "≤ 1.5" and its numerics are not used (Duty 1).
+- **Item 19.** §1.5's caveat is right: LRZ give N^{1/2} for curved pieces, and Travaglini's remark covers corners, for integer N and
+  without translations.
+
+### Duty 3: the version-1 required changes
+
+My changes:
+- **R1 (Table 1, f = 8): resolved.** The Method paragraph says "the grid factor is f = 8 … less than 0.004", and rows 256 and 384 are the
+  values I recomputed in round 1; H(linear) at 384 is 16.00, per audit 1's R3.
+- **R2 (single-point additions): resolved.** The text gives the M values, the minima 0.245 and 0.248 with the doubling check, and "the
+  addition of a single point of this box"; "the grid with M = 256 gives 3.3550" is there.
+- **R3 (Travaglini's Theorem 1): resolved.** Lines 85 and 143 carry the origin hypothesis and the attribution to Podkorytov, and the
+  bibliography has [Po81].
+- **RR1 (reproducibility): resolved.** §11 says "about three minutes" (188 s in my rerun), and the script now prints both the M = 256
+  value of ‖Q₈‖ and the exact square values with their differences.
+- Of my optional items, Ro2 is applied and Ro1 is not (see O6).
+
+Audit 1's changes:
+- **R1 ("if W is bounded" in Corollary 2.6): resolved** (line 274).
+- **R2 ("asserted only in the direction ξ … may fail in other directions"): resolved** (line 143).
+- **R3 (6.28 and 16.00): resolved.**
+- **R4 (Travaglini): resolved,** as my R3.
+- **R5 (Example O is not open):**
+  - (a) resolved: the abstract now says that the conjecture holds for W_O by localization at a corner, as in Travaglini's remark.
+  - (b) resolved: §1.4 is retitled and rewritten, but see R1(b).
+  - (c) resolved: §8 proves the corner bound (Corollary 8.2), and §8.2 lists the methods that do not apply without calling W_O open.
+  - (d) resolved: old Problem 9.1 is replaced by Problem 12.1, but see R1(c).
+  - (e) resolved: §1.2 records Travaglini's p. 110 remark, and Remark 5.4(b) has the new sentence.
+  - (f) moot: §10 now discusses the open case of (Q*₂), not W_O.
+- **O9, O10 and O11** are applied.
+
+### Duty 4: citations
+
+Sources were downloaded to /tmp only: `/tmp/llp_audit2/v2/src/` and the earlier `/tmp/llp_audit1/src/`, `/tmp/llp_audit2/src/`. The
+bibliography differs from the re-reviewed version only by the new [KL18], [LRZ95] and [Sch70] and by the [JS23] DOI link; the other
+entries were checked in round 1.
+- **Travaglini 1993.**
+  - p. 107: a smooth cut-off with compact convex support equal to 1 near a vertex, then "Yudin's proof works for the polynomial ψ_N ∗ D_N
+    with minor changes". This matches §1.5 and Remark 7.10(a).
+  - p. 110: the definition of partially polygonal sets (compact, the closure of an open set, origin strictly inside, ∂Ṽ of finite upper
+    Minkowski measure, agreeing with an angle on a disc B(a, ε)), and "The Lebesgue constants of D_N range from log²(N) to N^{1/2} (see
+    the proof of Theorem 1 and [18])". §1.2 and Remark 7.10(a) quote and paraphrase this exactly; Remarks 8.3 and 5.4(b) apply it
+    correctly.
+  - No proof of the lower bound is written there, and the dilations are integer dilations of Ṽ.
+- **Liflyand 2006.**
+  - Lemma 4.2 is attributed there to "[L2, LRZ]", as Remark 7.10(a) says.
+  - Theorem 4.2 is "([LRZ])": an open set U and a hypersurface V of smoothness r > max(1, (n − 1)/2 + α), with non-vanishing principal
+    curvatures and ∂S ∩ U = V, give a lower bound C N^{(n−1)/2−α}. Taking α = 0 gives exactly §1.2's and Remark 7.10(c)'s description:
+    local, smoothness greater than max{1, (n − 1)/2}, no convexity.
+  - Theorem 1.3 is as cited.
+- **LRZ.** Crossref has J. Fourier Anal. Appl. 2, no. 3, 287–301, print date June 1995, so the bibitem's 1995 is right; Liflyand's survey
+  and `AUDIT.md` say 1996. The paper itself is paywalled; every claim about it is made through Liflyand's Theorem 4.2, which the paper
+  cites alongside.
+- **Kolomoitsev–Lomako.**
+  - arXiv:1801.00608 (v1, the only version), Theorem 4.2: "Let P be a bounded convex polyhedron in ℝ^d such that [0, n₁] × ⋯ × [0, n_d] ⊂
+    P ⊂ ℝ^d_+ and let n_j ≥ 1. Then Π log(n_j + 1) ≲ L(P)."
+  - The proof is the multidimensional Hardy inequality ([17, p. 69]) plus induction, and does not use convexity. This confirms §1.2,
+    §1.5, Remark 7.10(d) and Remark 10.8. The paraphrases omit "n_j ≥ 1", which is harmless.
+  - Crossref: Trans. Amer. Math. Soc. 370 (2018), no. 10, 6909–6932, DOI as given. I could not check the theorem number in the published
+    version.
+- **DEKL (2.62).** This is the Hardy–Littlewood inequality ½∫_{[−π,π)}|Σc_γe^{iγt}|dt ≥ Σ|c_γ|/(γ + 1), which is constant π for the
+  normalized L¹ norm, as Remark 10.8 states.
+- **Schmidt 1970.** Crossref: Acta Math. 125 (1970), 189–201, DOI as given. The paper is paywalled. It is cited only in the explicitly
+  conditional Remark 10.5, which says the precise statement was not checked. That is acceptable (O5).
+
+### Duty 7: writing quality
+
+- The new sections are in plain, precise mathematical English.
+- Proofs are complete with explicit constants, and each step can be checked.
+- Novelty is hedged ("As far as we can tell") and credits are specific (page or item numbers).
+- The heuristic (8.4) and the conditional extension (10.5) are labelled.
+- The only overclaim is F1. F3 is a wrong comparison inside a remark.
+- Smaller imprecisions are listed as optional items. No company, lab, product or agent names occur outside the required acknowledgment
+  sentence.
+
+### Required changes (exact replacement texts)
+
+- **R1 (open case; abstract, §1.4, Problem 12.1).**
+  - (a) Abstract (line 51): replace "The planar case that remains open is that of protrusions of positive density near every corner at
+    almost all scales that are not quasi-periodic." by "The planar case that remains open is essentially that of protrusions of positive
+    density near every corner at almost all scales that are not of the quasi-periodic kind just described."
+  - (b) §1.4 (line 195): replace "The planar lattice statement for protrusions of positive density near every corner at almost all scales
+    that are not quasi-periodic is open." by "The planar lattice statement is open for protrusions of positive density near every corner
+    at almost all scales that are not of the form treated in Proposition~\ref{prop:E}; these include quasi-periodic protrusions with a
+    non-concave density profile (Problem~\ref{prob:density})."
+  - (c) Problem 12.1 (line 1117): replace "and are not quasi-periodic. Test cases that are still quasi-periodic are the sets" by "and are
+    not of the form treated in Proposition~\ref{prop:E}. Quasi-periodic test cases are the sets".
+  - Not part of the paper: `STATUS.md` lines 26 and 139 should be aligned with these texts.
+- **R2 (Lemma 9.3, proof, line 852).** Replace `\ge0.93408\cdot0.28294\,L\ge0.2642L` by `\ge0.93407\cdot0.28294\,L\ge0.2642L`.
+  - Reason: x₀ cot x₀ = 0.9340790… and 8/(9π) = 0.2829421…, and 0.93407·0.28294 = 0.264286 ≥ 0.2642.
+- **R3 (Remark 7.10(b), line 713).** Replace "Note that its bound depends on the aspect ratio $\lambda$ of the cap: for a cap of fixed shape
+  and depth $H$ it is $\frac{C_0^2}{16}\ln^2H-O(\ln H)$, while for a long thin cap ($\lambda\gg1$) it is only of the order of the trivial
+  bound $\ln\lambda\ln H$." by "Note that its bound depends on the aspect ratio $\lambda=\sigma(H)/H$ of the cap: for a cap of fixed shape
+  and depth $H$ it is $\frac{C_0^2}{16}\ln^2H-O(\ln H)$; where it is positive, it increases with $\lambda$; and it is trivial for narrow
+  caps whose width $\sigma(H)=\lambda H$ at depth $H$ is bounded."
+  - Check: f(λ) = ln₊²(λ(H − 2)) − ln²(e + λ). Where f > 0 we have λ(H − 2) > e + λ, so f′ = 2ln(λ(H−2))/λ − 2ln(e+λ)/(e+λ) > 0.
+  - Check: f ≤ ln₊²σ(H).
+
+### Optional
+
+- **O1 ("positive density" for "density that is not small").** Theorem 9.4 does tolerate positive weighted densities below τ₀² ≈
+  3.0·10⁻⁴: each such pair still contributes (τ₀ − δ^{1/2})/4 > 0. Suggested edits:
+  - Remark 9.10: "It cannot tolerate protrusions of positive density at every scale" → "It cannot tolerate protrusions of weighted density
+    at least $\tau_0^2$ at every scale".
+  - First sentence of §10.3: "Protrusions of positive density near every corner defeat" → "Protrusions of weighted density at least
+    $\tau_0^2$ near every corner at all scales defeat".
+  - Proposition 10.2(i): "to protrusions of positive density" → "to protrusions whose weighted density is not small".
+- **O2 (Remark 7.10(d)).** "$R=Q_N$ avoids every disc." → "for $R=Q_N$ the set $R\setminus Q_N$ is empty, while the right side tends to
+  infinity with $r$."
+- **O3 (Remark 7.10(d)).** "gives the better bound $C_0^2H_N^2$" → "gives the bound $C_0^2H_N^2$, better than (ii)". The Hardy route of
+  Remark 10.8 gives π⁻²H_N², which is larger when C₀ = 1/30.
+- **O4 (Theorem 7.6).** ln₊ is defined only for x > 0, but λ = 0 when σ(H) = 0. Add "with $\sigma(H)>0$" to the hypotheses, or set
+  ln₊0 = 0.
+- **O5 (Remark 10.5).** If the writer can check Schmidt's linear-form theorem, cite its number. I could not open the paper. Otherwise
+  leave the remark as it is.
+- **O6 (`code/example_o.py`).** The "Table 1 rows" block still prints the last column with two decimals; Table 1 has three. This is my
+  round-1 Ro1.
+
+### Verdict (version 2)
+
+**PASS WITH MINOR REVISIONS. Required changes R1 (open-case wording in the abstract, §1.4 and Problem 12.1), R2 (one digit in the proof of
+Lemma 9.3) and R3 (Remark 7.10(b)), with the exact texts above.** Every theorem, proposition and corollary of version 2 stays within the
+verified results of `AUDIT.md`, and the proofs of §§7–10 are correct. Of the 24 version-2 items, 21 are VALID and 3 are VALID WITH FIXES;
+none is INVALID. All version-1 required changes are resolved or moot. The numerics reproduce byte for byte, and the build, PDF, metadata
+and acknowledgment pass.

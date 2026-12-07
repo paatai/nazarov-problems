@@ -349,7 +349,7 @@ def main(seed=2026):
         sW, cW, sV, bV = wedge_closed(n)
         err = max(err, abs(KW.steiner()[0][0] - sW), abs(KW.centroid()[0] - cW), abs(KV.steiner()[0][0] - sV),
                   abs(KV.bcentroid()[0] - bV), abs(KW.rhs_section_formula() - sW), abs(KV.rhs_section_formula() - sV))
-    pr("closed forms vs polytope code (vertex formula, Theorem 3.1, centroids), n=1..30: max error %.2e" % err)
+    pr("closed forms vs polytope code (vertex formula, Theorem 3.1, centroids), n in {1,2,3,5,10,30}: max error %.2e" % err)
 
     pr("== 3. random polygons ==")
     N2 = 3000

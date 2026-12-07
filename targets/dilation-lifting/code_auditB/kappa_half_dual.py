@@ -16,7 +16,7 @@ import numpy as np
 from scipy.optimize import linprog, minimize
 
 B, C, DELTA = 1.0, 2.0, 0.5
-TARGET = 1.0 - (1.0 - 0.25) * 0.75  # phi_{1/2}(G) = nu([delta b, 2)) = (1 - delta b/2)^2 = 0.5625
+TARGET = (1.0 - DELTA * B / 2.0) ** 2  # phi_{1/2}(G(b)) = nu([delta b, 2)) = 0.5625
 
 
 def mesh(n_left, n_right):
@@ -78,7 +78,8 @@ def price_grid(ns, nt, na, amax):
     return s, t, a
 
 
-def slacks_over_grid(f, edges, s, t, a, chunk=4000):
+def slacks_over_grid(f, edges, s, t, a, chunk=4000, keep=300):
+    """Return the `keep` most negative slacks of each chunk, as rows (slack, s, t, a)."""
     SS, TT = np.meshgrid(s, t, indexing="ij")
     SS = SS.ravel(); TT = TT.ravel()
     best = []
@@ -88,9 +89,9 @@ def slacks_over_grid(f, edges, s, t, a, chunk=4000):
             Ac = np.full_like(Sc, aa)
             M, r = pieces_rows(Sc, Tc, Ac, edges)
             sl = M @ f - r
-            best.append(np.stack([sl, Sc, Tc, Ac], axis=1))
-    allv = np.concatenate(best)
-    return allv
+            idx = np.argsort(sl)[:keep]
+            best.append(np.stack([sl[idx], Sc[idx], Tc[idx], Ac[idx]], axis=1))
+    return np.concatenate(best)
 
 
 def slack_one(f, edges, x):
@@ -99,6 +100,61 @@ def slack_one(f, edges, x):
         return 1e9
     M, r = pieces_rows(np.array([s]), np.array([t]), np.array([a]), edges)
     return float(M[0] @ f - r[0])
+
+
+ZMAX = np.arcsinh(1e5)
+
+
+def cellpair_search(f, edges, nJ, nz=49, n_refine=150, chunk=20000):
+    """Exhaustive-style search of (D1) violations: for every pair (cell of s in [0,b), cell of t in (b,2]),
+    a 3 x 3 x nz grid in (s, t, z), a = sinh(z) (|a| up to 1e5), then Nelder-Mead inside the box from the
+    best grid point of the n_refine worst pairs.  Returns rows (slack, s, t, a), most negative first."""
+    N = len(edges) - 1
+    z = np.linspace(-ZMAX, ZMAX, nz)
+    fr = np.array([0.0, 0.5, 1.0])
+    S, T, Z, P = [], [], [], []
+    pid = 0
+    for i in range(nJ):
+        si = edges[i] + (edges[i + 1] - edges[i]) * fr
+        si = np.minimum(si, B - 1e-12)
+        for j in range(nJ, N):
+            tj = edges[j] + (edges[j + 1] - edges[j]) * fr
+            tj = np.maximum(tj, B + 1e-12)
+            ss, tt, zz = np.meshgrid(si, tj, z, indexing="ij")
+            S.append(ss.ravel()); T.append(tt.ravel()); Z.append(zz.ravel()); P.append(np.full(ss.size, pid))
+            pid += 1
+    S = np.concatenate(S); T = np.concatenate(T); Z = np.concatenate(Z); P = np.concatenate(P)
+    sl = np.empty_like(S)
+    for k in range(0, len(S), chunk):
+        M, r = pieces_rows(S[k:k + chunk], T[k:k + chunk], np.sinh(Z[k:k + chunk]), edges)
+        sl[k:k + chunk] = M @ f - r
+    best_per_pair = np.full(pid, np.inf); arg = np.zeros(pid, dtype=int)
+    order = np.argsort(sl)
+    seen = np.zeros(pid, dtype=bool)
+    for idx in order:
+        p_ = P[idx]
+        if not seen[p_]:
+            seen[p_] = True; best_per_pair[p_] = sl[idx]; arg[p_] = idx
+    pairs = np.argsort(best_per_pair)[:n_refine]
+    out = []
+    for p_ in pairs:
+        idx = arg[p_]
+        i = p_ // (N - nJ); j = nJ + p_ % (N - nJ)
+        lo_s, hi_s = edges[i], min(edges[i + 1], B - 1e-12)
+        lo_t, hi_t = max(edges[j], B + 1e-12), edges[j + 1]
+
+        def obj(x):
+            s_, t_, z_ = x
+            if not (lo_s <= s_ <= hi_s and lo_t <= t_ <= hi_t and abs(z_) <= ZMAX):
+                return 1e9
+            return slack_one(f, edges, (s_, t_, np.sinh(z_)))
+        r = minimize(obj, np.array([S[idx], T[idx], Z[idx]]), method="Nelder-Mead",
+                     options={"xatol": 1e-11, "fatol": 1e-13, "maxiter": 2000})
+        v = min(r.fun, sl[idx])
+        x = r.x if r.fun <= sl[idx] else np.array([S[idx], T[idx], Z[idx]])
+        out.append([v, x[0], x[1], np.sinh(x[2])])
+    out = np.array(out)
+    return out[np.argsort(out[:, 0])]
 
 
 def main():
@@ -110,30 +166,41 @@ def main():
     SS, TT, AA = np.meshgrid(s0, t0, a0, indexing="ij")
     rows, rhs = pieces_rows(SS.ravel(), TT.ravel(), AA.ravel(), edges)
     s1, t1, a1 = price_grid(90, 90, 45, 3000.0)
-    for it in range(30):
+    for it in range(40):
         A_ub = -np.vstack([rows, D2]); b_ub = -np.concatenate([rhs, r2])
         res = linprog(mu, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method="highs")
         f = res.x
         allv = slacks_over_grid(f, edges, s1, t1, a1)
         order = np.argsort(allv[:, 0])
         vmin = allv[order[0], 0]
-        print(f"round {it}: LP value {res.fun:.7f}  rows {len(rows)}  min slack on pricing grid {vmin:.3e}", flush=True)
-        if vmin > -1e-7:
+        cp = cellpair_search(f, edges, n_left, n_refine=60)
+        vcp = cp[0, 0]
+        print(f"round {it}: LP value {res.fun:.7f}  rows {len(rows)}  min slack: grid {vmin:.3e}, cell pairs {vcp:.3e}",
+              flush=True)
+        if min(vmin, vcp) > -1e-6:
             break
-        new = allv[order[:3000]]
+        new = allv[order[:2000]]
         new = new[new[:, 0] < 0]
+        new = np.vstack([new, cp[cp[:, 0] < 0]])
         M, r = pieces_rows(new[:, 1], new[:, 2], new[:, 3], edges)
         rows = np.vstack([rows, M]); rhs = np.concatenate([rhs, r])
+    np.savez(f"/tmp/auditB_f_{n_left}_{n_right}.npz", f=f, edges=edges)
     # final verification: a finer independent grid plus local refinement of the worst points
     s2, t2, a2 = price_grid(160, 160, 70, 3000.0)
     allv = slacks_over_grid(f, edges, s2, t2, a2)
     order = np.argsort(allv[:, 0])
     vmin = allv[order[0], 0]
-    for j in order[:40]:
-        x0 = allv[j, 1:]
+    rng = np.random.default_rng(1)
+    starts = [allv[j, 1:] for j in order[:60]]
+    starts += [np.array([rng.uniform(0, B), rng.uniform(B, C), rng.choice([-1, 1]) * 10 ** rng.uniform(-2, 3.5)])
+               for _ in range(60)]
+    for x0 in starts:
         r = minimize(lambda x: slack_one(f, edges, x), x0, method="Nelder-Mead",
                      options={"xatol": 1e-10, "fatol": 1e-12, "maxiter": 4000})
         vmin = min(vmin, r.fun)
+    cp = cellpair_search(f, edges, n_left, nz=97, n_refine=400)
+    print(f"final cell-pair search: min slack {cp[0, 0]:.3e} at (s, t, a) = ({cp[0, 1]:.6f}, {cp[0, 2]:.6f}, {cp[0, 3]:.4g})")
+    vmin = min(vmin, cp[0, 0])
     # Dirac pieces: f >= 0 on J and f >= 1 on [b, 2] hold by the bounds; check D2 at edges
     d2 = D2 @ f - r2
     obj = float(mu @ f)

@@ -93,7 +93,7 @@ Finally, $\gamma_d=\int_{S^{d-1}}|u_1|\dd\sigma(u)$ is the mean width of a segme
 \subsection{Known results}\label{sec:known}
 In the plane the question was answered for the width, the diameter and the perimeter.
 
-\begin{citedthm}[Nazarov, Ryabogin and Yaskin {\cite[\S1]{NRY}}]\label{thm:NRY}
+\begin{citedthm}[Nazarov, Ryabogin and Yaskin {\cite[\S\S1--2]{NRY}}]\label{thm:NRY}
 For every planar convex body $\Omega$ and every unit vector $\theta$,
 \[
 |\ip{c(\partial\Omega)-c(\Omega)}\theta|\le\tfrac16\,w_\Omega(\theta),
@@ -213,7 +213,7 @@ Hence $M_d=D_d/\gamma_d$, and the supremum is not attained. In particular $M_2=\
 Here $\gamma_d=\Gamma(\frac d2)/(\sqrt\pi\,\Gamma(\frac{d+1}2))$, so $\gamma_2=\frac2\pi$, $\gamma_3=\frac12$ and $\gamma_d\sim\sqrt{2/(\pi d)}$. For $d=2$, (ii) is a restatement of the perimeter bound of Theorem~\ref{thm:NRY}, because the perimeter of a planar convex body is $\pi$ times its mean width. Conditionally on $(\mathrm H'_d)$ for all $d\ge3$, $M_d/\sqrt d\to\sqrt{\pi/2}\,\lim_dD_d\approx0.2527$. Proposition~\ref{prop:sizes} treats other size functionals: the circumradius and the $L^p$ means of the width for $p>-1$ reduce to the diameter in the same way, while the minimal width, the inradius, the intrinsic volumes $V_k^{1/k}$ with $2\le k\le d$ (for example the volume, and the surface area for $d\ge3$) and the $L^p$ means of the width for $p\le-1$ admit no bound at all.
 
 \subsection{Comments}\label{sec:comments}
-As far as we can tell, Theorems~\ref{thm:main}, \ref{thm:boundary} and~\ref{thm:revolution}, the formula of Theorem~\ref{thm:section} and the reduction in Proposition~\ref{prop:reduction} are new. Theorem~\ref{thm:mw} and Proposition~\ref{prop:sizes} are immediate consequences of known results (Theorems~\ref{thm:NRY}--\ref{thm:MR}, the monotonicity of the mean width, and the bodies of \cite[\S4]{MRTY}); we have not found them stated. Inequality~\eqref{eq:mwdiam} is classical.
+As far as we can tell, the following results are new: Theorem~\ref{thm:main}, parts (i), (ii) and (iv) of Theorem~\ref{thm:boundary}, Theorem~\ref{thm:revolution}, the formula of Theorem~\ref{thm:section}, Lemma~\ref{lem:minkowski} and the reduction in Proposition~\ref{prop:reduction}. Part (iii) of Theorem~\ref{thm:boundary} follows at once from Theorem~\ref{thm:main} and $(\mathrm H_d)$. Theorem~\ref{thm:mw} and Proposition~\ref{prop:sizes} are immediate consequences of known results (Theorems~\ref{thm:NRY}--\ref{thm:MR}, the monotonicity of the mean width, and the bodies of \cite[\S4]{MRTY}); we have not found them stated. Inequality~\eqref{eq:mwdiam} is classical, and Proposition~\ref{prop:families} consists of elementary computations.
 
 The proof of Theorem~\ref{thm:main} has two halves that meet in the same extremal bodies. The Steiner point is the mean support point. If the outer normal $v$ makes an angle $\psi$ with $e_1$ and $v=\cos\psi\,e_1+\sin\psi\,\omega$, the height of the support point in the direction $v$ is determined by the cross-sections in the direction $\omega$, and averaging over $\psi$ gives an exact formula for $s_1$ in terms of the derivatives of $t\mapsto h_{K_t}(\omega)$ (Theorem~\ref{thm:section}). Pairing $\omega$ with $-\omega$ shows that only the pairs $(\omega,t)$ at which $w_\omega$ increases can push $s_1$ above $\frac12$, and these have $t\le T$. For the centroid we show that the volume of the cross-sections cannot decrease faster than $(T-t)^{d-2}$ before $T$ (Corollary~\ref{cor:decay}), which places the centroid at height at least $\frac Td$. Thin wedges over an edge make both halves sharp at once. For the boundary centroid the analogous decay estimate is not available for $d\ge3$, and this is where Problem~\ref{prob:MLB} remains open.
 
@@ -374,7 +374,7 @@ By Lemma~\ref{lem:concave}(a),(b), for each $\omega$ the section $\{t:(\omega,t)
 \[
 s_1\le\frac12+\frac12\int_{\Sp}\tau(\omega)\dd\sip(\omega).
 \]
-For $d=2$ the right-hand side equals $\frac{1+T}2$, since $\tau(e_2)=\tau(-e_2)$. For $d\ge3$ it can be much smaller than $\frac{1+T}2$. The centroid bound of Proposition~\ref{prop:centroid}, on the other hand, involves the largest peak time, so we do not use this refinement.
+For $d=2$ the right-hand side equals $\frac{1+T}2$, since $\tau(e_2)=\tau(-e_2)$. For $d\ge3$ it can be much smaller than $\frac{1+T}2$: if $0<r<1$, $B_r$ is the ball of radius $r$ centred at $0$ in $e_1^\perp$ and $K=\conv\bigl(B_r\cup(e_1+[-e_2,e_2])\bigr)$, then $K_t=(1-t)B_r+t[-e_2,e_2]$ and $w_\omega(t)=2(1-t)r+2t|\ip\omega{e_2}|$, so $T=1$, while $\int_{\Sp}\tau\dd\sip=\sip(\{|\ip\omega{e_2}|>r\})\to0$ as $r\to1$. The centroid bound of Proposition~\ref{prop:centroid}, on the other hand, involves the largest peak time, so we do not use this refinement.
 \end{remark}
 
 \section{Volumes of cross-sections and the centroid}\label{sec:centroid}

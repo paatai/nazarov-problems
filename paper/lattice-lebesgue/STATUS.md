@@ -314,5 +314,6 @@ Sixteen items.
 - Current files: `main.tex` md5 3b58a010742559d56d0dedf921ae073e, `main.pdf` md5 b560789ec3dea1aceb927255ee82b9ac (29 pp.); `code/example_o.py`, `code/example_o.txt`
   (unchanged output), `code/lemma_q.py`, `code/lemma_q.txt` (new).
 
-**Version 2 written; version-2 paper audits running (auditor 1 bc-97987381…, auditor 2 bc-37e3fb48…; full audits incl. all new
-beyond-the-list items).**
+**Version 2 written. Version-2 audit 1: PASS WITH MINOR REVISIONS (R6: constant 0.93408 → 0.93407 in the proof of Lemma 9.3;
+R7: wording of the open case in the abstract, Problem 12.1 and this file); 23 of 24 new items VALID, the last VALID with R7. Version-2
+audit 2 (bc-37e3fb48…) running; revisions will be applied together after it.**
