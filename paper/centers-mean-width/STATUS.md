@@ -20,7 +20,8 @@
     - (2d−3)/(2d−2) ≤ B_d ≤ 1 for d ≥ 3;
     - conditionally on MRTY Theorem 1.1, B_d ≤ (d−1)/d + D_d and B₃ ≤ 5/3 − √(2/3) = 0.8501701… (only "≤" for the supremum, fix F2);
     - B_d = (2d−3)/(2d−2) if the open Problem 6.4 (MLB) has a positive answer (a reduction, marked open).
-  - Bodies of revolution: the sharp constant for s − c is 1/2, in every direction.
+  - Bodies of revolution: |⟨s − c, u⟩| < ½ w_K(u) for every direction u; the constant ½ is sharp for the direction of the axis (for u
+    orthogonal to the axis the left side vanishes).
   - Mean width:
     - M_d ≥ D_d/γ_d unconditionally;
     - M_d = D_d/γ_d (strict, not attained): unconditional for d = 2 (π/12, from the refereed NRY), and conditional on MRTY Theorem 1.1
@@ -89,7 +90,7 @@ these items need a blind check by the paper audits.
 | Thm 3.1, Cor. 3.2 | s₁ = ∫∫Φ_d(G'_ω(t)) dt dσ_⊥(ω), with Φ_d(a) = W(π/2 + arctan a)/W(π); the planar form; triangle check | verified, hostile only (B1; the hostile audit checked it numerically to 7·10⁻¹⁴); NEW as far as we can tell |
 | Lemma 3.3, Prop. 3.4 | Antipodal pairing; s₁ ≤ (1+T)/2, strict if T > 0, with T = sup of the smallest width maximizers; s₁ < 1 | verified (hostile: constructor Lemma B1'' + (P1); blind A Lemma 1 for the largest maximizers) |
 | Remark 3.5 | Averaged form s₁ ≤ ½ + ½∫τ dσ_⊥; an example where this is much smaller than (1+T)/2 | BEYOND |
-| Lemma 4.1, Cor. 4.2 | If w_L(ω) ≥ w_K(ω), then vol((1−λ)K + λL) ≥ (1−λ)^{n−1} vol K. Hence A(t)(τ−t)^{−(d−2)} is nondecreasing on [0,τ) for every maximizer τ | verified (hostile: B5; blind A Lemma 2a); NEW as far as we can tell |
+| Lemma 4.1, Cor. 4.2 | If w_L(ω) ≥ w_K(ω), then vol((1−λ)K + λL) ≥ (1−λ)^{n−1} vol K. Hence A(t)(τ−t)^{−(d−2)} is nondecreasing on [0,τ) for every maximizer τ | verified (hostile: B5; blind A Lemma 2a); new as far as we can tell; likely folklore |
 | Prop. 4.3 | c₁ ≥ τ/d for every maximizer τ; c₁ ≥ T⁺/d ≥ T/d | verified (blind A Lemma 2a) |
 | Remark 4.4 | (a) With support functions in place of widths, Prop. 4.3 fails (oblique cones). (b) c₁ ≥ T/2 fails for d ≥ 3 (wedges). (c) c₁ ≥ max{T⁺/d, 1/(d+1)} | (a) the coordinator's check of blind A §8.1; (b) follows from Lemma 5.1; (c) BEYOND (immediate) |
 | Thm 1.1 (proof in §5) | \|⟨s − c, u⟩\| < ((d−1)/d) w_K(u); S_d = (d−1)/d, not attained; refined parts (a), (b) | verified, hostile + blind (B6; blind A, A2); NEW as far as we can tell |
@@ -165,7 +166,8 @@ Fourteen items.
 - **Not checked against a source** (written from memory). These are cited only for standard facts:
   - [Sch]: Schneider's book, 2nd ed. 2014. The pinpoints Corollary 1.7.3, Sections 1.7, 4.2 and 5.4 are also from memory.
   - [Ro]: Rockafellar, *Convex Analysis*. The pinpoint Theorem 25.5 (a.e. differentiability of convex functions) is from memory.
-  - [Sh66], [Sch71]: the characterization of the Steiner point.
+  - [Sh68], [Sch71]: the characterization of the Steiner point; [Sh66]: the vertex formula (formula (5)); [Sch] §1.7 (definition,
+    additivity, equivariance) and §5.4 (curvature centroid). Bibliographic data of [Sh68] checked by paper audit 1 (Crossref).
   - [Ra], [Gr]: Minkowski–Radon.
   - [Ga]: Brunn–Minkowski.
 
@@ -185,6 +187,8 @@ reruns gave identical values, the only change being one corrected output label. 
 The values quoted in §8 are those of `numerics_output.txt`. No statement of the paper depends on them.
 
 ## Status
-`main.tex` md5 303a5e5b47353d2ece54295897500d4a, `main.pdf` md5 62f705d4b325b4028dbcdb87172316ef (18 pp.).
+`main.tex` md5 9533aa7797033bf5b4ed049f94cb81bc, `main.pdf` md5 d36da2c1c73c5c8b0f3c8ac5d0af05c8 (18 pp.).
 
-**Awaiting two independent paper audits** (running: auditor 1 bc-e85d5069…, auditor 2 bc-f53c4e7f…).
+**Both paper audits PASS WITH MINOR REVISIONS** (audit 1: R1–R3; audit 2: R1–R4); revised in round 1 (see `REVISIONS.md`); the seven
+references written from memory were checked by both audits (one attribution corrected: the characterization is [Sh68, Sch71]).
+Confirmation of the inserted text by both auditors running.

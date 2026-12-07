@@ -377,3 +377,56 @@ After R5, `STATUS.md` BEYOND item 6 should record the [GN19, §8.5] correction.
 - **O7 (Remark 1.5; π/3.17 = 0.99104).** Replace `=0.991\cdot\frac4{A_\pm}` by `\ge0.991\cdot\frac4{A_\pm}`.
 
 VERDICT: PASS WITH MINOR REVISIONS (required R1–R5; optional O1–O7).
+
+## Re-review (round 1)
+Checked 2026-12-07, 19:06–19:10 UTC. New `main.tex` md5 f81b998390fdf66ea031b1971e4ecbe0 and `main.pdf` md5
+48053ab65985d50d79e9817c9150e933 (both confirmed). The pre-round source `/tmp/gd_before_rev.tex` has md5 55084d3c…, the version
+audited above. I read `REVISIONS.md` and `STATUS.md`; I did not open `AUDIT_paper_2.md`.
+
+**Diff.** Sixteen lines changed, each replaced one-for-one: lines 61, 95, 162, 177, 183, 185, 187, 194, 350, 354, 362, 707, 710, 730,
+739 and 743. The preamble, the acknowledgment and the bibliography are byte-identical to the pre-round source.
+
+**[GN19, §8.5] (lines 177, 183, 187, 707, 743).** I re-read §8.5 in the arXiv TeX (l. 2862–2879). It fixes φ ∈ C²₀ at the start, the
+bound is two-sided for λ > 0, it "can be derived from our proof of Theorem 8", and no proof is given. §8 (Discussion) is the last
+section before the appendix. So "In their concluding discussion … they also state, without proof" is accurate. The direction of every
+inequality is right. The bound is an upper bound for the probabilities, that is, a lower bound for −log P:
+- l. 183: "an upper bound of order exp(−Cc²r⁴/‖∇h‖²) for the probabilities in Theorem 1.2(b)" is correct, since
+  P{±n̄ > cr²} ≤ P{|n̄| ≥ cr²}. "Non-trivial only for λ ≫ r log r, that is, t ≫ r² log r" is also correct.
+- l. 177: the bound is indeed "quoted in the next paragraph"; the conditional-bounds paragraph follows directly.
+- l. 187: "both are upper bounds for the probabilities" is correct, and so is "the latter is weaker than Corollary 3.6 for t ≪ r³"
+  (Cλ² ≪ r²λ for λ ≪ r²). "An upper bound of this order for the probabilities follows from [GN19, §8.5]; the matching lower bound
+  for the probabilities and the constants … appear to be new" is correct: the lower bound for the probabilities is Corollary 4.6.
+- l. 707: −log P_± ≥ Cλ²/‖∇h‖² − O(r² log² r) is correct.
+- l. 743: "−log P is at least of order cr⁴ (Corollary 3.6), and at least of order c²r⁴ if one uses the remark in [GN19, §8.5]" is
+  correct, and for t ≫ r³ both sources indeed give only upper bounds for the probabilities.
+
+**§6 (line 730).** The sentence is correct except for one digit. ε_L = 1 exactly at L² = 3.16628655129571… I computed this with 40-digit
+arithmetic, once through θ₃ and once by direct summation over ℤ². Read as a truncated expansion, "3.1662866…" is wrong in the eighth
+significant digit, so the "if and only if" fails for 3.16628655… < L² ≤ 3.1662866. The rounded values "3.16629" (line 348) and
+"3.1662866" (`code/check_constants.txt`) are fine; the problem is the ellipsis. The rest of the sentence is correct, since ε_L is
+strictly decreasing in L. Fix: replace `$L^2>3.1662866\ldots$` by `$L^2>3.1662865\ldots$` (the anchor occurs once).
+
+**Other inserted text.** All correct:
+- Lemma 3.4(b) (l. 350, 354, 362): N is now the point count and M only the open-mapping constant. I = [0,1]² is compact, of measure
+  1, with a null boundary, as Theorem 3.3 requires. A translate of [0,ρ]² contains at most (⌊ρ/L⌋+1)² ≤ (ρ/L+1)² points.
+- Krishnapur's parameter is τ in all three places (l. 185, 710). Problem 7.2 (l. 739) matches my R3 word for word.
+- Abstract: "Moreover". l. 95: "A few lines after the theorem" is right; in the survey the quotation starts five lines after the end of
+  Theorem 1.4.
+- Remark 1.5 (l. 162): the list of uses of Theorem 3.3 matches my Duty 2, item 3. The uses are the lower half of Theorem 1.1(c), the
+  lower bounds in Theorem 1.2(a),(b), and the full θ-range in Theorem 1.3(a). "≥ 0.991" is also right.
+- l. 185: the sentence on the Krishnapur transfer is right.
+- §1.4 (l. 194): "with conditional probability at least 3/4" is right. In the proof of Proposition 4.4,
+  E₁ = {∫|Φ̂|² dμ₁ ≤ 8e^{−2s}} has conditional probability at least 3/4 given the well event, and on E₁ the average of ũ is at most
+  −s + (3/2) log 2.
+- Remark 5.1 (l. 710): "does not extend to t = r^{1+β}" is right.
+
+**Build and metadata.** I built a scratch copy with three `pdflatex` passes. Each pass exited 0, and the log has no warnings, no
+undefined references and no overfull or underfull boxes; 17 pages. The committed PDF matches the source: `pdftotext` output is
+identical, the file size is the same (506432 bytes), and 68 bytes differ (dates and the document ID). The metadata are unchanged:
+Title, Author "Curated by Paata Ivanisvili", empty Creator and Producer, and the same `\author` and `pdfauthor` lines. The required
+acknowledgment sentence is unchanged and still directly precedes the bibliography (now on p. 16).
+
+**`STATUS.md` item 6** records the correction accurately. [GN19, §8.5] is cited in §1.3, §5.5 and Problem 7.3, Sodin's bound is no
+longer called the only unconditional estimate, and at t = cr³ only the matching lower bound and the constants are claimed as new.
+
+RE-REVIEW VERDICT (round 1): one remaining change. In §6, replace `$L^2>3.1662866\ldots$` by `$L^2>3.1662865\ldots$` (the threshold is 3.16628655…). Everything else passes.

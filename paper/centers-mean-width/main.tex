@@ -45,7 +45,7 @@ Let $K$ be a convex body in $\R^d$, $d\ge2$, with Steiner point $s(K)$, centroid
 \[
 |\ip{s(K)-c(K)}{u}|<\tfrac{d-1}{d}\,w_K(u),
 \]
-and that the constant $\frac{d-1}d$ cannot be decreased; it is approached by thin wedges. The proof rests on a formula for the Steiner point in terms of the cross-sections of $K$ orthogonal to $u$, and on a lower bound for the volumes of these cross-sections. If $\ip xu$ ranges over $[0,1]$ for $x\in K$, and $T$ is the supremum of the times at which the widths of the cross-sections of $K$ orthogonal to $u$ stop increasing, then $\ip{s(K)}{u}\le\frac{1+T}2$ and $\ip{c(K)}{u}\ge\frac Td$. For the Steiner point and the boundary centroid the sharp constant is $\frac12$ in the plane, and it lies between $\frac{2d-3}{2d-2}$ and $1$ for $d\ge3$; we reduce the conjecture that $\frac{2d-3}{2d-2}$ is the right value to an inequality for boundary centroids. For bodies of revolution the sharp constant for the Steiner point and the centroid is $\frac12$ in every direction. Finally, for the question of how far apart $c(K)$ and $c(\partial K)$ can be relative to the mean width $\wb(K)$, we note that $|c(\partial K)-c(K)|<\frac{D_d}{\gamma_d}\wb(K)$, where $\gamma_d$ is the mean width of a unit segment and $D_d$ is the constant of Myroshnychenko, Tatarko and Yaskin. The constant cannot be decreased, and for $d\ge3$ the upper bound is conditional on a recent preprint of Myroshnychenko, Ryabogin, Tatarko and Yaskin; under this condition the sharp constant in $\R^3$ is $2-\frac23\sqrt6$.
+and that the constant $\frac{d-1}d$ cannot be decreased; it is approached by thin wedges. The proof rests on a formula for the Steiner point in terms of the cross-sections of $K$ orthogonal to $u$, and on a lower bound for the volumes of these cross-sections. If $\ip xu$ ranges over $[0,1]$ for $x\in K$, and $T$ is the supremum of the times at which the widths of the cross-sections of $K$ orthogonal to $u$ stop increasing, then $\ip{s(K)}{u}\le\frac{1+T}2$ and $\ip{c(K)}{u}\ge\frac Td$. For the Steiner point and the boundary centroid the sharp constant is $\frac12$ in the plane, and it lies between $\frac{2d-3}{2d-2}$ and $1$ for $d\ge3$; we reduce the question whether $\frac{2d-3}{2d-2}$ is the right value to an inequality for boundary centroids. For bodies of revolution, $|\ip{s(K)-c(K)}u|<\frac12w_K(u)$ for every direction $u$, and the constant $\frac12$ is sharp for the direction of the axis. Finally, for the question of how far apart $c(K)$ and $c(\partial K)$ can be relative to the mean width $\wb(K)$, we note that $|c(\partial K)-c(K)|<\frac{D_d}{\gamma_d}\wb(K)$, where $\gamma_d$ is the mean width of a unit segment and $D_d$ is the constant of Myroshnychenko, Tatarko and Yaskin. The constant cannot be decreased, and for $d\ge3$ the upper bound is conditional on a recent preprint of Myroshnychenko, Ryabogin, Tatarko and Yaskin; under this condition the sharp constant in $\R^3$ is $2-\frac23\sqrt6$.
 \end{abstract}
 
 \maketitle
@@ -78,7 +78,7 @@ its width in the direction $u\in S^{d-1}$. The mean width is $\wb(K)=\int_{S^{d-
 \begin{equation}\label{eq:steiner}
 s(K)=d\int_{S^{d-1}}h_K(u)\,u\dd\sigma(u).
 \end{equation}
-Equivalently, $s(K)=\int_{S^{d-1}}x_K(u)\dd\sigma(u)$, where $x_K(u)$ is the point of $F(K,u)$, which is unique for $\sigma$-almost every $u$ (Lemma~\ref{lem:meansupport}); so $s(K)$ is the mean of the support points of $K$ over a uniformly distributed normal direction. For a polytope $P$ this gives $s(P)=\sum_v\sigma(N(P,v))\,v$, the sum over the vertices $v$ of $P$, where $N(P,v)$ is the set of outer unit normals of $P$ at $v$. The Steiner point is continuous in the Hausdorff metric, Minkowski additive and equivariant under rigid motions, and it is characterized by these three properties \cite{Sh66,Sch71}; see \cite[Sections~1.7 and~5.4]{Sch} for these facts and for its interpretation as a curvature centroid. Unlike the centroid, it is not equivariant under affine maps.
+Equivalently, $s(K)=\int_{S^{d-1}}x_K(u)\dd\sigma(u)$, where $x_K(u)$ is the point of $F(K,u)$, which is unique for $\sigma$-almost every $u$ (Lemma~\ref{lem:meansupport}); so $s(K)$ is the mean of the support points of $K$ over a uniformly distributed normal direction. For a polytope $P$ this gives $s(P)=\sum_v\sigma(N(P,v))\,v$, the sum over the vertices $v$ of $P$, where $N(P,v)$ is the set of outer unit normals of $P$ at $v$ (see \cite[formula~(5)]{Sh66}). The Steiner point is continuous in the Hausdorff metric, Minkowski additive and equivariant under rigid motions, and it is characterized by these three properties \cite{Sh68,Sch71}; see \cite[Section~1.7]{Sch} for the definition, the additivity and the equivariance, and \cite[Section~5.4]{Sch} for its interpretation as a curvature centroid. Unlike the centroid, it is not equivariant under affine maps.
 
 For a pair $p,q$ of the points $s,c,c(\partial\cdot)$ we consider the sharp constants in inequalities of the form $|\ip{p(K)-q(K)}u|\le C\,w_K(u)$:
 \[
@@ -154,7 +154,7 @@ is concave and continuous (Lemma~\ref{lem:sections}). We call its smallest maxim
 \[
 T=T(K)=\sup_{\omega\in\Sp}\tau(\omega),\qquad T^+=T^+(K)=\sup_{\omega\in\Sp}\tau^+(\omega),
 \]
-where $\tau^+(\omega)$ is the largest maximizer of $w_\omega$. So $T$ is the largest peak time of the widths of the cross-sections, and $0\le T\le T^+\le1$. For a cylinder $[0,1]\times L$ all widths are constant, $T=0$ and $T^+=1$.
+where $\tau^+(\omega)$ is the largest maximizer of $w_\omega$. So $T$ is the supremum of the peak times of the widths of the cross-sections, and $0\le T\le T^+\le1$. For a cylinder $[0,1]\times L$ all widths are constant, $T=0$ and $T^+=1$.
 
 \begin{theorem}[Steiner point and centroid]\label{thm:main}
 Let $d\ge2$. For every convex body $K\subset\R^d$ and every $u\in S^{d-1}$,
@@ -210,10 +210,10 @@ Hence $M_d=D_d/\gamma_d$, and the supremum is not attained. In particular $M_2=\
 \end{enumerate}
 \end{theorem}
 
-Here $\gamma_d=\Gamma(\frac d2)/(\sqrt\pi\,\Gamma(\frac{d+1}2))$, so $\gamma_2=\frac2\pi$, $\gamma_3=\frac12$ and $\gamma_d\sim\sqrt{2/(\pi d)}$. For $d=2$, (ii) is a restatement of the perimeter bound of Theorem~\ref{thm:NRY}, because the perimeter of a planar convex body is $\pi$ times its mean width. Conditionally on $(\mathrm H'_d)$ for all $d\ge3$, $M_d/\sqrt d\to\sqrt{\pi/2}\,\lim_dD_d\approx0.2527$. Proposition~\ref{prop:sizes} treats other size functionals: the circumradius and the $L^p$ means of the width for $p>-1$ reduce to the diameter in the same way, while the minimal width, the inradius, the intrinsic volumes $V_k^{1/k}$ with $2\le k\le d$ (for example the volume, and the surface area for $d\ge3$) and the $L^p$ means of the width for $p\le-1$ admit no bound at all.
+Here $\gamma_d=\Gamma(\frac d2)/(\sqrt\pi\,\Gamma(\frac{d+1}2))$, so $\gamma_2=\frac2\pi$, $\gamma_3=\frac12$ and $\gamma_d\sim\sqrt{2/(\pi d)}$. For $d=2$, (ii) is the perimeter bound of Theorem~\ref{thm:NRY} in strict form, because the perimeter of a planar convex body is $\pi$ times its mean width. Conditionally on $(\mathrm H'_d)$ for all $d\ge3$, $M_d/\sqrt d\to\sqrt{\pi/2}\,\lim_dD_d\approx0.2527$. Proposition~\ref{prop:sizes} treats other size functionals: the circumradius and the $L^p$ means of the width for $p>-1$ reduce to the diameter in the same way, while the minimal width, the inradius, the intrinsic volumes $V_k^{1/k}$ with $2\le k\le d$ (for example the volume, and the surface area for $d\ge3$) and the $L^p$ means of the width for $p\le-1$ admit no bound at all.
 
 \subsection{Comments}\label{sec:comments}
-As far as we can tell, the following results are new: Theorem~\ref{thm:main}, parts (i), (ii) and (iv) of Theorem~\ref{thm:boundary}, Theorem~\ref{thm:revolution}, the formula of Theorem~\ref{thm:section}, Lemma~\ref{lem:minkowski} and the reduction in Proposition~\ref{prop:reduction}. Part (iii) of Theorem~\ref{thm:boundary} follows at once from Theorem~\ref{thm:main} and $(\mathrm H_d)$. Theorem~\ref{thm:mw} and Proposition~\ref{prop:sizes} are immediate consequences of known results (Theorems~\ref{thm:NRY}--\ref{thm:MR}, the monotonicity of the mean width, and the bodies of \cite[\S4]{MRTY}); we have not found them stated. Inequality~\eqref{eq:mwdiam} is classical, and Proposition~\ref{prop:families} consists of elementary computations.
+As far as we can tell, the following results are new: Theorem~\ref{thm:main}, parts (i) and (iv) and the lower bound in (ii) of Theorem~\ref{thm:boundary}, Theorem~\ref{thm:revolution}, the formula of Theorem~\ref{thm:section} and the reduction in Proposition~\ref{prop:reduction}. Lemma~\ref{lem:minkowski} is an elementary estimate of Brunn--Minkowski type; we have not found it in the literature, but it may well be known. Part (iii) of Theorem~\ref{thm:boundary} follows at once from Theorem~\ref{thm:main} and $(\mathrm H_d)$. Theorem~\ref{thm:mw} and Proposition~\ref{prop:sizes} are immediate consequences of known results (Theorems~\ref{thm:NRY}--\ref{thm:MR}, the monotonicity of the mean width, and the bodies of \cite[\S4]{MRTY}); we have not found them stated. Inequality~\eqref{eq:mwdiam} is classical, and Proposition~\ref{prop:families} consists of elementary computations.
 
 The proof of Theorem~\ref{thm:main} has two halves that meet in the same extremal bodies. The Steiner point is the mean support point. If the outer normal $v$ makes an angle $\psi$ with $e_1$ and $v=\cos\psi\,e_1+\sin\psi\,\omega$, the height of the support point in the direction $v$ is determined by the cross-sections in the direction $\omega$, and averaging over $\psi$ gives an exact formula for $s_1$ in terms of the derivatives of $t\mapsto h_{K_t}(\omega)$ (Theorem~\ref{thm:section}). Pairing $\omega$ with $-\omega$ shows that only the pairs $(\omega,t)$ at which $w_\omega$ increases can push $s_1$ above $\frac12$, and these have $t\le T$. For the centroid we show that the volume of the cross-sections cannot decrease faster than $(T-t)^{d-2}$ before $T$ (Corollary~\ref{cor:decay}), which places the centroid at height at least $\frac Td$. Thin wedges over an edge make both halves sharp at once. For the boundary centroid the analogous decay estimate is not available for $d\ge3$, and this is where Problem~\ref{prob:MLB} remains open.
 
@@ -353,7 +353,7 @@ Then $s_1=\int_{\Sp}\int_0^1\Psi(\omega,t)\dd t\dd\sip(\omega)$, $0<\Psi(\omega,
 The measure $\sip$ is invariant under $\omega\mapsto-\omega$, so \eqref{eq:section} remains true if $G'_\omega$ is replaced by $G'_{-\omega}$; averaging the two formulas gives the first claim. The bounds $0<\Psi<1$ hold because $0<\Phi_d<1$. Where both derivatives exist, $w'_\omega(t)=G'_\omega(t)+G'_{-\omega}(t)$. If $a+b\le0$, then $\Phi_d(b)\le\Phi_d(-a)=1-\Phi_d(a)$ because $\Phi_d$ is increasing, so $\Phi_d(a)+\Phi_d(b)\le1$.
 \end{proof}
 
-\begin{proposition}[the Steiner point and the largest peak time]\label{prop:steiner}
+\begin{proposition}[the Steiner point and the peak times]\label{prop:steiner}
 For every normalized convex body $K\subset\R^d$, $d\ge2$,
 \[
 s_1\le\frac{1+T}2,
@@ -374,7 +374,7 @@ By Lemma~\ref{lem:concave}(a),(b), for each $\omega$ the section $\{t:(\omega,t)
 \[
 s_1\le\frac12+\frac12\int_{\Sp}\tau(\omega)\dd\sip(\omega).
 \]
-For $d=2$ the right-hand side equals $\frac{1+T}2$, since $\tau(e_2)=\tau(-e_2)$. For $d\ge3$ it can be much smaller than $\frac{1+T}2$: if $0<r<1$, $B_r$ is the ball of radius $r$ centred at $0$ in $e_1^\perp$ and $K=\conv\bigl(B_r\cup(e_1+[-e_2,e_2])\bigr)$, then $K_t=(1-t)B_r+t[-e_2,e_2]$ and $w_\omega(t)=2(1-t)r+2t|\ip\omega{e_2}|$, so $T=1$, while $\int_{\Sp}\tau\dd\sip=\sip(\{|\ip\omega{e_2}|>r\})\to0$ as $r\to1$. The centroid bound of Proposition~\ref{prop:centroid}, on the other hand, involves the largest peak time, so we do not use this refinement.
+For $d=2$ the right-hand side equals $\frac{1+T}2$, since $\tau(e_2)=\tau(-e_2)$. For $d\ge3$ it can be much smaller than $\frac{1+T}2$: if $0<r<1$, $B_r$ is the ball of radius $r$ centred at $0$ in $e_1^\perp$ and $K=\conv\bigl(B_r\cup(e_1+[-e_2,e_2])\bigr)$, then $K_t=(1-t)B_r+t[-e_2,e_2]$ and $w_\omega(t)=2(1-t)r+2t|\ip\omega{e_2}|$, so $T=1$, while $\int_{\Sp}\tau\dd\sip=\sip(\{|\ip\omega{e_2}|>r\})\to0$ as $r\to1$. The centroid bound of Proposition~\ref{prop:centroid}, on the other hand, involves the supremum of the peak times over all directions, not their average, so we do not use this refinement.
 \end{remark}
 
 \section{Volumes of cross-sections and the centroid}\label{sec:centroid}
@@ -703,7 +703,7 @@ Since $0\le E_1\le E_0$ and $0<I_1\le I_0$,
 \]
 because $\ell(1)\le1$ and $J_1\le\frac12$. Since $c(\partial K_\eps)$ is an average of points of $K_\eps$, its $z$-component lies in $[0,\eps^2]$; so does that of $c(K_\eps)$.
 
-The segment $S=[0,e_1]$ lies in $K_\eps$, and the point $(t,0,0)\in S$ is at distance at most $(n\eps^2+\eps^4)^{1/2}=\delta_\eps$ from $(t,y,z)\in K_\eps$. Hence $h_S\le h_{K_\eps}\le h_S+\delta_\eps$ on $S^{d-1}$, which gives the bounds for $w_{K_\eps}$ (note $w_S(u)=|u_1|$), for the diameter, and $R(K_\eps)\le\frac12+\delta_\eps$, since $K_\eps$ lies in the ball of radius $\frac12+\delta_\eps$ about $\frac12e_1$; and $R(K_\eps)\ge R(S)=\frac12$. The limits follow: $|c(K_\eps)-c(\partial K_\eps)|$ differs from $|\ip{c(K_\eps)-c(\partial K_\eps)}{e_1}|$ by at most $\eps^2$, and $\wb(K_\eps)\to\int|u_1|\dd\sigma=\gamma_d$.
+The segment $S=[0,e_1]$ lies in $K_\eps$, and the point $(t,0,0)\in S$ is at distance at most $(n\eps^2+\eps^4)^{1/2}=\delta_\eps$ from $(t,y,z)\in K_\eps$. Hence $h_S\le h_{K_\eps}\le h_S+\delta_\eps$ on $S^{d-1}$, which gives the bounds for $w_{K_\eps}$ (note $w_S(u)=|u_1|$), for the diameter, and $R(K_\eps)\le\frac12+\delta_\eps$, since $K_\eps$ lies in the ball of radius $\frac12+\delta_\eps$ about $\frac12e_1$; and $R(K_\eps)\ge R(S)=\frac12$. The limits follow: $|c(K_\eps)-c(\partial K_\eps)|$ differs from $|\ip{c(K_\eps)-c(\partial K_\eps)}{e_1}|$ by at most $\eps^2$, the latter tends to $|f_d(\ell)|$, and $|f_d(\ell)|=f_d(\ell)$ because $I_1^2\le I_0I_2$ by the Cauchy--Schwarz inequality; finally $\wb(K_\eps)\to\int|u_1|\dd\sigma=\gamma_d$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:MR}]
@@ -769,9 +769,9 @@ All the bodies in (a), (b), (d), (e) lie within Hausdorff distance $O(\eps)$ of 
 
 (c) The point reflection that preserves $K$ fixes $c(K)$ and $c(\partial K)$ by Lemma~\ref{lem:equiv}, so both are the centre of $K$.
 
-(d) In the coordinates $(y,z)$ of $e_1^\perp$, the section of $T_\eps$ at height $t$ is $(1-t)[(-\eps,0),(\eps,0)]+t[(0,0),(0,\eps^2)]=[-\eps(1-t),\eps(1-t)]\times[0,\eps^2t]$, so $T_\eps$ is the body $K_\eps$ of Proposition~\ref{prop:flat} with $d=3$ and $\lambda=0$. For $\ell_0=1-t$, $I_j=\frac1{(j+1)(j+2)}$ and $f_3(\ell_0)=\frac12-\frac13=\frac16$, so $q(T_\eps)\to\frac13$. For a tetrahedron $T$ with vertices $v_1,\dots,v_4$ let $F_i$ be the facet opposite $v_i$, $a_i$ its area, $\mu_i=a_i/\sum_ka_k$, and $V=\sum_jv_j$. Then $c(T)=V/4$, $c(F_i)=(V-v_i)/3$ and $c(\partial T)=\sum_i\mu_ic(F_i)=(V-\sum_i\mu_iv_i)/3$. With $t_i=\ip{v_i}u$ and $\bar t=\sum_it_i$,
+(d) In the coordinates $(y,z)$ of $e_1^\perp$, the section of $T_\eps$ at height $t$ is $(1-t)[(-\eps,0),(\eps,0)]+t[(0,0),(0,\eps^2)]=[-\eps(1-t),\eps(1-t)]\times[0,\eps^2t]$, so $T_\eps$ is the body $K_\eps$ of Proposition~\ref{prop:flat} with $d=3$ and $\lambda=0$. For $\ell_0=1-t$, $I_j=\frac1{(j+1)(j+2)}$ and $f_3(\ell_0)=\frac12-\frac13=\frac16$, so $q(T_\eps)\to\frac13$. For a tetrahedron $T$ with vertices $v_1,\dots,v_4$ let $F_i$ be the facet opposite $v_i$, $a_i$ its area, $\mu_i=a_i/\sum_ka_k$, and $V=\sum_jv_j$. Then $c(T)=V/4$, $c(F_i)=(V-v_i)/3$ and $c(\partial T)=\sum_i\mu_ic(F_i)=(V-\sum_i\mu_iv_i)/3$. With $t_i=\ip{v_i}u$ and $t_\Sigma=\sum_it_i$,
 \[
-\ip{c(T)-c(\partial T)}u=-\frac{\bar t}{12}+\frac13\sum_i\mu_it_i.
+\ip{c(T)-c(\partial T)}u=-\frac{t_\Sigma}{12}+\frac13\sum_i\mu_it_i.
 \]
 The divergence theorem applied to constant vector fields gives $\sum_ia_in_i=0$, where $n_i$ is the outer unit normal of $F_i$; hence $a_i\le\sum_{k\ne i}a_k$ and $\mu_i\le\frac12$. If $t_{(1)}\le\dots\le t_{(4)}$ are the ordered values of the $t_i$, weights $\mu_i\in[0,\frac12]$ with sum $1$ give $\frac{t_{(1)}+t_{(2)}}2\le\sum_i\mu_it_i\le\frac{t_{(3)}+t_{(4)}}2$, hence
 \[
@@ -782,7 +782,7 @@ Taking $u$ in the direction of $c(T)-c(\partial T)$ and using \eqref{eq:mwdiam},
 (e) This is the proof of Theorem~\ref{thm:mw}(i) for $d=3$; $D_3/\gamma_3=2D_3$.
 \end{proof}
 
-Thus thin cones and double cones are far from extremal for the mean width in $\R^3$: the extremal bodies of Theorem~\ref{thm:mw} have two scales, thickness $\eps$ and flatness $\eps^2$, and they are the extremal bodies for the diameter found in \cite[\S4]{MRTY}.
+Thus thin cones and double cones are far from extremal for the mean width in $\R^3$: the bodies that approach the supremum in Theorem~\ref{thm:mw} have two scales, thickness $\eps$ and flatness $\eps^2$, and they are the extremal bodies for the diameter found in \cite[\S4]{MRTY}.
 
 \section{Numerical evidence}\label{sec:numerics}
 The computations below were made with a short single-threaded script (\texttt{code/numerics.py}, which accompanies the source of this paper). They are evidence only; no statement of the paper depends on them. The polytope computations use exact formulas (the vertex formula of Section~\ref{sec:notation} with normal cones computed from facet normals, closed-form arc integrals for \eqref{eq:section}, and the fact that the widths of the sections of a polytope are affine in $t$ between consecutive vertex levels, which makes $T$ and $T^+$ computable exactly), so the discrepancies reported are rounding errors.
@@ -860,6 +860,9 @@ P.~R. Scott, \emph{Centre of gravity and circumcentre of a convex body in the pl
 
 \bibitem{Sh66}
 G.~C. Shephard, \emph{The Steiner point of a convex polytope}, Canad. J. Math. \textbf{18} (1966), 1294--1300.
+
+\bibitem{Sh68}
+G.~C. Shephard, \emph{A uniqueness theorem for the Steiner point of a convex region}, J. London Math. Soc. \textbf{43} (1968), 439--444.
 
 \end{thebibliography}
 

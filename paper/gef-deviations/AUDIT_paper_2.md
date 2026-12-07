@@ -302,3 +302,67 @@ by
 
 VERDICT: PASS WITH MINOR REVISIONS — required R1 (mention the unconditional bound of [GN19, §8.5] and correct the three novelty
 sentences of §1.3), R2 (closed square [0,ρ]² in Lemma 3.4(b)), R3 (exact Gershgorin threshold sentence in §6); optional O1–O8.
+
+## Re-review (round 1)
+Checked 2026-12-07, 19:06–19:10 UTC. Inputs: `REVISIONS.md` (Round 1); the pre-round source `/tmp/gd_before_rev.tex` (md5
+55084d3c5b3480d07de07b2d683b2145, the version audited above); the new `main.tex` (md5 f81b998390fdf66ea031b1971e4ecbe0) and
+`main.pdf` (md5 48053ab65985d50d79e9817c9150e933). All three hashes were confirmed. `AUDIT_paper_1.md` was not read.
+
+**Diff.** 16 lines changed, each a one-line replacement. Nothing else changed: theorem statements, proofs (apart from notation in
+Lemma 3.4(b)), the acknowledgment block and the bibliography are untouched.
+
+**1. [GN19, §8.5] (my R1 merged with auditor 1's R5).** All inequality directions are correct.
+- Offord paragraph (l. 177). "Non-trivial only for t ≫ r² log r" is right: λ² must dominate r² log² r, so λ ≫ r log r, and
+  t = rλ.
+- Conditional-bounds paragraph (l. 183).
+  - P{|n̄(r,φ)| ≥ λ} ≤ exp(−Cλ²/‖∇φ‖²_{L²} + O(r² log² r)) is exactly the GN19 statement (source lines 2875–2877).
+  - "Can be derived from their proof of [GN19, Theorem 8]" is correct. The source says "from our proof of Theorem
+    \ref{thm:devs_in_emp_meas}", and under the global `thm` counter that label is Theorem 8 (Theorems 1–9 mapped to labels).
+  - "It gives no lower bounds" is correct.
+  - At λ = cr²: P{±r n̄ > cr³} ≤ P{|n̄| ≥ cr²} ≤ exp(−Cc²r⁴/‖∇h‖² + O(r² log² r)), an upper bound of the stated order.
+- "What is new" (l. 187).
+  - "The latter is weaker than Corollary 3.6 for t ≪ r³" is correct. Corollary 3.6 gives −log P_± ≥ (4/A_± − δ)r²λ, the GN19
+    bound gives −log P_± ≥ Cλ²/‖∇h‖² − O(r² log² r), and Cλ² ≪ r²λ when λ = t/r ≪ r².
+  - The second sentence ("follows from the bound stated in [GN19, §8.5]") is correct; "without proof" is said in the paragraph
+    above.
+- §5.5 (l. 707).
+  - −log P_± ≥ Cλ²/‖∇h‖² − O(r² log² r) is the correct consequence. It exceeds the linear bound (4/A_± − δ)r²λ when λ ≫ r², so
+    "This is not sharp there" is supported.
+  - The Krishnapur remark stays marked as relying on [Kri06] ("which we have not re-proved").
+  - `\S\ref{sec:known}` resolves to §1.3.
+- Problem 7.3 (l. 743). "At least of order cr⁴ (Corollary 3.6), and at least of order c²r⁴ if one uses the remark in
+  [GN19, §8.5], which is stated there without proof" has the correct direction. "For t ≫ r³, [GN19, §8.5] and Remark 5.1 give
+  upper bounds for the probabilities" is correct.
+
+**2. Lemma 3.4(b).**
+- My R2 appears verbatim (l. 354).
+- Auditor 1's rename is consistent: w_M → w_N and C^M → C^N (l. 350, 362). M now denotes only the open-mapping constant
+  (c_L := M^{−2}).
+
+**3. §6 (l. 730).** The threshold 3.1662866… is correct (30-digit computation, main audit). The added "for the square lattices
+LZ²" and "no uniform positive lower bound" are correct and more precise than my R3.
+
+**4. Krishnapur's γ → τ (l. 185, 710) and Problem 7.2 (l. 739).**
+- The rename is complete: no Krishnapur γ is left, and τ is not used elsewhere. The statement is otherwise unchanged.
+- Problem 7.2: L(κ)² = max{9, 2 log(144R₀⁴G²/κ²)} = 4 log(1/κ) + O(1), so L(κ)² ~ 4 log(1/κ) is correct (the old
+  L ≈ √(2 log(1/κ)) was off by a factor √2).
+
+**5. Optional edits.** All correct:
+- abstract, "Moreover" (l. 61);
+- Remark 1.5, "4π/(3.17A_±) ≥ 0.991·4/A_±" (π/3.17 = 0.99104), and my O2 verbatim (l. 162);
+- my O1 (l. 95), O5 (l. 194) and O8 (l. 710) verbatim;
+- §1.3, "except for the crude consequence of [Kri06] in Remark 5.1" (l. 185).
+
+**Build and metadata.**
+- Three pdflatex passes in `/tmp/audit2_rr/build`: exit code 0. The log has no warning (only package banners), no undefined
+  reference and no overfull or underfull box. 17 pages.
+- Committed PDF versus rebuild: same size (506432 bytes) and identical `pdftotext -layout` output. The 70 differing bytes are all
+  in `/CreationDate`, `/ModDate` and `/ID`, so the committed PDF matches the source.
+- `pdfinfo`: Title unchanged; Author "Curated by Paata Ivanisvili"; Creator and Producer empty.
+- The `\author` line is unchanged. The acknowledgment block (the required line, a blank line, `\begin{thebibliography}`) is
+  identical to the pre-round source. The inserted text contains no company or product name.
+
+Optional, cosmetic: the paragraph header "Conditional deviation inequalities." (l. 179) now also covers the unconditional bound of
+[GN19, §8.5]; it could read "Deviation inequalities of Ghosh and Nishry."
+
+VERDICT (round 1): PASS.
