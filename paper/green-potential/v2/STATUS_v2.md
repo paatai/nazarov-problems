@@ -107,4 +107,11 @@ conditional, like Theorem D, on Prop. 7.3. The constructor_B numbers are in the 
   numbers require; the beyond-the-list items (Lemma 8.18, Cor. 8.19, §9 remarks) VALID; clean build, PDF current, metadata fine. Required: R1
   (l. 1299) add a sentence showing that the first weight of Theorem C is not doubling (its second weight sin²(θ/2) is doubling; for J = [δ, 3δ],
   w(2J)/w(J) grows like log(e/δ); text and proof in the report). Optional O1–O3. Paper audit 2 of v2 pending.
+- 2026-12-07 05:05 PT: v2 paper audit 2 finished (`AUDIT_v2_paper_2.md`): **PASS WITH MINOR REVISIONS** — Theorem F's proof correct (core re-derived
+  independently; every constant incl. the roundings rechecked; cone bounds confirmed numerically at N = 13); Lemma 8.18, Cor. 8.19 and the new
+  §1/§9 passages valid; diff against v1 clean; build and metadata exact. Required R1 = audit 1's R1 (first weight of Theorem C not doubling).
+- 2026-12-07 05:05 PT: **R1 applied by the coordinator** (both audits' required change, with audit 2's proof text, after "The weights of Theorem D vanish on
+  intervals, so they are not doubling." at l. 1299: for J = [δ, 3δ], ∫_{2J}w ≥ ¼m(δ) and ∫_J w ≤ 7m(δ)³, so the doubling ratio is ≥ (1/28)log(e/δ));
+  optional items not applied. Clean three-pass build (no warnings, undefined references or boxes), 27 pp., metadata unchanged.
+  main.tex md5 526c642538e4934b8cb488f3ba6422d6, main.pdf md5 518846a0925decd05078b2e4bde9fc1d. Round-1 confirmations requested from both v2 auditors.
 

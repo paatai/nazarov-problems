@@ -1,20 +1,27 @@
 # Paper audit 2 of version 2 — `paper/green-potential/v2/main.tex` / `main.pdf`
 
-Auditor: PAPER AUDITOR 2 (independent referee). Started 2026-12-07 12:31 UTC.
+Auditor: PAPER AUDITOR 2 (independent referee). Started 2026-12-07 12:31 UTC (run creation time); finished 13:04 UTC.
 
-Audited files (md5 checked at start):
+Audited files (md5 checked at the start and again at the end, unchanged):
 - `v2/main.tex` bfa0f930d2ac55669db1fbe68071caaf (1350 lines)
 - `v2/main.pdf` bfa569d3a79c32b423d45a05aa0e291c (27 pp.)
 - v1 for comparison: `../main.tex` a4c64725207ee0f67f8387c6a9cbc71e, `../main.pdf` 69db8f08bf549512e0018b2c69854ac8
 
-Scratch: `v2/code_audit2/` (small scripts only).
+Scratch: `v2/code_audit2/` (small scripts only: `indep1.py`, `constants.py`, `cones_num.py`, `thmC_doubling.py`) and `/tmp`
+(build copy and diff output, removed at the end).
 
 ## Status
-In progress. Sections below are filled in as the audit proceeds.
+Complete. **Verdict: PASS WITH MINOR REVISIONS** — one required change (R1, a missing sentence in §9 on the pair of Theorem C and
+doubling) and optional changes O1–O4. The mathematics of Theorem F / Theorem 8.1, Lemmas 8.2–8.17, Lemma 8.18 and Corollary 8.19 is
+correct as written.
+
+Timeline (file times): `indep1.py` (the independent re-derivation of §1) last saved 12:39 UTC; `constants.py` (the line-by-line check
+of §2) last saved 12:46 UTC; first save of this file (§§1–2) 12:48 UTC; `cones_num.py` 12:52 UTC; `thmC_doubling.py` 13:03 UTC; final save
+13:04 UTC.
 
 ## 1. Independent re-derivation of the core of Theorem 8.1 (done before reading Lemmas 8.2–8.17)
 
-Done 12:31–13:05 UTC from §§1–7, the definition of U (ll. 870–885) and the statement of Theorem 8.1 only. Script:
+Done first, from §§1–7, the definition of U (ll. 870–886) and the statement of Theorem 8.1 (ll. 888–900) only. Script:
 `code_audit2/indep1.py`.
 
 **Geometry.** For n < m the gap between L_n and L_m is ≥ 2^{-n-1} − (25/128)8^{-n} ≥ 0.451·2^{-n}, larger than the sum of the
@@ -72,7 +79,7 @@ detailed constants are checked against the text in §2.
 
 ## 2. Line-by-line comparison with Lemmas 8.2–8.17
 
-Read 13:05–13:45 UTC. Every inequality was checked by hand. Every displayed constant was recomputed to 40 digits in
+Done after §1. Every inequality was checked by hand. Every displayed constant was recomputed to 40 digits in
 `code_audit2/constants.py` (44 checks, all pass). The boundary checks u_N|𝒟_N| ≤ (c_0³/512)108^{-N} and
 (2^N−1)·2ℓ_N < (c_0/2)12^{-N} were done in exact rational arithmetic for N < 400, because 2^N − 1 and 2^N agree to 40 digits for N > 133.
 The structure agrees with my re-derivation in §1. Where the text differs, it is more economical and its constants are the same or more
@@ -96,7 +103,7 @@ conservative.
   transfer loss; it is maximal at M = 2, with value 2.28442 ≤ 2.2845. The far part via Lemmas 8.4(ii)/8.5 is 2b_M + 8κ4^{-M}, with sum
   0.074951 ≤ 0.0750. Total 4.58402 ≤ 4.585. The closed set Γ = Φ(ℝ∖A_M) ∪ {1} and its disjointness from Λ (Lemma 8.7(iv)) are right. Correct.
 - **Prop. 8.10.**
-  - (a): the own dip gives 1/32.
+  - (a): the own dip gives 1/32 (H is unitary on L²(𝕋), and u_N·sup w = s_z/32 on the atom).
   - (b): the other copies; Σ_{M<N}2^{-M} + 4^NΣ_{M>N}8^{-M} = 1 − 2^{-N}(2 − 1/7) ≤ 1 ≤ 8/7.
   - (c): Λ₀ with the closed set Γ (accumulating only at 0, and Φ(0) = −1); distances ℓ_N/2, λ_N, 2^{-N-2}.
   - (d): the factor 2.
@@ -135,25 +142,178 @@ conservative.
 
   The conservative roundings 3.4·10^{-12} (verified value 3.51·10^{-12}) and 5.46·10^{-3} (exact 5.4653·10^{-3}) follow from the
   displayed numbers, as STATUS_v2 states. The four ratios in Theorem 8.1(iv) match. (8.3) and (8.5) use only z^0_1. Correct.
-- **Paragraph after Theorem 8.1 (l. 901).** Parts (i)–(iv) point to the right results. The dependence of (ii) on Prop. 7.3, and hence
+- **Paragraph after Theorem 8.1 (l. 902).** Parts (i)–(iv) point to the right results. The dependence of (ii) on Prop. 7.3, and hence
   on Theorem 6.3 (LSSU+L), is stated "exactly as in Theorem D". (iii) and (iv) are unconditional. This is fix F2.
 - **Sentence after Prop. 8.17 (l. 1216).** It describes the proof correctly. The actual range of the logarithmic integral is
   [4λ_Nε_N, ρλ_N/3]; "from λ_Nε_N to λ_N" is right up to constant factors.
 
+**Numerical evidence for the cone lemmas** (`code_audit2/cones_num.py`; evidence, not proof). Direct evaluation, at N = 13, of the
+Poisson extensions of U (all 8191 dips of copy 13, the A/B structure of copies 1–69, κ elsewhere; stable arctan formulas in coordinates
+(t − ẑ)/λ_N), of W and of V (Cantor measure at generation 12) and their gradients, at 375 points of the cones Ŝ_z of three atoms
+(k = 0, z = ½ exactly; k = 1 and k = 2, zeros of ℋω found by bisection), 25 radii from 4ε_N to ρ|G_z| and 5 angles. All the bounds used
+hold, with minimal margins: 𝒰 ≤ u_N + Ξ_Nη (factor 1.29); |∇𝒰| ≤ Ξ_N (2.0); |∇𝒲̃| ≥ ½(1−γ₁)λs_z/(πr²) (1.88);
+(16/25)λs_zη/(πr²) ≤ 𝒲̃ ≤ 3(1+γ₃)λs_zη/(πr²) (1.53, 2.94); |∇𝒱̃| ≥ θ_b(192/(625π))(9/2)^kλ^{-1} (75.7); 𝒱̃ ≤ (2/θ_d)P[V̂_N] (2.29);
+(16/25)(9/2)^kη/(πλ) ≤ P[V̂_N] ≤ C_up(9/2)^kη/(πλ) (21.5, 2.0·10^4). The actual ratios are 𝒱/𝒰 ≥ 140 and |∇𝒱|/|∇𝒰| ≥ 478 there.
+
 **Verdict on §8.1–8.6: correct as written. No required change.**
 
-## 3. Lemma 8.18 and Corollary 8.19 (beyond the verified list)
+## 3. Lemma 8.18, Corollary 8.19 and the other passages beyond the verified list
 
-(pending)
+All checked blind (from the text and §§1–8 of the paper only; I did not read `AUDIT_v2_paper_1.md`).
+
+**Lemma 8.18 (ll. 1220–1232): VALID as written.**
+- On ℝ, θ(t) = 2 arctan t − π, so θ'(t) = 2/(1+t²) ∈ [1,2] on [0,1]. T_N(J_z) ⊂ L_N ⊂ (0,1), so h ≤ 4λ_Nε_N ≤ 1.
+- f = 1_I is admissible in Definition 2.4 (l. 234: supremum over all f with ‖f‖_{L²(w^{-1})} ≤ 1). On I we have w = s_z/(2ε_N), since no
+  other smeared atom and no other copy meets I. So ‖f‖² ≤ ∫_I w^{-1}dm = (2ε_N/s_z)m(I).
+- Hf = f̃ − i f̂(0) (l. 232), so Re Hf = f̃ for real f; the term −i f̂(0) cannot cancel anything. For e^{iθ} ∉ I (closed),
+  f̃(e^{iθ}) = (1/2π)∫_{τ₁}^{τ₂}cot((θ−τ)/2)dτ with no principal value.
+- For e^{iθ} ∈ I' and τ ∈ [τ₁, τ₂]: 0 < (θ−τ)/2 ≤ h ≤ 1. Since x cot x decreases on (0, π), x cot x ≥ cot 1 = 0.642 > ½ on (0, 1], so
+  cot((θ−τ)/2) ≥ 1/(θ−τ).
+- ∫_{τ₁}^{τ₂}dτ/(θ−τ) = log(1 + h/(θ−τ₂)) ≥ log 2 for θ ≤ τ₂ + h.
+- ∫_{I'}|Hf|²(v+u₂)dm ≥ (log 2/2π)²∫_{I'}u₂dm, and m(I) = m(I') = h/(2π). The inequality follows. Only u₁, u₂ ≥ 0 is used.
+- This is the argument I predicted in §1. The sign question I raised there does not arise: I' lies on the side θ > τ, where f̃ > 0.
+
+**Remark after Lemma 8.18 (l. 1234): VALID.**
+- Φ^{-1}(I') ⊂ (ẑ+λ_Nε_N, ẑ+5λ_Nε_N] ⊂ D_ẑ, because 5ε_N ≤ (c_0/4)3^{-N} ⇔ (5c_0/4)3^{-N} ≤ 1. There U = u_N = ε_N/16. Against the
+  lemma this only needs B² ≥ (log 2/2π)²s_z/32, which holds.
+- For z = z^0_1 (s_z = 1), Φ^{-1}(I') ⊂ L_N ⊂ A_N. If u' ≥ N²λ_N on Φ(A_N), the lemma gives B² ≥ (log 2/2π)²N²λ_N/(2ε_N), and
+  λ_N/(2ε_N) = (8/c_0²)(9/8)^N. Correct.
+- m(Φ(A_N)) = ∫_{A_N}dt/(π(1+t²)) ≥ |A_N|/(2π), since A_N ⊂ (0,1). |A_N| = (9/8 + 2)λ_N = (25/8)λ_N. The A_N are pairwise disjoint
+  (Lemma 8.7). So u' ≤ C9^{-N} on Φ(A_N) for all N ≥ N₀ would give ∫u'^{-1}dm ≥ Σ(25/(16πC))(9/8)^N = ∞. Correct.
+- Total dip length (2^N − 1)(c_0/2)24^{-N} < (c_0/2)12^{-N}; verified in exact arithmetic. Correct.
+- The remark tacitly takes u' ≥ 0 integrable, as in the lemma (optional O2).
+
+**Definition of doubling (l. 1236).** Standard; the restriction m(J) ≤ ½ makes 2J an arc. A doubling weight cannot vanish on an arc
+(iterate the inequality), so "the weights of Theorem D vanish on intervals, so they are not doubling" (l. 1299) is right.
+
+**Corollary 8.19 (ll. 1239–1245): VALID as written.**
+- In angles, Ī' = [τ₂, τ₂+h], 3Ī' = [τ₂−h, τ₂+2h] ⊃ [τ₁, τ₂] = I, and 2(2Ī') = [τ₂−3h/2, τ₂+5h/2] ⊃ 3Ī'. Since m(2Ī') = h/π ≤ 1/π < ½,
+  the doubling inequality applies twice: ∫_Iμ dm ≤ C_d²∫_{I'}μ dm.
+- W = 0 on (ẑ+λε, ẑ+5λε]: the other smeared atoms of copy N are at distance ≥ 2c_0λ_N3^{-N} − λ_Nε_N > 5λ_Nε_N
+  (⇔ 2 > (6c_0/16)3^{-N}), and the other copies lie outside L_N.
+- Hence ∫_{I'}u'dm ≥ C_d^{-2}m(I)/(2ε_N). The lemma with u₁ = u₂ = u' and s_z = 1 gives C_d^{-2}/(2ε_N) ≤ (2π/log 2)²·2ε_N·B², i.e.
+  B² ≥ (log 2/2π)²/(4C_d²ε_N²) → ∞. Correct.
+- This is the side claim recorded in `AUDIT.md` ("no perturbation w + u of the pair of Theorem D can be doubling with H bounded"), and
+  the corollary states exactly that, with a complete proof.
+
+**Other new passages.**
+- l. 1247 (after Cor. 8.19): follows from Cor. 8.19. "Adding one function" means a nonnegative integrable function, as in the corollary
+  (optional O2).
+- l. 147 (the pointer of §1.3; the task's "l. 145"; the sentence is in the paragraph right after Theorem F): "Lemma 8.18 shows that it
+  must be small there" is accurate. The lemma bounds the mean of any admissible perturbation, on an arc next to each smeared atom of the
+  atom's own length, by O(ε_N/s_z)B². "The boundedness of H rests on Theorem D, and thus on [LSSU, L]" is accurate.
+- l. 1251: a correct summary of Theorems A and F, using (R4) ⊂ (R1)–(R3), (R5) as in v1 §1.3.
+- l. 1293: a correct description of the two failure mechanisms; it matches the proof of Prop. 8.17 and the sentence on l. 1216.
+- l. 1299: the Theorem B(ii) / Prop. 4.4 reduction is carried over from v1, now stated for counterexamples to (8.4). The statements on
+  Theorems D and F are correct ("the first weight of Theorem F is not doubling" follows from Cor. 8.19 and Theorem 8.1(ii)), and the
+  description of the obstruction is accurate. **But the paragraph says nothing about the pair of Theorem C** (see R1).
+- Problem 9.3 (ll. 1295–1297) states exactly the remaining open question (doubling weights: finiteness of ‖H₀‖, and (8.2), (8.3), (8.5),
+  (8.6)), as recorded under "Open" in `AUDIT.md`.
+
+**The pair of Theorem C and doubling (basis of R1).** The paper's counterexamples in which conditions fail outright are the pairs of
+Theorems C, D and F; Theorem E and Cor. 5.6 are quantitative and say nothing about Problem 9.3. The pair of Theorem C has
+(8.2), (8.3), (8.5), (8.6) all failing, w ≥ c_1 > 0, and v = sin²(θ/2), which is doubling (a power weight |θ|² near 0). If its first
+weight were doubling, Problem 9.3 would be answered (negatively, for those four conditions) inside the paper. It is not doubling, so
+Problem 9.3 is correctly open, but the paper never says so: the final paragraph of §9 (l. 1299), whose purpose is to "record what the
+results above say about Problem 9.3", treats Theorems D and F only, and the abstract and l. 161 ("We do not know whether any of
+(8.2)–(8.6) is necessary for doubling weights") rely on it. Proof that the first weight is not doubling (mine; checked by quadrature
+in `code_audit2/thmC_doubling.py` for δ = 2^{-3}, 2^{-7}, …, 2^{-39}: all three bounds below hold, and the ratio grows from 4.1 to
+25.2):
+
+Let 0 < δ ≤ 1/8, J = {e^{iθ}: δ ≤ θ ≤ 3δ}, so 2J = {e^{iθ}: 0 ≤ θ ≤ 4δ}, and write s = 1 − ρ, so that dν = m'(s)ds with
+m'(s) = (2s)^{-1}log(e/s)^{-3/2}.
+- Since |1−ρe^{iθ}|² = s² + 4ρ sin²(θ/2) ≥ 4ρθ²/π² for |θ| ≤ π, for s ≤ δ (so ρ ≥ 7/8) we get
+  ∫_{4δ≤θ≤π}P_ρ dm ≤ π/(16ρ) ≤ π/14. Hence ∫_{2J}P_ρ dm ≥ ½ − π/14 ≥ ¼, and ∫_{2J}w dm ≥ ¼ν(s ≤ δ) = ¼m(δ).
+- On J: P_ρ ≤ 3 for ρ ≤ ½; for ρ > ½, P_ρ ≤ 2s/(s² + 2δ²/π²) ≤ min(π²s/δ², 2/s). Moreover ∫_0^δ s m'(s)ds ≤ (δ/2)m(δ)³, and
+  ∫_δ^{1/2}s^{-1}m'(s)ds ≤ m(δ)³/δ + e²/2 (on [δ, e^{-2}] use s^{-2}L^{-3/2} ≤ −2(s^{-1}L^{-3/2})', valid for L = log(e/s) ≥ 3).
+  With m(J) = δ/π and |1+t|²/4 ≤ 1, ∫_J w dm ≤ (4 + e²)δ/π + (π/2 + 2/π)m(δ)³ ≤ 4δ + 3m(δ)³.
+- δ ≤ m(δ)³ for δ ≤ 1/8, since δ log(e/δ)^{3/2} increases there and equals 0.675 at δ = 1/8. Hence ∫_J w dm ≤ 7m(δ)³ and
+  ∫_{2J}w dm / ∫_J w dm ≥ 1/(28m(δ)²) = log(e/δ)/28, which is unbounded.
+
+Disclosure: I found this point while checking `STATUS_v2.md` near the end of this audit. The file had been updated during the audit
+and records that paper audit 1 makes the same required change. I did not read paper audit 1's report. The analysis and proof above are
+my own, and I agree that the addition is required.
 
 ## 4. Diff against version 1
 
-(pending)
+- `diff ../main.tex main.tex` gives exactly 14 hunks: 30a31,33 (three macros); 46c49 (abstract); 94c97 (numbering disclaimer);
+  138c141,147 (§1.3: new sentence, Theorem F, the paragraph after it); 146a156 (table row); 151c161 (summary); 156c166 (§1.4);
+  159c169 (§1.5); 847c857 (Remark 7.6); 853a864,1248 (new §8); 855a1251,1252 (new first paragraph of §9); 896,900c1293 and
+  902,903c1295,1296 (end of the remark after Cor. 9.2; Problems 8.3 and 8.4 replaced by Problem 9.3); 906c1299 (final paragraph).
+  This is exactly the change table of `STATUS_v2.md`.
+- Nothing verified is lost or altered. §§2–7 are word for word v1, except that Remark 7.6 replaces "(compare Problem 8.4)" by "; by
+  Theorem F, they can even be infinite" (correct). The statements of Theorems A–E are unchanged. Removed v1 text:
+  - Problems 8.3 and 8.4, now answered except for doubling weights;
+  - "would need a different mechanism; multi-scale constructions, like the Cantor pair, seem to be needed", superseded by Theorem F;
+  - from the final paragraph, the Prop. 4.2 sentence, still stated at Prop. 4.2 itself and vacuous for doubling weights;
+  - the perturbation idea marked "We have not carried this out", now carried out in §8.
+- Cross-references: §§1–7 keep their numbers (no new numbered environments or equations there; Theorem F uses the letter counter). §8 has
+  Theorem 8.1, Lemmas 8.2–8.8, Props. 8.9–8.11, Lemmas 8.12–8.13, Prop. 8.14, Lemmas 8.15–8.16, Prop. 8.17, Lemma 8.18, Cor. 8.19, as in
+  `STATUS_v2.md`. Old §8 is now §9 (Lemma 9.1, Cor. 9.2, Problem 9.3). In the aux file, thm:LSSU = 6.3, prop:gluedbounded = 7.3,
+  lem:cones = 7.4, prop:H0lower = 7.5, rem:Ebelow = 7.6. Every \ref resolves; there is no "??" in the PDF; §8 has no numbered equations,
+  and no label prob:84 / prob:R4 survives. Hard-coded numbers (ll. 95, 97, 106, 110, 894) all refer to [NTV97]: either cited, or covered
+  by the l. 97 disclaimer, which now also covers NTV's Theorems 8.2/8.3 versus the paper's statements 8.1, 8.2, …
+- The answer is stated exactly: abstract, ll. 141–147, l. 161 and l. 1251 say that (8.1) is necessary in every class and none of
+  (8.2)–(8.6) in any of (R1)–(R5) (Theorem A, plus Theorem F with (R4) ⊂ the others). Doubling weights remain open: abstract, last
+  sentence; l. 161; Problem 9.3. Problem 9.3 is exactly the "Open" item of `AUDIT.md`; its justification is incomplete only as in R1.
+- Conditional dependence, as for Theorem D: l. 147 "rests on Theorem D, and thus on [LSSU, L]"; l. 166 "rests on the same
+  characterization"; l. 902 "rests on Proposition 7.3, and hence on Theorem 6.3, exactly as in Theorem D", with (iii) and (iv)
+  unconditional.
+- Novelty: l. 166 "Theorems C, D, E and F are new as far as we can tell."
 
 ## 5. Build, metadata, writing rules
 
-(pending)
+- Build in `/tmp/build_v2a2` (a copy of `v2/main.tex`): three pdflatex passes (-interaction=nonstopmode -halt-on-error), all exit 0.
+  The final log has no warnings (the only match of "warning" is the banner line of the package infwarerr), no undefined or multiply
+  defined references, and no overfull or underfull boxes. Output: 27 pages, 569664 bytes.
+- The committed `v2/main.pdf` is current: byte-identical to the rebuild after removing /CreationDate, /ModDate and /ID, and the
+  pdftotext outputs are identical.
+- pdfinfo of `v2/main.pdf`:
+  - Title "On the necessity of the Green-potential conditions of Nazarov, Treil and Volberg for the two-weight Hilbert transform"
+    (unchanged from v1);
+  - Author "Curated by Paata Ivanisvili"; Creator and Producer empty;
+  - no metadata stream; 27 pages, letter.
+- Author line: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (l. 43) and `pdfauthor={Curated by Paata Ivanisvili}` (l. 7). The
+  title page and the running heads show exactly "Curated by Paata Ivanisvili", with no affiliation, address or e-mail.
+- Acknowledgment: l. 1302 is the prescribed acknowledgment sentence, identical to v1 l. 909 (not in the diff). It is still the last line
+  before the bibliography, and it is the only place where any company or product name occurs. A case-insensitive scan of `main.tex` and
+  of the PDF text found nothing else; the scan covered company, laboratory and product names, e-mail domains and "@", and its only false
+  positives were "Bellman".
+- Cleanup: `/tmp/build_v2a2` and `/tmp/v1v2.diff` removed. No auxiliary files in `v2/`. The md5s of v1 and v2 `main.tex`/`main.pdf` are
+  unchanged at the end.
 
 ## Verdict
 
-(pending)
+**PASS WITH MINOR REVISIONS.**
+
+Theorem F and its proof (Theorem 8.1, Lemmas 8.2–8.17) are correct. I re-derived them independently, checked every constant (including
+the roundings 3.4·10⁻¹² and 5.46·10⁻³), and confirmed the cone estimates numerically. Lemma 8.18, its remark, the doubling definition,
+Corollary 8.19 and the new §1/§9 statements are valid. The diff against v1 is clean, the dependence on Prop. 7.3 is stated as for
+Theorem D, and the novelty wording is right. The build is clean, the PDF is current, and the metadata, author line and acknowledgment are
+exact.
+
+**Required.**
+- **R1 (l. 1299).** In the final paragraph of §9, after "The weights of Theorem~\ref{thm:D} vanish on intervals, so they are not
+  doubling.", add that the first weight of Theorem C is not doubling. Its pair fails (8.2), (8.3), (8.5), (8.6) with a doubling
+  second weight, so without this sentence Problem 9.3 (and l. 161) is not justified against the paper's own Theorem C. Suggested
+  text (the constants are proved in §3 above):
+
+  > The second weight of Theorem~\ref{thm:C} is doubling, but the first is not. Let $0<\delta\le\frac18$ and
+  > $J=\{e^{i\theta}:\delta\le\theta\le3\delta\}$, so that $2J=\{e^{i\theta}:0\le\theta\le4\delta\}$, and write $s=1-\rho$. Since
+  > $|1-\rho e^{i\theta}|^2\ge4\rho\theta^2/\pi^2$ for $|\theta|\le\pi$, every $P_\rho$ with $s\le\delta$ satisfies
+  > $\int_{2J}P_\rho\,dm\ge\frac12-\frac\pi{14}\ge\frac14$, so $\int_{2J}w\,dm\ge\frac14m(\delta)$. On $J$ we have $P_\rho\le3$ for
+  > $\rho\le\frac12$ and $P_\rho\le\min(\pi^2s/\delta^2,2/s)$ for $\rho>\frac12$; since $d\nu=m'(s)\,ds$ with
+  > $m'(s)=\frac1{2s}\log^{-3/2}(e/s)$, this gives $\int_Jw\,dm\le4\delta+3m(\delta)^3\le7m(\delta)^3$. Hence
+  > $\int_{2J}w\,dm\ge\frac1{28}\log\frac e\delta\int_Jw\,dm$.
+
+  Any equivalent wording or proof (for example the one in paper audit 1's report) is acceptable.
+
+**Optional.**
+- **O1 (l. 166).** After the inserted sentence on Theorem F, "Heuristically, (8.4) fails for this pair …" could be read as referring to
+  the pair of Theorem F. Write "for the pair of Theorem D", or move the inserted sentence after the heuristic one.
+- **O2 (ll. 1234, 1247, 1299).** For precision: "an integrable u' ≥ 0" in the remark after Lemma 8.18, and "adding one nonnegative
+  integrable function" in l. 1247 and l. 1299 (these are the hypotheses of Lemma 8.18 and Cor. 8.19).
+- **O3 (ll. 49, 147, 866).** "Step function": U has countably many steps, accumulating at 0 (that is, at −1 ∈ 𝕋). "Piecewise constant
+  function" would be more precise.
+- **O4 (l. 106, unchanged v1 text).** "In Section~8 they consider" could become "In~\cite[Section~8]{NTV97} they consider", since the
+  paper now has its own Section 8 with statements numbered 8.x. It may also be left as is.
