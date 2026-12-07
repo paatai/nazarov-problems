@@ -484,7 +484,7 @@ Finished 2026-12-07 08:26 UTC (VM clock).
 ## Re-review (round 1)
 
 Re-reviewed version: `main.tex` md5 a4c64725207ee0f67f8387c6a9cbc71e, `main.pdf` md5 69db8f08bf549512e0018b2c69854ac8 (19 pp.).
-Started 2026-12-07 08:50 UTC (VM clock). Status: **in progress**.
+Started 2026-12-07 08:50 UTC (VM clock). Status: **complete**. Verdict: **PASS**.
 
 ### A. The two strengthenings: my derivations, written before reading the new text in `main.tex`
 
@@ -517,3 +517,157 @@ derivations below are complete in themselves.)
     nonzero weights. By monotone convergence, \((H_0^\epsilon f,g)\to(H_0f,g)\).
   - Hence each constant exceeds \(C\) for small \(\epsilon\).
 - The weights \(w+\epsilon\), \(v+\epsilon\) are bounded and \(\ge\epsilon\), so they are in (R4). **S2 is correct.**
+
+### B. Comparison with the revised text
+
+- **S1 (new ll. 355, 359).** The proof is exactly my derivation:
+  - \(Hf=\tilde f-i\hat f(0)\), the integral without principal value on \(J\), \(|\cot\frac{\theta-\tau}2-i|=|\sin\frac{\theta-\tau}2|^{-1}\le2/d\), and then (2.2).
+  - The normalization is right: \(\frac1{2\pi}\int|f|\,d\tau=\|f\|_{L^1(m)}\).
+  - The statement now says that \(\dist\) is Euclidean distance in \(\mathbb C\), which is what the proof uses.
+  - The \(H_0\) bound \(8\pi/d^2\) is unchanged. The only other use of Prop. 4.2 (l. 906, the supports cannot lie in disjoint closed arcs)
+    is qualitative.
+  - **Verdict: VALID.**
+- **S2 (Remark 7.6, new ll. 846–853; clause at l. 138).** Every step coincides with my derivation:
+  - the splitting \(f_1\), \(f_2\) and the norm bounds;
+  - unitarity of \(H\);
+  - the displayed bound \((\|H\|^2+\epsilon\|w\|_\infty)^{1/2}+(\epsilon(\|v\|_\infty+\epsilon))^{1/2}\);
+  - the unchanged derivatives \(w'\), \(v'\) for (8.2) and (8.3);
+  - admissibility and monotone convergence for \(\|H_0\|\);
+  - the lower-limit argument, applied to the pairs of the proof of Theorem E.
+
+  The monotone convergence implicitly uses \(w(z),v(z)>0\) on \(\D\), which holds for nonzero weights. "In particular, also in (R4)" is
+  right, since bounded weights that are bounded below satisfy \(w^{\pm1},v^{\pm1}\in L^1\). "With \(B+1\) in place of \(B\)" is right, because the
+  limit of the norm bound is \(\|H\|\le B\). The clause at l. 138 says no more than the remark.
+  - **Verdict: VALID.**
+
+### C. Required changes of both audits
+
+Each was checked against the word-level diff of the audited file (md5 383f2998…, from the repository history, read-only) and the new
+file. The changed lines are exactly those listed in `REVISIONS.md`: 46, 94, 100, 103, 107, 111, 138, 156, 231, 355, 359, 533, 612, 693, 723,
+843, the new ll. 846–853, and the bibliography lines 926 and 929. Nothing else changed.
+
+- **My R2 (l. 100):** "preceding paragraph". Applied correctly.
+- **My R1 merged with audit 1's R2 (ll. 103, 107, 231), checked against `data/src/P011/main.tex`.**
+  - The introduction is the source's section 0 (TeX ll. 83–422).
+  - It states the equivalence with \(M_v^{1/2}T_\sigma M_w^{1/2}\) for the Haar multipliers, uniformly in \(\sigma\) (ll. 233–247).
+  - It also states it for the positive operator \(T_0\), in Theorem 0.2(4) (ll. 348–350): "\(T_0\) is bounded from \(L^2(w^{-1})\) to \(L^2(v)\), or,
+    equivalently, the operator \(M_v^{1/2}T_0M_w^{1/2}\) is bounded in \(L^2\)". Naming both \(T_\sigma\) and \(T_0\) is therefore accurate, and more
+    complete than either audit's text.
+  - Section 8 begins "operator \(H\) (defined first on trigonometric polynomials)" (ll. 1971–1972). It uses the notation
+    "\(H\) … from \(L^2(w^{-1})\) to \(L^2(v)\)" (ll. 2013, 2083) and never writes \(M_v\) or \(M_w\).
+  - The proof of Theorem 8.2 uses continuous real-valued \(f,g\) (l. 2120).
+  - The new l. 103 states exactly this. It presents the \(H\)-version as the paper's transcription ("For \(H\) the formulation of their
+    introduction becomes …").
+  - At l. 107, both trigonometric polynomials and continuous functions are dense subsets of \(L^2(w^{-1})\) when \(w^{-1}\in L^1\) (they
+    contain the trigonometric polynomials and are bounded), so "is the same as boundedness on \(L^2(w^{-1})\) (Lemma 2.5)" is correct.
+  - L. 231 is consistent with l. 103.
+  - **Applied correctly and completely.**
+- **Consequential change in Remark 5.5 (l. 533).** "Since \(w^{-1}\in L^\infty\), trigonometric polynomials and continuous functions belong to
+  \(L^2(w^{-1})\), so \(H\) is bounded on them; this is the setting of [NTV97, Section 8] described in (R3)." Correct.
+- **Audit 1's R1 (l. 111).** "(R4) ⊂ (R3), (R4) ⊂ (R5), (R5) ⊂ (R2); in (R3) \(w>0\) a.e., while no condition is imposed on \(v\)." I checked
+  each claim:
+  - \(w^{-1}\in L^1\) gives (R3);
+  - \(|\log x|\le x+x^{-1}\) gives (R4) ⊂ (R5);
+  - \(\log w,\log v\in L^1\) forces \(w,v>0\) a.e.;
+  - \(w^{-1}\in L^1\) forces \(w>0\) a.e., and (R3) constrains \(v\) only by being a weight.
+
+  The inclusions that remain in use are now all true. The table (ll. 140–148) is still right:
+  - Theorem C is in (R3) since \(w\ge c_1\), and in (R2) since \(v>0\) off \(t=1\);
+  - Theorem D is not in (R3) or (R4), because its \(w\) vanishes on a set of positive measure, so \(w^{-1}\notin L^1\);
+  - Theorem D is not in (R2) or (R5) for the same reason.
+
+  The summary (l. 151) and Problem 8.3 (l. 899) do not use the false inclusion. **Applied correctly.**
+
+### D. Optional changes (other than S1, S2)
+
+- **L. 46 (abstract).**
+  - "…none of the other conditions is, the condition on \(H_0\) for weights that may vanish on sets of positive measure" is correct, though
+    slightly elliptical, and consistent with the rest of the abstract.
+  - "Lacey, Sawyer, Shen and Uriarte-Tuero, completed by Lacey" is correct. The same wording is used at ll. 156 and 612.
+- **L. 94.** "The tags (8.1)–(8.6) always denote the conditions above; they are unrelated to Lemma 8.1, Corollary 8.2 and Problems 8.3 and
+  8.4". The labels render as these numbers in the PDF. Correct.
+- **L. 533.** The reasons for \(\log w,\log v\in L^1\) are right:
+  - \(\log c_1\le\log w\le w\);
+  - \(\log v\le0\) because \(v\le1\);
+  - \(\int\log v\,dm=2\int\log|1-t|\,dm-\log4=-2\log2\), using Jensen, \(\int\log|1-t|\,dm=0\).
+- **L. 693.** \(W_N\le1/(2\eps_N)\), because the \(J_z\) are disjoint and \(s_z\le1\); \(V_N\le1/(2\eps_N)\), because \(\omega(\R)=1\). Correct.
+- **L. 723.** Under \(y=T_nt\) with \(dy=8^{-n}dt\), \(T_nx-T_nt=8^{-n}(x-t)\), and symmetric truncations correspond. So
+  \(\Hl(\varphi\widehat W_n)(T_nx)=\Hl((\varphi\circ T_n)W_n)(x)\), and both squared norms acquire the factor \(8^{-n}\). Correct.
+- **L. 843.** \(\|\widehat W_N\|_1\|\widehat V_N\|_1\le\frac958^{-N}\cdot8^{-N}=\frac9564^{-N}<1\). Correct.
+- **Ll. 926, 929.** arXiv:1201.4319v11 and 1001.4043v7. The arXiv abstract pages (fetched to `/tmp`) list v11 and v7 as the latest versions,
+  and these are the versions whose sources I checked in round 1 (`t:main` = Theorem 1.3, `t.example` = Theorem 10.1). Correct.
+
+None of these adds a claim beyond what is stated and verified above.
+
+### E. Declined items
+
+- **My O4 ((G2): "at most one").** The reason given is sound. The text is correct as written, only finiteness of \(C_\sigma\) matters, and
+  changing it would alter constants reproduced by `check_constants.py` and recorded in `STATUS.md`.
+- **Audit 1's O2 (exponent \(Q^{5/2}\)).** The reason given is sound. The exponent plays no role, and the proof is reused verbatim in
+  Prop. 4.4.
+
+### F. Build, metadata, writing rule, hygiene
+
+- **Build.** Three `pdflatex` passes of the new `main.tex` in `/tmp`.
+  - The pass-3 log has no warnings, no undefined references or citations, and no over- or underfull boxes. The PDF has 19 pages and
+    484 890 bytes.
+  - The rebuild equals the committed `main.pdf` byte-for-byte after removing `/CreationDate`, `/ModDate` and `/ID`, and the `pdftotext`
+    outputs are identical. **The committed PDF is current.**
+  - Auxiliary files were removed (all in `/tmp`).
+- **Metadata (`pdfinfo` of the committed PDF).** Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty.
+- **Author line.** It is unchanged (`\author{\NoCaseChange{…}}`, l. 40) and renders uncapitalized.
+- **Writing rule.** The acknowledgment (l. 909) is unchanged from the audited file (diff). A name scan of `main.tex` and the PDF text finds
+  no other company, AI-lab or product name.
+- **Hygiene.** No files were added to the paper directory except `REVISIONS.md`, and no third-party sources are in the repository.
+
+### G. Constants
+
+`code/` is unchanged between the audited and the revised commit. `code/check_constants.py` was rerun single-threaded: the output is
+byte-identical to `code/check_constants.txt`, with 47 `[OK ]` lines and "ALL CHECKS PASSED".
+
+### H. Corrections to my round-1 report (no effect on the verdicts)
+
+- **Part IV, table of classes.** I justified "Theorem D is in (R1) only" by "(R3)–(R5) are contained in (R2)". That inclusion is false for
+  (R3), as audit 1 found. The conclusion stands, because Theorem D's \(w\) vanishes on a set of positive measure, so \(w^{-1}\notin L^1\).
+- **Parts I–II and O3.** I called the copy bound "(7.3)". In the PDF it is (7.2), `eq:copybound`; (7.3) is `eq:gradP`.
+
+### I. Observation for the coordinator (optional, unaudited; not part of the verdict)
+
+§8 (l. 906) proposes adding a small positive \(U\) to both weights of Theorem D, and says "We have not carried this out". A sketch
+suggests that this is elementary if \(U\) is piecewise constant and adapted to each copy.
+
+Setup:
+- Let \(\Lambda_N=\Phi(L_N)\), and let \(A_N\supset\Lambda_N\) be pairwise disjoint arcs tiling \(\T\) together with an outer arc \(A_0\). For
+  example, take \(A_N=\Phi([3\cdot2^{-N-2},3\cdot2^{-N-1}])\).
+- Then \(\dist(\Lambda_N,\T\setminus A_N)\ge c2^{-N}\).
+- Put \(U=\sum_N\eta_N\one_{A_N}+\eta_0\one_{A_0}\), with \(\eta_N\le\eps_N\) and \(\sum\eta_N\) small.
+
+Boundedness of \(H\), by the four-pair splitting of l. 906:
+- \((U,U)\) is bounded since \(U\in L^\infty\).
+- In \((U,v)\) and \((w,U)\), the same-arc parts are bounded by unitarity of \(H\), because \(\eta_N\|v_N\|_\infty,\eta_N\|w_N\|_\infty\le\frac12\).
+- The separated parts are bounded by the pointwise bound of Prop. 4.2, with \(\sum_N\|v_N\|_1 4^N<\infty\) and \(\sum_N\|w_N\|_1 4^N<\infty\).
+
+Lower bound for \(\|H_0\|\):
+- The cone sets of copy \(N\) form a compact subset of \(\D\).
+- On it, the four requirements \(U\le w\), \(U\le v\), \(|U'|\le\frac12|w'|\) and \(|U'|\le\frac12|v'|\) hold if, in addition,
+  \(\eta_N\le\frac14\min(w,v)\) there, which is \(\gtrsim9^{-N}\). The contributions of the other arcs are \(O(2^{-N})\) relative to the copy's own
+  sizes from Lemma 7.4.
+- Then \(\|H_0\|\ge c_\star\sqrt N/16\) for every \(N\).
+
+Consequences:
+- The resulting pair would be in (R2), and even in (R5), since \(\sum|A_N|\log(1/\eta_N)<\infty\).
+- This would answer the first question of Problem 8.3, and its (R5) case, negatively. (R3), (R4) and doubling would remain open.
+
+If pursued, this needs the full protocol (constructor, hostile audit, blind check) before any claim. As it stands, the paper's statements
+("We do not know …", "remains open", "We have not carried this out") are not false.
+
+### Verdict (round 1): **PASS**
+
+- Both strengthenings (S1, Prop. 4.2 with \(2/d\); S2, Remark 7.6) are VALID.
+- All required changes of both audits are applied correctly and completely.
+- The optional changes are correct and add no other claim. The declined items have sound reasons.
+- The build, PDF currency, metadata, writing rule and constants all check.
+
+No required change remains.
+
+Finished 2026-12-07 09:00 UTC (VM clock).

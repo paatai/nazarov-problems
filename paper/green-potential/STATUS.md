@@ -113,7 +113,8 @@ checks:
   guaranteed c₀ = 3⁻⁶.
 
 ## Status
-**Revisions applied (`REVISIONS.md`); awaiting confirmation by both paper auditors.**
+**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 a4c64725…, main.pdf md5 69db8f08…, 19 pp.,
+including the two flagged strengthenings, each re-derived by both auditors).
 - Current files: `main.tex` md5 a4c64725207ee0f67f8387c6a9cbc71e and `main.pdf` md5 69db8f08bf549512e0018b2c69854ac8, 19 pp.
   The sections above describe the audited version (18 pp.).
 - Two changes strengthen a statement. Both are flagged for re-check in `REVISIONS.md`:
@@ -153,4 +154,10 @@ checks:
   most o(1) by lower semicontinuity; consistent with Problem 8.4, which stays open); required changes of both audits applied completely; class
   statements (R1)–(R5) correct; attribution matches the source TeX; optional edits add no other claim; clean build, PDF current, metadata fine,
   constants script reproduces. Paper audit 2 re-review pending.
+- 2026-12-07 01:00 PT: paper audit 2 re-review (round 1, main.tex md5 a4c64725…): **PASS** — both strengthenings re-derived before reading the new text and
+  VALID (Prop. 4.2: |cot α − i| = 1/|sin α| ≤ 2/d; Remark 7.6: adding ε keeps ‖H‖ ≤ B + 1 and the constants in (8.2), (8.3) and ‖H₀‖ stay large by
+  monotone convergence); required changes of both audits applied correctly (T_σ and T₀ match the source: its Theorem 0.2(4) covers T₀); class
+  statements and table correct; optional edits add no other claim; clean build, PDF current, metadata fine, constants script reproduces.
+  Optional, unaudited remark: the §8 idea of adding a small positive U (piecewise constant) might settle Problem 8.3 for a.e.-positive weights;
+  it needs the full protocol (follow-up attack launched in `targets/green-potential/`). Status: **FINAL** (passed two independent paper audits).
 

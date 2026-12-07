@@ -13,9 +13,9 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 38
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 39
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13),
-cww-constant (17), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13),
+cww-constant (17), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13), green-potential (19),
 jlm-constants (16), large-spaces (13), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), respectable-interior (16),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), turan-small-sets (22), zygmund-union (16).
@@ -24,7 +24,6 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 - dirichlet-convex (N137): writer running (bc-b2ae2859…).
 - two-point-bellman (N209): paper written (11 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (00:34, 00:36 PT; all beyond-the-list items blind-checked, VALID or VALID WITH FIXES; wording fixes); reviser running (bc-7329ed6f…).
 - random-sparse-zygmund (N233): paper written (17 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (00:56, 00:52 PT; all 8 beyond-the-list items blind-checked, VALID or VALID WITH FIXES; wording/qualification fixes); reviser running (bc-e5cb67ab…; may add audit 1's extension of Thm 1.10 to ≈ n^{2(1−p)−ε} arcs only with a full proof, flagged).
-- green-potential (N006): paper (19 pp. after revision); paper audits 1, 2: PASS WITH MINOR REVISIONS; revisions applied (00:49 PT; main.tex md5 a4c64725…; flagged strengthenings: Prop. 4.2 constant 2/d, new Remark 7.6 (Theorem E for weights bounded below, B + 1)); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
