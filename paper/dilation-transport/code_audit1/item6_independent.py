@@ -1,10 +1,12 @@
 """Auditor-1 independent recomputation of the numbers of Remark 7.1 (single core).
 
 Independent of code/p7_check.py: y0 by mpmath.findroot, B' summed to Z = 60 with the rigorous
-tail bound 0 <= omitted <= e^{-Z} (the omitted part is a subset of (Z - tau, inf)), and an exact
-check of (7.2) at the right end of every gap interval (c_{j-1}, c_j - r_j], where delta*h - N is
-smallest on that interval (N is constant there and h is increasing; on (c_j - r_j, c_j] the margin
-delta*h(y) - N(y) = (c_j - y) - delta*(h(c_j) - h(y)) >= 0 decreases to 0 at c_j).
+tail bound 0 <= omitted <= e^{-Z} (the omitted part is a subset of (Z - tau, inf)).
+Condition (7.1): the margin delta*h - N is 0 at y0 and at every c_j (by construction), increases on
+each empty part (c_{j-1}, c_j - r_j] (N constant, h increasing) and decreases to 0 on each block
+(c_j - r_j, c_j] (margin = (c_j - y) - delta*(h(c_j) - h(y))). So (7.1) holds, with equality exactly
+at y0 and the c_j; 'worst_gapend' records the margin at the junctions c_j - r_j (the largest value on
+each period) only as a sanity check.
 """
 import mpmath as mp
 

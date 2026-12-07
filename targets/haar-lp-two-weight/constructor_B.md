@@ -23,7 +23,7 @@ $\eta_I=X_IY_I^{p-1}$ (so (B1) is $\sup_I\eta_I\le C_{B1}$).
 | B-11 | Corrected reduction: $C_{LT}\le(32r')^{r'}C_{MT\Sigma}$, where $C_{MT\Sigma}$ is (MT) with the supremum replaced by the sum over Y-coronas of corona-local suprema (Prop. 4.7). Under $w$, $\log_2\langle w\rangle$ drifts up by $\ge0.279$ per corona transition (Lemma 4.8), and transitions below a level $T$ number $\lesssim\log(T/\langle w\rangle_K)$ on average (Lemma 4.9). For weights of depth $n$: $C_{LT}\le(32r'(n+1))^{r'}C_{MT}$, so (b_p) ⇒ (LT_p) with polynomial loss in $n$ (Cor. 4.10) | [proved] §4.3 |
 | B-8 | **$A_\infty$ case of M2.** If $w$ is entropy-$A_\infty$, then $C_{LT}\le(8r'[w]_{\rm Ent})^{r'}C_{MT}$. So (b_p) ⇒ (LT_p) for such $w$, and with Theorem C, (b_p) ⇒ (E_p) | [proved]; the last step is [conditional on constructor A's Theorem C] §4.2 |
 | B-9 | Heuristic: long plateaus of $\langle v\rangle\langle w\rangle$ across Y-coronas are paid for by (B1)-slack or by $w$-improbable steps; constructor A's "flat" regime cannot occur inside one corona | [heuristic] §5 |
-| B-10 | Constrained search, depth 6–10. With $C_{B2},\dots,C_{B5}\le10$ (normalized, $C_{B1}=1$) at $p=3$: $C_{MT}\le2$ and $C_{LT}\le 46$. No growth in the depth in any experiment | [numerical] §6 |
+| B-10 | Constrained search, depth 6–10. With $C_{B2},\dots,C_{B5}\le10$ (normalized, $C_{B1}=1$) at $p=3$: $C_{MT}\le2$ and $C_{LT}\le 46$. A search maximizing $C_{MT\Sigma}$ itself gives $(C_{MT\Sigma}/C_{MT})^{1/r'}\le1.93$ at $p\in\{2.5,3,4\}$, depths 6–12. No growth in the depth in any experiment | [numerical] §6 |
 | M2 | (b_p) ⇒ (LT_p) | **open**; reduced to the Missing Lemma (MT$\Sigma$), §7 |
 
 ## 0. Conventions I checked against NOTE.md
@@ -373,6 +373,19 @@ Reading:
 - The extremizers found have saturated jumps ($q_I^2\approx3.8$). Along them $\Lambda$ grows by a factor $\approx4$ per level, then decays, and the (LT) integrand is $\approx$ (jump size × the number of comparable terms) × $\sup\Lambda$. This is a bounded factor, raised to the power $r'$ (`code_B/inspect_best.py`).
 - With only (MT) or only (B3) imposed, $C_{LT}$ reaches the hundreds while $C_{B2},C_{B4}$ are large ($\sim$30 and $\sim$600). So (B2)/(B4) appear to matter for the size of $C_{LT}$ at fixed depth. Whether (B1)+(MT) alone imply (LT) with a huge constant is not decided by these data.
 
+**Adversarial test of the Missing Lemma (MT$\Sigma$) of §7.**
+- Code: `code_B/search_mts.py` maximizes the root value of the normalized $C_{MT\Sigma}$ (Prop. 4.7) under normalized $C_{B2..B5}\le10$, with the same cascades and strategy. At the end it reports the supremum over all $R$. `code_B/extend.py` pads a depth-$n_0$ optimum with zero jumps, as a warm start at a larger depth.
+- Random starts, two seeds, 20000 iterations, $n\in\{6,8,10\}$:
+
+| $p$ | $r'$ | best normalized $C_{MT\Sigma}$ | $C_{MT}$ on the same runs | max of $(C_{MT\Sigma}/C_{MT})^{1/r'}$ |
+|---|---|---|---|---|
+| 3 | 3 | 6.0 | $\le1.38$ | 1.63 |
+| 4 | 2 | 3.3 | $\le1.57$ | 1.44 |
+| 2.5 | 5 | 41.8 | $\le1.56$ | 1.93 |
+
+- Warm starts from the best depth-8 run, refined at depth 10 and then 12 (40000 iterations each). The root value goes $38.3\to40.0\to40.0$ at $p=2.5$ and $4.47\to4.94\to4.96$ at $p=3$.
+- Reading: at most about two corona maxima of $\Lambda$ contribute per point, and the value does not grow with the depth. Random starts at depth $\ge10$ stall (root values $\approx1$ after $10^5$ iterations), so these data cannot exclude slow growth.
+
 ## 7. The main remaining gap
 
 After Theorem 3, and conditional on constructor A's Theorem C (rated VALID in `AUDIT.md`), N004 at exponent $p>2$ is equivalent to M2, i.e. (b_p) ⇒ (LT_p). By Proposition 4.7 a sufficient statement, the smallest I could isolate, is:
@@ -401,7 +414,7 @@ Evidence:
 - **For.**
   - (MT$\Sigma$) holds with constant $N^{r'}C_{MT}$ when every point lies in at most $N$ Y-coronas (Theorem 3).
   - (LT) holds directly when $w$ is entropy-$A_\infty$ (Corollary 4.5).
-  - On every test pair (MT$\Sigma$) stays bounded: the spine pair of Remark 4.6 ($2.03$ for all $m$); the spike pair (it equals (MT)); random cascades. On all 39 extremizers saved by the constrained searches of §6 ($p\in\{2.5,3,4,6\}$, $n\in\{6,8,10\}$), the normalized $C_{MT\Sigma}$ is $\le8.2$ with no growth in $n$, and $C_{MT\Sigma}/C_{MT}\le13$ [numerical, `code_B/mts_extremizers.py`].
+  - On every test pair (MT$\Sigma$) stays bounded: the spine pair of Remark 4.6 ($2.03$ for all $m$); the spike pair (it equals (MT)); random cascades. On all 39 extremizers saved by the constrained searches of §6 ($p\in\{2.5,3,4,6\}$, $n\in\{6,8,10\}$), the normalized $C_{MT\Sigma}$ is $\le8.2$ with no growth in $n$, and $C_{MT\Sigma}/C_{MT}\le13$ [numerical, `code_B/mts_extremizers.py`]. A search that maximizes $C_{MT\Sigma}$ directly finds $(C_{MT\Sigma}/C_{MT})^{1/r'}\le1.93$ and no growth from depth 8 to 12 [numerical, §6].
   - The uniform drift of Lemma 4.8 is the large-deviation input that the heuristic of §5 needs.
   - No counterexample to (LT) under (b_p) was found numerically, here (§6) or in the hostile audit's independent searches.
   - The Cantor-tree analogue of the Lai–Treil counterexample, with the symbol $|\Delta_Iw|^2$ forced by the weight, sits at the same (B1)-critical rate as C10. There (B3) and (MT) grow linearly in the depth, so it is excluded by Theorem 3.

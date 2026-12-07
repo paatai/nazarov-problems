@@ -1,0 +1,33 @@
+Q=1000 N=3 q=0.45 E0=alpha0/beta0=4 (delta0=0.225) cells=2^9
+  min over n of 2 s_n - 1/r = 1.103870 (must be >= 1)
+  [W] over all dyadic intervals = 1000.000000000;  max_J |W_J V_J - lambda_J Id| / lambda_J = 5.1e-14
+  max_x |W(sigma x) - U W(x) U| / |W(x)| = 0.0e+00
+  family S^(N) = gen 0..N (15 intervals):
+    L_A    dense =    94.207059  Gram =    94.207059  rel.diff = 1.1e-14  norm/Q = 0.0942
+    L_A+   dense =    55.237393  Gram =    55.237393  rel.diff = 1.6e-14  norm/Q = 0.0552
+    L_A-   dense =    55.237393  Gram =    55.237393  rel.diff = 2.5e-14  norm/Q = 0.0552
+    R-+_A  dense =   119.958174  Gram =   119.958174  rel.diff = 1.7e-14  norm/Q = 0.1200
+    R+-_A  dense =    82.858480  Gram =    82.858480  rel.diff = 4.6e-15  norm/Q = 0.0829
+    Pi_A   dense =    75.748095  Gram =    75.748095  rel.diff = 8.8e-15  norm/Q = 0.0757
+    Lemma 6.1: max|Pi - (L+ - L- + R-+ - R+-)/2| = 0.0e+00;  Lemma 6.2: min K_R = 0.0e+00, max(K_R - 2K_L) = 0.0e+00
+  family S_<   = gen 1..N (14 intervals):
+    L_A    dense =    76.225474  Gram =    76.225474  rel.diff = 4.0e-14  norm/Q = 0.0762
+    L_A+   dense =    43.338925  Gram =    43.338925  rel.diff = 1.1e-15  norm/Q = 0.0433
+    L_A-   dense =    43.338925  Gram =    43.338925  rel.diff = 2.6e-15  norm/Q = 0.0433
+    R-+_A  dense =   104.831128  Gram =   104.831128  rel.diff = 1.1e-14  norm/Q = 0.1048
+    R+-_A  dense =    65.512324  Gram =    65.512324  rel.diff = 2.4e-15  norm/Q = 0.0655
+    Pi_A   dense =    62.395622  Gram =    62.395622  rel.diff = 5.5e-15  norm/Q = 0.0624
+    Lemma 6.1: max|Pi - (L+ - L- + R-+ - R+-)/2| = 0.0e+00;  Lemma 6.2: min K_R = 0.0e+00, max(K_R - 2K_L) = 0.0e+00
+  family S'_<  = gen 1..N-1 (6 intervals):
+    L_A    dense =    55.620589  Gram =    55.620589  rel.diff = 3.8e-16  norm/Q = 0.0556
+    L_A+   dense =    43.320000  Gram =    43.320000  rel.diff = 1.5e-15  norm/Q = 0.0433
+    L_A-   dense =    43.320000  Gram =    43.320000  rel.diff = 1.6e-15  norm/Q = 0.0433
+    R-+_A  dense =    65.512324  Gram =    65.512324  rel.diff = 0.0e+00  norm/Q = 0.0655
+    R+-_A  dense =    65.512324  Gram =    65.512324  rel.diff = 6.5e-16  norm/Q = 0.0655
+    Pi_A   dense =    49.377799  Gram =    49.377799  rel.diff = 1.4e-16  norm/Q = 0.0494
+    Lemma 6.1: max|Pi - (L+ - L- + R-+ - R+-)/2| = 0.0e+00;  Lemma 6.2: min K_R = 0.0e+00, max(K_R - 2K_L) = 0.0e+00
+  Lemma 6.3: ||Pi over gen N|| = 31.622777 <= Q^(1/2) = 31.622777
+
+real	0m5.244s
+user	0m5.112s
+sys	0m0.132s

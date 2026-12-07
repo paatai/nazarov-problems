@@ -162,4 +162,11 @@ are not used in any proof.
   R2 (ll. 35, 93, 494) "violate the inequality" / "(H_T) does not imply (1.4)" read literally contradicts Theorem 1.1 — what fails is
   μ(A) ≥ φ(μ(C)) (replacement text in the report); R3 (l. 403) "half-lines with a common endpoint at infinity" is wrong for bounded K.
   Optional O1–O5. Paper audit 1 pending.
+- 2026-12-07 03:39 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS**. Blind checks: items 1, 2, 3, 4, 6, 7 VALID (item 6:
+  `p7_check.py` byte-identical on one core, independent recomputation agrees); item 5 VALID WITH FIXES (R3); Theorems 1.2, 1.3 and all proofs
+  VALID; citations correct incl. the verbatim question (BN §1, p. 56), Brenier/McCann and Fradelizi's pages; PDF current; metadata fine.
+  Required: R1 (ll. 422, 424) equation* for (H_T) (= audit 2's R1; duplicate anchor equation.7.1); R2 (ll. 35, 93) add "for κ = 0" to the
+  obstruction; R3 (l. 407) "strictly larger class" false for κ = 1; R4 (ll. 100, 415) say "the increasing transport map"; R5 (l. 399) Lemma 3.1(c)
+  also uses the δ-property on [x−r, x+r]; R6 (l. 498) "x close to x₀" contradicts "small y"; R7 (ll. 35, 98, 112, 399, 415) for right boundary
+  gaps and left halves of interior gaps the maps go to the reflections of μ and μ_L. Reviser launched.
 
