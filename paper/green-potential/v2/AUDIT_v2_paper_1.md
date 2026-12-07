@@ -244,3 +244,73 @@ stated: **R1** below.
 **Novelty.** l. 166: "Theorems C, D, E and F are new as far as we can tell", and l. 166 end "as far as we can tell the
 necessity of the latter has not been studied". Correct wording.
 
+**Other observations on the changed passages.** (a) l. 166: in v1 the sentence "Heuristically, (8.4) fails for this
+pair for the same reason as the dual pivotal condition" directly followed the description of the Theorem D pair. In
+v2 the new sentence on the Theorem F pair has been inserted in between, so "this pair" now reads as the pair of
+Theorem F. The heuristic remains reasonable for either pair (Prop. 8.14 is the Prop. 7.5 argument), but the
+verified v1 sentence has changed referent: optional O2. (b) "step function" (l. 49, 147, 866): $U$ is constant on
+countably many intervals accumulating at $t=0$ (i.e. at $-1\in\T$); the constructor's "piecewise constant" avoids the
+"finitely many steps" reading: optional O3.
+
+**Duty 3 verdict: all changes are correct and consistent; nothing verified is lost; cross-references, the answer
+and novelty wording are right. One required addition (R1: Theorem C is not a doubling pair).**
+
+---
+
+## Duty 4. Build, PDF, metadata, names
+
+- **Build.** `v2/main.tex` copied to `/tmp/v2build`; three `pdflatex -interaction=nonstopmode` passes, each exit 0.
+  Final log: no `Warning` line of any kind (the only case-insensitive match of "warning" is the name of a loaded
+  package), no `Overfull`/`Underfull` box, no undefined reference or citation; "Output written on main.pdf (27 pages,
+  569664 bytes)". The scratch build directory was deleted afterwards; no auxiliary file was created in the repository
+  (`v2/` holds only `main.tex`, `main.pdf`, `STATUS_v2.md`, the two audit reports and the two `code_audit*` folders).
+- **Committed PDF current.** Committed `main.pdf` (md5 bfa569d3a79c32b423d45a05aa0e291c, equal to `HEAD`): 27 pages,
+  569664 bytes, same as the rebuild; `pdftotext -layout` output identical; the files are byte-identical after removing
+  `/CreationDate`, `/ModDate` and `/ID`. `main.tex` in the working tree equals `HEAD` (md5 bfa0f930…).
+- **Metadata** (`pdfinfo`): Title "On the necessity of the Green-potential conditions of Nazarov, Treil and Volberg for
+  the two-weight Hilbert transform"; Author "Curated by Paata Ivanisvili" (exact); Creator empty; Producer empty; no
+  XMP metadata stream; no engine banner string in the file (`\pdfsuppressptexinfo=-1`, l. 8).
+- **Author line.** l. 43 `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and l. 7 `pdfauthor={Curated by Paata
+  Ivanisvili}`, exactly as ROLES.md prescribes; no affiliation, address or e-mail.
+- **Acknowledgment.** l. 1301–1302: the project's standard acknowledgment line, character-for-character identical to
+  v1 and to the line used in 36 other `paper/*/main.tex` (same md5 of the line).
+- **Names.** Case-insensitive scan of `main.tex` and of the PDF text for technology-company, AI-lab and product names
+  and for e-mail or web domains: the only hits are in the acknowledgment line (l. 1302). The bibliography is unchanged
+  from v1. No internal project jargon (constructor/audit labels, ledger names) and no non-ASCII characters in the source.
+
+**Duty 4 verdict: all build and metadata requirements are met.**
+
+---
+
+## Verdict: PASS WITH MINOR REVISIONS
+
+The new mathematics (Theorem F, Theorem 8.1, Lemmas 8.2–8.18, Corollary 8.19) is correct, faithful to the verified
+constructor proof with F1, and all constants (including the two conservative roundings $3.4\cdot10^{-12}$ and
+$5.46\cdot10^{-3}$) are confirmed. The build is clean and the PDF is current. One required addition:
+
+**R1 (l. 1299, required).** After "The weights of Theorem~\ref{thm:D} vanish on intervals, so they are not doubling."
+insert a sentence showing that Theorem C is not a doubling pair, e.g.:
+
+> The first weight of Theorem~\ref{thm:C} is not doubling either, although its second weight is: for
+> $J=\{e^{i\theta}:\delta\le\theta\le3\delta\}$ we have $\int_{2J}w\,dm\ge\frac1{4\pi}\log^{-1/2}(e/\delta)$, since
+> $P_\rho\ge\frac1{2(1-\rho)}$ on $\{e^{i\theta}:0\le\theta\le1-\rho\}$ for $\rho\ge1-\delta$, while $\int_Jw\,dm=O(\log^{-3/2}(1/\delta))$
+> as $\delta\to0$, as one sees by splitting $\nu$ at $1-\rho=\delta$.
+
+(Proof of the upper bound for the writer: on $J$, $P_\rho\le\min(\frac2{1-\rho},\frac{\pi^2(1-\rho)}{\delta^2})$ for $\rho\ge\frac12$ and
+$P_\rho\le3$ for $\rho<\frac12$; with $d\nu=\frac{dr}{2r\log^{3/2}(e/r)}$, $r=1-\rho$, this gives
+$\int_Jw_0\,dm\le(\frac\pi2+\frac{2^{3/2}}\pi)\log^{-3/2}(e/\delta)+\frac{\sqrt\delta}\pi+\frac{3\delta}\pi$, and $\int_J\frac{|1+t|^2}4dm\le\frac\delta\pi$.)
+Reason: the second question of Problem 9.3 would be answered by Theorem C if its first weight were doubling (its
+second weight $\sin^2(\theta/2)$ is doubling, and (8.2), (8.3), (8.5), (8.6) all fail), so the claim that the doubling
+case is open (abstract, l. 161, l. 1251) needs this sentence.
+
+**Optional.**
+- **O1 (l. 147).** "Lemma~\ref{lem:dipsneeded} shows that it must be small there" → "… that it must be very small
+  next to the smeared atoms" (as at l. 866). The lemma controls $u$ on the arc next to each atom, not on the whole dip.
+- **O2 (l. 166).** Restore the v1 referent of "Heuristically, (8.4) fails for this pair …": either put the new
+  sentence "The pair of Theorem~\ref{thm:F} is obtained from this pair …" after the heuristic sentence, or write
+  "fails for the pair of Theorem~\ref{thm:D}".
+- **O3 (l. 49, 147, 866).** "step function" → "piecewise constant function" (constant on countably many intervals).
+
+Audit finished 2026-12-07 ~13:00 UTC. Scratch: `code_audit1/check_v2_constants.py` (+ output),
+`code_audit1/check_thmC_not_doubling.py` (+ output); all files < 20 kB.
+

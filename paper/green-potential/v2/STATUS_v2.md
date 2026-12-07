@@ -102,4 +102,9 @@ conditional, like Theorem D, on Prop. 7.3. The constructor_B numbers are in the 
 ## Audits of version 2
 - 2026-12-07 04:31 PT: paper audit 1 (bc-24cd26ab…; blind checks of Lemma 8.18, Cor. 8.19, the §9 remarks; Theorem F vs the verified proof)
   and paper audit 2 (bc-c4f1e310…; independent re-derivation of the core of Theorem 8.1, then line-by-line comparison) launched.
+- 2026-12-07 04:55 PT: v2 paper audit 1 finished (`AUDIT_v2_paper_1.md`): **PASS WITH MINOR REVISIONS** — Theorem F, Theorem 8.1 and Lemmas 8.2–8.17
+  match constructor_B.md with the fix (l. 961); 81 constant checks pass; both conservative roundings (3.4·10⁻¹², 5.46·10⁻³) are what the printed
+  numbers require; the beyond-the-list items (Lemma 8.18, Cor. 8.19, §9 remarks) VALID; clean build, PDF current, metadata fine. Required: R1
+  (l. 1299) add a sentence showing that the first weight of Theorem C is not doubling (its second weight sin²(θ/2) is doubling; for J = [δ, 3δ],
+  w(2J)/w(J) grows like log(e/δ); text and proof in the report). Optional O1–O3. Paper audit 2 of v2 pending.
 
