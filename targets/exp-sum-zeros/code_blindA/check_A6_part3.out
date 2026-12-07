@@ -14,3 +14,4 @@
    n= 16 one at -1, rest near +1 : first zero in (12.775,12.784], |z|=  12.777 (zero -7.424+10.399j), |z|/n=0.799, 0.29sqrt(n)=1.160
    n= 16 three clusters          : first zero in (12.765,12.775], |z|=  12.770 (zero -11.120-6.279j), |z|/n=0.798, 0.29sqrt(n)=1.160
    n= 32 uniform disc            : first zero in (33.308,33.333], |z|=  33.323 (zero 15.722-29.381j), |z|/n=1.041, 0.29sqrt(n)=1.640
+   n= 32 uniform circle          : first zero in (26.899,26.919], |z|=  26.915 (zero -26.008+6.929j), |z|/n=0.841, 0.29sqrt(n)=1.640

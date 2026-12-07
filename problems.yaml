@@ -4348,6 +4348,8 @@ problems:
   - Chebyshev polynomials
   openness_file: catalog/openness/W001_unsolved_page.md
   target: turan-small-sets
+  recorded: 2026-12-06 18:34 PT
+  recorded_commit: d719cc7
 - id: N235
   slug: uniform-l-bound-for-the-forced-constant-coeffici
   title: Uniform L^∞ bound for the forced constant-coefficient dyadic chain
