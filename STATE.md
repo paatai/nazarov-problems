@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), turan-small-sets (22), two-point-bellman (12), zygmund-union (16).
 
 ## Papers in progress
+- haar-lp-two-weight (N004): writer running (bc-76cdf50b…).
 - sparse-matrix-weights (N031): paper being revised to add the d ≥ 3 theorem (bc-f502e09d…); then two paper audits.
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -99,7 +100,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (04:30 PT, unaudited): (P_a) on the window (1/(p−1), 2/(p−2)) ⇒ M2 ⇒ POSITIVE answer for all 1 < p < ∞ (contradicts NTV's unproved
   1999 sentence; must be checked against Nazarov's unpublished example (Vuorinen 2016 §4) and AST Remark 2). Hostile C (bc-3b108175…) and
   Hostile C: VALID; blind M2: VALID (independent route) ⇒ **N004 SOLVED: answer YES** (04:58 PT): the copied list characterizes the uniform L^p
-  estimate for every 1 < p < ∞ (contradicts NTV's unproved 1999 remark; expert reading recommended). Paper writer: launching.
+  estimate for every 1 < p < ∞ (contradicts NTV's unproved 1999 remark; expert reading recommended). Paper writer running (bc-76cdf50b…).
 - dilation-transport (P051-Q2 / N105, transport proof of the sharp dilation inequalities): constructor A (01:51 PT; unaudited): n = 1 sharp (1.5)
   by model transport (one monotone map ν_κ → μ per gap; transfer lemma L2; BN's reduction to single gaps); R^n via BN localization (not
   transport); cylindrical sets via Knothe; obstruction P7: the Bourgain–Bobkov information along the plan's own segments cannot give the sharp
