@@ -11,3 +11,15 @@
    n= 16 roots of unity          : series-Newton zero 19.1540-12.7983j (|z|=23.036; part-3 value 23.036), |psi| there 1.1e-15; winding at 0.98|z|: 0.000 (max step 0.13), at 1.02|z|: 16.000
    n= 16 one at -1, rest near +1 : series-Newton zero -7.4240+10.3994j (|z|=12.777; part-3 value 12.777), |psi| there 9.9e-17; winding at 0.98|z|: 0.000 (max step 0.15), at 1.02|z|: 2.000
    n= 16 three clusters          : series-Newton zero -11.1199-6.2788j (|z|=12.770; part-3 value 12.770), |psi| there 2.5e-17; winding at 0.98|z|: 0.000 (max step 0.16), at 1.02|z|: 3.000
+   n= 32 uniform disc            : series-Newton zero 15.7224-29.3805j (|z|=33.323; part-3 value 33.323), |psi| there 1.9e-18; winding at 0.98|z|: 0.000 (max step 0.19), at 1.02|z|: 1.000
+   n= 32 uniform circle          : series-Newton zero -26.0076+6.9287j (|z|=26.915; part-3 value 26.915), |psi| there 3.3e-16; winding at 0.98|z|: 0.000 (max step 0.15), at 1.02|z|: 1.000
+   n= 32 two clusters +-1        : series-Newton zero 21.0395-0.0138j (|z|=21.039; part-3 value 21.039), |psi| there 8.7e-20; winding at 0.98|z|: -0.000 (max step 0.20), at 1.02|z|: 2.000
+   n= 32 roots of unity          : series-Newton zero 21.9574-41.0794j (|z|=46.579; part-3 value 46.579), |psi| there 1.5e-15; winding at 0.98|z|: 0.000 (max step 0.11), at 1.02|z|: 32.000
+   n= 32 one at -1, rest near +1 : series-Newton zero 9.8373+20.3935j (|z|=22.642; part-3 value 22.642), |psi| there 1.6e-16; winding at 0.98|z|: 0.000 (max step 0.14), at 1.02|z|: 2.000
+   n= 32 three clusters          : series-Newton zero -19.3626-11.2120j (|z|=22.375; part-3 value 22.375), |psi| there 2.3e-17; winding at 0.98|z|: 0.000 (max step 0.17), at 1.02|z|: 3.000
+   n= 64 uniform disc            : series-Newton zero -0.2322+62.3827j (|z|=62.383; part-3 value 62.383), |psi| there 7.1e-18; winding at 0.98|z|: 0.000 (max step 0.17), at 1.02|z|: 1.000
+   n= 64 uniform circle          : series-Newton zero 44.9958+32.2628j (|z|=55.367; part-3 value 55.367), |psi| there 4.6e-17; winding at 0.98|z|: 0.000 (max step 0.16), at 1.02|z|: 2.000
+   n= 64 two clusters +-1        : series-Newton zero 38.7317-0.0915j (|z|=38.732; part-3 value 38.732), |psi| there 8.8e-22; winding at 0.98|z|: 0.000 (max step 0.24), at 1.02|z|: 2.000
+   n= 64 roots of unity          : series-Newton zero 90.8605-22.7594j (|z|=93.668; part-3 value 93.667), |psi| there 1.8e-15; winding at 0.98|z|: 0.000 (max step 0.07), at 1.02|z|: 64.000
+   n= 64 one at -1, rest near +1 : series-Newton zero -13.2990+39.2367j (|z|=41.429; part-3 value 41.430), |psi| there 4.2e-16; winding at 0.98|z|: 0.000 (max step 0.14), at 1.02|z|: 2.000
+   n= 64 three clusters          : series-Newton zero -35.4697-20.6587j (|z|=41.047; part-3 value 41.048), |psi| there 9.0e-19; winding at 0.98|z|: -0.000 (max step 0.20), at 1.02|z|: 3.000

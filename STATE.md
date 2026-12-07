@@ -37,8 +37,8 @@ PAUSED).
 
 ## Sixth wave (launched 15:47 PT; constructors time-boxed ~3 h, incremental saving)
 - exp-sum-zeros (P004-Q1 / N125): VERIFIED partial (18:53 PT; hostile + blind B): every disc of radius 0.26 has ≤ n−1 zeros (Hayman: 0.025);
-  an (n−1)-fold zero repels other zeros to distance n/40 (n ≥ 120); cluster repulsion (δ ≈ 0.15). A1, A4, A5, A6′ hostile VALID, blind A
-  (bc-f8d21dea…) running; paper after it. Problem 1 open.
+  an (n−1)-fold zero repels other zeros to distance n/40 (n ≥ 120); cluster repulsion (δ ≈ 0.15); and (19:05 PT, blind A) n = 2 sharp, (1+ε)(n−1) + C(ε)r,
+  HCIZ criterion, (n−1)-fold-zero bounds. Problem 1 open. Paper writer launched.
 - turan-small-sets (W001-Q6 / N234): VERIFIED partial (18:33 PT; hostile + blind A): window bound C1 (Q6 when spread·|E| = o(n)), sharp rate T2,
   sup ⇔ L² (E). Hostile also VALID (with fixes) for Theorem M, P8–P10 and the cluster tools; blind B (bc-33e6a9d8…: M, P9, P10) running; paper after it.
 - skeleton-topology (P037-Q6 / N068, finite configurations of the GEF skeleton): constructor A done (18:41 PT), question not settled; partial claims

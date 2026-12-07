@@ -24,7 +24,13 @@ n−1 zeros; (P′) with δ ≈ 0.15 for discs near the cluster). Numerics: smal
   still open as far as we can tell (Khovanskii–Yakovenko 1996 §3.4 leave the boundedness of the Chebyshev excess open).
 
 ## Blind reconstructions (level 1)
-- Blind A, launched 18:05 PT (bc-f8d21dea…, `blind_A.md`): A1, A4, A5, A6′. Pending.
+- Blind A, launched 18:05 PT (bc-f8d21dea…, `blind_A.md`): A1, A4, A5, A6′.
+  Finished by 19:04 PT: **all VALID (level 1)**; numerical checks in `code_blindA/`. A1 VALID (zeros form an arithmetic progression with step ≥ π;
+  sin z attains the bound; for closed discs the condition is δ < π/2). A4 VALID (Nazarov's Lemma 4.2 argument with R = Kr: Blaschke factors plus
+  Turán's segment lemma, re-derived from the power-sum lemma; K → ∞ gives 1 + ε). A5 VALID (HCIZ extended to complex arguments makes Φ_Λ a non-zero
+  multiple of an entire divided-difference determinant; Hermite interpolation for repeated points). A6′ VALID ((i) Hermite–Genocchi; (ii) Jensen in
+  strict form; (iii) a contour integral about the mean frequency — the reconstructor's proof gives (iii) for every n, not only n ≥ 64; that
+  extension is not hostile-checked).
 - Blind B, launched 18:05 PT (bc-b5f6f7ca…, `blind_B.md`): B1 = A6 (radius 0.26, RMS form), B2 = A6s (n/40), B3 = A7 (optional).  Finished by 18:48 PT: **all VALID (level 1)**; constants checked by interval arithmetic in `code_blindB/`.
   B1 VALID with a better radius: by HCIZ, n points are common zeros only if G = E_U exp(i·tr(XUΛU*)) = 0; averaging over SU(n) instead of U(n)
   (same law of UΛU*), with log-Sobolev/Poincaré constant 2/n for the HS metric, gives |G − 1| ≤ (10/3)s²√(1 + e^{16s²}) < 1 for s ≤ 0.3358, so every
@@ -40,3 +46,13 @@ n−1 zeros; (P′) with δ ≈ 0.15 for discs near the cluster). Numerics: smal
   order n − 1 at a and n ≥ 120 (n ≥ 117 with F2), p has no other zero in D(a, n/40) (blind: also 0.15n for n ≥ 120, not yet hostile-checked);
   (3) A7: if n − 1 zeros of p have RMS spread s_a ≤ 0.1 about their centroid ā, then N_p(D(ā, R)) ≤ (n−1) + eR + 0.28 for all R, hence (P′) with
   δ ≈ 0.15 for discs near such a cluster (blind: constant 0.0904).
+
+## Verdict, part 2 (19:05 PT)
+- **VERIFIED (hostile + blind A):** A1 (n = 2: N ≤ ⌈2r/π⌉, Problem 1 for n = 2 iff δ ≤ π/2 — KNOWN, elementary), A4 (N ≤ (1+ε)(n−1) + C(ε)r,
+  hence Problem 1 for l ≥ εn — method known (Nazarov's Lemma 4.2), statement new but routine; Voorhoeve 1976 is better at ε = 1), A5 (HCIZ
+  criterion: x_1..x_n are common zeros of some p with spectrum Λ iff E exp(iΣ x_j d_j) = 0, d = diag(UΛU*) — identity known, criterion new as a
+  stated tool), A6′ (an (n−1)-fold zero at a: p(a+u) = Cu^{n−1}φ(u), φ the Fourier–Laplace transform of the B-spline (known); N(D(a,R)) ≤ (n−1) + eR;
+  no other zero in D(a, 0.29√n) for n ≥ 64 — (ii), (iii) new).
+- Together with part 1 (A6, A6s, A7): all main claims of constructor A are VERIFIED; A2, A3 are known (Langer; Khovanskii–Yakovenko 1996, Theorem 2);
+  A6u is hostile-VALID only (no blind check). Not verified: the reconstructors' improvements (radius 0.3358, repulsion 0.15n, cluster constant 0.0904,
+  A6′(iii) for all n) and the Hurwitz extension F4 — a paper may include them only with complete proofs, flagged for blind checks by the paper audits.

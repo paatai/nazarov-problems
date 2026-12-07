@@ -26,3 +26,4 @@
    n= 64 equispaced [-1,1]       : no zero with |u| < 138
    n= 64 roots of unity          : first zero in (93.627,93.697], |z|=  93.668 (zero 90.860-22.759j), |z|/n=1.464, 0.29sqrt(n)=2.320
    n= 64 one at -1, rest near +1 : first zero in (41.429,41.459], |z|=  41.429 (zero -13.299+39.237j), |z|/n=0.647, 0.29sqrt(n)=2.320
+   n= 64 three clusters          : first zero in (41.029,41.060], |z|=  41.047 (zero -35.470-20.659j), |z|/n=0.641, 0.29sqrt(n)=2.320

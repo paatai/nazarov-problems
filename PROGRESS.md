@@ -259,3 +259,4 @@
 - 2026-12-06 18:57 PT — bernoulli-factory paper audit 1 re-review: PASS WITH MINOR REVISIONS (one wording fix at l. 620 about which n the Lemma 4.1 check covers). Waiting for paper audit 2's re-review before editing.
 - 2026-12-06 18:58 PT — bernoulli-factory paper audit 2 re-review: PASS. Audit 1's remaining wording fix (RR1, l. 620) applied verbatim (round 2); confirmations requested from both auditors.
 - 2026-12-06 18:59 PT — THIRTY-FIRST FINAL PAPER: paper/bernoulli-factory (14 pp., "New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres") passed two independent paper audits (round-2 confirmations PASS from both). N185 updated (paper final).
+- 2026-12-06 19:05 PT — exp-sum-zeros blind A (level 1): A1, A4, A5, A6′ all VALID. All main claims for N125 now VERIFIED (hostile + blind); paper writer launched.

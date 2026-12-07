@@ -8,7 +8,7 @@ Not read: `constructor_A.md`, `code_A/`, `NOTE.md` §§4–7, any audit/blind fi
 Because the written proofs were not read, this file gives verdicts on the *claims* (independent reconstruction), not a line-by-line
 comparison with the constructor's text.
 
-Status: IN PROGRESS.
+Status: COMPLETE. Verdicts (level 1): **A1 VALID, A4 VALID, A5 VALID, A6′ VALID** (details and issues list in §6).
 
 ## 0. Conventions and tools (exact hypotheses)
 
@@ -247,8 +247,9 @@ e^H − 1 < 0.2094, B_3 ≤ (π/2)e^{1/24} < 1.6377, product < 0.343 < 1. Hence 
 (remark (3)); n = 1 has no zeros. (1) The argument has more room: for n → ∞ it gives zero-freeness of D(0, c√n) for every
 c < √(2 log(1+2/π)) ≈ 0.992 (the factor π/2 in B_n is an artefact of the crude I_0 bound; numerically B_n → 1, B_64 ≈ 1.0033).
 For n ≥ 64 it gives c = 0.86 (numbers in §5). (2) The √n scale is a limitation of the method, not of the truth: numerically the nearest other
-zero is at distance ≍ n (e.g. the two-cluster spectrum λ ∈ {±1} gives φ(u) = Γ(n/2+1/2)(u/2)^{(1−n)/2}J_{(n−1)/2}(u), first zero
-j_{(n−1)/2,1} > (n−1)/2); see §5. (3) For n = 2, (iii)-type statements are trivial: φ(u) = (e^{iuλ_1} − e^{iuλ_2})/(iu(λ_1−λ_2))
+zero is at distance ≍ n (e.g. for n even, as n/2 frequencies tend to +1 and n/2 to −1, ⟨t,λ⟩ → 2T−1 with T ~ Beta(n/2,n/2)
+and φ(u) → Γ(n/2+1/2)(u/2)^{(1−n)/2}J_{(n−1)/2}(u), whose first zero is j_{(n−1)/2,1} > (n−1)/2; by Hurwitz, nearby distinct
+spectra have their first zero nearby); see §5. (3) For n = 2, (iii)-type statements are trivial: φ(u) = (e^{iuλ_1} − e^{iuλ_2})/(iu(λ_1−λ_2))
 has zeros only at 2πk/(λ_1−λ_2), |·| ≥ π.
 
 **Verdict A6′: VALID** for (i), (ii), (iii) (level 1). Dependencies: Reduction R, Vandermonde, residue theorem, T3, T5, T7.
@@ -286,9 +287,32 @@ has zeros only at 2πk/(λ_1−λ_2), |·| ≥ π.
   uniform on the circle, two clusters at ±1, equispaced on [−1,1], roots of unity, one point at −1 and the rest near +1, three
   clusters at the cube roots of unity), n = 64 and 128: largest value 0.040 (two clusters, which maximise |Σμ_k²| = n), matching the
   second-order prediction r²|Σμ_k²|/(2n(n+1)); the proof's bound is 0.0755.
-- Nearest zero of φ (argument principle on circles, then a secant step): see the table below.
+- Nearest zero of φ, i.e. distance from a to the nearest other zero of p (argument principle on circles of radius
+  0.25·1.1^k, bisection of the first bracket, secant step; then **independently confirmed** by `verify_A6_zeros.py` with a second
+  evaluator, the Taylor series ψ(u) = Σ_j i^j (n−1)!/(n−1+j)! h_j(μ) u^j: Newton converges to the same zero, winding number 0
+  on |u| = 0.98|z| and ≥ 1 on |u| = 1.02|z| in every case). Entries: |z| (and |z|/n).
 
-PART3_TABLE_PLACEHOLDER
+| spectrum (|λ_k| ≤ 1) | n = 8 | n = 16 | n = 32 | n = 64 |
+|---|---|---|---|---|
+| uniform in the disc | 10.55 (1.32n) | 17.26 (1.08n) | 33.32 (1.04n) | 62.38 (0.97n) |
+| uniform on the circle | 7.10 (0.89n) | 13.71 (0.86n) | 26.92 (0.84n) | 55.37 (0.87n) |
+| two clusters at ±1 (radius 0.03, rescaled) | 7.07 (0.88n) | 11.97 (0.75n) | 21.04 (0.66n) | 38.73 (0.61n) |
+| exact two-point limit: j_{(n−1)/2,1} | 6.99 | 11.66 | 20.54 | 37.69 |
+| equispaced on [−1,1] (closed form, zero of order n−1) | 21.99 | 47.12 | 97.39 | 197.92 |
+| roots of unity | 11.29 (1.41n) | 23.04 (1.44n) | 46.58 (1.46n) | 93.67 (1.46n) |
+| one point at −1, the rest near +1 | 7.56 (0.95n) | 12.78 (0.80n) | 22.64 (0.71n) | 41.43 (0.65n) |
+| three clusters at the cube roots of unity | 7.44 (0.93n) | 12.77 (0.80n) | 22.38 (0.70n) | 41.05 (0.64n) |
+| for comparison: 0.29√n | 0.82 | 1.16 | 1.64 | 2.32 |
+
+  Notes. (a) Equispaced spectrum λ_k = −1 + (k−1)h, h = 2/(n−1): φ(u) = e^{−iu}((e^{iuh} − 1)/(iuh))^{n−1} exactly (checked
+  numerically), i.e. p(z) = e^{−iz}(e^{ihz} − 1)^{n−1}, whose zeros are π(n−1)ℤ, each of order n−1. The scan misplaced this
+  high-order zero at n = 8 (21.95 instead of 21.99, a conditioning artefact) and correctly found no zero below 2n+10 for n ≥ 16;
+  the table shows the exact value. This p also shows that Langer's collinear bound (n−1) + 2r/π (NOTE §3) is sharp: for every
+  ε > 0 the disc D(π(n−1)/2, π(n−1)/2 + ε) contains the two zeros 0 and π(n−1) of order n−1, i.e. 2(n−1) zeros, while the bound
+  is 2(n−1) + 2ε/π. (b) The clustered spectra are rescaled by 1/max|λ_k| ≈ 1/1.03, which raises
+  their zeros slightly above the two-point Bessel values. (c) Every zero count seen (winding at 1.02|z| ∈ {1,2,3,n}) is far below
+  e·1.02|z|, consistent with (ii). (d) Evidence only: over the tested spectra the nearest other zero is at distance ≳ 0.6n
+  (decreasing towards the two-cluster value j_{(n−1)/2,1} ~ n/2), i.e. of order n, far beyond the proven 0.29√n.
 
 ## 6. Summary
 

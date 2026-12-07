@@ -2311,7 +2311,7 @@ problems:
   year: 1992
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every disc of radius 0.26 contains at most n−1 zeros (Hayman 1973: 0.025), i.e. the case l = 1 with δ = 0.26; a zero of order n−1 repels all other zeros to distance n/40 (n ≥ 120); near a tight cluster of n−1 zeros the conjectured bound holds with δ ≈ 0.15; further claims (sharp two-term case, (1+ε)(n−1) + C(ε)r, a random-matrix criterion for common zeros) await the blind check; open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every disc of radius 0.26 contains at most n−1 zeros (Hayman 1973: 0.025), i.e. the case l = 1 with δ = 0.26; N ≤ (1+ε)(n−1) + C(ε)r, so the question has a positive answer for l ≥ εn; a zero of order n−1 repels all other zeros to distance n/40 (n ≥ 120); near a tight cluster of n−1 zeros the conjectured bound holds with δ ≈ 0.15; sharp answer for two-term sums (δ = π/2); a random-matrix (HCIZ) criterion for common zeros; open'
   progress: partial
   result: partial
   short_title: Zeros of exponential sums in discs of radius δl
