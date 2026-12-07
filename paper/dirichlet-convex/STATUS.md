@@ -185,4 +185,11 @@ constant 0.60 → 0.45. The reviser also corrected the translation pages of [Yu7
   R1 (l. 681) the window [0.0864, 0.434] bounds the limiting slope, not finite-t increments; R2 (l. 184) [LPS] location (= audit 2's R1; also in
   STATUS.md); R3 (l. 184) Yudin's upper bound covers balanced sets only — add Colzani–Soardi 1981 or restrict the credit; R4 (ll. 697, 699, 708;
   bibliography) cite Gutierrez Gonzales 1993 (L_N ≥ C N^{1/2}∫ρ^{1/2}, as quoted in Liflyand's survey). Optional O1–O8. Reviser launched.
+- 2026-12-07 02:39 PT: revisions applied (`REVISIONS.md`): audit 1 R1–R4 and audit 2 R1–R2 (the [LPS] location as one sentence: penultimate
+  paragraph of the last, unnumbered section; Podkorytov's bound for a ≥ b, λb ≥ 1; Yudin for balanced sets plus Colzani–Soardi [CoS]; the
+  Gutierrez Gonzales bound [Gu] quoted from [Li06, Theorem 1.4], where the integral ∫ρ^{1/2} is squared); optional audit 1 O1, O3–O7 and audit 2
+  O1–O4, O7 applied, audit 1 O2, O8 and audit 2 O5, O6 declined; strengthened for re-check: Theorem 1.6(a), 1.12 + 0.45√(a/b) (was 0.60),
+  `code/constants.py` rerun; [Yu75] translation pages corrected (233–235); [CoS], [Gu], [Yu75] data verified (see `REVISIONS.md`); clean
+  three-pass build; main.tex md5 000ea833fd9f7934056fb1c0faf75301, main.pdf md5 eabbffc6cd6d582d819e1cd70a422479 (19 pp.). Awaiting confirmation
+  by both referees.
 
