@@ -111,4 +111,11 @@ Also written out for the paper and worth a careful read:
   R1 (l. 693) the justification also needs DΨ = I + o(1); R2 (l. 442) delete the unused ν₂; R3 (l. 415, 461) the Gronwall estimate is applied outside its
   domain — take η < 1/4 and a compact neighbourhood of the orbit; R4 (l. 500) one sentence on why p_∞ lies on the face containing ∞; R5 (l. 282) 'meets the two
   components' → 'meets one of'; R6 (§5) X_g names both a set and a vector field. Paper audit 1 pending.
+- 2026-12-06 22:46 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS** — no error affects any stated result. Beyond-the-list items,
+  derived before reading the proofs: Prop. 3.3 VALID, Prop. 7.4 / Cor. 7.5 VALID, Prop. 7.6 / Thm 1.8(c) VALID (Proposition H now has a blind derivation and a
+  hostile check); 'every degree d ≥ 3 occurs' VALID; both certificates rerun with identical output; quotations, references, build, metadata fine. Required:
+  R1 (l. 353) a false sentence about the edges at m_in; R2 (l. 377) Remark 4.3 needs Γ₀ without isolated vertices; R3 X_g used for a set and a vector field (=
+  audit 2 R6); R4 (l. 442) delete ν₂ (= audit 2 R2); R5 (l. 456, 461) Gronwall bound used outside N′ — weaken to distance η (cf. audit 2 R3); R6 (l. 498, 500)
+  choose p_∞ on the unbounded face (cf. audit 2 R4); R7 (l. 631) concavity holds only on [0, π√3/2); R8 (l. 642) Lemma 6.7 needs the p_j pairwise
+  incongruent mod Λ.
 
