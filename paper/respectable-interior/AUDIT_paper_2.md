@@ -314,7 +314,7 @@ After R1–R2, recompile (three passes) and update the md5s in STATUS.md. No oth
 Status: COMPLETE (see verdict above).
 
 ## Re-review (round 1)
-Checked 2026-12-07, 07:36–08:00 UTC.
+Checked 2026-12-07, 07:36–07:56 UTC.
 
 **Files.**
 - `main.tex` md5 bc7af58d49deeb668b170bf19b36c3f1 (819 lines) and `main.pdf` md5 afcd015320de914d8ad439d66d4b49ce (16 pp.).
@@ -378,7 +378,8 @@ single-threaded `family_2x2.py` run to the idle core 2, because processes from o
   - `weird_U.txt` is identical except its wall-clock line (3 s → 6 s on the shared machine).
   - `focus_r090.txt` is identical except its two wall-clock entries (45 → 98 s and 48 → 95 s; user time 92 s); all 32 values
     are 1.283547.
-  - `family_2x2.txt`: FAMILY_RR1_PLACEHOLDER
+  - `family_2x2.txt`: every number in all six rows and the header lines is identical, with 1 thread at exit. Only the `sec`
+    column differs (for example 90 → 273 s, because core 1 was shared until the run was moved); user time was 12 min 50 s.
 
 ### 2. Applied optional changes (all correct; none adds an unconditional mathematical claim)
 - **S3 (l. 650), "isometrically equivalent".** Correct: vec is an isometry of H^q(S₂) onto H^q(C⁴), which is not a Hilbert space

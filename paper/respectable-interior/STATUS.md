@@ -108,4 +108,4 @@ are declined. `REVISIONS.md` gives the details and the reasons.
   is built from one-dimensional integrals). Optional items applied: audit 1 S3–S7, S9, S10 and S8 for (a, b); audit 2 O1, O3–O7. Declined: audit 1 S1 (constant 1
   in Prop. 8.2, a new claim), S2 and S8 for Q; audit 2 O2, O8, O9. `main.tex` 819 lines, md5 bc7af58d…; `main.pdf` md5 afcd0153…, 16 pp. Awaiting confirmation
   by both auditors.
-
+- 2026-12-06 23:56 PT: paper audit 2 re-review (round 1, main.tex md5 bc7af58d…): **PASS** — all five required changes (its R1–R2, audit 1's R1–R3) applied correctly and completely, none of the issues recurs elsewhere; applied optional changes correct, no unconditional claim added; declined items soundly reasoned; clean three-pass build, committed PDF matches a fresh build, metadata and writing rule fine; the thread fix verified (revised programs run single-threaded; all five reproduce every committed number on ≤ 2 cores). Three optional wording notes. Paper audit 1 re-review pending.

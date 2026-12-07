@@ -429,7 +429,9 @@ verified that single-threaded runs reproduce `weird_U.txt`, `block_family.txt` a
     thread; bare NumPy had 2.
   - *Reruns.* I reran the five programs that write output files, each pinned to one core, with no thread variable
     exported. `block_family.txt` and `transport_check.txt` are byte-identical to the committed files. `weird_U.txt` and
-    `focus_r090.txt` differ only in wall-clock entries. FAMILY_RESULT_PENDING
+    `focus_r090.txt` differ only in wall-clock entries. `family_2x2.txt` (13 lines) differs only in its timing column
+    and the timing of its line 4; CPU time 773 s, wall-clock time 906 s.
+  - In every rerun, CPU time was at most wall-clock time.
   - The sentence "each runs on one core" (l. 671) is now true.
 
 *Paper audit 2.*
