@@ -16,3 +16,21 @@ Novelty: non-equivalence with explicit counterexamples NEW AS FAR AS WE CAN TELL
 citing NTV 2003, OpenAlex full-text and arXiv searches, Tolsa, Hytönen–Martikainen, Martikainen, Volberg–Eiderman texts; NTV
 themselves had no counterexamples; Tolsa's 2014 book and Volberg's CBMS notes not readable in full). P2/P3: NEW AS FAR AS WE
 CAN TELL but elementary; present as an observation.
+
+## Hostile auditor 2 — constructor_A.md v4, §5 (S′), §5.1 (R′), §6.1 (Lemma Q), §6.2 (R) (full report: `audit_hostile_2.md`)
+Verdicts: Example S′ VALID; Example R′ VALID; Lemma Q VALID (constant recomputed: ≥ 7.73·10⁻⁴ n^{1/4}; upper bound
+1 + ½(1+2√n)^{1/2} re-derived); Example R VALID WITH FIXES. Overall for §5–§6: VALID WITH FIXES. No fatal error found.
+Required fixes (all in §6.2): (R-1) "(W2)_a with A = 1" → "(W2)_a with A = a". The proof gives |P_ε(aQ,Q)| = |P_ε(Q,aQ)| ≤
+C_aμ(aQ); with A = 1 the claim is false (unit square containing both layers of block n over J = [½−δ,½] gives
+|P_ε(aQ,Q)|/μ(Q) ≳ n/2). Immaterial for the conclusion, since A is existential. (R-2) In case (γ), add for the finitely many
+n < n₀(a): |P_ε(aQ,Q)|_n| ≤ 4n₀(a)μ₀(Q∩U_n) + 2(‖g'‖+1)μ₀(aQ∩U_n) (Lemma 4.3(b) and (4.1)). (R-3) "Lemma 4.3 holds verbatim"
+→ "Lemma 4.3(b),(c) hold verbatim (also with a [0,1]-weight on F in (c)); Lemma 4.3(a) is replaced by Lemma R2(iii)" (the proof
+of 4.3(a) uses the cancellation of c_i; 4.3(a) is never used for the Λ-kernel).
+Optional: R2(ii) needs |J| < 2^{−M(l*−1)−1} and "(5/8)2^{−Mi} < |J|" to count l_P−l*+1 scales (otherwise 37 instead of 33);
+§5: the line spacing is 3/(√2η_5), not 3/η_5; §6.1: mark "any example of this type has ratio O((log 1/η)^{1/4})" as heuristic.
+Agree with auditor 1 that cubes must be declared axis-parallel (S′ needs it; R′ concerns balls only).
+Established (N = 2, d = 1, every a > 1, axis-parallel cubes): S′: (W1) ∧ (W2)_a ∧ ¬(W3) ∧ ¬(W4)_a, so (W1)⇏(W3), (W1)⇏(W4)_a,
+(W2)_a⇏(W3), (W2)_a⇏(W4)_a (negative half via Lemma 4.2, audited by auditor 1); R′: (W4)_a ∧ ¬(W3), so (W4)_a⇏(W3); R (with
+A = a): (W2)_a ∧ ¬(W1), so (W2)_a⇏(W1); Lemma Q, and the O(n^{1/4}) upper bound within the dyadic model. With E1 and S
+(auditor 1), all 12 ordered pairs are settled. Evidence (`code_audit2/`): exact evaluation of Lemma Q (0.0151 at n = 1024 versus
+the bound 0.0040), toy checks of Lemma R1 and of the R-1 mechanism, exact crossing-bound clipping over 4·10⁵ squares.

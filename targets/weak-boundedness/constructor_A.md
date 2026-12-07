@@ -523,3 +523,15 @@ So with n ≈ log₂(1/η)/M active scales, any example of this type has ratio O
 - **Recommended (§0).** Cubes are axis-parallel throughout (as in `NOTE.md` §2); Example S′ fails for squares rotated by 45°, while E1 and S do
   not depend on this.
 
+## Post-audit fixes (applied by the coordinator, 2026-12-07 00:26 PT; verbatim from `audit_hostile_2.md`)
+- **R-1 (§6.2, Example R).** Replace "(W2)_a with A = 1" by "(W2)_a with A = a". The proof establishes |P_ε(aQ,Q)| = |P_ε(Q,aQ)| ≤ C_aμ₀(aQ),
+  which is (W2)_a with A = a; with A = 1 the first half is false (explicit family in `audit_hostile_2.md` §4: |P_ε(aQ,Q)|/μ₀(Q) ≳ n/2).
+- **R-2 (§6.2, case (γ)).** Add, for the finitely many blocks n < n₀(a) with ℓ < 4η_n/(a−1):
+  |P_ε(aQ,Q)|_n| ≤ 4n₀(a)μ₀(Q∩U_n) + 2(‖g′‖+1)μ₀(aQ∩U_n) (Lemma 4.3(b) and (4.1)).
+- **R-3 (§6.2 and §5.1).** Replace "Lemma 4.3 holds verbatim … since its proof only uses |Λ_ic_i| ≤ 1" by "Lemma 4.3(b),(c) hold verbatim
+  (also with a [0,1]-weight on F in (c)); Lemma 4.3(a) is replaced by Lemma R2(iii)". (No proof uses 4.3(a) for the Λ-kernel.)
+- **R-4 (optional, §6.2, Lemma R2(ii)).** Write |J| < 2^{−M(l*−1)−1} and "scale i acts only if (5/8)2^{−Mi} < |J|", or replace 33 by 37.
+- **Lemma Q (§6.1).** The sentence "any example of this type has ratio O((log 1/η)^{1/4})" is a heuristic remark (optimality is proved only within
+  the dyadic model). The growth constant recomputes as 7.73·10⁻⁴ n^{1/4} ≥ 7·10⁻⁴ n^{1/4}.
+- **Cosmetic (§5, Example S′).** The diagonal lines are 3/(√2η₅) apart, not 3/η₅. S′ uses axis-parallel cubes (as `NOTE.md` §2 requires).
+

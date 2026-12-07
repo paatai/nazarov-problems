@@ -4,7 +4,8 @@ Auditor: paper auditor 2 (of two, independent). Started 2026-12-07 07:55 UTC.
 Audited version: `main.tex` md5 383f2998ae9acf7055572f369b8f9257, `main.pdf` md5 d8672b881952f4331906b05aed772bfd (18 pp.).
 Scratch code: `code_audit2/` (single-threaded).
 
-Status of this file: **in progress** (saved incrementally).
+Status of this file: **complete**. Verdict: **PASS WITH MINOR REVISIONS** (R1, R2: wording about the source; optional O1–O7).
+Blind checks: items 5, 7, 8 and 9 are all **VALID**.
 
 ---
 
@@ -301,3 +302,179 @@ All read line by line after Parts I–II were written (including auditor 1's ite
   presented as an idea, "We have not carried this out" (line 898).
 
 (Constants script and build: see Part V.)
+
+---
+
+## Part IV. Labelling, credits and citations (duties 3–4)
+
+Sources used: `data/src/P011/main.tex` (the source TeX); arXiv sources of 1201.4319 [LSSU], 1001.4043 [LSUT], 1003.1596 [NTV05]
+and the PDF of math/9711209v1 [NTV97], all fetched to `/tmp` only (nothing written into the repository).
+
+### IV.1 Labelling
+
+- **Verified list vs. beyond.** Every item of the "beyond the verified list" section of `STATUS.md` (items 1–12) has a complete written
+  proof in the paper, and I checked all of them (Parts I–III). The items of the verified list are not overstated: Theorem A is labelled
+  known (Treil's argument), Theorem B(i) "known in substance" (Petermichl–Wittwer), and the Cantor pair as due to [LSUT]. No result
+  is claimed that the paper does not prove.
+- **The answer to the source's question** (line 150, abstract line 46) is exactly what is proved:
+  - (8.1) is necessary for all weights (Theorem A);
+  - (8.2), (8.3), (8.5) and (8.6) are not necessary in the classes (R1)–(R3) and (R5) (Theorem C, Remark 5.5);
+  - (8.4) is not necessary in the class (R1) (Theorem D);
+  - open: (8.4) in (R2)–(R5) and for doubling weights (Problem 8.3), and (8.2), (8.3), (8.5), (8.6) in (R4) (Problem 8.4).
+    Both problems are stated as questions (lines 890–896).
+- **Vanishing weights are stated wherever it matters:**
+  - abstract (line 46: "Here the weights vanish on sets of positive measure", and the last sentence on the a.e.-positive case);
+  - the statement of Theorem D (line 131), the table (line 146) and the summary (line 150);
+  - line 731, the proof of Theorem D (line 839), and §8 (lines 891, 898).
+
+  Theorem E (line 134) says only "bounded weights". This is true as written, although the single-copy weights used for \(\|H_0\|\) vanish
+  outside \(L_N\). The vanishing can be removed at no cost (O7 below).
+- **Table of classes (lines 140–148), checked.**
+  - Theorem C: yes for (R1), (R2), (R3), (R5); no for (R4), because \(v^{-1}=\sin^{-2}(\theta/2)\notin L^1\).
+  - Theorem D: (R1) only. Vanishing on a set of positive measure excludes (R2), and (R3)–(R5) are contained in (R2).
+- **Credits:**
+  - Theorem A: Treil's argument, recorded by Sarason [Sa], and [NTV05, §3]. I checked that §3 of arXiv:1003.1596 ("Necessity in the Main
+    Theorem") contains the Blaschke-factor commutator argument for measures on \(\T\).
+  - Theorem B(i): Petermichl–Wittwer.
+  - The pair: [LSUT, Theorem 10.1].
+  - The two-weight theorem: [LSSU] + [L]; Hytönen [Hy] for the removal of the restriction on common point masses.
+  - Zheng [Zh], [TVZ] and Nazarov [N] are cited for the earlier conditions.
+- **Novelty wording.** "New as far as we can tell" (line 156) and "as far as we can tell the necessity of the latter has not been studied"
+  are suitably hedged. "Heuristically, (8.4) fails … for the same reason as the dual pivotal condition" is labelled as a heuristic.
+  I also confirmed that the Theorem C pair is not doubling, so Problem 8.3 (doubling version) is not trivially settled by it.
+- **Is class (R1) allowed by the source's formulation?** Yes.
+  - In the source introduction (TeX lines 211–247), Nazarov, Treil and Volberg start from measures, reduce to \(d\mu=u\,dt\),
+    \(d\nu=v\,dt\), put \(w:=u^{-1}\), and state that the uniform boundedness of \(T_\sigma:L^2(u)\to L^2(v)\) "is equivalent to the uniform
+    boundedness of the operators \(M_v^{1/2}T_\sigma M_w^{1/2}\) in usual (non-weighted) \(L^2\)". They then use "\(T_\sigma:L^2(w^{-1})\to L^2(v)\)"
+    as a synonym (line 247).
+  - Section 8 uses the same notation for \(H\) (TeX lines 2013, 2083, 2089). It nowhere requires \(w,v>0\) a.e. (the proof assumes \(w,v\)
+    continuous "because the estimates … are independent from these assumptions").
+  - The \(M_v^{1/2}(\cdot)M_w^{1/2}\) formulation makes sense for weights vanishing on sets of positive measure. In the original measure
+    language, \(w=0\) on a set would mean \(u=+\infty\) there.
+  - So (R1) is a legitimate reading. The paper presents it as one of five classes and leaves the a.e.-positive case open. This is honest.
+  - **However**, the attribution at line 103 ("In their introduction Nazarov, Treil and Volberg formulate the two-weight problem as the
+    boundedness on \(L^2\) of \(M_v^{1/2}HM_w^{1/2}\)") is inaccurate in detail. The source never writes \(M_v^{1/2}HM_w^{1/2}\); its introduction
+    writes \(M_v^{1/2}T_\sigma M_w^{1/2}\) for the Haar multipliers. The same applies to line 231 ("which is the formulation of [NTV97]").
+  - Line 107 calls "boundedness on trigonometric polynomials" "the literal setting of [NTV97]". The source's test functions are
+    *continuous* functions (source line 2120, "Let \(f,g\) be continuous real valued functions on \(\T\)"), as the paper itself says at line 103.
+    In (R3) the two coincide, so nothing mathematical depends on this.
+
+  → **R1.**
+
+### IV.2 Citations
+
+- **Quotation (lines 96–98).** It is verbatim against source lines 2024–2027 (the double space after "another" in the TeX is immaterial). It
+  is on p. 29 of the arXiv PDF (math/9711209v1, 36 pp.; checked with `pdftotext`), and Theorems 8.2 and 8.3 are on p. 30. The citation
+  "Section 8, p. 29" is correct.
+- **"which they recall in the same paragraph" (line 100).** The earlier conditions (Zheng's theorem, Sarason's question, Nazarov's
+  counterexample, [TVZ]) are recalled in the *preceding* paragraph (source lines 2008–2022). In the PDF, the quoted sentence opens a new
+  indented paragraph. → **R2.**
+- **Zheng's condition.** The source writes \(\sup v^{1+\eta}(z)w^{1+\eta}(z)\) in its Poisson-extension notation, which is ambiguous. The paper's
+  \(\sup P[v^{1+\eta}]P[w^{1+\eta}]\) is the correct reading: at \(\eta=0\) it is (8.1), consistent with the Nazarov remark.
+- **Theorems 8.2 and 8.3** (source lines 2081–2114), the form and kernel of \(H_0\) (lines 2063–2075), the Remark (lines 2093–2101), "We leave
+  Theorem 8.3 to the reader" (line 2118) and Theorem 0.3 (lines 357–372) are all restated faithfully. The paper's reading of Theorem 8.3
+  is flagged as a reading and is irrelevant to necessity.
+- **The two misprints are real and correctly fixed.**
+  - The Poisson kernel is printed as \(\frac{1-|z|^2}{|1-\bar zt|}\) (source line 2032).
+  - The source says "\(\Delta(G(\mu))=\mu\)" (line 2037), whereas \(\Delta G(\mu)=-2\pi\mu\) for \(G(z,\zeta)=\log\bigl|\frac{1-\bar z\zeta}{z-\zeta}\bigr|\).
+  - Neither affects (8.2)–(8.6).
+- **[LSSU] = Theorem 1.3 of arXiv:1201.4319.** This is `t:main`; theorems share the equation counter, and it follows (1.1) and (1.2).
+  - Hypotheses: locally finite positive Borel measures with no common point masses; \(P(\sigma,I)P(w,I)\le\mathscr A_2\); both testing
+    inequalities.
+  - Conclusion: the inequality with \(\sup_{0<\epsilon<\delta}\), and \(\mathscr N\approx\mathscr A_2^{1/2}+\mathscr T\).
+  - \(P(\mu,I)\) and \(H_{\epsilon,\delta}\) (including the sign) are defined exactly as in the paper's line 610.
+  - In the testing conditions the truncations are suppressed. The paper says so (line 622) and verifies every truncation uniformly, so the
+    theorem applies under any reading.
+  - It is applied with input \(\mu=\sigma\) (atoms) and output \(\nu=\omega\) (non-atomic, so there are no common point masses). This is the
+    direction used in Corollary 6.5 and Lemma 7.1, where the input \(W_N\) comes from \(\sigma\) and the output \(V_N\) from \(\omega\).
+  - The abstract of 1201.4319 confirms that the sufficiency proof is split with Part II [L].
+
+  Theorem 6.3 of the paper matches exactly.
+- **[LSUT] = Theorem 10.1 of arXiv:1001.4043.** This is `t.example`, the first numbered item of §10, "A Counterexample to the Pivotal
+  Conditions". The pair is \((\omega,\sigma)\) with
+  \(\sigma=\sum s^k_j\delta_{z^k_j}\), where \(z^k_j\) is the unique zero of \(H\omega\) in the gap \(G^k_j\) and \(s^k_j=(\frac13)^k(\frac23)^k=(\frac29)^k\), \(k\ge0\).
+  This is exactly the paper's pair (lines 569–573). LSUT show that it fails the dual pivotal condition, and they deduce boundedness from
+  their main theorem. Both statements in line 156 are correct.
+- **Bibliography (14 items).** The data are plausible and agree with my knowledge and with the Crossref/zbMATH notes in `STATUS.md`.
+  - The [N] title and year are as in the source's own bibliography (source line 2493).
+  - "Theorem numbers refer to the arXiv version" is stated for [LSSU] and [LSUT].
+  - "preprint, 2005" for [NTV05] matches the arXiv comment cited in `STATUS.md`.
+
+## Part V. Constants and build (duties 2 and 5)
+
+- **`code/check_constants.py`.** Rerun with `OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=1` in 0.8 s. The output is
+  byte-identical to `code/check_constants.txt`: 47 `[OK]` lines and "ALL CHECKS PASSED".
+  - The script covers every elementary constant I recomputed by hand: \(\frac{11}{80}\), \(\frac{4608}{35\pi}<42\), \(\frac{96}{625}\), \(\Sigma\le\frac{288}{525}\), \(c_\star\),
+    \(C_\Sigma\), the numbers of §8, and so on.
+  - My independent `code_audit2/blind_numbers.py` agrees on all shared numbers.
+  - Part 3 of the script (the zero lemma for generations 0–3) is numerical evidence only. Lemma 6.1 is proved analytically, and I checked
+    that proof (Part II).
+- **Build.** I copied `main.tex` to `/tmp` and ran three `pdflatex` passes.
+  - The pass-3 log has no warnings, no undefined references or citations, and no over- or underfull boxes. The PDF has 18 pages and
+    478 962 bytes.
+  - The rebuilt PDF is byte-identical to the committed `main.pdf` once `/CreationDate`, `/ModDate` and `/ID` are removed, and the
+    `pdftotext` outputs are identical. **The committed PDF is current.**
+  - Auxiliary files existed only in `/tmp` and were removed.
+  - The md5s of `main.tex` and `main.pdf` are unchanged at the end of the audit.
+- **Metadata (`pdfinfo` of the committed PDF).** Author is "Curated by Paata Ivanisvili", and Creator and Producer are empty (`\pdfsuppressptexinfo`
+  is set).
+- **Author line.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (line 40). It appears uncapitalized on the title page and in the
+  running heads.
+- **Acknowledgment (lines 900–901).** It is exactly the prescribed sentence, checked character by character.
+  - A search of `main.tex` and of the PDF text for company, AI-lab and product names finds no other occurrence. The matches for "llm"
+    are inside "Bellman".
+  - The bibliography names only academic publishers, which is normal citation form.
+- **Hygiene.** Third-party sources are in `/tmp` only. My scratch is one 2.4 kB script in `code_audit2/`. I ran no git write commands.
+
+---
+
+## Verdict: **PASS WITH MINOR REVISIONS**
+
+The mathematics is correct throughout:
+- all four blind-checked items (5, 7, 8, 9) are **VALID**;
+- every other proof checks;
+- every constant is confirmed;
+- the build and metadata are clean.
+
+The required changes are wording only. They concern how the source's setting is described.
+
+**R1 (lines 103, 107, 231): describe the source's formulation accurately.**
+- Line 103: replace "In their introduction Nazarov, Treil and Volberg formulate the two-weight problem as the boundedness on \(L^2\) of
+  \(M_v^{1/2}HM_w^{1/2}\), where \(M_u\) is multiplication by \(u\); this makes sense for weights that vanish on sets of positive measure." with
+  "In their introduction Nazarov, Treil and Volberg identify boundedness from \(L^2(w^{-1})\) to \(L^2(v)\) with the boundedness on \(L^2\) of
+  \(M_v^{1/2}TM_w^{1/2}\), where \(M_u\) is multiplication by \(u\) (they do this for their Haar multipliers \(T=T_\sigma\)), and in Section 8 they
+  use the same notation for \(H\). For \(H\) this is the boundedness of \(M_v^{1/2}HM_w^{1/2}\) on \(L^2\), which makes sense for weights that
+  vanish on sets of positive measure."
+- Line 107: replace "boundedness on trigonometric polynomials, which is the literal setting of~\cite{NTV97}, is the same as" with
+  "boundedness on continuous functions, which are the test functions in the proof of~\cite[Theorem~8.2]{NTV97}, or on trigonometric
+  polynomials, is the same as".
+- Line 231: replace "which is the formulation of~\cite{NTV97}." with "which is the formulation used in~\cite{NTV97} (there for Haar
+  multipliers)."
+
+**R2 (line 100).** Replace "which they recall in the same paragraph" with "which they recall in the preceding paragraph".
+
+After the edits: run three pdflatex passes, check that there are no warnings and that the metadata are unchanged, and remove the
+auxiliary files.
+
+**Optional (O1–O7):**
+- **O1 (line 843, proof of Theorem E).** State \(\|\widehat W_N\|_1\|\widehat V_N\|_1\le\frac95 64^{-N}<1\). Lemma 2.6(i) needs this to give the
+  constant \(\frac2\pi((\mathfrak N+1)^2+1)^{1/2}\).
+- **O2 (lines 687 and 693, Lemma 7.1(a)).** Add the one-line reason for boundedness: \(W_N\le\max_z s_z/(2\eps_N)\) and \(V_N\le1/(2\eps_N)\).
+- **O3 (line 723).** Mention that both sides of (7.3) scale by the Jacobian \(8^{-n}\) under \(y=T_n(t)\).
+- **O4 (line 600, (G2)).** "Meets at most two" can be "at most one", since \(4t<3^{-m}\) and distinct generation-\(m\) Cantor intervals are
+  \(\ge3^{-m}\) apart. This halves \(C_\sigma\); it is harmless as written.
+- **O5 (lines 46, 156, 612).** "Lacey, Sawyer, Shen, Uriarte-Tuero and Lacey" reads like a typo. Suggest "Lacey, Sawyer, Shen and
+  Uriarte-Tuero~\cite{LSSU}, completed by Lacey~\cite{L}".
+- **O6 (line 150 and abstract).** Optionally add "in the class (R1)" after "none of the other conditions is" in the abstract. The next
+  sentences already qualify it, so this is not required.
+- **O7 (after line 844; possible strengthening of Theorem E).** Theorem E holds with weights bounded above **and below**, that is, in
+  class (R4).
+  - For the single copy, replace \((w,v)\) by \((w+\epsilon,v+\epsilon)\). The four-pair splitting of line 898 gives
+    \(\|H\|\le(B_1^2+\epsilon\|w\|_\infty)^{1/2}+(\epsilon(\|v\|_\infty+\epsilon))^{1/2}\), where \(B_1\) is the single-copy bound.
+  - \(|w'|/(w+\epsilon)\uparrow|w'|/w\) as \(\epsilon\downarrow0\), and the same holds for \(v\). Also \(\|f\|_{L^2((w+\epsilon)^{-1})}\le\|f\|_{L^2(w^{-1})}\). So by monotone
+    convergence, the test functions of Prop. 7.5 give \(\liminf_{\epsilon\to0}\|H_0\|\ge c_\star\sqrt N\).
+  - For (8.2) and (8.3), use \((w_n,v+\epsilon)\): \(G(|v'|^2w_n)(x)/(v(x)+\epsilon)\to G(|v'|^2w_n)(x)/v(x)\), and \(G(|w_n'|^2(v+\epsilon))\ge G(|w_n'|^2v)\).
+  - So in (R4) the constants in (8.2)–(8.4) are not controlled by \(\|H\|\). This complements Problem 8.4 and shows that Theorem E is not
+    an artefact of vanishing weights.
+
+Finished 2026-12-07 08:26 UTC (VM clock).

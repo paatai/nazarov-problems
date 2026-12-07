@@ -96,5 +96,8 @@ There are alternative definitions (not equivalent) that would also work."); §0.
 - Hostile auditor 1 (§0–§4, §7–§8; `audit_hostile_1.md`): VALID WITH FIXES, no fatal error — F1, F2, P1, P2, P3, E1, S VALID; fixes (a), (b)
   applied as post-audit fixes in `constructor_A.md`. Novelty: non-equivalence with explicit counterexamples NEW AS FAR AS WE CAN TELL; P2/P3 new
   but elementary. Row 4' should read N−1 < d ≤ N.
-- Pending: hostile auditor 2 (§5–§6: S′, R′, Lemma Q, R), blind reconstructions 1 (P2, P3, E1, S) and 2 (S′, R, R′).
+- Hostile auditor 2 (§5–§6; `audit_hostile_2.md`): no fatal error — S′, R′, Lemma Q VALID; R VALID WITH FIXES (R-1: A = a, not A = 1;
+  R-2: one added bound for n < n₀(a); R-3: one corrected sentence; R-4 optional); fixes applied as post-audit fixes in `constructor_A.md`.
+  Both hostile audits together: all 12 non-implications in ℝ², d = 1, every a > 1, hostile-VALID (with fixes).
+- Pending: blind reconstructions 1 (P2, P3, E1, S) and 2 (S′, R, R′).
 
