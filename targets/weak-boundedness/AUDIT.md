@@ -53,3 +53,16 @@ near a hyperplane or a sphere via a covering count of the boundary layer), with 
 - Level 2 for R and R′ launched 2026-12-07 04:33 PT (bc-744b337c…, `blind_reconstruction_L2_R.md`), with `level2_statements_R.md` (the §4 calculus, Lemma Q,
   the data and Lemmas R1, R2 of Example R, the data and claims of Example R′, the hostile corrections; proofs withheld).
 
+## Blind reconstruction 1b, level 1 (bc-58d4f692…, `blind_reconstruction_1b.md`), finished 2026-12-07 04:49 PT — recorded by the coordinator
+**E1 VALID, S VALID** (independent constructions). E1: antisymmetric kernel Σ4^kχ(4^k|x−y|)(cos 2π4^kx₁ − cos 2π4^ky₁); far-apart pairs of lines,
+an outside line with density 1/4 and an inside line with density (1/4)·1_{S_n>0} (S_n a lacunary cosine sum); (W1), (W3) pairings vanish by
+antisymmetry; the pairing across the square's edge is ≳ √n while μ(AQ) ≤ 1/2. S: symmetric localized kernel; three lines per piece with
+densities c, c·1_G, c·1_{G^c} and a far ballast line supplying mass for huge discs; a square cutting two lines breaks (W1) and (W2)_a; discs cost
+≲ R ≲ μ(AB), so (W3), (W4)_a hold.
+
+## Coordinator's interim conclusion (2026-12-07 04:49 PT)
+- VERIFIED (hostile + blind): P2 (d > N−1: (W1)⇔(W2)_a, (W3)⇔(W4)_a), P3 (N = 1: all equivalent); in ℝ², d = 1, every a > 1: E1 [(W1)⇏(W2),
+  (W1)⇏(W4), (W3)⇏(W2), (W3)⇏(W4)], S [(W3)⇏(W1), (W4)⇏(W1), (W4)⇏(W2)], S′ [(W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4)] — ten of the twelve
+  non-implications.
+- Hostile-checked only (blind level 1 inconclusive; level 2 running): R [(W2)⇏(W1)], R′ [(W4)⇏(W3)].
+

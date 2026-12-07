@@ -1,0 +1,7 @@
+restart 0: best ratio CLT = 0.11515
+restart 1: best ratio CLT = 0.10049
+restart 2: best ratio CLT = 0.097467
+restart 3: best ratio CLT = 0.14385
+restart 4: best ratio CLT = 0.16225
+restart 5: best ratio CLT = 0.10435
+OVERALL best CLT ratio (p=3.0, N=6) = 0.16225

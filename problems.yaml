@@ -777,7 +777,18 @@ problems:
   year: 2003
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: in ℝ² with d = 1, for every a > 1, ten of the twelve non-trivial implications fail, by explicit measures and smooth Calderón–Zygmund kernels: (W1)⇏(W2), (W1)⇏(W4), (W3)⇏(W2), (W3)⇏(W4) (antisymmetric kernel), (W3)⇏(W1), (W4)⇏(W1), (W4)⇏(W2), (W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4) (symmetric kernels); for d > N−1, (W1)⇔(W2) and (W3)⇔(W4), and for N = 1 all four are equivalent; hostile-checked only (blind check pending): (W2)⇏(W1) and (W4)⇏(W3), via a dyadic martingale lemma; open: cubes versus balls for N−1 < d ≤ N, and examples for general N ≥ 2, d ≤ N−1'
+  progress: partial
+  result: partial
+  short_title: Mutual non-implications between four weak-boundedness conditions
+  keywords:
+  - weak boundedness property
+  - Calderón–Zygmund operators
+  - non-doubling measures
+  - Tb theorem
+  - counterexamples
+  - lacunary series
+  - martingales
   openness_file: catalog/openness/B_riesz.md
   target: weak-boundedness
 - id: N037
