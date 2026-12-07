@@ -28,3 +28,19 @@ From `blind_statements_A.md` only. **All claims VALID**, with own proofs; numeri
   (Löwner's lemma).
 - Question Q: if A1 and A2 hold, it is answered negatively for every p ∈ (1, ∞) and every T > 0.
 
+## Hostile audit B (§§5–7 + literature; bc-822308f9…, `audit_hostile_B.md`), finished 2026-12-07 06:41 PT — recorded by the coordinator
+No fatal error. Verdicts:
+- Lemma 5.1: VALID. Theorem 4: VALID (c ∈ L², Fourier test functions, Young/Parseval with constant 1; L² suffices, boundedness not needed).
+- Corollary 5.2: VALID WITH FIXES — in (b) require δ₀ ≤ δ < 4 − δ₀ (for δ < δ₀ the KNS solution itself violates the condition).
+- Remark 5.3(a): VALID WITH FIXES (wording) — the operator norm is exactly 1 but is not attained by any Fourier mode (supremum).
+- Lemma 6.1: VALID.
+- Theorem 5: VALID WITH FIXES — add the line deriving v(0) = u₀ from (D) and L¹-continuity; the mollified adjoint, a^μ_x ≤ κ, the error term
+  and the traces at ε and T are correct.
+- Proposition 7.1: VALID WITH FIXES — the same added line; drop "(and in 𝒲^∞)", which is unproven (𝒲^∞ has no L¹-continuity in time,
+  which Lemma M assumes).
+Literature: Theorem 4 new as far as we can tell; Theorem 5 partly known (Oleinik's duality method; a nonlocal adjoint is used by
+Coclite–di Ruvo, arXiv:1403.2349, for Ostrovsky–Hunter; for fractal Burgers Alibaud–Andreianov's Remark 3.1 states the characterization only
+as a belief) — the statement at the critical order is new as far as we can tell; Lemma M open as far as we can tell; the Alibaud–Andreianov
+introduction sentence is not supported by its citations (KNS and Kiselev's survey call rough-data uniqueness open; Miao–Wu prove uniqueness
+only in a Besov class; Dong–Du–Li checked by abstract only).
+

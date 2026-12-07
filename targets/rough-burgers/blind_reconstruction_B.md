@@ -1,6 +1,8 @@
 # Blind reconstruction B (level 1) — target rough-burgers (N170)
 
-**Status: IN PROGRESS — all proofs written (§§0–5); numerical sanity checks (§6) and a final re-read pending.**
+**Status: COMPLETE — proofs §§1–5, numerical sanity checks §6, summary §7. Verdicts: B1 VALID; B2(a) VALID; B2(b) VALID (wording
+remark); B2(c) VALID for the norm (parenthetical overstated: $\theta=1$ also works); B3 VALID; B4 VALID for $\mathcal W^b_p(T)$, the
+$\mathcal W^\infty(T)$ clause INCONCLUSIVE as stated (needs $C([0,T];L^1)$).**
 
 Sources used: `targets/ROLES.md`, `targets/rough-burgers/blind_statements_B.md`, `NOTE.md` §§1–5 only (lines 1–89),
 KNS source (`data/src/P046/main.tex` §5), companion paper `paper/burgers-continuity/main.tex` (Lemmas 2.2, 2.6, 3.5, 4.1, 4.4,
@@ -73,9 +75,10 @@ $g=\varphi(\cdot,t)-\varphi(\cdot,s)$, with the uniform continuity of $\varphi,\
 $t_0=0$ (translate). Put $\tilde\varphi=\varphi$ for $t\ge0$ and $\tilde\varphi(x,t)=2\varphi(x,0)-\varphi(x,-t)$ for $-T_1<t<0$; then
 $\tilde\varphi,\tilde\varphi_t,\tilde\varphi_x,\tilde\varphi_{xx}$ are continuous on $\mathbb T\times(-T_1,T_1)$ (both one-sided $t$-derivatives
 at $t=0$ equal $\varphi_t(x,0)$). Let $\zeta\in C^\infty(\mathbb R)$ with $\zeta=1$ on $[-\sigma/2,\infty)$, $\zeta=0$ on $(-\infty,-\sigma]$,
-$\sigma=T_1/2$, put $\Phi=\zeta\tilde\varphi$ (supported in $\mathbb T\times[-\sigma,T']$) and $\Phi_j=\rho_j*\Phi$ with a space–time
-mollifier $\rho_j\ge0$ supported in $\{|x|,|t|\le1/j\}$. For large $j$ the restriction of $\Phi_j$ to $t\ge0$ lies in
-$C_c^\infty(\mathbb T\times[0,T_1))$ (support in $t\le T'':=\frac{T'+T_1}2$), and $\partial^\alpha\Phi_j\to\partial^\alpha\varphi$ uniformly on
+$\sigma=\min(1,T_1)/2$ (so $T_1=\infty$ is allowed), put $\Phi=\zeta\tilde\varphi$ (supported in $\mathbb T\times[-\sigma,T']$) and
+$\Phi_j=\rho_j*\Phi$ with a space–time mollifier $\rho_j\ge0$ supported in $\{|x|,|t|\le1/j\}$. Fix $T''\in(T',T_1)$. For
+$j>1/(T''-T')$ the restriction of $\Phi_j$ to $t\ge0$ lies in $C_c^\infty(\mathbb T\times[0,T_1))$ (support in $t\le T''$), and
+$\partial^\alpha\Phi_j\to\partial^\alpha\varphi$ uniformly on
 $\mathbb T\times[0,T_1)$ for $\alpha\in\{0,t,x,xx\}$; hence $\Lambda\Phi_j\to\Lambda\varphi$ uniformly. Since $u,u^2\in L^1(\mathbb T\times(0,T''))$
 and $f\in L^1$, every term of the identity for $\Phi_j$ converges to the corresponding term for $\varphi$. ∎
 
@@ -276,7 +279,8 @@ self-adjoint with $P_N\partial_x^j\phi^N=\partial_x^j\phi^N$,
 $$\tfrac12\tfrac d{ds}\|\partial_x^j\phi^N\|_2^2\le\langle\partial_x^j(b\phi^N_x),\partial_x^j\phi^N\rangle
 =-\tfrac12\langle\partial_xb,(\partial_x^j\phi^N)^2\rangle+\sum_{i=1}^j\tbinom ji\langle\partial_x^ib\,\partial_x^{j+1-i}\phi^N,\partial_x^j\phi^N\rangle
 \le C_j\|\phi^N\|_{H^j}^2,$$
-with $C_j$ depending on $\max_{i\le j}\|\partial_x^ib\|_\infty$. Summing over $j\le m$: $\|\phi^N(s)\|_{H^m}\le e^{C'_ms}\|\psi\|_{H^m}$ for all $m$,
+with $C_j$ depending on $\max_{1\le i\le j+1}\|\partial_x^ib\|_\infty$ (for the first term,
+$|\langle\partial_xb,(\partial_x^j\phi^N)^2\rangle|\le\|\partial_xb\|_\infty\|\partial_x^j\phi^N\|_2^2$). Summing over $j\le m$: $\|\phi^N(s)\|_{H^m}\le e^{C'_ms}\|\psi\|_{H^m}$ for all $m$,
 uniformly in $N$, and then $\|\phi^N_s(s)\|_{H^m}\le C''_m$. By Arzelà–Ascoli (equicontinuity in $H^m$, pointwise boundedness in $H^{m+1}$,
 Rellich) and a diagonal argument, a subsequence converges in $C([0,S];H^m)$ for every $m$ to some $\phi$. In
 $\phi^N(s)=P_N\psi+\int_0^s[-\Lambda\phi^N+P_N(b\phi^N_x)]d\sigma$ we have
@@ -377,3 +381,97 @@ prove strong continuity for bounded distributional solutions nor apply Lemma M w
   $\|f\|_p^p\le\|f\|_\infty^{p-1}\|f\|_1$ gives $C([0,T];L^p)$.
 - Smallest missing lemma for the clause as stated: *every bounded distributional solution of (B) on $[0,T)$ with datum $u_0$ has a
   representative in $C([0,T];L^1)$*, or alternatively a version of Lemma M for weakly continuous bounded $v$.
+
+---
+
+## 6. Numerical evidence (evidence only; no proof above uses it)
+
+Code: `code_blindB/b2c_norm.py`, `code_blindB/adjoint_lip.py` (numpy, single-threaded, under a minute each). Raw outputs are in
+`/tmp/rb_blindB/*.out` (scratch, not kept).
+
+**6.1 B2(c).** This is the Galerkin approximation (piecewise constants, $n$ cells) of the per-mode operator
+$V_\lambda g(t)=\int_0^t\lambda e^{-\lambda(t-s)}g(s)ds$ on $L^2(0,T)$. Its top singular value is a lower bound for $\|V_\lambda\|$ and converges to it under
+refinement ($V_\lambda$ is Hilbert–Schmidt).
+
+| $\lambda T$ | $n$ | $\|V_\lambda\|$ (Galerkin) | lower $\sqrt{1-2/(\lambda T)}$ | upper $1-e^{-\lambda T}$ |
+|---|---|---|---|---|
+| 1 | 400 | 0.442120 | 0 | 0.632121 |
+| 3 | 400 | 0.773817 | 0.577350 | 0.950213 |
+| 10 | 400 | 0.961377 | 0.894427 | 0.999955 |
+| 30 | 400 | 0.994899 | 0.966092 | 1.000000 |
+| 100 | 400 | 0.999512 | 0.989949 | 1.000000 |
+| 300 | 1200 | 0.999945 | 0.996661 | 1.000000 |
+| 1000 | 3000 | 0.999995 | 0.998999 | 1.000000 |
+
+This is consistent with $\|\mathcal K\|=\sup_k\|V_{\lambda_k}\|=1$, with no mode attaining it.
+
+**6.2 Lemma 4.1(b) and the direction of the one-sided bound.** The equation is $\phi_s+\Lambda\phi=b\phi_x$ with $\phi(0)=\sin2\pi x$ and
+$\|\psi'\|_\infty=2\pi$. The coefficient $b$ is the Gaussian mollification (width $1/n$) of $\pm K(\mathrm{frac}(x)-\frac12)$:
+- case D ($+$): downward jump, so $\partial_xb\le K$ for every $n$, the hypothesis of Lemma 4.1;
+- case U ($-$): upward jump, so $\max\partial_xb\approx Kn/\sqrt{2\pi}\to\infty$.
+
+Discretization: pseudo-spectral with $N$ points and 2/3 dealiasing, integrating-factor RK4. Final time $S=0.5$ for $K=5$ and $S=0.15$ for
+$K=20$. "ratio" $=\max_s\|\phi_x(s)\|_\infty/(e^{Ks}\|\psi'\|_\infty)$, which Lemma 4.1(b) predicts is $\le1$ in case D.
+
+| case | $K$ | $n$ | $N$ | $\max b_x$ | ratio | $\max_s\|\phi_x\|_\infty/2\pi$ | $\max\lvert\phi\rvert$ |
+|---|---|---|---|---|---|---|---|
+| D | 5 | 16 | 1024 | 5.00 | 1.0000 | 1.0000 | 1.0000 |
+| D | 5 | 64 | 1024 | 5.00 | 1.0000 | 1.0000 | 1.0000 |
+| D | 5 | 256 | 4096 | 5.00 | 1.0000 | 1.0000 | 1.0000 |
+| U | 5 | 16 | 1024 | 26.91 | 1.4800 | 2.0642 | 1.0000 |
+| U | 5 | 64 | 1024 | 122.62 | 4.8893 | 6.6451 | 1.0000 |
+| U | 5 | 256 | 4096 | 505.48 | 14.4398 | 19.4177 | 1.0000 |
+| D | 20 | 16 | 1024 | 20.00 | 1.0000 | 1.6641 | 1.0000 |
+| D | 20 | 64 | 1024 | 20.00 | 1.0000 | 1.6491 | 1.0000 |
+| D | 20 | 256 | 4096 | 20.00 | 1.0000 | 1.6483 | 1.0000 |
+| U | 20 | 16 | 1024 | 107.66 | 4.3197 | 9.3316 | 1.0000 |
+| U | 20 | 64 | 1024 | 490.48 | 22.4759 | 38.1676 | 1.0000 |
+| U | 20 | 256 | 4096 | 2021.92 | 88.2985 | 143.1139 | 1.0000 |
+
+Resolution check (case U, $K=20$, $n=256$): the ratio is 88.3 at $N=4096$ and 92.5 at $N=8192$. Case D at $N=8192$ still gives ratio 1.0000.
+
+Reading:
+- In case D the Lipschitz bound of Lemma 4.1(b) holds with room and does not depend on $n$; a ratio of $1.0000$ means the maximum is at
+  $s=0$.
+- In case U the Lipschitz constant grows roughly linearly in $n$, so no bound uniform in $n$ exists.
+- The maximum principle $|\phi|\le1$ holds in every run.
+
+This is the mechanism of Remark 4.2.3: the duality argument for B3 depends on the *direction* of the one-sided bound.
+
+---
+
+## 7. Summary for the coordinator
+
+1. **B1 — VALID.** The proof works mode by mode: Definition D with the test functions $\chi(t)e^{-2\pi ikx}$ gives an AC Duhamel formula for each
+   Fourier coefficient. The measurable drift $c$ (automatically in $L^1$) enters only through a unimodular phase, and Young's inequality bounds
+   each mode by $1-e^{-2\pi|k|T}<1$. Then Parseval. *Bonus (proved):* uniqueness also holds for $\theta=1$, because the norm 1 is not
+   attained (Remark 2.2).
+2. **B2(a) — VALID.** Take $c=\frac14(\sup u+\inf u+\sup v+\inf v)$; it is measurable via $\operatorname{ess\,sup}=\lim_p\frac1p\log\int e^{pu}$. Then
+   apply B1.
+3. **B2(b) — VALID.** Two facts are used: $S(\cdot)u_0$ is a bounded distributional solution with values in $[m_0,M_0]$ (Lemma P6(c)), and B2(a).
+   *Wording:* "is the only solution with $\operatorname{osc}\le\delta$" holds only for $\delta\ge\delta_0$; for $\delta<\delta_0$ the class is empty. The
+   correct form is "every such $v$ equals $S(\cdot)u_0$".
+4. **B2(c) — VALID** for the norm: $\|\mathcal K\|=1$ exactly, not attained, with per-mode norm in $[\sqrt{1-2/(\lambda_kT)},\,1-e^{-\lambda_kT}]$.
+   *The parenthetical is overstated:* $\mathcal K$ alone gives $\theta=1$. For $\theta>1$, whether an argument based on $\mathcal K$ can work is
+   equivalent to a pointwise question ("is there $f\ne0$ with $|f|\le\theta|\mathcal Kf|$?") that I did not settle.
+5. **B3 — VALID.** The proof is an Oleinik/Holmgren duality.
+   - On $[\epsilon,\tau]$ both solutions are bounded and one-sided Lipschitz.
+   - Mollify $a=\frac12(u+v)$; mollification keeps $\partial_xa_n\le K$.
+   - The backward adjoint $\varphi_t+a_n\varphi_x-\Lambda\varphi=0$ is solved by Galerkin. The maximum principle gives $|\varphi_n|\le\|\psi\|_\infty$,
+     and the maximum principle for $\varphi_x$, which uses only $\partial_xa_n\le K$ and $\int\varphi_x=0$, gives $\|\partial_x\varphi_n\|_\infty\le e^{K(\tau-t)}\|\psi'\|_\infty$.
+   - The commutator tends to $0$, so $\|w(\tau)\|_1\le\|w(\epsilon)\|_1$; then let $\epsilon\to0$.
+   - Two auxiliary lemmas are needed and proved: a $C^{1,2}$ test-function extension of Definition D (P3), and time traces for
+     $C([0,T];L^1)$ solutions, including $v(0)=u_0$ (P4).
+   - The main statement holds even for $u_0\in L^1$ (Remark 4.2.2).
+6. **B4 — VALID for $\mathcal W^b_p(T)$.** The proof uses the trace lemma, Lemma M on $[\epsilon,T]$, $L^1$-contraction and the semigroup property,
+   then $\epsilon\to0$. **The clause "(and in $\mathcal W^\infty(T)$)" is INCONCLUSIVE as stated.** $\mathcal W^\infty(T)$ (NOTE §2) has no time
+   continuity, and Lemma M needs $v\in C([t_1,t_2];L^1)$; a bounded distributional solution is a priori only in $C_w([0,T];L^2)$. The clause is
+   valid for $\mathcal W^\infty(T)\cap C([0,T];L^1)$, which is contained in $\mathcal W^b_p(T)$. Missing lemma: strong $L^1$-continuity of bounded
+   distributional solutions.
+7. *Points a written proof must handle (for the comparison, which the blindness rule leaves to the coordinator):*
+   - the passage from Definition D to $C^{1,2}$ test functions and to traces at $t_1>0$;
+   - deriving $v(0)=u_0$ from Definition D plus $C([0,T];L^1)$;
+   - measurability of $t\mapsto\operatorname{ess\,sup}_xu$;
+   - in B3, (i) using only the *upper* bound on $\partial_xa_n$ in the Lipschitz estimate of the adjoint, (ii) checking that the
+     mollification preserves it, and (iii) checking that $\int\varphi_x=0$ forces $\max\varphi_x\ge0$, which is what makes the one-sided bound
+     sufficient.
