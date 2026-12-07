@@ -149,7 +149,7 @@ It computes:
 
 ## Status
 **Round-1 re-review by audit 1: one remaining required change R5 (Example O is not open). Version 2 needed (incorporating constructor B's
-localization results once verified); audit 2's re-review running.**
+localization results once verified). Audit 2's round-1 re-review: one remaining required change RR1 (code timing/printing), now fixed.**
 - Current files: `main.tex` md5 38293c88191cf8805b9b7f0e569a432a, `main.pdf` md5 afced374dc7f58c5e618c9d3e11cc519 (16 pp.); `code/example_o.py`
   (now about 3 min single-threaded: grid factor 8 for all N, single-point checks at two grid sizes) and `code/example_o.txt` regenerated.
 
@@ -176,4 +176,7 @@ localization results once verified); audit 2's re-review running.**
   over translates (checked by proof and numerically). The abstract, §1.4, §7 and Problem 9.1 must change (texts and optional O9–O11 in
   `AUDIT_paper_1.md`). This agrees with constructor B's Corollary C2 (`targets/lattice-lebesgue/constructor_B.md`, under audit). Plan: version 2
   of the paper with the localization results (Lemma 1, Theorems C, C′, Corollaries C2–C4) once hostile B and blind C pass.
+- 2026-12-07 08:52 PT: re-review by paper audit 2 (round 1): all revisions of both audits correct, numbers match its own computations, rerun reproduces
+  `code/example_o.txt` byte for byte (162 s); clean build. Required RR1 (§8: "about ten seconds" outdated; the script did not print the M = 256 value
+  and the exact square values) — fixed in round 2 part 1 (see `REVISIONS.md`). R5 (audit 1) pending for version 2.
 

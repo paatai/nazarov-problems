@@ -26,3 +26,11 @@ After: `main.tex` md5 38293c88191cf8805b9b7f0e569a432a, `main.pdf` md5 afced374d
 
 Not applied (optional): audit 1 O2 (rename the integer corner), O3 (letter for the index in Lemma 2.8); audit 2 O2 (sharper C₁), O8, O9.
 Build: three pdflatex passes, 0 warnings, no over/underfull boxes; metadata unchanged.
+
+## Round 2, part 1 (2026-12-07 08:52 PT), after the round-1 re-reviews
+| Request | Location | Change |
+|---|---|---|
+| Audit 2 RR1 (required) | §8, l. 582; `code/example_o.py` | "(single-threaded, about three minutes)"; the script now also prints the square's grid values against the exact values $\|\{0,\dots,N\}\|^2$ (differences −0.0016, +0.0006, +0.0009, −0.0001, −0.0021, −0.0035) and $\|Q_8\|=3.3550$ on the grid $M=256$; output regenerated (identical to the previous output apart from these two added blocks; 2 min 53 s) |
+
+Pending (round 2, part 2): audit 1 R5 — Example O is not an open case (Travaglini's vertex localisation); the abstract, §1.4, §7 and Problem 9.1 will
+be rewritten in version 2 together with constructor B's localization results once they are verified.

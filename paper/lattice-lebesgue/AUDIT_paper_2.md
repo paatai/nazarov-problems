@@ -2,6 +2,8 @@
 
 **Status: FINAL (started 2026-12-07 15:48 UTC, finished 16:35 UTC; incremental saves at about 15:55, 16:00 and 16:20). All five
 duties done. Verdict: PASS WITH MINOR REVISIONS (R1–R3, O1–O9).**
+**Re-review (round 1), appended at the end (16:36–16:49 UTC): not yet PASS; one required change remains (RR1, the reproducibility
+sentence of §8).**
 
 Audited version: `paper/lattice-lebesgue/main.tex` / `main.pdf` as committed at the start of this audit (main.tex 685 lines, 76271 bytes).
 
@@ -310,3 +312,128 @@ and the original author's credit (R3). The build and the writing rules pass.
   Nℛ(x) = R(Nx) + (N, 0) with R ∈ GL₂(ℤ), and Theorem 1.5's uniformity in b is not needed.
 - **O9** (Problem 9.5): the fibres are not confined to boxes of side comparable to their cubes. The box-to-cube ratio grows like λ/i, so
   the needed fibre bound is (Q*_{n−1}) with C growing with the depth. "Of the type of" is acceptable as it stands.
+
+## Re-review (round 1)
+
+Started 16:36 UTC, finished 16:49 UTC.
+
+**Inputs.** `main.tex` md5 38293c88…, `main.pdf` afced374… (16 pp.), `code/example_o.py` 810721ea… and `code/example_o.txt` 44d5f81f…, as
+listed in `REVISIONS.md`. I diffed them against `/tmp/llp_main_before_rev.tex`, `/tmp/example_o_before.py` and `/tmp/example_o_before.txt`.
+
+The source diff has 16 hunks: lines 51, 85, 142, 178, 252, 476, 515, 523, 573, 585, 592, 600–605, 612, 614 and 660, and the new entry
+[Po81]. All are in the body text and the bibliography. I read each hunk in context and found no new mathematical or textual error, apart from
+the reproducibility sentence of §8 (RR1 below).
+
+### My requested changes
+
+- **R1 (Table 1, grid factor 8): applied correctly.**
+  - The script now uses f = 8 for every N (M = 6152 and 9224 for N = 256 and 384). It also prints the Table 1 rows, each entry rounded once
+    from the four-decimal values.
+  - The new rows N = 256 (10.49, 30.87, 26.22) and N = 384 (11.57, 36.93, 29.58) agree with my own two-stage FFT on the same unshifted grid
+    to four decimals (10.4851, 30.8651, 26.2234; 11.5714, 36.9331, 29.5781). My f = 16 values (30.8660, 26.2236; 36.9332, 29.5783) round to
+    the same entries.
+  - I recomputed the H entries of the rows N = 16, 256 and 384 with my own fibre sums. H(square) is 7.35284, 19.84560, 22.22228; H(W_O) is
+    6.28469, 11.94997, 12.82932; H(linear) is 6.50099, 14.56265, 16.00457. All round to the printed entries.
+  - The new Method sentence is right. My exact values ‖{0,…,N}‖² (Fejér's formula, N + 1 odd) are 4.56989, 5.79135, 7.18910, 8.75592,
+    10.48715 and 11.57490. The grid errors are −0.0016, +0.0006, +0.0009, −0.0001, −0.0021 and −0.0035, so "less than 0.004" holds. The
+    0.04 % and 0.02 % are the printed relative differences 3.67·10⁻⁴ and 1.70·10⁻⁴.
+  - The Reading paragraph still fits the new rows. The increments per doubling run from 2.49 to 3.75 for the square, from 1.72 to 2.31 for
+    the linear cusps, and between 1.30 and 1.49 for W_O (1.2990 and 1.4930 unrounded). The ratio ranges from 0.9528 to 1.1127, consistent
+    with "between 0.95 and 1.12" in §1.4 and §8.
+- **Correction to my round-1 report.** My R1 said that the H and ln² columns needed no change, and my proposed row N = 384 kept
+  H(linear) = 16.01. That digit was a double rounding of the old three-decimal output 16.005. The value is 16.00457, so audit 1's 16.00 is
+  right, and so is its 6.28 for H(W_O) at N = 16 (6.28469).
+- **R2 (single-point minima): applied correctly, apart from one provenance point (RR1(b)).**
+  - `single_flip_check` now runs with factors 64 and 128. It prints minima 0.24524 and 0.24512 for N = 8 (M = 1024 and 2048), and 0.24818
+    and 0.24802 for N = 12 (M = 1536 and 3072).
+  - My own code (`code_audit2/check_single_point.py`, unshifted grids) gives the same values on the same grids: ‖Q₈‖ = 3.35759 with minimum
+    0.24512 at M = 2048, and ‖Q₁₂‖ = 3.98624 and 3.98640 with minima 0.24818 and 0.24802. The minimising points differ only among symmetric
+    ties.
+  - The new text of line 614 is accurate: M = 64·2N; "doubling M changes the smallest increase by less than 0.0002" (the changes are
+    0.00012 and 0.00016); minima 0.245 and 0.248; a strict local minimum "under the addition of a single point of this box".
+  - Line 585's "the grid with M = 1024 gives 3.3575" is right (3.35747).
+- **R3 (Travaglini): applied correctly.**
+  - Line 85 now states that the origin lies in the interior and credits the theorem to Podkorytov [Po]. Its new clause says the lower bound
+    in [Tr] "comes from Yudin's argument localised at a vertex". I checked this against [Tr], p. 107: "When P is a convex polyhedron, the
+    left hand side inequality is a consequence of a general result of Yudin [19]. When P is a polyhedral set, fix a vertex a … Now Yudin's
+    proof works for the polynomial ψ_N ∗ D_N with minor changes."
+  - Line 142 also states the origin hypothesis, and line 178 cites [Po].
+  - The new entry [Po81] agrees with reference [14] of [Tr] and with [P2] of [Li]: Russian original 1980, no. 1, 51–59; English
+    translation 13 (1981), 69–77. It is in alphabetical order. All 13 entries are cited, and no citation is undefined.
+- **O1, O3–O7: applied as proposed and correct in context.** They are at lines 515, 573 and 523, in the abstract, and at lines 612 and 660.
+  For O7, the note "cited from the arXiv version" settles the label question for Theorem B. O2, O8 and O9 asked for no change, so not
+  applying them is fine.
+
+### Audit 1's changes
+
+- **R1 (Corollary 2.6, "if W is bounded").** Correct and needed, since ‖·‖ is defined only for finite sets. The corollary is used only at
+  line 87, where W is bounded.
+- **R2 (after Corollary 1.6).** "(H) is asserted only in the direction ξ; … it may fail in other directions" is correct. The old "holds
+  only" claimed failure in every other direction. That is false, for instance, for a closed disc, which lies in class (d) and satisfies (H)
+  in every direction.
+- **R3 (6.28 and 16.00).** Correct; see the correction above.
+- **R4.** The same as my R3; see above.
+- **O1 (three-decimal ratio column).** The entries 1.113, 1.012, 0.953, 0.953, 1.004 and 1.043 are single roundings of the printed
+  four-decimal ratios 1.1127, 1.0123, 0.9532, 0.9528, 1.0038 and 1.0430; none of these lies on a rounding boundary. The caption was updated
+  to match ("the last column to three").
+- **O4 (line 476).** The added reason is correct.
+- **O5.** The same as my O6.
+- **O6 (line 142).** Removing "(a larger class than ours)" is right. Nazarov and Podkorytov assume that W contains the origin, so the two
+  classes are not nested. In round 1 I called the old phrase accurate; that was too generous.
+- **O7 (abstract).** Correct.
+- **O8 ([Po81] and the citation at line 178).** Correct; see my R3 above.
+- **Not applied: audit 1's O2 and O3.** They are cosmetic, so leaving them out is fine.
+
+### Rerun of `code/example_o.py`
+
+I ran a copy in `/tmp/llp_audit2/rerun2/` with `OMP_NUM_THREADS=1` (and the same for the BLAS thread variables) and `python3 -B`. It exited
+with code 0 after 162 s, with empty stderr. Its output is byte-identical to `code/example_o.txt` (md5 44d5f81f…). For comparison, the
+pre-revision script takes about 8 s and reproduces `/tmp/example_o_before.txt`.
+
+### Build
+
+- **Passes and log.** I ran three pdflatex passes on a copy in `/tmp/llp_audit2/build2/`; each exited with code 0. The final log has no
+  warnings, no undefined references or citations, and no overfull or underfull boxes; the only matches are `rerunfilecheck` info lines. The
+  PDF has 16 pages and 478063 bytes.
+- **Match with the committed PDF.** The fresh PDF differs from the committed `main.pdf` only in CreationDate, ModDate and /ID, and the
+  `pdftotext -layout` outputs are identical. The committed PDF therefore matches the source.
+- **Metadata, author line and acknowledgment.**
+  - pdfinfo shows the title unchanged, the author "Curated by Paata Ivanisvili", empty Creator and Producer, no XMP stream, and no PTEX
+    keys. The author line on page 1 is unchanged.
+  - The required acknowledgment sentence is unchanged. It is still the last paragraph before the bibliography, and still the only place
+    where such names occur, in both the source and the PDF text.
+  - None of the 16 hunks touches the preamble, the metadata, the author line or the acknowledgment.
+
+### Remaining required change
+
+- **RR1 (§8, line 582, with line 585).** Since the revision, the sentence "The script `code/example_o.py` (single-threaded, about ten
+  seconds) reproduces all numbers below" is untrue in three ways:
+  - (a) With f = 8 for N = 256 and 384, the script takes about three minutes (162 s here; `REVISIONS.md` reports 2 min 48 s), not ten
+    seconds.
+  - (b) The script no longer prints line 585's "the grid with M = 256 gives 3.3550". The factor-16 run that produced it (old output line
+    "N=8, h=0.5: ||Q_N|| = 3.3550") was replaced by factors 64 and 128. The value itself is right; my code gives 3.3550.
+  - (c) The script does not print the exact values ‖{0,…,N}‖² behind the new "less than 0.004" sentence. Its Dirichlet kernel check covers
+    only lengths 8 to 64. The bound itself is right; see R1 above.
+
+  The simplest complete fix has three parts:
+  - in the script, loop over factors (16, 64, 128) in the single-point check, and print ‖{0,…,N}‖² next to L(square), using the script's
+    quadrature routine or Fejér's formula for the odd length N + 1;
+  - regenerate `example_o.txt`;
+  - change "about ten seconds" to "about three minutes".
+
+  A text-only fix also works: delete "the grid with $M=256$ gives $3.3550$ and", change the run time, and qualify "all numbers below" so
+  that it does not cover the exact square values.
+
+### Optional
+
+- **Ro1.** The script's "Table 1 rows" block prints the last column with two decimals, but Table 1 now has three. Printing `{Lf / L2:.3f}`
+  there would make the block match the table verbatim.
+- **Ro2 (line 142).** "(neither convex nor connected)" reads as a property of the polygons, while the intended sense is "not necessarily
+  convex or connected". Line 85 ("convex or not") already makes the meaning clear.
+
+### Verdict (round 1)
+
+**Not yet PASS: one required change remains (RR1, the reproducibility sentence of §8).** All revisions requested by both audits are applied
+correctly. Every number in Table 1 and §8 checks out independently, the rerun reproduces `code/example_o.txt`, and the build is clean. Once
+RR1 is applied, and any regenerated output reproduces the printed values, the paper may be marked final. I have no further mathematical or
+citation issues.

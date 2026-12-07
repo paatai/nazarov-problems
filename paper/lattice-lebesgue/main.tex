@@ -579,7 +579,7 @@ The difficulty is two-sided. If $Q^{(n)}_N\subset R\subset\Z_{\ge0}^n$ with $R$ 
 
 \section{Numerical experiments}\label{sec:numerics}
 
-The computations in this section are evidence only; nothing in the proofs depends on them. The script \texttt{code/example\_o.py} (single-threaded, about ten seconds) reproduces all numbers below; its output is \texttt{code/example\_o.txt}.
+The computations in this section are evidence only; nothing in the proofs depends on them. The script \texttt{code/example\_o.py} (single-threaded, about three minutes) reproduces all numbers below; its output is \texttt{code/example\_o.txt}.
 
 \subsection{Method}
 For a finite $A\subset\Z^2\cap[-N,2N]^2$ we approximate $\|A\|$ by the mean of $|F_A|$ over the grid $\{(j_1/M,j_2/M):0\le j_1,j_2<M\}$, computed by the fast Fourier transform, with $M=f\cdot(3N+1)$; the grid factor is $f=8$. For the square the grid values differ from the exact values $\|\{0,\dots,N\}\|^2$ by less than $0.004$ for every $N$ in the table, and for $W_O$ the values with $f=4$ and $f=8$ differ by $0.04\%$ at $N=64$ and $0.02\%$ at $N=128$. As a check, Gauss--Legendre quadrature gives $\|Q_8\|=\|\{0,\dots,7\}\|^2=3.3576$ (Lemma~\ref{lem:elem}(d)), while the grid with $M=256$ gives $3.3550$ and the grid with $M=1024$ gives $3.3575$. We compare three sets: the closed square $[0,1]^2$; $W_O$; and the square with four triangular cusps $\cR^\nu\{(2-s,y):0<s\le1,\ |y-\frac12|\le0.3s\}$, which satisfies (H) in every direction (``linear cusps''; for this set the membership test is done in exact integer arithmetic, since lattice points lie on its boundary). For a finite $A\subset\Z^2$ whose columns $A_m$ are intervals we also compute

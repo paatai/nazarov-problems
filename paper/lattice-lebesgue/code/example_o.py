@@ -10,7 +10,7 @@ box [-hN, (1+h)N)^2 (N = 8, 12, h = 1/2).
 
 Lattice sets are built from a pointwise membership test for k/N.  Columns of all three sets are intervals (checked); their
 Wiener norms are integrals of the Dirichlet kernel, computed by Gauss-Legendre quadrature between consecutive zeros.
-Single-threaded (numpy FFT).  Usage: python3 example_o.py > example_o.txt
+Single-threaded (numpy FFT), about three minutes.  Usage: python3 example_o.py > example_o.txt
 """
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -153,9 +153,18 @@ if __name__ == "__main__":
         print(f"{N} | {Ls:.4f} | {Lf:.4f} | {Ll:.4f} | {Hs:.4f} | {Hf:.4f} | {Hl:.4f} | {L2:.4f} | "
               f"{Lf / L2:.4f} | {Hf / math.log(N):.4f}  (grid factor {f})", flush=True)
         rows.append((N, Ls, Lf, Ll, Hs, Hf, Hl, L2, Lf / L2))
+    print("# square: grid value (factor 8) minus the exact value ||{0..N}||^2 (Dirichlet-kernel quadrature)")
+    for r in rows:
+        N, Ls = r[0], r[1]
+        ex = dirichlet_norm(N + 1) ** 2
+        print(f"N={N}: grid {Ls:.4f}  exact {ex:.4f}  difference {Ls - ex:+.4f}")
     print("# Table 1 rows (each entry rounded once, to two decimals, from the values above)")
     for r in rows:
         print(" & ".join([str(r[0])] + [f"{v:.2f}" for v in r[1:]]) + r"\\")
+    print("# ||Q_8|| on the coarse grid M = 256 (factor 16 times the box side 16), for comparison with the exact 3.357631")
+    base8 = np.zeros((16, 16), dtype=bool); base8[4:12, 4:12] = True
+    a8 = np.zeros((256, 256), dtype=np.complex128); a8[:16, :16] = base8
+    print(f"M=256: ||Q_8|| = {float(np.mean(np.abs(np.fft.fft2(a8)))):.4f}")
     print("# single-point additions to Q_N inside [-hN,(1+h)N)^2, grid M = factor*(side) with side = 2N: ||Q_N||, smallest increment, at point")
     for N, h in [(8, 0.5), (12, 0.5)]:
         for fac in (64, 128):
