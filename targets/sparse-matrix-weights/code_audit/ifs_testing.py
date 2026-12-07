@@ -74,6 +74,10 @@ def analyse(A1, A2, g1, g2):
         out['T' + tag] = np.sqrt(max(np.linalg.eigvalsh(herm(s @ Y @ s)).max(), 0))
         out['rhoX' + tag] = rx
         out['Xn' + tag] = np.linalg.norm(X)
+        # diagonal part D = sum |I|<V><W><V>/|I0| and cross part Z = Y - D (the terms (X) of (2.1)), normalized by <V>_{I0}
+        D, _ = solve_fp(opY, vv @ ww @ vv)
+        out['D' + tag] = np.linalg.eigvalsh(herm(s @ D @ s)).max()
+        out['Z' + tag] = np.linalg.eigvalsh(herm(s @ (Y - D) @ s)).max()
     out['T'] = max(out['TW'], out['TV'])
     return out
 

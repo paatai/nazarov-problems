@@ -82,7 +82,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (Lemma A uniform frame bound over convex weights; Lemma B phase-space cutoff; Lemma 5.1) — would prove the Cassese–Ramos KNS-frame
   conjecture. Hostile 2 (Lemmas A, B, 5.1, Thm 5.2): all VALID; hostile 1 (architecture + literature): main theorem VALID WITH FIXES
   (five minor citation/wording fixes, applied as post-audit fixes), CR counterexample correctly avoided, novelty: new as far as we can tell.
-  Blind level 1 (bc-a9d725c9…): running — the only remaining check.
+  Blind level 1: INCONCLUSIVE (reduction reconstructed; different analytic route stopped at an Egorov-type lemma). Blind level 2
+  (statements of the key lemmas given; bc-eaa6c778…): running — the only remaining check.
 - haar-lp-two-weight (P011-Q1 / N004, two-weight L^p (p ≠ 2) bounds for the Haar multiplier family vs the copied list): constructor A (01:53 PT;
   unaudited): not settled; Theorem B (the two copied lists coincide, necessary), Theorem A (uniform norm ≈ square functions + T₀), Theorem C
   (p > 2: characterization with quadratic A_p and the Lai–Treil adjoint testing (LT_p)); reduction to missing lemmas M1 ((b_p) ⇒ quadratic A_p)

@@ -28,6 +28,9 @@ def build(params, n):
 
 
 KEYS = ["B2", "B3", "B4", "B5"]
+import os
+if os.environ.get("CB_KEYS"):
+    KEYS = os.environ["CB_KEYS"].split(",")
 
 
 def objective(params, n, p, K, target):

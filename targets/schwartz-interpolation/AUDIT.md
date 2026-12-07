@@ -108,3 +108,14 @@ constant dependence only.
 
 **Overall: VALID WITH FIXES. No fatal gap.** Together with auditor 2's VALID on Lemmas A, B, 5.1 and Thm 5.2, both hostile audits pass.
 The blind reconstruction is still required before C8 is tagged [proved].
+
+## Blind reconstruction, level 1 (bc-a9d725c9…, `blind_reconstruction.md`), finished 2026-12-07 02:39 PT — recorded by the coordinator
+**INCONCLUSIVE (missing step).** Reconstructed: the reduction to separated pairs; the equivalence of the claim with complementedness of T(𝒮) in E
+and with (DN) of E/T(𝒮) (Vogt's splitting theorem); two sufficient criteria (two-level projection; Fredholm); exact reconstruction of functions
+band-limited in adapted coordinates with uniformly Schwartz-localized duals (Beurling density + Jaffard's lemma); an explicit candidate left
+inverse with an exact error identity. Different analytic route (phase-space coordinates u ∝ |x|^p, v ∝ |ξ|^q; AT Fredholm of index 0 at high
+Sobolev level). Missing: an Egorov-type lemma (conjugating χ(D) by the coordinate changes gives an SG pseudodifferential operator with symbol
+χ(ξ/N′(x)) and remainder of order ⟨x⟩^{−1}⟨ξ⟩^{−1}), checked numerically only, plus routine compact-remainder bookkeeping.
+Level 2 launched 2026-12-07 02:39 PT (bc-eaa6c778…, `blind_reconstruction_L2.md`): the reconstructor receives `level2_statements.md` (notation and the
+statements of Lemma 2.1–Theorem 5.2 and the Main Theorem, proofs withheld) and must prove each statement independently.
+

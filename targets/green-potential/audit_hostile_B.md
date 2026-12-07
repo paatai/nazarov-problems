@@ -1,6 +1,7 @@
 # Hostile audit B — green-potential (N006): constructor B's counterexample in the class (R4)
 
-Curated by Paata Ivanisvili. Status: **in progress (version 1, partial save)**.
+Curated by Paata Ivanisvili. Status: **in progress (version 2: line-by-line check and numerics complete; literature search and
+verdict follow in the next save)**.
 
 **Audited version.** `targets/green-potential/constructor_B.md` (51182 bytes, md5 `785aba1c…`, 2026-12-07 09:58), with
 `code_B/check_B.py` (md5 `3755414d…`). Reference: the FINAL paper `paper/green-potential/main.tex` (md5 `a4c64725…`) and its PDF.
@@ -102,4 +103,156 @@ form of the paper's §8 remark. **VALID.**
 $\|H\|^2_{\tilde w,\tilde v}\le\frac4{\pi^2}(2(\mathfrak N+1)^2+3)+4.5841+45.0039+10^{-4}\le\frac4{\pi^2}(2(\mathfrak N+1)^2+3)+49.6$. **VALID, conditional exactly
 on the paper's Prop. 7.3** (i.e. on Cor. 6.5 = Thm 6.3 [LSSU]+[L] applied via Prop. 6.4), as stated.
 
-*(Sections 1.8–1.11, numerics, literature and the verdict follow in the next save.)*
+### 1.8 The lower bound for $H_0$ (Lemmas 5.1, 5.2, Prop. 5.3)
+
+**Lemma 5.1.** $\mathcal U=u_N+P_{\mathbb H}[g]$ with $g=U-u_N$; $g=0$ on $\mathcal D_N\supset D_{\hat z}$, $|g|\le a_N$ on $A_N\setminus\mathcal D_N$, $|g|\le b_N$ on $B_N\setminus A_N$,
+$|g|\le\kappa$ off $B_N$ (Lemma 2.1(3); on other copies $0<U\le\kappa$). In the cone, $|\xi-\hat z|\le\eta$, so $|t-\hat z|\le|t-\xi|+\eta\le\sqrt2|t-\zeta|$, and
+$\int_{|t-\hat z|\ge\ell_N}2|t-\hat z|^{-2}dt=4/\ell_N$. Lemma 2.1(4) (which is stated for both $A_N$ and $B_N$, and for points of the cones) gives
+$\mathrm{dist}(\zeta,\mathbb R\setminus A_N)\ge8^{-N}$, $\mathrm{dist}(\zeta,\mathbb R\setminus B_N)\ge2^{-N-2}$, and Lemma 1.2 turns these into $4\cdot8^N$ and $4\cdot2^{N+2}$. Summing:
+$\frac1\pi\int|g||t-\zeta|^{-2}\le\frac4\pi(\frac{a_N}{\ell_N}+b_N8^N+4\kappa2^N)=\Xi_N$; the gradient bound is Lemma 1.2, and the value bound follows from
+$\frac\eta{|t-\zeta|^2}\le\eta|t-\zeta|^{-2}$. The closed form of $\Xi_N/8^N$ is right; I recomputed $\Xi_{13}/8^{13}=0.018337$ and $\Xi_{12}/8^{12}=0.041517$, and each of
+the three terms of $\Xi_N/8^N$ is decreasing for $N\ge3$. **VALID.**
+
+**Lemma 5.2.** Each displayed step re-derived:
+* (I) $\frac{\lambda s_z}{\pi r^2}\ge\frac{\lambda(2/9)^k}{\pi\rho^2\lambda^29^{-k-1}}=\frac{9\cdot2^k}{\pi\rho^2\lambda}\ge\frac{9\cdot8^N}{\pi\rho^2}$, so $\Xi_N\le\frac{8^N}{25}\le\frac{\pi\rho^2}{225}\frac{\lambda s_z}{\pi r^2}=\frac{\delta_1}2\frac{\lambda s_z}{\pi r^2}$.
+* (II) $\frac{\lambda s_z\eta}{\pi r^2}\ge\frac{\lambda s_z}{2\pi r}\ge\frac{3(2/3)^k}{2\pi\rho}$ (using $\eta\ge r/\sqrt2$), and $u_N\cdot\frac{2\pi\rho}3(\frac32)^N=\frac{\pi c_0^2\rho}{384}6^{-N}=\delta_2$.
+* (III) $P_{\mathbb H}[\widehat V_N]\ge\frac{16}{25}(\frac92)^k\frac\eta{\pi\lambda}\ge\frac{16}{25\pi}8^N\eta$ (this is (C4.d)), and $\eta\ge r/\sqrt2\ge2\sqrt2\lambda\epsilon_N$ gives $P_{\mathbb H}[\widehat V_N]\ge\frac{32\sqrt2}{25\pi}\epsilon_N$.
+* (a~) $|\nabla\widetilde{\mathcal W}|\ge(\frac12-\frac{\delta_1}2)\frac{\lambda s_z}{\pi r^2}$; $\widetilde{\mathcal W}\ge\mathcal W\ge P_{\mathbb H}[\widehat W_N]\ge\frac{16}{25}\frac{\lambda s_z\eta}{\pi r^2}$ ((C4.c) with $\varphi=1$, $\varphi_z=1$, which is a
+  legitimate instance of the paper's statement (c)); $\widetilde{\mathcal W}\le(3+\frac{\delta_1}2+\delta_2)\frac{\lambda s_z\eta}{\pi r^2}=3(1+\delta_3)\frac{\lambda s_z\eta}{\pi r^2}$; the ratio is
+  $\frac{\frac14(1-\delta_1)}{3(1+\delta_3)\eta}=\frac{\theta_a}{12\eta}$, with $|\widetilde{\mathcal W}'|=\frac12|\nabla\widetilde{\mathcal W}|$ (the paper's convention (7.3)).
+* (b~) $\partial_\eta\widetilde{\mathcal V}\ge\partial_\eta\mathcal V-|\nabla\mathcal U|\ge\frac{192}{625\pi}(\frac92)^k\lambda^{-1}-\frac{8^N}{25}$, and $(\frac92)^k\lambda^{-1}\ge8^N$; $\theta_b=1-\frac{625\pi}{25\cdot192}=1-\frac{25\pi}{192}$.
+* (d~) $\widetilde{\mathcal V}\le2P_{\mathbb H}[\widehat V_N]+u_N+\Xi_N\eta$ with $u_N\le\frac{25\pi}{512\sqrt2}P_{\mathbb H}[\widehat V_N]=0.1085\,P_{\mathbb H}[\widehat V_N]$ and $\Xi_N\eta\le\frac{8^N\eta}{25}\le\frac\pi{16}P_{\mathbb H}[\widehat V_N]$.
+
+**VALID.**
+
+**Proposition 5.3.** Test functions as in the paper's Prop. 7.5. Since $\tilde w\ge w$, $\tilde v\ge v$ and $F$ vanishes where $W=0$,
+$\|f\|^2_{L^2(\tilde w^{-1})}\le\frac1\pi\int\varphi^2\widehat W_N=\frac\lambda\pi\sum_{k<N}2^k(\frac94)^k(\frac29)^k=\frac{\lambda N}\pi$, and $\|g\|^2_{L^2(\tilde v^{-1})}\le\frac1\pi\int\widehat V_N=\frac\lambda\pi$. The transfer
+(Lemma 1.1(4)) and $1-|\Phi(\zeta)|\ge\frac{2\eta}9$ on $\{|\zeta|\le2\}$ give the displayed cone integral. Per cone, the product of the four factors and
+$\frac29$ is $\theta\frac{c_4}9\varphi_z\frac\eta{r^2}$; with $\int_{\widehat S_z}\eta r^{-2}dA\ge\rho\lambda|G_z|/\sqrt2$ the contribution of $z$ is $\theta\frac{c_4\rho\lambda}{27\sqrt2}2^{-k}$, the sum over
+$Z_{<N}$ is $\theta\frac{c_4\rho}{27\sqrt2}\lambda N$, and dividing by $\|f\|\|g\|\le\frac{\lambda\sqrt N}\pi$ gives $\theta c_\star\sqrt N$. **VALID** (the lower bound holds for every
+$N\ge13$, hence $\|H_0\|_{(\tilde w,\tilde v)}=\infty$).
+
+**Margins (all $N\ge13$; "actual" is $N=13$).**
+
+| ingredient | requirement | proved margin | actual margin at $N=13$ | numerics at cone points ($N=13$, §2.3) |
+|---|---|---|---|---|
+| Lemma 5.1 | $\lvert\nabla\mathcal U\rvert\le\Xi_N$, $\mathcal U-u_N\le\Xi_N\eta$ | — | — | max ratios $0.499$, $0.533$ |
+| threshold | $\Xi_N\le8^N/25$ | $\Xi_N/8^N$ decreasing | $\Xi_{13}/8^{13}=0.0183$ ($=0.46\cdot\frac1{25}$) | — |
+| (a~) | $\lvert\widetilde{\mathcal W}'\rvert/\widetilde{\mathcal W}\ge\theta_a/(12\eta)$ | $\Xi_N\le\delta_1\cdot\frac12\frac{\lambda s_z}{\pi r^2}$, $\delta_1=8.3\cdot10^{-10}$; $u_N\le10^{-21}\frac{\lambda s_z\eta}{\pi r^2}$ | same | $12\eta\lvert\widetilde{\mathcal W}'\rvert/\widetilde{\mathcal W}\ge5.76$ (needs $\ge\theta_a$) |
+| (b~) | $\lvert\widetilde{\mathcal V}'\rvert\ge\theta_b\frac{96}{625\pi}(\frac92)^k\lambda^{-1}$ | $\Xi_N\le0.409\cdot\frac{192}{625\pi}8^N$ | $0.1875$ | ratio $\ge44.7$ (needs $\ge0.591$) |
+| (d~) | $\widetilde{\mathcal V}\le\frac2{\theta_d}P_{\mathbb H}[\widehat V_N]$ | $u_N\le0.1085P$, $\Xi_N\eta\le0.196P$ | $u_N\le0.1085P$, $\Xi_N\eta\le0.090P$ | $\widetilde{\mathcal V}/P_{\mathbb H}[\widehat V_N]\le1.0071$ (needs $\le2.305$) |
+| total | $\theta=\theta_a\theta_b\theta_d$ | $0.51278$ | — | — |
+
+The binding constraint is (b~), as constructor B says; (b~) would already hold (with a smaller $\theta_b$) from $N=11$, where
+$\Xi_N<\frac{192}{625\pi}8^N$ first holds.
+
+### 1.9 Failure of (8.2), (8.3), (8.5), (8.6) (Lemmas 6.1, 6.2, Prop. 6.3)
+
+Checked against the paper's display of the conditions (main.tex lines 77–88): (8.2) is $G(|v'|^2w)\le Cv$, (8.3) is $G(|w'|^2v)\le Cw$,
+(8.5) is $M\le Cw$, (8.6) is $N\le Cv$, with $M=G(K|w'||v'|/v)$, $N=G(K|w'||v'|/w)$. Constructor B divides by the right weight in each case.
+
+* **Lemma 6.1(i).** $\|\widehat W_N\|_1\le\frac95\lambda$ gives $P_{\mathbb H}[\widehat W_N](\zeta_0)\le\frac9{5\pi}$; the other copies give $\le\frac{9\lambda}{5\pi}\cdot16\sum_{M\ne N}8^{-M}4^{\min(N,M)}$
+  with $\sum\le1+\frac{2^{-N}}7\le\frac87$; $\mathcal U\le\kappa$. Values $0.58296$, $0.32831$. Correct.
+* **Lemma 6.1(ii).** $|\xi_0-\hat z|\le\frac\lambda2$, $r\le\frac{\rho\lambda}3$; $X\ge\frac4{1.25006}\frac\eta\lambda=3.19985\frac\eta\lambda$; $X\le\frac{4\rho/3}{(1-\rho/3)^2}=2.29\cdot10^{-4}$; $G_{\mathbb H}\ge1.5996\frac\eta\lambda$. Correct.
+* **Lemma 6.2(a).** $\frac14(1-\delta_1)\frac{\lambda s_z}{\pi r^2}\cdot\theta_b\frac{96}{625\pi}(\frac92)^k\lambda^{-1}$ and $s_z(\frac92)^k=1$. Correct.
+* **Lemma 6.2(b).** For $\zeta\in\widehat S'_z$, $B(\zeta,r/20)\subset\widehat S_z$ (radii in $[0.95r,1.05r]\subset[7.6\lambda\epsilon_N,0.525\rho\lambda|G_z|]$; angle moves by
+  $\le\arcsin\frac1{20}<\frac\pi{12}$, so it stays in $[\frac\pi4,\frac{3\pi}4]$); $X\ge1600\cdot\frac{\sqrt3}2(\frac{\sqrt3}2-\frac1{20})=1130.7$; $G\ge3.5165$;
+  $3.515\cdot\frac{\pi}{400\cdot1.1025}=0.02504$. Correct.
+* **Lemma 6.2(c).** $d=\mathrm{dist}(\xi',E)\ge\delta_z-\rho|G_z|\ge\frac78c_0|G_z|$; $\epsilon_N/d\le c_03^{-N}/14$; $(\frac{14}{13})^2$ factor; layer cake with (G1) at the centre
+  $\xi'\notin E$. The paper's (G1) is stated without restriction on the centre and its proof never uses $y\in E$ (and the paper itself applies (G1)
+  at arbitrary $\xi$), so (C3) "for all $y\in\mathbb R$" is a faithful reading. $C_{\rm up}=3.0403\cdot10^5$. Correct (and very crude: numerically the
+  ratio is $\le7.4\cdot10^{-5}$, §2.3).
+* **Prop. 6.3.** The four polar integrals, $R_0\le R/2$ (from $8\epsilon_N\le\rho3^{-N}$), $8\lambda\epsilon_N\le R/4$ (from $16c_03^{-N}\le1$), $\frac R{R_0}=\frac{9^N3^{-k}}{6c_0}$,
+  $\frac R{16\lambda\epsilon_N}=\frac{9^N3^{-k}}{24c_0}$, $(\frac92)^{2k}s_z9^{-k}=2^{-k}$, $\#Z_k=2^k$, and the constants $\frac32\cdot\frac{16}{25}\cdot\frac38\cdot\frac19=\frac1{25}$ (item 1),
+  $\frac32\cdot\frac1{16}\cdot\frac{16}{25}\cdot2\log3=\frac3{25}\log3$ (item 2), $\frac{3\pi\theta_d}{4C_{\rm up}}\cdot\frac\pi3\cdot2\log3$ (item 3), $\frac{\pi}{2(1+\delta_3)}\cdot\frac\pi{32}\cdot\frac19$ (item 4) were all
+  re-derived. $c_{82}=4.017\cdot10^{-13}$, $c_{83}=5.465\cdot10^{-3}$, $c_{85}=2.049\cdot10^{-12}$, $c_{86}=6.670\cdot10^{-17}$; the ratios after division by
+  $\widetilde{\mathcal V}(\zeta_0)\le0.3284$ or $\widetilde{\mathcal W}(\zeta_0)\le0.583$ are $1.22\cdot10^{-12}N$, $9.37\cdot10^{-3}N$, $3.51\cdot10^{-12}N$, $2.03\cdot10^{-16}N$, as claimed.
+  The transfer of $\mathbf K,\mathbf M,\mathbf N$ (one factor $|\Phi'|^{-2}$ per density) is Lemma 1.1(3). **VALID.**
+
+### 1.10 Side claims (§7)
+
+* **Lemma 7.1.** $\frac{d}{dt}\arg\Phi(t)=\frac2{1+t^2}\in[1,2]$ on $[0,1]$, so $\ell\le4\lambda\epsilon_N$; $\|\mathbf 1_I\|^2_{L^2((w+u_1)^{-1})}\le\int_Iw^{-1}=\frac{2\epsilon_N}{s_z}m(I)$; for
+  $s\in I'$, $\mathrm{Re}\,Hf(s)=\tilde f(s)=\frac1{2\pi}\int_I\cot\frac{\theta-\tau}2d\tau$ (no singularity, a.e. $s$); $x\cot x\ge\cot1=0.642>\frac12$ on $(0,1]$; $\log\frac{\theta-\tau_1}{\theta-\tau_2}=\log(1+\frac\ell{\theta-\tau_2})\ge\log2$.
+  For constructor B's $U$, $\Phi^{-1}(I')\subset(\hat z+\lambda\epsilon_N,\hat z+5\lambda\epsilon_N]\subset D_{\hat z}$ because $\ell_N=\frac4{c_0}3^N\lambda\epsilon_N$, so $U=u_N$ there, as Lemma 7.1
+  requires. **VALID.**
+* **Corollary 7.2 (S3).** `audit_hostile.md` lines 452–455 define S3 by $U=N^28^{-N}$ on $A_N$ (the $8^{-N}$-neighbourhood of $L_N$) for all
+  copies $N\ge N_0$, added to both weights. The hypothesis of Cor. 7.2 ($u'\ge N^28^{-N}$ on $\Phi(A_N)$ for infinitely many $N$) is satisfied, and
+  $\Phi^{-1}(I')\subset D_{\hat z}\subset L_N\subset A_N$. With the paper's $\epsilon_N=c_0^29^{-N}/16$: $B^2\ge(\frac{\log2}{2\pi})^2\frac8{c_0^2}N^2(\frac98)^N\to\infty$ ($5.82\cdot10^4$ at $N=1$, $4.04\cdot10^7$ at
+  $N=13$). The caveat that S3 was written for the smoothing $\epsilon3^{-N}$ of `constructor_A.md` (line 305 there), where Lemma 7.1 gives no
+  contradiction, is accurate. **VALID** (as stated: "S3 is unbounded as written with the paper's $\epsilon_N$").
+* **Corollary 7.3 (no doubling).** $I\subset3I'\subset4I'=2(2I')$, so $\mu(I)\le C_d^2\mu(I')$; $W=0$ on $\Phi^{-1}(I')$ (it lies in $D_{\hat z}\setminus T_N(J_z)$; the other
+  smeared atoms of copy $N$ are at distance $\ge2c_0\lambda3^{-N}-\lambda\epsilon_N$, other copies are in other $L_M$); $\mu(I)\ge\frac{m(I)}{2\epsilon_N}$; Lemma 7.1 with
+  $u_1=u_2=u'$ gives $B^2\ge(\frac{\log2}{2\pi})^2(4C_d^2\epsilon_N^2)^{-1}\to\infty$. **VALID** as stated: the same function added to both weights of Theorem D
+  never gives a doubling $w+u'$ with $H$ bounded. (The argument needs $u_1=u_2$; it says nothing about $(w+u_1,v+u_2)$ with $u_1\ne u_2$, nor
+  about doubling of $v+u'$ alone, and constructor B does not claim more.)
+
+### 1.11 The conditional inputs against the final paper
+
+| constructor B | paper (main.tex) | match |
+|---|---|---|
+| (C1) $\lVert H\rVert\le\frac2\pi(2(\mathfrak N+1)^2+3)^{1/2}$ for the glued pair | Prop. 7.3 (line 735), verbatim | exact |
+| (C2) $\lVert H\rVert\le(\lVert a\rVert_\infty\lVert b\rVert_\infty)^{1/2}$ | Prop. 4.1(i) (line 334) | exact |
+| (C3) $\omega(B(y,t))\le4t^\alpha$, all $y$, $t$ | Lemma 6.2 (G1) (line 583) and its proof | exact (see §1.9) |
+| (C4.a) $\lvert\nabla\mathcal W\rvert\ge\frac12\frac{\hat s}{\pi r^2}$, $\mathcal W\le3\frac{\hat s\eta}{\pi r^2}$ | proof of Lemma 7.4(a), the "Hence" display (line 794), $\hat s=\lambda s_z$ | exact |
+| (C4.b) $\partial_\eta\mathcal V\ge\frac{192}{625\pi}(\frac92)^k\lambda^{-1}$ | proof of Lemma 7.4(b) (line 802): $\frac{12}{25\pi}\cdot\frac{16}{25}$ | exact |
+| (C4.c) | Lemma 7.4(c) (line 770), verbatim | exact |
+| (C4.d) $P_{\mathbb H}[\widehat V_N]\ge\frac{16}{25}(\frac92)^k\frac\eta{\pi\lambda}$, $\mathcal V\le2P_{\mathbb H}[\widehat V_N]$ | proof of Lemma 7.4(d) (line 806) and statement (d) | exact |
+| (C4.e) disjointness, $\{\lvert\zeta\rvert\le2\}$, $\int\eta r^{-2}\ge\rho\lambda\lvert G_z\rvert/\sqrt2$, $8\epsilon_N\le\rho3^{-N}$ | statement and last paragraph of the proof of Lemma 7.4 | exact |
+| $N\ge3$ in (C4) | "Fix $N\ge3$" before Lemma 7.4 | exact |
+
+Two remarks. (i) Lemma 7.4 and its proof use only (6.1), (7.1), (7.3)–(7.5) and (G4); they do not use Theorem 6.3 or $\mathfrak N$. So the only input
+that depends on the external theorem [LSSU, Thm 1.3] + [Lacey] is (C1), and it affects only the boundedness claim, exactly as for the paper's
+Theorem D; the $H_0$ and Green-potential claims rest on unconditional results of the paper. (ii) Besides (C1)–(C5), constructor B also uses
+unconditional elementary facts of the paper that are listed in its §1.1 or cited inline: (6.1), (7.1), $\|\widehat W_N\|_1\le\frac958^{-N}$, $\|\widehat V_N\|_1=8^{-N}$,
+the supports, the test-norm computation in the proof of Prop. 7.5, and (re-proved as Lemma 1.1(4)) the proof of Lemma 2.6(ii). This is
+complete; the phrase "conditional only on Prop. 7.3 and inequalities inside the proof of Lemma 7.4" in the task description is accurate if
+"conditional" is read as "depends on results of the paper, of which only Prop. 7.3 is conditional on an external theorem" (optional wording
+note F2).
+
+---
+
+## 2. Numerics (evidence only)
+
+### 2.1 Rerun of `code_B/check_B.py`
+`python3 check_B.py` (single core) reproduces `code_B/check_B_output.txt` byte for byte.
+
+### 2.2 Independent recomputation of the constants (`code_auditB/a1_constants.py`, output `a1_constants_output.txt`)
+Written from scratch (exact rationals, 50-digit floating point), not adapted from `check_B.py`:
+* Lemma 2.1: all four inequalities in exact arithmetic for $N=1,\dots,200$: no violation.
+* Lemma 3.1 with the exact Cayley weight $\frac{dt}{\pi(1+t^2)}$ (instead of the bound $\frac1\pi$): $\int_{\mathbb T}u^{-1}dm\le7.16\cdot10^4$ (claim $\le9\cdot10^4$).
+* $C_V=721.988$, $\max_MC_V(\frac94)^Ma_M=2.2844$ ($M=2$), $B_{uv}^2=4.584018$; $\sum_N8^{-N}a_N/\ell_N=61.58592$, $B_{wu}^2=45.003869$;
+  $B_{uv}^2+B_{wu}^2+\kappa^2=49.58799\le49.6$.
+* $\Xi_N/8^N$: first $N$ with $\Xi_N\le8^N/25$ is $13$; first $N$ with $\Xi_N<\frac{192}{625\pi}8^N$ is $11$; decreasing from $N=2$ on (checked to $N=400$).
+* $\theta_a=1-9.6\cdot10^{-10}$, $\theta_b=0.590938$, $\theta_d=0.867747$, $\theta=0.512785$; $c_\star=1.17096\cdot10^{-8}$.
+* All §6 constants agree to the digits printed by constructor B; $\int_{\pi/4}^{3\pi/4}\sin^2=\frac\pi4+\frac12$; $\cot1=0.642$.
+* S3 lower bound: $5.82\cdot10^4$ at $N=1$, $4.04\cdot10^7$ at $N=13$.
+
+### 2.3 Direct evaluation at cone points (`code_auditB/a2_cones.py`, outputs `a2_cones_N13_output.txt`, `a2_cones_N14_output.txt`)
+For $N=13$ and $N=14$, all atoms $Z_{<N}$ were computed as the zeros of $\mathcal H\omega$ in the gaps (Brent's method on
+$[l+c_0|G|,r-c_0|G|]$; $\mathcal H\omega$ by an adaptive Cantor recursion, relative accuracy $\approx10^{-7}$; the zeros sit at relative distance
+$\ge0.254$ from the gap ends, consistent with (6.1)). At $84$ points of the cones $\widehat S_z$ (generations $k=0,1,6,N-1$, including the
+leftmost atom of generation $N-1$, the one next to $\frac13$ and the one closest to its gap end; radii $r_{\min}=4\lambda\epsilon_N$, $\sqrt{r_{\min}r_{\max}}$, $\frac12r_{\max}$,
+$r_{\max}=\rho\lambda|G_z|$; angles $\frac\pi4,\frac\pi2,\frac{3\pi}4$), $\mathcal W,\nabla\mathcal W,\mathcal V,\nabla\mathcal V,P_{\mathbb H}[\widehat V_N],\mathcal U,\nabla\mathcal U$ were evaluated for the
+glued pair (own atom and own dip exactly in relative coordinates; other atoms of copy $N$ and other copies as described in the script).
+$\mathcal U-u_N$ is computed as a sum of nonnegative "complement" terms: computing $\mathcal U$ as $\kappa$ minus nearly equal step
+contributions loses all digits below $10^{-18}$, while $u_N\approx3\cdot10^{-21}$ (a first run without this precaution showed spurious violations).
+Extreme values over the sample points ($N=13$; $N=14$ is essentially identical):
+
+| quantity | required | observed |
+|---|---|---|
+| $\lvert\nabla\mathcal U\rvert/\Xi_N$ | $\le1$ | $\le0.499$ |
+| $(\mathcal U-u_N)/(\Xi_N\eta)$ | $\le1$ | $\le0.533$ |
+| $\lvert\nabla\mathcal W\rvert/(\frac12\frac{\lambda s_z}{\pi r^2})$ (C4.a) | $\ge1$ | $\ge1.88$ |
+| $\mathcal W/(3\frac{\lambda s_z\eta}{\pi r^2})$ (C4.a) | $\le1$ | $\le0.34$ |
+| $\partial_\eta\mathcal V/(\frac{192}{625\pi}(\frac92)^k\lambda^{-1})$ (C4.b) | $\ge1$ | $\ge44.7$ |
+| $P_{\mathbb H}[\widehat V_N]/(\frac{16}{25}(\frac92)^k\frac\eta{\pi\lambda})$ (C4.d) | $\ge1$ | $\ge21.5$ |
+| $\mathcal V/(2P_{\mathbb H}[\widehat V_N])$ (C4.d) | $\le1$ | $0.500$ |
+| $12\eta\lvert\widetilde{\mathcal W}'\rvert/\widetilde{\mathcal W}$ (a~) | $\ge\theta_a$ | $\ge5.76$ |
+| $\lvert\widetilde{\mathcal V}'\rvert/(\frac{96}{625\pi}(\frac92)^k\lambda^{-1})$ (b~) | $\ge\theta_b=0.591$ | $\ge44.7$ |
+| $\widetilde{\mathcal V}/P_{\mathbb H}[\widehat V_N]$ (d~) | $\le2/\theta_d=2.305$ | $\le1.0071$ |
+| $P_{\mathbb H}[\widehat V_N]/(C_{\rm up}(\frac92)^k\frac\eta{\pi\lambda})$ (Lemma 6.2(c)) | $\le1$ | $\le7.4\cdot10^{-5}$ |
+
+Every inequality used in §§5–6 of constructor B holds at every sample point with a wide margin. This is evidence only; the proofs in §1
+above do not rely on it.
+
+*(Literature search, issues list and verdict follow in the next save.)*
