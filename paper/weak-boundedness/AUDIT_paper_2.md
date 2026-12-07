@@ -1,6 +1,8 @@
 **Status: FINAL (2026-12-07, started 14:25 UTC, finished 15:04 UTC). Verdict: PASS WITH MINOR REVISIONS (required changes
 R1–R3, optional O1–O5). Audited version: main.tex md5 15089015a82c6b89efa5f02d0744bd23, main.pdf md5
-9e7a60430b19309e4f2dc08c666b14aa (unchanged during the audit). Own check code: `code_audit2/` (16 KB).**
+9e7a60430b19309e4f2dc08c666b14aa (unchanged during the audit). Own check code: `code_audit2/` (16 KB).
+Re-review round 1 (2026-12-07, 15:07–15:17 UTC) of main.tex md5 d464b230f47a65187f6424ba10cedcc8 and main.pdf md5
+63a98649e7447f90a0d3a5a531172aae: PASS, the paper may be marked final (see the last section).**
 
 # Paper audit 2 — paper/weak-boundedness
 
@@ -387,3 +389,124 @@ corrections are required. None of them affects a result.
   $\alpha>0$ is allowed; the two versions agree up to the constant."
 - **O5** (Remark 2.2). In the list of facts used in the proofs of the conditions that hold, also mention the chord-length
   estimates (Lemmas 6.3 and 6.4 and the inclusions in the proof of Proposition 10.1), which hold equally for open balls.
+
+## Re-review (round 1)
+
+2026-12-07, 15:07–15:17 UTC. Reviewed version: `main.tex` md5 d464b230f47a65187f6424ba10cedcc8 (891 lines), `main.pdf` md5
+63a98649e7447f90a0d3a5a531172aae (21 pages). It is compared with the audited source, saved as `/tmp/wb_main_before_rev.tex`
+(md5 15089015…). `diff` gives 14 hunks. Each is listed in `REVISIONS.md`, and there is no unlisted change. Line numbers
+below refer to the revised `main.tex`. I edited nothing except this report.
+
+### My requests
+
+- **R1** (l. 620): applied as requested (`\pm` twice, rest of the sentence unchanged). The sentence is now correct. For the
+  lower sign, t² + (R_k − η_k)² ≤ R_k², because t² ≤ ¼ < 2R_kη_k − η_k² = ½ − η_k²; so the lower layer lies in B_k. For the
+  upper sign the value exceeds R_k². My script (rerun, see below) confirms: lower layer inside, upper layer outside.
+- **R2** (l. 180): my text, verbatim. Rechecked:
+  - the segment [x, x′] stays at distance at least |x−y|/2 from y, where K is smooth;
+  - ∫₀^h (r−s)⁻² ds = h/(r(r−h)) ≤ 2h/r² for h ≤ r/2, so each difference is at most 2C|x−x′|/|x−y|²;
+  - the sum is at most 4C|x−x′|/|x−y|², and the size bound C/|x−y| ≤ 4C/|x−y| holds.
+
+  So C_K = 4C is now proved.
+- **R3** (l. 56, 58, 62 and 96). The quotation now has Λ ≥ 1, μ(ΛQ), μ(ΛQ) and μ(ΛQ′). These are exactly the replacement
+  texts I gave, which follow NTV's printed page. Line 96 reads "while A (denoted Λ in [NTV]) is a free enlargement …".
+  `STATUS.md` (l. 6–8) now lists "Λ ≥ 1" among the OCR corrections, and adds that the quotation keeps NTV's Λ while the
+  paper writes A.
+- **O3** (Question 11.4, l. 875): applied in a slightly different form, "the martingale quantity of §8 is at most
+  1+½n^{1/4} under the constraints used there". This is exactly the conclusion of Proposition 8.2 under its hypotheses
+  (θ₀ constant, θ_n ∈ [0,1], condition (a)). Correct.
+- **O4** (l. 79): my text, verbatim. Correct: a kernel that satisfies NTV's condition with exponent α > 1 also satisfies it
+  with α = 1, because |x−x′| ≤ |x−y|/2. So both definitions give the same class of kernels, with constants within a factor
+  of 2. The formula for T_ε is now the display at l. 80–82; its content is unchanged.
+- **O5** (Remark 2.2, l. 183): applied together with audit 1's O6; checked below.
+- O1 and O2 were not applied. They were optional, and the stated constants are valid.
+
+### Audit 1's changes
+
+- **Line 79**: identical to my O4 (above).
+- **Proof of Lemma 5.7 (l. 453)**: the kernel now reads K_β(x,y) = Σ_i 2^{Mi}[Λ_i(t)c_i(t) + Λ_i(u)c_i(u)]g(2^{Mi}r).
+  Correct: on the layers ζ(±η) = 1, so φ_i = Λ_i c_i in Definition 5.5. The old text omitted the arguments of Λ_i.
+- **Proposition 6.5 (l. 564)**: the choices are now "η_k < (a−1)/2" and "Y_k + η_k < Y_k − ½ + a/2". Correct.
+  - Since aQ_k = [−a/2, a/2] × [Y_k − ½ − a/2, Y_k − ½ + a/2], the two strict inequalities are equivalent.
+  - They can be met because η_k → 0. Horizontally, the layers lie in [−½, ½] ⊂ (−a/2, a/2).
+  - With strict inequalities, the upper layer also lies in the open and half-open versions of aQ_k. So Remark 2.2's "room
+    to spare" now holds literally for this square. (E1's corresponding choice at l. 306 was already strict.)
+  - Nothing else in the proof depends on the change.
+- **Example R (l. 720)**: "If E ∪ F meets only one layer of β_n, then err_n = 0". Correct: every pair (x, y) then lies on
+  one layer, where K = K₁ and |x−y| = |t−u| (Lemma 5.6(c)). So the cross-layer terms vanish, and they are the only source
+  of err_n. The old wording could be read as allowing E and F to meet different layers, where err_n need not vanish.
+- **Proof of Lemma 7.1 (l. 604–606)**: the square is now [ξ, ξ+ℓ] × [Y_k′+υ, Y_k′+υ+ℓ], and no α or β is left in the
+  proof. I rederived the formulas:
+  - the point p_k + te + σηe⊥ = ((t−ση)/√2, Y_k′ + (t+ση)/√2) lies in Q if and only if √2ξ + ση ≤ t ≤ √2(ξ+ℓ) + ση and
+    √2υ − ση ≤ t ≤ √2(υ+ℓ) − ση, which gives u_σ and v_σ as printed;
+  - the rest is unchanged: each endpoint is a maximum or minimum of terms that move by 2η when σ changes sign, and the empty
+    case gives |C^{−σ}| ≤ 4η;
+  - my random test (200 000 squares, maximum ratio 4.000000) uses the same formulas.
+- **Remark 2.2 (l. 183), first new clause**: "besides elementary inclusions such as B̄(q,ℓ) ⊂ 3Q for q ∈ Q and chord-length
+  estimates (Lemmas 6.3 and 6.4 and the inclusions in the proof of Proposition 10.1), which hold verbatim for the open and
+  half-open versions". Correct, and the three references resolve to these results.
+  - If q lies in an open cube, or in a half-open cube c + [−ℓ/2, ℓ/2)^N, then B̄(q,ℓ) lies in the open, respectively
+    half-open, 3Q. This is the inclusion used at l. 622.
+  - For an open disc, the sets T^± of Lemma 6.3 are open intervals with the same endpoints, so the bound is unchanged.
+  - In Lemma 6.4, q ∈ B(z,R) gives B̄(q,2R) ⊂ B(z,3R); the rest is measure counting.
+  - Inclusions (1) and (2) in the proof of Proposition 10.1 come from the inequalities h₋(r)² ≤ h₊(ar)² and
+    h₋(ar)² ≤ h₊(3ar)². These give the same inclusions for open chords, and the mass formula for μ₀(3aB ∩ U′_n) is unchanged.
+- **Remark 2.2, new last sentence**: "If cubes of all orientations are admitted, Examples E1, S and R′ remain valid without
+  change …". Correct. Admitting more cubes only strengthens (W1) and (W2)_a.
+  - The positive conditions of E1 hold for every bounded Borel set (Φ_ε ≡ 0 by antisymmetry). Its failing (W2)_a is
+    witnessed by the axis-parallel squares Q_k = [−½, ½] × [Y_k − 1, Y_k] (l. 306).
+  - The positive conditions of S are ball conditions, and its (W1) and (W2)_a fail on squares of the same kind (l. 564).
+  - R′ makes claims only about balls.
+  - S′ and R are rightly not listed: S′ fails for a 45° square, as the remark says, and R's proof of (W2)_a uses squares
+    whose faces are parallel to the layers.
+  - The sentence is compatible with `STATUS.md`, which claims nothing "about rotated cubes beyond Remark 2.2".
+- **Question 11.3 (l. 871)**: "Open cases include all d ∈ (0, N−1] ∖ {1} (for instance 0 < d < 1 in ℝ²), …". Correct.
+  Theorem 1.1 settles N = 2, d = 1; Proposition 11.1 treats N ≥ 3, d = 1; and Theorem 1.2 needs d > N−1. The new set equals
+  the old list (0 < d < 1 in ℝ², non-integer d, integers 2 ≤ d ≤ N−1).
+- **Zygmund locator (l. 266)**: `\cite[Chapter~V, \S6]{Zy}`.
+  - Volume I, Chapter V, §6 is "Lacunary series" (pp. 202–208 in the 1959 edition and its reprints; the 2002 edition keeps
+    the numbering). So the locator is not wrong.
+  - The classical statement closest to Lemma 4.1, however, is Theorem (8.20) of Chapter V. It compares the L^p norms of a
+    Hadamard-lacunary sum with its L² norm, and it lies in §8, "Rademacher series and their applications". It is cited
+    this way, for example, in D. Girela and J. Á. Peláez, Ann. Acad. Sci. Fenn. Math. 29 (2004), 459–469, proof of
+    Proposition 1.
+  - See O7 below. Nothing depends on this citation, since Lemma 4.1 is proved in full.
+- **`STATUS.md`, "concentric" note (l. 62)**: "concentric pairs of discs with radius ratio larger than a". Correct. A ball
+  of radius r whose centre is at distance h from the plane meets the plane in a disc of radius (r² − h²)^{1/2}. The ball aB
+  meets it in the concentric disc of radius (a²r² − h²)^{1/2}. The ratio is at least a, with equality only for h = 0.
+
+### Build, PDF and metadata
+
+- **Build.** Three pdflatex passes on a copy in `/tmp/wb_rr1/build` each exit with 0. The log has no warning, no undefined
+  reference or citation, no rerun request, and no overfull or underfull box. The only matches for these words are the
+  package names infwarerr and rerunfilecheck. The output has 21 pages.
+- **Committed PDF.** It matches the source.
+  - The `pdftotext -layout` texts are identical, and all 21 pages render pixel-identically at 50 dpi.
+  - Both files have 491 536 bytes. They differ in 68 bytes, all at the end of the file: the creation and modification
+    dates and the trailer /ID.
+- **Metadata.** Identical to the fresh build apart from the dates: Title = paper title, Author = "Curated by Paata
+  Ivanisvili", Creator and Producer empty. Lines 1–40 are unchanged, including `\hypersetup` and
+  `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`.
+- **Acknowledgment.** The prescribed sentence is unchanged and is still the last line before the bibliography (now l. 879).
+  The bibliography is unchanged, and the changed lines contain no names covered by the writing rule.
+- **Other files.**
+  - `code/` is unchanged (git).
+  - `STATUS.md`'s quotation note says Λ (see above).
+  - My `code_audit2/audit2_checks.py`, rerun on one core (0.32 s), reproduces `audit2_checks.txt` exactly.
+
+### Verdict (round 1)
+
+**PASS. The paper may be marked final.** The required changes are applied correctly: R1–R3 of this audit, and R1 of audit
+1 (which is my R2). My O3–O5 and audit 1's O1–O9 are also applied correctly and introduce no error. The build is clean, and
+the committed PDF matches the source.
+
+Remaining optional suggestions (no required change):
+
+- **O6** (Remark 2.2, last sentence). The phrase "the conditions claimed to hold concern all sets (E1)" is loose: for E1
+  these conditions concern cubes and balls, but they are proved for all sets. "are proved for all sets (E1) or concern
+  only balls (S, R′)" would be more exact.
+- **O7** (l. 266). `\cite[Chapter~V, \S6 and Theorem~(8.20)]{Zy}` would also point to the L^p–L² comparison for lacunary
+  sums.
+- **O8** (l. 604–606). The letter υ (`\upsilon`) is easy to misread as the v of v_σ in the same display. One alternative is
+  [x₀, x₀+ℓ] × [Y_k′+y₀, Y_k′+y₀+ℓ]; x₀ and y₀ are not used elsewhere in the paper.
+- O1 and O2 of the first round remain optional.

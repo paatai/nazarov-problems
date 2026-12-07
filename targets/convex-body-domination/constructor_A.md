@@ -8,7 +8,7 @@ Notation as in `NOTE.md` §2: ambient $\mathbb R^d$, vector dimension $n$, $\lan
 * **R2** [proved, new] Lower bound for forms. For the sibling Haar shift $S$ (and for the Hilbert transform $H$), for every $n$: $\gamma^{1,1}_n(S)\ge n/8.6$, $\gamma^{1,1}_n(H)\ge n/20.5$ (and $\ge(1-o(1))\,n/11.5$), and $\gamma^{r,s}_n\ge c_\sigma n$ for $r,s\in[1,2]$, $\sigma=1/r+1/s>1$. Both operators have scalar sparse bounds with absolute constants. Hence the factor $n$ in any "scalar $\Rightarrow$ convex body" theorem is necessary, and the exponent $1+1/r+1/s$ of Laukkarinen–Lorist cannot be lowered below $1$.
 * **R3** [proved, new] Lower bound for pointwise domination: $\gamma^{\rm pw}_n(S)\ge\sqrt n/8.2$, $\gamma^{\rm pw}_n(H)\ge0.051\sqrt n$.
 * **R4** [proved; the $n$-dependence is new as far as we know] Dini Calderón–Zygmund operators: $\gamma^{\rm pw}_n(T)\le C_T\,n$ (P114's proof gives $n^2$).
-* **R5** [proved; new as far as we know] Dini Calderón–Zygmund operators: $\gamma^{1,1}_n(T)\le C_T\,n\log(n+1)$ (Hytönen's Corollary 5.4 gives $n^{5/2}$ after choosing $\varepsilon\sim1/n$; Laukkarinen–Lorist give $n^3$). Together with R2: $n\lesssim\gamma^{1,1}_n(H)\lesssim n\log(n+1)$.
+* **R5** [proved; new as far as we know] Dini Calderón–Zygmund operators: $\gamma^{1,1}_n(T)\le C_T\,n\log(n+1)$ (Hytönen's Corollary 5.4 needs the scalar single-scale estimate at $\varepsilon<1/n$, which for CZOs costs $\varepsilon^{-1}\approx n$ in Lerner's argument, giving order $n^{5/2}$; Laukkarinen–Lorist give $n^3$). Together with R2: $n\lesssim\gamma^{1,1}_n(H)\lesssim n\log(n+1)$.
 * **R6** [conditional on hypothesis (H6), an $n$-uniform $\ell^2_n$-valued local sparse form bound] general $T$: $\gamma^{1,1}_n\lesssim n\log(n+1)$.
 * **Open**: Q-pw for general $T$; smallest missing lemma (ML) in §5. Gap for CZOs, pointwise: $\sqrt n\lesssim\gamma^{\rm pw}_n\lesssim n$.
 
@@ -194,7 +194,7 @@ Status of (H6). For $n=1$ it is the uniform local dyadic form of the *absolute* 
 
 **(ML)** There are $C',\varepsilon_0>0$ such that for all $n$, cubes $Q_0$ and $F\in L^\infty(\mathbb R^d;\mathbb R^n)$ there are disjoint dyadic subcubes $P_j\subset Q_0$ with $\sum|P_j|\le(1-\varepsilon_0)|Q_0|$ and $|T(F\mathbf 1_{3Q_0})-\sum_jT(F\mathbf 1_{3P_j})\mathbf 1_{P_j}|\le C'\langle|F|\rangle_{3Q_0}$ a.e. on $Q_0$.
 
-**Proposition 5.1** [proved]. (ML) implies $\gamma^{\rm pw}_n(T)\le c_d\,C'\varepsilon_0^{-1}\,n$. (Proof of Theorem 3.2 verbatim, with sparseness $\varepsilon_0$.) Already the scalar version of (ML) with a free parameter $\varepsilon$ and constant $C'\varepsilon^{-1}$ gives $\gamma^{\rm pw}_n\lesssim n^2$ (P114 Lemma 3.2).
+**Proposition 5.1** [proved]. (ML) implies $\gamma^{\rm pw}_n(T)\le c_d\,C'\varepsilon_0^{-1}\,n$. (Proof of Theorem 3.2 verbatim, with sparseness $\varepsilon_0$.) Already the scalar version of (ML) with a free parameter $\varepsilon$ (exceptional measure $\le\varepsilon|Q_0|$, constant $C'\varepsilon^{-1}$) gives $\gamma^{\rm pw}_n\lesssim n^2$, by P114 Lemma 3.2, whose hypotheses are of this type.
 
 Evidence and status.
 * (ML) holds for Dini CZOs (Lemma 3.1), for operators whose grand maximal truncation is of weak type $(1,1)$ on $\ell^2$-valued functions (same proof), and for Haar shifts (the proof of P114 Theorem 3.7). [proved/cited]

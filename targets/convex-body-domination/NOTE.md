@@ -70,7 +70,7 @@ Ambiguity noted: the source does not say whether the convex-body constant may de
 | id | claim | status |
 |---|---|---|
 | C1 | $(\mathrm{PW}_n)(C,\eta)$ is equivalent to one $\eta$-sparse family dominating $T(\theta\cdot f)$ for all $\theta$ simultaneously; pointwise $\Rightarrow$ $(1,1)$ form with loss $\le\sqrt2\,n$ | [to prove] |
-| C2 | Lower bound: for the sibling Haar shift and for $H$, $\gamma^{r,s}_n\ge c\,n$ for $1\le r,s\le2$ (hence for all $r,s\ge1$ with $1/r+1/s>1$ where the bound is used) | [to prove] |
+| C2 | Lower bound: for the sibling Haar shift and for $H$, $\gamma^{r,s}_n\ge c_\sigma n$ for $r,s\in[1,2]$ with $\sigma=1/r+1/s>1$ | [to prove] |
 | C3 | Lower bound: for the same operators $\gamma^{\rm pw}_n\ge c\sqrt n$ | [to prove] |
 | C4 | Dini CZOs: $\gamma^{\rm pw}_n\lesssim_T n$ | [to prove] |
 | C5 | Dini CZOs: $\gamma^{1,1}_n\lesssim_T n\log(n+1)$ | [to prove] |
