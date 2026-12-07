@@ -110,4 +110,4 @@ the outputs. Rerun again after the revision, unchanged: exit code 0, outputs byt
 - 2026-12-06 21:18 PT: revisions applied (`REVISIONS.md`): all required changes (audit 1 R1; audit 2 R1–R4), optional audit 1 O3, O5 and audit 2 O1(a),
   O2(i), O4–O6, O7 (second half) applied, the rest declined with reasons; `main.tex` md5 ecc1437b…, 778 lines; `main.pdf` md5 15d16723…, 15 pp.;
   `code/` unchanged. Awaiting confirmation by both auditors.
-
+- 2026-12-06 21:25 PT: re-reviews requested from both paper auditors (revised main.tex md5 ecc1437b…, main.pdf md5 15d16723…).
