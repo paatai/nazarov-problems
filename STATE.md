@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), turan-small-sets (22), two-point-bellman (12), zygmund-union (16).
 
 ## Papers in progress
+- dilation-transport (N105): writer running (bc-804a4d7b…).
 - dirichlet-convex (N137): paper written (19 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (02:15, 01:50 PT; all 10 beyond-the-list items blind-checked VALID or VALID WITH FIXES; citation and wording fixes); reviser running (bc-aacea770…).
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -90,7 +91,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   by model transport (one monotone map ν_κ → μ per gap; transfer lemma L2; BN's reduction to single gaps); R^n via BN localization (not
   transport); cylindrical sets via Knothe; obstruction P7: the Bourgain–Bobkov information along the plan's own segments cannot give the sharp
   form (κ = 0; Knothe/product); open: a single global plan. Blind level 1: T1 VALID, P7 VALID; hostile: T1, P7, P8 VALID, P6 VALID WITH FIXES ⇒ **N105 VERIFIED partial** (02:33 PT;
-  1D model-transport proof + obstruction; novelty: new as far as we can tell). Paper writer: launching.
+  1D model-transport proof + obstruction; novelty: new as far as we can tell). Paper writer running (bc-804a4d7b…).
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)
