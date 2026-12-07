@@ -126,19 +126,50 @@ norm bound $\|\Pi\|\ge c_0Q^{3/2}$ is used; the test function plays no role.
 Checks:
 - Lemma 4.1: $\langle f\rangle_I=\frac12(\langle f\rangle_{I_+}+\langle f\rangle_{I_-})$ ⇒ $\Pi=\frac12(L_{\mathcal S_+}-L_{\mathcal S_-}+R_{-+}-R_{+-})$. Correct.
 - Part (b): $\|R_{-+}\|+\|R_{+-}\|\ge2c_0Q^{3/2}-2C_0Q$. Correct.
-- Symmetry $\|R_{-+}\|=\|R_{+-}\|$: I checked the sign bookkeeping by induction: with $U$ = reflection fixing $a_{I^0}$, reversing $b_{I^0}$,
-  $Ua_I=a_{\sigma I}$, $Ub_I=-b_{\sigma I}$ for all $I$, and $Ua_{I_\pm}=a_{(\sigma I)_\mp}$, $Ub_{I_\pm}=-b_{(\sigma I)_\mp}$ from DPTV (e:ab_pm 01).
-  $\sigma$ is the binary-tree automorphism that swaps the children exactly at $\mathcal S$-nodes; it maps $\mathcal S\to\mathcal S$,
-  $I_{\pm+}\to(\sigma I)_{\mp+}$, terminal to terminal (left/right preserved inside), and the Lemma 3.4 completion is equivariant under
-  conjugation by $U=U^*$ (functional calculus). $C_\sigma$ is an isometry $L^2(W\circ\sigma)\to L^2(W)$ and $C_\sigma R_{-+}C_\sigma^{-1}=R_{+-}$.
-  Correct. (Not needed for the main conclusion: without it, one of $R_{\mp\pm}$ is $\ge c_0Q^{3/2}-C_0Q$ and both are dominated by $2L_{\mathcal S}$.)
+- **Symmetry $\|R_{-+}\|=\|R_{+-}\|$: FALSE as stated (index set $\mathcal S_<$ of DPTV, weight truncated by Lemma 3.4).**
+  - What is right: with $U$ = reflection fixing $a_{I^0}$, reversing $b_{I^0}$, one has $Ua_I=a_{\sigma I}$, $Ub_I=-b_{\sigma I}$, and
+    $Ua_{I_\pm}=a_{(\sigma I)_\mp}$, $Ub_{I_\pm}=-b_{(\sigma I)_\mp}$ (DPTV (e:ab_pm 01), induction). On every generation whose halves are
+    rotation children, $\sigma$ (swap of halves) intertwines the weight with $UWU$; terminal intervals go to terminal intervals with
+    left/right preserved inside; Lemma 3.4 completions commute with conjugation by $U=U^*$.
+  - What breaks: in the last generation $\mathcal S_N\subset\mathcal S_<$ the halves $I_\pm$ are themselves the two cells of the Lemma 3.4
+    completion, $W|_{I_\pm}=\mathbf w^{1/2}(\mathrm{Id}\pm\Delta)\mathbf w^{1/2}$ with $\Delta=(\mathrm{Id}-(\mathbf w^{1/2}\mathbf v\mathbf w^{1/2})^{-1})^{1/2}\ge0$.
+    This completion is **not** swap-symmetric (the heavy cell is always the right one). Swapping $I_\pm$ there gives
+    $W\circ\sigma\neq UWU$; not swapping there means $C_\sigma$ maps the generation-$N$ part of $R_{-+}$ to itself, not to $R_{+-}$.
+  - Size of the defect: on $I\in\mathcal S_N$, $\mathbf w^{1/2}\mathbf v\mathbf w^{1/2}=Q\,\mathrm{Id}$, so $\Delta=\sqrt{1-1/Q}\,\mathrm{Id}$ and the generation-$N$ pieces
+    (disjoint supports) have norms exactly $\|W_+^{1/2}W_-^{-1/2}\|=\sqrt Q\,(1+\sqrt{1-1/Q})\approx2\sqrt Q$ (for $R_{-+}$) and its reciprocal
+    $\approx1/(2\sqrt Q)$ (for $R_{+-}$).
+  - Numerical confirmation (`code_audit/bruteforce_check.py`, explicit DPTV weight on $2^{2N+3}$ cells, $[W]^{dy}$ computed over **all**
+    dyadic intervals; norms by dense SVD):
+
+    | $Q,N,q$ | index set | $\|R_{-+}\|$ | $\|R_{+-}\|$ |
+    |---|---|---|---|
+    | $50,2,0.3$ | DPTV $\mathcal S_<$ (gens $1..N$) | 18.155314 | 8.688422 |
+    | | gens $0..N-1$ (as in `code_A`) | 11.239721 | 11.239721 |
+    | | gens $1..N-1$ | 8.688420 | 8.688420 |
+    | | gen $N$ only | 14.071068 | 0.0711 |
+    | $10^3,3,0.45$ | DPTV $\mathcal S_<$ | 103.43724 | 63.39667 |
+    | | gens $1..N-1$ | 63.39667 | 63.39667 |
+    | | gen $N$ only | 63.2297 | 0.0158 |
+    | $10^4,3,0.1$ | DPTV $\mathcal S_<$ | 278.2125 | 149.1273 |
+    | | gens $1..N-1$ | 149.1273 | 149.1273 |
+    | | gen $N$ only | 199.995 | 0.0050 |
+
+    ($\sqrt{50}(1+\sqrt{0.98})=14.0711$, $2\sqrt{10^4}\approx199.995$: the formula above.)
+  - **Fix (minor, fully specified).** Define $\mathcal S'_<:=\bigcup_{0<n<N}\mathcal S_n$ (generations whose halves are rotation children) and take
+    $\Pi,R_{\mp\pm},\mathcal S_\pm$ over $\mathcal S'_<$; let $\sigma$ swap halves only at generations $<N$. Then the symmetry proof is correct
+    as written, and (b) follows: $\|\Pi_{\mathcal S'_<}\|\ge\|\Pi_{\mathcal S_<}\|-\sqrt Q$ (the generation-$N$ part of $\Pi$ has disjoint pieces, each of
+    norm $\le\|\mathbb E_I\|_{L^2(W)}=\|\langle W\rangle_I^{1/2}\langle V\rangle_I^{1/2}\|\le\sqrt Q$), so each of $\|R_{\mp\pm}\|_{\mathcal S'_<}\ge c_0Q^{3/2}-C_0Q-\sqrt Q\ge\frac{c_0}2Q^{3/2}$
+    for large $Q$. Over DPTV's $\mathcal S_<$ itself both norms are then still $\ge c_0Q^{3/2}-C_0Q-3\sqrt Q$, but they are **not** equal.
+    (Alternative fix: drop the equality and state $\max(\|R_{-+}\|,\|R_{+-}\|)\ge c_0Q^{3/2}-C_0Q$.)
+  The main conclusion of Theorem C is unaffected.
 - Part (c): kernels $0\le K_{R_{-+}}(x,y)=\sum_I\frac2{|I|}\mathbf 1_{I_+}(x)\mathbf 1_{I_-}(y)\le2\sum_{I\in\mathcal S}\frac1{|I|}\mathbf 1_I(x)\mathbf 1_I(y)=2K_{L_{\mathcal S}}(x,y)$.
   So "$R\le2L_{\mathcal S}$" is correct in the kernel (entrywise / positivity-preserving) sense, which is the sense relevant for
   "pointwise domination" $|Rf|\le2L_{\mathcal S}|f|$. Correct.
 - Minor fix: in the statement of Theorem C, "truncated after finitely many generations" should read "truncated after the (finite, but
   $\gtrsim Q$) number of generations used in DPTV Lemma 5.1"; part (a) holds for every truncation, part (b) only for DPTV's.
 
-Verdict (4): **VALID WITH FIXES** (two wording fixes: truncation depth; definition of $\mathcal S_<$), conditional on DPTV Lemma 5.1
-(an unrefereed-as-far-as-we-know 2024 preprint whose main result is widely cited; I did not re-prove Lemma 5.1).
+Verdict (4): **VALID WITH FIXES**, conditional on DPTV Lemma 5.1 (I did not re-prove it). Fixes: (i) the equality
+$\|R_{-+}\|=\|R_{+-}\|$ is false over DPTV's $\mathcal S_<$; use $\mathcal S'_<=\bigcup_{0<n<N}\mathcal S_n$ as above (or state the max); (ii) truncation depth
+as in DPTV; (iii) say once which index set the numerics use (`code_A` uses generations $0..N-1$, for which the equality does hold).
 
-(Sections 5–8 — numerics re-run, killer tests of (X), literature — follow.)
+(Sections 5–8 — numerics re-run, killer tests of (X), literature — follow; last saved 10:45 UTC.)

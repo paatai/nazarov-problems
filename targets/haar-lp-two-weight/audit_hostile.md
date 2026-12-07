@@ -162,7 +162,8 @@ Passing the $v$-mass on at saturation forces $\langle v\rangle$ to grow by about
   - Single-gap check: a gradual transition (relative jumps δ) over $L$ scales gives $\langle v\rangle_G\approx(1-\delta)^L\langle v\rangle_{I_k}$.
   - But (B1) on the gap $G$ (with $|G|=2^{-L}|I_k|$) needs $\langle v\rangle_G\lesssim(\theta2^L)^{1-p}\langle v\rangle_{I_k}$.
   - So $(1-\delta)2^{p-1}\lesssim1$, i.e. jumps of fixed size, which (B3) charges.
-  - I could not exclude multi-gap configurations whose transition halos overlap.
+  - Halo cost (rough count): if the drop by the fixed factor $1-c$ is spread over a halo of $L$ levels around each gap, the halo siblings lose a fraction $\approx2c/L$ of the generation's $v$-mass. This loss is on top of the released $w$-fraction, which is $\lesssim p'2^{-L}$ per gap and halo. So after a generation only $\approx(1-2c/L)$ of the $v$-mass is available for reuse, and the MQ sum $\sum_{\rm gen}\theta\,v(\mathrm{gen})$ stays $\lesssim p'L2^{-L}/(2c)$. Short halos keep (B3) proportional to MQ; long halos stop MQ from accumulating.
+  - I could not turn this into a proof, e.g. for configurations where halos of different generations share $v$-mass.
 
 This agrees with the constructor's §5.3. It is not a proof.
 
@@ -173,12 +174,16 @@ Normalized ratios (scale-invariant under $v\to\lambda v$, $w\to\mu w$):
 
 Note $\rho_{MQ}\ge B1/K$ always, and $\rho_{MQ}=1$ is attained trivially by one interval. A counterexample to M1, M2 or M2′ needs the corresponding ratio to be unbounded.
 
-| Family | Size | p | sup ρ_LT | sup ρ_MQ | sup ρ′_LT |
-|---|---|---|---|---|---|
-| C10 spine, α = 2 (analytic family) | N = 16…128 | 3, 4 | → 0 | → 0 | → 0 |
-| spines, all $2N$ parameters optimized (L-BFGS-B + Nelder–Mead, 6 restarts) | N = 4, 8, 12, 16, 24 | 3 | 0.20, 0.22, 0.19, 0.20, 0.23 | 1.000 (all N) | 0.95, 1.01, 1.03, 0.89, 0.95 |
-| same | same | 4 | 0.079, 0.095, 0.096, 0.093, 0.093 | 1.000 (all N) | 0.49, 0.49, 0.55, 0.52, 0.49 |
-| general trees, every node free ($2(2^n-1)$ parameters, L-BFGS-B, 6 restarts) | n = 4, 5, 6, 7 | 3 | ≤ ρ′_LT | 1.000 (all n) | 1.09, 1.10, 0.87, 1.00 |
+| Family | Size | p | sup ρ_LT | sup ρ_MQ | sup ρ′_LT | sup ρ′_MQ |
+|---|---|---|---|---|---|---|
+| C10 spine, α = 2 (analytic family) | N = 16…128 | 3, 4 | → 0 | → 0 | → 0 | → 0 |
+| spines, all $2N$ parameters optimized (L-BFGS-B + Nelder–Mead, 6 restarts) | N = 4, 8, 12, 16, 24 | 3 | 0.20, 0.22, 0.19, 0.20, 0.23 | 1.000 (all N) | 0.95, 1.01, 1.03, 0.89, 0.95 | — |
+| same | same | 4 | 0.079, 0.095, 0.096, 0.093, 0.093 | 1.000 (all N) | 0.49, 0.49, 0.55, 0.52, 0.49 | — |
+| general trees, every node free ($2(2^n-1)$ parameters, L-BFGS-B, 6 restarts per entry) | n = 4, 5, 6, 7 | 3 | ≤ ρ′_LT | 1.000 (all n) | 1.09, 1.10, 0.87, 1.00 | 1.000 (all n) |
+| same | same | 4 | ≤ ρ′_LT | 1.000 (all n) | 0.48, 0.53, 0.52, 0.47 | 1.000 (all n) |
+
+Scripts: `tree_consts.py` (evaluator), `spine_opt.py` (exact O(N²) spine evaluator plus optimizer, cross-checked against `tree_consts.py` to 6 digits), `tree_opt.py` (general trees). Raw outputs were kept in `/tmp` (not in the repo).
+Caveat on the M1 searches: $\rho_{MQ}$ and $\rho'_{MQ}$ are $\ge1$ wherever B1 dominates the normalization, and they are locally flat at the value 1. The optimizer therefore sits on that plateau unless a nested family beats the single-interval term. So these searches are weaker evidence for M1 than the $\rho'_{LT}$ searches (non-flat objective, maxima about 1.1 at p = 3 and 0.55 at p = 4) are for M2′.
 
 - C10 at α = 2: $B1=1$; B2 and B4 bounded ($B4\to4^p$); B3, B5, LT and MQ all grow linearly. Data at p = 3, N = 16/32/64/128: B3 = 37/73/146/291, LT = 0.19/0.45/0.97/2.01, MQ = 11/22/42/84.
 - Vuorinen's example (C8): $C_{MQ}=\infty$ and (B3) diverges linearly.
@@ -255,4 +260,6 @@ So the literature already yields "(E_p) ⟺ $[w,v]_{p,p}<\infty$ + quadratic tes
 | M1 | OPEN | evidence for (no counterexample; §4) | — |
 | M2, M2′ | OPEN | evidence for M2′, hence M2 (§4) | — |
 
-Status of this file: COMPLETE (numerics in §4.3 may receive the remaining p = 4 rows).
+Scope note: `constructor_B.md` (created 10:14, after the audited version) is a stub with conventions only and makes no claims. It was not audited. Its conventions agree with NOTE §2; its (LT_p) omits the factor $\frac14$, which changes $C_{LT}$ by $4^{-r'}$ only.
+
+Status of this file: COMPLETE.

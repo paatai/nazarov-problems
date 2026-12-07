@@ -342,3 +342,17 @@ Hence:
   - Corollary C.1, C7, C8, C10.
 - **Open (main gap).** Whether (b_p) implies the quadratic $A_p$ condition (M1) and the Lai–Treil adjoint testing (M2).
   The evidence (C8, C10, §5) points towards (B1)+(B3) controlling both; this would be a *positive* answer, against the expectation in [NTV]. It is not proved.
+
+## Post-audit fixes (applied by the coordinator, 2026-12-07 02:37 PT; from `audit_hostile.md`; no conclusion changes)
+- **C2 (i), Lemma 1.3(i).** ε_k = +1 for every k (the signs of (χ_J w, h_{J^{(k)}}) and of h_{J^{(k)}}|_J agree), so c_σ = ⟨w⟩_J Σ_k σ_{J^{(k)}} 2^{−k};
+  with σ_{J^{(k)}} = 1 one gets ⟨w⟩_J(1 − 2^{−K}); let K → ∞.
+- **C2 (ii), Remark 1.4 (and NOTE ambiguity 2), dual conditions.** (B3): C^⊆ ≤ 2^{p′/2}(C^⊊ + 2^{p′} C_{B1}^{p′−1}); (B4): extra term ≤ 4^p C_{B1} w(J);
+  (B5): extra term ≤ 4^{p′} C_{B1}^{p′−1} v(J).
+- **C7 (v ≡ const).** The step ‖T_σ φ‖_{L^p} ≤ β_p‖φ‖_{L^p} is Burkholder's martingale-transform inequality (constant p* − 1 = β_p), not (T1).
+- **Theorem C, p < 2 (optional wording).** "apply the p′ > 2 statement to the pair (w,v)" means: to the swapped problem (input weight v, output weight
+  w, exponent p′).
+- **Literature context.** The closest known characterization is Vuorinen's 2017 dyadic-shift theorem (quadratic testing, R-bounded form); every
+  characterization found in the literature is either L² or uses quadratic testing (`audit_hostile.md`).
+- **Auditor's addition (not part of constructor A's claims, hostile only):** the quadratic A_p constant equals a scalar testing constant, which
+  makes Theorem C a fully scalar characterization; in C10, (B4) also stays bounded.
+

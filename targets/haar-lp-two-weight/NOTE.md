@@ -133,4 +133,11 @@ Initial status = as planned at Step 1. Current status = after constructor A (poi
 | C9 | Spine / one-scale Cantor models: no separation | [evidence] | heuristic only (§5–§6) |
 | C10 | Saturated spines: (LT_p) and (B3_p) blow up together; hence (B1)+(B2) ⇏ (LT_p) | — | [proved computation in the model] + [numerical] §6 |
 | M1 | (b_p) ⇒ $[w,v]_{p,p}<\infty$ | open | open (§5) |
-| M2 | (b_p) + $[w,v]_{p,p}<\infty$ ⇒ (LT_p) ($p>2$) | open | open; sharpened Conjecture M2′: (B1)+(B3) ⇒ (LT_p) (§6) |
+| M2 | (b_p) ⇒ (LT_p) ($p>2$) (equivalent, given M1, to (b_p) + $[w,v]_{p,p}<\infty$ ⇒ (LT_p)) | open | open; sharpened Conjecture M2′: (B1)+(B3) ⇒ (LT_p) (§6) |
+
+## 7. Verification progress (2026-12-07 02:37 PT)
+- Hostile audit (`audit_hostile.md`): C1, C3 (Theorem B), C4 (Theorem A), C5 (Theorem C), C6 (Corollary C.1), C8, C10 VALID; C2, C7 VALID WITH FIXES
+  (applied as post-audit fixes in `constructor_A.md`). Novelty: Theorem B, Theorem C and Corollary C.1 NEW AS FAR AS WE CAN TELL; Theorem A PARTLY
+  KNOWN (p = 2 is NTV's reduction). Killer duty: no counterexample to M1, M2, M2′. Ambiguity 2 dual constants: (B3) C(p)[B1]^{p′−1}v(J).
+- Pending: blind reconstruction of Theorems B, C and Corollary C.1; constructor B on M1, M2 (running).
+

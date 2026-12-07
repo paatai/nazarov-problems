@@ -79,7 +79,7 @@ The properties used are:
 - (\(\Omega\)): \(\forall p\ \exists q\ \forall k\ \exists\theta\in(0,1),C:\ \|\cdot\|_q^{*}\le C(\|\cdot\|_p^{*})^{1-\theta}(\|\cdot\|_k^{*})^{\theta}\) (dual norms).
 
 **Theorem 3.1 (splitting theorem).** If \(0\to F\to G\to Q\to0\) is an exact sequence of Fréchet–Hilbert spaces, \(Q\) has (DN) and \(F\) has (\(\Omega\)), then the sequence splits.
-- References: Meise–Vogt, *Introduction to Functional Analysis* (Oxford 1997), Thm. 30.1; D. Vogt, *Interpolation of nuclear operators and a splitting theorem for exact sequences of Fréchet spaces*, Thm. 3.4.
+- References: R. Meise, D. Vogt, *Introduction to Functional Analysis* (1997; German original *Einführung in die Funktionalanalysis*, 1992), Thm. 30.1; D. Vogt, *Interpolation of nuclear operators and a splitting theorem for exact sequences of Fréchet spaces*, Thm. 3.4.
 - Nuclear case: D. Vogt, M. J. Wagner, *Charakterisierung der Quotientenräume von \(s\) und eine Vermutung von Martineau*, Studia Math. 67 (1980) 225–240.
 - Survey: D. Vogt, *Operators between Fréchet spaces*, Thms. 6.1, 6.2, 6.4. Thm. 6.4 states that a nuclear Fréchet space has (DN) iff it is isomorphic to a subspace of \(s\).
 
@@ -226,10 +226,11 @@ AT=I-(I-\Theta^0_\Lambda)(I-\Theta^0_M)+\mathcal E,\qquad
 
 ### 4.4 Conditional conclusion (complete)
 
-Suppose that for a sequence \(\sigma=s_k\to\infty\) the following hold on \(H_\sigma\):
+Being Fredholm of index \(0\) does not depend on the choice of equivalent norm. So at each level we may measure essential norms in any equivalent Hilbert norm \(|||\cdot|||_\sigma\) on \(H_\sigma\); only \(\sigma\)-uniformity *in that norm* matters.
+
+Suppose that for a sequence \(\sigma=s_k\to\infty\) there are such norms with:
 - \(A\) extends boundedly \(\ell_\sigma\to H_\sigma\);
-- \((I-\Theta^0_\Lambda)(I-\Theta^0_M)\) is compact;
-- \(\|\mathcal E\|_{\mathrm{ess}}<1\).
+- with \(\mathcal C:=(I-\Theta^0_\Lambda)(I-\Theta^0_M)\), essential norms in \(|||\cdot|||_\sigma\) satisfy \(\|\mathcal C\|_{\mathrm{ess}}+\|\mathcal E\|_{\mathrm{ess}}<1\).
 
 Then \(AT=I+S+K\) with \(\|S\|<1\) and \(K\) compact, which is Fredholm of index \(0\). Proposition 3.4 then yields the claim.
 
@@ -237,7 +238,7 @@ By (4.1),
 \[
 \|\mathcal E\|_{\mathrm{ess}}\le\|I-\Theta^0_\Lambda\|_{\mathrm{ess}}\|\mathcal A_M\|_{\mathrm{ess}}+\|\mathcal A_\Lambda\|_{\mathrm{ess}}\bigl(\|I-\Theta^0_M\|_{\mathrm{ess}}+\|\mathcal A_M\|_{\mathrm{ess}}\bigr).
 \]
-So it suffices to have **Lemma M** (§6).
+So it suffices to have **Lemma M** (§6). §§4.5–4.7 explain how Lemma M follows from a pseudodifferential calculus together with one non-textbook ingredient, Lemma E.
 
 ### 4.5 The aliasing estimate (M3): main-term computation
 
@@ -250,22 +251,87 @@ Below, "\(\approx\)" and "\(\lesssim\)" hide factors \(1+o(1)\) as \(|x|\to\inft
 
 1. *Trace inequality.* KNS's trace inequality (the claim labelled `trace-claim-general`), localized as in their upper-bound proof, is applied in \(u\)-coordinates to \(G:=(I-\theta)(D_u)V_\Lambda f\), whose spectrum lies in \(|\eta|\ge b_1\). Let \(0<\delta'\le\min\text{gap}(U)\). Then
 \[
-\textstyle\sum_u\omega_\sigma(u)|G(u)|^2\lesssim\frac{C}{\delta'}\bigl[\|\omega_\sigma^{1/2}G\|^2+\delta'^{2m}\|\omega_\sigma^{1/2}G^{(m)}\|^2\bigr].
+\textstyle\sum_u\omega_\sigma(u)|G(u)|^2\lesssim\frac{C}{\delta'}\bigl[\|\omega_\sigma^{1/2}G\|^2+(\delta'/2\pi)^{2m}\|\omega_\sigma^{1/2}G^{(m)}\|^2\bigr].
 \]
+   Here KNS's term \(\delta'^{2\theta}\int|\eta|^{2\theta}|\widehat G|^2\) has been written as \((\delta'/2\pi)^{2m}\|G^{(m)}\|^2\).
 2. *High-pass Bernstein inequality.* Since \(\widehat G\) vanishes on \([-b_1,b_1]\), \(\|\omega_\sigma^{1/2}G\|\lesssim(2\pi b_1)^{-m}\|\omega_\sigma^{1/2}G^{(m)}\|\).
 3. *Chain rule.* \(\omega_\sigma^{1/2}\partial_u^m V_\Lambda f\approx(a'/2)^m V_\Lambda(\partial_x^mf)\), because \(\omega_\sigma^{1/2}N_\Lambda'^{-m}\approx(a'/2)^m\) by the identity \(p\sigma=(p-1)m\). Hence \(\|\omega_\sigma^{1/2}G^{(m)}\|\lesssim(\pi a')^m\||\xi|^{q\sigma}\widehat f\|\).
 4. *Input estimate.* Combining 1–3,
 \[
-\|T_\Lambda(I-\Theta_\Lambda)f\|_{\ell_\sigma(\Lambda)}\lesssim C\delta'^{-1/2}\bigl[c_1^{-q\sigma}+(\pi a'\delta')^{q\sigma}\bigr]\|f\|_{\sigma}.
+\|T_\Lambda(I-\Theta_\Lambda)f\|_{\ell_\sigma(\Lambda)}\lesssim C\delta'^{-1/2}\bigl[c_1^{-q\sigma}+(a'\delta'/2)^{q\sigma}\bigr]\|f\|_{\sigma}.
 \]
 5. *Output estimate.* For \(h=V_\Lambda^{-1}H\) with \(\widehat H\subset[-b_0,b_0]\), the band-limited Bernstein inequality and the chain rule give \(\||\xi|^{q\sigma}\widehat h\|\lesssim c_0^{q\sigma}\|\langle x\rangle^{p\sigma}h\|\). With Lemma 4.2 this yields
 \[
 \|\Theta^0_\Lambda R_\Lambda y\|_\sigma\lesssim C(1+c_0^{q\sigma})\|y\|_{\ell_\sigma(\Lambda)} .
 \]
-6. *Product.* Hence \(\|\mathcal A_\Lambda\|_{\mathrm{ess},H_\sigma}\le C'\bigl[(c_0/c_1)^{q\sigma}+(c_0\pi a'\delta')^{q\sigma}\bigr]\), which tends to \(0\) once \(\delta'<1/(c_0\pi a')\). The same holds for \(\mathcal A_M\).
+6. *Product.* Hence \(\|\mathcal A_\Lambda\|_{\mathrm{ess},H_\sigma}\le C'\bigl[(c_0/c_1)^{q\sigma}+(c_0a'\delta'/2)^{q\sigma}\bigr]\), which tends to \(0\) once \(\delta'<2/(c_0a')\). This is possible because \(\delta'\) may be taken as small as we like, at the price of the fixed factor \(\delta'^{-1/2}\). The same holds for \(\mathcal A_M\).
 7. *\(\sigma\)-independence of the constants.* \(C\) is KNS's absolute constant (for fixed \(\delta'\)). The localization constants of Lemma 4.2 enter only through the behaviour at infinity, where the weights are locally constant up to \(1+o(1)\).
 
 The bookkeeping of the remainders in steps 1–3 and 5 has not been written out in full.
+
+*Integrality.* The restriction \(q\sigma\in\mathbb N\) is only for readability. In the calculus of §4.7:
+- KNS's trace inequality already allows any real exponent \(\theta\ge1\).
+- Steps 2, 3 and 5 become symbol inequalities. For example, on \(\operatorname{supp}(1-\theta(\xi/N'_\Lambda(x)))\) one has \(\langle x\rangle^{p\sigma}\le(1+o(1))c_1^{-q\sigma}|\xi|^{q\sigma}\). On \(\operatorname{supp}\theta^0(\xi/N'_\Lambda(x))\) one has \(|\xi|^{q\sigma}\le(1+o(1))c_0^{q\sigma}\langle x\rangle^{p\sigma}\).
+- Sharp Gårding converts these into inequalities between operator norms, modulo \(\varepsilon|||\cdot|||_\sigma\) and compact terms.
+- This matters on the \(M\)-side, where the relevant exponent is \(p\sigma\). For irrational \(p\), the exponents \(q\sigma\) and \(p\sigma\) cannot both be integers.
+
+### 4.6 The cross term \(\mathcal C=(I-\Theta^0_\Lambda)(I-\Theta^0_M)\)
+
+**(a) Compactness via the calculus.**
+- Granted Lemma E (§4.7), \(\mathcal C\) is a pseudodifferential operator with principal symbol \((1-\theta^0(a'\xi/2|x|^{p-1}))(1-\theta^0(a'x/2|\xi|^{q-1}))\).
+- On the support, \(|\xi|\ge c_{00}|x|^{p-1}\) and \(|x|\ge c_{00}|\xi|^{q-1}\), which gives \(|\xi|\ge c_{00}^p|\xi|\). So the support is bounded, the symbol lies in \(S(h^\infty,g)\), and \(\mathcal C\) is compact on every \(H_\sigma\).
+
+**(b) Suppression by Bernstein inequalities, one coordinate system at a time.** This is a cross-check of (a) that uses no composition of the two coordinate systems.
+1. Let \(\varphi\in H_\sigma\), \(k:=(I-\Theta^0_M)\varphi\) and \(\psi:=(I-\Theta^0_\Lambda)k\).
+2. \(V_\Lambda\psi\) has spectrum in \(|\eta|\ge b_{00}\) *exactly*, so \(\psi\) is \(u\)-high-pass. Likewise \(V_M\widehat k\) has spectrum in \(|\zeta|\ge b_{00}\), so \(k\) is \(v\)-high-pass.
+3. The Bernstein inequalities in each single coordinate system give, modulo \((1+o(1))\) factors and compact terms (with \(c_{00}\) replaced by any \(c\in(1,c_{00})\)):
+   - \(\|\langle x\rangle^{p\sigma}\psi\|\le c^{-q\sigma}\|\langle D\rangle^{q\sigma}\psi\|\), since \(|\xi|\ge c|x|^{p-1}\) implies \(|x|^{p\sigma}\le c^{-q\sigma}|\xi|^{q\sigma}\);
+   - \(\|\langle D\rangle^{q\sigma}k\|\le c^{-p\sigma}\|\langle x\rangle^{p\sigma}k\|\), since \(|x|\ge c|\xi|^{q-1}\) implies \(|\xi|^{q\sigma}\le c^{-p\sigma}|x|^{p\sigma}\).
+4. By (M1) applied to \(I-\Theta^0_\Lambda\), \(\|\langle D\rangle^{q\sigma}\psi\|\lesssim\|\langle D\rangle^{q\sigma}k\|\). Hence
+\[
+\|\psi\|_{\sigma}\lesssim c^{-p\sigma}(1+c^{-q\sigma})\,\|\langle x\rangle^{p\sigma}k\|\lesssim 2c^{-p\sigma}\|\varphi\|_\sigma ,
+\]
+   that is, \(\|\mathcal C\|_{\mathrm{ess},H_\sigma}\lesssim2c^{-p\sigma}\to0\).
+
+So the cross term is damped by the same high-level mechanism as the aliasing. Content that is both \(u\)-high-pass and \(v\)-high-pass would have to satisfy two incompatible Bernstein inequalities.
+
+### 4.7 Calculus framework and the Egorov-type Lemma E
+
+**The calculus.**
+- Let \(g=dx^2/\langle x\rangle^2+d\xi^2/\langle\xi\rangle^2\), the SG metric, with Planck function \(h=\langle x\rangle^{-1}\langle\xi\rangle^{-1}\). It is slowly varying, temperate, and satisfies \(h\le1\) and \(h\to0\) at infinity.
+- \(m_\sigma=\langle x\rangle^{p\sigma}+\langle\xi\rangle^{q\sigma}\) is a \(g\)-admissible weight, and \(H_\sigma=H(m_\sigma,g)\).
+- References: Hörmander, *The Analysis of Linear Partial Differential Operators III*, §§18.5–18.6; J.-M. Bony, J.-Y. Chemin, Bull. SMF 122 (1994); F. Nicola, L. Rodino, *Global Pseudo-Differential Calculus on Euclidean Spaces* (2010) for the SG classes.
+
+**Textbook facts used.**
+- (SG1) Symbolic calculus with remainders gaining a factor \(h\).
+- (SG2) \(\mathrm{Op}\,S(1,g)\) is bounded on each \(H(m,g)\).
+- (SG3) \(\mathrm{Op}\,S(h^\varepsilon m',g)\) is compact from \(H(mm',g)\) to \(H(m,g)\).
+- (SG4) The essential norm. For the equivalent norm \(|||u|||_\sigma^2:=\|\mathrm{Op}(m_\sigma)u\|^2+\|u\|^2\),
+  - \(\|\mathrm{Op}(a)\|_{\mathrm{ess}}\le\limsup_{\infty}|a|\) for \(a\in S(1,g)\);
+  - more generally, \(|a|\le|b|+o(1)m\) at infinity implies \(\|\mathrm{Op}(a)u\|\le\|\mathrm{Op}(b)u\|+\varepsilon|||u|||+\|Ku\|\) with \(K\) compact (sharp Gårding);
+  - modulo compact terms, \(|||u|||_\sigma^2\) lies between \(\|\langle x\rangle^{p\sigma}u\|^2+\|\langle D\rangle^{q\sigma}u\|^2\) and twice that, uniformly in \(\sigma\).
+
+  This gives \(\sigma\)-uniform essential-norm bounds without integrality assumptions. It yields (M0), (M1) and §4.6(a), and turns §4.5 into rigorous symbol inequalities.
+
+**Lemma E (Egorov-type lemma for power coordinates; not fully proved).** Let \(\chi\in S^\mu(\mathbb R)\), i.e. \(|\chi^{(k)}(\eta)|\le C_k\langle\eta\rangle^{\mu-k}\). Put \(n=N'_\Lambda\) and \(m_\chi:=\langle\xi/n(x)\rangle^\mu\). Then
+\[
+V_\Lambda^{-1}\chi(D_u)V_\Lambda=\mathrm{Op}\bigl(\chi(\xi/n(x))\bigr)+\mathrm{Op}\,S(h\,m_\chi,g).
+\]
+The symmetric statement holds for \(\mathcal F^{-1}V_M^{-1}\chi(D_v)V_M\mathcal F\), with symbol \(\chi(x/N_M'(\xi))\). Note that \(\chi(\xi/n(x))\in S(m_\chi,g)\): each \(\xi\)-derivative gains \(\langle\xi\rangle^{-1}\) and each \(x\)-derivative gains \(\langle x\rangle^{-1}\).
+
+*Proof sketch.*
+1. *Kernel.* The kernel is \(k(x,y)=n(x)^{1/2}n(y)^{1/2}\check\chi(N(x)-N(y))\). With the substitution \(w=N(x)-N(x-z)\), the Kohn–Nirenberg symbol is
+\[
+a(x,\xi)=\int\check\chi(w)\Bigl(\tfrac{n(x)}{n(x-z_x(w))}\Bigr)^{1/2}e^{-2\pi i\xi z_x(w)}\,dw,\qquad z_x(w)=\tfrac{w}{n}+\tfrac{n'}{2n^3}w^2+O\bigl(w^3(\tfrac{n'}{n^2})^2\tfrac1n\bigr),\quad n=n(x).
+\]
+2. *Main term.* Replacing \(z_x(w)\) by \(w/n\) and the amplitude by \(1\) gives \(\chi(\xi/n)\).
+3. *Corrections.* Each correction carries a factor \(n'/n^2\approx(p-1)|x|^{-p}\) times polynomials in \(w\) and \(\xi/n\). After integration these become \((n'/n^2)^j\,\eta^i\chi^{(l)}(\eta)\big|_{\eta=\xi/n}\), which lie in \(S(h^jm_\chi,g)\). Here we use \(h\approx|x|^{-p}\) where \(|\xi|\approx n(x)\), and \(h\ge|x|^{-p}\) where \(|\xi|\lesssim n(x)\).
+4. *Tails.* The tails \(|w|\ge|x|^{\varepsilon}\) are \(O(\langle x\rangle^{-\infty})\) by the decay of \(\check\chi\) away from \(0\).
+5. *High frequencies.* For \(|\xi|\gg n(x)|x|^{\varepsilon}\), integration by parts in \(w\) applies, since the phase derivative is \(\xi/n(x-z)\).
+
+*Not written:* uniform \(S(h\,m_\chi,g)\) bounds for all derivatives in all regions, including bounded \(x\) and \(|\xi|\gg n(x)\).
+
+*Numerical check (scratch, `/tmp`).* Take \(p=3\), \(a'=0.9\) and a Gaussian \(\chi\). Then \(|a(x,\xi)-\chi(\xi/n(x))|\) equals \(2.2\cdot10^{-3}\), \(2.8\cdot10^{-4}\) and \(3.5\cdot10^{-5}\) at \(x=5,10,20\) (with \(\xi/n=0.1\)). This is exactly the predicted \(|x|^{-p}\) scaling: a ratio of \(8\) per doubling of \(x\).
 
 ---
 
@@ -275,7 +341,7 @@ The bookkeeping of the remainders in steps 1–3 and 5 has not been written out 
 2. Two sufficient criteria with complete proofs: the two-level projection criterion (Prop. 3.3) and the Fredholm criterion (Prop. 3.4).
 3. An exact, uniformly Schwartz-localized reconstruction formula for \(u\)-band-limited data on an arbitrary uniformly discrete set of density \(>2B\) (Lemma 4.2). This gives exact in-band reconstructions \(R_\Lambda\) and \(R_M\) for every separated supercritical pair.
 4. A candidate \(A:E\to\mathcal S\) with the exact identity (4.1), and the conditional theorem: Lemma M implies the claim (§4.4).
-5. The main-term computation for (M3) (§4.5).
+5. The main-term computations showing that the aliasing operators (§4.5) and the cross term (§4.6) have essential norms \(O(\kappa^{-\sigma})\) on \(H_\sigma\). These are rigorous modulo Lemma E and the bookkeeping of compact remainders.
 
 No special case beyond those of [CR] (Theorem 1.3, small exponents; perturbed Radchenko–Viazovska nodes) is fully proved here.
 
@@ -283,20 +349,22 @@ No special case beyond those of [CR] (Theorem 1.3, small exponents; perturbed Ra
 
 ## 6. The smallest missing step
 
-**Lemma M (microlocal estimates; not proved).** For all sufficiently large \(\sigma\) in a sequence tending to infinity, with \(\kappa>1\) and \(C_0,C_1\) independent of \(\sigma\):
+**Lemma M (not proved in full).** For all sufficiently large \(\sigma\) in a sequence tending to infinity there is an equivalent Hilbert norm on \(H_\sigma\) in which, with \(\kappa>1\) and \(C_0,C_1\) independent of \(\sigma\):
 - **(M0)** \(\Theta^0_\Lambda,\Theta_\Lambda,\Theta^0_M,\Theta_M\) are bounded on \(H_\sigma\), and \(R_\Lambda,R_M\) are bounded \(\ell_\sigma\to H_\sigma\).
-- **(M1)** \(\|I-\Theta^0_\Lambda\|_{\mathrm{ess},H_\sigma}+\|I-\Theta^0_M\|_{\mathrm{ess},H_\sigma}\le C_0\).
-- **(M2)** \((I-\Theta^0_\Lambda)(I-\Theta^0_M)\) is compact on \(H_\sigma\).
-- **(M3)** \(\|\mathcal A_\Lambda\|_{\mathrm{ess},H_\sigma}+\|\mathcal A_M\|_{\mathrm{ess},H_\sigma}\le C_1\kappa^{-\sigma}\).
+- **(M1)** \(\|I-\Theta^0_\Lambda\|_{\mathrm{ess}}+\|I-\Theta^0_M\|_{\mathrm{ess}}\le C_0\).
+- **(M2)** \(\|(I-\Theta^0_\Lambda)(I-\Theta^0_M)\|_{\mathrm{ess}}\le C_1\kappa^{-\sigma}\). This holds in particular if the operator is compact.
+- **(M3)** \(\|\mathcal A_\Lambda\|_{\mathrm{ess}}+\|\mathcal A_M\|_{\mathrm{ess}}\le C_1\kappa^{-\sigma}\).
 
-**Why Lemma M should hold.**
-- \(\Theta^0_\Lambda\) should be a pseudodifferential operator of the SG class \(S(1,g)\), with \(g=dx^2/\langle x\rangle^2+d\xi^2/\langle\xi\rangle^2\). Its principal symbol would be \(\theta^0(a'\xi/(2|x|^{p-1}))\), modulo \(\mathrm{Op}\,S(\langle x\rangle^{-1}\langle\xi\rangle^{-1},g)\).
-- Similarly \(\Theta^0_M\) should have principal symbol \(\theta^0(a'x/(2|\xi|^{q-1}))\).
-- Given this, (M1) follows from the essential-norm formula in the Weyl–Hörmander calculus, since \(H_\sigma\) is the Sobolev space attached to the weight \(\langle x\rangle^{p\sigma}+\langle\xi\rangle^{q\sigma}\).
-- (M2) follows because the product symbol \((1-\theta^0_\Lambda)(1-\theta^0_M)\) vanishes off a compact set, using \(c_{00}^p>1\). Operators of order \(\langle x\rangle^{-1}\langle\xi\rangle^{-1}\) are compact on \(H_\sigma\).
-- (M3) is §4.5.
+**How Lemma M reduces to Lemma E** (§§4.5–4.7). With the norm \(|||\cdot|||_\sigma\) of (SG4):
+- (M0) and (M1) follow from Lemma E together with (SG2) and (SG4), and from Lemma 4.2 for \(R_\Lambda,R_M\). The essential norm of each multiplier is at most \(\sup|\theta|\le1\).
+- (M2) follows from §4.6(a), or alternatively §4.6(b).
+- (M3) follows from §4.5: KNS's trace inequality, plus symbol inequalities and sharp Gårding.
 
-**The step I could not verify.** The power-type change of variables \(x\mapsto|x|^p\) is not an SG diffeomorphism. So the claim that \(\Theta^0_\Lambda\) lies in this calculus is an Egorov-type statement that has to be proved. It is plausible, since in the relevant region \(|\xi|\approx|x|^{p-1}\) the Planck function \(\langle x\rangle^{-1}\langle\xi\rangle^{-1}\approx|x|^{-p}\to0\), but I did not prove it. (M2), the interaction between the two coordinate systems, is the genuinely new point.
+**Smallest missing lemma.**
+1. **Lemma E** (§4.7), with the full remainder estimate in \(S(h\,m_\chi,g)\). This is the one non-textbook analytic ingredient. It is an Egorov-type statement for the power-type change of variables \(x\mapsto|x|^p\) (resp. \(\xi\mapsto|\xi|^q\)), which is not an SG diffeomorphism. I computed the symbol expansion and checked numerically that the remainder has the predicted size \(|x|^{-p}\), but I did not prove the symbol estimates in all regions.
+2. **Bookkeeping, together with a localized "essential" version of the KNS trace inequality.** Concretely: \(\sum_u\omega_\sigma(u)|G(u)|^2\le\frac C{\delta'}(1+\varepsilon)\bigl[\|\omega_\sigma^{1/2}G\|^2+\delta'^{2\theta}\|\omega_\sigma^{1/2}|D|^\theta G\|^2\bigr]+\langle KG,G\rangle\), with \(K\) compact and \(C\) absolute. This comes from KNS's localization argument with the crude factor \(2^{2qs}\) replaced by \((1+\varepsilon)\) plus a lower-order term. I consider this routine but did not write it.
+
+Granting these, the claim follows from Proposition 3.4 applied to the explicit operator \(A\) of §4.3.
 
 **Equivalent abstract forms of the missing step.** Any of the following would also suffice:
 - the downward boundedness of Prop. 3.3;
@@ -309,6 +377,17 @@ No special case beyond those of [CR] (Theorem 1.3, small exponents; perturbed Ra
 
 **INCONCLUSIVE (missing step) — level 1.**
 
-The reductions, the abstract criteria, the in-band lemma and the algebraic construction are proved. The proof of the claim is complete *modulo Lemma M* (§6), whose only genuinely non-routine part is the microlocal partition property (M2), together with the \(\sigma\)-uniform essential-norm bounds (M1) and (M3) for the multipliers defined in the power-type coordinates. I found no evidence against the claim; the mechanism of §4.1 suggests that it is true.
+**What is proved.** The reductions, the abstract criteria (Cor. 3.2, Props. 3.3 and 3.4), the exact localized in-band reconstruction (Lemma 4.2), and the explicit approximate inverse with its exact error identity (4.1).
 
-*(Version 1. This file is updated incrementally; see below for later additions.)*
+**What is missing.** The proof of the claim is complete *modulo Lemma M* (§6). Lemma M reduces, through textbook SG/Weyl–Hörmander calculus, to Lemma E (an Egorov-type lemma for the power coordinates, §4.7) plus routine bookkeeping of compact remainders. Neither has been written out in full.
+
+**Mechanism.**
+- Exact reconstruction in each of the two phase-space regions: \(|\xi|<c|x|^{p-1}\) from \(\Lambda\) and \(|x|<c|\xi|^{q-1}\) from \(M\). The regions overlap at infinity because the pair is supercritical, and the reconstruction uses Beurling's density theorem and Jaffard's lemma.
+- At high Sobolev level \(\sigma\), both the aliasing errors and the overlap error lose a factor \(\kappa^{-\sigma}\).
+- The Fredholm criterion absorbs the compact errors and the finite-dimensional kernel and cokernel.
+
+This uses more than frame bounds: the regularity gain (K2), injectivity (K4), and the exactness and phase-space localization of the in-band reconstructions. I found no evidence against the claim.
+
+*(Version 3.*
+- *Version 2 changed version 1 as follows: §4.6 shows the cross term is damped at high level rather than needing a separate compactness argument; §4.7 adds the calculus framework with \(\sigma\)-dependent equivalent norms, which removes the integrality restriction; Lemma E is isolated as the smallest missing ingredient.*
+- *Version 3 corrects the constant in the second term of §4.5 (KNS's trace inequality is stated with \(\int|\xi|^{2\theta}|\widehat f|^2\)) and renames the functions in §4.6(b) to avoid a clash with the metric \(g\) and the Planck function \(h\).)*
