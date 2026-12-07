@@ -14,7 +14,7 @@ All searches were run on 2026-12-06. Statuses refer to the literature as found; 
 - P037-Q6 ↔ P067-Q12.
 - P064-Q1/Q2/Q3 ↔ P067-Q1/Q2/Q3 (the ICM survey restates them verbatim).
 
-**Typo flag.** The ICM survey (P067 §1.4.3), and therefore `catalog/papers/P067.md` (Q4, Q5, Q6), quotes Nishry's hole constant as $3e^2/4$. The correct value is $e^2/4$:
+**Typo flag.** The ICM survey (P067 §1.4.3) prints Nishry's hole constant as $3e^2/4$; `catalog/papers/P067.md` keeps it in the verbatim quote of Q4 and flags it in Q4, Q5, Q6. The correct value is $e^2/4$:
 - Nishry, arXiv:0903.4970, abstract: "$-\frac14 e^2 r^4+o(r^4)$".
   - Ghosh–Nishry, arXiv:1609.00084, Remark after Thm 6 (arXiv v2 numbering): "The case $Z_0=\frac{e^2}{4}$, corresponding to the hole event".
 
@@ -119,11 +119,11 @@ Also used:
 - Statement:
   - P037-Q1: is there a transportation $T$ of $\frac1\pi m_2$ to $\mathcal Z$ with $\sup_z\mathbb P(|T(z)-z|>R)\le Ce^{-cR^4}$?
   - P067-Q9 asks the same for lattice→$\mathcal Z$ matchings, and also for $\mathcal S$ (i.i.d. Gaussian perturbations of $\sqrt\pi\mathbb Z^2$) and for the infinite Ginibre process $\mathcal G$.
-- Status:
+- Status: PARTIALLY SOLVED (as a combined entry: the $\mathcal S$-part is solved; the $\mathcal Z$- and $\mathcal G$-parts are open)
   - P037-Q1: STILL OPEN.
   - P067-Q9: PARTIALLY SOLVED. The $\mathcal S$-part is solved; the $\mathcal Z$- and $\mathcal G$-parts are open.
 - Evidence:
-  - Elboim–Spinka–Yakir, "Optimal matchings of randomly perturbed lattices", IMRN 2026, DOI 10.1093/imrn/rnag034, arXiv:2506.16873, Zbl 1585.60074.
+  - Elboim–Spinka–Yakir, "Optimal matchings of randomly perturbed lattices", IMRN 2026, no. 5, DOI 10.1093/imrn/rnag034, arXiv:2506.16873, Zbl 1585.60074. §1 (arXiv v1), displayed statement: "For $\Pi$ given by (1.1) [i.i.d. Gaussian perturbations of $\mathbb Z^2$], there exists a translation invariant bijection ${\sf T}:\Pi\to\mathbb Z^2$ so that $\mathbb P(\|{\sf T}^{-1}(0)\|\ge r)\le\exp(-cr^4)$, for some constant $c>0$ and all sufficiently large $r$."
   - Their Thm 1.1 covers perturbed lattices $\{v+\xi_v\}$ under mild regularity of the perturbation tails, including Gaussian perturbations. It gives a perfect **invariant** matching with $\mathbb P(\|M(0)\|\ge r)\le h(r)^c$, where $h$ is the hole probability. For Gaussian perturbations in $d=2$ this is $e^{-cr^4}$, which answers the $\mathcal S$-question.
   - The matching is not a factor: "the proof relies at several points on compactness arguments".
 - Most recent confirmation of openness: ESY 2026, §"Other hyperuniform point processes":
@@ -155,7 +155,7 @@ Also used:
 - Evidence: No later paper studies $\ell_z$ for the GEF. The 71 NSV citers were screened. CPPR (Poisson gravitational allocation) and HPZ (the sphere) study distances, not curve lengths.
 - Most recent confirmation of openness: only the source, NSV 2007 Question 12.2. The ICM survey (2010) does not restate it, and no later mention exists.
 - Best known results now:
-  - Lower bound: $\mathbb P(\ell_z>R)\ge\mathbb P(|z-a_z|>R)\ge ce^{-CR^{8/5}}$ (NSV Thm 1.4).
+  - Lower bound: $\mathbb P(\ell_z>R)\ge\mathbb P(|z-a_z|>R)\ge ce^{-CR^{8/5}}$ (NSV Thm 1.5, arXiv v3 numbering).
   - Exact law of the travel time: $\mathbb P(\tau_z>t)=e^{-2t}$.
   - **Own observation (sketch, unverified):** along the flow $dU/dt=-|\nabla U|^2$. By Cauchy–Schwarz, the length until the curve enters a small disc $D(a_z,\delta)$ satisfies $\ell^2\le\tau_z\,(U(z)-\min_{\partial D(a_z,\delta)}U)$.
   - The exact law of $\tau_z$, together with Palm tails of $\log(|F'(a)|e^{-|a|^2/2})$ at zeros and a union bound over zeros within distance $R$ of $z$, then suggests $\mathbb P(\ell_z>R)\le Ce^{-cR}$.
@@ -212,7 +212,7 @@ Also used:
   - Nothing proved.
   - **Own heuristics (unverified):**
     - A zero surrounded by $N$ zeros at distance $\approx1$, a $z(z^N-1)$-type overcrowding, costs about $e^{-\frac12N^2\log N}$ (Krishnapur overcrowding), so $\mathbb P(N_z\ge N)\ge e^{-CN^2\log N}$.
-    - Long basins (diameter tail $e^{-R(\log R)^{3/2}}$, NSV Thm 1.2) with $\asymp R$ neighbours along the tentacle would give the much larger lower bound $e^{-CN(\log N)^{3/2}}$.
+    - Long basins (diameter tail $e^{-R(\log R)^{3/2}}$, NSV Thm 1.3) with $\asymp R$ neighbours along the tentacle would give the much larger lower bound $e^{-CN(\log N)^{3/2}}$.
     - No upper bound is known.
 - Searches done (2026-12-06): as in P037-Q3, plus the web search "gradient flow … tail number of neighbouring basins answer" → 5, none relevant.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=upper bound: one must show that many boundary saddles force a long or large-perimeter basin;

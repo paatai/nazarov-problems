@@ -31,7 +31,8 @@
   - Built with three pdflatex passes: no warnings, no undefined references, no over- or underfull boxes. Auxiliary files removed.
   - The only mention of companies or software agents is the required last line before the bibliography (unnumbered
     Acknowledgments subsection).
-  - Files: `main.tex` md5 d47e5293b6ecb0d39dbbbb6a4c031cc4, `main.pdf` md5 6114672a713f11c49aadda7486ed0610.
+  - Files: `main.tex` md5 d47e5293b6ecb0d39dbbbb6a4c031cc4, `main.pdf` md5 6114672a713f11c49aadda7486ed0610 (as audited in round 0);
+    after revision round 1: `main.tex` md5 aba2aa4bd3b6ea1a66c7fa940ac659ae, `main.pdf` md5 e95bae7ceb16eabff4740b2a3ef47de8.
 - Revision of the previous version (14 pp., "Positive sparse operators and matrix weights: linear bounds for balanced weights and the
   failure of transference", `main.tex` md5 903250b830d913728daba8e6ace1ced0, `main.pdf` md5 64c47b5e2afd4f26a1e14f69d05052b9), made
   after constructor B was verified:
@@ -81,7 +82,7 @@ the verified list: these items need a blind check by the paper audits. The items
 | Item | Statement | Status |
 |---|---|---|
 | §1.1, Question 1.1 | Verbatim quote of NPTV §6, item (i); N_d(Q) ≤ C_dQ^α with α < 3/2; dyadic setting quoted from NPTV §5.2 | from the source (lines 2052 and 1661) |
-| §1.2 | Known results: BW Thm 1.4, IKP Prop. 4.7, NPTV Lemmas 5.6, 5.7 with Remark 4.4, NPTV §6(ii), TV Thm 2.4, DPTV Thm 1.1 and Lemma 5.1, DP Thms 1–2 and §4, BYY Thm 1.1 and §2.3, BCTW Thm 4.1 and the quote after Example 2.2 | checked against the sources, except TV (see References). The BYY description is item 23 |
+| §1.2 | Known results: BW Thm 1.4, IKP Prop. 4.7, NPTV Lemmas 5.6, 5.7 with Remark 4.4, NPTV §6(ii), TV Thm 2.4, DPTV Thm 1.1 and Lemma 5.1, DP Thms 1–2 and §4, BYY Thm 1.1 and §2.3, BCTW Thm 4.1 and the quote after Example 2.2 | checked against the sources; TV checked by paper audit 2 (see References). The BYY description is item 23 |
 | §1.4 | Credits and novelty; the survey quote and its correction; sparse integral operators via DPTV + NPTV | hostile audit B (F2); the wording is item 23 |
 | Lemmas 2.1–2.3, (2.3) | DPTV Lemmas 3.1–3.2 (V_I ≥ W_I^{−1}; equivalent forms of the A₂ bound; V_IW_IV_I ≤ QV_I); NPTV Lemma 4.3 ([v_e] ≤ Q); NPTV Lemma 4.1 (Σ_{S(J)} u(I) ≤ 4η^{−1}Q u(J)) | standard, cited; proofs included |
 | Prop. 3.1 | Gram identity ‖L_S‖²_W = ρ(G_WG_V); invariance under W ↦ V and W ↦ A*WA | PARTLY KNOWN (elementary); hostile (1) VALID |
@@ -229,7 +230,7 @@ Ten items.
   - [BCTW] arXiv:1611.06667 (the Introduction is §0):
     - Example 1.2, and §2.1.1 with the remark after Example 2.2 (the quoted "we suspect that this is not true");
     - Definition 2.6, §3.1 and Lemma 3.6;
-    - Theorem 4.1 and §4.3;
+    - Theorem 4.1 and §§4.2–4.3 (Lemma 4.4, Theorem 4.5 and the discussion before it; cited as §§4.2–4.3 since revision round 1);
     - Theorem 5.5 and the remark after it (C(d) = e·d³(d+1)², from [CT]).
   - [DP] arXiv:2611.29784: Theorems 1 and 2; §3 and §3.1 (the 2×2 weight and the proof of the lower bound); Lemma 10 (`lem:binary`,
     Hypothesis (DP)); Lemma 11 (`lem:exampleQ`, N/8 ≤ [W] ≤ C₀N); §4 (the 3×3 weight, the test functions, the trace formula and
@@ -294,4 +295,8 @@ access to the paper (item 23 and References).
 - 2026-12-07 05:41 PT: revision round 1 applied by the coordinator (all required and all optional changes of both audits; see
   `REVISIONS.md`); constant of Theorem 1 doubled to 0.043 (audit 2, O1); `code/dp3_checks.py` updated (two checks) and rerun: output
   differs from the previous one only in the three lines of those checks. Re-reviews by both auditors launched.
+- 2026-12-07 05:50 PT: re-review by paper audit 2 (round 1): all changes of both audits verified (constants 0.043, Cor. 4.9, Remark 6.5,
+  fact (b)); code rerun byte-identical; clean build; PDF matches source. **One remaining required change RR-R1** (l. 161): the
+  parenthetical on vector-valued sparse operators must cite [CU, §4], not "the same section" (§2). Stale STATUS notes (file md5s,
+  §1.2 row on TV, BCTW locator in References) fixed. RR-R1 to be applied after audit 1's re-review returns.
 

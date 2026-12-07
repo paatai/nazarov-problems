@@ -1,12 +1,12 @@
 # Review notes from problem-PDF writers (to check in a cleanup pass)
 
 ## b4 (nodal)
-- N091: catalog's n^{2-2α} corrected to n^{2α+o(1)} per C2_nodal.md. MRV arXiv listing has a fourth author (Köhler-Schindler) — N091, N093.
-- N089: the paper's ½ lower bound is for nodal domains; for components it is ¼.
-- N081–N084: theorem numbers follow arXiv v2.
-- N084: Wang's hypothesis "harmonic on 4B" (openness file) vs "B(p,1)" (ATT file) — check arXiv:2609.11444.
-- N086: doubling-index conjecture not found in NPS 2005 itself; attributed through a later review.
-- N092: reading (i) unverified. N093: source uses \bar\nu for ν. N097: Landis survey author order differs. N100: attribution to Lin unconfirmed.
+- N091: catalog's n^{2-2α} corrected to n^{2α+o(1)} per C2_nodal.md. MRV arXiv listing has a fourth author (Köhler-Schindler) — N091, N093. — DONE: catalog P067-Q18 heuristic and note changed to n^{2α+o(1)}; MRV now cited as Muirhead–Rivera–Vanneuville "with an appendix by L. Köhler-Schindler" (arXiv comment; Crossref lists all four), Ann. Probab. 51 (2023) 1785–1829, in N091, N093 and C2_nodal.md.
+- N089: the paper's ½ lower bound is for nodal domains; for components it is ¼. — DONE: sheet N089 already separated the two; catalog P067-Q14 restatement corrected (½ for nodal domains, ¼ for nodal-set components: Eremenko–Jakobson–Nadirashvili, ovals ~ n²/4); checked in the NS10 TeX and the EJN source.
+- N081–N084: theorem numbers follow arXiv v2. — DONE: confirmed against the arXiv v2 text (Thms 1.4, 1.5, 1.8, 2.2, 3.2, 6.1; Lemmas 3.3, 3.4, 3.9); catalog P034 and C2_nodal.md renumbered from 1.1/1.2/1.3/2.1/3.1/L3.2/L3.3 to these; sheets already correct.
+- N084: Wang's hypothesis "harmonic on 4B" (openness file) vs "B(p,1)" (ATT file) — check arXiv:2609.11444. — DONE: arXiv:2609.11444v2 TeX: the positivity bound is Theorem 1.6 with u harmonic on B=B(p,1); "4B" comes from the abstract and the nodal-volume Theorem 1.4 (≥ c𝒩 when u(p)=0). Fixed in C2_nodal.md, W001_unsolved_page.md, N084, N227.
+- N086: doubling-index conjecture not found in NPS 2005 itself; attributed through a later review. — DONE: confirmed (NPS v2 §7.3 has only the reformulation (7.1); covering conjecture and weak form are in Logunov–Malinnikova arXiv:1908.01639 §3.5); clarifying sentence added to N086 and the ATT block.
+- N092: reading (i) unverified. N093: source uses \bar\nu for ν. N097: Landis survey author order differs. N100: attribution to Lin unconfirmed. — DONE: N092 KEPT (sheet already says reading (i) is plausible, not written up, hypotheses unchecked); N093 KEPT (\bar\nu is verbatim from the TeX and the sheet explains it); Landis survey order is Fernández-Bertolin–Stan–Roncal (arXiv) — N097 was right, C2_nodal.md fixed; Lin attribution confirmed by Tolsa (CPAM 2023, §1) — quote added to N100, P132 hints and C2_nodal.md.
 
 ## b3 (random zeros)
 - ICM hole constant misprint 3e²/4 → e²/4 used with footnote (N063, N076).

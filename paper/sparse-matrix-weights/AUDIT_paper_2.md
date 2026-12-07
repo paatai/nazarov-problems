@@ -316,3 +316,101 @@ Optional:
 
 For the coordinator (not paper changes): `STATUS.md` item 23 / References can record that TV Theorem 2.4 and §4 were checked
 against the full text and agree with the paper.
+
+## Re-review (round 1)
+
+Completed 2026-12-07 13:49 UTC. Inputs: `REVISIONS.md` (round 1); `main.tex` md5 aba2aa4bd3b6ea1a66c7fa940ac659ae, diffed
+against the pre-revision source (md5 d47e5293b6ecb0d39dbbbb6a4c031cc4); `main.pdf` md5 e95bae7ceb16eabff4740b2a3ef47de8.
+`diff` shows exactly 23 changed lines (54, 96, 99, 109, 114, 124, 156, 161, 163, 204, 290, 410, 412, 501–502, 517, 519, 523, 529,
+549, 553, 722, 935, 943), and the line count is unchanged (1065). Each changed line was read in context; nothing else changed.
+Line numbers below refer to the revised `main.tex`.
+
+### RR1. Required change R1 and optional changes O1–O9 of this audit
+
+| Item | Revised text | Check |
+|---|---|---|
+| R1 (l.114) | "while $[W_N]\le3.9N$ for $N\ge400$ (Lemma~\ref{l:char3})" | applied as requested ✓ |
+| O1 (l.517–519) | Σ_N ≥ N(N+1)(2N+7)/12 ≥ N²(N+2)/6 "since (N+1)(2N+7) ≥ 2N(N+2); this is Λ_N ≥ N^{3/2}/3" | 2N²+9N+7 ≥ 2N²+4N, and Λ_N = 2Σ_N/(√N(N+2)) ≥ N^{3/2}/3 ✓ |
+| O1, propagation | see the list below | all ✓ |
+| O2 (l.412) | "$u=0$ on $I$ if $I$ is final" | ✓ |
+| O3 (l.410) | proof of fact (b) with the exit cases k < j and k = j | complete ✓ (see below) |
+| O4 (l.99) | "For $p=2$ their weights are of the form $E^{\mathsf T}DE$" | ✓ |
+| O5 (l.163) | "[BCTW, §§4.2–4.3], which observes (just before Theorem 4.5 there) that …" (merged with audit 1's R1) | ✓, checked against the BCTW text: §4.2 says that for big Haar shifts with finitely many terms, condition (ii) follows from a testing condition like (i) and the A₂ condition; the estimate of the second testing constant (via Lemma 4.4) comes just before Theorem 4.5 |
+| O6 (l.161) | "where sparse operators are the operators $L_\cS$ \cite[\S2]{CU} (the same section of \cite{CU} also discusses vector-valued sparse operators)" | **wrong locator**, see RR5 |
+| O7 (l.204) | "cf. [NPTV, Lemma 4.1]" | ✓ |
+| O8 (l.96) | "lower bound $cQ^{3/2}$, over $2\times2$ weights with dyadic characteristic at most $Q$, for the operator …" | ✓ (agrees with TV Theorem 2.4) |
+| O9 (l.161) | "(on $\R$, for the classical characteristic and sparse families from finitely many shifted dyadic grids)" | ✓ |
+
+How O1 propagates (each constant re-derived):
+- Theorem 4.6(3)–(4) (l.501–502), with its proof (l.523, l.529). For Q ≥ 1564 and N = ⌊Q/3.9⌋ ≥ 401, we have N ≥ (1 − 3.9/1564)Q/3.9
+  ≥ 0.9975Q/3.9 and [W_N] ≤ 3.9N ≤ Q. Hence ‖L_𝓘‖_{W_N} ≥ N^{3/2}/3 ≥ (1/3)(0.9975/3.9)^{3/2}Q^{3/2} = 0.043117…Q^{3/2} ≥ 0.043Q^{3/2} ✓.
+  The case Q < 1564 is unchanged and still valid.
+- The constant 0.043 appears in the abstract (l.54), Theorem 1 (l.109) and §9.1 (l.943, which also states Λ_N ≥ N^{3/2}/3) ✓.
+- Corollary 4.9 (l.549, l.553). Λ_N² ≥ N³/9 and 8[W_N]² ≤ 8·3.9²N² = 121.68N² < 122N², so 2X ≥ (N³/9 − 122N²)v. That is,
+  X ≥ (N³/18 − 61N²)v for N ≥ 400 ✓. For Q ≥ 10⁴, N = ⌊Q/3.9⌋ ≥ 2564 ≥ 2196, so N³/18 − 61N² ≥ N³/36 ≥ (1/36)(0.9975/3.9)³Q³
+  = 4.65·10⁻⁴Q³ ≥ 4·10⁻⁴Q³ ✓, with [W_N ⊕ I_{d−3}] = [W_N] ≤ 3.9N ≤ Q.
+- Remark 6.5 (l.722). Λ_N²/(16[W_N]²) − ½ ≥ (N³/9)/(16·3.9²N²) − ½ = N/2190.24 − ½ ≥ N/2191 − ½. Since N ≥ [W_N]/3.9 and
+  3.9·2191 = 8544.9, this is ≥ [W_N]/8545 − ½ ✓.
+- No old constant remains in `main.tex`; a grep for 0.0215, N^{3/2}/6, N²(N+2)/12, N³/72, 1/144, 3.5·10⁴, 8761 and 34168 finds
+  nothing. The new bound is asymptotically sharp, since Λ_N = ⅓N^{3/2}(1 + O(1/N)); the code's minimum of Λ_N/(N^{3/2}/3) over
+  2 ≤ N ≤ 3000 is 1.0013 ≈ 1 + 4/3000.
+
+Fact (b) (O3). Terminal intervals are the exits of active intervals (steps 0, …, N−1) and the final intervals (step N). Let T be
+terminal and meet I ∈ 𝓘_j, where j ≤ N−1. Suppose first that T is an exit of some I′ ∈ 𝓘_k with k ≤ j. If k < j, then by (a) I lies
+in a continuing quarter of I′, which is disjoint from the exits of I′, a contradiction. If k = j, then I′ = I because the elements
+of 𝓘_j are disjoint, so T is a quarter of I. Otherwise T lies in an element of 𝓘_k with k > j that meets I: an exit of I′ ∈ 𝓘_k with
+k > j lies in I′, and a final interval is itself in 𝓘_N with N > j. Then (a) applies. All cases are covered ✓.
+
+### RR2. Changes requested by audit 1
+- R1 (l.163): BCTW §§4.2–4.3 ✓ (checked against the BCTW text, as in O5 above).
+- R2 (l.124, l.156): "show, assuming the paraproduct lower bound of \cite[Lemma~5.1]{DPTV}, that …" and "First, given the input
+  from \cite[Lemma~5.1]{DPTV}, …" ✓. Both are accurate: Theorem 4 (= Theorem 8.7 with Corollary 8.8) is conditional on Hypothesis
+  (H), which is DPTV Lemma 5.1, as §1.3 and §8 state.
+- O1 (l.290): λ_J → ξ_J in (3.1) and in its use in the proof of the upper bound of Theorem 3.4 ✓. No stale λ_J remains in §3; the
+  λ_J at l.783–794 and l.964 is the unrelated quantity of §§7 and 9.
+- O2 (l.935, l.156): Remark 8.9 is split, so the second sentence now reads "Under Hypothesis~(H), by Theorem~\ref{t:C}(d), …" ✓.
+  Theorem 8.7(d) assumes ‖Π_{𝒮<}‖_W ≥ c₀Q^{3/2}, which is what (H) supplies. The phrase "the growth of $\Pi$ proved in \cite{DPTV}"
+  (l.156) is accurate ✓.
+- O3 (= my O4) and O4 (= my O7) ✓, see RR1.
+- Audit 1's changes introduce no error.
+
+### RR3. Code
+- `code/dp3_checks.py` (md5 aa958f0463a80a5b910e3f0a0884ae00) differs from the pre-revision script only in the two checks of
+  Theorem 4.6(3)–(4), which are three print statements at script l.287 and l.292–294. The checks now test
+  min_{2≤N≤3000} Λ_N/(N^{3/2}/3) ≥ 1 and min over the Q-grid in [1564, 10⁹] of (N^{3/2}/3)/Q^{3/2} ≥ 0.043, with N = ⌊Q/3.9⌋, and
+  they print (0.9975/3.9)^{1.5}/3. They test the new constants ✓.
+- I reran `python3 dp3_checks.py all` in a fresh /tmp copy, pinned to one core with the thread counts of the numerical libraries
+  set to 1; it took 7.6 s. The output is byte-identical to the new `code/out_dp3_checks.txt` (md5 18b1c4ffe902e4b771c8562ba99f0002,
+  7511 bytes) ✓. Compared with the previous output, only lines 39–41 differ: 1.0013 (≥ 1), 0.043122 (≥ 0.043) and 0.043117.
+- `dptv_checks.py` and its three output files are byte-identical to the versions rerun in the first audit, so those byte-identical
+  reruns still apply.
+
+### RR4. Build, PDF, metadata, STATUS
+- Three pdflatex passes on a /tmp copy of `main.tex` all exit with status 0. There are no warnings, no undefined references and no
+  over- or underfull boxes, and the PDF has 23 pages ✓.
+- The rebuilt PDF has the same size as the committed `main.pdf` (548487 bytes) and the same `pdftotext -layout` text. The bytes
+  differ only in /CreationDate, /ModDate and /ID ✓, so the committed PDF matches the source.
+- PDF metadata: Title is the paper title, Author is "Curated by Paata Ivanisvili", and Creator and Producer are empty ✓. The author
+  line, the metadata lines and the Acknowledgments subsection are unchanged against the pre-revision source (same text, same line
+  numbers) ✓.
+- `STATUS.md` records TV as checked: References (l.240–244, "**Checked by paper audit 2**, which read the full text: …") and the log
+  (l.287, l.293) ✓. Three bookkeeping notes for the coordinator; none of them is a paper change:
+  (i) l.34 still lists the pre-revision md5s of `main.tex` and `main.pdf` (d47e5293…, 6114672a…), although `REVISIONS.md` refers
+  to `STATUS.md` for the new ones;
+  (ii) the §1.2 row (l.84) still says "checked against the sources, except TV (see References)";
+  (iii) the BCTW entry of References (l.232) still says "Theorem 4.1 and §4.3", while the paper now cites §§4.2–4.3.
+
+### RR5. Remaining issue
+- l.161, which implements my O6, reads "…where sparse operators are the operators $L_\cS$ \cite[\S2]{CU} (the same section of
+  \cite{CU} also discusses vector-valued sparse operators); …". The nearest antecedent of "the same section" is [CU, §2]. But CU §2
+  ("Scalar weighted norm inequalities") contains only the scalar sparse operator T_S. The vector-valued sparse operators T̃_S, with
+  kernels φ_Q, from the convex body domination of NPTV, are in CU §4 ("Matrix weights and matrix weighted norm inequalities"),
+  the section the quotation comes from. As written, the locator is wrong, or at best ambiguous between §2 and §4.
+
+### Verdict (round 1)
+**Not yet PASS. One required change remains:**
+- **RR-R1** (l.161): replace "(the same section of \cite{CU} also discusses vector-valued sparse operators)" by
+  "(\cite[\S4]{CU} also discusses vector-valued sparse operators)", or delete the parenthetical, which was optional.
+
+Everything else is applied correctly and verified. After this one-line change the paper may be marked final; a round-2 check
+then needs only the diff of l.161, a clean rebuild and the PDF match.
