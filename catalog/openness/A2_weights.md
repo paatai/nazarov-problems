@@ -9,12 +9,12 @@ All searches and checks were run on 2026-12-06. Twins are grouped in one block, 
 | Status | Count | IDs |
 |---|---|---|
 | SOLVED | 3 | P099-Q1 and P109-Q1 (twins; Hilbert transform by Lerner–Nazarov–Ombrosi 2020, dyadic martingale transforms by Osękowski 2021), P114-Q1 (negative; Domelevo–Petermichl–Treil–Volberg (DPTV) 2024 preprint) |
-| PARTIALLY SOLVED | 5 | P089-Q1, P089-Q2 and P107-Q2 (twins; \(n=1\) only, by an argument found in this check), P099-Q2, P114-Q3 (sparse-form version, unrefereed 2026 preprint) |
-| STILL OPEN | 6 | P107-Q1, P099-Q3 and P109-Q2 (twins), P114-Q2, P135-Q1, P135-Q2 |
+| PARTIALLY SOLVED | 3 | P089-Q1, P099-Q2, P114-Q3 (sparse-form version, unrefereed 2026 preprint) |
+| STILL OPEN | 8 | P089-Q2 and P107-Q2 (twins; the \(n=1\) argument found in this check is not in the literature), P107-Q1, P099-Q3 and P109-Q2 (twins), P114-Q2, P135-Q1, P135-Q2 |
 | UNCLEAR | 1 | P103-Q1 (methodological question) |
 
 Labelling note.
-- P089-Q2/P107-Q2 counts as PARTIALLY SOLVED only because of a short proof of the case \(n=1\) found during this check (given in the block). It is not in the literature and has had no second reader. If only published results count, both IDs are STILL OPEN.
+- P089-Q2/P107-Q2 is labelled STILL OPEN, as in its block: the short proof of the case \(n=1\) found during this check (given in the block) is not in the literature and is recorded as project progress, not as a literature result.
 - P114-Q1 rests on arXiv:2402.06961, which has no journal reference on arXiv or OpenAlex as of 2026-12-06. It is treated as established because the 2026 survey literature (Petermichl, 9ECM) presents it that way and many follow-ups extend it.
 - P114-Q3 rests on an unrefereed 2026 preprint, and only for the sparse-form formulation.
 
@@ -25,7 +25,7 @@ New findings that change catalogue assessments:
   - Together with the dyadic Lerner–Ombrosi–Pérez upper bound, this gives \(C(Q)\asymp Q\log Q\).
 - **P089-Q2/P107-Q2 for \(n=1\):** \((p/(p-1))^{1/p}\) is the sharp constant for the uncentered maximal operator on \(\mathbb R\).
   - The proof uses hierarchical Cantor-type sets, the rising-sun lemma and inclusion–exclusion. It is half a page and is given in the block.
-  - For parallelepipeds in \(n\ge2\), only \(p/(p-1)\le A^p\le(p/(p-1))^n\) is known.
+  - For parallelepipeds in \(n\ge2\), only \(p/(p-1)\le A^p\le(p/(p-1))^n\) is known, and the upper bound uses this \(n=1\) argument. Without it, the indicator of a cube gives \(A^p\le((p+1)/(p-1))^n\), since \(\|M\mathbf 1_{[0,1]}\|_p^p=\frac{p+1}{p-1}\) on \(\mathbb R\).
 - **P089-Q1:** for the centered ball maximal operator, Lerner's inequality also fails at the endpoint \(p=n/(n-2)\), \(n\ge3\). The proof uses truncated Newtonian potentials and is given in the block. What remains open is only the middle range \(p_1(n)\le p<n/(n-2)\).
 - **P114-Q3:** an unrefereed 2026 preprint (Laukkarinen–Lorist, arXiv:2608.24802) proves the following. Every \((r,s)\)-sparse form bound with \(1/r+1/s>1\) implies the \((r,s)\)-convex-body sparse form bound for \(\mathbb C^n\)-valued functions, with constant \(\lesssim n^{1+1/r+1/s}\). Two things remain: the pointwise formulation and the optimal dependence on \(n\).
 - **Matrix weights, 2026 preprints:**
@@ -158,7 +158,7 @@ Search results:
 - Most recent confirmation of openness: P107 (2017): "We wonder if the constant \(\bigl(\frac{p}{p-1}\bigl)^{1/p}\) is the best possible in Corollary 1 … We think that the argument presented in [ler] … does not extend to high dimensions \(n>1\)." No later statement was found. The 5 works citing P107 (Pérez Lázaro, Zbarsky, Paata Ivanisvili–Zbarsky, Lerner 2026, arXiv:1706.07539) do not address it.
 - Best known results now:
   - \(n=1\): the infimum equals \(p/(p-1)\) (this check).
-  - \(n\ge2\) (rectangles): \(p/(p-1)\le\inf\|M_Sf\|_p^p/\|f\|_p^p\le(p/(p-1))^n\).
+  - \(n\ge2\) (rectangles): \(p/(p-1)\le\inf\|M_Sf\|_p^p/\|f\|_p^p\le(p/(p-1))^n\), using the \(n=1\) argument; from published results and the indicator of a cube alone, the upper bound is \(((p+1)/(p-1))^n\).
 - Searches done:
   - OpenAlex: citing P107 (5) and P089 (0); full text "lower bounds" + "uncentered maximal" (2017–2026, 21).
   - arXiv: `uncentered maximal function lower bounds` (3), `Lerner maximal lower bound` (2).

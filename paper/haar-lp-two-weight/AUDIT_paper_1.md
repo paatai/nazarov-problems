@@ -62,4 +62,15 @@ Lower side: Theorem 5.1(iii)+(iv) give C_A1^{1/p} + C_A2^{1/p′} ≤ 2C_B1^{1/p
 𝒦 ≤ [10 + (2 + 8β_p)(A_p^{−1} + A_{p′}^{−1})]·max-type combination of C_A1^{1/p}, C_A2^{1/p′} ≤ (…)·𝔑. **Derived** (to be
 compared with the written §9).
 
-(Comparison with the written proofs follows below.)
+### Comparison with the written proofs, and verdicts
+
+| Item | Written proof | Agreement with the blind derivation | Verdict |
+|---|---|---|---|
+| 1 (§9) | §9, lines 677–696 | Same reductions: Λ ≤ p(p−1)K_3 (the paper says "p(p−1) ≥ 1"; ¼ ≤ p(p−1) is also used tacitly and holds), [w,v]_{p,p} ≤ p^{3/2}(p−1)K_3, the homogeneity count, the same γ_p, and "max ≤ sum" in (6.1) (I used max(1, 2γ_p); equivalent). The lower side: the five bounds of Thm 5.1(i),(ii),(v) displayed at line 681 are exactly mine, and C_A1^{1/p} + C_A2^{1/p′} ≤ max(2, β_p)𝒦 from (iii)+(iv) is correct. The p < 2 step uses 𝒦_{p′}(w,v) = 𝒦_p(v,w) (Lemma 2.2(ii)), correct. | **VALID** |
+| 2 (Thm 1.3(ii)) | proof at line 669–671 | Identical arithmetic; (s/4)(4/c_1) and (s/4)(c_2/c_1) as stated; agreement to 4·10⁻¹⁵ numerically. | **VALID** |
+| 3 (Rem. 2.1) | the remark itself | Identical. One wording point: in the "Conversely" sentence σ′, σ″ must be defined on all of 𝒟 (σ on 𝒜, ±1 off 𝒜), not only on 𝒜′ \ 𝒜 as in the first sentence; this is what the argument uses. Optional fix O1. | **VALID** (O1 optional) |
+| 4 (p = 2) | Lemma 4.2(c) (lines 346–348), Prop. 6.1 last paragraph (line 485), §9 line 692 | Identical: [w,v]_{2,2}² = sup⟨v⟩⟨w⟩ = C_B1; Lemma 4.3 with t = 2, A = C_B2 gives 2^{3/2}·2 = 4√2; β_2 = 1; Σ_3 constant 2^{3/2}·2 = 4√2. Remark: the plain Carleson embedding (Lemma 7.2 with t = 2) would give 2C_B2^{1/2}; the stated constant is valid, not sharp. | **VALID** |
+| 5 (Lemma 7.1, p ≤ 2) | lines 545–555 | Identical (Doob decomposition under P = w dx/w(J), drift ¼V_I r^v_I r^w_I, increments bounded by \|Δ_I v\|χ_I, Doob (p′)′ = p, Burkholder β_{p′} = β_p). No step uses p ≥ 2. | **VALID** |
+| 6 (Lemma 7.3 general; Rem. 7.5) | lines 576–582, 610–612 | Identical level-set proof (Ω_k = {φ_N > 2^k}, E(Q,k) = Q \ Ω_{k+1}, Carleson embedding with weight σ). No property of λ or t is used. Remark 7.5: 2(p′)′C_M^{1/p′} ≤ 2pΛ_p. | **VALID** |
+
+**Summary of duty 1: items 1–6 all VALID; no required changes; one optional wording fix (O1).**

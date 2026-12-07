@@ -277,7 +277,14 @@ The deferral is resolved: constructor B was verified (AUDIT.md, 04:25 PT), and t
 access to the paper (item 23 and References).
 
 ## Status
-**Both paper audits PASS WITH MINOR REVISIONS; revised (rounds 1–2, see `REVISIONS.md`); round-2 confirmations by both auditors running.**
+**FINAL** (passed two independent paper audits; both auditors PASS in round 2 on main.tex md5 8f263385…, main.pdf md5 2adcfa13…,
+23 pp.).
+- Current files: `main.tex` md5 8f263385c5f2b1875d5c1440cdff60f3 and `main.pdf` md5 2adcfa13416916c9d22d4ef5c0bfd26b (23 pp.), plus
+  `STATUS.md`, `REVISIONS.md`, `code/` (`dp3_checks.py` with its output, updated in round 1; `dptv_checks.py` with three outputs) and
+  `code_audit2/` (audit 2's independent 2×2 checks).
+- Every required change of both audits is applied: audit 1 R1–R3 and audit 2 R1, RR-R1 (R3 = RR-R1); all optional changes too.
+- Theorem 1: ‖L_S‖_W ≥ 0.043 Q^{3/2} for d ≥ 3, Q ≥ 1564 (dyadic characteristic); Theorem 2 conditional on [DP26, Lemma 10];
+  Theorem 4 conditional on [DPTV, Lemma 5.1].
 
 ## Audits
 - 2026-12-07 05:06 PT: paper audit 1 (bc-3729efd2…) and paper audit 2 (bc-d18b4f47…) launched (time box ~3 h). Blind checks of the statements beyond the
@@ -303,4 +310,6 @@ access to the paper (item 23 and References).
 - 2026-12-07 05:52 PT: re-review by paper audit 1 (round 1): all changes verified; one remaining required change R3 = audit 2's RR-R1
   (l. 161, [CU, §4]). Round 2 applied (only l. 161 changed; clean build): `main.tex` md5 8f263385…, `main.pdf` md5 2adcfa13….
   Round-2 confirmations by both auditors launched.
+- 2026-12-07 05:54 PT: round-2 checks: paper audit 2 PASS, paper audit 1 PASS (only l. 161 changed; clean rebuild; PDF matches source). Paper
+  marked FINAL.
 

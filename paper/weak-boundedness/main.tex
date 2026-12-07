@@ -419,7 +419,7 @@ where $c_i$ is defined with the block's $M$. For a Borel set $E\subset\R^2$ the 
 \end{definition}
 
 \begin{lemma}\label{lem:blockkernel}
-Let $(\beta)$ be a countable family of blocks with the same unit vector $e$ and the same constant $c_\Lambda$, whose lines $p_\beta+\R e$ have mutual distances at least $1$, and put $K:=\sum_\beta K_\beta$. Then:
+Let $(\beta)$ be a countable family of blocks with the same unit vector $e$ and the same constant $c_\Lambda$, whose lines $p_\beta+\R e$ have mutual distances at least $2$, and put $K:=\sum_\beta K_\beta$. Then:
 \begin{itemize}
 \item[(a)] $K$ is $C^\infty$ off the diagonal, symmetric, and satisfies \eqref{eq:gradbound} with $C=8(\|\zeta'\|_\infty+c_\Lambda+2\pi+2\|g'\|_\infty)$.
 \item[(b)] If $K(x,y)\ne0$, then $|s_\beta(x)|<9/32$ and $|s_\beta(y)|<9/32$ for one block $\beta$. In particular, if $x$ and $y$ lie on layers of the blocks $\beta$ and $\beta'$ and $K(x,y)\ne0$, then $\beta=\beta'$.
@@ -428,11 +428,11 @@ Let $(\beta)$ be a countable family of blocks with the same unit vector $e$ and 
 \end{lemma}
 
 \begin{proof}
-The term $(\beta,i)$ vanishes unless $\frac582^{-Mi}<|x-y|<\frac{15}82^{-Mi}$ (with the block's $M$) and $\min(|s_\beta(x)|,|s_\beta(y)|)<1/4$. Since $\frac{15}82^{-Mi}\le\frac{15}8 2^{-6}<1/32$, both $|s_\beta(x)|$ and $|s_\beta(y)|$ are then less than $9/32$. The closed strips $\{|s_\beta|\le9/32\}$ of distinct blocks are disjoint, because the lines are at mutual distance at least $1$, and they form a locally finite family; and for distinct $i$ the closed annuli $\frac582^{-Mi}\le|x-y|\le\frac{15}82^{-Mi}$ are disjoint, because $2^M>3$. Since $\operatorname{supp}g$ and $\operatorname{supp}\zeta$ are compact subsets of $(5/8,15/8)$ and $(-1/4,1/4)$, the closed supports of the terms are pairwise disjoint, and they form a locally finite family off the diagonal. Hence $K$ is $C^\infty$ off the diagonal, and at each point at most one term has a non-zero value or derivative. Each term is symmetric. For the active term, $|K(x,y)|\le2\cdot2^{Mi}<\frac{15}4|x-y|^{-1}$, and, since $|\nabla\varphi_i|\le\|\zeta'\|_\infty+c_\Lambda2^{Mi}+2\pi2^{Mi}\le(\|\zeta'\|_\infty+c_\Lambda+2\pi)2^{Mi}$ and $|\nabla\Theta|\le\|g'\|_\infty$,
+The term $(\beta,i)$ vanishes unless $\frac582^{-Mi}<|x-y|<\frac{15}82^{-Mi}$ (with the block's $M$) and $\min(|s_\beta(x)|,|s_\beta(y)|)<1/4$. Since $\frac{15}82^{-Mi}\le\frac{15}8 2^{-6}<1/32$, both $|s_\beta(x)|$ and $|s_\beta(y)|$ are then less than $9/32$. The closed strips $\{|s_\beta|\le9/32\}$ of distinct blocks are disjoint, because the lines are at mutual distance at least $2$, and they form a locally finite family; and for distinct $i$ the closed annuli $\frac582^{-Mi}\le|x-y|\le\frac{15}82^{-Mi}$ are disjoint, because $2^M>3$. Since $\operatorname{supp}g$ and $\operatorname{supp}\zeta$ are compact subsets of $(5/8,15/8)$ and $(-1/4,1/4)$, the closed supports of the terms are pairwise disjoint, and they form a locally finite family off the diagonal. Hence $K$ is $C^\infty$ off the diagonal, and at each point at most one term has a non-zero value or derivative. Each term is symmetric. For the active term, $|K(x,y)|\le2\cdot2^{Mi}<\frac{15}4|x-y|^{-1}$, and, since $|\nabla\varphi_i|\le\|\zeta'\|_\infty+c_\Lambda2^{Mi}+2\pi2^{Mi}\le(\|\zeta'\|_\infty+c_\Lambda+2\pi)2^{Mi}$ and $|\nabla\Theta|\le\|g'\|_\infty$,
 \[
 |\nabla_xK(x,y)|+|\nabla_yK(x,y)|\le2\cdot2^{2Mi}\bigl(\|\zeta'\|_\infty+c_\Lambda+2\pi+2\|g'\|_\infty\bigr)\le\frac{(15/8)^2\cdot2\,(\|\zeta'\|_\infty+c_\Lambda+2\pi+2\|g'\|_\infty)}{|x-y|^2}.
 \]
-This proves (a) and the first part of (b). A point on a layer of $\beta'$ satisfies $|s_{\beta'}|=\eta_{\beta'}<9/32$, hence $|s_\beta|\ge1-9/32$ for $\beta\ne\beta'$; this gives the second part of (b). For (c), on a layer $|s_\beta|=\eta\le1/8$, so $\zeta(s_\beta)=1$, and $|x-y|=|t_\beta(x)-t_\beta(y)|$.
+This proves (a) and the first part of (b). A point on a layer of $\beta'$ satisfies $|s_{\beta'}|=\eta_{\beta'}<9/32$, hence $|s_\beta|\ge2-9/32$ for $\beta\ne\beta'$; this gives the second part of (b). For (c), on a layer $|s_\beta|=\eta\le1/8$, so $\zeta(s_\beta)=1$, and $|x-y|=|t_\beta(x)-t_\beta(y)|$.
 \end{proof}
 
 \begin{lemma}[Offset]\label{lem:offset}

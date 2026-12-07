@@ -13,17 +13,16 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 44
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 45
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13),
 cww-constant (17), dilation-transport (15), dirichlet-convex (19), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2),
 jlm-constants (16), large-spaces (13), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), random-sparse-zygmund (18), respectable-interior (16), schwartz-interpolation (20),
-skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), turan-small-sets (22), two-point-bellman (12), zygmund-union (16).
+skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), zygmund-union (16).
 
 ## Papers in progress
 - weak-boundedness (N036): writer running (bc-71bb275c…).
 - haar-lp-two-weight (N004): paper written (16 pp., 05:43 PT; 12 beyond-the-list items); paper audits 1, 2 running (bc-0911650e…, bc-bccce590…).
-- sparse-matrix-weights (N031): paper revised (23 pp., d ≥ 3 theorem added; 05:06 PT); both paper audits PASS WITH MINOR REVISIONS; revised (round 1; Theorem 1 constant now 0.043); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -83,7 +82,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   03:48 PT, unaudited): for d ≥ 3 the exponent 3/2 is sharp in the dyadic formulation (DP26 3×3 weight + its active family; ‖L_𝓘⊗I₃‖ ≥
   N^{3/2}/6, [W]^{dy} ≲ N ⇒ N_d(Q) ≥ 0.0215 Q^{3/2}) — the source's §5 uses dyadic characteristics, so this answers the question negatively
   for d ≥ 3 if verified; d = 2: N₂(Q) ≥ cQ√log Q conditional on DP26 Lemma 10. Blind level 1 for d = 3: VALID; hostile B: VALID WITH
-  FIXES (wording; novelty new as far as we can tell) ⇒ **N031 SOLVED: answer NO for d ≥ 3**; d = 2 open. Paper (23 pp.) in audit.
+  FIXES (wording; novelty new as far as we can tell) ⇒ **N031 SOLVED: answer NO for d ≥ 3**; d = 2 open. Paper FINAL (23 pp.; constant 0.043).
 - schwartz-interpolation (P138-Q1 / N163, Schwartz-convergent interpolation formula for supercritical pairs): constructor A claims YES (01:50 PT; unaudited,
   non-constructive): X = T(𝒮) complemented in E via Vogt–Wagner splitting ((Ω) for X, (DN) for E/X), (DN) from two-level K-closedness
   (Lemma A uniform frame bound over convex weights; Lemma B phase-space cutoff; Lemma 5.1) — would prove the Cassese–Ramos KNS-frame
