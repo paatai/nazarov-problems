@@ -477,9 +477,10 @@ So the loss from counting coronas level by level along a point, which need not b
 - [proved] (P$_a$) holds at the endpoint $a=\frac2{p-2}$ (above). The normalized $K_a/C_{B1}^a$ decreases in $a$, so (P$_a$) is a statement just below the (MT) endpoint.
 - [heuristic] Why (P$_a$) should hold for $a>\frac1{p-1}$ (note $\frac1{p-1}<\frac2{p-2}$):
   - Along a chain of $\mathcal Q^*$-intervals, $\Lambda$ at least doubles every two steps. Since $X=\Lambda^{(p-1)/(p-2)}\eta^{-1/(p-2)}$, this gives $X_{Q_k}/X_{Q_m}\ge2^{\lfloor(k-m)/2\rfloor\frac{p-1}{p-2}}(\eta_{Q_m}/C_{B1})^{1/(p-2)}$ [proved]. So $\langle v\rangle$ grows geometrically once the (B1)-slack at $Q_m$ is used up.
-  - A large $K_a$ needs many such $Q$ with comparable $v(Q)$ and $\eta_Q$ not small, so $v$ concentrates on the chain.
+  - A large $K_a$ needs many such $Q$ with comparable $v(Q)$ and $\eta_Q$ not small, so $v$ concentrates on the chain. If instead $v(Q_k)$ decays geometrically, the chain sum is geometric. Concentration ($v(Q_{k+1})\approx v(Q_k)$, $|Q_{k+1}|\le|Q_k|/2$) forces $\langle v\rangle$ to double at almost every dyadic level, so the Haar coefficients of $v$ along the chain are $\approx\langle v\rangle$.
   - If $w$ concentrates too, $\eta$ grows geometrically, and (B1) stops this.
-  - If $w$ leaves, the square function of $v$ pays about $X_Q^{p'}w(Q)=\eta_Q^{1/(p-1)}v(Q)$ per step in (B3). This allows about $C_{B3}\eta^{-1/(p-1)}$ steps with $\eta_Q\approx\eta$, which is summable against $\eta^a$ when $a>\frac1{p-1}$.
+  - If $w$ leaves, then at points leaving the chain at $Q_k$ the square function of $v$ is $\gtrsim X_{Q_k}$. So (B3) is $\gtrsim\sum_kX_{Q_k}^{p'}(w(Q_k)-w(Q_{k+1}))$. After summation by parts ($X$ geometric), this is $\gtrsim\sum_kX_{Q_k}^{p'}w(Q_k)-O(C_{B1}^{1/(p-1)}v(R))=\sum_k\eta_{Q_k}^{1/(p-1)}v(Q_k)-O(C_{B1}^{1/(p-1)}v(R))$.
+  - So on such a chain (B3) controls the sum even at $a=\frac1{p-1}$. That allows about $C_{B3}\eta^{-1/(p-1)}$ steps with $\eta_Q\approx\eta$. Making this rigorous for the whole tree, including chains with slowly decaying $v(Q_k)$ and partial concentration of $w$, is the open step.
 - [numerical] Normalized $K_a/C_{B1}^a$ at $a=\frac1{p-1}$, the smallest exponent tested (`code_B/packing.py`, `code_B/search_pack.py`):
   - spine pair: $\le1.66$ for $m\le12$;
   - the saved extremizers of §6 and of the (MT$\Sigma$) search, $p\in\{2.5,3,4,6\}$, depths 6–12: $\le3.96$;

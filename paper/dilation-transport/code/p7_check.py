@@ -6,7 +6,7 @@ mu(dx) = e^x dx on K = (-inf, 0), C = [log m, 0), B = log m - B', where
     c_j = y0 + j*tau,  r_j = delta*(h(c_j) - h(c_{j-1})).
 
 For given (delta, m, tau) the script
-  * checks N(y) = |B' cap (0,y]| <= delta*h(y) on a grid (condition (7.2) of the paper),
+  * checks N(y) = |B' cap (0,y]| <= delta*h(y) on a grid (condition (7.1) of the paper),
     and N(c_j) = delta*h(c_j) at the breakpoints;
   * evaluates gap = mu(C)^delta - mu(A) = m*int_{B'} e^{-z} dz - (1 - (1-m)^delta),
     summing the exact integrals over the intervals of B' with c_j <= ZMAX; the omitted

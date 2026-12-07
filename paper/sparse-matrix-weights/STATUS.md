@@ -24,6 +24,7 @@
     (`latexmk -c`).
   - The only mention of companies or software agents is the required last line before the bibliography (unnumbered
     Acknowledgments subsection).
+  - Files: `main.tex` md5 903250b830d913728daba8e6ace1ced0, `main.pdf` md5 64c47b5e2afd4f26a1e14f69d05052b9.
 - Written from `targets/sparse-matrix-weights/`: `NOTE.md`, `constructor_A.md` (with the post-audit fixes at its end),
   `audit_hostile.md`, `blind_reconstruction.md` and `AUDIT.md`.
   - **Hostile fix F1 (index sets).** Theorem C is stated over S′_< = generations 1, …, N−1, where ‖R^{−+}‖ = ‖R^{+−}‖ holds
