@@ -158,4 +158,10 @@ The expectation bound in §9.3(1) is also new. Question 1.1 remains open. `main.
   the §9.3(1) expectation bound. `code/checks.py` gained check 9; checks 1–8 are unchanged. main.tex md5
   39af02b7940eac6b990fad7bfd08da46, main.pdf md5 bab0a8db58ef93043cc1c196604a436b (18 pp.). Awaiting confirmation by
   both referees.
+- 2026-12-07 01:35 PT: paper audit 2 re-review (round 1, main.tex md5 39af02b7…): **REQUIRED CHANGES (one, minor)** — all four strengthenings VALID
+  (Theorem 1.10 via ‖Y‖ ≤ 2L/W incl. the shift-averaging identity, adjacency, the 2L count, the new (8.1), constants, probability bound and all
+  downstream statements, with an independent numerical check; Prop. 1.5 rate m^{{−p/(1−p)}} and the new remark; Prop. 9.4(b); the expectation bound in
+  §9.3(1)); all required changes of both reports applied correctly; the declined half of its O2 correctly declined (counterexample valid); clean build,
+  PDF current, metadata fine, `checks.py` byte-identical. Remaining: RR1 (l. 662) "Beyond these sets…" omits the sets of measure close to one covered
+  by Theorem 1.9(a) — add it to that list. To be applied together with any remaining change of paper audit 1's re-review (pending).
 

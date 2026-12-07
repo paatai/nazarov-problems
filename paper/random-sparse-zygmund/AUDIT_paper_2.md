@@ -5,6 +5,7 @@ Paper: "On Nazarov's question about polynomials with random sparse spectrum", `m
 Scratch: `code_audit2/` (all files < 1 MB; at most 2 cores).
 
 Status of this file: **complete** (2026-12-07). Verdict: **PASS WITH MINOR REVISIONS** (R1–R4, §7).
+Re-review (round 1, `main.tex` 39af02b7…): **REQUIRED CHANGES**, one minor (RR1), §8.
 
 ## 0. Scope and method
 - Independent derivations (my share of the items beyond the verified list): STATUS items 2, 5, 6, 7, 8 = Proposition 1.5;
@@ -309,3 +310,147 @@ Optional:
 - **O6 (line 555, (8.1)).** Note that both conditions defining κ'_η are monotone in k.
 - **O7 (line 49, line 720).** Either say "far from the sets of Theorem 1.6" / "fewer than κ(m/2,n) arcs", or state the immediate
   extension of Proposition 9.4 to the sets of Theorem 1.10 (same Hölder argument, at a fixed confidence level).
+
+## 8. Re-review (round 1)
+
+Revised files: `main.tex` md5 39af02b7940eac6b990fad7bfd08da46 (766 lines), `main.pdf` md5 bab0a8db58ef93043cc1c196604a436b
+(18 pp.), both verified. I compared them with the audited version (md5 dd0aff8a…, from the repository history) by a word-level
+diff (39 hunks) and read `REVISIONS.md` and the updated `STATUS.md`. Scratch work is in `/tmp/rsz_rr1`; the new files in
+`code_audit2/` are `ynorm_identity_check.py` and its output (< 4 KB).
+
+### 8.1 The four strengthenings (key steps derived before reading the new proofs)
+
+**(1) Theorem 1.10, κ'_η(m,n) ≥ a_η(m)n^{2(1−p)−ε}: VALID.**
+- *My derivation.* For u ∈ {0, …, W−1} the windows I_{u+iW} partition Z. Points ν < ν' with d = ν' − ν ≤ W lie in different
+  windows of this partition for exactly d values of u, since the window starts, all ≡ u (mod W), meet (ν, ν'] for d residues.
+  Let X_u be the cross part of ∫φ|g|² for partition u. Since φ̂ vanishes beyond L < W,
+  W^{−1}Σ_u X_u = Σ c_ν c̄_ν' φ̂(ν'−ν)|ν'−ν|/W = ⟨Yc,c⟩.
+- If 2L ≤ W, only adjacent windows interact, through the last L elements of one and the first L of the next. With |φ| ≤ 1
+  (φ is a Fejér mean of χ_F) and Cauchy–Schwarz, |X_u| ≤ Σ_{ν∈Z_u}|c_ν|², and each ν lies in Z_u for exactly 2L values of u.
+  Hence |⟨Yc,c⟩| ≤ (2L/W)‖g‖², without point counts and without the decay of χ̂_F.
+- *Comparison.* The paper obtains the averaging identity from (8.2) (every b ∈ Z is u + iW for exactly one pair (u, i)) rather
+  than from the direct count; the conclusion is the same. I checked each step:
+  - X_u = 2Re Σ_i ∫φ h'_i h̄_{i+1}, because φ is real, windows two apart are at distance ≥ W + 1 > L, and adjacency forces the
+    last-L/first-L positions.
+  - h_i and h'_i are disjoint because 2L ≤ W, and the residues −L, …, L−1 are distinct mod W.
+- *New (8.1).* κ'_η = max{k : 16⌈kΓ⌉ ≤ c_*W}. This gives:
+  - 16L ≤ c_*W ≤ W, so L < W (needed for (8.2)), 2L ≤ W, 2L/W ≤ c_*/8, and the old first condition ⌈kΓ⌉ < W;
+  - the condition is monotone in k, and Γ ≥ (3/π)·4·2/1 = 24/π > 1.
+  The other estimates are unchanged (windows ≥ c_*/2, error term ≤ c_*/8), so the bound ¼c_* still holds.
+- *Lower bound for κ'_η.* For n ≥ n_1 we have c_*n^{2(1−p)−ε} ≥ 64Γ, W ≥ n^{2(1−p)−ε}/2 and c_*W ≥ 32Γ ≥ 32. Then every
+  k ≤ c_*W/(32Γ) satisfies 16⌈kΓ⌉ ≤ 16kΓ + 16 ≤ c_*W. So κ'_η ≥ ⌊x⌋ ≥ x/2 = a_η(m)n^{2(1−p)−ε}, with
+  x = c_*n^{2(1−p)−ε}/(64Γ) ≥ 1 and a_η = c_*/(128Γ). ✔
+- *Probability.* Lemma 8.3 now concerns only Ω^Z: the count n²·W·(W^t/t!)·δ^{2t} ≤ n^{4−2p−ε−tε} ≤ n^{−1}. Together with
+  P[Λ_q(A_n) > C_q(η/2)] ≤ η/2 this gives P(Ω'_n) ≥ 1 − η once n^{−1} ≤ η/2. ✔ Ω^b and [Ho] are no longer needed, and no
+  reference to them remains.
+- *Numerics.* My check `code_audit2/ynorm_identity_check.py` (120 cases; densities 1, 0.4, 0.08; up to 59 arcs; 2L ≤ W):
+  - (8.2) holds to 2.6·10^{−15}, and the averaging identity to 10^{−18}·‖c‖²;
+  - max |X_u| / Σ_{Z_u}|c_ν|² = 0.11, and max |⟨Yc,c⟩| / ((2L/W)‖c‖²) = 0.009.
+  The paper's check 9 gives max ‖Y‖/(2L/W) = 0.0945.
+- *Downstream.* All consistent with the theorem:
+  - abstract: c_η(m)n^{2(1−p)−ε} arcs at the confidence level 1 − η;
+  - l.217: the exponent is ≥ (3/2)(1−p) since ε ≤ (1−p)/2, and the pointer to §9.3(4) is worded "seem";
+  - §9.3(4): still heuristic, "Theorem 1.10 reaches n^{2(1−p)−ε} arcs";
+  - §10.2: check 9, "below 0.1";
+  - §11: both paragraphs.
+  No stale exponent 3(1−p)/2 remains (grep).
+
+**(2) Proposition 1.5, rate m^{−p/(1−p)}: VALID.**
+- My §1.1 derivation (n ≈ e^{−1/p}(eπm)^{−1/(1−p)}, constant c_p) is what the paper now does, with
+  y = e^{−1}(eπm)^{−p/(1−p)} and n = ⌈y^{1/p}⌉. The steps:
+  - y ≤ n^p < (1+o(1))y, so J − 1 ≥ n^p − 2 ≥ (1−o(1))y, and nm < (1+o(1))y^{1/p}m;
+  - y^{1−1/p} = e^{(1−p)/p}eπm, so (J−1)/(eπnm) ≥ (1−o(1))e^{(1−p)/p};
+  - hence 2(J−1)log(…) ≥ 2(1−o(1))y((1−p)/p − o(1)) = (c_p − o(1))m^{−p/(1−p)};
+  - for small m, n ≥ n_0 and J ≥ 2, and the Q(α) event is nonempty.
+- *Converse.* log C ≤ log(2/m) + (2N−2)log(28/m) ≤ 2N log(28/m) ≤ 2n^p log(28/m), by Lemma 2.3 with 2m ≤ 784 and N ≤ n^p.
+  This holds for every n; dropping K ≥ 1 is correct.
+- *Remark after the proof (l.407).*
+  - (J−1)! > (πnm)^{J−1} forces J − 1 > πnm, because (J−1)! ≤ (J−1)^{J−1}; hence n^{1−p} < 1/(πm).
+  - For such n, the converse with K = π^{−1/(1−p)} caps C(E,A_n), and with it the lower bound, at 2(πm)^{−p/(1−p)}log(28/m).
+  - For larger n the inequality gives at most the trivial 1/m. ✔
+- *Downstream.* The abstract's "F(m) ≤ exp(−cm^{−p/(1−p)}) for all sufficiently small m" holds with any c < c_p; §11 also
+  checked. ✔ `prop15_check` gives best ratios equal to c_p.
+
+**(3) Proposition 9.4(b): VALID.** My derivation:
+- On Ω'_n, which contains {Λ_q(A_n) ≤ C_q(η/2)} and on which Theorem 1.10 holds for every m, we have
+  μ(F^{(D)}) = μ(F) ≥ m − θ'_C(m) ≥ m/2 and k ≤ κ'_η(m/2,n).
+- So Theorem 1.10 at m/2, through Lemma 2.1, gives ∫_{F^{(D)}}|f|² ≥ (c_*(m/2)/4)‖f‖² on L²_{A_n}.
+- Hölder (7.1) with ψ = χ_{F^{(D)}∖E} gives an error ≤ C²θ'^{1/r}‖f‖² ≤ (c_*(m/2)/8)‖f‖², so C(E,A_n) ≤ 8/c_*(m/2).
+- This holds with probability ≥ 1 − η, for n ≥ n_0 of Theorem 1.10 and with κ'_η itself, because the C in (8.1) is already
+  C_q(η/2).
+The paper's proof is the same. ✔ Also checked: the sentence before the proposition (l.636) and the references
+"Proposition 9.4(a)" (l.220, l.655, l.659).
+
+**(4) §9.3(1), expectation bound: VALID.**
+- E N_{A_n}(r) = (n−|r|)π_2 ≥ (n/2)(δ/2)² = N²/(8n) for 0 < |r| ≤ n/2, by Lemma 2.5(iii) with t = 2 ≤ N/2 (N ≥ 4).
+- So E‖Q_E‖²_HS ≥ (N²/(8n))Σ_{0<|r|≤n/2}|χ̂_E(r)|².
+- The sum tends to μ(E)(1−μ(E)) by Parseval, and N²/(8n) ≍ n^{2p−1} → ∞. ✔ It is stated as an expectation bound only.
+
+### 8.2 Required changes of both reports
+- **A2-R1 (l.407):** applied, in a stronger, accurate form, with its proof. ✔
+- **A2-R2 (l.662):** applied. The qualification now cites Theorem 1.10 and Proposition 9.4(b). ✔ The list of covered sets is
+  still incomplete; see RR1.
+- **A1-R1 = A2-R3 (l.49, l.175):** applied. ✔
+- **A1-R2 = A2-R4 (l.731):** applied, with a deviation from my proposed text that is correct. When j/(1−p) ∈ ℤ the upper bound
+  is 2/c_{ℓ_j+1}(m), which exceeds the lower bound by a factor ≍ m^{−2}. So "worst sets up to factors depending only on p" also
+  needs the integrality condition; my text had attached it only to the exponent clause. "Single arcs" for j = 1 is correct, by
+  rotation invariance. ✔
+- **A1-R3 (Proposition 9.4(b) and the second paragraph of §11):** applied. §11 lists the three families covered on the single
+  event Ω'_n:
+  - Theorem 1.10;
+  - Proposition 9.4(b);
+  - Theorem 1.9(a) with η/2. This is legitimate: Λ_q(A_n) ≤ C_q(η/2) on Ω'_n, and the conclusion of Theorem 1.9(a) is
+    deterministic given that bound.
+  "The remaining sets are unions of k arcs with κ'_η(m,n) < k ≤ n − 1" is correct as a containment, by Theorem 1.3 and
+  Theorem 1.10 with D = 1. ✔
+
+### 8.3 Optional changes and openness
+- The other applied optional changes are correct and add no other claim:
+  - A2-O3: μ_* ∈ (0,1) (l.622);
+  - A1-O4 = A2-O4: ϑ(m), all four occurrences;
+  - A2-O5: r ≥ 1/(1−p);
+  - A2-O6: l.556, monotonicity and Γ ≥ 24/π;
+  - A1-O3: c_η(m);
+  - A1-O5 = A2-O7: the abstract now names the unstructured family of Corollary 9.5, using
+    κ(m/2,n) ≥ πc_s(m/2)n^{1−p−ε}/(8s(s+2)log n). ✔
+- Question 1.1 is presented as open in the abstract, §1.4, §9 (l.662) and §11. ✔
+- Numbering is identical to the audited version (compared through the label table of the build). The only new label is
+  `sec:stop` (9.3). ✔
+
+### 8.4 Declined items
+- **A2-O2, deterministic half:** correctly declined.
+  - For E = [0, 1/2), χ̂_E(r) = (1 − (−1)^r)/(2πir) vanishes at every nonzero even r. So Q_E = 0 for every A ⊂ 2ℤ ∩ [n], and
+    N-element sets of this kind exist since N ≤ n/2.
+  - My claim was wrong for fixed m: the pair count N(NL/n − 1) with L ≈ 1/(2m) is positive only when m ≲ n^{p−1}. Only in that
+    range does ‖Q_E‖²_HS ≳ m n^{2p−1} hold for every A. ✔
+- **A1-O2:** subsumed; x ≥ 1 is now explicit in the lower-bound paragraph. ✔
+
+### 8.5 Build, metadata, code
+- Three pdflatex passes on a copy in `/tmp/rsz_rr1/build`: no errors, no warnings, no undefined references or citations, and no
+  overfull or underfull boxes. I deleted the auxiliary files afterwards; there are none in the paper directory.
+- The committed `main.pdf` has the same extracted text as the fresh build; the md5 differs only through dates and IDs. 18 pp. ✔
+- `pdfinfo`: Author "Curated by Paata Ivanisvili", Creator and Producer empty. The author line is exact and the acknowledgment
+  line is unchanged. There are no other company names (grep). [Ho] is removed and no citation of it remains. ✔
+- `code/checks.py`, rerun with 2 threads (9 s), reproduces the committed `checks.txt` byte for byte. Check 9 gives
+  max ‖Y‖/(2L/W) = 0.0945 at (density, n, W, L, k) = (1.0, 685, 212, 39, 15). Checks 1–8 are identical to the audited
+  `checks.txt`. ✔
+
+### 8.6 Verdict: **REQUIRED CHANGES** (one, minor)
+All four strengthenings are VALID, and all required changes of both reports are applied correctly.
+
+- **RR1 (l.662).** The rewritten paragraph lists Theorem 1.10 and Proposition 9.4(b), and then says: "Beyond these sets, we
+  have not been able to prove it for any family of unstructured sets of fixed measure with an unbounded number of arcs."
+  - Theorem 1.9(a) proves (9.1) with N = 0 and K = 2, at the confidence level 1 − η, for every set of measure at least
+    1 − (2C_q(η)²)^{−r}.
+  - At such measures some sets are unstructured and have an unbounded number of arcs, for instance complements of unions of
+    K ≫ κ(m/2,n) short arcs at generic positions with total measure between θ_C and (2C_q(η)²)^{−r}. Note that
+    θ_C ≤ (2C²)^{−r}/64.
+  - So the sentence is false for measures close to one, and it contradicts §11, which lists this family.
+  - *Fix:* write "Theorem 1.9(a), Theorem 1.10 and Proposition 9.4(b) give (9.1) with N = 0, at the confidence level 1 − η, for
+    the sets of measure close to one, for the periodizations of unions of at most κ'_η(μ(E'),n) arcs and for the sets that are
+    close in measure to periodizations of unions of at most κ'_η(μ(E')/2,n) arcs." Alternatively, restrict the last sentence to
+    measures below 1 − (2C_q(η)²)^{−r}.
+
+Optional:
+- **OR1 (l.129).** "decays at least like a fixed power of m, and in fact faster than every power" could now say "and in fact
+  like exp(−c m^{−p/(1−p)})" (Proposition 1.5).

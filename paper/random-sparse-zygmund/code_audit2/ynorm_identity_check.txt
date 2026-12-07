@@ -1,0 +1,5 @@
+cases = 120 (2L <= W; densities 1, 0.4, 0.08; up to 59 arcs)
+max relative error of (8.2)                         = 2.59e-15
+max |<Yc,c> - W^-1 sum_u X_u| / ||c||^2              = 1.02e-18
+max |X_u| / sum_(Z_u) |c_nu|^2                       = 0.1147  (must be <= 1)
+max |<Yc,c>| / ((2L/W)||c||^2)                       = 0.0090  (must be <= 1)
