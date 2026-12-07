@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
+- convex-body-domination (N032): writer running (bc-d629d018…).
 - lattice-lebesgue (N223): paper written (15 pp., 07:48 PT; 17 beyond-the-list items); paper audits 1, 2 running (bc-97987381…, bc-37e3fb48…).
 - rough-burgers (N170): paper written (18 pp., 07:43 PT; 16 beyond-the-list items); paper audits 1, 2 running (bc-1a4cf04d…, bc-82290903…).
 
@@ -108,11 +109,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   1D model-transport proof + obstruction; novelty: new as far as we can tell). Paper FINAL (15 pp.).
 
 ## Tenth wave (launched 05:36 PT 2026-12-07; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
-- convex-body-domination (P114-Q3 / N032, scalar sparse domination ⇒ convex body domination? pointwise version, n-dependence): constructor A
-  (07:16 PT; unaudited): lower bounds γ^{1,1}_n ≥ cn (sibling Haar shift, Hilbert transform; also (r,s) forms) and γ^{pw}_n ≥ c√n — so the
-  factor n is necessary for forms; Dini CZOs: γ^{pw}_n ≲ n (was n²), γ^{1,1}_n ≲ n log n (ℓ-position); general T conditional; open: Q-pw
-  (missing lemma ML). Blind A (07:43 PT) and blind B: all claims R1–R5 VALID (blind A with
-  stronger constants n/5, √n/5). Hostile (bc-f837cb2e…): running.
+- convex-body-domination (P114-Q3 / N032, scalar sparse domination ⇒ convex body domination; n-dependence): **N032 VERIFIED partial**
+  (08:01 PT; hostile + blind A + blind B): γ^{1,1}_n ≥ cn and γ^{pw}_n ≥ c√n for the sibling Haar shift and the Hilbert transform (the factor
+  n for forms is necessary); Dini CZOs: γ^{pw}_n ≲ n (was n²), γ^{1,1}_n ≲ n log n; R6 only conditional ((H6) false for H at n = 1 — hostile).
+  Open: Q-pw for general T. New AFAWCT (R4 possibly folklore). Paper writer running (bc-d629d018…).
 - dilation-lifting (P051-Q1 / N104, deriving the sharp dimensional dilation inequality from the dimension-free one): constructor A
   (07:40 PT; unaudited): "deduce" formalized (Cyl, Lin, Push, 1D+); cylinder lifts exact (all-dimension (1.3) ⟺ (K_{1/N}) for marginals);
   Jensen barrier: no linear-mixture derivation gives (K_κ), κ > 0, in particular not (1.3); κ < 0: gamma mixture lossless at the model, naive

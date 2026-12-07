@@ -1,6 +1,6 @@
 # AUDIT_paper_1 — paper/lattice-lebesgue (paper auditor 1 of 2)
 
-**Status (2026-12-07 16:05 UTC): IN PROGRESS — blind derivations of items 1–9 recorded (before reading the paper's proofs); comparison with the written proofs next.**
+**Status (2026-12-07 16:10 UTC): IN PROGRESS — duty 1 done (items 1–9 VALID; one wording fix); duty 2 proofs read, numerics rerun (two Table 1 entries mis-rounded); duties 3–5 next.**
 
 Paper audited: `paper/lattice-lebesgue/main.tex` / `main.pdf` (15 pp.), as committed at the start of this audit.
 

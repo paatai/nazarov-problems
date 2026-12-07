@@ -705,7 +705,8 @@ problems:
   - Calderón–Zygmund operators
   - John position
   - ℓ-position
-
+  recorded: 2026-12-07 07:59 PT
+  recorded_commit: 6f7d535
 - id: N033
   slug: the-exact-constant-c-in-b-c-on-3-chang-wilson-wo
   title: the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function)
