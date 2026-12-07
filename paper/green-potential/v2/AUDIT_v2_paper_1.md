@@ -314,3 +314,62 @@ case is open (abstract, l. 161, l. 1251) needs this sentence.
 Audit finished 2026-12-07 ~13:00 UTC. Scratch: `code_audit1/check_v2_constants.py` (+ output),
 `code_audit1/check_thmC_not_doubling.py` (+ output); all files < 20 kB.
 
+---
+
+## Re-review (round 1)
+
+Files re-reviewed (2026-12-07 ~13:10 UTC): `v2/main.tex` md5 526c642538e4934b8cb488f3ba6422d6, `v2/main.pdf` md5
+518846a0925decd05078b2e4bde9fc1d (27 pp.), both equal to `HEAD` (095819e). No paper file edited; no git write command run.
+
+### 1. The inserted text (l. 1299) and its proof
+
+Inserted after "The weights of Theorem~\ref{thm:D} vanish on intervals, so they are not doubling.", ending with
+"…, and the first weight is not doubling." Notation of §5: $m(r)=\log^{-1/2}(e/r)$, $\nu([1-r,1))=m(r)$,
+$w=w_0+\frac{|1+t|^2}4$, $w_0=\int P_\rho\,d\nu$. Each step checked:
+
+- "The second weight of Theorem C is doubling": $v=\sin^2(\theta/2)$ is comparable, within the factor $\pi^2/4$, to the square
+  of the circular distance to $1$, a doubling weight for arcs with $m(J)\le\frac12$. Standard; correct.
+- $0<\delta\le\frac18$, $J=\{\delta\le\theta\le3\delta\}$, $2J=\{0\le\theta\le4\delta\}$ (same center $2\delta$, twice the length); $m(J)=\delta/\pi\le\frac12$,
+  so the doubling definition applies to $J$. Correct.
+- $|1-\rho e^{i\theta}|^2=(1-\rho)^2+4\rho\sin^2\frac\theta2\ge4\rho\theta^2/\pi^2$ for $|\theta|\le\pi$, by $|\sin x|\ge2|x|/\pi$ on $|x|\le\frac\pi2$. Correct.
+- $\int_{2J}P_\rho\,dm\ge\frac12-\frac\pi{14}$ for $s=1-\rho\le\delta$: $P_\rho$ is even, so $\int_{0\le\theta\le\pi}P_\rho\,dm=\frac12$; on $4\delta\le\theta\le\pi$,
+  $P_\rho\le\frac{(1-\rho^2)\pi^2}{4\rho\theta^2}\le\frac{s\pi^2}{2\rho\theta^2}$, so the tail is at most $\frac{s\pi^2}{2\rho}\cdot\frac1{2\pi}\cdot\frac1{4\delta}=\frac{\pi s}{16\rho\delta}\le\frac\pi{16\rho}\le\frac\pi{14}$,
+  using $s\le\delta$ and $\rho\ge\frac78$. And $\frac12-\frac\pi{14}=0.2756\ge\frac14$. Correct (the text leaves the evenness and $\rho\ge\frac78$ implicit).
+- $\int_{2J}w\,dm\ge\int_{[1-\delta,1)}\int_{2J}P_\rho\,dm\,d\nu\ge\frac14\nu([1-\delta,1))=\frac14m(\delta)$ (Tonelli). Correct.
+- On $J$: $P_\rho\le\frac{1+\rho}{1-\rho}\le3$ for $\rho\le\frac12$; for $\rho>\frac12$, $P_\rho\le\frac{1+\rho}{1-\rho}\le\frac2s$ and, by the inequality above with $\theta\ge\delta$,
+  $P_\rho\le\frac{2s\pi^2}{4\rho\delta^2}\le\frac{\pi^2s}{\delta^2}$. Correct.
+- $d\nu=m'(s)\,ds$ on $s\in(0,1]$ with $m'(s)=\frac1{2s}\log^{-3/2}(e/s)$ (no atoms, since $m$ is continuous with $m(0+)=0$). Correct.
+- $\int_Jw\,dm\le4\delta+3m(\delta)^3$. The text says "this gives". Splitting the $s$-integral at $\delta$, $\sqrt\delta$ and $\frac12$:
+  $s\le\delta$ gives $\frac{\pi}{\delta}\int_0^\delta\frac12\log^{-3/2}(e/s)\,ds\le\frac\pi2m(\delta)^3$; $\delta<s\le\sqrt\delta$ gives $\le\frac{2^{3/2}}\pi m(\delta)^3$ (because $\log(e/s)\ge\frac12\log(e/\delta)$);
+  $\sqrt\delta<s<\frac12$ gives $\le\frac{\log^{-3/2}(2e)}\pi\sqrt\delta\le0.277\,m(\delta)^3$ (because $\sqrt\delta\,\log^{3/2}(e/\delta)$ decreases for $\log(e/\delta)\ge3$ and is $1.91$ at $\delta=\frac18$);
+  $\rho\le\frac12$ gives $\le\frac{3\delta}\pi$; and $\int_J\frac{|1+t|^2}4\,dm\le\frac\delta\pi$. Total: $\le2.75\,m(\delta)^3+\frac{4\delta}\pi$. Correct, with room.
+- $4\delta\le4m(\delta)^3$ on $(0,\frac18]$: $\delta\log^{3/2}(e/\delta)$ increases there and equals $0.675$ at $\frac18$. So $\le7m(\delta)^3$. Correct.
+- Ratio $\ge\frac{m(\delta)/4}{7m(\delta)^3}=\frac1{28}m(\delta)^{-2}=\frac1{28}\log\frac e\delta\to\infty$. Correct.
+
+Numerical confirmation (`code_audit1/check_R1_text.py`, output `check_R1_text_output.txt`, exact arc masses of $P_\rho$):
+all checks pass; e.g. $\delta=\frac18$: $\int_Jw=0.0960\le4\delta+3m^3=1.055$, $\int_{2J}w=0.450\ge\frac m4=0.142$;
+$\delta=10^{-32}$: ratio $135.6\ge\frac1{28}\log\frac e\delta=2.67$. Smallest $\int_{2J}P_\rho\,dm$ found for $s\le\delta$: $0.4187\ge0.2756$.
+
+The sentence settles **R1**: Theorem C is now shown not to be a pair of doubling weights, so the claim that Problem
+9.3 is open is justified. (Optional only: the step "this gives $\int_Jw\,dm\le4\delta+3m(\delta)^3$" could name the split
+at $s=\delta,\sqrt\delta$. No change required.)
+
+### 2. Nothing else changed
+
+`git show 31a3f93:paper/green-potential/v2/main.tex` has md5 bfa0f930d2ac55669db1fbe68071caaf, the version audited above.
+`diff` against the current file: one changed line (l. 1299), and within it a single insertion (character-level
+diff), namely the text from "The second weight of Theorem~\ref{thm:C} is doubling" to "and the first weight is"
+(the existing "not doubling." now closes the new sentence, and the old sentence ends "so they are not doubling."). Every
+other line, including the author line, metadata settings and acknowledgment, is unchanged. O1–O3 were not applied,
+which is acceptable.
+
+### 3. Build, PDF, metadata
+
+Three `pdflatex` passes in a scratch directory under `/tmp` (deleted afterwards), each exit 0. Final log: no warning,
+no overfull or underfull box, no undefined reference. Output: 27 pages, 571116 bytes. The committed `main.pdf` has the
+same size; `pdftotext -layout` output is identical; the files are byte-identical apart from `/CreationDate`,
+`/ModDate` and `/ID`. So the committed PDF is current. `pdfinfo`: Title unchanged, Author "Curated by Paata
+Ivanisvili", Creator and Producer empty, no XMP stream, no engine banner. The inserted text contains no names.
+
+### Verdict (round 1): **PASS**
+

@@ -317,3 +317,42 @@ exact.
   function" would be more precise.
 - **O4 (l. 106, unchanged v1 text).** "In Section~8 they consider" could become "In~\cite[Section~8]{NTV97} they consider", since the
   paper now has its own Section 8 with statements numbered 8.x. It may also be left as is.
+
+## Re-review (round 1)
+
+2026-12-07 13:05–13:09 UTC. Files: `v2/main.tex` md5 526c642538e4934b8cb488f3ba6422d6 and `v2/main.pdf` md5
+518846a0925decd05078b2e4bde9fc1d (27 pp.), commit 095819ec. They were compared with the version audited above (`main.tex` md5
+bfa0f930…, commit 31a3f930).
+
+1. **Inserted text (l. 1299).**
+   - A programmatic comparison shows that the insertion is my suggested R1 text verbatim, with the final period replaced by ", and the
+     first weight is not doubling.". It sits after "The weights of Theorem D vanish on intervals, so they are not doubling."
+   - It is correct in context. w, P_ρ and ν are the objects of §5 (l. 448). m(·) is applied only to numbers (m(δ), m'(s)), so it is the
+     function m(r) = log(e/r)^{-1/2} of l. 446, while dm is the normalized arc measure. No arc measure m(J) appears in the inserted text,
+     so the two uses of m do not clash. The proof of Cor. 9.2, on the same page, uses the same convention (m(δ) − m(δ/2), ∫v^{-1}dm).
+   - J and 2J follow the definition of doubling before Cor. 8.19: m(J) = δ/π ≤ ½, and 2J has the same center 2δ and length 4δ.
+   - The steps, rechecked:
+     - |1−ρe^{iθ}|² = s² + 4ρ sin²(θ/2) ≥ 4ρθ²/π².
+     - For s ≤ δ ≤ 1/8, ∫_{4δ≤θ≤π}P_ρ dm ≤ sπ/(16ρδ) ≤ π/14 and ∫_{0≤θ≤π}P_ρ dm = ½. Hence ∫_{2J}w dm ≥ ¼ν([1−δ,1)) = ¼m(δ).
+     - ∫_J w dm ≤ ((4+e²)/π)δ + (π/2 + 2/π)m(δ)³ ≤ 4δ + 3m(δ)³ ≤ 7m(δ)³ follows from the stated pointwise bounds as in §3 of this report,
+       using m(J) = δ/π, |1+t|²/4 ≤ 1 and δ ≤ m(δ)³ for δ ≤ 1/8.
+     - ¼m(δ) = (1/28)log(e/δ)·7m(δ)³ gives the final inequality, and its right side is unbounded as δ → 0.
+     - The second weight, |1−t|²/4 ≍ θ², is doubling (standard; not used in the argument).
+     - `code_audit2/thmC_doubling.py` confirms the three bounds numerically.
+   - The sentence reads naturally before "The first weight of Theorem F is not doubling either". Problem 9.3, l. 161 and the abstract are
+     now justified against the pair of Theorem C.
+2. **Diff against the audited version.** `git diff 31a3f930 095819ec -- paper/green-potential/v2/main.tex` has exactly one hunk (l. 1299).
+   Lines 1–1298 and 1300–1350, and the rest of l. 1299, are identical (checked programmatically). The v1 files are unchanged (md5
+   a4c64725…, 69db8f08…).
+3. **Build.**
+   - Three pdflatex passes on a copy in /tmp, all exit 0. No warnings, no undefined or multiply defined references, no overfull or
+     underfull boxes. 27 pages, 571116 bytes.
+   - The committed `v2/main.pdf` is byte-identical to the rebuild after removing /CreationDate, /ModDate and /ID. The pdftotext outputs
+     are identical, and there is no "??". The passage on p. 26 typesets cleanly (rendered and inspected).
+   - pdfinfo: title unchanged, Author "Curated by Paata Ivanisvili", Creator and Producer empty, no metadata stream, 27 pages, letter.
+   - The prescribed acknowledgment line is unchanged and still the last line before the bibliography. The inserted text contains no
+     names. The build directory was removed.
+
+The optional items O1–O4 were not applied; they remain optional.
+
+**Re-review verdict: PASS.**

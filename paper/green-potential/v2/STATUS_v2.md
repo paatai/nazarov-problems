@@ -114,4 +114,7 @@ conditional, like Theorem D, on Prop. 7.3. The constructor_B numbers are in the 
   intervals, so they are not doubling." at l. 1299: for J = [δ, 3δ], ∫_{2J}w ≥ ¼m(δ) and ∫_J w ≤ 7m(δ)³, so the doubling ratio is ≥ (1/28)log(e/δ));
   optional items not applied. Clean three-pass build (no warnings, undefined references or boxes), 27 pp., metadata unchanged.
   main.tex md5 526c642538e4934b8cb488f3ba6422d6, main.pdf md5 518846a0925decd05078b2e4bde9fc1d. Round-1 confirmations requested from both v2 auditors.
+- 2026-12-07 05:08 PT: v2 paper audit 2 re-review (round 1, v2/main.tex md5 526c6425…): **PASS** — the inserted text matches its suggested proof word for word
+  (plus the closing clause) and is correct in context (m(·) is the l. 446 function, dm arc measure); the only change against the audited version is
+  l. 1299; clean three-pass build (27 pp.), PDF current, metadata unchanged. v2 paper audit 1 confirmation pending.
 
