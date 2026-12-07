@@ -23,7 +23,7 @@ small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16),
 ## Papers in progress
 - green-potential (N006): writer running (bc-99db6c37…).
 - respectable-interior (N152): paper written (16 pp.); paper audits 1, 2 running (bc-c7298059…, bc-b9e02b9d…).
-- turan-small-sets (N234): writer running (bc-62c87a13…).
+- turan-small-sets (N234): paper written (22 pp.); paper audits 1, 2 running (bc-1120e03a…, bc-d62651f3…).
 - bellman-bump (N022): paper written (13 pp.); paper audits 1, 2 running (bc-b85dd173…, bc-6ecec683…).
 - polygon-lebesgue (N135, N136): paper written (20 pp.); paper audits 1, 2 running (bc-4a063836…, bc-feae83e6…).
 - skeleton-topology (N068): paper written (25 pp.); paper audits 1, 2 running (bc-b49d69b1…, bc-3b6c38bd…).
@@ -45,7 +45,7 @@ PAUSED).
   an (n−1)-fold zero repels other zeros to distance n/40 (n ≥ 120); cluster repulsion (δ ≈ 0.15); and (19:05 PT, blind A) n = 2 sharp, (1+ε)(n−1) + C(ε)r,
   HCIZ criterion, (n−1)-fold-zero bounds. Problem 1 open. Paper FINAL (21:54 PT; 15 pp.).
 - turan-small-sets (W001-Q6 / N234): VERIFIED partial (18:33 PT; hostile + blind A): window bound C1 (Q6 when spread·|E| = o(n)), sharp rate T2,
-  sup ⇔ L² (E). Hostile also VALID (with fixes) for Theorem M, P8–P10 and the cluster tools; blind B timed out (no file); relaunched at level 2: B2 VALID ⇒ P9 VERIFIED (21:11 PT); B1 VALID ⇒ Theorem M VERIFIED (21:17 PT). Paper writer running (bc-62c87a13…).
+  sup ⇔ L² (E). Hostile also VALID (with fixes) for Theorem M, P8–P10 and the cluster tools; blind B timed out (no file); relaunched at level 2: B2 VALID ⇒ P9 VERIFIED (21:11 PT); B1 VALID ⇒ Theorem M VERIFIED (21:17 PT). Paper written (22 pp.); paper audits running.
 - skeleton-topology (P037-Q6 / N068): VERIFIED partial (20:09 PT; hostile + blind): K connected, locally finite, faces = basins; isthmus = loop saddle;
   degree-1 vertex ⇒ loop saddle with zero-free bulb; bridge vertices of degree ≥ 4 unless an isthmus; soft realisation; any degree, monogons, all finite
   patches of the three regular tilings occur. Question open. Paper written (25 pp.); paper audits running.

@@ -88,3 +88,9 @@ Books [BE95], [Le], [Tu] and Remez's note [Re]: standard data, not re-checked.
 
 ## Status
 **DRAFT — awaiting two independent paper audits.**
+
+## Audits
+- 2026-12-06 22:45 PT: paper audit 1 (bc-1120e03a…) and paper audit 2 (bc-d62651f3…) launched (time box ~3 h). Audit 1: hostile check of Prop. 3.4 (5.94); blind
+  checks of Lemmas 6.1, 6.2, Prop. 6.3, Lemma 1.1, Remarks 3.3, 5.2; the rewritten Lemma 7.2 and Theorem C formulation. Audit 2: blind checks of Lemma 6.4,
+  Prop. 6.5 / Remark 6.6, Prop. 8.1, Cor. 8.2, Example 8.3, Prop. 8.7; Lemma 2.5(v), Cor. 2.6, Lemmas 8.4, 8.5 and Theorem D.
+
