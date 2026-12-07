@@ -1,0 +1,7 @@
+restart 0: best ratio K = 0.13031
+restart 1: best ratio K = 0.089628
+restart 2: best ratio K = 0.13719
+restart 3: best ratio K = 0.083013
+restart 4: best ratio K = 0.10958
+restart 5: best ratio K = 0.11625
+OVERALL best K ratio (p=6.0, N=6) = 0.13719

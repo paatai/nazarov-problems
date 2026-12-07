@@ -1,0 +1,7 @@
+restart 0: best ratio CM = 0.56233
+restart 1: best ratio CM = 0.53792
+restart 2: best ratio CM = 0.57405
+restart 3: best ratio CM = 0.45791
+restart 4: best ratio CM = 0.53477
+restart 5: best ratio CM = 0.56828
+OVERALL best CM ratio (p=3.0, N=6) = 0.57405

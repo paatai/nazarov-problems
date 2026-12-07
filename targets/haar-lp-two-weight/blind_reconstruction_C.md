@@ -19,14 +19,14 @@ For every p > 2 there is Φ_p, finite on finite arguments, with C_LT ≤ Φ_p(C_
 ## Log of completed steps
 (appended below as work proceeds)
 
-### Step 1 (12:30–12:45). Sources read
+### Step 1 (12:30–12:33). Sources read
 `targets/ROLES.md`; `problems/N004-*/problem.tex`; `data/src/P011/main.tex` (NTV 1999: Theorems 0.1–0.3, the four-sum
 decomposition with disbalanced Haar functions, the operator T_0 with α_I = |p_I||q_I||I|). Notation used below:
 a_I = ½Δ_I v, b_I = ½Δ_I w (so ⟨v⟩_{I±} = ⟨v⟩_I ∓ ... precisely ⟨v⟩_{I−} = ⟨v⟩_I + a_I, ⟨v⟩_{I+} = ⟨v⟩_I − a_I, same for w),
 V_I = ⟨v⟩_I, W_I = ⟨w⟩_I, p_I = 2a_I/V_I, q_I = 2b_I/W_I ∈ [−2,2], r = p/(p−2) > 1, r′ = p/2.
 The summand of C_LT is β_I := ¼|Δ_I w|² V_I/W_I = b_I² V_I/W_I = ¼ q_I² V_I W_I.
 
-### Step 2 (12:45–13:15). Probabilistic reformulation and heuristics (evidence only)
+### Step 2 (12:33–12:42). Probabilistic reformulation and heuristics (evidence only)
 - On (J, dx/|J|) the maps x ↦ V_n(x), W_n(x) (averages over the generation-n dyadic interval containing x) are martingales.
   Under the w-measure Q = (w/w(J))dx one has Q(I−|I) = (1+q_I/2)/2, so V has Q-drift a_I b_I/W_I = ¼|p_I q_I|V_I·sign,
   i.e. **(B5) is exactly the L^{p′}(Q) control of the total variation of the Q-drift of V**, and (B3) controls the square
@@ -38,7 +38,7 @@ The summand of C_LT is β_I := ¼|Δ_I w|² V_I/W_I = b_I² V_I/W_I = ¼ q_I² V
   so along paths with bounded A_p ratio the growth of the C_LT summands is the growth of V^{p′}, which is controlled by a
   maximal-function testing condition. This suggested the proof route below.
 
-### Step 3 (13:15). Proof route found (to be verified numerically and written in full)
+### Step 3 (12:42). Proof route found (to be verified numerically and written in full)
 (a) (B1)+(B3)+(B5) ⇒ maximal testing ∫_J (M_J v)^{p′} w ≤ C_M v(J) [Doob decomposition of V under Q + Burkholder].
 (b) (B1)+(B5)+(a) ⇒ Carleson estimate Σ_{I⊆J} q_I² Φ_I |I| ≤ K v(J), Φ_I = V_I^{1+2/p} W_I^{2−2/p}
     [discrete second difference of Φ(V,W) = V^{1+2/p}W^{2−2/p}; the cross term is handled by Hölder(p′,p) between (B5) and (a)].

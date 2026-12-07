@@ -791,6 +791,8 @@ problems:
   - martingales
   openness_file: catalog/openness/B_riesz.md
   target: weak-boundedness
+  recorded: 2026-12-07 04:33 PT
+  recorded_commit: 6e53b5f
 - id: N037
   slug: multidimensional-curvature-type-criterion-for-l
   title: Multidimensional curvature-type criterion for \(L^2\)-boundedness of Riesz transforms
