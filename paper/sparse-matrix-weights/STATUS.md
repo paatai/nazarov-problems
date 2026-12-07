@@ -272,4 +272,8 @@ The deferral is resolved: constructor B was verified (AUDIT.md, 04:25 PT), and t
 access to the paper (item 23 and References).
 
 ## Status
-**Awaiting two independent paper audits.**
+**Paper audits 1 and 2 running.**
+
+## Audits
+- 2026-12-07 05:06 PT: paper audit 1 (bc-3729efd2…) and paper audit 2 (bc-d18b4f47…) launched (time box ~3 h). Blind checks of the statements beyond the
+  verified list, derived before reading the paper's proofs: audit 1 items 1–12; audit 2 items 13–23.
