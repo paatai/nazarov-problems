@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - dilation-transport (N105): writer running (bc-804a4d7b…).
-- dirichlet-convex (N137): paper written (19 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (02:15, 01:50 PT; all 10 beyond-the-list items blind-checked VALID or VALID WITH FIXES; citation and wording fixes); reviser running (bc-aacea770…).
+- dirichlet-convex (N137): paper (19 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS; revisions applied (02:44 PT; main.tex md5 000ea833…; flagged strengthening: Theorem 1.6(a) constant 0.45√(a/b); [Gu] quoted as in [Li06, Thm 1.4]); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
