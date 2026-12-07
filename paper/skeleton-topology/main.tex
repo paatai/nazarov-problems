@@ -164,6 +164,48 @@ By Lemma~\ref{lem:cut}, the answer is negative if and only if almost surely no p
 
 The hot-spot property concerns the Neumann problem $\Delta V=-2$ in a domain $D$, with $\partial_nV=0$ on $\partial D\setminus\{a_0\}$ and a logarithmic singularity $V-\log|z-a_0|=O(1)$ at a boundary point $a_0$; it asks that no such $V$ has a critical point in $D$ (Definition~\ref{def:hot}). It is reminiscent of the hot spots conjecture of J.~Rauch \cite{BB99,BW99,JM20}, in particular of its versions with mixed boundary conditions \cite{Hat25}.
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\begin{scope}
+\fill[gray!25] (0,-0.9) .. controls (-1.7,1.3) and (1.7,1.3) .. (0,-0.9);
+\draw[thick] (0,-0.9) .. controls (-1.7,1.3) and (1.7,1.3) .. (0,-0.9);
+\fill (0,-0.9) circle (2pt);
+\node at (0,-1.7) {(a)};
+\end{scope}
+\begin{scope}[shift={(3.4,0)}]
+\fill[gray!25] (0:1.1) -- (60:1.1) -- (120:1.1) -- (180:1.1) -- (240:1.1) -- (300:1.1) -- cycle;
+\draw[thick] (0:1.1) -- (60:1.1) -- (120:1.1) -- (180:1.1) -- (240:1.1) -- (300:1.1) -- cycle;
+\foreach \a in {0,60,...,300} {\draw[thick] (0,0) -- (\a:1.1); \fill (\a:1.1) circle (2pt);}
+\fill (0,0) circle (2pt);
+\node at (0,-1.7) {(b)};
+\end{scope}
+\begin{scope}[shift={(6.9,0)}]
+\fill[gray!25] (-1.25,-0.9) -- (1.25,-0.9) -- (0,1.25) -- cycle;
+\draw[thick] (-1.25,-0.9) -- (1.25,-0.9) -- (0,1.25) -- cycle;
+\draw[thick] (0,1.25) -- (0,0.05);
+\draw[thick] (0,0.05) .. controls (-0.75,-0.75) and (0.75,-0.75) .. (0,0.05);
+\foreach \p in {(-1.25,-0.9),(1.25,-0.9),(0,1.25),(0,0.05)} {\fill \p circle (2pt);}
+\node at (0,-1.7) {(c)};
+\end{scope}
+\begin{scope}[shift={(9.5,0)}]
+\fill[gray!25] (0,0) -- (2.5,1.3) -- (2.5,-1.3) -- cycle;
+\draw[thick] (0,0) -- (2.5,1.3) -- (2.5,-1.3) -- cycle;
+\draw[thick] (0,0) to[bend left=40] (1.7,0);
+\draw[thick] (0,0) -- (1.7,0);
+\draw[thick] (0,0) to[bend right=40] (1.7,0);
+\foreach \p in {(0,0),(2.5,1.3),(2.5,-1.3),(1.7,0)} {\fill \p circle (2pt);}
+\node[left] at (0,0) {$m$};
+\node[right] at (1.7,0) {$v$};
+\node[above right] at (2.5,1.3) {$u$};
+\node[below right] at (2.5,-1.3) {$w$};
+\node at (1.25,-1.7) {(d)};
+\end{scope}
+\end{tikzpicture}
+\caption{Admissible configurations; vertices are dots and all bounded faces are marked. (a) The monogon. (b) The wheel $W_6$. (c) A configuration with a cut edge, the vertical edge; by Lemma~\ref{lem:cut} it occurs only if $K$ has an isthmus. (d) The configuration $\Theta$ of Proposition~\ref{prop:theta-intro}; it has no cut edge.}
+\label{fig:configs}
+\end{figure}
+
 \subsection{Loop counts and a conjecture}
 Let $M(m)$ be the number of basins whose closure contains the local maximum $m$. Almost surely $\deg(m)-M(m)$ is at least the number of loops at $m$ (Lemma~\ref{lem:gaps}), and \cite[Question~12.4]{Iva1} asks whether equality holds almost surely at every local maximum; it held at all $12{,}938$ maxima tested in \cite[\S11]{Iva1}.
 
@@ -523,7 +565,7 @@ because $t_1^{N-2}=1/(N-t_1^2)<1/(N-1)\le1/2$, and
 \[
 U_g(s_3)=\log(Nt_3^{N-2})-\tfrac12t_3^2>\tfrac N2\log N-\tfrac{N+1}2>0,
 \]
-because $\log t_3>\frac12\log N$, $t_3^2<N+1$, the right-hand side increases with $N$, and $\log4>\frac54$; a ball-arithmetic check of these inequalities for $N=4,5,6$ is in \texttt{code/constants.py}.
+because $\log t_3>\frac12\log N$, $t_3^2<N+1$, the right-hand side increases with $N$, and $\log4>\frac54$; the program \texttt{code/constants.py} checks the last inequality for $N=4,5,6$ in ball arithmetic.
 
 The function $U_g$ is invariant under $z\mapsto e^{2\pi i/N}z$ and $z\mapsto\bar z$, so the lines through $0$ in the directions $e^{ik\pi/N}$ are mirror lines. Along the ray through $e^{i\pi/N}$ we have $\frac{d}{dt}U_g(te^{i\pi/N})=t(h(t)-1)/(1+t^N)$, so the segments $(0,s_1)$ and $(s_1,m_2)$ are gradient curves that terminate at $s_1$; they are the ascending separatrices of $s_1$, starting at $0$ and $m_2$. Along the positive real axis, $\frac{d}{dt}U_g(t)=t(h(t)+1)/(t^N-1)$, so $(0,1)$ and $(1,t_3)$ are gradient curves that terminate at the zero $1$, and $s_3$ is a local maximum of $U_g$ on the real axis; hence the descending separatrices of $s_3$ are $(1,t_3)$ and $(t_3,\infty)$, and its ascending separatrices $\sigma^\pm$ leave $s_3$ vertically. The open sector $S=\{0<\arg z<\pi/N\}$ is invariant and contains no critical point. Traced upward, $\sigma^+\subset S$ stays in the compact set $\{U_g\ge U_g(s_3)\}\cap\overline S$, so it starts at a critical point $p\in\overline S$ with $U_g(p)>U_g(s_3)$; as $U_g(0)=0$ and $U_g(s_1)<0$, $p=m_2$. Let $A$ be the bounded component of the complement of the Jordan curve $[0,t_3]\cup\sigma^+\cup[m_2,0]$. It is invariant, contains no critical point, and its only zero is the point $1$ on its boundary; points of $A$ lie on no separatrix terminating at $s_1$ or $s_3$. So, as in the proof of Lemma~\ref{lem:triangle}, every gradient curve in $A$ terminates at $1$. The same holds for the reflection $\bar A$ of $A$, and $(0,t_3)\subset B_g(1)$. Hence the bounded component $A\cup\bar A\cup(0,t_3)$ of the complement of the Jordan curve
 \[
@@ -662,7 +704,7 @@ Let $s$ be a loop saddle at $a_0$ whose bulb $\Omega$ contains no zero, and let 
 \end{lemma}
 
 \begin{proof}
-(a) The bulb is the bounded component of $\C\setminus J_s$, where $J_s=\delta_1\cup\delta_2\cup\{s,a_0\}$. The arc $\delta_1\cup\{s\}\cup\delta_2$ is the unstable manifold of $s$, which is smooth near $s$ \cite{HPS77}, and away from $s$ it consists of integral curves of the nonvanishing smooth vector field $X=-\nabla U$; so $\partial\Omega\setminus\{a_0\}$ is a $C^\infty$ curve. Near $a_0$ write $f(z)=(z-a_0)\phi(z)$ with $\phi(a_0)\ne0$, so that $U=\log|z-a_0|+h$ with $h=\log|\phi|-\frac12|z|^2$ real-analytic. The vector field
+(a) The bulb is the bounded component of $\C\setminus J_s$, where $J_s=\delta_1\cup\delta_2\cup\{s,a_0\}$. The arc $\delta_1\cup\{s\}\cup\delta_2$ is the unstable manifold of $s$, which is smooth near $s$ \cite{HPS77}, \cite[\S2.7]{Per01}, and away from $s$ it consists of integral curves of the nonvanishing smooth vector field $X=-\nabla U$; so $\partial\Omega\setminus\{a_0\}$ is a $C^\infty$ curve. Near $a_0$ write $f(z)=(z-a_0)\phi(z)$ with $\phi(a_0)\ne0$, so that $U=\log|z-a_0|+h$ with $h=\log|\phi|-\frac12|z|^2$ real-analytic. The vector field
 \[
 Y=|z-a_0|^2X=-(z-a_0)-|z-a_0|^2\,\nabla h
 \]
@@ -803,7 +845,31 @@ The compact set $D_0=\C\setminus\Psi=\Theta_0\cup\Phi\cup\Phi'$ satisfies the hy
 
 Since $\Theta$ has no cut edge, Lemma~\ref{lem:cut} shows that its exclusion would not follow from the absence of isthmuses. We do not know whether $\Theta$ occurs with positive probability. By Theorem~\ref{thm:soft}, it would suffice to find an entire function $g$ satisfying (S1)--(S4) whose patch at three of its zeros is equivalent to $\Theta$; this would answer \cite[Question~12.4]{Iva1} negatively. Conversely, a proof that $\Theta$ is excluded almost surely would answer Question~\ref{q:main} affirmatively, whether or not isthmuses occur. Section~\ref{sec:numerics} reports numerical evidence.
 
-%%CONTINUE%%
+\section{Numerical evidence}\label{sec:numerics}
+
+The observations in this section are numerical evidence, not proofs.
+
+\emph{Data from \cite[\S11]{Iva1}.} In the Monte Carlo study of \cite[\S11]{Iva1}, based on $8000$ samples of the GEF, none of $2{,}506{,}802$ saddles was a loop saddle (one-sided $95\%$ upper bound $1.2\cdot10^{-6}$ per saddle), none of $383{,}906$ local maxima had degree one, and $\deg(m)-M(m)=\ell(m)$ held at all $12{,}938$ local maxima tested. By Theorem~\ref{thm:structure}(b) and Lemma~\ref{lem:cut}, the first observation means that no isthmus, and hence no patch with a cut edge, was seen.
+
+\emph{Further runs.} The programs in \texttt{code/numerics/} use the Monte Carlo programs of \cite[\S11]{Iva1} without change. For each seed they compute a sample of the GEF and trace the separatrices of all saddles in the disk $|z|<15.5$; the statistics use the local maxima and zeros in $|z|<8$ all of whose separatrices were traced to their endpoints. When there is no loop saddle, $n(s,a)\le1$ for all $s$ and $a$, so by Theorem~\ref{thm:structure}(a) the basin $B(a)$ is bounded by exactly $S(a)$ edges; in particular it is bounded by exactly two edges if and only if $S(a)=2$.
+\begin{itemize}
+\item[(i)] \emph{Degrees at loops} (\texttt{bridge\_degrees.py}, seeds $500000$--$500299$). Among $6437$ local maxima, $441$ carry a loop, and their degrees range from $9$ to $25$. No loop saddle occurred. No vertex of degree $3$ carries a loop, although $4.1\%$ of all local maxima have degree $3$, so that about $18.1$ such vertices would be expected if loops were independent of the degree. This agrees with Theorem~\ref{thm:structure}(d).
+\item[(ii)] \emph{Loop counts} (\texttt{cut\_vertices.py}, seeds $700000$--$700599$). The equality $\deg(m)-M(m)=\ell(m)$ held at all $12{,}796$ local maxima tested, which carry $1008$ loops. Together with \cite[\S11]{Iva1}, the equality held at $25{,}734$ local maxima, without exception.
+\item[(iii)] \emph{Theta search} (\texttt{theta\_search.py}, seeds $700000$--$700599$ and $701000$--$703999$). Among $3018$ local maxima of degree $3$, $2811$ have no face bounded by exactly two edges, $207$ have one such face, and none has two or three. So the configuration of Proposition~\ref{prop:theta-intro} did not occur. The proportion of faces bounded by two edges is $p=207/(3\cdot3018)\approx0.0229$ among the faces at local maxima of degree $3$, and $0.384$ among all basins in the windows. If the three faces at a vertex of degree $3$ were independently bounded by two edges with probability $p$, about $3018\,(3p^2(1-p)+p^3)\approx4.7$ vertices with at least two such faces would be expected, and the probability of seeing none would be about $0.009$.
+\end{itemize}
+Thus thetas are much rarer than the independence heuristic predicts. This is consistent with an affirmative answer to \cite[Question~12.4]{Iva1}, and hence with the exclusion of $\Theta$, but it does not rule out that $\Theta$ occurs with a small positive probability, as Conjecture~\ref{conj:A} would require.
+
+\section{Open problems}\label{sec:open}
+
+\emph{Question~12.5 of \cite{NSV07} remains open.} We have neither found a non-trivial topological restriction on finite parts of the skeleton that holds almost surely, nor shown that there is none. In the reading of Question~\ref{q:main}, any of the following would make progress.
+
+\begin{itemize}
+\item[(1)] \emph{Isthmuses.} A negative answer to Question~\ref{q:isthmus}, that is, to \cite[Question~12.1]{Iva1}, would answer Question~\ref{q:main} affirmatively. For loop saddles with zero-free bulbs, it would follow from the hot-spot property (H) for the class $\cD$ (Theorem~\ref{thm:isthmus}(b)), which we proved only for convex pairs (Proposition~\ref{prop:H}). Loop saddles whose bulbs contain zeros are not addressed by our results. Does every pair in $\cD$ have (H)?
+\item[(2)] \emph{The configuration $\Theta$.} Does $\Theta$ occur with positive probability? A positive answer would answer \cite[Question~12.4]{Iva1} negatively, and a negative answer would answer Question~\ref{q:main} affirmatively (Proposition~\ref{prop:theta-intro}).
+\item[(3)] \emph{Degree two.} Do vertices of degree two occur with positive probability? By Theorem~\ref{thm:soft} and Lemma~\ref{lem:degree} it would suffice to find an entire function $g$ and a set $F$ of zeros satisfying (S1)--(S4) such that the configuration $(\Gamma_g,\{B_g(a):a\in F\})$ has an interior vertex of degree two.
+\item[(4)] \emph{General realisation.} Is every admissible configuration without cut edges realised by some entire function as in Theorem~\ref{thm:soft}? This would prove the first half of Conjecture~\ref{conj:A}. Our examples are highly symmetric, and we do not know a construction that glues local models.
+\item[(5)] \emph{The sphere.} \cite[Question~12.6]{NSV07} asks for a description of all skeletons that occur with positive probability for the gradient flow on the Riemann sphere of $V(z)=\sum_i\log|z-a_i|-\frac N2\log(1+|z|^2)$, where $a_1,\dots,a_N$ are independent and uniformly distributed on the sphere. Our methods do not address this finite model.
+\end{itemize}
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.

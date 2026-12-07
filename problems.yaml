@@ -738,6 +738,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  target: weak-boundedness
 - id: N037
   slug: multidimensional-curvature-type-criterion-for-l
   title: Multidimensional curvature-type criterion for \(L^2\)-boundedness of Riesz transforms
@@ -2604,6 +2605,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E1_uncertainty.md
+  target: dirichlet-convex
 - id: N138
   slug: littlewood-type-l-inequality-for-1-separated-rea
   title: Littlewood-type L¹ inequality for 1-separated real frequencies on an interval of length exactly 1
@@ -3963,6 +3965,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  target: two-point-bellman
 - id: N210
   slug: exponentially-many-maximal-self-avoiding-paths-n
   title: Exponentially many maximal self-avoiding paths (non-directed case)
@@ -4404,6 +4407,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/W001_unsolved_page.md
+  target: random-sparse-zygmund
 - id: N234
   slug: tur-n-s-lemma-with-exponent-b-e-n-b-0-0-when-e-h
   title: Turán's lemma with exponent B(|E|)n, B(0+)=0, when E has small measure

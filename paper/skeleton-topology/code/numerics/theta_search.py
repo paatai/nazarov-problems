@@ -1,6 +1,6 @@
-"""Numerical evidence, not a proof (Section 8.4 of the paper): bigon faces at vertices of degree 3.  A face of the
+"""Numerical evidence, not a proof (Section 9 of the paper): bigon faces at vertices of degree 3.  A face of the
 skeleton is a bigon iff its zero a has S(a) = 2.  Two bigon faces at a vertex of degree 3 form a theta
-(Proposition 8.4).  Records, for degree-3 maxima, the number of bigon faces, the number of distinct far ends of
+(Proposition 1.9).  Records, for degree-3 maxima, the number of bigon faces, the number of distinct far ends of
 their three edges, and the fraction of bigons among all basins in the window.  Uses the Monte Carlo pipeline of the
 companion paper on neighbouring basins (imported read-only from paper/gef-basins/code/montecarlo).
 usage: theta_search.py SEED0 NSEEDS WORKERS"""

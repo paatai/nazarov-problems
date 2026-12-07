@@ -1,5 +1,5 @@
 """Ball-arithmetic (Arb via python-flint) check of the numerical constants used in Section 6 of the
-paper (the wheel, Lemma 6.1; the square and hexagonal tilings, Propositions 6.5 and 6.6).  Every printed
+paper (the wheel, Proposition 6.3; the square and hexagonal tilings, Propositions 6.5 and 6.6).  Every printed
 inequality is certified for all points of the balls (Arb comparisons are rigorous).  Run: python3 constants.py
 """
 from flint import arb, ctx

@@ -1,0 +1,186 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Tur\'an's lemma with small exceptional sets: partial results on a question of Nazarov},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{propositionE}{Proposition E}
+\newtheorem*{problemQ}{Problem Q}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\arccosh}{arcosh}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\allowdisplaybreaks
+\raggedbottom
+
+\begin{document}
+
+\title[Tur\'an's lemma with small exceptional sets]{Tur\'an's lemma with small exceptional sets:\\ partial results on a question of Nazarov}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A05; Secondary 41A17, 30D15}
+\keywords{Tur\'an's lemma, exponential sums, Remez inequality, Nazarov's inequality, exceptional sets of small measure}
+
+\begin{abstract}
+Let $E$ be a measurable subset of $I=[0,1]$. F.~Nazarov asked whether there is a function $B(x)\to0$ as $x\to0$ such that every exponential sum $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ with real frequencies satisfies $\max_{I\setminus E}|P|\ge e^{-B(|E|)n-o(n)}\max_I|P|$. Nazarov's form of Tur\'an's lemma gives such an inequality with a function $B$ that stays bounded but does not tend to $0$, and Chebyshev polynomials show that $B(x)\ge\log\frac{1+\sqrt x}{1-\sqrt x}$ is necessary. The question remains open. We prove the inequality for several classes of exponential sums. If the spread $\Lambda$ of the frequencies satisfies $\Lambda|E|=o(n)$, then $B(x)=7.2\sqrt x$ suffices; more precisely, the ratio of the two maxima is at most $\exp\{7.2\max\{\sqrt x,(\Lambda x/(n-1))^{1/3}\}(n-1)\}$ for $|E|\le x$ whenever this maximum is at most $\frac12$. If $\Lambda\le\kappa(n-1)$, the optimal exponential rate tends to $\log\frac{1+\sqrt x}{1-\sqrt x}$ as $\kappa\to0$, the rate of Chebyshev polynomials. We also prove the inequality for sums of any fixed number of such polynomial-like clusters of frequencies at arbitrary positions, and for arbitrarily many clusters of bounded size placed along an arithmetic progression with arbitrary step. The question is equivalent to an $L^2$ inequality. Two further cases follow from results in the literature: frequencies in a lattice $\omega\Z$ with $\omega\ge2\pi$, via Nazarov's complete Tur\'an lemma on the circle, and, assuming an extrapolation inequality from a recent preprint, sets $E$ with a bounded number of components. We describe what remains open: unboundedly many large clusters at comparable separations.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:question}
+Around 2008, F.~Nazarov's web page of unsolved problems (``Here are some problems I tried but could not solve'') contained the following question \cite{NP}. We quote it verbatim, with spelling and spacing as in the original; the formulas, set in bold face there, are typeset in \TeX.
+\begin{quote}
+\textbf{6) Variant of Turan's lemma}\\
+Let $I=[0,1]$. Let $E$ be a measurable subset of $I$ of very small measure. Does there exist a function $B(x)$ tending to $0$ as $x$ tends to $0$ such that for any exponential polynomial $P(t)=\sum_{1\le k\le n}\exp(i\rho_{k}t)$, which is a linear combination of $n$ arbitrary purely imaginary exponents ($\rho_{k}$belong to $\mathbf R$), the maximum of $|P|$ over the complement of $E$ in $I$ is at least $e^{-B(|E|)n+o(n)}$ times the maximum over the entire $I$?
+\end{quote}
+This is problem~6 (anchor \texttt{pr6}) of the page \texttt{http://www.math.wisc.edu/\~{}nazarov/unsolvedbody.html}. We used the capture of 28 August 2008 in the Internet Archive; the captures of 2 September 2006 and 16 June 2010 have the same text.
+
+For $n\ge1$ let $\cE_n$ be the set of exponential sums $P(t)=\sum_{k=1}^nc_ke^{i\lambda_kt}$ with $c_k\in\CC$ and $\lambda_k\in\R$; these are the linear combinations in the question. After merging equal frequencies and discarding zero coefficients, the remaining frequencies are the \emph{active} frequencies of $P$; we write $n(P)$ for their number and $\Lambda(P)$ for their \emph{spread}, the difference between the largest and the smallest active frequency ($\Lambda(P)=0$ if $n(P)\le1$). Thus $P\in\cE_n$ if and only if $n(P)\le n$. We write $|E|$ for Lebesgue measure and $I=[0,1]$. Since $I\setminus E$ need not be closed, maxima over it are understood as suprema. We read the question as follows.
+
+\begin{problemQ}
+Do there exist $x_0\in(0,1]$, a function $B\colon(0,x_0)\to[0,\infty)$ with $B(x)\to0$ as $x\to0$, and numbers $\eps_n\ge0$ with $\eps_n=o(n)$, such that
+\begin{equation}\label{eq:Q}
+\sup_{I\setminus E}|P|\ \ge\ e^{-B(|E|)\,n-\eps_n}\,\sup_I|P|
+\end{equation}
+for all $n\ge1$, all $P\in\cE_n$ and all measurable $E\subset I$ with $0<|E|<x_0$?
+\end{problemQ}
+
+Here ``very small measure'' becomes $|E|<x_0$, and the term $o(n)$ becomes a sequence $\eps_n$ that does not depend on $P$ or $E$. (If $|E|=0$, then $I\setminus E$ is dense and both sides of~\eqref{eq:Q} coincide.) If $\mathcal K$ is a class of pairs $(P,E)$, we say that \emph{Problem~Q holds on $\mathcal K$} if~\eqref{eq:Q} holds for all pairs in $\mathcal K$ with $0<|E|<x_0$, for some $x_0$, $B$ and $\eps_n$ as above.
+
+Problem~Q can be restated in terms of an extremal function. For $0\le x<1$ let
+\[
+M_n(x)=\sup\Bigl\{\frac{\sup_I|P|}{\sup_{I\setminus E}|P|}:\ P\in\cE_n\setminus\{0\},\ E\subset I\text{ measurable},\ |E|\le x\Bigr\},\qquad \beta(x)=\limsup_{n\to\infty}\frac1n\log M_n(x).
+\]
+By Lemma~\ref{lem:NT} below, $M_n(x)\le(A/(1-x))^{n-1}<\infty$ with an absolute constant $A$, so $\beta(x)\le\log\frac{A}{1-x}$.
+
+\begin{lemma}\label{lem:beta}
+Problem~Q has a positive answer if and only if $\beta(x)\to0$ as $x\to0$.
+\end{lemma}
+
+The proof is in Section~\ref{sec:E}. For $\kappa>0$ we also use the extremal function $M_n(x;\kappa)$, defined in the same way with the additional condition $\Lambda(P)\le\kappa(n-1)$.
+
+\subsection{Origin of the question}\label{sec:origin}
+Nazarov's paper \cite{Na00} proves a ``complete'' Tur\'an lemma for trigonometric polynomials on the unit circle. Its preprint version, dated 1995 on his list of preprints, states the main aim as follows \cite{Na95}: for every $0\le q\le2$, every trigonometric polynomial $p$ with $n$ terms and every measurable $E\subset\T$ with $\mu(E)\ge\frac13$,
+\begin{equation}\label{eq:star}
+\|p\|_{L^q(\T)}\le e^{A(n-1)\mu(\T\setminus E)}\|p\|_{L^q(E)},
+\end{equation}
+with an absolute constant $A$, where $\mu$ is the normalized Haar measure, $\|f\|_{L^q(H)}=(\int_H|f|^q\dd\mu)^{1/q}$ and $\|f\|_{L^0(H)}=\exp\int_H\log|f|\dd\mu$. Its concluding remarks begin with the following paragraph, which we quote verbatim from the archived file \texttt{turan2.tex} (Internet Archive capture of 22 March 2023 of Nazarov's preprint directory):
+\begin{quote}
+First of all it should be noticed that the classical Turan lemma (as well as its generalization for ``small'' sets remain valid for exponential polynomials $p(t)=\sum_{k=1}^n c_ke^{i\lambda_kt}$ ($c_k\in\CC$, $\lambda_k\in\R$), no a priori separation condition being imposed on $\lambda$'s. So, for every interval $I\subset\R$, every measurable set $E\subset I$ and every $q\in [0,+\infty]$ we have again
+\[
+\|p\|_{L^q(I)}\le\left\{\frac {A\mu(I)}{\mu(E)}\right\}^{n-1}\|p\|_{L^q(E)}
+\]
+But the argumentation above uses the group structure on $\T$ very hard and I have no idea how to get the good estimate for arbitrary exponential polynomials and sets $E$ close to the whole interval $I$.
+\end{quote}
+With $E$ replaced by its complement and the $L^q$ norms by suprema, Problem~Q asks for this ``good estimate'' on the interval. We did not check whether the published version \cite{Na00} contains this remark.
+
+\subsection{What is known}\label{sec:known}
+Nazarov's form of Tur\'an's lemma (Lemma~\ref{lem:NT}) gives $\sup_I|P|\le(A|I|/|F|)^{n-1}\sup_F|P|$ for every measurable $F\subset I$ of positive measure. With $F=I\setminus E$ this is~\eqref{eq:Q} with $B(x)=\log\frac A{1-x}$, which does not tend to $0$. On the other hand, any admissible $B$ in Problem~Q satisfies
+\begin{equation}\label{eq:lowerB}
+B(x)\ge L(x):=\log\frac{1+\sqrt x}{1-\sqrt x}=2\artanh\sqrt x\ \ge\ 2\sqrt x,
+\end{equation}
+because of Chebyshev polynomials (Theorem~B below). On the circle, \eqref{eq:star} gives $B(x)=Ax$ for $L^q$ norms, $q\le2$. For the interval and arbitrary real frequencies we found no inequality with $B(0+)=0$ in the literature, apart from the conditional results of Section~\ref{sec:cond}; see Section~\ref{sec:related}.
+
+\subsection{Results}\label{sec:results}
+Our first result settles Problem~Q when the frequencies are not too spread out compared with $n/|E|$.
+
+\begin{theoremA}
+Let $n\ge2$, $P\in\cE_n$ with spread $\Lambda=\Lambda(P)$, $x>0$, and let $E\subset I$ be measurable with $|E|\le x$. If
+\[
+u:=\max\Bigl\{\sqrt x,\ \Bigl(\frac{\Lambda x}{n-1}\Bigr)^{1/3}\Bigr\}\le\frac12,
+\qquad\text{then}\qquad
+\sup_I|P|\le e^{7.2\,u\,(n-1)}\sup_{I\setminus E}|P|.
+\]
+\end{theoremA}
+
+Consequently (Corollary~\ref{cor:A}), Problem~Q holds on every class $\{\Lambda(P)\le K(n-1)\}$, with $B(x)=7.2\max\{\sqrt x,(Kx)^{1/3}\}$ and $\eps_n=0$, and on the pairs with $\Lambda(P)|E|\le\varphi(n)$ for any fixed $\varphi(n)=o(n)$, with $B(x)=7.2\sqrt x$. A counterexample to Problem~Q must therefore have $\Lambda(P)|E|\ge c(n-1)$ for some $c>0$; Remark~\ref{rem:window} gives a local version of this. The constant $7.2$ can be lowered to $5.94$ (Remark~\ref{rem:594}). In the polynomial-like regime we find the optimal rate.
+
+\begin{theoremB}
+Let $0<x<1$, $0<\kappa\le\frac14$ and $n\ge2$, and let $\rho_x=e^{L(x)}=\frac{1+\sqrt x}{1-\sqrt x}$. Then
+\[
+\tfrac12\rho_x^{\,n-1}\le T_{n-1}\Bigl(\frac{1+x}{1-x}\Bigr)\le M_n(x;\kappa)\le\exp\Bigl\{(n-1)\Bigl[\Bigl(1+\frac{\sqrt\kappa}{2\pi}\Bigr)L(x)+6.32\sqrt\kappa+1.17\kappa\Bigr]\Bigr\},
+\]
+where $T_{n-1}$ is the Chebyshev polynomial. In particular, as $\kappa\to0$, both $\liminf_n\frac1n\log M_n(x;\kappa)$ and $\limsup_n\frac1n\log M_n(x;\kappa)$ tend to $L(x)$.
+\end{theoremB}
+
+The lower bound gives~\eqref{eq:lowerB}. The rate $\rho_x$ is the sharp rate of Tur\'an's lemma for two intervals $J\subset I$ with $|I|=|J|/(1-x)$ in the same regime \cite[Theorem~A$'$]{Iv}: in the polynomial-like regime, a measurable exceptional set is asymptotically no worse than an interval at the end of $I$.
+
+The next two results allow frequencies that are spread out, provided they form clusters. A finite set $F\subset\R$ is a \emph{$\kappa$-cluster} if $\diam F\le\kappa(\#F-1)$. The active frequencies of every $P$ with $n(P)=n$ form a union of at most $n$ disjoint $0$-clusters (single points), so the following theorem with $m$ unrestricted would answer Problem~Q.
+
+\begin{theoremC}
+Let $m\ge1$ and $\kappa\in(0,1]$. There are $x_m>0$, $C_m\ge1$ and a function $B_m\colon(0,x_m]\to(0,\infty)$ with $B_m(x)\to0$ as $x\to0$, such that the following holds. Let $P$ be an exponential sum whose set of active frequencies is a disjoint union of at most $m$ nonempty $\kappa$-clusters, let $n=n(P)$, and let $E\subset I$ be measurable with $|E|\le x\le x_m$. Then
+\[
+\sup_I|P|\le C_m\,e^{B_m(x)\,n}\sup_{I\setminus E}|P|.
+\]
+\end{theoremC}
+
+The clusters may be at arbitrary positions. The proof gives $B_m(x)=O(x^{1/(3\cdot2^{m-1}m!)})$ and $C_m=e^{O(m^2)}$. For clusters of bounded size placed along an arithmetic progression, there is no restriction on their number.
+
+\begin{theoremD}
+Let $s_0\ge1$ be an integer, and let $\Lambda_0\ge0$ and $\kappa>0$. There are $x_9>0$, $C\ge1$ and $c>0$, depending only on $s_0$, $\Lambda_0$ and $\kappa$, such that the following holds with $B_9(x)=c\,x^{1/6}$. Let $D>0$, $m\ge1$, and $h_0,\dots,h_{m-1}\in\cE_{s_0}$ with all frequencies in $[0,\Lambda_0]$, and let
+\[
+P(t)=\sum_{j=0}^{m-1}e^{ijDt}h_j(t).
+\]
+Suppose that $n=n(P)\ge2$ and $m-1\le\kappa(n-1)$. Then $\sup_I|P|\le\sqrt{2mC}\,e^{B_9(x)(n-1)}\sup_{I\setminus E}|P|$ for every measurable $E\subset I$ with $|E|\le x\le x_9$.
+\end{theoremD}
+
+The step $D$ is arbitrary, and $m$ may be as large as $\kappa(n-1)+1$; the constants are explicit (Section~\ref{sec:D}) and grow like $e^{O(s_0+\Lambda_0)}$. Finally, Problem~Q is equivalent to an $L^2$ inequality.
+
+\begin{propositionE}
+\begin{enumerate}
+\item[(a)] Let $x_0\in(0,1]$, $\varphi\colon(0,x_0)\to[0,\infty)$ with $\varphi(0+)=0$, and $\eta_n=o(n)$. If $\int_I|P|^2\le e^{2\varphi(|F|)n+2\eta_n}\int_{I\setminus F}|P|^2$ for all $n$, all $P\in\cE_n$ and all measurable $F\subset I$ with $0<|F|<x_0$, then Problem~Q holds with $B=\varphi$ and $\eps_n=\eta_n+\log\frac{\pi n}2$.
+\item[(b)] Conversely, if Problem~Q holds with $x_0$, $B$ and $\eps_n$, let $B^*(y)=\sup_{0<y'\le y}B(y')$. Then there are $\eta_n'=o(n)$ such that $\int_{I\setminus F}|P|^2\ge e^{-2B^*(2x)n-2\eta'_n}\int_I|P|^2$ for all $n$, all $P\in\cE_n$, all $x\in(0,\frac{x_0}2)$ and all measurable $F\subset I$ with $|F|\le x$.
+\end{enumerate}
+\end{propositionE}
+
+We also prove the following (Sections~\ref{sec:two}--\ref{sec:cond}).
+\begin{itemize}
+\item Two clusters at arbitrary distance: Problem~Q holds on sums of two $\kappa$-clusters ($\kappa\le1$) with $B(x)=O(x^{1/6})$ (Proposition~\ref{prop:P7} and Remark~\ref{rem:P7}). A polynomial-like cluster with one far outlier costs only a bounded factor (Proposition~\ref{prop:P6}). Both rest on a bound for the variation of the argument of an exponential sum (Lemma~\ref{lem:PV}) and on a lemma on the cancellation of two separated clusters (Lemma~\ref{lem:CC}).
+\item Clusters along a progression whose slow parts vary smoothly (Proposition~\ref{prop:P8} and Corollary~\ref{cor:P8}), and clusters of bounded size at arbitrary positions with comparable gaps (Proposition~\ref{prop:P10}).
+\item Conditional results (Section~\ref{sec:cond}): frequencies in a lattice $\omega\Z$ with $\omega\ge2\pi$, using~\eqref{eq:star} from \cite{Na00}; and, using an extrapolation inequality from the unrefereed preprint \cite{Zh}, sets $E$ that are intervals, or unions of a bounded number of intervals.
+\item An $L^0$ version holds for all exponential sums (Remark~\ref{rem:L0}), but it does not imply Problem~Q.
+\end{itemize}
+
+\subsection{What remains open}\label{sec:open}
+Problem~Q remains open. By the results above, a family of counterexamples must have $\Lambda(P)|E|\gtrsim n$; its frequencies cannot be covered by a bounded number of polynomial-like clusters; and it cannot consist of clusters of bounded size along an arithmetic progression or at comparable separations. The simplest open case is a sum of $m\asymp\sqrt n$ clusters of size $s\asymp\sqrt n$ along a progression with step $D$, where $s\gg\log(1/|E|)$ and $s/|E|\ll D\ll e^{Cs}$. Section~\ref{sec:gap} describes the gap, an $L^2$ concentration inequality that would close it in the progression case, and approaches that fail. Numerical experiments (Section~\ref{sec:num}) found no ratio much above the polynomial value $T_{n-1}(\frac{1+x}{1-x})$; they are evidence only.
+
+\subsection{Related work}\label{sec:related}
+Tur\'an's lemma goes back to \cite{Tu}. Nazarov \cite{Na93} proved it for measurable sets and arbitrary real frequencies (Lemma~\ref{lem:NT}), and \cite{Na00} proved the complete version~\eqref{eq:star} on the circle. Our proof of Theorem~A refines Case~1 of Nazarov's proof of \cite[Theorem~1.5]{Na93}, which combines Langer's lemma, the Hadamard factorization and a bound for the argument increment along vertical segments. We localize the factorization to a window around the maximum point and keep the Remez rate; the same mechanism gives the sharp constant for intervals in \cite{Iv}. Proposition~E uses Erd\'elyi's Nikolskii inequality on the whole interval \cite[Theorem~2.1.3]{Er}, whose constant comes from Denisov \cite{De}. Remez- and Nikolskii-type inequalities for sums of real exponentials, a different class, were obtained by Borwein and Erd\'elyi \cite{BE00}. A recent preprint of Friedland \cite{Fr} gives a modular proof of the measurable Tur\'an--Nazarov inequality with the exponent $n-1$; it states that no sharpness is claimed for the absolute constant in the base, and it does not give $B(0+)=0$. A recent preprint of Zhang \cite{Zh} proves an extrapolation bound with exponent $O(n\sqrt\delta)$ at distance $\delta$ from an interval; we use it only in Section~\ref{sec:cond}.
+
+As far as we can tell, Theorems~A--D, Theorem~\ref{thm:T1}, Lemmas~\ref{lem:PV}, \ref{lem:CC}, \ref{lem:S} and~\ref{lem:RF}, and Propositions~\ref{prop:P6}, \ref{prop:P7}, \ref{prop:P8}, \ref{prop:P10} and~\ref{prop:P5} are new. The lower bound in Theorem~B is classical. Proposition~E combines known ingredients, but we did not find it stated. Lemma~\ref{lem:W} is standard, Remark~\ref{rem:L0} is elementary, Proposition~\ref{prop:P3} is a routine consequence of~\eqref{eq:star}, and Proposition~\ref{prop:P4} is a reformulation of \cite[Theorem~1.1]{Zh}. Our search covered the works citing \cite{Na00} and \cite{BE00} in a bibliographic index, works mentioning \cite{Na93} in their full text, and recent preprints on Remez-, Tur\'an- and Nikolskii-type inequalities for exponential sums.
+
+%%NEXT%%
+
+\end{document}

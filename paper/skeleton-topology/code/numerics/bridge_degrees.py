@@ -1,4 +1,4 @@
-"""Numerical evidence, not a proof (Section 7.5 of the paper): degrees of the vertices of the skeleton that carry a
+"""Numerical evidence, not a proof (Section 9 of the paper): degrees of the vertices of the skeleton that carry a
 loop, on GEF samples computed with the Monte Carlo pipeline of the companion paper on neighbouring basins (imported
 read-only from paper/gef-basins/code/montecarlo).  By Theorem 1.4(d), a loop at a vertex of degree 3 forces an
 isthmus, i.e. a loop saddle.  Also counts loop saddles (tg[q,0] == tg[q,1]).

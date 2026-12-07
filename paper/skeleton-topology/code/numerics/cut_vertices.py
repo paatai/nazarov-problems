@@ -1,5 +1,5 @@
-"""Numerical evidence, not a proof (Section 8.4 of the paper): test of deg(m) - M(m) = number of loops at m
-(Question 8.1).  Uses the Monte Carlo pipeline of the companion paper on neighbouring basins (imported read-only from
+"""Numerical evidence, not a proof (Section 9 of the paper): test of deg(m) - M(m) = number of loops at m
+(Question 12.4 of the companion paper on neighbouring basins).  Uses the Monte Carlo pipeline of the companion paper on neighbouring basins (imported read-only from
 paper/gef-basins/code/montecarlo).  M(m) = number of distinct zeros reached by the descending separatrices of the
 saddles whose ascending separatrices end at m.
 usage: cut_vertices.py SEED0 NSEEDS WORKERS"""

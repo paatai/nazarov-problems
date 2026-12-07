@@ -1,7 +1,7 @@
 """Rigorous (Arb ball arithmetic via python-flint) verification for the triangular tiling, independent of
 cert_tilings.py: a different representation of the potential (a quotient of theta functions instead of
 Weierstrass sigma functions), different coordinates (maximum at the origin) and a different covering scheme.
-Section 6.4 of the paper.  Single-threaded.  Run: python3 cert_triangular_theta.py
+Section 6.5 of the paper (Proposition 6.8).  Single-threaded.  Run: python3 cert_triangular_theta.py
 
 Model.  T' = l'(Z + wZ), w = e^{i pi/3}, covolume 2pi/3;  T = (1+w)T' (index 3, covolume 2pi).
 G(z) = theta1(k' z | w) e^{(3/4) z^2} / ( theta1(k0 r z | w) e^{(1/4) r^2 z^2} ),  r = e^{-i pi/6},

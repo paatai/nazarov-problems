@@ -74,6 +74,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   **N136 SOLVED** (ω = Ω = 2/π³); blind B VALID ⇒ **N135 SOLVED** (20:53 PT): L_λ(W_α)/log²λ → 8/π³ for μ(α) = 2 (golden ratio). Corollary 5 (general
   polygons) conditional on Theorem 2′ (hostile only). Paper writer running (bc-4d6c1e6f…).
 
+## Eighth wave (launched 21:56 PT; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
+- weak-boundedness (P030-Q2 / N036, implications between four weak-boundedness conditions for CZOs on non-doubling measures): bc-4252a46c…
+- two-point-bellman (P120-Q4 / N209, is the two-point Bellman condition necessary for gradient inequalities on the cube?): bc-effeac0f…
+- dirichlet-convex (P006-Q3 / N137, discrete vs continuous Dirichlet kernels for convex domains, absolute constants): bc-a66e38ec…
+- random-sparse-zygmund (W001-Q5 / N233, uniform Zygmund-type inequality for random sparse spectra |A| = n^p): bc-ab8a98ee…
+
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
 (C(1) > 0?); basin-tails exact order; smooth backward uniqueness, general C^∞ case (ML∞); cww exact value; N087 optimal exponent (≤ 3 now);
@@ -81,7 +87,7 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
-2. More targets from the untargeted medium-tractability list as capacity allows (remaining e.g. N004, N031, N032, N104, N105, N163; N006, N022, N135, N152 launched as the seventh wave).
+2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; remaining e.g. N004, N031, N032, N104, N105, N140, N163).
 3. Cleanup pass of `problems/REVIEW_NOTES.md`; sync the problem sheets listed under Phases; rebuild all PDFs.
 4. Final (from ~Dec 8 morning): REPORT.md (problems checked, confirmed open, proved, failed), combined paper.pdf of all final papers
    (pdfunite), README refresh, final STATE.md.

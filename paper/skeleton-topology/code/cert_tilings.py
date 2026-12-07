@@ -1,12 +1,12 @@
 """Rigorous verification (Arb ball arithmetic via python-flint) for the tiling models of Section 6 of the paper:
 square tiling (cross-check of the analytic proof), hexagonal tiling (cross-check of the analytic proof) and
-triangular tiling (the computer-assisted part of Theorem 1.6(c)).  Single-threaded.
+triangular tiling (Proposition 6.8, the computer-assisted part of Theorem 1.6(c)).  Single-threaded.
 
 Model: L = c (Z + tau Z); zeros p_j (sum p_j = 0, one or two per cell), covol(L) = pi * #zeros per cell.
 f = prod_j sigma_L(z - p_j) is entire; U = log|f| - |z|^2/2 is L-periodic because the quasi-period map of
-Z + tau Z is eta(omega) = (pi / covol) conj(omega) for tau = i and tau = e^{i pi/3} (Lemma 6.3 of the paper; a
+Z + tau Z is eta(omega) = (pi / covol) conj(omega) for tau = i and tau = e^{i pi/3} (Lemma 6.7 of the paper; a
 numerical sanity check is printed below).  For tau = i, e^{i pi/3} with one zero per cell, U differs from the
-theta-function potential of Section 6.3 by a constant.  G = f'/f - conj z = sum_j zeta_L(z - p_j) - conj z, and
+theta-function potential of Section 6.4 by a constant.  G = f'/f - conj z = sum_j zeta_L(z - p_j) - conj z, and
 w = (f'/f)' = -sum_j wp_L(z - p_j); critical points of U are the zeros of G; maximum iff |w| < 1, saddle iff |w| > 1.
 
 Certificate over the closed fundamental triangle T enlarged by DELTA in every direction (T_delta):
@@ -16,7 +16,7 @@ Certificate over the closed fundamental triangle T enlarged by DELTA in every di
   * uniqueness boxes at the maximum and saddle vertices: sup |w - w(v)| < ||w(v)| - 1| from direct enclosures of w
     on sub-boxes, hence G is injective there (real derivative h -> w h - conj h stays invertible on averages);
   * every other box meeting T_delta: 0 not in G(box), or |G(centre)| > (sup_box |w| + 1) * halfdiag.
-usage: indep_weierstrass_cert.py [square|hex|tri|all]"""
+usage: cert_tilings.py [square|hex|tri|all]"""
 import math
 import sys
 from flint import arb, acb, ctx

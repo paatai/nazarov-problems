@@ -296,6 +296,168 @@ Applying this with $w=\lambda^j$, $j=0,\dots,n-1$, we obtain $g(X_1)\ge g(X_{\la
 For $\lambda=2$, $\theta=1$ and $\ell=s/2$, the points above are related to the example of Proposition~\ref{prop:dyadic}: $x_{I_k}=Y_{2^{k-1}}$, $x_{J_k}=Z_{2^k}$, and the midpoint of $x_{I_{k+1}}$ and $x_{J_k}$, which is $x_{I_k}-\frac12e(x_{I_k})$ by \eqref{eq:dyn}, equals $X_{2^k}$. Thus the example realizes the cycle of the proof with $\lambda=2$ by the dyadic dynamics, the two moves from $X_{2^k}$ to $Y_{2^{k-1}}$ being combined into one step in the direction $e$. With $\theta=1$ the points $Y_w$ lie on the boundary of $\Oh$, and with $\lambda=2$ the condition $\eta'>0$ means $\delta_1<4c/3$.
 \end{remark}
 
+\section{Thresholds \texorpdfstring{$L\ge K\,uv$}{L >= K uv}: proof of Theorem~\ref{thm:S}}\label{sec:S}
+
+Let $K>0$, $\delta,P,c>0$ and $0\le\delta_1<4c/K$, and suppose that $B\in\cW_K(\delta,P,c,\delta_1)$. Put
+\[
+\tau:=1-\frac{\delta_1K}{4c}\in(0,1],\qquad\eps:=\frac\tau2,\qquad\theta:=1-\frac\tau4,\qquad\lambda:=\frac1\theta,
+\]
+let $n$ be the least positive integer with $\lambda^n\ge4/\tau$, and let $\Lambda:=\lambda^n$,
+\[
+s_0:=\Lambda^{-2}\min\Bigl\{\eps(1-\eps)\delta,\ \frac{P^2}{2K^2}\Bigr\},\qquad L_0:=K\Lambda s_0.
+\]
+Fix $u_0>0$ and let $v_0:=s_0/u_0$. For $0\le k\le n$ and $A\in\R$ let
+\[
+(x_k,A):=\Bigl(\frac{\lambda^k\Lambda u_0}{\eps},\ \frac{\lambda^k\eps v_0}{\Lambda},\ \lambda^kL_0,\ A\Bigr),
+\]
+so that the first three coordinates do not depend on $A$, and let
+\[
+y:=\bigl(\Lambda u_0,\ \Lambda v_0,\ \eps L_0,\ \eps\theta\bigr),\qquad y_-:=\Bigl(0,\ \frac{(\Lambda^2-\eps^2)v_0}{(1-\eps)\Lambda},\ 0,\ 0\Bigr),\qquad y^*:=\Bigl(\frac{\Lambda^2u_0}{\eps},\ \eps v_0,\ \eps L_0,\ \eps\theta\Bigr).
+\]
+A direct computation gives
+\begin{equation}\label{eq:Sids}
+y=y_-+\eps\bigl((x_0,\theta)-y_-\bigr),\qquad(x_k,\theta/\lambda)=\lambda^{-1}(x_{k+1},\theta)\quad(0\le k<n),\qquad y^*=R_{\Lambda/\eps}\,y,
+\end{equation}
+and $y^*$ differs from $(x_n,\eps\theta)$ only in the third coordinate, which is $\eps L_0$ instead of $\Lambda L_0$.
+
+We check that the points used below lie in $\Oi$.
+\begin{itemize}
+\item[(i)] For $0\le k\le n$ and $0<A<1$, the point $(x_k,A)$ lies in $\Oi$ and in the gain region. Indeed, the product of its first two coordinates is $\lambda^{2k}s_0\le\Lambda^2s_0<\delta$, and its third coordinate $\lambda^kK\Lambda s_0$ is at least $K\lambda^{2k}s_0$, since $\lambda^k\le\Lambda$, and is less than $P\lambda^k\sqrt{s_0}$, since $K^2\Lambda^2s_0<P^2$.
+\item[(ii)] $y\in\Oi$ and $y^*\in\Oi$: the product of the first two coordinates of $y$ is $\Lambda^2s_0<\delta$, and $\eps L_0<K\Lambda s_0<P\Lambda\sqrt{s_0}$; and $y^*=R_{\Lambda/\eps}y$.
+\item[(iii)] $y_-+t((x_0,\theta)-y_-)\in\Oi$ for $0<t\le1$. This point is $(t\Lambda u_0/\eps,\ (1-t)v_-+t\eps v_0/\Lambda,\ tL_0,\ t\theta)$, where $v_->0$ is the second coordinate of $y_-$, so all its coordinates are positive and $t\theta<1$. The product of its first two coordinates is
+\[
+q(t)=\frac{t(1-t)(\Lambda^2-\eps^2)s_0}{\eps(1-\eps)}+t^2s_0\le\frac{\Lambda^2s_0}{4\eps(1-\eps)}+s_0\le\frac\delta4+\frac\delta4,
+\]
+because $\Lambda^2s_0\le\eps(1-\eps)\delta\le\delta/4$. Moreover $(tL_0)^2=t^2K^2\Lambda^2s_0<t^2P^2s_0\le P^2q(t)$.
+\item[(iv)] $t(x_{k+1},\theta)\in\Oi$ for $0<t\le1$ and $0\le k<n$, because multiplication by $t\in(0,1]$ maps $\Oi$ into itself: it multiplies $uv$ by $t^2$ and both $L$ and $\sqrt{uv}$ by $t$, and it decreases $A$.
+\end{itemize}
+
+Now we follow a cycle of moves from $y$ to $y^*$. By \eqref{eq:gsplit}, (iii) and the first identity in \eqref{eq:Sids}, $g(y)\ge g(x_0,\theta)$. For $0\le k<n$, the first inequality in \eqref{eq:gmoves} and (i) give
+\[
+g(x_k,\theta)\ge g(x_k,\theta/\lambda)+c\lambda^kL_0\,\theta\,(1-\lambda^{-1}),
+\]
+and \eqref{eq:gsplit} with $z=0$, (iv) and the second identity in \eqref{eq:Sids} give $g(x_k,\theta/\lambda)\ge g(x_{k+1},\theta)$. At the end, \eqref{eq:gmoves} gives
+\[
+g(x_n,\theta)\ge g(x_n,\eps\theta)+c\Lambda L_0\,\theta(1-\eps),\qquad g(x_n,\eps\theta)\ge g(y^*)-\frac{\delta_1(\Lambda^2-\eps^2)L_0^2}{2\Lambda^2s_0}.
+\]
+Summing, and using $(1-\lambda^{-1})\sum_{k=0}^{n-1}\lambda^k=(\Lambda-1)/\lambda$ and $L_0/(\Lambda^2s_0)=K/\Lambda$, we obtain $g(y)\ge g(y^*)+\eta$ with
+\[
+\eta=\Lambda L_0\Bigl[c\theta\Bigl(\frac{1-\Lambda^{-1}}{\lambda}+1-\eps\Bigr)-\frac{\delta_1K}2\Bigl(1-\frac{\eps^2}{\Lambda^2}\Bigr)\Bigr].
+\]
+Since $1/\lambda=\theta$ and $1/\Lambda\le\tau/4=1-\theta$, we have $(1-\Lambda^{-1})/\lambda\ge\theta^2$. With $1-\eps=1-\tau/2$ and $\delta_1K=4c(1-\tau)$ this gives
+\[
+\frac{\eta}{c\Lambda L_0}\ge\theta^3+\theta\Bigl(1-\frac\tau2\Bigr)-2(1-\tau)\ge2\Bigl(1-\frac{3\tau}4\Bigr)-2(1-\tau)=\frac\tau2>0,
+\]
+because $\theta^3=(1-\tau/4)^3\ge1-3\tau/4$ and $\theta(1-\tau/2)=1-3\tau/4+\tau^2/8$. Finally, $y^*$ is the point $y$ constructed with $u_0\Lambda/\eps$ in place of $u_0$, while $s_0$, $L_0$ and $\eta$ do not depend on $u_0$. Since $u_0>0$ was arbitrary, we can iterate the cycle: after $m$ cycles we get $g(y)\ge m\eta$, which contradicts $g\le1$ for large $m$. \qed
+
+\begin{remark}\label{rem:S}
+For $K=1$ Theorem~\ref{thm:S} gives $\delta_1<4c$. The cycle differs from that of Section~\ref{sec:proofA} as follows: the gain is collected at the points $x_0,\dots,x_n$, whose third coordinate decreases from $K\Lambda$ times to $K$ times the product of the first two, with a splitting towards $0$ after each step, and the loss in (d) is paid only once per cycle, at $x_n$. As $\tau\to0$ the gain and the loss per cycle, divided by $\Lambda L_0$, tend to $2c$ and $\delta_1K/2$, which explains the bound $4c/K$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:B}}\label{sec:B}
+
+Let $K\ge1$, $\delta,P,c>0$, $\delta_1\ge0$, and suppose that $B\in\cWb_K(\delta,P,c,\delta_1)$. We first derive a recursive inequality that holds for a family of parameters, and then choose the parameters.
+
+\subsection{A recursive inequality}\label{sec:recursion}
+Let $d\ge1$ be an integer and $\lambda\in(\frac12,2)$, and put $q:=(2-\lambda)(2-1/\lambda)$; then $0<q=5-2(\lambda+1/\lambda)\le1$. We call the pair $(d,\lambda)$ admissible if $4^dq>1$ and
+\[
+a_E:=\frac{(K-1)(2^d-\frac12)}{4^dq-1}\le\frac12.
+\]
+For an admissible pair put
+\[
+\alpha:=\tfrac12+a_E\in[\tfrac12,1],\qquad a:=\tfrac12\bigl(1-2^{-d}\alpha\bigr)\in[\tfrac14,\tfrac12),\qquad\kappa:=2^{d+1}(2-\lambda),
+\]
+let $\theta\in(0,1)$, and let $\sigma>0$ satisfy $2\cdot4^dq\sigma<\delta$ and $K^2\sigma<P^2q$. Consider the points
+\[
+X:=(1,\sigma,K\sigma,\theta),\qquad X':=(1,\sigma,K\sigma,(1-a)\theta),\qquad\bar X:=(1,\sigma,(K-a)\sigma,(1-a)\theta),
+\]
+\[
+Y_i:=2^i\bigl(2-\lambda,\ (2-1/\lambda)\sigma,\ (K-2a)\sigma,\ (1-2a)\theta\bigr),\qquad0\le i\le d,
+\]
+and $E:=Y_d=(u_E,v_E,L_E,A_E)$. Since $2^d(1-2a)=\alpha$,
+\begin{equation}\label{eq:E}
+u_E=\kappa/2,\qquad s_E:=u_Ev_E=4^dq\sigma,\qquad L_E=\bigl(2^d(K-1)+\alpha\bigr)\sigma,\qquad A_E=\alpha\theta.
+\end{equation}
+Finally let
+\[
+E':=(u_E,v_E,L_E,\theta/2),\qquad\bar E:=(u_E,v_E,K\sigma/2,\theta/2),\qquad E_R:=(0,\,2v_E-\sigma/\kappa,\,0,\,0).
+\]
+A direct computation, using $u_E=\kappa/2$ for the last identity, gives
+\begin{equation}\label{eq:Bids}
+\bar X=\tfrac12\bigl(R_\lambda X+Y_0\bigr),\qquad Y_i=\tfrac12Y_{i+1}\quad(0\le i<d),\qquad\bar E=\tfrac12\bigl(R_\kappa X+E_R\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:Bmembership}
+\textup{(i)} The points $X,X',\bar X,E'$ and $Y_i$, $0\le i\le d$, belong to $\Oi$.
+\textup{(ii)} The closed segment $[R_\lambda X,Y_0]$ lies in $\Oi$.
+\textup{(iii)} $E_R+t(R_\kappa X-E_R)\in\Oi$ for $0<t\le1$.
+\end{lemma}
+
+\begin{proof}
+(i) For $X$, $X'$ and $\bar X$, the product of the first two coordinates is $\sigma<s_E<\delta$, since $4^dq>1$, and the third coordinate is positive, because $a<1\le K$, and at most $K\sigma<P\sqrt\sigma$, because $K^2\sigma<P^2q\le P^2$. For $Y_i$ all coordinates are positive, since $\lambda\in(\frac12,2)$ and $2a<1\le K$; the product of the first two coordinates is $4^iq\sigma\le s_E<\delta$; the third coordinate is $2^i(K-2a)\sigma<2^iK\sigma<2^iP\sqrt{q\sigma}=P\sqrt{4^iq\sigma}$; and the last one is at most $2^d(1-2a)\theta=\alpha\theta<1$. Finally, $E'$ has the first three coordinates of $E$ and last coordinate $\theta/2$.
+
+(ii) The endpoints belong to $\Oi$ by (i), since $R_\lambda$ preserves $\Oi$. Along the segment, $u,v,L,A$ are convex combinations of positive numbers, $A<1$, and $L<P\sqrt{uv}$ because $(u,v,L)\mapsto P\sqrt{uv}-L$ is concave. The products of the first two coordinates of $R_\lambda X$, $Y_0$ and of the midpoint $\bar X$ are $\sigma$, $q\sigma$ and $\sigma$, so by Lemma~\ref{lem:products} the product is at most $2\sigma<\delta$ along the segment.
+
+(iii) For $0<t\le1$ the point is $(t\kappa,\ (1-t)(2v_E-\sigma/\kappa)+t\sigma/\kappa,\ tK\sigma,\ t\theta)$. Since $\kappa v_E=2s_E$ and $s_E>\sigma$, we have $2v_E-\sigma/\kappa=(4s_E-\sigma)/\kappa>0$; so all coordinates are positive and $t\theta<1$. The product of the first two coordinates is $t(1-t)(4s_E-\sigma)+t^2\sigma$, which is at least $t^2\sigma$ and at most $s_E+\sigma<2s_E<\delta$; and $(tK\sigma)^2<P^2t^2\sigma$ because $K^2\sigma<P^2$.
+\end{proof}
+
+By \eqref{eq:E} and the definition of $a_E$,
+\begin{equation}\label{eq:LE}
+L_E-\frac{K\sigma}2=\Bigl(\bigl(2^d-\tfrac12\bigr)(K-1)+a_E\Bigr)\sigma=a_E\,4^dq\sigma=a_Es_E\ge0.
+\end{equation}
+We now follow the moves, writing $g=B/u$ as in Section~\ref{sec:rescaling}.
+\begin{itemize}
+\item[(1)] The point $X$ lies in the gain region, since its third coordinate is $K$ times the product of its first two. By \eqref{eq:gmoves}, $g(X)\ge g(X')+cK\sigma\,a\theta$.
+\item[(2)] By \eqref{eq:gmoves}, $g(X')\ge g(\bar X)-\delta_1\bigl(K^2-(K-a)^2\bigr)\sigma^2/(2\sigma)=g(\bar X)-\delta_1a\sigma(K-a/2)$.
+\item[(3)] By \eqref{eq:gmid}, Lemma~\ref{lem:Bmembership}(ii) and \eqref{eq:Bids}, since $u(\bar X)=1$, $u(R_\lambda X)=\lambda$ and $u(Y_0)=2-\lambda$,
+\[
+g(\bar X)\ge\frac\lambda2\,g(R_\lambda X)+\frac{2-\lambda}2\,g(Y_0).
+\]
+\item[(4)] By \eqref{eq:gsplit} with $z=0$ and \eqref{eq:Bids}, $g(Y_i)\ge g(Y_{i+1})$ for $0\le i<d$; the points $tY_{i+1}$, $0<t\le1$, lie in $\Oi$ as in Section~\ref{sec:S}(iv). Hence $g(Y_0)\ge g(E)$.
+\item[(5)] By (b), $g(E)\ge g(E')$, since $A_E=\alpha\theta\ge\theta/2$. By \eqref{eq:gmoves} and \eqref{eq:LE},
+\[
+g(E')\ge g(\bar E)-\frac{\delta_1(L_E^2-K^2\sigma^2/4)}{2s_E}=g(\bar E)-\frac{\delta_1a_E}2\Bigl(L_E+\frac{K\sigma}2\Bigr)=g(\bar E)-\sigma\gamma_2,
+\]
+where $\gamma_2:=\delta_1a_E\bigl[(2^d(K-1)+\alpha)/2+K/4\bigr]$; the point $\bar E$ lies in $\Oi$ by Lemma~\ref{lem:Bmembership}(iii) with $t=\frac12$.
+\item[(6)] By \eqref{eq:gsplit}, Lemma~\ref{lem:Bmembership}(iii) and \eqref{eq:Bids}, $g(\bar E)\ge g(R_\kappa X)$.
+\end{itemize}
+Combining (1)--(6) we obtain
+\begin{equation}\label{eq:recursion}
+g(X)\ge\sigma\Gamma+\frac\lambda2\,g(R_\lambda X)+\frac{2-\lambda}2\,g(R_\kappa X),\qquad\Gamma:=a\bigl(cK\theta-\delta_1(K-a/2)\bigr)-\frac{2-\lambda}2\,\gamma_2.
+\end{equation}
+By Section~\ref{sec:rescaling}, \eqref{eq:recursion} also holds with $X$ replaced by $R_\mu X$ for every $\mu>0$, since $R_\mu R_\lambda=R_{\mu\lambda}$. Thus $\beta(\mu):=g(R_\mu X)\in[0,1]$ satisfies
+\[
+\beta(\mu)\ge\sigma\Gamma+\frac\lambda2\,\beta(\lambda\mu)+\frac{2-\lambda}2\,\beta(\kappa\mu)\qquad\text{for all }\mu>0.
+\]
+If $\Gamma>0$, then induction on $r$ gives $\beta(\mu)\ge r\sigma\Gamma$ for all $\mu>0$ and $r=0,1,2,\dots$, since $\frac\lambda2+\frac{2-\lambda}2=1$; this contradicts $\beta\le1$. Hence
+\begin{equation}\label{eq:Gamma}
+\Gamma\le0\qquad\text{for every admissible pair }(d,\lambda)\text{, every }\theta\in(0,1)\text{ and every admissible }\sigma.
+\end{equation}
+
+\subsection{Choice of the parameters}\label{sec:choice}
+We have $\Gamma=acK\theta-\delta_1D(d,\lambda)$ with
+\[
+D(d,\lambda):=a\Bigl(K-\frac a2\Bigr)+\frac{2-\lambda}2\,a_E\Bigl(\frac{2^d(K-1)+\alpha}2+\frac K4\Bigr)>0.
+\]
+By \eqref{eq:Gamma}, $\delta_1\ge c\theta aK/D(d,\lambda)$ for every $\theta<1$, so $\delta_1\ge c\rho(d,\lambda)$ with $\rho(d,\lambda):=aK/D(d,\lambda)$, for every admissible pair. We show that $\rho(d,\lambda_d)\to3K/(K+\frac12)^2$ as $d\to\infty$ for suitable admissible pairs $(d,\lambda_d)$. This gives $\delta_1\ge3Kc/(K+\frac12)^2$ and proves Theorem~\ref{thm:B}.
+
+Fix $t>2(K-1)$ with $t>0$. For $d$ with $2^d>t$ let $q_d:=t2^{-d}\in(0,1)$, and let $\lambda_d\in(1,2)$ be the solution of $(2-\lambda)(2-1/\lambda)=q_d$; it exists and is unique, since the left-hand side decreases continuously from $1$ to $0$ as $\lambda$ increases from $1$ to $2$. Then $4^dq_d=2^dt>1$ and
+\[
+a_E=\frac{(K-1)(2^d-\frac12)}{2^dt-1}\to\frac{K-1}t<\frac12,
+\]
+so $(d,\lambda_d)$ is admissible for large $d$. As $d\to\infty$ we have $q_d\to0$, $\lambda_d\to2$ and $(2-\lambda_d)/q_d=(2-1/\lambda_d)^{-1}\to\frac23$; hence $a\to\frac12$, $\alpha\to\frac12+(K-1)/t$,
+\[
+\frac{2-\lambda_d}2\,a_E\,\frac{2^d(K-1)}2=\frac{2-\lambda_d}{q_d}\cdot\frac{t\,a_E(K-1)}4\to\frac{(K-1)^2}6,
+\]
+and $\frac{2-\lambda_d}2a_E(\frac\alpha2+\frac K4)\to0$. Therefore
+\[
+D(d,\lambda_d)\to\frac12\Bigl(K-\frac14\Bigr)+\frac{(K-1)^2}6=\frac{(K+\frac12)^2}6\qquad\text{and}\qquad\rho(d,\lambda_d)\to\frac{3K}{(K+\frac12)^2}.\qquad\qed
+\]
+
+\begin{remark}\label{rem:B}
+For $K=1$ we have $a_E=0$ and $\rho(d,\lambda)=1/(1-a/2)\to\frac43$. The condition (b) is used only in step (5). Unlike the cycles of Sections~\ref{sec:A} and~\ref{sec:S}, the recursion \eqref{eq:recursion} keeps both endpoints of a splitting with two endpoints in $\Oi$.
+\end{remark}
+
 %%END-OF-BODY%%
 
 \subsection*{Acknowledgments}
