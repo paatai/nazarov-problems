@@ -89,10 +89,8 @@ def main():
 
     s = sum(kappa(j) for j in range(-4000, 4001))
     check("sum_j kappa(j) close to c_H", abs(s - cH) < 1e-6, (s, cH))
-    for j in range(2, 30):
-        k = max(abs(kappa(j)), abs(kappa(-j)))
-        if k > 1.0 / (32 * math.pi * (j - 1) ** 3) + 1e-15:
-            check(f"decay bound at |j|={j}", False, k)
+    worst = max(max(abs(kappa(j)), abs(kappa(-j))) * 32 * math.pi * (j - 1) ** 3 for j in range(2, 200))
+    check("|kappa(j)| <= 1/(32 pi (|j|-1)^3) for 2 <= |j| < 200", worst <= 1.0, worst)
     check("|kappa(+-1)| <= 1/2", max(abs(kappa(1)), abs(kappa(-1))) <= 0.5, (kappa(1), kappa(-1)))
 
     kap = {j: kappa(j) for j in range(-300, 301)}

@@ -1,6 +1,6 @@
 # AUDIT_paper_1 — paper/lattice-lebesgue (paper auditor 1 of 2)
 
-**Status (2026-12-07 16:14 UTC): DONE — verdict PASS WITH MINOR REVISIONS (required changes R1–R4, optional O1–O8).**
+**Status (2026-12-07 16:50 UTC): round 1 DONE (PASS WITH MINOR REVISIONS, R1–R4); re-review round 1 DONE — revisions applied correctly, rerun identical, build clean; NOT FINAL: required change R5 (Example O satisfies the conjecture by corner localisation, [Tr, pp. 107, 110]).**
 
 Paper audited: `paper/lattice-lebesgue/main.tex` / `main.pdf` (15 pp.), as committed at the start of this audit.
 
@@ -244,3 +244,130 @@ required changes are local: one missing hypothesis, one wrong sentence, two tabl
   "\bibitem[Po81]{Po} A.~N. Podkorytov, \emph{Summation of multiple Fourier series over polyhedra}, Vestnik Leningrad. Univ. Math.
   \textbf{13} (1981), 69--77. Cited after \cite{Tr}." and cite it in R4(a) as "an earlier paper of Podkorytov \cite{Po}"; also
   add \cite{Po} to "Corollary~\ref{cor:classes}(c) is known \cite{Be,NP,Tr}".
+
+## Re-review (round 1)
+
+Inputs: `REVISIONS.md` (round 1); revised `main.tex` (md5 38293c88…) and `main.pdf` (afced374…, 16 pp.); `code/example_o.py`
+(810721ea…) and `code/example_o.txt` (44d5f81f…), all as listed there. The pre-revision copy `/tmp/llp_main_before_rev.tex` is
+byte-identical to the audited commit 31f532a. The word diff contains exactly the changes listed in `REVISIONS.md`, and no others.
+
+**Verdict: NOT FINAL. One required change remains (R5 below).** All requested revisions are applied correctly, and the build and
+the numerics are in order. But the paper's claim that the conjecture is open for Example O is false: W_O coincides with the unit
+square near each corner of the square, and localisation at a corner, which is Travaglini's (1993) argument, gives
+L_N(W_O) ≳ ln²N. I missed this in round 1: I checked Travaglini's vertex localisation only as the credit for Theorem 1.7. The
+coordinator's ledger (`targets/lattice-lebesgue/AUDIT.md`, commit e7addc5) records the same claim from constructor B as
+unaudited and defers finalisation. The argument below confirms the claim independently.
+
+### (1) My requests
+
+| request | where (revised `main.tex`) | result |
+|---|---|---|
+| R1 | Cor. 2.6, l. 252: "if $W$ is bounded, …" | applied as requested |
+| R2 | after Cor. 1.6, l. 142: "(H) is asserted only in the direction $\xi$; … it may fail in other directions." | applied as requested |
+| R3 | Table 1: 6.28 (N = 16, H(W_O)), 16.00 (N = 384, H(linear)) | applied; the whole table was recomputed (below) |
+| R4 | l. 85, l. 142, l. 178, new [Po81] | applied. l. 85: "… with integer vertices that contain the origin in their interior, the two-sided bound of order lnⁿN holds in every dimension; Travaglini [Tr, Theorem 1] attributes it to Podkorytov [Po] and gives another proof, in which the lower bound comes from Yudin's argument localised at a vertex", which is accurate ([Tr] p. 105 for the attribution, p. 107 for the localisation). [Po81] agrees with Li06's [P2] ("Vestnik Leningrad. Univ. Matem. 1 (1980), 51–59; English translation in Vestnik Leningrad Univ. Math. 13 (1981), 69–77") and with Travaglini's [14]. |
+| O1 | last column of Table 1 with three decimals; l. 592 | applied; values correct (below) |
+| O4 | proof of Cor. 1.6(b), l. 476 | applied as suggested |
+| O5 | §8 Reading: "about 2.16 ln N for N ≥ 64" | correct: H(W_O)/ln N = 2.166, 2.155, 2.155, 2.156 for N = 64, …, 384, and lies in [2.155, 2.267] for all N in the table |
+| O6 | l. 142: "(neither convex nor connected)" | applied, but the phrase can be read as saying that the polygons are non-convex and disconnected; see O9 |
+| O7 | abstract: "(for polygons the bound is known)" | applied |
+| O8 | [Po81]; \cite{Po} in §1.5 | applied |
+
+### (2) Audit 2's changes
+
+- **Table 1 (grid factor 8 for all N, single rounding).** Every entry equals the single rounding of the 4-decimal values in
+  `code/example_o.txt`. For the two-decimal columns this is the code's own "Table 1 rows" block. For the last column, 1.1127,
+  1.0123, 0.9532, 0.9528, 1.0038 and 1.0430 give 1.113, 1.012, 0.953, 0.953, 1.004 and 1.043. No 4-decimal value ends in 5, so
+  there is no double rounding. New rows N = 256 and 384: 10.49, 30.87, 26.22 and 11.57, 36.93, 29.58, as stated in `REVISIONS.md`.
+- **Method paragraph.** (i) "For the square the grid values differ from the exact values ‖{0,…,N}‖² by less than 0.004": checked
+  independently (`code_audit1/rereview1_checks.py`, one-dimensional products, exact norms by Gauss–Legendre). The grid values
+  reproduce the table's square column, and the errors are −0.00156, +0.00061, +0.00086, −0.00015, −0.00206, −0.00352. (ii)
+  "0.04 % at N = 64 and 0.02 % at N = 128" (f = 4 against f = 8, W_O): still printed by the code (3.67e−4, 1.70e−4). (iii) ‖Q₈‖ =
+  3.3576 exact, 3.3550 at M = 256, 3.3575 at M = 1024: checked independently (3.35763, 3.35500, 3.35747). Two of these numbers,
+  the square errors and the M = 256 value, are not printed by the current `code/example_o.py` (see O10).
+- **Single-point paragraph.** The code gives minima 0.24524 (M = 1024) and 0.24512 (M = 2048) for N = 8, and 0.24818 and 0.24802
+  for N = 12. So "doubling M changes the smallest increase by less than 0.0002", "0.245" and "0.248" are correct, and the
+  conclusion (a strict local minimum under single-point additions in this box, for N = 8, 12 only) is stated with the right scope.
+- **Reading paragraph against the new table.** The ratios 0.953–1.113 lie in "between 0.95 and 1.12". L_N(W_O) > L_N(square) for
+  every N. With the corrected digits the table's own increments are 2.49 → 3.75 (square) and 1.72 → 2.31 (linear), both
+  increasing, and 1.30, 1.43, 1.45, 1.49 for H(W_O), in "between 1.30 and 1.49". All consistent.
+- **Text changes.** Abstract, "For n ≥ 2 the conjecture is open.": correct. Rem. 6.2(a), "indeed with any ε < 1, since
+  d(N) = N^{o(1)}": correct, because Cor. 1.9(iii) needs p_N ≤ N^{1−ε} only for large N. Rem. 7.3, "So a proof of (Q*_2) along
+  these lines would have to show …": correctly hedged. §7.1, "… when such tips are the extreme points of W in every direction,
+  as for the set W_O below": correct by the proof of Lemma 7.1(c), u₋ = min_ν ξ·P_ν. [JS23]: Crossref confirms Adv. Pure Appl.
+  Math. 15 (2024), no. 3, 12–76, doi:10.21494/ISTE.OP.2024.1173. Its DOI is plain text, while the other entries are links (O11).
+  None of these changes introduces an error.
+
+### (3) Rerun of `code/example_o.py`
+
+The committed script, copied to `/tmp`, was run with OMP/OpenBLAS threads = 1 and bytecode writing disabled (numpy 2.5.5). It took
+2 min 59 s wall time and 2 min 32 s user time. The output is **byte-identical** to `code/example_o.txt` (md5 44d5f81f…).
+
+### (4) Build, PDF, metadata
+
+- Three `pdflatex` passes in `/tmp/llp_audit1/build_r1/`, all with exit code 0. The final log has no warnings, no undefined
+  references and no over- or underfull boxes.
+- The committed PDF has 16 pages, and the rebuild has the same size (478 063 bytes). They differ in 64 bytes, all inside the
+  CreationDate/ModDate strings and the /ID; the `pdftotext` outputs are identical.
+- Title, Author "Curated by Paata Ivanisvili", empty Creator and Producer, and no pdfTeX banner: all unchanged. The `\author`
+  line is unchanged. The required acknowledgment sentence is unchanged and is still the last line before the bibliography. It is
+  the only occurrence of such names in the source and the PDF text.
+- Hygiene: the working tree has `code/__pycache__/example_o.cpython-312.pyc`, created at 16:32 during the revision, not by this
+  audit. It is ignored by `.gitignore`, so it is not committed, but it can be deleted. STATUS.md still says 15 pp.
+
+### New finding: Example O satisfies the conjecture
+
+Since g is increasing with g(1) = 1/e, T₁ ⊂ [1, 2) × [½ − 1/e, ½ + 1/e]. By the rotation the same holds for T₂, T₃ and T₄, so
+with η = ½ − 1/e ≈ 0.132
+
+  W_O ∩ (1 − η, 1 + η)² = [0,1]² ∩ (1 − η, 1 + η)²,
+
+and likewise at the other three corners of the square.
+
+Take Φ = Φ₁ ⊗ Φ₁ with Φ₁ ∈ C_c^∞((1 − η, 1 + η)), Φ₁ = 1 near 1, and let φ₁ be the inverse Fourier transform of Φ₁. For λ ≥ 1
+and b ∈ R², the function ψ(x) = Σ_{m∈Z²} λ²φ(λ(x + m)) e(b·(x + m)), with φ = φ₁ ⊗ φ₁, has Fourier coefficients Φ((k − b)/λ)
+and ‖ψ‖_{L¹(T²)} ≤ ‖φ₁‖₁². Young's inequality and the coincidence above give
+
+  ‖Z² ∩ (λW_O + b)‖ ≥ ‖K₁‖₁‖K₂‖₁ / ‖φ₁‖₁²,  where K_j(t) = Σ_{k ≤ λ+b_j} Φ₁((k − b_j)/λ) e(kt).
+
+Summation by parts from the sharp end gives |K_j(t)| ≥ c/|t| for C/λ ≤ |t| ≤ ½. Hence ‖K_j‖₁ ≥ c′ ln λ − C′, and
+‖Z² ∩ (λW_O + b)‖ ≳ ln²λ, uniformly in b. This is Travaglini's localisation at a vertex ([Tr, p. 107], proof of Theorem 1).
+
+Travaglini also states the consequence himself ([Tr, p. 110], "More general Dirichlet kernels"). He calls a set "partially
+polygonal" if it coincides with an angle W̃ on a disc B(a, ε), and writes: "The Lebesgue constants of D_N range from log²(N) to
+N^{1/2} (see the proof of Theorem 1 and [18])". W_O is such a set, except for his normalisations (a closed set with the origin
+in the interior), which the argument does not use.
+
+Numerically, for a concrete Φ₁ (smooth, support (0.87, 1.13), equal to 1 on [0.95, 1.05]), ‖φ₁‖₁ = 1.495, and the explicit bound
+(‖K_N‖₁/‖φ₁‖₁)² is 0.72, 1.13, 2.04 and 3.72 at N = 16, 64, 384 and 4096. It grows like ln²N/(π‖φ₁‖₁)², since ‖K_N‖₁ increases by
+about 0.22 per doubling of N (`code_audit1/rereview1_checks.txt`). Theorem 1.2 and (Q*_2) are not affected. By the same
+argument, the set W = [0,1)ⁿ ∪ Z of Theorem 1.2(ii) cannot coincide with the cube near any of its corners, so the sets R
+violating (Q*_n) must have points near N times every corner of Q_N.
+
+### Remaining required change
+
+- **R5 (Example O is not an open case).** Minimal edits to the revised `main.tex`:
+  (a) Abstract: replace "The conjecture remains open for this set; numerically, its $L_N$ is close to $\ln^2N$ when
+  $16\le N\le384$." with "The conjecture nevertheless holds for this set, by localisation at a corner of the square, as in
+  Travaglini's work on partially polygonal sets."
+  (b) §1.4 (l. 174–175): retitle "The open case", e.g. as "Limits of the methods". Replace "Conjecture~\ref{conj:C} for this set
+  is open." with "The conjecture nevertheless holds for this set: near each corner of the square $W_O$ coincides with the
+  square, and localisation at a corner \cite[pp.~107, 110]{Tr} gives $L_N(W_O)\ge c\ln^2N$ (Section~\ref{sec:open})."
+  (c) §7: retitle in the same way. After Lemma 7.1, replace "Neither do Yudin's theorem, the polygon bounds or
+  \cite[Theorem~1.3]{Li} apply." with a statement and proof of the corner bound for W_O, as above.
+  (d) §9: delete Problem 9.1, whose answer is yes, or replace it by a set without a clean corner.
+  (e) §1.2: record Travaglini's remark on partially polygonal planar sets [Tr, p. 110] among the known results. In Rem. 5.4(b),
+  add to the second sentence that such domains and their closures have isolated corners, so they are partially polygonal in
+  Travaglini's sense and their bound is known in substance. What remains new there is the case Ω ⊂ W ⊂ Ω̄ with an arbitrary part
+  of the boundary, where lattice points on the edges can spoil the localisation.
+  (f) §1.6: replace "Section~\ref{sec:open} discusses the open case" with "Section~\ref{sec:open} discusses the limits of the
+  methods".
+  If constructor B's results are incorporated after their audits, as planned in `targets/lattice-lebesgue/AUDIT.md`, that
+  rewrite supersedes these texts. The "smallest open case" line of STATUS.md must change in either case.
+
+### Optional
+
+- **O9 (l. 142).** Replace "(neither convex nor connected)" with "(not necessarily convex or connected)".
+- **O10 (§8 Method; `code/`).** Have `example_o.py` print the square's exact values ‖{0,…,N}‖² and the M = 256 value of ‖Q₈‖,
+  or drop the M = 256 value. Both are now printed only by `code_audit1/rereview1_checks.py`.
+- **O11 ([JS23]).** Give the DOI as a link, like the other entries.

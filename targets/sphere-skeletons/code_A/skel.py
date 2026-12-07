@@ -211,31 +211,109 @@ def chart_candidates(A, c):
     return out
 
 
-def critical_points(A, rng, tries=8):
-    """All critical points of V on S^2 (union over random charts). Returns (X3, kind (+1 max, -1 saddle),
-    |R'|, ok); ok iff Poincare-Hopf holds and the last chart found nothing new."""
+def newton_from(A, x0, iters=80):
+    """Newton for conj(z) = R(z) in the chart centred at x0 (x0 -> z = 0)."""
+    N = A.shape[0]
+    Qr = rot_to_north(-x0)
+    a = to_plane(A @ Qr.T)
+    p = np.poly(a); dp = np.polyder(p)
+    Qp = np.trim_zeros(np.polysub(N * p, np.concatenate([dp, [0.0]])), 'f')
+    P = dp; dP_ = np.polyder(P); dQ_ = np.polyder(Qp)
+    z = 0j
+    for it in range(iters):
+        Pz = np.polyval(P, z); Qz = np.polyval(Qp, z)
+        R = Pz / Qz
+        Rp = (np.polyval(dP_, z) * Qz - Pz * np.polyval(dQ_, z)) / Qz**2
+        h = R - np.conj(z)
+        den = abs(Rp) ** 2 - 1
+        if abs(den) < 1e-14 or abs(z) > 10:
+            return None
+        delta = -(np.conj(h) + np.conj(Rp) * h) / den
+        if abs(delta) > 0.5:
+            delta *= 0.5 / abs(delta)
+        z = z + delta
+        if abs(delta) < 1e-15 * (1 + abs(z)):
+            break
+    Pz = np.polyval(P, z); Qz = np.polyval(Qp, z)
+    if abs(Pz / Qz - np.conj(z)) > 1e-10:
+        return None
+    Rp = (np.polyval(dP_, z) * Qz - Pz * np.polyval(dQ_, z)) / Qz**2
+    return to_sphere(np.array([z]))[0] @ Qr, abs(Rp)
+
+
+def winding_seeds(A, n=600, L=1.6):
+    """Centres of grid cells (two charts) around which grad V winds nontrivially."""
+    N = A.shape[0]
+    out = []
+    for c in (np.array([0, 0, 1.0]), np.array([0, 0, -1.0])):
+        Qr = rot_to_north(c)
+        a = to_plane(A @ Qr.T)
+        xs = np.linspace(-L, L, n + 1)
+        X, Y = np.meshgrid(xs, xs); Z = X + 1j * Y
+        G = np.zeros_like(Z)
+        for ai in a:
+            G += 1 / (Z - ai)
+        G = G - N * np.conj(Z) / (1 + abs(Z) ** 2)
+        ang = np.angle(np.conj(G))
+        d = lambda a1, a2: (a2 - a1 + np.pi) % (2 * np.pi) - np.pi
+        w = (d(ang[:-1, :-1], ang[:-1, 1:]) + d(ang[:-1, 1:], ang[1:, 1:]) + d(ang[1:, 1:], ang[1:, :-1])
+             + d(ang[1:, :-1], ang[:-1, :-1])) / (2 * np.pi)
+        for i, j in zip(*np.nonzero(np.round(w))):
+            zc = (xs[j] + xs[j + 1]) / 2 + 1j * (xs[i] + xs[i + 1]) / 2
+            out.append(to_sphere(np.array([zc]))[0] @ Qr)
+    return out
+
+
+def critical_points(A, rng, tries=4):
+    """All critical points of V on S^2: union over random charts of the algebraic candidates, then Newton
+    from midpoints of pairs of zeros and, if needed, from winding-number grid cells.  Returns
+    (X3, kind (+1 max, -1 saddle), |R'|, ok); ok iff Poincare-Hopf (#saddles - #maxima = N - 2) holds."""
     N = A.shape[0]
     found = []
-    stable = 0
+
+    def add(x, r):
+        if np.linalg.norm(field(x, A, 1.0)) > 1e-6 * (1 + 1 / np.min(np.linalg.norm(A - x, axis=1))):
+            return
+        if all(np.linalg.norm(x - y) > 1e-6 for y, _ in found):
+            found.append((x, r))
+
+    def check():
+        kinds = np.array([1 if r < 1 else -1 for _, r in found])
+        nmax = int((kinds == 1).sum()); nsad = len(found) - nmax
+        return nsad - nmax == N - 2 and nmax >= 1, kinds
+
     for attempt in range(tries):
         while True:
             c = rng.standard_normal(3); c /= np.linalg.norm(c)
             if np.min(np.linalg.norm(A - c, axis=1)) > 0.3:
                 break
-        new = 0
         for x, r in chart_candidates(A, c):
-            if np.linalg.norm(field(x, A, 1.0)) > 1e-7:
-                continue
-            if all(np.linalg.norm(x - y) > 1e-6 for y, _ in found):
-                found.append((x, r)); new += 1
-        kinds = np.array([1 if r < 1 else -1 for _, r in found])
-        nmax = int((kinds == 1).sum()); nsad = len(found) - nmax
-        if attempt >= 1 and new == 0 and nsad - nmax == N - 2 and nmax >= 1:
-            stable += 1
-            if stable >= 1:
-                X3 = np.array([x for x, _ in found])
-                return X3, kinds, np.array([r for _, r in found]), True
-    return None, None, None, False
+            add(x, r)
+        if attempt >= 1:
+            ok, kinds = check()
+            if ok:
+                break
+    ok, kinds = check()
+    if not ok:
+        for i in range(N):
+            for j in range(i):
+                m = A[i] + A[j]
+                if np.linalg.norm(m) < 1e-9:
+                    continue
+                res = newton_from(A, m / np.linalg.norm(m))
+                if res is not None:
+                    add(*res)
+        ok, kinds = check()
+    if not ok:
+        for x0 in winding_seeds(A):
+            res = newton_from(A, x0)
+            if res is not None:
+                add(*res)
+        ok, kinds = check()
+    if not ok:
+        return None, None, None, False
+    X3 = np.array([x for x, _ in found])
+    return X3, kinds, np.array([r for _, r in found]), True
 
 
 def hessian_dirs(s, A, h=1e-5):

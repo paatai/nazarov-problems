@@ -72,3 +72,8 @@ Theorem 1, Corollary 1.1, Theorem 4, Corollary 4.1(a), (b), (d), Theorem 5, Coro
 - Consequence for the paper (`paper/lattice-lebesgue/`, round-1 re-reviews running): finalization deferred until constructor B's results are
   verified and incorporated (its §7 presents Example O as open).
 
+## Independent confirmation of Corollary C2 (2026-12-07 08:47 PT)
+Paper audit 1's re-review (bc-97987381…) found, independently of constructor B, that Example O is not open: W_O coincides with the square near each
+corner (cusp half-width ≤ 1/e < ½), and Travaglini's vertex localisation (Colloq. Math. 65 (1993), pp. 107, 110) gives L_N(W_O) ≳ ln² N
+(checked by proof and numerically). Recorded as supporting evidence for C2; the formal verification is by hostile B and blind C.
+

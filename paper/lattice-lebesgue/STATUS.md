@@ -148,7 +148,8 @@ It computes:
 - the single-point additions to Q_N inside [−N/2, 3N/2)², N = 8, 12, grid factor 16.
 
 ## Status
-**Both paper audits PASS WITH MINOR REVISIONS; revised (round 1, see `REVISIONS.md`); re-reviews by both auditors running.**
+**Round-1 re-review by audit 1: one remaining required change R5 (Example O is not open). Version 2 needed (incorporating constructor B's
+localization results once verified); audit 2's re-review running.**
 - Current files: `main.tex` md5 38293c88191cf8805b9b7f0e569a432a, `main.pdf` md5 afced374dc7f58c5e618c9d3e11cc519 (16 pp.); `code/example_o.py`
   (now about 3 min single-threaded: grid factor 8 for all N, single-point checks at two grid sizes) and `code/example_o.txt` regenerated.
 
@@ -169,4 +170,10 @@ It computes:
   been read by both audits (hypothesis: origin in the interior; Theorem 1 attributed to Podkorytov).
 - 2026-12-07 08:35 PT: revision round 1 applied by the coordinator (all required changes of both audits, with the numerics rerun; optional changes
   except audit 1 O2, O3 and audit 2 O2, O8, O9); see `REVISIONS.md`. Re-reviews by both auditors launched.
+- 2026-12-07 08:47 PT: re-review by paper audit 1 (round 1): all round-1 revisions correct; `example_o.py` reproduces `example_o.txt` byte for byte; clean
+  build. **Required R5: Example O is not an open case** — the cusps have half-width ≤ 1/e < ½, so W_O coincides with the square near each corner,
+  and Travaglini's localisation at a vertex (Colloq. Math. 65 (1993), pp. 107 and 110, "partially polygonal" sets) gives L_N(W_O) ≳ ln² N uniformly
+  over translates (checked by proof and numerically). The abstract, §1.4, §7 and Problem 9.1 must change (texts and optional O9–O11 in
+  `AUDIT_paper_1.md`). This agrees with constructor B's Corollary C2 (`targets/lattice-lebesgue/constructor_B.md`, under audit). Plan: version 2
+  of the paper with the localization results (Lemma 1, Theorems C, C′, Corollaries C2–C4) once hostile B and blind C pass.
 
