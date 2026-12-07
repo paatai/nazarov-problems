@@ -9,7 +9,8 @@
   author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`); PDF Author "Curated by Paata Ivanisvili", Creator and
   Producer empty. Three or more pdflatex passes, with no warnings, no undefined references and no over- or underfull boxes;
   auxiliary files removed. The only mention of companies or software agents is the required last line before the
-  bibliography. `main.tex` 776 lines (md5 b6dc0a4b…), `main.pdf` md5 f1149cea….
+  bibliography. `main.tex` 778 lines (md5 ecc1437b…), `main.pdf` md5 15d16723… (revised version; audited version:
+  `main.tex` 776 lines, md5 b6dc0a4b…, `main.pdf` md5 f1149cea…, 15 pp.; changes listed in `REVISIONS.md`).
 - Written from `targets/exp-sum-zeros/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`, `blind_A.md`,
   `blind_B.md`). Fixes F1–F9 of `audit_hostile.md` are applied (list below).
 
@@ -18,7 +19,7 @@ Numbering as in the compiled paper. Theorems A–E in §1.3 summarize the result
 
 | Item | Statement | Status |
 |---|---|---|
-| §1 | problem, verbatim quotes, known results (Tijdeman, Voorhoeve, Nazarov's Lemma 4.2, Khovanskii–Yakovenko Theorem 2, Langer, Hayman's Theorem 7 with 0.025, Rahman–Stankiewicz), statements, novelty | — |
+| §1 | problem, verbatim quotes, known results (Tijdeman, Voorhoeve, Nazarov's Lemma 4.2, Khovanskii–Yakovenko Theorem 2, Langer, Hayman's Theorem 7 with 0.025, and 0.0359 from Hayman's deduction with Rahman–Stankiewicz's Theorem 6′), statements, novelty | — |
 | Lemma 2.1, Lemma 2.2 | zeros of order ≤ m−1 for m distinct frequencies; every p ∈ 𝓔_n uses n distinct frequencies of the closed unit disc; (P) ⟺ (P′) with the same δ | elementary |
 | Prop. 2.3 | n = 2: N_p(D) ≤ ⌈2r/π⌉, attained by sin z; (P) for n = 2 iff δ ≤ π/2 | KNOWN (elementary); verified list |
 | Cor. 2.4, Ex. 2.5 | collinear spectra: (P′) with δ = π/2 via Langer's lemma, sharp | KNOWN (Langer; Nazarov Lemma 1.3); verified list |
@@ -26,30 +27,36 @@ Numbering as in the compiled paper. Theorems A–E in §1.3 summarize the result
 | Lemmas 3.1–3.2, Thm. 3.3, Remark 3.5 | Turán's lemma and its interval version; N ≤ g(K)(n−1) + C_K r for all K > 1; K = 6 gives Nazarov's 4(n−1)+7r; two slips in Nazarov's proof of Lemma 4.2; Voorhoeve's 2(n−1)+(4/π)r is better at ε = 1 | KNOWN argument (Nazarov), re-optimised; verified list (F3) |
 | Cor. 3.4 = Thm. D | N ≤ (1+ε)(n−1) + C(ε)r; (P) for l ≥ εn with δ(ε) | routine, not found stated; verified list (credit to Nazarov's argument) |
 | Lemmas 4.1, 4.2, Thm. 4.3 = Thm. E, Remark 4.4, Lemmas 4.5, 4.6 | Newton–Hermite; HCIZ for complex arguments; zero criterion Φ_Λ(x) = 0; factorisation p = C∏(w−a_j)g(w); Weingarten second moments, Lipschitz constant 2√n s | HCIZ classical; criterion new as a stated tool as far as we can tell; verified list (F5) |
-| Lemmas 5.1–5.2, Thm. 5.3, Cor. 5.4 = Thm. A | RMS spread ≤ 0.26 ⟹ no p ∈ 𝓔_n vanishes on the n points; every open disc of radius 0.26 has ≤ n−1 zeros (Hayman: 0.025) | NEW as far as we can tell; verified list; constants in `code/concentration_constants.txt` |
-| Cor. 5.5 | further zero after n−1 zeros; 0.26 n/√(n−1) after an (n−1)-fold zero; N = n−1 in D(ā, 0.24√n) if s_a ≤ 0.1 | immediate from Thm. 5.3; **beyond the verified list** |
-| Prop. 5.6 | Cor. 5.4 for Hayman's quasi-polynomials (divided-difference approximation + Hurwitz) | audit fix F4; **beyond the verified list** |
-| Prop. 5.7, Thm. 5.8 | SU(n) log-Sobolev constant 2/n ⟹ radius 0.3358 in Thm. 5.3, Cor. 5.4 and Cor. 5.5 | NEW as far as we can tell; **beyond the verified list**; `code/sun_constants.txt` |
-| Thm. 6.1 = Thm. B(a), (b) | (n−1)-fold zero: (i) Hermite–Genocchi form p(a+u) = C u^{n−1} E e^{iu⟨t,λ⟩}; (ii) (n−1)+eR in D(a,R); (iii) no other zero in D(a, 0.29√n) for n ≥ 64 | (i) KNOWN (F6); (ii), (iii) NEW as far as we can tell; verified list; `code/contour_constants.txt` |
-| Remark 6.2 | (1) 0.29√n for all n ≥ 2 (F(3) < 0.343, F decreasing; n = 2 by Prop. 2.3); (2) 0.26 n/√(n−1) and 0.3358 n/√(n−1); (3) (P′) with δ = 1/(2e) for discs containing a | **beyond the verified list** (immediate consequences) |
+| Lemmas 5.1–5.2, Thm. 5.3, Cor. 5.4 = Thm. A | RMS spread ≤ 0.26 ⟹ no p ∈ 𝓔_n vanishes on the n points; every open disc of radius 0.26 has ≤ n−1 zeros (Hayman: 0.025; 0.0359 with Rahman–Stankiewicz) | NEW as far as we can tell; verified list; constants in `code/concentration_constants.txt` |
+| Cor. 5.5 | further zero after n−1 zeros; 0.26 n/√(n−1) after an (n−1)-fold zero; N = n−1 in D(ā, 0.24√n) if s_a ≤ 0.1 | immediate from Thm. 5.3; **beyond the verified list**, checked by both paper audits |
+| Prop. 5.6 | Cor. 5.4 for Hayman's quasi-polynomials (divided-difference approximation + Hurwitz) | audit fix F4; **beyond the verified list**, blind-checked by paper audit 1 |
+| Prop. 5.7, Thm. 5.8 | SU(n) log-Sobolev constant 2/n ⟹ for s(x) ≤ 0.3358, \|e^{−in x̄ λ̄}Φ_Λ(x) − 1\| < 0.99978, so \|Φ_Λ(x)\| > 2.2·10⁻⁴\|e^{in x̄ λ̄}\|; radius 0.3358 in the second statement of Thm. 5.3, in Cor. 5.4 and in the displayed inequality of Cor. 5.5 (statement reworded after paper audit 2, R1) | NEW as far as we can tell; **beyond the verified list**, blind-checked by paper audit 1; `code/sun_constants.txt` |
+| Thm. 6.1 = Thm. B(a), and Thm. B(b) for n ≥ 64 | (n−1)-fold zero: (i) Hermite–Genocchi form p(a+u) = C u^{n−1} E e^{iu⟨t,λ⟩}; (ii) (n−1)+eR in D(a,R); (iii) for n ≥ 64, \|e^{−iuλ̄}φ(u) − 1\| < 0.0755 and no other zero in D(a, 0.29√n) | (i) KNOWN (F6); (ii), (iii) NEW as far as we can tell; verified list; `code/contour_constants.txt` |
+| Remark 6.2 | (1) 0.29√n for all n ≥ 2 (F(n) ≤ F(3) < 0.343, F decreasing; n = 2 by Prop. 2.3) = Thm. B(b) for 2 ≤ n ≤ 63; (2) 0.26 n/√(n−1) and 0.3358 n/√(n−1) (so Thm. 5.8 gives Thm. B(b) with a larger radius); (3) (P′) with δ = 1/(2e) for discs containing a | **beyond the verified list** (immediate consequences); (1) blind-checked by paper audit 2 |
 | Thm. 6.3 = Thm. B(c) | no other zero in D(a, n/40) for n ≥ 117 (saddle point, Bromwich integral, monotone margin m(n), m(116) < 0 < m(117)) | NEW as far as we can tell; verified list (F2); `code/saddle_margin.txt` |
 | Remark 6.4 | order n sharp: two-point spectrum {±1}, φ = Bessel function, first zero j_{(n−1)/2,1} = n/2 + O(n^{1/3}), Hurwitz | verified list |
 | Thm. 7.1(a), Cor. 7.2 = Thm. C | s_a ≤ 0.1 ⟹ N(D(ā,R)) ≤ (n−1)+eR+0.28 (0.13 if s_a ≤ 0.05); (P′) with δ = 0.1535 for discs with \|z_0−ā\| ≤ r | NEW as far as we can tell; verified list |
-| Thm. 7.1(b) | constant 0.0904 in place of 0.28 | **beyond the verified list** |
-| remark after Thm. 7.1 | s_a ≤ 0.26 ⟹ +3.06 | **beyond the verified list** (same proof; `code/concentration_constants.txt`) |
-| Prop. 8.1, (8.2), Question 8.2 | (P′) ⟺ linear bound for radii 1 ≤ r ≤ εn; uniform excess in unit discs (disc case of the Khovanskii–Yakovenko §3.4 question) is open; positive answer to Question 8.2 ⟹ (8.2); lower bound for max\|g\| would answer Question 8.2 when g ≢ 0 | proofs written for the paper; **beyond the verified list** |
+| Thm. 7.1(b) | constant 0.0904 in place of 0.28 | **beyond the verified list**, blind-checked by paper audit 2 |
+| remark after Thm. 7.1 | s_a ≤ 0.26 ⟹ +3.06 | **beyond the verified list**, checked by both paper audits (same proof; `code/concentration_constants.txt`) |
+| Prop. 8.1, (8.2), Question 8.2 | (P′) ⟺ linear bound for radii 1 ≤ r ≤ εn; uniform excess in unit discs (disc case of the Khovanskii–Yakovenko §3.4 question) is open; positive answer to Question 8.2 ⟹ (8.2); the strengthened version (s_a ≤ r, K(r+R)) is equivalent to (P); lower bound for max\|g\| would answer Question 8.2 when g ≢ 0 (\|g(0)\| bounded below for s_a ≤ 0.3358) | proofs written for the paper; **beyond the verified list**, blind-checked by paper audit 2 |
 | §8.1 | ρ_2 = π/2, ρ_n ≥ 0.26 (0.3358), ρ_3 ≤ 1.8498, ρ_4 ≤ π/√2; expectation that the two-point spectrum is extremal | observations, not used in proofs (F9); `code/evidence_checks.txt` |
 | §9 | list of scripts | — |
 
 ## Statements beyond the verified list
-Complete proofs are in the paper; these need a blind check by the paper audits:
+Complete proofs are in the paper. Both paper audits checked all six items and found them correct; each item except 5 was
+also blind-checked, i.e. derived independently by one audit before it read the paper's proof:
 1. Theorem 5.8 with Proposition 5.7 (radius 0.3358; SU(n) log-Sobolev inequality with constant 2/n, Herbst, Poincaré;
-   B(0.3358) < 0.99978).
-2. Theorem 7.1(b) (cluster constant 0.0904).
-3. Proposition 5.6 (Hayman's quasi-polynomials; audit fix F4).
-4. Remark 6.2(1) (0.29√n for all n ≥ 2).
-5. Corollary 5.5, Remark 6.2(2)–(3), the remark after Theorem 7.1 (+3.06 for s_a ≤ 0.26).
-6. Proposition 8.1, the implications from Question 8.2 to (8.2) and to (P), and the Jensen remark in §8.
+   B(0.3358) < 0.99978). Blind-checked by paper audit 1 (`AUDIT_paper_1.md`, derivation 2(a)). The statement of
+   Theorem 5.8 was reworded after paper audit 2 (R1): it now claims |Φ_Λ(x)| > 2.2·10⁻⁴|e^{in x̄ λ̄}| for s(x) ≤ 0.3358,
+   not the 0.127 of Theorem 5.3. Since the revision it is also cited after Theorem B, for the larger radius 0.3358 n/√(n−1).
+2. Theorem 7.1(b) (cluster constant 0.0904). Blind-checked by paper audit 2 (`AUDIT_paper_2.md` §4, 2(a)).
+3. Proposition 5.6 (Hayman's quasi-polynomials; audit fix F4). Blind-checked by paper audit 1 (derivation 2(b)).
+4. Remark 6.2(1) (0.29√n for all n ≥ 2). Blind-checked by paper audit 2 (§4, 2(b)). Since the revision, Theorem B(b) is
+   stated for every n ≥ 2 and rests on this remark for 2 ≤ n ≤ 63.
+5. Corollary 5.5, Remark 6.2(2)–(3), the remark after Theorem 7.1 (+3.06 for s_a ≤ 0.26). Checked by both audits.
+6. Proposition 8.1, the implications from Question 8.2 to (8.2) and to (P), and the Jensen remark in §8. Blind-checked by
+   paper audit 2 (§4, 2(c)). The sentence of §8 that limited the lower bound for |g(0)| to s_a ≤ 0.267 was corrected
+   to 0.3358 (audit 1, R1 = audit 2, R2).
 
 Omitted from the paper: radius 0.15n for n ≥ 120 (blind reconstruction B, not hostile-checked) and A6u (ℓ¹ criterion and
 ℓ¹ cluster bound, hostile-valid only).

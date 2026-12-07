@@ -1,0 +1,251 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\tD}{\widetilde{\mathcal{D}}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\area}{area}
+\raggedbottom
+
+\begin{document}
+
+\title[Lebesgue constants of polygons with irrational slopes]{On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B08, 42A05; Secondary 11J70, 11K60, 42B05}
+\keywords{Lebesgue constants, Dirichlet kernel, polygons, irrational slopes, sawtooth sums, continued fractions, irrationality exponent}
+
+\begin{abstract}
+Let $L_\lambda(W)$ be the Lebesgue constant of the Fourier partial sums over the dilated polygon $\lambda W$, that is, the $L^1$ norm on the torus of the Dirichlet kernel $\sum_{(m,n)\in\lambda W\cap\mathbb Z^2}e^{2\pi i(mt+ns)}$. Nazarov and Podkorytov asked whether $\lim_{\lambda\to\infty}L_\lambda(W)/\log^2\lambda$ can exist for a polygon with irrational slopes of sides, and whether the almost sure lower and upper limits $\omega\le\Omega$ of $I_\lambda(\alpha)/\log^2\lambda$ coincide, where $I_\lambda(\alpha)=\int_0^1|\sum_{0\le v\le\lambda}\{\alpha v\}e^{2\pi ivt}|\,dt$. We answer both questions in the affirmative. If $p_n/q_n$ are the convergents of an irrational number $\alpha$, $A_n$ is the largest of its first $n$ partial quotients and $q_n\le\lambda<q_{n+1}$, then
+\[
+I_\lambda(\alpha)=\frac{2}{\pi^3}\Bigl(\log^2\lambda-\log^2\frac{\lambda}{q_n}\Bigr)+O\bigl(\log\lambda\,(\log\log\lambda+\log(A_n+2))\bigr)
+\]
+with an absolute implied constant. Hence $I_\lambda(\alpha)/\log^2\lambda\to2/\pi^3$ whenever the irrationality exponent of $\alpha$ equals $2$, for example for the golden ratio and for almost every $\alpha$. So $\omega=\Omega=2/\pi^3$, and, together with a theorem of Nazarov and Podkorytov, the limit exists if and only if the irrationality exponent of $\alpha$ is $2$. For the triangle $W_\alpha=\{0\le v\le\alpha u\le\alpha\}$ this gives $L_\lambda(W_\alpha)/\log^2\lambda\to8/\pi^3$, and for a polygon with $s$ sides, no two of them parallel, whose $s'$ irrational slopes have irrationality exponent $2$, it gives $L_\lambda(W)/\log^2\lambda\to\frac{2}{\pi^3}(s+s')$. The main tool is an asymptotic formula for the $L^1$ norm of a sum of Dirichlet kernels centred at the points of a rational rotation.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Lebesgue constants for polygons}\label{sec:intro-polygons}
+For a compact set $W\subset\R^2$ and $\lambda>0$ let
+\[
+\cD_\lambda(t,s)=\sum_{(m,n)\in\lambda W\cap\Z^2}e(mt+ns),\qquad e(x)=e^{2\pi ix},
+\]
+be the Dirichlet kernel of the Fourier partial sums over the dilated set $\lambda W$ of functions on the torus, and let
+\[
+L_\lambda(W)=\iint_Q|\cD_\lambda(t,s)|\dd t\dd s,\qquad Q=[-\tfrac12,\tfrac12]^2,
+\]
+be the corresponding Lebesgue constant. The continuous analogue of $\cD_\lambda$ is $\tD_\lambda(t,s)=\iint_{\lambda W}e(xt+ys)\dd x\dd y$. Nazarov and Podkorytov \cite{NP} study the growth of $L_\lambda(W)$ for polygons $W$ that are closed and bounded but neither necessarily convex nor connected. In the introduction of \cite{NP} they recall (\S0, items 1)--3), lines 443--484) that $c(W)\log^2\lambda\le L_\lambda(W)\le C(W)\log^2\lambda$ for large $\lambda$; that if all sides of $W$ have rational slopes, then $\iint_Q|\cD_\lambda-\tD_\lambda|\le C(W)\log\lambda$ and $\iint_Q|\tD_\lambda|\sim c(W)\log^2\lambda$, where $c(W)=\frac2{\pi^3}\cdot\#\{\text{sides of }W\}$ if no two sides of $W$ are parallel; and that for the triangle
+\[
+W_\alpha=\{(u,v):0\le v\le\alpha u\le\alpha\}\qquad(\alpha>0)
+\]
+one has, for large $\lambda$,
+\begin{equation}\label{eq:star}
+L_\lambda(W_\alpha)=\iint_Q|\tD_\lambda|\dd t\dd s+I_\lambda(\alpha)+O(\log\lambda\log\log\lambda),\qquad I_\lambda(\alpha)=\int_0^1\Bigl|\sum_{0\le v\le\lambda}\{\alpha v\}\,e(vt)\Bigr|\dd t,
+\end{equation}
+where $\{x\}$ denotes the fractional part of $x$ and the first term is equivalent to $\frac6{\pi^3}\log^2\lambda$. This is formula $(*)$ of \cite{NP} (lines 464--474); the reference given for it is blank in the file we quote, and presumably it is Podkorytov's paper \cite{Po}. Thus $L_\lambda(W)/\log^2\lambda$ converges if all slopes of sides of $W$ are rational. For a convex polygon with $s$ sides, rational slopes and no parallel sides, the asymptotics $L_\lambda(W)=\frac{2s}{\pi^3}\log^2\lambda+O(\log\lambda)$ is derived in \cite[\S1]{KL18} from a result of Skopina \cite{Sk}. For irrational slopes, \cite{NP} recall that there is $\alpha$ for which the second term in \eqref{eq:star} exceeds $\frac1{4\pi^2}\log^2\lambda$ along a very sparse sequence of $\lambda$, and that $\alpha$ can be chosen so that $L_\lambda(W_\alpha)/\log^2\lambda$ has no limit; these earlier results concerned only a very thin set of $\alpha$. Nazarov and Podkorytov then write (\S0, item 3), lines 478--484; the quotation begins in the middle of line 478):
+\begin{quote}
+In this paper this uncertainty will be partly overcome: we shall prove that $L_\lambda$ is always essentially greater than $\iint_{[-1/2,1/2]^2}|\widetilde{\mathcal D}_\lambda|\,dt\,ds$ unless all the slopes of sides of $W$ are rational, but the question whether the limit $\lim_{\lambda\to\infty}\frac{L_\lambda}{\log^2\lambda}$ may exist for some polygon $W$ with irrational slopes of sides, remains open. As the authors have different opinions of it, we give no conjecture here.
+\end{quote}
+
+\begin{question}\label{q:polygon}
+Is there a polygon $W$ with a side of irrational slope for which $\lim_{\lambda\to\infty}L_\lambda(W)/\log^2\lambda$ exists?
+\end{question}
+
+\subsection{Sawtooth sums}\label{sec:intro-sawtooth}
+Write $S_\lambda(\alpha;t)=\sum_{0\le v\le\lambda}\{\alpha v\}e(vt)$, so that $I_\lambda(\alpha)=\int_0^1|S_\lambda(\alpha;t)|\dd t$. The main proposition of \cite{NP} (\S2, lines 639--672) says: 1) if $\alpha=p/q$, then $\sup_{\lambda\ge2}I_\lambda(\alpha)/\log\lambda\le C\log q$; 2) if $\alpha\notin\Q$, then $c\le\limsup_{\lambda\to\infty}I_\lambda(\alpha)/\log^2\lambda\le C$ with absolute constants $c,C>0$; 3) $\liminf_{\lambda\to\infty}I_\lambda(\alpha)/\log^2\lambda>0$ if and only if $\alpha$ is not a Liouville number; 4) ``if $\alpha\notin\mathbb Q$ and $|\alpha-\frac pq|\le\frac1{q^M}$ with some $M>2$ for infinitely many rationals $\frac pq$, then no limit $\lim_{\lambda\to\infty}\frac{I_\lambda(\alpha)}{\log^2\lambda}$ exists'' (lines 662--664); 5) for $\alpha\notin\Q$ most of $I_\lambda(\alpha)$ comes from a set of measure at most $e^{-\sqrt{\log\lambda}}$. Item 4) is proved in \cite[\S5]{NP}. Next, \cite{NP} observe that $I_{\lambda/2}(\{2\alpha\})\le I_\lambda(\alpha)$ and write (\S2, lines 692--702; the quotation begins in the middle of line 692):
+\begin{quote}
+If we denote
+\[
+\omega(\alpha)\overset{\mathrm{def}}{=}\varliminf_{\lambda\to\infty}\frac{I_\lambda(\alpha)}{\log^2\lambda}\qquad\text{and}\qquad\Omega(\alpha)\overset{\mathrm{def}}{=}\varlimsup_{\lambda\to\infty}\frac{I_\lambda(\alpha)}{\log^2\lambda},
+\]
+we obtain immediately from here that $\omega(\{2\alpha\})\le\omega(\alpha)$ and $\Omega(\{2\alpha\})\le\Omega(\alpha)$ which (together with the ergodicity of the transform $[0,1)\ni\alpha\mapsto\{2\alpha\}\in[0,1)$) implies $\omega(\alpha)=\omega$, $\Omega(\alpha)=\Omega$ for almost all $\alpha\in[0,1)$ with some $0<\omega\le\Omega<+\infty$. Very interesting unsolved question is whether $\omega=\Omega$ or not.
+\end{quote}
+
+\begin{question}\label{q:omega}
+Is $\omega=\Omega$?
+\end{question}
+
+Kolomoitsev and Liflyand restate these results of \cite{NP} in \cite[Theorem~C]{KLi21}, with $L^1$ norms over $[-\pi,\pi]^2$ and $[-\pi,\pi]$; in this normalization the Lebesgue constants and the quantities $\omega$, $\Omega$ are multiplied by $4\pi^2$ and $2\pi$, respectively. In the remark after their main theorem (Remark~2.1 in the arXiv version) they write: ``Generally, we do not know asymptotic properties of this quantity. For instance, even in the simpler case of Theorem C the final answer is still unknown; say, in 4) the intriguing problem is whether the numbers $\omega$ and $\Omega$ are equal or not.'' Kolomoitsev and Lomako note that for irrational slopes the rational-slope asymptotics ``does not hold in general'' \cite[\S1]{KL18}. As far as we can tell, neither question has been answered.
+
+\subsection{Results}\label{sec:intro-results}
+We answer both questions in the affirmative. Let $\alpha=[a_0;a_1,a_2,\dots]$ be the continued fraction of an irrational number $\alpha$ and $p_n/q_n$ its convergents, so that $q_0=1$, $q_1=a_1$ and $q_{n+1}=a_{n+1}q_n+q_{n-1}$; put $A_n=\max\{a_1,\dots,a_n\}$ for $n\ge1$. The irrationality exponent of a real number $\alpha$ is
+\[
+\mu(\alpha)=\sup\bigl\{M>0:\ |\alpha-p/q|<q^{-M}\ \text{for infinitely many rationals }p/q\bigr\}.
+\]
+For irrational $\alpha$ we have $\mu(\alpha)\in[2,\infty]$, and the hypothesis of item 4) above says exactly that $\mu(\alpha)>2$. We have $\mu(\alpha)=2$ for almost every $\alpha$ and for every $\alpha$ with bounded partial quotients, such as the golden ratio $\frac{1+\sqrt5}2=[1;1,1,\dots]$. For real $\lambda$ the sum $S_\lambda$ depends only on $\lfloor\lambda\rfloor$.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C$ such that for every irrational $\alpha$, every $\lambda\ge8$ and every $n\ge1$ with $q_n\le\lambda<q_{n+1}$ and $q_n\ge2$,
+\[
+\Bigl|I_\lambda(\alpha)-\frac2{\pi^3}\Bigl(\log^2\lambda-\log^2\frac{\lambda}{q_n}\Bigr)\Bigr|\le C\log\lambda\,\bigl(\log\log\lambda+\log(A_n+2)\bigr).
+\]
+\end{theorem}
+
+The main term equals $\frac2{\pi^3}\log q_n\,(2\log\lambda-\log q_n)$. It is $\frac2{\pi^3}\log^2\lambda$ at $\lambda=q_n$, and on $[q_n,q_{n+1})$ it grows only linearly in $\log\lambda$, so a large partial quotient $a_{n+1}$ produces a dip of $I_\lambda(\alpha)/\log^2\lambda$.
+
+\begin{corollary}\label{cor:main}
+Let $\alpha$ be irrational.
+\begin{enumerate}
+\item[(a)] If $a_n\le A$ for all $n\ge1$, then $I_\lambda(\alpha)=\frac2{\pi^3}\log^2\lambda+O(\log\lambda\log\log\lambda)$ for $\lambda\ge8$, where the implied constant depends only on $A$. This applies to the golden ratio.
+\item[(b)] If $\mu(\alpha)=2$, then $I_\lambda(\alpha)/\log^2\lambda\to2/\pi^3$ as $\lambda\to\infty$.
+\item[(c)] The limit $\lim_{\lambda\to\infty}I_\lambda(\alpha)/\log^2\lambda$ exists if and only if $\mu(\alpha)=2$.
+\item[(d)] $\omega=\Omega=2/\pi^3$.
+\end{enumerate}
+\end{corollary}
+
+The ``only if'' part of (c) is item 4) of \cite{NP}. Part (d) answers Question~\ref{q:omega}; in the normalization of \cite{KLi21} the common value is $4/\pi^2$. Part (b), together with \eqref{eq:star}, answers Question~\ref{q:polygon}:
+
+\begin{corollary}\label{cor:triangle}
+Let $\alpha>0$. The limit $\lim_{\lambda\to\infty}L_\lambda(W_\alpha)/\log^2\lambda$ exists if and only if $\alpha$ is rational or $\mu(\alpha)=2$. It equals $6/\pi^3$ if $\alpha$ is rational and $8/\pi^3$ if $\mu(\alpha)=2$. If the partial quotients of $\alpha$ are bounded, then $L_\lambda(W_\alpha)=\frac8{\pi^3}\log^2\lambda+O(\log\lambda\log\log\lambda)$.
+\end{corollary}
+
+So for the golden ratio $\alpha$ and for almost every $\alpha>0$ the limit exists and equals $8/\pi^3$, which is the rational-slope value $\frac2{\pi^3}\cdot3$ for a triangle plus $\frac2{\pi^3}$ for the side of irrational slope. The same rule holds for polygons without parallel sides:
+
+\begin{theorem}\label{thm:polygon}
+Let $W$ be a polygon with $s$ sides, no two of them parallel, and suppose that every side of irrational slope has a slope of irrationality exponent $2$. If $s'$ is the number of sides of irrational slope, then
+\[
+\lim_{\lambda\to\infty}\frac{L_\lambda(W)}{\log^2\lambda}=\frac2{\pi^3}\,(s+s').
+\]
+\end{theorem}
+
+For example, every triangle with the origin in its interior, one side of slope $\frac{1+\sqrt5}2$ and the other two sides of rational slopes has $L_\lambda/\log^2\lambda\to8/\pi^3$, and a triangle whose three slopes have irrationality exponent $2$ has $L_\lambda/\log^2\lambda\to12/\pi^3$. Theorem~\ref{thm:polygon} follows from a formula for arbitrary slopes (Theorem~\ref{thm:nopar}): for a polygon with $s$ sides, no two of them parallel, $L_\lambda(W)=\frac{2s}{\pi^3}\log^2\lambda+\sum_\Gamma\|\beta_\Gamma\|_1+O(\log^{3/2}\lambda)$, where the sum runs over the sides of irrational slope and $\beta_\Gamma$ is an inhomogeneous sawtooth sum attached to the side $\Gamma$, as in \cite[\S6]{NP}; Theorem~\ref{thm:shifted} below evaluates $\|\beta_\Gamma\|_1$. For $\mu(\alpha)>2$ the error term in Theorem~\ref{thm:main} can be as large as $\log^2\lambda$, and for the ``only if'' parts of Corollaries~\ref{cor:main}(c) and~\ref{cor:triangle} we use item 4) of \cite{NP}.
+
+\subsection{Method and credits}\label{sec:intro-method}
+The proof of Theorem~\ref{thm:main} follows the strategy of \cite{NP}. By \cite[\S3, lines 785--807]{NP}, $S_\lambda(\alpha;\cdot)$ differs in $L^1$ by $O(\log\lambda)$ from $S_\lambda(p_n/q_n;\cdot)$ (Lemma~\ref{lem:reduction}), and $S_\lambda(p/q;\cdot)$ is an explicit combination of the Dirichlet kernel $D_\lambda(t)=\sum_{0\le v\le\lambda}e(vt)$ and its translates by the points $x_k=\{kp/q\}$, $0<|k|\le q/2$, with weights of modulus about $1/(2\pi|k|)$ (Lemma~\ref{lem:exact}; \cite[\S3, lines 739--781]{NP} use an equivalent infinite expansion). The triangle inequality bounds the $L^1$ norm of this combination by about $\frac4{\pi^3}\log q\log\lambda$, which for $q$ close to $\lambda$ is twice the truth. Our main new ingredient, Proposition~\ref{prop:peaks}, gives the asymptotics of the $L^1$ norm of every such combination, with arbitrary unimodular phases and on an arbitrary window of frequencies, provided the points satisfy the separation condition $\|dp/q\|\ge c/|d|$ for $0<|d|<q$; convergents satisfy it with $c=1/(A_n+2)$ (Lemma~\ref{lem:separation}). Around each $x_k$ we keep a window of radius $\rho_k\asymp c/(|k|\log^2q)$. On it the kernel centred at $x_k$ contributes about $|w_k|\frac4{\pi^2}\log(\lambda\rho_k)$, and these contributions add up to the main term of Theorem~\ref{thm:main}. By the separation condition the other kernels contribute little on the windows, and on the complement of the windows a weak-type estimate (Lemma~\ref{lem:weak}), which we derive from a periodic form of Boole's identity, gives a contribution $O(\log q\log(\log q/c))$. The idea of isolating a single peak goes back to the lower bound in \cite[\S4]{NP}.
+
+For polygons we re-prove \eqref{eq:star} for every $\alpha>0$ (Proposition~\ref{prop:star}), via a decomposition $\cD_\lambda=\tD_\lambda-\sum_\Gamma\eps_\Gamma B_\Gamma+R_\lambda$ valid for every polygon and every real $\lambda\ge3$ (Proposition~\ref{prop:decomp}), where $B_\Gamma$ is a sawtooth sum attached to the side $\Gamma$, as in \cite[\S1 and \S6]{NP}; it is obtained from an Euler--Maclaurin formula along the columns of $\lambda W$. The value $\frac{2s}{\pi^3}\log^2\lambda$ of $\iint_Q|\tD_\lambda|$ recalled in \cite[\S0, item 2)]{NP} is proved in Lemma~\ref{lem:continuous}. For several irrational slopes we follow the outline of \cite[\S6, lines 1206--1290]{NP}: the contributions of sides with different slopes are separated by means of the concentration property 5) of \cite{NP} and a shear inequality stated there (Lemmas~\ref{lem:shifted-bounds}--\ref{lem:nointeraction}).
+
+As far as we can tell, Proposition~\ref{prop:peaks}, Theorem~\ref{thm:main}, parts (a), (b) and (d) of Corollary~\ref{cor:main}, the existence of the limit in Corollary~\ref{cor:triangle} for irrational $\alpha$, Theorem~\ref{thm:shifted} and Theorem~\ref{thm:polygon} are new. The ``only if'' parts and the rational case of Corollaries~\ref{cor:main} and~\ref{cor:triangle} are due to Nazarov and Podkorytov and to the earlier work recalled in \cite{NP}.
+
+\subsection{The source}\label{sec:intro-source}
+We quote \cite{NP} from the English AMS-\TeX{} file \texttt{kkr.tex} that F.~Nazarov posted on his web page; an archived copy of 22 March 2023 is cited in the bibliography. The file has seven sections, \S0--\S6, and we give locations by section and by the line numbers of the file. We could not compare it with the printed translation, so we give no page numbers.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects elementary facts. Section~\ref{sec:peaks-exact} contains the exact formula for $S_\lambda(p/q)$ and the reduction to a convergent. Section~\ref{sec:peaks} proves Proposition~\ref{prop:peaks} and its rational form, Theorem~\ref{thm:rational}. Section~\ref{sec:irrational} proves Theorem~\ref{thm:main} and Corollary~\ref{cor:main}. Section~\ref{sec:polygons} treats the decomposition for polygons and proves Corollary~\ref{cor:triangle}. Section~\ref{sec:nopar} treats inhomogeneous sums and polygons without parallel sides and proves Theorem~\ref{thm:polygon}. Section~\ref{sec:numerics} contains a numerical illustration, and Section~\ref{sec:open} discusses open questions.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+We write $\T=\R/\Z$, identified with any interval of length $1$; $|E|$ is the Lebesgue measure of a measurable set $E\subset\T$, and $\|f\|_1=\int_\T|f|$. For real $x$, $\{x\}=x-\lfloor x\rfloor$, $\|x\|$ is the distance from $x$ to the nearest integer, $\psi(x)=\{x\}-\frac12$ and $\log^+x=\max(\log x,0)$; $\log$ is the natural logarithm. For integers $M\le M'$ let
+\[
+E_{M,M'}(\tau)=\sum_{m=M}^{M'}e(m\tau),\qquad D_N=E_{0,N}\quad(N\ge0).
+\]
+Thus $D_\lambda(\tau)=\sum_{0\le v\le\lambda}e(v\tau)$ for real $\lambda\ge0$. By $C$ we denote absolute constants, not necessarily the same at each occurrence; dependence on other parameters is indicated by subscripts or stated explicitly.
+
+\subsection{Dirichlet kernels}
+
+\begin{lemma}\label{lem:dirichlet}
+Let $M\le M'$ be integers and $N=M'-M+1$.
+\begin{enumerate}
+\item[(a)] $|E_{M,M'}(\tau)|=|\sin\pi N\tau/\sin\pi\tau|\le\min(N,1/(2\|\tau\|))$ and $\|E_{M,M'}\|_1\le1+\log N$.
+\item[(b)] For $\tau\notin\Z$, $E_{M,M'}(\tau)=\bigl(e(M\tau)-e((M'+1)\tau)\bigr)G(\tau)$, where $G(\tau)=\frac1{1-e(\tau)}=\frac12+\frac i2\cot\pi\tau$.
+\item[(c)] If $q\ge1$ is an integer and $P$ is a set of $L\ge1$ consecutive terms of an arithmetic progression of integers with difference $q$, then $\|\sum_{j\in P}e(j\,\cdot)\|_1\le1+\log L$.
+\item[(d)] For every integer $N\ge1$, $\|\sum_{v=0}^Nv\,e(v\,\cdot)\|_1\le2N(1+\log(N+1))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The identity is the sum of a geometric progression, and $|\sin\pi\tau|\ge2\|\tau\|$. Hence $\|E_{M,M'}\|_1\le2\bigl(\int_0^{1/(2N)}N\dd\tau+\int_{1/(2N)}^{1/2}\frac{d\tau}{2\tau}\bigr)=1+\log N$. (b) is the same summation, and $1-e(\tau)=-2i\sin(\pi\tau)\,e(\tau/2)$ gives the formula for $G$. (c) If $P=\{j_1+iq:0\le i<L\}$, then $\sum_{j\in P}e(j\tau)=e(j_1\tau)D_{L-1}(q\tau)$, and $\tau\mapsto q\tau$ preserves the Lebesgue measure on $\T$; now use (a). (d) $\sum_{v=0}^Nv\,e(v\tau)=\sum_{u=0}^{N-1}\sum_{v=u+1}^Ne(v\tau)=ND_N(\tau)-\sum_{u=0}^{N-1}D_u(\tau)$, and each $D_u$, $u\le N$, has norm at most $1+\log(N+1)$ by (a).
+\end{proof}
+
+\begin{lemma}[local mass]\label{lem:localmass}
+There is an absolute constant $C_0$ such that for every integer $N\ge1$ and every $0<r\le\frac12$,
+\[
+\Bigl|\int_{-r}^{r}\Bigl|\frac{\sin\pi Nx}{\sin\pi x}\Bigr|\dd x-\frac4{\pi^2}\log^+(Nr)\Bigr|\le C_0.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $F(x)=|\sin\pi Nx/\sin\pi x|\le N$. If $Nr\le1$, the integral is at most $2rN\le2$. Let $Nr>1$. The integral over $|x|\le1/N$ is at most $2$. For $0<x\le\frac12$ we have $\frac1{\sin\pi x}=\frac1{\pi x}+h(x)$ with $0\le h(x)\le1$; indeed, for $0<y\le\frac\pi2$, $\frac1{\sin y}-\frac1y=\frac{y-\sin y}{y\sin y}\le\frac{y^3/6}{2y^2/\pi}\le\frac{\pi^2}{24}$. Hence
+\[
+\int_{1/N}^{r}F(x)\dd x=\int_{1/N}^{r}\frac{|\sin\pi Nx|}{\pi x}\dd x+O(1)=\frac1\pi\int_1^{Nr}\frac{|\sin\pi u|}{u}\dd u+O(1).
+\]
+Write $|\sin\pi u|=\frac2\pi+g(u)$, where $g$ is $1$-periodic with mean zero and $|g|\le1$, so that $\Gamma(u)=\int_1^ug$ satisfies $|\Gamma|\le1$. Integration by parts gives $\int_1^Xg(u)\frac{du}u=\frac{\Gamma(X)}X+\int_1^X\frac{\Gamma(u)}{u^2}\dd u\in[-2,2]$. Therefore $\int_1^{Nr}\frac{|\sin\pi u|}u\dd u=\frac2\pi\log(Nr)+O(1)$, and by symmetry $\int_{-r}^rF=\frac4{\pi^2}\log(Nr)+O(1)$.
+\end{proof}
+
+\subsection{A weak-type estimate}
+The following identity is a periodic form of Boole's identity $|\{x\in\R:\sum_ka_k/(x-b_k)>s\}|=\sum_ka_k/s$ for $a_k,s>0$ \cite{Bo}.
+
+\begin{lemma}\label{lem:weak}
+\begin{enumerate}
+\item[(a)] Let $a_1,\dots,a_K>0$, $A=\sum_ka_k$, let $\varphi_1,\dots,\varphi_K\in\T$ be distinct and $f(t)=\sum_ka_k\cot\pi(t-\varphi_k)$. Then for every $s>0$,
+\[
+|\{t\in\T:|f(t)|>s\}|=\frac2\pi\arctan\frac As\le\frac{2A}{\pi s}.
+\]
+\item[(b)] Let $y_1,\dots,y_K\in\T$ be distinct, $b_1,\dots,b_K\in\mathbb C$, $B=\sum_k|b_k|$, and let $M\le M'$ be integers. Then $P(t)=\sum_kb_kE_{M,M'}(t-y_k)$ satisfies $|\{t\in\T:|P(t)|>y\}|\le15B/y$ for every $y>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Put $\zeta_k=e(\varphi_k)$ and $F(z)=\sum_ka_k\frac{\zeta_k+z}{\zeta_k-z}$ for $|z|<1$. Then $\operatorname{Re}F(z)=\sum_ka_k\frac{1-|z|^2}{|\zeta_k-z|^2}>0$, $F(0)=A$, and $F$ extends continuously to the unit circle without the points $\zeta_k$, with $F(e(t))=if(t)$, because $\frac{e(\varphi)+e(t)}{e(\varphi)-e(t)}=i\cot\pi(t-\varphi)$. Fix $s\in\R$. Since $f'(t)=-\pi\sum_ka_k/\sin^2\pi(t-\varphi_k)<0$, the equation $f(t)=s$ has finitely many solutions. The function $U=\frac1\pi\arg(F-is)$, with values in $(-\frac12,\frac12)$, is bounded and harmonic in the disc and extends continuously to the circle without finitely many points, with boundary values $\frac12$ where $f>s$ and $-\frac12$ where $f<s$. A bounded harmonic function is the Poisson integral of its radial limits, so $U(0)=\frac12\bigl(|\{f>s\}|-|\{f<s\}|\bigr)$, while $U(0)=\frac1\pi\arg(A-is)=-\frac1\pi\arctan\frac sA$. Hence $|\{f>s\}|=\frac12-\frac1\pi\arctan\frac sA$ for every real $s$. For $s>0$ this gives $|\{f>s\}|=|\{f<-s\}|=\frac12-\frac1\pi\arctan\frac sA=\frac1\pi\arctan\frac As$, and (a) follows.
+
+(b) For $y<2B$ the bound exceeds $1$. Let $y\ge2B$. Put $u_k=b_ke(-My_k)$ and $v_k=b_ke(-(M'+1)y_k)$. By Lemma~\ref{lem:dirichlet}(b), for $t\notin\{y_k\}$,
+\[
+P(t)=e(Mt)\sum_ku_kG(t-y_k)-e((M'+1)t)\sum_kv_kG(t-y_k),
+\]
+so $|P|\le B+\frac12(|f_u|+|f_v|)$, where $f_u(t)=\sum_ku_k\cot\pi(t-y_k)$ and similarly $f_v$. Splitting complex coefficients $c_k$ into the positive and negative parts of their real and imaginary parts, $c_k=\sum_{j=1}^4i^{j-1}c_k^{(j)}$ with $c^{(j)}_k\ge0$ and $\sum_{j,k}c_k^{(j)}\le\sqrt2\sum_k|c_k|$, part (a) gives $|\{|\sum_kc_k\cot\pi(t-y_k)|>\sigma\}|\le\frac{8\sqrt2}{\pi\sigma}\sum_k|c_k|$ for $\sigma>0$. If $|P(t)|>y$, then $|f_u(t)|>y/2$ or $|f_v(t)|>y/2$, so $|\{|P|>y\}|\le2\cdot\frac{8\sqrt2}{\pi}\cdot\frac{2B}y<15B/y$.
+\end{proof}
+
+\subsection{Separated points and continued fractions}
+
+\begin{lemma}\label{lem:sepsum}
+Let $\delta>0$, let $P\subset\T$ be a finite set with $\|x-y\|\ge\delta$ for distinct $x,y\in P$, and let $x\in\T$.
+\begin{enumerate}
+\item[(a)] If $x\notin P$ and $P\cup\{x\}$ has the same separation property, then $\sum_{y\in P}\|x-y\|^{-1}\le\frac2\delta(1+\log|P|)$.
+\item[(b)] If $\|x-y\|\ge\eta>0$ for all $y\in P$, then $\sum_{y\in P}\|x-y\|^{-1}\le\frac2\eta+\frac2\delta\log|P|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $d_1\le d_2\le\dots$ be the distances from $x$ to the points of $P$. A closed arc of length $2r$ contains at most $2r/\delta+1$ points of a $\delta$-separated set, and the arc of radius $d_m$ centred at $x$ contains $m$ points of $P$. Hence $d_m\ge(m-1)\delta/2$, and in case (a), where $x$ is an additional point of the arc, $d_m\ge m\delta/2$. In case (a), $\sum_m\frac1{d_m}\le\frac2\delta\sum_{m\le|P|}\frac1m\le\frac2\delta(1+\log|P|)$. In case (b), $d_1,d_2\ge\eta$ and $\sum_{m=3}^{|P|}\frac1{d_m}\le\frac2\delta\sum_{i=2}^{|P|-1}\frac1i\le\frac2\delta\log|P|$.
+\end{proof}
+
+We use standard facts on continued fractions \cite{Kh}: if $\beta=[a_0;a_1,\dots,a_n]$ is a finite continued fraction with convergents $p_m/q_m$ ($q_{-1}=0$, $q_0=1$), then for $0\le m\le n-1$
+\begin{equation}\label{eq:cf}
+q_m\beta-p_m=\frac{(-1)^m}{q_m\beta_{m+1}+q_{m-1}},\qquad \beta_{m+1}=[a_{m+1};a_{m+2},\dots,a_n]\in[a_{m+1},a_{m+1}+1],
+\end{equation}
+and $q_mp_{m+1}-p_mq_{m+1}=(-1)^{m+1}$. For an irrational $\alpha$ the same holds with $\beta_{m+1}=[a_{m+1};a_{m+2},\dots]\in(a_{m+1},a_{m+1}+1)$, and in particular $\frac1{2q_mq_{m+1}}<|\alpha-p_m/q_m|<\frac1{q_mq_{m+1}}$ and $|\alpha-p_m/q_m|<\frac{1}{a_{m+1}q_m^2}$.
+
+\begin{definition}\label{def:sep}
+Let $q\ge2$ and $\gcd(p,q)=1$. For $0<c\le1$ we say that $p/q$ satisfies $(S_c)$ if $\|dp/q\|\ge c/|d|$ for all integers $0<|d|<q$.
+\end{definition}
+
+\begin{lemma}\label{lem:separation}
+Let $\alpha$ be irrational and $n\ge1$ with $q_n\ge2$. Then $p_n/q_n$ satisfies $(S_c)$ with $c=1/(A_n+2)$.
+\end{lemma}
+
+\begin{proof}
+Let $\beta=p_n/q_n=[a_0;a_1,\dots,a_n]$; its convergents $p_m/q_m$, $m\le n$, are those of $\alpha$. We may assume $0<d<q_n$, and we choose $0\le m\le n-1$ with $q_m\le d<q_{m+1}$. Let $b\in\Z$. Since $q_mp_{m+1}-p_mq_{m+1}=\pm1$, there are integers $x,y$ with $(d,b)=x(q_m,p_m)+y(q_{m+1},p_{m+1})$, and then $d\beta-b=x(q_m\beta-p_m)+y(q_{m+1}\beta-p_{m+1})$. If $y=0$, then $d=xq_m$ with $x\ge1$. If $y\ge1$, then $xq_m=d-yq_{m+1}<0$, and if $y\le-1$, then $xq_m=d-yq_{m+1}>0$; so $xy<0$ when $y\ne0$. By \eqref{eq:cf} the numbers $q_m\beta-p_m$ and $q_{m+1}\beta-p_{m+1}$ have opposite signs, or the second one vanishes. In all cases the two terms do not have opposite signs, and $x\ne0$, so
+\[
+|d\beta-b|\ge|q_m\beta-p_m|=\frac1{q_m\beta_{m+1}+q_{m-1}}\ge\frac1{q_m(a_{m+1}+2)}\ge\frac1{(A_n+2)\,d}.
+\]
+Here we used $q_{m-1}\le q_m\le d$ and $m+1\le n$. Taking the infimum over $b$ gives the claim.
+\end{proof}
+
+% ---------------------------------------------------------------- PART 2 BELOW
+\end{document}

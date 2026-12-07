@@ -66,7 +66,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - green-potential (P011-Q3 / N006, necessity of the Green-potential conditions for the two-weight Hilbert transform): constructor A claims answer NO
   (20:22 PT): only (8.1) is necessary; (8.2), (8.3), M ≤ Cw, N ≤ Cv fail for smeared atoms (also with w, v > 0 a.e.); (8.4) fails for an a.c. version
   of the Lacey–Sawyer–Uriarte-Tuero Cantor pair (arc-supported weights; via the 2014 characterisation); open: (8.4) for a.e.-positive or doubling
-  weights. Hostile (bc-ce294dbc…) and blind level 1 (bc-49ce9a35…) running.
+  weights. Hostile: no fatal error (21:17 PT; NO under NTV's measure formulation; (8.2)/(8.3)/(8.5)/(8.6) also for positive weights); blind level 1
+  (bc-49ce9a35…) running.
 - polygon-lebesgue (P006-Q1 / N135, can L_λ/log²λ converge for a polygon with an irrational slope?): constructor A claims a FULL answer YES (19:59 PT):
   for μ(α) = 2 (golden ratio included) lim I_λ(α)/log²λ = 2/π³ and L_λ(W_α)/log²λ → 8/π³; the limit exists iff μ(α) = 2; hence ω = Ω = 2/π³ (N136);
   polygons with exponent-2 slopes. Hostile: no fatal error (20:44 PT); blind A VALID ⇒ VERIFIED (20:45 PT): triangle asymptotics, limit iff μ(α) = 2,
