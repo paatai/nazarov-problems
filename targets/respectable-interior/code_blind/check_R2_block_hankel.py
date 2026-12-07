@@ -13,8 +13,10 @@ q = 2 * p / (p - 2)
 
 for r in rs:
     t0 = time.time()
-    N = int(max(64, 12 / (1 - r)))
-    M = int(2 ** np.ceil(np.log2(max(8 * N, 8192))))
+    N = int(max(64, float(os.environ.get("NFAC", 12)) / (1 - r)))
+    M = int(2 ** np.ceil(np.log2(max(8 * N, int(os.environ.get("MMIN", 8192))))))
+    maxit = int(os.environ.get("MAXIT", 4000))
+    restarts = int(os.environ.get("RESTARTS", 4))
     d = build_U(a, b, M=M, verbose=False)
     zeta, U = d["zeta"], d["U"]
     hU, cU, _ = HankelProblem(U, q, 64).maximize(restarts=4)
@@ -34,6 +36,6 @@ for r in rs:
             c[:, :2] = 0.0
             c[:, 2] = kq[: N + 1]
         inits.append(c)
-    HL, _, vals = HankelProblem(Psi, q, N).maximize(restarts=4, inits=inits, maxiter=4000)
+    HL, _, vals = HankelProblem(Psi, q, N).maximize(restarts=restarts, inits=inits, maxiter=maxit)
     print(f"p={p} (a,b)=({a},{b}) eps={eps} r={r}: N={N} M={M}  ||H_U||={hU:.8f}  HL={HL:.6f}  T={T:.6f}  "
           f"T-HL={T - HL:.2e}  ({'OK' if HL <= T + 1e-9 else 'VIOLATION'})  [{time.time() - t0:.0f}s]", flush=True)

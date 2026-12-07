@@ -44,7 +44,11 @@ unrefereed 2026 preprint). Numerics (n ≤ 8): worst ratios found at most 1.151 
   frequency bound is not needed); (Mar) VALID with its own constant M₀(s₀, Λ₀) (geometric growth of the moments, Taylor expansion and polynomial Markov on a
   short interval; the hinted formula is reproduced once Im β is bounded as well as Re β); (PP) VALID with c₄ = 2C₂M₀, better than claimed (one
   integration by parts over a full period, then Hilbert's inequality); P9 VALID (good periods carry at least half the L² mass; C1 on one of them gives
-  O(x^{1/6})). Blind B1 (Theorem M) pending.
+  O(x^{1/6})).
+- Blind B1 finished 21:16 PT: **all VALID (level 2)** — Lemma W VALID (C_Z = 2π(1+C_H) with H normalised by 1/π; Kolmogorov for Re(Q′/Q), Chebyshev for
+  Im(Q′/Q); at most N intervals); Lemma RF VALID with exactly the stated constants (an extra step bounds |Im β| by counting argument changes along a
+  horizontal segment, reproducing K₀ = 13.6(n−1) + 3.81σ; the stated measure bound uses windows averaged over shifts); Theorem M VALID by induction
+  (scales n·x^{−i/(2m)} leave a gap-free window; one group by C1, several groups by RF plus the induction hypothesis); m = 2 VALID with B₂(x) ≍ x^{1/12}.
 
 ## Verdict, part 1 (2026-12-06 18:33 PT; cluster results await blind B)
 - **VERIFIED (hostile + blind A), partial — Q6 stays open:** C1 — for P ∈ E_n with spread Λ and |E| = x, if u = max{√x, (Λx/(n−1))^{1/3}} ≤ 1/2
@@ -58,3 +62,9 @@ unrefereed 2026 preprint). Numerics (n ≤ 8): worst ratios found at most 1.151 
 - **VERIFIED (hostile, with fixes F4, F5 + blind B2 at level 2):** P9 — for fixed s₀, Λ₀, κ, any number of bounded-size clusters on a lattice,
   P = Σ_{j<m} e^{ijDt} h_j with h_j ∈ E_{s₀}, frequencies in [0, Λ₀], m − 1 ≤ κ(n − 1): sup_I|P| ≤ C√m e^{B₉(x)(n−1)} sup_{I∖E}|P| for every D > 0,
   with B₉(x) = O(x^{1/6}) (constants e^{O(s₀+Λ₀)}; not uniform in growing cluster size).
+
+## Verdict, part 3 (21:17 PT)
+- **VERIFIED (hostile, with fix F3 + blind B1 at level 2):** Lemma W, Lemma RF (relative freezing), and Theorem M — for every fixed number m of
+  polynomial-like clusters at arbitrary positions, Q6 holds with some B_m(0+) = 0 and ε_n = O_m(1) (constants e^{O(m²)}, not uniform in m).
+- Verified results of the target now: C1 (+ T1), T2, E (blind A); P9 (blind B2); Lemma W, Lemma RF, Theorem M (blind B1). Hostile-only: PV, CC, P6, P7,
+  S, P8, P8′, P10 (P10 reconstructed by the hostile auditor), L0; conditional: P3, P4, P5.

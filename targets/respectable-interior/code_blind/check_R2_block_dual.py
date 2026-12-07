@@ -2,6 +2,7 @@
 For block-diagonal Psi the dual may be taken block-diagonal (pinching does not increase the trace norm and preserves H^{p'}_0):
     d(Psi_r) = sup { Re(eps<U,G1> + <s_r,g2>) / || ||G1||_{S_1} + |g2| ||_{p'} : G1 in H^{p'}_0(M_2), g2 in H^{p'}_0 }.
 Compared with the Hankel estimate HL (check_R2_block_hankel.py) and the ceiling T = (1 + eps^p ||H_U||^p)^{1/p} (Remark 2.6)."""
+import os
 import sys
 import time
 import numpy as np
@@ -91,7 +92,12 @@ for r in rs:
     grid = [(np.cos(th) * cU, np.sin(th) * cS) for th in np.linspace(0.05, 1.52, 60)]
     vals = [bd.value(*c) for c in grid]
     vinit = max(vals)
-    LB, _ = bd.maximize([grid[int(np.argmax(vals))]], maxiter=4000)
+    LB, (c1, c2) = bd.maximize([grid[int(np.argmax(vals))]], maxiter=int(os.environ.get("MAXIT", 4000)))
     UB0 = np.mean(np.maximum(eps, np.abs(s)) ** p) ** (1 / p)
+    G1, g2 = bd.syn(c1, (2, 2)), bd.syn(c2, ())
+    sv = np.linalg.svd(G1, compute_uv=False)
+    wgt = (sv.sum(1) + np.abs(g2)) ** pp
+    ratio = sv[:, 1] / np.maximum(sv[:, 0], 1e-300)
     print(f"p={p} (a,b)=({a},{b}) eps={eps} r={r}: K={K} M={M}  two-block init LB={vinit:.6f}  optimized LBblk={LB:.6f}  "
-          f"UB0=||Psi||_p={UB0:.6f}  T={T:.6f}  [{time.time() - t0:.0f}s]", flush=True)
+          f"UB0=||Psi||_p={UB0:.6f}  T={T:.6f}  G1-block s2/s1: weighted mean {np.sum(wgt * ratio) / np.sum(wgt):.4f}, "
+          f"max {ratio.max():.4f}  [{time.time() - t0:.0f}s]", flush=True)

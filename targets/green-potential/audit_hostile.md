@@ -188,8 +188,9 @@ I recomputed every constant:
   * Restricting to $\Gamma_n$ changes the angular factors to $\frac\pi4+\frac12$ and $\sqrt2$.
   * $|\nabla\tilde W|\ge\frac{a_n}{5\pi r^2}$ because $a_n/\rho_n^2\ge4^n$.
   * The denominators satisfy $\tilde V\le\frac\eta\pi$ and $\tilde W(x_n+iy)\le\frac{3a_n}{\pi y}$, and every test point lies in $\Gamma_n$.
-* **Slip:** the text derives $|\nabla\tilde V|\ge\frac1{24\pi}$. This gives $|\tilde V'|\ge\frac1{48\pi}$, not the $\frac1{24\pi}$ of §5.
-  Since the text then says "a new absolute $c$", only the constant changes.
+* **Presentation:** the text derives $|\nabla\tilde V|\ge\frac1{24\pi}$, which is correct. It gives $|\tilde V'|\ge\frac1{48\pi}$, not the
+  $|V'|\ge\frac1{24\pi}$ used in §5. Since the text then says "a new absolute $c$", only the constant changes, but the factor
+  $\frac12$ should be written out.
 * **Scope:** the theorem holds for R2 but not for R3–R5 (D1). Strengthening S1 shows the choice $e^{-1/d}$ is needlessly drastic.
 
 ### D7. §6.1: the LSUT pair against its source; (F1)–(F3) — VALID
@@ -433,8 +434,9 @@ I recomputed every constant:
     for large $n$, so $\frac{|\tilde W'|}{w_*}\ge\frac{|\tilde W'|}{2\tilde W}$. The ratio drops by a factor of 2 and still tends to
     $\infty$.
 
-  So one pair with $w_*\ge\epsilon$, $v_*>0$ a.e., $\log v_*\in L^1$ and $H$ bounded on trigonometric polynomials fails (8.2), (8.3),
-  (8.5) and (8.6). This covers R2, R3 and R5.
+  Starting from the S1 pair, this gives one pair with $w_*\ge\epsilon$, $v_*>0$ a.e., $\log w_*,\log v_*\in L^1$ and $H$ bounded on
+  trigonometric polynomials, which fails (8.2), (8.3), (8.5) and (8.6). This covers R2, R3 and R5. Only $v_*^{-1}\notin L^1$ remains,
+  and by O1 that is unavoidable for this mechanism.
 * **O1 (obstruction under R4: why isolated atoms cannot work when $v^{-1}\in L^1$).** Work on $\mathbb R$, with the transfer to
   $\mathbb T$ costing only constants. Suppose $\mathcal H:L^2(w^{-1})\to L^2(v)$ has norm $B$ and
   $w\ge\frac a{2\delta}\chi_{[x-\delta,x+\delta]}$. Test with $f=\frac a{2\delta}\chi_{[x-\delta,x+\delta]}$:

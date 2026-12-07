@@ -4403,7 +4403,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes whenever the spread of the frequencies times |E| is o(n) (explicit bound e^{7.2u(n−1)}), with the sharp rate log((1+√x)/(1−√x)) when the spread is o(n); yes for any number of bounded-size clusters on a lattice (every spacing); the sup form is equivalent to an L² concentration form; the result for any fixed number of polynomial-like clusters passed the hostile audit, blind check pending; open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes whenever the spread of the frequencies times |E| is o(n) (explicit bound e^{7.2u(n−1)}), with the sharp rate log((1+√x)/(1−√x)) when the spread is o(n); yes for any fixed number of polynomial-like clusters at arbitrary positions, and for any number of bounded-size clusters on a lattice (every spacing); the sup form is equivalent to an L² concentration form; open in general (many large clusters at intermediate scales)'
   progress: partial
   result: partial
   short_title: Turán lemma with exponent B(|E|)n, B(0+) = 0, for small exceptional sets
