@@ -7,13 +7,14 @@
 - Paper: `main.tex` / `main.pdf`, **22 pp.**, "Turán's lemma with small exceptional sets: partial results on a question of
   Nazarov", author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`, no affiliation, address or e-mail); PDF Author
   "Curated by Paata Ivanisvili", Creator and Producer empty. Three pdflatex passes, with no warnings, no undefined references and
-  no over- or underfull boxes; auxiliary files removed. `main.tex` 1028 lines (md5 1ca155a0…), `main.pdf` md5 82d1ed24….
+  no over- or underfull boxes; auxiliary files removed. `main.tex` 1027 lines (md5 da9fe8b1…), `main.pdf` md5 08100088…
+  (audited version: 1028 lines, md5 1ca155a0…, PDF 82d1ed24…; the changes are listed in `REVISIONS.md`).
   The only mention of companies or software agents is the required closing line just before the bibliography.
 - Written from `targets/turan-small-sets/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`, `blind_A.md`,
   `blind_B1.md`, `blind_B2.md`). Fixes F1–F9 and F11 of `audit_hostile.md` are applied (the audit defines no F10): F1 in Cor. 3.2(c)
   and Remark 3.3; F2 in Lemma 6.2; F3 through the cluster formulation of Theorem C (groups are clusters with lowest active frequency
   as base point, and are never empty); F4(a) superseded by the constant c₄ = 2C₂M₀ of blind B2 (Lemma 8.5; the hostile value
-  5C₂max{M₀, M₀²} is mentioned in Remark 8.6), F4(b) in Lemma 8.4 (M₀ = K₀ + Λ₀ + 2N₀²e^{K₀}); F5 in Theorem D and Remark 8.6
+  5C₂max{M₀, M₀²} is no longer mentioned, since Remark 8.6(b) was deleted in the revision, audit 2 O5), F4(b) in Lemma 8.4 (M₀ = K₀ + Λ₀ + 2N₀²e^{K₀}); F5 in Theorem D and Remark 8.6
   (fixed s₀, Λ₀, κ; constants e^{O(s₀+Λ₀)}); F6 in Prop. 8.7 (T = 15π/γ, γ₀ > Λ₀, x₁₀, B₁₀ defined) and in §11 (the discrete
   example is the indicator of nℤ_N, with frequencies Mℤ_N); F7 in Cor. 8.2 (σ ≤ 16πL₀, L₀ = 2.1 in Example 8.3); F8 in Prop. E(b);
   F9 (Nikolskii inequality cited as Erdélyi 2017, Thm. 2.1.3 = arXiv:1602.02315v1, Thm. 2.3, constant from Denisov 2016; Remez in
@@ -36,12 +37,12 @@ Every item marked **beyond the verified list** is *beyond the verified list, nee
 | Prop. 3.4 | constant 5.94 in Theorem A (σ = 1.1, ω = 2; 2Ψ(½) ∈ [5.93701, 5.93702], interval arithmetic); about 5.35 as u → 0 (floating point) | **beyond the verified list** (blind A's reconstruction, proof written out for the paper) |
 | Thm. B (T2), Remark 4.1 | lim_{κ→0} lim sup (1/n) log M_n(x; κ) = L(x); every admissible B has B ≥ L; comparison with [Iv, Thm A′] | VERIFIED (hostile + blind A) |
 | Prop. E, Remark 5.1 | sup form of Q ⇔ L² concentration form (Erdélyi 2017 + Denisov 2016); F8 applied | VERIFIED (hostile + blind A) |
-| Remark 5.2 (L0) | geometric-mean form, a = 1 + log A_N < 6.76; does not imply Q | **beyond the verified list** (hostile VALID) |
+| Remark 5.2 (L0) | geometric-mean form, a = 1 + log A_N < 6.76; does not give Q directly | **beyond the verified list** (hostile VALID) |
 | Lemma 6.1 (PV) | positive variation of the argument of an n-term sum | **beyond the verified list** (hostile VALID) |
 | Lemma 6.2 (CC) | no near-cancellation between separated clusters | **beyond the verified list** (hostile VALID with F2; components counted by right endpoints, which are zeros of g₊g₋) |
 | Prop. 6.3 (P6) | one polynomial-like cluster and one outlier at any distance | **beyond the verified list** (hostile VALID) |
 | Lemma 6.4 (S) | splitting lemma across a gap Ω > (16.3n + 4.4σ_A + 4.6σ_B)/√x | **beyond the verified list** (hostile VALID; stated in a slightly stronger form, the proof gives 14.75, 3.96, 3.98) |
-| Prop. 6.5 (P7), Remark 6.6 | two polynomial-like clusters at any distance, B = O(x^{1/6}); explicit B = 14.4v(x) and a monotone ε_n | **beyond the verified list** (hostile VALID; near case uses the spread max{σ_A, Ω + σ_B}; the remark is rewritten) |
+| Prop. 6.5 (P7), Remark 6.6 | at most two polynomial-like clusters at any distance, B = O(x^{1/6}); explicit B = 7.2v(x) and a monotone ε_n | **beyond the verified list** (hostile VALID; near case uses the spread max{σ_A, Ω + σ_B}; the remark is rewritten); in the revision the rate 14.4v became 7.2v (audit 2 O1) and the single-cluster case was added (audit 1 O4), both to be re-checked |
 | Lemma 7.1 (W) | \|{\|Q′/Q\| > K} ∩ union of ≤ N intervals\| ≤ C_W N/K, C_W = 2π(1 + C_H) | VERIFIED (hostile + blind B1); at most N intervals proved |
 | Lemma 7.2 (RF) | relative freezing: off 2x + O_k((n + Σσ_g)/γ), every group ≤ Γ_k sup_{I∖E}\|P\| | VERIFIED (hostile + blind B1); proof rewritten: deterministic counting with at most N_g intervals, factor 4C_WΓ_k + 1, S_t ≤ ¾Γ_k m_S |
 | Thm. C (M), Remark 7.3 | Q for every fixed number m of polynomial-like clusters at arbitrary positions; B_m(0+) = 0, ε_n = O_m(1), C_m = e^{O(m²)} | VERIFIED (hostile with F3 + blind B1); written in a cluster formulation with scales s_i = x^{−i/(2m)}, x̃(x), u_a(x) |
@@ -52,7 +53,7 @@ Every item marked **beyond the verified list** is *beyond the verified list, nee
 | Prop. 9.1 (P3) | frequencies in ωℤ, ω ≥ 2π: B(x) = 2Ax, ε_n = ½ log n | CONDITIONAL on Nazarov's theorem on the circle [Na00] (constant A unspecified there) |
 | Props. 9.2, 9.3 (P4, P5), Remark 9.4 | E an interval: B = 8√(2x/(1−x)) (4L(x) at an end); E a union of ≤ m intervals: B_m = 8√3(4x)^{1/(2m)} | CONDITIONAL on the unrefereed preprint arXiv:2607.10501v2, Thm. 1.1, whose proof we did not check |
 | §10 | numerical search, n ≤ 8, x ∈ {0.01, 0.04} | evidence only (`code/worst_case.py`, `code/worst_case.txt`) |
-| §11 | remaining gap; missing L² concentration lemma (11.1) for the slow vector, uniform in the cluster size; complete Turán lemma at the Ingham scale; approaches that fail | — |
+| §11 | remaining gap; missing L² concentration lemma (11.1) for the slow vector, uniform in the cluster size; complete Turán lemma at the Ingham scale; approaches that fail | — ; in the revision, a sentence was added saying that the open instance with D ≥ e^{Cs} is covered by Lemma 7.2 and Lemma 2.2 (audit 2 O6), to be re-checked |
 
 ## Statements beyond the verified list
 Each of the following is *beyond the verified list, needs a blind check by the paper audits*:
@@ -87,7 +88,14 @@ Books [BE95], [Le], [Tu] and Remez's note [Re]: standard data, not re-checked.
 | `code/worst_case.py` → `code/worst_case.txt` | the search of §10 (second-order cone programs, at most two threads); evidence only |
 
 ## Status
-**DRAFT — awaiting two independent paper audits.**
+**Revisions applied, awaiting confirmation by both auditors.** Both paper audits returned PASS WITH MINOR REVISIONS. The
+required changes R1 (proof of Theorem C, one merged text for both audits) and R2 (Remark 7.3(a)) are applied. Of the optional
+suggestions, audit 1 O1–O4 and O6 and audit 2 O1–O8 are applied, and audit 1 O5 is declined. Four changes strengthen a
+statement and are flagged in `REVISIONS.md` for re-check:
+- audit 2 O1: rate 7.2v instead of 14.4v in Prop. 6.5 / Remark 6.6;
+- audit 1 O4: Remark 6.6 also covers a single cluster;
+- audit 2 O6: §11, the progression of large clusters with D ≥ e^{Cs} is covered;
+- audit 1 O6: §11, strict inequality for a family of counterexamples.
 
 ## Audits
 - 2026-12-06 22:45 PT: paper audit 1 (bc-1120e03a…) and paper audit 2 (bc-d62651f3…) launched (time box ~3 h). Audit 1: hostile check of Prop. 3.4 (5.94); blind
@@ -104,4 +112,13 @@ Books [BE95], [Le], [Tu] and Remez's note [Re]: standard data, not re-checked.
   T values and Table 1 verified); PDF rebuilds bit-identically; metadata and closing line fine. Required (both coincide with audit 1's): R1 (ll. 640–641)
   two sentences of the proof of Theorem C false as worded (counterexamples given; true for the groups the proof uses; fix specified); R2 (l. 673) Remark
   7.3(a): C_m = ∏_{2≤j≤m} jΓ_j. Optional O1–O8. Reviser launched.
+- 2026-12-07 00:12 PT: revisions applied (`REVISIONS.md`).
+  - Required: R1 (both audits, one merged text: ll. 641, 643, 655) and R2 (l. 673).
+  - Optional: audit 1 O1–O4 and O6 applied, O5 declined; audit 2 O1–O8 applied.
+  - Strengthenings flagged for re-check: audit 2 O1 (rate 14.4v → 7.2v in Prop. 6.5 / Remark 6.6); audit 1 O4 (single cluster
+    in Remark 6.6); audit 2 O6 (§11: D ≥ e^{Cs} covered, using Lemma 2.2 instead of Theorem A in the last step); audit 1 O6
+    (strict > in §11).
+  - Build clean: 3 passes, no warnings, boxes or undefined references; `constants.py` rerun gives identical output (33/33).
+  - main.tex md5 da9fe8b1f101e442f827d5d53daa4550, main.pdf md5 08100088535a4db93e23919f0761a4ad (22 pp.). Awaiting
+    confirmation by both auditors.
 

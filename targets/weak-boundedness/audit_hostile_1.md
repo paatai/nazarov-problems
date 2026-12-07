@@ -187,3 +187,71 @@ each with error ≤ (‖g'‖+1)·min). **Correct.**
   Negative conditions: open/half-open Q_k, aQ_k differ from the closed ones by μ₀-null sets (for large k the inclusions are
   strict). Rotated cubes: the negative conditions use axis-parallel cubes, which are among the rotated ones. Insensitive.
 Verdict S: **VALID** (all constants check; no fix needed).
+
+## 5. The §0 diagram (coverage of the 12 ordered pairs)
+Ordered pairs (i,j), i ≠ j, and the example claimed to kill each (an example with (Wi) ∧ ¬(Wj) kills (i,j)):
+
+| pair | killed by | pair | killed by | pair | killed by |
+|---|---|---|---|---|---|
+| (1,2) | E1 | (2,1) | R | (3,1) | S |
+| (1,3) | S′ | (2,3) | S′ | (3,2) | E1, S |
+| (1,4) | E1, S′ | (2,4) | S′ | (3,4) | E1 |
+| (4,1) | S | (4,2) | S | (4,3) | R′ |
+
+E1 = W1∧W3∧¬W2∧¬W4 kills (1,2),(1,4),(3,2),(3,4); S = W3∧W4∧¬W1∧¬W2 kills (3,1),(3,2),(4,1),(4,2);
+S′ = W1∧W2∧¬W3∧¬W4 kills (1,3),(1,4),(2,3),(2,4); R = W2∧¬W1 kills (2,1); R′ = W4∧¬W3 kills (4,3). The union is all 12
+pairs; the list in §0 is accurate. The logic is right and the parameter a is handled correctly (each example is built for
+the given a, which is what "for a fixed a > 1" requires). What this audit establishes: E1 and S are valid, so 7 of the 12
+pairs fail in ℝ², d = 1, every a > 1: (W1)⇏(W2)_a, (W1)⇏(W4)_a, (W3)⇏(W2)_a, (W3)⇏(W4)_a, (W3)⇏(W1), (W4)_a⇏(W1),
+(W4)_a⇏(W2)_a. The other five, (W1)⇏(W3), (W2)_a⇏(W3), (W2)_a⇏(W4)_a, (W2)_a⇏(W1), (W4)_a⇏(W3), rest on S′, R, R′
+(hostile auditor 2). The "[proved]" tag of the full diagram in §0 is justified only if those three are rated valid.
+Remark on the NOTE's "ambiguities" clause (for the coordinator / auditor 2; not an error under NOTE §2): S′ uses the
+axis-parallel convention in an essential way. A square rotated by 45° has faces parallel to the diagonal layers, can contain
+L_k^− without L_k^+ over a parameter interval of length ≍ 1, and then Φ_ε ≍ √k with μ₀(A·) ≤ 1. So if (W1)/(W2) were required
+for all rotated cubes, S′ would not satisfy them. NTV's cubes are axis-parallel (dyadic lattices), as fixed in NOTE §2, so
+the diagram stands under the stated interpretation; the text should say explicitly that the cube conditions are for
+axis-parallel cubes. E1 and S are insensitive to this choice.
+
+## 6. §7 (numerics) and §8 (open questions)
+§7 is labelled evidence and makes no proof claim. Re-runs: `code_A/check_E1.py` reproduces its figures exactly (Lemma 3.1
+error 2.77·10^{−12}, γ(0) = 0.271120, exact fourth moments for k = 1…8; the aliased k = 32, 64 rows are correctly flagged).
+[check_S.py / check_geom.py re-run: see addendum below.] My independent numerics (`code_audit1/`, see §§3–4 above) agree
+with every analytic claim of §3–§4 that I tested. Note that check_S.py uses M = 5, outside the hypothesis M ≥ 6 of
+Lemma 4.2; my run uses M = 6 and gives the same picture.
+§8: the first bullet should read "N−1 < d ≤ N" (d = N is not covered either: P2 does not link cubes with balls); this is
+consistent with the NOTE ledger row 4'. The second bullet is correctly labelled "not done".
+
+## 7. Literature-novelty check
+Question: are (i) the non-equivalence of the four NTV weak-boundedness conditions (explicit counterexamples, here E1, S;
+with S′, R, R′ the full diagram in ℝ², d = 1), and (ii) the equivalences (W1)⇔(W2)_a, (W3)⇔(W4)_a for d > N−1 and the full
+equivalence for N = 1, already known?
+Searches done (2026-12-07; third-party texts read in /tmp only):
+1. OpenAlex, NTV 2003 = W2080400389 (375 citations listed, 364 retrievable with `filter=cites:`):
+   cites + full text "weak boundedness": 73 works, all titles inspected; cites + "weakly bounded": 6; cites + "weak
+   boundedness" + "balls": 24; all 364 citing-work titles screened for weak / counterexample / equivalen / example / cube /
+   ball / testing / accretiv. No work addresses the relation between the variants.
+2. OpenAlex full text, all works: "weak boundedness" + "non-doubling" (74 hits); "weak boundedness" + "counterexample" +
+   "non-homogeneous" (27); "weak boundedness" + "balls" + "cubes" + "not equivalent" (72); NTV's own phrases "not
+   constructed any counterexamples" (13 hits, all unrelated fields) and "none of the four definitions" (22, unrelated).
+3. arXiv API: abs:"weak boundedness" (13), ti:"weak boundedness" (8), abs:"weak boundedness" AND abs:"non-homogeneous" (0):
+   nothing relevant.
+4. Texts inspected: NTV preprint version (same remark: "None of the four definitions above follows from another one (at
+   least formally, we have not constructed counterexamples)"); X. Tolsa, Adv. Math. 164 (2001), Def. 1.2 (cube version with
+   ρQ, refers to NTV §1 for discussion, no comparison); Tolsa's survey "Analytic capacity and Calderón–Zygmund theory with
+   non doubling measures" and lecture notes "Calderón–Zygmund theory with non doubling measures" (2010): cube version with
+   A = 1, T(1) theorem also stated via L²-testing on χ_Q (which implies weak boundedness), no comparison; T. Hytönen and
+   H. Martikainen, J. Geom. Anal. 22 (2012): ball version |⟨Tχ_B,χ_B⟩| ≤ Aμ(ΛB), with a remark that the ball condition need
+   not transfer between balls of different quasimetrics, no comparison with cubes; H. Martikainen, Rev. Mat. Iberoam. 28
+   (2012) (regularised ball version) and his 2011 thesis ("Many variants of the weak boundedness property exist", no
+   comparison); A. Volberg and V. Eiderman's 2013 survey of non-homogeneous harmonic analysis (no discussion of weak
+   boundedness variants); Sawyer et al., "A good-λ lemma, two weight T1 theorems without weak boundedness…" (2016/17;
+   two-weight setting, removes the condition altogether, no comparison of variants). Tolsa's 2014 book (Progress in Math.
+   307) and Volberg's 2003 CBMS monograph: full texts not accessible here; table of contents and the author's own surveys/
+   lecture notes were checked instead; I cannot exclude a remark inside the book.
+Conclusion:
+* (i) Non-equivalence with explicit counterexamples: **NEW AS FAR AS WE CAN TELL.** NTV state they had not constructed
+  counterexamples; every later source found fixes one variant (cubes with A ≥ 1 or A = 1, balls, regularised balls) and
+  none compares them. Residual risk: the book of Tolsa (2014) and Volberg's CBMS notes could not be read in full.
+* (ii) P2/P3: **NEW AS FAR AS WE CAN TELL** (no statement found), but elementary: it is the standard fact that interactions
+  across a hyperplane or sphere are integrable when d > N−1. It should be presented as an observation, not a theorem of
+  independent weight.

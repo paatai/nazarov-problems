@@ -164,16 +164,18 @@ Hostile attempts that failed:
 ## 3. Numerics (evidence only; independent code)
 
 `code_audit/direct.py` sums each column of lattice points exactly as a one-dimensional Dirichlet kernel, uses an FFT in the other variable, and
-takes a midpoint Riemann sum with oversampling 8. $\widetilde L$ comes from a radial one-dimensional formula with Gauss–Legendre quadrature. Validated against
-brute force (`brute_check.py`; agreement $10^{-4}$ for $L$, $3\cdot10^{-4}$ for $\widetilde L$). Oversampling 4 vs 8: $\le0.05\%$. Axis-parallel centred ellipses
-with exact aspect ratio, $b=1$, $\lambda=Y+0.37$.
+takes a midpoint Riemann sum with oversampling 8 (validated against brute force in `brute_check.py`, agreement $10^{-4}$; oversampling 4 vs 8: $\le0.05\%$).
+$\widetilde L$ comes from a radial one-dimensional formula, with Gauss–Legendre quadrature between consecutive zeros of $J_1(2\pi r)$. This quadrature agrees to
+$10^{-14}$ with an independent evaluation (`recompute_lt.py`). Axis-parallel centred ellipses with exact aspect ratio, $b=1$, $\lambda=Y+0.37$.
+- Correction to our own code: an earlier version of the $\widetilde L$ quadrature used fixed half-unit panels, which straddle the kinks of $|J_1|$. It was
+  $0.05$–$0.11\%$ too high. The values below are the corrected ones (`direct_lt_fixed.txt`); the stored $L$ values were unaffected.
 
 | $a/b$ | $L/\widetilde L$ at $\lambda=25.37,\,50.37,\,100.37,\,200.37$ | $L/\sqrt\lambda$ at $\lambda=100.37,\,200.37$ | model $\widetilde\Lambda$, $\Lambda$, $\Lambda/\widetilde\Lambda$ (ours) | constructor's model |
 |---|---|---|---|---|
-| 1 | 1.0988, 1.0937, 1.0905, 1.0887 | 2.0153, 2.0308 | 1.9049, 2.0705, 1.0869 | 1.9049, 2.0735, 1.0885 |
-| 4 | 1.1578, 1.1528, 1.1511, 1.1488 | 2.7374, 2.7519 | 2.4343, 2.7922, 1.1470 | 2.4343, 2.7959, 1.1485 |
-| 16 | 1.3037, 1.2981, 1.2945, 1.2923 | 3.4478, 3.4642 | 2.7192, 3.5038, 1.2885 | 2.7192, 3.5068, 1.2896 |
-| 64 | 1.4936, 1.4854, 1.4803, 1.4767 | 4.1549, 4.1702 | 2.8624, 4.2083, 1.4702 | 2.8624, 4.2125, 1.4717 |
+| 1 | 1.0993, 1.0945, 1.0914, 1.0897 | 2.0153, 2.0308 | 1.9049, 2.0705, 1.0869 | 1.9049, 2.0735, 1.0885 |
+| 4 | 1.1586, 1.1538, 1.1521, 1.1500 | 2.7374, 2.7519 | 2.4343, 2.7922, 1.1470 | 2.4343, 2.7959, 1.1485 |
+| 16 | 1.3046, 1.2992, 1.2957, 1.2936 | 3.4478, 3.4642 | 2.7192, 3.5038, 1.2885 | 2.7192, 3.5068, 1.2896 |
+| 64 | 1.4947, 1.4867, 1.4817, 1.4782 | 4.1549, 4.1702 | 2.8624, 4.2083, 1.4702 | 2.8624, 4.2125, 1.4717 |
 
 **Our model method** (`model.py`), independent of the constructor's characteristic-function code:
 - We compute $\Lambda-\widetilde\Lambda=\int_Qg$, where $g=\mathbb E_Y\psi(|Y|)$ integrates the $n=0$ phase exactly:
@@ -182,18 +184,32 @@ with exact aspect ratio, $b=1$, $\lambda=Y+0.37$.
 - The $\xi$-integral uses Gauss–Legendre quadrature on geometric panels; 6 and 8 nodes per panel agree to $4\cdot10^{-4}$ relative (`model_n6.txt`,
   `model_n8.txt`).
 
-**Disc at larger $\lambda$** (`direct_disc.txt`): $L/\widetilde L=1.0872,\ 1.0875,\ 1.0868$ and $L/\sqrt\lambda=2.0414,\ 2.0513,\ 2.0566$ at $\lambda=400.37,\ 800.37,\ 1600.37$.
-- $2.0705-L/\sqrt\lambda$ times $\sqrt\lambda$ equals $0.553,0.562,0.582,0.543,0.556$ for $\lambda=100\ldots1600$, so $L/\sqrt\lambda\approx2.0705-0.56\lambda^{-1/2}$. This fits our
-  $\Lambda(\text{disc})=2.0705$.
-- The constructor's $2.0735$ (ratio $1.0885$) is about $0.15\%$ high: the direct ratio is already $1.0868$ at $\lambda=1600$ and is still decreasing.
-- Their stated accuracy is $0.5\%$, so this is immaterial (remark O7).
+**Disc at larger $\lambda$** (`direct_disc.txt`; $\widetilde L$ corrected in `direct_lt_fixed.txt`). At $\lambda=400.37,\ 800.37,\ 1600.37$:
+$L/\sqrt\lambda=2.0414,\ 2.0513,\ 2.0566$, $\ \widetilde L/\sqrt\lambda=1.8757,\ 1.8843,\ 1.8903$, $\ L/\widetilde L=1.0883,\ 1.0887,\ 1.0880$.
+- $\widetilde L$ converges cleanly to the formula value: $(1.9049-\widetilde L/\sqrt\lambda)\sqrt\lambda=0.584,\ 0.583,\ 0.584$.
+- $(2.0705-L/\sqrt\lambda)\sqrt\lambda=0.553,\ 0.562,\ 0.582,\ 0.543,\ 0.556$ for $\lambda=100.37,\ldots,1600.37$. This is flat, consistent with our $\Lambda(\text{disc})=2.0705$.
+  With the constructor's $2.0735$ the same products are $0.583,\ 0.604,\ 0.642,\ 0.628,\ 0.676$, drifting upward.
+- So the large-$\lambda$ data mildly favour $2.0705$ over $2.0735$. The ratio $L/\widetilde L$ does not discriminate: $L$ and $\widetilde L$ converge at similar
+  relative rates, and both values predict a ratio near $1.088$ at these $\lambda$.
+- The difference ($0.15\%$) is within the constructor's stated accuracy of $0.5\%$; immaterial (remark O7).
 
 **Large eccentricity** (`direct_big.txt`), $\lambda=100.37$:
-- $a/b=256$: $L/\sqrt\lambda=4.8601$, $\widetilde L/\sqrt\lambda=2.8785$, ratio $1.6884$.
-- $a/b=1024$: $5.5651$, $2.9143$, ratio $1.9096$.
+- $a/b=256$: $L/\sqrt\lambda=4.8601$, $\widetilde L/\sqrt\lambda=2.8757$, ratio $1.6900$.
+- $a/b=1024$: $5.5651$, $2.9115$, ratio $1.9114$.
 - Increments of $L/\sqrt\lambda$ per factor 4 in $a/b$: $0.722,0.710,0.707,0.705,0.705$, i.e. slope $0.5086$ per unit of $\log(a/b)$. This matches the constructor's
   heuristic $\frac{2\sqrt2}{\pi^{3/2}}=0.5079$ (Remark after Corollary C).
 - $\widetilde L/\sqrt\lambda$ saturates near $3.006\sqrt b$, so $L/\widetilde L$ grows like $0.169\log\frac ab$, as Corollary C predicts (proved bounds: slope between $0.0864$ and $0.434$).
+
+**Irrational orientation** (`rot_direct.py`, `rot_model.py`; outputs `rot_direct_out.txt`, `rot_model_out.txt`). Centred ellipse with semi-axes $aY$ along
+$(\cos\varphi,\sin\varphi)$ and $Y$ along the orthogonal direction, $\varphi=0.618$, $a\in\{4,16\}$. Neither axis is a lattice direction.
+- Checks of our direct code: brute force on a small rotated ellipse agrees to $5\cdot10^{-5}$ for both $L$ and $\widetilde L$; at $\varphi=0$ it reproduces `direct.py`.
+- Direct $L$ agrees with the constructor's `code_A/rot_centred.txt` to $0.02$–$0.05\%$ at $Y=30,60,120$, and $\widetilde L$ agrees to $10^{-5}$.
+- At $Y=240$: $L/\sqrt Y=2.8833$ ($a=4$) and $4.1070$ ($a=16$). Two-point extrapolations in $Y^{-1/2}$ give $2.921$–$2.924$ and $4.145$–$4.152$.
+  The same extrapolation of $\widetilde L/\sqrt Y$ gives $2.5074$ and $2.9078$.
+- Our model code (uniform $160^2$ and $320^2$ grids, written independently of the constructor's) gives $\widetilde\Lambda=2.5074,\ 2.9076$ and $\Lambda=2.9195,\ 4.1416$.
+  The constructor's values (`code_A/limit_rot_out.txt`) are $2.5074,\ 2.9076$ and $2.9199,\ 4.1421$.
+- At $\varphi=0$ the same model code gives $\Lambda=2.7923$ ($a=4$) and $3.5034$ ($a=16$), agreeing with `model.py` ($2.7922$, $3.5038$).
+- So Theorem B's limit formula is confirmed numerically at an orientation where the reciprocal lattice is not aligned with the ellipse.
 
 ## 4. Interpretation of (P)
 
@@ -384,8 +400,9 @@ preface, written after both books, still lists the limit question as unsolved.
 - O5. The heuristic slope $\frac{2\sqrt2}{\pi^{3/2}}=0.508$ is confirmed by our direct data up to $a/b=1024$ (slope $0.5086$).
 - O6. Theorem G: the $W$-dependent upper bound $L_\lambda\le C_W\widetilde L_\lambda$ on $\mathcal K$ follows from Yudin's $L_{\lambda W}\le C_W\lambda^{1/2}$ (convex $W$) plus G(a); worth
   one sentence, since it settles the $W$-dependent reading on $\mathcal K$.
-- O7. Numerics: the constructor's model values of $\Lambda$ are $0.1$–$0.2\%$ higher than ours and than the large-$\lambda$ direct trend for the disc (§3). Within
-  their stated $0.5\%$; immaterial.
+- O7. Numerics: the constructor's axis-parallel model values of $\Lambda$ are $0.1$–$0.15\%$ higher than ours. Our two independent model codes agree with each
+  other to $0.03\%$, and the constructor's rotated-ellipse values agree with ours to $0.015\%$. For the disc, the large-$\lambda$ direct data mildly favour our
+  $2.0705$ over their $2.0735$ (§3). All within their stated $0.5\%$; immaterial.
 
 ## 8. What is established
 

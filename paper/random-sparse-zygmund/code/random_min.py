@@ -1,4 +1,4 @@
-"""Numerical evidence (not a proof) for W001-Q5 / N233.
+"""Numerical evidence (not a proof) for Nazarov's question on polynomials with random sparse spectrum.
 
 A = uniformly random subset of {1..n} with floor(n^p) elements.  For E a union of grid cells
 [j/G,(j+1)/G) (or E = {x : dx mod 1 in F} with F a union of cells), the Gram matrix

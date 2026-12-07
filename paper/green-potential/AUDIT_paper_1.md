@@ -150,3 +150,55 @@ boundedness for (w+U, v+U). (To be compared with the text, l. 897–898.)
 | 12. §8 splitting remark (l. 897–898) | Stated as "a natural approach", with the elementary (correct) splitting observation, and "We have not carried this out." Sketch S3 of `audit_hostile.md` is not claimed anywhere (grep: no "S3" in `main.tex`). | **Idea only — OK** |
 
 ---
+
+## Part III. Line-by-line check of the other proofs
+
+All proofs not covered by Part II were read line by line (for auditor 2's items 5, 7, 8, 9 only after Part I was saved).
+Every inequality and constant below was re-derived by hand; the numerical ones were also recomputed (Part IV).
+
+- **§2.** Lemma 2.1 (Green representation on D_r, G_r ↑ G, monotone convergence): correct. Lemma 2.2(a)–(c): re-derived
+  (in (b), Δ(x²/W) expanded with Δx = 0). Lemma 2.3: p = P[f²/w] − f²/W ≥ 0 by Cauchy–Schwarz (uses f = 0 on {w = 0}),
+  Δp ≤ −(c/Λ²)f²|w'|²ϱ/w² from W ≤ Λw, Lemma 2.1 at 0; correct. (2.4): log(1/y) ≥ (1−y²)/2 and the identity for 1−y²;
+  correct. Definition 2.4, (2.5), Lemma 2.5 (Fatou along an a.e. subsequence; Fejér means dominated by 4‖g‖²_∞w^{-1}): correct.
+  Definition of ‖H₀‖ and the duality remark: correct.
+- **Prop. 3.1.** Expansion b(t) = −z + (1−|z|²)Σ z̄^{j−1}t^j, coefficient of t^l in bf₋, ∫f₊k = 0, extension to L¹ by
+  continuity in measure, the test function f = k̄w, ‖f‖² = ∫fk = w(z)/(1−|z|²): all correct.
+- **Prop. 4.1.** (i)–(iii) correct (s = ‖v‖_∞v − v², W = w + κ(P[w²] − w²) with w ≤ W ≤ 2w, 2πΛ²/c = π‖w‖_∞).
+- **Lemma 5.1.** P₊(tf) = f̂(−1) + tP₊f, (1−t)Hf = H((1−t)f) − 2if̂(−1), ‖(1−t)f‖₂² ≤ Λ‖f‖²: correct.
+- **Lemma 5.2.** (a) Λ ≤ 5 from \|1−t\| ≤ 2\|t−ρ\|, \|1−ρt\| = \|t−ρ\|, \|1−t²\|²/4 ≤ 1; ‖H‖ ≤ ½(√5+√6) ≈ 2.343 < 5/2.
+  (b) u_ρ = Re((1+ρz)/(1−ρz)), ∂u_ρ = ρ(1−ρz)^{-2}: correct.
+- **Lemma 5.3.** (a) 1−\|ζ\|² = 2r cos α − r² ≥ r for r ≤ ½; (b) v = ½ r cos α; (c) arg(1−ρζ) ∈ [0, α], Re(1−ρζ)^{-2} ≥ ½\|1−ρζ\|^{-2},
+  \|1−ρζ\| ≤ 2r for ρ ≥ 1−r; (d) w ≤ 4/r + 1 ≤ 5/r; (e) area of A = πr²/2, \|1−ζ̄ζ'\| ≤ 3r, G ≥ 1/18,
+  18·64·4·2 = 9216: all correct.
+- **Thm 5.4.** (ii): (π/3)(√3/2048)∫m² dr/r = ∞; (iii): density ≥ c_K m²/(64r²), πc_K/192; (i): Fourier computation
+  ∫_D P(ζ,1)u_ρ dA = πΣρ^{\|k\|}/(\|k\|+1) ≥ π log(1/(1−ρ)), layer cake ∫(1+λ)^{-1/2} dλ = ∞; (iv): πc_K/960. All correct.
+- **Cor. 5.6.** w_n ≤ 2n+1, Λ ≤ 5, ‖w_n‖₁ ≤ 3/2, monotone convergence for (8.2), Fatou at z = 0 for (8.3): correct.
+- **Lemma 6.1.** Rightmost generation-(k+7) interval of L has mass 2^{-k-7} within 2·3^{-6}\|G\| of x; R and E∖Q
+  contribute ≤ 3(3/2)^k each; (3/4)(3/2)^6 = 8.54 > 6: correct, c₀ = 3^{-6}.
+- **(6.1), atom facts.** δ_z = dist(z, ∂G_z) ∈ [c₀\|G_z\|, \|G_z\|/2]; σ(Q) = (9/5)(2/9)^ℓ; (K1), (K2) and the consequence: correct.
+- **Lemma 6.2.** (G1) at most two generation-j intervals meet B(y,t) (three would force length ≥ 3^{1−j} > 2t), layer cake
+  for both integrals; (G2) m least with 3^{-m} ≤ 6t/c₀, (2/9)^m = (3^{-m})^{2−α}; (G3) sum ≤ 3(1+c₀^{-1})(2/3)^k;
+  (G4) masses (4/5)(2/9)^k and (7/5)(2/9)^m, 36/5 + 63/5 = 99/5: all correct.
+- **Thm 6.3.** Statement compared with the source (Part V).
+- **Prop. 6.4.** A₂: (x−c_I)² + \|I\|² ≤ 2(\|I\|² + dist²), reduction to π²P_ℍ[σ]P_ℍ[ω] ≤ 8C'/(2−α), the three atom ranges
+  ((2/α)C_σ, 4C_σ, 8C_σ), R ≥ 1 case: correct; A₂ ≤ 32C'/(2−α). Testing σ: least generation k₀, ω(I) ≤ 2^{-k₀}, (G3) summed,
+  2^{-k₀}(4/9)^{k₀} = s_{k₀} ≤ σ(I): correct. Testing ω: h_z(S) + h_z(ℝ∖S) = −ℋω(z) = 0; (6.2); boundary atoms (≤ 2 per
+  generation, split at k_*, 8√(AB') = 36C_F c₀^{α−2}); bulk atoms (maximal Q ⊂ I disjoint, e_I(z) ≥ \|Q\|, both cases r ≥ \|Q\|
+  and r < \|Q\|, 9/5 ≤ 81/20): correct; T² ≤ max(81(1+c₀^{-1})², 4C_Σ).
+- **Cor. 6.5.** For x ∈ E, ε < min δ_z and δ > 1 the truncation is inactive: correct.
+- **Lemma 7.1.** J_z ⊂ G_z, disjointness, separation ≥ d_N/2, \|1/(x−y) − 1/(x−z)\| ≤ 4ε_N/d_N² = ¼, \|F(x+u) − F(x)\| ≤ (1/8)·…,
+  Minkowski, (3/8)(9/5)^{1/2} ≈ 0.503 < 1: correct.
+- **Lemma 7.2, (7.2), (7.3), Prop. 7.3.** a.e. identification of ℋ(φW) on L_m via weak (1,1); Cauchy–Schwarz in n; left end
+  of L_n minus right end of L_m ≥ 2^{-n-1} − (25/128)8^{-n} ≥ 2^{-n-2}; dilation invariance of ℋ; Σ ≤ 288/525 < 1;
+  ‖W‖₁ ≤ 9/35, ‖V‖₁ = 1/7: correct.
+- **(7.4)–(7.6), Lemma 7.4.** h_μ' formula for a smeared atom, (16/17 ≥ 4/5), ∂_η of the Poisson kernel ≥ 12/(25(ξ−t)²);
+  distance estimates (i)–(iii) (uses λ ≤ 2^{-N-3} and N ≥ 2); 4C₃ρ²/9 = 11/80 exactly; other copies ≤ 4608/(35π) < 42;
+  ρ = 1/5832 < 10^{-3}; 4/5 − 11/80 − 1/20 = 49/80 ≥ ½; 16/9 + 11/80 + 1/20 < 3; (b) and (d) constants; disjointness of Ŝ_z
+  and ∫_{Ŝ_z} ηr^{-2} dA = √2(ρλ\|G_z\| − 4λε) ≥ ρλ\|G_z\|/√2 (8ε ≤ ρ\|G_z\| ⟺ c₀3^{-N} ≤ ¼): correct.
+- **Prop. 7.5.** ∫φ²Ŵ_N = λN, ∫V̂_N = λ, product of the constants = c₄/9 (3072/3375000 = 128/140625), sum = N,
+  ‖f‖‖g‖ ≤ λ√N/π: correct, c⋆ = πc₄ρ/(27√2).
+- **Proofs of Thms D and E.** Correct (single copy: ‖Ŵ_N‖₁‖V̂_N‖₁ < 1, so ‖H‖ ≤ (2/π)((𝔑+1)²+1)^{1/2}).
+
+No mathematical error found.
+
+---

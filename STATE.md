@@ -24,7 +24,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 - two-point-bellman (N209): paper written (11 pp.; 00:06 PT); paper audits 1, 2 running (bc-b835e27d…, bc-d6062eb2… — audit 2 relaunched after a service error); Theorem B and remarks beyond the verified list split for blind checks.
 - random-sparse-zygmund (N233): writer running (bc-1cbc0235…).
 - green-potential (N006): paper written (18 pp.; 23:55 PT); paper audits 1, 2 running (bc-897d2c78…, bc-db48d1c8…); 12 beyond-the-list items split between them for blind checks.
-- turan-small-sets (N234): paper written (22 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (23:18, 23:46 PT; the same two fixes in the proof of Theorem C and Remark 7.3(a), results unaffected); reviser running (bc-9fd3f2b5…).
+- turan-small-sets (N234): paper written (22 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS; revisions applied (00:14 PT; main.tex md5 da9fe8b1…; four flagged strengthenings: rate 7.2v in Prop. 6.5/Rem. 6.6, Rem. 6.6 for one cluster, §11 case D ≥ e^{Cs} covered, strict inequality in §11); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with

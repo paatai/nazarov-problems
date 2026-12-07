@@ -180,6 +180,90 @@ supports in the arc \(\Phi([0,1])\); the weights vanish on the gaps between the 
 
 ---
 
-## Part II. Comparison with the paper's proofs
+## Part II. Comparison with the paper's proofs (items 5, 7, 8, 9)
+
+Read after Part I was saved. Every displayed step was rechecked; constants recomputed in `code_audit2/blind_numbers.py`.
+
+**Lemma 5.2 (lines 455–459).** Same as mine except the bound \(|1-t|^2P_\rho\le4(1-\rho^2)\), obtained from
+\(|1-t|\le(1-\rho)+|\rho-t|\le2|t-\rho|=2|1-\rho t|\): correct and shorter. (b) identical. **VALID.**
+
+**Lemma 5.3 (lines 472–480).** (a)–(c), (e) identical to my derivation, including \(1-\bar\zeta\zeta'=re^{-i\alpha}\zeta'+se^{i\beta}\), the area
+\(\frac\pi2r^2\) and \(G\ge\frac1{18}\); \(c_K=\frac1{18}\cdot\frac1{64}\cdot\frac14\cdot\frac\pi2=\frac\pi{9216}\). (d) uses
+\(|1-\rho\zeta|^2\ge(1-\rho)^2+\rho^2r^2\) and a split at \(\rho=\frac12\): \(w_0\le\frac4r\), plus \(1\le\frac1r\); correct. **VALID.**
+
+**Theorem 5.4 (lines 494–530), checked as part of duty 2.** (ii): the density bound
+\(\frac r2\cdot\frac{m^2}{256r^4}\cdot\frac{\sqrt3r}4\) with \(dA=r\,dr\,d\alpha\) gives \(\frac\pi3\cdot\frac{\sqrt3}{2048}\int m^2dr/r\) — correct. (iii): density
+\(\frac r2\cdot c_Km\cdot\frac m{16r^2}\cdot\frac14\cdot\frac2r=\frac{c_Km^2}{64r^2}\) and \(\frac{\pi c_K}{192}\) — correct. (i): a different route from mine,
+by the exact identity \(\int_\D P(\zeta,1)u_\rho\,dA=\pi\sum_k\rho^{|k|}/(|k|+1)\ge\pi\log\frac1{1-\rho}\) (Fourier series in \(\varphi\); \(u_\rho(\zeta)=P(\rho\zeta,1)\)) and
+the layer-cake computation \(\int\log\frac1{1-\rho}\,d\nu=\int_0^\infty(1+\lambda)^{-1/2}d\lambda=\infty\) (uses that \(\nu\) has no atoms, true as \(m\) is
+continuous) — correct. (iv): \(\frac1r\cdot c_Km\cdot\frac m{16r^2}\cdot\frac r{20}\) and \(\frac{\pi c_K}{960}\) — correct. **VALID.**
+
+**Corollary 5.6 (lines 542–544).** For (8.2) the paper gets the explicit lower bound \(\frac\pi{16}\int_{[0,1-1/n]}\log\frac1{1-\rho}\,d\nu\to\infty\)
+from the proof of 5.4(i) (the liminf as \(x\to1\) is at most the supremum); for (8.3) it uses \(w_n(0)=\|w_n\|_1\le\frac32\), pointwise convergence
+\(w_n'\to w'\) and Fatou at \(z=0\) — same as my argument. **VALID.**
+
+**Lemma 6.1 (lines 561–567).** Simpler than mine: it evaluates \(\Hl\omega\) at the single point \(x=a+3^{-6}|G|\) and uses monotonicity.
+Rightmost generation-\((k+7)\) interval of \(L\): mass \(2^{-k-7}\), within \(2\cdot3^{-k-7}\) of \(x\), giving \(\frac34(\frac32)^{k+6}\); \(|\Hl(\omega|_R)(x)|\le3(\frac32)^k\)
+(distance \(\ge|G|/2\)); \(E\setminus Q\) covered by the siblings of the ancestors, \(\le\sum_{m<k}(\frac32)^{m+1}\le3(\frac32)^k\). Margin
+\(\frac34(\frac32)^6-6=2.54>0\). Existence and uniqueness of the zero follow from the intermediate value theorem and strict monotonicity.
+**VALID**, \(c_0=3^{-6}\) confirmed (my route gives the same constant with a larger margin).
+
+**Lemma 6.2 (lines 593–605).** (G1): "meets at most two generation-\(j\) intervals if \(3^{-j-1}<t\le3^{-j}\)" (three would force length
+\(\ge3^{1-j}>2t\)), \(2\cdot2^{-j}<2(3t)^\alpha=4t^\alpha\); layer cake correct. (G2): via \(y'\in E\), \(B(y,t)\subset B(y',2t)\); "meets at most two"
+is true (in fact at most one, as \(4t<3^{-m}\)), giving \(C_\sigma=\frac{18}5(6/c_0)^{2-\alpha}\) — correct, with a factor 2 to spare. (G3) and (G4): identical to my
+derivation; the mass \((1+\frac25)(\frac29)^m\) and \(\frac{63}{5c_0^2}2^m\) are right, total \(\frac{36+63}{5c_0^2}=\frac{99}{5c_0^2}\). **VALID.**
+
+**Prop. 6.4 (lines 632–664).** \(A_2\): the reduction \(P(\mu,I)\le2\pi\PH[\mu](c_I+i|I|)\) and the case split \(R\ge1\) / \(R<1\) are correct; the
+three bounds \(\frac2\alpha C_\sigma\), \(4C_\sigma\) (\(d\le\eta\)) and \(8C_\sigma\) (\(d>\eta\), using that only the atom \(z^\sharp\) of the gap of \(\xi\) can be closer than
+\(d\)) give \(S\le(\frac2\alpha+8)C_\sigma\eta^{-2}R^{2-\alpha}\le C'\eta^{-2}R^{2-\alpha}\), and \(\frac8{2-\alpha}\ge1\) covers \(R\ge1\). Constant \(\frac{32C'}{2-\alpha}\) correct.
+Testing \(\sigma\): identical to mine. Testing \(\omega\): the decomposition \(H_{\epsilon,\delta}(\one_I\omega)(z)=h_z(I\cap B^\circ_\delta)-h_z(I\cap B_\epsilon)\), the
+cancellation (ii) from \(\Hl\omega(z)=0\), and the pointwise bound (6.2) are correct (\(e_I(z)\ge\delta_z>0\); outside an open or closed ball of radius
+\(r\) one has \(|x-z|\ge r\)). Boundary atoms: at most two per generation; \(2\sum_k\min(A2^{-k},B'\Omega^22^k)\le8\sqrt{AB'}\Omega\) checked
+(geometric sums on each side of \(k_*\)), \(\sqrt{AB'}=\frac92C_Fc_0^{\alpha-2}\). Bulk atoms: maximal Cantor intervals \(Q\subset I\), \(e_I\ge|Q|\);
+the case \(r\ge|Q|\) gives \(\frac95C_F^2\omega(Q)\le\frac{81}{20}C_F^2c_0^{-2(1-\alpha)}\omega(Q)\); the case \(r<|Q|\) uses the lower bound
+\(r\ge c_03^{-k_r-1}\) (correct direction) and \((\frac49)^{k_1}\le(\frac49)^{k_r}\). \(\mathscr T^2\le\max(81(1+c_0^{-1})^2,4C_\Sigma)\) correct. The paper's argument
+for (T2) is shorter than mine (the \(\Omega^2\delta_z^{-2}\) bound handles the atoms near the endpoints of \(I\) without my anchored-interval
+decomposition) and gives a smaller constant. **VALID.**
+
+**Corollary 6.5 (lines 673–675).** Same as mine. **VALID.**
+
+**Lemma 7.1 (lines 692–700).** (a) correct (boundedness of \(W_N\), \(V_N\) is not argued but is immediate from the definitions:
+\(W_N\le\max s_z/(2\eps_N)\), \(V_N\le1/(2\eps_N)\)). (b) Slightly different from mine: it compares \(\Hl(\varphi W_N)\) with \(F\) pointwise on the
+support of \(V_N\) (error \(\frac14\int|\varphi|W_N\), using \(|x-y|,|x-z|\ge d_N/2\)) and then \(F(x+u)\) with \(F(x)\) (error \(\frac18(\frac95)^{1/2}\|\varphi\|\));
+\((\frac14+\frac18)(\frac95)^{1/2}=0.503<1\). Correct. **VALID.**
+
+**Lemma 7.2 (lines 708–717).** Same as mine, with the interchange of \(\Hl\) and the series justified (absolute convergence on \(L_m\) when
+\(\|V_m\|_1>0\), \(L^1\) convergence and weak type (1,1)). **VALID.**
+
+**Copies and Prop. 7.3 (lines 718–743).** \(2^{-n-1}-\frac{25}{128}8^{-n}\ge2^{-n-2}\) iff \(4^n\ge\frac{25}{32}\): true. The copy bound (7.3): both sides
+scale by \(8^{-n}\) under \(y=T_n(t)\) (the paper does not mention the Jacobian, but the identity it states plus this remark gives (7.3)).
+\(\Sigma\le\frac{288}{525}\) recomputed (`blind_numbers.py`: 0.5486). **VALID.**
+
+**Lemma 7.4 (lines 776–811).** Distance estimates (i)–(iii): \(\rho|G_z|+\eps\le\frac3{16}c_0|G_z|\) correct; (iii) uses \(\lambda=8^{-N}\le2^{-N-3}\) and
+\(2\lambda\le2^{-N-3}\), true for \(N\ge2\). (a): \(\frac{4C_3\rho^2}9=\frac{4\cdot99}{5\cdot64\cdot9}=\frac{11}{80}\) exactly; other copies \(\frac{4608}{35\pi}=41.9<42\);
+\(42\le\frac1{20}\frac9{\pi\rho^2}\) since \(\rho=1/5832\); then \(\frac45-\frac{11}{80}-\frac1{20}=0.6125\ge\frac12\) and \(\frac{16}9+\frac{11}{80}+\frac1{20}=1.965\le3\), so
+\(|\cW'|\ge\frac{\hat s}{4\pi r^2}\ge\cW/(12\eta)\). (b): all of \(V\) is at horizontal distance \(\ge2\eta\), every part contributes positively to \(\partial_\eta\cV\);
+\(\int_{Q_z^\eps}V_N\ge\omega(Q_z)\) and \(|\xi'-x|\le\frac54|Q_z|\) give \(\frac{12}{25\pi}\cdot\frac{16}{25}(\frac92)^k\lambda^{-1}\), half of which is \(\frac{96}{625\pi}(\frac92)^k\lambda^{-1}\).
+(d): \(\frac{16}{25}8^N\ge\frac{16}{25}\cdot512>\frac{512}7\) for \(N\ge3\). Area: \(8\eps=c_0^29^{-N}/2\le\rho3^{-N}\) iff \(c_03^{-N}\le\frac14\). All correct. **VALID.**
+
+**Prop. 7.5 (lines 820–834).** Test function \(\varphi_z=(\frac32)^{k(z)}\) (the optimizer of my Cauchy–Schwarz step); \(\int\varphi^2\widehat W_N=\lambda N\);
+constant \(\frac29\cdot\frac{16}{25}\cdot\frac12\cdot\frac1{12}\cdot\frac{96}{625}\cdot\frac1{\pi^2}=\frac{c_4}9\); \((\frac92)^k3^{-k-1}=\frac13(\frac32)^k\); the sum is \(\lambda N\);
+\(\|f\|\|g\|\le\lambda\sqrt N/\pi\). Gives exactly \(c_\star=\frac{\pi c_4\rho}{27\sqrt2}\), as in my derivation. **VALID.**
+
+**Theorems D and E (lines 838–844).** Identical to my derivations B8, B9. In the proof of Theorem E the use of Lemma 2.6(i) needs
+\(\|\widehat W_N\|_1\|\widehat V_N\|_1\le1\); this holds (\(\le\frac9564^{-N}\)) but is not said (optional O-item below). **VALID.**
+
+### Verdicts on my blind-check items
+
+| Item | Content | Verdict |
+|---|---|---|
+| 5 | Lemmas 5.2–5.3: \(\Lambda\le5\), \(\|H\|<\frac52\), sector estimates, \(c_K=\pi/9216\) | **VALID** |
+| 7 | Corollary 5.6 (Theorem E for (8.2), (8.3)) | **VALID** |
+| 8 | (8.4) route: Lemma 6.1 (\(c_0=3^{-6}\)), Lemma 6.2, Prop. 6.4 (\(A_2\le32C'/(2-\alpha)\), \(\mathscr T^2\)), Cor. 6.5, Lemmas 7.1, 7.2, Prop. 7.3, Lemma 7.4 (\(\rho=c_0/8\)), Prop. 7.5 (\(c_\star\)), Theorem D | **VALID** |
+| 9 | Theorem E for \(\|H_0\|\) via a single copy, \(B=\max(\frac52,\frac2\pi((\mathfrak N+1)^2+1)^{1/2})\) | **VALID** |
+
+---
+
+## Part III. The other proofs (duty 2)
 
 (in progress)
