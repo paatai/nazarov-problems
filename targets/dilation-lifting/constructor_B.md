@@ -5,8 +5,8 @@ Author: Curated by Paata Ivanisvili. Second pass, 2026-12-07 (started 16:16 UTC)
 subsets of s-concave probabilities and a geometric localization theorem*, Discrete Comput. Geom. 31 (2004) 327–335 (Theorem 2,
 checked in a copy in /tmp). Code: `code_B/` (Python, numpy/scipy; LP solver HiGHS through `scipy.optimize.linprog`).
 
-STATUS: DRAFT 6 (17:50 UTC). All sections written; §§5.3–5.4 (level splitting, right-truncation transfer) added; final
-consistency pass pending.
+STATUS: COMPLETE (2026-12-07, 18:05 UTC). All sections written and cross-checked; §§5.3–5.4 (level splitting, two-piece
+gamma validity, right-truncation transfer) are the main additions of the last hour.
 
 ## 0. Summary
 
@@ -54,8 +54,9 @@ and (Mix) without the monotone part. Its best bound is an infinite linear progra
   boundary-gap inequality passes from a measure to its normalized restriction to (α, β). Every κ-concave measure on (α, β) is
   a limit of such restrictions of κ-concave measures on (α, ∞) (affine continuation of V). So it suffices to derive (BG_κ) on
   half-lines (α, ∞); with Prop. 5.5 this proves (BG_κ) from (LC) for every right truncation of two-piece V, including
-  Counterexample 2 of the hostile audit. [numerical] The gamma mixture alone still fails on some half-line measures (steep right
-  kink after a flat stretch, which tends to Counterexample 2), where the level splitting succeeds.
+  Counterexample 2 of the hostile audit. [numerical] The gamma mixture alone still fails on some half-line measures (a long
+  flat stretch after the mode; 119 of 648 three-piece configurations), where the level splitting succeeds (all 1296
+  three-piece configurations, 3 of which need an interior level c).
 - (§6) [numerical] LP experiments (cellwise relaxation, column generation; evidence only): (Mix⁺) reaches the target on the
   two hostile counterexamples to Lemma M′ (for the first one trivially: its density is nondecreasing on the gap), on V = 1+|x|,
   and on a near-model family with heavy left tail (V = max(1−εx, 1+x/m), ε up to 1000, δ down to 0.02), where the converged
@@ -348,7 +349,8 @@ all right truncations of two-piece V.
 [numerical, `code_B/hybrid.py`, `scan_hybrid.py`, `laplace_mix.py`, `test_halfline.py`] Evidence. (i) c = 0 alone (Lemma M′)
 reaches the target on V = 1+|x|, on the near-model family of §6 (all eleven rows), on three random piecewise-linear V (§6) and
 on 180 random half-line V (§5.4); it fails on right-truncated configurations of the hostile type and on half-line measures
-close to them (§5.4, remark (a)); it reproduces the hostile values (e.g. 0.9988380 at Counterexample 2, δ = 0.01). (ii) Scan of
+with a long flat stretch after the mode (§5.4, remarks (a), (c)); it reproduces the hostile values (e.g. 0.9988380 at
+Counterexample 2, δ = 0.01). (ii) Scan of
 360 configurations V = max(1 − εx, 1 + ax), m = 1, K = (−1000, hi), ε ∈ {1, 3}, a ∈ {0.003, 0.01, 0.03, 0.1, 0.3},
 b ∈ {0.003, 0.01, 0.03, 0.1, 0.3, 1}, δ ∈ {0.01, 0.05, 0.2}, hi ∈ {10, 1000}, c on a 9-point grid in [0, p(b)]: c = 0 fails in
 96 configurations, c = p(b) fails in 89, both fail in one (ε = 3, a = 0.03, b = 0.1, δ = 0.01, hi = 10: −5.4e−6 and −6.7e−6),
@@ -399,7 +401,11 @@ in (0.01, 30), δ ∈ {0.5, 0.2, 0.05, 0.01}, 70 of them with a finite left end 
 the target in all cases; steep right kinks after a flat stretch, as in (a), are rare in such samples. (c) Three-piece
 V = max(1 − εx, 1 + ax, 1 + aR + A(x − R)) on (−10^7, 10^7), m = 1 (`scan_kink.py`), ε ∈ {0.3, 1, 3}, a ∈ {0.003, 0.03, 0.3},
 R ∈ {0.3, 3, 30}, A ∈ {3, 30, 300}, b ∈ {0.1, 0.5, 0.9, 2}·R, δ ∈ {0.01, 0.1}: 648 configurations; the gamma mixture and the
-best c reach the target in all, the envelope fails in 205.
+best c reach the target in all, the envelope fails in 205. With b ∈ {0.001, 0.003, 0.01, 0.03}·R instead (b near the mode,
+after which comes a long flat stretch): 648 configurations; the gamma mixture fails in 119, the envelope in 66, both in 3
+(e.g. ε = 3, a = 0.03, R = 30, A = 30, b = 0.09, δ = 0.01: −3.5e−7 and −8.0e−6), and the best c reaches the target in all
+(there +6.6e−6); smallest relative margin 1.2%. So on half-lines the gamma mixture fails as soon as a long flat stretch
+follows the mode, not only near Counterexample 2, and Conjecture H survives.
 So, after Corollary 5.7(i), the smallest missing lemma is Conjecture H for κ-concave measures on half-lines (α, ∞).
 
 ## 6. Numerics (evidence only)
@@ -506,8 +512,8 @@ mixture's margins at δ = 0.5 / 0.1 / 0.01:
   [proved] removes the additivity objection to mixing the monotone step with mixtures. The gamma mixture of μ itself fails at
   Counterexample 2 for every right truncation of the support, and also on some half-line measures [numerical]. The candidate
   that suffices is Conjecture H on half-lines (an explicit one-parameter certificate), open, with numerical support (no
-  failure in 360 scan configurations, the steep-kink family, or the LP tests). No configuration was found where every
-  admissible decomposition loses; the near-model family is tight but positive.
+  failure in 360 two-piece and 1296 three-piece scan configurations, nor in the LP tests). No configuration was found where
+  every admissible decomposition loses; the near-model family is tight but positive.
 
 ### 7.2 Smallest missing lemma (κ < 0)
 
@@ -518,7 +524,7 @@ Known cases [proved]: p nondecreasing on (α,b) (λ_inc = μ|_J); μ log-concave
 Lemma T's class; small cap (Cor. 5.4); V = max(1 − εx, 1 + ax) on R (Prop. 5.5); and, through Lemma 5.6 (where the bound
 comes from (LC) for pieces of an extension rather than from a decomposition of μ), every right truncation of these.
 Explicit form to prove: Conjecture H (§5.3), max over 0 ≤ c ≤ p(b) of the level-splitting value, and by Cor. 5.7(i) only on
-half-lines (α, ∞). The first open cases: three-piece V on R with a steep right kink after a flat stretch (§5.4, remark (a)),
+half-lines (α, ∞). The first open cases: three-piece V on R with a long flat stretch after the mode (§5.4, remarks (a), (c)),
 where the gamma mixture fails and an interior or top level c is needed; and two-piece V with a finite left end α. In both,
 the computation of Prop. 5.5 breaks: ρ_s([b,∞)) is no longer θe^{−sab} with θ independent of s, and the mixing law of
 (p − c)_+ is no longer Γ(m,1). In the scan, one configuration (ε = 3, a = 0.03, b = 0.1, δ = 0.01, R = 10) needs an interior c.

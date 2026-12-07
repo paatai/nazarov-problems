@@ -46,3 +46,24 @@ derivation of a κ ≠ 0 dilation inequality from κ = 0 found.
   finding, not a verified theorem.
 - Open: derivations outside the narrow classes (data-dependent parameters, other sets, nonlinear combination); κ < 0.
 
+## Second pass: constructor B (bc-5d278daf…, `constructor_B.md`, finished 2026-12-07 10:03 PT) — claims under audit
+Class (Mix⁺) at one left boundary gap: decompositions μ = ∫ρ w(dρ) + λ_inc + λ_0 (log-concave pieces bounded by (LC), a nondecreasing-density part
+on the gap, a neutral part); its value is an infinite LP with an explicit dual.
+- [proved] Prop. 2.2 (weak duality), Cor. 2.3 (set certificates cannot detect failure), Prop. 2.4 (dual check reduced to log-affine segments, via
+  Fradelizi–Guédon 2004, Thm 2).
+- [proved] Prop. 3.1 (κ < 0: gamma mixture optimal at the model), Prop. 3.2 (gap-level Jensen barrier for (Mix), κ > 0), **Theorem 3.3** (0 < κ < 1,
+  in particular (1.3) at the cone: no (Mix⁺) certificate reaches the target at the model, also with per-piece δ′, cylinder pieces, extensions; the
+  supremum is attained, so no limit of certificates works). [numerical] gaps: Φ⁺ ≤ 0.5353 vs 0.5625 (n = 2), 0.3775 vs 0.4219 (n = 3).
+- [proved] Lemma 4.1 (Combination Lemma: monotone part + remainder satisfying its own boundary-gap inequality).
+- [proved] κ < 0: Lemma 5.1 (Lemma T: transport decomposition, valid when (G^{−1/m})′ is log-concave; fails for power-type left tails and for
+  densities positive at a finite right end), Prop. 5.3 + Cor. 5.4 (level-splitting certificates; Cor. 5.4 covers Counterexample 2 of the first
+  hostile audit), Prop. 5.5 (gamma mixture valid for two-piece V on ℝ), Lemma 5.6 + Cor. 5.7 (right-truncation transfer: half-lines suffice; with
+  Prop. 5.5 settles both hostile counterexamples via (LC)), Remark 5.8 (extensions do not circumvent Thm 3.3).
+- Open: Conjecture H (some level c ∈ [0, p(b)] reaches φ_κ(G(b)) for every κ-concave μ on a half-line) ⇒ (K_κ), n = 1, κ < 0, from (LC) within
+  (1D+). [numerical] no failure in about 2,000 configurations.
+
+## Launched (2026-12-07 10:03 PT)
+- Hostile audit B (all [proved] claims of constructor B, fairness of the class, literature): bc-6d8d215b… → `audit_hostile_B.md`.
+- Blind reconstruction B, level 1 (`blind_statements_B.md`: D1 = Thm 3.3, D2 = Props 3.1–3.2, D3 = Lemma 4.1, D4 = Lemma 5.1, D5 = Props 5.3, 5.5,
+  D6 = Lemma 5.6 + Cor. 5.7): bc-e4f5f5d5… → `blind_reconstruction_B.md`.
+

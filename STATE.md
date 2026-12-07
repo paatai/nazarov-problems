@@ -117,7 +117,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - dilation-lifting (P051-Q1 / N104, deriving the sharp dimensional dilation inequality from the dimension-free one): **N104 VERIFIED partial,
   modest** (08:16 PT; hostile + blind): lifting exactness (known: Bobkov–Melbourne 2016), reduction to 1/N-concave marginals, Jensen barrier
   for linear derivations (near-definitional; new AFAWCT), gamma mixture lossless at the model, naive mixture lemma false; Lemma M′ FALSE
-  (hostile counterexample) ⇒ the κ < 0 derivation withdrawn. Constructor B (broader classes / κ < 0; bc-5d278daf…) running; paper after B.
+  (hostile counterexample) ⇒ the κ < 0 derivation withdrawn. Constructor B (10:03 PT; unaudited): Thm 3.3 — for 0 < κ < 1 (incl. (1.3)) no (Mix⁺)
+  gap-level certificate from (LC) reaches the target at the model; κ < 0: Lemma T, Combination Lemma, level splitting, two-piece V, half-lines
+  suffice (settles both hostile counterexamples); open: Conjecture H. Hostile B (bc-6d8d215b…), blind B (bc-e4f5f5d5…): running; paper after.
 - lattice-lebesgue (ATT / N223, Lebesgue constants ≳ lnⁿN for dilates of any bounded W containing a ball): **N223 VERIFIED partial**
   (06:53 PT; hostile + blind A + blind B; conjecture open): (C) ⟺ lattice statement (Q*_n) (counterexample cube ∪ countable rational set if
   it fails), descent n ⇒ n−1; n = 2 for a fat extreme (star-shaped w.r.t. a disc, Lipschitz domains, polynomial cusps; polygons known);

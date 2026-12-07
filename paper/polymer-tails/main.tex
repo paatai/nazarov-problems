@@ -1,0 +1,407 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The right tail of the free energy of directed polymers in weak disorder},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\bB}{\mathbb{B}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\vb}{\bar v}
+\newcommand{\Fb}{\bar F}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cS}{\mathcal{S}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\conv}{conv}
+\raggedbottom
+
+\begin{document}
+
+\title[The right tail of the polymer free energy]{The right tail of the free energy of directed polymers in weak disorder}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60K37; Secondary 82D60, 60E15, 60F10}
+\keywords{directed polymers, random environment, weak disorder, partition function, lower tail, concentration of measure}
+
+\begin{abstract}
+For the directed polymer in an i.i.d.\ random environment $\xi$ on $\Z^d\times\Z$, $d\ge3$, let $Z$ be the almost sure limit of the normalized point-to-line partition functions and $\Phi=-\ln Z$. Hurth, Khanin, Navarro Lameda and Nazarov conjectured that, for compactly supported $\xi$ and small inverse temperature $\beta$, the left tail of the density of $\Phi$ behaves like $\exp(-|\Phi|^{1+d/2})$, the right tail like $\exp(-\Phi^{1+d})$, and that $\ln\la Z^l\ra$ grows like $l^{1+2/d}$. Reading these predictions for tail probabilities on the logarithmic scale, we prove the right-tail prediction: if $\xi$ takes values in a bounded interval and is not almost surely constant, and $\beta$ lies in the $L^2$ region $\alpha_d\lambda<1$ of Sinai's theorem (which contains all small $\beta>0$), then $\exp(-Cu^{1+d})\le Q(\Phi>u)\le 2\exp(-cu^{1+d})$ for all large $u$. The upper bound also holds, uniformly in $N$, for the partition functions with finite horizon $N$, and the lower bound holds for every $\beta$ and every non-degenerate $\xi$ with $\la e^{\beta\xi}\ra<\infty$. The proof of the upper bound combines a deterministic spreading of the polymer, a decelerating random drift whose entropy cost is paid by a change of measure on paths, and Talagrand's concentration inequality; the variance proxy is the expected number of collisions of two drifted walks, which is of order $u^{1-d}$. The left-tail and moment predictions are false: in weak disorder the left tail of $\Phi$ is exponential and only finitely many moments of $Z$ are finite. This follows from a sharper theorem of Junk and Lacoin; we include a short self-contained proof. We do not treat densities.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The conjecture}\label{sec:conj}
+Let $d\ge3$. Let $\gamma=(\gamma_j)_{j\ge s}$ be the discrete-time simple symmetric random walk on $\Z^d$ with $\gamma_s=x$, with law $P_{x,s}$ and expectation $E_{x,s}$, and let $(\xi(x,t))_{x\in\Z^d,\,t\in\Z}$ be i.i.d.\ real random variables with law $Q$ and expectation $\la\cdot\ra$, such that $c(\beta):=\la e^{\beta\xi(0,0)}\ra<\infty$ for the inverse temperature $\beta>0$ under consideration. Hurth, Khanin, Navarro Lameda and Nazarov \cite{HKLN} study the normalized point-to-line partition functions
+\begin{equation}\label{eq:Zt}
+Z^t_{x,s}=c(\beta)^{-(t-s+1)}\,E_{x,s}\Bigl[\exp\Bigl(\beta\sum_{j=s}^{t}\xi(\gamma_j,j)\Bigr)\Bigr],\qquad t\ge s,
+\end{equation}
+and their limits $Z^\infty_{x,s}=\lim_{t\to\infty}Z^t_{x,s}$. They work in the region $\alpha_d\lambda<1$, where $\alpha_d$ and $\lambda$ are the constants recalled in \eqref{eq:constants} below; there $Z^t_{x,s}\to Z^\infty_{x,s}$ in $L^2(Q)$ by a theorem of Sinai \cite[Theorem~1]{Si95}, restated as \cite[Theorem~2.1]{HKLN}. Their motivation comes from global solutions of the stochastic heat equation and of the random Hamilton--Jacobi equation, which are related by $\Phi=-\ln Z$. In the concluding remarks of the introduction of \cite{HKLN} (Section~1, remark~3, p.~3 of the arXiv version) they write:
+\begin{quote}
+3. It is interesting to study the probability distribution for the limiting partition function $Z := Z_{x,s}^{\infty}$ and for $\Phi=-\ln{Z}$. Although these probability distributions are not universal, we believe that the tail distributions have many universal features. We conjecture that in the case when the probability distribution of $\xi$ has compact support, the left tail of the density for $\Phi$ behaves like $\exp{[-\Phi^{1+d/2}]}$ and the right tail decays like $\exp{[-\Phi^{1+d}]}$. A related conjecture concerns the moments $m(l) :=\langle Z^l\rangle$ of $Z$, which we conjecture to grow as $\exp{[l^{1+2/d}]}$ in the limit $l\to \infty$. If the disorder $\xi$ is Gaussian, then for any $\beta>0$ only a finite number of moments for $Z$ is finite. Thus, one can expect exponential decay of the left tail for $\Phi$.
+\end{quote}
+
+\subsection{Interpretation}\label{sec:interp}
+The quotation leaves three points open, which we fix as follows.
+\begin{enumerate}
+\item[(i)] \emph{Parameters.} The results of \cite{HKLN} are proved for $d\ge3$ and $\alpha_d\lambda<1$; for bounded $\xi$ this holds for all sufficiently small $\beta>0$ (Section~\ref{sec:wd}). We adopt this regime, and we say so explicitly when a statement holds more generally.
+\item[(ii)] \emph{Densities.} No regularity of the law of $\Phi$ is known; for discretely distributed $\xi$ we do not even know whether $\Phi$ has a density. We therefore read the three predictions for \emph{tail probabilities}, on the logarithmic scale and with unspecified constants. A density bound of the predicted form would imply the corresponding tail bound by integration, but not conversely. We do not treat densities.
+\item[(iii)] \emph{Base point.} By stationarity the law of $Z^\infty_{x,s}$ does not depend on $(x,s)$; we take $Z=Z^\infty_{0,0}$ and $\Phi=-\ln Z\in(-\infty,+\infty]$.
+\end{enumerate}
+Since $\Phi\to-\infty$ corresponds to large values of $Z$, the three predictions become the following statements, in which $0<c\le C<\infty$, $u_0$ and $l_0$ depend only on $d$, $\beta$ and the law of $\xi$:
+\begin{align*}
+&\text{(L)}\quad \exp(-Cu^{1+d/2})\le Q(\Phi<-u)\le \exp(-cu^{1+d/2})\quad\text{for }u\ge u_0;\\
+&\text{(R)}\quad \exp(-Cu^{1+d})\le Q(\Phi>u)\le \exp(-cu^{1+d})\quad\text{for }u\ge u_0;\\
+&\text{(M)}\quad \la Z^l\ra<\infty\ \text{for all } l>0,\ \text{and}\ c\,l^{1+2/d}\le\ln\la Z^l\ra\le C\,l^{1+2/d}\quad\text{for }l\ge l_0.
+\end{align*}
+The statements (L) and (M) are related by Legendre duality: $\sup_{u>0}(lu-cu^{1+d/2})$ is of order $l^{1+2/d}$.
+
+\subsection{Results}\label{sec:results}
+The constants $\alpha_d$, $\lambda$ and the return probability $\pi_d$ of the simple random walk are recalled in \eqref{eq:constants}; the condition $\alpha_d\lambda<1$ is equivalent to $(1+\lambda)\pi_d<1$. We write $Z^N=Z^N_{0,0}$.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge3$. Suppose that $\xi(0,0)$ takes values in a bounded interval and is not almost surely constant, and let $\beta>0$ satisfy $\alpha_d\lambda<1$. Then statement \textup{(R)} holds. More precisely, there are constants $0<c\le C<\infty$ and $u_0$, depending only on $d$, $\beta$ and the law of $\xi$, such that for all $u\ge u_0$
+\begin{equation}\label{eq:main}
+\exp(-Cu^{1+d})\le Q(\Phi>u)\le 2\exp(-cu^{1+d}).
+\end{equation}
+Moreover, for all $u\ge u_0$ we have $Q(Z^N<e^{-u})\le 2\exp(-cu^{1+d})$ for every $N\ge0$, and $Q(Z^N<e^{-u})\ge\exp(-Cu^{1+d})$ for every $N\ge Cu$.
+\end{theorem}
+
+The upper bound is Theorem~\ref{thm:upper}. The lower bound holds in much greater generality:
+
+\begin{theorem}\label{thm:lower-intro}
+Let $d\ge1$ and $\beta>0$ with $c(\beta)<\infty$, and suppose that $\xi(0,0)$ is not almost surely constant. Then there are $C_A,u_A>0$, depending only on $d$, $\beta$ and the law of $\xi$, such that $Q(\Phi>u)\ge\frac12\exp(-C_Au^{1+d})$ for all $u\ge u_A$.
+\end{theorem}
+
+No weak-disorder or boundedness assumption is needed here; in strong disorder $Z=0$ almost surely and the statement is trivial. Theorem~\ref{thm:lower-intro} is Theorem~\ref{thm:lower}, which also contains the finite-horizon statement; Theorem~\ref{thm:main} follows from Theorems~\ref{thm:lower} and~\ref{thm:upper} (with $C=\max\{C_A+1,3/\delta\}$ in the notation of Theorem~\ref{thm:lower}, and $u_0\ge1$ large).
+
+The other two predictions fail.
+
+\begin{proposition}\label{prop:left-intro}
+Let $d\ge1$ and $\beta>0$ with $c(\beta)<\infty$, suppose that $\xi(0,0)$ is not almost surely constant, and assume weak disorder, i.e.\ $Q(Z>0)=1$. Then there are $c_C,C_C>0$, depending only on $d$, $\beta$ and the law of $\xi$, such that
+\[
+Q(\Phi<-u)\ge c_C\,e^{-C_Cu}\quad\text{for all }u\ge0,\qquad\text{and}\qquad \la Z^l\ra=\infty\quad\text{for all }l\ge C_C.
+\]
+In particular, under the hypotheses of Theorem~\ref{thm:main}, statements \textup{(L)} and \textup{(M)} are false.
+\end{proposition}
+
+Proposition~\ref{prop:left-intro} is known in a sharper form. Junk and Lacoin \cite[Theorem~2.1]{JL25} proved that, if $\la e^{\beta'\xi}\ra<\infty$ for all $\beta'\ge0$ and weak disorder holds, then $Q(W>u)\asymp u^{-p^*(\beta)}$, that is, the ratio of the two sides stays between two positive constants for large $u$. Here $W$ is the normalized point-to-line limit without the starting site (Section~\ref{sec:model}) and $p^*(\beta)=\inf\{p>0:\sup_n\la W_n^p\ra=\infty\}$; they state that $p^*(\beta)\in[1+\frac2d,\infty)$. For bounded $\xi$ we have $Z=w(0,0)W$ with $w(0,0)$ bounded above and below by positive constants, so $Q(\Phi<-u)=Q(Z>e^u)$ is comparable to $e^{-p^*(\beta)u}$, which is exponential, not $\exp(-\Theta(u^{1+d/2}))$. We include Proposition~\ref{prop:left-intro} because its proof is short, uses only $c(\beta)<\infty$, and shows directly that $p^*(\beta)<\infty$ (Remark~\ref{rem:pstar}). It also refutes the density form of the left-tail prediction, since a bound $\exp(-cv^{1+d/2})$ for the density of $\Phi$ at $-v$, $v\ge v_0$, would integrate to an upper bound of the form $\exp(-c'u^{1+d/2})$ for $Q(\Phi<-u)$. Finally, the remark of \cite{HKLN} that for Gaussian $\xi$ only finitely many moments of $Z$ are finite holds for every non-degenerate $\xi$ with $c(\beta)<\infty$, in weak disorder.
+
+\subsection{Known results}\label{sec:known}
+\emph{Small values of $W$.} Bounds of the form $Q(W_N\le e^{-u})\le C\exp(-u^2/C)$, uniform in $N\ge1$, are known: for Gaussian environments in the $L^2$ region by Carmona and Hu \cite[Theorem~1.5]{CH02}, for bounded environments in the $L^2$ region by Moreno \cite[Proposition~1]{Mo10} (see also Lygkonis and Zygouras \cite[Proposition~4.1]{LZ22}), and beyond the $L^2$ region, under the condition $p^*(\beta)>1+\frac2d$, by Junk and Nakajima \cite[Theorem~1.2]{JN25}. For the semi-discrete model with Gaussian noise and small $\beta$, a bound $Q(Z_0^{y,t}<e^{-u})<c\,e^{-u^2/c}$ for all $t,u>0$ was proved by Hurth, Khanin and Navarro Lameda \cite[Theorem~2.5]{HKN26}. By Fatou's lemma such bounds pass to $W$, and hence to $\Phi$ when $\xi$ is bounded. All of these bounds have exponent $2$. For Gaussian $\xi$ the exponent $2$ is optimal (Remark~\ref{rem:hyp}), so the exponent $1+d$ in (R) is specific to environments that are bounded below.
+
+\emph{Finite horizon.} For a fixed finite horizon $T$, the lower-tail large deviations of $\ln Z_T$ at scale $T$, that is, the probabilities that $\ln Z_T$ falls below its almost sure asymptotic value $Tf$ by $\eps T$, were studied by Ben-Ari \cite{BA09}, who obtained estimates of the rate that are sharp up to multiplicative constants; for environments whose negative part has a sufficiently light tail, the rate is of order $T^{1+d}$ \cite[Corollary~1]{BA09}. For last-passage percolation and related models see Cranston, Gauthier and Mountford \cite{CGM09}. With $u=\eps T$ this is the order $\exp(-\Theta(u^{1+d}))$ of \eqref{eq:main}, but only at the horizon $T\asymp u$. The infinite-horizon quantity $\Phi$ requires control of the polymer at all later times, which is the main point of Theorem~\ref{thm:upper}.
+
+\emph{Upper tail of $W$.} See the discussion after Proposition~\ref{prop:left-intro}; besides \cite{JL25}, \cite{HKLN} gives no tail results for $Z$.
+
+\subsection{What is new}\label{sec:new}
+As far as we can tell, the upper bound of Theorem~\ref{thm:main} (Theorem~\ref{thm:upper}) and the lower bound of Theorem~\ref{thm:lower-intro} for the infinite-horizon quantity $\Phi$ are new; we found no lower-tail bound for $W$ (or uniform in $N$ for $W_N$) with an exponent larger than $2$. The finite-horizon form of the lower bound (Theorem~\ref{thm:lower}) is the easy half of the finite-horizon estimates of \cite{BA09,CGM09}. Proposition~\ref{prop:left-intro} is known in the sharper form of \cite[Theorem~2.1]{JL25}. The concentration lemma that we use (Lemma~\ref{lem:T}) is essentially contained in Caravenna, Toninelli and Torri \cite[Lemma~3.3 and Proposition~3.4]{CTT17}.
+
+\subsection{Ideas of the proofs}\label{sec:ideas}
+\emph{Lower bound.} Every path that starts at $(0,0)$ stays, during its first $m$ steps, in the light cone $\{(x,j):0\le j<m,\ \|x\|_1\le j\}$, which has at most $2^dm^{1+d}$ sites. If all weights $w=e^{\beta\xi}/c(\beta)$ in the cone are at most $e^{-\delta}$, every path loses the factor $e^{-\delta m}$. The rest of the partition function depends only on the environment after time $m$; it is independent of this event and has mean at most one. With $m\asymp u/\delta$ the cost is $\exp(-O(u^{1+d}))$. Theorem~\ref{thm:upper} shows that, for bounded environments, no cheaper way to make $\Phi$ larger than $u$ exists, up to the value of the constant.
+
+\emph{Upper bound.} For a path measure $\Pi$ that does not depend on the environment, $\ln E_\Pi[\prod_j w(\gamma_j,j)]$ is a convex function of the environment. Its gradient is $\beta$ times the vector of one-time marginals of the polymer measure, and the square of its norm is the overlap of two replicas. Talagrand's inequality, in the form of Lemma~\ref{lem:T}, bounds the lower tail by $\exp(-cs^2/K^2)$, where $K^2$ is a typical value of the squared gradient; by the replica formula (Lemma~\ref{lem:replica}) $K^2$ is controlled by the expected number of collisions of two independent paths drawn from $\Pi$. For the walk started at a point this number is of order one, which gives the classical exponent $2$. We first pay a factor $e^{-O(u)}$, using $w\ge e^{-D}$, to spread the starting point uniformly over the points at $\ell^1$-distance at most $n\asymp u$; this reduces the collision number to order $n^{2-d}$ and gives the exponent $d$ (Remark~\ref{rem:noDrift}). To reach $1+d$, the paths then move with a random drift $v_s\omega$, with $\omega$ uniform in the unit ball and speed $v_s=\vb(1+s/s_*)^{-d/(d+2)}$ at time $s$, where $s_*\asymp n$. The drift separates two copies ballistically for a long time, and the expected number of collisions becomes of order $n^{1-d}$ (Lemma~\ref{lem:D2}). The relative entropy of the drifted walk with respect to the simple random walk is of order $\sum_sv_s^2\asymp n$, which fits in the budget. The likelihood ratio is random; we restrict to a set of paths of probability at least $\frac34$ on which it is at least $e^{-\Gamma}$ with $\Gamma\le u/4$. The resulting path measure does not depend on the environment, so convexity is preserved. The condition $\alpha_d\lambda<1$ enters through exponential moments of the collision number (Corollary~\ref{cor:D3}).
+
+\subsection{Organization}
+Section~\ref{sec:setting} fixes the model and collects the tools. Section~\ref{sec:lower} proves the lower bound, Section~\ref{sec:left} the statements on the left tail and the moments, and Section~\ref{sec:upper} the upper bound. Section~\ref{sec:numerics} reports a Monte Carlo computation of collision numbers, as evidence only, and Section~\ref{sec:open} lists open problems.
+
+\section{Setting, notation and tools}\label{sec:setting}
+
+\subsection{The model}\label{sec:model}
+In this section $d\ge1$; the condition $d\ge3$ is needed only in Section~\ref{sec:upper} and wherever $\alpha_d$ appears. We write $\|x\|_1$ and $\|x\|_\infty$ for the $\ell^1$ and $\ell^\infty$ norms on $\Z^d$ and $\R^d$, $|x|$ for the Euclidean norm, and $e_1,\dots,e_d$ for the unit vectors. The law $P_{x,s}$ of the simple symmetric random walk $(\gamma_j)_{j\ge s}$ with $\gamma_s=x$ has independent steps, uniformly distributed on $\{\pm e_1,\dots,\pm e_d\}$; $E_{x,s}$ is its expectation and $q^z_t=P_{0,0}(\gamma_t=z)$, so that $q^z_t=q^{-z}_t$.
+
+The environment $(\xi(x,t))_{x\in\Z^d,t\in\Z}$ is i.i.d.\ under $Q$, with expectation $\la\cdot\ra$; $\beta>0$ and $c(\beta)=\la e^{\beta\xi(0,0)}\ra<\infty$. The weights
+\[
+w(x,t)=\frac{e^{\beta\xi(x,t)}}{c(\beta)}
+\]
+are i.i.d., positive, with $\la w(x,t)\ra=1$. We write $\xi$ and $w$ for generic copies of $\xi(0,0)$ and $w(0,0)$. We call $\xi$ \emph{non-degenerate} if it is not almost surely constant. Then $w$ is not almost surely constant, and since $\la w\ra=1$ we have $Q(w<1)>0$ and $Q(w>1)>0$.
+
+For $s\le t$ and $x\in\Z^d$, the partition function \eqref{eq:Zt} is
+\[
+Z^t_{x,s}=E_{x,s}\Bigl[\prod_{j=s}^tw(\gamma_j,j)\Bigr];
+\]
+as in \cite{HKLN}, the starting site $j=s$ is included. By Fubini's theorem $\la Z^t_{x,s}\ra=1$, and $t\mapsto Z^t_{x,s}$ is a non-negative martingale with respect to $\cF_t=\sigma(\xi(y,j):y\in\Z^d,\ s\le j\le t)$ \cite{Bo89}, \cite[remark after Theorem~2.1]{HKLN}. Hence $Z^\infty_{x,s}=\lim_{t\to\infty}Z^t_{x,s}$ exists $Q$-almost surely in $[0,\infty)$, and $\la Z^\infty_{x,s}\ra\le1$ by Fatou's lemma. We put $Z^t=Z^t_{0,0}$, $Z=Z^\infty_{0,0}$ and $\Phi=-\ln Z\in(-\infty,+\infty]$, with $\Phi=+\infty$ if and only if $Z=0$. Since the environment is i.i.d., the field $(Z^\infty_{x,s})$ is stationary under space-time shifts. We also write
+\[
+W_t=E_{0,0}\Bigl[\prod_{j=1}^tw(\gamma_j,j)\Bigr],\qquad W=\lim_{t\to\infty}W_t,
+\]
+for the normalized point-to-line partition functions without the starting site, which are the usual objects in the literature (for example $W^\beta_n$ and $W^\beta_\infty$ in \cite{JL25}). Then $Z^t=w(0,0)W_t$, so $Z=w(0,0)W$, and $w(0,0)$ is independent of $W$.
+
+We use the constants
+\begin{equation}\label{eq:constants}
+\pi_d=P_{0,0}(\gamma_t=0\text{ for some }t\ge1),\qquad \alpha_d=\sum_{t\ge1}\sum_{z\in\Z^d}(q^z_t)^2,\qquad \lambda=\frac{c(2\beta)}{c(\beta)^2}-1=\la w^2\ra-1 .
+\end{equation}
+Since $\sum_z(q^z_t)^2=\sum_zq^z_tq^{-z}_t=q^0_{2t}$, the number $\alpha_d=\sum_{t\ge1}q^0_{2t}$ is the expected number of returns of the walk to the origin, which equals $\pi_d/(1-\pi_d)$. For $d\ge3$ the walk is transient, so $\pi_d<1$ and $\alpha_d<\infty$. Therefore $\alpha_d\lambda<1$ if and only if $(1+\lambda)\pi_d<1$. (If $c(2\beta)=\infty$ we put $\lambda=\infty$, and $\alpha_d\lambda<1$ fails.)
+
+\emph{Bounded environments.} If $a\le\xi\le b$ almost surely, we put $D=\ln c(\beta)-\beta a\ge0$ and $D'=\beta b-\ln c(\beta)\ge0$, so that
+\begin{equation}\label{eq:wbounds}
+e^{-D}\le w(x,t)\le e^{D'}\qquad\text{for all }(x,t).
+\end{equation}
+In particular $|\Phi-(-\ln W)|\le\max\{D,D'\}$, so the tails of $\Phi$ and of $-\ln W$ differ only by bounded shifts of $u$.
+
+\subsection{Weak disorder and the \texorpdfstring{$L^2$}{L2} region}\label{sec:wd}
+By the Markov property of the walk at time $n\ge1$,
+\[
+W=\sum_{y}E_{0,0}\Bigl[\prod_{j=1}^nw(\gamma_j,j);\,\gamma_n=y\Bigr]\,Y(y,n),\qquad Y(y,n)=\lim_{N\to\infty}E_{y,n}\Bigl[\prod_{j=n+1}^Nw(\gamma_j,j)\Bigr],
+\]
+where the sum is over the finitely many $y$ with $q^y_n>0$, the coefficients are positive, and $Y(y,n)$ depends only on $(\xi(\cdot,j))_{j>n}$ (the limits exist by the martingale argument above). Hence the event $\{W>0\}=\bigcup_{y:\,q^y_n>0}\{Y(y,n)>0\}$ is measurable with respect to $\sigma(\xi(\cdot,j):j>n)$ for every $n$. It is therefore a tail event of the independent sequence of time slices $(\xi(\cdot,j))_{j\ge1}$, and $Q(W>0)\in\{0,1\}$ by Kolmogorov's zero--one law. \emph{Weak disorder} means $Q(W>0)=1$. Since $Z=w(0,0)W$ with $w(0,0)>0$, weak disorder is equivalent to $Q(Z>0)=1$, and by stationarity to $Q(Z^\infty_{x,s}>0)=1$ for all $(x,s)$. In strong disorder, $Q(W>0)=0$, we have $Z=0$ and $\Phi=+\infty$ almost surely.
+
+\begin{theorem}[{Sinai \cite[Theorem~1]{Si95}; \cite[Theorem~2.1 and its proof]{HKLN}}]\label{thm:sinai}
+Let $d\ge3$ and $\alpha_d\lambda<1$. Then $\sup_{t\ge s}\la(Z^t_{x,s})^2\ra<\infty$, and $Z^t_{x,s}\to Z^\infty_{x,s}$ in $L^2(Q)$.
+\end{theorem}
+
+The bound also follows from Lemma~\ref{lem:replica} below: $\la(Z^t)^2\ra=E^{\otimes2}_{0,0}[(1+\lambda)^{\#\{0\le j\le t:\gamma_j=\gamma'_j\}}]$ for two independent walks $\gamma,\gamma'$, the process $(\gamma_j-\gamma'_j)_{j\ge0}$ has the law of $(\gamma_{2j})_{j\ge0}$, and its number of returns to $0$ is geometric with parameter $\pi_d$; hence $\la(Z^t)^2\ra\le(1+\lambda)(1-\pi_d)/(1-(1+\lambda)\pi_d)$. Under the hypotheses of Theorem~\ref{thm:sinai}, $\la Z\ra=\lim_t\la Z^t\ra=1$, so $Q(Z>0)>0$ and weak disorder holds. If $\xi$ is bounded, then $c(2\beta)\to1$ and $c(\beta)\to1$ as $\beta\downarrow0$, so $\lambda\to0$ and $\alpha_d\lambda<1$ for all small $\beta>0$ when $d\ge3$.
+
+\subsection{Markov decomposition and second moments}
+
+\begin{lemma}\label{lem:markov}
+For $0\le n<N$,
+\[
+Z^N=\sum_{y\in\Z^d}Z^{y,n}\,Y_N(y,n),\qquad Z^{y,n}=E_{0,0}\Bigl[\prod_{j=0}^nw(\gamma_j,j);\,\gamma_n=y\Bigr],\qquad Y_N(y,n)=E_{y,n}\Bigl[\prod_{j=n+1}^Nw(\gamma_j,j)\Bigr].
+\]
+The sum is over the finite set $\{\|y\|_1\le n\}$, $Z^{y,n}$ depends only on the environment at times $\le n$, $Y_N(y,n)$ only on the environment at times in $(n,N]$, and $\la Y_N(y,n)\ra=1$.
+\end{lemma}
+
+\begin{proof}
+This is the Markov property of the walk at time $n$, and Fubini's theorem for the last claim.
+\end{proof}
+
+For two paths $\gamma,\gamma'$ and a set $I\subset\Z$ we write $L_I(\gamma,\gamma')=\#\{j\in I:\gamma_j=\gamma'_j\}$.
+
+\begin{lemma}[Replica formula]\label{lem:replica}
+Let $n\in\Z$, let $\Pi$ be a finite measure on the nearest-neighbour paths $(\gamma_j)_{j\ge n}$ that does not depend on the environment, let $N>n$ and $F_N=E_\Pi[\prod_{j=n+1}^Nw(\gamma_j,j)]$. Then $\la F_N\ra=\Pi(1)$,
+\[
+\la F_N^2\ra=E_{\Pi\otimes\Pi}\bigl[(1+\lambda)^{L_{(n,N]}}\bigr],\quad\text{and}\quad \Bigl\la\Bigl(E_\Pi\Bigl[\prod_{j=n+1}^Nw(\gamma_j,j);\,\gamma_t=x\Bigr]\Bigr)^2\Bigr\ra=E_{\Pi\otimes\Pi}\bigl[\one\{\gamma_t=\gamma'_t=x\}(1+\lambda)^{L_{(n,N]}}\bigr]
+\]
+for $n<t\le N$ and $x\in\Z^d$, where $(\gamma,\gamma')$ is distributed according to $\Pi\otimes\Pi$.
+\end{lemma}
+
+\begin{proof}
+Expand the square as an integral over pairs of paths and use Fubini's theorem (the integrands are non-negative). For fixed paths, the products over different times $j$ are independent; at a fixed time, $\la w(x,j)w(x',j)\ra=1$ if $x\ne x'$ and $\la w(x,j)^2\ra=1+\lambda$.
+\end{proof}
+
+\subsection{Random walk estimates}
+
+\begin{lemma}\label{lem:walk}
+Let $d\ge1$.
+\begin{enumerate}
+\item[(i)] For $k\ge1$ and $m>0$, $P_{0,0}(\|\gamma_k\|_\infty\ge m)\le 2d\,e^{-m^2/(2k)}$ and $P_{0,0}(\max_{j\le k}\|\gamma_j\|_\infty\ge m)\le 2d\,e^{-m^2/(2k)}$.
+\item[(ii)] $\sup_zq^z_t\le C_dt^{-d/2}$ for all $t\ge1$, with $C_d=(4d/\pi)^{d/2}+d\,(d^3/e)^{d/2}$.
+\item[(iii)] For $N\ge2$ and $x\in\Z^d$, $q^x_N\le C'_dN^{-d/2}\exp(-\|x\|_\infty^2/(8N))$, with $C'_d=4d\,2^dC_d$.
+\item[(iv)] Let $\Lambda_n=\{y\in\Z^d:\|y\|_1\le n,\ \|y\|_1\equiv n\pmod 2\}$. Then $q^y_n\ge(2d)^{-n}$ for $y\in\Lambda_n$, and $|\Lambda_n|\ge n^d/(2\cdot d!)$ for $n\ge1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Each coordinate $\gamma^{(i)}_k$ is a sum of $k$ independent centred increments with values in $\{-1,0,1\}$. Hoeffding's inequality \cite[Theorem~2]{Ho63} gives $P(|\gamma^{(i)}_k|\ge m)\le 2\exp(-2m^2/(4k))=2e^{-m^2/(2k)}$, and a union bound over $i$ gives the first claim. For the second, $\la e^{\theta\Delta}\ra=1-\frac1d+\frac1d\cosh\theta\le\cosh\theta\le e^{\theta^2/2}$ for an increment $\Delta$ of $\gamma^{(i)}$, so Doob's maximal inequality for the non-negative submartingale $(e^{\theta\gamma^{(i)}_j})_j$ gives $P(\max_{j\le k}\gamma^{(i)}_j\ge m)\le e^{-\theta m}e^{k\theta^2/2}=e^{-m^2/(2k)}$ for $\theta=m/k$; use symmetry and a union bound over $i$ and the sign.
+
+(ii) First let $d=1$ and $n\ge1$. By Fourier inversion, $P(\gamma_n=k)=\frac1{2\pi}\int_{-\pi}^{\pi}\cos^n\varphi\,e^{-ik\varphi}\,d\varphi\le\frac1\pi\int_{-\pi/2}^{\pi/2}|\cos\varphi|^n\,d\varphi$, by the periodicity of $|\cos|$. Since $\ln\cos\varphi\le-\varphi^2/2$ for $|\varphi|<\pi/2$ (both sides vanish at $0$, and the derivative of the difference, $-\tan\varphi+\varphi$, is $\le0$ on $[0,\pi/2)$), we get $\sup_kP(\gamma_n=k)\le\frac1\pi\int_\R e^{-n\varphi^2/2}d\varphi=\sqrt{2/(\pi n)}$. For general $d$, realize the walk by choosing at each step a coordinate $I_s$ uniformly in $\{1,\dots,d\}$ and an independent fair sign. Given $(I_s)_{s\le t}$, the coordinates of $\gamma_t$ are independent one-dimensional simple random walks with $n_i=\#\{s\le t:I_s=i\}$ steps. Each $n_i$ is binomial with mean $t/d$, so $P(n_i<t/(2d))\le e^{-t/(2d^2)}$ by Hoeffding's inequality. On the event $\{n_i\ge t/(2d)\ \forall i\}$ we get $P(\gamma_t=z\mid(I_s))\le\prod_i\sqrt{2/(\pi n_i)}\le(4d/(\pi t))^{d/2}$. Hence $\sup_zq^z_t\le(4d/(\pi t))^{d/2}+d\,e^{-t/(2d^2)}$, and $t^{d/2}e^{-t/(2d^2)}\le(d^3/e)^{d/2}$ (the maximum is at $t=d^3$).
+
+(iii) Write $N=N_1+N_2$ with $N_1=\lfloor N/2\rfloor\ge N/4$ and $N_2=N-N_1\ge N/2$. Then $q^x_N=\sum_yq^y_{N_1}q^{x-y}_{N_2}$. The terms with $\|y\|_\infty\ge\|x\|_\infty/2$ contribute at most $\max_zq^z_{N_2}\cdot P(\|\gamma_{N_1}\|_\infty\ge\|x\|_\infty/2)\le C_d(N/4)^{-d/2}\cdot2d\,e^{-\|x\|_\infty^2/(8N)}$ by (ii) and (i). The other terms have $\|x-y\|_\infty\ge\|x\|_\infty/2$ and contribute at most $\max_zq^z_{N_1}\cdot P(\|\gamma_{N_2}\|_\infty\ge\|x\|_\infty/2)$, which has the same bound. Add the two bounds.
+
+(iv) For $y\in\Lambda_n$ some nearest-neighbour path of length $n$ goes from $0$ to $y$ (go to $y$ in $\|y\|_1$ steps and spend the remaining even number of steps going back and forth), so $q^y_n\ge(2d)^{-n}$. The sphere $\{\|y\|_1=k\}$ contains at least $\binom{k+d-1}{d-1}\ge k^{d-1}/(d-1)!$ points (those with non-negative coordinates). Since $x^{d-1}$ is increasing, $\int_0^nx^{d-1}dx\le2\sum_{0\le j\le n/2}(n-2j)^{d-1}$, hence $|\Lambda_n|\ge\sum_{0\le j\le n/2}(n-2j)^{d-1}/(d-1)!\ge n^d/(2d\cdot(d-1)!)=n^d/(2\cdot d!)$.
+\end{proof}
+
+\subsection{Concentration}
+Let $I$ be a finite set and $x,y\in\R^I$. Following \cite{Ta95}, for $A\subset\R^I$ let $U_A(x)$ be the set of $\zeta\in\{0,1\}^I$ for which there is $y\in A$ with $\zeta_i\ge\one\{x_i\ne y_i\}$ for all $i$, and let $f_c(A,x)=\inf\{|\zeta|:\zeta\in\conv U_A(x)\}$ be the convex distance.
+
+\begin{theorem}[{Talagrand \cite[Theorem~4.1.1]{Ta95}}]\label{thm:talagrand}
+Let $P$ be a product probability measure on $\Omega=\prod_{i\in I}\Omega_i$ and $A\subset\Omega$ measurable. Then $\int\exp(\frac14f_c(A,x)^2)\,dP(x)\le1/P(A)$.
+\end{theorem}
+
+We apply it with $\Omega_i=[a,b]$ and $A$ compact. Then $f_c(A,\cdot)$ is Borel measurable: it is determined by the finite set $U_A(x)$, and for each $\zeta\in\{0,1\}^I$ the set $\{x:\zeta\in U_A(x)\}$ is the preimage, under the projection onto the coordinates $\{i:\zeta_i=0\}$, of the projection of $A$, which is compact.
+
+\begin{corollary}\label{cor:talagrand}
+Let $P$ be a product probability measure on $[a,b]^I$, $a<b$, and let $A\subset[a,b]^I$ be compact and convex. Then $P(A)\,P(\dist(\cdot,A)\ge r)\le\exp(-r^2/(4(b-a)^2))$ for every $r\ge0$, where $\dist$ is the Euclidean distance.
+\end{corollary}
+
+\begin{proof}
+We show $\dist(x,A)\le(b-a)f_c(A,x)$ for $x\in[a,b]^I$. Let $\zeta=\sum_k\theta_k\zeta^k$ be a finite convex combination of points $\zeta^k\in U_A(x)$, and choose $y^k\in A$ with $\zeta^k_i\ge\one\{x_i\ne y^k_i\}$. Then $\bar y=\sum_k\theta_ky^k\in A$ by convexity, and $|\bar y_i-x_i|\le\sum_k\theta_k|y^k_i-x_i|\le(b-a)\sum_k\theta_k\one\{y^k_i\ne x_i\}\le(b-a)\zeta_i$, so $\dist(x,A)\le(b-a)|\zeta|$. Taking the infimum over $\zeta$ gives the claim. Hence, by Theorem~\ref{thm:talagrand} and Chebyshev's inequality, $P(\dist(\cdot,A)\ge r)\le P(f_c(A,\cdot)\ge r/(b-a))\le e^{-r^2/(4(b-a)^2)}/P(A)$.
+\end{proof}
+
+\begin{lemma}\label{lem:T}
+Let $P$ be a product probability measure on $[a,b]^I$, $a<b$, and let $f:\R^I\to\R$ be convex and differentiable. For $m\in\R$ and $K>0$ let $G=\{\xi\in[a,b]^I:f(\xi)\ge m,\ |\nabla f(\xi)|\le K\}$. Then for every $s>0$
+\[
+P(f\le m-s)\,P(G)\le\exp\Bigl(-\frac{s^2}{4K^2(b-a)^2}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+A convex differentiable function on $\R^I$ is continuously differentiable, so $G$ is closed. The set $A=\{\xi\in[a,b]^I:f(\xi)\le m-s\}$ is compact and convex; we may assume $A\ne\emptyset$. For $\xi\in G$ and $\xi'\in A$, convexity gives $m-s\ge f(\xi')\ge f(\xi)+\la\nabla f(\xi),\xi'-\xi\ra\ge m-K|\xi'-\xi|$, so $|\xi'-\xi|\ge s/K$. Thus $G\subset\{\dist(\cdot,A)\ge s/K\}$, and Corollary~\ref{cor:talagrand} gives the claim.
+\end{proof}
+
+The point of Lemma~\ref{lem:T} is that the gradient is needed only on the good set $G$; no global Lipschitz bound is used. This is how lower tails of convex functions are handled in \cite{CTT17}.
+
+\section{The lower bound}\label{sec:lower}
+
+\begin{theorem}\label{thm:lower}
+Let $d\ge1$ and $\beta>0$ with $c(\beta)<\infty$, and suppose that $\xi$ is non-degenerate. Fix $\delta>0$ with $p_\delta=Q(w\le e^{-\delta})>0$ (such $\delta$ exists because $Q(w<1)>0$). Then $p_\delta<1$, and for all $u\ge u_A=\max\{\ln2,\delta\}$
+\begin{equation}\label{eq:lower}
+Q(\Phi>u)\ge\tfrac12\exp(-C_Au^{1+d}),\qquad C_A=2^d(3/\delta)^{1+d}\ln(1/p_\delta).
+\end{equation}
+The same bound holds for $Q(Z^N<e^{-u})$ whenever $N\ge3u/\delta$.
+\end{theorem}
+
+\begin{proof}
+If $p_\delta=1$, then $w\le e^{-\delta}$ almost surely, contradicting $\la w\ra=1$. Let $u\ge u_A$, put $m=\lceil(u+\ln2)/\delta\rceil$, and let
+\[
+\cC_m=\{(x,j)\in\Z^d\times\Z:0\le j\le m-1,\ \|x\|_1\le j\},\qquad E=\{w(x,j)\le e^{-\delta}\text{ for all }(x,j)\in\cC_m\}.
+\]
+Since $\#\{x:\|x\|_1\le j\}\le(2j+1)^d\le(2m)^d$ for $j\le m-1$, we have $|\cC_m|\le2^dm^{1+d}$ and $Q(E)=p_\delta^{|\cC_m|}\ge p_\delta^{2^dm^{1+d}}$. Every nearest-neighbour path with $\gamma_0=0$ satisfies $\|\gamma_j\|_1\le j$, so $(\gamma_j,j)\in\cC_m$ for $0\le j\le m-1$. Hence, on $E$, for $t\ge m$,
+\[
+Z^t\le e^{-\delta m}M^t,\qquad M^t=E_{0,0}\Bigl[\prod_{j=m}^tw(\gamma_j,j)\Bigr].
+\]
+The process $(M^t)_{t\ge m}$ is a non-negative martingale with $\la M^t\ra=1$ that depends only on the environment at times $\ge m$; let $M=\lim_tM^t$, so $\la M\ra\le1$ by Fatou's lemma and $Q(M<2)\ge\frac12$ by Markov's inequality. The event $E$ depends only on the environment at times $\le m-1$, so $E$ and $M$ are independent. On $E\cap\{M<2\}$ we have $Z=\lim_tZ^t\le e^{-\delta m}M<2e^{-\delta m}\le e^{-u}$, by the choice of $m$. Therefore
+\[
+Q(\Phi>u)=Q(Z<e^{-u})\ge Q(E)\,Q(M<2)\ge\tfrac12\exp\bigl(-2^dm^{1+d}\ln(1/p_\delta)\bigr).
+\]
+Finally $m\le(u+\ln2)/\delta+1\le3u/\delta$, since $\ln2\le u$ and $\delta\le u$. This proves \eqref{eq:lower}. For $N\ge m$ the same argument with $M^N$ in place of $M$ ($\la M^N\ra=1$, no limit needed) gives $Q(Z^N<e^{-u})\ge\frac12Q(E)$; for $N=m-1$ we have $Z^N\le e^{-\delta m}<e^{-u}$ on $E$. Since $m-1<3u/\delta$, this covers all $N\ge3u/\delta$.
+\end{proof}
+
+Replacing the light cone by a box whose spatial size is of order $u/\sqrt\delta$, and paying for the paths that leave the box early with a Gaussian estimate, improves the dependence of the constant on $\delta$.
+
+\begin{proposition}\label{prop:box}
+Under the hypotheses of Theorem~\ref{thm:lower}, there is $u_A'=u_A'(d,\delta)$ such that for $u\ge u_A'$
+\[
+Q(\Phi>u)\ge\tfrac12\exp(-C'_Au^{1+d}),\qquad C'_A=\frac{4\cdot9^d\ln(1/p_\delta)}{\delta^{1+d/2}}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $T=\lceil3u/\delta\rceil$, $r=\lceil(3u+\ln(4d))/\sqrt\delta\rceil$, $K_r=\{x\in\Z^d:\|x\|_\infty\le r\}$, $B=K_r\times\{0,1,\dots,T-1\}$ and $E=\{w\le e^{-\delta}\text{ on }B\}$, so that $Q(E)=p_\delta^{|B|}$ and $|B|=(2r+1)^dT$. Define $\tilde w=w$ off $B$ and $\tilde w=1$ on $B$; on $E$ we have $w\le\tilde w$ everywhere. For a path with $\gamma_0=0$ let $\tau=\inf\{j\ge0:\gamma_j\notin K_r\}$ and $\sigma=\min\{\tau,T\}$, a stopping time with $1\le\sigma\le T$. Then $(\gamma_j,j)\in B$ for $j<\sigma$ and $(\gamma_\sigma,\sigma)\notin B$. Let $\partial B=\{(y,s)\notin B:1\le s\le T,\ \|y\|_\infty\le r+1\}$, which contains all possible values of $(\gamma_\sigma,\sigma)$ and has at most $T(2r+3)^d$ elements, and let $\hat W_t(y,s)=E_{y,s}[\prod_{j=s}^t\tilde w(\gamma_j,j)]$ for $t\ge s$. On $E$ and for $t\ge T$, the strong Markov property at $\sigma$ gives
+\[
+Z^t\le E_{0,0}\Bigl[e^{-\delta\sigma}\prod_{j=\sigma}^t\tilde w(\gamma_j,j)\Bigr]=E_{0,0}\bigl[e^{-\delta\sigma}\hat W_t(\gamma_\sigma,\sigma)\bigr]\le E_{0,0}[e^{-\delta\sigma}]\max_{(y,s)\in\partial B}\hat W_t(y,s).
+\]
+The weights $\tilde w$ are independent with mean one, so each $t\mapsto\hat W_t(y,s)$ is a non-negative martingale with mean one; it converges almost surely to a limit $\hat W(y,s)$ with $\la\hat W(y,s)\ra\le1$. These limits depend only on the environment off $B$, hence are independent of $E$. Letting $t\to\infty$, on $E$ we get $Z\le E_{0,0}[e^{-\delta\sigma}]\max_{\partial B}\hat W$.
+
+Since $e^{-\delta\sigma}\le e^{-\delta T}+e^{-\delta\tau}$ and $\tau\ge1$, summation by parts and Lemma~\ref{lem:walk}(i) give
+\[
+E_{0,0}[e^{-\delta\tau}]=\sum_{k\ge1}P_{0,0}(\tau\le k)\bigl(e^{-\delta k}-e^{-\delta(k+1)}\bigr)\le2d\,\delta\sum_{k\ge1}e^{-r^2/(2k)-\delta k}\le2d\,\delta\,e^{-r\sqrt\delta}\sum_{k\ge1}e^{-\delta k/2}\le4d\,e^{-r\sqrt\delta},
+\]
+where we used $P_{0,0}(\tau\le k)\le P_{0,0}(\max_{j\le k}\|\gamma_j\|_\infty\ge r)$, $1-e^{-\delta}\le\delta$, $r^2/(2k)+\delta k/2\ge r\sqrt\delta$ and $\sum_{k\ge1}e^{-\delta k/2}=1/(e^{\delta/2}-1)\le2/\delta$. By the choice of $T$ and $r$, $E_{0,0}[e^{-\delta\sigma}]\le e^{-3u}+e^{-3u}=2e^{-3u}$. Hence on $E\cap\{\max_{\partial B}\hat W\le e^u\}$ we have $Z\le2e^{-2u}<e^{-u}$ for $u>\ln2$. By Markov's inequality and a union bound, $Q(\max_{\partial B}\hat W>e^u)\le T(2r+3)^de^{-u}$. For $u\ge\max\{\delta,(2\ln(4d)+3\sqrt\delta)/3\}$ we have $T\le4u/\delta$ and $2r+1\le9u/\sqrt\delta$, so $T(2r+3)^de^{-u}\le(4u/\delta)(9u/\sqrt\delta+2)^de^{-u}$. Let $u'_A\ge\max\{\ln2,\delta,(2\ln(4d)+3\sqrt\delta)/3\}$ be such that the last expression is at most $\frac12$ for all $u\ge u'_A$. Then, by independence, $Q(\Phi>u)\ge Q(E)\cdot\frac12=\frac12p_\delta^{|B|}$ and $|B|\le(9u/\sqrt\delta)^d(4u/\delta)$, which is the claim.
+\end{proof}
+
+\begin{remark}[Small $\beta$]\label{rem:smallbeta}
+Let the law of $\xi$ be fixed and non-degenerate, and choose $t_0>0$ with $p_0=Q(\xi<\la\xi\ra-2t_0)>0$. By Jensen's inequality $c(\beta)\ge e^{\beta\la\xi\ra}$, so $w\le e^{-2\beta t_0}$ on $\{\xi<\la\xi\ra-2t_0\}$. Hence $\delta=\beta t_0$ is admissible with $p_\delta\ge p_0$, and $C'_A\le4\cdot9^d\ln(1/p_0)\,(t_0\beta)^{-1-d/2}$ is of order $\beta^{-1-d/2}$ as $\beta\downarrow0$.
+\end{remark}
+
+\section{The left tail and the moments}\label{sec:left}
+
+For $r\ge1$ let $K_r=\{x\in\Z^d:\|x\|_\infty\le r\}$ and $\rho_r=\cos(\pi/(2r+2))$.
+
+\begin{lemma}\label{lem:tube}
+For $n\ge0$ let $A_n=\{\gamma_j\in K_r\text{ for }0\le j\le n-1\}$. Then $P_{0,0}(A_n)\ge\rho_r^n$.
+\end{lemma}
+
+\begin{proof}
+Let $\alpha=\pi/(2r+2)$ and $f(x)=\prod_{i=1}^d\cos(\alpha x_i)$ for $x\in K_{r+1}$. Then $0\le f\le1$, $f(0)=1$, and $f=0$ on $K_{r+1}\setminus K_r$. For $x\in K_r$ all neighbours lie in $K_{r+1}$, and the identity $\cos(\alpha(k+1))+\cos(\alpha(k-1))=2\cos\alpha\cos(\alpha k)$ gives $\frac1{2d}\sum_{i=1}^d\bigl(f(x+e_i)+f(x-e_i)\bigr)=\rho_rf(x)$. Let $g_n(x)=E_{x,0}[f(\gamma_n)\prod_{j<n}\one_{K_r}(\gamma_j)]$ for $x\in K_{r+1}$; this is well defined, since $\gamma_n\in K_{r+1}$ on the event in the product. We claim $g_n=\rho_r^nf$ on $K_{r+1}$. This holds for $n=0$. For $n\ge1$ and $x\notin K_r$ both sides vanish, and for $x\in K_r$ the Markov property gives $g_n(x)=\frac1{2d}\sum_{i,\pm}g_{n-1}(x\pm e_i)=\rho_r^{n-1}\cdot\rho_rf(x)$. Hence $P_{0,0}(A_n)\ge E_{0,0}[f(\gamma_n)\one_{A_n}]=g_n(0)=\rho_r^n$.
+\end{proof}
+
+\begin{proposition}\label{prop:left}
+Let $d\ge1$ and $\beta>0$ with $c(\beta)<\infty$, let $\xi$ be non-degenerate, and assume weak disorder. Fix $\kappa>0$ with $p_+=Q(w\ge e^\kappa)>0$ (such $\kappa$ exists because $Q(w>1)>0$), and let $r=\max\{1,\lceil\pi/\sqrt{2\kappa}\rceil\}$. Then $p_+<1$, there is $\eta\in(0,1]$ with $Q(\min_{y\in K_{r+1}}Z^\infty_{y,0}\ge\eta)\ge\frac12$, and for all $u\ge0$
+\[
+Q(\Phi<-u)\ge c_C\,e^{-C_Cu},\qquad C_C=\frac2\kappa(2r+1)^d\ln\frac1{p_+},\qquad c_C=\frac12\exp\Bigl(-(2r+1)^d\ln\frac1{p_+}\Bigl(2+\frac2\kappa\ln\frac1\eta\Bigr)\Bigr).
+\]
+Consequently $\la Z^l\ra=\infty$ for every $l\ge C_C$.
+\end{proposition}
+
+\begin{proof}
+If $p_+=1$ then $w\ge e^\kappa>1$ almost surely, contradicting $\la w\ra=1$. With $\theta=\pi/(2r+2)\le\pi/4<1$ we have $\cos\theta\ge1-\theta^2/2\ge e^{-\theta^2}$ (since $e^{-y}\le1-y+y^2/2\le1-y/2$ for $0\le y\le1$), and $(2r+2)^2\ge2\pi^2/\kappa$ by the choice of $r$, so $\rho_r\ge e^{-\theta^2}\ge e^{-\kappa/2}$.
+
+For $n\ge0$ let $m_n=\min_{y\in K_{r+1}}Z^\infty_{y,n}$. Under weak disorder each $Z^\infty_{y,n}$ is almost surely positive, so $m_n>0$ almost surely, and by stationarity the law of $m_n$ does not depend on $n$. Hence there is $\eta\in(0,1]$, depending only on $d$, $\beta$ and the law of $\xi$, with $Q(m_n\ge\eta)\ge\frac12$ for all $n$.
+
+Fix $n\ge1$ and let $F=\{w(x,j)\ge e^\kappa\text{ for all }x\in K_r,\ 0\le j\le n-1\}$, so $Q(F)=p_+^{(2r+1)^dn}$. For $t\ge n$, discarding the paths that leave $K_r$ before time $n$ and using the Markov property at time $n$,
+\[
+Z^t\ge E_{0,0}\Bigl[\one_{A_n}\prod_{j=0}^tw(\gamma_j,j)\Bigr]=\sum_{y}E_{0,0}\Bigl[\one_{A_n}\prod_{j=0}^{n-1}w(\gamma_j,j);\,\gamma_n=y\Bigr]Z^t_{y,n}\ge\one_Fe^{\kappa n}\sum_{y\in K_{r+1}}P_{0,0}(A_n,\gamma_n=y)\,Z^t_{y,n},
+\]
+since $\gamma_n\in K_{r+1}$ on $A_n$. Letting $t\to\infty$ (finitely many terms) and using Lemma~\ref{lem:tube},
+\[
+Z\ge\one_Fe^{\kappa n}P_{0,0}(A_n)\,m_n\ge\one_F(e^\kappa\rho_r)^nm_n\ge\one_Fe^{\kappa n/2}m_n.
+\]
+The event $F$ depends on the environment at times $\le n-1$ and $m_n$ on times $\ge n$, so they are independent, and $Q(Z\ge\eta e^{\kappa n/2})\ge Q(F)\,Q(m_n\ge\eta)\ge\frac12p_+^{(2r+1)^dn}$. Given $u\ge0$, take $n=\lceil\frac2\kappa(u+\ln\frac1\eta)\rceil+1$. Then $\eta e^{\kappa n/2}>e^u$ and $n\le\frac2\kappa(u+\ln\frac1\eta)+2$, which gives the bound on $Q(\Phi<-u)=Q(Z>e^u)$. Finally, for $l\ge C_C$, $\la Z^l\ra=\int_0^\infty ls^{l-1}Q(Z>s)\,ds\ge l\,c_C\int_1^\infty s^{l-1-C_C}\,ds=\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:left-intro}]
+The first part is Proposition~\ref{prop:left}. Under the hypotheses of Theorem~\ref{thm:main}, $c(\beta)<\infty$ and weak disorder holds (Section~\ref{sec:wd}). Then (L) fails because its upper bound $\exp(-cu^{1+d/2})$ is smaller than $c_Ce^{-C_Cu}$ for large $u$, and (M) fails because $\la Z^l\ra=\infty$ for $l\ge C_C$.
+\end{proof}
+
+\begin{remark}[Finiteness of $p^*$]\label{rem:pstar}
+Suppose that $\la e^{\beta'\xi}\ra<\infty$ for all $\beta'\ge0$, as in \cite{JL25}, and that weak disorder holds. Since $Z=w(0,0)W$ with $w(0,0)$ independent of $W$, we have $\la Z^l\ra=\la w^l\ra\la W^l\ra$ with $\la w^l\ra<\infty$, so Proposition~\ref{prop:left} gives $\la W^l\ra=\infty$ for $l\ge C_C$. By Fatou's lemma $\sup_n\la W_n^l\ra\ge\la W^l\ra=\infty$, hence $p^*(\beta)\le C_C<\infty$.
+\end{remark}
+
+\begin{remark}[Heuristics]\label{rem:heuristic}
+The exponent $1+d/2$ of (L) is the cost of a favourable region of diffusive shape, of width $\sqrt u$ and duration $u$. The proof of Proposition~\ref{prop:left} shows that a favourable tube of bounded width suffices: confinement to a fixed box costs only the rate $-\ln\rho_r$ per step, and the favourable weights pay for it once the box is large enough. For $\xi$ unbounded above a single favourable path already gives $\la Z^l\ra=\infty$ for large $l$; for bounded $\xi$ and small $\beta$ it does not, because the gain $e^{\kappa}$ per step does not compensate the probability $1/(2d)$ of a prescribed step.
+\end{remark}
+
+%%UPPER%%
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{HKLN23}
+
+\bibitem[BA09]{BA09}
+I.~Ben-Ari, \emph{Large deviations for partition functions of directed polymers in an IID field}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{45} (2009), no.~3, 770--792, \href{https://doi.org/10.1214/08-AIHP185}{doi:10.1214/08-AIHP185}.
+
+\bibitem[Bo89]{Bo89}
+E.~Bolthausen, \emph{A note on the diffusion of directed polymers in a random environment}, Comm. Math. Phys. \textbf{123} (1989), no.~4, 529--534, \href{https://doi.org/10.1007/BF01218584}{doi:10.1007/BF01218584}.
+
+\bibitem[CGM09]{CGM09}
+M.~Cranston, D.~Gauthier and T.~S.~Mountford, \emph{On large deviation regimes for random media models}, Ann. Appl. Probab. \textbf{19} (2009), no.~2, 826--862, \href{https://doi.org/10.1214/08-AAP535}{doi:10.1214/08-AAP535}.
+
+\bibitem[CH02]{CH02}
+P.~Carmona and Y.~Hu, \emph{On the partition function of a directed polymer in a Gaussian random environment}, Probab. Theory Related Fields \textbf{124} (2002), no.~3, 431--457, \href{https://doi.org/10.1007/s004400200213}{doi:10.1007/s004400200213}.
+
+\bibitem[CTT17]{CTT17}
+F.~Caravenna, F.~L.~Toninelli and N.~Torri, \emph{Universality for the pinning model in the weak coupling regime}, Ann. Probab. \textbf{45} (2017), no.~4, 2154--2209, \href{https://doi.org/10.1214/16-AOP1109}{doi:10.1214/16-AOP1109}.
+
+\bibitem[HKLN23]{HKLN}
+T.~Hurth, K.~Khanin, B.~Navarro Lameda and F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J. Stat. Phys. \textbf{190} (2023), no.~10, Paper No.~165, \href{https://doi.org/10.1007/s10955-023-03172-w}{doi:10.1007/s10955-023-03172-w}; arXiv:2107.12738.
+
+\bibitem[HKN26]{HKN26}
+T.~Hurth, K.~Khanin and B.~Navarro Lameda, \emph{A factorization formula for the partition function in the semi-discrete parabolic Anderson model}, preprint (2026), arXiv:2605.09377.
+
+\bibitem[Ho63]{Ho63}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), no.~301, 13--30, \href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+
+\bibitem[JL25]{JL25}
+S.~Junk and H.~Lacoin, \emph{The tail distribution of the partition function for directed polymers in the weak disorder phase}, Comm. Math. Phys. \textbf{406} (2025), no.~3, Paper No.~48, \href{https://doi.org/10.1007/s00220-025-05246-0}{doi:10.1007/s00220-025-05246-0}; arXiv:2405.04335.
+
+\bibitem[JN25]{JN25}
+S.~Junk and S.~Nakajima, \emph{Equivalence of fluctuations of discretized SHE and KPZ equations in the subcritical weak disorder regime}, Probab. Math. Phys. \textbf{6} (2025), 819--856, \href{https://doi.org/10.2140/pmp.2025.6.819}{doi:10.2140/pmp.2025.6.819}; arXiv:2410.06801.
+
+\bibitem[LZ22]{LZ22}
+D.~Lygkonis and N.~Zygouras, \emph{Edwards--Wilkinson fluctuations for the directed polymer in the full $L^2$-regime for dimensions $d\ge3$}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{58} (2022), no.~1, 65--104, \href{https://doi.org/10.1214/21-AIHP1173}{doi:10.1214/21-AIHP1173}.
+
+\bibitem[Mo10]{Mo10}
+G.~Moreno, \emph{Convergence of the law of the environment seen by the particle for directed polymers in random media in the $L^2$ region}, J. Theoret. Probab. \textbf{23} (2010), no.~2, 466--477, \href{https://doi.org/10.1007/s10959-008-0203-5}{doi:10.1007/s10959-008-0203-5}.
+
+\bibitem[Si95]{Si95}
+Ya.~G.~Sinai, \emph{A remark concerning random walks with random potentials}, Fund. Math. \textbf{147} (1995), no.~2, 173--180, \href{https://doi.org/10.4064/fm-147-2-173-180}{doi:10.4064/fm-147-2-173-180}.
+
+\bibitem[Ta95]{Ta95}
+M.~Talagrand, \emph{Concentration of measure and isoperimetric inequalities in product spaces}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{81} (1995), 73--205, \href{https://doi.org/10.1007/BF02699376}{doi:10.1007/BF02699376}.
+
+\end{thebibliography}
+
+\end{document}
