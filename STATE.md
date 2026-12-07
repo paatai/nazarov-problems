@@ -21,7 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
-- lattice-lebesgue (N223): writer running (bc-9a7fa86f…).
+- lattice-lebesgue (N223): paper written (15 pp., 07:48 PT; 17 beyond-the-list items); paper audits 1, 2 running (bc-97987381…, bc-37e3fb48…).
 - rough-burgers (N170): paper written (18 pp., 07:43 PT; 16 beyond-the-list items); paper audits 1, 2 running (bc-1a4cf04d…, bc-82290903…).
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -121,7 +121,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (06:53 PT; hostile + blind A + blind B; conjecture open): (C) ⟺ lattice statement (Q*_n) (counterexample cube ∪ countable rational set if
   it fails), descent n ⇒ n−1; n = 2 for a fat extreme (star-shaped w.r.t. a disc, Lipschitz domains, polynomial cusps; polygons known);
   n ≥ 2 locally convex extreme; protrusions on ≤ N^{1−ε} hyperplanes removable. Open: (Q*_2) (square + four exponentially thin cusps).
-  Paper writer running (bc-9a7fa86f…); constructor B on the open planar case running (bc-ce67d81c…).
+  Paper written (15 pp.; audits running); constructor B on the open planar case running (bc-ce67d81c…).
 - rough-burgers (P046-Q3 / N170, uniqueness of L^p-data solutions of the critical fractal Burgers equation): **N170 SOLVED** (06:49 PT;
   all claims VERIFIED by hostile A, B and blind A, B): answer NO — V(x) = (2/π) log cot(πx/2), ½V² + H̃V = ½, an unbounded stationary
   distributional solution in every L^p, versus S(·)V (bounded for t > 0): non-uniqueness in C([0,T]; L^p) for every p; also L² stationary

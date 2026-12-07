@@ -2,9 +2,10 @@
 
 - Target: lattice-lebesgue (problem N223; catalogue entry ATT-nazarov-lebesgue-constants-ball-lower-bound). The conjecture of Nazarov,
   recorded by E. Liflyand, *Lebesgue constants of multiple Fourier series*, Online J. Anal. Comb. 1 (2006), Art. 5 (doi:10.61091/ojac-105),
-  §4 "Generalizations of the Bochner–Riesz means", item 4.2, p. 37: L_N(W) ≥ c(W) lnⁿ N for every bounded W ⊂ ℝⁿ containing a ball.
-  The paper quotes item 4.2 verbatim (checked against the text of the journal PDF, kept in /tmp only) and uses the literal reading of
-  `targets/lattice-lebesgue/NOTE.md` §2: no regularity of W, integer N, c may depend on W.
+  §4 "Generalizations of the Bochner–Riesz means", item 4.2, p. 38: L_N(W) ≥ c(W) lnⁿ N for every bounded W ⊂ ℝⁿ containing a ball.
+  The paper quotes item 4.2 verbatim (checked against the rendered page of the journal PDF, kept in /tmp only) and uses the literal
+  reading of `targets/lattice-lebesgue/NOTE.md` §2: no regularity of W, integer N, c may depend on W. `NOTE.md` gives p. 37; in the
+  journal PDF item 4.2 is at the top of p. 38 (§4 starts on p. 37, which ends before item 4.2), so the paper cites p. 38.
 - Answer, with the scope of `targets/lattice-lebesgue/AUDIT.md` (coordinator's conclusion, 06:51 PT): **VERIFIED partial; the conjecture
   remains open** in every dimension n ≥ 2.
   - In each dimension the conjecture is equivalent to the lattice statement (Q*_n). If (Q*_n) fails, W = [0,1)ⁿ ∪ Z with Z ⊂ ℚⁿ countable
@@ -37,9 +38,14 @@
     only. L2: the uniform form of Yudin's theorem is attributed to DEKL (1.10) and presented as known. L3: the exponent-one bound is
     presented as standard (Corollary 2.6). L4: Remark 5.4(b). Blind A: ε ≤ 1 in Corollary 1.9(iii); the added subsets of lines are bounded.
   - Literature tags as in `AUDIT.md`. Proposition 4.1 and Corollary 4.3 KNOWN (Yudin 1979; uniform form DEKL 2017, (1.10)); Corollary 1.6(c)
-    KNOWN (NP 1995, §0 item 1; Travaglini 1993, Theorem 1, for unions of convex polygons with integer vertices); Theorem 1.7 partly known
+    KNOWN (NP 1995, §0 item 1; Travaglini 1993, Theorem 1, for unions of convex polygons with integer vertices; also Belinsky's bound
+    for polyhedra as recorded in [Li06, (6.1)], see the correction below); Theorem 1.7 partly known
     (Yudin's method; localisation at a vertex in Travaglini 1993; statement not found); Lemma 2.8 standard. "New as far as we can tell":
     Theorem 1.2, Corollary 1.3, Theorem 1.5, Corollary 1.6(a), (b), (d), Theorem 1.8, Corollary 1.9.
+- Literature correction (no result affected): `NOTE.md` (line 47) and `audit_hostile.md` (lines 411–413) quote Belinsky's bound from
+  [Li06, §6.1, (6.1)] as C₁ ln N ≤ L_N(E) ≤ C₂ lnⁿ N. On the rendered page 57 of the journal PDF, (6.1) reads C₁ lnⁿ N ≤ L_N(E) ≤ C₂ lnⁿ N
+  "for each polyhedron E" (the text extraction misplaces the exponent n). The paper states the latter (§1.2) and lists it as a third
+  source for Corollary 1.6(c). This removes the "tension in the literature" noted at the end of `audit_hostile.md`.
 - Not reported: the constructor's greedy and annealing searches (`constructor_A.md` §8, `code_A/`). The paper reports only a single-point
   addition check, recomputed by `code/example_o.py`.
 
@@ -49,7 +55,7 @@ the verified list: these items need a blind check by the paper audits.
 
 | Item | Statement | Status |
 |---|---|---|
-| §1.1, Conj. 1.1 | Verbatim quote [Li06, §4, item 4.2, p. 37]; literal reading (W bounded and contains a ball, nothing else; integer N) | from the source; reading of `NOTE.md` §2 |
+| §1.1, Conj. 1.1 | Verbatim quote [Li06, §4, item 4.2, p. 38]; literal reading (W bounded and contains a ball, nothing else; integer N) | from the source; reading of `NOTE.md` §2 |
 | §1.2 | Known results: MPS and Konyagin; Yudin; DEKL (1.10) and Prop. 2.16; Belinsky; Travaglini; NP; Liflyand Thms 1.1, 1.3, 6.1; Petridis; Hanson | literature (see References) |
 | Lemma 2.1 | Elementary facts: coefficient bound, translation, GL_n(ℤ) and dilation invariance, products, ‖{0,…,N−1}‖ ≤ 1 + ln N | standard |
 | Thm 2.2, (2.1), Thm 2.3 | MPS inequality (C₀ ∈ (0,1]; 1/30 admissible by [JS23, Thm B]); ‖A‖ ≥ C₀ Σ_{j≤\|A\|} 1/j; Hanson's fibre inequality [Ha21, Thm 1.2] | cited; statements checked in the arXiv texts |
@@ -64,7 +70,7 @@ the verified list: these items need a blind check by the paper audits.
 | Prop. 4.1, Lemma 4.2, Cor. 4.3 | Yudin's theorem, uniform form: ‖ℤⁿ ∩ (λW + b)‖ ≥ a_n lnⁿ(λr/b_n) for convex W ⊃ ball of radius r, a_n = C₀ⁿ/(6ⁿ⁻¹n!), b_n = 64ⁿ⁻¹ | = Proposition 3, Corollary 3.1; verified; KNOWN (Yudin 1979; DEKL (1.10)). Lemma 4.2 in its general form (prescribed fibres below the centre only) BEYOND |
 | Thm 1.5 | n = 2, (H) in one lattice direction ⇒ ‖ℤ² ∩ (λW + b)‖ ≥ (C₀²/(48γ)) ln² λ for λ ≥ λ₀ = max{(2^γ\|ξ\|/(κs₀^γ))², 9^γ} | = Theorem 4 with F1, F2; verified (B1, hostile); new as far as we can tell |
 | Lemma 5.2 | Sector lemma: an open sector on one side of ξ·(y − x*) = 0 has open sections of length ≥ αs/\|ξ\| for s < \|ξ\|ρ sin(α/2) | BEYOND (replaces the constructor's sector argument; constants differ from F3) |
-| Cor. 1.6 (a)–(d) | (H) with γ = 1 in every direction for (a) star-shaped w.r.t. a disc, (b) Lipschitz domains, (c) polygons; (H) in the direction ξ for (d) cusps | = Corollary 4.1 with F3–F5 and C4.1; verified (B2, hostile). (c) KNOWN (NP, Travaglini). Constants κ, s₀ in (a)–(c) BEYOND |
+| Cor. 1.6 (a)–(d) | (H) with γ = 1 in every direction for (a) star-shaped w.r.t. a disc, (b) Lipschitz domains, (c) polygons; (H) in the direction ξ for (d) cusps | = Corollary 4.1 with F3–F5 and C4.1; verified (B2, hostile). (c) KNOWN (Belinsky via [Li06, (6.1)]; NP; Travaglini). Constants κ, s₀ in (a)–(c) BEYOND |
 | Remark 5.4 | (a) one extreme point suffices; (b) piecewise-C² domains with corner angles in (0, 2π) are Lipschitz, and Lipschitz domains with infinitely many corners; (c) cusp plus spike: (H) fails in the direction (−1, 0) | (b) first part = L4; (c) as blind B's counterexample. Second part of (b) and the explicit example in (c) BEYOND |
 | Thm 1.7 | n ≥ 2, W convex in a slab next to an extreme point ⇒ a_n lnⁿ(λρ₁/b_n), ρ₁ = r₁/‖U⁻¹‖; (a_n/2) lnⁿ λ for large λ | = Theorem 4′; verified (B3, hostile, constant a_n/2); partly known. Explicit form via Lemma 4.2 BEYOND |
 | Lemma 6.1, Thm 1.8 | A free residue class mod q for every integer q > p; L_N(W) ≥ Φ(N/q) | = Theorem 5 with F6; verified (A4, hostile; there with a prime q ≤ 2p_N). Every integer q > p BEYOND |
@@ -111,7 +117,9 @@ the verified list: these items need a blind check by the paper audits.
 ## References
 Twelve items.
 - Checked against sources kept in /tmp (not in the repository):
-  - [Li06]: journal PDF; the quotation of §4, item 4.2, p. 37; (1.1); Theorems 1.1, 1.3, 6.1; §6.1 and (6.1) (Belinsky's bounds, "nothing new").
+  - [Li06]: journal PDF; the quotation of §4, item 4.2, p. 38; (1.1); Theorems 1.1, 1.3, 6.1; §6.1 and (6.1) (Belinsky's two-sided
+    lnⁿ N bound for each polyhedron, "nothing new was added", checked on the rendered page 57); §6.4 (Skopina's asymptotics for
+    parallelepipeds and simplices).
   - [DEKL17]: arXiv:1608.03451 text; (1.10) (uniform Yudin bound, attributed there to Yudin) and Proposition 2.16 with (2.62)–(2.67)
     (Hardy–Littlewood inequality and the induction over fibres).
   - [Ha21]: arXiv:2003.01561 text; Theorem 1.1 (the MPS inequality), Theorem 1.2 (fibre inequality with the same constant) and
@@ -140,4 +148,9 @@ It computes:
 - the single-point additions to Q_N inside [−N/2, 3N/2)², N = 8, 12, grid factor 16.
 
 ## Status
-**Awaiting two independent paper audits.**
+**Paper audits 1 and 2 running.**
+
+## Audits
+- 2026-12-07 07:48 PT: paper audit 1 (bc-97987381…) and paper audit 2 (bc-37e3fb48…) launched (time box ~3 h). Blind checks of the statements beyond
+  the verified list, derived before reading the paper's proofs: audit 1 items 1–9; audit 2 items 10–17. Both also check the two ledger
+  corrections reported by the writer (Liflyand item 4.2 on p. 38; Liflyand (6.1) two-sided lnⁿN for polyhedra).
