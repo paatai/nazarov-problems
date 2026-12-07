@@ -24,7 +24,7 @@ def shell_samples(P, a, n=8):
     return both, (2 * (hi - lo) / P) / len(both)                # samples, measure per sample
 
 
-def run(kind, N):
+def run(kind, N, amin=1, n=8):
     R, off = build(N, kind)
     side = R.shape[0]
     P = 4 * side
@@ -32,10 +32,10 @@ def run(kind, N):
     F0 = np.fft.fft2(A)
     amax = int(np.log2(N)) - 1
     out = {}
-    for a in range(1, amax + 1):
-        W1 = tri(P, 2 ** a); j1s, m1 = shell_samples(P, a)
-        for b in range(1, amax + 1):
-            W2 = tri(P, 2 ** b); j2s, m2 = shell_samples(P, b)
+    for a in range(amin, amax + 1):
+        W1 = tri(P, 2 ** a); j1s, m1 = shell_samples(P, a, n)
+        for b in range(amin, amax + 1):
+            W2 = tri(P, 2 ** b); j2s, m2 = shell_samples(P, b, n)
             W = np.outer(W1, W2)
             acc = np.zeros((side, side))
             for j1 in j1s:
@@ -51,10 +51,13 @@ def run(kind, N):
 
 if __name__ == "__main__":
     kind, N = sys.argv[1], int(sys.argv[2])
-    out = run(kind, N)
+    amin = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+    n = int(sys.argv[4]) if len(sys.argv) > 4 else 8
+    out = run(kind, N, amin, n)
     amax = int(np.log2(N)) - 1
     tot = sum(v[0] for v in out.values())
-    print(f"{kind} N={N}: (1/4) sum_(a,b) max_v T = {tot / 4:.3f}")
+    print(f"{kind} N={N} (a,b >= {amin}, {n} samples per half-shell): (1/4) sum_(a,b) max_v T = {tot / 4:.3f}")
     print("rows a, cols b: max_v T_{a,b}  [T at corner v=(0,0)]  argmax v")
-    for a in range(1, amax + 1):
-        print("  " + " | ".join(f"{out[(a, b)][0]:.3f} [{out[(a, b)][2]:.3f}] {out[(a, b)][1]}" for b in range(1, amax + 1)))
+    for a in range(amin, amax + 1):
+        print("  " + " | ".join(f"{out[(a, b)][0]:.3f} [{out[(a, b)][2]:.3f}] ({int(out[(a, b)][1][0])},{int(out[(a, b)][1][1])})"
+                                for b in range(amin, amax + 1)), flush=True)

@@ -2086,7 +2086,8 @@ problems:
   - Jensen inequality
   - gamma mixtures
   - Bobkov–Nazarov inequality
-
+  recorded: 2026-12-07 08:14 PT
+  recorded_commit: d13a234
 - id: N105
   slug: a-transport-proof-of-the-sharp-dilation-inequali
   title: a transport proof of the sharp dilation inequalities

@@ -113,11 +113,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (08:01 PT; hostile + blind A + blind B): γ^{1,1}_n ≥ cn and γ^{pw}_n ≥ c√n for the sibling Haar shift and the Hilbert transform (the factor
   n for forms is necessary); Dini CZOs: γ^{pw}_n ≲ n (was n²), γ^{1,1}_n ≲ n log n; R6 only conditional ((H6) false for H at n = 1 — hostile).
   Open: Q-pw for general T. New AFAWCT (R4 possibly folklore). Paper writer running (bc-d629d018…).
-- dilation-lifting (P051-Q1 / N104, deriving the sharp dimensional dilation inequality from the dimension-free one): constructor A
-  (07:40 PT; unaudited): "deduce" formalized (Cyl, Lin, Push, 1D+); cylinder lifts exact (all-dimension (1.3) ⟺ (K_{1/N}) for marginals);
-  Jensen barrier: no linear-mixture derivation gives (K_κ), κ > 0, in particular not (1.3); κ < 0: gamma mixture lossless at the model, naive
-  mixture lemma false, derivation in n = 1 conditional on Lemma M′ (numerics). Blind (08:01 PT): A1–A5 VALID (C3 near-definitional;
-  correction 0 < |A_δ| < |K|). Hostile (bc-197a9444…): running.
+- dilation-lifting (P051-Q1 / N104, deriving the sharp dimensional dilation inequality from the dimension-free one): **N104 VERIFIED partial,
+  modest** (08:16 PT; hostile + blind): lifting exactness (known: Bobkov–Melbourne 2016), reduction to 1/N-concave marginals, Jensen barrier
+  for linear derivations (near-definitional; new AFAWCT), gamma mixture lossless at the model, naive mixture lemma false; Lemma M′ FALSE
+  (hostile counterexample) ⇒ the κ < 0 derivation withdrawn. Constructor B (broader classes / κ < 0; bc-5d278daf…) running; paper after B.
 - lattice-lebesgue (ATT / N223, Lebesgue constants ≳ lnⁿN for dilates of any bounded W containing a ball): **N223 VERIFIED partial**
   (06:53 PT; hostile + blind A + blind B; conjecture open): (C) ⟺ lattice statement (Q*_n) (counterexample cube ∪ countable rational set if
   it fails), descent n ⇒ n−1; n = 2 for a fat extreme (star-shaped w.r.t. a disc, Lipschitz domains, polynomial cusps; polygons known);
@@ -130,6 +129,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   L^p datum), reduction of the class bounded for t > 0 to Lemma M (open). Literature: V known formally as the steady inviscid
   Michelson–Sivashinsky flame slope (Thual–Frisch–Hénon 1985; Joulin–Denet 2008); non-uniqueness and the classification new AFAWCT.
   Paper written (18 pp.); paper audits running.
+
+## Eleventh wave (launched 08:16 PT 2026-12-07; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
+- sphere-skeletons (P037-Q7 / N069, skeletons of the gradient flow for N uniform points on the sphere): running (bc-9c8a7c9d…).
+- gef-deviations (P067-Q8 / N078, large and huge deviations of smooth linear statistics of GEF zeros): running (bc-827714b3…).
+- centers-mean-width (P139-Q3 / N121, sharp centroid–boundary-centroid constants for mean width, d ≥ 3): running (bc-363a37e5…).
+- polymer-tails (P131-Q3 / N216, tails of Φ = −ln Z^∞ and moment growth in weak disorder): running (bc-7213578a…).
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)
@@ -172,7 +177,7 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
-2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; remaining e.g. N078, N121, N140).
+2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; eleventh wave: N069, N078, N121, N216; remaining e.g. N140, N147, N162).
 3. Cleanup pass of `problems/REVIEW_NOTES.md`: DONE (41 items; report `problems/CLEANUP_REPORT.md`; the 3 proposed yaml changes applied after
    checking the evidence; reported inconsistencies fixed). Remaining: rebuild all PDFs before the final report.
 4. Final (from ~Dec 8 morning): REPORT.md (problems checked, confirmed open, proved, failed), combined paper.pdf of all final papers

@@ -3,6 +3,8 @@
 **Status line:** COMPLETE (VM clock; saves at 15:50, about 16:03, and 16:10 UTC). **Verdict: PASS WITH MINOR REVISIONS.**
 Required: R1 (a heuristic is stated as a fact in §1.4) and R2 (journal numbering of KNS (85) omitted in §1.1).
 Optional: O1–O5.
+**Re-review (round 1), 16:16 UTC: PASS.** R1, R2 and O2–O5 are applied correctly, audit 2's changes are correct, and the
+build is clean. See the last section.
 
 Auditor: paper auditor 1 (independent of paper auditor 2). Paper audited: `paper/rough-burgers/main.tex` / `main.pdf`
 as found on 2026-12-07 15:40 (main.tex 92 531 bytes, 783 lines; main.pdf 475 421 bytes).
@@ -337,3 +339,78 @@ Two wording and citation fixes are required.
   in Section~\ref{sec:question}". It is paraphrased there, not quoted.
 - **O5** (preamble). Add `\pdfsuppressptexinfo=-1` as the first line, as in `paper/burgers-continuity/main.tex`, to drop
   the pdfTeX banner from the PDF info dictionary.
+
+---
+
+## Re-review (round 1)
+
+Done 2026-12-07, 16:12–16:16 UTC (VM clock), against `REVISIONS.md` (round 1).
+- Baseline: `/tmp/rbp_main_before_rev.tex` is byte-identical to the audited version
+  (`git show 53bdd8f:paper/rough-burgers/main.tex`).
+- Revised files: `main.tex` (md5 87c6befd…) and `main.pdf` (md5 a5513437…) equal HEAD and the values in `REVISIONS.md`.
+- Scope of the diff: exactly ten changes (one added line, nine changed lines), all listed in `REVISIONS.md`. Nothing else
+  changed, and `code/` is unchanged since the audited commit.
+
+**(1) My requests: all applied correctly.**
+- **R1** (l. 222). New text: "a heuristic computation (Remark 3.4) indicates that a stationary jump discontinuity must
+  have infinite one-sided limits, and by Theorem 1.4 non-constant stationary solutions in L² are unbounded". This is my
+  wording plus audit 2's "jump". "Jump" matches Remark 3.4 itself ("A jump of finite size J cannot be stationary ... only if
+  the one-sided limits are infinite"). Correct.
+- **R2** (l. 57). "(79), (85) and (95)–(97) ... are numbered (80), (86) and (96)–(98)". This agrees with the journal text.
+- **O2** (l. 220). "they checked the equation formally for x ≠ 0 [JD, Section V]". I re-checked this in the compiled arXiv
+  PDF; arXiv lists only v1. The check ("for x ≠ 0 at least", "provided x ≠ 0 (mod 2π)") is in Section V "Flame speed from
+  continuous pole-density". Eq. (35) and Section IV are as cited.
+- **O3** (l. 506). Applied, as audit 2's R1; see (2).
+- **O4** (l. 707). "stated in Section 1.1".
+- **O5** (l. 1). `\pdfsuppressptexinfo=-1` is the first line, and the PDF no longer contains the pdfTeX banner.
+- **O1** was not applied. That is acceptable: it was optional, and §1.1 states the mean-zero convention.
+
+**(2) Audit 2's changes: all correct; no new error.**
+- **Abstract.**
+  - "which appears at a formal level in flame-front theory" is consistent with §1.4 and with the TFH/JD check of Duty 3.
+  - "within uniform distance less than 2 of a function of time" is exactly Theorem 1.5: |u + v − 2c(t)| ≤ 2θ a.e. with
+    θ < 1.
+  - No overclaim, no θ = 1 statement, no names.
+- **Remark 4.2(i).** "All members u^{t₀} with t₀ > 0 are excluded ... They are also excluded by the energy class" is
+  correct. It includes t₀ = ∞, and u⁰ = S(·)U lies in 𝒲^b_p(T) and, by Lemma 2.4(c), in ℰ(T).
+- **After Corollary 6.2.** "since osc S(t)u₀ ≤ δ₀ by (P4) and ..." supplies the upper bound. The lower bound comes from
+  osc f ≤ lim inf osc f_j along a.e.-convergent subsequences, so osc S(t)u₀ → δ₀ follows. Correct.
+- **Remark 8.2, first new sentence: "‖v(t)‖_∞ ≤ ‖v‖_{L^∞(𝕋×(0,T))} for every t, by the continuity of v in L¹".**
+  Correct.
+  - By Fubini, the bound holds for a.e. t.
+  - For any other t, take t_j → t in that set. Then v(t_j) → v(t) in L¹, and an a.e.-convergent subsequence gives the
+    bound.
+  - This is exactly what the interpolation ‖v(t) − v(s)‖_p ≤ (2K)^{1−1/p}‖v(t) − v(s)‖₁^{1/p} needs to give
+    v ∈ C([0,T];L^p), and hence membership in 𝒲^b_p(T).
+- **Remark 8.2, the parenthesis "(the definition gives weak continuity in L² after correction on a null set of times)".**
+  Correct.
+  - For ψ ∈ C^∞(𝕋), testing Definition 1.1 with ψ(x)η(t) shows that g_ψ(t) = ∫v(t)ψ has weak derivative
+    ∫(½v²ψ′ − vΛψ) ∈ L^∞(0,T). So g_ψ has a Lipschitz representative.
+  - Take a common null set for a countable dense set of ψ, and use ‖v(t)‖₂ ≤ K for a.e. t. This gives a weakly continuous
+    L²-valued representative, with value u₀ at t = 0.
+  - "Which we cannot derive from the definition" is an accurate statement of what is not known, and is more careful than
+    the former "not automatic".
+- **"(see the introduction of [AA])" after [DGV]** (l. 222 and l. 707). Correct: AA's introduction (TeX l. 120–123) says
+  "For λ > 1 the notion of weak solution ... is sufficient to ensure the uniqueness and stability result, see ...
+  [DrGaVo03]".
+- **[JD08] "(equation and section numbers cited from the arXiv version)".** Correct: arXiv:0806.4338 has the single
+  version v1, whose compiled PDF has (35), Section IV and Section V as cited.
+
+**(3) Build and writing rules: all clean.**
+- **Build.** Three pdflatex passes in `/tmp/rbp_audit1/build_r1/`, all exit 0. The final pass and `main.log` have
+  0 warnings, 0 undefined references or citations, and 0 over/underfull boxes. Output: 18 pages, 476 670 bytes.
+- **Committed PDF.** It equals the build except for /CreationDate, /ModDate and /ID, and the `pdftotext` output is
+  identical.
+- **Metadata.** `pdfinfo`: Author "Curated by Paata Ivanisvili", Creator and Producer empty. There is no PTEX.Fullbanner
+  and no other tool string.
+- **Author and acknowledgment.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor` are unchanged. The
+  acknowledgment (l. 729–730) is unchanged and is still the last line before `\begin{thebibliography}`; in the PDF it sits
+  directly above "References" on p. 18.
+- **Names.** The scan of the source and the PDF text finds only the prescribed acknowledgment sentence.
+- **Scripts.** A rerun of `code/check_rough_burgers.py` (single-threaded) is byte-identical to the stored output
+  (42 checks).
+
+Cosmetic, no action needed: §8 "Literature" now reads "... unique [DGV] (see the introduction of [AA]). The introduction of
+[AA] states, after recalling this result: ...", which is slightly repetitive but harmless.
+
+**Verdict (round 1): PASS.** There are no remaining required changes, and the paper may be marked final.

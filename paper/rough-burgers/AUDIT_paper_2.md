@@ -1,4 +1,4 @@
-**Status line (2026-12-07 16:07 UTC): FINAL — PASS WITH MINOR REVISIONS. Items 9–16 all VALID; core proofs correct, all AUDIT.md fixes applied; code reproduces exactly; citations and build correct. Required: R1 (Remark 4.2(i) wording), R2 (§1.4 heuristic stated as fact). Optional: O1–O9.**
+**Status line (2026-12-07 16:14 UTC): RE-REVIEW ROUND 1 — PASS (paper may be marked final). All requested changes (R1, R2, O1, O3–O9; audit 1's R1, R2, O2, O4, O5) applied correctly; build clean; PDF matches source. Original audit (16:07 UTC): PASS WITH MINOR REVISIONS, items 9–16 all VALID.**
 
 # Paper audit 2 — `paper/rough-burgers/main.tex` (version 1, 2026-12-07)
 
@@ -413,3 +413,63 @@ the bibliographic data agree with Crossref, the build is clean, and the writing 
   rests on AA's account.
 - **O9 (Remark 8.2, l. 695).** Add that ‖v(t)‖_∞ ≤ ‖v‖_{L^∞(𝕋×(0,T))} for every t (by continuity in L¹), which the interpolation
   argument for v ∈ C([0, T]; L^p) uses.
+
+## Re-review (round 1)
+
+Checked 2026-12-07, 16:12–16:14 UTC. Inputs: `REVISIONS.md`; `diff /tmp/rbp_main_before_rev.tex main.tex`. The pre-revision file is
+byte-identical to the version I audited (`git show caf67e3:…/main.tex`), and the working `main.tex`/`main.pdf` equal HEAD (ac752e2),
+with the md5 sums stated in `REVISIONS.md` (87c6befd…, a5513437…). The diff has exactly the 11 hunks listed in `REVISIONS.md` and
+nothing else. `code/` is unchanged (`git diff caf67e3 HEAD` touches only main.tex, main.pdf, STATUS.md, REVISIONS.md and
+AUDIT_paper_1.md). Line numbers below are those of the revised file (all shifted by +1 because of the new first line).
+
+### (1) My requests
+
+| Request | Revised location | Result |
+|---|---|---|
+| R1 | Remark 4.2(i), l. 506 | Applied verbatim ("All members $u^{t_0}$ with $t_0>0$ are excluded … They are also excluded by the energy class: …"). The paragraph is now literally true: u⁰ = u_KNS ∈ 𝒲^b_p(T) ∩ ℰ(T), and the rest of the paragraph is unchanged. |
+| R2 | §1.4, l. 222 | Applied, merged with audit 1's R1: "a heuristic computation (Remark 3.4) indicates that a stationary jump discontinuity must have infinite one-sided limits, and by Theorem 1.4 non-constant stationary solutions in $L^2$ are unbounded". Correct: Remark 3.4 is heuristic, and Theorem 1.4 is stated for real u ∈ L²(𝕋), with "every bounded u satisfying (i) is constant". |
+| O1 | abstract, l. 49 | Applied ("within uniform distance less than 2"). |
+| O3 | bibliography [JD08], l. 759 | Applied: "(equation and section numbers cited from the arXiv version)". Accurate for all three JD citations: Section IV (closed form), Section V (formal check) and eq. (35) refer to the arXiv numbering (revtex, sections I–V as in the source). |
+| O4 + O9 | Remark 8.2, l. 696 | Applied. Both new statements are correct. ‖v(t)‖_∞ ≤ ‖v‖_∞ holds for every t ∈ [0, T]: the slice bound holds for a.e. t, and L¹ limits of slices bounded by M are bounded by M (a.e.-convergent subsequence). Weak L² continuity after correction on a null set of times also holds. Testing (D) with ψ(t)χ(x) shows that t ↦ (v(t), χ) has a Lipschitz representative with value (u₀, χ) at 0, since its derivative ½(v², χ′) − (v, Λχ) is bounded. With a countable dense set of χ and ‖v(t)‖₂ ≤ M this gives a representative in C_w([0, T]; L²). |
+| O5 | after Corollary 6.2, l. 603 | Applied ("since osc S(t)u₀ ≤ δ₀ by (P4) and every sequence …"). |
+| O6 | l. 1 | Applied (`\pdfsuppressptexinfo=-1`); `/PTEX.Fullbanner` is gone from the committed PDF. |
+| O7 | abstract, l. 49 | Applied ("which appears at a formal level in flame-front theory"). Consistent with §1.4. |
+| O8 | §1.4, l. 222; §8, l. 707 | Applied at both places. (In §8 the parenthesis is followed by "The introduction of [AA] states, after recalling this result: …", a harmless repetition.) |
+
+O2 was applied as audit 1's R2; see (2).
+
+### (2) Audit 1's changes
+
+- **R1** (§1.4, l. 222; merged with my R2): correct, see above. Audit 1's addition "in $L^2$" makes the reference to Theorem 1.4
+  exact.
+- **R2** (§1.1, l. 57): "(79), (85) and (95)–(97) cited below are numbered (80), (86) and (96)–(98)". This was "not checked" in my
+  first report. I have now checked it against the journal text extract `/tmp/kns_journal.txt` (Dyn. PDE 5(3), 211–240). There (80)
+  is u_t = uu_x − (−Δ)^{1/2}u, (86) is the definition of F, Theorem 5.3 carries (96)–(98), and it ends "Here F is defined in (86)."
+  at the foot of p. 236. Remark 2 ("Another interesting open question …") is on p. 237, so the paper's "p. 237 of the journal version"
+  is also confirmed. Correct.
+- **O2** (§1.4, l. 220): "they checked the equation formally for $x\ne0$ [JD, Section V]". Correct: in the JD source the sentence
+  "To show they do, for x ≠ 0 at least, …" is in §V ("Flame speed from continuous pole-density"), not in §IV.
+- **O4** (§8, l. 707): "the conditional uniqueness theorem stated in Section 1.1". Correct, since §1.1 paraphrases KNS Theorem 2.8 rather
+  than quoting it.
+- **O5** = my O6: see above. Audit 1's O1 (mean zero in the abstract) was not applied. That is acceptable: it was optional, the
+  abstract mirrors the wording of KNS's Theorem 5.3, and §1.1 states the mean-zero convention and the Galilean reduction.
+- None of the changes introduces an error, an overclaim or a θ = 1 statement. The only occurrence of the endpoint is still the
+  non-claim in Remark 6.3 (l. 614).
+
+### (3) Build, PDF, metadata
+
+- Three `pdflatex -interaction=nonstopmode -halt-on-error` passes on a copy in `/tmp/rbp_audit2/build_r1/`: exit 0 each; the final log
+  has no warnings (the only match is the `infwarerr` package banner), no undefined references or citations, and no overfull or
+  underfull boxes. 18 pages, 476 670 bytes (same size as the committed PDF).
+- `pdftotext -layout` of the committed `main.pdf` and of my build are identical. The PDFs differ only in bytes (time stamps and ID). I
+  read all eleven revised passages in the rendered text, and all are typeset correctly.
+- Metadata: Title unchanged; Author "Curated by Paata Ivanisvili"; Creator, Producer, Subject and Keywords empty; no
+  `/PTEX.Fullbanner`. `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` unchanged (l. 43). "This work was done with an AI assistant Bot and
+  an AI assistant agents." is still the last line before `\begin{thebibliography}` (l. 730). The whole-word name grep finds only that line, and
+  there are no internal labels.
+
+### Verdict (round 1)
+
+**PASS.** All requested changes (my R1, R2, O1, O3–O9; audit 1's R1, R2, O2, O4, O5) are applied correctly and introduce no error.
+The build is clean, the committed PDF matches the source, and the metadata, author line and acknowledgment are as required. No
+remaining required changes. The paper may be marked final.

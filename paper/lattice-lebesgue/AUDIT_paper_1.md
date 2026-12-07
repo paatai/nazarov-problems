@@ -1,6 +1,6 @@
 # AUDIT_paper_1 — paper/lattice-lebesgue (paper auditor 1 of 2)
 
-**Status (2026-12-07 16:13 UTC): DONE — verdict PASS WITH MINOR REVISIONS (required changes R1–R4, optional O1–O8).**
+**Status (2026-12-07 16:14 UTC): DONE — verdict PASS WITH MINOR REVISIONS (required changes R1–R4, optional O1–O8).**
 
 Paper audited: `paper/lattice-lebesgue/main.tex` / `main.pdf` (15 pp.), as committed at the start of this audit.
 
