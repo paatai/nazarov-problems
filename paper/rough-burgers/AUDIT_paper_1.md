@@ -1,7 +1,8 @@
 # Paper audit 1 — paper/rough-burgers (N170 = P046-Q3)
 
-**Status line:** IN PROGRESS (started 2026-12-07 15:45 UTC; last save 16:15 UTC). Duty 1 DONE (items 1–8 all VALID);
-duties 2–5 under way.
+**Status line:** IN PROGRESS (VM clock; previous save 15:50 UTC, this save 16:10 UTC). Duty 1 DONE (items 1–8 all VALID);
+Duty 2 reading DONE (all fixes present, proofs correct), script rerun pending; Duty 3 DONE (R1); Duty 4 DONE (R2);
+Duty 5 pending.
 
 Auditor: paper auditor 1 (independent of paper auditor 2). Paper audited: `paper/rough-burgers/main.tex` / `main.pdf`
 as found on 2026-12-07 15:40 (main.tex 92 531 bytes, 783 lines; main.pdf 475 421 bytes).
@@ -79,3 +80,180 @@ a = 0.3+0.4i, −0.55+0.2i, 0.8i (where Im q(−a) = −0.218, −0.424, −0.50
 repository's a = 0.4): ∫u − Im q(−a) ≈ 10⁻³⁰, and ½u² + H̃u − (Re q(−a) − ½) ≤ 6·10⁻³⁰ at three points each.
 
 Summary of Duty 1: items 1–8 are all **VALID** as written; no fix required.
+
+---
+
+## Duty 2. Verified core as written
+
+Procedure. Theorems 1.3–1.6, Proposition 1.7 and the proofs of §§3–8 were read line by line against
+`targets/rough-burgers/constructor_A.md`, with the fixes listed in `targets/rough-burgers/AUDIT.md` (spelled out in
+`audit_hostile_A.md` §K and `audit_hostile_B.md`).
+
+Fixes. All are present.
+- F-1 (constants are fixed points): (P1). The constant c lies in C([0,∞);L¹) and is a smooth solution, so U_c = c by
+  [Iva26, Lemma 4.1], and S(t)c = U_c(t) by (S1).
+- F-2: Theorem 3.3(e). The one-sided bound is attributed to S(t)u₀ for every u₀ ∈ L¹ (S6) and to entropy solutions only for
+  order λ < 1 on ℝ [AA, Prop. 3.1]. It is not claimed for entropy solutions at λ = 1.
+- C-1: proof of Theorem 4.1(b), l. 493: w ∈ C¹([0,T];H⁻¹), "since w ∈ C([0,T];L²) and the last identity holds across
+  t = t₀, dw/dt has no singular part at t₀".
+- C-2: Remark 4.2(i). u^∞ is excluded by boundedness at some t > 0, and the family by L^∞(𝕋×(ε,T)) for every ε, that is,
+  by 𝒲^b_p(T); also by ℰ(T).
+- C-3: Remark 4.2(ii). The δ < ½ statement: uniqueness fails in C([0,T];L²) ∩ L^∞(0,T;H^δ) for every δ ∈ (0,½).
+- L-1: §1.4 credits TFH, JD, MM and Rønning, and the novelty sentence starts "As far as we can tell".
+- Hostile B and blind B:
+  - Cor. 6.2(b) has δ ∈ [δ₀, 4 − δ₀), with the sentence after the proof explaining why δ ≥ δ₀ is needed.
+  - Theorem 1.6 (Step 0) and Proposition 1.7 (its proof in §8) derive v(0) = u₀ from Lemma 2.1(a).
+  - There is no 𝒲^∞ clause: Remark 8.2 works in L^∞ ∩ C([0,T];L¹) and says that L¹-continuity is not automatic.
+  - Remark 6.3 says "This norm is exactly 1 and it is not attained" and "we make no claim about the endpoint θ = 1".
+- STATUS fixes F5 (Remark 6.4(c)), F6 (no entropy formulation of Lemma M) and F7 (Remark 7.2(c)) are present.
+- **θ = 1 is not claimed anywhere.** Theorem 1.5 has θ ∈ [0,1), Cor. 6.2 has θ < 1, and the abstract says "less than 2".
+
+Proofs (line by line; no gap found).
+- §3. Lemma 3.1 covers the series of q, q ∈ H², the boundary values ½ + ½V² + iV, and Im q > M near 1. Lemma 3.2 is
+  conformality onto Ω. Theorem 3.3:
+  - (a): the two-sided bounds; e^{c|V|} is integrable iff c < π/2, since e^{c|V|} ≍ |x|^{−2c/π} near 0.
+  - (b): the Fourier series, H^s iff s < ½.
+  - (c): the identity and ‖V‖₂ = 1.
+  - (d): V is a stationary distributional solution.
+  - (e): the one-sided bound fails because of the upward jump from −∞ to +∞ at x = 0.
+- §4. Theorem 4.1(a)–(c): u^{t₀} is a distributional solution by the restart Lemma 2.1(c) and Lemma 2.4(a). It is
+  KNS-weak (C_w, du/dt ∈ L¹(H⁻¹), C-1), continuous in L^p by Lemma 2.4(b) and in H^s by (S8), and the u^{t₀} are distinct
+  by (P5).
+  - Remark 4.3 (other circles): the scaling u(Bx,Bt) is correct.
+- §5. Theorem 1.4.
+  - (i)⇔(ii): test with φ(x)η(t).
+  - (ii)⇒(iii): G = ½ + ½u² + iu + i·const, i.e. an H² function with values on ∂Ω, composed with q⁻¹ gives an inner
+    function.
+  - Bounded ⇒ constant: the harmonic-measure argument with h = P[𝟙_J] and the arc J around 1.
+  - The constant C = ½‖u‖₂² comes from integrating (ii).
+  - Remark 5.1(a): the Möbius family equals [JD, eq. (35)] with A = (1−a)/(1+a), via half-angle tangents (re-derived).
+  - Remark 5.1(b): see item 2 of Duty 1.
+- §6. Lemma 6.1 is the weak ODE with β ∈ L², h ∈ L¹, using the H¹ test functions e^Bχ.
+  - Theorem 1.5: the per-mode Duhamel formula, then Young's inequality with ∫₀^Tρ_k = 1 − e^{−2π|k|T} ≤ 1, then Minkowski in
+    ℓ²(L²), giving ‖w‖ ≤ T^{1/2}‖w₀‖₂ + θ‖w‖. The measurability and L²-integrability of c are checked.
+  - Cor. 6.2: measurability of ess sup in t via L^j norms, c = ¼(m + M).
+  - Remark 6.3: I rederived the ratio 1 − 2(1−e^{−L})/L + (1−e^{−2L})/(2L).
+  - Remark 6.4(a)–(c): correct.
+- §7. Lemma 7.1: Galerkin with H^m bounds (commutator −½∫b̃_x(∂^mφ)²), Arzelà–Ascoli, C^∞ up to the endpoints, the maximum
+  principle via Danskin-type differentiation of max_x, and the bound on φ_x with Q ≥ 0 since ∫ϑ = 0.
+  - Theorem 1.6 Steps 0–3: Step 0 gives v bounded on (ε,T) by Lemma 2.3. Steps 1–3 use the duality identity, the
+    mollification a^μ with a^μ_x ≤ κ everywhere, the error term ‖w‖_∞‖a − a^μ‖₁e^{κ(τ−ε)}‖ψ′‖_∞ → 0, and ‖w(ε)‖₁ → 0.
+  - Remark 7.2: correct.
+- §8. Prop. 8.1, (b)⇒(a): ṽ ∈ 𝒪(t₂−t₁) with an L^∞ ⊂ L² datum, then Theorem 1.6 with p = 2.
+  - Prop. 1.7: L¹-contraction (S1) and the semigroup (S2), then ε → 0.
+  - Remark 8.2.
+  - Evidence item (1): Cor. 6.2(a), with osc S(t)v(t₁) ≤ osc v(t₁) by (P4).
+  - Items (3) and (4) are labelled heuristic; item (4) matches [AA] (see Duty 4).
+
+Scripts in `code/`: rerun pending (this save).
+
+---
+
+## Duty 3. Wording versus status
+
+- **Abstract.** Consistent with the verified list:
+  - non-uniqueness in C([0,T];L^p) for every p and among KNS-weak solutions;
+  - U ∈ ⋂_{p<∞}L^p ∩ ⋂_{s<1/2}H^s, with the identity;
+  - S(t)U is bounded for t > 0, and the switched family;
+  - the classification and bounded ⇒ constant;
+  - "sum stays within distance less than 2 of a function of time", which is Theorem 1.5 with 2θ < 2;
+  - the Oleinik class for every L^p datum;
+  - Lemma M and the energy class stated as open.
+
+  No θ = 1 claim. A small imprecision (KNS construct the solution for real data of mean zero) is O1.
+- **Introduction, Table 1, Remarks.** All table rows match the theorems:
+  - "yes" for [Iva26, Remark 4.3], Theorem 1.6, Theorem 1.5/Cor. 6.2 and [KNS, Theorem 2.8];
+  - "no" for Theorem 1.3;
+  - "open" for 𝒲^b_p (Prop. 1.7 / Lemma M), bounded with large oscillation, and ℰ(T).
+
+  The text after the table says "We do not know whether uniqueness holds in these classes". In the Results section,
+  "The constant 1 in θ < 1 is the exact L² norm of the critical Duhamel operator" is correct, and it does not claim
+  sharpness of θ < 1.
+- **One overstatement (R1).** §1.4, l. 221: "At the critical order λ = 1 a stationary discontinuity must have infinite
+  one-sided limits (Remark 3.4)". Remark 3.4 is titled "Why the singularity is logarithmic; heuristic" and ends "We do not
+  use this remark". The introduction states as a fact what the paper only supports heuristically. The same sentence says
+  "non-constant stationary solutions are unbounded"; Theorem 1.4 proves this for u ∈ L² only.
+- **Novelty.** Only "As far as we can tell, ... are new" (§1.4), and for Theorem 1.5 "elementary; we did not find it in
+  the literature". Theorem 1.6 carries no novelty claim; it is described as Oleinik's duality method ("a statement of this
+  kind at the critical order on 𝕋"). Correct and suitably hedged.
+- **Credits for V.** TFH [eq. (4.22)] and JD [Section IV, eq. (35)] are correct; details in Duty 4.
+  - I verified TFH (4.22) in the HAL scan of J. Physique 46 (1985), p. 1492:
+    u(x) ~ −(1/π²)∫cot((x−iy)/2) ln[coth(|y|/4)] dy.
+  - Numerically this integral equals the JD closed form −(2/π) log cot(x/4) (difference ≤ 3·10⁻²⁶ at x = 0.3, 1, 2.5).
+  - So "TFH obtained the slope ... as an integral against an explicit pole density" and "JD gave its closed form" are
+    both accurate. JD (32) [= their (4.7)] says the ln coth density was "obtained by TFH via Fourier transformations"; it
+    corresponds to the maximal pole number 2Nν = 1, hence "maximal amplitude".
+  - "They checked the equation formally for x ≠ 0" is accurate, but the check is in JD **Section V** ("provided x ≠ 0
+    (mod 2π)"), not Section IV (O2).
+  - "These works ... give no proof" is accurate.
+- **Credits for q.** Ma–Minda 1992 and Rønning 1993 are the standard references for the parabolic region
+  {Re w > |w − 1|} = {(Im w)² < 2Re w − 1} and for UCV / parabolic starlike functions. Also
+  (8/π²)(artanh√z)² = (2/π²)(log((1+√z)/(1−√z)))², the standard Ma–Minda/Rønning function. I could not download either
+  paper (access was blocked), so the bibliographic data are checked from standard knowledge only.
+- **Open problems** (§9, Problems 9.1–9.4 and the closing sentence) are stated precisely and consistently with
+  Prop. 1.7, Remark 8.2 and Theorem 1.3. The "necessarily ... if Lemma M holds" in 9.4 is correct by Prop. 1.7.
+- Minor wording (optional):
+  - O3: Remark 4.2(i), "The whole family {u^{t₀}} is excluded": u⁰ itself belongs to 𝒲^b_p.
+  - O4: §8 "the conditional uniqueness theorem quoted in Section 1.1": it is paraphrased there, not quoted.
+
+---
+
+## Duty 4. Citations and quotations
+
+KNS. I checked against `data/src/P046/main.tex` (arXiv TeX), `data/pdf/P046.txt` (arXiv v1 PDF text, page breaks) and
+the journal PDF text in /tmp (`/tmp/kns_journal.txt`, Dyn. PDE 5 (2008) 211–240).
+- The Theorem 5.3 quote is verbatim (TeX l. 2036–2056), including "(79)", (95)–(97) and "Here F is defined in (85)". It is
+  on arXiv p. 31, and the arXiv numbers (79), (85), (95)–(97) are correct.
+- The introduction quote is verbatim (TeX l. 305–310) and on arXiv p. 4.
+- The Remark 2 quote is verbatim (TeX l. 2065–2069). It is on arXiv p. 31 and journal p. 237 (both confirmed).
+- The Definition quote is verbatim (TeX l. 214–222), equation (2) in both versions, on arXiv p. 2.
+- "This is the argument of [KNS, p. 31]" is correct: weak convergence plus convergence of norms plus "uniform concavity"
+  [sic] of L^p, just before Theorem 5.3. It is on arXiv p. 31 (journal p. 236).
+- Theorems 1.2, 2.8, 3.1 and 3.2 are paraphrased correctly. 3.1: α = ½, H^s with s > ½, a global solution in
+  C([0,∞),H^s) ∩ C((0,∞),C^∞), unique in C([0,T],L²) ∩ L^{3/(2δ)}(H^δ). 3.2: analyticity. 2.8: conditional uniqueness
+  with s > 3/2 − 2α = ½ at α = ½.
+- Theorem numbers are the same in the journal (checked: 1.2, 2.5, 2.8, 3.1, 3.2, 5.3, 6.2).
+- Real data of mean zero: TeX l. 177–184.
+- **Journal numbering (R2).** In the journal, Theorem 5.3 reads "of the equation (80)", (96)–(98), "Here F is defined in
+  (86)". The sentence in §1.1 (l. 56) lists only "(79) and (95)–(97) ... are numbered (80) and (96)–(98)". It omits
+  (85) → (86), although (85) is cited in the quote. The companion paper's corresponding sentence and this paper's own
+  STATUS.md both include (85).
+
+Other sources (downloaded to `/tmp/rbp_audit1/src/`):
+- Kiselev survey (arXiv:1009.0540). The title is "Regularity and Blow up for Active Scalars". The quote is item 2 of
+  "Conclusions and some open problems", the last section (TeX l. 1614), verbatim.
+- Alibaud–Andreianov (arXiv:0907.3695v3, TeX).
+  - The intro sentence is verbatim (l. 124). It follows the DGV sentence "For λ > 1 the notion of weak solution ... is
+    sufficient to ensure the uniqueness", so "after recalling this result" and "For λ > 1 bounded weak solutions are
+    unique [DGV]" are correct.
+  - Reference numbers: counting the active \bibitem's gives [12] = ChCz08, [15] = DoDuLi09, [24] = KiNaSh08,
+    [27] = MiWu08.
+  - Numbering: counters are per environment type and numbered within sections, which gives:
+    - Theorem 1.1 is non-uniqueness for λ ∈ (0,1) with L^∞ data.
+    - Definition 2.2 is weak solutions in L^∞.
+    - Proposition 3.1 is the Oleinik inequality ∂_x u ≤ 1/t for the entropy solution.
+    - Remark 3.1 contains "we think that the Oleinik inequality gives a necessary and sufficient condition for a weak
+      solution to be an entropy solution".
+    - Proposition 5.2 is the bounded non-entropy stationary solution.
+    - (5.3) is the third numbered equation of §5: the averages over (0,h) and (−h,0) tend to ±1.
+  - "Odd" is from l. 540 ("an odd weak stationary solution").
+  - "Entropy solutions are unique [Al]" is AA's Theorem 2.1 [Ali07].
+- Joulin–Denet (arXiv:0806.4338, TeX). The title matches [JD08].
+  - Section IV is "Mono-coalesced, periodic crest".
+  - Eq. (35) is the 35th numbered equation (label eq:4.10):
+    φ_x = −(1/π) sgn(ξ) log((cosh ξ+1)/(cosh ξ−1)), tan(x/2) = A sinh ξ, −π ≤ x ≤ π, with A = tanh(B_max/2) ≤ 1.
+  - The TFH case πφ_x = −2 sgn(x) log|cot x/4| is stated just after (35).
+  - The formal check is in Section V (see O2).
+- TFH (HAL jpa-00210093): J. Physique 46 (1985) no. 9, 1485–1494, title correct; eq. (4.22) as in Duty 3.
+- Coclite–di Ruvo (arXiv:1403.2349). The title is correct, and the abstract says "prove uniqueness via a nonlocal adjoint
+  problem". This matches the paper's sentence.
+- Chan–Czubak (arXiv:0810.3055). Main theorem: a global weak solution for L²(ℝ^N) data, locally Hölder; corollary: smooth.
+  The words "unique/uniqueness" occur only for QG and an auxiliary λ. So "we found no uniqueness statement there" is
+  correct.
+- Miao–Wu (arXiv:0805.3465). The abstract states global well-posedness in Ḃ^{1/p}_{p,1}(ℝ), and the journal reference
+  JDE 247 (2009) 1673–1693 matches. DDL is not checked: the paper itself says "abstract only". DDL's data match AA's
+  bibliography.
+- The [Iva26] title is identical to the companion's \title. Companion facts (S1)–(S8), Lemma 2.2 and Lemma 2.3 have the
+  right numbers and contents (Duty 1).
+- Bibliographic data of AA, Al, ChCz, CdR, DDL, DGV, KNS, Ki, MW and TFH are correct as far as checked (arXiv
+  journal-refs, AA's bibliography, HAL). Du, MM, Ol and Rø are the standard data; I did not re-check them at source.

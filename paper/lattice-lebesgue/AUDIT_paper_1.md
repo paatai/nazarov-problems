@@ -1,6 +1,6 @@
 # AUDIT_paper_1 — paper/lattice-lebesgue (paper auditor 1 of 2)
 
-**Status (2026-12-07 16:10 UTC): IN PROGRESS — duty 1 done (items 1–9 VALID; one wording fix); duty 2 proofs read, numerics rerun (two Table 1 entries mis-rounded); duties 3–5 next.**
+**Status (2026-12-07 16:15 UTC): IN PROGRESS — duties 1, 2 and 4 done (items 1–9 VALID, item 3 with a one-word fix; two Table 1 entries mis-rounded; one citation fix for Travaglini); duties 3 and 5 next.**
 
 Paper audited: `paper/lattice-lebesgue/main.tex` / `main.pdf` (15 pp.), as committed at the start of this audit.
 
@@ -120,7 +120,31 @@ See R3. Nothing else in §8 depends on these two digits.
 (pending)
 
 ## Duty 4 — Citations and quotations
-(pending)
+
+Sources were downloaded to `/tmp/llp_audit1/src/` only: Liflyand 2006 from the journal site, DEKL, Hanson and Jaming–Saba
+from arXiv, Travaglini 1993 from the Polish digital mathematics library. Nazarov–Podkorytov was read from the git-ignored
+`data/pdf/arch_kkr.tex`. Nothing was added to the repository.
+
+| cited item (where in the paper) | what the source says | result |
+|---|---|---|
+| Liflyand quote, §1.1, "[Li, §4, item 4.2, p. 38]" | §4 of Li06 is "Generalizations of the Bochner–Riesz means"; item 4.2 is on printed p. 38 (the footer "37" precedes it, "38" follows it). The quoted paragraph, from "4.2. Special examination" to "This problem is still open.", is word for word identical. [Y2] in Li06 is V. Yudin, Mat. Zametki 25 (1979) 119–122 = [Yu79]. | correct; the ledger's p. 38 is right |
+| [Li, (1.1)], normalisation, §1.1 | ‖S_N‖ = (2π)^{−n}∫_{Tⁿ}\|Σ_{\|k\|≤N}e^{ikx}\|dx, the norm on C(Tⁿ) | correct |
+| [Li, §6.1, (6.1)], §1.2 and after Cor. 1.6 | Rendered PDF page 57: "there exist two positive constants C₁ and C₂, C₁ < C₂, such that for each polyhedron E we have C₁ lnⁿN ≤ ∫_{Tⁿ}\|Σ_{k∈NE}e^{ikx}\|dx ≤ C₂ lnⁿN. (6.1) Actually this was proved by Belinsky [Be2]; nothing new was added in later publications [P3, Bb1]." The bound is two-sided with exponent n on both sides; plain-text extraction misplaces the left exponent, the rendered page is unambiguous. | correct; the ledger correction is confirmed |
+| [Be77] | identical to Li06's [Be2] (title, collection, Naukova Dumka, Kiev 1977, 19–39); marked "Cited after [Li, §6.1]" | correct |
+| [Li, Theorem 1.1] | ball: C₁N^{(n−1)/2} ≤ ‖S_N‖ ≤ C₂N^{(n−1)/2} | correct |
+| [Li, Theorem 1.3] | boundary contains "a simple (non-intersecting) piece of a surface of smoothness [(n+2)/2] in which there is at least one point with non-vanishing principal curvatures"; ≥ CN^{(n−1)/2} for large N | correct ("simple" dropped, immaterial) |
+| [Li, Theorem 6.1] | Podkorytov: for every p > 2 a compact convex planar set with C₁ln^pN ≤ … ≤ C₂ln^pN | correct |
+| [Li, §6], Skopina | §6.4: (2/π)^{2n}lnⁿN for parallelepipeds, 2(n+1)π^{−n−1}lnⁿN for simplices | correct |
+| [Li, §4, item 4.2], Yudin's hypotheses, §1.2 | "convex, closed, bounded, and containing a certain ball" | correct |
+| [DEKL, (1.10)], Prop. 2.16, (2.62)–(2.67) | (1.10): ‖E ∩ Z^d‖ ≳ (ln(r+1))^d for convex E containing a ball of radius r ≥ 1, constant depending on d, with reference to Yudin; Prop. 2.16's proof adapts "the decomposition approach from [31]" (Yudin); (2.62): ½∫_{[−π,π)}\|Σ_{γ=0}^N c_γe^{iγt}\|dt ≥ Σ\|c_γ\|/(γ+1), i.e. Σ\|c_j\|/(j+1) ≤ π‖·‖₁ for the probability measure, as stated in Rem. 2.5 and §8 | correct |
+| [Ha, Thm 1.1, Thm 1.2, Lemma 3.4] | Thm 1.1: MPS in the form of Thm 2.2; Thm 1.2: the fibre inequality with coefficients that are trigonometric polynomials in the other variables (Thm 2.3); Lemma 3.4: one-dimensional restriction to residue classes | correct |
+| [JS, Theorem B] | MPS, with the remark that C_MPS = 1/30 would do | correct |
+| [MPS], [Ko] | Littlewood's conjecture, proved independently (1981) | correct |
+| [NP, §0, item 1)] | "Let's recall what has been already known about them: 1) for every polygon W c(W) log²λ ≤ L_λ ≤ C(W) log²λ for large λ"; polygons "neither convex, nor connected; just bounded", in a set-up where W is a closed bounded domain "containing the origin inside it" | correct ("recall" is accurate); "a larger class than ours" after Cor. 1.6 is not literally right, see O6 |
+| [Tr, Theorem 1] | "For any polyhedral set P there are two positive constants c₁ and c₂ (depending only on P) such that c₁logⁿ(N) ≤ ‖D_N‖_{L¹(Tⁿ)} ≤ c₂logⁿ(N)"; a polyhedral set is a finite union of non-overlapping convex hulls of integer points "containing the origin strictly in its interior" (p. 104); p. 105: "The following theorem has been proved in [14]. Here we propose a different (perhaps more elementary) proof", with [14] = A. N. Podkorytov, Summation of multiple Fourier series over polyhedra, Vestnik Leningrad. Univ. Math. 13 (1981), 69–77 | the hypothesis on the origin is omitted (twice), and "Travaglini obtained" credits him with a theorem he attributes to Podkorytov; see R4 |
+| [Gr, Definition 1.2.1.1] | book not obtained; the definition in §5 agrees with the standard one (Ω ∩ V = {y_n < φ(y′)} in a cube V) | not re-read |
+| [Pe] | general mention only | — |
+| DOIs | all eight resolve (Crossref) to the cited works, with matching authors, journal, volume, issue and pages | correct |
 
 ## Duty 5 — Build and writing rules
 (pending)

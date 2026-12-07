@@ -1,4 +1,4 @@
-**Status line (2026-12-07 16:02 UTC): IN PROGRESS — duty 1 done (items 9–16 all VALID); duty 2 done (proofs correct; one wording slip R1; code rerun identical); duty 5 done; duty 4 in progress; duty 3 pending.**
+**Status line (2026-12-07 16:07 UTC): FINAL — PASS WITH MINOR REVISIONS. Items 9–16 all VALID; core proofs correct, all AUDIT.md fixes applied; code reproduces exactly; citations and build correct. Required: R1 (Remark 4.2(i) wording), R2 (§1.4 heuristic stated as fact). Optional: O1–O9.**
 
 # Paper audit 2 — `paper/rough-burgers/main.tex` (version 1, 2026-12-07)
 
@@ -205,6 +205,12 @@ F3. Remark 7.2(c) = F7.
 ε → 0; F3 applied; no 𝒲^∞ clause — F4), Remark 8.2 (item 15), evidence (1) (item 16), (2) from Theorem 1.4 and Remark 5.1(b), (3)–(4)
 marked heuristic; F6: Lemma M is stated without any entropy reformulation. Correct.
 
+**Code (`code/`).** `check_rough_burgers.py` rerun with OMP/OPENBLAS/MKL_NUM_THREADS=1 (Python 3, mpmath), output to /tmp: about 2 s,
+byte-identical to the stored `check_rough_burgers.txt` (`cmp`), 42 lines ending in "ok", "all checks passed (42 checks)". I read the
+script: H̃ is computed as a symmetric principal-value integral with the singular points as breakpoints, and the JD check computes ξ
+directly from tan(X/2) = A sinh ξ, so the checks are not circular. My independent checks (`code_audit2/audit2_checks.py`, 8 KB,
+single-threaded; parts A–E cited above) agree with the paper everywhere.
+
 **Fixes from `AUDIT.md` — all applied:** F-1 ((P1)), F-2 (Theorem 3.3(e)), C-1 (Theorem 4.1(b)), C-2 (Remark 4.2(i); wording slip R1),
 C-3 (Remark 4.2(ii)), L-1 (§1.4, see duty 3), hostile B's F1 (Corollary 6.2(b)), F2 (Remark 6.3), F3 (Step 0 of Theorem 1.6, proof of
 Proposition 1.7), F4 (no 𝒲^∞ clause; Remark 8.2 instead), F5 (Remark 6.4(c)), F6 (Lemma M stated plainly), F7 (Remark 7.2(c)); blind B's
@@ -212,7 +218,47 @@ Proposition 1.7), F4 (no 𝒲^∞ clause; Remark 8.2 instead), F5 (Remark 6.4(c)
 
 ## Duty 3 — Wording versus status
 
-(pending)
+I compared the abstract, §1 (statements, Table 1, §1.4), all remarks, §8 and §9 with the status table in STATUS.md (VERIFIED /
+BEYOND / heuristic) and with what I verified above.
+
+- **No θ = 1 claim.** Theorem 1.5, Corollary 6.2 and Table 1 have θ < 1 (osc u + osc v ≤ 4θ < 4); Remark 6.3 ends with the explicit
+  non-claim. The abstract's "whose sum stays within distance less than 2 of a function of time" is correct when "distance" means the
+  L^∞ distance (‖u + v − 2c‖_∞ < 2 is the same as θ < 1); a reader could take it pointwise, which would include the unverified endpoint
+  (|u + v − 2c| < 2 a.e. with essential supremum 2). O1 removes the ambiguity.
+- **Abstract.** Every sentence matches a verified statement: Theorem 1.3 (non-uniqueness in C([0,T]; L^p), all p, and for KNS weak
+  solutions), Theorem 1.3(a) (U ∈ L^p, p < ∞, U ∈ H^s, s < ½, identity (1.5)), Theorem 1.3(c) (bounded for t > 0; the family u^{t₀}),
+  Lemmas 3.1–3.2 (conformal map), Theorem 1.4 (inner functions; bounded stationary solutions constant), Theorems 1.5 and 1.6,
+  Proposition 1.7 with Lemma M open, energy class open. It does not claim U as new. (It does not mention the formal flame-front origin
+  of U either; §1.4 does. Optional O7.)
+- **§1.1–§1.3.** The KNS statements (Theorems 3.1, 3.2, 2.8, 5.3; the two quotes; Kiselev's item 2) are accurate (duty 4). Theorem 1.3's
+  final sentence (pairwise distinct restrictions for 0 ≤ t₀ ≤ T) is proved. "The constant 1 in θ < 1 is the exact L² norm of the
+  critical Duhamel operator" is Remark 6.3 (item 11, VALID). Lemma M is labelled "open" and "which we have not been able to prove";
+  the equivalence with a one-sided bound is Proposition 8.1 (item 14). Proposition 1.7 is stated conditionally.
+- **Table 1.** Each row matches its reference. "no" in the row for 𝒲_p(T), C([0,T]; H^s) and KNS weak solutions means failure for some
+  datum (U), not for every datum; the paragraph after the table and Problem 9.4 say so (bounded or smooth data open). The KNS
+  Theorem 2.8 row states its extra hypothesis (data in H^s, s > ½). The open rows are open.
+- **Paragraph after Table 1.** "The counterexample … lies outside 𝒲^b_p(T) and outside ℰ(T): for t₀ > 0 the solution u^{t₀} is unbounded
+  on (0, t₀] …" — correct as phrased (the members with t₀ > 0 are outside; u⁰ is the KNS solution itself). Remark 4.2(i) says the same
+  thing incorrectly ("The whole family {u^{t₀}} is excluded"): R1.
+- **§1.4.** Credits for U/V are accurate and complete (TFH 1985 as an integral; JD 2008 closed form, formal check for x ≠ 0, family
+  (35)); the paper says these works give no proof and do not consider the Cauchy problem (true of JD as far as I read it). q is credited
+  to Ma–Minda and Rønning. Novelty is phrased "As far as we can tell, … are new" and "Theorem 1.5 is elementary; we did not find it in
+  the literature" — as required. Theorem 1.6 is not called new; it is described as "a statement of this kind" relative to AA's Remark
+  3.1 — fair. **One overstatement:** "At the critical order λ = 1 a stationary discontinuity must have infinite one-sided limits
+  (Remark 3.4)" is stated as a fact, but Remark 3.4 is titled "heuristic", ends with "We do not use this remark", and STATUS.md lists
+  it as "heuristic, marked, not used". Theorem 1.4 alone does not give it: it excludes bounded non-constant stationary solutions,
+  not a finite jump of a stationary solution that is unbounded elsewhere. R2.
+- **Remarks.** Remark 3.4 and §8 evidence items (3), (4) are marked heuristic. Remark 4.2(ii)–(iii), 4.3, 5.1, 6.3, 6.4, 7.2, 8.2:
+  wording matches what is proved (items 9–15). Remark 8.2's "which is not automatic for bounded distributional solutions" states a
+  negative fact that the paper does not prove (O4).
+- **§8 literature paragraph.** Accurate and carefully hedged: AA's sentence is quoted verbatim, read as concerning strong classes, and
+  the paper says it found no proof of Lemma M in the cited works; DDL "only the abstract".
+- **§9.** Problems 9.1–9.4 are precise and consistent with Table 1: 9.1 (Lemma M / uniqueness in 𝒲^b_p(T)), 9.2 (energy class), 9.3
+  (bounded, large oscillation; with and without continuity in time; equivalent to Lemma M with t₁ = 0 for L¹-continuous solutions,
+  since S(·)u₀ is itself a bounded solution), 9.4 (bounded or smooth datum; density). The closing sentence on [KNS, Theorem 2.8] is an
+  honest "not examined".
+- **Writing.** No internal labels (V1/A1, "hostile", "constructor", item numbers) appear in the paper; the paper's own numbering is used
+  throughout.
 
 ## Duty 4 — Citations and quotations
 
@@ -252,7 +298,60 @@ stationary weak solution violating ∂_xv ≤ 1/c for every c) with (5.3) = `v-t
 the compiled v3 bibliography; it follows the DGV sentence for λ > 1, as the paper says ("after recalling this result"). The
 introduction's "we focus on the range of exponent λ ∈ (0, 1)" is consistent with the paper's §1.4.
 
-(continued below)
+**Flame-front credits (§1.4, Remark 5.1(a)).** In the JD source, §IV: "P(B) = (1/(π²ν)) log coth(|B|/4) obtained by TFH *via* Fourier
+transformations" (their eq. (32) = `eq:4.7`), the slope as the integral (34) of cot((x − iB)/2) against P(B), and "the TFH solution,
+eq. (32), has πφ_x = −2 sign(x) log|cot x/4|" right after (35); §V: "To show they do, for x ≠ 0 at least, …". So the paper's sentences
+"Thual, Frisch and Hénon obtained the slope of the steady periodic front of maximal amplitude as an integral against an explicit pole
+density", "Joulin and Denet [JD, Section IV] gave its closed form … they checked the equation formally for x ≠ 0, and they found a
+one-parameter family of such profiles [JD, eq. (35)]" are accurate. I checked πφ_x = −2 sgn(x) log|cot(x/4)| = πU(x/2π) on both
+half-periods, and the reduction "(½s²)_x = I(s), after x ↦ 2πx the stationary form of (kns)" (with u(y) = s(2πy): uu_y − Λu =
+2π[(½s²)_x − I(s)](2πy)). Not checked by me: the TFH equation number (4.22) (the publisher page returns 403 and the HAL copy is behind
+a bot challenge, which I did not try to get around); the paper relies on hostile A's reading of the scan, and JD's description agrees
+with the content attributed to TFH. The journal (PRE) equation numbering of JD was not checked either (see O3).
+
+**Other cited results.**
+- [MM92], [Røn93]: q(z) = 1 + (2/π²)(log((1 + √z)/(1 − √z)))² = 1 + (8/π²)(artanh√z)² is the Riemann map of 𝔻 onto
+  {Re w > |w − 1|} = {X > ½ + ½Y²} = Ω used by Ma–Minda (uniformly convex functions) and Rønning (parabolic starlike functions);
+  the paper's description is correct (standard; I did not re-read the two papers).
+- [Ali07]: "entropy solutions are unique" — this is how AA's introduction describes [Ali07] (well-posedness of entropy solutions in
+  the L^∞ framework); consistent.
+- [DGV03]: "for λ > 1 bounded weak solutions are unique". AA's introduction says that for λ > 1 "the notion of weak solution (i.e. a
+  solution in the sense of distributions …) is sufficient to ensure the uniqueness and stability result, see … [DrGaVo03]". I could
+  not open DGV (publisher bot check) and did not check which notion of solution DGV use; the sentence agrees with AA's account (O8).
+- [CdR15]: arXiv:1403.2349 abstract: "… replace the Kruzkov-type entropy inequalities by an Oleinik-type estimate and prove uniqueness
+  via a nonlocal adjoint problem" — matches "A nonlocal adjoint problem was used in a uniqueness proof for the Ostrovsky–Hunter
+  equation".
+- [CC10]: Crossref abstract: "show existence of smooth solutions given any initial datum in L²(ℝ^N)" — matches §1.4 and §8.
+- [MW09]: arXiv:0805.3465 abstract: global well-posedness of u_t + uu_x + Λu = 0 in Ḃ^{1/p}_{p,1}(ℝ), 1 ≤ p < ∞ — consistent with
+  "well-posedness … in strong classes" and "uniqueness within its Besov solution class".
+- [DDL09]: not checked (not on arXiv as far as the arXiv API shows; the journal site was unreachable from this environment). The paper
+  states openly that only the abstract was checked.
+- [Ole57]: duality method — standard attribution; [Dur70]: Hardy-space facts (H1)–(H5), chapters 1–2, no theorem numbers.
+
+**Bibliographic data (Crossref, queried 2026-12-07).** All sixteen entries agree with Crossref or with the publisher/arXiv metadata:
+
+| Entry | Crossref / source | Paper |
+|---|---|---|
+| AA10 | AIHP C 27(4) 997–1016 (2010), 10.1016/j.anihpc.2010.01.008 | same; + arXiv:0907.3695v3 |
+| Ali07 | J. Evol. Equ. 7(1) 145–175 (online 2006, vol. 2007) | same |
+| CC10 | AIHP C 27(2) 471–501 (2010) | same |
+| CdR15 | J. Math. Anal. Appl. 423(1) 162–190 (2015) | same (issue not given; fine) |
+| DDL09 | Indiana Univ. Math. J. 58(2) 807–822 (2009) | same |
+| DGV03 | J. Evol. Equ. 3(3) 499–521 (2003) | same |
+| JD08 | Phys. Rev. E 78(1) 016315 (2008); Crossref title without the leading "The"; arXiv title with it | arXiv title; fine |
+| Kis10 | Math. Model. Nat. Phenom. 5(4) 225–255 (2010) | same |
+| KNS08 | Dyn. PDE 5(3) 211–240 (2008) | same |
+| MM92 | Ann. Polon. Math. 57(2) 165–175 (1992) | same |
+| MW09 | J. Differential Equations 247(6) 1673–1693 (2009) | same |
+| Røn93 | Proc. AMS 118(1) 189– (1993) (Crossref gives first page only; 189–196 is standard) | same |
+| TFH85 | J. Physique 46(9) 1485–1494 (1985) | same |
+| Ole57 | Uspekhi Mat. Nauk 12 no. 3(75) 3–73; AMS Transl. (2) 26 (1963) 95–172 (not in Crossref; standard data) | same |
+| Dur70 | Theory of H^p spaces, Pure Appl. Math. 38, 1970 (book; publisher omitted in the paper) | acceptable |
+| Iva26 | companion (`paper/burgers-continuity`) title verbatim | same |
+
+Not checked by me: the KNS journal page "p. 237" and the journal equation numbers (80), (96)–(98) (STATUS.md says they were read from
+the journal PDF). STATUS.md also says that (85) is shifted by one in the journal version, but the sentence in §1.1 lists only
+(79) and (95)–(97) (see O2).
 
 ## Duty 5 — Build and writing rules
 
@@ -264,11 +363,53 @@ introduction's "we focus on the range of exponent λ ∈ (0, 1)" is consistent w
 - PDF metadata: Title as in `\title`; Author "Curated by Paata Ivanisvili"; Creator and Producer empty; Subject and Keywords empty.
   `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` exactly; no affiliation, address or e-mail.
 - The last line before `\begin{thebibliography}` (l. 729, under `\subsection*{Acknowledgments}`) is exactly
-  "This work was done with Grok Bot and Cursor agents." A case-insensitive grep of `main.tex` for company, lab, product and agent
-  names (openai, anthropic, google, deepmind, meta, microsoft, xai, grok, cursor, claude, gpt, gemini, llama, copilot, mistral, agent,
-  "language model", LLM, AI, bot) finds only that line.
+  "This work was done with Grok Bot and Cursor agents." A case-insensitive whole-word grep of `main.tex` for company, lab, product and
+  agent names (openai, anthropic, google, deepmind, meta, microsoft, xai, grok, cursor, claude, gpt, chatgpt, gemini, llama, copilot,
+  mistral, nvidia, amazon, apple, ibm, facebook, twitter, agent(s), bot(s), AI, LLM(s)), plus "language model", "artificial
+  intelligence" and "@", finds only that line.
 - The companion paper is cited in the required form "Curated by Paata Ivanisvili, …, companion paper, 2026".
+- The PDF Info dictionary still has the engine key `/PTEX.Fullbanner` ("This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live
+  2023/Debian) …"). This names no company and does not break the Creator/Producer rule; the companion paper removes it with
+  `\pdfsuppressptexinfo=-1` (O6, optional, as in earlier audits in this project).
+- No internal labels (constructor/hostile/blind, fix numbers, target or problem codes, file paths) occur in the rendered text; the
+  only matches of such patterns are the LaTeX label names `eq:F1`, `eq:F2`, which are not printed.
 
 ## Verdict
 
-(pending)
+**PASS WITH MINOR REVISIONS.**
+
+The mathematics is correct as written. Items 9–16 are all VALID (blind derivations agree with the paper), and the verified core
+(Theorems 1.3–1.6, Proposition 1.7, §§2–8) matches `constructor_A.md` with every fix of `AUDIT.md` (F-1, F-2, C-1, C-2, C-3, L-1;
+hostile B's F1–F7; blind B's θ = 1 point). The code reproduces its stored output exactly. Quotations and theorem numbers are correct,
+the bibliographic data agree with Crossref, the build is clean, and the writing rules hold. Two sentences need a wording change.
+
+### Required changes
+
+- **R1 (Remark 4.2(i), `main.tex` l. 505).** The sentence "The whole family {u^{t₀}} is excluded …" is literally false: u⁰ = u_KNS lies in
+  𝒲^b_p(T) and in ℰ(T) (the same paragraph says u⁰ ∈ ℰ(T)). Replace
+  `The whole family $\{u^{t_0}\}$ is excluded by the condition $u\in L^\infty(\T\times(\eps,T))$ for every $\eps>0$, that is, by $\W^b_p(T)$: for $t_0>0$, $u^{t_0}$ is unbounded on $(0,t_0]$. It is also excluded by the energy class:`
+  with
+  `All members $u^{t_0}$ with $t_0>0$ are excluded by the condition $u\in L^\infty(\T\times(\eps,T))$ for every $\eps>0$, that is, by $\W^b_p(T)$: for $t_0>0$, $u^{t_0}$ is unbounded on $(0,t_0]$. They are also excluded by the energy class:`
+- **R2 (§1.4, `main.tex` l. 221).** A heuristic is stated as a fact. Replace
+  `At the critical order $\lambda=1$ a stationary discontinuity must have infinite one-sided limits (Remark~\ref{rem:heuristic}), and by`
+  with
+  `At the critical order $\lambda=1$ a heuristic computation (Remark~\ref{rem:heuristic}) indicates that a stationary jump discontinuity must have infinite one-sided limits, and by`
+
+### Optional changes
+
+- **O1 (abstract, l. 48).** `whose sum stays within distance less than $2$ of a function of time` → `whose sum stays within uniform
+  distance less than $2$ of a function of time` (rules out a pointwise reading, which would include the unverified endpoint θ = 1).
+- **O2 (§1.1, l. 56).** STATUS.md says (85) is also shifted in the journal version. If the journal PDF confirms it, write
+  `the equations (79), (85) and (95)--(97) cited below are numbered (80), (86) and (96)--(98)`.
+- **O3 (bibliography, [JD08]).** Append `(equation numbers cited from the arXiv version)`, as for [AA10]; eqs. (32), (35) were checked in
+  arXiv:0806.4338 only (or check the PRE numbering).
+- **O4 (Remark 8.2, l. 695).** `which is not automatic for bounded distributional solutions` asserts a negative fact that is not proved.
+  Suggested: `which we cannot derive from the definition for bounded distributional solutions (the definition gives weak continuity in $L^2$ after correction on a null set of times)`.
+- **O5 (paragraph after Corollary 6.2, l. 602).** Make the upper bound explicit: `since $\osc S(t)u_0\le\delta_0$ by (P4) and every sequence $t_j\to0$ has a subsequence …`.
+- **O6 (PDF).** Add `\pdfsuppressptexinfo=-1` as the first line (as in the companion paper) to remove `/PTEX.Fullbanner`.
+- **O7 (abstract).** Credit the formal origin of U, e.g. `The function $U(x)=\frac2\pi\log\tan\frac{\pi x}2$, $0<x<1$, which appears at a formal level in flame-front theory, lies in every …`.
+- **O8 (§1.4 l. 221 and §8 l. 706).** `For $\lambda>1$ bounded weak solutions are unique \cite{DGV}` → add `(see the introduction of \cite{AA})`;
+  STATUS.md records only bibliographic data for [DGV] (copied from the companion paper), and I could not open it, so the sentence
+  rests on AA's account.
+- **O9 (Remark 8.2, l. 695).** Add that ‖v(t)‖_∞ ≤ ‖v‖_{L^∞(𝕋×(0,T))} for every t (by continuity in L¹), which the interpolation
+  argument for v ∈ C([0, T]; L^p) uses.

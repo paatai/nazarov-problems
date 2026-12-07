@@ -4,8 +4,9 @@ R = Q_N union X, with X inside [-N/2, 3N/2)^2 minus Q_N and local density theta(
   'sturm' : X = {k : frac(k.alpha) < theta(k)}, alpha = (sqrt2 - 1, sqrt3 - 1)   (deterministic dithering)
   'random': X = {k : U_k < theta(k)}, U_k iid uniform (seed 1)                     (random dithering)
   'square': X empty
-Reported: ||R|| (grid mean of |F| on an M x M grid, M = 4 * side; M = 6 * side as a check for N <= 64), ||R||/ln^2 N.
-Usage: python3 dirty.py N1 N2 ...
+  'sturm_inf': as 'sturm' with d = sup-norm distance (square level sets, no curvature)
+Reported: ||R|| (grid mean of |F| on an M x M grid, M = 4 * side for N <= 512, else 2 * side; factor 2 as a check at N = 128, 256).
+Usage: python3 dirty.py kind1,kind2,... N1 N2 ...
 """
 import sys
 import numpy as np

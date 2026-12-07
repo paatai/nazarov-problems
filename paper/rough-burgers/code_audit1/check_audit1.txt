@@ -20,3 +20,9 @@ a=(0.0 + 0.8j): Im q(I(0)) (nonzero test)               -0.500096679163504
 a=(0.0 + 0.8j), x-x0=0.13: (1/2)u^2+Ht u - C            6.40949485492072e-31   |err|=6.41e-31
 a=(0.0 + 0.8j), x-x0=0.41: (1/2)u^2+Ht u - C            1.4791141972894e-31   |err|=1.48e-31
 a=(0.0 + 0.8j), x-x0=0.77: (1/2)u^2+Ht u - C            5.91645678915759e-31   |err|=5.92e-31
+TFH (4.22) - JD closed form, X=0.3                      1.97215226305253e-31   |err|=1.97e-31
+JD closed form + V(X/(2 pi)), X=0.3                     0.0   |err|=0.0
+TFH (4.22) - JD closed form, X=1.0                      0.0   |err|=0.0
+JD closed form + V(X/(2 pi)), X=1.0                     0.0   |err|=0.0
+TFH (4.22) - JD closed form, X=2.5                      -2.46519032881566e-32   |err|=2.47e-32
+JD closed form + V(X/(2 pi)), X=2.5                     0.0   |err|=0.0

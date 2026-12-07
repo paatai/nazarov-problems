@@ -158,8 +158,16 @@ Sixteen items.
 ## Status
 Version 1 written 2026-12-07 (main.tex and main.pdf in this directory). Statements beyond the verified list: items 1–16 above.
 
-**Paper audits 1 and 2 running.**
+**Paper audit 2: PASS WITH MINOR REVISIONS (R1, R2; O1–O9). Paper audit 1 running. Revisions after audit 1.**
 
 ## Audits
 - 2026-12-07 07:43 PT: paper audit 1 (bc-1a4cf04d…) and paper audit 2 (bc-82290903…) launched (time box ~3 h). Blind checks of the statements beyond
   the verified list, derived before reading the paper's proofs: audit 1 items 1–8; audit 2 items 9–16.
+- 2026-12-07 08:08 PT: paper audit 2 (bc-82290903…, `AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS.** Items 9–16 all VALID by independent
+  derivation (the Joulin–Denet eq. (35) family with 0 < A ≤ 1 checked against their arXiv source); Theorems 1.3–1.6 and §§2–8 correct; every
+  `targets/rough-burgers/AUDIT.md` fix applied; `code/` reproduces exactly; quotes, theorem numbers and Crossref data correct; clean build; no
+  θ = 1 claim. Not checked (sources unreachable): TFH eq. (4.22) number, the content of DGV, the Dong–Du–Li abstract, KNS journal numbering.
+  Required R1 (Remark 4.2(i), l. 505: "The whole family {u^{t₀}} is excluded" is false for u⁰ — "All members u^{t₀} with t₀ > 0 are excluded"),
+  R2 (§1.4, l. 221: the claim on infinite one-sided limits rests on a heuristic remark — "a heuristic computation (Remark 3.4) indicates that");
+  optional O1–O9.
+
