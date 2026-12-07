@@ -13,8 +13,8 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 52
-abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13), convex-body-domination (17),
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 53
+abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), dilation-transport (15), dirichlet-convex (19), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), random-sparse-zygmund (18), respectable-interior (16), rough-burgers (18), schwartz-interpolation (20),
@@ -23,7 +23,6 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - sphere-skeletons (N069): writer running (bc-4e482457…).
 - dilation-lifting (N104): writer running (bc-8ea82c0c…).
-- centers-mean-width (N121): both paper audits PASS WITH MINOR REVISIONS; round 1 applied; confirmations running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -150,7 +149,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - centers-mean-width (P139-Q3 / N121, sharp center constants): **N121 PARTIAL** (hostile + blind A + blind B; 09:50 PT):
   Steiner point vs centroid S_d = (d−1)/d for all d (new AFAWCT; wedges; not attained); Steiner vs boundary centroid B_2 = 1/2,
   (2d−3)/(2d−2) ≤ B_d ≤ 1 (B_3 ≤ 0.8501701 conditional on MRTY); revolution bodies 1/2; mean width M_d = D_d/γ_d (upper bound conditional on
-  the unrefereed MRTY preprint for d ≥ 3), M_d ≍ √d. Fixes F1 (A4(c) only d ≥ 3), F2 (B7 ≤). Paper written (18 pp.); paper audits running.
+  the unrefereed MRTY preprint for d ≥ 3), M_d ≍ √d. Fixes F1 (A4(c) only d ≥ 3), F2 (B7 ≤). Paper FINAL (11:14 PT; 18 pp.).
 - polymer-tails (P131-Q3 / N216, tails of Φ = −ln Z^∞ in weak disorder): **N216 SOLVED** (tail probabilities on the log scale; 09:37 PT;
   hostile + blind A + blind B): (R) −ln Q(Φ > u) ≍ u^{1+d} for bounded ξ, α_dλ < 1 (lower bound any β); (L), (M) false (known sharper,
   Junk–Lacoin 2025). New AFAWCT: Theorem D (upper bound), infinite-horizon Theorem A. Open: densities, rest of weak disorder. Paper FINAL

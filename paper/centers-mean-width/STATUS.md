@@ -189,6 +189,6 @@ The values quoted in §8 are those of `numerics_output.txt`. No statement of the
 ## Status
 `main.tex` md5 9533aa7797033bf5b4ed049f94cb81bc, `main.pdf` md5 d36da2c1c73c5c8b0f3c8ac5d0af05c8 (18 pp.).
 
-**Both paper audits PASS WITH MINOR REVISIONS** (audit 1: R1–R3; audit 2: R1–R4); revised in round 1 (see `REVISIONS.md`); the seven
-references written from memory were checked by both audits (one attribution corrected: the characterization is [Sh68, Sch71]).
-Confirmation of the inserted text by both auditors running.
+**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS). All required changes of both audits are applied (see
+`REVISIONS.md`); auditor 2 confirmed auditor 1's attribution of the Steiner-point characterization to [Sh68, Sch71]. Every result that
+depends on the unrefereed preprint arXiv:2611.11635 is labelled conditional in its statement. Marked final 2026-12-07 11:14 PT.
