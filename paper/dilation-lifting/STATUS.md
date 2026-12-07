@@ -158,4 +158,6 @@ The numerics of §9.2–9.3 (cutting-plane duals, LP tests, scans) are reported 
 Coordinator's build fix before the audits: `hypertexnames=false` added to the hyperref options (the tagged equations (LC), (K_κ), (BG_κ)
 produced a duplicate-destination warning `equation.1.1`); no text change. Current `main.tex` md5 726572534a34a98a71691c7f4a83aa7e, `main.pdf` md5 44e8d4f36099df12fe7dd9bef982430d (21 pp.).
 
-**Awaiting two independent paper audits** (running: auditor 1 bc-4440c5f2…, auditor 2 bc-48504563…).
+**Paper audit 2: PASS WITH MINOR REVISIONS** (R1: attainment not claimed for n-dimensional pieces in Cor. 7.7 and after Theorem C; R2:
+hypothesis of Fradelizi–Guédon Thm 2 stated correctly; R3: §8.5 right-truncation sentence; all 13 beyond-the-list items VALID). Paper
+audit 1 (bc-4440c5f2…) running; revisions will be applied together after it.
