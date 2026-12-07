@@ -156,8 +156,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (10:59 PT; 16 pp.; both re-reviews PASS).
 
 ## Twelfth wave (launched 10:46 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
-- disc-capacity (P026-Q2 / N147, BNS disc version with capacity; UNCLEAR, vague): fix a precise formulation; exact potential theory for atomic
-  μ, truncation to 𝔻, non-atomic μ, or a counterexample (bc-a572b84a…).
+- disc-capacity (P026-Q2 / N147, BNS disc version with capacity; UNCLEAR, vague): constructor A (13:14 PT; unaudited): formulation Q-δ₀
+  (open); Green capacity: ideal bound exact and sharp (Thm A); log capacity: interior and boundary-distance bounds (Thm B); Möbius family refutes
+  uniform and fixed-δ constant versions (Prop. C); one-atom bound (Lemma S). Hostile (bc-741af934…), blind (bc-9891a955…): running.
 - sqg-gradient-growth (P039-Q2 / N165, lower bound for the gradient growth G(M) in critical SQG; only G(M) ≥ 1 known): hyperbolic-saddle
   construction (bc-c28e259b…).
 - intersection-twisted (P068-Q1 / N107, fixed and periodic points of the intersection body operator): **N107 SOLVED** (hostile + blind; 12:30 PT):
