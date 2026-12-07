@@ -22,6 +22,7 @@ ap.add_argument("--rounds", type=int, default=12)
 ap.add_argument("--N", type=int, default=90)
 ap.add_argument("--amax", type=float, default=3000.0)
 ap.add_argument("--nadd", type=int, default=400)
+ap.add_argument("--eps", type=float, default=1.0)
 args = ap.parse_args()
 m, delta, b = args.m, args.delta, args.b
 
@@ -43,6 +44,14 @@ elif args.case in ("ce2", "ce1"):
     left = np.concatenate([-np.geomspace(1.0, -lo, 30)[::-1], np.linspace(-1.0, min(0.0, b), 21)])
     right = np.concatenate([np.linspace(b, b + 1.0, 21), b + np.geomspace(1.0, hi - b, 15)])
     edges = np.unique(np.round(np.concatenate([left, np.linspace(min(0, b), b, 6), right, [lo, hi]]), 12))
+elif args.case == "vee":  # V = max(1 - eps x, 1 + x/m): heavy left tail, kappa-model on the right; mode 0 < b
+    kappa = -1.0 / m
+    eps = args.eps
+    lo, hi = -args.L, args.R
+    p = lambda x: np.maximum(1.0 - eps * x, 1.0 + x / m) ** (-(m + 1))
+    left = np.concatenate([-np.geomspace(1.0, -lo, 30)[::-1], np.linspace(-1.0, 0.0, 21)])
+    right = np.concatenate([np.linspace(b, b + 1.0, 21), b + np.geomspace(1.0, hi - b, 20)])
+    edges = np.unique(np.round(np.concatenate([left, np.linspace(0, b, 16), right, [lo, hi]]), 12))
 else:
     raise SystemExit("case?")
 edges = edges[(edges >= lo) & (edges <= hi)]

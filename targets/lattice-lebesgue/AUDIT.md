@@ -84,3 +84,16 @@ Parseval for the error); D4 (tail bound; a lattice line costs O(1/min L); summat
 reproduced); D6 (Poisson summation); D7 (norm argument for cubic θ; Minkowski's second theorem gives a sublattice on one coset of which R_N is a
 convex lattice set; Hanson + MPS give (2/9 − o(1))C₀² ln² N, implying the stated bound for N ≥ N₀(α); the constants 1344 and 1/12 not re-derived).
 
+## Blind reconstruction C, level 1 (bc-dcb40884…, `blind_reconstruction_C.md`), finished 2026-12-07 09:12 PT — recorded by the coordinator
+From `blind_statements_C.md` only, own proofs:
+- C1 (Lemma 1, localization) VALID: the localized series is the μ-average of shifted copies of F_f.
+- C2 (Theorem C, clean corners) VALID: Fejér tent weight (≥ ¼ near the corner, norm 1) + C1, then Hanson's fibre inequality along π from the
+  vertex, MPS on fibre i (≥ λi − q points); the right-angle constants (0.0318, 2.41) reproduced for the convex type; the complementary type has
+  the extra −1 (so that line holds only with −ε, as in the theorem's general form).
+- C3 (Theorem C′, convex caps) VALID with the stated constants (Brunn's concavity: ≥ ⌈λi⌉ − 1 points on fibre i).
+- **C4 (Corollary C2: Example O satisfies the conjecture) VALID**: the corner (1,1) of the square is a clean right angle of radius (½ − e⁻¹)N.
+- C5 (Corollary C3, tame planar sets) VALID (for regular C² arcs): (a) a rational direction near a single-point face gives small caps, then C3;
+  (b) extremality forces admissibility, then C2; (c) nonzero curvature ⇒ (a), otherwise W is a polygon ⇒ (b).
+- **C6 (Corollary C4(i)) INVALID as stated**: R = Q_N with r → ∞ is a counterexample (the right side grows with r); true with r ≤ N, and the
+  one-sided case holds. Required fix: add r ≤ N (equivalently use min(r, N)).
+
