@@ -9,8 +9,10 @@ from hybrid import value
 warnings.filterwarnings("ignore")
 part, nparts = int(sys.argv[1]), int(sys.argv[2])
 lo = float(sys.argv[3]) if len(sys.argv) > 3 else -1e7
-grid = list(itertools.product([0.3, 1.0, 3.0], [0.003, 0.03, 0.3], [0.3, 3.0, 30.0], [3.0, 30.0, 300.0],
-                              [0.1, 0.5, 0.9, 2.0], [0.01, 0.1]))
+near = len(sys.argv) > 4 and sys.argv[4] == "near"  # b close to the mode: where the gamma mixture fails
+bfs = [0.001, 0.003, 0.01, 0.03] if near else [0.1, 0.5, 0.9, 2.0]
+grid = list(itertools.product([0.3, 1.0, 3.0], [0.003, 0.03, 0.3], [0.3, 3.0, 30.0], [3.0, 30.0, 300.0], bfs,
+                              [0.01, 0.1]))
 rows = []
 for idx, (eps, a, R, A, bf, delta) in enumerate(grid):
     if idx % nparts != part or A <= a:

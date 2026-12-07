@@ -370,8 +370,8 @@ new "Third, …" paragraph). Lines 1–120 and 561 to the end are byte-identical
 Resolved. The symbols 𝖲 and H are named in the sentence where they first appear ("for $T\in\{\Sib,H\}$, the sibling Haar
 shift and the Hilbert transform of Theorem 1.6 below"), and their bound is now $\lesssim_{r,s}$.
 
-**Correction to my round-1 check (3).** Audit 1 is right. The paper's functions are real unless stated otherwise
-(Definition 1.3), so the abstract (l. 51), the first sentence of §1.3 item 3 and §6.2(3) (l. 788) are statements about real
+**Correction to my round-1 check (3).** Audit 1 is right. The paper's functions are real unless stated otherwise (l. 70),
+and Definition 1.3 uses ℝⁿ-valued functions, so the abstract (l. 51), the first sentence of §1.3 item 3 and §6.2(3) (l. 788) are statements about real
 forms. They therefore did need the real-form transfer, and my reading of them as descriptions of LL's complex setting was
 too lenient. The new paragraph supplies the transfer, which settles the point.
 

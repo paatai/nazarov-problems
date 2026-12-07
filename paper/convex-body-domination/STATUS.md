@@ -141,7 +141,7 @@ Eleven items.
 
 ## Status
 **Both paper audits PASS WITH MINOR REVISIONS; revised (rounds 1 and 2, see `REVISIONS.md`); round-1 re-reviews: one remaining change each (RR1),
-applied in round 2; confirmation of the inserted text by both auditors running.**
+applied in round 2; audit 1 re-review round 2: PASS ("may be marked final"); audit 2 confirmation running.**
 - Current files: `main.tex` md5 938d226945c3044f04b535c8f7ddae98, `main.pdf` md5 de5e44374794e3e5aaf6cf968269f818 (17 pp.).
 
 ## Audits
