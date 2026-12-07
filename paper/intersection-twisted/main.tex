@@ -217,7 +217,7 @@ and define $F_\eps$ in the same way with $f$ in place of $g$. By Fubini's theore
 
 Fix $u$ and write $\theta=tu+\sqrt{1-t^2}\,w$ with $t\in(-1,1)$ and $w\in S_u$. In these coordinates $d\sigma(\theta)=(1-t^2)^{(n-3)/2}\,dt\,d\Ha^{n-2}(w)$, so
 \[G_\eps(u)-R_0g(u)=\int_{S_u}\frac1{2\eps}\int_{-\eps}^{\eps}\Big[g\big(tu+\sqrt{1-t^2}\,w\big)(1-t^2)^{\frac{n-3}2}-g(w)\Big]\,dt\,d\Ha^{n-2}(w).\]
-Since $\abs{tu+\sqrt{1-t^2}\,w-w}\le\abs t+\big(1-\sqrt{1-t^2}\big)\le2\abs t$, the integrand is bounded by $\varpi(2\eps)+\norm g_\infty\max_{\abs t\le\eps}\abs{(1-t^2)^{(n-3)/2}-1}$, where $\varpi$ is the modulus of continuity of $g$. Hence $\sup_u\abs{G_\eps(u)-R_0g(u)}\to0$.
+Since $\abs{tu+\sqrt{1-t^2}\,w-w}\le\abs t+\big(1-\sqrt{1-t^2}\big)\le2\abs t$, the integrand is bounded by $(1-\eps^2)^{-1/2}\varpi(2\eps)+\norm g_\infty\max_{\abs t\le\eps}\abs{(1-t^2)^{(n-3)/2}-1}$, where $\varpi$ is the modulus of continuity of $g$. Hence $\sup_u\abs{G_\eps(u)-R_0g(u)}\to0$.
 \end{proof}
 
 \begin{corollary}[{\cite{Lut88}}]\label{c:lutwak}

@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (paper auditor 1; started 2026-12-07 20:40 UTC; last save 21:05 UTC).
+STATUS: IN PROGRESS (paper auditor 1; started 2026-12-07 20:40 UTC; last save 21:20 UTC).
 
 # Paper audit 1 — `paper/leja-complex/main.tex` (md5 ec66bcd9bb0309b8a33145205486b6a7)
 
@@ -90,6 +90,176 @@ Findings.
 4. **[Ir] title (optional, O3).** The arXiv title is "A uniform bound for the Lagrange polynomials of Leja points for the unit disk
    and applications in multivariate Lagrange interpolation" (title of the TeX source); the bibitem omits the second half.
 
-Verdict: PASS WITH FIXES (R3, R4).
+Verdict: PASS WITH FIXES (R3, R4, and R5 under Duty 7).
 
-(Duties 1, 2, 4 and 7 follow.)
+## Duty 1 — statements and proofs (§§2–5 line by line; §§6–7 checked)
+
+Scope. No statement exceeds the verified list or the BEYOND list. The paper does not claim polynomial growth for general regular
+K ⊂ C: Question 1.1 stays open, Proposition 7.2 is conditional on CKL_sep, and the abstract says the separated Key Lemma "would give"
+polynomial growth. "We answer Question 1.1 affirmatively for all regular compact subsets of circles" is Theorem B(i), with
+A_τ = 2κ and C_τ = 2·65^{κ/2}/τ².
+
+§2. Lemma 2.1 (Bernstein–Walsh): correct (deg p ≤ n, u bounded above at ∞, maximum principle on Ω and on the bounded
+components). Lemma 2.2 (R1): the telescoping with n′ = n_l, w = x_{n_{l+1}} and the case n′ = 0 are correct; every switching sequence
+of (x_k, …, x_n) arises. Lemma 2.3 (R2): correct; deg p = k < n and g ≥ 0 give |p| ≤ Me^{nG(δ)} on {|w − x_k| ≤ 2δ}; Δ ≤ δ; Cauchy's
+estimate on discs of radius δ. Theorem 2.4 is AN's Lemma 2 verbatim (q ≥ 1, D ≥ Δ > 0, separation from t_0 only, t_q free).
+Remark 2.5: correct; the q = 1 case uses D ≥ Δ. Lemma 2.6: Step 1 (T⁻¹(E) = A), Step 2 (v = u − g_A harmonic on the connected set
+Ĉ∖(A ∪ {0}), v → 0 on A, v → +∞ at 0), Step 3 (|Y| = b√(1 − X²/a²) ≥ b²/a ≥ a − 1 and focal distance a − |X|/a ≥ a − 1, so
+dist ≥ cosh s − 1 ≥ s²/2; scaling by |ψ′| = 2/L) and Step 4 (|z| ≥ ½, |1 − 1/(zx)| ≤ 3, L = 2 sin²(θ_0/2)) are all correct, as are
+the extension to unions (sin(x/4) increases on [0, 2π)) and G_S(δ) = log(1 + 2δ/r). Numerically, max g_E(T(z)) over
+dist(z, A) ≤ 2δ is at most 0.82 times the bound (`code_audit1/audit_checks.py`, check 4). Lemma 2.7: correct and faithful to [CT]
+(Duty 3); the nearest point z_0 lies on ∂Ω because [z, z_0) is a connected subset of C∖E meeting Ω.
+
+§3. Lemma 3.1: I re-derived −2 log W = Σ_{j<q}(ℓ(X_j) + ℓ(y_j)) − Σ_{j≥1}(ℓ(y_0) + ℓ(y_j)) = Σ_i e_iℓ(y_i) − (q − 1)ℓ(y_0) with
+c_{n_l} = n_l − n_{l−1} (1 ≤ l ≤ m) and e_i = c_i − [i = q]; so e_{n_l} ≥ 1 for l ≤ m − 1, e_q = n_m − n_{m−1} − 1 ≥ 0 and
+Σe_i = q − 1. Lemma 3.2: |φ′| = |A|/|z − p|², so the factor is ∏(|y_i − p|/|y_0 − p|)^{e_i}. It is ≤ 1 exactly when the pole is
+at least as far from y_0 as from the other points, which is the direction used throughout. The factor τ^{−m} does not depend on the
+points. Cayley map: the two forms agree (A = −2i(p − c), |A| = 2r), and φ_p(c + (p − c)e^{iθ}) = −cot(θ/2). A random test of
+(3.1)–(3.2) over 2000 configurations (q ≤ 11, random poles and switching sequences) gives agreement to 4·10⁻¹³ and min e_i = 0
+(check 1).
+
+§4. Theorem A(i): B ≥ 1; the case k = n − 1 by the τ-Leja property; for k ≤ n − 2, p = y_0^* ∉ K, |y_0 − p| = 2r, the upper bound
+|t_i − t_0| ≤ diam(K)/d* holds for all 1 ≤ i ≤ q including the unseparated y_q = x ∈ K, and the lower bound Δ/(2r) is needed only for
+i ≤ q − 1, which is all that Theorem 2.4 asks. Separation from t_0 survives the transfer because |y_i − p| ≤ 2r. Corollary 4.1 and
+Theorem A(ii) are correct (angular distance from x^* to y ≥ π − Θ, diam(K) ≤ 2r sin(Θ/2), δ = r/n² ≤ r/4, nG(δ) ≤ C,
+1 + 2κ(1) = 13/4). Remark 4.2 is correct in substance; its wording "differs … only by the factor" should be "exceeds … by at most
+the factor" (O4).
+
+§5. Lemma 5.1: correct. Since q ≥ 2, the first points met counterclockwise and clockwise differ, so after a reflection the first
+counterclockwise neighbour of y_0 is a separated point y_{i*}, i* ≤ q − 1. This is what handles the unseparated last point: every
+y_i, including y_q, lies at counterclockwise angle ≥ θ_+ ≥ θ_Δ. The covering argument (open arc of length ¾θ_Δ contains at most one
+separated point; two open arcs of length 2ε cannot cover the closed arc P of length 4ε ≤ π/2) and sin(x/8) ≥ sin(x)/8 (concavity) are
+correct. A direct implementation of the proof on 464 random and antipode-clustered configurations always gives (V1) and gives
+min_i|y_i − p| ≥ 0.133Δ ≥ Δ/8 (check 2). Proposition 5.2: (a) the bound I_τ ≤ (2/τ²)(16rD/Δ²)^κ is correct (D′/Δ′ = 16rD/Δ² ≥ 8,
+y_q controlled by (V2)), and so is I_τ ≤ (2/τ²)(32r²/Δ²)^κ; but the statement writes these as a chain
+"… (16rD/Δ²)^κ ≤ … (32r²/Δ²)^κ", whose second inequality fails when D > 2r, which the hypotheses allow (|y_i − y_0| ≤ D with D
+arbitrary). The proof only says "D ≤ 2r may be assumed", which justifies each bound but not the displayed chain (R1). (b) Thales
+|y_i − y_0^*|² = 4r² − |y_i − y_0|², ratio 2rD/(Δ√(4r² − D²)) ≥ D/Δ ≥ 1, and the case D ≤ √3r are correct. (c) 16/s and 2/√(4 − s²)
+cross at s² = 256/65 with value √65 (check 3); the use of D/Δ ≥ 1 in (b) is correct. Exact computation of I_τ by dynamic
+programming shows each of (a)–(c) holds in all tested configurations, for τ = 1 and ½ (check 2). Remark 5.3 (F1) is correct.
+Theorem B(i)–(iv), Remarks 5.4 and 5.5: correct (see Duty 2).
+
+§§6–7. Theorem C(i)–(iii), Remark 6.1, Definition 7.1, Propositions 7.2–7.5, Corollary 7.6, Lemma 7.7, Proposition 7.8 and
+Remark 7.9 are correct (see Duty 2). In Proposition 7.3, q(Δ/2)² ≤ (D + Δ/2)² and (1 + 2D/Δ) ≤ 3D/Δ give the constants
+(3A, 9^A C).
+
+Fixes F1–F6 of the audits of the result:
+- F1 (q ≥ 2): applied in Lemma 5.1, Proposition 5.2, Remark 5.3, Proposition 7.4 and Remark 2.5.
+- F2 ([CT] Theorem 1.7, pp. 562–563, no. 3–4): applied; verified against the journal text (Duty 3).
+- F3 ([Po] v2 conditional): applied (Remark 2.5, the sentence after Theorem A, Related work, bibliography "preprint (unrefereed)").
+- F4 ("up to (A, C) ↦ (3A, 9^A C)"): applied in §9 and Proposition 7.3.
+- F5 (failure of the AN form conditional on Hauke or on numerics): applied in the abstract, Proposition 7.8, Remark 7.9, Remark 7.10
+  and §9, **but not in the first clause of the Sudler sentence of the introduction** ("The hypothesis of mutual separation cannot be
+  weakened to the separation from y_0 assumed in [AN]:"), which states unconditionally what is proved only under (H); the
+  unconditional result (Corollary 7.6) concerns the constant 2 of the Key Lemma for τ = 1 (R2).
+- F6 (no overclaim for general K): applied.
+
+Verdict: PASS WITH FIXES (R1, R2).
+
+## Duty 2 — blind check of the 13 statements beyond the verified list
+
+Each item was re-derived from the statement, without using the writer's notes; numerical cross-checks are in
+`code_audit1/audit_checks.py` (output `audit_checks.txt`, about 15 s, single-threaded).
+
+| # | Item | Verdict | Notes |
+|---|---|---|---|
+| 1 | Lemma 2.6, Steps 1–4, unions of arcs, regularity | VALID | Duty 1, §2; check 4 (worst ratio 0.82). |
+| 2 | Lemma 2.7, passage from [CT] to G_E(δ) ≤ 2^βCδ^β | VALID | r_0 = 1 by boundedness of g_E on compact sets; nearest point on ∂Ω; matches [CT, (5.3)]. |
+| 3 | Lemma 5.1, written form | VALID | Reflection handles y_q; covering argument; sin(x/8) ≥ sin(x)/8; check 2 (min ratio 0.133 ≥ 0.125). |
+| 4 | Proposition 5.2 constants; Proposition 7.4(ii), (iii); 65^{1/4} in Theorem B(i) | VALID WITH FIXES | All bounds correct; the chain in (a) must be split (R1). √65 crossing and 2·65^{κ/2}/τ², 2^{1+κ}τ^{−2} correct. |
+| 5 | Theorem A(ii) and its constant | VALID | (2/τ²)[2tan(Θ/2)e^C/τ]^κ n^{1+2κ}, C = √6/sin(θ_min/4). |
+| 6 | Theorem B(ii)–(iv), small-n case of (iv) | VALID | δ = r/n with nG ≤ 2; δ = r/n² with nG ≤ C; for 2 ≤ n < 2^β, δ = ½ gives nG < M, and n ≤ n^{1+2κ/β}. |
+| 7 | Theorem C(ii) with exponent 1/τ_a; constant in C(iii) | VALID | ‖Q‖_T ≤ 1 + Λ′ via z^N − Q = Σ x_k^N L′_k; |ρζ − x|² = (1 − ρ)² + ρ|ζ − x|²; dominated convergence; h(a) ≥ M_0(1 − 1/τ_a); c_a is Theorem B(ii) at τ_a; n = 2 case. |
+| 8 | Remark 6.1 | VALID | (1) gives exponent 1 + 2κ_a + C; (2) x_{2^m} = 0 is admissible for τ ≤ ½ since max_{D̄}|z^k − 1| = 2. |
+| 9 | Corollary 7.6 | VALID | f_α(2) = min(P_2, P_1²) = 2.518315… > 2. For τ < 1 the same configuration has I_τ = P_2/τ, which exceeds 2/τ² only for τ > 2/P_2 ≈ 0.794 (check 5); the corollary claims only τ = 1. |
+| 10 | Lemma 7.7; Proposition 7.8 | VALID | Each rule raises the multiplicity of the largest index it changes; z(F_m − 1) = ⌊m/2⌋, F_m ≤ φ^m; exponent log ρ/(2 log φ) = 0.127 for ρ = 1.13 (check 6). |
+| 11 | Remark 7.9, reading of Hauke | VALID WITH FIXES | Content agrees with [Ha] v1 (Duty 3); equation numbers wrong (R3). Conditional on Hauke's computer-assisted part, as stated. |
+| 12 | Remarks 5.4 and 5.5 | VALID | Jordan's inequality gives ℓ = 2r/π, L = r; f(E) uniformly perfect with γℓ/L; 2rD/(ρΔ) ≤ (4/c)(r/Δ)^{1+s}. |
+| 13 | Remark 2.5 arithmetic | VALID | 1 + 2γ* = 2.261, 1 + 4γ* = 3.522 (γ* ≈ 0.6304); conditional on [Po], as stated. |
+
+Verdict: 11 VALID, 2 VALID WITH FIXES (items 4 and 11), 0 INVALID.
+
+## Duty 4 — novelty
+
+- The novelty paragraph uses only "as far as we can tell", and its list of new results (τ-Leja on T with τ < 1; Leja and τ-Leja on
+  arcs, finite unions of arcs and uniformly perfect subsets of circles; Leja sequences of the disc started at a ∈ D∖{0}) is exactly
+  the list judged "NEW AS FAR AS WE CAN TELL" in `targets/leja-complex/audit_hostile.md` §4.2. The Möbius identity is called classical
+  and its use for I_τ is claimed only as "we have not found", as in the hostile audit (item (iv)).
+- No other sentence claims priority; there is no "first", "novel" or "for the first time".
+- The sentence on what was known needs R4: [CP] (not read by the hostile audit) also proves polynomial bounds for conformal images of
+  disc Leja sequences on sets bounded by Alper-smooth Jordan curves. The papers found in the hostile audit and in this audit that
+  postdate [AN] (Andrievskii 2017 on quasiconformal arcs, [To], [Po]) give only subexponential bounds in the plane, consistent with
+  the paper.
+
+Verdict: PASS WITH FIXES (R4).
+
+## Duty 7 — writing quality
+
+The writing is precise, plain and in complete sentences; hypotheses are stated where they are used, and the conditional status of
+Proposition 7.8 and of every use of [Po] is clear. Points to change:
+- R2 (overclaim in the introduction, see Duty 1, F5).
+- R5 (Related work, real line): "they give a real configuration without separation for which I_τ grows exponentially in q
+  [AN, §3]" misdescribes [AN]. In [AN, §3] the configuration is x_0 = 0, x_j = (−Λ)^{j−1}, Λ = 1 + τ^{−1}; it is separated
+  (|x_j − x_0| ≥ 1, and all pairs are at distance ≥ 1), and its exponential growth comes from D/Δ = Λ^{q−1}. AN use it to show that
+  no bound in terms of q alone can be subexponential.
+- O1: §9 says "Without mutual separation the constant 2/τ² of Theorem 2.4 fails in the plane (Corollary 7.6)"; Corollary 7.6 is for
+  τ = 1 only.
+- O4: Remark 4.2 "differs … only by the factor" should be "exceeds … by at most the factor".
+- O6: §1.3 "For Leja sequences (τ = 1) of the closed disc with an arbitrary starting point we obtain Λ_n = O(n^A)": the case of a
+  starting point on T is [Ou], not a result of this paper.
+
+Verdict: PASS WITH FIXES (R2, R5).
+
+## Required changes (exact text)
+
+R1. Proposition 5.2(a), `main.tex` line 399. Replace
+`\item $I_\tau(y)\le\frac2{\tau^2}\bigl(16rD/\Delta^2\bigr)^\kappa\le\frac2{\tau^2}\bigl(32r^2/\Delta^2\bigr)^\kappa$;`
+by
+`\item $I_\tau(y)\le\frac2{\tau^2}\bigl(16rD/\Delta^2\bigr)^\kappa$ and $I_\tau(y)\le\frac2{\tau^2}\bigl(32r^2/\Delta^2\bigr)^\kappa$;`
+
+R2. Introduction, paragraph "A missing lemma, and the failure of the Key Lemma in the plane", line 152. Replace
+`The hypothesis of mutual separation cannot be weakened to the separation from $y_0$ assumed in \cite{AN}:`
+by
+`In the plane, the separation from $y_0$ assumed in \cite{AN} does not suffice for the conclusion of the Key Lemma, and under a lower bound for Sudler products it does not suffice for any bound $C(D/\Delta)^A$:`
+
+R3. Remark 7.9, line 580: replace `\cite[(28)--(32)]{Ha}` by `\cite[\S2.2, (19)--(21)]{Ha}`; replace `\cite[(49)]{Ha}` by
+`\cite[(28), (29) and Corollary~5]{Ha}`; replace `\cite[\S3, proof of (54)]{Ha}` by `\cite[\S3, proof of (32)]{Ha}`.
+In `STATUS.md`, make the same corrections in the table row "Remark 7.9", in item 11 (replace "definition (27), shifts (31)–(32),
+minorant (49)" by "decomposition and shifts §2.2, (19)–(21); minorant (28), (29), Corollary 5; ρ_H ≈ 1.13 in the proof of (32)")
+and in the [Ha] line of the sources list.
+
+R4. Introduction, paragraph "Novelty", line 155. Replace
+`As far as we can tell, polynomial bounds for Lebesgue constants of Leja-type sequences were known only on subsets of the real line \cite{AN,Po} and for Leja sequences ($\tau=1$) of the closed unit disc started on the unit circle \cite{CP,Ch13,Ch15,Ou}; for general compact sets in the plane only subexponential growth was known \cite{TT,To}.`
+by
+`As far as we can tell, polynomial bounds for Lebesgue constants of Leja and $\tau$-Leja sequences were known only on subsets of the real line \cite{AN,Po} and for Leja sequences ($\tau=1$) of the closed unit disc started on the unit circle \cite{CP,Ch13,Ch15,Ou}; Calvi and Phung \cite{CP} also proved polynomial bounds for the images of such sequences under the conformal map of $\{|z|>1\}$ onto the exterior of a compact set bounded by an Alper-smooth Jordan curve. For general compact sets in the plane only subexponential growth was known \cite{TT,To}.`
+
+R5. Introduction, Related work, item "The real line", line 159. Replace
+`and they give a real configuration without separation for which $I_\tau$ grows exponentially in $q$ \cite[\S3]{AN}.`
+by
+`and they give a real configuration for which $I_\tau$ grows exponentially in $q$ \cite[\S3]{AN}; in it $D/\Delta$ also grows exponentially in $q$, so no bound for $I_\tau$ in terms of $q$ alone can be subexponential.`
+
+After R1–R5, rebuild with three pdflatex passes and recommit `main.pdf` (the md5 of `main.tex` will change).
+
+## Optional changes
+
+O1. §9, line 626: replace `Without mutual separation the constant $2/\tau^2$ of Theorem~\ref{thm:KL} fails in the plane (Corollary~\ref{cor:q3})`
+by `Without mutual separation the constant $2/\tau^2$ of Theorem~\ref{thm:KL} fails in the plane for $\tau=1$ (Corollary~\ref{cor:q3})`.
+
+O2. Bibitem [AN]: replace `Page and line references are to arXiv version~1.` by `Page references are to arXiv version~1.`
+
+O3. Bibitem [Ir]: replace the title by `\emph{A uniform bound for the Lagrange polynomials of Leja points for the unit disk and applications in multivariate Lagrange interpolation}`.
+
+O4. Remark 4.2: replace `differs from the bound \eqref{eq:AN} for subsets of $\R$ only by the factor $\cos(\Theta/2)^{-\kappa}$`
+by `exceeds the bound \eqref{eq:AN} for subsets of $\R$ by at most the factor $\cos(\Theta/2)^{-\kappa}$`.
+
+O5. `code/checks.py` docstring: replace `(about 15 s)` by `(about 2 s)`.
+
+O6. §1.3, line 99: replace `For Leja sequences ($\tau=1$) of the closed disc with an arbitrary starting point we obtain`
+by `For Leja sequences ($\tau=1$) of the closed disc started at an arbitrary point of the open disc we obtain`.
+
+## Final verdict
+
+VERDICT: PASS WITH MINOR REVISIONS. Required: R1 (split the false chain in Proposition 5.2(a)), R2 (hedge the unconditional
+"cannot be weakened" in the introduction), R3 (correct the [Ha] equation numbers in Remark 7.9 and `STATUS.md`), R4 (novelty
+sentence: Calvi–Phung's conformal-image result), R5 (correct the description of the example of [AN, §3]). Optional: O1–O6.
+All 13 BEYOND items: 11 VALID, 2 VALID WITH FIXES, 0 INVALID. Build, metadata and numerics: PASS.

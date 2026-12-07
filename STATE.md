@@ -13,17 +13,16 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 54
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 55
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), random-sparse-zygmund (18), respectable-interior (16), rough-burgers (18), schwartz-interpolation (20),
-skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
+skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
 - intersection-twisted (N107): writer running (bc-b5741f67…).
 - leja-complex (N162): paper written (15 pp.; 13 beyond-the-list items); paper audits running (bc-d6f881e5…, bc-10c3727b…).
-- sphere-skeletons (N069): both paper audits PASS WITH MINOR REVISIONS; round 1 applied; confirmations running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -142,7 +141,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   structure theorem (connected, N disc faces of area 4π/N, S = N + M − 2, isthmus ⇔ loop saddle); critical points = fixed points of
   conj∘R, M ≤ 2N − 4, #crit ≤ 5N − 10 (partly known for N = 3, 4: Kidambi–Newton; new AFAWCT for N ≥ 5), sharp for N = 3,4,6,12; 𝒯₁, 𝒯₂
   exact; figure-eight and theta in 𝒯₃ (within six maps). Fixes F1–F6 + blind's nondegeneracy correction. Open: Conjecture C, N ≥ 4, Lemma P.
-  Paper written (21 pp.); paper audits running.
+  Paper FINAL (13:08 PT; 21 pp.).
 - gef-deviations (P067-Q8 / N078, large/huge deviations of smooth linear statistics of GEF zeros): **N078 PARTIAL** (hostile + blind;
   09:55 PT): t ≍ r: −log P ≍ r² (bounds on the rate function, sharp as κ → ∞); r ≪ t ≪ r³: −log P ~ 4rt/A_± (Seip–Wallstén: cited theorem,
   hypotheses verified ⇒ unconditional); order r⁴ at t = cr³ (c small); exponential-moment threshold 4/A₊; Tsirelson's asymptotics fail at

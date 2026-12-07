@@ -216,3 +216,15 @@ Checked on 2026-12-07 at 21:00 UTC. Pre-round source `/tmp/ss_before_rev.tex` (m
 - Unchanged: metadata (Author "Curated by Paata Ivanisvili", empty Creator and Producer), the author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and the required acknowledgment sentence as the only text directly before `\begin{thebibliography}`. No other company, lab, product or agent name occurs in the source.
 
 Re-review verdict (round 1): PASS.
+
+## Re-review (round 2)
+
+Checked on 2026-12-07 at 21:06 UTC. Pre-round source `/tmp/ss_before_r2.tex` (md5 `3851a49defb7aaf65a716a345df516d3`, the round-1 source); new `main.tex` md5 `7f1e0d2d97ff5b2b4bcfe9795b0962e6`, `main.pdf` md5 `9057780d406a64a4547025e7fa73d496`.
+
+- Diff: the only change is in §1.4 (line 232), "when no zero has $|r'|=1$." → "when no zero has $|r'|=1$ and $r(\infty)\ne\infty$.", as listed in `REVISIONS.md` Round 2.
+- The amendment is accurate. For $r=p/q$ in lowest terms, $r(\infty)\ne\infty$ means $\deg p\le\deg q=n$. In that case all $n$ poles are finite and $r$ is bounded near $\infty$, so for regular $f=r-\bar z$ the winding on a large circle is $-1$. The argument principle then gives $n_+-n_-=n-1$, and with $n_-\le2n-2$ this yields $n_+\le3n-3$; Luce–Sète–Liesen's Step 1 reproduces this. Only the case $\deg p>\deg q$ uses $w=1/z$. There the new zero $w=0$ of $1/r(1/w)-\bar w$ can be singular although $f$ is regular, as in their example $z+1/z-\bar z$, which is the gap described in the next sentence. The stated condition is sufficient, if slightly conservative, and the sentence is consistent with the parenthetical that follows it.
+- Build: three `pdflatex` passes in a scratch copy, exit code 0. The final pass has no warnings and no undefined references, and no pass has overfull or underfull boxes. 21 pages.
+- The committed PDF matches the source: the rebuilt PDF has identical extracted text and the same size (493109 bytes), and the 68 differing bytes are only `/CreationDate`, `/ModDate` and the trailer `/ID`.
+- Unchanged: metadata (Author "Curated by Paata Ivanisvili", empty Creator and Producer), the author line, and the required acknowledgment sentence directly before the bibliography.
+
+Re-review verdict (round 2): PASS.
