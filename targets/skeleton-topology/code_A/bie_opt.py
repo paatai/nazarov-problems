@@ -26,6 +26,9 @@ def Unn_at_max(x, j0=0):
         return None
     z, dz, d2z, lam = prepare_area(z0, dz0, d2z0, np.pi / 2)
     hs = np.max(np.abs(dz)) * 2 * np.pi / N
+    kap = (dz.conjugate() * d2z).imag / np.abs(dz) ** 3
+    if np.max(np.abs(kap)) * hs > 0.15:
+        return None
     # thin necks make the depth points cross to the other side (artefact found in the first runs)
     s = np.concatenate([[0], np.cumsum(np.abs(dz) * 2 * np.pi / N)])
     L = s[-1]; s = s[:-1]

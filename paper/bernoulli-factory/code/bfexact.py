@@ -34,7 +34,7 @@ def dyadic_step(n, x):
 
 
 def mu(n, k, j):
-    """mu_{n,j}(k) = c_k^{(n)}((y-k/n)^j), formula (4.2): sum_i C(k,i)C(n-k,j-i)(1-x)^i(-x)^(j-i)/C(n,j)."""
+    """mu_{n,j}(k) = c_k^{(n)}((y-k/n)^j), formula (4.3): sum_i C(k,i)C(n-k,j-i)(1-x)^i(-x)^(j-i)/C(n,j)."""
     x = Fr(k, n)
     s = Fr(0)
     for i in range(0, j + 1):

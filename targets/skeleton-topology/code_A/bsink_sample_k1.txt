@@ -1,0 +1,2 @@
+k=1: 300 cases; U_nn at global boundary max: max -0.9930, median -1.4340; best case: sink distance to s 1.439
+U_nn deciles: [-1.851, -1.659, -1.571, -1.52, -1.474, -1.434, -1.41, -1.385, -1.363, -1.325, -0.993]

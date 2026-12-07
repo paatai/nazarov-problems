@@ -1,0 +1,8 @@
+guarded_61 N=384: simple=True min|dz0|=0.052 max|kappa|=139.7 neck=0.0201 hs=0.0230 | fit U_nn=-0.795 at node 158, depth pts inside=[True, True, True]
+guarded_61 N=1024: simple=True min|dz0|=0.052 max|kappa|=140.7 neck=0.0204 hs=0.0086 | fit U_nn=-1.601 at node 517, depth pts inside=[True, True, True]
+guarded_61 N=2048: simple=True min|dz0|=0.052 max|kappa|=140.7 neck=0.0204 hs=0.0043 | fit U_nn=-1.599 at node 1034, depth pts inside=[True, True, True]
+guarded_61 N=2048: max U on layer(2hs)=0.24187 at node 1034; max U on interior grid (dist>6hs, 16399 pts)=0.24130 at (-0.678+0.138j); |a0-argmax_grid|=1.452
+guarded_62 N=384: simple=True min|dz0|=0.193 max|kappa|=13.5 neck=0.0492 hs=0.0226 | fit U_nn=-1.408 at node 200, depth pts inside=[True, True, True]
+guarded_62 N=1024: simple=True min|dz0|=0.193 max|kappa|=13.5 neck=0.0495 hs=0.0085 | fit U_nn=-1.432 at node 534, depth pts inside=[True, True, True]
+guarded_62 N=2048: simple=True min|dz0|=0.193 max|kappa|=13.5 neck=0.0495 hs=0.0042 | fit U_nn=-1.430 at node 1067, depth pts inside=[True, True, True]
+guarded_62 N=2048: max U on layer(2hs)=-0.00139 at node 1067; max U on interior grid (dist>6hs, 15603 pts)=-0.00185 at (-0.577-0.243j); |a0-argmax_grid|=1.383

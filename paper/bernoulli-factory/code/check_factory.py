@@ -4,7 +4,7 @@ f = a0 + c G_r, so f^(r) = c g has Zygmund constant at most M = 32c/5; alpha = q
 Dyadic levels n = n0 2^l <= N:
     a(n,k) = lambda_{n,k}(f) - D phibar_n(k/n),   b(n,k) = lambda_{n,k}(f) + D phibar_n(k/n),
 where phibar_n(k/n) = phi_n(k/n) for even alpha, and for odd alpha a rational upper bound of phi_n(k/n)
-with error below 2^-199.  Other degrees: a = 0, b = 1 below n0, elevation inside the blocks [n', 2n');
+with error below 2^-200.  Other degrees: a = 0, b = 1 below n0, elevation inside the blocks [n', 2n');
 then the rounding of Lemma 7.3 to dyadic coefficients (condition (ii')).
 D is chosen from the data (1.25 times the largest ratio needed, rounded up), not from the constants of
 the proof, and n0 is the smallest candidate for which condition (i) holds at the computed levels.

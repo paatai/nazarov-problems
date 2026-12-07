@@ -4321,7 +4321,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — partial: Q6 holds when the spread times |E| is o(n), with the sharp rate log((1+√x)/(1−√x)) when the spread is o(n); for any fixed number of polynomial-like clusters at arbitrary positions; for any number of bounded-size clusters with comparable gaps; the sup form is equivalent to an L² concentration bound; full question open'
   openness_file: catalog/openness/W001_unsolved_page.md
   target: turan-small-sets
 - id: N235

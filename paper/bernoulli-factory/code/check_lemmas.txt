@@ -5,7 +5,7 @@ E_(m->n) c^(m)(P) = c^(n)(P): verified exactly for 18 random rational P in Pi_m,
 H_{n,m}(k,j) = C(m,j)C(n-m,k-j)/C(n,k) = C(k,j)C(n-k,m-j)/C(n,m): verified exactly for the same (m,n)
 
 [2 Lemma 4.1: mu_{n,j}(k)]
-formula (4.2) == dual formula, mu_0 = 1, mu_1 = 0, mu_2 = -x(1-x)/(n-1), mu_3 = 2x(1-x)(1-2x)/((n-1)(n-2)): exact, n in 1..64,100,127,128,255,256, all k, j <= min(8,n)
+formula (4.3) == dual formula, mu_0 = 1, mu_1 = 0, mu_2 = -x(1-x)/(n-1), mu_3 = 2x(1-x)(1-2x)/((n-1)(n-2)): exact, n in 1..64,100,127,128,255,256, all k, j <= min(8,n)
 bound mu^2 <= (2^(j-1) j!)^2 Delta^(2j) for n >= 2(j-1): 20804 exact checks, all passed
   j : 2^(j-1) j! | max |mu|/Delta^j over these n | at n = 256
   2 :       4 |     1.333 |     1.004
@@ -16,13 +16,13 @@ bound mu^2 <= (2^(j-1) j!)^2 Delta^(2j) for n >= 2(j-1): 20804 exact checks, all
   7 :  322560 |   144.297 |    52.807
   8 : 5160960 |   538.296 |   126.085
 
-[3 Lemma 5.1: reproduction (R) and the norm (Lambda)]
+[3 Lemma 5.2: reproduction (R) and the norm (Lambda)]
 q = 1: lambda_(n,k)(y^d) = C(k,d)/C(n,d) exactly for d <= q, n in {2q,8,16,33,64,128}, all k; max_k sum_i |w_(k,i)| = 1.00 <= Lambda_q = 1
 q = 2: lambda_(n,k)(y^d) = C(k,d)/C(n,d) exactly for d <= q, n in {2q,8,16,33,64,128}, all k; max_k sum_i |w_(k,i)| = 133.40 <= Lambda_q = 513
 q = 3: lambda_(n,k)(y^d) = C(k,d)/C(n,d) exactly for d <= q, n in {2q,8,16,33,64,128}, all k; max_k sum_i |w_(k,i)| = 5013.09 <= Lambda_q = 58753
 q = 4: lambda_(n,k)(y^d) = C(k,d)/C(n,d) exactly for d <= q, n in {2q,8,16,33,64,128}, all k; max_k sum_i |w_(k,i)| = 158938.70 <= Lambda_q = 8926550
 
-[4 Lemma 3.4 (log-free local approximation), f = G_r, f^(r) = g, M = 32/5]
+[4 Lemma 3.3 (log-free local approximation), f = G_r, f^(r) = g, M = 32/5]
 r = 0: |f(y) - P_(x,Delta)(y)| <= (M/r!) Delta^(r+1) (1+|y-x|/Delta)^(r+2): 3035 exact checks passed; max ratio = 0.0434
 r = 1: |f(y) - P_(x,Delta)(y)| <= (M/r!) Delta^(r+1) (1+|y-x|/Delta)^(r+2): 3035 exact checks passed; max ratio = 0.0128
 r = 2: |f(y) - P_(x,Delta)(y)| <= (M/r!) Delta^(r+1) (1+|y-x|/Delta)^(r+2): 3035 exact checks passed; max ratio = 0.0064
@@ -42,7 +42,7 @@ alpha = 3, theta =        1 (theta_0 = 6.979e+04): 10563 exact inequalities, all
 alpha = 4, theta =    65537 (theta_0 = 6.554e+04): 10563 exact inequalities, all passed; min ratio = 10.0000 (over m >= 16: 10.0000), 1+gamma = 2.5000
 alpha = 4, theta =        1 (theta_0 = 6.554e+04): 10563 exact inequalities, all passed; min ratio = 3.9190 (over m >= 16: 3.9190), 1+gamma = 2.5000
 
-[6 Remark 7.3: consecutive versus dyadic consistency, f = 1/2 + |y-1/2|/4, f_n = B_n f, alpha = 1]
+[6 Remark 7.4: consecutive versus dyadic consistency, f = 1/2 + |y-1/2|/4, f_n = B_n f, alpha = 1]
 odd n = 2m-1: m-th coefficient of f_(n+1) - E f_n (exact) | barrier increment (theta = 1) | D needed >=
   n =     15:       -1/120 = -c/(2n) | <= 7.979e-03 |      1.04  (= 0.261 sqrt(n+1))
   n =     63:       -1/504 = -c/(2n) | <= 7.342e-04 |      2.70  (= 0.338 sqrt(n+1))

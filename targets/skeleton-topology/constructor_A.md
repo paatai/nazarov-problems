@@ -1,7 +1,7 @@
 # constructor_A — skeleton-topology (P037-Q6 / N068)
 
 Mechanism assigned (self): explicit robust configurations + support lemma; reduction of the key test case (isthmus = loop
-saddle) to a deterministic problem. Status: IN PROGRESS (sixth save, 01:27 UTC). Nothing here is audited.
+saddle) to a deterministic problem. Status: IN PROGRESS (seventh save, 01:37 UTC). Nothing here is audited.
 
 References to `paper/gef-basins/main.tex` are by label: `prop:global`, `lem:sink`, `lem:sides`, `lem:S0`, `lem:NS`,
 `lem:sectors`, `lem:bridge`, `lem:trap`, `lem:zerodisk`, `lem:support`, `thm:B`, `lem:maxmod` (section "Open problems"),
@@ -11,7 +11,8 @@ section "Numerical evidence". $\mathcal P_0$ is the full-measure class of sectio
 ## 0. Plan / outcome summary
 1. Structure of $K$ (C1): §1 [proved, assembling cited results].
 2. Soft realisation principle (C3): §4 [proved modulo routine continuous-dependence details].
-3. Loop saddles (C4): reduced to a deterministic Neumann problem (§3.3, §3.5) [proved modulo two routine points];
+3. Loop saddles (C4): reduced to a deterministic Neumann problem (§3.3, §3.5) [proved modulo routine points: the extension
+   near $a_0$, the trapping-disc estimate, a Melnikov sign; plus the corner gap of §3.5];
    partial obstruction (§3.4) [proved]; numerics: none found anywhere (§2) [numerical]. UNDECIDED.
 4. General realisability (C5): conjecture + realised families only (§4.2, §5).
 
@@ -121,6 +122,22 @@ $K_{in}$ not a tree.
     saddle-type**; max inward increment $-2.2\cdot10^{-3}$ (`nbie_sink.txt`).
   Caveat: grid tests cannot see hot spots within $\sim0.03$ of the boundary. The $U_{\tau\tau}$ optimisation of
   `neumann_opt.py` is the sharp test there.
+- `bie_opt.py`: Nelder–Mead over 16-parameter Fourier curves ($N=384$). The objective is $U_{nn}$ at the global boundary
+  maximum, from a three-depth fit along the inward normal; a positive value would force an interior maximum.
+  - The first runs returned $U_{nn}$ up to $82$. These were artefacts: fit points across necks of width $0.05$
+    (`bopt_6*_unguarded.txt`), and, after a neck guard, curvature up to $140$, under-resolved at $N=384$
+    (`bopt_6*_neckguard.txt`).
+  - Re-checked at $N=1024$ and $2048$ by `check_bopt.py` (`check_bopt_guarded.txt`), the same shapes give $-1.35$ to
+    $-1.60$, and the interior grid maximum stays below the boundary-layer maximum.
+  - With an added resolution guard ($\max|\kappa|\,h\le0.15$), 7 starts: the best value at $N=384$ is $-1.24$
+    (`bopt_61.txt`, `bopt_62.txt`). Re-checked at $N=2048$, the two best shapes give $-1.30$ and $-1.32$
+    (`check_bopt_kguard.txt`), i.e. $U_{\tau\tau}\approx-0.70$. This is the same margin as `neumann_opt.py`. Over two quite
+    different shape classes, the largest $U_{nn}$ found at the global boundary maximum is $\approx-1.3$, against the
+    threshold $0$.
+  - Lesson for audit: the optimiser finds discretisation artefacts quickly, so any positive value must be re-checked at
+    higher $N$.
+- CPU: from 01:28 every run was pinned to one BLAS thread per process (at most two processes). Earlier numpy runs did not
+  pin threads and may have exceeded the two-core budget for short periods.
 
 ## 3. Results on loop saddles (C4)
 
@@ -200,21 +217,32 @@ Then (A)$\iff$(B)$\Rightarrow$(C$_{\rm wide}$), and (C$_{\rm smooth}$)$\Rightarr
 - (B)$\Rightarrow$(A): the loop is an open condition. The perturbed bulb stays zero-free, because the only zero of $f$
   near $\overline D$ is the perturbed $a_0$, which lies on the perturbed boundary. Then use §4.1 and §1.3(ii).
 - (B)$\Rightarrow$(C$_{\rm wide}$): the bulb. Its boundary is analytic off $a_0$, including at $s$, since the unstable
-  manifold of an analytic saddle is analytic. It contains a maximum (§3.4 proof).
+  manifold of an analytic saddle is analytic. It contains a maximum (§3.4 proof). The two separatrices reach the simple
+  zero $a_0$ along limit directions, which are distinct after a small perturbation, so $\theta\in(0,2\pi)$.
 - (C$_{\rm smooth}$)$\Rightarrow$(B): perturb $D$ slightly (analytically, keeping the interior critical point), so that all
-  critical points on $\overline D$ are nondegenerate and there are no connections. Double $D$ across $\partial D$ to a
-  sphere; then $2I+B=2$. Here $I$ = #interior maxima $-$ #interior saddles, and $B$ counts $a_0$ as $+1$, boundary
-  maxima of $U$ on $\overline D$ ($b$-maxima with $U_{\tau\tau}>-2$) as $+1$, and saddle-type $b$-maxima
-  ($U_{\tau\tau}<-2$) and $b$-minima as $-1$.
-  * If $b$ is unimodal with a saddle-type maximum, $\partial D$ itself is a zero-free loop of $U_D$.
-  * Otherwise $\overline D$ carries $\ge2$ maxima of $U$ (interior ones, or boundary maxima). If there were only one, it
-    would be interior; all $k$ $b$-maxima would be saddle-type, and then $B=2-2k$, $I=k$. That gives $\ge2$ interior
-    maxima when $k\ge2$, and for $k=1$ it is the first case.
-  * Two maxima have disjoint open ascending basins in the connected set $D$. These are separated by descending
-    separatrices of saddles, and those of boundary saddles lie on $\partial D$, so there is an interior saddle.
-  Its descending separatrices end at $a_0$: $b$-minima attract only along $\partial D$, and saddle-type boundary points
-  only along their inward normal, which would be a connection. So it is a zero-free loop saddle of $U_D$; apply
-  §3.3(iii).
+  critical points on $\overline D$ are nondegenerate and there are no connections other than those along $\partial D$.
+  Write $M,S$ for the numbers of interior maxima and saddles, and $R,Q,P$ for the numbers of $b$-maxima with
+  $U_{\tau\tau}>-2$ (maxima of $U$ on $\overline D$), of saddle-type $b$-maxima ($U_{\tau\tau}<-2$), and of $b$-minima;
+  $R+Q=P+1$. Doubling $D$ across $\partial D$ to a sphere (Poincaré–Hopf, $a_0$ counted $+1$) gives
+  $2(M-S)+R-Q-P+1=2$, i.e. **$M-S=Q$**. An interior critical point therefore forces $M\ge1$.
+  * $S\ge1$: an interior saddle. Interior descending trajectories end at $a_0$, at an interior saddle, or at a
+    saddle-type $b$-maximum along its inward normal; $b$-minima attract only along $\partial D$. The last two are
+    connections, so both descending separatrices end at $a_0$: a zero-free loop saddle of $U_D$ inside $D$. Runge
+    approximation as in §3.3(iii) gives (B).
+  * $S=0$, $P=0$: $b$ is unimodal and $Q=1$, so $\partial D$ itself is a zero-free loop of $U_D$; apply §3.3(iii).
+  * $S=0$, $P\ge1$: $Q=M\ge1$. A saddle-type $b$-maximum $q$ is a nondegenerate saddle of the harmonic extension
+    $U_{\rm ext}$ of $U_D$ across $\partial D$. Its descending separatrices run along $\partial D$ to the neighbouring
+    $b$-minima (saddles of $U_{\rm ext}$) or to $a_0$. These are saddle connections. Each $b$-minimum $p$ has a
+    descending separatrix along its inward normal, which ends at $a_0$. Choose $\eta$ harmonic near $\overline D$ with
+    $\partial_n\eta>0$ on the two arcs from $q$ (outward normal; the flux is compensated elsewhere). The Melnikov
+    integral of the perturbation $U_{\rm ext}+\varepsilon\eta$ along each connection then has the sign that breaks it into
+    $D$. So for small $\varepsilon>0$, $q_\varepsilon$ is a loop saddle at $a_0$ whose bulb (close to the cell of $q$,
+    bounded by the arcs and the normal separatrices) is zero-free. Runge approximation with error $\ll\varepsilon$ in
+    $C^2$ gives (B).
+  [Routine points: as in §3.3(iii), plus the Melnikov sign for planar gradient flows in the last case. The Melnikov
+  integral converges at $q$ because the unstable rate $-U_{\tau\tau}(q)$ exceeds the divergence $2$, which is exactly the
+  saddle-type condition.] [failed] The shortcut "two maxima force an interior saddle" is false: the inward separatrices
+  of $b$-minima also separate ascending basins.
 **Gap.** (C$_{\rm wide}$)$\Rightarrow$(C$_{\rm smooth}$), i.e. the corner version of the extension in §3.3(iii), is not
 proved. The generic loop of an entire function has $\theta\ne\pi$, since trajectories reach a simple zero from all
 directions. For the conjecture the needed direction is "hot-spot lemma for all (C$_{\rm wide}$) domains $\Rightarrow$ no
@@ -244,8 +272,9 @@ Status:
 - [proved] for every domain on which $U_D$ and $|z-c|^2$ are co-monotone along $\partial D$, for some admissible $c$ (§3.4).
   For a bulb this is the geometric condition "radially monotone about $a_0$ or about a point behind it".
 - [numerical] for 407 random and optimised polynomial shapes, plus about 1200 boundary-integral cases with arbitrary
-  smooth shapes (designed non-convex ones included), with and without interior sinks (§2). Observed margin:
-  $U_{\tau\tau}\ge-0.68$ against the threshold $-2$.
+  smooth shapes (designed non-convex ones included), with and without interior sinks (§2). There is also a direct
+  optimisation over Fourier curves (`bie_opt.py`, converged values re-checked at $N=2048$). Observed margin, in both
+  optimisations: $U_{\tau\tau}\ge-0.70$ at the global boundary maximum, against the threshold $-2$.
 Interpretations: $U_D$ is the regular part of the Neumann Green function with a boundary pole, i.e. the "narrow escape"
 mean first-passage time. The lemma is a hot-spots statement of the same flavour as Rauch's, for a different functional.
 Attempted proofs that did not close [failed]:
@@ -253,6 +282,11 @@ Attempted proofs that did not close [failed]:
   critical points on one nodal arc from $a_0$ to $s$, and it is compatible with an axis maximum.
 - Pohozaev-type identities.
 - Hopf lemma at $s$.
+- Payne-type $P$-function $P=|\nabla U|^2+2U$: it is subharmonic ($\Delta P=2|D^2U|^2-4\ge0$), and on convex $D$
+  $\partial_nP=-2\kappa U_\tau^2\le0$ on the Neumann part. So $\sup P$ is attained only at the outlet, where
+  $P\to+\infty$, and nothing follows at an interior maximum.
+- Symmetry of the Neumann Green function, $U=\frac12N(\cdot,a_0)$: the critical points of $U$ are the points where
+  $\zeta\mapsto N(a_0,\zeta)$ is stationary in the pole variable. This only restates the problem.
 
 ## 4. Soft realisation and realised configurations (C3)
 
@@ -339,7 +373,7 @@ no loop saddle"; for degree-1 vertices, "no max–saddle births inside basins".
 | C1' | loop saddle $\iff$ isthmus of $K$; degree-1 vertex $\iff$ loop saddle with zero-free bulb | [proved] |
 | C2 | patches satisfy (T1),(T2); `lem:bridge`(ii) is implied by (T1)-(T2) | [proved] / definitional |
 | C3 | soft realisation principle §4.1 | [proved modulo routine continuous dependence] |
-| C4a | zero-free loop $\iff$ interior critical point of a Neumann potential (§3.3, §3.5) | [proved modulo §3.3(iii) routine + §3.5 corner gap] |
+| C4a | zero-free loop $\iff$ interior critical point of a Neumann potential (§3.3, §3.5) | [proved modulo §3.3(iii) routine + Melnikov sign (§3.5, case $S=0,P\ge1$) + §3.5 corner gap] |
 | C4b | no zero-free loop with radially monotone bulb (§3.4) | [proved] |
 | C4c | loop saddles a.s. absent | [conjecture; numerical support §2 and gef-basins numerics] |
 | C4d | max–saddle births: double edge if $W^{uu}_\pm$ of the fold end at different zeros, degree-1 vertex otherwise (§3.5') | [proved, generic folds] |

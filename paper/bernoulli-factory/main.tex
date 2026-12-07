@@ -178,17 +178,17 @@ and for all $1\le m\le n$ and $0\le k\le n$, with $x=k/n$,
 \begin{proof}
 Inequality \eqref{eq:binmom} is the case $\ell=0$ of \cite[Lemma~17]{HNP}, which is due to Lorentz \cite[Lemma~1]{Lo}. For completeness, here is a short argument. Let $X$ be binomial with parameters $n$ and $x$. The cumulants of $X-nx$ of order $j\ge2$ are $n$ times those of a Bernoulli$(x)$ variable, and the latter are $x(1-x)$ times polynomials in $x$. Writing $\E(X-nx)^{2s}$ in terms of cumulants of order at least $2$ gives $\E(X-nx)^{2s}\le c_s\max\{nx(1-x),(nx(1-x))^s\}$. Considering the cases $nx(1-x)\ge1$ and $nx(1-x)<1$ separately, the right-hand side is at most $c_sn^{2s}\Delta_n(x)^{2s}$. Thus \eqref{eq:binmom} holds for even integers $\beta$, and by H\"older's inequality for all $\beta\ge1$.
 
-For \eqref{eq:hypmom}, the left-hand side is $\E\phi(S)$, where $S$ has the hypergeometric law $H_{n,m}(k,\cdot)$ and $\phi(s)=|s/m-x|^\beta$ is convex. By a theorem of Hoeffding \cite[Theorem~4]{Ho}, $\E\phi(S)\le\E\phi(Y)$, where $Y$ is binomial with parameters $m$ and $k/n=x$. By \eqref{eq:binmom}, $\E\phi(Y)\le C_\beta\Delta_m(x)^\beta$.
+For \eqref{eq:hypmom}, the left-hand side is $\E\phi(Z)$, where $Z$ has the hypergeometric law $H_{n,m}(k,\cdot)$ and $\phi(s)=|s/m-x|^\beta$ is convex. By a theorem of Hoeffding \cite[Theorem~4]{Ho}, $\E\phi(Z)\le\E\phi(Y)$, where $Y$ is binomial with parameters $m$ and $k/n=x$. By \eqref{eq:binmom}, $\E\phi(Y)\le C_\beta\Delta_m(x)^\beta$.
 \end{proof}
 
 \subsection{Simulation with a fair coin}\label{sec:result3}
 In round $i$ an algorithm observes a pair $\omega_i=(X_i,U_i)\in\{0,1\}^2$, where $X_i$ is a toss of the $p$-coin and $U_i$ a toss of a fair coin, all tosses being independent. We identify $(\omega_1,\dots,\omega_n)$ with a pair $(x,u)\in\{0,1\}^n\times\{0,1\}^n$; it has probability $p^{|x|}(1-p)^{n-|x|}2^{-n}$, where $|x|$ is the number of ones in $x$. An algorithm is described by the sets $T^1_n,T^0_n\subset\{0,1\}^n\times\{0,1\}^n$ ($n\ge0$) of observations after which it has stopped, with output $1$ or $0$ respectively. Thus $T^1_n\cap T^0_n=\emptyset$ and $T^\epsilon_n\times\{0,1\}^2\subset T^\epsilon_{n+1}$ for $\epsilon\in\{0,1\}$. Conversely, every family of sets with these two properties defines an algorithm: stop at the first $n$ with $(\omega_1,\dots,\omega_n)\in T^1_n\cup T^0_n$, and output $1$ on $T^1_n$ and $0$ on $T^0_n$. The number of rounds is denoted by $N$. The following is the fair-coin form of \cite[Result~3]{HNP} (due to \cite{NP} for the coin alone); \cite[p.~4]{HNP} indicates the change from (ii) to (ii$'$). We include a proof.
 
 \begin{proposition}\label{prop:result3}
-Let $D\subset[0,1]$ and $f\colon D\to[0,1]$.
+Let $S\subset[0,1]$ and $f\colon S\to[0,1]$.
 \begin{itemize}
-\item[(a)] If an algorithm as above outputs $1$ with probability $f(p)$ for every $p\in D$, then $g_n(p):=\Pb_p(N\le n,\ \text{output }1)$ and $h_n(p):=1-\Pb_p(N\le n,\ \text{output }0)$ are polynomials of the form \eqref{eq:gh} satisfying {\rm(i)}, {\rm(ii$'$)}, {\rm(iv)}, and {\rm(iii)} for $p\in D$, and $h_n(p)-g_n(p)=\Pb_p(N>n)$.
-\item[(b)] Conversely, let $g_n,h_n$ $(n\ge1)$ be of the form \eqref{eq:gh} and satisfy {\rm(i)}, {\rm(ii$'$)}, {\rm(iv)}, and suppose that $g_n(p)\le f(p)\le h_n(p)$ and $h_n(p)-g_n(p)\to0$ for all $p\in D$. Then there is an algorithm as above that outputs $1$ with probability $f(p)$ and satisfies $\Pb_p(N>n)=h_n(p)-g_n(p)$ for all $n\ge1$ and $p\in D$.
+\item[(a)] If an algorithm as above outputs $1$ with probability $f(p)$ for every $p\in S$, then $g_n(p):=\Pb_p(N\le n,\ \text{output }1)$ and $h_n(p):=1-\Pb_p(N\le n,\ \text{output }0)$ are polynomials of the form \eqref{eq:gh} satisfying {\rm(i)}, {\rm(ii$'$)}, {\rm(iv)}, and {\rm(iii)} for $p\in S$, and $h_n(p)-g_n(p)=\Pb_p(N>n)$.
+\item[(b)] Conversely, let $g_n,h_n$ $(n\ge1)$ be of the form \eqref{eq:gh} and satisfy {\rm(i)}, {\rm(ii$'$)}, {\rm(iv)}, and suppose that $g_n(p)\le f(p)\le h_n(p)$ and $h_n(p)-g_n(p)\to0$ for all $p\in S$. Then there is an algorithm as above that outputs $1$ with probability $f(p)$ and satisfies $\Pb_p(N>n)=h_n(p)-g_n(p)$ for all $n\ge1$ and $p\in S$.
 \end{itemize}
 \end{proposition}
 
@@ -198,19 +198,23 @@ For $T\subset\{0,1\}^n\times\{0,1\}^n$ and $x\in\{0,1\}^n$ let $T(x)=\{u:(x,u)\i
 \Pb_p\bigl((x,u)\in T\bigr)=\sum_{k=0}^nA_k\,p^k(1-p)^{n-k},\qquad A_k:=2^{-n}\sum_{|x|=k}\#T(x)\in2^{-n}\Z\cap\Bigl[0,\binom nk\Bigr].
 \end{equation}
 
-(a) By \eqref{eq:probT} applied to $T^1_n$ and $T^0_n$, the polynomial $g_n$ has the form \eqref{eq:gh} with $\binom nka(n,k)=2^{-n}\sum_{|x|=k}\#T^1_n(x)$, and, since $1=\sum_k\binom nkp^k(1-p)^{n-k}$, also $h_n$ has this form with $\binom nk(1-b(n,k))=2^{-n}\sum_{|x|=k}\#T^0_n(x)$. This gives (ii$'$), and (i) holds because $T^1_n(x)$ and $T^0_n(x)$ are disjoint subsets of $\{0,1\}^n$. Next, $g_n(p)\le\Pb_p(\text{output }1)=f(p)\le h_n(p)$, and $h_n(p)-g_n(p)=\Pb_p(N>n)$. For (iv), write $A(n,k)=\binom nka(n,k)$. Since $T^1_n\times\{0,1\}^2\subset T^1_{n+1}$, every $x'=(x,b)\in\{0,1\}^{n+1}$ satisfies $\#T^1_{n+1}(x')\ge2\,\#T^1_n(x)$. Summing over $|x'|=k$, that is, over $x'=(x,0)$ with $|x|=k$ and $x'=(x,1)$ with $|x|=k-1$, gives $A(n+1,k)\ge A(n,k)+A(n,k-1)$. By Lemma~\ref{lem:elev}(d) this means $g_n\preceq_{n+1}g_{n+1}$. In the same way $1-h_n\preceq_{n+1}1-h_{n+1}$, that is, $h_{n+1}\preceq_{n+1}h_n$. For $m<n$, chain these relations using Lemma~\ref{lem:elev}(b).
+(a) By \eqref{eq:probT} applied to $T^1_n$, the polynomial $g_n$ has the form \eqref{eq:gh} with
+\[
+\binom nka(n,k)=2^{-n}\sum_{|x|=k}\#T^1_n(x).
+\]
+Since $1=\sum_k\binom nkp^k(1-p)^{n-k}$, \eqref{eq:probT} applied to $T^0_n$ shows that $h_n$ also has this form, with $\binom nk(1-b(n,k))=2^{-n}\sum_{|x|=k}\#T^0_n(x)$. This gives (ii$'$), and (i) holds because $T^1_n(x)$ and $T^0_n(x)$ are disjoint subsets of $\{0,1\}^n$. Next, $g_n(p)\le\Pb_p(\text{output }1)=f(p)\le h_n(p)$, and $h_n(p)-g_n(p)=\Pb_p(N>n)$. For (iv), write $A(n,k)=\binom nka(n,k)$. Since $T^1_n\times\{0,1\}^2\subset T^1_{n+1}$, every $x'=(x,s)\in\{0,1\}^{n+1}$ satisfies $\#T^1_{n+1}(x')\ge2\,\#T^1_n(x)$. Summing over $|x'|=k$, that is, over $x'=(x,0)$ with $|x|=k$ and $x'=(x,1)$ with $|x|=k-1$, gives $A(n+1,k)\ge A(n,k)+A(n,k-1)$. By Lemma~\ref{lem:elev}(d) this means $g_n\preceq_{n+1}g_{n+1}$. In the same way $1-h_n\preceq_{n+1}1-h_{n+1}$, that is, $h_{n+1}\preceq_{n+1}h_n$. For $m<n$, chain these relations using Lemma~\ref{lem:elev}(b).
 
 (b) Let $A(n,k)=\binom nka(n,k)$ and $A'(n,k)=\binom nk(1-b(n,k))$ be the coefficients of $g_n$ and of $1-h_n$ in the basis $x^k(1-x)^{n-k}$, and put $A(0,0)=A'(0,0)=0$. By (i) and (ii$'$), $2^nA(n,k)$ and $2^nA'(n,k)$ are nonnegative integers with $A(n,k)+A'(n,k)\le\binom nk$. By (iv) and Lemma~\ref{lem:elev}(d) (and trivially for $n=0$),
 \[
 A(n+1,k)\ge A(n,k)+A(n,k-1),\qquad A'(n+1,k)\ge A'(n,k)+A'(n,k-1).
 \]
-We construct disjoint sets $T^1_n,T^0_n$ with $T^\epsilon_n\times\{0,1\}^2\subset T^\epsilon_{n+1}$, $\sum_{|x|=k}\#T^1_n(x)=2^nA(n,k)$ and $\sum_{|x|=k}\#T^0_n(x)=2^nA'(n,k)$, by induction on $n$, starting with $T^1_0=T^0_0=\emptyset$. Given $T^1_n,T^0_n$ and $x'=(x,b)\in\{0,1\}^{n+1}$, the sets $T^\epsilon_n(x)\times\{0,1\}$ ($\epsilon=0,1$) must be contained in $T^\epsilon_{n+1}(x')$; they are disjoint and have $2\#T^\epsilon_n(x)$ elements. Summed over $|x'|=k$, the number of remaining free elements of $\{0,1\}^{n+1}$ is
+We construct disjoint sets $T^1_n,T^0_n$ with $T^\epsilon_n\times\{0,1\}^2\subset T^\epsilon_{n+1}$, $\sum_{|x|=k}\#T^1_n(x)=2^nA(n,k)$ and $\sum_{|x|=k}\#T^0_n(x)=2^nA'(n,k)$, by induction on $n$, starting with $T^1_0=T^0_0=\emptyset$. Given $T^1_n,T^0_n$ and $x'=(x,s)\in\{0,1\}^{n+1}$, the sets $T^\epsilon_n(x)\times\{0,1\}$ ($\epsilon=0,1$) must be contained in $T^\epsilon_{n+1}(x')$; they are disjoint and have $2\#T^\epsilon_n(x)$ elements. Summed over $|x'|=k$, the number of remaining free elements of $\{0,1\}^{n+1}$ is
 \[
 F_k=2^{n+1}\Bigl[\binom{n+1}k-A(n,k)-A(n,k-1)-A'(n,k)-A'(n,k-1)\Bigr],
 \]
 and we must add $e^1_k=2^{n+1}[A(n+1,k)-A(n,k)-A(n,k-1)]\ge0$ of them to the sets $T^1_{n+1}(x')$ and $e^0_k=2^{n+1}[A'(n+1,k)-A'(n,k)-A'(n,k-1)]\ge0$ to the sets $T^0_{n+1}(x')$, $|x'|=k$. This can be done greedily, because $e^1_k+e^0_k\le F_k$ is equivalent to $A(n+1,k)+A'(n+1,k)\le\binom{n+1}k$. By \eqref{eq:probT}, $\Pb_p(T^1_n)=g_n(p)$ and $\Pb_p(T^0_n)=1-h_n(p)$.
 
-For the algorithm defined by these sets, $\{N\le n,\ \text{output }1\}=\{(\omega_1,\dots,\omega_n)\in T^1_n\}$. Indeed, if it stopped at $m\le n$ with output $1$, then the observations lie in $T^1_n$ by nestedness. If they lie in $T^1_n$, then it stopped at some $m\le n$, and not with output $0$, since otherwise they would lie in $T^0_n$. The same holds with $0$ in place of $1$. Hence $\Pb_p(N>n)=1-g_n(p)-(1-h_n(p))=h_n(p)-g_n(p)\to0$ for $p\in D$, so $N<\infty$ almost surely, and $\Pb_p(\text{output }1)=\lim_ng_n(p)=f(p)$ because $g_n(p)\le f(p)\le h_n(p)$.
+For the algorithm defined by these sets, $\{N\le n,\ \text{output }1\}=\{(\omega_1,\dots,\omega_n)\in T^1_n\}$. Indeed, if it stopped at $m\le n$ with output $1$, then the observations lie in $T^1_n$ by nestedness. If they lie in $T^1_n$, then it stopped at some $m\le n$, and not with output $0$, since otherwise they would lie in $T^0_n$. The same holds with $0$ in place of $1$. Hence $\Pb_p(N>n)=1-g_n(p)-(1-h_n(p))=h_n(p)-g_n(p)\to0$ for $p\in S$, so $N<\infty$ almost surely, and $\Pb_p(\text{output }1)=\lim_ng_n(p)=f(p)$ because $g_n(p)\le f(p)\le h_n(p)$.
 \end{proof}
 
 \section{Functions with a Zygmund derivative}\label{sec:zyg}
@@ -246,7 +250,7 @@ Consequently, if $f\in\Cs[0,1]$ and either $r\ge1$ or $f$ is bounded, then $f^{(
 \end{equation}
 If $d_1<Mt$, then $d_1\le\min\{Mt,2B\}\le(2BMt)^{1/2}$. If $d_1\ge Mt$, let $J_1=\lfloor d_1/(Mt)\rfloor\ge1$. If $J_1\le J_0$, then \eqref{eq:sumd} with $J=J_1$, together with $J_1Mt\le d_1$ and $J_1\ge d_1/(2Mt)$, gives $2B\ge J_1d_1/2\ge d_1^2/(4Mt)$, so $d_1\le(8BMt)^{1/2}$. If $J_1>J_0$, then \eqref{eq:sumd} with $J=J_0$, together with $J_0Mt\le d_1$ and $J_0\ge1/(4t)$, gives $2B\ge J_0d_1/2\ge d_1/(8t)$, so $d_1\le16Bt$.
 
-For the last statement apply (a)--(c) to $g=f^{(r)}$: if $r\ge1$, then $f^{(r)}$ is the derivative of the differentiable function $f^{(r-1)}$, and if $r=0$, then $g=f$ is bounded. Then $\omega^*(f^{(r)},h)\le Mh$ for all $h>0$ by (b).
+For the last statement apply (a)--(c) to $g=f^{(r)}$. Since $\omega^*(f^{(r)},h)=O(h)$ as $h\to0$, there are $M_0$ and $h_0$ with $\omega^*(f^{(r)},h)\le M_0h$ for $h<h_0$, and then the hypothesis holds: for $t<h_0$ let $h\downarrow t$. Moreover, if $r\ge1$, then $f^{(r)}$ is the derivative of the differentiable function $f^{(r-1)}$, and if $r=0$, then $g=f$ is bounded. Then $\omega^*(f^{(r)},h)\le Mh$ for all $h>0$ by (b).
 \end{proof}
 
 For a continuous $g$ and an interval $I=[c,d]\subset[0,1]$ with $c<d$, let $\sigma(I)=(g(d)-g(c))/(d-c)$ be the chord slope of $g$ over $I$, and let $\ell_I(y)=g(c)+\sigma(I)(y-c)$ be the chord.
@@ -428,14 +432,236 @@ As in (B), $|\lambda_{n,k}(R)|\le\Lambda_q\frac M{r!}(\frac32)^{q+1}\Delta^q$. F
 Since $r\ge1$ and $\Delta\le n^{-1/2}\le1$, every power of $\Delta$ that occurs is at most $\Delta\le n^{-1/2}$.
 \end{proof}
 
-%%CONTINUE%%
+\section{The barrier}\label{sec:barrier}
+
+For $\alpha>0$ and $\theta\ge1$ let
+\begin{equation}\label{eq:phi}
+\varphi_n(x):=\frac\theta{n^\alpha}+\Bigl(\frac{x(1-x)}n\Bigr)^{\alpha/2},\qquad x\in[0,1],\ n\ge1,
+\end{equation}
+which is the function in \cite[(47)]{HNP}. Clearly
+\begin{equation}\label{eq:phibounds}
+\Delta_n(x)^\alpha\le\varphi_n(x)\le(\theta+1)\,\Delta_n(x)^\alpha .
+\end{equation}
+The next lemma is inequality (49) of \cite{HNP}, proved in Step~5 there (pp.~22--24). That proof does not use $\alpha\notin\N$; we repeat it with explicit constants. Let
+\[
+\gamma:=\frac{2^{\alpha/2}-1}2,\quad\eta:=\frac{1-2^{-\alpha/2}}2,\quad C'_\alpha:=\frac\alpha2\Bigl|\frac\alpha2-1\Bigr|+\alpha,\quad c''_\alpha:=\max\{8^{2-\alpha/2},3^{\alpha/2-2}\},
+\]
+\[
+c_\alpha:=\max\{4,2C'_\alpha c''_\alpha\},\qquad K_*:=\frac{2c_\alpha}\eta,\qquad\theta_0(\alpha):=\max\Bigl\{1,\frac{2c_\alpha}\eta\Bigl(\frac{K_*}2\Bigr)^{\alpha/2}\Bigr\}.
+\]
+
+\begin{lemma}\label{lem:barrier}
+Let $\alpha>0$, $\theta\ge\theta_0(\alpha)$, $m\ge1$ and $0\le k\le2m$. Then
+\[
+\sum_{j=0}^mH_{2m,m}(k,j)\,\varphi_m(j/m)\ge(1+\gamma)\,\varphi_{2m}\bigl(k/(2m)\bigr).
+\]
+Equivalently, every degree-$2m$ Bernstein coefficient of $B_m\varphi_m$ is at least $1+\gamma$ times the corresponding coefficient of $B_{2m}\varphi_{2m}$. In particular, by \eqref{eq:phibounds}, the $k$-th degree-$2m$ coefficient of $B_m\varphi_m-B_{2m}\varphi_{2m}$ is at least $\gamma\,\Delta_{2m}(k/(2m))^\alpha$.
+\end{lemma}
+
+\begin{proof}
+Let $x=k/(2m)$, $\mu=\min\{x,1-x\}$, $\kappa=\min\{k,2m-k\}=2m\mu$ and $\Upsilon(y)=(y(1-y))^{\alpha/2}$, so that $\varphi_m(y)=\theta m^{-\alpha}+m^{-\alpha/2}\Upsilon(y)$. If $k\in\{0,2m\}$, then $H_{2m,m}(k,\cdot)$ is a point mass at $j=0$, respectively $j=m$, and the claim reads $\theta m^{-\alpha}\ge(1+\gamma)\theta(2m)^{-\alpha}$, which holds because $1+\gamma\le2^{\alpha/2}\le2^\alpha$.
+
+Let $1\le k\le2m-1$, let $j$ have the law $H_{2m,m}(k,\cdot)$ and let $T=j/m-x$. This law is invariant under $j\mapsto k-j$, so $T$ is symmetric about $0$. Since $0\le j\le k$ and $k-m\le j\le m$, we have $|T|\le\mu$. By the second expression in Lemma~\ref{lem:elev}(a), $j$ counts the marked items among $m$ items drawn from $2m$ items of which $k$ are marked, so $\E T^2=x(1-x)/(2m-1)$.
+
+\emph{Claim: $\frac12(\Upsilon(x+t)+\Upsilon(x-t))\ge\Upsilon(x)(1-c_\alpha t^2/\mu^2)$ for $0\le t\le\mu$.} By the symmetry $y\mapsto1-y$ we may assume $x\le1/2$, so that $\mu=x$. For $\mu/2<t\le\mu$ the right side is negative or zero because $c_\alpha\ge4$, and the left side is nonnegative. Let $0\le t\le\mu/2$. For $\xi\in[x-t,x+t]\subset[x/2,3x/2]\subset[x/2,3/4]$ we have $x(1-x)/8\le\xi(1-\xi)\le3x(1-x)$. With $u=\xi(1-\xi)\le1$,
+\[
+\Upsilon''(\xi)=\frac\alpha2\Bigl(\frac\alpha2-1\Bigr)u^{\alpha/2-2}(1-2\xi)^2-\alpha u^{\alpha/2-1},
+\]
+so $|\Upsilon''(\xi)|\le C'_\alpha u^{\alpha/2-2}\le C'_\alpha c''_\alpha(x(1-x))^{\alpha/2-2}\le4C'_\alpha c''_\alpha\Upsilon(x)/\mu^2$, using $x(1-x)\ge\mu/2$. Taylor's formula gives $\frac12(\Upsilon(x+t)+\Upsilon(x-t))-\Upsilon(x)\ge-\frac{t^2}2\cdot4C'_\alpha c''_\alpha\Upsilon(x)/\mu^2\ge-c_\alpha\Upsilon(x)t^2/\mu^2$.
+
+By the symmetry of $T$ and the claim,
+\[
+\E\Upsilon(j/m)=\E\tfrac12\bigl(\Upsilon(x+|T|)+\Upsilon(x-|T|)\bigr)\ge\Upsilon(x)\Bigl(1-c_\alpha\frac{\E T^2}{\mu^2}\Bigr)\ge\Upsilon(x)\Bigl(1-\frac{2c_\alpha}\kappa\Bigr),
+\]
+since $x(1-x)\le\mu$ gives $\E T^2/\mu^2\le1/((2m-1)\mu)=2m/((2m-1)\kappa)\le2/\kappa$. Since $1-(1+\gamma)2^{-\alpha}\ge1-(1+\gamma)2^{-\alpha/2}=\eta$, it follows that
+\[
+\E\varphi_m(j/m)-(1+\gamma)\varphi_{2m}(x)\ge\eta\theta m^{-\alpha}+m^{-\alpha/2}\Upsilon(x)\Bigl(\eta-\frac{2c_\alpha}\kappa\Bigr).
+\]
+If $\kappa\ge K_*$, both terms are nonnegative. If $\kappa<K_*$, then $\Upsilon(x)\le\mu^{\alpha/2}=(\kappa/(2m))^{\alpha/2}\le(K_*/(2m))^{\alpha/2}$ and $\kappa\ge1$, so the right side is at least $m^{-\alpha}\bigl(\eta\theta-2c_\alpha(K_*/2)^{\alpha/2}\bigr)\ge0$ because $\theta\ge\theta_0(\alpha)$.
+\end{proof}
+
+\begin{lemma}\label{lem:Bphi}
+Let $\alpha\ge1$, $\theta\ge1$ and $n\ge1$. Then $B_n\varphi_n(x)\le C_\varphi\Delta_n(x)^\alpha$ for $x\in[0,1]$, where $C_\varphi:=(\theta+1)2^{\alpha-1}(1+C_\alpha)$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:phibounds}, Lemma~\ref{lem:delta}(b) and the convexity of $t\mapsto t^\alpha$, $\varphi_n(k/n)\le(\theta+1)(\Delta_n(x)+|k/n-x|)^\alpha\le(\theta+1)2^{\alpha-1}(\Delta_n(x)^\alpha+|k/n-x|^\alpha)$. Sum against $p_{n,k}(x)$ and use \eqref{eq:binmom}.
+\end{proof}
+
+A lower bound $B_n\varphi_n\ge c\,\Delta_n^\alpha$ also holds, but it is not needed below: condition (iii) will follow from consistency and uniform convergence.
+
+\section{Proof of the main results}\label{sec:proof}
+
+Throughout this section $r\ge0$, $q=\alpha=r+1$, and $f$ is as in Theorem~\ref{thm:main}.
+
+\subsection*{Regularity and parameters}
+By Lemma~\ref{lem:zyg}, applied to $g=f^{(r)}$ (which is bounded if $r=0$, because $0<f<1$, and is a derivative if $r\ge1$), $f^{(r)}$ is bounded and continuous and $M=\|f\|_{\Cs}<\infty$. Thus $f\in C^r[0,1]$, $f$ is continuous, $f^{(r)}$ is $M$-Zygmund, $|f|\le1$, and $\delta>0$ by compactness. Fix
+\[
+\theta:=\theta_0(\alpha),\qquad\gamma:=\frac{2^{\alpha/2}-1}2,\qquad D:=\frac{C_BM}\gamma ,
+\]
+and let $n_0$ be the least power of $2$ with $n_0\ge\max\{16,4q\}$ and
+\begin{equation}\label{eq:n0}
+C_C\,n_0^{-1/2}\le\delta/4,\qquad D(\theta+1)\,n_0^{-\alpha/2}\le\delta/4 .
+\end{equation}
+Let $\mathcal L=\{n_02^\ell:\ell\ge0\}$. All these quantities depend only on $r$, $\delta$ and $M$. Note that $n_0\ge\nu_q$, so Proposition~\ref{prop:ABC} applies to every $n\in\mathcal L$.
+
+\begin{proposition}\label{prop:dyadic}
+For $n\in\mathcal L$ and $0\le k\le n$ let
+\[
+a(n,k)=\lambda_{n,k}(f)-D\varphi_n(k/n),\qquad b(n,k)=\lambda_{n,k}(f)+D\varphi_n(k/n),
+\]
+that is, $g_n=f_n-DB_n\varphi_n$ and $h_n=f_n+DB_n\varphi_n$ in \eqref{eq:gh}. Then for every $n\in\mathcal L$:
+\begin{itemize}
+\item[(a)] $\delta/2\le a(n,k)\le b(n,k)\le1-\delta/2$ for all $k$;
+\item[(b)] $g_n\preceq_{2n}g_{2n}$ and $h_{2n}\preceq_{2n}h_n$;
+\item[(c)] $g_n\le f\le h_n$ on $[0,1]$;
+\item[(d)] $h_n-g_n=2DB_n\varphi_n\le2DC_\varphi\Delta_n^\alpha$ on $[0,1]$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(a) By Proposition~\ref{prop:ABC}(C) and \eqref{eq:n0}, $|\lambda_{n,k}(f)-f(k/n)|\le\delta/4$, and $\delta\le f(k/n)\le1-\delta$. By \eqref{eq:phibounds}, Lemma~\ref{lem:delta}(a) and \eqref{eq:n0}, $0\le D\varphi_n(k/n)\le D(\theta+1)n^{-\alpha/2}\le\delta/4$.
+
+(b) By Lemma~\ref{lem:elev}(a), the $k$-th degree-$2n$ Bernstein coefficient of $g_{2n}-g_n$ is
+\[
+d_{2n,k}+D\Bigl[\sum_jH_{2n,n}(k,j)\varphi_n(j/n)-\varphi_{2n}\bigl(k/(2n)\bigr)\Bigr]\ge-C_BM\Delta_{2n}(k/2n)^\alpha+D\gamma\Delta_{2n}(k/2n)^\alpha=0,
+\]
+with $d_{2n,k}$ as in Proposition~\ref{prop:ABC}(B) (with $m=n$); we used Proposition~\ref{prop:ABC}(B) and Lemma~\ref{lem:barrier}. For $h_n-h_{2n}$ the term $d_{2n,k}$ enters with the opposite sign, and the same bound applies.
+
+(d) This is Lemma~\ref{lem:Bphi}.
+
+(c) Let $N=n2^\ell\in\mathcal L$. By (b) and Lemma~\ref{lem:elev}(b), $g_n\le g_N$ on $[0,1]$. By Proposition~\ref{prop:ABC}(A), (d) and Lemma~\ref{lem:delta}(a), $|g_N-f|\le|f_N-f|+DB_N\varphi_N\le(C_AM+DC_\varphi)N^{-\alpha/2}\to0$ as $\ell\to\infty$. Hence $g_n\le f$. Similarly $h_n\ge f$.
+\end{proof}
+
+\begin{lemma}[filling all degrees; cf.~{\cite[Lemma~9]{HNP}}]\label{lem:fill}
+For $n<n_0$ let $a(n,k)=0$ and $b(n,k)=1$, so that $g_n=0$ and $h_n=1$. For $n\ge n_0$ let $n'$ be the largest element of $\mathcal L$ with $n'\le n$, and let $g_n$, $h_n$ be the polynomials $g_{n'}$, $h_{n'}$ of Proposition~\ref{prop:dyadic} written in degree $n$, that is, $a(n,\cdot)=E_{n'\to n}a(n',\cdot)$ and $b(n,\cdot)=E_{n'\to n}b(n',\cdot)$. Then {\rm(i)}, {\rm(iii)}, {\rm(iv)} hold for all $n\ge1$ and $m<n$, and $h_n-g_n\le C'\Delta_n^\alpha$ on $[0,1]$ for all $n\ge1$, where $C':=\max\{n_0^\alpha,2^{\alpha+1}DC_\varphi\}$.
+\end{lemma}
+
+\begin{proof}
+(i) For $n\ge n_0$, the numbers $a(n,k)$ and $b(n,k)$ are averages of $a(n',\cdot)$ and $b(n',\cdot)$ with the same weights $H_{n,n'}(k,\cdot)$, so (i) follows from Proposition~\ref{prop:dyadic}(a); for $n<n_0$ it is trivial. (iii) For $n\ge n_0$ use Proposition~\ref{prop:dyadic}(c), and for $n<n_0$ use $0<f<1$. (iv) Let $m<n$. If $n<n_0$, then $g_m=g_n$ and $h_m=h_n$. If $m<n_0\le n$, then $g_n-g_m=g_n$ has the nonnegative Bernstein coefficients $a(n,k)$, and $h_m-h_n=1-h_n=\sum_k(1-b(n,k))p_{n,k}\in\Bp_n$. If $n_0\le m<n$, then $m'\le n'$. If $m'=n'$, then $g_m=g_n$ and $h_m=h_n$ as polynomials. Otherwise $n'=2^im'$ with $i\ge1$, and
+\[
+g_n-g_m=g_{n'}-g_{m'}=\sum_{t=1}^i\bigl(g_{2^tm'}-g_{2^{t-1}m'}\bigr)\in\Bp_{n'}\subset\Bp_n
+\]
+by Proposition~\ref{prop:dyadic}(b) and Lemma~\ref{lem:elev}(b); similarly $h_m-h_n\in\Bp_n$.
+
+For $n<n_0$, $h_n-g_n=1\le(n_0/n)^\alpha\le n_0^\alpha\Delta_n^\alpha$ by Lemma~\ref{lem:delta}(a). For $n\ge n_0$ we have $n'\le n<2n'$, so Proposition~\ref{prop:dyadic}(d) and Lemma~\ref{lem:delta}(c) give $h_n-g_n=h_{n'}-g_{n'}\le2DC_\varphi\Delta_{n'}^\alpha\le2^{\alpha+1}DC_\varphi\Delta_n^\alpha$.
+\end{proof}
+
+\begin{lemma}[rounding; cf.~{\cite[p.~4]{HNP}}]\label{lem:round}
+Let $g_n,h_n$ $(n\ge1)$ of the form \eqref{eq:gh} satisfy {\rm(i)}, {\rm(iii)} and {\rm(iv)}. Let $A(n,k)=\binom nka(n,k)$ and $B(n,k)=\binom nkb(n,k)$, and define $\tilde g_n$, $\tilde h_n$ by \eqref{eq:gh} with
+\[
+\binom nk\tilde a(n,k)=\tilde A(n,k):=2^{-n}\lfloor2^nA(n,k)\rfloor,\qquad\binom nk\tilde b(n,k)=\tilde B(n,k):=2^{-n}\lceil2^nB(n,k)\rceil .
+\]
+Then $\tilde g_n,\tilde h_n$ satisfy {\rm(i)}, {\rm(ii$'$)}, {\rm(iii)}, {\rm(iv)}, and $\tilde h_n-\tilde g_n\le h_n-g_n+2^{1-n}$ on $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+(ii$'$) holds by construction. (i) follows from $0\le\tilde A\le A\le B\le\tilde B\le\binom nk$, where the last inequality holds because $\binom nk$ is an integer. (iii) holds because $\tilde g_n\le g_n\le f\le h_n\le\tilde h_n$, since the coefficients only decrease, respectively increase, and $x^k(1-x)^{n-k}\ge0$. (iv) By Lemma~\ref{lem:elev}(d), $g_n\preceq_{n+1}g_{n+1}$ means $A(n+1,k)\ge A(n,k)+A(n,k-1)$. Since $2^{n+1}(\tilde A(n,k)+\tilde A(n,k-1))$ is an integer and $\tilde A\le A$,
+\[
+\tilde A(n+1,k)=2^{-n-1}\lfloor2^{n+1}A(n+1,k)\rfloor\ge2^{-n-1}\bigl\lfloor2^{n+1}\bigl(\tilde A(n,k)+\tilde A(n,k-1)\bigr)\bigr\rfloor=\tilde A(n,k)+\tilde A(n,k-1),
+\]
+so $\tilde g_n\preceq_{n+1}\tilde g_{n+1}$. In the same way, with ceilings, $\tilde h_{n+1}\preceq_{n+1}\tilde h_n$. For $m<n$ chain the consecutive relations, using Lemma~\ref{lem:elev}(b). Finally $g_n-\tilde g_n=\sum_k(A-\tilde A)x^k(1-x)^{n-k}\le2^{-n}\sum_kx^k(1-x)^{n-k}\le2^{-n}$, and likewise $\tilde h_n-h_n\le2^{-n}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Continuity of $f$, $M<\infty$ and $\delta>0$ were shown above. Lemmas~\ref{lem:fill} and~\ref{lem:round} give polynomials $\tilde g_n,\tilde h_n$ of the form \eqref{eq:gh} satisfying (i), (ii$'$), (iii) and (iv). Let $c_\alpha':=\sup_{n\ge1}2^{1-n}n^\alpha$. By Lemma~\ref{lem:delta}(a), $2^{1-n}\le c'_\alpha n^{-\alpha}\le c'_\alpha\Delta_n^\alpha$, hence
+\[
+\tilde h_n-\tilde g_n\le(C'+c'_\alpha)\Delta_n^\alpha=:C\Delta_n^\alpha .
+\]
+The constants $\Lambda_q$, $C_\beta$, $C_A$, $C_B$, $C_C$, $K_r(M)$, $\theta_0(\alpha)$, $\gamma$, $C_\varphi$, $D$, $n_0$, $C'$ and $c'_\alpha$ depend only on $r$, $\delta$ and $M$. Since $\tilde h_n-\tilde g_n\to0$ on $[0,1]$, Proposition~\ref{prop:result3}(b) with $S=[0,1]$ gives the algorithm, with $\Pb_p(N>n)=\tilde h_n(p)-\tilde g_n(p)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:char}]
+(a)$\Rightarrow$(b) is Theorem~\ref{thm:main}. (b)$\Rightarrow$(c) follows from Proposition~\ref{prop:result3}(b) with $S=[0,1]$, since the algorithm obtained there satisfies $\Pb_p(N>n)=h_n(p)-g_n(p)$. (c)$\Rightarrow$(b) is Proposition~\ref{prop:result3}(a). (b)$\Rightarrow$(a) is \cite[Theorem~13]{HNP}: its hypothesis is (b) for a function $f\colon[0,1]\to(0,1)$; its proof shows that $f$ is $r$ times differentiable, with $f^{(r)}$ continuous; and its conclusion is that $|f^{(r)}(x+t)-2f^{(r)}(x)+f^{(r)}(x-t)|=O(t)$ uniformly for $0\le x-t<x+t\le1$, that is, $\omega^*(f^{(r)},h)=O(h)$.
+\end{proof}
+
+\begin{remark}[consecutive degrees]\label{rem:consecutive}
+The proof imposes consistency only between the degrees $n$ and $2n$ of $\mathcal L$, and fills in the other degrees by exact elevation. With a fixed $D$, consistency of $g_n=f_n-DB_n\varphi_n$ between consecutive degrees fails already for $r=0$. Let $0<c\le1/4$ and $f(y)=1/2+c|y-1/2|$; then $f$ is $2c$-Zygmund and $f_n=B_nf$. For odd $n=2m-1$, by Lemma~\ref{lem:elev}(a) the $m$-th degree-$(n+1)$ Bernstein coefficient of $f_{n+1}-f_n$ is
+\[
+f(1/2)-\tfrac12\bigl(f((m-1)/n)+f(m/n)\bigr)=-\frac c{2n},
+\]
+while the $m$-th coefficient of $B_n\varphi_n-B_{n+1}\varphi_{n+1}$ is $\varphi_n(m/n)-\varphi_{n+1}(1/2)$. For $\alpha=1$ this equals $\theta/(n(n+1))+(1+o(1))/(4n^{3/2})$. Consistency of $g_n$ at this coefficient therefore requires $D\ge(2c+o(1))\sqrt n$. The exact values in Section~\ref{sec:computations} show this growth. This is why, as in \cite{NP} and \cite{HNP}, consistency is first established along a geometric sequence of degrees.
+\end{remark}
+
+\section{Remarks and computations}\label{sec:remarks}
+
+\begin{remark}[the Bernstein operator for $r=1$]\label{rem:bn}
+Let $0<c\le1$ and $f(y)=\frac12+c\,u^2\log|u|$ with $u=y-\frac12$ (and $f(\frac12)=\frac12$). Then $0<f<1$, because $|u^2\log|u||\le(\log2)/4$ for $|u|\le1/2$. Moreover $f'=c(2u\log|u|+u)$ is Zygmund: the second differences of $\phi(u)=u\log|u|$ satisfy $\phi(u+t)-2\phi(u)+\phi(u-t)=t\,[\phi(v+1)-2\phi(v)+\phi(v-1)]$ with $v=u/t$, and the bracket is a bounded function of $v$. Thus $f\in C^{2*}[0,1]$, and Theorem~\ref{thm:main} applies with $\alpha=2$. However, for $n\ge4$,
+\[
+\bigl|B_nf(\tfrac12)-f(\tfrac12)\bigr|\ge\frac c{32}\cdot\frac{\log n}n=\frac c8\,\log n\cdot\Delta_n(\tfrac12)^2 .
+\]
+Indeed, let $X$ be binomial with parameters $n$ and $\frac12$, and $U=X/n-\frac12$. Then $f(\frac12)-B_nf(\frac12)=c\,\E[U^2\log(1/|U|)]$, and every term is nonnegative because $|U|\le\frac12$. On the event $\{|U|\le n^{-1/4}\}$ we have $\log(1/|U|)\ge\frac14\log n$. Since $\E U^2=\frac1{4n}$ and $\E U^4\le\frac3{16n^2}$,
+\[
+\E\bigl[U^2;\,|U|>n^{-1/4}\bigr]\le n^{1/2}\,\E U^4\le\frac1{8n}\qquad(n\ge3).
+\]
+Hence $\E[U^2\log(1/|U|)]\ge\frac14\log n\,(\frac1{4n}-\frac1{8n})$, and $\Delta_n(\frac12)^2=\frac1{4n}$ for $n\ge4$. So the Bernstein operator itself does not give the rate $\Delta_n^2$ when $r=1$, which is why Section~\ref{sec:qi} uses a non-positive quasi-interpolant. We have not examined other positive operators.
+\end{remark}
+
+\begin{remark}[constants]
+The constants of the proof are far from optimal. For instance $\theta_0(1)\approx1.5\cdot10^4$ and $\Lambda_3=58753$, whereas in the computations below $\theta=1$ and $D\le5.43$ suffice for all degrees up to $1024$.
+\end{remark}
+
+\subsection{Computations}\label{sec:computations}
+The following checks use exact rational arithmetic only (integers and fractions in Python). No floating-point number enters any comparison; floats are used only to print ratios. The scripts \texttt{bfexact.py}, \texttt{check\_lemmas.py} and \texttt{check\_factory.py} and their outputs accompany this paper in the directory \texttt{code}. They are evidence only and are not used in the proofs.
+
+\emph{Test functions.} Let $\psi(y)=\{y\}(1-\{y\})(\frac12-\{y\})$, where $\{y\}$ is the fractional part of $y$. Then $\psi$ is $1$-periodic and continuously differentiable, $\psi'$ is Lipschitz with constant $3$, and $|\psi|\le1/(12\sqrt3)$. Let $g(y)=\sum_{j=0}^{29}2^{-j}\psi(2^jy)$. The second differences of the $j$-th term are at most $\min\{3\cdot2^jt^2,\,2^{-j}/(3\sqrt3)\}$. Using the first bound for $2^j\le1/t$ and the second otherwise shows that $g$ is $M_G$-Zygmund with $M_G=6+2/(3\sqrt3)<32/5$, for any number of terms. Let $G_0=g$ and $G_r(y)=\sum_j2^{-j(r+1)}\psi_r(2^jy)$, where $\psi_0=\psi$, $\psi_1(y)=\{y\}^2(1-\{y\})^2/4$ and $\psi_2(y)=\lfloor y\rfloor/120+(\{y\}^3/3-\{y\}^4/2+\{y\}^5/5)/4$; then $G_r^{(r)}=g$. The functions
+\[
+f_{(0)}=\tfrac12+G_0,\qquad f_{(1)}=\tfrac12+4G_1,\qquad f_{(2)}=\tfrac7{20}+16G_2
+\]
+satisfy the hypotheses of Theorem~\ref{thm:main} with $r=0,1,2$, $M\le\frac{32}5\cdot1,\ \frac{32}5\cdot4,\ \frac{32}5\cdot16$ and $\delta\ge0.35$.
+
+\emph{Lemmas} (\texttt{check\_lemmas.txt}). The following were verified exactly.
+\begin{itemize}
+\item Lemma~\ref{lem:elev}(a),(c): exactness of elevation on random rational polynomials, and both expressions for $H_{n,m}$.
+\item Lemma~\ref{lem:mu}: formula \eqref{eq:muformula} against the formula in its proof, the values of $\mu_{n,0},\dots,\mu_{n,3}$, and the bound \eqref{eq:mubound}, in $20804$ cases with $j\le8$ and $n\le256$. The largest observed values of $|\mu_{n,j}(k)|/\Delta_n(k/n)^j$ for $j=2,\dots,8$ are $1.33$, $2.00$, $7.20$, $19.9$, $52.1$, $144$, $538$, against the bounds $4$, $24$, $192$, $1920$, $23040$, $322560$, $5160960$.
+\item Lemma~\ref{lem:qi}(R) for $q\le4$ and $n\le128$. The largest values of $\sum_i|w_{k,i}|$ are $1$, $133.4$, $5013$, $158939$, against $\Lambda_q=1$, $513$, $58753$, $8926550$ for $q=1,\dots,4$.
+\item Lemma~\ref{lem:K1} for $f=G_r$, $r=0,1,2$, with $M=32/5$: $3035$ cases for each $r$, with $\Delta=2^{-2},\dots,2^{-24}$ and $|y-x|/\Delta$ between $2^{-12}$ and $2^{12}$. The largest ratio of the two sides of \eqref{eq:K1} is $0.043$, $0.013$, $0.0064$. Without the chord term (that is, for the Taylor polynomial $T_r$ of degree $r$ at $x=0$), the ratio $|G_r(y)-T_r(y)|/(\frac M{r!}y^{r+1})$ at $y=2^{-m}$ grows linearly in $m$, from $0.03$ at $m=2$ to $1.85$, $0.95$, $0.65$ at $m=26$ for $r=0,1,2$.
+\item Lemma~\ref{lem:barrier} for $\alpha=1,2,3,4$ and $\theta=\lceil\theta_0(\alpha)\rceil+1$, for all $k$ and $m\le96$ and $m\in\{128,192,256\}$, with directed rational rounding of the square roots ($10563$ inequalities for each $\alpha$). With $\theta=1$ the inequality fails only for $\alpha=1$, $m=1$; for $m\ge16$ the smallest ratios of the two sides are $1.46$, $2.01$, $2.82$, $3.92$, against $1+\gamma=1.21$, $1.5$, $1.91$, $2.5$.
+\item Remark~\ref{rem:consecutive} with $c=1/4$ and $\theta=1$. The coefficient equals $-c/(2n)$ exactly. For $n=15$, $63$, $255$, $1023$, $4095$, $16383$ the required $D$ is at least $1.04$, $2.70$, $6.43$, $14.2$, $30.1$, $62.1$, that is, $0.26\sqrt{n+1}$ rising to $0.49\sqrt{n+1}$. The dyadic defect $\max_k|d_{2m,k}|/\Delta_{2m}(k/2m)$ stays below $0.2$ for $m\le512$.
+\item Remark~\ref{rem:bn}, for $f=G_1$ at $x=\frac12$. For $n=2^4,\dots,2^{11}$, the ratio $(B_nf-f)(\frac12)/\Delta_n(\frac12)^2$ grows by about $0.11$ per doubling of $n$, from $0.03$ to $0.73$. The ratio $(f_n-f)(\frac12)/\Delta_n(\frac12)^2$ for the quasi-interpolant stays between $0.04$ and $0.18$.
+\end{itemize}
+
+\emph{End-to-end construction} (\texttt{check\_factory\_r0.txt}, \texttt{\_r1.txt}, \texttt{\_r2.txt}). For each $f_{(r)}$ we carried out the construction of Section~\ref{sec:proof} with $\theta=1$, the steps $h_{n,k}$ equal to the largest power of $2$ not exceeding $\Delta_n(k/n)/2$, the dyadic levels $n=16,32,\dots,1024$, filling by elevation, and the rounding of Lemma~\ref{lem:round}. The constant $D$ was taken as $1.25$ times the largest value needed at the computed levels, rounded up, instead of $C_BM/\gamma$. For $\alpha$ odd, $\varphi_n(k/n)$ was replaced by a rational upper bound with error less than $2^{-200}$, and all conditions were verified for the family actually computed. For all $n\le1024$ and all $k$ we verified (i), (ii$'$) and the consecutive consistency of the rounded family, and condition (iii) at the $13$ points $0$, $1$, $\frac12$, $\frac13$, $\frac23$, $\frac17$, $\frac3{10}$, $\frac5{16}$, $\frac1{97}$, $\frac{96}{97}$, $2^{-10}$, $1-2^{-10}$, $2^{-16}$. For the unrounded family at the dyadic levels we also verified (i), the dyadic consistency and (iii) at these points. In total about $1.6$ million exact inequalities were checked for each $r$, and all of them hold. Table~\ref{tab:factory} summarizes the results. The defect ratio and the barrier increment are those of Proposition~\ref{prop:ABC}(B) and Lemma~\ref{lem:barrier} at the dyadic levels $32\le n\le1024$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$r$ & $M\le$ & $D$ & $n_0$ & $\max\frac{|d_{n,k}|}{\Delta_n^\alpha}$ & $\min_k\frac{\text{barrier increment}}{\varphi_n(k/n)}$ & $\max\frac{h_n-g_n}{\Delta_n^\alpha}$, all $n$ & same, dyadic $n$\\
+\midrule
+$0$ & $6.4$ & $1.07$ & $16$ & $0.50$ & $0.448$ ($\gamma=0.207$) & $6.14$ & $3.79$\\
+$1$ & $25.6$ & $5.43$ & $16$ & $4.40$ & $1.006$ ($\gamma=0.5$) & $65.0$ & $21.7$\\
+$2$ & $102.4$ & $3.25$ & $16$ & $17.0$ & $1.822$ ($\gamma=0.914$) & $82.7$ & $15.4$\\
+\bottomrule
+\end{tabular}
+\caption{The construction of Section~\ref{sec:proof} for $f_{(0)},f_{(1)},f_{(2)}$, computed exactly up to degree $1024$. The last two columns are maxima over the $13$ test points and over $16\le n\le1024$, respectively over the dyadic $n$, for the rounded family. The largest values occur at the ends $n=2^\ell-1$ of the blocks, where the factor $2^\alpha$ of Lemma~\ref{lem:fill} appears.}
+\label{tab:factory}
+\end{table}
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
 
 \begin{thebibliography}{KKLS}
 
+\bibitem[DL]{DL} R.~A.~DeVore and G.~G.~Lorentz, \emph{Constructive Approximation}, Grundlehren der mathematischen Wissenschaften 303, Berlin, 1993.
+
 \bibitem[HNP]{HNP} O.~Holtz, F.~Nazarov and Y.~Peres, \emph{New coins from old, smoothly}, Constr. Approx. \textbf{33} (2011), no.~3, 331--363; arXiv:0808.1936v3.
+
+\bibitem[Ho]{Ho} W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), no.~301, 13--30.
+
+\bibitem[KKLS]{KKLS} J.~Koskela, T.~Karvonen, K.~{\L}atuszy\'nski and D.~Span\`o, \emph{A debiased Bernoulli factory and unbiased estimation of a probability}, preprint, arXiv:2510.01941v2, 2026.
+
+\bibitem[KO]{KO} M.~S.~Keane and G.~L.~O'Brien, \emph{A Bernoulli factory}, ACM Trans. Model. Comput. Simul. \textbf{4} (1994), no.~2, 213--219.
+
+\bibitem[Lo]{Lo} G.~G.~Lorentz, \emph{The degree of approximation by polynomials with positive coefficients}, Math. Ann. \textbf{151} (1963), 239--251.
+
+\bibitem[Mac]{Mac} I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford Mathematical Monographs, Oxford, 1995.
+
+\bibitem[NP]{NP} {\c S}.~Nacu and Y.~Peres, \emph{Fast simulation of new coins from old}, Ann. Appl. Probab. \textbf{15} (2005), no.~1A, 93--115.
+
+\bibitem[Oc]{Oc} P.~Occil, \emph{Open questions on the Bernoulli factory problem}, online notes, version of 5 December 2026.
+
+\bibitem[Ta]{Ta} J.~Taylor, \emph{Dice enterprises and polynomial approximation: uniform query tails}, unrefereed preprint, arXiv:2610.38964, 2026.
 
 \end{thebibliography}
 

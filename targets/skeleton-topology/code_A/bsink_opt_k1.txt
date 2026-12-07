@@ -1,0 +1,3 @@
+start 0: U_nn = -1.3506 (start -1.4697), sink distance to s 2.196
+start 1: U_nn = -0.5151 (start -1.4477), sink distance to s 1.706
+start 2: U_nn = -0.9120 (start -1.3545), sink distance to s 1.678

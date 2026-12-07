@@ -1,6 +1,6 @@
 # NOTE — skeleton-topology (P037-Q6 = N068; twin P067-Q12)
 
-Status line: locked note, first version (note-writer = constructor A); references and ledger updated 01:15 UTC.
+Status line: locked note, first version (note-writer = constructor A); references and ledger updated 01:38 UTC.
 Nothing below is audited.
 
 ## 1. Source (verbatim)
@@ -99,5 +99,5 @@ subgraph of an occurring patch occurs) and loses the information "each face is o
 | C1' | loop saddle $\iff$ isthmus of $K$; degree-1 vertex $\iff$ loop saddle with zero-free bulb | [proved] (cA §1.2–1.3) |
 | C2 | patches satisfy (T1),(T2); `lem:bridge`(ii) is a consequence of (T1)–(T2) | [proved] / definitional |
 | C3 | soft realisation principle (S2) | [proved modulo routine continuous dependence] (cA §4.1) |
-| C4 | loop saddles: reduced to a Neumann "hot-spot" lemma (zero-free case: exact equivalence up to a corner gap); excluded for radially monotone bulbs; never seen numerically | [proved reduction] / [proved partial] / [numerical]; UNDECIDED |
+| C4 | loop saddles: reduced to a Neumann "hot-spot" lemma (zero-free case: exact equivalence up to a corner gap); excluded for radially monotone bulbs; never seen numerically | [reduction proved modulo routine points: extension near $a_0$, trapping disc, a Melnikov sign (cA §3.3, §3.5)] / [proved partial] / [numerical]; UNDECIDED |
 | C5 | every admissible isthmus-free configuration occurs with positive probability | [conjecture]; realised: loop of $K$, double edge, $\ge N$-gons, all finite patches of the square tiling and of the honeycomb (the last two modulo a numerical "no extra critical points" check) |

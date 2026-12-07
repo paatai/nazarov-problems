@@ -2,7 +2,7 @@
 
 Author: Curated by Paata Ivanisvili.
 
-Version 3 (§5bis new: Lemma PV, Lemma CC, P6, P7, splitting lemma S; §5ter new: Lemmas W, RF, Theorem M; §5quater new: Proposition P8; §6 reformulations and gap; §7 numerics). Notation as in `NOTE.md` §2: $\mathcal E_n$, active frequencies, spread $\Lambda=\Lambda(P)$, $I=[0,1]$,
+Version 3 (§5bis new: Lemma PV, Lemma CC, P6, P7, splitting lemma S; §5ter new: Lemmas W, RF, Theorem M; §5quater new: Propositions P8, P9, P10; §6 reformulations and gap; §7 numerics). Notation as in `NOTE.md` §2: $\mathcal E_n$, active frequencies, spread $\Lambda=\Lambda(P)$, $I=[0,1]$,
 $x=|E|$, and
 $$L(\varepsilon):=\log\frac{1+\sqrt\varepsilon}{1-\sqrt\varepsilon}=2\,\mathrm{artanh}\sqrt\varepsilon=\mathrm{arcosh}\frac{1+\varepsilon}{1-\varepsilon},\qquad\rho_x=e^{L(x)} .$$
 Mechanism assigned to A: reduction to the polynomial-like regime (Hadamard factorization in a *local window* around the maximum
@@ -23,14 +23,18 @@ point + the sharp measurable Remez inequality for algebraic polynomials), plus a
 | RF | Relative freezing: $k$ groups of frequencies across gaps $\gamma\ge C_k(n+\max\sigma_g)$; off a set of measure $2|E|+O_k((n+\sum\sigma_g)/\gamma)$ every group is $\le\Gamma_k\sup_{I\setminus E}|P|$ | [proved] (§5ter) |
 | M | **Any fixed number $m$ of polynomial-like clusters at arbitrary positions**, measurable $E$: Q6 with some $B_m(0+)=0$, $\epsilon_n=O_m(1)$ | [proved] (§5ter) |
 | P8 | Lattice-centred clusters, **any number**: $P(t)=\Phi(Dt,t)$, $\Phi(\theta,s)=\sum_{j<m}e^{ij\theta}h_j(s)$, $m-1\le\kappa(n-1)$, with bounded slow Lipschitz ratio $\sup|\partial_s\Phi|\le L_0\max|\Phi|$: Q6 for all $D$ with $B=O(x^{1/6})$, $\epsilon_n=\log2$; covers $A(e^{iDt})+tB(e^{iDt})$ and $A(e^{iDt})+B(e^{iD't})$, $|D'-D|\le\frac1{m-1}$ | [proved] (§5quater; instance (c) modulo a standard multiplier bound) |
+| P9 | **Any number of bounded-size clusters on a lattice**: $P=\sum_{j<m}e^{ijDt}h_j$, $h_j\in\mathcal E_{s_0}$ with frequencies in $[0,\Lambda_0]$, $m-1\le\kappa(n-1)$, **all $D$**, measurable $E$: $B=O(x^{1/6})$, $\epsilon_n=\frac12\log n+O_{s_0}(1)$, valid for $s_0\lesssim\log(1/x)$ | [proved] (§5quater) |
+| P10 | Same for bounded-size clusters at **arbitrary real positions** $\omega_g$ with comparable gaps (min gap $\gamma$, spread $\le\kappa'(k-1)\gamma$), every $\gamma$ (Montgomery–Vaughan in place of exact orthogonality) | [proved] (§5quater; condensed, needs audit) |
 | E | Q6 $\Leftrightarrow$ $L^2$ concentration bound $\int_{I\setminus F}|P|^2\ge e^{-\varphi(|F|)n-o(n)}\int_I|P|^2$, $\varphi(0+)=0$ (Nazarov's remark (i) on an interval) | [proved, given Erdélyi's Nikolskii inequality] (§6.1) |
 | L0 | $\|P\|_{L^0(I)}\le e^{6.76(n-1)x/(1-x)}\|P\|_{L^0(I\setminus E)}$ (geometric means) — does not imply Q6 | [proved] (§6.2) |
-| G | Remaining gap: measurable $E$ with many components and $\Lambda|E|\gtrsim n$, frequencies in unboundedly many groups (non-periodic; on a lattice, an unbounded slow Lipschitz ratio); see §6.4 | [to prove] |
+| G | Remaining gap: measurable $E$ with many components and $\Lambda|E|\gtrsim n$, frequencies in unboundedly many groups (non-periodic): unboundedly many clusters of size $\gg\log(1/|E|)$ at an intermediate gap scale, or multi-scale arrangements; see §6.4 | [to prove] |
 
 What T1/C1/T2 say about a counterexample: it must have $\Lambda(P)|E|\ge c\,n$ (spread at least of order $n/|E|$); with P4/P5
 (conditional) also $E$ must have unboundedly many components as $|E|\to0$; with P3, $P$ must not be periodic of period $\le1$; with Theorem M,
 its frequencies must not fit into any bounded number of polynomial-like clusters: the number of clusters must tend to infinity as $|E|\to0$.
-With P8, if the clusters are centred on a lattice $D\mathbb Z$ (densely, $m-1\le\kappa(n-1)$), then the slow Lipschitz ratio must be unbounded.
+With P9 and P10, at every scale at which the frequencies form unboundedly many clusters with comparable gaps, the clusters must be large:
+size $\gtrsim c\log(1/|E|)$. So a counterexample needs many large clusters, or a genuinely multi-scale arrangement in which no scale has comparable
+gaps and no bounded set of large gaps splits the frequencies (Theorem M).
 
 ## 1. Tools (exact statements)
 **(R) Remez inequality** (E. J. Remez, 1936; see Borwein–Erdélyi, *Polynomials and Polynomial Inequalities*, GTM 161, Springer
@@ -310,7 +314,7 @@ needs $\gamma$ exponentially large; for non-lattice $\omega_g$ it is a special c
 Lipschitz ratio, P8 in §5quater avoids freezing: it uses the exact period of the fast phase instead.)
 (c) Combined with C1, a counterexample to Q6 must have frequencies that do not fit into any bounded number of polynomial-like clusters as $|E|\to0$.
 
-## 5quater. Unboundedly many clusters on a lattice: the envelope argument (Proposition P8) [proved — new in v3, needs audit]
+## 5quater. Unboundedly many clusters (Propositions P8, P9, P10) [proved — new in v3, needs audit]
 
 Here the number of clusters is unrestricted, but the fast frequencies lie on a lattice $D\mathbb Z$. Write $P(t)=\Phi(Dt,t)$ with
 $$\Phi(\theta,s)=\sum_{j=0}^{m-1}e^{ij\theta}h_j(s),\qquad h_j(s)=\sum_{\lambda\in\Sigma_j}c_{j\lambda}e^{i\lambda s},\quad\Sigma_j\subset[0,\sigma]\ \text{finite},$$
@@ -349,11 +353,61 @@ $P$ is $\le(m-1)D+\sigma\le16\pi L_0(\kappa+1)(n-1)$ and C1 applies directly.)
   by Poisson summation, uniformly in $\tau$. Hence $L\le\max\{1,\frac1\pi\|\hat\psi\|_{L^1}\}$, an absolute constant (not computed).
   [proved, modulo this standard multiplier bound]
 
-*What P8 does not cover.* (i) An unbounded slow Lipschitz ratio, e.g. $h_j=a_j+b_je^{i\lambda_js}$ with $\lambda_j\in[0,1]$ irregular in $j$. Then
-$\partial_s\Phi$ is a rough Fourier multiplier of $\Phi$, and $L$ may grow with $m$ (I have not decided how fast). Such $P$ are open when $Dx\gtrsim1$
-and $L\sqrt x\gtrsim1$. (ii) Sparse lattices ($m\gg n$), where the window step (3) would need Nazarov's theorem on $\mathbb T$ (conditional, as in P3).
-(iii) Non-lattice fast frequencies. With no exact period, step (2) fails: the fast phase vector $(e^{i\omega_gt})_g$ does not sweep its orbit
-closure within a short window.
+*What P8 does not cover.* An unbounded slow Lipschitz ratio, e.g. $h_j=a_j+b_je^{i\lambda_js}$ with $\lambda_j\in[0,1]$ irregular in $j$. Then
+$\partial_s\Phi$ is a rough Fourier multiplier of $\Phi$, and in general only $L=O(m)$ is available. P9 below handles this case in $L^2$ when the
+clusters have bounded size.
+
+**Proposition P9 (bounded-size clusters on a lattice, any number, any $D$) [proved — new in v3, needs audit].** Fix $s_0\ge1$, $\Lambda_0\ge0$, $\kappa>0$.
+Let $P(t)=\sum_{j=0}^{m-1}e^{ijDt}h_j(t)$ with $h_j\in\mathcal E_{s_0}$ having frequencies in $[0,\Lambda_0]$ ($h_j\equiv0$ allowed), $n\ge2$ active
+frequencies, $m-1\le\kappa(n-1)$. Put $N:=\sqrt2(2A_N)^{s_0-1}$, $C_2:=N^2$. Then there are $D_0=D_0(s_0,\Lambda_0)$ and $x_9=x_9(s_0,\Lambda_0,\kappa)>0$ such that
+for **every** $D>0$, every measurable $E\subset I$ with $|E|\le x\le x_9$:
+$$\sup_I|P|\le\sqrt{2mC_2}\;e^{B_9(x)(n-1)}\sup_{I\setminus E}|P|,\qquad B_9(x)=7.2\max\bigl\{(2\pi(\kappa+1)\sqrt x)^{1/3},((\kappa D_0+\Lambda_0)x)^{1/3}\bigr\}.$$
+So $\epsilon_n=\frac12\log n+O(1)$, and $B_9(x)=7.2(2\pi(\kappa+1))^{1/3}x^{1/6}$ for small $x$.
+
+*Two one-cluster inequalities* (for $f\in\mathcal E_{s_0}$ with frequencies in $[0,\Lambda_0]$):
+- (Nik) $\sup_I|f|\le N\|f\|_{L^2(I)}$. Let $\lambda=(2A_N)^{-(s_0-1)}$ and $F=\{|f|\le\lambda\sup_I|f|\}$. If $|F|>\frac12$, (NT) gives
+  $\sup_I|f|<(2A_N)^{s_0-1}\lambda\sup_I|f|$, which is absurd. So $|I\setminus F|\ge\frac12$, and $\|f\|_2^2\ge\frac12\lambda^2\sup|f|^2$.
+- (Mar) $\sup_I|f'|\le M_0\sup_I|f|$ with $M_0:=K_0+2N_0^2e^{K_0}$, where $K_0=13.6(s_0-1)+3.81\Lambda_0$ and $N_0=s_0-1+\Lambda_0/\pi$. Factor
+  $f=gQ$ as in Lemma RF (a): $g=Ce^{\beta z}R$ is zero-free on $I$ with $|g'/g|\le K_0$, and $\deg Q\le N_0$. Then $|g'Q|\le K_0|f|$. Also
+  $|gQ'|(t)\le|g(t)|\,2N_0^2|Q(t_1)|$ (Markov on $I$, with $|Q(t_1)|=\sup_I|Q|$) $\le2N_0^2e^{K_0}|f(t_1)|$, since $|g(t)/g(t_1)|\le e^{K_0}$.
+
+*Proof of P9.* Write $h(s)=(h_j(s))_j$, $H=\int_I\|h\|^2$, $\beta_j=\sup_I|h_j'|$. By (Nik) and (Mar),
+$\|\beta\|^2\le M_0^2C_2H=:C_1H$ and $\sup_s\|h(s)\|^2\le\sum_j\sup|h_j|^2\le C_2H$.
+*Period Parseval.* Let $W=[a,a+T]$, $T=2\pi/D$. Write $P=F+\Delta$ on $W$ with $F=\sum_jh_j(a)e^{ijDt}$ and $\Delta=\sum_j\delta_je^{ijDt}$, where $\delta_j=h_j-h_j(a)$, so
+$|\delta_j(t)|\le(t-a)\beta_j$ and $|\delta_j'|\le\beta_j$. Then $\int_W|F|^2=T\|h(a)\|^2$ exactly. In $\|\Delta\|_{L^2(W)}^2$ the diagonal is $\le T^3\|\beta\|^2/3$. Each
+off-diagonal term is integrated by parts with the antiderivative $e^{i(j-j')Dt}/(i(j-j')D)$, which takes equal values at $a$ and $a+T$, and
+$\delta(a)=0$. The boundary sum and the remaining integrand are bilinear forms with kernel $1/(j-j')$, so Hilbert's inequality ($\le\pi\|u\|\|v\|$)
+bounds them by $\frac\pi DT^2\|\beta\|^2$ and $\frac1D\int_0^T2\pi u\|\beta\|^2du=\frac\pi DT^2\|\beta\|^2$. Since $\frac{2\pi}D=T$, $\|\Delta\|^2_{L^2(W)}\le\frac43T^3\|\beta\|^2$, and therefore
+$\bigl|\int_W|P|^2-T\|h(a)\|^2\bigr|\le2.31T^2\|h(a)\|\|\beta\|+1.34T^3\|\beta\|^2$. Also $|T\|h(a)\|^2-\int_W\|h\|^2|\le T^2\sup|\frac d{ds}\|h\|^2|\le2T^2\sup\|h\|\|\beta\|$.
+With $T\le\frac14$: $|\int_W|P|^2-\int_W\|h\|^2|\le c_4T^2H$, where $c_4:=5C_2M_0^2$.
+*Good periods.* Take the disjoint full periods $W_i=[iT,(i+1)T]\subset I$. Call $W_i$ good if $|E\cap W_i|\le\eta T$, $\eta=\sqrt x$, and let $G$ be their union.
+Then $|I\setminus G|\le x/\eta+T$, so
+$$\int_G|P|^2\ge\int_G\|h\|^2-c_4TH\ge H\bigl(1-C_2(\sqrt x+T)-c_4T\bigr)\ge\tfrac12H\qquad(\text{if }D\ge D_0:=\max\{\Lambda_0,8\pi(1+C_2+c_4)\},\ \sqrt x\le\tfrac1{4C_2}).$$
+By C1 on each good period (spread $\times T\le2\pi(\kappa+1)(n-1)$ as in P8 (3), using $\Lambda_0\le D$),
+$\int_G|P|^2\le e^{14.4u(n-1)}\sup_{I\setminus E}|P|^2$ with $u=(2\pi(\kappa+1)\sqrt x)^{1/3}$.
+Finally $\sup_I|P|\le\sup_t\sum_j|h_j(t)|\le\sqrt m\sup_t\|h(t)\|\le\sqrt{mC_2H}\le\sqrt{2mC_2}\,e^{7.2u(n-1)}\sup_{I\setminus E}|P|$.
+For $D<D_0$ the spread of $P$ is $\le(\kappa D_0+\Lambda_0)(n-1)$, and C1 applies. $\square$
+
+*Remarks.* (a) P9 needs $\sqrt x\le1/(4C_2)=\frac18(2A_N)^{-2(s_0-1)}$, so it allows cluster sizes up to $s_0\approx c\log(1/x)$. With Erdélyi's
+Nikolskii inequality (N) in place of (Nik), $C_2=(\pi s_0/2)^2$, and sizes up to $\approx x^{-1/4}$ are allowed; but $D_0$ still grows like $e^{O(s_0+\Lambda_0)}$
+through (Mar).
+
+**Proposition P10 (dense bounded-size clusters at arbitrary real positions) [proved — condensed write-up of P9's proof; needs audit].**
+Let $P=\sum_{g=1}^ke^{i\omega_gt}h_g(t)$ with $h_g\in\mathcal E_{s_0}$ having frequencies in $[0,\Lambda_0]$, real $\omega_1<\dots<\omega_k$ with gaps $\ge\gamma$, and
+$\omega_k-\omega_1\le\kappa'(k-1)\gamma$. Then the conclusion of P9 holds, with $m$ replaced by $k$, the constant $\sqrt{2mC_2}$ replaced by $\sqrt{2.5kC_2}$,
+$2\pi(\kappa+1)$ replaced by $15\pi(\kappa'+1)$, and $D$ replaced by $\gamma$. *Changes to the proof:*
+- Use windows of length $T=15\pi/\gamma$.
+- In place of exact orthogonality, the Montgomery–Vaughan mean value theorem ($\int_0^T|\sum a_ge^{i\omega_gt}|^2=\sum|a_g|^2(T+3\pi\theta_g/\gamma)$,
+  $|\theta_g|\le1$) gives $0.8T\|h(a)\|^2\le\int_W|F|^2\le1.2T\|h(a)\|^2$.
+- In place of Hilbert's inequality, their generalized Hilbert inequality ($|\sum_{g\ne g'}a_g\bar a_{g'}/(\omega_g-\omega_{g'})|\le\frac{3\pi}{2\gamma}\|a\|^2$; by polarization
+  and scaling the bilinear form is $\le\frac{6\pi}\gamma\|u\|\|v\|$).
+- The boundary term at $a+T$ no longer matches the one at $a$, but $\delta(a)=0$ still kills the latter. The off-diagonal part is then
+  $\le\frac{7.5\pi}\gamma T^2\|\beta\|^2=\frac12T^3\|\beta\|^2$, so $\|\Delta\|^2_{L^2(W)}\le0.84T^3\|\beta\|^2$ and $\int_W|P|^2\ge0.8\int_W\|h\|^2-3.61T^2M_0C_2H$.
+- Hence $\int_G|P|^2\ge0.4H$ once $C_2|I\setminus G|\le\frac14$ and $3.61TM_0C_2\le0.2$.
+- The window spread is $\le(\kappa'(k-1)\gamma+\Lambda_0)T\le15\pi(\kappa'+1)(n-1)$ for $\gamma\ge\Lambda_0$. For $\gamma<\gamma_0$, C1 applies to the whole of $P$.
+
+P9 is the lattice case of P10 (up to constants and the density hypothesis). So **any configuration of bounded-size clusters with comparable
+gaps satisfies Q6**, for every value of the common gap scale.
 
 ## 6. Reformulations, the $L^0$ remark, failed routes, and the remaining gap
 
@@ -418,7 +472,8 @@ mean $1$, sup $2^{n-1}$; yet its Q6 loss is only $\approx(n-1)\pi^2x^2/8$.
 **What remains.** By C1 (pointwise form, see below), P3, P4/P5 (conditional) and Theorem M, a counterexample family ($\sup_{I\setminus E}|P|\le e^{-cn}\sup_I|P|$,
 $c$ fixed, $|E|\to0$) must have: $\Lambda(P)|E|\ge(c/7.2)^3(n-1)$; $E$ with unboundedly many components; $P$ not periodic of period $\le1$; frequencies
 not contained in any bounded number of polynomial-like clusters (and, by Lemma RF, not splitting into boundedly many groups across gaps
-$\gg n+\text{spreads}$ with Q6 for each group); if its clusters are centred densely on a lattice, an unbounded slow Lipschitz ratio (P8);
+$\gg n+\text{spreads}$ with Q6 for each group); at every scale with comparable gaps, cluster sizes $\gtrsim\log(1/|E|)$ (P9, P10), and on a
+dense lattice an unbounded slow Lipschitz ratio (P8);
 and — by C1 rescaled to any
 window $K\ni t_*$, $K\subset I$ (spread $\Lambda|K|$, relative measure $x_K=|E\cap K|/|K|$; for $\Lambda|K|\le n-1$ one has $u\le x_K^{1/3}$) — $E$ must have
 relative density $x_K\ge\min\{\frac18,(c/7.2)^3\}$ in **every** window $K\ni t_*$ with $\Lambda|K|\le n-1$, where $t_*$ is a maximum point.
@@ -433,11 +488,17 @@ it separates, so Lemma RF cannot split off a bounded number of groups).
 *Lattice-centred clusters* are settled by P8 (§5quater) when they are dense on the lattice ($m-1\le\kappa(n-1)$) and the slow Lipschitz ratio $L$
 is bounded. Examples are
 $A(e^{iDt})+tB(e^{iDt})$, which an earlier draft wrongly listed here as open, and $A(e^{iDt})+B(e^{iD't})$ with $|D'-D|\le\frac1{m-1}$.
-*A concrete open instance:*
-$$P(t)=\sum_{j<m}e^{ijDt}\bigl(a_j+b_je^{i\lambda_jt}\bigr),\qquad\lambda_j\in[0,1]\ \text{irregular in }j,\quad n=2m,$$
-in the range $Dx\gtrsim1$ (C1 fails) and $L\sqrt x\gtrsim1$ (P8 fails). P8's argument needs the envelope $\max_\theta|\Phi(\theta,s)|$ to stay
-near its maximum on an $s$-interval of length $\gg\sqrt x$. Here the multiplier $\lambda_j$ is rough, and $\Phi$ may peak on a much shorter $s$-interval.
-For non-lattice fast frequencies with unboundedly many clusters, nothing beyond C1 and Theorem M is known to me.
+With bounded cluster sizes (any slow parts, any $D$) they are settled by P9; this includes $\sum_{j<m}e^{ijDt}(a_j+b_je^{i\lambda_jt})$ with
+irregular $\lambda_j\in[0,1]$.
+*A concrete open instance:* **many large clusters on a lattice**,
+$$P(t)=\sum_{j<m}e^{ijDt}h_j(t),\qquad h_j\in\mathcal E_s\ \text{with frequencies in }[0,\kappa s],\quad s\asymp m\asymp\sqrt n,$$
+with $s\gg\log(1/x)$ and $s/x\ll D\ll e^{Cs}$. Here C1 (which needs $D\lesssim s/x$), Theorem M (bounded $m$) and P9 (which needs $s\lesssim\log(1/x)$ and
+$D\ge e^{O(s)}$) all fail. In P9 the loss enters through the Nikolskii and Markov constants of a single cluster, $e^{O(s)}$; with polynomial
+constants one would still need $C_2|I\setminus G|\ll1$, i.e. an $L^2$ concentration bound for the slow vector $h$ that is uniform in $s$.
+P10 removes the lattice assumption for bounded sizes, so the same instance with $\omega_j$ at arbitrary positions with comparable gaps is open
+exactly when the clusters are large. Hierarchical arrangements are also open: unboundedly many super-clusters separated by gaps $\gg$ their
+widths, each made of unboundedly many small clusters. There P10 applies inside a super-cluster but not across super-clusters, whose size is
+unbounded, and Theorem M needs boundedly many super-clusters.
 - For $D\to\infty$ with $E$ *fixed*, Lemma M holds with the polynomial-like rate: the phases $(\omega_ct)_c$ wind fast, so on every
   neighbourhood of a density point of $I\setminus E$ the sup of $|P|$ tends to $\sup_\phi|\sum_ce^{i\phi_c}q_c(t)|$ over the closure of the phase
   orbit, and for each fixed phase vector $t\mapsto\sum_ce^{i\phi_c}q_c(t)$ is polynomial-like (frequencies in $[0,\kappa(n-1)]$), so T2 applies.
@@ -447,8 +508,9 @@ For non-lattice fast frequencies with unboundedly many clusters, nothing beyond 
   each slow factor (F6 shows that some use of continuity across fibres $t_0+\frac{2\pi}D\mathbb Z$ is unavoidable).
 - For unboundedly many groups the missing ingredient is a *complete* Turán lemma ($e^{o(k)}$ loss) at the fast scale, for $k$-term sums with
   $\gamma$-separated frequencies on windows of Ingham length $\asymp1/\gamma$, combined with relative freezing at a cost polynomial (not
-  exponential) in $1/\epsilon_0$. For lattice-centred clusters an alternative is to replace P8's Lipschitz step (1) by a Remez inequality for the
-  envelope $s\mapsto\max_\theta|\Phi(\theta,s)|$ that is uniform in the roughness of the slow spectra. Configurations with many comparable clusters
+  exponential) in $1/\epsilon_0$. For lattice-centred clusters, P9 reduces the problem to the slow vector $h(s)=(h_j(s))_j$. What is missing
+  there is a bound $\int_{I\setminus G}\|h\|^2\le\frac12\int_I\|h\|^2$ for $|I\setminus G|$ small, with errors relative to the local mass, uniform in the
+  cluster size. Configurations with many comparable clusters
   are also where a counterexample, if any, should be sought (numerics §7, including three lattice clusters, found none).
 
 ## 7. Numerics [numerical] (evidence only; `code_A/search.py`, `code_A/explore.py`, `code_A/explore3.py`; outputs `code_A/explore_out.txt`, `code_A/explore3_out.txt`)

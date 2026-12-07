@@ -95,8 +95,8 @@ Regime-restricted versions: $\mathcal M_n(x;\kappa)$, $\beta(x;\kappa)$ = same w
 - Q6-5 [numerical] convex-optimisation search for frequency sets beating $\log\rho_x$ at small $x$.
 
 ## 7. Ledger update (constructor A, v3; details and proofs in `constructor_A.md`; nothing here has been audited)
-(This ledger refines §4(d). Inside the hard core, Theorem M settles any bounded number of polynomial-like clusters, and P8 settles dense
-lattice-centred clusters with a bounded slow Lipschitz ratio.)
+(This ledger refines §4(d). Inside the hard core, Theorem M settles any bounded number of polynomial-like clusters. P8 settles dense
+lattice-centred clusters with a bounded slow Lipschitz ratio. P9 and P10 settle any number of bounded-size clusters with comparable gaps.)
 - Q6-1 → **T1/C1 [proved]**: local-window bound; on $\{\Lambda\le K(n-1)\}$, $B_K(x)=7.2\max\{\sqrt x,(Kx)^{1/3}\}$, $\epsilon_n=0$. Every
   counterexample needs $\Lambda(P)|E|\ge(c/7.2)^3(n-1)$, and $E$ of relative density $\ge\min\{\frac18,(c/7.2)^3\}$ in every window $K\ni t_*$ with $\Lambda|K|\le n-1$.
 - Q6-2 → **T2 [proved]**: $\lim_{\kappa\to0}\limsup_n\frac1{n-1}\log\mathcal M_n(x;\kappa)=\log\rho_x$ (measurable $E$, polynomial-like regime).
@@ -113,6 +113,13 @@ lattice-centred clusters with a bounded slow Lipschitz ratio.)
   $\Phi(\theta,s)=\sum_{j<m}e^{ij\theta}h_j(s)$, $m-1\le\kappa(n-1)$. If $\sup|\partial_s\Phi|\le L_0\max|\Phi|$, then Q6 holds for all $D$ with $B=O_{\kappa,L_0}(x^{1/6})$ and $\epsilon_n=\log2$
   (one full period inside the region where the envelope is near its maximum, plus C1 on that period). This covers $A(e^{iDt})+tB(e^{iDt})$ ($L_0=2$),
   common inner gaps, polynomial slow parts, and $A(e^{iDt})+B(e^{iD't})$ with $|D'-D|\le\frac1{m-1}$ (the last modulo a standard multiplier bound).
+- **P9 [proved]** (§5quater; $L^2$ form): **any number of bounded-size clusters on a lattice, all $D$**. Take $P=\sum_{j<m}e^{ijDt}h_j$ with
+  $h_j\in\mathcal E_{s_0}$, frequencies in $[0,\Lambda_0]$, $m-1\le\kappa(n-1)$. Then Q6 holds with $B=O(x^{1/6})$ and $\epsilon_n=\frac12\log n+O_{s_0}(1)$, for
+  $s_0\lesssim\log(1/x)$. Ingredients: exact orthogonality over one period, Hilbert's inequality for the slow cross terms, a Turán-based Nikolskii
+  inequality and a Markov inequality for one cluster, and C1 on good periods.
+- **P10 [proved; condensed]**: the same for bounded-size clusters at arbitrary real positions with comparable gaps (min gap $\gamma$, spread
+  $\le\kappa'(k-1)\gamma$), for every $\gamma$. It replaces orthogonality and Hilbert's inequality by the Montgomery–Vaughan mean value theorem and their
+  generalized Hilbert inequality.
 - **P4/P5 [conditional on Zhang's preprint]**: $E$ an interval: $B=8\sqrt{2x/(1-x)}$ ($4L(x)$ at an end); $E$ a union of $\le m$ intervals: $B_m=8\sqrt3(4x)^{1/(2m)}$.
 - **E [proved, given Erdélyi's Nikolskii inequality]**: Q6 $\Leftrightarrow$ the $L^2$ concentration bound on an interval (Nazarov's remark (i)).
 - **L0 [proved, elementary]**: geometric-mean version with $B=6.76\,x/(1-x)$; does not imply Q6.
@@ -120,8 +127,9 @@ lattice-centred clusters with a bounded slow Lipschitz ratio.)
   (end) intervals; ratios exceed $T_{n-1}(\frac{1+x}{1-x})$ only through far outliers, by $\le15.1\%$ (at $n=6$, $x=0.01$). Three lattice clusters
   ($n=6,8$, $x=0.01$): ratios $\le0.962\,T$; at large gaps the optimiser uses fast-scale combs, still $25$–$35\%$ below $T$.
 - **Open (remaining gap):** unboundedly many clusters at mutually comparable separations (no gap dominating the spreads it separates), measurable $E$
-  with $\Lambda|E|\gtrsim n$, non-periodic $P$, and (for lattice fast frequencies) an unbounded slow Lipschitz ratio. A concrete instance is
-  $P(t)=\sum_{j<m}e^{ijDt}(a_j+b_je^{i\lambda_jt})$ with $\lambda_j\in[0,1]$ irregular in $j$, $Dx\gtrsim1$, $L\sqrt x\gtrsim1$.
-  ($A(e^{iDt})+tB(e^{iDt})$, proposed earlier as open, is settled by P8.) Equivalently (Prop. E), the gap is the $L^2$ concentration bound in that regime.
-  Missing ingredient: a complete Turán lemma at the fast (Ingham) scale compatible with relative freezing, or, on lattices, a Remez inequality
-  for the envelope $\max_\theta|\Phi(\theta,s)|$ that is uniform in the roughness of the slow spectra.
+  with $\Lambda|E|\gtrsim n$, non-periodic $P$. At any scale with comparable gaps, clusters must have size $\gtrsim\log(1/x)$ (P9, P10); otherwise the
+  arrangement must be multi-scale (unboundedly many super-clusters across large gaps). A concrete instance is
+  $P=\sum_{j<m}e^{ijDt}h_j$ with polynomial-like $h_j\in\mathcal E_s$, $s\asymp m\asymp\sqrt n$, $s\gg\log(1/x)$, $s/x\ll D\ll e^{Cs}$.
+  ($A(e^{iDt})+tB(e^{iDt})$ and two-term clusters with irregular gaps, proposed earlier as open, are settled by P8 and P9.) Equivalently (Prop. E),
+  the gap is the $L^2$ concentration bound in that regime. Missing ingredient: a complete Turán lemma at the fast (Ingham) scale compatible with
+  relative freezing, or, on lattices, an $L^2$ concentration bound for the slow vector $(h_j(s))_j$ that is uniform in the cluster size.

@@ -3,12 +3,12 @@
   [1] Lemma 2.1: degree elevation is exact on polynomials, hypergeometric identity, dual formula for y^i.
   [2] Lemma 4.1: two formulas for mu_{n,j}(k) agree; mu_0 = 1, mu_1 = 0, closed forms of mu_2, mu_3;
       the bound |mu_{n,j}(k)| <= 2^(j-1) j! Delta_n(k/n)^j for n >= 2(j-1), checked on squares.
-  [3] Lemma 5.1(R): lambda_{n,k}(y^d) = C(k,d)/C(n,d) for d <= q; norms of the functionals versus Lambda_q.
-  [4] Lemma 3.4 (log-free local approximation) for f = G_r, f^(r) = g, M = 32/5; and the logarithmic
+  [3] Lemma 5.2(R): lambda_{n,k}(y^d) = C(k,d)/C(n,d) for d <= q; norms of the functionals versus Lambda_q.
+  [4] Lemma 3.3 (log-free local approximation) for f = G_r, f^(r) = g, M = 32/5; and the logarithmic
       growth of the naive Taylor remainder at x = 0.
   [5] Lemma 6.1 (barrier): sum_j H_{2m,m}(k,j) phi_m(j/m) >= (1+gamma) phi_{2m}(k/2m), with directed
       rational rounding of the square roots (rigorous), alpha = 1..4, theta = 1 and theta = ceil(theta_0)+1.
-  [6] Remark 7.3: consecutive-degree consistency fails for f = 1/2 + |y-1/2|/4 (r = 0, f_n = B_n f),
+  [6] Remark 7.4: consecutive-degree consistency fails for f = 1/2 + |y-1/2|/4 (r = 0, f_n = B_n f),
       while the dyadic defect stays O(Delta).
   [7] Remark 8.1: for r = 1 the Bernstein operator loses a logarithm at x = 1/2 (f = G_1), the
       quasi-interpolant does not.
@@ -87,7 +87,7 @@ for n in ns:
                 worst[j] = max(worst[j], rat)
                 if n == 256:
                     at256[j] = max(at256[j], rat)
-print(f"formula (4.2) == dual formula, mu_0 = 1, mu_1 = 0, mu_2 = -x(1-x)/(n-1), mu_3 = 2x(1-x)(1-2x)/((n-1)(n-2)):"
+print(f"formula (4.3) == dual formula, mu_0 = 1, mu_1 = 0, mu_2 = -x(1-x)/(n-1), mu_3 = 2x(1-x)(1-2x)/((n-1)(n-2)):"
       f" exact, n in 1..64,100,127,128,255,256, all k, j <= min(8,n)")
 print(f"bound mu^2 <= (2^(j-1) j!)^2 Delta^(2j) for n >= 2(j-1): {nchk} exact checks, all passed")
 print("  j : 2^(j-1) j! | max |mu|/Delta^j over these n | at n = 256")
@@ -95,7 +95,7 @@ for j in range(2, JM + 1):
     print(f"  {j} : {2 ** (j - 1) * factorial(j):7d} | {worst[j]:9.3f} | {at256[j]:9.3f}")
 
 # ----------------------------------------------------------------------------------------------
-section("3 Lemma 5.1: reproduction (R) and the norm (Lambda)")
+section("3 Lemma 5.2: reproduction (R) and the norm (Lambda)")
 for q in (1, 2, 3, 4):
     L = lag(q)
     A = [sum(abs(L[i][j]) for i in range(q + 1)) for j in range(q + 1)]
@@ -115,7 +115,7 @@ for q in (1, 2, 3, 4):
     assert mx <= Lam
 
 # ----------------------------------------------------------------------------------------------
-section("4 Lemma 3.4 (log-free local approximation), f = G_r, f^(r) = g, M = 32/5")
+section("4 Lemma 3.3 (log-free local approximation), f = G_r, f^(r) = g, M = 32/5")
 
 
 def taylor_P(r, x, Dl):
@@ -151,7 +151,7 @@ for r in (0, 1, 2):
             for y in ys:
                 R = G(r, y) - P(y)
                 bound = M_G / factorial(r) * Dl ** (r + 1) * (1 + abs(y - x) / Dl) ** (r + 2)
-                assert abs(R) <= bound, ("Lemma 3.4 fails", r, x, Dl, y)
+                assert abs(R) <= bound, ("Lemma 3.3 fails", r, x, Dl, y)
                 nck += 1
                 worst = max(worst, float(abs(R) / bound))
     print(f"r = {r}: |f(y) - P_(x,Delta)(y)| <= (M/r!) Delta^(r+1) (1+|y-x|/Delta)^(r+2): {nck} exact checks passed;"
@@ -238,7 +238,7 @@ for alpha in (1, 2, 3, 4):
               flush=True)
 
 # ----------------------------------------------------------------------------------------------
-section("6 Remark 7.3: consecutive versus dyadic consistency, f = 1/2 + |y-1/2|/4, f_n = B_n f, alpha = 1")
+section("6 Remark 7.4: consecutive versus dyadic consistency, f = 1/2 + |y-1/2|/4, f_n = B_n f, alpha = 1")
 c = Fr(1, 4)
 
 

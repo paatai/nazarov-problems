@@ -37,7 +37,9 @@ PAUSED).
 
 ## Sixth wave (launched 15:47 PT; constructors time-boxed ~3 h, incremental saving)
 - exp-sum-zeros (P004-Q1 / N125, zeros of exponential sums in discs of radius δl): bc-940708a2…
-- turan-small-sets (W001-Q6 / N234, Turán with exponent B(|E|)n, B(0+) = 0): bc-a7e7e10b…
+- turan-small-sets (W001-Q6 / N234, Turán with exponent B(|E|)n, B(0+) = 0): constructor A done (17:38 PT), question not settled; partial claims
+  (window bound C1 and the sharp rate log((1+√x)/(1−√x)) for spread o(n); any fixed number of polynomial-like clusters; bounded-size clusters with
+  comparable gaps; sup form ⇔ L² form). Hostile (bc-59013287…), blind A (bc-0548e987…: C1, T2, E) and blind B (bc-33e6a9d8…: M, P9, P10) running.
 - skeleton-topology (P037-Q6 / N068, finite configurations of the GEF skeleton): bc-3baa8bf9…
 - bernoulli-factory (P047-Q1 / N185): SOLVED (16:49 PT): HNP Conjecture 34 VERIFIED (all r ≥ 0; fair-coin reading). Paper writer running (bc-f6f60ebf…).
 - zygmund-union (P005-Q3 / N132, quantitative Zygmund theorem for a union of two spectra): constructor A done (17:01 PT), question not settled;
