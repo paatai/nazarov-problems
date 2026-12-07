@@ -21,7 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16).
 
 ## Papers in progress
-- bernoulli-factory (N185): paper written (14 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (18:13, 18:24 PT); reviser running (bc-fae7e035…).
+- bernoulli-factory (N185): paper written (14 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (18:13, 18:24 PT); revisions applied (18:41 PT); re-reviews running.
 - zygmund-union (N132): writer running (bc-256d86c9…).
 
 ## Fourth wave (launched 09:10 PT) — closed
