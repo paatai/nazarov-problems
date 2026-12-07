@@ -67,14 +67,17 @@ F3 (Remark 3.5 and the paragraph before it: "at most", corrected logarithm, Voor
 F5 (Lemma 4.2: both sides entire, vanishing on ℝ^{2n}; McSwiggen (1.2)); F6 (after Thm. 6.1: Hermite–Genocchi, B-splines,
 Carlson, Mazanti–Boussaada–Niculescu); F7 (no later improvement of Hayman's Theorem 7 found, §1.2); F8 (known disc bounds
 and Rahman–Stankiewicz in §1.2); F9 (§8.1: j_{(n−1)/2,1} for the two-point spectrum, π(n−1) for equispaced real nodes).
+The revisions requested by the two paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`) are listed in `REVISIONS.md`.
 
 ## References
 Twenty items. Checked against the sources (kept in `/tmp`, not in the repository): [Ha] Hayman 1973, Theorem 7 (max{0.025,
 0.15n^{-1/2}}), Theorem A (Tijdeman) and p. 118; [KY] Theorem 2, (1.10a)–(1.10c), §3.3 with Voorhoeve's bound (3.4), §3.4
-(Chebyshev excess question); [RS] title, volume, pages, and that Theorem 7 of [Ha] is not improved; [McS] (1.2), (1.3);
-[MM] Lemma 16, Theorem 15 and its proof (constants 6/N on U(N), 2/N on SU(N), Hilbert–Schmidt metric), Corollary 17
-(exp(−Nt²/(12L²))), appendix conventions; [Na1] Russian text against `catalog/papers/P004.md`, DOI from `NOTE.md`; [Na2]
-archived `paper.tex`: Lemma 1.3, (1.2), §4.1, Lemma 4.2 and its proof (lines 4642–4677), lines 4773–4792; [DLMF] 10.9.4,
+(Chebyshev excess question); [RS] title, volume, pages, and Theorem 6′ (pp. 166–167), which inserted into Hayman's
+deduction of Theorem 7 [Ha, p. 130] gives (√5−1)/(4e√10) > 0.0359 in place of 0.025 (RS do not discuss Theorem 7;
+checked during the revision, see `REVISIONS.md`); [McS] (1.2), (1.3), and the issue "no. 3–4" (the publisher lists
+Vol. 67, No. 3/4; Crossref lists issue 3); [MM] Lemma 16, Theorem 15 and its proof (constants 6/N on U(N), 2/N on SU(N),
+Hilbert–Schmidt metric), Corollary 17 (exp(−Nt²/(12L²))), appendix conventions; [Na1] Russian text against
+`catalog/papers/P004.md`, DOI from `NOTE.md`; [Na2] archived `paper.tex`: Lemma 1.3, (1.2), §4.1, Lemma 4.2 and its proof (lines 4642–4677), lines 4773–4792; [DLMF] 10.9.4,
 10.21.40; [Fr] arXiv metadata (cited neutrally as an unrefereed preprint). Cited only through secondary sources: [Ti] (via
 [Ha]), [Vo] (via [KY]), [Le] Theorem 5.3 (via [MM]). Bibliographic data of [Ca], [dB], [HC], [IZ], [La], [MBN], [Ro], [Tu]
 not re-checked against the originals.
@@ -83,10 +86,11 @@ not re-checked against the originals.
 `code/`: `concentration_constants.py`, `contour_constants.py`, `saddle_margin.py`, `sun_constants.py`,
 `turan_constants.py` (interval arithmetic, mpmath.iv) and `evidence_checks.py` (floating point, fixed seed; evidence only),
 each with its `.txt` output. All rerun on the final numbering (exit code 0); every constant quoted in the paper matches
-the outputs. Total size 60 KB.
+the outputs. Rerun again after the revision, unchanged: exit code 0, outputs byte-identical to the committed `.txt` files;
+`concentration_constants.py` takes about half a minute of CPU time, the others a few seconds. Total size 60 KB.
 
 ## Status
-**DRAFT COMPLETE — awaiting two independent paper audits.**
+**Revisions applied, awaiting confirmation by both auditors.**
 
 ## Audits
 - 2026-12-06 20:03 PT: paper audit 1 (bc-f1c6cf9a…) and paper audit 2 (bc-6f60e92c…) launched. Blind checks of the statements beyond the verified list:
@@ -103,4 +107,7 @@ the outputs. Total size 60 KB.
   = audit 1's R1 (0.3358, not 0.267); R3 (l. 53, 131, 135, before 140) drop 'n ≥ 64' from Theorem B(b) (Remark 6.2(1) proves it for every n ≥ 2) and
   note that Theorem 5.8 gives a larger radius; R4 (l. 114, 129) Rahman–Stankiewicz's Theorem 6′ inserted into Hayman's proof gives 0.0359 instead of
   0.025 (state the comparison accordingly).
+- 2026-12-06 21:18 PT: revisions applied (`REVISIONS.md`): all required changes (audit 1 R1; audit 2 R1–R4), optional audit 1 O3, O5 and audit 2 O1(a),
+  O2(i), O4–O6, O7 (second half) applied, the rest declined with reasons; `main.tex` md5 ecc1437b…, 778 lines; `main.pdf` md5 15d16723…, 15 pp.;
+  `code/` unchanged. Awaiting confirmation by both auditors.
 
