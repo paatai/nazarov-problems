@@ -148,4 +148,4 @@ The growth ratios of §7 come from the constructor's and the hostile audit's cod
 `code_audit/`); they are not rerun here.
 
 ## Status
-**Awaiting two independent paper audits.**
+**Awaiting two independent paper audits** (running: auditor 1 bc-9f4e3fad…, auditor 2 bc-6be27154…).

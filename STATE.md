@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - rademacher-exponent (N080): writer running (bc-9dec2a55…).
-- sqg-gradient-growth (N165): writer running (bc-c97fc14d…).
+- sqg-gradient-growth (N165): paper written (15 pp.; 11 beyond-the-list items); paper audits running (bc-9f4e3fad…, bc-6be27154…).
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -173,7 +173,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - sqg-gradient-growth (P039-Q2 / N165, gradient growth in critical SQG): **N165 PARTIAL** (hostile + blind; 14:42 PT): Theorem 3 —
   G(M) > 1 for M > 32/3, exact initial rate M/8 − 4/3 (unconditional; first lower bound AFAWCT); G ≡ 1 for M ≤ 0.060839 (known in substance);
   G_𝕋 → ∞ conditional on Drivas–Elgindi–Jeong arXiv v3 (unrefereed correction; topological step sketched); Type-I ⇒ polynomial. Open: true
-  growth. Paper writer running (bc-c97fc14d…).
+  growth. Paper written (15 pp.); paper audits running.
 - intersection-twisted (P068-Q1 / N107, fixed and periodic points of the intersection body operator): **N107 SOLVED** (hostile + blind; 12:30 PT):
   for n ≥ 3 every star body with I^m K = TK (any m, any T ∈ GL(n)) is a centred ellipsoid — via the monotone Busemann ratio (known in substance:
   Wei–Wang–Lu 2015, Lin 2026) and MSY 2025; scalar case = Lin + MSY; full answer not stated anywhere AFAWCT. New AFAWCT: GL twist, global

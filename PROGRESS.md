@@ -486,3 +486,4 @@
 - 2026-12-07 15:13 PT — disc-capacity paper: audit 1 PASS WITH MINOR REVISIONS (R1–R3: equality-case condition, sharpness of the order only, m ≤ 1 in the one-atom bound). Waiting for audit 2.
 - 2026-12-07 15:16 PT — disc-capacity paper: audit 2 PASS WITH MINOR REVISIONS (same two fixes as audit 1 + [BGZ] publication data). Revision round 1 applied (merged; seven optional wording fixes); clean 11-page build. Both auditors confirming.
 - 2026-12-07 15:19 PT — disc-capacity paper: both round-1 re-reviews PASS ⇒ **Paper 58 FINAL** (11 pp.). STATUS.md, N147 sheet, STATE.md, README updated.
+- 2026-12-07 15:23 PT — sqg-gradient-growth: paper written ("Lower bounds for gradient growth in the critical surface quasi-geostrophic equation", 15 pp.; Theorem A unconditional, Theorem D conditional on DEJ v3). Clean build and hygiene checked. Two paper audits launched (new Remark 5.3 to be checked with care).
