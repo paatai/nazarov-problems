@@ -1,1 +1,3 @@
 phi=0.0 A=   4.0 ng=40 Lt_lim=2.4343 L_lim=2.7924 ratio=1.1471
+phi=0.0 A=  16.0 ng=40 Lt_lim=2.7192 L_lim=3.5034 ratio=1.2884
+phi=0.618 A=   4.0 ng=40 Lt_lim=2.5074 L_lim=2.9199 ratio=1.1645

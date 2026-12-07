@@ -83,7 +83,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - dirichlet-convex (P006-Q3 / N137, discrete vs continuous Dirichlet kernels for convex domains, absolute constants): bc-a66e38ec…
 - random-sparse-zygmund (W001-Q5 / N233, uniform Zygmund-type inequality for random sparse spectra |A| = n^p): constructor A done (22:36 PT), Q not
   settled; partial claims (Q ⇔ Q for ≤ n−1 arcs; progressions force F(m) ≲ m^{2ℓ−1}; w.h.p. uniform bound for periodized k-arc sets, k ≲ n^{1−p−ε}; sharp
-  exponents for arcs and periodized arcs; large sets and fixed sets modulo Bourgain). Hostile (bc-0c049617…) and blind level 1 (bc-d127a49a…) running.
+  exponents for arcs and periodized arcs; large sets and fixed sets modulo Bourgain). Hostile: no fatal error; blind VALID ⇒ VERIFIED partial (23:07 PT).
+  Paper writer launched.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

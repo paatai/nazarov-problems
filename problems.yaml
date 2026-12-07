@@ -4418,7 +4418,18 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — partial: the question reduces to unions of at most n−1 arcs; arithmetic progressions in A_n force F(m) ≲ m^{2ℓ−1} (ℓ = ⌈2/(1−p)⌉ − 1); with probability → 1 a uniform bound holds for all dilates of unions of up to ~n^{1−p−ε} arcs, with sharp exponents for arcs and periodized arcs; large sets and every fixed set modulo Bourgain''s Λ(p) theorem; general sets open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question reduces to unions of at most n−1 arcs; arithmetic progressions in A_n force any admissible F to satisfy F(m) ≲ m^{2ℓ−1} (ℓ = ⌈2/(1−p)⌉ − 1 ≥ 4); with probability → 1 a uniform bound holds for every dilate of a union of up to ~n^{1−p−ε} arcs, with sharp exponents for arcs and periodized arcs; at fixed confidence, large sets and every fixed set (via Bourgain–Talagrand); general sets open'
+  progress: partial
+  result: partial
+  short_title: Uniform Zygmund-type inequality for random sparse spectra
+  keywords:
+  - random sparse sets
+  - uncertainty principle
+  - Zygmund theorem
+  - Turán lemma
+  - arithmetic progressions
+  - Λ(p) sets
+  - random Fourier spectra
   openness_file: catalog/openness/W001_unsolved_page.md
   target: random-sparse-zygmund
 - id: N234

@@ -46,25 +46,30 @@ audit and a blind reconstruction (`AUDIT.md`, verdicts parts 1 and 2).
 | Lemma 6.6, Thm. 6.7 | separation of 𝒟̃_λ from Φ at \|s\| = 1/log λ; general (*) with error C_W(log λ log log λ + M_λ/log λ) | proof of Prop. 9; Prop. 12(a) | for W_α **verified** (part of Prop. 9); for general polygons beyond the verified list, **blind-checked VALID by paper audit 1** (D4, D5) |
 | Prop. 6.8 | formula (*) of [NP]: L_λ(W_α) = ∬\|𝒟̃_λ\| + I_λ(α) + O(log λ log log λ), ∬\|𝒟̃_λ\| = (6/π³)log²λ + O(log λ) | Prop. 9, Lemma 7 (C4) | **verified**; the formula is known ([NP], credited), re-proved |
 | Cor. 1.5 | W_α: the limit exists iff α ∈ ℚ or μ(α) = 2; it is 6/π³ resp. 8/π³; bounded type: (8/π³)log²λ + O(log λ log log λ) | Cor. 4 (C4) | **verified**; existence for irrational α new as far as we can tell; "only if" via item 4) of [NP] |
-| Lemmas 7.1, 7.2, Thm. 7.3 | shifted exact formula; reduction for f_{α,θ,N} (carries, error 4(1 + log(N + 1))); Thm. 1.3 for f_{α,θ,N}, uniformly in θ | Theorems 1′, 2′ (C6) | **beyond the verified list, needs a blind check by the paper audits** (hostile-VALID, not blind-checked); Thm. 7.3 new as far as we can tell |
-| Lemma 7.4 | for all real α, θ: ‖f‖₁ ≤ C log²N; weak type C₂ log N/y; concentration (\|E\| ≤ e^{−√log N}, ∫ off E ≤ 2C₂ log^{3/2} N); rational bound | Lemmas 6(iv), 11 (different proof) | **beyond the verified list, needs a blind check by the paper audits** |
-| Lemma 7.5 | boundary sums β_Γ = e(m₀τ)(f_{α_Γ,θ_Γ,J} − D_J/2); bounds (i)–(iii) | proof of Cor. 5 | **beyond the verified list, needs a blind check by the paper audits** |
-| Lemmas 7.6, 7.7 | shear inequality; sides of distinct slopes do not interact | [NP §6] observation; Prop. 12(b) | **beyond the verified list, needs a blind check by the paper audits** |
-| Cor. 7.8 | general (*) for every polygon with error O_W(log λ log log λ) | Prop. 12(a) (C10) | **beyond the verified list, needs a blind check by the paper audits** |
-| Thm. 7.9, Thm. 1.6 | no parallel sides: L_λ = (2s/π³)log²λ + Σ_irr ‖β_Γ‖₁ + O(log^{3/2}λ); exponent-2 slopes: limit (2/π³)(s + s′) | Cor. 5 (C7) | **beyond the verified list, needs a blind check by the paper audits** (hostile: VALID WITH FIXES, F1 built in; blind B Q3: VALID given Thm. 7.3); new as far as we can tell |
-| Remark 7.10 | polygon without parallel sides, one irrational slope with isolated large partial quotients (as in Remark 5.2), the other irrational slopes of exponent 2: no limit | — (replaces the conditional remark after Cor. 5) | written for the paper; **beyond the verified list, needs a blind check by the paper audits** |
+| Lemmas 7.1, 7.2, Thm. 7.3 | shifted exact formula; reduction for f_{α,θ,N} (carries, error 4(1 + log(N + 1))); Thm. 1.3 for f_{α,θ,N}, uniformly in θ | Theorems 1′, 2′ (C6) | beyond the verified list: hostile-VALID, and **blind-checked VALID by paper audit 2**; Thm. 7.3 new as far as we can tell |
+| Lemma 7.4 | for all real α, θ: ‖f‖₁ ≤ C log²N; weak type C₂ log N/y; concentration (\|E\| ≤ e^{−√log N}, ∫ off E ≤ 2C₂ log^{3/2} N); rational bound | Lemmas 6(iv), 11 (different proof) | beyond the verified list, **blind-checked VALID by paper audit 2**; the [NP] proofs of items 1), 2) (upper bound), 5) are now cited per item (kkr.tex lines 739–781, 785–807, 811–834) |
+| Lemma 7.5 | for λ ≥ max(3, 5/(b_Γ − a_Γ)): boundary sums β_Γ = e(m₀τ)(f_{α_Γ,θ_Γ,J} − D_J/2); bounds (i)–(iii) | proof of Cor. 5 | beyond the verified list, **blind-checked VALID by paper audit 2** after its R1 (the hypothesis λ ≥ 3 was added in the revision; every use is for large λ) |
+| Lemmas 7.6, 7.7 | shear inequality; sides of distinct slopes do not interact | [NP §6] observation; Prop. 12(b) | beyond the verified list, **blind-checked VALID by paper audit 2** |
+| Cor. 7.8 | general (*) for every polygon with error O_W(log λ log log λ) | Prop. 12(a) (C10) | beyond the verified list, **blind-checked VALID by paper audit 2**. The comment after it now says that it is the first step towards the formula of [NP, §6, lines 1269–1279], which also separates the slopes, and what it adds (a complete proof, every polygon and real λ ≥ 3, remainder O_W(log λ log log λ)) |
+| Thm. 7.9, Thm. 1.6 | no parallel sides: L_λ = (2s/π³)log²λ + Σ_irr ‖β_Γ‖₁ + O(log^{3/2}λ); exponent-2 slopes: limit (2/π³)(s + s′) | Cor. 5 (C7) | beyond the verified list: hostile VALID WITH FIXES (F1 built in), blind B Q3 VALID given Thm. 7.3, and **blind-checked VALID by paper audit 2**. Thm. 1.6 new as far as we can tell; the first formula of Thm. 7.9 is credited in §1 and §7 as, in substance, the case without parallel sides of the formula of [NP, §6] (with o(log²λ)) |
+| Remark 7.10 | polygon without parallel sides, one irrational slope with isolated large partial quotients (as in Remark 5.2), the other irrational slopes of exponent 2: no limit | — (replaces the conditional remark after Cor. 5) | written for the paper; beyond the verified list, **blind-checked VALID by paper audit 2** |
 | §8, Tables 1–3 | numerics (see below) | C5 | evidence only |
 | Question 9.1 | error O(log λ) for bounded type? | §11 item 2 | open |
 | Question 9.2 | general formula for every irrational α | C9 | stated as a question only, with the comb heuristic; Table 3 is labelled as inconclusive evidence |
-| Question 9.3 | no limit for polygons with a slope of exponent > 2? | §11 item 3(iii) | open (Cor. 1.5 and Remark 7.10 are special cases) |
+| Question 9.3 | no limit for polygons with a slope of exponent > 2? | §11 item 3(iii) | open (Cor. 1.5 and Remark 7.10 are special cases). The paragraph after it adds a conditional remark only: granting item 4) for the quantities I′_λ of [NP, §6, Proposition 2 II], the answer is yes when exactly one side has an irrational slope of exponent > 2 and the other irrational slopes have exponent 2 |
 | Question 9.4 | parallel sides of irrational slope; NP's constants 𝓜_α ([NP §6, lines 1454–1465]); is the limit (1/2π²)(Σ_j 𝓜_{α_j} + Σ_irr 𝓜_{α_j}) when each irrational slope lies on ≤ 2 lines? | Prop. 6 (C8) | open in the paper. The text says that the method is expected to work for at most two lines but that the details are not written out. The target's Prop. 6 (hostile: VALID WITH FIXES; not blind-checked) is **not included** |
 | last paragraph of §9 | the irrational part of the two-dimensional formula of [KLi21] equals ‖f_{α,θ,N}‖₁ (times 4π²) with α = −n₂/n₁, θ = n₂, N = ⌊n₁⌋ | — | remark; anisotropic case not pursued |
 
-### Statements beyond the verified list (each needs a blind check by the paper audits)
-1. Proposition 4.1 for arbitrary phases b_k and windows [M, M′] (the case b_k = w_k, window [0, λ] is verified).
-2. Proposition 6.4, Lemma 6.6 and Theorem 6.7 for polygons other than W_α; Lemma 6.5 for general s.
-3. All of §7: Lemmas 7.1, 7.2, Theorem 7.3, Lemmas 7.4–7.7, Corollary 7.8, Theorem 7.9, and hence Theorem 1.6.
-4. Remarks 5.2 and 7.10 (new, written for the paper).
+### Statements beyond the verified list (all blind-checked VALID by the paper audits)
+Each was derived by a paper auditor from the statement before reading the paper's proof, and then compared with it.
+1. Proposition 4.1 for arbitrary phases b_k and windows [M, M′] (the case b_k = w_k, window [0, λ] is verified): **VALID**, paper
+   audit 2 (Part 2(a)); paper audit 1 also checked that the proof uses only |b_k| = |w_k| and N.
+2. Proposition 6.4, Lemma 6.6 and Theorem 6.7 for polygons other than W_α; Lemma 6.5 for general s: **VALID**, paper audit 1
+   (D2–D5; numerical check N1 on three non-convex polygons, λ ≤ 1602); paper audit 2 also checked them line by line (not blind).
+3. All of §7: Lemmas 7.1, 7.2, Theorem 7.3, Lemmas 7.4–7.7, Corollary 7.8, Theorem 7.9, and hence Theorem 1.6: **VALID**, paper
+   audit 2 (Part 2(b)), Lemma 7.5 after its R1 (hypothesis λ ≥ max(3, 5/(b_Γ − a_Γ)), applied in the revision).
+4. Remarks 5.2 and 7.10 (new, written for the paper): **VALID**, Remark 5.2 by paper audit 1 (D6), Remark 7.10 by paper audit 2
+   (Part 2(c)).
 
 Not included from the target: Proposition 6 with Lemma 5′ (parallel sides; posed as Question 9.4), Lemma 7′ for polygons with parallel
 sides (= [NP §6, Proposition 2, I], quoted in §9 as a statement of [NP]), Proposition 12(b) for parallel sides, and the conditional
@@ -103,7 +108,9 @@ experiments (A)–(D) = Tables 1–3 and the inhomogeneous runs quoted in §8. A
 evidence; none is used in a proof.
 
 ## Status
-**Awaiting two independent paper audits.**
+**Revisions applied, awaiting confirmation by both auditors.** Both paper audits: PASS WITH MINOR REVISIONS, no mathematical error.
+All required changes (audit 1 R1–R3, audit 2 R1–R3) are applied; of the optional suggestions, audit 1 O1–O4 and audit 2 O1, O3, O5
+are applied and audit 1 O5 and audit 2 O2, O4, O6 are declined, with reasons, in `REVISIONS.md`.
 
 ## Audits
 - None yet.
@@ -120,4 +127,5 @@ evidence; none is used in a proof.
   with ∬|R_λ| = O(log λ); build clean; `checks.py`, `norms.py` reproduce exactly. Required: R1 (l. 723) NP citation lines 739–834; R2 (l. 791) Corollary 7.8 is
   not NP's formula at lines 1269–1279 (which also separates the slopes) — rephrase; R3 (l. 905) mention that NP's Proposition 2 II asserts items 1)–4) for the
   boundary quantities; granting it, Question 9.3 is settled for a single slope of exponent > 2 (conditional remark).
+- 2026-12-06 23:10 PT: revisions applied (`REVISIONS.md`): all required changes of both audits, merged where they coincide (Lemma 7.5 hypothesis λ ≥ max(3, 5/(b_Γ − a_Γ)); [NP] §3 proofs cited per item, lines 739–781, 785–807, 811–834; NP's formula at lines 1269–1279 credited at l. 136 and l. 791, with what Corollary 7.8 adds; a conditional remark on NP's Proposition 2 II after Question 9.3), audit 1 O1–O4 and audit 2 O1, O3, O5 applied, audit 1 O5 and audit 2 O2, O4, O6 declined. main.tex md5 ae06bf84… (945 lines), main.pdf md5 2f104c7e… (20 pp., unchanged); clean three-pass build. Awaiting confirmation by both auditors.
 
