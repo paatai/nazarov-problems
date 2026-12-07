@@ -24,7 +24,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 - dilation-lifting (N104): writer running (bc-8ea82c0c…).
 - gef-deviations (N078): paper written (16 pp.); paper audits running (bc-5f7df1b8…, bc-b8b73613…).
 - centers-mean-width (N121): paper written (18 pp.); paper audits running (bc-e85d5069…, bc-f53c4e7f…).
-- polymer-tails (N216): paper written (16 pp.; 15 beyond-the-list items); paper audits running (bc-f081147b…, bc-11450e5b…).
+- polymer-tails (N216): both paper audits PASS WITH MINOR REVISIONS; round 1 applied; confirmations running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
