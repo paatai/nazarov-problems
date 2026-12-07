@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), zygmund-union (16).
 
 ## Papers in progress
+- random-sparse-zygmund (N233): writer running (bc-1cbc0235…).
 - green-potential (N006): writer running (bc-99db6c37…).
 - respectable-interior (N152): paper written (16 pp.); paper audit 2: PASS WITH MINOR REVISIONS (22:59 PT); paper audit 1 running (bc-c7298059…).
 - turan-small-sets (N234): paper written (22 pp.); paper audits 1, 2 running (bc-1120e03a…, bc-d62651f3…).
@@ -84,7 +85,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - random-sparse-zygmund (W001-Q5 / N233, uniform Zygmund-type inequality for random sparse spectra |A| = n^p): constructor A done (22:36 PT), Q not
   settled; partial claims (Q ⇔ Q for ≤ n−1 arcs; progressions force F(m) ≲ m^{2ℓ−1}; w.h.p. uniform bound for periodized k-arc sets, k ≲ n^{1−p−ε}; sharp
   exponents for arcs and periodized arcs; large sets and fixed sets modulo Bourgain). Hostile: no fatal error; blind VALID ⇒ VERIFIED partial (23:07 PT).
-  Paper writer launched.
+  Paper writer running (bc-1cbc0235…).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

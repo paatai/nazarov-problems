@@ -1,6 +1,6 @@
 # Paper audit 1 — `paper/respectable-interior/`
 
-Auditor: paper auditor 1, working independently (`AUDIT_paper_2.md` not read). Audit on 2026-12-07, 06:34–07:20 UTC.
+Auditor: paper auditor 1, working independently (`AUDIT_paper_2.md` not read). Audit on 2026-12-07, 06:34–07:10 UTC.
 No git write command was run; all scratch work is in `/tmp/audit1/`.
 
 Audited version: `main.tex` md5 16aa988f47c4d93b53e6a199ca776408 (819 lines), `main.pdf` md5
@@ -201,7 +201,8 @@ Reruns in `/tmp/audit1/code` (copies of the committed programs):
 - `block_family.py`: identical (single-threaded); the values of Λ at l. 751 and in Table 3 match.
 - `focus_r090.py`: identical (single-threaded): K = 600 and 900, M = 8192, d_dual = 1.283742, all sixteen starts give
   h_asc = 1.283547 for each K (l. 714).
-- `family_2x2.py`: FAMILY_RERUN_PLACEHOLDER
+- `family_2x2.py` (single-threaded, about 13 minutes): every numerical value is identical to the committed file, and the
+  only differences are two entries of the timing column (380 s against 379 s, 61 s against 62 s).
 - Table 2 matches the committed `family_2x2.txt` and `focus_r090.txt`; Table 1 matches `weird_U.txt`.
 Independent checks (`/tmp/audit1/my_checks.py`, `/tmp/audit1/nehari_conv.py`, (a, b) = (0.3, 0.38), M = 4096):
 - ‖Ψ(ζ)‖_{S_2} = 1 to 3e-16; the Fourier coefficients of UΨ of index ≥ 0 are below 8.8e-15, and ‖UΨ‖_2² = 1. This
@@ -357,8 +358,8 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
 ```
 before `import numpy as np` (as `transport_check.py` already does, l. 8–13). The committed outputs need no change: I
-verified that single-threaded runs reproduce `weird_U.txt`, `block_family.txt` and `focus_r090.txt` exactly (and
-`family_2x2.txt`, see §3.8). Alternatively keep the code and change l. 671 to "… and is run as
+verified that single-threaded runs reproduce `weird_U.txt`, `block_family.txt` and `focus_r090.txt` exactly, and
+`family_2x2.txt` up to the timing column (§3.8). Alternatively keep the code and change l. 671 to "… and is run as
 \texttt{OMP\_NUM\_THREADS=1 OPENBLAS\_NUM\_THREADS=1 python3 name.py > name.txt}".
 
 ## 6. Optional suggestions
@@ -384,7 +385,8 @@ verified that single-threaded runs reproduce `weird_U.txt`, `block_family.txt` a
   not the least one).
 - **S8 (notation).** Q denotes both the Wiener–Masani factor in U = z̄Q^{-1}A (§2.4, Theorem 2.5, Proposition 9.2) and a
   generic analytic approximant (Lemma 2.1, Theorem C, Corollary 6.3, Proposition 8.2), and (a, b) denotes both the
-  parameters of B and the arguments in Proposition 9.2 (l. 739 against l. 751). Renaming one of each would help.
+  parameters of B and the maximization variables of Proposition 9.2 (l. 738 and l. 744 against l. 751). Renaming one of
+  each would help.
 - **S9 (Proposition 8.2 proof, l. 656 and l. 658).** The letter c is the constant vector of l. 656 and ess inf ρ on
   l. 658; rename the vector, e.g. $w$.
 - **S10 (§9 intro, l. 680).** Even with R3 fixed, the residuals are machine-dependent at round-off level; "of order

@@ -186,5 +186,5 @@ replaces one line by one line, so old and new line numbers coincide.
   `STATUS.md` (version, page count, the Lemma 7.5 row, the verdicts on the statements beyond the verified list, the Status section,
   and one line appended to the Audits log). New: `REVISIONS.md`. `code/` is unchanged.
 - Kept in /tmp only: `kkr.tex`, the arXiv sources of [KL18] and [KLi21], the zbMATH record and the build directory.
-- Repository note: commits 09622ce and 897c78a, made for other targets, already contain `main.tex` of this revision; 897c78a
-  contains the final version (md5 `ae06bf84…`). `main.pdf`, `REVISIONS.md` and `STATUS.md` are not yet committed.
+- Repository note: no git write command was run for this revision. Commits made for other targets, from 09622ce on, already
+  contain its files; `main.tex` at md5 `ae06bf84…` is in the tree from 897c78a on.
