@@ -81,7 +81,66 @@ case analysis is compared below.**
 
 ### Comparison with the paper's proofs
 
-(in progress)
+- **Lemma 6.4** (lines 545–549). Same mechanism as mine, different radius split (R ≥ k, 2 ≤ R < k, R < 2). Checked every step:
+  μ₀(3B ∩ U_k) ≥ min(R, ½) (since η^{1/2}/4 ≥ 2η), ≥ min(k, R) for R ≥ 2 (spine points within v + 2 of q);
+  4k(2kη)^{1/2} = 4√2 k^{3/2}η^{1/2} ≤ 6k^{3/2}2^{−12k} < 1 (η^{1/2} ≤ 2^{−12k} as M_k ≥ 12); for R < 2,
+  (η(R+η))^{1/2} ≤ 2η^{1/4}R + η^{1/4}R, so k|O| ≤ 12kη^{1/4}R ≤ 12k2^{−6k}R ≤ R/4. **VALID.**
+- **Proposition 6.5** (lines 557–582). Failure part: Q_k = [−½,½] × [Y_k − 1, Y_k] (meets the spine in one point, AQ_k
+  avoids the other U_j, f_{aQ_k} = 1_I once η_k ≤ (a−1)/2) — correct. (W3): 28.1|D| + 12k|O|, then 40.2 — identical to my
+  derivation. (W4)_a, R ≥ η^{1/2}/4: the paper uses 4k|O_a| for Γ(f_{O_a},1_D) (I used 12.2(|D_a| + |O_a|)); both give
+  ≤ 48.4. R < η^{1/2}/4: the paper does not use Lemma 6.4 for aB but kills all scales i < k when 2^{M_k} ≥ (2/5)(1+a)
+  ((1+a)2^{−M_k k}/4 ≤ (5/8)2^{−M_k(k−1)} ⟺ 2^{M_k} ≥ (2/5)(1+a)) and otherwise uses k < (1+a)/3000; this yields
+  4.01 + (1+a)/750. Every step is correct. The resulting constant is valid; it is weaker than necessary for a > 3.3·10⁴
+  (my derivation gives 48.4 uniformly), which is immaterial. **VALID.**
+- **Lemma 7.1** (lines 599–605). Identical to my derivation (explicit u_σ, v_σ; empty case handled). **VALID.**
+- **Proposition 7.2** (lines 613–629). (W1): threshold √2ℓ ≤ (5/8)2^{−M_k k}, else ℓ > 0.4419η^{1/2} > 0.44η^{1/2};
+  B̄(q,ℓ) ⊂ 3Q; μ₀(3Q ∩ U′_k) ≥ min(ℓ − 2η, ½) ≥ 0.43η^{1/2}; 48kη ≤ 48k2^{−M_k k}η^{1/2} ≤ 0.01μ₀(3Q ∩ U′_k); 28.2.
+  (W2)_a: (1+a)ℓ/√2 threshold, aℓ > (5√2/8)(a/(1+a))η^{1/2} ≥ 0.4419η^{1/2}; 28.1 + 12.2 + 0.01 + 2^{−28} ≤ 40.4. Failure:
+  R_k = 1/(4η_k) gives 2R_kη_k = ½ > ¼ + η_k², (a² − 1)R_k² ≥ ¾ + η_k² for aB_k ⊃ L⁺, and the separation condition
+  (k−2)/(√2η_k) − 1 > (1 + Aa)R_k also covers the blocks j > k (since η_{k+2} < η_k). All correct. **One wording slip**
+  (line 616): "|p_k+te∓η_ke^⊥−c_k|² = t²+(R_k∓η_k)², which is at most R_k² for the lower sign … larger than R_k² for the
+  upper sign". With ∓ the lower sign is +, which gives the upper layer, so the sentence states the opposite of what is
+  meant. Fix: write ± in both places (then "lower sign" = − = lower layer). See R1. **VALID WITH FIXES (wording).**
+- **Lemma 9.1, node bound 6.7** — identical to my (non-blind) re-derivation. **VALID.**
+- **Lemma 9.2(iii)** (line 766) — bilinearity, as in my derivation. **VALID.** (I also checked (i) and (ii), verified items:
+  (12/π + 16)·1.6/(1 − 2^{−24}) + (16/π)2^{−14} = 31.712 ≤ 31.8; 8 + 8/π + 8/(1 − 2^{−24}) + (2^8 + 3·2^9 + 4π)2^{−14} =
+  18.659 ≤ 18.7; the localisation count (ℓ/|N_{i−1}| + 3)2^{2−Mi} ≤ 2^{6−M}ℓ, the Λ-replacement cost 3·2^{9−M}ℓ and the
+  regrouping over maximal nodes are correct.)
+- **Proposition 9.3** (lines 774–791). Same case analysis as mine ((A), (B1), (B2), (C1), (C2), (D)), same totals 44, 30.9,
+  62.7, same n₀(a) (defined as the least n₀ ≥ 2^{10} with 2^{M_n n} ≥ 6.4a/(a−1) for all n ≥ n₀; n ↦ M_n n is
+  non-decreasing), same C_a. In (B2) the paper bounds by 4n₀(a)μ_{β_n}(Q) ≤ 4n₀(a)μ_{β_n}(aQ). Failure bound
+  (8/π)·7.7·10⁻⁴ = 1.961·10⁻³ ≥ 1.9·10⁻³; n ≥ A + 1 keeps AQ_n inside U_n. **VALID.**
+- **Proposition 10.1** (lines 808–835). Different case split from mine: tiny discs r < r_*(a)η with r_*(a) = max(1, 2/(a−1)),
+  where for n ≥ n₀′(a) (2^{M_n n} ≥ 3.2a·r_*(a), equivalent to diam(aB) ≤ (5/8)2^{−M_n n}) P_n = 0, and for n < n₀′(a) the
+  direct kernel bound ∫|K(x,y)|dμ_{β′_n}(y) ≤ Σ_i 2·2^{M_n i}·4·(15/8)2^{−M_n i} = 15n gives 15n₀′(a); main case r ≥ r_*(a)η
+  with the inclusions (1) J⁻(r) ⊂ J⁺(ar) (positive root 2η/(a−1) of (a²−1)x² − 4ηx − 4η², checked) and (2) J⁻(ar) ⊂
+  J⁺(3ar) (4η(r+η) ≤ 8r² ≤ 8a²r² for r ≥ η), which give μ₀(3aB ∩ U′_n) ≥ |J⁺(3ar)| ≥ |Ĵ|. The five-term decomposition of
+  Γ(f_{aB},f_B) and the bounds 31.8|F| + 12.2|F_a|, 18.7|D_X| + 12.2|F_a|, 12.2|Ĵ| (three times) are correct (D_X ⊂ F_a by (1),
+  D_a ∩ F_a = ∅, all sets in the interval Ĵ), giving 31.8 + 3·12.2 + 3·12.2 = 105.0 and, for z_s > 0 with Lemma 9.2(iii),
+  50.5 + 73.2 = 123.7; with err ≤ 2^{−28}, C′_a = max(123.8, 15n₀′(a)). This is cleaner than my |O_a|-based bound (≈118) and
+  equally valid. Failure: as in S′, with the separation (n−1)/(√2η_n) − 1 > (1 + A)R_n. **VALID.**
+- **Lemma 3.1 and Lemma 4.1** — the paper's proof of Lemma 3.1 (lines 194–208) and the constant of Lemma 4.1 are compared in
+  Duty 2 below.
+
+### Item 10 — Questions 11.2–11.4
+
+- **Q 11.2** (cubes vs balls, N ≥ 2, N−1 < d ≤ N). The logical remark ("a positive answer would make all four conditions
+  equivalent in this range") follows from Theorem 1.2. I tried the obvious route — split a ball into an inscribed cube and
+  2N convex caps, use the convex-body version of Lemma 3.1 for the hyperplane-separated interactions — and it reduces Φ(B)
+  to Φ of non-cubical convex pieces; iterating (Whitney cubes) leaves the interactions of non-adjacent Whitney cubes, which
+  are only bounded by ∫_{|x−y|>ρ}|x−y|^{−d}dμ ≲ log(R/ρ) for non-doubling μ. So the question is not trivially settled by the
+  paper's tools; stating it as open is honest. **VALID as formulated.**
+- **Q 11.3.** Consistent with Proposition 11.1 and the remark after it (exactly the three implications from (W4)_a are
+  missing for N ≥ 3, d = 1). For d < 1 the dimension-1 kernels violate |K| ≤ C|x−y|^{−d} at small scales, so the examples
+  do not transfer; the listed open cases are genuinely not covered. **VALID as formulated.**
+- **Q 11.4.** Order n^{1/4} of Φ_ε(Q_n)/μ(AQ_n) and Φ_ε(B_n)/μ(AB_n): lower bound from Lemma 8.1(b) and Lemma 9.1; upper
+  bound from Lemma 9.1 and Proposition 8.2 (θ₀ = ½, θ_n ∈ (0,1), constraint (a)), giving Φ ≤ (8/π)(1 + ½n^{1/4}) + 1/16;
+  μ₀(AQ_n) ∈ [½, 1] for large n (μ₀(Q_n) = ∫θ = θ₀ = ½). S, S′: (2/π)E|S_k| ≤ (2/π)√k gives the matching upper bound.
+  "By Proposition 8.2, such an example would need a mechanism different from that of §8": correct if "the mechanism of §8"
+  means a violation given by E[Σλ_iθ_{i−1}d_i] under constraint (a), which is how §8 and Remark 8.3 use it; I also checked
+  that within "examples of this type" (W2)_a forces (a) up to constants (squares containing the lower layer over a node J
+  and aQ containing both layers give |Γ(1_J,θ1_J)| ≲ a|J|, i.e. |R_l(J)| ≲ a), so the remark is sensible. Optional
+  sharpening O3. **VALID as formulated.**
 
 ## Duty 2 — the verified core as written
 

@@ -1,4 +1,8 @@
-STATUS: IN PROGRESS (2026-12-07 ~14:55 UTC). Duty 1 blind derivations recorded (comparison with the paper partly done); duties 2–5 pending.
+STATUS: IN PROGRESS (2026-12-07 14:45 UTC). Duty 1 derivations and comparisons recorded; §§2–10 read line by line (notes
+below, to be finalised); quote checked against `data/pdf/P030.txt`; build, code rerun, literature pending.
+
+Interim findings so far: (1) §2, sentence after (2.1): "C_K = 4C" should be "C_K = 8C" (the two differences in (1.2) are
+summed, each is ≤ 4C|x−x′|/|x−y|²). (2) `STATUS.md` says "non-concentric pairs of discs"; the paper (correctly) says concentric.
 
 # Paper audit 1 — paper/weak-boundedness
 

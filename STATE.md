@@ -120,9 +120,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (06:12 PT; unaudited) claims answer NO: V(x) = (2/π) log cot(πx/2) solves ½V² + H̃V = ½ — an unbounded stationary distributional
   solution in every L^p — so V and S(·)V (bounded for t > 0) are two solutions in C([0,T]; L^p), every p; L² stationary solutions = Im q(I*), I inner
   (bounded ⇒ constant); uniqueness for oscillation < 4 and in the Oleinik class (every L^p datum); open: bounded-for-t>0 class (reduced to
-  Lemma M), energy class. Blind A (06:32 PT): Thms 1–2 and Prop. 3 all VALID. Hostile B (06:41 PT): Thm 4 VALID, Thm 5 and
-  Prop. 7.1 VALID WITH FIXES (one line; drop "and in 𝒲^∞"), Cor. 5.2 with δ ≥ δ₀. Hostile A (§§1–4 + lit., bc-133b80b3…), blind B (Thms 4–5,
-  Prop. 7.1, bc-10ea0ca1…): running.
+  Lemma M), energy class. Blind A (06:32 PT): Thms 1–2 and Prop. 3 all VALID. Blind B (06:41 PT): Thms 4–5, Cor. 5.2, Prop. 7.1 VALID ⇒ with hostile B,
+  **Thms 4, 5, Cor. 5.2, Prop. 7.1 VERIFIED** (with fixes: δ ≥ δ₀; v(0) = u₀ line; no 𝒲^∞ clause). Hostile A (§§1–4 + literature; bc-133b80b3…)
+  pending for the negative answer (Thms 1, 2, Prop. 3; blind A VALID).
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)

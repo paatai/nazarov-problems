@@ -44,3 +44,22 @@ as a belief) — the statement at the critical order is new as far as we can tel
 introduction sentence is not supported by its citations (KNS and Kiselev's survey call rough-data uniqueness open; Miao–Wu prove uniqueness
 only in a Besov class; Dong–Du–Li checked by abstract only).
 
+## Blind reconstruction B, level 1 (bc-10ea0ca1…, `blind_reconstruction_B.md`), finished 2026-12-07 06:41 PT — recorded by the coordinator
+From `blind_statements_B.md` only, own proofs:
+- B1 (Theorem 4): VALID — Definition D tested with χ(t)e^{−2πikx} gives a per-mode Duhamel formula; the drift c contributes a unimodular phase;
+  Young bounds each mode by 1 − e^{−2π|k|T}. The reconstructor notes that uniqueness even holds at θ = 1 (claim of the blind, not audited).
+- B2(a) (Corollary 5.2(a)): VALID (c(t) = midpoint of the essential ranges). B2(b): VALID; wording fix: for δ < δ₀ the class is empty
+  (same as hostile B: require δ₀ ≤ δ < 4 − δ₀). B2(c) (Remark 5.3(a)): VALID — the norm is exactly 1 and not attained; the parenthetical
+  "θ < 1 cannot be relaxed by this argument" is overstated (θ = 1 still works by the per-mode factor 1 − e^{−2π|k|T} < 1).
+- B3 (Theorem 5): VALID — Oleinik duality; mollification keeps ∂_x a ≤ K; Galerkin adjoint with maximum principle and ‖φ_x‖ ≤ e^{K(τ−t)}‖ψ′‖,
+  which needs only the upper bound.
+- B4 (Proposition 7.1): VALID for 𝒲^b_p (Lemma M on [ε, T], L¹-contraction, ε → 0); the 𝒲^∞ clause INCONCLUSIVE (needs C([0,T]; L¹)) — same
+  as hostile B: drop it.
+
+## Coordinator's interim conclusion (2026-12-07 06:41 PT)
+- **VERIFIED (hostile B + blind B):** Theorem 4 (uniqueness when |u + v − 2c(t)| ≤ 2θ, θ < 1; L² solutions), Corollary 5.2 (with δ₀ ≤ δ < 4 − δ₀
+  in (b)), Remark 5.3(a) (norm 1, a supremum; drop or correct the claim that θ < 1 cannot be relaxed), Theorem 5 (Oleinik-class uniqueness for
+  every L^p datum; with the added line v(0) = u₀), Proposition 7.1 (Lemma M ⇒ uniqueness in 𝒲^b_p; without the 𝒲^∞ clause).
+- The extension of Theorem 4 to θ = 1 is a claim of blind B only (not hostile-audited); it may enter a paper only with its own check.
+- Theorems 1, 2 and Proposition 3 (the negative answer): blind A VALID; hostile A pending.
+
