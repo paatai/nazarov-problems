@@ -72,6 +72,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   **N136 SOLVED** (ω = Ω = 2/π³); blind B VALID ⇒ **N135 SOLVED** (20:53 PT): L_λ(W_α)/log²λ → 8/π³ for μ(α) = 2 (golden ratio). Corollary 5 (general
   polygons) conditional on Theorem 2′ — now blind-checked by paper audit 2 (§7). Paper (20 pp.): both audits PASS WITH MINOR REVISIONS; reviser running.
 
+## Follow-up attacks (after final papers)
+- green-potential, constructor B (01:01 PT; bc-d95fa130…): Problem 8.3 of the final paper — is (8.4) necessary for weights in (R4)
+  (w^{±1}, v^{±1} ∈ L¹)? Route: perturb the glued Cantor pair of Theorem D by a graded positive U (sketch S3 of audit_hostile.md, the §8 splitting
+  remark); if verified, N006's answer extends to (R4) and (8.2), (8.3) fail there too.
+
 ## Eighth wave (launched 21:56 PT; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
 - weak-boundedness (P030-Q2 / N036, implications between four weak-boundedness conditions for CZOs on non-doubling measures): constructor A claims (23:51 PT) that in ℝ², d = 1,
   all 12 non-trivial implications fail for every a > 1 (five explicit examples with smooth CZ kernels: E1 antisymmetric; S, S′, R, R′ symmetric; R, R′

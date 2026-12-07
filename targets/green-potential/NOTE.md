@@ -120,3 +120,8 @@ into a single pair).
 | C9 | The LSUT Cantor pair satisfies the full Poisson $A_2$ condition and both testing conditions on all intervals, uniformly over hard truncations; hence it is bounded by the 2014 characterisation (LSSU + Lacey, Duke 163 (2014), no common point masses) | [proved, citing that published theorem] (constructor_A §6.6) |
 | C10 | Bounded weights always satisfy (8.4): $\|H_0\|\le\pi\sqrt{\|w\|_\infty\|v\|_\infty}$ | [proved] (constructor_A §6.7) |
 | C8 | (8.4) with a.e. positive weights (missing lemma stated in constructor_A §8); any of (8.2)–(8.6) with doubling / $A_\infty$ weights | open question — no claim made |
+
+## Follow-up (2026-12-07 01:01 PT)
+Paper FINAL (`paper/green-potential/`, 19 pp.). Constructor B launched on Problem 8.3 of the paper ((8.4) for weights in (R4), via the graded
+perturbation U of sketch S3 in `audit_hostile.md`); output `constructor_B.md`.
+
