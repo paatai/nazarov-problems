@@ -92,4 +92,9 @@ topics; "weird"/"respectable" only in BNP and CLY) follows `audit_hostile.md` §
   `family_2x2.py` reproduce. Beyond the list, all VALID: Lemma 9.1 and Prop. 9.2 (its advance derivations match), Props. 7.2 and 8.2 (second reading), ρ* ≤ 1,
   Remarks 4.10, 5.2, 6.4. Required: R1 (l. 121, 717) 'the threshold r₀' → 'an admissible value of r₀' (Prop. 9.2 gives only a sufficient condition); R2
   (l. 751, 771) Λ(r) is a maximum over a/b built from one-dimensional integrals, not 'a one-dimensional integral'. Paper audit 1 pending.
+- 2026-12-06 23:10 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS** — no mathematical error; build, metadata, quotation, references fine.
+  Beyond the list (blind): Lemma 7.1, Prop. 7.2, Remark 7.3 VALID; Prop. 8.2 VALID (an orthogonality argument would improve its constant from 1/2 to 1, which
+  appears sharp numerically — a new claim, not to be added without checks). Required: R1 (abstract, l. 53) the Hankel norm is said to decouple as an ℓ^p sum,
+  but for p = 2 only the upper bound is proved; R2 (Remark 5.2, l. 548) BNP Theorem 4.4 applies only to Φ ∉ H^p; R3 (§9, l. 671) 'runs on one core' is false
+  (four programs import NumPy before setting the thread variables).
 
