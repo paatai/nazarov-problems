@@ -319,7 +319,8 @@ Audit finished 2026-12-07 ~13:00 UTC. Scratch: `code_audit1/check_v2_constants.p
 ## Re-review (round 1)
 
 Files re-reviewed (2026-12-07 ~13:10 UTC): `v2/main.tex` md5 526c642538e4934b8cb488f3ba6422d6, `v2/main.pdf` md5
-518846a0925decd05078b2e4bde9fc1d (27 pp.), both equal to `HEAD` (095819e). No paper file edited; no git write command run.
+518846a0925decd05078b2e4bde9fc1d (27 pp.), both as committed in 095819e and unchanged at `HEAD`. No paper file edited;
+no git write command run.
 
 ### 1. The inserted text (l. 1299) and its proof
 
@@ -357,11 +358,11 @@ at $s=\delta,\sqrt\delta$. No change required.)
 ### 2. Nothing else changed
 
 `git show 31a3f93:paper/green-potential/v2/main.tex` has md5 bfa0f930d2ac55669db1fbe68071caaf, the version audited above.
-`diff` against the current file: one changed line (l. 1299), and within it a single insertion (character-level
-diff), namely the text from "The second weight of Theorem~\ref{thm:C} is doubling" to "and the first weight is"
-(the existing "not doubling." now closes the new sentence, and the old sentence ends "so they are not doubling."). Every
-other line, including the author line, metadata settings and acknowledgment, is unchanged. O1–O3 were not applied,
-which is acceptable.
+`diff` against the current file: one changed line (l. 1299). A character-level diff of that line shows a single
+insertion: the new text "The second weight of Theorem~\ref{thm:C} is doubling, … and the first weight is not doubling."
+now stands between "The weights of Theorem~\ref{thm:D} vanish on intervals, so they are not doubling." and "The first
+weight of Theorem~\ref{thm:F} is not doubling either: …"; the rest of the line is unchanged. Every other line, including
+the author line, the metadata settings and the acknowledgment, is unchanged. O1–O3 were not applied, which is acceptable.
 
 ### 3. Build, PDF, metadata
 

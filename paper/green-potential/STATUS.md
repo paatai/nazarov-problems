@@ -113,18 +113,11 @@ checks:
   guaranteed c₀ = 3⁻⁶.
 
 ## Status
-**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 a4c64725…, main.pdf md5 69db8f08…, 19 pp.,
-including the two flagged strengthenings, each re-derived by both auditors).
-- Current files: `main.tex` md5 a4c64725207ee0f67f8387c6a9cbc71e and `main.pdf` md5 69db8f08bf549512e0018b2c69854ac8, 19 pp.
-  The sections above describe the audited version (18 pp.).
-- Two changes strengthen a statement. Both are flagged for re-check in `REVISIONS.md`:
-  - Prop. 4.2 now states ‖H‖ ≤ (2/d)‖w‖₁^{1/2}‖v‖₁^{1/2}; it was 1 + 2/d.
-  - The new Remark 7.6 shows that Theorem E also holds for weights that are, in addition, bounded below by positive constants, with
-    B + 1 in place of B. So in the class (R4) the constants in (8.2)–(8.4) are not controlled by ‖H‖. This does not settle Problem 8.4,
-    and the answer above is unchanged.
-- All other changes are wording, attributions and added detail.
-- `code/check_constants.py` is unaffected; a single-threaded rerun gives identical output. The new elementary facts (|cot α − i| =
-  1/|sin α|, ∫ log v dm = −2 log 2, (9/5)·64^{−N} < 1) were checked by hand and numerically in `/tmp`, not in the script.
+**FINAL — version 2** (27 pp.; `main.tex` md5 526c6425…, `main.pdf` md5 518846a0…). Version 1 (19 pp.; now in `v1/`) passed two
+independent paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `REVISIONS.md`). Version 2 adds Theorem F (the (R4) counterexample, verified
+by a hostile audit and a blind reconstruction, `targets/green-potential/constructor_B.md`) with its proof in a new §8, replaces Problems 8.3, 8.4
+by Problem 9.3 (doubling weights), and adds a proof that the first weight of Theorem C is not doubling; its changes passed two independent paper
+audits (`v2/AUDIT_v2_paper_1.md`, `v2/AUDIT_v2_paper_2.md`; both round-1 confirmations PASS); details in `v2/STATUS_v2.md`.
 
 ## Audits
 - 2026-12-06 23:55 PT: paper audit 1 (bc-897d2c78…) and paper audit 2 (bc-db48d1c8…) launched (time box ~3 h, incremental saving). Blind checks of the statements
@@ -160,4 +153,6 @@ including the two flagged strengthenings, each re-derived by both auditors).
   statements and table correct; optional edits add no other claim; clean build, PDF current, metadata fine, constants script reproduces.
   Optional, unaudited remark: the §8 idea of adding a small positive U (piecewise constant) might settle Problem 8.3 for a.e.-positive weights;
   it needs the full protocol (follow-up attack launched in `targets/green-potential/`). Status: **FINAL** (passed two independent paper audits).
+- 2026-12-07 05:10 PT: version 2 audits: both PASS WITH MINOR REVISIONS (the same R1, applied), both round-1 confirmations PASS. Version 2 promoted to
+  the top-level `main.tex`/`main.pdf`; version 1 kept in `v1/`. Status: **FINAL (version 2)**.
 
