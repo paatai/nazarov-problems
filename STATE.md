@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
+- dilation-lifting (N104): writer running (bc-8ea82c0c…).
 - gef-deviations (N078): paper written (16 pp.); paper audits running (bc-5f7df1b8…, bc-b8b73613…).
 - centers-mean-width (N121): paper written (18 pp.); paper audits running (bc-e85d5069…, bc-f53c4e7f…).
 - polymer-tails (N216): paper written (16 pp.; 15 beyond-the-list items); paper audits running (bc-f081147b…, bc-11450e5b…).
@@ -119,7 +120,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (hostile counterexample) ⇒ the κ < 0 derivation withdrawn. Constructor B (10:03 PT; unaudited): Thm 3.3 — for 0 < κ < 1 (incl. (1.3)) no (Mix⁺)
   gap-level certificate from (LC) reaches the target at the model; κ < 0: Lemma T, Combination Lemma, level splitting, two-piece V, half-lines
   suffice (settles both hostile counterexamples); open: Conjecture H. Blind B (10:29 PT): D1–D4 VALID, D5–D6 VALID WITH
-  (wording) FIXES. Hostile B (bc-6d8d215b…): running; paper after.
+  (wording) FIXES. Hostile B (10:52 PT): no fatal error, Thm 3.3 VALID; Remark 3.4(e) INVALID (withdrawn); Prop. 5.5 title fix ⇒ second
+  pass VERIFIED; N104 still partial (open: Conjecture H). Paper writer running (bc-8ea82c0c…).
 - lattice-lebesgue (ATT / N223, Lebesgue constants ≳ lnⁿN for dilates of any bounded W containing a ball): **N223 VERIFIED partial**
   (06:53 PT; hostile + blind A + blind B; conjecture open): (C) ⟺ lattice statement (Q*_n) (counterexample cube ∪ countable rational set if
   it fails), descent n ⇒ n−1; n = 2 for a fat extreme (star-shaped w.r.t. a disc, Lipschitz domains, polynomial cusps; polygons known);

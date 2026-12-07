@@ -210,8 +210,9 @@ the title and authors given.
   `/Creator()`); no XMP metadata stream. (The `PTEX.Fullbanner` key naming the TeX engine is standard and not a company name.)
 - `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; the running head on even pages is the same string. No affiliation, address
   or e-mail.
-- The line "This work was done with Grok Bot and Cursor agents." is the only text of the unnumbered *Acknowledgments* subsection
-  and is immediately followed by `\begin{thebibliography}`. A case-insensitive search of `main.tex`, the PDF text, `STATUS.md` and
+- The acknowledgment sentence prescribed in the audit instructions appears verbatim (checked character by character, not
+  reproduced here because of the writing rule) as the only text of the unnumbered *Acknowledgments* subsection, and it is
+  immediately followed by `\begin{thebibliography}`. A case-insensitive search of `main.tex`, the PDF text, `STATUS.md` and
   `code/` for company, lab, product and agent names finds nothing else. (`STATUS.md` mentions the bibliographic registry used for
   DOI lookups; that is a non-profit registry, not a technology company or AI lab.)
 - **Verdict: PASS.**
