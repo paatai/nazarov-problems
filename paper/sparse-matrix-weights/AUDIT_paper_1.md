@@ -406,3 +406,110 @@ reproduces exactly (§3), and the build and writing rules are met (§6). Two sma
   Consider "[NPTV, Lemma 4.1] and sparseness" or "cf. [NPTV, Lemma 4.1]" in the lemma's label.
 
 Not verifiable by me: the content of [TV, Theorem 2.4] and [TV, §4] (publisher access blocked; bibliographic data verified).
+
+---
+
+## Re-review (round 1)
+
+Date 2026-12-07. Version re-reviewed: `main.tex` md5 aba2aa4bd3b6ea1a66c7fa940ac659ae (1065 lines), `main.pdf` md5
+e95bae7ceb16eabff4740b2a3ef47de8 (23 pp., 548487 bytes), `code/dp3_checks.py` md5 aa958f04…, `code/out_dp3_checks.txt` md5
+18b1c4ff…, change log `REVISIONS.md`. The pre-revision source `/tmp/smw_main_before_rev.tex` has md5 d47e5293…, i.e. it is the
+version audited in §§1–7 above. Scratch: `/tmp/audit1/rr1_code/`, `/tmp/audit1/rr1_build/`, `/tmp/audit1/tv/`.
+
+**Verdict: one remaining required change, R3 (a three-word citation fix in l. 161; RR5).** Everything else is correct. Once R3
+is applied and the PDF rebuilt, the paper may be marked final; only l. 161 and the rebuilt PDF need a look.
+
+Method: line diff (Python `difflib`) and word diff (`git diff --no-index --word-diff`, read-only) of the pre-revision source
+against `main.tex`. There are 24 changed lines in 23 hunks (l. 54, 96, 99, 109, 114, 124, 156, 161, 163, 204, 290, 410, 412,
+501–502, 517, 519, 523, 529, 549, 553, 722, 935, 943), every one listed in `REVISIONS.md`; no unlisted change; the line count
+is unchanged. Each hunk was read in context in the new file.
+
+### RR1. My required and optional changes
+
+| Item | Where | Result |
+|---|---|---|
+| R1 | l. 163 | Applied: `\cite[\S\S4.2--4.3]{BCTW}`, "which observes (just before Theorem 4.5 there) that …". Rechecked in the BCTW source: §4.2 ("Applications to estimates of Haar shifts") contains Lemma 4.4 and Theorem 4.5, and the paragraph just before Theorem 4.5 derives 𝔗₂ ≤ d^{1/2}(2r+1)[V,W]^{1/2} + 𝔗 for shifts with finitely many terms; §4.3 follows. Accurate. STATUS row updated. **Resolved.** |
+| R2 | l. 124, l. 156 | Applied verbatim as proposed. Together with the abstract ("assuming their lower bound for a dyadic paraproduct"), Theorem 8.7(d), Corollary 8.8 and Remark 8.9, every non-transference statement is now conditional on Hypothesis (H). **Resolved.** |
+| O1 | l. 290 | λ_J → ξ_J in (3.1). ξ occurs nowhere else, the rest of the proof of Theorem 3.4 does not name the coefficient, and λ_J now denotes only the balance constants (Corollary 6.3, Proposition 7.3, §9.2). ξ (rather than the θ I suggested) also avoids θ_N in the proof of Theorem 4.6. Done. |
+| O2 | l. 156, l. 935 | l. 156: "the growth of Π proved in \cite{DPTV} comes from …". Remark 8.9: "Unconditionally, Corollary 7.4 shows … for Question 1.1. Under Hypothesis (H), by Theorem 8.7(d), … carried by R^{−+} and R^{+−}. Consequently, under Hypothesis (H), …". Correct. Done. |
+| O3 | l. 99 | "For p=2 their weights are of the form E^TDE …": correct (for p = 2 the BYY weight is EᵀD²E). Done (stylistic note O5 below). |
+| O4 | l. 204 | Label "cf. [NPTV, Lemma 4.1]". Done. |
+
+### RR2. The other changes
+
+Audit 2, O1 (constant of Theorem 1 doubled):
+- **Theorem 4.6(3), l. 501, 517–519.** (N+1)(2N+7) − 2N(N+2) = 5N + 7 > 0, so N(N+1)(2N+7)/12 ≥ N²(N+2)/6 and
+  Λ_N = 2Σ_N/(√N(N+2)) ≥ N^{3/2}/3. Consistent with the asymptotics: Λ_N/(N^{3/2}/3) = 6Σ_N/(N²(N+2)) =
+  1 + (4N² + 11N − 6θ_N)/(N³ + 2N²) > 1, as θ_N < 2. My own exact rational check (not the paper's script): Σ_N ≥
+  N(N+1)(2N+7)/12 ≥ N²(N+2)/6 and ratio > 1 for every N ≤ 3000, minimum ratio 1.001334 (at N = 3000). Correct.
+- **Theorem 4.6(4), l. 502, 521–529; abstract l. 54; Theorem 1 l. 109; §9.1 l. 943.** (1/3)(0.9975/3.9)^{3/2} = 0.0431173 ≥
+  0.043; the exact infimum over Q ≥ 1564 of (⌊Q/3.9⌋^{3/2}/3)/Q^{3/2} is 0.0431181 (approached as Q ↑ 3.9·402). The clause
+  "N_d(Q) ≥ 1.6·10⁻⁵Q^{3/2} for all Q ≥ 1" remains valid (1564^{−3/2} = 1.617·10⁻⁵). No 0.0215 remains (grep). Correct.
+- **Corollary 4.9, l. 549, 553.** Λ_N² ≥ N³/9 and 8[W_N]² ≤ 121.68N² < 122N² give X_{I⁰}(e₁) ≥ ½(N³/9 − 122N²)v_{e₁}(I⁰) =
+  (N³/18 − 61N²)v_{e₁}(I⁰) for N ≥ 400. For Q ≥ 10⁴: N = ⌊Q/3.9⌋ ≥ 2564 (⌊10⁴/3.9⌋ = 2564), N ≥ 0.9975Q/3.9 since Q ≥ 1564,
+  and [W_N] ≤ 3.9N ≤ Q; N³/18 − 61N² ≥ N³/36 iff N ≥ 2196; (0.9975/3.9)³/36 = 4.648·10⁻⁴ ≥ 4·10⁻⁴. Correct; no stale
+  3.5·10⁴, 8974, N³/72 or N³/144 remains.
+- **Remark 6.5, l. 722.** Λ_N²/(16[W_N]²) ≥ (N³/9)/(16·3.9²N²) = N/2190.24 ≥ N/2191, and N ≥ [W_N]/3.9 gives
+  N/2191 ≥ [W_N]/8544.9 ≥ [W_N]/8545. Correct.
+- No other statement depends on the old N^{3/2}/6 (scan of all N^{3/2} and Q^{3/2} occurrences); l. 114 ("about ⅓N^{3/2}")
+  and §9.1 ("Λ_N ≈ 0.107[W_N]^{3/2}") are consistent with the new bound.
+
+Audit 2, other items:
+- **R1, l. 114.** "[W_N] ≤ 3.9N for N ≥ 400 (Lemma 4.5)": correct; matches Theorem 4.6(2).
+- **O2, l. 412.** "u = 0 on I if I is final": correct (no element of 𝓘 lies in a final interval, by length).
+- **O3, l. 410 (proof of fact (b)).** New case split: either T is an exit of some I′ ∈ 𝓘_k with k ≤ j, and then I′ = I (k < j
+  is impossible, since by (a) I lies in a continuing quarter of I′, which is disjoint from the exit T; k = j by disjointness
+  of 𝓘_j); or T lies in an element of 𝓘_k, k > j, that meets I (this covers exits of later active intervals and final
+  intervals, as j ≤ N − 1), and (a) applies. Exhaustive and correct; it fills the gap in the old wording ("T is an exit of I").
+- **O5, l. 163.** Same edit as my R1; see RR1.
+- **O6, l. 161 (CU parenthesis).** Not correct as worded; see R3.
+- **O8, l. 96 (TV bullet).** "a lower bound cQ^{3/2}, over 2×2 weights with dyadic characteristic at most Q, for the operator
+  f ↦ Σ_I⟨W⁻¹⟩_I⟨Wf⟩_I1_{E_I} associated with a sparse family". I have now read TV myself, from a public web-archive snapshot
+  (2025-04-29) of the journal's open-access full-text page (saved in /tmp only). TV §2.1 defines
+  L̃_{E,W}f = Σ_I⟨W⁻¹⟩_I⟨Wf⟩_I1_{E_I} for disjoint E_I ⊂ I, and TV Theorem 2.4 gives, for all sufficiently large Q, a 2×2
+  weight with dyadic characteristic ≤ Q and a collection E satisfying (2.1) with η = ½ such that ‖L̃_{E,W}f‖ ≥ cQ^{3/2}‖f‖.
+  The bullet and the clause in l. 161 ("concerns the operator recalled in Section 1.2, which depends on the weight") are
+  exact. This closes my round-0 note that TV was not verifiable.
+- **O9, l. 161.** "(on ℝ, for the classical characteristic and sparse families from finitely many shifted dyadic grids)":
+  correct; the DPTV lower bound for the Hilbert transform is on ℝ for the classical characteristic, and the NPTV domination
+  uses finitely many shifted dyadic grids.
+- **O4, O7** coincide with my O3, O4 (RR1).
+
+### RR3. Code
+
+`code/dp3_checks.py` differs from the audited version in four lines only (1/6 → 1/3 and 0.0215 → 0.043 in two checks);
+`code/dptv_checks.py` is unchanged (same md5), so its round-0 rerun stands. Fresh copy in `/tmp/audit1/rr1_code/`, with
+`OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=NUMEXPR_NUM_THREADS=1`, `python3 dp3_checks.py all`: exit 0, empty
+stderr, 7.6 s; output **byte-identical** to the new `code/out_dp3_checks.txt` (md5 18b1c4ff…, 7511 bytes). Against the old
+output only lines 39–41 differ (min Λ_N/(N^{1.5}/3) = 1.0013; grid minimum 0.043122; (0.9975/3.9)^{1.5}/3 = 0.043117), and all
+three agree with my independent computation in RR2.
+
+### RR4. Build and hygiene
+
+Fresh copy of `main.tex` in `/tmp/audit1/rr1_build/`, three `pdflatex` passes: exit 0 each; the log has no warnings, no
+overfull or underfull boxes and no undefined references; 23 pages, 548487 bytes. The committed `main.pdf` differs from the
+rebuild in 64 bytes, all in the two timestamps and the trailer /ID; after normalizing these the files are identical, and the
+`pdftotext` outputs are identical. pdfinfo: title unchanged, Author "Curated by Paata Ivanisvili", Creator, Producer, Subject
+and Keywords empty. Lines 1–53 (metadata, title, author line l. 48) and the acknowledgment section (l. 1028–1030, the
+project's standard closing line) are byte-identical to the audited version. Name scan: the only hit in `main.tex` is the
+standard closing line (l. 1029); none in `REVISIONS.md` or in this file. `STATUS.md` carries the new constants (0.043,
+N^{3/2}/3, N³/18, 4·10⁻⁴, 2191 and 8545, BCTW §§4.2–4.3).
+
+### RR5. Verdict
+
+**Remaining required change: R3.** No other required change; mathematics, code and build are in order.
+
+- **R3 (citation, l. 161).** The new text "where sparse operators are the operators $L_\cS$ \cite[\S2]{CU} (the same section
+  of \cite{CU} also discusses vector-valued sparse operators)" puts "the same section" directly after "[CU, §2]", so it reads
+  as CU §2. That is false: CU §2 ("Scalar weighted norm inequalities") treats only scalar sparse operators, and the
+  vector-valued sparse operators T̃_S f = Σ_Q ⨍_Q φ_Q(x,y)f(y)dy appear in CU §4 (the section of the quotation, in its account
+  of the convex-body domination). Replace "the same section of \cite{CU}" by "\cite[\S4]{CU}", i.e.
+  "(\cite[\S4]{CU} also discusses vector-valued sparse operators)", and rebuild the PDF.
+
+Optional (stylistic only):
+- **O5 (l. 99).** Two consecutive sentences begin "For $p=2$"; e.g. "For $p=2$ the exponent is $3/2$, and their weights are
+  then of the form …".
+- **O6 (l. 517–519).** "Since $1-2^{-m}\ge0$, [display] since $(N+1)(2N+7)\ge2N(N+2)$": replace the second "since" by
+  "because".
+
+Once R3 is applied I have no further objections, and the paper may then be marked final.

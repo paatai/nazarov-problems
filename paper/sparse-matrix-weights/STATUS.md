@@ -276,7 +276,7 @@ The deferral is resolved: constructor B was verified (AUDIT.md, 04:25 PT), and t
 access to the paper (item 23 and References).
 
 ## Status
-**Both paper audits PASS WITH MINOR REVISIONS; revised (round 1, see `REVISIONS.md`); re-reviews by both auditors running.**
+**Both paper audits PASS WITH MINOR REVISIONS; revised (rounds 1–2, see `REVISIONS.md`); round-2 confirmations by both auditors running.**
 
 ## Audits
 - 2026-12-07 05:06 PT: paper audit 1 (bc-3729efd2…) and paper audit 2 (bc-d18b4f47…) launched (time box ~3 h). Blind checks of the statements beyond the
@@ -299,4 +299,7 @@ access to the paper (item 23 and References).
   fact (b)); code rerun byte-identical; clean build; PDF matches source. **One remaining required change RR-R1** (l. 161): the
   parenthetical on vector-valued sparse operators must cite [CU, §4], not "the same section" (§2). Stale STATUS notes (file md5s,
   §1.2 row on TV, BCTW locator in References) fixed. RR-R1 to be applied after audit 1's re-review returns.
+- 2026-12-07 05:52 PT: re-review by paper audit 1 (round 1): all changes verified; one remaining required change R3 = audit 2's RR-R1
+  (l. 161, [CU, §4]). Round 2 applied (only l. 161 changed; clean build): `main.tex` md5 8f263385…, `main.pdf` md5 2adcfa13….
+  Round-2 confirmations by both auditors launched.
 

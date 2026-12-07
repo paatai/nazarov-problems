@@ -24,3 +24,11 @@ Source before the round: md5 d47e5293…; after: see `STATUS.md`. Line numbers r
 | Audit 2 (coordinator note) | `STATUS.md` | TV marked as checked by paper audit 2 |
 
 Build: three pdflatex passes, 0 warnings, 23 pages; PDF metadata unchanged (author "Curated by Paata Ivanisvili", empty Creator/Producer).
+
+## Round 2 (2026-12-07 05:52 PT), after the round-1 re-reviews (audit 1 RR R3 = audit 2 RR-R1, the only remaining request)
+| Request | Location | Change |
+|---|---|---|
+| Audit 1 R3 = audit 2 RR-R1 (required) | l. 161 | "(the same section of \cite{CU} also discusses vector-valued sparse operators)" → "(\cite[\S4]{CU} also discusses vector-valued sparse operators)" |
+
+Only line 161 changed (diff against the round-1 source, md5 aba2aa4b…). Build: three pdflatex passes, 0 warnings, 23 pages; metadata
+unchanged. New files: `main.tex` md5 8f263385c5f2b1875d5c1440cdff60f3, `main.pdf` md5 2adcfa13416916c9d22d4ef5c0bfd26b.
