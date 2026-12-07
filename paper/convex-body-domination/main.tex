@@ -1,0 +1,832 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On the dimension dependence of convex body domination},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cb}[1]{\langle\!\langle #1\rangle\!\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\PW}{\mathrm{PW}}
+\newcommand{\F}{\mathrm{F}}
+\newcommand{\gpw}{\gamma^{\mathrm{pw}}}
+\newcommand{\Sib}{\mathsf{S}}
+\newcommand{\Fi}{\mathsf{F}}
+\newcommand{\Tr}{\mathsf{T}}
+\newcommand{\Co}{\mathsf{C}}
+\newcommand{\Nn}{\mathsf{N}}
+\newcommand{\loc}{\mathrm{loc}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Dimension dependence of convex body domination]{On the dimension dependence of convex body domination}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{42B20 (primary); 42B25, 52A21, 52A40}
+\keywords{Convex body domination, sparse domination, Calder\'on--Zygmund operators, Hilbert transform, Haar shifts, John ellipsoid, $\ell$-position}
+
+\begin{abstract}
+Nazarov, Petermichl, Treil and Volberg introduced convex body domination for operators acting on $\R^n$-valued functions and asked, in effect, whether scalar sparse domination of an operator $T$ always implies convex body domination of its coordinatewise extension. For sparse forms this was proved by Laukkarinen and Lorist with a constant of order $n^{1+1/r+1/s}$. We study how the best constants, normalized as $C/\eta$ where $\eta$ is the sparseness parameter, depend on $n$. For the sibling Haar shift and for the Hilbert transform, which have scalar sparse bounds with absolute constants, we show that the convex body $(r,s)$ sparse form constant is at least $c_\sigma n$ for $r,s\in[1,2]$ with $\sigma=1/r+1/s>1$, and that the pointwise convex body constant is at least $c\sqrt n$. Hence the exponent of $n$ in any general implication from scalar to convex body sparse forms is at least $1$. For Calder\'on--Zygmund operators with Dini continuous kernels we show that the pointwise constant is $O(n)$ and the $(1,1)$ form constant is $O(n\log(n+1))$; the argument combines an $\ell^2_n$-valued version of Lerner's local estimate, whose constant does not depend on $n$, with the John position and the $\ell$-position of convex bodies, respectively. For the Hilbert transform the form constants therefore grow like $n$ up to a logarithm. We also show that pointwise convex body domination is equivalent to scalar domination of all functions $\theta\cdot f$ by one sparse family, and that it implies $(1,1)$ convex body form domination with a loss of at most $\sqrt{\pi/2}\,n$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $T$ be a linear operator acting on real-valued functions on $\R^d$. It acts on $\R^n$-valued functions $f=(f_1,\dots,f_n)$ coordinatewise, $Tf=(Tf_1,\dots,Tf_n)$; this is the operator $T\otimes I_n$. Scalar sparse domination, the pointwise estimate $|Tu|\le C\sum_{Q\in\cS}\av{|u|}_Q\one_Q$ with a sparse family $\cS$ of cubes depending on $u$, is a standard tool for weighted estimates. Nazarov, Petermichl, Treil and Volberg~\cite{NPTV} introduced the corresponding notion for $T\otimes I_n$, in which the numbers $\av{|u|}_Q$ are replaced by the convex body averages $\cb{f}_Q\subset\R^n$ (Definition~\ref{d:cb}), and used it to prove estimates with matrix weights. In the introduction of~\cite{NPTV} (Section~1, page~3 of arXiv:1701.01907v3) they write:
+
+\begin{quote}
+And essentially, our first result is that if a scalar operator can be dominated by a sparse operator, then its vector version (i.e., its tensor product with the identity $\mathbf I_d$ in $\mathbb F^d$) can be dominated by our \emph{convex body valued} sparse operator.
+
+We were not able to prove the result in such generality, but we have proved it for all scalar operators that are known to admit domination by sparse operators, i.e., for $\omega$-Calder\'on--Zygmund operators with the modulus of continuity satisfying the Dini condition, and for a wide class of martingale operators, including the so-called \emph{big Haar shifts} and \emph{paraproducts}, see the definitions in Section 3.3 below.
+\end{quote}
+
+In~\cite{NPTV} the vector dimension is $d$ and the dimension of the underlying space is $N$; we write $n$ and $d$ instead. The quoted passage asks whether scalar sparse domination of $T$ implies convex body domination of $T\otimes I_n$. If it does, the next question is how the constants depend on $n$. This paper is about that dependence.
+
+\subsection{Definitions}
+Functions are real-valued unless stated otherwise. Cubes in $\R^d$ have sides parallel to the axes, $|E|$ is the Lebesgue measure of $E$, $\av{h}_Q=|Q|^{-1}\int_Qh$, and $\lambda Q$ is the cube with the same center as $Q$ and $\lambda$ times its side length. On $\R^n$ we use the Euclidean inner product $u\cdot v$ and norm $|u|$; for an $\R^n$-valued function $f$ and $\theta\in\R^n$, $\theta\cdot f=\sum_j\theta_jf_j$. We write $L^\infty_c$ for bounded measurable functions with compact support.
+
+\begin{definition}[Convex body averages]\label{d:cb}
+Let $Q$ be a cube, $1\le r<\infty$, $r'=r/(r-1)$, and $f\in L^r(Q;\R^n)$. Put
+\[
+\cb{f}_{L^r(Q)}=\Bigl\{\av{\varphi f}_Q:\ \varphi\colon Q\to\R \text{ measurable},\ \av{|\varphi|^{r'}}_Q^{1/r'}\le1\Bigr\},\qquad \cb{f}_Q=\cb{f}_{L^1(Q)},
+\]
+where for $r=1$ the condition is $\|\varphi\|_{L^\infty(Q)}\le1$. For sets $K,L\subset\R^n$ put $K\cdot L=\sup\{|k\cdot l|:k\in K,\ l\in L\}$.
+\end{definition}
+
+\begin{definition}[Sparse families]
+Let $0<\eta\le1$. A countable family $\cS$ of cubes is \emph{$\eta$-sparse} if there are pairwise disjoint measurable sets $E_Q\subset Q$, $Q\in\cS$, with $|E_Q|\ge\eta|Q|$.
+\end{definition}
+
+\begin{definition}[Convex body domination]\label{d:dom}
+Let $T\colon L^\infty_c(\R^d)\to L^1_\loc(\R^d)$ be linear, acting on $\R^n$-valued functions coordinatewise, and let $C>0$, $0<\eta\le1$.
+\begin{enumerate}
+\item $T$ satisfies $(\PW_n)(C,\eta)$ if for every $f\in L^\infty_c(\R^d;\R^n)$ there is an $\eta$-sparse family $\cS$ with
+\begin{equation}\label{e:pw}
+Tf(x)\in C\sum_{Q\in\cS}\cb{f}_Q\one_Q(x)\qquad\text{for a.e. }x\in\R^d.
+\end{equation}
+Here a series $\sum_QK_Q$ of compact sets with $\sum_Q\sup_{k\in K_Q}|k|<\infty$ denotes the set of all sums $\sum_Qk_Q$ with $k_Q\in K_Q$. Since $\cb{f}_Q$ lies in the ball of radius $\av{|f|}_Q$, the right side of~\eqref{e:pw} is defined at every $x$ with $\sum_{Q\in\cS}\av{|f|}_Q\one_Q(x)<\infty$, hence almost everywhere by Lemma~\ref{l:sparseL2}.
+\item Let $\Lambda\colon L^\infty_c(\R^d)\times L^\infty_c(\R^d)\to\R$ be bilinear, extended to $\R^n$-valued functions by $\Lambda(f,g)=\sum_{j=1}^n\Lambda(f_j,g_j)$, and let $1\le r,s<\infty$. Then $\Lambda$ satisfies $(\F^{r,s}_n)(C,\eta)$ if for all $f,g\in L^\infty_c(\R^d;\R^n)$ there is an $\eta$-sparse family $\cS$ with
+\begin{equation}\label{e:form}
+|\Lambda(f,g)|\le C\sum_{Q\in\cS}|Q|\,\cb{f}_{L^r(Q)}\cdot\cb{g}_{L^s(Q)}.
+\end{equation}
+The form of $T$ is $\Lambda_T(u,v)=\int(Tu)v$, so that $\Lambda_T(f,g)=\int Tf\cdot g$.
+\item The \emph{best constants} are
+\[
+\gpw_n(T)=\inf\Bigl\{\frac C\eta:\ T\text{ satisfies }(\PW_n)(C,\eta)\Bigr\},\qquad \gamma^{r,s}_n(\Lambda)=\inf\Bigl\{\frac C\eta:\ \Lambda\text{ satisfies }(\F^{r,s}_n)(C,\eta)\Bigr\},
+\]
+with $\inf\varnothing=\infty$, and $\gamma^{r,s}_n(T)=\gamma^{r,s}_n(\Lambda_T)$.
+\end{enumerate}
+\end{definition}
+
+For $n=1$ we have $\cb{u}_{L^r(Q)}=[-\av{|u|^r}_Q^{1/r},\av{|u|^r}_Q^{1/r}]$ (Lemma~\ref{l:cb}), so $(\PW_1)(C,\eta)$ is the usual pointwise sparse bound $|Tu|\le C\sum_{Q\in\cS}\av{|u|}_Q\one_Q$ and $(\F^{r,s}_1)(C,\eta)$ is the usual $(r,s)$ sparse form bound. The normalization $C/\eta$ is natural: all uses of a sparse bound go through the Carleson estimate $\sum_{Q\in\cS,\,Q\subset R}|Q|\le\eta^{-1}|R|$ or through Lemma~\ref{l:sparsesum} below, both of which see only $C/\eta$, and our lower bounds control exactly this quantity.
+
+In this language the quoted passage, and its bilinear analogue, ask the following.
+
+\begin{question}\label{q:main}
+\begin{enumerate}
+\item[(Q-pw)] If $T$ satisfies $(\PW_1)(C,\eta)$, does $T$ satisfy $(\PW_n)(C_n,\eta_n)$ for every $n$, with $C_n,\eta_n$ depending only on $C,\eta,n,d$?
+\item[(Q-form)] The same question for $(\F^{r,s}_1)$ and $(\F^{r,s}_n)$.
+\item[(Q-rate)] How do $\gpw_n(T)$ and $\gamma^{r,s}_n(T)$ grow with $n$, for specific operators and in the general implications?
+\end{enumerate}
+\end{question}
+
+\subsection{Known results}
+\begin{enumerate}
+\item Nazarov, Petermichl, Treil and Volberg proved $(\PW_n)$ for every $n$ for Calder\'on--Zygmund operators with Dini continuous kernels~\cite[Theorem~3.4]{NPTV} and for big Haar shifts and paraproducts~\cite[Theorem~3.7]{NPTV}. Both results go through the abstract reduction~\cite[Lemma~3.2]{NPTV}, which deduces a vector-valued local estimate from three scalar local estimates (recalled in Remark~\ref{r:NPTV}). Its proof normalizes $\cb{f}$ by the John ellipsoid and applies the scalar hypothesis with parameter $\delta/n$ to $n$ coordinate functions; for fixed $\delta$ this gives a constant of order $n^2$ (the factor $Cd^2$ in the last display of that proof, in their notation).
+\item Hyt\"onen~\cite[Proposition~4.6 and Corollary~5.4]{Hyt} showed that a scalar single-scale estimate with exceptional set of relative measure $\varepsilon$ implies convex body domination of sparse forms with constant $cn^{3/2}$ and a $(1-n\varepsilon)$-sparse family.
+\item Laukkarinen and Lorist~\cite[Theorem~A]{LL} answered (Q-form) in the affirmative: if $1\le r,s<\infty$, $1/r+1/s>1$, and a bilinear form satisfies $(r,s)$ sparse form domination with constant $C$ and an $\eta$-sparse family, then for $\C^n$-valued functions it satisfies convex body $(r,s)$ domination with a $1/(2\cdot3^d)$-sparse family and constant $\lesssim_{d,r,s}n^{1+1/r+1/s}\eta^{-1}C$. In our notation (see Remark~\ref{r:complex} for real versus complex scalars), $\gamma^{r,s}_n\lesssim_{d,r,s}n^{1+1/r+1/s}\gamma^{r,s}_1$.
+\item The scalar local estimate behind pointwise sparse domination of Dini Calder\'on--Zygmund operators is Lerner's~\cite[(3.4)]{Ler16}; its convex body version is in~\cite[proof of Theorem~3.4]{NPTV}, and its Banach space valued version is discussed in~\cite[Example~5.8]{Hyt}.
+\item For comparison, Lorist and Nieraeth~\cite{LoN} proved that scalar sparse domination implies sparse domination for functions with values in tuples of quasi-Banach function spaces satisfying a UMD-type condition. There the averages are scalar (averages of norms) and convex bodies do not appear.
+\end{enumerate}
+As far as we know, (Q-pw) is open, and the growth rates in (Q-rate) have not been determined.
+
+\subsection{Results}
+The reformulation and the comparison of the two notions are elementary.
+
+\begin{proposition}\label{p:intro-ref}
+Let $T\colon L^\infty_c(\R^d)\to L^1_\loc(\R^d)$ be linear, $n\ge1$, $C>0$ and $0<\eta\le1$.
+\begin{enumerate}
+\item Let $f\in L^\infty_c(\R^d;\R^n)$ and let $\cS$ be $\eta$-sparse. Then~\eqref{e:pw} holds if and only if for every $\theta\in\R^n$
+\[
+|T(\theta\cdot f)(x)|\le C\sum_{Q\in\cS}\av{|\theta\cdot f|}_Q\one_Q(x)\qquad\text{for a.e. }x.
+\]
+\item If $T$ satisfies $(\PW_n)(C,\eta)$, then $\Lambda_T$ satisfies $(\F^{1,1}_n)(\sqrt{\pi/2}\,nC,\eta)$. Hence $\gamma^{1,1}_n(T)\le\sqrt{\pi/2}\,n\,\gpw_n(T)$.
+\end{enumerate}
+\end{proposition}
+
+Thus $(\PW_n)$ asks for scalar sparse domination of all functions in the $n$-dimensional space $\{\theta\cdot f:\theta\in\R^n\}$ by \emph{one} sparse family, while $(\PW_1)$ provides one family for each function.
+
+Our first main results are lower bounds for two operators on $\R$ with scalar sparse bounds with absolute constants: the sibling Haar shift $\Sib$, defined by $\Sib h_J=h_{J^{\mathrm s}}$ on the Haar basis, where $J^{\mathrm s}$ is the dyadic sibling of $J$ (Section~\ref{s:pairings}), and the Hilbert transform $Hu(x)=\mathrm{p.v.}\,\frac1\pi\int\frac{u(y)}{x-y}\,dy$.
+
+\begin{theorem}\label{t:intro-forms}
+Let $T\in\{\Sib,H\}$, $n\ge1$, $r,s\in[1,2]$ and $\sigma=1/r+1/s>1$. Then
+\[
+\gamma^{r,s}_n(T)\ge\frac{\kappa_T(n)\,n}{3.11+2.77/(\sigma-1)}\qquad\text{and}\qquad\gamma^{1,1}_n(T)\ge\frac{\kappa_T(n)\,n}{4.27},
+\]
+where $\kappa_\Sib(n)=\frac12$ and $\kappa_H(n)=0.37-0.16/n\ge0.21$. In particular $\gamma^{1,1}_n(\Sib)\ge n/8.54$ and $\gamma^{1,1}_n(H)\ge0.049\,n$.
+\end{theorem}
+
+\begin{theorem}\label{t:intro-pw}
+Let $T\in\{\Sib,H\}$ and $n\ge1$. Then $\gpw_n(T)\ge\kappa_T(n)\sqrt n/4.07$. In particular $\gpw_n(\Sib)\ge\sqrt n/8.2$ and $\gpw_n(H)\ge0.051\sqrt n$.
+\end{theorem}
+
+Both operators satisfy $(\PW_1)(C_0,\eta_0)$, hence $(\F^{r,s}_1)(C_0,\eta_0)$ for all $r,s\ge1$, with absolute constants $C_0,\eta_0$ (Remark~\ref{r:scalar}). So Theorem~\ref{t:intro-forms} shows that any implication from $(\F^{r,s}_1)$ to $(\F^{r,s}_n)$ valid for all bilinear forms on $L^\infty_c(\R)\times L^\infty_c(\R)$ must lose a factor at least linear in $n$; in particular, for $r,s\in[1,2]$ the exponent $1+1/r+1/s$ in~\cite[Theorem~A]{LL} cannot be replaced by any exponent smaller than $1$ (Remark~\ref{r:complex}). Theorem~\ref{t:intro-pw} shows that a positive answer to (Q-pw) must allow $C_n/\eta_n\gtrsim\sqrt n$.
+
+Our second group of results concerns Dini Calder\'on--Zygmund operators (Definition~\ref{d:CZO}); the Hilbert transform is one.
+
+\begin{theorem}\label{t:intro-czo-pw}
+Let $T$ be a Dini Calder\'on--Zygmund operator on $\R^d$, and let $c_*$ be the constant in~\eqref{e:cstar}, which depends only on $d$, $\|T\|_{L^2\to L^2}$, $c_K$ and $\|\omega\|_{\mathrm{Dini}}$. For every $n\ge1$ and $f\in L^\infty_c(\R^d;\R^n)$ there is a $(2\cdot3^d)^{-1}$-sparse family $\cS$ such that
+\[
+Tf(x)\in\sqrt{\pi/2}\;c_*\,n\sum_{Q\in\cS}\cb{f}_Q\one_Q(x)\qquad\text{for a.e. }x.
+\]
+Hence $\gpw_n(T)\le2\cdot3^d\sqrt{\pi/2}\;c_*\,n$.
+\end{theorem}
+
+\begin{theorem}\label{t:intro-czo-form}
+Let $T$ and $c_*$ be as in Theorem~\ref{t:intro-czo-pw} and let $C_0$ be the absolute constant of Theorem~\ref{t:MM}. For every $n\ge1$ and $f,g\in L^\infty_c(\R^d;\R^n)$ there is a $(2\cdot3^d)^{-1}$-sparse family $\cS$ such that
+\[
+|\Lambda_T(f,g)|\le\frac\pi2\,C_0\,c_*\,n\log(n+1)\sum_{Q\in\cS}|Q|\,\cb{f}_Q\cdot\cb{g}_Q.
+\]
+Hence $\gamma^{1,1}_n(T)\le\pi\,3^d\,C_0\,c_*\,n\log(n+1)$.
+\end{theorem}
+
+Since $\cb{u}_{L^1(Q)}\subset\cb{u}_{L^r(Q)}$ for $r\ge1$, we have $\gamma^{r,s}_n\le\gamma^{1,1}_n$. Combining this with Theorems~\ref{t:intro-forms}--\ref{t:intro-czo-form} gives the following.
+
+\begin{corollary}\label{c:H}
+There is an absolute constant $C$ such that for all $n\ge1$
+\[
+0.049\,n\le\gamma^{1,1}_n(H)\le Cn\log(n+1),\qquad 0.051\sqrt n\le\gpw_n(H)\le Cn,
+\]
+and, for $r,s\in[1,2]$ with $\sigma=1/r+1/s>1$, $\;0.21\,n/(3.11+2.77/(\sigma-1))\le\gamma^{r,s}_n(H)\le Cn\log(n+1)$.
+\end{corollary}
+
+\subsection{Comments on novelty}
+As far as we can tell, Theorems~\ref{t:intro-forms}, \ref{t:intro-pw} and~\ref{t:intro-czo-form} are new. Theorem~\ref{t:intro-czo-pw} improves the order $n^2$ that one obtains by tracking constants in~\cite{NPTV}. Its proof rests on an $\ell^2_n$-valued version of Lerner's local estimate with a constant independent of $n$ (Lemma~\ref{l:lerner}); this is standard vector-valued Calder\'on--Zygmund theory and is probably known to experts, so Theorem~\ref{t:intro-czo-pw} may be folklore. Proposition~\ref{p:intro-ref} is elementary. Part~(1) is implicit in the definitions (the support function of a Minkowski sum is the sum of the support functions), and Lemma~\ref{l:pw-form} behind part~(2) uses the same John-ellipsoid normalization as~\cite[Lemma~3.2]{NPTV} and~\cite[Lemma~4.1]{Hyt}.
+
+The lower bounds are proved by testing against $\R^n$-valued functions whose coordinates oscillate at widely separated scales $2^{-Lk}$, $1\le k\le n$, $L\ge n$. On any interval, the coordinates oscillating at scales finer than the interval form an almost orthogonal system, and the coordinates oscillating at coarser scales are constant on the interval except for those whose grid passes through it. As a result every convex body sparse form is $O(1)$, while the pairings $\Lambda_\Sib(f,g)$ and $\Lambda_H(f,g)$ are of order $n$. The upper bounds come from three ingredients: the $\ell^2_n$-valued local estimate, which requires one stopping time for all coordinates together instead of one for each coordinate; a change of frame, which commutes with $T$; and a choice of frame adapted to $\cb{f}_{3Q}$, namely the John position for pointwise bounds and the $\ell$-position (the $MM^*$-estimate) for forms.
+
+\subsection{Organization}
+Section~\ref{s:prelim} collects facts about convex body averages, sparse families and convex geometry. Section~\ref{s:ref} proves Proposition~\ref{p:intro-ref}. Section~\ref{s:lower} proves Theorems~\ref{t:intro-forms} and~\ref{t:intro-pw}. Section~\ref{s:czo} proves Theorems~\ref{t:intro-czo-pw} and~\ref{t:intro-czo-form}. Section~\ref{s:open} discusses (Q-pw) and the remaining gaps.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Convex body averages}
+For a compact convex set $K\subset\R^n$ let $h_K(\theta)=\sup_{k\in K}\theta\cdot k$ be its support function. Two compact convex sets with the same support function are equal, and $y\in K$ if and only if $\theta\cdot y\le h_K(\theta)$ for all $\theta$ (Hahn--Banach separation). For symmetric $K,L$ we have $K\cdot L=\sup_{l\in L}h_K(l)$.
+
+\begin{lemma}\label{l:cb}
+Let $Q$ be a cube, $1\le r<\infty$ and $f\in L^r(Q;\R^n)$. Then $K=\cb{f}_{L^r(Q)}$ is compact, convex and symmetric, $h_K(\theta)=\av{|\theta\cdot f|^r}_Q^{1/r}$, and $K$ lies in the ball of radius $\av{|f|^r}_Q^{1/r}$. Moreover:
+\begin{enumerate}
+\item if $1\le r\le\tilde r<\infty$ and $f\in L^{\tilde r}(Q;\R^n)$, then $\cb{f}_{L^r(Q)}\subset\cb{f}_{L^{\tilde r}(Q)}$;
+\item for a linear map $A\colon\R^n\to\R^m$, $\cb{Af}_{L^r(Q)}=A\cb{f}_{L^r(Q)}$;
+\item if $f=0$ a.e.\ on $Q\setminus J$ for a cube $J\subset Q$, then $\cb{f}_{L^r(Q)}=(|J|/|Q|)^{1/r}\cb{f}_{L^r(J)}$;
+\item if $f=f^1+f^2$ with $f^1,f^2\in L^r(Q;\R^n)$, then $\cb{f}_{L^r(Q)}\subset\cb{f^1}_{L^r(Q)}+\cb{f^2}_{L^r(Q)}$.
+\end{enumerate}
+Item (3) holds verbatim for intervals $J\subset Q$ when $d=1$, with the same proof.
+\end{lemma}
+
+\begin{proof}
+The set of admissible $\varphi$ is the closed unit ball of $L^{r'}(Q,dx/|Q|)$. It is weak-$*$ compact, and $\varphi\mapsto\av{\varphi f}_Q$ is weak-$*$ continuous because $f\in L^r$; so $K$ is compact, and it is clearly convex and symmetric. By duality, $h_K(\theta)=\sup_\varphi\av{\varphi\,\theta\cdot f}_Q=\av{|\theta\cdot f|^r}_Q^{1/r}$, and $|\av{\varphi f}_Q|\le\av{|\varphi||f|}_Q\le\av{|f|^r}_Q^{1/r}$ by H\"older's inequality. (1) follows from $\av{|\varphi|^{\tilde r'}}_Q^{1/\tilde r'}\le\av{|\varphi|^{r'}}_Q^{1/r'}$. (2) is immediate from the definition. For (3), compare support functions: $\av{|\theta\cdot f|^r}_Q^{1/r}=(|J|/|Q|)^{1/r}\av{|\theta\cdot f|^r}_J^{1/r}$. (4) holds because $\av{\varphi f}_Q=\av{\varphi f^1}_Q+\av{\varphi f^2}_Q$.
+\end{proof}
+
+\subsection{Sparse families}
+The following inequality is standard; it is used for instance in~\cite[proof of Theorem~3.4]{LL}.
+
+\begin{lemma}\label{l:sparsesum}
+Let $\cS$ be $\eta$-sparse, let $a_Q\ge0$ for $Q\in\cS$, and let $m\colon\R^d\to[0,\infty]$ be measurable with $a_Q\le m(x)$ for all $Q\in\cS$ and $x\in Q$. Then $\sum_{Q\in\cS}|Q|a_Q\le\eta^{-1}\int_{\R^d}m$.
+\end{lemma}
+
+\begin{proof}
+$|Q|a_Q\le\eta^{-1}|E_Q|a_Q\le\eta^{-1}\int_{E_Q}m$, and the sets $E_Q$ are pairwise disjoint.
+\end{proof}
+
+Let $Mh(x)=\sup_{Q\ni x}\av{|h|}_Q$ be the uncentered maximal function over cubes. It is of weak type $(1,1)$ with a constant $c_d$ and bounded on $L^2$ with a constant $c_d'$, both depending only on $d$.
+
+\begin{lemma}\label{l:sparseL2}
+Let $\cS$ be $\eta$-sparse and $h\in L^2(\R^d)$. Then $\bigl\|\sum_{Q\in\cS}\av{|h|}_Q\one_Q\bigr\|_{L^2}\le\eta^{-1}(c_d')^2\|h\|_{L^2}$. In particular, for $f\in L^\infty_c(\R^d;\R^n)$ we have $\sum_{Q\in\cS}\av{|f|}_Q\one_Q(x)<\infty$ for a.e.\ $x$.
+\end{lemma}
+
+\begin{proof}
+For $0\le u\in L^2$, Lemma~\ref{l:sparsesum} with $m=Mh\cdot Mu$ gives $\int\sum_Q\av{|h|}_Q\one_Q\,u=\sum_Q|Q|\av{|h|}_Q\av{u}_Q\le\eta^{-1}\|Mh\|_2\|Mu\|_2$. Apply this to $h=|f|$.
+\end{proof}
+
+\subsection{\texorpdfstring{A Gaussian identity, John's theorem and the $\ell$-position}{A Gaussian identity, John's theorem and the l-position}}
+Let $V$ be a Euclidean space of dimension $m\ge1$, $S_V$ its unit sphere and $\sigma_V$ the normalized surface measure on $S_V$. Put $c_m=\int_{S_V}|\theta\cdot e|\,d\sigma_V(\theta)$ for a unit vector $e$; this does not depend on $e$ or on $V$ (only on $m$). For a compact convex symmetric $K\subset V$ put
+\[
+M^*_V(K)=\int_{S_V}h_K\,d\sigma_V,\qquad M_V(K)=\int_{S_V}\|\theta\|_K\,d\sigma_V(\theta),
+\]
+where $\|\cdot\|_K$ is the gauge of $K$ (used only when $K$ has nonempty interior in $V$). The polar of such a $K$ in $V$ is $K^\circ_V=\{y\in V:h_K(y)\le1\}$; it is compact, $h_{K^\circ_V}=\|\cdot\|_K$, so $M^*_V(K^\circ_V)=M_V(K)$, and $(AK)^\circ_V=A^{-*}K^\circ_V$ for invertible linear $A\colon V\to V$, where $A^{-*}=(A^*)^{-1}$.
+
+\begin{lemma}\label{l:gauss}
+\begin{enumerate}
+\item For every $v\in V$, $\int_{S_V}|\theta\cdot v|\,d\sigma_V(\theta)=c_m|v|$.
+\item $c_m^{-1}\le\sqrt{\pi m/2}$.
+\item Let $Q$ be a cube and $F\in L^1(Q;V)$. Then $\av{|F|}_Q=c_m^{-1}M^*_V(\cb{F}_Q)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) follows from rotation invariance. For (2), let $G$ be a standard Gaussian vector in $V$; then $G=|G|\Theta$ with $\Theta$ uniformly distributed on $S_V$ and independent of $|G|$. For a unit vector $e$, $\sqrt{2/\pi}=\mathbb E|G\cdot e|=\mathbb E|G|\cdot c_m\le\sqrt m\,c_m$, since $\mathbb E|G|\le(\mathbb E|G|^2)^{1/2}=\sqrt m$. For (3), apply (1) with $v=F(x)$, average over $x\in Q$ and use Fubini's theorem and $h_{\cb{F}_Q}(\theta)=\av{|\theta\cdot F|}_Q$ (Lemma~\ref{l:cb}).
+\end{proof}
+
+\begin{theorem}[John~\cite{John}]\label{t:John}
+Let $K\subset V$ be compact, convex, symmetric, with nonempty interior in $V$, $\dim V=m$. There is an invertible linear map $A\colon V\to V$ with $B_V\subset AK\subset\sqrt m\,B_V$, where $B_V$ is the unit ball of $V$.
+\end{theorem}
+
+\begin{theorem}[$MM^*$-estimate]\label{t:MM}
+There is an absolute constant $C_0$ such that for every Euclidean space $V$ of dimension $m\ge1$ and every compact convex symmetric $K\subset V$ with nonempty interior there is an invertible linear map $A\colon V\to V$ with
+\[
+M_V(AK)\,M^*_V(AK)\le C_0\log(m+1).
+\]
+\end{theorem}
+
+Theorem~\ref{t:MM} is the combination of the $\ell$-position of Figiel and Tomczak-Jaegermann~\cite{FTJ} and Lewis~\cite{Lew}, which bounds $M_V(AK)M^*_V(AK)$ by a constant multiple of the $K$-convexity constant of the normed space with unit ball $K$, with Pisier's estimate~\cite{Pis82} of the $K$-convexity constant of an $m$-dimensional normed space by a constant multiple of $\log(m+1)$; see~\cite[Chapters~2 and~3]{Pis89} for both steps. For $m=1$ the product equals $1$.
+
+\begin{lemma}\label{l:frame}
+Let $Q$ be a cube, $F\in L^1(Q;\R^n)$, $K=\cb{F}_Q$, $V=\spn K$ and $m=\dim V\ge1$. Then $F(x)\in V$ for a.e.\ $x\in Q$, and for every invertible linear $A\colon V\to V$,
+\[
+\av{|AF|}_Q=c_m^{-1}M^*_V(AK).
+\]
+If moreover $B_V\subset AK\subset\sqrt m\,B_V$, then $\av{|AF|}_Q\le\sqrt{\pi/2}\,m$.
+\end{lemma}
+
+\begin{proof}
+If $\theta\perp V$, then $\av{|\theta\cdot F|}_Q=h_K(\theta)=0$, so $\theta\cdot F=0$ a.e.\ on $Q$; applying this to a basis of $V^\perp$ gives $F\in V$ a.e. Then $AF\in L^1(Q;V)$ and $\cb{AF}_Q=AK$ by Lemma~\ref{l:cb}(2), so Lemma~\ref{l:gauss}(3) gives the identity. If $AK\subset\sqrt mB_V$, then $M^*_V(AK)\le\sqrt m$ and Lemma~\ref{l:gauss}(2) gives $\av{|AF|}_Q\le\sqrt m\sqrt{\pi m/2}$.
+\end{proof}
+
+\begin{lemma}\label{l:dual}
+Let $K,L\subset\R^n$ be compact, convex and symmetric, $V=\spn K$ with $m=\dim V\ge1$, $\pi_V$ the orthogonal projection onto $V$, and $A\colon V\to V$ invertible and linear. Then $\pi_VL\subset(K\cdot L)\,K^\circ_V$ and
+\[
+M^*_V(A^{-*}\pi_VL)\le(K\cdot L)\,M_V(AK).
+\]
+\end{lemma}
+
+\begin{proof}
+For $l\in L$ and $k\in K\subset V$ we have $k\cdot\pi_Vl=k\cdot l$, so $h_K(\pi_Vl)\le K\cdot L$, that is, $\pi_Vl\in(K\cdot L)K^\circ_V$. Hence $A^{-*}\pi_VL\subset(K\cdot L)A^{-*}K^\circ_V=(K\cdot L)(AK)^\circ_V$, and $M^*_V((AK)^\circ_V)=M_V(AK)$.
+\end{proof}
+
+\section{Pointwise domination: reformulation and comparison with forms}\label{s:ref}
+
+\begin{proof}[Proof of Proposition~\ref{p:intro-ref}(1)]
+For $f\in L^\infty_c(\R^d;\R^n)$ and $\theta\in\R^n$ we have $\theta\cdot Tf=T(\theta\cdot f)$ a.e., by linearity. By Lemma~\ref{l:sparseL2} there is a null set $N_0$ such that for $x\notin N_0$ the number $A(x)=\sum_{Q\in\cS}\av{|f|}_Q\one_Q(x)$ is finite. For such $x$ the set $K_x=C\sum_{Q\in\cS,\,Q\ni x}\cb{f}_Q$ is defined. It is compact, convex and symmetric: it is the image of the compact product $\prod_{Q\ni x}\cb{f}_Q$ under the map $(k_Q)\mapsto C\sum_Qk_Q$, which is continuous because the tails are uniformly small. Its support function is $h_{K_x}(\theta)=C\sum_{Q\ni x}\av{|\theta\cdot f|}_Q$.
+
+If~\eqref{e:pw} holds, then for each $\theta$ and a.e.\ $x$, $|T(\theta\cdot f)(x)|=|\theta\cdot Tf(x)|\le h_{K_x}(\theta)$, as claimed. Conversely, let $\Theta\subset\R^n$ be countable and dense, and let $N\supset N_0$ be a null set such that for $x\notin N$ and all $\theta\in\Theta$ we have $\theta\cdot Tf(x)=T(\theta\cdot f)(x)$ and the assumed inequality. For $x\notin N$ both $\theta\mapsto|\theta\cdot Tf(x)|$ and $\theta\mapsto h_{K_x}(\theta)$ are continuous (the latter is Lipschitz with constant $CA(x)$, since $|\av{|\theta\cdot f|}_Q-\av{|\theta'\cdot f|}_Q|\le|\theta-\theta'|\av{|f|}_Q$). Hence $\theta\cdot Tf(x)\le h_{K_x}(\theta)$ for all $\theta\in\R^n$, and $Tf(x)\in K_x$ by Hahn--Banach separation.
+\end{proof}
+
+\begin{lemma}\label{l:pw-form}
+Let $Q$ be a cube, $K\subset\R^n$ compact, convex and symmetric with $m=\dim\spn K$, and $g\in L^1(Q;\R^n)$. Then
+\[
+\av{h_K(g)}_Q\le\sqrt{\pi/2}\;m\;K\cdot\cb{g}_Q .
+\]
+\end{lemma}
+
+\begin{proof}
+If $m=0$, both sides vanish. Otherwise let $V=\spn K$, $L=\cb{g}_Q$, and let $A$ be as in Theorem~\ref{t:John}, so that $A^{-1}B_V\subset K\subset\sqrt m\,A^{-1}B_V$. For $y\in\R^n$ we have $h_K(y)=h_K(\pi_Vy)$ and $h_{A^{-1}B_V}(\pi_Vy)=|A^{-*}\pi_Vy|$, so $h_K(y)\le\sqrt m\,|A^{-*}\pi_Vy|$. The function $G=A^{-*}\pi_Vg$ takes values in $V$ and $\cb{G}_Q=A^{-*}\pi_VL$ by Lemma~\ref{l:cb}(2). By Lemma~\ref{l:gauss},
+\[
+\av{|G|}_Q=c_m^{-1}M^*_V(A^{-*}\pi_VL)\le c_m^{-1}\sup_{l\in L}|A^{-*}\pi_Vl|=c_m^{-1}\sup_{l\in L}h_{A^{-1}B_V}(\pi_Vl)\le c_m^{-1}\sup_{l\in L}h_K(l)=c_m^{-1}K\cdot L .
+\]
+Hence $\av{h_K(g)}_Q\le\sqrt m\,c_m^{-1}K\cdot L\le\sqrt{\pi/2}\,m\,K\cdot L$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:intro-ref}(2)]
+Let $f,g\in L^\infty_c(\R^d;\R^n)$, and let $\cS$ be the $\eta$-sparse family given by $(\PW_n)(C,\eta)$ for $f$. With $K_x$ as above, for a.e.\ $x$ we have $|Tf(x)\cdot g(x)|\le h_{K_x}(g(x))=C\sum_{Q\ni x}h_{\cb{f}_Q}(g(x))$, since $K_x$ is symmetric. Integrating and using Tonelli's theorem and Lemma~\ref{l:pw-form} with $m\le n$,
+\[
+|\Lambda_T(f,g)|\le C\sum_{Q\in\cS}|Q|\,\av{h_{\cb{f}_Q}(g)}_Q\le\sqrt{\pi/2}\,n\,C\sum_{Q\in\cS}|Q|\,\cb{f}_Q\cdot\cb{g}_Q .\qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{r:pwform-sharp}
+The factor in Lemma~\ref{l:pw-form} cannot be smaller than $\sqrt m$. Let $Q=[0,1)$, $K$ the closed unit ball of $\R^m$, and $g=(\rho_1,\dots,\rho_m)$, where $\rho_j$ are the Rademacher functions on $[0,1)$. Then $\av{h_K(g)}_Q=\av{|g|}_Q=\sqrt m$, while $K\cdot\cb{g}_Q=\sup_{|\theta|\le1}\av{|\theta\cdot g|}_Q\le\sup_{|\theta|\le1}\av{|\theta\cdot g|^2}_Q^{1/2}=1$ by orthonormality. We do not know the best factor in Proposition~\ref{p:intro-ref}(2) itself.
+\end{remark}
+
+\section{Lower bounds}\label{s:lower}
+
+Throughout this section $d=1$, $n\ge1$, and $L\ge3$ is an integer; at the end we take $L=\max(n,3)$. Cubes are bounded intervals, and Lemmas~\ref{l:cb} and~\ref{l:sparsesum} are used for intervals. Put $s_k=2^{-Lk}$ for $1\le k\le n$, and let $\cD_k$ be the set of dyadic intervals of length $s_k$ contained in $[0,1)$. For $P\in\cD_k$ let $P^{(1)},\dots,P^{(4)}$ be its four quarters, from left to right.
+
+\subsection{Test functions}
+Define $f_k,g_k\colon\R\to\{-1,0,1\}$, vanishing outside $[0,1)$, by prescribing their values on the quarters $P^{(1)},\dots,P^{(4)}$ of every $P\in\cD_k$:
+\begin{align*}
+&\text{Example }\Sib:&& f_k=(1,-1,0,0),&& g_k=(0,0,1,-1);\\
+&\text{Example }H:&& f_k=(1,0,-1,0),&& g_k=(0,1,0,-1).
+\end{align*}
+For instance, in Example $\Sib$ the function $f_k$ equals $1$ on $P^{(1)}$, $-1$ on $P^{(2)}$ and $0$ on $P^{(3)}\cup P^{(4)}$. Put $f=(f_1,\dots,f_n)$ and $g=(g_1,\dots,g_n)$. In both examples:
+\begin{enumerate}
+\item[(S1)] on $[0,1)$ the functions $f_k$ and $g_k$ have disjoint supports and $|f_k|+|g_k|=1$;
+\item[(S2)] $f_k$ and $g_k$ are constant on every cell $[ms_k/4,(m+1)s_k/4)$, $m\in\Z$;
+\item[(S3)] the primitives $F_k(x)=\int_0^xf_k$ and $G_k(x)=\int_0^xg_k$ take values in $[0,s_k/4]$ on $[0,1]$ and vanish on $s_k\Z\cap[0,1]$;
+\item[(S4)] $\supp f_k\cap[0,1)$ and $\supp g_k\cap[0,1)$ are the intersections with $[0,1)$ of $s_k$-periodic sets $E$ with $|E\cap[a,a+s_k)|=s_k/2$ for all $a$.
+\end{enumerate}
+For a bounded interval $I$ and $r,s\in[1,\infty)$ put
+\[
+P_{r,s}(I)=\cb{f}_{L^r(I)}\cdot\cb{g}_{L^s(I)},\qquad P^{\mathrm{pw}}(I)=\frac1{|I|^2}\int_I\int_I|g(x)\cdot f(y)|\,dy\,dx .
+\]
+
+\subsection{Geometry of the averages}
+For an interval $J\subset[0,1)$ of length $t$ split $\{1,\dots,n\}$ into the sets of \emph{fine}, \emph{transition} and \emph{coarse} indices,
+\[
+\Fi(J)=\{k:s_k\le t\},\qquad\Tr(J)=\{k:t<s_k\le4t\},\qquad\Co(J)=\{k:s_k>4t\},
+\]
+and let $\Nn(J)$ be the set of $k\in\Co(J)$ such that the interior of $J$ contains a point of $\frac{s_k}4\Z$ (\emph{straddled} indices). Since $s_k/s_{k+1}=2^L\ge8$, the set $\Tr(J)$ has at most one element. For a set $\pi\subset\{1,\dots,n\}$ and an $\R^n$-valued function $u$ let $u^\pi=(u_k\one_{k\in\pi})_{k=1}^n$, and let $e_1,\dots,e_n$ be the standard basis of $\R^n$.
+
+\begin{lemma}[Splitting]\label{l:split}
+If $\{1,\dots,n\}$ is the disjoint union of $\pi_1,\dots,\pi_p$, then for every bounded interval $I$ and $r,s\ge1$
+\[
+P_{r,s}(I)\le\sum_{i=1}^p\cb{f^{\pi_i}}_{L^r(I)}\cdot\cb{g^{\pi_i}}_{L^s(I)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $a=\av{\varphi f}_I\in\cb{f}_{L^r(I)}$ and $b=\av{\psi g}_I\in\cb{g}_{L^s(I)}$. Then $a=\sum_ia_i$ and $b=\sum_ib_i$ with $a_i=\av{\varphi f^{\pi_i}}_I\in\cb{f^{\pi_i}}_{L^r(I)}$ and $b_i=\av{\psi g^{\pi_i}}_I\in\cb{g^{\pi_i}}_{L^s(I)}$. The vectors $a_i,b_i$ lie in the coordinate subspace spanned by $\{e_k:k\in\pi_i\}$, and these subspaces are mutually orthogonal, so $|a\cdot b|=|\sum_ia_i\cdot b_i|\le\sum_i\cb{f^{\pi_i}}_{L^r(I)}\cdot\cb{g^{\pi_i}}_{L^s(I)}$.
+\end{proof}
+
+\begin{lemma}[One coordinate]\label{l:onecoord}
+Let $J\subset[0,1)$ be an interval, $1\le k\le n$, $\alpha=\av{|f_k|}_J$ and $r,s\ge1$. Then $\av{|g_k|}_J=1-\alpha$ and
+\[
+\cb{f_ke_k}_{L^r(J)}\cdot\cb{g_ke_k}_{L^s(J)}=\alpha^{1/r}(1-\alpha)^{1/s}\le\beta_{r,s}:=\max_{0\le a\le1}a^{1/r}(1-a)^{1/s}.
+\]
+Both $\alpha^{1/r}(1-\alpha)^{1/s}$ and $\alpha(1-\alpha)$ vanish if $k\in\Co(J)\setminus\Nn(J)$. Moreover $\beta_{1,1}=\frac14$ and $\beta_{r,s}\le\frac12$ for $r,s\in[1,2]$.
+\end{lemma}
+
+\begin{proof}
+By (S1), $|f_k|$ and $|g_k|=1-|f_k|$ are indicator functions on $J$. By Lemma~\ref{l:cb}, $\cb{f_ke_k}_{L^r(J)}=[-\alpha^{1/r},\alpha^{1/r}]e_k$ and $\cb{g_ke_k}_{L^s(J)}=[-(1-\alpha)^{1/s},(1-\alpha)^{1/s}]e_k$, which gives the identity. If $k\in\Co(J)\setminus\Nn(J)$, the interior of $J$ lies in one open cell of $\frac{s_k}4\Z$; by (S2) and (S1), one of $f_k,g_k$ vanishes on that cell, so $\alpha\in\{0,1\}$. Clearly $\beta_{1,1}=\max a(1-a)=\frac14$, and for $r,s\le2$ we have $a^{1/r}(1-a)^{1/s}\le(a(1-a))^{1/2}\le\frac12$.
+\end{proof}
+
+\begin{lemma}[Fine block]\label{l:fine}
+Let $J\subset[0,1)$ be an interval of length $t$ and $\Fi=\Fi(J)\neq\varnothing$. Let $\mathcal G=(\av{f_jf_k}_J)_{j,k\in\Fi}$ and $\mathcal H=(\av{g_jg_k}_J)_{j,k\in\Fi}$. Then $\mathcal G_{kk},\mathcal H_{kk}\le\frac34$ for $k\in\Fi$, and the operator norms satisfy
+\[
+\|\mathcal G\|,\ \|\mathcal H\|\le\rho_L:=\frac34+2^{-L-1}+\frac1{2(2^L-1)} .
+\]
+Consequently $\cb{f^{\Fi}}_{L^r(J)}\cdot\cb{g^{\Fi}}_{L^s(J)}\le\rho_L$ for all $r,s\in[1,2]$. Note that $\rho_L\le\rho_3=0.88392\ldots<0.884$.
+\end{lemma}
+
+\begin{proof}
+\emph{Diagonal.} Let $k\in\Fi$, so $s_k\le t$, and let $E$ be the periodic set of (S4) for $f_k$. Write $t=qs_k+\rho'$ with $q\in\Z_{\ge0}$ and $0\le\rho'<s_k$. Then $J$ is the union of $q$ intervals of length $s_k$ and one interval of length $\rho'$, so
+\[
+|J\cap E|\le\frac{qs_k}2+\min\Bigl(\rho',\frac{s_k}2\Bigr)\le\frac t2+\frac{s_k}4 ;
+\]
+indeed, if $\rho'\le s_k/2$ the middle expression is $\frac t2+\frac{\rho'}2$, and otherwise it is $\frac t2+\frac{s_k-\rho'}2$. Hence $\mathcal G_{kk}=\av{|f_k|}_J\le\frac12+\frac{s_k}{4t}\le\frac34$. The same argument applies to $\mathcal H_{kk}$.
+
+\emph{Off-diagonal.} Let $j<k$, so $s_j/4=2^{L(k-j)-2}s_k$ is an integer multiple of $s_k$. By (S2), $f_j$ is constant on every cell $c$ of $\frac{s_j}4\Z$, and each such cell inside $[0,1)$ is a union of intervals of $\cD_k$. Write $J=[a,b)$ (the endpoints do not matter). For each cell $c$, $\int_{J\cap c}f_jf_k=f_j|_c\,(F_k(\beta_c)-F_k(\alpha_c))$, where $[\alpha_c,\beta_c)=J\cap c$. If $c\subset J$, both endpoints lie in $s_k\Z$ and the term vanishes by (S3). At most two cells meet $J$ without being contained in it, and their contribution is at most $|F_k(a)|+|F_k(b)|\le s_k/2$ by (S3) and $|f_j|\le1$. Hence $|\mathcal G_{jk}|\le\frac{\min(s_j,s_k)}{2t}$, and likewise for $\mathcal H$, using $G_k$.
+
+\emph{Row sums.} Fix $k\in\Fi$. The indices $j<k$ in $\Fi$ satisfy $2^{L(k-j)}s_k=s_j\le t$, so there are at most $p$ of them, where $p\ge0$ is the largest integer with $2^{Lp}s_k\le t$. They contribute at most $p\,\frac{s_k}{2t}\le\frac p2 2^{-Lp}\le2^{-L-1}$ if $p\ge1$, and nothing if $p=0$. The indices $j>k$ contribute at most $\sum_{i\ge1}\frac{2^{-Li}s_k}{2t}\le\frac12\sum_{i\ge1}2^{-Li}=\frac1{2(2^L-1)}$. With the diagonal bound, every absolute row sum of $\mathcal G$ is at most $\rho_L$. Since $\mathcal G$ is symmetric, Schur's test gives $\|\mathcal G\|\le\rho_L$; likewise $\|\mathcal H\|\le\rho_L$.
+
+\emph{The bodies.} Identify $f^{\Fi}$ with the $\R^{\Fi}$-valued function $(f_k)_{k\in\Fi}$. By Lemma~\ref{l:cb}, the support function of $\cb{f^{\Fi}}_{L^2(J)}$ is $\av{(\theta\cdot f^{\Fi})^2}_J^{1/2}=(\theta^{\mathsf T}\mathcal G\theta)^{1/2}=|\mathcal G^{1/2}\theta|$, which is the support function of $\mathcal G^{1/2}B$, where $B$ is the closed unit ball of $\R^{\Fi}$. Hence $\cb{f^{\Fi}}_{L^2(J)}=\mathcal G^{1/2}B$, and similarly $\cb{g^{\Fi}}_{L^2(J)}=\mathcal H^{1/2}B$. For $r,s\le2$, Lemma~\ref{l:cb}(1) gives
+\[
+\cb{f^{\Fi}}_{L^r(J)}\cdot\cb{g^{\Fi}}_{L^s(J)}\le\mathcal G^{1/2}B\cdot\mathcal H^{1/2}B=\|\mathcal G^{1/2}\mathcal H^{1/2}\|\le\|\mathcal G\|^{1/2}\|\mathcal H\|^{1/2}\le\rho_L .
+\]
+Finally, $\rho_3=\frac34+\frac1{16}+\frac1{14}=0.88392\ldots$, and $\rho_L$ decreases in $L$.
+\end{proof}
+
+\begin{corollary}\label{c:J}
+Let $r,s\in[1,2]$ and let $J\subset[0,1)$ be an interval. Then
+\[
+P_{r,s}(J)\le\rho_L+\beta_{r,s}\bigl(1+|\Nn(J)|\bigr),\qquad P^{\mathrm{pw}}(J)\le\Bigl(\frac{3\rho_L}{4}\,n\Bigr)^{1/2}+\frac14\bigl(1+|\Nn(J)|\bigr).
+\]
+If $0$ or $1$ is an endpoint of $J$, then $\Nn(J)=\varnothing$.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{l:split} to the partition of $\{1,\dots,n\}$ into $\Fi(J)$, $\Tr(J)$ and the singletons $\{k\}$, $k\in\Co(J)$ (omitting empty sets). By Lemma~\ref{l:fine} the fine block contributes at most $\rho_L$. By Lemma~\ref{l:onecoord} the transition block, which has at most one element, contributes at most $\beta_{r,s}$, each straddled index contributes at most $\beta_{r,s}$, and the other coarse indices contribute $0$.
+
+For $P^{\mathrm{pw}}$ we have, for $x,y\in J$,
+\[
+|g(x)\cdot f(y)|\le\Bigl|\sum_{k\in\Fi(J)}g_k(x)f_k(y)\Bigr|+\sum_{k\in\Tr(J)\cup\Nn(J)}|g_k(x)||f_k(y)|+\sum_{k\in\Co(J)\setminus\Nn(J)}|g_k(x)f_k(y)| .
+\]
+The last sum vanishes for a.e.\ $(x,y)\in J\times J$, because for such $k$ one of $f_k,g_k$ vanishes on $J$ (proof of Lemma~\ref{l:onecoord}). The average over $J\times J$ of the middle sum is $\sum_k\av{|g_k|}_J\av{|f_k|}_J\le\frac14(1+|\Nn(J)|)$ by Lemma~\ref{l:onecoord}. By the Cauchy--Schwarz inequality, the average of the first term is at most
+\[
+\Bigl(\frac1{|J|^2}\int_J\int_J\Bigl|\sum_{k\in\Fi}g_k(x)f_k(y)\Bigr|^2dy\,dx\Bigr)^{1/2}=\Bigl(\sum_{j,k\in\Fi}\mathcal H_{jk}\mathcal G_{jk}\Bigr)^{1/2}=\tr(\mathcal H\mathcal G)^{1/2}\le(\|\mathcal G\|\tr\mathcal H)^{1/2},
+\]
+where $\Fi=\Fi(J)$, and we used that $\mathcal G$ and $\mathcal H$ are symmetric and positive semidefinite, so $\tr(\mathcal H\mathcal G)=\tr(\mathcal H^{1/2}\mathcal G\mathcal H^{1/2})\le\|\mathcal G\|\tr\mathcal H$. By Lemma~\ref{l:fine}, $\|\mathcal G\|\tr\mathcal H\le\rho_L\cdot\frac34|\Fi|\le\frac{3\rho_L}4n$.
+
+If $0$ or $1$ is an endpoint of $J$, then for $k\in\Co(J)$ that endpoint belongs to $\frac{s_k}4\Z$, whose mesh exceeds $t=|J|$, so the interior of $J$ contains no point of $\frac{s_k}4\Z$.
+\end{proof}
+
+\begin{lemma}\label{l:leave}
+Let $I$ be a bounded interval and $J=I\cap[0,1)$. If $J=\varnothing$, then $P_{r,s}(I)=P^{\mathrm{pw}}(I)=0$. Otherwise $P_{r,s}(I)=(|J|/|I|)^{\sigma}P_{r,s}(J)$ with $\sigma=1/r+1/s$, and $P^{\mathrm{pw}}(I)=(|J|/|I|)^2P^{\mathrm{pw}}(J)$.
+\end{lemma}
+
+\begin{proof}
+The functions $f$ and $g$ vanish outside $[0,1)$. The first identity follows from Lemma~\ref{l:cb}(3), and the second from the fact that $g(x)\cdot f(y)=0$ unless $x,y\in J$.
+\end{proof}
+
+\subsection{Integrals of the maximal functions}
+For $1\le j\le n$ and $x\in\R$ let $\delta_j(x)=\dist(x,\frac{s_j}4\Z)$, and put
+\[
+N^*(x)=\max_{1\le j\le n}\#\{k:\ j\le k\le n,\ s_k>4\delta_j(x)\} .
+\]
+
+\begin{lemma}\label{l:Nstar}
+\begin{enumerate}
+\item If $J\subset[0,1)$ is an interval and $x\in J$, then $|\Nn(J)|\le N^*(x)$.
+\item For a.e.\ $x$, $N^*(x)\le1+\frac1L\sum_{j=1}^n\log_2\frac{s_j}{4\delta_j(x)}$.
+\item $\int_0^1N^*\le1+\frac nL\bigl(1+\frac1{\ln2}\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) We may assume $\Nn(J)\neq\varnothing$. Let $t=|J|$ and $j=\min\Nn(J)$. The interior of $J$ contains a point $p\in\frac{s_j}4\Z$, so $\delta_j(x)\le|x-p|\le t$. Every $k\in\Nn(J)$ satisfies $k\ge j$ and $s_k>4t\ge4\delta_j(x)$.
+
+(2) Let $x\notin\bigcup_j\frac{s_j}4\Z$. Since the mesh of $\frac{s_j}4\Z$ is $s_j/4$, we have $0<\delta_j(x)\le s_j/8$, so $X_j=\log_2\frac{s_j}{4\delta_j(x)}\ge1$. Writing $k=j+i$, the number of $k\ge j$ with $s_k>4\delta_j(x)$ is at most the number of integers $i\ge0$ with $Li<X_j$, which is at most $1+X_j/L$. As all $X_j\ge0$, the maximum over $j$ is at most $1+\sum_jX_j/L$.
+
+(3) The interval $[0,1)$ is a union of cells of length $h=s_j/4$, and on each cell $\delta_j/h$ is uniformly distributed on $[0,\frac12]$ with respect to normalized Lebesgue measure. Hence $\int_0^1\log_2\frac h{\delta_j}=\mathbb E\log_2\frac2V=1+\frac1{\ln2}$, where $V$ is uniformly distributed on $[0,1]$. Integrate (2).
+\end{proof}
+
+\begin{proposition}\label{p:max}
+Let $r,s\in[1,2]$, $\sigma=1/r+1/s>1$ and $\beta=\beta_{r,s}$. For $x\in\R$ let $\delta(x)=\dist(x,[0,1])$, and define
+\[
+m_{r,s}(x)=\begin{cases}\rho_L+\beta(1+N^*(x)),&x\in[0,1),\\(\rho_L+\beta)(1+\delta(x))^{-\sigma},&x\notin[0,1),\end{cases}\qquad
+m^{\mathrm{pw}}(x)=\begin{cases}a_n+\frac14(1+N^*(x)),&x\in[0,1),\\(a_n+\frac14)(1+\delta(x))^{-2},&x\notin[0,1),\end{cases}
+\]
+where $a_n=(3\rho_Ln/4)^{1/2}$. Then $P_{r,s}(I)\le m_{r,s}(x)$ and $P^{\mathrm{pw}}(I)\le m^{\mathrm{pw}}(x)$ for every bounded interval $I$ and every $x\in I$, and
+\begin{align*}
+\int_\R m_{r,s}&\le\rho_L+\beta\Bigl(2+\frac nL\Bigl(1+\frac1{\ln2}\Bigr)\Bigr)+\frac{2(\rho_L+\beta)}{\sigma-1},\\
+\int_\R m^{\mathrm{pw}}&\le3\Bigl(a_n+\frac14\Bigr)+\frac14\Bigl(1+\frac nL\Bigl(1+\frac1{\ln2}\Bigr)\Bigr).
+\end{align*}
+In particular, if $L=\max(n,3)$, then $\int m_{1,1}\le4.27$, $\int m_{r,s}\le3.11+2.77/(\sigma-1)$ and $\int m^{\mathrm{pw}}\le4.07\sqrt n$.
+\end{proposition}
+
+\begin{proof}
+Let $I$ be a bounded interval, $x\in I$ and $J=I\cap[0,1)$. If $J=\varnothing$, there is nothing to prove (Lemma~\ref{l:leave}). Let $J\neq\varnothing$.
+
+\emph{Case $x\in[0,1)$.} If $I\subset[0,1)$, Corollary~\ref{c:J} and Lemma~\ref{l:Nstar}(1) give $P_{r,s}(I)\le\rho_L+\beta(1+N^*(x))$ and $P^{\mathrm{pw}}(I)\le a_n+\frac14(1+N^*(x))$. If $I\not\subset[0,1)$, then $J$ has $0$ or $1$ as an endpoint, so $\Nn(J)=\varnothing$ and Lemma~\ref{l:leave} and Corollary~\ref{c:J} give $P_{r,s}(I)\le P_{r,s}(J)\le\rho_L+\beta$ and $P^{\mathrm{pw}}(I)\le a_n+\frac14$.
+
+\emph{Case $x\notin[0,1)$.} Again $J$ has $0$ or $1$ as an endpoint, so $P_{r,s}(J)\le\rho_L+\beta$ and $P^{\mathrm{pw}}(J)\le a_n+\frac14$. If $x<0$, then $I\supset[x,\sup J)$ and $\sup J\ge|J|$, so $|I|\ge|J|+\delta(x)$; if $x\ge1$, then $I\supset(\inf J,x]$ and $\inf J\le1-|J|$, so again $|I|\ge|J|+\delta(x)$. Since $|J|\le1$, $|J|/|I|\le|J|/(|J|+\delta(x))\le(1+\delta(x))^{-1}$, and Lemma~\ref{l:leave} gives the claim.
+
+\emph{Integrals.} By Lemma~\ref{l:Nstar}(3), $\int_0^1m_{r,s}\le\rho_L+\beta(2+\frac nL(1+\frac1{\ln2}))$, and $\int_{\R\setminus[0,1)}m_{r,s}=2(\rho_L+\beta)\int_0^\infty(1+\delta)^{-\sigma}d\delta=\frac{2(\rho_L+\beta)}{\sigma-1}$. Similarly $\int_0^1m^{\mathrm{pw}}\le a_n+\frac14(2+\frac nL(1+\frac1{\ln2}))$ and $\int_{\R\setminus[0,1)}m^{\mathrm{pw}}=2(a_n+\frac14)$.
+
+\emph{Numbers.} Let $L=\max(n,3)$, so $n/L\le1$, $\rho_L\le0.88393$, and $1+1/\ln2\le2.44270$. For $r=s=1$: $\beta=\frac14$, $\sigma=2$, and $\int m_{1,1}\le0.88393+\frac14\cdot4.44270+2\cdot1.13393=4.26246$. For $r,s\in[1,2]$: $\beta\le\frac12$ and $\int m_{r,s}\le0.88393+\frac12\cdot4.44270+\frac{2\cdot1.38393}{\sigma-1}\le3.10528+\frac{2.76786}{\sigma-1}$. Finally $a_n\le(\frac34\cdot0.88393)^{1/2}\sqrt n\le0.81422\sqrt n$, so $\int m^{\mathrm{pw}}\le2.44266\sqrt n+0.75+\frac14\cdot3.44270\le2.44266\sqrt n+1.61068\le4.06\sqrt n$, using $\sqrt n\ge1$.
+\end{proof}
+
+\subsection{The pairings}\label{s:pairings}
+Let $\cD$ be the set of all dyadic intervals in $\R$. For $J\in\cD$ with left and right halves $J_-,J_+$ let $h_J=|J|^{-1/2}(\one_{J_-}-\one_{J_+})$; the Haar functions $\{h_J\}_{J\in\cD}$ form an orthonormal basis of $L^2(\R)$. The \emph{sibling} $J^{\mathrm s}$ of $J$ is the other half of the dyadic parent of $J$. The \emph{sibling Haar shift} is the operator $\Sib$ defined by $\Sib h_J=h_{J^{\mathrm s}}$. Since $J\mapsto J^{\mathrm s}$ is a bijection of $\cD$, $\Sib$ is unitary on $L^2(\R)$; in particular $\Sib\colon L^\infty_c(\R)\to L^2(\R)\subset L^1_\loc(\R)$.
+
+\begin{lemma}\label{l:pairS}
+In Example $\Sib$, $\Sib f_k=g_k$ for every $k$. Hence $\Lambda_\Sib(f,g)=\sum_{k=1}^n\|g_k\|_{L^2}^2=\frac n2$.
+\end{lemma}
+
+\begin{proof}
+For $P\in\cD_k$ we have $P_-=P^{(1)}\cup P^{(2)}$, $P_+=P^{(3)}\cup P^{(4)}$ and $(P_-)^{\mathrm s}=P_+$. Hence $f_k=\sum_{P\in\cD_k}|P_-|^{1/2}h_{P_-}$ and $\Sib f_k=\sum_{P\in\cD_k}|P_-|^{1/2}h_{P_+}=\sum_{P\in\cD_k}(\one_{P^{(3)}}-\one_{P^{(4)}})=g_k$. Finally $|g_k|$ is the indicator function of a subset of $[0,1)$ of measure $\frac12$.
+\end{proof}
+
+For the Hilbert transform we use the Fourier transform $\hat u(\xi)=\int u(x)e^{-2\pi ix\xi}\,dx$, so that $\widehat{Hu}(\xi)=-i\operatorname{sgn}(\xi)\hat u(\xi)$ for $u\in L^2(\R)$, and $H$ is unitary on $L^2(\R)$. Let $G=\sum_{i\ge0}(-1)^i(2i+1)^{-2}=0.91596\ldots$ be Catalan's constant and
+\[
+c_H=\frac{4G}{\pi^2}=0.37122\ldots .
+\]
+
+\begin{lemma}\label{l:pairH}
+In Example $H$, $|\int(Hf_k)g_k-c_H|\le1.06\,s_k$ for every $k$. Hence
+\[
+\Lambda_H(f,g)\ge c_Hn-\frac{1.06}{2^L-1}\ge0.37\,n-0.16 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $w=\one_{[0,1/4)}-\one_{[1/2,3/4)}$ and $v=\one_{[1/4,1/2)}-\one_{[3/4,1)}$, let $N=1/s_k$, and put $W=\sum_{a=0}^{N-1}w(\cdot-a)$ and $V=\sum_{b=0}^{N-1}v(\cdot-b)$. Then $f_k(x)=W(x/s_k)$ and $g_k(x)=V(x/s_k)$. Since $H$ commutes with dilations and translations, $\int(Hf_k)g_k=s_k\int(HW)V=s_k\sum_{a,b=0}^{N-1}\kappa(b-a)$, where $\kappa(j)=\int(Hw)(x)\,v(x-j)\,dx$ for $j\in\Z$.
+
+\emph{Decay.} For $|j|\ge2$, the supports of $w$ and $v(\cdot-j)$ are at distance at least $|j|-1\ge1$, so $\kappa(j)=\frac1\pi\iint w(y)v(x-j)\frac{dy\,dx}{x-y}$. Since $\int w=\int v=0$, we may replace $\frac1{x-y}$ by $\Delta(x,y)=k(x,y)-k(x,\frac12)-k(j+\frac12,y)+k(j+\frac12,\frac12)$ with $k(x,y)=\frac1{x-y}$. As $|\partial_x\partial_yk(x,y)|=2|x-y|^{-3}\le2(|j|-1)^{-3}$ on the relevant set, $|\Delta(x,y)|\le2(|j|-1)^{-3}|x-j-\frac12||y-\frac12|$. Using $\int|w(y)||y-\frac12|\,dy=\int|v(x)||x-\frac12|\,dx=\frac18$,
+\[
+|\kappa(j)|\le\frac1\pi\cdot\frac2{(|j|-1)^3}\cdot\frac1{64}=\frac1{32\pi(|j|-1)^3}\qquad(|j|\ge2).
+\]
+For $|j|=1$, $|\kappa(j)|\le\|Hw\|_2\|v\|_2=\|w\|_2\|v\|_2=\frac12$. In particular $\sum_j|\kappa(j)|<\infty$.
+
+\emph{The sum of $\kappa$.} By Plancherel's theorem, $\kappa(j)=\int\psi(\xi)e^{2\pi ij\xi}\,d\xi$ with $\psi(\xi)=-i\operatorname{sgn}(\xi)\hat w(\xi)\overline{\hat v(\xi)}$. A direct computation gives $\hat w(\xi)=\frac{(1-e^{-\pi i\xi/2})(1-e^{-\pi i\xi})}{2\pi i\xi}$ for $\xi\neq0$ and $\hat v(\xi)=e^{-\pi i\xi/2}\hat w(\xi)$. So $\psi$ is continuous (also at $0$, where $\hat w$ vanishes) and $|\psi(\xi)|\le\frac{4}{\pi^2\xi^2}$. Hence the periodization $\Psi(\xi)=\sum_{m\in\Z}\psi(\xi+m)$ converges uniformly and is continuous, and its Fourier coefficients are $\int_0^1\Psi(\xi)e^{2\pi ij\xi}\,d\xi=\kappa(j)$. Since these are absolutely summable, the Fourier series of $\Psi$ converges uniformly to $\Psi$, and evaluating at $\xi=0$ gives $\sum_{j\in\Z}\kappa(j)=\Psi(0)=\sum_{m\in\Z}\psi(m)$. For integers $m$: $\hat w(m)=0$ if $m$ is even, and for odd $m$, $\hat w(m)=\frac{1-(-i)^m}{\pi im}$, so $|\hat w(m)|^2=\frac2{\pi^2m^2}$ and $\psi(m)=-i\operatorname{sgn}(m)\,i^m|\hat w(m)|^2$. Now $-i\operatorname{sgn}(m)i^m$ equals $1$ if $|m|\equiv1$ and $-1$ if $|m|\equiv3\pmod4$. Therefore
+\[
+\sum_{j\in\Z}\kappa(j)=2\sum_{i\ge0}\frac{(-1)^i\cdot2}{\pi^2(2i+1)^2}=\frac{4G}{\pi^2}=c_H .
+\]
+
+\emph{Boundary error.} Since $\sum_{b\in\Z}\kappa(b-a)=c_H$ for every $a$,
+\[
+\sum_{a,b=0}^{N-1}\kappa(b-a)-Nc_H=-\sum_{a=0}^{N-1}\sum_{b\notin[0,N)}\kappa(b-a).
+\]
+For $j\ge1$ there are at most $j$ pairs $(a,b)$ with $0\le a<N$, $b\notin[0,N)$ and $b-a=j$, and at most $j$ with $b-a=-j$; no pair has $b=a$. Hence the modulus of the right side is at most
+\[
+\sum_{j\ge1}j\bigl(|\kappa(j)|+|\kappa(-j)|\bigr)\le1+\frac1{16\pi}\sum_{i\ge1}\frac{i+1}{i^3}=1+\frac{\zeta(2)+\zeta(3)}{16\pi}<1.06 .
+\]
+Multiplying by $s_k$ and using $s_kN=1$ gives the first claim. Summing over $k$, $\Lambda_H(f,g)\ge c_Hn-1.06\sum_{k\ge1}2^{-Lk}=c_Hn-\frac{1.06}{2^L-1}$, and $2^L-1\ge7$, $c_H\ge0.3712$ give the last inequality.
+\end{proof}
+
+\begin{remark}[Scalar sparse bounds for $\Sib$ and $H$]\label{r:scalar}
+Write $\Sib=\sum_{K\in\cD}T_K$ with $T_Ku=\sum_{I\neq J}\av{u,h_I}h_J$, the sum over the two pairs $(I,J)$ of distinct children of $K$. The kernel of $T_K$ is $\sum_{I\neq J}h_J(x)h_I(y)$; it is supported on $K\times K$, constant on products of dyadic grandchildren of $K$, bounded by $2/|K|$, and $T_K\one_K=T_K^*\one_K=0$. So $\frac12\Sib$ is a big Haar shift of complexity $1$ in the sense of~\cite[Section~3.3]{NPTV}, and splitting the sum over $K$ according to the parity of the generation of $K$ writes it as a sum of two $1$-separated big Haar shifts~\cite[Definition~3.6]{NPTV}. By~\cite[Theorem~3.7]{NPTV} with vector dimension $1$, each of them has a pointwise sparse bound with absolute constants and a sparse family of dyadic intervals. A dyadic $\eta$-sparse family is $\eta^{-1}$-Carleson, a union of a $\Lambda_1$-Carleson and a $\Lambda_2$-Carleson family is $(\Lambda_1+\Lambda_2)$-Carleson, and a dyadic $\Lambda$-Carleson family is $\Lambda^{-1}$-sparse by~\cite[Lemma~6.3]{LN}. Hence $\Sib$ satisfies $(\PW_1)(C_0,\eta_0)$ with absolute constants. For $H$ this follows from Theorem~\ref{t:intro-czo-pw} with $n=1$ (or from~\cite[Theorem~3.4]{NPTV}). Finally, $(\PW_1)(C,\eta)$ implies $(\F^{r,s}_1)(C,\eta)$ for all $r,s\ge1$, since $|\Lambda_T(u,v)|\le\int|Tu||v|\le C\sum_Q|Q|\av{|u|}_Q\av{|v|}_Q$ and $\av{|u|}_Q\le\av{|u|^r}_Q^{1/r}$.
+\end{remark}
+
+\subsection{Proofs of Theorems~\ref{t:intro-forms} and~\ref{t:intro-pw}}
+
+\begin{proof}[Proof of Theorem~\ref{t:intro-forms}]
+Let $T\in\{\Sib,H\}$, take $L=\max(n,3)$ and the test functions $f,g$ of the example corresponding to $T$. Suppose that $\Lambda_T$ satisfies $(\F^{r,s}_n)(C,\eta)$, and let $\cS$ be the $\eta$-sparse family given for the pair $(f,g)$. By Lemma~\ref{l:sparsesum} and Proposition~\ref{p:max},
+\[
+|\Lambda_T(f,g)|\le C\sum_{I\in\cS}|I|\,P_{r,s}(I)\le\frac C\eta\int_\R m_{r,s}.
+\]
+By Lemmas~\ref{l:pairS} and~\ref{l:pairH}, $|\Lambda_T(f,g)|\ge\kappa_T(n)\,n$. Hence $C/\eta\ge\kappa_T(n)n/\int m_{r,s}$, and Proposition~\ref{p:max} gives the two bounds. Finally, $\frac n2/4.27=n/8.54$, and $(0.37n-0.16)/4.27\ge0.049n$ for $n\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:intro-pw}]
+Let $T$, $L$, $f$, $g$ be as above, suppose that $T$ satisfies $(\PW_n)(C,\eta)$, and let $\cS$ be the family given for $f$. As in the proof of Proposition~\ref{p:intro-ref}(2), $|\Lambda_T(f,g)|\le C\sum_{I\in\cS}|I|\,\av{h_{\cb{f}_I}(g)}_I$. Since $h_{\cb{f}_I}(g(x))=\av{|g(x)\cdot f|}_I$, we have $|I|\av{h_{\cb{f}_I}(g)}_I=|I|\,P^{\mathrm{pw}}(I)$. By Lemma~\ref{l:sparsesum} and Proposition~\ref{p:max}, $|\Lambda_T(f,g)|\le C\eta^{-1}\int m^{\mathrm{pw}}\le4.07\sqrt n\,C\eta^{-1}$, so $C/\eta\ge\kappa_T(n)\sqrt n/4.07$. Finally, $\frac12/4.07\ge1/8.2$, and $(0.37n-0.16)/4.07\ge0.051n$ for $n\ge1$.
+\end{proof}
+
+\subsection{Remarks}
+
+\begin{remark}[What the proof uses]
+The proofs use only properties (S1)--(S4) of the test functions and the size of the pairing. Hence, if $T\colon L^\infty_c(\R)\to L^1_\loc(\R)$ is linear and some functions $f_k,g_k$ with (S1)--(S4) (for $s_k=2^{-Lk}$, $L=\max(n,3)$) satisfy $|\sum_k\int(Tf_k)g_k|\ge\kappa n$, then $\gamma^{r,s}_n(T)\ge\kappa n/(3.11+2.77/(\sigma-1))$ for $r,s\in[1,2]$ with $\sigma>1$, $\gamma^{1,1}_n(T)\ge\kappa n/4.27$, and $\gpw_n(T)\ge\kappa\sqrt n/4.07$. The pattern of Example $\Sib$ does not work for $H$: there $v=w(\cdot-\frac12)$, so $\hat v(m)=(-1)^m\hat w(m)$, and the periodic pairing $\sum_m\psi(m)$ vanishes because its terms for $m$ and $-m$ cancel.
+\end{remark}
+
+\begin{remark}[Real and complex scalars]\label{r:complex}
+\cite[Theorem~A]{LL} is formulated for complex-valued forms and $\C^n$-valued functions. This does not affect the comparison with Theorem~\ref{t:intro-forms}. First, $\Lambda_\Sib$ and $\Lambda_H$ satisfy complex scalar sparse form bounds with absolute constants. Indeed, let $u=u_1+iu_2$ with $u_1,u_2$ real, and let $T\in\{\Sib,H\}$. If one $\eta$-sparse family $\cS$ satisfies $|Tu_j|\le C\sum_{Q\in\cS}\av{|u_j|}_Q\one_Q$ for $j=1,2$, then $|Tu|\le2C\sum_{Q\in\cS}\av{|u|}_Q\one_Q$, and hence $|\Lambda_T(u,v)|\le\int|Tu||v|\le2C\sum_{Q\in\cS}|Q|\av{|u|}_Q\av{|v|}_Q$. For $H$ such a family exists by Theorem~\ref{t:intro-czo-pw} with $n=2$ applied to $(u_1,u_2)$ and Proposition~\ref{p:intro-ref}(1). For $\Sib$ take the union of the two dyadic families given by Remark~\ref{r:scalar}, which is sparse by the Carleson argument given there. Second, if a convex body bound holds for $\C^n$-valued functions, with complex bodies $\cb{f}^{\C}_{L^r(Q)}=\{\av{\varphi f}_Q:\varphi\text{ complex},\ \av{|\varphi|^{r'}}_Q^{1/r'}\le1\}$ and $K\cdot L=\sup|\sum_jk_jl_j|$, then for real $f$ we have $\cb{f}^{\C}_{L^r(Q)}\subset\cb{f}_{L^r(Q)}+i\cb{f}_{L^r(Q)}$ (split $\varphi$ into real and imaginary parts), and therefore $\cb{f}^{\C}_{L^r(Q)}\cdot\cb{g}^{\C}_{L^s(Q)}\le4\,\cb{f}_{L^r(Q)}\cdot\cb{g}_{L^s(Q)}$; the same holds with complex conjugation in the pairing. So a complex convex body bound with constant $C_n$ yields a real one with constant $4C_n$, and Theorem~\ref{t:intro-forms} gives $C_n/\eta_n\gtrsim n$.
+\end{remark}
+
+\begin{remark}[Not part of our results]
+We mention, without proof and without the verification applied to the rest of this paper, that a variant of the construction in which every pattern vanishes on the last eighth of each period appears to give the larger constants $\gamma^{1,1}_n(\Sib)\ge n/5$, $\gamma^{1,1}_n(H)\ge0.122\,n$, $\gpw_n(\Sib)\ge\sqrt n/5$ and $\gpw_n(H)\ge0.122\sqrt n$. Nothing in this paper depends on these values.
+\end{remark}
+
+\section{Upper bounds for Dini Calder\'on--Zygmund operators}\label{s:czo}
+
+\begin{definition}\label{d:CZO}
+A \emph{Dini Calder\'on--Zygmund operator} on $\R^d$ is a bounded linear operator $T$ on $L^2(\R^d)$ together with a measurable function $K\colon\{(x,y)\in\R^d\times\R^d:x\neq y\}\to\R$ such that
+\begin{enumerate}
+\item $|K(x,y)|\le c_K|x-y|^{-d}$;
+\item $|K(x,y)-K(x',y)|+|K(y,x)-K(y,x')|\le\omega\bigl(\frac{|x-x'|}{|x-y|}\bigr)|x-y|^{-d}$ whenever $|x-x'|\le\frac12|x-y|$, where $\omega\colon[0,\frac12]\to[0,\infty)$ is increasing and subadditive and $\|\omega\|_{\mathrm{Dini}}=\int_0^{1/2}\omega(t)\frac{dt}t<\infty$;
+\item for every $u\in L^\infty_c(\R^d)$, $Tu(x)=\int K(x,y)u(y)\,dy$ for a.e.\ $x\notin\supp u$.
+\end{enumerate}
+\end{definition}
+
+This is the class considered in~\cite[Example~5.7]{Hyt}; the Hilbert transform belongs to it, with $K(x,y)=\frac1{\pi(x-y)}$, $c_K=\frac1\pi$ and $\omega(t)=\frac4\pi t$. As before, $T$ acts on $\R^n$-valued functions coordinatewise, and $T(BF)=B\,TF$ for every linear map $B\colon\R^n\to\R^m$. For $F\in L^\infty_c(\R^d;\R^n)$ we have $\|TF\|_{L^2}\le\|T\|\,\|F\|_{L^2}$, where $\|T\|=\|T\|_{L^2\to L^2}$ and $\|F\|_{L^2}^2=\int|F|^2$, and $TF(x)=\int K(x,y)F(y)\,dy$ for a.e.\ $x\notin\supp F$. Put
+\[
+T_\varepsilon F(x)=\int_{|x-y|>\varepsilon}K(x,y)F(y)\,dy,\qquad T^\natural F(x)=\sup_{\varepsilon>0}|T_\varepsilon F(x)|,
+\]
+and $MF=M(|F|)$. By dominated convergence, $\varepsilon\mapsto T_\varepsilon F(x)$ is right-continuous, so the supremum may be taken over rational $\varepsilon$ and $T^\natural F$ is measurable. In this section, $C_1,C_\natural,C_M,\dots$ denote constants that depend only on $d$, $\|T\|$, $c_K$ and $\|\omega\|_{\mathrm{Dini}}$; none depends on $n$. Put $D_\omega=\frac2{\ln2}\|\omega\|_{\mathrm{Dini}}$. Since $\omega(2^{-k-1})\le2\omega(2^{-k-2})$ by subadditivity and $\omega(2^{-k-2})\ln2\le\int_{2^{-k-2}}^{2^{-k-1}}\omega(t)\frac{dt}t$ because $\omega$ is increasing,
+\begin{equation}\label{e:dini}
+\sum_{k\ge0}\omega(2^{-k-1})\le D_\omega .
+\end{equation}
+
+\subsection{Vector-valued Calder\'on--Zygmund theory with constants independent of $n$}
+
+\begin{lemma}\label{l:annuli}
+For $x\in\R^d$, $r>0$ and $F\in L^1_\loc(\R^d;\R^n)$,
+\[
+\int_{|x-y|>r}\omega\Bigl(\frac r{2|x-y|}\Bigr)\frac{|F(y)|}{|x-y|^d}\,dy\le4^dD_\omega\,MF(x).
+\]
+\end{lemma}
+
+\begin{proof}
+On $A_k=\{y:2^kr<|x-y|\le2^{k+1}r\}$, $k\ge0$, the integrand is at most $\omega(2^{-k-1})(2^kr)^{-d}|F(y)|$, and $A_k$ lies in the cube of side $2^{k+2}r$ centered at $x$, so $\int_{A_k}|F|\le(2^{k+2}r)^dMF(x)$. Sum over $k$ and use~\eqref{e:dini}.
+\end{proof}
+
+\begin{lemma}\label{l:weak}
+There are constants $C_1$ and $C_\natural$ such that for all $n\ge1$, $F\in L^\infty_c(\R^d;\R^n)$ and $\lambda>0$,
+\[
+|\{x:|TF(x)|>\lambda\}|\le\frac{C_1}\lambda\int|F|,\qquad|\{x:T^\natural F(x)>\lambda\}|\le\frac{C_\natural}\lambda\int|F| .
+\]
+\end{lemma}
+
+\begin{proof}
+This is standard vector-valued Calder\'on--Zygmund theory; we include the argument to make the independence of $n$ visible. Let $v_d=|B(0,1)|$.
+
+\emph{Weak type of $T$.} Let $Q_i$ be the maximal dyadic cubes with $\av{|F|}_{Q_i}>\lambda$, $\Omega=\bigcup_iQ_i$, $G=F\one_{\R^d\setminus\Omega}+\sum_i\av{F}_{Q_i}\one_{Q_i}$ and $B_i=(F-\av{F}_{Q_i})\one_{Q_i}$. Then $|G|\le2^d\lambda$ a.e., $\int|G|\le\int|F|$, $\sum_i|Q_i|\le\lambda^{-1}\int|F|$, $\int B_i=0$ and $\int|B_i|\le2\int_{Q_i}|F|$. The series $\sum_iB_i$ converges in $L^2$, so $TF=TG+\sum_iTB_i$, and $|\sum_iTB_i|\le\sum_i|TB_i|$ a.e. First, $|\{|TG|>\lambda/2\}|\le4\lambda^{-2}\|T\|^2\|G\|_{L^2}^2\le2^{d+2}\|T\|^2\lambda^{-1}\int|F|$. Next, let $c_i$ be the center and $\ell_i$ the side of $Q_i$, and $Q_i^*=2\sqrt d\,Q_i$; then $|\bigcup_iQ_i^*|\le(2\sqrt d)^d\lambda^{-1}\int|F|$. For $x\notin Q_i^*$ and $y\in Q_i$ we have $|x-c_i|\ge\sqrt d\ell_i\ge2|y-c_i|$, so by~(3), $\int B_i=0$ and~(2) (with the roles of the variables exchanged),
+\[
+|TB_i(x)|=\Bigl|\int(K(x,y)-K(x,c_i))B_i(y)\,dy\Bigr|\le\int\omega\Bigl(\frac{|y-c_i|}{|x-c_i|}\Bigr)\frac{|B_i(y)|}{|x-c_i|^d}\,dy .
+\]
+Integrating over $x$ with $|x-c_i|\ge2|y-c_i|$ and summing over dyadic annuli as in Lemma~\ref{l:annuli} gives $\int_{\R^d\setminus Q_i^*}|TB_i|\le2^dv_dD_\omega\int|B_i|$. Hence $|\{x\notin\bigcup_iQ_i^*:|\sum_iTB_i(x)|>\lambda/2\}|\le2^{d+2}v_dD_\omega\lambda^{-1}\int|F|$, and the first claim holds with $C_1=2^{d+2}\|T\|^2+(2\sqrt d)^d+2^{d+2}v_dD_\omega$.
+
+\emph{Cotlar's inequality.} Fix $x$ and $\varepsilon>0$, and let $B=B(x,\varepsilon)$ and $B'=B(x,\varepsilon/2)$. For a.e.\ $\xi\in B'$, (3) gives $T(F\one_{\R^d\setminus B})(\xi)=\int_{|x-y|\ge\varepsilon}K(\xi,y)F(y)\,dy$. For $|x-y|\ge\varepsilon$ we have $|x-\xi|<\frac\varepsilon2\le\frac12|x-y|$, so by~(2) and Lemma~\ref{l:annuli}, $|T_\varepsilon F(x)-T(F\one_{\R^d\setminus B})(\xi)|\le4^dD_\omega MF(x)$. Since $T(F\one_{\R^d\setminus B})=TF-T(F\one_B)$, for a.e.\ $\xi\in B'$
+\[
+|T_\varepsilon F(x)|\le4^dD_\omega MF(x)+|TF(\xi)|+|T(F\one_B)(\xi)| .
+\]
+Let $t_0=2C_1|B'|^{-1}\int_B|F|\le2\cdot4^dC_1v_d^{-1}MF(x)$. By the first part, $|\{\xi:|T(F\one_B)(\xi)|>t_0\}|\le\frac12|B'|$, so the displayed inequality with $|T(F\one_B)(\xi)|\le t_0$ holds on a set $E\subset B'$ with $|E|\ge\frac12|B'|$. Averaging the square root of $|TF|$ over $E$,
+\[
+|T_\varepsilon F(x)|\le c'MF(x)+\Bigl(\frac1{|E|}\int_E|TF|^{1/2}\Bigr)^2\le c'MF(x)+c''\,\bigl(M(|TF|^{1/2})(x)\bigr)^2,
+\]
+with $c'=4^dD_\omega+2\cdot4^dC_1v_d^{-1}$ and $c''=(2^{d+1}v_d^{-1})^2$, since $|E|^{-1}\int_E\le2|B'|^{-1}\int_{B'}$ and $|B'|^{-1}\int_{B'}h\le2^dv_d^{-1}Mh(x)$ for $h\ge0$. Take the supremum over $\varepsilon$.
+
+\emph{Weak type of $T^\natural$.} Let $h=TF$ and $A=C_1\int|F|$, so $|\{|h|>s\}|\le A/s$ for all $s>0$. Fix $t>0$. Since $|h|^{1/2}\one_{\{|h|\le t/4\}}\le\frac12t^{1/2}$, the inequality $M(|h|^{1/2})>t^{1/2}$ implies $M(|h|^{1/2}\one_{\{|h|>t/4\}})>\frac12t^{1/2}$, and
+\[
+\int_{\{|h|>t/4\}}|h|^{1/2}=\int_0^\infty|\{|h|^{1/2}\one_{\{|h|>t/4\}}>u\}|\,du\le\Bigl(\frac t4\Bigr)^{1/2}\frac{4A}t+\int_{(t/4)^{1/2}}^\infty\frac A{u^2}\,du=\frac{4A}{t^{1/2}} .
+\]
+So $|\{(M(|h|^{1/2}))^2>t\}|\le2c_dt^{-1/2}\cdot4At^{-1/2}=8c_dA/t$. With Cotlar's inequality, $|\{T^\natural F>\lambda\}|\le|\{c'MF>\lambda/2\}|+|\{c''(M(|h|^{1/2}))^2>\lambda/2\}|\le(2c_dc'+16c_dc''C_1)\lambda^{-1}\int|F|$.
+\end{proof}
+
+\subsection{\texorpdfstring{Lerner's local estimate for $\R^n$-valued functions}{Lerner's local estimate for vector-valued functions}}
+For a cube $P$, $F\in L^\infty_c(\R^d;\R^n)$ and $x\in P$ define the local grand maximal truncation
+\[
+M_{T,P}F(x)=\sup_{Q\ni x,\ Q\subset P}\ \esssup_{\xi\in Q}|T(F\one_{3P\setminus3Q})(\xi)|,
+\]
+the supremum over cubes $Q$. Note that $Q\subset P$ implies $3Q\subset3P$.
+
+\begin{lemma}\label{l:MTP}
+Let $C_M=c_K(4\sqrt d)^d+4^dD_\omega$. For every cube $P$, $F\in L^\infty_c(\R^d;\R^n)$ and $x\in P$,
+\[
+M_{T,P}F(x)\le W_{P}F(x):=C_M\,M(F\one_{3P})(x)+T^\natural(F\one_{3P})(x).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Q\ni x$ be a cube contained in $P$, with side $\ell$, and let $r=2\sqrt d\,\ell$ and $h=F\one_{3P\setminus3Q}$. Every point of $3Q$ is within distance $r$ of $x$, and every point of $Q$ is at distance at least $\ell$ from $\R^d\setminus3Q$. By~(3), for a.e.\ $\xi\in Q$,
+\[
+Th(\xi)=\int_{|x-y|>r}K(\xi,y)F\one_{3P}(y)\,dy+\int_{y\notin3Q,\ |x-y|\le r}K(\xi,y)F\one_{3P}(y)\,dy .
+\]
+In the second integral $|K(\xi,y)|\le c_K\ell^{-d}$, and $\int_{|x-y|\le r}|F\one_{3P}|\le(2r)^dM(F\one_{3P})(x)$, so it is at most $c_K(4\sqrt d)^dM(F\one_{3P})(x)$. The first integral equals $T_r(F\one_{3P})(x)+\int_{|x-y|>r}(K(\xi,y)-K(x,y))F\one_{3P}(y)\,dy$. Since $|\xi-x|\le\sqrt d\ell=\frac r2\le\frac12|x-y|$, (2) and Lemma~\ref{l:annuli} bound the last integral by $4^dD_\omega M(F\one_{3P})(x)$, and $|T_r(F\one_{3P})(x)|\le T^\natural(F\one_{3P})(x)$.
+\end{proof}
+
+\begin{lemma}\label{l:pointwiseT}
+Let $c_1=4\cdot3^dC_1$. For every cube $P$, $F\in L^\infty_c(\R^d;\R^n)$ and a.e.\ $x\in P$,
+\[
+|T(F\one_{3P})(x)|\le c_1|F(x)|+M_{T,P}F(x).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $u=T(F\one_{3P})$, and let $x$ be an interior point of $P$ which is a Lebesgue point of $F$ and of $u$. Fix $\varepsilon>0$. For small $\rho>0$ let $Q$ be the cube with center $x$ and side $\rho$, so that $Q\subset P$. For a.e.\ $\xi\in Q$,
+\[
+u(\xi)=T((F-F(x))\one_{3Q})(\xi)+F(x)\,T(\one_{3Q})(\xi)+T(F\one_{3P\setminus3Q})(\xi),
+\]
+and the last term has modulus at most $M_{T,P}F(x)$. Consider the subsets of $Q$ where $|u(\xi)-u(x)|>\varepsilon$, where $|T((F-F(x))\one_{3Q})(\xi)|>\varepsilon$, and where $|F(x)||T(\one_{3Q})(\xi)|>c_1|F(x)|$. The first two have measure $o(|Q|)$ as $\rho\to0$, by the Lebesgue point property and by Lemma~\ref{l:weak} (which gives the bound $C_1\varepsilon^{-1}\int_{3Q}|F-F(x)|$). The third is empty if $F(x)=0$ and otherwise has measure at most $C_1c_1^{-1}|3Q|=\frac14|Q|$, by Lemma~\ref{l:weak} with $n=1$. Hence for small $\rho$ there is $\xi\in Q$ outside these sets and outside the exceptional null sets, and then $|u(x)|\le\varepsilon+|u(\xi)|\le2\varepsilon+c_1|F(x)|+M_{T,P}F(x)$. Let $\varepsilon\to0$.
+\end{proof}
+
+Let $c_d$ be the weak type $(1,1)$ constant of $M$, and define
+\begin{equation}\label{e:cstar}
+\alpha=2^{d+3}3^d,\qquad\beta=2^{d+4}3^d\,(c_dC_M+C_\natural),\qquad c_*=c_1\alpha+\beta .
+\end{equation}
+
+\begin{lemma}[$\ell^2_n$-valued local estimate]\label{l:lerner}
+Let $n\ge1$, $F\in L^\infty_c(\R^d;\R^n)$ and let $P$ be a cube. There are pairwise disjoint dyadic subcubes $P_j$ of $P$ with $\sum_j|P_j|\le\frac12|P|$ such that
+\[
+\Bigl|T(F\one_{3P})(x)-\sum_j\one_{P_j}(x)\,T(F\one_{3P_j})(x)\Bigr|\le c_*\av{|F|}_{3P}\qquad\text{for a.e. }x\in P.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\Lambda=\av{|F|}_{3P}$. If $\Lambda=0$, then $F\one_{3P}=0$ a.e.\ and we take no cubes. Otherwise let
+\[
+E=\{x\in P:|F(x)|>\alpha\Lambda\}\cup\{x\in P:W_PF(x)>\beta\Lambda\},
+\]
+with $W_PF$ from Lemma~\ref{l:MTP}. By Chebyshev's inequality, the weak type bounds of $M$ and Lemma~\ref{l:weak}, and $\int|F\one_{3P}|=3^d|P|\Lambda$,
+\[
+|E|\le\frac{3^d|P|}{\alpha}+\frac{2(c_dC_M+C_\natural)3^d|P|}{\beta}=\frac{|P|}{2^{d+3}}+\frac{|P|}{2^{d+3}}=\frac{|P|}{2^{d+2}} .
+\]
+Let $P_j$ be the maximal dyadic subcubes $Q$ of $P$ with $|Q\cap E|>2^{-d-1}|Q|$. The cube $P$ itself does not qualify, so each $P_j$ is strictly contained in its dyadic parent $\widehat P_j\subset P$, which does not qualify; hence $|P_j\cap E|\le|\widehat P_j\cap E|\le2^{-d-1}|\widehat P_j|=\frac12|P_j|$. Moreover $\sum_j|P_j|<2^{d+1}\sum_j|P_j\cap E|\le2^{d+1}|E|\le\frac12|P|$, and $|E\setminus\bigcup_jP_j|=0$ by the Lebesgue differentiation theorem.
+
+For a.e.\ $x\in P\setminus\bigcup_jP_j$ we have $x\notin E$, so Lemmas~\ref{l:pointwiseT} and~\ref{l:MTP} give $|T(F\one_{3P})(x)|\le c_1\alpha\Lambda+\beta\Lambda=c_*\Lambda$. For a.e.\ $x\in P_j$ the left side of the claim is $|T(F\one_{3P\setminus3P_j})(x)|$. Since $|P_j\setminus E|\ge\frac12|P_j|>0$, we can pick $x'\in P_j\setminus E$, and then for a.e.\ $\xi\in P_j$, $|T(F\one_{3P\setminus3P_j})(\xi)|\le M_{T,P}F(x')\le W_PF(x')\le\beta\Lambda\le c_*\Lambda$.
+\end{proof}
+
+\begin{lemma}[Change of frame]\label{l:framelerner}
+Let $F\in L^\infty_c(\R^d;\R^n)$, let $P$ be a cube, let $V\subset\R^n$ be a subspace with $F(x)\in V$ for a.e.\ $x\in3P$, and let $A\colon V\to V$ be linear and invertible. There are pairwise disjoint dyadic subcubes $P_j$ of $P$ with $\sum_j|P_j|\le\frac12|P|$ such that
+\[
+D_P=T(F\one_{3P})-\sum_j\one_{P_j}T(F\one_{3P_j})
+\]
+satisfies $D_P(x)\in V$ and $|AD_P(x)|\le c_*\av{|AF|}_{3P}$ for a.e.\ $x\in P$.
+\end{lemma}
+
+\begin{proof}
+Let $m=\dim V$, let $U\colon V\to\R^m$ be a linear isometry, $\pi_V$ the orthogonal projection onto $V$, and $B=UA\pi_V\colon\R^n\to\R^m$. Apply Lemma~\ref{l:lerner} to the function $BF\in L^\infty_c(\R^d;\R^m)$ and the cube $P$. Since $T$ commutes with $B$, the left side of Lemma~\ref{l:lerner} is $|BD_P(x)|$, and its right side is $c_*\av{|BF|}_{3P}=c_*\av{|AF|}_{3P}$. For $\theta\perp V$, $\theta\cdot D_P=T(\theta\cdot F\one_{3P})-\sum_j\one_{P_j}T(\theta\cdot F\one_{3P_j})=0$ a.e., since $3P_j\subset3P$. So $D_P\in V$ a.e.\ on $P$, and $|BD_P|=|AD_P|$ there.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{t:intro-czo-pw}}{Proof of the pointwise upper bound}}
+
+\emph{Local step.} Let $F\in L^\infty_c(\R^d;\R^n)$ and let $P$ be a cube. We claim that there are pairwise disjoint dyadic subcubes $P_j$ of $P$ with $\sum_j|P_j|\le\frac12|P|$ such that
+\begin{equation}\label{e:localpw}
+D_P(x)\in\sqrt{\pi/2}\;c_*\,n\,\cb{F}_{3P}\qquad\text{for a.e. }x\in P .
+\end{equation}
+Let $K=\cb{F}_{3P}$, $V=\spn K$ and $m=\dim V$. If $m=0$, then $F\one_{3P}=0$ a.e., we take no cubes and $D_P=0$. Otherwise $F\in V$ a.e.\ on $3P$ by Lemma~\ref{l:frame}. Take $A$ as in Theorem~\ref{t:John}, so $B_V\subset AK\subset\sqrt mB_V$, and the cubes of Lemma~\ref{l:framelerner}. By Lemmas~\ref{l:framelerner} and~\ref{l:frame}, for a.e.\ $x\in P$ we have $D_P(x)\in V$ and $|AD_P(x)|\le c_*\av{|AF|}_{3P}\le\sqrt{\pi/2}\,c_*m$. Hence $AD_P(x)\in\sqrt{\pi/2}\,c_*m\,B_V\subset\sqrt{\pi/2}\,c_*m\,AK$, that is, $D_P(x)\in\sqrt{\pi/2}\,c_*m\,K$. Since $K$ is convex and contains $0$, and $m\le n$, this gives~\eqref{e:localpw}.
+
+\emph{Iteration.} Let $f\in L^\infty_c(\R^d;\R^n)$ and let $R$ be a cube with $\supp f\subset3R$. Put $\mathcal P_0=\{R\}$, and let $\mathcal P_{k+1}$ consist of the cubes $P_j$ given by the local step for $F=f$ and $P$, for all $P\in\mathcal P_k$. The cubes in each $\mathcal P_k$ are pairwise disjoint, every cube of $\mathcal P_{k+1}$ is strictly contained in a cube of $\mathcal P_k$, and $\sum_{P\in\mathcal P_k}|P|\le2^{-k}|R|$. In particular a cube cannot belong to two different generations. Let $\mathcal T(R)=\bigcup_k\mathcal P_k$. By induction on $k$, for a.e.\ $x\in R$,
+\[
+T(f\one_{3R})(x)=\sum_{i=0}^{k}\sum_{P\in\mathcal P_i}\one_P(x)D_P(x)+\sum_{P\in\mathcal P_{k+1}}\one_P(x)\,T(f\one_{3P})(x).
+\]
+Since $\sum_k|\bigcup\mathcal P_k|\le2|R|$, a.e.\ $x$ belongs to cubes of only finitely many generations, so for a.e.\ $x\in R$ we get the finite sum $T(f\one_{3R})(x)=\sum_{P\in\mathcal T(R),\,P\ni x}D_P(x)$. By~\eqref{e:localpw}, and since $0\in\cb{f}_{3P}$ and $\one_P\le\one_{3P}$,
+\[
+T(f\one_{3R})(x)\in\sqrt{\pi/2}\;c_*\,n\sum_{P\in\mathcal T(R)}\cb{f}_{3P}\one_{3P}(x)\qquad\text{for a.e. }x\in R .
+\]
+The sets $E_P=P\setminus\bigcup_jP_j$, $P\in\mathcal T(R)$, are pairwise disjoint (a cube of $\mathcal T(R)$ strictly contained in $P$ lies in one of the $P_j$), and $|E_P|\ge\frac12|P|=\frac1{2\cdot3^d}|3P|$.
+
+\emph{Globalization.} Let $Q_0$ be a cube containing $\supp f$. For $k\ge0$, divide $3^{k+1}Q_0$ into $3^d$ congruent cubes; the central one is $3^kQ_0$, and each of the other $3^d-1$ cubes $R$ satisfies $3R\supset3^kQ_0\supset\supp f$. Together with $Q_0$, these cubes form a countable family $\mathcal R$ of cubes with pairwise disjoint interiors covering $\R^d$, and $3R\supset\supp f$ for every $R\in\mathcal R$, so $Tf=T(f\one_{3R})$ on $R$. Let $\cS=\{3P:P\in\mathcal T(R),\ R\in\mathcal R\}$. Distinct cubes $P$ give distinct cubes $3P$, and the sets $E_P$ are pairwise disjoint also for different $R$, so $\cS$ is $(2\cdot3^d)^{-1}$-sparse. By the iteration step, $Tf(x)\in\sqrt{\pi/2}\,c_*\,n\sum_{Q\in\cS}\cb{f}_Q\one_Q(x)$ for a.e.\ $x$. This proves Theorem~\ref{t:intro-czo-pw}. \qed
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{t:intro-czo-form}}{Proof of the upper bound for forms}}
+
+\emph{Local step.} Let $F\in L^\infty_c(\R^d;\R^n)$, $g\in L^\infty(\R^d;\R^n)$ and let $P$ be a cube. We claim that there are pairwise disjoint dyadic subcubes $P_j$ of $P$ with $\sum_j|P_j|\le\frac12|P|$ such that
+\begin{equation}\label{e:localform}
+\Bigl|\int_PD_P\cdot g\Bigr|\le\frac\pi2\,C_0\,c_*\,n\log(n+1)\,|3P|\,\cb{F}_{3P}\cdot\cb{g}_{3P} .
+\end{equation}
+Let $K=\cb{F}_{3P}$, $L=\cb{g}_P$, $V=\spn K$ and $m=\dim V$. If $m=0$ we take no cubes and $D_P=0$. Otherwise $F\in V$ a.e.\ on $3P$; take $A$ as in Theorem~\ref{t:MM}, so $M_V(AK)M^*_V(AK)\le C_0\log(m+1)$, and the cubes of Lemma~\ref{l:framelerner}. Since $D_P\in V$ a.e.\ on $P$, we have $D_P\cdot g=D_P\cdot\pi_Vg=AD_P\cdot A^{-*}\pi_Vg$, so
+\[
+\Bigl|\int_PD_P\cdot g\Bigr|\le c_*\av{|AF|}_{3P}\int_P|A^{-*}\pi_Vg|=c_*|P|\,\av{|AF|}_{3P}\,\av{|A^{-*}\pi_Vg|}_P .
+\]
+By Lemma~\ref{l:frame}, $\av{|AF|}_{3P}=c_m^{-1}M^*_V(AK)$. By Lemma~\ref{l:cb}(2), Lemma~\ref{l:gauss}(3) and Lemma~\ref{l:dual}, $\av{|A^{-*}\pi_Vg|}_P=c_m^{-1}M^*_V(A^{-*}\pi_VL)\le c_m^{-1}(K\cdot L)M_V(AK)$. Hence, by Lemma~\ref{l:gauss}(2),
+\[
+\Bigl|\int_PD_P\cdot g\Bigr|\le c_*c_m^{-2}M_V(AK)M^*_V(AK)\,|P|\,K\cdot L\le\frac\pi2\,c_*\,m\,C_0\log(m+1)\,|P|\,K\cdot L .
+\]
+Finally, if $|\varphi|\le1$ on $P$, then $\av{\varphi g}_P=3^d\av{\varphi\one_Pg}_{3P}$, so $L\subset3^d\cb{g}_{3P}$ and $|P|\,K\cdot L\le|3P|\,K\cdot\cb{g}_{3P}$. As $m\le n$, this gives~\eqref{e:localform}.
+
+\emph{Iteration and globalization.} Let $f,g\in L^\infty_c(\R^d;\R^n)$, let $\mathcal R$ be the family of cubes constructed from $\supp f$ in the proof of Theorem~\ref{t:intro-czo-pw}, and for $R\in\mathcal R$ construct $\mathcal T(R)$ as there, now using the cubes given by the local step~\eqref{e:localform} (for $F=f$ and the given $g$). For $R\in\mathcal R$ and $k\ge0$,
+\[
+\int_RTf\cdot g=\sum_{i=0}^{k}\sum_{P\in\mathcal P_i}\int_PD_P\cdot g+\sum_{P\in\mathcal P_{k+1}}\int_PT(f\one_{3P})\cdot g .
+\]
+By the Cauchy--Schwarz inequality, $|\int_PT(f\one_{3P})\cdot g|\le\|g\|_\infty|P|^{1/2}\|T\|\|f\|_\infty|3P|^{1/2}$, so the last sum is at most $3^{d/2}\|T\|\|f\|_\infty\|g\|_\infty2^{-k-1}|R|$, which tends to $0$. By~\eqref{e:localform} and $\cb{u}_{3P}\cdot\cb{v}_{3P}\le\|u\|_\infty\|v\|_\infty$, the double series converges absolutely, so $\int_RTf\cdot g=\sum_{P\in\mathcal T(R)}\int_PD_P\cdot g$. Only finitely many $R\in\mathcal R$ meet $\supp g$, so $\Lambda_T(f,g)=\sum_{R\in\mathcal R}\int_RTf\cdot g$, and~\eqref{e:localform} gives
+\[
+|\Lambda_T(f,g)|\le\frac\pi2\,C_0\,c_*\,n\log(n+1)\sum_{Q\in\cS}|Q|\,\cb{f}_Q\cdot\cb{g}_Q
+\]
+with the $(2\cdot3^d)^{-1}$-sparse family $\cS=\{3P:P\in\mathcal T(R),\ R\in\mathcal R\}$. This proves Theorem~\ref{t:intro-czo-form}. \qed
+
+\begin{remark}[Comparison with earlier arguments]
+Two features of the proofs above account for the improvement over the constants that one obtains from~\cite{NPTV}, \cite{Hyt} and~\cite{LL}. First, the stopping time in Lemma~\ref{l:lerner} is run once for the $\R^n$-valued function, with constants independent of $n$, whereas the earlier arguments run a scalar stopping time for each of $n$ coordinate functions; to keep the union of the $n$ stopping families small, each scalar stopping time must be run with an exceptional set of relative measure of order $1/n$, which costs a factor of order $n$ in Lerner's local estimate. Second, the change of frame (Lemma~\ref{l:framelerner}) lets us choose the frame adapted to $\cb{f}_{3P}$: the John position costs $c_m^{-1}\sqrt m\le\sqrt{\pi/2}\,m$ in the pointwise setting, and the $\ell$-position costs $c_m^{-2}M_V(AK)M^*_V(AK)\le\frac\pi2C_0m\log(m+1)$ for forms. Combining Theorem~\ref{t:intro-czo-pw} with Proposition~\ref{p:intro-ref}(2) would give only $\gamma^{1,1}_n(T)\lesssim n^2$.
+\end{remark}
+
+\section{Open problems}\label{s:open}
+
+\subsection{The pointwise question and a missing lemma}
+Question (Q-pw) remains open. The proof of Theorem~\ref{t:intro-czo-pw} isolates what is needed.
+
+\begin{definition}
+Let $0<\varepsilon_0\le1$ and $c>0$. A linear operator $T\colon L^\infty_c(\R^d)\to L^1_\loc(\R^d)$ satisfies $(\mathrm{ML})(\varepsilon_0,c)$ if for every $n\ge1$, every $F\in L^\infty_c(\R^d;\R^n)$ and every cube $P$ there are pairwise disjoint cubes $P_j\subset P$ with $\sum_j|P_j|\le(1-\varepsilon_0)|P|$ such that
+\[
+\Bigl|T(F\one_{3P})-\sum_j\one_{P_j}T(F\one_{3P_j})\Bigr|\le c\,\av{|F|}_{3P}\qquad\text{a.e. on }P.
+\]
+\end{definition}
+
+\begin{proposition}\label{p:ML}
+If $T$ satisfies $(\mathrm{ML})(\varepsilon_0,c)$, then $T$ satisfies $(\PW_n)(\sqrt{\pi/2}\,c\,n,\ 3^{-d}\varepsilon_0)$ for every $n\ge1$. In particular $\gpw_n(T)\le\sqrt{\pi/2}\;3^d\varepsilon_0^{-1}c\,n$.
+\end{proposition}
+
+\begin{proof}
+The proof of Theorem~\ref{t:intro-czo-pw} uses Lemma~\ref{l:lerner} only through Lemma~\ref{l:framelerner}, whose proof uses only the linearity of $T$; so it applies verbatim with $(\mathrm{ML})(\varepsilon_0,c)$ in place of Lemma~\ref{l:lerner}. The only changes are that the measure of the $k$-th generation is at most $(1-\varepsilon_0)^k|R|$, which is still summable in $k$, and that $|E_P|\ge\varepsilon_0|P|=3^{-d}\varepsilon_0|3P|$. The condition $\sum_j|P_j|<|P|$ ensures that every $P_j$ is strictly contained in $P$, which is all that the iteration uses about the cubes.
+\end{proof}
+
+By Lemma~\ref{l:lerner}, Dini Calder\'on--Zygmund operators satisfy $(\mathrm{ML})(\frac12,c_*)$. We do not know whether $(\PW_1)$ implies $(\mathrm{ML})(\varepsilon_0,c)$ for some $\varepsilon_0,c$, even when only $n=1$ is required in $(\mathrm{ML})$; the point of $(\mathrm{ML})$ is that $\varepsilon_0$ and $c$ do not depend on $n$.
+
+\begin{remark}[The hypotheses of~\cite{NPTV}]\label{r:NPTV}
+The abstract reduction~\cite[Lemma~3.2]{NPTV} assumes, for a fixed $r\ge1$, that for every $\varepsilon>0$ and every real $f\in L^1$ supported on $rQ_0$ there is a collection $\mathcal G$ of disjoint dyadic subcubes of $Q_0$ such that: (i) $\sum_{Q\in\mathcal G}|Q|\le\varepsilon|Q_0|$; (ii) $|Tf-\sum_{Q\in\mathcal G}\one_QT(f\one_{rQ})|\le C\varepsilon^{-1}\av{|f|}_{rQ_0}$ a.e.\ on $Q_0$; and (iii) the estimate in (ii) also holds with $\mathcal G$ replaced by any collection $\overline{\mathcal G}$ of disjoint dyadic subcubes of $Q_0$ that covers $\mathcal G$ (every cube of $\mathcal G$ is contained in a cube of $\overline{\mathcal G}$). Hypothesis (iii) is used in an essential way: the proof applies (i)--(ii) with $\varepsilon=\delta/n$ to $n$ coordinate functions and then replaces the $n$ stopping families by the maximal cubes of their union, which covers each of them. Under (i)--(iii), the proof gives a vector local estimate with constant of order $n^2$ for fixed $\delta$, and an iteration as in the proof of Theorem~\ref{t:intro-czo-pw} then gives $(\PW_n)$ with $C/\eta$ of order $n^2$. In contrast, $(\mathrm{ML})$ asks for one stopping family for the $\R^n$-valued function with constants independent of $n$, and it needs no analogue of~(iii).
+\end{remark}
+
+\subsection{The gaps}
+\begin{enumerate}
+\item \emph{Pointwise bounds.} For the Hilbert transform, $\sqrt n\lesssim\gpw_n(H)\lesssim n$. The lower bound loses a factor $\sqrt n$ compared with Theorem~\ref{t:intro-forms} in the fine block of Corollary~\ref{c:J}: for a fixed vector $b=g(x)$, whose length can be of order $\sqrt n$, the average $\av{|b\cdot f^{\Fi}|}_J$ is controlled only by the trace bound used there. The upper bound loses in the step $AD_P(x)\in c_*\av{|AF|}_{3P}B_V$ of the proof of Theorem~\ref{t:intro-czo-pw}, which uses only the length of $AD_P(x)$; with this step the loss is at least of order $n$ when $\cb{f}_{3P}$ is a cube, whatever the frame (Remark~\ref{r:cube}). Is $\gpw_n(H)$ of order $\sqrt n$, of order $n$, or neither?
+\item \emph{Forms.} For Dini Calder\'on--Zygmund operators, $\gamma^{1,1}_n(H)\gtrsim n$ and $\gamma^{1,1}_n(T)\lesssim_Tn\log(n+1)$. Is the logarithm necessary? Our argument gives the bound $n$ times the best constant in Theorem~\ref{t:MM} for the bodies $\cb{f}_{3P}$ that occur.
+\item \emph{General forms.} For bilinear forms with $(r,s)$ sparse bounds, $1/r+1/s>1$, the known loss is $n^{1+1/r+1/s}$~\cite[Theorem~A]{LL} and the necessary loss is $n$ (Theorem~\ref{t:intro-forms} with Remark~\ref{r:complex}). Is the optimal exponent equal to $1$?
+\item \emph{From pointwise bounds to forms.} The factor in Proposition~\ref{p:intro-ref}(2) is at most $\sqrt{\pi/2}\,n$, and the factor in Lemma~\ref{l:pw-form}, on which it rests, is at least $\sqrt n$ (Remark~\ref{r:pwform-sharp}). We do not know the best factor in Proposition~\ref{p:intro-ref}(2).
+\end{enumerate}
+
+\begin{remark}\label{r:cube}
+Let $K=[-1,1]^n$ and let $A\colon\R^n\to\R^n$ be invertible. The inclusion $AD\in c_*\av{|AF|}B$ yields $D\in\lambda K$ only with $\lambda\ge c_*\av{|AF|}/r(AK)$, where $r(AK)$ is the largest radius of a ball centered at $0$ in $AK$, and $\av{|AF|}=c_n^{-1}M^*(AK)$ when $\cb{F}=K$ (Lemma~\ref{l:frame}). We claim $c_n^{-1}M^*(AK)/r(AK)\ge2/\sqrt e\cdot n^{1/2}\cdot(c_n\sqrt n)^{-1}\cdot(1-o(1))$, which is of order $n$. Indeed, $r(AK)A^{-1}B$ is an ellipsoid contained in $K$, so its volume $r(AK)^n|B||\det A|^{-1}$ is at most the volume $|B|$ of the largest ellipsoid in $K$ (the unit ball, by John's theorem and symmetry); hence $r(AK)\le|\det A|^{1/n}$. By Urysohn's inequality, $M^*(AK)\ge(|AK|/|B|)^{1/n}=|\det A|^{1/n}2|B|^{-1/n}$. So $c_n^{-1}M^*(AK)/r(AK)\ge2c_n^{-1}|B|^{-1/n}$, and $|B|^{-1/n}=(1+o(1))\sqrt{n/(2\pi e)}$, $c_n^{-1}=(1+o(1))\sqrt{\pi n/2}$ as $n\to\infty$.
+\end{remark}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{NPTV17}
+
+\bibitem[FTJ79]{FTJ}
+T.~Figiel and N.~Tomczak-Jaegermann, \emph{Projections onto Hilbertian subspaces of Banach spaces}, Israel J. Math. \textbf{33} (1979), no.~2, 155--171.
+
+\bibitem[Hyt24]{Hyt}
+T.~Hyt\"onen, \emph{Some remarks on convex body domination}, J. Math. Anal. Appl. \textbf{529} (2024), no.~2, Paper No.~127565; arXiv:2301.00617.
+
+\bibitem[Joh48]{John}
+F.~John, \emph{Extremum problems with inequalities as subsidiary conditions}, Studies and Essays Presented to R.~Courant on his 60th Birthday, Interscience, New York, 1948, pp.~187--204.
+
+\bibitem[Ler16]{Ler16}
+A.~K. Lerner, \emph{On pointwise estimates involving sparse operators}, New York J. Math. \textbf{22} (2016), 341--349.
+
+\bibitem[Lew79]{Lew}
+D.~R. Lewis, \emph{Ellipsoids defined by Banach ideal norms}, Mathematika \textbf{26} (1979), no.~1, 18--29.
+
+\bibitem[LL26]{LL}
+A.~Laukkarinen and E.~Lorist, \emph{Sparse domination implies convex body domination}, arXiv:2608.24802 (2026).
+
+\bibitem[LN19]{LN}
+A.~K. Lerner and F.~Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo. Math. \textbf{37} (2019), no.~3, 225--265.
+
+\bibitem[LoN22]{LoN}
+E.~Lorist and Z.~Nieraeth, \emph{Sparse domination implies vector-valued sparse domination}, Math. Z. \textbf{301} (2022), no.~1, 1107--1141; arXiv:2003.02233.
+
+\bibitem[NPTV17]{NPTV}
+F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv. Math. \textbf{318} (2017), 279--306; arXiv:1701.01907.
+
+\bibitem[Pis82]{Pis82}
+G.~Pisier, \emph{Holomorphic semigroups and the geometry of Banach spaces}, Ann. of Math. (2) \textbf{115} (1982), no.~2, 375--392.
+
+\bibitem[Pis89]{Pis89}
+G.~Pisier, \emph{The volume of convex bodies and Banach space geometry}, Cambridge Tracts in Mathematics, vol.~94, Cambridge University Press, Cambridge, 1989.
+
+\end{thebibliography}
+
+\end{document}

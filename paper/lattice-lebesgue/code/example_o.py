@@ -108,7 +108,7 @@ def fibre_sum(mask):
     return min(float(np.sum(norms * w)), float(np.sum(norms[::-1] * w)))
 
 
-def single_flip_check(N, h, factor=16):
+def single_flip_check(N, h, factor=64):
     lo, hi = -int(h * N), int((1 + h) * N)
     side = hi - lo
     base = np.zeros((side, side), dtype=bool)
@@ -143,15 +143,21 @@ if __name__ == "__main__":
         a4, a8 = norm2d(m, 4), norm2d(m, 8)
         print(f"N={N}: factor4 {a4:.4f}  factor8 {a8:.4f}  rel.diff {abs(a4 - a8) / a8:.2e}")
     print("# N | L(square) | L(W_O) | L(lin) | H(square) | H(W_O) | H(lin) | ln^2 N | L(W_O)/ln^2 N | H(W_O)/ln N")
+    rows = []
     for N in [16, 32, 64, 128, 256, 384]:
-        f = 8 if N <= 128 else 4
+        f = 8
         sq, fl, li = lattice_mask(N, None), lattice_mask(N, g_flat), lattice_mask(N, g_lin)
         Ls, Lf, Ll = norm2d(sq, f), norm2d(fl, f), norm2d(li, f)
         Hs, Hf, Hl = fibre_sum(sq), fibre_sum(fl), fibre_sum(li)
         L2 = math.log(N) ** 2
-        print(f"{N} | {Ls:.3f} | {Lf:.3f} | {Ll:.3f} | {Hs:.3f} | {Hf:.3f} | {Hl:.3f} | {L2:.3f} | "
-              f"{Lf / L2:.3f} | {Hf / math.log(N):.3f}  (grid factor {f})", flush=True)
-    print("# single-point additions to Q_N inside [-hN,(1+h)N)^2: ||Q_N||, smallest increment, at point")
+        print(f"{N} | {Ls:.4f} | {Lf:.4f} | {Ll:.4f} | {Hs:.4f} | {Hf:.4f} | {Hl:.4f} | {L2:.4f} | "
+              f"{Lf / L2:.4f} | {Hf / math.log(N):.4f}  (grid factor {f})", flush=True)
+        rows.append((N, Ls, Lf, Ll, Hs, Hf, Hl, L2, Lf / L2))
+    print("# Table 1 rows (each entry rounded once, to two decimals, from the values above)")
+    for r in rows:
+        print(" & ".join([str(r[0])] + [f"{v:.2f}" for v in r[1:]]) + r"\\")
+    print("# single-point additions to Q_N inside [-hN,(1+h)N)^2, grid M = factor*(side) with side = 2N: ||Q_N||, smallest increment, at point")
     for N, h in [(8, 0.5), (12, 0.5)]:
-        n0, best = single_flip_check(N, h)
-        print(f"N={N}, h={h}: ||Q_N|| = {n0:.4f}; min increment {best[0]:.4f} at {best[1]}")
+        for fac in (64, 128):
+            n0, best = single_flip_check(N, h, factor=fac)
+            print(f"N={N}, h={h}, factor {fac}: ||Q_N|| = {n0:.5f}; min increment {best[0]:.5f} at {best[1]}", flush=True)

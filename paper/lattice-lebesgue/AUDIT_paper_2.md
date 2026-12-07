@@ -1,7 +1,7 @@
 # AUDIT_paper_2 — paper/lattice-lebesgue (paper auditor 2, independent)
 
-**Status: IN PROGRESS (started 2026-12-07 15:48 UTC; save 1 15:5x, save 2 16:00, save 3 16:20 UTC). Duties 1, 2 and 4 done;
-wording (Duty 3), build (Duty 5) and verdict pending.**
+**Status: FINAL (started 2026-12-07 15:48 UTC, finished 16:35 UTC; incremental saves at about 15:55, 16:00 and 16:20). All five
+duties done. Verdict: PASS WITH MINOR REVISIONS (R1–R3, O1–O9).**
 
 Audited version: `paper/lattice-lebesgue/main.tex` / `main.pdf` as committed at the start of this audit (main.tex 685 lines, 76271 bytes).
 
@@ -86,15 +86,16 @@ confined to [−CN, CN]^{n−1} with C bounded, since the ratio box/cube grows l
   (1 + ln(N + 1))², and the cusp parts have norm ≥ (C₀²/48)ln²N.
 - **Item 14, Remark 7.3: VALID.** The restatement (with I × J; ⇐ from (Q*₂) with 2C after translation, and it contains (Q*₂) with C) is
   correct. Weight computation: rank ≥ cN + 1 gives weight ≤ 1/(cN), N columns give ≤ (1/c)·max — correct (my sharper factor ln(1 + 1/c)
-  is not needed). The last sentence ("A proof of (Q*₂) must show …") is informal commentary; see O-list.
+  is not needed). The last sentence ("A proof of (Q*₂) must show …") is informal commentary (O3).
 - **Item 15, Remark 7.4: VALID** (induction as in my derivation; the Hardy inequality form Σ_{j≥0}|c_j|/(j + 1) ≤ π‖f‖₁ is the classical
   one; its location in DEKL is checked under Duty 4).
 - **Item 16, Problems 9.4, 9.5: VALID as formulated** (well posed; the 9.4 normalisation reduces to MPS for |u_j| = 1; the "rough count"
-  sentence is labelled; 9.5 correctly explains why (2.1) for the fibres gives only ln²). Optional precision for 9.5 in the O-list.
+  sentence is labelled; 9.5 correctly explains why (2.1) for the fibres gives only ln²). Optional precision for 9.5: O9.
 
 ### Numerical item 17 (evidence only) — reproduced, with two inaccuracies in the reported digits
 
-Own code: `code_audit2/check_numerics.py`, `code_audit2/check_single_point.py` (written from the paper's definitions before reading
+Own code: `code_audit2/check_numerics.py`, `code_audit2/check_single_point.py`, `code_audit2/check_table_rows.py` (the first two
+written from the paper's definitions before reading
 `code/example_o.py`; own membership tests for the rotated cusps, half-shifted grids of other sizes, Fejér's closed formula
 L = 1/ℓ + (2/π)Σ_{k≤(ℓ−1)/2} tan(πk/ℓ)/k for odd interval lengths, mpmath cross-checks). Rerun of `code/example_o.py` (copy in /tmp,
 single-threaded, 9 s): **output identical to `code/example_o.txt`**.
@@ -104,17 +105,21 @@ single-threaded, 9 s): **output identical to `code/example_o.txt`**.
 - Table 1, N = 16, 32, 64, 128: all six computed columns reproduced to two decimals (e.g. L_N(W_O) = 8.553, 12.157, 16.487, 22.431;
   converged at N = 64: 16.487 for M = 2048 and 3072). The H columns agree exactly (they involve no grid).
 - **Table 1, N = 256, 384 (grid factor 4): not accurate to two decimals.** Exact values via Fejér: L_N(square) = ‖{0,…,N}‖² = 10.4872
-  (N = 256) and 11.5749 (N = 384), table 10.47 and 11.55. Fine grids (M = 8192, 9216, half-shifted): W_O 30.866 and 36.934 (table 30.87,
-  36.94); linear cusps 26.223 and 29.578 (table 26.23, 29.59). Errors ≤ 0.025 (≤ 0.25 %); ratios L_N(W_O)/ln²N (1.00, 1.04) and all
+  (N = 256) and 11.5749 (N = 384), table 10.47 and 11.55. Fine grids (half-shifted, M from 6144 to 16384; at M = 12288 and 16384 the
+  square is within 0.001 of exact): W_O 30.866 and 36.9335 (table 30.87, 36.94); linear cusps 26.223 and 29.5777 (table 26.23, 29.59).
+  An emulation of the paper's unshifted grid at f = 4 reproduces all six published entries exactly (10.4699, 30.8705, 26.2316;
+  11.5509, 36.9401, 29.5871), so grid factor 4 is the cause. Script: `code_audit2/check_table_rows.py` (two-stage transform,
+  about 90 s). Errors ≤ 0.025 (≤ 0.25 %); ratios L_N(W_O)/ln²N (1.00, 1.04) and all
   statements of the Reading paragraph are unaffected. The Method paragraph's f = 4 vs 8 comparison (0.04 %, 0.02 %) is for W_O only;
-  for the square the f = 4 error is about 0.2 %. → R-fix.
+  for the square the f = 4 error is about 0.2 %. → R1.
 - Reading paragraph: ratio range 0.953–1.113 ⊂ [0.95, 1.12] ✓; L_N(W_O) > L_N(square) ✓; H(W_O)/ln N ∈ [2.155, 2.267] ✓; increments per
   doubling 2.487→3.746 (square), 1.720→2.311 (linear), 1.299–1.493 (W_O) ✓.
 - **Single-point additions: the reported minima are coarse-grid values.** On the script's grid (unshifted, M = 32N) I get 0.2478 (N = 8)
-  and 0.2514 (N = 12), as stated; on converged grids (M = 1024 unshifted, M = 4096 and 8192 half-shifted) the minima are **0.2451**
-  (N = 8, at (0, −1) and its symmetric images) and **0.2480** (N = 12, at (−1, 0) etc.). All 192 resp. 432 increments are positive on
+  and 0.2514 (N = 12), as stated; on finer grids the minima are **0.2452 / 0.2448 / 0.2450** (N = 8; unshifted M = 1024, half-shifted
+  M = 512, 1024; at (0, −1), (−1, 0) and their symmetric images) and **0.2479 / 0.2480 / 0.2480** (N = 12; same grids; at (−1, 0) etc.),
+  i.e. 0.245 and 0.248. All 192 resp. 432 increments are positive on
   every grid, so the qualitative statement stands. Also "grid factor 16" means M = 16·(2N) (the box side), not 16·(3N + 1) as the Method
-  paragraph's convention suggests. → R-fix.
+  paragraph's convention suggests. → R2.
 
 ## Duty 2 — The verified core as written
 
@@ -155,13 +160,32 @@ hostile audit; ε ≤ 1 and bounded line subsets from blind A; C4.1 from blind B
 - **Rerun of `code/example_o.py`** (copy in /tmp, `OMP_NUM_THREADS=1`, about 9 s): output identical to `code/example_o.txt` (diff empty).
 
 ## Duty 3 — Wording versus status
-(pending)
+
+- **Nothing proved is overclaimed.** The title and abstract claim only what is proved, namely the lattice reformulation, the descent, the planar
+  fat-extreme bound, its classes and the protrusion theorem. The open status is stated three times: §1.1 ("For n ≥ 2 it is open"), §1.5
+  ("none of them settles Conjecture 1.1 in any dimension n ≥ 2") and the abstract ("The conjecture remains open for this set"). The abstract
+  never says in general terms that the conjecture is open for n ≥ 2 (O5).
+- **Novelty.** The paper says only "As far as we can tell, … are new", and only for Theorem 1.2, Corollary 1.3, Theorem 1.5,
+  Corollary 1.6(a), (b), (d), Theorem 1.8 and Corollary 1.9. That is exactly the hostile audit's "new as far as we can tell" list.
+  Theorem 1.7 is called "close to known arguments … we did not find the statement for general W", matching "partly known".
+  Proposition 4.1 and Corollary 4.3 are credited to Yudin, with uniformity to DEKL (1.10) (L2). Corollary 1.6(c) is "known [Be, NP, Tr]".
+  Lemma 2.8 and Corollary 2.6 are "standard".
+- **Credits.** Yudin 1979, Belinsky (honestly "cited after [Li, §6.1]"), Nazarov–Podkorytov 1995, Travaglini 1993, DEKL 2017, MPS 1981
+  together with Konyagin, and Hanson 2021 together with Petridis are all credited where their results are used. One exception: Travaglini's
+  Theorem 1 is described without its origin hypothesis, and without his own attribution of the theorem to Podkorytov (R3).
+- **Heuristics labelled.** Heuristic 7.2 is labelled "(not a proof)". "Heuristically" is used in §1.4 and "a heuristic count suggests" in
+  the abstract. The numerics are called "evidence only" (§1.4) and "consistent with" (§8). Problem 9.4 says "We have not checked whether it
+  holds … a rough count suggests". There are two unlabelled informal sentences, both harmless: the last sentence of Remark 7.3 ("A proof of
+  (Q*₂) must show …"; O3), and the last sentence of §7.1 ("A protrusion that is two-dimensional, but sub-polynomially thin at its tip,
+  defeats all three"). The §7.1 sentence holds when such tips are extreme in every direction, as in W_O. A single thin cusp attached to a
+  square does not defeat Theorem 1.5, because the opposite side of the square is a fat extreme (O4).
+- §8 "Reading" is accurate apart from R1 and R2. One small point: "about 2.16 ln N for all N" sits beside a stated range of 2.15–2.27 (O6).
 
 ## Duty 4 — Citations and quotations
 
 Sources were downloaded to `/tmp/llp_audit2/src` only (journal PDF of Liflyand; arXiv sources of Hanson, DEKL, Jaming–Saba; Crossref API).
 NP95 was read in the local, git-ignored copy `data/pdf/arch_kkr.tex`. Travaglini was read through the publisher's page text (the full
-PDF returned HTTP 403). Not obtained: MPS81 (JSTOR), Be77, Gr85, Ko81, Pe13, Yu79 (each is checked through Crossref and secondary sources).
+PDF returned HTTP 403). Not obtained: MPS81 (paywalled), Be77, Gr85, Ko81, Pe13, Yu79 (each is checked through Crossref and secondary sources).
 
 - **Liflyand quote and page.** The block quote in §1.1 is verbatim (word by word, including "[Y2]", "“all reasonable”", "This problem is
   still open."). It is item 4.2 of §4, on **p. 38** of the 112-page article (the article's own page numbers). The paper's "p. 38" is
@@ -177,7 +201,7 @@ PDF returned HTTP 403). Not obtained: MPS81 (JSTOR), Be77, Gr85, Ko81, Pe13, Yu7
   one-dimensional coset restriction, so "for a one-dimensional form see [Ha, Lemma 3.4]" is accurate.
 - **Jaming–Saba** (arXiv:2311.17714v1). Theorem B (MPS) is stated for integers n₁ < … < n_N and complex a_k, with "C_MPS = 1/30 would do".
   So the paper's "by [JS, Theorem B] one may take C₀ = 1/30" is accurate. Crossref shows a published version: Adv. Pure Appl. Math. 15 (2024),
-  no. 3, 12–76, doi:10.21494/ISTE.OP.2024.1173 (optional O-item).
+  no. 3, 12–76, doi:10.21494/ISTE.OP.2024.1173 (O7).
 - **DEKL** (arXiv:1608.03451). (1.10) is "for all convex sets E ⊂ ℝ^d containing a ball with radius r ≥ 1, L(E ∩ ℤ^d) ≳ (ln(r + 1))^d",
   credited to [31] = Yudin, Math. Notes 25 (1979) 63–65; it is uniform, with the constant depending only on d. That matches §1.2 and L2.
   (2.62) is the Hardy–Littlewood inequality ½∫_{[−π,π)}|Σ_{γ=0}^N c_γe^{iγt}| dt ≥ Σ|c_γ|/(γ + 1) (via Zygmund). With normalised measure this is
@@ -201,7 +225,88 @@ PDF returned HTTP 403). Not obtained: MPS81 (JSTOR), Be77, Gr85, Ko81, Pe13, Yu7
   orthonormal coordinates) agrees with the standard statement.
 
 ## Duty 5 — Build and writing rules
-(pending)
+
+- **Build.** I ran three `pdflatex -interaction=nonstopmode` passes (TeX Live 2023) on a copy in `/tmp/llp_audit2/build`; all exited 0.
+  After pass 3 the log has **no warnings, no undefined references or citations, and no overfull or underfull boxes**. The only grep hit
+  for "warning" is the package line of `infwarerr`. Pass 1 has the expected undefined-citation warnings, and they are gone by pass 2.
+- **Committed PDF versus source.** The rebuilt PDF has the same size as the committed one (475801 bytes) and also has 15 pages. The bytes
+  differ only in CreationDate, ModDate and the trailer /ID, and the `pdftotext -layout` outputs are identical.
+- **Author and metadata.** The title page reads "Curated by Paata Ivanisvili" (`\author{\NoCaseChange{…}}`), and the PDF Author field is the
+  same string. Creator and Producer are empty (`/Creator()`, `/Producer()`). There is no PTEX banner (`\pdfsuppressptexinfo=-1`) and no XMP
+  stream. The Title field is the paper's title.
+- **Acknowledgment.** The last source line before `\begin{thebibliography}` is exactly the required one-sentence acknowledgment, under
+  `\subsection*{Acknowledgments}`. That is the form used in every paper of the repository; in the PDF it renders as a run-in heading
+  followed by the sentence, immediately before "References".
+- **Names.** I searched the source, the PDF text and the bookmarks for company, lab, product and agent names. They occur only in the
+  required acknowledgment sentence. "arXiv" occurs only as preprint identifiers in the bibliography.
 
 ## Verdict
-(pending)
+
+**PASS WITH MINOR REVISIONS.** All mathematical items are **VALID**: items 10–16 and the whole verified core, with every fix of
+`AUDIT.md` applied. Item 17 is reproduced, but two sets of reported digits are inaccurate (R1, R2). One citation lacks a hypothesis
+and the original author's credit (R3). The build and the writing rules pass.
+
+### Required changes
+
+**R1 (§8, line 585, and Table 1, lines 604–605: the N = 256, 384 rows are not accurate to two decimals).**
+- The cause is the grid factor f = 4. On that grid the square gives 10.4699 and 11.5509, which are the table's values. The exact values
+  (Fejér) are 10.4872 and 11.5749. W_O at N = 384 and the linear cusps at both N are also off by 0.01.
+- Rerun `code/example_o.py` for N = 256, 384 with f = 8 (M = 6152 and 9224; single-threaded, a few GB). Then update
+  `code/example_o.txt` and make two edits.
+- In line 585, replace "the grid factor is $f=8$ for $N\le128$ and $f=4$ for $N=256,384$. For $W_O$ the values with $f=4$ and $f=8$
+  differ by $0.04\%$ at $N=64$ and $0.02\%$ at $N=128$." by "the grid factor is $f=8$. For the square the grid values differ from the
+  exact values $\|\{0,\dots,N\}\|^2$ by less than $0.004$ for every $N$ in the table." I checked this claim: at f = 8 the square's errors
+  are −0.0016, +0.0006, +0.0009, −0.0001, −0.0021 and −0.0035.
+- Replace rows 604–605 by the recomputed values, which should be the ones below. I emulated the paper's unshifted grid, and at f = 8
+  it gives W_O 30.8651 and 36.9331, linear 26.2234 and 29.5781, square 10.4851 and 11.5714. At f = 16 the rounded values are the same.
+  At f = 4 the same emulation reproduces the published rows exactly. Half-shifted grids up to M = 16384, where the square is within 0.001
+  of exact, give W_O 30.866 and 36.9335 and linear 26.223 and 29.5777. The H and ln² columns are unchanged.
+  `256 & 10.49 & 30.87 & 26.22 & 19.85 & 11.95 & 14.56 & 30.75 & 1.00\\`
+  `384 & 11.57 & 36.93 & 29.58 & 22.22 & 12.83 & 16.01 & 35.41 & 1.04\\`
+  The Reading paragraph, the abstract and §1.4 (0.95–1.12) are unaffected.
+- *Alternative without a rerun:* in line 592, replace "rounded to two decimals." by "rounded to two decimals; for $N=256,384$ ($f=4$)
+  the $L_N$ columns may be off by up to $0.03$ (for the square the exact values are $10.487$ and $11.575$)."
+
+**R2 (§8, line 614 "Single-point additions", and line 585).**
+- "Grid factor 16" is measured against the box side, not against 3N + 1 as in the Method paragraph: the code uses M = 16·2N = 32N,
+  unshifted. On that grid the minima are 0.2478 and 0.2514, as stated. Converged minima are 0.2452 (N = 8) and 0.2479 (N = 12) on the
+  unshifted M = 1024 grid, and 0.2450 and 0.2480 on half-shifted M = 512 and 1024 grids.
+- Only additions from the box were tested.
+- Rerun `single_flip_check` with M = 1024 (a few seconds). Then replace "and computed the norm with grid factor $16$. The smallest
+  increase was $0.248$ for $N=8$ and $0.251$ for $N=12$. Thus $Q_N$ is a strict local minimum of the norm under single-point additions in
+  these cases," by "and computed the norm on the grid with $M=1024$ (the grid with $M=32N$ gives the same signs). The smallest increase
+  was $0.245$ for $N=8$ and $0.248$ for $N=12$. Thus, in these cases, $Q_N$ is a strict local minimum of the norm under the addition of a
+  single point of this box,"
+- In line 585, replace "while the grid used below for $Q_8$ gives $3.3550$" by "while the grid with $M=256$ gives $3.3550$".
+
+**R3 (§1.2, line 85, and line 142: Travaglini's Theorem 1).**
+- In Travaglini's paper, a polyhedral set must contain the origin strictly in its interior. He introduces Theorem 1 (two-sided) with
+  "The following theorem has been proved in [14]. Here we propose a different (perhaps more elementary) proof"; [14] is Podkorytov,
+  Vestnik Leningrad Univ. Math. 13 (1981), 69–77.
+- In line 85, replace "For finite unions of non-overlapping convex polyhedra with integer vertices, Travaglini \cite[Theorem~1]{Tr}
+  obtained the lower bound of order $\ln^nN$, in every dimension." by "For finite unions of non-overlapping convex polyhedra with integer
+  vertices that contain the origin in their interior, the two-sided bound of order $\ln^nN$ holds in every dimension; Travaglini
+  \cite[Theorem~1]{Tr} attributes it to Podkorytov (Vestnik Leningrad Univ. Math. \textbf{13} (1981), 69--77) and gives another proof, in
+  which the lower bound comes from Yudin's argument localised at a vertex."
+- In line 142, replace "covers finite unions of non-overlapping convex polygons with integer vertices" by "covers finite unions of
+  non-overlapping convex polygons with integer vertices that contain the origin in their interior".
+- A separate bibitem for Podkorytov, "cited after [Tr] and [Li]" as for [Be77], is equally acceptable. Its data, from Liflyand's list:
+  Vestnik Leningrad. Univ. Matem. 1980, no. 1, 51–59 (Russian); English transl. Vestnik Leningrad Univ. Math. 13 (1981), 69–77.
+
+### Optional changes
+
+- **O1** (Remark 6.2(a)): note that any ε < 1 works, because d(N) = N^{o(1)}. The choice ε = 1/3 is correct as written.
+- **O2** (Lemma 7.1(a)): in fact g(s) ≤ s/e, since e^{−j} ≤ 1/(ej). C₁ could therefore be √2/(1 − 1/e). No change is needed.
+- **O3** (Remark 7.3, line 573, last sentence): "A proof of $(\mathrm Q^*_2)$ must show that" → "So a proof of $(\mathrm Q^*_2)$ along these
+  lines would have to show that".
+- **O4** (§7.1, line 523, last sentence): "defeats all three." → "defeats all three when such tips are the extreme points of $W$ in every
+  direction, as for the set $W_O$ below." A single thin cusp on a square does not defeat Theorem 1.5.
+- **O5** (abstract): after "for convex $W$ this is a theorem of Yudin." insert "For $n\ge2$ the conjecture is open."
+- **O6** (§8 Reading, line 612): "about $2.16\ln N$ for all $N$ in the table ($H(W_O)/\ln N$ lies between $2.15$ and $2.27$)" → "about
+  $2.16\ln N$ for $N\ge64$ ($H(W_O)/\ln N$ lies between $2.15$ and $2.27$ for all $N$ in the table)".
+- **O7** ([JS23]): add the published version, Adv. Pure Appl. Math. 15 (2024), no. 3, 12–76, doi:10.21494/ISTE.OP.2024.1173. Keep the arXiv
+  number, or check that Theorem B keeps its label in the journal version.
+- **O8** (§7.2, line 570): "for each ν" could cite Lemma 2.1(b),(c) directly. We have ℛ(x, y) = (1 − y, x), so
+  Nℛ(x) = R(Nx) + (N, 0) with R ∈ GL₂(ℤ), and Theorem 1.5's uniformity in b is not needed.
+- **O9** (Problem 9.5): the fibres are not confined to boxes of side comparable to their cubes. The box-to-cube ratio grows like λ/i, so
+  the needed fibre bound is (Q*_{n−1}) with C growing with the depth. "Of the type of" is acceptable as it stands.

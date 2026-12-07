@@ -148,7 +148,9 @@ It computes:
 - the single-point additions to Q_N inside [−N/2, 3N/2)², N = 8, 12, grid factor 16.
 
 ## Status
-**Paper audit 1: PASS WITH MINOR REVISIONS (R1–R4; O1–O8). Paper audit 2 running. Revisions after audit 2.**
+**Both paper audits PASS WITH MINOR REVISIONS; revised (round 1, see `REVISIONS.md`); re-reviews by both auditors running.**
+- Current files: `main.tex` md5 38293c88191cf8805b9b7f0e569a432a, `main.pdf` md5 afced374dc7f58c5e618c9d3e11cc519 (16 pp.); `code/example_o.py`
+  (now about 3 min single-threaded: grid factor 8 for all N, single-point checks at two grid sizes) and `code/example_o.txt` regenerated.
 
 ## Audits
 - 2026-12-07 07:48 PT: paper audit 1 (bc-97987381…) and paper audit 2 (bc-37e3fb48…) launched (time box ~3 h). Blind checks of the statements beyond
@@ -159,4 +161,12 @@ It computes:
   `example_o.py` byte-identical; both ledger corrections hold (quote on p. 38; Liflyand (6.1) two-sided lnⁿN); clean build. Required R1
   (Corollary 2.6: "if W is bounded"), R2 (after Corollary 1.6: (H) asserted only in ξ, may fail in other directions), R3 (Table 1: 6.29 → 6.28,
   16.01 → 16.00), R4 (Travaglini's theorem assumes the origin in the interior and credits Podkorytov 1981); optional O1–O8.
+- 2026-12-07 08:33 PT: paper audit 2 (bc-37e3fb48…, `AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS.** Items 10–16 all VALID; item 17 reproduced
+  (incl. ‖Q₈‖ = 3.3576) but with two digit problems; verified core correct with every listed fix; `example_o.py` rerun exact; Liflyand quote verbatim
+  on p. 38, (6.1) two-sided; Hanson Thm 1.2, MPS and Crossref data match; clean build. Required R1 (Table 1 rows N = 256, 384 computed with grid
+  factor 4 are off by up to 0.025 — rerun with f = 8), R2 (single-point minima from a coarse grid; converged 0.245 and 0.248; restate "grid
+  factor 16"), R3 (= audit 1 R4: Travaglini's hypothesis and the attribution to Podkorytov 1981); optional O1–O9. Travaglini [Tr93] has now
+  been read by both audits (hypothesis: origin in the interior; Theorem 1 attributed to Podkorytov).
+- 2026-12-07 08:35 PT: revision round 1 applied by the coordinator (all required changes of both audits, with the numerics rerun; optional changes
+  except audit 1 O2, O3 and audit 2 O2, O8, O9); see `REVISIONS.md`. Re-reviews by both auditors launched.
 
