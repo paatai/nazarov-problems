@@ -202,4 +202,6 @@ Both scripts are single-threaded; all checks pass.
   prints their vertex degrees and face lengths.
 
 ## Status
-**Awaiting two independent paper audits** (running: auditor 1 bc-d66ba332…, auditor 2 bc-e34bde9c…).
+**Paper audit 2: PASS WITH MINOR REVISIONS** (R1–R8: attribution of the refined bounds to Khavinson–Neumann; a cross-reference;
+"stagnation points"; §8 clustering direction; Hatcher and Diestel citations; Corollary 3.2 proof detail; Morse–Smale qualifier). Paper
+audit 1 (bc-d66ba332…) running; revisions will be applied together after it.

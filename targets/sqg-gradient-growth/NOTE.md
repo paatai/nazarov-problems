@@ -1,4 +1,4 @@
-STATUS (2026-12-07 20:18 UTC, v1.2): locked note; claim ledger (§6) updated by constructor A (`constructor_A.md`, pass nearly complete).
+STATUS (2026-12-07 20:41 UTC, v1.2): locked note; claim ledger (§6) updated by constructor A (`constructor_A.md`, pass nearly complete).
 No claim is [proved] (nothing audited yet). Literature verdict on entry: PARTIALLY SOLVED (upper bound improved by Choi on R^2; no lower bound known).
 
 # Target sqg-gradient-growth — true growth of the KNV gradient bound for critical SQG (P039-Q2, problem N165)

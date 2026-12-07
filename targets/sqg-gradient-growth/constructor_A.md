@@ -1,6 +1,6 @@
-STATUS (2026-12-07 20:17 UTC, v0.5): sections 0–8 written (G→∞ on T^2; small-data rigidity; explicit threshold 32/3 on T^2 and R^2;
-R^2 conditional; explicit conditional rate via L^2 vanishing viscosity, Type-I bridge, Lemma Q; numerics; claim list). §7: one viscous run (CMT, M=96) and one
-resolution check of the inviscid proxy still running. Nothing audited.
+STATUS (2026-12-07 20:41 UTC, v0.6): sections 0–8 written (G→∞ on T^2; small-data rigidity; explicit threshold 32/3 on T^2 and R^2;
+R^2 conditional; explicit conditional rate via L^2 vanishing viscosity, Type-I bridge, Lemma Q; numerics; claim list). Self-check of §3 constants and of
+Theorem 3' done. §7: one viscous run (CMT, M=96) and one resolution check of the inviscid proxy still running. Nothing audited.
 
 # Constructor A — target sqg-gradient-growth (P039-Q2, problem N165)
 
