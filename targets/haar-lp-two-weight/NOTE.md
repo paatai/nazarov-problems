@@ -113,6 +113,7 @@ The aim is a counterexample, a proof, or the smallest missing lemma.
 - **Vuorinen's quadratic-$A$ example ([Vu17] §6)** separates quadratic $A_{p,q}$ from $A_{p,q}$, but it fails the scalar testing conditions. It is not a counterexample here (checked by constructor A, see `constructor_A.md` §6).
 - **Lai–Treil's counterexample ([LT] §3)** has a symbol $b$ that is unrelated to $\mu$. Here the paraproduct symbol is forced to be $\Delta_Iw$, the jumps of the input weight itself, and their symbol is a $\nu$-martingale difference, not constant on $I$. It does not transfer directly.
 - **Spine (single-chain) weights, $v\equiv$ const, and homogeneous one-scale Cantor models** do not separate. Heuristics and computations are in constructor §6. Separation, if it exists, needs branching at many scales.
+- **(LT_p) cannot be derived from (B1)+(B2) alone.** In the critical saturated spine (constructor §6, C10), $C_{B1},C_{B2}$ stay bounded while $C_{LT}\asymp N$. Any proof of M2 must use (B3) (or (B4),(B5)).
 - **Plain $A_p$-type reasoning cannot show sufficiency.** The quadratic $A_p$ is strictly stronger than $A_p$ [Vu17], and it is necessary for (E_p) (Theorem A). So any proof of sufficiency must extract $\ell^2$-valued information from the scalar conditions (B2)–(B5).
 
 ## 6. Claims ledger
@@ -130,6 +131,6 @@ Initial status = as planned at Step 1. Current status = after constructor A (poi
 | C7 | $v\equiv$ const: no separation | [to prove] | [proved] §6 |
 | C8 | Vuorinen's quadratic-$A$ example fails (B3_p) | — | [proved] §6 |
 | C9 | Spine / one-scale Cantor models: no separation | [evidence] | heuristic only (§5–§6) |
-| C10 | Saturated spines: (LT_p) and (B3_p) blow up together | — | [proved computation in the model] + [numerical] §6 |
+| C10 | Saturated spines: (LT_p) and (B3_p) blow up together; hence (B1)+(B2) ⇏ (LT_p) | — | [proved computation in the model] + [numerical] §6 |
 | M1 | (b_p) ⇒ $[w,v]_{p,p}<\infty$ | open | open (§5) |
 | M2 | (b_p) + $[w,v]_{p,p}<\infty$ ⇒ (LT_p) ($p>2$) | open | open; sharpened Conjecture M2′: (B1)+(B3) ⇒ (LT_p) (§6) |

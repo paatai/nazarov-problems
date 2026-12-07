@@ -169,10 +169,12 @@ The testing interval $J$ need not be in $\mathcal S$, and $\langle V\rangle_J$ n
 
 *Proof.*
 1. Balance. By DPTV §4.5 (s:stopping int): $\langle W\rangle_I\langle V\rangle_I=Q\,\mathrm{Id}$ on $\mathcal S$, since $\alpha_n\beta_n^\#=\alpha_n^\#\beta_n=Q$ in a common eigenbasis. On $I_\pm$ the product is $s_nQ\,\mathrm{Id}$, since $\widetilde\alpha_n\widetilde\beta^\#_n=\widetilde\alpha^\#_n\widetilde\beta_n=s_nQ$ in the common eigenbasis $a_{I_\pm},b_{I_\pm}$ (DPTV (e:Ave W), (e:wt alpha beta 02), and the definition of $s_n$ after (e:wt alpha to alpha)).
+   - In the last generation $\mathcal S_N$ the weight is completed by Lemma 3.4, so $W$ is constant on $I_\pm$ and $\langle W\rangle_{I_\pm}\langle V\rangle_{I_\pm}=\mathrm{Id}$.
 2. Sparseness.
    - $\mathcal S$ is $\frac12$-sparse with $E_I=I_{+-}\cup I_{--}$, the two terminal intervals.
    - $\mathcal S_\pm$ is $\frac12$-sparse with $E_{I_\pm}=I_{\pm-}$.
    - The union is $\frac14$-sparse: give $I_\pm$ the left half of $I_{\pm-}$, and give $I$ the two right halves.
+   - For $I\in\mathcal S_N$, use the corresponding halves of $I_\pm$ themselves.
 3. Apply Corollary 3.2. ∎
 
 This proves rigorously what the numerics of §5 show: on the DPTV weight, the Lerner operators of the natural families are linear.
@@ -219,7 +221,7 @@ All computations use the exact formula of Proposition 1.1 / Corollary 1.2. They 
 - `cmq`: chain $\cup\{I^k_-\}\cup\{I^k_{-\pm}\}$;
 - `mq`: $\{I^k_-,I^k_{-\pm}\}$.
 
-$[W]^{dy}$ is the computed exact characteristic ($\approx1.42Q$). Values of $\|L\|/[W]^{dy}$:
+$[W]^{dy}$ is the computed exact characteristic (between $1.41Q$ and $1.76Q$). Values of $\|L\|/[W]^{dy}$:
 
 | $Q$ | $[W]^{dy}$ | $K$ | c | cm | cmq | mq |
 |---|---|---|---|---|---|---|
@@ -230,7 +232,7 @@ $[W]^{dy}$ is the computed exact characteristic ($\approx1.42Q$). Values of $\|L
 | 64 | 91.29 | 325 | 1.664 | 1.693 | 1.698 | – |
 | 128 | 181.22 | 645 | 1.640 | 1.654 | 1.657 | – |
 
-At fixed $K/Q$ the ratio decreases in $Q$. Convergence in $K$ is slow: Hardy-type extremals need $\gg Q$ generations, and the ratio rises about 10% from $K=5Q$ to $K=10Q$, e.g. $Q=16$: 1.81 → 2.00 for `c`. See `code_A/RESULTS.md` for $K$ up to $80Q$. For the chain, the limit is finite by P114 Lemma 5.7. Conclusion: linear growth on the TV weight for all these families, whereas TV's $\widetilde L_{\mathcal E,W}$ on the same weight is $\ge cQ^{3/2}$. The code reproduces their test value $\|\widetilde L f\|^2/\|f\|^2=\frac{(Q+1)^2}4\|\langle V\rangle_{I^0_-}e_1\|^2\ge Q^3/16$ in closed form.
+At fixed $K/Q$ the ratio decreases in $Q$. Convergence in $K$ is slow, because Hardy-type extremals need $\gg Q$ generations, but the values do converge. Chain `c` at $Q=8$: 1.971, 2.262, 2.306, 2.321 for $K=45,165,325,645$, limit ≈ 2.33. Extrapolated $K\to\infty$ limits are ≈ 2.33, ≈ 2.19, ≈ 2.1 for $Q=8,16,32$ (`cmq`: 2.50, 2.24, 2.10 at $K=20Q$). Full output is in `code_A/RESULTS.md`. For the chain, the limit is finite by P114 Lemma 5.7. Conclusion: linear growth on the TV weight for all these families, whereas TV's $\widetilde L_{\mathcal E,W}$ on the same weight is $\ge cQ^{3/2}$. Sanity check, a direct computation from the self-similar averages [proved]: for $f=\mathbf 1_{I^0}e_1$, $\|\widetilde L_{\mathcal E,W}f\|^2_W/\|f\|_W^2=|\langle V\rangle_{I^0}\langle W\rangle_{I^0}e_1|^2=\frac{(Q+1)^2}4|\langle V\rangle_{I^0}e_1|^2\ge\frac{Q^3}{16}$ for large $Q$, using $(\langle V\rangle_{I^0})_{21}=\frac{\sqrt Q}{2(1-1/(2c_Q))}$.
 
 **5.2 DPTV weight, depth sweep.**
 - Parameters: $Q=10^6$, so $(r/2)^N\approx1$ for $N\le16$; $E_0=1$; $q=0.45$, the largest $q$ keeping terminal intervals admissible ($2s_n-1/r\ge1$). DPTV's $q=0.1$ gives the same picture with a 20× smaller $q^2$-effect.

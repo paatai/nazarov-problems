@@ -78,7 +78,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   conjecture. Hostile 1 (architecture + literature; bc-f749c959…), hostile 2 (Lemmas A, B, 5.1, Thm 5.2; bc-d271095b…), blind level 1
   (bc-a9d725c9…): running.
 - haar-lp-two-weight (P011-Q1 / N004, two-weight L^p (p ≠ 2) bounds for the Haar multiplier family vs the copied list): bc-6843c337…
-- dilation-transport (P051-Q2 / N105, transport proof of the sharp dilation inequalities): bc-eddcfdcf…
+- dilation-transport (P051-Q2 / N105, transport proof of the sharp dilation inequalities): constructor A (01:51 PT; unaudited): n = 1 sharp (1.5)
+  by model transport (one monotone map ν_κ → μ per gap; transfer lemma L2; BN's reduction to single gaps); R^n via BN localization (not
+  transport); cylindrical sets via Knothe; obstruction P7: the Bourgain–Bobkov information along the plan's own segments cannot give the sharp
+  form (κ = 0; Knothe/product); open: a single global plan. Hostile + literature (bc-beb37e4e…), blind level 1 for T1 and P7 (bc-8aec76c8…): running.
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (01:01 PT; bc-d95fa130…): Problem 8.3 of the final paper — is (8.4) necessary for weights in (R4)

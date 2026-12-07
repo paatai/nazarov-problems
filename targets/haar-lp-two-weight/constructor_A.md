@@ -22,7 +22,7 @@ All sums over $I$ are first taken over an arbitrary finite family $\mathcal D_0\
 | C7 | $v\equiv$ const: (b_p) ⟺ (E_p) | [proved] §6 |
 | C8 | Vuorinen's quadratic-$A$ example fails (B3_p) | [proved] §6 |
 | C9 | Spine and one-scale Cantor models give no separation | heuristic only, §6 (not claimed) |
-| C10 | Saturated spines: (LT_p) and (B3_p) blow up together (both $\asymp N$ at the critical rate) | [proved computation in the model] + [numerical] §6 |
+| C10 | Saturated spines: (LT_p) and (B3_p) blow up together (both $\asymp N$ at the critical rate); in particular (B1)+(B2) ⇏ (LT_p) | [proved computation in the model] + [numerical] §6 |
 | M1 | (b_p) ⇒ $[w,v]_{p,p}<\infty$ | **open** |
 | M2 | ($p>2$) (b_p) ⇒ (LT_p) | **open** |
 
@@ -104,7 +104,7 @@ Symmetric statements hold for (A2_p), with $(v,p')$ in place of $(w,p)$. In part
 - (iii) Use $|L+c|^p\le2^{p-1}(|L|^p+|c|^p)$, $|c_\sigma|\le\langle w\rangle_J$, and $\langle w\rangle_J^pv(J)\le C_{B1}w(J)$. ∎
 
 **Remark 1.4 (ambiguities 2 of NOTE are harmless) [proved].** (iii) shows that full and localized testing differ by at most $2^{p-1}C_{B1}$.
-In (B2_p), including or excluding the term $I=J$ changes the constant by at most $2^{p}(1+2^pC_{B1})$, because $|\Delta_Jw|\le2\langle w\rangle_J$ and $(x+y)^{p/2}\le2^{p/2}(x^{p/2}+y^{p/2})$. The same holds for (B3)–(B5).
+For (B2_p), write $C^{\subseteq}$ for the constant with the term $I=J$ included and $C^{\subsetneq}$ for the constant without it. Then $C^{\subsetneq}\le C^{\subseteq}$, since the sum over $I\subsetneq J$ splits over the two children. Also $C^{\subseteq}\le2^{p/2}(C^{\subsetneq}+2^pC_{B1})$, because $|\Delta_Jw|\le2\langle w\rangle_J$ and $(x+y)^{p/2}\le2^{p/2}(x^{p/2}+y^{p/2})$. The same holds for (B3)–(B5); for (B4),(B5) use $|p_Jq_J|\le4$.
 
 ## 2. Theorem B: the two copied lists coincide
 
@@ -252,14 +252,15 @@ This matches the general principle (Lai–Treil, Vuorinen) that scalar testing s
    - The extra structure here is: the coefficients $|\Delta_Iw|^2$ are the jumps of the input weight itself, and (B1), (B3)–(B5) hold.
    - [LT] §3 separates the two testing conditions for paraproducts (Cantor $\nu$, Lebesgue $\mu$), but there the symbol is free and is a $\nu$-martingale difference. Here the symbol is pinned to $w$, which is constant where $\mu$=Lebesgue, so their example has no analogue with $w$ Lebesgue. [failed: direct transfer]
    - Likewise $[w,v]_{p,p}$ is strictly stronger than (B1_p) for general pairs [Vu17]. But every known separating pair violates (B2) or (B3) (§6, C8).
-2. **Heuristic for M2 (not a proof).** Along $w$-typical dyadic chains, $\log\langle w\rangle_I$ has drift $\approx q_I^2/8$ under $w\,dx$. With (B1), the summands of (LT_p) obey $\langle v\rangle_I\langle w\rangle_Iq_I^2\le C_{B1}\langle w\rangle_I^{2-p}q_I^2$.
-   In every configuration I tried, the sum in (LT_p) is dominated by the first scale where (B1) is saturated, and that scale contributes $\lesssim C_{B1}^{2/(p-2)}v(I_0)$. The configurations were:
-   - spines with conserved $w$-mass;
+2. **On M2.** Along $w$-typical dyadic chains, $\log\langle w\rangle_I$ has drift $\approx q_I^2/8$ under $w\,dx$. With (B1), the summands of (LT_p) obey $\langle v\rangle_I\langle w\rangle_Iq_I^2\le C_{B1}\langle w\rangle_I^{2-p}q_I^2$.
+   In the following configurations the sum in (LT_p) is dominated by the first scale where (B1) is saturated, which contributes $\lesssim C_{B1}^{2/(p-2)}v(I_0)$ (heuristic):
+   - spines with increasing $\langle w\rangle$ (conserved $w$-mass);
    - spines with small uniform jumps;
    - $w$ maximally non-$A_\infty$ with $v\equiv$ const;
    - $v$ saturating (B1) only at depth.
 
-   This suggests that **M2 may follow from (B1)+(B2)** through a stopping-time argument on the scales where (B1) is nearly saturated. A proof would need a "reverse" Carleson estimate that I could not establish. [failed: proof attempt incomplete]
+   However, **(B1)+(B2) do not imply (LT_p)** [proved computation in the model, C10]. In the critical saturated spine ($\langle w\rangle$ *decreasing* along the chain, all $v$-mass at the bottom), (B1) and (B2) stay bounded and $C_{LT}\asymp N$.
+   In that example (B3_p) blows up at the same rate. So any proof of M2 must use (B3) (or (B4),(B5)), and the natural sharpened form is Conjecture M2′ in §6. [failed: no proof of M2′]
 3. **Heuristic for M1 (not a proof).** The obstruction to the quadratic $A_p$ is the $\ell^2$-versus-$\ell^p$ mismatch along long chains: output mass of $v$ seeing $N$ comparable terms $\langle w\rangle_Q$, against inputs on $w$-pieces off the chain.
    - In the homogeneous one-scale Cantor model (4-adic, $v$ Cantor on quarters 1 and 3, $w$-mass in quarter 4; level parameters $a_j=\langle v\rangle_{Q_j}\langle w\rangle_{\text{gap}_j}^{p-1}$), the computation gives the following.
      - The quadratic $A_p$ fails iff $\sum_ja_j^{2/(p-2)}=\infty$.
@@ -311,6 +312,9 @@ Let $p>2$, $1<\alpha\le2$, $\theta=\alpha^{-1/(p-1)}$, $\eta>0$, $N\ge1$.
 Hence:
 - for $\alpha<2$, both are $O(1)\cdot v(J_0)$;
 - for $\alpha=2$ (all $v$-mass at the bottom), **both** $C_{LT}\gtrsim_p\eta^{2/(p-2)}N$ and $C_{B3}\gtrsim_p\eta^{p'-1}N$, while $C_{B1}\approx\eta$ and $C_{B2}=O(\eta)$.
+  - $C_{B2}$ check: at $J_k$, $v$ (all at the bottom) sees $\sum_{j\ge k}|\Delta_{J_j}w|^2\asymp\theta^{2k}$. So the ratio is $\asymp\theta^{kp}\eta/(2^{-k}\theta^k)=\eta(2\theta^{p-1})^k=\eta$.
+  - Consequently, **(B1_p)+(B2_p) do not imply (LT_p)**, as a statement about constants: with $\eta=1$ and $N\to\infty$, no bound $C_{LT}\le\Phi(C_{B1},C_{B2})$ can hold.
+  - This is not a counterexample to Q_p, since (B3_p) fails too.
 
 `code_A/spine_check.py` computes the suprema over all $J_k$ for $p=3,4$ and $N\le128$ [numerical]:
 - for $\alpha=2$, B1 $=1$, B2 bounded ($\approx0.57$ at $p=3$), and B3 and LT both grow linearly in $N$;

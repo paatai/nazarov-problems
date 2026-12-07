@@ -1,0 +1,61 @@
+=== Section 2: geometry (exact rationals, N=1..60) ===
+all geometric inequalities hold: True
+
+=== Section 3: integrability of U^{-1} ===
+sum_N (2^N-1) 2 l_N/u_N = 223948.8 <= 384/c0 = 279936.0
+sum_N |A_N|/a_N         = 514.02627 <= (25/8)(pi^2/6)/kappa = 514.0419
+sum_N |B_N|/b_N         = 144.86862
+int_R U^{-1} dt/(1+t^2) <= 280909.07 ; int_T u^{-1} dm <= 89416.134
+
+=== Section 4: cross pairs ===
+C_V = 2(16/c0^2)^(1-alpha) = 721.98797 ; 9^(1-alpha) = 2.25
+max_M C_V (9/4)^M a_M = 2.2844151 ; sum_M (2b_M + 8 kappa 4^-M) = 0.074950938
+B_uv^2 <= 2 max + (2/pi^2) sum = 4.5840184
+sum_N 8^-N a_N/l_N = 61.58592  closed form (4 kappa/c0)(264/125) = 61.58592
+sum_N (9/5)(4 8^-N a_N/l_N + 2 b_N + 8 kappa 4^-N) = 443.55354 ; sum_N u_N|D_N| = 2.367e-14
+B_wu^2 <= 1/16 + (2304/(35 pi^2)) sum u_N|D_N| + (1/pi^2) sum(...) = 45.003869
+B_uu^2 <= kappa^2 = 0.0001
+B_uv^2 + B_wu^2 + B_uu^2 <= 49.587988
+
+=== Section 5: cone condition Xi_N <= 8^N/25 ===
+N= 1: Xi_N/8^N = 13.9446
+N= 2: Xi_N/8^N = 20.8939
+N= 3: Xi_N/8^N = 17.6264
+N= 4: Xi_N/8^N = 11.7508
+N= 5: Xi_N/8^N = 6.88556
+N= 6: Xi_N/8^N = 3.71856
+N= 7: Xi_N/8^N = 1.89833
+N= 8: Xi_N/8^N = 0.930036
+N= 9: Xi_N/8^N = 0.441589
+N=10: Xi_N/8^N = 0.204577
+N=11: Xi_N/8^N = 0.0929274
+N=12: Xi_N/8^N = 0.0415451
+N=13: Xi_N/8^N = 0.0183373
+N=14: Xi_N/8^N = 0.00801339
+N=15: Xi_N/8^N = 0.00347716
+N=16: Xi_N/8^N = 0.00150331
+N=24: Xi_N/8^N = 4.38749e-6
+N=32: Xi_N/8^N = 1.9517e-7
+N=40: Xi_N/8^N = 1.21431e-8
+first N with Xi_N <= 8^N/25: 13
+Xi_N/8^N decreasing for 3<=N<=400: True
+delta_1 = 2 pi rho^2/225 = 8.21036e-10 ; delta_2(N>=13) <= 2.02106e-22
+theta_a = 0.999999999042 ; theta_b = 1-25pi/192 = 0.59093846 ; 2+25pi/(512 sqrt2)+pi/16 = 2.3048184 ; theta_d = 0.86774734
+theta = theta_a theta_b theta_d = 0.51278527 (> 1/2: True )
+c_star = 1.17096e-8 ; theta c_star = 6.00453e-9
+
+=== Section 6: (8.2), (8.3), (8.5), (8.6) at z_N = Phi(T_N(1/2+i)), N >= 13 ===
+tilde W(zeta_0) <= 0.5829578 ; tilde V(zeta_0) <= 0.32830989
+X >= coef*eta/lambda with coef = 3.1998537 ; X <= 0.00022865 ; (coef/2)/(1+X_hi) = 1.5995611 >= 3/2: True
+c_d = 0.00229918 ; X_min = 1130.72 ; c_K/c_d = 0.0250454 ; c_K = 5.75841e-5
+C_up = (14/13)^2 (8/(2-alpha)) (7c0/24)^(alpha-2) = 304029.88
+numerators >= c N: c_82 = 4.0168e-13  c_83 = 0.0054653  c_85 = 2.04865e-12  c_86 = 6.66989e-17
+ratios >= c' N: (8.2) 1.22348e-12 ; (8.3) 0.00937512 ; (8.5) 3.51423e-12 ; (8.6) 2.03158e-16
+
+=== Section 7.1: S3 verbatim ===
+N=1: lower bound for ||H||^2 of the S3 pair: 58208.8
+N=5: lower bound for ||H||^2 of the S3 pair: 2.33098e+6
+N=10: lower bound for ||H||^2 of the S3 pair: 1.6802e+7
+N=20: lower bound for ||H||^2 of the S3 pair: 2.18246e+8
+N=40: lower bound for ||H||^2 of the S3 pair: 9.20571e+9
+N=80: lower bound for ||H||^2 of the S3 pair: 4.09466e+12

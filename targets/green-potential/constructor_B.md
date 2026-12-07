@@ -158,4 +158,94 @@ so $\mathrm{dist}(\zeta,\mathbb R\setminus A_N)\ge\frac\lambda{16}+8^{-N}-\frac{
 
 All inequalities of Lemma 2.1 were also checked in exact rational arithmetic for $N\le60$ (`code_B/check_B.py`) [numerical cross-check].
 
+## 3. Integrability: the new pair is in (R4)
+
+**Lemma 3.1 [proved].** $0<u\le\kappa$ on $\mathbb T$, $\int_{\mathbb T}u^{-1}dm\le9\cdot10^4$, and $\tilde w^{\pm1},\tilde v^{\pm1}\in L^1(\mathbb T)$. Moreover $\tilde w,\tilde v\ge u>0$
+everywhere, so $(\tilde w,\tilde v)$ is in (R4), hence in (R2), (R3) and (R5).
+
+*Proof.* By Lemma 1.1(1), $\int_{\mathbb T}u^{-1}dm=\frac1\pi\int_{\mathbb R}U^{-1}\frac{dt}{1+t^2}$. We split $\mathbb R$ by Lemma 2.1(1):
+* dips: $\#\widehat Z_N=\sum_{k<N}2^k=2^N-1$ and $\frac{2\ell_N}{u_N}=\frac{128}{c_0}(\frac38)^N$, so $\int_{\mathcal D_N}U^{-1}\le\frac{128}{c_0}(\frac34)^N$, with sum $\le\frac{384}{c_0}$;
+* $A_N\setminus\mathcal D_N$: $|A_N|=\frac{25}88^{-N}$, so the integral is $\le\frac{25}{8\kappa N^2}$, with sum $\le\frac{25\pi^2}{48\kappa}\le514.1$;
+* $B_N\setminus A_N$: $|B_N|=\frac988^{-N}+2^{-N-1}$, so the integral is $\le\kappa^{-1}2^{N/2}(\frac988^{-N}+2^{-N-1})$, with sum $\le145$;
+* the rest: $U=\kappa$, and $\int_{\mathbb R}\frac{dt}{1+t^2}=\pi$, giving $\le\pi/\kappa$.
+
+Using $\frac1{1+t^2}\le1$ in the first three items, $\int_{\mathbb R}U^{-1}\frac{dt}{1+t^2}\le\frac{384}{c_0}+514.1+145+100\pi\le2.81\cdot10^5$, and dividing by $\pi$
+gives the bound. Then $\tilde w^{-1}\le u^{-1}$, $\tilde v^{-1}\le u^{-1}$, and $\tilde w=w+u$, $\tilde v=v+u$ are integrable since $w,v\in L^1$ and $u\le\kappa$. Finally,
+$\log\tilde w\le\tilde w$ and $-\log\tilde w\le\tilde w^{-1}$ give (R5). $\square$
+
+## 4. Boundedness of $H:L^2(\tilde w^{-1})\to L^2(\tilde v)$
+
+Write $\|H\|_{a,b}=\|H\|_{L^2(a^{-1})\to L^2(b)}\in[0,\infty]$ (Definition 2.4 of the paper: the supremum of $\|Hf\|_{L^2(b)}$ over
+$\|f\|_{L^2(a^{-1})}\le1$, where $L^2(a^{-1})\subset L^1$ and $Hf=\tilde f-i\hat f(0)$).
+
+### 4.1 Splitting
+**Lemma 4.1 (exact splitting inequality) [proved].** For weights $a_1,a_2,b_1,b_2$,
+$$\|H\|^2_{a_1+a_2,\ b_1+b_2}\le\sum_{i,j\in\{1,2\}}\|H\|^2_{a_i,b_j}.$$
+*Proof.* Let $f\in L^2((a_1+a_2)^{-1})$, and put $f_i=fa_i/(a_1+a_2)$, with $f_i=0$ where $a_1+a_2=0$ (there $f=0$ a.e.). Then $f_i$ vanishes on
+$\{a_i=0\}$, $f=f_1+f_2$, and $|f_i|^2a_i^{-1}=|f|^2a_i(a_1+a_2)^{-2}$, so $\|f_1\|^2_{L^2(a_1^{-1})}+\|f_2\|^2_{L^2(a_2^{-1})}=\|f\|^2_{L^2((a_1+a_2)^{-1})}$. As $H$ is linear on $L^1$,
+$Hf=Hf_1+Hf_2$ a.e., and for each $j$, by the Cauchy–Schwarz inequality in $i$,
+$\|Hf\|_{L^2(b_j)}\le\sum_i\|H\|_{a_i,b_j}\|f_i\|_{L^2(a_i^{-1})}\le(\sum_i\|H\|^2_{a_i,b_j})^{1/2}\|f\|_{L^2((a_1+a_2)^{-1})}$. Square and add over $j$, using
+$\|Hf\|^2_{L^2(b_1+b_2)}=\sum_j\|Hf\|^2_{L^2(b_j)}$. $\square$
+
+This is the inequality behind the paper's remark in §8 ("bounded for the four pairs"), with constant $1$ in front of each term. With
+$a_1=w$, $b_1=v$, $a_2=b_2=u$:
+$$\|H\|^2_{\tilde w,\tilde v}\le\|H\|^2_{w,v}+\|H\|^2_{u,v}+\|H\|^2_{w,u}+\|H\|^2_{u,u}.\tag{4.1}$$
+By (C1), $\|H\|^2_{w,v}\le\frac4{\pi^2}(2(\mathfrak N+1)^2+3)$. By (C2), $\|H\|_{u,u}\le\|u\|_\infty\le\kappa$.
+
+### 4.2 The pair $(u,v)$
+**Proposition 4.2 [proved].** $\|H\|^2_{u,v}\le B_{uv}^2:=2\max_{M\ge1}C_V(\frac94)^Ma_M+\frac2{\pi^2}\sum_{M\ge1}(2b_M+8\kappa4^{-M})\le4.585$, where
+$C_V=2(16/c_0^2)^{1-\alpha}\le722$.
+
+*Proof.* (i) $\sup\widehat V_M=\sup V_M\le C_V(\frac94)^M$: by (C3), $V_M(x)\le\frac{4\epsilon_M^\alpha}{2\epsilon_M}=2\epsilon_M^{\alpha-1}=2(16/c_0^2)^{1-\alpha}\,9^{M(1-\alpha)}$, and $9^{1-\alpha}=\frac94$.
+
+(ii) Let $f\in L^2(u^{-1})$ and let $v_M$ be the weight with $v_M\circ\Phi=\widehat V_M$. The supports $\mathrm{supp}\,\widehat V_M\subset L_M$ are disjoint, so
+$\|Hf\|^2_{L^2(v)}=\sum_M\int|Hf|^2v_M\,dm$. Fix $M$ and split $f=f^{\rm loc}_M+f^{\rm far}_M$, $f^{\rm loc}_M=f\mathbf 1_{\Phi(A_M)}$. Local part, by Lemma 1.3(1) (which needs no
+closedness) and $U\le a_M$ on $A_M$:
+$\int|Hf^{\rm loc}_M|^2v_M\,dm\le C_V(\frac94)^Ma_M\|f\mathbf 1_{\Phi(A_M)}\|^2_{L^2(u^{-1})}$.
+Far part: $f^{\rm far}_M$ vanishes outside the closed set $\Gamma=\Phi(\mathbb R\setminus A_M)\cup\{1\}$, and $\Lambda=\Phi(\mathrm{supp}\,\widehat V_M)$ is disjoint from $\Gamma$. By
+Lemmas 1.3(2) and 1.4,
+$$\int_\Lambda|Hf^{\rm far}_M|^2v_M\,dm\le\frac{\|f\|^2_{L^2(u^{-1})}}{\pi^2}\int\widehat V_M(y)\int_{\mathbb R\setminus A_M}\frac{U(x)\,dx}{(x-y)^2}\,dy .$$
+For $y\in\mathrm{supp}\,\widehat V_M$, Lemma 2.1(4) gives $\mathrm{dist}(y,\mathbb R\setminus A_M)\ge8^{-M}$ and $\mathrm{dist}(y,\mathbb R\setminus B_M)\ge2^{-M-2}$; since $U=b_M$ on $B_M\setminus A_M$ and
+$U\le\kappa$ off $B_M$, the inner integral is $\le2b_M8^M+2\kappa2^{M+2}$. With $\|\widehat V_M\|_1=8^{-M}$ the far part is
+$\le\pi^{-2}(2b_M+8\kappa4^{-M})\|f\|^2_{L^2(u^{-1})}$.
+
+(iii) $\int|Hf|^2v_M\le2(\text{local})+2(\text{far})$; summing over $M$ and using $\sum_M\|f\mathbf 1_{\Phi(A_M)}\|^2\le\|f\|^2$ (the $A_M$ are disjoint) gives the
+bound. Numerically, $\max_MC_V(\frac94)^Ma_M=\max_M C_V\kappa M^2(\frac9{32})^M$ is attained at $M=2$ and is $\le2.2845$, and the sum is $\le0.0750$. $\square$
+
+### 4.3 The pair $(w,u)$
+**Proposition 4.3 [proved].** $\|H\|^2_{w,u}\le B_{wu}^2:=\frac1{16}+\frac{2304}{35\pi^2}\sum_Nu_N|\mathcal D_N|+\frac9{5\pi^2}\sum_N\bigl(4\cdot8^{-N}\frac{a_N}{\ell_N}+2b_N+8\kappa4^{-N}\bigr)\le45.01.$
+
+*Proof.* Let $f\in L^2(w^{-1})$. Then $f=0$ a.e. outside $\{w>0\}\subset\Phi(\bigcup_N\bigcup_{z}T_N(J_z))$. Put $f_N=f\mathbf 1_{\Phi(T_N([0,1]))}$, so that $f=\sum_Nf_N$ and
+$\sum_N\|f_N\|^2_{L^2(w^{-1})}=\|f\|^2_{L^2(w^{-1})}$. Write $\mathcal D=\bigcup_N\mathcal D_N$ and split the target circle into the arcs $\Phi(\mathcal D_N)$ and the rest $\Lambda_0$.
+
+(i) Target $\Phi(\mathcal D_N)$, source $f_N$. On $\Phi(T_N([0,1]))$, $w=\widehat W_N\circ\Phi^{-1}\le\max_z\frac{s_z}{2\epsilon_N}\le\frac1{2\epsilon_N}$, and $u=u_N=\frac{\epsilon_N}{16}$ on $\Phi(\mathcal D_N)$. By Lemma 1.3(1),
+$\int_{\Phi(\mathcal D_N)}|Hf_N|^2u\,dm\le\frac1{32}\|f_N\|^2_{L^2(w^{-1})}$.
+
+(ii) Target $\Phi(\mathcal D_N)$, source $f-f_N$. It vanishes outside the closed set $\Gamma_N=\Phi(\{0\}\cup\bigcup_{M\ne N}\bigcup_zT_M(J_z))$, which is disjoint
+from $\Phi(\mathcal D_N)$. For $y\in\mathcal D_N\subset L_N$ and $x\in L_M$, $|x-y|\ge d_{NM}\ge2^{-\min(N,M)-2}$ (paper, (7.1)). By Lemmas 1.3(2) and 1.4,
+$$\int_{\Phi(\mathcal D_N)}|H(f-f_N)|^2u\,dm\le\frac{\|f\|^2}{\pi^2}\,u_N|\mathcal D_N|\sum_{M\ne N}\tfrac958^{-M}4^{\min(N,M)+2}\le\frac{1152}{35\pi^2}\,u_N|\mathcal D_N|\,\|f\|^2,$$
+since $\sum_{M<N}2^{-M}+4^N\sum_{M>N}8^{-M}\le1+\frac17$.
+
+(iii) Target $\Lambda_0=\mathbb T\setminus(\{-1\}\cup\bigcup_N\Phi(\mathcal D_N))$, source $f$. It vanishes outside the closed set $\Gamma=\Phi(\{0\}\cup\bigcup_{N,z}T_N(J_z))$ (the
+intervals $T_N(J_z)$ accumulate only at $0$, and $\Phi(0)=-1$), and $\Gamma\cap\Lambda_0=\emptyset$ because $T_N(J_z)\subset D_{\hat z}$. By Lemmas 1.3(2) and 1.4,
+$$\int_{\Lambda_0}|Hf|^2u\,dm\le\frac{\|f\|^2}{\pi^2}\sum_N\int\widehat W_N(x)\int_{\mathbb R\setminus\mathcal D}\frac{U(y)\,dy}{(x-y)^2}\,dx .$$
+Let $x\in T_N(J_z)$. On $A_N\setminus\mathcal D_N\subset\mathbb R\setminus D_{\hat z}$ we have $U=a_N$ and $|x-y|\ge\ell_N/2$ (Lemma 2.1(2)); on $B_N\setminus A_N$, $U=b_N$ and
+$|x-y|\ge8^{-N}$; off $B_N$, $U\le\kappa$ and $|x-y|\ge2^{-N-2}$ (Lemma 2.1(4)). As $\int_{|y-x|\ge d}(x-y)^{-2}dy=\frac2d$, the inner integral is
+$\le\frac{4a_N}{\ell_N}+2b_N8^N+8\kappa2^N$, and $\|\widehat W_N\|_1\le\frac958^{-N}$.
+
+(iv) Adding, with $(\alpha+\beta)^2\le2\alpha^2+2\beta^2$ on each $\Phi(\mathcal D_N)$:
+$\|Hf\|^2_{L^2(u)}\le\sum_N\bigl(\frac2{32}\|f_N\|^2+\frac{2304}{35\pi^2}u_N|\mathcal D_N|\|f\|^2\bigr)+\frac9{5\pi^2}\sum_N(4\cdot8^{-N}\frac{a_N}{\ell_N}+2b_N+8\kappa4^{-N})\|f\|^2\le B^2_{wu}\|f\|^2$.
+
+Numerics: $8^{-N}\frac{a_N}{\ell_N}=\frac{4\kappa}{c_0}N^2(\frac38)^N$ and $\sum_NN^2(\frac38)^N=\frac{264}{125}$, so $\sum_N8^{-N}\frac{a_N}{\ell_N}=\frac{4\kappa}{c_0}\cdot\frac{264}{125}=61.586$;
+$\sum_N2b_N=\frac{2\kappa}{\sqrt2-1}\le0.0483$; $\sum_N8\kappa4^{-N}=\frac{8\kappa}3$; $\sum_Nu_N|\mathcal D_N|\le\sum_N\frac{c_0^3}{512}108^{-N}<10^{-13}$. Hence
+$B_{wu}^2\le\frac1{16}+\frac9{5\pi^2}(246.35+0.049+0.027)+10^{-12}\le45.01$. $\square$
+
+*Why the dips are needed.* Step (i) is the only place where the size of $U$ next to the atoms enters; it forces $U\lesssim\epsilon_N$ on
+neighbourhoods of the smeared atoms. Remark B0 / §7.1 shows that this is necessary, not an artefact of the proof.
+
+### 4.4 Conclusion
+**Theorem 4.4 [proved].** $H$ is bounded from $L^2(\tilde w^{-1})$ to $L^2(\tilde v)$ and
+$$\|H\|^2_{\tilde w,\tilde v}\le\frac4{\pi^2}\bigl(2(\mathfrak N+1)^2+3\bigr)+B_{uv}^2+B_{wu}^2+\kappa^2\le\frac4{\pi^2}\bigl(2(\mathfrak N+1)^2+3\bigr)+49.6 .$$
+*Proof.* (4.1), (C1), (C2), Propositions 4.2 and 4.3. $\square$
+
 <!-- CONTINUE -->

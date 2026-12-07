@@ -150,3 +150,10 @@ Python 3 with numpy 2.5.5, scipy 1.18.1 and mpmath 1.3.0. Single-threaded. Each 
 ## Audits
 - 2026-12-07 01:22 PT: paper audit 1 (bc-550fe7f1…) and paper audit 2 (bc-aad91364…) launched (time box ~3 h, incremental saving). Blind checks of the
   statements beyond the verified list, derived before reading the paper's proofs: audit 1 items 1, 2, 3, 6; audit 2 items 4, 5, 7, 8, 9, 10.
+- 2026-12-07 01:50 PT: paper audit 2 finished (`AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS**, no proof gap. Blind checks, derived before reading the
+  proofs: items 4 (Theorem 1.7), 5 (Prop. 1.8), 7 (boundary conventions), 8 (Remark 1.9 (1)–(3)), 9 (Problem 10.1 via [CP]) VALID; item 10 ([LPS]
+  paraphrase) VALID WITH FIXES (location only; the published article is open access and was read). Constants, quotations, build, PDF, metadata
+  fine; `constants.py` reproduces; `direct.py` and all 24 entries of Table 2 spot-checked. Required (both l. 185): R1 the remark is at the end of
+  [LPS]'s last (unnumbered) section "Sharpness: analysis and discussion", not "§2" (replacement sentence in the report); R2 state Podkorytov's
+  bound with a ≥ b and λb ≥ 1 (false for small λb without them; no result depends on it). Optional O1–O7. Paper audit 1 pending.
+
