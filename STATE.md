@@ -42,10 +42,9 @@ PAUSED).
   HCIZ criterion, (n−1)-fold-zero bounds. Problem 1 open. Paper written (15 pp.); paper audits running.
 - turan-small-sets (W001-Q6 / N234): VERIFIED partial (18:33 PT; hostile + blind A): window bound C1 (Q6 when spread·|E| = o(n)), sharp rate T2,
   sup ⇔ L² (E). Hostile also VALID (with fixes) for Theorem M, P8–P10 and the cluster tools; blind B (bc-33e6a9d8…: M, P9, P10) running; paper after it.
-- skeleton-topology (P037-Q6 / N068, finite configurations of the GEF skeleton): constructor A done (18:41 PT), question not settled; partial claims
-  (faces of K = basins; isthmus = loop saddle; bridge vertices have degree ≥ 4 or an isthmus; soft realisation principle; high-degree vertices,
-  monogons and all finite patches of the three regular tilings occur with positive probability; loop saddles reduced to a Neumann hot-spot lemma).
-  Hostile (bc-e36dfd41…) and blind level 1 (bc-57057ec8…) running.
+- skeleton-topology (P037-Q6 / N068): VERIFIED partial (20:09 PT; hostile + blind): K connected, locally finite, faces = basins; isthmus = loop saddle;
+  degree-1 vertex ⇒ loop saddle with zero-free bulb; bridge vertices of degree ≥ 4 unless an isthmus; soft realisation; any degree, monogons, all finite
+  patches of the three regular tilings occur. Question open. Paper writer launched.
 - bernoulli-factory (P047-Q1 / N185): SOLVED (16:49 PT): HNP Conjecture 34 VERIFIED (all r ≥ 0; fair-coin reading). Paper FINAL (18:59 PT; 14 pp.).
 - zygmund-union (P005-Q3 / N132): VERIFIED partial (17:45 PT; hostile + blind): weak ⇔ strong; shifted case uniform in r and J translates;
   anchored unions incl. two lacunary sequences; k-arc sets uniformly in the spectra; essential spectrum; (S) ⇔ Lemma S ⇔ k-uniformity. Question open.

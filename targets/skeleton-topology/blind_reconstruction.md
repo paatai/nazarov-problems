@@ -20,7 +20,7 @@ NSV = Nazarov–Sodin–Volberg, arXiv:math/0510654v3 (source kept in /tmp only)
 | S4(a) | VALID (given S3; no computer needed) | $g=z^N-1$ ($N\ge4$): patch of all zeros = wheel $W_N$ (hub of degree $N$), via explicit critical points, levels and invariant sectors; $g=ze^z$: patch of $\{0\}$ = monogon |
 | S4(b) square | VALID (given S3; analytic, constants certified in `code_blind/constants.py`) | $G(z)=\theta_1(\sqrt\pi z\,|\,i)\,e^{z^2/2}$: zeros $\sqrt\pi\mathbb Z[i]$, $U_G$ periodic and $D_4$-symmetric, $U_x>0$ on a half-strip $\Rightarrow$ basins are the squares |
 | S4(b) hexagonal (optional) | VALID (given S3; analytic) | $\theta_1(\kappa z\,|\,e^{i\pi/3})e^{z^2/2}$, $\kappa^2=\pi\sqrt3/2$: basins are regular hexagons |
-| S4(b) triangular (optional) | not done (INCONCLUSIVE) | see §S4(b).3 |
+| S4(b) triangular (optional) | VALID (given S3; computer-assisted, rigorous: `code_blind/verify_triangular.py`) | $G_{T'}/G_T$ with $T=(1+\omega)T'$: zeros on the honeycomb $T'\setminus T$; certified: no rest points in a fundamental triangle except the vertex maximum, the edge saddle and the zero |
 
 ---
 
@@ -302,7 +302,7 @@ loop, inner face marked). S3 hypotheses hold (one saddle, so no saddle connectio
 
 ---
 
-## S4(b). Tilings — square: VALID (given S3); hexagonal: VALID (given S3)
+## S4(b). Tilings — square, hexagonal, triangular: VALID (given S3)
 
 ### Common tools
 *Theta facts* (DLMF §20.2, §20.5): $\theta_1(u|\tau)=2\sum_{n\ge0}(-1)^nq^{(n+1/2)^2}\sin(2n+1)u$, $q=e^{i\pi\tau}$; zeros exactly $\pi\mathbb Z+\pi\tau\mathbb Z$, all
@@ -358,4 +358,47 @@ triangle $(0,e,h)$; its sides lie on three mirror lines (real axis, $x=\ell/2$, 
 * $K$ is the honeycomb; the S3 hypotheses hold as in the square case; **every finite set of hexagonal tiles occurs with positive
   probability**. $\square$
 
-<!-- S4b3 -->
+### S4(b).3 Triangular tiling (optional) — VALID (given S3; computer-assisted, rigorous)
+*Model.* $T'=\ell'(\mathbb Z+\omega\mathbb Z)$, $\omega=e^{i\pi/3}$, covolume $2\pi/3$ ($\ell'^2=4\pi/(3\sqrt3)$); $T=(1+\omega)T'$ (index 3, covolume $2\pi$,
+again a hexagonal lattice, rotated by $\pi/6$). For a lattice $\Lambda=\ell(\mathbb Z+\omega\mathbb Z)$ of covolume $A$ (rotated by $\rho$ if needed),
+$G_\Lambda(z)=\theta_1(\frac\pi\ell\rho^{-1}z|\omega)e^{\frac\pi{2A}\rho^{-2}z^2}$ has simple zeros exactly at $\Lambda$ and
+$\log|G_\Lambda|-\frac\pi{2A}|z|^2$ is $\Lambda$-periodic (same computation as above). Put $G=G_{T'}/G_T$: entire, simple zeros exactly at the
+honeycomb $T'\setminus T$ (density $1/\pi$), and $U_G=U_{T'}-U_T$ is $T$-periodic (the Gaussian weights $\frac34-\frac14=\frac12$ match).
+By the symmetry lemma (zero set invariant under $D_6$ about $0\in T$ and under $T$), $U_G$ is invariant under the symmetry group of the
+triangular tiling with vertex set $T$.
+
+*Fundamental triangle.* $D$ = open triangle with vertices $0$ (a vertex of the tiling), $M=(1+\omega)\ell'/2$ (edge midpoint),
+$c=\omega\ell'$ (centre of the tile with vertices $0,(1+\omega)\ell',(\omega+\omega^2)\ell'$). Its sides lie on mirror lines (angles $\pi/6$ and $\pi/3$
+through $0$; the perpendicular bisector of $[0,(1+\omega)\ell']$), so $D$ is invariant.
+
+*Certified facts* (`code_blind/verify_triangular.py`, Arb ball arithmetic for $\theta_1,\theta_1',\theta_1''$, about 3 s on one core):
+(V2) $|w|<1$ on $|z|=0.35$, hence on the disk (maximum principle; $w$ is analytic there): $U$ strictly concave, $0$ its only critical point
+there, a nondegenerate maximum. (V3) $\operatorname{Re}(we^{i\pi/3})>1$ on $|z-M|=0.16$, hence on the disk (minimum principle): with $s$ along
+the edge direction $e^{i\pi/6}$, $U_{ss}=\operatorname{Re}(we^{i\pi/3})-1>0>U_{tt}$, so $\nabla U$ is injective on the disk; $M$ is its only critical
+point, a saddle ($|w|>1$) at which $U$ restricted to the edge has a minimum. (V4) $\sup_{|z-c|=0.12}|L-\frac1{z-c}|\le3.26$, so
+$|L(z)|\ge1/0.12-3.26>|c|+0.12\ge|z|$ on the punctured disk: no critical point there. (V1) $\nabla U\ne0$ on 10457 boxes covering $\overline D$
+minus the three disks. (The formulas for $L$ and $w$ in the script were cross-checked against finite differences of $U$.)
+
+*Conclusion.* The rest points in $\overline D$ are exactly $0$ (maximum), $M$ (saddle) and the zero $c$. The invariant segment $(0,M)$ flows
+from $0$ to $M$ (ascending separatrix of $M$, along the edge); $(M,c)$ and $(0,c)$ flow to $c$; points of $D$ descend to a rest point of
+$\partial D$, not $0$ and not $M$ (whose ascending separatrices lie on the edge line), hence to $c$. The six images of $\overline D$ under the
+stabiliser of $c$ ($D_3$; e.g. $z\mapsto\omega^2z+(1+\omega)\ell'$ is the rotation about $c$) tile the equilateral tile of side $\sqrt3\ell'$ (area $\pi$),
+which is therefore $B(c)$. So $K_G$ is the triangular grid with vertices $T$; vertices are nondegenerate maxima, edge midpoints saddles,
+and the descending separatrices of the midpoints end at the two adjacent zeros. By S3 **every finite set of triangular tiles occurs with
+positive probability**. $\square$
+
+---
+
+## Code (`code_blind/`, single core, files < 10 kB)
+* `constants.py` — certifies (Arb) every numerical constant used in S4(a) and S4(b).1–2. Output: ALL CHECKS PASSED.
+* `verify_triangular.py` — the computer-assisted step of S4(b).3. Output: ALL CHECKS PASSED.
+Numerical (non-rigorous) sanity checks of the wheel, square, hexagonal and triangular pictures were run from `/tmp` and agree.
+
+## Points the coordinator may want to compare with the written proof
+1. S1 needs, besides $\mathcal P_0$, the "no long gradient arcs" property from the proof of [GB] `prop:global` (for local finiteness and for
+   "only finitely many basins meet a compact set"); $\mathcal P_0$ as defined in [GB] only records boundedness of gradient curves.
+2. S2(b) is true in the literal reading; the stronger reading (the inner maximum of every loop saddle with a zero-free bulb has degree 1)
+   is equivalent to "zero-free bulbs contain no saddle" and is not established.
+3. S3 uses a rotation-system theorem (T4) for possibly disconnected plane multigraphs, with the face–dart incidence data and the
+   unbounded face; the face bijection comes from the Euler count after a one-sided path argument.
+4. S4(a) with $z^N-1$ needs $N\ge4$ (for $N=3$ the level comparison fails; the structure still holds numerically).

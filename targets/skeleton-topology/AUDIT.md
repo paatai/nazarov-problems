@@ -26,4 +26,25 @@ Numerics: no isthmus ever observed; 0 'theta' blobs among 3018 degree-3 maxima w
 
 ## Blind reconstruction (level 1)
 - Launched 2026-12-06 18:45 PT (bc-57057ec8…, `blind_reconstruction.md`): S1 = C1, S2 = C1′ + C1″, S3 = C3, S4 = C5b + C5a (square tiling; hexagonal
-  and triangular optional). Pending.
+  and triangular optional).
+- Finished 20:07 PT: **all VALID (level 1)**; rigorous checking code in `code_blind/`. S1 VALID (C \ K = union of basins; connectivity from the
+  connectedness of each basin boundary (unicoherence) plus a clopen argument; local finiteness from the absence of long gradient arcs — this uses the
+  'no long gradient arcs' property from the proof of gef-basins `prop:global`, not only the event P₀). S2 VALID: (a) from the sides lemma; (b) in the
+  literal reading (deg m = 1 ⇒ its saddle is a loop saddle, m lies in the bulb, K ∩ bulb is an arc, the bulb is zero-free) — the stronger reading 'the
+  inner maximum of every loop saddle with zero-free bulb has degree 1' is equivalent to 'zero-free bulbs contain no saddle' and is NOT established (the
+  constructor claims only existence: a zero-free bulb contains SOME degree-1 vertex, §1.3(ii), hostile-VALID, not blind-checked); (c) the third
+  separatrix has the same basin on both sides. S3 VALID (robust trapping, basin control, an Euler count, a rotation-system theorem for possibly
+  disconnected plane multigraphs, the support lemma). S4 VALID given S3: wheel g = z^N − 1 (N ≥ 4) for degree ≥ N, monogon g = z e^z; theta-function
+  models give the square and hexagonal tilings analytically and the triangular one by ball arithmetic.
+
+## Verdict (20:09 PT)
+- **VERIFIED (hostile + blind), partial — Question 12.5 stays open:** (1) a.s. the skeleton K is a connected, locally finite plane multigraph and
+  C \ K is the disjoint union of the basins (C1 / S1); (2) a.s. an edge of K has the same basin on both sides iff its saddle is a loop saddle, and a
+  vertex of degree 1 forces a loop saddle whose bulb contains it and no zero (C1′ / S2(a),(b)); (3) a.s. every vertex carrying a loop of K (bridge) has
+  degree ≥ 4 or is incident to an isthmus (C1″ / S2(c)); (4) soft realisation: a stable entire model g (simple zeros, bounded basins, nondegenerate
+  critical points, no saddle connections on the boundaries) makes its patch occur with positive probability (C3 / S3); (5) vertices of every degree,
+  monogon faces, and every finite patch of the square, hexagonal and triangular tilings occur with positive probability (C5a, C5b / S4). Fixes F1–F3,
+  F5, F12, F14 apply.
+- Hostile-only (need a blind check before use as results): §1.3(ii) (a zero-free bulb contains a degree-1 vertex), C4a forward direction (hot-spot
+  lemma ⇒ no degree-1 vertices, with fixes F6–F8), C4b (radially monotone bulbs impossible, fix F11), C4d local analysis (F13), C6 ((R2) ⇒ no theta).
+  Auditor's Proposition H (convex bulbs impossible): unaudited. INCOMPLETE: C4a converse (genericity, corner gap), C4d '⟺'.

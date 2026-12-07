@@ -389,7 +389,7 @@ Code in `code_A/`, outputs `code_A/n1_output.txt`, `code_A/n2_output.txt` (1–2
   gives $c_0\ge0.11$, using $u_0=0.1295$ computed numerically; the proof itself needs only $u_0<\frac16$).
 
 ## 6.6 Proof of (LSUT) from the 2014 characterisation [proved, citing a published theorem]
-**Cited theorem** (Lacey–Sawyer–Shen–Uriarte-Tuero, Duke Math. J. 163 (2014) 2795–2820, Thm. 1.2 = `t:main` of arXiv:1201.4319, whose
+**Cited theorem** (Lacey–Sawyer–Shen–Uriarte-Tuero, Duke Math. J. 163 (2014) 2795–2820, main theorem, label `t:main` in arXiv:1201.4319, whose
 local part is Lacey, Duke Math. J. 163 (2014) 2821–2840). Let $\sigma,\mu$ be locally finite positive Borel measures on $\mathbb R$ with no
 common point masses, $H_{\epsilon,\delta}\nu(x)=\int_{\epsilon<|y-x|<\delta}\frac{d\nu(y)}{y-x}$. Then
 $\sup_{0<\epsilon<\delta}\|H_{\epsilon,\delta}(f\sigma)\|_{L^2(\mu)}\le\mathscr N\|f\|_{L^2(\sigma)}$ for all $f\in L^2(\sigma)$ iff, uniformly over intervals $I$,
@@ -473,8 +473,8 @@ $\Phi\le2P[\phi^2w]$ (Cauchy–Schwarz: $h^2\le uP[\phi^2w]$) and $1-|z|\le\log\
 Now let $f=\phi w$, $g=\psi v$ with $\phi\in L^2(w)$, $\psi\in L^2(v)$. Then $|P[f]|\le P[|\phi|w]$ and $|u'|=\frac12|\nabla u|$, so
 $|(H_0f,g)|\le\frac14\int\frac{P[|\phi|w]}{P[w]}|\nabla P[w]|\cdot\frac{P[|\psi|v]}{P[v]}|\nabla P[v]|\,(1-|z|)dA$. By Cauchy–Schwarz and (E) this is
 $\le\frac14\cdot4\pi\sqrt{\|w\|_\infty\|v\|_\infty}\,\|\phi\|_{L^2(w)}\|\psi\|_{L^2(v)}$, and $\|\phi\|_{L^2(w)}=\|f\|_{L^2(w^{-1})}$, $\|\psi\|_{L^2(v)}=\|g\|_{L^2(v^{-1})}$. $\square$
-So a counterexample to the necessity of (8.4) needs unbounded weights. (In Thm. 6 both $W$ and $V$ are unbounded. Note that $\|H\|\le\sqrt{\|w\|_\infty\|v\|_\infty}$ holds
-trivially for bounded weights, so Lemma 7 says nothing about the ratio $\|H_0\|/\|H\|$.)
+So a counterexample to the necessity of (8.4) needs unbounded weights; in Thm. 6 both $W$ and $V$ are unbounded. (For bounded weights
+$H$ is also trivially bounded, $\|H\|\le\sqrt{\|w\|_\infty\|v\|_\infty}$, since $H$ is unitary on $L^2$. Lemma 7 does not bound $\|H_0\|$ by $C\|H\|$.)
 
 ## 7. Claim ledger (constructor A)
 | id | claim | tag |
@@ -487,18 +487,24 @@ trivially for bounded weights, so Lemma 7 says nothing about the ratio $\|H_0\|/
 | A5+ | Thm. 3+: the same with $w,v>0$ a.e. | [proved] (§5.1) |
 | N1–N2 | log-growth slope $\frac1{24\pi}$ (single atom); bounded $\|\mathcal H\|$ for truncated Cantor pairs at the zeros, growth at the centres | [numerical] (§6.5) |
 | A6 | (F1)–(F3), Steps A–D, gluing lemma, transfer | [proved] (§6) |
-| A7 | Thm. 5: LSUT measure pair violates (8.2), (8.4) | [conditional on (LSUT) = LSUT Thm `t.example`, published] (§6.2) |
-| A8 | Thm. 6: a.c. pair with $H$ bounded and (8.4) failing | [conditional on (LSUT)] (§6.3) |
+| A7 | Thm. 5: LSUT measure pair: $H$ bounded, (8.2) and (8.4) fail | [proved] (§6.2; boundedness via A9) |
+| A8 | Thm. 6: a.c. pair with $H$ bounded and (8.4) failing | [proved] (§6.3; uses A9) |
+| A9 | (LSUT) for the Cantor pair: Poisson $A_2$ (T0), forward testing (T1), dual testing (T2) for all intervals and truncations, then the 2014 characterisation | [proved, citing the 2014 characterisation (Duke 163 (2014))] (§6.6) |
+| A10 | Lemma 7: bounded weights satisfy (8.4), $\|H_0\|\le\pi\sqrt{\|w\|_\infty\|v\|_\infty}$ | [proved] (§6.7) |
 
 ## 8. Remaining gap / smallest missing lemma
-* The only non-elementary input is (LSUT): $\int|\sum_zf(z)s_z(x-z)^{-1}|^2d\omega\le\mathfrak N^2\sum|f(z)|^2s_z$ for the Cantor pair (all
-  finitely supported $f$). It is a published theorem, but see the two audit points in §6.1. **Smallest missing lemma** for an
-  unconditional Thm. 6: for the pair $(\sigma,\omega)$ of §6.1, (i) $\sup_IP(I,\omega)P(I,\sigma)<\infty$, (ii)
-  $\int_I|\mathcal H(\chi_I\sigma)|^2d\omega\le C\sigma(I)$ and (iii) $\int_I|\mathcal H(\chi_I\omega)|^2d\sigma\le C\omega(I)$ for **all** intervals $I$. Given these, the 2014
-  characterisation gives (LSUT). (iii) is the delicate one: it is exactly where the atoms must sit at the zeros of $\mathcal H\omega$;
-  with atoms at the centres, (iii) for $I=[0,1]$ appears to fail: $\|\mathcal H\omega\|^2_{L^2(\dot\sigma_N)}$ grows by $\approx0.35$ per generation
-  [numerical] (N2). Evidence for (LSUT): N2 (norms of the truncations converge, up to $4095$ atoms) [numerical].
-* Not addressed: (8.4) with a.e. positive, doubling or $A_\infty$ weights; (8.2)–(8.6) with doubling or $A_\infty$ weights on both sides
-  (Thm. 3+ has $w,v>0$ a.e. but very irregular; Prop. 2 shows that the one-weight $A_2$ case satisfies everything). A natural
-  next question is whether (8.2)–(8.6) become necessary when both weights are doubling.
+* The (8.4) result rests on one external theorem, the 2014 characterisation (stated with its hypotheses in §6.6). Its hypotheses are
+  verified in §6.6 (T0)–(T2) by elementary estimates. The earlier dependence on LSUT's own verification (two audit points, §6.1) is
+  removed. Audit priorities: (K2) and the bulk/boundary split in (T2); the constant bookkeeping in (G2), (T0); and the reading of the
+  truncation convention in the cited theorem. We verify testing for every hard truncation $H_{\epsilon,\delta}$, which covers both readings.
+* Open: (8.4) with $w,v>0$ a.e. For a bounded $U\ge0$, splitting $f=f\frac{W}{W+U}+f\frac{U}{W+U}$ gives
+  $\|\mathcal H\|_{(W+U,V+U)}\le\|\mathcal H\|_{(W,V)}+\|\mathcal H\|_{(U,V)}+\|\mathcal H\|_{(W,U)}+\pi\|U\|_\infty$, where $(A,B)$ means $L^2(A^{-1})\to L^2(B)$. **Smallest missing
+  lemma:** for the glued pair $(W,V)$ of Thm. 6, find a bounded $U>0$ a.e. such that (a) $\mathcal H:L^2(W^{-1})\to L^2(U)$ and $\mathcal H:L^2(U^{-1})\to L^2(V)$
+  are bounded, and (b) $P[U]$ and $|\nabla P[U]|$ are small against the main terms on the cones $T_N(S_z)$ of Step D, as (U1)–(U2) are in
+  §5.1. Unlike in Thm. 3+, (a) is a genuine two-weight problem, because $U$ must be positive on $\mathrm{supp}\,V$, a set of positive measure.
+* Not addressed: doubling or $A_\infty$ weights, for any of (8.2)–(8.6). Thm. 3+ has $w,v>0$ a.e. but very irregular weights, and Prop. 2 shows
+  that the one-weight $A_2$ case satisfies everything. A natural next question is whether (8.2)–(8.6) become necessary when both weights are
+  doubling.
+* Numerical cross-checks of §6.6 [numerical]: N2 shows convergent norms for the truncated pair at the zeros (up to 4095 atoms). It also shows
+  the predicted failure of the bulk dual-testing bound at the centres, where the square of the testing quantity grows by $\approx0.35$ per generation.
 

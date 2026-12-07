@@ -1301,7 +1301,18 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — partial: faces of the skeleton are the basins; isthmuses are exactly loop saddles and degree-1 vertices are loop saddles with zero-free bulbs; bridge vertices have degree ≥ 4 unless they carry an isthmus; vertices of any degree, monogon faces and every finite patch of the square, honeycomb and triangular tilings occur with positive probability; whether isthmuses can occur is reduced to a Neumann hot-spot problem; full question open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the skeleton is almost surely a connected, locally finite plane multigraph whose faces are exactly the basins; an edge with the same basin on both sides (an isthmus) is exactly a loop saddle, and a vertex of degree 1 forces a loop saddle with a zero-free bulb; every bridge vertex has degree at least 4 unless it carries an isthmus; stable entire models make their configurations occur with positive probability, so vertices of every degree, monogon faces and every finite patch of the square, hexagonal and triangular tilings occur; whether isthmuses ever occur is open (reduced to a Neumann hot-spot problem in one direction); open'
+  progress: partial
+  result: partial
+  short_title: Topological restrictions on finite parts of the gradient-flow skeleton of the Gaussian entire function
+  keywords:
+  - Gaussian entire function
+  - gradient flow
+  - random zeros
+  - basins of attraction
+  - planar graphs
+  - Morse theory
+  - realisation with positive probability
   openness_file: catalog/openness/C1_random_zeros.md
   target: skeleton-topology
 - id: N069

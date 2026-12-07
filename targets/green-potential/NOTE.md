@@ -55,8 +55,9 @@ into a single pair).
   not suffice (Sarason's conjecture fails); Treil–Volberg–Zheng (Rev. Mat. Iberoam. 13 (1997)): Orlicz refinements.
 * One weight (Hunt–Muckenhoupt–Wheeden 1973): $H$ bounded on $L^2(v)$ iff $v\in A_2$; this is the case $w=1/v$.
 * Two weights, solved: Lacey–Sawyer–Shen–Uriarte-Tuero (Duke 163 (2014), arXiv:1201.4319) and Lacey (Duke 163 (2014),
-  arXiv:1301.4663): for positive Borel measures $\sigma,\omega$ on $\mathbb R$ without common point masses, $H_\sigma:L^2(\sigma)\to
-  L^2(\omega)$ is bounded iff the (half-)Poisson $A_2$ condition and the two testing conditions
+  arXiv:1301.4663): for locally finite positive Borel measures $\sigma,\omega$ on $\mathbb R$ without common point masses,
+  $H_\sigma:L^2(\sigma)\to L^2(\omega)$ is bounded (uniformly over the hard truncations $H_{\epsilon,\delta}$) iff the full Poisson $A_2$
+  condition $\sup_IP(\sigma,I)P(\omega,I)<\infty$, $P(\nu,I)=\int\frac{|I|}{|I|^2+\mathrm{dist}(x,I)^2}d\nu$ (main theorem `t:main` of arXiv:1201.4319, checked in the TeX), and the two testing conditions
   $\int_I|H(\chi_I\sigma)|^2d\omega\le\mathfrak T^2\sigma(I)$, $\int_I|H(\chi_I\omega)|^2d\sigma\le\mathfrak T_*^2\omega(I)$ hold, with
   $\|H_\sigma\|\simeq\sqrt{\mathcal A_2}+\mathfrak T+\mathfrak T_*$. Hytönen (Proc. LMS 117 (2018), arXiv:1312.0843): common point masses.
 * Pivotal/energy: NTV's pivotal condition is sufficient (with $A_2$ + testing); Lacey–Sawyer–Uriarte-Tuero (J. Funct. Anal. 263
@@ -64,8 +65,9 @@ into a single pair).
   $\omega$ = Cantor measure, $\sigma=\sum_{k,j}(2/9)^k\delta_{z^k_j}$ with $z^k_j$ the zero of $\mathcal H\omega$ in the $k$-th generation gap
   $G^k_j$ (not the centre: with atoms at the centres the inequality "appears" to fail, per the authors). Boundedness is derived
   from their energy-hypothesis theorem after checking $A_2$, testing and energy. Audit point: their derivation of the weak
-  boundedness property from $A_2$ + testing is written only for measures without point masses (and $\sigma$ is atomic); the
-  2014 characterisation route avoids it and needs only their verification of $A_2$ and testing (constructor_A §6.1).
+  boundedness property from $A_2$ + testing is written only for measures without point masses (and $\sigma$ is atomic). The
+  2014 characterisation route avoids it. Constructor A re-verifies $A_2$ and both testing conditions on all intervals and all
+  truncations (constructor_A §6.6), so the results here do not depend on the source's verification.
 * Necessity of (8.1): $[H,b_z]$ ($b_z$ a Blaschke factor) is rank one with norm $2\sqrt{w(z)v(z)}$, so $\sup_z w(z)v(z)\le\|H\|^2$
   (classical type of argument from the Toeplitz-product literature; proof in constructor_A.md §2).
 * No later work on (8.2)–(8.6) (273 citing works scanned in the openness check).
@@ -77,8 +79,9 @@ into a single pair).
 (b) Two weights, (8.2)/(8.3)/(8.5)/(8.6): Poisson *tails* suffice. If $w$ is concentrated near points far from $\mathrm{supp}\,v$, then
     $v(z)\simeq\mathrm{Im}z$ near $\mathrm{supp}\,w$ and $G(|v'|^2w)/v$ is comparable to the logarithmic potential of $w$; separated
     supports make $H$ trivially bounded. Settled (constructor A, Thm. 3).
-(c) (8.4): separated supports never break it (constructor A, Lemma 4); genuine interaction is needed. Testing $H_0$ on $g=v$ gives
-    the necessary condition $\sum_z w(\{z\})P(v,G_z)^2<\infty$ (a global dual pivotal sum), which fails for the LSUT pair.
+(c) (8.4): separated supports never break it (constructor A, Lemma 4), and neither do bounded weights (Lemma 7). Genuine
+    interaction of unbounded weights is needed. Testing $H_0$ on $g=v$ gives the necessary condition $\sum_z w(\{z\})P(v,G_z)^2<\infty$
+    (a global dual pivotal sum), which fails for the LSUT pair. Settled (constructor A, Thms. 5, 6, with §6.6).
 (d) Measures vs absolutely continuous weights: truncate + smear the Cantor pair (uniform bounds by an oscillation argument),
     then glue rescaled copies (constructor A, Thm. 6).
 
@@ -94,7 +97,7 @@ into a single pair).
   sequence of such atoms gives a single pair (constructor A, Thm. 3, Cor. 3'). The multi-scale (Cantor) structure is needed only
   for (8.4).
 * Separated supports cannot break (8.1) or (8.4) (constructor A, Lemma 4). Bounded weights cannot break (8.2)/(8.3)
-  qualitatively (bound above). Pairs dominated by an $A_2$ pair ($v\le Cu$, $w\le Cu^{-1}$, $u\in A_2$) have a finite global dual
+  qualitatively (bound above), nor (8.4): $\|H_0\|\le\pi\sqrt{\|w\|_\infty\|v\|_\infty}$ (constructor A, Lemma 7). Pairs dominated by an $A_2$ pair ($v\le Cu$, $w\le Cu^{-1}$, $u\in A_2$) have a finite global dual
   pivotal sum ($\int(Mu)^2u^{-1}\lesssim\int u$), so the test used for (8.4) cannot work for them.
 * (8.1)–(8.3), (8.5), (8.6) are invariant under disc automorphisms; $H$-boundedness and (8.4) are not. Do not try to transport
   $H$-bounds by Möbius maps. (The Cayley transfer to $\mathbb R$ is fine for weights supported in a compact subarc: $H$ becomes
@@ -110,6 +113,8 @@ into a single pair).
 | C5 | Q-quant negative: one smeared atom of width $\delta$: $\|H\|\le C$, constants in (8.2), (8.3), (8.5), (8.6) $\gtrsim\log\frac1\delta$ | [proved] (constructor_A §5) |
 | C5+ | C4 with a.e. positive weights (add $\kappa e^{-1/\mathrm{dist}(t,D)}$ to both) | [proved] (constructor_A §5.1) |
 | C5n | Numerics: slope $\frac1{24\pi}$ in $\log\frac1\delta$ for one atom; truncated Cantor pair norms bounded (zeros) | [numerical] (constructor_A §6.5) |
-| C6 | LSUT Cantor pair (measures): (8.2) fails at a point and $\|H_0\|=\infty$ (Q-meas negative for (8.2), (8.4)) | [conditional on LSUT Thm `t.example` (published)] (constructor_A §6.2) |
-| C7 | **Q(8.4) negative** for a.c. weights: truncation + smearing + gluing of the LSUT pair | [conditional on LSUT Thm `t.example`] (constructor_A §6.3) |
-| C8 | Unconditional (8.4) counterexample (smallest missing lemma: full Poisson $A_2$ plus forward and dual testing on all intervals for the LSUT Cantor pair, constructor_A §8); (8.4) with a.e. positive weights; any of (8.2)–(8.6) with doubling / $A_\infty$ weights | open question — no claim made |
+| C6 | LSUT Cantor pair (measures): $H$ bounded, (8.2) fails at a point and $\|H_0\|=\infty$ (Q-meas negative for (8.2), (8.4)) | [proved] (constructor_A §6.2; boundedness via C9) |
+| C7 | **Q(8.4) negative** for a.c. weights: truncation + smearing + gluing of the LSUT pair | [proved] (constructor_A §6.3; uses C9) |
+| C9 | The LSUT Cantor pair satisfies the full Poisson $A_2$ condition and both testing conditions on all intervals, uniformly over hard truncations; hence it is bounded by the 2014 characterisation (LSSU + Lacey, Duke 163 (2014), no common point masses) | [proved, citing that published theorem] (constructor_A §6.6) |
+| C10 | Bounded weights always satisfy (8.4): $\|H_0\|\le\pi\sqrt{\|w\|_\infty\|v\|_\infty}$ | [proved] (constructor_A §6.7) |
+| C8 | (8.4) with a.e. positive weights (missing lemma stated in constructor_A §8); any of (8.2)–(8.6) with doubling / $A_\infty$ weights | open question — no claim made |
