@@ -514,3 +514,12 @@ So with n ≈ log₂(1/η)/M active scales, any example of this type has ratio O
 * Examples for general N ≥ 2 and d ≤ N−1: E1, S, S′, R, R′ use N = 2, d = 1. For integer d ≤ N−1 one expects the same constructions with
   layers L × ℝ^{d−1}-pieces (products with unit cubes) and kernels acting in the first coordinate; for non-integer d ≤ N−1 one
   needs d-dimensional "layers" (e.g. a segment times a self-similar set). Not done.
+
+## Post-audit fixes (applied by the coordinator, 2026-12-07 00:19 PT; from `audit_hostile_1.md`)
+- **(a) §2, after Corollary P3 (l. 82).** Read "Consequence: every counterexample needs N ≥ 2 and d ≤ N−1." as: "Consequence: every
+  counterexample to (W1)⇔(W2)_a or (W3)⇔(W4)_a needs N ≥ 2 and d ≤ N−1; every counterexample to any of the twelve implications needs N ≥ 2."
+  (P2 does not link cubes with balls.)
+- **(b) §8 (l. 513).** Read "(W1) vs (W3) for N−1 < d < N" as "(W1) vs (W3) for N−1 < d ≤ N".
+- **Recommended (§0).** Cubes are axis-parallel throughout (as in `NOTE.md` §2); Example S′ fails for squares rotated by 45°, while E1 and S do
+  not depend on this.
+

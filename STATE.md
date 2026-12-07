@@ -78,7 +78,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - weak-boundedness (P030-Q2 / N036, implications between four weak-boundedness conditions for CZOs on non-doubling measures): constructor A claims (23:51 PT) that in ℝ², d = 1,
   all 12 non-trivial implications fail for every a > 1 (five explicit examples with smooth CZ kernels: E1 antisymmetric; S, S′, R, R′ symmetric; R, R′
   rest on a dyadic martingale lemma with growth n^{1/4}); positive: N = 1 all equivalent, d > N−1 (W1)⇔(W2), (W3)⇔(W4); open: cubes vs balls for
-  N−1 < d < N, examples for general N ≥ 2, d ≤ N−1. Unaudited. Hostile 1 (§1–§4 + literature; bc-283c5182…), hostile 2 (§5–§6; bc-ce502205…),
+  N−1 < d ≤ N, examples for general N ≥ 2, d ≤ N−1. Hostile 1 (§1–§4 + literature): VALID WITH FIXES (F1, F2, P1–P3, E1, S VALID; two wording
+  fixes applied; novelty: new as far as we can tell); hostile 2 (§5–§6; bc-ce502205…),
   blind 1 (P2, P3, E1, S; level 1; bc-d1d085e8…), blind 2 (S′, R, R′; level 1; bc-ff18801a…): running.
 - two-point-bellman (P120-Q4 / N209, is the two-point Bellman condition necessary for gradient inequalities on the cube?): constructor A claims answer NO
   (22:41 PT): explicit obstacles with the cube bound valid but no real two-point supersolution (Theorem A), including the source's own L¹-Poincaré obstacle

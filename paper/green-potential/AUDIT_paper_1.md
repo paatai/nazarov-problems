@@ -35,7 +35,7 @@ and Theorem A gives ‖H‖² ≥ w(0)v(0).) **Blind result: statement true.**
 Statement (l. 354–357): w, v supported in closed arcs I, J, d = dist(I,J) > 0 (Euclidean).
 
 (H) For f ∈ L²(w^{-1}) (f = 0 a.e. off I) and x = e^{iθ} ∈ J the integral for Hf(x) is absolutely convergent and
-|Hf(x)| ≤ ∫_I |f(ξ)| · 2/|x−ξ| dm(ξ) ≤ (2/d)‖f‖_{L¹} ≤ (2/d)‖w‖₁^{1/2}‖f‖_{L²(w^{-1})} (by (2.5)). Hence
+|Hf(x)| ≤ ∫_I |f(ξ)| · 2/|x−ξ| dm(ξ) ≤ (2/d)‖f‖_{L¹} ≤ (2/d)‖w‖₁^{1/2}‖f‖_{L²(w^{-1})} (by (2.2)). Hence
 ‖Hf‖²_{L²(v)} ≤ (4/d²)‖w‖₁‖v‖₁‖f‖². So ‖H‖ ≤ (2/d)(‖w‖₁‖v‖₁)^{1/2}; the stated (1 + 2/d) (|cot| ≤ 2/d plus |f̂(0)| ≤ ‖f‖₁)
 is weaker and also true.
 
@@ -158,8 +158,8 @@ Every inequality and constant below was re-derived by hand; the numerical ones w
 
 - **§2.** Lemma 2.1 (Green representation on D_r, G_r ↑ G, monotone convergence): correct. Lemma 2.2(a)–(c): re-derived
   (in (b), Δ(x²/W) expanded with Δx = 0). Lemma 2.3: p = P[f²/w] − f²/W ≥ 0 by Cauchy–Schwarz (uses f = 0 on {w = 0}),
-  Δp ≤ −(c/Λ²)f²|w'|²ϱ/w² from W ≤ Λw, Lemma 2.1 at 0; correct. (2.4): log(1/y) ≥ (1−y²)/2 and the identity for 1−y²;
-  correct. Definition 2.4, (2.5), Lemma 2.5 (Fatou along an a.e. subsequence; Fejér means dominated by 4‖g‖²_∞w^{-1}): correct.
+  Δp ≤ −(c/Λ²)f²|w'|²ϱ/w² from W ≤ Λw, Lemma 2.1 at 0; correct. (2.1): log(1/y) ≥ (1−y²)/2 and the identity for 1−y²;
+  correct. Definition 2.4, (2.2), Lemma 2.5 (Fatou along an a.e. subsequence; Fejér means dominated by 4‖g‖²_∞w^{-1}): correct.
   Definition of ‖H₀‖ and the duality remark: correct.
 - **Prop. 3.1.** Expansion b(t) = −z + (1−|z|²)Σ z̄^{j−1}t^j, coefficient of t^l in bf₋, ∫f₊k = 0, extension to L¹ by
   continuity in measure, the test function f = k̄w, ‖f‖² = ∫fk = w(z)/(1−|z|²): all correct.
@@ -188,10 +188,10 @@ Every inequality and constant below was re-derived by hand; the numerical ones w
 - **Cor. 6.5.** For x ∈ E, ε < min δ_z and δ > 1 the truncation is inactive: correct.
 - **Lemma 7.1.** J_z ⊂ G_z, disjointness, separation ≥ d_N/2, \|1/(x−y) − 1/(x−z)\| ≤ 4ε_N/d_N² = ¼, \|F(x+u) − F(x)\| ≤ (1/8)·…,
   Minkowski, (3/8)(9/5)^{1/2} ≈ 0.503 < 1: correct.
-- **Lemma 7.2, (7.2), (7.3), Prop. 7.3.** a.e. identification of ℋ(φW) on L_m via weak (1,1); Cauchy–Schwarz in n; left end
+- **Lemma 7.2, (7.1), (7.2), Prop. 7.3.** a.e. identification of ℋ(φW) on L_m via weak (1,1); Cauchy–Schwarz in n; left end
   of L_n minus right end of L_m ≥ 2^{-n-1} − (25/128)8^{-n} ≥ 2^{-n-2}; dilation invariance of ℋ; Σ ≤ 288/525 < 1;
   ‖W‖₁ ≤ 9/35, ‖V‖₁ = 1/7: correct.
-- **(7.4)–(7.6), Lemma 7.4.** h_μ' formula for a smeared atom, (16/17 ≥ 4/5), ∂_η of the Poisson kernel ≥ 12/(25(ξ−t)²);
+- **(7.3)–(7.5), Lemma 7.4.** h_μ' formula for a smeared atom, (16/17 ≥ 4/5), ∂_η of the Poisson kernel ≥ 12/(25(ξ−t)²);
   distance estimates (i)–(iii) (uses λ ≤ 2^{-N-3} and N ≥ 2); 4C₃ρ²/9 = 11/80 exactly; other copies ≤ 4608/(35π) < 42;
   ρ = 1/5832 < 10^{-3}; 4/5 − 11/80 − 1/20 = 49/80 ≥ ½; 16/9 + 11/80 + 1/20 < 3; (b) and (d) constants; disjointness of Ŝ_z
   and ∫_{Ŝ_z} ηr^{-2} dA = √2(ρλ\|G_z\| − 4λε) ≥ ρλ\|G_z\|/√2 (8ε ≤ ρ\|G_z\| ⟺ c₀3^{-N} ≤ ¼): correct.

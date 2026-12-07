@@ -252,6 +252,11 @@ sentence; R-4 optional). All fixes are minor and fully specified; none changes t
 * `code_audit2/lemma42_spot.py` (2 s): Lemma 4.2 main terms at k = 3, M = 5 (2^{21} grid), independent code: per-scale parts
   of B(1_I,χ_G): 0.3074, 0.3180, 0.3184 vs (2/π)P(S'_i = 0) = 0.3183; of B(χ_G,χ_G): 0.3074, 0.3180, 0.3191 vs 0.3183.
   (Evidence for the main terms S′ needs; the proof of Lemma 4.2 is auditor 1's.)
+* `code_audit2/toy_A1.py` (4 s): mechanism of issue R-1 at toy size (same toy amplitudes, Λ₁(½) = 0.8, Λ₂(½) = 0.9):
+  for J = [½−δ,½), E = [½−δ−¼, ½−δ) and δ = 2, 4, 8 grid cells, the two parts of the scale-i term of B(1_E,1_J) are
+  part1/δ = 0.8000 / 0.8946, 0.8774, 0.8106 (scale 1 / scale 2) versus the predicted Λ_i(½)sin(2π2^{Mi}δ)/(2π2^{Mi}δ) =
+  0.8000 / 0.8942, 0.8770, 0.8103, and part2/δ ≈ 10^{−14} (predicted 0, since ∫e^{2πiσ}g(σ)dσ = 0, numerically −2·10^{−17}).
+  So each scale contributes ≈ δΛ_i(½) while μ(J) ≍ δ; in Example R this sums to ≈ nδ/2.
 
 ## 6. Verdicts
 

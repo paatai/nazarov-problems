@@ -91,3 +91,10 @@ There are alternative definitions (not equivalent) that would also work."); §0.
 | 5f | Hence in ℝ², d = 1, all 12 non-trivial implications fail, for every a > 1 | [proved] (constructor A, unchecked; from 5a–5d') | constructor_A §0 |
 | 5e | Lemma Q (dyadic martingale model), growth ≍ n^{1/4} (lower bound by construction, matching upper bound) | [proved] (constructor A, unchecked) | constructor_A §6 |
 | 6 | Examples for general N ≥ 2, d ≤ N−1 | open | constructor_A §8 |
+
+## 7. Verification progress (2026-12-07 00:19 PT)
+- Hostile auditor 1 (§0–§4, §7–§8; `audit_hostile_1.md`): VALID WITH FIXES, no fatal error — F1, F2, P1, P2, P3, E1, S VALID; fixes (a), (b)
+  applied as post-audit fixes in `constructor_A.md`. Novelty: non-equivalence with explicit counterexamples NEW AS FAR AS WE CAN TELL; P2/P3 new
+  but elementary. Row 4' should read N−1 < d ≤ N.
+- Pending: hostile auditor 2 (§5–§6: S′, R′, Lemma Q, R), blind reconstructions 1 (P2, P3, E1, S) and 2 (S′, R, R′).
+
