@@ -315,5 +315,6 @@ Sixteen items.
 - Current files: `main.tex` md5 a479075d0649d2d1f0b6be8298df9da3, `main.pdf` md5 1654a485d485c0b7067ddc0744d18597 (29 pp.); `code/example_o.py`, `code/example_o.txt`
   (unchanged output), `code/lemma_q.py`, `code/lemma_q.txt` (new).
 
-**Version 2: both version-2 audits PASS WITH MINOR REVISIONS (audit 1: R6, R7; audit 2: R1–R3); all required changes applied in
-the version-2 revision round (see `REVISIONS.md`); confirmation of the inserted text by both auditors running.**
+**FINAL** (version 2; passed two independent paper audits; both version-2 re-reviews PASS on main.tex md5 a479075d…, main.pdf md5
+1654a485…, 29 pp.). Every required change of both version-2 audits is applied (audit 1: R6, R7; audit 2: R1–R3), plus optional O12, O13,
+O15 (audit 1) and O2, O3 (audit 2); see `REVISIONS.md`. Marked final 2026-12-07 10:47 PT.

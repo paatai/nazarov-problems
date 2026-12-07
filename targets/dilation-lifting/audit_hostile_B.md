@@ -4,10 +4,16 @@ Author: Curated by Paata Ivanisvili. Role: hostile auditor + literature check (`
 Audited: `constructor_B.md` (marked COMPLETE 2026-12-07 18:05 UTC) and `code_B/` (as of 18:01 UTC).
 Own code: `code_auditB/` (single-threaded Python; exact rationals, mpmath, numpy/scipy). Raw outputs: `/tmp/auditB_*`.
 
-STATUS: IN PROGRESS (last save 2026-12-07 18:45 UTC; started 18:03). Draft verdict: no fatal error in any [proved]
-theorem, proposition, lemma or corollary. One interpretive remark, Remark 3.4(e), is false as stated. §0 and §7.1 cite it as
-an extension of Theorem 3.3, so it must be withdrawn. The title of Prop. 5.5 and its §0 bullet overclaim ("for every b").
-Everything else needs only citation or wording fixes. Every number I spot-checked was reproduced independently.
+STATUS: IN PROGRESS (last save 2026-12-07 18:48 UTC; started 18:03). Verdict: no fatal error in any [proved] theorem,
+proposition, lemma or corollary. Theorem 3.3, the main negative result, is VALID; it needs only a citation for the
+compactness step.
+- **Remark 3.4(e) is INVALID as stated** (§2.3). With B′ a set, its "premises" are equivalent to B′ ∈ 𝓑_b and give the
+  exact value without (LC); (Mix⁺) is dual only to the *signed* relaxation. §0 and §7.1 cite (e) as an extension of
+  Theorem 3.3, so it must be withdrawn.
+- The title of Prop. 5.5 and its §0 bullet overclaim ("for every b"): the gamma mixture fails for b < 0.
+
+Everything else needs only citation or wording fixes. Every number I spot-checked was reproduced independently: the
+Cor. 5.4 margin exactly; the Conjecture H scan counts and margins; the κ-model gap bounds to the third digit.
 
 ## 1. Verdict table
 
@@ -237,7 +243,8 @@ cylinder sets (3.4(c)). The monotone step is included, and limits of certificate
 itself). This is much broader than NOTE C3 (fixed (Lin) mixtures). Within the class, Theorem 3.3 is an exact and meaningful
 obstruction with an explicit mechanism: tightness forces exponential pieces on half-lines, and the κ > 0 model has bounded
 support. The obstruction sits at the cone-minus-slab configuration, so it answers the "losslessness check" of the task for
-this class. By my independent bound (§4, N3) the loss there is at least 2.7e−2, about 4.8% of the target, for n = 2.
+this class. My independent numerical bound (§4, N3; not certified) puts the loss there at about 2.7e−2, i.e. 4.8% of the
+target, for n = 2, and 4.5e−2 (10.6%) for n = 3.
 
 (2) **B′-uniformity is essential, and the obvious enlargements are degenerate.** No negative result is possible beyond the
 uniform linear class:
@@ -308,16 +315,23 @@ in x; interior levels use nested mpmath quadrature in v = V(x).
 - *Final check.* A 5 × 5 × 241 grid in every one of the 1200 cell pairs, with Nelder–Mead in every pair.
 - U = ∫ f dμ + (largest violation found).
 
-| model | b, δ | target | G^δ | ∫ f dμ | largest (D1) violation found | U | U − target | constructor's U |
+| model | cells | target | G^δ | ∫ f dμ | largest (D1) violation found, at (s, t, a) | U | U − target | constructor's U |
 |---|---|---|---|---|---|---|---|---|
-| κ = ½ (n = 2) on (0, 2) | 1, ½ | 0.5625 | 0.5 | 0.5337335 | 1.746e−3 at (s, t, a) = (0.669375, 2, −14.37) | **0.5354798** | −2.70e−2 | 0.53526 |
-| κ = ⅓ (n = 3) on (0, 3) | 1.5, ½ | 0.421875 | 0.35355 | (pending) | (pending) | (pending) | (pending) | 0.37745 |
+| κ = ½ (n = 2), (0, 2), b = 1, δ = ½ | 70 | 0.5625 | 0.5 | 0.5337335 | 1.746e−3 at (0.669375, 2, −14.37) | **0.5354798** | −2.70e−2 | 0.53526 |
+| same | 105 | 0.5625 | 0.5 | 0.5337054 | 2.177e−3 at (0.812222, 1.97, −34.36) | 0.5358822 | −2.66e−2 | |
+| κ = ⅓ (n = 3), (0, 3), b = 1.5, δ = ½ | 70 | 0.421875 | 0.35355 | 0.3748071 | 2.241e−3 at (0, 2.92, −1.51) | **0.3770479** | −4.48e−2 | 0.37745 |
 
-This agrees with the constructor's κ = ½ value to 2.2e−4; my mesh is coarser. Two cautions:
-- The violation that determines U was missed by coarser slope grids. That is why I call these bounds numerical, not
-  certified (F5).
-- My dual has the same shape as the constructor describes: a spike of about 647 in the last J-cell, a slowly varying
-  profile of about 0.17–0.20 on (0, b), and values of about 1.49 near c.
+Reading: the gap claims "Φ⁺ ≤ 0.5353 vs 0.5625" and "Φ⁺ ≤ 0.3775 vs 0.4219" are reproduced to the third digit by
+independent code. The losses are about 4.8% (n = 2) and 10.6% (n = 3) of the target, against the constructor's "≈ 5%" and
+"≈ 10%". Three cautions:
+- *The searches are not exhaustive.* In every run the in-loop pricing converged, and then the final dense search still found
+  a (D1) violation of about 2e−3. That violation is what fixes U (it lies at a cell edge, with a steep decreasing slope). The
+  constructor's U may carry a similar unverified correction of order 1e−3. This is why these are numerical, not certified,
+  bounds (F5). The qualitative conclusion, a loss of a few percent, is robust.
+- *The dual has the shape the constructor describes.* There is a spike in the last J-cell (≈ 647 on 70 cells, ≈ 1457 on 105
+  cells, so the spike's mass is what matters), a slowly varying profile of about 0.14–0.20 on (0, b), and values of about
+  1.5–2.7 in the cells near c.
+- *Theorem 3.3 is not tested here.* It proves strictness and needs no numerics; N3 only measures the size of the gap.
 
 **N4. Hand checks.**
 - Prop. 3.2 bullet: 0.60355.

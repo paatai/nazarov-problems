@@ -13,10 +13,10 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 49
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 50
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), dilation-transport (15), dirichlet-convex (19), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16),
-jlm-constants (16), large-spaces (13), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
+jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), random-sparse-zygmund (18), respectable-interior (16), rough-burgers (18), schwartz-interpolation (20),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
@@ -24,9 +24,6 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 - gef-deviations (N078): paper written (16 pp.); paper audits running (bc-5f7df1b8…, bc-b8b73613…).
 - centers-mean-width (N121): paper written (18 pp.); paper audits running (bc-e85d5069…, bc-f53c4e7f…).
 - polymer-tails (N216): paper written (16 pp.; 15 beyond-the-list items); paper audits running (bc-f081147b…, bc-11450e5b…).
-- lattice-lebesgue (N223): version 2 written (29 pp.; Example O via Travaglini; localization, multiscale, open-case structure; 24 new
-  beyond-the-list items); version-2 audits: both PASS WITH MINOR REVISIONS; revisions applied;
-  confirmations running (bc-97987381…, bc-37e3fb48…).
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -130,7 +127,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Constructor B (08:36 PT) VERIFIED (09:18 PT; hostile B + blind C + blind D, with fixes): localization (clean corners, convex caps;
   Example O satisfies the conjecture — in substance Travaglini 1993; piecewise-C² sets — curved case known, LRZ 1996), multiscale perturbation
   theorem (sparse protrusions, lines, wedges), counterexample structure, quasi-periodic dithering (cubic α). N223 sheet/yaml corrected (Example O
-  no longer called open). Paper version 2 written (29 pp.); version-2 paper audits running.
+  no longer called open). Paper FINAL (10:47 PT; version 2, 29 pp.; both version-2 re-reviews PASS).
 - rough-burgers (P046-Q3 / N170, uniqueness of L^p-data solutions of the critical fractal Burgers equation): **N170 SOLVED** (06:49 PT;
   all claims VERIFIED by hostile A, B and blind A, B): answer NO — V(x) = (2/π) log cot(πx/2), ½V² + H̃V = ½, an unbounded stationary
   distributional solution in every L^p, versus S(·)V (bounded for t > 0): non-uniqueness in C([0,T]; L^p) for every p; also L² stationary
