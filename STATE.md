@@ -13,16 +13,15 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 55
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 56
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16),
-jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
+jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), random-sparse-zygmund (18), respectable-interior (16), rough-burgers (18), schwartz-interpolation (20),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
 - intersection-twisted (N107): paper written (16 pp.; 9 beyond-the-list items); paper audits running (bc-3b40a9a7…, bc-3c7f87fa…).
-- leja-complex (N162): both paper audits PASS WITH MINOR REVISIONS (literature: Irigoyen, Calvi–Phung); round 1 applied; confirmations running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -169,7 +168,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - leja-complex (P129-Q1 / N162, polynomial growth of Lebesgue constants of Leja points in ℂ): **N162 PARTIAL** (hostile + blind; 11:54 PT):
   Möbius transfer of the AN Key Lemma; polynomial Λ_n for τ-Leja on every regular compact subset of a circle (τ-Leja on 𝕋, arcs, Cantor
   subsets; O(n^{13/4}) for arcs < π) and for the disc with any interior x_0; AN-form Key Lemma fails in ℂ (Sudler identity; unbounded modulo
-  Hauke's computer-assisted bound). New AFAWCT. Open: general uniformly perfect K (CKL_sep). Paper written (15 pp.); paper audits running.
+  Hauke's computer-assisted bound). New AFAWCT. Open: general uniformly perfect K (CKL_sep). Paper FINAL (13:22 PT; 15 pp.).
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)
