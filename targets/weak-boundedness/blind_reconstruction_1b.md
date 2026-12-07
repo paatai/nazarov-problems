@@ -45,3 +45,44 @@ Fix M = 4, χ ∈ C^∞([0,∞)), 0 ≤ χ ≤ 1, χ = 1 on [0,1/2], χ = 0 on [
   Positions: integers p_n growing so fast that dist(piece n, other pieces) ≥ n/h_n.
 **Bad square / bad disc** for piece n: Q_n = z_n + [0,1]×[−1,0];  B_n = disc centred z_n + (1/2, −R_n) with
   R_n = (1/4 + h_n²)/(2h_n) + 1.
+
+### 2. Verification of (E1)  [completed 2026-12-07, ~12:00 UTC]
+**(a) Kernel.** Each K_k is C^∞ on ℝ²×ℝ², K_k(y,x) = −K_k(x,y), and K_k(x,y) = 0 unless |x−y| ≤ M^{−k}. Hence off the
+diagonal the sum is locally finite (on {|x−y| > δ} only k ≤ log_M(1/δ) occur), K is C^∞ off the diagonal, antisymmetric,
+and K = 0 for |x−y| > 1/4. Bounds: |K_k| ≤ 2M^k, |∇_xK_k| + |∇_yK_k| ≤ 2M^{2k}(2‖χ'‖_∞ + 2π). Summing over M^k ≤ 1/|x−y|:
+|K(x,y)| ≤ (8/3)|x−y|^{−1},  |∇_xK| + |∇_yK| ≤ C_1|x−y|^{−2} (C_1 = (32/15)(2‖χ'‖_∞+2π)).
+If |x−y| ≥ 2|x−x'|, the segment [x,x'] stays at distance ≥ |x−y|/2 from y, so by the mean value theorem
+|K(x,y)−K(x',y)| + |K(y,x)−K(y,x')| ≤ 8C_1|x−x'|/|x−y|²: the CZ smoothness condition with α = 1.
+**(b) Growth.** A closed disc of radius r meets a horizontal line in a segment of length ≤ 2r, and ν_n has density ≤ 1/4
+on two lines, so ν_n(B(x,r)) ≤ r. Each piece has mass ≤ 1/2. If a disc meets two pieces and m is the largest index met,
+then 2r ≥ m/h_m = 4mM^m, so μ(B) ≤ m/2 ≤ r. μ is locally finite (bounded sets meet finitely many pieces). Placement:
+p_n ≥ p_{n−1} + 2 + n/h_n gives dist(piece m, piece n) ≥ max(m/h_m, n/h_n).
+**(c) (W1), (W3) true.** For bounded E and ε > 0, ∫_E∫_E 1_{|x−y|>ε}|K| dμdμ ≤ (8/3)ε^{−1}μ(E)² < ∞, so by Fubini and
+antisymmetry ⟨T_εχ_E,χ_E⟩ = 0 for every square and every disc: (W1), (W3) hold with A = 1, C = 0 (any C).
+**(d) (W2)_a false.** Fix a > 1, A ≥ 1, C. Take n large with h_n ≤ (a−1)/2 and n/h_n ≥ 4Aa + 4 (so A·aQ_n meets no other
+piece). Then μ|_{Q_n} = inside-line part (density (1/4)1_{G_n}, height −h_n) and μ|_{aQ_n∖Q_n} = outside-line part
+(density 1/4 on [0,1], height +h_n). Integer translations do not change K (M^k p_n ∈ ℤ). For 0 < ε < 2h_n (all
+cross pairs have |x−y| ≥ 2h_n > ε):
+  ⟨T_εχ_{aQ_n},χ_{Q_n}⟩ = ⟨T_εχ_{Q_n},χ_{Q_n}⟩ + J_n = J_n,  J_n = (1/16)∫_{G_n}∫_0^1 k_×(s,t) dt ds,
+  k_×(s,t) := K((s,−h_n),(t,h_n)) = Σ_{k=1}^{n} K_k(...)  (k ≥ n+1 vanish: M^{n+1}·2h_n = M/2 > 1).
+Key identity (substitute t = s + v/M^k; the sin-part is odd in v):
+  ∫_ℝ M^kχ(M^k√((s−t)²+4h²)) (cos 2πM^ks − cos 2πM^kt) dt = c_k(h) cos(2πM^k s).
+So ∫_0^1 k_×(s,t)dt = S_n(s) − E(s), E(s) = Σ_{k≤n}∫_{ℝ∖[0,1]}K_k dt; E(s) gets a k-term only if dist(s,{0,1}) < M^{−k},
+and that term is ≤ 2∫M^kχ(M^k|u|)du ≤ 4; hence ∫_0^1|E| ≤ Σ_k 8M^{−k} ≤ 8/3. Therefore
+  J_n ≥ (1/16)[∫_0^1 (S_n)_+ − 8/3] = (1/16)[(1/2)∫_0^1|S_n| − 8/3]   (∫_0^1 S_n = 0 since M^k ∈ ℤ).
+Lacunary moments (M = 4): Σ_{i≤4} η_i M^{k_i} = 0 (η_i = ±1) only for two cancelling pairs (look at the largest exponent:
+its signed multiplicity q must vanish, as |qM^m| ≥ M^m > 3M^{m−1}). So the moments of S_n coincide with those of
+Σ a_k cos θ_k with independent uniform phases: ∫S_n² = σ² := Σa_k²/2 and ∫S_n⁴ = (3/4)(Σa_k²)² − (3/8)Σa_k⁴ ≤ 3σ⁴.
+Hölder (∫S² ≤ (∫|S|)^{2/3}(∫S⁴)^{1/3}) gives ∫|S_n| ≥ σ/√3.
+Lower bound on a_k: χ ≥ 0, 1 − cos ≥ 0, and for |v| ≤ 1/4, 2h_nM^k ≤ √3/4 one has √(v²+(2h_nM^k)²) ≤ 1/2, so
+a_k ≥ c_0 := ∫_{−1/4}^{1/4}(1 − cos 2πv)dv = 1/2 − 1/π ≈ 0.18 whenever 2h_nM^k = M^{k−n}/2 ≤ √3/4, i.e. for k ≤ n−1.
+Hence σ ≥ c_0√((n−1)/2) and J_n ≥ (1/16)[c_0√((n−1)/2)/(2√3) − 8/3] → ∞, while μ(AQ_n) ≤ μ_n(ℝ²) ≤ 1/2.
+So for n large, |⟨T_εχ_{aQ_n},χ_{Q_n}⟩| > Cμ(AQ_n): (W2)_a fails for every A, C.  (Constants are poor — the bound
+becomes nontrivial around n ≈ 5·10³ — but only divergence matters.)
+**(e) (W4)_a false.** For (s,−h_n): (s−1/2)² + (R_n−h_n)² ≤ R_n² ⇔ (s−1/2)² ≤ 2R_nh_n − h_n², true as 2R_nh_n ≥ 1/4 + h_n².
+For (t,h_n): distance to the centre ≥ R_n + h_n > R_n, so not in B_n; and 1/4 + (R_n+h_n)² ≤ a²R_n² for n ≥ n_0(a)
+(R_n → ∞), so the outside part lies in aB_n. A·aB_n has radius ≤ Aa(1/(8h_n) + 2); it meets no other piece once
+n/h_n ≥ 2Aa(1/(8h_n)+2) + 4. Then ⟨T_εχ_{aB_n},χ_{B_n}⟩ = J_n exactly as in (d) and μ(AB_n) ≤ 1/2. So (W4)_a fails.
+**(f) Uniformity in a.** The same (μ, K) works for every a > 1 simultaneously (only n_0 depends on a).
+**Verdict for (E1): VALID (reconstructed).** Remaining caveat: none found; the proof uses only Fubini, the mean value
+theorem, an exact Fourier identity and the lacunary 4th-moment count.

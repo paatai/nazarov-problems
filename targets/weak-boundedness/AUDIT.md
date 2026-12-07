@@ -42,3 +42,14 @@ boundary subcubes (where d > N−1 enters) and a quadratic potential induction o
 near a hyperplane or a sphere via a covering count of the boundary layer), with a different bookkeeping. Pending: blind 1b (E1, S), blind 2
 (S′, R, R′).
 
+## Blind reconstruction 2, level 1 (bc-ff18801a…, `blind_reconstruction_2.md`), finished 2026-12-07 04:33 PT — recorded by the coordinator
+- **S′: VALID** (independent construction: two concentric circles carrying complementary angular sets, a smooth kernel from lacunary
+  cosines; (W1) with A = 3, (W2)_a with A = max(3, a), uniformly in truncations; (W3), (W4)_a fail at the concentric discs by an exact identity
+  and an L¹ lower bound for lacunary sums). With hostile audit 2 (S′ VALID) ⇒ the non-implications (W1)⇏(W3), (W2)_a⇏(W3), (W2)_a⇏(W4)_a are
+  VERIFIED.
+- **R′: INCONCLUSIVE** (construction and reduction written; missing three random-walk estimates: concentration C/√N, a reflection total-variation
+  bound, a lower bound c√k/n). **R: INCONCLUSIVE** (a plausible Haar-tree route with growth n^{1/4}; missing explicit tree data, the transfer to
+  a smooth kernel, (W2)_a for the remaining squares; an earlier argument against R retracted).
+- Level 2 for R and R′ launched 2026-12-07 04:33 PT (bc-744b337c…, `blind_reconstruction_L2_R.md`), with `level2_statements_R.md` (the §4 calculus, Lemma Q,
+  the data and Lemmas R1, R2 of Example R, the data and claims of Example R′, the hostile corrections; proofs withheld).
+
