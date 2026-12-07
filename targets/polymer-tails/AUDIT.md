@@ -30,3 +30,21 @@ distance r ≍ u (cost ≍ u), then free walk; proxy ≍ r^{2−d} ⇒ exp(−cu
 θ ∈ (½, 1 − 1/d), mixed over directions; its cost (≍ u) paid by a change of measure on paths with likelihood ratio bounded forever; proxy ≍ r^{1−d}
 ⇒ exp(−cu^{1+d}) uniformly in N. Monte Carlo agrees (evidence).
 
+## Hostile audit (all claims + literature; bc-2b772682…, `audit_hostile.md`), finished 2026-12-07 09:36 PT — recorded by the coordinator
+**No fatal error.** Theorem A, Proposition C, Theorems B, B′, Lemmas D2, D3, Theorem D (incl. the finite-horizon remark), Lemma T / F4: all VALID; no
+fixes needed for correctness (five optional clarifications, e.g. independence of the log-likelihood terms in the Chebyshev step). Own Monte Carlo
+agrees with D2's n^{1−d}/v̄ collision scaling up to n = 256.
+Literature: all lower-tail bounds found for W_∞ (or uniform in n) have exponent ≤ 2 (Carmona–Hu, PTRF 124 (2002), Thm 1.5; Moreno Flores 2010;
+Lygkonis–Zygouras; Junk–Nakajima, Probab. Math. Phys. 6 (2025); Hurth–Khanin–Navarro Lameda 2026, semi-discrete). New as far as we can tell:
+Theorem D, Theorem B, Theorem A (infinite horizon). Partly known: Theorem B′ and the finite-horizon form of A (speed-T^{1+d} lower-tail large
+deviations: Ben-Ari, AIHP 45 (2009); Cranston–Gauthier–Mountford, AAP 19 (2009)). Known: Proposition C in sharper form (Junk–Lacoin, CMP 406
+(2025), Thm 2.1); Lemma T (Caravenna–Toninelli–Torri 2017, Lemma 3.3 and Prop. 3.4). NOTE corrections: Carmona–Hu Thm 1.5 verified; explicit
+exp(−cu²) references exist; B′ and finite-horizon A tagged "partly known".
+
+## Coordinator's conclusion (2026-12-07 09:36 PT)
+- **N216 SOLVED in the fixed interpretation (tail probabilities on the log scale; all claims VERIFIED by hostile + blind A + blind B):** (R) holds —
+  exp(−C u^{1+d}) ≤ Q(Φ > u) ≤ 2 exp(−c u^{1+d}) for large u, for d ≥ 3, ξ ∈ [a,b] non-degenerate, α_dλ < 1 (which includes small β; the lower
+  bound holds for every β and non-degenerate ξ), also uniformly for Z^N; (L) and (M) are false (Q(Φ < −u) ≥ c e^{−Cu}, ⟨Z^l⟩ = ∞ for l > C — known
+  in sharper form, Junk–Lacoin 2025).
+- Open: density versions; the rest of the weak-disorder region beyond α_dλ < 1; ξ unbounded above.
+

@@ -25,7 +25,9 @@
 \noindent\textbf{Area:} Probability (topic: directed polymers in weak disorder; limiting partition function).\\
 \textbf{Source:} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165, 32~pp.; arXiv:2107.12738, DOI 10.1007/s10955-023-03172-w \cite{HKNN}. Section~1, concluding remark~3, p.~3 of arXiv v1.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer on the level of tail probabilities: (R) holds,
+$-\ln\P(\Phi>u)\asymp u^{1+d}$ (bounded environment, $\beta$ in the $L^2$ region, which includes small $\beta$), while (L) and (M) are false (known in sharper
+form); open: density versions and the rest of weak disorder; paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -53,7 +55,26 @@ Let $\gamma$ be simple random walk on $\Z^d$, $d\ge3$, and let $\xi(x,t)$, $(x,t
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer (tail probabilities on the logarithmic scale).} Let $d\ge3$, let $\xi$ be non-degenerate and bounded, $\xi\in[a,b]$, and let $\beta$ be in the
+$L^2$ region $\alpha_d\lambda<1$, $\lambda=c(2\beta)/c(\beta)^2-1$ (this includes all small $\beta$). Then
+\[
+e^{-Cu^{1+d}}\ \le\ \P(\Phi>u)\ \le\ 2e^{-cu^{1+d}}\qquad(u\ \text{large}),
+\]
+and the upper bound holds also for the finite-horizon partition functions, uniformly in the horizon; so (R) holds. The lower bound holds for every
+$\beta$ and every non-degenerate $\xi$: make the environment unfavourable in the space-time cone that a path can reach in time $\asymp u$, at
+probability cost $e^{-Cu^{1+d}}$. The upper bound spreads the paths to radius $\asymp u$ and then pushes them outward with a random drift whose speed
+decays slowly, so that two independent copies collide only $\asymp u^{1-d}$ times, and concludes with Talagrand's concentration inequality.
+On the other hand (L) and (M) are false: $\P(\Phi<-u)\ge ce^{-Cu}$ and $\langle Z^l\rangle=\infty$ for large $l$ (a favourable tube of length $\asymp u$); this is
+known in sharper form \cite{JL25}.
+
+\noindent\emph{Still open:} the corresponding statements for densities; the weak-disorder region beyond $\alpha_d\lambda<1$; environments unbounded above.
+\end{quote}
+
+Audit record: \texttt{targets/polymer-tails/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/polymer-tails/}).
 
 \begin{thebibliography}{99}
 \bibitem{HKNN} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165; arXiv:2107.12738.

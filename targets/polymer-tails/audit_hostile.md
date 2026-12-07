@@ -238,8 +238,9 @@ The v̄-dependence is explicit: only the first two terms of (e) carry 1/v̄, and
   overlap are bounded by the infinite-horizon ones, so the good-set conditions hold for u ≥ u_B.
 - **P-3 (Lemma D2(c)):** the max{1, ·} in the definition of C_3 is harmless but unnecessary.
 - **P-4 (Lemma T):** replace "[proved; standard argument]" by a citation (L-3 below).
-- **P-5 (§8 numerics):** the drifted counts are also truncated at T = 20s_*. Since R(s)^{−d} ∝ (s/s_*)^{−2d/(d+2)}, the omitted
-  tail is an n-independent fraction (roughly a third, from my window decomposition in §8). This changes constants, not the
+- **P-5 (§8 numerics):** the drifted counts are also truncated at T = 20s_*. For s ≫ s_* the collision probability decays like
+  R(s)^{−d} ∝ (s/s_*)^{−2d/(d+2)}, i.e. (s/s_*)^{−1.2} for d = 3, a slow decay. So the omitted tail is an n-independent fraction
+  of E[L]. Extrapolating that power law from the last window of §8 gives roughly a third. This changes constants, not the
   n^{1−d} scaling.
 
 ## 7. Literature
@@ -250,8 +251,9 @@ The v̄-dependence is explicit: only the first two terms of (e) carry 1/v̄, and
    wording; it was checked against the actual papers and discarded.
 2. Junk, negative moments in bounded environments: S. Junk, Comm. Math. Phys. (2022), arXiv:2105.03107, Thm 1.1(ii):
    sup_n ⟨W_n^{−ε}⟩ < ∞ for some ε > 0 (ξ bounded below, weak disorder). No tail exponent.
-3. Junk–Lacoin, upper tail: Comm. Math. Phys. 406 (2025), Paper No. 48, arXiv:2405.04335, Thm 2.1 (read). Also Junk–Lacoin,
-   "The localization transition … is smooth" (Publ. Math. IHES): upper tail at β_c, nothing on small values.
+3. Junk–Lacoin, upper tail: Comm. Math. Phys. 406 (2025), Paper No. 48, arXiv:2405.04335, Thm 2.1 (read). Also H. Lacoin,
+   "The localization transition for the directed polymer in a random environment is smooth", Publ. Math. IHÉS (2025):
+   Q(sup_n W_n ≥ u) ≍ u^{−1−2/d} at β_c. Nothing on small values.
 4. Ben-Ari, Ann. Inst. H. Poincaré Probab. Statist. 45 (2009) 770–792 (read):
    - R_ε(T) = −ln Q(Z(T) ≤ e^{(λ−ε)T}).
    - Cor. 1 and the Example: R_ε(T) ≍ T^{1+d} when the negative tail of the weights is light. The introduction states that for

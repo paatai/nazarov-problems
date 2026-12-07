@@ -120,3 +120,9 @@ Tags: [proved] (pointer to a written proof; audit pending until AUDIT.md says VA
 - G1 [open] densities (HKLN's literal wording); (R+) beyond the L² region (rest of weak disorder); (R+) for ξ bounded
   below but unbounded above; the small-β order of the constants.
 All [proved] entries are pending the hostile audit and blind reconstruction (AUDIT.md).
+
+## Corrections after the hostile audit (2026-12-07 09:36 PT)
+- Carmona–Hu (PTRF 124 (2002)) Theorem 1.5 is verified (lower-tail bound with exponent 2 for Gaussian ξ in the L² region).
+- Explicit exp(−cu²) lower-tail references do exist (Carmona–Hu 2002; Moreno Flores 2010; Junk–Nakajima 2025).
+- Tags: Theorem B′ and the finite-horizon form of Theorem A are "partly known" (Ben-Ari 2009; Cranston–Gauthier–Mountford 2009), not "new".
+

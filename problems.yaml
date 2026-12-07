@@ -4235,12 +4235,25 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer, in terms of tail probabilities on the log scale: the right-tail conjecture holds — −ln P(Φ > u) ≍ u^{1+d} for d ≥ 3, bounded non-degenerate environment and β in the L² region (which includes small β); the lower bound holds for every β — while the left-tail and moment predictions are false (P(Φ < −u) ≥ c e^{−Cu} and only finitely many moments of Z are finite; known in sharper form from Junk–Lacoin 2025); the upper bound uses paths spread to radius ≍ u and pushed outward by a slowly decaying random drift, so that two copies collide rarely, and Talagrand concentration; open: density versions and the rest of weak disorder'
   openness_file: catalog/openness/G_prob_comb.md
+  target: polymer-tails
   status_refs:
   - label: S. Junk, H. Lacoin, Comm. Math. Phys. 406 (2025); power-law tail of the partition function, so the left-tail and moment predictions fail
     url: https://doi.org/10.1007/s00220-025-05246-0
     locator: Thm 2.1, Cor. 2.8
+  progress: full
+  result: solved
+  short_title: Tails of the free energy of directed polymers in weak disorder
+  keywords:
+  - directed polymers
+  - random environment
+  - weak disorder
+  - partition function
+  - tail estimates
+  - Talagrand concentration
+  - random walk collisions
+
 - id: N217
   slug: monotonicity-in-p-of-the-consensus-time-absolute
   title: Monotonicity in p of the ε-consensus time (absolute constant)
