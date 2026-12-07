@@ -1,0 +1,44 @@
+== n3_testing_check.py NA 400   (OMP_NUM_THREADS=1; 400 random intervals + 5 fixed ones; truncation radii 3^-1, 3^-3, ...)
+== NA=8
+atoms at zeros: 393 intervals; max over intervals of
+   dual testing (sup over truncations) 15.0861   (untruncated 15.0861)
+   forward testing 19.8648   Poisson A2 31.7975
+   worst dual interval [0.331268, 0.332787]
+   [0,1] dual (untruncated) = 2.3379e-24
+atoms at centres: 392 intervals; max over intervals of
+   dual testing (sup over truncations) 13.0210   (untruncated 13.0210)
+   forward testing 13.7385   Poisson A2 25.9744
+   worst dual interval [0.466658, 0.871953]
+   [0,1] dual (untruncated) = 2.3465
+== NA=10
+atoms at zeros: 394 intervals; max over intervals of
+   dual testing (sup over truncations) 15.7686   (untruncated 15.7686)
+   forward testing 18.9811   Poisson A2 33.2569
+   worst dual interval [0.999252, 1.00039]
+   [0,1] dual (untruncated) = 1.7934e-22
+atoms at centres: 393 intervals; max over intervals of
+   dual testing (sup over truncations) 13.7224   (untruncated 13.7224)
+   forward testing 13.7385   Poisson A2 25.9437
+   worst dual interval [0.466658, 0.871953]
+   [0,1] dual (untruncated) = 3.0479
+== NA=12
+atoms at zeros: 400 intervals; max over intervals of
+   dual testing (sup over truncations) 16.4348   (untruncated 16.4348)
+   forward testing 18.9970   Poisson A2 34.7383
+   worst dual interval [0.999903, 1.00003]
+   [0,1] dual (untruncated) = 1.6345e-20
+atoms at centres: 400 intervals; max over intervals of
+   dual testing (sup over truncations) 14.4237   (untruncated 14.4237)
+   forward testing 13.7385   Poisson A2 26.3574
+   worst dual interval [0.466658, 0.871953]
+   [0,1] dual (untruncated) = 3.7493
+
+== n3b_scaling.py   (I = [1 - lam 3^-m, 1], atoms at the zeros, levels < m+7)
+rows: lam; columns: m = 2..8 (atoms of levels < m+7)
+ 1.05   1.1798   1.7719   2.2266   2.5571   2.7900   2.9508   3.0605
+ 1.30   1.1798   1.7719   2.2266  14.5697  15.4340  16.0306  16.4375
+ 1.60   9.3617  11.6350  13.3395  14.5697  15.4340  16.0306  16.4375
+ 2.00   9.3617  11.6350  13.3395  14.5697  15.4340  16.0306  16.4375
+ 2.40   2.0892   3.3129   4.2568   4.9482   5.4383   5.7785   6.0113
+ 2.80   1.6137   2.6995   3.5508   4.1800   4.6284   4.9406   5.1548
+ 2.95   1.1565   2.8772   3.6352   4.2011   4.6068   4.8902   5.0849

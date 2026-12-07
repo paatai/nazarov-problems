@@ -387,6 +387,22 @@ Code in `code_A/`, outputs `code_A/n1_output.txt`, `code_A/n2_output.txt` (1–2
   increases by $\approx0.35$ per generation), as the source predicts. The global dual pivotal sum grows by exactly $27.66$ per
   generation (it drives $\|H_0\|\gtrsim\sqrt N$). Observed $\max|z-\dot z|/|G|=0.245$ (levels $\le11$), so $c_0\approx0.25$ (the proof of (F1)
   gives $c_0\ge0.11$, using $u_0=0.1295$ computed numerically; the proof itself needs only $u_0<\frac16$).
+* **N3** (`n3_testing_check.py`, `n3b_scaling.py`, output `n3_output.txt`; checks §6.6). Atoms of levels $<N_A$ ($N_A=8,10,12$). We test
+  405 intervals: $[0,1]$, $[-1,2]$, three fixed intervals straddling gaps, and random intervals at random Cantor scales.
+  $\mathbf 1_I\omega$ is decomposed exactly into maximal Cantor intervals (depth 34), and $H$ is evaluated by the multipole recursion.
+  Truncation radii are $3^{-1},3^{-3},\dots$.
+
+  | $N_A$ | zeros: max dual ratio | zeros: max forward | zeros: max $A_2$ | centres: dual ratio on $[0,1]$ |
+  |---|---|---|---|---|
+  | 8 | 15.09 | 19.86 | 31.8 | 2.35 |
+  | 10 | 15.77 | 18.98 | 33.3 | 3.05 |
+  | 12 | 16.43 | 19.00 | 34.7 | 3.75 |
+
+  With atoms at the zeros, the dual ratio on $[0,1]$ is $\le2\cdot10^{-20}$, exact zero up to rounding. The worst intervals are of
+  "boundary-atom" type: a Cantor interval together with the adjacent part of a gap that contains that gap's atom. On the
+  self-similar family $I=[1-\lambda3^{-m},1]$ (n3b), the ratios converge geometrically in $m$ (increments shrink by a factor $\approx0.7$;
+  limit $\approx17.4$ for $\lambda\in[1.6,2]$). This is consistent with uniform boundedness (T2). With atoms at the centres, the $[0,1]$ ratio
+  grows by $\approx0.35$ per level, the predicted failure of the bulk bound [numerical].
 
 ## 6.6 Proof of (LSUT) from the 2014 characterisation [proved, citing a published theorem]
 **Cited theorem** (Lacey–Sawyer–Shen–Uriarte-Tuero, Duke Math. J. 163 (2014) 2795–2820, main theorem, label `t:main` in arXiv:1201.4319, whose
@@ -394,8 +410,9 @@ local part is Lacey, Duke Math. J. 163 (2014) 2821–2840). Let $\sigma,\mu$ be 
 common point masses, $H_{\epsilon,\delta}\nu(x)=\int_{\epsilon<|y-x|<\delta}\frac{d\nu(y)}{y-x}$. Then
 $\sup_{0<\epsilon<\delta}\|H_{\epsilon,\delta}(f\sigma)\|_{L^2(\mu)}\le\mathscr N\|f\|_{L^2(\sigma)}$ for all $f\in L^2(\sigma)$ iff, uniformly over intervals $I$,
 $P(\sigma,I)P(\mu,I)\le\mathscr A_2$, $\int_I|H(\mathbf 1_I\sigma)|^2d\mu\le\mathscr T^2\sigma(I)$ and $\int_I|H(\mathbf 1_I\mu)|^2d\sigma\le\mathscr T^2\mu(I)$, where
-$P(\nu,I)=\int\frac{|I|}{|I|^2+\mathrm{dist}(x,I)^2}d\nu$; and $\mathscr N\approx\mathscr A_2^{1/2}+\mathscr T$. The source suppresses the truncation parameters; we
-verify the testing conditions for every $H_{\epsilon,\delta}$ with constants independent of $\epsilon,\delta$, which covers any reading.
+$P(\nu,I)=\int\frac{|I|}{|I|^2+\mathrm{dist}(x,I)^2}d\nu$; and $\mathscr N\approx\mathscr A_2^{1/2}+\mathscr T$. The source suppresses the truncation parameters. We
+verify the testing conditions for every $H_{\epsilon,\delta}$ with constants independent of $\epsilon,\delta$, which covers any reading. The smooth
+truncations used in the sufficiency proof differ from $H_{\epsilon,\delta}$ by single-scale averages bounded by $\mathscr A_2$ (source, §2.1).
 
 We apply it with $\mu=\omega$ (no atoms) and $\sigma$ of §6.1. Notation: $\alpha=\log_32$, so $3^{\alpha}=2$, $9^\alpha=4$, $3^{-(1-\alpha)}=\frac23$,
 $3^{-(2-\alpha)}=\frac29$. For an atom $z\in Z_k$: $\delta_z:=\mathrm{dist}(z,E)\in[c_03^{-k-1},\frac12 3^{-k-1}]$ (by (F1)), $Q_z:=$ the generation-$k$ Cantor
@@ -485,7 +502,7 @@ $H$ is also trivially bounded, $\|H\|\le\sqrt{\|w\|_\infty\|v\|_\infty}$, since 
 | A4 | Thm. 3: one a.c. pair on $\mathbb T$ with $H$ bounded and (8.2), (8.3), (8.5), (8.6) all failing | [proved] (§5) |
 | A5 | Cor. 3': $\|H\|\le C$ while constants in (8.2), (8.3), (8.5), (8.6) $\gtrsim\log\frac1\delta$ | [proved] (§5) |
 | A5+ | Thm. 3+: the same with $w,v>0$ a.e. | [proved] (§5.1) |
-| N1–N2 | log-growth slope $\frac1{24\pi}$ (single atom); bounded $\|\mathcal H\|$ for truncated Cantor pairs at the zeros, growth at the centres | [numerical] (§6.5) |
+| N1–N3 | log-growth slope $\frac1{24\pi}$ (single atom); bounded $\|\mathcal H\|$ for truncated Cantor pairs at the zeros, growth at the centres; testing/$A_2$ ratios bounded on 405 intervals at the zeros | [numerical] (§6.5) |
 | A6 | (F1)–(F3), Steps A–D, gluing lemma, transfer | [proved] (§6) |
 | A7 | Thm. 5: LSUT measure pair: $H$ bounded, (8.2) and (8.4) fail | [proved] (§6.2; boundedness via A9) |
 | A8 | Thm. 6: a.c. pair with $H$ bounded and (8.4) failing | [proved] (§6.3; uses A9) |

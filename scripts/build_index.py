@@ -7,7 +7,11 @@ Our own papers are linked automatically from `target` when `paper/<target>/main.
 
 Status disks (last column, 56x56 px; the header is padded so that the hosting site's table layout cannot compress them): yellow if the literature status is SOLVED; otherwise green or half red/half green only when
 `our_status` starts with "verified" (passed hostile audit and blind reconstruction) and `progress` is `full` resp. `partial`;
-red in every other case (no progress, `progress: none`, or claims still under audit)."""
+red in every other case (no progress, `progress: none`, or claims still under audit).
+
+The counts table near the top is computed from the same disk() classification: solved in the literature (yellow), solved in
+this repo (green), partially solved in this repo (half), and open (red) split by literature status; the build stops if the
+rows do not sum to the number of problems."""
 import os
 import re
 import sys
@@ -108,6 +112,45 @@ def our_paper_link(p):
     return f" — {tag}: [{link_label(title)}]({pdf}) (Curated by Paata Ivanisvili)"
 
 
+def counts_section(probs):
+    """Exact counts by status, computed with disk(); the rows partition all problems."""
+    by = {k: [p for p in probs if disk(p) == k] for k in ("known", "solved", "partial", "open")}
+    red = {s: [p for p in by["open"] if p.get("literature_status") == s] for s in ("STILL OPEN", "PARTIALLY SOLVED", "UNCLEAR")}
+    if sum(len(v) for v in red.values()) != len(by["open"]):
+        raise SystemExit("counts table: some open problem has an unexpected literature status")
+    n_solved = sum(p.get("result") == "solved" for p in by["solved"])
+    n_disproved = sum(p.get("result") == "disproved" for p in by["solved"])
+    pending = sorted(p["id"] for p in by["open"] if str(p.get("our_status", "")).startswith("claimed"))
+    rows = [
+        ("SOLVED IN THE LITERATURE", len(by["known"]), "known",
+         "solved before this project; citation only (section *Solved problems*)"),
+        ("SOLVED IN THIS REPO", len(by["solved"]), "solved",
+         f"answered by this project ({n_solved} solved, {n_disproved} disproved); verified: the hostile audit and the blind "
+         "reconstruction both passed"),
+        ("PARTIALLY SOLVED IN THIS REPO", len(by["partial"]), "partial",
+         "verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself "
+         "is still open"),
+        ("OPEN — literature status STILL OPEN", len(red["STILL OPEN"]), "open", "no verified result of this project"),
+        ("OPEN — literature status PARTIALLY SOLVED", len(red["PARTIALLY SOLVED"]), "open",
+         "partly answered by others; no verified result of this project"),
+        ("OPEN — literature status UNCLEAR", len(red["UNCLEAR"]), "open", "no verified result of this project"),
+    ]
+    total = sum(r[1] for r in rows)
+    if total != len(probs):
+        raise SystemExit(f"counts table: rows sum to {total}, not {len(probs)}")
+    out = [f"## Counts by status ({len(probs)} problems)", "",
+           f"| Category | Problems | Definition | {STATUS_TH} |", "|---|--:|---|:-:|"]
+    out += [f"| {name} | {n} | {text} | {disk_img(kind)} |" for name, n, kind, text in rows]
+    out += [f"| **Total** | **{total}** | | |", "",
+            f"The rows partition all {total} problems and match the disks: *Results of this project* lists the "
+            f"{len(by['solved']) + len(by['partial'])} problems of the green and half rows, *Open, partially solved and unclear "
+            f"problems* lists the {total - len(by['known'])} problems not solved in the literature, and *Solved problems* lists the "
+            f"{len(by['known'])} problems solved in the literature."
+            + (f" The OPEN rows include {len(pending)} problems with claims of this project still under audit "
+               f"({', '.join(pending)}); they count as open until verified." if pending else ""), ""]
+    return out
+
+
 def results_section(probs):
     """Problems with a verified result of this project (green or half disk), newest first by `recorded`."""
     rows = [p for p in probs if disk(p) in ("solved", "partial")]
@@ -162,6 +205,7 @@ def main():
     lines.append("Status: " + " · ".join(f"{disk_img(k)} {DISK_TEXT[k]}" for k in ("solved", "partial", "open", "known"))
                  + " (only results that passed the hostile audit and the blind reconstruction count; claims under audit count as open).")
     lines.append("")
+    lines += counts_section(probs)
     lines += results_section(probs)
     lines.append(f"## Open, partially solved and unclear problems ({len(nonsolved)})")
     lines.append("")

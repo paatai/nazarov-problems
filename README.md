@@ -14,6 +14,20 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 
 Status: <img src="assets/status/solved.svg" width="56" height="56" alt="solved"> solved by this project · <img src="assets/status/partial.svg" width="56" height="56" alt="partial"> partial progress by this project · <img src="assets/status/open.svg" width="56" height="56" alt="open"> still open · <img src="assets/status/known.svg" width="56" height="56" alt="known"> already solved in the literature (only results that passed the hostile audit and the blind reconstruction count; claims under audit count as open).
 
+## Counts by status (237 problems)
+
+| Category | Problems | Definition | &nbsp;&nbsp;&nbsp;&nbsp;Status&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|--:|---|:-:|
+| SOLVED IN THE LITERATURE | 43 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
+| SOLVED IN THIS REPO | 18 | answered by this project (10 solved, 8 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="56" height="56" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 25 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="56" height="56" alt="partial"> |
+| OPEN — literature status STILL OPEN | 81 | no verified result of this project | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
+| OPEN — literature status PARTIALLY SOLVED | 33 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
+| OPEN — literature status UNCLEAR | 37 | no verified result of this project | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
+| **Total** | **237** | | |
+
+The rows partition all 237 problems and match the disks: *Results of this project* lists the 43 problems of the green and half rows, *Open, partially solved and unclear problems* lists the 194 problems not solved in the literature, and *Solved problems* lists the 43 problems solved in the literature. The OPEN rows include 6 problems with claims of this project still under audit (N022, N135, N136, N152, N210, N230); they count as open until verified.
+
 ## Results of this project (43)
 
 Problems on which this project recorded a verified argument (passed the hostile audit and the blind reconstruction): solved, disproved or partial. Newest first by the date found; *Found (verified)* is the time of the first commit that records the result as verified (git history of `problems.yaml` or of the target's `AUDIT.md`; filled by `scripts/record_dates.py`).

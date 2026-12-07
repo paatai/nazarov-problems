@@ -251,8 +251,63 @@ $\frac12$ is not claimed.
    p.b.a. All the gain comes from $h_W<d_W$ through the compactness of $H_W$ (F5).
 4. The decoupling $\alpha_k^q+\|f\|^q_q\lesssim1$ uses only weak l.s.c. of the *localized* norms, not a Brezis–Lieb lemma.
 
-## 5. Numerical sanity checks
-(pending — see `code_blind/`)
+## 5. Numerical sanity checks [numerical — evidence only]
+All code in `code_blind/` (outputs `*.out`). Uniform grids on $\mathbb T$ (trapezoid rule; all integrands real-analytic).
+
+**5.1 R1 identities** (`check_R1.py`, `check_R1.out`; $p\in\{2,3,4,7.5\}$, $\rho\in\{0.6,-0.45,0.85\}$, random $2\times2$ trigonometric
+polynomials, $M=2^{14}$): principal branch $=(1-\rho^2)^{1/s}(1-\rho z)^{-2/s}$; $k^{(p)}k^{(q)}=k^{(2)}$; (1.1); isometry of $V_\rho$; $V_\rho$(analytic
+polynomial) has negative Fourier coefficients $\le10^{-14}$; intertwining $\mathbb P_-((V_\rho\Phi)(S_\rho f))=T_\rho\mathbb P_-(\Phi f)$ (rel. error
+$\le10^{-14}$); $\|S_\rho f\|_q=\|f\|_q$ (for $q=\infty$ on a $2^{21}$ grid, rel. error $\le10^{-10}$); duality (1.2) to $10^{-15}$, while the naive
+transform without $z/\varphi_\rho$ is off by $O(1)$ (0.37–4.2). **All pass.**
+
+**5.2 R3 pointwise inequality** (`check_R3.py`, `check_R3.out`): $\min\{\|A-e^{i\theta}e_1e_1^*\|:\ s_1(A)=s_2(A)\}$ over
+$m\times n\in\{2,3,4\}^2$ by 40 local optimizations each: $0.5000000000$ ($2\times2$) … $0.50057$ ($4\times4$, slower convergence), never below
+$\frac12$; $2\cdot10^4$ random samples per size all $\ge0.545$; the value $\frac12$ is attained at $A=\operatorname{diag}(e^{i\theta}/2,1/2,0,\dots)$. The
+quantitative matrix lemma $|\operatorname{tr}(AB)|\le\|A\|\|B\|_{\mathbf S_1}\big(1-(1-\frac{s_2(A)}{s_1(A)})\frac{\sigma_2(B)}{\|B\|_{\mathbf S_1}}\big)$
+(von Neumann) holds on $2\cdot10^5$ random pairs.
+
+**5.3 The BNP weird function** (`bnp_weird.py`): $B=\begin{pmatrix}\alpha&\beta\\\bar\beta&1-\alpha\end{pmatrix}$,
+$\alpha=\frac12+a\cos2t$, $\beta=be^{it}$ (BNP Lemma 5.1 hypotheses hold for $a^2+b^2<\frac14$). The two Wiener–Masani factorizations are
+computed by a Gram-matrix SDP (maximize $\operatorname{tr}P_{00}$; the maximizer is the outer factor's Gram matrix) + Gauss–Newton polish:
+$\|\Psi^*\Psi-B\|_\infty\approx3\cdot10^{-16}$, $\|QQ^*-A^2\|_\infty\approx6\cdot10^{-16}$, zeros of $\det\Psi,\det Q$ at $|z|\approx2.09$ (outer),
+$\|U^*U-I\|_\infty\approx2\cdot10^{-15}$, $AU^*=zQ$ to $10^{-15}$, $\operatorname{tr}A\equiv1$: so $G_U=AU^*$ is a rank-2 dual extremal function and
+$d_U=\|U\|_p=1$ is certified. Hankel norms (`hankel.py`: L-BFGS over vector polynomials, validated to 10 digits on $\Phi_0$ and on scalar
+p.b.a. symbols with known norm; all restarts agree to $\sim10^{-15}$, so these are very likely the true norms) — `scan_gap.out`:
+
+| $(a,b)$ | $p=2.5$ | $p=3$ | $p=4$ | $p=8$ |
+|---|---|---|---|---|
+| (0.2, 0.2) | 0.98659 | 0.98861 | 0.99124 | 0.99545 |
+| (0.3, 0.3) | 0.97638 | 0.97926 | 0.98333 | 0.99068 |
+| (0.1, 0.45) | 0.99611 | 0.99674 | 0.99754 | 0.99876 |
+
+So BNP's functions are weird but only barely ($1-\|H_U\|\le0.024$ in all tested cases).
+
+**5.4 R2 along $r\to1$** (`check_R2b.py`, `check_R2c.py`): $\Psi_r=V_{-r}\Phi_0+\varepsilon U$ (weird iff $\Phi_0+\varepsilon V_rU$ is, by R1).
+Reported: $\mathrm{LB}_{2}$ = the two-term dual test function of Prop. 2.4 (certified lower bound for the distance), $\mathrm{LB}_{opt}$ =
+optimized dual lower bound (certified, `dual.py`), $\mathrm{UB}=\|\Psi_r\|_p$, $\mathrm{HL}$ = Hankel norm estimate (lower bound).
+
+$p=2.5$, $(a,b)=(0.3,0.3)$, $\varepsilon=1$; predicted $\lim d=1.319508$, $\limsup\|H\|\le1.304063$:
+
+| $r$ | $\mathrm{LB}_2$ | $\mathrm{LB}_{opt}$ | UB | HL | $\mathrm{LB}_{opt}-\mathrm{HL}$ |
+|---|---|---|---|---|---|
+| 0 | 1.209015 | 1.479560 | 1.600949 | 1.479560 | $0$ |
+| 0.5 | 1.246460 | 1.484861 | 1.581031 | 1.484861 | $0$ |
+| 0.8 | 1.282873 | 1.456098 | 1.534515 | 1.456099 | $-10^{-6}$ |
+| 0.9 | 1.295282 | 1.427712 | 1.498200 | 1.427712 | $0$ |
+| 0.95 | 1.301384 | 1.400653 | 1.464901 | 1.400654 | $-10^{-6}$ |
+| 0.97 | 1.304328 | 1.383085 | 1.443073 | 1.383085 | $0$ |
+
+(similar for $\varepsilon=0.5$, and for $p=4$, $(a,b)=(0.2,0.2)$, $\varepsilon=1$: common value $1.558,1.528,1.444,1.383,1.333,1.303$ at
+$r=0,0.5,0.8,0.9,0.95,0.97$ versus predicted $\lim d=1.189207$, $\limsup\|H\|\le1.184031$.)
+
+*Reading.* (i) For $r\le0.97$ the optimized dual bound equals the Hankel estimate to $10^{-6}$, i.e. these $\Psi_r$ are numerically
+**respectable**; this does not contradict R2, which only asserts weirdness for $r>r_0$. (ii) The certified bound behaves exactly as Prop. 2.4
+predicts: $\lim d-\mathrm{LB}_2(r)=0.0241,0.0181,0.0152$ at $r=0.9,0.95,0.97$, i.e. $\approx0.06(1-r)^{0.4}=0.06(1-r)^{1/p}$. (iii) The common value
+$d=\|H\|$ satisfies $d-1.3195\approx0.27,0.27,0.26\times(1-r)^{0.4}$: the distance converges to the predicted limit at the rate $(1-r)^{1/p}$. Since
+$\|H\|$ must end below $1.3041$ (Prop. 2.5), it has to split off from $d$; with a limiting gap of $0.015$ and corrections of size
+$\approx0.26(1-r)^{0.4}$ this happens only very close to $r=1$. (iv) The rate $(1-r)^{1/p}$ is intrinsic: the tail of the spike is
+$|\varphi'_{-r}|^{1/p}\approx(1-r)^{1/p}|\zeta+1|^{-2/p}$, so all first-order cross terms with a fixed function are $\Theta((1-r)^{1/p})$.
+Runs at $r=0.98,0.99,0.995$: see 5.5.
 
 ## 6. Comparison with the written proof
 Not performed: the task forbids reading `constructor_A.md`. The reconstruction above is independent (level 1). To be compared by the
