@@ -4,8 +4,8 @@
   Nazarov, Treil and Volberg, *The Tb-theorem on non-homogeneous spaces*, Acta Math. 190 (2003), no. 2, 151–239, §0.3.3
   ("A priori boundedness", last paragraphs, pp. 166–167), implies another. Their sentence "None of the four definitions above follows
   from any other (at least formally, we have not constructed any counterexamples)" and the definitions before it are quoted verbatim
-  in §1.1 from `data/pdf/P030.txt`, lines 687–709. The OCR artefacts (T_ε, A ≥ 1, C < ∞, χ_Q, μ) were corrected by reading the
-  formulas. §1.1 also cites:
+  in §1.1 from `data/pdf/P030.txt`, lines 687–709. The OCR artefacts (T_ε, Λ ≥ 1, C < ∞, χ_Q, μ) were corrected by reading the
+  formulas; the quotation keeps NTV's Λ (revision round 1; the paper's own notation for the enlargement is A). §1.1 also cites:
   - their T1 theorem as [NTV03, Theorem 0.3] (lines 215–217, p. 155);
   - the phrase "alternative definitions (not equivalent) that would also work" (lines 219–220, p. 155).
 - Answer, with the scope of `targets/weak-boundedness/AUDIT.md` (coordinator's conclusion, 2026-12-07 05:24 PT):
@@ -59,7 +59,7 @@
   - (W4)_a with A = a in Examples S and R′ (we prove A = 3a);
   - anything about rotated cubes beyond Remark 2.2;
   - any general O(n^{1/4}) statement for "examples of this type" (Remark 8.3 is labelled heuristic, not formulated or proved);
-  - whether the proofs of Propositions 6.5 and 10.1 adapt to the non-concentric pairs of discs arising in ℝ^N, N ≥ 3 (said
+  - whether the proofs of Propositions 6.5 and 10.1 adapt to the concentric pairs of discs with radius ratio larger than a arising in ℝ^N, N ≥ 3 (said
     explicitly after Proposition 11.1).
 
 ## Contents and status of the results
@@ -158,7 +158,8 @@ and all checks pass. It checks:
 The checks are evidence for the arithmetic, not part of the proofs.
 
 ## Status
-**Paper audit 1: PASS WITH MINOR REVISIONS (R1; O1–O9). Paper audit 2 running. Revisions after audit 2.**
+**Both paper audits PASS WITH MINOR REVISIONS; revised (round 1, see `REVISIONS.md`); re-reviews by both auditors running.**
+- Current files: `main.tex` md5 d464b230f47a65187f6424ba10cedcc8, `main.pdf` md5 63a98649e7447f90a0d3a5a531172aae (21 pp.).
 
 ## Audits
 - 2026-12-07 06:25 PT: paper audit 1 (bc-7d86a31d…) and paper audit 2 (bc-3163bd7d…) launched (time box ~3 h). Blind checks of the statements beyond
@@ -168,4 +169,10 @@ The checks are evidence for the arithmetic, not part of the proofs.
   above a; Prop. 8.2: same 1 + ½n^{1/4}, an exact LP check over λ (n ≤ 12) peaks at 0.29 of the bound; (5.5): 129·2^{−Mn} ≤ 2^{−28} needs
   Mn ≥ 36, true in every example); §§2–10 match the verified arguments; constants script reruns identically; quote, citations and build pass.
   Required R1 (l. 176: C_K = 4C → 8C; no result depends on it); optional O1–O9 (O9: STATUS.md wrongly says "non-concentric").
+- 2026-12-07 07:06 PT: paper audit 2 (bc-3163bd7d…, `AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS.** Items 7, 8, 10 VALID; items 2 and 9 VALID WITH
+  FIXES (wording; quotation notation); own searches found no comparison of the four definitions (Tolsa 2014 and Volberg's CBMS book not
+  readable); proofs of §§2–11 correct; check script reruns identically; own checks in `code_audit2/`; clean build. Required R1 (l. 616: \mp → \pm),
+  R2 (l. 176: integral argument for 4C, or 8C), R3 (NTV write Λ in the quotation); optional O1–O5.
+- 2026-12-07 07:06 PT: revision round 1 applied by the coordinator (all required changes; optional changes except audit 2 O1, O2); see `REVISIONS.md`.
+  Re-reviews by both auditors launched.
 

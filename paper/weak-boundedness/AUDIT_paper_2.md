@@ -1,4 +1,6 @@
-**Status: IN PROGRESS (started 2026-12-07 14:25 UTC). Audited version: main.tex md5 15089015a82c6b89efa5f02d0744bd23, main.pdf md5 9e7a60430b19309e4f2dc08c666b14aa.**
+**Status: FINAL (2026-12-07, started 14:25 UTC, finished 15:04 UTC). Verdict: PASS WITH MINOR REVISIONS (required changes
+R1–R3, optional O1–O5). Audited version: main.tex md5 15089015a82c6b89efa5f02d0744bd23, main.pdf md5
+9e7a60430b19309e4f2dc08c666b14aa (unchanged during the audit). Own check code: `code_audit2/` (16 KB).**
 
 # Paper audit 2 — paper/weak-boundedness
 
@@ -103,8 +105,8 @@ case analysis is compared below.**
   meant. Fix: write ± in both places (then "lower sign" = − = lower layer). See R1. **VALID WITH FIXES (wording).**
 - **Lemma 9.1, node bound 6.7** — identical to my (non-blind) re-derivation. **VALID.**
 - **Lemma 9.2(iii)** (line 766) — bilinearity, as in my derivation. **VALID.** (I also checked (i) and (ii), verified items:
-  (12/π + 16)·1.6/(1 − 2^{−24}) + (16/π)2^{−14} = 31.712 ≤ 31.8; 8 + 8/π + 8/(1 − 2^{−24}) + (2^8 + 3·2^9 + 4π)2^{−14} =
-  18.659 ≤ 18.7; the localisation count (ℓ/|N_{i−1}| + 3)2^{2−Mi} ≤ 2^{6−M}ℓ, the Λ-replacement cost 3·2^{9−M}ℓ and the
+  (12/π + 16)·1.6/(1 − 2^{−24}) + (16/π)2^{−14} = 31.712 ≤ 31.8;   8 + 8/π + 8/(1 − 2^{−24}) + (2^8 + 3·2^9 + 4π)2^{−14} =
+  18.657 ≤ 18.7; the localisation count (ℓ/|N_{i−1}| + 3)2^{2−Mi} ≤ 2^{6−M}ℓ, the Λ-replacement cost 3·2^{9−M}ℓ and the
   regrouping over maximal nodes are correct.)
 - **Proposition 9.3** (lines 774–791). Same case analysis as mine ((A), (B1), (B2), (C1), (C2), (D)), same totals 44, 30.9,
   62.7, same n₀(a) (defined as the least n₀ ≥ 2^{10} with 2^{M_n n} ≥ 6.4a/(a−1) for all n ≥ n₀; n ↦ M_n n is
@@ -142,22 +144,246 @@ case analysis is compared below.**
   and aQ containing both layers give |Γ(1_J,θ1_J)| ≲ a|J|, i.e. |R_l(J)| ≲ a), so the remark is sensible. Optional
   sharpening O3. **VALID as formulated.**
 
+### Item 9 — literature statements in §1.1
+
+Statements checked: (i) NTV's T1 theorem [NTV, Theorem 0.3] and the p. 155 phrase; (ii) the §0.3.3 quotation and its location;
+(iii) "We have not found a comparison of the four definitions in the literature: later works … use one fixed variant, for
+instance cubes in Tolsa's T(1) theorem [To01] and balls in … [HM]"; (iv) "The examples below are new as far as we can tell."
+
+- (i), (ii): checked against the journal scan (`data/pdf/P030.pdf`, PDF pages 5, 16, 17 = journal pp. 155, 166, 167, rendered
+  at 300 dpi in /tmp) and the OCR (`data/pdf/P030.txt`, lines 205–220 and 687–709). Theorem 0.3 and the phrase "alternative
+  definitions (not equivalent) that would also work" are on p. 155 as stated. §0.3.3 is titled "A priori boundedness", and the
+  quoted passage is its last two paragraphs, running from p. 166 to p. 167. The wording, the paragraph break and the displays
+  agree **except for one symbol**: NTV call the enlargement constant Λ (capital lambda): "there exist Λ ≥ 1, C < ∞ such that
+  |⟨Tχ_Q, χ_Q⟩| ≤ Cμ(ΛQ)" and "|⟨Tχ_{Q′}, χ_Q⟩| ≤ Cμ(ΛQ), |⟨Tχ_Q, χ_{Q′}⟩| ≤ Cμ(ΛQ′)". The OCR renders Λ as "A", and the
+  paper's quotation (main.tex lines 55–67) prints A four times (lines 56, 58 and 62). `STATUS.md` (line 7) lists "A ≥ 1" among the corrected OCR
+  artefacts, but it is actually the misreading. A text presented as a verbatim quotation must keep Λ. See R3.
+- (iii): Tolsa 2001 (arXiv math/0006039, the version of [To01]), Definition 1.2: "We say that T is weakly bounded (or
+  ρ-weakly bounded) if |⟨T_εχ_Q, χ_Q⟩| ≤ Cμ(ρQ) for any cube Q, uniformly on ε > 0" (closed axis-parallel cubes centred on
+  supp μ). He adds "For this definition we have followed [NTV3] … For a discussion regarding this question, see Section 1 of
+  [NTV3]". Lemma 7.1 there shows that WB together with T_ε1 ∈ BMO_ρ is equivalent to an L^p testing condition on cubes; that is
+  a statement about WB combined with BMO, not a comparison of WB variants. So the description "cubes" is correct. Hytönen and
+  Martikainen (arXiv 0911.4387, the version of [HM]), §2.7: "|⟨Tχ_B, χ_B⟩| ≤ Aμ(ΛB) for all balls B", with Λ > 1 fixed. Their
+  Remark 2.11(iii) says only that the ball condition might not transfer between quasimetrics. So "balls" is correct.
+  Martikainen (Rev. Mat. Iberoam. 2012) and his thesis use regularised ball variants ("Many variants of the weak boundedness
+  property exist"), with no comparison.
+- Own search (independent of the constructor's search and of hostile audit 1, which used OpenAlex): web searches combining
+  "weak boundedness"/"weak boundedness property" with non-doubling/non-homogeneous, cubes/balls, "not equivalent",
+  counterexample; arXiv API queries abs:"weak boundedness property" (5 hits), abs:"weak boundedness" AND (balls OR cubes) (1),
+  abs:"weak boundedness" AND abs:"T1 theorem" (4), abs:"weakly bounded" AND (nonhomogeneous OR non-doubling) (5, all
+  unrelated). The only hits that mention cubes and balls (Sawyer, Uriarte-Tuero et al., arXiv 1906.05602, 2111.06277,
+  1609.08125) concern two-weight testing conditions for **doubling** weights, or removing weak boundedness altogether; none
+  compares the four NTV conditions. Not accessible here: Tolsa's 2014 book (the publisher's chapter pages sit behind a
+  browser challenge, and a book full-text search service refused with a quota error; I read the table of contents, and the
+  chapters that could contain a T1-type statement are 2 (basic CZ theory), 3 (Cauchy transform), 5 (the NTV Tb theorem)
+  and 9 (RBMO)) and Volberg's CBMS monograph (only the table of contents is open: the Tb part is "nonhomogeneous nonaccretive
+  Tb theorem", Chapters 7–14). The residual risk is therefore the same as in hostile audit 1. The paper's phrasing ("We have
+  not found …", "new as far as we can tell") is appropriately hedged for that risk.
+- Verdict: the literature statements are **VALID**. The quotation needs the Λ fix: **item 9 VALID WITH FIXES (R3)**.
+
 ## Duty 2 — the verified core as written
 
-(in progress)
+I read Theorems 1.1–1.2 and every proof in §§2–11 line by line, as written. I did not rely on the earlier verifications; I
+compared with `constructor_A.md` (post-audit fixes), `AUDIT.md`, the two hostile audits and the blind reconstructions only
+after my own check. Findings, section by section:
+
+- **§1.2 (setting).** The definitions agree with `NOTE.md` §2 and with NTV, apart from the notation issue R3 and the precision
+  O4. P_ε converges absolutely (the integrand is ≤ C_Kε^{−d}). Growth for closed balls follows by continuity from above. Correct.
+- **Lemma 2.1.** (a) P^{r,ε} = P_ε − P_r gives the factor 2; conversely P^{r,ε}(E,F) = P_ε(E,F) for r > diam(E ∪ F). (b) A′ = Aa,
+  using A·aQ = (Aa)Q. (c) Fubini applies because the integrand is bounded and μ⊗μ(E×E) < ∞. (d) Scaling. **Correct.**
+- **(2.1) ⇒ (1.2), line 176.** The size bound gives C_K ≥ C. For the smoothness part, the mean value theorem along [x,x′] gives
+  |K(x,y) − K(x′,y)| ≤ sup_{z∈[x,x′]}|∇_xK(z,y)|·|x−x′| ≤ 4C|x−x′|/|x−y|². The same holds for |K(y,x) − K(y,x′)|, so the
+  argument as written proves the **sum** in (1.2) only with 8C. The claim C_K = 4C is nevertheless true: integrating the
+  gradient bound along the segment gives each difference ≤ C|x−x′|/(|x−y|(|x−y| − |x−x′|)) ≤ 2C|x−x′|/|x−y|². Nothing
+  downstream uses the value 4C (Theorem 1.1 only needs some constant). **Minor slip in a stated constant. See R2.**
+- **Remark 2.2.** Correct. The robustness argument (the holding proofs apply to any set with the listed properties; the failing
+  examples have room to spare) is sound. Optional precision O5.
+- **Lemma 3.1.** Re-checked: (i) the area bound through the 2N graph pieces (area element ≤ √N); (ii) the packing count
+  3s·2N√N(4R)^{N−1}/(v_N(s/2)^N) = C₂(N)(R/s)^{N−1}, the covering by closed balls B̄(z_i,s), and the closed-ball growth
+  bound; (iii) μ(Σ) = 0 for d > N−1; (iv) the dyadic shells about y, giving 2^{N−1}C₂Σ_k 2^{−k(d−N+1)} = C₀. The two
+  geometric cases of the hypothesis are also right. **Correct.** (This matches my blind derivation, item 7.)
+- **Theorem 1.2.** The sets F_{m,±} (least violating coordinate) partition aQ∖Q, each in the closed half-space complementary
+  to the one containing Q. The bound 2C_KC₀Σ_{m,±}(μ(Q) + μ(F_{m,±})) ≤ 4NC_KC₀μ(aQ) holds. The passage between (W1) and
+  (W2)_a with A′ = max(A,a) uses AQ, aQ ⊂ A′aQ. For balls, aB∖B ⊂ ℝ^N∖B(c,r) with the open ball. For N = 1, intervals are both
+  cubes and balls. **Correct.** The constants are valid but not optimal (O2).
+- **§4, Example E1.** Lemma 4.1: at most two active j, because supp h ⊂ (1/2,2) is open. The size and gradient bounds give the
+  stated C. Lemma 4.2: the substitution u = t − 2^{−j}s, the parity argument, γ(ρ) = 0 for ρ ≥ 2, |γ| ≤ 4‖h‖, γ(0) > 0 (βs ≤
+  π/2), and 4/0.96 ≤ 4.2. Lemma 4.3: 12k² − 6k pairings, 24(k−2)₊ non-pairing solutions each with sign product −1, and Hölder
+  with exponents 3/2 and 3. My script confirms the closed form for k = 1, …, 7. Lemma 4.4: the gaps Y_{k+1} − Y_k ≥ 2^8.
+  Proposition 4.5: the four ranges of j (ρ_j ≥ 2; three terms ≤ 4‖h‖; Σ_{i≥3}4^{−i} = 1/48; j < j₀ with at most N_a terms),
+  so 𝓔* is independent of k and t. F_k is odd and 1-periodic, so ∫F_k⁺ = ½∫|F_k|. The discs R_k = 1/(4η_k) contain L_k⁻
+  (t² ≤ ½ − η_k²) and miss L_k⁺, aB_k ⊃ L_k⁺ for large k, and the separation from the other blocks holds. **Correct.**
+- **§5 (digit kernel and calculus).** Lemma 5.1 (periodisation), Lemma 5.2 (|E_N[c_iΨ] − (2/π)E_N[s_iΨ]| ≤ 2π2^{−M}‖ψ‖),
+  Lemma 5.3 (localisation), Lemma 5.4 ((a) 28.1|J|; (b) 4·min‖·‖₁ per scale, with scales vanishing when (5/8)2^{−Mi} ≥ the
+  support length; (c) 12.2ℓ for [0,1]-weights), Definition 5.5, Lemma 5.6 (disjoint supports; |K| ≤ 2·2^{Mi} < (15/4)|x−y|^{−1};
+  gradient (15/8)²·2(…) ≤ 8(…)), Lemma 5.7 (δ_β = (16‖g′‖ + 1)2^{−Mn} ≤ 129·2^{−Mn}) and Lemma 5.8 (localisation with
+  |err_β| ≤ δ_β min(μ_β(E), μ_β(F)); growth ≤ 4r). Re-read with the constants checked. **Correct.**
+- **§6, Example S.** Lemma 6.1 (spine pairs vanish; growth ≤ 6r, hence μ = μ₀/6). Lemma 6.2: e₁ ≤ k(40 + 4π)2^{−M} ≤ 0.0438 and
+  e₂ ≤ k(64 + 8π)2^{−M} ≤ 0.0743 since 2^M ≥ 1200k; E|S| ≥ (k/2)^{1/2}. Lemma 6.3 (|T⁺ △ T⁻| ≤ 4(η(R+η))^{1/2}). Lemma 6.4 and
+  Proposition 6.5: see item 2. **Correct.**
+- **§7, Example S′.** Lemma 7.1: the script finds max |C⁺△C⁻|/η = 4.000 over 2·10⁵ random squares, so the bound is sharp and
+  never exceeded. Proposition 7.2: correct except the sign wording at line 616 (R1). The rest (thresholds 0.4419η^{1/2},
+  B̄(q,ℓ) ⊂ 3Q, 48kη_k ≤ 0.01μ₀(3Q ∩ U′_k), 28.2 and 40.4, failure via R_k = 1/(4η_k)) is right.
+- **§8.** Lemma 8.1: θ_m ∈ (0,1) via |W_{m∧τ}| < 4√n + 1. For (a), at most r indices remain and rd ≤ 1. For (b),
+  E[λ′X] ≥ 1 − (3 − 2/r)/4 ≥ ¼; Doob's inequality applies (Ee^{γW_n} = (cosh γ)^n), so p^{1/2} ≤ 0.026. Then
+  (1/512)·0.099·3.99 = 7.715·10⁻⁴ ≥ 7.7·10⁻⁴. Proposition 8.2: the summation by parts, Cauchy–Schwarz, E Σ d_m² ≤ ¼, and
+  E Σ(ΔR_m)² ≤ 2E Σ|d_m| ≤ √n, giving 1 + ½n^{1/4}. The sentence "The order n^{1/4} cannot be improved under the constraints of
+  Lemma 8.1" is justified, since Proposition 8.2's hypotheses are implied by those of Lemma 8.1. **Correct.**
+- **§9, Example R.** The amplitudes Λ_i = λ_i * ρ_{w_i} and the TV bound (9.1) are right. Lemma 9.1: main terms, errors
+  ≤ n2^{10−M}|J| ≤ |J|/16 (2^M ≥ 2^{14}n), node bound 6.7. Lemma 9.2: 31.712 ≤ 31.8, 18.657 ≤ 18.7, (iii) = 50.5.
+  Proposition 9.3: see item 8. **Correct.**
+- **§10, Example R′.** Proposition 10.1: see item 8 (case split r_*(a), inclusions (1) and (2), 105.0 and 123.7, C′_a, the 15n
+  direct bound). The closing remark ("We have not examined whether (W4)_a holds with A = a") is accurate. **Correct.**
+- **§11.** Proposition 11.1: the cube traces are exact (ι^{−1}(λQ̃) = λQ, or Q̃ is μ̃-null with all its pairings 0); the ball
+  traces satisfy ι^{−1}(λB̃) ⊃ λD, so (W3) passes upward and failures of (W3) and (W4)_a pass via centred balls. I enumerated
+  the nine non-implications from E1, S′, R and S and they match the list. The following remark (the validity of (W4)_a does not
+  transfer, since the trace pair has a ratio depending on h) is correct. **Correct.**
+- **Match with `constructor_A.md` and the audits.** The paper's statements and constants agree with the post-audit version
+  (fixes (a), (b), R-1 to R-3 incorporated: Lemma 5.4(b) with the vanishing rule; Lemma 9.2 for intervals; failure bound
+  1.9·10⁻³n^{1/4} − 1/16). The C_K = 4C claim (line 176) and the sign wording at line 616 are the paper's own text; neither
+  appears in the constructor files.
+- **Check script.** I copied `code/check_constants.py` to `/tmp/wb_audit2` and ran it with all thread-count environment variables set
+  to 1 under `taskset -c 0`: exit 0 in 3.7 s, output byte-identical to `code/check_constants.txt` (`diff` empty).
+- **Own numerics (evidence only).** `code_audit2/audit2_checks.py` (standard library, single-threaded, 0.3 s; output in
+  `code_audit2/audit2_checks.txt`; 16 KB in total) checks: the closed form of Lemma 4.3 against exact solution counting and exact
+  equispaced sampling (k ≤ 7); the crossing bound of Lemma 7.1 on random squares (max ratio 4.000); the geometry behind line
+  616 (the lower layer lies inside B_k, the upper one outside); the 2C-per-difference integral bound behind line 176; and the
+  arithmetic of the constants in §§4 and 6–10. Everything agrees.
 
 ## Duty 3 — wording versus status
 
-(in progress)
+- **Title.** NTV's remark concerns their general framework (any N, d, μ, K). "Mutually independent" in that sense (no
+  implication holds in general) is exactly what Theorem 1.1 proves. The first lines of the abstract restrict the examples to
+  ℝ², d = 1 and state the positive result for d > N−1, so the title does not overclaim. No change needed.
+- **Abstract**, sentence by sentence. The description of the four definitions is a paraphrase in the paper's notation, which
+  is fine. NTV's remark is rendered faithfully. "For every a > 1, each of the twelve implications … fails for suitable measures
+  μ on ℝ² with μ(B(x,r)) ≤ r and smooth kernels of dimension 1" is Theorem 1.1. "Five examples suffice" is Table 2. The
+  descriptions of E1 and of the other examples match §§4–10. "The violation grows like the fourth root of the number of scales,
+  and we show that the martingale quantity producing it cannot grow faster": the lower bound is Lemma 8.1(b) with Lemma 9.1,
+  the upper bound is Proposition 8.2, and the sentence is correctly scoped to the martingale quantity, not to all examples. The
+  last sentence is Theorem 1.2, including the line. **Accurate.**
+- **§1.1.** The novelty wording is "We have not found a comparison …" and "new as far as we can tell", which is the allowed
+  form. The citations are accurate (item 9), except the notation of the quotation (R3).
+- **§1.2.** "Here a is the fixed dilation … A is a free enlargement …" is accurate. After R3 it should say that A is NTV's Λ
+  (part of R3). "As in [NTV], the constants must not depend on ε" is acceptable (Duty 4).
+- **§1.3.** Theorem 1.1 is supported by Propositions 4.5, 6.5, 7.2, 9.3 and 10.1. **Table 1:** every "holds" entry carries the
+  A of the corresponding proposition (E1 with C = 0; S: 3 and 3a; S′: 3 and 3a; R: a; R′: 3a), and the violation sizes
+  (√n for E1, S and S′; n^{1/4} for R and R′) match the failure bounds. **Table 2:** I re-derived all twelve entries from
+  Table 1; they are correct and complete. The paragraph after the tables is correct: E1 depends on a and S, S′, R, R′ do not;
+  the failures hold for every (A, C); uniform L²-boundedness would give all four conditions with A = a, by Cauchy–Schwarz and
+  μ(Q) ≤ μ(aQ). Theorem 1.2 and the constants paragraph are correct (O2). The scope paragraph is correct: N ≥ 2 and d ≤ N−1 are
+  needed; d = 1 = N−1 is the boundary case; nine of the twelve non-implications hold in ℝ^N, N ≥ 3.
+- **§1.4.** The heuristic descriptions are consistent with the constructions. "By Proposition 8.2, this martingale quantity is
+  at most 1 + ½n^{1/4} under the constraint that keeps the pairs (aQ,Q) bounded" is exactly Proposition 8.2.
+- **Remarks.** Remark 2.2 is accurate (O5). Remark 8.3 is titled "Optimality, heuristic"; it says "within this mechanism" and
+  explicitly flags the general expectation as a heuristic that is "not formulated or proved in general". The remark after
+  Proposition 10.1 and the one after Proposition 11.1 state honestly what was not examined. The questions are formulated
+  correctly (item 10).
+- **Status consistency.** The paper claims nothing beyond what `STATUS.md` lists as verified or as "beyond" (items 2, 7, 8, 9
+  and 10 of which I have now checked). It makes no claim of computer verification ("Verification" is a subsection title for
+  proofs), and its constants are those verified. The one inconsistency is in `STATUS.md` itself: lines 6–7 call the quotation
+  verbatim and list "A ≥ 1" as a corrected OCR artefact. After R3 the paper owner should update that sentence (I do not edit
+  `STATUS.md`).
+- **No overclaiming found.**
 
 ## Duty 4 — citations and quotations
 
-(in progress)
+- **Quotation** (§1.1, lines 55–67): verbatim apart from Λ → A, see item 9 and R3. Location "§0.3.3 ('A priori boundedness',
+  last paragraphs, pp. 166–167 of the journal)" is correct; "on p. 155" is correct.
+- **[NTV, Theorem 0.3]** (line 54): "Let 1 < p < ∞. A Calderón–Zygmund operator T extends to a bounded operator on L^p(μ) if
+  and only if it is weakly bounded and T1, T*1 belong to BMO = BMO(μ)" (p. 155). The paper's paraphrase is accurate.
+- **[NTV, §0]** (line 79, "This is the definition of [NTV, §0]"). NTV (§0, p. 153): (i) |K(s,t)| ≤ C|s−t|^{−d}; (ii) there
+  exists α > 0 such that |K(s,t) − K(s₀,t)|, |K(t,s) − K(t,s₀)| ≤ C|s−s₀|^α/|t−s₀|^{d+α} whenever |t−s₀| ≥ 2|s−s₀|. That is,
+  NTV bound each difference separately and allow any α > 0, whereas (1.2) bounds the sum and takes α ∈ (0,1]. The two are
+  equivalent up to a factor 2 in the constant and replacing α by min(α,1), so the attribution is fair. Optional precision O4.
+- **Cubes and balls in [NTV]** (lines 94, 179): "A cube in ℝ^N is an object obtained from the standard cube [0,1)^N by dilations
+  and shifts" and "B(x₀,r) the open ball" (notation list, pp. 152–153); λQ is the dilation about the centre. Correct.
+- **"As in [NTV], the constants must not depend on ε"** (line 92): NTV formulate weak boundedness "for the regularized operators
+  T_ε (or T_{r,ε})" within a theory of uniform bounds in ε. The interpretation is the natural one and is the one fixed in
+  `NOTE.md`. Acceptable.
+- **Two-sided truncations.** NTV (p. 166) define T_{r,ε} with ε < |x−y| < r; the paper (Lemma 2.1) uses ε < |x−y| ≤ r. The
+  paper states its own definition. With NTV's strict inequality the equivalence in Lemma 2.1 holds as well (P_ε minus the
+  monotone limit of P_{r′}, r′ ↑ r, by dominated convergence). No change needed.
+- **[Zy, Chapter V]** (line 262): Chapter V ("Special trigonometric series") contains the sections on lacunary series and
+  Rademacher series. It is cited only as background ("a variant of the classical estimates"), so no hypotheses are involved.
+- **[Du, §4.4]** (line 663): in the 5th edition, §4.4 is "Doob's inequality, convergence in L^p, p > 1" (Theorem 4.4.2: for a
+  submartingale X_m and λ > 0, λP(max_{m≤n} X_m⁺ ≥ λ) ≤ EX_n⁺). It is applied to the non-negative submartingale e^{γW_m}, where
+  W_m is a sum of independent fair signs, so Ee^{γW_n} = (cosh γ)^n exactly. The hypotheses are met.
+- **Bibliographic data** (Crossref API, zbMATH API, publisher pages, all checked 2026-12-07):
+  NTV03: Acta Math. 190 (2003), no. 2, 151–239, doi:10.1007/BF02392690. Correct.
+  NTV97: Crossref has no title and gives first page 703 only; zbMATH (Zbl 0889.42013) gives "Cauchy integral and Calderón-Zygmund
+  operators on nonhomogeneous spaces", Int. Math. Res. Not. 1997, no. 15, 703–726. Correct.
+  To01: Adv. Math. 164 (2001), no. 1, 57–116, doi:10.1006/aima.2001.2011. Correct.
+  HM: J. Geom. Anal. 22 (2012), no. 4, 1071–1107 (online 2011), doi:10.1007/s12220-011-9230-z. Correct.
+  To14: Progress in Mathematics 307, Birkhäuser Cham, 2014 (hardcover 7 January 2014, eBook December 2013),
+  doi:10.1007/978-3-319-00596-6. Correct.
+  Du: R. Durrett, Probability: Theory and Examples, 5th ed., CUP 2019 (Crossref doi:10.1017/9781108591034, edition 5); the
+  series number 49 is standard. Correct.
+  Zy: Trigonometric Series, 3rd ed., CUP (Crossref doi:10.1017/CBO9781316036587, edition 3; Crossref gives the online date
+  2003, while the printed Cambridge Mathematical Library edition is dated 2002). Acceptable.
+- Every bibliography item is cited; every citation resolves.
 
 ## Duty 5 — build and writing rules
 
-(in progress)
+- Build: I copied `main.tex` (the only source file) to `/tmp/wb_audit2/build` and ran `pdflatex -interaction=nonstopmode` three
+  times. Every pass exited 0. The final log has no LaTeX or package warnings, no undefined references or citations, no "Rerun"
+  request, and no overfull or underfull boxes. Output: 21 pages, letter size, all fonts embedded (`pdffonts`).
+- Committed PDF matches the source: the text extracted with `pdftotext -layout` from the committed `main.pdf` and from the
+  rebuilt PDF is identical. The md5 sums differ only because of timestamps. `main.tex` still has md5
+  15089015a82c6b89efa5f02d0744bd23 at the end of the audit.
+- Metadata (committed and rebuilt): Title = paper title, Author = "Curated by Paata Ivanisvili", Creator and Producer empty.
+- Author line: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; it renders exactly as "Curated by Paata Ivanisvili" on
+  p. 1 and in the even-page running heads. No affiliation, address or e-mail.
+- Last line before the bibliography: line 875, the prescribed acknowledgment sentence, verbatim, directly under
+  `\subsection*{Acknowledgments}`. It is followed only by a blank line and `\begin{thebibliography}`.
+- Names: a case-insensitive search of `main.tex` and of the PDF text for company, AI-lab, product and agent names (and "agent",
+  "LLM", ".com", etc.) finds them only in the acknowledgment line. The other hits are publisher names in bibliographic data
+  (Cambridge University Press, Birkhäuser/Springer) and a false positive ("Cambridge Mathematical Library"). This complies
+  with the rule.
 
 ## Verdict
 
-(pending)
+**PASS WITH MINOR REVISIONS.**
+
+The mathematics is correct. Theorems 1.1 and 1.2 and every proof in §§2–11 check out as written. The blind items come out as
+follows: item 2 VALID WITH FIXES (wording, R1); item 7 VALID; item 8 VALID; item 9 VALID WITH FIXES (quotation notation,
+R3); item 10 VALID as formulated. The build, metadata, author line, acknowledgment line and names all comply. Three local
+corrections are required. None of them affects a result.
+
+### Required changes
+
+- **R1** (main.tex line 616, proof of Proposition 7.2, "Failure of (W3) and (W4)_a"). Replace
+  `$|p_k+te\mp\eta_ke^\perp-c_k|^2=t^2+(R_k\mp\eta_k)^2$`
+  by
+  `$|p_k+te\pm\eta_ke^\perp-c_k|^2=t^2+(R_k\pm\eta_k)^2$`
+  and leave the rest of the sentence unchanged. With `\mp`, "the lower sign" is +, the upper layer, which lies outside B_k, so
+  the sentence currently asserts the opposite of what is meant. With `\pm`, "lower sign" means −, the lower layer, which lies
+  inside B_k.
+- **R2** (main.tex line 176). The value C_K = 4C is true, but the given argument proves only 8C for the sum in (1.2). Replace
+  the sentence
+  `Then \eqref{eq:CZ} holds with $d=1$, $\alpha=1$ and $C_K=4C$: if $|x-y|\ge2|x-x'|$, every point $z$ of the segment $[x,x']$ satisfies $|z-y|\ge|x-y|-|x-x'|\ge|x-y|/2$, and the mean value theorem gives $|K(x,y)-K(x',y)|\le4C|x-x'|/|x-y|^2$, and in the same way $|K(y,x)-K(y,x')|\le4C|x-x'|/|x-y|^2$.`
+  by
+  `Then \eqref{eq:CZ} holds with $d=1$, $\alpha=1$ and $C_K=4C$: if $|x-y|\ge2|x-x'|$, the point $z_s:=x+s(x'-x)/|x'-x|$, $0\le s\le|x-x'|$, satisfies $|z_s-y|\ge|x-y|-s$, so integrating the gradient bound along $[x,x']$ gives $|K(x,y)-K(x',y)|\le C\int_0^{|x-x'|}(|x-y|-s)^{-2}\dd s=\frac{C|x-x'|}{|x-y|(|x-y|-|x-x'|)}\le\frac{2C|x-x'|}{|x-y|^2}$, and in the same way $|K(y,x)-K(y,x')|\le2C|x-x'|/|x-y|^2$.`
+  A minimal alternative: replace `$C_K=4C$` by `$C_K=8C$` and keep the rest. No other line uses the value.
+- **R3** (main.tex lines 56, 58, 62, the NTV quotation, and line 92). NTV write Λ, not A. In the quotation replace
+  `there exist $A\ge1$, $C<\infty$` by `there exist $\Lambda\ge1$, $C<\infty$` (line 56),
+  `|\langle T\chi_Q,\chi_Q\rangle|\le C\mu(AQ)` by `|\langle T\chi_Q,\chi_Q\rangle|\le C\mu(\Lambda Q)` (line 58), and
+  `|\langle T\chi_{Q'},\chi_Q\rangle|\le C\mu(AQ),\qquad|\langle T\chi_Q,\chi_{Q'}\rangle|\le C\mu(AQ').` by
+  `|\langle T\chi_{Q'},\chi_Q\rangle|\le C\mu(\Lambda Q),\qquad|\langle T\chi_Q,\chi_{Q'}\rangle|\le C\mu(\Lambda Q').` (line 62).
+  In line 92 replace `while $A$ is a free enlargement of the right-hand sides,` by
+  `while $A$ (denoted $\Lambda$ in \cite{NTV}) is a free enlargement of the right-hand sides,`.
+  (Then update the sentence in `STATUS.md`, lines 6–7, that lists "A ≥ 1" as an OCR correction; that file is the paper
+  owner's.)
+
+### Optional changes
+
+- **O1** (Proposition 6.5, (W4)_a). Applying Lemma 6.4 to aB when R < η^{1/2}/4 ≤ aR gives the constant 48.4 for every a > 1
+  in place of max(48.4, 4.01 + (1+a)/750). This is cosmetic.
+- **O2** (§1.3 constants paragraph and the proof of Theorem 1.2). Each of the two pairings is at most C_KC₀(2Nμ(Q) +
+  μ(aQ∖Q)) ≤ 2NC_KC₀μ(aQ) (for balls C_KC₀μ(aB)), so C + 2NC_KC₀ and C + C_KC₀ suffice. The stated constants are valid.
+- **O3** (Question 11.4, last sentence). Sharper wording: "By Proposition 8.2, the martingale quantity of §8 is O(n^{1/4})
+  under constraint (a), so such an example would need a different mechanism."
+- **O4** (line 79). "This is the definition of \cite[\S0]{NTV}, where the two differences are bounded separately and any
+  $\alpha>0$ is allowed; the two versions agree up to the constant."
+- **O5** (Remark 2.2). In the list of facts used in the proofs of the conditions that hold, also mention the chord-length
+  estimates (Lemmas 6.3 and 6.4 and the inclusions in the proof of Proposition 10.1), which hold equally for open balls.

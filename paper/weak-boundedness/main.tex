@@ -53,13 +53,13 @@ In their paper on the $Tb$ theorem on non-homogeneous spaces, Nazarov, Treil and
 \subsection{The question}\label{sec:question}
 Let $\mu$ be a positive Borel measure on $\R^N$ with $\mu(B(x,r))\le r^d$ for all balls, and let $K$ be a Calder\'on--Zygmund kernel of dimension $d$. In \cite{NTV} Nazarov, Treil and Volberg develop the $T1$ and $Tb$ theorems for such non-homogeneous spaces (see also \cite{NTV97,To01}, and \cite{To14} for an account of the theory). Their $T1$ theorem \cite[Theorem~0.3]{NTV} characterises the boundedness of $T$ by the conditions $T1,T^*1\in BMO$ together with \emph{weak boundedness}, and they note on p.~155 that, besides the simplest definition of weak boundedness, there are ``alternative definitions (not equivalent) that would also work''. The operator $T$ is interpreted through its truncations $T_\eps$, and in \S0.3.3 (``A priori boundedness'', last paragraphs, pp.~166--167 of the journal) they write:
 \begin{quote}
-There are several possible definitions of weak boundedness for the regularized operators $T_\eps$ (or $T_{r,\eps}$). The simplest is to call the operator $T$ weakly bounded if there exist $A\ge1$, $C<\infty$ such that
+There are several possible definitions of weak boundedness for the regularized operators $T_\eps$ (or $T_{r,\eps}$). The simplest is to call the operator $T$ weakly bounded if there exist $\Lambda\ge1$, $C<\infty$ such that
 \[
-|\langle T\chi_Q,\chi_Q\rangle|\le C\mu(AQ)
+|\langle T\chi_Q,\chi_Q\rangle|\le C\mu(\Lambda Q)
 \]
 for any cube $Q$. Another possibility is to consider the cube $Q':=aQ$ (for some fixed $a>1$) and require that
 \[
-|\langle T\chi_{Q'},\chi_Q\rangle|\le C\mu(AQ),\qquad|\langle T\chi_Q,\chi_{Q'}\rangle|\le C\mu(AQ').
+|\langle T\chi_{Q'},\chi_Q\rangle|\le C\mu(\Lambda Q),\qquad|\langle T\chi_Q,\chi_{Q'}\rangle|\le C\mu(\Lambda Q').
 \]
 One can also replace cubes by balls, to obtain two more definitions.
 
@@ -76,7 +76,11 @@ where $B(x,r)$ is the open ball; by continuity from above \eqref{eq:growth} also
 \begin{equation}\label{eq:CZ}
 |K(x,y)|\le\frac{C_K}{|x-y|^{d}},\qquad|K(x,y)-K(x',y)|+|K(y,x)-K(y,x')|\le C_K\frac{|x-x'|^{\alpha}}{|x-y|^{d+\alpha}}\quad\text{if }|x-y|\ge2|x-x'|.
 \end{equation}
-This is the definition of \cite[\S0]{NTV}. The truncated operators are $T_\eps f(x)=\int_{|x-y|>\eps}K(x,y)f(y)\dd\mu(y)$, $\eps>0$. For bounded Borel sets $E,F\subset\R^N$ we write
+This is the definition of \cite[\S0]{NTV}, where the two differences are bounded separately and any $\alpha>0$ is allowed; the two versions agree up to the constant. For $\eps>0$ the truncated operators are
+\[
+T_\eps f(x)=\int_{|x-y|>\eps}K(x,y)f(y)\dd\mu(y).
+\]
+For bounded Borel sets $E,F\subset\R^N$ we write
 \begin{equation}\label{eq:pairing}
 P_\eps(E,F):=\langle T_\eps\chi_E,\chi_F\rangle=\int_F\int_E\one_{\{|x-y|>\eps\}}K(x,y)\dd\mu(y)\dd\mu(x),\qquad\Phi_\eps(E):=P_\eps(E,E).
 \end{equation}
@@ -89,7 +93,7 @@ A \emph{cube} is a closed axis-parallel cube $Q=c+[-\ell/2,\ell/2]^N$ with $\ell
 \item[\W3] $|\Phi_\eps(B)|\le C\mu(AB)$;
 \item[\Wa4] $|P_\eps(aB,B)|\le C\mu(AB)$ and $|P_\eps(B,aB)|\le C\mu(A\,aB)$.
 \end{itemize}
-Here $a$ is the fixed dilation that defines the ``neighbouring'' set $aQ$ or $aB$, while $A$ is a free enlargement of the right-hand sides, needed because $\mu$ need not be doubling, and $C$ is free. As in \cite{NTV}, the constants must not depend on the truncation parameter~$\eps$. The two-sided truncations $T_{r,\eps}$ give the same four conditions (Lemma~\ref{lem:basic}).
+Here $a$ is the fixed dilation that defines the ``neighbouring'' set $aQ$ or $aB$, while $A$ (denoted $\Lambda$ in \cite{NTV}) is a free enlargement of the right-hand sides, needed because $\mu$ need not be doubling, and $C$ is free. As in \cite{NTV}, the constants must not depend on the truncation parameter~$\eps$. The two-sided truncations $T_{r,\eps}$ give the same four conditions (Lemma~\ref{lem:basic}).
 
 Cubes are axis-parallel, as in \cite{NTV}, where a cube is obtained from $[0,1)^N$ by dilations and translations. One of our examples (Example~S$'$) uses this; see Remark~\ref{rem:conventions} for this and for open or half-open cubes and open balls.
 
@@ -173,10 +177,10 @@ All kernels below are $C^\infty$ off the diagonal and satisfy
 \begin{equation}\label{eq:gradbound}
 |K(x,y)|\le\frac{C}{|x-y|},\qquad|\nabla_xK(x,y)|+|\nabla_yK(x,y)|\le\frac{C}{|x-y|^2}\qquad(x\ne y).
 \end{equation}
-Then \eqref{eq:CZ} holds with $d=1$, $\alpha=1$ and $C_K=4C$: if $|x-y|\ge2|x-x'|$, every point $z$ of the segment $[x,x']$ satisfies $|z-y|\ge|x-y|-|x-x'|\ge|x-y|/2$, and the mean value theorem gives $|K(x,y)-K(x',y)|\le4C|x-x'|/|x-y|^2$, and in the same way $|K(y,x)-K(y,x')|\le4C|x-x'|/|x-y|^2$.
+Then \eqref{eq:CZ} holds with $d=1$, $\alpha=1$ and $C_K=4C$: if $|x-y|\ge2|x-x'|$, the point $z_s:=x+s(x'-x)/|x'-x|$, $0\le s\le|x-x'|$, satisfies $|z_s-y|\ge|x-y|-s$, so integrating the gradient bound along $[x,x']$ gives $|K(x,y)-K(x',y)|\le C\int_0^{|x-x'|}(|x-y|-s)^{-2}\dd s=\frac{C|x-x'|}{|x-y|(|x-y|-|x-x'|)}\le\frac{2C|x-x'|}{|x-y|^2}$, and in the same way $|K(y,x)-K(y,x')|\le2C|x-x'|/|x-y|^2$.
 
 \begin{remark}[Conventions]\label{rem:conventions}
-In \cite{NTV} cubes are half-open, $B(x,r)$ denotes the open ball, and the balls of the weak boundedness conditions are not specified further. We use closed cubes and closed balls. The constructions below are insensitive to this choice. In the proofs of the failing conditions, the cubes and balls used contain or miss the relevant segments with room to spare, so their open or half-open versions differ from them by $\mu$-null sets. In the proofs of the conditions that hold, only the following facts are used: a cube or a ball meets each segment of the support of $\mu$ in a segment, cubes satisfy the crossing bound of Lemma~\ref{lem:crossing}, and for Example~E1 antisymmetry, which applies to all sets; these facts hold for open and half-open cubes and for open balls. In Theorem~\ref{thm:positive} hyperplanes and spheres are $\mu$-null when $d>N-1$ (step (iii) of the proof of Lemma~\ref{lem:separated}), so open and closed versions agree up to null sets. On the other hand, axis-parallelism is used in Example~S$'$: a square rotated by $45^\circ$ can have a face between the two diagonal layers along a whole unit length, and then \W1 fails exactly as \W3 does. Examples E1 and S do not depend on the orientation of the cubes.
+In \cite{NTV} cubes are half-open, $B(x,r)$ denotes the open ball, and the balls of the weak boundedness conditions are not specified further. We use closed cubes and closed balls. The constructions below are insensitive to this choice. In the proofs of the failing conditions, the cubes and balls used contain or miss the relevant segments with room to spare, so their open or half-open versions differ from them by $\mu$-null sets. In the proofs of the conditions that hold, besides elementary inclusions such as $\overline B(q,\ell)\subset3Q$ for $q\in Q$ and chord-length estimates (Lemmas~\ref{lem:chord} and~\ref{lem:normS} and the inclusions in the proof of Proposition~\ref{prop:Rp}), which hold verbatim for the open and half-open versions, only the following facts are used: a cube or a ball meets each segment of the support of $\mu$ in a segment, cubes satisfy the crossing bound of Lemma~\ref{lem:crossing}, and for Example~E1 antisymmetry, which applies to all sets; these facts hold for open and half-open cubes and for open balls. In Theorem~\ref{thm:positive} hyperplanes and spheres are $\mu$-null when $d>N-1$ (step (iii) of the proof of Lemma~\ref{lem:separated}), so open and closed versions agree up to null sets. On the other hand, axis-parallelism is used in Example~S$'$: a square rotated by $45^\circ$ can have a face between the two diagonal layers along a whole unit length, and then \W1 fails exactly as \W3 does. If cubes of all orientations are admitted, Examples E1, S and R$'$ remain valid without change: the conditions claimed to hold concern all sets (E1) or balls (S, R$'$), and the failing cube conditions of E1 and S are witnessed by axis-parallel squares.
 \end{remark}
 
 \section{Equivalences for \texorpdfstring{$d>N-1$}{d>N-1}}\label{sec:positive}
@@ -259,7 +263,7 @@ If $\rho\ge2$, then $h(\sqrt{s^2+\rho^2})=0$ for all $s$. Always $|\gamma(\rho)|
 \end{proof}
 
 \subsection{A lacunary sum}
-The following computation is a variant of the classical estimates for lacunary series \cite[Chapter~V]{Zy}.
+The following computation is a variant of the classical estimates for lacunary series \cite[Chapter~V, \S6]{Zy}.
 
 \begin{lemma}\label{lem:lacunary}
 Let $i_0\ge0$ and $k\ge1$ be integers and $F(t):=\sum_{i=i_0}^{i_0+k-1}\sin(2\pi2^it)$. Then $\int_0^1F=0$, $\int_0^1F^2=k/2$, $\int_0^1F^4\le3k^2/4$ and $\int_0^1|F|\ge(k/6)^{1/2}$.
@@ -446,7 +450,7 @@ P_\eps^\beta(E,F):=\int_F\int_E\one_{\{|x-y|>\eps\}}K_\beta(x,y)\dd\mu_\beta(y)\
 \end{lemma}
 
 \begin{proof}
-Write $r:=|x-y|=((t-u)^2+4\eta^2)^{1/2}$. Since $\zeta(\pm\eta)=1$, $K_\beta(x,y)=\sum_i2^{Mi}[\Lambda_ic_i(t)+\Lambda_ic_i(u)]g(2^{Mi}r)$, and $D=\one_{\{r>\eps\}}(K_\beta(x,y)-K_1(t,u))+(\one_{\{r>\eps\}}-\one_{\{|t-u|>\eps\}})K_1(t,u)$. First, $0\le r-|t-u|\le2\eta$, so the $i$-th term of $K_\beta(x,y)-K_1(t,u)$ is at most $2^{Mi}\cdot2\|g'\|_\infty2^{Mi}\cdot2\eta$, and it vanishes unless $|t-u|<\frac{15}82^{-Mi}$. Integrating in $u$ over an interval of length $\frac{15}42^{-Mi}$ and summing, $\int|K_\beta-K_1|\dd u\le15\|g'\|_\infty\eta\sum_{i\le n}2^{Mi}\le15.3\|g'\|_\infty2^{-Mn}$. Second, the other difference is non-zero only if $|t-u|\le\eps<r$. Then $K_1(t,u)\ne0$ forces $\frac582^{-Mi}<|t-u|<\frac{15}82^{-Mi}$ for some $i$, so $|t-u|>\frac582^{-Mn}>2\eta$ and $\eps>|t-u|\ge\frac582^{-Mn}$; moreover $|K_1(t,u)|\le2\cdot2^{Mi}<\frac{15}4|t-u|^{-1}\le7.5\,\eps^{-1}$, because $|t-u|>(\eps^2-4\eta^2)^{1/2}\ge\eps/2$. For fixed $t$ the set of such $u$ has measure at most $2(\eps-(\eps^2-4\eta^2)^{1/2})\le8\eta^2/\eps$. So this part contributes at most $60\eta^2\eps^{-2}\le60\cdot\frac{64}{25}2^{-2Mn}\le2^{-Mn}$, since $2^{Mn}\ge2^{18}$. The bounds are symmetric in $t$ and $u$, which proves the first claim.
+Write $r:=|x-y|=((t-u)^2+4\eta^2)^{1/2}$. Since $\zeta(\pm\eta)=1$, $K_\beta(x,y)=\sum_i2^{Mi}[\Lambda_i(t)c_i(t)+\Lambda_i(u)c_i(u)]g(2^{Mi}r)$, and $D=\one_{\{r>\eps\}}(K_\beta(x,y)-K_1(t,u))+(\one_{\{r>\eps\}}-\one_{\{|t-u|>\eps\}})K_1(t,u)$. First, $0\le r-|t-u|\le2\eta$, so the $i$-th term of $K_\beta(x,y)-K_1(t,u)$ is at most $2^{Mi}\cdot2\|g'\|_\infty2^{Mi}\cdot2\eta$, and it vanishes unless $|t-u|<\frac{15}82^{-Mi}$. Integrating in $u$ over an interval of length $\frac{15}42^{-Mi}$ and summing, $\int|K_\beta-K_1|\dd u\le15\|g'\|_\infty\eta\sum_{i\le n}2^{Mi}\le15.3\|g'\|_\infty2^{-Mn}$. Second, the other difference is non-zero only if $|t-u|\le\eps<r$. Then $K_1(t,u)\ne0$ forces $\frac582^{-Mi}<|t-u|<\frac{15}82^{-Mi}$ for some $i$, so $|t-u|>\frac582^{-Mn}>2\eta$ and $\eps>|t-u|\ge\frac582^{-Mn}$; moreover $|K_1(t,u)|\le2\cdot2^{Mi}<\frac{15}4|t-u|^{-1}\le7.5\,\eps^{-1}$, because $|t-u|>(\eps^2-4\eta^2)^{1/2}\ge\eps/2$. For fixed $t$ the set of such $u$ has measure at most $2(\eps-(\eps^2-4\eta^2)^{1/2})\le8\eta^2/\eps$. So this part contributes at most $60\eta^2\eps^{-2}\le60\cdot\frac{64}{25}2^{-2Mn}\le2^{-Mn}$, since $2^{Mn}\ge2^{18}$. The bounds are symmetric in $t$ and $u$, which proves the first claim.
 
 For \eqref{eq:reduction}, split $P_\eps^\beta(E,F)$ into the four parts in which $x$ and $y$ run over prescribed layers:
 \[
@@ -557,7 +561,7 @@ In Example~S, for every $a>1$, \W3 holds with $A=3$ and \Wa4 holds with $A=3a$, 
 \begin{proof}
 By Lemma~\ref{lem:basic}(d) we may work with $\mu_0$. By Lemma~\ref{lem:Sbasic}, $P_\eps(E,F)=\sum_k\bigl(\Gamma_k^\eps(f_E,f_F)+\mathrm{err}_k\bigr)$, where $\Gamma_k^\eps$ is the form of the block $\beta_k$, $f_E=f_E^{\beta_k}$, and $|\mathrm{err}_k|\le2^{-28}\min(\mu_{\beta_k}(E),\mu_{\beta_k}(F))$ by \eqref{eq:deltasmall}.
 
-\emph{Failure of \W1 and \Wa2.} Fix $A\ge1$ and let $k\ge A+2$ be odd and so large that $\eta_k\le(a-1)/2$. Let $Q_k:=[-\frac12,\frac12]\times[Y_k-1,Y_k]$. Then $Q_k$ contains the lower layer of $\beta_k$, misses the upper layer, and meets the spine $V_k$ in one point; $AQ_k$ meets no $U_j$ with $j\ne k$, because the gaps computed above exceed $A$. So $f^{\beta_k}_{Q_k}=\one_{G_k}$, $f^{\beta_j}_{Q_k}=0$ for $j\ne k$, and $\mu_0(AQ_k)\le1+A$. The square $aQ_k$ contains both layers of $\beta_k$, because $Y_k+\eta_k\le Y_k-\frac12+\frac a2$; so $f^{\beta_k}_{aQ_k}=\one_I$. For $0<\eps\le\frac582^{-M_kk}$ all scales are untruncated and Lemma~\ref{lem:mainS} gives
+\emph{Failure of \W1 and \Wa2.} Fix $A\ge1$ and let $k\ge A+2$ be odd and so large that $\eta_k<(a-1)/2$. Let $Q_k:=[-\frac12,\frac12]\times[Y_k-1,Y_k]$. Then $Q_k$ contains the lower layer of $\beta_k$, misses the upper layer, and meets the spine $V_k$ in one point; $AQ_k$ meets no $U_j$ with $j\ne k$, because the gaps computed above exceed $A$. So $f^{\beta_k}_{Q_k}=\one_{G_k}$, $f^{\beta_j}_{Q_k}=0$ for $j\ne k$, and $\mu_0(AQ_k)\le1+A$. The square $aQ_k$ contains both layers of $\beta_k$, because $Y_k+\eta_k<Y_k-\frac12+\frac a2$; so $f^{\beta_k}_{aQ_k}=\one_I$. For $0<\eps\le\frac582^{-M_kk}$ all scales are untruncated and Lemma~\ref{lem:mainS} gives
 \[
 \Phi_\eps(Q_k)\ge\tfrac{\sqrt2}\pi\sqrt k-0.08,\qquad P_\eps(aQ_k,Q_k)\ge\tfrac{\sqrt2}\pi\sqrt k-0.06.
 \]
@@ -597,9 +601,9 @@ Let $Q$ be an axis-parallel closed square, $k\ge3$ odd, and $C^\pm:=\{t\in\R:p_k
 \end{lemma}
 
 \begin{proof}
-Let $Q=[\alpha,\alpha+\ell]\times[Y_k'+\beta,Y_k'+\beta+\ell]$. Since $p_k+te+\sigma\eta e^\perp=\bigl((t-\sigma\eta)/\sqrt2,\,Y_k'+(t+\sigma\eta)/\sqrt2\bigr)$ for $\sigma\in\{\pm1\}$ and $\eta=\eta_k$, we get $C^\sigma=[u_\sigma,v_\sigma]$ (empty if $u_\sigma>v_\sigma$) with
+Let $Q=[\xi,\xi+\ell]\times[Y_k'+\upsilon,Y_k'+\upsilon+\ell]$. Since $p_k+te+\sigma\eta e^\perp=\bigl((t-\sigma\eta)/\sqrt2,\,Y_k'+(t+\sigma\eta)/\sqrt2\bigr)$ for $\sigma\in\{\pm1\}$ and $\eta=\eta_k$, we get $C^\sigma=[u_\sigma,v_\sigma]$ (empty if $u_\sigma>v_\sigma$) with
 \[
-u_\sigma=\max\bigl(\sqrt2\alpha+\sigma\eta,\ \sqrt2\beta-\sigma\eta\bigr),\qquad v_\sigma=\min\bigl(\sqrt2(\alpha+\ell)+\sigma\eta,\ \sqrt2(\beta+\ell)-\sigma\eta\bigr).
+u_\sigma=\max\bigl(\sqrt2\xi+\sigma\eta,\ \sqrt2\upsilon-\sigma\eta\bigr),\qquad v_\sigma=\min\bigl(\sqrt2(\xi+\ell)+\sigma\eta,\ \sqrt2(\upsilon+\ell)-\sigma\eta\bigr).
 \]
 Hence $|u_+-u_-|\le2\eta$ and $|v_+-v_-|\le2\eta$. If both intervals are non-empty, $|C^+\triangle C^-|\le|u_+-u_-|+|v_+-v_-|\le4\eta$. If $C^\sigma=\emptyset$, then $|C^{-\sigma}|=(v_{-\sigma}-u_{-\sigma})_+\le(v_\sigma-u_\sigma+4\eta)_+\le4\eta$.
 \end{proof}
@@ -613,7 +617,7 @@ In Example~S$'$, for every $a>1$, \W1 holds with $A=3$ and \Wa2 holds with $A=3a
 \begin{proof}
 We work with $\mu_0$. By Lemma~\ref{lem:blockgrowth} and \eqref{eq:deltasmall}, $P_\eps(E,F)=\sum_k(\Gamma_k^\eps(f_E,f_F)+\mathrm{err}_k)$, where now $\Gamma_k^\eps$ and $f_E=f_E^{\beta'_k}$ refer to $\beta_k'$, and $|\mathrm{err}_k|$ is at most $2^{-28}$ times the smaller of $\mu_{\beta'_k}(E)$ and $\mu_{\beta'_k}(F)$.
 
-\emph{Failure of \W3 and \Wa4.} Fix $A\ge1$. Let $R_k:=1/(4\eta_k)$, $c_k:=p_k-R_ke^\perp$ and $B_k:=\overline B(c_k,R_k)$. For $|t|\le\frac12$ we have $|p_k+te\mp\eta_ke^\perp-c_k|^2=t^2+(R_k\mp\eta_k)^2$, which is at most $R_k^2$ for the lower sign, because $t^2\le\frac14<2R_k\eta_k-\eta_k^2$, and larger than $R_k^2$ for the upper sign. So $B_k$ contains the lower layer of $\beta_k'$ and misses the upper one. The disc $aB_k$ contains both layers as soon as $(a^2-1)R_k^2\ge\frac34+\eta_k^2$. The line of $\beta'_{k-2}$ lies on the same side as $c_k$, at distance $(k-2)/(\sqrt2\eta_k)$ from the line of $\beta'_k$, and the lines of $\beta'_j$, $j>k$, lie on the other side; the layers of $\beta_j'$ lie within distance $\eta_j$ of its line. Hence $A\,aB_k$ meets no block other than $\beta_k'$ as soon as $(k-2)/(\sqrt2\eta_k)-1>(1+Aa)R_k$, that is, for all large $k$. For such $k$ we have $f^{\beta_k'}_{B_k}=\one_{G_k}$, $f^{\beta_k'}_{aB_k}=\one_I$, all other projected densities vanish, and $\mu_0(AB_k)\le\mu_0(A\,aB_k)\le1$. For $0<\eps\le\frac582^{-M_kk}$, Lemma~\ref{lem:mainS} gives $\Phi_\eps(B_k)\ge\frac{\sqrt2}\pi\sqrt k-0.08$ and $P_\eps(aB_k,B_k)\ge\frac{\sqrt2}\pi\sqrt k-0.06$. So \W3 and \Wa4 fail for every $C$.
+\emph{Failure of \W3 and \Wa4.} Fix $A\ge1$. Let $R_k:=1/(4\eta_k)$, $c_k:=p_k-R_ke^\perp$ and $B_k:=\overline B(c_k,R_k)$. For $|t|\le\frac12$ we have $|p_k+te\pm\eta_ke^\perp-c_k|^2=t^2+(R_k\pm\eta_k)^2$, which is at most $R_k^2$ for the lower sign, because $t^2\le\frac14<2R_k\eta_k-\eta_k^2$, and larger than $R_k^2$ for the upper sign. So $B_k$ contains the lower layer of $\beta_k'$ and misses the upper one. The disc $aB_k$ contains both layers as soon as $(a^2-1)R_k^2\ge\frac34+\eta_k^2$. The line of $\beta'_{k-2}$ lies on the same side as $c_k$, at distance $(k-2)/(\sqrt2\eta_k)$ from the line of $\beta'_k$, and the lines of $\beta'_j$, $j>k$, lie on the other side; the layers of $\beta_j'$ lie within distance $\eta_j$ of its line. Hence $A\,aB_k$ meets no block other than $\beta_k'$ as soon as $(k-2)/(\sqrt2\eta_k)-1>(1+Aa)R_k$, that is, for all large $k$. For such $k$ we have $f^{\beta_k'}_{B_k}=\one_{G_k}$, $f^{\beta_k'}_{aB_k}=\one_I$, all other projected densities vanish, and $\mu_0(AB_k)\le\mu_0(A\,aB_k)\le1$. For $0<\eps\le\frac582^{-M_kk}$, Lemma~\ref{lem:mainS} gives $\Phi_\eps(B_k)\ge\frac{\sqrt2}\pi\sqrt k-0.08$ and $P_\eps(aB_k,B_k)\ge\frac{\sqrt2}\pi\sqrt k-0.06$. So \W3 and \Wa4 fail for every $C$.
 
 \emph{\W1 with $A=3$.} Let $Q$ be a closed square of side $\ell$, $\eps>0$, and fix $k$ with $f_Q:=f_Q^{\beta'_k}\ne0$; so $Q$ contains a point $q=p_k+t_0e\pm\eta_ke^\perp$ with $t_0\in I$. If $\sqrt2\ell\le\frac582^{-M_kk}$, then all pairs of points of $Q$ are at distance at most $\frac582^{-M_kk}$ and the contribution of $\beta_k'$ vanishes. Otherwise $\ell>0.44\,\eta_k^{1/2}$. Since $q\in Q$, $\overline B(q,\ell)\subset3Q$, and $\overline B(q,\ell)$ contains the points $p_k+te\pm\eta_ke^\perp$ with $|t-t_0|\le\ell-2\eta_k$; by \eqref{eq:twolayers},
 \begin{equation}\label{eq:normSp}
@@ -713,7 +717,7 @@ Let $\beta_n$ be the block with $p=(0,Y_n)$, $e=(1,0)$, $M=M_n$, $n$ scales, amp
 \[
 \mu_0:=\sum_{n\ge2^{10}}\mu_{\beta_n},\qquad\mu:=\mu_0/4,\qquad K:=\sum_{n\ge2^{10}}K_{\beta_n},\qquad U_n:=[-1,1]\times[Y_n-1,Y_n+1].
 \]
-The lines $\R\times\{Y_n\}$ are at mutual distance at least $20n+10$. By Lemmas~\ref{lem:blockkernel} and~\ref{lem:blockgrowth}, $K$ is symmetric, $C^\infty$ off the diagonal and satisfies \eqref{eq:gradbound}, $\mu$ satisfies \eqref{eq:growth} with $d=1$, and $P_\eps(E,F)=\sum_n(\Gamma_n^\eps(f_E,f_F)+\mathrm{err}_n)$ with $|\mathrm{err}_n|\le2^{-28}\min(\mu_{\beta_n}(E),\mu_{\beta_n}(F))$, where $\Gamma_n^\eps$ is the form of $\beta_n$ and $f_E=f_E^{\beta_n}$. If $E$ and $F$ meet only one layer of $\beta_n$, then $\mathrm{err}_n=0$, by Lemma~\ref{lem:blockkernel}(c).
+The lines $\R\times\{Y_n\}$ are at mutual distance at least $20n+10$. By Lemmas~\ref{lem:blockkernel} and~\ref{lem:blockgrowth}, $K$ is symmetric, $C^\infty$ off the diagonal and satisfies \eqref{eq:gradbound}, $\mu$ satisfies \eqref{eq:growth} with $d=1$, and $P_\eps(E,F)=\sum_n(\Gamma_n^\eps(f_E,f_F)+\mathrm{err}_n)$ with $|\mathrm{err}_n|\le2^{-28}\min(\mu_{\beta_n}(E),\mu_{\beta_n}(F))$, where $\Gamma_n^\eps$ is the form of $\beta_n$ and $f_E=f_E^{\beta_n}$. If $E\cup F$ meets only one layer of $\beta_n$, then $\mathrm{err}_n=0$, by Lemma~\ref{lem:blockkernel}(c).
 
 \subsection{The calculus for Example R}
 Fix $n\ge2^{10}$, write $M=M_n$ and $\Gamma^\eps=\Gamma_n^\eps$, and recall that $n2^{-M}\le2^{-14}$. For a level-$l$ node $J$, $\E_J$ denotes the average over $J$; by \S\ref{sec:digit}, $\E_J[\Psi]$ is the value on $J$ of $\E[\Psi\mid\cF_l]$. We also use $\E[s_i\theta\mid\cF_{i-1}]=d_i$, which holds because $\theta=\theta_{i-1}+s_id_i+\sum_{m>i}s_md_m$ and $\E[s_is_md_m\mid\cF_{m-1}]=0$ for $m>i$.
@@ -864,11 +868,11 @@ Let $N\ge2$ and $N-1<d\le N$. Is \W1 equivalent to \W3? By Theorem~\ref{thm:posi
 \end{question}
 
 \begin{question}\label{q:higher}
-For which $N\ge2$ and $0<d\le N-1$ are the four conditions mutually independent? Theorem~\ref{thm:main} answers this for $N=2$, $d=1$. Open cases include $0<d<1$ in $\R^2$, non-integer $d$, integers $2\le d\le N-1$, and, for $N\ge3$ and $d=1$, the three implications \Wa4$\Rightarrow$\W1, \Wa4$\Rightarrow$\Wa2 and \Wa4$\Rightarrow$\W3 not covered by Proposition~\ref{prop:embedding}.
+For which $N\ge2$ and $0<d\le N-1$ are the four conditions mutually independent? Theorem~\ref{thm:main} answers this for $N=2$, $d=1$. Open cases include all $d\in(0,N-1]\setminus\{1\}$ (for instance $0<d<1$ in $\R^2$), and, for $N\ge3$ and $d=1$, the three implications \Wa4$\Rightarrow$\W1, \Wa4$\Rightarrow$\Wa2 and \Wa4$\Rightarrow$\W3 not covered by Proposition~\ref{prop:embedding}.
 \end{question}
 
 \begin{question}\label{q:growth}
-In Examples R and R$'$, the ratios that violate \W1 and \W3, namely $\Phi_\eps(Q_n)/\mu(AQ_n)$ and $\Phi_\eps(B_n)/\mu(AB_n)$ for small $\eps$, are of order $n^{1/4}$, where $n$ is the number of scales of the block; this follows from Lemmas~\ref{lem:Q} and~\ref{lem:R1} and Proposition~\ref{prop:upper}. The violating ratios exhibited in Examples E1, S and S$'$ are of order $n^{1/2}$. Is there an example in which \Wa2 holds and \W1 fails with violation of order $n^{1/2}$ on blocks with $n$ scales? By Proposition~\ref{prop:upper}, such an example would need a mechanism different from that of \S\ref{sec:Q}.
+In Examples R and R$'$, the ratios that violate \W1 and \W3, namely $\Phi_\eps(Q_n)/\mu(AQ_n)$ and $\Phi_\eps(B_n)/\mu(AB_n)$ for small $\eps$, are of order $n^{1/4}$, where $n$ is the number of scales of the block; this follows from Lemmas~\ref{lem:Q} and~\ref{lem:R1} and Proposition~\ref{prop:upper}. The violating ratios exhibited in Examples E1, S and S$'$ are of order $n^{1/2}$. Is there an example in which \Wa2 holds and \W1 fails with violation of order $n^{1/2}$ on blocks with $n$ scales? By Proposition~\ref{prop:upper}, the martingale quantity of \S\ref{sec:Q} is at most $1+\frac12n^{1/4}$ under the constraints used there, so such an example would need a mechanism different from that of \S\ref{sec:Q}.
 \end{question}
 
 \subsection*{Acknowledgments}
