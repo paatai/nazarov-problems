@@ -549,3 +549,33 @@ cases with $2\le j\le8$ and $n\ge2(j-1)$." Leave the rest of the line unchanged.
   claims all n ≤ 256.
 - *Build check:* with this exact replacement, a test build in /tmp (three passes) is clean, with no warnings or boxes, 14 pages
   and still 672 lines.
+
+## Re-review (round 2)
+
+**Version checked.**
+- `main.tex`: md5 9a815943d5f890c36c7b65781b80a061, 672 lines.
+- `main.pdf`: md5 62d6b9b74ab1bb8db557623ee5beb618, 14 pp.
+- Round-1 reference: `main.tex` md5 7bb4bb3da4d710c255bd8bdad71b770b. This is both my saved round-1 copy and
+  `HEAD~1:paper/bernoulli-factory/main.tex`.
+
+### Verdict: **PASS**
+
+1. **RR1 is the only change, and it is correct.**
+   - `diff` of the round-1 `main.tex` against the new one shows exactly one changed line, l. 620.
+   - The new file is byte-identical to the test file I built in round 1 (the round-1 `main.tex` with exactly my RR1 replacement;
+     md5 9a815943… in both cases). So RR1 was applied verbatim, and nothing else in `main.tex` changed.
+   - The new wording matches the script, as verified in round 1: n ∈ {1, …, 64, 100, 127, 128, 255, 256} (code l. 63), all k and
+     j ≤ min{8, n}. The bound is checked in 20804 of these cases, those with 2 ≤ j ≤ 8 and n ≥ 2(j−1). In the PDF, the sentence
+     renders correctly in §8.1.
+2. **The build is clean and the committed PDF is current.**
+   - Three pdflatex passes (TeX Live 2023) in /tmp/pa1_bf/rr2/build each exited 0. The final log has no warnings, no undefined
+     references or citations, and no overfull or underfull boxes; `rerunfilecheck` reports `main.out` unchanged.
+   - The fresh PDF has 430306 bytes and 14 pages. After normalising CreationDate, ModDate and /ID it is byte-identical to the
+     committed `main.pdf`. The extracted text is identical and contains no "??".
+3. **Metadata and writing rule are unchanged.**
+   - The Title is unchanged, the Author is exactly "Curated by Paata Ivanisvili", and Creator and Producer are empty.
+   - l. 6 (`\hypersetup`), l. 31 (`\author{\NoCaseChange{Curated by Paata Ivanisvili}}`) and l. 646 (the prescribed
+     acknowledgment sentence, still the last line before `\begin{thebibliography}`) are unchanged.
+   - The 'Round 2' section of `REVISIONS.md` agrees with these findings.
+
+No required changes remain.

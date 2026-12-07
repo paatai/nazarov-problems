@@ -554,3 +554,42 @@ n ∈ {1, …, 64, 100, 127, 128, 255, 256}, not over every n ≤ 256. Writing "
 precise. The bound's count ("$20804$ cases") already signals a finite sample.
 
 **Remaining required changes: none.**
+
+## Re-review (round 2)
+
+**Verdict: PASS.** The only change since round 1 is audit 1's RR1 at l. 620. It agrees with the script and its output, the build
+is clean, and the committed PDF is current.
+
+**Version checked (2026-12-07).**
+
+| File | md5 |
+|---|---|
+| `main.tex` (672 lines) | 9a815943d5f890c36c7b65781b80a061 |
+| `main.pdf` (14 pp.) | 62d6b9b74ab1bb8db557623ee5beb618 |
+
+The files in `code/` are unchanged since round 1 (`check_lemmas.py` 5bb9c213…, `check_lemmas.txt` 70a67e2d…).
+
+**1. Only change, and agreement with the code.**
+- I compared the new `main.tex` with the round-1 version I passed (md5 7bb4bb3d…, which is both my copy in /tmp and the version in
+  commit d34015f, the parent of 6018161). A line diff and a word diff show that only l. 620 changed.
+- The new text reads: "… and the values of $\mu_{n,0},\dots,\mu_{n,3}$, for $n\in\{1,\dots,64,100,127,128,255,256\}$, all $k$ and
+  $j\le\min\{8,n\}$, and the bound \eqref{eq:mubound} in the $20804$ of these cases with $2\le j\le8$ and $n\ge2(j-1)$." This is also
+  my round-1 optional note, now applied.
+- It matches the code exactly:
+  - `check_lemmas.py` l. 63 is `ns = list(range(1, 65)) + [100, 127, 128, 255, 256]` (69 values).
+  - The loops run over all k ≤ n and all j ≤ min(8, n). The formula and the values of μ_0, …, μ_3 are asserted for every such
+    triple.
+  - The bound is asserted exactly when `j >= 2 and n >= 2 * (j - 1)`.
+  - `check_lemmas.txt` l. 8–9 print the same ranges and "20804 exact checks".
+  - My own recount gives 20804 bound cases (out of 27023 triples).
+- The new text renders correctly in the PDF.
+
+**2. Build, PDF and metadata.**
+- Three pdflatex passes in `/tmp/paper_audit2_bf/rr2` all exit with code 0. The log contains no warning, undefined reference or
+  citation, overfull or underfull box, or rerun request. The output has 14 pages and the text contains no "??".
+- The committed `main.pdf` is current: its pdftotext output is identical to the fresh build, and all 14 pages render identically at
+  50 dpi.
+- The metadata is unchanged: the Title is the same, the Author is "Curated by Paata Ivanisvili", and Creator and Producer are empty.
+- The acknowledgment line (l. 646) is unchanged, and no other company or agent names appear in `main.tex`.
+
+**Remaining required changes: none.**
