@@ -667,3 +667,51 @@ They do not discuss Theorem~7 of \cite{Ha}. Hayman deduces the constant $0.025$ 
   - In `STATUS.md` (l. 22, 30 and 76), replace 0.0359 by 0.0508 and mention Lemma A′ next to Theorem 6′.
   - Nothing else needs to change. The paper's 0.26 and 0.3358 still improve on 0.0508, and the paper states no
     improvement factor and need not state one.
+
+## Re-review (round 2)
+
+Version checked: `main.tex` md5 2b9e69e521b93df3c9033f6daef94595 (778 lines, commit a3be133) and `main.pdf` md5
+6596f0f401912ec412d92a49c2451482 (15 pp.). I compared it with the round-1 version (md5 ecc1437b…, commit a5f798f) by a
+line diff and a word-level diff. Scratch work is in `/tmp/aud2/rr2`.
+
+### Verdict: **PASS**
+
+### R4′ is the only change, and it is worded correctly
+
+- **Only R4′ changed.** The diff consists of exactly three changed lines, l. 53, 114 and 129. No line was added or
+  removed, and "0.0359" no longer occurs in `main.tex`. In the paper directory, `code/` did not change in round 2.
+- **l. 53 (abstract)** now reads "This improves the constant $0.025$ in a theorem of Hayman (1973), and the value
+  $0.0508$ that his proof gives with the refinements of Rahman and Stankiewicz (1974)." This is correct.
+- **l. 114** is correct.
+  - It quotes Lemma A′ [RS, (1.5)] exactly: |b_k| ≤ (√(n/2))^k ρ₀^k for k > 1. It presents the lemma as the
+    improvement of the coefficient bound of [Ha, Lemma 1] that Hayman uses on p. 129.
+  - Theorem 6′ is described as before (the same hypotheses as [Ha, Theorem 6], with e√10 in place of e√20).
+  - The value is stated correctly: "With both refinements, Hayman's deduction … [Ha, pp. 129–130] gives
+    (√5−1)/(4e√5) > 0.0508 in place of (√5−1)/(8e√5) ≈ 0.0254", with δ = 0.0508.
+  - This agrees with the page images of [Ha, pp. 129–130] and [RS, pp. 166–167], and with my interval-arithmetic
+    value (√5−1)/(4e√5) = 0.0508396883… (round 1).
+  - "We did not find a further improvement of Theorem 7 of [Ha]" is now accurate.
+- **l. 129** now reads "or $0.0508$ with the refinements of Rahman and Stankiewicz". This is correct.
+- **No overstated improvement factor.** The only factor in the text is RS's "about √2" for their own constants, which
+  is accurate. The paper states no factor for its own constants. The factors 5.1 and 6.6 in `REVISIONS.md` are
+  correct and do not appear in the paper.
+- **Typesetting.** The rendered page 2 shows the new sentence correctly typeset.
+- **`STATUS.md`.** Rows l. 22, 30 and 76 now say 0.0508, with Lemma A′. The value 0.0359 remains only in dated
+  audit-log entries.
+
+### Build, PDF, metadata
+
+- **Build.** Three pdflatex passes on a copy in `/tmp/aud2/rr2/build` each exit with 0 and give 15 pages. There are
+  no warnings, no undefined references or citations, and no overfull or underfull boxes. The only "warning" string in
+  the log is the `infwarerr` banner, and the PDF text contains no "??".
+- **PDF currency.** The pdftotext outputs of the rebuilt PDF and of the committed PDF are identical. The two files are
+  byte-identical once /CreationDate, /ModDate and /ID are removed. So the committed PDF is current.
+- **Metadata unchanged.** The Title is as before. The Author is exactly "Curated by Paata Ivanisvili", Creator and
+  Producer are empty, and there is no XMP stream.
+- **Writing rule.** The only hits are the prescribed acknowledgment line and the false positive "Mathematical" in the
+  DLMF entry. The acknowledgment is still at l. 712, the last line before the bibliography (which starts at l. 714).
+
+### Optional (no change needed)
+
+At l. 114, b_k and ρ₀ are the notation of [Ha, Lemma 1] and are not defined in the paper. Writing "with $(n/2)^{k/2}$
+in place of $n^{k/2}$" instead of the displayed bound would avoid the undefined symbols.
