@@ -23,7 +23,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - rademacher-exponent (N080): writer running (bc-9dec2a55…).
 - sqg-gradient-growth (N165): writer running (bc-c97fc14d…).
-- disc-capacity (N147): paper written (11 pp.; 16 beyond-the-list items); paper audits running (bc-a170a1cc…, bc-ec3fab75…).
+- disc-capacity (N147): both paper audits PASS WITH MINOR REVISIONS; round 1 applied; confirmations running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
