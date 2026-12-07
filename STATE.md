@@ -21,7 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
-- gef-deviations (N078): writer running (bc-e2ab5811…).
+- gef-deviations (N078): paper written (16 pp.); paper audits running (bc-5f7df1b8…, bc-b8b73613…).
 - centers-mean-width (N121): writer running (bc-7fbca10b…).
 - polymer-tails (N216): paper written (16 pp.; 15 beyond-the-list items); paper audits running (bc-f081147b…, bc-11450e5b…).
 - lattice-lebesgue (N223): version 2 written (29 pp.; Example O via Travaglini; localization, multiscale, open-case structure; 24 new
@@ -146,7 +146,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - gef-deviations (P067-Q8 / N078, large/huge deviations of smooth linear statistics of GEF zeros): **N078 PARTIAL** (hostile + blind;
   09:55 PT): t ≍ r: −log P ≍ r² (bounds on the rate function, sharp as κ → ∞); r ≪ t ≪ r³: −log P ~ 4rt/A_± (Seip–Wallstén: cited theorem,
   hypotheses verified ⇒ unconditional); order r⁴ at t = cr³ (c small); exponential-moment threshold 4/A₊; Tsirelson's asymptotics fail at
-  t = Kr. Open: rate function at t ≍ r; t ≫ r³. New AFAWCT. Paper writer running (bc-e2ab5811…).
+  t = Kr. Open: rate function at t ≍ r; t ≫ r³. New AFAWCT. Paper written (16 pp.); paper audits running.
 - centers-mean-width (P139-Q3 / N121, sharp center constants): **N121 PARTIAL** (hostile + blind A + blind B; 09:50 PT):
   Steiner point vs centroid S_d = (d−1)/d for all d (new AFAWCT; wedges; not attained); Steiner vs boundary centroid B_2 = 1/2,
   (2d−3)/(2d−2) ≤ B_d ≤ 1 (B_3 ≤ 0.8501701 conditional on MRTY); revolution bodies 1/2; mean width M_d = D_d/γ_d (upper bound conditional on

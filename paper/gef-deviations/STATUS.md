@@ -145,4 +145,4 @@ Both scripts run single-threaded (thread counts of the linear-algebra backend se
   - Proposition 4.4 (E1–E3) and n_*(G), Corollary 4.5, Proposition 4.8, Corollary 4.9.
 
 ## Status
-**Awaiting two independent paper audits.**
+**Awaiting two independent paper audits** (running: auditor 1 bc-5f7df1b8…, auditor 2 bc-b8b73613…).
