@@ -37,3 +37,11 @@ match and the sheet rebuilt with `scripts/build.sh <id>`.
 - Evidence: arXiv abstract page https://arxiv.org/abs/2607.22306 (v1, 24 Jul 2026), `citation_author` entries: Czemerinski, Alex;
   Mikheyenko, Alexander; Tannas, Noah; Yao, Philip (four authors). Sheet N177 (`\bibitem{CMTY}`) and
   `catalog/openness/F_operators_pde.md` (N177 block, Evidence) already list the four authors. No status change.
+
+## 3. N125, N126, N127, N128, N129, N130 — `source` (page numbers of the English translation)
+- Old: `Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)`
+- New: `Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 195-198 (1996)`
+- Evidence: Crossref record of DOI 10.1007/BF02366034 (https://api.crossref.org/works/10.1007/BF02366034): container
+  "Journal of Mathematical Sciences", volume 78, issue 2, page "195-198", issued 1996. Pages 117–123 belong to the Russian
+  original, Zap. Nauchn. Sem. POMI 201 (1992), 117–123 (Math-Net.Ru znsl5108; `catalog/papers/P004.md`, "Year, venue").
+  The sheets N125, N127, N128, N129, N130 already print 195--198. No status change.

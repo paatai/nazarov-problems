@@ -214,4 +214,7 @@ The quadratic A_p constant is not computed: it is a supremum over sequences.
   recommendation of an independent expert reading before any public claim still applies.
 - 2026-12-07 06:16 PT: revision round 1 applied by the coordinator (all required changes; optional changes except audit 1 O6, O7); see `REVISIONS.md`.
   Re-reviews by both auditors launched.
+- 2026-12-07 06:20 PT: re-review by paper audit 2 (round 1): **PASS** (all 17 changed lines checked; Remark 10.2 bound verified; audit 1's changes
+  correct; clean build; PDF matches source). Three optional wording fixes (l. 171 repeated "write", l. 722 repeated "reported", l. 106 name
+  the conditions) held back unless another revision round is needed. Waiting for audit 1's re-review.
 

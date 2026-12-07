@@ -8,14 +8,14 @@ All searches and checks were run on 2026-12-06. Tools used: arXiv API (abstract 
 
 | Status | Blocks | IDs |
 |---|---|---|
-| SOLVED | 7 | P001-Q1 (machine-checked, unrefereed, Nov 2026), P025-Q1, P027-Q1, P055-Q1 (machine-checked, unrefereed, Oct 2026), P116-Q1, P137-Q6, P139-Q1 (unrefereed arXiv preprint, Nov 2026) |
+| SOLVED | 5 | P025-Q1, P027-Q1, P116-Q1, P137-Q6, P139-Q1 (unrefereed arXiv preprint, Nov 2026) |
 | PARTIALLY SOLVED | 2 | P068-Q1 / P076-Q1, P139-Q3 |
 | STILL OPEN | 14 | P051-Q2, P068-Q2 / P076-Q2, P073-Q1 / P137-Q2 / P137-Q9, P073-Q2 / P137-Q1, P130-Q1 / P137-Q8, P130-Q2, P137-Q3, P137-Q4, P137-Q5, P137-Q7, P139-Q2, P140-Q1, P144-Q1, P144-Q2 |
-| UNCLEAR | 1 | P051-Q1 (methodological question) |
+| UNCLEAR | 3 | P001-Q1 (claimed solved, machine-checked, unrefereed, Nov 2026), P051-Q1 (methodological question), P055-Q1 (claimed solved, machine-checked, unrefereed, Oct 2026) |
 
-By ID: 7 SOLVED, 3 PARTIALLY SOLVED, 19 STILL OPEN, 1 UNCLEAR.
+By ID: 5 SOLVED, 3 PARTIALLY SOLVED, 19 STILL OPEN, 3 UNCLEAR.
 
-Labelling note. P001-Q1 and P055-Q1 rest on unrefereed 2026 proofs that are formally verified in Lean 4. P139-Q1 rests on an unrefereed Nov 2026 arXiv preprint by the group that posed the question. P025-Q1 rests on an unrefereed May 2026 preprint that a second group has already re-proved. If unrefereed claims should always count as UNCLEAR, reclassify these; none of them is worth attacking.
+Labelling note. P001-Q1 and P055-Q1 rest on unrefereed 2026 proofs that are formally verified in Lean 4; under the status policy for unrefereed claims (catalog/INSTRUCTIONS_openness.md) they are UNCLEAR, as in their blocks. P139-Q1 rests on an unrefereed Nov 2026 arXiv preprint by the group that posed the question. P025-Q1 rests on an unrefereed May 2026 preprint that a second group has already re-proved. If unrefereed claims should always count as UNCLEAR, reclassify these; none of them is worth attacking.
 
 New findings that change catalogue assessments:
 - P139-Q2: the suspected value 1/12 of the constant in NRY's auxiliary inequality (**) is false. A pentagon with rational vertices gives 0.09019 > 1/12, and a sheared limit gives 0.0902866. The sharp value lies in [0.0902865, 1/6].

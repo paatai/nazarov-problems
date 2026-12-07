@@ -1,6 +1,6 @@
 # Paper audit 2 — paper/haar-lp-two-weight
 
-**Status: COMPLETE (finished 14:16 UTC). Verdict: PASS WITH MINOR REVISIONS (R1–R4 required, O1–O6 optional).**
+**Status: COMPLETE. First audit (finished 14:16 UTC): PASS WITH MINOR REVISIONS. Re-review round 1 (finished 14:21 UTC): PASS — no required changes remain.**
 
 Auditor: paper auditor 2 (independent of paper auditor 1). Paper audited: `main.tex` / `main.pdf` as committed at the start of
 the audit (md5 recorded in §5).
@@ -377,3 +377,103 @@ After R1–R4, recompile (three passes) and recommit the PDF with the same metad
 ### Note on public claims
 The paper's wording is neutral and claims no outside validation. The hostile audit's recommendation of an independent expert
 reading before any public claim is a process matter outside the paper, and it still applies. Nothing in this audit replaces it.
+
+## Re-review (round 1)
+
+**Inputs.**
+- `REVISIONS.md` (round 1).
+- The pre-revision source `/tmp/hlp_main_before_rev.tex`, whose md5 94153950… equals the version audited above.
+- The revised `main.tex`, md5 4ba251285e303b0e294b368172d04d6a, and `main.pdf`, md5 427405a6f1a2b0f6c857443b26f1221b. Both md5
+  sums match `REVISIONS.md`.
+
+`diff` shows exactly 17 changed lines: 47, 66, 106, 171, 193, 239, 546, 642, 674, 694, 701, 705, 707, 709, 720, 722 and 765.
+Each one is listed in `REVISIONS.md`, and nothing else changed. In particular the preamble, the author line, every statement
+and every proof outside lines 546 and 642, and the acknowledgment line are byte-identical.
+
+### (1) Changes requested by this audit
+- **R1 (l. 546). Applied verbatim.**
+  - With W_{I±} = W_I(1∓½r^w_I), V_{I±} − V_I = ∓½Δ_Iv and P(I_±|I) = ½(1∓½r^w_I), the following display is now literally
+    correct: E[X_{n+1}−X_n|𝓕_n] = ½Δ_Iv(P(I_−|I) − P(I_+|I)) = ¼Δ_Iv r^w_I.
+  - The increments of Z, ½Δ_Iv(1−½r^w_I) on I_− and −½Δ_Iv(1+½r^w_I) on I_+, also agree with the sentence. The sentence and
+    the display are now consistent.
+- **R2 (l. 642). Applied verbatim.** V_{I−} = V_I(1+x_I) and W_{I−} = W_I(1+y_I), so ½(Φ_{I−}+Φ_{I+}) − Φ_I = Φ_IF(x_I,y_I)
+  holds directly with F as in Lemma 8.1.
+- **R3 (abstract). Applied verbatim:** "with two estimates, new as far as we can tell, showing that …".
+- **R4 ([NTV97]). Applied:** the title is now "Bellman functions and two weight inequalities for Haar multipliers", the arXiv
+  title. The [NTV99] entry keeps its published title.
+- **O1. Applied.**
+  - "which the introduction of [NTV99] (p. 911) calls the main result of the paper" ✓.
+  - "quite sure that in general the answer is negative" is verbatim from [NTV99, §4] ("We are quite sure that in general the
+    answer is negative, but there may exist …") ✓.
+- **O2. Applied twice** (§1.4(a) and §10, question 2): "unbounded or not bounded away from 0" ✓.
+- **O3. Applied:** "(there with untruncated operators; see Remark 2.1)" ✓.
+- **O4. Applied:** "from (B1) and (e:MS)" ✓.
+- **O5. Applied and checked.** The bounds are 0 < m ≤ a_I ≤ M < ∞.
+  - Upper bounds: (σ_Ia_I/M) ∈ [−1,1]^𝒜, so 𝔑^a ≤ M𝔑 and (C^a_{A1})^{1/p} ≤ MC_{A1}^{1/p}, and similarly for C^a_{A2}.
+  - Lower bounds: m/a_I ≤ 1, so (mε_I/a_I) ∈ [−1,1]^𝒜. This gives m𝔑 ≤ 𝔑^a and mC_{A1}^{1/p} ≤ (C^a_{A1})^{1/p}, and
+    similarly for C^a_{A2}.
+  - Theorem 1.1 gives 𝔑 ≤ C(p)𝒦 and c(p)𝒦 ≤ C_{A1}^{1/p} + C_{A2}^{1/p′}, hence 𝔑 ≤ (C(p)/c(p))(C_{A1}^{1/p} + C_{A2}^{1/p′}).
+  - Combining these: 𝔑^a ≤ M𝔑 ≤ M(C(p)/c(p))(C_{A1}^{1/p} + C_{A2}^{1/p′}) ≤ (C(p)/c(p))(M/m)((C^a_{A1})^{1/p} + (C^a_{A2})^{1/p′}).
+    This is exactly the stated conclusion, with c(p) and C(p) as in Theorem 1.1 ✓.
+  - The closing sentence, "bounded above and bounded away from 0 … depending on p and M/m", is correct.
+  - The letters m and M do not clash locally. Elsewhere M denotes subscripted maximal operators, and m an index in the proof
+    of Lemma 4.1.
+- **O6. Superseded** by audit 1's R2. The parenthesis on l. 66 now reads "(Section 10, "Concluding remarks", item 1, p. 35 of
+  arXiv:math/9711209v1)" and is balanced ✓.
+
+### (2) Changes requested by audit 1
+- **R1** is the same change as my R4 ✓.
+- **R2** is the parenthesis on l. 66 ✓.
+- **O1 (Remark 2.1, l. 193). Correct.** The converse now fixes σ′ and σ″ on all of 𝒟∖𝒜, independently of n.
+  - Since 𝒜 is finite and (𝒜_n) exhausts 𝒟, we have 𝒜 ⊆ 𝒜_n for large n. Then σ′ and σ″ equal +1 and −1 on 𝒜_n∖𝒜, so the
+    identity of the first sentence applies with 𝒜′ = 𝒜_n.
+  - Passing to the limit (which exists by assumption, a.e. or in L^p(v)) gives T^𝒜_σ(fw) = ½(T_{σ′}(fw) + T_{σ″}(fw)), hence
+    𝔑 ≤ sup_σ‖T_σ(·w)‖.
+  - The earlier wording left the dependence of σ′ and σ″ on 𝒜′ implicit. This is an improvement and introduces no error.
+- **O2 (l. 106). Correct, checked against `data/src/P011/main.tex`.**
+  - [NTV97, Theorem 0.2] condition (1) is "⟨v⟩_J⟨w⟩_J ≤ C < ∞". This is (B1) at p = 2, with no factor |J|; the old text had
+    "(B1)–(B5) … multiplied by |J|", which was inexact for (B1).
+  - Theorem 0.2 conditions (2) and (3), multiplied by |J|, are (B3) and (B2) at p = 2.
+  - Theorem 0.3 conditions (1) and (2), with α_I/|I| = |r^v_Ir^w_I|, multiplied by |J|, are (B4) and (B5).
+  - "The remaining conditions of [NTV97, Theorems 0.2 and 0.3]" is to be read as the remaining four of the five conditions,
+    as in §1.1 ("five explicit conditions … [NTV97, Theorems 0.2 and 0.3]") and in [NTV97, §10, item 2] ("the 5 conditions in
+    our list"). Condition (4) of Theorem 0.2, the boundedness of T_0, is replaced by the two conditions of Theorem 0.3.
+    Accurate; see optional P3 for a more explicit wording.
+- **O3 (§9, l. 694)**, "a quantitative form" ✓.
+- **O4 (l. 239)**, "proved in [LSU]" ✓.
+- **O5 (§10, question 4)**, "is reported not to suffice (Nazarov's unpublished example …)". The content is correct; see the
+  optional polish P2.
+- Audit 1's O6 and O7 were not applied, which is acceptable: they are optional, and audit 1 itself states that the constant
+  4√2 is correct.
+
+### (3) Build and writing rules
+- **Build.** The revised `main.tex` was copied to `/tmp/hlp_audit2/build_r1/` and pdflatex was run three times; all exited
+  with 0.
+  - The log has no warnings (the only match for "warning" is the infwarerr package banner), no undefined references, and no
+    Overfull/Underfull boxes. `main.out` is unchanged.
+  - The PDF has 16 pages.
+- **Committed PDF matches the source.**
+  - `pdftotext -layout` of the rebuilt and the committed PDF are identical, and the sizes are equal (474677 bytes).
+  - The binary difference is limited to /CreationDate, /ModDate and /ID (68 bytes).
+- **Metadata (committed PDF).** Author "Curated by Paata Ivanisvili"; Creator and Producer empty; title unchanged.
+- **Unchanged lines.**
+  - `\hypersetup` (l. 6) and `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (l. 41) are unchanged.
+  - The acknowledgment sentence (l. 727) is unchanged and is still the last line before the bibliography.
+  - The name search finds only l. 727.
+- **Code.** `code/` is unchanged since the first audit (files dated 13:37; last commit 13:42, before the audit). The rerun of
+  `check_lemmas.py` (single-threaded, in `/tmp`) is identical to `code/check_lemmas.txt`: 20 checks, 0 failed.
+
+### Optional polish (not required; the paper is correct without these)
+- **P1 (l. 171).** "the authors write that they cannot decide … and write that they are ``quite sure …''" repeats "write".
+  Suggested: "… (at $p=2$) and that they are ``quite sure that in general the answer is negative''." The repetition comes from
+  the wording of my O1.
+- **P2 (l. 722).** "is reported not to suffice (Nazarov's unpublished example, as reported in \cite{Vu16})" repeats
+  "reported". Suggested: "is reported not to suffice (Nazarov's unpublished example; see \cite{Vu16})".
+- **P3 (l. 106).** Optionally name the conditions: "\eqref{B2}, \eqref{B3} are conditions (3), (2) of
+  \cite[Theorem~0.2]{NTV97} and \eqref{B4}, \eqref{B5} are conditions (1), (2) of \cite[Theorem~0.3]{NTV97}, multiplied by
+  $|J|$".
+
+### Verdict (round 1)
+**PASS.** All required changes of both audits are applied correctly. The optional changes that were applied are correct and
+introduce no error. The build is clean, the committed PDF matches the source, and the metadata, author line and acknowledgment
+are unchanged. No required changes remain, and the paper may be marked final. The note on public claims above still applies.

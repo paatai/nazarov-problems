@@ -53,13 +53,13 @@
 - Summary table at top of catalog/openness/B_riesz.md still marks P052-Q3, P082-Q1, P110-Q1 SOLVED (stale; blocks + yaml say UNCLEAR). — DONE: B_riesz summary table recounted from the blocks: SOLVED 7, PARTIALLY SOLVED 7, STILL OPEN 18, UNCLEAR 5 (P052-Q3, P082-Q1, P110-Q1 moved to UNCLEAR, as in their blocks and yaml N040/N046); labelling note updated.
 - Hunt–Muckenhoupt–Wheeden is 1973 (P069). N053's Math. Z. paper is vol. 294 (2020). N058's Tolsa citation: Publ. Mat. 48 (2004). — DONE: P069.md notes the source's "In 1971" misdating (HMW, Trans. AMS 176 (1973), 227–251, Crossref 10.1090/S0002-9947-1973-0312139-8; N044 already says so); B_riesz now gives Chunaev–Mateu–Tolsa as Math. Z. 294 (2020), no. 3–4, 1283–1340 (online 2019), as in N053 (zbMATH, Crossref); N058 already cites Tolsa, Publ. Mat. 48 (2004), no. 2, 445–479 (verified on zbMATH).
 - Several theorem/section numbers in catalog P104, P083 wrong (PDFs follow sources). N054: positive-measure sub-question answered
-  negatively by the arcsine measure (2008).
+  negatively by the arcsine measure (2008). — DONE: checked against the arXiv PDFs (P104 39 pp., P083 48 pp.) and recompiled TeX labels: P104.md now §9.2/Prop. 9.2 (nowhere dense support), Prop. 10.2 with (10.2) (energy), Lemma 4.5 (pdomination), p. 12; P083.md now §7 (exponential potential; Conjecture (7.4) p. 45; §7 p. 46), Props 7.4–7.5, maxp = Prop. 6.8; N054: B_riesz P097-Q2 block and P097.md now record the negative answer to the positive-measure sub-question (arcsine measure; P104 Remark 10.3 quoting MPV, Publ. Mat. 52 (2008)); status stays STILL OPEN (characterization); sheet N054 already correct.
 
 ## b9 (Nazarov's unsolved-problems page)
-- P004 English translation: J. Math. Sci. 78 (1996) 195–198 (Crossref), not pp. 117–123 (that is the Russian original).
-- Shayya's bound: C/log(N/π) (as quoted by Abi-Khuzam) vs C/log N in another openness file (N228 uses the quoted form).
-- N235: nets.tex assumes a close to A, "Selected papers" page says a > A^{2/3}; both quoted.
-- N230 cites the Q&A thread by title/number only.
+- P004 English translation: J. Math. Sci. 78 (1996) 195–198 (Crossref), not pp. 117–123 (that is the Russian original). — DONE: P004.md now gives J. Math. Sci. (N.Y.) 78 (1996), no. 2, 195–198 (Crossref 10.1007/BF02366034); sheets N125, N127–N130 already correct; yaml `source` of N125–N130 still says 117-123 (CLEANUP_YAML_CHANGES #3); catalog/batches/E_complex_fourier.json (outside scope) has the same error.
+- Shayya's bound: C/log(N/π) (as quoted by Abi-Khuzam) vs C/log N in another openness file (N228 uses the quoted form). — DONE: F_operators_pde (P044-Q1 block, sheet N166) now has C/log(N/π), M≥1, N≥2, as quoted in Abi-Khuzam arXiv:1909.06634, eq. (1.3) (checked in the TeX source); ATT_attributed, N166 and N228 already used this form.
+- N235: nets.tex assumes a close to A, "Selected papers" page says a > A^{2/3}; both quoted. — KEPT: no change needed; both assumptions are quoted verbatim in sheet N235 and in W001.md, checked against data/pdf/W001/nets.tex (Proposition, line 85: "a≥1 is sufficiently close to A"; Remark, lines 122–129: natural guess a>A^{2/3}) and the archived Selected-papers page (papersbody_20100616.html, lines 144–146: "a>A^{2/3} and that A is large enough").
+- N230 cites the Q&A thread by title/number only. — KEPT: the sheet gives asker, title, question number 1838617, year and answer dates, which locate the thread; adding the site name or URL would put a technology-company/product name into the sheet, which the writing rule forbids (W001_unsolved_page.md and W001.md write "Math.SE 1838617"; reported).
 
 ## b5 (convex)
 - Summary table at top of catalog/openness/D_convex.md marks P001-Q1, P055-Q1 SOLVED (stale; yaml/blocks say UNCLEAR).

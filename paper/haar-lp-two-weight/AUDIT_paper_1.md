@@ -1,6 +1,8 @@
 # Paper audit 1 — paper/haar-lp-two-weight
 
-**Status line: FINAL (VM clock: started 13:44 UTC, final save 14:12 UTC). Verdict: PASS WITH MINOR REVISIONS — two required one-line text fixes (R1 bibliography title, R2 unmatched parenthesis), seven optional changes. Duty 1: items 1–6 all VALID. Audited `main.tex` md5 94153950ad0ffc69a6bacbca1f8d290d and `main.pdf` md5 9dd7f9abfee28b5d719eeb213a92062d (unchanged from start to end of the audit).**
+**Status line: RE-REVIEW (round 1) DONE, 14:20 UTC: PASS. The revised paper (`main.tex` md5 4ba251285e303b0e294b368172d04d6a, `main.pdf` md5 427405a6f1a2b0f6c857443b26f1221b) may be marked final; see the last section.**
+
+**Original audit: FINAL (VM clock: started 13:44 UTC, final save 14:12 UTC). Verdict: PASS WITH MINOR REVISIONS — two required one-line text fixes (R1 bibliography title, R2 unmatched parenthesis), seven optional changes. Duty 1: items 1–6 all VALID. Audited `main.tex` md5 94153950ad0ffc69a6bacbca1f8d290d and `main.pdf` md5 9dd7f9abfee28b5d719eeb213a92062d (unchanged from start to end of the audit).**
 
 Protocol for duty 1: the statements of all theorems, lemmas, propositions and remarks were extracted with the proof blocks and
 §9 removed (`/tmp/hlp_audit1/statements.txt`); items 1–6 were derived from these statements alone, and only then were the
@@ -257,3 +259,97 @@ are met. Two one-line text fixes are required.
 - **O7** (§1.4(e)). Optionally also cite [Vu17, Corollary 5.3]: the family of all shifts with parameters (m, n) is ℛ-bounded if
   and only if the quadratic testing conditions and the quadratic 𝒜_{p,q} condition hold. Low priority; the present citation of
   Theorem 5.1 is accurate.
+
+## Re-review (round 1)
+
+**Material.** `REVISIONS.md` (round 1). The pre-revision source `/tmp/hlp_main_before_rev.tex` has md5 94153950…, identical to
+the version audited above. The revised source is `main.tex` md5 4ba251285e303b0e294b368172d04d6a and the revised PDF is
+`main.pdf` md5 427405a6f1a2b0f6c857443b26f1221b. `diff` shows exactly 17 changed lines (47, 66, 106, 171, 193, 239, 546, 642,
+674, 694, 701, 705, 707, 709, 720, 722, 765). Each is listed in `REVISIONS.md`, and no other line changed. `code/` is
+unchanged (same md5 as before).
+
+### 1. My requested changes
+
+| Request | Line | Applied text | Check |
+|---|---|---|---|
+| R1 | 765 | `\emph{Bellman functions and two weight inequalities for Haar multipliers}, preprint (1997), arXiv:math/9711209.` | correct; the title is now exactly the arXiv title |
+| R2 | 66 | `(Section~10, ``Concluding remarks'', item~1, p.~35 of arXiv:math/9711209v1) they wrote:` | correct; parentheses balanced (PDF p. 2) |
+| O1 | 193 | "Conversely, if σ′, σ″ agree with σ on 𝒜 and equal +1 and −1, respectively, on 𝒟∖𝒜, the identity …" | correct |
+| O2 | 106 | "(B1) is condition (1) of [NTV97, Theorem 0.2], and (B2)–(B5) are the remaining conditions of [NTV97, Theorems 0.2 and 0.3] multiplied by \|J\|" | correct, grammatical |
+| O3 | 694 | "This is a quantitative form of …" | correct |
+| O4 | 239 | "for general t it was proved in [LSU]" | correct |
+| O5 | 722 | "scalar testing is reported not to suffice (Nazarov's unpublished example, as reported in [Vu16])" | correct (style note below) |
+
+O6 and O7 were not applied, which is acceptable; both were optional and low priority.
+
+### 2. The other changes
+
+- **Lemma 7.1, proof (line 546).** The new text is W_{I±} = W_I(1 ∓ ½r^w_I), V_{I±} − V_I = ∓½Δ_Iv and P(I±|I) = ½(1 ∓ ½r^w_I).
+  - These follow from the convention. With Δ_If = ⟨f⟩_{I₋} − ⟨f⟩_{I₊} and ⟨f⟩_{I₋} + ⟨f⟩_{I₊} = 2⟨f⟩_I, one gets
+    ⟨μ⟩_{I₋} = ⟨μ⟩_I(1 + ½r^μ_I) and ⟨μ⟩_{I₊} = ⟨μ⟩_I(1 − ½r^μ_I), i.e. ⟨μ⟩_{I±} = ⟨μ⟩_I(1 ∓ ½r^μ_I). Also
+    P(I±|I) = w(I±)/w(I) = ½W_{I±}/W_I.
+  - The rest of the proof is consistent with the new signs, and the correction removes an inconsistency.
+    - The displayed drift is ½Δ_Iv·(P(I₋|I) − P(I₊|I)). It now equals ½Δ_Iv·½r^w_I = ¼V_I r^v_I r^w_I; with the old signs
+      the display would have had the wrong sign.
+    - The increments, ½Δ_Iv(1 − ½r^w_I) on I₋ and −½Δ_Iv(1 + ½r^w_I) on I₊, equal (V_{I±} − V_I) − drift. They coincide with
+      ½Δ_Iv·θ^w_I, where θ^w_I = 1 − ½r^w_I on I₋ and −1 − ½r^w_I on I₊ (Lemma 3.1(b)). Their modulus is at most |Δ_Iv|χ_I.
+  - The bound C_M ≤ Λ_p^{p′} is unaffected.
+- **Lemma 8.2, proof (line 642).** The new text is V_{I±} = V_I(1 ∓ x_I) and W_{I±} = W_I(1 ∓ y_I), with x_I = ½r^v_I and
+  y_I = ½r^w_I.
+  - This is correct by the same identity. Now Φ_{I₋} = Φ_I(1+x)^α(1+y)^β and Φ_{I₊} = Φ_I(1−x)^α(1−y)^β, so
+    ½(Φ_{I₋} + Φ_{I₊}) − Φ_I = Φ_I F(x_I, y_I), with exactly the F of Lemma 8.1.
+  - F is invariant under (x, y) ↦ (−x, −y), so the rest of the proof and the constant K_Φ are unchanged.
+- **Other sign-dependent formulas.** None needs the same fix. A scan of every ± and ∓ in the source finds the remaining
+  occurrences symmetric in I₋ and I₊ (lines 82, 248, 261), written out explicitly with a₋ and a₊ and correct (lines 266–273,
+  the proof of Lemma 3.1), or inside absolute values (line 344). A numerical check over
+  10⁵ random pairs (⟨μ⟩_{I₋}, ⟨μ⟩_{I₊}) confirms the corrected identities and P(I₋|I) − P(I₊|I) = ½r^w_I to 2·10⁻¹⁵.
+- **Remark 10.2 (lines 705–709)** is correct.
+  - From m ≤ a_I ≤ M: (σ_I a_I/M) and (mε_I/a_I) lie in [−1,1]^𝒜, so T^𝒜_{σa} is M times a convex combination of the
+    T^𝒜_ε, and T^𝒜_ε is m^{−1} times a convex combination of the T^𝒜_{σa}. Since norms and the testing functionals are convex,
+    m𝔑 ≤ 𝔑^a ≤ M𝔑 and m C_{Ai}^{1/·} ≤ (C^a_{Ai})^{1/·} ≤ M C_{Ai}^{1/·}.
+  - Conclusion: 𝔑^a ≤ M𝔑 ≤ M C(p)𝒦. Theorem 1.1's second statement, with the same c(p), gives
+    𝒦 ≤ c(p)^{−1}(C_A1^{1/p} + C_A2^{1/p′}) ≤ (c(p)m)^{−1}((C^a_A1)^{1/p} + (C^a_A2)^{1/p′}). Together these give
+    𝔑^a ≤ (C(p)/c(p))(M/m)((C^a_A1)^{1/p} + (C^a_A2)^{1/p′}), as stated.
+  - The wording "bounded above and bounded away from 0 … depending on p and M/m" matches §1.4(a) (0 < inf a ≤ sup a < ∞) and
+    question 2 of §10.
+- **§1.4(a) (line 171)** is accurate.
+  - "which the introduction of [NTV99] (p. 911) calls the main result of the paper": the published introduction says "since
+    the main result of our paper — Sawyer type theorem for Haar multipliers — fails in any L^p with p ≠ 2", and "the Sawyer
+    type theorem on Haar multipliers is formulated and proved in Section 4".
+  - The new quotation "quite sure that in general the answer is negative" is verbatim from the published §4 (full text via
+    DOI 10.1090/S0894-0347-99-00310-0): "At the present moment we are unable to answer this question for an individual
+    operator T_0(a). We are quite sure that in general the answer is negative, but there may exist some interesting partial
+    cases …".
+  - "unbounded or not bounded away from 0" is now used consistently in (a) and in §10, question 2.
+- **Remark 10.1 (line 701).** "(there with untruncated operators; see Remark 2.1)" is accurate: [NTV99, §4] tests T_0(σa) on
+  wχ_I over ℝ without truncation. The argument of the remark is unchanged.
+- **Remark 8.4 (line 674).** "a packing estimate for the stopping intervals from (B1) and (MS)" is accurate.
+  `targets/haar-lp-two-weight/constructor_C.md`, Lemma 1, bounds Σ η_Q^a v(Q) by
+  k_{p,a}C_B1^{a−1/(p−1)}∫_R(M_Rv)^{p′}w; it uses (B1) for η_Q ≤ C_B1, and (MS) bounds the integral. Hostile audit C
+  (`audit_hostile_C.md`, line 298) records it as "packing of the Λ-stopping family from (B1) and maximal testing".
+- **Abstract (line 47).** "with two estimates, new as far as we can tell, showing that …" is correct and hedged as required.
+- **Style (optional, non-blocking).**
+  - §1.4(a) now reads "the authors write that they cannot decide … and write that they are 'quite sure …'". The phrase "and
+    that they are 'quite sure …'" would avoid the repeated verb.
+  - In question 4, "is reported not to suffice (Nazarov's unpublished example, as reported in [Vu16])" repeats "reported"
+    (this is my own O5 text). "(Nazarov's unpublished example, described in [Vu16])" would read better.
+
+### 3. Build, PDF, metadata
+
+- **Build.** Three pdflatex passes on a temporary copy (`/tmp/hlp_audit1/build_r1/`) all exited with code 0. `main.log` has 0
+  matches for LaTeX, Package, Class or Font warnings, undefined references, and overfull or underfull boxes. The log reports
+  "Output written on main.pdf (16 pages, 474677 bytes)".
+- **Committed PDF matches the source.** The committed `main.pdf` has the same size. The `pdftotext -layout` diff is empty, and
+  all 16 pages rendered at 50 dpi have identical PNG md5 sums.
+- **Metadata and writing rules.**
+  - Author is "Curated by Paata Ivanisvili" (`\author{\NoCaseChange{…}}` and `pdfauthor` unchanged); Creator, Producer,
+    Subject and Keywords are empty.
+  - The last line before the bibliography (line 727) is still exactly "This work was done with Grok Bot and Cursor agents."
+  - No other company, lab, product or agent name appears in the source or the PDF text.
+
+### Verdict (round 1): **PASS**
+
+All required changes from both audits are applied correctly. This includes my R1 and R2, and audit 2's R1–R3: the I₋/I₊ sign
+corrections in Lemmas 7.1 and 8.2 and the abstract novelty wording. The optional changes O1–O5 and the other edits are
+correct and introduce no error. The build is clean, and the committed PDF matches the source. No required changes remain; the
+paper may be marked final. The two style notes above are optional.
