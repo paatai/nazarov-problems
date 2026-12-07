@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - intersection-twisted (N107): writer running (bc-b5741f67…).
-- leja-complex (N162): paper written (15 pp.; 13 beyond-the-list items); paper audits running (bc-d6f881e5…, bc-10c3727b…).
+- leja-complex (N162): both paper audits PASS WITH MINOR REVISIONS (literature: Irigoyen, Calvi–Phung); round 1 applied; confirmations running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
