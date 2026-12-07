@@ -72,7 +72,8 @@ Weak disorder: W > 0 Q-a.s. (equivalently, by the 0–1 law, Q(W > 0) > 0); the 
     B. Navarro Lameda, arXiv:2605.23222 (2026), Thm 5 (TeX read): Q(Z_0^{y,t} < e^{−u}) < c e^{−u²/c} for all t, u > 0.
     For Gaussian ξ the exponent 2 is sharp (lower the single weight ξ(0,0)), so (R) is specific to ξ bounded below.
   - For compactly supported ξ in the discrete model, a bound exp(−c u²) follows from Talagrand's convex-distance
-    inequality by the Carmona–Hu argument (we know no explicit reference; constructor_A.md proves the stronger exp(−c u^d)).
+    inequality by the Carmona–Hu argument (we know no explicit reference; constructor_A.md proves the stronger
+    exp(−c u^d) (Thm B) and exp(−c u^{1+d}) (Thm D), the latter in the L² region).
 - Openness block (2026-12-06): (L)/(M) refuted by Junk–Lacoin; no work addresses the right-tail prediction (R).
 
 ## 4. Case split / sub-questions
@@ -80,8 +81,9 @@ Weak disorder: W > 0 Q-a.s. (equivalently, by the 0–1 law, Q(W > 0) > 0); the 
   downstream partition functions at the ≍ u^d exit points controlled by Markov's inequality (they are independent of
   the box). Expected to hold for every β and every non-degenerate ξ with c(β) < ∞ (compact support not needed).
 - (b) (R+): best exponent γ with Q(Φ > u) ≤ exp(−c u^γ). Known: γ = 2 (concentration). Conjecture: γ = 1 + d.
-  Sub-routes: (b1) spreading + Talagrand (expected γ = d); (b2) finite-horizon version Z^N with N ≍ u (expected γ = d+1);
-  (b3) multi-scale / large-deviation argument for the infinite-horizon downstream (open).
+  Sub-routes: (b1) worst-case spreading + Talagrand (gives γ = d); (b2) finite-horizon version Z^N with N ≲ u (gives
+  γ = d+1); (b3) worst-case spreading followed by a decelerating random outward drift, paid for by a change of measure
+  on walk paths (deterministic cost ≍ u), then Talagrand (gives γ = d+1 for the infinite horizon; constructor_A.md Thm D).
 - (c) (L), (M): refuted (Junk–Lacoin). Self-contained elementary refutation for compactly supported ξ: "favourable thin
   tube" (radius O(1), length ≍ u) gives Q(Φ < −u) ≥ e^{−Cu} and ⟨Z^l⟩ = ∞ for large l.
 - (d) Heuristic variational problem behind (R): minimal volume of an environment modification forcing every path to pay u;
@@ -90,11 +92,11 @@ Weak disorder: W > 0 Q-a.s. (equivalently, by the 0–1 law, Q(W > 0) > 0); the 
 ## 5. Forbidden / false routes
 1. Do not try to prove (L) or (M): false (Junk–Lacoin Thm 2.1; elementary tube argument).
 2. Gaussian (or unbounded-below) environments: the right tail is exp(−Θ(u²)); the u^{1+d} prediction needs ξ bounded below.
-3. Concentration alone (Talagrand convex distance, Gaussian concentration, log-Sobolev) applied to ln Z or to any
-   "spread-start" lower bound cannot give an exponent above d: the variance proxy of a polymer started uniformly on a ball
-   of radius r is ≳ r^{2−d}, and a payment budget u allows r ≲ u. Talagrand's *convex distance* version does not help
-   either: a single favourable escape channel (≍ u sites) rescues Z, so the convex distance between {Z < e^{−u}} and
-   {Z ≥ e^{−u/2}} is o(1)·u^{(d+1)/2}.
+3. Worst-case spreading followed by free diffusion cannot give an exponent above d: if the spreading is paid for by
+   worst-case weights (budget u allows radius r ≲ u), the variance proxy of a polymer started uniformly on a ball of
+   radius r and then diffusing is ≳ r^{2−d}, so concentration gives at best exp(−c u^d). (An earlier version of this note
+   claimed that concentration cannot exceed exponent d at all; that is false: spreading paid for by a change of measure
+   on walk paths reaches radius ≫ u, see constructor_A.md Thm D.)
 4. Small mean-shift ("linear response") modifications of the environment do not make Z small: paths escape the shifted
    region at sub-u cost. Do not use them as lower-bound constructions; they only explain why concentration is not sharp.
 5. The upper-bound arguments below use sup_t ⟨(Z^t)²⟩ < ∞ (L² region); outside it, second moments of finite-horizon
@@ -105,9 +107,16 @@ Weak disorder: W > 0 Q-a.s. (equivalently, by the 0–1 law, Q(W > 0) > 0); the 
 Tags: [proved] (pointer to a written proof; audit pending until AUDIT.md says VALID), [conditional on X], [numerical],
 [failed], [to prove].
 - L1 [known, Junk–Lacoin 2025]: (L) and (M) are false: Q(Φ < −u) ≍ e^{−p* u}, ⟨Z^l⟩ = ∞ for l > p* < ∞.
-- A1 [to prove] (R−): for every β with c(β) < ∞ and non-degenerate ξ, Q(Φ > u) ≥ ½ exp(−C u^{1+d}), C explicit.
-- A2 [to prove] (R+ with exponent d): ξ compactly supported, α_d λ < 1: Q(Φ > u) ≤ 2 exp(−c u^d) for u ≥ u_0.
-- A3 [to prove] finite horizon: for Z^N := Z^N_{0,0} and N ≤ K u, Q(Z^N < e^{−u}) ≤ 2 exp(−c u^{1+d}/K); with A1 this
-  gives the conjectured exponent 1 + d for horizons N ≍ u.
-- A4 [to prove] elementary refutation of (L)/(M) for compactly supported ξ (weaker than L1).
-- G1 [open] (R+) with exponent 1 + d; smallest missing lemma to be isolated in constructor_A.md.
+- A1 [proved; constructor_A.md Thm A] (R−): for every β with c(β) < ∞ and non-degenerate ξ,
+  Q(Φ > u) ≥ ½ exp(−C u^{1+d}), C explicit (also for Z^N, N ≥ ⌈3u/δ⌉).
+- A2 [proved; constructor_A.md Thm B; superseded by D] (R+ with exponent d): ξ compactly supported, α_d λ < 1:
+  Q(Φ > u) ≤ 2 exp(−c u^d) for u ≥ u_0.
+- A3 [proved; constructor_A.md Thm B′; superseded by D] finite horizon: for N ≤ K u,
+  Q(Z^N < e^{−u}) ≤ 2 exp(−c u^{1+d}/K).
+- A4 [proved; constructor_A.md Prop C] elementary refutation of (L)/(M) (Q(Φ < −u) ≥ c e^{−Cu}); weaker than L1.
+- D [proved; constructor_A.md Thm D] (R+): ξ ∈ [a,b], α_d λ < 1: Q(Φ > u) ≤ 2 exp(−c u^{1+d}) for u ≥ u_D, and the
+  same for Z^N uniformly in N.
+- R [proved; A1 + D] statement (R) in the regime ξ ∈ [a,b], α_d λ < 1: −ln Q(Φ > u) ≍ u^{1+d}.
+- G1 [open] densities (HKLN's literal wording); (R+) beyond the L² region (rest of weak disorder); (R+) for ξ bounded
+  below but unbounded above; the small-β order of the constants.
+All [proved] entries are pending the hostile audit and blind reconstruction (AUDIT.md).

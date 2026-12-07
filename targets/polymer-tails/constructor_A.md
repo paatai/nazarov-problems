@@ -11,7 +11,7 @@ as we know (literature check pending).
 | Thm A | Q(Φ > u) ≥ ½ exp(−C_A u^{1+d}) for u ≥ u_A | any β with c(β) < ∞, ξ non-degenerate (no compact support, no weak-disorder assumption) | [proved], new |
 | Thm B | Q(Φ > u) ≤ 2 exp(−c_B u^{d}) for u ≥ u_B | ξ ∈ [a,b], α_d λ < 1 | [proved], new (superseded by Thm D if D survives audit) |
 | Thm B′ | Q(Z^N < e^{−u}) ≤ 2 exp(−c u^{1+d}/K) for N ≤ K u | ξ ∈ [a,b], α_d λ < 1 | [proved], new |
-| Thm D | Q(Φ > u) ≤ 2 exp(−c_D u^{1+d}) for u ≥ u_D | ξ ∈ [a,b], α_d λ < 1 | see §5 for the tag |
+| Thm D | Q(Φ > u) ≤ 2 exp(−c_D u^{1+d}) for u ≥ u_D (also Z^N, uniformly in N) | ξ ∈ [a,b], α_d λ < 1 | [proved] (audit pending), new |
 | Prop C | Q(Φ < −u) ≥ c e^{−Cu}; ⟨Z^l⟩ = ∞ for l > C | ξ non-degenerate, c(β) < ∞, weak disorder | [proved]; known in sharper form (Junk–Lacoin 2025) |
 
 Thm A + Thm D give −ln Q(Φ > u) ≍ u^{1+d}, i.e. the right-tail half (R) of the HKLN conjecture, in the HKLN regime.
@@ -158,3 +158,202 @@ N ∈ [⌈3u/δ⌉, K_0u]. [proved]
 *Proof.* If N < n := ⌊u/(2H)⌋ then Z^N ≥ e^{−D(N+1)} > e^{−u}. Otherwise repeat Steps 1–4 with T := N: now
 P(τ ≤ N) ≤ Σ_{s=1}^{N−n} 1/|Λ_n| ≤ 2·d! K_0 u n^{−d}, and (1+λ)^{L_{(n,N]}} − 1 vanishes on {τ > N} and is ≤ (1+λ)^{1+L′} − 1
 on {τ ≤ N}; so V and K² gain the factor ≤ 2·d!K_0u n^{−d}/(κ_d n^{2−d}), i.e. K² ≤ C′K_0 u^{1−d}. ∎
+
+## 5. Theorem D (upper bound with the conjectured exponent 1+d) — [proved] (written proof below; audit pending), new
+
+**Theorem D.** Let d ≥ 3, ξ ∈ [a,b] a.s. (a < b), and α_d λ < 1. There are u_D, c_D > 0, depending only on d, β and the
+law of ξ, such that
+Q(Φ > u) ≤ 2 exp(−c_D u^{1+d})  for all u ≥ u_D.
+The same bound holds for Q(Z^N < e^{−u}), uniformly in N ≥ 1 (Remark 1). With Theorem A:
+exp(−C u^{1+d}) ≤ Q(Φ > u) ≤ 2 exp(−c u^{1+d}) for large u, which is statement (R) of NOTE.md.
+
+*Idea.* In Theorem B the paths are spread worst-case over a ball of radius n ≍ u and then diffuse, so the variance proxy
+is Σ_s min(n^{−d}, s^{−d/2}) ≍ n^{2−d}. Here they are in addition pushed outward by a random drift whose speed decays like
+(1 + s/s_*)^{−d/(d+2)}. The entropy cost is ≍ Σ_s v_s² ≍ n (affordable within the budget u), the radius grows like
+R(s) ≍ n (s/s_*)^{2/(d+2)}, and the overlap is Σ_s min(n^{−d}, R(s)^{−d}) ≍ n^{1−d}. The large-deviation cost of the drift is
+paid by a change of measure on a set of walk paths of probability ≥ 3/4, not by the environment, so it is a deterministic
+factor e^{−Γ}, and Lemma T applies to the remaining convex function.
+
+**Parameters and constants.** All constants below depend only on d, β, law(ξ); C_d is the constant of F3(ii).
+- ε_0 := (1 − (1+λ)π_d)/(2(1+λ)) > 0, ρ := π_d + ε_0, so (1+λ)ρ = (1 + (1+λ)π_d)/2 < 1;
+  M_1 := (1+λ)/(1 − (1+λ)ρ), M_2 := (1+λ)/(1 − (1+λ)ρ)².
+- t_0 := the least integer t ≥ 2 with C_d 2^{d/2} (2/(d−2)) t^{1−d/2} + 5e^{−t/4} ≤ ε_0/2.
+- v̄ := min{1/(2d), v_1, v_2}, v_1 := 3H(d−2)/(4d(d+2)), v_2 := ε_0/(4d t_0).
+- n := ⌊u/(4H)⌋, s_* := n/v̄, v_s := v̄ (1 + s/s_*)^{−d/(d+2)} (s ≥ 1), R(s) := Σ_{r=1}^{s} v_r,
+  S := ⌈6^{(d+2)/2} s_* n^{(d+2)/(2(d−2))}⌉ (drift duration; polynomial in n).
+- 𝔹 := Euclidean unit ball of ℝ^d, |𝔹| its volume; C_1 := 4d·2^d C_d; C_2 := (1+2d) 2^{d/2} C_1;
+  C_3 := C_2 max{1, (64πd)^{d/2}/|𝔹|}; C_7 := 2·d! + 6^d C_3·2d/(d−2) + (2 + 2C_d/(d−2))(2C_3)^{1−2/d} + 1.
+
+**(D0) Step laws.** p_0 := uniform law on E := {±e_1, …, ±e_d}. For ω ∈ 𝔹 and 0 ≤ v ≤ 1/(2d) put
+p^{ω,v}(±e_i) := (1 ± d v ω_i)/(2d). This is a probability on E (|ω_i| ≤ 1, dv ≤ ½) with mean vω, every value has
+probability ≥ 1/(4d), and
+p^{ω,v} = (1 − dv) p_0 + dv q^ω,  q^ω(±e_i) := (1 ± ω_i)/(2d) ≥ 0,  mean of q^ω = ω/d.
+So a p^{ω,v}-step can be realised as Bε^0 + (1−B)ε^q with independent B ~ Bernoulli(1−dv), ε^0 ~ p_0, ε^q ~ q^ω; in
+particular it differs from an SRW step with probability ≤ dv (coupling with the same ε^0). [elementary]
+
+*Step 1 (worst-case spreading).* As in Theorem B, Step 1: Z ≥ e^{−D−Hn} Ā_n, Ā_n = Y(ν_n, n), ν_n uniform on Λ_n.
+
+*Step 2 (drifted paths, change of measure).* For ω ∈ 𝔹 and y ∈ ℤ^d let P^ω_{y,n} be the law of the walk with γ_n = y and
+independent steps: γ_{n+s} − γ_{n+s−1} ~ p^{ω,v_s} for 1 ≤ s ≤ S and ~ p_0 for s > S. On the first S steps,
+dP_{y,n}/dP^ω_{y,n} = exp(−Σ_{s=1}^{S} ℓ_s),  ℓ_s := ln(2d p^{ω,v_s}(γ_{n+s} − γ_{n+s−1})).
+With x := d v_s ω_i ∈ [−½, ½]:
+E^ω[ℓ_s] = H(p^{ω,v_s} | p_0) = Σ_i (1/(2d)) g(x), g(x) := (1+x)ln(1+x) + (1−x)ln(1−x) ≤ (4/3)x²
+(g(0) = g′(0) = 0, g″(x) = 2/(1−x²) ≤ 8/3), so E^ω[ℓ_s] ≤ (2d/3) v_s²; and Var^ω(ℓ_s) ≤ max|ℓ_s|² ≤ 4d² v_s²
+(|ln(1 ± x)| ≤ 2|x| for |x| ≤ ½). Let
+Σ_2 := Σ_{s≥1} v_s² ≤ ∫_0^∞ v̄²(1 + x/s_*)^{−2d/(d+2)} dx = v̄² s_* (d+2)/(d−2) = v̄ n (d+2)/(d−2)
+(decreasing integrand). Good event (a set of path segments, depending on ω):
+G_ω := {Σ_{s=1}^{S} (ℓ_s − E^ω ℓ_s) ≤ 4d Σ_2^{1/2}}.
+Chebyshev (variance ≤ 4d²Σ_2) gives P^ω_{y,n}(G_ω) ≥ 3/4, and on G_ω: dP_{y,n}/dP^ω_{y,n} ≥ e^{−Γ},
+Γ := (2d/3)Σ_2 + 4d Σ_2^{1/2} (deterministic, independent of ω, y).
+By the Markov property at time n+S (a.s.), for every ω:
+Y(y,n) = E_{y,n}[∏_{j=n+1}^{n+S} w(γ_j,j) Y(γ_{n+S}, n+S)] ≥ e^{−Γ} E^ω_{y,n}[1_{G_ω} ∏_{j=n+1}^{n+S} w(γ_j,j) Y(γ_{n+S}, n+S)].
+Average over y ~ ν_n and ω ~ Unif(𝔹). Define the path measures on (γ_j)_{j≥n}
+Π̃(·) := ∫_𝔹 (dω/|𝔹|) Σ_y ν_n(y) P^ω_{y,n}(·),  Π(·) := ∫_𝔹 (dω/|𝔹|) Σ_y ν_n(y) P^ω_{y,n}(· ∩ G_ω),
+so Π ≤ Π̃, Π̃ is a probability and Π(1) ≥ 3/4. Then
+Ā_n ≥ e^{−Γ} F̄,  F̄ := E_Π[∏_{j=n+1}^{n+S} w(γ_j,j) Y(γ_{n+S}, n+S)],  F̄_T := E_Π[∏_{j=n+1}^{T} w(γ_j,j)] (T > n).
+F̄_T → F̄ a.s. (for T ≥ n+S it is a finite non-negative combination of the Y_T(·, n+S)). The measures Π, Π̃ do not
+depend on ξ.
+Budget: Hn ≤ u/4, and since v̄ ≤ v_1, v̄ ≤ 1, n ≤ u/(4H):
+Γ ≤ (2d(d+2)/(3(d−2))) v̄ n + 4d (v̄ n (d+2)/(d−2))^{1/2} ≤ u/8 + u/8 for u ≥ u_1 := 256 d²(d+2)/(H(d−2)).
+Hence, for u ≥ u_1:
+Φ ≤ D + u/2 − ln F̄.  (D1)
+
+*Step 3 (first collision of two drifted paths).* Let (y, ω, γ) and (y′, ω′, γ′) be independent, each with law Π̃ (i.e.
+y ~ ν_n, ω ~ Unif(𝔹), γ ~ P^ω_{y,n}), and τ := inf{t > n : γ_t = γ′_t}.
+
+**Lemma D2.** There is n_2 = n_2(d, β, law ξ) such that for n ≥ n_2: P(τ < ∞) ≤ C_7 n^{1−d}/v̄. [proved]
+
+*Proof.* (a) Put S_s := γ_{n+s} − y, S′_s := γ′_{n+s} − y′. Then γ_{n+s} − γ′_{n+s} = (y − y′) + (S_s − S′_s), y − y′ is
+independent of (S − S′), and P(y − y′ = z) ≤ max ν_n = 1/|Λ_n| ≤ 2·d! n^{−d} (F3(iii)). Hence
+P(γ_{n+s} = γ′_{n+s}) ≤ min{2·d! n^{−d}, sup_z P(S′_s − S_s = z)}.
+(b) Local bound for fixed ω, ω′ and 4 ≤ s ≤ S. Realise the steps by (D0): B_r, ε^0_r, ε^q_r for γ (law q^ω) and
+B′_r, ε′^0_r, ε′^q_r for γ′ (law q^{ω′}), r = 1, …, s, all independent. Let N := #{r ≤ s : B_r = 1} + #{r ≤ s : B′_r = 1}
+and U := Σ_r (1−B′_r) ε′^q_r − Σ_r (1−B_r) ε^q_r. Given (B, B′, ε^q, ε′^q), S′_s − S_s − U is a sum of N i.i.d. p_0-steps
+(p_0 is symmetric), so P(S′_s − S_s = z | ·) = q_N^{z−U}. N is a sum of 2s independent Bernoulli variables with means
+≥ ½, so P(N < s/2) ≤ e^{−s/4} (Hoeffding). On {N ≥ s/2} we have 2 ≤ N ≤ 2s and F3(iv) gives
+q_N^{z−U} ≤ C_1 2^{d/2} s^{−d/2} exp(−‖z−U‖²_∞/(16s)). Next, EU = Σ_r v_r(ω′ − ω) = (ω′−ω)R(s), and each coordinate of
+U − EU is a sum of 2s independent centred variables, each with range of length ≤ 2, so by Hoeffding
+P(|(U−EU)_i| ≥ t) ≤ 2e^{−t²/(4s)}. Splitting according to ‖U − EU‖_∞ ≥ ‖z − EU‖_∞/2 or not:
+E exp(−‖z−U‖²_∞/(16s)) ≤ (1 + 2d) exp(−‖z − EU‖²_∞/(64s)). Therefore
+P(S′_s − S_s = z | ω, ω′) ≤ C_2 s^{−d/2} exp(−‖z − (ω′−ω)R(s)‖²_∞/(64s)) + e^{−s/4}.  (D2)
+(c) Averaging. ω′ − ω has a density ≤ 1/|𝔹| on ℝ^d (convolution of two uniform densities on 𝔹). With ‖x‖²_∞ ≥ ‖x‖²_2/d,
+E_{ω,ω′}[s^{−d/2} exp(−‖z − (ω′−ω)R‖²_∞/(64s))] ≤ |𝔹|^{−1} s^{−d/2} R^{−d} ∫_{ℝ^d} exp(−‖x‖²_2/(64ds)) dx = (64πd)^{d/2} |𝔹|^{−1} R^{−d}.
+Hence sup_z P(S′_s − S_s = z) ≤ C_3 R(s)^{−d} + e^{−s/4} for 4 ≤ s ≤ S.
+(d) Growth of R. v(x) := v̄(1 + x/s_*)^{−d/(d+2)} is decreasing, so R(s) ≥ ∫_1^{s+1} v ≥ ρ(s) − v̄ with
+ρ(s) := ∫_0^s v = ((d+2)/2) n [(1 + s/s_*)^{2/(d+2)} − 1]. For s ≥ s_* (so 1 + s/s_* ≥ 2), using y^a − 1 ≥ (1 − 2^{−a}) y^a
+for y ≥ 2, a = 2/(d+2): ρ(s) ≥ c_4 n (s/s_*)^{2/(d+2)}, c_4 := ((d+2)/2)(1 − 2^{−2/(d+2)}) ≥ ½ ln 2 ≥ 1/3. For n ≥ 6,
+v̄ ≤ 1 ≤ c_4 n/2, so R(s) ≥ (n/6)(s/s_*)^{2/(d+2)} for s ≥ s_*. In particular, by the choice of S, R(S) ≥ n^{(d−1)/(d−2)}.
+(e) Drift stage. Using min(A, B+C) ≤ min(A,B) + min(A,C), (a), (c), (d), and s_* ≥ n ≥ 4 (so all s ≤ 3 lie below s_*):
+Σ_{s=1}^{S} P(γ_{n+s} = γ′_{n+s}) ≤ Σ_{s≤s_*} 2·d! n^{−d} + Σ_{s>s_*} C_3 6^d n^{−d}(s/s_*)^{−2d/(d+2)} + Σ_{s≥1} min(2·d! n^{−d}, e^{−s/4})
+≤ 2·d! n^{1−d}/v̄ + C_3 6^d n^{−d}(1 + s_*(d+2)/(d−2)) + (8d·d! ln n + 5) n^{−d}
+≤ (2·d! + 6^d C_3·2d/(d−2)) n^{1−d}/v̄ + (8d·d! ln n + 5) n^{−d}
+(Σ_{s>s_*} (s/s_*)^{−b} ≤ 1 + s_*/(b−1) for b = 2d/(d+2) > 1; split the last sum at s = 4d ln n; 1 ≤ s_*).
+(f) After the drift stage: for t = n+S+r, r ≥ 1, γ_t − γ′_t = (γ_{n+S} − γ′_{n+S}) + (an independent copy of γ_{2r}), so
+P(γ_t = γ′_t) ≤ min(m_S, C_d r^{−d/2}), m_S := sup_z P(γ_{n+S} − γ′_{n+S} = z) ≤ C_3 R(S)^{−d} + e^{−S/4} ≤ 2C_3 n^{−d(d−1)/(d−2)}
+for n ≥ n_2 (by (d), and e^{−S/4} ≤ e^{−n/4}). Splitting at r_0 := ⌈m^{−2/d}⌉, Σ_{r≥1} min(m, C_d r^{−d/2}) ≤
+(2 + 2C_d/(d−2)) m^{1−2/d} for m ≤ 1, so Σ_{t>n+S} P(γ_t = γ′_t) ≤ (2 + 2C_d/(d−2))(2C_3)^{1−2/d} n^{1−d}.
+(g) P(τ < ∞) ≤ Σ_{t>n} P(γ_t = γ′_t); add (e) and (f), and take n_2 so large that also (8d·d! ln n + 5)n^{−d} ≤ n^{1−d}. ∎
+
+**Lemma D3 (renewal).** Let ϑ > n be a stopping time for the joint filtration of (y, ω, γ, y′, ω′, γ′) (with (y,ω,y′,ω′)
+measurable at time n) such that γ_ϑ = γ′_ϑ on {ϑ < ∞}. Then P(∃t > ϑ : γ_t = γ′_t | F_ϑ) ≤ ρ on {ϑ < ∞}.
+Consequently, with L := L_{(n,∞)} = #{t > n : γ_t = γ′_t}:
+E[(1+λ)^L − 1] ≤ M_1 P(τ < ∞),  E[L (1+λ)^L] ≤ M_2 P(τ < ∞). [proved]
+
+*Proof.* Given F_ϑ, the differences X_r := (γ_{ϑ+r} − γ_ϑ) − (γ′_{ϑ+r} − γ′_ϑ) have independent steps ε_j − ε′_j
+(j = ϑ+1, ϑ+2, …) with ε_j ~ p^{ω,v_{j−n}} (or p_0 if j > n+S), ε′_j ~ p^{ω′,v_{j−n}} (or p_0), all independent. By (D0)
+couple every ε_j, ε′_j with SRW steps ε^0_j, ε′^0_j that differ from them with probability ≤ dv̄ each. The coupled
+process Σ(ε^0_j − ε′^0_j) has the law of (γ_{2r})_{r≥0}, which returns to 0 with probability π_d. Hence
+P(∃ 1 ≤ r ≤ t_0 : X_r = 0 | F_ϑ) ≤ π_d + 2d t_0 v̄ ≤ π_d + ε_0/2 (v̄ ≤ v_2).
+For r > t_0: among the 2r steps at least r/2 are SRW steps (B = 1; steps after n+S always are) except on an event of
+probability ≤ e^{−r/4} (Hoeffding), and on that event P(X_r = 0 | ·) ≤ C_d (r/2)^{−d/2} (F3(ii)). Summing over r > t_0
+gives ≤ C_d 2^{d/2}(2/(d−2)) t_0^{1−d/2} + 5e^{−t_0/4} ≤ ε_0/2. So the conditional return probability is ≤ ρ.
+Apply this at the successive collision times after τ: on {τ < ∞}, L = 1 + L′ with P(L′ ≥ k | F_τ) ≤ ρ^k. For
+non-decreasing g ≥ 0 with g(−1) := 0, E[g(L′) | F_τ] = Σ_{k≥0} (g(k) − g(k−1)) P(L′ ≥ k | F_τ) ≤ Σ_{k≥0} g(k) ρ^k. With
+g(k) = (1+λ)^{1+k} and g(k) = (1+k)(1+λ)^{1+k} this gives the two bounds, since (1+λ)^L − 1 and L(1+λ)^L vanish on
+{τ = ∞}. ∎
+
+*Step 4 (variance and overlap).* By F2 applied to Π, ⟨F̄_T⟩ = Π(1) ≥ 3/4 and, for every T > n,
+Var(F̄_T) = E_{Π⊗Π}[(1+λ)^{L_{(n,T]}} − 1] ≤ E_{Π̃⊗Π̃}[(1+λ)^{L} − 1] ≤ M_1 P(τ < ∞)
+(Π ≤ Π̃, the integrand is non-negative and non-decreasing in T; Lemma D3). ln F̄_T is a convex differentiable function of
+the finite vector (ξ(x,t))_{n<t≤T} (log of a positive combination of exponentials of linear forms) with
+∂ ln F̄_T/∂ξ(x,t) = β μ_T(γ_t = x), μ_T the polymer measure of F̄_T; so ‖∇ ln F̄_T‖² = β² O_T,
+O_T := Σ_{n<t≤T} Σ_x μ_T(γ_t = x)², and F̄_T² O_T = Σ_{t,x} (E_Π[∏_{j=n+1}^{T} w(γ_j,j); γ_t = x])². The computation of F2 with
+the indicator 1{γ_t = γ′_t = x} inserted gives
+⟨F̄_T² O_T⟩ = E_{Π⊗Π}[L_{(n,T]} (1+λ)^{L_{(n,T]}}] ≤ E_{Π̃⊗Π̃}[L (1+λ)^L] ≤ M_2 P(τ < ∞).
+
+*Step 5 (good set, Talagrand, conclusion).* Let P̂ := C_7 n^{1−d}/v̄ ≥ P(τ < ∞) (n ≥ n_2) and K² := 64 β² M_2 P̂. Let n_3
+be such that 4M_1P̂ ≤ ¼ for n ≥ n_3. Then for every T > n:
+Q(F̄_T < ¼) ≤ Q(|F̄_T − ⟨F̄_T⟩| > ½) ≤ 4 Var(F̄_T) ≤ ¼, and
+Q(F̄_T ≥ ¼, β² O_T > K²) ≤ Q(F̄_T² O_T > K²/(16β²)) ≤ 16β² M_2 P̂/K² = ¼.
+So G := {ln F̄_T ≥ −ln 4, ‖∇ ln F̄_T‖_2 ≤ K} has Q(G) ≥ ½, and Lemma T (f = ln F̄_T, m = −ln 4) gives
+Q(ln F̄_T ≤ −ln 4 − s) ≤ 2 exp(−s²/(4K²(b−a)²)) for all s > 0, T > n.
+Since F̄_T → F̄ a.s., Fatou gives Q(ln F̄ < −ln 4 − s) ≤ 2 exp(−s²/(4K²(b−a)²)).
+By (D1), Φ > u implies ln F̄ < −(u/2 − D) = −ln 4 − s with s := u/2 − D − ln 4 ≥ u/4 for u ≥ 4(D + ln 4). For u ≥ 8H,
+n ≥ u/(8H), so K² ≤ 64 β² M_2 C_7 (8H)^{d−1} u^{1−d}/v̄, and
+Q(Φ > u) ≤ 2 exp(−u²/(64 K² (b−a)²)) ≤ 2 exp(−c_D u^{1+d}),  c_D := v̄ / (4096 β² M_2 C_7 (b−a)² (8H)^{d−1}),
+for u ≥ u_D := max{u_1, 4(D + ln 4), 8H, 4H(n_D + 1)}, n_D := max{n_2, n_3, 6}. ∎
+
+**Remarks on Theorem D.**
+1. *Finite horizon* [proved, same proof]. For N ≤ n, Z^N ≥ e^{−D(N+1)} > e^{−u}. For N > n, Step 1 at horizon N gives
+   Z^N ≥ e^{−D−Hn} Y_N(ν_n, n). If N ≥ n+S, Step 2 with Y_N in place of Y gives Y_N(ν_n,n) ≥ e^{−Γ} F̄_N; if N < n+S, the
+   identity E_{y,n}[X] = E^ω_{y,n}[X e^{−Σ_{s≤S} ℓ_s}] for X = ∏_{j=n+1}^{N} w(γ_j,j) (a function of the first N−n ≤ S
+   steps) gives the same. Step 5 holds for every T = N > n without passing to the limit. Hence
+   Q(Z^N < e^{−u}) ≤ 2exp(−c_D u^{1+d}) for u ≥ u_D, uniformly in N; this supersedes Theorem B′ under its hypotheses.
+2. *Where the hypotheses enter.* The lower bound w ≥ e^{−D} is used in Step 1 and cannot be dropped: for Gaussian ξ,
+   Q(Φ > u) ≥ Q(ln w(0,0) < −2u)·Q(W ≤ e^{u}) ≥ ½e^{−Cu²} (Z = w(0,0)W with W independent of ξ(0,0), ⟨W⟩ ≤ 1), so
+   no bound of the form exp(−cu^{1+d}) holds. The upper bound ξ ≤ b is used only through F4. The L² condition is used
+   through M_1, M_2 < ∞ (Lemma D3).
+3. *Choice of profile.* Any profile v_s ≍ v̄ for s ≤ s_* and v_s ≍ v̄(s/s_*)^{−κ} for s ≥ s_* works if Σ v_s² ≍ v̄²s_*
+   (needs κ > ½) and Σ_{s>s_*} (s/s_*)^{−d(1−κ)} ≍ s_* (needs κ < 1 − 1/d); κ = d/(d+2) lies in (½, 1 − 1/d) for d ≥ 3.
+4. *Optimality.* Theorem A shows that the exponent 1+d cannot be improved. In Euclidean terms, the proof shows that
+   {Φ > u} lies at distance ≥ s/K ≳ u^{(1+d)/2} from the good set G in the coordinates (ξ(x,t))_{t>n}; the box of
+   Theorem A changes ≍ u^{1+d} coordinates by O(1), i.e. moves ξ by Euclidean distance ≍ u^{(1+d)/2}.
+
+## 6. Claims ledger (constructor A)
+
+| Id | Claim | Tag | Where |
+|---|---|---|---|
+| A | Q(Φ > u) ≥ ½exp(−C_A u^{1+d}) (any β, ξ non-degenerate; also Z^N for N ≥ ⌈3u/δ⌉) | [proved], new | §2 |
+| C | Q(Φ < −u) ≥ c e^{−Cu}; ⟨Z^l⟩ = ∞ for l > C; (L), (M) false | [proved]; known sharper (Junk–Lacoin 2025) | §3 |
+| B | Q(Φ > u) ≤ 2exp(−c_B u^d) (ξ ∈ [a,b], α_dλ < 1) | [proved], new; superseded by D | §4 |
+| B′ | Q(Z^N < e^{−u}) ≤ 2exp(−cu^{1+d}/K_0), N ≤ K_0u | [proved], new; superseded by D, Remark 1 | §4 |
+| D2 | first-collision bound P(τ < ∞) ≤ C_7 n^{1−d}/v̄ for drifted paths | [proved] | §5 |
+| D3 | renewal bound, return probability ≤ π_d + ε_0 for small v̄ | [proved] | §5 |
+| D | Q(Φ > u) ≤ 2exp(−c_D u^{1+d}) (ξ ∈ [a,b], α_dλ < 1), also for Z^N uniformly in N | [proved], new | §5 |
+| R | A + D: −ln Q(Φ > u) ≍ u^{1+d} in the regime ξ ∈ [a,b], α_dλ < 1 | [proved] (pending audit and blind reconstruction) | §2, §5 |
+
+Standard inputs used without proof: F3(ii) (LCLT sup bound, Lawler–Limic), F4 (Talagrand), uniform integrability of W in
+weak disorder (only for Prop C), Hoeffding's inequality.
+
+## 7. Remaining gaps and open points
+
+- (G1) Densities. Everything is stated for tail probabilities on the logarithmic scale; existence and decay of a density
+  of Φ (HKLN's literal wording) are not addressed. For discrete ξ even the existence of a density is unclear to us.
+- (G2) Beyond the L² region. Theorem A holds throughout; Theorem D uses α_dλ < 1 through M_1, M_2. Extending D to the
+  whole weak-disorder region would need a substitute for the second-moment control of F̄_T (e.g. L^p bounds with p < 2 do
+  not obviously control the overlap O_T).
+- (G3) Environments bounded below but unbounded above (e.g. ξ ≥ a with exponential moments): Step 1 survives, F4 does
+  not; a truncation argument seems plausible but is not written.
+- (G4) Constants: as β → 0 (law of ξ fixed) our constants behave like c_D ≍ β^{−2} (all other factors in c_D stay
+  bounded) and C_A ≍ β^{−1−d/2} (§2, Remark 2); the true small-β order of −u^{−1−d} ln Q(Φ > u) is not determined.
+- (G5) Literature: we found no prior proof of an exp(−cu^{1+d}) right-tail bound; a further check is needed before
+  claiming novelty.
+
+## 8. Numerical evidence for Lemma D2 — [numerical] (evidence only)
+
+`code_A/collisions.py`, output `code_A/collisions_out.txt` (d = 3, v̄ = 1/6, 10^5 pairs per row, seed 12345). Two
+independent walks start at time n uniformly on Λ_n; collisions are counted at times n+1, …, n+T with T = 20 s_* = 120n.
+"drift" = the walks of Theorem D (random ω ∈ 𝔹, profile v_s), "plain" = simple random walks (Theorem B).
+
+| n | E[L], plain | E[L], drift | P(L > 0), drift |
+|---|---|---|---|
+| 4 | 0.1390 ± 0.0016 | 0.1052 ± 0.0014 | 0.0730 |
+| 8 | 0.0745 ± 0.0012 | 0.0480 ± 0.0010 | 0.0326 |
+| 16 | 0.0384 ± 0.0009 | 0.0171 ± 0.0006 | 0.0119 |
+| 32 | 0.0175 ± 0.0006 | 0.0050 ± 0.0003 | 0.0035 |
+| 45 | 0.0109 ± 0.0005 | 0.0028 ± 0.0002 | 0.0019 |
+
+Local log-log slopes of the drifted E[L]: 1.13, 1.49, 1.77, 1.71, consistent with the approach to d − 1 = 2 predicted by
+Lemma D2 (the drift beats diffusion only once s_* = 6n ≪ n², so small n is a crossover regime). The plain counts are
+truncated at T = 120n, which biases their slope upward (the untruncated plain count decays like n^{2−d} = n^{−1}); they
+serve only as a reference.

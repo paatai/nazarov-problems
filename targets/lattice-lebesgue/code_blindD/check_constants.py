@@ -28,17 +28,33 @@ def g_L(L, s, J=None):
     return ph @ c, (8 * L / np.pi) ** 2 / J
 
 
+def im_g_exact(L, s):
+    """Im g_L(s) = (1/2) int rho_L(u) cot(pi(s-u)) du, rho_L(u) = L*8*(1-8L|u|)_+ ."""
+    from mpmath import quad
+    L = mpf(L)
+    s = mpf(s)
+    h = 1 / (8 * L)
+    f = lambda u: L * 8 * (1 - 8 * L * abs(u)) * cot(mpi * (s - u))
+    return float(quad(f, [-h, 0, h]) / 2)
+
+
 def check_D2():
     print("D2: lower bound 0.5*cot(9 pi/(8L))/L at L=8:", float(cot(9 * mpi / 64) / 2 / 8))
-    for L in [8.0, 8.5, 11.3, 16.0, 64.0, 256.0]:
-        s = np.linspace(1 / (2 * L), 1 / L, 801)[:-1]
+    for L in [8.0, 16.0]:
+        s = np.linspace(1 / (2 * L), 1 / L, 201)[:-1]
         g, tail = g_L(L, s)
         re_dev = np.max(np.abs(g.real - 0.5))
-        m = np.min(np.abs(g.imag)) / L
-        # integral over S = {1/(2L) <= |s| < 1/L} of |g| (both signs equal by symmetry)
-        integ = 2 * np.trapezoid(np.abs(g), s)
-        print(f"  L={L:7.1f}: max|Re g-1/2|={re_dev:.2e} (tail<={tail:.1e}), "
-              f"min|Im g|/L={m:.5f}, int_S|g|={integ:.4f}")
+        ex = np.array([im_g_exact(L, x) for x in s[::20]])
+        print(f"  series L={L}: max|Re g-1/2|={re_dev:.2e} (tail<={tail:.1e}); "
+              f"max|Im g(series)-Im g(integral)|={np.max(np.abs(g.imag[::20]-ex)):.2e}")
+    for L in [8.0, 8.5, 11.3, 16.0, 64.0, 256.0, 1e4]:
+        s = np.linspace(1 / (2 * L), 1 / L, 401)[:-1]
+        im = np.array([im_g_exact(L, x) for x in s])
+        m = np.min(np.abs(im)) / L
+        absg = np.sqrt(0.25 + im ** 2)
+        integ = 2 * np.trapezoid(absg, s)
+        print(f"  L={L:9.1f}: min|Im g|/L={m:.6f}, int_S|g| ~ {integ:.4f}, "
+              f"quadrant integral ~ {integ**2:.4f} (claimed >= 0.0174; crude 0.1321^2={0.1321**2:.5f})")
 
 
 def S_sum(L, J=None):
@@ -52,21 +68,33 @@ def majorant_sum(L, J=None):
     if J is None:
         J = int(20000 * L)
     j = np.abs(np.arange(-J, J + 1)).astype(float)
-    h = np.minimum(1.0, (8 * L / (np.pi * np.maximum(j, 1e-300))) ** 4)
+    h = np.ones_like(j)
+    nz = j > 0
+    h[nz] = np.minimum(1.0, (8 * L / (np.pi * j[nz])) ** 4)
     return np.sum(h)
 
 
 def tail_delta(L1, L2, r, box=None):
-    """(L1 L2)^{-1} sum_{|k|>=r} w(k)^2, computed on a large box."""
+    """(L1 L2)^{-1} sum_{|k|>=r} w(k)^2 = sum_{k1} w1(k1) * (total2 - sum_{k2^2 < r^2-k1^2} w2(k2))."""
     if box is None:
-        box = int(max(60 * max(L1, L2), 3 * r))
+        box = int(max(2000 * max(L1, L2), 3 * r))
     k = np.arange(-box, box + 1)
     w1 = bhat(k / L1) ** 2
     w2 = bhat(k / L2) ** 2
-    K1, K2 = np.meshgrid(k, k, indexing="ij")
-    mask = K1.astype(float) ** 2 + K2.astype(float) ** 2 >= r * r
-    W = np.outer(w1, w2)
-    return np.sum(W[mask]) / (L1 * L2)
+    total2 = w2.sum()
+    # c2[n] = sum_{|k2| <= n} w2(k2)
+    half = w2[box:]
+    c2 = np.cumsum(half) * 2 - half[0]
+    out = 0.0
+    for i, k1 in enumerate(k):
+        rem = r * r - float(k1) ** 2
+        if rem <= 0:
+            inner = total2
+        else:
+            n = int(np.ceil(np.sqrt(rem))) - 1  # largest |k2| with k2^2 < rem
+            inner = total2 - c2[min(n, box)]
+        out += w1[i] * inner
+    return out / (L1 * L2)
 
 
 def check_sums():
@@ -78,7 +106,7 @@ def check_sums():
 
 def check_tails():
     print("Tail T(L1,L2,r) = (L1L2)^-1 sum_{|k|>=r} w^2 versus bound 549(1+4.25/r)(L1^3+L2^3)/r^3:")
-    for (L1, L2, r) in [(8, 8, 2700), (16, 8, 5400), (16, 16, 5400), (32, 32, 10700), (8, 32, 10700)]:
+    for (L1, L2, r) in [(8, 8, 2667), (16, 8, 5334), (16, 16, 5334), (32, 32, 10667), (8, 32, 10667)]:
         t = tail_delta(L1, L2, r)
         b = 549 * (1 + 4.25 / r) * (L1 ** 3 + L2 ** 3) / r ** 3
         print(f"  L1={L1}, L2={L2}, r={r}: T={t:.3e}, bound={b:.3e}, L/r={max(L1,L2)/r:.2e}")

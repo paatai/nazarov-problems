@@ -135,7 +135,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - sphere-skeletons (P037-Q7 / N069, skeletons of the gradient flow for N uniform points on the sphere): running (bc-9c8a7c9d…).
 - gef-deviations (P067-Q8 / N078, large and huge deviations of smooth linear statistics of GEF zeros): running (bc-827714b3…).
 - centers-mean-width (P139-Q3 / N121, sharp centroid–boundary-centroid constants for mean width, d ≥ 3): running (bc-363a37e5…).
-- polymer-tails (P131-Q3 / N216, tails of Φ = −ln Z^∞ and moment growth in weak disorder): running (bc-7213578a…).
+- polymer-tails (P131-Q3 / N216, tails of Φ = −ln Z^∞ and moment growth in weak disorder): constructor A (09:05 PT; unaudited): right tail
+  −ln Q(Φ > u) ≍ u^{1+d} (the HKLN exponent) for ξ ∈ [a,b], α_dλ < 1 (Thm A lower bound, any β; Thm D upper bound via drifted
+  paths, collision lemmas, Talagrand); left tail and moments: (L), (M) false (known sharper, Junk–Lacoin 2025). Hostile (bc-2b772682…), blind A
+  (Thm A, Prop. C; bc-b2c8ab1d…), blind B (Thms B, D; bc-481a60ee…): running.
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)
