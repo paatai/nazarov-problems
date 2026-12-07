@@ -56,3 +56,12 @@ theorem); Σ₃ a stopping-time embedding at p′ < 2 needing only (B3); Σ₄ b
   dual for p < 2) and the reduction (the copied list suffices iff the missing lemmas M1, M2 hold). Theorem A is hostile-checked (partly known).
 - Open: M1, M2 (constructor B running). Novelty: Theorems B, C and the reduction new as far as we can tell.
 
+## Blind reconstruction B (M1), level 1 (bc-d5c5334a…, `blind_reconstruction_B.md`), finished 2026-12-07 04:08 PT — recorded by the coordinator
+**VALID.** For p > 2: [w,v]_{p,p} ≤ √p·C_{B1}^{1/(2(p−1))}·Λ^{(p−2)/(2(p−1))} ≤ √p·Λ with Λ = C_{B1}^{1/p} + p(p−1)C_{B3}^{1/p′} + C_{B5}^{1/p′}/4.
+Mechanism: L^{p/2}-duality reduces [w,v]² to the norm of h ↦ sup_Q⟨w⟩_Q⟨hv⟩_Q from L^{p/(p−2)}(v) to L^{p/(p−2)}(w); a Sawyer-type argument (proved
+in full) reduces it to a testing condition; (B1) reduces that to ∫_J (M^J v)^{p′} w ≤ C v(J), obtained from the Doob decomposition of v's
+Lebesgue martingale under w dx/w(J) (drift ⟨v⟩_I p_I q_I/4 controlled by (B5); increments ≤ |Δ_I v| controlled by (B3) via Doob and
+Burkholder; the start ⟨v⟩_J by (B1)). Numerics (evidence) agree, including on Vuorinen's separating example. Coordinator's comparison: the
+same architecture as constructor B's Theorems 1–3 (duality + Sawyer testing for the maximal operator + maximal testing from (B1), (B3), (B5)).
+Hostile audit B pending.
+

@@ -180,3 +180,36 @@ uniform over the whole class 𝔠_θ" (line 650) therefore overstates slightly. 
 
 **Verdict (item 8): VALID WITH FIXES** — the theorem and its proof are VALID as written; the only fix is the wording of the
 lead sentence of Remark 5.5 (R1).
+
+### Item 11 — Theorem 6.2 and its constants (my derivation, written before reading the paper's proof, lines 695–758)
+
+Statement read: lines 659–692 (notation, (6.1), Lemma 6.1 with proof — checked, correct). Write W̃ = W̃_τ, Ṽ = Ṽ_τ.
+
+*Large τ.* W₁ ≥ W₀, V₁ ≥ V₀, so W̃ ≥ min(1,τ²)W₀ and Ṽ ≥ min(1,τ²)V₀. For τ ≥ τ₀ (any τ₀ ≤ 1), N_τ(u) ≥ τ₀|u|₀ and
+K(τ,u) ≤ ‖u‖_{H_{k₀}} ≤ √2|u|₀ ≤ √2τ₀^{−1}N_τ(u).
+
+*Small τ < τ₀.* Put R = τ^{−1/(pδ)}, ρ = τ^{−1/(qδ)}, so τ²R^{2pδ} = τ²ρ^{2qδ} = 1 and **R^{2pk₀} = ρ^{2qk₀}** (= τ^{−2k₀/δ}).
+With τ₀ = 2^{−max(p,q)δ/2}, R, ρ ≥ √2. Fix an even χ ∈ C_c^∞([−1,1]), 0 ≤ χ ≤ 1, χ = 1 on [−½,½]; χ_R = χ(·/R); P_ρ = Fourier
+multiplier χ(·/ρ), i.e. convolution with φ_ρ, ‖⟨·⟩^rφ_ρ‖₁ ≤ D := ∫⟨z⟩^{max(p,q)m}|χ̂(z)|dz for r ≤ max(p,q)m (ρ ≥ 1); same for
+R χ̂(R·). Elementary facts: (b) on |x| ≤ R, τ²W₁ ≤ 2^{pδ}W̃ (⟨x⟩² ≤ 2R²); on |x| ≥ R/2, W₀ ≤ 4^{pδ}W̃; the same on the Fourier side
+with ρ, q; (a) Lemma 6.1: ∫W̃|φ_ρ*u|² ≤ 2^{pm}D²∫W̃|u|², and the analogue for Ṽ with 2^{qm}.
+
+Decomposition u₁ = χ_R·P_ρu, u₀ = u − u₁ = Q_ρu + (1−χ_R)P_ρu (Q_ρ = I − P_ρ).
+1. τ²∫W₁|u₁|² ≤ 2^{pδ}∫W̃|P_ρu|² ≤ 2^{pδ+pm}D²∫W̃|u|².
+2. û₁ = Rχ̂(R·) * (χ(·/ρ)û); the second factor lives on |η| ≤ ρ where τ²V₁ ≤ 2^{qδ}Ṽ; with V₁(ξ) ≤ 2^{qm}⟨ξ−η⟩^{2qm}V₁(η) and
+   Young, τ²∫V₁|û₁|² ≤ 2^{qm+qδ}D²∫Ṽ|û|². So τ²|u₁|₁² ≤ 2^{max(p,q)(m+δ)}D²N_τ(u)².
+3. Q_ρu, Fourier side: support |ξ| ≥ ρ/2, so ≤ 4^{qδ}∫Ṽ|û|².
+4. Q_ρu, space side: on |x| ≥ R/2, ≤ 4^{pδ}·2(1+2^{pm}D²)∫W̃|u|²; on |x| < R/2, W₀ ≤ R^{2pk₀} and
+   ∫|Q_ρu|² ≤ ∫_{|ξ|≥ρ/2}|û|² ≤ 4^{qδ}(ρ/2)^{−2qk₀}∫Ṽ|û|², so this piece is ≤ 4^{qm}∫Ṽ|û|² by R^{2pk₀} = ρ^{2qk₀}.
+5. g = (1−χ_R)P_ρu, space side: support |x| ≥ R/2, ≤ 4^{pδ}2^{pm}D²∫W̃|u|².
+6. g, Fourier side, bulk |ξ| ≤ 2ρ: ≤ ⟨2ρ⟩^{2qk₀}∫_{|x|≥R/2}|P_ρu|² ≤ 5^{qk₀}ρ^{2qk₀}(R/2)^{−2pk₀}4^{pδ}2^{pm}D²∫W̃|u|²
+   = 5^{qk₀}4^{pk₀+pδ}2^{pm}D²∫W̃|u|².
+7. g, Fourier side, tail |ξ| > 2ρ: there ĝ = −(χ_RP_ρu)^ = −∫Rχ̂(R(ξ−η))χ(η/ρ)û(η)dη with |ξ−η| ≥ |ξ|/2. With
+   c_n = sup⟨z⟩^n|χ̂(z)|: |ĝ(ξ)| ≤ c_n2^nR^{1−n}|ξ|^{−n}(2ρ)^{1/2}‖u‖₂, and ‖u‖₂² ≤ τ^{−2}∫W̃|u|² (W̃ ≥ τ² for τ ≤ 1). Hence the tail
+   is ≤ c_n²4^n·2ρ·2^{qk₀}·2(2ρ)^{2qk₀−2n+1}/(2n−2qk₀−1)·R^{2−2n}τ^{−2}∫W̃|u|², and the power of τ in R^{2−2n}ρ^{2qk₀−2n+2}τ^{−2} is
+   (2n−2)/(pδ) + (2n−2−2qk₀)/(qδ) − 2 ≥ 0 as soon as **n ≥ pδ + qk₀ + 1** (then also 2n > 2qk₀ + 1). So the tail is ≤ C·N_τ(u)².
+Hence |u₀|₀² ≤ C₄N_τ(u)², τ²|u₁|₁² ≤ C₅N_τ(u)² with explicit C₄, C₅ depending on p, q, k₀, m, χ, and by (6.1)
+K(τ,u) ≤ √2(|u₀|₀ + τ|u₁|₁) ≤ √2(C₄^{1/2} + C₅^{1/2})N_τ(u). Altogether **C_B = √2 max(τ₀^{−1}, C₄^{1/2} + C₅^{1/2})**. ∎
+
+The structure (threshold τ₀ = 2^{−max(p,q)δ/2}, D_χ with exponent max(p,q)m, the integer n ≥ pδ + qk₀ + 1 for the Schwartz tail,
+and the final form of C_B) is what STATUS item 11 lists; the bookkeeping of C₃ is compared below.

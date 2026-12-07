@@ -43,6 +43,16 @@ constants are finite). In particular the copied list of Nazarov–Treil–Volber
 - Step 3 (done): full proof with constants written below (Theorem, Lemmas 1–5).
 - Step 4 (done): converse bound (Remark 1) and checks of cited theorems (Doob; Burkholder, Astérisque 157–158 (1988),
   Thm 3.1, text verified at numdam.org).
+- Step 5 (done): literature cross-check against Vuorinen, Studia Math. 237 (2017), arXiv:1504.05759 (§3 definition, §6
+  examples). His quadratic 𝒜_{p,p} constant [σ,w]_{p,p} with σ = our w (input) and his w = our v (output) is exactly the
+  [w,v]_{p,p} above. His separating example for p > 2 (Lemma 6.1 b), obtained via his duality Lemma 3.1) is, in our
+  notation, v = χ_{Q_0}, w = Σ_{k≥1}|Q_0^{(k)}|^{p'−1}χ_{Q_0^{(k)}∖Q_0^{(k−1)}}, |Q_0| = 1. There (B1) holds but (B3) fails:
+  for J = Q_0^{(K)} and x ∈ Q_0^{(k)}∖Q_0^{(k−1)}, S_J v(x) ≥ |Δ_{Q_0^{(k)}} v| = 2^{−(k−1)}, so
+  ∫_J (S_J v)^{p'} w ≥ Σ_{k=1}^K 2^{−(k−1)p'}·2^{k(p'−1)}·2^{k−1} = 2^{p'−1}K while v(J) = 1. Consistent with the Theorem.
+  [numerical] On trees of depth 4…10 (ε = 1e−6 background added to make the weights positive), p = 3, 4: C_B1 ≈ 0.6 stays
+  bounded while C_B3, C_B5, C_MT, C_T grow linearly in the depth and the optimized lower bound for [w,v]_{p,p}^2 grows,
+  inside the window of Remark 1; in the swapped orientation all constants stay bounded.
+  I did not find the two-sided characterization of Remark 1 in [Vu17] §3 or §6; its novelty is not assessed here.
 
 ---
 

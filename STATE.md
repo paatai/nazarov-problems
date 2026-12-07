@@ -96,7 +96,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   and M2 ((b_p) ⇒ (LT_p)). Hostile: all VALID (C2, C7 with fixes); Theorems B, C, Cor. C.1 new as far as we can tell, Theorem A partly
   known; no counterexample to M1, M2. Blind level 1: Theorems B, C, Cor. C.1 VALID ⇒ **N004 VERIFIED partial** (03:07 PT). Constructor B
   (03:52 PT, unaudited): M1 proved (Theorems 1–3); M2 reduced to a packing condition (P_a), a < 2/(p−2) (holds at a = 2/(p−2)); partial M2
-  (entropy-A∞ w; depth-n loss); penalized-corona route refuted. Hostile B (bc-2bdb5a88…), blind M1 (bc-d5c5334a…), constructor C on (P_a)
+  (entropy-A∞ w; depth-n loss); penalized-corona route refuted. Blind M1: VALID. Hostile B (bc-2bdb5a88…) and constructor C on (P_a)
   (bc-623cf6b6…): running. Paper after these return.
 - dilation-transport (P051-Q2 / N105, transport proof of the sharp dilation inequalities): constructor A (01:51 PT; unaudited): n = 1 sharp (1.5)
   by model transport (one monotone map ν_κ → μ per gap; transfer lemma L2; BN's reduction to single gaps); R^n via BN localization (not
