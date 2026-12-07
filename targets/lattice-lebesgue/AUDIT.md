@@ -77,3 +77,10 @@ Paper audit 1's re-review (bc-97987381…) found, independently of constructor B
 corner (cusp half-width ≤ 1/e < ½), and Travaglini's vertex localisation (Colloq. Math. 65 (1993), pp. 107, 110) gives L_N(W_O) ≳ ln² N
 (checked by proof and numerically). Recorded as supporting evidence for C2; the formal verification is by hostile B and blind C.
 
+## Blind reconstruction D, level 1 (bc-861cef63…, `blind_reconstruction_D.md`), finished 2026-12-07 09:07 PT — recorded by the coordinator
+From `blind_statements_D.md` only. **All seven claims VALID**, own proofs: D1 (|F∗ν| ≤ |F|∗μ, Tonelli; enlarged dyadic shells overlap ≤ 2×2,
+K = 4); D2 (Re g_L = ½ + ½ρ_L, Im g_L = ½∫ρ_L(u)cot π(s−u)du; 0.1321 and 0.0174 reproduced); D3 (D1 + quadrant model; Cauchy–Schwarz and
+Parseval for the error); D4 (tail bound; a lattice line costs O(1/min L); summation by parts for (c); caveat: ε ≤ 1 in (b)); D5 (constants
+reproduced); D6 (Poisson summation); D7 (norm argument for cubic θ; Minkowski's second theorem gives a sublattice on one coset of which R_N is a
+convex lattice set; Hanson + MPS give (2/9 − o(1))C₀² ln² N, implying the stated bound for N ≥ N₀(α); the constants 1344 and 1/12 not re-derived).
+

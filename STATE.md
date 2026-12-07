@@ -122,7 +122,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   n ≥ 2 locally convex extreme; protrusions on ≤ N^{1−ε} hyperplanes removable. Open: (Q*_2) (square + four exponentially thin cusps).
   Paper (16 pp.) in re-review — finalization DEFERRED: constructor B (08:36 PT; unaudited) claims Example O satisfies the conjecture
   (localization at a square corner, Travaglini) and the conjecture for piecewise-C² planar sets; multiscale perturbation theorem; quasi-periodic
-  dithering. Hostile B (bc-e4291412…), blind C (localization, bc-dcb40884…), blind D (multiscale, bc-861cef63…): running. Then paper v2.
+  dithering. Blind D (09:07 PT): multiscale part D1–D7 all VALID. Hostile B (bc-e4291412…), blind C (localization,
+  bc-dcb40884…): running. Then paper v2.
 - rough-burgers (P046-Q3 / N170, uniqueness of L^p-data solutions of the critical fractal Burgers equation): **N170 SOLVED** (06:49 PT;
   all claims VERIFIED by hostile A, B and blind A, B): answer NO — V(x) = (2/π) log cot(πx/2), ½V² + H̃V = ½, an unbounded stationary
   distributional solution in every L^p, versus S(·)V (bounded for t > 0): non-uniqueness in C([0,T]; L^p) for every p; also L² stationary

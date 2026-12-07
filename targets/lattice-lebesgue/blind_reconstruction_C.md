@@ -105,3 +105,73 @@ $$F_g(t)=\sum_kf(k)\int e(-(k-v)\cdot s)\,d\mu(s)\,e(k\cdot t)=\int e(v\cdot s)\
 Hence $|F_g(t)|\le\int|F_f(t-s)|\,d\mu(s)$, and by Tonelli ($F_f$ is continuous) and translation invariance of Haar measure,
 $\|g\|_W\le\int\!\!\int|F_f(t-s)|\,dt\,d\mu(s)=\|f\|_W$. $\square$ (Holds verbatim for complex $\mu$ with $\|\mu\|\le1$.)
 Numerically: random complex $f$ on a $40\times40$ box and random Fejér tents give $\max\|f\psi\|_W/\|f\|_W=0.27$; $\|\psi\|_W=1.000$.
+
+## 3. C3 (convex caps) — VALID, with the stated constants (slightly better: $\lambda\lfloor H\rfloor$ in place of $\lambda(H-2)$)
+
+**Theorem 3.** Let $K\subset\mathbb R^2$ be compact convex and $\pi\in\mathbb Z^2$ primitive ($\pi=e_1$ is the stated case). Put
+$m_K=\min_K\pi\cdot x$, $K_h=\{x\in K:\pi\cdot x\le m_K+h\}$ and $\sigma(h)=|K\cap\{\pi\cdot x=m_K+h\}|/|\pi|$ (0 if empty). Let $H>0$,
+$\lambda=\sigma(H)/H$, $\rho\ge0$, $p\in\mathbb R^2$ with $K_H\subset\bar B(p,\rho)$, $B=B(p,3\rho+4)$, and $R\subset\mathbb Z^2$ finite with either
+(conv) $\mathbb Z^2\cap\operatorname{int}K\cap B\subset R\cap B\subset K$, $\varepsilon=0$, or (compl) $(\mathbb Z^2\cap B)\setminus K\subset R\cap B\subset\mathbb Z^2\setminus\operatorname{int}K$, $\varepsilon=1$. Then
+$$\|R\|\ \ge\ \tfrac{C_0^2}{16}\big[\ln_+^2(\lambda\lfloor H\rfloor)-\ln^2(e+\lambda)\big]-\varepsilon .$$
+For $\pi=e_1$, $\sigma$ is the usual section length and $\lfloor H\rfloor>H-2$, so this contains C3 as stated; the side conditions
+$H\ge3$, $\rho\ge1$ are not needed. For general $\pi$ this is "the same in any primitive lattice direction", with depth measured by
+$\pi\cdot x$ and the section length in lattice units (Euclidean length divided by $|\pi|$, i.e. the length after a $GL_2(\mathbb Z)$ change
+of variables sending $\pi\cdot x$ to $x_1$); see Remark 9.2.
+
+*Proof.* Step 1 (reduction). Let $S=R\cap B$ (conv) or $S=(\mathbb Z^2\cap B)\setminus R$ (compl). In both cases $S\subset B$ and
+$\mathbb Z^2\cap\operatorname{int}K\cap B\subset S\subset K$ (compl: a lattice point of $\operatorname{int}K\cap B$ is not in $R$; a point of $S$
+outside $K$ would lie in $(\mathbb Z^2\cap B)\setminus K\subset R$). Let $\psi$ be the localiser of Lemma 2 for $(p,\rho)$. As
+$\operatorname{supp}\psi\subset B$, $1_R\psi=1_S\psi$ (conv) and $1_R\psi=\psi-1_S\psi$ (compl). By C1 and $\|\psi\|_W=1$,
+$\|R\|\ge\|1_R\psi\|_W\ge\|1_S\psi\|_W-\varepsilon$.
+Step 2 (trivial cases). If $\sigma(H)=0$ or $\lfloor H\rfloor\le1$, the bracket is $\le\ln_+^2\lambda-\ln^2(e+\lambda)<0$. Otherwise
+$K\cap\{\pi\cdot x=m_K+H\}$ is a nondegenerate segment and $K$ also has a point with $\pi\cdot x=m_K$, so $K$ is not contained in a line,
+$\operatorname{int}K\neq\emptyset$, and $H\le w:=\max_K\pi\cdot x-m_K$.
+Step 3 (hypotheses of Lemma 3) with $m_0=\lceil m_K\rceil$, $\theta=\frac14$, $I=\lfloor H\rfloor-1\ge1$.
+(i) $S\subset K\subset\{\pi\cdot x\ge m_K\}$ and $\pi\cdot k\in\mathbb Z$, so $\pi\cdot k\ge m_0$.
+(ii) If $k\in S$ and $\pi\cdot k\le m_0+I$ then $\pi\cdot k<m_K+1+\lfloor H\rfloor-1\le m_K+H$, so $k\in K_H\subset\bar B(p,\rho)$ and $\psi(k)\ge\frac14$.
+(iii) For $1\le i\le I$ let $h_i=m_0+i-m_K\in[i,i+1)$; then $0<h_i<\lfloor H\rfloor\le H\le w$. By (F1) the line $L_i=\{\pi\cdot x=m_0+i\}$
+meets $\operatorname{int}K$; by Brunn (T5) ($\sigma$ concave on $[0,w]$, $\sigma(0)\ge0$) $\sigma(h_i)\ge(h_i/H)\sigma(H)\ge\lambda i$; by (F2)
+$\operatorname{int}K\cap L_i$ is an open segment of length $|\pi|\sigma(h_i)$, which by Lemma 1(c) contains $\ge\lceil\sigma(h_i)\rceil-1\ge\lceil\lambda i\rceil-1$
+lattice points. They lie in $\mathbb Z^2\cap\operatorname{int}K\cap K_H\subset\mathbb Z^2\cap\operatorname{int}K\cap B\subset S$. So $n_i=\lceil\lambda i\rceil-1$
+works, and $1+n_i\ge\max(1,\lambda i)$.
+Step 4. Lemma 3, then $i+1\le2i$, then Lemma 4(A) with $J=I$:
+$\|1_S\psi\|_W\ge\frac{C_0^2}4\sum_{i=1}^I\frac{\ln_+(\lambda i)}{i+1}\ge\frac{C_0^2}8\sum_{i=1}^I\frac{\ln_+(\lambda i)}{i}\ge\frac{C_0^2}{16}\big[\ln_+^2(\lambda\lfloor H\rfloor)-\ln^2(e+\lambda)\big]$. $\square$
+
+## 4. C2 (clean corners) — VALID
+
+**Theorem 4.** Let $C=\bigcup_{j=1}^q\Sigma_j$ be admissible with $(\pi,\gamma)$ as in the definition, and $\lambda_C:=|C\cap\{\pi\cdot x=1\}|/|\pi|$
+(the number of lattice points per unit of $\pi$-depth; $\lambda_C>0$). Let $R\subset\mathbb Z^2$ be finite with a clean corner of type $C$ and
+radius $r>4$ at $p\in\mathbb R^2$; $\varepsilon=0$ for the convex type, $1$ for the complementary type; $Y:=\lfloor\gamma|\pi|(r-4)/3\rfloor$. Then
+$$\|R\|\ \ge\ \tfrac{C_0^2}{16}\big[\ln_+^2(\lambda_CY/2)-\ln^2(q+e+\lambda_C)\big]-\varepsilon,\tag{4.1}$$
+$$\text{and, if }q=1:\quad\|R\|\ \ge\ \tfrac{C_0^2}{16}\big[\ln_+^2(\lambda_CY)-\ln^2(e+\lambda_C)\big]-\varepsilon.\tag{4.2}$$
+Consequently, with $c_1=\lambda_C\gamma|\pi|/12$: for $r\ge8+6/(\gamma|\pi|)$, $\|R\|\ge\frac{C_0^2}{16}[\ln_+^2(c_1r)-\ln^2(q+e+\lambda_C)]-\varepsilon$, and
+for $r\ge r_0(C):=\max\{8+6/(\gamma|\pi|),\,2/c_1\}$,
+$\|R\|\ge\frac{C_0^2}{32}\ln^2r-c'(C)$ with $c'(C)=\frac{C_0^2}{16}[\ln^2c_1+\ln^2(q+e+\lambda_C)]+\varepsilon$. So $c(C)=C_0^2/32$ is even absolute.
+
+*Proof.* Step 1 (reduction). Let $B=B(p,r)$ and $S=R\cap B$ (convex type) or $S=(\mathbb Z^2\cap B)\setminus R$ (complementary type). In both
+cases $S\subset B$ and $\mathbb Z^2\cap(p+C^\circ)\cap B\subset S\subset p+C$ (complementary: a lattice point of $(p+C^\circ)\cap B$ is not in $R$;
+a point of $S$ outside $p+C$ would lie in $(\mathbb Z^2\cap B)\setminus(p+C)\subset R$). Let $\rho=(r-4)/3$ and $\psi$ the localiser of
+Lemma 2 for $(p,\rho)$; $\operatorname{supp}\psi\subset B(p,3\rho+4)=B$. As in Theorem 3, $\|R\|\ge\|1_S\psi\|_W-\varepsilon$.
+Step 2. If $Y\le1$ the right sides of (4.1), (4.2) are negative. Let $Y\ge2$, $m_0=\lceil\pi\cdot p\rceil$, $\theta=\frac14$, $I=Y-1\ge1$.
+Admissibility gives, for $y\in C$, $\gamma|\pi||y|\le\pi\cdot y$.
+(i) $S\subset p+C\subset\{\pi\cdot x\ge\pi\cdot p\}$, so lattice points of $S$ have $\pi\cdot k\ge m_0$.
+(ii) If $k\in S$, $\pi\cdot k\le m_0+I$, then $y=k-p\in C$ and $\pi\cdot y<I+1=Y\le\gamma|\pi|\rho$, so $|y|<\rho$ and $\psi(k)\ge\frac14$.
+(iii) For $1\le i\le I$ let $h=m_0+i-\pi\cdot p\in[i,i+1)$. Each sector meets the line $\{\pi\cdot y=h\}$ in its interior (if
+$z\in\operatorname{int}\Sigma_j$ then $\pi\cdot z>0$ and $(h/\pi\cdot z)z\in\operatorname{int}\Sigma_j$), so by (F2) $O_j:=\operatorname{int}\Sigma_j\cap\{\pi\cdot y=h\}$ is the
+open segment $\operatorname{relint}(\Sigma_j\cap\{\pi\cdot y=h\})$. Their union $O\subset C^\circ\cap\{\pi\cdot y=h\}$ differs from
+$C\cap\{\pi\cdot y=h\}=h\,(C\cap\{\pi\cdot y=1\})$ by at most $2q$ points, so $|O|=h|\pi|\lambda_C$, and $O$ is a disjoint union of at most $q$ open
+segments (its components; each contains some $O_j$). By Lemma 1(c), $p+O$ contains at least $\lambda_Ch-q\ge\lambda_Ci-q$ lattice points of
+$\ell_{m_0+i}$. They lie in $p+C^\circ$, and in $B(p,\rho)\subset B$ by the computation in (ii); hence in $S$. So $n_i=\max(0,\lceil\lambda_Ci-q\rceil)$
+works and $1+n_i\ge\max(1,\lambda_Ci-q+1)$ (for $q=1$: $\ge\max(1,\lambda_Ci)$).
+Step 3. Lemma 3, $i+1\le2i$, and Lemma 4(B) (Lemma 4(A) if $q=1$) with $J=I$, $I+1=Y$, give (4.1) and (4.2).
+Consequences: $Y\ge\gamma|\pi|(r-4)/3-1$, and $\frac12(\gamma|\pi|(r-4)/3-1)\ge\gamma|\pi|r/12$ iff $r\ge8+6/(\gamma|\pi|)$; so $\lambda_CY/2\ge c_1r$. If also
+$c_1r\ge2$, then $\ln^2(c_1r)=(\ln r+\ln c_1)^2\ge\frac12\ln^2r-\ln^2c_1$. $\square$
+
+**Corollary 4.1 (right angle).** For $C=[0,\infty)^2$ take $\pi=(1,1)$: $x_1+x_2\ge|x|$ on $C$, so $\gamma=1/\sqrt2$ and $\gamma|\pi|=1$;
+$C\cap\{x_1+x_2=1\}$ has length $\sqrt2$, so $\lambda_C=1$; $q=1$. By (4.2), for every $r>4$,
+$$\|R\|\ge\tfrac{C_0^2}{16}\big[\ln_+^2\lfloor(r-4)/3\rfloor-\ln^2(1+e)\big]-\varepsilon\ \ge\ \tfrac{C_0^2}{16}\big[\ln_+^2(0.0318\,r)-2.41\big]-\varepsilon,$$
+since $\ln^2(1+e)=1.725<2.41$, and $\lfloor(r-4)/3\rfloor\ge(r-7)/3\ge0.0318r$ for $r\ge7.74$, while $\ln_+(0.0318r)=0$ for $r<31.4$ (for $r\le4$
+the right side is negative anyway). With $\varepsilon=0$ this is exactly the stated right-angle bound, valid for all $r$ (the restriction
+$r\ge45$ is not needed). By (T1) the same holds for every $GL_2(\mathbb Z)$-image of the right angle, e.g. $(-\infty,0]^2$. (Grid check of the
+second inequality for $4<r\le2\cdot10^6$: minimal slack $0.043$, `calc_lemmas.py`.) The general formula (4.1) for the right angle also
+gives the stated numbers: $\ln^2(q+e+\lambda_C)=\ln^2(2+e)=2.4070$, and $\lfloor(r-4)/3\rfloor/2\ge0.0318r$ for $r\ge8.7$.

@@ -231,3 +231,46 @@ the logarithm is worse), but the claim as stated (some c(α) > 0, N ≥ N₀(α)
 *Mechanism in one line.* On a coset of the rank-2 "Bohr lattice" Γ given by Minkowski's second theorem at scale T ≍ N^{1/3}, the
 phase k·α is affine with total variation ≤ ¼, so the dithered set becomes the lattice-point set of a convex body containing a
 parallelogram of inradius ≍ N^{2/3} (with Λ-bounded eccentricity), and Hanson + MPS give ln² of that inradius.
+
+*Remarks.* (i) Step 2 needs a coset whose phase does not wrap around 0 mod 1. Choosing a' with {a'·α} ∈ [¼, ½] and variation ≤ ¼
+settles this; with a wrap the coset set would be a union of two convex sets separated by a line, and Lemma Y would not apply
+directly. (ii) The bound is asymptotic only: with the proven c_α for θ = 2^{1/3} it becomes positive only for astronomically large N
+(N^{2/3} ≫ 624Λ⁵). This does not affect the claim, which only asks for N ≥ N₀(α). (iii) Only (H) is used, not the specific cubic
+structure; Schmidt's subspace theorem and Yudin's theorem are not needed.
+
+---
+
+## Numerics (evidence only; code in `code_blindD/`, outputs reproduced here)
+
+`check_constants.py` (double precision; Im g_L via mpmath quadrature of ½∫ρ_L(u)cot π(s−u)du, cross-checked against the series to
+≤ 7·10⁻⁸):
+* Re g_L − ½ = O(10⁻¹¹) on [1/(2L), 1/L) (L = 8, 16). min |Im g_L|/L on the set: 0.1515 (L = 8), 0.1525 (8.5), 0.1557 (11.3),
+  0.1577 (16), 0.1596 (64), 0.15977 (10⁴). Proven lower bound ½cot(9π/64)/8 = 0.132145.
+* ∫_{S}|g_L| ≈ 0.2245 (L = 8) … 0.2215 (L ≥ 64), so the windowed-quadrant integral is ≈ 0.049–0.050 (≥ 0.0174, as claimed).
+* Σ_j β̂(j/L)²/L = 5.3333 = 16/3 (L = 8, …, 256), as (F1) says; majorant sum Σ h_L/L = 6.789…6.791 ≤ A₀.
+* Tails T(L₁,L₂,r) at max L_i/r = 3·10⁻³: 1.5·10⁻⁶ to 3.0·10⁻⁶, against the (F3) bounds 1.5·10⁻⁵ to 3.0·10⁻⁵.
+
+`check_D7.py` (θ = 2^{1/3}, mpmath with 60 digits, LLL plus enumeration for the successive minima of C_T): numerical c_α ≈ 0.1056,
+attained at q = (5,8), so Λ ≈ 7.1. For N = 10⁶, 10⁹, 10¹², 10¹⁵ (T = Λ(96N)^{1/3}): λ₁λ₂λ₃ ∈ [0.40, 0.75] (Minkowski: between 1/6
+and 1), |u|_∞/(ΛT) ≤ 0.15, |ε_i|T²/Λ ≤ 0.12, D/(T²/(3Λ)) ∈ [15, 28], phase variation V ≤ 10⁻⁴ (≤ ¼ needed). All Lemma M/Step 2
+inequalities hold with room.
+
+`check_D7_coset.py` (N = 10⁶, φ = min of the four affine ramps 1 + x₁/W, …, W = N/4): the chosen coset (u = (−881,−2809),
+u' = (−3175,2028), D = 10 705 243, a' = (1,0)) has 373 645 points in B_N, its phase lies in [0.25988, 0.25993] (no wrap), and the
+coset set R' has 175 335 points. All 665 columns are intervals, and no lattice point of conv(R') is missing from R', so R' is
+lattice-convex, as Step 3 says. (The ln² bound itself cannot be tested at accessible N.)
+
+---
+
+## Key ideas (for the coordinator)
+
+* D1: the triangle inequality |F*ν| ≤ |F|*μ, then Tonelli; the dyadic shells enlarged by the window supports overlap at most 2×2 times.
+* D2: Re g_L = ½ + ½ρ_L. Im g_L = ½(conjugate function of ρ_L) = ½∫ρ_L cot π(s−u), and cot is monotone on [3/(8L), 9/(8L)].
+* D3: D1 plus the D2 quadrant model; the error term is bounded by Cauchy–Schwarz on D_{a,b} and Parseval.
+* D4: tail bound (F3) for the far field; (F1) shows a lattice line costs O(1/min L); summation by parts with a monotone majorant for
+  sparse sets; R ≠ ∅ (row-covering argument) handles the small-ε ln r regime.
+* D5: at a corner, S ∩ B(v,N) ⊂ Q_N, then D3 and counting.
+* D6: Poisson summation, ‖f_N‖_W ≤ ‖θ̂‖_{L¹}.
+* D7: the norm argument in ℚ(θ) gives (H). Minkowski II at scale T ≍ N^{1/3} gives a sublattice of index ≳ T² on which the phase is
+  affine with small variation, so one coset is a convex lattice set. A uniform Yudin-type bound (Hanson + MPS on columns, with a cone
+  from the leftmost point) then gives ‖R_N‖ ≥ (2/9 − o(1))C₀² ln² N.

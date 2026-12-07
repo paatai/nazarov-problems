@@ -138,8 +138,61 @@ and (D3), and ∫ f_t dμ = G(b)^δ. It violates (D2) when t < 1, which is why t
 - if p is nonincreasing on J, every nondecreasing g ≤ p on J satisfies g ≤ p(b−) (g(x) ≤ g(y) ≤ p(y) for x < y < b), so with
   ℓ = λ_inc(J) ≤ ℓ_max := min(p(b−)|J|, μ(J)): val ≤ (1−δ)ℓ + (1−ℓ)^{1−δ}G^δ ≤ (1−δ)ℓ_max + (1−ℓ_max)^{1−δ}G(b)^δ
   [proved] (same Hölder step for the rest; the bound increases in ℓ because G ≤ 1 − ℓ). At the κ = ½ model on (0,2) with
-  b = 1, δ = ½ this upper bound is 0.6036 > φ_κ(G) = 0.5625, so this simple bound does not decide the case; the LP suggests
-  Φ⁺ ≈ 0.534 there (§6), i.e. failure.
+  b = 1, δ = ½ this upper bound is 0.6036 > φ_κ(G) = 0.5625, so this simple bound does not decide the case. Theorem 3.3 does.
+
+Theorem 3.3 (κ ∈ (0,1): no (Mix⁺) certificate at the model) [proved; strictness uses the standard fact that weak limits of
+log-concave probability measures are log-concave]. Let 0 < κ < 1, c = 1/κ, ν_κ the κ-model on (0,c) (density
+p(x) = (1 − κx)^{1/κ−1}, tail S(x) = (1 − κx)^{1/κ}), b ∈ (0,c), δ ∈ (0,1). Then no (Mix⁺) certificate has
+val ≥ φ_κ(S(b)); moreover the supremum Φ⁺(ν_κ,b,δ) is attained, so Φ⁺(ν_κ,b,δ) < φ_κ(S(b)) = ν_κ([δb, c)). In particular, for
+κ = 1/n, n ≥ 2 (the cone marginal, i.e. (1.3) for A = cone minus a slab, via NOTE C1) no gap-level linear certificate of this
+kind, nor any limit of such certificates, proves the inequality.
+
+Proof. Put B′₀ = (0, δb) ∈ 𝓑_b. By [BN §6], ν_κ(K ∖ B′₀) = φ_κ(ν_κ([b,c))), i.e. ν_κ(B′₀) = χ_κ(ν_κ(J)). By (2.1),
+val ≤ 1 − ν_κ(B′₀) = φ_κ(S(b)) for every certificate, so val ≥ φ_κ(S(b)) forces equality in (2.1) at B′ = B′₀, and since (2.1)
+is a sum of the three inequalities ρ(B′₀) ≤ 1 − ρ([b,c))^δ (w-a.e.), λ_inc(B′₀) ≤ δλ_inc(J), λ_0(B′₀) ≤ λ_0(J), each is an
+equality. We show this is impossible.
+(i) Pieces. Let ρ be log-concave on [0,c] and T(x) = ρ([x,c]); T is log-concave (Prékopa) and T(0) = 1. Equality reads
+T(δb) = T(b)^δ T(0)^{1−δ}. If T(b) = 0 this says T(δb) = 0: ρ is supported in [0,δb]. If T(b) > 0, the concave function log T
+meets its chord over [0,b] at the interior point δb, hence is affine on [0,b]: T(x) = e^{−λx} there, λ ≥ 0. If λ = 0, ρ is
+supported in [b,c]. If λ > 0, ρ has density λe^{−λx} on (0,b), so its log-density has slope −λ there and, by concavity, its
+density is ≤ λe^{−λx} on (b,c); then T(b) ≤ e^{−λb} − e^{−λc} < e^{−λb}, a contradiction (c < ∞). So w-a.e. piece carries no
+mass in (δb, b). (Diracs: δ_x is tight only for x < δb or x ≥ b.)
+(ii) Monotone part. With g nondecreasing on (0,b), ∫_0^{δb} g = δ∫_0^b g iff the averages of g over (0,δb) and (δb,b) agree,
+iff g is a.e. constant (= θ) on (0,b).
+(iii) Neutral part. λ_0(B′₀) = λ_0(J) means λ_0([δb, b)) = 0.
+Hence ν_κ restricted to (δb, b) equals θ·Lebesgue, i.e. p is a.e. constant on (δb,b). But p is strictly decreasing for κ < 1.
+Attainment. Certificates are triples (w, λ_inc, λ_0) with ∫ρ w(dρ) + λ_inc + λ_0 = ν_κ. Take a maximizing sequence. The set
+𝓛̄ of log-concave probabilities on [0,c] (Diracs included) is weakly compact (closed in the compact P([0,c]) by the standard
+fact quoted); so along a subsequence w_n → w weakly as measures on 𝓛̄ (|w_n| ≤ 1). The densities g_n of λ_inc,n are
+nondecreasing and ≤ p ≤ 1, so by Helly's theorem g_n → g a.e. along a further subsequence, and λ_inc,n → λ_inc in total
+variation. Then λ_0 := ν_κ − ∫ρ w(dρ) − λ_inc ≥ 0 is the weak limit of λ_0,n, so (w, λ_inc, λ_0) is a certificate. Now
+val_n = G + (1−δ)λ_inc,n(J) + ∫ h dw_n, h(ρ) = ρ([b,c])^δ − ρ([b,c]) (because λ_0,n([b,c]) = G − ∫ρ([b,c]) w_n(dρ)). The bounded
+function h is continuous at every ρ with ρ({b}) = 0, and w-a.e. ρ has this property since ∫ρ({b}) w(dρ) ≤ ν_κ({b}) = 0. Hence
+∫ h dw_n → ∫ h dw and val_n → val(w, λ_inc, λ_0). So the supremum is attained, and by the first part it is < φ_κ(S(b)). ∎
+
+Remarks 3.4.
+(a) [proved] κ = 1 is the boundary case: the model is uniform on (0,1), and the certificate λ_inc = μ|_J (θ = 1) is tight;
+consistent with (ii). For κ ≤ 0 the model lives on a half-line and exponential pieces are tight (Prop. 3.1); the obstruction in
+(i) is exactly c < ∞.
+(b) [proved] The same proof works if each piece ρ, supported on [s,t], may use (LC) at its own δ′ ∈ (0,1) through the part of its
+relative core that is guaranteed by the closed core: [b_{δ′}(s), t] with b_{δ′}(s) = s + (δ/δ′)(b − s) for δ′ ≤ δ (and [b,t] for
+δ′ ≥ δ, which only weakens the bound). Tightness at B′₀ again forces log T affine on [s, b_{δ′}(s)] together with T constant on
+[δb, δb + (1−δ)s] (note δb = δ′b_{δ′}(s) + (1−δ′)s − (1−δ)s), which leaves only pieces supported in [0,δb] or in [b,c].
+(c) [proved] n-dimensional pieces add nothing for cylinder sets: if Ã = K̃ ∩ P^{-1}(A) and K_θ ⊂ K̃ is convex, the core of
+Ã ∩ K_θ relative to K_θ is K_θ ∩ P^{-1}(core of A ∩ P(K_θ) relative to P(K_θ)) (along a segment the x-coordinate is affine, and
+from any point of K_θ every x-value of P(K_θ) is reached by a segment in K_θ). So (LC) for an n-dimensional log-concave piece
+ν_θ on K_θ is (LC) for its log-concave marginal on the interval P(K_θ) with its relative core: case (b).
+(d) Coverings make the class degenerate. If one allows μ|_J ≤ (sum of pieces) instead of μ = (sum of pieces) (pieces need not be
+parts of μ), the exact value sup_{B′∈𝓑_b} μ(B′) is always reached without any use of (LC): it is the value of the linear
+program max{∫ h p : 0 ≤ h ≤ 1, ∫_y^b h ≤ δ(b−y)}, whose dual is min{∫ π + δ∫ g : p ≤ π + g, g nondecreasing} — a nondecreasing
+"monotone piece" g (not ≤ p) plus a trivial part. At the κ-model (p decreasing) the dual optimum is g ≡ p(δb), π = (p − p(δb))_+:
+this is the Lebesgue bathtub bound μ(B′) ≤ μ((0,δb)), and (BG_κ) then follows from κ-concavity of the tail alone
+(S(δb) ≥ M_κ(S(b), S(0); δ)). So "covering" certificates carry no (LC) content; (Mix⁺) (decompositions of μ) is the natural
+class in which "(LC) is the source of the inequality".
+(e) Nonlinear combination does not help within the same premises: the best bound on μ(B′) obtainable from the premises
+{ρ(B′) ≤ 1 − ρ([b,β))^δ for all log-concave ρ ≤ μ, λ(B′) ≤ δλ(J) for all monotone λ ≤ μ|_J} is the value of a linear program
+whose dual is the (Mix⁺) program (cellwise this is finite-dimensional LP duality; in the continuum it is weak duality plus the
+discretization, not proved here). So Theorem 3.3 covers every argument whose only inputs at the gap are these premises.
 
 ## 4. Combination of the monotone part with a remainder
 
