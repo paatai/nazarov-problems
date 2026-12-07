@@ -7,6 +7,7 @@ line-by-line check of all other proofs, labelling, citations, build and hygiene.
 Status of this file: **final**.
 
 **Verdict: PASS WITH MINOR REVISIONS** (required changes R1, R2 in Part VIII; no mathematical error found).
+**Re-review (round 1), last section: PASS** (main.tex md5 a4c64725…, main.pdf md5 69db8f08…).
 
 ---
 
@@ -380,7 +381,12 @@ Cor. 8.2, remark) VALID; item 11 (Lemma 2.6) VALID; item 12 is an idea only, wit
 ## Re-review (round 1)
 
 Re-reviewed version: `main.tex` md5 a4c64725207ee0f67f8387c6a9cbc71e, `main.pdf` md5 69db8f08bf549512e0018b2c69854ac8
-(19 pp.), with `REVISIONS.md` and the updated `STATUS.md`. Status of this section: **in progress**.
+(19 pp.), with `REVISIONS.md` and the updated `STATUS.md`. Status of this section: **final**.
+
+**Re-review verdict: PASS.** No required change remains. Both strengthenings are VALID.
+
+The audited version (git `a13bef9`, md5 383f2998…) was compared word by word with the current file. There are 18 changed
+lines plus the new Remark 7.6 (ll. 846–852), and nothing else changed. This matches `REVISIONS.md`.
 
 ### RR-A. Blind derivations of the two strengthenings (written before reading the revised text)
 
@@ -420,3 +426,102 @@ are w + ε and v + ε, and the derivatives are unchanged.
 - The perturbed weights satisfy ε ≤ w_ε ≤ ‖w‖_∞ + ε, and likewise for v_ε.
 
 So the claim holds (indeed with B + η for every η > 0), by an elementary perturbation argument.
+
+### RR-B. Comparison with the revised text
+
+- **Prop. 4.2 (l. 355 statement, l. 359 proof): VALID.** The proof is my derivation: 2|sin((θ−τ)/2)| = |e^{iθ} − e^{iτ}| ≥ d,
+  |cot((θ−τ)/2) − i| = |sin((θ−τ)/2)|^{-1} ≤ 2/d, Hf = f̃ − i f̂(0) written as one integral without principal value on J,
+  |Hf| ≤ (2/d)‖f‖₁ on J, then (2.2). The H₀ bound is unchanged. The constant is used nowhere else; l. 906 uses Prop. 4.2
+  only qualitatively. The PDF prints ‖H‖ ≤ (2/d)‖w‖_{L¹}^{1/2}‖v‖_{L¹}^{1/2}.
+- **Remark 7.6 (ll. 846–852) and the clause at l. 138: VALID.** The argument is the one I derived (RR-A (2)), and every
+  step is right:
+  - the splitting f₁ = fw/(w+ε), f₂ = fε/(w+ε) and the bounds on their norms;
+  - ‖Hf_j‖²_{L²(v+ε)} = ‖Hf_j‖²_{L²(v)} + ε‖f_j‖²₂ (f_j ∈ L² by the stated bounds, H unitary);
+  - the bounds ‖f₁‖²₂ ≤ ‖w‖_∞‖f₁‖²_{L²(w^{-1})} and ‖Hf₂‖²_{L²(v)} ≤ ε‖v‖_∞‖f₂‖²_{L²(ε^{-1})};
+  - the displayed norm bound (re-derived term by term);
+  - the pointwise lower limit for the (8.2) and (8.3) ratios.
+  "Admissible in the definition of ‖H₀‖" refers to l. 247 (f, g ≥ 0 in L¹ with norms ≤ 1), and such f, g stay admissible
+  for (w+ε, v+ε) because 1/(w+ε) ≤ 1/w. Monotone convergence applies because the integrand increases as ε ↓ 0 and
+  w(z), v(z) > 0 on D.
+  The pairs in the proof of Theorem E are bounded: w_n ≤ 2n+1 and v ≤ 1 in Cor. 5.6, and the single copy by the new sentence
+  at l. 693. So "B + 1 in place of B" holds for small ε. Weights bounded above and below lie in (R4), so the "in particular"
+  sentence is right. It concerns constants, not necessity, so it is consistent with Problem 8.4 (open), the summary at
+  l. 151, and the heuristic remark at l. 896. `STATUS.md` also says it does not settle Problem 8.4.
+
+### RR-C. Required changes of both audits
+
+- **Audit 1 R1 (l. 111): applied correctly** (first option; (R3) unchanged). The new sentence is true: (R4) ⊂ (R3) and
+  (R4) ⊂ (R5) (|log w| ≤ w + w^{-1}), (R5) ⊂ (R2), and in (R3) only w > 0 a.e. is forced. I re-checked every mention of the
+  classes:
+  - definitions ll. 105–109;
+  - table ll. 143–147: Theorem C is yes for (R1)–(R3) and (R5) and no for (R4); Theorem D is no for (R2)–(R5), because w
+    vanishes on a set of positive measure, which excludes (R3) and (R5) directly;
+  - the summary at l. 151, Remark 5.5 (l. 533), Remark 7.6 (l. 847), l. 856, l. 896, and Problem 8.3 (l. 899), where the
+    (R3) question is not presented as a special case of the (R2) question.
+  All are correct.
+- **Audit 1 R2 = audit 2 R1 (ll. 103, 107, 231, and the same phrase in Remark 5.5, l. 533): applied correctly and
+  completely.** The text matches the source TeX:
+  - The M_v^{1/2}·M_w^{1/2} equivalence is stated for T_σ uniformly in σ (source ll. 232–239, 245–247) and for T₀
+    (Theorem 0.2(4), ll. 348–350, "or, equivalently, the operator M_v^{1/2}T₀M_w^{1/2} is bounded in L²"), both in the
+    introduction. Naming both operators is accurate.
+  - §8 uses "H from L²(w^{-1}) to L²(v)" (ll. 2013, 2083, 2109) and never writes M_v or M_w (grep over ll. 1969–2260).
+  - H is "defined first on trigonometric polynomials" (ll. 1971–1972), and the proof of Theorem 8.2 takes "continuous real
+    valued functions" (l. 2120).
+  - "For H the formulation of their introduction becomes ..." is clearly the paper's own transcription.
+  - The (R3) equivalence for continuous functions follows from Lemma 2.5 (any dense subset suffices, and continuous functions
+    contain the trigonometric polynomials and lie in L²(w^{-1})).
+  - No "literal setting" or "formulation of [NTV97]" remains (grep).
+- **Audit 2 R2 (l. 100): applied correctly.** Zheng's condition, Sarason's question, Nazarov's counterexample and [TVZ] form
+  the paragraph at source ll. 2009–2022. The quoted sentence starts the next paragraph (l. 2024), so "preceding paragraph"
+  is right.
+
+### RR-D. Other applied optional changes (correct; no further claim)
+
+- **Abstract (l. 46).** The scope is now in the same sentence ("the condition on H₀ for weights that may vanish on sets of
+  positive measure"), and the credit reads "Lacey, Sawyer, Shen and Uriarte-Tuero, completed by Lacey". The same credit
+  wording is used at l. 156 and l. 612.
+- **l. 94.** The sentence separating the tags (8.1)–(8.6) from Lemma 8.1, Corollary 8.2 and Problems 8.3, 8.4 is correct;
+  the PDF renders all of them with the right numbers and has no "??".
+- **Remark 5.5 (l. 533).** The reasons for log w, log v ∈ L¹ are correct: log c₁ ≤ log w ≤ w, v ≤ 1, and
+  ∫ log sin²(θ/2) dm = (2/π)∫₀^π log sin u du = −2 log 2.
+- **Lemma 7.1(a) (l. 693).** W_N ≤ 1/(2ε_N) follows from the disjoint J_z and s_z ≤ 1. V_N ≤ 1/(2ε_N) follows from
+  V_N(x) = ω([x−ε_N, x+ε_N])/(2ε_N) and ω(ℝ) = 1 (definitions at l. 682).
+- **l. 723.** Both scaling identities were re-derived from dy = 8^{-n}dt, x₀ − y = 8^{-n}(x − t), Ŵ_n∘T_n = W_n and
+  V̂_n∘T_n = V_n.
+- **l. 843.** ‖Ŵ_N‖₁‖V̂_N‖₁ ≤ (9/5)8^{-N}·8^{-N} = (9/5)64^{-N} < 1.
+- **Bibliography (ll. 926, 929).** The versions v11 and v7 are the latest arXiv versions (arXiv API, fetched in the first
+  round), and the theorem numbers (Theorem 1.3, Theorem 10.1) were checked in those sources.
+
+### RR-E. Declined items
+
+- **Audit 1 O2 (Q^{5/2}).** The reason is sound: the exponent plays no role, and the ϱ = v, (vw)^{-1/2} form is reused in
+  Prop. 4.4 ("Conclude as in the proof of Proposition 4.3(c), using (vw)^{-1/2} ≤ c^{-1/2}", l. 415) and at l. 408.
+- **Audit 2 O4 ((G2) "at most two" → "at most one").** The reason is sound: "at most two" is true as written (l. 600), only
+  the finiteness of C_σ matters, and the verified constants stay as they are.
+
+### RR-F. Build, metadata, writing rule, code
+
+- **Build.** Three LaTeX passes of the current `main.tex` in `/tmp`. Pass 3 has 0 warnings, 0 over- or underfull boxes and
+  0 undefined references or citations, with no rerun request (`main.out` unchanged); output 19 pages, 484 890 bytes. The
+  committed `main.pdf` has identical text and is identical after removing creation dates and IDs, so it is current. The
+  auxiliary files were removed afterwards, and there are none in `paper/green-potential/`.
+- **Metadata.** Author "Curated by Paata Ivanisvili", Creator and Producer empty, no engine banner. The author line (l. 40)
+  is unchanged.
+- **Writing rule.** The acknowledgment (now l. 909) matches the required sentence exactly. A name scan of `main.tex`, the PDF
+  text, `REVISIONS.md`, `STATUS.md` and this report finds no other company, lab or product names, and no email domains.
+- **Code.** `code/check_constants.py` (unchanged) was rerun single-threaded: output byte-identical to
+  `code/check_constants.txt`, 47 `[OK ]`, 0 failures, 0.84 s.
+- **Hygiene note.** `/tmp/audit1` turned out to be a scratch directory shared with other agents. I removed only the build
+  files I had created there (my first-round build directory `/tmp/audit1/build` and my files in `/tmp/audit1/rr1/build`);
+  my remaining re-review scratch is in `/tmp/gp_audit1_rr1`.
+- `main.tex` and `main.pdf` were not edited (md5 unchanged), and no git write command was run.
+
+### RR-G. Verdict (round 1)
+
+**PASS.** No required change remains.
+- Prop. 4.2 with 2/d: VALID.
+- Remark 7.6 (Theorem E for weights bounded below, with B + 1): VALID.
+- Both audits' required changes are applied correctly, and every statement about (R1)–(R5) is correct.
+- Optional, not required: the results table and the beyond-list items of `STATUS.md` still describe the audited version (the
+  1 + 2/d constant and 18 pp.). Its §Status says so explicitly. When the paper is marked final, the table could record the
+  2/d constant and Remark 7.6, which this re-review has now verified.

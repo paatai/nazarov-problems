@@ -147,4 +147,10 @@ checks:
   bounded below, B + 1); clean build (three passes, no warnings, boxes or undefined references), metadata and acknowledgment unchanged, `check_constants.py`
   unaffected (rerun identical); main.tex md5 a4c64725207ee0f67f8387c6a9cbc71e, main.pdf md5 69db8f08bf549512e0018b2c69854ac8 (19 pp.). Awaiting
   confirmation by both auditors.
+- 2026-12-07 00:57 PT: paper audit 1 re-review (round 1, main.tex md5 a4c64725…): **PASS** — both strengthenings re-derived before reading the revised proofs
+  and VALID: Prop. 4.2 with 2/d (the kernel cot α − i has modulus 1/|sin α| ≤ 2/d off the support; the constant is used nowhere else) and Remark 7.6
+  (Theorem E for weights bounded below, B + 1: adding ε to both weights changes ‖H‖ by o(1), and the constants in (8.2), (8.3) and ‖H₀‖ drop by at
+  most o(1) by lower semicontinuity; consistent with Problem 8.4, which stays open); required changes of both audits applied completely; class
+  statements (R1)–(R5) correct; attribution matches the source TeX; optional edits add no other claim; clean build, PDF current, metadata fine,
+  constants script reproduces. Paper audit 2 re-review pending.
 
