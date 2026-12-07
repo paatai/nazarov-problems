@@ -4,7 +4,7 @@ Builds W = W_{Q,delta_0,N} explicitly (Definition 5.2) on the dyadic cells of le
 and checks:
   * [W] over all dyadic intervals, and the balance <W>_J <V>_J = lambda_J Id on every dyadic J (Proposition 5.3);
   * W(sigma(x)) = U W(x) U for the map sigma of Section 6.2 (Lemma 6.4(3));
-  * dense norms ||T||_{L^2(W)} against the Gram formula (Proposition 3.1, Remark 3.3);
+  * dense norms ||T||_{L^2(W)} against the Gram formula (Proposition 3.1, Remark 3.2);
   * the identity Pi = (L_{A+} - L_{A-} + R^{-+}_A - R^{+-}_A)/2 (Lemma 6.1) and the kernel bound K_R <= 2 K_L (Lemma 6.2);
   * ||R^{-+}|| = ||R^{+-}|| over generations 1..N-1 (Lemma 6.5) and the asymmetry over generations 1..N (Remark 6.6);
   * ||Pi over generation N|| <= Q^{1/2} (Lemma 6.3).
@@ -146,7 +146,7 @@ def dense_norm(G, T):
 
 
 def gram_norm(G, pairs):
-    """Remark 3.3 with b_k = c_k 1_{B_k}, a_k = 1_{A_k}/|A_k|."""
+    """Remark 3.2 with b_k = c_k 1_{B_k}, a_k = 1_{A_k}/|A_k|."""
     m = len(pairs)
     GW = np.zeros((2 * m, 2 * m)); GV = np.zeros((2 * m, 2 * m))
     length = lambda key: 2.0 ** (-key[0])

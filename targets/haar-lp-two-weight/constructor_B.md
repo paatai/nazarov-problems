@@ -24,7 +24,8 @@ $\eta_I=X_IY_I^{p-1}$ (so (B1) is $\sup_I\eta_I\le C_{B1}$).
 | B-8 | **$A_\infty$ case of M2.** If $w$ is entropy-$A_\infty$, then $C_{LT}\le(8r'[w]_{\rm Ent})^{r'}C_{MT}$. So (b_p) ⇒ (LT_p) for such $w$, and with Theorem C, (b_p) ⇒ (E_p) | [proved]; the last step is [conditional on constructor A's Theorem C] §4.2 |
 | B-9 | Heuristic: long plateaus of $\langle v\rangle\langle w\rangle$ across Y-coronas are paid for by (B1)-slack or by $w$-improbable steps; constructor A's "flat" regime cannot occur inside one corona | [heuristic] §5 |
 | B-10 | Constrained search, depth 6–10. With $C_{B2},\dots,C_{B5}\le10$ (normalized, $C_{B1}=1$) at $p=3$: $C_{MT}\le2$ and $C_{LT}\le 46$. A search maximizing $C_{MT\Sigma}$ itself gives $(C_{MT\Sigma}/C_{MT})^{1/r'}\le1.93$ at $p\in\{2.5,3,4\}$, depths 6–12. No growth in the depth in any experiment | [numerical] §6 |
-| M2 | (b_p) ⇒ (LT_p) | **open**; reduced to the Missing Lemma (MT$\Sigma$), §7 |
+| B-12 | All moments of the number of Y-coronas below a cap, restartable at every interval, via Dubins' upcrossing inequality for the $w$-martingale $1/\langle w\rangle$ (Prop. 7.1). Hence (MT$\Sigma$) follows from (B1), (MT) and the packing condition (P$_a$), $\sup_R\frac1{v(R)}\sum_{Q\in\mathcal Q^*(R)}\langle v\rangle_Q^a\langle w\rangle_Q^{a(p-1)}v(Q)<\infty$ over the stopping intervals of $\Lambda=\langle v\rangle\langle w\rangle$, for some $a<\frac2{p-2}$ (Prop. 7.2). (P$_a$) holds at the endpoint $a=\frac2{p-2}$ by (MT) | [proved] §7.1–7.2 |
+| M2 | (b_p) ⇒ (LT_p) | **open**; reduced to the Missing Lemma (P$_a$) for some $a<\frac2{p-2}$ (via (MT$\Sigma$)), §7 |
 
 ## 0. Conventions I checked against NOTE.md
 
@@ -344,7 +345,7 @@ $$\sum_{G'\in\mathrm{ch}(G)}(Y_G/Y_{G'})^sw(G')\le\int_Gu^sw\le w(G)-k_s\,w(\tex
    - *(Y down, X up) steps* gain slack but cost $w$-measure: the down-children of a corona carry at most half of its $w$-mass.
    - $1/Y$ is a martingale under $w\,dx$, so along corona steps $\log Y$ has positive drift. Long balanced plateaus should therefore have exponentially small $w$-probability.
    - The resulting bound $(\log\frac{C_{B1}}{\eta_{\rm start}})^{r'}\Lambda^{r'}w(G)\approx(\log\frac{C_{B1}}{\eta})^{r'}\eta^{2/(p-2)}v(G)$ is harmless for each corona top $G$.
-   - These are exactly the estimates (MT$\Sigma$) of §7 needs. The drift itself is now proved uniformly (Lemmas 4.8–4.9). The gap is the $r'$-moment and the summation over $\Lambda$-levels (§7, item 4).
+   - These are exactly the estimates (MT$\Sigma$) of §7 needs. The drift is proved uniformly (Lemma 4.8), and all moments of the corona count are controlled (Prop. 7.1). What remains is the summation over $\Lambda$-levels, which Prop. 7.2 reduces to the packing condition (P$_a$).
 3. **Constructor A's "flat tree" regime is not a separate danger.** By Lemma 4.3, inside a Y-corona the total $\sum q_I^2w(I)$ is $\le32\,w$. Many $w$-jumps with $\langle w\rangle$ flat are impossible, and long jump sequences force corona changes, which is item 2.
 4. **Constructor A's C10.** There (LT) and (MT) blow up together (both $\asymp N$). By Theorem 3 this mechanism is now excluded under (b_p).
 
@@ -396,19 +397,91 @@ In words: the corona-local maximal functions of $\Lambda=\langle v\rangle\langle
 
 *Withdrawn.* An earlier save of this section proposed the penalized form (MT$^\uparrow_\theta$) of Prop. 4.4, i.e. $C^\uparrow_{MT,\theta}\le\Phi$. Remark 4.6 shows it fails for pairs with (b_p), (LT_p) and (MT) bounded, so it is not a valid route.
 
-**Why (MT$\Sigma$) should hold: budget accounting.** Only items 1 and 2 are proved.
-1. [proved] If $\lambda_G(x)\ge\lambda$, then $Y_G\le2(C_{B1}/\lambda)^{1/(p-2)}$, by (B1) at an interval of $\mathrm{cor}(G)$ where $\Lambda$ is close to $\lambda$. So a $\Lambda$-level caps $\langle w\rangle$.
-2. [proved] Lemma 4.8: under $w\,dx$, $\log_2\langle w\rangle$ drifts upward by $\ge0.279$ per corona transition, uniformly.
-   - Lemma 4.9 can also be run from an arbitrary $Q\in\mathrm{cor}(G_Q)$ instead of a corona top. The first-generation coronas inside $Q$ give $\Phi_0\le2w(Q)$, and the transitions out of $G_Q$ inside $Q$ add at most $w(Q)$.
-   - Consider the transitions, at points of $Q$, out of $G_Q$ or out of coronas $G\subseteq Q$ with $Y_G\le T$. For $T\ge Y_Q$, the $w$-integral over $Q$ of their number is $\le3k_s^{-1}(T/Y_Q)^sw(Q)\le72(2+\log_2\frac T{Y_Q})w(Q)$.
-   - Take $Q$ maximal with $\Lambda_Q>\lambda$, so $\Lambda_Q\le4\lambda$. Item 1 gives the cap $T=2(4C_{B1}/\Lambda_Q)^{1/(p-2)}$, i.e. $\log_2\frac T{Y_Q}\le1+\frac{2+\log_2(C_{B1}/\eta_Q)}{p-2}$.
-3. Each $\Lambda$-level therefore contributes about $\Lambda_Q\log(eC_{B1}/\eta_Q)\lesssim_pC_{B1}^{1/(p-1)}X_Q^{(p-2)/(p-1)}$. Its $r'$-th power is $\lesssim C_{B1}^{r'/(p-1)}X_Q^{p'}$, exactly the quantity that Theorem 2 (testing for $M(\cdot v)$) controls.
-4. **What is missing.**
-   - (i) An $r'$-moment form of Lemma 4.9 (exponential tails) that restarts at every stopping interval.
-   - (ii) The summation over the dyadic $\Lambda$-levels $2^j$. Along a point $x$ the per-level terms $2^j\log(eC_{B1}/\eta_{Q_j(x)})$ need not be geometric in $j$. If $\log(eC_{B1}/\eta_{Q_j})=2^{k-j}$, their sum is $(k+1)$ times their maximum.
-   - In that scenario, if level $j$ really carries about $\log(eC_{B1}/\eta_{Q_j})/(p-2)$ coronas, it spends the whole (B1) budget. Since $\eta_{Q_{j+1}}\ll C_{B1}$, the budget must be recovered before level $j+1$ is entered, while $\Lambda$ doubles.
-   - [proved] Since $\langle w\rangle_I^{p-2}=\eta_I/\Lambda_I$, lowering $\eta$ by a factor $F$ while $\Lambda$ at least doubles forces $\langle w\rangle$ to drop by a factor $\ge(2F)^{1/(p-2)}$. The set of points of $I$ lying in a subinterval $J$ with $\langle w\rangle_J\le\langle w\rangle_I/D$ has $w$-measure $\le w(I)/D$: take the maximal such $J$; then $\sum_J w(J)=\sum_J\langle w\rangle_J|J|\le\langle w\rangle_I|I|/D$.
-   - In the scenario above $F\approx\exp(c\,2^{k-j})$, so the $(k+1)$ loss lives on a set whose $w$-measure is a product of such factors. The scenario is therefore not a counterexample. A proof must make this trade-off quantitative for all configurations, for instance with a Bellman function in $(\langle v\rangle,\langle w\rangle,\text{budget})$. I did not complete this.
+### 7.1 Two ingredients
+
+Fix $R$. Write $\mathcal M(x)=\sup_{x\in I\subseteq R}\Lambda_I$ (the maximal function of (MT)), and for a dyadic $Q\subseteq R$, $T>0$, $x\in Q$:
+$$n^T_Q(x)=\#\{G\in\mathcal G(R):\ x\in G\subseteq Q,\ Y_G\le T\}.$$
+
+1. [proved] *Cap.* If $\lambda_G(x)>\lambda$, then $Y_G<2(C_{B1}/\lambda)^{1/(p-2)}$. Indeed some $I\in\mathrm{cor}(G)$ with $x\in I$ has $\Lambda_I>\lambda$. Then $Y_I^{p-2}=\eta_I/\Lambda_I<C_{B1}/\lambda$, and $Y_G\le2Y_I$ because $Y\in[Y_G/2,2Y_G]$ on $\mathrm{cor}(G)$.
+
+**Proposition 7.1 (moments of the corona count) [proved; uses Dubins' inequality].** For every dyadic $Q$, every $T\ge Y_Q$ and every $t\ge1$,
+$$\Big(\frac1{w(Q)}\int_Q(n^T_Q)^t\,w\Big)^{1/t}\le A_t\Big(1+\log_2\frac T{Y_Q}\Big),\qquad A_t=3+2\gamma_t^{1/t}\Big(3+\frac1{1-2^{-1/(2t)}}\Big),$$
+where $\gamma_t=\sum_{k\ge1}(k^t-(k-1)^t)2^{-k/2}$. For $t=1$, $A_1\le34$. This is the restartable all-moments form of Lemma 4.9.
+
+*Proof.*
+- Let $P_Q=w\,dx/w(Q)$ on $Q$, and let $M_k(x)=1/\langle w\rangle_{I_k(x)}$, where $I_k(x)\ni x$ is dyadic, $k$ levels below $Q$.
+  - $(M_k)$ is a nonnegative $P_Q$-martingale for the dyadic filtration: $\sum_{I'\in\mathrm{ch}(I)}\frac{w(I')}{w(I)}\frac{|I'|}{w(I')}=\frac{|I|}{w(I)}$.
+  - Its start is $M_0=1/Y_Q$.
+- Let $\mathbb A=\{2^{j/2}:j\in\mathbb Z\}$. For $a\in\mathbb A$ let $U_a$ and $D_a$ be the numbers of completed up- and downcrossings of $[a,\sqrt2a]$ by $(M_k)$.
+  - Dubins' inequality for nonnegative supermartingales gives $P_Q(U_a\ge k)\le2^{-k/2}\min(1,M_0/a)$.
+  - $D_a\le U_a+\mathbf 1[M_0\ge\sqrt2a]$, since crossings of one interval alternate.
+- Let $G_1\supsetneq G_2\supsetneq\dots$ be the counted starts on the path of $x$: those $\subseteq Q$ with $Y_G\le T$. Let $G_k'$ be the start that follows $G_k$, if there is one.
+  - Strictly between $G_k$ and $G_k'$, $M\in[M_{G_k}/2,2M_{G_k}]$, and at $G_k'$ it leaves this range.
+  - A ratio-2 interval contains some $[a,\sqrt2a]$ with $a\in\mathbb A$. Hence a crossing of such an interval with $a\ge M_{G_k}/2\ge1/(2T)$ is completed during $(G_k,G_k']$.
+  - These time intervals are disjoint.
+- Therefore
+$$n^T_Q\le1+\sum_{a\in\mathbb A,\,a\ge1/(2T)}(U_a+D_a)\le3+2\log_2\tfrac T{Y_Q}+2\sum_{a\in\mathbb A,\,a\ge1/(2T)}U_a.$$
+- Moments.
+  - $E\,U_a^t\le\gamma_t\min(1,M_0/a)$.
+  - By Minkowski, $\|\sum_aU_a\|_{L^t(P_Q)}\le\gamma_t^{1/t}\sum_a\min(1,M_0/a)^{1/t}$.
+  - The sum over $a\in\mathbb A$ is at most $\big(3+2\log_2\frac T{Y_Q}\big)+(1-2^{-1/(2t)})^{-1}$: the first term counts $1/(2T)\le a\le M_0$, the second is a geometric sum over $a>M_0$. $\square$
+
+### 7.2 Reduction of (MT$\Sigma$) to a packing condition
+
+For an integer $i$ let $\mathcal Q_i(R)$ be the maximal dyadic $Q\subseteq R$ with $\Lambda_Q>2^i$. Let $\mathcal Q^*(R)=\bigcup_i\mathcal Q_i(R)\setminus\{R\}$; equivalently, $Q\subsetneq R$ is in $\mathcal Q^*(R)$ iff some integer $i$ has $\max_{Q\subsetneq J\subseteq R}\Lambda_J\le2^i<\Lambda_Q$. For $a>0$ put
+$$K_a=\sup_R\frac1{v(R)}\sum_{Q\in\mathcal Q^*(R)}\eta_Q^a\,v(Q).$$
+- [proved] At the endpoint $a=\frac2{p-2}$, $K_{2/(p-2)}\le\frac{4^{r'}}{1-2^{-r'}}C_{MT}$.
+  - $\eta_Q^{2/(p-2)}v(Q)=\Lambda_Q^{r'}w(Q)$, and every $Q\in\mathcal Q^*(R)$ containing $x$ is $Q_i(x)$ for a distinct $i\le\log_2\mathcal M(x)$, with $\Lambda_Q\le4\cdot2^i$.
+  - So $\sum_{Q\ni x}\Lambda_Q^{r'}\le\frac{4^{r'}}{1-2^{-r'}}\mathcal M(x)^{r'}$, and (MT) applies.
+
+**Proposition 7.2 [proved, using Prop. 7.1 and (B1)].** Let $0<\varepsilon<\frac12$, $a=\frac{2(1-2\varepsilon)}{p-2}$ and $t=\frac{r'}{1-\varepsilon}$. Then
+$$C_{MT\Sigma}\le3^{r'-1}\Big[4^{r'}C_{MT}+2^{r'}(2A_{r'})^{r'}c_p\,C_{B1}^{\frac2{p-2}}+2^{r'+1}c_\varepsilon c_{p,\varepsilon}A_t^{r'}\,C_{MT}^{\varepsilon}\,C_{B1}^{\frac{2\varepsilon}{p-2}}\,K_a\Big].$$
+Here $c_\varepsilon=(1-2^{-\varepsilon r})^{1-r'}$, and with $\ell(s)=2+\frac{\log_2(1/s)+2}{p-2}$:
+- $c_p=\sup_{0<s\le1}s^{2/(p-2)}\ell(s)^{r'}$;
+- $c_{p,\varepsilon}=\sup_{0<s\le1}s^{2\varepsilon/(p-2)}\ell(s)^{r'}$.
+
+*Proof.* Write $C=C_{B1}$, $\Sigma(x)=\sum_{G\ni x}\lambda_G(x)$, $j(x)$ for the integer with $\mathcal M(x)\in(2^j,2^{j+1}]$, and $i_R$ for the largest $i$ with $2^i<\Lambda_R$. For $i\le j(x)$ let $Q_i(x)\in\mathcal Q_i(R)$ contain $x$, and let $T_i=2(C/2^i)^{1/(p-2)}$.
+
+*Step 1 (counting by level).*
+- Suppose $\lambda_G(x)\in(2^i,2^{i+1}]$.
+  - Then $Y_G<T_i$ by the cap (item 1).
+  - Some $I\in\mathrm{cor}(G)$, $x\in I$, has $\Lambda_I>2^i$, so $I\subseteq Q_i(x)$. Hence either $G\subseteq Q_i(x)$, or $Q_i(x)\in\mathrm{cor}(G)$ because coronas are convex. The second case allows only one $G$.
+- Hence, with $n_i(x)=n^{T_i}_{Q_i(x)}(x)$,
+$$\Sigma(x)\le\sum_{i\le j(x)}2^{i+1}\big(1+n_i(x)\big)\le4\mathcal M(x)+2S_{\rm low}(x)+2S_{\rm high}(x),$$
+where $S_{\rm low}$ sums $2^in_i$ over $i\le i_R$, and $S_{\rm high}$ over $i_R<i\le j(x)$.
+- Also $T_i\ge2Y_{Q_i(x)}$, since $Y_Q^{p-2}=\eta_Q/\Lambda_Q<C/2^i$.
+
+*Step 2 (low levels).*
+- For $i\le i_R$, $Q_i(x)=R$ and $\log_2\frac{T_i}{Y_R}=1+\frac{\log_2(C/\eta_R)+\log_2(\Lambda_R/2^i)}{p-2}$.
+- Minkowski and Prop. 7.1 give $\|S_{\rm low}\|_{L^{r'}(w)}\le2A_{r'}\Lambda_R\,\ell(\eta_R/C)\,w(R)^{1/r'}$.
+- Since $\Lambda_R^{r'}w(R)=\eta_R^{2/(p-2)}v(R)$, $\int_RS_{\rm low}^{r'}w\le(2A_{r'})^{r'}c_pC^{2/(p-2)}v(R)$.
+
+*Step 3 (high levels).*
+- Hölder with geometric weights $2^{i\varepsilon}$ gives $S_{\rm high}^{r'}\le c_\varepsilon\mathcal M^{\varepsilon r'}\sum_{i_R<i\le j(x)}2^{i(1-\varepsilon)r'}n_i^{r'}$.
+- Fix $i>i_R$ and $Q\in\mathcal Q_i(R)$.
+  - On $Q$, $\mathcal M$ equals the maximal function over subintervals of $Q$. So $\int_Q\mathcal M^{r'}w\le C_{MT}v(Q)$, by (MT) tested on $Q$.
+  - Hölder with exponents $\frac1\varepsilon,\frac1{1-\varepsilon}$, and then Prop. 7.1 with $t=\frac{r'}{1-\varepsilon}$ together with $\Lambda_Q\le2^{i+2}$ (so $\log_2\frac{T_i}{Y_Q}\le\ell(\eta_Q/C)-1$), give
+$$\int_Q\mathcal M^{\varepsilon r'}n_i^{r'}w\le(C_{MT}v(Q))^{\varepsilon}\big(A_t\,\ell(\eta_Q/C)\big)^{r'}w(Q)^{1-\varepsilon}.$$
+  - Multiply by $2^{i(1-\varepsilon)r'}<\Lambda_Q^{(1-\varepsilon)r'}$ and use $\Lambda_Q^{r'}w(Q)=\eta_Q^{2/(p-2)}v(Q)$. The term becomes $C_{MT}^\varepsilon A_t^{r'}\ell(\eta_Q/C)^{r'}\eta_Q^{2(1-\varepsilon)/(p-2)}v(Q)\le C_{MT}^\varepsilon A_t^{r'}c_{p,\varepsilon}C^{2\varepsilon/(p-2)}\eta_Q^a\,v(Q)$.
+- Each $Q\in\mathcal Q^*(R)$ lies in at most two $\mathcal Q_i(R)$, because $\Lambda_Q\le4\Lambda_{\hat Q}$ for its parent $\hat Q$. Summing gives $\int_RS_{\rm high}^{r'}w\le2c_\varepsilon c_{p,\varepsilon}A_t^{r'}C_{MT}^\varepsilon C^{2\varepsilon/(p-2)}K_a\,v(R)$.
+
+Finally use $(x+y+z)^{r'}\le3^{r'-1}(x^{r'}+y^{r'}+z^{r'})$. $\square$
+
+So the $(k+1)$-type losses of a pointwise count are traded for the small loss from $\eta^{2/(p-2)}$ to $\eta^a$. With Prop. 4.7 and Theorem 3, this gives the smallest missing statement I could isolate:
+
+**Missing Lemma (P$_a$).** For some $a<\frac2{p-2}$: $K_a\le\Phi(p,C_{B1},\dots,C_{B5})$.
+
+- [proved] (b_p) + (P$_a$) ⇒ (MT$\Sigma$) ⇒ (LT_p), with explicit constants (Prop. 7.2, Prop. 4.7, Theorem 3). [conditional on Theorem C] (b_p) + (P$_a$) ⇒ (E_p).
+- [proved] (P$_a$) holds at the endpoint $a=\frac2{p-2}$ (above). The normalized $K_a/C_{B1}^a$ decreases in $a$, so (P$_a$) is a statement just below the (MT) endpoint.
+- [heuristic] Why (P$_a$) should hold for $a>\frac1{p-1}$ (note $\frac1{p-1}<\frac2{p-2}$):
+  - Along a chain of $\mathcal Q^*$-intervals, $\Lambda$ at least doubles every two steps. Since $X=\Lambda^{(p-1)/(p-2)}\eta^{-1/(p-2)}$, this gives $X_{Q_k}/X_{Q_m}\ge2^{\lfloor(k-m)/2\rfloor\frac{p-1}{p-2}}(\eta_{Q_m}/C_{B1})^{1/(p-2)}$ [proved]. So $\langle v\rangle$ grows geometrically once the (B1)-slack at $Q_m$ is used up.
+  - A large $K_a$ needs many such $Q$ with comparable $v(Q)$ and $\eta_Q$ not small, so $v$ concentrates on the chain.
+  - If $w$ concentrates too, $\eta$ grows geometrically, and (B1) stops this.
+  - If $w$ leaves, the square function of $v$ pays about $X_Q^{p'}w(Q)=\eta_Q^{1/(p-1)}v(Q)$ per step in (B3). This allows about $C_{B3}\eta^{-1/(p-1)}$ steps with $\eta_Q\approx\eta$, which is summable against $\eta^a$ when $a>\frac1{p-1}$.
+- [numerical] Normalized $K_a/C_{B1}^a$ at $a=\frac1{p-1}$, the smallest exponent tested (`code_B/packing.py`, `code_B/search_pack.py`):
+  - spine pair: $\le1.66$ for $m\le12$;
+  - the saved extremizers of §6 and of the (MT$\Sigma$) search, $p\in\{2.5,3,4,6\}$, depths 6–12: $\le3.96$;
+  - a search maximizing it under normalized $C_{B2..B5}\le10$ ($p\in\{2.5,3,4\}$, depths 6, 8): $\le4.26$.
 
 Evidence:
 - **For.**

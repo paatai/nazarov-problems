@@ -15,6 +15,7 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 
+sys.dont_write_bytecode = True  # never write a cache into code_audit/
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'code_audit'))
 from dp26_weight_test import build, grid_weight  # noqa: E402
 

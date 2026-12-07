@@ -45,7 +45,7 @@
 \keywords{matrix weights, matrix $A_2$ condition, sparse operators, testing conditions, dyadic paraproducts}
 
 \begin{abstract}
-Let $W$ be a $d\times d$ matrix weight on $[0,1)$ with dyadic matrix $A_2$ characteristic at most $Q$, let $V=W^{-1}$, and let $L_{\mathcal S}f=\sum_{I\in\mathcal S}\langle f\rangle_I\mathbf 1_I$ be the positive dyadic sparse operator, acting coordinatewise. The known bound is $\|L_{\mathcal S}\|_{L^2(W)}\lesssim Q^{3/2}$, and Nazarov, Petermichl, Treil and Volberg remarked that they could not improve it even for this operator. We prove $\|L_{\mathcal S}\|_{L^2(W)}\le 155(1+\gamma)^{1/2}Q$ for $2\times 2$ weights and every $\frac12$-sparse family whose nested averages satisfy $\operatorname{Re}(\langle V\rangle_I\langle W\rangle_{I'}\langle V\rangle_{I'})\le\gamma Q\langle V\rangle_I$ for $I'\subsetneq I$ together with the dual condition, with explicit constants in every dimension. This covers commuting averages and averages whose products $\langle W\rangle_I\langle V\rangle_I$ are multiples of the identity. The weights of Domelevo, Petermichl, Treil and Volberg that disprove the matrix $A_2$ conjecture are of the second kind on every dyadic interval, so every sparse operator has norm at most $181Q$ on them. On the same weights, and assuming their lower bound for a dyadic paraproduct, a positive operator $R$ with $|Rf|\le 2L_{\mathcal S}|f|$ pointwise has norm at least $cQ^{3/2}$: pointwise domination by a sparse operator does not transfer matrix weighted bounds. We also record an exact formula for $\|L_{\mathcal S}\|_{L^2(W)}$ and reduce the general question to an estimate for a cross term. The general question remains open.
+Let $W$ be a $d\times d$ matrix weight on $[0,1)$ with dyadic matrix $A_2$ characteristic at most $Q$, let $V=W^{-1}$, and let $L_{\mathcal S}f=\sum_{I\in\mathcal S}\langle f\rangle_I\mathbf 1_I$ be the positive dyadic sparse operator, acting coordinatewise. The known bound is $\|L_{\mathcal S}\|_{L^2(W)}\lesssim Q^{3/2}$, and Nazarov, Petermichl, Treil and Volberg remarked that they could not improve it even for this operator. We prove $\|L_{\mathcal S}\|_{L^2(W)}\le 155(1+\gamma)^{1/2}Q$ for $2\times 2$ weights and every $\frac12$-sparse family whose nested averages satisfy $\operatorname{Re}(\langle V\rangle_I\langle W\rangle_{I'}\langle V\rangle_{I'})\le\gamma Q\langle V\rangle_I$ for $I'\subsetneq I$ together with the dual condition, with explicit constants in every dimension. This covers commuting averages and averages whose products $\langle W\rangle_I\langle V\rangle_I$ are multiples of the identity. The weights of Domelevo, Petermichl, Treil and Volberg that disprove the matrix $A_2$ conjecture are of the second kind on every dyadic interval, so on them the sparse operator of every $\frac12$-sparse family has norm at most $181Q$ on them. On the same weights, and assuming their lower bound for a dyadic paraproduct, a positive operator $R$ with $|Rf|\le 2L_{\mathcal S}|f|$ pointwise has norm at least $cQ^{3/2}$: pointwise domination by a sparse operator does not transfer matrix weighted bounds. We also record an exact formula for $\|L_{\mathcal S}\|_{L^2(W)}$ and reduce the general question to an estimate for a cross term. The general question remains open.
 \end{abstract}
 
 \maketitle
@@ -85,7 +85,7 @@ We work in the dyadic setting on $I^0$ throughout; the passage between sparse fa
 \subsection{Known results}\label{ss:known}
 \begin{itemize}
 \item \emph{The exponent $3/2$.} Bickel and Wick \cite[Theorem~1.4]{BW} and Isralowitz, Kwon and Pott \cite[Proposition~4.7]{IKP} prove $\|L_\cS\|_{L^2(W)}\lesssim[W]_{\mathbf A_2}^{3/2}$ for sparse operators; \cite[Lemma~5.6]{NPTV}, with \cite[Remark~4.4]{NPTV}, gives the same exponent for a scalar majorant of $L_\cS$. In the present dyadic setting the bound $N_d(Q)\le C_dQ^{3/2}$ also follows from Remark~\ref{r:CS} below.
-\item \emph{Scalar weights.} For $d=1$ the bound is linear, and the exponent $1$ cannot be lowered; see \cite[\S6, item~(ii)]{NPTV}. Thus $N_1(Q)\asymp Q$ and $N_d(Q)\ge N_1(Q)$.
+\item \emph{Scalar weights.} For $d=1$ the bound is linear (see also Corollary~\ref{c:scalar} below), and the exponent $1$ cannot be lowered, already for the family $\{[0,2^{-n})\}_{n\ge0}$ \cite[\S6, item~(ii)]{NPTV}. Thus $N_1(Q)\asymp Q$, and $N_d(Q)\ge N_1(Q)$ (take $W=w\Id$).
 \item \emph{Simple families.} If every $I\in\cS$ has at most one maximal proper subinterval in $\cS$ (an $\cS$-child), then $\|L_\cS\|_W\le C_dQ$; this follows from \cite[Lemma~5.7]{NPTV} together with \cite[Remark~4.4]{NPTV}.
 \item \emph{A related operator.} Treil and Volberg \cite[Theorem~2.4]{TV} prove a lower bound $cQ^{3/2}$ for the operator $f\mapsto\sum_{I}\av{W^{-1}}_I\av{Wf}_I\one_{E_I}$ associated with a sparse family; this operator is not $L_\cS$.
 \item \emph{The counterexample to the matrix $A_2$ conjecture.} The $2\times2$ dyadic weights of \cite[\S4]{DPTV} come with a family $\cS$ of stopping intervals in which every interval has two $\cS$-children. Their lower bound for the Hilbert transform rests on the lower bound $\|\Pi\|_W\gtrsim Q^{3/2}$ for the cancellative paraproduct $\Pi f=\sum_{I}\av{f}_I(\one_{I_+}-\one_{I_-})$ over the stopping intervals \cite[Lemma~5.1]{DPTV} (here $I_+$ and $I_-$ are the right and left halves of $I$).
@@ -142,7 +142,11 @@ For Hermitian matrices, $A\le B$ means that $B-A$ is positive semidefinite. For 
 \[
 v_e:=\ip{Ve}{e},\qquad w_e:=\ip{We}{e},\qquad v_e(E):=\int_Ev_e=\|\one_Ee\|_{L^2(V)}^2 .
 \]
-A scalar weight $u$ on $I^0$ (positive a.e., with $u,u^{-1}$ integrable) has dyadic characteristic $[u]:=\sup_{I\in\cD}\av{u}_I\av{u^{-1}}_I$; this agrees with the definition above for $d=1$.
+A scalar weight $u$ on $I^0$ is a function that is positive a.e.\ and such that $u$ and $u^{-1}$ are integrable. Its dyadic characteristic is
+\[
+[u]:=\sup_{I\in\cD}\av{u}_I\av{u^{-1}}_I ,
+\]
+which agrees with the definition above for $d=1$.
 
 \begin{lemma}[{\cite[Lemmas~3.1 and~3.2]{DPTV}}]\label{l:A2}
 Let $W$ be a $d\times d$ matrix weight and $I\in\cD$. Then $V_I\ge W_I^{-1}$. Moreover, for $Q>0$ the following are equivalent: $\|W_I^{1/2}V_I^{1/2}\|^2\le Q$; $V_I\le QW_I^{-1}$; $W_I\le QV_I^{-1}$. If $[W]\le Q$, then for every $I\in\cD$
@@ -264,7 +268,11 @@ By \eqref{e:VWV}, $\|V_Je\,\one_J\|^2_{L^2(W)}=|J|\ip{V_JW_JV_Je}{e}\le Q\,|J|\i
 \]
 so (ii) holds with $\fT_2\le\fT$. Exchanging $W$ and $V$ (recall $[V]=[W]\le Q$) gives $\fT_1^*\le\fT^*+Q^{1/2}$ and $\fT_2^*\le\fT^*$. Theorem~\ref{t:BCTW} now gives the upper bound.
 
-\emph{Lower bound.} By \eqref{e:ancestors}, $\|F_Je\|_{L^2(W)}\le\|L_\cS\|_W\|V\one_Je\|_{L^2(W)}+Q^{1/2}\|\one_Je\|_{L^2(V)}=(\|L_\cS\|_W+Q^{1/2})\|\one_Je\|_{L^2(V)}$, so $\fT\le\|L_\cS\|_W+Q^{1/2}$. The pairing $(f,g)\mapsto\int\ip fg$ identifies $L^2(V)$ isometrically with the dual of $L^2(W)$, and $\int\ip{L_\cS f}{g}=\int\ip{f}{L_\cS g}$; hence $\|L_\cS\|_V=\|L_\cS\|_W$, and the same argument with $W$ and $V$ exchanged gives $\fT^*\le\|L_\cS\|_W+Q^{1/2}$.
+\emph{Lower bound.} By \eqref{e:ancestors},
+\[
+\|F_Je\|_{L^2(W)}\le\|L_\cS\|_W\|V\one_Je\|_{L^2(W)}+Q^{1/2}\|\one_Je\|_{L^2(V)}=\bigl(\|L_\cS\|_W+Q^{1/2}\bigr)\|\one_Je\|_{L^2(V)},
+\]
+so $\fT\le\|L_\cS\|_W+Q^{1/2}$. The pairing $(f,g)\mapsto\int\ip fg$ identifies $L^2(V)$ isometrically with the dual of $L^2(W)$, and $\int\ip{L_\cS f}{g}=\int\ip{f}{L_\cS g}$; hence $\|L_\cS\|_V=\|L_\cS\|_W$, and the same argument with $W$ and $V$ exchanged gives $\fT^*\le\|L_\cS\|_W+Q^{1/2}$.
 \end{proof}
 
 \subsection{The cross term}
@@ -350,14 +358,17 @@ By Lemma~\ref{l:A2}, $\lambda_I=\|W_I^{1/2}V_IW_I^{1/2}\|\in[1,Q]$, and $W_IV_I=
 \end{proof}
 
 \begin{corollary}[scalar weights]\label{c:scalar}
-For every scalar weight $w$ on $I^0$ and every finite $\frac12$-sparse $\cS\subset\cD$, $\|L_\cS\|_{L^2(w)}\le K_1(\frac12,1)[w]<55\,[w]$.
+For every scalar weight $w$ on $I^0$ and every finite $\frac12$-sparse family $\cS\subset\cD$,
+\[
+\|L_\cS\|_{L^2(w)}\le K_1(\tfrac12,1)\,[w]<55\,[w].
+\]
 \end{corollary}
 
 \begin{proof}
 For $d=1$ all averages commute; apply Corollary~\ref{c:commuting}. Numerically $C(1)=4e$ and $K_1(\frac12,1)=(2\sqrt{4e}+3)\sqrt{24}+2\sqrt{4e}+1<54.7$.
 \end{proof}
 
-The linear bound for scalar weights is classical; Corollary~\ref{c:scalar} is recorded only because it is used in Theorem~\ref{t:C}.
+The linear bound for scalar weights is classical; Corollary~\ref{c:scalar} is recorded only because its explicit constant is used in Lemma~\ref{l:domination}.
 
 \section{The weights of Domelevo, Petermichl, Treil and Volberg}\label{s:DPTV}
 
@@ -412,7 +423,7 @@ The leaves partition $I^0$ because each $I\in\cS_n$ is the disjoint union of the
 \begin{equation}\label{e:leafbalance}
 w_Kv_K=\alpha_N\beta^\#_N\,a_Ka_K^*+\alpha^\#_N\beta_N\,b_Kb_K^*=Q\Id\quad(K\in\cS_N),\qquad w_Tv_T=\Bigl(2-\frac1{s_nr}\Bigr)s_n\Id=\Bigl(2s_n-\frac1r\Bigr)\Id
 \end{equation}
-for a terminal interval $T=J_-$ of generation $n$, and $1\le2s_n-1/r\le2$. So Definition~\ref{d:DPTVweight} applies. On a leaf $K$ we have $\av{W}_K=w_K$ and $\av{W^{-1}}_K=\frac12((1+\mu)^{-1}+(1-\mu)^{-1})w_K^{-1}=\lambda_Kw_K^{-1}=v_K$. For balanced pairs, $W^{(w,v)}_K$ is the weight constructed in the proof of \cite[Lemma~3.4]{DPTV}: after the rescaling $W\mapsto w^{-1/2}Ww^{-1/2}$ used there, the matrix $\Delta=(\Id-(w^{1/2}vw^{1/2})^{-1})^{1/2}$ of that proof equals $\mu\Id$. By \eqref{e:martingale} and induction from the leaves upwards, $\av{W}_J=w_J$ and $\av{W^{-1}}_J=v_J$ for every stopping interval of generation at most $N$, every half of a stopping interval of generation less than $N$, and every terminal interval. Thus $W_{Q,\delta_0,N}$ is the weight of \cite[\S4]{DPTV} terminated, by \cite[Lemma~3.4]{DPTV}, at the stopping intervals of generation $N$. It is determined by $(Q,\delta_0,N)$ up to a constant factor and a rotation of coordinates, which do not affect any of the norms below.
+for a terminal interval $T=J_-$ of generation $n$, and $1\le2s_n-1/r\le2$. So Definition~\ref{d:DPTVweight} applies. On a leaf $K$ we have $\av{W}_K=w_K$ and $\av{W^{-1}}_K=\frac12((1+\mu)^{-1}+(1-\mu)^{-1})w_K^{-1}=\lambda_Kw_K^{-1}=v_K$. For balanced pairs, $W^{(w,v)}_K$ is the weight constructed in the proof of \cite[Lemma~3.4]{DPTV}: after the rescaling $W\mapsto w^{-1/2}Ww^{-1/2}$ used there, the matrix $\Delta=(\Id-(w^{1/2}vw^{1/2})^{-1})^{1/2}$ of that proof equals $\mu\Id$. By \eqref{e:martingale} and induction from the leaves upwards, $\av{W}_J=w_J$ and $\av{W^{-1}}_J=v_J$ for every stopping interval of generation at most $N$, every half of a stopping interval of generation less than $N$, and every terminal interval. Thus $W_{Q,\delta_0,N}$ is the weight of \cite[\S4]{DPTV} terminated, by \cite[Lemma~3.4]{DPTV}, at the stopping intervals of generation $N$. It is determined by $(Q,\delta_0,N)$ up to a constant factor and an orthogonal change of coordinates, which do not affect any of the norms below.
 
 \subsection{Balance on every dyadic interval}
 
@@ -475,7 +486,11 @@ If $\cA\subset\cD$ consists of pairwise disjoint intervals, then $\|\Pi_\cA\|_W\
 \end{lemma}
 
 \begin{proof}
-The terms $\av{f}_I(\one_{I_+}-\one_{I_-})$ have disjoint supports and $|\one_{I_+}-\one_{I_-}|=\one_I$, so $\|\Pi_\cA f\|^2_{L^2(W)}=\sum_{I\in\cA}\|\E_I(\one_If)\|^2_{L^2(W)}\le\sum_{I\in\cA}\|\E_I\|_W^2\|\one_If\|^2_{L^2(W)}$, and $\|\E_I\|^2_W\le[W]$ by Remark~\ref{r:gram-general}.
+The terms $\av{f}_I(\one_{I_+}-\one_{I_-})$ have disjoint supports and $|\one_{I_+}-\one_{I_-}|=\one_I$, so
+\[
+\|\Pi_\cA f\|^2_{L^2(W)}=\sum_{I\in\cA}\|\E_I(\one_If)\|^2_{L^2(W)}\le\sum_{I\in\cA}\|\E_I\|_W^2\,\|\one_If\|^2_{L^2(W)},
+\]
+and $\|\E_I\|^2_W\le[W]$ by Remark~\ref{r:gram-general}.
 \end{proof}
 
 \subsection{A symmetry}
@@ -484,7 +499,7 @@ Let $U=a_0a_0^*-b_0b_0^*$, a real symmetric orthogonal matrix. Address the stopp
 \begin{lemma}\label{l:sigma}
 \begin{enumerate}
 \item For $n\le N$ and $|\epsilon|=n$, $\sigma(I_\epsilon)=I_{-\epsilon}$; for $n<N$ and $I\in\cS_n$, $\sigma(I_\pm)=\sigma(I)_\mp$.
-\item For every stopping interval $J$ of generation at most $N$ and every half $J$ of a stopping interval of generation less than $N$, $a_{\sigma(J)}=Ua_J$ and $b_{\sigma(J)}=-Ub_J$.
+\item If $J$ is a stopping interval of generation at most $N$, or a half of a stopping interval of generation less than $N$, then $a_{\sigma(J)}=Ua_J$ and $b_{\sigma(J)}=-Ub_J$.
 \item $W\circ\sigma=UWU$ almost everywhere.
 \end{enumerate}
 \end{lemma}
@@ -493,12 +508,13 @@ Let $U=a_0a_0^*-b_0b_0^*$, a real symmetric orthogonal matrix. Address the stopp
 (1) The interval $I_\epsilon$ is the union of the leaves whose addresses extend $\epsilon$, and $\sigma$ maps them onto the leaves whose addresses extend $-\epsilon$, whose union is $I_{-\epsilon}$. In the same way, for $n<N$, $(I_\epsilon)_{\epsilon'}$ is the union of the leaves whose addresses extend $(\epsilon,\epsilon')$ and is mapped onto $(I_{-\epsilon})_{-\epsilon'}$.
 
 (2) We use induction on the generation. For $I^0$, $Ua_0=a_0$ and $-Ub_0=b_0$. If the claim holds for $I=I_\epsilon\in\cS_n$, $n<N$, then by \eqref{e:frames}, with $c=(1+\delta_n^2)^{-1/2}$,
-\[
-a_{\sigma(I)_\mp}=c\,(a_{\sigma(I)}\mp\delta_nb_{\sigma(I)})=c\,U(a_I\pm\delta_nb_I)=Ua_{I_\pm},\qquad b_{\sigma(I)_\mp}=c\,(b_{\sigma(I)}\pm\delta_na_{\sigma(I)})=-c\,U(b_I\mp\delta_na_I)=-Ub_{I_\pm},
-\]
+\begin{align*}
+a_{\sigma(I)_\mp}&=c\,(a_{\sigma(I)}\mp\delta_nb_{\sigma(I)})=c\,U(a_I\pm\delta_nb_I)=Ua_{I_\pm},\\
+b_{\sigma(I)_\mp}&=c\,(b_{\sigma(I)}\pm\delta_na_{\sigma(I)})=-c\,U(b_I\mp\delta_na_I)=-Ub_{I_\pm},
+\end{align*}
 and the stopping intervals $(I_\pm)_+$ and $\sigma((I_\pm)_+)=(\sigma(I)_\mp)_+$ inherit these frames.
 
-(3) The coefficients of the prescribed averages in (1)--(3) of Proposition~\ref{p:balance} depend only on the generation, and $(Ua)(Ua)^*=Uaa^*U$, $(-Ub)(-Ub)^*=Ubb^*U$. By (1) and (2), $v_{\sigma(K)}=Uv_KU$ and $w_{\sigma(K)}=Uw_KU$ for every leaf $K$ (for a terminal leaf $K=J_-$ use $\sigma(J_-)=\sigma(J)_-$ and the frame of $\sigma(J)$). Since $\sigma$ maps $K_\pm$ onto $\sigma(K)_\pm$ by a translation and the number $\mu$ in Definition~\ref{d:DPTVweight} is the same for $K$ and $\sigma(K)$, $W(\sigma(x))=(1\pm\mu)Uw_KU=UW(x)U$ for $x\in K_\pm$.
+(3) The coefficients of the prescribed averages $v_I,w_I,v_J,w_J,v_T,w_T$ of Section~\ref{ss:construction} depend only on the generation, and $(Ua)(Ua)^*=Uaa^*U$, $(-Ub)(-Ub)^*=Ubb^*U$. By (1) and (2), $v_{\sigma(K)}=Uv_KU$ and $w_{\sigma(K)}=Uw_KU$ for every leaf $K$ (for a terminal leaf $K=J_-$ use $\sigma(J_-)=\sigma(J)_-$ and the frame of $\sigma(J)$). Since $\sigma$ maps $K_\pm$ onto $\sigma(K)_\pm$ by a translation and the number $\mu$ in Definition~\ref{d:DPTVweight} is the same for $K$ and $\sigma(K)$, $W(\sigma(x))=(1\pm\mu)Uw_KU=UW(x)U$ for $x\in K_\pm$.
 \end{proof}
 
 \begin{lemma}\label{l:symmetry}
@@ -564,12 +580,12 @@ Take $W$ from Hypothesis~(H) and $\cA=\cS'_<$, and apply Theorem~\ref{t:C}. For 
 \end{proof}
 
 \begin{remark}\label{r:meaning}
-For scalar weights, a pointwise bound $|Tf|\le CL_\cA|f|$ implies $\|T\|_{L^2(w)}\le C\|L_\cA\|_{L^2(w)}$, because $L^2(w)$ is a Banach lattice. Corollary~\ref{c:C} shows that no such implication holds for matrix weights, even when $T$ is positive and $L_\cA$ is replaced by the supremum over all sparse operators. It also shows that the weights on which \cite{DPTV} prove the paraproduct lower bound are not counterexamples for Question~\ref{q:main}; in the decomposition of Lemma~\ref{l:Pi} their $Q^{3/2}$ is carried by $R^{-+}$ and $R^{+-}$. In particular, a proof of a bound $N_d(Q)\le CQ^\alpha$ with $\alpha<3/2$ cannot proceed only through upper bounds for the kernel of $L_\cS$.
+For scalar weights, a pointwise bound $|Tf|\le CL_\cA|f|$ implies $\|T\|_{L^2(w)}\le C\|L_\cA\|_{L^2(w)}$, because $L^2(w)$ is a Banach lattice. Corollary~\ref{c:C} shows, conditionally on Hypothesis~(H), that no such implication holds for matrix weights, even when $T$ is positive and $\|L_\cA\|_W$ is replaced by the supremum of $\|L_\cF\|_W$ over all $\frac12$-sparse families $\cF$. Unconditionally, Corollary~\ref{c:allfamilies} shows that the weights on which \cite{DPTV} prove the paraproduct lower bound are not counterexamples for Question~\ref{q:main}; by Theorem~\ref{t:C}(d), in the decomposition of Lemma~\ref{l:Pi} their $Q^{3/2}$ is carried by $R^{-+}$ and $R^{+-}$. Consequently, under Hypothesis~(H), an argument that bounds $\|T\|_W$ for all positive operators $T$ whose kernel is at most a constant multiple of the kernel of a sparse operator cannot give an exponent $\alpha<3/2$ in Question~\ref{q:main}.
 \end{remark}
 
 \section{Numerical evidence}\label{s:numerics}
 
-The computations reported here are evidence only; nothing in Sections~\ref{s:prelim}--\ref{s:C} depends on them. All norms were computed from the exact finite-dimensional formula of Proposition~\ref{p:gram} and Remark~\ref{r:gram-general}, by dense linear algebra or by Lanczos iteration with tree-structured matrix--vector products; the two methods agree to relative error $10^{-14}$ where both apply. All computations are single-threaded.
+The computations reported here are evidence only; nothing in Sections~\ref{s:prelim}--\ref{s:C} depends on them. The checks of Section~\ref{ss:bruteforce} can be reproduced with the script \texttt{code/dptv\_checks.py} that accompanies this paper. The computations of Sections~\ref{ss:sweep}--\ref{ss:TV} were made with separate research code, which is not included; there all norms were computed from the exact finite-dimensional formula of Proposition~\ref{p:gram} and Remark~\ref{r:gram-general}, by dense linear algebra or by Lanczos iteration with tree-structured matrix--vector products, and the two methods agree to relative error $10^{-14}$ where both apply. All computations are single-threaded.
 
 \subsection{Brute-force checks of the weights}\label{ss:bruteforce}
 The script \texttt{code/dptv\_checks.py} builds $W_{Q,\delta_0,N}$ explicitly on the dyadic intervals of length $2^{-2N-3}$, on which it is constant, with the leaf weights of Definition~\ref{d:DPTVweight}. We ran it for $(Q,N,q,\alpha_0/\beta_0)=(50,3,0.1,100)$, which is the construction of Section~\ref{ss:construction} with $\delta_0=0.01$, and, to make the rotations larger, for $(50,2,0.3,1)$ and $(10^3,3,0.45,4)$. For $q\ne\frac1{10}$ or $\alpha_0=\beta_0$ the definitions of Section~\ref{ss:construction} still make sense, and Proposition~\ref{p:balance} and Lemma~\ref{l:sigma} hold with the same proofs, as long as $2s_n-1/r\ge1$ for $n<N$; the script checks this. In all three cases the following holds.
@@ -581,7 +597,7 @@ The script \texttt{code/dptv\_checks.py} builds $W_{Q,\delta_0,N}$ explicitly on
 \end{itemize}
 The outputs are stored next to the script.
 
-\subsection{Growth in the number of generations}
+\subsection{Growth in the number of generations}\label{ss:sweep}
 For $N\ll Q$ the factors $(r/2)^N$ in the construction are close to $1$, and two mechanisms can be distinguished by the growth of $\|T\|_W^2$ in $N$: $\|T\|^2_W\approx aQN$ with a converging slope (the linear mechanism, which saturates at $\|T\|_W\asymp Q$ when $N\asymp Q$), or $\|T\|_W^2\approx q^2QN^2$, with a slope growing by about $2q^2$ per generation (the coherent mechanism, which gives $\|T\|_W\asymp qQ^{3/2}$ when $N\asymp Q$). Table~\ref{tab:sweep} shows $\|T\|_W^2/(QN)$ for $Q=10^6$, $q=0.45$ and $\alpha_0=\beta_0$, all four operators being summed over the stopping intervals of generations $0,\dots,N-1$ (for $L_{\cS_+}$, over their right halves). With commuting averages ($q=0$) the slope for $L_\cS$ tends to $3$.
 
 \begin{table}[ht]
@@ -595,10 +611,10 @@ $N$ & $L_\cS$ & $L_{\cS_+}$ & $R^{-+}$ & $\Pi$\\\hline
 \end{tabular}
 \end{table}
 
-The slopes for $R^{-+}$ and $\Pi$ grow by about $0.82$ per two generations, close to $4q^2=0.81$, while the increments of the slope for $L_\cS$ decay geometrically. This is consistent with Theorem~\ref{t:C}.
+From one row to the next, that is, over four generations, the slopes for $R^{-+}$ and $\Pi$ grow by $1.63$ to $1.74$, close to $8q^2=1.62$, while the increments of the slope for $L_\cS$ ($0.57$, $0.18$, $0.09$) decrease roughly geometrically. This is consistent with Theorem~\ref{t:C}.
 
-\subsection{The test function of \cite{DPTV}}
-For $f=\one_{I^0}W^{-1}a_0$ the norms $\|R^{-+}f\|_W$ and $\|L f\|_W$, with both operators summed over the stopping intervals of generations $0,\dots,N-1$, can be computed by an exact recursion of length $O(N)$. Table~\ref{tab:test} uses $q=0.1$, $\delta_0=0.01$ and $N=\lceil4Q\rceil+2$, so that the truncation keeps more than $c_0Q$ generations; here $\|f\|_W^2=\alpha_0$.
+\subsection{\texorpdfstring{The test function of \cite{DPTV}}{The test function of [DPTV]}}
+For $f=\one_{I^0}W^{-1}a_0$ the norms $\|R^{-+}f\|_W$ and $\|L f\|_W$, with both operators summed over the stopping intervals of generations $0,\dots,N-1$, can be computed by an exact recursion of length $O(N)$. Table~\ref{tab:test} uses $q=0.1$, $\delta_0=0.01$ and $N=\lceil4Q\rceil+2$, so that $N>4Q$ (by Lemma~\ref{l:onegeneration}, the truncation must keep at least $c_0Q$ generations for Hypothesis~(H) to hold); here $\|f\|_W^2=\alpha_0$.
 
 \begin{table}[ht]
 \caption{The test function $f=\one_{I^0}W^{-1}a_0$; $q=0.1$, $\delta_0=0.01$, $N=\lceil 4Q\rceil+2$. Last column: the same ratio for the diagonal weight obtained by switching off the rotations.}\label{tab:test}
@@ -612,12 +628,12 @@ $Q$ & $\|R^{-+}f\|_W^2/(q^2Q^3\alpha_0)$ & $\|Lf\|^2_W/(Q^2\alpha_0)$ & $\|R^{-+
 \end{tabular}
 \end{table}
 
-The data fit $\|R^{-+}f\|_W^2\approx(4.75\,q^2Q^3+1.77\,Q^2)\alpha_0$, so $\|R^{-+}f\|_W/\|Lf\|_W\approx0.097\,Q^{1/2}$, while without rotations the ratio is $3^{-1/2}$ for all $Q$. This suggests that the lower bound of Theorem~\ref{t:C}(d) holds already for this test function, independently of Hypothesis~(H). For the full operator norm of $L$ over the generations $0,\dots,N-1$ we found $\|L\|_W\le3.71\,Q$ for $Q\in\{2.5,4,16,32\}$ and $N\le18$; its slow growth in $N$ is the same with the rotations switched off.
+The data fit $\|R^{-+}f\|_W^2\approx(4.75\,q^2Q^3+1.77\,Q^2)\alpha_0$, so the ratio $\|R^{-+}f\|_W/\|Lf\|_W$ grows like $Q^{1/2}$ (it is $3.47\approx0.097\cdot1280^{1/2}$ at $Q=1280$), while without rotations the ratio tends to $3^{-1/2}\approx0.5774$. This suggests that the lower bound of Theorem~\ref{t:C}(d) holds already for this test function, independently of Hypothesis~(H). For the full operator norm of $L$ over the generations $0,\dots,N-1$ we found $\|L\|_W\le3.71\,Q$ for $Q\in\{2.5,4,16,32\}$ and $N\le18$; its slow growth in $N$ is the same with the rotations switched off.
 
 \subsection{Searching for growth of the cross term}
 For self-similar $2\times2$ weights with two $\cS$-children per interval (the geometry of \cite{DPTV}) the testing constants of Theorem~\ref{t:testing} can be computed exactly at infinite depth from fixed-point equations for the averages. Maximizing $\max\{\fT,\fT^*\}/[W]$ over $20$ real parameters (general self-similarity maps and arbitrary admissible pairs on the terminal intervals, so that the products $W_IV_I$ are in general not normal) gave $\max\{\fT,\fT^*\}\le3.8\,[W]$ and $X_J(e)\le12\,[W]^2v_e(J)$, with values saturating in $Q$ for $Q$ up to about $10^5$. For the real $2\times2$ weights of \cite[\S3]{DP} with constant bias, which are exactly self-similar, the maximal ratio $\max\{\fT,\fT^*\}/[W]$ was $1.82$, $2.57$, $3.08$, $3.37$, $3.51$, $3.59$ for $[W]$ of order $2.4\cdot10^2$, $2.1\cdot10^3$, $1.9\cdot10^4$, $1.8\cdot10^5$, $1.7\cdot10^6$, $1.7\cdot10^7$, with increments shrinking roughly geometrically; truncated versions with path-dependent biases gave $\max\{\fT,\fT^*\}/[W]\le1.04$ and $\|L_\cS\|_W/[W]\le1.27$ for $[W]\le44$. Self-similar families have scale-independent geometry, so mechanisms with scale-dependent parameters, such as the angles $\delta_n$ of \cite{DPTV}, are covered only partially, and a factor $(\log Q)^{1/2}$ could not be detected at these sizes.
 
-\subsection{The weight of \cite{TV}}
+\subsection{\texorpdfstring{The weight of \cite{TV}}{The weight of [TV]}}\label{ss:TV}
 For the self-similar weight of \cite[\S4]{TV} (here $Q$ is the parameter of that construction, and the computed characteristic $[W]$ lies between $1.41\,Q$ and $1.76\,Q$) and several sparse families built from its chain $\{[1-2^{-k},1)\}_{k<K}$, the left halves of the chain intervals and their halves, the computed ratios $\|L_\cS\|_W/[W]$ with $K=5Q+5$ decrease in $Q$ for $4\le Q\le128$ (for example from $2.58$ to $1.66$ for the largest family). For the chain alone the ratio converges as $K\to\infty$; extrapolated limits are about $2.33$, $2.19$ and $2.1$ for $Q=8$, $16$ and $32$. For the chain the linear bound also follows from \cite[Lemma~5.7]{NPTV}.
 
 \section{Open problems}\label{s:open}
@@ -632,7 +648,7 @@ By Theorem~B, a family and a weight with $X_J(e)\gg Q^2v_e(J)$ must violate \eqr
 Is $N_3(Q)/N_2(Q)$ bounded? Is there an exponent $\alpha>1$ with $N_3(Q)\ge cQ^\alpha$ for large $Q$?
 \end{problem}
 
-For martingale multipliers the answer to the analogous question is known to depend on the dimension: the order is $Q(1+\log Q)^{1/2}$ for real $2\times2$ weights and $Q^{3/2}$ for real $3\times3$ weights \cite[Theorems~1 and~2]{DP}. Theorem~B and Corollary~\ref{c:X} hold in every dimension, so any weight with $N_3(Q)\gg Q$ must violate \eqref{e:Ngamma} with bounded $\gamma$ on some sparse family.
+For martingale multipliers the answer to the analogous question is known to depend on the dimension: by \cite[Theorems~1 and~2]{DP}, the supremum of their norms is of order $Q(1+\log Q)^{1/2}$ for real $2\times2$ weights, and it is at least $cQ^{3/2}$ for real $3\times3$ weights. Theorem~B and Corollary~\ref{c:X} hold in every dimension, so any weight with $N_3(Q)\gg Q$ must violate \eqref{e:Ngamma} with bounded $\gamma$ on some sparse family.
 
 \begin{problem}[an unconditional Theorem~C]\label{pr:uncond}
 Prove $\|R^{-+}_{\cS'_<}\|_W\ge cQ^{3/2}$ on $W=W_{Q,\delta_0,N}$, for suitable $\delta_0$ and $N$, without using \cite[Lemma~5.1]{DPTV}, for instance by testing on $f=\one_{I^0}W^{-1}a_0$ as in Table~\ref{tab:test}.

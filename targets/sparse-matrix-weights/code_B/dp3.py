@@ -1,5 +1,5 @@
 """Constructor B, N031: the 3x3 weight of Domelevo-Petermichl (arXiv:2611.29784, Sec. 4) and the Lerner operator of its
-active family.  Single-threaded numpy.  Run:  python3 dp3.py [validate|char|norm|testing|all]
+active family.  Single-threaded numpy.  Run:  python3 dp3.py [lemmas|validate|char|testing|norm|all]
 
 Weight (N steps, c = N^{-1/2}).  Active intervals at step j (length 4^-j, 2^j of them); in each half of an active I the right
 child continues (active at step j+1), the left child exits.  p = c 2^j on exits of step j, p = c 2^N on final intervals;
@@ -297,11 +297,10 @@ def norm_dense(N):
     rec(0, 0, np.eye(3))
     n = len(nodes)
     GW = np.zeros((3 * n, 3 * n)); GV = np.zeros((3 * n, 3 * n))
-    absW = [C.T @ cW[N - j] @ C * 1.0 for (j, k, C) in nodes]
+    # C_I = A_{s_j} ... A_{s_1} along the path of I gives the absolute (not rescaled) averages
+    # <W>_I = C_I^T calW(N-j) C_I and <V>_I = C_I^{-1} calV(N-j) C_I^{-T}, so GW, GV are the exact Gram matrices.
+    absW = [C.T @ cW[N - j] @ C for (j, k, C) in nodes]
     absV = [np.linalg.inv(C) @ cV[N - j] @ np.linalg.inv(C).T for (j, k, C) in nodes]
-    # undo rescaling: true averages are S1^j-congruent; the Gram formula is invariant under a global congruence only,
-    # so use the true absolute averages: <W>_I = E(-B)^T S1^j calW S1^j E(-B) = (S1^j E(-B))^T calW (S1^j E(-B)).
-    # C built as products A_s = S1 E(-s) equals S1^j E(-B_I 2^{...}) up to the same congruence pattern -> exact.
     for a_, (j1, k1, _) in enumerate(nodes):
         for b_, (j2, k2, _) in enumerate(nodes):
             if j2 < j1 or (k2 >> (j2 - j1)) != k1:

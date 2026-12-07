@@ -10,8 +10,10 @@ Target and notation: as in `NOTE.md` §2. In particular:
 
 Sources: DP26 = Domelevo–Petermichl, *A surprising bound for the $2\times2$ matrix weighted martingale multiplier*, arXiv:2611.29784
 (unrefereed preprint, Nov. 2026; TeX read in `/tmp`, not saved in the repository). Its environments share one counter:
-Lemma 3 (`lem:trace`), Lemma 10 (`lem:binary`), Lemma 11 (`lem:exampleQ`), Lemma 12 (`lem:drift`), Theorem 2 and §4 (size three).
-"Constructor A" = `constructor_A.md` (Prop. 1.1 Gram formula, Theorem A, Theorem B, (X)).
+Theorem 1 (`thm:main`, size two), Theorem 2 (`thm:alternating-size-three`, §4), Lemma 10 (`lem:binary`), Lemma 11 (`lem:exampleQ`), Lemma 12 (`lem:drift`).
+Displays are cited by their TeX labels. "Constructor A" = `constructor_A.md` (Prop. 1.1 Gram formula, Theorem A, Lemma 2.3, Theorem B, (X), M1).
+P114 = NPTV, `data/src/P114/main.tex`; its §6(i) says the authors "still cannot get a better estimate even for a simple sparse operator
+(like $V^{1/2}LW^{1/2}$, where $L$ is the usual scalar sparse operator)".
 
 ## Summary of results
 
@@ -21,7 +23,7 @@ Lemma 3 (`lem:trace`), Lemma 10 (`lem:binary`), Lemma 11 (`lem:exampleQ`), Lemma
 | B2 | **Theorem D ($d\ge3$: the answer is negative).** On the DP26 $3\times3$ weight $W_N$ with its active family $\mathcal I$ ($\frac12$-sparse): $\|L_{\mathcal I}\otimes I_3\|\ge N^{3/2}/6$ and $[W_N]^{dy}_{\mathbf A_2}\le\frac{11}3N+\frac{10}3\sqrt N+24$. Hence $N_d(Q)\ge0.0215\,Q^{3/2}$ for all $d\ge3$, $Q\ge1564$; with the known upper bound, $N_d(Q)\asymp_dQ^{3/2}$: no $\alpha<3/2$ exists for $d\ge3$ | [proved] §§2–3 |
 | B3 | Consequences for $d=3$: constructor A's missing lemma (X) is false (cross terms $\gtrsim Q^3$, already at $J=R_0$, $e=e_1$); $T_{loc}\ge N^{3/2}/6$; the best constant in $(H_C)$ is $\gtrsim Q$; the sum-form two-weight bound (NOTE §2(d)) fails; the product-form estimate (P114 Lemma 5.6) is sharp | [proved] §3 |
 | B4 | **Theorem E ($d=2$: the linear bound fails).** On DP26's real $2\times2$ weight (two continuing grandchildren, biases of DP26 Lemma 10) with its active family: $\|L_{\mathcal I}\otimes I_2\|\gtrsim N\sqrt{\log N}$, $[W]^{dy}\le C_0N$. Hence $N_2(Q)\ge c\,Q\sqrt{\log Q}$, and constructor A's lemma M1 ((X) with $CQ^2$ for $2\times2$ weights) is false | [conditional on DP26 Lemmas 10, 11] §4 |
-| B5 | Numerics, $d=3$: exact $Q_N/N\to2.128$; pairing $=\frac13N^{3/2}(1+O(1/N))$, pairing$/Q^{3/2}\to0.1074$; exact $\|L_{\mathcal I}\|\approx0.14\,Q^{3/2}$ ($N\le16$); $T_{loc}\approx0.117\,Q^{3/2}$; (X) $\approx0.0136\,Q^3$; all validated against brute force. $d=2$: the identities of Theorem E checked by brute force; the $\sqrt{\log}$ effect is invisible for $N\le20$ | [numerical] §5 |
+| B5 | Numerics, $d=3$: exact $Q_N/N\to2.128$; pairing $=\frac13N^{3/2}(1+O(1/N))$, pairing$/Q^{3/2}\to0.1074$; exact $\|L_{\mathcal I}\|\approx0.14\,Q^{3/2}$ ($N\le16$); $T_{loc}\approx0.117\,Q^{3/2}$; (X) $\approx0.0136\,Q^3$; all validated against brute force. $d=2$: the identities of Theorem E checked by brute force; the $\sqrt{\log}$ effect is invisible for $N\le20$; value iteration shows DP26's adaptive biases beating every constant bias by 21–25% at $N=4096$ | [numerical] §5 |
 | B6 | Classical (non-dyadic) characteristic: the DP26 weight has classical $[W]_{A_2}\ge2^{N-2}$, so Theorem D is a dyadic statement; transfer to the classical characteristic is open | [proved] obstruction; transfer open §6 |
 
 Main message. The DP26 size-three weight is built so that $\langle W\rangle_I\langle V\rangle_I$ has a large entry of **fixed sign** in a **fixed
@@ -168,8 +170,9 @@ So $Q_N:=[W_N]^{dy}_{\mathbf A_2}\le\tau_N$; for $N\ge400$, $Q_N\le3.9\,N$.
    (sum over $i,k$ of $D(p_x)_{ii}E(-\delta)_{ik}^2D(p_y)^{-1}_{kk}$ with $E(-\delta)_{21}=E(-\delta)_{32}=-\delta$, $E(-\delta)_{31}=\delta^2/2$). This is DP26's formula in §4.
 3. *Centering.* If $\beta$ is a constant with $\int_J(b-\beta)p=0$ and $u=b-\beta$, expanding $(u_x-u_y)^2$ and $(u_x-u_y)^4$ and dropping the terms containing $\int_Jup=0$ gives
    $$\mathrm{tr}(\langle W\rangle_J\langle V\rangle_J)=1+2p_J(1/p)_J+2\big[\langle pu^2\rangle_J+p_J\langle u^2\rangle_J\big]+\tfrac12p_J\langle pu^4\rangle_J+\tfrac32\langle pu^2\rangle_J^2 .\tag{2.1}$$
-4. *$J=I\in\mathcal I_j$* ($\beta=B_I$, $M=N-j$). By Lemma 2.1 the five terms after $1$ in (2.1) are bounded by
-   $\frac{(2+M)(2+4^{-M})}3$; $2c[(1+M)+\frac43(1+\frac M2)]=\frac{14+10M}{3\sqrt N}$; $6\cdot4^{-j}p_I^2=\frac{3(2+M)^2}{2N}$; and $\frac32c^2(1+M)^2\le\frac{3(2+M)^2}{2N}$.
+4. *$J=I\in\mathcal I_j$* ($\beta=B_I$, $M=N-j$). By Lemma 2.1, the terms after $1$ in (2.1) are, in order: $2p_I(1/p)_I=\frac{(2+M)(2+4^{-M})}3$;
+   $2[\langle pu^2\rangle_I+p_I\langle u^2\rangle_I]\le2c[(1+M)+\frac43(1+\frac M2)]=\frac{14+10M}{3\sqrt N}$; $\frac12p_I\langle pu^4\rangle_I\le6\cdot4^{-j}p_I^2=\frac{3(2+M)^2}{2N}$; and
+   $\frac32\langle pu^2\rangle_I^2\le\frac32c^2(1+M)^2\le\frac{3(2+M)^2}{2N}$.
    Every bound is increasing in $M\le N$ (for the first: $\frac{d}{dM}[(2+M)(2+4^{-M})]=2+4^{-M}(1-(2+M)\ln4)\ge2-3\ln4/4>0$ for $M\ge1$). So the trace is $\le\tau_N$.
 5. *$J=I_\sigma$, a half of $I\in\mathcal I_j$.* $J$ is the exit $I_{\sigma-}$ ($p=c2^j$, $b=B_I+\sigma h_j$) together with the continuing grandchild $K=I_{\sigma+}$,
    on which $b-(B_I+\sigma h_j)$ is the sum of the increments of the active intervals inside $K$. Take $\beta=B_I+\sigma h_j$; then $u=0$ on the exit and $\int_Kup=0$.
@@ -252,7 +255,7 @@ So $N_2(Q)\ge cQ\sqrt{\log Q}$: the linear bound ("ideally $\alpha=1$" in NOTE �
 *Proof.*
 1. *Sparseness.* As in Theorem D(1): each active $I$ has two exiting grandchildren of total length $|I|/2$ (DP26 §3.1: "In each dyadic half of an
    active $I$, its right child continues and its left child exits"), and later active intervals lie in the continuing grandchildren.
-2. *Test function.* $f:=Ve_1=(p,pb)^{\mathsf T}$, so $\|f\|^2_{L^2(W)}=V_{11}$ integrated, $=p(R_0)=1$ (DP26, after `eq:example`). The pointwise form is
+2. *Test function.* $f:=Ve_1=(p,pb)^{\mathsf T}$, so $\|f\|^2_{L^2(W)}=\int\langle WVe_1,Ve_1\rangle=\int V_{11}=\int p=1$ (DP26, after `eq:example`). The pointwise form is
    $\langle W(z_1,z_2),(z_1,z_2)\rangle=z_1^2/p+q(z_2-bz_1)^2$. With $L=L_{\mathcal I}$ acting on each coordinate (this is DP26's `eq:testsplit` with $L$ in place of $T^R$),
    $$\|L_{\mathcal I}f\|^2_{L^2(W)}=\int\frac{(Lp)^2}p+\int q\,\big(L(pb)-b\,Lp\big)^2\ \ge\ \int_{F_N}q\,\big(L(pb)-b\,Lp\big)^2 .$$
 3. *The commutator.* $L(pb)-bLp=\sum_{I\in\mathcal I}\mathbf 1_I\big[(pb)_I-b\,p_I\big]=-\sum_{I\in\mathcal I,\,I\ni x}p_I\big(b(x)-b^p_I\big)$.
@@ -296,7 +299,7 @@ Remarks.
 
 ## 5. Numerics [numerical]
 
-All code in `code_B/dp3.py` (single-threaded numpy; every run below takes < 10 s). Methods:
+Size three: `code_B/dp3.py` (single-threaded numpy, double precision; each mode runs in < 10 s). Methods:
 - *Brute force* (`validate`, `lemmas`): explicit weight on the $4^N$ cells; $[W]^{dy}$ over **all** dyadic intervals; $\|L_{\mathcal I}\|$ by dense SVD of
   $\mathrm{blockdiag}(W^{1/2})(K\otimes I_3)\mathrm{blockdiag}(W^{-1/2})$.
 - *Recursion* (`char`, `testing`): on an active interval with $M$ remaining steps, after the congruence by $E(-B_I)$ and $S_1^j$ ($S_1=\mathrm{diag}(2^{-1/2},1,2^{1/2})$),
@@ -361,6 +364,21 @@ The pairing lower bound captures 60–68% of the norm; $\|L_{\mathcal I}\|/Q^{3/
 
   For $a\equiv\frac14$, $\mathbb E_{\mathbb P}Z_N^2/N$ is still in its transient: it tends to $2a\cdot\frac{\kappa_a a}{1-\kappa_a}+a^2\approx15.6$ only after $\gtrsim(1-\kappa_a)^{-1}\approx125$ steps.
   Lemma 12's lower bound $(\mathbb EZ_N^2)^{1/2}-3\sqrt N$ is still negative here. The $\sqrt{\log}$ effect is therefore invisible at these sizes, consistent with the audit.
+- `bellman`: value iteration for $m_N=\sup_a\mathbb E_{\mathbb P}Z_N^2$ (the quantity of DP26 Lemma 10). It uses a uniform $z$-grid on $[0,z_{\max}]$, linear interpolation,
+  linear extension beyond $z_{\max}$, and 101 bias values in $[0,\frac14]$; one run takes about 4 min. The best *constant* bias is computed exactly
+  ($\mathbb EZ_{j+1}=\kappa_a(\mathbb EZ_j+a)$, $\mathbb EZ^2_{j+1}=\mathbb EZ_j^2+2a\mathbb EZ_j+a^2$, optimized over 250 values of $a$; the optimum is $a=\frac14$ in every case):
+
+  | $N$ | 16 | 64 | 256 | 1024 | 4096 |
+  |---|---|---|---|---|---|
+  | $m_N/N$, $z_{\max}=1500$, $\Delta z=0.1$ | 0.961 | 3.398 | 8.974 | 14.547 | 18.274 |
+  | $m_N/N$, $z_{\max}=3000$, $\Delta z=0.2$ | 0.966 | 3.403 | 8.986 | 14.699 | 18.909 |
+  | best constant bias, exact, $/N$ | 0.959 | 3.397 | 8.979 | 13.715 | 15.144 |
+  | $m_N/(N\log N)$ (second grid) | 0.348 | 0.818 | 1.621 | 2.121 | 2.273 |
+
+  Up to $N\approx256$ the optimal biases are $\frac14$ on the relevant range. At $N=4096$ the adaptive value is 21–25% above every constant bias,
+  and above the constant-bias limit $15.6$. The optimal bias at large $z$ is small ($0.025$–$0.028$ at $z=750$–$1500$), as in DP26's mechanism. The
+  last column depends on the grid at the 4% level (truncation at $z_{\max}$). This range is far too short to separate $N\log N$ from other slow growth, and
+  Lemma 12's bound $\sqrt{m_N/N}-3\approx1.3$ at $N=4096$ still only gives $\|L_{\mathcal I}f\|^2\gtrsim0.6N^2$.
 
 ---
 
@@ -395,4 +413,5 @@ is delicate here because the averaging sets of $L_{\mathcal S}$ must stay interv
   selection of descendants), where it gives their Theorem 1 upper bound $CQ\sqrt{1+\log Q}$. Theorem E shows that the factor $\log Q$ in M2 cannot be removed
   [conditional on DP26 Lemmas 10, 11]. I did not attempt to adapt DP26 §2 to $L_{\mathcal S}$. The main difference is that $L_{\mathcal S}$ has no
   cancellation; the commutator, however, does, since $\int_I(b-b^p_I)p=0$.
-- Also open: the classical characteristic for $d\ge3$ (§6), and complex Hermitian $2\times2$ weights (Theorem E's weight is real, and M2 is stated for real weights).
+- Also open: the classical characteristic (§6), and the upper bound for complex Hermitian $2\times2$ weights (M2 and DP26 §2 are for real weights).
+  The lower bounds of Theorems D and E hold for $N_d(Q)$ as defined, since real weights are admissible.
