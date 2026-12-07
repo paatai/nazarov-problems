@@ -9,7 +9,19 @@ n−1 zeros; (P′) with δ ≈ 0.15 for discs near the cluster). Numerics: smal
 
 ## Hostile audit (+ literature)
 - Launched 2026-12-06 18:05 PT (bc-92675e14…, `audit_hostile.md`): all [proved] claims, citations (Langer, Khovanskii–Yakovenko, Nazarov's Lemma 4.2,
-  HCIZ, Meckes–Meckes, Hayman, Tijdeman), novelty. Pending.
+  HCIZ, Meckes–Meckes, Hayman, Tijdeman), novelty.
+- Finished 18:51 PT (`audit_hostile.md`): **no claim wrong.** VALID: A1, A2, A4, A5, A6 (radius 0.26: Meckes–Meckes Cor. 17 (k = 1) checked in the
+  source — LSI constant 6/N, constant 12, HS metric; β(0.26) = 0.127422 recomputed, β > 0 up to s ≈ 0.267), A6′, A6u, A7 (C₁ = 0.276/0.121,
+  δ = 0.1535 recomputed). VALID WITH FIXES: A3 (F1: cite Khovanskii–Yakovenko 1996, Theorem 1 / Corollary 2 for (V4)), A6s (F2: add the
+  monotonicity-in-n argument; margin m(n) > 0 iff n ≥ 117 for c = 1/40). Wording/attribution: F3 (A4: sign typo in the draft; Voorhoeve 1976 gives
+  2(n−1) + (4/π)r, better than the ε = 1 case), F4 (A6 extends to Hayman's quasi-polynomials by Hurwitz's theorem), F5 (A5: analytic continuation
+  wording; McSwiggen 2021 eq. (1.2)), F6 (A6′(i) is Hermite–Genocchi / B-spline; Mazanti–Boussaada–Niculescu 2021 for the two-point confluent case),
+  F7, F8 (NOTE §3: Voorhoeve 1976, Nazarov's Lemma 4.2, KY Theorem 2, Rahman–Stankiewicz 1974), F9 (A8 wording).
+- Novelty: A1, A2 KNOWN (Langer; Nazarov 1993 Lemma 1.3; Voorhoeve 1976); A3 KNOWN (Khovanskii–Yakovenko 1996, Theorem 2); A4 method known
+  (Nazarov's Lemma 4.2), the (1+ε)(n−1) + C(ε)r statement NEW AFAWCT but routine; A5 identity known (HCIZ), the zero-set criterion NEW AFAWCT
+  (mathematically immediate); A6 NEW AFAWCT (factor > 10 over Hayman's 0.025; known refinements of Hayman's other constants gain ≤ 2);
+  A6′ (i) known, (ii), (iii) NEW AFAWCT; A6s, A6u, A7 NEW AFAWCT. Hayman's Theorem 7 and Tijdeman 1971 quoted correctly. Nazarov's Problem 1
+  still open as far as we can tell (Khovanskii–Yakovenko 1996 §3.4 leave the boundedness of the Chebyshev excess open).
 
 ## Blind reconstructions (level 1)
 - Blind A, launched 18:05 PT (bc-f8d21dea…, `blind_A.md`): A1, A4, A5, A6′. Pending.
@@ -20,3 +32,11 @@ n−1 zeros; (P′) with δ ≈ 0.15 for discs near the cluster). Numerics: smal
   constructor's 0.26 via Meckes–Meckes uses a finer tail integration — the hostile audit checks that computation.) B2 VALID for n ≥ 120 with radius
   n/40 (saddle point; comparison error ≤ 0.002 < 1), and the same bounds give radius 0.15n for n ≥ 120. B3 VALID with constant 0.0904 in place of
   0.28 (divide out the n − 1 zeros, then Jensen in D(ā, eR)).
+
+## Verdict, part 1 (2026-12-06 18:53 PT; A1, A4, A5, A6′ await blind A)
+- **VERIFIED (hostile + blind B), partial — Problem 1 stays open:** (1) A6: every disc of radius 0.26 contains at most n − 1 zeros of any
+  p = Σ_{k≤n} c_k e^{iλ_k z}, |λ_k| ≤ 1 (RMS form: no p vanishes on n points of RMS spread ≤ 0.26) — Hayman 1973 had 0.025 (the blind
+  reconstruction proves radius 0.3358 by an SU(n) log-Sobolev argument; that improvement is not yet hostile-checked); (2) A6s: if p has a zero of
+  order n − 1 at a and n ≥ 120 (n ≥ 117 with F2), p has no other zero in D(a, n/40) (blind: also 0.15n for n ≥ 120, not yet hostile-checked);
+  (3) A7: if n − 1 zeros of p have RMS spread s_a ≤ 0.1 about their centroid ā, then N_p(D(ā, R)) ≤ (n−1) + eR + 0.28 for all R, hence (P′) with
+  δ ≈ 0.15 for discs near such a cluster (blind: constant 0.0904).

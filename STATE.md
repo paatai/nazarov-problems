@@ -37,10 +37,9 @@ PAUSED).
   (all interval sections). Paper FINAL (17:18 PT; 13 pp.; both re-reviews PASS).
 
 ## Sixth wave (launched 15:47 PT; constructors time-boxed ~3 h, incremental saving)
-- exp-sum-zeros (P004-Q1 / N125, zeros of exponential sums in discs of radius δl): constructor A done (18:02 PT), question not settled; partial
-  claims (n = 2 sharp δ = π/2; (1+ε)(n−1) + C(ε)r; HCIZ criterion; every disc of radius 0.26 has ≤ n−1 zeros (Hayman: 0.025); repulsion from an
-  (n−1)-fold zero to distance n/40; cluster repulsion). Hostile (bc-92675e14…), blind A (bc-f8d21dea…: A1, A4, A5, A6′) and blind B (bc-b5f6f7ca…:
-  0.26, n/40, cluster) running.
+- exp-sum-zeros (P004-Q1 / N125): VERIFIED partial (18:53 PT; hostile + blind B): every disc of radius 0.26 has ≤ n−1 zeros (Hayman: 0.025);
+  an (n−1)-fold zero repels other zeros to distance n/40 (n ≥ 120); cluster repulsion (δ ≈ 0.15). A1, A4, A5, A6′ hostile VALID, blind A
+  (bc-f8d21dea…) running; paper after it. Problem 1 open.
 - turan-small-sets (W001-Q6 / N234): VERIFIED partial (18:33 PT; hostile + blind A): window bound C1 (Q6 when spread·|E| = o(n)), sharp rate T2,
   sup ⇔ L² (E). Hostile also VALID (with fixes) for Theorem M, P8–P10 and the cluster tools; blind B (bc-33e6a9d8…: M, P9, P10) running; paper after it.
 - skeleton-topology (P037-Q6 / N068, finite configurations of the GEF skeleton): constructor A done (18:41 PT), question not settled; partial claims

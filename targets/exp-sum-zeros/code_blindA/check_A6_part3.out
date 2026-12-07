@@ -24,3 +24,4 @@
    n= 64 uniform circle          : first zero in (55.347,55.388], |z|=  55.367 (zero 44.996+32.263j), |z|/n=0.865, 0.29sqrt(n)=2.320
    n= 64 two clusters +-1        : first zero in (38.714,38.743], |z|=  38.732 (zero 38.732-0.091j), |z|/n=0.605, 0.29sqrt(n)=2.320  [Bessel j_(nu,1), nu=(n-1)/2: 37.688]
    n= 64 equispaced [-1,1]       : no zero with |u| < 138
+   n= 64 roots of unity          : first zero in (93.627,93.697], |z|=  93.668 (zero 90.860-22.759j), |z|/n=1.464, 0.29sqrt(n)=2.320
