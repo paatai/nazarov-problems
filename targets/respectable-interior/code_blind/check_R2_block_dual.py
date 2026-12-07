@@ -72,32 +72,38 @@ class BlockDual:
         return best, bc
 
 
-p, a, b, eps = float(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4])
-rs = [float(x) for x in sys.argv[5:]]
-q, pp = 2 * p / (p - 2), p / (p - 1)
-dU = build_U(a, b, M=4096, verbose=False)
-hU = HankelProblem(dU["U"], q, 64).maximize(restarts=4)[0]
-T = (eps ** p * hU ** p + 1) ** (1 / p)
-for r in rs:
-    t0 = time.time()
+def setup(p, a, b, eps, r):
+    pp = p / (p - 1)
     K = int(16 / (1 - r))
     M = int(2 ** np.ceil(np.log2(max(16 * K, 4096))))
     d = build_U(a, b, M=M, verbose=False)
     zeta, U, GU = d["zeta"], d["U"], d["G_U"]
     s = np.conj((zeta + r) / (1 + r * zeta)) * (1 - r * r) ** (1 / p) * (1 + r * zeta) ** (-2 / p)
-    P1 = eps * U
-    bd = BlockDual(P1, s, p, K)
+    bd = BlockDual(eps * U, s, p, K)
     cU = bd.an(GU)
     cS = bd.an(zeta * (1 - r * r) ** (1 / pp) * (1 + r * zeta) ** (-2 / pp))
-    grid = [(np.cos(th) * cU, np.sin(th) * cS) for th in np.linspace(0.05, 1.52, 60)]
-    vals = [bd.value(*c) for c in grid]
-    vinit = max(vals)
-    LB, (c1, c2) = bd.maximize([grid[int(np.argmax(vals))]], maxiter=int(os.environ.get("MAXIT", 4000)))
-    UB0 = np.mean(np.maximum(eps, np.abs(s)) ** p) ** (1 / p)
-    G1, g2 = bd.syn(c1, (2, 2)), bd.syn(c2, ())
-    sv = np.linalg.svd(G1, compute_uv=False)
-    wgt = (sv.sum(1) + np.abs(g2)) ** pp
-    ratio = sv[:, 1] / np.maximum(sv[:, 0], 1e-300)
-    print(f"p={p} (a,b)=({a},{b}) eps={eps} r={r}: K={K} M={M}  two-block init LB={vinit:.6f}  optimized LBblk={LB:.6f}  "
-          f"UB0=||Psi||_p={UB0:.6f}  T={T:.6f}  G1-block s2/s1: weighted mean {np.sum(wgt * ratio) / np.sum(wgt):.4f}, "
-          f"max {ratio.max():.4f}  [{time.time() - t0:.0f}s]", flush=True)
+    return bd, zeta, U, GU, s, cU, cS, K, M
+
+
+if __name__ == "__main__":
+    p, a, b, eps = float(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4])
+    rs = [float(x) for x in sys.argv[5:]]
+    q, pp = 2 * p / (p - 2), p / (p - 1)
+    dU = build_U(a, b, M=4096, verbose=False)
+    hU = HankelProblem(dU["U"], q, 64).maximize(restarts=4)[0]
+    T = (eps ** p * hU ** p + 1) ** (1 / p)
+    for r in rs:
+        t0 = time.time()
+        bd, zeta, U, GU, s, cU, cS, K, M = setup(p, a, b, eps, r)
+        grid = [(np.cos(th) * cU, np.sin(th) * cS) for th in np.linspace(0.05, 1.52, 60)]
+        vals = [bd.value(*c) for c in grid]
+        vinit = max(vals)
+        LB, (c1, c2) = bd.maximize([grid[int(np.argmax(vals))]], maxiter=int(os.environ.get("MAXIT", 4000)))
+        UB0 = np.mean(np.maximum(eps, np.abs(s)) ** p) ** (1 / p)
+        G1, g2 = bd.syn(c1, (2, 2)), bd.syn(c2, ())
+        sv = np.linalg.svd(G1, compute_uv=False)
+        wgt = (sv.sum(1) + np.abs(g2)) ** pp
+        ratio = sv[:, 1] / np.maximum(sv[:, 0], 1e-300)
+        print(f"p={p} (a,b)=({a},{b}) eps={eps} r={r}: K={K} M={M}  two-block init LB={vinit:.6f}  optimized LBblk={LB:.6f}  "
+              f"UB0=||Psi||_p={UB0:.6f}  T={T:.6f}  G1-block s2/s1: weighted mean {np.sum(wgt * ratio) / np.sum(wgt):.4f}, "
+              f"max {ratio.max():.4f}  [{time.time() - t0:.0f}s]", flush=True)

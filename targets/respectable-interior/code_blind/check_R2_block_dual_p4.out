@@ -1,0 +1,3 @@
+p=4.0 (a,b)=(0.3,0.3) eps=1.0 r=0.98: K=799 M=16384  two-block init LB=1.121775  optimized LBblk=1.145915  UB0=||Psi||_p=1.169778  T=1.179421  G1-block s2/s1: weighted mean 0.0000, max 0.0000  [49s]
+p=4.0 (a,b)=(0.3,0.3) eps=1.0 r=0.985: K=1066 M=32768  two-block init LB=1.128850  optimized LBblk=1.150107  UB0=||Psi||_p=1.172444  T=1.179421  G1-block s2/s1: weighted mean 0.4886, max 0.9545  [50s]
+p=4.0 (a,b)=(0.3,0.3) eps=1.0 r=0.99: K=1599 M=32768  two-block init LB=1.137819  optimized LBblk=1.155648  UB0=||Psi||_p=1.175580  T=1.179421  G1-block s2/s1: weighted mean 0.2740, max 0.5217  [71s]

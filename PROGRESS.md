@@ -284,3 +284,4 @@
 - 2026-12-06 21:17 PT — turan-small-sets blind B1 (level 2): Lemma W, Lemma RF, Theorem M, m = 2 all VALID ⇒ Theorem M VERIFIED (Q6 for any fixed number of polynomial-like clusters at arbitrary positions). N234 status updated. Paper writer launched.
 - 2026-12-06 21:19 PT — green-potential hostile audit: no fatal error; (8.1) necessary (known), A₂ case (known in substance), Theorems 3, 3+, 5, 6 VALID (some with fixes); N006 answered NO under NTV's measure formulation (weights may vanish), and for (8.2), (8.3), (8.5), (8.6) also under stricter readings; (8.4) for positive weights open. Blind reconstruction pending.
 - 2026-12-06 21:25 PT — exp-sum-zeros paper revised (both audits' required items; comparison with Hayman stated as 0.025, or 0.0359 with Rahman–Stankiewicz); re-reviews by both paper auditors running.
+- 2026-12-06 21:35 PT — exp-sum-zeros paper audit 1 re-review: PASS. Audit 2 re-review pending.

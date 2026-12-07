@@ -185,7 +185,7 @@ Let $F(x)=|\sin\pi Nx/\sin\pi x|\le N$. If $Nr\le1$, the integral is at most $2r
 \[
 \int_{1/N}^{r}F(x)\dd x=\int_{1/N}^{r}\frac{|\sin\pi Nx|}{\pi x}\dd x+O(1)=\frac1\pi\int_1^{Nr}\frac{|\sin\pi u|}{u}\dd u+O(1).
 \]
-Write $|\sin\pi u|=\frac2\pi+g(u)$, where $g$ is $1$-periodic with mean zero and $|g|\le1$, so that $\Gamma(u)=\int_1^ug$ satisfies $|\Gamma|\le1$. Integration by parts gives $\int_1^Xg(u)\frac{du}u=\frac{\Gamma(X)}X+\int_1^X\frac{\Gamma(u)}{u^2}\dd u\in[-2,2]$. Therefore $\int_1^{Nr}\frac{|\sin\pi u|}u\dd u=\frac2\pi\log(Nr)+O(1)$, and by symmetry $\int_{-r}^rF=\frac4{\pi^2}\log(Nr)+O(1)$.
+Write $|\sin\pi u|=\frac2\pi+g(u)$, where $g$ is $1$-periodic with mean zero and $|g|\le1$, so that $\Theta(u)=\int_1^ug$ satisfies $|\Theta|\le1$. Integration by parts gives $\int_1^Xg(u)\frac{du}u=\frac{\Theta(X)}X+\int_1^X\frac{\Theta(u)}{u^2}\dd u\in[-2,2]$. Therefore $\int_1^{Nr}\frac{|\sin\pi u|}u\dd u=\frac2\pi\log(Nr)+O(1)$, and by symmetry $\int_{-r}^rF=\frac4{\pi^2}\log(Nr)+O(1)$.
 \end{proof}
 
 \subsection{A weak-type estimate}
@@ -193,7 +193,7 @@ The following identity is a periodic form of Boole's identity $|\{x\in\R:\sum_ka
 
 \begin{lemma}\label{lem:weak}
 \begin{enumerate}
-\item[(a)] Let $a_1,\dots,a_K>0$, $A=\sum_ka_k$, let $\varphi_1,\dots,\varphi_K\in\T$ be distinct and $f(t)=\sum_ka_k\cot\pi(t-\varphi_k)$. Then for every $s>0$,
+\item[(a)] Let $a_1,\dots,a_K>0$ with sum $A$, and let $\varphi_1,\dots,\varphi_K\in\T$ be distinct. Put $f(t)=\sum_ka_k\cot\pi(t-\varphi_k)$. Then for every $s>0$,
 \[
 |\{t\in\T:|f(t)|>s\}|=\frac2\pi\arctan\frac As\le\frac{2A}{\pi s}.
 \]
@@ -202,7 +202,7 @@ The following identity is a periodic form of Boole's identity $|\{x\in\R:\sum_ka
 \end{lemma}
 
 \begin{proof}
-(a) Put $\zeta_k=e(\varphi_k)$ and $F(z)=\sum_ka_k\frac{\zeta_k+z}{\zeta_k-z}$ for $|z|<1$. Then $\operatorname{Re}F(z)=\sum_ka_k\frac{1-|z|^2}{|\zeta_k-z|^2}>0$, $F(0)=A$, and $F$ extends continuously to the unit circle without the points $\zeta_k$, with $F(e(t))=if(t)$, because $\frac{e(\varphi)+e(t)}{e(\varphi)-e(t)}=i\cot\pi(t-\varphi)$. Fix $s\in\R$. Since $f'(t)=-\pi\sum_ka_k/\sin^2\pi(t-\varphi_k)<0$, the equation $f(t)=s$ has finitely many solutions. The function $U=\frac1\pi\arg(F-is)$, with values in $(-\frac12,\frac12)$, is bounded and harmonic in the disc and extends continuously to the circle without finitely many points, with boundary values $\frac12$ where $f>s$ and $-\frac12$ where $f<s$. A bounded harmonic function is the Poisson integral of its radial limits, so $U(0)=\frac12\bigl(|\{f>s\}|-|\{f<s\}|\bigr)$, while $U(0)=\frac1\pi\arg(A-is)=-\frac1\pi\arctan\frac sA$. Hence $|\{f>s\}|=\frac12-\frac1\pi\arctan\frac sA$ for every real $s$. For $s>0$ this gives $|\{f>s\}|=|\{f<-s\}|=\frac12-\frac1\pi\arctan\frac sA=\frac1\pi\arctan\frac As$, and (a) follows.
+(a) Put $\zeta_k=e(\varphi_k)$ and $F(z)=\sum_ka_k\frac{\zeta_k+z}{\zeta_k-z}$ for $|z|<1$. Then $\operatorname{Re}F(z)=\sum_ka_k\frac{1-|z|^2}{|\zeta_k-z|^2}>0$, $F(0)=A$, and $F$ extends continuously to the unit circle without the points $\zeta_k$, with $F(e(t))=if(t)$, because $\frac{e(\varphi)+e(t)}{e(\varphi)-e(t)}=i\cot\pi(t-\varphi)$. Fix $s\in\R$. Since $f'(t)=-\pi\sum_ka_k/\sin^2\pi(t-\varphi_k)<0$, the equation $f(t)=s$ has finitely many solutions. The function $U=\frac1\pi\arg(F-is)$, with values in $(-\frac12,\frac12)$, is bounded and harmonic in the disc and extends continuously to the circle without finitely many points, with boundary values $\frac12$ where $f>s$ and $-\frac12$ where $f<s$. A bounded harmonic function is the Poisson integral of its radial limits, so $U(0)=\frac12\bigl(|\{f>s\}|-|\{f<s\}|\bigr)$, while $U(0)=\frac1\pi\arg(A-is)=-\frac1\pi\arctan\frac sA$. Hence $|\{f>s\}|=\frac12-\frac1\pi\arctan\frac sA$ for every real $s$. Let $s>0$. Since the level set $\{f=-s\}$ is finite, $|\{f<-s\}|=1-|\{f>-s\}|=\frac12-\frac1\pi\arctan\frac sA=|\{f>s\}|$, and $\frac12-\frac1\pi\arctan\frac sA=\frac1\pi\arctan\frac As$. So $|\{|f|>s\}|=\frac2\pi\arctan\frac As$, and $\arctan x\le x$ gives (a).
 
 (b) For $y<2B$ the bound exceeds $1$. Let $y\ge2B$. Put $u_k=b_ke(-My_k)$ and $v_k=b_ke(-(M'+1)y_k)$. By Lemma~\ref{lem:dirichlet}(b), for $t\notin\{y_k\}$,
 \[
@@ -247,5 +247,572 @@ Let $\beta=p_n/q_n=[a_0;a_1,\dots,a_n]$; its convergents $p_m/q_m$, $m\le n$, ar
 Here we used $q_{m-1}\le q_m\le d$ and $m+1\le n$. Taking the infimum over $b$ gives the claim.
 \end{proof}
 
-% ---------------------------------------------------------------- PART 2 BELOW
+\section{The exact formula and the reduction to a convergent}\label{sec:peaks-exact}
+
+For an integer $q\ge2$ put
+\begin{gather*}
+K_q=\{k\in\Z:-q/2<k\le q/2,\ k\ne0\},\\
+w_0=w_0(q)=\frac{q-1}{2q},\qquad w_k=w_k(q)=\frac1{q\,(e(k/q)-1)}\quad(k\in K_q).
+\end{gather*}
+
+\begin{lemma}\label{lem:exact}
+Let $q\ge2$, $\gcd(p,q)=1$, and $x_k=\{kp/q\}$ for $k\in K_q$.
+\begin{enumerate}
+\item[(a)] For every integer $r$, $\{r/q\}=w_0+\sum_{k\in K_q}w_k\,e(-kr/q)$.
+\item[(b)] For $k\in K_q$, $|w_k|=\frac1{2q\sin(\pi|k|/q)}$ and $\frac1{2\pi|k|}\le|w_k|\le\min\bigl(\frac1{4|k|},\frac1{2\pi|k|}+\frac1{2q}\bigr)$. Consequently $\Lambda_q:=\sum_{k\in K_q}|w_k|\le\frac12(1+\log q)$.
+\item[(c)] The points $x_k$, $k\in K_q$, are distinct and nonzero, and for every real $\lambda\ge0$
+\begin{equation}\label{eq:exact}
+S_\lambda(p/q;t)=w_0D_\lambda(t)+\sum_{k\in K_q}w_k\,D_\lambda(t-x_k).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\omega=e(k/q)$ with $k\not\equiv0\pmod q$, and $F=\sum_{j=0}^{q-1}j\omega^j$. Since $\omega^q=1$ and $\sum_{j=1}^q\omega^j=0$, we get $\omega F=\sum_{j=1}^{q}(j-1)\omega^j=F+q$, so $F=q/(\omega-1)$. Put $\hat h(k)=\frac1q\sum_{j=0}^{q-1}\frac jq\,e(kj/q)$. Then $\hat h(0)=w_0$, and $\hat h(k)=F/q^2=w_k$ for $k\not\equiv0$. Since $\sum_{k\in K_q\cup\{0\}}e(k(j-r)/q)=q\,\one[j\equiv r\ (\mathrm{mod}\ q)]$, we get $\{r/q\}=\sum_{k\in K_q\cup\{0\}}\hat h(k)\,e(-kr/q)$, which is (a).
+(b) $|e(k/q)-1|=2|\sin(\pi k/q)|$, and $2x\le\sin\pi x\le\pi x$ for $0\le x\le\frac12$; the second upper bound follows from $\frac1{\sin\pi x}\le\frac1{\pi x}+1$ (see the proof of Lemma~\ref{lem:localmass}). Each value of $|k|$ occurs at most twice in $K_q$, so $\Lambda_q\le\frac12\sum_{1\le k\le q/2}\frac1k\le\frac12(1+\log q)$.
+(c) $K_q$ represents the nonzero residues modulo $q$ and $p$ is invertible modulo $q$. Apply (a) with $r=pv$; since $kp/q-x_k\in\Z$, $e(-kpv/q)=e(-vx_k)$. Multiply by $e(vt)$ and sum over $0\le v\le\lambda$.
+\end{proof}
+
+Formula \eqref{eq:exact} is a finite form of the expansion $S_\lambda(p/q;t)=\sum_{k\in\Z}\hat\varphi(k)D_\lambda(t+kp/q)$ used in \cite[\S3, lines 739--781]{NP}, where $\varphi$ is a piecewise linear function interpolating $\{x\}$ at the points $j/q$. We call the terms of \eqref{eq:exact} peaks: $D_\lambda(t-x_k)$ has height $\lambda+1$ and width about $1/\lambda$ at $x_k$.
+
+\begin{lemma}[{\cite[\S3, lines 785--807]{NP}}]\label{lem:reduction}
+Let $\alpha$ be irrational, $n\ge0$, $p=p_n$, $q=q_n$, and let $\lambda$ be an integer with $1\le\lambda<q_{n+1}$. Then $\|S_\lambda(\alpha;\cdot)-S_\lambda(p/q;\cdot)\|_1\le3(1+\log(\lambda+1))$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma=\alpha-p/q$. Then $|\gamma|<1/(qq_{n+1})$, so $|\gamma v|<1/q$ for $0\le v\le\lambda$. If $q\nmid v$, then $\{pv/q\}\in[\frac1q,1-\frac1q]$ and $\{\alpha v\}=\{pv/q\}+\gamma v$. If $q\mid v$, then $\{\alpha v\}=\{\gamma v\}=\gamma v+\one[\gamma v<0]$. Hence
+\[
+S_\lambda(\alpha;t)-S_\lambda(p/q;t)=\gamma\sum_{v=0}^\lambda v\,e(vt)+\one[\gamma<0]\sum_{1\le j\le\lambda/q}e(jqt).
+\]
+By Lemma~\ref{lem:dirichlet}(d) and (c), the norm is at most $\frac1{q\lambda}\cdot2\lambda(1+\log(\lambda+1))+1+\log\lambda$.
+\end{proof}
+
+\section{Sums of peaks}\label{sec:peaks}
+
+Our main tool is the following proposition. For $q\ge2$ and $N\ge1$ put
+\[
+T_q(N)=\frac2{\pi^3}\Bigl(\log^2N-\bigl(\log^+(N/q)\bigr)^2\Bigr).
+\]
+
+\begin{proposition}\label{prop:peaks}
+Let $q\ge2$, $\gcd(p,q)=1$, and suppose that $p/q$ satisfies $(S_c)$ for some $0<c\le1$; put $L=\log q+2$ and $x_k=\{kp/q\}$. Let $M\le M'$ be integers with $N=M'-M+1\ge2$, and let $b_k\in\mathbb C$, $k\in K_q$, satisfy $|b_k|=|w_k|$. Then
+\[
+P(t)=\sum_{k\in K_q}b_k\,E_{M,M'}(t-x_k)
+\]
+satisfies
+\[
+\bigl|\|P\|_1-T_q(N)\bigr|\le C\,(\log N+L)\bigl(\log L+\log(1/c)\bigr).
+\]
+\end{proposition}
+
+Only the moduli of the coefficients and the separation of the points enter the proof, apart from the weak-type estimate of Lemma~\ref{lem:weak}, which holds for arbitrary complex coefficients. This generality is used for inhomogeneous sums in Section~\ref{sec:nopar}. Here is the homogeneous case.
+
+\begin{theorem}\label{thm:rational}
+Let $q\ge2$ and $\gcd(p,q)=1$, suppose that $p/q$ satisfies $(S_c)$, and put $L=\log q+2$. Then for every integer $\lambda\ge2$,
+\[
+\Bigl|I_\lambda(p/q)-\frac2{\pi^3}\Bigl(\log^2\lambda-\bigl(\log^+(\lambda/q)\bigr)^2\Bigr)\Bigr|\le C\,(\log\lambda+L)\bigl(\log L+\log(1/c)\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:exact}, $S_\lambda(p/q;\cdot)=w_0D_\lambda+P$, where $P$ is as in Proposition~\ref{prop:peaks} with $M=0$, $M'=\lambda$, $N=\lambda+1$ and $b_k=w_k$. Since $w_0<\frac12$, $|I_\lambda(p/q)-\|P\|_1|\le1+\log(\lambda+1)$, and $|T_q(\lambda+1)-T_q(\lambda)|\le C$.
+\end{proof}
+
+For $q\le\lambda$ the main term in Theorem~\ref{thm:rational} is $\frac2{\pi^3}(\log^2\lambda-\log^2(\lambda/q))=\frac2{\pi^3}\log q\,(2\log\lambda-\log q)$, and for $q\ge\lambda$ it is $\frac2{\pi^3}\log^2\lambda$. For fixed $q$ it grows like $\frac4{\pi^3}\log q\log\lambda$, in accordance with item 1) of \cite{NP} recalled in \S\ref{sec:intro-sawtooth}.
+
+\subsection{Bookkeeping}\label{sec:bookkeeping}
+In the rest of this section the assumptions of Proposition~\ref{prop:peaks} are in force, and $E=E_{M,M'}$, so that $|E(\tau)|\le\min(N,1/(2\|\tau\|))$ by Lemma~\ref{lem:dirichlet}(a). By Lemma~\ref{lem:exact}(b),
+\[
+\Lambda:=\sum_{k\in K_q}|b_k|=\Lambda_q\le\frac L2.
+\]
+For $j\ge0$ let $B_j=\{k\in K_q:2^j\le|k|<2^{j+1}\}$. These blocks are empty unless $0\le j\le J:=\lfloor\log_2(q/2)\rfloor$, and $|B_j|\le2^{j+1}$. Put $J_1=J+1$; then $J_1\le\log_2q\le1.45L$. For $k,k'\in K_q$ let $d(k,k')=\|x_k-x_{k'}\|$. If $k\ne k'$, then $0<|k-k'|<q$, and $(S_c)$ gives
+\begin{equation}\label{eq:sepkk}
+d(k,k')=\|(k-k')p/q\|\ge\frac{c}{|k-k'|}\ge\frac c{|k|+|k'|}.
+\end{equation}
+In particular, if $k\in B_i$, $k'\in B_j$, $i\le j$ and $k\ne k'$, then $d(k,k')>\delta_j:=c\,2^{-j-2}$. So for every $k_0\in B_0\cup\dots\cup B_j$ the set $\{x_k:k\in B_j\}\cup\{x_{k_0}\}$ is $\delta_j$-separated.
+
+\subsection{Windows}
+Put
+\[
+Y=\frac{8L^2}{c}\ \Bigl(\ge\frac{32}c\Bigr),\qquad\rho_k=\frac1{|k|Y}\ \Bigl(\le\frac{c}{32|k|}\le\frac1{32}\Bigr),\qquad U_k=\{t\in\T:\|t-x_k\|<\rho_k\},
+\]
+$U=\bigcup_{k\in K_q}U_k$ and $F=\T\setminus U$. If $k\ne k'$ and $|k|\le|k'|$, then by \eqref{eq:sepkk}
+\begin{equation}\label{eq:U1}
+d(k,k')\ge\frac{c}{2|k'|}\ge16\rho_{k'},\qquad\text{so}\quad\|t-x_k\|\ge\tfrac{15}{16}\,d(k,k')\quad\text{for }t\in U_{k'}.
+\end{equation}
+If $t\in U_k\cap U_{k'}$ with $k\ne k'$ and $|k|\le|k'|$, then $16\rho_{k'}\le d(k,k')<\rho_k+\rho_{k'}$, so $|k'|>15|k|$. Hence the indices $k$ with $t\in U_k$ have distinct values of $|k|$. For $t\in U$ let $\kappa(t)$ be the one with the largest $|k|$, and put $V_k=\{t\in U:\kappa(t)=k\}$. The sets $V_k$ are disjoint, $V_k\subset U_k$, $\bigcup_kV_k=U$, and
+\begin{equation}\label{eq:U2}
+U_k\setminus V_k\subset\bigcup_{|k''|>|k|}U_{k''}.
+\end{equation}
+
+For $t\in V_k$ we compare $P(t)$ with the single peak $b_kE(t-x_k)$. Put
+\[
+\cM=\sum_{k\in K_q}\int_{U_k}|b_kE(t-x_k)|\dd t=\sum_{k\in K_q}|w_k|\int_{-\rho_k}^{\rho_k}\Bigl|\frac{\sin\pi N\tau}{\sin\pi\tau}\Bigr|\dd\tau,
+\]
+\[
+E_B=\sum_{k\in K_q}\int_{V_k}\sum_{k'\ne k}|w_{k'}E(t-x_{k'})|\dd t,\qquad E_U=\sum_{k\in K_q}\int_{U_k\setminus V_k}|w_kE(t-x_k)|\dd t.
+\]
+Since the $V_k$ partition $U$,
+\begin{equation}\label{eq:sandwich}
+\cM-E_U-E_B\le\int_U|P|\le\cM+E_B.
+\end{equation}
+
+\subsection{Interaction of peaks}
+
+\begin{lemma}\label{lem:pairsum}
+$\Sigma_2:=\sum_{k\ne k'}\frac1{|k|\,|k'|\,d(k,k')}\le\frac{55}{c}J_1^3$, the sum being over ordered pairs of distinct elements of $K_q$.
+\end{lemma}
+
+\begin{proof}
+The sum is symmetric, so it is at most twice the sum over the pairs with $k\in B_i$, $k'\in B_j$, $i\le j$. Fix such $i\le j$ and $k\in B_i$. By \S\ref{sec:bookkeeping} and Lemma~\ref{lem:sepsum}(a), $\sum_{k'\in B_j\setminus\{k\}}d(k,k')^{-1}\le\frac{2^{j+3}}c(1+(j+1)\log2)$. With $|k'|\ge2^j$ and $\sum_{k\in B_i}|k|^{-1}\le2$, the contribution of the pair of blocks $(i,j)$ is at most $\frac{16}c(1+(j+1)\log 2)\le\frac{27.1}{c}(j+1)$. Summing over $0\le i\le j\le J$ gives at most $\frac{27.1}c\sum_{m=1}^{J_1}m^2\le\frac{27.1}cJ_1^3$.
+\end{proof}
+
+For $k'\in K_q$ let $\Pi(k')=\{k\in K_q\setminus\{k'\}:d(k,k')<2\rho_k\}$; its elements are the indices whose window, doubled, contains $x_{k'}$.
+
+\begin{lemma}\label{lem:parents}
+If $k\in\Pi(k')$, then $|k'|>15|k|$. Moreover
+\[
+\Sigma_3:=\sum_{k'\in K_q}|w_{k'}|\sum_{k\in\Pi(k')}\log\frac{3|k'|}{|k|}\le\frac{32}{cY}J_1^3+2.5J_1.
+\]
+\end{lemma}
+
+\begin{proof}
+If $k\in\Pi(k')$, then $\frac c{|k|+|k'|}\le d(k,k')<2\rho_k\le\frac{c}{16|k|}$, so $|k'|>15|k|$; thus $k\in B_i$ and $k'\in B_j$ with $i<j$. Fix $i<j$ and $k\in B_i$. The indices $k'\in B_j$ with $d(k,k')<2\rho_k$ lie in an arc of length $4\rho_k\le2^{2-i}/Y$ and are $\delta_j$-separated, so there are at most $\frac{2^{j+4-i}}{cY}+1$ of them. Each contributes at most $|w_{k'}|\log\frac{3|k'|}{|k|}\le2^{-j-2}\log(3\cdot2^{j+1-i})\le2^{-j-2}(j-i+3)$. Summing over the at most $2^{i+1}$ elements $k\in B_i$, the pair of blocks $(i,j)$ contributes at most $\bigl(\frac8{cY}+2^{i-j-1}\bigr)(j-i+3)$. With $m=j-i$, the total is at most $\frac8{cY}\sum_{j\le J}\sum_{m=1}^{j}(m+3)+\sum_{j\le J}\sum_{m\ge1}2^{-m-1}(m+3)\le\frac{8}{cY}\cdot4J_1^3+2.5J_1$.
+\end{proof}
+
+\begin{lemma}\label{lem:background}
+$E_B\le\frac{\Sigma_2}{2Y}+\Sigma_3\le27L$ and $E_U\le\frac{4\Sigma_2}{15Y}\le6L$.
+\end{lemma}
+
+\begin{proof}
+For $t\ne x_{k'}$ we use $|E(t-x_{k'})|\le1/(2\|t-x_{k'}\|)$. Then $E_B\le\sum_{k'}|w_{k'}|\sum_{k\ne k'}\int_{V_k}\frac{dt}{2\|t-x_{k'}\|}$. Fix $k\ne k'$. If $k\notin\Pi(k')$, then $\|t-x_{k'}\|\ge d(k,k')-\rho_k\ge d(k,k')/2$ on $U_k$, and the integral over $V_k\subset U_k$ is at most $2\rho_k/d(k,k')$. If $k\in\Pi(k')$, then $|k|<|k'|$, so $V_k\cap U_{k'}=\emptyset$ by the definition of $\kappa$; for $t\in V_k$ we have $\rho_{k'}\le\|t-x_{k'}\|<\rho_k+2\rho_k$, and the integral is at most $\log(3\rho_k/\rho_{k'})=\log(3|k'|/|k|)$. With $|w_{k'}|\le\frac1{4|k'|}$ this gives $E_B\le\frac{\Sigma_2}{2Y}+\Sigma_3$. For $E_U$, by \eqref{eq:U2} and \eqref{eq:U1},
+\[
+E_U\le\sum_k|w_k|\sum_{|k''|>|k|}\int_{U_{k''}}\frac{dt}{2\|t-x_k\|}\le\sum_k\frac1{4|k|}\sum_{k''\ne k}\frac{2\rho_{k''}}{2\cdot\frac{15}{16}d(k,k'')}=\frac{4\Sigma_2}{15Y}.
+\]
+Numerically, $cY=8L^2$ and $J_1^3\le3.05L^3$, so $E_B\le\frac{27.5+32}{8}\cdot\frac{J_1^3}{L^2}+2.5J_1\le22.7L+3.7L$ and $E_U\le\frac{4\cdot55}{15\cdot8}\cdot\frac{J_1^3}{L^2}\le5.6L$.
+\end{proof}
+
+\subsection{The complement of the windows}
+
+\begin{lemma}\label{lem:farfield}
+$\sup_F|P|\le\frac{6.6L^3}c$, and $\int_F|P|\le7.5L\bigl(1+2\log L+\log(1/c)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Let $t\in F$. For $k\in B_j$ we have $\|t-x_k\|\ge\rho_k>\eta_j:=2^{-j-1}/Y$, and $\{x_k:k\in B_j\}$ is $\delta_j$-separated. By Lemma~\ref{lem:sepsum}(b) and $|w_k|\le2^{-j-2}$ for $k\in B_j$,
+\[
+\sum_{k\in B_j}\frac{|w_k|}{2\|t-x_k\|}\le\frac{1}{8\cdot2^j}\Bigl(2^{j+2}Y+\frac{2^{j+3}}{c}(j+1)\log2\Bigr)=\frac Y2+\frac{(j+1)\log 2}{c}.
+\]
+Summing over $j\le J$ gives $|P(t)|\le Z_0:=\frac{J_1Y}2+\frac{0.7J_1^2}c\le\frac{6.6L^3}c$. By Lemma~\ref{lem:weak}(b), $|\{|P|>y\}|\le\min(1,15\Lambda/y)$ for $y>0$. Hence
+\[
+\int_F|P|\le\int_0^{Z_0}\min\Bigl(1,\frac{15\Lambda}y\Bigr)\dd y\le15\Lambda\Bigl(1+\log^+\frac{Z_0}{15\Lambda}\Bigr).
+\]
+The function $x\mapsto x(1+\log^+(Z_0/x))$ is nondecreasing on $(0,\infty)$, and $\Lambda\le L/2$, so $\int_F|P|\le7.5L(1+\log^+\frac{6.6L^2}{7.5c})\le7.5L(1+\log\frac{L^2}c)$.
+\end{proof}
+
+\subsection{The main term}
+
+\begin{lemma}\label{lem:mainsum}
+For $q\ge2$ and $X\ge1$,
+\[
+\Bigl|\sum_{k\in K_q}|w_k|\log^+\frac X{|k|}-\frac1{2\pi}\Bigl(\log^2X-\bigl(\log^+(2X/q)\bigr)^2\Bigr)\Bigr|\le C(1+\log X).
+\]
+\end{lemma}
+
+\begin{proof}
+First replace $|w_k|$ by $\frac1{2\pi|k|}$. By Lemma~\ref{lem:exact}(b) this changes the sum by at most $\frac1{2q}\sum_{k\in K_q}\log^+\frac X{|k|}\le\frac1q\sum_{k=1}^K\log\frac Xk$ with $K=\min(\lfloor q/2\rfloor,\lfloor X\rfloor)\ge1$. Since $\log K!\ge K\log K-K$, this is at most $\frac Kq(1+\log\frac XK)$, which is at most $1$ if $K=\lfloor X\rfloor$, and at most $\frac12(1+\log\frac{3X}2)$ if $K=\lfloor q/2\rfloor\ge q/3$.
+
+Next, each $1\le k<q/2$ occurs in $K_q$ together with $-k$, and $k=q/2$ occurs once if $q$ is even, so
+\[
+\sum_{k\in K_q}\frac1{2\pi|k|}\log^+\frac X{|k|}=\frac1\pi\sum_{k=1}^{K'}\frac1k\log\frac Xk+\one[q\text{ even}]\,\frac1{\pi q}\log^+\frac{2X}q,\qquad K'=\min\bigl(\lceil q/2\rceil-1,\lfloor X\rfloor\bigr).
+\]
+The last term is at most $\frac1{2\pi}\log X$. For integers $K\ge1$ and real $X\ge K$ we have $H_K=\log K+O(1)$ and $\sum_{k\le K}\frac{\log k}k=\frac12\log^2K+O(1)$ (the function $\log x/x$ is unimodal and bounded by $1/e$), hence
+\[
+\sum_{k=1}^K\frac1k\log\frac Xk=\log X\log K-\frac12\log^2K+O(1+\log X)=\frac12\Bigl(\log^2X-\log^2\frac XK\Bigr)+O(1+\log X).
+\]
+It remains to compare $\log^2(X/K')$ with $(\log^+(2X/q))^2$. If $q=2$, then $K'=0$, the sum over $k$ is empty and $\log^2X-(\log^+X)^2=0$. Let $q\ge3$, so $K'\ge1$. If $X<\lceil q/2\rceil$, then $K'=\lfloor X\rfloor$, $0\le\log(X/K')<\log2$ and $2X/q<(q+1)/q\le\frac32$, so both squares are at most $1$. If $X\ge\lceil q/2\rceil$, then $K'=\lceil q/2\rceil-1$, $1<q/(2K')\le2$ and $2X/q\ge1$, so $\log(X/K')=\log(2X/q)+\vartheta$ with $0<\vartheta\le\log2$, and the two squares differ by at most $2\log2\,\log(2X/q)+\log^22\le2\log X+1$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:peaks}}
+By Lemma~\ref{lem:localmass} (note $\rho_k\le\frac12$) and $\Lambda\le L/2$,
+\[
+\Bigl|\cM-\frac4{\pi^2}\sum_{k\in K_q}|w_k|\log^+\frac{X}{|k|}\Bigr|\le C_0\frac L2,\qquad X:=\frac NY,
+\]
+because $N\rho_k=X/|k|$. If $X<1$, the sum vanishes and $\cM\le CL$. If $X\ge1$, Lemma~\ref{lem:mainsum} gives $\cM=\frac{2}{\pi^3}\bigl(\log^2X-(\log^+(2X/q))^2\bigr)+O(L+\log N)$. We now replace $X$ by $N$. Note $\log Y=\log8+2\log L+\log(1/c)\le5\log L+\log(1/c)$. If $X\ge1$, then $0\le\log^2N-\log^2X\le2\log N\log Y$, and since $2X/q=(N/q)(2/Y)\le N/q$, the elementary inequality $(\log^+u)^2-(\log^+v)^2\le2\log^+u\,\log(u/v)$ for $0<v\le u$ gives $0\le(\log^+(N/q))^2-(\log^+(2X/q))^2\le2\log N\log Y$. If $X<1$, then $0\le T_q(N)\le\frac2{\pi^3}\log^2N\le\frac2{\pi^3}\log N\log Y$. In both cases
+\[
+|\cM-T_q(N)|\le C(\log N+L)\bigl(\log L+\log(1/c)\bigr).
+\]
+Finally, $\|P\|_1=\int_U|P|+\int_F|P|$, and by \eqref{eq:sandwich} and Lemmas~\ref{lem:background} and~\ref{lem:farfield},
+\[
+\bigl|\|P\|_1-\cM\bigr|\le E_U+E_B+\int_F|P|\le33L+7.5L\Bigl(1+2\log L+\log\frac1c\Bigr).
+\]
+Since $\log L\ge\log2$, the proposition follows. \qed
+
+\section{Irrational slopes: proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:main}}\label{sec:irrational}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Since $S_\lambda=S_{\lfloor\lambda\rfloor}$, $q_n\le\lfloor\lambda\rfloor$, and the main term changes by $O(1)$ when $\lambda$ is replaced by $\lfloor\lambda\rfloor$, we may assume that $\lambda\ge8$ is an integer. Let $p=p_n$ and $q=q_n\ge2$. By Lemma~\ref{lem:reduction}, $|I_\lambda(\alpha)-I_\lambda(p/q)|\le3(1+\log(\lambda+1))$. By Lemma~\ref{lem:separation}, $p/q$ satisfies $(S_c)$ with $c=1/(A_n+2)$. Theorem~\ref{thm:rational} applies, and since $q\le\lambda$ its main term is $\frac2{\pi^3}(\log^2\lambda-\log^2(\lambda/q))$. Finally $L=\log q+2\le2\log\lambda$ and $\log L\le\log2+\log\log\lambda\le2\log\log\lambda$, because $\log\log8>\log2$.
+\end{proof}
+
+\begin{lemma}\label{lem:mu2}
+Let $\alpha$ be irrational with $\mu(\alpha)=2$. Then $\log a_{n+1}=o(\log q_n)$ and $\log(A_n+2)=o(\log q_n)$ as $n\to\infty$, and $\log(\lambda/q_n)=o(\log\lambda)$ uniformly for $q_n\le\lambda<q_{n+1}$.
+\end{lemma}
+
+\begin{proof}
+If $\log a_{n+1}\ge\eps\log q_n$ for infinitely many $n$, then $|\alpha-p_n/q_n|<1/(a_{n+1}q_n^2)\le q_n^{-2-\eps}$ for these $n$, and $\mu(\alpha)\ge2+\eps$. So $\log a_{n+1}=o(\log q_n)$. Given $\eps>0$ choose $m_0$ with $\log a_{m}\le\eps\log q_{m-1}$ for $m>m_0$; then $\log A_n\le\max(\log A_{m_0},\eps\log q_n)$, so $\log(A_n+2)=o(\log q_n)$. Finally, for $q_n\le\lambda<q_{n+1}$, $\log(\lambda/q_n)\le\log(q_{n+1}/q_n)\le\log(a_{n+1}+1)=o(\log q_n)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}]
+(a) If $a_m\le A$ for all $m$, then $A_n\le A$ and $\log(\lambda/q_n)<\log(q_{n+1}/q_n)\le\log(A+1)$, so the main term of Theorem~\ref{thm:main} is $\frac2{\pi^3}\log^2\lambda+O_A(1)$. For $\lambda\ge A+2$ the index $n$ with $q_n\le\lambda<q_{n+1}$ satisfies $q_n\ge2$, because $q_{n+1}\le A+1$ whenever $q_n=1$; for $\lambda<A+2$ there is nothing to prove.
+
+(b) For $\lambda\ge q_2$ the index $n$ with $q_n\le\lambda<q_{n+1}$ has $q_n\ge2$. By Lemma~\ref{lem:mu2}, both $\log^2(\lambda/q_n)$ and the error term of Theorem~\ref{thm:main} are $o(\log^2\lambda)$.
+
+(c) The ``if'' part is (b). If $\mu(\alpha)>2$ and $2<M<\mu(\alpha)$, then $|\alpha-p/q|<q^{-M}$ for infinitely many rationals $p/q$, and by item 4) of the main proposition of \cite{NP} (\S2, lines 662--664; proved in \S5, lines 1044--1202) the limit does not exist.
+
+(d) Let $M>2$ and $Q_0\ge2$. If $\alpha\in[0,1)$ and $|\alpha-p/q|<q^{-M}$ with $q\ge2$, then $0\le p\le q$. So the set of $\alpha\in[0,1)$ with $|\alpha-p/q|<q^{-M}$ for infinitely many $p/q$ is covered by the intervals of length $2q^{-M}$ centred at the points $p/q$ with $0\le p\le q$ and $q\ge Q_0$, of total length at most $\sum_{q\ge Q_0}2(q+1)q^{-M}$, which tends to $0$ as $Q_0\to\infty$. Taking $M=2+1/j$, $j\in\N$, we see that $\mu(\alpha)=2$ for almost every $\alpha$. By (b), $\omega(\alpha)=\Omega(\alpha)=2/\pi^3$ for almost every $\alpha\in[0,1)$, so the almost sure values $\omega$ and $\Omega$ of \cite{NP} are both equal to $2/\pi^3$.
+\end{proof}
+
+\begin{remark}\label{rem:largequotients}
+Theorem~\ref{thm:main} describes $I_\lambda(\alpha)$ also for many $\alpha$ with $\mu(\alpha)>2$. Suppose that $\log a_{n+1}\ge\eps\log q_n$ and $\log A_n=o(\log q_n)$ along a subsequence of $n$. Along it, $I_\lambda(\alpha)/\log^2\lambda$ is close to $2/\pi^3$ at $\lambda=q_n$ and at most $\frac2{\pi^3}\bigl(1-(\frac{\eps}{1+\eps})^2\bigr)+o(1)$ at $\lambda=q_n^{1+\eps}$, which shows directly that the limit does not exist. If the large partial quotients are not that sparse, then $\log A_n$ may be comparable to $\log q_n$, and the error term of Theorem~\ref{thm:main} is of the order of the main term.
+\end{remark}
+
+\section{Polygons: the decomposition and the triangle $W_\alpha$}\label{sec:polygons}
+
+\subsection{Polygons and boundary sums}
+
+\begin{definition}\label{def:polygon}
+A \emph{polygon} is a compact set $W\subset\R^2$ that is the closure of its interior and whose boundary is the union of finitely many nondegenerate closed segments, the \emph{sides} of $W$, such that distinct sides have disjoint relative interiors and no side contains an endpoint of another side in its relative interior. The endpoints of the sides are the \emph{vertices} of $W$.
+\end{definition}
+
+As in \cite{NP}, neither convexity nor connectedness is assumed. A compact set that is the closure of its interior and whose boundary is a finite union of segments becomes a polygon in this sense once the segments are cut at their endpoints and mutual intersection points; collinear pieces then count as parallel sides.
+
+Let $\Gamma$ be a side and $P$ a point of its relative interior. A small open disc $B$ centred at $P$ meets $\partial W$ only in $\Gamma$, so each of the two open half-discs of $B\setminus\Gamma$ lies either in $\operatorname{int}W$ or in $\R^2\setminus W$. They cannot both lie in $\operatorname{int}W$, since then $P\in\operatorname{int}W$, and they cannot both lie outside $W$, since then $P\notin\overline{\operatorname{int}W}$. Hence exactly one of them lies in $\operatorname{int}W$, and, the relative interior of $\Gamma$ being connected, the side of $\Gamma$ on which $\operatorname{int}W$ lies does not depend on $P$.
+
+For a non-vertical side we write $\Gamma=\{(x,\alpha_\Gamma x+\nu_\Gamma):a_\Gamma\le x\le b_\Gamma\}$ with $a_\Gamma<b_\Gamma$, and we put $\eps_\Gamma=1$ if $\operatorname{int}W$ lies below $\Gamma$ (an \emph{upper} side) and $\eps_\Gamma=-1$ if it lies above $\Gamma$ (a \emph{lower} side). Vertical sides have slope $\infty$, which we count as rational. For $\lambda>0$ the side $\lambda\Gamma$ of $\lambda W$ is the graph of $y_\Gamma(x)=\alpha_\Gamma x+\lambda\nu_\Gamma$ over $[\lambda a_\Gamma,\lambda b_\Gamma]$, and we define the \emph{boundary sums}
+\[
+\beta_\Gamma(\tau)=\sum_{m\in\Z\cap(\lambda a_\Gamma,\lambda b_\Gamma)}\psi(\alpha_\Gamma m+\lambda\nu_\Gamma)\,e(m\tau),\qquad B_\Gamma(t,s)=e(\lambda\nu_\Gamma s)\,\beta_\Gamma(t+\alpha_\Gamma s).
+\]
+Thus $B_\Gamma(t,s)=\sum_m\psi(y_\Gamma(m))\,e(mt+y_\Gamma(m)s)$. These sums depend on $\lambda$, which we suppress from the notation. For every $s$ we have $\int_{-1/2}^{1/2}|B_\Gamma(t,s)|\dd t=\|\beta_\Gamma\|_1$, and hence $\iint_Q|B_\Gamma|=\|\beta_\Gamma\|_1$. We write $N_W$ for the number of sides, $X_W$ for the set of $x$-coordinates of the vertices, $v_W=|X_W|$, and $A_W$ for the largest of the numbers $|\alpha_\Gamma|$.
+
+\subsection{Columns}
+
+\begin{lemma}\label{lem:column}
+For real $y_1\le y_2$ and real $s$ with $|s|\le\frac12$,
+\[
+\sum_{n\in\Z\cap[y_1,y_2]}e(ns)=\int_{y_1}^{y_2}e(ys)\dd y-\psi(y_2)e(y_2s)-\psi(-y_1)e(y_1s)-\sum_{r\ne0}c_r(s)\bigl(e(y_2(r+s))-e(y_1(r+s))\bigr),
+\]
+where $c_r(s)=\frac{s}{2\pi i\,r(r+s)}$ and $\sum_{r\ne0}|c_r(s)|\le\frac{2\log2}{\pi}$.
+\end{lemma}
+
+\begin{proof}
+Let $f(y)=e(ys)$. The function $\lfloor y\rfloor=y-\frac12-\psi(y)$ is right-continuous and nondecreasing, and the left-hand side is $\int_{[y_1,y_2]}f\dd\lfloor y\rfloor=\int_{y_1}^{y_2}f\dd y-\int_{[y_1,y_2]}f\dd\psi$, the closed interval including the atoms at its endpoints. Integration by parts gives $\int_{[y_1,y_2]}f\dd\psi=f(y_2)\psi(y_2)-f(y_1)\psi(y_1-)-\int_{y_1}^{y_2}\psi f'\dd y$, and $\psi(y-)=-\psi(-y)$ for all real $y$. Since $f'=2\pi isf$, the left-hand side equals
+\[
+\int_{y_1}^{y_2}f\dd y-\psi(y_2)f(y_2)-\psi(-y_1)f(y_1)+2\pi is\int_{y_1}^{y_2}\psi(y)\,e(ys)\dd y.
+\]
+The Fourier coefficients of $\psi$ are $\hat\psi(0)=0$ and $\hat\psi(r)=-\frac1{2\pi ir}$. Pairing $\psi$ with the bounded $1$-periodic function $\sum_{k\in\Z}e((y+k)s)\one_{[y_1,y_2]}(y+k)$, Parseval's identity gives
+\[
+\int_{y_1}^{y_2}\psi(y)\,e(ys)\dd y=-\sum_{r\ne0}\frac1{2\pi ir}\int_{y_1}^{y_2}e(y(r+s))\dd y=-\sum_{r\ne0}\frac{e(y_2(r+s))-e(y_1(r+s))}{(2\pi i)^2r(r+s)},
+\]
+since $|r+s|\ge\frac12$. Multiplying by $2\pi is$ gives the series. Finally $|c_r(s)|\le\frac{1}{2\pi|r|(2|r|-1)}$ and $\sum_{r\ge1}\frac1{r(2r-1)}=2\log2$.
+\end{proof}
+
+\begin{lemma}\label{lem:sumint}
+Let $A<B$ be real and $K(\tau)=\int_A^Be(x\tau)\dd x$.
+\begin{enumerate}
+\item[(a)] $|K(\tau)|\le\min(B-A,\frac1{\pi|\tau|})$, and $\int_J|K|\le1+\log(1+B-A)$ for every interval $J$ of length $1$.
+\item[(b)] There is an absolute constant $C_1$ such that $\bigl|\sum_{m\in\Z\cap(A,B)}e(m\tau)-K(\tau)\bigr|\le C_1$ for $|\tau|\le\frac34$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The bound for $K$ is clear. The majorant is even and nonincreasing in $|\tau|$, so its integral over $J$ is at most its integral over $[-\frac12,\frac12]$; for $\ell=B-A\ge2/\pi$ this is $\frac2\pi(1+\log\frac{\pi\ell}2)\le1+\log(1+\ell)$, and otherwise it is at most $\ell<1$.
+(b) If $(A,B)$ contains no integer, then $B-A\le1$ and the difference is $|K|\le1$. Otherwise let $m_1\le m_2$ be the least and the largest integers in $(A,B)$. The function $h(\tau)=\frac1{e(\tau)-1}-\frac1{2\pi i\tau}$ extends holomorphically to $|\tau|<1$; let $C_h=\max_{|\tau|\le3/4}|h|$. For $0<|\tau|\le\frac34$,
+\[
+\sum_{m=m_1}^{m_2}e(m\tau)-K(\tau)=\frac{\bigl(e((m_2+1)\tau)-e(B\tau)\bigr)-\bigl(e(m_1\tau)-e(A\tau)\bigr)}{2\pi i\tau}+h(\tau)\bigl(e((m_2+1)\tau)-e(m_1\tau)\bigr),
+\]
+and $0\le m_2+1-B<1$, $0<m_1-A\le1$ and $|e(u\tau)-e(u'\tau)|\le2\pi|\tau||u-u'|$ give the bound $2+2C_h$. At $\tau=0$ the difference is at most $1$.
+\end{proof}
+
+\begin{proposition}\label{prop:decomp}
+For every polygon $W$ and every real $\lambda\ge3$,
+\[
+\cD_\lambda=\tD_\lambda-\sum_{\Gamma\text{ non-vertical}}\eps_\Gamma B_\Gamma+R_\lambda,\qquad\iint_Q|R_\lambda|\le C_W\log\lambda,
+\]
+and $\int_{-1/2}^{1/2}|\tD_\lambda(t,s)|\dd t\le C_W\log\lambda/|s|$ for $0<|s|\le\frac12$. The constants depend only on $W$.
+\end{proposition}
+
+For $W_\alpha$ this is the formula of \cite[\S1, lines 496--624]{NP}, and for general polygons it is a precise form of the decomposition in \cite[\S6, lines 1210--1245]{NP}, where the remainder is described as ``small terms''.
+
+\begin{proof}
+Let $\mathrm{col}(x)=\{y:(x,y)\in\lambda W\}$, $M_{\rm exc}=\{m\in\Z:m/\lambda\in X_W\}$ (so $|M_{\rm exc}|\le v_W$), and $\mathcal L=1+\log(1+\lambda\diam W)\le C_W\log\lambda$. All sums over $\Gamma$ run over non-vertical sides.
+
+\emph{Step 1: the columns.} Let $x_0\notin\lambda X_W$. A point of the vertical line $\ell_0=\{x=x_0\}$ that lies in $\partial(\lambda W)$ is not a vertex, so it lies in the relative interior of exactly one side, which is not vertical. Conversely, each non-vertical $\Gamma$ with $\lambda a_\Gamma<x_0<\lambda b_\Gamma$ meets $\ell_0$ exactly once, at height $y_\Gamma(x_0)$, and these heights are distinct. The open segments of $\ell_0$ between consecutive heights do not meet $\partial(\lambda W)$, so each of them lies in $\operatorname{int}(\lambda W)$ or outside $\lambda W$, and the two unbounded ones lie outside. By the half-disc property, just above $y_\Gamma(x_0)$ the line is inside $\lambda W$ if and only if $\Gamma$ is a lower side, and just below if and only if $\Gamma$ is an upper side. Hence $\mathrm{col}(x_0)$ is a finite union of disjoint nondegenerate closed intervals, whose upper endpoints are the heights $y_\Gamma(x_0)$ of the upper sides and whose lower endpoints are those of the lower sides. Consequently, for $s\ne0$,
+\begin{equation}\label{eq:colint}
+g(x_0,s):=\int_{\mathrm{col}(x_0)}e(ys)\dd y=\frac1{2\pi is}\sum_{\Gamma:\,\lambda a_\Gamma<x_0<\lambda b_\Gamma}\eps_\Gamma\,e(y_\Gamma(x_0)s).
+\end{equation}
+Now let $m\in M_{\rm exc}$. The set $\partial(\lambda W)\cap\{x=m\}$ has at most $N_W$ connected components (points or segments), and its complement in the line consists of at most $N_W+1$ open intervals, each lying in $\operatorname{int}(\lambda W)$ or outside $\lambda W$. So $\mathrm{col}(m)$ has at most $2N_W+1$ connected components, each a closed interval of length at most $\lambda\diam W$.
+
+\emph{Step 2: summation.} For $m\notin M_{\rm exc}$ and $|s|\le\frac12$ apply Lemma~\ref{lem:column} to each interval of $\mathrm{col}(m)$ and use $-\psi(-y)=\psi(y)+\one_\Z(y)$:
+\begin{multline*}
+\sum_{n\in\mathrm{col}(m)}e(ns)=g(m,s)-\sum\nolimits^{(m)}_\Gamma\eps_\Gamma\psi(y_\Gamma(m))\,e(y_\Gamma(m)s)+\sum\nolimits^{(m)}_{\Gamma\text{ lower}}\one_\Z(y_\Gamma(m))\,e(y_\Gamma(m)s)\\
+-\sum_{r\ne0}c_r(s)\sum\nolimits^{(m)}_\Gamma\eps_\Gamma\,e\bigl(y_\Gamma(m)(r+s)\bigr),
+\end{multline*}
+where $\sum^{(m)}$ runs over the sides with $\lambda a_\Gamma<m<\lambda b_\Gamma$. Multiplying by $e(mt)$ and summing over $m$ gives $\cD_\lambda=X+S_1-\sum_\Gamma\eps_\Gamma B^\flat_\Gamma+Z+S_3$, where $X=\sum_{m\in M_{\rm exc}}e(mt)\sum_{n\in\mathrm{col}(m)}e(ns)$, $S_1=\sum_{m\notin M_{\rm exc}}e(mt)\,g(m,s)$, $B^\flat_\Gamma$ is $B_\Gamma$ with the terms $m\in M_{\rm exc}$ removed,
+\[
+Z=\sum_{\Gamma\text{ lower}}\ \sum_{\substack{m\in(\lambda a_\Gamma,\lambda b_\Gamma)\setminus M_{\rm exc}\\ y_\Gamma(m)\in\Z}}e(mt+y_\Gamma(m)s),\qquad
+S_3=-\sum_{r\ne0}c_r(s)\sum_\Gamma\eps_\Gamma\,e(\lambda\nu_\Gamma(r+s))\sum_{m\in(\lambda a_\Gamma,\lambda b_\Gamma)\setminus M_{\rm exc}}e\bigl(m(t+\alpha_\Gamma(r+s))\bigr).
+\]
+So $R_\lambda=X+(S_1-\tD_\lambda)+\sum_\Gamma\eps_\Gamma(B_\Gamma-B^\flat_\Gamma)+Z+S_3$, and we estimate the five terms.
+
+\emph{Step 3: estimates.} By Step 1 and Lemma~\ref{lem:dirichlet}(a), $\iint_Q|X|\le v_W(2N_W+1)\mathcal L$. The difference $B_\Gamma-B_\Gamma^\flat$ has at most $v_W$ terms of modulus at most $\frac12$. For each $s$, Lemma~\ref{lem:dirichlet}(a) gives $\int_{-1/2}^{1/2}|S_3|\dd t\le\frac{2\log2}\pi N_W(\mathcal L+v_W)$. For $Z$, consider a lower side $\Gamma$. If $\alpha_\Gamma$ is irrational, the line $y=y_\Gamma(x)$ contains at most one lattice point. If $\alpha_\Gamma=p/q$ in lowest terms, its lattice points are empty or of the form $(m_0+jq,n_0+jp)$, $j\in\Z$, and the terms of $Z$ coming from $\Gamma$ form a sum over $j$ in an integer interval $I$ with $|I|\le\lambda\diam W+1$, minus at most $v_W$ terms. The map $(t,s)\mapsto qt+ps$ maps the Lebesgue measure of $\T^2$ to that of $\T$, so $\iint_Q|\sum_{j\in I}e(j(qt+ps))|=\|\sum_{j\in I}e(j\,\cdot)\|_1\le\mathcal L$. Hence $\iint_Q|Z|\le N_W(\mathcal L+v_W)$.
+
+It remains to compare $S_1$ with $\tD_\lambda$. By Fubini's theorem and \eqref{eq:colint}, for $s\ne0$,
+\[
+\tD_\lambda(t,s)=\int_\R e(xt)\,g(x,s)\dd x=\frac1{2\pi is}\sum_\Gamma\eps_\Gamma\,e(\lambda\nu_\Gamma s)\int_{\lambda a_\Gamma}^{\lambda b_\Gamma}e\bigl(x(t+\alpha_\Gamma s)\bigr)\dd x,
+\]
+\[
+S_1(t,s)=\frac1{2\pi is}\sum_\Gamma\eps_\Gamma\,e(\lambda\nu_\Gamma s)\sum_{m\in(\lambda a_\Gamma,\lambda b_\Gamma)\setminus M_{\rm exc}}e\bigl(m(t+\alpha_\Gamma s)\bigr).
+\]
+The first formula and Lemma~\ref{lem:sumint}(a) give $\int_{-1/2}^{1/2}|\tD_\lambda(t,s)|\dd t\le N_W\mathcal L/(2\pi|s|)$, which is the last assertion of the proposition. Let $s_0=\min(\frac12,\frac1{4A_W})$ (with $s_0=\frac12$ if $A_W=0$). For $|s|\le\lambda^{-2}$ we use $|S_1|\le\sum_m|\mathrm{col}(m)|\le C_W\lambda^2$ and $|\tD_\lambda|\le\lambda^2\area W$; the contribution to $\iint_Q|S_1-\tD_\lambda|$ is at most $C_W$. For $\lambda^{-2}\le|s|\le s_0$ and $|t|\le\frac12$ we have $|t+\alpha_\Gamma s|\le\frac34$, and Lemma~\ref{lem:sumint}(b) gives $|S_1-\tD_\lambda|\le N_W(C_1+v_W)/(2\pi|s|)$; the contribution is at most $C_W\log\lambda$. For $s_0\le|s|\le\frac12$, Lemma~\ref{lem:dirichlet}(a) and Lemma~\ref{lem:sumint}(a) bound the $t$-integrals of $|S_1|$ and $|\tD_\lambda|$ by $N_W(\mathcal L+v_W)/(2\pi s_0)$. Altogether $\iint_Q|R_\lambda|\le C_W\log\lambda$.
+\end{proof}
+
+\subsection{The continuous kernel}
+
+\begin{lemma}\label{lem:continuous}
+Let $W$ be a polygon with $s$ sides, no two of them parallel, and $F_W(\xi)=\int_We(x\cdot\xi)\dd x$. Then for $R\ge2$
+\[
+\iint_{[-R,R]^2}|F_W(\xi)|\dd\xi=\frac{2s}{\pi^3}\log^2R+O_W(\log R),\qquad\text{and}\qquad\iint_Q|\tD_\lambda|=\frac{2s}{\pi^3}\log^2\lambda+O_W(\log\lambda)\quad(\lambda\ge4).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Edge formula.} Orient each side $\Gamma$ so that $\operatorname{int}W$ lies to its left, let $P_\Gamma$ and $P'_\Gamma$ be its initial and terminal points, $d_\Gamma=P'_\Gamma-P_\Gamma$ and $\ell_\Gamma=|d_\Gamma|$. The outward unit normal on $\Gamma$ is $n_\Gamma=(d_{\Gamma,2},-d_{\Gamma,1})/\ell_\Gamma$. For $\xi\ne0$ we have $\operatorname{div}_x(\xi\,e(x\cdot\xi))=2\pi i|\xi|^2e(x\cdot\xi)$, and the divergence theorem (applied, for instance, to the triangles of a triangulation of $W$) gives $F_W=\sum_\Gamma G_\Gamma$, where, for $d_\Gamma\cdot\xi\ne0$,
+\[
+G_\Gamma(\xi)=\frac{\xi\cdot n_\Gamma}{2\pi i|\xi|^2}\int_\Gamma e(x\cdot\xi)\dd\sigma(x)=\frac{[\xi,d_\Gamma]\,\bigl(e(P'_\Gamma\cdot\xi)-e(P_\Gamma\cdot\xi)\bigr)}{(2\pi i)^2|\xi|^2\,(d_\Gamma\cdot\xi)},\qquad[\xi,d]=\xi_1d_2-\xi_2d_1.
+\]
+Since $|e(P'_\Gamma\cdot\xi)-e(P_\Gamma\cdot\xi)|=2|\sin(\pi d_\Gamma\cdot\xi)|$,
+\begin{equation}\label{eq:Gbound}
+|G_\Gamma(\xi)|=\frac{|[\xi,d_\Gamma]|\,|\sin(\pi d_\Gamma\cdot\xi)|}{2\pi^2|\xi|^2\,|d_\Gamma\cdot\xi|}\le\frac{\ell_\Gamma}{2\pi^2|\xi|\,|d_\Gamma\cdot\xi|}.
+\end{equation}
+
+\emph{Sectors.} Let $\theta_0\in(0,\frac\pi2]$ be the smallest angle between the lines spanned by two different sides, $\eps=\sin(\theta_0/4)$, and $\Sigma_\Gamma=\{\xi\ne0:|d_\Gamma\cdot\xi|\le\eps\ell_\Gamma|\xi|\}$, the double cone of the directions that make an angle at most $\theta_0/4$ with the normal line of $\Gamma$. These cones are pairwise disjoint, and by \eqref{eq:Gbound} $|G_{\Gamma'}(\xi)|\le(2\pi^2\eps|\xi|^2)^{-1}$ for $\xi\notin\Sigma_{\Gamma'}$. Hence $|F_W|\le s\,(2\pi^2\eps|\xi|^2)^{-1}$ outside $\bigcup_\Gamma\Sigma_\Gamma$, and $\bigl||F_W|-|G_\Gamma|\bigr|\le(s-1)(2\pi^2\eps|\xi|^2)^{-1}$ on $\Sigma_\Gamma$; also $|F_W|\le\area W$ everywhere. Since $\{|\xi|\le R\}\subset[-R,R]^2\subset\{|\xi|\le\sqrt2R\}$ and $\int_{1\le|\xi|\le\sqrt2R}|\xi|^{-2}\dd\xi=2\pi\log(\sqrt2R)$, we obtain
+\[
+\iint_{[-R,R]^2}|F_W|=\sum_\Gamma\iint_{\Sigma_\Gamma\cap\{1\le|\xi|\le R\}}|G_\Gamma|+O(\log R)+\sum_\Gamma O\Bigl(\iint_{\Sigma_\Gamma\cap\{R\le|\xi|\le\sqrt2R\}}|G_\Gamma|\Bigr).
+\]
+
+\emph{Coordinates adapted to a side.} Fix $\Gamma$, let $\ell=\ell_\Gamma$, and write $\xi=xu+yu^\perp$, where $u=d_\Gamma/\ell$ and $u^\perp$ is $u$ rotated by $90^\circ$; this change of variables preserves the measure. Then $d_\Gamma\cdot\xi=\ell x$, $|[\xi,d_\Gamma]|=\ell|y|$, $\Sigma_\Gamma=\{|x|\le\eps'|y|\}$ with $\eps'=\tan(\theta_0/4)<\frac12$, and $|y|\le|\xi|\le2|y|$ on $\Sigma_\Gamma$. By \eqref{eq:Gbound},
+\[
+|G_\Gamma(\xi)|=\frac{|y|\,|\sin\pi\ell x|}{2\pi^2(x^2+y^2)|x|}\le\frac{\min(\pi\ell,1/|x|)}{2\pi^2|y|},
+\]
+and since $\int_{|x|\le X}\min(\pi\ell,1/|x|)\dd x\le2(1+\log^+(\pi\ell X))$, for $0<Y_1<Y_2$
+\begin{equation}\label{eq:sector}
+\iint_{\Sigma_\Gamma\cap\{Y_1\le|y|\le Y_2\}}|G_\Gamma|\le\frac2{\pi^2}\log\frac{Y_2}{Y_1}\bigl(1+\log^+(\pi\ell\eps'Y_2)\bigr).
+\end{equation}
+Since $\Sigma_\Gamma\cap\{R\le|\xi|\le\sqrt2R\}\subset\{R/2\le|y|\le\sqrt2R\}$, the last sum above is $O(\log R)$. Likewise, $\Sigma_\Gamma\cap\{1\le|\xi|\le R\}$ differs from $\Omega_\Gamma=\{|x|\le\eps'|y|,\ 1\le|y|\le R\}$ only within $\{\frac12\le|y|\le1\}\cup\{\frac R2\le|y|\le R\}$, which costs $O(\log R)$ by \eqref{eq:sector}.
+
+\emph{Main term.} On $\Omega_\Gamma$ let $H=\frac{|\sin\pi\ell x|}{2\pi^2|x||y|}$. Then $0\le H-|G_\Gamma|=H\frac{x^2}{x^2+y^2}\le\frac{|x|}{2\pi^2|y|^3}$, whose integral over $\{|x|\le\eps'|y|\}$ is at most $\frac{\eps'^2}{2\pi^2|y|}$; so replacing $|G_\Gamma|$ by $H$ costs $O(\log R)$. With $K(Z)=\int_0^Z\frac{|\sin\pi w|}w\dd w$ we have $\int_{-X}^X\frac{|\sin\pi\ell x|}{|x|}\dd x=2K(\ell X)$, so
+\[
+\iint_{\Omega_\Gamma}H=\frac2{\pi^2}\int_1^RK(\ell\eps'y)\frac{dy}y.
+\]
+As in the proof of Lemma~\ref{lem:localmass}, $K(Z)=\frac2\pi\log Z+O(1)$ for $Z\ge1$, and $0\le K(Z)\le\pi$ for $Z\le1$. Hence $K(\ell\eps'y)=\frac2\pi\log y+O_W(1)$ for $y\ge1$, and $\iint_{\Omega_\Gamma}H=\frac2{\pi^3}\log^2R+O(\log R)$. Summing over the $s$ sides gives the first formula. The second follows, because $\tD_\lambda(t,s)=\lambda^2F_W(\lambda t,\lambda s)$, so that $\iint_Q|\tD_\lambda|=\iint_{[-\lambda/2,\lambda/2]^2}|F_W|$, and $\log^2(\lambda/2)=\log^2\lambda+O(\log\lambda)$.
+\end{proof}
+
+\subsection{Separation of the two parts}
+
+\begin{lemma}\label{lem:separate}
+Let $W$ be a polygon and let $\Phi$ be a measurable function on $Q$ with $\int_{-1/2}^{1/2}|\Phi(t,s)|\dd t\le M$ for every $s$. Then for $\lambda\ge e^2$,
+\[
+\Bigl|\iint_Q|\tD_\lambda-\Phi|-\iint_Q|\tD_\lambda|-\iint_Q|\Phi|\Bigr|\le C_W\log\lambda\log\log\lambda+\frac{4M}{\log\lambda}.
+\]
+\end{lemma}
+
+\begin{proof}
+For complex $a,b$ we have $\bigl||a-b|-|a|-|b|\bigr|\le2\min(|a|,|b|)$. Let $\delta=1/\log\lambda\le\frac12$ and bound the minimum by $|a|=|\tD_\lambda|$ for $|s|\ge\delta$ and by $|b|=|\Phi|$ for $|s|<\delta$. By Proposition~\ref{prop:decomp}, $\iint_{\delta\le|s|\le1/2}|\tD_\lambda|\le2C_W\log\lambda\log\frac1{2\delta}$, and $\iint_{|s|<\delta}|\Phi|\le2\delta M$.
+\end{proof}
+
+\begin{theorem}\label{thm:general}
+For every polygon $W$ and every real $\lambda\ge3$, with $M_\lambda=\sum_\Gamma\|\beta_\Gamma\|_1$,
+\[
+\Bigl|L_\lambda(W)-\iint_Q|\tD_\lambda|-\iint_Q\Bigl|\sum_\Gamma\eps_\Gamma B_\Gamma\Bigr|\Bigr|\le C_W\Bigl(\log\lambda\log\log\lambda+\frac{M_\lambda}{\log\lambda}\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+For $\lambda\ge e^2$ this follows from Proposition~\ref{prop:decomp} and Lemma~\ref{lem:separate} with $\Phi=\sum_\Gamma\eps_\Gamma B_\Gamma$ and $M=M_\lambda$. For $3\le\lambda<e^2$ all the quantities involved are bounded by a constant depending on $W$, and $\log\lambda\log\log\lambda\ge\log3\,\log\log3>0$.
+\end{proof}
+
+We show in Section~\ref{sec:nopar} that $M_\lambda\le C_W\log^2\lambda$ for every polygon (Corollary~\ref{cor:star-all}). For the triangle $W_\alpha$ this bound follows from Section~\ref{sec:peaks-exact}.
+
+\subsection{The triangle $W_\alpha$}
+
+\begin{proposition}[{formula $(*)$ of \cite{NP}}]\label{prop:star}
+For every $\alpha>0$ and every real $\lambda\ge3$,
+\[
+L_\lambda(W_\alpha)=\iint_Q|\tD_\lambda|+I_\lambda(\alpha)+O_\alpha(\log\lambda\log\log\lambda),\qquad\iint_Q|\tD_\lambda|=\frac6{\pi^3}\log^2\lambda+O_\alpha(\log\lambda).
+\]
+\end{proposition}
+
+\begin{proof}
+The sides of $W_\alpha$ are the bottom side $\Gamma_0=[0,1]\times\{0\}$ (slope $0$, a lower side), the vertical side $\{1\}\times[0,\alpha]$ and the hypotenuse $\Gamma_1=\{(x,\alpha x):0\le x\le1\}$ (an upper side). So $\beta_{\Gamma_0}(\tau)=-\frac12\sum_{0<m<\lambda}e(m\tau)$, $\beta_{\Gamma_1}(\tau)=\sum_{0<m<\lambda}\psi(\alpha m)e(m\tau)$, and $\sum_\Gamma\eps_\Gamma B_\Gamma(t,s)=\beta_{\Gamma_1}(t+\alpha s)-\beta_{\Gamma_0}(t)$. Comparing with $S_\lambda(\alpha;\cdot)$, which has the additional terms $v=0$ and $v=\lambda$ (if $\lambda\in\Z$) and uses $\{\cdot\}$ instead of $\psi$, we get $\|\beta_{\Gamma_1}-S_\lambda(\alpha;\cdot)\|_1\le1+\frac12(1+\log\lambda)$ and $\|\beta_{\Gamma_0}\|_1\le\frac12(1+\log\lambda)$. Hence $\iint_Q|\sum_\Gamma\eps_\Gamma B_\Gamma|=I_\lambda(\alpha)+O(\log\lambda)$ and $M_\lambda\le I_\lambda(\alpha)+C\log\lambda$.
+
+Next, $I_\lambda(\alpha)\le C_\alpha\log^2\lambda$. If $\alpha=p/q$ with $q\ge2$, then \eqref{eq:exact} and Lemma~\ref{lem:exact}(b) give $I_\lambda(\alpha)\le(1+\Lambda_q)(1+\log(\lambda+1))$; if $\alpha\in\Z$, then $S_\lambda=0$. If $\alpha$ is irrational, let $q_n\le\lambda<q_{n+1}$; then Lemma~\ref{lem:reduction} and the same bound for $p_n/q_n$ give $I_\lambda(\alpha)\le(1+\Lambda_{q_n})(1+\log(\lambda+1))+3(1+\log(\lambda+1))\le C\log^2\lambda$, since $q_n\le\lambda$ (for $q_n=1$ the sum $S_\lambda(p_n/q_n)$ vanishes). This is the upper bound in item 2) of \cite{NP}.
+
+So Theorem~\ref{thm:general} gives the first formula, and Lemma~\ref{lem:continuous} with $s=3$ (the slopes $0$, $\infty$, $\alpha$ are distinct) gives the second.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:triangle}]
+The set $\lambda W_\alpha\cap\Z^2=\{(m,n):0\le m\le\lambda,\ 0\le n\le\alpha m\}$ depends only on $\lfloor\lambda\rfloor$, and so does $I_\lambda(\alpha)$. By Proposition~\ref{prop:star}, $L_\lambda(W_\alpha)/\log^2\lambda=\frac6{\pi^3}+I_\lambda(\alpha)/\log^2\lambda+o(1)$. If $\alpha$ is rational, $I_\lambda(\alpha)=O_\alpha(\log\lambda)$, so the limit is $6/\pi^3$. If $\alpha$ is irrational, the limit exists if and only if $\lim I_\lambda(\alpha)/\log^2\lambda$ exists, that is, by Corollary~\ref{cor:main}(c), if and only if $\mu(\alpha)=2$, and then it equals $\frac6{\pi^3}+\frac2{\pi^3}=\frac8{\pi^3}$. The last assertion follows from Proposition~\ref{prop:star} and Corollary~\ref{cor:main}(a).
+\end{proof}
+
+\section{Inhomogeneous sums and polygons without parallel sides}\label{sec:nopar}
+
+The boundary sums of a general polygon are inhomogeneous: for a side $\Gamma$ the shift $\lambda\nu_\Gamma$ varies with $\lambda$. In this section we extend Sections~\ref{sec:peaks-exact}--\ref{sec:irrational} to such sums, uniformly in the shift, and then follow the outline of \cite[\S6, lines 1246--1279]{NP} to separate the contributions of sides with different slopes. For real $\alpha,\theta$ and an integer $N\ge1$ put
+\[
+f_{\alpha,\theta,N}(t)=\sum_{j=0}^N\{\alpha j+\theta\}\,e(jt).
+\]
+For an integer $M$ we have $\sum_{m=M}^{M+N}\{\alpha m+\theta\}e(mt)=e(Mt)f_{\alpha,\theta+\alpha M,N}(t)$, so the results below apply to every window of $N+1$ consecutive integers.
+
+\subsection{Inhomogeneous sawtooth sums}
+
+\begin{lemma}\label{lem:exact-shift}
+Let $q\ge2$, $\gcd(p,q)=1$, $\theta\in\R$, $j_0=\lfloor q\theta\rfloor$ and $\beta_0=q\theta-j_0\in[0,1)$. Then $\{pj/q+\theta\}=\{(pj+j_0)/q\}+\beta_0/q$ for every integer $j$, and
+\[
+f_{p/q,\theta,N}(t)=\Bigl(w_0+\frac{\beta_0}q\Bigr)D_N(t)+\sum_{k\in K_q}w_k\,e(-kj_0/q)\,D_N(t-x_k).
+\]
+\end{lemma}
+
+\begin{proof}
+$pj/q+\theta=(pj+j_0)/q+\beta_0/q$, where $\{(pj+j_0)/q\}\le(q-1)/q$ and $0\le\beta_0/q<1/q$. Now apply Lemma~\ref{lem:exact}(a) with $r=pj+j_0$, multiply by $e(jt)$ and sum over $0\le j\le N$.
+\end{proof}
+
+\begin{lemma}\label{lem:reduction-shift}
+Let $\alpha,\theta\in\R$, let $N\ge1$ be an integer, and let $p/q$ be a fraction in lowest terms, $q\ge1$, with $|\alpha-p/q|\,N<1/q$. Then $\|f_{\alpha,\theta,N}-f_{p/q,\theta,N}\|_1\le4(1+\log(N+1))$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma=\alpha-p/q$, so $|\gamma j|<1/q$ for $0\le j\le N$. Let $j_0$ and $\beta_0$ be as in Lemma~\ref{lem:exact-shift}, and let $r_j\in\{0,\dots,q-1\}$ be the residue of $pj+j_0$ modulo $q$. Then $\{pj/q+\theta\}=(r_j+\beta_0)/q$ and $\alpha j+\theta$ differs by an integer from $x_j':=(r_j+\beta_0)/q+\gamma j\in(-\frac1q,1+\frac1q)$. If $x_j'\ge1$, then $r_j=q-1$, and if $x_j'<0$, then $r_j=0$. Hence
+\[
+\{\alpha j+\theta\}=\{pj/q+\theta\}+\gamma j-\one_{P_+}(j)+\one_{P_-}(j),
+\]
+where $P_+=\{0\le j\le N:r_j=q-1,\ \gamma j\ge(1-\beta_0)/q\}$ and $P_-=\{0\le j\le N:r_j=0,\ \gamma j<-\beta_0/q\}$. Each set $\{j:r_j=r\}$ is a residue class modulo $q$, and each condition on $\gamma j$ defines an interval of integers; so $P_\pm$ are sets of consecutive terms of arithmetic progressions with difference $q$. By Lemma~\ref{lem:dirichlet}(c) and (d), $\|f_{\alpha,\theta,N}-f_{p/q,\theta,N}\|_1\le\frac1{qN}2N(1+\log(N+1))+2(1+\log(N+1))$.
+\end{proof}
+
+For $\theta=0$ the set $P_+$ is empty, and Lemma~\ref{lem:reduction-shift} reduces to Lemma~\ref{lem:reduction}.
+
+\begin{theorem}\label{thm:shifted}
+There is an absolute constant $C$ such that for every irrational $\alpha$, every real $\theta$, every integer $N\ge8$ and every $n\ge1$ with $q_n\le N<q_{n+1}$ and $q_n\ge2$,
+\[
+\Bigl|\|f_{\alpha,\theta,N}\|_1-\frac2{\pi^3}\Bigl(\log^2N-\log^2\frac N{q_n}\Bigr)\Bigr|\le C\log N\,\bigl(\log\log N+\log(A_n+2)\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $p/q=p_n/q_n$. Since $|\alpha-p/q|<1/(qq_{n+1})\le1/(q(N+1))$, Lemma~\ref{lem:reduction-shift} applies. By Lemma~\ref{lem:exact-shift}, $f_{p/q,\theta,N}=(w_0+\beta_0/q)D_N+P$, where $P$ is as in Proposition~\ref{prop:peaks} with $M=0$, $M'=N$ and $b_k=w_ke(-kj_0/q)$, so $|b_k|=|w_k|$. Since $w_0+\beta_0/q<1$ and $p/q$ satisfies $(S_c)$ with $c=1/(A_n+2)$ (Lemma~\ref{lem:separation}), Proposition~\ref{prop:peaks} gives the claim exactly as in the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{lemma}\label{lem:shifted-bounds}
+There are absolute constants such that for all real $\alpha,\theta$ and every integer $N\ge3$:
+\begin{enumerate}
+\item[(i)] $\|f_{\alpha,\theta,N}\|_1\le C\log^2N$;
+\item[(ii)] $|\{t\in\T:|f_{\alpha,\theta,N}(t)|>y\}|\le C_2\log N/y$ for every $y>0$;
+\item[(iii)] there is a measurable set $E\subset\T$ with $|E|\le e^{-\sqrt{\log N}}$ and $\int_{\T\setminus E}|f_{\alpha,\theta,N}|\le2C_2\log^{3/2}N$;
+\item[(iv)] if $\alpha=p/q$ in lowest terms with $q\ge1$, then $\|f_{\alpha,\theta,N}\|_1\le(2+\log q)(1+\log(N+1))$.
+\end{enumerate}
+\end{lemma}
+
+For $\theta=0$, (i) and (iii) are the upper bound in item 2) and item 5) of the main proposition of \cite{NP}, proved in \cite[\S3, lines 785--834]{NP}, and (iv) is item 1).
+
+\begin{proof}
+(iv) For $q=1$, $f_{p,\theta,N}=\{\theta\}D_N$. For $q\ge2$, Lemma~\ref{lem:exact-shift} gives $\|f_{p/q,\theta,N}\|_1\le(1+\Lambda_q)(1+\log(N+1))$, and $1+\Lambda_q\le2+\log q$ by Lemma~\ref{lem:exact}(b).
+By Dirichlet's theorem there are integers $p,q$ with $1\le q\le N$ and $|q\alpha-p|<1/N$; we may assume $\gcd(p,q)=1$. Then $|\alpha-p/q|N<1/q$, and by Lemma~\ref{lem:reduction-shift}, $f_{\alpha,\theta,N}=f_{p/q,\theta,N}+R$ with $\|R\|_1\le4(1+\log(N+1))$.
+(i) follows from (iv) for $p/q$, since $q\le N$.
+(ii) By Lemma~\ref{lem:exact-shift}, $f_{p/q,\theta,N}$ is a combination $\sum_kb_kD_N(t-x_k)$ of Dirichlet kernels centred at the distinct points $0$ and $x_k$, $k\in K_q$ (only the point $0$ if $q=1$), with $\sum_k|b_k|\le2+\log q\le2+\log N$. By Lemma~\ref{lem:weak}(b), $|\{|f_{p/q,\theta,N}|>y\}|\le15(2+\log N)/y$, and $|\{|R|>y\}|\le\|R\|_1/y$. Since $\{|f_{\alpha,\theta,N}|>2y\}\subset\{|f_{p/q,\theta,N}|>y\}\cup\{|R|>y\}$, (ii) follows.
+(iii) Let $y_0=C_2\log N\,e^{\sqrt{\log N}}$ and $E=\{|f_{\alpha,\theta,N}|>y_0\}$. By (ii), $|E|\le e^{-\sqrt{\log N}}$, and
+\[
+\int_{\T\setminus E}|f_{\alpha,\theta,N}|\le\int_0^{y_0}\min\Bigl(1,\frac{C_2\log N}{y}\Bigr)\dd y=C_2\log N\bigl(1+\sqrt{\log N}\bigr)\le2C_2\log^{3/2}N.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:boundary-sums}
+Let $\Gamma$ be a non-vertical side of a polygon $W$ and $\lambda\ge5/(b_\Gamma-a_\Gamma)$. Let $m_0$ be the least integer in $(\lambda a_\Gamma,\lambda b_\Gamma)$, let $J+1$ be the number of integers in this interval, and $\theta_\Gamma=\alpha_\Gamma m_0+\lambda\nu_\Gamma$. Then $\lambda(b_\Gamma-a_\Gamma)-2\le J\le\lambda(b_\Gamma-a_\Gamma)$,
+\[
+\beta_\Gamma(\tau)=e(m_0\tau)\Bigl(f_{\alpha_\Gamma,\theta_\Gamma,J}(\tau)-\frac12D_J(\tau)\Bigr),\qquad\bigl|\|\beta_\Gamma\|_1-\|f_{\alpha_\Gamma,\theta_\Gamma,J}\|_1\bigr|\le1+\log(\lambda+1),
+\]
+and, with constants depending only on $W$: (i) $\|\beta_\Gamma\|_1\le C\log^2\lambda$; (ii) $\|\beta_\Gamma\|_1\le C\log\lambda$ if $\alpha_\Gamma$ is rational; (iii) there is a measurable $E_\Gamma\subset\T$ with $|E_\Gamma|\le Ce^{-\sqrt{\log\lambda}}$ and $\int_{\T\setminus E_\Gamma}|\beta_\Gamma|\le C\log^{3/2}\lambda$.
+\end{lemma}
+
+\begin{proof}
+The formula for $\beta_\Gamma$ follows from $\psi(x)=\{x\}-\frac12$, and the bound for $J$ from the length $\lambda(b_\Gamma-a_\Gamma)$ of the interval; in particular $J\ge3$ and $\log J=\log\lambda+O_W(1)$. Also $\|\frac12D_J\|_1\le\frac12(1+\log(J+1))$. Now (i)--(iii) follow from Lemma~\ref{lem:shifted-bounds} applied with $N=J$; in (iii) we use $e^{-\sqrt{\log J}}\le C_We^{-\sqrt{\log\lambda}}$.
+\end{proof}
+
+\subsection{Sides with different slopes}
+
+\begin{lemma}\label{lem:shear}
+Let $g\in L^1(\T)$, let $E\subset\T$ be measurable, and let $\alpha'\ne\alpha''$ be real. Then
+\[
+\iint_Q\one_E(t+\alpha's)\,|g(t+\alpha''s)|\dd t\dd s\le\Bigl(1+\frac1{|\alpha'-\alpha''|}\Bigr)|E|\,\|g\|_1,\qquad\iint_Q\one_E(t+\alpha s)\,|g(t+\alpha s)|\dd t\dd s=\int_E|g|.
+\]
+\end{lemma}
+
+This is a form of the inequality stated without proof in \cite[\S6, lines 1258--1265]{NP}.
+
+\begin{proof}
+For fixed $s$ substitute $u=t+\alpha''s$; the $u$-range is an interval of length $1$ and the integrand is $1$-periodic. With $\delta=\alpha'-\alpha''$, Tonelli's theorem gives that the left-hand side equals $\int_\T|g(u)|\bigl(\int_{-1/2}^{1/2}\one_E(u+\delta s)\dd s\bigr)\dd u$. The inner integral equals $|\delta|^{-1}\int_{u-|\delta|/2}^{u+|\delta|/2}\one_E\le|\delta|^{-1}\lceil|\delta|\rceil\,|E|\le(1+|\delta|^{-1})|E|$. The identity is the same substitution with $\alpha'=\alpha''=\alpha$.
+\end{proof}
+
+\begin{lemma}\label{lem:nointeraction}
+Let $g_1,\dots,g_K\in L^1(\T)$, let $\alpha_1,\dots,\alpha_K$ be distinct real numbers, $\theta_i\in\R$, $|\omega_i|=1$, and let $E_1,\dots,E_K\subset\T$ be measurable. Then $H(t,s)=\sum_i\omega_ie(\theta_is)\,g_i(t+\alpha_is)$ satisfies
+\[
+\sum_i\|g_i\|_1\ge\iint_Q|H|\ge\sum_i\|g_i\|_1-\sum_i\int_{\T\setminus E_i}|g_i|-2\sum_{i\ne j}\Bigl(1+\frac1{|\alpha_i-\alpha_j|}\Bigr)|E_j|\,\|g_i\|_1.
+\]
+\end{lemma}
+
+\begin{proof}
+The upper bound follows from the triangle inequality and $\iint_Q|g_i(t+\alpha_is)|=\|g_i\|_1$. Let $h_i(t,s)=\omega_ie(\theta_is)g_i(t+\alpha_is)$, $A_i=\{(t,s)\in Q:t+\alpha_is\in E_i\}$ and $A_i'=A_i\setminus\bigcup_{j\ne i}A_j$; the sets $A_i'$ are disjoint. Then
+\[
+\iint_Q|H|\ge\sum_i\iint_{A_i'}|H|\ge\sum_i\Bigl(\iint_{A_i'}|h_i|-\sum_{j\ne i}\iint_{A_i}|h_j|\Bigr),\qquad\iint_{A_i'}|h_i|\ge\iint_{A_i}|h_i|-\sum_{j\ne i}\iint_{A_j}|h_i|.
+\]
+By Lemma~\ref{lem:shear}, $\iint_{A_i}|h_i|=\|g_i\|_1-\int_{\T\setminus E_i}|g_i|$ and $\iint_{A_j}|h_i|\le(1+|\alpha_i-\alpha_j|^{-1})|E_j|\,\|g_i\|_1$ for $j\ne i$. Inserting these bounds and exchanging the roles of $i$ and $j$ in the double sum $\sum_i\sum_{j\ne i}\iint_{A_i}|h_j|$ gives the claim.
+\end{proof}
+
+\subsection{Polygons without parallel sides}
+
+\begin{corollary}\label{cor:star-all}
+For every polygon $W$ and every real $\lambda\ge3$,
+\[
+L_\lambda(W)=\iint_Q|\tD_\lambda|+\iint_Q\Bigl|\sum_\Gamma\eps_\Gamma B_\Gamma\Bigr|+O_W(\log\lambda\log\log\lambda).
+\]
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:boundary-sums}(i), $M_\lambda\le C_W\log^2\lambda$ for large $\lambda$, and for small $\lambda$ the quantities are bounded. Apply Theorem~\ref{thm:general}.
+\end{proof}
+
+Corollary~\ref{cor:star-all} is the formula of \cite[\S6, lines 1269--1279]{NP}, where the remainder is $o(\log^2\lambda)$.
+
+\begin{theorem}\label{thm:nopar}
+Let $W$ be a polygon with $s$ sides, no two of them parallel. Then for $\lambda\ge3$
+\[
+L_\lambda(W)=\frac{2s}{\pi^3}\log^2\lambda+\sum_{\Gamma:\,\alpha_\Gamma\notin\Q}\|\beta_\Gamma\|_1+O_W(\log^{3/2}\lambda).
+\]
+If $\alpha_\Gamma$ is irrational and $\mu(\alpha_\Gamma)=2$, then $\|\beta_\Gamma\|_1=\frac2{\pi^3}\log^2\lambda+o(\log^2\lambda)$ as $\lambda\to\infty$; if moreover the partial quotients of $\alpha_\Gamma$ are bounded, then $\|\beta_\Gamma\|_1=\frac2{\pi^3}\log^2\lambda+O_W(\log\lambda\log\log\lambda)$.
+\end{theorem}
+
+\begin{proof}
+We may assume that $\lambda$ is large. By Corollary~\ref{cor:star-all} and Lemma~\ref{lem:continuous},
+\[
+L_\lambda(W)=\frac{2s}{\pi^3}\log^2\lambda+\iint_Q|\Phi|+O_W(\log\lambda\log\log\lambda),\qquad\Phi=\sum_\Gamma\eps_\Gamma B_\Gamma.
+\]
+Write $\Phi=\Phi_{\rm rat}+\Phi_{\rm irr}$ according to the rationality of $\alpha_\Gamma$. By Lemma~\ref{lem:boundary-sums}(ii), $\iint_Q|\Phi_{\rm rat}|\le\sum_{\alpha_\Gamma\in\Q}\|\beta_\Gamma\|_1\le C_W\log\lambda$. The irrational slopes are distinct, since no two sides are parallel. Apply Lemma~\ref{lem:nointeraction} to $\Phi_{\rm irr}(t,s)=\sum_{\alpha_\Gamma\notin\Q}\eps_\Gamma e(\lambda\nu_\Gamma s)\beta_\Gamma(t+\alpha_\Gamma s)$, with $g_\Gamma=\beta_\Gamma$ and the sets $E_\Gamma$ of Lemma~\ref{lem:boundary-sums}(iii). By Lemma~\ref{lem:boundary-sums}(i) and (iii),
+\[
+\iint_Q|\Phi_{\rm irr}|=\sum_{\alpha_\Gamma\notin\Q}\|\beta_\Gamma\|_1+O_W(\log^{3/2}\lambda)+O_W\bigl(e^{-\sqrt{\log\lambda}}\log^2\lambda\bigr),
+\]
+and $e^{-\sqrt{\log\lambda}}\log^2\lambda$ is bounded. This proves the formula. For the second assertion, Lemma~\ref{lem:boundary-sums} gives $\|\beta_\Gamma\|_1=\|f_{\alpha_\Gamma,\theta_\Gamma,J}\|_1+O(\log\lambda)$ with $\log J=\log\lambda+O_W(1)$. By Theorem~\ref{thm:shifted} with $N=J$ and Lemma~\ref{lem:mu2}, $\|f_{\alpha_\Gamma,\theta_\Gamma,J}\|_1=\frac2{\pi^3}\log^2J+o(\log^2J)$; for bounded partial quotients the error is $O(\log J\log\log J)$, as in the proof of Corollary~\ref{cor:main}(a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polygon}]
+By Theorem~\ref{thm:nopar}, $L_\lambda(W)=\frac{2s}{\pi^3}\log^2\lambda+s'\cdot\frac2{\pi^3}\log^2\lambda+o(\log^2\lambda)$.
+\end{proof}
+
+% ---------------------------------------------------------------- PART 4 BELOW
 \end{document}
