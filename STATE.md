@@ -167,7 +167,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - leja-complex (P129-Q1 / N162, polynomial growth of Lebesgue constants of Leja points in ℂ beyond the disk): constructor A (11:19 PT;
   unaudited): Möbius transfer of the AN Key Lemma; polynomial Λ_n for all regular compact subsets of circles (incl. τ-Leja on 𝕋; arcs < π:
   O(n^{13/4})), and for the disc with any interior x_0; AN-form Key Lemma fails in ℂ (identity proved, growth numerical); open: CKL_sep beyond
-  circles. Hostile (bc-8ceab67e…), blind (bc-f127e80c…): running.
+  circles. Hostile (12:49 PT): no fatal error (6 minor fixes; F1 q ≥ 2 in Prop. 4.1); new AFAWCT. Blind (bc-f127e80c…): running.
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)

@@ -1,5 +1,6 @@
-STATUS: IN PROGRESS (blind reconstructor, level 1; started 2026-12-07 19:20 UTC; saved 19:55 UTC). L1–L4 proofs written; L5
-identity written; L5 boundedness: numerics done, literature check pending.
+STATUS: DONE (blind reconstructor, level 1; 2026-12-07 19:20–19:55 UTC). L1 VALID; L2 VALID; L3 VALID WITH FIXES (q ≥ 2; better
+constants); L4 VALID (better exponent); L5 identity VALID, and I_1 is UNBOUNDED for the golden ratio (proved modulo a cited
+computer-assisted Sudler-product estimate; numerically ≈ q^{0.91}).
 
 # Blind reconstruction of L1–L5 (target leja-complex)
 
@@ -7,7 +8,7 @@ Level: 1 (statements only). Read: `targets/ROLES.md`, `blind_statements.md`, `NO
 `data/src/P129/and.naz.21.1.tex` ([AN]) in full. Not read: `NOTE.md` §4 onwards, `constructor_A.md`, `code_A/`, any audit file.
 Code: `code_blind/` (single-threaded numpy/mpmath, runs in seconds). Numerics are evidence only.
 
-## Verdict table (provisional, see end of file for final)
+## Verdict table
 
 | Claim | Verdict | Key idea |
 |---|---|---|
@@ -15,7 +16,7 @@ Code: `code_blind/` (single-threaded numpy/mpmath, runs in seconds). Numerics ar
 | L2 | VALID | L1(b) with p the antipode of y_0 = x_k (all factors ≤ 1); real ratio D′/Δ′ ≤ 2r·diam K/(d*·Δ); AN Key Lemma + Separation Lemma. G(δ) ≤ √(6δ/r)/sin(Θ/4) for an arc of angle Θ via g_A(z) ≤ g_{[cos(Θ/2),1]}((z+1/z)/2). |
 | L3 | VALID WITH FIXES | Fix: q ≥ 2 (for q = 1 the Δ-hypothesis is vacuous and both bounds fail for large Δ). Key idea: put the pole p where the antipode of p lies in the Voronoi cell of y_0; then every L1 factor is ≤ 1. One neighbour of y_0 is separated, which leaves an arc of length θ_Δ/2 to choose p from, with min\|y_i−p\| ≥ Δ/8. Constants improve to (2/τ²)(16rD/Δ²)^κ and (2/τ²)(√65·D²/Δ²)^κ. |
 | L4 | VALID | (1) maximum principle; (2) Poisson representation of log\|ω′\| (zeros on 𝕋, mean 0) gives ‖ω′‖/\|ω′(a)\| ≤ ‖ω′‖^{(1+\|a\|)/(1−\|a\|)}, and ‖ω′‖_𝕋 ≤ 1+Λ′ (interpolate z^{n−1}); this exponent is ≤ the claimed one. (3) L3(b) with τ = τ_a. |
-| L5 | identity VALID; boundedness NOT PROVED (numerically unbounded) | The blocks telescope to Sudler products; P_0 = 1 absorbs the first block. Numerics: optimal compositions of F_m−1 are its Zeckendorf digits and I_1 ≈ q^{0.91} along q = F_m. Unboundedness follows from a digit hypothesis (H) (proved implication). |
+| L5 | identity VALID; I_1 UNBOUNDED (proved modulo a cited estimate) | The blocks telescope to Sudler products, and P_0 = 1 absorbs the first block. The digit bound (H) P_ℓ(α) ≥ ρ^{z(ℓ)} (z = number of Zeckendorf terms) implies I_1 ≥ ρ^{z(q−1)}, by subadditivity of z (proved here). (H) with ρ = ρ_H ≈ 1.13 comes from Hauke (arXiv:2111.12974, computer-assisted). Hence I_1 ≥ ρ_H^{⌊m/2⌋} for q = F_m. Numerically the optimal compositions of F_m−1 are its Zeckendorf digits and I_1 ≈ q^{0.91}. So with D/Δ = 1 the AN form fails in ℂ without mutual separation. |
 
 ---
 
@@ -37,7 +38,8 @@ successively at n′ = n_{m−1}, …, n_0 (with w = x_{n_m}, …, x_{n_1}; at n
 𝐧, i.e. |L_{k,n}(x)| ≤ I_τ(x_k,…,x_{n−1},x). Only the triangle-free algebra of moduli is used. For x ∈ {x_k,…,x_{n−1}},
 |L_{k,n}(x)| ∈ {0,1}. For k = n−1 (q = 1) the bound is I_τ = 1/τ.
 
-**(R2) [AN Lemma 1] holds in ℂ.** Let K be regular, p(z) = ∏_{j<k}(z − x_j), M = max_K|p|, so |p(x_k)| ≥ τM. On the unbounded
+**(R2) [AN Lemma 1] holds in ℂ.** Recall G(δ) := max{g(z) : dist(z,K) ≤ 2δ} ([AN] TeX line 171; g = Green function of the
+unbounded component, pole ∞). Let K be regular, p(z) = ∏_{j<k}(z − x_j), M = max_K|p|, so |p(x_k)| ≥ τM. On the unbounded
 component Ω of ℂ̄∖K, u = log(|p|/M) − n·g is harmonic off ∞, has limsup ≤ 0 at ∂Ω ⊂ K, and u = (k−n)log|z| + O(1) → −∞ at ∞;
 so u ≤ 0 on Ω. On bounded components of ℂ∖K, |p| ≤ M by the maximum principle (their boundary lies in K) and g = 0 there. Hence
 |p(z)| ≤ M e^{n g(z)} ≤ M e^{nG(δ)} on the disc |z − x_k| ≤ 2δ (such z have dist(z,K) ≤ 2δ). Cauchy's estimate on discs of
@@ -46,7 +48,9 @@ so p(z) ≠ 0. Thus |x_i − x_j| ≥ Δ for i ≠ j < n. No real structure is u
 
 **AN Key Lemma** ([AN] Lemma 2, TeX lines 309–319, used as given): real x_0,…,x_q (distinct), |x_0 − x_j| ≤ D for 1 ≤ j ≤ q,
 |x_0 − x_j| ≥ Δ for 1 ≤ j ≤ q−1, **with D ≥ Δ > 0** ⟹ I_τ(x) ≤ (2/τ²)(D/Δ)^κ, κ = 9/8 + (2/λ)log(1/τ). (The task's paraphrase drops
-"D ≥ Δ"; it is automatic when q ≥ 2 and matters only for q = 1, see L3.) Sanity check, evidence only: numerically λ = 0.24565978189….
+"D ≥ Δ"; it is automatic when q ≥ 2 and matters only for q = 1, see L3.) Numerically λ = 0.24565978189…. Sanity check,
+evidence only (`code_blind/test_AN.py`, 20000 random and adversarial real configurations): max log(I_τ/bound) = −0.017. The constant
+is attained: x = (0,−1,1), τ = 1 gives I_1 = 2 = 2·1^{9/8}.
 
 **Möbius distortion identity.** For φ(z) = (az+b)/(cz+d), ad−bc ≠ 0, finite at z, w:
 φ(z) − φ(w) = (ad−bc)(z−w)/((cz+d)(cw+d)) and φ′(z) = (ad−bc)/(cz+d)², hence
@@ -177,9 +181,10 @@ So (V1) ⟺ |y_i − p*| ≥ |y_0 − p*| for all i ≥ 1, i.e. p* lies in the c
 - For (V2) let ε := θ_Δ/8. The open angular ε-neighbourhood of P is an open arc of angular length θ_Δ/2 + 2ε = 3θ_Δ/4 < θ_Δ, so it
   contains at most one of the mutually θ_Δ-separated points y_0,…,y_{q−1}. Hence at most two of y_1,…,y_q (one separated point,
   and y_q) are at angular distance < ε from P.
-- The points of P within angular distance < ε of these points form at most two open arcs of total length ≤ 4ε = θ_Δ/2 = length(P).
-  A closed arc cannot be covered by two open arcs whose lengths add up to at most its own length (connectedness). Pick p ∈ P outside
-  them.
+- The points of P within angular distance < ε of these points lie in at most two open arcs J_1, J_2 of the circle, each of
+  length 2ε. One such arc cannot contain P (2ε < 4ε = length(P)). If P ⊂ J_1 ∪ J_2 with both needed, then P ∩ J_1 ∩ J_2 ≠ ∅
+  because P is connected. Then J_1 ∪ J_2 is an open arc of length < 4ε (the overlap has positive length; 4ε ≤ π/2 rules out
+  wrapping around the circle), which cannot contain the closed arc P of length 4ε. So some p ∈ P lies outside J_1 ∪ J_2.
 - Then angdist(p, y_i) ≥ ε for all i ≥ 1, so |p − y_i| ≥ 2r sin(ε/2) = 2r sin(arcsin(Δ/(2r))/8) ≥ 2r·(Δ/(2r))/8 = Δ/8. The last
   step uses sin(x/8) ≥ sin(x)/8 on [0,π], by concavity. By (V1), |y_0 − p| ≥ |y_1 − p| > 0. ∎
 
@@ -275,7 +280,7 @@ reconstructed above. ∎
 
 ---
 
-## 5. L5 (center + golden rotation orbit) — identity VALID; boundedness not proved, numerically unbounded
+## 5. L5 (center + golden rotation orbit) — identity VALID; I_1 unbounded (modulo a cited computer-assisted estimate)
 
 **Identity.** y_0 = 0, y_j = e^{2πi(j−1)α} (1 ≤ j ≤ q), α irrational (so the y_j are distinct). Every |y_0 − y_j| = 1, so the
 denominator of R_𝐧 is 1. In block l of 𝐧 the reference is y_{n_{l+1}}.
@@ -293,4 +298,112 @@ needs the empty composition, f(0) = 1. ∎ (Exact DP check up to q = 299: agreem
 A complex analogue "I_τ ≤ C_τ(D/Δ)^{A_τ} without mutual separation" would force f to be bounded. Note that y_0 is the centre, not a
 point of the circle, so L3 does not apply; the mutual separation of y_1,…,y_q is only ≍ 1/q.
 
-(Boundedness discussion: see §5b below — being written.)
+### 5b. Is I_1(y) bounded in q for the golden ratio? — No: unbounded (proved modulo a cited computer-assisted estimate)
+
+Let α = (√5−1)/2. P_ℓ is unchanged by α ↦ α + 1, so the golden ratio itself gives the same products. Fibonacci numbers here:
+F_1 = 1, F_2 = 2, F_{k+1} = F_k + F_{k−1}. z(N) is the number of terms in the Zeckendorf representation of N (greedy; distinct,
+non-consecutive Fibonacci numbers). Note z(F_m − 1) = ⌊m/2⌋, since F_m − 1 = F_{m−1} + F_{m−3} + ⋯.
+
+**Lemma Z (self-contained).** z(a + b) ≤ z(a) + z(b). More generally, if N is a sum of s Fibonacci numbers (repetitions allowed),
+then z(N) ≤ s.
+
+*Proof.* Rewrite a representation (a multiset of Fibonacci numbers) by the rules
+- F_i + F_{i+1} → F_{i+2};
+- 2F_i → F_{i+1} + F_{i−2} (i ≥ 3);
+- 2F_2 → F_3 + F_1;
+- 2F_1 → F_2.
+
+Each rule preserves the sum and does not increase the number of terms. Each rule raises the largest changed index, so it increases
+the multiplicity vector in the lexicographic order read from the top index. Only finitely many representations of N exist (all terms
+are ≤ N), so the process terminates. A terminal representation has no repeated term and no two consecutive indices, so it is the
+Zeckendorf representation (unique by Zeckendorf's theorem). ∎
+
+**Proposition 5.1 (self-contained implication).** Suppose (H): there is ρ > 1 with P_ℓ(α) ≥ ρ^{z(ℓ)} for all ℓ ≥ 1. Then
+f(N) ≥ ρ^{z(N)} for all N. In particular, for q = F_m, I_1(y) = f(F_m − 1) ≥ ρ^{⌊m/2⌋} ≥ c·q^{log ρ/(2 log φ)} with φ = (1+√5)/2.
+
+*Proof.* For a composition (ℓ_1,…,ℓ_k) of N, concatenating the Zeckendorf representations of the parts writes N with Σz(ℓ_i)
+Fibonacci terms, so z(N) ≤ Σz(ℓ_i) by Lemma Z. Hence ∏P_{ℓ_i} ≥ ρ^{Σz(ℓ_i)} ≥ ρ^{z(N)}. ∎
+
+**(H) holds with ρ ≈ 1.13 (cited, computer-assisted; hypotheses checked, numbers not re-verified).** M. Hauke, *On extreme values for
+the Sudler product of quadratic irrationals*, arXiv:2111.12974 (v1, 2021; published version not checked), §2.2 and §3:
+- For N = F_n + F_{n_k} + ⋯ + F_{n_1} (Zeckendorf, top term F_n), P_N(φ) = P_{F_n}(φ)·∏_{i=1}^{k}P_{F_{n_i}}(φ, ε_i) (eqs. (28)–(29)).
+  Here P_{F}(φ, ε) := ∏_{r=1}^{F}2|sin π(rφ ± ε/F)| is a shifted product, and every shift satisfies ε_i ∈ (−0.19, 0.3)
+  (eqs. (30)–(32)).
+- ε ↦ log P_{q_k}(φ, ε) is concave on zero-free intervals (eq. (46)), so P_{q_k}(φ, ε) ≥ min{P(−0.19), P(0.3)} for all k ≥ 0 and
+  ε ∈ [−0.19, 0.3] (eq. (47)), where P is the computable minorant (49).
+- In the proof of (54) Hauke computes min{P(−0.19), P(0.3)} ≈ 1.13 and concludes that every non-top factor is > 1. The proof in fact
+  gives ≥ ρ_H := min{P(−0.19), P(0.3)} ≈ 1.13.
+- Theorem 2(ii) there: min_{N≥1}P_N(φ) = P_1(φ) ≈ 1.864, so the top factor P_{F_n}(φ) ≥ 1.864.
+
+Hence P_N(φ) ≥ 1.864·ρ_H^{z(N)−1} ≥ ρ_H^{z(N)}, which is (H) with ρ = ρ_H. (Hauke handles N < 21 by direct computation. For
+those N, (H) is a finite check; numerically P_ℓ^{1/z(ℓ)} ≥ 1.864 for all ℓ ≤ 3·10^5.) There is a partly independent route through
+Grepstad–Kaltenböck–Neumüller (Proc. AMS 147 (2019) 4863–4876), proof of their Lemma 2.3. There the ratio of shifted to unshifted
+factor is ≥ g(p_j) + O(φ^{−n_j/5}) with g(x) = (1+x)(1 − (1+2x)²/7) ≥ 0.462 on [−φ^{−2}, φ^{−1}], while P_{F_n}(φ) → 2.407. So the
+factors for large digits are ≥ 1.11 − o(1). Take S with all factors ≥ 1.1 for digit indices ≥ S. Every factor is ≥ K_1 > 0
+(Mestel–Verschueren, GKN Lemma 2.2), and at most S/2 digits have index < S. So P_N ≥ K_1^{S/2}·1.1^{z(N)−S/2} ≥ 1.05^{z(N)} once
+z(N) ≥ Z_0. For z(N) < Z_0 use Hauke's min P_N = P_1 = 1.864. Together this gives (H) with the ineffective
+ρ = min(1.05, 1.864^{1/Z_0}) > 1.
+
+**Conclusion.** With the cited estimate, I_1(y) ≥ ρ_H^{z(q−1)}, and along q = F_m, I_1(y) ≥ ρ_H^{⌊m/2⌋} → ∞ (ρ_H ≈ 1.13), i.e.
+at least of order q^{log ρ_H/(2 log φ)} ≈ q^{0.13}. The configuration has D/Δ = 1 in the AN hypotheses, so **no bound I_τ ≤ C_τ(D/Δ)^{A_τ} without mutual separation can hold in
+ℂ**: the AN Key Lemma does not extend verbatim. Upper bound (cited): splitting q−1 into its Zeckendorf digits gives
+I_1 ≤ ∏_iP_{F_{m_i}}(α) ≤ (sup_mP_{F_m}(α))^{z(q−1)}. Here sup_m P_{F_m} < ∞ because P_{F_m}(φ) → 2.407 (Mestel–Verschueren,
+quoted as GKN Thm 2.1), so the growth is at most polynomial in q.
+
+**Numerics (evidence only; `code_blind/test_L5.py`, `test_L5_digits.py`).** Fractional parts are computed exactly mod 2^64, and the
+composition DP is exact.
+- Identity vs the exact I_1 DP: agreement 1e−11 for q ≤ 299.
+- min_{ℓ≤3·10^5}P_ℓ = P_1 = 1.86406, and min_{ℓ≤3·10^5}P_ℓ^{1/z(ℓ)} = P_1, so (H) holds numerically with ρ = 1.864 in that range.
+- Up to N = 1.5·10^5 the optimal composition of F_m − 1 is exactly its set of Zeckendorf digits, so
+  f(F_m − 1) = ∏P_{F_{m−1−2i}} ≈ 2.407^{m/2}. The ratio log f(F_m−1)/log F_m lies in [0.90, 0.91] for 10 ≤ m ≤ 25 and tends to
+  log 2.407/(2 log φ) ≈ 0.913. For example f(F_25 − 1) = f(121392) ≈ 41735, with 12 parts.
+- max_{N<F_m}f(N) is attained at N = F_m − 1.
+- f(N) ≤ ∏(Zeckendorf digit products) for all N ≤ 6·10^4, with equality for about 8.5% of N.
+
+So I_1(y) ≈ q^{0.91} along q = F_m.
+
+*Elementary remark (rigorous, finite).* Already at q = 3, I_1(y) = min(P_2, P_1²) = P_2(α) = |2 sin πα|·|2 sin 2πα| = 2.5183… > 2,
+which exceeds the AN constant 2/τ²·(D/Δ)^κ = 2. So even the constant fails in ℂ, before the growth question arises.
+
+---
+
+## 6. Role of the unseparated point y_q, and directions of the inequalities
+
+- **y_q.** In (R1), y_q = x is an arbitrary point of K, so it is not separated (as in [AN], where no lower bound is imposed for
+  |x_q − x_0|).
+  - L2 needs only |y_q − p| ≥ d* (true since x ∈ K) and |y_q − y_0| ≤ diam K. The real image t_q may be arbitrarily close to t_0,
+    which the AN Key Lemma allows.
+  - In L3, y_q can squeeze the Voronoi cell of y_0 on one side and can sit near any candidate pole. Lemma V handles both: it uses the
+    side of y_0 whose neighbour is a separated point, and it spends one of the two excluded arcs on y_q. This is why q ≥ 2 is needed:
+    for q = 1 there is no separated point at all.
+  - In L5 the issue is not y_q but the lack of mutual separation of y_1,…,y_{q−1} (their separation is ≍ 1/q while D = Δ = 1).
+- **Directions under the Möbius map.** I_τ(y) ≤ [max_𝐧∏(|y_i−p|/|y_0−p|)^{e_i}]·I_τ(φ(y)), and the factor is ≤ 1 exactly when y_0 is the
+  farthest of the y_i from p. For the real ratio, |t_i − t_0| = |A||y_i−y_0|/(|y_i−p||y_0−p|):
+  - its upper bound uses lower bounds on |y_i − p| (d* in L2, Δ/8 in L3, √(4r²−D²) in L3(ii));
+  - its lower bound uses |y_i − p| ≤ 2r;
+  - the factor |y_0 − p| cancels in D′/Δ′.
+
+## 7. Issues found (false as written / corrections) and dependencies
+
+1. **L3(a) is false as written for q = 1.** The Δ-hypothesis is vacuous there, and both bounds drop below I_τ = 1/τ when Δ is large.
+   Corrected statement: assume q ≥ 2 (equivalently Δ ≤ min(D, 2r)). The task's paraphrase of [AN] Lemma 2 likewise drops [AN]'s
+   proviso D ≥ Δ > 0.
+2. **L3 constants are not sharp (not an error).** The claimed (2.6/τ²)(50πr²/Δ²)^κ and (2.6/τ²)(17πD²/Δ²)^κ follow from the proved
+   (2/τ²)(32r²/Δ²)^κ and (2/τ²)(√65·D²/Δ²)^κ. Likewise L3(b) holds with (2n/τ²)[65^{1/4}diam K·e^{nG(δ)}/(τδ)]^{2κ}.
+3. **L4(2) exponent is not sharp (not an error).** It can be lowered to (1+|a|)/(1−|a|) = 1/τ_a. For a = 0 the bound is attained.
+4. **L1(b): a superfluous hypothesis.** φ(S∖{p}) ⊂ ℝ is not needed for the inequality, only for applying the real Key Lemma. The
+   general principle is: y_0 farthest from p ⟹ I_τ(y) ≤ I_τ(φ(y)).
+5. **L5 conventions.** For q = 1 the formula needs the empty composition, f(0) = 1. The boundedness question is answered "unbounded".
+   This rests on the cited computer-assisted bound of Hauke (per-digit factor ≥ min{P(−0.19), P(0.3)} ≈ 1.13, from the proof of
+   (54) in arXiv:2111.12974, and min_N P_N(φ) = P_1(φ), Thm 2(ii) there). The reduction from it is proved here (Lemma Z,
+   Proposition 5.1). An alternative route uses GKN 2019 (Lemma 2.2, Lemmas 4.1–4.2 and the proof of Lemma 2.3) together with
+   Hauke's min_N P_N = P_1, with ineffective constants.
+6. **Cited, not re-proved.**
+   - [AN] Lemma 2, the real Key Lemma (as permitted).
+   - Carleson–Totik (Acta Sci. Math. 70 (2004), pp. 562–563, as cited by [AN]) for "uniformly perfect E ⊂ ℝ ⟹ G_E(δ) = O(δ^β)".
+     It is used only for the uniformly-perfect-Cantor part of L3(b), via the Möbius transfer Lemma H, which is proved here.
+   - Hauke / GKN / Mestel–Verschueren for L5's unboundedness and its polynomial upper bound.
+
+   Everything else (R1, R2 in ℂ, L1, L2, Lemma G for arcs, L3, L4, the L5 identity, Lemma Z, Proposition 5.1) is proved above.
+7. **No comparison with the written proof.** This task forbids reading `constructor_A.md`, so the comparison step of the blind
+   reconstruction protocol is left to the coordinator. The verdicts above are on the claims as stated in `blind_statements.md`.

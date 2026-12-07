@@ -122,3 +122,11 @@ configurations $(x_k,\dots,x_{n-1},x)$ produced by $\tau$-Leja sequences on $K$ 
 | C4 | (CKL) in the AN form (separation from $y_0$ only) fails in $\mathbb C$: golden rotation $y_0=0$, $y_j=e^{2\pi i(j-1)\varphi}$ has $D/\Delta=1$ and $I_1=\min_{\text{compositions of }q-1}\prod P_{\ell_i}$ (Sudler products) $\approx q^{0.92}$ | identity [proved], growth [numerical, exact DP to $q=2\cdot10^4$]; `constructor_A.md` Prop. 7.4, §6.3 |
 | C5 | (P) for finite unions of $\ge2$ disjoint discs, analytic curves, $\tau$-Leja on $\overline{\mathbb D}$ ($\tau<1$) | open; reduced to refined missing lemmas ML-2C, ML-curve, ML-disc (`constructor_A.md` §7) |
 | C6 | Missing lemma CKL$_{\rm sep}$: mutual $\Delta$-separation of $y_0,\dots,y_{q-1}$ and $\lvert y_j-y_0\rvert\le D$ $\Rightarrow$ $I_\tau\le C_\tau(D/\Delta)^{A_\tau}$; it implies (P) for every regular $K\subset\mathbb C$ | implication [proved]; lemma [proved] on lines and circles; open in general; [numerical] evidence for it (`constructor_A.md` §6.4, §7) |
+
+## Fixes after the hostile audit (2026-12-07 11:49 PT)
+- F6: ledger C2 — the polynomial bound (AN form, exponent 2κ) is for τ-Leja sequences on regular compact subsets of a circle, not for every regular
+  compact K ⊂ ℂ (which is the open problem (P), reduced to CKL_sep).
+- F1: Proposition 4.1 requires q ≥ 2. F2: uniformly perfect ⇒ Hölder Green function: Carleson–Totik 2004, Thm 1.7 and pp. 562–563 (valid in ℂ).
+- F3: Pouchol citations: arXiv:2607.01836v2, Lemma 1.1, Remark 1.1 (unrefereed; conditional). F4: Proposition 7.2 up to (A, C) ↦ (3A, 9^A C).
+- F5: Proposition 7.4 proves the Sudler identity; the failure of the AN-form complex Key Lemma (growth I_1 ≈ q^{0.9}) is [numerical].
+

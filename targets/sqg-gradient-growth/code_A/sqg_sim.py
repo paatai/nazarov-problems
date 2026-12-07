@@ -41,7 +41,8 @@ def datum(name, N):
     return th / amp
 
 
-def run(name, M, N, smax, cfl=0.4, verbose=True):
+def run(name, M, N, smax, cfl=0.4, verbose=True, diag=False):
+    """Returns (Rmax, s at Rmax, coarse history[, max relative spectral tail |theta_k|, 0.8 N/3 < |k|, up to the time of Rmax])."""
     KX, KY, K, Kinv, mask = setup(N)
     th0 = M * datum(name, N)
     th_hat = np.fft.rfft2(th0) * mask
@@ -60,6 +61,7 @@ def run(name, M, N, smax, cfl=0.4, verbose=True):
     nl, G0, umax = nonlin(th_hat)
     hist = [(0.0, 1.0)]
     Rmax, tR = 1.0, 0.0
+    tails = []
     step = 0
     while t < tmax:
         h = min(cfl * dx / max(umax, 1e-12), tmax - t, 0.5 / M)
@@ -77,10 +79,15 @@ def run(name, M, N, smax, cfl=0.4, verbose=True):
             Rmax, tR = R, t
         if step % 50 == 0:
             hist.append((M * t, R))
+            spec = np.abs(th_hat)
+            tail = spec[(K > 0.8 * N / 3) & mask].max() / spec.max()
+            tails.append((t, tail))
             if verbose:
-                spec = np.abs(th_hat)
-                tail = spec[(K > 0.8 * N / 3) & mask].max() / spec.max()
                 print("s=%7.3f  R=%.4f  Rmax=%.4f  tail=%.2e" % (M * t, R, Rmax, tail), flush=True)
+    if diag:
+        before = [tl for (tt, tl) in tails if tt <= tR]
+        after = [tl for (tt, tl) in tails if tt > tR][:1]
+        return Rmax, M * tR, hist, max(before + after + [0.0])
     return Rmax, M * tR, hist
 
 

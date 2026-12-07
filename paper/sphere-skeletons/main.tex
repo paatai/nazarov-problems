@@ -387,7 +387,187 @@ We expect that Conjecture~\ref{conj:P} can be proved by computing the first vari
 
 \section{Proof of the structure theorem}\label{sec:structure}
 
+\subsection{Basins}
+The following lemma is~\cite[Proposition~1]{HPZ21}; we include the proof, which is the Liouville argument of~\cite[Section~2]{HPZ21}, because we also need the parametrisation of the basin.
+
+\begin{lemma}\label{lem:basin}
+Let $A$ be any configuration and $a_i\in A$, and let $\Phi_t$ be the flow of $X_A$. Let $D_i$ be the disc of Lemma~\ref{lem:trap}. The map $\psi(q,t)=\Phi_{-t}(q)$ is a homeomorphism of $\partial D_i\times[0,\infty)$ onto $B(a_i)\setminus\intr D_i$. The basin $B(a_i)$ is open, homeomorphic to $\R^2$, and has area $4\pi/N$.
+\end{lemma}
+
+\begin{proof}
+For $q\in\partial D_i$ the backward gradient curve stays in the compact set $\{U_A\ge U_A(q)\}$, which is disjoint from $A$, so $\Phi_{-t}(q)$ is defined for all $t\ge0$. By Lemma~\ref{lem:trap}(a), a gradient curve reaches $a_i$ if and only if it meets $D_i$, and it meets $\partial D_i$ at most once; hence $\psi$ is a bijection onto $B(a_i)\setminus\intr D_i$. For small $\eta>0$, $\psi$ extends to an injective smooth map on $\partial D_i\times(-\eta,\infty)$ with values in $B(a_i)$. Its partial derivatives are $\partial_t\psi=-X_A(\psi)$ and $\partial_q\psi=D\Phi_{-t}(\tau_q)$, where $\tau_q$ is the unit tangent of $\partial D_i$; since $D\Phi_{-t}$ maps the independent pair $(\tau_q,X_A(q))$ to $(\partial_q\psi,X_A(\psi))$, the extension is an immersion. By invariance of domain it is a homeomorphism onto an open set. Hence $B(a_i)=\intr D_i\cup\psi(\partial D_i\times(-\eta,\infty))$ is open. In the chart of Lemma~\ref{lem:trap} with $a_i=0$ and $D_i=\{|z|\le r_0\}$, define $H:B(a_i)\to\R^2$ by $H(z)=z$ on $D_i$ and $H(\psi(r_0e^{i\phi},t))=(r_0+t)e^{i\phi}$. The two definitions agree on $\partial D_i$, $H$ is a bijection, and $H$ and $H^{-1}$ are continuous by the pasting lemma, applied to the closed sets $D_i$ and $B(a_i)\setminus\intr D_i$ of $B(a_i)$ and to $\{|w|\le r_0\}$ and $\{|w|\ge r_0\}$. So $B(a_i)$ is homeomorphic to $\R^2$.
+
+For the area, note that $\operatorname{div}_SX_A=-\Delta_SU_A=N/2$ on $S^2\setminus A$ (Lemma~\ref{lem:formulas}(b)), so by Liouville's formula the Jacobian determinant of $\Phi_{-t}$ is $e^{-Nt/2}$. The area element of $\psi$ at $(q,t)$ is therefore $e^{-Nt/2}|\ip{X_A(q)}{\nu(q)}|=e^{-Nt/2}\partial_\nu U_A(q)$, where $\nu$ is the outer unit normal of $D_i$ and $\partial_\nu U_A>0$ on $\partial D_i$ by Lemma~\ref{lem:trap}(a). Hence
+\[
+\Area(B(a_i)\setminus\intr D_i)=\int_{\partial D_i}\int_0^\infty e^{-Nt/2}\,dt\,\partial_\nu U_A\,d\ell=\frac2N\int_{\partial D_i}\partial_\nu U_A\,d\ell .
+\]
+Let $D_\eps\subset D_i$ be the geodesic disc of radius $\eps$ centred at $a_i$. Green's formula on $D_i\setminus D_\eps$ and $\Delta_SU_A=-N/2$ give
+\[
+-\frac N2\Area(D_i\setminus D_\eps)=\int_{\partial D_i}\partial_\nu U_A\,d\ell-\int_{\partial D_\eps}\partial_{\nu}U_A\,d\ell,
+\]
+with outer normals in both integrals. The flux $\partial_\nu U_A\,d\ell$ through a curve is conformally invariant, and in the chart $U_A=\log|z|+h$, so the last integral tends to $2\pi$ as $\eps\to0$. Hence $\int_{\partial D_i}\partial_\nu U_A\,d\ell=2\pi-\frac N2\Area(D_i)$ and $\Area(B(a_i))=\Area(D_i)+\frac2N(2\pi-\frac N2\Area(D_i))=\frac{4\pi}N$.
+\end{proof}
+
+\subsection{The skeleton as an embedded graph}
+From now on in this section, $N\ge2$ and $A$ is a Morse--Smale configuration; we write $U=U_A$ and $K=K_A$.
+
+\begin{lemma}\label{lem:MS}
+\begin{enumerate}
+\item[(M1)] Each descending separatrix $\delta_k(s)$ reaches a point $a_{j_k(s)}$ of $A$ in finite time.
+\item[(M2)] Each ascending separatrix $\sigma_k(s)$ converges, as $t\to-\infty$, to a local maximum $m_k(s)$.
+\item[(M3)] $S^2$ is the disjoint union of $B(a_1),\dots,B(a_N)$ and $K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(M1) Otherwise, by Lemma~\ref{lem:limits}(b), $\delta_k(s)$ converges to a saddle as $t\to+\infty$ and is a saddle connection. (M2) By Lemma~\ref{lem:limits}(a), $\sigma_k(s)$ converges to a critical point as $t\to-\infty$; if it were a saddle, $\sigma_k(s)$ would be a saddle connection. (M3) A point of $A$ lies in its basin; a local maximum or a saddle lies in $K$. Any other point $x$ lies, by Lemma~\ref{lem:limits}(b), either in a basin or on an ascending separatrix, that is, in $K$. Distinct basins are disjoint because a gradient curve reaches at most one point, and $K$ is disjoint from the basins because its points are critical or converge to saddles.
+\end{proof}
+
+\begin{lemma}\label{lem:sides}
+Let $s$ be a saddle.
+\begin{enumerate}
+\item[(a)] There is a neighbourhood $N_s$ of $s$ such that $N_s\cap K=N_s\cap e_s$, this set is an arc through $s$ that cuts $N_s$ into two components, and these components are contained in $B(a_{j_1(s)})$ and in $B(a_{j_2(s)})$, respectively.
+\item[(b)] Every point $q\in e_s$ has a neighbourhood $N_q$ homeomorphic to a disc such that $N_q\cap K=N_q\cap e_s$ is an arc that cuts $N_q$ into two components, one contained in $B(a_{j_1(s)})$ and the other in $B(a_{j_2(s)})$.
+\end{enumerate}
+In particular, the faces of $K$ on the two sides of $e_s$ are $B(a_{j_1(s)})$ and $B(a_{j_2(s)})$, and every point of $e_s$ lies on the boundary of both.
+\end{lemma}
+
+\begin{proof}
+(a) By the Hartman--Grobman theorem~\cite[Chapter~2]{PdM82} there is a homeomorphism $H$ from a neighbourhood of $s$ onto $(-1,1)^2$ with $H(s)=0$ that maps orbits of $Y_A$ onto orbits of the linear flow $\dot x=x$, $\dot y=-y$, preserving time orientation. It maps the local unstable and stable curves of $s$ onto the axes, and we may assume that $H(\delta_1(s))$ contains $(0,1)\times\{0\}$. The point $q_1=H^{-1}(\frac12,0)$ lies on $\delta_1(s)$, which reaches $a_{j_1(s)}$ by (M1). By continuous dependence on initial conditions and Lemma~\ref{lem:trap}(a), all points near $q_1$ reach $a_{j_1(s)}$; choose $\eps\in(0,1)$ with $H^{-1}(\{\frac12\}\times(-\eps,\eps))\subset B(a_{j_1(s)})$. For $0<x_0<\frac12$ and $|y_0|<\eps$ the linear orbit through $(x_0,y_0)$ reaches $\{x=\frac12\}$ at height $2x_0y_0$ without leaving the square, so $H^{-1}(x_0,y_0)\in B(a_{j_1(s)})$, because basins are unions of orbits. Similarly $H^{-1}((-\frac12,0)\times(-\eps,\eps))\subset B(a_{j_2(s)})$. Let $N_s=H^{-1}((-\frac12,\frac12)\times(-\eps,\eps))$. Its points off the arc $H^{-1}(\{0\}\times(-\eps,\eps))$ lie in basins, hence not in $K$ by (M3), and the points of this arc lie on the stable curve of $s$, which is contained in $e_s$.
+
+(b) For $q\in\sigma_k(s)$ choose $T>0$ such that $\Phi_T(q)$ lies on the arc $N_s\cap e_s$, where $\Phi_t$ is the flow of $X_A$. Then $\Phi_T$ is a homeomorphism from a disc neighbourhood $N_q$ of $q$ onto a neighbourhood of $\Phi_T(q)$ inside $N_s$, and it preserves $K$ and each basin, since these are unions of orbits. So (b) follows from (a).
+\end{proof}
+
+\begin{lemma}\label{lem:graph}
+\begin{enumerate}
+\item[(a)] For each saddle $s$, $\overline{e_s}=e_s\cup\{m_1(s),m_2(s)\}$ is an arc if $m_1(s)\ne m_2(s)$ and a Jordan curve if $m_1(s)=m_2(s)$, and $e_s$ is a smooth open arc. Distinct edges are disjoint and contain no local maximum. Hence $K$ is a multigraph embedded in $S^2$ with $M$ vertices and $S$ edges.
+\item[(b)] Every local maximum is a vertex of degree at least $1$.
+\item[(c)] Similarly, $\overline{\delta(s)}=\delta(s)\cup\{a_{j_1(s)},a_{j_2(s)}\}$ is an arc or a Jordan curve, and $G_A$ is a multigraph embedded in $S^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Along $\sigma_k(s)$ the function $U$ is strictly monotone, so $U$ maps $\sigma_k(s)\cup\{s,m_k(s)\}$ continuously and bijectively onto $[U(s),U(m_k(s))]$; as the domain is compact, this is a homeomorphism, and $\sigma_k(s)\cup\{s,m_k(s)\}$ is an arc. The two arcs for $k=1,2$ meet only at $s$, and at $m_1(s)$ if $m_1(s)=m_2(s)$, because distinct gradient curves are disjoint. So $\overline{e_s}$ is an arc or a Jordan curve. By Lemma~\ref{lem:limits}(c) and since gradient curves are smooth, $e_s$ is a smooth open arc. Distinct saddles have disjoint separatrices, and critical points do not lie on gradient curves.
+
+(b) Suppose that no ascending separatrix starts at the local maximum $m$. By Lemma~\ref{lem:Y}, $m$ is a hyperbolic source of $Y_A$; choose a small closed disc $N_m$ centred at $m$ such that every point of $N_m\setminus\{m\}$ converges to $m$ as $t\to-\infty$ and $N_m$ contains no other critical point and no point of $A$. Then $N_m\setminus\{m\}$ contains no point of $K$: a point of $\sigma_k(s)$ in it would converge to $m$ as $t\to-\infty$, so $\sigma_k(s)$ would start at $m$. Hence the connected set $N_m\setminus\{m\}$ lies in a single basin $B(a_i)$ by (M3). Let $\gamma\subset N_m\setminus\{m\}$ be a circle around $m$. Since $B(a_i)$ is homeomorphic to $\R^2$ (Lemma~\ref{lem:basin}), $\gamma$ bounds a closed disc in $B(a_i)$, whose interior is a component of $S^2\setminus\gamma$. But one component of $S^2\setminus\gamma$ contains $m\notin B(a_i)$, and the other contains the points $a_k$, $k\ne i$ (here $N\ge2$ is used), which are not in $B(a_i)$. This is a contradiction.
+
+(c) The same argument as in (a) applies, with $U$ mapping $\delta_k(s)\cup\{s,a_{j_k(s)}\}$ onto $[-\infty,U(s)]$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:structure}}
+
+\emph{(a)} By Lemma~\ref{lem:Y}, $Y_A$ has $N$ sinks, $M$ sources and $S$ saddles, all hyperbolic, with indices $+1$, $+1$ and $-1$. The Poincar\'e--Hopf theorem gives $N+M-S=\chi(S^2)=2$. Only the nondegeneracy of the critical points was used.
+
+\emph{(b)} By Lemma~\ref{lem:graph}, $K$ is a multigraph embedded in $S^2$ with $M$ vertices and $S$ edges. By (M3), $S^2\setminus K$ is the disjoint union of the basins, which are open and connected by Lemma~\ref{lem:basin}; hence the faces of $K$ are exactly the basins, and each is homeomorphic to an open disc. The boundary of a basin is disjoint from all basins, since these are open and disjoint, so $\partial B(a_i)\subset K$. Conversely, every point of an edge lies on the boundary of a basin by Lemma~\ref{lem:sides}, and every vertex is an endpoint of an edge by Lemma~\ref{lem:graph}(b); as boundaries are closed, $K=\bigcup_i\partial B(a_i)$. Each $\partial B(a_i)$ is connected by (P2). Suppose that $K=K_1\cup K_2$ with $K_1,K_2$ disjoint, nonempty and closed. Each $\partial B(a_i)$ lies in $K_1$ or in $K_2$, and both cases occur. Let $V_1$ be the union of the closures $\overline{B(a_i)}=B(a_i)\cup\partial B(a_i)$ with $\partial B(a_i)\subset K_1$, together with $K_1$, and define $V_2$ in the same way. Then $V_1$ and $V_2$ are closed, nonempty and cover $S^2$; they are disjoint, because basins are disjoint, $K_1\cap K_2=\emptyset$, and a basin $B(a_i)$ with $\partial B(a_i)\subset K_1$ does not meet $K\supset K_2$. This contradicts the connectedness of $S^2$. Hence $K$ is connected.
+
+For the duality, $B(a_i)\cap A=\{a_i\}$. By (M1), $\delta_k(s)\subset B(a_{j_k(s)})$, so $\delta(s)\cap K=\{s\}$, where $\delta(s)$ crosses $e_s$ transversally by Lemma~\ref{lem:limits}(c). The faces on the two sides of $e_s$ are given by Lemma~\ref{lem:sides}.
+
+\emph{(c)} This is Lemma~\ref{lem:basin}.
+
+\emph{(d)} By Lemma~\ref{lem:cutedge}, applied to the connected graph $K$ and its smooth edge $e_s$, the edge $e_s$ is an isthmus if and only if the faces on its two sides coincide, and by Lemma~\ref{lem:sides} these faces are $B(a_{j_1(s)})$ and $B(a_{j_2(s)})$.
+
+Let now $s\ne t$ be saddles that are not loop saddles; then $K-e_s$ and $K-e_t$ are connected, where $K-e$ denotes the graph obtained by deleting the edge $e$ and keeping its endpoints.
+
+Suppose first that $\{j_1(s),j_2(s)\}=\{j_1(t),j_2(t)\}=\{i,i'\}$ with $i\ne i'$. By Lemma~\ref{lem:graph}(c), $\overline{\delta(s)}$ and $\overline{\delta(t)}$ are arcs from $a_i$ to $a_{i'}$ which meet only at their endpoints, so $Z=\overline{\delta(s)}\cup\overline{\delta(t)}$ is a Jordan curve, and $Z\cap K=\{s,t\}$. By Lemma~\ref{lem:limits}(c), $\delta(s)$ is a smooth arc through $s$ crossed transversally by $e_s$, so the points of $\sigma_1(s)$ and of $\sigma_2(s)$ close to $s$ lie in different components of $\Delta\setminus\delta(s)$ for a small disc $\Delta$ centred at $s$, hence in different components of $S^2\setminus Z$ by (P1). The sets $\sigma_k(s)\cup\{m_k(s)\}$ are connected and disjoint from $Z$, so $m_1(s)$ and $m_2(s)$ lie in different components of $S^2\setminus Z$. The point set of $K-e_s-e_t$ is disjoint from $Z$ and contains $m_1(s)$ and $m_2(s)$, so $K-e_s-e_t$ is disconnected.
+
+Conversely, suppose that $K-e_s-e_t$ is disconnected, so that $e_t$ is an isthmus of the connected graph $K-e_s$. The faces of $K-e_s$ are the components of $(S^2\setminus K)\cup e_s$. The set $F=B(a_{j_1(s)})\cup e_s\cup B(a_{j_2(s)})$ is open by Lemma~\ref{lem:sides}(b) and connected, so the faces of $K-e_s$ are $F$ and the basins $B(a_c)$ with $c\notin\{j_1(s),j_2(s)\}$. The faces of $K-e_s$ on the two sides of $e_t$ are the faces containing $B(a_{j_1(t)})$ and $B(a_{j_2(t)})$, and by Lemma~\ref{lem:cutedge} they coincide. As $j_1(t)\ne j_2(t)$, both basins must lie in $F$, that is, $\{j_1(t),j_2(t)\}=\{j_1(s),j_2(s)\}$.
+
+\emph{(e)} Since $\deg m=1$, exactly one ascending separatrix of $s$ starts at $m$; call it $\sigma$, and let $\sigma'$ be the other one, which starts at a vertex $m'\ne m$. Deleting $e_s$ leaves $\{m\}$ as a component, so $e_s$ is an isthmus, and by (d) $j_1(s)=j_2(s)=:i$. The set $J=\delta(s)\cup\{a_i\}$ is a Jordan curve by Lemma~\ref{lem:graph}(c), and $J\cap K=\{s\}$. As in the proof of (d), $\sigma$ and $\sigma'$ lie in different components of $S^2\setminus J$; let $D$ be the one containing $\sigma\cup\{m\}$. Since $K$ is connected and $e_s$ is an isthmus, $K-e_s$ has exactly two components, $\{m\}$ and a connected set $K''\ni m'$. As $K''\cap J=\emptyset$ and $m'\notin\overline D$, we get $K''\cap D=\emptyset$, hence $D\cap K=\sigma\cup\{m\}$.
+
+The multigraph $\Gamma=J\cup\sigma\cup\{m\}$, with vertices $s,a_i,m$ and edges $\delta_1(s),\delta_2(s),\sigma$, is connected and embedded in $S^2$, so by Euler's formula (P3) it has $1+1-3+3=2$ faces. One of them is the component $S^2\setminus\overline D$ of $S^2\setminus J$, so the other is $D\setminus(\sigma\cup\{m\})$, which is therefore connected. It is disjoint from $K$, so it lies in one basin, and by Lemma~\ref{lem:sides}(a) its points close to $s$ lie in $B(a_{j_1(s)})\cup B(a_{j_2(s)})=B(a_i)$. Hence $D\setminus(\sigma\cup\{m\})\subset B(a_i)$. A point $a_k\in D$ would lie in $B(a_i)$, so $k=i$; but $a_i\in J$. Thus $D\cap A=\emptyset$.
+
+For the area, choose a chart with $a_i=0$, and for small $\eps>0$ let $D_\eps=\{|z|\le\eps\}\subset D_i$, with $D_i$ as in Lemma~\ref{lem:trap}. The final arcs of $\delta_1(s)$ and $\delta_2(s)$ in $D_\eps$ are gradient curves arriving at $0$ in two distinct directions (Lemma~\ref{lem:trap}(b)), and they cut $D_\eps\setminus\{0\}$ into two open sectors, each a union of final arcs of gradient curves. By (P1), applied at a point of $\delta_1(s)$, the two sectors lie in different components of $S^2\setminus J$; so exactly one of them, $\Sigma_\eps$, lies in $D$, and $D\cap D_\eps=\Sigma_\eps$. The directions of arrival of the gradient curves in $\Sigma_\eps$ form an open arc of the circle of directions, independent of $\eps$, between the directions of $\delta_1(s)$ and $\delta_2(s)$; its length is the angle $\theta\in(0,2\pi)$ of the statement. The domain $\Omega_\eps=D\setminus D_\eps$ is bounded by the piecewise smooth Jordan curve formed by $J\setminus\intr D_\eps$, which is smooth through $s$ by Lemma~\ref{lem:limits}(c), and the arc $C_\eps=\partial D_\eps\cap\overline{\Sigma_\eps}$. The function $U$ is smooth on $\overline{\Omega_\eps}$, since $\overline{D}\cap A=\{a_i\}$. On $J\setminus\{s,a_i\}$ the gradient of $U$ is tangent to $J$, so the flux of $\nabla U$ through $J\setminus\intr D_\eps$ vanishes. On $C_\eps$ the outer normal of $\Omega_\eps$ points towards $0$, and by the conformal invariance of the flux and $U=\log|z|+h$ the flux through $C_\eps$ equals $-\int_{C_\eps}(\eps^{-1}+O(1))\eps\,d\phi=-\theta_\eps+O(\eps)$, where $\theta_\eps$ is the angular length of $C_\eps$. The endpoints of $C_\eps$ are the points where $\delta_1(s)$ and $\delta_2(s)$ cross $\partial D_\eps$, whose arguments converge to the directions of arrival; hence $\theta_\eps\to\theta$. Green's formula and $\Delta_SU=-N/2$ give $-\frac N2\Area(\Omega_\eps)=-\theta_\eps+O(\eps)$, and letting $\eps\to0$ we get $\Area(D)=2\theta/N$.
+
+\emph{(f)} Let $C=\overline{e_s}=e_s\cup\{m\}$, a Jordan curve, and let $\Omega$ be a component of $S^2\setminus C$. Since $C$ consists of two gradient curves and two critical points, $\Omega$ is invariant under the flow $\Phi_t$ of $X_A$. Suppose that $\Omega\cap A=\emptyset$. Then $\overline\Omega\cap A=\emptyset$, as $C\cap A=\emptyset$, so $X_A$ is smooth on the compact set $\overline\Omega$ and $\Phi_t$ is defined on $\Omega$ for all $t\ge0$. It maps $\Omega$ injectively into $\Omega$, and by Liouville's formula and $\operatorname{div}_SX_A=N/2$ it multiplies areas by $e^{Nt/2}$. Hence $\Area(\Omega)\ge\Area(\Phi_t(\Omega))=e^{Nt/2}\Area(\Omega)$ for all $t>0$, which is impossible since $0<\Area(\Omega)<\infty$. So both components of $S^2\setminus C$ contain points of $A$.
+
+If $\deg m=2$, both ends of edges at $m$ belong to the loop $e_s$, so every other edge has both endpoints different from $m$. Then $C$ and the union of the other vertices and closed edges are disjoint closed sets whose union is $K$; as $K$ is connected and every vertex has degree at least $1$, there are no other vertices or edges. So $K=C$, $M=S=1$, and $N=S-M+2=2$ by (a).
+
+If $\deg m=3$, the third end at $m$ belongs to an edge $e_t$, $t\ne s$, which is not a loop. A cycle through $e_t$ would pass through $m$ and use a second end at $m$ belonging to an edge different from $e_t$ and joining $m$ to another vertex; the only other ends at $m$ belong to the loop $e_s$. Hence $e_t$ lies on no cycle and is an isthmus. \qed
+
 \section{Critical points}\label{sec:crit}
+
+Throughout this section $N\ge2$, $A$ is a configuration written in a stereographic chart, and $p$, $R$ and $f(z)=\overline{R(z)}$ are as in~\eqref{eq:pR} and Theorem~\ref{thm:crit}. For a rational map $r$ we write $r^*(w)=\overline{r(\bar w)}$, which is rational of the same degree; the local degree of $r^*$ at $w$ equals that of $r$ at $\bar w$.
+
+\begin{lemma}\label{lem:fixed}
+\begin{enumerate}
+\item[(a)] The polynomials $p'$ and $Np-zp'$ have no common zero, and $R$ is a rational map of degree $N-1$.
+\item[(b)] A point $z\in\C\setminus A$ is a critical point of $U_A$ if and only if $\bar z=R(z)$. No point $z\in A\cap\C$ satisfies $\bar z=R(z)$.
+\item[(c)] If $\infty\in A$, then $R(\infty)=0$. If $\infty\notin A$, then $R(\infty)=\infty$ if and only if $\sum_ia_i=0$, if and only if $\infty$ is a critical point of $U_A$.
+\end{enumerate}
+Consequently the critical points of $U_A$ are exactly the fixed points of $f$ in $\Chat$; this is Theorem~\ref{thm:crit}(a).
+\end{lemma}
+
+\begin{proof}
+(a) At a common zero $z_0$ we would have $p'(z_0)=0$ and $Np(z_0)=z_0p'(z_0)=0$, so $z_0$ would be a multiple zero of $p$; but the zeros of $p$ are distinct. Write $p(z)=\sum_kc_kz^k$. If $\infty\notin A$, then $\deg p'=N-1$ and $Np-zp'=\sum_{k<N}(N-k)c_kz^k$ has degree at most $N-1$. If $\infty\in A$, then $\deg p=N-1$, $\deg p'=N-2$, and $Np-zp'$ has leading term $z^{N-1}$. In both cases $\deg R=N-1$, and in the second case $R(\infty)=0$.
+
+(b) By~\eqref{eq:dU}, $z\in\C\setminus A$ is critical if and only if $p'(z)(1+|z|^2)=N\bar zp(z)$, that is, $p'(z)=\bar z\,(Np(z)-zp'(z))$. If $Np(z)-zp'(z)=0$ at such a point, then $p'(z)=0$ and hence $p(z)=0$, which is impossible for $z\notin A$. So $z$ is critical if and only if $\bar z=R(z)$. If $a_i\in A\cap\C$, then $p(a_i)=0\ne p'(a_i)$, so $R(a_i)=-1/a_i$ (to be read as $\infty$ if $a_i=0$), and $\overline{a_i}=-1/a_i$ is impossible.
+
+(c) The first claim was shown in (a). If $\infty\notin A$, then $R(\infty)=\infty$ if and only if $\deg(Np-zp')<N-1$, that is, $c_{N-1}=-\sum_ia_i=0$. In the chart $w=1/z$, Lemma~\ref{lem:formulas}(a) gives $U_A=\sum_i\log|1-a_iw|-\frac N2\log(1+|w|^2)+C$, so $2\partial_wU_A(0)=-\sum_ia_i$.
+
+Finally, the fixed points of $f$ in $\C\setminus A$ are the critical points there by (b); the points of $A\cap\C$ are not fixed by (b); a pole $z\in\C$ of $R$ is not fixed since $f(z)=\infty$; and $\infty$ is fixed if and only if $R(\infty)=\infty$, which by (c) happens if and only if $\infty\notin A$ and $\infty$ is critical.
+\end{proof}
+
+\begin{lemma}\label{lem:hess}
+Let $z_0\in\C$ be a critical point of $U_A$ and let $\Hess U_A$ be the Euclidean Hessian in the chart. Then
+\[
+\det\Hess U_A(z_0)=\varphi_0^2\big(1-|R'(z_0)|^2\big),\qquad \operatorname{tr}\Hess U_A(z_0)=-2\varphi_0,\qquad \varphi_0=\frac{N}{(1+|z_0|^2)^2}.
+\]
+Consequently $z_0$ is nondegenerate if and only if $|R'(z_0)|\ne1$, and a nondegenerate $z_0$ is a local maximum if $|R'(z_0)|<1$ and a saddle if $|R'(z_0)|>1$; this is Theorem~\ref{thm:crit}(b).
+\end{lemma}
+
+\begin{proof}
+From $R(Np-zp')=p'$ we get $NRp=p'(1+zR)$. Since $R(z_0)=\bar z_0$, we have $1+z_0R(z_0)=1+|z_0|^2\ne0$, so near $z_0$ we may write $p'/p=NR/(1+zR)$, and~\eqref{eq:dU} becomes
+\[
+F:=2\partial_zU_A=\frac{NR}{1+zR}-\frac{N\bar z}{1+z\bar z}=\varphi\,(R-\bar z),\qquad \varphi=\frac{N}{(1+zR)(1+|z|^2)} .
+\]
+At $z_0$ we have $R-\bar z=0$ and $\varphi(z_0)=\varphi_0$, so $\partial_zF(z_0)=\varphi_0R'(z_0)$ and $\partial_{\bar z}F(z_0)=-\varphi_0$. On the other hand $F=U_x-iU_y$ with $U=U_A$, so $2\partial_{\bar z}F=U_{xx}+U_{yy}$ and $2\partial_zF=U_{xx}-U_{yy}-2iU_{xy}$. Hence $\operatorname{tr}\Hess U_A(z_0)=2\partial_{\bar z}F(z_0)=-2\varphi_0$ and
+\[
+\det\Hess U_A=U_{xx}U_{yy}-U_{xy}^2=\tfrac14\big((U_{xx}+U_{yy})^2-|U_{xx}-U_{yy}-2iU_{xy}|^2\big)=|\partial_{\bar z}F|^2-|\partial_zF|^2
+\]
+at $z_0$, which gives the formula. At a critical point the Euclidean and the spherical Hessian differ by a positive factor, so the classification follows from Lemma~\ref{lem:formulas}(c): with negative trace, the determinant is positive at a local maximum and negative at a saddle.
+\end{proof}
+
+\begin{remark}\label{rem:degmax}
+The hypothesis of nondegeneracy in the last statement cannot be dropped. For $A=\{1/\sqrt3,-1/\sqrt3,i,-i\}$ we have $p(z)=z^4+\frac23z^2-\frac13$ and $R(z)=(3z^3+z)/(z^2-1)$, so $R(0)=0$ and $R'(0)=-1$. Expanding $\log|p|=\log\frac13+\Re\log(1-2z^2-3z^4)$ and $-2\log(1+|z|^2)$, one finds, with $z=x+iy$,
+\[
+U_A(z)-U_A(0)=-4x^2+32x^2y^2-4x^4-4y^4+O(|z|^6),
+\]
+and only even terms occur because $U_A(-z)=U_A(z)$. For $|y|\le\frac14$ the first two terms are at most $-2x^2$, so $U_A(z)-U_A(0)\le-x^2-2y^4<0$ for small $z\ne0$. Thus $0$ is a strict local maximum which is degenerate and satisfies $|R'(0)|=1$.
+\end{remark}
+
+\begin{lemma}\label{lem:fatou}
+Let $r$ be a rational map of degree $n\ge2$. Then there are at most $2n-2$ points $z\in\C$ with $r(z)=\bar z$ and $|r'(z)|<1$.
+\end{lemma}
+
+\begin{proof}
+Let $z_1,\dots,z_k\in\C$ be distinct points with $r(z_j)=\bar z_j$ and $|r'(z_j)|<1$, and let $g(z)=\overline{r(z)}$, so that $g(z_j)=z_j$. The map $Q=g\circ g=r^*\circ r$ is rational of degree $n^2\ge4$. It fixes each $z_j$, with multiplier $Q'(z_j)=(r^*)'(\bar z_j)\,r'(z_j)=\overline{r'(z_j)}\,r'(z_j)=|r'(z_j)|^2<1$, so each $z_j$ is an attracting fixed point of $Q$. Let $\mathcal A_j$ be its immediate basin, the component containing $z_j$ of the open set of points whose $Q$-orbits converge to $z_j$. The sets $\mathcal A_j$ are pairwise disjoint. By Fatou's theorem~\cite[Theorem~8.6]{Mil06}, each $\mathcal A_j$ contains a critical point of $Q$. Since $g$ is continuous and commutes with $Q$, it maps the basin of $z_j$ into the basin of $g(z_j)=z_j$; as $g(\mathcal A_j)$ is connected and contains $z_j$, we get $g(\mathcal A_j)\subset\mathcal A_j$. By the multiplicativity of local degrees, $c$ is a critical point of $Q=r^*\circ r$ if and only if $c$ is a critical point of $r$ or $r(c)$ is a critical point of $r^*$, that is, $g(c)=\overline{r(c)}$ is a critical point of $r$. Hence each $\mathcal A_j$ contains a critical point of $r$, either $c$ or $g(c)$. These critical points are distinct for distinct $j$, and $r$ has at most $2n-2$ critical points in $\Chat$ by the Riemann--Hurwitz formula. So $k\le2n-2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crit}(c), first part]
+Let $N\ge3$. Rotate so that $\infty$ is neither a point of $A$ nor a critical point of $U_A$. Then all nondegenerate local maxima $z_0$ lie in $\C\setminus A$ and satisfy $R(z_0)=\bar z_0$ and $|R'(z_0)|<1$ by Lemmas~\ref{lem:fixed} and~\ref{lem:hess}. Since $\deg R=N-1\ge2$, Lemma~\ref{lem:fatou} shows that there are at most $2(N-1)-2=2N-4$ of them. If all critical points are nondegenerate, then $M\le2N-4$, and $S=N+M-2\le3N-6$ and $M+S\le5N-10$ by Theorem~\ref{thm:structure}(a).
+\end{proof}
+
+The next lemma is the analogue for $U_A$ of~\cite[Theorem~3.1]{LSL15}; we use it to show that the Platonic configurations have no critical points besides the obvious ones.
+
+\begin{lemma}\label{lem:total}
+Let $N\ge3$. If $U_A$ has $k$ nondegenerate critical points and at least one further critical point, then $k+1\le5N-10$. In particular, if $U_A$ has $5N-10$ nondegenerate critical points, then it has no other critical points.
+\end{lemma}
+
+\begin{proof}
+The critical points are fixed points of $Q=f\circ f$, a rational map of degree $(N-1)^2\ge4$, so there are finitely many. Rotate so that $\infty$ is neither in $A$ nor critical. Then $R(\infty)$ is finite by Lemma~\ref{lem:fixed}(c), all poles of $R$ lie in $\C$, and, with $n=N-1$, the critical points are the zeros of $F(z)=R(z)-\bar z$ on $\C$ minus the poles. As a map of $\R^2$, $F$ has Jacobian determinant $|\partial_zF|^2-|\partial_{\bar z}F|^2=|R'|^2-1$, which does not vanish identically on any open set: otherwise $|R'|\equiv1$ there, $R'$ would be constant by the open mapping theorem, and $R$ would be affine, contradicting $\deg R\ge2$.
+
+Let $z_1,\dots,z_k$ be the nondegenerate critical points and $z_*$ a further critical point. Choose pairwise disjoint closed discs $\Delta_1,\dots,\Delta_k,\Delta_*$ centred at these points and free of poles, such that $F$ is a diffeomorphism of each $\Delta_j$ onto its image (Lemma~\ref{lem:hess} and the inverse function theorem); then $F(\Delta_j)\supset\{|w|<\eta\}$ for some $\eta>0$ and all $j\le k$. There are points of $\intr\Delta_*$ arbitrarily close to $z_*$ at which the Jacobian of $F$ does not vanish; near such points $F$ is a local diffeomorphism, so $F(\intr\Delta_*)$ contains a nonempty open set $B\subset\{|w|<\eta\}$. By Sard's theorem there is a regular value $w\in B$ of $F$. Then $F_w=F-w$ has at least $k+1$ zeros, one in each disc, and all of its zeros are regular.
+
+The zeros of $F_w$ are fixed points of the rational map $g_w\circ g_w$ of degree $n^2\ge4$, where $g_w(z)=\overline{R(z)-w}$, so they are finitely many, and they stay away from the poles of $R$ and from $\infty$, where $|F_w|\to\infty$. On a large circle $|z|=\rho$ we have $F_w(z)=-\bar z+O(1)$, so the winding number of $F_w$ along it is $-1$. Near a pole $z_p$ of $R$ of order $k_p$ we have $F_w(z)=c(z-z_p)^{-k_p}(1+o(1))$, so the winding number along a small circle around $z_p$ is $-k_p$, and $\sum_pk_p=n$. By the additivity of the winding number, the sum of the indices of the zeros of $F_w$ is $-1+\sum_pk_p=n-1$. The index of a regular zero $\zeta$ is the sign of the Jacobian, $\operatorname{sign}(|R'(\zeta)|^2-1)$. Hence $n_+-n_-=n-1$, where $n_+$ and $n_-$ are the numbers of zeros with $|R'|>1$ and $|R'|<1$. The zeros with $|R'|<1$ are points with $r(z)=\bar z$ and $|r'(z)|<1$ for the rational map $r=R-w$ of degree $n$, so $n_-\le2n-2$ by Lemma~\ref{lem:fatou}. Therefore $k+1\le n_++n_-=2n_-+n-1\le5n-5=5N-10$.
+\end{proof}
+
+\begin{remark}\label{rem:general}
+(a) Theorem~1.1 of~\cite{LSL15} states that for a rational function $r$ of degree $n\ge2$ the function $r(z)-\bar z$ has at most $3(n-1)$ zeros with $|r'|>1$ and at most $2(n-1)$ zeros with $|r'|\le1$. Applied to $r=R$ after the rotation in the proof of Lemma~\ref{lem:total}, together with Lemmas~\ref{lem:fixed} and~\ref{lem:hess}, it shows that for every configuration with $N\ge3$ there are at most $3N-6$ nondegenerate saddles, at most $2N-4$ critical points that are degenerate or nondegenerate local maxima, and at most $5N-10$ critical points in total.
+
+(b) Since the critical points are fixed points of $Q=f\circ f$, a rational map of degree $(N-1)^2$, there are at most $(N-1)^2+1$ of them for $N\ge3$; this bound is in~\cite[Proposition~4.1]{Kid99}. It equals $5N-10$ for $N=3,4$ and is weaker for $N\ge5$.
+
+(c) Since $2S=\sum_v\deg v$ and $S=N+M-2$, the bound $M\le2N-4$ is equivalent to $\sum_v(\deg v-3)\ge0$. It is the bound that would follow from Euler's formula if $G_A$ were a simple graph, since a connected simple plane graph with $N\ge3$ vertices has at most $2N-4$ faces.
+\end{remark}
 
 \section{Small numbers of points}\label{sec:small}
 

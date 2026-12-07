@@ -99,7 +99,8 @@ In both cases, for every $K$ there is $S<T^*$ with $\|\nabla\Theta(S)\|_\infty\g
 
 *Remarks.* (1) The proof shows more: $\lim_{M\to\infty}G_{\mathbb T}(M)\ge\mathcal G_{\rm inv}:=\sup\{\|\nabla\Theta(S)\|_\infty/\|\nabla\Theta_0\|_\infty\}$ over all smooth inviscid
 solutions, and $\mathcal G_{\rm inv}=\infty$ is exactly what (F7) provides. (2) Nothing is claimed about the rate: the threshold $M_K$ with
-$G(M_K)\ge K$ depends on the unknown time $S_K$ and on $\max_{[0,S_K]}\|\Theta\|_{H^4}$ for the Drivas–Elgindi–Jeong solution. (3) The datum is
+$G(M_K)\ge K$ depends on the unknown time $S_K$, on $\max_{[0,S_K]}\|\Theta\|_{H^4}$ (Lemma 2.2), or, with Lemmas 2.3–2.4, only on $S_K$, $\int_0^{S_K}\|\nabla\Theta\|_\infty$
+and $\|\nabla^2\Theta(S_K)\|_\infty$ (Proposition 6.1), none of which is known for the Drivas–Elgindi–Jeong solution. (3) The datum is
 $\theta_0=M\Theta_0/\|\Theta_0\|_\infty$ with $M$ huge and the growth happens at $t=S/c=O(S\|\Theta_0\|_\infty/M)$: a short time compared with the
 dissipative time scale of the large scales, as in the saddle heuristic.
 
@@ -355,4 +356,27 @@ least exponential in $N\approx e^{cK}$ and Proposition 6.1 would give only $G_{\
 on $\mathbb R^2$ the same input would give (E$_{\mathbb R}$).
 A quantitative version of the twisting argument would need, besides the explicit time after which $\|\nabla\Theta\|_{L^1}\ge cs$, an upper bound on the
 Lipschitz history, which is the harder half (nothing prevents fast transient growth elsewhere — which would itself be good for $G$, but must be quantified).
-Heuristic rates beyond what Lemma Q can give ($G\approx M$ from saturated fronts) need a genuinely viscous construction at the dissipative scale.
+Heuristic rates beyond what Lemma Q can give need a genuinely viscous construction at the dissipative scale: for front-like data ($H_K\approx K^2$,
+$P_K\approx K^{1/2}$) Proposition 6.1 has $M_K\gtrsim K^{3/2}$ even when $L_K=O(1)$, so it cannot reach the heuristic $G\approx M$ of saturated fronts.
+
+## 8. Claim list and audit targets
+
+| # | statement | tag | depends on | audit focus |
+|---|---|---|---|---|
+| T1 | $\lim_{M\to\infty}G_{\mathbb T}(M)=\infty$ | [claimed] | Prop 2.1; (F7) DEJ Thm 3.10 (checked in the arXiv text: hypotheses, alternative "singular in finite time or $\|\nabla\omega(t)\|_{L^1}\ge ct$"); (F5) CMT criterion | existence of $C^\infty$ data in DEJ's class; that "singular" means $T^*<\infty$ in the $H^s$ sense; literature: is this combination already noted? |
+| P2.1 | $\lim_MG(M)\ge\|\nabla\Theta(S)\|_\infty/\|\nabla\Theta_0\|_\infty$ ($\mathbb T^2$, $\mathbb R^2$) | [claimed] | Lemma 2.2 (Kato–Ponce) or Lemmas 2.3–2.4 (elementary) | rescaling $\theta^{(c)}=c\Theta^{1/c}(\cdot,c\,\cdot)$; Lemma 2.3 Gronwall |
+| T2 | $G_{\mathbb T}=G_{\mathbb R}=1$ on $(0,m_0]$, $m_0\approx0.06085$ | [claimed] | (F2), (F3), (F6) | constants in Steps 1–2; Fejér-mean justification; probably folklore |
+| T3, T3$'$ | $G_{\mathbb T}(M),G_{\mathbb R}(M)>1$ for $M>\frac{32}3$; exact rate $\frac M8-\frac43$ | [claimed] | Lemma 4.1 (Step 0 identity), separable formulas | arithmetic (also checked numerically); the cut-off argument (a) |
+| P6.1 | explicit conditional threshold $M_K$ | [claimed] | Lemmas 2.3–2.4 | constants |
+| C6.3 | two-sided Type-I inviscid blow-up $\Rightarrow G_{\mathbb T}\gtrsim M^{1/(C_*+2q-2)}$ | [claimed] | P6.1 | exponent count |
+| L6.2 | separatrix identity; Mechanism A as stated fails | [claimed] / [failed] | — | — |
+| E$_{\mathbb R}$ | $G_{\mathbb R}\to\infty$ | [conditional on (E$_{\mathbb R}$)] | §5 | — |
+| Q | rate | [open]: Lemma Q | §6 | — |
+| N | numerics of §4 and §7 | [numerical] | `code_A/` | rerun `check_rate.py`, `check_thm2.py`, `scan.py` |
+
+Blind-reconstruction targets (short, checkable): the rate $\frac M8-\frac43$ of Theorem 3; positivity of $m_0$ in Theorem 2 (any value); Proposition 2.1 via
+Lemmas 2.3–2.4.
+
+What is new (as far as this pass can tell; literature role to confirm): T1 (first lower bound beyond $G\ge1$, qualitative), T3/T3$'$ (explicit threshold
+for growth), P6.1/C6.3 (explicit conditional rates and the link to inviscid blow-up). T2 is very likely known in substance. The KNV question
+(sharpness of $\exp\exp$) remains open; the heuristic expectation of this pass is a polynomial $G$.
