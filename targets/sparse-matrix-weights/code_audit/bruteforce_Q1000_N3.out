@@ -1,0 +1,9 @@
+Q=1000.0 N=3 q=0.45 D=9: [W]^dy over ALL dyadic intervals = 1000.000000; max relative non-balance |P-tr/2 I|/(tr/2) = 2.09e-12
+  L_S  : brute-force ||T|| = 93.04153529   Gram formula = 93.04153529   rel.diff = 2.7e-15   ||T||/Q = 0.0930
+  L_S+ : brute-force ||T|| = 44.12531168   Gram formula = 44.12531168   rel.diff = 2.7e-15   ||T||/Q = 0.0441
+  L_S- : brute-force ||T|| = 44.12531168   Gram formula = 44.12531168   rel.diff = 8.5e-15   ||T||/Q = 0.0441
+  R_-+ : brute-force ||T|| = 103.4372447   Gram formula = 103.4372447   rel.diff = 3.0e-15   ||T||/Q = 0.1034
+  R_+- : brute-force ||T|| = 63.39666665   Gram formula = 63.39666665   rel.diff = 1.1e-15   ||T||/Q = 0.0634
+  Pi   : brute-force ||T|| = 62.2364051   ||T||/Q = 0.0622
+  Lemma 4.1 identity (DPTV S_<): max|Pi - (L+ - L- + R-+ - R+-)/2| = 0.0e+00
+  kernel domination: min K_R = 0.00e+00, max(K_R - 2 K_L) = -3.91e-03

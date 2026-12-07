@@ -1,0 +1,26 @@
+Explicit parameters of Theorem 1.3
+  delta=0.2: eps_delta=0.0072906656
+  explicit: delta=0.2 m=0.00569583 tau=0.0175856 y0=0.154107 intervals=4540
+    mu(C)^delta=0.9988582292  mu(A)=0.9984855555  gap=0.000372674  proof lower bound=1.83404e-5
+    min over grid of delta*h - N = -1.82e-49   max |N(c_j) - delta*h(c_j)| = 5.35e-49
+  delta=0.5: eps_delta=0.018226664
+  explicit: delta=0.5 m=0.00911333 tau=0.0175856 y0=0.478685 intervals=4521
+    mu(C)^delta=0.9954329048  mu(A)=0.9943436423  gap=0.00108926  proof lower bound=7.33496e-5
+    min over grid of delta*h - N = -8.55e-50   max |N(c_j) - delta*h(c_j)| = 0.0
+  delta=0.8: eps_delta=0.029162662
+  explicit: delta=0.8 m=0.0227833 tau=0.0175856 y0=1.11341 intervals=4485
+    mu(C)^delta=0.9817314263  mu(A)=0.9795215629  gap=0.00220986  proof lower bound=0.000293206
+    min over grid of delta*h - N = -1.28e-48   max |N(c_j) - delta*h(c_j)| = 1.28e-48
+Larger m, delta = 1/2, tau = 0.002 (same construction)
+  larger m: delta=0.5 m=0.05 tau=0.002 y0=0.467153 intervals=39766
+    mu(C)^delta=0.9746794345  mu(A)=0.9690531041  gap=0.00562633  proof lower bound=0.000538997
+    min over grid of delta*h - N = -8.55e-50   max |N(c_j) - delta*h(c_j)| = 0.0
+  larger m: delta=0.5 m=0.1 tau=0.002 y0=0.452591 intervals=39773
+    mu(C)^delta=0.9486832981  mu(A)=0.9384689366  gap=0.0102144  proof lower bound=0.000402423
+    min over grid of delta*h - N = -8.55e-50   max |N(c_j) - delta*h(c_j)| = 0.0
+  larger m: delta=0.5 m=0.2 tau=0.002 y0=0.421794 intervals=39789
+    mu(C)^delta=0.894427191  mu(A)=0.878480675  gap=0.0159465  proof lower bound=-0.00213456
+    min over grid of delta*h - N = -8.55e-50   max |N(c_j) - delta*h(c_j)| = 1.34e-51
+  larger m: delta=0.5 m=0.3 tau=0.002 y0=0.388441 intervals=39805
+    mu(C)^delta=0.8366600265  mu(A)=0.8202455065  gap=0.0164145  proof lower bound=-0.0081826
+    min over grid of delta*h - N = -8.55e-50   max |N(c_j) - delta*h(c_j)| = 0.0

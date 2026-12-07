@@ -74,8 +74,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - sparse-matrix-weights (P114-Q2 / N031, matrix-weighted bounds for positive sparse operators: α < 3/2?): constructor A (02:15 PT;
   unaudited): open; ‖L_S‖² = ρ(G_W G_V); reduction (via Bickel–Culiuc–Treil–Wick) to one testing inequality with a single cross term (X);
   linear bound under a nested-averages condition covering commuting averages and the DPTV families; the positive operator R ≤ 2L_S has
-  norm ≳ Q^{3/2} on the DPTV weight (pointwise domination does not transfer); numerics linear. Hostile + literature + killer on (X)
-  (bc-1fd883dd…), blind level 1 (bc-82a68797…): running.
+  norm ≳ Q^{3/2} on the DPTV weight (pointwise domination does not transfer); numerics linear. Blind level 1: both claims VALID (linear
+  bound ≤ 155√(1+C)Q; Claim 2 with R over the DPTV stopping family). Hostile + literature + killer on (X) (bc-1fd883dd…): running.
 - schwartz-interpolation (P138-Q1 / N163, Schwartz-convergent interpolation formula for supercritical pairs): constructor A claims YES (01:50 PT; unaudited,
   non-constructive): X = T(𝒮) complemented in E via Vogt–Wagner splitting ((Ω) for X, (DN) for E/X), (DN) from two-level K-closedness
   (Lemma A uniform frame bound over convex weights; Lemma B phase-space cutoff; Lemma 5.1) — would prove the Cassese–Ramos KNS-frame

@@ -186,7 +186,7 @@ Lemma 3.4 completions; dense linear algebra):
 | $Q,N,q$ | $[W]^{dy}$ over **all** dyadic intervals | max non-balance of $\langle W\rangle_J\langle V\rangle_J$, all $J$ | $\|L_{\mathcal S}\|$ dense / Gram formula | Lemma 4.1 identity error | $\max(K_R-2K_{L_{\mathcal S}})$ |
 |---|---|---|---|---|---|
 | $50,2,0.3$ | 50.000000 | $8\cdot10^{-15}$ | 16.67063841 / 16.67063841 | 0 | $-1.6\cdot10^{-2}$ |
-| $10^3,3,0.45$ | 1000.000000 | $2\cdot10^{-12}$ | 93.04153529 / same (rel. diff. $10^{-15}$) | 0 | $<0$ |
+| $10^3,3,0.45$ | 1000.000000 | $2\cdot10^{-12}$ | 93.04153529 / 93.04153529 (rel. diff. $3\cdot10^{-15}$) | 0 | $-3.9\cdot10^{-3}$ |
 
 So: the truncated DPTV weight has $[W]^{dy}=Q$ exactly; it is balanced on every dyadic interval (§3); Proposition 1.1 is confirmed;
 Lemma 4.1 and the kernel domination of Theorem C(c) are confirmed. The one discrepancy found is the $R_{\mp\pm}$ symmetry (§4), which
@@ -220,21 +220,22 @@ eccentricity. These families have non-normal $\langle W\rangle\langle V\rangle$ 
 | family | $Q=10$ | $30$ | $100$ | $300$ | $10^3$ | $3\cdot10^3$ | $10^4$ | $3\cdot10^4$ | $10^5$ |
 |---|---|---|---|---|---|---|---|---|---|
 | commuting optimum, $T/[W]^{dy}$ | 2.89 | 2.97 | 2.97 | 2.73 | 2.79 | | | | |
-| general optimum, $T/[W]^{dy}$ | 2.95 | 2.99 | 3.23 | 3.50 | 3.61 | 3.68 | 3.71 | 3.72 | 3.71 |
-| general optimum: (X)$/([W]^2\langle\mathbf ve,e\rangle)$ | 5.8 | 5.7 | 8.6 | 10.1 | 11.0 | 11.5 | 11.8 | 11.9 | 11.7 |
+| general optimum, $T/[W]^{dy}$ | 2.95 | 2.99 | 3.23 | 3.49 | 3.61 | 3.68 | 3.71 | 3.72 | 3.71 |
+| general optimum: (X)$/([W]^2\langle\mathbf ve,e\rangle)$ | 5.8 | 6.0 | 8.6 | 10.1 | 11.0 | 11.5 | 11.8 | 11.9 | 11.7 |
 
 - The best branch has two nearly critical directions ($\rho_W\approx0.996$, $\rho_V\approx0.9999$), coupled by fixed small rotations
   ($\approx0.02$–$0.03$ rad, unchanged along the continuation). Its gain over commuting weights is a bounded factor ($\approx1.25$).
   The diagonal part stays $\approx2[W]^2$.
 - Random restarts with equal budget (30 starts) give lower maxima (2.71 at $Q=100$, 1.92 at $Q=10^4$).
-- Non-normality of $\langle W\rangle\langle V\rangle$ at optima is up to $0.64$ (measured by $\|PP^{\mathsf T}-P^{\mathsf T}P\|/\|P\|^2$).
+- Non-normality of $\langle W\rangle\langle V\rangle$ at $I^0$, measured by $\|PP^{\mathsf T}-P^{\mathsf T}P\|/\|P\|^2$, is $0.64$ and $0.23$ at the two broad-search
+  optima.
 
 **DP26 weights.** DP26 is Domelevo–Petermichl, arXiv:2611.29784, Nov. 2026, §3. Its real $2\times2$ weight
 $W=\begin{pmatrix}p^{-1}+qb^2&-qb\\-qb&q\end{pmatrix}$ has two continuing grandchildren, and on it the alternating martingale multiplier grows like
 $Q\sqrt{\log Q}$. I tested the Lerner operator of its active family $\mathcal I$, which is $\frac12$-sparse (`dp26_weight_test.py`,
 `dp26_ifs.py`, `dp26_ifs_scan.py`).
 - Truncated after $N\le18$ steps, with path-dependent biases (DP26's Bellman maximizers, which equal $a\equiv\frac14$ at these $N$), random
-  or zero biases: $T_{loc}/[W]^{dy}\in[0.79,1.04]$ and $\|L_{\mathcal I}\|/[W]^{dy}\le1.27$ (Gram formula, $N\le8$), for $[W]^{dy}\le44$.
+  or zero biases: $T_{loc}/[W]^{dy}\in[0.69,1.04]$ and $\|L_{\mathcal I}\|/[W]^{dy}\le1.27$ (Gram formula, $N\le8$), for $[W]^{dy}\le44$.
   Validated against brute force at $N=4$: $[W]^{dy}=10.329402$, $\|L_{\mathcal I}\|=8.449264$, both ways.
 - With constant bias $a$ the untruncated weight is exactly self-similar. The congruences $S_B=\begin{pmatrix}1&0\\-B&1\end{pmatrix}$ and
   $\mathrm{diag}(p^{-1/2},q^{1/2})$ give $A_\omega=\begin{pmatrix}(2s)^{-1/2}&0\\-\omega\sqrt N\sqrt{2s(1+\omega a)}&\sqrt{2s(1+\omega a)}\end{pmatrix}$, and its
@@ -245,8 +246,8 @@ $Q\sqrt{\log Q}$. I tested the Lerner operator of its active family $\mathcal I$
   | $[W]^{dy}$ at the best $a$ | $2.4\cdot10^2$ | $2.1\cdot10^3$ | $1.9\cdot10^4$ | $1.8\cdot10^5$ | $1.7\cdot10^6$ | $1.7\cdot10^7$ |
   | $\sup_aT/[W]^{dy}$ | 1.82 | 2.57 | 3.08 | 3.37 | 3.51 | 3.59 |
 
-  Increments shrink geometrically (0.38 down to 0.03 per factor 3 in $N$), and the extrapolated plateau is $\approx3.7$. Growth like $\sqrt{\log Q}$
-  would shrink the increments only by a factor $\approx1.3$ over this range. The optimal bias behaves like $a\approx N^{-1/3}$. Each fixed $a$
+  Increments shrink geometrically (0.38 down to 0.03 per factor 3 in $N$, i.e. by a factor $\approx13$), and the extrapolated plateau is
+  $\approx3.7$. Growth like $\sqrt{\log Q}$ would shrink the increments only by a factor $\approx1.7$ over this range. The optimal bias behaves like $a\approx N^{-1/3}$. Each fixed $a$
   saturates: $1.342$ for $a=0$, $\approx3.1$ for $a=0.1$, $2.53$ for $a=\frac14$.
 
 **Conclusion on (X).** In every family tested, (X) is at most $12\,Q^2\langle\langle V\rangle_Je,e\rangle$ and $T_{loc}\le3.8\,Q$, saturating in $Q$ up to
@@ -288,8 +289,10 @@ Findings.
   - it exhibits a third regime $Q\ll Q\sqrt{\log Q}\ll Q^{3/2}$ for $2\times2$ dyadic operators, so linearity is not the default guess for M1;
   - its Schur-complement parametrization and its summation estimate over arbitrary subfamilies of a stopping tree are the closest
     existing technology for (X);
-  - the dimension matters ($d=2$ vs $d\ge3$), so NOTE.md and constructor A should say which $d$ is targeted (M1 is stated for $2\times2$;
-    DP26 is for real weights).
+  - the dimension matters ($d=2$ vs $d\ge3$). NOTE.md (c) says "$d=2$ suffices for a negative answer", which is true by embedding.
+    For martingale multipliers, however, DP26 shows that $d=2$ is strictly better than $d\ge3$. A counterexample for $L_{\mathcal S}$ may
+    therefore need $d\ge3$, and the lower-bound search (and M1, stated for $2\times2$) should not be confined to $2\times2$. DP26 is for
+    real weights.
 
   Recommendation: add DP26 to NOTE.md (known results) and to constructor §6.
 - Other 2025–2026 items screened, none bearing on items (1)–(4):

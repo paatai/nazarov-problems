@@ -219,7 +219,7 @@ $$X_J:=W_{J_+}V_{J_-}=(Q+\varepsilon_k\varepsilon_k^\#)\,\mathrm{Id}-(\beta^\#_k
 
 Bounds (for $\delta_0\le10^{-2}$, so $\delta_k^2/q^2=\beta_k/\alpha_k=\beta_k^\#/\alpha_k^\#\le10^{-2}$): $\alpha_k\le\tilde\alpha_k\le\alpha_k/(1-\delta_k^2)$, $\tilde\beta_k\le\beta_k$ (same
 with $\#$); $\varepsilon_k\le1.0001\,\delta_k\alpha_k$, $\varepsilon_k^\#\le1.0001\,\delta_k\alpha^\#_k$;
-$t_k:=\alpha_k\varepsilon^\#_k\ge\delta_k\alpha_k\alpha^\#_k\frac{1-\delta_k^2/q^2}{1+\delta_k^2}\ge0.9899\,\delta_k\alpha_k\alpha_k^\#$; $\alpha_k\varepsilon^\#_k+\alpha^\#_k\varepsilon_k\le2.03\,t_k$;
+$t_k:=\alpha_k\varepsilon^\#_k$ (this is the $t_k$ of [DPTV, (5.7)]) $\ge\delta_k\alpha_k\alpha^\#_k\frac{1-\delta_k^2/q^2}{1+\delta_k^2}\ge0.9899\,\delta_k\alpha_k\alpha_k^\#$; $\alpha_k\varepsilon^\#_k+\alpha^\#_k\varepsilon_k\le2.03\,t_k$;
 $\beta^\#_k\varepsilon_k+\beta_k\varepsilon_k^\#\le2.0002\,\delta_kQ$; and the identity
 $$\delta_k\,\alpha_k\alpha^\#_k=q^2Q/\delta_k\qquad(\text{since }\alpha_k\alpha_k^\#=Q\,\alpha_k/\beta_k=Q\,q^2/\delta_k^2).\tag{3.2}$$
 
