@@ -407,7 +407,145 @@ Let $n\ge3$ and $T\in\GL(n)$.
 
 \section{Dynamics on origin-symmetric convex bodies}\label{s:convex}
 
+In this section and the next, $n\ge3$, and for a star body $K$ we write $K_j=I^jK$, $j\ge0$. By Lemma~\ref{l:basic}(b), $K_j$ is an origin-symmetric star body for $j\ge1$, and by Lemma~\ref{l:mono} the sequence $\beta(K_j)$ is nondecreasing.
+
+\begin{lemma}\label{l:cluster}
+Let $n\ge3$, and let $K$ and $L$ be star bodies with $\liminf_{j\to\infty}\dBM(K_j,L)=1$. Then $L$ is a centred ellipsoid, $\liminf_{j\to\infty}\dBM(K_j,B_n)=1$, and $\beta(K_j)\uparrow\beta(B_n)$.
+\end{lemma}
+
+\begin{proof}
+Choose $j_1<j_2<\cdots$ with $\dBM(K_{j_k},L)\to1$. By Lemma~\ref{l:bm}(c), $\beta(K_{j_k})\to\beta(L)$; since $\beta(K_j)$ is nondecreasing, $\beta_\infty=\lim_j\beta(K_j)$ exists and equals $\beta(L)$. By Lemma~\ref{l:bm}(b), $\dBM(K_{j_k+1},IL)\le\dBM(K_{j_k},L)^{n-1}\to1$, so $\beta(IL)=\lim_k\beta(K_{j_k+1})=\beta_\infty=\beta(L)$. By Lemma~\ref{l:mono}, $I^2L=cL$ for some $c>0$, and by \cite[Theorem~1.1]{MSY25}, $L$ is a centred ellipsoid. Then $\dBM(K_j,L)=\dBM(K_j,B_n)$ by Lemma~\ref{l:bm}(a), and $\beta(L)=\beta(B_n)$ by Corollary~\ref{c:linear}(c).
+\end{proof}
+
+\begin{lemma}\label{l:strict}
+Let $n\ge3$ and let $K$ be an origin-symmetric star body that is not a centred ellipsoid. Then $\beta(K_j)<\beta(K_{j+1})$ for all $j\ge0$.
+\end{lemma}
+
+\begin{proof}
+We first show: \emph{if $K'$ is an origin-symmetric star body and $IK'$ is a centred ellipsoid, then $K'$ is a centred ellipsoid.} Let $IK'=AB_n$, and let $E=sA^{-t}B_n$ with $s^{n-1}=\abs{\det A}/\omega_{n-1}$. By Lemmas~\ref{l:basic}(c) and~\ref{l:linear}, $IE=s^{n-1}\abs{\det A}^{-1}\omega_{n-1}AB_n=IK'$. By Lemma~\ref{l:basic}(a), $R(\rho_{K'}^{n-1}-\rho_E^{n-1})=0$, and $\rho_{K'}^{n-1}-\rho_E^{n-1}$ is even and continuous, so it vanishes by Lemma~\ref{l:multipliers}(c). Thus $K'=E$.
+
+Now suppose that $\beta(K_j)=\beta(K_{j+1})$ for some $j$. By Lemma~\ref{l:mono} and \cite[Theorem~1.1]{MSY25}, $K_j$ is a centred ellipsoid. Since every $K_i$ is origin-symmetric ($K_0=K$ by assumption), the claim applied to $K'=K_{j-1},K_{j-2},\dots,K_0$ shows that $K$ is a centred ellipsoid, a contradiction.
+\end{proof}
+
+We use three classical facts.
+\begin{itemize}
+\item \emph{Busemann's theorem} \cite{Bus49} (see \cite[Theorem~8.1.10]{Gar06}): if $C\subset\R^n$ is an origin-symmetric convex body, then $IC$ is convex.
+\item \emph{John's theorem} \cite{Joh48}: for every origin-symmetric convex body $C\subset\R^n$ there is $T\in\GL(n)$ with $B_n\subseteq TC\subseteq\sqrt n\,B_n$.
+\item \emph{Blaschke's selection theorem} (see \cite[\S1.8]{Sch14}): every sequence of compact convex sets contained in a fixed ball has a subsequence that converges in the Hausdorff metric to a compact convex set.
+\end{itemize}
+If $C$ and $C'$ are convex bodies containing $B_n$ whose Hausdorff distance is $\delta$, then $C'\subseteq C+\delta B_n\subseteq C+\delta C=(1+\delta)C$ and similarly $C\subseteq(1+\delta)C'$; hence
+\begin{equation}\label{eq:hausdorff}
+\dBM(C,C')\le(1+\delta)^2 .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~B]
+Let $K_{j_0}$ be an origin-symmetric convex body. By Busemann's theorem and Lemma~\ref{l:basic}(b), every $K_j$ with $j\ge j_0$ is an origin-symmetric convex body. Suppose that $\dBM(K_j,B_n)\not\to1$. Then there are $\eta>0$ and indices $j_0\le j_1<j_2<\cdots$ with $\dBM(K_{j_k},B_n)\ge1+\eta$ for all $k$. By John's theorem there are $T_k\in\GL(n)$ with $B_n\subseteq C_k\subseteq\sqrt n\,B_n$, where $C_k=T_kK_{j_k}$. By Blaschke's selection theorem we may assume, after passing to a subsequence, that $C_k$ converges in the Hausdorff metric to a compact convex set $L$. Then $B_n\subseteq L\subseteq\sqrt n\,B_n$ and $L=-L$, so $L$ is an origin-symmetric convex body, and by \eqref{eq:hausdorff} and Lemma~\ref{l:bm}(a), $\dBM(K_{j_k},L)=\dBM(C_k,L)\to1$. By Lemma~\ref{l:cluster}, $L$ is a centred ellipsoid, so $\dBM(K_{j_k},B_n)=\dBM(K_{j_k},L)\to1$, a contradiction. Hence $\dBM(K_j,B_n)\to1$. By Lemma~\ref{l:bm}(c) and Corollary~\ref{c:linear}(c), $\beta(K_j)\to\beta(B_n)$, and the sequence is nondecreasing by Lemma~\ref{l:mono}. If $K$ itself is an origin-symmetric convex body that is not an ellipsoid, the sequence is strictly increasing by Lemma~\ref{l:strict}.
+\end{proof}
+
 \section{Dynamics on star bodies}\label{s:star}
+
+We use the local theorem of Fish, Nazarov, Ryabogin and Zvavitch in the following form.
+
+\begin{theorem}[{\cite[Theorem~1]{FNRZ11}}]\label{t:fnrz}
+Let $n\ge3$. There is $\delta_n>0$ such that $\dBM(I^jL,B_n)\to1$ as $j\to\infty$ for every origin-symmetric star body $L\subset\R^n$ with $\dBM(L,B_n)<1+\delta_n$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~C]
+By Lemma~\ref{l:cluster}, $\liminf_j\dBM(K_j,B_n)=1$. Choose $j\ge1$ with $\dBM(K_j,B_n)<1+\delta_n$. Since $K_j$ is an origin-symmetric star body, Theorem~\ref{t:fnrz} applied to $L=K_j$ gives $\dBM(K_i,B_n)\to1$ as $i\to\infty$.
+\end{proof}
+
+To prove Theorem~D we show that bounded orbits have accumulation points. This requires a smoothing property of the iterates of $I$, which we derive from the decay of the multipliers $\mu_{n,k}$ and two estimates for compositions.
+
+\subsection{Sobolev-type norms}
+For $g\in L^2(\Sp)$ with expansion $g=\sum_kg_k$ as in (H1), and $s\ge0$, put
+\[\norm g_{(s)}^2=\sum_{k\ge0}(1+k)^{2s}\norm{g_k}^2,\qquad D_{1/2}(g)=\sum_{k\ge0}k\norm{g_k}^2,\qquad D_1(g)=\sum_{k\ge0}k(k+n-2)\norm{g_k}^2,\]
+with values in $[0,\infty]$. Then $\norm g_{(1/2)}^2=\norm g^2+D_{1/2}(g)$ and, since $(1+k)^2\le2(1+k(k+n-2))$ and $1+k(k+n-2)\le(n-1)(1+k)^2$,
+\begin{equation}\label{eq:normcomp}
+\tfrac12\norm g_{(1)}^2\le\norm g^2+D_1(g)\le(n-1)\norm g_{(1)}^2 .
+\end{equation}
+By (H6) and Lemma~\ref{l:multipliers}(a),(b), for every $s\ge0$ and $g\in L^2(\Sp)$,
+\begin{equation}\label{eq:Rsmooth}
+\norm{Rg}_{(s+(n-2)/2)}\le(n-1)^{(n-2)/2}\norm g_{(s)} .
+\end{equation}
+
+\begin{lemma}[compactness]\label{l:compact}
+Let $s>(n-1)/2$ and $C<\infty$. The set $\{g\in C(\Sp):\ \norm g_{(s)}\le C\}$ is relatively compact in $C(\Sp)$.
+\end{lemma}
+
+\begin{proof}
+By (H3) and (H2), for $g\in L^2(\Sp)$ and $k_0\ge0$,
+\[\sum_{k>k_0}\norm{g_k}_\infty\le\sum_{k>k_0}\Big(\frac{N_k}{\sigma(\Sp)}\Big)^{1/2}\norm{g_k}\le\tau_{k_0}\norm g_{(s)},\qquad \tau_{k_0}^2=\sum_{k>k_0}\frac{N_k(1+k)^{-2s}}{\sigma(\Sp)},\]
+by the Cauchy--Schwarz inequality, and $\tau_{k_0}\to0$ as $k_0\to\infty$ because $N_k(1+k)^{-2s}\le C_n(1+k)^{n-2-2s}$ and $n-2-2s<-1$. Hence, if $g\in C(\Sp)$ and $\norm g_{(s)}<\infty$, the series $\sum_kg_k$ converges uniformly; its sum is continuous and equals $g$ almost everywhere, hence everywhere. Given $\eta>0$, choose $k_0$ with $\tau_{k_0}C<\eta/2$. The functions $\sum_{k\le k_0}g_k$ with $\norm g\le C$ form a bounded subset of the finite-dimensional space $\bigoplus_{k\le k_0}\Y_k\subset C(\Sp)$, hence a totally bounded subset of $C(\Sp)$. So the set in question lies within $\eta/2$ of a totally bounded set, for every $\eta>0$; it is therefore totally bounded, and relatively compact since $C(\Sp)$ is complete.
+\end{proof}
+
+In the next two lemmas, $a<b$ are real numbers, $\varphi$ is a $C^1$ function on an open interval containing $[a,b]$, and $\Lambda=\max_{[a,b]}\abs{\varphi'}$. Let $\tilde\varphi\in C^1(\R)$ be defined by $\tilde\varphi=\varphi$ on $[a,b]$ and $\tilde\varphi'(t)=\varphi'(a)$ for $t<a$, $\tilde\varphi'(t)=\varphi'(b)$ for $t>b$. Then $\abs{\tilde\varphi'}\le\Lambda$ on $\R$, so $\tilde\varphi$ is $\Lambda$-Lipschitz, and $\varphi\circ g=\tilde\varphi\circ g$ almost everywhere whenever $a\le g\le b$ almost everywhere.
+
+\begin{lemma}\label{l:half}
+Let $n\ge3$ and let $g\in L^2(\Sp)$ satisfy $a\le g\le b$ almost everywhere. Then $D_{1/2}(\varphi\circ g)\le\Lambda^2D_{1/2}(g)$.
+\end{lemma}
+
+\begin{proof}
+We may assume $D_{1/2}(g)<\infty$. For $v\in C^1(B_n^\circ)$ and $0<r<1$ write $v_r(\theta)=v(r\theta)$, $\theta\in\Sp$.
+
+\emph{Step 1: if $v\in C^1(B_n^\circ)$ and $v_r\to h$ in $L^2(\Sp)$ as $r\uparrow1$, then $\int_{B_n^\circ}\abs{\nabla v}^2\ge D_{1/2}(h)$.} Fix orthonormal bases $(Y_{k,i})_i$ of the spaces $\Y_k$ and put $a_{k,i}(r)=\langle v_r,Y_{k,i}\rangle$. Then $a_{k,i}\in C^1(0,1)$ with $a_{k,i}'(r)=\langle\partial_rv(r\,\cdot),Y_{k,i}\rangle$, and $\langle\nabla_Sv_r,\nabla_SY_{k,i}\rangle=k(k+n-2)a_{k,i}(r)$ by (H4). By (H4) the vector fields $\nabla_SY_{k,i}/\sqrt{k(k+n-2)}$, $k\ge1$, are orthonormal in $L^2(\Sp;\R^n)$, so Bessel's inequality gives
+\[\norm{\partial_rv(r\,\cdot)}^2\ge\sum_{k,i}a_{k,i}'(r)^2,\qquad\norm{\nabla_Sv_r}^2\ge\sum_{k\ge1,i}k(k+n-2)\,a_{k,i}(r)^2 .\]
+Since $\abs{\nabla v(r\theta)}^2=(\partial_rv(r\theta))^2+r^{-2}\abs{\nabla_Sv_r(\theta)}^2$, for $0<\eps<\varrho<1$ and every finite set $F$ of indices $(k,i)$ with $k\ge1$,
+\[\int_{B_n^\circ}\abs{\nabla v}^2\ge\sum_{(k,i)\in F}\int_\eps^\varrho\Big(a_{k,i}'(r)^2+\frac{k(k+n-2)}{r^2}a_{k,i}(r)^2\Big)r^{n-1}\,dr .\]
+For a $C^1$ function $\alpha$ and $k\ge1$, the inequality $\alpha'^2r^{n-1}+k^2\alpha^2r^{n-3}\ge2k\alpha\alpha'r^{n-2}$ gives
+\[\Big(\alpha'^2+\frac{k(k+n-2)}{r^2}\alpha^2\Big)r^{n-1}\ge k\big(2\alpha\alpha'r^{n-2}+(n-2)\alpha^2r^{n-3}\big)=k\,\big(\alpha^2r^{n-2}\big)' .\]
+Hence the right-hand side above is at least $\sum_{F}k\big(a_{k,i}(\varrho)^2\varrho^{n-2}-a_{k,i}(\eps)^2\eps^{n-2}\big)$. As $\eps\to0$, $a_{k,i}(\eps)$ stays bounded because $v$ is bounded near $0$, and $\eps^{n-2}\to0$ because $n\ge3$. As $\varrho\uparrow1$, $a_{k,i}(\varrho)\to\langle h,Y_{k,i}\rangle$. Taking the supremum over $F$ gives Step~1.
+
+\emph{Step 2: the harmonic extension.} Let $u$ be as in (H7). Then $u_r=\sum_kr^kg_k$, so $u_r\to g$ in $L^2(\Sp)$ as $r\uparrow1$, and $\partial_ru(r\,\cdot)=\sum_kkr^{k-1}g_k$. By Green's formula on the ball $rB_n$ and monotone convergence,
+\[\int_{B_n^\circ}\abs{\nabla u}^2=\lim_{r\uparrow1}r^{n-1}\int_{\Sp}u_r\,\partial_ru(r\,\cdot)\,d\sigma=\lim_{r\uparrow1}\sum_kk\,r^{2k+n-2}\norm{g_k}^2=D_{1/2}(g).\]
+
+\emph{Step 3.} The function $v=\tilde\varphi\circ u$ is $C^1$ on $B_n^\circ$ with $\abs{\nabla v}\le\Lambda\abs{\nabla u}$, and $v_r=\tilde\varphi\circ u_r\to\tilde\varphi\circ g$ in $L^2(\Sp)$ because $\tilde\varphi$ is $\Lambda$-Lipschitz. By Steps~1 and~2,
+\[D_{1/2}(\varphi\circ g)=D_{1/2}(\tilde\varphi\circ g)\le\int_{B_n^\circ}\abs{\nabla v}^2\le\Lambda^2\int_{B_n^\circ}\abs{\nabla u}^2=\Lambda^2D_{1/2}(g).\qedhere\]
+\end{proof}
+
+\begin{lemma}\label{l:one}
+Let $g\in L^2(\Sp)$ satisfy $a\le g\le b$ almost everywhere. Then $D_1(\varphi\circ g)\le\Lambda^2D_1(g)$.
+\end{lemma}
+
+\begin{proof}
+For a skew-symmetric matrix $X$ and $Y\in\Y_k$ let $XY(x)=\langle\nabla\tilde Y(x),Xx\rangle$, where $\tilde Y$ is the homogeneous harmonic polynomial with $\tilde Y|_{\Sp}=Y$. Since $\langle Xx,x\rangle=0$, the vector $Xx$ is tangent to $\Sp$ at $x\in\Sp$, so $XY(x)=\langle\nabla_SY(x),Xx\rangle$. For $X_{ij}=e_ie_j^t-e_je_i^t$ ($i<j$) and $\xi=\nabla_SY(x)$, Lagrange's identity and $\langle\xi,x\rangle=0$, $\abs x=1$ give
+\begin{equation}\label{eq:lagrange}
+\sum_{i<j}(X_{ij}Y(x))^2=\sum_{i<j}(\xi_ix_j-\xi_jx_i)^2=\abs\xi^2\abs x^2-\langle\xi,x\rangle^2=\abs{\nabla_SY(x)}^2 .
+\end{equation}
+Since $\frac{d}{dt}Y(e^{tX}x)=XY(e^{tX}x)$, Minkowski's integral inequality and the rotation invariance of $\sigma$ give $\norm{Y\circ e^{tX}-Y}\le\abs t\,\norm{XY}$, and $t^{-1}(Y\circ e^{tX}-Y)\to XY$ uniformly as $t\to0$.
+
+For $f\in L^2(\Sp)$ we have $\norm{f\circ e^{tX}-f}^2=\sum_k\norm{f_k\circ e^{tX}-f_k}^2$ by (H5). Hence, for every $k_0$, $\sum_{k\le k_0}\norm{Xf_k}^2\le\liminf_{t\to0}t^{-2}\norm{f\circ e^{tX}-f}^2$, and by \eqref{eq:lagrange} and (H4),
+\begin{equation}\label{eq:D1lower}
+D_1(f)=\sum_k\norm{\nabla_Sf_k}^2=\sum_k\sum_{i<j}\norm{X_{ij}f_k}^2\le\sum_{i<j}\liminf_{t\to0}t^{-2}\norm{f\circ e^{tX_{ij}}-f}^2 .
+\end{equation}
+On the other hand, $\norm{g\circ e^{tX}-g}^2\le t^2\sum_k\norm{Xg_k}^2$. Since $g\circ e^{tX}$ takes values in $[a,b]$ almost everywhere and $\tilde\varphi$ is $\Lambda$-Lipschitz, $\norm{(\varphi\circ g)\circ e^{tX}-\varphi\circ g}\le\Lambda\norm{g\circ e^{tX}-g}$. Applying \eqref{eq:D1lower} to $f=\varphi\circ g$ and using \eqref{eq:lagrange} once more,
+\[D_1(\varphi\circ g)\le\Lambda^2\sum_{i<j}\sum_k\norm{X_{ij}g_k}^2=\Lambda^2\sum_k\norm{\nabla_Sg_k}^2=\Lambda^2D_1(g).\qedhere\]
+\end{proof}
+
+\subsection{Smoothing}
+
+\begin{lemma}\label{l:smoothing}
+Let $n\ge3$ and $M\ge1$, and let $p=3$ if $n=3$ and $p=2$ if $n\ge4$. Then the set
+\[\{\rho_{I^pL}:\ L\text{ a star body with }B_n\subseteq L\subseteq MB_n\}\]
+is relatively compact in $C(\Sp)$, and $\omega_{n-1}^{e_p}\le\rho_{I^pL}\le\omega_{n-1}^{e_p}M^{(n-1)^p}$ for all such $L$, with $e_p$ as in Lemma~\ref{l:ellipsoid}.
+\end{lemma}
+
+\begin{proof}
+Let $L$ be such a body, $g_i=\rho_{I^iL}^{n-1}$ for $i\ge0$, and $\alpha_i=\omega_{n-1}^{e_i}$, $b_i=\alpha_iM^{(n-1)^i}$. By Lemma~\ref{l:basic}(c), $I^i(MB_n)=M^{(n-1)^i}I^iB_n$ and $I^iB_n=\omega_{n-1}^{e_i}B_n$, so monotonicity gives $\alpha_i\le\rho_{I^iL}\le b_i$; this is the second claim. By Lemma~\ref{l:basic}(a), $\rho_{I^{i+1}L}=\omega_{n-1}Rg_i$, so $Rg_i$ is continuous with values in $[\alpha_{i+1}/\omega_{n-1},\,b_{i+1}/\omega_{n-1}]$, and $g_{i+1}=\varphi(Rg_i)$ with $\varphi(x)=\omega_{n-1}^{n-1}x^{n-1}$. On that interval $\abs{\varphi'}\le\Lambda_i=(n-1)\omega_{n-1}b_{i+1}^{n-2}$. All constants below depend only on $n$ and $M$, and we denote them by $C$. We have $\norm{g_i}\le\sigma(\Sp)^{1/2}b_i^{n-1}\le C$ for each $i\le3$.
+
+Let $n\ge4$. By \eqref{eq:Rsmooth} with $s=0$, $\norm{Rg_0}_{((n-2)/2)}\le C$, and $(n-2)/2\ge1$, so $D_1(Rg_0)\le(n-1)\norm{Rg_0}_{(1)}^2\le C$ by \eqref{eq:normcomp}. By Lemma~\ref{l:one}, $D_1(g_1)\le\Lambda_0^2C$, so $\norm{g_1}_{(1)}\le C$ by \eqref{eq:normcomp}. By \eqref{eq:Rsmooth} with $s=1$, $\norm{Rg_1}_{(n/2)}\le C$, and $n/2>(n-1)/2$. By Lemma~\ref{l:compact}, the functions $\rho_{I^2L}=\omega_{n-1}Rg_1$ form a relatively compact set.
+
+Let $n=3$. By \eqref{eq:Rsmooth} with $s=0$, $\norm{Rg_0}_{(1/2)}\le C$, so $D_{1/2}(Rg_0)\le C$. By Lemma~\ref{l:half}, $D_{1/2}(g_1)\le\Lambda_0^2C$, so $\norm{g_1}_{(1/2)}\le C$. By \eqref{eq:Rsmooth} with $s=1/2$, $\norm{Rg_1}_{(1)}\le C$, so $D_1(Rg_1)\le C$ by \eqref{eq:normcomp}. By Lemma~\ref{l:one}, $D_1(g_2)\le\Lambda_1^2C$, so $\norm{g_2}_{(1)}\le C$. By \eqref{eq:Rsmooth} with $s=1$, $\norm{Rg_2}_{(3/2)}\le C$, and $3/2>1=(n-1)/2$. By Lemma~\ref{l:compact}, the functions $\rho_{I^3L}=\omega_2Rg_2$ form a relatively compact set.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~D]
+Suppose that $\dBM(K_j,B_n)\not\to\infty$. Then there are $D<\infty$ and indices $j_1<j_2<\cdots$ with $\dBM(K_{j_k},B_n)<D$. By Lemma~\ref{l:bm}(a),(e) there are $T_k\in\GL(n)$ with $B_n\subseteq L_k\subseteq DB_n$, where $L_k=T_kK_{j_k}$. Let $p$ be as in Lemma~\ref{l:smoothing}. By Corollary~\ref{c:linear}(b), $I^pL_k$ is a linear image of $K_{j_k+p}$. By Lemma~\ref{l:smoothing} we may assume, after passing to a subsequence, that $\rho_{I^pL_k}$ converges uniformly to a function $\rho$ with $\rho\ge\omega_{n-1}^{e_p}>0$. Let $L$ be the star body with radial function $\rho$. By Lemma~\ref{l:bm}(a),(d), $\dBM(K_{j_k+p},L)=\dBM(I^pL_k,L)\to1$, so $[L]$ is an accumulation point of the orbit, and Theorem~C gives $\dBM(K_j,B_n)\to1$.
+\end{proof}
+
+\begin{remark}\label{r:basin}
+The set of classes $[K]\in\Sc$ with $\dBM(I^jK,B_n)\to1$ is open. Indeed, if $\dBM(K_{j_0},B_n)<1+\delta_n$ for some $j_0\ge1$, then by Lemma~\ref{l:bm}(a),(b), $\dBM(I^{j_0}K',B_n)\le\dBM(K',K)^{(n-1)^{j_0}}\dBM(K_{j_0},B_n)<1+\delta_n$ for all star bodies $K'$ with $\dBM(K',K)$ close enough to $1$, and Theorem~\ref{t:fnrz} applies to $I^{j_0}K'$. By Theorem~B this open set contains every class that has an origin-symmetric convex representative.
+\end{remark}
+
+\section{What the monotone quantity does not detect}\label{s:limits}
 
 \section{What the monotone quantity does not detect}\label{s:limits}
 

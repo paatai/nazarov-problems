@@ -198,3 +198,21 @@ By Markov's inequality, $2(N+M-2)/M$, which is the average degree $2S/M$ of the 
 - **O9 (`code/check_exact.py`, cosmetic).** The line for $i y_0$ in the $N=3$ family prints `I*(-sqrt(2 - 3*t**2) + conjugate(sqrt(2 - 3*t**2)))` instead of `0`. Declaring `t` positive with $t^2<2/3$, or simplifying with that assumption, would print `0`.
 
 Final verdict: PASS WITH MINOR REVISIONS — required changes R1–R8 (exact text above); optional changes O1–O9.
+
+## Re-review (round 1)
+
+Checked on 2026-12-07 at 21:00 UTC. Pre-round source `/tmp/ss_before_rev.tex` (md5 `5f52cbdcbf8932a19133e6c3e270a29b`); new `main.tex` md5 `3851a49defb7aaf65a716a345df516d3`, `main.pdf` md5 `e79b5b8604f8082e5cddf3437ef22ce3`. The other paper audit was not read.
+
+- Diff: exactly 11 source lines changed (69, 151, 232, 334, 336, 384, 387, 478, 516, 698, 753), all listed in `REVISIONS.md` Round 1. Nothing else changed.
+- My R2, R3, R4, R5, R6 (including "$2-3+3=2$") and R8 are inserted verbatim.
+- §1.4 merge (my R1 with the other audit's R5): correct. The two Khavinson–Neumann sentences are my R1. The account of the gap agrees with Luce–Sète–Liesen's own description: in part (2) of the Main Lemma, regularity of $r(z)-\bar z$ is assumed to carry over to $1/r(1/w)-\bar w$, which can have a zero with derivative of modulus 1. A minor, non-blocking point: the pointer "[LSL15, Theorem~1.1]" fits the new proof and the stated bound; the gap itself is discussed in LSL's introduction.
+- Corollary 3.2 merge (the other audit's R2 with my R7): correct, and stronger than my R7. Taking $\Sigma$ to be a compact real-analytic arc makes the crossing points $u(A),v(A)$, and hence $\Delta$, real-analytic in $A$; the earlier smooth $\Sigma$ did not give this, and I had missed it. Transversality for $A$ near $A_1$ and the exit through the exit side without meeting $\Sigma$ again give "an orbit crosses $\Sigma$ at most once", since $U_A$ decreases along orbits.
+- The other audit's R1 ("if and only if" in Theorem 1.7(b) and Lemma 5.2) is correct: a nondegenerate critical point is a maximum or a saddle, and the trace is negative, so $\det>0$ means a maximum and $\det<0$ a saddle. The remark that "nondegenerate" cannot be dropped stays correct.
+- The other audit's R3 (the paragraph after Corollary 3.2 replacing the first-variation expectation) is accurate and agrees with the failed first-order Melnikov route in the claims ledger (L11).
+- The other audit's R4 ("Proposition~4.3 of~\cite{Kid99} … nondegenerate stagnation points for three vortices") is consistent with the hostile audit's report of the three-vortex counts. I could not check the proposition number myself: the thesis is not accessible from here (the library returns 403 or an empty page).
+- The other audit's O1 ("a linear bound …, attained for $N=3,4,6,12$") is fine.
+- Build: three `pdflatex` passes in a scratch copy (`/tmp/audit2/rr1/build`), exit code 0. The final pass has no LaTeX or package warnings, no undefined references, and no overfull or underfull boxes in any pass. 21 pages.
+- The committed PDF matches the source: the rebuilt PDF has identical extracted text and the same size (493143 bytes), and the 64 differing bytes are only `/CreationDate`, `/ModDate` and the trailer `/ID`.
+- Unchanged: metadata (Author "Curated by Paata Ivanisvili", empty Creator and Producer), the author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and the required acknowledgment sentence as the only text directly before `\begin{thebibliography}`. No other company, lab, product or agent name occurs in the source.
+
+Re-review verdict (round 1): PASS.

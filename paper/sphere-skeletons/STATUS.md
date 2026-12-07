@@ -203,5 +203,5 @@ Both scripts are single-threaded; all checks pass.
 
 ## Status
 **Both paper audits PASS WITH MINOR REVISIONS** (audit 1: R1–R5; audit 2: R1–R8); revised in round 1 (see `REVISIONS.md`): `main.tex`
-md5 3851a49defb7aaf65a716a345df516d3, `main.pdf` md5 e79b5b8604f8082e5cddf3437ef22ce3 (21 pp.). Confirmation of the inserted text by both
-auditors running.
+md5 3851a49defb7aaf65a716a345df516d3, `main.pdf` md5 e79b5b8604f8082e5cddf3437ef22ce3 (21 pp.). Re-review round 1: audit 2 PASS (it could not
+access Kidambi's thesis to confirm "Proposition 4.3", which audit 1 supplied); audit 1 running.
