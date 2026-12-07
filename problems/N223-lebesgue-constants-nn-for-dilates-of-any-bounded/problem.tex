@@ -33,7 +33,9 @@
 \noindent\textbf{Area:} Problems attributed to Nazarov in later papers (Lebesgue constants of multiple Fourier series).\\
 \textbf{Source:} E.~R.~Liflyand, \emph{Lebesgue constants of multiple Fourier series}, Online J.\ Anal.\ Comb.\ \textbf{1} (2006), \#5, DOI~10.61091/ojac-105; \S4.2, p.~37 \cite{Lif06}. The conjecture was communicated orally by F.~Nazarov; it concerns the lower bound of V.~A.~Yudin, Mat.\ Zametki \textbf{25} (1979), 119--122 \cite{Yud79}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- an exact lattice reformulation of the
+conjecture, descent in the dimension, the planar case for every set with a fat extreme point (star-shaped sets, Lipschitz domains, cusps) and
+stability under protrusions on few hyperplanes; the conjecture itself remains open; paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -62,7 +64,34 @@ Boundedness (so that the sums are finite) and the dependence of $c$ on $W$ are i
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+Write $\|A\|=\int_{[0,1)^n}|\sum_{k\in A}e^{2\pi ik\cdot x}|\,dx$ for finite $A\subset\Z^n$, so that $L_N(W)=\|\Z^n\cap NW\|$, and $Q_N=\{0,\dots,N-1\}^n$.
+\begin{itemize}
+\item[(i)] \emph{Lattice reformulation.} For each $n$, the conjecture holds for all bounded $W$ containing a ball if and only if for every $C\ge1$
+there is $c(C)>0$ with $\|R\|\ge c(C)\ln^nN$ whenever $Q_N\subset R\subset[-CN,CN]^n$ and $N$ is large. If this fails, then the conjecture fails for
+some $W=[0,1)^n\cup Z$ with $Z\subset\mathbb Q^n$ countable (a set differing from a cube by a null set). The conjecture in dimension $n$ implies it in
+dimension $n-1$.
+\item[(ii)] \emph{A fat extreme point suffices in the plane.} If for some primitive $\pi\in\Z^2$ the sections of $W$ by the lines
+$\pi\cdot x=\inf_W\pi\cdot x+s$, $0<s\le s_0$, contain segments of length $\ge\kappa s^\gamma$, then $\|\Z^2\cap(\lambda W+b)\|\ge\frac{C_0^2}{48\gamma}\ln^2\lambda$
+for all large real $\lambda$ and all translations $b$ ($C_0$ the McGehee--Pigno--Smith constant); $W$ need not contain a ball. This covers sets
+star-shaped with respect to every point of a disc, sets between a bounded Lipschitz domain and its closure, polygons (known), and polynomial cusps.
+In every dimension the bound $c\ln^n\lambda$ holds when $W$ is convex near a point minimising a lattice functional.
+\item[(iii)] \emph{Protrusions on few hyperplanes are harmless.} If $W_0\subset W$, $W_0$ convex containing a ball (or as in (ii) for $n=2$), and the
+lattice points of $NW$ outside $NW_0$ lie on at most $N^{1-\varepsilon}$ affine hyperplanes ($0<\varepsilon\le1$), then $L_N(W)\ge c\,\varepsilon^n\ln^nN$; e.g. a
+disc together with bounded subsets of finitely many lines.
+\end{itemize}
+\noindent\emph{Still open:} the planar lattice statement in (i); the smallest open case found is a square with four exponentially thin polygonal
+cusps, where the methods above give only about $\ln N\cdot\ln\ln N$ (numerically $L_N$ behaves like $\ln^2N$ for $N\le384$).
+
+\noindent\emph{Credits.} The proofs use the McGehee--Pigno--Smith inequality \cite{MPS81} and Hanson's fibre inequality \cite{Han21}, with Yudin's
+decomposition \cite{Yud79}; the polygon case is known (Nazarov--Podkorytov \cite{NP95}, Travaglini \cite{Tra93}), and the uniform convex-body bound is
+Yudin's theorem as stated in \cite{DEKL17}. The other statements are new as far as we can tell.
+\end{quote}
+
+Audit record: \texttt{targets/lattice-lebesgue/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/lattice-lebesgue/}).
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{Lif06} E.~R.~Liflyand, \emph{Lebesgue constants of multiple Fourier series}, Online J.\ Anal.\ Comb.\ \textbf{1} (2006), \#5. DOI~10.61091/ojac-105.
@@ -75,5 +104,8 @@ No progress yet.
 \bibitem{LPS26} E.~Liflyand, A.~Podkorytov, M.~Skopina, \emph{Matrix summation of Fourier series}, J.\ Math.\ Sci.\ (2026), DOI~10.1007/s10958-026-08673-z.
 \bibitem{LP26} E.~Liflyand, A.~Podkorytov, \emph{Hyperbolic Lebesgue constants}, Israel J.\ Math.\ (2026), DOI~10.1007/s11856-026-2928-1.
 \bibitem{BM26} A.~Burgin, J.~Mao, \emph{Remarks on the geometry of sets in $\Z^d$ with small Fourier $L^1$ norm}, arXiv:2609.26619 (2026).
+\bibitem{NP95} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), 663--680.
+\bibitem{Tra93} G.~Travaglini, \emph{Polyhedral summability of multiple Fourier series (and explicit formulas for Dirichlet kernels on $\mathbb T^n$ and on compact Lie groups)}, Colloq.\ Math.\ \textbf{65} (1993), 103--116.
+\bibitem{DEKL17} C.~Dencker, W.~Erb, Yu.~Kolomoitsev, T.~Lomako, \emph{Lebesgue constants for polyhedral sets and polynomial interpolation on Lissajous--Chebyshev nodes}, J.\ Complexity \textbf{43} (2017), 1--27.
 \end{thebibliography}
 \end{document}

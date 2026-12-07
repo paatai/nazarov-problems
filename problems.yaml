@@ -4348,8 +4348,20 @@ problems:
   year: ''
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture for all bounded W containing a ball is equivalent to a lattice statement (sets squeezed between the cubes [0,N)^n and [−CN,CN]^n), and if that fails a cube plus a countable set of rational points is a counterexample; dimension n implies dimension n−1; in the plane the bound c ln² N holds for every W with a fat extreme point in one lattice direction — in particular sets star-shaped with respect to a disc, Lipschitz domains and polynomial cusps (polygons were known); in all dimensions for a locally convex extreme; and extra points lying on at most N^(1−ε) hyperplanes do not destroy the bound; open: the planar lattice statement, e.g. a square with four exponentially thin cusps'
   openness_file: catalog/openness/ATT_attributed.md
+  progress: partial
+  result: partial
+  short_title: Lebesgue constants for dilates of non-convex sets containing a ball
+  keywords:
+  - Lebesgue constants
+  - multiple Fourier series
+  - Littlewood problem
+  - lattice points
+  - Wiener norm
+  - McGehee–Pigno–Smith inequality
+  - non-convex domains
+
 - id: N224
   slug: weak-type-lipschitz-estimate-for-operator-functi
   title: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)

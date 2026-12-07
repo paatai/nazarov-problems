@@ -33,3 +33,24 @@ spike fails (H) in direction (−1, 0); (d) satisfies (H) in its own direction �
 Hanson in direction π, slices near the extreme contain balls of radius ∝ λs, a translation-uniform convex-body bound proved by induction
 from MPS and Hanson (Yudin not needed).
 
+## Hostile audit (all claims + literature; bc-c711b807…, `audit_hostile.md`), finished 2026-12-07 06:51 PT — recorded by the coordinator
+**No fatal error.** VALID: Theorem 1, Corollary 1.1, Lemma 2, Proposition 3, Corollary 3.1, Corollary 4.1(a), Theorem 4′ (constant a_n/2),
+Corollary 5.1, §8. VALID WITH FIXES (all minor): Theorem 4 (F1: λ₀ = max{(2^γ|π|/(κs₀^γ))², 9^γ}; F2: allow open segments), Corollary 4.1(b)
+(F2, F3: constants; a one-line cone at the boundary point), 4.1(c) (F4, wording), 4.1(d) (F5, wording; with blind B: (H) in the direction π
+only), Theorem 5 (F6: discard hyperplanes containing no lattice points), §7 (F7, three wording fixes). Ledger remarks L1–L4 (L2: withdraw
+"the uniformity statement may be new" — DEKL 2017, (1.10)). Computer checks of the Theorem 1 set identity, Lemma 2, the Theorem 5 residue
+count, (F6) and the Example O numbers.
+Literature: nothing found settles (C). Known: Proposition 3 / Corollary 3.1 (Yudin 1979, same proof; uniform version in DEKL 2017),
+Corollary 4.1(c) (polygons: Nazarov–Podkorytov 1995 §0 item 1), as known; Travaglini, Colloq. Math. 65 (1993), Thm 1). Partly known:
+Theorem 4′ (Yudin's method; localisation at a vertex in Travaglini 1993; statement not found). Standard: Lemma 2. New as far as we can tell:
+Theorem 1, Corollary 1.1, Theorem 4, Corollary 4.1(a), (b), (d), Theorem 5, Corollary 5.1.
+
+## Coordinator's conclusion (2026-12-07 06:51 PT)
+- **N223 VERIFIED partial (hostile + blind A + blind B; conjecture open):** (C) ⟺ (Q*_n), with a counterexample W = [0,1)ⁿ ∪ Z (Z ⊂ ℚⁿ countable)
+  if (Q*_n) fails; (C) in dimension n ⇒ dimension n − 1; n = 2: L_λ(W) ≥ (C₀²/(48γ)) ln² λ under a fat extreme (H) in one lattice direction —
+  sets star-shaped w.r.t. a disc, Lipschitz domains (Ω ⊂ W ⊂ Ω̄), polygons (known), polynomial cusps (in their own direction); n ≥ 2: locally
+  convex extreme ⇒ c lnⁿ λ; protrusions covered by ≤ N^{1−ε} hyperplanes are removable (e.g. a disc ∪ bounded subsets of finitely many lines).
+- Fixes to apply in a paper: F1–F7, L1–L2 (hostile); ε ≤ 1 and bounded line subsets in Corollary 5.1 (blind A); (H) for 4.1(d) only in
+  the direction π (blind B).
+- Open: (Q*_2); smallest open case a square with four exponentially thin polygonal cusps (fibre/coset methods give ln N · ln ln N).
+
