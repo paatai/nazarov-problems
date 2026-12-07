@@ -490,3 +490,197 @@ are far from those in (1.3), and we have not tried to optimize them."
 - **O5.** Line 602 [BD]: add the volume ("Collect. Math. **57** (2006), Vol. Extra, 1–36"). Line 611 [Ko]: one could add
   DOI 10.7907/0p2k-ah86.
 - **O6.** Line 586: the progression values for l ≥ 3 are also values found by the search, that is, upper bounds; say so.
+
+## Re-review (round 1)
+
+**Version checked.**
+
+| file | md5 | size |
+|---|---|---|
+| `main.tex` | 5e65a45150ef6251c5442830b5aab737 | 630 lines |
+| `main.pdf` | db06364575676a77654b59f9cbed1f46 | 16 pp. |
+| `code/smallest_case.py` | dbb99684e2915a30502d2a61fbcc194c | 394 lines |
+| `code/smallest_case.txt` | d9a31e68e8fc7f915443b26b493dc154 | 188 lines |
+| `code/checks.py`, `code/checks.txt` (unchanged) | 8b430c47449dc4638d9866e0749b576f, 06ba677cb04489fd6bf7a86cc0f9fe42 | |
+| `REVISIONS.md`, `AUDIT_paper_2.md` (read) | 4fa2b28eac8e7a23e1597fae3d3f14fb, f215bbc3bf2f79c9ecd6011935423d51 | |
+
+- I compared the revision with the audited version by a word-level diff of every line. The audited version is `main.tex`
+  md5 d7cbbd2c0620040a1cebfb286aaf6c9e with the old script b0bb17f3…, both taken from commit 1b329d7 with read-only git.
+- The changed lines are 49, 65, 128, 142, 147, 367, 371, 381, 385, 405, 448, 566, 575–582, 586, 588, 590, 594, 611 and
+  614. The file still has 630 lines, and every change replaces text within an existing line.
+- Every change is listed in `REVISIONS.md`, and nothing else changed.
+
+**Verdict: PASS.** No required change remains.
+
+### Item 1 — my R1 (§9) and my R2
+
+**Rerun.**
+- `code/smallest_case.py` was rerun in /tmp (numpy 2.5.5, one thread). Its output is byte-identical to `smallest_case.txt`.
+  The wall time was 4 min 41 s, because a second job was running on the machine; the user CPU time was 72 s.
+- The rows of Table 1 (lines 575–582) are character for character the "Table 1" rows printed by the script.
+- The columns R(A_p∪B), #i(A_p), K_φ and R(S) are unchanged from the audited version. In the value columns every entry
+  decreased or stayed the same, and the new values agree with my round-1 evidence tables or are slightly smaller.
+
+**Code review.**
+- `gram` is exact for E = {x : dx ∈ F}, with χ̂_E(r) = χ̂_F(r/d) when d | r and 0 otherwise.
+- `periodized_mask` is the grid version I proposed.
+- `descend` with d > 1 takes the heaviest residue class mod d and the function g with f(x) = e_ρ(x)g(dx). This is
+  correct, since the matrix is block-diagonal over the classes.
+- `descend` returns the eigenvalue of the set for which it was computed. `refine` uses no random numbers.
+- `report` takes min(value found, v_l) for the longest progression and asserts that the result is ≤ β(m).
+- Line 566 describes the code correctly:
+  - the six old starts and the ten best periodized arcs, each used exactly and as a grid set with d = 1;
+  - at most forty alternations from each start;
+  - local searches with the six old starts at the beginning and at the end, and proposals evaluated by at most ten
+    alternations from the best set so far;
+  - a final evaluation from the periodized arcs.
+
+**Independent check.** I used a script in /tmp, not saved in the repository. It reconstructs all 80 sets (8 primes, 5
+columns, m = 1/4 and 1/2) from the printed configurations. It recomputes values with closed-form arc coefficients, with
+no FFT and no grid.
+- **Progression values.** Every printed v_l (l = 2, …, 8, at both values of m) is the exact value of an arc for
+  {0, …, l−1}, to the printed digits. Hence the bounds (B1) and (B2) used at line 586 are rigorous, independently of the
+  search.
+
+  | l | v_l at m = 1/4 | v_l at m = 1/2 |
+  |---|---|---|
+  | 3 | 1.471151·10⁻³ | 4.984184·10⁻² |
+  | 4 | 7.262746·10⁻⁵ | 1.133583·10⁻² |
+  | 5 | 3.347778·10⁻⁶ | 2.331431·10⁻³ |
+
+- **Longest progressions.** A brute-force routine gives the printed length for all 80 sets, and every printed
+  progression lies in its set.
+- **Bounds.** Every one of the 80 reported values is ≤ β(m) and ≤ v_l for the longest progression in the set.
+  - At m = 1/4 the largest entry is 2.0·10⁻², below β(1/4) = 2.492·10⁻².
+  - Every A_p∪(A_p+1) and every random set contains a three-term progression, and their entries are ≤ v₃.
+  - These sets contain a four-term progression: A_p∪(A_p+1) for p = 17, 19, 31; random for p = 11, 17, 29, 31; searched
+    for p = 7, 11, 17, 29; single for p = 7. All their entries are ≤ v₄ = 7.2627·10⁻⁵. In particular
+    A₁₇∪(A₁₇+1) = 7.2627·10⁻⁵, against 4.4·10⁻³ in the audited version.
+  - At m = 1/2 the same holds with β(1/2) = 0.1817, v₃ = 4.984·10⁻² and v₄ = 1.134·10⁻².
+- **Substitutions by v_l.** All 13 print the factor 1.000000000. So the value found exceeds v_l by less than 5·10⁻¹⁰
+  relative, as line 586 says.
+- **Periodized arcs.** Every best periodized-arc value printed agrees with my exact value. The maximal relative
+  deviation is 3.3·10⁻⁵, which is rounding, and the printed d is optimal among all positive differences. Every set found
+  that is a single arc reproduces its value.
+- **Quoted progressions.** The progressions at line 586 lie in A_p∪(A_p+1): 0, 16, 32 for p = 7; 36, 206, 376, 546 for
+  p = 17; 81, 196, 311, 426 for p = 19; 128, 378, 628, 878 for p = 31.
+
+**Text of §9.**
+- **Line 586.**
+  - (B1) and (B2) are proved by Lemma 2.1(a),(c) and the 2×2 computation of Remark 6.2.
+  - The list v₂, …, v₈ = 2.5, 1.5, 7.3, 3.3, 1.5, 6.5, 2.8 equals the "rounded" line of the output.
+  - My O6 is applied: the values for l ≥ 3 are described as values found by the search, that is, upper bounds.
+  - "Agrees to five digits with β(1/4)" is right (2.4921·10⁻² against 2.492092·10⁻²), and so is "this checks the
+    computation of the eigenvalues".
+  - The value 7.3·10⁻⁵ occurs in exactly eight entries: p = 7 single, p = 11 random, p = 17 A∪ and random, p = 19 A∪,
+    p = 29 searched, p = 31 A∪ and random. All eight are 7.2627·10⁻⁵ = v₄, and every one of these sets has longest
+    progression 4.
+- **Line 588.**
+  - Row minima: the searched displacements give the minimum for p = 7, 11, 17 (2.2223·10⁻⁶, 2.5912·10⁻⁶, 2.9646·10⁻⁷).
+    These are the three smallest values in the table; the next is 4.79·10⁻⁵.
+  - For the other primes the row minimum is the random set at p = 13 and 29, and A_p∪(A_p+1) at p = 19. At p = 23 the
+    random and searched sets both give 4.0228·10⁻⁴, and at p = 31 A_p∪(A_p+1) and the random set tie.
+  - The three smallest cases use d = 10, 30, 40 with F a single arc. The bottom eigenvector puts 99% of its mass on 4, 5
+    and 4 frequencies, and the values on these frequencies are 7.2627·10⁻⁵, 1.5942·10⁻⁵ and 7.2627·10⁻⁵.
+  - The searched configurations have R ≤ 7. Compared with v_{R+1}, the searched value is smaller only at p = 7
+    (2.22·10⁻⁶ < v₅ = 3.35·10⁻⁶), as stated.
+  - The m = 1/2 ranges come from the extremes 0.12483–0.14066, 0.011336–0.048200, 0.011336–0.047519, 0.011336–0.043998 and
+    0.015707–0.049842, rounded outward. The m = 1/2 progression values are correct.
+- **Line 590.** I recounted from the output.
+  - 32 of the 40 entries at m = 1/4 are attained, to five digits, by a single periodized arc. In 31 of them the set found
+    is {x : dx ∈ I} with one arc. For the single set at p = 7, the value 7.2627·10⁻⁵ equals the exact periodized arc with
+    d = 32. No entry relies on v_l alone.
+  - Six more have F with two or three arcs: A∪ at p = 13 (d = 55, 2 arcs), searched at p = 13 (d = 5, 3 arcs), single at
+    p = 17 (d = 204, 2 arcs), random and searched at p = 23 (d = 51, 2 arcs), and A∪ at p = 29 (d = 135, 2 arcs).
+  - The exceptions are A₇∪(A₇+1) (d = 1, 21 arcs) and the single set at p = 11 (d = 1, 488 arcs).
+  - Theorem 1.5 applies as stated: E = {x : Dx ∈ F} with F ∈ 𝒜_k. Closures of unions of cells differ only by null sets.
+- **Deleted and reworded sentences.** None remains: "increase slowly", "check of the method", "three times … to three
+  digits", "the smallest values, down to …", and the old ranges and table values.
+- **No conclusion depends on the old values.** Line 152 and §10 quote no numbers, lines 588–590 rest on the new data, and
+  `STATUS.md` was updated consistently (my R1(g)).
+
+**R2 (line 594).** The sentence was replaced verbatim by the one I proposed. It is accurate: Theorems 1.2 and 1.5 and
+Corollary 1.4 are explicit up to the constants A″ and A‴ of [Na1], and Theorem 1.3 also involves B_ρ (cf. line 371).
+
+### Item 2 — audit 2's items as applied
+
+- **R1 (line 586).** The value is now 3.3·10⁻⁶; the output gives 3.3478e-06, and values are now rounded once, from the
+  doubles.
+- **O1.** The ranges are rounded outward; see Item 1.
+- **O2 (lines 381, 385, 405).** λ − λ′ is now used throughout, consistent with (1.5) at line 59 and with line 102.
+  - I re-derived the proof of Corollary 5.3. Here H(λ′) = {r ∈ H : λ′ + r ∈ Λ₁} and φ(λ′) = λ′ + min H(λ′).
+  - For r ∉ H there are at most ρ₁₂(r) ≤ K unanchored pairs.
+  - For r ∈ H we have r ∈ H(λ′), so r₀ = min H(λ′) ∈ H∖{r}, and (λ′+r₀, λ′+r) ∈ Λ₁² has difference r₀ − r ≠ 0. This
+    gives at most R(T−1) pairs, so K_φ ≤ K + RT.
+  - Exchanging Λ₁ and Λ₂ indeed replaces ρ₁₂(r) by ρ₁₂(−r).
+  - Remark 5.5: if r < 0, then λ′ = λ + |r| ∈ (|r|, Y + |r|]; if r > 0, then λ = λ′ + r ∈ (r, Y]. The bound on K_φ is
+    unchanged.
+  - ρ₁₂ occurs nowhere else. Line 104 (φ(λ′) = λ′ − r for Λ₂ ⊂ Λ₁ + r) is unaffected and correct.
+- **O3 (line 367, Remark 5.2(1)).**
+  - For J ≤ 2, write Λ = (Λ ∩ (Γ+s₁)) ∪ (Λ∖(Γ+s₁)). Both parts are subsets of translates of Γ ∈ 𝒵_R, so Λ ∈ 𝒰_R; the
+    definition of 𝒰_R at line 76 does not require disjointness.
+  - Γ ∪ (Γ+1) with Γ = {4^j} has N(1) = ∞.
+  - For J ≥ 3, suppose Λ = Γ ∪ (Γ+1) ∪ (Γ+2) = Λ₁ ∪ Λ₂. For each j, two of 4^j, 4^j+1, 4^j+2 lie in one Λ_i, with
+    difference 1 or 2. The triples are disjoint for distinct j, so by pigeonhole over j some N_{Λ_i}(1) or N_{Λ_i}(2) is
+    infinite.
+  - The old sentence was inaccurate for J ≤ 2. The new one is correct and proved in place.
+- **O4 (lines 49, 65).** Draft lines 4280–4281 read "It is worth recalling, however, that Zygmund himself proved his
+  theorem for Fourier series with the Hadamard gaps". The new line 65 is consistent with line 149 (finite unions,
+  "see Zygmund [Zy], …") and with draft line 3697. zbMATH has no review text for [Zy].
+- **O5 (line 371).** μ(E′)^{−(2+ε)} ≤ μ(E′)^{−3} for μ(E′) ≤ 1 and ε ≤ 1. Draft lines 3754–3756 indeed say "for an
+  arbitrarily small ε > 0".
+- **O6 (line 147).** Draft lines 4333–4338 are the Chapter 2 bound ∫_E|f_j|² ≤ (1 − e^{−Aμ(E)μ(Σ_j)})‖f_j‖². Its proof is
+  §2.2 of the draft ("Strong annihilation of sets of finite measure", lines 1857–2137), which uses "a special case of the
+  Turan lemma (Theorem 1.4)" at line 2037.
+- **O7 (line 142).** "Shrinking the arcs", rather than one arc, is the correct version. Then C(E,Λ) ≤ C(E′,Λ) ≤
+  F^arc_{R,k}(m) by Lemma 2.1(a) and Theorem 1.5 with D = 1.
+- **O8.** Not applied. It was optional and would add claims, so this is fine.
+- **O9 (lines 611, 614).** [Ko] now reads "O. E. Kovrijkine", and the DOI 10.7907/0p2k-ah86 resolves to the thesis
+  record. [Mi] now has "no. 4", which agrees with my Task 4 check.
+- **O10 (abstract).** "With nonzero index" is correct and agrees with the definition at line 122.
+
+### Item 3 — my optional suggestions; new errors; new claims
+
+- **My optional suggestions.**
+  - O1 is applied (line 448, "by Lemma 2.3(a)").
+  - O3 is applied (line 128, "neither endpoint of the interval can be removed"). This is correct: Remark 6.2 puts both
+    endpoints in σ_ess.
+  - O6 is applied (line 586), and the [Ko] DOI from O5 is added.
+  - The [BD] volume from O5 was rightly not added. zbMATH 1107.30021 gives "Collect. Math. 2006, Spec. Iss., 1–36" with no
+    volume number, and the entry matches this. My round-1 "vol. 57" should not be used.
+  - O2 was not applied, because it would add claims; this is fine. O4 needed no change.
+- **New errors.** I found none in any changed line.
+- **New mathematical content.** It consists only of elementary statements proved in place:
+  - (B1) and (B2) at line 586;
+  - the J ≤ 2 and J ≥ 3 statements of Remark 5.2(1);
+  - the parentheticals at lines 142 and 371;
+  - the application of Theorem 1.5 at line 590.
+
+  No new theorem, unproved claim or novelty claim was added.
+
+### Item 4 — build, metadata, writing rule
+
+- **Build.** I ran pdflatex three times in /tmp, each with exit code 0. The log has no warning, no undefined reference
+  and no over- or underfull box; the only matches are informational lines of the `rerunfilecheck` package. The PDF has
+  16 pages.
+- **Committed PDF.** After normalizing /CreationDate, /ModDate and /ID, the rebuilt PDF is byte-identical to `main.pdf`
+  (511433 bytes), and the `pdftotext` outputs are identical. The committed PDF is current.
+- **Metadata.** `pdfinfo` gives Title "On Nazarov's question about unions of two Zygmund spectra", Author "Curated by
+  Paata Ivanisvili", and empty Creator and Producer.
+- **Writing rule.**
+  - Line 597, the last line before the bibliography, is unchanged and is exactly the prescribed acknowledgment sentence.
+  - A case-insensitive search of `main.tex` and `code/` for company, lab, product and agent terms and for e-mail domains
+    finds no other occurrence.
+  - The only new URL is a DOI link, and no publisher is named.
+- **Other code.** `code/checks.py` is unchanged; its rerun is byte-identical to `checks.txt`.
+
+### Remaining required changes
+
+None.
+
+### Optional (no action needed)
+
+- **O-RR1.** The calibration of v_l uses ten starting sets plus the periodized arcs and at most sixty alternations
+  (`smallest_case.py` line 306, output line 3). Line 566 gives forty alternations for the sets of Table 1, and the paper
+  does not describe the calibration settings. This is harmless, since each v_l equals the exact value of an arc to the
+  printed digits. One could add "(ten starting sets, at most sixty alternations)" at line 586.

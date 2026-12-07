@@ -75,7 +75,7 @@ Comm. Math. Phys. 402 (2023), no. 2, 1513–1549 (zbMATH 1528.42012; Theorem 4.3
 21 (1948), 52–69 (zbMATH 0032.06301). The printed translation of N93 was not compared with the draft (no page numbers are used).
 
 ## Status
-**Revisions applied, awaiting confirmation by both auditors** (`REVISIONS.md`).
+**FINAL** (passed two independent paper audits; both re-reviews PASS on main.tex md5 5e65a451…, main.pdf md5 db063645…; `REVISIONS.md`).
 
 ## Audits
 - 2026-12-06 18:52 PT: paper audit 1 (bc-75a25a7a…) and paper audit 2 (bc-451ea748…) launched. Statements beyond the verified list get blind checks:
@@ -93,3 +93,4 @@ Comm. Math. Phys. 402 (2023), no. 2, 1513–1549 (zbMATH 1528.42012; Theorem 4.3
   Remark 5.2(1) to J ≥ 3 with an example).
 - 2026-12-06 20:12 PT: revisions applied (`REVISIONS.md`): audit 1 R1 (periodized-arc starts, reported values min(search, v_l), rerun with fixed seeds; Table 1 entries decreased or stayed the same, configurations unchanged; trend sentence deleted, l. 586–590 rewritten) and R2; audit 2 R1 (3.3·10⁻⁶); optional audit 1 O1, O3, O5 ([Ko] DOI), O6 and audit 2 O1–O7, O9, O10 applied, audit 1 O2, O5 ([BD] volume) and audit 2 O8 declined (O4 needs no change); `main.tex` 630 lines (md5 5e65a451…), `main.pdf` 16 pp. (md5 db063645…), clean three-pass build.
 - 2026-12-06 20:29 PT: paper audit 2 re-review (round 1, md5 5e65a451…): **PASS** — its R1 and optional edits correct (incl. Remark 5.2(1) for J ≤ 2 vs J ≥ 3 and the outward-rounded l. 588 intervals); its rerun of `smallest_case.py` matches the committed output byte for byte; all 80 regenerated values respect the progression bounds; no new claims; clean build, PDF current, metadata fine. Optional note (l. 566 understates the effort used to compute v_l) not applied, to keep the audited version. Paper audit 1 re-review pending.
+- 2026-12-06 20:30 PT: paper audit 1 re-review (round 1, md5 5e65a451…): **PASS** — its rerun of `smallest_case.py` reproduces the committed output byte for byte and Table 1 matches; an independent closed-form check shows all 80 entries respect β(m) and the progression bounds; R1, R2 and audit 2's items (incl. Remark 5.2(1)) correctly applied; clean build, PDF current, metadata correct. Status: **FINAL** (passed two independent paper audits).
