@@ -154,7 +154,8 @@ The gap is positive in all seven cases. All numbers in Remark 7.1 come from this
 are not used in any proof.
 
 ## Status
-**Revisions applied (`REVISIONS.md`); awaiting confirmation by both referees.** Paper audits 1 and 2: PASS WITH MINOR
+**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 1cb4b446…, main.pdf md5 2fae7698…, 15 pp.).
+Paper audits 1 and 2: PASS WITH MINOR
 REVISIONS, no mathematical error. All required changes are applied (audit 1 R1–R7, audit 2 R1–R3; at ll. 35 and 93 one merged
 sentence: the obstruction is for κ = 0, and what fails is μ(A) ≥ φ_{0,δ}(μ(C)), not (1.4)). Optional: audit 1 O1 (first
 part), O2–O5, O6 (cross-reference only), O8 and audit 2 O1–O5 applied; audit 1 O1 (second part), O6 (added concavity claim), O7
@@ -194,4 +195,8 @@ warning is gone from all passes; 15 pp.
   the convex extension of Ψ and the segment estimate hold, so the corollary is an instance of (H_T)); all ten required changes applied correctly;
   optional changes correct, declined items soundly reasoned; zero warnings in pass 3, no duplicate-destination warning in any pass; PDF, metadata
   and writing rule fine. Optional: the new Remark 7.1 sentence could be worded more precisely. Paper audit 2 re-review pending.
+- 2026-12-07 04:06 PT: paper audit 2 re-review (round 1, main.tex md5 1cb4b446…): **PASS** — Corollary 7.2 re-derived and VALID (Ω exists and is unique by
+  [BN, Lemma 3.1]; μ̂ log-concave with supporting convex set K×Ω; push-forward, Knothe and Brenier claims hold, McCann's Main Theorem applied to
+  the convex extension Ψ; an instance of (H_T)); required changes of both reports applied correctly; zero warnings in the final log; PDF current;
+  metadata exact. Status: **FINAL** (passed two independent paper audits).
 

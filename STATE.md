@@ -13,9 +13,9 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 42
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 43
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13),
-cww-constant (17), dirichlet-convex (19), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13), green-potential (19),
+cww-constant (17), dilation-transport (15), dirichlet-convex (19), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13), green-potential (19),
 jlm-constants (16), large-spaces (13), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), random-sparse-zygmund (18), respectable-interior (16),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), turan-small-sets (22), two-point-bellman (12), zygmund-union (16).
@@ -23,7 +23,6 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - schwartz-interpolation (N163): paper written (20 pp.; 03:54 PT); paper audits 1, 2 running (bc-7d69ed9a…, bc-9fdd38ff…); 14 beyond-the-list items split for blind checks.
 - sparse-matrix-weights (N031): paper written (14 pp.; 03:53 PT); audits deferred until constructor B's verification (d ≥ 3) returns.
-- dilation-transport (N105): paper (15 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS; revisions applied (03:57 PT; main.tex md5 1cb4b446…; zero warnings; flagged: Corollary 7.2 statement changed, Ĉ = C×Ω, supporting set K×Ω); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -103,7 +102,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   by model transport (one monotone map ν_κ → μ per gap; transfer lemma L2; BN's reduction to single gaps); R^n via BN localization (not
   transport); cylindrical sets via Knothe; obstruction P7: the Bourgain–Bobkov information along the plan's own segments cannot give the sharp
   form (κ = 0; Knothe/product); open: a single global plan. Blind level 1: T1 VALID, P7 VALID; hostile: T1, P7, P8 VALID, P6 VALID WITH FIXES ⇒ **N105 VERIFIED partial** (02:33 PT;
-  1D model-transport proof + obstruction; novelty: new as far as we can tell). Paper written (15 pp.); paper audits running.
+  1D model-transport proof + obstruction; novelty: new as far as we can tell). Paper FINAL (15 pp.).
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)

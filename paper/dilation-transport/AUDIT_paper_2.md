@@ -3,8 +3,8 @@
 Referee: paper auditor 2 (independent of paper auditor 1). Audited version: `main.tex` md5 6f24414e7b71a8e40f8cc98910e6951e,
 `main.pdf` md5 a9f5bea754e6f686de9204cd40b48072 (15 pp.). Line numbers refer to `main.tex`.
 
-Status of this file: complete. Verdict: **PASS WITH MINOR REVISIONS** (required changes R1–R3, optional O1–O5; see the
-last section).
+Status of this file: complete. First round: **PASS WITH MINOR REVISIONS** (required changes R1–R3, optional O1–O5;
+section "Verdict"). Re-review (round 1) of the revised version (`main.tex` md5 1cb4b446…): **PASS** (last section).
 
 ---
 
@@ -450,3 +450,119 @@ endpoint at infinity" is correct only for K = ℝ. The display (6.1) and the res
   assigned in `STATUS.md` line 157 (items 1–7 are assigned to the other referee; I checked them as written, Part 4).
 - No file other than this report was written in the repository; scratch work is in `/tmp` (`audit2_build`, `audit2_p7`,
   `audit2_src`).
+
+---
+
+## Re-review (round 1)
+
+Re-reviewed version: `main.tex` md5 1cb4b446291fb7ff155a27298c0f71fb, `main.pdf` md5 2fae769811e112e16974f1b6c09cbb2c
+(15 pp.), with `REVISIONS.md` and the updated `STATUS.md`. I compared it with the audited version (md5 6f24414e…, taken from
+the commit history) by a line and word diff. Exactly 24 lines changed (35, 93, 98, 100, 112, 114, 312, 399, 403, 407, 415,
+422, 424, 490, 494, 496, 498, 503, 505, 511, 549, 594, 614, 638), the line count is 642 in both versions, and these are
+exactly the lines listed in `REVISIONS.md`; nothing else changed. In `code/`, only the docstring of `p7_check.py` changed.
+
+### Corollary 7.2 (changed statement, ll. 503, 505, 511): **VALID**
+I re-derived the new statement and proof step by step.
+1. *Ω.* By [BN, Lemma 3.1] (p. 59; κ = 0 in dimension n−1), an absolutely continuous log-concave λ is concentrated on an
+   open convex set Ω ⊂ ℝ^{n−1} and has there a positive density q with q(tx+(1−t)y) ≥ q(x)^t q(y)^{1−t}, i.e. q is
+   log-concave. (I checked this against the source: "concentrated on an open convex set K in ℝⁿ and has there a positive
+   density p" satisfying (3.1), and "the log-concavity of the measure amounts to the log-concavity of its density".) The
+   definite article is justified. If Ω₁ and Ω₂ both qualify, a point of Ω₁ outside cl Ω₂ has a ball in Ω₁ disjoint from
+   Ω₂, and this ball has positive λ-measure, which is impossible. So Ω₁ ⊂ cl Ω₂, hence Ω₁ ⊂ int cl Ω₂ = Ω₂, and
+   symmetrically.
+2. *Log-concavity and supporting set.* μ̂ is concentrated on the open convex set K×Ω, and has there the positive density
+   eˣq(y), whose logarithm x + log q(y) is concave. The converse half of [BN, Lemma 3.1] (κ = 0, dimension n) gives
+   log-concavity. By the uniqueness in step 1, K×Ω is the supporting convex set, in the sense of [BN] that Theorem 1.1 and
+   l. 421 use.
+3. *Push-forward.* μ̂(Ĉ) = μ(C)λ(Ω) = μ(C) > 0. Since λ(Ω) = 1, the measures μ̂_Ĉ and μ_C⊗λ agree on products, so they are
+   equal. T̂ is defined on (log m,0)×Ω, which has full μ̂_Ĉ-measure, and it maps into K×Ω. Finally
+   T̂_#(μ_C⊗λ) = (T_#μ_C)⊗λ = μ̂.
+4. *Knothe.* Under both measures, x is independent of y and y has law λ. So, for every ordering of the coordinates, each
+   step of the recursion maps the conditional law of a y-coordinate to the same law (identity), and maps μ_C to μ in the
+   x-coordinate (map T). Replacing ℝ^{n−1} by Ω changes nothing here.
+5. *Brenier.* Ψ is finite and continuous on [log m, ∞). Near log m, T(x) ≥ log(m(x−log m)/(1−m)) (from e^h − 1 ≥ h) and
+   T ≤ 0, so T is integrable at log m. On (log m,0), Ψ′ = T is increasing, and at 0 both one-sided derivatives are 0
+   (T(0−) = 0). So Ψ is a proper lower semicontinuous convex function on ℝ, and Φ is convex on ℝⁿ. Φ is finite and
+   differentiable on (log m,∞)×ℝ^{n−1} ⊃ (log m,0)×Ω, with ∇Φ = T̂ there. McCann's Main Theorem applies: the source is
+   absolutely continuous, and the gradient is unique μ̂_Ĉ-a.e.
+6. *Segments and masses.* For z = (x,y) with y ∈ Ω, Â ∩ [z,T̂(z)] = (A∩[T(x),x])×{y}, so the estimate is that of
+   Theorem 1.3, which holds for every x ∈ (log m,0). Also Ĉ ⊂ Â, and μ̂(Â) = μ(A)λ(Ω) = μ(A) < μ(C)^δ = μ̂(Ĉ)^δ.
+
+The corollary is now literally an instance of (H_T), with supporting convex set K×Ω, as it is used at ll. 429 and 514 and
+in Problem 9.2 (l. 598). No fix is needed.
+
+### (a) Required changes of both reports: all applied correctly and completely
+- **A2 R1 = A1 R1 (ll. 422, 424).** The display is now `equation*`, and (H_T) keeps its tag with its own anchor (`AMS.1`).
+  (7.1) (`eq:Ncond`) and (7.2) (`eq:massgoal`) have anchors `equation.7.1` and `equation.7.2`. The numbering is unchanged,
+  and the duplicate-destination warning appears in no pass (see (d)).
+- **A2 R2(a), (b), merged with A1 R2 (ll. 35, 93).** Both sentences now restrict the claim to κ = 0, as in Theorem 1.3, and
+  name the inequality that fails, μ(A) ≥ φ_{0,δ}(μ(C)). Neither says any longer that the sets violate (1.4). "Log-concavity"
+  in the abstract is consistent with κ = 0. The reference to Problem 9.3 resolves, and Problem 9.3 asks exactly about the
+  other values of κ. Correct.
+- **A2 R2(c) (l. 494).** Applied verbatim.
+- **A2 R3 (l. 403).** Applied verbatim. The matching edit at l. 112 ("for pairs of intervals that share an endpoint of K") is
+  also correct. Lemma 2.3(b) uses (a,β),(b,β), and the reflection uses (α,·). The tails of μ_R and μ_L are intervals (x,β)
+  in K_R = (z,β) and intervals (α,x) in K_L = (α,z). The other uses of "half-lines" (ll. 69, 114, 201, 203, 350) either name
+  the intervals (x,β) explicitly or refer to [BN, §6], and none says anything about endpoints at infinity. No change needed.
+- **A1 R3 (l. 407).** Correct, including the reviser's "with a supporting interval": point masses are κ-concave for every κ
+  but have no density. For κ = 1, (6.1) makes F and G = 1−F concave, so F is affine; then F maps K onto (0,1) only if K is
+  bounded, and μ is uniform. Conversely, a uniform measure on a bounded interval satisfies (6.1) with equality, and these
+  are exactly the 1-concave measures with a supporting interval (Borell's description, l. 53). For κ = 0, (1.2) on the
+  pairs of intervals of l. 403 gives (6.1) for every log-concave measure with a supporting interval, and the example of the
+  remark is in the class but is not log-concave.
+- **A1 R4 (ll. 100, 415).** Applied as A1 specified, and correct. The nondecreasing map pushing an atomless measure forward is
+  unique a.e. In dimension one the Knothe map is this map by definition, and the Brenier map is a nondecreasing gradient, so
+  it is this map too.
+- **A1 R5 (l. 399).** Applied. The reviser's prefix "Apart from the closedness of Ã (Lemma 3.1(b))" is accurate: the proof of
+  Lemma 3.1(b) uses the defining property of the points x_j ∈ Ã for arbitrary intervals Δ ∋ x and Δ_j ∋ x_j.
+- **A1 R6 (l. 498).** Applied, and correct. By Step 2, x − x₀ = log(1+(1−m)e^{−y}), which tends to log(2−m) as y ↓ 0.
+- **A1 R7 (ll. 35, 98, 112, 399, 415).** Applied. The lists of maps now match the proof:
+  - a left boundary gap uses ν_κ → μ;
+  - a right boundary gap uses ν_κ → μ̌, with the set reflected;
+  - an interior gap uses ν_κ → μ_R and ν_κ → μ̌_L.
+
+  The maps to the reflected measures are concave by Lemma 2.3 applied to those (κ-concave) measures. Dropping "to μ" at
+  ll. 35 and 415 is correct.
+
+### (b) Applied optional changes: correct, and none adds a claim
+- **A2 O2 (l. 549), and A2 O3 = A1 O1 first part (l. 496).** As proposed.
+- **A2 O4 (l. 490).** Steps 2–6 are written for every m ≤ 1/2 and τ > 0: "Fix τ > 0" is in Step 4, and "m ≤ 1/2" is all
+  Step 6 needs. I recomputed the case δ = 1/2, m = 0.3, τ = 0.002: m e^{−τ}(δ+ε_δ) ≈ 0.15516, which is less than
+  1 − 0.7^{1/2} ≈ 0.16334. So Step 6 does not give (7.2) = `eq:massgoal` there, as the new text says.
+- **A2 O1 and O5.** Covered under Corollary 7.2 above.
+- **A1 O2.** The citation is now [McC, Main Theorem].
+- **A1 O3 (ll. 114, 312).** The attribution to [NSV] is weaker than before, which agrees with Part 6 of this report.
+- **A1 O4 (l. 594).** The statement is weaker than before.
+- **A1 O5.** [Bob07] "paper no. 39" was checked against the journal header in the first round. [Tsu] vol. 9, no. 1,
+  pp. 219–253 (2021) is confirmed by the DOI record of 10.1515/agms-2020-0128.
+- **A1 O6 (l. 100).** This is a cross-reference that restates Remark 5.2(b). The right map is the restriction of the
+  two-sided map to (0,c_κ). The left map Ť_L is conjugate under x ↦ −x to the restriction ξ ↦ −Ť_L(−ξ). So "up to
+  reflections" is accurate, and the label `rem:centre` resolves to Remark 5.2.
+- **A1 O8.** Only the docstring changed. I reran the script on one core (29 s), and its output is byte-identical to
+  `code/p7_check_output.txt`.
+
+### (c) Declined items: the reasons are sound
+- **A1 R3's κ < 1 add-on, A1 O6's concavity claim, A1 O7's uniqueness claim.** Each would be a new claim whose proof is not
+  in the paper and which the paper does not use. Declining them is right.
+- **A1 O1, second part.** The reviser's objection is correct. The plan T = F⁻¹∘F_Ã is continuous, because μ has a positive
+  density and μ_Ã has no atoms. So at a gap endpoint a that is a limit of points of Ã where (H_T) holds, passing to the limit
+  gives |A∩[a,T(a)]| ≥ (1−δ)|T(a)−a|. "(H_T) says nothing about them" is therefore not accurate in general.
+
+### (d) Build, PDF, metadata, writing rule
+- **Build.** I built a fresh copy in `/tmp` with three pdflatex passes on one core; each exited with code 0. Pass 1 reports
+  the undefined references, as expected, and pass 2 reports only "Label(s) may have changed". Pass 3 and the final
+  `main.log` have no warning of any kind: no LaTeX, package or pdfTeX warning, no undefined reference or citation, and no
+  over- or underfull box. The duplicate-destination warning occurs in no pass. The output has 15 pages. I deleted the scratch
+  build afterwards, and the paper directory contains no auxiliary files.
+- **Committed PDF.** It is current. The rebuilt PDF has the same size (433535 bytes) and is byte-identical to it once
+  CreationDate, ModDate and the document ID are normalized; the `pdftotext` output is also identical.
+- **Metadata.** `pdfinfo` gives Author "Curated by Paata Ivanisvili", empty Creator and Producer, and the title unchanged. The
+  preamble (ll. 1–33, including `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor`) is unchanged.
+- **Writing rule.** The acknowledgment line (l. 606) is unchanged and is the project's standard closing line. No other
+  company, laboratory or product name occurs in `main.tex`, the PDF text, `REVISIONS.md` or `STATUS.md` (searched).
+- **STATUS.md.** The md5 sums and the corrected build statement in `STATUS.md` match what I found.
+
+### Verdict of the re-review: **PASS**
+No required change remains. Corollary 7.2, in its changed statement, is VALID. All required changes of both reports are
+applied correctly and completely, the applied optional changes are correct and add no claim, the declined items have sound
+reasons, and the build is clean with the committed PDF current.
