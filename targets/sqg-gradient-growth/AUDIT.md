@@ -26,5 +26,23 @@ From `blind_statements.md`, `NOTE.md` §§1–3 and the cited theorems only, own
 - S3 (Theorem 3): M/8 − 4/3 exact; the maximum of |∇θ_0| is at the four points x_1, x_2 ∈ {−π/6, −5π/6}; on ℝ² the cut-off must be adapted.
 - S4 (Prop. 6.1, Cor. 6.3): the threshold carries a factor ‖∇Θ_0‖_∞^{−3} (C = 64/√π); the Type-I corollary needs a Hessian bound and then gives
   G ≳ M^{1/(2+c_2)}, c_2 the Type-I upper-bound constant.
-Status: S1–S4 blind-verified (S4 with fixes); hostile audit (bc-7c50c2b1…) running — must confirm the use of DEJ v3.
+Status: S1–S4 blind-verified (S4 with fixes).
+
+## Hostile audit (all claims + literature; bc-7c50c2b1…, `audit_hostile.md`), finished 2026-12-07 14:41 PT — recorded by the coordinator
+**No fatal error.** 20 claims: 17 VALID, 3 VALID WITH FIXES, 0 INVALID. Theorem 1 VALID WITH FIXES: Drivas–Elgindi–Jeong arXiv:2305.09582v3 (2 Dec
+2026, unrefereed) states that the twisting theorems behind the published Thm 3.10 are false as stated and proves instead that some smooth data near
+sin x_2 either blow up or satisfy ‖∇ω‖_{L¹} ≥ c_0 t; this still gives arbitrarily large gradient ratios at finite times, so Theorem 1 holds, but it now
+rests on that correction, whose final topological step is only sketched — cite v3. Theorem 2 VALID WITH FIXES: m_0 = 0.060839 (§8 says 0.06085);
+credit Constantin–Vicol 2012. Theorem 3 and 3′: the rate M/8 − 4/3 and the threshold 32/3 exact; the t = 0⁺ rate and five growth ratios of §7
+reproduced. Literature: no lower bound G > 1 found anywhere; Lemma 2.3 is Wu 1997, Thm 2.3; Theorem 2 known in substance; Theorem 1, Theorems 3/3′
+and Proposition 6.1 / Corollary 6.3 new as far as we can tell (closest known: Guo–Luo's H¹ norm inflation for critical SQG).
+
+## Coordinator's conclusion (2026-12-07 14:41 PT)
+- **VERIFIED (hostile + blind):** Theorem 3 (and 3′ with the adapted cut-off) — unconditional, exact: G_𝕋(M) > 1 and G_ℝ(M) > 1 for M > 32/3, the first
+  lower bound G > 1 as far as we can tell; Theorem 2 — G ≡ 1 for M ≤ 0.060839 (blind: up to 0.112; known in substance, Constantin–Vicol 2012);
+  Proposition 6.1 (with the blind's fixes: a factor ‖∇Θ_0‖_∞^{−3}, C = 64/√π) and Corollary 6.3 (a Type-I inviscid blow-up with a Hessian bound
+  would give G ≳ M^{1/(2+c_2)}).
+- **Theorem 1 (G_𝕋(M) → ∞, no rate): VERIFIED as an implication, CONDITIONAL on the corrected Drivas–Elgindi–Jeong theorem (arXiv v3, unrefereed,
+  final topological step sketched).**
+- **N165: PARTIAL** — open: the true growth of G (any explicit rate; Lemma Q), and G_ℝ → ∞.
 

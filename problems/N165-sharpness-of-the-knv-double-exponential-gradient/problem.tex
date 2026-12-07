@@ -26,7 +26,8 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} A.~Kiselev, F.~Nazarov, A.~Volberg, \emph{Global well-posedness for the critical 2D dissipative quasi-geostrophic equation}, Invent.\ Math.\ \textbf{167} (2007), no.~3, 445--453; arXiv:math/0604185, DOI 10.1007/s00222-006-0020-3 \cite{KNV}. Location: \S1, remark immediately after the Theorem and estimate (1.2), p.~2 of arXiv v1.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: $G(M)>1$ for $M>32/3$ (explicit, exact rate);
+$G(M)\to\infty$ on $\mathbb T^2$ (conditional on a corrected 2026 theorem) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -62,7 +63,29 @@ i.e.\ $G(M)\le\exp(C_\gamma M^\gamma)$. Choi remarks: ``Since there is no contro
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial
+
+\begin{quote}
+Let $G(M)=\sup\{\sup_t\|\nabla\theta(t)\|_\infty/\|\nabla\theta_0\|_\infty:\|\theta_0\|_\infty\le M\}$ for the critical SQG equation.
+
+\textbf{First nontrivial lower bound.} For $\theta_0=\frac M2(f(x_1)-f(x_2))$ with $f(x)=\sin x+\frac14\cos2x$ (so $\|\theta_0\|_\infty=M$), the right derivative of
+$\log\|\nabla\theta(t)\|_\infty$ at $t=0$ equals $\frac M8-\frac43$ exactly. Hence $G(M)>1$ for $M>\frac{32}3$, on $\mathbb T^2$ and (with an adapted cut-off) on
+$\mathbb R^2$. As far as we can tell, no lower bound $G>1$ was known.
+
+\textbf{Small data.} If $\frac12\operatorname{osc}\theta_0\le0.060839$, then $t\mapsto\|\nabla\theta(t)\|_\infty$ is non-increasing, so $G(M)=1$ for $M\le0.060839$
+(known in substance; the constant can be improved to $0.112$).
+
+\textbf{Unbounded growth on the torus (conditional).} $G_{\mathbb T}(M)\to\infty$ as $M\to\infty$, without a rate: the rescaling $\theta(x,t)=M\Theta(x,Mt)$ turns
+the critical equation into SQG with viscosity $1/M$, and gradient growth of inviscid solutions passes to the limit. The inviscid input is the theorem
+of Drivas--Elgindi--Jeong on unbounded gradient growth; its published proof relied on statements that its authors' corrected version (arXiv v3,
+December 2026, unrefereed, with the final topological step sketched) declares false, and the conclusion used here is re-proved there. So this part is
+conditional on that correction. A Type-I blow-up of the inviscid equation would give polynomial growth of $G$.
+
+\noindent\emph{Still open:} the true growth of $G(M)$ (no explicit rate is known); unbounded growth on $\mathbb R^2$.
+\end{quote}
+
+Audit record: \texttt{targets/sqg-gradient-growth/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/sqg-gradient-growth/}).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

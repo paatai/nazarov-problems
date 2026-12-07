@@ -132,3 +132,11 @@ near $0$, and where is the threshold $M_c=\inf\{M:G(M)>1\}$? (Q5) $\mathbb T^2$ 
 | C6c | odd-odd saddle: $\partial_1\theta/u_2$ changes along the separatrix only by $\exp(-\int\partial_su_2/u_2)$ (transported for a passive scalar on a frozen saddle), so bounded Lipschitz amplification; Mechanism A as stated | [claimed] (identity); [failed] (mechanism) | §6, Lemma 6.2 |
 | C7 | growth ratios $\mathcal R(M)$ for the C2 datum and the Constantin–Majda–Tabak saddle datum ($\mathcal R_{\max}=1.43$, resp. $2.74$, at $M=64$; for the saddle datum $\mathcal R_{\max}\approx M/24$ on $32\le M\le96$; inviscid proxies $\ge3.6$ by $s=16$, resp. $\ge31$ by $s=11$ with super-exponential growth); check of the C2 rate formula; check of the C1 inequalities | [numerical] | §7, `code_A/` |
 | C8 | threshold $M_c\le4.4$ (optimised separable profiles, first-order criterion) | [numerical] | §4 |
+
+## Fixes after the hostile audit and the blind reconstruction (2026-12-07 14:41 PT)
+- Theorem 1 rests on Drivas–Elgindi–Jeong arXiv:2305.09582v3 (2 Dec 2026, unrefereed; the published twisting theorems are false as stated; the
+  corrected statement near sin x_2: blow-up or ‖∇ω‖_{L¹} ≥ c_0 t; final topological step sketched) — tag Theorem 1 as conditional on it.
+- Theorem 2: m_0 = 0.060839 (not 0.06085); credit Constantin–Vicol 2012; the blind proves the larger threshold 0.112. Lemma 2.3 is Wu 1997, Thm 2.3.
+- Theorem 3′ (ℝ²): the cut-off must be adapted (blind). Proposition 6.1: factor ‖∇Θ_0‖_∞^{−3}, C = 64/√π; Corollary 6.3 needs a Hessian bound and gives
+  G ≳ M^{1/(2+c_2)}.
+

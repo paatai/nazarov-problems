@@ -207,9 +207,11 @@ def run(name, s, n_per_unit=40, step=0.25, out=None):
     panels = make_panels(curves, n_per_unit)
     mids, mon = [], []
     for j, (ci, a, b) in enumerate(panels):
-        t = 0.5 * (a + b)
-        r, z = curves[ci].pt(np.array([t]))
-        mids.append((float(r[0]), float(z[0]))); mon.append((ci, t))
+        ts = (a, 0.5 * (a + b)) if j == 0 or panels[j - 1][0] != ci else (0.5 * (a + b),)
+        ts = ts + ((a + b) * 0.5 + 0.25 * (b - a), b)
+        for t in ts:
+            r, z = curves[ci].pt(np.array([t]))
+            mids.append((float(r[0]), float(z[0]))); mon.append((ci, float(t)))
     Msup = field_matrix(curves, panels, mids, s, mon)
     X0 = x0_grid(curves, step=step)
     M0 = field_matrix(curves, panels, X0, s)

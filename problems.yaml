@@ -3315,12 +3315,24 @@ problems:
   year: 2006
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the first lower bound beyond the trivial one: for an explicit datum of size M the gradient starts to grow at the exact rate M/8 - 4/3, so G(M) > 1 for M > 32/3 (on the torus and on the plane); for M below 0.0608 nothing grows (known in substance); and G(M) tends to infinity on the torus, without a rate, by rescaling to vanishing viscosity and transferring inviscid gradient growth of Drivas, Elgindi and Jeong (this step depends on their corrected 2026 version, which is unrefereed); a Type-I inviscid blow-up would give polynomial growth of G; open: the true growth of G'
   openness_file: catalog/openness/F_operators_pde.md
+  target: sqg-gradient-growth
   status_refs:
   - label: H. Choi, Nonlinearity 36 (2023); single-exponential gradient bound on ℝ², so the double exponential is not sharp
     url: https://doi.org/10.1088/1361-6544/acc2a6
     locator: Main Theorem 2
+  progress: partial
+  result: partial
+  short_title: Lower bounds for gradient growth in the critical SQG equation
+  keywords:
+  - surface quasi-geostrophic equation
+  - critical dissipation
+  - gradient growth
+  - vanishing viscosity
+  - small-scale creation
+  - nonlinear maximum principle
+  - lower bounds
 - id: N166
   slug: the-wat-conjecture
   title: The WAT conjecture

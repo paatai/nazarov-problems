@@ -1,0 +1,20 @@
+[PASS] log(1-e^-2) > -0.1455 (value -0.145413)
+[PASS] 1-e^-2 >= 0.85 (value 0.864665)
+[PASS] Prop C: beta = 4m/(1+m)^2 in [m,4m] (min margin 0.00e+00)
+[PASS] Prop C(a) upper bound (min log-margin -1.164e-10)
+[PASS] Prop C(a) lower bound (min log-margin -1.066e-10)
+[PASS] Prop C(b) (min log-margin 9.942e-09)
+[PASS] Prop C(c) bounds for Lambda (min log-margin 0.000e+00)
+[PASS] Prop C(c) two-sided quotient (min log-margin 8.691e-02)
+[PASS] Prop C(b) at m=0.01, delta=0.1, c=1/2 (ratio 0.1980 <= bound 0.2000)
+[PASS] Lemma 2.3(i) centre and radius 
+[PASS] Lemma 2.3(ii) |z-a| bound 
+[PASS] Lemma C0 (f >= 0, mass, potential) (max error 4.44e-16)
+[PASS] Lemma 6.1 lower bound for Phi_b (min margin 2.15e-05)
+[PASS] Lemma 7.1 supremum (max excess 1.53e-16)
+[PASS] Lemma S(ii) and Remark 7.2(a) on the Mobius family 
+[PASS] Corollary B1 inequalities (min margin 1.42e-05)
+[PASS] Remark 6.3 inclusion and ratio bound 
+[PASS] Example 8.1 numbers 
+[PASS] Proposition 3.4 construction (grid check) 
+ALL PASS
