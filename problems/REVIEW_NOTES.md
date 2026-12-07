@@ -62,7 +62,7 @@
 - N230 cites the Q&A thread by title/number only. — KEPT: the sheet gives asker, title, question number 1838617, year and answer dates, which locate the thread; adding the site name or URL would put a technology-company/product name into the sheet, which the writing rule forbids (W001_unsolved_page.md and W001.md write "Math.SE 1838617"; reported).
 
 ## b5 (convex)
-- Summary table at top of catalog/openness/D_convex.md marks P001-Q1, P055-Q1 SOLVED (stale; yaml/blocks say UNCLEAR).
+- Summary table at top of catalog/openness/D_convex.md marks P001-Q1, P055-Q1 SOLVED (stale; yaml/blocks say UNCLEAR). — DONE: D_convex summary recounted from the blocks: SOLVED 5, PARTIALLY SOLVED 2, STILL OPEN 14, UNCLEAR 3 blocks (by ID 5/3/19/3); P001-Q1 and P055-Q1 moved to UNCLEAR as in their blocks and yaml (N101, N106); labelling note updated.
 - Openness-file errors: Reuter is Chase (not J.); arXiv:2605.09334 is the non-symmetric 3D Mahler case; Werner–Ye need no smoothness;
   "2611.01240" is not an arXiv id (it is an id on an AI-preprint server).
 - Unverified/omitted: Weil's classification (N108); Hales 2011 journal ref and Fejes Tóth 1950 (N101); two Barker–Larman special cases (N116).

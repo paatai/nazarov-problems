@@ -196,7 +196,12 @@ family. All checked statements are local, so they are tested with their local co
 The quadratic A_p constant is not computed: it is a supremum over sequences.
 
 ## Status
-**Both paper audits PASS WITH MINOR REVISIONS; revised (round 1, see `REVISIONS.md`); re-reviews by both auditors running.**
+**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 4ba25128…, main.pdf md5 427405a6…,
+16 pp.).
+- Every required change of both audits is applied (audit 1 R1, R2; audit 2 R1–R4), and the optional ones except audit 1 O6, O7; the
+  re-reviews' remaining optional style notes were not applied.
+- The hostile audit's recommendation of an independent expert reading before any public claim still applies (the result runs against the
+  authors' 1997 expectation and the 1999 sentence on p. 911).
 - Current files: `main.tex` md5 4ba251285e303b0e294b368172d04d6a, `main.pdf` md5 427405a6f1a2b0f6c857443b26f1221b (16 pp.).
 
 ## Audits
@@ -217,4 +222,6 @@ The quadratic A_p constant is not computed: it is a supremum over sequences.
 - 2026-12-07 06:20 PT: re-review by paper audit 2 (round 1): **PASS** (all 17 changed lines checked; Remark 10.2 bound verified; audit 1's changes
   correct; clean build; PDF matches source). Three optional wording fixes (l. 171 repeated "write", l. 722 repeated "reported", l. 106 name
   the conditions) held back unless another revision round is needed. Waiting for audit 1's re-review.
+- 2026-12-07 06:21 PT: re-review by paper audit 1 (round 1): **PASS** (its R1, R2, O1–O5 applied; sign corrections in Lemmas 7.1 and 8.2 correct under
+  Δ_I f = ⟨f⟩_{I₋} − ⟨f⟩_{I₊} and consistent with the rest of each proof; the new [NTV99] quotation verbatim; clean build). Paper marked FINAL.
 
