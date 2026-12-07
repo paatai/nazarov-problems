@@ -1,6 +1,7 @@
 # NOTE — skeleton-topology (P037-Q6 = N068; twin P067-Q12)
 
-Status line: locked note, first version (note-writer = constructor A). Nothing below is audited.
+Status line: locked note, first version (note-writer = constructor A); references and ledger updated 01:15 UTC.
+Nothing below is audited.
 
 ## 1. Source (verbatim)
 F. Nazarov, M. Sodin, A. Volberg, *Transportation to random zeroes by the gradient flow*, GAFA 17 (2007) 887–935,
@@ -43,20 +44,26 @@ subgraph of an occurring patch occurs) and loses the information "each face is o
 (the restriction of $K$ to a disk) is equivalent for our purposes up to bookkeeping of boundary-crossing edges.
 
 ## 3. Known results (verified in the sources)
-- NSV Thm 1.2 (arXiv v3 numbering): a.s. every basin is bounded by finitely many smooth gradient curves, has area $\pi$, and
-  the basins cover $\mathbb C$ up to measure zero. NSV Lemma 7.2: a.s. all critical points nondegenerate, discrete.
-  NSV Thm 1.4: $\mathbb P(\text{a gradient curve joins }\partial Q(0,R)\text{ to }\partial Q(0,2R))\le Ce^{-cR(\log R)^{3/2}}$.
+- NSV (cited by label in `data/src/P037`; printed numbers not re-checked):
+  - Theorem "partition" (`th.partition`): a.s. every basin is bounded by finitely many smooth gradient curves and has area
+    $\pi$, and the basins cover $\mathbb C$ up to measure zero.
+  - `lemma.16` (§7): a.s. all critical points are nondegenerate and discrete.
+  - Theorem "long gradient curve" (`th.longcurve`):
+    $\mathbb P(\text{a gradient curve joins }\partial Q(0,R)\text{ to }\partial Q(0,2R))\le Ce^{-cR(\log R)^{3/2}}$.
 - `paper/gef-basins` (FINAL): Thm A: a.s. no saddle–saddle connections; descending separatrices end at zeros, ascending ones at
   maxima; intensities zeros/saddles/maxima $=\frac1\pi,\frac4{3\pi},\frac1{3\pi}$; $\mathbb E S(a_0)=\frac83$,
   $\mathbb E^0_{\mathcal M}\deg=8$. Thm B: with positive probability a *double edge* (two saddles joining the same two zeros
   = a 2-edge cut of $K$) and a *bridge* (both ascending separatrices of a saddle at one max = a **loop of $K$**) occur
   (computer-assisted, $g_D=(z^2-\frac{41}{20})e^{z^4/5}$, $g_B=ze^z$, $\varepsilon=10^{-7}$).
-  Lemma 6.4 (sectors): every max has $\deg\ge1$; Lemma 6.5: the max of a bridge has $\deg\ge3$;
-  Remark after Lemma 10.1: $\deg(m)=1\Rightarrow$ the saddle of $m$ is a *loop saddle* (both descending separatrices at one
-  zero). Lemma 10.1: a loop saddle needs a point $z$ on its separatrices with $U(s)-U(z)\le\frac12|z-s|^2$.
-  Open there: "Does $U$ have a loop saddle with positive probability?" Lemma 9.1 (support): $\mathbb P(\sup_{|z|\le R}|f-g|\le
-  \varepsilon)>0$ for every entire $g$.
-- Numerics in `paper/gef-basins` §9 [numerical]: 0 loop saddles among 2,506,802 saddles (95% bound $1.2\cdot10^{-6}$);
+  Labels in `paper/gef-basins/main.tex` (cited by label, not number):
+  - `lem:sectors`(ii): every max has $\deg\ge1$.
+  - `lem:bridge`(ii): the max of a bridge has $\deg\ge3$.
+  - Remark after `lem:maxmod` (section "Open problems"): $\deg(m)=1\Rightarrow$ the saddle of $m$ is a *loop saddle*
+    (both descending separatrices at one zero).
+  - `lem:maxmod`: a loop saddle needs a point $z$ on its separatrices with $U(s)-U(z)\le\frac12|z-s|^2$.
+  - Open there: "Does $U$ have a loop saddle with positive probability?"
+  - `lem:support`: $\mathbb P(\sup_{|z|\le R}|f-g|\le\varepsilon)>0$ for every entire $g$.
+- Numerics in `paper/gef-basins`, section "Numerical evidence" [numerical]: 0 loop saddles among 2,506,802 saddles (95% bound $1.2\cdot10^{-6}$);
   0 maxima of degree 1 among 383,906; bridges ≈ 1.95% of saddles; double edges ≈ $8\cdot10^{-7}$ per saddle;
   $\mathbb P(N=n)$, $n=1..6$: .025, .384, .491, .096, .003, $1.7\cdot10^{-5}$.
 - `paper/basin-tails` (FINAL): robust "flower" $g=z(z^N-2^{-N})$: with probability $\ge e^{-\frac12N^2\log N-4N^2}$ the basin
@@ -85,11 +92,12 @@ subgraph of an occurring patch occurs) and loses the information "each face is o
 - Numerical absence of loop saddles is not evidence of impossibility by itself (they could be rare: low-degree maxima are
   rare, mean degree 8).
 
-## 6. Claims ledger (initial; updated by constructor A in `constructor_A.md`)
+## 6. Claims ledger (status after constructor A, see `constructor_A.md` §6; unaudited)
 | id | claim | tag |
 |---|---|---|
-| C1 | a.s. $K$ locally finite connected plane multigraph; $\mathbb C\setminus K=\bigsqcup_a B(a)$ (faces = basins) | [to prove] |
-| C2 | patches are configurations satisfying (T1),(T2); conversely (T1),(T2) are the only "trivial" constraints | [to prove] / definitional |
-| C3 | soft realisation principle (S2) | [to prove] |
-| C4 | loop saddles / isthmuses / degree-1 maxima occur with positive probability, or are a.s. absent | [to decide] |
-| C5 | every admissible configuration occurs with positive probability | [conjecture; to attack] |
+| C1 | a.s. $K$ locally finite connected plane multigraph; $\mathbb C\setminus K=\bigsqcup_a B(a)$ (faces = basins) | [proved, assembled from cited lemmas] (cA §1.1) |
+| C1' | loop saddle $\iff$ isthmus of $K$; degree-1 vertex $\iff$ loop saddle with zero-free bulb | [proved] (cA §1.2–1.3) |
+| C2 | patches satisfy (T1),(T2); `lem:bridge`(ii) is a consequence of (T1)–(T2) | [proved] / definitional |
+| C3 | soft realisation principle (S2) | [proved modulo routine continuous dependence] (cA §4.1) |
+| C4 | loop saddles: reduced to a Neumann "hot-spot" lemma (zero-free case: exact equivalence up to a corner gap); excluded for radially monotone bulbs; never seen numerically | [proved reduction] / [proved partial] / [numerical]; UNDECIDED |
+| C5 | every admissible isthmus-free configuration occurs with positive probability | [conjecture]; realised: loop of $K$, double edge, $\ge N$-gons, square-tiling patches (last one conditional on a numerical check) |

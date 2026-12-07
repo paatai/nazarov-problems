@@ -18,13 +18,15 @@ point + the sharp measurable Remez inequality for algebraic polynomials), plus a
 | PV | Positive variation of $\arg q$ over disjoint zero-free intervals of a unit interval: $\le(4\pi+1)(n'-1)+(3+\frac2\pi)\sigma$ (frequencies in $[0,\sigma]$) | [proved] (§5bis) |
 | P6 | Polynomial-like cluster ($\sigma\le\kappa(n-2)$) + one outlier at **any** distance, measurable $E$: $\sup_I|p|\le33e^{7.2u(n-1)}\sup_{I\setminus E}|p|$, $u=\max\{\sqrt x,((25.8+4.44\kappa)x)^{1/3}\}$ | [proved] (§5bis) |
 | P7 | Two polynomial-like clusters at any distance, measurable $E$: Q6 with $B(x)=O(x^{1/6})$, $\epsilon_n=o(n)$ | [proved] (§5bis) |
+| RF | Relative freezing: $k$ groups of frequencies across gaps $\gamma\ge C_k(n+\max\sigma_g)$; off a set of measure $2|E|+O_k((n+\sum\sigma_g)/\gamma)$ every group is $\le\Gamma_k\sup_{I\setminus E}|P|$ | [proved] (§5ter) |
+| M | **Any fixed number $m$ of polynomial-like clusters at arbitrary positions**, measurable $E$: Q6 with some $B_m(0+)=0$, $\epsilon_n=O_m(1)$ | [proved] (§5ter) |
 | E | Q6 $\Leftrightarrow$ $L^2$ concentration bound $\int_{I\setminus F}|P|^2\ge e^{-\varphi(|F|)n-o(n)}\int_I|P|^2$, $\varphi(0+)=0$ (Nazarov's remark (i) on an interval) | [proved, given Erdélyi's Nikolskii inequality] (§6.1) |
 | L0 | $\|P\|_{L^0(I)}\le e^{6.76(n-1)x/(1-x)}\|P\|_{L^0(I\setminus E)}$ (geometric means) — does not imply Q6 | [proved] (§6.2) |
-| G | Remaining gap: measurable $E$ with many components and $\Lambda|E|\gtrsim n$ (non-periodic); smallest missing lemma = Lemma M (§6.4) | [to prove] |
+| G | Remaining gap: measurable $E$ with many components and $\Lambda|E|\gtrsim n$, frequencies in unboundedly many groups (non-periodic); see §6.4 | [to prove] |
 
 What T1/C1/T2 say about a counterexample: it must have $\Lambda(P)|E|\ge c\,n$ (spread at least of order $n/|E|$); with P4/P5
-(conditional) also $E$ must have unboundedly many components as $|E|\to0$; with P3, $P$ must not be periodic of period $\le1$; with P6/P7,
-its frequencies must not form one or two polynomial-like clusters (plus at most one outlier) — at least three groups are needed.
+(conditional) also $E$ must have unboundedly many components as $|E|\to0$; with P3, $P$ must not be periodic of period $\le1$; with Theorem M,
+its frequencies must not fit into any bounded number of polynomial-like clusters: the number of clusters must tend to infinity as $|E|\to0$.
 
 ## 1. Tools (exact statements)
 **(R) Remez inequality** (E. J. Remez, 1936; see Borwein–Erdélyi, *Polynomials and Polynomial Inequalities*, GTM 161, Springer
@@ -210,7 +212,8 @@ $\sup_I|p|\le r_A\sup_S|A|+r_B(x)\sup_S|B|\le(r_A+r_B(x))(1+\tau)m_S\le4e^{7.2u(
 *Near case* $\Omega\le\Omega_*$. Then $\Lambda(p)\le\Omega_*+\sigma_B\le(16.3+9\kappa)n/\sqrt x+\kappa n$, so $\Lambda(p)x/(n-1)\le2(16.3+9\kappa)\sqrt x+2\kappa x$ ($n\ge2$), and C1
 for $p$ gives $\sup_I|p|\le e^{7.2v(n-1)}m_S$. $\square$
 
-*Remarks.* (a) P6/P7 are the cases $m=2$ of Lemma M (§6.4), for measurable $E$, with no restriction on the distance between the clusters.
+*Remarks.* (a) P6/P7 are the cases $m=2$ of Lemma M (§6.4), for measurable $E$, with no restriction on the distance between the clusters
+(explicit constants; Theorem M in §5ter covers every fixed $m$ by a different mechanism).
 (b) *Removing $x^{-1/2}$ (Q6 needs $\epsilon_n$ independent of $E$).* Since $v(y)\ge y^{1/6}$, the equation $\log(1/y)=2v(y)n$ has a solution $x_n$ with
 $x_n\to0$ and $v(x_n)\to0$ as $n\to\infty$. A set of measure $x$ also has measure $\le x':=\max\{x,x_n\}$, and P7 is monotone in the bound on $|E|$;
 apply it with $x'$: $\frac12\log\frac1{x'}\le v(x')n$, so $\log\frac{\sup_I|p|}{\sup_S|p|}\le15.4\,v(x)\,n+\bigl[15.4\,v(x_n)n+2\log n+5\bigr]$ whenever P7's hypotheses hold
@@ -222,13 +225,82 @@ If $x+\sqrt x\le\frac14$ and $\Omega>(16.3n+4.4\sigma_A+4.6\sigma_B)/\sqrt x$, t
 $\sup_I|A+B|\le(r_A(x)+r_B(x))\bigl(1+\frac{2\pi(n^2+4)}{\sqrt x}r_B(x+\sqrt x)\bigr)\sup_{I\setminus E}|A+B|$. (No polynomial-like assumption is used.)
 So Q6 passes from the two sides to the sum across any gap $\gg(n+\text{spreads})/\sqrt x$; with a bounded number of such splits this covers
 hierarchically separated unions of boundedly many polynomial-like clusters.
-(d) The method does not iterate cheaply: each split costs $\mathrm{poly}(n/x)\,r_B(x+\sqrt x)$, so depth $\gg n/\log(n/x)$ is useless, and the gap must
-dominate the spread of *both* sides; $m\ge3$ clusters with comparable gaps (e.g. lattice centres $0,D,2D$) are not covered — there the
-near-cancellation $q_0+zq_1+z^2q_2\approx0$, $z=e^{iDt}$, is excluded by a circle-Remez argument in $z$ only after freezing the slow variable, and
-freezing costs errors at the level of $\sup|P|$, i.e. exponentially larger than the values being propagated (unless $D\ge e^{cn}$).
+(d) The argument-variation method does not iterate cheaply: each split costs $\mathrm{poly}(n/x)\,r_B(x+\sqrt x)$, and the gap must dominate
+the spread of *both* sides, so $m\ge3$ clusters with comparable gaps (e.g. lattice centres $0,D,2D$) are not covered by CC/S. Freezing the slow
+variable with errors measured in $\sup_I|q_c|$ fails too (the Remez factor amplifies them unless $D\ge e^{cn}$). Both obstructions are removed in
+§5ter by measuring the freezing error relative to $|q_c(t)|$ on the same short window (Lemma RF).
 (e) [numerical] Lemma PV checked on 400 random/adversarial sums ($n'\le8$, $\sigma\le80$; zeros placed just above the real axis; dominant far
 terms; progressions): worst observed ratio (positive variation)/$V$ $=0.26$ (`code_A/check_pv.py`); the coefficient $3+\frac2\pi$ of $\sigma$ is loose
 (truth $\approx1$ for $a+be^{i\sigma t}$, $|b|>|a|$).
+
+## 5ter. Any bounded number of clusters (Lemmas W, RF; Theorem M) [proved — new in v3, needs audit]
+Mechanism: *relative freezing.* On a window of length $T_w\asymp1/\gamma$ ($\gamma$ = gap between groups) each slow factor $h_g$ changes by a
+factor $1+O(\epsilon_0)$ *relative to its own value*, except for windows meeting a set of measure $O((n+\sum\sigma_g)/(\epsilon_0\gamma))$ (weak type
+(1,1) for $Q'/Q$). On a good window the frozen sum is a $k$-term exponential sum in the fast variable; its coefficients $|h_g(t)|$ are bounded by its
+values off $E$ (Nazarov's Turán lemma + Ingham). The freezing error is relative to $|h_g(t)|$, so the Remez factor never amplifies it (this is what
+defeats §5bis remark (d)).
+
+**Tools.** (NT) Nazarov's Turán lemma (1993): for a $k$-term exponential sum $f$, an interval $J$ and measurable $F\subset J$,
+$\sup_J|f|\le(A_N|J|/|F|)^{k-1}\sup_F|f|$, $A_N$ absolute. (Ing) Ingham's inequality (1936): if $\omega_{g+1}-\omega_g\ge\gamma$ and $|J|=4\pi/\gamma$, then
+$\sum_g|a_g|^2\le C_I\frac1{|J|}\int_J|\sum_ga_ge^{i\omega_gs}|^2ds$, $C_I$ absolute. (Kol) Kolmogorov's weak type (1,1) bound for the Hilbert transform
+of finite positive measures, $|\{|H\mu|>\lambda\}|\le C_H\|\mu\|/\lambda$, $H\mu(s)=\frac1\pi\,\mathrm{p.v.}\!\int\frac{d\mu(u)}{s-u}$.
+
+**Lemma W.** For a polynomial $Q$ of degree $N$ and $K>0$: $|\{s\in\mathbb R:|Q'(s)|\ge K|Q(s)|\}|\le C_ZN/K$ with $C_Z=2\pi(1+C_H)$, and this set
+consists of at most $N+1$ closed intervals.
+*Proof.* With zeros $z_j=a_j+ib_j$: $\frac{Q'}{Q}(s)=\sum_j\frac{s-a_j}{(s-a_j)^2+b_j^2}+i\sum_j\frac{b_j}{(s-a_j)^2+b_j^2}$. The imaginary part has $L^1(\mathbb R)$-norm $\le\pi N$,
+so it exceeds $K/2$ on a set of measure $\le2\pi N/K$. The real part equals $\pi H\mu$, $\mu=\sum_jP_{|b_j|}(\cdot-a_j)\ge0$ ($P_b$ the Poisson kernel,
+$P_0=\delta_0$; $HP_b$ is the conjugate Poisson kernel), $\|\mu\|=N$; by (Kol) it exceeds $K/2$ on a set of measure $\le2\pi C_HN/K$. The set is
+$\{\Phi\ge0\}$ for the real polynomial $\Phi=|Q'|^2-K^2|Q|^2$ of exact degree $2N$ (leading coefficient $-K^2|\mathrm{lead}\,Q|^2$). $\square$
+
+**Lemma RF (relative freezing; $k$ groups).** Let $P=\sum_{g=1}^kq_g$, $q_g=e^{i\omega_gt}h_g$, where $h_g\in\mathcal E_{n_g}$ has lowest active frequency $0$
+and spread $\sigma_g$, $\sum n_g=n$, and $\omega_{g+1}-\omega_g\ge\gamma$. Put $\Gamma_k=2\sqrt{kC_I}(2A_N)^{k-1}$, $\epsilon_0=1/(2\Gamma_k)$,
+$K_0=\max_g\{13.6(n_g-1)+3.81\sigma_g\}$, and assume $\gamma\ge\max\{8\pi K_0/\epsilon_0,\,4\pi\}$. Let $E\subset I$, $|E|=x$, $S=I\setminus E$, $m_S=\sup_S|P|$.
+Then there is a measurable $G\subset I$ with
+$$|I\setminus G|\le x'':=2x+\frac{4\pi}\gamma\Bigl[\Bigl(\frac{4\pi(1+C_H)}{\epsilon_0}+1\Bigr)\Bigl(n+\frac1\pi\sum_g\sigma_g\Bigr)+k+1\Bigr]\quad\text{and}\quad\sum_g|q_g(t)|\le\Gamma_k\,m_S\ \ (t\in G).$$
+*Proof.* (a) *Slow factors.* Factor $h_g$ about the centre of $I$ as in (Fa) with $W=1$ ($\theta=\frac12$, $L=1$): $h_g=C_ge^{\beta_gz}Q_gR_g$, $z=t-\frac12$,
+$N_g=\deg Q_g\le n_g-1+\sigma_g/\pi$. On $I$: $|R_g'/R_g|\le\Sigma_1\le(n_g-1)+\frac{2\sigma_g}\pi$ (eq. `logder` with $W'=\frac12$, $|z|\le\frac12$);
+$|\mathrm{Re}\,\beta_g|\le\frac{3\sqrt\pi}2(n_g-1)+\frac3{2\sqrt\pi}\sigma_g$ (Fa); $|\mathrm{Im}\,\beta_g|\le\sigma_g+2\pi(n_g-1)+\pi N_g+\frac{\Sigma_1}2$ (Lemma PV, Step 1). Hence
+$|\beta_g|+|R_g'/R_g|\le13.59(n_g-1)+3.81\sigma_g\le K_0$ on $I$ (for $n_g=1$, $h_g$ is constant).
+(b) *Good windows.* Let $T_w=4\pi/\gamma\le1$ and $K'=\epsilon_0/T_w-K_0\ge\epsilon_0/(2T_w)$. For $t\in[0,1-T_w]$ let $C_t=[t,t+T_w]$ and $e_t=|E\cap C_t|/T_w$.
+Call $t$ *good* if $e_t\le\frac12$ and $C_t$ meets none of the sets $Z_g=\{s\in I:|Q_g'(s)|\ge K'|Q_g(s)|\}$. As $\int_0^{1-T_w}e_t\,dt\le x$, $|\{e_t>\frac12\}|\le2x$. By
+Lemma W, $|\{t:C_t\cap Z_g\ne\emptyset\}|\le|Z_g|+(N_g+1)T_w\le\frac{2C_ZT_w}{\epsilon_0}N_g+(N_g+1)T_w$. With the end piece $(1-T_w,1]$ and $\sum_gN_g\le n+\frac1\pi\sum_g\sigma_g$, the set $G$
+of good $t$ satisfies $|I\setminus G|\le x''$.
+(c) *Freezing.* For good $t$, $h_g$ has no zeros on $C_t$ and $|(\log h_g)'|\le K_0+K'=\epsilon_0/T_w$ there, so $|h_g(t+s)-h_g(t)|\le(e^{\epsilon_0}-1)|h_g(t)|\le2\epsilon_0|h_g(t)|$
+for $0\le s\le T_w$. Put $f_t(s)=\sum_ga_ge^{i\omega_gs}$, $a_g=e^{i\omega_gt}h_g(t)$; then $|P(t+s)-f_t(s)|\le2\epsilon_0\Sigma_t$, $\Sigma_t:=\sum_g|h_g(t)|=\sum_g|q_g(t)|$.
+(d) *Coefficients.* $F_t=\{s\in[0,T_w]:t+s\in S\}$ has $|F_t|\ge T_w/2$ and $|f_t|\le m_S+2\epsilon_0\Sigma_t$ on $F_t$. By (Ing) on $[0,T_w]$ and (NT):
+$\Sigma_t\le\sqrt k\,(\sum_g|a_g|^2)^{1/2}\le\sqrt{kC_I}\sup_{[0,T_w]}|f_t|\le\frac{\Gamma_k}2(m_S+2\epsilon_0\Sigma_t)=\frac{\Gamma_k}2m_S+\frac12\Sigma_t$. $\square$
+
+Lemma RF uses no polynomial-like assumption. It is a splitting lemma for $k$ groups across gaps $\gamma\ge C_k(n+\max_g\sigma_g)$, with constant loss
+$\Gamma_k$ and measure loss $x\mapsto2x+O_k((n+\sum_g\sigma_g)/\gamma)$. Compare lemma S (§5bis (c)): two groups, gap $\ge C(n+\sigma_A+\sigma_B)/\sqrt x$, loss $\mathrm{poly}(n/x)$.
+
+**Theorem M (any fixed number of polynomial-like clusters, arbitrary positions, measurable $E$).** Fix $m\ge1$ and $\kappa\in(0,1]$. There are
+$x_m>0$, $C_m\ge1$ and $B_m:(0,x_m]\to(0,\infty)$ with $B_m(0+)=0$, depending only on $m,\kappa$, such that: if $P=\sum_{c=1}^me^{i\omega_ct}p_c$ with $p_c\in\mathcal E_{n_c}$
+having frequencies in $[0,\kappa(n_c-1)]$, $\sum_cn_c=n$, $\omega_c\in\mathbb R$ arbitrary, and $E\subset I$ with $|E|\le x\le x_m$, then
+$$\sup_I|P|\le C_m\,e^{B_m(x)\,n}\,\sup_{I\setminus E}|P| .$$
+So Q6 holds on this class with $B=B_m$ and $\epsilon_n=\log C_m$ (bounded). This is Lemma M of §6.4 for every fixed $m$; P6/P7 are the case $m=2$ with explicit constants.
+
+*Proof.* Induction on $m$. For $m=1$ this is C1 ($\Lambda\le\kappa(n-1)$): $B_1(x)=7.2\max\{\sqrt x,(\kappa x)^{1/3}\}$, $C_1=1$, $x_1=\frac18$.
+Let $m\ge2$ and order the clusters so that the bands $\beta_c=[\omega_c,\omega_c+\kappa(n_c-1)]$ have nondecreasing left ends; let $d_c\ge0$ be the gap between $\beta_c$ and $\beta_{c+1}$ ($0$ if
+they overlap). Put $\delta=\sqrt x$, $M=x^{-1/(4m)}$, $D_0=n/\delta$, $J_j=[D_0M^j,D_0M^{j+1})$ ($0\le j\le m-1$). Some $J_j$ contains no $d_c$; let $j_0$ be the least such.
+Join consecutive clusters with $d_c<D_0M^{j_0}$ into groups; the other gaps are $\ge\gamma:=D_0M^{j_0+1}$.
+*Case 1: one group.* Then $\Lambda(P)\le(m-1)D_0M^{m-1}+\kappa n$, and C1 applies with $u=\max\{\sqrt x,(2(m-1)M^{m-1}x/\delta+2\kappa x)^{1/3}\}$, where
+$M^{m-1}x/\delta=x^{1/2-(m-1)/(4m)}\le x^{1/4}$.
+*Case 2: $k\ge2$ groups.* Each group has $\le m-1$ clusters; with $\omega_g$ its lowest frequency, $\omega_{g+1}-\omega_g\ge\gamma$, and its spread is
+$\sigma_g\le(\#\text{internal gaps})\,\gamma/M+\kappa(n_g-1)$, so $\sum_g\sigma_g\le(m-1)\gamma/M+\kappa n$. Lemma RF applies once $M\ge192(m-1)/\epsilon_0(m)$ and
+$x^{-1/2}\ge876/\epsilon_0(m)$ (then $8\pi K_0/\epsilon_0\le\frac\gamma2+\frac\gamma2$, using $\gamma\ge D_0$); both hold for small $x$. Since $\gamma\ge D_0=n/\sqrt x$,
+$$x''\le\xi_m(x):=2x+c_m\bigl(\sqrt x+x^{1/(4m)}\bigr),\qquad c_m=4\pi\Bigl(\frac{4\pi(1+C_H)}{\epsilon_0(m)}+1\Bigr)\bigl(2+\tfrac{m}\pi\bigr)+4\pi(m+1).$$
+On $G$, $|q_g|\le\Gamma_mm_S$ for each group. By the induction hypothesis for the group $q_g$ (at most $m-1$ clusters of the same type) with exceptional
+set $I\setminus G$: $\sup_I|q_g|\le C_{m-1}e^{B_{m-1}(\xi_m(x))n}\Gamma_mm_S$. Summing over $\le m$ groups gives the claim with
+$$B_m(x)=\max\Bigl\{7.2\bigl(2(m-1)x^{1/4}+2\kappa x+\sqrt x\bigr)^{1/3},\ B_{m-1}(\xi_m(x))\Bigr\},\qquad C_m=m\,\Gamma_m\,C_{m-1},$$
+and $x_m$ small enough that the above conditions hold, $u\le\frac12$ in Case 1, and $\xi_m(x)\le x_{m-1}$. Since $\xi_m(0+)=0$, $B_m(0+)=0$. $\square$
+
+*Remarks.* (a) $C_m=e^{O(m^2)}$ and $\xi_m(x)\approx x^{1/(4m)}$; the recursion gives $B_m(x)\to0$ only as a power $x^{a_m}$ with $a_m\to0$ fast, and $x_m\to0$
+quickly. So Theorem M says nothing uniform when the number of clusters grows with $n$.
+(b) What fails for $m\to\infty$: the fast-scale constant $\Gamma_k\sim(2A_N)^{k}$ comes from the Turán lemma for the frozen $k$-term sum $f_t$ on a window of
+Ingham length; one needs a *complete* Turán lemma there ($e^{o(k)}$ loss when $E$ has small relative density in the window). For lattice
+$\omega_g\in\gamma\mathbb Z$ this is Nazarov's theorem on $\mathbb T$ (as in P3), but then $\epsilon_0=1/(2\Gamma_k)$ is exponentially small in $k|E|^{1/2}$ and Lemma RF
+needs $\gamma$ exponentially large; for non-lattice $\omega_g$ it is a special case of Q6 itself.
+(c) Combined with C1, a counterexample to Q6 must have frequencies that do not fit into any bounded number of polynomial-like clusters as $|E|\to0$.
 
 ## 6. Reformulations, the $L^0$ remark, failed routes, and the remaining gap
 
@@ -286,8 +358,8 @@ mean $1$, sup $2^{n-1}$; yet its Q6 loss is only $\approx(n-1)\pi^2x^2/8$.
   $\ge\sqrt x$ (level set of the far side), and the negative variation concentrates near $\theta=\pi$, where $|1+re^{i\theta}|\approx1-r$ need not be small
   relative to the level $\lambda$ of the level-set argument, which is exponentially small in $n$. Also $\varphi=\arg(-q_0/(e^{iDt}B'))$ has stationary points whenever $\frac12\le r\le1$ (as
   $1+\frac{d}{d\theta}\arg(1+re^{i\theta})=\frac{1+2r^2+3r\cos\theta}{1+r^2+2r\cos\theta}$), and bounding $|\{|\varphi-\varphi_0|\le\eta'\}|$ near degenerate stationary points is a
-  sublevel-set problem for $\varphi'$; the only available tool there is the Turán lemma, which loses exponentially. Phase filtering (DFT over the shifts
-  $t+k\tau/m$): see §5bis remark (d).
+  sublevel-set problem for $\varphi'$; the only available tool there is the Turán lemma, which loses exponentially. Phase filtering with absolute
+  freezing errors (DFT over the shifts $t+k\tau/m$): see §5bis remark (d). (The three-cluster case is settled differently, by Theorem M, §5ter.)
 
 ### 6.4 The hard core and the smallest missing lemma [to prove]
 **What remains.** By C1 (pointwise form, see below), P3, P4/P5 (conditional), P6/P7, a counterexample $\sup_{I\setminus E}|P|\le e^{-cn}\sup_I|P|$ must have:
@@ -329,7 +401,7 @@ Results ($N=4000$; gap $w$ over 32 values in $[2,200]$, outliers at $w,2.3w$ ove
 | two equal clusters | 0.997 | 0.997 | 0.990 | 0.991 | 0.993 | 0.978 |
 | cluster ($n-2$) + two outliers | 1.068 | 1.133 | 1.075 | 0.969 | 0.979 | 0.986 |
 | arithmetic progression $w\cdot\{0,\dots,n-1\}$ (best at $w\le1.5$) | 0.999 | 0.998 | 0.971 | 0.997 | 0.995 | 0.970 |
-| random frequencies (spreads 5–80) | 1.041 | 0.994 | 0.979 | 0.992 | 0.984 | (running) |
+| random frequencies (spreads 5–80) | 1.041 | 0.994 | 0.979 | 0.992 | 0.984 | 0.957 |
 
 In every row the best $E$ found has **one component**. ($T=1.187,1.547,2.160$ at $x=0.01$; $1.836,3.863,8.572$ at $x=0.04$.)
 `code_A/explore_out.txt` has the complete log.

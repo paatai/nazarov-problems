@@ -1,0 +1,16 @@
+/workspace/targets/turan-small-sets/code_A/search.py:33: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+lattice3 mult=[2, 2, 2] n=6 x=0.01 w=5    R=1.47621 T=1.54703 R/T=0.9542 best start=end E-components=1
+lattice3 mult=[2, 2, 2] n=6 x=0.01 w=20   R=1.27733 T=1.54703 R/T=0.8257 best start=end E-components=1
+lattice3 mult=[2, 2, 2] n=6 x=0.01 w=50   R=1.26339 T=1.54703 R/T=0.8167 best start=end E-components=1
+lattice3 mult=[2, 2, 2] n=6 x=0.01 w=100  R=1.16343 T=1.54703 R/T=0.7520 best start=comb0.25 E-components=2
+lattice3 mult=[2, 2, 2] n=6 x=0.01 w=200  R=1.09163 T=1.54703 R/T=0.7056 best start=end E-components=5
+lattice3 mult=[2, 2, 2] n=6 x=0.01 w=400  R=1.13761 T=1.54703 R/T=0.7353 best start=comb0.25 E-components=8
+/workspace/targets/turan-small-sets/code_A/search.py:35: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.SCS, eps=1e-9, max_iters=20000)
+lattice3 mult=[3, 3, 2] n=8 x=0.01 w=5    R=2.07836 T=2.15986 R/T=0.9623 best start=end E-components=1
+lattice3 mult=[3, 3, 2] n=8 x=0.01 w=20   R=1.62047 T=2.15986 R/T=0.7503 best start=end E-components=1
+lattice3 mult=[3, 3, 2] n=8 x=0.01 w=50   R=1.72370 T=2.15986 R/T=0.7981 best start=end E-components=1
+lattice3 mult=[3, 3, 2] n=8 x=0.01 w=100  R=1.58188 T=2.15986 R/T=0.7324 best start=end E-components=1
+lattice3 mult=[3, 3, 2] n=8 x=0.01 w=200  R=1.39617 T=2.15986 R/T=0.6464 best start=end E-components=3
+lattice3 mult=[3, 3, 2] n=8 x=0.01 w=400  R=1.40153 T=2.15986 R/T=0.6489 best start=end E-components=7

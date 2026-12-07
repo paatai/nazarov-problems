@@ -1,0 +1,123 @@
+# Revisions — paper/large-spaces
+
+Response to `AUDIT_paper_1.md` (R1–R3, O1–O5) and `AUDIT_paper_2.md` (required change 1, optional suggestions 1–4). Both audits
+returned PASS WITH MINOR REVISIONS. "Old l." refers to the audited `main.tex`; "new l." refers to the revised one.
+
+| | `main.tex` (md5, lines) | `main.pdf` (md5, pages) |
+|---|---|---|
+| audited | `60c02603593dda7b045a162d1db03c42`, 526 | `29b029246b95e15fe99c684ec365ab43`, 13 pp. |
+| revised | `67e6abac90b8fd202e293fe22c77e603`, 528 | `25ac8d82ae54a2fde278283d85cef768`, 13 pp. |
+
+- Three pdflatex passes give no warnings, no overfull or underfull boxes and no undefined references or citations (`main.log`).
+- `pdftotext main.pdf - | grep -c '??'` gives 0.
+- Auxiliary files were removed with `latexmk -c`.
+- PDF metadata: the Title is unchanged, the Author is "Curated by Paata Ivanisvili", Creator and Producer are empty, and there is no
+  XMP stream. The author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` is unchanged.
+- The acknowledgment line is unchanged and is still the last line before the bibliography (old l. 498, new l. 500). A grep of
+  `main.tex` and of the PDF text finds no other mention of companies or software agents.
+- No statement of a theorem, proposition, lemma, corollary or question changed. The only changed proof is that of
+  Proposition 5.1(b); the other changes are in the abstract, in remarks, in the notation section and in the bibliography.
+- The page count is unchanged.
+
+## Audit 1
+
+**R1 (Proposition 5.1(b), proof of the second statement).**
+- Old l. 394, new l. 396. The clause "let J ⊂ I be finite, a ∈ S₊(J), and take u ∈ C·cl K with |u_j| ≥ a_j for j ∈ J" is replaced
+  by a construction of u:
+  - if J = I, u is given by the hypothesis that cl K is C-large;
+  - otherwise fix e ∈ S₊(I∖J). For 0 < δ < 1 the vector (1−δ²)^{1/2}a + δe lies in S₊(I), so there is u^δ ∈ C·cl K with
+    |u^δ_j| ≥ (1−δ²)^{1/2}a_j for j ∈ J;
+  - as in (a), for a sequence δ_n → 0 a subsequence of (u^{δ_n}) converges weakly to some u ∈ C·cl K, and |u_j| ≥ a_j for j ∈ J
+    because coordinates converge.
+- The rest of the proof (t = C′/C and the approximation of tu by C′v with v ∈ K) is unchanged.
+- This is the auditor's replacement text in the paper's notation. The padding (1−δ²)^{1/2}a + δe is the one used in Lemma 3.4 and
+  Proposition 3.6. The limit is taken along a subsequence, as in part (a), which establishes the weak compactness of C·cl K.
+
+**R2 (locator of the conjecture quotation; the same point as audit 2, required change 1).**
+- Source check. Nazarov's `coe.tex` was fetched again into /tmp from the archived URL cited in [Na]. It has 989 lines and is
+  byte-identical to `data/pdf/arch_coe.tex` (md5 `c3402904982be7cf9e50b36405998875`).
+  - Line 86 reads "this dual problem exists. An interesting exception is the space". The quotation keeps the first sentence, and
+    the omission begins with "An interesting exception".
+  - The omission ends with line 96, "then to solve the coefficient problem itself."; line 97 is blank, and the quotation resumes at
+    line 98 and ends at the end of line 100.
+  - A word-by-word comparison of the prose agrees in all 163 words: the quotation against lines 70–100 without this passage. The
+    two formulas were compared by eye; they differ only in notation (`||f||_X` in the source).
+  - The phrase quoted in the summary of the omitted passage, "is only a very little bit easier then to solve the coefficient
+    problem itself" (lines 95–96), lies inside it.
+- Old l. 63 (cited as l. 64 in audit 2), new l. 63: "(Part~1, lines 70--100, omitting lines 86--96)" becomes
+  "(Part~1, lines 70--100; the omission marked [\dots] runs from the middle of line 86 to the end of line 96)".
+  - This one wording replaces both suggestions.
+  - "Middle" is audit 2's word. Audit 1's "the end of line 86" refers to the same words, but it could be read as leaving all of
+    line 86 in the quotation.
+- Old l. 75, new l. 75: "The omitted lines say that" becomes "The omitted passage says that".
+- `STATUS.md`: "lines 86–96 omitted and summarized" becomes "the passage from the middle of line 86 to the end of line 96 omitted
+  and summarized".
+
+**R3 (L(K) d(K) ≥ 1).**
+- §1.2, old l. 116, new l. 116: "Always $L(K)\,d(K)\ge1$, by (3.1) below." becomes "Always $L(K)\,d(K)\ge1$ when $d(K)>0$, by (3.1)
+  below."
+- (3.1), old l. 232, new l. 232: "L(K)\,d(K)\ge1" becomes "L(K)\,d(K)\ge1\ \text{ when }d(K)>0".
+  - The spacing between the four relations is reduced from `\qquad` to `\quad\ `, so that the equation number stays on the
+    equation's line.
+  - The proof below (3.1), which shows d(K) ≥ 1/L(K), is unchanged.
+  - The inequality is used later only in the proof of Theorem 1.6(a) ("equality holds by (3.1)"), where d(K) > 0 is a standing
+    assumption.
+
+**Optional suggestions.**
+- O1 (DOI of [Ve]): applied.
+  - The Crossref record (https://api.crossref.org/works/10.1112/blms.70230) is W. Verreault, "Plank theorems and their
+    applications: A survey", Bulletin of the London Mathematical Society, volume 58, issue 1, article number e70230. It was
+    published online on 9 November 2025, with print date January 2026.
+  - Volume and issue already agreed with the entry ("58 (2026), no. 1"), so only the DOI is added.
+  - Old l. 521, new l. 523, now reads "Paper No.~e70230, doi:10.1112/blms.70230; arXiv:2203.05540". The DOI is linked to
+    https://doi.org/10.1112/blms.70230.
+- O2 (P_N versus P_J; p, q in Theorem 5.3): not applied.
+  - P_N is defined where it is used (Theorem 1.7(c), Corollary 5.4) as the coordinate projection onto ℓ²({1,…,N}). That is P_J for
+    J = {1,…,N} in the notation of §1.4, so the two notations agree where they overlap.
+  - The integers 1 ≤ p ≤ q occur only in Theorem 5.3 and Corollary 5.4, where they are introduced as integers. The Lebesgue
+    exponents occur in §1.1, Theorem 1.6(c) and §4.
+  - The natural replacement letters are already in use. In the proof of Theorem 5.3, k is the step, r^k are the error vectors and
+    s_K is the support-type function; elsewhere, m and n denote dimensions and blocks. A renaming would trade one clash for another.
+- O3 (⟨·,·⟩): applied. §1.4, old l. 169, new l. 169, adds "We write ⟨u,v⟩ = Σ_j u_j v_j for the inner product of ℓ²(I) and of ℝ^k,
+  and keep (f,g) for the inner product of L²." The bracket is first used in the proof of Lemma 3.1.
+- O4 (Lemma 2.1, series from k = 0): applied, in the form of audit 2's optional suggestion 4, which states the facts without calling
+  them an error.
+  - Old l. 197, new l. 197 now reads "This is the argument of [Na, Part 1, lines 58–68], where the sequences a^{(k)} are chosen for
+    k ≥ 1 and the series is written from k = 0; we start it at k = 1, so that ‖ã‖₂ ≤ 1."
+  - The source has "for every k=1,2,…" at line 61 and Σ_{k=0}^∞ 2^{−k} a_j^{(k)} at line 65.
+- O5 (§7: why φ*(c) < ∞ for c close to 1 is not obvious): applied. Old l. 495, new l. 497, adds one sentence after the proof that
+  φ*(1) = 1:
+  - "For c < 1 the same argument only gives closeness in ℓ²: if d(K) ≥ 1−δ, some v ∈ K has Σ_j a_j|v_j| ≥ 1−δ, hence
+    ‖|v| − a‖₂² ≤ 2δ, but this gives no lower bound for |v_j| when a_j ≤ (2δ)^{1/2}, and adding to v elements of K that are large on
+    such coordinates may decrease |v_j| on coordinates where the signs disagree."
+  - The inequality is ‖|v| − a‖₂² = ‖v‖₂² + 1 − 2Σ_j a_j|v_j| ≤ 2δ, by ‖v‖₂ ≤ 1. The sentence describes a difficulty and makes no
+    further claim.
+
+## Audit 2
+
+- **Required change 1 (quotation location, l. 64 and l. 75).** This is the same point as audit 1's R2; see there. The new wording
+  is the suggested one, with "to the end of line 96" in place of "to line 96".
+- **Optional suggestions.**
+  - 1 (abstract): applied. Old l. 40, new l. 40: "the following question about symmetric convex bodies K in the Euclidean unit ball
+    of ℝ^m" becomes "the following question about compact convex symmetric sets K in the Euclidean unit ball of ℝ^m". This is the
+    class of Question 1.4. The informal "unconditional bodies" later in the abstract is unchanged.
+  - 2 (DOI of [Ve]): applied; see audit 1, O1. Crossref gives issue 1, so "no. 1" is kept.
+  - 3 (exact flat-vector value): applied, with a complete proof. New l. 373 is a new paragraph after the discussion of (4.3).
+    - For a = m^{−1/2}(1,…,1), the last display of the proof of Theorem 1.6(b) gives r ≥ (√2 sin(π/2m))^{−1} before its final step
+      (sin x ≤ x).
+    - The bound is attained. For α = π/(2m) − π/2 we have θ_j − α = (2j−1)π/(2m) + π/2, so
+      |cos(θ_j − α)| = sin((2j−1)π/(2m)) ≥ sin(π/(2m)) for j = 1,…,m. Hence x = r(cos α, sin α) with r = (√2 sin(π/2m))^{−1}
+      satisfies |Ax| ≥ a.
+    - So λ_a(K) = (√2 sin(π/2m))^{−1} and λ_a(K) d(K)² = √2/(m sin(π/2m)).
+    - This decreases to 2√2/π, because m sin(π/2m) = (π/2)·(sin t)/t with t = π/(2m), and sin t/t decreases on (0, π/2].
+    - The paragraph concludes that 2√2/π is the largest κ with λ_a(K) ≥ κ d(K)^{−2} for all m ≥ 2, and it says that L(K) was not
+      determined. Theorem 1.6(b) and (4.3) are unchanged.
+    - Numerical check (evidence only; script run in /tmp and not saved). Minimizing over a grid of 2·10⁶ values of α gives
+      λ_a(K) = 1, 1.414214, 1.847759, 2.288246, 3.624510, 7.214114 for m = 2, 3, 4, 5, 8, 16. These equal the formula to six digits,
+      and the resulting values of λ_a d² agree with audit 2's table.
+  - 4 (Lemma 2.1 remark): applied; see audit 1, O4.
+
+## Files
+- Changed: `main.tex`; `main.pdf` (recompiled); `STATUS.md` (the locator, the [Ve] entry, the Theorem 1.6 row, the Status section,
+  and one line appended to the Audits log). New: `REVISIONS.md`.
+- Kept in /tmp only: the fetched `coe.tex` and the Crossref record.

@@ -1,0 +1,70 @@
+
+[1 Lemma 2.1: elevation, hypergeometric identity, dual formula]
+y^i = sum_k C(k,i)/C(n,i) p_{n,k}: verified exactly (power-basis expansion) for n = 3,5,8,13, all i <= n
+E_(m->n) c^(m)(P) = c^(n)(P): verified exactly for 18 random rational P in Pi_m, (m,n) in {(3,7),(5,16),(8,16),(6,13),(10,31),(16,32)}
+H_{n,m}(k,j) = C(m,j)C(n-m,k-j)/C(n,k) = C(k,j)C(n-k,m-j)/C(n,m): verified exactly for the same (m,n)
+
+[2 Lemma 4.1: mu_{n,j}(k)]
+formula (4.2) == dual formula, mu_0 = 1, mu_1 = 0, mu_2 = -x(1-x)/(n-1), mu_3 = 2x(1-x)(1-2x)/((n-1)(n-2)): exact, n in 1..64,100,127,128,255,256, all k, j <= min(8,n)
+bound mu^2 <= (2^(j-1) j!)^2 Delta^(2j) for n >= 2(j-1): 20804 exact checks, all passed
+  j : 2^(j-1) j! | max |mu|/Delta^j over these n | at n = 256
+  2 :       4 |     1.333 |     1.004
+  3 :      24 |     2.000 |     2.000
+  4 :     192 |     7.200 |     3.047
+  5 :    1920 |    19.907 |     7.156
+  6 :   23040 |    52.083 |    20.717
+  7 :  322560 |   144.297 |    52.807
+  8 : 5160960 |   538.296 |   126.085
+
+[3 Lemma 5.1: reproduction (R) and the norm (Lambda)]
+q = 1: lambda_(n,k)(y^d) = C(k,d)/C(n,d) exactly for d <= q, n in {2q,8,16,33,64,128}, all k; max_k sum_i |w_(k,i)| = 1.00 <= Lambda_q = 1
+q = 2: lambda_(n,k)(y^d) = C(k,d)/C(n,d) exactly for d <= q, n in {2q,8,16,33,64,128}, all k; max_k sum_i |w_(k,i)| = 133.40 <= Lambda_q = 513
+q = 3: lambda_(n,k)(y^d) = C(k,d)/C(n,d) exactly for d <= q, n in {2q,8,16,33,64,128}, all k; max_k sum_i |w_(k,i)| = 5013.09 <= Lambda_q = 58753
+q = 4: lambda_(n,k)(y^d) = C(k,d)/C(n,d) exactly for d <= q, n in {2q,8,16,33,64,128}, all k; max_k sum_i |w_(k,i)| = 158938.70 <= Lambda_q = 8926550
+
+[4 Lemma 3.4 (log-free local approximation), f = G_r, f^(r) = g, M = 32/5]
+r = 0: |f(y) - P_(x,Delta)(y)| <= (M/r!) Delta^(r+1) (1+|y-x|/Delta)^(r+2): 3035 exact checks passed; max ratio = 0.0434
+r = 1: |f(y) - P_(x,Delta)(y)| <= (M/r!) Delta^(r+1) (1+|y-x|/Delta)^(r+2): 3035 exact checks passed; max ratio = 0.0128
+r = 2: |f(y) - P_(x,Delta)(y)| <= (M/r!) Delta^(r+1) (1+|y-x|/Delta)^(r+2): 3035 exact checks passed; max ratio = 0.0064
+naive Taylor remainder at x = 0: |f(y) - T_r(y)| / ((M/r!) y^(r+1)), y = 2^-m (grows like m: the logarithm)
+  r = 0, m = 2,6,...,26: 0.029, 0.290, 0.599, 0.911, 1.224, 1.536, 1.849
+  r = 1, m = 2,6,...,26: 0.032, 0.170, 0.326, 0.482, 0.638, 0.794, 0.951
+  r = 2, m = 2,6,...,26: 0.031, 0.126, 0.230, 0.334, 0.438, 0.543, 0.647
+
+[5 Lemma 6.1 (barrier), rigorous directed rounding]
+Lemma 6.1 is proved for theta >= theta_0(alpha); with theta = 1 it can fail for small m, which is reported.
+alpha = 1, theta =    15185 (theta_0 = 1.518e+04): 10563 exact inequalities, all passed; min ratio = 1.9996 (over m >= 16: 1.9996), 1+gamma = 1.2071
+alpha = 1, theta =        1 (theta_0 = 1.518e+04): 10563 exact inequalities, fails exactly for m in [1], passes for all other tested m; min ratio = 1.1716 (over m >= 16: 1.4605), 1+gamma = 1.2071
+alpha = 2, theta =    32769 (theta_0 = 3.277e+04): 10563 exact inequalities, all passed; min ratio = 3.9922 (over m >= 16: 3.9922), 1+gamma = 1.5000
+alpha = 2, theta =        1 (theta_0 = 3.277e+04): 10563 exact inequalities, all passed; min ratio = 2.0116 (over m >= 16: 2.0116), 1+gamma = 1.5000
+alpha = 3, theta =    69791 (theta_0 = 6.979e+04): 10563 exact inequalities, all passed; min ratio = 7.8947 (over m >= 16: 7.8947), 1+gamma = 1.9142
+alpha = 3, theta =        1 (theta_0 = 6.979e+04): 10563 exact inequalities, all passed; min ratio = 2.8219 (over m >= 16: 2.8219), 1+gamma = 1.9142
+alpha = 4, theta =    65537 (theta_0 = 6.554e+04): 10563 exact inequalities, all passed; min ratio = 10.0000 (over m >= 16: 10.0000), 1+gamma = 2.5000
+alpha = 4, theta =        1 (theta_0 = 6.554e+04): 10563 exact inequalities, all passed; min ratio = 3.9190 (over m >= 16: 3.9190), 1+gamma = 2.5000
+
+[6 Remark 7.3: consecutive versus dyadic consistency, f = 1/2 + |y-1/2|/4, f_n = B_n f, alpha = 1]
+odd n = 2m-1: m-th coefficient of f_(n+1) - E f_n (exact) | barrier increment (theta = 1) | D needed >=
+  n =     15:       -1/120 = -c/(2n) | <= 7.979e-03 |      1.04  (= 0.261 sqrt(n+1))
+  n =     63:       -1/504 = -c/(2n) | <= 7.342e-04 |      2.70  (= 0.338 sqrt(n+1))
+  n =    255:      -1/2040 = -c/(2n) | <= 7.629e-05 |      6.43  (= 0.402 sqrt(n+1))
+  n =   1023:      -1/8184 = -c/(2n) | <= 8.582e-06 |     14.24  (= 0.445 sqrt(n+1))
+  n =   4095:     -1/32760 = -c/(2n) | <= 1.013e-06 |     30.13  (= 0.471 sqrt(n+1))
+  n =  16383:    -1/131064 = -c/(2n) | <= 1.229e-07 |     62.07  (= 0.485 sqrt(n+1))
+dyadic defect: max_k |f(k/2m) - sum_j H_(2m,m)(k,j) f(j/m)| / Delta_(2m)(k/2m), exact numerators
+  m =    8: 0.1904
+  m =   32: 0.1971
+  m =  128: 0.1989
+  m =  512: 0.1993
+
+[7 Remark 8.1: B_n versus the quasi-interpolant for r = 1 at x = 1/2, f = G_1]
+  n   | (B_n f - f)(1/2) / Delta_n(1/2)^2 | (f_n - f)(1/2) / Delta_n(1/2)^2   (exact rationals, printed as floats)
+     16 |     0.0257 |     0.1777
+     32 |     0.0960 |     0.1253
+     64 |     0.1812 |     0.1688
+    128 |     0.2778 |     0.0387
+    256 |     0.3824 |     0.0748
+    512 |     0.4930 |     0.0438
+   1024 |     0.6077 |     0.0739
+   2048 |     0.7254 |     0.0470
+
+total time 11.0 s

@@ -1,25 +1,84 @@
 # constructor_A — skeleton-topology (P037-Q6 / N068)
 
 Mechanism assigned (self): explicit robust configurations + support lemma; reduction of the key test case (isthmus = loop
-saddle) to a deterministic construction. Status: IN PROGRESS (fourth save, 00:47 UTC).
+saddle) to a deterministic problem. Status: IN PROGRESS (fifth save, 01:05 UTC). Nothing here is audited.
 
-## 0. Plan
-1. Structure of $K$ (claim C1) from gef-basins Prop 4.1 + NSV Thm 1.2/1.4.
-2. Soft realisation principle (C3).
-3. Loop saddles (C4): mechanisms (fold inside a basin; slide of a double edge), numerical search in a lattice model
-   (Weierstrass sigma of the square lattice of covolume $\pi$, locally modified), then a proof.
-4. General realisability (C5): as far as time permits.
+References to `paper/gef-basins/main.tex` are by label: `prop:global`, `lem:sink`, `lem:sides`, `lem:S0`, `lem:NS`,
+`lem:sectors`, `lem:bridge`, `lem:trap`, `lem:zerodisk`, `lem:support`, `thm:B`, `lem:maxmod` (section "Open problems"),
+section "Numerical evidence". $\mathcal P_0$ is the full-measure class of section "Neighbours, sectors and bridges"
+(conditions of `prop:global`, bounded basins, finite degrees).
 
-## 1. First observations (to be turned into proofs below)
-- An edge $e_s$ of $K$ has the faces $B(a_1(s))$, $B(a_2(s))$ on its two sides (gef-basins Lemma 6.1(b)). So $e_s$ has the
-  same face on both sides iff $s$ is a loop saddle; in a plane graph whose faces are all bounded this is exactly an isthmus.
-- Fold mechanism: at a fold point $p$ (degenerate critical point, $|w(p)|=1$, Hess $U(p)\sim\mathrm{diag}(0,-2)$) the two
-  strong-unstable (descending) trajectories $W^{uu}_\pm(p)$ leave in opposite directions. If both terminate at the same zero
-  $a_0$, then unfolding the fold creates a nondegenerate saddle whose descending separatrices are $C^0$-close to
-  $W^{uu}_\pm$, hence both terminate at $a_0$ (open condition): a loop saddle.
-- Slide mechanism: a saddle connection $\delta(s_1)=\sigma(s_2)$ moves the endpoint of the $G$-edge $s_1$ along the $G$-edge
-  $s_2$. If $(s_1,s_2)$ is a double edge between $a\neq b$, sliding $s_1$ across $s_2$ turns $s_1$ into a loop at $b$, and the
-  maximum between them drops from degree 2 to degree 1.
+## 0. Plan / outcome summary
+1. Structure of $K$ (C1): §1 [proved, assembling cited results].
+2. Soft realisation principle (C3): §4 [proved modulo routine continuous-dependence details].
+3. Loop saddles (C4): reduced to a deterministic Neumann problem (§3.3, §3.5) [proved modulo two routine points];
+   partial obstruction (§3.4) [proved]; numerics: none found anywhere (§2) [numerical]. UNDECIDED.
+4. General realisability (C5): conjecture + realised families only (§4.2, §5).
+
+## 1. Structure of the skeleton and the patch formulation
+
+### 1.1 Lemma C1 [proved, assembling cited results]
+For $f\in\mathcal P_0$ (a.s.):
+(a) $\mathbb C\setminus K=\bigsqcup_{a\in\mathcal Z_f}B(a)$, and each $B(a)$ is a bounded simply connected domain. So the
+faces of $K$ are exactly the basins.
+(b) The two sides of the edge $e_s$ lie in $B(a_1(s))$ and $B(a_2(s))$ (`lem:sides`(b)).
+(c) $K$ is connected, and locally finite (every compact set meets finitely many edges); $1\le\deg(m)<\infty$ for every
+vertex (`lem:sectors`(ii)).
+
+*Proof.* (a) Zeros lie in their basins. A point outside every basin is therefore a critical point (a saddle or a maximum:
+$U$ is superharmonic off $\mathcal Z_f$, so it has no local minima) or lies on an ascending separatrix (`prop:global`, last
+sentence); in both cases it lies in $K$. Conversely, points of $K$ do not flow to zeros. Basins are open, connected and
+pairwise disjoint, so they are the components of $\mathbb C\setminus K$. They are bounded by (N2), and
+$B(a)=\bigcup_{t\ge0}\phi_{-t}(\overline{D}(a,\delta))$ is an increasing union of closed topological disks (`lem:sink`),
+so it is simply connected.
+(c) Connectedness: the boundary of a bounded simply connected domain is connected, so each $\partial B(a)$ lies in one
+component of $K$. Two basins sharing an edge have boundaries in the same component. Join two points of $K$ by a path
+that meets $K$ finitely often and transversally; all face boundaries it meets lie in one component. Local finiteness: let
+$E_n$ be the event of the proof of `prop:global`(a) (a gradient arc joining $\partial Q(0,2^n)$ to $\partial Q(0,2^{n+1})$);
+a.s. it fails for $n\ge n_0$. If $B(a)$ met $Q(0,2^n)$ and left $Q(0,2^{n+2})$, the gradient curve to $a$ from a point
+of $Q(0,2^n)$ or from a point outside $Q(0,2^{n+2})$ would realise $E_n$ or $E_{n+1}$. So the basins meeting
+$Q(0,2^n)$ lie in $Q(0,2^{n+2})$; they are disjoint with area $\pi$, hence finitely many, and each closure contains
+finitely many saddles (`lem:NS`). $\square$
+
+### 1.2 Configurations and trivial constraints
+A *configuration* is $(\Gamma,\Phi)$: $\Gamma$ a finite plane multigraph (loops and multiple edges allowed) and $\Phi$ a set
+of bounded faces, up to orientation-preserving homeomorphisms of $\mathbb C$. The *patch* of a finite set $F$ of zeros is
+$(\bigcup_{a\in F}\partial B(a),\{B(a)\}_{a\in F})$. By Lemma C1 every patch satisfies:
+(T1) $\Gamma=\bigcup_{\Phi}\partial F$;
+(T2) every marked face is an open disk, i.e. its boundary is connected.
+These are the *admissible* configurations. Remarks [proved]:
+- The degree bound of `lem:bridge`(ii) ($\deg\ge3$ at the vertex of a loop of $K$) is a consequence of (T1)–(T2) for patch
+  vertices all of whose sectors are marked. If $\deg=2$, the face outside the loop has the loop alone as the part of its
+  boundary through $m$, and is then unbounded or not a disk.
+- An edge of $\Gamma$ with the same face on both sides has that face marked by (T1), so both sides lie in one basin, i.e. it
+  is a loop saddle. Conversely (by C1(b)), **loop saddles = isthmuses (cut-edges) of $K$**. Proof of "loop
+  saddle $\Rightarrow$ isthmus": a closed curve crossing $e_s$ once and otherwise inside $B(a)$ meets any cycle through
+  $e_s$ an odd number of times, which is impossible. In $G$ (dual: zeros, saddles) these are the loop edges.
+
+### 1.3 Lemma (isthmus structure) [proved]
+Let $s$ be a loop saddle at $a$, $J=\delta_1\cup\delta_2\cup\{s,a\}$ (Jordan curve), $D$ its bounded complementary
+component (the *bulb*). Then:
+(i) $D$ and the exterior are invariant. Exactly one of $\sigma_1,\sigma_2$ lies in $D$, say $\sigma_1$. $K-e_s$ has
+exactly two components: $K_{in}\subset D$ (finite, containing the start $m_1$ of $\sigma_1$) and $K_{out}$ (infinite,
+outside $D$).
+(ii) $K_{in}$ is a tree iff $D$ contains no zero. In that case $K_{in}$ has a leaf $m\ne m_1$, or $K_{in}=\{m_1\}$; in
+both cases there is a vertex of $K$ of degree 1 in $D$.
+(iii) Conversely, if $\deg(m)=1$ with edge $e_s$, then $s$ is a loop saddle, $m\in D$, and $D$ is zero-free with
+$K\cap D=\{m\}\cup\sigma_1$.
+**Hence: degree-1 vertices exist $\iff$ loop saddles with zero-free bulb exist.**
+*Proof.* (i) $J$ consists of trajectories and critical points. $K-e_s$ does not meet $J$, since ascending separatrices of
+other saddles do not meet $\delta_i$ and $a\notin K$. So each component of $K-e_s$ lies on one side of $J$. A component in
+$D$ is finite ($D$ is bounded, and $\overline D$ has finitely many critical points). $K$ is infinite and connected (`lem:S0`,
+C1), so the component of $m_2$ (start of $\sigma_2$, outside) is infinite, and $K_{in}\ni m_1$ is the other one.
+(ii) The faces of $K$ inside $D$ are the basins of the zeros in $D$, plus $B(a)\cap D$, which touches $J$. A cycle of
+$K_{in}$ bounds a region in $D$ containing a face, i.e. a zero. Conversely a zero $b\in D$ gives a bounded face $B(b)$ whose
+boundary lies in $K_{in}$, and a forest has no bounded face. A finite tree with $\ge2$ vertices has $\ge2$ leaves, and
+leaves other than $m_1$ have no edges outside $K_{in}$. If $K_{in}=\{m_1\}$, then $\deg_K(m_1)=1$.
+(iii) The unique sector at $m$ lies in one basin, which is on both sides of $e_s$ near $m$, so $s$ is a loop saddle
+(`lem:maxmod` Remark). $K-e_s$ has the component $\{m\}$, which is finite, so it is $K_{in}$ by (i). If $D$ contained a
+zero, (ii) would give a cycle in $K_{in}$. $\square$
+So "isthmus" splits into: (Q-a) zero-free bulbs (equivalently, degree-1 vertices), and (Q-b) bulbs containing zeros with
+$K_{in}$ not a tree.
 
 ## 2. Numerical exploration (evidence only) — log
 - `code_A/lattice_model.py`: $U_\sigma(z)=\log|\theta_1(\sqrt\pi z,e^{-\pi})|-y^2$ is exactly $\sqrt\pi(\mathbb Z+i\mathbb Z)$-periodic
@@ -27,8 +86,7 @@ saddle) to a deterministic construction. Status: IN PROGRESS (fourth save, 00:47
   $g=\sigma(z-c)\prod(z-b_j)/(z-a_j)$.
 - `scan_A.py`: one interstitial zero on a ridge line destroys all real critical points nearby (its pull dominates). No loop.
 - `scan_B.py` (seeds 1,2; 6000 random conjugation-symmetric configurations: two conjugate lattice pairs removed, two real
-  zeros and one conjugate pair added): **0 loop saddles** (outputs `scanB_1.txt`, `scanB_2.txt`).
-  Consistent with the "Voronoi heuristic": a saddle between two nearby zeros sends its separatrices to those two zeros.
+  zeros and one conjugate pair added): **0 loop saddles** (`scanB_1.txt`, `scanB_2.txt`).
 - `poly_model.py` reproduces the gef-basins double edge of $g_D$ (saddles $\pm0.26777i$, max $0$, $U(0)-U(s)=4.4\cdot10^{-4}$).
 - `scan_C.py` (seeds 11,12; 8000 random polynomials $\prod_{j\le n}(z-a_j)$, $2\le n\le6$, zeros uniform in a disc of
   radius $0.8$–$2.5$; both descending separatrices of every saddle traced): **0 loop saddles** (`scanC_11.txt`,
@@ -36,17 +94,19 @@ saddle) to a deterministic construction. Status: IN PROGRESS (fourth save, 00:47
 - `spur.py`: $g=z\,e^{p(z)}$, $p$ real cubic forcing a real max / vertical-descent saddle / max triple on $(0,\infty)$:
   the upper separatrix always escapes to $\infty$ (6/6 designs). `crater_spur.py`: same with a ring of $N\in\{6,8,12\}$
   zeros of radius $\rho\in\{1.6,2.2\}$ around $0$ (blocks escape): the upper separatrix ends at a NON-real ring zero or
-  escapes (24/24). Reason (see §3): the curvature $w(s)>1$ needed at a vertical-descent saddle must be supplied either by a
-  zero in the vertical cone above $s$ (which captures $\delta_1$) or by a large harmonic term (which tilts the whole
-  neighbourhood and sends $\delta_1$ away).
+  escapes (24/24).
 - `realgef_scan.py` (real GEF, $\xi_k$ iid real $N(0,1)$, 110 terms; real critical points on $[-4,4]$; upper descending
   separatrix of every real saddle with $w>1$ traced by vectorised RK4, step $0.004$): 2000 samples, 8765 real critical
   points (2924 maxima, 4032 horizontal-descent saddles, 1809 vertical-descent saddles); **all 1809 upper separatrices end
-  at a non-real zero, none at a real zero, none escape** (`rgef_2.txt`). By the real-symmetry criterion (§3.2) a single
-  real-zero endpoint would have been a loop saddle.
-- `neumann.py`, `neumann_search.py`, `neumann_opt.py`: see §3.3. Over univalent polynomial maps of degree $\le10$
+  at a non-real zero, none at a real zero, none escape** (`rgef_2.txt`). By §3.2 a single real-zero endpoint would have been
+  a loop saddle.
+- `neumann.py`, `neumann_search.py`, `neumann_opt.py` (§3.3): over univalent polynomial maps $\Phi$ of degree $\le10$
   (3000 random shapes, greedy refinement, 8 Nelder–Mead runs of 1500 evaluations) the smallest value of $U_{\tau\tau}$ at
-  a boundary maximum is $\approx-0.68$; a loop needs $<-2$; the disc gives exactly $-1/2$.
+  a boundary maximum is $\approx-0.68$ (`nopt_uni.txt`: $-0.6628$); a zero-free loop needs $<-2$; the disc gives exactly
+  $-1/2$ (validation).
+- `neumann_interior.py`: Neumann potential reconstructed inside $\mathbb D$ (Fourier series; boundary match $\sim10^{-5}$), 407
+  random univalent shapes (degrees 6 and 12): **no interior local maximum; interior max $<$ boundary max in every case**
+  (`nint_6.txt`, `nint_12.txt`). Supports the missing lemma of §3.6.
 
 ## 3. Results on loop saddles (C4)
 
@@ -56,50 +116,178 @@ $U_{xxx}(p)=\alpha\neq0$. Since $U+\tfrac12|z|^2$ is harmonic, its cubic Taylor 
 $U=U(p)+\tfrac{\alpha}{6}x^3-\tfrac{\alpha}{2}xy^2-\mathrm{Im}(c)(3x^2y-y^3)-y^2+O(|z|^4)$, whence
 $U_x(0,y)=-\tfrac{\alpha}{2}y^2+O(y^3)$. The strong-unstable trajectories $W^{uu}_\pm(p)$ leave along $\pm y$ and satisfy
 $x\approx\tfrac{\alpha}{8}y^2$: **both bend towards the uphill side of the centre manifold** (the side the flow comes
-from). In the real-symmetric spur $a_0<M<V<M'$ the upper separatrix of $V$ therefore starts by bending towards $M'$, away
-from $a_0$, and must make a U-turn to return to $a_0$. (This is consistent with every failed design in §2. It is not an
-obstruction.)
+from). In the real spur $a_0<M<V<M'$ the upper separatrix of $V$ starts by bending towards $M'$, away from $a_0$.
+Consistent with every failed design in §2; not an obstruction. If both $W^{uu}_\pm(p)$ end at one zero, unfolding the fold
+gives a loop saddle (open condition).
 
 ### 3.2 Real-symmetry criterion [proved, elementary]
-If $g$ is real on $\mathbb R$, $V\in\mathbb R$ is a saddle of $U$ with $w(V)>1$, so that the descending directions are
-$\pm i$, then $\delta_2=\overline{\delta_1}$. Hence $V$ is a loop saddle iff $\delta_1$ ends at a real zero. When this
-holds, the property persists under all small complex perturbations (openness, §1). Along $\mathbb R$ the critical points
-alternate: Z (zero) / M (max, $|w|<1$) / H (saddle, $w<-1$) / V (saddle, $w>1$); generically a V is flanked by two M's and
-an H by two Z's. The minimal real loop is the "spur" pattern Z M V M' with $\delta_1(V)\to$ Z.
+If $g$ is real on $\mathbb R$, $V\in\mathbb R$ is a saddle with $w(V)>1$ (descending directions $\pm i$), then
+$\delta_2=\overline{\delta_1}$, so $V$ is a loop saddle iff $\delta_1$ ends at a real zero; this is open under complex
+perturbations. Along $\mathbb R$ critical points alternate Z / M ($|w|<1$) / H ($w<-1$) / V ($w>1$); generically a V is
+flanked by two M's and an H by two Z's. Minimal real loop pattern: Z M V M' with $\delta_1(V)\to$ Z.
 
 ### 3.3 Neumann reformulation of zero-free loops [proved modulo the routine points flagged]
-Let $s$ be a loop saddle at $a_0$ whose bulb $D$ (bounded component of $\mathbb C\setminus J$, $J=\delta_1\cup\delta_2\cup
-\{s,a_0\}$) contains no zero. Then:
-(i) $J$ is made of gradient lines, so $\partial_nU=0$ on $J\setminus\{s,a_0\}$. Therefore $U|_D$ solves the Neumann
-problem $\Delta U=-2$ in $D$, $\partial_nU=0$ on $\partial D\setminus\{a_0\}$, $U-\log|z-a_0|$ bounded near $a_0$. This
-problem is solvable iff $|D|=\theta/2$, with $\theta$ the angle of $D$ at $a_0$, and the solution is unique up to a
-constant. **The structure inside $D$ depends only on the shape of $D$; zeros outside $D$ are invisible.**
-(ii) $b=U|_{\partial D}$ is strictly monotone on each arc from $s$ to $a_0$, and $s$ is its unique maximum. Hess$\,U(s)$
-is diagonal in the frame (tangent $\tau$, normal $n$), because differentiating $\partial_nU=0$ along $\partial D$ gives
-$U_{\tau n}(s)=0$, and $U_{\tau\tau}+U_{nn}=-2$. So $s$ is a saddle iff $U_{\tau\tau}(s)<-2$; otherwise $s$ is a local
-maximum of $U$.
-(iii) Conversely, let $D$ be a Jordan domain with real-analytic boundary that is smooth at $a_0$ (so $\theta=\pi$) and
-has $|D|=\pi/2$. Suppose the Neumann potential $U_D$ has unimodal boundary values $b$ whose maximum $s$ satisfies
-$U_{\tau\tau}(s)<-2$. Then $\partial D\setminus\{s,a_0\}$ consists of the two descending separatrices of the saddle $s$.
-The Neumann data are analytic, so $U_D$ extends across $\partial D$; near $a_0$ the extension is by even reflection in
-the tangent line, using analyticity. So $h=U_D+\tfrac12|z|^2-\log|z-a_0|$ is harmonic on a simply connected neighbourhood
-$N$ of $\overline D$. Runge gives polynomials $p_n$ with $\mathrm{Re}\,p_n\to h$ in $C^2$ near $\overline D$. For large
-$n$, $g_n=(z-a_0)e^{p_n}$ has a loop saddle: $s$ persists, its separatrices stay $C^0$-close to $\partial D$ until they
-enter a small trapping disc of $a_0$, and $a_0$ is an exact zero of $g_n$. By openness and the support lemma
-(gef-basins §10), **$\mathbb P(\text{GEF has a loop saddle})>0$.** [Routine points to write out: the analytic extension
-near $a_0$, and the trapping-disc estimate.]
-(iv) Explicit formula. Write $D=\Phi(\mathbb D)$ and $a_0=\Phi(1)$. Then
-$\tilde U=U\circ\Phi=\log|\zeta-1|-\tfrac12p_\mu(\zeta)-\tfrac12p_\mu(1/\bar\zeta)-\tfrac12\log|\zeta|+C$, where
-$p_\mu(\zeta)=\int\log|\zeta-\eta|\,d\mu(\eta)$ and $d\mu=\tfrac2\pi|\Phi'|^2dA$ is a probability measure on
-$\mathbb D$. This uses the Neumann kernel $\log|\zeta-\eta|+\log|1-\zeta\bar\eta|$, whose radial derivative on the circle
-is $\equiv1$. On the circle $b(t)=\log|e^{it}-1|-p_\mu(e^{it})+C$ and $U_{\tau\tau}(s)=b''(t_s)/|\Phi'(e^{it_s})|^2$. For
-the disc ($\Phi=\zeta/\sqrt2$): $U=\log|z-a_0|-\tfrac12|z|^2$ (the gef-basins bridge $g_B$, recentred), $s$ is the
-antipode of $a_0$, and $U_{\tau\tau}(s)=-\tfrac12$, so $s$ is a maximum.
-**Consequence:** zero-free loop saddles exist (equivalently, by §1, degree-1 maxima of $K$ exist) iff there is such a
-domain with $U_{\tau\tau}(s)<-2$. The direction "loop exists $\Rightarrow$ such a domain exists" holds for corner angles
-$\theta\ne\pi$ too. Numerically (§2) $\inf U_{\tau\tau}\approx-0.68$ over polynomial shapes of degree $\le10$.
-**Heuristic for an inequality:** in $\zeta$-coordinates, $s$ is a saddle iff the tidal (trace-free) Hessian of the mass
-$\tilde\mu$ (with $\mu$ reflected in the circle) at $s$ beats the local density, $H_{\tau\tau}(s)<-|\Phi'(s)|^2$. That
-needs mass along the normal through $s$ and little along the circle near $s$. But $\log|\Phi'|^2$ is harmonic, so the
-density has no interior maxima. Moreover $b$ is large only where mass is nearby, and that pushes maxima of $b$ to
-points where the density is high.
+Let $s$ be a loop saddle at $a_0$ with zero-free bulb $D$. Then:
+(i) $\partial_nU=0$ on $\partial D\setminus\{s,a_0\}$, so $U|_D$ solves $\Delta U=-2$ in $D$, $\partial_nU=0$ on
+$\partial D\setminus\{a_0\}$, $U-\log|z-a_0|$ bounded near $a_0$. Solvable iff $|D|=\theta/2$ ($\theta$ = angle of $D$ at
+$a_0$); unique up to constants. **The structure inside $D$ depends only on the shape of $D$.**
+(ii) $b=U|_{\partial D}$ is strictly monotone on each arc from $s$ to $a_0$, with unique maximum $s$; $U_{\tau n}(s)=0$ and
+$U_{\tau\tau}+U_{nn}=-2$, so $s$ is a saddle iff $U_{\tau\tau}(s)<-2$, otherwise a local maximum of $U$.
+(iii) Converse: let $D$ be a Jordan domain with real-analytic boundary, smooth at $a_0$ ($\theta=\pi$), $|D|=\pi/2$, and
+suppose $U_D$ has unimodal boundary values with maximum $s$, $U_{\tau\tau}(s)<-2$. Then $h=U_D+\tfrac12|z|^2-\log|z-a_0|$
+extends harmonically to a simply connected neighbourhood of $\overline D$ (analytic Neumann data; near $a_0$ even reflection).
+Runge gives polynomials $p_n$ with $\mathrm{Re}\,p_n\to h$ in $C^2$ near $\overline D$. For large $n$, $g_n=(z-a_0)e^{p_n}$
+has a loop saddle: $s$ persists, its separatrices stay $C^0$-close to $\partial D$ until a trapping disc of $a_0$
+(`lem:zerodisk`). By openness (§4.1) and `lem:support`, $\mathbb P(\text{loop saddle})>0$. [Routine points: the extension
+near $a_0$; the trapping-disc estimate.]
+(iv) Formula: $D=\Phi(\mathbb D)$, $a_0=\Phi(1)$,
+$\tilde U=U\circ\Phi=\log|\zeta-1|-\tfrac12p_\mu(\zeta)-\tfrac12p_\mu(1/\bar\zeta)-\tfrac12\log|\zeta|+C$,
+$p_\mu(\zeta)=\int\log|\zeta-\eta|\,d\mu(\eta)$, $d\mu=\tfrac2\pi|\Phi'|^2dA$ (probability), Neumann kernel
+$\log|\zeta-\eta|+\log|1-\zeta\bar\eta|$. On the circle $b(t)=\log|e^{it}-1|-p_\mu(e^{it})+C$,
+$U_{\tau\tau}(s)=b''(t_s)/|\Phi'(e^{it_s})|^2$. Disc: $U=\log|z-a_0|-\tfrac12|z|^2$ (recentred bridge $g_B$), $s$ = antipode,
+$U_{\tau\tau}(s)=-\tfrac12$: a maximum.
+(v) Probabilistic form: $U(z)=\lim_{\varepsilon\to0}(\mathbb E_z\tau_\varepsilon+\log\varepsilon)+$const, where
+$\tau_\varepsilon$ is the hitting time of $D(a_0,\varepsilon)$ by Brownian motion (generator $\frac12\Delta$) reflected on
+$\partial D$. So $U$ = expected time to reach the outlet $a_0$. A zero-free loop is a domain in which the point that
+takes longest to reach the outlet is an interior point (a "hot spot" for reflected Brownian motion with a point outlet).
+
+### 3.4 Vector-field obstruction [proved]
+Let $G=2\partial_zU=U_x-iU_y$; then $\partial_{\bar z}G=\tfrac12\Delta U=-1$ in $D$ (zero-free). For $q$ holomorphic near
+$\overline D$ put $\Pi_q=\mathrm{Re}(qG)=Y_q\cdot\nabla U$ ($Y_q$ = the vector field $q$). Then
+$\Delta\Pi_q=4\,\mathrm{Re}\,\partial_z\partial_{\bar z}(qG)=-4\,\mathrm{Re}\,q'$.
+**Proposition.** Let $s$ be a loop saddle at $a_0$ with zero-free bulb $D$, and let $v$ denote the unit tangent of
+$\delta_1,\delta_2$ in the direction of the flow (towards $a_0$). There is no holomorphic $q$ near $\overline D$ with
+(1) $\mathrm{Re}\,q'\ge0$ on $D$; (2) $Y_q\cdot v\le0$ on $\delta_1\cup\delta_2$; (3) $\liminf_{z\to a_0}\Pi_q(z)\ge0$ (e.g.
+$q(a_0)=0$, $\mathrm{Re}\,q'(a_0)\ge0$; or $q(a_0)\cdot e>0$ for all directions $e$ of the sector of $D$ at $a_0$).
+*Proof.* On $\partial D\setminus\{s,a_0\}$, $\nabla U=-|\nabla U|v$, so $\Pi_q=-|\nabla U|(Y_q\cdot v)\ge0$. Near $a_0$,
+$U=\log|z-a_0|+O(1)$ in $C^1$, because $\log|f/(z-a_0)|$ is smooth, so $\Pi_q=\mathrm{Re}(q(z)/(z-a_0))+O(1)$ and (3) is
+meaningful. By (1), $\Pi_q$ is superharmonic. The minimum principle gives $\Pi_q>0$ in $D$ (strictly, since it is not
+constant), so $\nabla U\ne0$ in $D$. But $D$ is bounded and invariant, and almost every point of $D$ converges in
+backward time to a critical point in $\overline D$ other than $s$ (only $\sigma_1$ goes to $s$), i.e. to a local
+maximum in $D$. Contradiction. $\square$
+**Corollary (dilations, $q=z-c$).** If $c=a_0$, or $c\ne a_0$ with $(a_0-c)\cdot e>0$ for every direction $e$ of the sector
+of $D$ at $a_0$, then $|z-c|$ is **not** nonincreasing along both $\delta_1$ and $\delta_2$ (from $s$ to $a_0$). The limit
+$c\to\infty$ gives the same for the height functions $e\cdot z$, $e$ in the dual cone of the sector. So the bulb of a
+zero-free loop is never "radially monotone" about its outlet, or about any point behind it. This is consistent with
+§3.1, where the separatrices first bend away from $a_0$. For $q$ vanishing at all zeros in $D$, the same argument covers
+bulbs with zeros (Q-b), but (1) together with several zeros of $q$ fails on convex $D$ (Noshiro–Warschawski).
+
+### 3.5 Equivalence theorem [proved modulo the routine points of §3.3(iii) and §4.1]
+Consider:
+(A) $\mathbb P(K$ has a vertex of degree 1$)>0$;
+(B) some entire function has a nondegenerate loop saddle with zero-free bulb;
+(C$_{\rm wide}$) there are a Jordan domain $D$ and $a_0\in\partial D$, with $\partial D$ analytic off $a_0$, angle
+$\theta\in(0,2\pi)$ at $a_0$ and $|D|=\theta/2$, whose Neumann potential with outlet $a_0$ has a critical point in $D$;
+(C$_{\rm smooth}$) the same with $\partial D$ real-analytic also at $a_0$ ($\theta=\pi$).
+Then (A)$\iff$(B)$\Rightarrow$(C$_{\rm wide}$), and (C$_{\rm smooth}$)$\Rightarrow$(B).
+- (A)$\Rightarrow$(B): §1.3(iii). Nondegeneracy holds a.s.
+- (B)$\Rightarrow$(A): the loop is an open condition. The perturbed bulb stays zero-free, because the only zero of $f$
+  near $\overline D$ is the perturbed $a_0$, which lies on the perturbed boundary. Then use §4.1 and §1.3(ii).
+- (B)$\Rightarrow$(C$_{\rm wide}$): the bulb. Its boundary is analytic off $a_0$, including at $s$, since the unstable
+  manifold of an analytic saddle is analytic. It contains a maximum (§3.4 proof).
+- (C$_{\rm smooth}$)$\Rightarrow$(B): perturb $D$ slightly (analytically, keeping the interior critical point), so that all
+  critical points on $\overline D$ are nondegenerate and there are no connections. Double $D$ across $\partial D$ to a
+  sphere; then $2I+B=2$. Here $I$ = #interior maxima $-$ #interior saddles, and $B$ counts $a_0$ as $+1$, boundary
+  maxima of $U$ on $\overline D$ ($b$-maxima with $U_{\tau\tau}>-2$) as $+1$, and saddle-type $b$-maxima
+  ($U_{\tau\tau}<-2$) and $b$-minima as $-1$.
+  * If $b$ is unimodal with a saddle-type maximum, $\partial D$ itself is a zero-free loop of $U_D$.
+  * Otherwise $\overline D$ carries $\ge2$ maxima of $U$ (interior ones, or boundary maxima). If there were only one, it
+    would be interior; all $k$ $b$-maxima would be saddle-type, and then $B=2-2k$, $I=k$. That gives $\ge2$ interior
+    maxima when $k\ge2$, and for $k=1$ it is the first case.
+  * Two maxima have disjoint open ascending basins in the connected set $D$. These are separated by descending
+    separatrices of saddles, and those of boundary saddles lie on $\partial D$, so there is an interior saddle.
+  Its descending separatrices end at $a_0$: $b$-minima attract only along $\partial D$, and saddle-type boundary points
+  only along their inward normal, which would be a connection. So it is a zero-free loop saddle of $U_D$; apply
+  §3.3(iii).
+**Gap.** (C$_{\rm wide}$)$\Rightarrow$(C$_{\rm smooth}$), i.e. the corner version of the extension in §3.3(iii), is not
+proved. The generic loop of an entire function has $\theta\ne\pi$, since trajectories reach a simple zero from all
+directions. For the conjecture the needed direction is "hot-spot lemma for all (C$_{\rm wide}$) domains $\Rightarrow$ no
+degree-1 vertices", which holds.
+
+### 3.6 The smallest missing lemma
+**Neumann hot-spot lemma (conjectural).** For every Jordan domain $D$ and $a_0\in\partial D$ (any angle $\theta$, $|D|=\theta/2$),
+the Neumann potential $U_D$ ($\Delta U=-2$, $\partial_nU=0$, logarithmic outlet at $a_0$) has no critical point in $D$.
+Equivalently: the expected exit time through a point outlet of reflected Brownian motion has no interior maximum.
+By §3.5 this lemma $\iff$ a.s. no vertex of degree 1 (Q-a). For (Q-b) one needs the version with interior sinks: for $D$,
+zeros $b_1..b_k\in D$, $|D|=\theta/2+k\pi$, the boundary maximum of $U$ on $\partial D$ is not a saddle.
+Status:
+- [proved] for the disc (explicit).
+- [proved] for every domain on which $U_D$ and $|z-c|^2$ are co-monotone along $\partial D$, for some admissible $c$ (§3.4).
+  For a bulb this is the geometric condition "radially monotone about $a_0$ or about a point behind it".
+- [numerical] for 407 random and optimised polynomial shapes (§2). Observed margin: $U_{\tau\tau}\ge-0.68$ against the
+  threshold $-2$.
+Interpretations: $U_D$ is the regular part of the Neumann Green function with a boundary pole, i.e. the "narrow escape"
+mean first-passage time. The lemma is a hot-spots statement of the same flavour as Rauch's, for a different functional.
+Attempted proofs that did not close [failed]:
+- Rotation function $R=\partial_\varphi U$: harmonic, with signs on the two arcs for star-shaped $D$. It only places the
+  critical points on one nodal arc from $a_0$ to $s$, and it is compatible with an axis maximum.
+- Pohozaev-type identities.
+- Hopf lemma at $s$.
+
+## 4. Soft realisation and realised configurations (C3)
+
+### 4.1 Soft realisation principle [proved modulo routine continuous-dependence details]
+Let $g$ be entire and $F_g$ a finite set of zeros of $g$ such that: (S1) the zeros in $F_g$ are simple; (S2) the basins
+$B_g(a)$, $a\in F_g$, are bounded; (S3) all critical points on $\Gamma_g=\bigcup\partial B_g(a)$ are nondegenerate; (S4) no
+saddle connection lies on $\Gamma_g$ (each boundary arc runs from a saddle to a maximum). Let $(\Gamma,\Phi)$ be the patch.
+Then $\mathbb P((\Gamma,\Phi)\text{ occurs})>0$.
+*Proof sketch.* Fix $R$ with $\overline{\bigcup B_g(a)}$ well inside $D(0,R-1)$. For $\sup_{|z|\le R}|f-g|\le\varepsilon$
+(probability $>0$ by `lem:support`; $C^2$ control by `lem:cauchy`) and $\varepsilon$ small:
+- The zeros $a'$ and the critical points on $\Gamma_g$ move continuously, by the implicit function theorem.
+- No new critical points appear near $\overline{\bigcup B_g(a)}$, since $g$ has none in the open basins (fixed points do
+  not flow to $a$).
+- Each boundary arc is a compact separatrix piece from a saddle to a trapping disc of a maximum (`lem:trap`, as in
+  `lem:maxdisk`). By the stable manifold theorem and continuous dependence on a finite time interval, the perturbed arc ends
+  at the perturbed maximum.
+- The cyclic orders at the vertices (crossing points of a small level circle) are preserved. So the perturbed arcs form a
+  plane graph $\Gamma_f$ with the same rotation system and nesting, hence equivalent.
+Each marked face $\Omega_f$ of $\Gamma_f$ is invariant (bounded by trajectories and critical points). It contains exactly
+one zero $a'$, by Rouché, since $g\ne0$ near $\partial B_g(a)$ and other zeros of $g$ are at positive distance from
+$\overline{B_g(a)}$, and no critical point. Every point of $\Omega_f$ therefore terminates at $a'$: it cannot converge to
+a boundary saddle (whose stable set is on $\Gamma_f$) or to a maximum. So $\Omega_f\subset B_f(a')$. Conversely
+$B_f(a')$ is connected and disjoint from $\Gamma_f$, so $B_f(a')=\Omega_f$. Descending separatrices on the unmarked side stay
+outside all $\Omega_f$ (invariance), so no new adjacencies arise. On the full-measure set $\mathcal P_0$ this is the patch
+of $F_f$. $\square$
+(Positivity means: the occurrence event contains $\{\sup_{|z|\le R}|f-g|\le\varepsilon\}\cap\mathcal P_0$.)
+
+### 4.2 Configurations realised with positive probability
+- Loop of $K$ ("bridge" of gef-basins; a monogon face $S(a)=1$ when the loop bounds one basin) and double edge of $G$
+  (two edges of $K$ separating the same two basins, meeting at a degree-2 vertex): `thm:B` (computer-assisted) [proved,
+  cited].
+- Faces with $\ge N$ neighbours, any $N$: `paper/basin-tails` flower [proved, cited].
+- Finite patches of the square tiling (all faces 4-gons, all interior degrees 4). Take $g=\sigma$, the Weierstrass sigma
+  function of $\sqrt\pi(\mathbb Z+i\mathbb Z)$. It is entire, and $U_\sigma$ is periodic (`lattice_model.py`).
+  - The cell centres are critical and are nondegenerate maxima, because 90° symmetry forces Hess $=-\mathrm{Id}$ ($w=0$).
+  - The edge midpoints are critical by 180° symmetry.
+  - [numerical] (`lattice_model.py`): the edge midpoints are nondegenerate saddles, and there are no other critical
+    points.
+  Granted the numerical part, the basins are the squares around the zeros, (S1)–(S4) hold for every finite set of zeros,
+  and §4.1 applies directly to $g=\sigma$. Tag: [conditional on the numerical check].
+Degree-2 vertices: by C1 and §1.3, a degree-2 vertex is either the middle of a double edge of $G$, or lies on a path of
+isthmuses. A loop at a degree-2 vertex is excluded by (T1)–(T2).
+
+## 5. Statement chosen and conjectural answer
+**Precise question.** $\mathcal R$ = set of configurations (finite plane multigraph $\Gamma$ + set $\Phi$ of marked bounded
+faces) that occur with positive probability as patches $(\bigcup_{a\in F}\partial B(a),\{B(a)\}_{a\in F})$.
+**Trivial constraints:** (T1), (T2). **Proved structure:** C1, §1.3, §4.1, §3.3–3.5.
+**Conjecture A (answer).** $\mathcal R$ = admissible configurations whose graph $\Gamma$ has no isthmus (cut-edge). Equivalently:
+a.s. no loop saddles (so in particular no vertex of degree 1, and every edge of $K$ separates two different basins), and
+every admissible isthmus-free configuration is realised stably by some entire function.
+**Alternative.** If the hot-spot lemma fails, degree-1 vertices occur, and then (by §4.1 + §1.3) $\mathcal R$ contains
+configurations with isthmuses. The answer to NSV's question would then be "no non-trivial restriction" provided C5 holds.
+**Answer to Question 12.5 as far as established:** the only candidate non-trivial a.s. restriction is "no isthmus /
+no loop saddle". It holds a.s. iff the Neumann hot-spot lemma and its interior-sink version hold
+[(A)$\iff$ hot-spot proved modulo §3.5 gap]. It holds for radially monotone bulbs [proved], and in all experiments
+[numerical].
+
+## 6. Claims ledger (constructor A)
+| id | claim | tag |
+|---|---|---|
+| C1 | a.s. $K$ connected, locally finite; faces = basins; sides of $e_s$ = $B(a_1(s)),B(a_2(s))$ | [proved, assembled from cited lemmas] |
+| C1' | loop saddle $\iff$ isthmus of $K$; degree-1 vertex $\iff$ loop saddle with zero-free bulb | [proved] |
+| C2 | patches satisfy (T1),(T2); `lem:bridge`(ii) is implied by (T1)-(T2) | [proved] / definitional |
+| C3 | soft realisation principle §4.1 | [proved modulo routine continuous dependence] |
+| C4a | zero-free loop $\iff$ interior critical point of a Neumann potential (§3.3, §3.5) | [proved modulo §3.3(iii) routine + §3.5 corner gap] |
+| C4b | no zero-free loop with radially monotone bulb (§3.4) | [proved] |
+| C4c | loop saddles a.s. absent | [conjecture; numerical support §2 and gef-basins numerics] |
+| C5 | every admissible isthmus-free configuration occurs with positive probability | [conjecture; realised families §4.2] |

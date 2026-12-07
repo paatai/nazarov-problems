@@ -1,5 +1,5 @@
-"""Constants for A6/A7 (conditional on the concentration inequality P(F >= EF + t) <= exp(-n t^2/(12 L^2)) on U(n),
-HS metric; 'kappa' = 12 is the cited constant, kappa = 24 a conservative variant).
+"""Constants for A6/A7, using the concentration inequality P(F >= EF + t) <= exp(-n t^2/(12 L^2)) on U(n), HS metric
+(Meckes-Meckes 2013, Corollary 17); 'kappa' = 12 is the cited constant, kappa = 24 a conservative variant.
 |Y| is L-Lipschitz with L <= 2 sqrt(n) s, E|Y| <= (2/sqrt 3) s, so P(|Y| > m1 + t) <= exp(-t^2/(4 kappa s^2)).
 B1(s) >= E psi(|Y|) (psi(x)=e^x-1-x), B2(s) >= E e^{|Y|}."""
 import numpy as np
