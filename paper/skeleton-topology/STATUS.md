@@ -105,4 +105,10 @@ Also written out for the paper and worth a careful read:
 - 2026-12-06 22:06 PT: paper audit 1 (bc-b49d69b1…) and paper audit 2 (bc-3b6c38bd…) launched (time box ~3 h, incremental saving). Blind checks of the statements
   beyond the verified list: audit 1 re-derives items 1 (Prop. 3.3), 3 (Prop. 7.4/Cor. 7.5) and 4 (Prop. 7.6, Proposition H); audit 2 re-derives items 2 (hot-spot
   reduction) and 5 (gaps lemmas, theta proposition) and checks item 4 line by line as a hostile referee (item 4 had no previous check).
+- 2026-12-06 22:39 PT: paper audit 2 finished (`AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS** — no mathematical error; Question 12.5 stated as open; build,
+  metadata, credit, references and code reruns pass. Beyond-the-list items, each derived before reading the proofs: item 2 (Lemma 7.2 / Thm 1.8(b)) VALID,
+  item 4 (Prop. 7.6 / Thm 1.8(c), hostile check) VALID, item 5 (Lemmas 8.1–8.2 / Prop. 1.9) VALID, item 3 (also checked) VALID. Required (none alters a statement):
+  R1 (l. 693) the justification also needs DΨ = I + o(1); R2 (l. 442) delete the unused ν₂; R3 (l. 415, 461) the Gronwall estimate is applied outside its
+  domain — take η < 1/4 and a compact neighbourhood of the orbit; R4 (l. 500) one sentence on why p_∞ lies on the face containing ∞; R5 (l. 282) 'meets the two
+  components' → 'meets one of'; R6 (§5) X_g names both a set and a vector field. Paper audit 1 pending.
 

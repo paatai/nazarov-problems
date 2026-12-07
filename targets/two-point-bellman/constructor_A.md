@@ -243,4 +243,8 @@ interval arithmetic, $\int|g|\in29.47675707660\ldots$, $\int S(g)\in23.107528087
 (3b) [conditional on Davis' constant $s_1$ being approached by dyadic martingales]. The same argument with $\sup\int|g|/\int S(g)=s_1\approx1.30693$
 (the smallest positive zero of ${}_1F_1(-\frac12,\frac12,\frac{x^2}2)$, Davis' constant for Brownian motion) would give $c\le1/s_1\approx0.7652$.
 The chains above have ratio $<r_m$, and longer chains whose top state $r_m$ approaches $s_1$ should approach this.
-Both barriers are above Ben-Efraim–Lust-Piquard's $2/\pi\approx0.6366$, so (29) may still improve the known constant.
+[numerical, `l1_relaxed_vi.out`] Value iteration for (25) puts the dyadic threshold at $\Lambda^*\approx1.303$, close to $s_1$.
+
+(3a) and (3b) use only the dyadic condition (25). For (29) itself there is a much stronger obstruction (Theorem D, §9): no
+real-valued function satisfies (29) above $|x|-\Lambda y$, for any $\Lambda>0$. So (29) certifies no $L^1$-Poincaré inequality at
+all, not even Ben-Efraim–Lust-Piquard's $2/\pi$.

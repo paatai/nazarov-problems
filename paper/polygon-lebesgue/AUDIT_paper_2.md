@@ -2,7 +2,8 @@
 
 Auditor: paper auditor 2 (independent; `AUDIT_paper_1.md` not read).
 Audited version: `main.tex` md5 53a871c29da705fddd0ffb13862d63a1 (945 lines), `main.pdf` md5 5b7a63464e81863e5b5f6cfe1c710917 (20 pp.).
-Report created 2026-12-07 05:59 UTC. Scratch work in `/tmp/pa2poly` only; at most 2 cores; no git write commands.
+Report created 2026-12-07 05:59 UTC, completed 06:40 UTC. Scratch work in `/tmp/pa2poly` only; at most 2 cores; no git write
+commands.
 Source of [NP]: `kkr.tex` fetched from the archive URL of the task; the 2022 URL redirects to the snapshot 20230322041041
 cited in the paper (md5 cb6810181e5f0008c6c37b22b01bcee4, 1573 lines). All "kkr.tex line" references below are to this file.
 Parts are numbered by the tasks of the assignment. The detailed checks (Parts 1, 3, 4, 5) come first, then my own derivations
