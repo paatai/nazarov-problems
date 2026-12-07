@@ -38,6 +38,16 @@ and (Mix) without the monotone part. Its best bound is an infinite linear progra
   boundary gap, with no loss. The hypothesis is equivalent to: u ↦ u^{1−κ} j′(u) nonincreasing, j(u) = I(u)/u^{1−κ}, I = density
   in the tail variable. It covers non-monotone densities (explicit family), but fails for every density with a power-type left
   tail and for every density positive at a finite right end; so it does not cover the hostile counterexamples to Lemma M′.
+- (§5.3) [proved] **Level splitting (Prop. 5.3).** For p = V^{−(m+1)} and b right of the mode, μ = min(p,c)·1_J + min(p,c)·1_{[b,β)}
+  + (p − c)_+, 0 ≤ c ≤ p(b), is a (Mix⁺) certificate: monotone part, neutral part, and the gamma mixture of the κ-concave
+  measure (p − c)_+ (its V_c is convex). c = 0 is Lemma M′; c = p(b) is the monotone envelope, which proves (BG_κ) whenever the
+  cap ∫_J (p − p(b))_+ is small (Cor. 5.4; covers Counterexample 2). Giving the level-c layer right of b to the neutral part
+  removes the jump obstruction of Remark 5.2(e).
+- (§5.3) [proved] **Prop. 5.5.** For V = max(1 − εx, 1 + ax) on the whole line (heavy left tail, where Lemma T fails), the gamma
+  mixture is valid for every b and δ, strictly unless V is the model: its value is θ^δ(1 + δab)^{−m}, θ = ε/(ε+a).
+- (§5.3) [numerical] **Conjecture H**: the best c in Prop. 5.3 always reaches φ_κ(G(b)). In a scan of 360 right-truncated
+  configurations the gamma mixture (c = 0) fails in 96, the envelope (c = p(b)) in 89, both in one, the best c in none
+  (smallest relative margin 0.11%). Conjecture H would give Lemma Mix⁺(κ), hence (K_κ), n = 1, in (1D+).
 - (§6) [numerical] LP experiments (cellwise relaxation, column generation; evidence only): (Mix⁺) reaches the target on the
   two hostile counterexamples to Lemma M′ (for the first one trivially: its density is nondecreasing on the gap), on V = 1+|x|,
   and on a near-model family with heavy left tail (V = max(1−εx, 1+x/m), ε up to 1000, δ down to 0.02), where the converged
@@ -45,8 +55,9 @@ and (Mix) without the monotone part. Its best bound is an infinite linear progra
   at δ = 0.01 on both hostile counterexamples (margins −1.2e−5, −2.1e−5, not certified); the gamma route stays below the target
   at Counterexample 2 also after any right truncation of the support (−4.0e−3 … −5.7e−5).
 - Open (smallest missing lemma, §7): **Lemma Mix⁺(κ)**: for every κ-concave μ (κ < 0) and every b, some (Mix⁺) certificate
-  reaches φ_κ(G(b)). With §1 it would give (K_κ), n = 1, in (1D+) from (LC). Evidence for: §6. Not proved. The κ > 0 picture
-  (Theorem 3.3) shows that this lemma is genuinely κ-sensitive: it is false for every κ ∈ (0,1) at the model.
+  reaches φ_κ(G(b)); explicit form: Conjecture H. With §1 it would give (K_κ), n = 1, in (1D+) from (LC). Evidence for: §§5.3, 6.
+  Not proved. The κ > 0 picture (Theorem 3.3) shows that this lemma is genuinely κ-sensitive: it is false for every κ ∈ (0,1)
+  at the model.
 
 ## 1. Setting: one left boundary gap
 
@@ -300,6 +311,24 @@ The level-c layer on the right of b goes to the neutral part; this is what remov
 **Corollary 5.4 [proved].** If (1−δ) ∫_J (p − p(b))_+ dx ≤ 1 − δμ(J) − φ_κ(G(b)), then (BG_κ) holds at (b, δ). This covers
 Counterexample 2 of `audit_hostile.md` at δ = 0.01 (cap mass < 5·10^{−7}, margin +1.1e−4 [numerical, closed-form integrals]).
 
+**Proposition 5.5 (the gamma mixture is valid for two-piece V on the line) [proved].** κ = −1/m, ε, a > 0,
+μ ∝ max(1 − εx, 1 + ax)^{−(m+1)} on K = R. For every b ∈ R and δ ∈ (0,1), (BG_κ) holds at (b, δ) through (Mix⁺): for b ≤ 0 by
+Fact 1.2, and for b ≥ 0 the gamma mixture (c = 0 in Prop. 5.3) has value θ^δ(1 + δab)^{−m} > φ_κ(G(b)), θ = ε/(ε + a), with
+strict inequality unless θ = 1 (the model).
+Proof. ρ_s ∝ e^{−sV} is a two-sided exponential law: mass ratio (1/(sε)) : (1/(sa)) on the two half-lines, so
+ρ_s([b,∞)) = θ e^{−sab} for b ≥ 0. Z(s) = e^{−s}(1/ε + 1/a)/s and ∫V^{−(m+1)} = (1/ε + 1/a)/m, so
+W(ds) = s^m Z(s) ds/(Γ(m+1)∫V^{−(m+1)}) = s^{m−1}e^{−s} ds/Γ(m) = Γ(m,1)(ds), independent of ε and a. With the Laplace
+transform of Γ(m,1): val = θ^δ(1 + δab)^{−m} and G(b) = θ(1 + ab)^{−m}. Put t = θ^{−1/m} ≥ 1 and X = 1 + ab ≥ 1; then
+val = (t^δ(1 − δ + δX))^{−m} and φ_κ(G) = (δtX + 1 − δ)^{−m}, so val ≥ φ_κ(G) iff h(t) := δtX + 1 − δ − t^δ(1 − δ + δX) ≥ 0.
+h(1) = 0 and h′(t) = δX − δt^{δ−1}(1 − δ + δX) ≥ δX − δ(1 − δ + δX) = δ(1−δ)(X − 1) ≥ 0 for t ≥ 1; for X = 1, h(t) > 0 for
+t > 1 by the weighted AM–GM inequality, and for X > 1, h′ > 0 on (1, ∞). ∎
+
+This is the near-model family of §6 without the truncation at ±1000, so the small positive margins seen there are explained
+(m = 1, ε = 100, a = 1, b = 1, δ = ½: val = θ^{1/2}/1.5 = 0.663358, φ_κ(G) = (1/θ + ½)^{−1} = 0.662252, margin +1.1e−3 on R,
+against +1.2e−3 for the truncated version). It does not help with right truncations, which the reduction of §1 needs
+(restrictions to subintervals) and which are exactly where the gamma mixture fails: Counterexamples 1–2 have a finite right
+end with p > 0 there, and so do all configurations of the scan below.
+
 **Conjecture H (sharpened smallest missing lemma).** κ = −1/m, μ κ-concave on R, b to the right of a mode, δ ∈ (0,1):
 max_{0 ≤ c ≤ p(b)} val(c) ≥ φ_κ(G(b)). With Fact 1.2 (b left of the mode) and §1 it would give (K_κ), n = 1, in (1D+).
 
@@ -408,21 +437,25 @@ mixture's margins at δ = 0.5 / 0.1 / 0.01:
   depend on (μ, b, δ) (gap-level, data-dependent); the elementary monotone step is included; pieces may live on subintervals
   and use (LC) at their own δ′ with relative cores; limits of certificates are excluded (attainment). The mechanism
   ("equality forces exponential configurations") is proved for the inequalities that occur.
-- Task (c), κ < 0: a correct replacement lemma on a subclass, Lemma T [proved]; the Combination Lemma [proved], which removes the
-  additivity objection to mixing the monotone step with mixtures; the gamma route fails at Counterexample 2 for every right
-  truncation of the support [numerical]; Lemma Mix⁺(κ) open with numerical support. No configuration was found where every
-  admissible decomposition loses; the near-model heavy-left-tail family is tight but still positive.
+- Task (c), κ < 0: correct replacement lemmas on subclasses: Lemma T [proved]; the level-splitting certificates of Prop. 5.3
+  with Cor. 5.4 (small cap) [proved]; Prop. 5.5 (two-piece V on the line, heavy left tail) [proved]. The Combination Lemma
+  [proved] removes the additivity objection to mixing the monotone step with mixtures. The gamma route fails at
+  Counterexample 2 for every right truncation of the support [numerical]. The candidate that suffices is Conjecture H (an
+  explicit one-parameter certificate), open, with numerical support (no failure in 360 configurations, nor in the LP tests).
+  No configuration was found where every admissible decomposition loses; the near-model family is tight but positive.
 
 ### 7.2 Smallest missing lemma (κ < 0)
 
 **Lemma Mix⁺(κ).** κ = −1/m < 0, μ κ-concave on K = (α, β), b ∈ K, δ ∈ (0,1). There is a decomposition
 μ = ∫ρ w(dρ) + λ_inc + λ_0 (log-concave ρ; λ_inc with nondecreasing density on (α,b); λ_0 ≥ 0) with
 ∫ ρ([b,β))^δ w(dρ) + (1−δ)λ_inc((α,b)) + λ_0([b,β)) ≥ φ_κ(μ([b,β))).
-Known cases: p nondecreasing on (α,b) (λ_inc = μ|_J); μ log-concave (w = δ_μ, since G^δ ≥ φ_κ(G)); the model (gamma); Lemma T's
-class. The first open case: the near-model family of §6 (κ-model to the right of an interior mode, heavy left tail), where
-Lemma T fails at the left end, the monotone part is capped at p(b), and the numerics show a small positive margin. A proof
-would probably need a decomposition that is exponential-like (Lemma T) on the right of the mode and switches, below the level
-p(b), to the monotone part, with straddling pieces steep enough at b to absorb the jump described in Remark 5.2(e).
+Known cases [proved]: p nondecreasing on (α,b) (λ_inc = μ|_J); μ log-concave (w = δ_μ, since G^δ ≥ φ_κ(G)); the model (gamma);
+Lemma T's class; small cap (Cor. 5.4); V = max(1 − εx, 1 + ax) on R (Prop. 5.5).
+Explicit form to prove: Conjecture H (§5.3), max over 0 ≤ c ≤ p(b) of the level-splitting value. The first open cases are
+right-truncated ones: two-piece V on (−∞, R) (Counterexamples 1–2 are of this type) with b right of the mode and a cap that
+is not small. There the computation of Prop. 5.5 breaks because ρ_s([b,R)) is no longer θe^{−sab} with θ independent of s, and
+the mixing law of (p − c)_+ is no longer Γ(m,1). A proof of Conjecture H on this two-parameter (plus R, b, c) family would be
+the natural next step; one configuration (ε = 3, a = 0.03, b = 0.1, δ = 0.01, R = 10) needs an interior c.
 
 ### 7.3 Failed routes (all [failed] unless marked)
 

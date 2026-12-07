@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
+- polymer-tails (N216): writer running (bc-9d6107cd…).
 - convex-body-domination (N032): paper (17 pp.): both paper audits PASS WITH MINOR REVISIONS; revised (round 1: Remark 4.11 hypothesis; r, s ∈ [1,2] scope; restated LL bound restricted to S, H; wording); re-reviews running.
 - lattice-lebesgue (N223): version 1 audited (round-1 re-reviews: R5 Example O not open; RR1 fixed); version 2 being written (bc-9a7fa86f…), then version-2 audits.
 
@@ -143,10 +144,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   centroid, width normalization; wedges extremal); S_2 = B_2 = 1/2; (2d−3)/(2d−2) ≤ B_d ≤ 1; mean width: M_d = D_d/γ_d (upper bound conditional
   on the unrefereed MRTY preprint), M_d ≍ √d. Blind B (09:28 PT): mean-width claims VALID (only the d ≥ 3 upper
   bound uses the unrefereed preprint). Hostile (bc-b286eed6…), blind A (Steiner pairs; bc-eaf5ff6b…): running.
-- polymer-tails (P131-Q3 / N216, tails of Φ = −ln Z^∞ and moment growth in weak disorder): constructor A (09:05 PT; unaudited): right tail
-  −ln Q(Φ > u) ≍ u^{1+d} (the HKLN exponent) for ξ ∈ [a,b], α_dλ < 1 (Thm A lower bound, any β; Thm D upper bound via drifted
-  paths, collision lemmas, Talagrand); left tail and moments: (L), (M) false (known sharper, Junk–Lacoin 2025). Blind A: Thm A, Prop. C VALID. Blind B (09:29 PT): Thms B, D VALID (own
-  drift construction). Hostile (bc-2b772682…): running.
+- polymer-tails (P131-Q3 / N216, tails of Φ = −ln Z^∞ in weak disorder): **N216 SOLVED** (tail probabilities on the log scale; 09:37 PT;
+  hostile + blind A + blind B): (R) −ln Q(Φ > u) ≍ u^{1+d} for bounded ξ, α_dλ < 1 (lower bound any β); (L), (M) false (known sharper,
+  Junk–Lacoin 2025). New AFAWCT: Theorem D (upper bound), infinite-horizon Theorem A. Open: densities, rest of weak disorder. Paper writer
+  running (bc-9d6107cd…).
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)
