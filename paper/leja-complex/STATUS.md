@@ -120,8 +120,7 @@ Sixteen items.
   - [Ou] (arXiv:1607.02006 TeX): title; the statements of [BCC] (structure of disc Leja sequences), [CP] (O(k log k), Λ_{2^n−1} = 2^n − 1,
     conjecture Λ_k ≤ k), [Ch13] (2k), [Ir] (π e^{3π}; title from its bibliography) and its own bound 2^{−p_0/2}k.
   - [Ch15] (arXiv:1503.01731 TeX): title; Λ_k ≤ 3√(k(2^{σ_1(k)} − 1)) with σ_1(k) the number of ones in the binary expansion of k.
-  - [Ha] (arXiv:2111.12974v1 full text): §§2.2, 2.3, 3; (19)–(21), (28)–(29), Corollary 5(i), proof of (32), Theorem 2(ii), N ≥ 22. It is cited as an arXiv
-    preprint; the published version was not checked.
+  - [Ha] (arXiv:2111.12974v1 full text): §§2.2, 2.3, 3; (19)–(21), (28)–(29), Corollary 5(i), proof of (32), Theorem 2(ii), N ≥ 22. It is cited with its journal data (Acta Arith. 204 (2022), 41–82) and the numbering of arXiv v1.
 - Not inspected directly; statements taken from `NOTE.md` and `audit_hostile.md`, which checked them:
   - [CT]: Theorem 1.7 and pp. 562–563, as read by the hostile audit.
   - [TT]: subexponential growth on [−1,1] and on sets with piecewise C² outer boundary.
