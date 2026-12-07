@@ -117,3 +117,8 @@ gap J and B = K∖A: μ(B∩J) ≤ χ(μ(J)), χ(u) := 1−φ(1−u) (convex, χ
 | C8 | One global transference plan (1D, or Knothe/Brenier in R^n) giving the sharp form | [open] (constructor A §12) |
 
 (Statuses after "→" are constructor A's claims in `constructor_A.md`; they become final only after audit.)
+
+## Verification outcome (2026-12-07 02:33 PT)
+T1 and P7 verified (hostile VALID + blind VALID, level 1); P6 (fixes applied), P8, the product extension of P7: hostile only;
+C5 by citation; R5′ conditional. N105 recorded as partially answered. Post-audit fixes in `constructor_A.md`.
+

@@ -15,8 +15,12 @@ constant term 1.1108+2.0034 (claimed <= 3.12)              3.1142
 
 Section 6 (orientation)
 upper bound for tLambda/sqrt(b): 8 B0/(2^(1/4) pi^2)       3.57441487361
-sqrt(16 sqrt2/pi^2)                                        1.5141455257
-1.5142/(sqrt2*1.8006)                                      0.59463572591
+a b^2 int_S1 h^(-3), a/b=1 (claimed <= 2pi)                6.28318530718
+a b^2 int_S1 h^(-3), a/b=4 (claimed <= 2pi)                4.28921088758
+a b^2 int_S1 h^(-3), a/b=64 (claimed <= 2pi)               4.00246366504
+a b^2 int_S1 h^(-3), a/b=1024 (claimed <= 2pi)             4.00001491121
+2/sqrt(pi) = (4/pi)^(1/2)                                  1.1283791671
+1.1284/(sqrt2*1.8006)                                      0.443129674492
 3.5745*sqrt6*pi (claimed < 27.51)                          27.5068462075
 gamma for beta=sqrt2: 1/(2sqrt2+1/2)                       0.300442209645
 min_{q<=20000} q*||q sqrt2|| (should be >= gamma)          0.343145750508

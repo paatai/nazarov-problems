@@ -2029,7 +2029,18 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: in dimension one the sharp dilation inequality (1.5) of Bobkov–Nazarov for every κ-concave probability measure (κ ≤ 1) has a model-transport proof: monotone maps from the extremal measure ν_κ to μ on each side of each gap of the set, κ-concavity used only through these maps, with no localization, surgery or rearrangement; and the information that the Bourgain–Bobkov transport scheme uses (the δ-property along the plan''s own segments) together with log-concavity cannot give the sharp form; hostile-checked only: cylindrical sets in higher dimension via the first Knothe coordinate, and the obstruction for Knothe/Brenier plans of product measures; open: a single global transference plan, and a transport proof for n ≥ 2'
+  progress: partial
+  result: partial
+  short_title: Transport proof of the sharp dilation inequality for κ-concave measures
+  keywords:
+  - dilation inequalities
+  - κ-concave measures
+  - optimal transport
+  - monotone rearrangement
+  - Knothe map
+  - Bourgain–Bobkov scheme
+  - log-concavity
   openness_file: catalog/openness/D_convex.md
   target: dilation-transport
 - id: N106

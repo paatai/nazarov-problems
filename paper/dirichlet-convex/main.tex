@@ -134,7 +134,7 @@ Numerically, the limit in Corollary~\ref{cor:disc} is about $2.07$ (Section~\ref
 \begin{theorem}\label{thm:orientation}
 Let $E$ be a closed ellipse centred at $0$ with semi-axes $a\ge b$, and let $v=(v_1,v_2)$ be a unit vector in the direction of its minor axis.
 \begin{enumerate}
-\item[(a)] $1<\lim_{\lambda\to\infty}L_\lambda(E)/\tL_\lambda(E)\le1.12+0.60\sqrt{a/b}$.
+\item[(a)] $1<\lim_{\lambda\to\infty}L_\lambda(E)/\tL_\lambda(E)\le1.12+0.45\sqrt{a/b}$.
 \item[(b)] Suppose that $v_1\ne0$ and that $\beta=v_2/v_1$ is badly approximable: $\|q\beta\|\ge\gamma/q$ for all $q\in\N$, with some $\gamma>0$, where $\|x\|$ is the distance from $x$ to the nearest integer. Put $C_v=3/(\gamma|v_1|)$. If $(a/b)^{1/2}\ge4/|v_1|$, then
 \[
 \lim_{\lambda\to\infty}\frac{L_\lambda(E)}{\tL_\lambda(E)}\ge\frac{(a/b)^{1/4}}{28\,(1+C_v)^{3/2}}.
@@ -493,13 +493,17 @@ For $\xi\in Q$ we have $|(T\xi)_2|=b|\xi\cdot v|\le b|\xi|\le b/\sqrt2$, so $T(Q
 \[
 \cS(E)\le\int_QA+\Bigl(\int_Q\sum_{n\ne0}A(\xi+n)^2\dd\xi\Bigr)^{1/2}=\frac\pi2\tLam(E)+\Bigl(\int_{\R^2\setminus Q}A^2\Bigr)^{1/2},
 \]
-since the squares $Q+n$, $n\ne0$, cover $\R^2\setminus Q$ and overlap only in null sets. Write $y=(\xi\cdot u,\xi\cdot v)$, so that $h=(a^2y_1^2+b^2y_2^2)^{1/2}$, and let $c=1/(2\sqrt2)$. If $\xi\notin Q$, then $|y|=|\xi|\ge\frac12$, so $|y_1|\ge c$ or $|y_2|\ge c$. Since $\int_\R(\alpha^2+b^2s^2)^{-3/2}\dd s=\frac2{b\alpha^2}$ (Lemma~\ref{lem:latticesum}), and the same holds with $a$ in place of $b$,
+since the squares $Q+n$, $n\ne0$, cover $\R^2\setminus Q$ and overlap only in null sets. If $\xi\notin Q$, then $|\xi|\ge\frac12$. Write $\xi=r(\cos s\,u+\sin s\,v)$ with $r>0$, so that $h(\xi)=r\,(a^2\cos^2s+b^2\sin^2s)^{1/2}$; then
 \[
-\int_{\R^2\setminus Q}h^{-3}\le\int_{|y_1|\ge c}\frac{2\dd y_1}{ba^2y_1^2}+\int_{|y_2|\ge c}\frac{2\dd y_2}{ab^2y_2^2}=\frac4c\Bigl(\frac1{ba^2}+\frac1{ab^2}\Bigr)\le\frac8{c\,ab^2}=\frac{16\sqrt2}{ab^2}.
+\int_{\R^2\setminus Q}h^{-3}\le\int_{1/2}^\infty\frac{\dd r}{r^2}\int_0^{2\pi}\frac{\dd s}{(a^2\cos^2s+b^2\sin^2s)^{3/2}}=4\int_0^\pi\frac{\dd s}{(a^2\cos^2s+b^2\sin^2s)^{3/2}}\le\frac{4\pi}{ab^2},
 \]
-Hence $\int_{\R^2\setminus Q}A^2\le\frac{a^2b^2}{\pi^2}\cdot\frac{16\sqrt2}{ab^2}=\frac{16\sqrt2}{\pi^2}a$, and $(\int_{\R^2\setminus Q}A^2)^{1/2}\le1.5142\,a^{1/2}$. By Theorem~\ref{thm:ellipse}(iii) and \eqref{eq:rotlow},
+since the integrand in $s$ has period $\pi$. For the last inequality, the substitution $w=\frac ab\cot s$ maps $(0,\pi)$ onto $\R$, and $a^2\cos^2s+b^2\sin^2s=b^2\sin^2s\,(1+w^2)$, $\sin^2s=(1+b^2w^2/a^2)^{-1}$ and $\dd s=-\frac ba\sin^2s\dd w$, so that
 \[
-\rho(E)\le\frac{\cS(E)}{\sqrt2\,\tLam(E)}\le\frac\pi{2\sqrt2}+\frac{1.5142}{\sqrt2\cdot1.8006}\Bigl(\frac ab\Bigr)^{1/2}\le1.1108+0.5947\Bigl(\frac ab\Bigr)^{1/2}.
+\int_0^\pi\frac{\dd s}{(a^2\cos^2s+b^2\sin^2s)^{3/2}}=\frac1{ab^2}\int_\R\frac{(1+b^2w^2/a^2)^{1/2}}{(1+w^2)^{3/2}}\dd w\le\frac1{ab^2}\int_\R\frac{\dd w}{1+w^2}=\frac\pi{ab^2},
+\]
+because $b\le a$. Hence $\int_{\R^2\setminus Q}A^2\le\frac{a^2b^2}{\pi^2}\cdot\frac{4\pi}{ab^2}=\frac4\pi a$, and $(\int_{\R^2\setminus Q}A^2)^{1/2}\le\frac2{\sqrt\pi}a^{1/2}\le1.1284\,a^{1/2}$. By Theorem~\ref{thm:ellipse}(iii) and \eqref{eq:rotlow},
+\[
+\rho(E)\le\frac{\cS(E)}{\sqrt2\,\tLam(E)}\le\frac\pi{2\sqrt2}+\frac{1.1284}{\sqrt2\cdot1.8006}\Bigl(\frac ab\Bigr)^{1/2}\le1.1108+0.4432\Bigl(\frac ab\Bigr)^{1/2}.
 \]
 
 \emph{A dispersion lemma.}

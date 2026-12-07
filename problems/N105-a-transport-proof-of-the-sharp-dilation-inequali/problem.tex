@@ -35,7 +35,10 @@ Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci
 826--839, DOI 10.1007/s10958-008-9100-9; no arXiv version. Location: \S1 (Introduction), p.~56 of the Zapiski version
 \cite{BN07}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: in dimension one the sharp
+inequality (1.5) has a model-transport proof (monotone maps from the extremal measure to $\mu$ on each side of each gap of the set),
+and the information used by the Bourgain--Bobkov transport scheme cannot give the sharp form; a single global plan and $n\ge2$ by
+transport remain open; paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -102,7 +105,37 @@ rearrangement); transport arguments give only non-sharp forms.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Partial result; the question remains open.} Let $\varphi(u)=(\delta u^\kappa+1-\delta)^{1/\kappa}$ ($\varphi(u)=u^\delta$ for $\kappa=0$)
+and let $\nu_\kappa$ be the extremal measure of \cite[\S6]{BN07}.
+\begin{itemize}
+\item[(i)] \emph{Dimension one, by model transport.} For every $\kappa$-concave probability measure $\mu$ on an interval
+($-\infty<\kappa\le1$), every Borel set $A$ and every $\delta\in(0,1)$ with $\mu(A_\delta)>0$, the inequality $\mu(A)\ge\varphi(\mu(A_\delta))$ is
+proved as follows. Replace $A_\delta$ by its closed core; each gap of the core is treated separately, and an interior gap is split at a
+transport centre into two pieces. On each piece the equality case for $\nu_\kappa$ is transferred to $\mu$ by the monotone map between
+$\nu_\kappa$ and $\mu$; $\kappa$-concavity enters only through the concavity of this map (only $\kappa$-concavity of the two tail functions is
+used), and a transfer lemma shows that one-sided $\delta$-sparsity with respect to the map's Jacobian implies one-sided $\delta$-sparsity for
+Lebesgue measure. The gap bounds add up because $u\mapsto1-\varphi(1-u)$ is convex. No localization, surgery or rearrangement of $\mu$ is
+used. The reduction to single gaps and the half-line transport step are already in \cite{BN07}; the combination is new as far as we can tell.
+\item[(ii)] \emph{An obstruction.} For $\kappa=0$, $\mu(dx)=e^x\,dx$ on $(-\infty,0)$ and every $\delta\in(0,1)$ there are a set $A$ and a
+subset $C=[\log m,0)\subset A$ such that the increasing map $T$ pushing the normalized restriction of $\mu$ to $C$ onto $\mu$ satisfies the
+$\delta$-property along its own segments, $|A\cap[T(x),x]|\ge(1-\delta)|x-T(x)|$ for every $x\in(\log m,0)$, but $\mu(A)<\mu(C)^\delta$. So
+the information used in the transport proofs of \cite{Bob03,Bob07} cannot give the sharp form; necessarily $C\not\subset A_\delta$, so this
+excludes only arguments that use the $\delta$-property along the plan's segments alone.
+\item[(iii)] Checked by the hostile audit only: cylindrical sets in $\R^n$ (via the first coordinate of a Knothe map and (i)); the
+obstruction (ii) for Knothe and Brenier plans of product measures; the failure of naive set transfer $T^{-1}(A_\delta)\subset(T^{-1}A)_\delta$
+for every increasing $C^2$ map $T$ with $T''\not\equiv0$. In higher dimension (1.5) follows from (i) and the localization lemma of \cite{BN07},
+but localization is not a transport step.
+\end{itemize}
+
+\noindent\emph{Open:} a proof by a single global transference plan (one map for all gaps in dimension one, or a Knothe or Brenier map in
+$\R^n$), and a transport proof for $n\ge2$; by (ii) such a plan must use the $\delta$-property off its own transport segments.
+\end{quote}
+
+Audit record: \texttt{targets/dilation-transport/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/dilation-transport/}).
 
 \begin{thebibliography}{NSV02}
 \bibitem[BN07]{BN07} S.~G.~Bobkov, F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of

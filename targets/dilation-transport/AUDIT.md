@@ -50,3 +50,14 @@ Coordinator's comparison with `constructor_A.md`: the same route (closed core an
 gaps split at a transport centre P4; superadditivity of χ = 1 − φ(1−·) §6) and, for P7, a construction of the same type (§9). Hostile audit
 pending.
 
+## Coordinator's conclusion (2026-12-07 02:33 PT)
+- **T1 VERIFIED (passed hostile audit and blind reconstruction):** the sharp dilation inequality (1.5) of Bobkov–Nazarov for every κ-concave
+  probability measure on an interval (κ ∈ (−∞,1]) by model transport — monotone maps ν_κ → μ on each side of each gap of the closed core, with
+  κ-concavity used only through these maps; no localization, surgery or rearrangement of μ.
+- **P7 VERIFIED:** for κ = 0 and every δ ∈ (0,1) the Bourgain–Bobkov information (H_T) along the plan's own segments plus log-concavity does
+  not imply the sharp inequality (scope: excludes proofs that use (H_T) alone).
+- Hostile-checked only: P6 (cylindrical sets, with fixes), P8 (naive set transfer fails), the Knothe/Brenier product extension of P7; C5
+  (n ≥ 2 by localization, cited; not a transport proof); R5′ conditional.
+- N105 status: **partial** (the question asks for a proof by a transference plan; answered for n = 1 in the model-transport sense, one map
+  per side of each gap, not a single global plan; n ≥ 2 by transport open). Novelty: T1 and P7 new as far as we can tell.
+

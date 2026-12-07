@@ -289,3 +289,14 @@ So two-sided dilation structure is never preserved by non-affine maps; Lemma L2 
 3. Literature check of the novelty of L2/P3/P4 (role "literature").
 4. Audit: hostile audit and blind reconstruction of T1 (the key points to check: Lemma 2.4 for unbounded K; Lemma L2's
    integration by parts; the choice of z in P4; the reduction 2.1–2.3 for arbitrary Borel A).
+
+## Post-audit fixes (applied by the coordinator, 2026-12-07 02:33 PT; from `audit_hostile.md`)
+- **P6.** Lift bad intervals in endpoint form [NSV, Remark after the Proposition in §1]; justify κ-concavity of μ∘P^{−1} via
+  P^{−1}(tA′+(1−t)B′) ⊇ tP^{−1}(A′)+(1−t)P^{−1}(B′).
+- **P7, scope (§9(a)).** Necessarily C ⊄ A_δ (by T1, μ(A) ≥ φ(μ(A_δ)), so μ(A) < φ(μ(C)) forces C ⊄ A_δ); P7 excludes only proofs that use
+  (H_T) alone. Read Consequence (a) as: the Bourgain–Bobkov scheme "cannot be made sharp using only (H_T)".
+- **N7.** `code_A/ht_explicit.py` scans gap-length fractions, not a gap of mass 5%; read its description accordingly.
+- **T1 (optional, presentational).** K is the supporting interval of μ; A_δ = A∩Ã; the proof uses only κ-concavity of the two tail functions
+  (a slightly larger class); the citation [NSV, Observation 1] for the gap reduction is loose (the reduction is [BN, Lemma 4.2]).
+- **R5′.** κ-concavity of the needles is automatic; the first-moment truncation and smoothing steps remain to be written (stays conditional).
+

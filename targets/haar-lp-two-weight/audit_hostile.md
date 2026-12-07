@@ -73,7 +73,7 @@ Supplement (strengthens ambiguity 2; not needed for the verdict): NTV's Theorem 
 whole-line variant $\sup_\sigma\int_{\mathbb R}|T_\sigma(\chi_Jw)|^pv\le Cw(J)$ adds the tail
 $\asymp\langle w\rangle_J^p\sum_{m\ge1}2^{-mp}v(A_m)$, with $A_m=J^{(m)}\setminus J^{(m-1)}$. This tail is controlled by (B1)+(B2), so the variant is
 again equivalent. Proof sketch: put $W_m=w(J^{(m)})$, $|J|=1$.
-- In steps with $|2W_{m-1}-W_m|\ge\frac14W_m$, (B2) at $J^{(M)}$ gives $\sum_{m\le M}b_m\le C_{B2}W_M$, with $b_m=(2^{1-m}|2W_{m-1}-W_m|)^pv(A_m)\gtrsim2^{-mp}W_m^pv(A_m)$. Abel summation (since $W_m\uparrow$) gives $\sum_m(W_0/W_m)^pb_m\le\frac p{p-1}C_{B2}W_0$.
+- (B2) at $J^{(M)}$, restricted to the jumps $|\Delta_{J^{(m)}}w|=2^{1-m}|2W_{m-1}-W_m|$, gives $\sum_{m\le M}b_m\le C_{B2}W_M$ with $b_m=(2^{1-m}|2W_{m-1}-W_m|)^pv(A_m)$. Abel summation (since $W_m\uparrow$, boundary term included) gives $\sum_m(W_0/W_m)^pb_m\le\frac{2p-1}{p-1}C_{B2}W_0$. In steps with $|2W_{m-1}-W_m|\ge\frac14W_m$ we have $2^{-mp}W_0^pv(A_m)\le2^p(W_0/W_m)^pb_m$.
 - In the other steps $W_m>1.6\,W_{m-1}$, and (B1) gives $2^{-mp}W_0^pv(A_m)\le C_{B1}W_0(W_0/W_m)^{p-1}$, a geometric series.
 
 ### C3 (Theorem B, identities (2.1)–(2.4)) — VALID
@@ -118,8 +118,8 @@ again equivalent. Proof sketch: put $W_m=w(J^{(m)})$, $|J|=1$.
 - The algebra is correct: $\alpha\theta^{p-1}=1$ gives $(\alpha\theta)^{p/(p-2)}\theta/2=\alpha/2$ and $\alpha^{p'}\theta/2=\alpha/2$.
 - The C10 conclusion, "(B1)+(B2) do not bound $C_{LT}$", is correct as a statement about constants.
 - Independent code (`code_audit/tree_consts.py`) evaluates all seven quantities as suprema over **all** dyadic $J$ of the depth-$N$ tree, not only the spine intervals. It reproduces `code_A/spine_check.py` to 4 digits (p = 3, α = 2: B2 = 0.5685; N = 16: B3 = 36.96; N = 128: B3 = 291.1, LT = 2.01).
-- Strengthening: in the critical spine (α = 2) **(B4) also stays bounded** (63.25 at N = 16, p = 3, flat in N). So (B1)+(B2)+(B4) ⇏ (LT_p) as well, and any proof of M2 must use (B3) or (B5).
-- Also: (B5) and the M1 quantity $C_{MQ}$ (see §4.1) grow linearly in N, at the same rate as (B3).
+- Strengthening: in the critical spine (α = 2), **(B4) also stays bounded**. It tends to $4^p$: 63.25, 64, 64, 64 at N = 16, 32, 64, 128 for p = 3, and 231.5, 255.4, 256, 256 for p = 4. So (B1)+(B2)+(B4) ⇏ (LT_p) as well, and any proof of M2 must use (B3) or (B5).
+- Also: (B5) and the M1 quantity $C_{MQ}$ (§4.1) grow linearly in N, like (B3). At p = 3, N = 16/32/64/128: B5 = 35/72/147/295, MQ = 11/22/42/84.
 - The constructor's numerics are reproducible and match the analytic rates.
 
 ## 4. Killer duty: M1, M2, M2′
