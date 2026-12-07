@@ -170,3 +170,73 @@ F(Q) is then ≳ Q^{3/2}, such an argument cannot give N₂(Q) = O(Q^α) with α
 R^{+−}" puts a statement that presupposes DPTV's lower bound after "Unconditionally" — optional O2.)
 
 **Summary of §1: items 1–12 all VALID; no required fix. Two optional wording fixes (O1, O2).**
+
+---
+
+## 2. The verified core and the other proofs, as written
+
+### 2.1 Section 2 (preliminaries), l. 168–222
+- Lemma 2.1 (l. 180–186): the equivalences ‖A^{1/2}B^{1/2}‖² ≤ Q ⇔ B ≤ QA^{-1} ⇔ A ≤ QB^{-1}, (2.1) V_IW_IV_I ≤ QV_I,
+  V_I ≥ W_I^{-1} (pointwise Cauchy–Schwarz |⟨e,y⟩|² ≤ v_e⟨Wy,y⟩, then y = W_I^{-1}e and ⟨v_e⟩⟨v_e^{-1}⟩ ≥ 1), [V] = [W] ≥ 1:
+  all correct. Matches DPTV Lemmas 3.1 and 3.2 (labels `l:A2_LMI_prelim`, `l:A2_LMI` of arXiv:2402.06961, compiled).
+- Lemma 2.2 (l. 196–202): ⟨v_e⟩_I⟨v_e^{-1}⟩_I ≤ ⟨V_Ie,e⟩/⟨W_I^{-1}e,e⟩ ≤ Q. Correct.
+- Lemma 2.3 (l. 204–216): Jensen for t ↦ t^{-2} gives ⟨u⟩ ≤ Q⟨u^{1/2}⟩², then sparseness, M_Ju ≤ Q(M_Ju^{1/2})² and Doob's
+  inequality give Σ_{I∈S(J)}u(I) ≤ 4η^{-1}Q u(J). Correct. (On the attribution see §5, optional O4.)
+- (2.3), l. 219–221: Σ_{I'∈S(I)}|I'| ≤ η^{-1}|I|. Correct.
+- Numbering: all theorem, lemma and equation numbers quoted in this report were read off the `.aux` file of my build (§6).
+
+### 2.2 Section 4, Theorem 1 = Theorem 4.6 (l. 347–558), checked line by line at the level of statements and constants
+- Lemma 4.1 (variance identity) and Proposition 4.2 (pairing): with W = E(−b)^T D(p) E(−b), f = Ve₁ = p(1,b,b²/2), g = We₃ =
+  p(b²/2,−b,1), one has f·g = 0 pointwise and ⟨f⟩_I·⟨g⟩_I = ⟨p⟩_I⟨pb²⟩_I − ⟨pb⟩_I² ≥ 0 (re-derived: the b⁰ and b⁴
+  terms cancel and the cross terms give exactly the weighted variance). Every term of the pairing is ≥ 0, so
+  ‖L_S‖_W ≥ Σ|I|⟨f⟩_I·⟨g⟩_I/(‖f‖_W‖g‖_V) with ‖f‖²_W = ‖g‖²_V = p(R). Correct.
+- Definition 4.3 agrees with DP26 §4 (checked in the source: right grandchild continues in each half, p = 2^j/√N on the
+  exits of step j, p = 2^N/√N on the final intervals, b = Σ_j 2^{-j/2}Σ_{I∈I_j}η_I, the quadratic form, f, g).
+- Lemma 4.4, closed forms (1)–(5), l. 414–446: I re-derived ⟨p⟩_I = c2^j(1 + M/2) and ⟨p^{-1}⟩_I = (2 + 4^{-M})/(3c2^j)
+  (M = N − j; the exits of step j+r fill the fraction 2^{-r-1} of I), ⟨pb⟩_I = B_I⟨p⟩_I (each later increment has zero
+  p-integral on its own interval), ⟨pu²⟩_I = c(1 + M − 2^{-M}) (orthogonality of the η_K in L²(p)), ⟨u²⟩_I =
+  (4/3)2^{-j}(1 − 4^{-M}), and ⟨pu⁴⟩_I ≤ 12·4^{-j}⟨p⟩_I (conditionally independent fair signs, E(Σa_iε_i)⁴ ≤ 3(Σa_i²)²,
+  Σa_i² = 2·2^{-j}). All agree with the paper.
+- The trace formula (4.2) tr W(x)V(y) = 1 + p_x/p_y + p_y/p_x + (p_x + p_y)δ² + ¼p_xp_yδ⁴ (δ = b(x) − b(y)) re-derived by
+  multiplying the triangular factors; it agrees with DP26 §4. The centred identity (4.3) follows by expanding in u = b − B_I.
+- Lemma 4.5 ([W_N] ≤ τ_N ≤ 3.9N for N ≥ 400): the active-interval and half-interval bounds, the monotonicity used, the
+  constant 23.72, and (11/3 + 1/6 + 3/50)N = 3.8933N < 3.9N all check. Fact (c) (every J is active, a half of an active
+  interval, or inside a terminal interval) is what makes the supremum over D reduce to these cases. Correct.
+- Theorem 4.6: (1) E_I = I_{−−} ∪ I_{+−}, |E_I| = |I|/2, 2^N − 1 elements: correct. (3) p(I⁰) = ½c(N+2), Λ_N = 2cΣ_N/(N+2);
+  Σ_N ≥ Σ(m + m²/2) = N(N+1)(2N+7)/12 ≥ N²(N+2)/12, so Λ_N ≥ N^{3/2}/6; Σ_N = N³/6 + N² + 11N/6 − θ_N with
+  0 < θ_N < 2 (recomputed). (4) Q = 1564 gives N = ⌊Q/3.9⌋ = 401 ≥ 400; 1 − 3.9/1564 = 0.99751 ≥ 0.9975;
+  (1/6)(0.9975/3.9)^{3/2} = 0.021559 ≥ 0.0215; 1564^{-3/2} = 1.6168·10^{-5} > 1.6·10^{-5}; the block-diagonal extension
+  W_N ⊕ I_{d−3} keeps [W] = [W_N]. All correct.
+- Remark 4.8: the rightmost final interval of (I⁰)_{−+} is [½ − 4^{-N}, ½) with p = c2^N, the exit [½, ¾) of I⁰ has p = c,
+  so for J = [½ − 4^{-N}, ½ + 4^{-N}) one gets ⟨p⟩_J⟨p^{-1}⟩_J = ¼(2^N + 1)(2^{-N} + 1) ≥ 2^{N−2}; with p = v_{e₁} this gives
+  [W_N]_{A₂} ≥ 2^{N−2}. Correct.
+- Corollary 4.9: Λ_N² ≥ N³/36, 8·3.9² = 121.68 < 122, so ½(Λ_N² − 8[W_N]²) ≥ N³/72 − 61N²; Q ≥ 3.5·10⁴ gives
+  N = 8974 ≥ 8784 (where N³/72 − 61N² ≥ N³/144), and (1/144)(0.9975/3.9)³ = 1.16·10^{-4} ≥ 10^{-4}. Correct.
+- Remark 4.10 (NPTV two-weight forms): the descriptions of NPTV Lemma 5.6 (product form, all sparse families) and Lemma 5.7
+  (sum form, simple families), and the one-weight specialisation via Remark 4.4, agree with the NPTV source; the
+  conclusion (sum form fails for general ½-sparse families when d ≥ 3; product form sharp up to C_d) is correct.
+
+### 2.3 Section 5, Theorem 2 = Theorem 5.3 (conditional), l. 560–664 (items 20–22 are referee 2's; light check)
+- Hypothesis (DP) is a faithful restatement of DP26 Lemma 10 (label `lem:binary`; the numbering was confirmed by compiling
+  arXiv:2611.29784): Z₀ = 0, Z_{j+1} = (Z_j + a_j)(1 + ω_{j+1}a_j)^{1/2}, predictable a_j ∈ [0, ¼], E Z_N² ≥ cN log N.
+- Definition 5.1 agrees with DP26 §3.1 (mass table, s = 1 − 1/N, b = Σ(√N/d_I)η_I, W, f = W^{-1}e₁).
+- Lemma 5.2: the trace formula tr W(x)V(y) = p(y)/p(x) + q(x)/q(y) + q(x)p(y)(b(x) − b(y))² (re-derived); the growth
+  factors 2s ≥ 3/2, 2s(1 + ωa) ≥ 9/8, κ = 3√3/4 = 1.2990; κ/(κ − 1) = 4.344 ≤ 4.35; 2·4.35²N = 37.85N < 37.9N;
+  N/2 + 2N/3 + 37.9N = 39.07N < 39.1N; halves ≤ 4·39.1N < 157N; [W] ≤ 160N. Correct. (DP26 Lemma 11 states
+  N/8 ≤ [W] ≤ C₀N; the paper uses only the upper bound, with an explicit constant, as it says.)
+- Theorem 5.3, Steps 1–5: the expression L_I(pb) − bL_Ip = −√NΣγ_iX_{K_i}ω_{i+1} with 1 ≤ γ_i ≤ 3; the q-mass
+  s^N2^{-N}Θ_N(ω) of a final interval; the change of measure P_a = Θ_N P with P_a(ω_{k+1} = ±1 | F_k) = ½(1 ± a_k); the
+  martingale part E_{P_a}Y₂² ≤ 9N (conditional variance 1 − a_k²); the telescoping Z_NΘ_N^{-1/2} = Σa_kX_k, giving
+  E_{P_a}Y₁² ≥ E_P Z_N²; ‖Y‖ ≥ ½(c_*N log N)^{1/2} once c_* log N ≥ 36; s^N ≥ (3/4)⁴ > 4/14; and the final choice
+  N = ⌊Q/160⌋ with Q ≥ max{320², 160(N₀ + 1)}, N ≥ Q/320, log(Q/320) ≥ ½ log Q. All correct.
+
+### 2.4 Sections 3 and 6–8
+Theorem 3.3 (the BCTW specialisation), Theorem 3.4, Lemma 3.5, Corollary 3.6, Remark 3.7, Theorem 6.1 and its corollaries,
+Lemma 7.1, Proposition 7.3, Corollary 7.4 and Lemmas 8.2–8.5, Theorem 8.7, Corollary 8.8 and Remark 8.9 are covered by the
+derivations of §1 (items 1–12). I also read Corollaries 6.2–6.4, Remark 6.5, Lemma 8.1 (the paraproduct identity
+Π_A = ½(L_{A+} − L_{A−} + R^{−+}_A − R^{+−}_A)) and Remark 8.6: no errors found. (Lemmas 8.4–8.5, the symmetry
+W∘σ = UWU with U = a₀a₀* − b₀b₀* and the resulting equality of the norms of R^{−+} and R^{+−} over S'_<, are item 9.) (Theorem 4's conditional part rests on Hypothesis (H), which is stated as an assumption from DPTV Lemma 5.1
+and labelled as such in the statement, in Corollary 8.8 and in Problem 10.3.)
+
+**Summary of §2: the verified core (Theorem 4.6 with Lemmas 4.1–4.5, Definition 4.3, Remark 4.8, Corollary 4.9), Theorem 5.3
+(conditional) and all other proofs are correct as written; no required fix.**

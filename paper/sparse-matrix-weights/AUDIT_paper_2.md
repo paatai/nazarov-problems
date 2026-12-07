@@ -3,19 +3,22 @@
 Referee: paper auditor 2 (independent of auditor 1). Audited version: `main.tex` md5 d47e5293b6ecb0d39dbbbb6a4c031cc4,
 `main.pdf` md5 6114672a713f11c49aadda7486ed0610 (23 pp.). Started 2026-12-07 13:06 UTC.
 
-Status: IN PROGRESS (interim save 13:40 UTC).
+Status: COMPLETE (13:31 UTC). **Verdict: PASS WITH MINOR REVISIONS** — one required change (R1, a false
+unconditional inequality in the introduction), optional changes O1–O9. Details in §8.
 
 ## 0. Scope and method
 - Duty 1: independent derivations of items 13–23 of `STATUS.md` (read statement, derive, then compare with the paper).
 - Duty 2: the verified core as written (Theorem 4.6 line by line; Theorem 5.3 as a conditional result; the other proofs);
-  rerun of `code/`.
+  rerun of `code/`; additional independent code for §5 (`code_audit2/`).
 - Duties 3–5: wording vs status, citations, build.
 - Sources downloaded to `/tmp/audit2_src/` only (not in the repository): DP26 arXiv:2611.29784 (TeX, compiled in /tmp to read
-  off the numbering), DPTV arXiv:2402.06961, BYY arXiv:2609.33560, CU arXiv:2508.13352, BCTW arXiv:1611.06667; NPTV from
-  `data/src/P114/main.tex` (compiled in /tmp after disabling the missing `MnSymbol` package, to read off the numbering).
-  [TV] (Adv. Nonlinear Stud. 25 (2025) 285–297, open access, CC-BY): the publisher blocks scripted downloads, but the
-  Wayback Machine snapshot of 2025-04-29 of the publisher's full-text HTML page was retrieved and read (see item 23).
-- Scratch: `/tmp/smw_a2/` and `paper/sparse-matrix-weights/code_audit2/`.
+  off the numbering), DPTV arXiv:2402.06961, BYY arXiv:2609.33560, CU arXiv:2508.13352, BCTW arXiv:1611.06667 (DPTV and BCTW
+  compiled in /tmp with a stub for the missing `bbm`/`MnSymbol` packages, to read off the numbering); BW and IKP from earlier
+  /tmp downloads of their arXiv sources; NPTV from `data/src/P114/main.tex` (compiled in /tmp after disabling `MnSymbol`).
+  [TV] (Adv. Nonlinear Stud. 25 (2025) 285–297, open access): the publisher blocks scripted downloads; a public web-archive
+  snapshot (2025-04-29) of the publisher's open-access full-text page was retrieved and read (see item 23).
+- Scratch: `/tmp/smw_a2/` and `paper/sparse-matrix-weights/code_audit2/` (one script, one output file, both < 11 kB).
+  (My first scratch directory name in /tmp collided with another audit's directory; I removed only my own copies there.)
 
 ## 1. Build, PDF, metadata, writing rules (duty 5)
 - Three `pdflatex` passes on a copy of `main.tex` in /tmp: exit 0 each time; the final log has no `Warning`, no undefined
@@ -25,17 +28,19 @@ Status: IN PROGRESS (interim save 13:40 UTC).
 - `pdfinfo`: Title "Positive sparse operators and matrix weights: the exponent 3/2 is sharp in dimension three, and linear
   bounds for balanced 2x2 weights"; Author "Curated by Paata Ivanisvili"; Creator and Producer empty. `\author{\NoCaseChange{Curated
   by Paata Ivanisvili}}` (line 48), `pdfauthor={Curated by Paata Ivanisvili}` (line 5). Correct.
-- Acknowledgment (lines 1028–1029): `\subsection*{Acknowledgments}` + "This work was done with Grok Bot and Cursor agents." — the
-  same line as in all other papers of the repository; it is the only company/product mention in `main.tex` and in the PDF text
-  (case-insensitive scan for company, lab and product names). DP26's own AI-assistance disclosure is not mentioned. Correct.
+- Acknowledgment (lines 1028–1029): an unnumbered "Acknowledgments" subsection containing exactly the required one-line
+  acknowledgment, character for character the same line as in the other papers of the repository (not quoted here, since
+  this report is not a paper). It is the only company/product mention in `main.tex` and in the PDF text (case-insensitive
+  scan for company, lab and product names). DP26's own AI-assistance disclosure is not mentioned. Correct.
 
 ## 2. Code (duty 2, rerun)
-Both scripts were rerun single-threaded (`taskset -c 0`, `OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=1`) in /tmp:
+Both scripts were rerun single-threaded (`taskset -c 0`, all BLAS/OpenMP thread-count variables set to 1) in /tmp:
 `dp3_checks.py all` (7.4 s), `dptv_checks.py 50 3 0.1 100` (5.2 s), `50 2 0.3 1`, `1000 3 0.45 4`. **All four outputs are
 byte-identical to the stored `code/out_*.txt`.** Every number quoted in Remark 4.7, §9.1 (text and Table 1), §9.2 and
 Remark 8.6 was compared with these outputs and agrees (e.g. [W_N]/N: 5.0472 → 2.1281; ‖L_I‖/[W_N]^{3/2} ∈ [0.1420, 0.1453];
 Λ_N/‖L_I‖ ∈ [0.6015, 0.6511]; S′_< norms 10.674491, 8.688420, 65.512324; S_< norms 19.634/10.675, 18.155/8.688,
 104.831/65.512; dense-vs-Gram rel. error ≤ 7.4·10⁻¹³; balance ≤ 5.9·10⁻¹⁴; Table 1 row by row).
+Independent code for §5: see §5 below.
 
 ## 3. Independent derivations, items 13–23 (duty 1)
 (Each item: statement read, own derivation written first, then compared with the paper.)
@@ -111,4 +116,203 @@ Observation (optional O1): (N+1)(2N+7) ≥ 2N(N+2), so Σ_N ≥ N(N+1)(2N+7)/12 
 Theorem 1 becomes 0.043 (= 2·0.021559, rounded down), and the constants in Cor. 4.9 / Remark 6.5 improve accordingly. Not
 required; the stated constants are correct.
 
-(items 17–23 and duties 2–4: see below; being written)
+### Item 17 — Remark 4.8 (the classical characteristic). **VALID.**
+Own derivation. (I⁰)_{−+} = [¼,½) ∈ I_1; taking at each further step the continuing quarter of the right half (the rightmost
+quarter) ends at step N with the final interval [½−4^{−N}, ½), where p = c2^N. The exit of I⁰ in its right half is
+(I⁰)_{+−} = [½,¾), where p = c. For the (non-dyadic) J = [½−4^{−N}, ½+4^{−N}): ⟨p⟩_J = ½c(2^N+1), ⟨p^{−1}⟩_J = ½c^{−1}(2^{−N}+1),
+product ¼(2^N+1)(2^{−N}+1) ≥ 2^{N−2}. Matrix lower bound for an arbitrary interval J and vector e: pointwise
+|⟨e,y⟩|² = |⟨V^{1/2}e, W^{1/2}y⟩|² ≤ v_e⟨Wy,y⟩; averaging with y = W_J^{−1}e gives ⟨v_e^{−1}⟩_J ≤ 1/⟨W_J^{−1}e,e⟩; and with
+z = W_J^{−1/2}e, ‖W_J^{1/2}V_J^{1/2}‖² ≥ ⟨W_J^{1/2}V_JW_J^{1/2}z,z⟩/|z|² = ⟨V_Je,e⟩/⟨W_J^{−1}e,e⟩ ≥ ⟨v_e⟩_J⟨v_e^{−1}⟩_J.
+With e = e₁, v_{e₁} = V₁₁ = p, so [W_N]_{A₂} ≥ 2^{N−2}. Nothing dyadic is used, as the paper says.
+Comparison: lines 538–539 agree (including "rightmost final interval in (I⁰)_{−+}"). The stored code output gives
+⟨p⟩_J⟨p^{−1}⟩_J = 1.5625, 2.53, 4.52, 8.51, 16.50, 32.50 for N = 2,…,7, i.e. ¼(2^N+1)(2^{−N}+1).
+
+### Item 18 — Corollary 4.9 (cross term of order Q³). **VALID.**
+Own derivation. F_{I⁰}e₁ = Σ_{I∈I}1_I V_Ie₁ = L_I(Ve₁). With R = I⁰ no interval of I strictly contains R, so the pairing with
+g = We₃ is exactly Σ_I|I|var_I = c²Σ_N = Λ_N·½c(N+2) = Λ_N p(I⁰); ‖g‖²_V = p(I⁰) = v_{e₁}(I⁰) = ‖1_{I⁰}e₁‖²_V. Hence
+‖F_{I⁰}e₁‖_W ≥ Λ_N‖1_{I⁰}e₁‖_V, so 𝔗 ≥ Λ_N. Lemma 3.5 with η = ½ and Q = [W_N]: ‖F_{I⁰}e₁‖² ≤ 8[W_N]²v_{e₁}(I⁰) + 2X, so
+2X ≥ (Λ_N² − 8[W_N]²)v_{e₁}(I⁰). For N ≥ 400: Λ_N² ≥ N³/36 and 8·3.9²N² = 121.68N² < 122N², so X ≥ (N³/72 − 61N²)v.
+For Q ≥ 3.5·10⁴ and N = ⌊Q/3.9⌋: N ≥ 8974 ≥ 8784 (the threshold for N³/72 − 61N² ≥ N³/144), N ≥ (1 − 3.9/35000)Q/3.9 ≥ 0.9975Q/3.9,
+and (1/144)(0.9975/3.9)³ = 1.162·10⁻⁴ ≥ 10⁻⁴. The averages of W_N ⊕ I_{d−3} are block diagonal and e₁ lies in the first block,
+so the cross term and [W] are those of W_N. Upper bound 𝒳_d(Q) ≤ ½(N_d(Q)+Q^{1/2})² = O_d(Q³) by Cor. 3.6 and Remark 3.7.
+Comparison: lines 545–554 agree.
+
+### Item 19 — Remarks 4.10 and 6.5. **VALID.**
+Remark 4.10. For V = W^{−1}, ‖V^{1/2}L_SW^{1/2}‖_{L²} = ‖(W^{1/2}L_SV^{1/2})*‖ = ‖L_S‖_{L²(W)}, the joint characteristic is [W],
+and [NPTV, Remark 4.4] gives [W]_{A∞}, [V]_{A∞} ≤ 4[W] and states "the same holds for the dyadic versions". The product form
+[NPTV, Lemma 5.6] then gives O_d(Q^{1/2}·(4Q)^{1/2}(4Q)^{1/2}) = O_d(Q^{3/2}), the sum form [NPTV, Lemma 5.7] O_d(Q). Since the
+scalar majorant L̃ dominates V^{1/2}L_SW^{1/2} pointwise, ‖L̃‖ ≥ ‖L_S‖_W ≥ cQ^{3/2} on the weights of Theorem 1; so the sum form
+cannot hold for general ½-sparse families (it would give N_d(Q) ≤ C_dQ) and the product form is sharp up to a d-dependent
+constant. Matches lines 555–557.
+Remark 6.5. The proof of Theorem 6.1 gives 𝔗 ≤ κQ with κ = 2η^{−1/2}(1+2γ(η^{−1}−1))^{1/2} = (8(1+2γ))^{1/2} for η = ½; with
+𝔗 ≥ Λ_N (Cor. 4.9) and Q = [W_N], (1.1) forces Λ_N² ≤ 8(1+2γ)[W_N]², i.e. γ ≥ Λ_N²/(16[W_N]²) − ½. For N ≥ 400:
+Λ_N²/(16[W_N]²) ≥ N³/(36·16·3.9²N²) = N/8760.96 ≥ N/8761, and N ≥ [W_N]/3.9 with 3.9·8761 = 34167.9 ≤ 34168. Matches line 722.
+
+### Item 20 — Lemma 5.2: [W] ≤ 160N for all biases. **VALID.**
+Own derivation. W(x) = [[1/p+qb², −qb], [−qb, q]], V(y) = [[p, pb], [pb, 1/q+pb²]] give
+tr(W(x)V(y)) = p_y/p_x + q_x/q_y + q_xp_y(b_x−b_y)² ≥ 0. On I ∈ I_j write b = B_I + u; ∫_I pu = 0 (each active K has halves of
+equal p-mass ½p(K)). Averaging over I×I, the B_I² and B_I⟨qu⟩ terms cancel and tr(W_IV_I) = p_I⟨p^{−1}⟩_I + q_I⟨q^{−1}⟩_I +
+p_I⟨qu²⟩_I + q_I⟨pu²⟩_I. Growth factors (s ≥ ¾, a ≤ ¼): 2s ≥ 3/2, 2s(1±a) ≥ 9/8, 2s(1±a)^{1/2} ≥ κ = 3√3/4 = 1.29904. Exit
+densities: p = 2p_K/N ≥ 2p_I/N, q = 2(1±a)q_K/N ≥ 3q_I/(2N); on finals p = p_K ≥ p_I, q = q_K ≥ q_I. Hence p_I⟨p^{−1}⟩_I ≤ N/2,
+q_I⟨q^{−1}⟩_I ≤ 2N/3. Along the chain of active K_i ∋ x inside I, d_{K_i} ≥ κ^i d_I, so |u| ≤ (κ/(κ−1))√N/d_I with
+κ/(κ−1) = 4.34405 ≤ 4.35; then p_I⟨qu²⟩ + q_I⟨pu²⟩ ≤ 2·4.35²N = 37.845N < 37.9N and tr < (0.5+0.667+37.9)N = 39.07N < 39.1N.
+Halves: nonnegative integrand and |J| = |I|/2 give tr(W_JV_J) ≤ 4tr(W_IV_I) < 156.4N < 157N. Inside terminal intervals W is
+constant. Fact (c) (same tree) and ‖A^{1/2}B^{1/2}‖² = λ_max(A^{1/2}BA^{1/2}) ≤ tr(AB) give [W] ≤ 160N.
+Comparison: lines 589–609 agree; DP26 Lemma 11 is "N/8 ≤ [W] ≤ C₀N, uniformly over all the allowable biases", with the same
+growth factors, exit densities and geometric series, so the attribution "upper bound of [DP, Lemma 11] with an explicit constant;
+we follow their proof" is accurate. Independent numerics (§5): max [W]/N = 2.58; every intermediate bound holds with margin.
+
+### Item 21 — Theorem 5.3 (conditional). **VALID, conditional on Hypothesis (DP) = [DP26, Lemma 10] and nothing else.**
+Own derivation. Step 1: ‖f‖²_W = ∫⟨e₁,Ve₁⟩ = ∫p = 1 and ⟨Wz,z⟩ = z₁²/p + q(z₂−bz₁)², so ‖L_If‖²_W ≥ ∫_F q(L(pb) − bLp)².
+Step 2: on a final interval with address ω, the active intervals containing x are K_0 ⊋ … ⊋ K_{N−1}; ⟨pb⟩_{K_k} = B_{K_k}p_{K_k};
+b(x) − B_{K_k} = Σ_{i≥k}(√N/d_{K_i})ω_{i+1}; exchanging sums and p_{K_k} = (2s)^{k−i}p_{K_i} gives
+L(pb) − bLp = −√N Σ_i γ_iX_{K_i}ω_{i+1}, γ_i = Σ_{m=0}^{i}(2s)^{−m} ∈ [1, 1/(1−2/3)] = [1,3].
+Step 3: the q-mass of the final interval is Π_k (s/2)(1+ω_{k+1}a_k) = s^N2^{−N}Θ_N(ω) and X_{K_i} = X_i(ω), so the integral over F
+is exactly s^N N E_P[Θ_NY²] (verified numerically to 10 digits, §5). (Θ_k) is a positive mean-one P-martingale; P_a = Θ_NP;
+P_a(ω_{k+1} = ±1 | F_k) = ½(1±a_k).
+Step 4: E_{P_a}[ω_{k+1} − a_k | F_k] = 0 and Var = 1 − a_k², so E_{P_a}Y₂² = ΣE_{P_a}[γ_k²X_k²(1−a_k²)] ≤ 9ΣE_P[Θ_kX_k²] = 9N.
+Z_{k+1}Θ_{k+1}^{−1/2} = (Z_k+a_k)Θ_k^{−1/2} telescopes to Z_NΘ_N^{−1/2} = Σa_kX_k ≥ 0, so Y₁ ≥ Z_NΘ_N^{−1/2} ≥ 0 and
+E_{P_a}Y₁² ≥ E_P[Θ_N Z_N²Θ_N^{−1}] = E_PZ_N² ≥ c_*N log N. The triangle inequality gives ½(c_*N log N)^{1/2} exactly when
+(c_* log N)^{1/2} ≥ 6, i.e. c_* log N ≥ 36 (the stated hypothesis).
+Step 5: s^N = (1−1/N)^N ≥ (3/4)^4 = 81/256 = 0.3164 > 4/14 = 0.2857 (increasing in N), so ‖L_I‖² ≥ (c_*/14)N² log N.
+Last claim: N_0 = max{4, N_*, e^{36/c_*}}, Q ≥ max{320², 160(N_0+1)}, N = ⌊Q/160⌋ ≥ N_0, [W] ≤ 160N ≤ Q, N ≥ Q/160 − 1 ≥ Q/320
+(Q ≥ 320), N(log N)^{1/2} increasing, log(Q/320) ≥ ½log Q iff Q ≥ 320²; c = (c_*/28)^{1/2}/320.
+External inputs: only Hypothesis (DP). Lemma 5.2 and Theorem 4.6(1) are proved in the paper; DP26 Lemma 11 is credited, not used.
+Comparison: lines 611–662 agree in every step and constant.
+
+### Item 22 — Definition 5.1 and Hypothesis (DP). **VALID.**
+DP26 Lemma 10 ("Binary second moment"), verbatim: "Let ω_j be independent fair signs under P. For every sufficiently large N
+there are predictable choices 0 ≤ a_j ≤ 1/4, where a_j depends only on the first j signs, such that Z_0 = 0,
+Z_{j+1} = (Z_j + a_j)√(1+ω_{j+1}a_j), E_P Z_N² ≥ cN log N." Hypothesis (DP) (lines 564–570) is this statement with the constants
+named (c_* absolute, N_* the threshold) and the biases indexed 0 ≤ k < N as functions of (ω_1,…,ω_k): a faithful formalization.
+Definition 5.1 vs DP26 §3.1 ("A finite weight on two continuing branches"): N ≥ 4, s = 1 − 1/N, the same tree, the same table of
+mass fractions ((1−s)/2, s/2 for p; (1−s)(1+ωa_j)/2, s(1+ωa_j)/2 for q), the same b, W and f = W^{−1}e₁ = (p,pb)ᵀ; DP26's
+(eq:path) p_j = (2s)^j, q_j = p_jΛ_j, X_j = Λ_j^{−1/2} is (5.1) with Θ = Λ. Own checks: dividing continuing masses by |I|/4 gives
+(5.1); det W = (1/p+qb²)q − q²b² = q/p; W^{−1} = (p/q)[[q, qb],[qb, 1/p+qb²]] = V; the address map is a bijection I_j → {±1}^j, so
+"a_I = a_j(ω(I))" is exactly a predictable bias. Code: (5.1) holds to 6·10⁻¹⁶ for random predictable biases.
+
+### Item 23 — Literature claims (BYY, CU, TV, sparse integral operators). **VALID** (optional wording O4, O6, O8, O9).
+- BYY: Theorem 1.1 is the lower bound ct^{1+1/(p(p−1))} for non-degenerate convolution CZOs on L^p(W), m×m weights with
+  classical A_p characteristic ≤ t, m ≥ 3 (m ≥ 2 if the odd part is non-degenerate); for p = 2 the exponent is 3/2. Their §2.3
+  weights are W = (L*L)^{p/2}, L = De^{−ΦJ_q} (Prop. 2.8): for p = 2 this is EᵀD²E with E unipotent, so "of the form EᵀDE" (line
+  99) is right for p = 2 (O4). The quadratic test vector is in the proof of Prop. 2.9, and DP26 §4 credits it there (line 161).
+  §§2.2–2.3 are "Cantor-type functions and scalar weights" and "special matrix weights from nilpotent shift matrices" (line 1022).
+- CU: §2 defines sparse operators as the operators L_S; the §4 quotation (line 161) is verbatim, preceded in CU by the remark
+  that the convex-body exponent is optimal for p = 2 by DPTV. (CU §4 also discusses vector-valued sparse operators; the paper's
+  next clause covers that reading — optional O6.)
+- TV: read in full. Theorem 2.4 gives cQ^{3/2} for 2×2 weights with dyadic characteristic ≤ Q, for the operator
+  f ↦ Σ_I⟨W^{−1}⟩_I⟨Wf⟩_I1_{E_I} with E_I ⊂ I, |E_I| = ½|I|; it depends on the weight and is not L_S. Exactly as stated in
+  lines 96 and 161; TV §4 is the self-similar chain construction used in §9.6. Bibliographic data correct. `STATUS.md` still says
+  TV "Not rechecked"; it is now checked (for the coordinator; I did not edit `STATUS.md`). Optional O8: mention "2×2" and
+  "dyadic characteristic" in line 96.
+- Sparse integral operators (line 161): an unproved remark; the argument is sound (if all sparse integral operators with
+  ‖K_I‖ ≤ |I|^{−1} had norms O(Q^α), α < 3/2, the NPTV domination would give the same for the Hilbert transform, contradicting
+  DPTV). Its setting is ℝ, the classical characteristic and finitely many shifted dyadic grids (optional O9: say so).
+
+## 4. The verified core as written (duty 2)
+
+### Theorem 1 = Theorem 4.6, line by line (lines 492–533). **Correct.**
+- Variance identity and positivity: Lemma 4.1 and Proposition 4.2 (item 13): every term of the pairing is a weighted variance
+  ⟨p⟩⟨pb²⟩ − ⟨pb⟩² ≥ 0, and terms with I ⊋ R are nonnegative too.
+- (1) Sparseness: E_I = I_{−−} ∪ I_{+−}, |E_I| = |I|/2; for I′ ⊊ I in I, I′ ⊂ I_{−+} ∪ I_{++} by fact (a), so E_{I′} ∩ E_I = ∅;
+  disjoint intervals have disjoint E's. #I = Σ_{j<N}2^j = 2^N − 1; children I_{−+}, I_{++} for j < N−1. Correct.
+- (2) [W_N] ≤ τ_N over **all** dyadic intervals: Lemma 4.5 treats active intervals, halves of active intervals and subintervals
+  of terminal intervals (where W_N is constant, product Id), and fact (c) shows these are all dyadic J (item 14). Correct.
+- (3) For I ∈ I_j, M = N−j: ⟨p⟩⟨pb²⟩ − ⟨pb⟩² = ⟨p⟩⟨pu²⟩ = c²2^j(1+M/2)(1+M−2^{−M}); ×4^{−j}, ×2^j intervals, Σ over M = 1..N gives
+  c²Σ_N; p(I⁰) = ½c(N+2); Λ_N = 2cΣ_N/(N+2). Σ_N ≥ N(N+1)(2N+7)/12 ≥ N²(N+2)/12 gives Λ_N ≥ N^{3/2}/6 (true; O1: also ≥ N^{3/2}/3).
+- (4) Q ≥ 1564, N = ⌊Q/3.9⌋ ≥ 401 ≥ 400, so [W_N] ≤ 3.9N ≤ Q; N > Q/3.9 − 1 ≥ 0.9975064·Q/3.9; (1/6)(0.9975/3.9)^{3/2} = 0.021559 ≥
+  0.0215. Embedding: W_N ⊕ I_{d−3} has block-diagonal averages, so [W] = max([W_N], 1) = [W_N] and ‖L_I‖_W ≥ ‖L_I‖_{W_N}.
+  For 1 ≤ Q < 1564: N_d(Q) ≥ 1 ≥ Q^{3/2}/1564^{3/2}, 1564^{−3/2} = 1.617·10⁻⁵ > 1.6·10⁻⁵. Correct.
+- "Consequently cQ^{3/2} ≤ N_d(Q) ≤ C_dQ^{3/2}" (Theorem I): the upper bound in the dyadic setting is Remark 3.7 + Cor. 3.6 (the
+  BW/IKP bounds are for the classical characteristic and are not what is needed here; the paper says so in line 93). Correct.
+- The weight is real, constant on the terminal intervals (a finite dyadic partition), and S = I is ½-sparse. Correct.
+
+### Theorem 2 = Theorem 5.3. **Correct as a conditional result**, conditional on exactly [DP26, Lemma 10] (= Hypothesis (DP));
+the conditionality is stated in the abstract, in the header of Theorem II, in §1.3, §1.4, the title of §5, line 562, the theorem
+header (line 611), the Organization paragraph and §10. See items 20–22.
+
+### Other proofs (read and checked)
+- §2: Lemma 2.1 (‖A^{1/2}B^{1/2}‖² = ‖A^{1/2}BA^{1/2}‖; V_I ≥ W_I^{−1} via the pointwise Cauchy–Schwarz inequality and (2.2) with
+  y = W_I^{−1}e); Lemma 2.2; Lemma 2.3 (Jensen ⟨u^{1/2}⟩^{−2} ≤ ⟨u^{−1}⟩, then Doob's inequality with constant 4); (2.4). Correct.
+- §3: Proposition 3.1 (B*WB = G_W; W^{1/2}L_SW^{−1/2} = XY*; ‖XY*‖² = ρ(X*XY*Y); invariance under A*WA); Remark 3.2;
+  Theorem 3.3 (r = 0 specialization of BCTW, see §7); Theorem 3.4 (λ_J = Σ_{I⊋J}|J|/|I| ≤ 1, 𝔗₁ ≤ 𝔗 + Q^{1/2}, the arithmetic
+  (C^{1/2}+½)(𝔗+𝔗*+2Q^{1/2}) + 𝔗 + 𝔗*, and 𝔗 ≤ ‖L_S‖ + Q^{1/2}); Lemma 3.5; Cor. 3.6 (the equivalence needs α ≥ 1, as stated);
+  Remark 3.7. Correct.
+- §6: Theorem 6.1 (‖F_Je‖² ≤ Q(1+2γ(η^{−1}−1))Σv_e(I) ≤ κ²Q²v_e(J)); C(2) = 72e, √C(2) = 13.98984 < 13.99,
+  30.98·4 + 28.98 = 152.9 < 155, √24 = 4.89898, 30.98·4.899 + 28.98 = 180.75 < 181; Cor. 6.2 (commuting: Re(V_IP) =
+  V_I^{1/2}PV_I^{1/2} ≤ QV_I); Cor. 6.3; Cor. 6.4 (K₁(½,1) = 54.60 < 54.7). Correct.
+- §7: Lemma 7.1 ((1−δ²)²α̃β̃^# = Q(1−q²)(1−q²x²); (1−q²x)² − (1−q²)(1−q²x²) = q²(1−x)²; (1−q²x²) − (1−q²x)² = q²x(2−x−q²x);
+  ratio ≥ (1−q²)r²E > E; 1.313 ≤ 2s_n − 1/r ≤ 1.5); the martingale identities (coefficient (α̃+δ²β̃)/(1+δ²) = α; ½(r + 1/Q) = 1);
+  leaf balance (2s_n − 1/r)Id; Definition 7.2 averages (λw^{−1} = v) and its identification with the proof of DPTV Lemma 3.4
+  (after rescaling, Δ = (Id − (w^{1/2}vw^{1/2})^{−1})^{1/2} = μId); Proposition 7.3 (the four cases cover D). Correct.
+- §8: Lemma 8.1; Lemma 8.2 (kernel of R^{−+} is 2|I|^{−1}1_{I+}(x)1_{I−}(y) ≤ 2× that of L_A; 110 = 2·55 > 2·54.7; E_{I±} = I_{±−}
+  gives ½-sparseness of A_±); Lemma 8.3 (disjoint I: ‖Π‖² ≤ [W]); Lemmas 8.4–8.5 (a_{σ(J)} = Ua_J, b_{σ(J)} = −Ub_J by induction
+  with U = a₀a₀* − b₀b₀*; C_σ^{−1}R^{−+}_AC_σ = R^{+−}_{σ(A)}; unitary equivalences L²(W) ≅ L²(W∘σ) ≅ L²(UWU) commuting with R);
+  Theorem 8.7 (a)–(d); Cor. 8.8 (½c₀Q^{3/2} ≥ 362Q ≥ 181Q + Q^{1/2} for Q ≥ (724/c₀)²); Remark 8.9; Hypothesis (H) is DPTV
+  Lemma 5.1 as described (f = 1_{I⁰}W^{−1}a_{I⁰}, constants uniform for small δ₀, truncation at the end of DPTV §4.5.2). Correct.
+
+## 5. Independent numerics for §5 (`code_audit2/dp2_audit.py`, output `code_audit2/out_dp2_audit_N8.txt`)
+Own implementation (not derived from `code/`) of the weight of Definition 5.1 on the 4^N cells, N = 4,…,8, for five bias
+rules: a ≡ 0, a ≡ ¼, random predictable biases, a = ¼ iff Σω > 0, a = ¼ iff the last sign is −1. Single-threaded, 0.7 s total.
+- [W] over all 2·4^N − 1 dyadic intervals: max [W]/N = 2.58 (≤ 160); max tr(W_IV_I)/N on active intervals 3.94 (< 39.1), on
+  halves 1.80 (< 157); max p_I⟨p^{−1}⟩_I/N = 0.373 (≤ ½), q_I⟨q^{−1}⟩_I/N = 0.411 (≤ ⅔), |u|d_I/√N = 2.90 (≤ 4.35); (5.1) to 6·10⁻¹⁶.
+- ‖f‖²_W = 1 exactly; Step 2 identity on every final interval to 8.5·10⁻¹⁴ with 1 ≤ γ_i ≤ 3; Step 3 identity
+  ∫_F q(L(pb) − bLp)² = s^N N E_P[Θ_NY²] to 10 digits; ‖L_If‖² ≥ that bound in all 25 runs.
+- Exact ‖L_I‖_W from the Gram formula: ‖L_I‖_W/[W] ∈ [0.82, 1.27] for N ≤ 8. (Theorem 5.3 needs c_* log N ≥ 36, far beyond
+  brute force; no growth is expected to be visible at N ≤ 8, consistent with §9 and Problem 10.1.)
+
+## 6. Wording vs status (duty 3)
+- Dyadic characteristic: stated in the abstract ("dyadic matrix A₂ characteristic"), §1.1 (with the NPTV §5.2 quotation
+  "we deal only with dyadic operators, and all our A₂ and A∞ conditions are the dyadic ones", verified), line 114, Theorem 4.6
+  and Remark 4.8. This is the source's setting. Correct.
+- Open: classical characteristic (abstract, line 114, Remark 4.8, Problem 10.2) and d = 2 (abstract, line 122, Problem 10.1).
+  Correct.
+- Theorem 2 conditional on DP26 Lemma 10 everywhere (§4 above); Theorem 4(c)/Cor. 8.8 conditional on DPTV Lemma 5.1, stated
+  in the abstract ("assuming their lower bound for a dyadic paraproduct"), Theorem IV, line 899 and Cor. 8.8's header. Correct.
+- Credits (§1.4): weight, test functions, trace formula and [W_N] ≤ C₀N credited to DP26 §4, test vector to BYY via DP26;
+  the paper's contribution stated as the variance observation and explicit constants; Theorem 2's proof credited to DP26
+  Theorem 1's proof; "new as far as we can tell" for Theorems 1–4 (Theorem 2 "as a statement"). Correct.
+- **Wording error (R1):** line 114 says "while [W_N] ≤ 3.9N" without the condition N ≥ 400. This is false for small N:
+  [W_2] = 10.094 > 7.8 (`code/out_dp3_checks.txt` line 21; Remark 4.7 itself says [W_N]/N = 5.05 at N = 2). Lemma 4.5 and
+  Theorem 4.6(2) state it correctly ("for N ≥ 400").
+
+## 7. Citations and quotations (duty 4) — all locators checked against the sources
+| Locator in the paper | Source content | OK |
+|---|---|---|
+| NPTV Thm 1.1, Rem. 4.4, §6 item (i) quote (lines 79–82), §6 item (ii), §2.1, §5, §5.2 (quote line 89), Lemmas 4.1, 4.3, 5.6, 5.7 | as described; quotes verbatim | yes (Lemma 2.3: O7) |
+| DPTV Thm 1.1; Lemmas 3.1, 3.2, 3.4, 5.1; §4, §§4.3–4.5, §4.5.1, §4.5.2 (and its end); (4.5)–(4.10); §5 | (4.5) = s_I, (4.6) = stretching x₋ = x/Q, y₋ = (2−1/(sr))y, (4.7) halves, (4.8) tilde formulas, (4.9) frames, (4.10) stretch; Lemma 3.4 proof W = (I±Δ) after rescaling | yes |
+| DP26 Thms 1, 2; Lemmas 10, 11; §3, §3.1, §4 | Lemma 10 = binary second moment; Lemma 11 = N/8 ≤ [W] ≤ C₀N; §3.1 = 2×2 weight; §4 = 3×3 weight | yes |
+| BCTW Thm 4.1, Lemma 3.6, Def. 2.6, Thm 5.5 + remark (C(d) = e·d³(d+1)²), §3.1, Example 1.2, §2.1.1 remark after Example 2.2 (quote), §4.3 | as described; quote verbatim | yes (§4.3: O5) |
+| BW Theorem 1.4 | sparse operators ≲ [W]^{3/2} | yes |
+| IKP Proposition 4.7 | sparse operators ≲ [W]^{3/2} (one earlier proposition of §4 in the arXiv source is inside a comment block, so the sparse bound is numbered 4.7) | yes |
+| BYY Thm 1.1, §2.3, §§2.2–2.3, proof of Prop. 2.9 | see item 23 | yes (O4) |
+| CU §2, §4 (quote) | see item 23 | yes (O6) |
+| TV Thm 2.4, §4 | see item 23 | yes (O8) |
+
+## 8. Verdict
+**PASS WITH MINOR REVISIONS.** All items 13–23 are VALID (Theorem 5.3 as a result conditional on DP26 Lemma 10 only); Theorems
+4.6, 5.3, 6.1, 8.7 and all other proofs are correct as written; the code reproduces byte-identically; the build is clean and the
+committed PDF is current; metadata, author line and acknowledgment are exact.
+
+Required:
+- **R1** (line 114): replace "while $[W_N]\le3.9N$." by "while $[W_N]\le3.9N$ for $N\ge400$ (Lemma~\ref{l:char3})." —
+  the unconditional statement is false for N = 2 ([W_2] = 10.09 > 7.8).
+
+Optional:
+- **O1** (lines 501, 517, 523; Cor. 4.9, Remark 6.5): (N+1)(2N+7) ≥ 2N(N+2) gives Λ_N ≥ N^{3/2}/3, which doubles the constant
+  0.0215 to 0.043 and improves the constants of Cor. 4.9 and Remark 6.5.
+- **O2** (line 413): "and $u=0$ on final intervals" → "and $u=0$ on $I$ if $I$ is final".
+- **O3** (line 410): in the proof of fact (b), add the exit cases k < j (impossible by (a)) and k = j (then I′ = I).
+- **O4** (line 99): "Their weights are of the form $E^{\mathsf T}DE$" → "For $p=2$ their weights are of the form
+  $E^{\mathsf T}DE$" (for general p they are (EᵀD²E)^{p/2}).
+- **O5** (line 163): cite "[BCTW, Theorem 4.5 and §4.3]": the bound of the second testing constant by the first one and the
+  A₂ condition is stated just before BCTW Theorem 4.5 (§4.2); §4.3 draws the conclusion.
+- **O6** (line 161): optionally note that CU §4 also discusses vector-valued (convex-body) sparse operators.
+- **O7** (line 204): the label "[NPTV, Lemma 4.1]" of Lemma 2.3 → "cf. [NPTV, Lemma 4.1]" (that lemma is the maximal bound
+  ∫_Q M_Qw ≤ 4[w]∫_Qw; the sparse sum of Lemma 2.3 follows from it in one line, as the paper's proof shows).
+- **O8** (line 96): add "for $2\times2$ weights with dyadic characteristic at most $Q$" to the TV bullet.
+- **O9** (line 161): state the setting of the sparse-integral-operator remark (ℝ, classical characteristic, finitely many
+  shifted dyadic grids).
+
+For the coordinator (not paper changes): `STATUS.md` item 23 / References can record that TV Theorem 2.4 and §4 were checked
+against the full text and agree with the paper.

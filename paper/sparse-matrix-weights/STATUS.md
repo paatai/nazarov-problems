@@ -272,8 +272,15 @@ The deferral is resolved: constructor B was verified (AUDIT.md, 04:25 PT), and t
 access to the paper (item 23 and References).
 
 ## Status
-**Paper audits 1 and 2 running.**
+**Paper audit 2: PASS WITH MINOR REVISIONS (1 required, 9 optional). Paper audit 1 running. Revisions after audit 1.**
 
 ## Audits
 - 2026-12-07 05:06 PT: paper audit 1 (bc-3729efd2…) and paper audit 2 (bc-d18b4f47…) launched (time box ~3 h). Blind checks of the statements beyond the
   verified list, derived before reading the paper's proofs: audit 1 items 1–12; audit 2 items 13–23.
+- 2026-12-07 05:33 PT: paper audit 2 (bc-d18b4f47…, `AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS.** Items 13–23 all VALID, derived independently
+  before reading the proofs (Theorem 5.3 valid as a result conditional on [DP26, Lemma 10] only); Theorem 4.6 and the other proofs (§§2–3, 6–8)
+  checked line by line; both scripts rerun single-threaded with byte-identical output; own 2×2 code (`code_audit2/`) confirms Lemma 5.2 (worst
+  [W]/N = 2.58 against the bound 160) and the identities of Steps 2–3 of Theorem 5.3; clean build, current PDF, exact metadata, author line and
+  acknowledgment; every locator and quotation checked, including TV (read in full — the "not rechecked" note on TV is now obsolete).
+  Required R1 (line 114): "[W_N] ≤ 3.9N" needs "for N ≥ 400" (false for N = 2: [W_2] = 10.09). Optional O1–O9 (main one O1:
+  Λ_N ≥ N^{3/2}/3, which doubles the constant 0.0215). To be applied together with audit 1's requests.

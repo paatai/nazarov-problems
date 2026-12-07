@@ -183,7 +183,7 @@ In summary, the known counterexamples concern individual operators tested on the
 
 \subsection{Method and organization}
 
-Section~\ref{s:prelim} fixes conventions and states the cited results. Section~\ref{s:identities} contains exact identities for disbalanced Haar functions and a four-term splitting of $T^{\cA}_\sigma(fw)$, and Section~\ref{s:lemmas} contains the analytic lemmas. Section~\ref{s:B} proves that the two copied lists coincide (Theorem~\ref{t:B}), and Section~\ref{s:C} proves Theorem~\ref{t:C}. Sections~\ref{s:M1} and~\ref{s:M2} prove Theorem~\ref{t:M}. Both parts rest on a maximal testing condition, $\int_J(M_Jv)^{p'}w\le\Lambda^{p'}v(J)$, which follows from the Doob decomposition of the martingale $I\mapsto\avg{v}_I$ under the probability measure $w\,dx/w(J)$ (Lemma~\ref{l:maxtest}). Part~(i) then follows from a Sawyer-type theorem for a maximal operator and an $L^{p/2}$-duality argument. Part~(ii) follows from a Carleson estimate obtained with the potential $\avg{v}_I^{1+2/p}\avg{w}_I^{2-2/p}$ and a bootstrap argument. Section~\ref{s:main} assembles the proof of Theorem~\ref{t:main}, and Section~\ref{s:remarks} contains remarks and open problems.
+Section~\ref{s:prelim} fixes conventions and states the cited results. Section~\ref{s:identities} contains exact identities for disbalanced Haar functions and a four-term splitting of $T^{\cA}_\sigma(fw)$, and Section~\ref{s:lemmas} contains the analytic lemmas. Section~\ref{s:B} proves that the two copied lists coincide (Theorem~\ref{t:B}), and Section~\ref{s:C} proves Theorem~\ref{t:C}. Sections~\ref{s:M1} and~\ref{s:M2} prove Theorem~\ref{t:M}. Both parts rest on a maximal testing condition, $\int_J(M_Jv)^{p'}w\le\Lambda^{p'}v(J)$, which follows from the Doob decomposition of the martingale $I\mapsto\avg{v}_I$ under the probability measure $w\,dx/w(J)$ (Lemma~\ref{l:maxtest}). Part~(i) then follows from a Sawyer-type theorem for a maximal operator and an $L^{p/2}$-duality argument. Part~(ii) follows from a Carleson estimate obtained with the potential $\avg{v}_I^{1+2/p}\avg{w}_I^{2-2/p}$ and a bootstrap argument. Section~\ref{s:main} assembles the proof of Theorem~\ref{t:main}, and Section~\ref{s:remarks} contains remarks and open problems. Theorem, lemma and section numbers of \cite{LT,Tr,Vu16,Vu17} refer to their arXiv versions.
 
 \section{Conventions and cited results}\label{s:prelim}
 
@@ -402,7 +402,7 @@ In particular $\|\Sigma_4\|_{L^p(v)}\le\frac14K_0\|f\|_{L^p(w)}$ in Lemma~\ref{l
 \begin{proof}
 (a) Apply Theorem~\ref{t:Treil} with $t=p$, $\mu=w\,dx$, $\nu=v\,dx$ and $\alpha_I=|r^v_Ir^w_I|/|I|$. Then $\alpha_Iw(I)=|r^v_Ir^w_I|\avg{w}_I$ and $\alpha_Iv(I)=|r^v_Ir^w_I|\avg{v}_I$, so the testing conditions are \eqref{B4} and \eqref{B5}, and $C_2\le\max(C_{B4}^{1/p},C_{B5}^{1/p'})$. The dual form of $C_1$ applied to $F=|f|$ gives the claim, since $\sum_I\alpha_I(\int_I|f|w)\chi_I=\sum_I|r^v_Ir^w_I|\avg{|f|w}_I\chi_I$; and $|\Sigma_4|\le\frac14\sum|r^v_Ir^w_I|\avg{|f|w}_I\chi_I$.
 
-(b) By the Cauchy--Schwarz inequality $(\avg{f}^w_I)^2\le\avg{f^2}^w_I=\avg{f^2w}_I/\avg{w}_I$. Hence the square of the integrand is at most $\sum_I\tau_I\avg{f^2w}_I\chi_I$, where $\tau_I=|\Delta_Iw|^2/\avg{w}_I$. Apply Theorem~\ref{t:Treil} with $t=p/2$, $\mu=w\,dx$, $\nu=v\,dx$ and $\alpha_I=\tau_I/|I|$. Then $\alpha_Iw(I)=|\Delta_Iw|^2$, so the first testing condition is \eqref{B2} and holds with $C_2^{p/2}=C_{B2}$. Also $\alpha_Iv(I)=|\Delta_Iw|^2\avg{v}_I/\avg{w}_I$, and since $(p/2)'=s$, the second testing condition is \eqref{LT} with $C_2^s=4^s\CLT$. So $C_2\le\max(C_{B2}^{2/p},4\CLT^{1/s})$. The dual form of $C_1$ with $F=f^2$ gives $\|\sum_I\tau_I\avg{f^2w}_I\chi_I\|_{L^{p/2}(v)}\le\CTr(p/2)C_2\|f\|^2_{L^p(w)}$; take square roots and use $1/s=(p-2)/p$.
+(b) By the Cauchy--Schwarz inequality $(\avg{f}^w_I)^2\le\avg{f^2}^w_I=\avg{f^2w}_I/\avg{w}_I$. Hence $\sum_I|\Delta_Iw|^2(\avg{f}^w_I)^2\chi_I\le\sum_I\tau_I\avg{f^2w}_I\chi_I$, where $\tau_I=|\Delta_Iw|^2/\avg{w}_I$. Apply Theorem~\ref{t:Treil} with $t=p/2$, $\mu=w\,dx$, $\nu=v\,dx$ and $\alpha_I=\tau_I/|I|$. Then $\alpha_Iw(I)=|\Delta_Iw|^2$, so the first testing condition is \eqref{B2} and holds with $C_2^{p/2}=C_{B2}$. Also $\alpha_Iv(I)=|\Delta_Iw|^2\avg{v}_I/\avg{w}_I$, and since $(p/2)'=s$, the second testing condition is \eqref{LT} with $C_2^s=4^s\CLT$. So $C_2\le\max(C_{B2}^{2/p},4\CLT^{1/s})$. The dual form of $C_1$ with $F=f^2$ gives $\|\sum_I\tau_I\avg{f^2w}_I\chi_I\|_{L^{p/2}(v)}\le\CTr(p/2)C_2\|f\|^2_{L^p(w)}$; take square roots and use $1/s=(p-2)/p$.
 \end{proof}
 
 \section{The two copied lists coincide}\label{s:B}
@@ -524,7 +524,7 @@ because $(p-2)s/p=1$. Let $\cA\uparrow\cD(J)$: $\CLT\le4^{-s}(sK_2^2\NN^2)^s$, i
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t:C}]
-For $p>2$ the upper bound is Proposition~\ref{p:Cupper}, since $K_{\rm par}\le\CTr(p/2)^{1/2}(C_{B2}^{1/p}+2\CLT^{(p-2)/(2p)})$ and $K_0\le\CTr(p)(C_{B4}^{1/p}+C_{B5}^{1/p'})$. The lower bound is Proposition~\ref{p:Clower} with Theorem~\ref{t:B}. For $1<p<2$ apply the case $p'>2$ to the swapped problem $(w,v,p')$ (Lemma~\ref{l:swap}): its quadratic constant is $[v,w]_{p',p'}$, its adjoint testing constant is $\CLT^\sharp$, and its constants $C_{B2},C_{B3},C_{B4},C_{B5}$ are $C_{B3},C_{B2},C_{B5},C_{B4}$, raised to the appropriate powers.
+For $p>2$ the upper bound is Proposition~\ref{p:Cupper}, since $K_{\rm par}\le\CTr(p/2)^{1/2}(C_{B2}^{1/p}+2\CLT^{(p-2)/(2p)})$ and $K_0\le\CTr(p)(C_{B4}^{1/p}+C_{B5}^{1/p'})$. The lower bound is Proposition~\ref{p:Clower} with Theorem~\ref{t:B}. For $1<p<2$ apply the case $p'>2$ to the swapped problem $(w,v,p')$ (Lemma~\ref{l:swap}): its quadratic constant is $[v,w]_{p',p'}$ and its adjoint testing constant is $\CLT^\sharp$. Its constants $C_{B2},C_{B3},C_{B4},C_{B5}$ are our $C_{B3},C_{B2},C_{B5},C_{B4}$, so its terms $C_{B2}^{1/p'}$, $C_{B3}^{1/p}$, $C_{B4}^{1/p'}$, $C_{B5}^{1/p}$ are our $C_{B3}^{1/p'}$, $C_{B2}^{1/p}$, $C_{B5}^{1/p'}$, $C_{B4}^{1/p}$. Finally $\NN_p(v,w)=\NN_{p'}(w,v)$.
 \end{proof}
 
 \begin{remark}
@@ -547,11 +547,11 @@ Fix $J$ and write $V_I=\avg{v}_I$, $W_I=\avg{w}_I$. On $J$ consider the probabil
 \[
 \E[X_{n+1}-X_n\,|\,\cF_n]=\tfrac12\Delta_Iv\cdot\big(P(I_-|I)-P(I_+|I)\big)=\tfrac14\Delta_Iv\;r^w_I=\tfrac14V_I\,r^v_Ir^w_I .
 \]
-Let $A_n$ be the sum of the drifts up to time $n$ and $M_n=X_n-X_0-A_n$, a martingale with $M_0=0$. On $I$ its increment is $\frac12\Delta_Iv(1-\frac12r^w_I)$ on $I_-$ and $-\frac12\Delta_Iv(1+\frac12r^w_I)$ on $I_+$; since $|r^w_I|<2$, its modulus is at most $|\Delta_Iv|\chi_I$. Therefore, pointwise on $J$,
+Let $Y_n=\sum_{k<n}\E[X_{k+1}-X_k\,|\,\cF_k]$ be the sum of the drifts up to time $n$, and let $Z_n=X_n-X_0-Y_n$, a martingale with $Z_0=0$. On $I\in\cD_n(J)$ its increment $Z_{n+1}-Z_n$ equals $\frac12\Delta_Iv(1-\frac12r^w_I)$ on $I_-$ and $-\frac12\Delta_Iv(1+\frac12r^w_I)$ on $I_+$; since $|r^w_I|<2$, its modulus is at most $|\Delta_Iv|\chi_I$. Therefore, pointwise on $J$,
 \[
-M_Jv\le V_J+\tfrac14\sum_{I\in\cD(J)}|r^v_Ir^w_I|V_I\chi_I+\sup_n|M_n|,\qquad S(M)\le\Big(\sum_{I\in\cD(J)}|\Delta_Iv|^2\chi_I\Big)^{1/2}.
+M_Jv\le V_J+\tfrac14\sum_{I\in\cD(J)}|r^v_Ir^w_I|V_I\chi_I+\sup_n|Z_n|,\qquad \Big(\sum_n|Z_{n+1}-Z_n|^2\Big)^{1/2}\le\Big(\sum_{I\in\cD(J)}|\Delta_Iv|^2\chi_I\Big)^{1/2}.
 \]
-Take $L^{p'}(P)$ norms and put $\rho=(v(J)/w(J))^{1/p'}$. First, $V_J^{p'}w(J)/v(J)=V_J^{p'-1}W_J=(V_JW_J^{p-1})^{p'-1}\le C_{B1}^{p'-1}$, so $V_J\le C_{B1}^{1/p}\rho$. Next, \eqref{B5} bounds the norm of the drift term by $\frac14C_{B5}^{1/p'}\rho$. Finally, Doob's inequality (constant $p$) and \eqref{Bu} (constant $\beta_{p'}=\beta_p$) at the exponent $p'$, together with \eqref{B3} and monotone convergence, bound the norm of $\sup_n|M_n|$ by $p\beta_pC_{B3}^{1/p'}\rho$. By Minkowski's inequality $\|M_Jv\|_{L^{p'}(P)}\le\Lambda_p\rho$, which is \eqref{e:MS} with constant $\Lambda_p^{p'}$.
+Take $L^{p'}(P)$ norms and put $\rho=(v(J)/w(J))^{1/p'}$. First, $V_J^{p'}w(J)/v(J)=V_J^{p'-1}W_J=(V_JW_J^{p-1})^{p'-1}\le C_{B1}^{p'-1}$, so $V_J\le C_{B1}^{1/p}\rho$. Next, \eqref{B5} bounds the norm of the drift term by $\frac14C_{B5}^{1/p'}\rho$. Finally, for each $N$, Doob's inequality (constant $(p')'=p$) and \eqref{Bu} (constant $\beta_{p'}=\beta_p$) at the exponent $p'$, applied to $(Z_n)_{n\le N}$, together with \eqref{B3}, bound the norm of $\max_{n\le N}|Z_n|$ by $p\beta_pC_{B3}^{1/p'}\rho$; let $N\to\infty$ (monotone convergence). By Minkowski's inequality $\|M_Jv\|_{L^{p'}(P)}\le\Lambda_p\rho$, which is \eqref{e:MS} with constant $\Lambda_p^{p'}$.
 \end{proof}
 
 \begin{lemma}[Finite Carleson embedding]\label{l:carleson}
@@ -634,7 +634,7 @@ because each product is at most $2^{\alpha-1}2^{\beta-1}=2$. Thus $F(x,y)-F(x,0)
 \begin{lemma}[A Carleson estimate]\label{l:carlesonPhi}
 For every $J\in\cD$,
 \[
-\sum_{I\in\cD(J)}(r^w_I)^2\,\Phi_I\,|I|\le K\,v(J),\qquad K=\frac4{c_1}C_{B1}^{2/p}+\frac{c_2}{c_1}\,C_{B1}^{\frac{p-2}{p(p-1)}}\,C_{B5}^{1/p'}\,\CMS^{1/p}.
+\sum_{I\in\cD(J)}(r^w_I)^2\,\Phi_I\,|I|\le K_\Phi\,v(J),\qquad K_\Phi=\frac4{c_1}C_{B1}^{2/p}+\frac{c_2}{c_1}\,C_{B1}^{\frac{p-2}{p(p-1)}}\,C_{B5}^{1/p'}\,\CMS^{1/p}.
 \]
 \end{lemma}
 
@@ -651,7 +651,7 @@ where we used $(p'-1)p=p'$. Therefore $\frac{c_1}4\sum(r^w_I)^2\Phi_I|I|\le\big(
 \end{proof}
 
 \begin{lemma}[Bootstrap]\label{l:bootstrap}
-$\CLT\le\big(\frac s4K\big)^s$, with $K$ as in Lemma~\ref{l:carlesonPhi}.
+$\CLT\le\big(\frac s4K_\Phi\big)^s$, with $K_\Phi$ as in Lemma~\ref{l:carlesonPhi}.
 \end{lemma}
 
 \begin{proof}
@@ -663,7 +663,7 @@ Integrating over $I$ against $w$ and applying H\"older's inequality on each $K$,
 \[
 X(I)\le s\sum_{K\in\mathcal T,\,K\subseteq I}\gamma_K\,X(K)^{1/s'}w(K)^{1/s}\le s\,\Theta^{1/s'}\sum_{K\in\mathcal T,\,K\subseteq I}\gamma_K\,v(K)^{2/p}w(K)^{(p-2)/p},
 \]
-where $1/s'=2/p$ and $1/s=(p-2)/p$. Now $\gamma_Kv(K)^{2/p}w(K)^{(p-2)/p}=\frac14(r^w_K)^2V_K^{1+2/p}W_K^{2-2/p}|K|=\frac14(r^w_K)^2\Phi_K|K|$. By Lemma~\ref{l:carlesonPhi}, $X(I)\le\frac s4K\,\Theta^{1/s'}v(I)$, so $\Theta\le\frac s4K\Theta^{1/s'}$ and $\Theta\le(\frac s4K)^s$. Let $N\to\infty$ (monotone convergence).
+where $1/s'=2/p$ and $1/s=(p-2)/p$. Now $\gamma_Kv(K)^{2/p}w(K)^{(p-2)/p}=\frac14(r^w_K)^2V_K^{1+2/p}W_K^{2-2/p}|K|=\frac14(r^w_K)^2\Phi_K|K|$. By Lemma~\ref{l:carlesonPhi} applied to $I$ (the sum over $K\in\mathcal T$, $K\subseteq I$, is part of the sum over $\cD(I)$), $X(I)\le\frac s4K_\Phi\,\Theta^{1/s'}v(I)$. Taking the maximum over $I$ gives $\Theta\le\frac s4K_\Phi\Theta^{1/s'}$, and since $1-1/s'=1/s$, $\Theta\le(\frac s4K_\Phi)^s$. In particular $\int_{J_0}(\sum_{K\in\mathcal T}\gamma_K\chi_K)^sw\le(\frac s4K_\Phi)^sv(J_0)$. Let $N\to\infty$ (monotone convergence).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t:M}(ii)]
@@ -710,14 +710,14 @@ With Theorem~\ref{t:main} this gives $\NN^a\le C(p)\frac Cc\big((C^a_{A1})^{1/p}
 \end{remark}
 
 \begin{remark}[Which conditions are used where]
-In the proof of the upper bound, \eqref{B2} and \eqref{B4} enter only through Lemma~\ref{l:posops}. The quadratic $A_p$ condition and \eqref{LT} are controlled by \eqref{B1}, \eqref{B3} and \eqref{B5} alone (Theorem~\ref{t:M}). The constants we obtain grow as $p\downarrow2$: $\gamma_p$ is of order $(p-2)^{-1}$, and $\CTr(p/2)$ blows up as $p/2\downarrow1$. At $p=2$, however, the theorem holds with a different argument (Section~\ref{s:main}).
+For $p>2$, in the proof of the upper bound, \eqref{B2} and \eqref{B4} enter only through Lemma~\ref{l:posops}. The quadratic $A_p$ condition and \eqref{LT} are controlled by \eqref{B1}, \eqref{B3} and \eqref{B5} alone (Theorem~\ref{t:M}). The constant $C(p)$ that our proof gives for $p>2$ is unbounded as $p\downarrow2$, because $\gamma_p$ is of order $(p-2)^{-1}$; at $p=2$ the bound of Section~\ref{s:main} is obtained without \eqref{LT}. We do not know whether this growth is necessary; see the first question below.
 \end{remark}
 
 We close with some questions that our methods leave open.
 
 \begin{enumerate}
 \item \emph{Constants.} Is $C(p)/c(p)$ bounded on compact subsets of $(1,\infty)$, in particular near $p=2$? What is the sharp dependence of $\NN$ on $\cK$ as $p\to1$ or $p\to\infty$?
-\item \emph{General sequences $a$.} Does the $L^p$ Sawyer-type theorem hold for the families $\{T_0(\sigma a)\}_\sigma$ of \cite{NTV99} for every positive sequence $a$, or does it fail for some $a$ that is not bounded above and below (for instance, for the sign families of Haar multipliers supported on a sparse set of scales)? The maximal testing argument of Lemma~\ref{l:maxtest} uses all dyadic scales.
+\item \emph{General sequences $a$.} Does the $L^p$ Sawyer-type theorem hold for the families $\{T_0(\sigma a)\}_\sigma$ of \cite{NTV99} for every positive sequence $a$, or does it fail for some $a$ that is not bounded above and below? A related test case is the family of operators $\sum_{I\in\mathcal S}\sigma_I(\cdot,h_I)h_I$ for a fixed infinite set $\mathcal S\subset\cD$, which corresponds to $a=\chi_{\mathcal S}$. Our proof of Lemma~\ref{l:maxtest} uses the conditions at all dyadic scales.
 \item \emph{Other operator families.} Do analogous finite lists characterize uniform two-weight $L^p$ bounds for sign families of dyadic shifts of higher complexity, for families of Haar multipliers in higher dimensions, or for the families generated by other martingale transforms?
 \item \emph{Individual multipliers.} For a single Haar multiplier $T_\lambda$ and $p\neq2$, scalar testing does not suffice (Nazarov's example, as reported in \cite{Vu16}). Is there a finite list of simple real-variable conditions, in the spirit of $(b_p)$, that characterizes the two-weight $L^p$ bound for $T_\lambda$?
 \item \emph{Independence.} Are the conditions \eqref{B1}--\eqref{B5} independent for $p\neq2$? Is \eqref{B5} needed in Theorem~\ref{t:M}, i.e.\ do \eqref{B1} and \eqref{B3} alone imply $\qA<\infty$ and $\CLT<\infty$ when $p>2$?
@@ -738,7 +738,7 @@ D.~L. Burkholder, \emph{Martingale transforms}, Ann. Math. Statist. \textbf{37} 
 D.~L. Burkholder, \emph{Sharp inequalities for martingales and stochastic integrals}, Ast\'erisque \textbf{157--158} (1988), 75--94.
 
 \bibitem[CS]{CS}
-M.~Cotlar and C.~Sadosky, \emph{On some $L^p$ version of the Helson--Szeg\H{o} theorem}, in: Conference on Harmonic Analysis in honor of Antoni Zygmund (Chicago, 1981), Vol.~1, Wadsworth Math. Ser., Wadsworth, Belmont, CA, 1983, 306--317.
+M.~Cotlar and C.~Sadosky, \emph{On some $L^p$ versions of the Helson--Szeg\H{o} theorem}, in: Conference on Harmonic Analysis in Honor of Antoni Zygmund, Vol.~I, II (Chicago, 1981), Wadsworth Math. Ser., Wadsworth, Belmont, CA, 1983, 306--317.
 
 \bibitem[Do]{Do}
 J.~L. Doob, \emph{Stochastic Processes}, Wiley, New York, 1953.
@@ -750,7 +750,7 @@ L.~E. Dubins, \emph{Rises and upcrossings of nonnegative martingales}, Illinois 
 U.~Haagerup, \emph{The best constants in the Khintchine inequality}, Studia Math. \textbf{70} (1981), no.~3, 231--283.
 
 \bibitem[H\"a]{Ha}
-T.~S. H\"anninen, \emph{Two weight inequality for vector-valued positive dyadic operators by parallel stopping cubes}, Israel J. Math. \textbf{219} (2017), no.~1, 71--114; arXiv:1404.6933.
+T.~S. H\"anninen, \emph{Two-weight inequality for operator-valued positive dyadic operators by parallel stopping cubes}, Israel J. Math. \textbf{219} (2017), no.~1, 71--114; arXiv:1404.6933.
 
 \bibitem[HV]{HV}
 T.~Hyt\"onen and E.~Vuorinen, \emph{A two-weight inequality between $L^p(\ell^2)$ and $L^p$}, Mathematika \textbf{64} (2018), no.~1, 284--302; arXiv:1608.07199.
@@ -759,7 +759,7 @@ T.~Hyt\"onen and E.~Vuorinen, \emph{A two-weight inequality between $L^p(\ell^2)
 M.~T. Lacey, E.~T. Sawyer and I.~Uriarte-Tuero, \emph{Two weight inequalities for discrete positive operators}, preprint (2009), arXiv:0911.3437.
 
 \bibitem[LT]{LT}
-J.~Lai and S.~Treil, \emph{Two weight $L^p$ estimates for paraproducts in non-homogeneous settings}, preprint (2015), arXiv:1507.05570.
+J.~Lai and S.~Treil, \emph{Two weight $L^p$ estimates for paraproducts in non-homogeneous settings}, J. Funct. Anal. \textbf{275} (2018), no.~1, 45--72; arXiv:1507.05570.
 
 \bibitem[NTV97]{NTV97}
 F.~Nazarov, S.~Treil and A.~Volberg, \emph{The Bellman functions and two weight inequalities for Haar multipliers}, preprint (1997), arXiv:math/9711209.
