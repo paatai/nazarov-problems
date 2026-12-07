@@ -314,4 +314,5 @@ Sixteen items.
 - Current files: `main.tex` md5 3b58a010742559d56d0dedf921ae073e, `main.pdf` md5 b560789ec3dea1aceb927255ee82b9ac (29 pp.); `code/example_o.py`, `code/example_o.txt`
   (unchanged output), `code/lemma_q.py`, `code/lemma_q.txt` (new).
 
-**Version 2 written; awaiting the version-2 paper audits.**
+**Version 2 written; version-2 paper audits running (auditor 1 bc-97987381…, auditor 2 bc-37e3fb48…; full audits incl. all new
+beyond-the-list items).**

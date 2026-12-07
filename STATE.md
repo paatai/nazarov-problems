@@ -24,7 +24,8 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 - gef-deviations (N078): writer running (bc-e2ab5811…).
 - centers-mean-width (N121): writer running (bc-7fbca10b…).
 - polymer-tails (N216): writer running (bc-9d6107cd…).
-- lattice-lebesgue (N223): version 1 audited (round-1 re-reviews: R5 Example O not open; RR1 fixed); version 2 being written (bc-9a7fa86f…), then version-2 audits.
+- lattice-lebesgue (N223): version 2 written (29 pp.; Example O via Travaglini; localization, multiscale, open-case structure; 24 new
+  beyond-the-list items); version-2 paper audits running (auditor 1 bc-97987381…, auditor 2 bc-37e3fb48…).
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -127,7 +128,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Constructor B (08:36 PT) VERIFIED (09:18 PT; hostile B + blind C + blind D, with fixes): localization (clean corners, convex caps;
   Example O satisfies the conjecture — in substance Travaglini 1993; piecewise-C² sets — curved case known, LRZ 1996), multiscale perturbation
   theorem (sparse protrusions, lines, wedges), counterexample structure, quasi-periodic dithering (cubic α). N223 sheet/yaml corrected (Example O
-  no longer called open). Paper version 2 being written (bc-9a7fa86f…), then version-2 audits.
+  no longer called open). Paper version 2 written (29 pp.); version-2 paper audits running.
 - rough-burgers (P046-Q3 / N170, uniqueness of L^p-data solutions of the critical fractal Burgers equation): **N170 SOLVED** (06:49 PT;
   all claims VERIFIED by hostile A, B and blind A, B): answer NO — V(x) = (2/π) log cot(πx/2), ½V² + H̃V = ½, an unbounded stationary
   distributional solution in every L^p, versus S(·)V (bounded for t > 0): non-uniqueness in C([0,T]; L^p) for every p; also L² stationary

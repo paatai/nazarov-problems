@@ -353,7 +353,294 @@ Suppose that $\la e^{\beta'\xi}\ra<\infty$ for all $\beta'\ge0$, as in \cite{JL2
 We do not know the reasoning behind the prediction (L). One way to arrive at the exponent $1+d/2$ is to make the weights favourable in a space-time region of diffusive shape, of duration of order $u$ and width of order $\sqrt u$, which contains of order $u^{1+d/2}$ sites. The proof of Proposition~\ref{prop:left} shows that a favourable tube of bounded width suffices: confinement to the box $K_r$ costs the rate $-\ln\rho_r\le\kappa/2$ per step, and the favourable weights pay for it.
 \end{remark}
 
-%%UPPER%%
+\section{The upper bound}\label{sec:upper}
+
+Throughout this section $d\ge3$, $\xi$ is bounded and non-degenerate, $a<b$ are its essential infimum and supremum, $D$ and $D'$ are as in \eqref{eq:wbounds}, $H=D+\ln(2d)$, and $\alpha_d\lambda<1$. Changing $\xi$ on a null set, we may assume $a\le\xi(x,t)\le b$ for all $(x,t)$.
+
+\begin{theorem}\label{thm:upper}
+Under these assumptions there are $c_D,u_D>0$, depending only on $d$, $\beta$ and the law of $\xi$ and given in \eqref{eq:uD}, such that for all $u\ge u_D$
+\[
+Q(Z^N<e^{-u})\le2\exp(-c_Du^{1+d})\quad\text{for every }N\ge0,\qquad\text{and}\qquad Q(\Phi>u)\le2\exp(-c_Du^{1+d}).
+\]
+\end{theorem}
+
+Fix $u$. We construct a path measure $\Pi$ that does not depend on the environment and satisfies $Z^N\ge e^{-D-u/2}\Fb_N$, where $\Fb_N$ is the partition function of the environment after time $n\asymp u$ under $\Pi$ (Lemma~\ref{lem:spread}). Lemma~\ref{lem:T} is applied to the convex function $\ln\Fb_N$. Its hypotheses are verified with second moments, which the replica formula expresses through the collision number of two independent paths drawn from $\Pi$ (Lemma~\ref{lem:D2} and Corollary~\ref{cor:D3}).
+
+\subsection{Parameters}\label{sec:params}
+The following quantities depend only on $d$, $\beta$ and the law of $\xi$:
+\begin{gather*}
+\eta_0=\min\Bigl\{\frac12,\Bigl(\frac{1-\lambda\alpha_d}{2(1+\lambda)}\Bigr)^{1/2}\Bigr\},\qquad \vartheta=\frac{\alpha_d+\eta_0^2}{1-\eta_0^2},\qquad \varrho=\lambda\vartheta,\\
+M_1=\frac{\lambda}{1-\varrho},\qquad M_2=\frac{1+\lambda}{(1-\varrho)^2},\qquad \vb=\min\Bigl\{\frac{3H(d-2)}{4d(d+2)},\frac{\eta_0}{d}\Bigr\}.
+\end{gather*}
+Since $(1+\lambda)\eta_0^2\le(1-\lambda\alpha_d)/2$,
+\begin{equation}\label{eq:rho}
+1-\varrho=\frac{1-\lambda\alpha_d-(1+\lambda)\eta_0^2}{1-\eta_0^2}\ge\frac{1-\lambda\alpha_d}2>0,
+\end{equation}
+so $M_1,M_2<\infty$. Moreover $d\vb\le\eta_0\le\frac12$; in particular $\vb\le\frac16$.
+
+The following quantities depend only on $d$; here $C_d$ and $C'_d$ are the constants of Lemma~\ref{lem:walk}, $\bB$ is the closed Euclidean unit ball of $\R^d$ and $|\bB|$ its volume:
+\[
+C_1=(1+2d)\,2^{d/2}C'_d,\qquad C_2=\frac{(64\pi d)^{d/2}}{|\bB|}\,C_1,\qquad C_3=2\cdot d!+\frac{2d}{d-2}\,6^dC_2+\Bigl(2+\frac{2C_d}{d-2}\Bigr)(2C_2)^{1-2/d}+1,
+\]
+and $n_2\ge6$ is an integer such that for all $n\ge n_2$
+\begin{equation}\label{eq:n2}
+5e^{-n/4}\le n^{1-d},\qquad e^{-n/4}\le C_2\,n^{-d(d-1)/(d-2)},\qquad 2C_2\,n^{-d(d-1)/(d-2)}\le1 .
+\end{equation}
+Let $n_3\ge1$ be an integer with $16M_1C_3\le\vb\,n_3^{d-1}$, let $n_D=\max\{n_2,n_3\}$, and
+\begin{equation}\label{eq:uD}
+u_D=\max\Bigl\{\frac{256d^2(d+2)}{H(d-2)},\ 4(D+\ln4),\ 8H,\ 4H(n_D+1)\Bigr\},\qquad c_D=\frac{\vb}{4096\,\beta^2M_2C_3(b-a)^2(8H)^{d-1}} .
+\end{equation}
+Finally, for $u\ge u_D$ we put
+\[
+n=\Bigl\lfloor\frac u{4H}\Bigr\rfloor,\qquad s_*=\frac n\vb,\qquad v_s=\vb\Bigl(1+\frac s{s_*}\Bigr)^{-d/(d+2)}\ (s\ge1),\qquad R(s)=\sum_{r=1}^sv_r,
+\]
+\[
+\Sigma_2=\sum_{s\ge1}v_s^2,\qquad \Gamma=\frac{2d}3\Sigma_2+4d\,\Sigma_2^{1/2},\qquad S=\Bigl\lceil6^{(d+2)/2}s_*\,n^{(d+2)/(2(d-2))}\Bigr\rceil .
+\]
+For $u\ge u_D$ we have $u/(4H)\ge n_D+1$ and $u/(4H)\ge2$, hence $n\ge n_D\ge6$ and $n\ge u/(4H)-1\ge u/(8H)$. Since $x\mapsto\vb^2(1+x/s_*)^{-2d/(d+2)}$ is decreasing and $2d/(d+2)>1$,
+\begin{equation}\label{eq:Sigma2}
+\Sigma_2\le\int_0^\infty\vb^2\Bigl(1+\frac x{s_*}\Bigr)^{-2d/(d+2)}dx=\frac{d+2}{d-2}\,\vb^2s_*=\frac{d+2}{d-2}\,\vb\,n .
+\end{equation}
+
+\subsection{Drifted walks and the change of measure}
+For $\eps\in[-1,1]^d$ let $\mu_\eps$ be the probability measure on $\{\pm e_1,\dots,\pm e_d\}$ with $\mu_\eps(\pm e_i)=(1\pm\eps_i)/(2d)$. Its mean is $\eps/d$, and $\mu_0$ is the step distribution of the simple random walk. For $\omega\in\bB$ (so $|\omega_i|\le1$) and $0\le v\le1/(2d)$,
+\begin{equation}\label{eq:mixture}
+\mu_{dv\omega}=(1-dv)\,\mu_0+dv\,\mu_\omega .
+\end{equation}
+For $y\in\Z^d$ and $\omega\in\bB$, let $P^\omega_{y,n}$ be the law of the walk $(\gamma_j)_{j\ge n}$ with $\gamma_n=y$ and independent increments, where $\gamma_{n+s}-\gamma_{n+s-1}$ has law $\mu_{dv_s\omega}$ for $1\le s\le S$ and law $\mu_0$ for $s>S$; this is well defined because $dv_s\le d\vb\le\frac12$. The increment at time $n+s\le n+S$ has mean $v_s\omega$. Let $\nu_n$ be the uniform distribution on the set $\Lambda_n$ of Lemma~\ref{lem:walk}(iv), and let $\tilde\Pi$ be the law of $\gamma$ when $y$ has law $\nu_n$, $\omega$ is uniform on $\bB$ and independent of $y$, and given $(y,\omega)$ the path $\gamma$ has law $P^\omega_{y,n}$:
+\[
+\tilde\Pi(A)=\frac1{|\bB|}\int_\bB\sum_y\nu_n(y)\,P^\omega_{y,n}(A)\,d\omega .
+\]
+
+\begin{lemma}[Spreading and change of measure]\label{lem:spread}
+Let $u\ge u_D$. For $\omega\in\bB$ and $1\le s\le S$ let $\ell_s=\ln\bigl(2d\,\mu_{dv_s\omega}(\gamma_{n+s}-\gamma_{n+s-1})\bigr)$, let
+\[
+G_\omega=\Bigl\{\sum_{s=1}^S\bigl(\ell_s-E^\omega_{y,n}[\ell_s]\bigr)\le4d\,\Sigma_2^{1/2}\Bigr\}
+\]
+(the expectations do not depend on $y$), and let $\Pi(A)=|\bB|^{-1}\int_\bB\sum_y\nu_n(y)P^\omega_{y,n}(A\cap G_\omega)\,d\omega$. Then $\Pi\le\tilde\Pi$, $\frac34\le\Pi(1)\le1$, and for every $N>n$
+\begin{equation}\label{eq:comparison}
+Z^N\ge e^{-D-u/2}\,\Fb_N,\qquad \Fb_N=E_\Pi\Bigl[\prod_{j=n+1}^Nw(\gamma_j,j)\Bigr].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a path event $A$ that depends on finitely many increments, $\omega\mapsto P^\omega_{y,n}(A\cap G_\omega)$ is a finite sum of products of affine functions of $\omega$ and indicators of Borel sets of $\omega$; by a monotone class argument $\Pi$ is a well-defined measure, and $\Pi\le\tilde\Pi$ is clear.
+
+\emph{Spreading.} By \eqref{eq:wbounds} and Lemma~\ref{lem:walk}(iv), for $y\in\Lambda_n$ we have $Z^{y,n}\ge e^{-D(n+1)}q^y_n\ge e^{-D(n+1)}(2d)^{-n}=e^{-D-Hn}$. Hence, by Lemma~\ref{lem:markov} and $|\Lambda_n|\ge1$,
+\begin{equation}\label{eq:spread}
+Z^N\ge e^{-D-Hn}\sum_{y\in\Lambda_n}Y_N(y,n)\ge e^{-D-Hn}\sum_y\nu_n(y)\,Y_N(y,n).
+\end{equation}
+
+\emph{Relative entropy.} Fix $y$ and $\omega$. Under $P^\omega_{y,n}$ the variables $\ell_1,\dots,\ell_S$ are independent, being functions of independent increments. If the increment at time $n+s$ is $\pm e_i$, then $\ell_s=\ln(1\pm x_i)$ with $x_i=dv_s\omega_i\in[-\frac12,\frac12]$. Hence $E^\omega_{y,n}[\ell_s]=\frac1{2d}\sum_ig(x_i)$ with $g(x)=(1+x)\ln(1+x)+(1-x)\ln(1-x)$. Since $g(0)=g'(0)=0$ and $g''(x)=2/(1-x^2)\le\frac83$ for $|x|\le\frac12$, we have $g(x)\le\frac43x^2$, and therefore $E^\omega_{y,n}[\ell_s]\le\frac2{3d}\sum_id^2v_s^2\omega_i^2\le\frac{2d}3v_s^2$. Since $|\ln(1+x)|\le2|x|$ for $|x|\le\frac12$, we have $|\ell_s|\le2dv_s$ and $\Var^\omega(\ell_s)\le4d^2v_s^2$. By independence and Chebyshev's inequality, $P^\omega_{y,n}(G_\omega^c)\le4d^2\Sigma_2/(16d^2\Sigma_2)=\frac14$, which gives $\Pi(1)\ge\frac34$. On $G_\omega$ we have $\sum_{s=1}^S\ell_s\le\frac{2d}3\Sigma_2+4d\Sigma_2^{1/2}=\Gamma$.
+
+\emph{Change of measure.} Under $P_{y,n}$ and $P^\omega_{y,n}$ the increments after time $n+S$ have the same law and are independent of the first $S$ increments, and on the first $S$ increments the density of $P_{y,n}$ with respect to $P^\omega_{y,n}$ is $\prod_{s=1}^S(2d\,\mu_{dv_s\omega}(\gamma_{n+s}-\gamma_{n+s-1}))^{-1}=e^{-\sum_{s\le S}\ell_s}$. Hence, for every non-negative measurable function $X$ of the path,
+\[
+E_{y,n}[X]=E^\omega_{y,n}\bigl[X\,e^{-\sum_{s\le S}\ell_s}\bigr]\ge e^{-\Gamma}E^\omega_{y,n}[X;G_\omega].
+\]
+Taking $X=\prod_{j=n+1}^Nw(\gamma_j,j)$ (for any $N>n$, larger or smaller than $n+S$) and averaging over $y\sim\nu_n$ and $\omega$ uniform on $\bB$, we get $\sum_y\nu_n(y)Y_N(y,n)\ge e^{-\Gamma}\Fb_N$.
+
+\emph{Budget.} Since $n\le u/(4H)$, we have $Hn\le u/4$. By \eqref{eq:Sigma2} and $\vb\le3H(d-2)/(4d(d+2))$, $\frac{2d}3\Sigma_2\le\frac{2d(d+2)}{3(d-2)}\vb n\le\frac{Hn}2\le\frac u8$. By \eqref{eq:Sigma2}, $\vb\le1$ and $u\ge256d^2(d+2)/(H(d-2))$, $4d\Sigma_2^{1/2}\le4d\bigl(\frac{(d+2)u}{4H(d-2)}\bigr)^{1/2}\le\frac u8$. Hence $Hn+\Gamma\le u/2$, and \eqref{eq:comparison} follows from \eqref{eq:spread} and the previous step.
+\end{proof}
+
+\subsection{Collisions of two drifted walks}
+Let $(y,\omega,\gamma)$ and $(y',\omega',\gamma')$ be independent, each with the law described before Lemma~\ref{lem:spread}: $y\sim\nu_n$, $\omega$ uniform on $\bB$, and $\gamma\sim P^\omega_{y,n}$ given $(y,\omega)$. We write $\bP$ and $\bE$ for their joint law and expectation; thus $(\gamma,\gamma')$ has law $\tilde\Pi\otimes\tilde\Pi$ under $\bP$. Let
+\[
+L=L_{(n,\infty)}(\gamma,\gamma')=\#\{t>n:\gamma_t=\gamma'_t\}.
+\]
+
+\begin{lemma}\label{lem:D2}
+If $u\ge u_D$ (so that $n\ge n_2$), then $\bE[L]\le C_3\,n^{1-d}/\vb$.
+\end{lemma}
+
+\begin{proof}
+(a) \emph{Spreading.} Put $\cS_s=\gamma_{n+s}-y$ and $\cS'_s=\gamma'_{n+s}-y'$. Given $(\omega,\omega')$, the pair $(\cS,\cS')$ is independent of $(y,y')$, because $P^\omega_{y,n}$ is the translate by $y$ of $P^\omega_{0,n}$; and $y,y'$ are independent of $(\omega,\omega')$. Moreover $\bP(y-y'=z)=\sum_x\nu_n(x)\nu_n(x-z)\le\max\nu_n=1/|\Lambda_n|\le2\cdot d!\,n^{-d}$ by Lemma~\ref{lem:walk}(iv). Since $\gamma_{n+s}-\gamma'_{n+s}=(y-y')+(\cS_s-\cS'_s)$, it follows that
+\begin{equation}\label{eq:D2a}
+\bP(\gamma_{n+s}=\gamma'_{n+s})\le\min\Bigl\{2\cdot d!\,n^{-d},\ \sup_z\bP(\cS'_s-\cS_s=z)\Bigr\}.
+\end{equation}
+
+(b) \emph{Local bound for fixed drifts.} Fix $\omega,\omega'$ and $4\le s\le S$. By \eqref{eq:mixture}, the increment of $\gamma$ at time $n+r$, $1\le r\le s$, can be realized as $B_r\eps^0_r+(1-B_r)\eps^\omega_r$, with independent $B_r\sim\mathrm{Bernoulli}(1-dv_r)$, $\eps^0_r\sim\mu_0$ and $\eps^\omega_r\sim\mu_\omega$; similarly for $\gamma'$ with $B'_r$, $\eps'^0_r$, $\eps'^{\omega'}_r$, all independent. Let $N_s=\#\{r\le s:B_r=1\}+\#\{r\le s:B'_r=1\}$ and $U=\sum_{r\le s}(1-B'_r)\eps'^{\omega'}_r-\sum_{r\le s}(1-B_r)\eps^\omega_r$. Given $(B,B',\eps^\omega,\eps'^{\omega'})$, the vector $\cS'_s-\cS_s-U$ is a sum of $N_s$ independent $\mu_0$-distributed steps ($\mu_0$ is symmetric), so $\bP(\cS'_s-\cS_s=z\mid B,B',\eps^\omega,\eps'^{\omega'})=q^{z-U}_{N_s}$. The variable $N_s$ is a sum of $2s$ independent Bernoulli variables with means at least $\frac12$, so $\bP(N_s<s/2)\le e^{-s/4}$ by Hoeffding's inequality. On $\{N_s\ge s/2\}$ we have $2\le N_s\le2s$, and Lemma~\ref{lem:walk}(iii) gives $q^{z-U}_{N_s}\le C'_d2^{d/2}s^{-d/2}\exp(-\|z-U\|_\infty^2/(16s))$. Next, $\bE[U\mid\omega,\omega']=\sum_{r\le s}dv_r(\omega'-\omega)/d=(\omega'-\omega)R(s)$, and each coordinate of $U-\bE[U\mid\omega,\omega']$ is a sum of $2s$ independent centred variables with ranges of length at most $2$, so $\bP(|(U-\bE U)_i|\ge t\mid\omega,\omega')\le2e^{-t^2/(4s)}$. Writing $m=(\omega'-\omega)R(s)$ and distinguishing $\|U-m\|_\infty<\|z-m\|_\infty/2$ (then $\|z-U\|_\infty\ge\|z-m\|_\infty/2$) from the complementary event, we get $\bE[\exp(-\|z-U\|_\infty^2/(16s))\mid\omega,\omega']\le(1+2d)\exp(-\|z-m\|_\infty^2/(64s))$. Altogether,
+\begin{equation}\label{eq:D2b}
+\bP(\cS'_s-\cS_s=z\mid\omega,\omega')\le C_1s^{-d/2}\exp\Bigl(-\frac{\|z-(\omega'-\omega)R(s)\|_\infty^2}{64s}\Bigr)+e^{-s/4}.
+\end{equation}
+
+(c) \emph{Averaging over the drifts.} The density of $\omega'-\omega$ is the convolution of two uniform densities on $\bB$, which is bounded by $1/|\bB|$. Using $\|x\|_\infty^2\ge|x|^2/d$ and the substitution $x\mapsto z-xR$,
+\[
+\bE\Bigl[s^{-d/2}\exp\Bigl(-\frac{\|z-(\omega'-\omega)R\|_\infty^2}{64s}\Bigr)\Bigr]\le\frac{s^{-d/2}}{|\bB|R^d}\int_{\R^d}e^{-|x|^2/(64ds)}\,dx=\frac{(64\pi d)^{d/2}}{|\bB|}R^{-d}.
+\]
+Hence $\sup_z\bP(\cS'_s-\cS_s=z)\le C_2R(s)^{-d}+e^{-s/4}$ for $4\le s\le S$.
+
+(d) \emph{Growth of $R$.} The function $v(x)=\vb(1+x/s_*)^{-d/(d+2)}$ is decreasing on $[0,\infty)$, so $R(s)\ge\int_1^{s+1}v\ge\int_0^sv-\vb$, and $\int_0^sv=\frac{d+2}2\,n\,[(1+s/s_*)^{2/(d+2)}-1]$. For $s\ge s_*$ we have $1+s/s_*\ge2$, and $y^\kappa-1\ge(1-2^{-\kappa})y^\kappa$ for $y\ge2$, $\kappa=2/(d+2)$; moreover $\frac{d+2}2(1-2^{-2/(d+2)})=(1-e^{-\kappa\ln2})/\kappa\ge\ln2-\frac{\kappa(\ln2)^2}2\ge\frac13$, since $\kappa\le\frac25$. Since also $\vb\le1\le n/6$, we get
+\begin{equation}\label{eq:Rgrowth}
+R(s)\ge\frac n3\Bigl(\frac s{s_*}\Bigr)^{2/(d+2)}-\frac n6\ge\frac n6\Bigl(\frac s{s_*}\Bigr)^{2/(d+2)}\qquad(s\ge s_*).
+\end{equation}
+By the choice of $S$, $(S/s_*)^{2/(d+2)}\ge6n^{1/(d-2)}$, so $R(S)\ge n^{(d-1)/(d-2)}$.
+
+(e) \emph{The drift stage.} For $s\le s_*$ we use the first bound in \eqref{eq:D2a}, which gives a total of at most $2\cdot d!\,n^{-d}s_*=2\cdot d!\,n^{1-d}/\vb$. For $s_*<s\le S$ we have $s>s_*\ge n\ge6$, so (c) applies; with $\min\{A,B+C\}\le B+\min\{A,C\}$ and \eqref{eq:Rgrowth},
+\[
+\bP(\gamma_{n+s}=\gamma'_{n+s})\le C_26^dn^{-d}(s/s_*)^{-2d/(d+2)}+e^{-s/4}.
+\]
+Since $2d/(d+2)>1$ and $(s/s_*)^{-2d/(d+2)}\le1$ for $s>s_*$, we have $\sum_{s>s_*}(s/s_*)^{-2d/(d+2)}\le1+\int_{s_*}^\infty(x/s_*)^{-2d/(d+2)}dx=1+\frac{d+2}{d-2}s_*\le\frac{2d}{d-2}s_*$ (as $s_*\ge1$). Also $\sum_{s>s_*}e^{-s/4}\le e^{-s_*/4}/(1-e^{-1/4})\le5e^{-n/4}$. Hence
+\[
+\sum_{s=1}^S\bP(\gamma_{n+s}=\gamma'_{n+s})\le\Bigl(2\cdot d!+\frac{2d}{d-2}6^dC_2\Bigr)\frac{n^{1-d}}\vb+5e^{-n/4}.
+\]
+
+(f) \emph{After the drift stage.} For $t=n+S+r$, $r\ge1$, we have $\gamma_t-\gamma'_t=(\gamma_{n+S}-\gamma'_{n+S})+X_r$, where $X_r$ is a sum of $r$ differences of independent $\mu_0$-steps, independent of $\gamma_{n+S}-\gamma'_{n+S}$ and distributed as $\gamma_{2r}$ under $P_{0,0}$. With $m_S=\sup_z\bP(\gamma_{n+S}-\gamma'_{n+S}=z)$ and Lemma~\ref{lem:walk}(ii), $\bP(\gamma_t=\gamma'_t)\le\min\{m_S,C_dr^{-d/2}\}$. By (a), (c), (d) and \eqref{eq:n2}, $m_S\le\sup_z\bP(\cS'_S-\cS_S=z)\le C_2n^{-d(d-1)/(d-2)}+e^{-S/4}\le2C_2n^{-d(d-1)/(d-2)}\le1$, using $S\ge n$. For $0<m\le1$ and $r_0=\lceil m^{-2/d}\rceil$,
+\[
+\sum_{r\ge1}\min\{m,C_dr^{-d/2}\}\le r_0m+C_d\int_{r_0}^\infty x^{-d/2}dx\le\bigl(m^{-2/d}+1\bigr)m+\frac{2C_d}{d-2}r_0^{1-d/2}\le\Bigl(2+\frac{2C_d}{d-2}\Bigr)m^{1-2/d}.
+\]
+With $m=m_S$ this gives $\sum_{t>n+S}\bP(\gamma_t=\gamma'_t)\le(2+\frac{2C_d}{d-2})(2C_2)^{1-2/d}n^{1-d}$.
+
+(g) \emph{Conclusion.} $\bE[L]=\sum_{t>n}\bP(\gamma_t=\gamma'_t)$. Add the bounds of (e) and (f), and use $5e^{-n/4}\le n^{1-d}$ (by \eqref{eq:n2}) and $\vb\le1$.
+\end{proof}
+
+\subsection{Exponential moments of the collision number}
+
+\begin{lemma}\label{lem:fourier}
+Let $0\le\eta<1$, and let $e_1,e_2,\dots$ and $e'_1,e'_2,\dots$ be independent random vectors with $e_j\sim\mu_{\eps(j)}$ and $e'_j\sim\mu_{\eps'(j)}$, where $\eps(j),\eps'(j)\in[-\eta,\eta]^d$ are deterministic. Then
+\[
+\sum_{k\ge1}P\Bigl(\sum_{j=1}^k(e_j-e'_j)=0\Bigr)\le\frac{\alpha_d+\eta^2}{1-\eta^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+The characteristic function of $\mu_\eps$ is $\varphi_\eps(\theta)=\frac1d\sum_{i=1}^d(\cos\theta_i+\mathrm i\,\eps_i\sin\theta_i)$, $\theta\in[-\pi,\pi]^d$. Let $\varphi_0(\theta)=\frac1d\sum_i\cos\theta_i$, $\bar c=\frac1d\sum_i|\cos\theta_i|$ and $\bar s=\frac1d\sum_i|\sin\theta_i|$. For $\eps\in[-\eta,\eta]^d$, $|\varphi_\eps|^2=\varphi_0^2+(\frac1d\sum_i\eps_i\sin\theta_i)^2\le\varphi_0^2+\eta^2\bar s^2$. The point $(\bar c,\bar s)$ is an average of unit vectors of $\R^2$, so $\bar c^2+\bar s^2\le1$, and $\bar c\ge|\varphi_0|$; hence $\bar s^2\le1-\varphi_0^2$ and
+\[
+|\varphi_\eps|^2\le\psi^2:=1-(1-\eta^2)(1-\varphi_0^2).
+\]
+By Fourier inversion and independence, $P(\sum_{j\le k}(e_j-e'_j)=0)=(2\pi)^{-d}\int\prod_{j\le k}\varphi_{\eps(j)}\overline{\varphi_{\eps'(j)}}\,d\theta\le(2\pi)^{-d}\int\psi^{2k}d\theta$. Since $|\varphi_0|<1$ almost everywhere, $\psi<1$ almost everywhere, and summing the geometric series,
+\[
+\sum_{k\ge1}P\Bigl(\sum_{j\le k}(e_j-e'_j)=0\Bigr)\le\frac1{(2\pi)^d}\int\frac{\psi^2}{1-\psi^2}\,d\theta=\frac1{(2\pi)^d}\int\frac{\varphi_0^2/(1-\varphi_0^2)+\eta^2}{1-\eta^2}\,d\theta=\frac{\alpha_d+\eta^2}{1-\eta^2},
+\]
+because $(2\pi)^{-d}\int\varphi_0^2/(1-\varphi_0^2)\,d\theta=\sum_{t\ge1}(2\pi)^{-d}\int\varphi_0^{2t}d\theta=\sum_{t\ge1}q^0_{2t}=\alpha_d$ by monotone convergence.
+\end{proof}
+
+\begin{lemma}\label{lem:binomial}
+Let $(\Delta_t)_{t\ge t_0}$ be a $\Z^d$-valued process with independent increments, let $L=\#\{t>t_0:\Delta_t=0\}$ with $E[L]<\infty$, and suppose that $\sum_{t>s}P(\Delta_t=\Delta_s)\le\vartheta$ for every $s\ge t_0$, where $\lambda\vartheta<1$. Then
+\[
+E\bigl[(1+\lambda)^L\bigr]-1\le\frac{\lambda\,E[L]}{1-\lambda\vartheta},\qquad E\bigl[L(1+\lambda)^L\bigr]\le\frac{(1+\lambda)\,E[L]}{(1-\lambda\vartheta)^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $E[L]<\infty$, $L$ is finite almost surely. For $k\ge1$ and $t_0<s_1<\dots<s_k$, the events $\{\Delta_{s_1}=0\}$ and $\{\Delta_{s_{l+1}}=\Delta_{s_l}\}$, $1\le l<k$, depend on disjoint blocks of increments, so $P(\Delta_{s_1}=\dots=\Delta_{s_k}=0)=P(\Delta_{s_1}=0)\prod_{l<k}P(\Delta_{s_{l+1}}=\Delta_{s_l})$. Summing over $s_k$, then $s_{k-1}$, \dots, then $s_1$ gives $E\binom Lk\le E[L]\,\vartheta^{k-1}$. Now $(1+\lambda)^L=\sum_{k\ge0}\binom Lk\lambda^k$ and $L(1+\lambda)^{L-1}=\sum_{k\ge1}k\binom Lk\lambda^{k-1}$, so
+\[
+E[(1+\lambda)^L]-1\le\sum_{k\ge1}\lambda^k\vartheta^{k-1}E[L],\qquad E[L(1+\lambda)^L]\le(1+\lambda)\sum_{k\ge1}k\lambda^{k-1}\vartheta^{k-1}E[L],
+\]
+and the series sum to the stated bounds.
+\end{proof}
+
+\begin{corollary}\label{cor:D3}
+If $u\ge u_D$, then $\bE[(1+\lambda)^L-1]\le M_1\bE[L]$ and $\bE[L(1+\lambda)^L]\le M_2\bE[L]$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:D2}, $\bE[L]<\infty$. Condition on $(y,\omega,y',\omega')$; then $\bE[L\mid y,\omega,y',\omega']<\infty$ almost surely. Under the conditional law, $\gamma$ and $\gamma'$ are independent walks with independent increments, so $\Delta_t=\gamma_t-\gamma'_t$, $t\ge n$, has independent increments $e_j-e'_j$, $j>n$, where $e_j\sim\mu_{\eps(j)}$ with $\eps(j)=dv_{j-n}\omega$ for $j\le n+S$ and $\eps(j)=0$ for $j>n+S$, and similarly for $e'_j$ with $\omega'$. All these vectors lie in $[-\eta_0,\eta_0]^d$ because $d\vb\le\eta_0$. Lemma~\ref{lem:fourier}, applied to the sequences $(e_{s+k},e'_{s+k})_{k\ge1}$, gives $\sum_{t>s}\bP(\Delta_t=\Delta_s\mid y,\omega,y',\omega')\le\vartheta$ for every $s\ge n$. Since $\lambda\vartheta=\varrho<1$, Lemma~\ref{lem:binomial} with $t_0=n$ gives the two bounds conditionally, with the constants $\lambda/(1-\varrho)=M_1$ and $(1+\lambda)/(1-\varrho)^2=M_2$. Take expectations.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:upper}}
+Let $u\ge u_D$; recall that then $n\ge n_D$ and $n\ge u/(8H)$.
+
+\emph{Short horizons.} If $0\le N\le n$, then by \eqref{eq:wbounds} $Z^N\ge e^{-D(N+1)}\ge e^{-D(n+1)}$, and $D(n+1)\le Du/(4H)+D\le u/4+u/4<u$, because $D\le H$ and $D\le u/4$. Hence $Q(Z^N<e^{-u})=0$.
+
+\emph{Long horizons.} Let $N>n$ and let $\Pi$ and $\Fb_N$ be as in Lemma~\ref{lem:spread}. By \eqref{eq:comparison},
+\begin{equation}\label{eq:reduction}
+\{Z^N<e^{-u}\}\subset\{\ln\Fb_N<D-u/2\}=\{\ln\Fb_N<-\ln4-s\},\qquad s=\frac u2-D-\ln4\ge\frac u4,
+\end{equation}
+where $s\ge u/4$ because $u\ge4(D+\ln4)$. Put $\hat P=C_3n^{1-d}/\vb$, so that $\bE[L]\le\hat P$ by Lemma~\ref{lem:D2}.
+
+\emph{Mean and variance.} By Lemma~\ref{lem:replica} applied to $\Pi$, $\la\Fb_N\ra=\Pi(1)\in[\frac34,1]$ and
+\[
+\Var(\Fb_N)=E_{\Pi\otimes\Pi}\bigl[(1+\lambda)^{L_{(n,N]}}-1\bigr]\le\bE\bigl[(1+\lambda)^L-1\bigr]\le M_1\hat P,
+\]
+where we used $\Pi(1)^2=E_{\Pi\otimes\Pi}[1]$, that the integrand is non-negative and non-decreasing in $L_{(n,N]}\le L$, that $\Pi\otimes\Pi\le\tilde\Pi\otimes\tilde\Pi$, and Corollary~\ref{cor:D3}.
+
+\emph{Gradient.} Every path charged by $\Pi$ satisfies $\|\gamma_t\|_1\le t$, so $\Fb_N$ depends only on the coordinates $\xi_I=(\xi(x,t))_{(x,t)\in I}$ with $I=\{(x,t):n<t\le N,\ \|x\|_1\le t\}$, and
+\[
+\Fb_N=\sum_\pi\Pi(\pi)\prod_{j=n+1}^N\frac{e^{\beta\xi(\pi_j,j)}}{c(\beta)},
+\]
+where the sum is over the finitely many nearest-neighbour paths $\pi=(\pi_j)_{n\le j\le N}$ with $\Pi(\pi)=\Pi(\gamma_j=\pi_j\text{ for }n\le j\le N)>0$. This formula defines $f=\ln\Fb_N$ on all of $\R^I$, as the logarithm of a finite positive combination of exponentials of linear functions; hence $f$ is convex and smooth. Its partial derivatives are $\partial f/\partial\xi(x,t)=\beta\,\mu_N(\gamma_t=x)$, where $\mu_N(\pi)=\Pi(\pi)\prod_{j=n+1}^Nw(\pi_j,j)/\Fb_N$ is the polymer measure. Hence $|\nabla f|^2=\beta^2O_N$ with $O_N=\sum_{n<t\le N}\sum_x\mu_N(\gamma_t=x)^2$, and
+\[
+\Fb_N^2\,O_N=\sum_{n<t\le N}\sum_x\Bigl(E_\Pi\Bigl[\prod_{j=n+1}^Nw(\gamma_j,j);\,\gamma_t=x\Bigr]\Bigr)^2 .
+\]
+By the second identity of Lemma~\ref{lem:replica}, summed over $t$ and $x$, and by Corollary~\ref{cor:D3},
+\[
+\la\Fb_N^2O_N\ra=E_{\Pi\otimes\Pi}\bigl[L_{(n,N]}(1+\lambda)^{L_{(n,N]}}\bigr]\le\bE\bigl[L(1+\lambda)^L\bigr]\le M_2\hat P.
+\]
+
+\emph{Good set.} Let $K^2=64\beta^2M_2\hat P$ and $G=\{\xi_I\in[a,b]^I:f(\xi_I)\ge-\ln4,\ |\nabla f(\xi_I)|\le K\}$. Since $\la\Fb_N\ra\ge\frac34$, Chebyshev's inequality and $n\ge n_3$ give
+\[
+Q(\Fb_N<\tfrac14)\le Q\bigl(|\Fb_N-\la\Fb_N\ra|>\tfrac12\bigr)\le4\Var(\Fb_N)\le4M_1\hat P=\frac{4M_1C_3}{\vb\,n^{d-1}}\le\frac14 .
+\]
+On $\{\Fb_N\ge\frac14,\ \beta^2O_N>K^2\}$ we have $\Fb_N^2O_N>K^2/(16\beta^2)$, so by Markov's inequality this event has probability at most $16\beta^2M_2\hat P/K^2=\frac14$. Hence $Q(G)\ge\frac12$.
+
+\emph{Concentration.} The law of $\xi_I$ is a product probability measure on $[a,b]^I$. Lemma~\ref{lem:T} with $m=-\ln4$, \eqref{eq:reduction} and $Q(G)\ge\frac12$ give
+\[
+Q(Z^N<e^{-u})\le Q(f\le-\ln4-s)\le2\exp\Bigl(-\frac{s^2}{4K^2(b-a)^2}\Bigr)\le2\exp\Bigl(-\frac{u^2}{64K^2(b-a)^2}\Bigr).
+\]
+Since $n\ge u/(8H)$, $K^2=64\beta^2M_2C_3n^{1-d}/\vb\le64\beta^2M_2C_3(8H)^{d-1}u^{1-d}/\vb$, and therefore $u^2/(64K^2(b-a)^2)\ge c_Du^{1+d}$ with $c_D$ as in \eqref{eq:uD}. This proves the bound for $Z^N$, for every $N\ge0$.
+
+\emph{Infinite horizon.} Since $Z^N\to Z$ almost surely, $\{Z<e^{-u}\}\subset\liminf_N\{Z^N<e^{-u}\}$ up to a null set, and Fatou's lemma gives $Q(\Phi>u)=Q(Z<e^{-u})\le\liminf_NQ(Z^N<e^{-u})\le2\exp(-c_Du^{1+d})$. \qed
+
+\subsection{Remarks}
+
+\begin{remark}[Where the hypotheses are used]\label{rem:hyp}
+The lower bound $w\ge e^{-D}$ is used only in the spreading step of Lemma~\ref{lem:spread}, and it cannot be dropped. For example, if $\xi$ is Gaussian, then for every $\beta>0$ and $u\ge\ln2$,
+\[
+Q(\Phi>u)\ge Q\bigl(w(0,0)<e^{-2u}\bigr)\,Q\bigl(W\le e^u\bigr)\ge\tfrac12\,Q\bigl(w(0,0)<e^{-2u}\bigr),
+\]
+because $Z=w(0,0)W$ with $W$ independent of $w(0,0)$, and $Q(W>e^u)\le e^{-u}\le\frac12$ by Markov's inequality and $\la W\ra\le1$. The last probability is at least $e^{-Cu^2}$ for large $u$, so no bound of the form $\exp(-cu^{p})$ with $p>2$ can hold; compare \cite[Theorem~1.5]{CH02}. The upper bound $\xi\le b$ is used only through Lemma~\ref{lem:T}. The condition $\alpha_d\lambda<1$ is used only through Corollary~\ref{cor:D3}, and $d\ge3$ is used for $\alpha_d<\infty$ and for the convergence of the series in \eqref{eq:Sigma2} and in the proof of Lemma~\ref{lem:D2}.
+\end{remark}
+
+\begin{remark}[Spreading without drift]\label{rem:noDrift}
+If the change of measure is omitted, that is, $\Pi$ is the law of $y+(\text{simple random walk})$ with $y\sim\nu_n$, then $Z^N\ge e^{-D-Hn}E_\Pi[\prod_{j=n+1}^Nw(\gamma_j,j)]$ by \eqref{eq:spread}. In this case $\cS_s-\cS'_s$ has the law of $\gamma_{2s}$, and \eqref{eq:D2a} with Lemma~\ref{lem:walk}(ii) gives, splitting at $s=n^2$,
+\[
+\bE[L]\le\sum_{s\ge1}\min\{2\cdot d!\,n^{-d},C_d(2s)^{-d/2}\}\le\Bigl(2\cdot d!+\frac{2^{1-d/2}C_d}{d-2}\Bigr)n^{2-d}.
+\]
+Lemma~\ref{lem:fourier} with $\eta=0$ gives $\vartheta=\alpha_d$, and the proof of Theorem~\ref{thm:upper} then yields $Q(Z^N<e^{-u})\le2\exp(-cu^d)$ for large $u$, uniformly in $N$. This is the argument of \cite{CTT17,JN25} combined with a spread-out initial point. Heuristically, the collision number of the spread simple random walks is indeed of order $n^{2-d}$ (the times $s\asymp n^2$ contribute this much), so with $n\asymp u$ the exponent $d$ is the limit of this version.
+\end{remark}
+
+\begin{remark}[Choice of the speed profile]\label{rem:profile}
+Any profile with $v_s\asymp\vb$ for $s\le s_*$ and $v_s\asymp\vb(s/s_*)^{-\kappa}$ for $s\ge s_*$ can be used, provided that $\sum_sv_s^2\asymp\vb^2s_*$, which requires $\kappa>\frac12$, and that $\sum_{s>s_*}R(s)^{-d}\lesssim n^{-d}s_*$ with $R(s)\asymp n(s/s_*)^{1-\kappa}$, which requires $d(1-\kappa)>1$. The exponent $\kappa=d/(d+2)$ lies in the interval $(\frac12,1-\frac1d)$ when $d\ge3$. A constant drift would give the same collision bound but an entropy cost of order $\vb^2S$, which is not affordable.
+\end{remark}
+
+\begin{remark}[Dependence on $\beta$]\label{rem:beta}
+Fix the law of $\xi$ and let $\beta\downarrow0$. Then $D\to0$, $H\to\ln(2d)$, $\lambda\to0$, $\eta_0\to\frac12$, $M_1\to0$ and $M_2\to1$, while $\vb$ converges to a positive limit depending only on $d$ and $n_D$ stays bounded. Hence $u_D$ stays bounded and $c_D$ is of order $\beta^{-2}$. By Remark~\ref{rem:smallbeta}, the constant in the lower bound can be taken of order $\beta^{-1-d/2}$.
+\end{remark}
+
+\section{Numerical illustration}\label{sec:numerics}
+
+The proof of Theorem~\ref{thm:upper} rests on Lemma~\ref{lem:D2}. As an illustration only (no part of the proofs depends on it), we estimated by Monte Carlo the truncated collision numbers $\bE[L_T]=\sum_{s=1}^T\bP(\gamma_{n+s}=\gamma'_{n+s})$ for $d=3$ and two independent walks started at time $n$ at independent uniform points of $\Lambda_n$: for simple random walks (``plain'') and for the drifted walks of Section~\ref{sec:upper} with $\vb=\frac16$ and $s_*=n/\vb$ (``drift''). In the drifted case the drift is never switched off, since $S$ is much larger than $T$. The horizon is $T=20s_*=120n$ in both cases. The initial offset $y-y'$ is integrated out exactly: its law $\mu$ is computed by a fast Fourier transform, only the difference walk $X_s=\cS_s-\cS'_s$ is simulated, and $\bE[L_T]=\sum_{s\le T}\bE[\mu(-X_s)]$. Each row uses $20000$ independent pairs; s.e.\ denotes the estimated standard error. The script \texttt{code/collisions.py} (single-threaded, about one minute) and its output \texttt{code/collisions\_out.txt} accompany this paper.
+
+\begin{center}
+\begin{tabular}{rrcccccc}
+$n$ & $T$ & plain $\bE[L_T]$ & s.e. & $n\,\bE[L_T]$ & drift $\bE[L_T]$ & s.e. & $n^2\vb\,\bE[L_T]$\\ \hline
+8 & 960 & $7.495\cdot10^{-2}$ & $3.7\cdot10^{-4}$ & 0.600 & $4.719\cdot10^{-2}$ & $2.6\cdot10^{-4}$ & 0.503\\
+16 & 1920 & $3.774\cdot10^{-2}$ & $1.8\cdot10^{-4}$ & 0.604 & $1.724\cdot10^{-2}$ & $1.0\cdot10^{-4}$ & 0.736\\
+32 & 3840 & $1.776\cdot10^{-2}$ & $7.6\cdot10^{-5}$ & 0.568 & $5.476\cdot10^{-3}$ & $3.5\cdot10^{-5}$ & 0.935\\
+64 & 7680 & $7.653\cdot10^{-3}$ & $2.8\cdot10^{-5}$ & 0.490 & $1.575\cdot10^{-3}$ & $1.0\cdot10^{-5}$ & 1.075
+\end{tabular}
+\end{center}
+
+For the plain walks, $n\,\bE[L_T]$ is roughly constant for $n\le32$, in line with the order $n^{2-d}$ of Remark~\ref{rem:noDrift}; the decrease at $n=64$ is a truncation effect, since the omitted collisions at times $s>T$ contribute an amount of order $T^{-1/2}$, which is not small compared with $n^{-1}$. For the drifted walks the collision numbers decrease much faster: the local exponents $\log_2(\bE[L_T](n)/\bE[L_T](2n))$ are $1.45$, $1.65$ and $1.80$, increasing towards $d-1=2$, and $n^2\vb\,\bE[L_T]$ grows slowly, with decreasing increments. Since $T/s_*$ is fixed and the collision probability decays like $(s/s_*)^{-2d/(d+2)}$ for $s\gg s_*$, the truncation removes, asymptotically, a fixed fraction of $\bE[L]$; this affects constants but not the exponent. These data are consistent with Lemma~\ref{lem:D2}, but the range of $n$ is too small to confirm the exponent $d-1$ numerically.
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}[Densities]
+Suppose that $\xi$ is bounded and has a density. Does $\Phi$ have a density $f$, and does $-\ln f(v)$ grow like $v^{1+d}$ as $v\to\infty$? Theorem~\ref{thm:main} gives this only for tail probabilities, and we do not treat densities. The analogous question for the left tail, where $Q(\Phi<-u)$ is comparable to $e^{-p^*(\beta)u}$ by \cite{JL25}, is also open as far as we know.
+\end{problem}
+
+\begin{problem}[Weak disorder beyond the $L^2$ region]
+Let $d\ge3$ and let $\xi$ be bounded and non-degenerate. Does (R) hold for every $\beta$ in the weak-disorder phase? The condition $\alpha_d\lambda<1$ enters the proof of Theorem~\ref{thm:upper} only through the exponential moments of the collision number (Corollary~\ref{cor:D3}). Beyond the $L^2$ region, bounds with exponent $2$ are known under the condition $p^*(\beta)>1+\frac2d$ \cite[Theorem~1.2]{JN25}.
+\end{problem}
+
+\begin{problem}[Environments unbounded above]
+Suppose that $\xi$ is bounded below, unbounded above, and $\la e^{\beta'\xi}\ra<\infty$ for all $\beta'\ge0$, and let $\alpha_d\lambda<1$. Is $Q(\Phi>u)\le\exp(-cu^{1+d})$ for large $u$? Theorem~\ref{thm:lower-intro} and Lemma~\ref{lem:spread} remain valid; only the use of Lemma~\ref{lem:T}, which requires bounded coordinates, breaks down.
+\end{problem}
+
+\begin{problem}[Constants]
+Does $u^{-1-d}\ln Q(\Phi>u)$ converge as $u\to\infty$? How do the optimal constants in (R) depend on $\beta$ as $\beta\downarrow0$? Remarks~\ref{rem:smallbeta} and~\ref{rem:beta} give the orders $\beta^{-1-d/2}$ and $\beta^{-2}$ for the constants in the lower and upper bounds.
+\end{problem}
+
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
