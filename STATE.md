@@ -21,7 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16).
 
 ## Papers in progress
-- bernoulli-factory (N185): writer running (bc-f6f60ebf…).
+- bernoulli-factory (N185): paper written (14 pp.); paper audits 1, 2 running (bc-bdffee1d…, bc-a6678679…).
 - zygmund-union (N132): writer running (bc-256d86c9…).
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -42,7 +42,7 @@ PAUSED).
   (window bound C1 and the sharp rate log((1+√x)/(1−√x)) for spread o(n); any fixed number of polynomial-like clusters; bounded-size clusters with
   comparable gaps; sup form ⇔ L² form). Hostile (bc-59013287…), blind A (bc-0548e987…: C1, T2, E) and blind B (bc-33e6a9d8…: M, P9, P10) running.
 - skeleton-topology (P037-Q6 / N068, finite configurations of the GEF skeleton): bc-3baa8bf9…
-- bernoulli-factory (P047-Q1 / N185): SOLVED (16:49 PT): HNP Conjecture 34 VERIFIED (all r ≥ 0; fair-coin reading). Paper writer running (bc-f6f60ebf…).
+- bernoulli-factory (P047-Q1 / N185): SOLVED (16:49 PT): HNP Conjecture 34 VERIFIED (all r ≥ 0; fair-coin reading). Paper written (14 pp.); paper audits running.
 - zygmund-union (P005-Q3 / N132): VERIFIED partial (17:45 PT; hostile + blind): weak ⇔ strong; shifted case uniform in r and J translates;
   anchored unions incl. two lacunary sequences; k-arc sets uniformly in the spectra; essential spectrum; (S) ⇔ Lemma S ⇔ k-uniformity. Question open.
   Paper writer running (bc-256d86c9…).

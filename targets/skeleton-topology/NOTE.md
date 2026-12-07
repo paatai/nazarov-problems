@@ -1,6 +1,6 @@
 # NOTE — skeleton-topology (P037-Q6 = N068; twin P067-Q12)
 
-Status line: locked note, first version (note-writer = constructor A); references and ledger updated 01:38 UTC.
+Status line: locked note, first version (note-writer = constructor A); references and ledger updated 01:50 UTC.
 Nothing below is audited.
 
 ## 1. Source (verbatim)
@@ -97,6 +97,7 @@ subgraph of an occurring patch occurs) and loses the information "each face is o
 |---|---|---|
 | C1 | a.s. $K$ locally finite connected plane multigraph; $\mathbb C\setminus K=\bigsqcup_a B(a)$ (faces = basins) | [proved, assembled from cited lemmas] (cA §1.1) |
 | C1' | loop saddle $\iff$ isthmus of $K$; degree-1 vertex $\iff$ loop saddle with zero-free bulb | [proved] (cA §1.2–1.3) |
+| C1'' | a.s. every bridge vertex has degree $\ge4$ or carries an isthmus; so "no isthmus" sharpens `lem:bridge`(ii) to $\deg\ge4$, and a robust degree-3 bridge would give an isthmus | [proved] (cA §1.3 Corollary) |
 | C2 | patches satisfy (T1),(T2); `lem:bridge`(ii) is a consequence of (T1)–(T2) | [proved] / definitional |
 | C3 | soft realisation principle (S2) | [proved modulo routine continuous dependence] (cA §4.1) |
 | C4 | loop saddles: reduced to a Neumann "hot-spot" lemma (zero-free case: exact equivalence up to a corner gap); excluded for radially monotone bulbs; never seen numerically | [reduction proved modulo routine points: extension near $a_0$, trapping disc, a Melnikov sign (cA §3.3, §3.5)] / [proved partial] / [numerical]; UNDECIDED |

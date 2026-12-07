@@ -383,7 +383,9 @@ every admissible isthmus-free configuration is realised stably by some entire fu
 **Alternative.** If the hot-spot lemma fails, degree-1 vertices occur, and then (by §4.1 + §1.3) $\mathcal R$ contains
 configurations with isthmuses. The answer to NSV's question would then be "no non-trivial restriction" provided C5 holds.
 **Answer to Question 12.5 as far as established:** the only candidate non-trivial a.s. restriction found is "no isthmus /
-no loop saddle"; for degree-1 vertices, "no max–saddle births inside basins".
+no loop saddle"; for degree-1 vertices, "no max–saddle births inside basins". Its smallest visible consequences are no
+vertex of degree 1 and no bridge at a vertex of degree 3 (§1.3 Corollary). The second is the minimal case of (Q-b): a
+"lollipop", where an isthmus ends at a vertex whose only other edge is a loop around a monogon basin.
 - [proved, modulo routine points] It holds a.s. for degree-1 vertices if the hot-spot lemma holds for all corner domains,
   and it fails if the lemma fails for some smooth domain.
 - For general isthmuses one also needs the interior-sink version.

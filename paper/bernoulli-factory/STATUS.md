@@ -66,3 +66,9 @@
 - Novelty statement is based on a literature search up to December 2026 (cited: a 2026
   preprint on debiased factories, online notes on open questions, an unrefereed 2026 preprint
   on uniform query tails).
+
+## Audits
+- 2026-12-06 17:47 PT: paper audit 1 (bc-bdffee1d…) and paper audit 2 (bc-a6678679…) launched. Statements beyond the verified list get blind checks:
+  audit 1 re-derives Lemma 3.1 (boundedness and continuity from the literal hypothesis) and Proposition 2.4 (fair-coin Result 3, converse direction)
+  before reading the proofs; audit 2 re-derives Remark 8.1 (log n loss of B_n for r = 1) and Remark 7.4 (no fixed-D consistency n → n+1).
+
