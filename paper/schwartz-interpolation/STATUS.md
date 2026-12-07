@@ -186,4 +186,10 @@ checks pass. Evidence only; every checked statement is proved in the paper. It c
   build; metadata fine; code 22/22. Required: R1 (l. 650, Remark 5.5) "Three changes make the constants uniform" overstates — only changes (1)
   and (2) are needed (KNS Claim 6.1 already holds uniformly over 𝔠_θ); R2 (STATUS.md ll. 60, 107) N without the ceiling, as the paper states
   (l. 85) and proves (Prop. 4.2(ii)). Optional O1–O4. Paper audit 1 pending.
+- 2026-12-07 04:30 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS** — all proofs correct incl. the verified core; main
+  theorem worded as verified; clean build; code 22/22. Blind checks: items 1, 2, 7, 9, 10, 12, 14 VALID; item 6 VALID WITH FIXES. Required (text
+  only): R1 (l. 196) y∘A⁻¹ → y∘A; R2 (l. 232) Vogt–Wagner Satz 1.4 assumes every space of the sequence nuclear (splitting with [V77]); R3 (l. 116)
+  the paraphrase of [CR, Cor. 4.2] must keep its second condition (absolute convergence of the synthesis series); R4 (abstract) clause (i) alone
+  ⟺ complementedness is proved in the body only with (iii) — reword or add the closed-graph argument (texts in the report). Optional: O1 (= audit
+  2's R2), O2 credit Pisier for "K-closed". Reviser launched.
 

@@ -188,3 +188,26 @@ and F6 is NOT evidence against R (see the R section).
 - 12:20 S' construction (concentric circles + paraproduct kernel) with items 1-4.
 - 12:30 S' item 4 made rigorous (identity (c) + lacunary L^1 bound); remaining S' checks done; R' reduction; R evidence.
 - 12:35 R' refinement (reflection symmetry, exact digit model); missing step for R' stated.
+- 12:45 F6 retracted (drift term); R route in the Haar model with growth n^{1/4}; missing steps for R stated.
+- 12:50 note on R': the modulation can be moved from the symbols to the set (Haar increments of E with sign
+  sgn(X_J - 1/2), unmodulated symbols): then L_E = sum_J delta_J |J| = 0 by the X <-> 1-X symmetry while
+  Q_E - L_E = 2 sum_J delta_J (X_J - 1/2)|J| ~ sqrt(n). Equivalent to the version above; the same random-walk estimates
+  are needed. No exact (Sidon-type) shortcut found: for unmodulated symbols with E = {W > 0} one has Q_E ~ L_E.
+
+## Verdicts (level 1, 12:52)
+- **S' : VALID.** Construction (two concentric circles carrying complementary angular sets, smooth annular-piece
+  paraproduct kernel with lacunary symbols cos(2 pi s/r_k)) fully reconstructed: (W1) with A = 3 and (W2)_a with
+  A = max(3,a) for all squares, uniformly in the truncations; (W3) and (W4)_a fail at the concentric discs by the identity
+  <T chi_A,chi_A> - <T chi_{A^c},chi_{A^c}> = 2<T1,chi_A> and the lacunary bound int |S| >= L sqrt(n/6). Not yet
+  compared with the written proof (blindness rule).
+- **R' : INCONCLUSIVE.** Construction and reduction found (same configuration, modulated symbols, reflection symmetry
+  gives (W4)_a at the concentric disc). Missing step: the random-walk estimates for sums of sigma(d/M) over i.i.d.
+  base-M digits: (1) concentration sup_x P(W' in [x,x+2]) <= C/sqrt(N); (2) reflection total-variation bound
+  ||law(m + W_N) - law(-m - W_N)||_TV <= C min(1, |m|/sqrt N); (3) lower bound
+  E[theta(W_{k-1})(F_k - 1/2) g_k](W_{k-1}) >= c sqrt(k)/n for k <= n/2. (1)-(2) give (W4)_a for nearly concentric
+  discs, (3) gives the failure of (W3).
+- **R : INCONCLUSIVE.** No complete construction. The two-level straight model reduces the claim to a tree problem in
+  which (W2)_a <=> |S(K)| <= C|K|, and a mean-reverting choice plausibly gives (W1)-failure of order n^{1/4}/sqrt(log n).
+  Missing steps: (a) the tree data (A, sigma) with |e_K| <= |delta_K| at every node, including near-0/1 densities and
+  the bottom level; (b) the smooth grid-adapted kernel and transfer of the Haar identities; (c) (W2)_a for the remaining
+  squares of the 2-D configuration. No evidence that R is false (the earlier obstruction F6 was wrong).

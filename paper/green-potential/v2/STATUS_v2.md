@@ -98,3 +98,8 @@ conditional, like Theorem D, on Prop. 7.3. The constructor_B numbers are in the 
 - Final build: 12:23 UTC.
 
 **Awaiting two independent paper audits of the changes.**
+
+## Audits of version 2
+- 2026-12-07 04:31 PT: paper audit 1 (bc-24cd26ab…; blind checks of Lemma 8.18, Cor. 8.19, the §9 remarks; Theorem F vs the verified proof)
+  and paper audit 2 (bc-c4f1e310…; independent re-derivation of the core of Theorem 8.1, then line-by-line comparison) launched.
+

@@ -24,3 +24,24 @@ Each condition: ∃ A ≥ 1, C < ∞ such that for every ε > 0 and every square
 
 ## Work log
 (constructions and verifications are recorded below as they are completed)
+
+### 0. Preliminary observations (heuristics that guided the constructions; not used in proofs)
+- For an antisymmetric K, ⟨T_εχ_{aQ},χ_Q⟩ = ∫_Q∫_{aQ\Q} 1_{|x−y|>ε}K dμdμ (the Q×Q part vanishes). Since |K| ≲ 1/|x−y|,
+  a large value needs μ-mass on both sides of ∂Q, close to ∂Q, at many scales; locally this is a "two parallel lines"
+  picture (inside line just below a side, outside line just above).
+- Swap obstruction: two parallel lines with the outside density equal to the inside density give nothing for any smooth
+  antisymmetric K (smoothness in each variable + antisymmetry force K(x,y) ≈ −K(x,y) on such pairs). So the inside density
+  must be a genuinely varying function f; the gain is of martingale/square-function type (≈ √(number of scales)), which
+  is enough because the negation only needs ratios → ∞.
+
+### 1. Construction for (E1)  [reconstructed; verification in §2]
+Fix M = 4, χ ∈ C^∞([0,∞)), 0 ≤ χ ≤ 1, χ = 1 on [0,1/2], χ = 0 on [1,∞) (so χ(|·|) is C^∞ on ℝ²).
+**Kernel** (one kernel for all a > 1):
+  K(x,y) = Σ_{k≥1} K_k(x,y),   K_k(x,y) = M^k χ(M^k|x−y|) (cos(2πM^k x_1) − cos(2πM^k y_1)).
+**Measure**: μ = Σ_{n≥2} μ_n, μ_n = translate by z_n = (p_n, 0), p_n ∈ ℤ, of
+  ν_n = (1/4)·1_{G_n}(s) ds ⊗ δ_{−h_n}  +  (1/4)·1_{[0,1]}(s) ds ⊗ δ_{+h_n},   h_n = M^{−n}/4,
+  G_n = {s ∈ [0,1] : S_n(s) > 0},  S_n(s) = Σ_{k=1}^{n} a_k cos(2πM^k s),
+  a_k = c_k(h_n) := ∫_ℝ χ(√(v² + (2h_nM^k)²)) (1 − cos 2πv) dv.
+  Positions: integers p_n growing so fast that dist(piece n, other pieces) ≥ n/h_n.
+**Bad square / bad disc** for piece n: Q_n = z_n + [0,1]×[−1,0];  B_n = disc centred z_n + (1/2, −R_n) with
+  R_n = (1/4 + h_n²)/(2h_n) + 1.

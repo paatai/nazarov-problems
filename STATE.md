@@ -21,7 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), turan-small-sets (22), two-point-bellman (12), zygmund-union (16).
 
 ## Papers in progress
-- schwartz-interpolation (N163): paper written (20 pp.; 03:54 PT); paper audits 1, 2 running (bc-7d69ed9a…, bc-9fdd38ff…); 14 beyond-the-list items split for blind checks.
+- schwartz-interpolation (N163): paper audits 1, 2: PASS WITH MINOR REVISIONS; reviser running (bc-bcb52e95…); paper written (20 pp.; 03:54 PT); paper audits 1, 2 running (bc-7d69ed9a…, bc-9fdd38ff…); 14 beyond-the-list items split for blind checks.
 - sparse-matrix-weights (N031): paper being revised to add the d ≥ 3 theorem (bc-f502e09d…); then two paper audits.
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -110,8 +110,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)
   in (R4) with H bounded, ‖H₀‖ = ∞, and (8.2), (8.3), (8.5), (8.6) failing — would answer the paper's Problems 8.3 ((R2)–(R5)) and 8.4
   negatively; S3 as written is unbounded; no doubling w + u possible; doubling open. Hostile: VALID WITH FIXES; blind level 1: VALID
-  (independent perturbation) ⇒ **VERIFIED** (03:50 PT). N006 index and sheet updated (open: doubling). Paper v2 writer running in
-  paper/green-potential/v2/ (bc-6fa74096…); v1 stays final until v2 passes two paper audits.
+  (independent perturbation) ⇒ **VERIFIED** (03:50 PT). N006 index and sheet updated (open: doubling). Paper v2 written (27 pp., in
+  paper/green-potential/v2/); v2 paper audits running (bc-24cd26ab…, bc-c4f1e310…); v1 stays final until v2 passes.
 
 ## Eighth wave (launched 21:56 PT; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
 - weak-boundedness (P030-Q2 / N036, implications between four weak-boundedness conditions for CZOs on non-doubling measures): constructor A claims (23:51 PT) that in ℝ², d = 1,
