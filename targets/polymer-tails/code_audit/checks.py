@@ -212,3 +212,5 @@ if __name__ == "__main__":
         part3([64], 3000, 1 / 6, 20.0, drift=True)
     if "5" in which:
         part3([32], 4000, 1 / 12, 20.0, drift=True)
+    if "7" in which:
+        part3([128], 2000, 1 / 6, 20.0, drift=True)

@@ -1,0 +1,32 @@
+== Lemma 4: return sums sum_k P(Delta_k = 0), d = 3 (midpoint rule, extrapolated in h) ==
+alpha_3 (exact, from pi_3) = 0.51639
+eta=0.0 eps=(0, 0, 0) eps'=(0, 0, 0): n=96 0.50769, n=160 0.51117, extrap 0.51639  <= bound 0.51639: True
+eta=0.1 eps=(0.1, 0.1, 0.1) eps'=(0.1, 0.1, 0.1): n=96 0.51132, n=160 0.51480, extrap 0.52004  <= bound 0.53170: True
+eta=0.1 eps=(0.1, 0, 0) eps'=(0.1, 0, 0): n=96 0.50890, n=160 0.51238, extrap 0.51760  <= bound 0.53170: True
+eta=0.1 eps=(0.1, 0.1, 0.1) eps'=(-0.1, -0.1, -0.1): n=96 0.43671, n=160 0.43748, extrap 0.43863  <= bound 0.53170: True
+eta=0.1 eps=(0.1, -0.1, 0.1) eps'=(0, 0, 0): n=96 0.47591, n=160 0.47603, extrap 0.47620  <= bound 0.53170: True
+eta=0.3 eps=(0.3, 0.3, 0.3) eps'=(0.3, 0.3, 0.3): n=96 0.54178, n=160 0.54537, extrap 0.55074  <= bound 0.66636: True
+eta=0.3 eps=(0.3, 0, 0) eps'=(0.3, 0, 0): n=96 0.51863, n=160 0.52215, extrap 0.52742  <= bound 0.66636: True
+eta=0.3 eps=(0.3, 0.3, 0.3) eps'=(-0.3, -0.3, -0.3): n=96 0.30586, n=160 0.30666, extrap 0.30785  <= bound 0.66636: True
+eta=0.3 eps=(0.3, -0.3, 0.3) eps'=(0, 0, 0): n=96 0.40718, n=160 0.40803, extrap 0.40929  <= bound 0.66636: True
+eta=0.5 eps=(0.5, 0.5, 0.5) eps'=(0.5, 0.5, 0.5): n=96 0.61240, n=160 0.61618, extrap 0.62186  <= bound 1.02185: True
+eta=0.5 eps=(0.5, 0, 0) eps'=(0.5, 0, 0): n=96 0.53877, n=160 0.54235, extrap 0.54772  <= bound 1.02185: True
+eta=0.5 eps=(0.5, 0.5, 0.5) eps'=(-0.5, -0.5, -0.5): n=96 0.19898, n=160 0.19977, extrap 0.20096  <= bound 1.02185: True
+eta=0.5 eps=(0.5, -0.5, 0.5) eps'=(0, 0, 0): n=96 0.34993, n=160 0.35073, extrap 0.35193  <= bound 1.02185: True
+== Lemma 7: m * max_z mixture probability (should be <= C1 = 10.03) ==
+n=  20 e_k=const 0.5          m=   10.00  m*max= 0.940  sqrt(n)*max= 0.420
+n=  20 e_k=const 0.1          m=    2.00  m*max= 0.341  sqrt(n)*max= 0.762
+n=  20 e_k=0.4(1+k/20)^-7/12  m=    6.36  m*max= 0.829  sqrt(n)*max= 0.583
+n= 100 e_k=const 0.5          m=   50.00  m*max= 0.990  sqrt(n)*max= 0.198
+n= 100 e_k=const 0.1          m=   10.00  m*max= 0.681  sqrt(n)*max= 0.681
+n= 100 e_k=0.4(1+k/20)^-7/12  m=   21.18  m*max= 0.959  sqrt(n)*max= 0.453
+n= 400 e_k=const 0.5          m=  200.00  m*max= 0.998  sqrt(n)*max= 0.100
+n= 400 e_k=const 0.1          m=   40.00  m*max= 0.953  sqrt(n)*max= 0.477
+n= 400 e_k=0.4(1+k/20)^-7/12  m=   48.90  m*max= 0.983  sqrt(n)*max= 0.402
+== Collision proxy E N_c (Monte Carlo, k=100000 walkers, d=3, theta=0.5833, eta=0.4) ==
+r=  4: (A) free, tmax=4r^2: 0.11641  r*S=0.4656 | (B) drift, tmax=64r: 0.131584  r^2*S=2.1053   [1s]
+r=  8: (A) free, tmax=4r^2: 0.06419  r*S=0.5135 | (B) drift, tmax=64r: 0.061024  r^2*S=3.9056   [3s]
+r= 16: (A) free, tmax=4r^2: 0.03436  r*S=0.5498 | (B) drift, tmax=64r: 0.024994  r^2*S=6.3986   [7s]
+r= 32: (A) free, tmax=4r^2: 0.01788  r*S=0.5720 | (B) drift, tmax=64r: 0.008946  r^2*S=9.1606   [19s]
+fitted log-log slope (A): -0.901
+fitted log-log slope (B): -1.292

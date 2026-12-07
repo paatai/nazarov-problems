@@ -23,6 +23,7 @@ ap.add_argument("--N", type=int, default=90)
 ap.add_argument("--amax", type=float, default=3000.0)
 ap.add_argument("--nadd", type=int, default=400)
 ap.add_argument("--eps", type=float, default=1.0)
+ap.add_argument("--V", default="1,-2,1,0.5")  # case pl: c1,s1,c2,s2,... for V = max_k (c_k + s_k x)
 args = ap.parse_args()
 m, delta, b = args.m, args.delta, args.b
 
@@ -52,6 +53,20 @@ elif args.case == "vee":  # V = max(1 - eps x, 1 + x/m): heavy left tail, kappa-
     left = np.concatenate([-np.geomspace(1.0, -lo, 30)[::-1], np.linspace(-1.0, 0.0, 21)])
     right = np.concatenate([np.linspace(b, b + 1.0, 21), b + np.geomspace(1.0, hi - b, 20)])
     edges = np.unique(np.round(np.concatenate([left, np.linspace(0, b, 16), right, [lo, hi]]), 12))
+elif args.case == "pl":  # V = max_k (c_k + s_k x) convex piecewise linear, p = V^{-(m+1)}: kappa = -1/m concave
+    kappa = -1.0 / m
+    lo, hi = -args.L, args.R
+    pairs = np.array([float(z) for z in args.V.split(",")]).reshape(-1, 2)
+    p = lambda x: np.max(np.stack([c + s * np.asarray(x) for c, s in pairs]), axis=0) ** (-(m + 1))
+    bps = []
+    for i in range(len(pairs)):
+        for j in range(i + 1, len(pairs)):
+            if pairs[i, 1] != pairs[j, 1]:
+                bps.append((pairs[j, 0] - pairs[i, 0]) / (pairs[i, 1] - pairs[j, 1]))
+    bps = [z for z in bps if lo < z < hi]
+    left = np.concatenate([-np.geomspace(1.0, -lo, 30)[::-1], np.linspace(-1.0, min(0.0, b), 21)])
+    right = np.concatenate([np.linspace(b, b + 1.0, 21), b + np.geomspace(1.0, hi - b, 20)])
+    edges = np.unique(np.round(np.concatenate([left, np.linspace(min(0, b), b, 16), right, bps, [lo, hi]]), 12))
 else:
     raise SystemExit("case?")
 edges = edges[(edges >= lo) & (edges <= hi)]

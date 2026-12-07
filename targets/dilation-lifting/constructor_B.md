@@ -329,6 +329,8 @@ take min(p, p(b)). "conv." = cutting planes converged (min slack > −1e−7, so
 | 1 | 3 | 0.3 | 0.1 | 0.931607 | 0.947844 | — | +1.6e−2 |
 | 1 | 100 | 0.3 | 0.1 | 0.969612 | 0.970139 | conv. | +5.3e−4 |
 | 1 | 30 | 3 | 0.02 | 0.940806 | 0.943542 | conv. | +2.7e−3 |
+| 1 | 100 | 1 | 0.01 | 0.989883 | 0.990010 | conv. | +1.3e−4 |
+| 2 | 30 | 0.3 | 0.01 | 0.996817 | 0.996878 | conv. | +6.1e−5 |
 
 [numerical] No failure of (Mix⁺) was found for κ < 0. Two early runs with few cutting-plane rounds showed L below the target
 (−5.8e−4 and −1.4e−3); both rose above the target once the cutting planes converged (last two rows). The margins shrink

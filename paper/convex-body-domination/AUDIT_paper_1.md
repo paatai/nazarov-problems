@@ -1,4 +1,6 @@
-**Status (2026-12-07 17:20 UTC): IN PROGRESS — duties 1, 4, 5 done; duties 2, 3 and the verdict being written.**
+**Status (2026-12-07 17:25 UTC): COMPLETE — verdict PASS WITH MINOR REVISIONS. Items 1–7: six VALID, item 4 VALID
+WITH FIXES. Two required changes (R1 Remark 4.11; R2 the (r,s) range of the lower bound in §6.2(3), §1.4 and the
+abstract), eight optional ones.**
 
 # Paper audit 1 — `paper/convex-body-domination/main.tex` (md5 9911f92f6b88ab04ee54203afcdc9e80), `main.pdf` (md5 39a9db92ba5c6c4783e2c431ae9208ff)
 
@@ -16,7 +18,7 @@ intermediate steps where noted).
 Own derivation: K = Euclidean unit ball of ℝ^m, g = (r_1,…,r_m) Rademacher on Q = [0,1). Then h_K(g) = |g| ≡ √m, and
 K·⟨⟨g⟩⟩_Q = sup_{|θ|≤1} ⟨|θ·g|⟩_Q ≤ sup ⟨|θ·g|²⟩^{1/2} = 1 (equality at θ = e_1). Ratio exactly √m. (Variant: K = [−1,1]^m gives
 m/E|r_1+…+r_m| ~ √(πm/2), also ≥ √m.) The paper's remark is the same example, and it correctly adds that the best factor in
-Proposition 1.5(2) is unknown (F1 respected). Cosmetic: the example is in d = 1; for general d use r_j(x_1).
+Proposition 1.5(2) is unknown (F1 respected). Cosmetic: the example is in d = 1; for general d use r_j(x_1) (O6).
 
 ### Item 2 — Lemma 4.9, written proof of Σ_j κ(j) = Σ_m ψ(m) and |κ(±1)| ≤ 1/2. **VALID**
 Own derivation (space side): ∫(Hf_k)g_k = s_k Σ_{a,b<N} κ(b−a), κ(j) = ⟨Hw, v(·−j)⟩; κ(j) decays like |j|^{−3} (double
@@ -43,7 +45,7 @@ act on mutually orthogonal two-dimensional Haar blocks), [NPTV, Thm. 3.7] with N
 sparse by [LN, Lemma 6.3] (as also quoted in NPTV, line 550), and |Su| ≤ 2(|T^0u| + |T^1u|) ≤ 4C Σ_{S_0∪S_1}. H: Theorem 1.8
 with n = 1 (absolute constants by item 6) or [NPTV, Thm. 3.4]. (PW_1) ⇒ (F^{r,s}_1) with the same (C,η) by Hölder.
 The paper's remark contains exactly these steps. Optional: mention that the two parity parts are L²-bounded (part of NPTV's
-definition of a generalized big Haar shift).
+definition of a generalized big Haar shift) (O7).
 
 ### Item 4 — Remark 4.11 (general lower-bound principle; S pattern gives pairing 0 for H). **VALID WITH FIXES**
 Own check of the principle: I listed every property of f_k, g_k used in Lemmas 4.2–4.7 and Prop. 4.7. Besides (S1)–(S4) the
@@ -86,7 +88,7 @@ Own derivations, then comparison:
   the good set E = {|T(F1_B)| ≤ t_0}, |E| ≥ ½|B'|, t_0 = 2C_1|B'|^{−1}∫_B|F| ≤ 2·4^dC_1v_d^{−1}MF(x) — correct and cleaner.
   c' = 4^dD_ω + 2·4^dC_1v_d^{−1}, c'' = (2^{d+1}v_d^{−1})² verified (|E|^{−1}∫_E ≤ 2|B'|^{−1}∫_{B'},
   |B'|^{−1}∫_{B'} h ≤ 2^dv_d^{−1}Mh(x) via the cube of side ε). The step from "|T_εF(x)| − c'MF(x) ≤ |TF(ξ)| on E" to the
-  squared average needs the positive part; implicit but immediate.
+  squared average needs the positive part; implicit but immediate (O8).
 - Kolmogorov-type bound: I obtained |{(M|h|^{1/2})² > t}| ≤ 8c_dA/t by the same splitting at |h| = t/4; the paper's
   computation ∫_{|h|>t/4}|h|^{1/2} ≤ 2A t^{−1/2} + 2A t^{−1/2} = 4A t^{−1/2} is correct. C_♮ = 2c_dc' + 16c_dc''C_1.
 - Lemma 5.4: own proof with ε = 2√dℓ reproduces C_M = c_K(4√d)^d + 4^dD_ω exactly (size bound c_Kℓ^{−d} on
@@ -97,8 +99,8 @@ Own derivations, then comparison:
 - Lemma 5.6: |E| ≤ 3^d|P|/α + 2(c_dC_M + C_♮)3^d|P|/β = |P|/2^{d+3} + |P|/2^{d+3} = |P|/2^{d+2}; P_j maximal dyadic subcubes
   with |P_j∩E| > 2^{−d−1}|P_j|; P does not qualify; |P_j∖E| ≥ ½|P_j|; Σ|P_j| ≤ 2^{d+1}|E| ≤ ½|P|; off ∪P_j the bound c_1α + β,
   on P_j the bound β via a point x' ∈ P_j∖E. Matches; c_* = c_1α + β correct.
-- (Lemma 5.7, not in items 1–7, checked too: B = UAπ_V, T commutes with B, D_P ∈ V by testing θ ⊥ V. Correct; the degenerate
-  case V = {0} is trivial but not mentioned; see duty 2.)
+- (Lemma 5.7, not in items 1–7, checked too: B = UAπ_V, T commutes with B, D_P ∈ V by testing θ ⊥ V. Correct. The
+  degenerate case V = {0} is not mentioned in the lemma, but both theorem proofs treat m = 0 separately; see duty 2.)
 
 ## Duty 2 — Verified core as written
 I read §§1–6 line by line against `targets/convex-body-domination/constructor_A.md`, `audit_hostile.md`, `AUDIT.md`
@@ -184,18 +186,19 @@ and, for constants, `blind_reconstruction_A.md` / `blind_reconstruction_B.md`. E
 - **Overclaims found.** All concern the range of (r,s) for the lower bound. Theorem 1.6 is proved only for r, s ∈ [1,2]
   (where Lemma 4.2 gives β_{r,s} ≤ 1/2 and Corollary 4.4 applies). No lower bound for r > 2 or s > 2 is proved, and γ^{r,s}_n ≤ γ^{2,s}_n for r ≥ 2
   goes the wrong way for transferring one.
+  These three places together form required change **R2**:
   - §6.2(3) (line 788) says that for 1/r + 1/s > 1 "the necessary loss is n". That is proved only for r, s ∈ [1,2] and
-    only as a lower bound of order n. Required change **R2**.
+    only as a lower bound of order n. This is the clearest overclaim.
   - §1.4, the sentence after Theorem 1.7 (line 157), says "any implication from (F^{r,s}_1) to (F^{r,s}_n) … must lose a
     factor at least linear in n; in particular, for r,s ∈ [1,2] …". The words "in particular" make the first clause read as
-    unrestricted in (r,s). Required change **R3**.
+    unrestricted in (r,s).
   - Abstract: "Hence the exponent of n in any general implication from scalar to convex body sparse forms is at least 1."
-    The preceding sentence restricts to r,s ∈ [1,2], so this is acceptable, but it would be better scoped (O2).
+    The preceding sentence restricts to r,s ∈ [1,2], but read literally this sentence covers all (r,s).
 - **Minor wording, optional.**
   - Abstract: "with a constant of order n^{1+1/r+1/s}" describes an upper bound (≲), and the hypothesis 1/r + 1/s > 1 is
-    omitted (O3).
+    omitted (O2).
   - §1.1 (line 67): "The quoted passage asks whether …". The passage states a result and then says it was not proved in
-    that generality; "raises the question whether" would be more exact (O4). The abstract's "asked, in effect" is fine.
+    that generality; "raises the question whether" would be more exact (O3). The abstract's "asked, in effect" is fine.
 
 ## Duty 4 — Citations and quotations
 - **Quotation.**
@@ -219,7 +222,7 @@ and, for constants, `blind_reconstruction_A.md` / `blind_reconstruction_B.md`. E
   - Example 5.10: Banach-valued CZOs, "the same proof of [Ler16, (3.4)]".
   - All as cited. The hypothesis of Proposition 4.6/Corollary 5.4 includes a covering clause: the estimate holds for every
     disjoint family Q_j not strictly contained in any Q̂_k and covering them. The paper's one-line summary in §1.3 omits it.
-    It is not wrong, but given Remark 6.3's emphasis on NPTV's (iii), mentioning it would be more accurate (O5).
+    It is not wrong, but given Remark 6.3's emphasis on NPTV's (iii), mentioning it would be more accurate (O4).
 - **[LL]** (arXiv:2608.24802 TeX in /tmp):
   - Theorem A: 1 ≤ r,s < ∞, 1/r + 1/s > 1, η-sparse hypothesis, conclusion ≲_{d,r,s} n^{1+1/r+1/s}η^{-1}C_Sp with
     1/(2·3^d)-sparse {3P}, complex bilinear forms and ℂ^n-valued functions. Exactly as described in §1.3 and Remark 4.12.
@@ -230,7 +233,7 @@ and, for constants, `blind_reconstruction_A.md` / `blind_reconstruction_B.md`. E
   - Small gap in the translation "γ^{r,s}_n ≲ n^{1+1/r+1/s}γ^{r,s}_1" in §1.3 item 3. For a *general* real form, passing
     from a real to a complex scalar sparse bound needs one more line than Remark 4.12 gives, since that remark treats only
     S and H. Split into the four real pairings and use the sparse sum inequality with LL's maximal-function step, which
-    gives |Λ(u,v)| ≤ 4Cη^{-1}∫M_{r,s}(u,v). The statement is true; O6 suggests adding the line.
+    gives |Λ(u,v)| ≤ 4Cη^{-1}∫M_{r,s}(u,v). The statement is true; O5 suggests adding the line.
 - **[LN]** (arXiv:1508.05639 TeX in /tmp): Definitions 6.1 and 6.2, then Lemma 6.3: "If S is Λ-Carleson, then S is
   1/Λ-sparse". It is for a dyadic lattice, which is how Remark 4.10 uses it. The additivity of Carleson constants under
   unions is stated in LN right after the lemma.
@@ -290,31 +293,33 @@ Required changes:
 - **R1** (Remark 4.11, line 556). Replace "some functions $f_k,g_k$ with (S1)--(S4)" by "some functions $f_k,g_k$ vanishing
   outside $[0,1)$ with (S1)--(S4)". Without the support condition, which Lemma 4.5 and through it the cases
   I ⊄ [0,1) and x ∉ [0,1) of Proposition 4.7 use, the principle is false.
-- **R2** (§6.2(3), line 788). Replace "the known loss is $n^{1+1/r+1/s}$~\cite[Theorem~A]{LL} and the necessary loss is $n$
-  (Theorem~\ref{t:intro-forms} with Remark~\ref{r:complex})." by "the known loss is at most of order
-  $n^{1+1/r+1/s}$~\cite[Theorem~A]{LL}, and for $r,s\in[1,2]$ a loss of order at least $n$ is necessary
-  (Theorem~\ref{t:intro-forms} with Remark~\ref{r:complex}); for $r>2$ or $s>2$ we have no lower bound."
-- **R3** (§1.4, line 157). Replace "So Theorem~\ref{t:intro-forms} shows that any implication from $(\F^{r,s}_1)$ to
-  $(\F^{r,s}_n)$ valid for all bilinear forms on $L^\infty_c(\R)\times L^\infty_c(\R)$ must lose a factor at least linear
-  in $n$; in particular, for $r,s\in[1,2]$ the exponent" by "So Theorem~\ref{t:intro-forms} shows that, for $r,s\in[1,2]$
-  with $1/r+1/s>1$, any implication from $(\F^{r,s}_1)$ to $(\F^{r,s}_n)$ valid for all bilinear forms on
-  $L^\infty_c(\R)\times L^\infty_c(\R)$ must lose a factor at least linear in $n$; in particular, for these $r,s$ the
-  exponent".
+- **R2** (the range of (r,s) in the lower bound). Theorem 1.6 covers only r, s ∈ [1,2], so state that range in all three
+  places:
+  - (a) §6.2(3), line 788. Replace "the known loss is $n^{1+1/r+1/s}$~\cite[Theorem~A]{LL} and the necessary loss is $n$
+    (Theorem~\ref{t:intro-forms} with Remark~\ref{r:complex})." by "the known loss is at most of order
+    $n^{1+1/r+1/s}$~\cite[Theorem~A]{LL}, and for $r,s\in[1,2]$ a loss of order at least $n$ is necessary
+    (Theorem~\ref{t:intro-forms} with Remark~\ref{r:complex}); for $r>2$ or $s>2$ we have no lower bound."
+  - (b) §1.4, line 157. Replace "So Theorem~\ref{t:intro-forms} shows that any implication from $(\F^{r,s}_1)$ to
+    $(\F^{r,s}_n)$ valid for all bilinear forms on $L^\infty_c(\R)\times L^\infty_c(\R)$ must lose a factor at least
+    linear in $n$; in particular, for $r,s\in[1,2]$ the exponent" by "So Theorem~\ref{t:intro-forms} shows that, for
+    $r,s\in[1,2]$ with $1/r+1/s>1$, any implication from $(\F^{r,s}_1)$ to $(\F^{r,s}_n)$ valid for all bilinear forms on
+    $L^\infty_c(\R)\times L^\infty_c(\R)$ must lose a factor at least linear in $n$; in particular, for these $r,s$ the
+    exponent".
+  - (c) Abstract, line 51. Replace "Hence the exponent of $n$ in any general implication from scalar to convex body sparse
+    forms is at least $1$." by "Hence, for such $r,s$, the exponent of $n$ in any general implication from scalar to
+    convex body $(r,s)$ sparse forms is at least $1$."
 
 Optional changes:
 - **O1** `code/check_constants.py` docstring: "Theorems 1.7 and 1.8" → "Theorems 1.6 and 1.7".
-- **O2** Abstract: "Hence the exponent of $n$ in any general implication from scalar to convex body sparse forms is at
-  least $1$." → "Hence, for such $r,s$, the exponent of $n$ in any general implication from scalar to convex body $(r,s)$
-  sparse forms is at least $1$."
-- **O3** Abstract: "with a constant of order $n^{1+1/r+1/s}$" → "with a constant $O(n^{1+1/r+1/s})$ when $1/r+1/s>1$".
-- **O4** §1.1, line 67: "The quoted passage asks whether" → "The quoted passage raises the question whether".
-- **O5** §1.3 item 2: after "with exceptional set of relative measure $\varepsilon$" add "(and stable under replacing the
+- **O2** Abstract: "with a constant of order $n^{1+1/r+1/s}$" → "with a constant $O(n^{1+1/r+1/s})$ when $1/r+1/s>1$".
+- **O3** §1.1, line 67: "The quoted passage asks whether" → "The quoted passage raises the question whether".
+- **O4** §1.3 item 2: after "with exceptional set of relative measure $\varepsilon$" add "(and stable under replacing the
   exceptional cubes by any disjoint family covering them, compare Remark~\ref{r:NPTV})".
-- **O6** §1.3 item 3 or Remark 4.12: add the one-line real-to-complex step for general forms. For real $u_j,v_k$,
+- **O5** §1.3 item 3 or Remark 4.12: add the one-line real-to-complex step for general forms. For real $u_j,v_k$,
   $|\Lambda(u,v)|\le\sum_{j,k}|\Lambda(u_j,v_k)|\le4C\eta^{-1}\int\mathcal M_{r,s}(u,v)$ by Lemma 2.2, and then
   [LL, proof of Thm 3.4] applies. This justifies "$\gamma^{r,s}_n\lesssim n^{1+1/r+1/s}\gamma^{r,s}_1$" for real forms.
-- **O7** Remark 3.2: the example is on $[0,1)\subset\R$; for $d>1$ use $\rho_j(x_1)$ (cosmetic).
-- **O8** Remark 4.10: mention that the two parity parts are $L^2$-bounded (norm $\le\frac12$), which is part of NPTV's
+- **O6** Remark 3.2: the example is on $[0,1)\subset\R$; for $d>1$ use $\rho_j(x_1)$ (cosmetic).
+- **O7** Remark 4.10: mention that the two parity parts are $L^2$-bounded (norm $\le\frac12$), which is part of NPTV's
   definition of a big Haar shift.
-- **O9** Lemma 5.3 (Cotlar step): write the positive part, $(|T_\varepsilon F(x)|-c'MF(x))_+\le|TF(\xi)|$ on $E$, before
+- **O8** Lemma 5.3 (Cotlar step): write the positive part, $(|T_\varepsilon F(x)|-c'MF(x))_+\le|TF(\xi)|$ on $E$, before
   taking square roots.

@@ -80,7 +80,83 @@ this paper", uses "appears to give", and ends "Nothing in this paper depends on 
 `0.122`, `n/5`, `eighth`, `appears to` finds only line 564 (the remark itself); the abstract, Theorems 1.6–1.7, Corollary 1.10
 and §6 use only the verified constants n/8.54, 0.049n, √n/8.2, 0.051√n.
 
-## Duty 4. Citations and quotations (interim; sources downloaded to `/tmp/cbdp_audit2/`, nothing saved in the repository)
+## Duty 2. The verified core as written
+
+- **Fixes of the hostile audit.** F1 applied: no sharpness claim for the factor n of Proposition 1.5(2); Remark 3.2 claims only
+  that the factor of Lemma 3.1 cannot be below √m, and §6.2(4) says the best factor is unknown. F2 applied: no Theorem 4.1, no
+  (H6), no conditional n log n bound for "general T" anywhere (search for `H6`, `conditional`, `randomi`: no hits); the
+  Lorist–Nieraeth attribution is correct. F3 applied: Remark 6.3 states hypothesis (iii) of [NPTV, Lemma 3.2]. The optional
+  points O1 (Cotlar with ν = 1/2: the square-root average in the proof of Lemma 5.3) and O2 (Theorem 3.7 applied to the two
+  1-separated pieces, Remark 4.10) of the hostile audit are taken over; O4 is respected (no claim that Haar shifts satisfy (ML)).
+- **Match with the verified arguments.** The test functions (s_k = 2^{-Lk}, L = max(n,3), quarter patterns, (S1)–(S4)), the index
+  classes, Lemmas 4.1–4.6 with Corollary 4.4, Proposition 4.7, Lemmas 4.8–4.9 and Theorems 1.6–1.7 are those of `constructor_A.md` §2 as re-derived in
+  `audit_hostile.md` §2, with the same constants (ρ_3 = 0.88393, 1 + 1/ln 2 = 2.44270, 4.2625 ≤ 4.27, 3.1053 + 2.7679/(σ−1),
+  0.8142√n, 4.07√n, c_H = 4G/π², 1.0566 < 1.06, 0.37n − 0.16). Theorems 1.8–1.9 follow constructor_A §3 with the local estimate
+  now proved in full (Lemmas 5.2–5.6, BEYOND item 7, assigned to auditor 1) and its constant renamed c_* (constructor: 2C_1);
+  the final constants 2·3^d√(π/2)c_*n and π3^dC_0c_*n log(n+1) agree with the constructor's 4√(π/2)3^dC_1n and
+  2π3^dC_0C_1n log(n+1) under c_* = 2C_1.
+- **Line-by-line reading of §§2–5** (statements of Theorems 1.x, proofs of §§3–5, with §4 in full): every inequality and
+  constant re-derived; no gap except the false generalization in Remark 4.11 (required change R2) and the two implicit routine
+  details noted under Item 8.
+- **Remark 4.11 as written is false** (found in the line-by-line reading; Remark 4.11 is BEYOND item 4, assigned to auditor 1).
+  (S1)–(S4) constrain f_k, g_k only on [0,1), while Lemma 4.5 and the case x ∉ [0,1) of Proposition 4.7 use that f and g vanish
+  outside [0,1). Counterexample: T = identity; f_k, g_k equal to Example S on [0,1) and to 1 on [1,6), 0 elsewhere. They take
+  values in {−1,0,1} and satisfy (S1)–(S4) (1 and 6 lie on every grid s_k/4·ℤ), and Σ_k∫f_kg_k = 5n, so the remark would give
+  γ^{1,1}_n(I) ≥ 5n/4.27. But γ^{1,1}_n(I) ≤ 1: for f, g ∈ L^∞_c, the dyadic cubes of side 2^{-j} meeting the supports form a
+  1-sparse family, ⟨⟨f⟩⟩_Q·⟨⟨g⟩⟩_Q ≥ |⟨f⟩_Q·⟨g⟩_Q|, and Σ_Q|Q|⟨f⟩_Q·⟨g⟩_Q = ∫E_jf·E_jg → ∫f·g. With "vanishing outside [0,1)"
+  added, the remark is correct (the proofs of §4 then apply verbatim). Nothing else in the paper uses Remark 4.11.
+- **John position and ℓ-position.** John's theorem is used for symmetric bodies in V (B_V ⊂ AK ⊂ √m B_V, cited [Joh48]);
+  Theorem 2.6 (MM*) is stated for symmetric bodies, linear A on V, absolute C_0, log(m+1); the cited combination
+  (FTJ/Lewis ℓ-position bounded by the K-convexity constant, Pisier's log bound, [Pis89, Ch. 2–3]) is correct (see Duty 4).
+- **Code rerun.** `code/check_constants.py` copied to `/tmp/cbdp_audit2/` and run single-threaded (`OMP_NUM_THREADS=1`, standard
+  library only, < 0.2 s): output identical to `code/check_constants.txt` (`diff` empty; 32 checks OK, "ALL CHECKS PASSED").
+  The script's closed form for ∬(x−y)^{-1} over rectangles was re-derived (∂_x∂_y[(x−y)log|x−y| − (x−y)] = −(x−y)^{-1}).
+  Cosmetic: its docstring says "Theorems 1.7 and 1.8" for the lower-bound constants, which are Theorems 1.6 and 1.7 of the
+  paper (optional O8; `code/` not edited).
+- **Independent numerics (evidence only).** `code_audit2/check_audit2.py` (numpy and mpmath, single-threaded, 36 s, 13 KB;
+  output `code_audit2/check_audit2.out`), written from the statements, not from `code/`:
+  - A. Both examples, n = 3 (L = 3, 2500 intervals) and n = 4 (L = 4, 1200 intervals), random and adversarial intervals
+    (endpoints near grid points of every scale, intervals leaving [0,1)): exact P_{1,1} (n = 3, maximum over zonotope
+    vertices), exact P_{2,2} (Gram matrices), exact P^pw. No violation of Corollary 4.4 (margins ≥ 0.73), of Lemma 4.6(1)
+    (|N(J)| ≤ N*(x), with equality attained), or of the pointwise majorants of Proposition 4.7 (margins ≥ 0.34). Maximal
+    values P_{1,1} = 0.698 (S) and 0.750 (H) for n = 3, consistent with the hostile audit.
+  - B. ∫_0^1 N* = 1.46875 (n = 3) and 1.34570 (n = 4), computed exactly (N* is constant on cells of mesh s_n/4); Monte Carlo in
+    exact integer arithmetic 1.24, 1.14, 1.05 (n = 5, 6, 8); bound 1 + (n/L)(1 + 1/ln 2) = 3.4427.
+  - C. Lemma 4.9 by two methods not used in `code/`: the Fourier series Σ_m ψ(m) = 0.37122687 = 4G/π² (difference 5·10^{-12});
+    direct quadrature of ⟨HW,V⟩ from H1_{[c,d)} = π^{-1}log|(x−c)/(x−d)|: ⟨HW,V⟩ − Nc_H = −0.067314, −0.068768, −0.069199
+    for N = 1, 2, 4 (bound 1.06; these agree to 6 digits with `code/check_constants.txt`).
+  - D. Remark 6.4: 2c_n^{-1}|B_n|^{-1/n}/(n/√e) = 1.161, 1.0266, 1.00049, 1.000007 for n = 10, 10², 10⁴, 10⁶; and
+    M*(AK) ≥ 2|B_n|^{-1/n}r(AK) for 200 random A in each of n = 2, 3, 4 (smallest ratio 1.15).
+
+## Duty 3. Wording versus status
+
+- **Novelty.** §1.5 says "As far as we can tell, Theorems 1.6, 1.7 and 1.9 are new"; Theorem 1.8 "may be folklore";
+  Proposition 1.5 "is elementary", with its ingredients credited to [NPTV, Lemma 3.2] and [Hyt, Lemma 4.1]. This matches
+  STATUS.md (R2, R3, R5 new as far as we can tell; R4 possibly folklore; R1 known in substance) and the literature conclusions of
+  `audit_hostile.md` §7. "(Q-pw) is open, and the growth rates in (Q-rate) have not been determined" is hedged ("As far as we
+  know"). No "first", "sharp" or "optimal" claims.
+- **Credits.** NPTV (Theorems 3.4, 3.7, Lemma 3.2), Hytönen (Proposition 4.6, Corollary 5.4, Examples 5.7, 5.10), Laukkarinen–
+  Lorist (Theorem A), Lerner (3.4), Lorist–Nieraeth, FTJ/Lewis/Pisier for the MM*-estimate, John: all credited where used. The
+  globalization partition of §5.3 is Lerner's (proof of [Ler16, Theorem 3.1]) and is not credited (optional O4).
+- **Overclaims of scope** (all minor, none affects a theorem):
+  - §6.2(3) says "the necessary loss is n" for all (r,s) with 1/r + 1/s > 1, but Theorem 1.6 covers only r, s ∈ [1,2]. For
+    s > 2 the L^s bodies are larger, so the lower bound does not transfer. Required change R4. (STATUS.md line 18 repeats
+    "between 1 and 1 + 1/r + 1/s"; the curator may wish to align it.)
+  - §1.3(3) states the LL bound "in our notation" for arbitrary real forms and refers to Remark 4.12, which treats only Λ_S
+    and Λ_H. For a general real form, the passage to a complex scalar bound needs the four forms Λ(u_i, v_j) with four sparse
+    families, and the union of four sparse families of arbitrary cubes is sparse only via a Carleson-to-sparse theorem for
+    general collections [Hänninen, Ark. Mat. 56 (2018) 333–339, arXiv:1709.10457: Carleson over unions ⇔ sparse, same
+    constant, for any countable family of Borel sets]. The statement is true; the justification is missing. Required
+    change R3.
+  - Abstract: "For sparse forms this was proved by Laukkarinen and Lorist" omits 1/r + 1/s > 1 (r, s are not yet defined
+    there); "Hence the exponent of n in any general implication … is at least 1" and the parallel sentence after Theorem 1.7
+    are proved for r, s ∈ [1,2] only. Optional O1.
+  - §1.1/§1.2: "The quoted passage asks whether …" and "the quoted passage, and its bilinear analogue, ask the following"
+    (including (Q-rate)). The passage states an unproved general claim; it does not ask (Q-rate). Optional O3.
+- **The paper's own limitations are stated honestly**: Remark 3.2 and §6.2(4) (F1), the remark after Proposition 6.2 ("We do not
+  know whether (PW_1) implies (ML)"), §6.2(1)–(2) (gaps √n versus n, the logarithm), Remark 4.13 (unverified constants).
+
+## Duty 4. Citations and quotations (sources downloaded to `/tmp/cbdp_audit2/`, nothing saved in the repository)
 
 - **Quotation.** Compared with `data/src/P114/main.tex` lines 359 and 361 (macros \cz, \bI_d, \F^d, \ref{s:HaarShift}
   expand to "Calderón–Zygmund", I_d, F^d, "3.3"): verbatim. Location "Section 1, page 3 of arXiv:1701.01907v3" is correct
@@ -93,14 +169,20 @@ and §6 use only the verified constants n/8.54, 0.049n, √n/8.2, 0.051√n.
 - **[LL] arXiv:2608.24802, Theorem A** (main.tex lines 259–269): 1 ≤ r,s < ∞, 1/r + 1/s > 1, Λ: L^∞_c × L^∞_c → ℂ bilinear,
   hypothesis with an η-sparse family and constant C_Sp, conclusion for ℂ^n-valued functions with a 1/(2·3^d)-sparse family
   and constant ≲_{d,r,s} n^{1+1/r+1/s}η^{-1}C_Sp; the dot product of bodies is the bilinear one (Section "General convex
-  bodies"). The paper's statement matches. Title and authors match.
+  bodies"). The paper's statement matches. Title and authors match. The translation "in our notation" for general real
+  forms is not covered by Remark 4.12 (see Duty 3 and R3).
+- **[Hänninen 2018]** (not cited by the paper; proposed in R3): Ark. Mat. 56 (2018), no. 2, 333–339,
+  doi:10.4310/arkiv.2018.v56.n2.a8 (Crossref); arXiv:1709.10457, main theorem: for a locally finite Borel measure without
+  point masses and a countable collection of Borel sets, coefficients are Carleson (Σ_{S⊂Ω}λ_S ≤ Cμ(Ω) for every union Ω of
+  sets of the collection) if and only if they are sparse, with the same constant.
 - **[Hyt] arXiv:2301.00617** (compiled locally for numbering): Lemma 4.1 (John, n^{3/2}), Proposition 4.6 (ε_n = nε,
   C_n = Cn^{3/2}; the single-scale hypothesis includes a covering condition), Corollary 5.4 ((1−ε_n)-sparse, c_n = cn^{3/2}),
   Example 5.7 (Dini CZOs: same class as Definition 5.1, and "[Ler16, (3.4)] is formally slightly weaker … as observed in
   [NPTV, Proof of Theorem 3.4]"), Example 5.10 (Banach-valued CZOs, local estimate with L¹(3Q;E)). All as cited.
 - **[Ler16]** NYJM 22 (2016) 341–349 (journal page; title matches). Display (3.4) is the recursive claim
   |T(fχ_{3Q_0})|χ_{Q_0} ≤ c_nC_T|f|_{3Q_0} + Σ_j|T(fχ_{3P_j})|χ_{P_j}; the partition of ℝ^n used in the globalization of
-  Theorems 1.8–1.9 is the one in the same proof.
+  Theorems 1.8–1.9, and the passage to the (2·3^d)^{-1}-sparse family {3Q}, are those of the proof of [Ler16, Theorem 3.1]
+  (uncredited in §5.3; optional O4).
 - **[LN] Lemma 6.3** (lastversion.tex §6): "If 𝒮 ⊂ 𝒟 is Λ-Carleson, then 𝒮 is 1/Λ-sparse" (dyadic lattice), as used.
 - **[LoN]**: scalar sparse domination of multilinear operators ⇒ vector-valued sparse domination for tuples of quasi-Banach
   function spaces with a multilinear UMD condition; averages of norms. As described.
@@ -115,33 +197,6 @@ and §6 use only the verified constants n/8.54, 0.049n, √n/8.2, 0.051√n.
   (1989) ✓; LoN Math. Z. 301 (2022) no. 1, 1107–1141 — Crossref/zbMATH/OpenAlex/Springer RIS give the article pagination
   1–35, the TU Delft copy of the final published version gives 1107–1141 (35 pages), so the paper's entry is correct; Ler16 ✓;
   Joh48 standard ✓.
-
-## Duty 2. The verified core as written (interim)
-
-- **Fixes of the hostile audit.** F1 applied: no sharpness claim for the factor n of Proposition 1.5(2); Remark 3.2 claims only
-  that the factor of Lemma 3.1 cannot be below √m, and §6.2(4) says the best factor is unknown. F2 applied: no Theorem 4.1, no
-  (H6), no conditional n log n bound for "general T" anywhere (search for `H6`, `conditional`, `randomi`: no hits); the
-  Lorist–Nieraeth attribution is correct. F3 applied: Remark 6.3 states hypothesis (iii) of [NPTV, Lemma 3.2]. The optional
-  points O1 (Cotlar with ν = 1/2: the square-root average in the proof of Lemma 5.3) and O2 (Theorem 3.7 applied to the two
-  1-separated pieces, Remark 4.10) of the hostile audit are taken over; O4 is respected (no claim that Haar shifts satisfy (ML)).
-- **Match with the verified arguments.** The test functions (s_k = 2^{-Lk}, L = max(n,3), quarter patterns, (S1)–(S4)), the index
-  classes, Lemmas 4.2–4.6, Proposition 4.7, Lemmas 4.8–4.9 and Theorems 1.6–1.7 are those of `constructor_A.md` §2 as re-derived in
-  `audit_hostile.md` §2, with the same constants (ρ_3 = 0.88393, 1 + 1/ln 2 = 2.44270, 4.2625 ≤ 4.27, 3.1053 + 2.7679/(σ−1),
-  0.8142√n, 4.07√n, c_H = 4G/π², 1.0566 < 1.06, 0.37n − 0.16). Theorems 1.8–1.9 follow constructor_A §3 with the local estimate
-  now proved in full (Lemmas 5.1–5.6, BEYOND items 1–7, audited by auditor 1) and its constant renamed c_* (constructor: 2C_1);
-  the final constants 2·3^d√(π/2)c_*n and π3^dC_0c_*n log(n+1) agree with the constructor's 4√(π/2)3^dC_1n and
-  2π3^dC_0C_1n log(n+1) under c_* = 2C_1.
-- **Line-by-line reading of §§2–5** (statements of Theorems 1.x, proofs of §§3–5, with §4 in full): every inequality and
-  constant re-derived; no gap except the false generalization in Remark 4.11 (required change R2) and the two implicit routine
-  details noted under Item 8.
-- **John position and ℓ-position.** John's theorem is used for symmetric bodies in V (B_V ⊂ AK ⊂ √m B_V, cited [Joh48]);
-  Theorem 2.6 (MM*) is stated for symmetric bodies, linear A on V, absolute C_0, log(m+1); the cited combination
-  (FTJ/Lewis ℓ-position bounded by the K-convexity constant, Pisier's log bound, [Pis89, Ch. 2–3]) is correct (see Duty 4).
-- **Code rerun.** `code/check_constants.py` copied to `/tmp/cbdp_audit2/` and run single-threaded (`OMP_NUM_THREADS=1`, standard
-  library only, < 0.2 s): output identical to `code/check_constants.txt` (`diff` empty; 32 checks OK, "ALL CHECKS PASSED").
-  The script's closed form for ∬(x−y)^{-1} over rectangles was re-derived (∂_x∂_y[(x−y)log|x−y| − (x−y)] = −(x−y)^{-1}).
-  Cosmetic: its docstring says "Theorems 1.7 and 1.8" for the lower-bound constants, which are Theorems 1.6 and 1.7 of the
-  paper (optional O-item; `code/` not edited).
 
 ## Duty 5. Build and writing rules — PASS
 

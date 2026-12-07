@@ -140,8 +140,14 @@ Eleven items.
 - c_m^{-1} ≤ √(πm/2) (Lemma 2.4(2)).
 
 ## Status
-**Paper audits 1 and 2 running.**
+**Paper audit 1: PASS WITH MINOR REVISIONS (R1, R2; O1–O8). Paper audit 2 running. Revisions after audit 2.**
 
 ## Audits
 - 2026-12-07 08:53 PT: paper audit 1 (bc-6db8cf8c…) and paper audit 2 (bc-b1440265…) launched (time box ~3 h). Blind checks of the statements beyond
   the verified list, derived before reading the paper's proofs: audit 1 items 1–7; audit 2 items 8–14.
+- 2026-12-07 09:24 PT: paper audit 1 (bc-6db8cf8c…, `AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS.** Items 1, 2, 3, 5, 6, 7 VALID; item 4 (Remark 4.11)
+  VALID WITH FIXES. Main results (Prop. 1.5, Theorems 1.6–1.9, Cor. 1.10) correct with fixes F1–F3 and right constants; `code/` reruns identically; an
+  independent calculation confirms the pairing values for H and the S pattern; quote verbatim; citations match; clean build. Required R1 (Remark 4.11
+  must also require f_k, g_k to vanish outside [0,1); counterexample in the report), R2 (the lower bound is proved only for r, s ∈ [1,2]: §6.2(3), line 157
+  and the abstract must say so); optional O1–O8.
+

@@ -167,7 +167,6 @@ class Poly3:
         prevD = None
         for k, t in enumerate(lev):
             Q = self.section(t)
-            Q = np.unique(np.round(Q, 12), axis=0)
             D = (Q[:, None, :] - Q[None, :, :]).reshape(-1, 2)
             if prevD is not None and k >= 1:
                 if not contained(D, prevD):
@@ -176,19 +175,26 @@ class Poly3:
         return T
 
 
-def contained(D, E, tol=1e-11):
-    """Is conv(D) contained in conv(E)? (E a planar point set, possibly degenerate)."""
-    E = np.unique(np.round(E, 12), axis=0)
-    if len(E) < 3:
-        return False if np.ptp(D, axis=0).max() > tol else True
-    try:
-        h = ConvexHull(E)
-    except Exception:
-        # degenerate (segment): containment only if D on the same segment
-        return False
+def contained(D, E, tol=1e-9):
+    """Is conv(D) contained in conv(E)? Planar point sets; affine-invariant test (E is whitened first)."""
+    mu = E.mean(0)
+    U, S, Vt = np.linalg.svd(E - mu, full_matrices=False)
+    scale = S.max() if S.max() > 0 else 1.0
+    if S.min() <= 1e-13 * scale:
+        # E degenerate (point or segment): its difference body has empty interior,
+        # treat D as not contained unless D is (numerically) inside the same segment
+        Dm = (D - mu) @ Vt.T / scale
+        Em = (E - mu) @ Vt.T / scale
+        if np.abs(Dm[:, 1]).max() > tol:
+            return False
+        return Dm[:, 0].min() >= Em[:, 0].min() - tol and Dm[:, 0].max() <= Em[:, 0].max() + tol
+    M = Vt.T / S
+    Ew = (E - mu) @ M
+    Dw = (D - mu) @ M
+    h = ConvexHull(Ew)
     A = h.equations
-    vals = D @ A[:, :2].T + A[:, 2]
-    return np.all(vals <= tol * (1 + np.abs(E).max()))
+    vals = Dw @ A[:, :2].T + A[:, 2]
+    return np.all(vals <= tol)
 
 
 def all_quantities(P):
