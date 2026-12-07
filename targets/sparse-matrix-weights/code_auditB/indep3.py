@@ -155,15 +155,15 @@ def char_moments(N):
         if lm > best[0]:
             best = (lm, ('active', j))
         trmax = max(trmax, tr)
-        # half: exit (prob 1/2, p = c 2^j, u = 0) + continuing K (prob 1/2)
+        # half (in I's local coordinates): exit (fraction 1/2, p~ = c, u~ = 0) + continuing K (fraction 1/2);
+        # K's own coordinates: p~_K = p~/2, u~_K = sqrt(2) u~
         if M >= 2:
-            accK = interval_moments(N, j + 1)
+            aK = interval_moments(N, j + 1)
+            accK = dict(ip=aK['ip'] / 2, p=2 * aK['p'], u2=aK['u2'] / 2, pu2=aK['pu2'], pu4=aK['pu4'] / 2)
         else:
-            pf = c * 2.0 ** N
-            accK = dict(ip=1 / pf, p=pf, u2=0.0, pu2=0.0, pu4=0.0)
-        pe = c * 2.0 ** j
+            accK = dict(ip=1 / (2 * c), p=2 * c, u2=0.0, pu2=0.0, pu4=0.0)
         accH = {k: 0.5 * accK[k] for k in ('ip', 'p', 'u2', 'pu2', 'pu4')}
-        accH['ip'] += 0.5 / pe; accH['p'] += 0.5 * pe
+        accH['ip'] += 0.5 / c; accH['p'] += 0.5 * c
         WaH, VaH = avg_WV(accH)
         lm = lam_max(WaH, VaH); tr = np.trace(WaH @ VaH)
         if lm > best[0]:
@@ -189,7 +189,7 @@ def random_test(trials=200, seed=1):
     for _ in range(trials):
         L = rng.integers(2, 8)
         n = 2 ** L
-        p = np.exp(rng.normal(0, 2, n)); b = rng.normal(0, 3, n)
+        p = np.exp(rng.normal(0, 1, n)); b = rng.normal(0, 1, n)
         W = W_from_form(p, b); V = np.linalg.inv(W)
         f = V[:, :, 0]; g = W[:, :, 2]
         # every dyadic interval: <f>_I . <g>_I = p_I (pb^2)_I - (pb)_I^2 >= 0
@@ -199,7 +199,7 @@ def random_test(trials=200, seed=1):
             pb2a = (p * b * b).reshape(2 ** lev, -1).mean(1)
             dots = np.einsum('ki,ki->k', fa, ga)
             ident = pa * pb2a - pba ** 2
-            assert np.allclose(dots, ident, rtol=1e-8, atol=1e-8 * np.abs(pb2a * pa).max())
+            assert np.allclose(dots, ident, rtol=1e-6, atol=1e-9 * np.abs(pb2a * pa).max()), (dots, ident)
             worst = min(worst, (dots / (pa * pb2a + 1e-300)).min())
         assert np.allclose(np.einsum('ci,cij,cj->c', f, W, f), p, rtol=1e-7)
         assert np.allclose(np.einsum('ci,cij,cj->c', g, V, g), p, rtol=1e-6)

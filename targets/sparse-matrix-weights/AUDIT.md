@@ -46,3 +46,11 @@ Version audited: `constructor_A.md` at `3d9856b`, with `code_A/`.
 - Open: the question itself (α < 3/2 for general 2×2 and d×d weights); hostile numerics: no growth beyond Q for 2×2; the new Domelevo–Petermichl
   preprint (arXiv:2611.29784: Q√log Q for 2×2 martingale multipliers, Q^{3/2} for 3×3) suggests the answer may depend on the dimension.
 
+## Blind reconstruction B (d = 3), level 1 (bc-cdaa6299…, `blind_reconstruction_B.md`), finished 2026-12-07 04:02 PT — recorded by the coordinator
+**VALID**, no missing step: c = 1/11288 for every Q ≥ 96 (c = 1/400 for Q ≥ 1600); for d ≥ 3 use W ⊕ I_{d−3}. Construction: the 3×3 weight of
+Domelevo–Petermichl §4 on their tree with two continuing grandchildren per active interval, ⟨Wz,z⟩ = z₁²/p + (z₂−bz₁)² + p(z₃−bz₂+½b²z₁)²;
+S = the active intervals (exactly ½-sparse); test with f = Ve₁ = p(1,b,b²/2), g = We₃ = p(b²/2,−b,1), so ⟨f⟩_I·⟨g⟩_I = ⟨p⟩_I⟨pb²⟩_I − ⟨pb⟩_I² ≥ 0
+for every I (no cancellation); ⟨L_S f, g⟩ ≥ N²/12 against ‖f‖‖g‖ ≍ √N, while [W]^{dy} ≤ 48N over all dyadic intervals. Numerics (evidence):
+‖L_S‖/[W]^{3/2} ≈ 0.14 for N = 2..13. Coordinator's comparison: the same weight family and the same variance-positivity mechanism as
+constructor B (§ on d ≥ 3); constants differ (constructor: 0.0215 for Q ≥ 1564). Hostile audit B pending.
+
