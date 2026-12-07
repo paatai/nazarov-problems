@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16).
 
 ## Papers in progress
+- exp-sum-zeros (N125): writer running (bc-c70dc2e6…).
 - zygmund-union (N132): paper written (15 pp.); paper audits 1, 2 running (bc-75a25a7a…, bc-451ea748…).
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -38,7 +39,7 @@ PAUSED).
 ## Sixth wave (launched 15:47 PT; constructors time-boxed ~3 h, incremental saving)
 - exp-sum-zeros (P004-Q1 / N125): VERIFIED partial (18:53 PT; hostile + blind B): every disc of radius 0.26 has ≤ n−1 zeros (Hayman: 0.025);
   an (n−1)-fold zero repels other zeros to distance n/40 (n ≥ 120); cluster repulsion (δ ≈ 0.15); and (19:05 PT, blind A) n = 2 sharp, (1+ε)(n−1) + C(ε)r,
-  HCIZ criterion, (n−1)-fold-zero bounds. Problem 1 open. Paper writer launched.
+  HCIZ criterion, (n−1)-fold-zero bounds. Problem 1 open. Paper writer running (bc-c70dc2e6…).
 - turan-small-sets (W001-Q6 / N234): VERIFIED partial (18:33 PT; hostile + blind A): window bound C1 (Q6 when spread·|E| = o(n)), sharp rate T2,
   sup ⇔ L² (E). Hostile also VALID (with fixes) for Theorem M, P8–P10 and the cluster tools; blind B (bc-33e6a9d8…: M, P9, P10) running; paper after it.
 - skeleton-topology (P037-Q6 / N068, finite configurations of the GEF skeleton): constructor A done (18:41 PT), question not settled; partial claims
