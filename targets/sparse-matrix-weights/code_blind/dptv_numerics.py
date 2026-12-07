@@ -33,6 +33,20 @@ def frame_mat(phi, x, y):
     return R @ np.diag([x, y]) @ R.T
 
 
+def params_norot(Q, delta0, N, dt=float):
+    """Same eigenvalue dynamics with the rotations switched off (delta = 0): a diagonal weight."""
+    Q, delta0, qq = dt(Q), dt(delta0), dt(q)
+    r = dt(2) - dt(1) / Q
+    a, b = dt(1), (delta0 / qq) ** 2
+    c = Q / (a * b)
+    out = []
+    for n in range(N + 1):
+        out.append(dict(a=a, b=b, a_s=c * a, b_s=c * b, d=dt(0), th=dt(0),
+                        at=a, bt=b, ats=c * a, bts=c * b, s=dt(1)))
+        a, b = r * a, b / r
+    return out, r
+
+
 def params(Q, delta0, N, dt=float):
     """Eigenvalue sequences of [DPTV, (4.7)-(4.10)] for generations 0..N.
 
@@ -58,14 +72,14 @@ def params(Q, delta0, N, dt=float):
 
 
 # ---------------------------------------------------------------- (b) recursion
-def recursion_norms(Q, delta0, N):
+def recursion_norms(Q, delta0, N, rotations=True):
     """Return ||R_D f||^2/alpha_0 and ||L_D f||^2/alpha_0 for f = V 1 e, e = a_0, D = S_0..S_{N-1}.
 
     Rotation covariance: every quantity attached to K in S_k equals R(phi_K) X_k R(phi_K)^T with X_k
     depending only on k, so one 2x2 recursion per generation suffices.
     """
     dt = np.longdouble
-    P, r = params(Q, delta0, N, dt)
+    P, r = (params if rotations else params_norot)(Q, delta0, N, dt)
     e = np.array([dt(1), dt(0)])
     Z = np.zeros((2, 2), dtype=dt)
     M = Z.copy()      # M(K) = sum_{J in S(K)} |J_+| W_{J+} V_{J-}
@@ -92,9 +106,9 @@ def recursion_norms(Q, delta0, N):
 
 
 # ---------------------------------------------------------------- full weight (small N)
-def build_weight(Q, delta0, N):
+def build_weight(Q, delta0, N, rotations=True):
     """Pieces (left to right) with lengths and constant W; ranges of S-intervals and their halves."""
-    P, r = params(Q, delta0, N)
+    P, r = (params if rotations else params_norot)(Q, delta0, N)
     pieces = []                 # (length, W)
     S_rng = []                  # (gen, phi, start_piece, end_piece, mid_piece) for I in D (gen < N)
     leaf_rng = []
@@ -266,8 +280,10 @@ if __name__ == "__main__":
         for Q in (10, 20, 40, 80, 160, 320, 640, 1280):
             N = int(np.ceil(4 * Q)) + 2
             rr, ll, P = recursion_norms(float(Q), 0.01, N)
+            r0, l0, _ = recursion_norms(float(Q), 0.01, N, rotations=False)
             print(f"  Q={Q:5d} N={N:5d}: R: {rr / (q * q * Q ** 3):.4f}   L: {ll / Q ** 2:.4f}   "
-                  f"||Rf||/||Lf|| = {np.sqrt(rr / ll):.4f}, /sqrt(Q) = {np.sqrt(rr / ll / Q):.4f}")
+                  f"||Rf||/||Lf|| = {np.sqrt(rr / ll):.4f}, /sqrt(Q) = {np.sqrt(rr / ll / Q):.4f}   "
+                  f"[no rotation: R/(q^2Q^3) = {r0 / (q * q * Q ** 3):.4f}, ||Rf||/||Lf|| = {np.sqrt(r0 / l0):.4f}]")
     if part in ("c", "all"):
         print("(c) min_{I,J} tau(I,J) / (q^2 Q alpha_n r^{k-n})  (proof: >= 0.77)")
         for Q in (10.0, 50.0):

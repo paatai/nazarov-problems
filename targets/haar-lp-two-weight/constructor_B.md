@@ -18,10 +18,12 @@ $\eta_I=X_IY_I^{p-1}$ (so (B1) is $\sup_I\eta_I\le C_{B1}$).
 | B-3 | **Theorem 3 = M1.** For $p>2$: $[w,v]_{p,p}^{2r'}\le r^{r'}C_{B1}^{r'/(p-1)}\big(8^{p'}C_{B1}^{1/(p-1)}+(8/3)^{p'}(\frac{\beta_p}{2}C_{B3}^{1/p'}+\frac14C_{B5}^{1/p'})^{p'}\big)$. So **(b_p) ⇒ quadratic $A_p$**, quantitatively, using only (B1), (B3), (B5) | [proved] §3 |
 | B-4 | Corollary: by B-3 the missing lemma M1 of constructor A is settled. With constructor A's Theorem C, (b_p) ⇒ (E_p) at exponent $p>2$ **iff** M2 holds, i.e. iff (b_p) ⇒ (LT_p) quantitatively | [conditional on constructor A's Theorem C / Corollary C.1, unaudited] §3 |
 | B-5 | Corollary: (b_p) implies the two-weight bounds $\|M(gv)\|_{L^{p'}(w)}\le p\,C_{MS}^{1/p'}\|g\|_{L^{p'}(v)}$ and $\|M(fw)\|_{L^{p}(v)}\le p'\,C_{MS*}^{1/p}\|f\|_{L^{p}(w)}$ for the dyadic maximal operator, for every $1<p<\infty$ | [proved] §2 |
-| B-6 | Sufficient Carleson condition for (LT_p): if $\sum_{I\subseteq J}q_I^2\eta_I^{2/p}v(I)\le K v(J)$ for all $J$, then $C_{LT}\le(r'K)^{r'}$ | [proved] §4 |
-| B-7 | Model computations (flat trees, spines, gap trees): in each, (LT_p) is bounded by powers of the (b_p) constants | [heuristic / proved in the model] §5 |
-| B-8 | Constrained search: with $C_{B2},\dots,C_{B5}\le10$ (normalized, $C_{B1}=1$), depth 6–10, $p=3$: $C_{MT}\le2$ and $C_{LT}\le 46$, with no growth in the depth | [numerical] §6 |
-| M2 | (b_p) ⇒ (LT_p) | **open** (smallest missing statement, §7) |
+| B-6 | Sufficient Carleson condition for (LT_p): if $\sum_{I\subseteq J}q_I^2\eta_I^{2/p}v(I)\le K v(J)$ for all $J$, then $C_{LT}\le(r'K)^{r'}$ | [proved] §4.1 |
+| B-7 | Inside every Y-corona (two-sided ratio-2 stopping for $\langle w\rangle$), $(q_I^2)$ is $w$-Carleson with constant 32 (Lemma 4.3). With Carleson domination (Lemma 4.2), this gives $C_{LT}\le(\frac{32r'}{1-\theta})^{r'}C_{MT,\theta}$ (Prop. 4.4), where $C_{MT,\theta}$ is (MT) with a factor $\theta^{-\#\text{coronas}}$ | [proved] §4.2 |
+| B-8 | **$A_\infty$ case of M2.** If $w$ is entropy-$A_\infty$, then $C_{LT}\le(8r'[w]_{\rm Ent})^{r'}C_{MT}$. So (b_p) ⇒ (LT_p) for such $w$, and with Theorem C, (b_p) ⇒ (E_p) | [proved]; the last step is [conditional on constructor A's Theorem C] §4.2 |
+| B-9 | Heuristic: long plateaus of $\langle v\rangle\langle w\rangle$ across Y-coronas are paid for by (B1)-slack or by $w$-improbable steps; constructor A's "flat" regime cannot occur inside one corona | [heuristic] §5 |
+| B-10 | Constrained search, depth 6–10. With $C_{B2},\dots,C_{B5}\le10$ (normalized, $C_{B1}=1$) at $p=3$: $C_{MT}\le2$ and $C_{LT}\le 46$. No growth in the depth in any experiment | [numerical] §6 |
+| M2 | (b_p) ⇒ (LT_p) | **open**; reduced to the Missing Lemma (MT$_\theta$), §7 |
 
 ## 0. Conventions I checked against NOTE.md
 
@@ -172,7 +174,13 @@ $$(X_QY_Q)^{r'}\le C_{B1}^{r'/(p-1)}X_Q^{r'(p-2)/(p-1)}=C_{B1}^{r'/(p-1)}X_Q^{p'
 *Checks.*
 - **Scaling.** Under $v\to sv$, $w\to tw$, both sides scale like $(st^{p-1})^{2/(p-2)}$.
 - **C10.** In constructor A's spine C10, (B3) fails at rate $N$, consistent with the failure of $[w,v]_{p,p}$ there.
-- **Hypotheses used.** Only (B1), (B3), (B5) enter. (B2) and (B4) are not needed for M1, which confirms constructor A's guess that (B4), (B5) "are irrelevant here" only half-way. (B5) enters through $\widetilde C_{A2}$, but (B5) may be replaceable by (A2_p) itself.
+- **Hypotheses used.** Only (B1), (B3), (B5) enter. (B2) and (B4) are not needed for M1. (B5) enters only through Lemma 2.1, and any other bound for the single multiplier $L$ of Theorem 2 would do.
+  - Numerically, with only $C_{B3}\le2$ imposed, the search of §6 never found $C_{MT}>1.6$ [numerical]. So (B5) may be removable, but I have no proof.
+- **Numerical sanity check** [numerical], `code_B/verify_thm.py`, 160 random cascade pairs at depth 10, $p\in\{2.5,3,4,6\}$:
+  - Facts (a) and (c) hold at every leaf.
+  - The final inequality of Theorem 2 holds with ratio $\le0.09$.
+  - The upper bound of Theorem 1 holds, tested against random and adversarial $b_Q$, with ratio $\le0.82$.
+  - On the C10 spine the alternating-sign multiplier has $\int|L|^{p'}w/v(R)$ growing linearly in $N$, as it must.
 
 **Corollary 3.1 (B-4) [conditional on constructor A's Theorem C and Corollary C.1, unaudited].**
 - For $p>2$, (b_p) ⇒ (E_p) holds quantitatively **iff** M2 holds: $C_{LT}\le\Phi_2(C_{B1},\dots,C_{B5})$.
@@ -196,4 +204,123 @@ $$\int_JF_J^{r'}w\le r'\sum_{I\subseteq J}a_I\int_IF_I^{r'-1}w\le r'\Theta^{1/r}
 
 *Remark.* (B1) alone does not give $K<\infty$. The quantity $\sum_{I\subseteq J}q_I^2v(I)$ measures the $w$-oscillation as seen by $v$. The failure of the Carleson property is exactly where $w$ concentrates (non-$A_\infty$ behaviour seen by $v$). This is the regime of C10, where (B3) fails.
 
-(Sections 5–7 are being written.)
+### 4.2 Reduction of (LT_p) to a penalized maximal condition
+
+**Lemma 4.2 (Carleson domination) [proved].**
+- *Hypotheses.* $u$ a weight; $R$ dyadic; $\alpha_I,c_I\ge0$ for $I\subseteq R$; $1<t<\infty$. Assume $\sum_{I\subseteq J}\alpha_Iu(I)\le A\,u(J)$ for every dyadic $J\subseteq R$.
+- *Conclusion.*
+$$\Big\|\sum_{I\subseteq R}\alpha_Ic_I\chi_I\Big\|_{L^t(u)}\le A\,t\,\Big\|\sup_{x\in I\subseteq R}c_I\Big\|_{L^t(u)}.$$
+
+*Proof.*
+1. Let $h\ge0$ with $\|h\|_{L^{t'}(u)}=1$, and $\mathcal C(x)=\sup_{x\in I\subseteq R}c_I$. Then
+$$\int\sum_I\alpha_Ic_I\chi_Ih\,u=\sum_I\alpha_Iu(I)\,c_I\langle h\rangle^u_I\le\sum_I\alpha_Iu(I)\inf_I(\mathcal C\cdot M^uh),$$
+where $M^u$ is the dyadic $u$-maximal operator on $R$.
+2. **Carleson lemma.** For $F\ge0$, $\sum_I\alpha_Iu(I)\inf_IF\le A\int Fu$. By the layer-cake formula, the $I$ with $\inf_IF>s$ lie in maximal ones, which are disjoint and contained in $\{F>s\}$.
+3. Hence the sum is $\le A\int\mathcal C\,M^uh\,u\le A\|\mathcal C\|_{L^t(u)}\,t\,\|h\|_{L^{t'}(u)}$, by Doob's maximal inequality. ∎
+
+**Y-coronas.** For a dyadic $R$:
+- $\mathcal G(R)$: $R\in\mathcal G(R)$, and the children of $G\in\mathcal G(R)$ are the maximal dyadic $G'\subsetneq G$ with $Y_{G'}>2Y_G$ or $Y_{G'}<\frac12Y_G$.
+- $\mathrm{cor}(G)$: the dyadic $I\subseteq G$ not contained in a child.
+- $\kappa_R(I)$: for $I\subseteq R$, the number of $G\in\mathcal G(R)$ with $I\subseteq G$, minus one.
+
+**Lemma 4.3 [proved].** If $G\in\mathcal G(R)$ and $I_0\in\mathrm{cor}(G)$, then $\sum_{I\in\mathrm{cor}(G),\,I\subseteq I_0}q_I^2\,w(I)\le32\,w(I_0)$.
+
+*Proof.*
+1. **The stopped weight.** Let $\tilde w$ equal $Y_{G'}$ on each child $G'$ of $G$ and $w$ elsewhere on $G$.
+   - Children have $Y_{G'}\le2\cdot2Y_G$, and a.e. point of $G$ outside the children has $w\le2Y_G$. So $\tilde w\le4Y_G$.
+   - For $I\in\mathrm{cor}(G)$, $\Delta_I\tilde w=\Delta_Iw$.
+2. **Bessel.** By Bessel's inequality,
+$$\sum_{I\in\mathrm{cor}(G),I\subseteq I_0}\tfrac{|I|}4|\Delta_Iw|^2\le\int_{I_0}\tilde w^2\le4Y_G\,w(I_0).$$
+3. **Conclusion.** Finally $q_I^2w(I)=|\Delta_Iw|^2|I|/Y_I\le2|\Delta_Iw|^2|I|/Y_G$ for $I\in\mathrm{cor}(G)$. ∎
+
+**Proposition 4.4 [proved].** Let $p>2$ and $0<\theta<1$, and put
+$$C_{MT,\theta}:=\sup_R\frac1{v(R)}\int_R\sup_{x\in I\subseteq R}\big(X_IY_I\,\theta^{-\kappa_R(I)}\big)^{r'}w.$$
+Then $C_{LT}\le\big(\frac{32r'}{1-\theta}\big)^{r'}C_{MT,\theta}$. Note $C_{MT}\le C_{MT,\theta}$.
+
+*Proof.*
+1. **Carleson constant.** Let $\alpha_I=q_I^2\theta^{\kappa_R(I)}$ for $I\subseteq R$. Fix $J\subseteq R$, and let $G_J$ be the corona with $J\in\mathrm{cor}(G_J)$.
+   - The intervals $I\subseteq J$ lie in $\mathrm{cor}(G_J)$ or in $\mathrm{cor}(G)$ for coronas $G\subseteq J$, and $\kappa$ is constant on each corona.
+   - Coronas $G\subseteq J$ with $\kappa(G)=\kappa(G_J)+j$ ($j\ge1$) are pairwise disjoint.
+   - By Lemma 4.3, $\sum_{I\subseteq J}\alpha_Iw(I)\le32\,\theta^{\kappa(G_J)}\sum_{j\ge0}\theta^jw(J)\le\frac{32}{1-\theta}w(J)$.
+2. **Domination.** Apply Lemma 4.2 with $u=w$, $t=r'$, $c_I=X_IY_I\theta^{-\kappa_R(I)}$, noting $\alpha_Ic_I=q_I^2X_IY_I=|\Delta_Iw|^2X_I/Y_I$. ∎
+
+**Corollary 4.5 ($A_\infty$ case of M2) [proved; the last sentence is conditional on constructor A's Theorem C].**
+- *Hypothesis.* $[w]_{\mathrm{Ent}}:=\sup_J\frac1{w(J)}\int_Jw\log\frac{w}{\langle w\rangle_J}<\infty$.
+- *Conclusion.* For $p>2$, $C_{LT}\le(8r'[w]_{\mathrm{Ent}})^{r'}C_{MT}$. Hence, by Theorem 3, (b_p) ⇒ (LT_p) with constants depending on $p$, the (b_p) constants and $[w]_{\mathrm{Ent}}$. With Theorem C, (b_p) ⇒ (E_p) for every such $w$.
+- The entropy condition holds if $w$ is a dyadic $A_\infty$ weight in the Fujii–Wilson sense, by Stein's $L\log L$ lemma for the dyadic maximal function.
+
+*Proof.*
+1. **Entropy identity (finite depth, then a limit).** Write $\phi(a)=\frac12[(1+a)\log(1+a)+(1-a)\log(1-a)]=\sum_{k\ge1}\frac{a^{2k}}{2k(2k-1)}\ge\frac{a^2}2$. Since $Y_{I_\pm}=Y_I(1\pm q_I/2)$, telescoping gives
+$$\int_Jw\log\frac w{Y_J}=\sum_{I\subseteq J}w(I)\,\phi(q_I/2)\ \ge\ \tfrac18\sum_{I\subseteq J}q_I^2w(I).$$
+2. So $(q_I^2)$ is $w$-Carleson with constant $8[w]_{\mathrm{Ent}}$. Apply Lemma 4.2 with $c_I=X_IY_I$. ∎
+
+*Reading.*
+- Inside one Y-corona, (LT_p) costs no more than the maximal condition (MT), which is now known to follow from (b_p).
+- The only missing step for M2 is summing over the chain of Y-coronas, i.e. replacing $C_{MT}$ by $C_{MT,\theta}$.
+
+## 5. Why M2 should hold, and where a proof breaks (heuristics, not claimed)
+
+1. **What a counterexample to M2 must do.** By §4 it needs, on a large $w$-set, many Y-coronas along which $\Lambda_I=X_IY_I$ stays comparable to its supremum. A single growing chain is excluded: there the sum is dominated by its last term and (MT) applies.
+2. **Plateaus of $\Lambda$ across Y-coronas.** Between consecutive coronas $Y$ changes by a factor $\ge2$ up or $\le\frac12$ down. For $\Lambda$ to stay comparable, $X$ must move the opposite way.
+   - *(Y up, X down) steps* cost nothing in $w$-measure. But each multiplies $\eta=\Lambda Y^{p-2}$ by about $2^{p-2}$, so by (B1) at most $\frac{\log_2(C_{B1}/\eta_{\rm start})}{p-2}$ of them can occur net.
+   - *(Y down, X up) steps* gain slack but cost $w$-measure: the down-children of a corona carry at most half of its $w$-mass.
+   - $1/Y$ is a martingale under $w\,dx$, so along corona steps $\log Y$ has positive drift. Long balanced plateaus should therefore have exponentially small $w$-probability.
+   - The resulting bound $(\log\frac{C_{B1}}{\eta_{\rm start}})^{r'}\Lambda^{r'}w(G)\approx(\log\frac{C_{B1}}{\eta})^{r'}\eta^{2/(p-2)}v(G)$ is harmless for each corona top $G$.
+   - These are exactly the estimates (MT$_\theta$) would need. Making the large-deviation step rigorous, uniformly over all dyadic structures, is the gap.
+3. **Constructor A's "flat tree" regime is not a separate danger.** By Lemma 4.3, inside a Y-corona the total $\sum q_I^2w(I)$ is $\le32\,w$. Many $w$-jumps with $\langle w\rangle$ flat are impossible, and long jump sequences force corona changes, which is item 2.
+4. **Constructor A's C10.** There (LT) and (MT) blow up together (both $\asymp N$). By Theorem 3 this mechanism is now excluded under (b_p).
+
+## 6. Numerical evidence [numerical]
+
+Setup:
+- Code: `code_B/search.py` (evolution strategy over multiplicative cascades of depth $n$; child averages are $\langle u\rangle_I(1\pm c)$ with $|c|<0.98$) and `code_B/conds.py`.
+- Constraints are imposed as penalties. Violations are reported as $\le$ the bound up to 0.1%.
+- Constants are scale-normalized: $C_{B1}=1$, $C_{B2},C_{B4}$ divided by $C_{B1}$, $C_{B3},C_{B5}$ by $C_{B1}^{1/(p-1)}$, $C_{LT},C_{MT}$ by $C_{B1}^{2/(p-2)}$.
+- Best values found, 15000 iterations per run; two seeds for the first four rows, one seed for the last four:
+
+| $p$ | constraints | target | $n=6$ | $n=8$ | $n=10$ |
+|---|---|---|---|---|---|
+| 3 | $C_{B2..B5}\le10$ | LT | 39.5 | 45.3 | 44.7 |
+| 3 | $C_{B2..B5}\le10$ | MT | 1.79 | 1.96 | 1.61 |
+| 2.5 | $C_{B2..B5}\le10$ | LT | 2709 | 2399 | 3937 |
+| 6 | $C_{B2..B5}\le10$ | LT | 1.91 | 2.00 | 1.92 |
+| 3 | $C_{MT}\le2$ only | LT | 273 | 749 | 340 |
+| 4 | $C_{MT}\le2$ only | LT | 60.3 | 43.6 | 51.6 |
+| 3 | $C_{B3}\le2$ only | LT | 82.4 | 431 | 181 |
+| 3 | $C_{B3}\le2$ only | MT | 1.53 | 1.51 | 1.26 |
+
+Reading:
+- No growth with the depth $n$ was found in any row. This is weak evidence: an evolution strategy at depth $\le10$ cannot exclude logarithmic growth.
+- The large values at $p=2.5$ are consistent with the expected scale $C_{B2}^{2/(p-2)}=C_{B2}^4$.
+- The extremizers found have saturated jumps ($q_I^2\approx3.8$). Along them $\Lambda$ grows by a factor $\approx4$ per level, then decays, and the (LT) integrand is $\approx$ (jump size × the number of comparable terms) × $\sup\Lambda$. This is a bounded factor, raised to the power $r'$ (`code_B/inspect_best.py`).
+- With only (MT) or only (B3) imposed, $C_{LT}$ reaches the hundreds while $C_{B2},C_{B4}$ are large ($\sim$30 and $\sim$600). So (B2)/(B4) appear to matter for the size of $C_{LT}$ at fixed depth. Whether (B1)+(MT) alone imply (LT) with a huge constant is not decided by these data.
+
+## 7. The main remaining gap
+
+After Theorem 3, and conditional on constructor A's Theorem C, N004 at exponent $p>2$ is equivalent to M2, i.e. (b_p) ⇒ (LT_p). By Proposition 4.4 a sufficient statement is:
+
+**Missing Lemma (MT$_\theta$).** There is $\theta=\theta(p)\in(0,1)$ such that
+$$C_{MT,\theta}\le\Phi(p,C_{B1},\dots,C_{B5}).$$
+In words: the maximal testing condition (MT), which holds by Theorems 1–3, survives a geometric amplification $\theta^{-\kappa}$ in the number $\kappa$ of Y-coronas (two-sided ratio-2 stopping for $\langle w\rangle$) above the interval.
+
+Evidence:
+- **For.**
+  - (MT$_\theta$) holds when $\kappa$ is bounded, by Theorem 3.
+  - It holds when $w$ is entropy-$A_\infty$, where (LT) follows directly (Corollary 4.5).
+  - The heuristic of §5 shows that long $\Lambda$-plateaus across coronas need either (B1)-slack, which is exponentially penalized by $\eta^{2/(p-2)}$, or $w$-improbable down-steps.
+  - No counterexample to (LT) was found numerically under (b_p) (§6).
+  - Every model studied (spines, saturated chains, cascades) gives (LT) bounded by powers of the (b_p) constants once (MT) holds.
+- **Against / caution.**
+  - (MT$_\theta$) is strictly stronger than (LT) might require. Lemma 4.2 is lossy when $\Lambda$ decays along the chain of coronas, so a proof of M2 might have to avoid (MT$_\theta$).
+  - The large-deviation step needs a uniform lower bound on the drift of $\log Y$ per corona step under $w\,dx$. Jensen gives positivity, but I have not checked a uniform bound when the up-jumps of $Y$ are huge.
+  - Lai–Treil's example (Lebesgue vs. a Cantor measure with a free symbol) shows that dual testing can fail with all direct conditions intact. Here the symbol $|\Delta_Iw|^2$ is tied to the weight, and I could not reproduce such a failure.
+
+Dual remark for $p<2$: everything above applies to the swapped pair $(v,w)$ at exponent $p'$ (NOTE §2 self-duality).
+
+## References (as used; hypotheses stated where used)
+
+- [Bu] D. L. Burkholder, square function inequality for martingales with constant $\max(s,s')-1$ (used in Lemma 2.1 for the dyadic martingale of $f$ under $u\,dx$ on an interval).
+- Doob's maximal inequality for dyadic martingales under a locally finite measure: $\|M^\sigma g\|_{L^t(\sigma)}\le t'\|g\|_{L^t(\sigma)}$, $1<t<\infty$ (Lemmas 1.2, 4.2).
+- E. Sawyer's testing theorem for maximal operators: Lemma 1.2 is a self-contained dyadic version with constant $t'$.
+- Constructor A's Theorem C / Corollary C.1 (this folder; unaudited), used only in Corollary 3.1 and the last sentence of Corollary 4.5.
+- Stein's $L\log L$ lemma for the dyadic maximal function: $\int_J w\log^+(w/\langle w\rangle_J)\lesssim\int_JM_J w$; used only in the remark after Corollary 4.5.

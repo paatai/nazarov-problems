@@ -284,6 +284,137 @@ By Lemma~\ref{lem:core}(c), $\mu(B)=\mu(B\cap\Ac)+\sum_k\mu(B\cap J_k)=\sum_k\mu
 Hence $\mu(A)=1-\mu(B)\ge\varphi(\mu(\Ac))$, and $\mu(\Ac)=\mu(A_\delta)$ by Lemma~\ref{lem:core}(c).
 \end{proof}
 
+\section{The transfer lemma and boundary gaps}\label{sec:boundary}
+
+\begin{lemma}[transfer lemma]\label{lem:transfer}
+Let $0<\xi_0<\infty$, let $w\colon(0,\xi_0]\to(0,\infty)$ be nonincreasing and right-continuous, and let $W(d\xi)=w(\xi)\,d\xi$. Let $E\subset(0,\xi_0)$ be a Borel set such that
+\begin{equation}\label{eq:Wsparse}
+W\bigl(E\cap(\eta,\xi_0)\bigr)\le\delta\,W\bigl((\eta,\xi_0)\bigr)\qquad\text{for every }\eta\in(0,\xi_0).
+\end{equation}
+Then $|E\cap(\eta,\xi_0)|\le\delta(\xi_0-\eta)$ for every $\eta\in(0,\xi_0)$. In particular $|E|\le\delta\xi_0$.
+\end{lemma}
+
+\begin{proof}
+Fix $\eta\in(0,\xi_0)$. On $[\eta,\xi_0]$ the function $f=1/w$ is positive, bounded by $1/w(\xi_0)$, nondecreasing and right-continuous. Hence there is a finite positive Borel measure $\sigma$ on $(\eta,\xi_0)$, the Lebesgue--Stieltjes measure of $f$, such that $f(\xi)=f(\eta)+\sigma((\eta,\xi])$ for $\xi\in(\eta,\xi_0)$. For every Borel set $X\subset(\eta,\xi_0)$, since $fw=1$, Tonelli's theorem gives
+\begin{align}
+|X|=\int_X f\,dW
+&=f(\eta)\,W(X)+\int_X\int_{(\eta,\xi_0)}\mathbf 1_{\{\zeta\le\xi\}}\,d\sigma(\zeta)\,dW(\xi)\notag\\
+&=f(\eta)\,W(X)+\int_{(\eta,\xi_0)}W\bigl(X\cap[\zeta,\xi_0)\bigr)\,d\sigma(\zeta).\label{eq:abel}
+\end{align}
+Apply \eqref{eq:abel} to $X=E\cap(\eta,\xi_0)$. By \eqref{eq:Wsparse} at the point $\eta$, $W(X)\le\delta W((\eta,\xi_0))$. For $\zeta\in(\eta,\xi_0)$, since $W$ has no atoms, \eqref{eq:Wsparse} at the point $\zeta$ gives $W(X\cap[\zeta,\xi_0))=W(E\cap(\zeta,\xi_0))\le\delta W((\zeta,\xi_0))=\delta W([\zeta,\xi_0))$. Since $f(\eta)\ge0$ and $\sigma\ge0$, we obtain
+\[
+|E\cap(\eta,\xi_0)|\le\delta\Bigl[f(\eta)\,W\bigl((\eta,\xi_0)\bigr)+\int_{(\eta,\xi_0)}W\bigl([\zeta,\xi_0)\bigr)\,d\sigma(\zeta)\Bigr]=\delta\,\bigl|(\eta,\xi_0)\bigr|=\delta(\xi_0-\eta),
+\]
+where the first equality is \eqref{eq:abel} for $X=(\eta,\xi_0)$. Letting $\eta\downarrow0$ gives $|E|\le\delta\xi_0$.
+\end{proof}
+
+\begin{remark}\label{rem:transfer}
+(a) The proof expresses the nondecreasing function $1/w$ as a nonnegative combination of indicators of the terminal intervals $[\zeta,\xi_0)$, on each of which \eqref{eq:Wsparse} can be used. The same integration by parts, with the density $p$ of $\mu$ in the role of $1/w$, is how Nazarov, Sodin and Volberg \cite[Appendix]{NSV} and Bobkov and Nazarov \cite[(4.6)--(4.7)]{BN} treat the regular intervals, on which $p$ is monotone; there it passes from Lebesgue measure to $\mu$. Here it passes from $W$ to Lebesgue measure, and it will be applied with $w$ the derivative of the concave map $T$ of Lemma~\ref{lem:T}, which is monotone for every $\kappa$-concave $\mu$, whether or not $p$ is monotone.
+
+(b) The direction of monotonicity matters: the weight must not be heavier near the anchor $\xi_0$. For example, let $\xi_0=2$, $\delta=\frac12$, $w=\frac1{10}$ on $(0,1)$, $w=1$ on $[1,2]$, and $E=(0,\frac{21}{20})$. Then \eqref{eq:Wsparse} holds: for $\eta\ge\frac{21}{20}$ the left-hand side vanishes; for $1\le\eta<\frac{21}{20}$ it is at most $\frac1{20}<\frac12\cdot\frac{19}{20}$; for $\eta<1$ it equals $\frac{1-\eta}{10}+\frac1{20}$, which is less than $\frac12\bigl(\frac{1-\eta}{10}+1\bigr)$. But $|E|=\frac{21}{20}>\delta\xi_0$.
+\end{remark}
+
+\begin{lemma}\label{lem:bathtub}
+Let $0<c\le\infty$, let $\rho\ge0$ be nonincreasing on $(0,c)$, and let $E\subset(0,c)$ be a Borel set with $|E|\le\ell<c$. Then $\int_E\rho\le\int_0^\ell\rho$.
+\end{lemma}
+
+\begin{proof}
+Put $\ell'=|E|$; we may assume $\ell'>0$. Let $I=(0,\ell')$. Then $|E\setminus I|=\ell'-|E\cap I|=|I\setminus E|$, $\rho\le\rho(\ell')$ on $E\setminus I$ and $\rho\ge\rho(\ell')$ on $I\setminus E$. Hence $\int_E\rho-\int_I\rho=\int_{E\setminus I}\rho-\int_{I\setminus E}\rho\le\rho(\ell')\bigl(|E\setminus I|-|I\setminus E|\bigr)=0$, and $\int_I\rho\le\int_0^\ell\rho$ because $\rho\ge0$.
+\end{proof}
+
+Lemma~\ref{lem:bathtub} compares $E$ with a fixed monotone function, the density $p_\kappa$ of the extremal measure; it is not a rearrangement of $\mu$.
+
+\begin{proposition}[boundary gaps]\label{prop:boundary}
+Let $\mu$ be a $\kappa$-concave probability measure with supporting interval $K=(\alpha,\beta)$, let $x_0\in K$, and let $B'\subset(\alpha,x_0)$ be a Borel set such that
+\begin{equation}\label{eq:suffix}
+|B'\cap(y,x_0)|\le\delta(x_0-y)\qquad\text{for every }y\in(\alpha,x_0).
+\end{equation}
+Then $\mu(B')\le1-\varphi\bigl(\mu((x_0,\beta))\bigr)=\chi\bigl(\mu((\alpha,x_0))\bigr)$. Symmetrically, if $B'\subset(x_0,\beta)$ is a Borel set with $|B'\cap(x_0,y)|\le\delta(y-x_0)$ for every $y\in(x_0,\beta)$, then $\mu(B')\le1-\varphi(\mu((\alpha,x_0)))=\chi(\mu((x_0,\beta)))$. For $\mu=\nu_\kappa$, $x_0\in(0,c_\kappa)$ and $B'=(0,\delta x_0)$ the first bound is an equality.
+\end{proposition}
+
+\begin{proof}
+Let $T$ and $w$ be as in Lemma~\ref{lem:T}, let $\xi_0=T^{-1}(x_0)\in(0,c_\kappa)$, and let $E=T^{-1}(B')$, a Borel subset of $(0,\xi_0)$. We apply Lemma~\ref{lem:transfer} to $E$ and to the restriction of $w$ to $(0,\xi_0]$, which is positive, nonincreasing and right-continuous by Lemma~\ref{lem:T}(c). For $\eta\in(0,\xi_0)$, the map $T$ sends $(\eta,\xi_0)$ onto $(T(\eta),x_0)$ and $E\cap(\eta,\xi_0)$ onto $B'\cap(T(\eta),x_0)$. By Lemma~\ref{lem:T}(d) and \eqref{eq:suffix} with $y=T(\eta)$,
+\[
+W\bigl(E\cap(\eta,\xi_0)\bigr)=\bigl|B'\cap(T(\eta),x_0)\bigr|\le\delta\bigl(x_0-T(\eta)\bigr)=\delta\,W\bigl((\eta,\xi_0)\bigr).
+\]
+So \eqref{eq:Wsparse} holds, and Lemma~\ref{lem:transfer} gives $|E|\le\delta\xi_0$. Since $T$ pushes $\nu_\kappa$ forward to $\mu$, and $p_\kappa$ is nonincreasing, Lemma~\ref{lem:bathtub} (with $\ell=\delta\xi_0<c_\kappa$) and Lemma~\ref{lem:model}(c) give
+\[
+\mu(B')=\nu_\kappa(E)=\int_Ep_\kappa\le\int_0^{\delta\xi_0}p_\kappa=1-S(\delta\xi_0)=1-\varphi\bigl(S(\xi_0)\bigr)=1-\varphi\bigl(\mu((x_0,\beta))\bigr),
+\]
+because $S(\xi_0)=G(T(\xi_0))=\mu((x_0,\beta))$. Since $\mu(\{x_0\})=0$, we have $1-\varphi(\mu((x_0,\beta)))=\chi(\mu((\alpha,x_0)))$.
+
+For the symmetric statement apply the first one to the reflected measure $\check\mu$ (Lemma~\ref{lem:restriction}(b)), the point $-x_0$ and the set $-B'$. Finally, if $\mu=\nu_\kappa$, then $T$ is the identity, and $B'=(0,\delta x_0)$ satisfies \eqref{eq:suffix}, since $|B'\cap(y,x_0)|=(\delta x_0-y)_+\le\delta(x_0-y)$ for $0<y<x_0$; moreover $\nu_\kappa(B')=1-S(\delta x_0)=1-\varphi(\nu_\kappa((x_0,c_\kappa)))$ by Lemma~\ref{lem:model}(c).
+\end{proof}
+
+\begin{remark}\label{rem:boundary}
+For $\alpha=0$ and the half-line $B'=(0,\delta x_0)$, Proposition~\ref{prop:boundary} is \cite[Lemma~6.1]{BN} written for the complement: $\mu((\delta x_0,\beta))\ge\varphi(\mu((x_0,\beta)))$. In Proposition~\ref{prop:boundary} the set $B'$ is an arbitrary Borel set satisfying \eqref{eq:suffix}, and the density of $\mu$ need not be monotone on $(\alpha,x_0)$. A gap containing the mode of the density is exactly the exceptional case that \cite[Appendix]{NSV} and \cite[Proposition~4.1 and \S5]{BN} treat by surgery and decreasing rearrangement. Only \eqref{eq:kconc} for pairs of half-lines $(x,\beta)$ is used in the first part of Proposition~\ref{prop:boundary}, and only \eqref{eq:kconc} for pairs of half-lines $(\alpha,x)$ in the symmetric part.
+\end{remark}
+
+\section{Interior gaps}\label{sec:interior}
+
+\begin{proposition}[interior gaps]\label{prop:interior}
+Let $\mu$ be a $\kappa$-concave probability measure with supporting interval $K=(\alpha,\beta)$, let $\alpha<a<b<\beta$, and let $B'\subset(a,b)$ be a Borel set such that
+\begin{equation}\label{eq:twosided}
+|B'\cap(a,x)|\le\delta(x-a)\quad\text{and}\quad|B'\cap(x,b)|\le\delta(b-x)\qquad\text{for every }x\in(a,b).
+\end{equation}
+Then $\mu(B')\le\chi\bigl(\mu((a,b))\bigr)$.
+\end{proposition}
+
+\begin{proof}
+Put $u=\mu((\alpha,a))$, $v=\mu((b,\beta))$ and $s=u+v=1-\mu((a,b))$. Then $u,v>0$ and $s<1$. We have $F(a)=u<u/s$, and $F(b)=1-v>u/s$ because $s(1-v)-u=v(1-u-v)>0$. Hence there is a unique $z\in(a,b)$ with $F(z)=u/s$, and then $G(z)=v/s$. Let $\mu_L$ and $\mu_R$ be the normalized restrictions of $\mu$ to $K_L=(\alpha,z)$ and $K_R=(z,\beta)$; by Lemma~\ref{lem:restriction}(a) they are $\kappa$-concave with supporting intervals $K_L$ and $K_R$.
+
+The set $B_R=B'\cap(z,b)$ satisfies $|B_R\cap(y,b)|\le|B'\cap(y,b)|\le\delta(b-y)$ for $y\in(z,b)$. Proposition~\ref{prop:boundary} for $\mu_R$ on $K_R$, with $x_0=b\in K_R$, gives
+\[
+\mu_R(B_R)\le1-\varphi\bigl(\mu_R((b,\beta))\bigr)=1-\varphi\Bigl(\frac{v}{v/s}\Bigr)=1-\varphi(s).
+\]
+Likewise $B_L=B'\cap(a,z)$ satisfies $|B_L\cap(a,y)|\le\delta(y-a)$ for $y\in(a,z)$, and the symmetric part of Proposition~\ref{prop:boundary} for $\mu_L$ on $K_L$, with $x_0=a\in K_L$, gives $\mu_L(B_L)\le1-\varphi(\mu_L((\alpha,a)))=1-\varphi\bigl(u/(u/s)\bigr)=1-\varphi(s)$. Since $\mu(\{z\})=0$,
+\[
+\mu(B')=\frac us\,\mu_L(B_L)+\frac vs\,\mu_R(B_R)\le\Bigl(\frac us+\frac vs\Bigr)\bigl(1-\varphi(s)\bigr)=1-\varphi\bigl(1-\mu((a,b))\bigr)=\chi\bigl(\mu((a,b))\bigr).\qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:centre}
+(a) \emph{The transport centre.} Let $J=(a,b)$ and let $R$ be the increasing map that pushes the normalized restriction of $\mu$ to $K\setminus J$ forward to $\mu$; it is given by $F(R(x))=F(x)/s$ for $x\le a$ and $F(R(x))=(F(x)-\mu(J))/s$ for $x\ge b$. Then $R(a)=R(b)=z$. In dimension one, $R$ is the map of Bobkov's scheme (\S\ref{sec:intro-BB}) for the set $C=K\setminus J$, and $z$ is the point to which this plan contracts the gap.
+
+(b) \emph{One map from a two-sided model.} The increasing map from the probability measure $\frac us\check\nu_\kappa+\frac vs\nu_\kappa$ on $(-c_\kappa,c_\kappa)$, where $\check\nu_\kappa$ is the reflection of $\nu_\kappa$, to $\mu$ sends $0$ to $z$, and its restrictions to $(0,c_\kappa)$ and $(-c_\kappa,0)$ are the maps of Lemma~\ref{lem:T} for $\mu_R$ and for the reflection of $\mu_L$. So the proof of Proposition~\ref{prop:interior} uses one monotone map, from a two-sided model measure to $\mu$.
+
+(c) \emph{Optimality of the split.} At $z$ the two halves have the same normalized mass outside the gap: $\mu_L((\alpha,a))=\mu_R((b,\beta))=s$. If $J$ is split at another point $z'\in(a,b)$, the same argument gives $\mu(B')\le1-M_\kappa(u,F(z');\delta)-M_\kappa(v,G(z');\delta)$, because $F(z')\varphi(u/F(z'))=M_\kappa(u,F(z');\delta)$ by homogeneity. The function $M_\kappa(\cdot,\cdot;\delta)$ is concave and positively homogeneous of degree one on $[0,\infty)^2$ for $\kappa\le1$, hence superadditive, so this bound is at least $1-M_\kappa(s,1;\delta)=\chi(\mu(J))$. Thus the split at $z$ gives the best bound of this form. This remark is not used in the proofs.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:T1}}\label{sec:proofT1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:T1}]
+Let $K=(\alpha,\beta)$ and $B=K\setminus A$. By Lemma~\ref{lem:core}(c), $\mu(\Ac)=\mu(A_\delta)>0$, so $\Ac\neq\emptyset$. Let $J$ be a gap of $\Ac$. By Lemma~\ref{lem:gaps}, $J\ne K$, so $J$ is of one of the following three types.
+\begin{itemize}
+\item $J=(\alpha,b)$ with $b\in K$. By (S$_b$), $B\cap J$ satisfies \eqref{eq:suffix} with $x_0=b$, and Proposition~\ref{prop:boundary} gives $\mu(B\cap J)\le\chi(\mu((\alpha,b)))=\chi(\mu(J))$.
+\item $J=(a,\beta)$ with $a\in K$. By (P$_a$) and the symmetric part of Proposition~\ref{prop:boundary}, $\mu(B\cap J)\le\chi(\mu((a,\beta)))=\chi(\mu(J))$.
+\item $J=(a,b)$ with $a,b\in K$. By (P$_a$) and (S$_b$), $B\cap J$ satisfies \eqref{eq:twosided}, and Proposition~\ref{prop:interior} gives $\mu(B\cap J)\le\chi(\mu(J))$.
+\end{itemize}
+Lemma~\ref{lem:reduction} now gives $\mu(A)\ge\varphi(\mu(A_\delta))$.
+\end{proof}
+
+The proof shows that $\mu(A)\ge\varphi(\mu(\Ac))$ whenever $\Ac\ne\emptyset$, also when $\mu(\Ac)=0$; for $\kappa>0$ this gives $\mu(A)\ge(1-\delta)^{1/\kappa}$ in that case.
+
+\begin{remark}[what the proof uses]\label{rem:ingredients}
+(a) Elementary real analysis: the closedness of $\Ac$, Lebesgue's density theorem, and the decomposition of an open subset of the line into intervals. (b) The convexity of the explicit function $\chi$, through Lemma~\ref{lem:reduction}, which is \cite[Lemma~4.2]{BN}. (c) Transport: for each gap and each side of it, the increasing map from $\nu_\kappa$ to $\mu$, to $\mu_L$ or to $\mu_R$, and its concavity (Lemma~\ref{lem:T}); this is the only place where $\kappa$-concavity enters. (d) The equality case of $\nu_\kappa$ (Lemma~\ref{lem:model}(c)) and the bathtub inequality for its decreasing density (Lemma~\ref{lem:bathtub}). (e) The transfer lemma (Lemma~\ref{lem:transfer}). Not used: localization, the decreasing rearrangement of \cite[\S5]{BN}, the surgery of the exceptional interval of \cite[Appendix]{NSV} and \cite[Proposition~4.1]{BN}, extreme points, and any restriction on $\kappa$. Only part of the $\delta$-property is used, namely the one-sided conditions (P$_a$) and (S$_b$) at the endpoints of the gaps, for intervals contained in the closures of the gaps.
+\end{remark}
+
+\begin{remark}[measures with $\kappa$-concave tails]\label{rem:tails}
+The proof uses $\kappa$-concavity only through \eqref{eq:kconc} for pairs of half-lines with a common endpoint at infinity, that is, through the inequalities
+\begin{equation}\label{eq:tails}
+G\bigl(tx+(1-t)y\bigr)\ge M_\kappa\bigl(G(x),G(y);t\bigr),\qquad F\bigl(tx+(1-t)y\bigr)\ge M_\kappa\bigl(F(x),F(y);t\bigr),
+\end{equation}
+for $x,y\in K$ and $t\in(0,1)$. Indeed, Lemma~\ref{lem:T}(b) uses only the first inequality, the symmetric part of Proposition~\ref{prop:boundary} uses the second one through the reflection, and in Proposition~\ref{prop:interior} the relevant tails of $\mu_R$ and $\mu_L$ are $G/G(z)$ on $K_R$ and $F/F(z)$ on $K_L$, which satisfy \eqref{eq:tails} by the homogeneity of $M_\kappa$. Lemma~\ref{lem:core}(c) uses only the absolute continuity of $\mu$. Hence the conclusion of Theorem~\ref{thm:T1} holds for every probability measure $\mu$ on an open interval $K$ that has a density which is positive almost everywhere on $K$ and whose tail functions $F$ and $G$ satisfy \eqref{eq:tails}. This class is strictly larger than the class of $\kappa$-concave measures. For example, let $\kappa=0$, $K=(0,1)$ and $p(x)=c\,(1+\frac1{10}\sin5x)$, where $c\ge\frac{10}{11}$ is the normalizing constant. Then $|p'|\le\frac c2$ and $p^2\ge\frac{81}{100}c^2\ge\frac{81}{110}c>\frac c2$, so, since $F,G\le1$,
+\[
+(\log G)''=-\frac{p'G+p^2}{G^2}\le\frac{|p'|-p^2}{G^2}<0,\qquad(\log F)''=\frac{p'F-p^2}{F^2}\le\frac{|p'|-p^2}{F^2}<0,
+\]
+and \eqref{eq:tails} holds with $\kappa=0$. But at $x=\frac{3\pi}{10}\in K$ we have $p=\frac9{10}c$, $p'=0$ and $p''=\frac52c$, so $(\log p)''>0$ there and $\mu$ is not log-concave; its density is not unimodal either.
+\end{remark}
+
+\begin{remark}[in what sense this is a proof by transport]\label{rem:sense}
+The proof is of type (MT) (\S\ref{sec:intro-MT}): the equality case of $\nu_\kappa$ is transported to $\mu$, on each side of each gap, by the increasing map from $\nu_\kappa$ to $\mu$ or to a normalized restriction of $\mu$, and $\kappa$-concavity is used only through the concavity of these maps. It is not a proof by a single transference plan: the maps depend on the gap, and the gaps are combined by the convexity of $\chi$. Two further qualifications should be kept in mind. First, in dimension one every transport map between atomless measures is the monotone rearrangement, and the concavity of $T=G^{-1}\circ S$ is equivalent to the first inequality in \eqref{eq:tails}. So the proof can equally be read as a change of variables $\xi=S^{-1}(G(x))$ followed by the integration by parts of Lemma~\ref{lem:transfer}. The gain of this change of variables is that the weight $w=T'_+$ is monotone for every $\kappa$-concave $\mu$, whereas the density $p$ itself is monotone only away from its mode. Second, the bathtub step (Lemma~\ref{lem:bathtub}) compares a set with the decreasing density of $\nu_\kappa$; it is not a rearrangement of $\mu$.
+\end{remark}
+
 \bibliographystyle{amsplain}
 \begin{thebibliography}{NSV}
 \bibitem[BN]{BN} S.~G.~Bobkov and F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. in J. Math. Sci. (N.Y.) \textbf{152} (2008), no.~6, 826--839. Page numbers refer to the Zapiski version.
