@@ -1,4 +1,4 @@
-STATUS (2026-12-07 19:50 UTC): v1 (constructor A). Theorem A (every periodic point of $I$ in $\mathcal S_n$, $n\ge3$, in
+STATUS (2026-12-07 19:17 UTC): v1 (constructor A); orbit numerics for non-convex bodies (§7.2) running. Theorem A (every periodic point of $I$ in $\mathcal S_n$, $n\ge3$, in
 particular every solution of $IK=TK$ and of $I^2K=cRK$, is a centred ellipsoid) is [proved] modulo MSY Thm 1.1. Theorems B
 (global attraction for origin-symmetric convex bodies) and C (dichotomy for star bodies) are [proved] modulo MSY (+ FNRZ for C).
 Missing lemma for star bodies: §6.2. AUDIT PENDING for everything.
@@ -268,8 +268,10 @@ So the essential missing input is an a priori bound $\sup_jd_{BM}(I^jK,B_n)<\inf
 $d_{BM}(K_\varepsilon,B_n)\to\infty$, $d_{BM}(IK_\varepsilon,B_n)\to\infty$ ($\varepsilon\to0$): $K_\varepsilon=B_n\cup C_\varepsilon$, $C_\varepsilon$ the
 double cone of half-angle $\varepsilon$ around $\pm e_n$ truncated at height $h=\varepsilon^{-(n-1)/n}$ (smoothed to a star body).
 Then $|K_\varepsilon|\le C$ and $|IK_\varepsilon|\ge|IB_n|$ (monotonicity), so $\beta(K_\varepsilon)\ge\beta_0$. An ellipsoid $E\subseteq K_\varepsilon$
-with $K_\varepsilon\subseteq sE$ either has $\rho_E(e_n)\le2$ (then $s\ge h/2$) or is contained in a slab of width $O(\varepsilon\rho_E(e_n))$ around
-$\mathbb Re_n$ (convexity), forcing $s\gtrsim1/(\varepsilon h)=\varepsilon^{-1/n}$. Similarly $IK_\varepsilon$ is $\omega_{n-1}B_n$ plus a "plate"
+with $K_\varepsilon\subseteq sE$ either has $r:=\rho_E(e_n)\le2$ (then $s\ge h/2$) or $r>2$; in the latter case, for $q\in E$ at distance
+$d$ from $\mathbb Re_n$ the points $(1-\lambda)re_n+\lambda q\in E$ with $\lambda=\frac{r-1}{2(r+h)}$ lie outside $B_n$, hence in the cone, so
+$\lambda d\le\tan\varepsilon\,(r+\lambda h)$, i.e. $d=O(\varepsilon h)$: $E$ lies in a cylinder of radius $O(\varepsilon h)$ around $\mathbb Re_n$, and
+$B_n\subseteq sE$ forces $s\gtrsim1/(\varepsilon h)=\varepsilon^{-1/n}$. Similarly $IK_\varepsilon$ is $\omega_{n-1}B_n$ plus a "plate"
 of radius $\asymp\varepsilon^{-1/n}$ and thickness $\asymp\varepsilon^{1-1/n}$ around $e_n^\perp$, and the same ellipsoid argument gives
 $d_{BM}(IK_\varepsilon,B_n)\to\infty$. So the monotone quantity $\beta$ does not control Banach–Mazur distance, even on intersection
 bodies; Lemma M needs a different input.

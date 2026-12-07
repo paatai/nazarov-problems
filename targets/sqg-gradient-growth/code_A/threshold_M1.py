@@ -8,7 +8,7 @@ f is a real trigonometric polynomial f(x) = sum_k a_k cos(kx) + b_k sin(kx), k =
 import numpy as np
 from scipy.optimize import minimize
 
-NGRID = 1 << 14
+NGRID = 1 << 12
 X = np.linspace(0, 2 * np.pi, NGRID, endpoint=False)
 
 
@@ -62,10 +62,10 @@ if __name__ == "__main__":
     rng = np.random.default_rng(0)
     for K in [2, 3, 4, 6]:
         bestK = (np.inf, None)
-        for trial in range(60):
+        for trial in range(12):
             p0 = rng.normal(size=2 * K)
             obj = lambda p: min(M1(p, K)[0], 1e6)
-            r = minimize(obj, p0, method="Nelder-Mead", options=dict(maxiter=4000, xatol=1e-7, fatol=1e-9))
+            r = minimize(obj, p0, method="Nelder-Mead", options=dict(maxiter=1500, xatol=1e-7, fatol=1e-9))
             if r.fun < bestK[0]:
                 bestK = (r.fun, r.x)
         p = bestK[1] / np.max(np.abs(bestK[1]))

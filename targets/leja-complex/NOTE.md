@@ -1,4 +1,4 @@
-STATUS: v1 complete (2026-12-07 19:25 UTC) — note-writer pass finished; ledger entries C1–C4 point to `constructor_A.md` (unaudited).
+STATUS: v1.1 (2026-12-07 20:50 UTC) — note-writer pass finished; ledger C1–C6 updated after constructor A pass (claims there unaudited).
 
 # N162 / P129-Q1 — Lebesgue constants of Leja points in the complex plane
 
@@ -89,7 +89,7 @@ configurations $(x_k,\dots,x_{n-1},x)$ produced by $\tau$-Leja sequences on $K$ 
 ## 4. Case split
 
 - (a) $K\subset$ a line: [AN]/Pouchol (rotation + translation).
-- (b) $K\subset$ a circle (T1). Möbius images of lines; attacked by constructor A (§1–3 of `constructor_A.md`).
+- (b) $K\subset$ a circle (T1). Möbius images of lines; attacked by constructor A (§2–4 of `constructor_A.md`).
 - (c) $K$ with $\widehat K=\overline{\mathbb D}$ and $x_0\in\operatorname{int}\mathbb D$ (T2): $x_1,x_2,\dots\in\mathbb T$ is a weighted Leja sequence, weight $|z-x_0|$.
 - (d) $\tau$-Leja for sets with interior ($\overline{\mathbb D}$, $\tau<1$): points can leave the boundary; (R1)–(R2) still hold.
 - (e) Several components (T3): no single Möbius map straightens two circles.
@@ -99,7 +99,8 @@ configurations $(x_k,\dots,x_{n-1},x)$ produced by $\tau$-Leja sequences on $K$ 
 ## 5. Forbidden / false routes
 
 - Arbitrary-configuration (CKL) in $\mathbb C$: asserted false by [AN] (no explicit example written there). Any route must use either the
-  geometry of $K$ or the Leja property beyond (R1)–(R2). (Explicit complex counterexample: to be produced by killer/computation.)
+  geometry of $K$ or the Leja property beyond (R1)–(R2), or mutual separation (R2) of all nodes (not only from $y_0$). Explicit complex
+  example: golden rotation on $\mathbb T$ with $y_0=0$, $D/\Delta=1$, $I_1\approx q^{0.92}$ (`constructor_A.md` Prop. 7.4; growth [numerical]).
 - Fibre/self-similarity structure ($K=p^{-1}(E)$): exact only for $z\mapsto z^2$ on the disc. For $\deg p\ge3$, or $p\ne z^2$, the product
   $|\omega_F(p(z))|\prod_{\zeta\in\text{partial fibre}}|z-\zeta|$ has non-zero tangential derivative at the fibre points, so Leja points leave
   the fibres immediately.
@@ -115,8 +116,9 @@ configurations $(x_k,\dots,x_{n-1},x)$ produced by $\tau$-Leja sequences on $K$ 
 | id | claim | status |
 |---|---|---|
 | C0 | (R1), (R2) hold for every regular $K\subset\mathbb C$ and $\tau$-Leja sequence | [proved] in [AN] (proofs use no real structure; re-checked by note-writer) |
-| C1 | Möbius transfer: if $y_0,\dots,y_q$ lie on a circle $S$ and $p\in S$ is the antipode of $y_0$, $p\ne y_j$, then $I_\tau(y)\le I_\tau(\varphi(y))$ for a Möbius $\varphi:S\to\mathbb R\cup\{\infty\}$ with pole $p$ | [to prove]; proof in `constructor_A.md` Lemma 1; awaiting audit |
-| C2 | Polynomial $\Lambda_n$ for $\tau$-Leja sequences on every regular compact $K$ contained in a circle; AN-type bound with the real Key-Lemma exponent when $K$ lies in an open semicircle-free arc (angular length $<\pi$) | [to prove]; `constructor_A.md` Thm 2; awaiting audit |
-| C3 | Closed disc (or any $K$ with $\mathbb T\subset K\subset\overline{\mathbb D}$), Leja sequence with arbitrary $x_0\in K$: $\Lambda_n\le C(|x_0|)n^{A(|x_0|)}$ | [to prove]; `constructor_A.md` Thm 3; awaiting audit |
-| C4 | (CKL) fails for arbitrary complex configurations | [to check] (AN assertion); `constructor_A.md` §5 numerics |
-| C5 | (P) for finite unions of $\ge2$ disjoint discs, analytic curves, $\tau$-Leja on $\overline{\mathbb D}$ | open |
+| C1 | Möbius transfer: if $y_0,\dots,y_q$ lie on a circle $S$ and $p\in S$ is the antipode of $y_0$, $p\ne y_j$, then $I_\tau(y)\le I_\tau(\varphi(y))$ for a Möbius $\varphi:S\to\mathbb R\cup\{\infty\}$ with pole $p$ | [proved] in `constructor_A.md` Lemmas 1–2 (exact identity with one-signed factor); numerically checked; awaiting audit |
+| C2 | Polynomial $\Lambda_n$ for $\tau$-Leja sequences on every regular compact $K$ contained in a circle (AN form, exponent $2\kappa$); AN bound with the real exponent $\kappa$ when $K$ is antipode-free, e.g. lies in an arc of angular length $<\pi$ ($O(n^{13/4})$ for such arcs) | [proved] in `constructor_A.md` Thms A, B, Prop. 4.1, Cor. A2; awaiting audit |
+| C3 | Closed disc (or any $K$ with $\mathbb T\subset K\subset\overline{\mathbb D}$), Leja sequence with arbitrary $x_0=a\in\mathbb D$: $\Lambda_n\le C(a)n^{(1+2\kappa(\tau_a))(1+4\lvert a\rvert/(1-\lvert a\rvert^2))}$, $\tau_a=\frac{1-\lvert a\rvert}{1+\lvert a\rvert}$ | [proved] in `constructor_A.md` Thm C; awaiting audit |
+| C4 | (CKL) in the AN form (separation from $y_0$ only) fails in $\mathbb C$: golden rotation $y_0=0$, $y_j=e^{2\pi i(j-1)\varphi}$ has $D/\Delta=1$ and $I_1=\min_{\text{compositions of }q-1}\prod P_{\ell_i}$ (Sudler products) $\approx q^{0.92}$ | identity [proved], growth [numerical, exact DP to $q=2\cdot10^4$]; `constructor_A.md` Prop. 7.4, §6.3 |
+| C5 | (P) for finite unions of $\ge2$ disjoint discs, analytic curves, $\tau$-Leja on $\overline{\mathbb D}$ ($\tau<1$) | open; reduced to refined missing lemmas ML-2C, ML-curve, ML-disc (`constructor_A.md` §7) |
+| C6 | Missing lemma CKL$_{\rm sep}$: mutual $\Delta$-separation of $y_0,\dots,y_{q-1}$ and $\lvert y_j-y_0\rvert\le D$ $\Rightarrow$ $I_\tau\le C_\tau(D/\Delta)^{A_\tau}$; it implies (P) for every regular $K\subset\mathbb C$ | implication [proved]; lemma [proved] on lines and circles; open in general; [numerical] evidence for it (`constructor_A.md` §6.4, §7) |

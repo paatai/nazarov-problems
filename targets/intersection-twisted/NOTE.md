@@ -1,4 +1,4 @@
-STATUS (2026-12-07 19:35 UTC): NOTE v1 written (note-writer). Main claim C2 (all twisted / periodic points are ellipsoids, given MSY) is [proved] in `constructor_A.md` §3; AUDIT PENDING. Literature check of the one-step inequality and of Theorem A/B novelty PENDING.
+STATUS (2026-12-07 19:17 UTC): NOTE v1 written (note-writer). Main claim C2 (all twisted / periodic points are ellipsoids, given MSY) is [proved] in `constructor_A.md` §3; AUDIT PENDING. Literature check of the one-step inequality and of Theorem A/B novelty PENDING.
 
 # N107 / P068-Q1 / P076-Q1 / ATT-fnrz-intersection-body-fixed-periodic — twisted fixed and periodic points of the intersection body operator
 

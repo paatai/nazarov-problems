@@ -449,3 +449,4 @@
 - 2026-12-07 11:11 PT — centers-mean-width paper: both audits PASS WITH MINOR REVISIONS (abstract wording for bodies of revolution; Lemma 4.1 likely folklore; Steiner-point attribution corrected to Shephard 1968 + Schneider 1971; Cauchy–Schwarz step in Prop. 7.3). Revision round 1 applied with merged texts; clean 18-page build. Both auditors confirming.
 - 2026-12-07 11:13 PT — gef-deviations paper: audit 2 PASS (round 1), audit 1 PASS (round 2, one digit) ⇒ **Paper 52 FINAL** (17 pp.). STATUS.md, N078 sheet, STATE.md, README updated.
 - 2026-12-07 11:14 PT — centers-mean-width paper: both round-1 re-reviews PASS ⇒ **Paper 53 FINAL** (18 pp.). STATUS.md, N121 sheet, STATE.md, README updated.
+- 2026-12-07 11:19 PT — leja-complex (twelfth wave): constructor A finished (Möbius transfer; polynomial Lebesgue constants for subsets of circles, τ-Leja on 𝕋, disc with interior x_0; AN Key Lemma fails in ℂ). Hostile audit and blind reconstruction (L1–L5) launched.

@@ -177,6 +177,242 @@ All proofs of \eqref{Kk} that we found treat the parameter $\kappa$ directly, by
 \subsection{Organization}
 Section~\ref{sec:prelim} collects preliminaries. Section~\ref{sec:classes} defines the classes of derivations and the gap setting. Section~\ref{sec:liftings} proves Theorem~\ref{thm:A}, Section~\ref{sec:jensen} proves Theorem~\ref{thm:B}, and Section~\ref{sec:gamma} treats mixtures for $\kappa<0$ at the level of measures. Section~\ref{sec:certificates} introduces gap certificates and proves Theorem~\ref{thm:C}; Section~\ref{sec:negative} proves the positive results for $\kappa<0$ and states Conjecture~\ref{conj:H}. Section~\ref{sec:numerics} reports numerical evidence and Section~\ref{sec:open} lists open problems. Appendix~\ref{app:closed} proves the closedness of the set of log-concave laws on a compact interval.
 
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Means}
+
+\begin{lemma}\label{lem:means}
+Let $-\infty<\kappa\le1$.
+\begin{enumerate}
+\item[(a)] For $x>0$ the function $y\mapsto M_\kappa(x,y;\delta)$ is concave and increasing on $(0,\infty)$, with derivative $(1-\delta)\bigl(M_\kappa(x,y;\delta)/y\bigr)^{1-\kappa}$, and $\min(x,y)\le M_\kappa(x,y;\delta)\le\max(x,y)$.
+\item[(b)] For $0<u<1$ we have $\varphi_\kappa(u)>u^\delta$ if $\kappa>0$, $\varphi_\kappa(u)<u^\delta$ if $\kappa<0$, and $\varphi_\kappa(u)\le\delta u+1-\delta$ for every $\kappa\le1$.
+\item[(c)] The function $\varphi_\kappa$ is continuous, increasing and concave on $(0,1]$, with $\varphi_\kappa(1)=1$; we extend it to $[0,1]$ by continuity. The function $\chi_\kappa(t)=1-\varphi_\kappa(1-t)$ is convex and nondecreasing on $[0,1]$ with $\chi_\kappa(0)=0$. Hence $\chi_\kappa(t)/t$ is nondecreasing on $(0,1]$, and $\chi_\kappa(s)+\chi_\kappa(t)\le\chi_\kappa(s+t)$ for $s,t\ge0$ with $s+t\le1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $\kappa\ne0$ and $x,y>0$, $\partial_yM_\kappa=(1-\delta)M_\kappa^{1-\kappa}y^{\kappa-1}$, and for $\kappa=0$, $\partial_y(x^\delta y^{1-\delta})=(1-\delta)M_0/y$. By homogeneity $M_\kappa(x,y;\delta)/y=M_\kappa(x/y,1;\delta)$, and $u\mapsto M_\kappa(u,1;\delta)$ is nondecreasing on $(0,\infty)$; since $1-\kappa\ge0$, the derivative is positive and nonincreasing in $y$. The bounds hold because $\delta x^\kappa+(1-\delta)y^\kappa$ lies between $x^\kappa$ and $y^\kappa$ (for $\kappa=0$, $x^\delta y^{1-\delta}$ lies between $x$ and $y$).
+
+(b) For $\kappa\ne0$ and $0<u<1$ we have $u^\kappa\ne1$, so strict concavity of the logarithm gives $\log(\delta u^\kappa+1-\delta)>\delta\kappa\log u$; dividing by $\kappa$ gives the first two claims. For $0<\kappa\le1$, concavity of $t\mapsto t^\kappa$ gives $\delta u^\kappa+1-\delta\le(\delta u+1-\delta)^\kappa$; for $\kappa\le0$, $\varphi_\kappa(u)\le u^\delta\le\delta u+1-\delta$ by the inequality between the weighted geometric and arithmetic means.
+
+(c) Since $\varphi_\kappa(u)=M_\kappa(1,u;1-\delta)$, part (a) with the weights exchanged shows that $\varphi_\kappa$ is concave and increasing; the limit $\varphi_\kappa(0+)$ is $(1-\delta)^{1/\kappa}$ for $\kappa>0$ and $0$ for $\kappa\le0$. Hence $\chi_\kappa$ is convex and nondecreasing with $\chi_\kappa(0)=0$, which gives $\chi_\kappa(\lambda t)\le\lambda\chi_\kappa(t)$ for $\lambda\in[0,1]$. Applying this to $s=\frac{s}{s+t}(s+t)$ and $t=\frac{t}{s+t}(s+t)$ and adding gives the last claim (see also \cite[Lemma~2.1]{DT}).
+\end{proof}
+
+\subsection{\texorpdfstring{$\kappa$-concave measures}{kappa-concave measures}}
+
+\begin{lemma}[Borell]\label{lem:borell}
+Let $-\infty<\kappa\le1$.
+\begin{enumerate}
+\item[(a)] Let $\mu$ be a $\kappa$-concave probability measure on $\R^n$ that is not a Dirac mass. There are an affine subspace $L$ of dimension $d\ge1$ with $\mu(L)=1$, where necessarily $\kappa\le1/d$, a convex set $K_0\subset L$, open relative to $L$, with $\mu(K_0)=1$, and a density $p>0$ of $\mu$ on $K_0$ with respect to Lebesgue measure on $L$, such that $p(tx+(1-t)y)\ge M_{\kappa_d}(p(x),p(y);t)$ for $x,y\in K_0$, $t\in(0,1)$, where $\kappa_d=\kappa/(1-d\kappa)$; for $\kappa=1/d$ the density is constant. If $\kappa>0$, then $K_0$ is bounded. Conversely, a probability measure on $L$ with such a density is $\kappa$-concave.
+\item[(b)] If $\mu$ is $\kappa$-concave on $\R^N$ and $P:\R^N\to\R^n$ is affine, then $P_\#\mu$ is $\kappa$-concave. The normalized restriction of $\mu$ to a convex set of positive measure is $\kappa$-concave, and so is the image of $\mu$ under $x\mapsto-x$.
+\end{enumerate}
+In particular, a $\kappa$-concave probability measure on $\R$ that is not a Dirac mass has a positive density $p$ on an open interval $K_0$ and vanishes outside it; for $\kappa=-1/m<0$ we have $p=V^{-(m+1)}$ with $V$ positive and convex on $K_0$, since $\kappa_1=-1/(m+1)$.
+\end{lemma}
+
+\begin{proof}
+Part (a) is Borell's description \cite{Bor74,Bor75} as stated in \cite[\S3, Lemma~3.1 and pp.~59--60]{BN}, applied in $L$. For (b), let $X,Y\subset\R^n$ be Borel with $(P_\#\mu)(X)(P_\#\mu)(Y)>0$ and $t\in(0,1)$. Since $P$ is affine, $tP^{-1}(X)+(1-t)P^{-1}(Y)\subset P^{-1}(tX+(1-t)Y)$, and for every compact set $Z\subset tP^{-1}(X)+(1-t)P^{-1}(Y)$ the set $P(Z)$ is compact, contained in $tX+(1-t)Y$, and $(P_\#\mu)(P(Z))\ge\mu(Z)$. Since inner measures are suprema over compact subsets,
+\[
+(P_\#\mu)_*(tX+(1-t)Y)\ge\mu_*\bigl(tP^{-1}(X)+(1-t)P^{-1}(Y)\bigr)\ge M_\kappa\bigl((P_\#\mu)(X),(P_\#\mu)(Y);t\bigr)
+\]
+(compare \cite[Proposition~8.1, Step~2]{DT}). Restrictions are \cite[p.~60]{BN}, and the reflection is a linear map.
+\end{proof}
+
+\subsection{Cores}
+
+\begin{lemma}\label{lem:cores}
+Let $C\subset C'\subset\R^N$ be convex sets.
+\begin{enumerate}
+\item[(a)] \textup{(Endpoint form \cite[p.~57]{BN}.)} For a Borel set $E\subset C$, a point $x$ lies in $E^C_\delta$ if and only if $x\in E$ and $\mes(E\cap[x,y])\ge(1-\delta)|x-y|$ for every $y\in C$.
+\item[(b)] \textup{(Monotonicity in the ambient set.)} For a Borel set $E\subset C'$, $E^{C'}_\delta\cap C\subset(E\cap C)^{C}_\delta$.
+\item[(c)] If $T:\R^N\to\R^M$ is affine and injective on a segment $\Delta$, then $\mes(T(E\cap\Delta))/\mes(T(\Delta))=\mes(E\cap\Delta)/\mes(\Delta)$ for every Borel set $E$. In particular cores commute with affine bijections.
+\item[(d)] If $C$ has nonempty interior and $E\subset C$ is Borel, then $E^C_\delta\cap\operatorname{int}C\subset E^{\operatorname{cl}C}_\delta$, and $|E^{\operatorname{cl}C}_\delta|\ge|E^C_\delta|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $\Delta=[a,c]\ni x$, then $\mes(E\cap\Delta)=\mes(E\cap[a,x])+\mes(E\cap[x,c])\ge(1-\delta)(|a-x|+|x-c|)=(1-\delta)\mes(\Delta)$. (b) Segments in $C$ are segments in $C'$, and $E\cap\Delta=(E\cap C)\cap\Delta$ for $\Delta\subset C$. (c) An affine map that is injective on $\Delta$ multiplies lengths on $\Delta$ by a constant. (d) Let $x\in E^C_\delta\cap\operatorname{int}C$ and $y\in\operatorname{cl}C$. The points $y_k=x+(1-1/k)(y-x)$ lie in $\operatorname{int}C$, so $\mes(E\cap[x,y])\ge\mes(E\cap[x,y_k])\ge(1-\delta)|x-y_k|\to(1-\delta)|x-y|$, and (a) applies. The boundary of a convex set has Lebesgue measure zero, which gives the last claim.
+\end{proof}
+
+\subsection{The extremal measures}
+
+\begin{lemma}[{\cite[\S6]{BN}}, {\cite[Lemma~2.2]{DT}}]\label{lem:model}
+For $-\infty<\kappa\le1$ let $c_\kappa=1/\kappa$ if $\kappa>0$ and $c_\kappa=\infty$ if $\kappa\le0$, and let $\nu_\kappa$ be the probability measure on $(0,c_\kappa)$ with density $p_\kappa(\xi)=(1-\kappa\xi)^{1/\kappa-1}$ and tail $S(\xi)=\nu_\kappa((\xi,c_\kappa))=(1-\kappa\xi)^{1/\kappa}$ (for $\kappa=0$: $p_0(\xi)=S(\xi)=e^{-\xi}$). Then $\nu_\kappa$ is $\kappa$-concave, $p_\kappa$ is strictly decreasing for $\kappa<1$, and:
+\begin{enumerate}
+\item[(a)] $S(\delta\xi)=\varphi_\kappa(S(\xi))$ for $0\le\xi<c_\kappa$;
+\item[(b)] if $0<a<\delta c_\kappa$ and $A=(a,c_\kappa)$, then $A_\delta=[a/\delta,c_\kappa)$ and $\nu_\kappa(A)=\varphi_\kappa(\nu_\kappa(A_\delta))$;
+\item[(c)] if $\kappa=1/n$ with $n\ge2$ and $Q\subset\R^{n-1}$ is a convex body of volume $1$, then $C_n=\{(x,y)\in\R\times\R^{n-1}:0<x<n,\ y\in(1-x/n)Q\}$ is a convex set of volume $1$, and the image of Lebesgue measure on $C_n$ under $(x,y)\mapsto x$ is $\nu_{1/n}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $\kappa\ne0$, $p_\kappa^{\kappa/(1-\kappa)}=1-\kappa\xi$ is affine (for $\kappa<1$), and $p_1\equiv1$; so $\nu_\kappa$ is $\kappa$-concave by Lemma~\ref{lem:borell}(a), and $p_\kappa$ is strictly decreasing for $\kappa<1$. (a) $S^\kappa$ is affine: $S(\delta\xi)^\kappa=1-\kappa\delta\xi=\delta S(\xi)^\kappa+1-\delta$; for $\kappa=0$, $e^{-\delta\xi}=(e^{-\xi})^\delta$. (b) Let $x\in A$. Segments $[x,y]$ with $y>x$ lie in $A$. For $y<x$ the condition of Lemma~\ref{lem:cores}(a) holds trivially if $y\ge a$, and for $0<y<a$ it reads $x-a\ge(1-\delta)(x-y)$; this holds for all $y\in(0,a)$ if and only if $x-a\ge(1-\delta)x$, that is, $x\ge a/\delta$. So $A_\delta=[a/\delta,c_\kappa)$, and $\nu_\kappa(A)=S(a)=\varphi_\kappa(S(a/\delta))$ by (a). (c) If $y_i\in(1-x_i/n)Q$ for $i=1,2$ and $t\in(0,1)$, then $ty_1+(1-t)y_2\in(1-(tx_1+(1-t)x_2)/n)Q$ because $Q$ is convex; so $C_n$ is convex. Its section at $x$ has volume $(1-x/n)^{n-1}=p_{1/n}(x)$, and $\int_0^n(1-x/n)^{n-1}\dd x=1$.
+\end{proof}
+
+For $\kappa=1/n$ and $A=C_n\cap\{x>a\}$ with $0<a<\delta n$ (the cone $C_n$ minus a slab at its base $\{0\}\times Q$), Lemma~\ref{lem:cylinder} below gives $A_\delta=C_n\cap\{x\ge a/\delta\}$, so $|A|^{1/n}=\delta|A_\delta|^{1/n}+(1-\delta)|C_n|^{1/n}$ by Lemma~\ref{lem:model}(b): this is an equality case of (1.3) (for $\operatorname{cl}C_n$ as well, by Lemma~\ref{lem:cores}(d)), with $0<|A_\delta|<|C_n|$.
+
+\subsection{Log-concave probability measures on an interval}
+
+For an open interval $K\subset\R$ let $\LC(K)$ be the set of log-concave probability measures $\rho$ with $\rho(K)=1$. By Lemma~\ref{lem:borell}, $\rho\in\LC(K)$ if and only if $\rho$ is a Dirac mass at a point of $K$, or $\rho$ has a density $e^{-U}$ on an open interval $I\subset K$, with $U:I\to\R$ convex, and $\rho(\R\setminus I)=0$; we call $I$ the \emph{support interval} of $\rho$. We equip $\LC(K)$ with the topology of weak convergence; for every Borel set $E$ the map $\rho\mapsto\rho(E)$ is Borel.
+
+\begin{lemma}\label{lem:tails}
+Let $\rho$ have density $f=e^{-U}$ on $I=(u_1,u_2)$, with $U$ convex, and $\rho(\R\setminus I)=0$. Then $T(x)=\rho((x,\infty))$ is positive on $(-\infty,u_2)$ and $\log T$ is concave there.
+\end{lemma}
+
+\begin{proof}
+For $x\in I$, $T(x)/f(x)=\int_0^{u_2-x}e^{-(U(x+t)-U(x))}\dd t$. For fixed $t>0$ the increment $U(x+t)-U(x)$ is nondecreasing in $x$ by convexity, and the upper limit decreases in $x$; so $T/f$ is nonincreasing on $I$. Since $T$ is $C^1$ on $I$ with $T'=-f$, the derivative $(\log T)'=-f/T$ is nonincreasing, and $\log T$ is concave on $I$. On $(-\infty,u_1]$ (if $u_1>-\infty$) we have $\log T=0$; at $u_1$ the left derivative $0$ is at least the right derivative $-\lim_{x\downarrow u_1}f(x)\le0$. A continuous function that is concave on two adjacent intervals and whose left derivative at the common point is at least its right derivative is concave on the union.
+\end{proof}
+
+\begin{lemma}[equality cases]\label{lem:equality}
+Let $0<c<\infty$, $K=(0,c)$, $0<b<c$ and $\rho\in\LC(K)$. Then $\rho((\delta b,c))\ge\rho([b,c))^\delta$, with equality if and only if $\rho((0,\delta b])=1$ or $\rho([b,c))=1$.
+\end{lemma}
+
+\begin{proof}
+For $\rho=\delta_x$ both sides are $0$ if $x\le\delta b$, both are $1$ if $x\ge b$, and the left side is $1>0$ if $\delta b<x<b$. Now let $\rho$ have support interval $I=(u_1,u_2)\subset(0,c)$, and let $T(x)=\rho((x,\infty))$, so that $\rho((\delta b,c))=T(\delta b)$, $\rho([b,c))=T(b)$ and $T(0)=1$. If $T(b)=0$, the inequality is trivial, and equality means $T(\delta b)=0$, i.e.\ $\rho((0,\delta b])=1$. If $T(b)>0$, then $b<u_2$, and Lemma~\ref{lem:tails} gives $\log T(\delta b)\ge\delta\log T(b)+(1-\delta)\log T(0)=\delta\log T(b)$. In case of equality the concave function $\log T$ coincides with its chord over $[0,b]$ at the interior point $\delta b$, hence is affine on $[0,b]$: $T(x)=e^{-\lambda x}$ there, with $\lambda\ge0$. If $\lambda=0$, then $\rho([b,c))=1$. If $\lambda>0$, then $T<1$ on $(0,b]$, so $u_1=0$ and $f=e^{-U}=\lambda e^{-\lambda x}$ on $(0,b)$. Since $U$ is convex with slope $\lambda$ on $(0,b)$, we get $U(x)\ge U(b)+\lambda(x-b)$, i.e.\ $f(x)\le\lambda e^{-\lambda x}$, for $x\in[b,u_2)$. Hence $T(b)\le\int_b^c\lambda e^{-\lambda x}\dd x=e^{-\lambda b}-e^{-\lambda c}<e^{-\lambda b}$, a contradiction. The converse is clear.
+\end{proof}
+
+\section{Classes of derivations and the gap setting}\label{sec:classes}
+
+Throughout this section $\mu$ is a probability measure with supporting convex set $K\subset\R^n$ and $A\subset K$ is Borel.
+
+\subsection{Liftings and mixtures}
+
+\begin{definition}[\Cyl]\label{def:cyl}
+A \emph{cylinder lifting} of $\mu$ is a pair $(\nu,P)$, where $\nu$ is a log-concave probability measure with supporting convex set $\widetilde K\subset\R^N$ and $P:\R^N\to\R^n$ is an affine map with $P(\widetilde K)=K$ and $P_\#\nu=\mu$. The derivation applies \eqref{LC} to $\nu$ and $\widetilde A=\widetilde K\cap P^{-1}(A)$, and outputs the lower bound $\nu(\widetilde A_\delta)^\delta$ for $\nu(\widetilde A)=\mu(A)$.
+\end{definition}
+
+\begin{definition}[\Lin]\label{def:lin}
+A \emph{linear derivation} consists of a probability space $(\Theta,\pi)$ and, for each $\theta\in\Theta$, a log-concave probability measure $\nu_\theta$ with supporting convex set $K_\theta\subset\R^{N_\theta}$ and an affine map $P_\theta:\R^{N_\theta}\to\R^n$ with $P_\theta(K_\theta)\subset K$, such that $\theta\mapsto\mu_\theta(E)$ is measurable for every Borel set $E\subset\R^n$, where $\mu_\theta=(P_\theta)_\#\nu_\theta$, and $\mu=\int\mu_\theta\,\pi(d\theta)$. With $\widetilde A^\theta=K_\theta\cap P_\theta^{-1}(A)$, the derivation uses \eqref{LC} for $(\nu_\theta,\widetilde A^\theta)$, the inclusion $(\widetilde A^\theta)_\delta\supset K_\theta\cap P_\theta^{-1}(A_\delta)$ of Lemma~\ref{lem:cylinder}(b), and the identity $\mu(A)=\int\nu_\theta(\widetilde A^\theta)\,\pi(d\theta)$, and outputs
+\begin{equation}\label{eq:lin-output}
+\mu(A)\ \ge\ \int\mu_\theta(A_\delta)^\delta\,\pi(d\theta).
+\end{equation}
+\end{definition}
+
+The integrand in \eqref{eq:lin-output} is $\pi$-measurable: $A_\delta$ is universally measurable, so there are Borel sets $E_1\subset A_\delta\subset E_2$ with $\mu(E_2\setminus E_1)=0$, and then $\mu_\theta(E_1)=\mu_\theta(A_\delta)$ for $\pi$-almost every $\theta$. Taking $\Theta$ a point and $P$ with $P(K_\theta)=K$ gives \Cyl, by Lemma~\ref{lem:cylinder}(a).
+
+\begin{definition}[\Push]\label{def:push}
+A \emph{pushforward lifting} of $\mu$ is a pair $(\nu,T)$, where $\nu$ is a log-concave probability measure with supporting convex set $U\subset\R^N$ and $T:U\to K$ is a Borel map with $T_\#\nu=\mu$ and the \emph{core transfer property} $T^{-1}(A_\delta)\subset(T^{-1}(A))^U_\delta$ for every Borel set $A\subset K$. The derivation outputs $\mu(A)=\nu(T^{-1}(A))\ge\nu((T^{-1}(A))_\delta)^\delta\ge\mu(A_\delta)^\delta$.
+\end{definition}
+
+\subsection{The gap setting}\label{ssec:gap}
+
+From now on in this section $n=1$, $K=(\alpha,\beta)$ with $-\infty\le\alpha<\beta\le\infty$, $b\in K$, $J=(\alpha,b)$ and $G(b)=\mu([b,\beta))$. The \emph{admissible sets} of the gap $J$ are
+\[
+\cB_b=\bigl\{B'\subset J\text{ Borel}:\ |B'\cap[y,b]|\le\delta(b-y)\ \text{for every }y\in(\alpha,b)\bigr\},
+\]
+and the \emph{boundary-gap inequality} is
+\begin{equation}\tag{BG$_\kappa$}\label{BG}
+\mu(B')\le\chi_\kappa(\mu(J))=1-\varphi_\kappa(G(b))\qquad\text{for every }B'\in\cB_b .
+\end{equation}
+If $A\subset K$ is Borel, $\widetilde A$ is the closed core of $A$ \cite[Lemma~3.1]{DT} (a relatively closed subset of $K$ with $A_\delta=A\cap\widetilde A$ and $|\widetilde A\setminus A|=0$), and $J$ is a component of $K\setminus\widetilde A$ with $b\in\widetilde A$, then $J\setminus A\in\cB_b$ \cite[Lemma~3.2]{DT}.
+
+\begin{lemma}\label{lem:facts}
+Let $B'\in\cB_b$.
+\begin{enumerate}
+\item[(a)] For every $\rho\in\LC(K)$: $\rho(B')\le1-\rho([b,\beta))^\delta$.
+\item[(b)] For every finite measure $\lambda$ on $J$ with a nondecreasing density: $\lambda(B')\le\delta\lambda(J)$ \textup{(}compare \cite[(4.6)--(4.7)]{BN}\textup{)}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Put $A=K\setminus B'$. Every $x\in[b,\beta)$ lies in $A_\delta$: $x\notin B'$; segments $[x,z]$ with $z>x$ do not meet $B'$; for $y<x$ we have $|B'\cap[y,x]|=0$ if $y\ge b$ and $|B'\cap[y,x]|\le|B'\cap[y,b]|\le\delta(b-y)\le\delta(x-y)$ if $y<b$; now apply Lemma~\ref{lem:cores}(a). If $\rho=\delta_x$, the claim is trivial for $x<b$ (the right side is $1$) and for $x\ge b$ (both sides are $0$). Otherwise let $I\subset K$ be the support interval of $\rho$. By Lemma~\ref{lem:cores}(b), $(A\cap I)^I_\delta\supset A_\delta\cap I\supset[b,\beta)\cap I$, and \eqref{LC} for $\rho$ with supporting convex set $I$ gives $\rho(A)\ge\rho((A\cap I)^I_\delta)^\delta\ge\rho([b,\beta))^\delta$.
+
+(b) Choose a nondecreasing version $g$ of the density. For $t>0$ the set $\{g>t\}$ is an interval with right endpoint $b$ and finite length $\ell_t\le\lambda(J)/t$. Applying the definition of $\cB_b$ at its left endpoint (or at points $y$ decreasing to $\alpha$ if this endpoint is $\alpha$) gives $|B'\cap\{g>t\}|\le\delta\ell_t$. Hence $\lambda(B')=\int_0^\infty|B'\cap\{g>t\}|\dd t\le\delta\int_0^\infty\ell_t\dd t=\delta\lambda(J)$.
+\end{proof}
+
+\begin{proposition}[reduction to boundary gaps]\label{prop:reduction}
+Let $-\infty<\kappa\le1$. Suppose that \eqref{BG} holds for every $\kappa$-concave probability measure on $\R$ that has a positive density on an open interval $K$ and vanishes outside $K$, for every $b\in K$. Then \eqref{Kk} holds for every $\kappa$-concave probability measure on $\R$.
+\end{proposition}
+
+\begin{proof}
+Let $\mu$ be $\kappa$-concave on $\R$ with supporting convex set $K'$, and let $A\subset K'$ be Borel with $\mu(A_\delta)>0$. If $\mu=\delta_x$, then $x\in A_\delta\subset A$ and $\mu(A)=1$. Otherwise $\mu$ has a positive density on an open interval $K$ by Lemma~\ref{lem:borell}. The convex set $K'\cap K$ has full measure in $K$, hence is dense in $K$, and therefore contains $K=\operatorname{int}K$; so $K\subset K'$. By Lemma~\ref{lem:cores}(b), $\mu(A^{K'}_\delta)\le\mu((A\cap K)^K_\delta)$, so it suffices to prove \eqref{Kk} for $A\cap K$ relative to $K$. This is the one-dimensional theorem of \cite{DT} (Theorem~1.2 there), whose proof uses the closed core and the decomposition into gaps \cite[Lemmas~3.1--3.3]{DT}, the superadditivity of $\chi_\kappa$ \cite[Lemma~4.2]{BN}, and the boundary-gap estimate \cite[Proposition~4.4]{DT}, which is \eqref{BG}, applied to $\mu$, to its reflection, and, in the treatment of interior gaps \cite[Proposition~5.1]{DT}, to normalized restrictions of $\mu$ to subintervals and their reflections. All these measures are $\kappa$-concave with a positive density on an open interval \cite[Lemma~2.4]{DT}. Replacing \cite[Proposition~4.4]{DT} by the hypothesis proves the claim.
+\end{proof}
+
+\subsection{One-dimensional derivations and gap certificates}
+
+\begin{definition}[\OneD]\label{def:oned}
+For $n=1$, a derivation of \eqref{Kk} in the class \OneD\ follows the proof of Proposition~\ref{prop:reduction}, and obtains the estimate on each boundary gap (of $\mu$, of a reflection, or of a normalized restriction) only from \eqref{LC} for measures in $\LC(K')$ on subintervals $K'$, used through Lemma~\ref{lem:facts}(a), and from Lemma~\ref{lem:facts}(b). The $\kappa$-concavity of $\mu$ may be used to choose the measures to which these bounds are applied. Not used are \eqref{Kk} itself, the transfer and bathtub comparisons with $\nu_\kappa$ of \cite[\S4]{DT}, and the rearrangement of \cite[\S5]{BN}.
+\end{definition}
+
+The linear part of \OneD\ at one boundary gap is the following class.
+
+\begin{definition}[\Mixp]\label{def:mix}
+A \Mixp\ \emph{certificate} for $(\mu,b)$ is a triple $(w,\lambda_{\rm inc},\lambda_0)$, where $w$ is a finite Borel measure on $\LC(K)$, $\lambda_{\rm inc}$ is a measure on $J$ with a nondecreasing density, and $\lambda_0$ is a measure on $K$, such that
+\[
+\mu=\int\rho\,w(d\rho)+\lambda_{\rm inc}+\lambda_0 .
+\]
+Its \emph{value} is
+\[
+\val(w,\lambda_{\rm inc},\lambda_0)=\int\rho([b,\beta))^\delta\,w(d\rho)+(1-\delta)\lambda_{\rm inc}(J)+\lambda_0([b,\beta)).
+\]
+Let $\Phi^+(\mu,b)$ be the supremum of the values of all certificates, and $\Phi(\mu,b)$ the supremum over certificates with $\lambda_{\rm inc}=0$ (the class \Mix). A certificate \emph{reaches} \eqref{BG} if its value is at least $\varphi_\kappa(G(b))$.
+\end{definition}
+
+\begin{lemma}\label{lem:certificate}
+For every \Mixp\ certificate and every $B'\in\cB_b$, $\mu(B')\le1-\val(w,\lambda_{\rm inc},\lambda_0)$. In particular, a certificate that reaches \eqref{BG} proves \eqref{BG} for $(\mu,b)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:facts} and $\lambda_0(B')\le\lambda_0(J)$,
+\[
+\mu(B')\le\int\bigl(1-\rho([b,\beta))^\delta\bigr)w(d\rho)+\delta\lambda_{\rm inc}(J)+\lambda_0(J)=1-\val(w,\lambda_{\rm inc},\lambda_0),
+\]
+because $w(\LC(K))+\lambda_{\rm inc}(J)+\lambda_0(K)=\mu(K)=1$ and $\lambda_0(J)=\lambda_0(K)-\lambda_0([b,\beta))$.
+\end{proof}
+
+\begin{remark}\label{rem:class}
+(a) The bound of Lemma~\ref{lem:certificate} holds for all $B'\in\cB_b$ at once. This uniformity is what Proposition~\ref{prop:reduction} needs: there $B'=J\setminus A$ ranges over $\cB_b$ as $A$ varies. The decomposition may depend on $\mu$, $b$ and $\delta$.
+(b) The bound is a nonnegative linear combination of instances of Lemma~\ref{lem:facts}(a), of Lemma~\ref{lem:facts}(b) and of the trivial bound $\lambda_0(B')\le\lambda_0(J)$, whose left sides add up to $\mu(B')$ for every $B'$.
+(c) \Mix\ contains every \Lin\ decomposition of $\mu$ into measures of $\LC(K)$ applied at the gap $J$, every restriction to subintervals, and every change of log-concave measure. If $\mu$ is log-concave, the certificate $w=\delta_\mu$ has value $G(b)^\delta\ge\varphi_\kappa(G(b))$ for $\kappa\le0$.
+(d) Definition~\ref{def:oned} is stated informally; the negative result of Section~\ref{sec:certificates} is proved for the precise class \Mixp\ and the extensions in Remark~\ref{rem:extensions}.
+\end{remark}
+
+\section{Liftings}\label{sec:liftings}
+
+\begin{lemma}[cylinder lemma]\label{lem:cylinder}
+Let $K\subset\R^n$ be convex and $A\subset K$ Borel.
+\begin{enumerate}
+\item[(a)] Let $\widetilde K\subset\R^N$ be convex and $P:\R^N\to\R^n$ affine with $P(\widetilde K)=K$, and let $\widetilde A=\widetilde K\cap P^{-1}(A)$. Then $\widetilde A_\delta=\widetilde K\cap P^{-1}(A_\delta)$.
+\item[(b)] Let $K'\subset\R^{N'}$ be convex and $P':\R^{N'}\to\R^n$ affine with $P'(K')\subset K$. Then $(K'\cap P'^{-1}(A))_\delta\supset K'\cap P'^{-1}(A_\delta)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) Let $x\in K'$ with $P'x\in A_\delta$; then $x\in K'\cap P'^{-1}(A)$. Let $\Delta\subset K'$ be a segment containing $x$. If $P'$ is constant on $\Delta$, then $\Delta\subset P'^{-1}(A)$. Otherwise $P'$ is injective on $\Delta$, $P'(\Delta)\subset K$ is a segment containing $P'x$, and by Lemma~\ref{lem:cores}(c) the proportion of $\Delta$ occupied by $P'^{-1}(A)$ equals the proportion of $P'(\Delta)$ occupied by $A$, which is at least $1-\delta$.
+
+(a) The inclusion $\supset$ is (b). Conversely, let $x\in\widetilde A_\delta$; then $Px\in A$. Let $z\in K$, $z\ne Px$, and choose $x'\in\widetilde K$ with $Px'=z$. The segment $[x,x']$ lies in $\widetilde K$, and $P$ maps it injectively onto $[Px,z]$; by Lemma~\ref{lem:cores}(c), $\mes(A\cap[Px,z])/|Px-z|=\mes(\widetilde A\cap[x,x'])/|x-x'|\ge1-\delta$. By Lemma~\ref{lem:cores}(a), $Px\in A_\delta$.
+\end{proof}
+
+Lemma~\ref{lem:cylinder}(a) is \cite[Lemma~A.3]{BM} in the dual form for enlargements; for linear functionals see \cite[Proposition~8.1, Step~1]{DT}. It proves Theorem~\ref{thm:A}(a): if $P_\#\nu=\mu$, then $\nu(\widetilde A)=\mu(A)$ and $\nu(\widetilde A_\delta)=\mu(A_\delta)$, so every inequality between these two numbers is the same for $(\nu,\widetilde A)$ and for $(\mu,A)$.
+
+\begin{proposition}[Theorem~\ref{thm:A}(b)]\label{prop:marginals}
+Let $N\ge1$. The following are equivalent.
+\begin{enumerate}
+\item[(i)] Inequality \textup{(1.3)} holds for every convex body $K\subset\R^N$ and every Borel set $A\subset K$ with $|A_\delta|>0$.
+\item[(ii)] \textup{(K$_{1/N}$)} holds for every $1/N$-concave probability measure on $\R^n$, for every $n\ge1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(ii)$\Rightarrow$(i): the normalized Lebesgue measure on $K$ is $1/N$-concave with supporting convex set $K$, and (K$_{1/N}$) for it is (1.3) divided by $|K|^{1/N}$.
+
+(i)$\Rightarrow$(ii): Let $\mu$ be $1/N$-concave on $\R^n$ with supporting convex set $K'$, and let $A\subset K'$ be Borel with $\mu(A_\delta)>0$. If $\mu$ is a Dirac mass, $\mu(A)=1$. Otherwise let $L$, $d$, $K_0$ and $p$ be as in Lemma~\ref{lem:borell}(a); then $1\le d\le N$ and $K_0$ is bounded. As in the proof of Proposition~\ref{prop:reduction}, the convex set $K'\cap K_0$ has full measure in the relatively open convex set $K_0$, so $K_0\subset K'$, and by Lemma~\ref{lem:cores}(b) it suffices to prove the inequality for $A\cap K_0$ relative to $K_0$. By Lemma~\ref{lem:cores}(c) we may identify $L$ with $\R^d$.
+
+If $d=N$, then $p$ is constant and $\mu$ is the normalized Lebesgue measure on the bounded open convex set $K_0$. By Lemma~\ref{lem:cores}(d), $|(A\cap K_0)_\delta^{\operatorname{cl}K_0}|\ge|(A\cap K_0)_\delta^{K_0}|>0$, and (1.3) for the convex body $\operatorname{cl}K_0$ gives the claim.
+
+If $d<N$, let $m=N-d$. Then $\kappa_d=1/m$, so $f=p^{1/m}$ is concave and positive on $K_0$; it is bounded, since it lies below an affine function and $K_0$ is bounded. Let $Q=[-\frac12,\frac12]^m$ and
+\[
+\widetilde K=\{(x,y)\in\R^d\times\R^m:\ x\in K_0,\ y\in f(x)Q\},\qquad P(x,y)=x .
+\]
+If $y_i\in f(x_i)Q$, then $ty_1+(1-t)y_2\in(tf(x_1)+(1-t)f(x_2))Q\subset f(tx_1+(1-t)x_2)Q$, because $Q$ is convex and contains $0$ and $f$ is concave; so $\widetilde K$ is a bounded convex set with nonempty interior. Its section over $x$ has volume $f(x)^m=p(x)$, so $|\widetilde K|=1$, $P(\widetilde K)=K_0$, and $P$ maps the Lebesgue measure on $\widetilde K$ to $\mu$. For $\widetilde A=\widetilde K\cap P^{-1}(A\cap K_0)$, Lemma~\ref{lem:cylinder}(a) gives $|\widetilde A_\delta|=\mu((A\cap K_0)_\delta)>0$, and Lemma~\ref{lem:cores}(d) gives $|\widetilde A^{\operatorname{cl}\widetilde K}_\delta|\ge|\widetilde A_\delta|$. Applying (1.3) to the convex body $\operatorname{cl}\widetilde K$ (of volume $1$) and $\widetilde A$,
+\[
+\mu(A)^{1/N}\ge|\widetilde A|^{1/N}\ge\delta|\widetilde A_\delta|^{1/N}+1-\delta=\delta\,\mu((A\cap K_0)_\delta)^{1/N}+1-\delta .\qedhere
+\]
+\end{proof}
+
+\begin{remark}[pushforward liftings]\label{rem:push}
+A \Push\ derivation outputs $\mu(A_\delta)^\delta$, the same bound as \eqref{LC} for $\mu$ itself, and mixtures of pushforward liftings are covered by the proof of Theorem~\ref{thm:jensen}. In dimension one the core transfer property essentially forces $T$ to be affine: if $T:U\to V$ is an increasing $C^2$ diffeomorphism between open intervals with $T''\ne0$ somewhere, then there is a set $A\subset V$, the complement of an open interval, with $T^{-1}(A_\delta)\not\subset(T^{-1}(A))_\delta$ \cite[Proposition~8.2]{DT}. Composing with the reflection $x\mapsto-x$ gives the same for decreasing diffeomorphisms. So among monotone $C^2$ diffeomorphisms between intervals only affine maps have the core transfer property, and then \Push\ is contained in \Cyl.
+\end{remark}
+
 %%CONTINUE%%
 
 \subsection*{Acknowledgments}

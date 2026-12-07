@@ -162,8 +162,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   construction (bc-c28e259b…).
 - intersection-twisted (P068-Q1 / N107, twisted fixed points I²K = cRK, IK = TK of the intersection body operator): MSY symmetrization /
   FNRZ perturbative route (bc-98f1a8f6…).
-- leja-complex (P129-Q1 / N162, polynomial growth of Lebesgue constants of Leja points in ℂ beyond the disk): complex Key Lemma for a new
-  class of K (bc-59e1498c…).
+- leja-complex (P129-Q1 / N162, polynomial growth of Lebesgue constants of Leja points in ℂ beyond the disk): constructor A (11:19 PT;
+  unaudited): Möbius transfer of the AN Key Lemma; polynomial Λ_n for all regular compact subsets of circles (incl. τ-Leja on 𝕋; arcs < π:
+  O(n^{13/4})), and for the disc with any interior x_0; AN-form Key Lemma fails in ℂ (identity proved, growth numerical); open: CKL_sep beyond
+  circles. Hostile (bc-8ceab67e…), blind (bc-f127e80c…): running.
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)
