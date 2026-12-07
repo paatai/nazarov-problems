@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
+- disc-capacity (N147): writer running (bc-a66def27…; short paper).
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -162,10 +163,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - sphere-skeletons constructor B (N069 follow-up): Conjecture C (𝒯₃ = {figure-eight, theta}) (bc-2e664e62…).
 
 ## Twelfth wave (launched 10:46 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
-- disc-capacity (P026-Q2 / N147, BNS disc version with capacity; UNCLEAR, vague): constructor A (13:14 PT; unaudited): formulation Q-δ₀
-  (open); Green capacity: ideal bound exact and sharp (Thm A); log capacity: interior and boundary-distance bounds (Thm B); Möbius family refutes
-  uniform and fixed-δ constant versions (Prop. C); one-atom bound (Lemma S). Blind (14:01 PT): P2, P4 VALID, P1, P3 VALID WITH
-  FIXES; Q-δ₀ faithful, still open. Hostile (bc-741af934…): running.
+- disc-capacity (P026-Q2 / N147, BNS disc version with capacity): **N147 PARTIAL (modest)** (hostile + blind; 14:15 PT): precise form Q-δ₀
+  (faithful; open near 𝕋); Green capacity exact and sharp (known in substance, Kołodziej 2005); log capacity away from 𝕋 (routine); Möbius
+  obstruction to uniform and fixed-δ versions and the one-atom bound (new AFAWCT); ledger C3(ii) corrected. Paper writer running (bc-a66def27…).
 - sqg-gradient-growth (P039-Q2 / N165, lower bound for the gradient growth G(M) in critical SQG; only G(M) ≥ 1 known): constructor A
   (13:24 PT; unaudited): G_𝕋(M) → ∞ (vanishing viscosity + Drivas–Elgindi–Jeong; no rate); G ≡ 1 for M ≤ 0.0608; explicit G > 1 for
   M > 32/3; Type-I inviscid blow-up ⇒ polynomial G. Saddle mechanism failed. Blind (13:54 PT): S1–S3 VALID, S4 VALID WITH

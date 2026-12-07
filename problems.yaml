@@ -2980,6 +2980,8 @@ problems:
   - sublevel sets
   - quasianalytic functions
   - Moebius transformations
+  recorded: 2026-12-07 14:13 PT
+  recorded_commit: f3a6f9f
 - id: N148
   slug: constructive-proof-and-sharp-quantitative-form-o
   title: Constructive proof and sharp quantitative form of Beurling's theorem

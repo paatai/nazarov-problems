@@ -10,7 +10,7 @@ Audited: `constructor_A.md` v1.0 (its STATUS line: 2026-12-07 21:22 UTC) and `co
 `targets/ROLES.md`. Notation as in `NOTE.md` §2: $u=\nabla^\perp\Lambda^{-1}\theta=(-R_2\theta,R_1\theta)$, (SQG$_1$) $\theta_t+u\cdot\nabla\theta+\Lambda\theta=0$.
 
 Method. Every [claimed] statement and every fact of §1 was read line by line. All constants were recomputed by hand and by quadrature.
-The $t=0^+$ formula of Theorem 3 was rederived and recomputed two independent ways, and three growth ratios of §7 were recomputed with code
+The $t=0^+$ formula of Theorem 3 was rederived and recomputed two independent ways, and five growth ratios of §7 were recomputed with code
 written for this audit (`code_audit/`, numpy/mpmath, single thread). The constructor's two check scripts were rerun. Cited theorems were read in the
 arXiv sources (downloaded to /tmp only): Kiselev–Nazarov–Volberg (via `NOTE.md`), Choi, Constantin–Vicol, Drivas–Elgindi–Jeong v3, Jeong–Kim,
 Córdoba–Martínez-Zoroa, Guo–Luo, He–Kiselev, Kiselev–Nazarov 2012.
@@ -239,7 +239,7 @@ Outputs are in `code_audit/*.txt`. Everything runs single-threaded; the largest 
 | growth ratio, CMT datum, $M=32$, $N=512$ | $\mathcal R_{\max}=1.34831$ at $s=8.813$ (tail $4\cdot10^{-9}$) | $1.3483$ at $8.81$ |
 | rerun of `code_A/check_rate.py`, `code_A/check_thm2.py` | outputs identical to the numbers quoted in §4 and §7(ii) | — |
 
-Reading: the $t=0^+$ formula and the four growth ratios are confirmed by independent code. As the constructor says, the numerics prove nothing
+Reading: the $t=0^+$ formula and the five growth ratios are confirmed by independent code. As the constructor says, the numerics prove nothing
 about $G$: they cover two fixed data, and the linear law $\mathcal R_{\max}\approx M/24$ (CMT datum) rests on a factor 3 in $M$ ($32\le M\le96$).
 That law was not rechecked beyond $M=32$.
 
