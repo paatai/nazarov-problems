@@ -180,4 +180,5 @@ of the paper is taken from them.
 ## Status
 **Both paper audits PASS WITH MINOR REVISIONS** (audit 1: R1–R5; audit 2: R1–R6; all 9 beyond-the-list items valid); revised in round 1
 (see `REVISIONS.md`): `main.tex` md5 05e1ad4a885cb1689849e60426471ca5, `main.pdf` md5 7029196e8948cb6dff99e65a435322b5 (17 pp.; was 16).
-Confirmation of the inserted text by both auditors running.
+Re-review round 1: audit 2 — one remaining change (§1.3: "applied to $I^{2m}K=c'K$" → "applied to $I^{2r}K=c'K$"), then PASS;
+audit 1 running; the remaining change(s) will be applied together after audit 1.

@@ -318,9 +318,55 @@ In both cases v(a) ≤ min{m log(1/(1−a²)), m log(e/m)}, because bound 1 hold
 2. (Side result, not claimed in P4.) Suppose μ′(ℂ) ≤ 1 − m, so the total mass is ≤ 1, and m ≤ 1/2. Then v(a) ≤ H(m) − m log 2
    for all a ∈ 𝔻, where H(m) = −m log m − (1−m)log(1−m). Proof:
    - If a ≥ 1 − 2m, use t = 1 − 2m. F is increasing in a, and its value at a = 1 is H(m) − m log 2.
-   - If a < 1 − 2m, use bound 1: m log(1/(1−a²)) ≤ m log(1/(4m(1−m))). This exceeds H(m) − m log 2 by
-     (2m−1)log(1/(1−m)) − m log 2 ≤ 0.
+   - If a < 1 − 2m, use bound 1: m log(1/(1−a²)) ≤ m log(1/(4m(1−m))), and
+     m log(1/(4m(1−m))) − (H(m) − m log 2) = (2m−1)log(1/(1−m)) − m log 2 ≤ 0.
 
    This is exactly the value of U_{μ′}(0) − M in the interval example u_m of `NOTE.md` §3.
+
+## 5. Is Q-δ₀ a faithful reading of the source, and do P1–P4 settle it?
+
+**Faithfulness: yes.** This also makes explicit one point that `NOTE.md` §2 leaves implicit.
+
+1. *The harmonic part must be constant.* Read literally, the source's hypotheses ("u subharmonic in ℂ with compactly supported
+   Riesz measure μ, μ(ℂ) ≤ 1") allow u = U_μ + h with h any entire harmonic function. Then the problem degenerates, already with
+   μ = 0 [sketch]. Take ε > 0 small, H > 0, and g(z) := H·Re(1/(1 + ε − z)) > 0 on 𝔻̄. Since |w − 1/(2s)| ≤ 1/(2s) iff
+   Re(1/w) ≥ s, the set {g ≥ s} is the disc D̄(1 + ε − H/(2s), H/(2s)). So for u = −g (≤ 0 on 𝔻), the sets E = A_δ and A_{cδ} are the
+   intersections with 𝔻 of the discs D̄(1+ε−R, R) and D̄(1+ε−R/c, R/c), with R = H/(2δ) and R/c ≤ 1. Each disc has rightmost point
+   1 + ε, and each contains the disc D̄(1+ε−ρ, ρ−ε) (ρ = R or R/c), which is internally tangent to 𝕋 at 1. Hence
+   R − ε ≤ cap E ≤ R and R/c − ε ≤ cap A_{cδ} ≤ R/c. As ε → 0, cap A_{cδ}/(cap E)^c → R^{1−c}/c, which → 0 as R → 0 at fixed δ
+   (H = 2δR). Finally g is the uniform limit on 𝔻̄ of harmonic polynomials (Taylor series of 1/(1+ε−z)), and a uniform error η′
+   only shifts the levels by η′, so the same holds for entire harmonic u. Hence no exponent < 1 is possible under the literal
+   reading. The source itself says "logarithmic potentials of probability measures", i.e. u = U_μ − M; this is the class 𝒜 and is
+   the faithful reading. (The interval problem P026-Q1 has the same feature: on [0,1], Re of a polynomial can be any real
+   polynomial.)
+2. *Truncation and capacity.* Measuring {z ∈ 𝔻 : u ≤ −cδ} (truncated to the disc, like the source's {x ∈ [0,1] : …}) with
+   logarithmic capacity in place of length is the natural reading of "one should deal with capacity instead of linear measure".
+   - On a segment, cap ≥ length/4, so the disc problem with log capacity extends the interval problem.
+   - The Green-capacity reading (V-G) is also natural, but under it the question is completely answered by P1: ideal bound, sharp,
+     with no mass condition. So it cannot be the intended open question.
+   - Whether u ≤ 0 is imposed on 𝔻, 𝔻̄ or 𝕋 is immaterial in 𝒜.
+3. *Dependence on δ₀.* The source's "asymptotic lower bound |E|^{c+ε}" leaves the smallness threshold unspecified. In the BNS
+   comparison lemma (`NOTE.md` §3) it depends on (δ₀, γ, t₀). P3(i) shows that this dependence is forced in the disc: as δ → 0
+   (with m → 0, L fixed), every bound with exponent < 1 fails. So Q-δ₀ (threshold κ(c, ε, δ₀)) is the right precise form of the
+   "asymptotic" bound. Q-log is a stronger, sharper conjecture.
+
+**Settled? No.** What P1–P4 do and do not give:
+- P3 refutes Q-ideal, Q-κ (for every fixed δ) and Q-unif (any γ < 1) over 𝒜. Within the Möbius family the loss is a sub-power
+  factor ≍ (δ/log(1/cap E))^{1−c} (regime of §3.3). That is compatible with Q-δ₀ and with Q-log.
+- P2(a) proves Q-δ₀, and even the Q-κ form, for E ⊂ D̄(0,r), with constants depending on r: cap A_{cδ} ≥ 2^{−c}(1−r^{2c})(cap E)^c.
+  This uses no mass bound, so it cannot be uniform as r → 1 (by P3).
+- P2(b) proves Q-δ₀ for E inside a small disc D̄(a, η/2), but only when η ≥ C(cap E)^{ε/(1−c)}.
+- P1 settles the Green-capacity variant completely.
+- P4 is a bound on the "excess" of the remaining potential at an atom. Alone it settles none of the formulations.
+
+The open case is E lying within distance ≪ (cap E)^{ε/(1−c)} of 𝕋 (or spread along 𝕋) for general μ. There, the mass bound must
+be used, and P1/P2 (which never use it) cannot be the whole argument.
+
+One natural local sufficient condition is false. "E ⊂ D̄(a, η/2) forces log(1/cap E) ≳ δ/η" fails: take u = log|z−1| − log 2
+(a unit atom on 𝕋), E = D̄(1−η, η/2), δ = log(4/(3η)), cap E = η/2. In that example the true ratio cap A_{cδ}/(cap E)^c is ≍ 1, so
+P2(b)'s factor η^{1−c} is sharp only for configurations like the Möbius family, where the mass near a is ≍ η. Any proof of
+Q-δ₀ must therefore interpolate between the "small mass near E" regime (P2(b)-type loss) and the "large mass near E" regime (no
+loss). The smallest concrete missing statement I can isolate is Q-log restricted to E ⊂ D̄(a, η/2):
+cap A_{cδ} ≥ κ(c)(cap E)^c·min{1, δ/log(1/cap E)}^{1−c}. Even this would not handle sets spread along 𝕋.
 
 <!-- CONTINUE -->

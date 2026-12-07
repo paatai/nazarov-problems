@@ -352,3 +352,65 @@ builds with three `pdflatex` passes, exit 0, no warnings, no undefined reference
 
 **PASS WITH MINOR REVISIONS** — required R1–R6 (one bibliographic title, two credit sentences, two numerics sentences, one
 abstract sentence; no change to any statement or proof), optional O1–O7.
+
+## Re-review (round 1)
+
+Checked on 2026-12-07 (UTC), against `REVISIONS.md` Round 1. Pre-round source `/tmp/it_before_rev.tex`, md5
+da5cab24dce18c56687516e10a87f974. New `main.tex` md5 05e1ad4a885cb1689849e60426471ca5 and `main.pdf` md5
+7029196e8948cb6dff99e65a435322b5, both equal to the committed blobs at HEAD. `AUDIT_paper_1.md` was not read. For the
+FNRZ check I fetched the arXiv source of 1003.4056 myself into `/tmp`, and read the published text that `NOTE.md` cites.
+
+**Scope of the diff.** Twelve source lines changed: 49, 112, 115, 117, 119, 291, 336, 356, 383, 625, 654 and 716. All of
+them are listed in `REVISIONS.md`. Nothing else changed, in particular no statement, no proof outside Prop. 4.3(b), no table,
+the preamble, the author line or the acknowledgment line.
+
+**Inserted text, line by line.**
+
+- Line 49 (abstract). The merged sentence reads correctly: "it does" refers to "$I^mK=TK$ … forces $K$ to be an
+  ellipsoid", and "the class of the ball is the only fixed and the only periodic point" is Corollary 1.2. The restriction
+  $n\ge3$ comes from the previous sentence. My R6 and O1 appear verbatim. Correct.
+- Line 112 (§1). "for its first nine iterates" agrees with §8.2 ($j=0,\dots,8$). On the 6000, 12000 and 24000 grids the
+  distances for $j\le8$ lie in $[7.006,\,33.296]$ in both $r=0.03$ orbits, so "between $7$ and $34$" holds on every grid.
+  Correct.
+- Line 115 (§1.3). `\cite[Proposition~2.7]{LZ97}` is my O4, verbatim. Correct.
+- Line 117 (§1.3). My R3 appears verbatim, both parts. Correct.
+- Line 119 (§1.3, merged sentence). The mathematics is right. For general $T$, Proposition 4.1(a) is exactly the chain in
+  the proof of Theorem A, which uses Lemma 3.1 and Corollary 2.4(c), the $\GL(n)$-invariance of $\beta$; the proof of
+  Prop. 4.1(a) says so. The second clause added by auditor 1 is accurate.
+  **There is one notation error, and it comes from my own R2.** The clause sets $m=n-1$, the index of Lin's operator
+  $I_m$, and then writes "applied to $I^{2m}K=c'K$". Read literally, that is $I^{2(n-1)}K$. The period is called $r$ in
+  the previous paragraph ("if $I^rK=cK$ for some $r\ge1$, then $I^{2r}K=c'K$"), so the formula should use $r$. With that
+  one character changed, the scratch copy builds with three passes, no warnings, no over- or underfull boxes and 17
+  pages. The `STATUS.md` row (line 73) reads "for T = c·Id and every m, (a) is in [Lin26, Thm 1.2], applied to
+  I^{2m}K = c′K". There $m$ is only the period, so the row is correct as it stands.
+- Line 291 (after Lemma 2.9; my O3 merged with auditor 1's O6). Checked against both FNRZ versions, which number things the
+  same way. Lemma 3(3) is "$f\in\mathcal U_\alpha\Rightarrow Rf\in\mathcal U_{\alpha+d-2}$", proved with the misprinted
+  decay. Step 3 of the proof of Lemma 6 applies Lemma 3 with $\delta=1/2$ and $\beta=\alpha-\frac12+d-2>\alpha$. With the
+  true gain $(d-2)/2$ one needs $\alpha-\delta+(d-2)/2>\alpha$, that is $\delta<(d-2)/2$, and Lemma 3(2) allows every
+  $\delta>0$. The smoothing section, also of the published version, only iterates Lemma 3, so any positive gain is enough.
+  "The order is $k^{-(d-2)/2}$" agrees with Lemma 2.9(a), and with sharpness for $n=3$. Correct.
+- Line 336 (Remark 3.3, auditor 1's R2). The paragraph just before "The chain" is "Positivity". The result used,
+  "$\rho_1=\rho_2$ a.e. $\Rightarrow\rho_1'=\rho_2'$ a.e.", is in the paragraph headed "Null sets", so the new
+  cross-reference is right and the old "previous paragraph" was wrong. Correct.
+- Line 356 (after Prop. 4.1). My O5 appears verbatim, with a comma added. Correct.
+- Line 383 (proof of Prop. 4.3(b), auditor 1's O3). The proof of the converse in (a) uses only $K=AB_n$. Applied with
+  $A'=sA$, it gives $T=c_m(sA)(sA)^{(m)}V'(sA)^{-1}$, and the determinant argument then gives $c_m(sA)=\lambda_s$. The
+  "if" direction is the "if" part of (a). The inserted justification closes a real, small gap. Correct.
+- Line 625 (§8.1). My O2 appears verbatim. Correct.
+- Line 654 (§8.2). My R4 and R5 appear verbatim. I rechecked them on the 24000 grid. The ratio
+  $\max\rho/\min\rho$ for $j\le6$ is above $635$ for even $j$ and in $[22.16,\,28.57]$ for odd $j$, so "all statements of
+  this paragraph hold on both grids" stands. Correct.
+- Line 716 (bibliography). My R1 appears verbatim, and the title agrees with the arXiv source. Correct.
+
+**Build.** I built a copy of `main.tex` in `/tmp` with three `pdflatex` passes, all exiting 0. The final log has 0 warnings,
+0 undefined references and no over- or underfull boxes. The one line my filter caught was the `rerunfilecheck` package
+banner. With `SOURCE_DATE_EPOCH=1796680112` (2026-12-07 21:48:32 UTC, the committed creation date) the output is
+**byte-identical** to the committed `main.pdf` (md5 7029196e…, `cmp` reports 0 differing bytes), so the committed PDF matches
+the source.
+
+**Metadata.** Unchanged from the pre-round PDF: the same title, author "Curated by Paata Ivanisvili", and empty subject,
+keywords, creator and producer. The page count is now 17, up from 16. The `\author` line is identical to the pre-round
+source. The acknowledgment line is byte-identical to the pre-round line and still directly precedes
+`\begin{thebibliography}`. The inserted text adds no names.
+
+**Verdict (round 1):** One change remains: in §1.3 (`main.tex` line 119) replace `applied to $I^{2m}K=c'K$ as in the previous paragraph` with `applied to $I^{2r}K=c'K$ as in the previous paragraph`; with that change, PASS.
