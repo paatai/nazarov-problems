@@ -24,7 +24,8 @@ for convex polygons (Theorem A) and for $C^\infty$ convex domains of positive cu
 
 So the ratio $L_\lambda/\widetilde L_\lambda$ is controlled by the shape (curvature pinching, eccentricity) and by the arithmetic of the
 orientation, not by an absolute constant: $\asymp1+\log\frac ab$ for axis-parallel ellipses, $\gtrsim(a/b)^{1/4}$ for badly approximable
-orientations. Numerics (§8) confirm the limit formulas of Theorem B to about $0.5\%$. **[numerical]**
+orientations. Numerics (§8) confirm the limit formulas of Theorem B to about $0.5\%$, for axis-parallel ellipses and at an irrational
+orientation. **[numerical]**
 
 ## 1. Cited facts (with hypotheses)
 
@@ -287,7 +288,8 @@ Outside $\mathcal K$ (no flat pieces and no curvature bounds) we have no mechani
 Code in `code_A/`: `lebesgue.py` (rows of lattice points, FFT in one variable, Riemann sum on an oversampled grid; $\widetilde L$ for ellipses
 through $\int_0^{2\pi}G(R(\theta))d\theta$ with $G(r)=\int_0^r|J_1(2\pi\rho)|d\rho$ and $R$ the radial function of the image of $Q$), `ellipse_scan.py`, `rotated.py`,
 `limit_formula.py` (the limits of Theorem B: $\mathbb E|X|=\frac2\pi\int_0^\infty(1-\prod_nJ_0(a_nt))t^{-2}dt$ with the 48 largest amplitudes exact and the rest
-Gaussianised). Outputs `scan1.txt`, `scan2.txt`, `rot1.txt`, `limit_out.txt`. Oversampling 4 vs 8 agrees to $0.1\%$.
+Gaussianised), `limit_rot.py`, `stadium.py`. Outputs `scan1.txt`, `scan2.txt`, `rot1.txt`, `limit_out.txt`, `limit_rot_out.txt`, `rot_centred.txt`,
+`stadium_out.txt`. Oversampling 4 vs 8 agrees to $0.1\%$.
 
 Axis-parallel centred ellipses, semi-axes $X+0.37$, $Y+0.37$ in lattice units ($X/Y=a/b$), normalised by $\sqrt Y$:
 
@@ -307,6 +309,11 @@ $1.14,1.22,1.49,1.98,2.66$. Increments of $L/\sqrt Y$ per factor $4$ in $a/b$: a
 logarithmic growth as in Corollary C); angle $\arctan\frac12$ (slopes $\frac12,-2$): $0.89,1.07,1.12,1.17$; angle $0.618$ (irrational slopes $\tan0.618=0.7106\ldots$ and
 $-1.407\ldots$, Diophantine type not checked): $0.88,1.26,1.79,2.36$, growing by $\approx\sqrt2$ per step, i.e. like $(a/b)^{1/4}$, as in Proposition D(b). The
 axis-parallel off-centre slope is $0.565$ (complex-Gaussian value $0.563$) versus $0.511$ centred (real-Gaussian $0.508$).
+
+Theorem B at an irrational orientation: centred ellipse, major axis at angle $0.618$, `code_A/limit_rot.py` (uniform $40\times80$ grid on half of $Q$;
+at angle $0$ it reproduces the table above to $0.1\%$), output `limit_rot_out.txt`; direct values `rot_centred.txt` ($Y=30,60,120$), extrapolated
+linearly in $Y^{-1/2}$ from $Y=60,120$. $a/b=4$: formula $\widetilde\Lambda=2.5074$, $\Lambda=2.9199$ (ratio $1.1645$), extrapolated $2.5077$, $2.9206$;
+$a/b=16$: formula $2.9076$, $4.1421$ (ratio $1.4246$), extrapolated $2.9079$, $4.1518$ (ratio $1.428$). Same angle, axis-parallel comparison: $1.1485$, $1.2896$.
 
 Mixed boundary (not covered by Theorems A, E): stadium $\{|y|\le r,\ |x|\le\ell+\sqrt{r^2-y^2}\}$, $r=\lambda+0.37$, $\ell=\ell_0\lambda$ (two horizontal segments
 of length $2\ell$, two half-disc caps), code `code_A/stadium.py`, output `stadium_out.txt` ($\widetilde L$ by Gauss–Legendre in the angle; checked against the
