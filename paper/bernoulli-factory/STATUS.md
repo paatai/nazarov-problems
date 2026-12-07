@@ -1,0 +1,68 @@
+# Paper status: bernoulli-factory (P047-Q1, problem N185)
+
+**Status: draft complete; awaiting two independent paper audits.**
+
+- Title: *New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres*
+- Author line: Curated by Paata Ivanisvili (amsart; PDF author set, empty Creator/Producer)
+- `main.pdf`: 14 pages, compiled with pdflatex (two passes after the last edit); the log has no
+  warnings, no undefined references or citations and no overfull boxes.
+- Problem: Holtz, Nazarov and Peres, *New coins from old, smoothly*, Constr. Approx. 33 (2011),
+  Conjecture 34 (p. 28 of arXiv:0808.1936v3), quoted verbatim with Definition 31 in Section 1.
+
+## Results
+
+- **Theorem 1.1.** For every integer r >= 0 and alpha = r + 1: if f is r times differentiable,
+  f^(r) satisfies the Zygmund condition (O(h) as h -> 0) and 0 < f < 1 on [0,1], then f is
+  continuous, M = ||f||_{C^alpha*} < infinity, and there are polynomials g_n, h_n satisfying
+  (i), (ii'), (iii), (iv) of Result 3 with 0 <= h_n - g_n <= C Delta_n^alpha on [0,1], where C
+  depends only on r, delta = min(f, 1 - f) and M. Hence f can be simulated at the rate
+  Delta_n(p)^alpha with a p-coin and a fair coin.
+- **Corollary 1.2.** For f: [0,1] -> (0,1) and integer alpha, membership in C^alpha*[0,1], the
+  polynomial condition, and simulability at the rate Delta_n^alpha are equivalent (necessity is
+  HNP Theorem 13).
+- Section 1 explains why the literal condition (ii) (integer coefficients) makes the conjecture
+  fail at p = 0 for every f; the conjecture is read with the fair-coin condition (ii'), as in
+  HNP Theorems 8 and 13.
+
+## Contents
+
+1. Introduction: verbatim quote, conditions (i)-(iv), (ii'), the literal statement, Theorem 1.1,
+   Corollary 1.2, method, novelty ("new as far as we can tell"), organization.
+2. Preliminaries: degree elevation (Lemma 2.1), Delta_n (Lemma 2.2), binomial and hypergeometric
+   moments (Lemma 2.3), fair-coin form of Result 3 with both directions proved (Proposition 2.4).
+3. Zygmund derivatives: boundedness and continuity from the literal hypothesis, via Baire
+   (Lemma 3.1); chord slopes (Lemma 3.2); log-free local approximation with constant M/r!
+   (Lemma 3.3); derivative bounds (Lemma 3.4).
+4. Bernstein coefficients of powers (Lemma 4.1: |mu_{n,j}| <= 2^(j-1) j! Delta^j).
+5. The local quasi-interpolant (Definition 5.1, Lemma 5.2) and the estimates (A), (B), (C)
+   (Proposition 5.3), with explicit constants.
+6. The barrier of HNP with explicit constants (Lemma 6.1 = HNP (49), Lemma 6.2).
+7. Proofs: dyadic family (Proposition 7.1), filling (Lemma 7.2), rounding (Lemma 7.3), proofs of
+   Theorem 1.1 and Corollary 1.2; Remark 7.4 (consistency between consecutive degrees fails with
+   any fixed D; hence dyadic-only consistency).
+8. Remarks and computations: Remark 8.1 (for r = 1 the Bernstein operator itself loses a
+   factor log n, proved by an explicit example; nothing is claimed about other positive
+   operators), constants, exact computations (Table 1).
+
+## Code (`code/`, exact rational arithmetic; evidence only, not used in the proofs)
+
+- `bfexact.py`: shared exact routines.
+- `check_lemmas.py` -> `check_lemmas.txt` (about 11 s): Lemmas 2.1, 4.1, 5.2, 3.3, 6.1,
+  Remarks 7.4 and 8.1.
+- `check_factory.py r` -> `check_factory_r{0,1,2}.txt` (about 90 s each): the full construction
+  of Section 7 for test functions with r = 0, 1, 2 up to degree 1024, about 1.6 million exact
+  inequalities per r, all passing. Rerunning the scripts reproduces the shipped outputs
+  (apart from timing lines).
+
+## Points for the auditors
+
+- The reading of Conjecture 34 with (ii') instead of (ii) (Section 1, "The literal statement").
+- External results used: HNP Theorem 13 (necessity, used for Corollary 1.2), Hoeffding's
+  comparison of sampling with and without replacement (Lemma 2.3), the moment bound of
+  Lorentz / HNP Lemma 17 (a proof sketch is included), Markov's inequality for polynomials,
+  Newton's identities.
+- Constants are explicit but far from optimal (for instance theta_0(1) is about 1.5e4); the
+  computations use theta = 1 and data-driven D, and are labelled as evidence only.
+- Novelty statement is based on a literature search up to December 2026 (cited: a 2026
+  preprint on debiased factories, online notes on open questions, an unrefereed 2026 preprint
+  on uniform query tails).
