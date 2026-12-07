@@ -2631,6 +2631,8 @@ problems:
   - circular partial sums
   openness_file: catalog/openness/E1_uncertainty.md
   target: dirichlet-convex
+  recorded: 2026-12-07 00:17 PT
+  recorded_commit: 8429a6e
 - id: N138
   slug: littlewood-type-l-inequality-for-1-separated-rea
   title: Littlewood-type L¹ inequality for 1-separated real frequencies on an interval of length exactly 1

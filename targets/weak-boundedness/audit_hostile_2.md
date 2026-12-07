@@ -5,7 +5,7 @@ upper bound), §6.2 (Example R)**, together with every ingredient of §0–§4 t
 (version 1.1). A first hostile auditor covers §1–§4; I did not read that report (independence). Scratch code:
 `code_audit2/` (evidence only).
 
-Status of this file: DRAFT 1 (08:08 UTC); sections are filled in as the audit proceeds.
+Status of this file: complete draft (08:30 UTC); a further adversarial pass follows in §8 if time permits.
 
 ## 0. Borrowed ingredients (checked to the extent §5–§6 use them)
 
@@ -255,4 +255,45 @@ sentence; R-4 optional). All fixes are minor and fully specified; none changes t
 
 ## 6. Verdicts
 
-(to be completed)
+| Item | Verdict | Fixes required |
+|------|---------|----------------|
+| Example S′ (§5): (W1) [A = 3] ∧ (W2)_a [A = 3a] ∧ ¬(W3) ∧ ¬(W4)_a, every a > 1 | **VALID** | none (cosmetic: line spacing is 3/(√2η_5), not 3/η_5) |
+| Example R′ (§5.1): (W4)_a [A = 3a] ∧ ¬(W3), every a > 1 | **VALID** | none of its own (inherits the wording fix R-3) |
+| Lemma Q (§6.1): (a), (b) with 7·10^{−4}n^{1/4}; upper bound 1 + ½(1+2√n)^{1/2} under (a) | **VALID** | cosmetic: mark "any example of this type has ratio O((log 1/η)^{1/4})" as a heuristic remark |
+| Example R (§6.2): (W2)_a ∧ ¬(W1), every a > 1 | **VALID WITH FIXES** | R-1, R-2, R-3 (below); R-4 optional |
+
+Fixes for R (all minor, fully specified, none changes the construction):
+* **R-1.** Replace "(W2)_a with A = 1" by "(W2)_a with A = a". The proof establishes |P_ε(aQ,Q)| = |P_ε(Q,aQ)| ≤ C_aμ₀(aQ),
+  which is (W2)_a with A = a; with A = 1 the first half is false (explicit family in §4: |P_ε(aQ,Q)|/μ₀(Q) ≳ n/2).
+* **R-2.** In case (γ), add for the finitely many blocks n < n₀(a) with ℓ < 4η_n/(a−1): |P_ε(aQ,Q)|_n| ≤
+  4n₀(a)μ₀(Q∩U_n) + 2(‖g'‖+1)μ₀(aQ∩U_n) (Lemma 4.3(b) and (4.1)).
+* **R-3.** Replace "Lemma 4.3 holds verbatim … since its proof only uses |Λ_ic_i| ≤ 1" by "Lemma 4.3(b),(c) hold verbatim
+  (also with a [0,1]-weight on F in (c)); Lemma 4.3(a) is replaced by Lemma R2(iii)". (No proof uses 4.3(a) for the Λ-kernel.)
+* **R-4 (optional).** In R2(ii) write |J| < 2^{−M(l*−1)−1} and "scale i acts only if (5/8)2^{−Mi} < |J|", or replace 33 by 37.
+
+What I tried and found sound (beyond the line-by-line checks): cubes cutting the diagonal layers at every position including
+corners and layer ends (exact clipping, 4·10^5 squares); balls of every radius, including radius ~1/η cutting the layers
+obliquely (then T3 = 0 and T1, T2 depend only on |D_a|); all truncation regimes (untruncated / one partially truncated
+scale / fully truncated, and the Lemma 4.4 truncation mismatch); open versus closed cubes and balls (all inclusions used in
+the negative parts are strict; the positive parts only see endpoints); uniformity of A and C in k, n, ε, Q, B (all constants
+are absolute or depend on a, ‖g'‖, ‖ζ'‖, ‖ρ‖ only); quantifiers of the negative parts (for every (A,C), one block and one
+small ε violate the bound); CZ size and smoothness in both variables with constants uniform over blocks; growth for all
+balls; Lemma Q's constant (recomputed 7.73·10^{−4}; exact values 3.8–5.7 times the bound for n = 2^{10}–2^{12}).
+
+## 7. Overall statement
+
+Established (in ℝ², d = 1, μ(B(x,r)) ≤ r, smooth symmetric CZ kernels, closed axis-parallel cubes, closed balls, every
+a > 1, constructions independent of a):
+1. **Example S′**: (W1) ∧ (W2)_a ∧ ¬(W3) ∧ ¬(W4)_a. Hence (W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4). The negative half uses Lemma 4.2
+   within its hypotheses; I checked its statement numerically and skimmed its proof without finding a problem, but its formal
+   audit is auditor 1's.
+2. **Example R′**: (W4)_a ∧ ¬(W3). Hence (W4)⇏(W3).
+3. **Lemma Q** as stated (growth ≥ 7·10^{−4}n^{1/4}), and the matching upper bound O(n^{1/4}) for every martingale/amplitude
+   pair satisfying (a) (optimality within the dyadic model; the extrapolation to "any example of this type" is heuristic).
+4. **Example R** (after fix R-1, with A = a): (W2)_a ∧ ¬(W1). Hence (W2)⇏(W1).
+
+Together with E1 and S (§3, §4; auditor 1's scope), these give all 12 non-trivial non-implications claimed in §0, provided
+auditor 1 finds §3–§4 valid. No fatal error found in §5–§6. The only false statement found is the constant A = 1 in Example
+R, which is immaterial because A is existential. Robustness: the constructions are insensitive to open/closed cubes and balls;
+S′ (like E1) depends on cubes being axis-parallel: with cubes of all orientations, (W1) would fail for S′. This is not an
+error, because NOTE §2 fixes axis-parallel cubes.
