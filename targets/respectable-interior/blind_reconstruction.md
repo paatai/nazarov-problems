@@ -3,7 +3,7 @@
 Role: blind reconstructor, **level 1** (only the original hypotheses and the claimed conclusions R1–R3 were given; no lemma
 statements). Read: `targets/ROLES.md`, `NOTE.md` §§1–3 only (lines 1–62), and the BNP source
 `data/src/P045/newestlpap.tex` (§§1–5). Not read: `constructor_A.md`, `code_A/`, `NOTE.md` §§4–6, any audit file.
-Status of this file: DRAFT v1 (proofs written; numerics pending — see §5).
+Status of this file: FINAL (proofs complete in §§0–3; §5 numerics are evidence only).
 
 ## Verdicts (summary)
 
@@ -147,7 +147,7 @@ $\limsup_k\|X_k+Y\|_s^s\le a^s+\|Y\|_s^s$.
 (Minkowski on each piece); $k\to\infty$, then $\delta\to0$. $\square$
 
 ### 2.2 Reduction
-Let $W$ be weird, $\Phi\in L^p(\mathbb M_{m,n})$, $\varepsilon>0$. Put $d_W>h_W:=\|H_W\|$. Let $Q_\Phi$ be a best approximant of $\Phi$ (exists:
+Let $W$ be weird, $\Phi\in L^p(\mathbb M_{m,n})$, $\varepsilon>0$; thus $d_W>h_W:=\|H_W\|$. Let $Q_\Phi$ be a best approximant of $\Phi$ (exists:
 $L^p(\mathbb M_{m,n})$ is reflexive and $H^p$ is a closed subspace) and $\Phi':=\Phi-Q_\Phi$, so $\|\Phi'\|_p=d_{\Phi'}=d_\Phi$ ($\Phi'$ is p.b.a. or
 $0$). By (F4), $\Phi+\varepsilon V_rW$ is weird iff $\Phi'+\varepsilon V_rW$ is; by R1 applied with $V_{-r}=V_r^{-1}$, iff
 $$\Psi_r:=V_{-r}(\Phi'+\varepsilon V_rW)=\Phi_r+\varepsilon W,\qquad\Phi_r:=V_{-r}\Phi',\quad\|\Phi_r\|_p=d_\Phi,$$
@@ -207,6 +207,21 @@ $L^p(\mathbb M_{m,n})$; in particular $\Phi_0=\operatorname{diag}(\bar z,0)$ is 
 $U$, $d_W=\|W\|_p=1$): $\Phi_0+\varepsilon V_rW$ is weird for $r$ near 1, with
 $\lim_r d=(1+\varepsilon^p)^{1/p}$ and $\limsup_r\|H\|\le(1+\varepsilon^p\|H_U\|^p)^{1/p}$. **R2 VALID.** $\blacksquare$
 
+**Remark 2.6 (exact finite-$r$ version for block-diagonal symbols; not needed above).** For $\Psi=\operatorname{diag}(\Psi_1,\Psi_2)$,
+$\Psi_i\in L^p(\mathbb M_{m_i,n_i})$: $\ \|H_\Psi\|\le(\|H_{\Psi_1}\|^p+\|H_{\Psi_2}\|^p)^{1/p}$. *Proof.* $H_\Psi(f_1,f_2)=(H_{\Psi_1}f_1,H_{\Psi_2}f_2)$, so
+$\|H_\Psi f\|_2^2\le h_1^2\|f_1\|_q^2+h_2^2\|f_2\|_q^2$ ($h_i:=\|H_{\Psi_i}\|$). Since $t\mapsto t^{q/2}$ is superadditive on $[0,\infty)$ ($q\ge2$),
+$\|f_1\|_q^q+\|f_2\|_q^q\le\int(|f_1|^2+|f_2|^2)^{q/2}=\|f\|_q^q$; Hölder in $\mathbb R^2$ with exponents $\frac q2$ and $(\frac q2)'=\frac p2$ gives
+$h_1^2x^2+h_2^2y^2\le(h_1^p+h_2^p)^{2/p}(x^q+y^q)^{2/q}$. ($q=\infty$: $\|f_i\|_\infty\le\|f\|_\infty$, and the bound reads $(h_1^2+h_2^2)^{1/2}$.) $\square$
+Application ($m,n\ge3$; pad with zeros): $\Phi:=\operatorname{diag}(0,0,\bar z)$ is $\Phi_0$ up to constant permutation matrices (constant unitary
+factors preserve $H^p$, distances and Hankel norms) and $W:=\operatorname{diag}(U,0)$ with $U$ the BNP function ($U$ unitary-valued, $d_U=1$,
+$G_U=AU^*$, $\|G_U(\zeta)\|_{\mathbf S_1}=\operatorname{tr}A=1$). By R1, $\Phi+\varepsilon V_rW$ is weird iff $\Psi_r:=\operatorname{diag}(\varepsilon U,\,V_{-r}\bar z)$
+is, and the remark gives $\|H_{\Psi_r}\|\le T:=(1+\varepsilon^p\|H_U\|^p)^{1/p}$ for **every** $r$ ($\|H_{V_{-r}\bar z}\|=\|H_{\bar z}\|=1$ by R1). Dually,
+$G:=\operatorname{diag}(aG_U,\,bV^\#_{-r}z)\in H^{p'}_0$ has $\langle\Psi_r,G\rangle=a\varepsilon+b$ exactly (by (1.2); no cross terms) and
+$\|G(\zeta)\|_{\mathbf S_1}=a+bP_r(\zeta)^{1/p'}$ with $P_r:=|\varphi_{-r}'|$, so
+$d_{\Psi_r}\ge\mathrm{LB}(r):=\max_{a,b\ge0}(a\varepsilon+b)/\|a+bP_r^{1/p'}\|_{p'}\to(1+\varepsilon^p)^{1/p}>T$ as $r\to1$ (Lemma 2.3 with
+$a=\varepsilon^{p-1},b=1$; $\|H_U\|<d_U=1$ by BNP Thm 5.4). This is a self-contained proof of the conclusion of R2 for this family, with
+$r_0$ computable from 1-D integrals (§5.6).
+
 ---
 
 ## 3. R3 — proof
@@ -252,6 +267,8 @@ respectable ($\|H\|\ge\|H_{\bar z/2}\|=\frac12=\|\Phi\|_p\ge d_\Phi$). Whether $
 3. Prop. 2.5 needs *no* Hankel structure for the concentrating part: the crude bound $d_\Phi\alpha_k\beta_k$ is enough because $\Phi'$ is
    p.b.a. All the gain comes from $h_W<d_W$ through the compactness of $H_W$ (F5).
 4. The decoupling $\alpha_k^q+\|f\|^q_q\lesssim1$ uses only weak l.s.c. of the *localized* norms, not a Brezis–Lieb lemma.
+5. Remark 2.6 is an exact finite-$r$ analogue of Props. 2.4–2.5 when the two pieces sit in disjoint blocks ($m,n\ge3$); for $m=n=2$ no
+   such splitting is available and the limiting argument of §2.3–2.4 is needed. The two routes agree on the limits (§5.6 vs. 5.4).
 
 ## 5. Numerical sanity checks [numerical — evidence only]
 All code in `code_blind/` (outputs `*.out`). Uniform grids on $\mathbb T$ (trapezoid rule; all integrands real-analytic).
@@ -309,7 +326,46 @@ $d=\|H\|$ satisfies $d-1.3195\approx0.27,0.27,0.26\times(1-r)^{0.4}$: the distan
 $\|H\|$ must end below $1.3041$ (Prop. 2.5), it has to split off from $d$; with a limiting gap of $0.015$ and corrections of size
 $\approx0.26(1-r)^{0.4}$ this happens only very close to $r=1$. (iv) The rate $(1-r)^{1/p}$ is intrinsic: the tail of the spike is
 $|\varphi'_{-r}|^{1/p}\approx(1-r)^{1/p}|\zeta+1|^{-2/p}$, so all first-order cross terms with a fixed function are $\Theta((1-r)^{1/p})$.
-Runs at $r=0.98,0.99,0.995$: see 5.5.
+Runs at $r=0.98,0.99$: see 5.5.
+
+**5.5 Closer to $r=1$** (`check_R2c.py`, outputs `check_R2c_p2.5.out`, `check_R2c_p4.out`; $M=32768$, $K=N=\lfloor16/(1-r)\rfloor$; the dual
+optimization is seeded with the rank-one function $fg^t$ built from the Hankel maximizer; $\varepsilon=1$):
+
+| $p$, $(a,b)$ | $r$ | $\mathrm{LB}_2$ | $\mathrm{LB}_{opt}$ | UB | HL | $\mathrm{LB}_{opt}-\mathrm{HL}$ | $s_2/s_1$ of optimal dual | share of $\int\lvert f\rvert^q$ on $\lvert\zeta+1\rvert\le10(1-r)$ |
+|---|---|---|---|---|---|---|---|---|
+| 2.5, (0.3,0.3) | 0.98 | 1.306166 | 1.370855 | 1.427519 | 1.370855 | $-2\cdot10^{-13}$ | 0.000 | 0.501 |
+| 2.5, (0.3,0.3) | 0.99 | 1.308649 | 1.353472 | 1.404530 | 1.353472 | $-3\cdot10^{-13}$ | 0.000 | 0.491 |
+| 4, (0.2,0.2) | 0.98 | 1.224390 | 1.282733 | 1.384163 | 1.282733 | $-2\cdot10^{-10}$ | 0.000 | 0.493 |
+
+*Reading.* Still numerically respectable at $r=0.99$: the optimal dual function has rank one (the mechanism (F6) of respectability), and
+the Hankel maximizer puts about half of its $q$-mass on the spike arc, close to the share $1/(1+\|H_U\|^p)\approx0.51$ dictated by the
+equality case of the three-term Hölder inequality in Prop. 2.5. The common value $d=\|H\|$ keeps approaching $1.319508$, with local exponent
+increasing from $0.42$ ($r\in[0.9,0.95]$) to $0.60$ ($r\in[0.98,0.99]$); at $r=0.99$ it is still $0.049$ above the asymptotic Hankel ceiling
+$1.304063$, so for this $2\times2$ family the splitting asserted by R2 occurs beyond $r=0.99$, out of reach of these grids. The block family
+below shows the crossing explicitly.
+
+**5.6 Explicit crossing for the block family of Remark 2.6** ($m=n=3$; `check_R2_block.py`, `check_R2_block.out`). $\mathrm{LB}(r)$ by adaptive
+quadrature with the cancellation-free form $P_r(e^{it})=\delta(2-\delta)/(\delta^2+4(1-\delta)\sin^2\frac t2)$, $\delta=1-r$, and breakpoints
+$\delta2^k$; $T$ uses the numerical $\|H_U\|$ of 5.3. $\mathrm{LB}(r)$ depends only on $p,\varepsilon$; the threshold $T$ depends on $U$.
+
+| $p$, $(a,b)$, $\varepsilon$ | $T$ (all $r$) | $\lim\mathrm{LB}=(1+\varepsilon^p)^{1/p}$ | $1-r_0$, where $\mathrm{LB}(r_0)=T$ |
+|---|---|---|---|
+| 2.5, (0.3,0.3), 1 | 1.304063 | 1.319508 | $7.3\cdot10^{-5}$ |
+| 2.5, (0.3,0.3), 0.5 | 1.063548 | 1.067278 | $1.1\cdot10^{-5}$ |
+| 4, (0.2,0.2), 1 | 1.184031 | 1.189207 | $6.2\cdot10^{-5}$ |
+| 4, (0.2,0.2), 0.5 | 1.014755 | 1.015272 | $3.6\cdot10^{-6}$ |
+| 4, (0.3,0.3), 1 | 1.179421 | 1.189207 | $2.4\cdot10^{-4}$ |
+| 4, (0.3,0.3), 0.5 | 1.014299 | 1.015272 | $1.3\cdot10^{-5}$ |
+
+For $p=2.5$, $\varepsilon=1$: $\mathrm{LB}=1.207595,\,1.272424,\,1.301770,\,1.313224,\,1.317359$ at $1-r=10^{-2},\dots,10^{-6}$ (and
+$\|\Psi_r\|_p=1.295399,\dots,1.319270$, an upper bound for $d_{\Psi_r}$). $\lim\mathrm{LB}-\mathrm{LB}(r)$ drops by factors $8.3,\,9.1,\,9.5$ per two
+decades of $1-r$, i.e. it is $\approx C(1-r)^{1/2}$: in the block family the two pieces interact only on the arc where they are comparable,
+of length $\asymp(1-r)^{1/2}$, not through the $(1-r)^{1/p}|\zeta+1|^{-2/p}$ tail as in the $2\times2$ family. So for $r>r_0$ the function
+$\Phi+\varepsilon V_rW$ ($\Phi$ the $3\times3$ copy of $\Phi_0$) is weird. This is certified up to the numerical value of $\|H_U\|$, which is the
+only uncertified input (a lower estimate; all restarts agree to $10^{-15}$). $r_0$ is only a sufficient threshold: $\mathrm{LB}$ is not
+optimized over all dual functions. Sanity check of Remark 2.6 (`check_R2_block_hankel.py`, `check_R2_block_hankel.out`): Hankel estimates for
+$\Psi_r$ ($p=2.5$, $(0.3,0.3)$, $\varepsilon=1$) are $1.000000,\,1.051804,\,1.178540,\,1.212948$ at $r=0,0.5,0.9,0.95$, all $\le T=1.304063$
+($r=0$: $\Psi_0=\operatorname{diag}(U,\bar z)$ is respectable, $d=\|H\|=1$).
 
 ## 6. Comparison with the written proof
 Not performed: the task forbids reading `constructor_A.md`. The reconstruction above is independent (level 1). To be compared by the

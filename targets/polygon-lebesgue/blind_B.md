@@ -335,9 +335,28 @@ $\lesssim0.1\%$), `unit_tests.py` (edge formula vs quadrature to ~$10^{-14}$, al
 | 128 | 11.2130 | 9.1834 | 4.5555 | 0.939 | 2.9683 | −0.939 | −0.123 | 4.628 |
 | 512 | 16.2544 | 13.3338 | 5.5115 | 0.884 | 4.1095 | −1.189 | −0.104 | 5.803 |
 | 1024 | 19.1652 | 15.6805 | 5.9970 | 0.865 | 4.7719 | −1.287 | −0.096 | 6.383 |
+| 2048 | 22.3175 | 18.2168 | 6.5135 | 0.854 | 5.4925 | −1.392 | −0.090 | 6.967 |
+| 4096 | 25.6828 | 20.9380 | 7.0522 | 0.848 | 6.2190 | −1.474 | −0.084 | 7.550 |
 
-The remainder of Proposition C is $\approx0.9\log\lambda$; the defect in (*) is $\approx-0.19\log\lambda$; $\iint|\widetilde{\mathcal D}_\lambda|-\frac6{\pi^3}\log^2\lambda$ grows like
-$0.84\log\lambda$ (consistent with the $O(\log\lambda)$ of Lemma A).
+The remainder of Proposition C is $\approx0.85\log\lambda$; the defect in (*) is $\approx-0.18\log\lambda$ (ratio to $\log\lambda$: $-0.191,-0.186,
+-0.183,-0.177$ for $\lambda=512,\dots,4096$); $\iint|\widetilde{\mathcal D}_\lambda|-\frac6{\pi^3}\log^2\lambda$ increases by $\approx0.84$ per unit of
+$\log\lambda$ (consistent with the $O(\log\lambda)$ of Lemma A).
+
+**Triangle $W_\alpha$ for other $\alpha$** (Q1 is claimed for every $\alpha>0$): $\alpha=1$ (rational, $I_\lambda(1)=0$) and $\alpha=0.110001$ (as
+stored in double precision; at these $\lambda$ it behaves like an irrational with the extremely good approximation $11/100$,
+$|\alpha-\frac{11}{100}|=10^{-6}$):
+
+| α | λ | L | ∬\|D̃\| | R/log λ | I_λ(α) | L−∬\|D̃\|−I_λ | (L−∬\|D̃\|−I_λ)/(log λ·loglog λ) |
+|---|---|---|---|---|---|---|---|
+| 1 | 16 | 4.6694 | 4.0308 | 1.034 | 0 | 0.639 | 0.226 |
+| 1 | 256 | 11.3590 | 10.6206 | 0.859 | 0 | 0.738 | 0.078 |
+| 1 | 2048 | 18.4384 | 17.5212 | 0.814 | 0 | 0.917 | 0.059 |
+| 0.110001 | 16 | 2.7722 | 1.7996 | 0.799 | 1.4971 | −0.525 | −0.186 |
+| 0.110001 | 256 | 8.8979 | 6.7640 | 0.740 | 3.3822 | −1.248 | −0.131 |
+| 0.110001 | 2048 | 15.9651 | 12.5010 | 0.722 | 5.0742 | −1.610 | −0.104 |
+
+(Intermediate values $\lambda=64,1024$ fit the same pattern.) In all cases the defect of (*) is a small, slowly varying multiple of
+$\log\lambda$.
 
 **Triangle with two irrational sides** (vertices $(0,0),(1,0),(x_2,\phi x_2)$, $x_2=\sqrt2/(\phi+\sqrt2)$; slopes $0,-\sqrt2,\phi$):
 
@@ -360,7 +379,7 @@ slopes $-1/\phi,\ 1+\sqrt2,\ -0.42416\ldots,\ \phi$; two lower and two upper sid
 
 **Leading coefficient of $\iint_Q|\widetilde{\mathcal D}_\lambda|$** (Lemma A; `fit_dtilde.py`, $\lambda=16,32,\dots,4096$, least squares
 $a\log^2\lambda+b\log\lambda+c$): $W_\phi$: $a=0.19567$; two-irrational-side triangle: $a=0.19532$; theory $6/\pi^3=0.19351$;
-quadrilateral ($s=4$, values of the table below, $\lambda=16,\dots,1024$): $a=0.25830$, theory $8/\pi^3=0.25801$. The normalised
+quadrilateral ($s=4$, values of the quadrilateral table above, $\lambda=16,\dots,1024$): $a=0.25830$, theory $8/\pi^3=0.25801$. The normalised
 residual $(\iint|\widetilde{\mathcal D}_\lambda|-\frac6{\pi^3}\log^2\lambda)/\log\lambda$ decreases monotonically and flattens
 ($W_\phi$: $1.044\to0.912$; other triangle: $0.856\to0.778$), as expected for an $O(\log\lambda)$ error with a positive constant term.
 

@@ -1,0 +1,413 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On the topology of the skeleton of the gradient flow of the Gaussian entire function potential},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\intr}{int}
+\DeclareMathOperator{\dist}{dist}
+\renewcommand{\Re}{\re}
+\renewcommand{\Im}{\im}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Topology of the skeleton of the GEF gradient flow]{On the topology of the skeleton of the gradient flow of the Gaussian entire function potential}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60G55, 30B20; Secondary 37C10, 05C10, 35J25, 65G40}
+\keywords{Gaussian entire function, gradient flow, basins, plane graphs, structural stability, hot spots, computer-assisted proof}
+
+\begin{abstract}
+Let $f$ be the Gaussian entire function and $U=\log|f|-\frac12|z|^2$. Nazarov, Sodin and Volberg called the graph whose vertices are the local maxima of $U$ and whose edges are the boundary curves of the basins of the zeros of $f$ the skeleton of the gradient flow of $U$, and asked whether there are non-trivial topological restrictions on finite parts of the skeleton that hold almost surely. This question remains open. We prove that almost surely the skeleton is a connected, locally finite plane multigraph whose faces are exactly the basins; that an edge is an isthmus if and only if it has the same basin on both sides, which happens if and only if the two descending separatrices of its saddle end at the same zero; that a vertex of degree one lies in a zero-free region bounded by two such separatrices; and that a vertex carrying a loop has degree at least four unless it is incident to an isthmus. We prove a soft realisation principle: a finite configuration of basins that is realised, in a structurally stable way, by the gradient flow of some entire function occurs in the skeleton with positive probability. Consequently vertices of every degree $d\ge3$, monogon faces, and all finite patches of the square, hexagonal and triangular tilings occur with positive probability; the triangular case uses a computer-assisted proof. Finally, we relate the existence of isthmuses to a hot-spot problem for a Neumann potential with a point outlet, prove partial obstructions, and show that a positive answer to an open question on loop counts would exclude a certain isthmus-free configuration.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let
+\[
+f(z)=\sum_{k\ge0}\xi_k\frac{z^k}{\sqrt{k!}},
+\]
+where $\xi_0,\xi_1,\dots$ are independent standard complex Gaussian random variables, be the Gaussian entire function (GEF), and let
+\[
+U(z)=\log|f(z)|-\tfrac12|z|^2 .
+\]
+The distribution of $U$ is invariant under the translations of the plane, and $\Delta U=2\pi\sum_a\delta_a-2$, where the sum runs over the zeros of $f$ \cite{ST04,HKPV09}. Nazarov, Sodin and Volberg \cite{NSV07} studied the gradient flow of $U$. The \emph{basin} $B(a)$ of a zero $a$ consists of $a$ and of the points whose descending gradient curve terminates at $a$. Almost surely every basin is bounded by finitely many gradient curves and has area $\pi$, and the basins cover the plane up to a set of measure zero \cite[Theorem~1.2]{NSV07}. In \cite[\S12.4]{NSV07} the authors wrote:
+\begin{quote}
+``By the \emph{skeleton} of the gradient flow we mean the connected planar graph with vertices at local maxima of $U$ and edges corresponding to the boundary curves of the basins. The graph may have multiple edges and loops. Our question is
+
+\textbf{Question 12.5} \emph{Are there any non-trivial topological restrictions on finite parts of the skeleton that hold almost surely?}''
+\end{quote}
+The passage is on pages~50--51 of arXiv:math/0510654v3. The question is repeated in the survey \cite[\S2.2.3]{NS10}: ``We do not know whether there are any non-trivial topological restrictions on finite parts of the skeleton that hold almost surely.'' We have not found later work that answers it.
+
+In this paper we make the question precise, prove the structural facts behind the description of the skeleton quoted above, and show that a large class of finite configurations occurs with positive probability. \emph{Question~12.5 remains open}: we neither find a non-trivial almost sure restriction nor show that there is none. Section~\ref{sec:open} lists what is missing.
+
+\subsection{The skeleton and its finite parts}
+Let $\cZ_f$, $\cS_f$ and $\cM_f$ be the sets of zeros, saddles and local maxima of $U$. Gradient curves are the integral curves of $-\nabla U$, so $U$ decreases along them. Almost surely all zeros of $f$ are simple, all critical points of $U$ are nondegenerate, $U$ has no saddle--saddle connections, every descending separatrix of a saddle terminates at a zero, and every ascending separatrix starts at a local maximum \cite[Proposition~4.1]{Iva1}. For a saddle $s$ we write $\delta_1(s),\delta_2(s)$ for its descending separatrices, $a_1(s),a_2(s)$ for the zeros at which they terminate, $\sigma_1(s),\sigma_2(s)$ for its ascending separatrices, and $m_1(s),m_2(s)$ for the local maxima at which they start. For $a\in\cZ_f$ let $n(s,a)\in\{0,1,2\}$ be the number of indices $j$ with $a_j(s)=a$.
+
+\begin{definition}\label{def:skeleton}
+The \emph{skeleton} $K$ is the graph with vertex set $\cM_f$ that has one edge $e_s=\sigma_1(s)\cup\{s\}\cup\sigma_2(s)$, joining $m_1(s)$ to $m_2(s)$, for every saddle $s$. We identify $K$ with the set $\cM_f\cup\bigcup_se_s\subset\C$ and write $\bar e_s=e_s\cup\{m_1(s),m_2(s)\}$. The edge $e_s$ is a \emph{loop} if $m_1(s)=m_2(s)$; such saddles are called bridges in \cite{Iva1}. The \emph{degree} $\deg(m)$ of a vertex $m$ is the number of ascending separatrices that start at $m$. A saddle $s$ is a \emph{loop saddle} if $a_1(s)=a_2(s)$; then $J_s=\delta_1(s)\cup\delta_2(s)\cup\{s,a_1(s)\}$ is a Jordan curve, and the bounded component of $\C\setminus J_s$ is the \emph{bulb} of $s$.
+\end{definition}
+
+By Theorem~\ref{thm:structure} below, the boundary of every basin is a finite union of closed edges, and the interior points of an edge $e_s$ lie on the boundaries of exactly the basins $B(a_1(s))$ and $B(a_2(s))$; so $K$ is the graph of the quotation. The dual graph, with vertex set $\cZ_f$ and one edge $\delta_1(s)\cup\{s\}\cup\delta_2(s)$ for every saddle $s$, has a loop at $s$ exactly when $s$ is a loop saddle.
+
+A \emph{finite plane multigraph} is a compact set $\Gamma\subset\C$ together with a finite set of points of $\Gamma$, its vertices, such that $\Gamma$ minus the vertices is the disjoint union of finitely many edges, each of which is either an open arc whose closure is an arc joining two distinct vertices, or a Jordan curve through exactly one vertex minus that vertex (a loop). The \emph{faces} of $\Gamma$ are the components of $\C\setminus\Gamma$.
+
+\begin{definition}\label{def:config}
+A \emph{configuration} is a pair $(\Gamma,\Phi)$ of a finite plane multigraph $\Gamma$ and a nonempty set $\Phi$ of bounded faces of $\Gamma$, the \emph{marked} faces. Two configurations $(\Gamma,\Phi)$ and $(\Gamma',\Phi')$ are \emph{equivalent} if some orientation-preserving homeomorphism of $\C$ maps $\Gamma$ onto $\Gamma'$, the vertices of $\Gamma$ onto those of $\Gamma'$, and the faces in $\Phi$ onto those in $\Phi'$. A configuration is \emph{admissible} if
+\begin{itemize}
+\item[(T1)] every edge and every vertex lies on the boundary of a marked face, and
+\item[(T2)] every marked face is simply connected.
+\end{itemize}
+For a finite nonempty set $F\subset\cZ_f$, the \emph{patch} of $F$ is $(\Gamma_F,\Phi_F)$, where $\Gamma_F=\bigcup_{a\in F}\partial B(a)$, with the vertices of $K$ that lie on it, and $\Phi_F=\{B(a):a\in F\}$. A configuration \emph{occurs} in $f$ if it is equivalent to the patch of some finite nonempty set of zeros of $f$. It \emph{occurs with positive probability} if there is an event of positive probability on which it occurs, and otherwise it is \emph{excluded almost surely}.
+\end{definition}
+
+By Theorem~\ref{thm:structure}, almost surely every patch is an admissible configuration, so (T1) and (T2) are trivial restrictions. We read the finite parts of the skeleton in Question~12.5 as patches, which record a finite piece of the skeleton together with the information which of its faces are basins. In this reading Question~12.5 asks:
+
+\begin{question}\label{q:main}
+Is there an admissible configuration that is excluded almost surely?
+\end{question}
+
+An almost sure restriction on finite subgraphs of $K$, without the marking, gives an affirmative answer to Question~\ref{q:main} (Remark~\ref{rem:readings}); so a negative answer to Question~\ref{q:main} would answer Question~12.5 negatively in that weaker reading as well.
+
+\subsection{Results}
+Our first theorem justifies the description of the skeleton in the quotation and determines its isthmuses, that is, the edges whose removal disconnects it.
+
+\begin{theorem}\label{thm:structure}
+Almost surely the following hold.
+\begin{itemize}
+\item[(a)] $K$ is a closed, connected, locally finite plane multigraph with infinitely many edges and no isolated vertices. The faces of $K$ are exactly the basins. Every basin $B(a)$ is bounded and homeomorphic to an open disk, and $\partial B(a)$ is connected and equal to the union of the finitely many closed edges $\bar e_s$ with $n(s,a)\ge1$. In particular every patch is an admissible configuration.
+\item[(b)] For every saddle $s$ the following are equivalent: (i) the two sides of $e_s$ lie in the same face of $K$; (ii) $s$ is a loop saddle; (iii) $e_s$ is an isthmus of $K$.
+\item[(c)] If $\deg(m)=1$, then the edge at $m$ is $e_s$ for a loop saddle $s$, the vertex $m$ lies in the bulb $\Omega$ of $s$, $K\cap\overline\Omega$ is the arc $\sigma\cup\{s,m\}$, where $\sigma$ is the ascending separatrix of $s$ that starts at $m$, and $\Omega$ contains no zero of $f$.
+\item[(d)] A vertex that carries a loop of $K$ has degree at least $4$, or it is incident to an isthmus.
+\end{itemize}
+\end{theorem}
+
+Part~(c) refines the observation of \cite[Remark~12.3]{Iva1} that a vertex of degree one forces a loop saddle, and part~(d) sharpens the bound $\deg\ge3$ of \cite[Lemma~7.5]{Iva1}. Our second theorem is a soft realisation principle. For an entire function $g$ we write $U_g=\log|g|-\frac12|z|^2$ and $B_g(a)$ for the basin of a zero $a$ of $g$ under the gradient flow of $U_g$.
+
+\begin{theorem}[soft realisation]\label{thm:soft}
+Let $g$ be an entire function, let $F$ be a finite nonempty set of zeros of $g$, and put $X_g=\bigcup_{a\in F}\overline{B_g(a)}$ and $\Gamma_g=\bigcup_{a\in F}\partial B_g(a)$. Assume:
+\begin{itemize}
+\item[(S1)] every $a\in F$ is a simple zero of $g$;
+\item[(S2)] the basins $B_g(a)$, $a\in F$, are bounded;
+\item[(S3)] all critical points of $U_g$ on $X_g$ are nondegenerate;
+\item[(S4)] no saddle--saddle connection of $U_g$ is contained in $\Gamma_g$.
+\end{itemize}
+Then $\Gamma_g$, with the local maxima of $U_g$ on it as vertices, is a finite plane multigraph, $(\Gamma_g,\{B_g(a):a\in F\})$ is an admissible configuration, and there are $R,\eps>0$ such that this configuration occurs in every $f$ in the almost sure set $\cP_1$ of Section~\textup{\ref{sec:prelim}} with $\sup_{|z|\le R}|f-g|\le\eps$. In particular it occurs with positive probability.
+\end{theorem}
+
+We apply it to explicit functions.
+
+\begin{theorem}\label{thm:families}
+The following configurations occur with positive probability:
+\begin{itemize}
+\item[(a)] for every $N\ge4$, the wheel $W_N$, a vertex (the hub) joined to the $N$ vertices of a cycle, with its $N$ bounded faces marked; in every occurrence the hub is a vertex of degree $N$ of $K$;
+\item[(b)] the monogon, a single vertex with a loop, with the bounded face marked;
+\item[(c)] for each of the tilings of the plane by squares, by regular hexagons and by equilateral triangles, and for every finite nonempty set $\cT$ of tiles, the configuration $\bigl(\bigcup_{T\in\cT}\partial T,\cT\bigr)$, whose vertices are the vertices of the tiles in $\cT$.
+\end{itemize}
+In particular, for every $d\ge3$ vertices of degree $d$ occur with positive probability, and so do faces bounded by $1$, $3$, $4$ and $6$ edges. The proof of \textup{(c)} for the triangular tiling is computer-assisted.
+\end{theorem}
+
+Together with \cite[Theorem~B]{Iva1}, which gives loops of $K$ and pairs of saddles joining the same two zeros, and with \cite[Theorem~1]{Iva2}, which gives basins with arbitrarily many neighbours, this shows that many features of finite plane multigraphs are not excluded. Two cases of small degree are not covered. Vertices of degree two were observed numerically in \cite[\S11]{Iva1} (two of them, both close to a degenerate configuration, among $383{,}906$ local maxima), but we do not know a robust example. Vertices of degree one are discussed next.
+
+\subsection{Isthmuses and vertices of degree one}
+By Theorem~\ref{thm:structure}(b), $K$ has an isthmus exactly when $U$ has a loop saddle. Whether this happens with positive probability is \cite[Question~12.1]{Iva1}. In our language:
+
+\begin{question}\label{q:isthmus}
+Does $K$ have an isthmus with positive probability?
+\end{question}
+
+By Lemma~\ref{lem:cut}, the answer is negative if and only if almost surely no patch has a cut edge; then the absence of cut edges is a non-trivial almost sure restriction, since admissible configurations may have cut edges, and Question~\ref{q:main} has an affirmative answer. Among $2{,}506{,}802$ saddles examined in \cite[\S11]{Iva1}, none was a loop saddle. We prove the following partial results.
+
+\begin{theorem}\label{thm:isthmus}
+\begin{itemize}
+\item[(a)] Almost surely, the bulb of every loop saddle whose bulb contains no zero contains a vertex of $K$ of degree one. Hence, almost surely, $K$ has a vertex of degree one if and only if some loop saddle has a zero-free bulb.
+\item[(b)] If every domain of the class $\cD$ of Section~\textup{\ref{sec:isthmus}} has the hot-spot property \textup{(H)}, then almost surely $K$ has no vertex of degree one.
+\item[(c)] Almost surely, if $s$ is a loop saddle at $a_0$ with a zero-free bulb $\Omega$, then $\Omega$ is not star-shaped with respect to any critical point of $U$ in $\Omega$; in particular $\Omega$ is not convex. Moreover, the distance to $a_0$ is not nonincreasing along both descending separatrices of $s$.
+\end{itemize}
+\end{theorem}
+
+The hot-spot property concerns the Neumann problem $\Delta V=-2$ in a domain $D$, with $\partial_nV=0$ on $\partial D\setminus\{a_0\}$ and a logarithmic singularity $V-\log|z-a_0|=O(1)$ at a boundary point $a_0$; it asks that no such $V$ has a critical point in $D$ (Definition~\ref{def:hot}). It is reminiscent of the hot spots conjecture of J.~Rauch \cite{BB99,BW99,JM20}, in particular of its versions with mixed boundary conditions \cite{Hat25}.
+
+\subsection{Loop counts and a conjecture}
+Let $M(m)$ be the number of basins whose closure contains the local maximum $m$. Almost surely $\deg(m)-M(m)$ is at least the number of loops at $m$ (Lemma~\ref{lem:gaps}), and \cite[Question~12.4]{Iva1} asks whether equality holds almost surely at every local maximum; it held at all $12{,}938$ maxima tested in \cite[\S11]{Iva1}.
+
+\begin{proposition}\label{prop:theta-intro}
+Almost surely the following holds. If a vertex $v$ of $K$ of degree $3$ lies on the boundary of two faces each of which is bounded by exactly two edges, then the three edges at $v$ join $v$ to one vertex $m$, and $\deg(m)-M(m)$ is larger than the number of loops at $m$. Consequently, if \cite[Question~12.4]{Iva1} has an affirmative answer, then the admissible configuration $\Theta$ of Figure~\textup{\ref{fig:configs}}, which has no cut edge, is excluded almost surely.
+\end{proposition}
+
+All configurations that we can realise have no cut edges, and this suggests the following.
+
+\begin{conjecture}\label{conj:A}
+Every admissible configuration whose graph has no cut edge occurs with positive probability, and almost surely $K$ has no isthmus.
+\end{conjecture}
+
+If Conjecture~\ref{conj:A} holds, then the absence of cut edges is the only non-trivial almost sure restriction in the sense of Question~\ref{q:main}. By Proposition~\ref{prop:theta-intro}, the first half of Conjecture~\ref{conj:A} and an affirmative answer to \cite[Question~12.4]{Iva1} cannot both hold. We do not know which, if either, is true. Numerically (Section~\ref{sec:numerics}), no theta configuration was found among $3018$ vertices of degree $3$, where about $4.7$ would be expected if the faces at a vertex were independent; this is evidence, not proof.
+
+\subsection{Methods and related work}
+Theorem~\ref{thm:structure} is proved with plane topology from the description of separatrices and sectors in \cite{Iva1}, together with a quantitative absence of long gradient curves, which follows from \cite[Theorem~1.4]{NSV07}. Theorem~\ref{thm:soft} combines the fact that the GEF approximates every entire function on every compact set with positive probability \cite[Lemma~10.1]{Iva1} with a structural stability argument for finitely many basins; the identification of the perturbed configuration uses rotation systems of plane graphs \cite{MT01,GrTu87}. Local realisation arguments of this kind are standard for nodal sets of random functions \cite{SW19,CS19,GW16}. Theorem~\ref{thm:families} uses the polynomials $z^N-1$, the function $ze^z$, and Jacobi theta and Weierstrass sigma functions; the triangular tiling is certified in ball arithmetic \cite{Joh17}. For smooth gradient-like flows on surfaces, the separatrix configurations are classified by combinatorial data \cite{Pei73,Fle75,OS98}, so an almost sure restriction for the GEF would have to come from the analytic structure of $U$.
+
+The partition into basins is \cite[Theorem~1.2]{NSV07}. That vertices of large degree should occur was suggested in \cite[\S12.3]{NSV07}, where the authors expect that a lower bound for the tail of the number of basins meeting at a local maximum ``can be extracted from the analysis of perturbations of the polynomial $z^n-1$''; our wheel is such a perturbation. Loops of $K$ and double edges of its dual graph occur with positive probability by \cite[Theorem~B]{Iva1}. As far as we can tell, the remaining results of this paper are new.
+
+\subsection{Organisation}
+Section~\ref{sec:prelim} collects preliminaries and defines the almost sure set $\cP_1$. Theorem~\ref{thm:structure} and Theorem~\ref{thm:isthmus}(a) are proved in Section~\ref{sec:structure}. Section~\ref{sec:config} discusses configurations, Section~\ref{sec:soft} proves Theorem~\ref{thm:soft}, and Section~\ref{sec:families} proves Theorem~\ref{thm:families}. Section~\ref{sec:isthmus} concerns isthmuses and vertices of degree one, Section~\ref{sec:loops} loop counts, Section~\ref{sec:numerics} numerical evidence, and Section~\ref{sec:open} the open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The potential and its gradient curves}\label{sec:potential}
+We use the notation and the deterministic facts of \cite[\S2]{Iva1}. Let $g\not\equiv0$ be an entire function with zero set $\cZ_g$. On $\C\setminus\cZ_g$ put $L=g'/g$ and $w=L'$. Identifying $\C$ with $\R^2$ and writing $\ip ab=\Re(a\bar b)$, we have
+\begin{equation}\label{eq:grad}
+\nabla U_g=\overline{L}-z,\qquad (U_g)_{xx}=\Re w-1,\quad (U_g)_{yy}=-\Re w-1,\quad (U_g)_{xy}=-\Im w,
+\end{equation}
+so the eigenvalues of $\Hess U_g$ are $-1\pm|w|$ \cite[(2.1), (2.2)]{Iva1}. A critical point $p$ is \emph{nondegenerate} if $|w(p)|\ne1$; it is then a local maximum if $|w(p)|<1$ and a saddle if $|w(p)|>1$, and there are no local minima off $\cZ_g$. Gradient curves are the maximal integral curves of $X=-\nabla U_g$ on $\C\setminus\cZ_g$. Along a nonconstant gradient curve $U_g$ is strictly decreasing; a gradient curve that stays in a compact subset $E$ of $\C\setminus\cZ_g$ for all large times exists for all positive times, and its $\omega$-limit set is a nonempty connected set of critical points in $E$; the same holds backward in time; and no gradient curve terminates at a local maximum \cite[Lemma~2.1]{Iva1}. If $a$ is a simple zero, then for small $\delta>0$ every gradient curve that meets $D(a,\delta)\setminus\{a\}$ stays in this disk and terminates at $a$ \cite[Lemma~2.2]{Iva1}; the basin $B_g(a)$ is open and homeomorphic to an open disk \cite[\S2.3]{Iva1}. A nondegenerate saddle $s$ has exactly two descending separatrices, the nonconstant gradient curves that start at $s$, and exactly two ascending separatrices, those that terminate at $s$; together with $s$ they form two arcs through $s$, the local unstable and stable manifolds, which are smooth and cross transversally at $s$ \cite[Lemma~2.3]{Iva1}, \cite{HPS77}. We use the stable manifold theorem with continuous dependence on the vector field in the form of \cite[Theorem~2.4]{Iva1}. An ascending separatrix \emph{starts} at a local maximum $m$ if, traced upward, it converges to $m$. A \emph{saddle--saddle connection} is a gradient curve that starts and terminates at saddles.
+
+\subsection{The almost sure set}\label{sec:as}
+Let $H$ be the space of entire functions with the topology of locally uniform convergence, and let $\cP_0\subset H$ be the set defined in \cite[\S7]{Iva1}. It consists of the $f\not\equiv0$ such that every gradient curve is bounded in both time directions, all critical points are nondegenerate and form a locally finite set, all zeros are simple, there is no saddle--saddle connection, every basin is bounded by finitely many smooth gradient curves and has area $\pi$, the basins cover $\C$ up to a null set, and $\deg(m)<\infty$ for every local maximum $m$; it contains a Borel set of full measure \cite[\S\S4, 6, 7]{Iva1}. For $R>0$ let $Q(0,R)=\{z:|\Re z|\le R,\ |\Im z|\le R\}$.
+
+\begin{definition}\label{def:P1}
+Let $\cP_1$ be the set of $f\in\cP_0$ for which there is $n_0=n_0(f)$ such that, for every $n\ge n_0$, no gradient curve of $U_f$ contains an arc that joins $\partial Q(0,2^n)$ to $\partial Q(0,2^{n+1})$.
+\end{definition}
+
+\begin{lemma}\label{lem:P1}
+$\cP_1$ contains a Borel set of full measure. If $f\in\cP_1$ and $n\ge n_0(f)$, then every gradient curve that meets $Q(0,2^n)$ lies, together with its limit points, in $Q(0,2^{n+1})$.
+\end{lemma}
+
+\begin{proof}
+In the proof of \cite[Proposition~4.1]{Iva1} it is shown, by \cite[Theorem~1.4]{NSV07} applied to arcs of gradient curves of either orientation and by the Borel--Cantelli lemma, that the set of $f$ for which some gradient curve contains an arc joining $\partial Q(0,2^n)$ to $\partial Q(0,2^{n+1})$ for infinitely many $n$ is contained in a null set. With the properties of $\cP_0$ this gives the first claim. Let $n\ge n_0$ and let $\gamma$ be a gradient curve through $p\in Q(0,2^n)$. If $\gamma$ contained a point $q\notin Q(0,2^{n+1})$, the arc of $\gamma$ between $p$ and $q$ would contain an arc joining $\partial Q(0,2^n)$ to $\partial Q(0,2^{n+1})$. So $\gamma\subset Q(0,2^{n+1})$, and the limit points of $\gamma$ lie in this closed square.
+\end{proof}
+
+\subsection{Facts from \texorpdfstring{\cite{Iva1}}{[Iva1]}}\label{sec:facts}
+Let $f\in\cP_1$. We use the following results of \cite{Iva1}, proved there for $f\in\cP_0$.
+\begin{itemize}
+\item[(F1)] \cite[Proposition~4.1]{Iva1} Every descending separatrix terminates at a zero and every ascending separatrix starts at a local maximum. A point that is neither a zero nor a critical point and lies in no basin lies on an ascending separatrix.
+\item[(F2)] \cite[Lemma~7.1]{Iva1} Let $s$ be a saddle. Near $s$ the arcs $\delta_1(s)\cup\{s\}\cup\delta_2(s)$ and $\sigma_1(s)\cup\{s\}\cup\sigma_2(s)$ cut a small disk around $s$ into four quadrants, and the quadrant bounded by $\delta_j(s)$ and $\sigma_i(s)$ lies in $B(a_j(s))$. If $p\in\sigma_i(s)$ and $\rho>0$ is small, the two components of $D(p,\rho)\setminus\sigma_i(s)$ lie in $B(a_1(s))$ and in $B(a_2(s))$, respectively. In particular $\sigma_i(s)\subset\partial B(a_1(s))\cap\partial B(a_2(s))$.
+\item[(F3)] \cite[Lemma~7.4]{Iva1} Let $m\in\cM_f$ and, for small $\eta>0$, let $V_\eta$ be the component of $\{U>U(m)-\eta\}$ that contains $m$. Then $V_\eta$ is a Jordan domain whose closure contains no critical point other than $m$, and every ascending gradient curve that enters $V_\eta$ stays there and converges to $m$. Each of the $\deg(m)$ ascending separatrices that start at $m$ meets $V_\eta$ in an arc from $\partial V_\eta$ to $m$; we call these arcs the \emph{darts} at $m$. They cut $V_\eta$ into $\deg(m)\ge1$ sectors, each contained in a basin. A basin has $m$ in its closure if and only if it contains a sector at $m$; so $M(m)$ is the number of distinct basins that contain a sector at $m$.
+\item[(F4)] \cite[Lemma~7.5 and its proof]{Iva1} Let $e_s$ be a loop at $m$. Then $C=\bar e_s$ is a Jordan curve. One descending separatrix of $s$ terminates at a zero $a_{\rm in}$ in the interior of $C$ and the other at a zero $a_{\rm out}$ in the exterior. Moreover $\deg(m)\ge3$, the sectors at $m$ inside $C$ that are adjacent to the two darts of $e_s$ lie in $B(a_{\rm in})$, and the sectors outside $C$ adjacent to them lie in $B(a_{\rm out})$.
+\item[(F5)] \cite[Lemmas~7.2 and~7.3]{Iva1} The set $\cS_f$ is infinite, and for every zero $a$ the number $S(a)=\sum_sn(s,a)$ is finite and positive.
+\end{itemize}
+
+\subsection{Plane topology}\label{sec:topology}
+We use the following facts.
+\begin{itemize}
+\item[(P1)] The complement of an arc in $\C$ is connected \cite[Proposition~2B.1]{Hat02}.
+\item[(P2)] (Jordan curve theorem) If $Z$ is a Jordan curve, then $\C\setminus Z$ has two components and every point of $Z$ lies on the boundary of both. If moreover $Z$ contains a smooth open arc $\alpha$ and $p\in\alpha$, then for small $\rho>0$ the set $D(p,\rho)\setminus Z$ has two components, and they lie in different components of $\C\setminus Z$.
+\item[(P3)] A bounded domain $D$ homeomorphic to an open disk has connected boundary. Indeed, if $\phi$ is a homeomorphism of the unit disk onto $D$, then $\partial D$ is the intersection of the decreasing family of compact connected sets $\overline{\phi(\{r<|z|<1\})}$, $0<r<1$.
+\item[(P4)] \cite[Lemma~4.2.2]{Die17} An edge of a finite plane multigraph lies on the boundary of exactly two faces if it lies on a cycle, and on the boundary of exactly one face otherwise. Deleting the edges one at a time, one obtains Euler's formula $V-E+F=1+c$ for a finite plane multigraph with $V$ vertices, $E$ edges, $F$ faces and $c$ components \cite[Theorem~4.2.9]{Die17}. In particular, a finite plane multigraph without cycles has exactly one face.
+\end{itemize}
+
+The results of \cite[Chapter~4]{Die17} cited in (P4) are stated there for graphs whose edges are polygonal arcs. Multigraphs reduce to graphs by subdividing edges, and the proofs use only the Jordan curve theorem and the local structure near interior points of edges and near vertices; they apply verbatim to the graphs considered here, whose edges are smooth open arcs. An edge of a finite plane multigraph is a \emph{cut edge} if deleting it (and keeping its endpoints) increases the number of components; equivalently, if it lies on no cycle. If $e$ is a smooth open edge, then for $p\in e$ and small $\rho>0$ the set $D(p,\rho)\setminus e$ has two components, and, choosing them consistently along $e$, the faces that contain them do not depend on $p$; we call them the faces on the two sides of $e$.
+
+\begin{lemma}\label{lem:cutedge}
+Let $\Gamma$ be a finite plane multigraph whose edges are smooth open arcs, and let $e$ be an edge of $\Gamma$. Then $e$ is a cut edge if and only if the faces on the two sides of $e$ coincide.
+\end{lemma}
+
+\begin{proof}
+A face whose boundary meets $e$ meets the two components of $D(p,\rho)\setminus e$ for some $p\in e$ and small $\rho$, so it is one of the faces on the two sides of $e$; conversely, these faces have $e$ on their boundary. So the faces on the two sides of $e$ coincide if and only if $e$ lies on the boundary of exactly one face, that is, by (P4), if and only if $e$ lies on no cycle.
+\end{proof}
+
+\section{The structure of the skeleton}\label{sec:structure}
+
+Throughout this section $f\in\cP_1$.
+
+\begin{lemma}\label{lem:locfin}
+Let $n\ge n_0(f)$. Every basin that meets $Q(0,2^n)$ is contained in $Q(0,2^{n+3})$, only finitely many basins meet $Q(0,2^n)$, and only finitely many edges of $K$ meet $Q(0,2^n)$.
+\end{lemma}
+
+\begin{proof}
+Let $p\in B(a)\cap Q(0,2^n)$. If $p\ne a$, the gradient curve of $p$ terminates at $a$, so $a\in Q(0,2^{n+1})$ by Lemma~\ref{lem:P1}; this also holds if $p=a$. The gradient curve of any $q\in B(a)\setminus\{a\}$ converges to $a$, so it meets $Q(0,2^{n+2})$, and $q\in Q(0,2^{n+3})$ by Lemma~\ref{lem:P1}. The basins are disjoint and have area $\pi$, so at most $4^{n+4}/\pi$ of them meet $Q(0,2^n)$. If $e_s$ meets $Q(0,2^n)$, then $s\in Q(0,2^n)$ or a gradient curve $\sigma_i(s)$ meets $Q(0,2^n)$, and then its limit point $s$ lies in $Q(0,2^{n+1})$. Since the critical points form a locally finite set, there are finitely many such saddles.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:structure}\textup{(a)}]
+\emph{$K$ is a plane multigraph.} Let $s$ be a saddle. By (F1) the curves $\sigma_1(s),\sigma_2(s)$ are injective, disjoint, converge to $s$ in forward time and to $m_1(s),m_2(s)$ in backward time, and $\sigma_1(s)\cup\{s\}\cup\sigma_2(s)$ is a smooth arc near $s$. Hence $e_s$ is a smooth open arc, and $\bar e_s$ is an arc if $m_1(s)\ne m_2(s)$ and a Jordan curve otherwise. Distinct gradient curves are disjoint, and critical points do not lie on nonconstant gradient curves; so distinct edges are disjoint and contain no vertex. By Lemma~\ref{lem:locfin} and the local finiteness of $\cM_f$, every compact set meets only finitely many edges and vertices. So $K$ is a locally finite plane multigraph, and it is closed, because its intersection with a compact set lies in a finite union of closed edges and vertices. It has infinitely many edges by (F5) and no isolated vertices by (F3).
+
+\emph{Faces.} Basins are open, connected and pairwise disjoint. They contain no critical point and no point of an ascending separatrix, since such points do not flow into a zero; so they are disjoint from $K$. Conversely, a point of $\C\setminus K$ is a zero, which lies in its basin, or a noncritical point, which lies in a basin by (F1). Hence $\C\setminus K$ is the disjoint union of the basins. The boundary of a basin $B(a)$ is disjoint from $B(a)$ and from all other basins, since these are open; so $\partial B(a)\subset K$, and $B(a)$, being connected and disjoint from $K$, is a component of $\C\setminus K$. Every component of $\C\setminus K$ is therefore a basin. Each basin is bounded, since $f\in\cP_0$, and homeomorphic to an open disk (Section~\ref{sec:potential}), so its boundary is connected by (P3).
+
+\emph{Boundaries of basins.} If $n(s,a)\ge1$, then $\sigma_1(s),\sigma_2(s)\subset\partial B(a)$ by (F2), hence $\bar e_s\subset\partial B(a)$. Conversely, let $p\in\partial B(a)\subset K$. If $p\in\sigma_i(s)$, the points of $B(a)$ close to $p$ lie in $B(a_1(s))\cup B(a_2(s))$ by (F2), so $n(s,a)\ge1$. If $p=s$ is a saddle, the points close to $s$ lie on $\delta_1(s)\cup\delta_2(s)\subset B(a_1(s))\cup B(a_2(s))$, on $e_s$, or in one of the four quadrants, so again $n(s,a)\ge1$ by (F2). If $p=m$ is a local maximum, then $B(a)$ contains a sector at $m$ by (F3); a dart on the boundary of this sector is a subarc of an ascending separatrix $\sigma_i(s)$ that starts at $m$, and the points of the sector close to it lie in $B(a)$, so $n(s,a)\ge1$ and $m\in\bar e_s$. The saddles with $n(s,a)\ge1$ are finitely many by (F5).
+
+\emph{Connectedness.} Suppose that $K=A\cup A'$ with $A,A'$ closed, disjoint and nonempty. Each connected set $\partial B(a)$ lies in $A$ or in $A'$. Put $W=A\cup\bigcup\{B(a):\partial B(a)\subset A\}$ and define $W'$ in the same way with $A'$. Then $\C=W\cup W'$, and $W\cap W'=\emptyset$. We show that $W$ is closed. Let $p_k\in W$ converge to $p$. If $p$ lies in a basin $B(b)$, then $p_k\in B(b)$ for large $k$, so $B(b)\subset W$ and $p\in W$. Otherwise $p\in K$. If $p\in A'$, choose a bounded open neighbourhood $N$ of $p$ disjoint from the closed set $A$. For large $k$ we have $p_k\in N\setminus A$, so $p_k$ lies in a basin $B(a_k)$ with $\partial B(a_k)\subset A$. By Lemma~\ref{lem:locfin} only finitely many basins meet $N$, so along a subsequence $a_k=a$ is constant, and $p\in\overline{B(a)}\setminus B(a)=\partial B(a)\subset A$, a contradiction. So $p\in A\subset W$, and $W$ is closed. In the same way $W'$ is closed. Since $\C$ is connected and $W\supset A$, $W'\supset A'$ are nonempty, this is impossible. Hence $K$ is connected.
+
+\emph{Patches.} For finite nonempty $F\subset\cZ_f$, the set $\Gamma_F$ is a finite union of closed edges, so it is a finite plane multigraph whose vertices are the endpoints of these edges. Each $B(a)$, $a\in F$, is connected, disjoint from $\Gamma_F\subset K$, and $\partial B(a)\subset\Gamma_F$, so it is a bounded face of $\Gamma_F$; it is simply connected. Condition (T1) holds since every edge and vertex of $\Gamma_F$ lies on some $\partial B(a)$.
+\end{proof}
+
+By (F2), for every $p\in e_s$ and small $\rho>0$ one component of $D(p,\rho)\setminus e_s$ lies in $B(a_1(s))$ and the other in $B(a_2(s))$; for $p=s$ this holds because the two components contain $\delta_1(s)$ and $\delta_2(s)$ near $s$ together with the adjacent quadrants. So \emph{the faces on the two sides of $e_s$ are $B(a_1(s))$ and $B(a_2(s))$}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:structure}\textup{(b)}]
+The equivalence of (i) and (ii) follows from the last sentence.
+
+(ii)$\Rightarrow$(iii). Let $a_1(s)=a_2(s)=a$ and suppose that $e_s$ is not an isthmus. Then $e_s$ lies on a cycle $Z$ of $K$: if $e_s$ is a loop, $Z=\bar e_s$; otherwise the connected locally finite graph $K-e_s$ contains a path from $m_2(s)$ to $m_1(s)$, which together with $e_s$ forms a cycle. Let $p\in\sigma_1(s)$ and let $\rho>0$ be small. By (P2) the two components of $D(p,\rho)\setminus e_s$ lie in different components of $\C\setminus Z$. But both lie in $B(a)$, which is connected and disjoint from $Z\subset K$.
+
+(iii)$\Rightarrow$(ii). Suppose that $e_s$ is an isthmus and $a_1=a_1(s)\ne a_2(s)=a_2$. By part~(a), $\Gamma'=\partial B(a_1)$ is a finite plane multigraph containing $\bar e_s$, and $B(a_1)$ is one of its faces. A cycle of $\Gamma'$ through $e_s$ would be a cycle of $K$ through $e_s$, so $e_s$ is a cut edge of $\Gamma'$, and by Lemma~\ref{lem:cutedge} both sides of $e_s$ lie in the face $B(a_1)$ of $\Gamma'$. The side that lies in $B(a_2)$ therefore meets $B(a_1)$, which is impossible.
+\end{proof}
+
+\begin{lemma}\label{lem:bulb}
+Let $s$ be a loop saddle at $a_0$, let $J=J_s$ and let $\Omega$ be its bulb. Then:
+\begin{itemize}
+\item[(i)] $\Omega$ and $\C\setminus\overline\Omega$ are invariant under the gradient flow, $J\cap K=\{s\}$, and one of the ascending separatrices of $s$, which we call $\sigma_{\rm in}$, lies in $\Omega$, while the other, $\sigma_{\rm out}$, lies in $\C\setminus\overline\Omega$; let $m_{\rm in}\in\Omega$ and $m_{\rm out}\notin\overline\Omega$ be the local maxima at which they start;
+\item[(ii)] $K_{\rm in}=K\cap\overline\Omega$ and $K_{\rm out}=K\setminus\Omega$ are connected, $K_{\rm in}\cap K_{\rm out}=\{s\}$, $K_{\rm in}$ is compact and $K_{\rm out}$ is unbounded;
+\item[(iii)] $K-e_s$ has exactly two components: $K_{\rm in}\setminus(\sigma_{\rm in}\cup\{s\})$, which is finite and contains $m_{\rm in}$, and $K_{\rm out}\setminus(\sigma_{\rm out}\cup\{s\})$, which is infinite and contains $m_{\rm out}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) The curves $\delta_1(s),\delta_2(s)$ are disjoint and run from $s$ to $a_0$, so $J$ is a Jordan curve. A gradient curve that meets $\delta_j(s)$ is $\delta_j(s)$, so no gradient curve crosses $J$, and $\Omega$ and $\C\setminus\overline\Omega$ are invariant. We have $\delta_1(s)\cup\delta_2(s)\cup\{a_0\}\subset B(a_0)$, which is disjoint from $K$, so $J\cap K=\{s\}$. Near $s$ the arc $\sigma_1(s)\cup\{s\}\cup\sigma_2(s)$ crosses the smooth arc $\delta_1(s)\cup\{s\}\cup\delta_2(s)\subset J$ transversally, so $\sigma_1(s)$ and $\sigma_2(s)$ start on different sides of $J$ near $s$, and by invariance each lies on its side. The local maxima $m_{\rm in}$ and $m_{\rm out}$ do not lie on $J$.
+
+(ii) $K_{\rm in}$ is compact and $K_{\rm in}\cup K_{\rm out}=K$, $K_{\rm in}\cap K_{\rm out}=K\cap J=\{s\}$. Suppose that $K_{\rm in}=A\cup A'$ with $A,A'$ closed, disjoint and nonempty, and $s\in A$. Then $A'\subset K\cap\Omega$, which is open in $K$, and $A'=(K\cap\Omega)\setminus A$ is open in $K$. So $A'$ is a nonempty, open and closed proper subset of $K$, contradicting Theorem~\ref{thm:structure}(a). The same argument, with $K\setminus\overline\Omega$ in place of $K\cap\Omega$, shows that $K_{\rm out}$ is connected. By local finiteness $K_{\rm in}$ consists of finitely many edges and vertices, together with $\sigma_{\rm in}\cup\{s\}$; since $K$ has infinitely many edges, $K_{\rm out}$ contains infinitely many of them and is unbounded.
+
+(iii) Near $s$ and near the points of $\sigma_{\rm in}$, the set $K_{\rm in}$ coincides with $\sigma_{\rm in}\cup\{s\}$, so $P=K_{\rm in}\setminus(\sigma_{\rm in}\cup\{s\})$ is closed, and it contains $m_{\rm in}$. If $P=A\cup A'$ with $A,A'$ closed, disjoint and nonempty, and $m_{\rm in}\in A$, then $K_{\rm in}=(A\cup\sigma_{\rm in}\cup\{s\})\cup A'$ would be a decomposition into two disjoint nonempty closed sets, since the closure of $\sigma_{\rm in}$ is $\sigma_{\rm in}\cup\{s,m_{\rm in}\}$. So $P$ is connected, and similarly $P'=K_{\rm out}\setminus(\sigma_{\rm out}\cup\{s\})$ is connected. The sets $P\subset\Omega$ and $P'\subset\C\setminus\overline\Omega$ are disjoint and closed, and $K-e_s=P\cup P'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:structure}\textup{(c)}]
+Let $\deg(m)=1$ and let $e_s$ be the edge at $m$; exactly one ascending separatrix $\sigma$ of $s$ starts at $m$. By (F3) the single sector at $m$ lies in one basin, and it contains the points close to $\sigma$ near $m$ on both sides of $e_s$. By part~(b), $s$ is a loop saddle at some zero $a_0$. Let $\Omega$ be its bulb. Deleting $e_s$ leaves $m$ isolated, so $\{m\}$ is a component of $K-e_s$. By Lemma~\ref{lem:bulb}(iii) it is the finite component, so $m=m_{\rm in}\in\Omega$, $\sigma=\sigma_{\rm in}$, and $K\cap\overline\Omega=\sigma\cup\{s,m\}$. Let $b\in\Omega$ be a zero. Then $B(b)$ is connected, contains $b$ and is disjoint from $J_s\subset B(a_0)\cup\{s\}$, so $B(b)\subset\Omega$ and $\partial B(b)\subset K\cap\overline\Omega=\sigma\cup\{s,m\}$, an arc. Hence $B(b)$ is open and closed in the complement of this arc, which is connected by (P1), and $B(b)$ would be unbounded. So $\Omega$ contains no zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:structure}\textup{(d)}]
+Let $e_s$ be a loop at $m$ and $C=\bar e_s$, and suppose that $\deg(m)=3$; by (F4) this is the only case to consider. Let $d$ be the third dart at $m$, a dart of an edge $e_t$ with $t\ne s$. The edge $e_t$ is disjoint from $C$, so it lies inside or outside $C$. Every component $P$ of $K\setminus C$ is open in $K$, and its closure meets $C$, since otherwise $P$ would be open and closed in the connected set $K$. Near an interior point of $e_s$, $K$ coincides with $e_s$, so the closure of $P$ contains $m$, and $P$ contains a dart at $m$ other than the two darts of $e_s$, that is, $P\supset e_t$. If $e_t$ lay inside $C$, then $K\setminus C=P$ would lie inside $C$, and $K$ would be contained in the closed disk bounded by $C$ and hence finite, contradicting part~(a). So $d$ lies outside $C$. The two sectors at $m$ adjacent to $d$ are the two sectors outside $C$ adjacent to the darts of $e_s$, and by (F4) both lie in $B(a_{\rm out})$. So both sides of $e_t$ lie in the same face near $m$, and $e_t$ is an isthmus by part~(b).
+\end{proof}
+
+The following proposition is Theorem~\ref{thm:isthmus}(a).
+
+\begin{proposition}\label{prop:zerofree}
+Let $s$ be a loop saddle with bulb $\Omega$. Then $\Omega$ contains a zero if and only if $K\cap\overline\Omega$ contains a cycle. If $\Omega$ contains no zero, then $\Omega$ contains a vertex of $K$ of degree one. Consequently, $K$ has a vertex of degree one if and only if some loop saddle has a zero-free bulb.
+\end{proposition}
+
+\begin{proof}
+Let $H$ be the finite graph obtained from $K_{\rm in}=K\cap\overline\Omega$ by declaring $s$ a vertex; its edges are the edges of $K$ contained in $\Omega$ and the edge $\sigma_{\rm in}\cup\{s\}$ from $m_{\rm in}$ to $s$. By Lemma~\ref{lem:bulb}(ii), $H$ is connected, and $s$ has degree one in $H$, so no cycle of $H$ passes through $s$. If $b\in\Omega$ is a zero, then, as in the proof of part~(c), $B(b)\subset\Omega$ and $\partial B(b)\subset K_{\rm in}$. Since $B(b)$ is a bounded face of the finite plane multigraph $\partial B(b)$, this graph is not a forest, so $K_{\rm in}$ contains a cycle. Conversely, let $Z$ be a cycle of $H$. Then $Z\subset K_{\rm in}\setminus\{s\}\subset\Omega$, and the interior of $Z$ lies in $\Omega$, because the connected unbounded set $\C\setminus\Omega$ does not meet $Z$. The interior of $Z$ is a nonempty open set and $K$ is a locally finite union of arcs, so the interior of $Z$ meets a basin $B(b)$; since $B(b)$ is connected and disjoint from $Z$, it lies in the interior of $Z$, and $b\in\Omega$.
+
+If $\Omega$ contains no zero, $H$ is a finite tree with at least the two vertices $s$ and $m_{\rm in}$. It has at least two leaves, so it has a leaf $m\ne s$. Every edge of $K$ at $m\in\Omega$ lies in $\overline\Omega$, since $J_s\cap K=\{s\}$, so $\deg(m)=\deg_H(m)=1$. The last statement follows from this and part~(c) of Theorem~\ref{thm:structure}.
+\end{proof}
+
+%%CONTINUE%%
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{PWPK10}
+
+\bibitem[Arn88]{Arn88}
+V.~I. Arnold, \emph{Geometrical methods in the theory of ordinary differential equations}, 2nd ed., Grundlehren Math. Wiss., vol.~250, Springer, New York, 1988.
+
+\bibitem[BB99]{BB99}
+R. Ba\~nuelos and K. Burdzy, \emph{On the ``hot spots'' conjecture of J. Rauch}, J. Funct. Anal. \textbf{164} (1999), no.~1, 1--33.
+
+\bibitem[BW99]{BW99}
+K. Burdzy and W. Werner, \emph{A counterexample to the ``hot spots'' conjecture}, Ann. of Math. (2) \textbf{149} (1999), no.~1, 309--317.
+
+\bibitem[CS19]{CS19}
+Y. Canzani and P. Sarnak, \emph{Topology and nesting of the zero set components of monochromatic random waves}, Comm. Pure Appl. Math. \textbf{72} (2019), no.~2, 343--374.
+
+\bibitem[Die17]{Die17}
+R. Diestel, \emph{Graph theory}, 5th ed., Grad. Texts in Math., vol.~173, Springer, Berlin, 2017.
+
+\bibitem[DLMF]{DLMF}
+F.~W.~J. Olver et al. (eds.), \emph{NIST Digital Library of Mathematical Functions}, \texttt{https://dlmf.nist.gov/}, Chapters~20 and~23.
+
+\bibitem[Fle75]{Fle75}
+G. Fleitas, \emph{Classification of gradient-like flows on dimensions two and three}, Bol. Soc. Brasil. Mat. \textbf{6} (1975), no.~2, 155--183.
+
+\bibitem[GrTu87]{GrTu87}
+J.~L. Gross and T.~W. Tucker, \emph{Topological graph theory}, Wiley, New York, 1987.
+
+\bibitem[GT01]{GT01}
+D. Gilbarg and N.~S. Trudinger, \emph{Elliptic partial differential equations of second order}, reprint of the 1998 ed., Classics Math., Springer, Berlin, 2001.
+
+\bibitem[GW16]{GW16}
+D. Gayet and J.-Y. Welschinger, \emph{Universal components of random nodal sets}, Comm. Math. Phys. \textbf{347} (2016), no.~3, 777--797.
+
+\bibitem[Har82]{Har82}
+P. Hartman, \emph{Ordinary differential equations}, 2nd ed., Birkh\"auser, Boston, 1982.
+
+\bibitem[Hat02]{Hat02}
+A. Hatcher, \emph{Algebraic topology}, Cambridge University Press, Cambridge, 2002.
+
+\bibitem[Hat25]{Hat25}
+L. Hatcher, \emph{A hot spots theorem for the mixed eigenvalue problem with small Dirichlet region}, J. Spectr. Theory \textbf{15} (2025), no.~3, 1367--1382.
+
+\bibitem[HKPV09]{HKPV09}
+J.~B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag, \emph{Zeros of Gaussian analytic functions and determinantal point processes}, Univ. Lecture Ser., vol.~51, Amer. Math. Soc., Providence, RI, 2009.
+
+\bibitem[HPS77]{HPS77}
+M.~W. Hirsch, C.~C. Pugh and M. Shub, \emph{Invariant manifolds}, Lecture Notes in Math., vol.~583, Springer, Berlin, 1977.
+
+\bibitem[HS14]{HS14}
+D. Holcman and Z. Schuss, \emph{The narrow escape problem}, SIAM Rev. \textbf{56} (2014), no.~2, 213--257.
+
+\bibitem[Iva1]{Iva1}
+Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential}, preprint, 2026.
+
+\bibitem[Iva2]{Iva2}
+Curated by Paata Ivanisvili, \emph{Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential}, preprint, 2026.
+
+\bibitem[JM20]{JM20}
+C. Judge and S. Mondal, \emph{Euclidean triangles have no hot spots}, Ann. of Math. (2) \textbf{191} (2020), no.~1, 167--211; Erratum, ibid. \textbf{195} (2022), no.~1, 337--362.
+
+\bibitem[Joh17]{Joh17}
+F. Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), no.~8, 1281--1292.
+
+\bibitem[MT01]{MT01}
+B. Mohar and C. Thomassen, \emph{Graphs on surfaces}, Johns Hopkins University Press, Baltimore, MD, 2001.
+
+\bibitem[NS10]{NS10}
+F. Nazarov and M. Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484, arXiv:1003.4237.
+
+\bibitem[NSV07]{NSV07}
+F. Nazarov, M. Sodin and A. Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom. Funct. Anal. \textbf{17} (2007), no.~3, 887--935, arXiv:math/0510654.
+
+\bibitem[OS98]{OS98}
+A.~A. Oshemkov and V.~V. Sharko, \emph{Classification of Morse--Smale flows on two-dimensional manifolds}, Sb. Math. \textbf{189} (1998), no.~8, 1205--1250.
+
+\bibitem[Pei73]{Pei73}
+M.~M. Peixoto, \emph{On the classification of flows on $2$-manifolds}, Dynamical systems (Proc. Sympos., Univ. Bahia, Salvador, 1971), Academic Press, New York, 1973, 389--419.
+
+\bibitem[Per01]{Per01}
+L. Perko, \emph{Differential equations and dynamical systems}, 3rd ed., Texts Appl. Math., vol.~7, Springer, New York, 2001.
+
+\bibitem[PWPK10]{PWPK10}
+S. Pillay, M.~J. Ward, A. Peirce and T. Kolokolnikov, \emph{An asymptotic analysis of the mean first passage time for narrow escape problems: Part~I: two-dimensional domains}, Multiscale Model. Simul. \textbf{8} (2010), no.~3, 803--835.
+
+\bibitem[SSH06]{SSH06}
+A. Singer, Z. Schuss and D. Holcman, \emph{Narrow escape, Part~II: The circular disk}, J. Stat. Phys. \textbf{122} (2006), no.~3, 465--489.
+
+\bibitem[ST04]{ST04}
+M. Sodin and B. Tsirelson, \emph{Random complex zeroes. I. Asymptotic normality}, Israel J. Math. \textbf{144} (2004), 125--149.
+
+\bibitem[SW19]{SW19}
+P. Sarnak and I. Wigman, \emph{Topologies of nodal sets of random band-limited functions}, Comm. Pure Appl. Math. \textbf{72} (2019), no.~2, 275--342.
+
+\end{thebibliography}
+
+\end{document}

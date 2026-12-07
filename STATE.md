@@ -67,7 +67,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - polygon-lebesgue (P006-Q1 / N135, can L_λ/log²λ converge for a polygon with an irrational slope?): constructor A claims a FULL answer YES (19:59 PT):
   for μ(α) = 2 (golden ratio included) lim I_λ(α)/log²λ = 2/π³ and L_λ(W_α)/log²λ → 8/π³; the limit exists iff μ(α) = 2; hence ω = Ω = 2/π³ (N136);
   polygons with exponent-2 slopes. Hostile: no fatal error (20:44 PT); blind A VALID ⇒ VERIFIED (20:45 PT): triangle asymptotics, limit iff μ(α) = 2,
-  **N136 SOLVED** (ω = Ω = 2/π³); N135 verified partial (triangle form) until blind B (bc-637c77c1…: formula (*), 8/π³, polygons) confirms.
+  **N136 SOLVED** (ω = Ω = 2/π³); blind B VALID ⇒ **N135 SOLVED** (20:53 PT): L_λ(W_α)/log²λ → 8/π³ for μ(α) = 2 (golden ratio). Corollary 5 (general
+  polygons) conditional on Theorem 2′ (hostile only). Paper writer launched.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

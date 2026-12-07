@@ -2536,9 +2536,9 @@ problems:
   year: 1995
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (triangle form answered YES): for every irrational α of irrationality exponent 2 (e.g. the golden ratio) lim I_λ(α)/log²λ = 2/π³, and for irrational α the limit exists iff the exponent is 2; the polygon conclusion L_λ(W_α)/log²λ → 8/π³ (via a re-proof of the formula (*) of Nazarov–Podkorytov) passed the hostile audit, blind check pending'
-  progress: partial
-  result: partial
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: for the triangle W_α with α of irrationality exponent 2 (e.g. the golden ratio), L_λ(W_α)/log²λ → 8/π³ (the irrational side counts twice); equivalently lim I_λ(α)/log²λ = 2/π³, and for irrational α this limit exists iff the exponent is 2; polygons without parallel sides whose irrational slopes have exponent 2 have limit (2/π³)(sides + irrational sides) (this extension rests on the inhomogeneous asymptotics, hostile-checked, blind check pending)'
+  progress: full
+  result: solved
   short_title: Lebesgue constants of polygonal Fourier sums with an irrational slope
   keywords:
   - Lebesgue constants

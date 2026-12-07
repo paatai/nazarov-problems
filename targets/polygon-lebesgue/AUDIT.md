@@ -25,7 +25,12 @@ sides); Lemmas 7′, 10, 11, Proposition 12 (NP §6 Proposition 2 re-proved). Co
   (c) 'only if' is NP Proposition (4), whose proof was checked in the draft; (d) since μ(α) = 2 for almost every α). Numerics: for the golden ratio
   I_λ − (2/π³)log²λ = 1.43, …, 1.89, 1.84 for λ = 10², …, 10⁷, 3·10⁷ (bounded; evidence only).
 - Blind B, launched 20:02 PT (bc-637c77c1…, `blind_B.md`): Q1 = formula (*) and the integral term (Proposition 9, Lemma 7), Q2 = Corollary 4, Q3 =
-  Corollary 5 (assuming the triangle input (T) of Theorems 2, 2′). Pending.
+  Corollary 5 (assuming the triangle input (T) of Theorems 2, 2′).
+  Finished 20:51 PT: **all VALID (level 1)**. Q1 VALID unconditionally (Euler–Maclaurin on each column splits D_λ into D̃_λ minus one sheared sawtooth
+  sum per side, with L¹ error O(log λ); cutting at |s| = 1/log λ separates the parts at a cost O(log λ log log λ); an edge formula with one angular
+  sector per side gives ∬|D̃_λ| = (6/π³)log²λ + O(log λ)). Q2 VALID given (T) (6/π³ + 2/π³ = 8/π³). Q3 VALID given (T) (without (T):
+  L_λ = (2s/π³)log²λ + Σ_irr ‖β_Γ‖₁ + O(log^{3/2}λ); sides of different slopes do not interact — weak type, concentration, shear lemma; then the
+  shifted (inhomogeneous) form of (T)).
 
 ## Verdict, part 1 (20:45 PT; the polygon results await blind B)
 - **VERIFIED (hostile + blind A):** Lemma 1, Theorem 1 (rational model), Theorem 2 (irrational α: I_λ(α) = (2/π³)[log²λ − log²(λ/q_n)] +
@@ -34,3 +39,10 @@ sides); Lemmas 7′, 10, 11, Proposition 12 (NP §6 Proposition 2 re-proved). Co
   (d) ω = Ω = 2/π³ — **N136 SOLVED (answer yes)**; the triangle form of N135 is answered (yes).
 - Pending blind B (bc-637c77c1…): formula (*) and the integral term (Proposition 9, Lemma 7), Corollary 4 (L_λ(W_α)/log²λ → 8/π³), Corollary 5;
   until then N135 is recorded as verified partial (triangle form).
+
+## Verdict, part 2 (20:53 PT)
+- **VERIFIED (hostile + blind B, with blind A for the input):** formula (*) and the integral term (Proposition 9, Lemma 7; Q1), hence Corollary 4:
+  for every irrational α of irrationality exponent 2 (e.g. the golden ratio), L_λ(W_α)/log²λ → 8/π³ — **N135 SOLVED (answer yes)**; for μ(α) > 2 no limit
+  (via [NP, (4)]).
+- Corollary 5 (no parallel sides: (2/π³)(s + s′)) and Proposition 6: verified CONDITIONALLY on Theorem 2′ (inhomogeneous sums, uniform in shift and
+  window), which is hostile-VALID but not blind-checked; Lemma 10 / Proposition 12 need fix F1 (real λ).

@@ -1,13 +1,78 @@
-/workspace/targets/respectable-interior/code_blind/check_R2_block.py:26: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
-  the requested tolerance from being achieved.  The error may be 
-  underestimated.
-  v, _ = quad(f, lo, hi, limit=200, epsabs=1e-14, epsrel=1e-13)
-/workspace/targets/respectable-interior/code_blind/check_R2_block.py:26: IntegrationWarning: The maximum number of subdivisions (200) has been achieved.
-  If increasing the limit yields no improvement it is advised to analyze 
-  the integrand in order to determine the difficulties.  If the position of a 
-  local difficulty can be determined (singularity, discontinuity) one will 
-  probably gain from splitting up the interval and calling the integrator 
-  on the subranges.  Perhaps a special-purpose integrator should be used.
-  v, _ = quad(f, lo, hi, limit=200, epsabs=1e-14, epsrel=1e-13)
-/workspace/targets/respectable-interior/code_blind/check_R2_block.py:21: RuntimeWarning: divide by zero encountered in scalar divide
-  f = lambda t: (a + b * ((1 - r * r) / (1 - 2 * r * np.cos(t) + r * r)) ** (1 / pp)) ** pp
+p=2.5, (a,b)=(0.3,0.3), ||H_U||=0.97637823, eps=1.0:  Hankel bound T=1.304063 (all r);  lim LB = 1.319508
+     r = 1-1e-0.5 : LB = 1.037902   UB0 = ||Psi_r||_p = 1.169567   LB <= T
+     r = 1-1e-1   : LB = 1.098406   UB0 = ||Psi_r||_p = 1.240194   LB <= T
+     r = 1-1e-1.5 : LB = 1.157666   UB0 = ||Psi_r||_p = 1.276079   LB <= T
+     r = 1-1e-2   : LB = 1.207595   UB0 = ||Psi_r||_p = 1.295399   LB <= T
+     r = 1-1e-3   : LB = 1.272424   UB0 = ||Psi_r||_p = 1.311962   LB <= T
+     r = 1-1e-4   : LB = 1.301770   UB0 = ||Psi_r||_p = 1.317129   LB <= T
+     r = 1-1e-5   : LB = 1.313224   UB0 = ||Psi_r||_p = 1.318756   LB > T  => WEIRD
+     r = 1-1e-6   : LB = 1.317359   UB0 = ||Psi_r||_p = 1.319270   LB > T  => WEIRD
+     r = 1-1e-7   : LB = 1.318789   UB0 = ||Psi_r||_p = 1.319433   LB > T  => WEIRD
+     r = 1-1e-8   : LB = 1.319271   UB0 = ||Psi_r||_p = 1.319484   LB > T  => WEIRD
+     r = 1-1e-10  : LB = 1.319483   UB0 = ||Psi_r||_p = 1.319506   LB > T  => WEIRD
+     crossing: LB(r) = T at r0 = 1 - 10^(-4.1361) = 1 - 7.309e-05
+p=2.5, (a,b)=(0.3,0.3), ||H_U||=0.97637823, eps=0.5:  Hankel bound T=1.063548 (all r);  lim LB = 1.067278
+     r = 1-1e-0.5 : LB = 1.000000   UB0 = ||Psi_r||_p = 1.000000   LB <= T
+     r = 1-1e-1   : LB = 1.000000   UB0 = ||Psi_r||_p = 1.023765   LB <= T
+     r = 1-1e-1.5 : LB = 1.000669   UB0 = ||Psi_r||_p = 1.042625   LB <= T
+     r = 1-1e-2   : LB = 1.012892   UB0 = ||Psi_r||_p = 1.053444   LB <= T
+     r = 1-1e-3   : LB = 1.041616   UB0 = ||Psi_r||_p = 1.062923   LB <= T
+     r = 1-1e-4   : LB = 1.057265   UB0 = ||Psi_r||_p = 1.065904   LB <= T
+     r = 1-1e-5   : LB = 1.063686   UB0 = ||Psi_r||_p = 1.066844   LB > T  => WEIRD
+     r = 1-1e-6   : LB = 1.066043   UB0 = ||Psi_r||_p = 1.067141   LB > T  => WEIRD
+     r = 1-1e-7   : LB = 1.066864   UB0 = ||Psi_r||_p = 1.067235   LB > T  => WEIRD
+     r = 1-1e-8   : LB = 1.067141   UB0 = ||Psi_r||_p = 1.067264   LB > T  => WEIRD
+     r = 1-1e-10  : LB = 1.067264   UB0 = ||Psi_r||_p = 1.067277   LB > T  => WEIRD
+     crossing: LB(r) = T at r0 = 1 - 10^(-4.9641) = 1 - 1.086e-05
+p=4.0, (a,b)=(0.2,0.2), ||H_U||=0.99123728, eps=1.0:  Hankel bound T=1.184031 (all r);  lim LB = 1.189207
+     r = 1-1e-0.5 : LB = 1.028830   UB0 = ||Psi_r||_p = 1.102848   LB <= T
+     r = 1-1e-1   : LB = 1.071535   UB0 = ||Psi_r||_p = 1.144013   LB <= T
+     r = 1-1e-1.5 : LB = 1.109282   UB0 = ||Psi_r||_p = 1.164591   LB <= T
+     r = 1-1e-2   : LB = 1.137840   UB0 = ||Psi_r||_p = 1.175580   LB <= T
+     r = 1-1e-3   : LB = 1.170164   UB0 = ||Psi_r||_p = 1.184952   LB <= T
+     r = 1-1e-4   : LB = 1.182695   UB0 = ||Psi_r||_p = 1.187867   LB <= T
+     r = 1-1e-5   : LB = 1.187065   UB0 = ||Psi_r||_p = 1.188784   LB > T  => WEIRD
+     r = 1-1e-6   : LB = 1.188515   UB0 = ||Psi_r||_p = 1.189073   LB > T  => WEIRD
+     r = 1-1e-7   : LB = 1.188986   UB0 = ||Psi_r||_p = 1.189165   LB > T  => WEIRD
+     r = 1-1e-8   : LB = 1.189137   UB0 = ||Psi_r||_p = 1.189194   LB > T  => WEIRD
+     r = 1-1e-10  : LB = 1.189200   UB0 = ||Psi_r||_p = 1.189206   LB > T  => WEIRD
+     crossing: LB(r) = T at r0 = 1 - 10^(-4.2086) = 1 - 6.185e-05
+p=4.0, (a,b)=(0.2,0.2), ||H_U||=0.99123728, eps=0.5:  Hankel bound T=1.014755 (all r);  lim LB = 1.015272
+     r = 1-1e-0.5 : LB = 1.000000   UB0 = ||Psi_r||_p = 1.000000   LB <= T
+     r = 1-1e-1   : LB = 1.000000   UB0 = ||Psi_r||_p = 1.000438   LB <= T
+     r = 1-1e-1.5 : LB = 1.000000   UB0 = ||Psi_r||_p = 1.005937   LB <= T
+     r = 1-1e-2   : LB = 1.001004   UB0 = ||Psi_r||_p = 1.009912   LB <= T
+     r = 1-1e-3   : LB = 1.008452   UB0 = ||Psi_r||_p = 1.013569   LB <= T
+     r = 1-1e-4   : LB = 1.012767   UB0 = ||Psi_r||_p = 1.014734   LB <= T
+     r = 1-1e-5   : LB = 1.014426   UB0 = ||Psi_r||_p = 1.015102   LB <= T
+     r = 1-1e-6   : LB = 1.014996   UB0 = ||Psi_r||_p = 1.015218   LB > T  => WEIRD
+     r = 1-1e-7   : LB = 1.015183   UB0 = ||Psi_r||_p = 1.015255   LB > T  => WEIRD
+     r = 1-1e-8   : LB = 1.015243   UB0 = ||Psi_r||_p = 1.015266   LB > T  => WEIRD
+     r = 1-1e-10  : LB = 1.015269   UB0 = ||Psi_r||_p = 1.015271   LB > T  => WEIRD
+     crossing: LB(r) = T at r0 = 1 - 10^(-5.4412) = 1 - 3.621e-06
+p=4.0, (a,b)=(0.3,0.3), ||H_U||=0.983332, eps=1.0:  Hankel bound T=1.179421 (all r);  lim LB = 1.189207
+     r = 1-1e-0.5 : LB = 1.028830   UB0 = ||Psi_r||_p = 1.102848   LB <= T
+     r = 1-1e-1   : LB = 1.071535   UB0 = ||Psi_r||_p = 1.144013   LB <= T
+     r = 1-1e-1.5 : LB = 1.109282   UB0 = ||Psi_r||_p = 1.164591   LB <= T
+     r = 1-1e-2   : LB = 1.137840   UB0 = ||Psi_r||_p = 1.175580   LB <= T
+     r = 1-1e-3   : LB = 1.170164   UB0 = ||Psi_r||_p = 1.184952   LB <= T
+     r = 1-1e-4   : LB = 1.182695   UB0 = ||Psi_r||_p = 1.187867   LB > T  => WEIRD
+     r = 1-1e-5   : LB = 1.187065   UB0 = ||Psi_r||_p = 1.188784   LB > T  => WEIRD
+     r = 1-1e-6   : LB = 1.188515   UB0 = ||Psi_r||_p = 1.189073   LB > T  => WEIRD
+     r = 1-1e-7   : LB = 1.188986   UB0 = ||Psi_r||_p = 1.189165   LB > T  => WEIRD
+     r = 1-1e-8   : LB = 1.189137   UB0 = ||Psi_r||_p = 1.189194   LB > T  => WEIRD
+     r = 1-1e-10  : LB = 1.189200   UB0 = ||Psi_r||_p = 1.189206   LB > T  => WEIRD
+     crossing: LB(r) = T at r0 = 1 - 10^(-3.6261) = 1 - 2.365e-04
+p=4.0, (a,b)=(0.3,0.3), ||H_U||=0.983332, eps=0.5:  Hankel bound T=1.014299 (all r);  lim LB = 1.015272
+     r = 1-1e-0.5 : LB = 1.000000   UB0 = ||Psi_r||_p = 1.000000   LB <= T
+     r = 1-1e-1   : LB = 1.000000   UB0 = ||Psi_r||_p = 1.000438   LB <= T
+     r = 1-1e-1.5 : LB = 1.000000   UB0 = ||Psi_r||_p = 1.005937   LB <= T
+     r = 1-1e-2   : LB = 1.001004   UB0 = ||Psi_r||_p = 1.009912   LB <= T
+     r = 1-1e-3   : LB = 1.008452   UB0 = ||Psi_r||_p = 1.013569   LB <= T
+     r = 1-1e-4   : LB = 1.012767   UB0 = ||Psi_r||_p = 1.014734   LB <= T
+     r = 1-1e-5   : LB = 1.014426   UB0 = ||Psi_r||_p = 1.015102   LB > T  => WEIRD
+     r = 1-1e-6   : LB = 1.014996   UB0 = ||Psi_r||_p = 1.015218   LB > T  => WEIRD
+     r = 1-1e-7   : LB = 1.015183   UB0 = ||Psi_r||_p = 1.015255   LB > T  => WEIRD
+     r = 1-1e-8   : LB = 1.015243   UB0 = ||Psi_r||_p = 1.015266   LB > T  => WEIRD
+     r = 1-1e-10  : LB = 1.015269   UB0 = ||Psi_r||_p = 1.015271   LB > T  => WEIRD
+     crossing: LB(r) = T at r0 = 1 - 10^(-4.8734) = 1 - 1.339e-05

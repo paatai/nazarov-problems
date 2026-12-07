@@ -21,6 +21,19 @@ Started 2026-12-07 04:42 UTC.
 
 ## 2. Progress log
 - 04:45 skeleton created.
+- 04:52 Read paper Thm A (factorization p = C e^{βz} Q R, Langer (a),(b), far-zero lemma, Re β bound). Reconstruction plan fixed:
+  * Lemma W: Re(Q'/Q) = π·H(μ), μ = Σ P_{|b_j|}(·−a_j) + Σ_{real zeros} δ_{a_j}, ‖μ‖ = N  ⇒ Kolmogorov; |Im(Q'/Q)| ≤ π·(Poisson sum),
+    Chebyshev. Gives C_Z = 2π(1+C_H) (H normalized as (1/π) p.v.∫). Interval count: {|Q'|² − K²|Q|² ≥ 0}, a real polynomial of
+    degree exactly 2N with negative leading coefficient ⇒ ≤ N components (better than N+1).
+  * RF: per group, factor h_g at centre 1/2 with W = 1 (θ = 1/2). Need |β| fully (not only Re β): **Im β bounded by the argument
+    change along a horizontal segment** (Langer count applied to Im(ξ̄ p(x+iy_0)), a (2n−1)-term sum of spread 2σ). With η = 1/2:
+    |Re β| + |Im β| + sup_I |R'/R| ≤ 13.584(n_g−1) + 3.802σ_g — this reproduces the stated K_0 = 13.6(n_g−1)+3.81σ_g exactly.
+    Lemma W threshold K = ε_0γ/(8π) ⇒ total log-derivative ≤ ε_0/ℓ on good windows, ℓ = 4π/γ ⇒ relative freezing error ≤ e^{ε_0}−1.
+    Then NT on J∩S (|J∩S| ≥ |J|/2) + Ingham ⇒ Σ|a_g| ≤ (Γ_k/2)(m_S + δΣ|a_g|). Window count with a shift-averaged grid
+    reproduces the stated measure bound (even slightly better).
+  * Thm M: scales Γ^{(i)} = n x^{−i/(2m)}, i = 0..m; ≤ m−1 gaps of the band union, m windows ⇒ an empty window [Γ^{(i*)},Γ^{(i*+1)}).
+    Merge gaps < Γ^{(i*)}. One group ⇒ C1 (spread ≤ κn + (m−1) n x^{−(m−1)/(2m)}). ≥ 2 groups ⇒ RF with γ = Γ^{(i*+1)}, then
+    induction hypothesis on each group with exceptional set I\G, |I\G| ≲ x^{1/(2m)}.
 
 ## 3. Verdicts (to be filled)
 - (1) Lemma W: pending

@@ -1,2 +1,4 @@
 p=2.5 (a,b)=(0.3,0.3) eps=1.0 r=0.98: M=32768, K=N=799;  ||H_U||=0.976378;  limits: dist->1.319508, ||H||<=1.304063
     LB2term=1.306166  LB(rank-1 seed)=1.370855  LBopt=1.370855  UB=1.427519  HL=1.370855 (best-2nd 2.2e-16)  LBopt-HL=-2.12e-13  mean s2/s1 of dual G=0.000  mass of |f|^q near -1=0.501  [319s]
+p=2.5 (a,b)=(0.3,0.3) eps=1.0 r=0.99: M=32768, K=N=1599;  ||H_U||=0.976378;  limits: dist->1.319508, ||H||<=1.304063
+    LB2term=1.308649  LB(rank-1 seed)=1.353471  LBopt=1.353472  UB=1.404530  HL=1.353472 (best-2nd 6.7e-16)  LBopt-HL=-2.58e-13  mean s2/s1 of dual G=0.000  mass of |f|^q near -1=0.491  [1569s]
