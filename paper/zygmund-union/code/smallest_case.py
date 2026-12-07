@@ -60,15 +60,15 @@ def values_at_midpoints(S, coef):
 
 
 def descend(S, mask, k, iters):
-    best = np.inf
+    best, best_mask = np.inf, mask
     for _ in range(iters):
         w, V = np.linalg.eigh(gram(S, mask))
         if w[0] >= best * (1 - 1e-9):
             break
-        best, vec = w[0], V[:, 0]
+        best, best_mask = w[0], mask
         mask = np.zeros(G, bool)
-        mask[np.argpartition(values_at_midpoints(S, vec), k)[:k]] = True
-    return best, mask
+        mask[np.argpartition(values_at_midpoints(S, V[:, 0]), k)[:k]] = True
+    return best, best_mask
 
 
 def adversarial(S, m, rng, starts=6, iters=40, warm=None):
@@ -114,9 +114,9 @@ def random_displacements(A, q, rng, Rmax=2):
 
 
 def local_search(A, B, m, rng, q, moves, Rmax=2):
+    """Local search over the displacements i(a), keeping B disjoint from A and R(B) <= Rmax."""
     Aset = set(A.tolist())
-    S = np.concatenate([A, B])
-    cur, mask = adversarial(S, m, rng)
+    cur, mask = adversarial(np.concatenate([A, B]), m, rng)
     for _ in range(moves):
         j = int(rng.integers(len(A)))
         Bn = B.copy()
@@ -126,8 +126,41 @@ def local_search(A, B, m, rng, q, moves, Rmax=2):
         val, mk = adversarial(np.concatenate([A, Bn]), m, rng, starts=0, iters=10, warm=mask)
         if val < cur:
             B, cur, mask = Bn, val, mk
-    final, _ = adversarial(np.concatenate([A, B]), m, rng, warm=mask)
-    return min(cur, final), B
+    final, mk = adversarial(np.concatenate([A, B]), m, rng, warm=mask)
+    if final < cur:
+        cur, mask = final, mk
+    return cur, B, mask
+
+
+def local_search_single(S, m, rng, moves, Rmax):
+    """Local search over a single set S (same size, same range), keeping R(S) <= Rmax."""
+    lo, hi = int(S.min()), int(S.max())
+    cur, mask = adversarial(S, m, rng)
+    for _ in range(moves):
+        Sn = S.copy()
+        Sn[int(rng.integers(len(S)))] = rng.integers(lo, hi + 1)
+        if len(set(Sn.tolist())) < len(Sn) or R_of(Sn) > Rmax:
+            continue
+        val, mk = adversarial(Sn, m, rng, starts=0, iters=10, warm=mask)
+        if val < cur:
+            S, cur, mask = Sn, val, mk
+    final, mk = adversarial(S, m, rng, warm=mask)
+    if final < cur:
+        cur, mask = final, mk
+    return cur, S, mask
+
+
+def profile(S, mask):
+    """For the bottom eigenvector of T_E: its participation number, the number t of frequencies
+    carrying 99% of its mass, and the smallest eigenvalue of T_E (same E) restricted to these t
+    frequencies, together with R of this t-element set."""
+    w, V = np.linalg.eigh(gram(S, mask))
+    prob = np.abs(V[:, 0]) ** 2
+    order = np.argsort(prob)[::-1]
+    t = int(np.searchsorted(np.cumsum(prob[order]), 0.99)) + 1
+    top = np.sort(S[order[:t]])
+    lam_top = np.linalg.eigvalsh(gram(top, mask))[0]
+    return w[0], 1.0 / float(np.sum(prob ** 2)), t, lam_top, R_of(top)
 
 
 def next_prime(n):
@@ -139,12 +172,14 @@ def next_prime(n):
 if __name__ == "__main__":
     rng = np.random.default_rng(2026)
     primes = [7, 11, 13, 17, 19, 23, 29, 31]
-    print(f"grid G = {G}; E ranges over unions of grid cells of measure m; values = smallest"
-          " eigenvalue found (upper bound for inf_E lambda_min)")
+    print(f"grid G = {G}; E ranges over unions of grid cells of measure m; every value is the"
+          " smallest eigenvalue of T_E for an explicit such E (smallest found)")
     for m in (0.25, 0.5):
         print(f"\nm = {m}")
-        print("p | dim | single Sidon | A u (A+1) | A u B random | A u B searched |"
-              " R(B) | R(AuB) | #i(A) | K_phi  (last four for the searched B)")
+        print("p | dim | Sidon | A u (A+1) | A u B random | A u B searched [R(B), R(AuB), #i(A),"
+              " K_phi; participation, t, lambda_min on the t main frequencies, R of these] |"
+              " single S searched, R(S) <= R(AuB) [R(S); participation, t, lambda_min on the t"
+              " main frequencies, R of these]")
         for p in primes:
             A = erdos_turan(p)
             single = erdos_turan(next_prime(2 * p))[: 2 * p]
@@ -153,8 +188,14 @@ if __name__ == "__main__":
             q = 2 * p
             B0 = random_displacements(A, q, rng)
             lam_rand, _ = adversarial(np.concatenate([A, B0]), m, rng)
-            lam_srch, B = local_search(A, B0, m, rng, q, moves=150)
+            lam_srch, B, mask = local_search(A, B0, m, rng, q, moves=150)
+            U = np.concatenate([A, B])
             assert len(set(B.tolist()) & set(A.tolist())) == 0 and R_of(B) <= 2
+            lam_u, part_u, t_u, top_u, Rt_u = profile(U, mask)
+            RU = R_of(U)
+            lam_ss, S1, mask1 = local_search_single(single, m, rng, moves=150, Rmax=RU)
+            lam_s, part_s, t_s, top_s, Rt_s = profile(S1, mask1)
             print(f"{p} | {2 * p} | {lam_single:.2e} | {lam_shift:.2e} | {lam_rand:.2e} |"
-                  f" {lam_srch:.2e} | {R_of(B)} | {R_of(np.concatenate([A, B]))} |"
-                  f" {len(set((B - A).tolist()))} | {K_anchor(A, B)}", flush=True)
+                  f" {lam_u:.2e} [{R_of(B)}, {RU}, {len(set((B - A).tolist()))}, {K_anchor(A, B)};"
+                  f" {part_u:.1f}, {t_u}, {top_u:.2e}, {Rt_u}] | {lam_s:.2e} [{R_of(S1)};"
+                  f" {part_s:.1f}, {t_s}, {top_s:.2e}, {Rt_s}]", flush=True)

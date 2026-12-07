@@ -1,0 +1,14 @@
+(1) HCIZ, complex arguments: Monte Carlo vs formula
+   n=2: MC=0.98262+0.18634j (s.e. 1.1e-03), formula=0.98287+0.18644j, |diff|/s.e.=0.24
+   n=3: MC=1.30416+0.10380j (s.e. 1.6e-03), formula=1.30426+0.10259j, |diff|/s.e.=0.75
+   n=4: MC=2.11172+0.05877j (s.e. 2.3e-03), formula=2.11439+0.06035j, |diff|/s.e.=1.32
+(2) A5 criterion, distinct x
+   n=2: zero multiset x: kappa*G=1.27e-16, MC Phi=5.32e-04 (s.e. 3.0e-04);  random x: kappa*G=-0.4312-0.8502j, MC=-0.4310-0.8501j (s.e. 7.2e-04)
+   n=3: zero multiset x: kappa*G=1.73e-16, MC Phi=1.58e-03 (s.e. 2.4e-03);  random x: kappa*G=1.6260-0.7771j, MC=1.6274-0.7795j (s.e. 3.0e-03)
+   n=4: zero multiset x: kappa*G=2.50e-16, MC Phi=5.44e-03 (s.e. 4.9e-03);  random x: kappa*G=0.5091+0.0073j, MC=0.5078+0.0115j (s.e. 2.7e-03)
+(3) A5 criterion, confluent x = (y, y, x3), n = 3
+   p(y)=2.2e-16, x3=-11.2436+0.2708j; kappa*G(y,y,x3)=2.30e-16, MC Phi=4.78e-06 (s.e. 3.0e-06)
+   perturbed (y,y,x3+0.5): kappa*G=-4.740e-05-1.974e-05j, MC=-4.544e-05-1.909e-05j (s.e. 4.1e-06), |diff|/s.e.=0.51
+   perturbed (y,y,x3+0.5j): kappa*G=2.440e-05-2.505e-05j, MC=2.249e-05-2.378e-05j (s.e. 3.1e-06), |diff|/s.e.=0.73
+   perturbed (y,y,x3+-1.0): kappa*G=2.779e-05+1.023e-05j, MC=2.840e-05+7.007e-06j (s.e. 1.6e-06), |diff|/s.e.=2.05
+   generic confluent (y,y,0.3-0.4i): kappa*G=3.0162+0.4858j, MC=3.0156+0.4860j (s.e. 9.3e-04), |diff|/s.e.=0.77

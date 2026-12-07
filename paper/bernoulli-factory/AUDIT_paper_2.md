@@ -60,13 +60,14 @@ wording and numerical corrections, each fully specified.
   - (d): multiply by x + (1 − x).
 - **Lemma 2.2.**
   - (a): holds because x(1−x) ≤ 1/4.
-  - (b): y(1−y) − x(1−x) = (y−x)(1−x−y) ≤ |y−x| and 1/n ≤ Δ_n(x) give Δ_n(y)² ≤ Δ_n(x)² + |y−x|Δ_n(x). This is indeed a sharper
-    one-sided form of HNP Lemma 12.
+  - (b): y(1−y) − x(1−x) = (y−x)(1−x−y) ≤ |y−x| and 1/n ≤ Δ_n(x) give Δ_n(y)² ≤ Δ_n(x)² + |y−x|Δ_n(x). HNP Lemma 12 (p. 8) bounds
+    both ratios Δ_n(ξ)/Δ_n(x) and Δ_n(x)/Δ_n(ξ) by 2(1 + |x−ξ|/Δ_n(x)). So (b) is indeed a one-sided form of it, with constant 1 in
+    place of 2.
   - (c): holds because 1/m ≤ 2/n.
 - **Lemma 2.3.**
   - Binomial moments: the cumulant bound E(X−nx)^{2s} ≤ c_s max{nx(1−x), (nx(1−x))^s} holds. Only partitions into blocks of size ≥ 2
     contribute, and Bernoulli cumulants of order ≥ 2 are divisible by x(1−x). The two cases nx(1−x) ≥ 1 and < 1 then give the bound,
-    and Lyapunov's inequality gives the other β.
+    and Hölder's inequality gives the other β.
   - Hypergeometric moments: these follow from Hoeffding (1963, Theorem 4) applied to the convex function φ(s) = |s/m − x|^β, with
     Y ~ Bin(m, k/n). The attribution of the binomial case to HNP Lemma 17 (ℓ = 0) and Lorentz Lemma 1 matches HNP's own text.
 - **Proposition 2.4** (fair-coin Result 3).
@@ -86,7 +87,7 @@ wording and numerical corrections, each fully specified.
   - (c): the case analysis d_1 < Mt, J_1 ≤ J_0, J_1 > J_0 is correct, with J_0 = ⌊1/(2t)⌋ ≥ 2 and ⌊z⌋ ≥ z/2 for z ≥ 1. It gives
     |g(y) − g(x)| ≤ max{16B|y−x|, (8BM|y−x|)^{1/2}}.
   - The closing statement (reading O(h) as h → 0) follows. I also checked independently that a merely bounded f with
-    ω*(f,h) = O(h) as h → 0 is continuous, so "continuity is part of the conclusion" (line 95) is right.
+    ω*(f,h) = O(h) as h → 0 is continuous, so "continuity is part of the conclusion" (line 96) is right.
 - **Lemma 3.2.**
   - (a): by the maximum argument at an interior maximum y_0, 2m ≤ m + Mt.
   - (b): follows from (a) applied to J.
@@ -101,9 +102,9 @@ wording and numerical corrections, each fully specified.
 - Formula (4.3) follows from C(n,j)C(j,l)/C(n,l) = C(n−l, j−l) and Vandermonde's identity. The sum is e_j(v) with p_1 = 0 and
   |p_m| ≤ nx(1−x).
 - Newton's identities with Σ_λ z_λ^{−1} = 1 leave only partitions with parts ≥ 2 and ℓ ≤ j/2 parts. The cases s ≥ 1 and s < 1 give
-  the first inequality in (4.3).
+  the first inequality in (4.4).
 - μ_2 and μ_3 are correct; I also checked μ_2 directly from c_k(y²) = k(k−1)/(n(n−1)).
-- **Slip:** the second inequality in (4.3), |μ_{n,j}| ≤ 2^{j−1} j! Δ_n^j, is false for j = 0, since μ_{n,0} = 1 > 1/2. The product
+- **Slip:** the second inequality in (4.4), |μ_{n,j}| ≤ 2^{j−1} j! Δ_n^j, is false for j = 0, since μ_{n,0} = 1 > 1/2. The product
   Π_{i<j} n/(n−i) ≤ 2^{j−1} needs j ≥ 1. The bound is used only for j ≥ 2 (proof of Lemma 5.2, Proposition 5.3(C), Section 8), so
   nothing downstream is affected (R3).
 
@@ -134,8 +135,9 @@ wording and numerical corrections, each fully specified.
   - E T²/μ² ≤ 2/κ, and 1 − (1+γ)2^{−α/2} = η ≤ 1 − (1+γ)2^{−α};
   - the two cases κ ≥ K_* and κ < K_*, using the choice of θ_0.
 
-  The lemma holds for every α > 0 and m ≥ 1, and HNP's own proof of (49) does not use α ∉ N, as the paper says. θ_0(1) = 15183.6,
-  matching "≈ 1.5·10⁴" in the constants remark.
+  The lemma holds for every α > 0 and m ≥ 1. A text search of HNP's Step 5 (pp. 22–24, from (47) to "This proves (49)") finds no use
+  of α ∉ N, as the paper says; in any case the paper's proof is self-contained. θ_0(1) = 15183.6, matching "≈ 1.5·10⁴" in the
+  constants remark.
 - **Lemma 6.2.** It needs α ≥ 1 (for convexity of t^α), which holds because α = r + 1.
 
 **Section 7.**
@@ -155,12 +157,13 @@ wording and numerical corrections, each fully specified.
     for h).
   - (i) survives because C(n,k) is an integer.
   - The gap grows by at most 2^{1−n} because Σ_k x^k(1−x)^{n−k} ≤ 1.
-  - This makes rigorous the step that HNP (p. 4) state without checking (iv).
+  - HNP (p. 4) state this rounding with the bound 2^{1−n} but do not check that (iv) survives it; the paper supplies that check.
 - **Theorem 1.1.** c′_α = sup 2^{1−n}n^α is finite, 2^{1−n} ≤ c′_α Δ_n^α, and Proposition 2.4(b) applies with S = [0,1]. Every
   listed constant depends only on r, δ and M.
 - **Corollary 1.2.** (a)⇒(b) is Theorem 1.1; (b)⇒(c) is Proposition 2.4(b); (c)⇒(b) is Proposition 2.4(a). For (b)⇒(a), the
-  hypotheses of HNP Theorem 13 are exactly (b); its proof gives that f^{(r)} exists and is continuous (by termwise differentiation),
-  and its conclusion (rzyg), stated for 0 ≤ x−δ < x+δ ≤ 1, is ω*(f^{(r)},h) = O(h).
+  hypotheses of HNP Theorem 13 (p. 9: (i), (ii′), (iii), (iv) and h_n − g_n = O(Δ_n^{r+1})) are exactly (b); its proof gives that
+  f^{(r)} exists and is continuous (by termwise differentiation); and its conclusion (20), stated uniformly for
+  0 ≤ x−δ < x+δ ≤ 1, is ω*(f^{(r)},h) = O(h).
 
 ### 2. Statements beyond the verified list of `AUDIT.md`
 
@@ -194,15 +197,17 @@ Details for Section 8:
 - **Remark 7.4 numbers.** My own code reproduces the required D: 1.044, 2.703, 6.425, 14.24, 30.13 and 62.07, i.e. 0.261√(n+1) rising
   to 0.485√(n+1).
 - **Remark 8.1 numbers.** My own implementation of B_n and of the q = 2 quasi-interpolant reproduces both columns for G_1 at 1/2
-  exactly (from 0.0257 to 0.7254, and from 0.0387 to 0.1777).
+  exactly: the B_n ratios run from 0.0257 to 0.7254, with increments from 0.070 to 0.118 per doubling, and the quasi-interpolant
+  ratios lie between 0.0387 (n = 128) and 0.1777 (n = 16). The paper's "between 0.04 and 0.18" rounds 0.0387 up (O8).
 - **Dyadic defect (R5).** The sentence "The dyadic defect ... stays below 0.2 for m ≤ 512" is false as stated. For f = 1/2 + |y−1/2|/4
   the ratio max_k |d_{2m,k}|/Δ_{2m}(k/2m) is ≥ 0.2 for every odd m ≤ 235: it is 0.25 at m = 1, 0.214 at m = 9 and 0.2007 at m = 101,
   decreasing to c√(2/π) ≈ 0.1995. It is below 0.2 for even m, in particular for m = 2^i with 2 ≤ m ≤ 512. The script computed only
   m ∈ {8, 32, 128, 512}, where the values are 0.190, 0.197, 0.199 and 0.199.
 - **Λ_4 (R4).** Λ_4 = 26779651/3 ≈ 8926550.33 is not an integer, but line 621 prints it as "8926550" (the script prints it rounded).
 - **Table 1.** Every entry matches the shipped outputs: D = 1.07, 5.43, 3.25; n_0 = 16; defect ratios 0.4985, 4.4026, 16.96; barrier
-  increments 0.448, 1.0058, 1.822; gap ratios 6.1376/3.7935, 64.97/21.70, 82.69/15.39. The maxima occur at n = 1023. For r = 1 the
-  total number of inequalities is 1,610,388, i.e. "about 1.6 million".
+  increments 0.448, 1.0058, 1.822; gap ratios 6.1376/3.7935, 64.97/21.70, 82.69/15.39. The all-degree maxima occur at n = 1023 and
+  the dyadic maxima at n = 1024, as the caption says. For each r the total number of inequalities is
+  6265 + 525825 + 1051648 + 26650 = 1,610,388, i.e. "about 1.6 million".
 
 ### 3. Reading of the conjecture (checked against arXiv:0808.1936v3, fetched to /tmp)
 
@@ -218,8 +223,9 @@ Details for Section 8:
   replaces (ii) by (ii′) for exactly this setting, and HNP's own Theorems 8 and 13 use (ii′). The extra reading "O(h) as h → 0" is
   harmless, because Lemma 3.1 shows that ‖f‖_{C^α*} is then finite.
 - **One wording error (R1).** Line 84 says "the second sentence of Conjecture 34". The conjecture has four sentences, and the one that
-  fails literally is the last ("Precisely, …"). The sentence "Then f can be simulated at the rate …" does not fail, since simulation in
-  HNP's Definition 1 allows the fair coin. Line 66 itself calls the failing sentence "the last sentence".
+  fails literally is the last ("Precisely, …"). The sentence "Then f can be simulated at the rate …" does not fail, since HNP's
+  Definition 1 counts each input as "a toss of a p coin and a toss of a fair coin". Line 66 itself refers to this sentence as "the
+  last sentence".
 
 ### 4. References and novelty
 
@@ -245,18 +251,20 @@ Details for Section 8:
     The paper's derived statement O(n^{−(r+1)/2}) for f with Zygmund f^{(r)} follows from E_k(f) = O(k^{−(r+1)}).
   - The paper refers to both preprints neutrally ("A 2026 preprint", "An unrefereed 2026 preprint") and does not mention the product
     names in the disclosure section of [Ta]. This complies with the writing rule.
-- **[Oc].** The online notes "Open Questions on the Bernoulli Factory Problem" are dated 2026-12-05, as cited, and do not mention a
-  resolution of Conjecture 34. No URL is given, which is consistent with the writing rule, since the notes are on a company-hosted
-  domain.
+- **[Oc].** The online notes "Open Questions on the Bernoulli Factory Problem" by P. Occil were last changed in a commit timestamped
+  2026-12-06 00:54 UTC, which is 5 December in American time zones, so "version of 5 December 2026" is consistent. The notes do not
+  mention Zygmund classes or any resolution of Conjecture 34. No URL is given, which is consistent with the writing rule, since the
+  notes are on a company-hosted domain.
 - **HNP internal citations.** [HNP, Definition 1], Lemma 9, Lemma 12, Lemma 17 (ℓ = 0, due to Lorentz), (47) = φ_n, (49) = the barrier
   inequality proved in Step 5 on pp. 22–24, Lemma 25 and p. 10 are all correct, with one exception (R2). HNP's sufficiency proof
   occupies Sections 4–5 and ends on p. 24. HNP Section 6, "Revisiting the claim of Lorentz", is the counterexample to Lorentz's claim.
   The phrase "In the following three sections" on HNP p. 10 covers Sections 4–6, but the paper's "proved in Sections 4–6 there" is
   inaccurate.
 - **Novelty.** "As far as we can tell, Theorem 1.1 and Corollary 1.2 are new" is consistent with `AUDIT.md` ("NEW AS FAR AS WE CAN
-  TELL"; HNP has 12 citing works). OpenAlex today also lists exactly 12 works citing HNP, and none of their titles suggests a proof of
-  Conjecture 34. arXiv full-text searches ("Bernoulli factory" with "Zygmund"; "Bernoulli factory" with "integer smoothness"; HNP with
-  "conjecture") return nothing relevant.
+  TELL"; HNP has 12 citing works). OpenAlex today also lists exactly 12 works citing HNP (2011–2026). None of their titles suggests a
+  proof of Conjecture 34; the two relevant ones are [KKLS] and [Ta], which the paper discusses. arXiv title and abstract searches
+  ("Bernoulli factory" together with "Zygmund", "integer smoothness", "simulation rate" or "conjecture", and "new coins from old")
+  return nothing relevant.
 
 ### 5. Build and rules
 
@@ -267,8 +275,9 @@ Details for Section 8:
 - **Metadata.** Author is "Curated by Paata Ivanisvili", Creator is empty and Producer is empty, both in pdfinfo and in the raw /Info
   dictionary. The source has `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`. The
   raw file still has the standard key `/PTEX.Fullbanner (This is pdfTeX … TeX Live 2023)`, which names no company (see suggestion O6).
-- **Acknowledgment.** Line 646, the last line before `\begin{thebibliography}`, is exactly "This work was done with an AI assistant Bot and an AI assistant
-  agents.", under `\subsection*{Acknowledgments}`. All other papers in `paper/` use the same convention.
+- **Acknowledgment.** Line 646, the last line before `\begin{thebibliography}`, matches character for character the acknowledgment
+  sentence prescribed in the audit instructions (not repeated here because of the writing rule). It sits under
+  `\subsection*{Acknowledgments}`, the same convention as all other papers in `paper/`.
 - **No other mentions.** A case-insensitive search of `main.tex`, `STATUS.md` and `code/` for company, AI-lab, product and agent names
   finds only line 646 (plus a variable named `ai` in `bfexact.py`).
 
@@ -276,16 +285,16 @@ Details for Section 8:
 
 - **r = 1 (as requested).** `code/check_factory.py 1`, run from a copy in /tmp, takes 50 s and exits with code 0, with empty stderr. Its
   output is identical to `check_factory_r1.txt` except for the two timing lines (1.6 s vs 1.5 s, and total 50.4 s vs 85.1 s).
-- **Extra reruns.** `check_lemmas.py` and `check_factory.py 0` are also identical to their shipped outputs apart from timing.
-  `check_factory.py 2` was still running when this report was saved; its result is appended at the end of this file if it finishes.
-- **Own code.** My independent scripts (`/tmp/paper_audit2_bf/rem81.py`, `indep_checks.py`, `defect_scan.py`, `g1_check.py`) do not use
-  `bfexact.py`. They reproduce the Remark 7.4 and Remark 8.1 numbers, Λ_2 and Λ_3, θ_0(1) and the test-function bounds, and they found
+- **Extra reruns.** `check_lemmas.py`, `check_factory.py 0` and `check_factory.py 2` are also identical to their shipped outputs apart
+  from the timing lines. All runs exit with code 0 and empty stderr.
+- **Own code.** My independent scripts (`/tmp/paper_audit2_bf/rem81.py`, `indep_checks.py`, `defect_scan.py`, `defect_exact.py`,
+  `g1_check.py`) do not use `bfexact.py`. They reproduce the Remark 7.4 and Remark 8.1 numbers, Λ_2 and Λ_3, θ_0(1) and the test-function bounds, and they found
   R4 and R5.
 
 ## Independent derivations for 2(a) and 2(b)
 
 Procedure note. These derivations were written before reading Sections 2–7 of the paper. To find out exactly what Remarks 7.4 and
-8.1 assert I had to open the two remark environments (lines 578–602), which contain their short proofs, so I had seen those proofs.
+8.1 assert I had to open the two remark environments (lines 576–601), which contain their short proofs, so I had seen those proofs.
 The derivations go further than the remarks: they give the true order in 2(a), and in 2(b) they do not depend on the exact barrier.
 Definitions are taken from the original HNP paper (arXiv:0808.1936v3): Δ_n(x) = max{√(x(1−x)/n), 1/n},
 B_n f(x) = Σ_k f(k/n) p_{nk}(x), and consistency means g_m ⪯_n g_n. Three clarifications made after reading the paper are marked
@@ -326,12 +335,13 @@ the true order of sup_x |B_n f − f|/Δ_n² over this class is **log n**: exact
 
 So for r = 1 the positive operator B_n achieves at best Δ_n² log n, and this rate is attained.
 
-**Numerics** (`/tmp/paper_audit2_bf/rem81.py`; exact binomial weights, c = 1).
-- For every n from 4 to 199, and for n = 256, …, 262144, the ratio (f − B_n f)(1/2)/Δ_n(1/2)² is at least 4.21 times the paper's
-  lower bound (c/8) log n.
+**Numerics** (`/tmp/paper_audit2_bf/rem81.py`; double-precision binomial weights, c = 1).
+- For every n from 4 to 199, and for nine further values of n from 256 to 262144, the ratio (f − B_n f)(1/2)/Δ_n(1/2)² is at least
+  4.21 times the paper's lower bound (c/8) log n.
 - Ratio − (c/2) log n = 0.32849, 0.32837, 0.32834, 0.32833, 0.32833 and 0.32833 for n = 2^{10}, 2^{12}, …, 2^{20}. This matches the
   predicted limit c(log 2 − E[Z² log|Z|]) = log 2 − (2 − γ_E − log 2)/2 = 0.32833.
-- On an 801-point grid, the supremum over x of |B_n f − f|/Δ_n² is attained at x = 1/2.
+- For the 14 values of n from 4 to 262144 where I scanned an 801-point grid in x, the supremum over x of |B_n f − f|/Δ_n² is
+  attained at x = 1/2.
 
 **Comparison with Remark 8.1 (after reading).** The remark proves exactly the non-asymptotic lower bound above, with the same
 truncation, E U⁴ ≤ 3/(16n²), n^{1/2}·3/(16n²) ≤ 1/(8n) for n ≥ 3, and Δ_n(1/2)² = 1/(4n) for n ≥ 4. Every step is correct. The
@@ -383,7 +393,7 @@ All five are minor and do not affect any theorem, lemma or proof of the main res
 - Replace "With condition (ii), the second sentence of Conjecture~34 fails for every $f$ with $0<f<1$."
 - with "With condition (ii), the last sentence of Conjecture~34 (the one beginning ``Precisely'') fails for every $f$ with $0<f<1$."
 - Reason: the conjecture has four sentences. The sentence "Then $f$ can be simulated at the rate …" does not fail, since HNP's
-  Definition 1 allows the fair coin. Line 66 already calls the failing sentence "the last sentence".
+  Definition 1 allows the fair coin. Line 66 already refers to this sentence as "the last sentence".
 
 **R2 (line 108, description of HNP).**
 - Replace "is proved in Sections~4--6 there, where ``we restrict attention to $\alpha\notin\N$'' \cite[p.~10]{HNP}."
@@ -392,7 +402,7 @@ All five are minor and do not affect any theorem, lemma or proof of the main res
 - Reason: the sufficiency proof ends with Step 5 of HNP Section 5 on p. 24. HNP Section 6 ("Revisiting the claim of Lorentz",
   pp. 24–27) is the counterexample to Lorentz's claim. The quoted words themselves are accurate.
 
-**R3 (line 333, Lemma 4.1, (4.3); and line 348).**
+**R3 (line 333, Lemma 4.1, inequality (4.4); and line 348).**
 - Line 333: replace `\qquad\text{if }n\ge2(j-1).` by `\qquad\text{if }j\ge1\text{ and }n\ge2(j-1).`
 - Line 348: replace "The second follows from $n/(n-i)\le2$ for $0\le i\le j-1\le n/2$." by "The second follows, for $j\ge1$, from
   $n/(n-i)\le2$ for $1\le i\le j-1\le n/2$, the factor with $i=0$ being $1$."
@@ -408,7 +418,10 @@ All five are minor and do not affect any theorem, lemma or proof of the main res
 - with "The dyadic defect $\max_k|d_{2m,k}|/\Delta_{2m}(k/2m)$ equals $0.190$, $0.197$, $0.199$, $0.199$ for $m=8,32,128,512$; it tends
   to $c\sqrt{2/\pi}\approx0.1995$."
 - Reason: the ratio is ≥ 0.2 for every odd m ≤ 235 (0.25 at m = 1, 0.214 at m = 9, 0.2007 at m = 101). The script `check_lemmas.py`
-  evaluated only m ∈ {8, 32, 128, 512}. An equivalent fix is "stays below 0.2 for $m=2^i$, $2\le m\le512$", which I verified.
+  evaluated only m ∈ {8, 32, 128, 512}. I confirmed the borderline values in exact rational arithmetic, with the square roots
+  evaluated to 50 digits (`/tmp/paper_audit2_bf/defect_exact.py`). Values above 0.2: m = 1, 3, 9, 101 and 235 (0.200002). Values
+  below 0.2: m = 2, 8, 16, 128, 237 (0.199998) and 512. An equivalent fix is "stays below 0.2 for $m=2^i$, $2\le m\le512$", which I
+  verified.
 
 ## Optional suggestions
 
@@ -419,9 +432,12 @@ All five are minor and do not affect any theorem, lemma or proof of the main res
 - **O3 (abstract, line 37).** "for consecutive degrees it fails with any fixed constant" could read "for consecutive degrees this
   matching fails for every fixed constant $D$", to make clear that the claim concerns the barrier scheme, not consistency in general.
 - **O4 (line 116 and bibliography).** [KKLS] v1 dates from October 2025; "A 2026 preprint" is accurate for the cited v2 only. Consider
-  "A preprint \cite{KKLS} (revised 2026)", and use "unrefereed" for both preprints or for neither.
+  "A preprint \cite{KKLS} (first version 2025, revised 2026)". Calling [KKLS] a "preprint" and [Ta] an "unrefereed preprint" is
+  acceptable, and both are neutral. For parallelism, [KKLS] could also be called unrefereed.
 - **O5 (bibliography).** [DL] could add the series (Grundlehren Math. Wiss. 303), and [Lo] could add the issue number (no. 3).
 - **O6 (PDF).** If the project wants no producer information at all, add `\pdfsuppressptexinfo=-1` to remove `/PTEX.Fullbanner`.
   This is not required by the stated rules: Creator and Producer are already empty.
 - **O7 (Section 7).** n_0 ≥ max{16, 4q} is stronger than needed (n_0 ≥ ν_q suffices). A brief remark would prevent a reader from
   looking for where 16 and 4q are used.
+- **O8 (line 625, Remark 8.1 bullet).** "stays between 0.04 and 0.18": the smallest value in `check_lemmas.txt` is 0.0387 (n = 128).
+  Consider "between 0.038 and 0.178".

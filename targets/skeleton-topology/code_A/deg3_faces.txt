@@ -1,0 +1,8 @@
+seeds 700000..700599: 509 degree-3 maxima
+number of bigon faces at a degree-3 maximum (0,1,2,3): [478, 31, 0, 0]
+distinct far ends of the 3 edges (1,2,3): [0, 31, 478]
+bigon fraction among zeros counted: 0.3831 (14706 of 38390)
+
+real	3m33.845s
+user	7m6.713s
+sys	0m0.418s

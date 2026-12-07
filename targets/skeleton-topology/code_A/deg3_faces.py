@@ -29,7 +29,7 @@ def work(seed):
             if st[q, r] == 1:
                 szero[int(tg[q, r])] = szero.get(int(tg[q, r]), 0) + 1
     hist = [0, 0, 0, 0]
-    far = []
+    far, thetas = [], []
     for m in np.where(np.abs(S.mx) < RW)[0]:
         qs = msad.get(int(m), [])
         if len(qs) != 3 or not all(np.all(st[q] == 1) for q in qs):
@@ -39,9 +39,15 @@ def work(seed):
         hist[min(nb2, 3)] += 1
         ends = sorted(int(tg[q, 2]) if int(tg[q, 3]) == int(m) else int(tg[q, 3]) for q in qs)
         far.append(len(set(ends)))
+        if nb2 >= 2:
+            m2 = ends[0]
+            q2 = msad.get(m2, [])
+            M2 = len({int(tg[q, i]) for q in q2 for i in (0, 1)})
+            nbr2 = sum(1 for q in set(q2) if tg[q, 2] == tg[q, 3])
+            thetas.append((seed, int(m), complex(S.mx[m]), len(set(ends)), m2, complex(S.mx[m2]), len(q2), M2, nbr2))
     zin = [a for a in szero if abs(S.Z[a]) < RW]
     nbig = sum(1 for a in zin if szero[a] == 2)
-    return hist, far, nbig, len(zin)
+    return hist, far, nbig, len(zin), thetas
 
 
 if __name__ == "__main__":
@@ -49,14 +55,19 @@ if __name__ == "__main__":
     H = np.zeros(4, int)
     F = []
     NB = NZ = 0
+    TH = []
     with Pool(workers) as pool:
-        for h, far, nb, nz in pool.imap_unordered(work, range(seed0, seed0 + nseeds)):
+        for h, far, nb, nz, th in pool.imap_unordered(work, range(seed0, seed0 + nseeds)):
             H += np.array(h)
             F += far
             NB += nb
             NZ += nz
+            TH += th
     F = np.array(F)
     print("seeds %d..%d: %d degree-3 maxima" % (seed0, seed0 + nseeds - 1, H.sum()))
     print("number of bigon faces at a degree-3 maximum (0,1,2,3):", H.tolist())
     print("distinct far ends of the 3 edges (1,2,3):", [int((F == k).sum()) for k in (1, 2, 3)])
     print("bigon fraction among zeros counted: %.4f (%d of %d)" % (NB / max(NZ, 1), NB, NZ))
+    print("thetas (degree-3 maxima with >= 2 bigon faces):", len(TH))
+    for t in TH:
+        print("  seed %d v=%d at %s, far ends %d; m=%d at %s: deg %d, M %d, bridges %d" % t)

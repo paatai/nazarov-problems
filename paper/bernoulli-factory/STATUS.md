@@ -76,4 +76,8 @@
   Proposition 2.4 (blind, before reading the proofs) match the paper; quotations verbatim; references, build, PDF and code reruns fine. Required:
   R1 (l. 84) 'second sentence of Conjecture 34' → 'last sentence'; R2 (l. 108) HNP's sufficiency proof is in Sections 4–5, not 4–6 (Section 6 is
   the Lorentz counterexample); R3 (l. 621) Λ₄ = 26779651/3 ≈ 8.93·10⁶, not the integer 8926550. Revisions wait for paper audit 2.
+- 2026-12-06 18:24 PT: paper audit 2 finished (`AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS**. Every proof re-derived; constants uniform in n and p,
+  depending only on r, δ, M; Remarks 7.4 and 8.1 correct (blind check; the true order in 8.1 is Δ_n² log n); quotations, references, build, metadata and
+  the `check_factory.py 1` rerun fine. Required: R1, R2, R4 = audit 1's R1, R2, R3; R3 (l. 333, 348) restrict the 2^{j−1} j! bound to j ≥ 1 (false at
+  j = 0; only j ≥ 2 is used); R5 (l. 624) the dyadic defect exceeds 0.2 for every odd m ≤ 235 — state the computed values instead.
 

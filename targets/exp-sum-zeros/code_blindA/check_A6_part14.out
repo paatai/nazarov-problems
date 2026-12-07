@@ -1,0 +1,15 @@
+(1) constants in the proof of (iii)
+   n=    2: B_n exact=1.26607, bound (pi/2)e^(1/(12(n-1)))=1.70730
+   n=    3: B_n exact=1.13979, bound (pi/2)e^(1/(12(n-1)))=1.63763
+   n=    8: B_n exact=1.03178, bound (pi/2)e^(1/(12(n-1)))=1.58961
+   n=   16: B_n exact=1.01429, bound (pi/2)e^(1/(12(n-1)))=1.57955
+   n=   64: B_n exact=1.00333, bound (pi/2)e^(1/(12(n-1)))=1.57288
+   n=  100: B_n exact=1.00211, bound (pi/2)e^(1/(12(n-1)))=1.57212
+   n= 1000: B_n exact=1.00021, bound (pi/2)e^(1/(12(n-1)))=1.57093
+   F(64,0.29) with bound B: 0.07544  (proof: < 0.0755)
+   F(n,0.29), n in [64, 65, 70, 100, 200, 500, 1000, 10000, 100000, 1000000] : 0.0754, 0.0753, 0.0749, 0.0733, 0.0712, 0.0696, 0.0689, 0.0679, 0.0676, 0.0675 (decreasing: True )
+   largest c with F(64,c) < 1 (bound B): 0.8630
+   largest c with F(1e7,c) < 1 (bound B): 0.9923  [limit sqrt(2 log(1+2/pi)) = 0.9926]
+   smallest n0 with F(n,0.29) < 1 for all n0 <= n < 400: with B bound 3, with exact B_n 3
+(4) Hermite-Genocchi sanity: Monte Carlo over the simplex vs exact phi
+   n=6, u=(1.7-0.9j): MC=1.24758+0.18222j (s.e. 1.2e-03), exact=1.24725+0.18179j

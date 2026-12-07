@@ -1,0 +1,17 @@
+T1: max |S_0| / (n(2e(m+n-1)/n)^(n-1) max|S_k|) over 3000 random cases = 1.0000 (must be <= 1; =1 only for n=1, |z|=1); over n>=2: 0.3278
+T2: max sup_I|p| / (bound * sup_J|p|) over 400 random cases = 0.9802 (must be <= 1; near 1 only for n=1); over n>=2: 4.90e-02
+A4: g(K) = log(2e(K+1))/log((K^2+1)/(2K)), C_K = (K+1)/log((K^2+1)/(2K))
+   g decreasing on [1.01,1e9]: True; min over grid of g-1 = 0.1191 (>0)
+   C_K minimised at K = 5.8641, C = 6.2154, g there = 3.2774
+   K = 6 (Nazarov's choice): g = 3.2318, C = 6.2166  [compare 4(n-1)+7r after rounding up]
+   eps=  2.0: K_eps=6.84, C(eps)=6.268; explicit K=2e^(2.8/eps)=8.11 has g-1=1.758
+   eps=  1.0: K_eps=22.62, C(eps)=9.729; explicit K=2e^(2.8/eps)=32.89 has g-1=0.8623
+   eps=  0.5: K_eps=238.4, C(eps)=50.08; explicit K=2e^(2.8/eps)=540.9 has g-1=0.4265
+   eps= 0.25: K_eps=2.796e+04, C(eps)=2929; explicit K=2e^(2.8/eps)=1.463e+05 has g-1=0.2131
+   eps=  0.1: K_eps=4.619e+10, C(eps)=1.936e+09; explicit K=2e^(2.8/eps)=2.893e+12 has g-1=0.08522
+   eps= 0.05: K_eps=1.067e+21, C(eps)=2.235e+19; explicit K=2e^(2.8/eps)=4.183e+24 has g-1=0.04261
+   Problem 1 for l >= 1.0 n: delta(eps) = 1/(2C(eps/2)) = 0.00998
+   Problem 1 for l >= 0.5 n: delta(eps) = 1/(2C(eps/2)) = 0.000171
+   Problem 1 for l >= 0.25 n: delta(eps) = 1/(2C(eps/2)) = 2.44e-08
+   Problem 1 for l >= 0.1 n: delta(eps) = 1/(2C(eps/2)) = 2.24e-20
+A1: max (N - ceil(2r/pi)) over 2000 random discs = 0 (must be <= 0); equality in 178 cases
