@@ -292,3 +292,46 @@ These do not use the paper's code. Capacities come from the radius of Δ(a,ρ), 
   - Line 147 may add that the journal's article page gives pp. 44–58.
 
 VERDICT: PASS WITH MINOR REVISIONS — required changes R1, R2, R3 (exact replacement text above); optional O1–O12.
+
+## Re-review (round 1)
+Date: 2026-12-07 23:17 UTC. Scope as requested: the inserted text, the build, PDF against source, metadata, author line and
+acknowledgment. Checked `main.tex` md5 96191c6350debf3cba7814361d8c1290 and `main.pdf` md5 ac44d2f3dc635eb4cbe85c6f58227730
+against the pre-round source `/tmp/dc_before_rev.tex` (md5 be9c19e6c1839627949bbcb626470a06). I still did not read
+`AUDIT_paper_1.md`.
+
+### Inserted text
+The diff has ten changed lines, exactly the ten changes listed in `REVISIONS.md`, Round 1; nothing else changed. Each insertion
+is correct and renders as intended in the PDF.
+- **Abstract, equality case** (my R2, auditor 1's wording): "with equality when $u$ is a negative multiple of a Green function
+  and $E=\{u\le-\delta\}$". Correct: u = m log|φ_a| = −mG(·, a) with m > 0, and E = A_δ.
+- **§1.3, last paragraph** (my R1, auditor 1's wording): "and, for $E\subset\overline D(a,\eta/2)$ with $\eta=1-|a|$, up to the
+  factor $\frac c23^{-c}\eta^{1-c}$, whose order $\eta^{1-c}$ is sharp." Correct; the overclaim is gone and the sentence is
+  grammatical.
+- **§1.3, one-atom bullet** (auditor 1's R3): "If $0<m\le1$, …". Correct; this is the hypothesis of Lemma S. (a ∈ 𝔻 remains
+  implicit through log(1/(1−|a|²)); acceptable.)
+- **[BGZ]** (my R3): the replacement entry verbatim.
+- **O1–O7**, all correct.
+  - Abstract: "this order is sharp".
+  - §1.1: "a factor at least of order $(\log(1/|E|))^{1-c}$", as in [Iv, Corollary 2.3].
+  - (Q_unif): "$\gamma\in[0,1)$". This is consistent with Lemma 3.3(ii) and with Proposition C(i), which still disproves every
+    γ < 1.
+  - Remark 4.3: "Theorem A rests on two classical facts".
+  - Proposition C(iii): "$\asymp_c$".
+  - Remark 6.3: "at most $e(2m)^{1-c}$", as in [Iv, Theorem 2.2].
+  - Remark 7.2(c): the supremum "tends … to about …", bounded by Lemma S(ii). This is valid since the program restricts μ' to
+    mass ≤ 1.
+
+### Build, PDF, metadata
+- **Build.** Scratch copy in `/tmp/audit2_rr`, three `pdflatex -interaction=nonstopmode` passes, all exit 0. The log has no
+  warning, no undefined reference or citation, no overfull or underfull box (the only case-insensitive hits are package banners
+  and rerunfilecheck info lines). The PDF text contains no "??".
+- **PDF against source.** The fresh PDF has 11 pages and the same size as the committed one (416758 bytes), and its
+  `pdftotext -layout` output is identical. The 68 differing bytes all lie in `/CreationDate`, `/ModDate` and the document
+  `/ID`. So the committed `main.pdf` is built from this `main.tex`.
+- **Metadata and front matter.** `pdfinfo` gives the same Title, Author "Curated by Paata Ivanisvili", and empty Creator and
+  Producer. The page-1 author line "Curated by Paata Ivanisvili" is unchanged.
+- **Acknowledgment.** The required sentence is unchanged and still directly precedes "References" (p. 11). The diff shows no
+  change to the title, the author, the hyperref metadata or the acknowledgment, and the inserted text contains no company or
+  product names.
+
+VERDICT (round 1): PASS.

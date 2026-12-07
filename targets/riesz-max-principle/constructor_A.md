@@ -373,16 +373,20 @@ verbatim for s = 0, using |w−z_0| + |w−z_1| ≥ D.) So straight tubes and bu
 profile, have ratio ≤ 4. The line measure H^1|_ℝ itself is reflectionless (R^1 = 0 on the line, = π·unit vector off it), but
 it cannot be approximated by straight tubes with small field on the support.
 
-**Theorem 4.5 (explicit lower bounds; the constant degenerates as s ↑ d−1) [proved].** Let d ≥ 3 and 2 ≤ m ≤ d−1.
-(a) For 1 < s < m: C*(d,s) ≥ ρ_m(s) := Γ((m−s)/2)Γ((m+1)/2) / (Γ(m/2)Γ((m+1−s)/2)).
-(b) For s = 1 and m = 2: C*(d,1) ≥ ρ_2(1) = π/2.
+**Theorem 4.5 (explicit lower bounds; the constant degenerates as s ↑ m for every integer m ≤ d−1) [proved].** Let
+d ≥ 2 and 1 ≤ m ≤ d−1. Put ρ_m(s) := Γ((m−s)/2)Γ((m+1)/2) / (Γ(m/2)Γ((m+1−s)/2)).
+(a) For m ≥ 2 and 1 < s < m: C*(d,s) ≥ ρ_m(s).
+(b) For s = 1 and m = 2 (so d ≥ 3): C*(d,1) ≥ ρ_2(1) = π/2.
+(c) For m = 1 and 0 < s < 1 (any d ≥ 2): C*(d,s) ≥ ρ_1(s) = Γ(s/2)tan(πs/2)/(√πΓ((s+1)/2)) ~ 2/(π(1−s)).
 For m = 2, ρ_2(s) = (√π/2)Γ(1−s/2)/Γ((3−s)/2). In ℝ³ this gives C*(3,s) ≥ 1.571, 1.928, 2.622, 4.654, 10.68 at
 s = 1, 1.25, 1.5, 1.75, 1.9, and C*(3,s) ≥ (1+o(1))/(2−s) as s → 2⁻. In general (m = d−1)
-C*(d,s) ≥ ρ_{d−1}(s) ~ 2Γ(d/2)/(√π Γ((d−1)/2)(d−1−s)) → ∞ as s ↑ d−1, although C*(d,d−1) = 1 [EN18].
-So no maximum principle with a constant uniform in s near d−1 exists. Any proof for s < d−1 must lose a factor
-≳ (d−1−s)^{−1}; in particular the ENV mechanism, which gives constant 1 at s = d−1, cannot be continued below d−1 with
-bounded constants. At s = m−1, ρ_m(m−1) = √πΓ((m+1)/2)/Γ(m/2) = c_N(m−1): the normal-part constant of Theorem 2.3 is
-sharp, and the planar-class constant for s = m−1 lies in [c_N, (1+c_N²)^{1/2}].
+C*(d,s) ≥ ρ_{d−1}(s) ~ 2Γ(d/2)/(√π Γ((d−1)/2)(d−1−s)) → ∞ as s ↑ d−1, although C*(d,s) = 1 for d−1 ≤ s < d (Lemma 2.2(a)
+with m = d; [EN18, §1], [ENV]). So no maximum principle with a constant uniform in s near d−1 exists. Any proof for s < d−1
+must lose a factor ≳ (d−1−s)^{−1}; in particular the ENV mechanism, which gives constant 1 for s ∈ [d−1,d), cannot be
+continued below d−1 with bounded constants. For d ≥ 4 the same blow-up happens as s ↑ m at the interior integers
+m = 2, …, d−2 of the range [1, d−1). By (c), the non-explicit constant of [EN18, Thm 2.3] (0 < s < 1) also blows up as
+s ↑ 1, in every dimension. At s = m−1, ρ_m(m−1) = √πΓ((m+1)/2)/Γ(m/2) = c_N(m−1): the normal-part constant of
+Theorem 2.3 is sharp, and the planar-class constant for s = m−1 lies in [c_N, (1+c_N²)^{1/2}].
 
 *Proof.* Work on ℝ^m × {0} ⊂ ℝ^d. For g ∈ C_c(ℝ) with 0 ≤ g ≤ 1 and Lipschitz constant L_g put
 f_g(x′) := |x′|^{s−m}g(log|x′|). This is continuous, ≥ 0, supported in an annulus; let μ_g := f_g dx′ ⊗ δ_0.

@@ -10,9 +10,14 @@ mp.mp.dps = 30
 
 
 def c1_numeric(s):
-    def integrand(t):
-        return t ** (s - 1) * ((t + 1) ** (-s) - mp.sign(t - 1) * abs(t - 1) ** (-s))
-    return mp.quad(integrand, [0, 0.5, 1, 2, mp.inf])
+    p = 1 / (1 - s)
+    # t = 1 -+ w^p removes the |t-1|^{-s} singularity: |t-1|^{-s} dt = p dw
+    near = (mp.quad(lambda w: p * (1 - w ** p) ** (s - 1), [0, mp.mpf(0.5) ** (1 - s)])
+            - mp.quad(lambda w: p * (1 + w ** p) ** (s - 1), [0, 1]))
+    rest = (mp.quad(lambda t: t ** (s - 1) * (t + 1) ** (-s), [0, 1, 2])
+            + mp.quad(lambda t: t ** (s - 1) * (1 - t) ** (-s), [0, 0.5])
+            + mp.quad(lambda t: t ** (s - 1) * ((t + 1) ** (-s) - (t - 1) ** (-s)), [2, 10, mp.inf]))
+    return near + rest
 
 
 def c1prime_numeric(s):

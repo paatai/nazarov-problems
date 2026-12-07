@@ -183,4 +183,4 @@ Both scripts run single-threaded. Their outputs are `code/check_numbers_output.t
 ## Status
 **Both paper audits PASS WITH MINOR REVISIONS** (audit 1: R1–R3; audit 2: R1–R3; all 16 beyond-the-list items VALID in both); revised in
 round 1 (see `REVISIONS.md`): `main.tex` md5 96191c6350debf3cba7814361d8c1290, `main.pdf` md5 ac44d2f3dc635eb4cbe85c6f58227730 (11 pp.).
-Confirmation of the inserted text by both auditors running.
+Re-review round 1: audit 2 PASS; audit 1 running.
