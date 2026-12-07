@@ -187,4 +187,121 @@ of R^sμ vanishes on the support, which fails in the interior of a slab at scale
 that planar counterexamples for s < m−1 would be counterexamples in ℝ^m; so planar classes never give new counterexamples.
 
 ---------------------------------------------------------------------------------------------------------------------------
-## 3. Numerical counterexample search (d = 3)  — IN PROGRESS
+## 3. Numerical counterexample search (d = 3) [numerical]
+
+**Set-up** (`code_A/ringfield.py`, `code_A/lp_axisym.py`, `code_A/scan_pole.py`). Axisymmetric measures μ = w(t)dA carried by
+surfaces of revolution about the z-axis. Their meridian curves are arcs and segments, and w is piecewise constant on arclength
+panels. The field of a ring is computed from its closed form through ₂F₁. Near the ring we use the connection formula at k = 1,
+plus an explicit series for the cancelling part of the radial component. This was validated against brute-force and 40-digit
+quadrature: relative error ≤ 2·10^{−14} away from the ring and ≤ 7·10^{−8} at distance 3·10^{−6}. Panel integrals use 8-point
+Gauss–Legendre quadrature far away and 2×24-point graded quadrature (t = t_c ± ℓu^q, q = max(2, 1/(2−s))) near or on the panel.
+Further checks: for s = 1 the uniform sphere has normal component −M/2 and tangential component 0 on S² (error 10^{−15}).
+For a random positive density on the southern hemisphere the normal component is −M/2 to 10^{−14} (`check_sphere_s1.py`),
+as Theorem 4.1(a) predicts.
+
+For a region (union of meridian curves), an off-support point x_0 and a direction e, the LP is
+  maximize e·R^sμ(x_0) over w ≥ 0, subject to |R_r|, |R_z| ≤ 1 at all panel edges, midpoints and quarter points of the region.
+(e, x_0) runs over 8 directions and a grid of step 0.25 in the meridian half-plane. The constraints are imposed on the whole
+region, so smaller regions allow more. The LP optimum is then **re-checked**: sup_{supp}|R| (Euclidean norm) on 7–9 points
+per active panel, and sup off the support on a grid of step 0.1, the zero-weight panels and near-surface points. Only this
+post-check ratio is reported. A piecewise constant density with ratio ρ is a limit, in every L^p, of continuous densities
+supported inside its support, and the field depends continuously on the density in sup norm. Hence each reported ratio is (up
+to the post-check discretisation) a lower bound for C*(3,s).
+
+**Results, first pass** (16 panels per unit length; post-check ratios):
+
+| region (axisymmetric) | s = 1 | s = 1.5 |
+|---|---|---|
+| unit sphere S² | 1.52 | 1.74 |
+| lower hemisphere | 1.52 | 1.71 |
+| two polar caps (60°) | 1.56 | 1.70 |
+| equatorial band (±30°) | 1.29 | 1.38 |
+| two coaxial unit discs, distance 0.6 | 1.46 | 1.66 |
+| cylinder r = 1, |z| ≤ 1 | 1.25 | 1.47 |
+| sphere + equatorial disc | 1.52 | 1.74 |
+| two unit spheres, centres ±1.3e_z | 1.40 | 1.47 |
+| cone | 1.14 | 1.20 |
+| hemisphere + small central disc | 1.52 | 1.71 |
+| annulus 0.5 ≤ r ≤ 1.5 + small disc above the hole | 1.48 | 1.46 |
+
+Refinement to 32 panels per unit length: hemisphere 1.517 → 1.532 (s = 1) and 1.705 → 1.729 (s = 1.5); two caps
+1.557 → 1.561 and 1.703 → 1.722. In every case the maximising off-support point is the grid point closest to the support,
+just outside a pole or the centre of a disc, at distance 0.1 (see the targeted scans below).
+
+A reference value that can be checked by hand: for the uniform sphere and s = 1, the radial field at radius ρ > 1 is
+(M/2)·g(ρ) with g(ρ) = 1/ρ + ((ρ²−1)/(2ρ²))·log((ρ+1)/(ρ−1)), while |R| = M/2 on S². Here max g = g(1.20…) = 1.1997. By the
+thickening argument of Prop. 2.1 this gives C*(3,1) ≥ 1.1997 [proved, modulo this one-variable maximisation]. g is the
+elementary integral ∫_{−1}^{1}(ρ−t)(1+ρ²−2ρt)^{−1}dt.
+
+---------------------------------------------------------------------------------------------------------------------------
+## 4. Further special classes and structural facts
+
+**Theorem 4.1 (measures on a round sphere, s = 1) [proved].** Let f ∈ C(S²), f ≥ 0, f ≢ 0, μ := f dσ on the unit sphere
+S² ⊂ ℝ³, M := μ(S²), A := sup_{supp μ}|R^1μ|. Then
+(a) R^1μ(x)·x = −M/2 for every x ∈ S²;
+(b) sup_{S²}|R^1μ| = A, and A ≥ M/2;
+(c) θ_μ ≤ 4A;
+(d) sup_{ℝ³}|R^1μ| ≤ (1 + 4C_1(3,1))A, where C_1(3,1) = 530 (Prop. 1.2).
+The same holds, by scaling and translation, for every round sphere. Consequently (thickening as in Prop. 2.1) thin
+spherical shells with a fixed continuous angular profile are not counterexamples for s = 1.
+
+*Proof.* (a) For x, y ∈ S², (y−x)·x = x·y − 1 = −|y−x|²/2, so K_1(y−x)·x = −1/2. Integrate; the integral converges
+absolutely because ∫_{S²}|y−x|^{−1}dσ(y) = 4π min(1,1/|x|) (Newton).
+(b) Put U(x) := −∫log|x−y|dμ(y). Since ∇_x(−log|x−y|) = K_1(y−x) and |x−y|^{−1} is uniformly integrable for σ
+(∫_{B(x,δ)}|x−y|^{−1}dσ(y) ≤ 8πδ, from σ(B(x,t)) ≤ 4πt²), U ∈ C¹(ℝ³) with ∇U = R^1μ, which is continuous. The tangential part
+T(x) := R^1μ(x) − (R^1μ(x)·x)x of the field on S² is the surface gradient ∇_{S²}u of u := U|_{S²}. For y ∈ S² the function
+x ↦ −log|x−y| = −½log 2 − ½log(1−x·y) is zonal; with t = x·y and g(t) = −½log(1−t),
+Δ_{S²}g(x·y) = (1−t²)g″(t) − 2tg′(t) = (1+t)/(2(1−t)) − t/(1−t) = ½  (x ≠ y).
+Hence u is real-analytic on W := S²∖supp μ with Δ_{S²}u = M/2 there. Bochner's formula on the unit sphere (Ric = g),
+½Δ|∇u|² = |∇²u|² + ⟨∇u,∇Δu⟩ + |∇u|², shows that |T|² = |∇u|² is subharmonic on W. Every component W_i of W is a proper open
+subset of the connected S², so ∅ ≠ ∂W_i ⊂ supp μ, and |T|² is continuous on W̄_i. By the maximum principle
+sup_{W_i}|T| ≤ max_{∂W_i}|T|. Thus sup_{S²}|T| = sup_{supp μ}|T|, and since |R^1μ|² = |T|² + M²/4 on S² by (a), (b) follows.
+(c) Gauss law on caps. For p ∈ S² and 0 < ρ < 2 let C := S² ∩ B(p,ρ). By Archimedes σ(C) = πρ², and ∂C is a circle of
+length 2πρ(1−ρ²/4)^{1/2} ≤ 2πρ. Let n be the outer unit conormal of ∂C in S². For y ∈ S²∖∂C put g_y(x) := −log|x−y|, so that
+∇_{S²}g_y = −½cot(γ/2)∂_γ, where γ is the geodesic distance to y. Its flux through the geodesic circle of radius ε around y is
+−2π cos²(ε/2) → −2π. The divergence theorem on C∖B̄_ε(y) (or on C, if y ∉ C̄), with Δ_{S²}g_y = ½, gives
+∫_{∂C}∇g_y·n dℓ = ½σ(C) − 2π·1_C(y). Integrate in dμ(y). Fubini applies since |∇g_y(x)| ≤ |x−y|^{−1} and
+∫|x−y|^{−1}dμ(y) ≤ 4π‖f‖_∞, and μ(∂C) = 0. This yields ∫_{∂C}T·n dℓ = (M/2)σ(C) − 2πμ(C), hence by (b)
+  μ(C) ≤ Mρ²/4 + ρ sup_{S²}|T| ≤ (ρ²/2 + ρ)A.
+Let x ∈ ℝ³ and r > 0. If r ≥ 1, then μ(B(x,r)) ≤ M ≤ 2A ≤ 2rA. If r < 1 and p ∈ B(x,r) ∩ S², then
+B(x,r) ∩ S² ⊂ S² ∩ B(p,2r), so μ(B(x,r)) ≤ (2r² + 2r)A ≤ 4rA.
+(d) μ ∈ 𝒢_3(1). (G1): Λ_μ ≤ 4π‖f‖_∞. (G2): as in (b). (G3): at z with f(z) > 0, μ(B(z,t)) = πf(z)t²(1+o(1)), so the ratio
+tends to 16 < 2·4³, and {f > 0} is dense in supp μ. (G4): see Remark 1.2′. Prop. 1.2 and (c) give
+sup|R^1μ| ≤ A + C_1θ_μ ≤ (1+4C_1)A. C_1(3,1) = 2·4 + 2 + 8·64 + 4·2 = 530. Thickening: the field of
+μ_δ := ∫g_δ(t)(dilation by t of μ)dt, with g_δ ≥ 0 a continuous probability density on [1, 1+δ], converges uniformly to
+R^1μ; argue as in Prop. 2.1. ∎
+
+*Remark 4.1′ (s ∈ (1,2) on S²).* (a) becomes R^sμ(x)·x = −½∫|y−x|^{1−s}dμ(y), no longer constant but bounded by sθ_μ·2^{2−s}
+(Lemma 1.1(c) with t = 2). The tangential principle should follow from the ENV argument on S²: for a rotation field X = e×x one
+has X·T = c·I_α^{S²}(Xf) with α = 3−s, and the chordal Riesz kernel |x−y|^{α−2} is the Green function of the conformal
+fractional Laplacian on S², which has the positive-maximum property (via stereographic projection and
+(−Δ)^{α/2}(1+|X|²)^{−(2−α)/2} = c(1+|X|²)^{−(2+α)/2}, c > 0). An in-sphere growth bound as in Lemma 2.2(b) is also needed.
+Both are [conditional on these standard facts plus a sphere version of Lemma 2.2(b)]; not written out.
+
+**Lemma 4.2 (two-point diametral bound, robust to constant background fields) [proved].** Let s > 0 and ν a finite positive
+measure with compact support, D := diam supp ν > 0, R^sν defined absolutely on supp ν. For every constant vector V ∈ ℝ^d,
+  sup_{supp ν}|R^sν + V| ≥ ν(ℝ^d)/(4D^s)   (for V = 0 Lemma 1.5 gives the better ν(ℝ^d)/(2D^s) when s ≥ 1).
+*Proof.* Take z_0, z_1 ∈ supp ν with |z_1 − z_0| = D and e := (z_1−z_0)/D. For w ∈ supp ν, |w−z_1| ≤ D gives
+(w−z_0)·e ≥ |w−z_0|²/(2D), and symmetrically (z_1−w)·e ≥ |z_1−w|²/(2D). Hence
+e·(R^sν(z_0) − R^sν(z_1)) ≥ (2D)^{−1}∫(|w−z_0|^{1−s} + |w−z_1|^{1−s})dν(w) ≥ (2D)^{−1}D^{1−s}ν(ℝ^d). For s ≥ 1 this is
+because both distances are ≤ D; for s < 1 because a^{1−s} + b^{1−s} ≥ (a+b)^{1−s} ≥ D^{1−s}. The left side is at most
+|R^sν(z_0) + V| + |R^sν(z_1) + V|, so one of the two is ≥ ν(ℝ^d)/(4D^s). ∎
+
+**Proposition 4.3 (isolated clusters are harmless) [proved].** Let 0 < s < d, μ ∈ 𝒢_d(s) with θ_μ ≤ θ, x ∈ ℝ^d, ρ > 0,
+Λ ≥ 2. If supp μ ∩ {ρ ≤ |y−x| < Λρ} = ∅, then
+  sup_{supp μ}|R^sμ| ≥ 2^{−s−2}μ(B(x,ρ))ρ^{−s} − C_K(s+1)θ/Λ.
+In particular, in a counterexample sequence (θ = 1, sup_{supp}|R^sμ_n| → 0) a ball with μ_n(B(x,ρ)) ≥ cρ^s can be separated
+from the rest of the support by an empty annulus of ratio at most Λ_0 = 2^{s+3}C_K(s+1)/c, once
+sup_{supp}|R^sμ_n| ≤ 2^{−s−3}c. In short, counterexamples must be "connected across scales".
+*Proof.* Put μ_in := μ|_{B(x,ρ)} and μ_far := μ − μ_in, which is carried by {|y−x| ≥ Λρ}. For z ∈ B(x,ρ) and
+|y−x| ≥ Λρ ≥ 2|z−x|, Lemma 1.1(a),(b) give |R^sμ_far(z) − R^sμ_far(x)| ≤ C_Kρ(s+1)θ/(Λρ). Apply Lemma 4.2 to ν = μ_in
+(diam ≤ 2ρ) with V := R^sμ_far(x), at the two diametral points z_0, z_1 ∈ supp μ_in ⊂ supp μ ∩ B̄(x,ρ). The points of
+∂B(x,ρ) are harmless: there the same Lemma 1.1 bound holds. ∎
+
+**Proposition 4.4 (straight tubes, s = 1; model computation) [proved for the infinite product].** Let ν be a finite positive
+measure on ℝ² with compact support and λ := H^1|_ℝ ⊗ ν on ℝ × ℝ² = ℝ³. Integrating along the line in principal value,
+R^1λ(t,z) = (0, π F(z)) with F(z) := ∫(w−z)|w−z|^{−1}dν(w) (the s′ = 0 field in ℝ²). Then sup_{ℝ³}|R^1λ| = πν(ℝ²) (F → ν(ℝ²)
+in norm at ∞, and |F| ≤ ν(ℝ²)), while sup_{supp λ}|R^1λ| ≥ πν(ℝ²)/4 by Lemma 4.2 with s = 0. (The proof of Lemma 4.2 works
+verbatim for s = 0, using |w−z_0| + |w−z_1| ≥ D.) So straight tubes and bundles of parallel lines, with any transversal
+profile, have ratio ≤ 4. The line measure H^1|_ℝ itself is reflectionless (R^1 = 0 on the line, = π·unit vector off it), but
+it cannot be approximated by straight tubes with small field on the support.

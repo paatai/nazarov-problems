@@ -160,7 +160,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (bc-e1e1e6bf…).
 - rademacher-exponent (P090-Q2 / N080, sharp exponent κ* ∈ [2, 6] for Rademacher Fourier series): constructor A (14:40 PT; unaudited):
   κ* ≤ 4 via a dimension lemma (bad subspace of dimension O(log 1/μ), Hanson–Wright; sharp); open: Lemma DL ⇒ κ* ≤ 3.
-  Hostile (bc-15efb54e…), blind (bc-8eb161f7…): running.
+  Blind (15:01 PT): R1–R4 VALID (κ* ≤ 4; two repairs to the naive substitution). Hostile (bc-15efb54e…): running.
 - quasisymmetry-scale (P034-Q3 / N083, local asymmetry of spherical harmonics at the wavelength scale): construction or lower bound
   (bc-f4d88bc1…).
 - sphere-skeletons constructor B (N069 follow-up): Conjecture C (𝒯₃ = {figure-eight, theta}) (bc-2e664e62…).

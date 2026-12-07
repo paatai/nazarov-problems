@@ -1,0 +1,61 @@
+== (a) Lemma 2.5: E = X_N x [0,1/2), F={1..N}  (claim: dim W_E >= N/3 - C log(N+1); expect ~N/2)
+N=4                                        nu=3.125e-02 dimW_E=  2 (#<nu^2:   1, #<nu^3:   0) log(6/nu)=  5.26 dim/log(1/nu)=0.577 dim/log2(1/nu)=0.400 N/2=2.0
+N=6                                        nu=7.812e-03 dimW_E=  3 (#<nu^2:   1, #<nu^3:   0) log(6/nu)=  6.64 dim/log(1/nu)=0.618 dim/log2(1/nu)=0.429 N/2=3.0
+N=8                                        nu=1.953e-03 dimW_E=  3 (#<nu^2:   1, #<nu^3:   0) log(6/nu)=  8.03 dim/log(1/nu)=0.481 dim/log2(1/nu)=0.333 N/2=4.0
+N=10                                       nu=4.883e-04 dimW_E=  4 (#<nu^2:   2, #<nu^3:   0) log(6/nu)=  9.42 dim/log(1/nu)=0.525 dim/log2(1/nu)=0.364 N/2=5.0
+N=12                                       nu=1.221e-04 dimW_E=  5 (#<nu^2:   2, #<nu^3:   0) log(6/nu)= 10.80 dim/log(1/nu)=0.555 dim/log2(1/nu)=0.385 N/2=6.0
+== (b) NNS example: F={-N..N}, X = all signs +1, arc |theta|<=ell/2 (dim W_E robust to thresholds nu^2, nu^3)
+N=2 (m=5) ell=0.2                          nu=6.250e-03 dimW_E=  3 (#<nu^2:   2, #<nu^3:   1) log(6/nu)=  6.87 dim/log(1/nu)=0.591 dim/log2(1/nu)=0.410 m-1=4
+N=2 (m=5) ell=0.05                         nu=1.563e-03 dimW_E=  4 (#<nu^2:   3, #<nu^3:   2) log(6/nu)=  8.25 dim/log(1/nu)=0.619 dim/log2(1/nu)=0.429 m-1=4
+N=3 (m=7) ell=0.2                          nu=1.563e-03 dimW_E=  5 (#<nu^2:   3, #<nu^3:   2) log(6/nu)=  8.25 dim/log(1/nu)=0.774 dim/log2(1/nu)=0.536 m-1=6
+N=3 (m=7) ell=0.05                         nu=3.906e-04 dimW_E=  6 (#<nu^2:   4, #<nu^3:   3) log(6/nu)=  9.64 dim/log(1/nu)=0.765 dim/log2(1/nu)=0.530 m-1=6
+N=4 (m=9) ell=0.2                          nu=3.906e-04 dimW_E=  6 (#<nu^2:   4, #<nu^3:   2) log(6/nu)=  9.64 dim/log(1/nu)=0.765 dim/log2(1/nu)=0.530 m-1=8
+N=4 (m=9) ell=0.05                         nu=9.766e-05 dimW_E=  8 (#<nu^2:   6, #<nu^3:   4) log(6/nu)= 11.03 dim/log(1/nu)=0.866 dim/log2(1/nu)=0.601 m-1=8
+N=5 (m=11) ell=0.2                         nu=9.766e-05 dimW_E=  8 (#<nu^2:   5, #<nu^3:   3) log(6/nu)= 11.03 dim/log(1/nu)=0.866 dim/log2(1/nu)=0.601 m-1=10
+N=5 (m=11) ell=0.05                        nu=2.441e-05 dimW_E=  9 (#<nu^2:   7, #<nu^3:   6) log(6/nu)= 12.41 dim/log(1/nu)=0.847 dim/log2(1/nu)=0.587 m-1=10
+N=6 (m=13) ell=0.2                         nu=2.441e-05 dimW_E=  9 (#<nu^2:   6, #<nu^3:   4) log(6/nu)= 12.41 dim/log(1/nu)=0.847 dim/log2(1/nu)=0.587 m-1=12
+N=6 (m=13) ell=0.05                        nu=6.104e-06 dimW_E= 11 (#<nu^2:   9, #<nu^3:   7) log(6/nu)= 13.80 dim/log(1/nu)=0.916 dim/log2(1/nu)=0.635 m-1=12
+== (c) sublevel sets E = {|S|^2 <= s}, S = m^{-1/2} sum_{k in F} xi_k e(k theta); grid L=2048
+m=8 s=0.1                                  nu=1.033e-01 dimW_E=  1 (#<nu^2:   1, #<nu^3:   0) log(6/nu)=  4.06 dim/log(1/nu)=0.441 dim/log2(1/nu)=0.305 
+m=8 s=0.01                                 nu=2.758e-02 dimW_E=  1 (#<nu^2:   1, #<nu^3:   0) log(6/nu)=  5.38 dim/log(1/nu)=0.279 dim/log2(1/nu)=0.193 
+m=8 s=0.001                                nu=9.727e-03 dimW_E=  1 (#<nu^2:   1, #<nu^3:   0) log(6/nu)=  6.42 dim/log(1/nu)=0.216 dim/log2(1/nu)=0.150 
+m=10 s=0.1                                 nu=9.448e-02 dimW_E=  1 (#<nu^2:   1, #<nu^3:   0) log(6/nu)=  4.15 dim/log(1/nu)=0.424 dim/log2(1/nu)=0.294 
+m=10 s=0.01                                nu=1.833e-02 dimW_E=  1 (#<nu^2:   1, #<nu^3:   0) log(6/nu)=  5.79 dim/log(1/nu)=0.250 dim/log2(1/nu)=0.173 
+m=10 s=0.001                               nu=6.149e-03 dimW_E=  1 (#<nu^2:   1, #<nu^3:   0) log(6/nu)=  6.88 dim/log(1/nu)=0.196 dim/log2(1/nu)=0.136 
+m=12 s=0.1                                 nu=9.845e-02 dimW_E=  1 (#<nu^2:   1, #<nu^3:   0) log(6/nu)=  4.11 dim/log(1/nu)=0.431 dim/log2(1/nu)=0.299 
+m=12 s=0.01                                nu=2.127e-02 dimW_E=  1 (#<nu^2:   1, #<nu^3:   0) log(6/nu)=  5.64 dim/log(1/nu)=0.260 dim/log2(1/nu)=0.180 
+m=12 s=0.001                               nu=6.541e-03 dimW_E=  1 (#<nu^2:   1, #<nu^3:   0) log(6/nu)=  6.82 dim/log(1/nu)=0.199 dim/log2(1/nu)=0.138 
+== (d) superlevel sets E = {|S|^2 > Lv} (NOTE §5): large ||A_E||_HS (positive eigenvalue) but few eigenvalues below nu/2
+m=10 Lv=3.0                                nu=4.657e-02 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  4.86 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 ||A_E||_HS/nu=  2.94 max eig/nu=  3.79 NNS-type count bound=34
+m=10 Lv=5.0                                nu=3.197e-03 dimW_E=  6 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  7.54 dim/log(1/nu)=1.044 dim/log2(1/nu)=0.724 ||A_E||_HS/nu=  5.32 max eig/nu=  6.03 NNS-type count bound=113
+m=10 Lv=7.0                                nu=2.537e-04 dimW_E=  8 (#<nu^2:   7, #<nu^3:   5) log(6/nu)= 10.07 dim/log(1/nu)=0.966 dim/log2(1/nu)=0.670 ||A_E||_HS/nu=  8.45 max eig/nu=  8.97 NNS-type count bound=285
+m=12 Lv=3.0                                nu=4.378e-02 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  4.92 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 ||A_E||_HS/nu=  2.98 max eig/nu=  3.86 NNS-type count bound=35
+m=12 Lv=5.0                                nu=4.489e-03 dimW_E=  1 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  7.20 dim/log(1/nu)=0.185 dim/log2(1/nu)=0.128 ||A_E||_HS/nu=  4.90 max eig/nu=  5.69 NNS-type count bound=95
+m=12 Lv=7.0                                nu=5.317e-04 dimW_E= 10 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  9.33 dim/log(1/nu)=1.326 dim/log2(1/nu)=0.919 ||A_E||_HS/nu=  7.52 max eig/nu=  8.18 NNS-type count bound=226
+== (e) random sets: each E_omega a random union of 1-3 arcs of total length ~ U[0, 2 nu0]
+m=8 nu0=0.1                                nu=9.592e-02 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  4.14 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 
+m=8 nu0=0.01                               nu=1.042e-02 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  6.36 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 
+m=8 nu0=0.001                              nu=1.010e-03 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  8.69 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 
+m=10 nu0=0.1                               nu=9.868e-02 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  4.11 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 
+m=10 nu0=0.01                              nu=1.006e-02 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  6.39 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 
+m=10 nu0=0.001                             nu=1.063e-03 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  8.64 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 
+m=12 nu0=0.1                               nu=9.816e-02 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  4.11 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 
+m=12 nu0=0.01                              nu=1.004e-02 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  6.39 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 
+m=12 nu0=0.001                             nu=1.080e-03 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  8.62 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 
+== (f) bathtub-adversarial sets: W = pairs subspace span{(phi_{2j-1}-phi_{2j})/sqrt2}, E = {K_W <= s}
+d=4 E={K<=0.5d}                            nu=4.193e-02 dimW_E=  4 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  4.96 dim/log(1/nu)=1.261 dim/log2(1/nu)=0.874 
+d=4 E={K<=0.25d}                           nu=2.875e-02 dimW_E=  4 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  5.34 dim/log(1/nu)=1.127 dim/log2(1/nu)=0.781 
+d=4 E={K<=0.1d}                            nu=1.801e-02 dimW_E=  4 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  5.81 dim/log(1/nu)=0.996 dim/log2(1/nu)=0.690 
+d=5 E={K<=0.5d}                            nu=7.898e-02 dimW_E=  5 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  4.33 dim/log(1/nu)=1.970 dim/log2(1/nu)=1.365 
+d=5 E={K<=0.25d}                           nu=1.437e-02 dimW_E=  5 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  6.03 dim/log(1/nu)=1.179 dim/log2(1/nu)=0.817 
+d=5 E={K<=0.1d}                            nu=9.003e-03 dimW_E=  5 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  6.50 dim/log(1/nu)=1.062 dim/log2(1/nu)=0.736 
+d=6 E={K<=0.5d}                            nu=5.354e-02 dimW_E=  6 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  4.72 dim/log(1/nu)=2.050 dim/log2(1/nu)=1.421 
+d=6 E={K<=0.25d}                           nu=7.187e-03 dimW_E=  6 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  6.73 dim/log(1/nu)=1.216 dim/log2(1/nu)=0.843 
+d=6 E={K<=0.1d}                            nu=4.501e-03 dimW_E=  6 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  7.20 dim/log(1/nu)=1.110 dim/log2(1/nu)=0.770 
+== (g) Cantor-type sets E = X_r x G, G = {theta: {q_j theta} >= eps for j=1..J}, F={-N..N}
+N=5 r=3 q=(4, 64) eps=0.25                 nu=7.031e-02 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  4.45 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 
+N=5 r=3 q=(3, 27, 243) eps=0.2             nu=6.513e-02 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  4.52 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 
+N=5 r=3 q=(8, 512) eps=0.4                 nu=4.486e-02 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  4.90 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 
+N=6 r=4 q=(4, 64) eps=0.25                 nu=3.516e-02 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  5.14 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 
+N=6 r=4 q=(3, 27, 243) eps=0.2             nu=3.257e-02 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  5.22 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 
+N=6 r=4 q=(8, 512) eps=0.4                 nu=2.243e-02 dimW_E=  0 (#<nu^2:   0, #<nu^3:   0) log(6/nu)=  5.59 dim/log(1/nu)=0.000 dim/log2(1/nu)=0.000 

@@ -1,0 +1,7 @@
+c=0.50 n=480 N=470  max|F| on B(0,rho)=5.83e+21  J0(c)=+0.938  max u outside H=-0.8868  area frac(u>0)=0.1257  area frac(H)=0.4788
+c=1.00 n=480 N=470  max|F| on B(0,rho)=5.83e+21  J0(c)=+0.765  max u outside H=-0.7560  area frac(u>0)=0.1257  area frac(H)=0.4788
+c=1.50 n=480 N=470  max|F| on B(0,rho)=5.83e+21  J0(c)=+0.512  max u outside H=-0.4932  area frac(u>0)=0.1274  area frac(H)=0.4788
+c=2.00 n=480 N=470  max|F| on B(0,rho)=5.83e+21  J0(c)=+0.224  max u outside H=-0.1962  area frac(u>0)=0.1295  area frac(H)=0.4788
+c=2.30 n=480 N=470  max|F| on B(0,rho)=5.83e+21  J0(c)=+0.056  max u outside H=-0.0239  area frac(u>0)=0.1315  area frac(H)=0.4788
+c=2.70 n=480 N=470  max|F| on B(0,rho)=5.83e+21  J0(c)=-0.142  max u outside H=+0.1762  area frac(u>0)=0.2716  area frac(H)=0.4788
+c=3.20 n=480 N=470  max|F| on B(0,rho)=5.83e+21  J0(c)=-0.320  max u outside H=+0.3503  area frac(u>0)=0.4603  area frac(H)=0.4788

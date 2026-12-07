@@ -30,6 +30,17 @@ class Arc:
         return self.R * np.sin(psi), self.c - self.R * np.cos(psi)
 
 
+class Circ:
+    """full circle in the meridian half-plane: centre (cr,cz), radius R (cr > R), angle phi in [0, 2 pi)."""
+    def __init__(self, cr, cz, R):
+        self.cr, self.cz, self.R = cr, cz, R
+        self.L = 2 * np.pi * R
+
+    def pt(self, t):
+        phi = np.asarray(t) / self.R
+        return self.cr + self.R * np.cos(phi), self.cz + self.R * np.sin(phi)
+
+
 class Seg:
     def __init__(self, p, q):
         self.p, self.q = np.array(p, float), np.array(q, float)
@@ -165,6 +176,12 @@ def regions(name):
         return [Seg((0, 0), (1, 1)), Seg((0, 0), (1, -1))]
     if name == "geometric_discs":    # discs of radii 2^-k at heights 2^-k (scale-invariant tower)
         return [Seg((0, 2.0 ** -k), (2.0 ** -k, 2.0 ** -k)) for k in range(0, 4)]
+    if name == "thin_cyl":           # thin straight tube surface, radius 0.05, length 2 (line-like)
+        return [Seg((0.05, -1), (0.05, 1))]
+    if name == "thin_torus":         # thin torus surface, major radius 1, minor radius 0.05 (curved line-like)
+        return [Circ(1.0, 0.0, 0.05)]
+    if name == "two_thin_tori":      # two coaxial thin tori (line-like, non-parallel at the scale of their distance)
+        return [Circ(1.0, -0.15, 0.04), Circ(1.0, 0.15, 0.04)]
     raise ValueError(name)
 
 

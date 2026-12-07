@@ -8,14 +8,15 @@ from scipy.integrate import solve_ivp
 from n3lib import *
 from scan_chamber import Mc, analyse_c
 
-def traj(x0, A, sign, T=30, rtrap=0.02):
+def traj(x0, A, sign, T=12, rtrap=0.02, crit=()):
     def f(t, x):
-        g = sign * (-sgrad(x, A)); n = np.linalg.norm(g)
+        g = sign * (-sgrad(x, A)); n = np.linalg.norm(g) + 1e-300
         return g / n - x * (x @ (g / n))
     evs = []
-    for j in range(3):
-        ev = (lambda c: (lambda t, x: np.sum((x - c) ** 2) - rtrap ** 2))(A[j]); ev.terminal = True; evs.append(ev)
-    sol = solve_ivp(f, (0, T), x0, method='DOP853', rtol=1e-9, atol=1e-11, events=evs, max_step=0.01)
+    for c in list(A) + list(crit):
+        rr = rtrap if any(c is a for a in A) else 2e-3
+        ev = (lambda c, rr: (lambda t, x: np.sum((x - c) ** 2) - rr ** 2))(c, rr); ev.terminal = True; ev.direction = -1; evs.append(ev)
+    sol = solve_ivp(f, (0, T), x0, method='RK45', rtol=1e-7, atol=1e-9, events=evs, max_step=0.02)
     return sol.y.T
 
 def squash(w):
@@ -41,13 +42,13 @@ def plot(s, th, ph, fname):
             H, E = shess(x, A); ev, V = np.linalg.eigh(H)
             for col, v, sign in (('g', E @ V[:, 0], 1), ('m', E @ V[:, 1], -1)):
                 for sg in (1, -1):
-                    Y = traj(x * np.cos(1e-5) + sg * v * np.sin(1e-5), A, sign)
+                    Y = traj(x * np.cos(1e-2) + sg * v * np.sin(1e-2), A, sign, crit=[rr['x'] for rr in out if rr is not r])
                     W = tow(Y); ax.plot(W.real, W.imag, col + '-', lw=1.2)
     # trajectory through w=0 and w=inf
     for wpt, col in ((0, 'c'), (np.inf, 'y')):
         x0 = istereo(mob(M, wpt))
         for sign in (1, -1):
-            Y = traj(x0, A, sign); W = tow(Y); ax.plot(W.real, W.imag, col + '--', lw=1)
+            Y = traj(x0, A, sign, crit=[rr['x'] for rr in out]); W = tow(Y); ax.plot(W.real, W.imag, col + '--', lw=1)
     ax.set_aspect('equal'); ax.set_xlim(-2.1, 2.1); ax.set_ylim(-2.1, 2.1)
     ax.set_title(f"s={s} theta={th} phi={ph}: " + ", ".join(f"{r['kind']}{r['sector']}{'i' if r['inside'] else 'o'}{r.get('zeros','')}" for r in out), fontsize=8)
     fig.savefig(fname, dpi=90); plt.close(fig)
