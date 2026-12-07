@@ -3,7 +3,59 @@
 - Audited files: `main.tex` (md5 1c77b0387ab2adfcd8e36efa62826faf, 547 lines), `main.pdf` (md5 5ba7e7f172466fa83cfeaddbe976df63),
   `STATUS.md`, `code/exact_checks.py` (+ `.txt`).
 - Auditor: paper auditor 1 (of two). Started 2026-12-07 08:05 UTC. Scratch work in `code_audit1/`.
-- Status of this file: **in progress** (saved incrementally).
+- Status of this file: **final**.
+
+## Verdict: PASS WITH MINOR REVISIONS
+
+No mathematical error was found. Every proof was re-checked line by line, the five blind items were re-derived before their
+proofs were read, the script reproduces its committed output, the quotation is verbatim, all pinpoints are correct, and the build
+and metadata are clean. Two minor wording changes are required (R1, R2 below).
+
+| Blind item (beyond the verified list) | Verdict |
+|---|---|
+| Theorem B (bounds on B_K, B_K(1/4) = 0 attained by 1{x₁ = x₂ = 1}, x² − y² a two-point supersolution above Õ_K, M(1/4,0) ≥ 1/16 for every real-valued dyadic supersolution, least value 1/16) | **VALID** |
+| Remark 4.2 (edge-isoperimetry at density 1/4 not certifiable by two-point supersolutions) | **VALID** |
+| Remark 3.3 ((1) c* ∈ [4/3, 8/5] via x₁ + x₂ + ½x₁x₂, no dyadic analogue; (2) the real-analytic obstacle (5/16)(t + √(t² + 1))² − y²) | **VALID** |
+| Proposition 7.1 | **VALID** (optional O1) |
+| §7.1 item (2) (bounded ranges J) | **VALID WITH FIXES** (R1) |
+
+### Required changes
+- **R1 (`main.tex` line 488, §7.1(2)).** "Theorem D persists whenever 0 is an interior point of J" is false as stated for the first
+  assertion of Theorem D(a): if J is bounded, the constant sup_{x∈J}|x| is a real-valued two-point supersolution above |x| − Λy on
+  J × [0,∞) (both sides of (29) are equal), so "there is no real-valued two-point supersolution M ≥ Õ" and "M(x,0) = +∞" fail. What
+  persists is the negative answer to Question 1.1 for |x| − (π/2)y and F(x) = |x|, which is exactly what the rest of the sentence
+  proves (the hostile audit's recommendation R2 was worded this way). Replace
+  "If $f$ is required to take values in $J$ and $M$ is defined on $J\times[0,\infty)$, Theorem~\ref{thm:D} persists whenever $0$ is
+  an interior point of $J$: with $\Lambda=\pi/2$ and"
+  by
+  "If $f$ is required to take values in $J$, $M$ is defined on $J\times[0,\infty)$ and \eqref{eq:29} is required whenever
+  $x\pm a\in J$, then the negative answer of Theorem~\ref{thm:D} for $|x|-\frac\pi2y$ and $F(x)=|x|$ persists whenever $0$ is an
+  interior point of $J$ (part (a) itself does not if $J$ is bounded, since then the constant $\sup_{x\in J}|x|$ is a real-valued
+  two-point supersolution above $|x|-\Lambda y$): with $\Lambda=\pi/2$ and"
+  (the rest of the sentence unchanged). Check afterwards that the build stays free of overfull boxes.
+- **R2 (`main.tex` line 170, last sentence of "Related work").** The novelty sentence "The results of this paper are new as far as
+  we can tell, except for Theorem~\ref{thm:D}(b) and the facts quoted from \cite{BD,Da,Wa}." omits known items that the paper itself
+  credits elsewhere (Lemma 2.4(b) = [INV, Corollary 2.3]; the sufficiency direction of Lemma 2.2, Corollary 2.3 and Remark 2.5, from
+  [IV], [INV]; Harper's inequality in Remark 4.2; the standard Lemma 3.1). Replace it by: "The results of this paper are new as far
+  as we can tell, except for Theorem~\ref{thm:D}(b), the sufficiency direction (Lemma~\ref{lem:tree}, Corollary~\ref{cor:dyadic} and
+  Remark~\ref{rem:structure}; see \cite{IV,INV}), Lemma~\ref{lem:structure}(b), which is \cite[Corollary~2.3]{INV}, the standard
+  Lemma~\ref{lem:fourier}, and the facts quoted from \cite{BD,Da,Ha,Wa}."
+
+### Optional suggestions
+- **O1 (line 494, Proposition 7.1).** φ is not assumed continuous (the hypothesis only makes φ − t² midpoint concave), while
+  Question 1.1 is posed for continuous Õ. Consider "In particular, if $\phi$ is continuous, Question~\ref{q:main} has a positive answer
+  for $\Ot$ and $F=\phi$" (or note that the conclusion of Question 1.1 holds in any case).
+- **O2 (line 91).** Lemma 2.4 gives continuity in y only, and "any regularity of M" is broader than what is shown. Consider:
+  "Neither the monotonicity required in the footnote nor the smoothness used there to derive it needs to be imposed: for every
+  real-valued $M\ge\Ot$ satisfying \eqref{eq:29}, $y\mapsto M(x,y)$ is continuous and non-increasing (Lemma~\ref{lem:structure})."
+- **O3 (notation).** K is both the penalty constant of Theorem B and the local constant |p| + 1 in the proof of Theorem A (line 303);
+  f_± denotes the two pairs in the proof of Theorem C (line 375) but positive/negative parts in Proposition 3.2; d(·) = dist(·,{0,1})
+  sits next to the martingale differences d_k in the proof of Theorem B(b) (line 355); φ (Lemma 4.1) versus ϕ (Remark 3.3(2),
+  Proposition 7.1). Renaming the local K and f_± (e.g. K' and f^{(±)}) would avoid confusion.
+- **O4 (line 488, end).** "Theorem A uses unbounded martingales" could add: "and Theorem A(b) does fail for bounded J, since
+  $c\sup_{x\in J}x_+^2-y^2$ is then a real-valued two-point supersolution above $\Ot_c$."
+- **O5 (code).** `exact_checks.py` prints "E[G_j|F_j] = E[d_j f|F_j]" while it checks E[G_j|F_j] = E[∂_j f|F_j] (the two right-hand
+  sides agree by (2.1)); printing ∂_j would match (1.2).
 
 ## Part 1. Blind checks (derivations written before reading the paper's proofs)
 
@@ -192,13 +244,78 @@ All verified items were re-checked line by line; no mathematical error found. De
   wrong (in Remark 6.4, Õ(0,0) = 0 by homogeneity, so the bound also holds at the origin).
 
 ## Part 3. Code
-(in progress)
+
+- `taskset -c 0 python3 code/exact_checks.py`: 4.95 s, exit 0, ends with "all assertions passed"; the output is identical to the
+  committed `code/exact_checks.txt` (diff empty). I read the relevant parts of the script: `tree_value` implements the split
+  (children (x,2y) and the stopped leaf (x,0) with value |x|) and the dyadic move exactly as in §6; `build_pair` implements the
+  concatenation of Theorem C(i) (G₀, G₁ proportional to G₀^ε, padding), and §2 of the script checks (1.2) exactly against
+  `partial(f,…)` = ∂_j f (the printed label "E[d_j f|F_j]" is the same quantity by (2.1)); §3 asserts the quadratic-form identities,
+  the spike values against the lower bound (c − 1)K²2^{k−2} − (2|p| + 1)², the example ratio 8/5, and min ratio ≥ 4/3 in the
+  exhaustive searches; §4 the values 1/4, 1/4, 1/4, 0 of 1{x₁ = x₂ = 1} for n = 2, 3, 4, E S(g)² = 3/16 and the grid minimum 1/8 of
+  H_K(δ₁) + H_K(δ₂). "max |f| = 85" is checked at the leaves; the bound for all intermediate states follows since the X_k are
+  conditional expectations of the leaf values. Remark 6.5's −9.733 is reproduced. No issue.
+- My own checks (`code_audit1/blind_numerics.py`, output `blind_numerics.txt`, single core, evidence only): maximising
+  E Õ_K(f,|∇f|) over E f = 1/4 (K = 1) gives sup ≈ 0 for n = 2, 3 at the indicator of a codimension-2 subcube, and negative values
+  for n = 4 (local search); minimising E|∇f|²/E f₊² over mean-zero f gives 1.6000 for n = 2, 3, 4 (consistent with c* ≤ 8/5 and
+  with the lower bound 4/3; it even suggests c* = 8/5, which the paper correctly leaves open in §7.3(3)); 0 ≤ φ − (5/4)t₊² ≤ 5/8 on a
+  grid of [−50,50] (max 0.62497).
 
 ## Part 4. Labelling, credits, novelty, Question 1.1
-(in progress)
+
+- **Question 1.1 (lines 83–92)** is a faithful reading: it is the exact cube analogue of the dyadic converse that the source states
+  just before the quotation ("Conversely, suppose that (26) holds for all g and some F. Then there exists U(p,q) such that (24), (25)
+  are satisfied and U(p,0) ≤ F(p)", source p. 8), the source's "real valued Õ" is kept and continuity is added (this only strengthens
+  negative answers, as the paper says), and M real-valued is the natural reading (it matches the locked `NOTE.md` §2). The footnote's
+  monotonicity is automatic by Lemma 2.4(a), so the answer does not depend on whether it is required. The answer "negative" is
+  stated exactly as proved (three independent counterexample pairs (Õ, F), each with Õ continuous and F real-valued).
+- **Verified versus beyond-the-list items.** The paper does not overstate the verified results. The items beyond the verified list
+  that I was assigned (Theorem B, Remarks 3.3 and 4.2, Proposition 7.1, §7.1(2)) all have complete proofs in the paper, and my blind
+  checks confirm them, with the one wording fix R1.
+- **Credits.** Ben-Efraim–Lust-Piquard for Theorem D(b) (lines 164, 170, 454; also via [INV, (3)]), the semigroup proof credited to
+  [ILvHV, §§2–3]; Bernstein–Doetsch (line 245, proof included); Davis and Wang (lines 170, 472); Harper (line 362); [INV, Corollary 2.3]
+  for the vector form (lines 81, 259); [INV, Lemma 2.2] for the quantifiers in (29) (line 81) and for the bound in §7.3(2); [IV] for
+  sufficiency (lines 73, 170, 259). All local credits are correct.
+- **Novelty wording.** "As far as we can tell, the necessity question has not been addressed before: we found no discussion of it in
+  the works citing [INV] or [INVc]" (line 170) is backed by the documented searches (catalogue block P120-Q4: citing works of P120 = [INV]
+  and P117 = [INVc], two full-text searches; hostile audit: 7 + 9 citing works). However, the global sentence "The results of this
+  paper are new as far as we can tell, except for Theorem D(b) and the facts quoted from [BD, Da, Wa]" (line 170) omits known items
+  that the paper itself credits elsewhere: Lemma 2.4(b) = [INV, Corollary 2.3], the sufficiency direction (Lemma 2.2, Corollary 2.3,
+  Remark 2.5; [IV], [INV]), Harper's inequality in Remark 4.2 [Ha], and the standard Lemma 3.1. → required change R2.
+- **Open questions** (§7.3) are phrased as questions, and the bounds stated there are consequences of the source (auditor 2 checks
+  them). Remark 3.3(1) and §7.3(3) leave c* open, correctly.
 
 ## Part 5. Citations and quotation
-(in progress)
+
+- **Quotation (lines 67–79) and footnote 1 (line 81)** compared programmatically with the source TeX
+  `data/src/P120/ivanisvili2017.tex` (lines 505–516) after normalising whitespace, `\bigl`/`\bigr` and labels: identical, the only
+  differences being `\ref{opa21}`, `\ref{opa22}` printed as (28), (29), `\cite{IVVO}` printed as [11], and `Corollary~\ref{selfimpr}`
+  printed as Corollary 2.3, which are the numbers in the compiled source.
+- **Pinpoints**, checked on the source PDF (arXiv:1706.01930v2 = Discrete Analysis 2018:1, 18 pp., `data/pdf/P120.pdf`):
+  Section 3.1 starts on p. 7 ✓; (27), (28), (29), (30), the quotation and footnote 1 on p. 8 ✓; "(29) clearly implies (25)" on p. 9 ✓;
+  Corollary 2.3 = vector form (20) on p. 6, proved there from (17) and monotonicity of the particular M ✓ (matches Remark 2.5);
+  Lemma 2.2 on p. 5 states (17) for all x, a, b ∈ ℝ, y ≥ 0 and M ≥ ((α − 1)/(αβ))(|x|^β − y^β/s_α^β) with equality at y = 0 ✓ (supports
+  line 81 and §7.3(2)); (41) on p. 11 defines c_p as the best constant in c_p(E|f|^p − |Ef|^p) ≤ E|∇f|^p ✓; Theorem 1.1 on p. 2 defines
+  s_{p'} ✓; (3) on p. 2 is the Ben-Efraim–Lust-Piquard bound ✓; (5) and the following sentence on p. 3 (Davis; transfer to dyadic
+  martingales with mean zero) ✓; Theorem 3.1 on pp. 8–10 considers functions with values in a convex set J ✓; [11] of the source is
+  Ivanisvili–Volberg, "Poincaré inequality 3/2 on the Hamming cube" ✓ = [IV]; the source's normalisation ∂_j f = ½(f − f∘S_j) (p. 1)
+  agrees with the paper's.
+- **Bibliography** (lines 513–545): ten items; [INV] and [Da] agree with the source PDF and its reference list ([8] = Davis, Duke
+  43 (1976) 697–704). [DIRX]: checked on arXiv:2602.20462 (dated February 24, 2026; authors P. Durcik, P. Ivanisvili, J. Roos,
+  X. Xie; title as cited): Theorem 1.3 is ‖∇f‖₁ ≥ ‖f − Ef‖₁ for f: {0,1}ⁿ → {0,1} in the same half-difference normalisation, and the
+  proof goes through the Kahn–Park induction with a one-variable Bellman function B and a two-point inequality G[B](x,y) ≥ 0 — exactly
+  as described in line 170. [INVc]: `data/pdf/P117.txt` is C. R. Acad. Sci. Paris, Ser. I 355 (2017) 1072–1076, and its Theorem 2.3
+  is the vector form (14) for y, b ∈ ℝ^N ✓ (line 259). The unpublished status of [ILvHV] agrees with the catalogue
+  (`catalog/openness/G_prob_comb.md`, block P120-Q1). The remaining data ([BELP], [Wa], [BD], [Ha], [IV]) agree with my knowledge of
+  these publications.
 
 ## Part 6. Build, metadata, writing rule
-(in progress)
+
+- Three `pdflatex` passes on a copy in `/tmp`: exit 0; the log of the third pass contains no warning of any kind (no undefined
+  citations/references, no over- or underfull boxes; the second pass had only the hyperref outline rerun note). The committed
+  `main.pdf` is byte-identical to the fresh build after removing /CreationDate, /ModDate and /ID: **the committed PDF is current**.
+  No auxiliary files in the paper folder.
+- PDF metadata (pdfinfo): Title correct; Author exactly "Curated by Paata Ivanisvili"; Creator and Producer empty; 11 pages.
+- Author line: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (line 35), rendered uncapitalised on p. 1 and in the running
+  heads; no address/e-mail.
+- Acknowledgment (lines 510–511): exactly the required sentence. A case-insensitive scan of `main.tex`, the PDF text, `STATUS.md` and
+  `code/` for company, product and AI names finds nothing else.

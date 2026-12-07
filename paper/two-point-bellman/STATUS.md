@@ -101,3 +101,11 @@ bounds quoted in §7.3(2).
   statements beyond the verified list, derived before reading the paper's proofs: audit 1 Theorem B, Remarks 3.3, 4.2, Proposition 7.1, §7.1(2);
   audit 2 Remark 5.1, the paragraph after Theorem C, Remarks 6.3–6.5, §7.1(1), (3), and the bounds of §7.3(2).
 - 2026-12-07 00:09 PT: paper audit 2 (bc-84b5f2ff…) stopped with a service error before writing any report; relaunched as bc-d6062eb2… with the same duties and blind-check items.
+- 2026-12-07 00:34 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS**, no mathematical error. Blind checks, derived before
+  reading the proofs: Theorem B, Remark 4.2, Remark 3.3, Proposition 7.1 VALID; §7.1(2) VALID WITH FIXES. Other proofs re-checked; `exact_checks.py`
+  matches the committed output; quotation verbatim, [INV] pinpoints, [DIRX, Thm 1.3], [INVc, Thm 2.3] confirmed; clean build, PDF current; metadata
+  fine. Required: R1 (l. 488) "Theorem D persists" is false for part (a) when J is bounded (sup_J |x| is then a real two-point supersolution);
+  only the negative answer for |x| − (π/2)y with F(x) = |x| persists (replacement text in the report; (29) required only when x ± a ∈ J);
+  R2 (l. 170) the novelty exception list must also exclude Lemma 2.2, Cor. 2.3, Remark 2.5 ([IV], [INV]), Lemma 2.4(b) (= [INV, Cor. 2.3]), the
+  standard Lemma 3.1 and Harper's inequality. Optional O1–O5. Paper audit 2 (rerun, bc-d6062eb2…) pending.
+

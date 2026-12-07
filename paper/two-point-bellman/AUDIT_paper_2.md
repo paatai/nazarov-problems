@@ -4,7 +4,7 @@ Referee 2 of 2 (independent; the report of referee 1 was not read). Audited vers
 1c77b0387ab2adfcd8e36efa62826faf, `main.pdf` md5 5ba7e7f172466fa83cfeaddbe976df63 (11 pp.). Scratch work in
 `paper/two-point-bellman/code_audit2/`. No git write command was run; `main.tex` and `main.pdf` were not edited.
 
-Status: **in progress** (report saved incrementally).
+Status: **final**. Verdict: **PASS WITH MINOR REVISIONS** (required changes R1–R4 in §6; no mathematical error found).
 
 ## 0. Procedure
 For the items of duty 1 (Remark 5.1 (1)–(3); the paragraph after Theorem C; Remarks 6.3, 6.4, 6.5; §7.1 (1), (3); the bounds of
@@ -12,12 +12,12 @@ For the items of duty 1 (Remark 5.1 (1)–(3); the paragraph after Theorem C; Re
 tree in §6.1, and the summaries in `STATUS.md`), wrote the derivations of §1 below, and only then read the paper's text for these
 items and compared (§1.x "Comparison").
 
-Notation used below: ∂_jf = ½(f − f∘S_j) (main.tex l. 52), relaxed pairs as in Definition 1.2 (l. 121–131), trees as in
+Notation used below: ∂_jf = ½(f − f∘S_j) (main.tex l. 53), relaxed pairs as in Definition 1.2 (l. 121–131), trees as in
 Definition 2.1, Y_± = √(a² + (y ± b)²) for a move (a, b) at (x, y).
 
 ## 1. Independent derivations (written before reading the paper's proofs of these items)
 
-### 1.1 Paragraph after Theorem C (l. 148)
+### 1.1 Paragraph after Theorem C (l. 149)
 Statement read: 𝐌 is the least two-point supersolution above Õ; Question 1.1 has a positive answer for (Õ, F) iff the cube bound
 (1.1), "which is condition (c) restricted to the pairs with G = (0, ∂_1f, …, ∂_nf)", implies (c) for all relaxed pairs;
 Theorems A, B (and D) show that it does not in general.
@@ -117,5 +117,194 @@ up-ray in Λ. As p → 1+, s_{p'} → 0 [INV, p. 3], while c_p ≥ (2/π)^p/2 by
 **VALID** (under this reading of Λ_2pt).
 
 ### 1.7 §7.1 (1), (3)
-Pending: (1) requires the proofs of Theorems A(b), B(b), D(a), which are checked in §2; (3) requires the statement.
+(1) *Restricted moves* (statement from `STATUS.md`: the negative results use only moves with b = 0 or |b| = y, so they hold if
+(29) is required only for |b| ≤ y, also with M required non-increasing). Derived after checking the proofs of A(b), B(b), D(a)
+(§2 below). The non-existence statements use: A(b) — Corollary 2.3 only (b = 0); B(b) — Corollary 2.3 only (b = 0), and x² − y²
+satisfies (29) for all b; D(a) — Lemma 2.2 with dyadic moves, splits (|b| = y) and stops; Remark 6.2 — in addition the move
+(a, b) = (x, −y), |b| = y; Remark 6.3 — b = 0; Remark 6.4 — via D(a). Lemma 2.2 needs (29) only at the moves used. Adding
+"M non-increasing" shrinks the class, so negative results persist trivially. **However**, the last sentence of Theorem A(b)
+(l. 100: every two-point supersolution M ≥ Õ_c is identically +∞) is deduced at l. 315 from Lemma 2.4(a), whose proof uses (29)
+with a = 0, y = |t|, b = h sgn t and arbitrary h, i.e. moves with |b| > y (already "a = y = 0, b ≠ 0" for M(x, |b|) ≤ M(x, 0)).
+So "the proofs of all negative results above use only moves with b = 0 or |b| = y" is not literally true for this sentence. (The
+analogous sentence for Theorem D, l. 442, is explicitly restricted to M satisfying (29) "in full", and Theorem D(a) itself only
+asserts M(x, 0) = +∞, so it is not affected.) The assertion nevertheless remains true for |b| ≤ y: started at (p, y), the dyadic
+martingales of the proof of A(b) give a tree with Y_N = √(S(g)² + y²), so M(p, y) ≥ E Õ_c(g, S(g)) − y² → ∞. (Likewise for
+Theorem D: started at (x_0, y_0), the tree T_t(m, 2) has alive-branch states Y_j² = 4^{k(j−1)}(jt² + y_0²), hence
+E Y_N = √(mt² + y_0²) ≤ t√m + y_0 and value ≥ tV − |x_0| − Λy_0 → ∞, so M ≡ +∞ also holds under restricted moves.) The conclusion of
+§7.1(1) is correct, but its justification misses the last sentence of A(b). **VALID WITH FIXES** (R2).
+
+(3) *Smooth obstacles* (statement l. 490: Remarks 3.3(2) and 6.4 give real-analytic obstacles with a negative answer). Remark 3.3(2):
+with ψ(t) = ¼(t + √(t² + 1))², for t ≥ 0, ψ(t) − t² = ¼ + (t/2)/(√(t² + 1) + t) ∈ [¼, ½], and for t < 0, ψ(t) = 1/(4(√(t² + 1) − t)²)
+∈ (0, ¼]; so 0 ≤ (5/4)ψ − (5/4)t₊² ≤ 5/8, the cube bound holds with the real F(x) = 2x₊² + 5/8 by Proposition 3.2 (c = 5/4), and Õ ≥ Õ_{5/4} excludes
+real dyadic supersolutions. Remark 6.4: 1.4(c) above. Both obstacles are real-analytic on ℝ². **VALID.**
+
+### 1.8 Comparison with the paper (read after 1.1–1.7 were written)
+- *Paragraph after Theorem C* (l. 149): same argument; the paper states the reduction without the dimension-0 remark, which is
+  harmless (constant functions on {−1,1}¹ give it). VALID.
+- *Remark 5.1* (l. 404–410): (1) is my argument verbatim (Lemma 2.2 for 𝐌; T ≥ Õ, T satisfies (29) by grafting padded trees, T ≥ 𝐌
+  by C(ii)), and the last sentence ("the proof of (i) converts every two-point tree into a relaxed pair with the same value") is
+  what my script does. (2) agrees with mine (the paper writes |∇f|²(ε, z) = ¼(f_+(z) − f_−(z))² + |∇f_ε(z)|², which is correct
+  with ε as first coordinate, and notes that G_1 can be chosen proportional to G^ε_0, exactly my "rotation"). (3) is **stated
+  without any justification** in the paper; the statement is true by the two-line deduction in 1.2(3) (for Theorem D it needs
+  Lemma 2.4(a) to pass from 𝐌(·, 0) ≡ +∞ to 𝐌 ≡ +∞). VALID WITH FIXES (R1).
+- *Remark 6.3* (l. 471–473): same proof in both directions, including the non-centred step |g| ≤ |x| + |g − E g| and the truncation
+  (∫|g_n| → ∫|g|, S(g_n) ≤ S(g)); the paper even shows U(0, 0) = +∞ for Λ < s₁ by scaling g. The citation "[INV, (5) and the
+  following sentence]" is accurate in substance (the relevant sentence is the second one after (5), p. 3). Minor imprecision: the
+  first sentence "The obstruction in Theorem D(a) is caused by the moves with b ≠ 0" holds for Λ ≥ s₁ only (for Λ < s₁ the dyadic
+  moves alone obstruct, by the remark itself); the Mechanisms paragraph (l. 167) states it correctly. VALID (O4).
+- *Remark 6.4* (l. 475–477): (a) same scaling argument, but stated for "κ > 0 and Λ, C ≥ 0", while Theorem D(a) is stated for Λ > 0;
+  for Λ = 0 the obstacle |x| − (Λ/κ)y = |x| is not literally covered (it is trivially, since |x| ≥ |x| − y). (b) same compactness
+  argument on {|x| + y = 1, y ≥ 0} instead of my half circle. (c) the paper gives the weaker but sufficient cube bound
+  E Õ_η(f, |∇f|) ≤ |E f| + η (from √(f² + η²) ≤ |f| + η); my bound √((E f)² + η²) is sharp (constants). VALID WITH FIXES (R3; O1, O2).
+- *Remark 6.5* (l. 479–481): all values agree with my independent construction and computation (1.5). VALID.
+- *§7.1* (l. 485–490): see 1.7. (1) VALID WITH FIXES (R2); (3) VALID.
+- *§7.3(2)* (l. 506): the paper's definition of Λ_2pt(p) is exactly my reading (real-valued two-point supersolution M ≥ Õ_p with
+  M(x, 0) ≤ |x|^p), and it also defines Λ_cube(p) and identifies it with 1/c_p. The upper bound is credited to [INV, Lemma 2.2] (correct: α = p', β = p,
+  (16)–(17) on p. 5); the lower bound "thus 1/c_p ≤ Λ_2pt(p)" uses Λ_cube ≤ Λ_2pt, i.e. (30) for real-valued two-point
+  supersolutions (Remark 2.5), which the paper leaves implicit. The p = 2 and p = 1 statements are correct (x² − y² is a two-point
+  supersolution and Var f ≤ E|∇f|² is sharp; Theorem D). The two questions are presented as open, and the remark that a split
+  multiplies the average of y^p by 2^{p−1} is correct. VALID (O3).
+
+### 1.9 Per-item verdicts (duty 1)
+| Item | Verdict |
+|---|---|
+| Remark 5.1 (1) | VALID |
+| Remark 5.1 (2) | VALID |
+| Remark 5.1 (3) | VALID WITH FIXES (R1: add the one-line justification) |
+| Paragraph after Theorem C | VALID |
+| Remark 6.3 (dyadic threshold s₁, truncation) | VALID (optional O4) |
+| Remark 6.4 | VALID WITH FIXES (R3: range Λ > 0); 1-homogeneous statement and real-analytic example VALID |
+| Remark 6.5 | VALID (all numbers reproduced independently) |
+| §7.1 (1) | VALID WITH FIXES (R2: the last sentence of Theorem A(b) is proved via Lemma 2.4(a), which uses moves with \|b\| > y) |
+| §7.1 (3) | VALID |
+| §7.3(2) bounds 1/c_p ≤ Λ_2pt(p) ≤ s_{p'}^{−p} | VALID (consequences of [INV, (41), Lemma 2.2, Theorem 1.1] and (30); optional O3) |
+
+## 2. Line-by-line check of the other proofs (duty 2)
+All checked line by line; every inequality and constant recomputed. No error found.
+- **§1.1 / §2 notation**: (2.1) E[∂_kf|𝓕_k] = d_kf (both sides are w_S iff k = max S); (2.2) decomposition; dyadic identification
+  t_x = Σ2^{−k}(1 − x_k)/2; (2.3) E S(g)² = Var g. Correct.
+- **Lemma 2.2**: averaging the node inequalities in (−∞, +∞]. Correct. **Corollary 2.3**: d_{k+1}g = x_{k+1}a_k by (2.2), states of
+  the tree (a_k, 0) from (E g, 0), (X_N, Y_N) = (g, S(g)). Correct.
+- **Lemma 2.4**: (a) a = y = 0 gives M(x, |b|) ≤ M(x, 0); ||t| ± h sgn t| = |t ± h| (with sgn 0 = 1) gives midpoint concavity of
+  φ(t) = M(x, |t|); +∞ propagates via h = t_0 − t; the recalled Bernstein–Doetsch argument (dyadic Jensen, the two-sided bound
+  |φ(t_0 + u) − φ(t_0)| ≤ 2^{−m}(φ(t_0) − L) for |u| ≤ 2^{−m}δ, continuity, concavity) and the monotonicity of an even concave function
+  are correct. (b) Y = ½(u_+ + u_−) ≥ ‖𝐲‖, |B| ≤ Y, then (a). Correct.
+- **Lemma 3.1, Proposition 3.2**: E|∇f|² ≥ 2 Var f − W_1; E ℓ₊² = E ℓ₋² = W_1/2; fℓ ≤ f₊ℓ₊ + f₋ℓ₋; Cauchy–Schwarz gives
+  W_1 ≤ ½(U + W)²; for μ ≥ 0, (c − 3/2)U² + UW − (3/2)W² + 2μ² ≤ −(1/6)(U − 3W)² + 2μ² (c ≤ 4/3); for μ < 0 the shift g = f − μ
+  (f₊ ≤ g₊, c ≥ 0). Correct.
+- **Theorem A**: (a) is the inequality of Proposition 3.2. (b) E g = p; E Õ_c(g, S(g)) = (c − 1)E g₊² − E g₋² + p²; on A_k, g ≥ K2^{k−1} since K(2^{k−1} − 1) ≥ K ≥ |p|
+  (k ≥ 2); off A_k, g₋ = K − p ≤ 2|p| + 1; lower bound (c − 1)K²2^{k−2} − (2|p| + 1)² → ∞ (c > 1); Corollary 2.3; Lemma 2.4(a). Correct.
+- **Lemma 4.1**: E f² − E|∇f|² ≤ x² − E r²; ψ(h + r) − r² ≤ Ψ(h) pointwise; symmetry of ℓ. Correct (Ψ may be +∞; harmless).
+- **Theorem B**: (a) x² − K d(x) ≤ B_K(x) ≤ x²; f = 1_{x_1=x_2=1} = ¼(1 + x_1)(1 + x_2) has four Walsh coefficients ¼, so
+  E|∇f|² = (1 + 1 + 2)/16 = ¼ and B_K(¼) ≥ 0; the Huber function H_K (minimum
+  of K(δ − u) + u² at u = min{K/2, δ}; H_K(δ) = δ² for δ ≤ ½ when K ≥ 1), the three cases v ∈ [0, ¼], [¼, ¾], [¾, ∞) (d values
+  ¼ ± v; ¾ − v and v − ¼ with sum ½; v − ¼ ≥ ½), so ½(Ψ(¼ + v) + Ψ(¼ − v)) ≤ −1/16 and B_K(¼) ≤ 0. (b) right side of (29) for
+  x² − y² is 2x² − 2y² − 2b²; dyadic value of 1_{A_2}: ¼ − 3/16 = 1/16. Correct.
+- **Theorem C**: padding and the dummy coordinate (2 conditions each), concatenation in (i) ((G_0, G_1) = G^ε_0(y + εb, εa)/y_ε,
+  the y_ε = 0 case, E G_0 = y, the j = 1 and j = 1 + i constraints), (ii) (𝐘_k, ‖𝐘_k‖² = ‖𝐘_{k−1} + x_k𝐛‖² + a², Lemma 2.4(b)
+  on each atom, iteration in (−∞, +∞]), (iii) all four implications. Correct.
+- **Lemma 6.1**: P(A_j) = 2^{−k(j−1)}, Y_{j+1}² = t²4^{kj}(j + 1), independence of dyadic and split signs, E|X_j| = tα_j via
+  |X_{j−1}| ≤ tΣ_{i<j}α_i < tα_j and ½(|z + s| + |z − s|) = s for |z| ≤ s. Correct.
+- **Theorem D(a)**: m > 16Λ²/9 gives V > √m(¾√m − Λ) > 0; translation invariance of the tree parameters; |x_0 + X| ≥ |X| − |x_0|;
+  stops are identities; Lemma 2.2. Correct. (For (m, k) = (4, 2) and Λ = π/2 the sufficient condition m > 16Λ²/9 ≈ 4.39 fails,
+  but V = 13/4 − π > 0 directly, as the paper says at l. 442.)
+- **Remark 6.2** (not in my share, checked anyway): cycle children, probabilities 1 − 2^{−k}, 2^{−k−1}, 2^{−k−1}, recursion
+  T_N = α + ρT_{N−1}, closed form, α ≥ ¾τ, ρ − 1 ≤ ½τ²(1 + 4^{−k−1}) ≤ (5/8)τ², α/(ρ − 1) ≥ (12/5)Λ; T_10 = 0.657… (code). Correct.
+- **Theorem D(b)**: P_tw_S = ρ^{|S|}w_S; the kernel formula ∂_jP_tg(x) = ρ(1 − ρ²)^{−1}E_ξ[(ξ_j − ρ)g(xξ)] (rechecked on w_S:
+  E[(ξ_j − ρ)ξ_j] = 1 − ρ²); |∇P_tg| ≤ ρ(1 − ρ²)^{−1/2}‖g‖_∞ (Cauchy–Schwarz, Var ξ_j = 1 − ρ²); h = Σ|S|^{−1}ĝ(S)w_S;
+  E|f − E f| = Σ_jE[∂_jf ∂_jh] ≤ E|∇f||∇h|; ∫_0^∞e^{−t}(1 − e^{−2t})^{−1/2}dt = π/2. Correct.
+- **Remarks 3.3, 4.2, Proposition 7.1, §7.1(2)** (other referee's share, checked lightly): f = x_1 + x_2 + ½x_1x_2 gives E f = 0,
+  E f₊² = 25/16, E|∇f|² = 5/2; |∇1_A|² = ¼w_A and the density-¼ edge count 2^{n−1}; Proposition 7.1 from f(x_1) = x + ax_1; the
+  bounded-range tree T_t(4, 2) with 85t < dist(0, ℝ∖J). No problem found.
+- **Code**: `taskset -c 0 python3 code/exact_checks.py` ran in 4.9 s, ended with "all assertions passed", and its output is
+  byte-identical to the committed `code/exact_checks.txt`. The script is not vacuous (exact ℚ(√2, √3) arithmetic for the relaxed
+  pair, symbolic Λ for the trees, assertions on every claimed value; grid checks are labelled as such). My independent script
+  `code_audit2/relaxed_tree.py` (different construction code, sympy) reproduces section 2 of it.
+
+## 3. Wording versus verification status (duty 3)
+- Verified items (Lemmas 2.2–2.4, 3.1, 4.1, Proposition 3.2, Theorems A, C, D) are stated exactly as proved; nothing is overstated
+  (Theorem A uses the sharper 2(E f)₊² of the blind reconstruction, which is proved in Proposition 3.2).
+- Items beyond the verified list: all are proved in the paper except Remark 5.1(3), which has no justification (R1); the
+  justification in §7.1(1) misses the last sentence of Theorem A(b), which is proved via Lemma 2.4(a) (R2); Remark 6.4 cites Theorem D(a) outside its range Λ > 0 for Λ = 0
+  (R3). Theorem B, Remarks 3.3, 4.2, 6.3, 6.5, §7.1(2), (3), Proposition 7.1 and §7.3(2) are fully proved or correctly reduced to
+  the cited sources.
+- Credits: Ben-Efraim–Lust-Piquard (l. 164, 170, 454), Bernstein–Doetsch (l. 245), Davis and Wang (l. 170, 472), Harper (l. 362),
+  [INV, Corollary 2.3] (l. 81, 259) and [INV, Lemma 2.2] (l. 81, 506) are all credited where used.
+- Novelty: the blanket sentence at l. 170 ("The results of this paper are new as far as we can tell, except for Theorem D(b) and the
+  facts quoted from [BD, Da, Wa]") is broader than the verification record supports: `audit_hostile.md` (table at lines 50–66, rows at lines 51 and 56; list in §4.3) rates
+  the Walsh–Fourier identity (Lemma 3.1) KNOWN and the general principle of Theorem C (least supersolution = value function)
+  "standard", with only the relaxed-cube realization new; Lemma 2.4(b) is [INV, Corollary 2.3] once 2.4(a) is known (as l. 81
+  says), Lemma 2.2 and Corollary 2.3 are the standard Bellman induction (the dyadic sufficiency recalled at l. 60), and the Harper
+  inequality of Remark 4.2 is quoted. R4 adjusts the sentence. The novelty of the negative answer and of Theorems A, B,
+  C (relaxed-pair form), D(a) is supported by the record (no citing work of [INV] or [INVc] addresses necessity).
+- Question 1.1 is a faithful reading of the quoted passage (the cube analogue of the dyadic converse; the added continuity of Õ
+  only strengthens negative answers, and by Lemma 2.4 neither the footnote's monotonicity nor any regularity of M matters). The
+  answer is stated exactly as proved: negative for (Õ_c, 2x₊²), (Õ_K, B_K) and (|x| − (π/2)y, |x|), and Theorem C identifies the
+  extremal problem. The open questions of §7.3 are presented as open.
+
+## 4. Citations (duty 4)
+- Quotation and footnote 1 (l. 67–79 and l. 81) compared word by word with `data/src/P120/ivanisvili2017.tex` (l. 506–516): verbatim, the
+  only changes being "[11]" for `\cite{IVVO}` (as printed in the journal PDF), "Corollary 2.3" for `\ref{selfimpr}`, "(29)" for
+  `\ref{opa22}`, and `\bigl(`/`\bigr)` sizes. [11] of the source is Ivanisvili–Volberg, "Poincaré inequality 3/2 on the Hamming
+  cube" = [IV]. The paraphrase of the dyadic theory (l. 57–65) is faithful to the source's §3.1 (24)–(27).
+- Pinpoints checked in the official PDF text (`data/pdf/P120.txt`, page footers): Theorem 1.1 p. 2; (3) p. 2; (4), (5) and the
+  sharpness sentence p. 3; Lemma 2.2 (x, a, b ∈ ℝ, y ≥ 0) p. 5; Corollary 2.3 (vector form) p. 6; Section 3.1 starts p. 7; (27),
+  (28)–(30) and footnote 1 p. 8; "(29) clearly implies (25)" p. 9; Theorem 3.1 (intervals I, J) pp. 8–9; (41) and "c_p ≥ s_{p'}^p"
+  p. 11. All correct.
+- [INVc, Theorem 2.3] (`data/pdf/P117.txt`): the vector two-point inequality (14) for the dual function. Correct.
+- [ILvHV, Sections 2–3] (arXiv abstract page fetched): §2 "Dual problem", §3 "Integral operator" contain the duality and kernel
+  argument with ∫e^{−t}(1 − e^{−2t})^{−1/2}dt = π/2; the abstract says the constant π/2 is improved. Correct.
+- [DIRX, Theorem 1.3] (arXiv page fetched): ‖∇f‖₁ ≥ ‖f − E f‖₁ for Boolean f with the same gradient normalization; it is deduced from
+  their (2.5), proved by the Kahn–Park induction with a one-variable Bellman function B and the two-point inequality G[B] ≥ 0. The
+  paper's description is accurate.
+- Bibliographic data of all ten items agree with the source's bibliography where they overlap ([BELP], [Da], [IV], [Wa]) and with
+  the fetched pages ([ILvHV], [DIRX]); [BD], [Ha], [INVc] data are the standard ones. I could not open [Da] and [Wa] themselves
+  (the publisher site refused automated access); the dyadic sharpness of s₁ used in Remark 6.3 is stated explicitly in [INV, p. 3],
+  which the paper cites.
+
+## 5. Build and hygiene (duty 5)
+- Three `pdflatex` passes on a copy in `/tmp`: exit 0, no warnings, no undefined references or citations, no over- or underfull
+  boxes; 11 pages. The rebuilt PDF has the same size (399469 bytes) and is identical to the committed `main.pdf` after removing the
+  creation/modification dates and the document ID; `pdftotext` outputs are identical. The committed PDF is current. The scratch
+  directory was deleted.
+- `pdfinfo main.pdf`: Author "Curated by Paata Ivanisvili", Creator and Producer empty, Title correct.
+- Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, rendered "Curated by Paata Ivanisvili" on p. 1 and in the
+  running heads. The acknowledgment (l. 511) is exactly the project's standard closing line, "This work was done with an AI assistant Bot and
+  an AI assistant agents." (identical in 38 other papers of the repository); no other company or product name appears in `main.tex`.
+
+## 6. Verdict and required changes
+**PASS WITH MINOR REVISIONS.** No mathematical error; every proof is correct, and every number was recomputed. The required
+changes are wording-level.
+
+- **R1** (l. 409, Remark 5.1(3)): add the justification. Replace the line by: "(3) In Theorems~\ref{thm:A} and~\ref{thm:D},
+  $\bM\equiv+\infty$, by (i), Theorem~\ref{thm:A}(b), Theorem~\ref{thm:D}(a) and Lemma~\ref{lem:structure}(a). In
+  Theorem~\ref{thm:B}, $\bM\le x^2-y^2$ by (ii), so $\bM$ is a real-valued dyadic supersolution above $\Ot_K$;
+  Theorem~\ref{thm:B}(b) gives $\bM(\frac14,0)\ge\frac1{16}=(\frac14)^2$, hence $\bM(\frac14,0)=\frac1{16}$, while the
+  corresponding cube value is $B_K(\frac14)=0$."
+- **R2** (l. 486, §7.1(1)): the last sentence of Theorem A(b) (l. 100, "Every two-point supersolution $M\ge\Ot_c$ is identically
+  $+\infty$") is proved at l. 315 via Lemma 2.4(a), whose proof uses moves with |b| > y, so the claim that all negative results use
+  only moves with b = 0 or |b| = y is not literally true. The sentence does persist. After "use only moves with $b=0$ or $|b|=y$"
+  insert ", except for the last sentence of Theorem~\ref{thm:A}(b), which uses Lemma~\ref{lem:structure}(a); that sentence
+  persists as well, since the martingales $g$ of its proof, started at $(p,y)$ instead of $(p,0)$, give
+  $M(p,y)\ge\E\,\Ot_c(g,S(g))-y^2$". (Optionally add that the same holds for Theorem D: started at $(x,y)$, the trees $T_t(m,2)$
+  have $\E Y_N=\sqrt{mt^2+y^2}$ and lose at most $|x|+\Lambda y$.)
+- **R3** (l. 476, Remark 6.4): Theorem D(a) is stated for Λ > 0. Replace "with $\kappa>0$ and $\Lambda,C\ge0$" by "with $\kappa>0$,
+  $\Lambda>0$ and $C\ge0$" (no loss: the hypothesis with Λ ≤ 0 implies the one with Λ = 1).
+- **R4** (l. 170, novelty sentence): replace "The results of this paper are new as far as we can tell, except for
+  Theorem~\ref{thm:D}(b) and the facts quoted from \cite{BD,Da,Wa}." by "The results of this paper are new as far as we can tell,
+  except for Lemma~\ref{lem:tree} and Corollary~\ref{cor:dyadic} (the standard Bellman induction), Lemma~\ref{lem:fourier},
+  Lemma~\ref{lem:structure}(b) (which is \cite[Corollary~2.3]{INV} once (a) is known), Theorem~\ref{thm:D}(b) and the facts
+  quoted from \cite{BD,Da,Ha,Wa}; in Theorem~\ref{thm:C} the principle that the least supersolution is the value function of an
+  extremal problem is the standard Bellman principle, and the new part is its realization by relaxed pairs."
+
+Optional suggestions:
+- **O1** (l. 477): the bound in Remark 6.4 can be sharpened to $\E\,\Ot_\eta(f,|\nabla f|)\le\sqrt{(\E f)^2+\eta^2}$, attained by
+  constants, because $\sqrt{x^2+\eta^2}$ is 1-Lipschitz; then, as in Theorem D, the bound $F$ is the best possible one.
+- **O2** (l. 476): since $M\mapsto M-\beta x$ preserves (29), the hypothesis $\Ot(\pm1,0)>0$ can be weakened to
+  $\Ot(1,0)+\Ot(-1,0)>0$ (e.g. $x_+-\Lambda y$).
+- **O3** (l. 506): say where the lower bound comes from: "thus, by \eqref{eq:30} (Remark~\ref{rem:structure}),
+  $1/c_p\le\Lambda_{\rm 2pt}(p)\le s_{p'}^{-p}$".
+- **O4** (l. 472): begin Remark 6.3 with "For $\Lambda\ge s_1$ the obstruction in Theorem D(a) is caused by the moves with $b\ne0$";
+  cite "[INV, (5) and the paragraph following it]"; add "(martingale convergence in $L^1$)" after "$\int_0^1|g_n|\to\int_0^1|g|$";
+  mention padding to a common dimension in the concatenation.
 

@@ -1,0 +1,40 @@
+Part 1: lambda_min(T_E) vs bound m((pi n m)^(J-1)/(J-1)!)^2
+  n=  10 J= 4 m=0.05   Lam=[1, 2, 3, 5]  lam_min=2.51277e-9  bound=0.0208635  ratio=1.204e-7
+  n=  10 J= 4 m=0.05   Lam=[6, 8, 9, 10]  lam_min=2.51277e-9  bound=0.0208635  ratio=1.204e-7
+  n=  10 J= 4 m=0.05   Lam=[2, 4, 7, 9]  lam_min=1.83658e-7  bound=0.0208635  ratio=8.803e-6
+  n=  20 J= 5 m=0.02   Lam=[1, 13, 14, 15, 20]  lam_min=1.98848e-13  bound=0.000215917  ratio=9.209e-10
+  n=  20 J= 5 m=0.02   Lam=[1, 4, 8, 9, 11]  lam_min=1.58747e-13  bound=0.000215917  ratio=7.352e-10
+  n=  20 J= 5 m=0.02   Lam=[1, 13, 18, 19, 20]  lam_min=3.67929e-13  bound=0.000215917  ratio=1.704e-9
+  n=  30 J= 6 m=0.01   Lam=[1, 7, 14, 17, 22, 24]  lam_min=1.25334e-16  bound=3.84016e-7  ratio=3.264e-10
+  n=  30 J= 6 m=0.01   Lam=[8, 15, 16, 18, 25, 30]  lam_min=2.47632e-18  bound=3.84016e-7  ratio=6.448e-12
+  n=  30 J= 6 m=0.01   Lam=[8, 12, 15, 22, 25, 29]  lam_min=1.24681e-16  bound=3.84016e-7  ratio=3.247e-10
+  n=  50 J= 7 m=0.005  Lam=[2, 7, 12, 19, 27, 36, 42]  lam_min=4.85674e-21  bound=5.31354e-10  ratio=9.14e-12
+  n=  50 J= 7 m=0.005  Lam=[8, 19, 22, 28, 33, 41, 47]  lam_min=5.29557e-22  bound=5.31354e-10  ratio=9.966e-13
+  n=  50 J= 7 m=0.005  Lam=[13, 19, 20, 32, 33, 38, 43]  lam_min=1.22122e-23  bound=5.31354e-10  ratio=2.298e-14
+  n=  40 J= 8 m=0.01   Lam=[3, 16, 26, 27, 31, 33, 38, 39]  lam_min=8.59738e-24  bound=9.64e-9  ratio=8.918e-16
+  n=  40 J= 8 m=0.01   Lam=[6, 7, 12, 24, 29, 33, 36, 39]  lam_min=1.39119e-21  bound=9.64e-9  ratio=1.443e-13
+  n=  40 J= 8 m=0.01   Lam=[2, 3, 11, 24, 26, 31, 32, 34]  lam_min=4.37186e-23  bound=9.64e-9  ratio=4.535e-15
+  n= 100 J= 6 m=0.002  Lam=[40, 51, 75, 76, 79, 91]  lam_min=1.96189e-23  bound=1.33188e-9  ratio=1.473e-14
+  n= 100 J= 6 m=0.002  Lam=[2, 22, 30, 65, 83, 99]  lam_min=7.32119e-18  bound=1.33188e-9  ratio=5.497e-9
+  n= 100 J= 6 m=0.002  Lam=[26, 30, 52, 66, 70, 71]  lam_min=1.9298e-22  bound=1.33188e-9  ratio=1.449e-13
+  n=  12 J=12 m=0.08   Lam=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]  lam_min=2.73529e-27  bound=1.77028e-6  ratio=1.545e-21
+  n=  12 J=12 m=0.08   Lam=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]  lam_min=2.73529e-27  bound=1.77028e-6  ratio=1.545e-21
+  n=  12 J=12 m=0.08   Lam=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]  lam_min=2.73529e-27  bound=1.77028e-6  ratio=1.545e-21
+  n=  25 J= 9 m=0.03   Lam=[1, 2, 3, 9, 15, 18, 19, 21, 22]  lam_min=1.14414e-20  bound=1.66517e-5  ratio=6.871e-16
+  n=  25 J= 9 m=0.03   Lam=[4, 6, 8, 9, 10, 12, 20, 24, 25]  lam_min=1.4224e-22  bound=1.66517e-5  ratio=8.542e-18
+  n=  25 J= 9 m=0.03   Lam=[3, 6, 9, 10, 15, 17, 22, 23, 24]  lam_min=2.14303e-20  bound=1.66517e-5  ratio=1.287e-15
+  max ratio lam_min/bound = 8.803e-06 (must be <= 1)
+
+Part 2: best deterministic lower bound for log(1/F(m)) over n (N = floor(n^p))
+  p=0.6
+    m=0.01: at n=ceil(1/m): 22.94   2p m^-p log(1/m) = 87.58   best over n: 25.38 at n=124   m^(-p/(1-p)) = 1000   best/m^(-p/(1-p)) = 0.0254
+    m=0.001: at n=ceil(1/m): 258.7   2p m^-p log(1/m) = 523   best over n: 631.3 at n=26566   m^(-p/(1-p)) = 3.162e+04   best/m^(-p/(1-p)) = 0.02
+    m=0.0001: at n=ceil(1/m): 1705   2p m^-p log(1/m) = 2776   best over n: 1.967e+04 at n=8826533   m^(-p/(1-p)) = 1e+06   best/m^(-p/(1-p)) = 0.0197
+  p=0.75
+    m=0.01: at n=ceil(1/m): 85.24   2p m^-p log(1/m) = 218.4   best over n: 403.4 at n=4727   m^(-p/(1-p)) = 1e+06   best/m^(-p/(1-p)) = 0.000403
+    m=0.001: at n=ceil(1/m): 1079   2p m^-p log(1/m) = 1843   best over n: 3.938e+05 at n=48712924   m^(-p/(1-p)) = 1e+09   best/m^(-p/(1-p)) = 0.000394
+    m=0.0001: at n=ceil(1/m): 9532   2p m^-p log(1/m) = 1.382e+04   best over n: 2.06e+07 at n=954911975   m^(-p/(1-p)) = 1e+12   best/m^(-p/(1-p)) = 2.06e-05
+  p=0.9
+    m=0.01: at n=ceil(1/m): 256.4   2p m^-p log(1/m) = 523   best over n: 9.685e+07 at n=986208288   m^(-p/(1-p)) = 1e+18   best/m^(-p/(1-p)) = 9.69e-11
+    m=0.001: at n=ceil(1/m): 4085   2p m^-p log(1/m) = 6232   best over n: 6.513e+08 at n=955413894   m^(-p/(1-p)) = 1e+27   best/m^(-p/(1-p)) = 6.51e-19
+    m=0.0001: at n=ceil(1/m): 4.893e+04   2p m^-p log(1/m) = 6.6e+04   best over n: 1.207e+09 at n=954911975   m^(-p/(1-p)) = 1e+36   best/m^(-p/(1-p)) = 1.21e-27

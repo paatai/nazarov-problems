@@ -1,0 +1,7 @@
+dense Lambda' = interval (worst case for counts), and random Lambda' of density 0.2
+n=600 dens=1.0 W=200 L=40 k=5: max ||Y||/(2L/W) over 5 F = 0.093; last: ||Y||=0.0327, 2L/W=0.4000, Schur=0.6366
+n=600 dens=1.0 W=200 L=40 k=40: max ||Y||/(2L/W) over 5 F = 0.090; last: ||Y||=0.0338, 2L/W=0.4000, Schur=5.0930
+n=600 dens=1.0 W=300 L=100 k=60: max ||Y||/(2L/W) over 5 F = 0.092; last: ||Y||=0.0595, 2L/W=0.6667, Schur=12.7324
+n=1500 dens=0.2 W=300 L=120 k=50: max ||Y||/(2L/W) over 5 F = 0.036; last: ||Y||=0.0281, 2L/W=0.8000, Schur=3.0239
+n=1500 dens=0.2 W=400 L=150 k=120: max ||Y||/(2L/W) over 5 F = 0.035; last: ||Y||=0.0265, 2L/W=0.7500, Schur=6.4935
+n=1500 dens=1.0 W=400 L=150 k=120: max ||Y||/(2L/W) over 5 F = 0.091; last: ||Y||=0.0647, 2L/W=0.7500, Schur=28.6479
