@@ -13,9 +13,9 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 53
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 54
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
-cww-constant (17), dilation-transport (15), dirichlet-convex (19), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16),
+cww-constant (17), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), random-sparse-zygmund (18), respectable-interior (16), rough-burgers (18), schwartz-interpolation (20),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
@@ -24,7 +24,6 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 - intersection-twisted (N107): writer running (bc-b5741f67…).
 - leja-complex (N162): writer running (bc-e3767350…).
 - sphere-skeletons (N069): paper written (21 pp.; 13 beyond-the-list items); paper audits running (bc-d66ba332…, bc-e34bde9c…).
-- dilation-lifting (N104): both paper audits PASS WITH MINOR REVISIONS; round 1 applied; confirmations running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -121,7 +120,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   gap-level certificate from (LC) reaches the target at the model; κ < 0: Lemma T, Combination Lemma, level splitting, two-piece V, half-lines
   suffice (settles both hostile counterexamples); open: Conjecture H. Blind B (10:29 PT): D1–D4 VALID, D5–D6 VALID WITH
   (wording) FIXES. Hostile B (10:52 PT): no fatal error, Thm 3.3 VALID; Remark 3.4(e) INVALID (withdrawn); Prop. 5.5 title fix ⇒ second
-  pass VERIFIED; N104 still partial (open: Conjecture H). Paper written (21 pp.); paper audits running.
+  pass VERIFIED; N104 still partial (open: Conjecture H). Paper FINAL (12:35 PT; 21 pp.).
 - lattice-lebesgue (ATT / N223, Lebesgue constants ≳ lnⁿN for dilates of any bounded W containing a ball): **N223 VERIFIED partial**
   (06:53 PT; hostile + blind A + blind B; conjecture open): (C) ⟺ lattice statement (Q*_n) (counterexample cube ∪ countable rational set if
   it fails), descent n ⇒ n−1; n = 2 for a fat extreme (star-shaped w.r.t. a disc, Lipschitz domains, polynomial cusps; polygons known);

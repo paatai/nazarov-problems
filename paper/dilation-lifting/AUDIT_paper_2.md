@@ -313,3 +313,21 @@ Producer are empty; there are 21 pages. The diff touches neither `\hypersetup` (
 directly before `\begin{thebibliography}`. The inserted text contains no company names.
 
 **Re-review verdict: one remaining change. In the abstract (l. 51), replace "for $\kappa>0$, answer it negatively" with "for $0<\kappa<1$, answer it negatively". Everything else passes.**
+
+## Re-review (round 2)
+
+**Status: COMPLETE** (2026-12-07, 20:34–20:38 UTC). Checked files: `main.tex` md5 cdf69155c2b34a497ac3c6a865dbeadd and
+`main.pdf` md5 2f09aecbbaf9b194b729a0ad4c303c1d (21 pp.). The pre-round source `/tmp/dl_before_r2.tex` (md5
+d363057a89469acc5eb4055bff4d6b26) is the source I re-reviewed in round 1.
+
+- **Diff.** The only change is in the abstract (l. 51): "$\kappa>0$," became "$0<\kappa<1$,". Every other line is identical,
+  and the new `main.tex` is byte-identical to my test compile of this fix (`/tmp/dl_audit2_rr1_fix`).
+- **Build.** Three `pdflatex` passes in the fresh directory `/tmp/dl_audit2_rr2`, each with exit code 0. `main.log` has no line
+  matching Warning, Overfull, Underfull or undefined. The output has 21 pages and 484 570 bytes.
+- **PDF matches source.** The `pdftotext -layout` outputs of the rebuilt and committed PDFs are identical. The files have the
+  same length and differ in 66 bytes, all inside /CreationDate, /ModDate and the trailer /ID.
+- **Metadata.** Unchanged: title, Author "Curated by Paata Ivanisvili", empty Creator and Producer, 21 pages. The
+  `\hypersetup` (l. 5) and `\author` (l. 45) lines are unchanged, and the acknowledgment is unchanged directly before
+  `\begin{thebibliography}`.
+
+**Re-review verdict (round 2): PASS.**
