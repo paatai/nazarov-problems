@@ -2599,6 +2599,8 @@ problems:
   - Banach spaces
   openness_file: catalog/openness/E1_uncertainty.md
   target: large-spaces
+  recorded: 2026-12-06 16:04 PT
+  recorded_commit: 6c9a1f9
 - id: N142
   slug: is-largeness-determined-by-finite-subsystems
   title: Is largeness determined by finite subsystems?
@@ -2623,6 +2625,8 @@ problems:
   - Banach spaces
   openness_file: catalog/openness/E1_uncertainty.md
   target: large-spaces
+  recorded: 2026-12-06 16:04 PT
+  recorded_commit: 6c9a1f9
 - id: N143
   slug: bounding-the-bang-degree-by-the-degree-or-by-the
   title: Bounding the Bang degree by the degree or by the Bernstein degree

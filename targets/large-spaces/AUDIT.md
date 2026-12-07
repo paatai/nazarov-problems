@@ -24,7 +24,7 @@ false); Theorem 5.1 / Corollary 5.2 (sections principle: uniformly M-large inter
   UNABLE TO DECIDE (the reconstructor has an example with large initial sections but tiny interval sections). Bounded coordinate projections ⇒ Q4: VALID.
 - R6 (normed-space reading of Q3 trivially false): VALID (needs I infinite).
 
-## Verdict (2026-12-06 16:03 PT)
+## Verdict (2026-12-06 16:04 PT)
 - **VERIFIED (hostile + blind):** Lemma 1.1 (largeness automatically uniform); the reduction Q3 ⟺ FD-Q3 and Q4 (Propositions 2.1, 4.3, with the
   fixes; a counterexample to Q4 disproves Q3; ℓ²-gluing of finite blocks); FD-Q3 for unconditional bodies (L = 1/d), ellipsoids (L ≤ d^{−2}) and
   L^p-images (p ≥ 2, via Nazarov's theorem); Q4 for lattice norms (solid coefficient body), L²-closed balls and ℓ²-sums of finite blocks;
