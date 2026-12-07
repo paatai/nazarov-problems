@@ -1,6 +1,6 @@
 # Constructor A — W001-Q6 (N234): Turán's lemma with exponent B(|E|)n, B(0+)=0
 
-Version 1 (first save). Notation as in `NOTE.md` §2: $\mathcal E_n$, active frequencies, spread $\Lambda=\Lambda(P)$, $I=[0,1]$,
+Version 2 (§6 written; §7 numerics preliminary). Notation as in `NOTE.md` §2: $\mathcal E_n$, active frequencies, spread $\Lambda=\Lambda(P)$, $I=[0,1]$,
 $x=|E|$, and
 $$L(\varepsilon):=\log\frac{1+\sqrt\varepsilon}{1-\sqrt\varepsilon}=2\,\mathrm{artanh}\sqrt\varepsilon=\mathrm{arcosh}\frac{1+\varepsilon}{1-\varepsilon},\qquad\rho_x=e^{L(x)} .$$
 Mechanism assigned to A: reduction to the polynomial-like regime (Hadamard factorization in a *local window* around the maximum
@@ -15,7 +15,9 @@ point + the sharp measurable Remez inequality for algebraic polynomials), plus a
 | P3 | Periodic case: frequencies in $\omega\mathbb Z$, $\omega\ge2\pi$: $\sup_I|P|\le\sqrt n\,e^{2A(n-1)x}\sup_{I\setminus E}|P|$ ($x\le\frac13$) | [conditional on Nazarov's complete Turán lemma on $\mathbb T$ (published, OTAA 113, 2000; constant $A$ unspecified)] (§4) |
 | P4 | $E$ of small diameter: $E\subset[a,a+\delta]$: $B=4\,\mathrm{arcosh}(1+\frac{4\delta}{1-\delta})\le8\sqrt{2\delta/(1-\delta)}$; $E\subset[1-\delta,1]$: $B=4L(\delta)$; $\epsilon_n=\log(C n)$ | [conditional on Zhang, arXiv:2607.10501v2, Thm 1.1 (unrefereed)] (§5) |
 | P5 | $E$ a union of at most $m$ intervals: $B_m(x)=8\sqrt3\,(4x)^{1/(2m)}$ for $x\le x_m$ | [conditional on Zhang] (§5) |
-| G | Remaining gap: measurable $E$ with many components and $\Lambda|E|\gtrsim n$ (non-periodic); smallest missing lemma in §6 | [open] |
+| E | Q6 $\Leftrightarrow$ $L^2$ concentration bound $\int_{I\setminus F}|P|^2\ge e^{-\varphi(|F|)n-o(n)}\int_I|P|^2$, $\varphi(0+)=0$ (Nazarov's remark (i) on an interval) | [proved, given Erdélyi's Nikolskii inequality] (§6.1) |
+| L0 | $\|P\|_{L^0(I)}\le e^{6.76(n-1)x/(1-x)}\|P\|_{L^0(I\setminus E)}$ (geometric means) — does not imply Q6 | [proved] (§6.2) |
+| G | Remaining gap: measurable $E$ with many components and $\Lambda|E|\gtrsim n$ (non-periodic); smallest missing lemma = Lemma M (§6.4) | [to prove] |
 
 What T1/C1/T2 say about a counterexample: it must have $\Lambda(P)|E|\ge c\,n$ (spread at least of order $n/|E|$); with P4/P5
 (conditional) also $E$ must have unboundedly many components as $|E|\to0$; with P3, $P$ must not be periodic of period $\le1$.
@@ -136,7 +138,95 @@ The interval $[t_*,1]$ is covered by $[t_*,t_*+d_k+|G_k|]$ and at most one more 
 $\frac12\le d_k(1+\frac1\eta)+x\le x(2+\frac1\eta)^k+x\le x((3/\eta)^m+1)$ (as $\eta\le1$). With $\eta=3(4x)^{1/m}$: $(3/\eta)^m=\frac1{4x}$, so the right
 side is $\frac14+x<\frac12$ (since $4x\le(\eta/3)^m<1/12$), a contradiction. $\square$
 
-## 6. The remaining gap (first pass) — to be expanded
-By C1, P3–P5 the hard core is: $E$ measurable with many components at a fine scale, $\Lambda(P)|E|\gtrsim n$, $P$ not periodic.
-Expected truth: $B(x)\asymp\sqrt x$ (lower bound $L(x)$). The L² form ($\|P\|_{L^2(I)}\le e^{\varphi(|E|)n}\|P\|_{L^2(I\setminus E)}$, Nazarov's
-remark (i)) would imply Q6 via a polynomial Nikolskii inequality for $\mathcal E_n$; the $L^0$ form is elementary (see §6.1, to be written).
+## 6. Reformulations, the $L^0$ remark, failed routes, and the remaining gap
+
+### 6.1 Proposition E (sup form $\Leftrightarrow$ $L^2$ form) [proved, given the cited Nikolskii inequality]
+**Cited inequality (N)** (T. Erdélyi, *Inequalities for exponential sums*, arXiv:1602.02315, Thm 2.3, as quoted in Zhang's preprint,
+Lemma 2.2; to be checked against the source by the auditor): for $F\in\mathcal E_k$, $\|F\|_{L^\infty[0,1]}\le\frac{\pi k}2\|F\|_{L^2[0,1]}$.
+
+**Proposition E.** (a) Suppose $\varphi:(0,x_1)\to(0,\infty)$ and $\eta_n\ge0$ are such that for all $n$, $P\in\mathcal E_n$ and measurable $F\subset I$
+with $0<|F|<x_1$: $\int_I|P|^2\le e^{2\varphi(|F|)n+2\eta_n}\int_{I\setminus F}|P|^2$. Then Q6 holds with $B=\varphi$ and $\epsilon_n=\eta_n+\log\frac{\pi n}2$.
+(b) Conversely, if Q6 holds with $(x_0,B,\epsilon_n)$, put $B^*(y)=\sup_{0<y'\le y}B(y')$. Then for all $P\in\mathcal E_n$ and $F\subset I$ with
+$|F|=x$, $0<2x<x_0$: $\int_{I\setminus F}|P|^2\ge x\,e^{-2B^*(2x)n-2\epsilon_n}\int_I|P|^2$.
+
+*Proof.* (a) $\sup_I|P|\le\frac{\pi n}2\|P\|_{L^2(I)}\le\frac{\pi n}2e^{\varphi n+\eta_n}\|P\|_{L^2(I\setminus F)}\le\frac{\pi n}2e^{\varphi n+\eta_n}\sup_{I\setminus F}|P|$
+(as $|I\setminus F|\le1$). (b) Let $\mu=\int_{I\setminus F}|P|^2/\int_I|P|^2$ (if $\mu\ge x$ there is nothing to prove), $\lambda=\mu/x$ and
+$G=\{t\in I\setminus F:|P(t)|^2>\lambda\|P\|^2_{L^2(I)}\}$. Chebyshev: $|G|\le\mu/\lambda=x$. With $E=F\cup G$: $0<|E|\le2x<x_0$ and
+$\sup_{I\setminus E}|P|^2\le\lambda\|P\|_{L^2(I)}^2\le\lambda\sup_I|P|^2$. Q6 gives $e^{-2B(|E|)n-2\epsilon_n}\le\lambda=\mu/x$. $\square$
+
+So Q6 is equivalent (up to the factor $x$ and $\log n$ terms) to the **$L^2$ concentration bound on an interval**: an $n$-term sum cannot put
+more than a fraction $1-e^{-\varphi(x)n-o(n)}$ of its $L^2(I)$-mass on a set of measure $x$, with $\varphi(0+)=0$. This is exactly the
+interval analogue of Nazarov's complete Turán lemma on $\mathbb T$ (his remark (i), 1995 preprint). Note (N) is *polynomial* in $n$; a Nikolskii
+inequality deduced from Nazarov's Turán lemma would be exponential and useless here.
+
+### 6.2 Remark L0 (geometric-mean form) [proved; elementary, probably folklore]
+Let $A$ be the constant of Nazarov's measurable Turán lemma ($\sup_I|P|\le(A|I|/|F|)^{n-1}\sup_F|P|$; $A\le316$ in the 1993 paper) and
+$a:=1+\log A<6.76$. For $P\in\mathcal E_n\setminus0$, $E\subset I$, $|E|=x<1$, with $\|P\|_{L^0(S)}:=\exp(\frac1{|S|}\int_S\log|P|)$:
+$$\int_I\log\frac{\sup_I|P|}{|P|}\le a(n-1),\qquad\|P\|_{L^0(I)}\le e^{a(n-1)\frac x{1-x}}\|P\|_{L^0(I\setminus E)} .$$
+*Proof.* $M=\sup_I|P|$, $u=\log(M/|P|)\ge0$. For $F_s=\{u\ge s\}=\{|P|\le e^{-s}M\}$ the lemma gives $M\le(A/|F_s|)^{n-1}e^{-s}M$, so
+$|F_s|\le Ae^{-s/(n-1)}$; hence $\int_Iu=\int_0^\infty|F_s|ds\le\int_0^\infty\min(1,Ae^{-s/(n-1)})ds=(n-1)(1+\log A)$. Then
+$\frac1{1-x}\int_{I\setminus E}\log|P|\ge\frac1{1-x}(\int_I\log|P|-x\log M)$, so $\log\frac{\|P\|_{L^0(I\setminus E)}}{\|P\|_{L^0(I)}}\ge\frac x{1-x}(\int_I\log|P|-\log M)\ge-\frac{x}{1-x}a(n-1)$. $\square$
+
+This does **not** bear on Q6: $\|P\|_{L^0}$ and $\sup|P|$ can differ by $e^{cn}$. Example: $P=(1+e^{i\omega t})^{n-1}$, $\omega\in2\pi\mathbb Z$: geometric
+mean $1$, sup $2^{n-1}$; yet its Q6 loss is only $\approx(n-1)\pi^2x^2/8$.
+
+### 6.3 Failed routes (each checked to fail; recorded so nobody retries them blindly) [failed]
+- **F1 $n$-sample methods** (Turán's power-sum lemma on a grid, Makai–de Bruijn): the factor $P_{m,n}\ge2^n-1$ forces $B(0+)\ge\log2$.
+- **F2 Nazarov's 1993 Case 2** (derivative induction on $n$): loses a constant factor per frequency, $B\ge\log A>0$.
+- **F3 Harmonic measure in a $\delta$-neighbourhood of $I$**: the growth of $P$ off the real line costs $\Lambda\delta$ and the
+  measure-to-harmonic-measure conversion $\gtrsim\sqrt{x/\delta}$; the optimum is $\gtrsim\Lambda\sqrt{x}\cdot$const, useless for $\Lambda\gg n$.
+- **F4 Zhang's weighted-energy method with an exceptional set.** His proof bounds $|g(1+\delta)|^2\le\alpha\mathcal E_\alpha(g)\sum_{m<k}\Phi_m(\delta)^2$
+  with $\mathcal E_\alpha=\int_{-\infty}^1e^{\alpha(t-1)}|g|^2$, and controls $\mathcal E_\alpha$ by the mass on the window $W=[1-8k/\alpha,1]$. If $E\cap W\ne\emptyset$, the only
+  available bound is $\int_{W\cap E}|g|^2\le|W\cap E|\sup|g|^2$, which is absorbed only if $\alpha k|W\cap E|e^{4\sqrt{\alpha\delta k}}\lesssim1$, i.e. $|E|\lesssim k^{-2}$.
+  The method transfers to measurable $E$ only through an $L^2$ concentration bound, i.e. through Proposition E's (a) itself.
+- **F5 Gram determinants / gap probabilities.** For $V=\mathrm{span}\{e^{i\rho_kt}\}$ and $T_S=P_V1_SP_V$: $\lambda_{\min}(T_{I\setminus F})\ge\det T_{I\setminus F}=\mathbb P(\text{DPP with kernel }K_V\text{ has no point in }F)$.
+  Correct but far too weak: in the polynomial-like case the gap probability is $e^{-ck^2x}$ while $\lambda_{\min}\approx e^{-ck\sqrt x}$
+  (many eigenvalues of $T_F$ near $1$ are all charged).
+- **F6 Restriction to arithmetic progressions** ($P(t_0+j\tau)$ is a power sum in $j$). The discrete complete Turán lemma is false:
+  on $\mathbb Z_N$, $N=nM$, the indicator of the subgroup $M\mathbb Z_N$ has exactly $n$ frequencies and support of density $1/n$. Any
+  fibering argument must use the continuity of $P$ across fibres.
+- **F7 Ingham / $L^2$ almost orthogonality**: needs separation $\gg1$ of all frequencies and loses $\sum|c_k|^2\ge M^2/n$; works only for $x\lesssim n^{-C}$.
+- **F8 Dirichlet almost periods**: simultaneous $\epsilon$-periods of $n$ frequencies may require $\tau\sim\epsilon^{-n}\gg1$.
+- **F9 Averaging the power-sum recurrence over random steps**: the averaged weights are exponentially large.
+
+### 6.4 The hard core and the smallest missing lemma [to prove]
+**What remains.** By C1 (pointwise form, see below), P3, P4/P5 (conditional), a counterexample $\sup_{I\setminus E}|P|\le e^{-cn}\sup_I|P|$ must have:
+$\Lambda(P)|E|\ge(c/7.2)^3(n-1)$; $E$ with unboundedly many components; $P$ not periodic of period $\le1$; and — by C1 rescaled to any
+window $K\ni t_*$, $K\subset I$ (spread $\Lambda|K|$, relative measure $x_K=|E\cap K|/|K|$; for $\Lambda|K|\le n-1$ one has $u\le x_K^{1/3}$) — $E$ must have
+relative density $x_K\ge\min\{\frac18,(c/7.2)^3\}$ in **every** window $K\ni t_*$ with $\Lambda|K|\le n-1$, where $t_*$ is a maximum point.
+(T1's proof bounds $\sup_K|P|/\sup_{K\setminus E}|P|$ for any window $K$; it uses $t_*$ only through $\sup_I|P|=\sup_K|P|$.)
+
+**Smallest missing lemma (two scales).** The first configuration not covered by T1/C1 or P3 is *separated polynomial-like clusters*:
+$$P(t)=\sum_{c=1}^m e^{i\omega_ct}q_c(t),\qquad q_c\in\mathcal E_{n_c}\text{ with frequencies in }[0,\kappa(n_c-1)],\ \textstyle\sum n_c=n,\qquad|\omega_c-\omega_{c'}|\ge D\ (c\ne c').$$
+*Lemma M [to prove].* For every $\eta>0$ there are $\kappa_\eta,x_\eta>0$ such that for all such $P$ with $\kappa\le\kappa_\eta$, all $D\ge2\pi$ and all $E$
+with $|E|\le x_\eta$: $\sup_I|P|\le e^{\eta n+o(n)}\sup_{I\setminus E}|P|$.
+- For $D\to\infty$ with $E$ *fixed*, Lemma M holds with the polynomial-like rate: the phases $(\omega_ct)_c$ wind fast, so on every
+  neighbourhood of a density point of $I\setminus E$ the sup of $|P|$ tends to $\sup_\phi|\sum_ce^{i\phi_c}q_c(t)|$ over the closure of the phase
+  orbit, and for each fixed phase vector $t\mapsto\sum_ce^{i\phi_c}q_c(t)$ is polynomial-like (frequencies in $[0,\kappa(n-1)]$), so T2 applies.
+  [heuristic; the limit interchange is routine but not written]
+- The difficulty is $E=E_D$ adapted to the fast scale $1/D$: it may remove, near $t_*$, exactly the phases where the clusters add up.
+  For lattice centres $\omega_c\in\omega\mathbb Z$ this is a phase-polynomial Remez problem on $\mathbb T$ (where the Remez loss is linear in the
+  measure) coupled with T1 along fibres $t_0+\frac{2\pi}\omega\mathbb Z$; F6 shows the coupling must use continuity across fibres.
+- Lemma M with lattice centres + a multiscale induction is the route I would try next; Lemma M is also where a counterexample, if
+  any, should be sought (numerics §7 found none).
+
+## 7. Numerics [numerical] (evidence only; `code_A/search.py`, `code_A/explore.py`, output `code_A/explore_out.txt`)
+Method. Grid $t_i=(i+\frac12)/N$ on $I$ ($N=3000$–$4000$); fixed frequency configuration (coalesced clusters are represented exactly by the
+closure basis $T_j(2t-1)e^{iw_ct}$, $j<$ multiplicity); alternating maximisation: for fixed $E$ (a set of $\lceil xN\rceil$ grid cells), maximise
+$\mathrm{Re}P(t_{i_*})$ subject to $|P(t_i)|\le1$ off $E$ (SOCP, CLARABEL); then replace $E$ by the top-$\lceil xN\rceil$ superlevel cells of $|P|$; starts: end
+interval, centred interval, random union of 8 intervals. $R$ = best ratio found, $T=T_{n-1}(\frac{1+x}{1-x})$ (polynomial value, T2).
+Sanity: the pure polynomial cluster reproduces $R/T=1.0000$–$1.0002$ ($x=0.02$, $n=3..6$).
+
+Preliminary results at $x=0.01$ (scan over the cluster gap $w$; best over the scan):
+
+| family | $n=4$: $R/T$ | $n=6$: $R/T$ | components of best $E$ |
+|---|---|---|---|
+| cluster ($n-1$) + one outlier at distance $w\in[2,200]$ | 1.095 ($w\approx101$) | 1.151 ($w\approx172$) | 1 |
+| two equal clusters | 0.997 | 0.997 | 1 |
+| cluster ($n-2$) + two outliers | 1.068 | 1.133 | 1 |
+| arithmetic progression $w\cdot\{0,\dots,n-1\}$ | 0.999 | 0.998 | 1 |
+| random frequencies (spreads 5–80) | 1.041 | (running) | 1 |
+
+Reading. (i) Every optimum found is a **single interval** (at the end of $I$): the measurable freedom gave nothing beyond intervals.
+(ii) Ratios above $T$ come from far outliers and match the interval phenomenon of the turan-constant paper (Prop. 6.1 there: an outlier
+raises the constant at finite $n$ but not the rate). (iii) Small $n$ only; this cannot see multi-scale sets with $\Lambda|E|\gg n$.

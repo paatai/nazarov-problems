@@ -306,7 +306,8 @@ $\min_k(E_{m\to2m}\varphi_m)_k/\varphi_{2m}(k/2m)$ over $m\le2048$ is $2.00$–$
 ($\approx2^{\alpha/2}$; required $1+\gamma=1.5$, resp. $1.91$), for $\theta\in\{1,2,5,20\}$. The smallest $D$ for (iii)
 ($\max_x|f-f_n|/B_n\varphi_n$) and for (iv) ($\max_k|\text{incr}_k|/((E\varphi_{n/2})_k-\varphi_n(k/n))$) rise while the $\theta n^{-\alpha}$ part
 of $\varphi_n$ dominates and then saturate: at $n=256,\dots,2048$, Weierstrass $\alpha=2$: $D_{iv}=3.5,4.6,5.5,6.1$; $\alpha=3$:
-$13.8,16.0,17.1,17.9$; the log-type tests saturate below $1.3$. With $\theta=1$ (admissible numerically: Lemma 8 ratio $1.43>1.21$ for
+$13.8,16.0,17.1,17.9$; the log-type tests saturate below $1.3$. (For $\alpha=1$, $\theta=20$ is still pre-asymptotic at $n=2048$,
+since $20/n>\sqrt{x(1-x)/n}$ at $x=\frac12$ for $n<1600$; `out_e2e_r0.txt` shows $D$ growing like $\sqrt n$ there.) With $\theta=1$ (admissible numerically: Lemma 8 ratio $1.43>1.21$ for
 $\alpha=1$, $2.00>1.5$ for $\alpha=2$; outputs `out_e2e_r{0,1}_theta1.txt`) the asymptotic regime is reached earlier:
 $\alpha=2$, $n=256\to4096$: Weierstrass $D_{iv}=6.67,6.76,6.97,7.02,7.06$, $D_{iii}\approx1.52$; $(y-\frac12)^2\log$: $D_{iv}\to1.38$;
 $\alpha=1$, $n=256\to8192$: Weierstrass $D_{iv}=1.74,1.75,2.16,2.15,2.46,2.38$ (two-step increments $0.63,0.42,0.30$, shrinking),

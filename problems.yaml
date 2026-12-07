@@ -3393,7 +3393,7 @@ problems:
   year: 2008
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — answer YES (with the fair-coin condition): Zygmund-class f^{(r)} can be simulated at the rate Δ_n^{r+1} for every integer r ≥ 0'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint); uniform-in-p tails O(n^{−α/2}) in the integer case, not the endpoint envelope Δ_n^α

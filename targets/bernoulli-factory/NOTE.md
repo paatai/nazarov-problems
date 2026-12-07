@@ -7,7 +7,7 @@ audit, blind reconstruction and a novelty check. See §6.
 
 ## 1. Source (verbatim)
 O. Holtz, F. Nazarov, Y. Peres, *New coins from old, smoothly*, Constr. Approx. 33 (2011), no. 3, 331–363; arXiv:0808.1936 (v3,
-Jan 20 2010; TeX read from the arXiv source, kept in /tmp only). Section 7 "Further questions and remarks", Definition 31, Result 33,
+January 2010; TeX read from the arXiv source, kept in /tmp only). Section 7 "Further questions and remarks", Definition 31, Result 33,
 Conjecture 34 (pp. 27–28 of arXiv v3). Theorem numbers below are those of arXiv v3 (one shared counter).
 
 > **Definition 31.** Let $\alpha\in\N$. A function $f$ is said to be in the smoothness class ${C^\alpha}^*[0,1]$ if $f$ is
