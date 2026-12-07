@@ -65,3 +65,36 @@ Burkholder; the start ⟨v⟩_J by (B1)). Numerics (evidence) agree, including o
 same architecture as constructor B's Theorems 1–3 (duality + Sawyer testing for the maximal operator + maximal testing from (B1), (B3), (B5)).
 Hostile audit B pending.
 
+
+## Hostile audit B with literature-novelty duty (2026-12-07)
+
+Curated by Paata Ivanisvili
+
+Audited: `constructor_B.md` as of 2026-12-07 11:51 UTC, with `code_B/`. Full report: `audit_hostile_B.md`; scratch code: `code_auditB/`.
+
+| Item | Verdict | Novelty |
+|---|---|---|
+| Theorem 1 (quadratic $A_p$ = maximal testing, $p>2$) with Lemma 1.2 | VALID | PARTLY KNOWN (routine; [w,v]_{p,p} already has a vector-valued $L^\infty$-testing characterization via Hänninen, arXiv 1404.6933, Thm 1.3) |
+| Theorem 2, Lemma 2.1, Cor. 2.2 (uniform estimate ⇒ two-weight dyadic maximal bound, all $p$) | VALID | NEW AS FAR AS WE CAN TELL (Lemma 2.1 routine) |
+| Theorem 3 = M1 | VALID | NEW AS FAR AS WE CAN TELL |
+| Cor. 3.1 (for $p>2$: (b_p) suffices iff M2) | VALID WITH FIX (wording) | new reduction |
+| Cor. 4.5 ($RH_1^d$/entropy case of M2) | VALID | PARTLY KNOWN (Carleson step = Buckley's inequality; consequence new) |
+| Cor. 4.10 | VALID, but weaker than the trivial $C_{LT}\le(4n)^{r'}C_{MT}$ | trivial |
+| Prop. 7.1 | VALID WITH FIX | routine use of Dubins' inequality |
+| Prop. 7.2 (and the $K_{2/(p-2)}$ endpoint) | VALID | new reduction to (P$_a$) |
+| Refutation of the penalized route (Rem. 4.6) | VALID WITH FIX | new model computation |
+| Prop. 4.1, 4.4, 4.7, Lemmas 4.2, 4.3, 4.8, 4.9 | VALID | new partial results |
+
+Fixes (all minor):
+1. Prop. 7.1: $D_a\le U_a+\mathbf 1[M_0>a]$, not $\mathbf 1[M_0\ge\sqrt2a]$ (it fails when $a<M_0<\sqrt2a$). The additive constant becomes 4, so $A_t\to A_t+1$ ($A_1\le35$). Prop. 7.2 is unchanged up to this constant.
+2. Rem. 4.6: the spine pair vanishes off $S$. Use $(v+\varepsilon,w+\varepsilon)$ with $\varepsilon\le10^{-3}\min(a,b)2^{-m}$; the conclusions are unchanged (checked numerically). The same applies to the first remark after Prop. 4.7.
+3. Cor. 3.1: state the normalization $\mathfrak N\approx_pC_{B1}^{1/p}+C_{B2}^{1/p}+C_{B3}^{1/p'}+C_{B4}^{1/p}+C_{B5}^{1/p'}+C_{LT}^{(p-2)/(2p)}$. This uses the linear form of M1 added by this audit: $[w,v]_{p,p}\lesssim_pC_{B1}^{1/p}+C_{B3}^{1/p'}+C_{B5}^{1/p'}$.
+
+Numerics remark: `code_B/conds.py::testing_max` and `verify_thm.py` skip leaf-level intervals, so the reported $C_{MT}$ values are underestimates. No proof is affected.
+
+Killer duty on (P$_a$), M2, M2′: no counterexample.
+- Concentrated plateaus, including the nested-plateau route to "(LT) fails while (MT) holds", are excluded by (B3).
+- Small jumps lower $C_{LT}$ faster than $C_{B3}$.
+- A self-similar plateau family keeps $K_a/C_{B3}$ bounded.
+- An independent constrained search gives normalized $K_a\le2.8$.
+- The evidence favors (P$_a$) for $a\in[\frac1{p-1},\frac2{p-2})$ and M2. Both remain OPEN.

@@ -19,7 +19,7 @@ The mechanism:
 Feeding Lemma 1 into B's reduction (Props. 4.7, 7.1, 7.2, all re-derived below) proves **M2**. With M1 (B's Theorem 3, VALID) and constructor A's
 Theorem C (VERIFIED) this gives a **positive answer to N004** for every $1<p<\infty$:
 $$\sup_\sigma\|T_\sigma(\cdot\,w)\|_{L^p(w)\to L^p(v)}\ \approx_p\ C_{B1}^{1/p}+C_{B2}^{1/p}+C_{B3}^{1/p'}+C_{B4}^{1/p}+C_{B5}^{1/p'} .$$
-This is the exact $L^p$ analogue of NTV's $p=2$ theorem. It runs **against** the expectation stated in [NTV, §10 and p. 911]; see §5.3 for how the two can be reconciled.
+This is the exact $L^p$ analogue of NTV's $p=2$ theorem. It runs **against** the expectation in [NTV] (arXiv version, §10, item 1). Taken literally, it also contradicts the unproved sentence on p. 911 of the published version; §5.3 discusses this.
 
 | # | Claim | Tag |
 |---|---|---|
@@ -99,7 +99,9 @@ $$\sum_{Q\in\mathcal Q^*(R)}\eta_Q^a\,v(Q)\ \le\ k_{p,a}\,C_{B1}^{\,a-\frac1{p-1
    $$\sum_{Q\in\mathcal Q^*_k}\eta_Q^{1/(p-1)}v(Q)=\sum_{Q\in\mathcal Q^*_k}X_Q^{p'}w(Q)=\int_R\sum_{Q\in\mathcal Q^*_k,\,Q\ni x}X_Q^{p'}\,w(x)\,dx\le\frac2{1-2^{-p'}}\int_R(M_Rv)^{p'}w .$$
 6. **Summation over the classes.** Put $d:=a-\frac1{p-1}>0$. On $\mathcal Q^*_k$, $\eta_Q^a=\eta_Q^d\,\eta_Q^{1/(p-1)}\le(2^{-k}C)^d\eta_Q^{1/(p-1)}$. Summing step 5 over $k\ge0$ gives the factor $\sum_k2^{-kd}=(1-2^{-d})^{-1}$. ∎
 
-**Corollary 2 [proved].** For every $a>\frac1{p-1}$, $K_a\le k_{p,a}\,C^{a-\frac1{p-1}}\,C_{MS}=k_{p,a}\,C^{a}\,\kappa$. With Proposition 2.1 below (or B's Theorem 2 with Lemma 2.1), (P_a) holds under (B1), (B3), (B5) for every $a>\frac1{p-1}$. Since $\frac1{p-1}<\frac2{p-2}$ for all $p>2$, this includes exponents $a<\frac2{p-2}$, as required by B's Prop. 7.2.
+**Corollary 2 [proved].** For every $a>\frac1{p-1}$, $K_a\le k_{p,a}\,C^{a-\frac1{p-1}}\,C_{MS}=k_{p,a}\,C^{a}\,\kappa$. With Proposition 2.1 below (or B's Theorem 2 with Lemma 2.1), this gives
+$$K_a\le\Phi_a:=k_{p,a}\,C_{B1}^{a-\frac1{p-1}}\Big(C_{B1}^{1/p}+p(p-1)C_{B3}^{1/p'}+\tfrac14C_{B5}^{1/p'}\Big)^{p'},$$
+a nondecreasing function of $C_{B1},C_{B3},C_{B5}$. This is constructor B's Missing Lemma (P$_a$) (`constructor_B.md` §7.2: $K_a\le\Phi(p,C_{B1},\dots,C_{B5})$ for some $a<\frac2{p-2}$), for every $a$ in the nonempty window $(\frac1{p-1},\frac2{p-2})$. Note $\frac1{p-1}<\frac2{p-2}$ for all $p>2$.
 
 *Remarks.*
 - Constructor B's endpoint bound at $a=\frac2{p-2}$ came from (MT). By (0.1), $\Lambda^{r'}=X^{p'}\eta^{r'/(p-1)}$, so (MT) is (MS) weighted by $\eta^{r'/(p-1)}$. This weight is exactly what makes $\frac2{p-2}$ appear: (MS) is (MT) without the (B1) slack.

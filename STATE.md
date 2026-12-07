@@ -82,7 +82,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   03:48 PT, unaudited): for d ≥ 3 the exponent 3/2 is sharp in the dyadic formulation (DP26 3×3 weight + its active family; ‖L_𝓘⊗I₃‖ ≥
   N^{3/2}/6, [W]^{dy} ≲ N ⇒ N_d(Q) ≥ 0.0215 Q^{3/2}) — the source's §5 uses dyadic characteristics, so this answers the question negatively
   for d ≥ 3 if verified; d = 2: N₂(Q) ≥ cQ√log Q conditional on DP26 Lemma 10. Blind level 1 for d = 3: VALID; hostile B: VALID WITH
-  FIXES (wording; novelty new as far as we can tell) ⇒ **N031 SOLVED: answer NO for d ≥ 3** (04:25 PT); d = 2 open. Paper to be revised.
+  FIXES (wording; novelty new as far as we can tell) ⇒ **N031 SOLVED: answer NO for d ≥ 3**; d = 2 open. Paper being revised (bc-f502e09d…).
 - schwartz-interpolation (P138-Q1 / N163, Schwartz-convergent interpolation formula for supercritical pairs): constructor A claims YES (01:50 PT; unaudited,
   non-constructive): X = T(𝒮) complemented in E via Vogt–Wagner splitting ((Ω) for X, (DN) for E/X), (DN) from two-level K-closedness
   (Lemma A uniform frame bound over convex weights; Lemma B phase-space cutoff; Lemma 5.1) — would prove the Cassese–Ramos KNS-frame
