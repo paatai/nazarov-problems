@@ -22,3 +22,11 @@ From `blind_statements_A.md` only, own proofs:
   ≥ ½. Literature: A2 follows from Junk–Lacoin 2025 (Theorem 2.1, sharper) provided p* < ∞, which they state without a proof the reconstructor
   could find; the tube argument supplies one.
 
+## Blind reconstruction B, level 1 (bc-481a60ee…, `blind_reconstruction_B.md`), finished 2026-12-07 09:29 PT — recorded by the coordinator
+From `blind_statements_B.md` only, own proofs. **B1 (Theorem B) VALID, B2 (Theorem D) VALID.** Common core: Talagrand's inequality for the convex
+function ln Z̃ with the bad sublevel set as reference set; the gradient measured on a good set from Paley–Zygmund; variance proxy E[N(1+λ)^N] (N =
+collisions of two independent copies), bounded by E[N] via a binomial expansion under λα_d < 1. B1: worst-case spreading to a uniform point within
+distance r ≍ u (cost ≍ u), then free walk; proxy ≍ r^{2−d} ⇒ exp(−cu^d). B2: the same spreading, then a small random drift η(1 + s/r)^{−θ},
+θ ∈ (½, 1 − 1/d), mixed over directions; its cost (≍ u) paid by a change of measure on paths with likelihood ratio bounded forever; proxy ≍ r^{1−d}
+⇒ exp(−cu^{1+d}) uniformly in N. Monte Carlo agrees (evidence).
+

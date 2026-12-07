@@ -145,8 +145,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   bound uses the unrefereed preprint). Hostile (bc-b286eed6…), blind A (Steiner pairs; bc-eaf5ff6b…): running.
 - polymer-tails (P131-Q3 / N216, tails of Φ = −ln Z^∞ and moment growth in weak disorder): constructor A (09:05 PT; unaudited): right tail
   −ln Q(Φ > u) ≍ u^{1+d} (the HKLN exponent) for ξ ∈ [a,b], α_dλ < 1 (Thm A lower bound, any β; Thm D upper bound via drifted
-  paths, collision lemmas, Talagrand); left tail and moments: (L), (M) false (known sharper, Junk–Lacoin 2025). Blind A (09:19 PT): Thm A, Prop. C VALID.
-  Hostile (bc-2b772682…), blind B (Thms B, D; bc-481a60ee…): running.
+  paths, collision lemmas, Talagrand); left tail and moments: (L), (M) false (known sharper, Junk–Lacoin 2025). Blind A: Thm A, Prop. C VALID. Blind B (09:29 PT): Thms B, D VALID (own
+  drift construction). Hostile (bc-2b772682…): running.
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)
