@@ -1,6 +1,6 @@
 # AUDIT_paper_1 — paper/lattice-lebesgue (paper auditor 1 of 2)
 
-**Status (2026-12-07 16:30 UTC): DONE — verdict PASS WITH MINOR REVISIONS (required changes R1–R4, optional O1–O8).**
+**Status (2026-12-07 16:13 UTC): DONE — verdict PASS WITH MINOR REVISIONS (required changes R1–R4, optional O1–O8).**
 
 Paper audited: `paper/lattice-lebesgue/main.tex` / `main.pdf` (15 pp.), as committed at the start of this audit.
 
@@ -89,7 +89,7 @@ Step 4: X ≥ (2/s₀)^γ ≥ 2/s₀ ⇒ s₀λ ≥ 4 ⇒ I ≥ s₀λ/2; I/i_* 
 | F1 explicit λ₀ | Thm 1.5 statement; Step 4 of its proof | yes |
 | F2 open segments | Def. 1.4 ("may be open, closed or half-open"); Lemma 2.7(b) | yes |
 | F3 sector at the boundary point from the chart, constants | proof of Cor. 1.6(b) with Def. 5.3; κ, s₀ recorded (via Lemma 5.2, different from F3's constants — checked under item 7) | yes |
-| F4 class of polygons; NP's larger class | Cor. 1.6(c); sentence after Cor. 1.6 | yes |
+| F4 class of polygons; NP's larger class | Cor. 1.6(c); sentence after Cor. 1.6 | yes ("larger" is not literally right, see O6) |
 | F5 + blind B (C4.1): (H) in every direction only for (a)–(c), for (d) only in ξ | Cor. 1.6 header; sentence after Cor. 1.6; Rem. 5.4(c) | yes (wording of the sentence after Cor. 1.6, see R2) |
 | F6 hyperplanes without lattice points | proof of Lemma 6.1 | yes |
 | F7(i) closure of W_O meets ∂D only at the tips, not in W_O | Lemma 7.1(b) | yes |
@@ -114,7 +114,8 @@ Cor. 1.6(a), (d) = Cor. 4.1(a), (d); Thm 1.7 = Thm 4′. They depart from the ve
 2.49 → 3.75, 1.72 → 2.31 and 1.30–1.49; 0.248 and 0.251). Checking every entry of Table 1 against the unrounded values
 (`code_audit1/table_check.py`, output `code_audit1/table_check.txt`) finds **two entries not correctly rounded** (double
 rounding from three decimals): N = 16, H(W_O) = 6.28469 is printed as 6.29; N = 384, H(linear) = 16.00457 is printed as 16.01.
-See R3. Nothing else in §8 depends on these two digits.
+See R3. The text of §8 uses the unrounded values and is right; only the two printed digits are wrong (with 6.29 a reader
+computes an increment of 1.29 for H(W_O) from N = 16 to 32, against the text's "between 1.30 and 1.49").
 
 ## Duty 3 — Wording versus status
 
@@ -140,24 +141,6 @@ Read against STATUS.md ("VERIFIED partial; the conjecture remains open in every 
   direction, which is false for many sets of class (d) (a closed disc is in class (d) for every ξ). What the paper proves, and what
   Rem. 5.4(c) shows, is that (H) is asserted only in the direction ξ and may fail in others. See R2. The abstract lists polygons
   among the applications without saying that this case is known; §1.5 does say it (O7).
-
-## Duty 5 — Build and writing rules
-
-- **Build.** `main.tex` copied alone to `/tmp/llp_audit1/build/` (no other input files are needed); three `pdflatex` passes
-  (pdfTeX 1.40.25, TeX Live 2023), all with exit code 0. The final log has no warnings (the only match for "warning" is the
-  package name `infwarerr`), no undefined references or citations, no overfull or underfull boxes; the "Label(s) may have changed"
-  warning of pass 2 is gone in pass 3.
-- **Committed PDF matches the source.** Both are 15 pages and 475 801 bytes; `pdftotext -layout` outputs are identical; the two
-  files differ in 72 bytes, all inside the CreationDate/ModDate strings and the document /ID derived from them.
-- **Metadata and author line.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; `pdfinfo`: Author "Curated by Paata
-  Ivanisvili", Creator and Producer empty, no pdfTeX banner in the file (`\pdfsuppressptexinfo=-1`). No affiliation or e-mail.
-- **Last line before the bibliography** (source and PDF): the required acknowledgment sentence, character for character as
-  prescribed in the audit task (unnumbered Acknowledgments; not repeated here because of the naming rule of `ROLES.md`).
-- **Names.** Searched `main.tex` and the PDF text for company, lab, product, model and agent names (and for software names such as
-  Python or NumPy): the only occurrence is the required acknowledgment line.
-- **Hygiene.** The paper directory has no auxiliary files. My own files: `AUDIT_paper_1.md`, `code_audit1/` (two files, 12 KB,
-  single-threaded). The `__pycache__` that my first import of `code/example_o.py` created in `code/` was removed at once, and the
-  check script now disables bytecode writing; `code/` is as committed. Sources are in `/tmp/llp_audit1/src/` only.
 
 ## Duty 4 — Citations and quotations
 
@@ -185,9 +168,25 @@ from arXiv, Travaglini 1993 from the Polish digital mathematics library. Nazarov
 | [Gr, Definition 1.2.1.1] | book not obtained; the definition in §5 agrees with the standard one (Ω ∩ V = {y_n < φ(y′)} in a cube V) | not re-read |
 | [Pe] | general mention only | — |
 | DOIs | all eight resolve (Crossref) to the cited works, with matching authors, journal, volume, issue and pages | correct |
+| [NP95] bibliographic data (no DOI) | the bibliography of Kolomoitsev–Liflyand, arXiv:2004.12236, ref. [14], gives Algebra i Analiz 7 (1995), 214–238, and St. Petersburg Math. J. 7, 663–680, with year 1995 for the translation; the paper has 1996 | volume and pages agree; the translation year is not resolved (immaterial) |
 
 ## Duty 5 — Build and writing rules
-(pending)
+
+- **Build.** `main.tex` copied alone to `/tmp/llp_audit1/build/` (no other input files are needed); three `pdflatex` passes
+  (pdfTeX 1.40.25, TeX Live 2023), all with exit code 0. The final log has no warnings (the only match for "warning" is the
+  package name `infwarerr`), no undefined references or citations, no overfull or underfull boxes; the "Label(s) may have changed"
+  warning of pass 2 is gone in pass 3.
+- **Committed PDF matches the source.** Both are 15 pages and 475 801 bytes; `pdftotext -layout` outputs are identical; the two
+  files differ in 72 bytes, all inside the CreationDate/ModDate strings and the document /ID derived from them.
+- **Metadata and author line.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; `pdfinfo`: Author "Curated by Paata
+  Ivanisvili", Creator and Producer empty, no pdfTeX banner in the file (`\pdfsuppressptexinfo=-1`). No affiliation or e-mail.
+- **Last line before the bibliography** (source and PDF): the required acknowledgment sentence, character for character as
+  prescribed in the audit task (unnumbered Acknowledgments; not repeated here because of the naming rule of `ROLES.md`).
+- **Names.** Searched `main.tex` and the PDF text for company, lab, product, model and agent names (and for software names such as
+  Python or NumPy): the only occurrence is the required acknowledgment line.
+- **Hygiene.** The paper directory has no auxiliary files. My own files: `AUDIT_paper_1.md`, `code_audit1/` (two files, 12 KB,
+  single-threaded). The `__pycache__` that my first import of `code/example_o.py` created in `code/` was removed at once, and the
+  check script now disables bytecode writing; `code/` is as committed. Sources are in `/tmp/llp_audit1/src/` only.
 
 ## Verdict
 

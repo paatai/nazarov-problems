@@ -35,7 +35,9 @@ Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci
 826--839, DOI 10.1007/s10958-008-9100-9; no arXiv version. Location: \S1 (Introduction), pp.~54--55 of the Zapiski
 version, the sentence after (1.3) \cite{BN07}.\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result for precisely defined classes of
+derivations --- no derivation that averages instances of the dimension-free inequality gives the sharp one; the question remains open for
+other kinds of derivations; see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -110,9 +112,32 @@ proved. According to the openness check, no later paper discusses such a derivat
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+Fix $\delta\in(0,1)$. Write (LC) for $\mu(A)\ge\mu(A_\delta)^\delta$ (log-concave $\mu$) and $(K_\kappa)$ for $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$
+($\kappa$-concave $\mu$); the sharp dimensional inequality is $(K_{1/n})$ for normalized volume on a convex body in $\R^n$.
+\begin{itemize}
+\item[(i)] \emph{Liftings.} Applying (LC) to $\tilde K\cap P^{-1}(A)$, for a convex $\tilde K\subset\R^{n+m}$ projecting onto $K$, is the same as applying it to the
+marginal of the lifted measure (the lifting identity is known \cite{BM16}); hence the sharp inequality in all dimensions is equivalent to $(K_{1/N})$
+for all $1/N$-concave measures, and liftings never change $\kappa$.
+\item[(ii)] \emph{A Jensen barrier.} Every derivation that averages instances of (LC) over log-concave pieces of $\mu$ (mixtures of liftings,
+restrictions to convex sub-bodies, changes of log-concave measure) gives at most $\mu(A)\ge\mu(A_\delta)^\delta$; so no such derivation yields $(K_\kappa)$
+for any $\kappa>0$, in particular not the sharp dimensional inequality. The proof is one application of Jensen's inequality; the content is the
+precise list of what the argument excludes.
+\item[(iii)] For $\kappa<0$ the gamma mixture $V^{-(m+1)}=\Gamma(m+1)^{-1}\int_0^\infty s^me^{-sV}\,ds$, $m=-1/\kappa$, is lossless at the extremal model,
+but the natural mixture lemma that would turn it into a derivation of $(K_\kappa)$ from (LC) is false: for $m=1$, $V(x)=1+|x|$, $\delta=\frac12$ the
+two sides are $\sqrt2(\pi+2)/8<10/11$. A monotone variant also fails in a high-precision numerical example.
+\end{itemize}
+\noindent\emph{Still open:} derivations outside these classes --- with a parameter depending on the data, applications of (LC) to sets other than
+liftings of $A$, or nonlinear combinations of its instances, which is what the Brunn--Minkowski argument uses --- and the case $\kappa<0$.
+\end{quote}
+
+Audit record: \texttt{targets/dilation-lifting/AUDIT.md}.
 
 \begin{thebibliography}{NSV02}
+\bibitem[BM16]{BM16} S.~G.~Bobkov, J.~Melbourne, \emph{Hyperbolic measures on infinite dimensional spaces}, Probab.\ Surv.\ \textbf{13} (2016),
+57--88, Lemma~A.3.
 \bibitem[BN07]{BN07} S.~G.~Bobkov, F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of
 convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci. (N.Y.) \textbf{152}
 (2008), no.~6, 826--839, DOI 10.1007/s10958-008-9100-9.

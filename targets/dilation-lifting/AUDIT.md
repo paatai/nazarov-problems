@@ -25,3 +25,24 @@ From `blind_statements.md` only, own proofs:
 - C4 (A4) VALID: exponential components, π = Gamma(m, 1), Laplace transform (1 + a/m)^{−m}.
 - C5 (A5) VALID: G = 5/6 and ∫₀¹ √(1 − t²/2) dt = √2(π+2)/8 ≈ 0.90891 < 10/11.
 
+## Hostile audit (all claims + formalization + literature; bc-197a9444…, `audit_hostile.md`), finished 2026-12-07 08:14 PT — recorded by the coordinator
+**Fatal error: Lemma M′ (A6) is false**, also in case (b) of Theorem 5.1, the only place where it is used: m = 1, K = (−∞, 10), V = 1 − x (x ≤ 0),
+1 + 0.01x (0 ≤ x < 10), b = δ = 0.01: LHS = 0.99883250946715…, RHS = 0.99888901344171… (relative defects up to 22% in this family). Hence
+Theorem 5.1 (A7) is an implication from a false hypothesis; Q2 (κ < 0) is open again.
+Verdicts: A1, A4, A5, A9 VALID. VALID WITH FIXES: A2 (add μ(A_δ) > 0; handle point masses), A3 (one citation), A8 (cite [DT] = paper/
+dilation-transport Prop. 8.2, not 8.3; it covers monotone C² maps only). Formalization: fair as a first cut, but the κ > 0 negatives follow
+from the class definitions by one Jensen step (Push needs only that step); the classes exclude what the Brunn–Minkowski argument uses (a
+data-dependent parameter, other sets, nonlinear combination); so Q1 is answered only for these narrow classes and Q3 only partly.
+Literature: A1 known (Bobkov–Melbourne, Probab. Surveys 13 (2016) 57–88, Lemma A.3; NSV 2002 Claim; [DT] Prop. 8.1); A2 and A4 partly known
+(Borell's marginals; the κ < 0 model as a gamma mixture of exponentials); the Jensen barrier (A3) and A5 new as far as we can tell; no
+derivation of a κ ≠ 0 dilation inequality from κ = 0 found.
+
+## Coordinator's conclusion (2026-12-07 08:14 PT)
+- **N104 VERIFIED partial, modest (hostile + blind):** A1 (lifting exactness; known), A2 (reduction to 1/N-concave marginals; partly known),
+  A3 (Jensen barrier: no linear derivation in (Lin) gives (K_κ), κ > 0, in particular not (1.3); near-definitional but precise; new AFAWCT;
+  correction 0 < |A_δ| < |K| at extremal configurations), A4 (gamma mixture lossless at the model; partly known), A5 (naive mixture lemma
+  false; new). A8 with fixes (hostile only).
+- WITHDRAWN: A6 (Lemma M′) — false (hostile's high-precision counterexample); A7 void. The failure of Lemma M′ is recorded as a numerical
+  finding, not a verified theorem.
+- Open: derivations outside the narrow classes (data-dependent parameters, other sets, nonlinear combination); κ < 0.
+
