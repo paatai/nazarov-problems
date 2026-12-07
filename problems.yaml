@@ -3156,6 +3156,8 @@ problems:
     url: https://arxiv.org/abs/2503.15733
     locator: Thm 1.3; Thm 1.2; Cor. 4.2
   target: schwartz-interpolation
+  recorded: 2026-12-07 03:10 PT
+  recorded_commit: ff6f4b4
 - id: N164
   slug: global-regularity-or-blow-up-for-supercritical-d
   title: Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$)
