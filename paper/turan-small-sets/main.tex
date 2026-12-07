@@ -362,6 +362,215 @@ For every $k\ge1$ and $f\in\cE_k$, $\sup_I|f|\le\frac{\pi k}2\|f\|_{L^2(I)}$.
 
 This is \cite[Theorem~2.1.3]{Er} (Theorem~2.3 in the preprint version); its proof applies Denisov's endpoint inequality $|f(0)|\le\frac{\pi k}2\|f\|_{L^2[0,1]}$ \cite{De} to $f$ restricted to $[0,y]$ and to $[y,1]$. Interior Nikolskii inequalities, which hold only on subintervals at positive distance from the endpoints, would not suffice for Proposition~E.
 
+\section{The local Remez-type bound and Theorem A}\label{sec:A}
+
+\begin{theorem}\label{thm:T1}
+Let $n\ge2$, $P\in\cE_n$ with spread $\Lambda$, $m=n-1$, and let $E\subset I$ be measurable with $|E|\le x$. Let $h\in(x,1]$ and $\theta\in(0,\frac12]$. Then
+\[
+\sup_I|P|\le\exp\Bigl\{\Bigl(m+\frac{\Lambda h}{2\pi\theta}\Bigr)L\Bigl(\frac xh\Bigr)+6.32\,\theta m+1.17\,\Lambda h\Bigr\}\sup_{I\setminus E}|P|.
+\]
+\end{theorem}
+
+\begin{proof}
+If $n(P)\le1$, then $|P|$ is constant; let $n(P)\ge2$, so that $m\ge n(P)-1$. Let $t^*\in I$ with $|P(t^*)|=\sup_I|P|$, and let $K\subset I$ be a compact interval of length $h$ that contains $t^*$; let $a$ be its centre. Put $W=h/(2\theta)\ge h$ and factor $P(a+z)=G(z)Q(z)$, $G=Ce^{\beta z}R$, by Lemma~\ref{lem:F}. For real $z$, $\log|G(z)|=\log|C|+z\re\beta+\log|R(z)|$. Since $|P(t^*)|\le\sup_K|G(\cdot-a)|\sup_K|Q(\cdot-a)|$ and $\sup_{K\setminus E}|P|\ge\inf_K|G(\cdot-a)|\sup_{K\setminus E}|Q(\cdot-a)|$,
+\begin{equation}\label{eq:split}
+\frac{\sup_I|P|}{\sup_{K\setminus E}|P|}\le\frac{\sup_K|Q(\cdot-a)|}{\sup_{K\setminus E}|Q(\cdot-a)|}\exp\Bigl\{h|\re\beta|+\osc_{[-h/2,h/2]}\log|R|\Bigr\}.
+\end{equation}
+Since $|K\setminus E|\ge h-x=(1-x/h)|K|$, Lemma~\ref{lem:remez} and Lemma~\ref{lem:F}(i) bound the first factor by $e^{NL(x/h)}$ with $N\le m+\Lambda W/\pi=m+\Lambda h/(2\pi\theta)$. By Lemma~\ref{lem:F}(iii) with $W'=h/2=\theta W$ and by Lemma~\ref{lem:F}(ii),
+\[
+\osc_{[-h/2,h/2]}\log|R|\le\frac{\Sigma_W}{1-\theta}\int_{-h/2}^{h/2}|z|\dd z=\frac{h^2\Sigma_W}{4(1-\theta)}\le\frac{\theta^2m+\theta\Lambda h/\pi}{1-\theta}\le\theta m+\frac{\Lambda h}\pi,
+\]
+because $\theta\le\frac12$. By Lemma~\ref{lem:F}(iv), with $a_1=\theta m$ and $b_1=\Lambda h$,
+\[
+h^2|\re\beta|^2\le h^2\pi\Bigl(2m+\frac{\Lambda h}{2\pi\theta}\Bigr)\Bigl(\frac{4\theta^2m}{h^2}+\frac{4\theta\Lambda}{\pi h}\Bigr)=4\Bigl(2\pi a_1+\frac{b_1}2\Bigr)\Bigl(a_1+\frac{b_1}\pi\Bigr),
+\]
+and $\sqrt{ab}\le\frac12(ta+b/t)$ with $t=1/\sqrt\pi$ gives $h|\re\beta|\le3\sqrt\pi\,\theta m+\frac3{2\sqrt\pi}\Lambda h$. Since $3\sqrt\pi+1<6.32$ and $\frac3{2\sqrt\pi}+\frac1\pi<1.17$, and $\sup_{K\setminus E}|P|\le\sup_{I\setminus E}|P|$, the theorem follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A]
+We may assume $\Lambda>0$. Apply Theorem~\ref{thm:T1} with $h=x/u^2$ and $\theta=0.26u$. Since $x\le u^2\le\frac14$, we have $h\in[4x,1]\subset(x,1]$, and $\theta\le0.13$. By~\eqref{eq:L83}, $L(x/h)=L(u^2)\le\frac83u$. Since $\Lambda x\le(n-1)u^3=mu^3$, we have $\Lambda h\le mu$ and $\Lambda h/(2\pi\theta)\le m/(0.52\pi)$. Hence the exponent in Theorem~\ref{thm:T1} is at most
+\[
+mu\Bigl[\tfrac83\Bigl(1+\frac1{0.52\pi}\Bigr)+6.32\cdot0.26+1.17\Bigr]<7.12\,mu.\qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:A}
+\begin{enumerate}
+\item[(a)] For every $K>0$, Problem~Q holds on $\{(P,E):\Lambda(P)\le K(n(P)-1)\}$ with $x_0=\min\{\frac14,\frac1{8K}\}$, $B(x)=7.2\max\{\sqrt x,(Kx)^{1/3}\}$ and $\eps_n=0$.
+\item[(b)] Let $\varphi(n)=o(n)$. If $n\ge2$, $P\in\cE_n$, $|E|\le\frac14$ and $\Lambda(P)|E|\le\varphi(n)$, then $\sup_I|P|\le e^{7.2\sqrt{|E|}(n-1)+\eps_n}\sup_{I\setminus E}|P|$, where $\eps_n=7.2\varphi(n)^{1/3}n^{2/3}$ if $\varphi(n)\le\frac{n-1}8$ and $\eps_n=(n-1)\log\frac{4A_N}3$ otherwise. In particular $\eps_n=o(n)$.
+\item[(c)] Let $c>0$. If $|E|<\min\{\frac14,(c/7.2)^2\}$ and $\sup_I|P|>e^{c(n-1)}\sup_{I\setminus E}|P|$ for some $P\in\cE_n$, $n\ge2$, then $\Lambda(P)|E|\ge\min\{\frac18,(c/7.2)^3\}(n-1)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) If $|E|=x<x_0$ and $\Lambda\le K(n-1)$, then $u\le\max\{\sqrt x,(Kx)^{1/3}\}\le\frac12$, and Theorem~A gives the claim, since $7.2u(n-1)\le B(x)n$. (b) If $\varphi(n)\le\frac{n-1}8$, then $u\le\max\{\sqrt{|E|},(\varphi(n)/(n-1))^{1/3}\}\le\frac12$ and $7.2u(n-1)\le7.2\sqrt{|E|}(n-1)+7.2\varphi(n)^{1/3}(n-1)^{2/3}$. Otherwise apply Lemma~\ref{lem:NT} with $F=I\setminus E$, $|F|\ge\frac34$; this case occurs only for finitely many $n$. (c) Otherwise $\sqrt{|E|}<\min\{\frac12,c/7.2\}$ and $(\Lambda|E|/(n-1))^{1/3}<\min\{\frac12,c/7.2\}$, and Theorem~A with $x=|E|$ gives $\sup_I|P|\le e^{c(n-1)}\sup_{I\setminus E}|P|$.
+\end{proof}
+
+\begin{remark}[local form]\label{rem:window}
+The proof of Theorem~\ref{thm:T1} uses $t^*$ only through $\sup_K|P|=\sup_I|P|$, and $E$ only through $|E\cap K|$. Consequently: \emph{if $c>0$ and $\sup_I|P|>e^{c(n-1)}\sup_{I\setminus E}|P|$ for some $P\in\cE_n$, $n\ge2$, then every compact interval $K\subset I$ that contains a maximum point of $|P|$ and satisfies $\Lambda(P)|K|\le n-1$ has $|E\cap K|\ge\min\{\frac18,(c/7.2)^3\}|K|$.} Indeed, let $K=[a,a+|K|]$, $P_K(\tau)=P(a+|K|\tau)$ and $E_K=\{\tau\in I:a+|K|\tau\in E\}$, so that $\Lambda(P_K)=\Lambda(P)|K|\le n-1$ and $|E_K|=|E\cap K|/|K|=:x_K$. Then $\sup_I|P_K|=\sup_I|P|$ and $\sup_{I\setminus E_K}|P_K|\le\sup_{I\setminus E}|P|$, so the ratio for $(P_K,E_K)$ exceeds $e^{c(n-1)}$. If $x_K<\min\{\frac18,(c/7.2)^3\}$, Theorem~A applied to $(P_K,E_K)$ with $x=x_K$ and $u\le\max\{\sqrt{x_K},x_K^{1/3}\}=x_K^{1/3}<\min\{\frac12,\frac c{7.2}\}$ gives a contradiction (if $x_K=0$ the ratio is $1$). Thus a counterexample to Problem~Q must have exceptional sets of density bounded below in every window of length $\min\{1,(n-1)/\Lambda(P)\}$ around a maximum point.
+\end{remark}
+
+The constant $7.2$ is not optimal. Centring the window at the maximum point and choosing the parameters differently gives the following.
+
+\begin{proposition}\label{prop:594}
+Under the hypotheses of Theorem~A, $\sup_I|P|\le e^{5.94\,u\,(n-1)}\sup_{I\setminus E}|P|$.
+\end{proposition}
+
+\begin{proof}
+Let $m=n-1$; we may assume $\Lambda>0$, and we put $k=\Lambda/m$, so that $kx\le u^3$. Let $\sigma=1.1$, $\omega=2$, $\delta=x/(\sigma u^2)$ and $W=\omega/k$. Then $\delta\le1$ (since $\sigma u^2\ge x$), $\delta>x$ (since $\sigma u^2<1$), and $k\delta\le u/\sigma<\omega$, i.e.\ $\delta<W$. Let $t_0\in I$ with $|P(t_0)|=\sup_I|P|$, and let $J=[t_0-\delta,t_0+\delta]\cap I$, so that $|J|\ge\delta$ and $|J\setminus E|\ge(1-x/\delta)|J|$. Factor $P(t_0+z)=G(z)Q(z)$, $G=Ce^{\beta z}R$, by Lemma~\ref{lem:F} with this $W$. Since $R(0)=1$, for $|z|\le\delta$ we have $\log|G(0)|-\log|G(z)|\le\delta|\re\beta|+\int_0^\delta\frac{s\Sigma_W}{1-s/W}\dd s$, by Lemma~\ref{lem:F}(iii). Arguing as in~\eqref{eq:split}, but comparing with the value at the centre only,
+\[
+\log\frac{\sup_I|P|}{\sup_{I\setminus E}|P|}\le\Bigl(m+\frac{\Lambda W}\pi\Bigr)L\Bigl(\frac x\delta\Bigr)+\delta|\re\beta|+\frac{\delta^2\Sigma_W}{2(1-\delta/W)},
+\qquad
+|\re\beta|\le\Bigl((2\pi m+\Lambda W)\Bigl(\frac m{W^2}+\frac{2\Lambda}{\pi W}\Bigr)\Bigr)^{1/2}.
+\]
+Here $\Lambda W=m\omega$ and $\frac m{W^2}+\frac{2\Lambda}{\pi W}=mk^2h_\omega$ with $h_\omega=\frac1{\omega^2}+\frac2{\pi\omega}$, so $|\re\beta|\le mkg$ with $g^2=(2\pi+\omega)h_\omega=\frac{2\pi}{\omega^2}+\frac5\omega+\frac2\pi$. Using $kx\le u^3$, $\delta|\re\beta|\le mgu/\sigma$ and $\delta^2\Sigma_W\le mh_\omega u^2/\sigma^2$, while $\delta/W\le u/(\sigma\omega)$. Therefore the logarithm of the ratio is at most $m\Psi(u)$, where
+\[
+\Psi(u)=\Bigl(1+\frac\omega\pi\Bigr)L(\sigma u^2)+\frac g\sigma u+\frac{h_\omega}{2\sigma^2}\cdot\frac{u^2}{1-u/(\sigma\omega)}.
+\]
+Each term of $\Psi(u)/u$ is nondecreasing in $u$ (for the first, $L(\sigma u^2)/u=2\artanh(\sqrt\sigma u)/u$), so $\Psi(u)\le2\Psi(\frac12)u$ for $u\le\frac12$, and interval arithmetic gives $2\Psi(\frac12)\in[5.93701,5.93702]$.
+\end{proof}
+
+Optimizing $\sigma$ and $\omega$ for small $u$, the same argument gives constants close to $5.35$ as $u\to0$ (a floating-point computation, recorded in \texttt{code/constants.txt}).
+
+\section{The polynomial-like regime: proof of Theorem B}\label{sec:B}
+
+\begin{proof}[Proof of Theorem~B]
+\emph{Upper bound.} Let $P\in\cE_n$ with $\Lambda=\Lambda(P)\le\kappa(n-1)$ and $|E|\le x$. Theorem~\ref{thm:T1} with $h=1$ and $\theta=\sqrt\kappa\le\frac12$ gives the exponent
+\[
+\Bigl(m+\frac{\Lambda}{2\pi\sqrt\kappa}\Bigr)L(x)+6.32\sqrt\kappa\,m+1.17\Lambda\le m\Bigl[\Bigl(1+\frac{\sqrt\kappa}{2\pi}\Bigr)L(x)+6.32\sqrt\kappa+1.17\kappa\Bigr],\qquad m=n-1.
+\]
+
+\emph{Lower bound.} Let $Q(t)=T_{n-1}(\frac{2t}{1-x}-1)$ and $E=(1-x,1]$. Then $|Q|\le1$ on $I\setminus E=[0,1-x]$ and $Q(1)=T_{n-1}(\frac{1+x}{1-x})$. By Lemma~\ref{lem:poly}, $P_\eps=Q(u_\eps)\in\cE_n$ has $\Lambda(P_\eps)\le(n-1)\eps\le\kappa(n-1)$ for $\eps\le\kappa$, and $P_\eps\to Q$ uniformly on $I$. Hence $M_n(x;\kappa)\ge T_{n-1}(\frac{1+x}{1-x})$. Since $\frac{1+x}{1-x}=\cosh L(x)$ by~\eqref{eq:L}, $T_{n-1}(\frac{1+x}{1-x})=\cosh((n-1)L(x))\ge\frac12\rho_x^{n-1}$.
+
+The two bounds give $L(x)\le\liminf_n\frac1n\log M_n(x;\kappa)\le\limsup_n\frac1n\log M_n(x;\kappa)\le(1+\frac{\sqrt\kappa}{2\pi})L(x)+6.32\sqrt\kappa+1.17\kappa$, and the right-hand side tends to $L(x)$ as $\kappa\to0$.
+\end{proof}
+
+\begin{remark}\label{rem:B}
+(a) If Problem~Q holds with some $B$, then the pairs $(P_\eps,E)$ above, with $|E|=x$, give $(n-1)L(x)-\log2\le B(x)n+\eps_n$ for all $n$, hence $B(x)\ge L(x)$; this is~\eqref{eq:lowerB}.
+(b) The extremal configuration found is an interval at the end of $I$. For two intervals $J\subset I$ with $|I|=r|J|$ and $\Lambda|I|\le\kappa(n-1)$, the sharp growth rate as $\kappa\to0$ is $\rho(r)=(\sqrt r+\sqrt{r-1})^2$ \cite[Theorem~A$'$]{Iv}. For $r=\frac1{1-x}$ one has $\rho(r)=\frac{(1+\sqrt x)^2}{1-x}=\rho_x$, so in this regime a measurable exceptional set is asymptotically no worse than an interval of the same measure at the end of $I$.
+\end{remark}
+
+\section{Reformulations}\label{sec:E}
+
+\begin{proof}[Proof of Lemma~\ref{lem:beta}]
+If Problem~Q holds with $x_0$, $B$ and $\eps_n$, then for $0<x<x_0$ every pair with $0<|E|\le x$ has ratio at most $e^{B^*(x)n+\eps_n}$, where $B^*(x)=\sup_{0<y\le x}B(y)$, and pairs with $|E|=0$ have ratio $1$. Hence $\beta(x)\le B^*(x)\to0$.
+
+Conversely, let $\beta(x)\to0$. The function $\beta$ is nondecreasing, because $M_n$ is. Let $x_j=2^{-j}$. For each $j\ge2$ choose $n_j$ such that $\frac1n\log M_n(x_j)\le\beta(x_j)+2^{-j}$ for all $n\ge n_j$, with $n_2<n_3<\cdots$. For $n\ge n_2$ let $J(n)=\max\{j\ge2:n_j\le n\}$; then $J(n)\to\infty$. Let $x_0=\frac14$, $B(y)=\beta(2y)+2y$ for $0<y<x_0$, and $\eps_n=(\beta(2^{-J(n)})+2^{-J(n)})n$ for $n\ge n_2$ and $\eps_n=\log M_n(\frac14)$ for $n<n_2$; then $B(0+)=0$ and $\eps_n=o(n)$. Let $P\in\cE_n$ and $0<|E|=y<\frac14$, and let $n\ge n_2$. If $y\ge2^{-J(n)}$, let $j\ge2$ with $2^{-j-1}<y\le2^{-j}$; then $j\le J(n)$, so $n\ge n_j$, and the ratio is at most $M_n(x_j)\le e^{(\beta(x_j)+x_j)n}\le e^{B(y)n}$, since $x_j<2y$. If $y<2^{-J(n)}$, the ratio is at most $M_n(2^{-J(n)})\le e^{\eps_n}$. For $n<n_2$ the ratio is at most $M_n(\frac14)=e^{\eps_n}$. In all cases the ratio is at most $e^{B(y)n+\eps_n}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~E]
+(a) By Lemma~\ref{lem:nik} and the hypothesis, for $0<|E|<x_0$,
+\[
+\sup_I|P|\le\frac{\pi n}2\|P\|_{L^2(I)}\le\frac{\pi n}2e^{\varphi(|E|)n+\eta_n}\|P\|_{L^2(I\setminus E)}\le\frac{\pi n}2e^{\varphi(|E|)n+\eta_n}\sup_{I\setminus E}|P|.
+\]
+
+(b) \emph{Step 1.} Let $0<x<\frac{x_0}2$, $P\in\cE_n\setminus\{0\}$ with $\sup_I|P|=1$, and $|F|\le x$. We show that
+\begin{equation}\label{eq:Eb1}
+\int_{I\setminus F}|P|^2\ge x\,e^{-2B^*(2x)n-2\eps_n}\int_I|P|^2.
+\end{equation}
+Let $\mu=\int_{I\setminus F}|P|^2$ and $\lambda=\mu/x$. If $\lambda\ge1$, then $\mu\ge x\ge x\int_I|P|^2$. Let $\lambda<1$ and $G=\{t\in I\setminus F:|P(t)|^2\ge\lambda\}$. By Chebyshev's inequality $|G|\le\mu/\lambda=x$, so $E=F\cup G$ has $|E|\le2x<x_0$, and $|P|^2<\lambda$ on $I\setminus E$. If $|E|=0$, then $1=\sup_{I\setminus E}|P|^2\le\lambda$, which is excluded. Otherwise~\eqref{eq:Q} gives $1\le e^{2B(|E|)n+2\eps_n}\lambda\le e^{2B^*(2x)n+2\eps_n}\lambda$, and $\mu=\lambda x$ gives~\eqref{eq:Eb1}.
+
+\emph{Step 2.} We remove the factor $x$. Let $n_0$ be such that $2e^{-\sqrt n}<x_0$ for $n\ge n_0$. For $n\ge n_0$ let $x'=\max\{x,e^{-\sqrt n}\}<\frac{x_0}2$. Since $|F|\le x'$, \eqref{eq:Eb1} with $x'$ and $B^*(2x')\le B^*(2x)+B^*(2e^{-\sqrt n})$ give the claim with $2\eta'_n=\sqrt n+2nB^*(2e^{-\sqrt n})+2\eps_n$, which is $o(n)$. For the finitely many $n<n_0$ we use Lemma~\ref{lem:NT}: the set $S=\{t\in I:|P(t)|\ge(8A_N)^{-(n-1)}\sup_I|P|\}$ satisfies $|I\setminus S|\le\frac18$, since otherwise Lemma~\ref{lem:NT} with $F=I\setminus S$ would give $\sup_I|P|<\sup_I|P|$ (for $n\ge2$; for $n=1$, $S=I$). As $|F|\le x<\frac12$, we get $|S\setminus F|\ge\frac38$ and $\int_{I\setminus F}|P|^2\ge\frac38(8A_N)^{-2(n-1)}\int_I|P|^2$; so the claim holds with $2\eta_n'=2(n-1)\log(8A_N)+\log\frac83$ for these $n$.
+\end{proof}
+
+\begin{remark}\label{rem:L2}
+By Proposition~E, Problem~Q is equivalent to the statement that $\int_{I\setminus F}|P|^2\ge e^{-\varphi(|F|)n-o(n)}\int_I|P|^2$ with $\varphi(0+)=0$. This is the interval analogue of~\eqref{eq:star} with $q=2$, the case of Nazarov's remark quoted in Section~\ref{sec:origin}.
+\end{remark}
+
+\begin{remark}[an $L^0$ bound]\label{rem:L0}
+For $n\ge2$ and $P\in\cE_n\setminus\{0\}$,
+\[
+\int_I\log\frac{\sup_I|P|}{|P(t)|}\dd t\le a(n-1),\qquad a=1+\log A_N<6.76.
+\]
+Indeed, normalize $\sup_I|P|=1$ and let $F_s=\{t\in I:|P(t)|<e^{-s}\}$. By Lemma~\ref{lem:NT}, $1\le(A_N/|F_s|)^{n-1}e^{-s}$ whenever $|F_s|>0$, so $|F_s|\le\min\{1,A_Ne^{-s/(n-1)}\}$, and $\int_I\log\frac1{|P|}=\int_0^\infty|F_s|\dd s\le(n-1)\log A_N+(n-1)$. Consequently, with the normalized geometric mean $\|f\|_{L^0(S)}=\exp\{\frac1{|S|}\int_S\log|f|\}$, we get $\|P\|_{L^0(I)}\le e^{a(n-1)x/(1-x)}\|P\|_{L^0(I\setminus E)}$ for $|E|\le x<1$: with $\varphi=\log(1/|P|)\ge0$, the difference of the logarithms is $-\int_E\varphi+\frac{|E|}{1-|E|}\int_{I\setminus E}\varphi\le\frac x{1-x}a(n-1)$. This $L^0$ form of Problem~Q does not imply Problem~Q, because $L^0$ and $L^\infty$ norms of exponential sums can differ by $e^{cn}$: for $P(t)=(1+e^{2\pi it})^{n-1}$ we have $\|P\|_{L^0(I)}=1$ by Jensen's formula and $\sup_I|P|=2^{n-1}$, while for this $P$ the loss in~\eqref{eq:Q} is only $(n-1)\log\frac1{\cos(\pi x/2)}=O(nx^2)$ for $E=[0,\frac x2]\cup[1-\frac x2,1]$.
+\end{remark}
+
+\section{Two clusters}\label{sec:two}
+
+For an integer $n'\ge1$ and $\sigma\ge0$ let
+\[
+V(n',\sigma)=(4\pi+1)(n'-1)+\Bigl(3+\frac2\pi\Bigr)\sigma .
+\]
+
+\begin{lemma}[variation of the argument]\label{lem:PV}
+Let $q\not\equiv0$ be an exponential sum with $n'$ active frequencies, all in $[0,\sigma]$. Let $I_0$ be a compact interval of length $1$, and let $[a_i,b_i]\subset I_0$, $1\le i\le r$, be disjoint compact intervals on which $q$ has no zeros. If $\Delta_i$ denotes the absolute value of the change of a continuous branch of $\arg q$ over $[a_i,b_i]$, then $\sum_i\Delta_i\le V(n',\sigma)$.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda_1\ge0$ be the smallest active frequency, $q=e^{i\lambda_1t}q_1$, and $\sigma'=\Lambda(q_1)\le\sigma-\lambda_1$. The argument of $q$ changes by that of $q_1$ plus $\lambda_1(b_i-a_i)$, and $\sum_i(b_i-a_i)\le1$; since $V(n',\sigma')+\lambda_1\le V(n',\sigma)$, it suffices to treat $q_1$, i.e.\ to assume $\lambda_1=0$ and $\sigma=\Lambda(q)$. Factor $q(c_0+z)=Ce^{\beta z}Q(z)R(z)$ at the centre $c_0$ of $I_0$ by Lemma~\ref{lem:F} with $W=1$ and $m=n'-1$. For real $t$, the argument of $q(t)$ is $\arg C+(t-c_0)\im\beta+\sum_{j\in\cN}\arg(t-c_0-z_j)+\arg R(t-c_0)$. The first varying term contributes at most $|\im\beta|\sum_i(b_i-a_i)\le|\im\beta|\le\sigma+\pi(2m+N)+\frac12\Sigma_1$, by Lemma~\ref{lem:F}(v) with $\eta=\frac12$. For each $j\in\cN$ the function $t\mapsto\arg(t-c_0-z_j)$ is monotone on each interval avoiding $z_j$, with total variation at most $\pi$ on $\R$; so these terms contribute at most $\pi N$. By Lemma~\ref{lem:F}(iii), $|R'/R(z)|\le2|z|\Sigma_1$ for real $|z|\le\frac12$, so the last term contributes at most $\int_{-1/2}^{1/2}2|z|\Sigma_1\dd z=\frac12\Sigma_1$. Hence $\sum_i\Delta_i\le\sigma+2\pi m+2\pi N+\Sigma_1$, and $N\le m+\sigma/\pi$, $\Sigma_1\le m+2\sigma/\pi$ give $\sum_i\Delta_i\le(4\pi+1)m+(3+\frac2\pi)\sigma$.
+\end{proof}
+
+\begin{lemma}[cancellation of two separated clusters]\label{lem:CC}
+Let $A$ be an exponential sum with $n_A\ge1$ active frequencies, all in $[0,\sigma_A]$, and let $B=e^{i\Omega t}B_0$, where $B_0$ has $n_B\ge1$ active frequencies, all in $[0,\sigma_B]$, and $\Omega>\sigma_A$. Let $0<\eta\le\frac1{16}$, $\eta'=\arcsin\eta$, and let $Y\subset I$ be measurable with $|A+B|\le\eta|B|$ on $Y$. Then
+\[
+\Omega\Bigl(|Y|-\frac{4\eta'}\pi\Bigr)\le V(n_A,\sigma_A)+V(n_B,\sigma_B)+2\eta'(4n_An_B-1)+\frac{4\eta'}\pi\sigma_B .
+\]
+\end{lemma}
+
+\begin{proof}
+The set $Z_0$ of zeros of $AB$ in $I$ is finite. On $Y\setminus Z_0$ we have $A\ne0\ne B$ and $|A/B+1|\le\eta$, hence $|\arg(-A/B)|\le\eta'$. Let $w=-A\bar B$ and
+\[
+\Sigma=\{t\in I\setminus Z_0:\ |\arg w(t)|\le\eta'\}=\{t\in I\setminus Z_0:\ g_+(t)\ge0,\ g_-(t)\le0\},\qquad g_\pm=\im(e^{\pm i\eta'}w),
+\]
+where the second description uses $\eta'<\frac\pi2$. Then $Y\setminus Z_0\subset\Sigma$. If $A=\sum a_ke^{i\alpha_kt}$ and $B_0=\sum b_le^{i\beta_lt}$, then $w=-\sum_{k,l}a_k\bar b_le^{i(\alpha_k-\Omega-\beta_l)t}$ has all frequencies in $[-\Omega-\sigma_B,\sigma_A-\Omega]\subset(-\infty,0)$, so $g_\pm=\frac1{2i}(e^{\pm i\eta'}w-e^{\mp i\eta'}\bar w)$ are exponential sums with at most $2n_An_B$ frequencies and spread at most $2(\Omega+\sigma_B)$, and $g_\pm\not\equiv0$, because the frequencies of $w$ are negative and those of $\bar w$ positive. By Lemma~\ref{lem:langer}(a) on the strip $|\re z-\frac12|\le\frac12$, each of $g_+,g_-$ has at most $2n_An_B-1+(\Omega+\sigma_B)/\pi$ zeros in $I$. Every endpoint of a component of $\Sigma$ that lies in the interior of $I$ is a zero of $g_+g_-$ (zeros of $AB$ are zeros of $w$), and each zero is an endpoint of at most two components; so $\Sigma$ has at most $r\le4n_An_B-1+2(\Omega+\sigma_B)/\pi$ components $(a_i,b_i)$ (up to endpoints).
+
+Let $\tilde B(t)=e^{i\sigma_Bt}\overline{B_0(t)}$; it has $n_B$ active frequencies in $[0,\sigma_B]$ and $|\tilde B|=|B|$, and $\arg B=(\Omega+\sigma_B)t-\arg\tilde B$ up to a constant. Hence on every compact $[a_i',b_i']\subset(a_i,b_i)$, where $A$ and $\tilde B$ have no zeros, the changes of continuous branches satisfy
+\[
+\Delta\arg A+\Delta\arg\tilde B=\Delta\arg(-A/B)+(\Omega+\sigma_B)(b_i'-a_i')\ge\Omega(b_i'-a_i')-2\eta'.
+\]
+Summing over $i$, applying Lemma~\ref{lem:PV} to $A$ and to $\tilde B$ on these disjoint intervals, and letting $a_i'\downarrow a_i$, $b_i'\uparrow b_i$, we get $\Omega|\Sigma|-2\eta'r\le V(n_A,\sigma_A)+V(n_B,\sigma_B)$. Since $|Y|\le|\Sigma|$ and $2\eta'r\le2\eta'(4n_An_B-1)+\frac{4\eta'}\pi(\Omega+\sigma_B)$, the lemma follows.
+\end{proof}
+
+\begin{proposition}[a cluster and an outlier]\label{prop:P6}
+Let $n\ge3$, let $q\in\cE_{n-1}$ have all frequencies in an interval $[\alpha,\alpha+\sigma]$, let $c\in\CC$ and $\Omega\in\R$, $d=\dist(\Omega,[\alpha,\alpha+\sigma])$, and $p(t)=q(t)+ce^{i\Omega t}$. Let $E\subset I$ be measurable with $|E|\le x\le\frac1{10}$ and $S=I\setminus E$.
+\begin{enumerate}
+\item[(i)] If $q\not\equiv0$ and $d>17.2n+3.44\sigma$, then $|c|\le16\sup_S|p|$ and $\sup_I|p|\le33\,\dfrac{\sup_I|q|}{\sup_S|q|}\sup_S|p|$.
+\item[(ii)] If $\sigma\le\kappa(n-2)$ for some $\kappa>0$ and $u=\max\{\sqrt x,((25.8+4.44\kappa)x)^{1/3}\}\le\frac12$, then $\sup_I|p|\le33\,e^{7.2u(n-1)}\sup_S|p|$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Multiplying by $e^{-i\alpha t}$, and replacing $p$ by $e^{i\sigma t}\bar p$ if $\Omega<\alpha$, we may assume $\alpha=0$ and $\Omega=\sigma+d>\sigma$. Suppose $|c|>16\sup_S|p|$. Then Lemma~\ref{lem:CC} applies with $A=q$, $B=ce^{i\Omega t}$ ($n_B=1$, $\sigma_B=0$, $V(1,0)=0$), $\eta=\frac1{16}$ and $Y=S$, and since $|S|\ge0.9$, $0.9-4\eta'/\pi\ge0.8203$, $V(n-1,\sigma)+2\eta'(4n-5)\le(4\pi+1+8\eta')n+(3+\frac2\pi)\sigma\le14.07n+3.637\sigma$, it gives $\Omega\le17.16n+4.434\sigma$. This contradicts $\Omega=\sigma+d>17.2n+4.44\sigma$. Hence $|c|\le16\sup_S|p|$, so $\sup_S|q|\le17\sup_S|p|$ and $\sup_I|p|\le\sup_I|q|+|c|\le17\frac{\sup_I|q|}{\sup_S|q|}\sup_S|p|+16\sup_S|p|$.
+(ii) If $d>17.2n+3.44\sigma$ and $q\not\equiv0$, use (i) and Theorem~A for $q\in\cE_{n-1}$: its spread is at most $\kappa(n-2)$, so its parameter $u$ is at most $\max\{\sqrt x,(\kappa x)^{1/3}\}\le u$, and $\sup_I|q|\le e^{7.2u(n-2)}\sup_S|q|$. If $d\le17.2n+3.44\sigma$, then $\Lambda(p)\le\sigma+d\le17.2n+4.44\sigma\le(25.8+4.44\kappa)(n-1)$, because $n\le\frac32(n-1)$; Theorem~A gives the bound with the factor $1$ in place of $33$. If $q\equiv0$, $|p|$ is constant.
+\end{proof}
+
+Thus a far outlier changes the constant by a bounded factor but not the rate; for intervals in place of measurable sets the corresponding statement is \cite[Proposition~1.5]{Iv}.
+
+\begin{lemma}[splitting]\label{lem:S}
+Let $A$ and $B=e^{i\Omega t}B_0$ be as in Lemma~\ref{lem:CC}, without the assumption $\Omega>\sigma_A$, and let $n=n_A+n_B$. For $0\le y<1$ let
+\[
+r_A(y)=\sup\Bigl\{\frac{\sup_I|A|}{\sup_{I\setminus F}|A|}:\ F\subset I\text{ measurable},\ |F|\le y\Bigr\},
+\]
+and define $r_B(y)$ in the same way. Let $x>0$ with $x+\sqrt x\le\frac14$. If $\Omega>(16.3n+4.4\sigma_A+4.6\sigma_B)/\sqrt x$, then for every measurable $E\subset I$ with $|E|\le x$,
+\[
+\sup_I|A+B|\le\bigl(1+r_A(x)\bigr)\Bigl(1+\frac{2\pi(n^2+4)}{\sqrt x}\,r_B(x+\sqrt x)\Bigr)\sup_{I\setminus E}|A+B|.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $S=I\setminus E$, $m_S=\sup_S|A+B|$, $y=x+\sqrt x$, and $G=\{t\in I:|B(t)|\ge\sup_I|B|/(2r_B(y))\}$. If $|G|<y$, then $\sup_I|B|\le r_B(y)\sup_{I\setminus G}|B|\le\frac12\sup_I|B|$, which is impossible; so $|G|\ge y$ and $|G\cap S|\ge\sqrt x$. Let $\eta'=\sqrt x/(8n_An_B+8)$ and $\eta=\sin\eta'\le\frac1{16}$. Note $\Omega>\sigma_A$. Suppose $|A+B|\le\eta|B|$ on $G\cap S$. Lemma~\ref{lem:CC} with $Y=G\cap S$, together with $4\eta'/\pi\le\sqrt x/(4\pi)$, $2\eta'(4n_An_B-1)\le\sqrt x\le\frac14$ and $\frac{4\eta'}\pi\sigma_B\le\frac{\sigma_B}{16\pi}$, gives
+\[
+\Omega\sqrt x\Bigl(1-\frac1{4\pi}\Bigr)\le(4\pi+1)n+\Bigl(3+\frac2\pi\Bigr)\sigma_A+\Bigl(3+\frac2\pi+\frac1{16\pi}\Bigr)\sigma_B,
+\]
+hence $\Omega\le(14.75n+3.96\sigma_A+3.98\sigma_B)/\sqrt x$, a contradiction. So there is $t\in G\cap S$ with $|A(t)+B(t)|>\eta|B(t)|\ge\eta\sup_I|B|/(2r_B(y))$, i.e.\ $\sup_I|B|\le\frac{2r_B(y)}\eta m_S$. Since $\eta\ge2\eta'/\pi$ and $n_An_B\le n^2/4$, we have $\frac2\eta\le\frac{\pi(8n_An_B+8)}{\sqrt x}\le\frac{2\pi(n^2+4)}{\sqrt x}=:c_x$. Hence $\sup_I|B|\le c_xr_B(y)m_S$, and $\sup_I|A|\le r_A(x)\sup_S|A|\le r_A(x)(m_S+\sup_I|B|)$. Adding, $\sup_I|A+B|\le[r_A(x)(1+c_xr_B(y))+c_xr_B(y)]m_S\le(1+r_A(x))(1+c_xr_B(y))m_S$.
+\end{proof}
+
+\begin{proposition}[two polynomial-like clusters]\label{prop:P7}
+Let $0<\kappa\le1$, and let $P$ be an exponential sum whose active frequencies form a disjoint union of two nonempty $\kappa$-clusters; let $n=n(P)\ge2$. Let $x>0$ with $x+\sqrt x\le\frac14$, let $u(y)=\max\{\sqrt y,(\kappa y)^{1/3}\}$, and suppose that
+\[
+v:=\max\bigl\{u(x+\sqrt x),\ (2(16.3+9\kappa)\sqrt x+2\kappa x)^{1/3}\bigr\}\le\tfrac12 .
+\]
+Then $\sup_I|P|\le\dfrac{8\pi(n^2+4)}{\sqrt x}e^{14.4vn}\sup_{I\setminus E}|P|$ for every measurable $E\subset I$ with $|E|\le x$.
+\end{proposition}
+
+\begin{proof}
+Let $F_A,F_B$ be the clusters, labelled so that $\min F_A\le\min F_B$; multiplying $P$ by a unimodular exponential we may assume $\min F_A=0$. Let $A$ and $B$ be the parts of $P$ with frequencies in $F_A$ and $F_B$, $\Omega=\min F_B$, $B_0=e^{-i\Omega t}B$, $\sigma_A=\diam F_A\le\kappa(n_A-1)$ and $\sigma_B=\diam F_B\le\kappa(n_B-1)$; thus $\sigma_A,\sigma_B\le\kappa n$. If $\Omega\le(16.3n+4.4\sigma_A+4.6\sigma_B)/\sqrt x$, then $\Lambda(P)\le\Omega+\sigma_B\le(16.3+9\kappa)n/\sqrt x+\kappa n$, and since $n\le2(n-1)$, the parameter $u$ of Theorem~A is at most $v$; so the ratio is at most $e^{7.2v(n-1)}$. Otherwise Lemma~\ref{lem:S} applies. By Theorem~A, $r_A(x)\le e^{7.2u(x)(n_A-1)}\le e^{7.2vn}$ and $r_B(x+\sqrt x)\le e^{7.2u(x+\sqrt x)(n_B-1)}\le e^{7.2vn}$ (the spreads of $A$ and $B_0$ are at most $\kappa(n_A-1)$ and $\kappa(n_B-1)$). Hence the ratio is at most $(1+e^{7.2vn})(1+c_xe^{7.2vn})\le4c_xe^{14.4vn}$.
+\end{proof}
+
+\begin{remark}\label{rem:P7}
+Problem~Q holds on the class of sums of two $\kappa$-clusters, $\kappa\le1$, with $B(x)=14.4v(x)=O(x^{1/6})$, where $v(x)$ is defined in Proposition~\ref{prop:P7}. Indeed, choose $x_0>0$ with $x_0+\sqrt{x_0}\le\frac14$ and $v(x_0)\le\frac12$; $v$ is increasing. Let $|E|=x<x_0$ and $x'=\max\{x,e^{-\sqrt n}\}$. If $x'<x_0$, Proposition~\ref{prop:P7} with $x'$ gives the ratio bound $8\pi(n^2+4)e^{\sqrt n/2}e^{14.4(v(x)+v(e^{-\sqrt n}))n}$, which is $e^{14.4v(x)n+\eps_n}$ with $\eps_n=\log(8\pi(n^2+4))+\frac{\sqrt n}2+14.4v(e^{-\sqrt n})n=o(n)$. If $x'\ge x_0$, then $e^{-\sqrt n}\ge x_0$, which happens only for finitely many $n$, and Lemma~\ref{lem:NT} bounds the ratio by $(A_N/(1-x_0))^{n-1}$.
+\end{remark}
+
 %%NEXT%%
 
 \end{document}
