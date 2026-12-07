@@ -189,4 +189,9 @@ warning is gone from all passes; 15 pp.
   passes, third pass and log without any warning, no duplicate-destination warning in any pass, `latexmk -c`; metadata and
   acknowledgment unchanged; STATUS answer bullets aligned with audit 1 R7 and audit 2 R2; main.tex md5 1cb4b446291fb7ff155a27298c0f71fb,
   main.pdf md5 2fae769811e112e16974f1b6c09cbb2c (15 pp.). Awaiting confirmation by both referees.
+- 2026-12-07 04:05 PT: paper audit 1 re-review (round 1, main.tex md5 1cb4b446…): **PASS** — Corollary 7.2 VALID (Ω exists and is unique — the interior of
+  λ's support; by [BN, Lemma 3.1] μ̂ is log-concave and concentrated on K×Ω, its supporting set; push-forward, Knothe and Brenier–McCann steps,
+  the convex extension of Ψ and the segment estimate hold, so the corollary is an instance of (H_T)); all ten required changes applied correctly;
+  optional changes correct, declined items soundly reasoned; zero warnings in pass 3, no duplicate-destination warning in any pass; PDF, metadata
+  and writing rule fine. Optional: the new Remark 7.1 sentence could be worded more precisely. Paper audit 2 re-review pending.
 

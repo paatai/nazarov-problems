@@ -290,3 +290,94 @@ Checked against the sources (texts in /tmp and git-ignored `data/`):
   for κ = 1 every split gives the same bound.
 - O8 (`code/p7_check.py`, line 9): the docstring calls the grid-checked condition N(y) ≤ δh(y) "condition (7.2) of the
   paper"; in the paper it is (7.1) (`eq:Ncond`). The committed output file does not mention the number.
+
+## Re-review (round 1)
+
+Re-reviewed files: `main.tex` md5 1cb4b446291fb7ff155a27298c0f71fb and `main.pdf` md5 2fae769811e112e16974f1b6c09cbb2c
+(15 pp.), both checked. Inputs: `REVISIONS.md`, the updated `STATUS.md`, `AUDIT_paper_2.md`. The audited version is the
+file in commit c804da4 (md5 6f24414e…). A word diff against it (read-only `git diff`) changes exactly 24 source lines:
+35, 93, 98, 100, 112, 114, 312, 399, 403, 407, 415, 422, 424, 490, 494, 496, 498, 503, 505, 511, 549, 594, 614, 638. Both
+versions have 642 lines. Every changed line is listed in `REVISIONS.md`, and no change is unlisted.
+
+**Verdict: PASS.** No required change remains.
+
+### Corollary 7.2 (flagged statement change, ll. 503–511): VALID
+Checked step by step:
+- *Ω exists and is unique.* λ is absolutely continuous and log-concave on ℝ^{n−1}. So by [BN, Lemma 3.1] (p. 59; stated in
+  ℝⁿ for every −∞ ≤ κ ≤ 1/n, here with κ = 0 and dimension n−1) it is concentrated on an open convex set and has there a
+  positive density satisfying (3.1), which for κ = 0 is log-concavity. Uniqueness: if an open convex U carries λ with a
+  positive density, then supp λ = cl U, so U = int(cl U) = int(supp λ). The definite article "the open convex set" is
+  therefore justified.
+- *μ̂ = μ⊗λ.* It is concentrated on K×Ω (open, convex) with the positive density eˣq(y), which is log-concave there.
+  By the converse half of the same lemma, μ̂ is log-concave. Its supporting convex set is K×Ω, since
+  supp μ̂ = (−∞,0]×cl Ω has interior K×Ω. This is new assertion (c), and it is correct.
+- *Normalized restriction and push-forward.* μ̂(Ĉ) = μ(C)λ(Ω) = μ(C), and μ̂_Ĉ(X×Y) = μ_C(X)λ(Y), so μ̂_Ĉ = μ_C⊗λ.
+  T̂ is defined on (log m,0)×Ω, which has full μ̂_Ĉ-measure, and maps into K×Ω. T̂_#(μ_C⊗λ) = (T_#μ_C)⊗λ = μ̂ (check
+  on rectangles).
+- *Knothe map for every ordering.* The argument is unchanged. Under both measures x is independent of y, and the y-marginal
+  is λ, whatever the shape of Ω. The x-component is T. The y-components are increasing maps from an atomless conditional
+  law of λ to itself, hence the identity a.e.
+- *Brenier map.* Ψ(x) = ∫_{x₁}^x T on [log m,0] is finite, because T(s) ~ log(m(s−log m)/(1−m)) is integrable at log m.
+  Ψ is convex there, since Ψ′ = T is increasing and negative. The extension (+∞ on (−∞,log m), Ψ(0) on (0,∞)) is convex
+  as an ℝ∪{+∞}-valued function, because T(0−) = 0 ≤ 0 = Ψ′ on (0,∞). So Φ = Ψ(x) + ½|y|² is convex on ℝⁿ, and
+  ∇Φ = (T(x),y) on the open set (log m,0)×ℝ^{n−1}. This set contains (log m,0)×Ω and has full μ̂_Ĉ-measure.
+  μ̂_Ĉ is absolutely continuous, so it vanishes on sets of Hausdorff dimension n−1, and McCann's Main Theorem (p. 310)
+  gives uniqueness μ̂_Ĉ-a.e.
+- *Segments and masses.* For z = (x,y) ∈ (log m,0)×Ω: [z,T̂z] = [T(x),x]×{y} ⊂ K×Ω and Â∩[z,T̂z] = (A∩[T(x),x])×{y}.
+  So the estimate follows from Theorem 1.3. Ĉ ⊂ Â, and μ̂(Â) = μ(A) < μ(C)^δ = μ̂(Ĉ)^δ.
+- *Instance of (H_T) (l. 421).* Ĉ, Â ⊂ K×Ω are Borel. T̂ is defined off the μ̂_Ĉ-null set {log m}×Ω, as T is in
+  Theorem 1.3, and the segment condition holds there.
+
+### (a) Required changes of both reports: all applied correctly and completely
+| Item | Line(s) | Check |
+|---|---|---|
+| A1 R1 = A2 R1 | 422, 424 | `equation*`. Anchors now: (H_T) → AMS.1, (7.1) → equation.7.1, (7.2) → equation.7.2. Duplicate warning gone (see (d)). |
+| A1 R2 + A2 R2(a),(b) merged | 35, 93 | Both sentences restricted to κ = 0, and what fails is μ(A) ≥ φ_{0,δ}(μ(C)) (Theorem 1.3; §7.1 states the needed implication). "Log-concavity" in the abstract is consistent with κ = 0. l. 93 cites Problem 9.3 for κ ≠ 0. Correct. |
+| A2 R2(c) | 494 | Correct. |
+| A1 R3 | 407 | Correct, and more precise than my text. "With a supporting interval" is needed, since point masses are κ-concave for every κ but have no density. For κ = 1, (6.1) gives F, G concave, hence F affine, K bounded, μ uniform; conversely uniform measures satisfy (6.1). For κ = 0 the inclusion follows from (1.2) for intervals sharing an endpoint, and the example shows it is strict. |
+| A1 R4 | 100, 415 | Correct (increasing map = monotone rearrangement = Knothe = Brenier in 1D). |
+| A1 R5 | 399 | Correct. The reviser's prefix "Apart from the closedness of Ã (Lemma 3.1(b))" is right: that proof uses the defining property of x_j ∈ Ã for arbitrary intervals, and closedness is needed for the gaps. |
+| A1 R6 | 498 | Correct (x − x₀ = log(1+(1−m)e^{−y}) → log(2−m) as y ↓ 0). |
+| A1 R7 | 35, 98, 112, 399, 415 | Correct and complete. Each statement now matches the proof: ν_κ → μ (left boundary gaps), μ̌ (right boundary gaps), μ_R and μ̌_L (halves of interior gaps). Dropping "to μ" at ll. 35 and 415 is a correct consequence. |
+| A2 R3 | 403, 112 | Correct: t(x,β)+(1−t)(y,β) = (tx+(1−t)y,β) and the same for (α,·). The consistency edit at l. 112 is right (Prop. 5.1 uses the tails of μ_R, μ_L, i.e. these intervals for μ, cf. Remark 6.2). |
+
+### (b) Applied optional changes: correct, no other claim added
+- A1 O1 first part = A2 O3 (l. 496), A1 O2 (l. 511), A1 O4 (l. 594), A1 O5 (ll. 614, 638), and A1 O8 (rerun on one core:
+  byte-identical output; script md5 34141ee7…) are all correct.
+- A1 O3 (ll. 114, 312) is correct per the sources.
+- A1 O6 (l. 100, "up to reflections"): accurate, since Ť_L(η) = −Φ(−η) for the two-sided map Φ of Remark 5.2(b).
+- A2 O2 (l. 549): the remainder bound uses only 0 ≤ s ≤ L. Correct.
+- A2 O1, O5: see Corollary 7.2 above.
+- A2 O4 (l. 490): correct. Steps 2–6 need only 0 < m ≤ ½ and τ > 0. For m = 0.3, τ = 0.002 the final bound of Step 6
+  gives m e^{−τ}(δ+ε_δ) = 0.155157 < 1 − (1−m)^δ = 0.163340 (mpmath).
+  - Optional clarification (not required): Step 6 contains two lower bounds. The intermediate one,
+    ∫_{B′}e^{−z} ≥ e^{−τ}I with I evaluated numerically (I = 0.599344), would give m e^{−τ}I = 0.179444 > 0.163340.
+  - In context (the preceding sentence names m e^{−τ}(δ+ε_δ) as "the lower bound … of the proof"), the sentence is
+    correct. Writing "the bound $\int_{B'}e^{-z}\,dz\ge e^{-\tau}(\delta+\eps_\delta)$ of Step 6" would remove the
+    ambiguity.
+
+### (c) Declined items: reasons sound
+- The κ < 1 add-on of A1 R3, the concavity sentence of A1 O6, and A1 O7 are new claims that are not needed. Declining is
+  right.
+- A1 O1, second part: the reviser is right, and my suggested sentence was inaccurate. T: μ_Ã → μ is continuous. If a gap
+  endpoint a is a limit of points where (H_T) holds, then (H_T) passes to the limit at a. So "(H_T) says nothing about the
+  endpoints" is false in general.
+
+### (d) Build, PDF, metadata, writing rule
+- Clean three-pass `pdflatex` build of the current `main.tex` in /tmp: each pass exits 0.
+  - Pass 1 shows only the usual undefined references; pass 2 shows only "Label(s) may have changed".
+  - Pass 3 and the final `main.log` have zero warnings of any kind, no undefined references or citations, and no over- or
+    underfull boxes.
+  - The duplicate-destination warning appears in no pass.
+  - Auxiliary files removed afterwards. The paper directory contains no auxiliary files.
+- The committed `main.pdf` is current: it equals my rebuild after removing /CreationDate, /ModDate and /ID (433535 bytes
+  each), with identical `pdftotext` output.
+- `pdfinfo`: Author "Curated by Paata Ivanisvili", Creator and Producer empty, 15 pages. The author line on p. 1 is exact.
+  The acknowledgment line (l. 606) is unchanged character for character.
+- Writing rule (`targets/ROLES.md`): no company, product or e-mail-domain names in `main.tex` (apart from the sanctioned
+  acknowledgment line), `STATUS.md`, `REVISIONS.md` or `code/`.
+
+### Notes for the coordinator (not changes to the paper)
+- `STATUS.md`, [Tsu] entry, still says "no pages given". The bibliography now gives no. 1, 219–253 (A1 O5).
+- `STATUS.md`, Cor. 7.2 row and item 8, still say "needs a blind check by the paper audits". Audit 2 did it (VALID), and the
+  revised statement is re-checked here (VALID).

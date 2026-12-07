@@ -128,13 +128,51 @@ Exponent: continuity of R′ from (E, ℓ_{s′}-norms) to (𝒮, H_s-norms) giv
 ‖a_λ‖_{H_s} ≤ C w_{s′}(λ)^{1/2} = C(1+|λ|)^{((2s′−1)p+1)/2} and the same with q for b_μ. Since 2s′ − 1 ≥ 2s₀ − 1 ≥ 0, both are
 ≤ C(1+|γ|)^N with N = ½((2s′−1)max(p,q)+1). No ceiling is needed (STATUS.md writes ⌈·⌉; the paper does not; see Part 3).
 
-### Item 14. Remark 3.1 (misprint in KNS Definition 1.5) — source check pending
+### Item 14. Remark 3.1 (misprint in KNS Definition 1.5)
 
-Plancherel with ‖g‖²_{H_t} = ∫(1+|ξ|^{2t})|ĝ|² gives ‖f̂‖²_{H_{ps}} = ∫(1+|x|^{2ps})|f|² and ‖f‖²_{H_{qs}} = ∫(1+|ξ|^{2qs})|f̂|².
-So the set {f ∈ H_{qs}, f̂ ∈ H_{ps}} is exactly the finiteness set of (1.3), and the printed norm ‖f‖²_{H_{ps}} + ‖f̂‖²_{H_{qs}}
-(weights |ξ|^{2ps} on f̂ and |x|^{2qs} on f) is finite on a different set when p ≠ q. Consistency with sampling: Λ ≍ |j|^{1/p}
-(item 2), and the weights (1+|λ|)^{(2s−1)p+1} of Theorem 3.7 match x-decay |x|^{ps}: Σ_j|λ_j|^{(2s−1)p+1}|f(λ_j)|² ≈
-∫|x|^{(2s−1)p+1}|f|²|x|^{p−1}dx = ∫|x|^{2ps}|f|² (density of Λ ≈ |x|^{p−1}). So the compatible norm is (1.3).
+Derivation. Plancherel with ‖g‖²_{H_t} = ∫(1+|ξ|^{2t})|ĝ|² gives ‖f̂‖²_{H_{ps}} = ∫(1+|x|^{2ps})|f|² and
+‖f‖²_{H_{qs}} = ∫(1+|ξ|^{2qs})|f̂|². So the set {f ∈ H_{qs}, f̂ ∈ H_{ps}} is exactly the finiteness set of (1.3), and the printed
+norm ‖f‖²_{H_{ps}} + ‖f̂‖²_{H_{qs}} (weights |ξ|^{2ps} on f̂ and |x|^{2qs} on f) is finite on a different set when p ≠ q.
+Consistency with sampling: Λ has density ≈ |x|^{p−1} (item 2), so Σ_j|λ_j|^{(2s−1)p+1}|f(λ_j)|² ≈ ∫|x|^{(2s−1)p+1}|f|²|x|^{p−1}dx
+= ∫|x|^{2ps}|f|²; the weights of Theorem 3.7 match (1.3).
+
+Source check (done by me). Arxiv TeX `data/src/P138/main.tex` lines 409–421 and the journal PDF (downloaded to /tmp from
+doi:10.15407/mag21.01.04, 47 pp., header "Journal of Mathematical Physics, Analysis, Geometry, 21 (2025), No. 1, 84–130"),
+Definition 1.5 on journal pp. 87–88: both print "f ∈ H_{qs}, f̂ ∈ H_{ps}, ‖f‖² = ‖f‖²_{H_{ps}} + ‖f̂‖²_{H_{qs}}". The last display
+of §6.1 (TeX lines 1684–1688; journal text "∫|f|² max(K,|x|)^{2ps} + ∫|f̂|² max(K,|ξ|)^{2qs}, which is at least c‖f‖²") and §6.3
+(TeX lines 1788–1818: multiplication by (1+|υ|)^{2sp}, the term ∫|ξ|^{2qs}|f̂ ∗ F̂_υ|², and the bound by ∫(1+|x|)^{2sp}|f|²) are
+exactly as Remark 3.1 says. KNS also remark (TeX line 487) that the sums "are comparable to the Riemann sums for the integrals that
+define ‖f‖²", which supports the same reading. **Verdict: VALID.**
+
+### Comparisons with the paper's proofs (read after the derivations above)
+
+- **Lemma 2.2** (lines 187–197): same argument, same choice of indices. One typo: line 196 has A: G → F and writes
+  "‖y∘A^{−1}‖^* computed with respect to ‖A·‖_k equals ‖y‖_k^*". For y ∈ F′ the functional on G is y∘A (y∘A^{−1} is not defined
+  on G). Fix: "y∘A^{−1}" → "y∘A" (R1 below). **Verdict: VALID WITH FIXES (R1).**
+- **Lemma 2.3** (lines 205–217): identical to my derivation (k₀ = 1, m = 2k−1; dual norms by truncations; l = k+1; Hölder).
+  **Verdict: VALID.**
+- **Lemma 2.6** (lines 248–250): identical (same splitting set, same pointwise inequality). That y¹ ∈ ℓ²(ω₁) is implicit in the
+  displayed identity. **Verdict: VALID.**
+- **Lemma 3.2** (lines 273–279): identical. **Lemma 3.3** (lines 287–291): the paper cuts off in space first
+  (ĝ_n = φ_n ∗ f̂, uniform bound on L²(⟨ξ⟩^{2qs}) by Peetre and Young, convergence on continuous compactly supported h with the
+  tail bound C_h⟨ξ⟩^{−qs−1}) and then mollifies a compactly supported f; I did the steps in the other order. Each step checked:
+  FT of χ(x/n) is nχ̂(nξ); ∫χ̂ = χ(0) = 1; for |ξ| ≥ 2r, |ξ − ζ/n| ≤ r forces |ζ| ≥ n|ξ|/2 ≥ |ξ|/2; |ρ̂| ≤ 1. **Lemma 3.4**
+  (lines 297–309): the same commutator/Leibniz computation as mine (with D = d/dx; (2π)^d factors correct; s ≥ 2max(a,b)/min(p,q)
+  gives 2a ≤ ps and 2b ≤ qs), extension by Lemma 3.3, and the bound |g|² ≤ 2‖g‖₂‖g′‖₂ for g ∈ H¹. **Verdict (item 12): VALID.**
+- **Remark 3.11** (line 381): every step checked above; "the negative indices … are treated in the same way" is correct (the
+  weight in (1.1) then sits at the larger end point, which only helps). **Verdict: VALID.**
+- **Lemma 5.3** (lines 545–559): identical route (components 𝒥 with end points in Γ because Γ is closed; Lemma 3.9 on each;
+  (1+ε)(1−ε)² ≤ 1; each γ end point of at most two intervals; tangent-line inequality). Also checked: a component disjoint from
+  the open interval (υ−1, υ+1) is disjoint from the closed one, since components are open. Where it is applied (Theorem 5.4,
+  Γ = Λ ∪ F_Λ or M ∪ F_M) the sets are locally finite. **Verdict: VALID.**
+- **Remark 8.1** (lines 838–844): identical; it states "(finite)" for A, B, which is the reading I found necessary; the formulas
+  a_λ = a′_{tλ}(t·), b_μ = t b′_{μ/t}(t·) agree with mine. **Verdict: VALID.**
+- **Item 7** (§8, line 835; Proposition 4.2 for N): the same restriction-plus-zero-functions argument; (ii) for the zero functions
+  is trivial and for λ ∈ Λ′ is Proposition 4.2(ii) (checked in Part 2). The paper's N has no ceiling, which is correct.
+  **Verdict: VALID** (STATUS.md's "⌈…⌉" should be removed: O1).
+
+Per-item verdicts (Part 1): item 1 VALID; item 2 VALID; item 6 VALID WITH FIXES (R1, a typo); item 7 VALID; item 9 VALID;
+item 10 VALID; item 12 VALID; item 14 VALID.
 
 ## Part 2. Verified core and other proofs, line by line
 
