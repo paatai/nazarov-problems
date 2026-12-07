@@ -4,7 +4,7 @@ Paper: "On Nazarov's question about polynomials with random sparse spectrum", `m
 `main.pdf` md5 833c457e98e5a2fceef65ac7f7ee3800 (17 pp.). Auditor 2 of two (independent). Started 2026-12-07 08:24 UTC.
 Scratch: `code_audit2/` (all files < 1 MB; at most 2 cores).
 
-Status of this file: **in progress** (saved incrementally).
+Status of this file: **complete** (2026-12-07). Verdict: **PASS WITH MINOR REVISIONS** (R1–R4, §7).
 
 ## 0. Scope and method
 - Independent derivations (my share of the items beyond the verified list): STATUS items 2, 5, 6, 7, 8 = Proposition 1.5;
@@ -151,7 +151,7 @@ A_n is a union of at most n^{p−1/2+ε} + 1 sets Γ with R(Γ) ≤ 2t − 1. �
   honest description. ✔
 
 ### 2.3 Proposition 9.4 and Corollary 9.5 (lines 631–647) — **VALID**
-- Proposition 9.4: identical to mine (Theorem 1.6 at m/2, (7.x)=\eqref{eq:holder} with ψ = χ_{F^{(D)}∖E}). ✔ (eq:holder checked in §3.)
+- Proposition 9.4: identical to mine (Theorem 1.6 at m/2, Hölder (7.1) with ψ = χ_{F^{(D)}∖E}). ✔ ((7.1) checked in §3.)
 - Corollary 9.5: the paper takes α < β' < β − η, shows BS(β') with K̃ = max{K, 4/c_s(x/2)} on the intersection of the
   hypothesis event, Ω_n and {Λ_q(A_n) ≤ C_q(η)} (probability ≥ β − η − n^{1+p−sε} ≥ β' for large n), and applies
   Proposition 9.2(a). Since 9.2(a) gives Q(α) for *every* α < β', there is no double loss; the conclusion "every α < β − η" is
@@ -182,3 +182,130 @@ Theorem 1.9(a) and Corollary 9.5, two paragraphs earlier (O4).
   instead of colouring). The passage from "a random partition is good w.h.p." to "w.h.p. A_n admits a good partition" is
   implicit (Fubini); fine for a remark.
 - Items (4), (5) are labelled heuristic (line 656) and worded as such ("seems", "cannot work" for union-bound arguments). ✔
+
+## 3. Line-by-line check of the remaining proofs and constants
+
+All **VALID**. What was checked, for comparison with auditor 1 and for the reviser:
+
+- **Remark 1.2 and §1.2** (lines 81–106). Reading of the question (x = t/2π, F becomes F(2π·)); polynomials with spectrum
+  exactly A are dense in L²_A, so C(E,A) is unchanged; C ≥ 1, monotone in E and in Λ; reduction to m ≥ m_n by Lemma 2.6.
+  Background for p < 1/2: N_{A_n}(r) ≥ 2t gives t disjoint pairs {b, b+r} ⊂ A_n, so by Lemma 2.5(i)
+  P(R(A_n) ≥ 2t) ≤ n·binom(n,t)δ^{2t} ≤ n^{1−t(1−2p)}/t! → 0 for t > 1/(1−2p), and [Na1, Thm 3.6] applies. ✔
+- **Lemmas 2.1–2.6** (lines 242–336). 2.1: classes mod D are orthogonal on F^{(D)}, since ∫e_j(x)H(Dx)dx =
+  (Σ_{i<D}e_j(i/D))∫_0^{1/D}e_j(y)H(Dy)dy = 0 for j ∉ DZ; maximum over nonempty classes; |ν−ν'| ≤ (n−1)/D. 2.2:
+  |χ̂_I(r)| ≤ 1/(π|r|), μ(F△(F+h)) ≤ 2k|h| after merging overlapping arcs. 2.3: Chebyshev set e with μ(e) ≥ M/2,
+  (14/μ(e))^{J−1} ≤ (28/M)^{J−1}, so c_J(m) = (m/2)(m/28)^{2J−2}, 2/c_J = 4·28^{2J−2}m^{−(2J−1)}, monotone in J and m. 2.4: (a)
+  s+1 consecutive points within s(G−1) ≤ W−1; (b) block-diagonal part ≥ c_s(m)I, Schur test ‖X‖ ≤ kσ/π (X Hermitian, entries at
+  distance ≥ G); (c) ≤ s points per W-window, indices i < n/W, Σ_{i≤n/W}1/i ≤ 1 + log n. 2.5: π_t = Π_{i<t}(N−i)/(n−i) ≤ δ^t,
+  π_{t+u} ≤ π_tπ_u, π_t ≥ (δ/2)^t for t ≤ N/2, δ ≤ n^{p−1}, N ≥ n^p/2 when n^p ≥ 2. 2.6 ✔.
+- **Theorem 1.3** (proof 340–354): extremal sets are sublevel sets of |f|²; the endpoint count (tangential zeros included)
+  gives at most n−1 arcs; the "consequently" part (n ≥ 3) follows. First statement credited to [ZU, Thm 1.7]. ✔
+- **Theorem 1.4** (358–388): first and second moments of the numbers of ℓ-term progressions and runs (variance terms via
+  Lemma 2.5); (c) the polynomial e_a(1−e_d)^{ℓ−1} on the periodized arc, constant γ_ℓ; (d) from (a), (c) and the positive
+  probability of the Q(α) event. ✔
+- **Lemma 5.1, Theorem 1.6, Corollary 1.7** (407–425): union bound over D ≤ n−1 and the smallest point y' ∈ [n], probability
+  ≤ n^{1+p−sε}; G = ⌊(W−1)/s⌋+1 gives s(G−1) ≤ W−1 and G ≥ W/s, so σ ≤ 2s(s+1+log n)/W and κσ/π ≤ c_s/2; κ ≥
+  πc_s n^{1−p−ε}/(8s(s+2)log n) for n ≥ 3 (W ≥ n^{1−p−ε}/2, s+1+log n ≤ (s+2)log n); s ≥ 4 and 1+p−sε < 0; Corollary 1.7 via
+  Lemma 2.3 when k > κ(m,n). ✔
+- **Lemma 6.1, Theorem 1.8** (429–447): kσ/π ≤ c/8 + c/4 < c/2 for every k; s_j = ℓ_j when j/(1−p) ∉ Z. ✔
+- **Theorem 7.1, Lemmas 7.2–7.3, Theorem 1.9** (453–508): real-to-complex passage (constant 2^{2+1/q}); coupling with selectors
+  of mean n^{2/q−1}, P[#S < N] ≤ exp(−n^{2/q}/8) since N ≤ n^{2/q}/2, Markov with t = 2K(q)/η; Hölder (7.1) with r = q/(q−2);
+  (a) δ_* = (2C²)^{−r}; (b) total boundedness plus Theorem 1.8(b) (j = 2) for all D at once. ✔
+- **Lemmas 8.1–8.3, Theorem 1.10** (512–592): 1 − sinc x ≥ min{x²,1}/12, Fejér tail 3k/(π(L+1)); Lemma 8.2 = [ZU, Lemma 2.2(a)];
+  Lemma 8.3: reduction to y ∈ [n], D ≤ n−1, [Ho, Thm 4] plus Chernoff (eμ_Y/u)^u with u = 6δJ + 5log₂n, (e/6)^u ≤ n^{−5};
+  t = ⌈4/ε⌉ gives n^{4−2p−ε−tε} ≤ n^{−1}; Theorem 1.10: ‖ψ‖² < 3/(πΓ) (L+1 > kΓ), ‖ψ‖_r ≤ ‖ψ‖^{2/r} (|ψ| ≤ 1, r ≥ 2
+  as q < 4), window identity (8.2) (a pair at distance < W lies in W − |ν−ν'| windows), budget ½ − ⅛ − ⅛ = ¼ (windows ≥ c_*/2
+  after the ψ-correction c_*/2 per window via Lemma 8.2; error term ≤ c_*/8 via (7.1); ‖Y‖ ≤ c_*/8 by (8.1) and the Schur test);
+  lower bound for κ'_η: δk²Γ/W ≤ 2a²Γ = πc_*/192, so c_*/16 + c_*/16 ≤ c_*/8; ⌊an^{…}⌋ ≥ a_η n^{…}; c_* is unchanged by
+  replacing B with max{B,0}. Both conditions in (8.1) are monotone in k, so every k ≤ κ'_η satisfies them (implicit; O6). ✔
+
+### 3.1 Code reruns (copies in `/tmp/rsz_code`, at most 2 threads)
+`checks.py`, `progressions.py`, `small_m.py`, `summarize.py` and `arcs.py 100000` reproduce the committed outputs byte for
+byte. The Table 1 rows are identical to `summary.txt`; the §10 counts (67 of 72, 30, 25, median 11, factor 3.95·10³, 35 of 36)
+and the p = 0.75 ranges (m = 1/4: all < 10^{−9}, two negative; m = 1/2: 5.4·10^{−7} to 2.2·10^{−3}) agree; arcs at n = 10^5:
+20.15, 703.5, 1.812·10^5 (8.08 times the {0,1,2} value; 1.094 times the largest 32-cluster value, "within ten percent").
+`random_min.py` (about 20 minutes) was not rerun; `summarize.py` reproduces the paper's numbers from its committed output.
+`prop15_check.py` (mine) confirms Proposition 1.5's inequality numerically (§1.1).
+
+## 4. Wording versus status
+
+- **Open everywhere.** Abstract ("The question remains open, and we do not settle it."), §1.4 (line 220), §9 (line 649, "the
+  missing step"), §11 (line 718). The missing step is precise: Definition 9.1 with Corollary 9.5 (sufficient at a level
+  > 0.99 + η, only for unstructured sets) and Proposition 9.2(b) (a bound of this kind at level 0.99 is necessary). ✔
+- **Credits.** Theorem 1.3 (first statement) to [ZU, Thm 1.7]; Theorem 1.4(a),(b) standard; Theorem 1.9(a) known in substance
+  [IM], [IJM, Thm 3.7]; Lemma 2.3 to [ZU, Lemma 2.4] and [Na1, Lemma 3.3]; Lemma 8.2 to [ZU, Lemma 2.2(a)]; the expansion scheme to
+  [ZU, Prop. 3.4], the Hilbert–Schmidt count to [ZU, Rem. 3.5]; the two-spectra question to Nazarov. ✔
+- **Heuristics and numerics labelled.** Line 656 ("items (4) and (5) are heuristic"), line 671 ("evidence only"), line 718
+  ("they prove nothing"). ✔
+- **Overstatements (required changes).** (i) The abstract (line 49) says "we determine the exponent of m in the optimal
+  constant" for arcs and periodized arcs, and line 175 says "the exponent of m can be determined"; Theorem 1.8 determines it
+  only when j/(1−p) ∉ Z, and the exceptional values include p = 2/3 and p = 3/4 for both j (R3). (ii) §11, line 718: "the periodized
+  arcs aligned with long progressions are the worst sets, and they determine the exponent of m": Theorem 1.8 gives this only up
+  to a factor independent of m, and the exponent only when 2/(1−p) ∉ Z (R4). (iii) Line 649 contradicts Theorem 1.10 (R2, §2.3).
+  (iv) Line 403 misdescribes where the short-arc obstruction lives (R1, §2.1).
+- **Minor.** The abstract's "far from the sets above" and line 720's "not close in measure to periodizations of unions of fewer
+  arcs" go slightly beyond Proposition 9.4 and Corollary 9.5, which exclude only sets close to periodizations of at most
+  κ(m/2,n) arcs (Theorem 1.6), not of the up to κ'_η(m,n) arcs of Theorem 1.10 (O7).
+
+## 5. Citations and the quotation
+
+- **[Na0], the quotation** (lines 59–62). Compared with the Internet Archive capture of 28 August 2008 of
+  `math.wisc.edu/~nazarov/unsolvedbody.html` (anchor `pr5` present): verbatim, including the heading "5) Polynomials with random
+  sparce spectrum" and the original spelling. The captures of 2 September 2006 and 16 June 2010 are byte-identical to it
+  (md5 c2c34084…). The only change is the declared one (bold face set as formulas). ✔
+- **[Na1]** (checked against the source): Theorem 1.4 (Turán lemma, constant 14, Σ|a_j| form, normalized measure), Lemma 3.3,
+  Theorem 3.6 with (3.1), and the two-spectra question right after Theorem 3.6: as cited. ✔
+- **[ZU]** (checked against `paper/zygmund-union/main.tex` and its PDF): Theorem 1.7 (conditions (a), (b), (d)), Lemma 2.1(a),(c),
+  Lemma 2.2(a), Lemma 2.4, Proposition 3.4 (hypotheses (N1), (N2), the formulas for ν and 𝒲), Remark 3.5: as cited. ✔
+- **[IJM, Theorem 3.7]** is "Uncertainty Principle in the presence of Randomness" (arXiv source checked); [IM] title as cited. ✔
+- **[Ho, Theorem 4]**: the comparison of sampling without and with replacement for continuous convex functions; used for
+  x ↦ e^{θx}. ✔
+- **[Bo, Theorem 1], [Ta, Theorem 1.1, Proposition 2.3, (2.7)]**: Talagrand's paper was not accessible from this session. The
+  setting used in Theorem 7.1 (real orthogonal functions on [0,1] with ‖φ_i‖∞ ≤ 1, independent selectors of mean M^{2/q−1})
+  agrees with the reading in `targets/random-sparse-zygmund/audit_hostile.md` and with the statement of Bourgain's theorem in
+  [JLOV] (arXiv source checked: real orthogonal functions bounded by 1, |S| ≈ n^{2/q}). The expectation form (2.7) itself I did
+  not verify against the original; not a required change, but whoever has access should confirm it.
+
+## 6. Build and metadata
+
+- Three pdflatex passes on a copy in `/tmp/rsz_build`: no errors, no LaTeX warnings, no overfull or underfull boxes, no undefined
+  references or citations. Auxiliary files exist only in `/tmp`; none in the paper directory. ✔
+- The committed `main.pdf` is current: its extracted text is identical to that of the fresh build; the md5 differs only through
+  dates and IDs. 17 pages. ✔
+- `pdfinfo main.pdf`: Author "Curated by Paata Ivanisvili", Creator and Producer empty (Subject and Keywords empty too). ✔
+- Author line "Curated by Paata Ivanisvili". The acknowledgment (lines 722–723) is the standard line. There are no other company
+  names in `main.tex` (the only grep hit, "mathematica", is inside "mathematical"). ✔
+- No third-party sources in the repository (kept in `/tmp`); `code_audit2/` files < 1 MB. ✔
+
+## 7. Verdict: **PASS WITH MINOR REVISIONS**
+
+Per-item verdicts of my independent derivations: item 2 (Proposition 1.5) **VALID WITH FIXES** (R1); item 5 (Proposition 9.2,
+Remark 9.3) **VALID**; item 6 (Proposition 9.4, Corollary 9.5) **VALID** (R2 concerns the paragraph after it); item 7
+(Remark 9.6) **VALID**; item 8 (§9.3 (1)–(3), Remark 9.7) **VALID**. All other proofs and constants are valid, and the code
+reruns reproduce the committed outputs.
+
+Required changes:
+- **R1 (line 403).** Replace "The obstruction in Proposition 1.5 comes from n ≈ 1/m, where E is an arc of length about 1/n." by
+  an accurate statement, e.g. "In the proof we took n ≈ 1/m; the inequality of Proposition 1.5 is nontrivial for all n up to
+  about m^{−1/(1−p)}, and it is strongest near n ≈ m^{−1/(1−p)}." Keep the second sentence, which is correct.
+- **R2 (line 649).** "We have not been able to prove it for any family of unstructured sets of fixed measure with an unbounded
+  number of arcs" contradicts Theorem 1.10, which proves (9.1) with N = 0, at a fixed confidence level, for all unions of at most
+  κ'_η(m,n) arcs, among them unstructured ones. Qualify it, e.g. "Beyond the unions of at most κ'_η(m,n) arcs of
+  Theorem 1.10, we have not …".
+- **R3 (line 49; also line 175).** After "we determine the exponent of m in the optimal constant" add "when 1/(1−p),
+  respectively 2/(1−p), is not an integer"; at line 175 add "if j/(1−p) ∉ Z".
+- **R4 (line 718).** Replace "are the worst sets, and they determine the exponent of m (Theorem 1.8)" by "are the worst sets up to
+  a factor independent of m, and, if 2/(1−p) ∉ Z, they determine the exponent of m (Theorem 1.8)".
+
+Optional:
+- **O1 (Proposition 1.5).** The same inequality with n ≈ e^{−1/p}(eπm)^{−1/(1−p)} gives log(1/F(m)) ≥ (c_p − o(1))m^{−p/(1−p)},
+  c_p = (2(1−p)/(ep))(eπ)^{−p/(1−p)}, much stronger than (2p − o(1))m^{−p}log(1/m) (derivation in §1.1). The hypothesis K ≥ 1 of
+  the converse is not used.
+- **O2 (§9.3(1), line 658).** Add that ‖Q_E‖_HS itself is unbounded (E‖Q_E‖²_HS = π_2Σ_{0<|r|<n}(n−|r|)|χ̂_E(r)|² ≍ n^{2p−1} for
+  fixed E; or, deterministically, ≳ m n^{2p−1} for an arc of length m), not only the bound R(A)μ(1−μ).
+- **O3 (proof of Proposition 9.2(a), line 615).** Note that μ_* ∈ (0,1): Λ_q ≥ 1 forces C ≥ 1 on a nonempty event.
+- **O4 (Remark 9.6, line 652).** Rename η(m); η is the confidence parameter two paragraphs earlier.
+- **O5 (line 660).** "available only with r > 1/(1−p)" should be "r ≥ 1/(1−p)": item (3) excludes only q > 2/p.
+- **O6 (line 555, (8.1)).** Note that both conditions defining κ'_η are monotone in k.
+- **O7 (line 49, line 720).** Either say "far from the sets of Theorem 1.6" / "fewer than κ(m/2,n) arcs", or state the immediate
+  extension of Proposition 9.4 to the sets of Theorem 1.10 (same Hölder argument, at a fixed confidence level).

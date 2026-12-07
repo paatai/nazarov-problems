@@ -106,3 +106,11 @@ Nine items. Bibliographic data checked on Crossref unless stated otherwise; thir
 ## Audits
 - 2026-12-07 00:24 PT: paper audit 1 (bc-8fa68ab2…) and paper audit 2 (bc-f528a4a5…) launched (time box ~3 h, incremental saving). Blind checks of the
   statements beyond the verified list, derived before reading the paper's proofs: audit 1 items 1, 3, 4; audit 2 items 2, 5, 6, 7, 8.
+- 2026-12-07 00:52 PT: paper audit 2 finished (`AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS**. Blind checks, derived before reading the proofs:
+  item 2 (Prop. 1.5) VALID WITH FIXES (R1); items 5 (Prop. 9.2, Rem. 9.3), 6 (Prop. 9.4, Cor. 9.5), 7 (Rem. 9.6), 8 (§9.3 (1)–(3), Rem. 9.7) VALID.
+  Other proofs and constants hold; five `code/` scripts reproduce byte for byte (`random_min.py` not rerun); quotation verbatim; build and metadata
+  fine; Talagrand's (2.7) not checked against the original (inaccessible). Required: R1 (l. 403) the obstruction is not confined to n ≈ 1/m — the
+  inequality works up to n ≈ m^{{−1/(1−p)}}, giving log(1/F) ≳ m^{{−p/(1−p)}}; R2 (l. 649) contradicts Theorem 1.10 (unstructured unions of up to κ′_η
+  arcs) — qualify; R3 (abstract l. 49; l. 175) "we determine the exponent of m" needs j/(1−p) ∉ ℤ; R4 (l. 718) "the worst sets" only up to a factor
+  independent of m, and the exponent claim needs 2/(1−p) ∉ ℤ. Optional O1–O7. Paper audit 1 pending.
+

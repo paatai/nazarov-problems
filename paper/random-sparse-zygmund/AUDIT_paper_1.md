@@ -168,3 +168,99 @@ of a cut; each integer lies in Z_u for exactly 2L of the W shifts, so |⟨Yc,c�
 bound grows linearly in k. With this bound, the condition 2⌈kΓ⌉/W ≤ c_*/8 replaces the second condition of (8.1); Ω^b and
 [Ho] are no longer needed, and κ'_η ≳ (c_*/(32Γ)) n^{2(1−p)−ε}, which is the n^{2(1−p)} barrier of §9.3(4). This is a possible
 strengthening only; the paper's statement is correct as written.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## Part III. Line-by-line check of the remaining proofs and constants
+
+"✓" means that I redid the step and found no error. Items 2 and 5–8 of `STATUS.md` (derived independently by the other referee)
+are included as line-by-line checks.
+
+### III.1 Section 1 (lines 49–226)
+* Normalization (l.64–70): ∫_E|P|²dt = 2π∫_{E'}|f|²dμ and ∫_I|P|² = 2π‖f‖², so F is replaced by m ↦ F(2πm) ✓.
+* Remark 1.2 (l.81–89): (b) the quotient is continuous on L²_A∖{0} because nonzero trigonometric polynomials have finitely many
+  zeros, and polynomials with spectrum exactly A are dense ✓; (c) for n < n₀, N_n ≤ N_{n₀} and c_J(m) is nonincreasing in J, so
+  Lemma 2.3 gives C(E,A_n) ≤ 1/c_{N_{n₀}}(μ(E)) surely ✓; (d) ✓ (Lemma 2.6).
+* §1.2 (l.96–100): graph argument (degrees ≤ 2, components are paths, a path with e edges has ⌈e/2⌉ disjoint edges, so
+  N_Λ(r) ≥ 2t gives t disjoint pairs) ✓; P ≤ n·C(n,t)·δ^{2t} ≤ n^{1−t(1−2p)}/t! ✓; R(A) ≥ N(N−1)/(2n−2) ✓; |D_n(x)| ≤ 1/|sin πx|
+  ≤ 1/(2|x|), ∫_E|D_n|² ≤ 2∫_h^{1/2}(2x)^{−2}dx ≤ 1/(2h), C(E,[n]) ≥ 2nh ✓.
+* Definitions (l.109–121): T ∈ 𝒜₂ ✓; μ(F^{(D)}) = μ(F) ✓; ℓ₁ ≥ 2, ℓ₂ ≥ 4 because 1/(1−p) > 2 ✓; s_j = ℓ_j iff j/(1−p) ∉ ℤ ✓;
+  2/c_J(m) = 4·28^{2J−2}m^{−(2J−1)} ✓.
+* The comments after the theorems (l.189, l.201, l.217) are accurate; (3(1−p)−ε)/2 ≥ (5/4)(1−p) for ε ≤ (1−p)/2 ✓. §1.5
+  (l.222–223) credits correctly (Part IV). The abstract and §11 are discussed under R1–R3 below.
+
+### III.2 Section 2 (lines 228–336)
+* Lemma 2.1: for ρ ≠ ρ', ∫e_j(x)H(Dx)dμ = (Σ_{i<D} e_j(i/D))∫_0^{1/D}… = 0 since j = ρ−ρ' ≢ 0 (mod D) ✓; then ∫_E|f|² = Σ_ρ∫_F|g_ρ|²
+  and ‖f‖² = Σ_ρ‖g_ρ‖² ✓; |ν−ν'| ≤ (n−1)/D ✓.
+* Lemma 2.2: |χ̂_{[a,b]}(r)| ≤ 1/(π|r|), μ(I△(I+h)) ≤ 2|h|, merging overlapping arcs ✓.
+* Lemma 2.3 (Turán): Chebyshev gives μ(e) ≥ M/2; [Na1, Thm 1.4] with normalized μ gives Σ|a_j| ≤ (14/μ(e))^{J−1}sup_e|g|
+  ≤ (28/M)^{J−1}((2/M)∫_E|g|²)^{1/2}; squaring gives c_J(M) ≥ c_J(m) ✓. Monotonicity in J and m ✓.
+* Lemma 2.4: (a) ✓; (b) B is block diagonal over clusters, B ≥ c_s(m)I (Lemma 2.3 and monotonicity in J); Schur test on X with
+  |χ̂_F(r)| ≤ k/(π|r|) gives ‖X‖ ≤ kσ/π ✓; (c) the points with λ'−λ ∈ [G+iW, G+(i+1)W−1] lie in one window, i ≤ n/W,
+  Σ_{i≤n/W} 1/i ≤ 1 + log n ✓.
+* Lemma 2.5: (i) product formula, factors nonincreasing ✓; (ii) ✓; (iii) (N−i)/(n−i) ≥ (N−t)/n ≥ N/(2n) for i < t ≤ N/2 ✓;
+  (iv) N ≥ n^p − 1 ≥ n^p/2 when n^p ≥ 2 ✓.
+* Lemma 2.6: the set defining N^♯(m) is finite because m_{n'} → 0; if μ(E) = m < m_n then n is in that set, so N_n ≤ N^♯(m) ✓.
+
+### III.3 Sections 3–5 (lines 338–425)
+* Theorem 1.3 (bathtub argument): u − c has ≤ 2n−2 zeros (e_{n−1}(u−c) is a polynomial of degree ≤ 2n−2 in z), so
+  c ↦ μ{u ≤ c} is continuous and there is U = {u ≤ c} with μ(U) = m; ∫_E u − ∫_U u ≥ c(μ(E) − m) ≥ 0 ✓; ≤ n−1 components of
+  positive length (distinct endpoints) ✓; Ψ is continuous, positive, minimized on the compact sphere ✓; for n ≥ 3, T ∈ 𝒜₂ ⊂
+  𝒜_{n−1} ✓.
+* Theorem 1.4: (a) n − (ℓ−1)d ≥ n/2 starting points for d ≤ n/(2(ℓ−1)), ≥ n/(4(ℓ−1)) such d (n ≥ 4ℓ), so
+  n²/(8(ℓ−1)) ≤ #𝒫 ≤ n²/(ℓ−1) and c_ℓ = 2^{−ℓ}/(8(ℓ−1)) ✓; variance terms: disjoint pairs ≤ 0 (Lemma 2.5(ii)), one common
+  point ≤ ℓ²n#𝒫 pairs with weight δ^{2ℓ−1}, 2..ℓ−1 common points ≤ ℓ⁴#𝒫 pairs with weight δ^{ℓ+1} ✓; P(X = 0) ≤
+  C_ℓ(1/(n²δ^ℓ) + 1/N) ✓; runs: Var Y ≤ (2ℓ−1)EY, P(Y = 0) ≤ (2ℓ−1)2^{ℓ+1}/(nδ^ℓ) ✓. (b) first moments ✓. (c) ‖f‖² =
+  C(2ℓ−2,ℓ−1), ∫_{−m/2}^{m/2}(2π|y|)^{2ℓ−2}dy = π^{2ℓ−2}m^{2ℓ−1}/(2ℓ−1), so the ratio is γ_ℓm^{2ℓ−1} ✓. (d) ℓ₂(1−p) < 2 ✓.
+* Proposition 1.5 (item 2): f(mu) is the divided difference of t ↦ e^{2πitu} at the nodes t_j = mλ_j; Hermite–Genocchi (simplex
+  of mass 1/(J−1)!) gives |f(mu)| ≤ π^{J−1}/(J−1)! for |u| ≤ ½ ✓; ‖f‖² ≥ |w₁|² ≥ (m(n−1))^{−2(J−1)} ✓. For n = ⌈1/m⌉: nm ≤ 2,
+  J ≥ m^{−p} − 1, log(1/F) ≥ 2(J−1)log((J−1)/(2πe)) ≥ (2p − o(1))m^{−p}log(1/m) ✓ (x log(x/(2πe)) is increasing for x ≥ 2π).
+  Converse: log(2/m) ≤ 2 log(28/m) for m ≤ 1, so log C ≤ 2N log(28/m) ≤ 2(K/m)^p log(28/m) ✓ (K ≥ 1 is not even needed).
+  Remark after the proof (l.403) ✓.
+* Lemma 5.1: smallest point, D ≤ n−1, C(W−1,s) ≤ W^s, exponent 2 + s(1−p−ε) − (1−p)(s+1) = 1+p−sε ✓.
+* Theorem 1.6: s ≥ 4 because (1+p)/(1−p) > 3 for p > ½ ✓; n = 1 case ✓; G = ⌊(W−1)/s⌋+1 ≥ W/s ✓; σ_n ✓; kσ_n/π ≤ c_s(m)/2 ✓;
+  lower bound for κ(m,n) for n ≥ 3 (log n > 1, W ≥ n^{1−p−ε}/2) ✓.
+* Corollary 1.7: if k > κ(m,n) then n lies in the (finite) set defining N^♮_k(m) ✓; P(Ω_n) → 1 gives every level below one ✓.
+
+### III.4 Sections 6–7 (lines 427–508)
+* Lemma 6.1 and Theorem 1.8: see II.3. Theorem 1.8(a): ℓ_j(1−p) < j, Theorem 1.4(a),(c) on one event, uniform in m ✓.
+* Theorem 7.1 is used only as stated (orthogonal real functions bounded by 1, selectors of mean M^{2/q−1}, Lorentz norm
+  ‖·‖_{q,1} with ‖·‖_q ≤ ‖·‖_{q,1} by Minkowski's integral inequality ✓); hypotheses discussed in Part IV.
+* Lemma 7.2: ∫φ_jφ_k = ½δ_{jk}, |φ_j| ≤ 1 ✓; ‖Φ‖_q^q = ½‖g_c‖_q^q + ½‖g_s‖_q^q ✓; ‖Σa_je_j‖_q ≤ 2·2^{1/q}‖Φ‖_q, another factor 2 for
+  complex coefficients: 2^{2+1/q} ✓.
+* Lemma 7.3: EΛ_q(S) ≤ K(q) ✓; the coupling (conditionally on #S = k, S is uniform; A uniform N-subset of S or of [n]) gives A
+  distributed as A_n and Λ_q(A) ≤ Λ_q(S) on {#S ≥ N} ✓; Markov ✓; Chernoff P[#S < n^{2/q}/2] ≤ exp(−n^{2/q}/8) and N ≤ n^{2/q}/2
+  for large n since p < 2/q ✓.
+* Λ_q(Λ'_ρ) ≤ Λ_q(Λ) (l.492) ✓. Theorem 1.9(a): r > 2 since q < 4; (7.1) is Hölder with exponents r and q/2 ✓. 1.9(b): see II.4.
+
+### III.5 Section 9 (lines 594–667): items 5–8 of `STATUS.md`
+* Definition 9.1 and the minimax remark (l.606) ✓ (if the spectral projection had rank > N, its range would meet V^⊥).
+* Proposition 9.2 (item 5): (N1) with μ_* = 1 − (2C²)^{−r}, K_* = 2 from Theorem 1.9(a) ✓; the common part of the two events has
+  probability ≥ β − (β−α) = α ✓; N' = N_n, K' = 1, V = L²_{A_n} below m_n ✓; the displayed bound is that of [ZU, Prop. 3.4]
+  (I compared it with the source: n = max{1, N(m/2), ⌈1/(2(1−μ_*))⌉}, 𝒲 = (4A'''n⁵/m²)^{2n}(1+(n+1)K(m/2)),
+  C ≤ K_*𝒲^{⌈4n/m⌉}) ✓; for m ≥ 2m_n only N(m/2), K(m/2) enter, so Φ depends on m only ✓; Φ ≥ 2 ≥ 1 ✓; Lemma 2.6 with
+  min{2m_n,1} ✓. (b) ✓. Remark 9.3 ✓.
+* Proposition 9.4 and Corollary 9.5 (item 6): μ(F^{(D)}) ≥ m − θ_C(m) ≥ m/2, Theorem 1.6 with m/2, (7.1) with
+  ψ = χ_{F^{(D)}∖E} and θ_C(m)^{1/r}C² ≤ c_s(m/2)/4 ✓. Corollary 9.5: K̃ = max{K, 4/c_s(x/2)} ≥ 1; for unstructured E' the
+  eigenvalues below 1/K̃ are among those below 1/K, for the others T ≥ K̃^{−1}I ✓; probability ≥ β − η − n^{1+p−sε} ✓;
+  C = C_q(η) = 2K(q)/η ≥ 1 because K(q) ≥ 1 (indeed Λ_q ≥ 1) ✓.
+* Remark 9.6 (item 7): a subset S of measure m of {|f| < η(m)‖f‖} would give F(m)‖f‖² ≤ ∫_S|f|² ≤ ½F(m)‖f‖² ✓; conversely
+  |f| ≥ η(m/2)‖f‖ on a subset of E of measure > m/2 ✓. (Notation: η is also the confidence parameter elsewhere; see O4.)
+* §9.3 (item 8): (1) ‖Q_E‖²_HS = Σ_{r≠0}N_Λ(r)|χ̂_E(r)|² ≤ Rμ(1−μ), at most ‖Q_E‖²_HS/(μ/2)² ≤ 4R/μ eigenvalues of T_E below μ/2
+  ✓; (2) P(A_n ∩ I = ∅) ≤ (1−J/n)^N ≤ e^{−δJ}, δJ ≥ n^ε/2, union over ≤ n windows ✓, σ ≥ 1/d ≥ 1/J ✓; (3) Re D_A ≥ N cos(π/5)
+  on |x| ≤ 1/(10n), Λ_q(A) ≥ cos(π/5)5^{−1/q}N^{1/2}n^{−1/q} ✓, r > 1/(1−p) ⟺ q < 2/p ✓; (4) and (5) are labelled heuristic
+  (l.656) ✓. Remark 9.7: ⌈N/M⌉ ≤ 2n^{1/2−ε}, P(R(Λ_i) ≥ 2t) ≤ 4^t n^{1−2tε}/t!, summed over M ≤ n terms → 0 since 2tε > 2 ✓.
+  **Items 5–8: no error found.**
+
+### III.6 Section 10 (lines 669–714), numerics (evidence only, labelled as such)
+I compared every number in §10 with the committed outputs in `code/`: Table 1 = Part 4 of `summary.txt` exactly; the counts in
+§10.1 match Part 3 of `summary.txt`; for p = 0.75, m = 0.25 the eigenvalue counts below m/10 of the best d = 1 set in
+`random_min.txt` are 15–16, 22–24, 23–32, 43–45, 53–62, 79–91 for n = 256, …, 8192 and the counts below m/1000 lie in [1,10],
+exactly as stated (l.706), and N²/n = 16, 22.4, 32.0, 45.1, 64, 90.5 for N = ⌊n^{0.75}⌋ (the expected number of pairs of
+consecutive integers is N(N−1)/n); m − sin(πm)/π = 0.0249 for m = ¼ ✓. `random_min.py` computes the counts for the best d = 1
+set, as stated. "At most 30 steps" (l.674) = NALT. The description of the method
+matches the code: G = 2^15 cells, χ̂ of cells exact for |r| < G/2 and n ≤ 16000 < G/2, χ̂_{F^{(d)}}(r) = χ̂_F(r/d)·1[d|r],
+NPER = 6 periodized starts chosen by the exact values of Lemma 2.1. `checks.txt`,
+`small_m.txt`, `progressions.txt`, `arcs_n1e4.txt`, `arcs_n1e5.txt` agree with §10.2.
+
+---------------------------------------------------------------------------------------------------------------------------------

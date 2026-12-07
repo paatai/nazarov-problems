@@ -7,11 +7,12 @@
   checked on the official arXiv PDF (18 pp.): Section 3.1 starts on p. 7, the quotation and footnote 1 are on p. 8, and
   "(29) clearly implies (25)" is on p. 9. **Answer: negative** (Theorems A, B, D). The "right Bellman function" asked for in
   the quotation is identified as the value function of a relaxed problem (Theorem C).
-- Paper: `main.tex` / `main.pdf`, **11 pp.**, "The two-point Bellman condition is not necessary for gradient estimates on the
+- Paper: `main.tex` / `main.pdf`, **12 pp.** (11 pp. in the audited version), "The two-point Bellman condition is not necessary for gradient estimates on the
   Hamming cube", author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`); PDF Author "Curated by Paata
   Ivanisvili", Creator and Producer empty. Three pdflatex passes, with no warnings, no undefined references and no over- or
   underfull boxes; auxiliary files removed. The only mention of companies or software agents is the required last line
-  before the bibliography. `main.tex` 547 lines (md5 1c77b038…), `main.pdf` md5 5ba7e7f1….
+  before the bibliography. `main.tex` 547 lines (md5 04dc9894…), `main.pdf` md5 dea74418…, after the revisions of
+  `REVISIONS.md` (audited version: `main.tex` md5 1c77b038…, `main.pdf` md5 5ba7e7f1…).
 - Written from `targets/two-point-bellman/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`,
   `blind_reconstruction.md`, and the code folders). Fixes of `audit_hostile.md`:
   - F1: Davis's constant s₁ = 1.3069297… (smallest positive zero of ₁F₁(−½, ½, x²/2)) is sharp for dyadic martingales
@@ -59,13 +60,16 @@ the paper but were not re-derived blind.
 | Remark 6.2 | self-similar trees: T_N = α + ρT_{N−1}, τ = 1/(2Λ), 2^{k+1} ≥ 4Λ give T_N → +∞ | blind reconstruction T2(i) (VALID there); recursion re-checked exactly in `code`, §1b |
 | Theorem D(b) | E\|f − Ef\| ≤ (π/2)E\|∇f\| (Ben-Efraim–Lust-Piquard), semigroup proof following [ILvHV, §§2–3] | KNOWN, credited [BELP]; proof verified (blind T2(ii)) |
 | Remark 6.3 | dyadic supersolution above \|x\| − Λy with U(x,0) ≤ \|x\| exists iff Λ ≥ s₁ (Davis, Wang; F1); the dyadic truncation argument for sharpness | **beyond the verified list, needs a blind check by the paper audits** (relies on the sharpness of s₁ for mean-zero dyadic martingales [Da], [INV, p. 3], [Wa]) |
-| Remark 6.4 | no real-valued two-point supersolution above Õ ≥ κ\|x\| − Λy − C (κ > 0); hence none above any continuous, positively 1-homogeneous Õ with Õ(±1, 0) > 0; real-analytic example √(x² + η²) − (π/2)y (target Corollary D1) | **beyond the verified list, needs a blind check by the paper audits** (the 1-homogeneous sentence is new in the paper) |
+| Remark 6.4 | no real-valued two-point supersolution above Õ ≥ κ\|x\| − Λy − C (κ > 0, Λ > 0, C ≥ 0); hence none above any continuous, positively 1-homogeneous Õ with Õ(±1, 0) > 0; real-analytic example √(x² + η²) − (π/2)y, with the sharp cube bound √((Ef)² + η²) since revision (target Corollary D1) | **beyond the verified list, needs a blind check by the paper audits** (the 1-homogeneous sentence is new in the paper) |
 | Remark 6.5 | T₁(4,2) as a relaxed pair of dimension 10 with Ef = 0, G₀ ≡ 0, relaxed value 13/4 − 2Λ; cube value of the same f ≈ −9.733 at Λ = π/2 | **beyond the verified list, needs a blind check by the paper audits** (exact check in `code`, §2; also `audit_hostile.md`, `tree_as_relaxed_pair.py`) |
-| §7.1 | (1) the proofs of all negative results use only moves with b = 0 or \|b\| = y, so they hold if (29) is required only for \|b\| ≤ y (also with M required non-increasing); (2) bounded ranges J: Theorem D persists if 0 ∈ int J, Theorem B if J ⊇ [0,1], Theorem A uses unbounded martingales; (3) real-analytic obstacles | **beyond the verified list, needs a blind check by the paper audits** (from `audit_hostile.md` §2 and R2) |
+| §7.1 | (1) the proofs of all negative results use only moves with b = 0 or \|b\| = y, so they hold if (29) is required only for \|b\| ≤ y (also with M required non-increasing); since revision: the two exceptions (last sentence of Theorem A(b); M ≡ +∞ after the proof of Theorem D(a)), proved via Lemma 2.4(a), persist by starting the trees at (p, y), resp. (x, y); (2) bounded ranges J, (29) for x ± a ∈ J: since revision, the negative answer of Theorem D for \|x\| − (π/2)y, F = \|x\| persists if 0 ∈ int J, while part (a) itself fails for bounded J; Theorem B persists if J ⊇ [0,1]; Theorem A uses unbounded martingales and A(b) fails for bounded J; (3) real-analytic obstacles | **beyond the verified list, needs a blind check by the paper audits** (from `audit_hostile.md` §2 and R2) |
 | Prop. 7.1 | for Õ = φ(x) − y² the cube bound with F = φ forces Õ itself to satisfy (29) | **beyond the verified list, needs a blind check by the paper audits** (`audit_hostile.md`, "Q-tight background": VALID) |
 | §7.3 | open: (1) intrinsic criterion on (Õ, F); (2) L^p obstacles \|x\|^p − Λy^p, 1 < p < 2: 1/c_p ≤ Λ_2pt(p) ≤ s_{p'}^{−p} ([INV, (41), Lemma 2.2, Theorem 1.1]); is Λ_2pt(p) = 1/c_p? does it tend to +∞ as p → 1+?; (3) the constant c* | open questions; the bounds in (2) are consequences of the source and should be checked by the paper audits |
 
-Novelty wording in the paper: "new as far as we can tell", except Theorem D(b) and the facts quoted from [BD], [Da], [Wa].
+Novelty wording in the paper (revised after the paper audits): "new as far as we can tell", except the sufficiency direction
+(the Bellman induction of Lemma 2.2 and Corollary 2.3 and the estimate (30) in Remark 2.5; [IV], [INV]), Lemma 2.4(b)
+(= [INV, Cor. 2.3]), the standard Lemma 3.1, Theorem D(b) and the facts quoted from [BD], [Da], [Ha], [INV], [Wa]; in
+Theorem C the Bellman principle is standard and the new part is its realization by relaxed pairs.
 
 ## Code
 `code/exact_checks.py` (single process, run with `taskset -c 0`, about 5 s; output `code/exact_checks.txt`, ends with "all
@@ -92,9 +96,16 @@ text; [ILvHV] arXiv:1811.05584 (2018), unrefereed preprint (still unpublished as
 semigroup proof.
 
 ## Status
-**Paper audits 1 and 2 running.** Beyond the verified list, and to be checked blind by the paper audits: Theorem B
-with Remark 4.2; Remark 3.3; the paragraph after Theorem C and Remark 5.1; Remarks 6.3, 6.4, 6.5; §7.1; Proposition 7.1; the
-bounds quoted in §7.3(2).
+**Revisions applied; awaiting confirmation by both referees.** Paper audits 1 and 2 (`AUDIT_paper_1.md`,
+`AUDIT_paper_2.md`) both returned PASS WITH MINOR REVISIONS with no mathematical error. The items beyond the verified list
+(Theorem B with Remark 4.2; Remark 3.3; the paragraph after Theorem C and Remark 5.1; Remarks 6.3, 6.4, 6.5; §7.1;
+Proposition 7.1; the bounds quoted in §7.3(2)) were checked blind by the audits: VALID, or VALID WITH FIXES, and those fixes
+are now applied. All required changes (audit 1: R1, R2; audit 2: R1–R4) are applied; the optional suggestions are applied
+or declined as listed in `REVISIONS.md`. Two applied optional changes strengthen a statement and are flagged there for
+re-checking: in §7.1(1), the conclusion M ≡ +∞ after the proof of Theorem D(a) also holds when (29) is required only for
+|b| ≤ y; in Remark 6.4, the real-analytic obstacle √(x² + η²) − (π/2)y has the sharp cube bound √((Ef)² + η²). Current
+files: `main.tex` md5 04dc9894d11d5ad07aee0f1585b45408, `main.pdf` md5 dea744187b57ba67cc71ebddcf84f37f (12 pp.);
+`code/exact_checks.py` rerun on one core (all assertions passed; only one printed label changed).
 
 ## Audits
 - 2026-12-07 00:06 PT: paper audit 1 (bc-b835e27d…) and paper audit 2 (bc-84b5f2ff…) launched (time box ~3 h, incremental saving). Blind checks of the
@@ -114,4 +125,12 @@ bounds quoted in §7.3(2).
   Other proofs, `exact_checks.py` (byte-identical), citations, quotation, build, metadata fine. Required: R1 (l. 409) justify Remark 5.1(3);
   R2 (l. 486) the last sentence of Theorem A(b) uses Lemma 2.4(a), i.e. moves with |b| > y — say so (it still holds starting at (p, y));
   R3 (l. 476) "Λ, C ≥ 0" → "Λ > 0, C ≥ 0"; R4 (l. 170) narrow the novelty sentence (= audit 1's R2) and add [Ha]. Optional O1–O4. Reviser launched.
+- 2026-12-07 00:52 PT: revisions applied (`REVISIONS.md`): audit 1 R1 (§7.1(2): on a range J with 0 ∈ int J only the negative answer of
+  Theorem D for |x| − (π/2)y, F = |x| persists; part (a) fails for bounded J, since sup_J |x| is then a real two-point supersolution), audit 1 R2 and
+  audit 2 R4 merged into one novelty sentence, audit 2 R1 (Remark 5.1(3) justified), R2 (§7.1(1): the exceptions proved via Lemma 2.4(a) named,
+  and shown to persist by starting the trees at (p, y), resp. (x, y)), R3 (Remark 6.4: Λ > 0); optional: audit 1 O1, O2, O3 (except the rename
+  of d(·)), O4, O5 and audit 2 O1, O3, O4 and the optional part of R2 applied, audit 2 O2 declined; two strengthenings flagged for re-checking
+  (§7.1(1) M ≡ +∞ for Theorem D under |b| ≤ y; Remark 6.4 sharp bound √((Ef)² + η²)); `code/exact_checks.py` rerun with `taskset -c 0` (all
+  assertions passed, only one printed label changed); three clean pdflatex passes; main.tex md5 04dc9894d11d5ad07aee0f1585b45408, main.pdf md5
+  dea744187b57ba67cc71ebddcf84f37f (12 pp.). Awaiting confirmation by both referees.
 

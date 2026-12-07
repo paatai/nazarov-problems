@@ -374,3 +374,49 @@ Cor. 8.2, remark) VALID; item 11 (Lemma 2.6) VALID; item 12 is an idea only, wit
 - **O5 (l. 917–918 and l. 920–921).** Name the arXiv versions of [LSSU] and [LSUT] for which the theorem numbers are given.
 - **O6 (abstract, l. 46).** Consider "... and that none of the other conditions is, the last one for weights that may
   vanish on sets of positive measure", so the scope sits in the same sentence as the claim.
+
+---
+
+## Re-review (round 1)
+
+Re-reviewed version: `main.tex` md5 a4c64725207ee0f67f8387c6a9cbc71e, `main.pdf` md5 69db8f08bf549512e0018b2c69854ac8
+(19 pp.), with `REVISIONS.md` and the updated `STATUS.md`. Status of this section: **in progress**.
+
+### RR-A. Blind derivations of the two strengthenings (written before reading the revised text)
+
+**(1) Proposition 4.2 with the constant 2/d.** Claim: if w, v are supported in closed arcs I, J with Euclidean
+distance d = dist(I,J) > 0, then ‖H‖_{L²(w^{-1})→L²(v)} ≤ (2/d)(‖w‖₁‖v‖₁)^{1/2}.
+
+- Kernel. For x = e^{iθ}, ξ = e^{iτ} and α = (θ−τ)/2 we have e^{2iα} = x/ξ, so cot α = i(x+ξ)/(x−ξ) and
+  cot α − i = 2iξ/(x−ξ), of modulus 2/|x−ξ| = 1/|sin α|. Since Hf = f̃ − i f̂(0) and
+  f̃(x) = p.v.∫ f(ξ) cot α dm(ξ), we get Hf(x) = p.v.∫ f(ξ)·2iξ/(x−ξ) dm(ξ) for a.e. x.
+- Absolute convergence off the support. A function f ∈ L²(w^{-1}) vanishes a.e. on {w = 0}, hence a.e. off I, and
+  ‖f‖₁ ≤ ‖w‖₁^{1/2}‖f‖_{L²(w^{-1})} by Cauchy–Schwarz. For x ∈ J, f vanishes a.e. on the disc of radius d around x, so the
+  principal value is an absolutely convergent integral. With |x − ξ| ≥ d this gives
+  |Hf(x)| ≤ (2/d)‖f‖₁ ≤ (2/d)‖w‖₁^{1/2}‖f‖_{L²(w^{-1})}.
+- Norm. v vanishes a.e. off J, so ‖Hf‖²_{L²(v)} = ∫_J |Hf|² v dm ≤ (4/d²)‖w‖₁‖v‖₁‖f‖²_{L²(w^{-1})}.
+
+So the constant 2/d is correct. (The old 1 + 2/d bounded |cot α| ≤ 2/d and |f̂(0)| ≤ ‖f‖₁ separately.)
+
+**(2) Theorem E for weights bounded below.** Claim: for every C there are weights w, v with w, v ≥ ε > 0 a.e. (and
+bounded) with ‖H‖ ≤ B + 1 and best constant in (8.2) > C; the same for (8.3) and ‖H₀‖. Derivation: take a bounded pair
+(w, v) of Theorem E, so ‖H‖ ≤ B and the relevant quantity is > C, and put w_ε = w + ε, v_ε = v + ε. Their Poisson extensions
+are w + ε and v + ε, and the derivatives are unchanged.
+
+- Norm. Let f ∈ L²(w_ε^{-1}). Split f = f₁ + f₂ with f₁ = f w/w_ε and f₂ = f ε/w_ε. Then
+  ‖f₁‖²_{L²(w^{-1})} = ∫|f|² w/w_ε² ≤ ‖f‖²_{L²(w_ε^{-1})}, ∫|f₁|² ≤ ‖w‖_∞‖f‖²_{L²(w_ε^{-1})}, and
+  ∫|f₂|² ≤ ε‖f‖²_{L²(w_ε^{-1})}. Since H is unitary on L²,
+  ‖Hf₁‖²_{L²(v_ε)} = ‖Hf₁‖²_{L²(v)} + ε‖f₁‖²₂ ≤ (B² + ε‖w‖_∞)‖f‖² and
+  ‖Hf₂‖²_{L²(v_ε)} ≤ (‖v‖_∞ + ε)‖f₂‖²₂ ≤ ε(‖v‖_∞ + ε)‖f‖².
+  Hence ‖H‖_{L²(w_ε^{-1})→L²(v_ε)} ≤ (B² + ε‖w‖_∞)^{1/2} + (ε(‖v‖_∞ + ε))^{1/2}, which tends to B as ε → 0. So it is
+  ≤ B + 1 for small ε, because ‖w‖_∞, ‖v‖_∞ < ∞.
+- (8.2). The best constant for (w_ε, v_ε) is sup_z G(|v'|²(w+ε))(z)/(v(z)+ε) ≥ G(|v'|²w)(z)/(v(z)+ε) for each z. As ε → 0
+  this tends to G(|v'|²w)(z)/v(z), using v(z) > 0 on D. So the liminf of the best constant is at least the best constant
+  of (w, v), which is > C. (8.3) is symmetric.
+- ‖H₀‖. The kernel is positive, so ‖H₀‖ is the supremum over f, g ≥ 0. For fixed f, g ≥ 0 we have
+  ‖f‖_{L²(w_ε^{-1})} ≤ ‖f‖_{L²(w^{-1})}, ‖g‖_{L²(v_ε^{-1})} ≤ ‖g‖_{L²(v^{-1})}, and the density
+  f(z)g(z)|w'||v'|(1−|z|)/((w+ε)(v+ε)) increases to the unperturbed one as ε ↓ 0. Monotone convergence then gives
+  liminf ‖H₀^{(ε)}‖ ≥ ‖H₀‖ > C.
+- The perturbed weights satisfy ε ≤ w_ε ≤ ‖w‖_∞ + ε, and likewise for v_ε.
+
+So the claim holds (indeed with B + η for every η > 0), by an elementary perturbation argument.
