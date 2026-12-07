@@ -16,8 +16,9 @@ hold with room to spare: Proposition 6.5 even holds with 7.2 in place of 14.4, P
 place of sqrt(2.5 n C_2), and Lemma 6.4's thresholds close at 0.87 sqrt x <= sqrt x. The paper's proofs agree with mine or
 take equally valid routes. Lemma 2.5(v), Corollary 2.6, Lemmas 8.4, 8.5, Theorem D, Lemma 7.1, Lemma 7.2 and the induction
 of Theorem C all check out line by line. Rerunning `code/constants.py` gives output byte-identical to `constants.txt`
-(33/33 certified), and each certified constant agrees with my own hand computation. The rerun of `code/worst_case.py`
-reproduces `worst_case.txt` (see Section 5 for the extent), and Table 1 and every number in Section 10 match it.
+(33/33 certified), and each certified constant agrees with my own hand computation. A rerun of `code/worst_case.py`
+(2 cores) reproduces `worst_case.txt` so far line for line (see Section 5 for the extent); Table 1 and every number in
+Section 10 match the committed `worst_case.txt`, and I independently recomputed the polynomial comparison values T.
 The build is clean: three passes with no warnings. With the build date pinned (`SOURCE_DATE_EPOCH`), the rebuild is
 **bit-identical** to the committed PDF (md5 82d1ed24…). The metadata and the closing line are as required, and no other
 company, lab or agent is mentioned. Q6 is stated as open throughout, the conditional results are clearly labelled, and

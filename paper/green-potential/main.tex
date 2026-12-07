@@ -1,0 +1,162 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On the necessity of the Green-potential conditions of Nazarov, Treil and Volberg for the two-weight Hilbert transform},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem*{ntvthm}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Hl}{\mathcal{H}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\PH}{P_{\HH}}
+\raggedbottom
+
+\begin{document}
+
+\title[Green-potential conditions for the two-weight Hilbert transform]{On the necessity of the Green-potential conditions of Nazarov, Treil and Volberg for the two-weight Hilbert transform}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A50; Secondary 31A05, 42B20, 47B38}
+\keywords{Two-weight inequalities, Hilbert transform, Green potentials, Bellman functions, Poisson $A_2$ condition, testing conditions}
+
+\begin{abstract}
+For weights $w$ and $v$ on the unit circle, Nazarov, Treil and Volberg gave sufficient conditions for the boundedness of the Hilbert transform $H$ from $L^2(w^{-1})$ to $L^2(v)$ in terms of the Poisson extensions of the weights to the disc: the joint condition $\sup wv<\infty$, two bounds for Green potentials, $G(|v'|^2w)\le Cv$ and $G(|w'|^2v)\le Cw$, and the boundedness of an operator $H_0$ with positive kernel. In a variant, the condition on $H_0$ is replaced by two further bounds for Green potentials. They wrote that they did not know whether their conditions are necessary, and that most probably they are not. We show that the joint condition is necessary, by a known argument, and that none of the other conditions is. An explicit pair, with $w$ bounded below and $v(e^{i\theta})=\sin^2(\theta/2)$, has $H$ bounded, while both Green-potential bounds and both conditions of the variant fail. An absolutely continuous version of a Cantor-type pair of Lacey, Sawyer and Uriarte-Tuero has $H$ bounded and $H_0$ unbounded. Here the weights vanish on sets of positive measure, and the boundedness of $H$ follows from the two-weight theorem of Lacey, Sawyer, Shen, Uriarte-Tuero and Lacey. On the positive side, one-weight $A_2$ pairs satisfy all the conditions, and pairs of bounded weights satisfy the conditions of the main sufficiency theorem, with constants that are not controlled by the norm of $H$. Whether the boundedness of $H_0$ is necessary for weights that are positive almost everywhere remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $m$ be normalized arc length on the unit circle $\T=\partial\D$, and let $dA$ be area measure on the unit disc $\D$. A \emph{weight} is a nonnegative function in $L^1(\T)$ that is not zero almost everywhere. For $u\in L^1(\T)$ we use the same letter for its Poisson extension,
+\[
+u(z)=\int_\T P_z\,u\,dm,\qquad P_z(t)=\frac{1-|z|^2}{|t-z|^2}\qquad(z\in\D,\ t\in\T),
+\]
+and we write $u'=\partial u/\partial z$. For real $u$ this is a holomorphic function on $\D$, and $|u'|=\frac12|\nabla u|$. The Green function of $\D$ is $G(z,\zeta)=\log|(1-\bar z\zeta)/(z-\zeta)|$, and the Green potential of a Borel function $F\ge0$ on $\D$ is
+\[
+G(F)(z)=\int_\D G(z,\zeta)F(\zeta)\,dA(\zeta)\in[0,\infty].
+\]
+The Hilbert transform considered by Nazarov, Treil and Volberg is $H=i(I-2P_+)$, where $P_+$ is the orthogonal projection of $L^2(\T)$ onto the Hardy space $H^2$. Thus $H\sum_ka_kt^k=-i\sum_{k\ge0}a_kt^k+i\sum_{k<0}a_kt^k$, and $H$ is a unitary operator on $L^2(\T)$. It differs from the conjugate function by a rank-one operator: $Hf=\tilde f-i\hat f(0)$.
+
+For weights $w$ and $v$ we ask when $H$ is bounded from $L^2(w^{-1})$ to $L^2(v)$, that is, when
+\begin{equation}\label{eq:twoweight}
+\int_\T|Hf|^2v\,dm\le C\int_\T|f|^2w^{-1}\,dm
+\end{equation}
+(the precise definition for general weights is Definition~\ref{def:bdd}). Following~\cite[Section~8]{NTV97}, consider the positive bilinear form
+\[
+(H_0f,g)=\int_\D f(z)g(z)\left|\frac{w'(z)}{w(z)}\right|\left|\frac{v'(z)}{v(z)}\right|(1-|z|)\,dA(z).
+\]
+It is the form of the integral operator $H_0$ with positive kernel $h(s,t)=\int_\D P_z(s)P_z(t)|w'/w||v'/v|(1-|z|)\,dA(z)$. Nazarov, Treil and Volberg prove the following two theorems.
+
+\begin{ntvthm}[{\cite[Theorem~8.2]{NTV97}}]
+The following conditions together are sufficient for the boundedness of $H$ from $L^2(w^{-1})$ to $L^2(v)$:
+\begin{align}
+&\sup_{z\in\D}w(z)v(z)<\infty; \tag{8.1}\label{c81}\\
+&G(|v'|^2w)(z)\le Cv(z); \tag{8.2}\label{c82}\\
+&G(|w'|^2v)(z)\le Cw(z); \tag{8.3}\label{c83}\\
+&\|H_0\|_{L^2(w^{-1})\to L^2(v)}<\infty. \tag{8.4}\label{c84}
+\end{align}
+\end{ntvthm}
+
+\begin{ntvthm}[{\cite[Theorem~8.3]{NTV97}}]
+Put $K=G(|w'v'|)$, $M=G\bigl(Kw\frac{|w'v'|}{wv}\bigr)$ and $N=G\bigl(Kv\frac{|w'v'|}{wv}\bigr)$. Then the following conditions together are sufficient for the boundedness of $H$ from $L^2(w^{-1})$ to $L^2(v)$:
+\begin{align}
+&M(z)\le Cw(z); \tag{8.5}\label{c85}\\
+&N(z)\le Cv(z). \tag{8.6}\label{c86}
+\end{align}
+\end{ntvthm}
+
+In \eqref{c82}, \eqref{c83}, \eqref{c85} and \eqref{c86} the inequality is required for all $z\in\D$, with $C$ independent of $z$. Note that $Kw\frac{|w'v'|}{wv}=K\frac{|w'||v'|}{v}$ and $Kv\frac{|w'v'|}{wv}=K\frac{|w'||v'|}{w}$. Theorem~8.3 is presented in~\cite{NTV97} as an analogue, for $H_0$, of their characterization of positive dyadic operators, and its proof is left to the reader there. We read it as saying that \eqref{c85} and \eqref{c86} may replace \eqref{c84} in Theorem~8.2. For the question of necessity this reading does not matter, because we show that each of \eqref{c85} and \eqref{c86} can fail when $H$ is bounded.
+
+Section, theorem, equation and page numbers of the work of Nazarov, Treil and Volberg refer to the arXiv preprint~\cite{NTV97}; the journal version~\cite{NTV99} is shorter and numbered differently. We have corrected two misprints of~\cite[Section~8]{NTV97}: the Poisson kernel is printed there without the square, and Green potentials are said to satisfy $\Delta G(\mu)=\mu$, whereas with the Green function above $\Delta G(\mu)=-2\pi\mu$. Neither affects the conditions.
+
+Just before the two theorems, in~\cite[Section~8, p.~29]{NTV97}, the authors write:
+\begin{quote}
+Here we add another list of sufficient conditions to the existing collection of such conditions. We do not know whether our list represent necessary conditions. Most probably it does not. However, our conditions are completely different of those found before.
+\end{quote}
+The conditions found before, which they recall in the same paragraph, are of the type of Zheng's sufficient condition $\sup_{z\in\D}P[v^{1+\eta}](z)P[w^{1+\eta}](z)<\infty$ for some $\eta>0$~\cite{Zh}, where $P[\cdot]$ is the Poisson extension, and its refinements with Orlicz norms~\cite{TVZ}. Nazarov's counterexample~\cite{N} to a question of Sarason~\cite{Sa} shows that $\eta=0$ is not allowed: condition \eqref{c81} alone is not sufficient. The question is therefore which of the conditions \eqref{c81}--\eqref{c86} follow from the boundedness of $H$.
+
+\subsection{What a weight is}\label{sec:readings}
+The answer depends in part on the class of weights. In their introduction Nazarov, Treil and Volberg formulate the two-weight problem as the boundedness on $L^2$ of $M_v^{1/2}HM_w^{1/2}$, where $M_u$ is multiplication by $u$; this makes sense for weights that vanish on sets of positive measure. Their proof of Theorem~8.2 works with continuous test functions. We consider the following classes of pairs $(w,v)$:
+\begin{itemize}
+\item[(R1)] all pairs of weights, with boundedness as in Definition~\ref{def:bdd};
+\item[(R2)] $w>0$ and $v>0$ almost everywhere;
+\item[(R3)] $w^{-1}\in L^1$; then the trigonometric polynomials form a dense subspace of $L^2(w^{-1})$, and boundedness on trigonometric polynomials, which is the literal setting of~\cite{NTV97}, is the same as boundedness on $L^2(w^{-1})$ (Lemma~\ref{lem:density});
+\item[(R4)] $w^{\pm1},v^{\pm1}\in L^1$;
+\item[(R5)] $\log w,\log v\in L^1$. Such weights are $|h|^2$ with $h$ outer in $H^2$, which is the setting of Sarason's question on products of Toeplitz operators~\cite{Sa}.
+\end{itemize}
+Clearly (R4) is contained in (R3) and in (R5), and (R3) and (R5) are contained in (R2).
+
+\subsection{Results}
+
+\begin{mainthm}[necessity of \eqref{c81}]\label{thm:A}
+If $H$ is bounded from $L^2(w^{-1})$ to $L^2(v)$, then $w(z)v(z)\le\|H\|^2$ for all $z\in\D$.
+\end{mainthm}
+
+\begin{mainthm}[pairs that satisfy the conditions]\label{thm:B}
+\begin{enumerate}
+\item[(i)] If $1\le w(z)v(z)\le Q$ for all $z\in\D$, then \eqref{c81}--\eqref{c86} hold, with constants depending only on $Q$. This applies to one-weight pairs: if $v^{\pm1}\in L^1$ and $H$ is bounded on $L^2(v)$, then $w=v^{-1}$ satisfies $1\le wv\le\|H\|^2$ on $\D$.
+\item[(ii)] If $w,v\in L^\infty$, then $H$ is bounded from $L^2(w^{-1})$ to $L^2(v)$, and \eqref{c81}--\eqref{c84} hold: \eqref{c82} and \eqref{c83} with $C=\frac\pi4\|w\|_\infty\|v\|_\infty$, and $\|H_0\|\le\pi(\|w\|_\infty\|v\|_\infty)^{1/2}$.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}\label{thm:C}
+There are weights $w$ and $v$ with $w\ge c>0$, $\log w\in L^1$ and $v(e^{i\theta})=\sin^2(\theta/2)$, such that $H$ is bounded from $L^2(w^{-1})$ to $L^2(v)$ while \eqref{c82}, \eqref{c83}, \eqref{c85} and \eqref{c86} all fail. In fact $G(|w'|^2v)\equiv+\infty$ and $M\equiv+\infty$ on $\D$.
+\end{mainthm}
+
+\begin{mainthm}\label{thm:D}
+There are weights $w$ and $v$, supported in a closed arc and vanishing on sets of positive measure, such that $H$ is bounded from $L^2(w^{-1})$ to $L^2(v)$ while $\|H_0\|_{L^2(w^{-1})\to L^2(v)}=\infty$.
+\end{mainthm}
+
+\begin{mainthm}\label{thm:E}
+There is an absolute constant $B$ with the following property. For every $C<\infty$ there are bounded weights $w$, $v$ with $\|H\|_{L^2(w^{-1})\to L^2(v)}\le B$ for which the best constant in \eqref{c82} exceeds $C$. The same holds for \eqref{c83}, and for $\|H_0\|$ in place of the best constant.
+\end{mainthm}
+
+So for bounded weights, for which \eqref{c81}--\eqref{c84} hold by Theorem~\ref{thm:B}(ii), the constants in \eqref{c82}--\eqref{c84} are not controlled by the norm of $H$. The pairs in Theorems~\ref{thm:C} and~\ref{thm:D} belong to the following classes of Section~\ref{sec:readings}.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+ & (R1) & (R2) & (R3) & (R4) & (R5)\\
+\midrule
+Theorem~\ref{thm:C} & yes & yes & yes & no & yes\\
+Theorem~\ref{thm:D} & yes & no & no & no & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent For Theorem~\ref{thm:C}, the pair fails (R4) only because $v^{-1}\notin L^1$, and Corollary~\ref{cor:O1} shows that no weight $v$ with $v^{-1}\in L^1$ can be paired with that $w$. In summary: \eqref{c81} is necessary for every class; \eqref{c82}, \eqref{c83}, \eqref{c85} and \eqref{c86} are not necessary in the classes (R1)--(R3) and (R5); and \eqref{c84} is not necessary in the class (R1). We do not know whether \eqref{c84} is necessary in the classes (R2)--(R5) or for doubling weights, nor whether \eqref{c82}, \eqref{c83}, \eqref{c85}, \eqref{c86} are necessary in the class (R4) (Section~\ref{sec:open}). By Theorem~\ref{thm:B}(ii) and Proposition~\ref{prop:infwv}, a counterexample to the necessity of \eqref{c84} must have unbounded weights, and it must violate \eqref{c82} or \eqref{c83} or have $\inf_\D wv=0$.
+
+\subsection{Relation to the literature}
+Theorem~\ref{thm:A} is known: the argument is Treil's, recorded by Sarason~\cite{Sa}, and it appears for measures in~\cite[Section~3]{NTV05}. We include the proof in the normalization of $H$ used here; the rank-one part of $H$ matters (Remark~\ref{rem:rankone}). Theorem~\ref{thm:B}(i) is known in substance: Petermichl and Wittwer~\cite{PW} prove estimates of this kind for $A_2$ weights with Bellman functions and Green's formula on the disc. Our proof is a short Bellman-function argument of the type used in~\cite[Section~8]{NTV97}. Theorem~\ref{thm:B}(ii) is elementary.
+
+Theorems~\ref{thm:C}, \ref{thm:D} and~\ref{thm:E} are new as far as we can tell. The pair of measures behind Theorem~\ref{thm:D} is due to Lacey, Sawyer and Uriarte-Tuero~\cite[Theorem~10.1]{LSUT}, who used it to show that the pivotal conditions of~\cite{NTV05} are not necessary for the two-weight inequality. They deduced the boundedness of the Hilbert transform for this pair from their main theorem. We deduce it instead from the characterization of Lacey, Sawyer, Shen, Uriarte-Tuero and Lacey~\cite{LSSU,L}, and we verify the Poisson $A_2$ condition and both testing conditions for all intervals (Section~\ref{sec:cantor}). Heuristically, \eqref{c84} fails for this pair for the same reason as the dual pivotal condition. The two-weight problem for the Hilbert transform itself is solved: \cite{LSSU,L} characterize the boundedness by the Poisson $A_2$ condition and testing conditions for measures without common point masses, and Hyt\"onen~\cite{Hy} removed that restriction. These conditions are of a different nature from those of~\cite{NTV97}, and as far as we can tell the necessity of the latter has not been studied.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects tools: a Riesz-type inequality for Green potentials, an embedding lemma, the definitions of boundedness, and the transfer between the circle and the line. Section~\ref{sec:A} proves Theorem~\ref{thm:A}, Section~\ref{sec:B} proves Theorem~\ref{thm:B} and two further positive results, and Section~\ref{sec:C} proves Theorem~\ref{thm:C} and the part of Theorem~\ref{thm:E} concerning \eqref{c82} and \eqref{c83}. Section~\ref{sec:cantor} presents the Cantor pair and verifies the hypotheses of the two-weight theorem, and Section~\ref{sec:D} proves Theorem~\ref{thm:D} and the rest of Theorem~\ref{thm:E}. Section~\ref{sec:open} discusses the open questions.
+
+%%CONTINUE%%
+
+\end{document}

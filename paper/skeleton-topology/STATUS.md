@@ -9,8 +9,9 @@
 - Paper: `main.tex` (971 lines) / `main.pdf`, **25 pp.**, "On the topology of the skeleton of the gradient flow of the Gaussian
   entire function potential". Author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`); PDF Author "Curated by Paata
   Ivanisvili", Creator and Producer empty. Three pdflatex passes in `/tmp`, with no warnings, no undefined references or citations
-  and no over- or underfull boxes; no auxiliary files in this folder. md5: `main.tex` 11120c19…, `main.pdf` f76aa724…. One figure,
-  drawn in TikZ in the source. The only mention of companies or software agents is the required last line before the bibliography.
+  and no over- or underfull boxes; no auxiliary files in this folder. md5 of the revised version (`REVISIONS.md`): `main.tex`
+  d61296e3…, `main.pdf` 16e0ddf2…; of the audited version: `main.tex` 11120c19…, `main.pdf` f76aa724…. One figure, drawn in TikZ
+  in the source. The only acknowledgment line is the required last line before the bibliography.
 - Written from `targets/skeleton-topology/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`,
   `blind_reconstruction.md`). Audit fixes applied:
   - F1: Theorem 1.4(a), clopen connectivity argument.
@@ -39,26 +40,30 @@ reconstruction).
 | Theorem 1.4(b) | the two sides of e_s lie in the same face ⇔ s is a loop saddle ⇔ e_s is an isthmus | **VERIFIED** (item 2; F2) |
 | Theorem 1.4(c) (Lemma 3.2) | deg m = 1 ⇒ the edge at m belongs to a loop saddle s, m lies in its bulb Ω, K ∩ Ω̄ is an arc, and Ω contains no zero | **VERIFIED** (item 2) |
 | Theorem 1.4(d) | a vertex carrying a loop has degree ≥ 4 or is incident to an isthmus | **VERIFIED** (item 3; F3) |
-| Proposition 3.3 = Theorem 1.8(a) | Ω contains a zero ⇔ K ∩ Ω̄ contains a cycle; a zero-free bulb contains a vertex of degree 1; hence K has a vertex of degree 1 iff some loop saddle has a zero-free bulb | **beyond the verified list, needs a blind check by the paper audits** (constructor §1.3(ii); hostile VALID, not blind-checked) |
+| Proposition 3.3 = Theorem 1.8(a) | Ω contains a zero ⇔ K ∩ Ω̄ contains a cycle; a zero-free bulb contains a vertex of degree 1; hence K has a vertex of degree 1 iff some loop saddle has a zero-free bulb | **beyond the verified list; blind check by paper audit 1: VALID** (constructor §1.3(ii); hostile VALID); one sentence of the proof corrected (audit 1 R1) |
 | Lemmas 4.1, 4.2 | an interior vertex of a patch has the same degree in K and in the patch; an edge of a patch is a cut edge iff it is an isthmus of K | elementary, written for the paper |
-| Theorem 1.5 (§5: Lemmas 5.1–5.3, Corollary 5.4) | soft realisation under (S1)–(S4) | **VERIFIED** (item 4); the routine points R1–R10 of F5 are written out, and the written proof should be read by the paper audits |
+| Theorem 1.5 (§5: Lemmas 5.1–5.3, Corollary 5.4) | soft realisation under (S1)–(S4) | **VERIFIED** (item 4); the routine points R1–R10 of F5 are written out; both paper audits read the written proof, and their corrections are applied (audit 1 R3–R6, audit 2 R2–R4, R6; `REVISIONS.md`) |
 | Theorem 1.6, §6 | (a) wheels W_N, N ≥ 4 (Proposition 6.3, g = z^N − 1; the hub has degree N); (b) the monogon (Proposition 6.4, g = z e^z); (c) all finite patches of the square (Proposition 6.5), hexagonal (Proposition 6.6) and triangular (Proposition 6.8) tilings; vertices of every degree d ≥ 3 | **VERIFIED** (item 5). Propositions 6.3–6.6 and Lemmas 6.1, 6.2, 6.7 are proved analytically, written out for the paper along the lines of the blind reconstruction, with constants checked by `code/constants.py`. Proposition 6.8 is computer-assisted (`code/cert_tilings.py`, `code/cert_triangular_theta.py`). **Flag:** the verdict says "vertices of every degree"; the paper claims every d ≥ 3, with d ≥ 4 from the wheels and d = 3 from three hexagons at a vertex (Proposition 6.6 with Lemma 4.1). Degrees 1 and 2 are not covered (§1.3, §1.4). |
-| Definition 7.1, Lemma 7.2, Theorem 1.8(b) | class 𝒟 and the hot-spot property (H); (H) for every pair in 𝒟 ⇒ a.s. no vertex of degree 1 | **beyond the verified list, needs a blind check by the paper audits** (forward direction of C4a; hostile VALID WITH FIXES F6–F8, not blind-checked) |
+| Definition 7.1, Lemma 7.2, Theorem 1.8(b) | class 𝒟 and the hot-spot property (H); (H) for every pair in 𝒟 ⇒ a.s. no vertex of degree 1 | **beyond the verified list; blind check by paper audit 2: VALID** (forward direction of C4a; hostile VALID WITH FIXES F6–F8); the remark after Definition 7.1 completed (audit 2 R1) |
 | Remark 7.3 | area of the bulb θ/2; the disc example (F7); formal narrow-escape heuristic; converse open | elementary, or heuristic and labelled as such |
-| Proposition 7.4, Corollary 7.5 | vector field criterion (C4b in the audited form): there is no holomorphic q ≢ 0 with Re q′ ≥ 0, ⟨q, v⟩ ≤ 0 on δ₁ ∪ δ₂ and the closed-sector condition at a₀; the special cases q = z − c and q ≡ d | **beyond the verified list, needs a blind check by the paper audits** (hostile VALID WITH FIXES F11, not blind-checked) |
-| Proposition 7.6, Theorem 1.8(c) | if V has a critical point p, then D is not star-shaped with respect to p, so convex pairs have (H); a zero-free bulb is not star-shaped with respect to any critical point and not convex, and the distance to a₀ is not nonincreasing along both separatrices | **beyond the verified list, needs a blind check by the paper audits** (Proposition H of the hostile auditor, unaudited; proof reconstructed for the paper from a nodal-domain argument with Hopf's lemma, attributed to Hatcher's Neumann-convexity argument) |
-| Lemmas 8.1, 8.2 | gaps: G(e) is a gap of B(a_out(e)), and e ↦ G(e) is injective; \|ℒ_b\| ≤ r_b − 1, hence deg(m) − M(m) ≥ the number of loops at m | **beyond the verified list, needs a blind check by the paper audits** (new proof via a last-exit path lemma; extends [Iva1, Lemma 7.5(iii)]) |
-| Proposition 1.9 (§8), Figure 1(d) | a degree-3 vertex on two bigon faces has its three edges going to one vertex m with deg(m) − M(m) > the number of loops at m; if [Iva1, Question 12.4] has an affirmative answer, the configuration Θ, which has no cut edge, is excluded a.s. | **beyond the verified list, needs a blind check by the paper audits** (C6; hostile VALID, not blind-checked; proof completed for the paper with an Euler count, bigons via (P4) and an extra gap at m) |
+| Proposition 7.4, Corollary 7.5 | vector field criterion (C4b in the audited form): there is no holomorphic q ≢ 0 with Re q′ ≥ 0, ⟨q, v⟩ ≤ 0 on δ₁ ∪ δ₂ and the closed-sector condition at a₀; the special cases q = z − c and q ≡ d | **beyond the verified list; blind check by paper audit 1: VALID** (hostile VALID WITH FIXES F11; also checked by paper audit 2: VALID) |
+| Proposition 7.6, Theorem 1.8(c) | if V has a critical point p, then D is not star-shaped with respect to p, so convex pairs have (H); a zero-free bulb is not star-shaped with respect to any critical point and not convex, and the distance to a₀ is not nonincreasing along both separatrices | **beyond the verified list; blind check by paper audit 1 and hostile line-by-line check by paper audit 2: both VALID** (Proposition H of the hostile auditor; proof reconstructed for the paper from a nodal-domain argument with Hopf's lemma, attributed to Hatcher's Neumann-convexity argument) |
+| Lemmas 8.1, 8.2 | gaps: G(e) is a gap of B(a_out(e)), and e ↦ G(e) is injective; \|ℒ_b\| ≤ r_b − 1, hence deg(m) − M(m) ≥ the number of loops at m | **beyond the verified list; blind check by paper audit 2: VALID** (new proof via a last-exit path lemma; extends [Iva1, Lemma 7.5(iii)]) |
+| Proposition 1.9 (§8), Figure 1(d) | a degree-3 vertex on two bigon faces has its three edges going to one vertex m with deg(m) − M(m) > the number of loops at m; if [Iva1, Question 12.4] has an affirmative answer, the configuration Θ, which has no cut edge, is excluded a.s. | **beyond the verified list; blind check by paper audit 2: VALID** (C6; hostile VALID; proof completed for the paper with an Euler count, bigons via (P4) and an extra gap at m) |
 | Conjecture 1.10 | every admissible configuration without cut edges occurs with positive probability, and a.s. K has no isthmus | conjecture; by Proposition 1.9 its first half and an affirmative answer to [Iva1, Question 12.4] cannot both hold |
 | §9 | numerics: no bridge vertex of degree 3 among 441 (6437 maxima; 18.1 expected under independence); deg − M = number of loops at 12,796 further maxima (25,734 together with [Iva1]); no theta configuration at 3018 degree-3 maxima (4.7 expected under independence, P ≈ 0.009) | evidence, labelled as such; outputs in `code/numerics/` |
 | §10 | open: Question 12.5; Question 1.7 and (H); Θ; vertices of degree two; general realisation; the sphere version [NSV07, Question 12.6] | — |
 
-## Beyond the verified list: needs a blind check by the paper audits
-1. Proposition 3.3 = Theorem 1.8(a) (a zero-free bulb contains a vertex of degree 1).
-2. Lemma 7.2 and Theorem 1.8(b): the hot-spot reduction, with fixes F6–F8.
-3. Proposition 7.4 and Corollary 7.5: C4b with F11.
-4. Proposition 7.6 and Theorem 1.8(c): Proposition H.
-5. Lemmas 8.1, 8.2 (gaps) and Proposition 1.9: (R2) ⇒ no theta, C6.
+## Beyond the verified list: blind checks by the paper audits
+1. Proposition 3.3 = Theorem 1.8(a) (a zero-free bulb contains a vertex of degree 1): blind check by paper audit 1, VALID.
+2. Lemma 7.2 and Theorem 1.8(b): the hot-spot reduction, with fixes F6–F8: blind check by paper audit 2, VALID.
+3. Proposition 7.4 and Corollary 7.5: C4b with F11: blind check by paper audit 1, VALID; also checked by paper audit 2, VALID.
+4. Proposition 7.6 and Theorem 1.8(c): Proposition H: blind check by paper audit 1 and hostile line-by-line check by paper
+   audit 2, both VALID.
+5. Lemmas 8.1, 8.2 (gaps) and Proposition 1.9: (R2) ⇒ no theta, C6: blind check by paper audit 2, VALID.
+
+All five items received blind checks: items 1, 3 and 4 by paper audit 1, items 2 and 5 by paper audit 2; item 4 also received a
+hostile check by paper audit 2.
 
 Also written out for the paper and worth a careful read:
 - the analytic proofs in §6 (Lemmas 6.1, 6.2, 6.7, Propositions 6.3–6.6);
@@ -99,7 +104,9 @@ Also written out for the paper and worth a careful read:
   12,938 maxima, Questions 12.1 and 12.4, Remark 12.3, Theorem B, and Theorem 1 of [Iva2].
 
 ## Status
-**Awaiting two independent paper audits.** No audit has been run on the paper yet.
+**Revisions applied, awaiting confirmation by both auditors.** Both paper audits returned PASS WITH MINOR REVISIONS. All
+required changes are applied (audit 1 R1–R8, audit 2 R1–R6, duplicates merged), together with seven of the twelve optional
+suggestions; `REVISIONS.md` lists each change with old and new line numbers, and the reasons for the five declined suggestions.
 
 ## Audits
 - 2026-12-06 22:06 PT: paper audit 1 (bc-b49d69b1…) and paper audit 2 (bc-3b6c38bd…) launched (time box ~3 h, incremental saving). Blind checks of the statements
@@ -118,4 +125,5 @@ Also written out for the paper and worth a careful read:
   audit 2 R6); R4 (l. 442) delete ν₂ (= audit 2 R2); R5 (l. 456, 461) Gronwall bound used outside N′ — weaken to distance η (cf. audit 2 R3); R6 (l. 498, 500)
   choose p_∞ on the unbounded face (cf. audit 2 R4); R7 (l. 631) concavity holds only on [0, π√3/2); R8 (l. 642) Lemma 6.7 needs the p_j pairwise
   incongruent mod Λ.
+- 2026-12-06 23:10 PT: revisions applied (`REVISIONS.md`): all required changes (audit 1 R1–R8, audit 2 R1–R6, duplicates merged; the Gronwall item reconciled as η < 1/4, y_{s,j} the first point at distance 4η, (5.1) applied on a compact neighbourhood N″ ⊂ D(0,R₀+1) ∖ 𝒵_g; the set renamed 𝓑_g) and optional audit 1 O2, O5 and audit 2 O1–O4, O6; declined audit 1 O1, O3, O4, O6 and audit 2 O5, with reasons; only Lemma 6.7 gains a hypothesis; certificates unaffected; `main.tex` d61296e3… (971 lines), `main.pdf` 16e0ddf2… (25 pp.). Awaiting confirmation by both auditors.
 

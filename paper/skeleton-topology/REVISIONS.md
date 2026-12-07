@@ -207,8 +207,8 @@ existing source line, so old and new line numbers agree.
     bibliography."
 
 ## Files
-- Changed: `main.tex`; `main.pdf` (recompiled); `STATUS.md` (the md5 line, the wording of l. 13, the five table rows and the
-  section on the items beyond the verified list, the Status section, and one line appended to the Audits log). New:
-  `REVISIONS.md`.
+- Changed: `main.tex`; `main.pdf` (recompiled); `STATUS.md` (the md5 line, the acknowledgment sentence, the six table rows and
+  the section on the items beyond the verified list, the row of Theorem 1.5, the Status section, and one line appended to the
+  Audits log). New: `REVISIONS.md`.
 - Unchanged: `code/`.
 - Kept in /tmp only: the Crossref record of [Hat25].

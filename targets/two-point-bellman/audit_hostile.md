@@ -34,9 +34,10 @@ answered by Theorem C.
 work of the authors that I found, addresses necessity. One of the authors restated the question as open in 2018 lecture
 slides. So the negative answer and Theorems A, B, C (cube realization), D(i) and Corollary D1 are NEW AS FAR AS WE CAN TELL.
 Theorem D(ii) is KNOWN (Ben-Efraim–Lust-Piquard 2008; also quoted in the source). Contrary to the constructor's tags, the
-substance of TP4 and the "conditional" item §8(3b) are also KNOWN: Davis' constant $\nu_1\approx1.30693$ is best possible
-already for Haar (dyadic) martingales (Davis 1976; Wang, Trans. AMS 1991). Also, $\sigma(1)=1$, the conjecture that TP6 says the
-method cannot reach, was proved in 2026 by a different (set-function) two-point method.
+substance of TP4 and the "conditional" item §8(3b) are also KNOWN: Davis' constant $\nu_1=s_1\approx1.30693$ is sharp already
+for mean-zero dyadic $g$. The source itself says so (src L185–191, citing Davis 1976), and Wang (Trans. AMS 1991) states it for
+Haar functions. Also, $\sigma(1)=1$, the conjecture that TP6 says the method cannot reach, was proved in 2026 by a different
+(set-function) two-point method.
 
 **Required fixes** (none affects the answer to N209): F1 re-tag TP4 / §8(3b) as known and correct "$C_D\approx1.303$"; F2 update
 the context of TP6; F3 the obstacle of Theorem B is locally Lipschitz, not Lipschitz. Recommended additions R1–R5 are in §5.
@@ -86,16 +87,25 @@ the context of TP6; F3 the obstacle of Theorem B is locally Lipschitz, not Lipsc
    "split" of Theorem D ($a=0$, $b=y$, children $(x,2y)$ and $(x,0)$) is exactly this instance. It is not an artefact of
    quantifying over all $b$: the cube induction (via the vector form, Lemma 1(b)) uses (29) at $(x,Y)$ with
    $B=\frac12(\|\mathbf y+\mathbf b\|-\|\mathbf y-\mathbf b\|)$, so it needs exactly the range $|B|\le Y$, and every move of
-   Theorem D satisfies $|b|\le y$. Restricting (29) to $|b|\le y$ therefore keeps sufficiency and does not rescue necessity.
+   Theorem D satisfies $|b|\le y$. Under that restriction, monotonicity is no longer automatic: Lemma 1(a) uses $a=0$ with
+   $|b|>y$. Sufficiency then needs the footnote's $C^1$ argument, which still works (concavity on $[0,\infty)$ from $a=0$,
+   $|b|\le y$, plus $M_y(x,0)\le0$), or monotonicity as a hypothesis. Necessity is not rescued: the Theorem D tree argument
+   uses only (29) at its nodes and $M\ge\widetilde O$ at its leaves, with no monotonicity or finiteness (point 5).
 5. *Real-valuedness.* The source evaluates $M(\mathbb Ef,0)$ as a bound, so $M$ is real valued. Under $M(\cdot,0)\le F<\infty$
    this is automatic: (29) with $y=a=0$ gives $M(x,|b|)\le M(x,0)\le F(x)$, and $M\ge\widetilde O>-\infty$. Hence "no real $M$"
    (Theorems A(iii), D(i)) means exactly "Q fails". By Lemma 1(a), even $(-\infty,\infty]$-valued solutions are $\equiv+\infty$ on
-   every vertical line where they are infinite at one point.
+   every vertical line where they are infinite at one point. In any case, the tree and dyadic inductions of Theorems A, B and
+   D give $M(p,0)\ge$ (tree value) also for $(-\infty,\infty]$-valued $M$, since $M\ge\widetilde O>-\infty$ excludes
+   $\infty-\infty$. So the negative answers hold for extended-valued $M$ as well.
 6. *Vector form.* The companion C. R. note (C. R. Math. Acad. Sci. Paris 355 (2017) 1072–1076, eq. (8)) states the condition
    for $\mathbf y,\mathbf b\in\mathbb R^N$, all $N\ge1$. $N=1$ is (29), and Lemma 1(b) derives the vector form from (29). The
    two formulations define the same class.
 7. *Sharp $F$.* Theorem B uses the best possible $F=B_K$; Theorem D(ii) uses $F=|x|$, attained by constants.
 8. *Bounded range* (the NOTE's Q-J). Not claimed by the constructor. It holds for Theorems B and D; see R2 in §5.
+9. *Regularity of $\widetilde O$.* All three obstacles are non-increasing in $y$, as in every application in the source.
+   Theorem A's obstacle is $C^1$, with a real-analytic variant (Remark 2). For Theorem D, the smooth obstacle
+   $\sqrt{x^2+\varepsilon^2}-\Lambda y\ge|x|-\Lambda y$ has the valid cube bound $F=|x|+\varepsilon$ (at $\Lambda=\frac\pi2$), and
+   still no supersolution by Corollary D1. So no smoothness requirement on $\widetilde O$ rescues necessity.
 
 Verdict: VALID. I found no reading of the source under which the examples fail to answer the question.
 
@@ -163,8 +173,8 @@ $(m,k)=(4,2),(3,3),(2,1),(5,2),(6,1)$ gives
 $\frac{13}4-2\Lambda,\ \frac{11}4-\sqrt3\Lambda,\ \frac32-\sqrt2\Lambda,\ 4-\sqrt5\Lambda,\ \frac72-\sqrt6\Lambda$, equal to the closed form
 in every case. At $\Lambda=\frac\pi2$, $(4,2)$ gives exactly $\frac{13}4-\pi=0.1084073464102067615\ldots>0$ (depth 10).
 
-The inequality $M(0,0)\ge$ (tree value) uses (29) at internal nodes and $M\ge\widetilde O$ at leaves; real-valuedness rules
-out $\infty-\infty$ ✓. Scaling: $\widetilde O$ is 1-homogeneous and (29) is invariant under $(x,y,a,b)\mapsto t(x,y,a,b)$,
+The inequality $M(0,0)\ge$ (tree value) uses (29) at internal nodes and $M\ge\widetilde O$ at leaves; $M\ge\widetilde O>-\infty$
+rules out $\infty-\infty$ ✓. Scaling: $\widetilde O$ is 1-homogeneous and (29) is invariant under $(x,y,a,b)\mapsto t(x,y,a,b)$,
 so $M(0,0)\ge t(\frac{13}4-\pi)$ for every $t>0$ ✓. For general $\Lambda$, take $k=2$ and $\sqrt m\ge\frac43\Lambda$ ✓.
 
 Cross-check with Theorem C (`code_audit/tree_as_relaxed_pair.py`). The $(4,2)$ tree, built as a relaxed pair on
@@ -172,13 +182,15 @@ $\{-1,1\}^{10}$ by the concatenation of Theorem C(i), has constraint residual $0
 $\mathbb E[|f|-\frac\pi2|G|]=0.108407346410$. The cube value of the same $f$ is $-9.73$: a concrete instance of the
 relaxed/cube gap.
 
-Corollary D1 ✓ (for an obstacle $\ge\kappa|x|-\Lambda y-C$, scale the tree; the constant $C$ is lost under scaling).
+Corollary D1 ✓: if $M\ge\widetilde O\ge\kappa|x|-\Lambda y-C$ satisfies (29), then so does $(M+C)/\kappa\ge|x|-(\Lambda/\kappa)y$,
+which (i) forbids.
 Remark (1): correct as a statement, but the threshold is $C_D=\nu_1$ exactly (F1).
 
 Verdict: VALID.
 
-**(ii)** Normalization. The source uses $\partial_jf=\frac12(f-f\circ S_j)$ and itself quotes the $L^1$ endpoint
-$c_1=T_1\ge2/\pi$ from Ben-Efraim–Lust-Piquard (src L633–652). Independent derivation with this convention (the semigroup
+**(ii)** Normalization. The source uses $\partial_jf=\frac12(f-f\circ S_j)$ (src L117–123). It quotes Ben-Efraim–Lust-Piquard
+as $\frac2\pi\,\mathbb E|f-\mathbb Ef|\le\mathbb E|\nabla f|$ at $p=1$ ((3), src L168–169), and again as $T_1=c_1\ge\frac2\pi$
+(src L640, L651). Independent derivation with this convention (the semigroup
 proof of Ivanisvili–Li–van Handel–Volberg, arXiv:1811.05584, §2): with $P_t=e^{-tL}$, $L=\sum_j\partial_j$ ($\partial_j^2=\partial_j$)
 and $\|g\|_\infty\le1$, one has pointwise $|\nabla P_tg|\le e^{-t}(1-e^{-2t})^{-1/2}$. Hence
 $$\mathbb E[(f-\mathbb Ef)g]=\int_0^\infty\sum_j\mathbb E[\partial_jf\,\partial_jP_tg]\,dt\le\mathbb E|\nabla f|\int_0^1\frac{du}{\sqrt{1-u^2}}=\frac\pi2\,\mathbb E|\nabla f| .$$
@@ -226,11 +238,13 @@ Verdict: VALID.
   $\int|g|=29.4767570766030\ldots$, $\int S(g)=23.1075280872640\ldots$ and ratio $1.27563437184999\ldots$, matching
   `l1_certificate.out`.
 
-  Known in substance, however. Wang (Trans. AMS 328 (1991) 393–419) states in the abstract that the constants $\nu_p$ "are also
-  best possible for the Marcinkiewicz–Paley inequalities for Haar functions", and in §1 "The constants are also the best in
-  the Haar case". The source says the same of Davis' work (src L190–191). A constant first term can be removed by one extra
-  fair dyadic step, which preserves both $\int|g|$ and $\int S(g)$. Hence
-  $\sup\{\int|g|/\int S(g):g\text{ mean-zero finite dyadic}\}=\nu_1=1.3069297277\ldots$.
+  Known in substance, however. The source states (Davis02), $\|B_T\|_p\le s_p\|T^{1/2}\|_p$ for $0<p\le2$, as sharp (src
+  L185–189). It adds (src L191, citing Davis 1976): "the same sharp estimates … hold with $B_T$ replaced by an integrable
+  function $g$ on $[0,1]$ with mean zero, and $T^{1/2}$ replaced by the dyadic square function of $g$". Wang (Trans. AMS 328
+  (1991) 393–419, cited in the source) says in the abstract that the constants $\nu_p$ "are also best possible for the
+  Marcinkiewicz–Paley inequalities for Haar functions", and in §1 "The constants are also the best in the Haar case". (If an
+  approximating Haar series has a constant first term, one extra fair dyadic step removes it without changing $\int|g|$ or
+  $\int S(g)$.) Hence $\sup\{\int|g|/\int S(g):g\text{ mean-zero finite dyadic}\}=\nu_1=s_1=1.3069297277\ldots$.
 
   Consequently (25)-certificates (obstacle $|x|-y/c$, $M(x,0)\le|x|$) exist **iff** $c\le1/\nu_1=0.76515\ldots$. For "if", the
   dyadic Bellman function is real when $\Lambda\ge\nu_1$, and
@@ -267,7 +281,8 @@ Verdict: VALID.
   - Cordero-Erausquin–Eskenazis, *Discrete logarithmic Sobolev inequalities in Banach spaces*, J. London Math. Soc. (2024),
     arXiv:2304.03878;
   - Ivanisvili–Li–van Handel–Volberg, *Improving constant in end-point Poincaré inequality on Hamming cube*, arXiv:1811.05584;
-  - Ivanisvili–Russell, *Exponential integrability in Gauss space*, Anal. PDE 16 (2023), arXiv:2004.09704;
+  - Ivanisvili–Russell, *Exponential integrability in Gauss space*, Anal. PDE 16 (2023) 1271–1288 (arXiv:2004.09704, titled
+    there *Exponential integrability for log-concave measures*);
   - Ivanisvili–Volberg, *Martingale transform and square function: some weak and restricted weak sharp weighted estimates*,
     arXiv:1711.10578;
   - Li–Volberg, *Poincaré type and spectral gap inequalities with fractional Laplacians on Hamming cube*, arXiv:1802.04411;
@@ -282,10 +297,12 @@ Verdict: VALID.
   Abstracts only for arXiv:1711.10578 and the Nayar–Rutkowski paper (a direct proof of a sufficiency-type inequality).
   Table of contents and preview only for the monograph.
 - Lecture slides by A. Volberg (ICMAT, 29 May 2018), slide 33: the necessity question is restated as open.
-- Davis/Wang: Wang, *Sharp square-function inequalities for conditionally symmetric martingales*, Trans. AMS 328 (1991)
-  393–419 (abstract, §1, §11); A. Osękowski, *Weak type inequalities for conditionally symmetric martingales* (introduction:
-  "even if we restrict ourselves … to dyadic martingales"); B. Davis, Duke Math. J. 43 (1976) 697–704, through the source's
-  and Wang's summaries (the article itself was not accessible).
+- Davis/Wang: G. Wang, *Sharp square-function inequalities for conditionally symmetric martingales*, Trans. AMS 328 (1991),
+  no. 1, 393–419 (abstract, §1, §11); A. Osękowski, *Weak type inequalities for conditionally symmetric martingales*
+  (introduction: Wang's constants are best "even if we restrict ourselves … to dyadic martingales"); B. Davis, *On the $L^p$
+  norms of stochastic integrals and other martingales*, Duke Math. J. 43 (1976), no. 4, 697–704. Davis was read through the
+  summaries in the source (src L185–191, L225) and in Wang; the article itself was not accessible. Both are in the source's
+  bibliography.
 - General web searches, several phrasings: "two-point inequality" with "necessary" and "Hamming cube" Bellman; least
   supersolution on the Hamming cube; relaxed Bellman function on the cube; impossibility of an $L^1$ Poincaré inequality by a
   two-point function; one-sided Poincaré $\mathbb E|\nabla f|^2\ge c\,\mathbb Ef_+^2$. Nothing relevant beyond the above.
@@ -298,7 +315,8 @@ Verdict: VALID.
   functions satisfying (29), so there is no conflict with Theorem D. The source observes that its own dual functions
   degenerate as $p\to1$ ($s_{p'}\to0$), but it claims nothing about all $M$. Theorem D's impossibility for every $\Lambda>0$
   was not found anywhere.
-- **Davis–Wang** (§3.8): TP4 and §8(3b) are known in substance.
+- **Davis–Wang** (§3.8): TP4 and §8(3b) are known in substance. The dyadic sharpness of $s_1$ for mean-zero $g$ is stated in
+  the source itself (src L191).
 - **$\sigma(1)=1$**: proved in arXiv:2602.20462 (2026). Earlier, Beltran–Ivanisvili–Madrid had $\sigma(1)\ge\sqrt{2^{3/2}-2}\approx0.91$.
 - **Theorem C.** The principle "least supersolution = value of the tree game" is standard in Bellman-function theory (the
   dyadic converse in the source; "Bellman induction" in the monograph). Its realization by relaxed cube pairs was not found.
@@ -316,7 +334,7 @@ Verdict: VALID.
 - KNOWN:
   - Theorem D(ii) (Ben-Efraim–Lust-Piquard 2008, quoted in the source; semigroup proof in arXiv:1811.05584);
   - Lemma 2 (standard);
-  - TP4's conclusion and §8(3b) (Davis 1976; Wang 1991);
+  - TP4's conclusion and §8(3b) (Davis 1976; Wang 1991; stated in the source, src L191);
   - Harper's inequality used in TP7;
   - the general least-supersolution principle behind Theorem C;
   - $\sigma(1)=1$ (2026).
@@ -339,8 +357,9 @@ protocol.
 ### Required (fully specified)
 **F1 (TP4, §8(3a)–(3b), §9 Remark (1), §10, §11 item 5; NOTE TP4 and TP8).**
 - In `constructor_A.md` §8(3b), replace the tag "[conditional on Davis' constant $s_1$ being approached by dyadic martingales]"
-  by "[known: B. Davis, Duke Math. J. 43 (1976) 697–704, as summarized in the source (src L190–191); G. Wang, Trans. Amer. Math.
-  Soc. 328 (1991) 393–419, abstract and §1: $\nu_p$ is best possible also for Haar functions]".
+  by "[known: stated in the source, src L185–191 ((Davis02) and the sentence after it), citing B. Davis, Duke Math. J. 43
+  (1976) 697–704; G. Wang, Trans. Amer. Math. Soc. 328 (1991) 393–419, abstract and §1: $\nu_p$ is best possible also for Haar
+  functions]".
 - Replace its text by: "$\sup\{\int|g|/\int S(g): g$ mean-zero finite dyadic$\}=\nu_1=s_1=1.30692972\ldots$ (a constant first
   term is removed by one extra fair dyadic step). Hence a function $M\ge|x|-y/c$ with (25) and $M(x,0)\le|x|$ exists iff
   $c\le1/\nu_1=0.76515\ldots$. For 'if', the dyadic Bellman function is real for $\Lambda\ge\nu_1$, and
