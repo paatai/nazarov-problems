@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - dilation-lifting (N104): writer running (bc-8ea82c0c…).
-- gef-deviations (N078): paper written (16 pp.); paper audits running (bc-5f7df1b8…, bc-b8b73613…).
+- gef-deviations (N078): both paper audits PASS WITH MINOR REVISIONS (literature fix: GN19 §8.5); round 1 applied (17 pp.); confirmations running.
 - centers-mean-width (N121): paper written (18 pp.); paper audits running (bc-e85d5069…, bc-f53c4e7f…).
 
 ## Fourth wave (launched 09:10 PT) — closed
