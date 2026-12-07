@@ -1,4 +1,4 @@
-**Status: COMPLETE (saved 2026-12-07 17:26 UTC by the system clock). Verdict: PASS WITH MINOR REVISIONS — 4 required text changes (R1–R4), no mathematical error in any result. Re-review round 1 (appended at the end, saved 17:33 UTC): all changes applied correctly; one remaining required change RR1 (undefined symbols in the sentence added at l. 121).**
+**Status: COMPLETE (saved 2026-12-07 17:26 UTC by the system clock). Verdict: PASS WITH MINOR REVISIONS — 4 required text changes (R1–R4), no mathematical error in any result. Re-review round 1 (saved 17:33 UTC): all changes applied correctly; one remaining required change RR1 (undefined symbols in the sentence added at l. 121). Re-review round 2 (appended at the end, saved 17:55 UTC): RR1 resolved, the added real-to-complex reduction in Remark 4.12 is correct, build and PDF clean — PASS.**
 
 # Paper audit 2 — paper/convex-body-domination
 
@@ -357,3 +357,79 @@ passes exit 0, no warning or over/underfull box, still 17 pages, and the sentenc
 
 Optional (not blocking): in `STATUS.md`, update the md5s in line 21. At l. 788, "we have no lower bound" could read "we have
 no lower bound growing with $n$".
+
+## Re-review (round 2)
+
+2026-12-07, 17:46–17:55 UTC. Audited `main.tex` md5 938d226945c3044f04b535c8f7ddae98 and `main.pdf` md5
+de5e44374794e3e5aaf6cf968269f818, the values in `REVISIONS.md` Round 2. I diffed them against the pre-round source
+`/tmp/cbdp_main_before_rr1.tex` (md5 7399bcb5…). Exactly two lines change: l. 121 (§1.3 item 3) and l. 560 (Remark 4.12,
+new "Third, …" paragraph). Lines 1–120 and 561 to the end are byte-identical to the pre-round source. Scratch:
+`/tmp/cbdp_audit2/build_r2/`.
+
+### My RR1
+Resolved. The symbols 𝖲 and H are named in the sentence where they first appear ("for $T\in\{\Sib,H\}$, the sibling Haar
+shift and the Hilbert transform of Theorem 1.6 below"), and their bound is now $\lesssim_{r,s}$.
+
+**Correction to my round-1 check (3).** Audit 1 is right. The paper's functions are real unless stated otherwise
+(Definition 1.3), so the abstract (l. 51), the first sentence of §1.3 item 3 and §6.2(3) (l. 788) are statements about real
+forms. They therefore did need the real-form transfer, and my reading of them as descriptions of LL's complex setting was
+too lenient. The new paragraph supplies the transfer, which settles the point.
+
+### The reduction (Remark 4.12, "Third, …")
+Correct. Each step checks against the paper and the sources:
+1. **The scalar hypothesis.** For n = 1, $(\F^{r,s}_1)(C,\eta)$ is the scalar (r,s) sparse form bound for real u, v
+   (l. 105), with 1 ≤ r, s < ∞ from Definition 1.3.
+2. **The complex extension.** $\Lambda(u,v)=\Lambda(u_1,v_1)-\Lambda(u_2,v_2)+i(\Lambda(u_1,v_2)+\Lambda(u_2,v_1))$ is
+   ℂ-bilinear; I checked $\Lambda(iu,v)=i\Lambda(u,v)$. This is LL's convention: they treat bilinear forms
+   $L^\infty_c\times L^\infty_c\to\mathbb C$ and extend them by $\Lambda(\vec f,\vec g)=\sum_j\Lambda(f_j,g_j)$.
+   - On real ℝⁿ-valued functions this extension equals the paper's $\Lambda(f,g)$.
+   - $|\Lambda(u,v)|\le\sum_{j,k}|\Lambda(u_j,v_k)|$.
+3. **The four families.** For the η-sparse family of the real pair $(u_j,v_k)$, take
+   $a_Q=\av{|u_j|^r}_Q^{1/r}\av{|v_k|^s}_Q^{1/s}$.
+   - Since $|u_j|\le|u|$ and $|v_k|\le|v|$, we have $a_Q\le\av{|u|^r}_Q^{1/r}\av{|v|^s}_Q^{1/s}\le m(x)$ for $x\in Q$.
+   - Lemma 2.2 (`l:sparsesum`) then gives $|\Lambda(u_j,v_k)|\le C\eta^{-1}\int m$; summing the four pairs gives
+     $4C\eta^{-1}\int m$.
+   - $\int m<\infty$, because $m(x)\lesssim|x|^{-d(1/r+1/s)}$ at infinity for $u,v\in L^\infty_c$, and $1/r+1/s>1$.
+4. **From ∫m to a sparse form.** [LoN, (2.1)] is $\|M_{\vec r}(\vec f)\|_{L^1}\eqsim\sup_{\mathcal S}\sum_{Q\in\mathcal
+   S}|Q|\prod_j\av{f_j}_{r_j,Q}$.
+   - LoN number equations by section, and this is the first numbered equation of their §2.
+   - The supremum runs over sparse families, which in LoN means ½-sparse (§2.2 there).
+   - With $\vec r=(r,s)$, the supremum is finite, so a ½-sparse $\mathcal S$ attaining half of it gives
+     $\int m\lesssim_{d,r,s}\sum_{Q\in\mathcal S}|Q|\av{|u|^r}_Q^{1/r}\av{|v|^s}_Q^{1/s}$.
+   - This is exactly the first step of LL's proof of their Theorem 3.4, the arbitrary-cube form of Theorem A, which cites
+     the same equation.
+5. **Applying LL and returning to real forms.** The complex extension satisfies the hypothesis of [LL, Theorem A] with
+   constant $\lesssim_{d,r,s}\eta^{-1}C$ and sparseness ½. Its conclusion holds for ℂⁿ-valued functions, with a
+   $1/(2\cdot3^d)$-sparse family and constant $\lesssim_{d,r,s}n^{1+1/r+1/s}\eta^{-1}C$.
+   - The second part of the remark restricts this to real f, g at a factor 4, so $(\F^{r,s}_n)(C_n,1/(2\cdot3^d))$ holds
+     with $C_n\lesssim n^{1+1/r+1/s}\eta^{-1}C$.
+   - Hence $\gamma^{r,s}_n(\Lambda)\le2\cdot3^dC_n$. Taking the infimum over (C, η) gives the claim, which is trivial if
+     $\gamma^{r,s}_1(\Lambda)=\infty$.
+
+**The new l. 121 sentence** is correct in both parts. The general bound is the reduction above. For 𝖲 and H (d = 1),
+$\gamma^{r,s}_1\lesssim1$, because $(\PW_1)$ implies $(\F^{r,s}_1)$ (l. 536) and both operators have pointwise sparse
+bounds with absolute constants. With the reduction, the abstract, §6.2(3) and `STATUS.md` l. 18 are justified as written.
+
+### Build, PDF, metadata
+- **Build.** Three `pdflatex` passes on a copy each exit with status 0. The final log has no LaTeX or package warning, no
+  undefined reference, no rerun request and no over- or underfull box; its only matches are package banners and an info
+  line. The PDF has 17 pages.
+- **Committed PDF.** It matches the fresh build: both are 473237 bytes and `pdftotext -layout` output is identical.
+  - All 17 pages rendered at 80 dpi are pixel-identical.
+  - All 70 differing bytes lie inside the `/CreationDate`, `/ModDate` and `/ID` strings.
+  - There is no XMP metadata.
+- **Metadata.** `pdfinfo` shows Title "On the dimension dependence of convex body domination", Author "Curated by Paata
+  Ivanisvili", and empty Creator and Producer.
+- **Unchanged parts of the source.** `\hypersetup` (l. 5) and `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+  (l. 46) are unchanged. So are the mandated acknowledgment sentence (l. 801, still the last line before the
+  bibliography) and the bibliography.
+- **Writing rule.** A name search of `main.tex` finds names only in that acknowledgment line.
+- **The inserted text.** It renders correctly in the PDF, with citations [LoN22, (2.1)] and [LL26, Theorem 3.4] and
+  "Lemma 2.2".
+
+### Notes (not blocking, outside the paper)
+- `REVISIONS.md` Round 2 (and the round-2 request) calls `l:sparsesum` "Lemma 2.4". It is Lemma 2.2; Lemma 2.4 is
+  `l:gauss`. The paper itself prints the correct number via `\ref`.
+- `STATUS.md` l. 21 still lists the pre-revision md5s (9911f…, 39a9…); l. 145 has the current ones.
+
+**Verdict (round 2): PASS — the paper may be marked final.**

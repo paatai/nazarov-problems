@@ -2386,6 +2386,8 @@ problems:
   - mean width
   - sharp constants
   - wedges
+  recorded: 2026-12-07 09:48 PT
+  recorded_commit: 1151f2c
 - id: N122
   slug: the-blaschke-lebesgue-problem-in-dimensions-n-3
   title: the Blaschke–Lebesgue problem in dimensions n ≥ 3

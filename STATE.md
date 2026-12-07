@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
+- centers-mean-width (N121): writer running (bc-7fbca10b…).
 - polymer-tails (N216): writer running (bc-9d6107cd…).
 - convex-body-domination (N032): paper (17 pp.): both paper audits PASS WITH MINOR REVISIONS; revised (round 1: Remark 4.11 hypothesis; r, s ∈ [1,2] scope; restated LL bound restricted to S, H; wording); re-reviews running.
 - lattice-lebesgue (N223): version 1 audited (round-1 re-reviews: R5 Example O not open; RR1 fixed); version 2 being written (bc-9a7fa86f…), then version-2 audits.
@@ -141,11 +142,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   t ≍ r: −log P ≍ r²; r ≪ t ≪ r³: −log P ~ 4rt/‖Δh‖_∞ (sharp constant conditional on Seip–Wallstén, else within 0.991); exponential-moment
   threshold θ = 4/A₊; Gaussian asymptotics fail at t = Kr. Blind (09:43 PT): G1–G3 VALID (sharp slope via the published
   Seip–Wallstén theorem; G3 for θ > 0 as stated). Hostile (bc-ad9780c3…): running.
-- centers-mean-width (P139-Q3 / N121, sharp center constants): constructor A (09:11 PT; unaudited): S_d = (d−1)/d for all d (Steiner point vs
-  centroid, width normalization; wedges extremal); S_2 = B_2 = 1/2; (2d−3)/(2d−2) ≤ B_d ≤ 1; mean width: M_d = D_d/γ_d (upper bound conditional
-  on the unrefereed MRTY preprint), M_d ≍ √d. Blind B (09:28 PT): mean-width claims VALID (only the d ≥ 3 upper
-  bound uses the unrefereed preprint). Blind A (09:43 PT): Steiner-point claims A1–A4 VALID
-  (refined form valid with widths). Hostile (bc-b286eed6…): running.
+- centers-mean-width (P139-Q3 / N121, sharp center constants): **N121 PARTIAL** (hostile + blind A + blind B; 09:50 PT):
+  Steiner point vs centroid S_d = (d−1)/d for all d (new AFAWCT; wedges; not attained); Steiner vs boundary centroid B_2 = 1/2,
+  (2d−3)/(2d−2) ≤ B_d ≤ 1 (B_3 ≤ 0.8501701 conditional on MRTY); revolution bodies 1/2; mean width M_d = D_d/γ_d (upper bound conditional on
+  the unrefereed MRTY preprint for d ≥ 3), M_d ≍ √d. Fixes F1 (A4(c) only d ≥ 3), F2 (B7 ≤). Paper writer running (bc-7fbca10b…).
 - polymer-tails (P131-Q3 / N216, tails of Φ = −ln Z^∞ in weak disorder): **N216 SOLVED** (tail probabilities on the log scale; 09:37 PT;
   hostile + blind A + blind B): (R) −ln Q(Φ > u) ≍ u^{1+d} for bounded ξ, α_dλ < 1 (lower bound any β); (L), (M) false (known sharper,
   Junk–Lacoin 2025). New AFAWCT: Theorem D (upper bound), infinite-horizon Theorem A. Open: densities, rest of weak disorder. Paper writer
