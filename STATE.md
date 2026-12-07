@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), zygmund-union (16).
 
 ## Papers in progress
+- two-point-bellman (N209): writer running (bc-0409d1a0…).
 - random-sparse-zygmund (N233): writer running (bc-1cbc0235…).
 - green-potential (N006): writer running (bc-99db6c37…).
 - respectable-interior (N152): paper written (16 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (23:09, 22:59 PT); reviser running (bc-7e1eae7d…).
@@ -80,7 +81,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - two-point-bellman (P120-Q4 / N209, is the two-point Bellman condition necessary for gradient inequalities on the cube?): constructor A claims answer NO
   (22:41 PT): explicit obstacles with the cube bound valid but no real two-point supersolution (Theorem A), including the source's own L¹-Poincaré obstacle
   |x| − Λy (Theorem D; cube bound by Ben-Efraim–Lust-Piquard), sharp-bound gap 1/16 (Theorem B); the least supersolution is a relaxed cube value function
-  (Theorem C). Hostile: no fatal error; blind VALID ⇒ **N209 SOLVED (answer no)** (23:13 PT). Paper writer launched.
+  (Theorem C). Hostile: no fatal error; blind VALID ⇒ **N209 SOLVED (answer no)** (23:13 PT). Paper writer running (bc-0409d1a0…).
 - dirichlet-convex (P006-Q3 / N137, discrete vs continuous Dirichlet kernels for convex domains, absolute constants): bc-a66e38ec…
 - random-sparse-zygmund (W001-Q5 / N233, uniform Zygmund-type inequality for random sparse spectra |A| = n^p): constructor A done (22:36 PT), Q not
   settled; partial claims (Q ⇔ Q for ≤ n−1 arcs; progressions force F(m) ≲ m^{2ℓ−1}; w.h.p. uniform bound for periodized k-arc sets, k ≲ n^{1−p−ε}; sharp

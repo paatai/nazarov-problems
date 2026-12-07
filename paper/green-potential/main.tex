@@ -176,7 +176,7 @@ The first term is nonnegative. For $r<r'<1$ the function $G_{r'}(z,\cdot)-G_r(z,
 
 \begin{lemma}\label{lem:laplace}
 \begin{enumerate}
-\item[(a)] Let $u=(u_1,\dots,u_k)$ be a $k$-tuple of real harmonic functions on an open set, and let $B$ be a $C^2$ function on an open set containing the range of $u$. Then $\Delta(B\circ u)=\sum_{i,j}\partial_i\partial_jB(u)\,\nabla u_i\cdot\nabla u_j$. In particular, if $-d^2B(x)[h,h]\ge\kappa(x)h_1^2$ for all $x$ and all $h\in\R^k$, then $-\Delta(B\circ u)\ge\kappa(u)|\nabla u_1|^2=4\kappa(u)|u_1'|^2$.
+\item[(a)] Let $u=(u_1,\dots,u_k)$ be a $k$-tuple of real harmonic functions on an open set, and let $B$ be a $C^2$ function on an open set containing the range of $u$. Then $\Delta(B\circ u)=\sum_{i,j}\partial_i\partial_jB(u)\,\nabla u_i\cdot\nabla u_j$. In particular, if $-d^2B(x)[h,h]\ge\kappa(x)h_1^2$ for all $x$ in the range of $u$ and all $h\in\R^k$, then $-\Delta(B\circ u)\ge\kappa(u)|\nabla u_1|^2=4\kappa(u)|u_1'|^2$.
 \item[(b)] If $x$ is a real harmonic function and $W>0$ is a $C^2$ function, then
 \[
 \Delta\Bigl(\frac{x^2}{W}\Bigr)=\frac2W\Bigl|\nabla x-\frac xW\nabla W\Bigr|^2-\frac{x^2}{W^2}\Delta W.
@@ -357,7 +357,7 @@ Let $w$, $v$ be weights supported in closed arcs $I$, $J\subset\T$ with $d=\dist
 \begin{proof}
 Let $f\in L^2(w^{-1})$; it vanishes outside $I$. For $e^{i\theta}\in J$ and $e^{i\tau}\in I$ we have $2|\sin\frac{\theta-\tau}2|=|e^{i\theta}-e^{i\tau}|\ge d$, so $|\cot\frac{\theta-\tau}2|\le2/d$, and $\tilde f(e^{i\theta})=\frac1{2\pi}\int f(e^{i\tau})\cot\frac{\theta-\tau}2\,d\tau$ without principal value. Hence $|Hf|\le(1+2/d)\|f\|_{L^1}$ on $J$, and the bound for $\|H\|$ follows from~\eqref{eq:L1}.
 
-For every positive harmonic function $u$ on $\D$ we have $|u'(z)|\le u(z)/(1-|z|^2)$, because $u'(z)=\int u(t)\frac{t}{(t-z)^2}\,dm(t)$ for $u\in L^1(\T)$, and every positive harmonic function is the Poisson integral of a positive measure, for which the same formula holds. Hence the density of $H_0$ is at most $(1-|z|)(1-|z|^2)^{-2}\le(1-|z|^2)^{-1}$, and for $s\in I$, $t\in J$,
+For a weight $u$ we have $u'(z)=\int u(t)\frac{t}{(t-z)^2}\,dm(t)$, hence $|u'(z)|\le u(z)/(1-|z|^2)$. So the density of $H_0$ is at most $(1-|z|)(1-|z|^2)^{-2}\le(1-|z|^2)^{-1}$, and for $s\in I$, $t\in J$,
 \[
 h(s,t)\le\int_\D\frac{1-|z|^2}{|s-z|^2|t-z|^2}\,dA(z)\le\frac4{d^2}\int_\D\bigl(P_z(s)+P_z(t)\bigr)\,dA(z)=\frac{8\pi}{d^2},
 \]
