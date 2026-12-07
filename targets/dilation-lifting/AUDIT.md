@@ -67,3 +67,20 @@ on the gap, a neutral part); its value is an infinite LP with an explicit dual.
 - Blind reconstruction B, level 1 (`blind_statements_B.md`: D1 = Thm 3.3, D2 = Props 3.1–3.2, D3 = Lemma 4.1, D4 = Lemma 5.1, D5 = Props 5.3, 5.5,
   D6 = Lemma 5.6 + Cor. 5.7): bc-e4f5f5d5… → `blind_reconstruction_B.md`.
 
+## Blind reconstruction B, level 1 (bc-e4f5f5d5…, `blind_reconstruction_B.md`), finished 2026-12-07 10:29 PT — recorded by the coordinator
+From `blind_statements_B.md`, `NOTE.md` §§1–5 and [BN] only, own proofs. **D1–D4 VALID; D5, D6 VALID WITH FIXES (statement wording only)**:
+- D1 (Thm 3.3): the test set B′ = (0, δb] gives val = φ_κ(S(b)) − (three nonnegative deficits); zero deficit forces every piece to avoid
+  (δb, b) (an exponential piece cannot be completed log-concavely inside a bounded interval) and λ_inc to match a strictly decreasing density;
+  the supremum is attained by compactness (own proof that weak limits of log-concave laws, Diracs included, are log-concave).
+- D2 (Props 3.1–3.2): (a) ν_κ is a Gamma mixture of exponential laws, value S(δb) = φ_κ(S(b)), matching upper bound from B′ = (0, δb];
+  (b) Jensen for t ↦ t^δ, then the strict power-mean inequality for κ > 0.
+- D3 (Lemma 4.1): (F2), homogeneity of M_κ and ∂_y M_κ(G, y; δ) = (1−δ)(M_κ/y)^{1−κ} ≤ 1 − δ for y ≥ G, κ ≤ 1.
+- D4 (Lemma 5.1): ρ_s log-concave, the Gamma(m,1) integral gives G, (F1) and the Laplace transform give 1 − φ_κ(G(b)); (i) Ψ convex is automatic
+  for κ-concave ν; (ii) Lemma T fails for power-type left tails (log Ψ′ decays only logarithmically, a concave log Ψ′ must decay linearly).
+- D5 (Props 5.3, 5.5): (a) VALID; (b) VALID for the normalized μ = V^{−(m+1)}/N (as in the constructor's Prop. 5.5, "μ ∝ …"; the blind
+  statement omitted the normalization).
+- D6 (Lemma 5.6, Cor. 5.7): (a), (b) VALID; (c) true, but D5(b) covers only b ≥ 0; b < 0 needs the certificate λ_inc = μ|_J (increasing density)
+  — exactly the constructor's "for b ≤ 0 by Fact 1.2" in Prop. 5.5; the blind statement omitted it.
+Coordinator's check: both fixes concern the wording of the blind statements, not `constructor_B.md`. Status: constructor B's main claims
+(Thm 3.3, Props 3.1–3.2, Lemma 4.1, Lemma 5.1, Props 5.3, 5.5, Lemma 5.6, Cor. 5.7) blind-verified; hostile audit B (bc-6d8d215b…) running.
+

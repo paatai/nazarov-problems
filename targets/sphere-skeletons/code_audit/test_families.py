@@ -80,8 +80,10 @@ if __name__ == "__main__":
         Q, _ = np.linalg.qr(rng.standard_normal((3, 3)))
         show(name, classify(a @ Q.T, ngrid=8000), exps[name])
     # Hessian eigenvalues at edge midpoints (Sec. 5.2 step (3))
-    for name, (i, j) in [('tetra', (0, 1)), ('octa', (0, 1)), ('icosa', None)]:
+    for name, ij in [('tetra', (0, 1)), ('octa', (0, 1)), ('icosa', None)]:
         a = platonic(name)
+        if ij is not None:
+            i, j = ij
         if name == 'icosa':
             x0 = np.array([0, 0, 1.0])
         else:

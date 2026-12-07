@@ -117,8 +117,25 @@ def newton_vec(X, a, maxit=80, maxstep=0.2):
     ok = alive & (np.linalg.norm(sg, axis=1) < 1e-8) & (np.min(r2, 1) > 1e-10)
     return X[ok]
 
+def extra_starts(a):
+    """midpoints of pairs of zeros and small circles around zeros (resolves clusters)."""
+    pts = []
+    N = len(a)
+    for i in range(N):
+        dmin = min([np.linalg.norm(a[i] - a[j]) for j in range(N) if j != i] + [2.0])
+        e1, e2 = tangent_basis(a[i])
+        for rf in (0.15, 0.35, 0.6):
+            for th in np.linspace(0, 2 * np.pi, 16, endpoint=False):
+                v = rf * dmin * (np.cos(th) * e1 + np.sin(th) * e2)
+                y = a[i] + v; pts.append(y / np.linalg.norm(y))
+        for j in range(i + 1, N):
+            y = a[i] + a[j]
+            if np.linalg.norm(y) > 1e-8:
+                pts.append(y / np.linalg.norm(y))
+    return np.array(pts)
+
 def crit_newton(a, ngrid=4000):
-    X0 = fib_sphere(ngrid)
+    X0 = np.vstack([fib_sphere(ngrid), extra_starts(a)])
     X0 = X0[np.min(np.linalg.norm(X0[:, None, :] - a[None], axis=2), 1) > 1e-3]
     Xs = newton_vec(X0, a)
     pts = []
