@@ -1,0 +1,5 @@
+M=24 N=512 s_max=20: R_max(grid/grid)=1.08961 at s=3.20; grid max at t=0 / exact = 0.999983; R_max(grid/exact)=1.08959; spectral tail=5.1e-15
+
+real	3m39.653s
+user	3m30.694s
+sys	0m8.805s

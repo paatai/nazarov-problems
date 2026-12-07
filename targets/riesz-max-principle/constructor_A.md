@@ -1,7 +1,10 @@
-STATUS: constructor A, first pass, COMPLETE draft (2026-12-07 23:21 UTC); not audited, self-checked once (§§1–4). §§1–5
-written, and the §3 numerics are final for this pass. No counterexample found. New: Theorem 4.1 (s = 1 on spheres) and
-Theorem 4.5, which gives C*(d,s) ≥ ρ_m(s) → ∞ as s ↑ m for each integer m ≤ d−1, in particular as s ↑ d−1. Also
-Prop. 5.1 (untruncated Menger identity, s = 1). Missing lemmas (ML_s), (ML_1) in §5.3.
+STATUS: constructor A, first pass, COMPLETE draft (2026-12-07 23:33 UTC); not audited, self-checked once (§§1–4). §§1–5
+written, and the §3 numerics are final for this pass. No counterexample found. New results:
+* Theorem 2.6: the sharp planar constant is exactly ρ_m(s) for m−1 ≤ s < m.
+* Theorem 4.1: s = 1 on spheres.
+* Theorem 4.5: C*(d,s) ≥ ρ_m(s) → ∞ as s ↑ m for each integer m ≤ d−1, in particular as s ↑ d−1.
+* Prop. 5.1: untruncated Menger identity, s = 1.
+Missing lemmas (ML_s), (ML_1) in §5.3.
 
 # Constructor A — maximum principle for s-Riesz transforms below codimension 1 (N047)
 
@@ -20,6 +23,10 @@ Balls B(x,r) are open; closed balls are covered by μ(B̄(x,r)) ≤ θ_μr^s (Re
 * [proved] Density reformulation with explicit constants (Prop. 1.2, Lemma 1.3, Cor. 1.4). Heredity C*(m,s) ≤ C*(d,s)
   (Prop. 2.1). Planar class for m−1 ≤ s < m (Thm 2.3); in ℝ³ this covers every s ∈ [1,2). Spheres for s = 1 (Thm 4.1).
   Isolated clusters excluded (Prop. 4.3). Menger identity for s = 1 (Prop. 5.1).
+* [proved] **Sharp planar constant** (Thm 2.6). For m−1 ≤ s < m, measures with continuous density on an m-plane in ℝ^d
+  satisfy the principle with constant exactly ρ_m(s). In ℝ³ this is ρ_2(s) for every s ∈ [1,2), e.g. π/2 at s = 1. The
+  proof represents the off-plane field as an integral of the in-plane field, via the Caffarelli–Silvestre-type identity
+  (2.6.2), and closes with a weighted Cauchy–Schwarz inequality.
 * [proved] **Lower bound** (Thm 4.5). C*(d,s) ≥ ρ_m(s) for 1 < s < m ≤ d−1 and for 0 < s < m = 1. In ℝ³,
   C*(3,s) ≥ (√π/2)Γ(1−s/2)/Γ((3−s)/2) ~ 1/(2−s), and C*(3,1) ≥ π/2. So the constant must blow up as s ↑ d−1, while
   C*(d,s) = 1 on [d−1,d). More generally it blows up as s ↑ m for every integer m ≤ d−1, which includes the constant of
@@ -181,7 +188,8 @@ all integrals converge absolutely because |∇φ(x)| ≲ (1+|x|)^{2β−m−1} �
 **Theorem 2.3 (planar class) [proved].** Let 2 ≤ m < d, m−1 ≤ s < m, f ∈ C_c(ℝ^m), f ≥ 0, f ≢ 0, μ := μ_f. Then
   sup_{ℝ^d}|R^sμ| ≤ (1 + C_1(d,s)c_g(m,s)) sup_{supp μ}|R^sμ|.
 For s = m−1 the constant can be taken (1 + c_N(s)²)^{1/2} with c_N(s) := √π Γ(s/2+1)/Γ((s+1)/2); for s = 1 (m = 2, any d ≥ 3)
-this is (1+π²/4)^{1/2} ≈ 1.862. In particular, **in ℝ³ every measure with continuous density on a plane satisfies the maximum
+this is (1+π²/4)^{1/2} ≈ 1.862. Theorem 2.6 improves the constant to the sharp value ρ_m(s) for all m−1 ≤ s < m
+(π/2 for s = 1). In particular, **in ℝ³ every measure with continuous density on a plane satisfies the maximum
 principle for every s ∈ [1,2)**, and by thickening (proof of Prop. 2.1) no family of thin slabs around a plane, with a fixed
 continuous profile f, can be a counterexample in ℝ³.
 
@@ -199,13 +207,69 @@ The two parts are orthogonal: |R^sμ(x′,h)|² ≤ A_m²(1 + c_N²). ∎
 
 *Remark 2.4.* For s ∈ (m−1,m) the same subordination holds with the fractional Poisson kernel
 P_h = c h^{α}(|z′|²+h²)^{−(m+α)/2}, α = m−s+1 ∈ (1,2) (Caffarelli–Silvestre extension; (|z′|²+y²)^{(α−m)/2} is the fundamental
-solution of div(y^{1−α}∇·)), which gives the constant (1 + c_N(s)²c_g²)^{1/2}; not needed above.
+solution of div(y^{1−α}∇·)). This is proved in Theorem 2.6, Step 1(ii), identity (2.6.2), and Theorem 2.6 gives the sharp
+constant.
 
 *Remark 2.5 (what the planar class does and does not say).* For m−1 ≤ s < m the in-plane problem is the solved range, so the
 planar class in ℝ³ is a genuinely "codimension > 1" class (s < d−1 = 2) on which the principle holds with an explicit constant.
 It cannot be pushed to measures with continuous density in a slab of fixed thickness: the proof uses that the normal component
 of R^sμ vanishes on the support, which fails in the interior of a slab at scales below the thickness. Heredity shows conversely
 that planar counterexamples for s < m−1 would be counterexamples in ℝ^m; so planar classes never give new counterexamples.
+
+**Theorem 2.6 (sharp planar constant) [proved].** Let 2 ≤ m < d, m−1 ≤ s < m, f ∈ C_c(ℝ^m), f ≥ 0, f ≢ 0, μ := μ_f. Then
+  sup_{ℝ^d}|R^sμ| ≤ ρ_m(s) sup_{supp μ}|R^sμ|,  ρ_m(s) = Γ((m−s)/2)Γ((m+1)/2) / (Γ(m/2)Γ((m+1−s)/2)),
+and ρ_m(s) is sharp (Theorem 4.5(a),(b)). So the best constant for measures with continuous density on an m-plane is exactly
+ρ_m(s). In ℝ³ it is ρ_2(s) = (√π/2)Γ(1−s/2)/Γ((3−s)/2) for every s ∈ [1,2): π/2 at s = 1, 2.622 at s = 1.5, and ~ 1/(2−s).
+At s = m−1, ρ_m(m−1) = c_N(m−1).
+
+*Proof.* Put α := m−s+1 ∈ (1,2], E := R_m f and A := sup_{supp f}|E| = sup_{ℝ^m}|E| (Lemma 2.2(a)). Let
+w_h(z) := (|z|²+h²)^{−(m+α)/2} and J_k := ∫_{ℝ^m}w_1|z|^k dz = (σ_{m−1}/2)B((m+k)/2, (α−k)/2) for −m < k < α. Put
+c := 1/J_0 and P_h := c h^α w_h, so that P_h > 0 and ∫P_h = 1. Fix an off-plane point; by translation it is (0, he) with
+e a unit normal and h > 0. The field there is (T, Ne) with T ∈ ℝ^m.
+
+*Step 1 (representation).* We claim
+  T = c h^α∫w_h(y)E(y)dy = (P_h∗E)(0),  N = c h^{α−1}∫w_h(y) y·E(y)dy.   (2.6.1)
+(i) Case s = m−1 (α = 2, c = m/σ_{m−1}). Let u := (m−2)^{−1}∫|x−y|^{2−m}f(y)dy (m ≥ 3), or u := −∫log|x−y|f(y)dy (m = 2).
+Then u ∈ C¹, ∇u = E, and Δu = −σ_{m−1}f in the sense of distributions. Directly,
+T = ∫y(|y|²+h²)^{−m/2}f dy and N = −h∫(|y|²+h²)^{−m/2}f dy. Put G := (|y|²+h²)^{(2−m)/2}/(2−m) (or ½log(|y|²+h²) if m = 2),
+so ∇G = y(|y|²+h²)^{−m/2} and ΔG = mh²w_h. Insert f = −Δu/σ_{m−1} and integrate by parts; for T also use ∂_jE_i = ∂_iE_j.
+This is justified with a cutoff: E = O(|y|^{1−m}), u = O(|y|^{2−m}) or O(log|y|), and the kernels and their derivatives
+decay fast enough. The result is (2.6.1).
+(ii) Case m−1 < s < m (so s > 1). Let Ũ(x) := (s−1)^{−1}∫|x−y|^{1−s}dμ(y), so R^sμ = ∇Ũ, and u := Ũ(·,0), so ∇u = E. The
+extension identity is
+  P_h ∗ |·|^{α−m} = (|·|²+h²)^{(α−m)/2}  on ℝ^m  (0 < α < m).   (2.6.2)
+To prove it, put p := (m+α)/2 and q := (m−α)/2, so p + q = m. Write both factors by Gaussian subordination,
+(|z|²+h²)^{−γ} = Γ(γ)^{−1}∫_0^∞t^{γ−1}e^{−t(|z|²+h²)}dt (also with h = 0), and use
+e^{−t|·|²}∗e^{−τ|·|²}(x) = (π/(t+τ))^{m/2}e^{−tτ|x|²/(t+τ)}. By Tonelli (all integrands are positive) the left side at x is
+  cπ^{m/2}h^αΓ(p)^{−1}Γ(q)^{−1}∫_0^∞∫_0^∞t^{p−1}τ^{q−1}(t+τ)^{−m/2}e^{−th²−tτ|x|²/(t+τ)}dτdt.
+Substitute τ = tσ and integrate in t; the power of t is m/2 − 1. The double integral becomes
+  Γ(m/2)∫_0^∞σ^{q−1}(h² + σ(h²+|x|²))^{−m/2}dσ = Γ(m/2)h^{−α}(h²+|x|²)^{−q}B(q, α/2),
+by the substitution σ = h²u/(h²+|x|²). Since B(q,α/2) = Γ(q)Γ(α/2)/Γ(m/2), the left side of (2.6.2) equals
+cπ^{m/2}Γ(α/2)Γ(p)^{−1}(h²+|x|²)^{−q}. The constant is 1 because 1/c = J_0 = π^{m/2}Γ(α/2)/Γ(p). Since α − m = 1 − s,
+(2.6.2) and Tonelli give Ũ(x′, he) = (P_h∗u)(x′). Hence T = P_h∗E, and N = ∂_h(P_h∗u) = (∂_hP_h)∗u. A direct computation gives
+∂_h(h^αw_h) = h^{α−1}(|z|²+h²)^{−(m+α)/2−1}(α|z|² − mh²) = −h^{α−1}div Z_h, where Z_h(z) := z w_h(z). Integrating by
+parts (Z_h = O(|z|^{1−m−α}), u = O(|z|^{α−m})) gives N = −c h^{α−1}(Z_h∗·E)(0), which is (2.6.1).
+
+*Step 2 (Cauchy–Schwarz).* By (2.6.1) and the substitution y = hz, for a ∈ ℝ^m and β ∈ ℝ,
+  a·T + βN = c∫w_1(z)(a + βz)·E(hz)dz,  so  |a·T + βN| ≤ cA∫w_1|a + βz|dz.
+By Cauchy–Schwarz with the weight |z|, (∫w_1|a+βz|)² ≤ J_1·∫w_1|z|^{−1}|a+βz|² = J_1(|a|²J_{−1} + β²J_1); the cross term
+vanishes by oddness. Now J_{−1}/J_1 = Γ((m−1)/2)Γ((α+1)/2)/(Γ((m+1)/2)Γ((α−1)/2)) = (α−1)/(m−1) = (m−s)/(m−1) ≤ 1,
+because s ≥ 1. Hence |a·T + βN| ≤ cJ_1A(|a|²+β²)^{1/2}, with cJ_1 = J_1/J_0 = Γ((m+1)/2)Γ((α−1)/2)/(Γ(m/2)Γ(α/2)) =
+ρ_m(s). Taking the supremum over unit (a,β) gives |R^sμ(0,he)| ≤ ρ_m(s)A. On the plane |R^sμ| = |E| ≤ A, and
+sup_{supp μ}|R^sμ| = A. ∎
+
+*Remarks.* (a) The proof uses positivity only through Lemma 2.2(a), i.e. |E| ≤ A on all of ℝ^m. The Cauchy–Schwarz step is
+exact in the normal direction (a = 0). It needs s ≥ 1 only through J_{−1} ≤ J_1, which is an equality exactly when s = 1.
+(b) (2.6.1) says that the tangential part is a Poisson-type average of E, and the normal part is the integral of E against
+a constant-sign radial kernel of total mass ρ_m(s). This is the planar mechanism; it has no analogue off a plane.
+(c) For s < m−1 the planar class contains the open problem MP(m,s) (heredity, Prop. 2.1). So m−1 ≤ s < m is the full
+range in which the planar class can be settled, and there the answer is now exact.
+*Checks [numerical].*
+* `check_planar_sharp.py` (s = 1, m = 2): for a sum of three Gaussian bumps, (2.6.1) agrees with direct quadrature to 15
+  digits. The norm (1/π)∫w_1|a+βz|dz on |a|² + β² = 1 increases monotonically from 1 (tangential) to π/2 (normal).
+* `check_extension.py`: (2.6.2) holds to 12 digits at s = 1.25, 1.5, 1.75 (m = 2), at three points each; also
+  J_1/J_0 = ρ_2(s) and J_{−1}/J_1 = 2−s.
+* The disc LP of §3 stays below ρ_2(s): 1.547, 1.845, 2.304 and 2.984 at s = 1, 1.25, 1.5 and 1.75.
 
 ---------------------------------------------------------------------------------------------------------------------------
 ## 3. Numerical counterexample search (d = 3) [numerical]
@@ -402,8 +466,8 @@ with m = d; [EN18, §1], [ENV]). So no maximum principle with a constant uniform
 must lose a factor ≳ (d−1−s)^{−1}; in particular the ENV mechanism, which gives constant 1 for s ∈ [d−1,d), cannot be
 continued below d−1 with bounded constants. For d ≥ 4 the same blow-up happens as s ↑ m at the interior integers
 m = 2, …, d−2 of the range [1, d−1). By (c), the non-explicit constant of [EN18, Thm 2.3] (0 < s < 1) also blows up as
-s ↑ 1, in every dimension. At s = m−1, ρ_m(m−1) = √πΓ((m+1)/2)/Γ(m/2) = c_N(m−1): the normal-part constant of
-Theorem 2.3 is sharp, and the planar-class constant for s = m−1 lies in [c_N, (1+c_N²)^{1/2}].
+s ↑ 1, in every dimension. By Theorem 2.6 the lower bound (a)/(b) is attained: for m−1 ≤ s < m the best constant
+for measures on an m-plane equals ρ_m(s) exactly (at s = m−1, ρ_m(m−1) = c_N(m−1)).
 
 *Proof.* Work on ℝ^m × {0} ⊂ ℝ^d. For g ∈ C_c(ℝ) with 0 ≤ g ≤ 1 and Lipschitz constant L_g put
 f_g(x′) := |x′|^{s−m}g(log|x′|). This is continuous, ≥ 0, supported in an annulus; let μ_g := f_g dx′ ⊗ δ_0.
@@ -541,5 +605,13 @@ spherical for s = 1, radial, axisymmetric surfaces numerically). The answer to "
 d = 3, s ∈ [1,2). New negative information (Thm 4.5): C(d,s) must be ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1, so the ENV-type
 constant-1 principle has no bounded-constant continuation below codimension 1. More generally C(d,s) ≥ ρ_m(s) → ∞ as s ↑ m
 for every integer m ≤ d−1. The extremal structures are flat m-planes with the s-homogeneous density, and bending them
-destroys the effect (§3, cones). For use in ENV/NToV schemes, the usable substitutes proved here are (V3) with explicit
-constants (Prop. 1.2) and the class results (Thms 2.3, 4.1).
+destroys the effect (§3, cones). On the planar class the bound is attained exactly (Thm 2.6). For use in ENV/NToV schemes,
+the usable substitutes proved here are:
+* (V3) with explicit constants (Prop. 1.2);
+* the class results (Thms 2.3, 2.6, 4.1). The sharp planar constant ρ_m(s) is the benchmark that any general constant must
+  meet.
+
+*Heuristic conjecture (not proved).* C*(3,s)·(2−s) → 1 as s ↑ 2: near codimension 1 the flat s-homogeneous sheet is
+extremal. The evidence is Theorems 2.6 and 4.5 (the planar class gives exactly ρ_2(s) ~ 1/(2−s)), the cone family (bending
+lowers the ratio sharply) and the LP search (no ratio above ρ_2(s) for s > 1). At s = 1 the flat sheet is not extremal: the
+hemisphere gives 1.77 > π/2 [numerical].

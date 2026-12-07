@@ -1,6 +1,6 @@
 STATUS: locked note v1.0 (2026-12-07), first version by note-writer A. The §6 ledger was updated at the end of constructor
-A's first pass (2026-12-07 23:21 UTC). Nothing audited. Not refuted. New rigorous lower bound: C*(d,s) ≥ ρ_m(s) → ∞ as s ↑ m
-for every integer m ≤ d−1, in particular as s ↑ d−1 (L14, L17).
+A's first pass (2026-12-07 23:33 UTC). Nothing audited. Not refuted. New rigorous lower bound: C*(d,s) ≥ ρ_m(s) → ∞ as s ↑ m
+for every integer m ≤ d−1, in particular as s ↑ d−1 (L14, L17). The bound is attained on the planar class (L19).
 
 # NOTE — target `riesz-max-principle` (problem N047; catalogue P118-Q1 / P083-Q3 / P082-Q2; ATT-eiderman-nazarov-riesz-maximum-principle)
 
@@ -141,7 +141,8 @@ form ℛ^nη for n<d−1." Citation database search: 0 works citing [EN18] (open
 * Compactness + reflectionless for **integer** s: flat reflectionless measures exist; the blow-up limit is flat, no contradiction.
 * Infinite flat measures H^s|_L are not in 𝒜_d; their thickenings have |R| ≍ const on the support.
 * Constructions that are planar (any continuous profile on a 2-plane, fixed thin thickening), spherical for s = 1, or straight
-  "line × cross-section" tubes (infinite model) cannot give counterexamples in d = 3 (constructor_A Thms 2.3, 4.1, Prop. 4.4).
+  "line × cross-section" tubes (infinite model) cannot give counterexamples in d = 3 (constructor_A Thms 2.3, 2.6, 4.1,
+  Prop. 4.4). The best constant for planar measures in ℝ³ is exactly ρ_2(s) (Thm 2.6).
 * Any argument giving a constant bounded uniformly as s ↑ d−1 (e.g. a perturbation of the s = d−1 harmonic case): impossible,
   C*(d,s) ≥ ρ_{d−1}(s) → ∞ (constructor_A Thm 4.5). The same holds as s ↑ m for every integer m ≤ d−1, including m = 1, so
   the constant of [EN18, Thm 2.3] also blows up as s ↑ 1.
@@ -161,6 +162,7 @@ form ℛ^nη for n<d−1." Citation database search: 0 works citing [EN18] (open
 | L5 | hereditary: C*(m,s) ≤ C*(d,s) for s < m ≤ d | [proved] | constructor_A §2, Prop. 2.1 |
 | L6 | planar class: μ = f dH^m on an m-plane, 2 ≤ m < d, m−1 ≤ s < m: sup_{ℝ^d}|R^sμ| ≤ (1 + C_1c_g) sup_{supp μ}|R^sμ|; s = m−1: C = (1+c_N(s)²)^{1/2}, c_N(s) = √π Γ(s/2+1)/Γ((s+1)/2), c_N(1) = π/2 | [proved] (the s ∈ (m−1,m) case reproduces the ENV positive-maximum argument in-plane, Lemma 2.2) | constructor_A §2, Thm 2.3 |
 | L7 | in d = 3 every measure with continuous density on a 2-plane satisfies the inequality for every s ∈ [1,2) | [proved] | constructor_A §2, Thm 2.3 |
+| L19 | **sharp planar constant**: for 2 ≤ m < d, m−1 ≤ s < m, μ = f dH^m on an m-plane: sup_{ℝ^d}|R^sμ| ≤ ρ_m(s) sup_{supp μ}|R^sμ|, and ρ_m(s) is attained (L14); in ℝ³ the planar constant is exactly ρ_2(s) for all s ∈ [1,2) (π/2 at s = 1). Proof: off-plane field = explicit integrals of the in-plane field (extension identity P_h∗|·|^{α−m} = (|·|²+h²)^{(α−m)/2}, α = m−s+1) + weighted Cauchy–Schwarz (needs s ≥ 1) + in-plane principle (Lemma 2.2(a)) | [proved] (identity and constants checked numerically to 12–15 digits) | constructor_A §2, Thm 2.6 |
 | L8 | line × cross-section model (s = 1, infinite): ratio ≤ 4; straight tubes and parallel bundles have |R| ≥ πλ/4 on the support | [proved] (model statement, infinite product) | constructor_A §4, Prop. 4.4 |
 | L9 | non-integer s: a counterexample sequence yields a nonzero reflectionless measure | [conditional on the compactness step (C_s) of EN18 Thm 2.3, not re-verified for s > 1] | NOTE §3 item 3; constructor_A §5.2 |
 | L10 | LP search, axisymmetric piecewise-constant surface densities in ℝ³ (19 regions: spheres, caps, bands, discs, cylinders, cones, two spheres, nested spheres and hemispheres, disc stacks and towers, annulus + disc, thin tori and tubes) at s ∈ {1, 1.5}, plus disc scans at s ∈ {1.25, 1.75}, with post-check: largest ratios 1.77 (s = 1, hemisphere), 1.85 (s = 1.25), 2.31 (s = 1.5), 2.98 (s = 1.75); all below ρ_2(s) except at s = 1 (1.77 > π/2); stable under refinement, saturating as the test point approaches the support; no growth | [numerical] | constructor_A §3 |

@@ -1,0 +1,799 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={An improved exponent in the distributional inequality for Rademacher Fourier series},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{heuristic}[theorem]{Heuristic}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\RF}{L^2_{\mathtt{RF}}}
+\newcommand{\PRF}{P_{\mathtt{RF}}}
+\newcommand{\Exp}{\mathrm{Exp}_{\mathtt{loc}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\raggedbottom
+
+\begin{document}
+
+\title[Distributional inequality for Rademacher Fourier series]{An improved exponent in the distributional inequality for Rademacher Fourier series}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A61; Secondary 42A05, 30B20, 60E15}
+\keywords{Rademacher Fourier series, random signs, distributional inequality, logarithmic integrability, Tur\'an lemma, small shifts, Hanson--Wright inequality}
+
+\begin{abstract}
+For a Fourier series $f=\sum_k a_k\xi_k e^{2\pi ik\theta}$ with independent Rademacher signs $\xi_k$, regarded as a function on $Q=\Omega\times\mathbb T$ with the product measure $\mu$, Nazarov, Nishry and Sodin proved that
+\[
+\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log^6\frac{2}{\mu(E)}\Bigr)\int_E|f-b|^2\,d\mu
+\]
+for every measurable set $E\subset Q$ of positive measure and every random constant $b$ with $\|b\|_\infty<\frac1{20}\|f\|_2$. They remarked that the power $6$ is not the best possible and that it cannot be replaced by any number less than $2$. We prove the inequality with the power $4$. Consequently $\mu\{|f-b|<e^{-\lambda}\|f\|_2\}\le2e^{-c\lambda^{1/4}}$ for $\lambda\ge0$, and $\int_Q|\log|f-b||^p\,d\mu\le(Cp)^{4p}$ when $\|f\|_2=1$ and $p\ge1$. The new ingredient is a dimension bound: if $T_E$ is the compression of multiplication by $\mathbf 1_E$ to the space of Rademacher Fourier series, then the spectral subspace of $T_E$ for the interval $[0,\frac12\mu(E))$ has dimension $O(\log\frac{2}{\mu(E)})$, while the corresponding subspace in the original argument has dimension of order $\log^2\frac{2}{\mu(E)}$. The bound follows from a trace argument and the Hanson--Wright inequality, and it is sharp up to the constant. We also formulate a doubling lemma that would give the power $3$, prove the corresponding step for sets whose sections are unions of separated arcs of comparable lengths, and explain heuristically why a spreading step at a single scale does not suffice for Cantor-type sets.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:question}
+Let $(\Omega,\cP)$ be a probability space carrying independent random variables $\xi_k$, $k\in\Z$, with $\cP(\xi_k=1)=\cP(\xi_k=-1)=\frac12$. Let $\T=\R/\Z$ with the normalized Lebesgue measure $m$, and write $e(\theta)=e^{2\pi i\theta}$. Following Nazarov, Nishry and Sodin \cite{NNS}, we put $Q=\Omega\times\T$ with the product measure $\mu=\cP\times m$, we let $\varphi_k(\omega,\theta)=\xi_k(\omega)e(k\theta)$, and we denote by $\RF\subset L^2(Q)$ the closed linear span of the functions $\varphi_k$, $k\in\Z$; its elements are the \emph{Rademacher Fourier series}. The functions $\varphi_k$ form an orthonormal basis of $\RF$, and $\|\cdot\|$ always denotes the norm of $L^2(Q)$. A \emph{random constant} is a measurable function on $Q$ that does not depend on $\theta$; we identify it with a function on $\Omega$.
+
+In \cite[\S1.2, p.~3]{NNS} the authors prove the following theorem and add a remark; we quote the arXiv version (arXiv:1301.0529v1).
+\begin{quote}
+\textbf{Theorem 1.1} (of \cite{NNS}). \emph{For each $f\in L^2_{\mathtt{RF}}$ and each set $E\subset Q$ of positive measure,}
+\[
+\int_Q|f|^2\,d\mu\le e^{C\log^6(\frac{2}{\mu(E)})}\int_E|f|^2\,d\mu\,.
+\]
+The power $6$ on the RHS is not the best possible, but we will show that it cannot be replaced by any number less than~$2$. Note that this does not contradict the possibility that the distributional inequality can be improved if one is ready to discard an event of small probability.
+\end{quote}
+The main result of \cite[\S2.2, Theorem~2.1]{NNS} is the version with random constants: \emph{for each $f\in\RF$, each random constant $b\in L^\infty(\Omega)$ with $\|b\|_\infty<\frac1{20}\|f\|$, and each set $E\subset Q$ of positive measure, $\int_Q|f|^2\,d\mu\le\exp(C\log^6\frac{2}{\mu(E)})\int_E|f-b|^2\,d\mu$.} This version is the one needed for the application to Kahane's question (\S\ref{sec:known}).
+
+For $\kappa>0$ consider the statement
+\begin{itemize}
+\item[$(\mathrm{DI}_\kappa)$] there is a constant $C_\kappa<\infty$ such that $\int_Q|f|^2\,d\mu\le\exp(C_\kappa\log^\kappa\frac{2}{\mu(E)})\int_E|f|^2\,d\mu$ for every $f\in\RF$ and every measurable set $E\subset Q$ with $\mu(E)>0$.
+\end{itemize}
+Since $\log\frac{2}{\mu(E)}\ge\log2$, statement $(\mathrm{DI}_\kappa)$ implies $(\mathrm{DI}_{\kappa'})$ for every $\kappa'>\kappa$, with $C_{\kappa'}=C_\kappa(\log 2)^{\kappa-\kappa'}$. Let
+\[
+\kappa^*=\inf\{\kappa>0:\ (\mathrm{DI}_\kappa)\ \text{holds}\}.
+\]
+By \cite[Theorem~1.1]{NNS}, $(\mathrm{DI}_6)$ holds, and the example of \cite[\S4]{NNS} (recalled in \S\ref{sec:known}) shows that $(\mathrm{DI}_\kappa)$ fails for every $\kappa<2$. Thus $2\le\kappa^*\le6$, and the remark quoted above asks, in effect, for the value of $\kappa^*$.
+
+\subsection{Results}\label{sec:results}
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C$ such that for every $f\in\RF$, every random constant $b\in L^\infty(\Omega)$ with $\|b\|_\infty<\frac1{20}\|f\|$, and every measurable set $E\subset Q$ with $\mu(E)>0$,
+\[
+\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log^4\frac{2}{\mu(E)}\Bigr)\int_E|f-b|^2\,d\mu .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+\begin{enumerate}
+\item[(a)] Statement $(\mathrm{DI}_4)$ holds; hence $2\le\kappa^*\le4$.
+\item[(b)] There is an absolute constant $c>0$ such that for $f$ and $b$ as in Theorem~\ref{thm:main} and every $\lambda\ge0$,
+\[
+\mu\bigl\{(\omega,\theta)\in Q:\ |f(\omega,\theta)-b(\omega)|<e^{-\lambda}\|f\|\bigr\}\le2\exp\bigl(-c\lambda^{1/4}\bigr).
+\]
+\item[(c)] There is an absolute constant $C'$ such that for every $f\in\RF$ with $\|f\|=1$, every random constant $b$ with $\|b\|_\infty<\frac1{20}$, and every $p\ge1$,
+\[
+\int_Q\bigl|\log|f-b|\bigr|^p\,d\mu\le(C'p)^{4p}.
+\]
+\end{enumerate}
+\end{corollary}
+
+Theorem~\ref{thm:main} and part (c) improve \cite[Theorems~1.1, 2.1 and Corollaries~1.2, 2.2]{NNS}, where the bounds are $\exp(C\log^6\frac{2}{\mu(E)})$ and $(Cp)^{6p}$; part (b) improves the bound $2\exp(-c\lambda^{1/6})$, which is the form in which the inequality of \cite{NNS} is used in \cite{NNS16}.
+
+The proof follows the scheme of \cite{NNS} and changes one ingredient. Let $\PRF$ be the orthogonal projection of $L^2(Q)$ onto $\RF$. For a measurable set $E\subset Q$ let
+\[
+T_E=\PRF M_{\one_E}|_{\RF}\colon\RF\to\RF,\qquad\text{so that}\qquad\langle T_Eg,g\rangle=\int_E|g|^2\,d\mu\quad(g\in\RF),
+\]
+where $M_{\one_E}$ is multiplication by $\one_E$. The operator $T_E$ is self-adjoint and $0\le T_E\le I$.
+
+\begin{theorem}[dimension lemma]\label{thm:dim}
+There is an absolute constant $c_0\in(0,1]$ with the following property. Let $E\subset Q$ be measurable with $\nu=\mu(E)>0$, and let $W_E=\one_{[0,\nu/2)}(T_E)\RF$ be the spectral subspace of $T_E$ for the interval $[0,\frac\nu2)$. Then
+\[
+\dim W_E<c_0^{-1}\log\frac6\nu,
+\]
+and $\int_E|g|^2\,d\mu\ge\frac\nu2\|g\|^2$ for every $g\in\RF$ orthogonal to $W_E$. Conversely, for every $d\in\N$ there is a set $E$ with $\mu(E)=2^{-d-1}$ and $\dim W_E\ge d=\log_2\frac1{\mu(E)}-1$.
+\end{theorem}
+
+In the argument of \cite{NNS}, $f$ is placed in a class $\Exp(n,\tau,\eps)$ of functions whose small shifts are almost linearly dependent, and the order $n$ must be at least the dimension of a subspace $V\subset\RF$ outside of which $\int_E|g-cb|^2\,d\mu\ge\frac{\mu(E)}2\|g\|^2$ for all $c\in\C$ \cite[\S\S2.11--2.12]{NNS}. In \cite{NNS} such a subspace is spanned by the eigenvectors of $T_E-\mu(E)I$ whose eigenvalues have absolute value at least $\frac{\mu(E)}2$, and their number is bounded through the Hilbert--Schmidt norm of $T_E-\mu(E)I$. This gives $\dim V\le C'p^2\mu(E)^{-1/p}$ for every $p\ge1$, which is of order $\log^2\frac{2}{\mu(E)}$ at best. Theorem~\ref{thm:dim} provides such a subspace of dimension $O(\log\frac{2}{\mu(E)})$ (Corollary~\ref{cor:bad}). The other steps of \cite{NNS} either hold for every $n$ or can be adapted to $n\asymp\log\frac{2}{\mu(E)}$; this is done in Section~\ref{sec:proof}, and Table~\ref{tab:nns} lists which statements of \cite{NNS} are used verbatim and which are re-proved.
+
+\subsection{Where the exponents come from}\label{sec:budget}
+In the scheme of \cite{NNS} the set $E$ is enlarged step by step. A step replaces a set of measure $x$ by a set of measure at least $x(1+\frac1{4n})$, and it multiplies the ratio $\|f\|^2/\int_E|f-b|^2$ by a factor $\exp(O(n\log\frac{n}{x}))$: the step uses Tur\'an's lemma for exponential sums with about $n$ frequencies on sets of relative density about $\frac{x}{n}$. If $n=n(x)$ is the order used at measure $x$, the number of steps per unit of $\log x$ is about $4n(x)$, so the total loss is, up to constants,
+\[
+\log D(\nu)\lesssim\int_\nu^1 n(x)\cdot n(x)\log\frac{n(x)}{x}\,\frac{dx}{x},
+\]
+where $D(\nu)$ is the best constant in the inequality over sets of measure at least $\nu$ (Definition~\ref{def:D}). With $n(x)\asymp\log^2\frac2x$ the integral is of order $\log^6\frac2\nu$ (the exponent is $2\cdot2+1+1$); with $n(x)\asymp\log\frac2x$ it is of order $\log^4\frac2\nu$. The precise version of this computation is Proposition~\ref{prop:recursion}. Since Theorem~\ref{thm:dim} is sharp up to the constant, the bad subspace cannot be taken smaller, and a further improvement has to come from a larger gain per step; this is discussed in Section~\ref{sec:towards3}.
+
+\subsection{Further results}\label{sec:further}
+Functions with few frequencies satisfy the inequality with the power $2$: if $f$ has $N$ nonzero coefficients, then $\int_E|f-b|^2\ge(\frac{19}{20})^2(\frac{\mu(E)}{A})^{2N+1}\|f\|^2$, where $A$ is the constant of Nazarov's $L^2$ Tur\'an lemma (Proposition~\ref{prop:few}). Consequently, if $\int_E|f|^2\,d\mu\le\exp(-C\log^\kappa\frac2{\mu(E)})\|f\|^2$ with $\kappa>2$, then $f$ has at least of order $\log^{\kappa-1}\frac2{\mu(E)}$ nonzero coefficients as $\mu(E)\to0$, and $f$ is close to $W_E$ (Remark~\ref{rem:spectral}). In Section~\ref{sec:towards3} we show that the arithmetic-progression condition in the scheme can be relaxed to a polynomially small proportion (Lemma~\ref{lem:relaxed}), that this alone does not produce steps with a gain proportional to $\mu(E)$ (Example~\ref{ex:holes}), and that such steps exist for sets whose sections consist of separated arcs of comparable lengths (Lemma~\ref{lem:singlescale}). We formulate a doubling lemma that would imply $\kappa^*\le3$ (Problem~\ref{prob:DL} and Proposition~\ref{prop:DL}) and give a heuristic explanation of why spreading at a single scale cannot prove it for Cantor-type sets (Heuristic~\ref{heur:cantor}).
+
+\subsection{Known results and related work}\label{sec:known}
+\emph{The bounds $2\le\kappa^*\le6$.} The upper bound is \cite[Theorem~1.1]{NNS}. The lower bound comes from the following example \cite[\S4]{NNS}. Let $g_N(\theta)=\sin^{2N}(2\pi\theta)=\sum_{|n|\le N}a_ne(2n\theta)$ and $f_N=\sum_{|n|\le N}\xi_na_ne(2n\theta)$, let $X_N$ be the event that $\xi_n=1$ for all $|n|\le N$, and let $E_N=X_N\times[-e^{-CN},e^{-CN}]$, where $C$ is so large that $|g_N|\le e^{-cN^2}$ on $[-e^{-CN},e^{-CN}]$. (In \cite{NNS} this interval is printed as $[-e^{CN},e^{CN}]$.) Then $f_N=g_N$ on $X_N\times\T$, so $\int_{E_N}|f_N|^2\,d\mu\le e^{-2cN^2}\mu(E_N)$, while $\mu(E_N)\ge e^{-C'N}$ and $\|f_N\|^2=\int_\T|g_N|^2\,dm\ge\frac cN$. Hence $\|f_N\|^2/\int_{E_N}|f_N|^2\,d\mu\ge\exp(c'\log^2\frac{2}{\mu(E_N)})$ for large $N$. The function $f_N$ has $2N+1$ nonzero coefficients and $\log\frac1{\mu(E_N)}\asymp N$; by Proposition~\ref{prop:few}, functions with $O(\log\frac{2}{\mu(E)})$ nonzero coefficients cannot give a larger ratio, up to the constant in the exponent.
+
+\emph{Tools.} The proof in \cite{NNS} is modelled on Nazarov's treatment of lacunary Fourier series \cite{Na}. It uses Nazarov's Tur\'an-type lemma \cite[Ch.~I]{Na} and his technique of small shifts \cite[Ch.~III]{Na}, extended in \cite{NNS} to functions with values in $L^2(\Omega)$; we use these results in the form given in \cite{NNS} (Section~\ref{sec:machinery}). The new ingredient is a lower-tail estimate for quadratic forms in Rademacher variables (Lemma~\ref{lem:lowertail}), which we derive from the Hanson--Wright inequality \cite{HW} in the form of Rudelson and Vershynin \cite{RV}. Lemma~\ref{lem:lowertail} is known in substance: for fixed $\theta$ it is a lower-tail bound for the squared norm of the projection of the random sign vector $(\xi_k)$ onto a $d$-dimensional subspace, and bounds of this kind go back to the projection lemma of Tao and Vu \cite{TV}, which is derived there from Talagrand's concentration inequality \cite{Ta}; see also \cite[Corollary~3.1]{RV}, where it is deduced from the Hanson--Wright inequality. We apply the Hanson--Wright inequality directly to the relevant real quadratic forms (Remark~\ref{rem:credit}). We have not found Theorem~\ref{thm:dim} or its use in the scheme of \cite{NNS} in the literature.
+
+\emph{Applications.} The logarithmic integrability of Rademacher Fourier series \cite[Corollary~2.2]{NNS}, combined with Jensen's formula, is the basis of the answer in \cite[Theorem~1.3]{NNS} to a question from Kahane's book \cite[p.~xii]{Ka}: if $F(z)=\sum_{k\ge0}\xi_ka_kz^k$ has radius of convergence $1$ and $\sum_k|a_k|^2=\infty$, does $F(\mathbb D)$ fill the plane almost surely? In fact \cite[Theorem~1.3]{NNS} states that if $\zeta_k$ are independent complex-valued symmetric random variables with $\limsup_k|\zeta_k|^{1/k}=1$ and $\sum_k|\zeta_k|^2=\infty$ almost surely, then almost surely $\sum_{w\colon F(w)=b}(1-|w|)=\infty$ for every $b\in\C$, where $F(z)=\sum_k\zeta_kz^k$. Quantitative results use the bounds $(Cp)^{6p}$ and $2\exp(-c\lambda^{1/6})$: Nazarov, Nishry and Sodin \cite{NNS16} on the distribution of zeros of Rademacher Taylor series, and Li, Wang, Yao and Ye \cite{LWYY} on the maximum modulus and the zeros of random entire functions, where terms with $\log^6$ appear. Nishry remarks in his thesis that the power $6$ is ``(probably) not the best'' \cite{Ni}. Corollary~\ref{cor:main} can be substituted in such arguments; we have not checked how their final statements change. As far as we can tell from the works citing \cite{NNS} (about thirty), the exponent $6$ has not been improved before.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects notation, elementary facts about $T_E$, and the tools we use. Section~\ref{sec:dim} proves Theorem~\ref{thm:dim}. Section~\ref{sec:machinery} states the results of \cite{NNS} on the class $\Exp$ that we use verbatim. Section~\ref{sec:proof} proves Theorem~\ref{thm:main} and Corollary~\ref{cor:main}. Section~\ref{sec:few} treats functions with few frequencies. Section~\ref{sec:towards3} discusses the exponent $3$, and Section~\ref{sec:open} lists open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+All logarithms are natural. For a measurable set $E\subset Q$ and $\omega\in\Omega$ let $E_\omega=\{\theta\in\T:(\omega,\theta)\in E\}$; then $\mu(E)=\int_\Omega m(E_\omega)\,d\cP(\omega)$. We write $\langle g,h\rangle=\int_Qg\bar h\,d\mu$. A function $f=\sum_ka_k\varphi_k\in\RF$ has $\|f\|^2=\sum_k|a_k|^2$. For $g\in L^2(Q)$ and $t\in\R$ let $g_t(\omega,\theta)=g(\omega,\theta+t)$, and for a set $E\subset Q$ let $E+t=\{(\omega,\theta+t):(\omega,\theta)\in E\}$. Then $(\one_E)_t=\one_{E-t}$, $\mu(E+t)=\mu(E)$, and
+\begin{equation}\label{eq:shiftint}
+\int_{E-t}|g_t|^2\,d\mu=\int_E|g|^2\,d\mu .
+\end{equation}
+
+\begin{lemma}\label{lem:basic}
+Let $f=\sum_ka_k\varphi_k\in\RF$ and $t\in\R$.
+\begin{enumerate}
+\item[(a)] For $\cP$-almost every $\omega$, $\int_\T|f(\omega,\theta)|^2\,dm(\theta)=\|f\|^2$.
+\item[(b)] $f_t=\sum_ka_ke(kt)\varphi_k\in\RF$, and $b_t=b$ for every random constant $b$.
+\item[(c)] For $m$-almost every $\theta$, $f(\cdot,\theta)=\sum_ka_ke(k\theta)\xi_k$ with convergence in $L^2(\Omega)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $f_N=\sum_{|k|\le N}a_k\varphi_k$. By Parseval's identity,
+\[
+\int_\T|f_N(\omega,\theta)|^2\,dm(\theta)=\sum_{|k|\le N}|a_k|^2\xi_k(\omega)^2=\sum_{|k|\le N}|a_k|^2\qquad\text{for every }\omega.
+\]
+Since $\int_\Omega\|f_N(\omega,\cdot)-f(\omega,\cdot)\|^2_{L^2(\T)}\,d\cP(\omega)=\|f_N-f\|^2\to0$, a subsequence satisfies $f_{N_j}(\omega,\cdot)\to f(\omega,\cdot)$ in $L^2(\T)$ for almost every $\omega$, and (a) follows. Part (b) holds for each $\varphi_k$, and the general case follows by linearity and continuity of $g\mapsto g_t$ on $L^2(Q)$. For (c), by Fubini's theorem a subsequence satisfies $f_{N_j}(\cdot,\theta)\to f(\cdot,\theta)$ in $L^2(\Omega)$ for almost every $\theta$, while $f_N(\cdot,\theta)\to\sum_ka_ke(k\theta)\xi_k$ in $L^2(\Omega)$ for every $\theta$ because the $\xi_k$ are orthonormal in $L^2(\Omega)$.
+\end{proof}
+
+For a measurable set $E\subset Q$ and $t\in\R$ let
+\[
+\Delta_t(E)=\mu\bigl((E+t)\setminus E\bigr)=\int_\Omega m\bigl((E_\omega+t)\setminus E_\omega\bigr)\,d\cP(\omega).
+\]
+
+\begin{lemma}\label{lem:Delta}
+The function $t\mapsto\Delta_t(E)$ is continuous, even and $1$-periodic, $\Delta_0(E)=0$, and $\mu(E\setminus(E-t))=\Delta_t(E)$ for every $t$.
+\end{lemma}
+
+\begin{proof}
+Periodicity and $\Delta_0(E)=0$ are clear. Translating by $t$ and using $\mu(E+t)=\mu(E)$,
+\[
+\mu(E\setminus(E-t))=\mu(E)-\mu(E\cap(E-t))=\mu(E+t)-\mu((E+t)\cap E)=\Delta_t(E),
+\]
+and similarly $\Delta_{-t}(E)=\mu((E-t)\setminus E)=\mu(E\setminus(E+t))=\mu(E)-\mu(E\cap(E+t))=\Delta_t(E)$. Finally, $|\Delta_t(E)-\Delta_s(E)|\le\|\one_{E+t}-\one_{E+s}\|_{L^1(Q)}=\|\one_{E+(t-s)}-\one_E\|_{L^1(Q)}$, which tends to $0$ as $t-s\to0$ by Fubini's theorem, the continuity of translations in $L^1(\T)$, and dominated convergence.
+\end{proof}
+
+\subsection{The operator \texorpdfstring{$T_E$}{T\_E} and the function \texorpdfstring{$D$}{D}}
+
+\begin{definition}\label{def:D}
+A triple $(E,f,b)$ is \emph{admissible} if $E\subset Q$ is measurable with $\mu(E)>0$, $f\in\RF$, and $b\in L^\infty(\Omega)$ is a random constant with $\|b\|_\infty<\frac1{20}\|f\|$ (in particular $f\ne0$). For $\nu\in(0,1]$ let $D(\nu)\in[1,\infty]$ be the supremum of $\|f\|^2/\int_E|f-b|^2\,d\mu$ over all admissible triples with $\mu(E)\ge\nu$, where a positive number divided by $0$ is $\infty$.
+\end{definition}
+
+The triple $(Q,\varphi_0,0)$ shows that $D(\nu)\ge1$, and $D$ is non-increasing. If $D(\nu)<\infty$ then $\|f\|^2\le D(\nu)\int_E|f-b|^2\,d\mu$ for every admissible triple with $\mu(E)\ge\nu$; this is the function $D$ of \cite[\S2.16]{NNS}.
+
+For a measurable set $E\subset Q$ we have $\langle T_E\varphi_\ell,\varphi_k\rangle=\int_E\varphi_\ell\bar\varphi_k\,d\mu$, and the diagonal entries equal $\mu(E)$ because $|\varphi_k|=1$. Hence $T_E=\mu(E)I+A_E$, where the matrix of $A_E$ in the basis $(\varphi_k)$ has zero diagonal and entries $\langle\one_E,\varphi_k\bar\varphi_\ell\rangle$ for $k\ne\ell$. The functions $\varphi_k\bar\varphi_\ell=\xi_k\xi_\ell e((k-\ell)\theta)$, $k\ne\ell$, together with the constant $1$, form an orthonormal system in $L^2(Q)$: the expectation $\E[\xi_k\xi_\ell\xi_{k'}\xi_{\ell'}]$ vanishes unless $(k',\ell')=(k,\ell)$ or $(k',\ell')=(\ell,k)$, and in the second case the integral over $\T$ is $\int_\T e(2(k-\ell)\theta)\,dm(\theta)=0$. Bessel's inequality therefore gives
+\begin{equation}\label{eq:HS}
+\|A_E\|_{\mathrm{HS}}^2=\sum_{k\ne\ell}|\langle\one_E,\varphi_k\bar\varphi_\ell\rangle|^2\le\|\one_E\|^2-|\langle\one_E,1\rangle|^2=\mu(E)-\mu(E)^2 .
+\end{equation}
+For an admissible triple $(E,f,b)$ we have the identity
+\begin{equation}\label{eq:zygmund}
+\int_E|f-b|^2\,d\mu=\langle T_Ef,f\rangle-2\re\langle f,\one_Eb\rangle+\int_E|b|^2\,d\mu ,
+\end{equation}
+which is the starting point of \cite[\S2.8]{NNS}.
+
+\begin{lemma}[{\cite[\S2.9]{NNS}}]\label{lem:large}
+$D(\nu)\le2$ for $\nu\in[\frac9{10},1]$.
+\end{lemma}
+
+\begin{proof}
+Let $(E,f,b)$ be admissible with $\nu'=\mu(E)\ge\frac9{10}$. By \eqref{eq:HS}, $\|A_E\|\le\|A_E\|_{\mathrm{HS}}\le(\nu'-\nu'^2)^{1/2}\le0.3$, so $\langle T_Ef,f\rangle\ge(0.9-0.3)\|f\|^2$. Also $|\langle f,\one_Eb\rangle|\le\|f\|\,\|b\|_\infty<\frac1{20}\|f\|^2$. By \eqref{eq:zygmund}, $\int_E|f-b|^2\,d\mu\ge(0.9-0.3-0.1)\|f\|^2=\frac12\|f\|^2$.
+\end{proof}
+
+\subsection{Tools}
+We use two Tur\'an-type lemmas of Nazarov. An \emph{exponential polynomial of order $n$ with purely imaginary exponents} is a function $p(x)=\sum_{k=1}^nc_ke^{i\lambda_kx}$ with $c_k\in\C$ and distinct $\lambda_k\in\R$.
+
+\begin{theorem}[{\cite[Theorem~1.5]{Na}}]\label{thm:turan}
+Let $p(t)=\sum_{k=1}^nc_ke^{i\lambda_kt}$ with $c_k\in\C$ and $\lambda_1<\dots<\lambda_n$ real. If $E$ is a measurable subset of $I=[-\frac12,\frac12]$, then
+\[
+\sup_{t\in I}|p(t)|\le\Bigl(\frac{316}{m(E)}\Bigr)^{n-1}\sup_{t\in E}|p(t)| .
+\]
+\end{theorem}
+
+Nazarov notes that the case of an arbitrary interval reduces to $I=[-\frac12,\frac12]$ by a linear substitution.
+
+\begin{theorem}[{\cite[Ch.~III, Lemma~3.3]{Na}}]\label{thm:turanL2}
+There is an absolute constant $A$ such that, if $p$ is an exponential polynomial of order $n$ with purely imaginary exponents, $I\subset\R$ is an interval, and $e\subset I$ is a set of positive Lebesgue measure, then
+\[
+\Bigl(\int_I|p|^2\,dx\Bigr)^{1/2}\le\Bigl(\frac{A\,m(I)}{m(e)}\Bigr)^{n-\frac12}\Bigl(\int_e|p|^2\,dx\Bigr)^{1/2}.
+\]
+\end{theorem}
+
+Enlarging $A$ weakens the statement, so we may and do assume $A\ge2$. Then $A\,m(I)/m(e)\ge2$, and the exponent $n-\frac12$ may be replaced by any larger number.
+
+\begin{theorem}[Hanson--Wright inequality {\cite{HW}, \cite[Theorem~1.1]{RV}}]\label{thm:HW}
+There is an absolute constant $c_{\mathrm{HW}}>0$ such that the following holds. Let $X=(X_1,\dots,X_N)$ be a random vector with independent components satisfying $\E X_i=0$ and $\|X_i\|_{\psi_2}\le K$, and let $R$ be a real $N\times N$ matrix. Then for every $t\ge0$,
+\[
+\cP\bigl\{|X^{\mathsf T}RX-\E X^{\mathsf T}RX|>t\bigr\}\le2\exp\Bigl[-c_{\mathrm{HW}}\min\Bigl(\frac{t^2}{K^4\|R\|_{\mathrm{HS}}^2},\frac{t}{K^2\|R\|}\Bigr)\Bigr].
+\]
+\end{theorem}
+
+Here $\|\cdot\|_{\psi_2}$ is the sub-Gaussian norm used in \cite{RV} and $\|R\|$ is the operator norm. We apply Theorem~\ref{thm:HW} only to Rademacher vectors; then $K=\|\xi_1\|_{\psi_2}$ is an absolute constant, and we put $K_1=\max(K^4,K^2)$.
+
+We also use Hoeffding's inequality \cite[Theorem~2]{Ho}: if $v_k$ are real numbers with $\sum_kv_k^2<\infty$, then
+\begin{equation}\label{eq:hoeffding}
+\cP\Bigl\{\Bigl|\sum_kv_k\xi_k\Bigr|\ge s\Bigr\}\le2\exp\Bigl(-\frac{s^2}{2\sum_kv_k^2}\Bigr)\qquad(s\ge0).
+\end{equation}
+Hoeffding states this for finite sums; for infinite sums it follows by applying the finite case to the partial sums $S_N$ and letting $N\to\infty$, since $\cP\{|S|>s\}\le\cP\{|S_N|>s'\}+\cP\{|S-S_N|>s-s'\}$ for $s'<s$ and $S_N\to S$ in $L^2(\Omega)$.
+
+\begin{lemma}\label{lem:subgauss}
+Let $f\in\RF$, $f\ne0$.
+\begin{enumerate}
+\item[(a)] $\mu\{|f|>\lambda\|f\|\}\le4e^{-\lambda^2/4}$ for every $\lambda\ge0$.
+\item[(b)] If $F\subset Q$ is measurable and $\mu(F)\le\eta$, where $0<\eta\le4$, then $\int_F|f|^2\,d\mu\le4\eta\bigl(1+\log\frac4\eta\bigr)\|f\|^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $f=\sum_ka_k\varphi_k$ and fix $\theta$ as in Lemma~\ref{lem:basic}(c). With $u_k=a_ke(k\theta)$ we have $\re f(\cdot,\theta)=\sum_k(\re u_k)\xi_k$ and $\im f(\cdot,\theta)=\sum_k(\im u_k)\xi_k$, and $\sum_k(\re u_k)^2\le\|f\|^2$, $\sum_k(\im u_k)^2\le\|f\|^2$. If $|f|>\lambda\|f\|$ then $|\re f|>\lambda\|f\|/\sqrt2$ or $|\im f|>\lambda\|f\|/\sqrt2$, and by \eqref{eq:hoeffding} each of these events has probability at most $2e^{-\lambda^2/4}$. Integrating over $\theta$ gives (a).
+
+(b) We may assume $\|f\|=1$. Put $s_0=4\log\frac4\eta\ge0$. By (a), $\mu(F\cap\{|f|^2>s\})\le\min(\eta,4e^{-s/4})$, so
+\[
+\int_F|f|^2\,d\mu=\int_0^\infty\mu(F\cap\{|f|^2>s\})\,ds\le\eta s_0+\int_{s_0}^\infty4e^{-s/4}\,ds=4\eta\log\frac4\eta+4\eta. \qedhere
+\]
+\end{proof}
+
+\section{The dimension lemma}\label{sec:dim}
+
+For a finite-dimensional subspace $W\subset\RF$ with orthonormal basis $g_1,\dots,g_d$ let
+\[
+K_W(\omega,\theta)=\sum_{j=1}^d|g_j(\omega,\theta)|^2 .
+\]
+This function does not depend on the choice of the orthonormal basis, $\int_QK_W\,d\mu=d$, and $\int_EK_W\,d\mu=\sum_j\langle T_Eg_j,g_j\rangle$.
+
+\subsection{A lower-tail estimate}
+
+\begin{lemma}\label{lem:lowertail}
+Let $c_0=\min\{1,c_{\mathrm{HW}}/(16K_1)\}$. For every subspace $W\subset\RF$ of finite dimension $d\ge1$,
+\[
+\mu\Bigl\{(\omega,\theta)\in Q:\ K_W(\omega,\theta)<\frac34d\Bigr\}\le2e^{-c_0d}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $g_j=\sum_ka_{jk}\varphi_k$, $1\le j\le d$, be an orthonormal basis of $W$, so that $\sum_ka_{jk}\overline{a_{j'k}}=\delta_{jj'}$. For $N\in\N$ let $g_j^N=\sum_{|k|\le N}a_{jk}\varphi_k$ and $K^N=\sum_j|g_j^N|^2$. Then
+\[
+\|K_W-K^N\|_{L^1(Q)}\le\sum_{j=1}^d\int_Q\bigl||g_j|^2-|g_j^N|^2\bigr|\,d\mu\le\sum_{j=1}^d\|g_j-g_j^N\|\bigl(\|g_j\|+\|g_j^N\|\bigr)\to0 .
+\]
+Fix $N$ and $\theta\in\T$, and let $U$ be the matrix with rows indexed by $|k|\le N$, columns indexed by $1\le j\le d$, and entries $U_{kj}=a_{jk}e(k\theta)$. Then $K^N(\omega,\theta)=\sum_{k,\ell}\xi_k\xi_\ell M_{k\ell}$ with $M=UU^*$. The $d\times d$ matrix $U^*U$ satisfies $0\le U^*U\le I$, because for $c\in\C^d$, by the orthonormality of the vectors $(a_{jk})_{k\in\Z}$,
+\[
+\langle U^*Uc,c\rangle=\sum_{|k|\le N}\Bigl|\sum_{j=1}^dc_ja_{jk}\Bigr|^2\le\sum_{k\in\Z}\Bigl|\sum_{j=1}^dc_ja_{jk}\Bigr|^2=\sum_{j=1}^d|c_j|^2 .
+\] Hence $\|M\|=\|U^*U\|\le1$, $\|M\|_{\mathrm{HS}}^2=\tr\bigl((U^*U)^2\bigr)\le\tr(U^*U)\le d$, and
+\[
+\tr M=\sum_{|k|\le N}\sum_{j=1}^d|a_{jk}|^2=:d_N ,
+\]
+which does not depend on $\theta$ and increases to $d$ as $N\to\infty$. Since $M$ is Hermitian, $\im M$ is antisymmetric, so $K^N(\cdot,\theta)=\xi^{\mathsf T}R\xi$ with the real symmetric matrix $R=\re M$; moreover $\|R\|\le\|M\|\le1$, $\|R\|_{\mathrm{HS}}\le\|M\|_{\mathrm{HS}}\le\sqrt d$, and $\E\,\xi^{\mathsf T}R\xi=\tr R=d_N$.
+
+Let $0<\delta<\frac d8$ and let $N$ be so large that $d_N\ge d-\delta$. By Theorem~\ref{thm:HW} with $t=\frac d4-2\delta>0$,
+\[
+\cP\Bigl\{K^N(\cdot,\theta)<\frac34d+\delta\Bigr\}\le\cP\bigl\{|K^N(\cdot,\theta)-d_N|>t\bigr\}\le2\exp\Bigl[-c_{\mathrm{HW}}\min\Bigl(\frac{t^2}{K^4d},\frac{t}{K^2}\Bigr)\Bigr]
+\]
+for every $\theta$. Integrating over $\theta$ and using $\mu\{|K_W-K^N|\ge\delta\}\le\delta^{-1}\|K_W-K^N\|_{L^1(Q)}$, we get
+\[
+\mu\Bigl\{K_W<\frac34d\Bigr\}\le2\exp\Bigl[-c_{\mathrm{HW}}\min\Bigl(\frac{t^2}{K^4d},\frac{t}{K^2}\Bigr)\Bigr]+\frac{\|K_W-K^N\|_{L^1(Q)}}{\delta}.
+\]
+Let $N\to\infty$ and then $\delta\to0$. Since $\min(\frac{d}{16K^4},\frac{d}{4K^2})\ge\frac{d}{16K_1}$, the lemma follows.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:dim}: the upper bound}
+Let $c_0$ be as in Lemma~\ref{lem:lowertail}, let $\nu=\mu(E)>0$, and let $d\ge1$ be an integer with $d\le\dim W_E$. Choose a $d$-dimensional subspace $W\subset W_E$ with an orthonormal basis $g_1,\dots,g_d$. For $g\in W_E\setminus\{0\}$ the spectral measure of $g$ with respect to $T_E$ is a positive measure of total mass $\|g\|^2$ carried by $[0,\frac\nu2)$, hence $\langle T_Eg,g\rangle<\frac\nu2\|g\|^2$. Therefore $\int_EK_W\,d\mu=\sum_j\langle T_Eg_j,g_j\rangle<\frac{d\nu}2$. On the other hand, $K_W\ge0$ and Lemma~\ref{lem:lowertail} give
+\[
+\int_EK_W\,d\mu\ge\frac34d\,\mu\Bigl(E\cap\Bigl\{K_W\ge\frac34d\Bigr\}\Bigr)\ge\frac34d\bigl(\nu-2e^{-c_0d}\bigr).
+\]
+Comparing the two bounds gives $\frac\nu4<\frac32e^{-c_0d}$, that is, $d<c_0^{-1}\log\frac6\nu$. Since this holds for every integer $d\le\dim W_E$, the space $W_E$ is finite-dimensional and $\dim W_E<c_0^{-1}\log\frac6\nu$. Finally, if $g\perp W_E$, then $g$ lies in the spectral subspace of $T_E$ for $[\frac\nu2,1]$, so $\int_E|g|^2\,d\mu=\langle T_Eg,g\rangle\ge\frac\nu2\|g\|^2$. \qed
+
+\subsection{The bad subspace}
+For $\nu\in(0,1]$ let
+\[
+d(\nu)=\Bigl\lfloor c_0^{-1}\log\frac6\nu\Bigr\rfloor+1 ;
+\]
+this is a non-increasing function of $\nu$.
+
+\begin{corollary}\label{cor:bad}
+Let $E\subset Q$ be measurable with $\nu=\mu(E)>0$, and let $b\in L^2(\Omega)$ be a random constant. Let $U_{E,b}$ be the span of $\PRF(\one_Eb)$ and $V_{E,b}=W_E+U_{E,b}$. Then $\dim V_{E,b}\le d(\nu)$, and for every $g\in\RF$ orthogonal to $V_{E,b}$ and every $c\in\C$,
+\[
+\|g\|^2\le\frac2\nu\int_E|g-cb|^2\,d\mu .
+\]
+\end{corollary}
+
+\begin{proof}
+An integer smaller than $c_0^{-1}\log\frac6\nu$ is at most $\lfloor c_0^{-1}\log\frac6\nu\rfloor$, so $\dim V_{E,b}\le d(\nu)$ by Theorem~\ref{thm:dim}. If $g\in\RF$ is orthogonal to $V_{E,b}$, then $\int_Eg\,\overline{b}\,d\mu=\langle g,\one_Eb\rangle=\langle g,\PRF(\one_Eb)\rangle=0$, hence
+\[
+\int_E|g-cb|^2\,d\mu=\langle T_Eg,g\rangle+|c|^2\int_E|b|^2\,d\mu\ge\frac\nu2\|g\|^2
+\]
+by Theorem~\ref{thm:dim}.
+\end{proof}
+
+Corollary~\ref{cor:bad} is exactly the property of the subspace $V_{E,b}$ that is used in \cite[\S2.12]{NNS}; there it is proved with $\dim V_{E,b}\le[C'p^2\mu(E)^{-1/p}]$ for an arbitrary $p\ge1$ \cite[\S2.11]{NNS}.
+
+\subsection{Sharpness}
+
+\begin{proposition}\label{prop:sharp}
+Let $d\in\N$, let $A_d$ be the event that $\xi_{2j}=\xi_{2j+1}$ for $0\le j<d$, and let $E=A_d\times[-\frac14,\frac14]$, so that $\nu=\mu(E)=2^{-d-1}$. Let $H$ be the span of the functions $h_j=\varphi_{2j}-\varphi_{2j+1}$, $0\le j<d$. Then
+\[
+\int_E|g|^2\,d\mu=\Bigl(1-\frac2\pi\Bigr)\nu\|g\|^2\qquad(g\in H),
+\]
+and consequently $\dim W_E\ge d=\log_2\frac1\nu-1$.
+\end{proposition}
+
+\begin{proof}
+The functions $h_j$ are orthogonal with $\|h_j\|^2=2$, so $\dim H=d$, and $g=\sum_jc_jh_j$ has $\|g\|^2=2\sum_j|c_j|^2$. On $A_d\times\T$ we have $\xi_{2j+1}=\xi_{2j}$, so
+\[
+g=(1-e(\theta))\,G,\qquad G(\omega,\theta)=\sum_{j<d}c_j\xi_{2j}(\omega)e(2j\theta),\qquad|1-e(\theta)|^2=2-2\cos2\pi\theta .
+\]
+For each $j$ the pair $(\xi_{2j},\xi_{2j}\xi_{2j+1})$ consists of two independent Rademacher variables, and these pairs are independent for different $j$. Hence $(\xi_{2j})_{j<d}$ is independent of the event $A_d=\{\xi_{2j}\xi_{2j+1}=1,\ j<d\}$, and $\int_{A_d}|G(\omega,\theta)|^2\,d\cP(\omega)=2^{-d}\sum_j|c_j|^2$ for every $\theta$. Since $\int_{-1/4}^{1/4}\cos2\pi\theta\,d\theta=\frac1\pi$,
+\[
+\int_E|g|^2\,d\mu=2^{-d}\sum_j|c_j|^2\int_{-1/4}^{1/4}(2-2\cos2\pi\theta)\,d\theta=2^{-d}\Bigl(1-\frac2\pi\Bigr)\sum_j|c_j|^2=\Bigl(1-\frac2\pi\Bigr)\nu\|g\|^2 .
+\]
+Since $1-\frac2\pi<\frac12$, every $g\in H\setminus\{0\}$ satisfies $\langle T_Eg,g\rangle<\frac\nu2\|g\|^2$. If $\dim W_E<d$, some $g\in H\setminus\{0\}$ would be orthogonal to $W_E$, and Theorem~\ref{thm:dim} would give $\langle T_Eg,g\rangle\ge\frac\nu2\|g\|^2$. Hence $\dim W_E\ge d$.
+\end{proof}
+
+This proves the second part of Theorem~\ref{thm:dim}. Comparing with the upper bound, $d<c_0^{-1}\bigl((d+1)\log2+\log6\bigr)$ for all $d$, so necessarily $c_0^{-1}\ge1/\log2$.
+
+\begin{remark}\label{rem:sharpgeneral}
+The same construction works for every $\nu\in(0,\frac14]$. Let $d=\lfloor\log_2\frac1\nu\rfloor-1\ge1$, $\eps=\nu2^{d-1}\in(\frac18,\frac14]$ and $E=A_d\times[-\eps,\eps]$, so that $\mu(E)=\nu$. The computation above gives $\int_E|g|^2\,d\mu=\bigl(1-\frac{\sin2\pi\eps}{2\pi\eps}\bigr)\nu\|g\|^2$ for $g\in H$. Since $x\mapsto\frac{\sin x}{x}$ decreases on $(0,\pi)$, the factor is at most $1-\frac2\pi<\frac12$, and hence $\dim W_E\ge d\ge\log_2\frac1\nu-2$.
+\end{remark}
+
+\begin{remark}\label{rem:rate}
+The exponential rate in Lemma~\ref{lem:lowertail} has the right order. For the space $H$ of Proposition~\ref{prop:sharp}, with the orthonormal basis $h_j/\sqrt2$,
+\[
+K_H=\frac12\sum_{j<d}\bigl|\xi_{2j}e(2j\theta)-\xi_{2j+1}e((2j+1)\theta)\bigr|^2=d-\cos(2\pi\theta)\sum_{j<d}\xi_{2j}\xi_{2j+1}.
+\]
+On $A_d\times[-\frac16,\frac16]$ this equals $d(1-\cos2\pi\theta)\le\frac d2$, so $\mu\{K_H<\frac34d\}\ge\frac13\,2^{-d}$.
+\end{remark}
+
+\begin{remark}\label{rem:credit}
+For fixed $\theta$, $K_W(\cdot,\theta)=\sum_j|\langle\xi,u_j\rangle|^2$, where $\xi=(\xi_k)$ and $u_j=(\overline{a_{jk}e(k\theta)})_k$ are orthonormal vectors in $\ell^2(\Z)$; thus $K_W(\cdot,\theta)$ is the squared norm of the orthogonal projection of the random sign vector onto a $d$-dimensional complex subspace. Concentration of the norm of such projections around $\sqrt d$ is the subject of the projection lemma of Tao and Vu \cite{TV}, proved there by means of Talagrand's inequality \cite{Ta}, and of \cite[Corollary~3.1]{RV}, where it is deduced from the Hanson--Wright inequality. We have preferred to apply Theorem~\ref{thm:HW} directly to the real quadratic form $\xi^{\mathsf T}(\re M)\xi$; note that $0\le\re M\le I$ and $\tr\re M=d$, but $\re M$ is in general not a projection.
+
+In \cite{NNS}, the number of eigenvalues of $A_E$ of absolute value at least $\frac\nu2$ is bounded by $4\nu^{-2}\|A_E\|_{\mathrm{HS}}^2$. With \eqref{eq:HS} this gives $O(\nu^{-1})$; with the bound $\|A_E\|_{\mathrm{HS}}^2\le Cp^2\nu^{2-1/p}$ of \cite[\S2.10]{NNS}, obtained from a bilinear Khinchin inequality, it gives $O(p^2\nu^{-1/p})$, which is $O(\log^2\frac2\nu)$ for $p\asymp\log\frac2\nu$. The proof of Theorem~\ref{thm:dim} counts only the eigenvalues of $T_E$ below $\frac\nu2$, and it uses the exponentially small lower tail of $K_W$ instead of the Hilbert--Schmidt norm.
+\end{remark}
+
+\section{The class \texorpdfstring{$\Exp$}{Exp\_loc} and the spreading lemma}\label{sec:machinery}
+
+In this section we state the results of \cite[\S\S2.4--2.7]{NNS} that we use; they extend the scalar results of \cite[Ch.~III]{Na}. We write $\eps$ for the error parameter that is denoted by $\varkappa$ in \cite{NNS}. For a Hilbert space $\cH$, $L^2(\T,\cH)$ is the space of square integrable $\cH$-valued functions on $\T$, and $L^2(\T,L^2(\Omega))$ is identified with $L^2(Q)$.
+
+\begin{definition}[{\cite[Definition in \S2.4]{NNS}}]\label{def:Exp}
+Let $n\in\N$, $\tau>0$ and $\eps>0$. A function $g\in L^2(\T,\cH)$ belongs to $\Exp(n,\tau,\eps,\cH)$ if for each $t\in(0,\tau)$ there are $a_0,\dots,a_n\in\C$ with $\sum_{k=0}^n|a_k|^2=1$ such that $\bigl\|\sum_{k=0}^na_kg_{kt}\bigr\|_{L^2(\T,\cH)}<\eps$.
+\end{definition}
+
+For $j\in\Z$, $\tau>0$ and a finite set $\Lambda\subset\R$ let $\vartheta_\tau(j)=\min(1,\tau|j|)$ and $\Theta_{\tau,\Lambda}(j)=\prod_{\lambda\in\Lambda}\vartheta_\tau(j-\lambda)$, and let $\widehat g(j)\in\cH$ be the Fourier coefficients of $g$.
+
+\begin{lemma}[approximate spectrum; {\cite[Lemma~2.1]{NNS}}]\label{lem:nns21}
+There is an absolute constant $C_1$ such that for every $g\in\Exp(n,\tau,\eps,\cH)$ there is a set $\Lambda_g\subset\R$ of $n$ distinct frequencies with $\sum_{j\in\Z}\|\widehat g(j)\|_\cH^2\,\Theta_{\tau,\Lambda_g}^2(j)\le(C_1n)^{4n}\eps^2$.
+\end{lemma}
+
+\begin{lemma}[local approximation; {\cite[Lemma~2.2]{NNS}}]\label{lem:nns22}
+There is an absolute constant $C_2$ with the following property. Let $g\in\Exp(n,\tau,\eps,L^2(\Omega))$, let $M>1$ be such that $\ell=1/(\tau M)\in\N$, and partition $\T$ into the intervals $J_i=[\frac i\ell,\frac{i+1}\ell)$, $0\le i<\ell$. There is a non-negative $\Phi\in L^2(Q)$ with $\|\Phi\|\le(C_2n)^{2n}\eps$ such that for every $i$ there is an exponential polynomial $p^{J_i}$ in $\theta$ with frequencies in $\Lambda_g$ (Lemma~\ref{lem:nns21}) and coefficients depending on $\omega$, with $|g(\omega,\theta)-p^{J_i}(\omega,\theta)|\le M^n\Phi(\omega,\theta)$ for almost every $(\omega,\theta)\in\Omega\times J_i$.
+\end{lemma}
+
+\begin{lemma}[spreading lemma; {\cite[Lemma~2.3]{NNS}}]\label{lem:spreading}
+There is an absolute constant $C_S\ge1$ with the following property. Let $g\in\Exp(n,\tau,\eps,L^2(\Omega))$ with $\tau<1$, and let $E\subset Q$ be a measurable set with $\mu(E)>0$ and $\Delta=\Delta_{n\tau}(E)>0$. There is a measurable set $\widetilde E\supset E$ with $\mu(\widetilde E)\ge\mu(E)+\frac12\Delta$ such that for every $b\in L^2(\Omega)$,
+\[
+\int_{\widetilde E}|g-b|^2\,d\mu\le\Bigl(\frac{C_Sn^3}{\Delta^2}\Bigr)^{2n+1}\Bigl(\int_E|g-b|^2\,d\mu+\eps^2\Bigr).
+\]
+\end{lemma}
+
+\begin{remark}\label{rem:machinery}
+(a) \emph{Dependence on $n$.} The proofs of Lemmas~\ref{lem:nns21}--\ref{lem:spreading} in \cite[Appendices~A--C]{NNS} use Theorems~\ref{thm:turan} and~\ref{thm:turanL2} and elementary arguments, and they impose no relation between $n$, $\tau$, $\eps$ and $\mu(E)$. Hence the constants $C_1,C_2,C_S$ are absolute and the lemmas hold for every $n\in\N$. This is what allows us to use them with $n\asymp\log\frac2{\mu(E)}$.
+
+(b) \emph{Hypotheses of Lemma~\ref{lem:spreading}.} In \cite{NNS} the lemma is stated without the conditions $\tau<1$ and $\Delta>0$. The proof in \cite[Appendix~C]{NNS} applies Lemma~\ref{lem:nns22} with some $M>1$ such that $1/(M\tau)\in\N$, which requires $\tau<1$; and for $\Delta=0$ the right-hand side is not defined. In all our applications $\tau<1$ and $\Delta>0$.
+
+(c) \emph{Two slips in \cite{NNS}.} The statement of \cite[Lemma~C.1]{NNS} has the factor $M^{2n+1}$ where its proof gives $M^{2n}$; with either factor the proof of Lemma~\ref{lem:spreading} gives the stated bound, because $M\le16n/\Delta$ in both cases of that proof and $\Delta\le1$. In \cite[\S2.12]{NNS} the bound $\|\sum_ka_kf_{kt}\|\le\varkappa$ is proved, whereas Definition~\ref{def:Exp} requires a strict inequality; for this reason we take $\eps$ strictly larger than the bound in Lemma~\ref{lem:smallshifts} below.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection{Parameters}
+Let $c_0$ be the constant of Lemma~\ref{lem:lowertail} and $C_S$ that of Lemma~\ref{lem:spreading}. Put
+\[
+B=\max\{2000,\ c_0^{-1}+1\},\qquad L(x)=\log\frac{12}x,\qquad n(x)=\lceil B\,L(x)\rceil\qquad(0<x\le1).
+\]
+
+\begin{lemma}\label{lem:params}
+For $x\in(0,1]$ write $L=L(x)$ and $n=n(x)$. Then:
+\begin{enumerate}
+\item[(N1)] $n\ge d(\frac x2)$;
+\item[(N2)] $n\ge5$;
+\item[(N3)] if $x<\frac9{10}$, then $n\ge160\bigl(1+\log\frac{2n}x\bigr)$;
+\item[(N4)] $BL\le n\le2BL$, and $n(x)$ is non-increasing in $x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $L\ge\log12>2$ and $B\ge2000$, we have $BL>1$ and so $BL\le n\le BL+1\le2BL$; monotonicity is clear, which proves (N4), and (N2) follows from $n\ge2000\log12$. For (N1), $d(\frac x2)\le c_0^{-1}\log\frac{12}{x}+1\le c_0^{-1}L+L\le BL\le n$. For (N3), let $x<\frac9{10}$, so that $L>\log\frac{40}3>2.59$. Using $n\le2BL$, $\log L\le\frac L2$ and $\log\frac1x\le L$,
+\[
+\log\frac{2n}x\le\log(4B)+\log L+\log\frac1x\le\log(4B)+\frac32L .
+\]
+Hence $160(1+\log\frac{2n}x)\le160(1+\log4B)+240L\le\bigl(\frac{160(1+\log4B)}{2.59}+240\bigr)L$. The function $B\mapsto B-\frac{160(1+\log4B)}{2.59}-240$ is increasing for $B\ge2000$ and is positive at $B=2000$ (where $\frac{160(1+\log8000)}{2.59}+240<857$). Therefore $160(1+\log\frac{2n}x)\le BL\le n$.
+\end{proof}
+
+\subsection{Small shifts}
+
+\begin{lemma}\label{lem:smallshifts}
+Let $E\subset Q$ be measurable, let $f\in\RF$, let $b\in L^2(\Omega)$ be a random constant, and let $n\in\N$, $\tau>0$ and $\varrho\in(0,1]$ satisfy
+\[
+\mu\Bigl(\bigcap_{k=0}^n(E-kt)\Bigr)\ge\varrho\quad\text{for all }t\in(0,\tau],\qquad\text{and}\qquad n\ge d(\varrho).
+\]
+Then for every $t\in(0,\tau]$ there are $a_0,\dots,a_n\in\C$ with $\sum_k|a_k|^2=1$ and
+\[
+\Bigl\|\sum_{k=0}^na_kf_{kt}\Bigr\|^2\le\eps_0^2:=\frac{2(n+1)}{\varrho}\int_E|f-b|^2\,d\mu .
+\]
+In particular $f\in\Exp(n,\tau,\eps,L^2(\Omega))$ for every $\eps>\eps_0$.
+\end{lemma}
+
+\begin{proof}
+This is the argument of \cite[\S2.12]{NNS} with Corollary~\ref{cor:bad} in place of \cite[\S2.11]{NNS}. Fix $t\in(0,\tau]$ and let $E'=\bigcap_{k=0}^n(E-kt)$. Since $\mu(E')\ge\varrho$ and $d$ is non-increasing, $\dim V_{E',b}\le d(\varrho)\le n$. The functions $f_{kt}$ belong to $\RF$ (Lemma~\ref{lem:basic}(b)), so the linear map $a\mapsto$ (orthogonal projection of $\sum_ka_kf_{kt}$ onto $V_{E',b}$) from $\C^{n+1}$ to $V_{E',b}$ has a nontrivial kernel. Choose $a$ in the kernel with $\sum_k|a_k|^2=1$, and put $g=\sum_ka_kf_{kt}$ and $c=\sum_ka_k$. Since $b_{kt}=b$, Corollary~\ref{cor:bad}, the Cauchy--Schwarz inequality and \eqref{eq:shiftint} give
+\[
+\|g\|^2\le\frac2{\mu(E')}\int_{E'}\Bigl|\sum_{k=0}^na_k(f_{kt}-b)\Bigr|^2d\mu\le\frac2\varrho\sum_{k=0}^n\int_{E-kt}|f_{kt}-b|^2\,d\mu=\frac{2(n+1)}\varrho\int_E|f-b|^2\,d\mu . \qedhere
+\]
+\end{proof}
+
+\subsection{The spreading step}
+For $x\in(0,1]$ let $\psi(x)=x\bigl(1+\frac1{4n(x)}\bigr)$; by (N4), $\psi$ is increasing. We say that a measurable set $E$ with $x=\mu(E)>0$ satisfies condition $(\mathrm{C}_E)$ if
+\[
+\max_{t\in\T}\Delta_t(E)\ge\frac{x}{2n(x)} .
+\]
+
+\begin{lemma}\label{lem:step}
+Let $(E,f,b)$ be admissible with $x=\mu(E)<\frac9{10}$, let $n=n(x)$, and suppose that $E$ satisfies $(\mathrm{C}_E)$. Then
+\[
+\|f\|^2\le L_1(x)\,D\bigl(\min\{\psi(x),\tfrac9{10}\}\bigr)\int_E|f-b|^2\,d\mu,\qquad L_1(x)=\Bigl(\frac{4C_Sn^5}{x^2}\Bigr)^{2n+1}\Bigl(1+\frac{4(n+1)}x\Bigr).
+\]
+Moreover, $\log L_1(x)\le C_LL(x)^2$ with $C_L=6B\beta$ and $\beta=\log(4C_S)+5\log(2B)+4.5$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:Delta} and $(\mathrm{C}_E)$, the function $s\mapsto\Delta_s(E)$ is continuous, vanishes at $0$, and reaches the value $\frac x{2n}$ on $(0,\frac12]$. Let $s_0$ be the least $s\in(0,\frac12]$ with $\Delta_s(E)=\frac x{2n}$; it exists because the set of such $s$ is closed and does not contain $0$. By the intermediate value theorem, $\Delta_s(E)<\frac x{2n}$ for $0\le s<s_0$. Put $\tau=s_0/n\le\frac1{2n}<1$. For $t\in(0,\tau]$ and $1\le k\le n$ we have $kt\in(0,s_0]$, so by Lemma~\ref{lem:Delta},
+\[
+\mu\Bigl(\bigcap_{k=0}^n(E-kt)\Bigr)\ge\mu(E)-\sum_{k=1}^n\mu\bigl(E\setminus(E-kt)\bigr)=x-\sum_{k=1}^n\Delta_{kt}(E)\ge x-n\cdot\frac x{2n}=\frac x2 .
+\]
+By (N1), $n\ge d(\frac x2)$, so Lemma~\ref{lem:smallshifts} with $\varrho=\frac x2$ shows that $f\in\Exp(n,\tau,\eps,L^2(\Omega))$ for every $\eps>\eps_0$, where $\eps_0^2=\frac{4(n+1)}x\int_E|f-b|^2\,d\mu$. Fix such an $\eps$. Since $\tau<1$ and $\Delta_{n\tau}(E)=\Delta_{s_0}(E)=\frac x{2n}>0$, Lemma~\ref{lem:spreading} gives a set $\widetilde E\supset E$ with $\mu(\widetilde E)\ge x+\frac x{4n}=\psi(x)$ and
+\[
+\int_{\widetilde E}|f-b|^2\,d\mu\le\Bigl(\frac{4C_Sn^5}{x^2}\Bigr)^{2n+1}\Bigl(\int_E|f-b|^2\,d\mu+\eps^2\Bigr).
+\]
+The triple $(\widetilde E,f,b)$ is admissible and $\mu(\widetilde E)\ge\min\{\psi(x),\frac9{10}\}$, so $\|f\|^2\le D(\min\{\psi(x),\frac9{10}\})\int_{\widetilde E}|f-b|^2\,d\mu$. Letting $\eps\downarrow\eps_0$ gives the first claim. (The set $\widetilde E$ may depend on $\eps$; this does not matter.)
+
+For the bound on $L_1$, write $L=L(x)$; then $L\ge1$ and $n\le2BL$ by (N4). Using $\log L\le\frac L2$ and $\log\frac1x\le L$,
+\[
+\log\frac{4C_Sn^5}{x^2}\le\log(4C_S)+5\log(2B)+\frac52L+2L\le\beta L,
+\]
+and $2n+1\le5BL$. Also $n+1\le3BL$, so $1+\frac{4(n+1)}x\le\frac{13BL}x$ and $\log\frac{13BL}x\le\log(13B)+\frac32L\le\beta L\le\beta L^2$, because $(2B)^5\ge13B$. Hence $\log L_1(x)\le5B\beta L^2+\beta L^2\le6B\beta L^2$.
+\end{proof}
+
+\subsection{Many long sections}
+The following lemma replaces \cite[\S2.15]{NNS}. The estimate of the term $(\mathrm{II}_a)$ in \cite[\S2.15]{NNS} uses $n\ge\frac12C''p^2\mu(E)^{-1/p}$ and does not apply when $n\asymp\log\frac2{\mu(E)}$; we use Lemma~\ref{lem:subgauss} instead.
+
+\begin{lemma}\label{lem:long}
+Let $(E,f,b)$ be admissible with $x=\mu(E)<\frac9{10}$, let $n=n(x)$, and suppose that $E$ does not satisfy $(\mathrm{C}_E)$. Then $\|f\|^2\le\frac3x\int_E|f-b|^2\,d\mu$.
+\end{lemma}
+
+\begin{proof}
+Let $\Omega_1=\{\omega:m(E_\omega)>1-\frac1n\}$. The argument of \cite[\S2.14]{NNS}, which is valid for every $n\ge2$, shows that $\cP(\Omega_1)>\frac x2$. We recall it: since $\Delta_t(E)<\frac x{2n}$ for all $t$, and since $\int_\T m((E_\omega+t)\setminus E_\omega)\,dt=m(E_\omega)(1-m(E_\omega))$ for every $\omega$,
+\[
+\int_{\Omega\setminus\Omega_1}m(E_\omega)\,d\cP\le n\int_\Omega m(E_\omega)(1-m(E_\omega))\,d\cP=n\int_\T\Delta_t(E)\,dt<\frac x2,
+\]
+where the first inequality uses $m(E_\omega)\le n\,m(E_\omega)(1-m(E_\omega))$ when $m(E_\omega)\le1-\frac1n$. Hence $\cP(\Omega_1)\ge\int_{\Omega_1}m(E_\omega)\,d\cP>x-\frac x2$. Also $\cP(\Omega_1)\le\frac n{n-1}\int_{\Omega_1}m(E_\omega)\,d\cP\le\frac n{n-1}x\le2x$.
+
+Let $F=\{(\omega,\theta):\omega\in\Omega_1,\ \theta\notin E_\omega\}$. Then $\mu(F)=\int_{\Omega_1}(1-m(E_\omega))\,d\cP\le\frac1n\cP(\Omega_1)\le\frac{2x}n$, and
+\[
+\int_E|f-b|^2\,d\mu\ge\int_{\Omega_1}\int_\T|f-b|^2\,dm\,d\cP-\int_F|f-b|^2\,d\mu=(\mathrm I)-(\mathrm{II}).
+\]
+By Lemma~\ref{lem:basic}(a) and the triangle inequality in $L^2(\T)$, $\int_\T|f(\omega,\cdot)-b(\omega)|^2\,dm\ge(\|f\|-\|b\|_\infty)^2\ge(\frac{19}{20})^2\|f\|^2\ge\frac9{10}\|f\|^2$ for almost every $\omega$, so $(\mathrm I)\ge\frac9{10}\cdot\frac x2\|f\|^2=0.45\,x\|f\|^2$. Next, $(\mathrm{II})\le2\int_F|f|^2\,d\mu+2\int_F|b|^2\,d\mu$. By (N2), $2\int_F|b|^2\,d\mu\le2\cdot\frac{2x}n\cdot\frac{\|f\|^2}{400}\le\frac{x}{500}\|f\|^2$. By Lemma~\ref{lem:subgauss}(b) with $\eta=\frac{2x}n\le4$ and by (N3),
+\[
+2\int_F|f|^2\,d\mu\le\frac{16x}n\Bigl(1+\log\frac{2n}x\Bigr)\|f\|^2\le\frac{x}{10}\|f\|^2 .
+\]
+Hence $\int_E|f-b|^2\,d\mu\ge(0.45-0.002-0.1)\,x\|f\|^2\ge\frac x3\|f\|^2$.
+\end{proof}
+
+\subsection{The recursion}
+
+\begin{proposition}\label{prop:recursion}
+Let $C_L$ be as in Lemma~\ref{lem:step}.
+\begin{enumerate}
+\item[(a)] For every $x\in(0,\frac9{10})$, $D(x)\le\exp\bigl(C_LL(x)^2\bigr)\,D\bigl(\min\{\psi(x),\frac9{10}\}\bigr)$.
+\item[(b)] For every $\nu\in(0,1]$, $\log D(\nu)\le\log2+20BC_L\log^4\frac{12}\nu$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $(E,f,b)$ be admissible with $y=\mu(E)\ge x$, and put $\widetilde L=\exp(C_LL(x)^2)$; note that $\widetilde L\ge\frac{12}x\ge2$ because $C_L\ge1$ and $L(x)\ge1$. If $y\ge\frac9{10}$, then $\|f\|^2\le2\int_E|f-b|^2$ by Lemma~\ref{lem:large}. If $y<\frac9{10}$, then by Lemmas~\ref{lem:step} and~\ref{lem:long} (applied with $y$ in place of $x$),
+\[
+\|f\|^2\le\max\Bigl\{\frac3y,\ e^{C_LL(y)^2}D\bigl(\min\{\psi(y),\tfrac9{10}\}\bigr)\Bigr\}\int_E|f-b|^2\,d\mu .
+\]
+Since $y\ge x$, we have $\frac3y\le\frac{12}x\le\widetilde L$, $L(y)\le L(x)$, and $\psi(y)\ge\psi(x)$, so that $D(\min\{\psi(y),\frac9{10}\})\le D(\min\{\psi(x),\frac9{10}\})$. As $D\ge1$, in all cases $\|f\|^2\le\widetilde L\,D(\min\{\psi(x),\frac9{10}\})\int_E|f-b|^2\,d\mu$, and (a) follows.
+
+(b) If $\nu\ge\frac9{10}$ this is Lemma~\ref{lem:large}. Otherwise let $\mu_0=\nu$ and $\mu_{k+1}=\psi(\mu_k)$. Since $n(\mu_k)\le n(\nu)$, the sequence grows at least geometrically, so there is a first index $s$ with $\mu_s\ge\frac9{10}$. By (a) and Lemma~\ref{lem:large},
+\[
+\log D(\nu)\le\log2+C_L\sum_{k=0}^{s-1}L(\mu_k)^2 .
+\]
+Fix $k<s$ and write $L_k=L(\mu_k)$. By (N4), $\mu_{k+1}-\mu_k=\frac{\mu_k}{4n(\mu_k)}\ge\frac{\mu_k}{8BL_k}$, so $L_k^2\le8BL_k^3\,\frac{\mu_{k+1}-\mu_k}{\mu_k}$. For $x\in[\mu_k,\mu_{k+1}]$ we have $x\le\frac{21}{20}\mu_k\le\frac54\mu_k$ by (N2); hence $\frac1{\mu_k}\le\frac5{4x}$ and, since $x<1$, $L_k\le\log\frac{15}x\le2\log\frac{12}x$. Therefore
+\[
+L_k^2\le8B\cdot\frac54\cdot8\int_{\mu_k}^{\mu_{k+1}}\log^3\frac{12}x\,\frac{dx}x=80B\int_{\mu_k}^{\mu_{k+1}}\log^3\frac{12}x\,\frac{dx}x .
+\]
+Summing over $k<s$ and using $\mu_s<12$,
+\[
+\sum_{k=0}^{s-1}L_k^2\le80B\int_\nu^{12}\log^3\frac{12}x\,\frac{dx}x=20B\log^4\frac{12}\nu .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $(E,f,b)$ be as in the theorem; then the triple is admissible. Let $\nu=\mu(E)$. Since $\nu\le1$, we have $\log\frac{12}\nu=\log6+\log\frac2\nu\le\frac{\log12}{\log2}\log\frac2\nu\le3.6\log\frac2\nu$ and $\log2\le(\log2)^{-3}\log^4\frac2\nu\le4\log^4\frac2\nu$. By Proposition~\ref{prop:recursion}(b),
+\[
+\|f\|^2\le D(\nu)\int_E|f-b|^2\,d\mu\le\exp\Bigl(C\log^4\frac2\nu\Bigr)\int_E|f-b|^2\,d\mu,\qquad C=4+3.6^4\cdot20BC_L .\qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Corollary~\ref{cor:main}}
+(a) If $f\in\RF$ and $f\ne0$, the triple $(E,f,0)$ is admissible; if $f=0$ there is nothing to prove.
+
+(b) Let $F=\{|f-b|<e^{-\lambda}\|f\|\}$ and suppose $\mu(F)>0$. Theorem~\ref{thm:main} applied to $E=F$ gives
+\[
+\|f\|^2\le\exp\Bigl(C\log^4\frac2{\mu(F)}\Bigr)\mu(F)e^{-2\lambda}\|f\|^2\le\exp\Bigl(C\log^4\frac2{\mu(F)}-2\lambda\Bigr)\|f\|^2 ,
+\]
+so $\log\frac2{\mu(F)}\ge(2\lambda/C)^{1/4}$, that is, $\mu(F)\le2\exp(-c\lambda^{1/4})$ with $c=(2/C)^{1/4}$.
+
+(c) Let $h=\log\frac1{|f-b|}$ on $\{|f-b|<1\}$ and $h=0$ elsewhere. By (b), $\mu\{h>\lambda\}\le2e^{-c\lambda^{1/4}}$, so with the substitution $\lambda=v^4$,
+\[
+\int_Qh^p\,d\mu=\int_0^\infty p\lambda^{p-1}\mu\{h>\lambda\}\,d\lambda\le8p\int_0^\infty v^{4p-1}e^{-cv}\,dv=8p\,\Gamma(4p)\,c^{-4p}.
+\]
+For $y\ge1$ we have $t^{y-1}e^{-t/2}\le(2y)^{y-1}$ for all $t>0$, hence $\Gamma(y)\le2(2y)^{y-1}$; with $y=4p$ this gives $8p\,\Gamma(4p)c^{-4p}\le2(8p)^{4p}c^{-4p}\le(16p/c)^{4p}$. On $\{|f-b|\ge1\}$ we use $(\log u)^p\le(\frac p{2e})^pu^2$ for $u\ge1$ and $\int_Q|f-b|^2\,d\mu\le(\|f\|+\|b\|_\infty)^2\le(\frac{21}{20})^2$, which give $\int_{\{|f-b|\ge1\}}(\log|f-b|)^p\,d\mu\le(\frac p{2e})^p(\frac{21}{20})^2\le p^p$. Since $p^p\le p^{4p}$ and $u^{4p}+w^{4p}\le(u+w)^{4p}$ for $u,w\ge0$,
+\[
+\int_Q\bigl|\log|f-b|\bigr|^p\,d\mu\le\Bigl(\frac{16p}c\Bigr)^{4p}+p^{4p}\le\Bigl(\Bigl(\frac{16}c+1\Bigr)p\Bigr)^{4p}. \qed
+\]
+
+\subsection{Comparison with the proof in \texorpdfstring{\cite{NNS}}{[NNS]}}
+Table~\ref{tab:nns} lists the steps of \cite[\S2]{NNS} and their status in the proof above.
+
+\begin{table}[ht]
+\caption{The steps of \cite[\S2]{NNS} in the proof of Theorem~\ref{thm:main}.}\label{tab:nns}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}}
+\hline
+Step in \cite{NNS} & Content & Status here\\
+\hline
+\S2.3 & Tur\'an lemmas; Khinchin inequalities & Tur\'an lemmas used through \cite{NNS} and in Proposition~\ref{prop:few}; Khinchin inequalities not used\\
+\S\S2.4--2.7, App.~A--C & class $\Exp$; Lemmas 2.1--2.3 & used verbatim, for every $n$ and $\tau<1$ (Section~\ref{sec:machinery})\\
+\S\S2.8--2.9 & identity \eqref{eq:zygmund}; $D(\nu)\le2$ for $\nu\ge\frac9{10}$ & used verbatim (Lemma~\ref{lem:large}, with proof)\\
+\S2.10 & Hilbert--Schmidt bound via bilinear Khinchin & not used\\
+\S2.11 & bad subspace of dimension $\le[C'p^2\mu^{-1/p}]$ & replaced by Corollary~\ref{cor:bad}, dimension $\le d(\mu)=O(\log\frac2\mu)$\\
+\S2.12 & $f\in\Exp$ under $(\mathrm C_\tau)$ & re-proved with $n=n(\mu)$ (Lemma~\ref{lem:smallshifts})\\
+\S2.13 & spreading under $(\mathrm C_E)$ & re-proved with explicit constants (Lemma~\ref{lem:step})\\
+\S2.14 & $\cP(\Omega_1)>\frac\mu2$ if $(\mathrm C_E)$ fails & used verbatim (valid for $n\ge2$)\\
+\S2.15 & many long sections & re-proved; the estimate of $(\mathrm{II}_a)$ is replaced by Lemma~\ref{lem:subgauss} and (N3) (Lemma~\ref{lem:long})\\
+\S2.16 & difference inequality & re-done with the new step size (Proposition~\ref{prop:recursion})\\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Functions with few frequencies}\label{sec:few}
+
+\begin{proposition}\label{prop:few}
+Let $A\ge2$ be the constant of Theorem~\ref{thm:turanL2}. Let $f=\sum_{k\in S}a_k\varphi_k$ with $|S|=N\ge1$ and $f\ne0$, let $b$ be a random constant with $\|b\|_\infty<\frac1{20}\|f\|$, and let $E\subset Q$ be measurable with $\nu=\mu(E)>0$. Then
+\[
+\int_E|f-b|^2\,d\mu\ge\Bigl(\frac{19}{20}\Bigr)^2\Bigl(\frac\nu A\Bigr)^{2N+1}\|f\|^2 .
+\]
+If $b=0$, the factor $(\frac{19}{20})^2$ can be omitted.
+\end{proposition}
+
+\begin{proof}
+Fix $\omega$ and let $p_\omega(\theta)=f(\omega,\theta)-b(\omega)=\sum_{k\in S}a_k\xi_k(\omega)e(k\theta)-b(\omega)$. This is an exponential polynomial with purely imaginary exponents of order at most $N+1$, and $\int_\T|p_\omega|^2\,dm\ge(\|f\|-|b(\omega)|)^2\ge(\frac{19}{20})^2\|f\|^2>0$ by Lemma~\ref{lem:basic}(a) (which holds for every $\omega$ when $S$ is finite). If $m(E_\omega)>0$, Theorem~\ref{thm:turanL2} on the interval $[0,1)$ with $e=E_\omega$, together with the remark following it, gives
+\[
+\int_{E_\omega}|p_\omega|^2\,dm\ge\Bigl(\frac{m(E_\omega)}A\Bigr)^{2N+1}\int_\T|p_\omega|^2\,dm\ge\Bigl(\frac{19}{20}\Bigr)^2\Bigl(\frac{m(E_\omega)}A\Bigr)^{2N+1}\|f\|^2,
+\]
+and this inequality is trivial if $m(E_\omega)=0$. Integrating over $\omega$ and applying Jensen's inequality to the convex function $u\mapsto u^{2N+1}$ on $[0,1]$ gives the claim. If $b=0$, then $\int_\T|p_\omega|^2\,dm=\|f\|^2$.
+\end{proof}
+
+Thus, if $f$ has at most $C'\log\frac2{\mu(E)}$ nonzero coefficients, then $\|f\|^2\le\exp(C''\log^2\frac2{\mu(E)})\int_E|f-b|^2\,d\mu$ with $C''$ depending only on $C'$. By the example recalled in \S\ref{sec:known}, the power $2$ cannot be lowered in this class.
+
+\begin{remark}\label{rem:spectral}
+For $b=0$ the problem is spectral: $\inf_{f\ne0}\int_E|f|^2\,d\mu/\|f\|^2=\min\operatorname{spec}T_E$. Let $\nu=\mu(E)$ and suppose that $\int_E|f|^2\,d\mu\le\delta\|f\|^2$ with $0<\delta<1$. Write $f=f_1+f_2$ with $f_1\in W_E$ and $f_2\perp W_E$. Since $W_E$ is a spectral subspace of $T_E$, $\langle T_Ef,f\rangle=\langle T_Ef_1,f_1\rangle+\langle T_Ef_2,f_2\rangle\ge\frac\nu2\|f_2\|^2$, so $\|f_2\|^2\le\frac{2\delta}\nu\|f\|^2$: the function $f$ lies within distance $(2\delta/\nu)^{1/2}\|f\|$ of the subspace $W_E$, whose dimension is less than $c_0^{-1}\log\frac6\nu$. Moreover, by Proposition~\ref{prop:few} with $b=0$, $f$ has at least $\frac12\bigl(\log\frac1\delta/\log\frac A\nu-1\bigr)$ nonzero coefficients. In particular, if $\delta=\exp(-C\log^\kappa\frac2\nu)$ with $\kappa>2$, then the number of nonzero coefficients of $f$ is at least of order $\log^{\kappa-1}\frac2\nu$ as $\nu\to0$.
+\end{remark}
+
+\section{Towards \texorpdfstring{$\kappa^*\le3$}{kappa* <= 3}}\label{sec:towards3}
+
+In the proof of Theorem~\ref{thm:main} every spreading step costs a factor $\exp(O(\log^2\frac2\mu))$ but enlarges the set only by $\frac\mu{4n}$ with $n\asymp\log\frac2\mu$; one doubling of the measure therefore costs $\exp(O(\log^3\frac2\mu))$, and the $O(\log\frac2\mu)$ doublings give $\log^4$. The small gain is forced by the union bound in the proof of Lemma~\ref{lem:step}, which verifies the arithmetic-progression condition of Lemma~\ref{lem:smallshifts} with $\varrho=\frac\mu2$. Throughout this section $B$, $n(\cdot)$, $C_S$ and $D$ are as in Section~\ref{sec:proof}.
+
+\subsection{The progression condition can be relaxed}
+
+\begin{lemma}\label{lem:relaxed}
+Let $\sigma\ge1$, let $(E,f,b)$ be admissible with $0<\mu=\mu(E)<1$, let $n_\sigma(\mu)=\lceil\sigma B\log\frac{12}\mu\rceil$, and let $n\ge n_\sigma(\mu)$ and $\tau>0$ be such that
+\[
+\mu\Bigl(\bigcap_{k=0}^n(E-kt)\Bigr)\ge\frac12\mu^\sigma\qquad\text{for all }t\in(0,\tau].
+\]
+\begin{enumerate}
+\item[(i)] Then $f\in\Exp(n,\tau,\eps,L^2(\Omega))$ for every $\eps$ with $\eps^2>\frac{4(n+1)}{\mu^\sigma}\int_E|f-b|^2\,d\mu$.
+\item[(ii)] Suppose in addition that $n\le2\sigma B\log\frac{12}\mu$, $\tau<1$ and $\Delta=\Delta_{n\tau}(E)\ge\mu^\sigma$. Then for every $\eps$ as in (i) there is $\widetilde E\supset E$ with $\mu(\widetilde E)\ge\mu+\frac\Delta2$ and $\int_{\widetilde E}|f-b|^2\,d\mu\le(C_Sn^3\Delta^{-2})^{2n+1}(\int_E|f-b|^2\,d\mu+\eps^2)$. Consequently
+\[
+\|f\|^2\le\exp\Bigl(C_9\sigma^2\log^2\frac{12}\mu\Bigr)D\Bigl(\mu+\frac{\mu^\sigma}2\Bigr)\int_E|f-b|^2\,d\mu,
+\]
+where $C_9$ is an absolute constant.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $\sigma\ge1$, $d(\frac12\mu^\sigma)\le c_0^{-1}\bigl(\log12+\sigma\log\frac1\mu\bigr)+1\le c_0^{-1}\sigma\log\frac{12}\mu+\sigma\log\frac{12}\mu\le\sigma B\log\frac{12}\mu\le n$. Apply Lemma~\ref{lem:smallshifts} with $\varrho=\frac12\mu^\sigma$.
+
+(ii) The first statement is Lemma~\ref{lem:spreading}. Let $L=\log\frac{12}\mu\ge1$. Since $n\le2\sigma BL$, $\log n\le\log(2B)+\sigma+\frac L2$, and $\Delta\ge\mu^\sigma$,
+\[
+\log\frac{C_Sn^3}{\Delta^2}\le\log C_S+3\log(2B)+3\sigma+\frac32L+2\sigma L\le\beta'\sigma L,\qquad\beta'=\log C_S+3\log(2B)+6.5,
+\]
+and $2n+1\le5\sigma BL$. Moreover $\log\bigl(1+\frac{4(n+1)}{\mu^\sigma}\bigr)\le\log(13\sigma BL)+\sigma L\le\log(13B)+\sigma+\frac L2+\sigma L\le\beta'\sigma L$. Since $\mu+\frac{\mu^\sigma}2\le\mu(\widetilde E)\le1$, the argument at the end of the proof of Lemma~\ref{lem:step} (letting $\eps$ decrease to its lower bound) gives the last claim with $C_9=5B\beta'+\beta'$.
+\end{proof}
+
+Thus the progression condition is needed only for a polynomially small proportion of $E$, and the length of the progressions may be any fixed multiple of $\log\frac{2}{\mu}$. What would be needed for a better exponent is a $\tau$ for which progressions with steps $t\le\tau$ are not too rare and the gain $\Delta_{n\tau}(E)$ is a fixed proportion of $\mu(E)$. The next example shows that the natural candidate condition, smallness of $\Delta_s(E)$ for all small $s$, does not guarantee the progression condition.
+
+\begin{example}\label{ex:holes}
+Let $n\ge9$, $\eta\in(\frac4n,\frac12]$ and $q\in\N$, let $G=\{\theta\in\T:\{q\theta\}\ge\frac\eta2\}$, where $\{\cdot\}$ denotes the fractional part, let $\Omega_1\subset\Omega$ be an event of probability $r>0$, and let $E=\Omega_1\times G$, so that $\mu(E)=r(1-\frac\eta2)$. Then:
+\begin{enumerate}
+\item[(a)] $\Delta_s(E)\le\frac{r\eta}2\le\eta\,\mu(E)$ for every $s$;
+\item[(b)] $\bigcap_{k=0}^n(E-kt)=\emptyset$ whenever $\{qt\}\in[\frac2n,\frac\eta2)$.
+\end{enumerate}
+In particular, if $\tau>0$ is such that $\mu(\bigcap_{k=0}^n(E-kt))>0$ for all $t\in(0,\tau]$, as in the hypothesis of Lemma~\ref{lem:relaxed}, then $\tau<\frac2{nq}$.
+\end{example}
+
+\begin{proof}
+(a) $(G+s)\setminus G\subset\T\setminus G$, which has measure $\frac\eta2$, and $1-\frac\eta2\ge\frac12$. (b) Let $\alpha=\{qt\}$ and, for $\theta\in\T$, $x_0=\{q\theta\}$. Then $\theta+kt\in G$ if and only if $\{x_0+k\alpha\}\ge\frac\eta2$. The real numbers $x_0+k\alpha$, $0\le k\le n$, increase with step $\alpha<\frac\eta2$ from $x_0$ to $x_0+n\alpha\ge x_0+2$. Let $j=\lceil x_0\rceil$, and let $k$ be the least index with $x_0+k\alpha\ge j$. If $k=0$ then $x_0=j$; if $k\ge1$ then $x_0+(k-1)\alpha<j$. In both cases $x_0+k\alpha\in[j,j+\frac\eta2)$, so $\{x_0+k\alpha\}<\frac\eta2$ and $\theta\notin G-kt$. Hence $\bigcap_{k=0}^n(G-kt)=\emptyset$. The last assertion follows because $t=\frac2{nq}$ satisfies $\{qt\}=\frac2n\in[\frac2n,\frac\eta2)$.
+\end{proof}
+
+For $\eta=\frac5n$ the sections of $E$ have measure $1-\frac5{2n}<1-\frac1n$, so they are not long in the sense of Lemma~\ref{lem:long}, while the gain guaranteed by Lemma~\ref{lem:spreading} is at most $\frac12\max_s\Delta_s(E)\le\frac{5}{2n}\mu(E)$. Thus a gain proportional to $\mu(E)$ in every step cannot be obtained from the quantity $\Delta$ alone.
+
+\subsection{Single-scale sets}
+
+\begin{lemma}\label{lem:singlescale}
+Let $\ell\in(0,\frac14]$, and let $E\subset Q$ be a measurable set such that for almost every $\omega$ the section $E_\omega$ is the union of finitely many disjoint closed arcs, each of length in $[\ell,2\ell]$, such that each complementary arc has length at least $\ell$. Let $(E,f,b)$ be admissible, $\mu=\mu(E)$ and $n=n(\mu)$. Then for every $\eps$ with $\eps^2>\frac{4(n+1)}\mu\int_E|f-b|^2\,d\mu$ there is $\widetilde E\supset E$ with $\mu(\widetilde E)\ge\frac98\mu$ and
+\[
+\int_{\widetilde E}|f-b|^2\,d\mu\le\Bigl(\frac{16C_Sn^3}{\mu^2}\Bigr)^{2n+1}\Bigl(\int_E|f-b|^2\,d\mu+\eps^2\Bigr).
+\]
+Consequently $\|f\|^2\le\exp(C_{10}\log^2\frac{12}\mu)\,D(\frac98\mu)\int_E|f-b|^2\,d\mu$ with an absolute constant $C_{10}$.
+\end{lemma}
+
+\begin{proof}
+Let $\tau=\frac\ell{2n}<1$ and $t\in(0,\tau]$, so that $nt\le\frac\ell2$. If $I=[a,a+\ell']$ is one of the arcs of $E_\omega$ ($\ell\le\ell'\le2\ell$), then every $\theta\in[a,a+\ell'-nt]$ satisfies $\theta+kt\in I$ for $0\le k\le n$; this set has measure $\ell'-nt\ge\frac{\ell'}2$. Hence $m(\bigcap_{k=0}^n(E_\omega-kt))\ge\frac12m(E_\omega)$, and integrating over $\omega$ gives $\mu(\bigcap_{k=0}^n(E-kt))\ge\frac\mu2$. By (N1) and Lemma~\ref{lem:smallshifts} with $\varrho=\frac\mu2$, $f\in\Exp(n,\tau,\eps,L^2(\Omega))$.
+
+Next, for each arc $I=[a,a+\ell']$ of $E_\omega$ the interval $(a+\ell',a+\ell'+\frac\ell2]$ lies in the complementary arc following $I$, and it is contained in $E_\omega+\frac\ell2$ because $\ell'\ge\ell$. These intervals are disjoint for different arcs. If $E_\omega$ has $N_\omega$ arcs, then $m(E_\omega)\le2\ell N_\omega$, so $m((E_\omega+\frac\ell2)\setminus E_\omega)\ge\frac\ell2N_\omega\ge\frac14m(E_\omega)$, and integrating over $\omega$ gives $\Delta_{n\tau}(E)=\Delta_{\ell/2}(E)\ge\frac\mu4$. Lemma~\ref{lem:spreading} gives $\widetilde E$ with $\mu(\widetilde E)\ge\mu+\frac\mu8$ and the stated bound, since $C_Sn^3\Delta^{-2}\le16C_Sn^3\mu^{-2}$. The last claim follows as in the proof of Lemma~\ref{lem:step}: letting $\eps$ decrease to its lower bound, the constant is $(16C_Sn^3\mu^{-2})^{2n+1}(1+\frac{4(n+1)}\mu)$, whose logarithm is $O(\log^2\frac{12}\mu)$ by (N4).
+\end{proof}
+
+The structure of $E$ assumed in Lemma~\ref{lem:singlescale} is not preserved by the step, so the lemma cannot be iterated.
+
+\subsection{A doubling lemma}
+
+\begin{problem}[doubling lemma]\label{prob:DL}
+Are there absolute constants $A_0,c>0$ such that
+\begin{equation}\label{eq:DL}
+D(\nu)\le\exp\Bigl(A_0\log^2\frac2\nu\Bigr)\,D\bigl(\min\{(1+c)\nu,\tfrac9{10}\}\bigr)\qquad\text{for all }\nu\in(0,\tfrac9{10})\,?
+\end{equation}
+\end{problem}
+
+Inequality \eqref{eq:DL} would follow from the following spreading statement: for every admissible triple $(E,f,b)$ with $\nu=\mu(E)<\frac9{10}$, either $\|f\|^2\le\frac{C}{\nu}\int_E|f-b|^2\,d\mu$, or for every $\eps>0$ there is $\widetilde E\supset E$ with $\mu(\widetilde E)\ge\min\{(1+c)\nu,\frac9{10}\}$ and $\int_{\widetilde E}|f-b|^2\,d\mu\le\exp(A_0\log^2\frac2\nu)\int_E|f-b|^2\,d\mu+\eps$. (The argument of Proposition~\ref{prop:recursion}(a) handles sets of measure larger than $\nu$; the constant $A_0$ in \eqref{eq:DL} may have to be enlarged depending on $C$.)
+
+\begin{proposition}\label{prop:DL}
+\begin{enumerate}
+\item[(a)] If \eqref{eq:DL} holds, then $\log D(\nu)\le C\log^3\frac2\nu$ for $\nu\in(0,1]$; in particular $(\mathrm{DI}_3)$ holds and $\kappa^*\le3$.
+\item[(b)] If there are $A_0,c,\alpha>0$ such that $D(\nu)\le\exp(A_0\log^2\frac2\nu)\,D(\min\{\nu(1+c\log^{-\alpha}\frac{12}\nu),\frac9{10}\})$ for all $\nu\in(0,\frac9{10})$, then $\log D(\nu)\le C\log^{3+\alpha}\frac2\nu$, and $\kappa^*\le3+\alpha$.
+\item[(c)] If there is $A_0>0$ such that $D(\nu)\le(\frac2\nu)^{A_0}D(\min\{2\nu,\frac9{10}\})$ for all $\nu\in(0,\frac9{10})$, then $\log D(\nu)\le C\log^2\frac2\nu$, and $\kappa^*=2$.
+\end{enumerate}
+In each case $C$ depends only on $A_0$, $c$ and $\alpha$.
+\end{proposition}
+
+\begin{proof}
+(a) Let $\nu<\frac9{10}$ and let $s$ be the least integer with $(1+c)^s\nu\ge\frac9{10}$, so that $s\le\frac{\log(1/\nu)}{\log(1+c)}+1$. Applying \eqref{eq:DL} at $\nu_j=(1+c)^j\nu$, $j<s$, and Lemma~\ref{lem:large}, we get $\log D(\nu)\le\log2+sA_0\log^2\frac2\nu$, which is at most $C\log^3\frac2\nu$.
+
+(b) Decreasing $c$ weakens the hypothesis because $D$ is non-increasing, so we may assume $c\le\frac14$. Let $\nu_0=\nu$, $\nu_{j+1}=\nu_j(1+c\log^{-\alpha}\frac{12}{\nu_j})$, and stop at the first $s$ with $\nu_s\ge\frac9{10}$. As in the proof of Proposition~\ref{prop:recursion}(b), for $x\in[\nu_j,\nu_{j+1}]$ we have $x\le\frac54\nu_j$ and $\log\frac{12}{\nu_j}\le2\log\frac{12}x$, so
+\[
+\log^2\frac{12}{\nu_j}=\frac{\log^{2+\alpha}(12/\nu_j)}{c}\cdot\frac{\nu_{j+1}-\nu_j}{\nu_j}\le\frac{5\cdot2^\alpha}{c}\int_{\nu_j}^{\nu_{j+1}}\log^{2+\alpha}\frac{12}x\,\frac{dx}x .
+\]
+Summing over $j<s$ gives $\sum_j\log^2\frac{12}{\nu_j}\le\frac{5\cdot2^\alpha}{c(3+\alpha)}\log^{3+\alpha}\frac{12}\nu$. Since $\log\frac2{\nu_j}\le\log\frac{12}{\nu_j}$, we obtain $\log D(\nu)\le\log2+A_0\sum_j\log^2\frac{12}{\nu_j}\le C\log^{3+\alpha}\frac2\nu$.
+
+(c) With $\nu_j=2^j\nu$ and the least $s$ with $2^s\nu\ge\frac9{10}$, we have $s\le\log_2\frac1\nu+1$ and $\log D(\nu)\le\log2+sA_0\log\frac2\nu\le C\log^2\frac2\nu$. Together with the lower bound $\kappa^*\ge2$ this gives $\kappa^*=2$.
+\end{proof}
+
+\begin{remark}[evidence for \eqref{eq:DL}]\label{rem:evidence}
+(i) If $f$ has at most $C'\log\frac2\nu$ nonzero coefficients, then Proposition~\ref{prop:few} gives $\|f\|^2\le\exp(O(\log^2\frac2\nu))\int_E|f-b|^2\,d\mu$; in the language of the spreading statement above one may take $\widetilde E=Q$.
+
+(ii) For the sets of Lemma~\ref{lem:singlescale} one step of the required kind exists, with $c=\frac18$.
+
+(iii) For the extremal example of \S\ref{sec:known} even a doubling at polynomial cost holds. On $X_N\times\T$ we have $f_N=g_N=\sin^{2N}(2\pi\theta)$, and for $0<s\le\frac18$,
+\[
+\int_{-2s}^{2s}\sin^{4N}(2\pi\theta)\,d\theta=2\int_{-s}^{s}\sin^{4N}(4\pi u)\,du\le2^{4N+1}\int_{-s}^{s}\sin^{4N}(2\pi u)\,du,
+\]
+because $|\sin4\pi u|\le2|\sin2\pi u|$. Thus replacing the arc $[-s,s]$ by $[-2s,2s]$ in $E=X_N\times[-s,s]$ multiplies $\int_E|f_N|^2\,d\mu$ by at most $2^{4N+1}\le\mu(E)^{-2}$, since $\mu(E)=2^{-2N-1}\cdot2s\le2^{-2N-3}$.
+
+(iv) If the Rademacher variables are replaced by independent standard complex Gaussian variables $\gamma_k$, the analogue of $(\mathrm{DI}_\kappa)$ holds with a polynomial loss: $\|f\|^2\le2\mu(E)^{-2}\int_E|f|^2\,d\mu$. Indeed, for $f=\sum_ka_k\gamma_ke(k\theta)$ and each $\theta$, $|f(\cdot,\theta)|^2$ is exponentially distributed with mean $\|f\|^2$, so $|f|^2$ has this distribution on $Q$ as well. By the bathtub principle, for every measurable $E$ with $\mu(E)=\nu$,
+\[
+\int_E|f|^2\,d\mu\ge\|f\|^2\int_0^\nu\log\frac1{1-u}\,du\ge\|f\|^2\int_0^\nu u\,du=\frac{\nu^2}2\|f\|^2 .
+\]
+\end{remark}
+
+\subsection{Cantor-type sets: a heuristic obstruction}
+
+\begin{heuristic}\label{heur:cantor}
+\emph{The following is a heuristic discussion, not a proof.} Let $E=\Omega_1\times G$ with $G=\bigcap_{j=1}^JG_j$, $G_j=\{\theta:\{q_j\theta\}\ge\eta\}$, where $q_j$ divides $q_{j+1}$, the ratios $q_{j+1}/q_j$ are very large, and $\frac{K\log n}n\le\eta\le\frac12$ for a large constant $K$; then $m(G)\approx(1-\eta)^J$. Consider one step of the scheme at scale $\tau$. If $n\tau\gg q_J^{-1}$, then for all but a small proportion of $t\in(\frac\tau2,\tau)$ the progressions of length $n+1$ meet the holes of level $J$ (as in Example~\ref{ex:holes}, together with the equidistribution of $\{kq_Jt\}$ for typical $t$), so the relaxed progression condition of Lemma~\ref{lem:relaxed} forces $n\tau\lesssim q_J^{-1}$. Then the white intervals in the proof of Lemma~\ref{lem:spreading} have length $M\tau\lesssim q_J^{-1}/(\eta\mu)\ll q_{J-1}^{-1}$, and the step fills at most the holes of level $J$, so that $\mu(\widetilde E)\lesssim(1-\eta)^{-1}\mu(E)$. Reaching $\Omega_1\times\T$ then takes about $\eta^{-1}\log\frac1{m(G)}$ steps, each costing at least $M^{2n}\ge\exp(2n\log\frac1{\eta\mu})$, the factor coming from the approximation error in Lemma~\ref{lem:nns22}. With $\eta\asymp\frac{\log n}n$ and $m(G)=\sqrt\mu$ the total cost is about $\exp(cn^2\log^2\frac1\mu/\log n)=\exp(c\log^4\frac1\mu/\log\log\frac1\mu)$.
+\end{heuristic}
+
+If this heuristic is correct, a spreading step at a single scale, with white intervals at a scale comparable to $n\tau/\Delta$, cannot by itself give an exponent smaller than $4$ (up to $\log\log$ factors), and a proof of \eqref{eq:DL} requires a step that spreads across many scales at once, or a cost per step of order $\exp(O(n))$ instead of $\exp(O(n\log\frac1\mu))$. The heuristic does not suggest that such sets are extremal for the inequality itself; for them the true loss is unknown.
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}\label{prob:three}
+Is $\kappa^*\le3$? By Proposition~\ref{prop:DL}(a), a positive answer to Problem~\ref{prob:DL} would suffice.
+\end{problem}
+
+\begin{problem}\label{prob:two}
+Is $\kappa^*=2$, that is, does $(\mathrm{DI}_2)$ hold? By Proposition~\ref{prop:DL}(c), a doubling inequality with polynomial cost would suffice; by Remark~\ref{rem:evidence}(iii) the extremal example of \cite{NNS} satisfies such a doubling. Conversely, by Proposition~\ref{prop:few} and Remark~\ref{rem:spectral}, the functions in a counterexample to $(\mathrm{DI}_\kappa)$ for some $\kappa>2$ must have at least of order $\log^{\kappa-1}\frac2{\mu(E)}$ nonzero coefficients and must lie close to the low spectral subspace $W_E$. The bottom eigenvectors of $T_E$ for sets of Cantor type, as in Heuristic~\ref{heur:cantor}, are natural candidates; we have not computed them.
+\end{problem}
+
+\begin{problem}\label{prob:discard}
+Nazarov, Nishry and Sodin note that the distributional inequality might be improvable if one is ready to discard an event of small probability (see the quotation in \S\ref{sec:question}). We have nothing to add to this question.
+\end{problem}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{NNS16}
+
+\bibitem[HW]{HW}
+D.~L.~Hanson and F.~T.~Wright, \emph{A bound on tail probabilities for quadratic forms in independent random variables}, Ann. Math. Statist. \textbf{42} (1971), no.~3, 1079--1083, \href{https://doi.org/10.1214/aoms/1177693335}{doi:10.1214/aoms/1177693335}.
+
+\bibitem[Ho]{Ho}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), no.~301, 13--30, \href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+
+\bibitem[Ka]{Ka}
+J.-P.~Kahane, \emph{Some random series of functions}, 2nd ed., Cambridge Studies in Advanced Mathematics, vol.~5, Cambridge University Press, Cambridge, 1985.
+
+\bibitem[LWYY]{LWYY}
+H.~Li, J.~Wang, X.~Yao and Z.~Ye, \emph{Inequalities concerning maximum modulus and zeros of random entire functions}, Proc. Edinb. Math. Soc. (2) \textbf{67} (2024), no.~1, 57--78, \href{https://doi.org/10.1017/S0013091523000639}{doi:10.1017/S0013091523000639}; arXiv:2012.07453.
+
+\bibitem[Na]{Na}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl. in St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[Ni]{Ni}
+A.~Nishry, \emph{Topics in the value distribution of random analytic functions}, Ph.D. thesis, Tel Aviv University, 2013; arXiv:1310.7542.
+
+\bibitem[NNS]{NNS}
+F.~Nazarov, A.~Nishry and M.~Sodin, \emph{Log-integrability of Rademacher Fourier series, with applications to random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184; English transl. in St. Petersburg Math. J. \textbf{25} (2014), no.~3, 467--494, \href{https://doi.org/10.1090/S1061-0022-2014-01300-3}{doi:10.1090/S1061-0022-2014-01300-3}; arXiv:1301.0529. Section, theorem and page numbers refer to the arXiv version.
+
+\bibitem[NNS16]{NNS16}
+F.~Nazarov, A.~Nishry and M.~Sodin, \emph{Distribution of zeroes of Rademacher Taylor series}, Ann. Fac. Sci. Toulouse Math. (6) \textbf{25} (2016), no.~4, 759--784, \href{https://doi.org/10.5802/afst.1510}{doi:10.5802/afst.1510}; arXiv:1507.02340.
+
+\bibitem[RV]{RV}
+M.~Rudelson and R.~Vershynin, \emph{Hanson--Wright inequality and sub-gaussian concentration}, Electron. Commun. Probab. \textbf{18} (2013), no.~82, 1--9, \href{https://doi.org/10.1214/ECP.v18-2865}{doi:10.1214/ECP.v18-2865}.
+
+\bibitem[Ta]{Ta}
+M.~Talagrand, \emph{Concentration of measure and isoperimetric inequalities in product spaces}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{81} (1995), 73--205, \href{https://doi.org/10.1007/BF02699376}{doi:10.1007/BF02699376}.
+
+\bibitem[TV]{TV}
+T.~Tao and V.~Vu, \emph{On random $\pm1$ matrices: singularity and determinant}, Random Structures Algorithms \textbf{28} (2006), no.~1, 1--23, \href{https://doi.org/10.1002/rsa.20109}{doi:10.1002/rsa.20109}.
+
+\end{thebibliography}
+
+\end{document}

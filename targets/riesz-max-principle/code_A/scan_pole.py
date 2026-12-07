@@ -10,6 +10,8 @@ from lp_axisym import Arc, Seg, field_matrix, solve_lp, post_check
 s = float(sys.argv[1]); geom = sys.argv[2]; N = int(sys.argv[3])
 if geom == "hemi":
     curves = [Arc(0.0, 1.0, 0.0, np.pi / 2)]; p = (0.0, -1.0)
+elif geom.startswith("cap"):                     # spherical cap of half-angle geom[3:] degrees around the south pole
+    curves = [Arc(0.0, 1.0, 0.0, float(geom[3:]) * np.pi / 180)]; p = (0.0, -1.0)
 else:
     curves = [Seg((0, 0), (1, 0))]; p = (0.0, 0.0)
 L = curves[0].L

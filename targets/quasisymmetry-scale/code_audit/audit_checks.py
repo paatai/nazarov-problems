@@ -1,6 +1,6 @@
 """Independent numerical checks for the hostile audit of constructor_A.md (evidence only, not proof).
 
-Single-threaded. Usage:  python3 audit_checks.py {lemma21|lemma22|lemma23|sign|terms} [args]
+Single-threaded. Usage:  python3 audit_checks.py {lemma21|lemma22|lemma23|p3|sign|signmid|terms} [args]
 
 Conventions (as in constructor_A.md section 1): z = tan(theta/2) e^{i phi} (stereographic from the south pole),
 x = |z|^2/(1+|z|^2) = sin^2(theta/2), F_{n,j}(x) = 2F1(-n, n+1; 1+j; x),
@@ -17,8 +17,11 @@ lemma23 : adversarial maximisation of |P_n'(1-w)| / ((lam/2) I_0(2 sqrt(lam |w|/
 sign    : direct evaluation (Definition 2.0, arbitrary precision via python-flint) of u = T_n[f_N] built from the
           surrogate F(zeta) = exp(e^R (e^zeta - 1)), on a polar grid of B(north, c/n); reports max u off H,
           area fraction of {u>0} and of H.
+signmid : as sign, but with midpoint (non-rigorous) Horner evaluation, for large n.
 terms   : at sample points off H, evaluates the three terms of the master formula (4.1) (path integral along the
           contour Gamma of Step 2b) and compares their sum with the direct value of u.
+p3      : the path bound (P3) of Step 2b for the majorant b of Lemma 3.2, over many endpoints, R and rho.
+q3      : counterexample to blind_statements.md Q3 (the reversed form of Lemma 6.1), f = -P_n(cos theta).
 """
 import sys
 import math
@@ -219,15 +222,21 @@ def build_u_radial(n, c, R, rho, N, phi, r):
     return b
 
 
+MIDPOINT = False
+
+
 def cos_sum(b, psi):
-    """sum_{j>=1} b_j cos(j psi) = Re sum b_j w^j, w = e^{i psi}, by complex Horner (interval radii grow only
-    additively here, unlike the Clenshaw recurrence)."""
+    """sum_{j>=1} b_j cos(j psi) = Re sum b_j w^j, w = e^{i psi}, by complex Horner. In interval mode the radius
+    can grow by up to |cos psi|+|sin psi| per step (box 'wrapping effect'), but remains a rigorous bound; with
+    MIDPOINT = True radii are discarded after every step (non-rigorous, used only for the largest run)."""
     from flint import acb
     N = len(b) - 1
     w = acb(psi.cos(), psi.sin())
     acc = acb(0)
     for j in range(N, 0, -1):
         acc = acc * w + b[j]
+        if MIDPOINT:
+            acc = acc.mid()
     return (acc * w).real
 
 
@@ -245,7 +254,7 @@ def choose_N(phi, rho, n, tol=1e-12):
 def sign(n=600, R=1.5, rho=3.0, a=3.0, cs=(1.0, 2.0, 2.3, 2.5, 2.7), nr=20, nphi=180):
     from flint import arb, ctx
     mx = float(math.exp(math.exp(R) * (math.exp(rho) - 1)))
-    digits = int(math.log10(mx)) + 40
+    digits = int(math.log10(mx)) + 70
     prec = int(3.33 * digits) + 64
     phi = surrogate_coeffs(R, n, prec)
     N = choose_N(phi, rho, n)
@@ -256,7 +265,7 @@ def sign(n=600, R=1.5, rho=3.0, a=3.0, cs=(1.0, 2.0, 2.3, 2.5, 2.7), nr=20, nphi
         eps = (arb(c) / (2 * n)).tan()
         worst_off = -1e300
         pos = tot = Hs = 0.0
-        min_on_axis_neg = None
+        max_rad, uncertified = 0.0, 0
         for ir in range(nr):
             r = eps * (ir + arb(0.5)) / nr
             b = build_u_radial(n, c, R, rho, N, phi, r)
@@ -264,9 +273,13 @@ def sign(n=600, R=1.5, rho=3.0, a=3.0, cs=(1.0, 2.0, 2.3, 2.5, 2.7), nr=20, nphi
             for ip in range(nphi):
                 psi = 2 * pi * (ip + arb(0.5)) / nphi
                 u = cos_sum(b, psi)
-                if u.rad() > 1e-6:
-                    raise RuntimeError("precision loss: radius %s" % u.rad())
+                rad = float(u.rad())
+                if rad > 1e-3:
+                    raise RuntimeError("precision loss: radius %s" % rad)
+                max_rad = max(max_rad, rad)
                 uf = float(u.mid())
+                if abs(uf) <= rad:
+                    uncertified += 1
                 zr = float((arb(rho) * r / eps).mid())
                 ps = float(psi.mid())
                 re_z, im_z = zr * math.cos(ps), zr * math.sin(ps)
@@ -278,7 +291,8 @@ def sign(n=600, R=1.5, rho=3.0, a=3.0, cs=(1.0, 2.0, 2.3, 2.5, 2.7), nr=20, nphi
                     worst_off = max(worst_off, uf)
         J0 = float(mp.besselj(0, c))
         print(f"  c={c:4.2f} J0(c)={J0:+.4f}  max u off H = {worst_off:+.5f}   area frac(u>0) = {pos / tot:.4f}   "
-              f"area frac(H) = {Hs / tot:.4f}", flush=True)
+              f"area frac(H) = {Hs / tot:.4f}   [max interval radius {max_rad:.1e}, sign-uncertified points "
+              f"{uncertified}/{nr * nphi}]", flush=True)
 
 
 # ----------------------------------------------------------------------------------------------------------
@@ -333,19 +347,108 @@ def terms(n=400, R=1.5, rho=2.5, c=2.0, npts=8, seed=7):
               flush=True)
 
 
+# ----------------------------------------------------------------------------------------------------------
+def p3(Rs=(0.0, 0.5, 1.0, 2.0, 4.0, 8.0), rhos=(2.0, 10.0, 50.0), nrand=300, seed=11, m=20001):
+    """(P3) of Step 2b: int_Gamma b |dzeta| <= 5 e^{-R/2} + rho e^{-e^R/2} for every endpoint zeta1 off H, |zeta1| <= rho,
+    with b = 1[zeta + R in Pi_+] exp(e^R (e^{Re zeta} cos Im zeta - 1)) (the majorant of |F_R| - kappa_R from Lemma 3.2)."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    a_par = 3.0
+    u = np.linspace(0.0, 1.0, m) ** 3                   # nodes clustered at the start of each segment
+
+    def b(zeta, R):
+        x, y = zeta.real, zeta.imag
+        ind = (x >= -R) & (np.abs(y) <= np.pi / 2)
+        return np.where(ind, np.exp(np.exp(R) * (np.exp(np.minimum(x, 50.0)) * np.cos(y) - 1)), 0.0)
+
+    def seg(A, B, R):
+        s = u * abs(B - A)
+        return np.trapezoid(b(A + u * (B - A), R), s)
+
+    print("(P3): max over endpoints of int_Gamma b |dzeta| / (5 e^{-R/2} + rho e^{-e^R/2}); case-wise constants in brackets")
+    for R in Rs:
+        for rho in rhos:
+            bound = 5 * math.exp(-R / 2) + rho * math.exp(-math.exp(R) / 2)
+            cands = [rho * np.exp(1j * psi) for psi in np.linspace(np.pi / 2, 3 * np.pi / 2, 361)]
+            cands += [rho * np.exp(1j * psi) for psi in (0.6, 1.0, 1.4, -0.6, -1.0, -1.4)]
+            while len(cands) < 361 + 6 + nrand:
+                z1 = complex(rng.uniform(-rho, rho), rng.uniform(-rho, rho))
+                if abs(z1) <= rho:
+                    cands.append(z1)
+            worst, worst_z, worst_case = 0.0, None, 0.0
+            for z1 in cands:
+                if abs(z1.imag) <= np.pi / 2 and z1.real >= -a_par * math.exp(-R):
+                    continue                            # inside H: not needed
+                if z1.real <= 0:
+                    val = seg(0j, z1, R)
+                    psi = math.atan2(z1.imag, z1.real)
+                    case = (1.97 * math.exp(-R / 2) if abs(math.sin(psi)) >= 2 ** -0.5
+                            else 2 * math.sqrt(2) * math.exp(-R) + rho * math.exp(-math.exp(R) / 2))
+                else:
+                    sg = 1.0 if z1.imag > 0 else -1.0
+                    val = seg(0j, 1j * sg * np.pi / 2, R) + seg(1j * sg * np.pi / 2, z1, R)
+                    case = 1.4 * math.exp(-R / 2)
+                if val / bound > worst:
+                    worst, worst_z = val / bound, z1
+                worst_case = max(worst_case, val / case)
+            print(f"  R={R:4.1f} rho={rho:5.1f}: max ratio to (P3) bound = {worst:.4f} at zeta1 = {worst_z:.3f};"
+                  f"  [max ratio to case-wise constant = {worst_case:.4f}]", flush=True)
+
+
+# ----------------------------------------------------------------------------------------------------------
+def q3(ns=(20, 50, 200), deltas=(0.01, 0.05), m=1200):
+    """Counterexample to blind_statements.md Q3 (reversed Lemma 6.1): f = -P_n(cos theta), s = (1+delta) theta_{n,1}.
+    eps := ratio(f, B(north, s)); Q3 would give a zero x with ratio(f, B(x, 2s)) <= 4 eps. The zeros of f are the nodal
+    circles theta = theta_{n,k}; by rotational symmetry it suffices to take x at polar angle theta_{n,k}, phi = 0."""
+    import numpy as np
+    from scipy.special import eval_legendre, roots_legendre
+
+    def ratio(n, alpha, R):
+        # geodesic polar coordinates (r, t) about x = (sin alpha, 0, cos alpha); area element sin r dr dt (midpoint rule)
+        r = (np.arange(m) + 0.5) * R / m
+        t = (np.arange(2 * m) + 0.5) * np.pi / m
+        rr, tt = np.meshgrid(r, t, indexing="ij")
+        x = np.array([math.sin(alpha), 0.0, math.cos(alpha)])
+        e1 = np.array([math.cos(alpha), 0.0, -math.sin(alpha)])
+        e2 = np.array([0.0, 1.0, 0.0])
+        p3c = (np.cos(rr) * x[2] + np.sin(rr) * (np.cos(tt) * e1[2] + np.sin(tt) * e2[2]))
+        f = -eval_legendre(n, np.clip(p3c, -1.0, 1.0))
+        w = np.sin(rr)
+        return float((w * (f > 0)).sum() / w.sum())
+
+    print("Q3 test: f = -P_n(cos theta), s = (1+delta) theta_{n,1}; eps = ratio(f, B(north, s)); "
+          "min over zeros x of ratio(f, B(x, 2s)) vs 4 eps")
+    for n in ns:
+        th = np.sort(np.arccos(roots_legendre(n)[0]))   # nodal angles theta_{n,k}, increasing
+        for d in deltas:
+            s = (1 + d) * th[0]
+            eps = ratio(n, 0.0, s)
+            mins = min(ratio(n, a, 2 * s) for a in th[th < math.pi / 2 + 1e-12])
+            print(f"  n={n:4d} delta={d:.2f}: s*sqrt(lam) = {s * math.sqrt(n * (n + 1)):.3f}, eps = {eps:.4f}, 4 eps = {4 * eps:.4f}, "
+                  f"min_x ratio(f, B(x, 2s)) = {mins:.4f}  ->  Q3 {'FAILS' if mins > 4 * eps else 'holds'}", flush=True)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "lemma21"
+    if cmd == "p3":
+        p3()
+    if cmd == "q3":
+        q3()
     if cmd == "lemma21":
         lemma21()
     elif cmd == "lemma22":
         lemma22()
     elif cmd == "lemma23":
         lemma23()
-    elif cmd == "sign":
+    elif cmd in ("sign", "signmid"):
         n = int(sys.argv[2]) if len(sys.argv) > 2 else 600
         rho = float(sys.argv[3]) if len(sys.argv) > 3 else 3.0
         cs = tuple(float(v) for v in sys.argv[4:]) or (1.0, 2.0, 2.3, 2.5, 2.7)
-        sign(n=n, rho=rho, cs=cs)
+        if cmd == "signmid":
+            MIDPOINT = True
+            sign(n=n, rho=rho, cs=cs, nr=16, nphi=144)
+        else:
+            sign(n=n, rho=rho, cs=cs)
     elif cmd == "terms":
         n = int(sys.argv[2]) if len(sys.argv) > 2 else 400
         c = float(sys.argv[3]) if len(sys.argv) > 3 else 2.0

@@ -164,7 +164,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - quasisymmetry-scale (P034-Q3 / N083, local asymmetry of spherical harmonics at the wavelength scale): constructor A (15:07 PT;
   unaudited): question (b) YES for every c < j_{0,1} (ratio ≤ 35/log λ on caps of radius c/n at a zero); obstruction beyond j_{0,1} for sign-definite
   backgrounds; open: (a) beyond j_{0,1}. Hostile (bc-4a01d76d…), blind (bc-b7b870e6…): running.
-- sphere-skeletons constructor B (N069 follow-up): Conjecture C (𝒯₃ = {figure-eight, theta}) (bc-2e664e62…).
+- sphere-skeletons constructor B (N069 follow-up; 15:45 PT, unaudited): Conjecture C reduced to Statement B; proved: Lemma P for N = 3, dumbbell
+  excluded (𝒯₃ within five maps), M = 1 ⇒ figure-eight, positions of critical points (Theorem A). Hostile B (bc-c8e63999…), blind B (bc-ca093614…): running.
 
 ## Twelfth wave (launched 10:46 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - disc-capacity (P026-Q2 / N147, BNS disc version with capacity): **N147 PARTIAL (modest)** (hostile + blind; 14:15 PT): precise form Q-δ₀

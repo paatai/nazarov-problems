@@ -52,3 +52,17 @@ Theorem 4 for N ≥ 5, Theorem 1(f), and the skeleton results of Theorem 5 and �
   Proposition 3 (realisation principle), Lemma 3.3, families (dipoles, Platonic, petals with fixes, nested chains).
 - **N069: PARTIAL** — open: 𝒯₃ = {figure-eight, theta} (conditional on Conjecture C) and 𝒯_N for N ≥ 4; Lemma P.
 
+## Second pass: constructor B (bc-2e664e62…, `constructor_B.md`, finished 2026-12-07 15:45 PT) — claims under audit
+- Proposition 1 (gradient formula via the relaxed Newton map, all N); for N = 3, h = φ∘h_0∘φ^{−1} with h_0 = 1/w²; moduli ≅ H³ (symmetry D_3h);
+  Lemma 4.1 (critical points ⇔ geodesics γ_w; fold point c*(w)); barriers (§5); exclusion and counts (§6).
+- Theorem A (positions of all critical points off a null surface; the two-maxima region Ω open, connected, nondegenerate).
+- Theorem 8.3 (weaker form of Conjecture C): 𝒯₃ ⊆ {figure-eight, theta, digon with a loop, map (5), map (6)}; the dumbbell excluded; M = 1 ⇒ figure-eight.
+- Theorem P3: Conjecture P holds for N = 3, so almost every three-point configuration is Morse–Smale.
+- Proposition 10.1: Statement B on parts of the boundary of Ω. Open: Statement B on all of Ω (⇔ Conjecture C; ⇐ no saddle connection on Ω), numerical
+  evidence only (no interval arithmetic).
+
+## Launched (2026-12-07 15:45 PT)
+- Hostile audit B (all [proved] claims + literature): bc-c8e63999… → `audit_hostile_B.md`.
+- Blind reconstruction B, level 1 (`blind_statements_B.md`: K1 = Prop. 1 + conjugacy, K2 = Lemma 4.1, K3 = Theorem 8.3, K4 = Theorem P3, K5 = Theorem A):
+  bc-ca093614… → `blind_reconstruction_B.md`.
+
