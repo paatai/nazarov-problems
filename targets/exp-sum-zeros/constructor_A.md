@@ -2,7 +2,8 @@
 
 Mechanism: Jensen / argument principle / Turán-type lemmas / extremal examples, plus (new) a random-matrix
 representation of the zero condition (HCIZ integral). Statement attacked: (P′) of NOTE.md §2,
-N_p(D(z_0,r)) ≤ (n−1) + r/δ for p ∈ 𝓔_n (|λ_k| ≤ 1). Status: IN PROGRESS (save 3).
+N_p(D(z_0,r)) ≤ (n−1) + r/δ for p ∈ 𝓔_n (|λ_k| ≤ 1). Status: IN PROGRESS (save 5). No claim here has been
+audited or blindly reconstructed yet; "[proved]" means "proof written in full below, awaiting audit".
 
 Notation: Λ = {λ_1,…,λ_n} distinct, c_k ≠ 0 (WLOG), Λ also denotes diag(λ_1,…,λ_n), λ̄ = (1/n)Σλ_k.
 N_f(D) = zeros of f in the open disc D with multiplicity. Δ(x) = ∏_{i<j}(x_j − x_i). U is a Haar-distributed
@@ -18,10 +19,11 @@ For a multiset x = (x_1,…,x_n): x̄ = mean, s(x) = ((1/n)Σ|x_j − x̄|²)^{1
 | A3 | N ≤ (n−1) + (2r/π) ℓ(Λ), ℓ(Λ) = length of a shortest polygonal path through Λ ≤ 6√n + 8; so (P′) holds with δ = π/(2L) for all spectra lying on a curve of length L (δ = 1/4 for Λ ⊂ unit circle) | [proved modulo the cited Khovanskii–Yakovenko Rolle lemma for the Voorhoeve index; known result] |
 | A4 | N ≤ [(n−1) log(2e(K+1)) + (K+1) r]/log((K²+1)/(2K)) for every K > 1; hence (1+ε)(n−1) + C(ε) r; hence (P) holds for all l ≥ εn with δ = δ(ε) | [proved] (re-optimisation of P005 Lemma 4.2's proof) |
 | A5 | HCIZ criterion: a multiset x_1..x_n lies in the zero multiset of some p ∈ 𝓔_n(Λ), p ≢ 0, iff Φ_Λ(x) := E exp(i Σ_j x_j d_j) = 0 | [proved] (HCIZ formula + analytic continuation; formula checked by Monte Carlo) |
-| A6 | RMS-Hayman: if s(x) ≤ ε_* then Φ_Λ(x) ≠ 0, i.e. no p ≢ 0 vanishes on x | [conditional on the cited concentration inequality on U(n)] |
-| A6′ | (n−1)-fold zero: if p ≢ 0 has a zero of order ≥ n−1 at a, then N_p(D(a,R)) ≤ (n−1) + eR for every R > 0; in particular no other zero in D(a, 1/e); and (elementary, Dirichlet/Gamma representation) no other zero in D(a, c_0√n) for n ≥ n_0 | [proved] (first part); second part: proof written below, constants to be audited |
-| A7 | Repulsion near a tight cluster: if n−1 of the zeros have RMS spread s_a ≤ ε_1 about their centroid ā, then N_p(D(ā,R)) ≤ (n−1) + eR + C_1 for all R, and no other zero in D(ā, √n·(ε_*² − s_a²)^{1/2}) | [conditional on the same citation] |
-| A8 | Numerics: (i) convex winding certificates (no counterexample found, weak test); (ii) after an (n−1)-fold zero the next zero is at distance ≈ 0.6n–1.4n (all tested spectra), exactly j_{(n−1)/2,1} ≈ n/2 for the two-point spectrum {±1}; (iii) HCIZ formula checked | [numerical] |
+| A6 | RMS-Hayman: if s(x) ≤ ε_* (= 0.135, or 0.099 with the conservative constant) then Φ_Λ(x) ≠ 0, i.e. no p ≢ 0 vanishes on x; so ≤ n−1 zeros in every disc of radius ε_* | [conditional on the cited concentration inequality (C_κ) on U(n)] |
+| A6′ | (n−1)-fold zero at a: N_p(D(a,R)) ≤ (n−1) + eR for every R > 0 (so no other zero in D(a, 1/e)); for n ≥ 64 no other zero in D(a, 0.29√n) | [proved] (elementary: Hermite–Genocchi, Jensen, Gamma representation of the Dirichlet law) |
+| A6u | ℓ¹-Hayman (n ≥ 64): if Σ_j|x_j − x̄| ≤ 0.29√n then no p ≢ 0 vanishes on x (recovers Hayman's 0.15 n^{−1/2} branch); if n−1 zeros a_j satisfy Σ|a_j − ā| ≤ 0.2√n then N_p(D(ā,R)) ≤ (n−1) + eR + 0.74 for all R | [proved] (unconditional; Dirichlet rows of a unistochastic matrix + convexity) |
+| A7 | Repulsion near a tight cluster: if n−1 of the zeros have RMS spread s_a ≤ 0.05 about their centroid ā, then N_p(D(ā,R)) ≤ (n−1) + eR + 0.73 for all R, and no other zero in D(ā, √n·(ε_*² − s_a²)^{1/2}) | [conditional on (C_κ)] |
+| A8 | Numerics: (i) convex winding certificates (no counterexample found, weak test); (ii) after an (n−1)-fold zero the next zero is at distance ≈ 0.6n–1.4n (all tested spectra), exactly j_{(n−1)/2,1} ≈ n/2 for the two-point spectrum {±1}; (iii) HCIZ formula checked; (iv) a direct optimisation search for large excess failed as a tool (no conclusion) | [numerical] |
 | A9 | Smallest missing lemma: uniform excess at unit scale, sup_{n,p} [N_p(D(0,1)) − (n−1)] < ∞ (necessary for (P)); HCIZ form: a lower bound for |Φ_Λ| at a pivot set when the zeros are spread | open |
 
 ---
@@ -99,4 +101,124 @@ for every μ ∈ ℂ. (b) EY = 0 and E|Y|² = ‖x − x̄‖² ‖λ − λ̄�
 E|U_11U_12|² = 1/(n(n+1)), E|U_11U_22|² = 1/(n²−1); all terms but the last cancel because Σ(x_j−x̄) = Σ(λ_k−λ̄) = 0).
 So E|Y|² ≤ n² s(x)²/(n²−1). (c) |Y(U) − Y(V)| ≤ 2‖W‖_HS ‖Λ‖_op ‖U − V‖_HS ≤ 2√n s(x) ‖U − V‖_HS.
 
-(A6–A9 details: next save.)
+## A6′. An (n−1)-fold zero [proved]
+
+Statement. Let p ∈ 𝓔_n(Λ), p ≢ 0, have a zero of order ≥ n−1 at a. Then
+(i) p(a + u) = C u^{n−1} φ(u) with C ≠ 0 and φ(u) = E e^{iu⟨t,λ⟩}, t uniform on the simplex {t_k ≥ 0, Σt_k = 1};
+(ii) N_p(D(a,R)) ≤ (n−1) + eR for every R > 0; in particular p has no zero in D(a, 1/e) other than a;
+(iii) for n ≥ 64, p has no zero in D(a, 0.29√n) other than a.
+
+Proof. (i) Translating z (which multiplies c_k by e^{iλ_k a}) we may take a = 0. The conditions
+p^{(m)}(0) = 0, m ≤ n−2, read Σ_k c_k λ_k^m = 0 (an (n−1)×n Vandermonde system of rank n−1), so p is unique up to a
+constant, and p_0(z) := Σ_k e^{iλ_k z}/Q′(λ_k) = [λ_1,…,λ_n](e^{iz·}) (Q = ∏(x−λ_k)) is a solution. Hermite–Genocchi:
+[λ_1,…,λ_n]f = ∫_Σ f^{(n−1)}(⟨t,λ⟩) dt over the standard simplex (volume 1/(n−1)!), so
+p_0(z) = (iz)^{n−1} φ(z)/(n−1)!.
+(ii) φ(0) = 1 and |φ(u)| ≤ E e^{|u||⟨t,λ⟩|} ≤ e^{|u|} because |⟨t,λ⟩| ≤ 1. Jensen in D(0, KR):
+N_φ(D(0,R)) log K ≤ log max_{|u|=KR}|φ| − log|φ(0)| ≤ KR; K = e gives N_φ(D(0,R)) ≤ eR, and
+N_p(D(0,R)) = (n−1) + N_φ(D(0,R)). For R < 1/e this forces N_φ = 0.
+(iii) Write λ′_k = λ_k − λ̄ (Σλ′_k = 0, |λ′_k| ≤ 2, Σ|λ′_k|² ≤ Σ|λ_k|² ≤ n) and Z = ⟨t,λ′⟩, so φ(u) = e^{iuλ̄} E e^{iuZ}
+and EZ = 0. With ψ(x) = e^x − 1 − x we have |e^{iX} − 1 − iX| ≤ ψ(|X|) for complex X, hence
+|E e^{iuZ}| ≥ 1 − E ψ(|u||Z|).
+Gamma representation: t = E/T with E_1,…,E_n iid Exp(1) and T = ΣE_k; T is independent of t (Lukacs), so for
+S := Σ_k E_k λ′_k = T·Z we get E|Z|^k = E|S|^k/E T^k ≤ E|S|^k/n^k (E T^k = n(n+1)…(n+k−1)). Expanding ψ,
+E ψ(|u||Z|) ≤ E ψ(v|S|), v = |u|/n.
+Since Σλ′_k = 0, S = Σ_k ξ_k λ′_k with ξ_k = E_k − 1 iid centred. Let A = Re S, B = Im S; |S| ≤ |A| + |B| and ψ is
+convex increasing, so E ψ(v|S|) ≤ ½E ψ(2v|A|) + ½E ψ(2v|B|). For G = Σ ξ_k b_k (b_k real, |b_k| ≤ 2,
+Σb_k² ≤ n; this covers A and B): E e^{τG} = ∏ e^{−τb_k}/(1−τb_k) ≤ exp(τ²Σb_k²) ≤ e^{nτ²} for |τ| ≤ 1/4 (because
+−x − log(1−x) ≤ x²/(2(1−|x|)) ≤ x² for |x| ≤ ½), so E e^{τ|G|} ≤ 2e^{nτ²}; and
+E G⁴ = 6Σb_k⁴ + 3(Σb_k²)² ≤ 24n + 3n² (central moments of Exp(1): 1, 2, 9).
+With θ = 2v ≤ 1/8 and ψ(x) ≤ (x²/2)e^x, Cauchy–Schwarz gives
+E ψ(θ|G|) ≤ (θ²/2)(E G⁴)^{1/2}(E e^{2θ|G|})^{1/2} ≤ (θ²/2)(3n² + 24n)^{1/2} √2 e^{2nθ²}.
+For |u| = c√n: θ = 2c/√n (≤ 1/8 iff √n ≥ 16c) and the bound equals 2√2 c² (3 + 24/n)^{1/2} e^{8c²}. For c = 0.29 and
+n ≥ 64 this is ≤ 0.857 < 1 (code_A/constants.py), and it is increasing in |u|; hence φ ≠ 0 on |u| ≤ 0.29√n. ∎
+Numerics (A8(ii)): the true distance to the next zero is ≈ 0.6n–1.4n; for the two-point (confluent) spectrum {+1, −1}
+with multiplicities n/2, φ(u) = Γ(n/2 + 1/2)(u/2)^{(1−n)/2} J_{(n−1)/2}(u) (Kummer's formula for ₁F₁(a;2a;2iu)), so the
+next zero is exactly j_{(n−1)/2,1} = n/2 + O(n^{1/3}). Conjecture A6″: the next zero is at distance ≥ c n.
+
+Relevance for (P′): for p with an (n−1)-fold zero at a, (ii) gives (P′) with δ = 1/(2e) for every disc D(z_0,r) with
+|z_0 − a| ≤ r, and for discs with |z_0 − a| ≤ (n−1)/e; discs far from a are not covered (only A3/A4 there).
+
+## A6u. ℓ¹-Hayman criterion and cluster repulsion [proved, unconditional]
+
+Statement. Let n ≥ 64 and B(c) := 2√2 c² (3 + 24/n)^{1/2} e^{8c²} (B(0.29) ≤ 0.857, B(0.2) ≤ 0.287).
+(a) If a multiset x of n points satisfies Σ_j |x_j − x̄| ≤ 0.29√n, then Φ_Λ(x) ≠ 0 for every admissible Λ, i.e. no
+    p ∈ 𝓔_n∖{0} vanishes on x. Corollaries: every disc of radius 0.145/√n contains ≤ n−1 zeros (this recovers the
+    n^{−1/2}-branch 0.15 n^{−1/2} of Hayman's Theorem 7, not the constant branch); and if p has n−1 zeros at one point a,
+    there is no further zero in D(a, 0.145√n).
+(b) If p ≢ 0 vanishes on a multiset a = (a_1,…,a_{n−1}) with centroid ā and Σ_j |a_j − ā| ≤ c√n, c ≤ 0.29, then
+    N_p(D(ā,R)) ≤ (n−1) + eR + log((1 + c + B(c))/(1 − B(c))) for all R > 0; for c = 0.2 the constant is ≤ 0.74.
+Proof. Let B = (|U_{jk}|²) (unistochastic); each row B_j is uniform on the simplex. With w = x − x̄ (Σw_j = 0) and
+λ′ = λ − λ̄, Y = tr(WUΛU*) = Σ_j w_j ⟨B_j, λ′⟩ =: Σ_j w_j Z_j, and each Z_j has the law of Z in A6′(iii). By convexity
+of ψ (increasing on [0,∞)) with weights |w_j|/‖w‖_1,
+  E ψ(|Y|) ≤ E ψ(Σ_j |w_j||Z_j|) ≤ max_j E ψ(‖w‖_1 |Z_j|) = E ψ(‖w‖_1 |Z_1|),
+and A6′(iii) (Gamma representation, θ = 2‖w‖_1/n ≤ 1/8) bounds the right side by B(c) when ‖w‖_1 = c√n.
+(a) Φ_Λ(x) = e^{inx̄λ̄} E e^{iY} with EY = 0, so |Φ_Λ(x)| ≥ 1 − B(0.29) > 0. For n points in a disc of radius ρ,
+|x_j − x̄| ≤ 2ρ; for x = (a,…,a,a+u), ‖w‖_1 = 2(n−1)|u|/n ≤ 2|u|.
+(b) As in A7 below (same reduction p = const·∏(w − a_j)·G(w), G(w) = Φ_Λ(a,w)), with W_a = diag(a − ā, 0):
+|G(ā)| ≥ 1 − B(c) and |G(ā+u)| ≤ e^{|u|} E e^{|Y_a|} ≤ e^{|u|} E e^{‖w_a‖_1|Z_1|}
+≤ e^{|u|}(1 + ‖w_a‖_1 (E|Z_1|²)^{1/2} + B(c)) ≤ e^{|u|}(1 + c + B(c)), using E|Z_1|² = Σ|λ′_k|²/(n(n+1)) ≤ 1/(n+1).
+Jensen in D(ā, eR). ∎
+This replaces, without any citation, the conditional RMS statements A6/A7 at the cost of the ℓ¹ (√n-scale) hypothesis.
+
+## A6. RMS-Hayman [conditional]
+
+Cited assumption (C_κ): if F: U(n) → ℝ is L-Lipschitz for the Hilbert–Schmidt metric, then
+P[F ≥ EF + t] ≤ exp(−n t²/(κ L²)) with κ = 12 (E. Meckes, "The Random Matrix Theory of the Classical Compact
+Groups", Thm 5.17; Meckes–Meckes 2013). **Audit item: constant and normalisation not checked against the source;
+all results below are stated for κ = 12 and for the conservative κ = 24.**
+
+Statement. Let x be a multiset of n points with RMS spread s(x) ≤ ε_*, where ε_* = 0.135 (κ = 12) or 0.099
+(κ = 24). Then Φ_Λ(x) ≠ 0 for every admissible Λ; i.e. no p ∈ 𝓔_n∖{0} vanishes on x.
+Corollaries. (a) Every disc of radius ε_* contains ≤ n−1 zeros (n points in a disc of radius ρ have s ≤ ρ); this is
+Hayman's Theorem 7 with 0.025 replaced by ε_*. (b) If p has n−1 zeros (with multiplicity) whose RMS spread about their
+centroid ā is s_a < ε_*, then p has no further zero in D(ā, √n·(ε_*² − s_a²)^{1/2}) (for x = (a, ā+u):
+s(x)² = ((n−1)/n)(s_a² + |u|²/n)).
+Proof. By A5(a) Φ_Λ(x) = e^{inx̄λ̄} E e^{iY}, Y = tr(WUΛU*), W = diag(x − x̄). |Y| is L-Lipschitz with
+L ≤ 2‖W‖_HS‖Λ‖_op ≤ 2√n s (A5(c)), and E|Y| ≤ (E|Y|²)^{1/2} ≤ (2/√3)s =: m_1 (A5(b), n ≥ 2). By (C_κ),
+P(|Y| > m_1 + t) ≤ exp(−t²/(4κs²)). Then |E e^{iY}| ≥ 1 − Eψ(|Y|) and
+Eψ(|Y|) = ∫_0^∞ (e^t − 1) P(|Y| > t) dt ≤ ∫_0^∞ (e^t − 1) min{1, e^{−(t−m_1)_+²/(4κs²)}} dt =: B_1(s);
+B_1(ε_*) = 1 defines ε_* (computed in code_A/constants.py: 0.1359 for κ = 12, 0.0996 for κ = 24). ∎
+
+## A7. Repulsion near a tight cluster [conditional on (C_κ)]
+
+Statement. Let p ≢ 0 vanish on a multiset a = (a_1,…,a_{n−1}) with centroid ā and RMS spread s_a ≤ 0.05. Then for every
+R > 0: N_p(D(ā,R)) ≤ (n−1) + eR + C_1, with C_1 = 0.48 (κ = 12) or 0.73 (κ = 24).
+Proof. Put G(w) = Φ_Λ(a_1,…,a_{n−1}, w). By A5 (with the confluent extension) the function
+w ↦ det[rows of a; (e^{iλ_k w})_k]/Δ(a) equals a non-zero constant times ∏_j (w − a_j)·G(w). If G ≢ 0 the matrix of
+rows of a has rank n−1, so p is a multiple of this determinant and N_p(D) ≤ #{j : a_j ∈ D} + N_G(D) ≤ (n−1) + N_G(D).
+Now G(ā + u) = e^{iā trΛ} E exp(iY_a + iu d_n) with Y_a = tr(W_a UΛU*), W_a = diag(a_1 − ā, …, a_{n−1} − ā, 0)
+(trace 0, ‖W_a‖_HS² = (n−1)s_a², so the n-point RMS spread is ≤ s_a). Hence |G(ā+u)| ≤ e^{|u|} E e^{|Y_a|} ≤ e^{|u|} B_2(s_a)
+with B_2(s) = 1 + ∫_0^∞ e^t min{1, e^{−(t−m_1)_+²/(4κs²)}} dt, and |G(ā)| = |E e^{iY_a}| ≥ 1 − B_1(s_a) > 0 (so G ≢ 0).
+Jensen in D(ā, eR): N_G(D(ā,R)) ≤ eR + log(B_2/(1 − B_1)). Numerically at s = 0.05: B_1 = 0.095, B_2 = 1.459 (κ = 12);
+B_1 = 0.188, B_2 = 1.680 (κ = 24). ∎
+So N_p(D(z_0,r)) ≤ (n−1) + 2e r + 0.73 for all discs with |z_0 − ā| ≤ r whenever n−1 of the zeros form a cluster of
+RMS spread ≤ 0.05; with Hayman for r < 0.025 this is (P′) for these discs with δ = 1/(2e + 0.73/0.025) ≈ 0.029.
+Without (C_κ) only the exact-coincidence case A6′ is proved.
+
+## A8. Numerics [numerical]
+
+(i) code_A/winding_lp2.py: for spectra Λ (square grid in the unit disc, n = 9…64; real; unit circle; random) and
+r ∈ {0.5,1,2,3,5}, a linear program searches for p whose Taylor tail on |z| = r is dominated by a single monomial z^N
+(a Rouché/winding certificate of exactly N zeros). No certificate with N ≥ n was found in any tested case. Since N ≥ n
+is attainable once r ≥ π/2 (e.g. ±1 ∈ Λ and sin z-type configurations), this shows the weakness of one-monomial
+certificates (they miss spread zeros), not evidence for (P).
+(ii) code_A/first_zero.py: distance from an (n−1)-fold zero to the next zero, n = 4…64:
+random spectra 7.0, 12.1, 15.9, 30.0, 36.5, 54.2, 63.8 (n = 4, 9, 16, 25, 36, 49, 64); grid 5.6 … 88.8; circle 5.6 … 52.5;
+two points ±0.99: 4.5, 7.7, 11.8, 16.9, 22.9, 30.0, 38.1 (≈ j_{(n−1)/2,1}/0.99). Always ≫ 0.29√n.
+(iii) code_A/hciz_check.py: Monte Carlo check of the HCIZ identity of A5 (n = 4, 5).
+(iv) code_A/search_excess.py [failed as a search tool]: Nelder–Mead on a soft zero count over (Λ, a) for n ≤ 3 did not even
+recover the known n = 2 optimum (K = 1 at r = 2); no conclusion drawn from it.
+
+## A9. The smallest missing lemma [open]
+
+By Hayman (r < 0.025) and A4 (r ≥ εn, any fixed ε), (P′) is equivalent, up to the value of δ, to:
+(L) there is C with N_p(D(z_0,r)) ≤ (n−1) + C r for all n, all p ∈ 𝓔_n and all 1 ≤ r ≤ εn.
+Its unit-scale case (L_1): sup_{n,p} [N_p(D(0,1)) − (n−1)] < ∞ is already open (known: (n−1) + O(√n) by A3, and
+(1+ε)(n−1) + C(ε) by A4). Both known routes have a structural loss: Jensen-type arguments lose a factor
+log(2eK)/log(K/2) > 1 on the (n−1) term (the centre value is compared with a maximum), and Voorhoeve-type arguments
+lose the path length ℓ(Λ) ≍ √n.
+HCIZ form of the gap: by A5, N zeros z_1..z_N of one p force Φ_Λ(z_S) = 0 for every n-subset S. A6/A7 show that this is
+impossible for subsets of RMS spread ≤ ε_*, and give (P′) near a tight cluster. Missing: a lower bound of the form
+|Φ_Λ(x_S)| ≥ e^{−C(1 + r²)} for SOME n-subset S of any N ≥ (n−1) + Cr points of D(0,r) (spread configurations), which
+would give (L) with an extra r² (i.e. (n−1) + C(r + r²), uniformly in n) via the Jensen step of A7 (the upper bound
+E e^{|Y_a|} ≤ e^{C(r + r²)} for a pivot set of RMS spread ≤ r follows from (C_κ)).

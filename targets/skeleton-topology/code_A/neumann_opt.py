@@ -41,7 +41,8 @@ if __name__ == "__main__":
     obj = obj_factory(deg, mode)
     best = (np.inf, None)
     for rs in range(4):
-        x0 = 0.05 * rng.normal(size=2 * (deg - 1))
+        kk = np.arange(2, deg + 1, dtype=float)
+        x0 = 0.15 * rng.normal(size=2 * (deg - 1)) / np.concatenate([kk, kk]) ** 2
         r = minimize(obj, x0, method='Nelder-Mead', options=dict(maxiter=iters, maxfev=iters, xatol=1e-5, fatol=1e-7))
         print("restart %d: U_tt = %.5f" % (rs, r.fun), flush=True)
         if r.fun < best[0]:

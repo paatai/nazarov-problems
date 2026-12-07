@@ -72,7 +72,7 @@ In most cases when $X$ is known to be large (including those we will add below t
 
 Despite the conjecture above is quite old, there has been found no evidence of that the fact so general should hold. So, a lot of people now (me among them) believe that it is false.''
 \end{quote}
-The omitted lines say that $U(\T)$ is an exception: for it, checking the dual condition ``is only a very little bit easier then to solve the coefficient problem itself''. In Part~3, in the subsection ``From boundedness to continuity'' (lines 622--637), after the proof that $L^\infty(T)$ is large, he writes:
+The omitted lines say that the space $U(\T)$ is an exception: it is known to be large with respect to any orthonormal system with $\sup_j\|\psi_j\|_\infty<+\infty$, but checking the dual condition for it ``is only a very little bit easier then to solve the coefficient problem itself''. In Part~3, in the subsection ``From boundedness to continuity'' (lines 622--637), after the proof that $L^\infty(T)$ is large, he writes:
 \begin{quote}
 ``If $T$ is a topological space and the space $C(T)$ of bounded continuous functions (with the same norm as in $L^\infty$) is dense in $L^2(T)$, there is a temptation to improve the constructed function $g$ with large Fourier coefficients to a continuous one.
 
@@ -153,7 +153,7 @@ Let $X\subset L^2(T)$ be a Banach space with $\|\cdot\|_2\le\|\cdot\|_X$, let $\
 \end{enumerate}
 \end{theorem}
 
-Part (c) follows from a more general principle (Theorem~\ref{thm:sections}), which does not assume finite largeness: if, for some enumeration of $I$, the sections of $\cK$ by all finite intervals of coordinates are uniformly $M$-large, then $X$ is $M'$-large for every $M'>M$. Hence a counterexample to Question~\ref{q:finite} must have a coefficient body that is neither closed nor solid and whose closure has, for every enumeration of $I$, interval sections that are not uniformly large.
+Part (c) follows from a more general principle (Theorem~\ref{thm:sections}): if, for some enumeration of $I$, the sections of $\cK$ by all finite intervals of coordinates are uniformly $M$-large, then $X$ is $M'$-large for every $M'>M$. Hence a counterexample to Question~\ref{q:finite} must have a coefficient body that is neither closed nor solid and whose closure has, for every enumeration of $I$, interval sections that are not uniformly large.
 
 Finally, in a survey of 2001 K.~Ball asked for which Banach spaces $Z$ the following holds: for every sequence of unit vectors $z_i\in Z$ that satisfies an upper $2$-estimate and every square-summable sequence $(w_i)$, there is $\phi\in Z^*$ with $|\phi(z_i)|>w_i$ for every $i$. He suggested that the answer might be the spaces of cotype~$2$ \cite[\S3.4]{Ba2}.
 
@@ -353,7 +353,7 @@ For the example, let $m\ge2$, $\theta_j=\pi j/m$, $\phi_j=(2/m)^{1/2}(\cos\theta
 \[
 \|Ax\|_2^2=\frac{2r^2}m\sum_{j=1}^m\cos^2(\theta_j-\alpha)=\frac{r^2}m\sum_{j=1}^m\bigl(1+\cos(2\pi j/m-2\alpha)\bigr)=r^2,
 \]
-because $\sum_{j=1}^me^{2\pi ij/m}=0$. So $A$ is an isometry and $K=A(B_2^2)\subset B_2^m$. By \eqref{eq:ellsign}, $d(K)\le s_K(e_1)=\|\phi_1\|_2=(2/m)^{1/2}$, while for $b\in\Sp(m)$, averaging over independent random signs gives
+because $\sum_{j=1}^m\cos(2\pi j/m-2\alpha)=0$ for $m\ge2$. So $A$ is an isometry and $K=A(B_2^2)\subset B_2^m$. By \eqref{eq:ellsign}, $d(K)\le s_K(e_1)=\|\phi_1\|_2=(2/m)^{1/2}$, while for $b\in\Sp(m)$, averaging over independent random signs gives
 \[
 s_K(b)^2=\max_\eps\Bigl\|\sum_j\eps_jb_j\phi_j\Bigr\|_2^2\ge\mathbb E\Bigl\|\sum_j\eps_jb_j\phi_j\Bigr\|_2^2=\sum_jb_j^2\|\phi_j\|_2^2=\frac2m.
 \]
@@ -364,7 +364,7 @@ m^{-1/2}\le|(Ax)_j|=r(2/m)^{1/2}|\cos(\theta_j-\alpha)|\le r(2/m)^{1/2}\sin\frac
 Thus $r\ge\sqrt2\,m/\pi$, and $L(K)\ge\lambda_a(K)\ge\sqrt2\,m/\pi=\frac{2\sqrt2}\pi\,d(K)^{-2}$.
 \end{proof}
 
-The example is Nazarov's \cite[Part~2, Remark~1, lines 335--370]{Na}, where it shows that \eqref{eq:nazarov} is sharp up to a constant factor for small $\beta$; his functions on the two-point probability space are, up to a constant factor, our vectors $\phi_j$. It gives the lower bound
+The example is Nazarov's \cite[Part~2, Remark~1, lines 335--370]{Na}, where it shows that \eqref{eq:nazarov} is sharp up to a constant factor for small $\beta$; his functions $\psi_j$ on the two-point probability space have the same coordinates as our vectors $\phi_j$. It gives the lower bound
 \begin{equation}\label{eq:philower}
 \varphi^*(c)\ge\frac{\sqrt2}\pi\,c^{-2}\qquad(0<c\le1)
 \end{equation}
@@ -396,7 +396,7 @@ In this section $X\subset L^2(T)$ is a normed space with $\|\cdot\|_2\le\|\cdot\
 (c) The first statement follows from (b), since $\cK=K$. If $B_X$ is closed in $L^2(T)$, it is a closed bounded convex subset of $L^2(T)$, hence weakly compact, and so is its image $K$ under the bounded linear map $\Phi$; weakly compact sets are closed. For the $\ell^2$-sum, the argument in the proof of Proposition~\ref{prop:gluing} shows that its unit ball is closed in $\ell^2(I)$; it uses only that each $V_n$ is finite-dimensional.
 \end{proof}
 
-By Lemma~\ref{lem:uniform}, which applies to the convex symmetric set $\cK$, and Proposition~\ref{prop:closure}(b), $X$ is finitely $C$-large for some $C$ if and only if $\cK$ is large. So Question~\ref{q:finite} asks: \emph{if $X$ is a Banach space and the closure of its coefficient body is large, must the coefficient body itself be large?} For example, if $C(T)$ is dense in $L^2(T)$, then, after truncation, the unit ball of $C(T)$ is dense in the unit ball of $L^\infty(T)$ in the metric of $L^2(T)$ (compare \cite[Part~3, lines 645--647]{Na}). Since the coefficient body of $L^\infty(T)$ is weak$^*$ compact, hence closed, the closure of the coefficient body of $C(T)$ is the coefficient body of $L^\infty(T)$, which is large. Nazarov's proof that $C(T)$ is large \cite[Part~3, lines 639--709]{Na} passes from the closure to the body by a direct construction.
+By Lemma~\ref{lem:uniform}, which applies to the convex symmetric set $\cK$, and Proposition~\ref{prop:closure}(b), $X$ is finitely $C$-large for some $C$ if and only if $\cK$ is large. So Question~\ref{q:finite} asks: \emph{if $X$ is a Banach space and the closure of its coefficient body is large, must the coefficient body itself be large?} For example, if $C(T)$ is dense in $L^2(T)$, then, after truncation, the unit ball of $C(T)$ is dense in the unit ball of $L^\infty(T)$ in the metric of $L^2(T)$ (compare \cite[Part~3, lines 645--647]{Na}). Since the coefficient body of $L^\infty(T)$ is weak$^*$ compact, hence closed, the closure of the coefficient body of $C(T)$ is the coefficient body of $L^\infty(T)$, which is large under Nazarov's assumptions \eqref{eq:bessel} and $\int_T|\psi_j|\,d\mu\ge\beta>0$. Nazarov's proof that $C(T)$ is large \cite[Part~3, lines 639--709]{Na} passes from the closure to the body by a direct construction.
 
 \begin{proposition}[Solid coefficient bodies]\label{prop:solid}
 Let $X$ be a Banach space, and suppose that $K$ is solid and that $X$ is finitely $C$-large. Then for every $a\in\ell^2(I)$ and every $C'>C$ there is $F\in X$ with $\Phi F=a$ and $\|F\|_X\le C'\|a\|_2$. In particular, $X$ is $C'$-large for every $C'>C$.
@@ -462,11 +462,11 @@ Consequently, the coefficient body of a counterexample to Question~\ref{q:finite
 
 \section{A question of K.~Ball}\label{sec:ball}
 
-Let $Z$ be a real Banach space. A sequence $(z_i)_{i\ge1}$ in $Z$ satisfies an \emph{upper $2$-estimate} with constant $M$ if $\|\sum_ia_iz_i\|\le M(\sum_ia_i^2)^{1/2}$ for all finitely supported $(a_i)$. The space $Z$ has \emph{cotype~$2$} with constant $C_Z$ if $(\sum_{i=1}^n\|x_i\|^2)^{1/2}\le C_Z(\mathbb E\|\sum_{i=1}^n\eps_ix_i\|^2)^{1/2}$ for all $x_1,\dots,x_n\in Z$, where $\eps_1,\dots,\eps_n$ are independent random signs. In \cite[\S3.4]{Ba2}, after noting that Nazarov's theorem and Bang's lemma give the case of $L^1$ and of $L^2$, K.~Ball writes:
+Let $Z$ be a real Banach space. A sequence $(z_i)_{i\ge1}$ in $Z$ satisfies an \emph{upper $2$-estimate} with constant $M$ if $\|\sum_ia_iz_i\|\le M(\sum_ia_i^2)^{1/2}$ for all finitely supported $(a_i)$. The space $Z$ has \emph{cotype~$2$} with constant $C_Z$ if $(\sum_{i=1}^n\|x_i\|^2)^{1/2}\le C_Z(\mathbb E\|\sum_{i=1}^n\eps_ix_i\|^2)^{1/2}$ for all $x_1,\dots,x_n\in Z$, where $\eps_1,\dots,\eps_n$ are independent random signs. In \cite[\S3.4]{Ba2}, K.~Ball writes that Nazarov's theorem and Bang's lemma show, respectively, that
 \begin{quote}
 ``if $X$ is either $L^1$ or $L^2$, and $(x_i)$ is a sequence of unit vectors in $X$, satisfying an upper-2-estimate, then for any square-summable sequence $(w_i)$, there is a functional $\phi$ in $X^*$ for which $|\phi(x_i)|>w_i$ for every $i$. The obvious question is `For which $X$ is this true?' A natural guess would be `Spaces of cotype 2.'\,''
 \end{quote}
-We quote from the version of \cite{Ba2} that the author posted on his web page (see the bibliography); we did not compare it with the printed version. Let us say that $Z$ has \emph{property~(B)} if the conclusion holds for every sequence of unit vectors in $Z$ with an upper $2$-estimate and every square-summable sequence $(w_i)$. For comparison, Ball's plank theorem \cite{Ba1}, recalled by Nazarov in \cite[Part~5]{Na}, gives the conclusion $|\phi(x)|\ge w_\phi$ with the roles of vectors and functionals exchanged, in every Banach space, for summable sequences.
+We quote from the version of \cite{Ba2} that the author posted on his web page (see the bibliography); we did not compare it with the printed version. Let us say that $Z$ has \emph{property~(B)} if the conclusion holds for every sequence of unit vectors in $Z$ with an upper $2$-estimate and every square-summable sequence $(w_i)$. For comparison, Ball's plank theorem \cite{Ba1}, which Nazarov recalls in \cite[Part~5, lines 902--913]{Na}, says that in every Banach space $Y$, for functionals $\psi_j\in Y^*$ of norm $1$ and positive numbers $a_j$ with $\sum_ja_j<1$, there is $f\in Y$ with $\|f\|\le1$ and $|\psi_j(f)|\ge a_j$ for every $j$.
 
 \begin{proposition}\label{prop:ball}
 Let $Z$ be a real Banach space of cotype~$2$ with constant $C_Z$, let $(z_i)_{i\ge1}$ be unit vectors in $Z$ with an upper $2$-estimate with constant $M$, and let $c=1/(C_ZM)$. For $n\ge1$ the sets
@@ -487,12 +487,12 @@ Suppose $\varphi^*(c)<\infty$, let $w$ be as in the statement and $n\ge1$. Let $
 \end{proof}
 
 \begin{remark}\label{rem:ball}
-Proposition~\ref{prop:ball} also follows from Theorem~\ref{thm:reduction}(d), because the cotype-$2$ case of Ball's question is a special case of Question~\ref{q:duality} for spaces with $L^2$-closed unit balls. Indeed, let $Z$, $(z_i)$ and $M$ be as in Proposition~\ref{prop:ball}. By the upper $2$-estimate, $\sum_iy_iz_i$ converges in $Z$ for $y\in\ell^2(\N)$, and $\Theta\phi=(\phi(z_i))_{i\ge1}$ defines a bounded operator $\Theta:Z^*\to\ell^2(\N)$ that is continuous from the weak$^*$ topology to the weak topology. Let $V=\Theta(Z^*)$ with the norm $\|v\|_V=\min\{M\|\phi\|:\Theta\phi=v\}$; the minimum is attained by weak$^*$ compactness, $V$ is isometric to $Z^*/\ker\Theta$, $\|v\|_2\le\|v\|_V$, and the unit ball $B_V=\Theta(M^{-1}B_{Z^*})$ is weakly compact, hence closed in $\ell^2(\N)$. The space $X_V$ of Lemma~\ref{lem:realization} has an $L^2$-closed unit ball, it satisfies (D) by the computation in the proof of Proposition~\ref{prop:ball}, and it is large if and only if the conclusion of Ball's question holds for $(z_i)$. A positive answer to Question~\ref{q:fd} would thus confirm one half of Ball's guess, namely that cotype~$2$ is sufficient for property~(B). We do not consider whether it is necessary.
+Proposition~\ref{prop:ball} also follows from Theorem~\ref{thm:reduction}(d), because the cotype-$2$ case of Ball's question is a special case of Question~\ref{q:duality} for spaces with $L^2$-closed unit balls. Indeed, let $Z$, $(z_i)$ and $M$ be as in Proposition~\ref{prop:ball}. By the upper $2$-estimate, $\sum_iy_iz_i$ converges in $Z$ for $y\in\ell^2(\N)$, and $\Theta\phi=(\phi(z_i))_{i\ge1}$ defines a bounded operator $\Theta:Z^*\to\ell^2(\N)$ that is continuous from the weak$^*$ topology to the weak topology. Let $V=\Theta(Z^*)$ with the norm $\|v\|_V=\min\{M\|\phi\|:\Theta\phi=v\}$; the minimum is attained by weak$^*$ compactness, $V$ is isometric to $Z^*/\ker\Theta$ with its quotient norm multiplied by $M$, so $V$ is complete, $\|v\|_2\le\|v\|_V$, and the unit ball $B_V=\Theta(M^{-1}B_{Z^*})$ is weakly compact, hence closed in $\ell^2(\N)$. The space $X_V$ of Lemma~\ref{lem:realization} has an $L^2$-closed unit ball, it satisfies (D) by the computation in the proof of Proposition~\ref{prop:ball}, and it is large if and only if the conclusion of Ball's question holds for $(z_i)$. A positive answer to Question~\ref{q:fd} would thus confirm one half of Ball's guess, namely that cotype~$2$ is sufficient for property~(B). We do not consider whether it is necessary.
 \end{remark}
 
 \section{Concluding remarks}\label{sec:open}
 
-Questions~\ref{q:duality}, \ref{q:finite} and~\ref{q:fd} remain open; this paper settles none of them. By Theorem~\ref{thm:reduction}, Nazarov's conjecture is equivalent to the conjunction of the finite-dimensional Question~\ref{q:fd} and the infinite-dimensional Question~\ref{q:finite}, and it would be disproved by a negative answer to either. The known positive cases of Question~\ref{q:fd} (Theorem~\ref{thm:fdclasses}) all come with a bound of the form $L(K)\le C\,d(K)^{-2}$, and by \eqref{eq:philower} no bound of a better order in $d(K)$ can hold. We do not know whether $\varphi^*(c)<\infty$ for any $c<1$; for $c=1$, the bodies with $d(K)=1$ satisfy $s_K(b)=1$ for all $b\in\Sp(m)$, and we have not examined this case. For Question~\ref{q:finite}, the positive cases of Theorem~\ref{thm:finite} rest on closedness, solidity, or uniform largeness of interval sections of $\cK$, and we do not know whether uniform largeness of the initial sections $\cK\cap\ell^2(\{1,\dots,q\})$ suffices.
+Questions~\ref{q:duality}, \ref{q:finite} and~\ref{q:fd} remain open; this paper settles none of them. By Theorem~\ref{thm:reduction}, Nazarov's conjecture is equivalent to the conjunction of the finite-dimensional Question~\ref{q:fd} and the infinite-dimensional Question~\ref{q:finite}, and it would be disproved by a negative answer to either. The known positive cases of Question~\ref{q:fd} (Theorem~\ref{thm:fdclasses}) all come with a bound of the form $L(K)\le C\,d(K)^{-2}$, and by \eqref{eq:philower} no bound of a better order in $d(K)$ can hold. We do not know whether $\varphi^*(c)<\infty$ for some $c<1$. Trivially $\varphi^*(1)=1$: if $d(K)=1$ and $a\in\Sp(m)$, then some $v\in K$ has $\sum_ja_j|v_j|=1$, and the equality case of the Cauchy--Schwarz inequality gives $|v|=a$. For Question~\ref{q:finite}, the positive cases of Theorem~\ref{thm:finite} rest on closedness, solidity, or uniform largeness of interval sections of $\cK$, and we do not know whether uniform largeness of the initial sections $\cK\cap\ell^2(\{1,\dots,q\})$ suffices.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
@@ -509,7 +509,7 @@ K.~Ball, \emph{Convex geometry and functional analysis}, in: W.~B.~Johnson and J
 T.~Bang, \emph{A solution of the ``plank problem''}, Proc. Amer. Math. Soc. \textbf{2} (1951), 990--993.
 
 \bibitem[dLKK]{dLKK}
-K.~de~Leeuw, Y.~Katznelson and J.-P.~Kahane, \emph{Sur les coefficients de Fourier des fonctions continues}, C. R. Acad. Sci. Paris S\'er. A \textbf{285} (1977), no.~16, 1001--1003.
+K.~de~Leeuw, Y.~Katznelson and J.-P.~Kahane, \emph{Sur les coefficients de Fourier des fonctions continues}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{285} (1977), no.~16, A1001--A1003.
 
 \bibitem[Ki]{Ki}
 S.~V.~Kislyakov, \emph{Fourier coefficients of continuous functions and a class of multipliers}, Ann. Inst. Fourier (Grenoble) \textbf{38} (1988), no.~2, 147--183.

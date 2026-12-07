@@ -280,6 +280,14 @@ mean $1$, sup $2^{n-1}$; yet its Q6 loss is only $\approx(n-1)\pi^2x^2/8$.
 - **F7 Ingham / $L^2$ almost orthogonality**: needs separation $\gg1$ of all frequencies and loses $\sum|c_k|^2\ge M^2/n$; works only for $x\lesssim n^{-C}$.
 - **F8 Dirichlet almost periods**: simultaneous $\epsilon$-periods of $n$ frequencies may require $\tau\sim\epsilon^{-n}\gg1$.
 - **F9 Averaging the power-sum recurrence over random steps**: the averaged weights are exponentially large.
+- **F10 Lemma CC for three lattice clusters with a sharper variation bound** ($P=q_0+e^{iDt}B'$, $B'=q_1+e^{iDt}q_2$). CC only needs the
+  *negative* variation of $\arg B'$ on the stall set, and in the model $B'=q_1(1+re^{i\theta})$ ($\theta=Dt$, $q$'s frozen) it is $0$ where $r>1$ and
+  $2\arcsin r\le\pi$ per period where $r<1$; that is at most $D/2$ per unit length against the rotation $D$. But the stall set has measure only
+  $\ge\sqrt x$ (level set of the far side), and the negative variation concentrates near $\theta=\pi$, where $|1+re^{i\theta}|\approx1-r$ need not be small
+  relative to the level $\lambda$ of the level-set argument, which is exponentially small in $n$. Also $\varphi=\arg(-q_0/(e^{iDt}B'))$ has stationary points whenever $\frac12\le r\le1$ (as
+  $1+\frac{d}{d\theta}\arg(1+re^{i\theta})=\frac{1+2r^2+3r\cos\theta}{1+r^2+2r\cos\theta}$), and bounding $|\{|\varphi-\varphi_0|\le\eta'\}|$ near degenerate stationary points is a
+  sublevel-set problem for $\varphi'$; the only available tool there is the Turán lemma, which loses exponentially. Phase filtering (DFT over the shifts
+  $t+k\tau/m$): see §5bis remark (d).
 
 ### 6.4 The hard core and the smallest missing lemma [to prove]
 **What remains.** By C1 (pointwise form, see below), P3, P4/P5 (conditional), P6/P7, a counterexample $\sup_{I\setminus E}|P|\le e^{-cn}\sup_I|P|$ must have:
@@ -312,16 +320,23 @@ $\mathrm{Re}P(t_{i_*})$ subject to $|P(t_i)|\le1$ off $E$ (SOCP, CLARABEL); then
 interval, centred interval, random union of 8 intervals. $R$ = best ratio found, $T=T_{n-1}(\frac{1+x}{1-x})$ (polynomial value, T2).
 Sanity: the pure polynomial cluster reproduces $R/T=1.0000$–$1.0002$ ($x=0.02$, $n=3..6$).
 
-Preliminary results at $x=0.01$ (scan over the cluster gap $w$; best over the scan):
+Results ($N=4000$; gap $w$ over 32 values in $[2,200]$, outliers at $w,2.3w$ over 16 of them, AP spacing over 24 values in $[0.5,12]$,
+15 random configurations; 20 alternating iterations from each start; best over the scan; $R/T$ shown):
 
-| family | $n=4$: $R/T$ | $n=6$: $R/T$ | components of best $E$ |
-|---|---|---|---|
-| cluster ($n-1$) + one outlier at distance $w\in[2,200]$ | 1.095 ($w\approx101$) | 1.151 ($w\approx172$) | 1 |
-| two equal clusters | 0.997 | 0.997 | 1 |
-| cluster ($n-2$) + two outliers | 1.068 | 1.133 | 1 |
-| arithmetic progression $w\cdot\{0,\dots,n-1\}$ | 0.999 | 0.998 | 1 |
-| random frequencies (spreads 5–80) | 1.041 | (running) | 1 |
+| family | $x=0.01$: $n=4$ | $n=6$ | $n=8$ | $x=0.04$: $n=4$ | $n=6$ |
+|---|---|---|---|---|---|
+| cluster ($n-1$) + one outlier at distance $w$ | 1.095 ($w\approx101$) | 1.151 ($w\approx172$) | 1.118 ($w\approx186$) | 1.028 ($w\approx34$) | 0.996 |
+| two equal clusters | 0.997 | 0.997 | 0.990 | 0.991 | 0.993 |
+| cluster ($n-2$) + two outliers | 1.068 | 1.133 | 1.075 | 0.969 | 0.979 |
+| arithmetic progression $w\cdot\{0,\dots,n-1\}$ (best at $w\le1.5$) | 0.999 | 0.998 | 0.971 | 0.997 | 0.995 |
+| random frequencies (spreads 5–80) | 1.041 | 0.994 | 0.979 | 0.992 | 0.984 |
+
+In every row the best $E$ found has **one component**. ($T=1.187,1.547,2.160$ at $x=0.01$; $1.836,3.863$ at $x=0.04$.) The $n=8$, $x=0.04$ rows
+were still running at the time of writing; `code_A/explore_out.txt` has the complete log.
 
 Reading. (i) Every optimum found is a **single interval** (at the end of $I$): the measurable freedom gave nothing beyond intervals.
-(ii) Ratios above $T$ come from far outliers and match the interval phenomenon of the turan-constant paper (Prop. 6.1 there: an outlier
-raises the constant at finite $n$ but not the rate). (iii) Small $n$ only; this cannot see multi-scale sets with $\Lambda|E|\gg n$.
+(ii) Ratios above $T$ (at most $15.1\%$) come only from far outliers (the best random $n=4$ configuration is also three close frequencies
+plus one far one) and match the interval phenomenon of the turan-constant paper, Proposition `prop:outlier` there
+($|c|\le\sup_J|p|$ and $\sup_I|p|\le B\sup_J|p|+(B+1)|c|$, $B=\sup_I|q|/\sup_J|q|$): an outlier raises the constant by a bounded factor, not the
+rate; P6 is the measurable-set version. (iii) Small $n$ only; this cannot see multi-scale sets with $\Lambda|E|\gg n$, nor the
+three-cluster configurations of §6.4 with $D\gg n/\sqrt x$ (they need $N\gg D$ grid points).

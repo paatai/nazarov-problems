@@ -99,7 +99,8 @@ Regime-restricted versions: $\mathcal M_n(x;\kappa)$, $\beta(x;\kappa)$ = same w
 - Q6-3 → **P3 [conditional on Nazarov's theorem on $\mathbb T$, OTAA 2000]**: frequencies in $\omega\mathbb Z$, $\omega\ge2\pi$: $B(x)=2Ax$, $\epsilon_n=\frac12\log n$.
 - Q6-4 → **PV, CC, P6, P7 [proved]**: positive-variation bound for $\arg$ of an $n$-term sum; no near-cancellation between separated clusters on a
   set of positive measure; Q6 for (polynomial-like cluster + one outlier at any distance), $B=7.2\max\{\sqrt x,((25.8+4.44\kappa)x)^{1/3}\}$, and for
-  two polynomial-like clusters at any distance, $B=O(x^{1/6})$, $\epsilon_n=o(n)$.
+  two polynomial-like clusters at any distance, $B=O(x^{1/6})$, $\epsilon_n=o(n)$. Splitting lemma S [proved]: Q6 for two arbitrary groups of
+  frequencies passes to their sum across any gap $>(16.3n+4.4\sigma_A+4.6\sigma_B)/\sqrt x$ (at the cost $\mathrm{poly}(n/x)$ and $x\mapsto x+\sqrt x$ on one side).
 - **P4/P5 [conditional on Zhang's preprint]**: $E$ an interval: $B=8\sqrt{2x/(1-x)}$ ($4L(x)$ at an end); $E$ a union of $\le m$ intervals: $B_m=8\sqrt3(4x)^{1/(2m)}$.
 - **E [proved, given Erdélyi's Nikolskii inequality]**: Q6 $\Leftrightarrow$ the $L^2$ concentration bound on an interval (Nazarov's remark (i)).
 - **L0 [proved, elementary]**: geometric-mean version with $B=6.76\,x/(1-x)$; does not imply Q6.

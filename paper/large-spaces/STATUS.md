@@ -1,0 +1,56 @@
+# Status — paper/large-spaces
+
+- Target: large-spaces (P014-Q3, P014-Q4; problems N141, N142). Nazarov's duality conjecture and his finite-subsystem question
+  from *The Bang solution of the coefficient problem*, Algebra i Analiz 9 (1997), no. 2, 272–287; quoted verbatim from the
+  English draft `data/pdf/arch_coe.tex` (identical to the archived copy of 22 March 2023 cited in the paper): conjecture in
+  Part 1, lines 70–100 (lines 86–96 omitted and summarized); finite-subsystem question in Part 3, lines 622–637; definition of
+  "large" in Part 1, lines 48–53. **Both questions remain open**; the paper says so in the abstract, in §1.3 and in §7.
+- Paper: `main.tex` / `main.pdf`, **13 pp.**, "On two questions of Nazarov about large spaces in the coefficient problem",
+  author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`); PDF Author "Curated by Paata Ivanisvili", Creator and
+  Producer empty. Three pdflatex passes, with no warnings, no undefined references and no over- or underfull boxes; auxiliary
+  files removed with `latexmk -c`. The only mention of companies or software agents is the required last line before the
+  bibliography.
+- Written from `targets/large-spaces/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`,
+  `blind_reconstruction.md`). All fixes F1–F8 of `audit_hostile.md` and all precisions of `blind_reconstruction.md` are applied
+  (see the last column). The wrong assessment of Nazarov's example (constructor_A §6.4) is not repeated; Theorem 1.6(b) states
+  the correct facts.
+
+## Contents and status of the results
+Numbering as in the compiled paper. Questions 1.2, 1.3, 1.4 are the target's Q3 (Banach reading), Q4 and FD-Q3.
+
+| Item | Statement | Status |
+|---|---|---|
+| Def. 1.1, Questions 1.2–1.4 | C-large, (D_c) with ‖f‖ = 1 (attained form), finitely C-large; Q1.2 for Banach X and orthonormal systems; Q1.3 with I infinite; Q1.4: L(K) ≤ φ(d(K)) for compact convex symmetric K ⊂ B_2^m | as locked in `NOTE.md`; Banach reading justified from the source (lines 37–39, 148–150, 630–631) and by Prop. 3.7 |
+| Lemma 2.1, Cor. 2.2 | large ⟹ C-large (Nazarov, Part 1, lines 58–68; series started at k = 1); C-large ⟹ (D_{1/C}) | KNOWN, credited to Nazarov |
+| Remark 2.3 | sign form of (D); s_K ≥ c lies between (D_c) and (D_{c′}), c′ < c | elementary (F1) |
+| Lemma 2.4, Remark 2.5 | realization on an orthonormal system; Bessel → orthonormal via the quotient norm of Φ(X); same answers for both | standard (F2) |
+| Lemma 3.1 | (D) ⟺ c·a dominated by convex combinations of \|v\|, v ∈ K; exact in finite dimensions (Carathéodory), up to ℓ²-closure for infinite I | known in substance (Nazarov, lines 79–82) (F8) |
+| Lemma 3.2 | φ*(c) = sup{L(K) : d(K) ≥ c} is nonincreasing, ≥ 1/c; Q1.4 ⟺ φ* finite | elementary (F3) |
+| Lemmas 3.3–3.4, Props. 3.5–3.6, Thm. 1.5 | finitely C-large ⟹ (D_c) for all c < 1/C; φ*(c) < ∞ and (D_c) ⟹ finitely C-large for all C > φ*(c); gluing of finite blocks (reflexive, L²-closed ball, ℓ²-sum); **Q1.2 ⟺ Q1.3 ∧ Q1.4**; a Q1.3 counterexample is a Q1.2 counterexample; Q1.4 ⟺ Q1.2 for L²-closed balls | NEW as far as we can tell (elementary); verified (`AUDIT.md`, `audit_hostile.md`, F4, F5) |
+| Prop. 3.7 | Q1.2 and Q1.3 fail for incomplete normed X (span of an infinite orthonormal system) | NEW as far as we can tell, trivial |
+| Remark 3.8 | one scale of the de Leeuw–Kahane–Katznelson decomposition (‖h‖₂ ≤ Δ₀ < 1, ‖g‖ ≤ A₀) gives (D_c), c = (1 − Δ₀)/A₀ | elementary; written for the paper |
+| Thm. 1.6 (§4) | (a) unconditional: L = 1/d = 1/inradius; (b) ellipsoids: L ≤ d^{-2}; two-dimensional example with d = (2/m)^{1/2} exactly and L ≥ (2√2/π)d^{-2}; (c) images of L^p-balls, 2 ≤ p ≤ ∞: L ≤ (3π/2)^{1−2/p}d^{-2} ≤ 5d^{-2} | (a) folklore; (b), (c) consequences of Nazarov's theorem, credited; the example is Nazarov's Remark 1 (Part 2, lines 335–370) (F7) |
+| (4.3) and the remark after Thm. 1.6(c) | φ*(c) ≥ (√2/π)c^{-2}; for L^p, (D) ⟺ inf‖ψ_j‖_q > 0 (cotype 2 of L^q) | elementary |
+| Prop. 5.1 | finitely C-large ⟺ cl K large (constants C, C′ > C); K closed (L²-closed ball, ℓ²-sum of finite blocks) ⟹ C-large; C(T) example | standard weak compactness (compare Ball's Handbook survey §3.2) (F5) |
+| Prop. 5.2 | solid coefficient body ("lattice norm") ⟹ C′-large for all C′ > C, and every ℓ² sequence is a coefficient sequence | folklore; proof via the quotient norm |
+| Thm. 5.3 | sections principle: uniformly M-large sections of cl K by **all** finite intervals ⟹ M′-large for every M′ > M | NEW as far as we can tell; constant improved from 8M (constructor_A Thm. 5.1) to (1+ε)(1+5ε)M by an adaptive target a + \|c^k\|; this proof is new in the paper and should be checked by the paper audits (F6: cut points renamed N_k) |
+| Cor. 5.4 | coordinate projections with P_N(cl K) ⊂ M₁ cl K ⟹ C′-large for every C′ > 2M₁C | NEW as far as we can tell (constant improved from 16M₁C) |
+| Prop. 6.1, Remark 6.2 | if Q1.4 has a positive answer, every Banach space of cotype 2 has the property asked about by K. Ball (Handbook survey, 2001, §3.4, quoted verbatim); the cotype-2 case is a special case of Q1.2 for L²-closed balls | NEW as far as we can tell; written for the paper, not covered by the target audits |
+| §7 | Q1.2, Q1.3, Q1.4 open; φ*(c) < ∞ for some c < 1 unknown (φ*(1) = 1 trivially); initial-interval version of Thm. 5.3 unknown | — |
+
+## References
+Seven items, bibliographic data checked against the sources (kept in `/tmp`, not in the repository): [Ba1] Ball, Invent. Math.
+104 (1991); [Ba2] Ball, Handbook of the Geometry of Banach Spaces I (2001), 161–194, quoted from the author's posted version
+(archived copy of 15 October 2008; the archived file is byte-identical to the copy read); [Bg] Bang, Proc. AMS 2 (1951);
+[dLKK] C. R. Acad. Sci. Paris Sér. A-B 285 (1977); [Ki] Kislyakov, Ann. Inst. Fourier 38 (1988) (definition of massive sets
+checked); [Na] Nazarov, Algebra i Analiz 9 (1997) / St. Petersburg Math. J. 9 (1998), locations by part and line number of
+`coe.tex`, no page numbers (printed translation not compared); [Ve] Verreault, Bull. Lond. Math. Soc. 58 (2026), e70230,
+arXiv:2203.05540 (§5.3 discusses Nazarov's theorem, not the two questions). Not inspected: Lust-Piquard, J. Funct. Anal. 149
+(1997) (Nazarov's reference [4]); it is not cited.
+
+## Status
+awaiting two independent paper audits.
+
+## Audits
+- 2026-12-06 16:49 PT: paper audit 1 and paper audit 2 launched; both asked to check the (1+ε)M sections proof (derived independently by the blind
+  reconstruction, now proved in the paper) and the Ball cotype-2 link.

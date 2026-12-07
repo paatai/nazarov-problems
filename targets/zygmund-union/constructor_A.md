@@ -14,7 +14,7 @@ Status summary (details below).
 | A3 | $\Lambda\subset\bigcup_{j\le J}(\Gamma+s_j)$, $\Gamma\in\mathcal Z_R$: $C(E,\Lambda)\le F_{R,J}(\mu(E))$, uniform in the shifts; in particular $\Lambda_1\cup(\Lambda_1+r)$ uniformly in $r$ | [proved, modulo A2] |
 | A4 | Anchored unions (bounded unanchored cross multiplicity): $C(E,\Lambda)\le F_{R,K}(\mu(E))$; two Hadamard sequences; A4′: $\le T$ heavy cross differences | [proved, modulo A2 and N93 Thm 3.6] |
 | A5 | Fixed $E$, general union: $\int_E|f|^2\ge(\mu(E)-s(E)-\varepsilon)\|f\|^2$ off an explicit finite set of frequencies | [proved] |
-| A6 | (S) restricted to arcs $E$ (and to $D$-periodic copies of arcs) | [proved, modulo N93 §§3.1–3.2 and Lemma 3.3 (cited)] |
+| A6 | (S) restricted to finite unions of $k$ arcs and their periodizations $\{Dt\in F\}$, bound $F_{R,k}(\mu(E))$ uniform in the spectra (A6-arc: $k=1$, second proof) | [proved, modulo N93 Cor. 3.5′ (A6) / §§3.1–3.2 + Lemma 3.3 (A6-arc)] |
 | A7 | Smallest missing lemma = Lemma S (uniform count of singular values of the cross compression $X_E$ near $\mu(E)$), ⇔ (S); evidence | [open]; equivalence [proved] |
 
 ---------------------------------------------------------------------------------------------------------------------------
@@ -221,9 +221,51 @@ structure). (ii) Lemma K holds uniformly on any family of sets with $\sup_E\vare
 
 ---------------------------------------------------------------------------------------------------------------------------
 
-## A6. (S) for arcs and periodized arcs [proved, modulo N93 §§3.1–3.2 (periodic form) and Lemma 3.3 (cited)]
+## A6. (S) for finite unions of $k$ arcs and their periodizations [proved, modulo N93 Cor. 3.5′ and the form of $\tilde E'$ in its proof]
 
-**Theorem A6.** Let $R\ge1$, $\Lambda_1,\Lambda_2\in\mathcal Z_R$ disjoint, and let $E=\{t:Dt\in I\}$ with $D\in\mathbb N$ and $I\subset\mathbb T$ an
+$\mathcal K_k$ := unions of at most $k$ disjoint closed arcs (positive measure). $\mu_*:=1-1/(16(1+R))$.
+
+**Theorem A6.** Let $R,k\ge1$. There is $F_{R,k}:(0,1]\to(0,\infty)$ with $C(E,\Lambda_1\cup\Lambda_2)\le F_{R,k}(\mu(E))$ for all disjoint
+$\Lambda_1,\Lambda_2\in\mathcal Z_R$ and all $E=\{t:Dt\in F\}$, $D\in\mathbb N$, $F\in\mathcal K_k$. Explicitly $F_{R,k}(\mu)=2W_k(\mu)^{\lceil128k(1+R)/\mu^2\rceil}$,
+$W_k(\mu)=\big(A'''n^3\cdot16k^2(16(1+R))^2/\mu^4\big)^{2n}\big(1+(n+1)\tfrac{192}{\pi^2\mu^3}\big)$, $n=N_k(\mu/2)$, where $N_k(m)=4RL(4L+5)$, $L=\lceil10k^2(1+R)/m^6\rceil$;
+so $\log F_{R,k}(\mu)\le B\,k^5(1+R)^4\mu^{-14}\log(2kR/\mu)$, $B$ absolute.
+
+*Extra input from the proof of N93 Cor. 3.5′* (l. 3536–3545, 3599, 3657–3684; periodic corrections l. 3840–3876): the set $\tilde E'$ produced
+there is $\tilde E\cap\bigcup\{J\text{ white}\}$, where the $J$ are the arcs of a partition of $\mathbb T$ into equal arcs of length $M'\tau$ and $J$ is
+*white* iff $\mu(J\setminus\tilde E)\ge\gamma|J|$ with $\gamma=\nu/(8\mu(\tilde E))>0$; or (branch $M\tau>1$) the conclusion holds with $(\mathbb T\setminus\tilde E)\cup\tilde E'=\mathbb T$.
+
+*Step 1 ((H) on $\mathcal K_k$).* For $F'\in\mathcal K_k$, $\mu(F')=m$: $|\hat\chi_{F'}(r)|\le k/(\pi|r|)$, so $\varepsilon_L(F')^2\le4k^2/(\pi^2L)$ and, as in A6-arc Step 1
+below, A5 with $L=\lceil10k^2(1+R)/m^6\rceil$ gives $S_{F'}$, $|S_{F'}|\le N_k(m)$, with $\int_{F'}|u|^2\ge\frac{\pi^2m^3}{24}\|u\|^2$ if $\hat u|_{S_{F'}}=0$.
+
+*Step 2 (choice of the shift).* Let $E\in\mathcal K_k$, $\mu(E)=\mu<\mu_*$, $\psi(s)=\mu(E\setminus(E+s))$ ($=\mu(\tilde E\setminus(\tilde E+s))$). $\psi$ is continuous,
+subadditive ($x\in E\setminus(E+s_1+s_2)$ ⇒ $x\notin E+s_1$ or $x\in(E+s_1)\setminus(E+s_1+s_2)$), and $\int_0^1\psi=\mu(1-\mu)$. If $\psi\le\eta$ on $[0,s_0]$
+then $\psi(s)\le\lceil s/s_0\rceil\eta$ everywhere, so $\mu(1-\mu)\le(1/s_0+1)\eta$. With $s_0=\mu/(2k)$ there is $s_1\in(0,s_0]$ with
+$\nu:=\psi(s_1)\ge\mu(1-\mu)s_0/2\ge\mu^2(1-\mu_*)/(4k)$. Put $n=N_k(\mu/2)$, $\tau=s_1/n$.
+
+*Step 3 ($EP_{\rm loc}$).* For $t\in(0,\tau)$: if $E=\bigcup_i[a_i,b_i]$, then $E''_t:=\bigcup_{b_i-a_i>nt}[a_i,b_i-nt]\subset\bigcap_{j=0}^n(E-jt)=E_t$, $E''_t\in\mathcal K_k$,
+$\mu(E''_t)\ge\mu-knt\ge\mu/2$. Choose $a_j$, $\sum|a_j|^2=1$, with $u=\sum_{j=0}^na_jf_{jt}$, $\hat u|_{S_{E''_t}}=0$ (at most $n$ conditions). Then
+$\|u\|^2\le\frac{192}{\pi^2\mu^3}\int_{E''_t}|u|^2\le\frac{192}{\pi^2\mu^3}(n+1)\int_E|f|^2=:\kappa^2$. So $f\in EP^n_{\rm loc}(\tau,\kappa)$, and $\psi(n\tau)=\nu$.
+
+*Step 4 (expansion stays in $\mathcal K_k$).* Cor. 3.5′ gives $E_1:=E\cup\tilde E'\supset E$, $\mu(E_1)\ge\mu+\nu/2$, $\int_{E_1}|f|^2\le W_k(\mu)\int_E|f|^2$ (insert
+$1/\nu^2\le16k^2/(\mu^4(1-\mu_*)^2)$ and $\mu(\tilde E)\le1$). By the extra input, $E_1=\mathbb T$ or $E_1=E\cup\bigcup\{J\text{ white}\}$, and white means
+$\mu(J\cap E)\ge\gamma|J|>0$. **Claim: $E_1\in\mathcal K_k$.** Call a maximal union of consecutive white $J$'s a *run*. An arc $I$ of $E$ meets at most one
+run: otherwise $I$ (connected) contains a whole arc of the circle between two runs, hence a black $J$; but then $J\subset E$, so $J$ is white.
+Each run meets some arc of $E$ (it carries $E$-mass). So #runs $\le$ #arcs of $E$ meeting a run, and every component of $E_1$ either
+contains a run or is an arc of $E$ meeting no run: at most $k$ components. ∎(claim)
+
+*Step 5 (iteration).* Let $\mathcal C_k(\mu)=\sup\{C(E,\Lambda):\Lambda\in\mathcal U_R,E\in\mathcal K_k,\mu(E)\ge\mu\}$; $\mathcal C_k\le2$ on $[\mu_*,1]$ (A0(b)). $W_k$ is
+nonincreasing, so with $\delta_k(\mu)=\mu^2(1-\mu_*)/(8k)\le\nu/2$: $\mathcal C_k(\mu)\le W_k(\mu)\,\mathcal C_k(\mu+\delta_k(\mu))$; after $\lceil1/\delta_k(\mu)\rceil=\lceil128k(1+R)/\mu^2\rceil$
+steps the measure exceeds $\mu_*$.
+
+*Step 6 (periodization).* As in Step 5 of the arc proof below: $C(\{Dt\in F\},\Lambda)\le\max_jC(F,\Lambda^{(j)})$. ∎
+
+*Consequence.* A failure of (S) needs sets $E$ that are not uniformly approximable by boundedly many arcs: if $E'\in\mathcal K_k$,
+$\mu(E')\ge\mu(E)/2$ and $\mu(E'\setminus E)\le1/(16(1+R)F_{R,k}(\mu(E)/2)^2)$, then $C(E,\Lambda)\le2F_{R,k}(\mu(E)/2)$ (Λ(4) + Hölder). Fat Cantor sets and other
+sets without interior at the relevant scale are the remaining case, matching A5.
+
+### A6-arc. Arcs and periodized arcs by doubling (alternative proof for $k=1$, using N93 §§3.1–3.2 and Lemma 3.3 only)
+
+**Theorem A6-arc.** Let $R\ge1$, $\Lambda_1,\Lambda_2\in\mathcal Z_R$ disjoint, and let $E=\{t:Dt\in I\}$ with $D\in\mathbb N$ and $I\subset\mathbb T$ an
 arc (so $\mu(E)=|I|=:\mu$, normalized length). Then $C(E,\Lambda_1\cup\Lambda_2)\le W_a(\mu)^{\lceil\log_2(1/\mu)\rceil}$ (and $\le W_a(\mu)$ if
 $\mu\ge1/2$), where with $L=\lceil 640(1+R)/\mu^6\rceil$, $n=4RL(4L+5)$ and the absolute constant $A\ge1$ of N93 Lemma 3.3,
 $$W_a(\mu)=2(2A)^{2n}\Big[1+4(4n)^{2n}\{200(n+1)\}^{4n}(n+1)\tfrac{192}{\pi^2\mu^3}\Big].$$
@@ -269,16 +311,17 @@ subset of $\Lambda_i$, so $R(\Lambda_i^{(j)})\le R$. Hence $C(E,\Lambda)\le\max_
 
 *Remarks.* (i) For a *fixed* $\Lambda$ the weak form on arcs is trivial: if arcs $E_j\to E_\infty$ had $C(E_j,\Lambda)\to\infty$, then a fixed arc
 $E'\Subset E_\infty$ lies in all $E_j$ for large $j$, and $C(E_j,\Lambda)\le C(E',\Lambda)<\infty$ (Mikheev + $\Lambda(4)$). A6 is the uniform statement.
-(ii) The proof needs (H) only for the sets $E_t$ (arcs again) and replaces Corollary 3.5′ by a doubling step that keeps the class of
-arcs; this is why the argument does not extend to general $E$: Corollary 3.5′ produces sets $E\cup\tilde E'$ with uncontrolled
-Fourier tails, and finite unions of $k$ arcs already lose the doubling step (components of $J$ can have small $E$-density).
+(ii) This proof needs (H) only for the sets $E_t$ (arcs again) and replaces Corollary 3.5′ by a doubling step that keeps the class of
+arcs. The doubling step itself does not extend to $k$ arcs (components of $J$ can have small $E$-density); Theorem A6 above handles
+$k$ arcs through Corollary 3.5′ instead, using that its expansion step preserves $\mathcal K_k$. Neither argument reaches general $E$:
+(H) is not known for general sets (that is Lemma K).
 (iii) Rotations and the periodization of Step 5 preserve the class; A6 holds for every $E$ that is a rotation of $\{Dt\in I\}$.
 (iv) Alternative one-step proof for an arc with $\mu<7/8$ [proved, modulo N93 Cor. 3.5′ in its periodic form, l. 3846–3876]: with
 $\tilde E=\mathbb T\setminus E$, $\psi(s)=\mu(\tilde E\setminus e^{2\pi is}\tilde E)=s$ for $s\le\min(\mu,1-\mu)$, so in the proof of A2 $\sigma=\nu=\mu/(2n)$,
 $\tau=\nu/n$, and Nazarov's $M=8n\mu(\tilde E)/\nu$ has $M\tau=8(1-\mu)>1$. In that branch of the periodic Corollary 3.5 the whole period is one white
 interval and the conclusion is $\int_{\mathbb T}|f|^2\le(A'''n^3/\nu^2)^{2n}(\tilde\kappa^2+\kappa^2)$, i.e. $C(E,\Lambda)\le(4A'''n^5/\mu^2)^{2n}(1+(n+1)K_a(\mu/2))$ with
-$n=N_a(\mu/2)$, no iteration. For $\mu\ge7/8$ use a sub-arc of length $7/8$. The same one-step argument works for unions of $k$ arcs as
-long as $k<8(1-\mu)$ (then $\psi(s)\le ks$ gives $M\tau\ge8(1-\mu)/k>1$, and A5 with $\varepsilon_L^2\le4k^2/(\pi^2L)$ gives (H) for the sets $E_t$).
+$n=N_a(\mu/2)$, no iteration. For $\mu\ge7/8$ use a sub-arc of length $7/8$. (For $k\ge2$ arcs use Theorem A6: there $\psi$ can plateau,
+e.g. at $k\cdot$gap when the gaps are short, so the shift must be chosen as in its Step 2.)
 
 ---------------------------------------------------------------------------------------------------------------------------
 
@@ -303,14 +346,26 @@ bound" $|D_r\cap D_{r'}|\le R$, $|(D_r+r)\cap(D_{r'}+r')|\le R$ for $r\ne r'$ ho
 $X_E=\hat\chi_E(\pm1)U+{\rm HS}$, $U$ the shift isometry), so no Schatten-norm bound can work; A3/A4 succeed by moving the
 non-compact part into finite "fibers" bounded below by a Turán lemma, and the rest is Hilbert–Schmidt. The fibers there do not
 depend on $E$; in general they would have to (A5 chooses them by the Fourier scale $L$ of $E$, which is not uniform).
+(d) **Extremal sets have bounded arc complexity relative to the diameter** [proved]. Let $\Lambda\subset[a,a+N]$ be finite, $\mu(E)\ge m$, and $f$ a
+bottom eigenvector of $T_E$. $|f|^2-c^2$ is a real trigonometric polynomial of degree $\le N$, so it has at most $2N$ zeros unless $|f|\equiv c$; choose
+$c$ with $\mu\{|f|<c\}=m$ and put $E'=\overline{\{|f|<c\}}$, a union of at most $N$ arcs. By the bathtub principle $\int_{E'}|f|^2\le\int_E|f|^2$ (if $|f|\equiv c$,
+$\int_E|f|^2\ge m\|f\|^2=\int_{E'}|f|^2$ for any $E'$), so $C(E',\Lambda)\ge C(E,\Lambda)$. With A1.1: **(S)$_R$ ⇔ $\sup_k\mathcal C_k(m)<\infty$ for every $m$**, where
+$\mathcal C_k$ is the optimal constant on $\mathcal K_k$ (A6, Step 5). A6 proves $\mathcal C_k(m)\le F_{R,k}(m)<\infty$ for each $k$; the $k$-dependence enters only
+through the Fourier tail $\varepsilon_L(F')\le2k/(\pi\sqrt L)$ of $k$-arc sets in Step 1 and through the shift range $s_0=\mu/(2k)$ in Step 2. The missing
+lemma can be stated as "Lemma K on $\bigcup_k\mathcal K_k$ with $N,K$ independent of $k$": by approximation in measure and A0(a)
+($|\int_{E'}|u|^2-\int_{E''}|u|^2|\le2(1+R)^{1/2}\mu(E'\triangle E'')^{1/2}\|u\|^2$) this is Lemma K for all sets, hence (S) by A2 (not by A6, whose Step 2
+is $k$-dependent).
 
 **A7.2 Smallest open test case.** $\Lambda_1=A$ a dense Sidon set (e.g. Erdős–Turán $A_p=\{2px+(x^2\bmod p)\}$), $\Lambda_2=\{a+i(a):a\in A\}\in\mathcal Z_R$
 with displacements $1\le i(a)\le q$, $q\to\infty$ (e.g. $q\asymp p$, the typical gap). A3 gives a bound depending on $J=q+1$; A4 one
-depending on $K_\varphi\le q$; A6 covers arcs; nothing covers general $E$ uniformly in $q$. Here $X_E=X^{\rm anch}+X^{\rm un}$ with
+depending on $K_\varphi\le q$; A6 covers unions of $k$ arcs uniformly in $q$ but not in $k$; nothing covers general $E$ uniformly in
+$q$. By A5 and A6 a counterexample in this family needs sets $E$ with slowly decaying Fourier tail that are not approximable (in the
+sense of the Consequence of A6) by boundedly many arcs. Here $X_E=X^{\rm anch}+X^{\rm un}$ with
 $X^{\rm anch}e_a=\hat\chi_E(i(a))e_{a+i(a)}$ (all singular values $\le s(E)<m$) and $X^{\rm un}$ of unanchored cross multiplicity $\le q$.
 
 **A7.3 Evidence.**
-- [proved] The essential part is uniform (A7.1(a)); A3, A4, A6 cover all shift-type, anchored, Hadamard and arc situations.
+- [proved] The essential part is uniform (A7.1(a)); A3, A4 cover all shift-type, anchored and Hadamard situations for every $E$, and
+  A6 covers every union in $\mathcal U_R$ for sets of bounded arc complexity.
 - [heuristic, not a proof] Steinhaus model: if $e^{i\lambda t}$ ($\lambda\in\Lambda_1$) behaved like independent Steinhaus variables $w_\lambda$, independent of
   the low-frequency variables in $e^{ii(\lambda)t}$, then $f=\sum_\lambda w_\lambda(c_\lambda+d_\lambda e^{ii(\lambda)t})$ is, conditionally, a Steinhaus linear form with
   coefficient norm $\sum_\lambda|c_\lambda+d_\lambda e^{ii(\lambda)t}|^2$, whose integral over any $F$ is $\ge(\mu(F)-s(F))\|f\|^2$ (bathtub, termwise); this gives

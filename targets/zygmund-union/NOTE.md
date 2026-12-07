@@ -69,6 +69,6 @@ Notation: $L^2_\Lambda=\{f\in L^2(\mathbb T):\operatorname{spec} f\subset\Lambda
 | C4 | Fixed $E$: essential lower bound $\ge\mu(E)-\sup_{r\ne0}|\hat\chi_E(r)|$ (modulo finite rank) for the general union | [proved] | A5 |
 | C5 | (S)$_R$ ⇔ Lemma K$_R$ ⇔ Lemma X$_R$ ⇔ Lemma S$_R$ (uniform count of singular values of $X_E=P_{\Lambda_2}\chi_EP_{\Lambda_1}$ above $\mu(E)-\delta$) | [proved, modulo N93 Cor. 3.5′ and step (i)] | A2, A7.1 |
 | C6 | Anchored unions (bounded unanchored cross multiplicity), incl. any two Hadamard sequences (ratio ≥ 3) and unions with ≤ T heavy cross differences | [proved, modulo N93 Thm 3.6 and Cor. 3.5′] | A4, A4′ |
-| C7 | (S) for arcs and periodized arcs $\{Dt\in I\}$, uniformly in $\Lambda_1,\Lambda_2\in\mathcal Z_R$ | [proved, modulo N93 §§3.1–3.2 and Lemma 3.3] | A6 |
+| C7 | (S) for finite unions of $k$ arcs and their periodizations $\{Dt\in F\}$: $C(E)\le F_{R,k}(\mu(E))$, uniformly in $\Lambda_1,\Lambda_2\in\mathcal Z_R$ | [proved, modulo N93 Cor. 3.5′ (incl. the white-interval form of $\tilde E'$)] | A6 (arcs also via §§3.1–3.2 + Lemma 3.3, A6-arc) |
 | C8 | Lemma S$_R$ in general (equivalently (S), (W)); smallest open case: dense Sidon $A$ ∪ $\{a+i(a)\}$, $1\le i(a)\le q$, $q\to\infty$ | [open] | A7 |
 | C9 | Adversarial search: no decay of $\inf_E\lambda_{\min}(T_E)$ with size for $|\Lambda|\le 122$ | [numerical] | A7.3 |
