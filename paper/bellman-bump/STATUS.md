@@ -14,7 +14,7 @@
   "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`); PDF Author "Curated by Paata Ivanisvili", Creator and Producer empty
   (checked with `pdfinfo`). Three pdflatex passes, with no warnings, no undefined references and no over- or underfull boxes;
   auxiliary files removed. The only mention of companies or software agents is the required last line before the bibliography.
-  main.tex md5 f25ab31f…, main.pdf md5 f44b7dcb….
+  Current version (after the revision): main.tex md5 44bb4d99…, main.pdf md5 0acd347e… (audited version: f25ab31f…, f44b7dcb…).
 - Written from `targets/bellman-bump/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`, `blind_reconstruction.md`).
   Fix A1 (interior configuration for smooth B), Fix C1 (B₁ of NRTV with N/(A+1)) and Fix D1 (case F_s = 0) are applied.
 - Code: `code/check_cycles.py` (Python Fractions; sympy only for two symbolic identities), output `code/check_cycles.txt`
@@ -74,4 +74,4 @@ text of [LS], [RS], [TV], [La] nor that of Zhou's preprint was read; they are ci
   references fine; script reproduces byte for byte. Required: R1 (l. 271) Remark 3.2(2): delete 'the condition (b) is not used', 'three respects' → 'two respects'.
 - 2026-12-06 23:02 PT: revisions applied by the coordinator (`REVISIONS.md`): audit 1 R1–R3 and audit 2 R1, verbatim; main.tex md5 44bb4d99…, main.pdf md5 0acd347e…,
   13 pp., clean 3-pass build; status: revisions applied, awaiting confirmation by both auditors.
-
+- 2026-12-06 23:05 PT: paper audit 1 re-review (round 1, md5 44bb4d99…): **PASS** — exactly four lines changed (57, 113, 271, 587), each verbatim and correct (audit 2's l. 271 fix confirmed); clean rebuild, PDF current, metadata and acknowledgment unchanged. Paper audit 2 re-review pending.

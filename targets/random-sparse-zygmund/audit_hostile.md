@@ -316,16 +316,18 @@ Everything downstream (A0.3, A4.4, A5) uses only "$\Lambda_q(A_n)\le C_q$ with p
 
 **F2 (A6 and NOTE R8; wording).** Replace "Q ⟹ (ML) with $N\equiv0$. So (ML) is equivalent to Q (modulo B89/T95)" by:
 > Write Q$(\alpha)$, (ML)$(\alpha)$ for the statements at probability level $\alpha$. Then (ML)$(0.995)$ ⟹ Q$(0.99)$ (modulo B89/T95),
-> and Q$(\alpha)$ ⟹ (ML)$(\alpha)$ with $N\equiv0$. More generally (ML)$(\beta)$ ⟹ Q$(\beta-0.002-o(1))$, with $C_q,\theta_s$ fixed as
-> in A1/A5.1. So (ML) is equivalent to Q up to the probability level, and "(ML) at all levels $<1$" ⟺ "Q at all levels $<1$".
+> and Q$(\alpha)$ ⟹ (ML)$(\alpha)$ with $N\equiv0$. More generally (ML)$(\beta)$ ⟹ Q$(\alpha)$ for every $\alpha<\beta-0.002$, with
+> $C_q,\theta_s$ fixed as in A1/A5.1. So (ML) is equivalent to Q up to the probability level. Higher levels can be reached by
+> taking $C_q=C_q(\eta)$ (Remark A0.4), but this changes $\theta_s$ and hence the class of fine sets.
 
 In the summary table (row A6) and in NOTE R8, replace "equivalent to Q" by "equivalent to Q up to the probability level
 (sufficient for Q)".
 
 **F3 (A6, Conjecture B).** Replace "Hence (A0.2) Q holds with a polynomial $F$;" by:
-> Hence (A0.2, after the diagonal choice of $m_n$) Q holds, with $F(m)=\min\{\kappa_p(m),c_{N^\sharp(m)}(m)\}$. This $F$ is
-> polynomial on each $[m_0,1)$, but no admissible $F$ can be polynomial near $0$: for every $F$ satisfying Q,
-> $\log(1/F(m))\ge(2p-o(1))m^{-p}\log(1/m)$ as $m\to0$ (Lemma S below, deterministic).
+> Hence Q holds by A0.2, using a dyadic grid in $m$, monotonicity in $E$ and a diagonal choice of $m_n\to0$. One may take
+> $F(m)=\min\{\kappa_p(m/2),c_{N^\sharp(m)}(m)\}$, with $\kappa_p$ taken nondecreasing. This $F$ is polynomial on each $[m_0,1)$,
+> but no admissible $F$ can be polynomial near $0$: for every $F$ satisfying Q, $\log(1/F(m))\ge(2p-o(1))m^{-p}\log(1/m)$ as
+> $m\to0$ (Lemma S below, deterministic).
 
 Then insert Lemma S and its proof (§3.8 above) after Corollary A2.3, as "Remark A2.4 (small $m$)". Optionally amend the A2 row of
 the summary table: "… and, deterministically, $\log(1/F(m))\ge(2p-o(1))m^{-p}\log(1/m)$ as $m\to0$".
