@@ -47,7 +47,22 @@ def testing_const(a, s, mu, nu_avg):
     return best, arg
 
 
-def all_consts(v, w, p, which=("B1", "B2", "B3", "B4", "B5", "LT")):
+def testing_max(lam, s, mu, nu_avg):
+    """lam[l]: arrays (2^l,) for levels l = 0..n (including leaves).
+    max over R (level < n) of int_R (max_{x in Q subseteq R} lam_Q)^s dmu / nu(R)."""
+    n = len(lam) - 1
+    N = 2 ** n
+    T = np.array(lam[n], dtype=float)
+    best = 0.0
+    for l in range(n - 1, -1, -1):
+        T = np.maximum(T, np.repeat(lam[l], 2 ** (n - l)))
+        vals = (T ** s * mu).reshape(2 ** l, -1).sum(axis=1) / N
+        ratio = vals / (nu_avg[l] * 2.0 ** (-l))
+        best = max(best, float(np.max(ratio)))
+    return best
+
+
+def all_consts(v, w, p, which=("B1", "B2", "B3", "B4", "B5", "LT", "MT")):
     pp = p / (p - 1)
     X = averages(v)
     Y = averages(w)
@@ -68,6 +83,8 @@ def all_consts(v, w, p, which=("B1", "B2", "B3", "B4", "B5", "LT")):
         out["B5"] = testing_const([pq[l] * X[l] for l in range(n)], pp, w, X)[0]
     if "LT" in which and p > 2:
         out["LT"] = testing_const([dY[l] ** 2 * X[l] / Y[l] for l in range(n)], p / (p - 2), w, X)[0]
+    if "MT" in which and p > 2:
+        out["MT"] = testing_max([X[l] * Y[l] for l in range(n + 1)], p / (p - 2), w, X)
     return out
 
 
@@ -77,7 +94,7 @@ def normalized(c, p):
     pp = p / (p - 1)
     res = {"B1": 1.0}
     if "B2" in c:
-        res["B2"] = c["B2"] / b1 ** (p / (p - 1) * 0 + 1) if False else c["B2"] / b1  # B2: v^1 w^(p-1) ~ B1
+        res["B2"] = c["B2"] / b1
     if "B3" in c:
         res["B3"] = c["B3"] / b1 ** (pp - 1)
     if "B4" in c:
@@ -86,6 +103,8 @@ def normalized(c, p):
         res["B5"] = c["B5"] / b1 ** (pp - 1)
     if "LT" in c:
         res["LT"] = c["LT"] / b1 ** (2.0 / (p - 2))
+    if "MT" in c:
+        res["MT"] = c["MT"] / b1 ** (2.0 / (p - 2))
     return res
 
 

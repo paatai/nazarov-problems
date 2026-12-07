@@ -9,7 +9,7 @@ if __name__ == "__main__":
     for N in [200, 320, 480]:
         res, ct = run(0.8, 1.0, 3.0, N, taus)
         i = ct[:, 0].argmin()
-        R = np.sqrt(max(taus[i] ** (-1.0 / 4.0) - 1, 0))  # <R>^{2p(m-k0)} = <R>^8 = tau^{-2}
+        R = np.sqrt(max(taus[i] ** (-1.0 / 2.0) - 1, 0))  # <R>^{2p(m-k0)} = <R>^8 = tau^{-2}, so <R>^2 = tau^{-1/2}
         print(f"N={N}: c_k0={res['k0'][0]:.4f} c_m={res['m'][0]:.4f} min_tau c={ct[i,0]:.4f} at tau={taus[i]:.3e} (R~{R:.2f})",
               flush=True)
         print("   even profile:", " ".join(f"{v:.3f}" for v in ct[:, 0]), flush=True)

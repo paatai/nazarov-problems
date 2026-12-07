@@ -50,4 +50,76 @@ gives Lemma 4.3's first bullet: its condition (TestAdjPi) with $\mu=w,\nu=v$ is 
 $\max\{B,c(p)B_*^{1/2}\}\le A\le C(p)\max\{B,B_*^{1/2}\}$. The constructor's route (Lemma 4.2 + [Tr12]) is the easy
 special case of [LT] and is correct.
 
+## 2. C1–C6, line by line
+
+Conventions checked first: $h_I=|I|^{-1/2}(\chi_{I_-}-\chi_{I_+})$, so $(\varphi,h_I)=\frac12|I|^{1/2}\Delta_I\varphi$ and
+$|(\varphi,h_I)h_I|=\frac12|\Delta_I\varphi|\chi_I$. (B2_p)–(B5_p) carry no factor $\frac14$; $S$ and $P$, $P_*$ do. All
+constants below were re-derived with these normalizations.
+
+### C1 (Lemma 1.1) — VALID
+- Choosing $\sigma_I=\operatorname{sign}((fw,h_I)(gv,h_I))$ attains the supremum of the bilinear form over finite $\mathcal D_0$; duality and density (bounded, compactly supported $f$ are dense in $L^p(w)$ and keep $fw\in L^1_{loc}$) give (U). The symmetry $(w,p)\leftrightarrow(v,p')$ is immediate.
+
+### C2 (Lemmas 1.2, 1.3, Remark 1.4) — VALID WITH FIXES (cosmetic; constants only)
+Checked: Lemma 1.2 (cross terms vanish; $\sum_{I\supsetneq K}|I|^{-1}=|K|^{-1}$; tail $\le\langle w\rangle_K^{1/p'}\langle v\rangle_K^{1/p}\le C_{B1}^{1/p}$); Lemma 1.3(ii) (midpoint convexity $|a+c|^p+|a-c|^p\ge2\max(|a|^p,|c|^p)$, then $c_\sigma=\langle w\rangle_J$); Lemma 1.3(iii).
+Fixes:
+1. Lemma 1.3(i): in fact $\varepsilon_k=+1$ for every $k$ (the signs of $(\chi_Jw,h_{J^{(k)}})$ and of $h_{J^{(k)}}|_J$ agree), so $c_\sigma=\langle w\rangle_J\sum_k\sigma_{J^{(k)}}2^{-k}$. Under the finite-family convention the choice $\sigma_{J^{(k)}}=1$ gives $\langle w\rangle_J(1-2^{-K})$; let $K\to\infty$. Harmless.
+2. Remark 1.4 (and NOTE ambiguity 2) treat (B3)–(B5) "the same" as (B2). The correct constants for the dual conditions are:
+   - (B3): $C^{\subseteq}\le2^{p'/2}(C^{\subsetneq}+2^{p'}C_{B1}^{p'-1})$, because $\int_J(2\langle v\rangle_J)^{p'}w=2^{p'}\langle v\rangle_J^{p'-1}\langle w\rangle_J\,v(J)$ and $\langle v\rangle^{p'-1}\langle w\rangle=(\langle v\rangle\langle w\rangle^{p-1})^{p'-1}$;
+   - (B4): extra term $\le4^pC_{B1}w(J)$ (from $|p_Jq_J|\le4$), and (B5): $\le4^{p'}C_{B1}^{p'-1}v(J)$.
+   In NOTE ambiguity 2, "$C(p)[\mathrm{B1}]w(J)$" should read "$C(p)[\mathrm{B1}]w(J)$, resp. $C(p)[\mathrm{B1}]^{p'-1}v(J)$ for the dual conditions". No conclusion changes.
+3. Lemma 1.2 is not needed in Theorem A(iii): every bound used there is global. It is correct, so this is optional.
+
+Supplement (strengthens ambiguity 2; not needed for the verdict): NTV's Theorem 0.1 and NOTE's (A1_p) integrate over $J$. The
+whole-line variant $\sup_\sigma\int_{\mathbb R}|T_\sigma(\chi_Jw)|^pv\le Cw(J)$ adds the tail
+$\asymp\langle w\rangle_J^p\sum_{m\ge1}2^{-mp}v(A_m)$, with $A_m=J^{(m)}\setminus J^{(m-1)}$. This tail is controlled by (B1)+(B2), so the variant is
+again equivalent. Proof sketch: put $W_m=w(J^{(m)})$, $|J|=1$.
+- In steps with $|2W_{m-1}-W_m|\ge\frac14W_m$, (B2) at $J^{(M)}$ gives $\sum_{m\le M}b_m\le C_{B2}W_M$, with $b_m=(2^{1-m}|2W_{m-1}-W_m|)^pv(A_m)\gtrsim2^{-mp}W_m^pv(A_m)$. Abel summation (since $W_m\uparrow$) gives $\sum_m(W_0/W_m)^pb_m\le\frac p{p-1}C_{B2}W_0$.
+- In the other steps $W_m>1.6\,W_{m-1}$, and (B1) gives $2^{-mp}W_0^pv(A_m)\le C_{B1}W_0(W_0/W_m)^{p-1}$, a geometric series.
+
+### C3 (Theorem B, identities (2.1)–(2.4)) — VALID
+- (2.1)–(2.4) re-derived: $\frac{2ab}{a+b}(x-y)+(a-b)\frac{ax+by}{a+b}=ax-by$, and $\int_I|d^u_If|u=2|D^u_If|\frac{u(I_-)u(I_+)}{u(I)}=\frac{|I|}2H^u_I|D^u_If|$.
+- (a) $C_{B1}\le\min(C_{A1},C_{A2}^{p-1})$; $C_{B2}\le(2/A_p)^pC_{A1}$ (random signs + Khintchine pointwise, using $|(w,h_I)h_I|=\frac12|\Delta_Iw|\chi_I$). Correct.
+- (b) The duality step is exact: $|p_Iq_I|\langle w\rangle_I\int_Igv=|I||\Delta_Iv||\Delta_Iw|\langle g\rangle^v_I$. The first sum equals $4\sup_\sigma\int L_\sigma gv$, and the second is $\le2\beta_{p'}(C_{B2}w(J))^{1/p}$ by (2.4), Cauchy–Schwarz and (T1) in $L^{p'}(v)$. Correct.
+- (c) Correct, including the dual constant $C_{B1}^{1/(p-1)}=C_{B1}^{p'-1}$ in the (A2) bound.
+- Corollary B.1 follows.
+
+### C4 (Theorem A) — VALID
+- (i) Khintchine pointwise. Correct.
+- (ii) The four products after applying (2.1) twice are bounded by $4\mathfrak N$, $4\beta_{p'}\mathfrak S$, $4\beta_p\mathfrak S_*$ and $4\beta_p\beta_{p'}\mathscr S(w,v,p)$. For the last one: (2.4) gives $4\int\sum_I\langle w\rangle_I\langle|d^w_If|\rangle^w_I\chi_I|d^v_Ig|v$, then Cauchy–Schwarz, the two-weight Stein inequality with $\varphi_I=|d^w_If|$ (note $\sum_I\varphi_I^2\chi_I=(S^wf)^2$), and (T1). Correct.
+- (iii) $\Sigma_a$, $\Sigma_3$, $\Sigma_4$, and $P_*(g)\le S(gv)+(\sum_I(\langle v\rangle_I\langle|d^v_Ig|\rangle^v_I)^2\chi_I)^{1/2}$ were all re-derived. $C_{B1}\le3^{p/2}\mathfrak S^p$ is correct, since $\Delta_{J^{(k)}}(\chi_Jw)=\pm2^{1-k}\langle w\rangle_J$ and $\frac14\sum_{k\ge1}4^{1-k}=\frac13$.
+- The cited tools are used within their hypotheses (§1). (T3) is cited but unused.
+
+### C5 (Theorem C; Lemmas 4.1–4.3) — VALID
+- Lemma 4.1: $|\frac12\Delta_I(fw)-\frac12\Delta_Iw\langle f\rangle^w_I|=\frac12H^w_I|D^w_If|=\langle w\rangle_I\langle|d^w_If|\rangle^w_I$. Both directions and the equivalences $\mathfrak S\approx\mathfrak P+\mathscr Q$, $\mathfrak S_*\approx\mathfrak P_*+\mathscr Q$ are correct.
+- Lemma 4.2: the Rubio de Francia iteration is correct ($\|\tilde\varphi\|\le2\|\varphi\|$, $M\tilde\varphi\le2r'\tilde\varphi$, $\langle h^2\rangle^w_I\le2r'(\langle h\rangle^w_I)^2$, $\|h\|^2_{L^p(w)}=\|\tilde\varphi\|_{L^r(w)}$). It agrees with [LT] Prop. `p:Pi-WtPi` at q = 2.
+- Lemma 4.3:
+  - (T5) with $\alpha_I=|\Delta_Iw|^2/(4w(I))$: direct testing is $2^{-p}$(B2_p), dual testing is (LT_p) exactly.
+  - (T7) with $c_I=\frac12\Delta_Iv$, $s=p'<2$: testing constant $2^{-p'}C_{B3}$; the lower bound comes from $f=\chi_J$.
+  - $T_0$: (T5) with $\alpha_I=|p_Iq_I|/|I|$ gives exactly (B4_p), (B5_p).
+- Assembly into Theorem C: correct.
+- Wording fix (optional): for $p<2$, "apply the $p'>2$ statement to the pair $(w,v)$" should say "to the swapped problem (input weight $v$, output weight $w$, exponent $p'$)". The displayed $C^*_{LT}$ is the right quantity.
+
+### C6 (Corollary C.1) — VALID
+- Quantitative: (ii) ⇒ (i) by the upper bound in Theorem C. (i) ⇒ (ii) because $[w,v]_{p,p}\lesssim\mathfrak S\lesssim\mathfrak N$ and $C_{LT}^{(p-2)/(2p)}\lesssim\mathfrak N$.
+- Qualitative version: correct, because Theorem A/C hold in $[0,\infty]$.
+- Fix (NOTE only): harmonize the M2 ledger row with Cor. C.1, i.e. use "(b_p) ⇒ (LT_p)". The form "(b_p) + $[w,v]_{p,p}<\infty$ ⇒ (LT_p)" is equivalent given M1, but the reduction "Q_p ⟺ M1 ∧ M2" is stated with the former.
+
+## 3. C7, C8, C10 and the numerics (evidence items)
+
+### C7 ($v\equiv c$) — VALID WITH FIX
+- The chain (B1_p) ⟺ $\|w\|_\infty\le(C/c)^{1/(p-1)}$ ⇒ (E_p) ⇒ (b_p) ⇒ (B1_p) is correct, and $\|fw\|_{L^p}\le\|w\|_\infty^{1/p'}\|f\|_{L^p(w)}$.
+- Fix: the step $\|T_\sigma\varphi\|_{L^p}\le\beta_p\|\varphi\|_{L^p}$ is **not** (T1), which is the square-function inequality. Cite Burkholder's martingale-transform inequality (Burkholder 1984, constant $p^*-1=\beta_p$). Alternatively, use the two-sided square-function inequality and replace $\beta_p$ by $\beta_p^2$.
+
+### C8 (Vuorinen's example) — VALID
+- $|\Delta_{Q_0^{(m)}}v|=2^{1-m}$, and $\sum_{m=k}^K4^{1-m}\approx4^{-k}$ on $R_k$.
+- $w(R_k)=2^{k(p'-1)}2^{k-1}$, so each $k$ contributes $\asymp\frac12$, and the (B3) ratio at $J=Q_0^{(K)}$ is $\asymp K$. Re-derived.
+
+### C10 (saturated spines) — VALID; independently reproduced and strengthened
+- The algebra is correct: $\alpha\theta^{p-1}=1$ gives $(\alpha\theta)^{p/(p-2)}\theta/2=\alpha/2$ and $\alpha^{p'}\theta/2=\alpha/2$.
+- The C10 conclusion, "(B1)+(B2) do not bound $C_{LT}$", is correct as a statement about constants.
+- Independent code (`code_audit/tree_consts.py`) evaluates all seven quantities as suprema over **all** dyadic $J$ of the depth-$N$ tree, not only the spine intervals. It reproduces `code_A/spine_check.py` to 4 digits (p = 3, α = 2: B2 = 0.5685; N = 16: B3 = 36.96; N = 128: B3 = 291.1, LT = 2.01).
+- Strengthening: in the critical spine (α = 2) **(B4) also stays bounded** (63.25 at N = 16, p = 3, flat in N). So (B1)+(B2)+(B4) ⇏ (LT_p) as well, and any proof of M2 must use (B3) or (B5).
+- Also: (B5) and the M1 quantity $C_{MQ}$ (see §4.1) grow linearly in N, at the same rate as (B3).
+- The constructor's numerics are reproducible and match the analytic rates.
+
 (continued below)

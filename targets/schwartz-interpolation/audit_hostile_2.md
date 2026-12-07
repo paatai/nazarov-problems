@@ -1,6 +1,8 @@
 # Hostile audit 2 — schwartz-interpolation (N163 / P138-Q1): hard analysis (Lemma A, Lemma B, Lemma 5.1, Theorem 5.2)
 
-Curated by Paata Ivanisvili. Hostile auditor 2, 2026-12-07. Version audited: `constructor_A.md` as of 2026-12-07 09:48
+Curated by Paata Ivanisvili
+
+Hostile auditor 2, 2026-12-07. Version audited: `constructor_A.md` as of 2026-12-07 09:48
 (first pass; §3 Lemma A with Lemma 3.1 and (P1)–(P6), §4 Lemma B, §5 Lemma 5.1 and Theorem 5.2; plus their interface with
 §2 Definition of K-closedness, Proposition 2.5, Corollary 2.6 and §6). Source checked line by line: KNS = A. Kulikov, F. Nazarov,
 M. Sodin, arXiv:2306.14013, `data/src/P138/main.tex`: Lemma 3.1 `wirt1` (lines 659–694), Lemma 3.3 `wirt2` (737–799), §4.1
@@ -28,7 +30,7 @@ constants are uniform in $T$, but only because $\Phi_T(1)=1$ for $T\ge1$ and the
 **additive** constant $C_\delta|\eta|^{2\theta}$ that is not proportional to $\Phi$. For a general family of weights an additive
 constant is fatal: the inequality must be homogeneous under $\Phi\mapsto c\Phi$ and stable under dilations $\Phi\mapsto\Phi(\beta\,\cdot)$.
 The family $\Phi_\tau$ is exactly a dilation family, $\Phi_\tau(t)=t_*^{\theta_0}\psi(t/t_*)$ with $t_*\in(0,\infty)$.
-The constructor replaces the additive constant by $D_\delta\Phi(1)$, via (P4): $\Phi(t)\le\Phi(1)\max(1,t^\theta)$. He then absorbs
+The constructor replaces the additive constant by $D_\delta\Phi(1)$, via (P4): $\Phi(t)\le\Phi(1)\max(1,t^\theta)$, and then absorbs
 it through (P2) and (K1): $D_\delta\Phi(1)\le\delta K^2\Phi(1)\le\delta\Phi(K^2)\le\delta\Phi(\langle\xi\rangle_K^2)$. This makes every
 step homogeneous of degree one in $\Phi$, and dilation-safe, because (P1)–(P4) only use the two shape constraints that are
 invariant under dilation and scaling: convexity with $\Phi(0)=0$, and a non-increasing ratio $\Phi(t)t^{-\theta}$. I checked that this
@@ -252,7 +254,7 @@ convex. **VALID.**
    Lemma A is a trivial identity. So the framework does not "prove" the false statement there. Lemma B has no analogue of the
    boundary problem on $\mathbb R$: the cutoff is placed in the phase-space box, and both tails are estimated, as checked in §3.
 
-## 6. Numerics (evidence only; code in `code_audit2/`, outputs `n1_out.txt`, `n1b_out.txt`, `n2_out.txt`–`n5_out.txt`)
+## 6. Numerics (evidence only; code in `code_audit2/`, outputs `n1_out.txt`, `n1b_out.txt`, `n2_out.txt`–`n9_out.txt`)
 
 Basis: Hermite functions $h_n$ with $\hat h_n=(-i)^nh_n$; quadrature on a fine grid (orthonormality error $10^{-13}$, Fourier relation
 error $10^{-13}$). Gram matrices are exact up to quadrature. The parallel sum $G_0:\tau^2G_1$ gives the exact Hilbert-couple
@@ -283,12 +285,21 @@ The single-level constants are $c_{k_0}$ (the $\tau\ge1$ limit) and $c_m$ (the $
 - For $(k_0,m)=(\frac12,1),(\frac12,2)$ and every $a<1$, $\inf_\tau c(\tau)$ equals $\min(c_{k_0},c_m)$ up to 2% (ratio 0.982–1.000), at
   $N\in\{80,160,260,400\}$.
 - For $(k_0,m)=(1,3)$, $a=0.8$ (N4/N5), the even part has a genuine **bounded dip** at intermediate $\tau$. The infimum is $0.669$
-  against $\min(c_{k_0},c_m)=0.956$, a ratio of 0.70. It sits at $\tau\approx0.4$–$0.5$, where the crossover radius $R\approx0.5$ is
-  near the origin of phase space.
+  against $\min(c_{k_0},c_m)=0.956$, a ratio of 0.70. It sits at $\tau\approx0.4$–$0.5$, where the crossover radius is $R\approx0.64$–$0.77$, below 1 and
+  so near the origin of phase space. (The `R~` values printed in `n5_out.txt` used $\langle R\rangle$ in place of $\langle R\rangle^2$; a
+  note in that file corrects them.)
   - The dip is stable in $N$: $0.6700,\ 0.6694,\ 0.6692$ for $N=200,320,480$.
   - So a lower frame bound for the min-weights is not simply the minimum of the two single-level bounds, as expected for
     interpolation of lower bounds. A constant-factor loss that does not grow with $N$ is exactly what Theorem 5.2 allows. A
     failure of uniformity would show as a dip deepening with $N$; none was seen.
+  - The small-$\tau$ part of the same profile does move with $N$: at $\tau=10^{-2}$ it reads 2.28, 2.05, 1.92, 1.85 for
+    $N=200,320,480,640$ (N8). N8 shows what this is:
+    - the minimizer sits outside the box, with rms $|x|=$ rms $|\xi|\approx4$–$5$ against $R(\tau)=3$;
+    - its level-$k_0$ frame ratio equals $c_N(\tau)$ to three digits;
+    - so the drift is the single-level-$k_0$ ratio of far-out functions settling from above, and it is bounded below by $c_{k_0}\approx0.956$.
+
+    The same holds at $\tau=10^{-3}$ (1.94 at $N=640$, minimizer at rms $|x|\approx6.8>R=5.5$). The dip minimizer at $\tau=0.4$ sits near
+    the origin (rms $|x|=0.30$) and its value is unchanged at $N=640$ (0.6689). Neither feature points to non-uniformity.
 - In the $a=1$ control, the odd part collapses (the Radchenko–Viazovska odd kernel), and the even part also decays slowly. This shows
   that the numerics can detect a failing frame bound.
 - Full $\tau$-profiles (N3) are monotone between $c_m$ and $c_{k_0}$ for:
@@ -296,6 +307,24 @@ The single-level constants are $c_{k_0}$ (the $\tau\ge1$ limit) and $c_m$ (the $
   - (ii) an adversarial pair that is dense (gap product 0.2) except in a window $|x|\in[3,5]$ with gap product 0.49, so that the
     crossover radius $R(\tau)$ sweeps the bad window: even 2.05 down to 0.70, odd 1.80 down to 0.41;
   - (iii) $p=3,q=\frac32$, $a=0.9$, $(k_0,m)=(\frac23,2)$, dilated basis: even 0.62 down to 0.45, odd 0.77 down to 0.047.
+- N9 repeats (ii) on a fine $\tau$-grid, 19 values with $R(\tau)$ from 7.3 down to 1.55; N3 had only two radii inside the window.
+  The profile is monotone, from $c_m$ to $c_{k_0}$ (even 2.05 to 0.695, odd 1.80 to 0.411 at $N=260$, and the same at $N=200$).
+  The infimum over $\tau$ equals $c_{k_0}$, with no dip while $R(\tau)$ crosses $[3,5]$.
+
+**N6 (Lemma 5.1).** I ran 2000 random $(\theta_0,\theta_1,\tau)$ with $\tau\in[10^{-8},10^3]$, in log variables. Results:
+- $\min\Phi_\tau/\min(t^{\theta_0},\tau^2t^{\theta_1})=1.000000$ and $\max\Phi_\tau/(\frac{\theta_1}{\theta_0}\min(\dots))=1.000000$;
+- $\Phi_\tau'$ is non-decreasing;
+- $\log(\Phi_\tau t^{-\theta_1})$ is non-increasing up to $2\cdot10^{-12}$ (rounding);
+- the derivative is continuous at $t_*$, with a jump of $10^{-6}$ that comes from the finite-difference step.
+
+**N7 (Lemma 3.1, sharp test).** I minimized $\big[\int\Phi(\xi^2)|\hat g|^2+C_\varepsilon t\Phi'(t^2)\sum_\gamma|g(\gamma)|^2\big]/\big[\Phi(t^2)\int|g|^2\big]$
+over a 70-dimensional space of $C^7$ functions supported in $[-1,1]$, as a generalized eigenproblem. The setup was:
+- $\Gamma$ has gaps exactly $(1-\varepsilon)/(2t)$ (the worst admissible), $t\in[3,14]$;
+- $\Phi$ is a power $t^\theta$ ($\theta\le4$), the KNS truncated power, or $\Phi_\tau$ with its crossover placed near $t^2$.
+
+Results: the minimum is $\ge1.054$ in all 60 trials, and it tends to 1 as $\varepsilon\to0$ (1.054–1.083 at $\varepsilon=0.02$). So the
+inequality holds and the test is nearly sharp. Note: a first version used a kinked sine basis. There $\int\xi^{2\theta}|\hat g|^2=\infty$
+for $\theta\ge3/2$, the truncated quadrature produced a spurious negative "eigenvalue", and I discarded it (documented in the code header).
 
 What the numerics do **not** show: they work on finite subspaces ($|x|,|\xi|\lesssim8$, about 4–5 powers of ten in $\tau$ where the
 crossover is visible). They cannot prove uniformity as $N\to\infty$. They are consistent with Lemma B and Theorem 5.2, and they would

@@ -86,3 +86,8 @@ Tractability: all steps look tractable; the delicate points are the uniformity i
 | C7 | Two-level K-closedness of $T(H_{k_0})$ in $(\ell_{k_0},\ell_m)$, all $s_0\le k_0<m$ (via the convex model, Lemma 5.1) | [proved] §5, Thm 5.2 (unaudited) |
 | C8 | **Main theorem: (Q+) holds for every supercritical pair** (proves [CR] Conjecture KNS-frame) | [proved] §6 — **pending hostile audit + blind reconstruction** |
 | C9 | Tame version (controlled loss of levels $s'-s$) | [open] constructor §7.3 |
+
+## 7. Verification progress (2026-12-07 02:25 PT)
+- Hostile auditor 2 (§3–§5; `audit_hostile_2.md`): Lemma A, Lemma B, Lemma 5.1, Theorem 5.2 all VALID, statements exactly as §2 and §6 use them;
+  seven cosmetic remarks. Pending: hostile auditor 1 (§2 splitting architecture, literature), blind reconstruction (level 1).
+
