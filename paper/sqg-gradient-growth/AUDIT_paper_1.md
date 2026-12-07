@@ -220,6 +220,7 @@ The reason: the hypothesis $\Gamma\ge2Ka$ of Theorem C gives only $\lim G_\T\ge\
 - **O11 (`code/check_constants.py` docstring).** Replace "about 10 seconds" by "under a second".
 - **O12 (§7).** Replace "with $d\log\cR/ds$ increasing from $0.17$ to about $0.8$" by "with $d\log\cR/ds$ increasing from $0.17$ to about $0.8$ on $4\le s\le10.4$".
 - **O13 (build).** `\pdfsuppressptexinfo=-1` would remove the pdfTeX banner from the PDF.
+- **O15 (§1.4, "The inviscid equation").** "Small-scale creation … has been proved for several norms" lists \cite[Theorem~3.10]{DEJ}, whose published proof relies on the false Theorem 2.5. The same paragraph does end by pointing to §6.1. Consider "(stated in \cite[Theorem~3.10]{DEJ} in the form ``blow-up or linear growth''; see \S\ref{sec:DEJ} for its status)".
 - **O14 (§6.1).** In the compiled v3 the quoted result is Theorem A.9, in §A.4.2. Citing it as "\cite[v3, Theorem~A.9]{DEJ}" in the theorem label and in the sentence before it would pin it down. The paper currently identifies it only by the subsection title, which is accurate.
 
 ## Verdict

@@ -1,6 +1,6 @@
 # AUDIT_paper_2 — paper/sqg-gradient-growth (independent paper audit 2 of 2)
 
-STATUS: DRAFT OF FINAL REPORT (started 2026-12-07 23:23 UTC; interim save 3 at 23:50 UTC; one numerical rerun pending).
+STATUS: DRAFT OF FINAL REPORT (started 2026-12-07 23:23 UTC; interim save 4 at 23:53 UTC; one numerical rerun pending).
 Audited version: `main.tex` md5 c5b944eee0203f953c19267737d83d73 (699 lines), `main.pdf` md5 10444337a0450e98798eaaa8461a8941
 (15 pp.); both unchanged during the audit.
 
@@ -151,9 +151,12 @@ G_𝕋(M) ≥ K. a > 0 because a solution with constant datum is global. VALID. 
   (the docstring says "about 10 seconds"; O7).
 - Independent solver `code_audit2/ratio_check.py` (written for this audit; same scheme as §7: 2/3 dealiasing, integrating-factor RK4,
   CFL 0.4), datum A: M = 12, N = 256: R_max = 1.00213 at s = 0.29 (Table 1: 1.0021); M = 24, N = 512: R_max = 1.08961 at s = 3.20
-  (Table 1: 1.0896); relative size of the Fourier coefficients near the cut-off at s = 20: 10⁻¹⁹ (M = 12), 5·10⁻¹⁵ (M = 24). Grid maximum of |∇θ_0| / exact (3√6/8)M = 0.99993 (N = 256) and
+  (Table 1: 1.0896); relative size of the Fourier coefficients near the cut-off: at most 6·10⁻¹⁴ over the run (M = 12), 5·10⁻¹⁵ at
+  s = 20 (M = 24). Grid maximum of |∇θ_0| / exact (3√6/8)M = 0.99993 (N = 256) and
   0.99998 (N = 512), so grid-normalised and exactly normalised ratios agree to 10⁻⁴. These two entries are not among those the paper
-  says were reproduced, so they add independent evidence. Saddle datum, M = 32, N = 512: pending.
+  says were reproduced, so they add independent evidence. Saddle datum (M/√2)(sin x₁ sin x₂ + cos x₂), M = 32, N = 512, s ≤ 30:
+  R_max = 1.34831 at s = 8.81 (Table 1: 1.3483); Fourier tail at most 4·10⁻⁸ over the run; the grid maximum of |∇θ_0| equals the
+  maximum on a 2001² grid of the analytic gradient to 10⁻⁶.
 - The ratios R_max/M = 0.042, 0.040, 0.043, 0.043 follow from Table 1 (1.3483/32 = 0.0421, 1.9328/48 = 0.0403, 2.7387/64 = 0.0428,
   4.0908/96 = 0.0426).
 
