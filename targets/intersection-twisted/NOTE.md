@@ -153,3 +153,12 @@ this should match the endpoint inequality $L^{(d+1)/d}(\mathbb R^d)\to L^{d+1}$ 
 centred ellipsoids). The transfer of measures was not checked here. Compactness of
 extremizing sequences modulo symmetries, if available in the literature, would concern only orbits with $\beta_j\to\beta(B_n)$; it
 is not used here.
+
+## Fixes after the hostile audit and the blind reconstruction (2026-12-07 12:28 PT)
+- F1: Remark 3.1 needs a line showing that I respects null sets. T4 (blind): Proposition 4.2's solution-set clause — the ellipsoid AB_n solves
+  I^m K = TK only if λ = c_m(A), which fixes its volume (for even m, λ = |det T|^{1/n}).
+- F2, F3 (novelty): Lemma 1 is known in substance (Wei–Wang–Lu, Ann. Polon. Math. 113 (2015), Thm 4.2 at i = 0, index misprint; Lin,
+  arXiv:2611.23812, inequality (7.3)); the scalar periodic case follows at once from Lin 2026 + MSY; new as far as we can tell: the explicit full
+  answer including GL twists, and Theorems B–D.
+- F4: §6.5(c)–(d) and ledger C10 are [heuristic] (the model's hypothesis is false; constants wrong at leading order). F5: §7 wording.
+

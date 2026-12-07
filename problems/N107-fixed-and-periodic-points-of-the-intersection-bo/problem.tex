@@ -37,7 +37,8 @@ operator in a small neighborhood of the unit ball}, arXiv:1003.4056 (2010), \S1,
 the abstract attributes the question to E.~Lutwak \cite{FNRZ11}. (The attributed-problem entry of the project for this
 question uses the same source.)\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer yes (every periodic or twisted fixed point is an
+ellipsoid), from a known inequality and \cite{MSY25}; new dynamics results --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -113,7 +114,32 @@ methods in the spirit of [8]'' ([8] $=$ \cite{MSY25}).
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- the question is answered
+
+\begin{quote}
+\textbf{Answer: yes.} Let $d\ge3$. If $L\subset\R^d$ is a star body (origin symmetry is not needed) with $\mathcal I^mL=TL$ for some $m\ge1$ and some
+$T\in GL(d)$, then $L$ is a centred ellipsoid.
+
+\emph{Proof in brief.} The Busemann ratio $\beta(L)=|\mathcal IL|/|L|^{d-1}$ is invariant under $GL(d)$. By Lutwak's identity
+$\tilde V_1(K,\mathcal IL)=\tilde V_1(L,\mathcal IK)$ with $L=\mathcal IK$ and H\"older's inequality, $|\mathcal IK|^d\le|K|^{d-1}|\mathcal I^2K|$, with
+equality only if $\mathcal I^2K=cK$; so $\beta$ does not decrease along $\mathcal I$-orbits. Along a periodic orbit modulo $GL(d)$ it is therefore
+constant, which forces $\mathcal I^2L=cL$, and then $L$ is a centred ellipsoid by the theorem of Milman--Shabelman--Yehudayoff \cite{MSY25}.
+
+\emph{Credit.} The inequality is known in substance (Wei--Wang--Lu, Ann.\ Polon.\ Math.\ 113 (2015), Theorem~4.2 with $i=0$; and inequality (7.3)
+of \cite{Lin26}), and the scalar periodic case $\mathcal I^mL=cL$ follows at once from \cite{Lin26} and \cite{MSY25}. We found no statement of the full
+answer in the literature, where the periodic case was still described as open \cite{Spe26}.
+
+\textbf{Dynamics (new as far as we can tell).} For every origin-symmetric convex body $K\subset\R^d$, $d\ge3$, the iterates $\mathcal I^jK$ converge to
+the Euclidean ball modulo $GL(d)$ (in the Banach--Mazur distance), and $\beta(\mathcal I^jK)$ increases to $\beta(B_d)$. For every origin-symmetric star
+body, $d_{BM}(\mathcal I^jK,B_d)$ tends either to $1$ or to $\infty$. Rotations are absorbed: $\mathcal I^2K=cRK$ with $R\in O(d)$ forces $RK=K$, for
+every $d\ge2$, without \cite{MSY25}.
+
+\noindent\emph{Still open:} whether some star-body orbit escapes to infinity (numerically, orbits in $\R^3$ can linger far from the ball for several
+steps but converge).
+\end{quote}
+
+Audit record: \texttt{targets/intersection-twisted/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/intersection-twisted/}).
 
 \begin{thebibliography}{FNRZ10}
 \bibitem[FNRZ10]{FNRZ10} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The behavior of iterations of the

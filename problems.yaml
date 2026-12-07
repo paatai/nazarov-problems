@@ -2179,8 +2179,9 @@ problems:
   year: 2010
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer yes: for d at least 3, every star body L with I^m L = TL for some m and some T in GL(d) is a centred ellipsoid; the Busemann ratio |IL|/|L|^{d-1} is GL-invariant and does not decrease along I-orbits, with equality only when I^2 L = cL (an inequality known in substance from Wei, Wang and Lu 2015 and Lin 2026), so a periodic orbit forces I^2 L = cL and the theorem of Milman, Shabelman and Yehudayoff (2025) gives an ellipsoid; the scalar periodic case also follows from Lin 2026 with that theorem, but we found no statement of the full answer; new as far as we can tell: the twisted case and the dynamics (origin-symmetric convex bodies converge to the ball modulo GL; for star bodies the Banach-Mazur distance to the ball tends to 1 or to infinity); open: whether some star-body orbit escapes'
   openness_file: catalog/openness/D_convex.md
+  target: intersection-twisted
   status_refs:
   - label: 'E. Milman, S. Shabelman, A. Yehudayoff, Invent. Math. 241 (2025) — n ≥ 3: I²K = cK only for ellipsoids, IK = cK only for balls'
     url: https://doi.org/10.1007/s00222-025-01342-z
@@ -2188,6 +2189,17 @@ problems:
   - label: S. Spektor, arXiv preprint (2026) — quantitative stability near the ball; the global case m ≥ 3 stays open
     url: https://arxiv.org/abs/2607.09412
     locator: Thm 1.4, Cor. 1.5
+  progress: full
+  result: solved
+  short_title: Periodic and twisted fixed points of the intersection body operator are ellipsoids
+  keywords:
+  - intersection bodies
+  - star bodies
+  - dual mixed volumes
+  - Busemann intersection inequality
+  - ellipsoids
+  - Banach-Mazur distance
+  - dynamics of convex body operators
 - id: N108
   slug: fixed-points-of-the-projection-body-operator
   title: fixed points of the projection body operator

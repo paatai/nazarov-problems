@@ -1,0 +1,144 @@
+# Status — paper/leja-complex
+
+- Target: leja-complex (P129-Q1; problem N162). The question is whether the Andrievskii–Nazarov bound for Lebesgue constants of Leja and
+  τ-Leja sequences (Λ_n ≤ 2τ⁻²n[diam(K)e^{nG(δ)}/(τδ)]^κ, κ = 9/8 + (2/λ)log(1/τ)) extends to regular compact sets K ⊂ ℂ.
+  The source is V. Andrievskii and F. Nazarov, *A simple upper bound for Lebesgue constants associated with Leja points on the real line*
+  (arXiv:2111.04607; J. Approx. Theory 275 (2022) 105699). The authors' sentence is quoted verbatim from `data/src/P129/and.naz.21.1.tex`,
+  line 201 (§2 "Main results", p. 5 of the arXiv v1 PDF). Theorem 2, Lemma 1 (Separation Lemma) and Lemma 2 (Key Lemma) are restated from
+  lines 211–218, 299–304 and 309–320.
+- Answer, with the scope of `targets/leja-complex/AUDIT.md` (coordinator's conclusion, 11:52 PT): **partial**.
+  - The bound holds, with exponent κ and an extra factor 2r/d*(K), for antipode-free regular compact subsets of circles (Theorem A).
+    Arcs of angle < π give Λ_n = O(n^{1+2κ}), which is O(n^{13/4}) for Leja.
+  - It holds with exponent 2κ for every regular compact subset of a circle (Theorem B). This covers τ-Leja sequences on 𝕋 for every τ,
+    finite unions of arcs, and uniformly perfect subsets of circles.
+  - Leja sequences on 𝕋 ⊂ K ⊂ 𝔻̄ started at a ∈ 𝔻 have Λ_n = O(n^{(1+2κ_a)(1+|a|)/(1−|a|)}) (Theorem C).
+  - **Open:** polynomial growth for general regular (or uniformly perfect) K ⊂ ℂ. It is reduced to the separated complex Key Lemma
+    CKL_sep (Problem 9.1), whose next cases are two circles, analytic curves and τ-Leja sequences of the disc (Problems 9.2–9.4).
+  - **Not claimed:** polynomial growth for general regular K.
+  - The abstract, §1.4 and §9 all say this.
+- Paper: `main.tex` / `main.pdf`, **15 pp.**, titled "Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer".
+  - Author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`). PDF Author is "Curated by Paata Ivanisvili", with Creator and
+    Producer empty. hyperref is loaded with `hypertexnames=false`.
+  - Built with three pdflatex passes: no warnings, no undefined references, no over- or underfull boxes. The build ran in /tmp, so there are
+    no auxiliary files in the repository.
+  - The only mention of companies or software agents is the required last line before the bibliography. Pouchol's preprint is called "an
+    unrefereed 2026 preprint".
+- Written from `targets/leja-complex/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`, `blind_reconstruction.md`,
+  `blind_statements.md`) and the AN source.
+  - Lemma 5.1, Proposition 5.2 and the constants of Theorem B follow the blind reconstruction (Lemma V, improved constants 16rD/Δ², 32r²/Δ²,
+    √65·D²/Δ²). The hostile audit checked the constructor's weaker constants (2.6, 50π, 17π).
+  - The arc Green-function bound (Lemma 2.6) is the blind's Lemma G.
+  - Theorem C uses the blind's sharper exponent 1/τ_a = (1+|a|)/(1−|a|). The constructor had 1 + 4|a|/(1−|a|²); that version was
+    hostile-checked.
+  - The Sudler part (Lemma 7.7, Proposition 7.8, the q = 3 example) follows the blind's L5 (Lemma Z, Proposition 5.1, elementary remark).
+  - Literature tags are those of `audit_hostile.md`:
+    - The Möbius distance identity is KNOWN (classical); its one-signed use for the AN ratio is new as far as we can tell.
+    - The polynomial bounds for τ-Leja on 𝕋, arcs, unions of arcs and Cantor subsets of circles, and for the disc with x_0 ∈ 𝔻∖{0}, are new
+      as far as we can tell.
+    - Only subexponential growth was known before (Taylor–Totik, Totik 2023).
+- Conditional statements, tagged as such in the paper:
+  - Pouchol's exponent γ_τ (Remark 2.5: 1 + 2γ* ≈ 2.261 and 1 + 4γ* ≈ 3.522).
+  - The unboundedness of I_1 for the golden rotation (Proposition 7.8, under (H); (H) is read off Hauke's computer-assisted proof,
+    Remark 7.9). Without (H), only the identity and the q = 3 example are proved, and the growth I_1 ≈ q^{0.9} is numerical.
+
+## Contents and status of the results
+Numbering is as in the compiled paper. "Verified" refers to the coordinator's conclusion in `AUDIT.md` (hostile audit + blind reconstruction).
+"Hostile-only" means verified by the hostile audit only. "BEYOND" means beyond the verified list: these items need a blind check by the paper
+audits.
+
+| Item | Statement | Status |
+|---|---|---|
+| §1.3 | Verbatim quote (AN line 201); AN Theorem 2 restated; Question 1.1 | from the source |
+| Lemma 2.1 | Bernstein–Walsh inequality on ℂ | standard (proof included; hostile W4) |
+| Lemmas 2.2, 2.3 | AN reductions in ℂ: (R1) \|L_{k,n}(x)\| ≤ I_τ(x_k,…,x_{n−1},x); (R2) mutual separation Δ = τδe^{−nG(δ)} | from [AN] (planar proofs repeated); VALID in ℂ (hostile and blind) |
+| Thm 2.4 | AN Key Lemma (real), the notion of an admissible exponent | cited [AN, Lemma 2] |
+| Remark 2.5 | Pouchol's γ_τ [Po, Lemma 1.1]; q = 1 makes γ_τ admissible; exponents 2.261, 3.522 | conditional (F3); arithmetic BEYOND (trivial) |
+| Lemma 2.6 | Arc Green function G_A(δ) ≤ √(6δ/r)/sin(Θ/4) (δ ≤ r/4); unions of arcs; G_S(δ) = log(1+2δ/r) | blind (Lemma G); written proof BEYOND |
+| Lemma 2.7 | Uniformly perfect ⟹ regular and G(δ) ≤ Mδ^β (δ ≤ ½) | cited Carleson–Totik (F2); the passage to G(δ) BEYOND |
+| Lemma 3.1 | Möbius covariance of R_n with exponents e_i ≥ 0, Σe_i = q−1 | verified (Lemma 1) |
+| Lemma 3.2 | Finite pole p: factor ∏(\|y_i−p\|/\|y_0−p\|)^{e_i}; I_τ(y) ≤ μ^{q−1}I_τ(φy); antipodal pole on a circle gives I_τ(y) ≤ I_τ(φy) | verified (Lemma 2) |
+| Thm A(i) | AN bound with exponent κ and factor 2r·diam(K)/d*(K) for antipode-free regular K ⊂ S | verified (Theorem A) |
+| Cor 4.1 | Hölder Green function ⟹ Λ_n ≤ C n^{1+κ/β} | hostile-only (Cor. A1) |
+| Thm A(ii) | Unions of non-degenerate arcs inside an arc of angle Θ < π: Λ_n ≤ (2/τ²)[2tan(Θ/2)e^C/τ]^κ n^{1+2κ}, C = √6/sin(θ_min/4); O(n^{13/4}) for Leja | verified for one arc (Cor. A2); unions of arcs and the explicit constant BEYOND |
+| Remark 4.2 | 2r/d* ≤ 1/cos(Θ/2) | elementary |
+| Lemma 5.1 | Pole choice on a circle (q ≥ 2): (V1) \|y_i−p\| ≤ \|y_0−p\|, (V2) \|y_i−p\| ≥ Δ/8 | blind (Lemma V); BEYOND for the hostile audit |
+| Prop 5.2 | Separated Key Lemma on circles (q ≥ 2): (a) (2/τ²)(16rD/Δ²)^κ ≤ (2/τ²)(32r²/Δ²)^κ; (b) antipodal pole for D < 2r, (2D/Δ)^κ for D ≤ √3r; (c) (2/τ²)(√65 D²/Δ²)^κ | verified qualitatively (Prop. 4.1 with q ≥ 2, F1); the constants are the blind's, BEYOND for the hostile audit |
+| Remark 5.3 | q = 1 must be excluded (F1) | verified (F1) |
+| Thm B(i) | Every regular K ⊂ S: Λ_n ≤ (2n/τ²)[65^{1/4}diam(K)e^{nG(δ)}/(τδ)]^{2κ} | verified (Theorem B); constant 65^{1/4} from the blind |
+| Thm B(ii)–(iv) | K = S: (2/τ²)(2·65^{1/4}e²/τ)^{2κ}n^{1+2κ}; unions of arcs: n^{1+4κ} with e^C; uniformly perfect: (2/τ²)(2·65^{1/4}diam(K)e^M/τ)^{2κ}n^{1+2κ/β} for all n ≥ 2 | hostile-only (Cor. B1–B3, F2); explicit constants BEYOND |
+| Remark 5.4 | Middle-third Cantor set on an arc; bi-Lipschitz maps keep uniform perfectness (constant γℓ/L) | BEYOND (elementary) |
+| Remark 5.5 | Source of 2κ; if ρ ≥ c r^{1−s}Δ^s could be arranged, the exponent would be (1+s)κ | BEYOND (conditional remark) |
+| Thm C(i) | x_k ∈ 𝕋 for k ≥ 1, and (x_k)_{k≥1} is τ_a-Leja on 𝕋 | verified |
+| Thm C(ii) | Λ_n ≤ (1+Λ′_{n−1})^{1/τ_a} + Λ′_{n−1}/τ_a, via ‖Q‖_𝕋 ≤ 1+Λ′ and the Poisson bound ‖Q‖/\|Q(a)\| ≤ ‖Q‖^{1/τ_a} | verified (blind's sharper exponent; hostile checked 1+4\|a\|/(1−\|a\|²)) |
+| Thm C(iii) | Λ_n ≤ (1+τ_a⁻¹)(2c_a)^{1/τ_a}n^{(1+2κ_a)/τ_a} | verified polynomial growth; explicit constant BEYOND |
+| Remark 6.1 | (1) \|Q(a)\| ≥ n^{−C} would give exponent 1+2κ_a+C; (2) for τ ≤ ½, τ-Leja sequences of 𝔻̄ can leave 𝕋 | BEYOND (elementary) |
+| Def 7.1, Prop 7.2 | CKL_sep(τ;A,C) ⟹ Λ_n ≤ max(C,1/τ)n[diam(K)e^{nG(δ)}/(τδ)]^A; uniformly perfect ⟹ O(n^{1+A/β}) | hostile-only (Prop. 7.1, F2) |
+| Prop 7.3 | Packing q ≤ 9(D/Δ)²; equivalence with C(qD/Δ)^A up to (A,C) ↦ (3A, 9^A C) | hostile-only (Prop. 7.2, F4) |
+| Prop 7.4 | CKL_sep on lines (AN) and circles (2κ, 2·65^{κ/2}/τ²); D ≤ √3r: 2^{1+κ}τ⁻²(D/Δ)^κ | hostile-only (Prop. 7.3); constants from Prop 5.2 BEYOND |
+| Prop 7.5 | Sudler identity I_1(y) = f_α(q−1) for y_0 = 0, y_j = e^{2πi(j−1)α} | verified (Prop. 7.4 identity; empty composition for q = 1) |
+| Cor 7.6 | q = 3, golden α: I_1 = P_2(α) = 2.5183… > 2, so the AN constant fails for four complex points | BEYOND (blind's elementary remark; not hostile-checked) |
+| Lemma 7.7 | Zeckendorf count is subadditive (rewriting rules; termination by lexicographic order) | blind (Lemma Z); written termination argument BEYOND |
+| Prop 7.8 | Under (H): I_1(y) ≥ ρ^{z(q−1)}; q = F_m: ≥ ρ^{−1/2}q^{log ρ/(2 log φ)} | blind (Prop. 5.1), conditional on (H); explicit power BEYOND |
+| Remark 7.9 | (H) with ρ ≈ 1.13 from Hauke (N ≥ 22: decomposition (28)–(32), minorant (49), proof of (54), Thm 2(ii)); N ≤ 21 finite check | blind's reading; re-checked against the arXiv v1 text; computer-assisted part not re-verified |
+| Remark 7.10 | Numerics: log I_1 = 4.021, 6.247, 8.004, 8.882 at q−1 = 88, 986, 6764, 17710; ratio 0.89–0.91; Zeckendorf-optimal compositions; min P_N^{1/z(N)} = P_1 for N ≤ 10⁵ | numerical evidence (reproduced by `code/checks.py`) |
+| §8, Table 1 | Lebesgue constants of discrete Leja/τ-Leja sequences; \|Q(a)\| ∈ [0.70, 7.55]; random checks of (3.1) and of the antipodal transfer | numerical evidence (`code/`) |
+| §9 | Problems 9.1–9.5 | open |
+
+## Statements beyond the verified list (each needs a blind check by the paper audits)
+1. Lemma 2.6, as written: Steps 1–4 (Joukowski comparison g_A ≤ g_E∘T, the bound g_{[−1,1]}(w) ≤ √(2 dist(w,[−1,1])) via the ellipse
+   distance, |T(z)−T(x)| ≤ 3δ), and the extension to unions of arcs and to regularity.
+2. Lemma 2.7: the passage from Carleson–Totik's uniform Hölder continuity to G_E(δ) ≤ 2^βCδ^β for δ ≤ ½ (r_0 = 1 by boundedness; the nearest
+   point of E lies on ∂Ω).
+3. Lemma 5.1 (pole with (V1) and (V2) |y_i − p| ≥ Δ/8), in the written form: Thales reformulation, reflection so that y_+ ≠ y_q, the arc P of
+   length θ_Δ/2, the covering argument with ε = θ_Δ/8, and sin(x/8) ≥ sin(x)/8.
+4. Proposition 5.2: constants 16rD/Δ² and 32r²/Δ² in (a), the antipodal bound (b) with 2rD/(Δ√(4r²−D²)) and (2D/Δ)^κ for D ≤ √3r, and the
+   crossing at s² = 256/65 giving √65 in (c). This includes Proposition 7.4(ii), (iii) and the constant 65^{1/4} in Theorem B(i).
+5. Theorem A(ii) for finite unions of non-degenerate arcs inside an arc of angle Θ < π, with the constant (2/τ²)[2tan(Θ/2)e^C/τ]^κ,
+   C = √6/sin(θ_min/4).
+6. Theorem B(ii)–(iv), explicit constants. This includes the small-n case of (iv): δ = ½ for 2 ≤ n < 2^β.
+7. Theorem C(ii) with the exponent 1/τ_a (Poisson argument with dominated convergence, |ρζ − x|² = (1−ρ)² + ρ|ζ − x|²), and the explicit
+   constant in Theorem C(iii).
+8. Remark 6.1: (1) the effect of a bound |Q(a)| ≥ n^{−C}; (2) for τ ≤ ½, x_{2^m} = 0 continues a τ-Leja sequence of 𝔻̄.
+9. Corollary 7.6: I_1(y_0,…,y_3) = min(P_2, P_1²) = P_2(α) = 2.5183… > 2.
+10. Lemma 7.7 (rewriting rules, termination by lexicographic order of multiplicities) and Proposition 7.8's explicit lower bound
+    ρ^{−1/2}q^{log ρ/(2 log φ)} along q = F_m. This uses z(F_m − 1) = ⌊m/2⌋ and F_m ≤ φ^m.
+11. Remark 7.9: the reading of Hauke. N ≥ 22 is the standing assumption of [Ha, §3], with N < 21 checked there by explicit computation. The
+    shifted factors are ≥ min{P(−0.19), P(0.3)} ≈ 1.13, and min_N P_N = P_1. Hence P_N(α) ≥ 1.13^{z(N)} for N ≥ 22, plus the finite
+    check for N ≤ 21.
+12. Remark 5.4 (Cantor subset of an arc; bi-Lipschitz invariance with constant γℓ/L) and Remark 5.5 (conditional exponent (1+s)κ).
+13. Remark 2.5: the arithmetic 1 + 2γ* ≈ 2.261 and 1 + 4γ* ≈ 3.522 (conditional on [Po]).
+
+## References
+Sixteen items.
+- Checked against sources kept outside the repository (arXiv TeX in /tmp, and `data/src/P129/` for AN):
+  - [AN]: the quote (line 201), Theorem 2 (lines 211–218), Lemma 1 (lines 299–304), Lemma 2 (lines 309–320). §3 contains (R1), the universal
+    bound τ⁻¹(2/τ)^{q−1} and the exponential example (lines 273–296). §2 cites Carleson–Totik pp. 562–563 (line 197), and the n^{13/4}
+    remark is at lines 197–199.
+  - [Po] (arXiv:2607.01836v2, TeX and .bbl): title; Lemma 1.1 (γ_τ, q ≥ 2), Remark 1.1 (log₂(3/2)), Theorem 1.1 (lower bound with the
+    Widom factor), Theorem 1.2 (n^{1+γ_τ}); the phrase "requires significantly new ideas". Its .bbl gives the bibliographic data of [AN],
+    [BCC], [CP], [Ou], [Ch13], [TT], [To].
+  - [Ou] (arXiv:1607.02006 TeX): title; the statements of [BCC] (structure of disc Leja sequences), [CP] (O(k log k), Λ_{2^n−1} = 2^n − 1,
+    conjecture Λ_k ≤ k), [Ch13] (2k), [Ir] (π e^{3π}; title from its bibliography) and its own bound 2^{−p_0/2}k.
+  - [Ch15] (arXiv:1503.01731 TeX): title; Λ_k ≤ 3√(k(2^{σ_1(k)} − 1)) with σ_1(k) the number of ones in the binary expansion of k.
+  - [Ha] (arXiv:2111.12974v1 full text): §§2.2, 2.3, 3; (28)–(32), (49), proof of (54), Theorem 2(ii), N ≥ 22. It is cited as an arXiv
+    preprint; the published version was not checked.
+- Not inspected directly; statements taken from `NOTE.md` and `audit_hostile.md`, which checked them:
+  - [CT]: Theorem 1.7 and pp. 562–563, as read by the hostile audit.
+  - [TT]: subexponential growth on [−1,1] and on sets with piecewise C² outer boundary.
+  - [To]: Λ_n^{1/n} → 1 for Leja and τ-Leja sequences on every compact set of positive capacity.
+  - [BP], [Le], [Ra] and [Ze]: standard. [Ra] is cited by chapter and section only (§4.2 for regularity of continua).
+
+## Reproducibility (`code/`)
+Both scripts are single-threaded (numpy, mpmath) and each output file reproduces exactly on rerun.
+- `code/lebesgue_table.py` runs in about 7 s; its output is `code/lebesgue_table.txt` (Table 1). It is an adaptation of the constructor's
+  `code_A/leja_num.py` with an edited docstring; the output is identical.
+- `code/checks.py` runs in about 2 s; its output is `code/checks.txt`. It checks:
+  - λ, the crossing √65 and P_1, P_2 (Cor 7.6);
+  - the identity (3.1) and the antipodal transfer by brute force over all switching sequences (max log-error 5·10⁻¹³);
+  - the Sudler identity against a direct O(q²) evaluation of I_1 for q ≤ 119;
+  - (H) for N ≤ 21 in 50 digits and min P_N^{1/z(N)} for N ≤ 10⁵;
+  - the golden-rotation growth up to q − 1 = 17710, with optimal compositions;
+  - |Q(a)|, Λ′ and Λ_n for disc Leja sequences started at a ∈ {0.3, 0.7, 0.9}.
+
+## Status
+**Awaiting two independent paper audits.**
