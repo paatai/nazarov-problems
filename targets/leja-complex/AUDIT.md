@@ -27,5 +27,27 @@ constructor's §0/§9 overclaim "polynomial for every regular K" (it is for regu
 for τ-Leja on 𝕋, circular arcs, unions of arcs, Cantor subsets of circles, and the disc with x_0 ∈ 𝔻 ∖ {0} are new as far as we can tell (only
 subexponential results: Taylor–Totik, Andrievskii, Totik 2023); the Möbius distance identity is classical, its one-signed use for the AN ratio
 new as far as we can tell.
-Status: blind reconstruction (bc-f127e80c…) running.
+
+## Blind reconstruction, level 1 (bc-f127e80c…, `blind_reconstruction.md`), finished 2026-12-07 11:52 PT — recorded by the coordinator
+From `blind_statements.md`, `NOTE.md` §§1–3 and [AN] only, own proofs. **L1, L2, L4 VALID; L3 VALID WITH FIXES; L5 identity VALID**:
+- L1 (Lemmas 1–2): the Möbius distortion identity and a count of how often each point serves as reference give e_i ≥ 0, Σe_i = q − 1; the
+  antipodal transfer follows.
+- L2 (Theorem A, Corollary A2): pole at the antipode of y_0, then the real Key Lemma; own proof of G(δ) ≤ √(6δ/r)/sin(Θ/4) for arcs.
+- L3 (Proposition 4.1, Theorem B): false as written for q = 1 (needs q ≥ 2, as hostile F1); the pole is chosen by a Voronoi argument; constants
+  improve to (2/τ²)(32r²/Δ²)^κ and (2/τ²)(√65·D²/Δ²)^κ.
+- L4 (Theorem C): VALID, with a sharper exponent (1 + |a|)/(1 − |a|).
+- L5 (Proposition 7.4): the Sudler identity VALID (q = 1 needs the empty composition); moreover I_1 is UNBOUNDED for the golden-ratio α, proved
+  modulo one cited computer-assisted Sudler-product bound (Hauke, arXiv:2111.12974, v1; numbers not re-verified); numerically I_1 ≈ q^{0.91}.
+
+## Coordinator's conclusion (2026-12-07 11:52 PT)
+- **VERIFIED (hostile + blind):** Lemmas 1–2 (Möbius transfer); Theorem A and Corollary A2 (antipode-free subsets of circles: AN bound with the real
+  exponent κ; arcs of angle < π: Λ_n = O(n^{1+2κ}), O(n^{13/4}) for Leja); Proposition 4.1 (with q ≥ 2) and Theorem B (polynomial Λ_n, AN form with
+  exponent 2κ, for τ-Leja sequences on every regular compact subset of a circle, incl. τ-Leja on 𝕋, unions of arcs, uniformly perfect Cantor
+  subsets — with the Carleson–Totik citation); Theorem C (Leja on 𝕋 ⊂ K ⊂ closed disc with x_0 ∈ 𝔻: polynomial Λ_n); the Sudler identity of
+  Proposition 7.4. The failure of the AN-form complex Key Lemma: conditional on Hauke's computer-assisted bound (blind), numerical otherwise.
+  Hostile-only: Corollaries A1, B1–B3, Propositions 7.1–7.3 (with fixes F2–F4).
+- New as far as we can tell (hostile literature check): polynomial bounds for τ-Leja on 𝕋, circular arcs, unions of arcs, Cantor subsets of circles,
+  and the disc with x_0 ∈ 𝔻 ∖ {0}.
+- **N162: PARTIAL** — open: polynomial growth for general uniformly perfect K ⊂ ℂ (reduced to CKL_sep; next cases: two circles, analytic curves,
+  τ-Leja on the disc).
 

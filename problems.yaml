@@ -3204,8 +3204,9 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the Andrievskii–Nazarov ratio transforms under Möbius maps with a one-signed factor, so putting the pole at the antipode maps a circle to a line without loss and the real Key Lemma applies; hence the Lebesgue constants of tau-Leja sequences grow polynomially on every regular compact subset of a circle (unit circle with any tau, arcs, unions of arcs, uniformly perfect Cantor sets; O(n^{13/4}) for Leja points on arcs shorter than a semicircle), and for Leja sequences on the closed disc started at any interior point; the original form of the Key Lemma fails in the complex plane (an exact identity with Sudler products, unbounded by a cited computer-assisted estimate); open: general uniformly perfect sets, reduced to a separated complex Key Lemma'
   openness_file: catalog/openness/E2_approx_fourier.md
+  target: leja-complex
   status_refs:
   - label: V. Totik, J. Approx. Theory 287 (2023) — subexponential growth on every nonpolar compact set
     url: https://doi.org/10.1016/j.jat.2023.105863
@@ -3214,6 +3215,17 @@ problems:
   - label: C. Pouchol, arXiv preprint (2026) — universal lower bound in ℂ; improved polynomial bounds on finite unions of intervals
     url: https://arxiv.org/abs/2607.01836
     locator: Thms 1.1–1.2
+  progress: partial
+  result: partial
+  short_title: Polynomial Lebesgue constants of Leja points on circles and discs
+  keywords:
+  - Leja points
+  - Lebesgue constants
+  - Lagrange interpolation
+  - Moebius transformations
+  - potential theory
+  - Green function
+  - Sudler products
 - id: N163
   slug: schwartz-convergent-interpolation-formula-for-su
   title: Schwartz-convergent interpolation formula for supercritical pairs

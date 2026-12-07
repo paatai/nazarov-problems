@@ -1,4 +1,4 @@
-STATUS: DONE (blind reconstructor, level 1; 2026-12-07 19:20–19:55 UTC). L1 VALID; L2 VALID; L3 VALID WITH FIXES (q ≥ 2; better
+STATUS: DONE (blind reconstructor, level 1; 2026-12-07, started 19:20 UTC, final save 19:52 UTC). L1 VALID; L2 VALID; L3 VALID WITH FIXES (q ≥ 2; better
 constants); L4 VALID (better exponent); L5 identity VALID, and I_1 is UNBOUNDED for the golden ratio (proved modulo a cited
 computer-assisted Sudler-product estimate; numerically ≈ q^{0.91}).
 
@@ -350,10 +350,13 @@ at least of order q^{log ρ_H/(2 log φ)} ≈ q^{0.13}. The configuration has D/
 I_1 ≤ ∏_iP_{F_{m_i}}(α) ≤ (sup_mP_{F_m}(α))^{z(q−1)}. Here sup_m P_{F_m} < ∞ because P_{F_m}(φ) → 2.407 (Mestel–Verschueren,
 quoted as GKN Thm 2.1), so the growth is at most polynomial in q.
 
-**Numerics (evidence only; `code_blind/test_L5.py`, `test_L5_digits.py`).** Fractional parts are computed exactly mod 2^64, and the
+**Numerics (evidence only; `code_blind/test_L5.py`, `test_L5_digits.py`, `test_L5_factors.py`).** Fractional parts are computed exactly mod 2^64, and the
 composition DP is exact.
 - Identity vs the exact I_1 DP: agreement 1e−11 for q ≤ 299.
 - min_{ℓ≤3·10^5}P_ℓ = P_1 = 1.86406, and min_{ℓ≤3·10^5}P_ℓ^{1/z(ℓ)} = P_1, so (H) holds numerically with ρ = 1.864 in that range.
+- Hauke's block structure, checked directly (`test_L5_factors.py`): split P_N into consecutive blocks of the Zeckendorf digit
+  lengths, top digit first. Over all N ≤ 3·10^5 (about 3·10^5 non-top blocks), every non-top block factor is ≥ 1.351, and every
+  top block is ≥ P_1 = 1.864. This is consistent with the cited uniform minorant ≈ 1.13.
 - Up to N = 1.5·10^5 the optimal composition of F_m − 1 is exactly its set of Zeckendorf digits, so
   f(F_m − 1) = ∏P_{F_{m−1−2i}} ≈ 2.407^{m/2}. The ratio log f(F_m−1)/log F_m lies in [0.90, 0.91] for 10 ≤ m ≤ 25 and tends to
   log 2.407/(2 log φ) ≈ 0.913. For example f(F_25 − 1) = f(121392) ≈ 41735, with 12 parts.

@@ -25,7 +25,9 @@
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} V.~Andrievskii, F.~Nazarov, \emph{A simple upper bound for Lebesgue constants associated with Leja points on the real line}, J.\ Approx.\ Theory \textbf{275} (2022), Art.~105699; arXiv:2111.04607, DOI 10.1016/j.jat.2022.105699 \cite{AN}. Location: \S2 ``Main results'', paragraph after Theorem~1, p.~5 of the arXiv version.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: polynomial Lebesgue constants for Leja and
+$\tau$-Leja points on every regular compact subset of a circle and on the disc with any interior starting point --- see the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -57,7 +59,32 @@ Extend these bounds to compact sets $K\subset\C$: for Leja and $\tau$-quasi Leja
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial
+
+\begin{quote}
+\textbf{M\"obius transfer.} The ratio $I_\tau(y_0,\dots,y_q)$ of \cite{AN} changes under a M\"obius map $\varphi$ by the factor
+$\prod_{i\ge1}(|\varphi'(y_0)|/|\varphi'(y_i)|)^{e_i/2}$ with integers $e_i\ge0$, $\sum e_i=q-1$. For points on a circle, putting the pole at the antipode
+of $y_0$ maps the circle to a line and the factor is at most $1$, so the real Key Lemma of \cite{AN} applies without loss.
+
+\textbf{Circles.} For every regular compact $K$ contained in a circle and every $\tau$-Leja sequence in $K$,
+$\Lambda_n\le C_\tau\,n\,[\operatorname{diam}K\,e^{nG(\delta)}/(\tau\delta)]^{2\kappa}$ for all $\delta>0$, with the exponent $\kappa=\kappa_{AN}(\tau)$ of
+\cite{AN}; if $K$ contains no pair of antipodal points the exponent is $\kappa$. Consequently the Lebesgue constants grow polynomially for
+$\tau$-Leja sequences on the unit circle (any $\tau\in(0,1]$), on arcs, finite unions of arcs and uniformly perfect Cantor subsets of circles; for
+Leja points on an arc shorter than a semicircle, $\Lambda_n=O(n^{13/4})$.
+
+\textbf{Discs.} For a Leja sequence on the closed unit disc (or an annulus, or the circle with finitely many interior points added) started at any
+point $x_0=a$ of the open disc, $\Lambda_n=O(n^{A(a)})$.
+
+\textbf{The obstruction.} The Key Lemma of \cite{AN} in its original form (without mutual separation of the points) fails in $\mathbb C$: for
+$y_0=0$ and points $e^{2\pi i(j-1)\alpha}$ on the unit circle, $I_1$ is a minimum of products of Sudler products, and it is unbounded for the golden
+ratio $\alpha$ (by a cited computer-assisted estimate; numerically $I_1\approx q^{0.9}$).
+
+\noindent\emph{Still open:} polynomial growth for general uniformly perfect $K\subset\mathbb C$; it would follow from a Key Lemma for mutually separated
+points, which is proved here only on lines and circles (next cases: two circles, analytic curves, $\tau$-Leja points on the disc).
+\end{quote}
+
+Audit record: \texttt{targets/leja-complex/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/leja-complex/}).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

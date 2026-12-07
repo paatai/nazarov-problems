@@ -571,7 +571,120 @@ The zeros of $F_w$ are fixed points of the rational map $g_w\circ g_w$ of degree
 
 \section{Small numbers of points}\label{sec:small}
 
+\subsection{Symmetries}
+The following two lemmas are used for explicit configurations.
+
+\begin{lemma}\label{lem:sym}
+Let $g$ be an isometry of $S^2$ with $g(A)=A$ as a set.
+\begin{enumerate}
+\item[(a)] $U_A\circ g=U_A$, and $g$ maps gradient curves onto gradient curves, critical points onto critical points of the same kind, and separatrices onto separatrices.
+\item[(b)] If $g\ne\mathrm{id}$ is a rotation fixing a point $x\notin A$, then $x$ is a critical point of $U_A$. If moreover the angle of $g$ is not $\pi$, then the Hessian of $U_A$ at $x$ is $-\frac N4\mathrm{Id}$, so $x$ is a nondegenerate local maximum.
+\item[(c)] If $g$ is the reflection in a plane through $0$ and $C$ is the great circle in that plane, then $X_A$ is tangent to $C$ on $C\setminus A$. Every open arc of $C$ that contains no critical point and no point of $A$ is a single gradient curve, each component of $S^2\setminus C$ is invariant under the flow, and at a critical point $x\in C$ the tangent line of $C$ is an eigenline of the Hessian.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $|gx-a_i|=|x-g^{-1}a_i|$ and $g^{-1}$ permutes $A$; hence $dg_x\nabla_SU_A(x)=\nabla_SU_A(gx)$. (b) The differential $dg_x$ is a rotation of $T_xS^2$ by a nonzero angle, so it fixes no nonzero vector, while it fixes $\nabla_SU_A(x)$. The Hessian commutes with $dg_x$; if the angle is not $\pi$, this forces the Hessian to be scalar, and its trace is $-N/2$ by Lemma~\ref{lem:formulas}(c). (c) For $x\in C\setminus A$, $dg_x$ is the reflection of $T_xS^2$ in the tangent line of $C$, and it fixes $\nabla_SU_A(x)$, which therefore is tangent to $C$. On an open arc of $C$ without zeros of $X_A$, the restriction of $X_A$ defines a one-dimensional flow whose orbits are gradient curves, so the arc is one gradient curve. A gradient curve that meets $C$ is contained in $C$, so the components of $S^2\setminus C$ are invariant. At a critical point $x\in C$ the Hessian commutes with the reflection $dg_x$.
+\end{proof}
+
+\begin{lemma}\label{lem:arc}
+Let $C$ be as in Lemma~\ref{lem:sym}(c), and let $\alpha\subset C$ be an open arc that contains no point of $A$ and exactly one critical point $s$, which is a nondegenerate saddle. Let $\alpha_1,\alpha_2$ be the components of $\alpha\setminus\{s\}$.
+\begin{enumerate}
+\item[(i)] If both endpoints of $\alpha$ belong to $A$, then $\alpha_1$ and $\alpha_2$ are the descending separatrices of $s$, and they end at these endpoints.
+\item[(ii)] If both endpoints of $\alpha$ are local maxima, then $\alpha_1$ and $\alpha_2$ are the ascending separatrices of $s$, and they start at these endpoints.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:sym}(c) each $\alpha_k$ is a single gradient curve, along which $U_A$ is strictly monotone. In case (i), $U_A\to-\infty$ at the endpoint of $\alpha_k$ in $A$, so $U_A$ decreases from $s$ towards that endpoint; thus $\alpha_k$ converges to $s$ as $t\to-\infty$, so it is a descending separatrix of $s$, and it reaches the endpoint. In case (ii), $U_A<U_A(m)$ near the endpoint $m$ of $\alpha_k$, a strict local maximum, so $U_A$ increases from $s$ towards $m$; thus $\alpha_k$ converges to $s$ as $t\to+\infty$ and to $m$ as $t\to-\infty$. In both cases $\alpha_1\ne\alpha_2$, and $s$ has exactly two separatrices of each kind.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:small}}
+
+\emph{(a)} Let $N=1$ and rotate so that $a_1=0$. By Lemma~\ref{lem:formulas}(a), $2\partial_zU_A=\frac1z-\frac{\bar z}{1+|z|^2}=\frac{1}{z(1+|z|^2)}\ne0$ on $\C\setminus\{0\}$, and in the chart $w=1/z$ we have $U_A=-\frac12\log(1+|w|^2)+C$, which has a nondegenerate maximum at $w=0$. So the only critical point is the antipode of $a_1$, a nondegenerate maximum; there is no saddle, $A$ is Morse--Smale, and $K_A$ is a single vertex.
+
+\emph{(b)} Let $N=2$. Rotate so that the midpoint of a shortest great-circle arc from $a_1$ to $a_2$ is $0$ and the arc lies in $\Rhat$. Then $A=\{r,-r\}$ with $0<r\le1$, and $r=1$ exactly when the points are antipodal. Here $p=z^2-r^2$ and $R(z)=2z/(2z^2-2r^2-2z^2)=-z/r^2$. If $r=1$, every point of the imaginary axis satisfies $\bar z=R(z)$, so the critical points are not isolated and $A$ is not Morse--Smale. Let $0<r<1$. Writing $z=x+iy$, the equation $\bar z=-z/r^2$ gives $x(1+r^{-2})=0$ and $y(r^{-2}-1)=0$, so $z=0$ is the only finite critical point, and $|R'(0)|=r^{-2}>1$: a nondegenerate saddle. Since $\sum_ia_i=0$, the point $\infty$ is critical (Lemma~\ref{lem:fixed}(c)); in the chart $w=\xi+i\eta=1/z$,
+\[
+U_A=\log|1-r^2w^2|-\log(1+|w|^2)+C=-(1+r^2)\xi^2-(1-r^2)\eta^2+O(|w|^4)+C,
+\]
+a nondegenerate maximum. With one saddle there is no saddle connection, so $A$ is Morse--Smale with $M=S=1$, and $K_A$ is one vertex with one edge, which is a loop. (In fact $K_A$ is the imaginary great circle, by Lemma~\ref{lem:arc}(ii) applied to the mirror circle $i\Rhat$ of $z\mapsto-\bar z$.) By Proposition~\ref{prop:realise}, $\cT_2$ consists of this type.
+
+\emph{(c), the family.} Let $N=3$ and $A_t=\{t,-t,\infty\}$ with $t>0$, so that $p=z^2-t^2$, $Np-zp'=z^2-3t^2$ and
+\[
+R(z)=\frac{2z}{z^2-3t^2},\qquad R'(z)=-\frac{2z^2+6t^2}{(z^2-3t^2)^2}.
+\]
+Since $\infty\in A_t$, the critical points are the solutions in $\C$ of $\bar z(z^2-3t^2)=2z$. Besides $z=0$, multiplying by $z$ and writing $z=\rho e^{i\phi}$ gives $(\rho^2-2)e^{2i\phi}=3t^2$, so either $e^{2i\phi}=1$ and $z=\pm x_0$ with $x_0=\sqrt{2+3t^2}$, or $e^{2i\phi}=-1$ and $z=\pm iy_0$ with $y_0=\sqrt{2-3t^2}$, which requires $t^2<2/3$. Moreover $|R'(0)|=\frac{2}{3t^2}$, $|R'(\pm x_0)|=1+3t^2$ and $|R'(\pm iy_0)|=|1-3t^2|$. By Lemma~\ref{lem:hess}:
+\begin{itemize}
+\item if $0<t^2<2/3$, the critical points are the maxima $\pm iy_0$ and the saddles $0,\pm x_0$, all nondegenerate, so $M=2$, $S=3$ and $M+S=5=5N-10$;
+\item if $t^2>2/3$, they are the maximum $0$ and the saddles $\pm x_0$, all nondegenerate.
+\end{itemize}
+The configuration is invariant under $z\mapsto\bar z$ and $z\mapsto-\bar z$, whose mirror circles are $\Rhat$ and $i\Rhat$. The saddles $\pm x_0$ lie on the arcs $(t,+\infty)$ and $(-\infty,-t)$ of $\Rhat$, whose endpoints belong to $A_t$ and which contain no other critical point; when $t^2<2/3$, the saddle $0$ is the only critical point on the arc $(-t,t)$. By Lemma~\ref{lem:arc}(i) all descending separatrices end at points of $A_t$, so there is no saddle connection and $A_t$ is Morse--Smale.
+
+If $t^2>2/3$, then $M=1$ and $S=2$, and $K_{A_t}$ is one vertex with two loops. The only rotation system of two loops at one vertex with three faces is the one in which the two ends of each loop are adjacent; so $K_{A_t}$ is the figure-eight.
+
+If $t^2<2/3$, the ascending separatrices of $0$ are the arcs $(0,iy_0)$ and $(-iy_0,0)$ of $i\Rhat$, by Lemma~\ref{lem:arc}(ii), since these arcs contain no other critical point. The ascending separatrices of $x_0$ cross $\Rhat$ transversally at $x_0$ (Lemma~\ref{lem:limits}(c)), so one of them enters the upper half-plane and the other the lower one. These half-planes are invariant (Lemma~\ref{lem:sym}(c)) and contain the maxima $iy_0$ and $-iy_0$, respectively, so by (M2) the separatrices start at $iy_0$ and at $-iy_0$. The same holds for $-x_0$. Hence $K_{A_t}$ has two vertices $\pm iy_0$ joined by three edges: it is the theta graph. By Proposition~\ref{prop:realise}, both types belong to $\cT_3$.
+
+\emph{(c), the six maps.} Let $A$ be a Morse--Smale configuration of three points. By Theorem~\ref{thm:crit}(c) and Theorem~\ref{thm:structure}(a),(b), $K_A$ is a connected multigraph embedded in $S^2$ with $M\le2$ vertices, $S=M+1$ edges and three faces, each a disc; so it is determined by its rotation system. If $M=1$, it is the figure-eight, as above. If $M=2$, with vertices $u,v$, then the edges joining $u$ to $v$ number $k\in\{1,2,3\}$, and the remaining $3-k$ edges are loops:
+\begin{itemize}
+\item $k=3$: the theta graph; of the two rotation systems, only one has three faces.
+\item $k=2$ with a loop at $u$: in a rotation system with three faces the two ends of the loop are adjacent at $u$, and all such rotation systems are equivalent; this is the digon with a loop.
+\item $k=1$ with one loop at each vertex: the rotation systems are all equivalent; this is the dumbbell.
+\item $k=1$ with two loops at $u$: the ends of each loop are adjacent at $u$, and the end of the edge $uv$ lies either between the two loops or between the two ends of one loop; these give maps (5) and (6) of Figure~\ref{fig:six}, which are distinct since their faces are bounded by closed walks of lengths $1,1,4$ and $1,2,3$, respectively.
+\end{itemize}
+This gives the six maps of Figure~\ref{fig:six}. In map (3) the two edges joining $u$ and $v$ form an edge cut and neither is an isthmus, so by Theorem~\ref{thm:structure}(d) the zero graph has a pair of parallel edges; maps (4)--(6) have an isthmus, hence a loop saddle. \qed
+
 \section{Families}\label{sec:families}
+
+We prove Theorem~\ref{thm:families} and the remaining part of Theorem~\ref{thm:crit}(d). Throughout, $\omega_n=e^{2\pi i/n}$. We use that a local maximum $m$ is a hyperbolic source of $Y_A$ whose linear part is symmetric and positive definite in a conformal chart centred at $m$ (Lemma~\ref{lem:Y}(b)); hence $\frac{d}{dt}|z|^2>0$ along $Y_A$ for small $z\ne0$, and every ascending separatrix starting at $m$ crosses each small circle centred at $m$ exactly once.
+
+\subsection{Dipoles}
+Let $N\ge3$, $r>0$ and $A=\{r\omega_N^k:0\le k<N\}$. Then $p=z^N-r^N$, $Np-zp'=-Nr^N$ and $R(z)=-z^{N-1}/r^N$. The equation $\bar z=R(z)$ has the solution $z=0$, with $R'(0)=0$, and, for $z=\rho e^{i\phi}\ne0$, it reads $\rho^{N-2}=r^N$ and $e^{iN\phi}=-1$; this gives $N$ points $s_k=\rho_*e^{i\pi(2k+1)/N}$, $\rho_*=r^{N/(N-2)}$, with $|R'(s_k)|=(N-1)\rho_*^{N-2}r^{-N}=N-1>1$. Since $\sum_ia_i=0$, $\infty$ is also critical; the rotation $z\mapsto1/z$ maps $A$ to the configuration of the same form with $r$ replaced by $1/r$ and $\infty$ to $0$, so $\infty$ is a nondegenerate maximum as well. Thus the critical points are the maxima $0,\infty$ and the saddles $s_0,\dots,s_{N-1}$, all nondegenerate (Lemma~\ref{lem:hess}).
+
+The reflection $z\mapsto\omega_N^{2k+1}\bar z$ preserves $A$, and its mirror circle contains the half-meridian $L_k$ from $0$ to $\infty$ through $s_k$. The open arcs $(0,s_k)$ and $(s_k,\infty)$ of $L_k$ contain no critical point, so by Lemma~\ref{lem:arc}(ii) they are the ascending separatrices of $s_k$, and $\overline{e_{s_k}}=L_k$. The open sector between $L_{k-1}$ and $L_k$ is bounded by invariant curves, so it is invariant, and it contains exactly one point of $A$, namely $r\omega_N^k$. A descending separatrix of $s_k$ enters one of the two sectors adjacent to $L_k$ (it crosses $L_k$ transversally) and stays there. It cannot converge to a saddle, since the ascending separatrices of all saddles lie on the half-meridians; so by Lemma~\ref{lem:limits}(b) it reaches the point of $A$ in its sector. Hence $A$ is Morse--Smale, $K_A=L_0\cup\dots\cup L_{N-1}$ is the dipole $D_N$, and $G_A$ is the cycle $a_0a_1\cdots a_{N-1}a_0$ with $a_k=r\omega_N^k$. This proves Theorem~\ref{thm:families}(a).
+
+\subsection{Platonic configurations}
+For a critical point $x_0$ and a unit tangent vector $v$ at $x_0$, differentiating $U_A$ twice along the great circle $x_0\cos t+v\sin t$ gives
+\begin{equation}\label{eq:platonic}
+\Hess U_A(x_0)(v,v)=\sum_{i=1}^N\Big(\frac{u_i}{2(1-u_i)}-\frac{w_i^2}{2(1-u_i)^2}\Big),\qquad u_i=x_0\cdot a_i,\quad w_i=v\cdot a_i,
+\end{equation}
+since $\log|x-a_i|=\frac12\log(2-2x\cdot a_i)$. (Summing over an orthonormal basis of $T_{x_0}S^2$ and using $\sum_v w_i^2=1-u_i^2$ gives the trace $-N/2$.)
+
+Let $A$ be the set of vertices of a regular tetrahedron, octahedron or icosahedron inscribed in $S^2$, so $N=4,6,12$. The polyhedron has $2N-4$ faces and $3N-6$ edges. Let $\Gamma$ be its symmetry group.
+\begin{itemize}
+\item The centre $c$ of a face (projected to $S^2$) is fixed by a rotation of order $3$ in $\Gamma$, so by Lemma~\ref{lem:sym}(b) it is a nondegenerate local maximum with Hessian $-\frac N4\mathrm{Id}$.
+\item The midpoint $x_0$ of an edge (projected to $S^2$) is fixed by a rotation of order $2$ in $\Gamma$, so it is critical. The plane through the edge and the centre, and the plane bisecting the edge perpendicularly, are mirror planes of $\Gamma$, so by Lemma~\ref{lem:sym}(c) the unit vectors $v_\parallel$ along the edge and $v_\perp$ across it are eigenvectors of the Hessian. Formula~\eqref{eq:platonic} gives the eigenvalues
+\[
+\text{tetrahedron: } -1-\sqrt3,\ \sqrt3-1;\qquad \text{octahedron: } -4,\ 1;\qquad \text{icosahedron: } -3-\tfrac{11}{5}\sqrt5,\ -3+\tfrac{11}{5}\sqrt5 .
+\]
+For example, for the tetrahedron with vertices $(\pm1,\pm1,\pm1)/\sqrt3$ with an even number of minus signs, $x_0=e_1$, $v_\parallel=(0,1,1)/\sqrt2$ and $v_\perp=(0,1,-1)/\sqrt2$, we have $u_i=\pm1/\sqrt3$ and $w_i\in\{0,\pm2/\sqrt6\}$, and the two sums are $1-(2+\sqrt3)$ and $1-(2-\sqrt3)$. In each case the eigenvalues have opposite signs, so $x_0$ is a nondegenerate saddle, and the negative eigenvalue belongs to $v_\parallel$.
+\end{itemize}
+This gives $(2N-4)+(3N-6)=5N-10$ nondegenerate critical points, so by Lemma~\ref{lem:total} there are no other critical points; in particular $M=2N-4$, $S=3N-6$ and $M+S=5N-10$, which proves Theorem~\ref{thm:crit}(d) for $N=4,6,12$.
+
+Let $x_0$ be the midpoint of the edge from $a_i$ to $a_j$. The open edge arc from $a_i$ to $a_j$ lies on a mirror circle and contains no critical point other than $x_0$, so by Lemma~\ref{lem:arc}(i) the descending separatrices of $x_0$ are the two half-edges, ending at $a_i$ and $a_j$. Hence there is no saddle connection and $A$ is Morse--Smale, and $G_A$ is the $1$-skeleton of the polyhedron (projected to $S^2$). The perpendicular bisector circle of the edge is a mirror circle containing the centres $c,c'$ of the two faces adjacent to the edge, and the open arcs from $x_0$ to $c$ and to $c'$ lie inside these faces and contain no critical point. By Lemma~\ref{lem:arc}(ii) they are the ascending separatrices of $x_0$. Hence $K_A$ is the radial projection of the $1$-skeleton of the dual polyhedron: the tetrahedron, the cube and the dodecahedron, respectively. This proves Theorem~\ref{thm:families}(b).
+
+\subsection{Petals}
+Let $N\ge3$, $m=N-1$, $r>0$ and $A=\{\infty\}\cup\{r\omega_m^k:0\le k<m\}$, and assume
+\begin{equation}\label{eq:petal}
+Nr^m>2(m-2)^{(m-2)/2},
+\end{equation}
+where the right-hand side is read as $2$ for $m=2$. Then $p=z^m-r^m$, $Np-zp'=z^m-Nr^m$ and $R(z)=mz^{m-1}/(z^m-Nr^m)$. The point $z=0$ is critical; $|R'(0)|=0$ if $m\ge3$ and $|R'(0)|=\frac{2}{3r^2}<1$ if $m=2$, by~\eqref{eq:petal}, so $0$ is a nondegenerate maximum. For $z=\rho e^{i\phi}\ne0$, multiplying $\bar z(z^m-Nr^m)=mz^{m-1}$ by $z$ gives $z^m(\rho^2-m)=Nr^m\rho^2$, that is,
+\[
+e^{im\phi}\rho^{m-2}(\rho^2-m)=Nr^m .
+\]
+So $e^{im\phi}=\pm1$. If $e^{im\phi}=1$, then $\rho^{m-2}(\rho^2-m)=Nr^m$; the left side is negative for $\rho<\sqrt m$ and increases from $0$ to $\infty$ on $(\sqrt m,\infty)$, so there is exactly one root $\rho_0>\sqrt m$, and $\rho_0>r$ because $r^{m-2}(r^2-m)<r^m<Nr^m$. If $e^{im\phi}=-1$, then $\rho^{m-2}(m-\rho^2)=Nr^m$, but $\max_{0<\rho<\sqrt m}\rho^{m-2}(m-\rho^2)=2(m-2)^{(m-2)/2}$ for $m\ge3$ (attained at $\rho^2=m-2$), and $2-\rho^2<2$ for $m=2$, so there is no root by~\eqref{eq:petal}. At $s_k=\rho_0\omega_m^k$, using $z^m-Nr^m=mz^m/\rho^2$, one computes $R'(s_k)=s_k^{-2}\rho_0^2(m-1-\rho_0^2)$, so $|R'(s_k)|=\rho_0^2-m+1>1$. Thus the critical points are the maximum $0$ and the saddles $s_0,\dots,s_{m-1}$, all nondegenerate.
+
+The reflections $z\mapsto\omega_m^{2k}\bar z$ and $z\mapsto\omega_m^{2k+1}\bar z$ preserve $A$; their mirror circles contain the rays $\{\rho\omega_m^k\}$ and $\{\rho e^{i\pi(2k+1)/m}\}$, $\rho\ge0$, which we call the zero rays and the bisecting rays. On the zero ray through $r\omega_m^k$ the points $0,r\omega_m^k,s_k,\infty$ appear in this order, and the open arc from $r\omega_m^k$ to $\infty$ contains no critical point other than $s_k$. By Lemma~\ref{lem:arc}(i) the descending separatrices of $s_k$ end at $r\omega_m^k$ and at $\infty$, so $A$ is Morse--Smale, and $G_A$ is the star with centre $\infty$ and edges along the zero rays. As $M=1$, all ascending separatrices start at $0$ and $K_A$ is a bouquet of $m$ loops at $0$.
+
+The zero rays and the bisecting rays cut $\Chat$ into $2m$ open sectors of angle $\pi/m$, which are invariant by Lemma~\ref{lem:sym}(c). The ascending separatrices of $s_k$ cross the zero ray through $s_k$ transversally, so they lie in the two sectors adjacent to it, one in each, and they cross a small circle centred at $0$ inside these two sectors. Hence, in the cyclic order at $0$, the two ends of each loop are adjacent. Moreover the loop $C_k=\overline{e_{s_k}}$ meets the zero ray through $s_k$ only at $0$ and $s_k$; by (P1) applied at $s_k$, the segments $(0,s_k)$ and $(s_k,\infty]$ of this ray lie in different components of $S^2\setminus C_k$. For $j\ne k$ the half-open ray $(0,\infty]$ through $r\omega_m^j$ is connected, contains $\infty$ and does not meet $C_k$, which lies in the closure of the two sectors adjacent to the ray of $s_k$ and does not contain $\infty$. So the component of $S^2\setminus C_k$ not containing $\infty$ contains exactly one point of $A$, namely $r\omega_m^k$, and $K_A$ is the bouquet of $N-1$ petals. This proves Theorem~\ref{thm:families}(c). For $m=2$ the configuration is $A_t$ of Section~\ref{sec:small} with $t=r$, and~\eqref{eq:petal} is $t^2>2/3$.
+
+\subsection{Nested bouquets}
+Let $N\ge3$, let $b_1<\dots<b_N$ be real numbers with $\sum_ib_i\ne0$, and let $A_\eps=\{\eps b_1,\dots,\eps b_N\}$ for $\eps>0$. Write $p_b(w)=\prod_i(w-b_i)$ and $R_b$ for the corresponding map. By Rolle's theorem $p_b'$ has $N-1$ simple real zeros $w_k\in(b_k,b_{k+1})$, and $R_b(w_k)=0\ne R_b'(w_k)=p_b''(w_k)/(Np_b(w_k))$. The zeros of $R_b$ in $\Chat$ are exactly the $w_k$, since $R_b(\infty)=-N/\sum_ib_i\ne0$.
+
+\emph{Critical points.} Since $p_{A_\eps}(z)=\eps^Np_b(z/\eps)$, we have $R_{A_\eps}(z)=\eps^{-1}R_b(z/\eps)$, so $z=\eps w\in\C\setminus A_\eps$ is critical if and only if $R_b(w)=\eps^2\bar w$. Fix $\delta>0$ and small disjoint discs $D(w_k,\varrho)$. There is $c_0>0$ with $|R_b|\ge c_0$ on $\Chat\setminus\bigcup_kD(w_k,\varrho)$; for $|z|\le\delta$ we have $|\eps^2\bar w|\le\eps\delta<c_0$ if $\eps$ is small, so all critical points with $|z|\le\delta$ have $w\in\bigcup_kD(w_k,\varrho)$. On $\overline{D(w_k,\varrho)}$ the map $w\mapsto R_b(w)-\eps^2\bar w$ is a $C^1$-small perturbation of $R_b$, which is a diffeomorphism there if $\varrho$ is small; so it has exactly one zero in $D(w_k,\varrho)$. This zero is real, because $w\mapsto\bar w$ maps zeros to zeros and $D(w_k,\varrho)$ is symmetric. So there is exactly one critical point $s_k$ in $\eps D(w_k,\varrho)$, it lies in $(\eps b_k,\eps b_{k+1})$, and $|R_{A_\eps}'(s_k)|=\eps^{-2}|R_b'(s_k/\eps)|>1$, so it is a nondegenerate saddle. On the annulus $\delta\le|z|\le1/\delta$, $U_{A_\eps}-C(A_\eps)\to N\log|z|-\frac N2\log(1+|z|^2)$ in $C^1$ as $\eps\to0$, and the gradient of the limit does not vanish, since $2\partial_z$ of it equals $N/(z(1+|z|^2))$; so there are no critical points there. In the chart $w=1/z$ on $|w|\le\delta$, by the formula in the proof of Lemma~\ref{lem:fixed}(c), $U_{A_\eps}-C=\sum_i\log|1-\eps b_iw|-\frac N2\log(1+|w|^2)\to-\frac N2\log(1+|w|^2)$ in $C^2$. The limit has a nondegenerate maximum at $0$ and no other critical point in $|w|\le\delta$, and it is strictly concave there for small $\delta$; so for small $\eps$ there is exactly one critical point in $|w|\le\delta$, a nondegenerate maximum $m_\eps$, which is real by symmetry and uniqueness. In total, for small $\eps$, $U_{A_\eps}$ has the saddles $s_1<\dots<s_{N-1}$ and one maximum $m_\eps\in\Rhat$, all nondegenerate.
+
+\emph{The skeleton.} The circle $\Rhat$ is the mirror circle of $z\mapsto\bar z$. The open arc $(\eps b_k,\eps b_{k+1})$ contains no critical point other than $s_k$, so by Lemma~\ref{lem:arc}(i) the descending separatrices of $s_k$ end at $\eps b_k$ and $\eps b_{k+1}$. Hence $A_\eps$ is Morse--Smale and $G_{A_\eps}$ is the path $\eps b_1\,\eps b_2\cdots\eps b_N$. As $M=1$, $K_{A_\eps}$ is a bouquet of $N-1$ loops $C_k=\overline{e_{s_k}}$ at $m=m_\eps$. The ascending separatrices of $s_k$ cross $\Rhat$ transversally; let $\gamma_k$ be the one in the upper half-plane $H_+$, together with its endpoints $m$ and $s_k$. The other one is the complex conjugate of $\gamma_k$, by Lemma~\ref{lem:sym}(a).
+
+Let $\Delta$ be a small closed disc centred at $m$ such that each $\gamma_k$ crosses $\partial\Delta$ exactly once, at a point $c_k$, and $\partial\Delta$ meets $\Rhat$ at two points $\ell$ and $\varrho'$, where $\ell$ lies on the side of $m$ from which $\eps b_1$ is reached without passing the other points of $A_\eps$. For each $k$, the multigraph $\Theta_k=\Rhat\cup\gamma_k$ has two vertices $m,s_k$ and three edges, so it has three faces by (P3): the lower half-plane and two faces $P_k^L,P_k^R$ in $H_+$, where the boundary of $P_k^L$ consists of $\gamma_k$ and the arc of $\Rhat$ from $s_k$ to $m$ through $\eps b_1$, and that of $P_k^R$ of $\gamma_k$ and the arc through $\eps b_N$. For $j>k$, $\gamma_j\setminus\{m\}$ is connected, disjoint from $\Theta_k$ except at $s_j$, and $s_j$ lies on the second arc, so $\gamma_j\setminus\{m,s_j\}\subset P_k^R$; similarly $\gamma_j\setminus\{m,s_j\}\subset P_k^L$ for $j<k$. The open arc of $\partial\Delta\cap H_+$ from $\ell$ to $c_k$ is connected, disjoint from $\Theta_k$ and adjacent to $\ell$, so it lies in $P_k^L$; the arc from $c_k$ to $\varrho'$ lies in $P_k^R$. Hence $c_1,\dots,c_{N-1}$ appear in this order on $\partial\Delta\cap H_+$ from $\ell$ to $\varrho'$, and by symmetry $\bar c_1,\dots,\bar c_{N-1}$ appear in this order on the lower arc from $\ell$ to $\varrho'$. So the cyclic order at $m$ is $c_1,\dots,c_{N-1},\bar c_{N-1},\dots,\bar c_1$, and the ends $c_k,\bar c_k$ of $C_k$ are separated, on the side of $\ell$, exactly by the ends of $C_1,\dots,C_{k-1}$. This is the nested bouquet, which proves Theorem~\ref{thm:families}(d).
 
 \section{Numerical evidence}\label{sec:numerics}
 
