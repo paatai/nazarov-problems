@@ -22,7 +22,7 @@ small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16),
 
 ## Papers in progress
 - green-potential (N006): writer running (bc-99db6c37…).
-- respectable-interior (N152): paper written (16 pp.); paper audits 1, 2 running (bc-c7298059…, bc-b9e02b9d…).
+- respectable-interior (N152): paper written (16 pp.); paper audit 2: PASS WITH MINOR REVISIONS (22:59 PT); paper audit 1 running (bc-c7298059…).
 - turan-small-sets (N234): paper written (22 pp.); paper audits 1, 2 running (bc-1120e03a…, bc-d62651f3…).
 - polygon-lebesgue (N135, N136): paper written (20 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (22:48, 22:39 PT; all beyond-the-list statements blind-checked VALID); reviser running (bc-71799e2d…).
 - skeleton-topology (N068): paper written (25 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (22:44, 22:38 PT); reviser running (bc-b126c98b…).
