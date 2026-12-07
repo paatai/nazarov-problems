@@ -1,4 +1,4 @@
-**Status: IN PROGRESS (started 2026-12-07 16:55 UTC; last saved 17:50 UTC). Duty 1 done; duty 4 done; duties 2, 3, 5 in progress. Nothing below is final.**
+**Status: IN PROGRESS (last saved 2026-12-07 17:20 UTC by the system clock, which was reset during the session; earlier stamps used the old clock). Duties 1, 4, 5 done; duty 2 partly done; duty 3 in progress. Nothing below is final.**
 
 # Paper audit 2 — paper/convex-body-domination
 
@@ -115,3 +115,45 @@ and §6 use only the verified constants n/8.54, 0.049n, √n/8.2, 0.051√n.
   (1989) ✓; LoN Math. Z. 301 (2022) no. 1, 1107–1141 — Crossref/zbMATH/OpenAlex/Springer RIS give the article pagination
   1–35, the TU Delft copy of the final published version gives 1107–1141 (35 pages), so the paper's entry is correct; Ler16 ✓;
   Joh48 standard ✓.
+
+## Duty 2. The verified core as written (interim)
+
+- **Fixes of the hostile audit.** F1 applied: no sharpness claim for the factor n of Proposition 1.5(2); Remark 3.2 claims only
+  that the factor of Lemma 3.1 cannot be below √m, and §6.2(4) says the best factor is unknown. F2 applied: no Theorem 4.1, no
+  (H6), no conditional n log n bound for "general T" anywhere (search for `H6`, `conditional`, `randomi`: no hits); the
+  Lorist–Nieraeth attribution is correct. F3 applied: Remark 6.3 states hypothesis (iii) of [NPTV, Lemma 3.2]. The optional
+  points O1 (Cotlar with ν = 1/2: the square-root average in the proof of Lemma 5.3) and O2 (Theorem 3.7 applied to the two
+  1-separated pieces, Remark 4.10) of the hostile audit are taken over; O4 is respected (no claim that Haar shifts satisfy (ML)).
+- **Match with the verified arguments.** The test functions (s_k = 2^{-Lk}, L = max(n,3), quarter patterns, (S1)–(S4)), the index
+  classes, Lemmas 4.2–4.6, Proposition 4.7, Lemmas 4.8–4.9 and Theorems 1.6–1.7 are those of `constructor_A.md` §2 as re-derived in
+  `audit_hostile.md` §2, with the same constants (ρ_3 = 0.88393, 1 + 1/ln 2 = 2.44270, 4.2625 ≤ 4.27, 3.1053 + 2.7679/(σ−1),
+  0.8142√n, 4.07√n, c_H = 4G/π², 1.0566 < 1.06, 0.37n − 0.16). Theorems 1.8–1.9 follow constructor_A §3 with the local estimate
+  now proved in full (Lemmas 5.1–5.6, BEYOND items 1–7, audited by auditor 1) and its constant renamed c_* (constructor: 2C_1);
+  the final constants 2·3^d√(π/2)c_*n and π3^dC_0c_*n log(n+1) agree with the constructor's 4√(π/2)3^dC_1n and
+  2π3^dC_0C_1n log(n+1) under c_* = 2C_1.
+- **Line-by-line reading of §§2–5** (statements of Theorems 1.x, proofs of §§3–5, with §4 in full): every inequality and
+  constant re-derived; no gap except the false generalization in Remark 4.11 (required change R2) and the two implicit routine
+  details noted under Item 8.
+- **John position and ℓ-position.** John's theorem is used for symmetric bodies in V (B_V ⊂ AK ⊂ √m B_V, cited [Joh48]);
+  Theorem 2.6 (MM*) is stated for symmetric bodies, linear A on V, absolute C_0, log(m+1); the cited combination
+  (FTJ/Lewis ℓ-position bounded by the K-convexity constant, Pisier's log bound, [Pis89, Ch. 2–3]) is correct (see Duty 4).
+- **Code rerun.** `code/check_constants.py` copied to `/tmp/cbdp_audit2/` and run single-threaded (`OMP_NUM_THREADS=1`, standard
+  library only, < 0.2 s): output identical to `code/check_constants.txt` (`diff` empty; 32 checks OK, "ALL CHECKS PASSED").
+  The script's closed form for ∬(x−y)^{-1} over rectangles was re-derived (∂_x∂_y[(x−y)log|x−y| − (x−y)] = −(x−y)^{-1}).
+  Cosmetic: its docstring says "Theorems 1.7 and 1.8" for the lower-bound constants, which are Theorems 1.6 and 1.7 of the
+  paper (optional O-item; `code/` not edited).
+
+## Duty 5. Build and writing rules — PASS
+
+- Three `pdflatex` passes on a copy of `main.tex` in `/tmp/cbdp_audit2/build/`: exit code 0 each time; the log of the third pass
+  contains no `Warning`, no undefined reference or citation, no `Overfull`/`Underfull` box (the only grep hit is the package
+  name `infwarerr`); 17 pages.
+- Committed `main.pdf` versus the fresh build: same size (470635 bytes), `pdftotext -layout` outputs identical; the only byte
+  differences are `/CreationDate`, `/ModDate` and the document `/ID`. md5 of `main.tex` and `main.pdf` match `STATUS.md`.
+- Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; PDF text shows "Curated by Paata Ivanisvili" on the title
+  page and in the even-page running heads. `pdfinfo`: Title "On the dimension dependence of convex body domination", Author
+  "Curated by Paata Ivanisvili", Creator and Producer empty; no XMP packet.
+- The last line before `\begin{thebibliography}` is exactly "This work was done with Grok Bot and Cursor agents." (under
+  `\subsection*{Acknowledgments}`, which amsart sets as a run-in heading, as in the other papers of the project).
+- Name search in `main.tex` and the PDF text (company, lab, product, agent and software names, "agent", "bot", e-mail
+  domains): the only hit is that acknowledgment line. "Cambridge University Press" in [Pis89] is a publisher.

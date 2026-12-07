@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - convex-body-domination (N032): paper written (17 pp., 08:53 PT; 14 beyond-the-list items); paper audits 1, 2 running (bc-6db8cf8c…, bc-b1440265…).
-- lattice-lebesgue (N223): paper (16 pp.): both paper audits PASS WITH MINOR REVISIONS; revised (round 1: numerics rerun at grid factor 8, single-point minima 0.245/0.248; Travaglini/Podkorytov; wording); re-reviews running.
+- lattice-lebesgue (N223): version 1 audited (round-1 re-reviews: R5 Example O not open; RR1 fixed); version 2 being written (bc-9a7fa86f…), then version-2 audits.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -120,10 +120,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (06:53 PT; hostile + blind A + blind B; conjecture open): (C) ⟺ lattice statement (Q*_n) (counterexample cube ∪ countable rational set if
   it fails), descent n ⇒ n−1; n = 2 for a fat extreme (star-shaped w.r.t. a disc, Lipschitz domains, polynomial cusps; polygons known);
   n ≥ 2 locally convex extreme; protrusions on ≤ N^{1−ε} hyperplanes removable. Open: (Q*_2) (square + four exponentially thin cusps).
-  Paper (16 pp.) in re-review — finalization DEFERRED: constructor B (08:36 PT; unaudited) claims Example O satisfies the conjecture
-  (localization at a square corner, Travaglini) and the conjecture for piecewise-C² planar sets; multiscale perturbation theorem; quasi-periodic
-  dithering. Blind D: multiscale part D1–D7 VALID. Blind C (09:12 PT): localization part C1–C5
-  VALID (Example O, piecewise-C² class), C6 needs r ≤ N. Hostile B (bc-e4291412…): running. Then paper v2.
+  Constructor B (08:36 PT) VERIFIED (09:18 PT; hostile B + blind C + blind D, with fixes): localization (clean corners, convex caps;
+  Example O satisfies the conjecture — in substance Travaglini 1993; piecewise-C² sets — curved case known, LRZ 1996), multiscale perturbation
+  theorem (sparse protrusions, lines, wedges), counterexample structure, quasi-periodic dithering (cubic α). N223 sheet/yaml corrected (Example O
+  no longer called open). Paper version 2 being written (bc-9a7fa86f…), then version-2 audits.
 - rough-burgers (P046-Q3 / N170, uniqueness of L^p-data solutions of the critical fractal Burgers equation): **N170 SOLVED** (06:49 PT;
   all claims VERIFIED by hostile A, B and blind A, B): answer NO — V(x) = (2/π) log cot(πx/2), ½V² + H̃V = ½, an unbounded stationary
   distributional solution in every L^p, versus S(·)V (bounded for t > 0): non-uniqueness in C([0,T]; L^p) for every p; also L² stationary

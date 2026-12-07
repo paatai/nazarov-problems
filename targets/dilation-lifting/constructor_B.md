@@ -5,7 +5,7 @@ Author: Curated by Paata Ivanisvili. Second pass, 2026-12-07 (started 16:16 UTC)
 subsets of s-concave probabilities and a geometric localization theorem*, Discrete Comput. Geom. 31 (2004) 327–335 (Theorem 2,
 checked in a copy in /tmp). Code: `code_B/` (Python, numpy/scipy; LP solver HiGHS through `scipy.optimize.linprog`).
 
-STATUS: DRAFT 3 (17:25 UTC). §§1–6 written (Theorem 3.3 added); §7 being expanded.
+STATUS: DRAFT 4 (17:55 UTC). All sections written; small-δ near-model runs pending; proof re-check pending.
 
 ## 0. Summary
 
@@ -22,6 +22,13 @@ and (Mix) without the monotone part. Its best bound is an infinite linear progra
 - (§3) [proved] At the κ-model, κ < 0, the gamma mixture is optimal in (Mix⁺): value exactly φ_κ(G(b)), dual 1_{[δb,∞)}.
 - (§3) [proved] κ > 0, gap-level Jensen barrier: for every μ and b, (Mix) gives at most G(b)^δ < φ_κ(G(b)), whatever
   decomposition is chosen (this extends NOTE C3 from (Lin) to gap-dependent, data-dependent decompositions).
+- (§3) [proved] **Theorem 3.3 (main negative, task (b)).** For 0 < κ < 1 — in particular κ = 1/n, n ≥ 2, i.e. (1.3) at the cone —
+  no (Mix⁺) certificate (with the monotone part and pieces on arbitrary subintervals; also with a per-piece δ′ and relative
+  cores, and with n-dimensional pieces for cylinder sets, Remarks 3.4(b),(c)) reaches the target at the model configuration;
+  for (Mix⁺) itself the optimal value is attained, hence strictly below the target, so no limit of certificates works either. Mechanism, now proved for this class: at the extremal configuration every (LC) instance used must be
+  an equality, equality forces exponential pieces on a half-line, and the κ-model (κ > 0) has bounded support; the only other
+  tight input, a uniform monotone piece, needs a constant density, which is the case κ = 1. [numerical] Size of the gap:
+  Φ⁺ ≤ 0.5353 vs 0.5625 (n = 2) and Φ⁺ ≤ 0.3775 vs 0.4219 (n = 3), by cutting-plane dual certificates (§6).
 - (§4) [proved] **Combination Lemma**: a nondecreasing-density part plus a remainder that satisfies the boundary-gap
   inequality for its own normalization combine to the boundary-gap inequality for μ (all κ ≤ 1). This answers the objection
   "χ_κ is not additive" of `audit_hostile.md` §1: the combination is over *measures*, not over pieces of the gap.
@@ -31,11 +38,15 @@ and (Mix) without the monotone part. Its best bound is an infinite linear progra
   boundary gap, with no loss. The hypothesis is equivalent to: u ↦ u^{1−κ} j′(u) nonincreasing, j(u) = I(u)/u^{1−κ}, I = density
   in the tail variable. It covers non-monotone densities (explicit family), but fails for every density with a power-type left
   tail and for every density positive at a finite right end; so it does not cover the hostile counterexamples to Lemma M′.
-- (§6) [numerical] LP experiments (cellwise relaxation, column generation; evidence only): (Mix⁺) beats the target on the two
-  hostile counterexamples to Lemma M′ and on V = 1+|x|; (Mix) without monotone part appears to fail at δ = 0.01 on both
-  hostile counterexamples (margins −1.2e−5, −2.1e−5, not certified); for κ = ½ at the model, (Mix⁺) gives 0.5343 < 0.5625.
+- (§6) [numerical] LP experiments (cellwise relaxation, column generation; evidence only): (Mix⁺) reaches the target on the
+  two hostile counterexamples to Lemma M′ (for the first one trivially: its density is nondecreasing on the gap), on V = 1+|x|,
+  and on a near-model family with heavy left tail (V = max(1−εx, 1+x/m), ε up to 1000, δ down to 0.02), where the converged
+  margins are small but positive (e.g. +5.3e−4, +2.7e−3) and shrink as ε → ∞; (Mix) without the monotone part appears to fail
+  at δ = 0.01 on both hostile counterexamples (margins −1.2e−5, −2.1e−5, not certified); the gamma route stays below the target
+  at Counterexample 2 also after any right truncation of the support (−4.0e−3 … −5.7e−5).
 - Open (smallest missing lemma, §7): **Lemma Mix⁺(κ)**: for every κ-concave μ (κ < 0) and every b, some (Mix⁺) certificate
-  reaches φ_κ(G(b)). Evidence for: §6. Not proved.
+  reaches φ_κ(G(b)). With §1 it would give (K_κ), n = 1, in (1D+) from (LC). Evidence for: §6. Not proved. The κ > 0 picture
+  (Theorem 3.3) shows that this lemma is genuinely κ-sensitive: it is false for every κ ∈ (0,1) at the model.
 
 ## 1. Setting: one left boundary gap
 
@@ -273,7 +284,7 @@ the other (finitely many columns, heuristic pricing), so it is neither an upper 
 | same, b = 0.5 | 0.1 | 0.3327778 | 0.8329857 | — | — | 0.9116795 (+7.9e−2) |
 | same, b = 1 | 0.1 | 0.2491667 | 0.7684400 | — | — | 0.8730410 (+1.0e−1) |
 | same, b = 3 | 0.1 | 0.1237500 | 0.5854524 | — | — | 0.7545635 (+1.7e−1) |
-| κ = ½ model, density 1 − x/2 on (0,2), b = 1 | 0.5 | 0.25 | 0.5625 | — | G^δ = 0.5 (Prop. 3.2) | 0.5343144 (−2.8e−2) |
+| κ = ½ model, density 1 − x/2 on (0,2), b = 1 | 0.5 | 0.25 | 0.5625 | — | G^δ = 0.5 (Prop. 3.2) | 0.5343144 (−2.8e−2; see the certified bound below) |
 
 (Margins vs target in parentheses.) Readings: [numerical] the hostile counterexamples to Lemma M′ are not obstructions for
 (Mix⁺): for CE1 the density is nondecreasing on J, so Fact 1.2 alone gives (BG_κ) [proved]; for CE2 it is nondecreasing on
@@ -298,11 +309,67 @@ exactly (checked). L is the cellwise LP value (evidence for the true Φ⁺ from 
 a large spike in the last cell before b (it pays for (D2) where p is smallest), a decreasing profile on (0, b), and a bump in
 the last cell before c.
 
+Stress test of Lemma Mix⁺(κ) near the model, κ = −1/m < 0 (`certify.py --case vee`): V(x) = max(1 − εx, 1 + x/m) on
+(−1000, 1000), i.e. the κ-model on the right of the mode 0 and a heavy left tail of mass ≈ 1/(εm); b > 0. As ε → ∞ this tends
+to the model, where (Mix⁺) is exactly tight (Prop. 3.1); Lemma T does not apply (Remark 5.2(d)), and the monotone part can only
+take min(p, p(b)). "conv." = cutting planes converged (min slack > −1e−7, so L ≈ U).
+
+| m | ε | b | δ | target | L | U | L − target |
+|---|---|---|---|---|---|---|---|
+| 1 | 0.3 | 1 | 0.5 | 0.207043 | 0.449709 | — | +2.4e−1 |
+| 1 | 3 | 1 | 0.5 | 0.544992 | 0.594362 | 0.594962 | +4.9e−2 |
+| 1 | 10 | 1 | 0.5 | 0.624535 | 0.640416 | 0.641036 | +1.6e−2 |
+| 1 | 30 | 1 | 0.5 | 0.651721 | 0.657639 | conv. | +5.9e−3 |
+| 1 | 100 | 1 | 0.5 | 0.661804 | 0.664173 | conv. | +2.4e−3 |
+| 1 | 1000 | 1 | 0.5 | 0.665778 | 0.666166 | 0.666350 | +3.9e−4 |
+| 1 | 0.3 | 1 | 0.1 | 0.566257 | 0.842619 | — | +2.8e−1 |
+| 1 | 3 | 0.3 | 0.1 | 0.931607 | 0.947844 | — | +1.6e−2 |
+| 1 | 100 | 0.3 | 0.1 | 0.969612 | 0.970139 | conv. | +5.3e−4 |
+| 1 | 30 | 3 | 0.02 | 0.940806 | 0.943542 | conv. | +2.7e−3 |
+
+[numerical] No failure of (Mix⁺) was found for κ < 0. Two early runs with few cutting-plane rounds showed L below the target
+(−5.8e−4 and −1.4e−3); both rose above the target once the cutting planes converged (last two rows). The margins shrink
+roughly like ε^{−0.8} as the configuration approaches the model, so the conjecture is tight there, as it must be.
+
 ## 7. Open, failed, next
 
-- Open (task (c)): **Lemma Mix⁺(κ)**, κ < 0: for every κ-concave μ on K and b ∈ K, Φ⁺(μ,b,δ) ≥ φ_κ(G(b)). With §1 it would give
-  (K_κ), n = 1, in (1D+) from (LC). Proved special cases: p nondecreasing on J (Prop. 3.2 remark), the model (Prop. 3.1),
-  Lemma T's class (Lemma 5.1). Numerical support: §6.
-- In progress: certify the κ = ½ failure via Prop. 2.4 (search over (s,t,a) for the LP dual).
-- Failed routes (details to be added): gamma mixture (hostile); uniform decompositions; transport decomposition for heavy left
-  tails (Remark 5.2(d)); naive combination of Lemma T with a monotone part (Remark 5.2(e)).
+### 7.1 Answer to the three tasks
+
+- Task (a), positive derivation for κ > 0: not found, and excluded for the natural gap-level class by Theorem 3.3 (with the
+  extensions in Remarks 3.4(b), (c), (e)). What Theorem 3.3 does *not* exclude: arguments whose premises are not (LC) for parts
+  of μ (Remark 3.4(d) shows that allowing arbitrary dominating measures makes the class degenerate, because the exact
+  constrained bathtub value is then reachable without (LC)); arguments that apply (LC) to sets built from A other than through
+  the closed core (relative cores of the specific A, unions, products); and genuinely multi-dimensional sets (non-cylinders).
+  The cone-minus-slab losslessness check of the task: in (Mix⁺) the loss at that configuration is strict (Theorem 3.3), about
+  5% of the target for n = 2 and 10% for n = 3 [numerical].
+- Task (b), negative for a broader class: Theorem 3.3 [proved]. It goes beyond NOTE C3 in four ways: the decomposition may
+  depend on (μ, b, δ) (gap-level, data-dependent); the elementary monotone step is included; pieces may live on subintervals
+  and use (LC) at their own δ′ with relative cores; limits of certificates are excluded (attainment). The mechanism
+  ("equality forces exponential configurations") is proved for the inequalities that occur.
+- Task (c), κ < 0: a correct replacement lemma on a subclass, Lemma T [proved]; the Combination Lemma [proved], which removes the
+  additivity objection to mixing the monotone step with mixtures; the gamma route fails at Counterexample 2 for every right
+  truncation of the support [numerical]; Lemma Mix⁺(κ) open with numerical support. No configuration was found where every
+  admissible decomposition loses; the near-model heavy-left-tail family is tight but still positive.
+
+### 7.2 Smallest missing lemma (κ < 0)
+
+**Lemma Mix⁺(κ).** κ = −1/m < 0, μ κ-concave on K = (α, β), b ∈ K, δ ∈ (0,1). There is a decomposition
+μ = ∫ρ w(dρ) + λ_inc + λ_0 (log-concave ρ; λ_inc with nondecreasing density on (α,b); λ_0 ≥ 0) with
+∫ ρ([b,β))^δ w(dρ) + (1−δ)λ_inc((α,b)) + λ_0([b,β)) ≥ φ_κ(μ([b,β))).
+Known cases: p nondecreasing on (α,b) (λ_inc = μ|_J); μ log-concave (w = δ_μ, since G^δ ≥ φ_κ(G)); the model (gamma); Lemma T's
+class. The first open case: the near-model family of §6 (κ-model to the right of an interior mode, heavy left tail), where
+Lemma T fails at the left end, the monotone part is capped at p(b), and the numerics show a small positive margin. A proof
+would probably need a decomposition that is exponential-like (Lemma T) on the right of the mode and switches, below the level
+p(b), to the monotone part, with straddling pieces steep enough at b to absorb the jump described in Remark 5.2(e).
+
+### 7.3 Failed routes (all [failed] unless marked)
+
+- The gamma mixture (Lemma M, M′): false (constructor_A, hostile audit); also with right truncations of K at Counterexample 2
+  [numerical, `code_B/gamma_trunc.py`: margins −4.0e−3 (β′ = 0.02) … −5.7e−5 (β′ = 10)].
+- Decomposition of a heavy left tail into uniform pieces [u, b + t]: first-order cost exceeds the gamma's
+  (e.g. 0.1142 vs 0.1061 vs the needed 0.1 at Counterexample 1, R = 10) [numerical, closed-form integrals].
+- Lemma T for heavy left tails or densities positive at a finite right end (Remark 5.2(d)) [proved failure of the hypothesis].
+- Naive combination of Lemma T with a monotone part (Remark 5.2(e)) [proved failure of the hypothesis].
+- Uniform-in-δ (dimension-free) decompositions for κ > 0: Prop. 3.2 [proved], Theorem 3.3 [proved].
+- Certifying the failure of (Mix) without the monotone part at small δ for κ < 0: cutting planes did not converge (§6).
+- "Covering" certificates: they reach the exact value, but without any (LC) input (Remark 3.4(d)); not a derivation.

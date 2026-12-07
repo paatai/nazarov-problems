@@ -7,7 +7,8 @@
 - Theorem 4 + Corollary 4.1: n = 2, fat extreme (H) ⇒ L_λ ≥ (C₀²/(48γ)) ln² λ; covers sets star-shaped w.r.t. a disc, Lipschitz domains, polygons,
   polynomial cusps. Theorem 4′: n ≥ 2, locally convex extreme ⇒ c lnⁿ λ.
 - Theorem 5 + Corollary 5.1: protrusions on ≤ N^{1−ε} hyperplanes are removable.
-- Open: (Q*_2); smallest open case a square with four exponentially thin polygonal cusps (fibre/coset methods give ln N · ln ln N).
+- Open: (Q*_2). [CORRECTED 2026-12-07 09:17 PT: the four-cusp square (Example O) is NOT open — it satisfies the conjecture by localization at a corner of
+  the square (constructor B, Corollary C2, verified; in substance Travaglini 1993); fibre/coset methods alone give ln N · ln ln N there.]
 
 ## Launched (2026-12-07 06:14 PT)
 - Hostile audit (all claims + literature): bc-c711b807… → `audit_hostile.md`.
@@ -52,7 +53,8 @@ Theorem 1, Corollary 1.1, Theorem 4, Corollary 4.1(a), (b), (d), Theorem 5, Coro
   convex extreme ⇒ c lnⁿ λ; protrusions covered by ≤ N^{1−ε} hyperplanes are removable (e.g. a disc ∪ bounded subsets of finitely many lines).
 - Fixes to apply in a paper: F1–F7, L1–L2 (hostile); ε ≤ 1 and bounded line subsets in Corollary 5.1 (blind A); (H) for 4.1(d) only in
   the direction π (blind B).
-- Open: (Q*_2); smallest open case a square with four exponentially thin polygonal cusps (fibre/coset methods give ln N · ln ln N).
+- Open: (Q*_2). [CORRECTED 2026-12-07 09:17 PT: the four-cusp square (Example O) is NOT open — it satisfies the conjecture by localization at a corner of
+  the square (constructor B, Corollary C2, verified; in substance Travaglini 1993); fibre/coset methods alone give ln N · ln ln N there.]
 
 ## Constructor B (bc-ce67d81c…, `constructor_B.md` v3), finished 2026-12-07 08:38 PT — claims under audit (unaudited)
 - Lemma 1 (localization by μ̂(· − v), Travaglini's vertex localization); Theorem C (clean corners of admissible cones); Theorem C′ (convex caps);
@@ -96,4 +98,27 @@ From `blind_statements_C.md` only, own proofs:
   (b) extremality forces admissibility, then C2; (c) nonzero curvature ⇒ (a), otherwise W is a polygon ⇒ (b).
 - **C6 (Corollary C4(i)) INVALID as stated**: R = Q_N with r → ∞ is a counterexample (the right side grows with r); true with r ≤ N, and the
   one-sided case holds. Required fix: add r ≤ N (equivalently use min(r, N)).
+
+## Hostile audit B (constructor B + literature; bc-e4291412…, `audit_hostile_B.md`), finished 2026-12-07 09:17 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal error.** Valid as written: Lemma 1, Theorems C, C′, Corollaries C1, C2, C3(b), C4(ii), Theorems A₀/A, Lemma Q,
+Theorem B, Lemma W, Corollaries B1–B4, Fact F, Proposition E, (BA) for cubic θ. Fixes: C3(a) a smaller s₀ so that the cap section has positive
+length; C3(c) the arcs must be regular and embedded; C4(i) needs r ≤ N; Proposition D item 2: drop "for L₁ = 8 and every L₂" and "at every
+scale"; B3: reword the cusp remark; F6 novelty wording; §8: the sentence "≤ 1.5 for a, b ≤ 4" is false (ratio 1.845 at (4,4); no proof uses it).
+Example O: constructor A's §7 claim that it is open is refuted by C2 (checked by hand and numerically). Constructor B's §8 numerics reproduce for
+N ≤ 256 apart from that sentence.
+Literature: C2 is in substance a remark of Travaglini (Colloq. Math. 65 (1993)) on partially polygonal sets, without written proof; C3: the curved
+case is Liflyand–Ramm–Zaslavsky, J. Fourier Anal. Appl. 2 (1996) 287–301 (power growth ≳ N^{1/2}); every cusp domain in class (c) has a curved arc,
+so the claim "covered by no earlier result we know" must be withdrawn; Theorem C partly known (Travaglini's sketch); C4(ii) known (Kolomoitsev–
+Lomako, Trans. AMS 370 (2018), Thm 4.2); new as far as we can tell: Theorem C′, Theorems A/B, Lemma Q, Corollaries B1–B4, Proposition D,
+Proposition E. (Ash–De Carli 2009 assert the p = 1 lower bound for every bounded set without proof; treated as unsupported.)
+
+## Coordinator's conclusion on constructor B (2026-12-07 09:17 PT)
+- **VERIFIED (hostile B + blind C + blind D), with the fixes above:** localization (Lemma 1; Theorem C clean corners; Theorem C′ convex caps;
+  Corollaries C1, C2 — Example O satisfies the conjecture —, C3 tame planar sets (regular embedded C² arcs; curved case known by LRZ 1996),
+  C4 with r ≤ N); multiscale localization and the perturbation theorem (A₀/A, Lemma Q, Theorem B, Lemma W, Corollaries B1–B4: clean right angles
+  with constants free of C₀, protrusions on lines, wedges/cusps, sparse protrusions); Proposition D (structure of a counterexample, item 2 weakened);
+  Fact F; Proposition E (quasi-periodic dithering, (BA) for cubic θ; general α conditional on Schmidt).
+- N223 remains VERIFIED partial (conjecture open). Open: (Q*_2) for protrusions of positive density near every corner at almost all scales that
+  are not quasi-periodic (missing lemma ML-B).
+- Paper: version 2 required (R5 of paper audit 1; constructor B's verified results).
 

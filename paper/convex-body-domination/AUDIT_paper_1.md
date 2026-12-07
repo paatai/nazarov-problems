@@ -1,4 +1,4 @@
-**Status (2026-12-07 17:35 UTC): IN PROGRESS — duty 1 (items 1–7) done; duties 2–5 pending.**
+**Status (2026-12-07 17:20 UTC): IN PROGRESS — duties 1, 4, 5 done; duties 2, 3 and the verdict being written.**
 
 # Paper audit 1 — `paper/convex-body-domination/main.tex` (md5 9911f92f6b88ab04ee54203afcdc9e80), `main.pdf` (md5 39a9db92ba5c6c4783e2c431ae9208ff)
 
@@ -97,16 +97,218 @@ Own derivations, then comparison:
   case V = {0} is trivial but not mentioned; see duty 2.)
 
 ## Duty 2 — Verified core as written
-(pending)
+I read §§1–6 line by line against `targets/convex-body-domination/constructor_A.md`, `audit_hostile.md`, `AUDIT.md`
+and, for constants, `blind_reconstruction_A.md` / `blind_reconstruction_B.md`. Everything below is correct as written.
+
+- **Proposition 1.5.** (1): support functions of Minkowski sums add, and y ∈ K iff θ·y ≤ h_K(θ) for all θ, so (1.1) for f
+  is equivalent to the scalar bounds for all θ·f with the same family. (2): Lemma 3.1 gives ⟨h_K(g)⟩_Q ≤ c_m^{-1}√m·K·⟨⟨g⟩⟩_Q
+  ≤ √(π/2)·m·K·⟨⟨g⟩⟩_Q (John position of K, Lemma 2.4(2)); then (PW_n)(C,η) ⇒ (F^{1,1}_n)(√(π/2)nC, η). F1 is respected:
+  no sharpness claim, Remark 3.2 gives only √m for Lemma 3.1, and §6.2(4) says that the best factor is unknown.
+- **§4 (Theorems 1.6 and 1.7).** (S1)–(S4) hold for both patterns. The splitting into coarse, straddled, fine and
+  remaining indices is correct, and so are Lemma 4.3 (β_{1,1} = 1/4, β_{r,s} ≤ 1/2 for r,s ≤ 2) and the fine block (the
+  Gram matrices, Schur's test, ρ_L ≤ ρ_3 = 0.88393). The bound ∫N* ≤ 1 + (n/L)(1 + 1/ln 2) and the majorants m_{r,s}, m^pw
+  are correct, and the numbers ∫m_{1,1} ≤ 4.27, ∫m_{r,s} ≤ 3.11 + 2.77/(σ−1) and ∫m^pw ≤ 4.07√n are reproduced by
+  `code/` (see below).
+  - Lemma 4.8 gives Λ_S(f,g) = n/2, and Lemma 4.9 gives Λ_H(f,g) ≥ 0.37n − 0.16 (item 2).
+  - The final constants are right:
+    - ½/4.27 = 1/8.54 and ½/4.07 = 1/8.14 ≥ 1/8.2;
+    - κ_H(n) = 0.37 − 0.16/n ≥ 0.21;
+    - (0.37n − 0.16)/4.27 ≥ 0.049n for n ≥ 1;
+    - 0.21/4.07 = 0.0516 ≥ 0.051.
+  - The blind reconstructions get stronger constants with their own test functions (n/5, 0.122n, √n/5, 0.122√n). These are
+    consistent with the paper's weaker, verified ones, and they appear only in Remark 4.13. That remark is titled "Not part
+    of our results", says they were not verified, and nothing uses them (item 14 of STATUS confirmed).
+- **§5 (Theorems 1.8 and 1.9).** Lemmas 5.2–5.6 are item 7 above. The proofs of the theorems:
+  - Lemma 5.7 (change of frame): B = UAπ_V commutes with T, and D_P ∈ V by testing θ ⊥ V. The case V = {0} is excluded in
+    both theorem proofs ("if m = 0 … D_P = 0"), so the lemma is used only for m ≥ 1.
+  - Theorem 1.8, local step: ⟨|AF|⟩_{3P} = c_m^{-1}M*_V(AK) ≤ c_m^{-1}√m ≤ √(π/2)m (AK ⊂ √m B_V), then
+    AD_P ∈ √(π/2)c_*m·B_V ⊂ √(π/2)c_*m·AK (B_V ⊂ AK), and m ≤ n.
+  - Theorem 1.8, iteration: generations have measure ≤ 2^{-k}|R|; a.e. x lies in finitely many generations; the sets E_P
+    are disjoint with |E_P| ≥ ½|P| = (2·3^d)^{-1}|3P|.
+  - Theorem 1.8, globalization: Q_0 together with the 3^d − 1 outer cubes of each 3^{k+1}Q_0 partitions ℝ^d, and each outer
+    R satisfies 3R ⊃ 3^kQ_0 ⊃ supp f. Distinct P give distinct 3P, and the E_P are disjoint across different R. Hence
+    γ^pw_n ≤ 2·3^d√(π/2)c_*n.
+  - Theorem 1.9: D_P·g = AD_P·A^{-*}π_Vg; then Lemma 2.4(3), Lemma 2.1(2) and Lemma 2.8 (duality) give
+    c_*c_m^{-2}M_V M*_V ≤ (π/2)c_*mC_0log(m+1), and L ⊂ 3^d⟨⟨g⟩⟩_{3P} gives |P|K·L ≤ |3P|K·⟨⟨g⟩⟩_{3P}.
+    - The remainder is bounded by 3^{d/2}‖T‖‖f‖_∞‖g‖_∞2^{-k-1}|R| (Cauchy–Schwarz, and T⊗I_n has the norm of T). The double
+      series converges absolutely, and only finitely many R meet supp g.
+    - Hence γ^{1,1}_n ≤ 2·3^d·(π/2)C_0c_*n log(n+1) = π3^dC_0c_*n log(n+1).
+  - The constants α = 2^{d+3}3^d, β = 2^{d+4}3^d(c_dC_M + C_♮), c_1 = 4·3^dC_1 and c_* = c_1α + β agree with
+    blind reconstruction B. B's C_M uses (2·4^d/ln 2)‖ω‖_Dini where the paper uses 4^dD_ω, which is consistent by (5.1).
+- **Corollary 1.10**: γ^{r,s}_n ≤ γ^{1,1}_n because ⟨⟨u⟩⟩_{L^1(Q)} ⊂ ⟨⟨u⟩⟩_{L^r(Q)}. All six inequalities follow.
+- **Remark 5.8** matches [NPTV, Lemma 3.2] (ε = δd^{-1}, the factor Cd² in the last display of that proof). It also
+  correctly says that Theorem 1.8 combined with Proposition 1.5(2) gives only n².
+- **§6.**
+  - Proposition 6.2 is correct: generations of measure ≤ (1−ε_0)^k|R|, |E_P| ≥ 3^{-d}ε_0|3P|, and strict containment from
+    Σ|P_j| < |P|.
+  - Remark 6.3 states hypotheses (i)–(iii) of [NPTV, Lemma 3.2] exactly as in `data/src/P114/main.tex` and says where (iii)
+    is used. F3 is applied.
+  - Remark 6.4 is correct. For the John ellipsoid E = SB ⊂ K one has |Se_i| ≤ h_K(e_i) = 1, so det S ≤ 1 by Hadamard's
+    inequality. Urysohn's inequality gives M*(AK) ≥ 2|det A|^{1/n}|B|^{-1/n}. The asymptotics are
+    2c_n^{-1}|B|^{-1/n} = (1+o(1))·2·√(πn/2)·√(n/(2πe)) = (1+o(1))n/√e.
+- **F2** is applied: no Theorem 4.1, (H6), R6 or statement about general T (grep for H6, R6 and "general operators" is empty).
+- **Code.**
+  - `code/check_constants.py` reran single-threaded in well under 1 s (standard library only). Its output is
+    byte-identical to `code/check_constants.txt`, with all checks OK.
+  - Cosmetic: its docstring says "Theorems 1.7 and 1.8" for the final constants, but in the compiled paper these are
+    Theorems 1.6 and 1.7 (O1).
+  - Own independent check, `code_audit1/check_pairings.py` (standard library, single-threaded, about 0.1 s; output in
+    `code_audit1/check_pairings.txt`).
+    - Method: it computes κ(j) = ⟨Hw, v(·−j)⟩ exactly in space variables, from the closed form
+      ⟨H1_{[a,b)}, 1_{[c,d)}⟩ = (G(d−a) − G(c−a) − G(d−b) + G(c−b))/π with G(t) = t log|t| − t. No Fourier series is used.
+    - H pattern: Σ_{|j|≤3000} κ(j) = 0.371226872698 = 4G/π² to 1.3·10^{-11}.
+    - S pattern: the sum is 0 to 6·10^{-12}, which confirms Remark 4.11 independently of the Poisson-summation argument.
+    - The decay bound |κ(j)| ≤ 1/(32π(|j|−1)³) holds for 2 ≤ |j| ≤ 60, with worst ratio 0.963 for H and 0.244 for S.
+    - |κ(±1)| ≤ ½ holds.
+    - For N ∈ {1,2,3,4,8,16}, the one-scale normalized pairing is within 1.0567/N of its limit (measured error ≈ 0.069/N
+      for H).
 
 ## Duty 3 — Wording versus status
-(pending)
+- **Novelty.** Theorems 1.6, 1.7 and 1.9 are "new as far as we can tell" (§1.4). Theorem 1.8 "may be folklore" and is
+  described as standard vector-valued CZ theory, compare [Hyt, Ex. 5.10]. Proposition 1.5 is called elementary, and its
+  part (2) is credited to the John normalization of [NPTV, Lemma 3.2] and [Hyt, Lemma 4.1]. All of this matches STATUS
+  (R1 elementary, R2/R3/R5 new as far as we can tell, R4 possibly folklore).
+- **Open problems.** (Q-pw) is "open as far as we know" (§1.3) and "remains open" (§6.1). The paper never claims anything
+  about general T (F2). §6.1 says explicitly that it is not known whether (PW_1) implies (ML).
+- **Credits.**
+  - NPTV (the definitions, Theorems 3.4 and 3.7, Lemma 3.2), Hytönen (Proposition 4.6, Corollary 5.4, Examples 5.7 and
+    5.10, Lemma 4.1) and Laukkarinen–Lorist (Theorem A, and the sparse sum inequality used in Lemma 2.2).
+  - Lerner ((3.4)), Lorist–Nieraeth, Lerner–Nazarov (Lemma 6.3), and John, Figiel–Tomczak-Jaegermann, Lewis and Pisier for
+    the John and ℓ-positions.
+- **Overclaims found.** All concern the range of (r,s) for the lower bound. Theorem 1.6 is proved only for r, s ∈ [1,2]
+  (where Lemma 4.3 gives β_{r,s} ≤ 1/2). No lower bound for r > 2 or s > 2 is proved, and γ^{r,s}_n ≤ γ^{2,s}_n for r ≥ 2
+  goes the wrong way for transferring one.
+  - §6.2(3) (line 788) says that for 1/r + 1/s > 1 "the necessary loss is n". That is proved only for r, s ∈ [1,2] and
+    only as a lower bound of order n. Required change **R2**.
+  - §1.4, the sentence after Theorem 1.7 (line 157), says "any implication from (F^{r,s}_1) to (F^{r,s}_n) … must lose a
+    factor at least linear in n; in particular, for r,s ∈ [1,2] …". The words "in particular" make the first clause read as
+    unrestricted in (r,s). Required change **R3**.
+  - Abstract: "Hence the exponent of n in any general implication from scalar to convex body sparse forms is at least 1."
+    The preceding sentence restricts to r,s ∈ [1,2], so this is acceptable, but it would be better scoped (O2).
+- **Minor wording, optional.**
+  - Abstract: "with a constant of order n^{1+1/r+1/s}" describes an upper bound (≲), and the hypothesis 1/r + 1/s > 1 is
+    omitted (O3).
+  - §1.1 (line 67): "The quoted passage asks whether …". The passage states a result and then says it was not proved in
+    that generality; "raises the question whether" would be more exact (O4). The abstract's "asked, in effect" is fine.
 
 ## Duty 4 — Citations and quotations
-(pending)
+- **Quotation.**
+  - The two quoted paragraphs (lines 61–65) agree word for word with `data/src/P114/main.tex`, lines 359–361. After
+    whitespace normalization the only differences are macro expansions: \bI_d → \mathbf I_d, \F^d → \mathbb F^d,
+    \cz → Calderón–Zygmund, \ref{s:HaarShift} → 3.3.
+  - In `data/pdf/P114_arxiv.txt` (header "arXiv:1701.01907v3 [math.CA] 19 May 2017") the passage is lines 127–134, on
+    page 3 by form-feed count. This matches "Section 1, page 3 of arXiv:1701.01907v3".
+  - It also agrees with the P114-Q3 passage in `catalog/papers/P114.md`.
+- **[NPTV]**, checked in `data/src/P114/main.tex` and the arXiv text:
+  - Lemma 3.2 (hypotheses (1)–(3) = the paper's (i)–(iii); proof with ε = δd^{-1} and Cd²); Theorem 3.4 (ω-CZOs with Dini
+    ω, proof via Lemma 3.2 with r = 2, δ = 1/2); §3.3 (big Haar shifts); Definition 3.6 (r-separated); Theorem 3.7.
+  - All numbers as cited, and the hypotheses are described correctly.
+- **[Hyt]** (arXiv:2301.00617 TeX compiled in /tmp; numbering from the .aux file):
+  - Lemma 4.1: John lifting, Σ‖f_i‖‖g_i‖ ≤ n^{3/2}⟨⟨f⟩⟩·⟨⟨g⟩⟩.
+  - Proposition 4.6: single-scale ⇒ vector single-scale with ε_n = nε, C_n = Cn^{3/2}.
+  - Corollary 5.4: a (1−nε)-sparse family, c_n = cn^{3/2}.
+  - Example 5.7: Dini–CZOs. The class is the same as the paper's Definition 5.1 (ω on [0,½], increasing, subadditive, Dini;
+    the kernel representation off the support; L²-bounded). It contains "[Ler16, (3.4)] is formally slightly weaker … as
+    observed in [NPTV, Proof of Theorem 3.4]".
+  - Example 5.10: Banach-valued CZOs, "the same proof of [Ler16, (3.4)]".
+  - All as cited. The hypothesis of Proposition 4.6/Corollary 5.4 includes a covering clause: the estimate holds for every
+    disjoint family Q_j not strictly contained in any Q̂_k and covering them. The paper's one-line summary in §1.3 omits it.
+    It is not wrong, but given Remark 6.3's emphasis on NPTV's (iii), mentioning it would be more accurate (O5).
+- **[LL]** (arXiv:2608.24802 TeX in /tmp):
+  - Theorem A: 1 ≤ r,s < ∞, 1/r + 1/s > 1, η-sparse hypothesis, conclusion ≲_{d,r,s} n^{1+1/r+1/s}η^{-1}C_Sp with
+    1/(2·3^d)-sparse {3P}, complex bilinear forms and ℂ^n-valued functions. Exactly as described in §1.3 and Remark 4.12.
+  - Its complex bodies ⟨⟨x⟩⟩ = {⟨x,x*⟩ : x* ∈ B̄_{X*}} ⊂ ℂ^n, the bilinear dot product sup|Σa_jb_j|, and the sesquilinear
+    remark (Remark 3.5) agree with Remark 4.12.
+  - Theorem 3.4 is LL's non-dyadic main theorem. Its proof begins with Σ_{S_0}|Q|‖f‖‖g‖ ≤ η^{-1}∫M_{r,s}(f,g), which is the
+    inequality of Lemma 2.2 as cited.
+  - Small gap in the translation "γ^{r,s}_n ≲ n^{1+1/r+1/s}γ^{r,s}_1" in §1.3 item 3. For a *general* real form, passing
+    from a real to a complex scalar sparse bound needs one more line than Remark 4.12 gives, since that remark treats only
+    S and H. Split into the four real pairings and use the sparse sum inequality with LL's maximal-function step, which
+    gives |Λ(u,v)| ≤ 4Cη^{-1}∫M_{r,s}(u,v). The statement is true; O6 suggests adding the line.
+- **[LN]** (arXiv:1508.05639 TeX in /tmp): Definitions 6.1 and 6.2, then Lemma 6.3: "If S is Λ-Carleson, then S is
+  1/Λ-sparse". It is for a dyadic lattice, which is how Remark 4.10 uses it. The additivity of Carleson constants under
+  unions is stated in LN right after the lemma.
+- **[Ler16]** (arXiv:1512.07247 TeX in /tmp, compiled): display (3.4) is the recursive claim
+  |T(fχ_{3Q_0})|χ_{Q_0} ≤ c_nC_T|f|_{3Q_0} + Σ_j|T(fχ_{3P_j})|χ_{P_j}. With absolute values on the right, it is indeed
+  "formally slightly weaker" than the difference form. Correctly cited.
+- **[LoN]** (arXiv:2003.02233 TeX in /tmp): the abstract says "scalar-valued sparse domination of a multilinear operator
+  implies vector-valued sparse domination for tuples of quasi-Banach function spaces, for which we introduce a multilinear
+  analogue of the UMD condition". This matches §1.3 item 4.
+- **MM\*-estimate** ([FTJ], [Lew], [Pis82], [Pis89, Chs. 2–3]): the attribution is standard (ℓℓ* ≤ mK(X) from FTJ and
+  Lewis; K(X) ≲ log(d_X + 1) from Pisier). I did not inspect the full texts, as STATUS also says. The paper's statement
+  "at most a constant multiple of the K-convexity constant" correctly absorbs (E|G|)² ≍ m when converting ℓ-norms to
+  M, M*. "For m = 1 the product equals 1 for every A" is correct.
+- **Bibliographic data** (Crossref, checked again):
+  - NPTV: Adv. Math. 318 (2017) 279–306.
+  - Hyt: JMAA 529 (2024), no. 2, 127565.
+  - LN: Expo. Math. 37 (2019), no. 3, 225–265.
+  - LoN: Math. Z. 301 (2022), no. 1. Crossref has article pages 1–35; the print pages 1107–1141 match LL's bibliography.
+  - FTJ: Israel J. Math. 33 (1979), no. 2, 155–171.
+  - Lew: Mathematika 26 (1979), no. 1, 18–29.
+  - Pis82: Ann. of Math. 115 (1982), no. 2, first page 375.
+  - All agree with the bibliography.
 
 ## Duty 5 — Build and writing rules
-(pending)
+- **Build.** I copied `main.tex` to `/tmp/cbdp_audit1/build` and ran three pdflatex passes (TeX Live 2023). All exited 0.
+  The log has no warnings, no undefined references or citations, and no over- or underfull boxes; the only grep hits are
+  package names.
+- **Committed PDF matches the source.**
+  - The rebuilt PDF has 17 pages and the same size (470635 bytes).
+  - `pdftotext -layout` output is identical.
+  - All 17 pages rasterized at 50 dpi are pixel-identical.
+  - The binaries differ only after byte 466853, in the CreationDate, ModDate and /ID of the trailer.
+- **Metadata.**
+  - `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and PDF Author is exactly "Curated by Paata Ivanisvili".
+  - Creator and Producer are empty. The usual pdfTeX banner key PTEX.Fullbanner is present; it is not one of the checked
+    fields and contains no company name.
+- **Acknowledgment.** In the source, the last line before `\begin{thebibliography}` (line 801) is exactly the
+  acknowledgment sentence prescribed in the task, under `\subsection*{Acknowledgments}`. In the PDF, amsart sets the
+  heading run-in on the same line ("Acknowledgments." followed by that sentence), as in the other papers of the repository.
+- **Names.** I grepped the source and the PDF text for company, lab, product and agent names (a broad list of technology
+  companies, AI labs and their products, "agent", "bot", "AI", "LLM", software names). The only hits are the prescribed
+  acknowledgment line and "arXiv" in the citations, which is a preprint server and not a company.
+- **Hygiene.**
+  - Third-party sources were downloaded only to /tmp.
+  - This audit wrote only `AUDIT_paper_1.md` and `code_audit1/` (12 KB). It did not edit `main.tex`, `STATUS.md` or
+    `code/` and ran no git write commands.
+  - I did not read `AUDIT_paper_2.md`.
 
 ## Verdict
-(pending)
+**PASS WITH MINOR REVISIONS.**
+
+Items 1–7: item 4 (Remark 4.11) is VALID WITH FIXES; items 1, 2, 3, 5, 6 and 7 are VALID. The verified core (Proposition
+1.5, Theorems 1.6–1.9, Corollary 1.10, §§3–6) is as written, with F1–F3 applied and the constants right. `code/` reproduces
+exactly. The quotation and citations are accurate, and the build and writing rules are met.
+
+Required changes:
+- **R1** (Remark 4.11, line 556). Replace "some functions $f_k,g_k$ with (S1)--(S4)" by "some functions $f_k,g_k$ vanishing
+  outside $[0,1)$ with (S1)--(S4)". Without the support condition, which Lemma 4.6 and the case x ∉ [0,1) of
+  Proposition 4.7 use, the principle is false.
+- **R2** (§6.2(3), line 788). Replace "the known loss is $n^{1+1/r+1/s}$~\cite[Theorem~A]{LL} and the necessary loss is $n$
+  (Theorem~\ref{t:intro-forms} with Remark~\ref{r:complex})." by "the known loss is at most of order
+  $n^{1+1/r+1/s}$~\cite[Theorem~A]{LL}, and for $r,s\in[1,2]$ a loss of order at least $n$ is necessary
+  (Theorem~\ref{t:intro-forms} with Remark~\ref{r:complex}); for $r>2$ or $s>2$ we have no lower bound."
+- **R3** (§1.4, line 157). Replace "So Theorem~\ref{t:intro-forms} shows that any implication from $(\F^{r,s}_1)$ to
+  $(\F^{r,s}_n)$ valid for all bilinear forms on $L^\infty_c(\R)\times L^\infty_c(\R)$ must lose a factor at least linear
+  in $n$; in particular, for $r,s\in[1,2]$ the exponent" by "So Theorem~\ref{t:intro-forms} shows that, for $r,s\in[1,2]$
+  with $1/r+1/s>1$, any implication from $(\F^{r,s}_1)$ to $(\F^{r,s}_n)$ valid for all bilinear forms on
+  $L^\infty_c(\R)\times L^\infty_c(\R)$ must lose a factor at least linear in $n$; in particular, for these $r,s$ the
+  exponent".
+
+Optional changes:
+- **O1** `code/check_constants.py` docstring: "Theorems 1.7 and 1.8" → "Theorems 1.6 and 1.7".
+- **O2** Abstract: "Hence the exponent of $n$ in any general implication from scalar to convex body sparse forms is at
+  least $1$." → "Hence, for such $r,s$, the exponent of $n$ in any general implication from scalar to convex body $(r,s)$
+  sparse forms is at least $1$."
+- **O3** Abstract: "with a constant of order $n^{1+1/r+1/s}$" → "with a constant $O(n^{1+1/r+1/s})$ when $1/r+1/s>1$".
+- **O4** §1.1, line 67: "The quoted passage asks whether" → "The quoted passage raises the question whether".
+- **O5** §1.3 item 2: after "with exceptional set of relative measure $\varepsilon$" add "(and stable under replacing the
+  exceptional cubes by any disjoint family covering them, compare Remark~\ref{r:NPTV})".
+- **O6** §1.3 item 3 or Remark 4.12: add the one-line real-to-complex step for general forms. For real $u_j,v_k$,
+  $|\Lambda(u,v)|\le\sum_{j,k}|\Lambda(u_j,v_k)|\le4C\eta^{-1}\int\mathcal M_{r,s}(u,v)$ by Lemma 2.2, and then
+  [LL, proof of Thm 3.4] applies. This justifies "$\gamma^{r,s}_n\lesssim n^{1+1/r+1/s}\gamma^{r,s}_1$" for real forms.
+- **O7** Remark 3.2: the example is on $[0,1)\subset\R$; for $d>1$ use $\rho_j(x_1)$ (cosmetic).
+- **O8** Remark 4.10: mention that the two parity parts are $L^2$-bounded (norm $\le\frac12$), which is part of NPTV's
+  definition of a big Haar shift.
+- **O9** Lemma 5.3 (Cotlar step): write the positive part, $(|T_\varepsilon F(x)|-c'MF(x))_+\le|TF(\xi)|$ on $E$, before
+  taking square roots.

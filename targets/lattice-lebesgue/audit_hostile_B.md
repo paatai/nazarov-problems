@@ -1,8 +1,8 @@
-STATUS: NEAR-FINAL (2026-12-07 17:25 UTC). Verdict VALID WITH FIXES. No fatal error found. Six minor, fully specified fixes (F1–F6).
+STATUS: FINAL (2026-12-07 17:16 UTC). Verdict VALID WITH FIXES. No fatal error found. Seven minor, fully specified fixes (F1–F7).
 Corollary C2 is VALID, so constructor A §7, `NOTE.md` C9 and `AUDIT.md` ("smallest open case") are refuted: Example O satisfies (C).
-Literature: C2 is in substance a 1993 remark of Travaglini. The curved case of C3 is known from Liflyand–Ramm–Zaslavsky 1996 (power growth).
-The novelty claim for piecewise-C² cusp domains must be withdrawn. Theorems A/B, Lemma Q, B1–B4, D and E are new as far as we can tell.
-Still to do: the N = 256 multiscale numerics.
+Literature: C2 is in substance a 1993 remark of Travaglini. The curved case of C3, and with it all cusp domains, is known from
+Liflyand–Ramm–Zaslavsky 1996 (power growth). The novelty claim for piecewise-C² cusp domains must be withdrawn. Theorems A/B, Lemma Q,
+B1–B4, D and E are new as far as we can tell.
 
 # N223 lattice-lebesgue — hostile audit B (with literature check) of `constructor_B.md`
 
@@ -22,6 +22,7 @@ constants numerically (§3). None of the issues found breaks a proof. The fixes 
 - F4: an unjustified sentence in Proposition D.
 - F5: wording of the B3 cusp remark.
 - F6: novelty wording.
+- F7: one false sentence about numerical ratios in §8, which no proof uses.
 
 | Item | Verdict | Fix | Literature (§4) |
 |---|---|---|---|
@@ -32,7 +33,7 @@ constants numerically (§3). None of the issues found breaks a proof. The fixes 
 | **Corollary C2 (Example O)** | **VALID** | — | **in substance known** (Travaglini 1993 remark, no written proof) |
 | Corollary C3(a) | VALID WITH FIXES | F1 | partly known (LRZ 1996 for arcs with a curved piece; Yudin for convex W) |
 | Corollary C3(b) | VALID | — | partly known (Travaglini 1993 remark) |
-| Corollary C3(c) | VALID WITH FIXES | F2, F6 | known in substance (LRZ 1996 curved case; Travaglini 1993 polygonal case) |
+| Corollary C3(c) | VALID WITH FIXES | F2, F6 | largely known (LRZ 1996 curved case, incl. all cusps; Travaglini 1993 single-angle case) |
 | Corollary C4(i) | VALID WITH FIXES | F3 | partly known (same as Theorem C) |
 | Corollary C4(ii) | VALID | — | known (Kolomoitsev–Lomako 2018, Thm 4.2) |
 | Theorems A₀, A (K = 4) | VALID | — | new as far as we can tell (elementary) |
@@ -44,10 +45,10 @@ constants numerically (§3). None of the issues found breaks a proof. The fixes 
 | Proposition D | VALID WITH FIXES | F4 | consequence of the above |
 | Fact F | VALID | — | standard |
 | Proposition E (given (BA)) | VALID | — | new as far as we can tell (standard ingredients) |
-| (BA) for α = (θ, θ²), θ real cubic | VALID | — | classical (Perron/Cassels norm argument) |
+| (BA) for α = (θ, θ²), θ real cubic | VALID | — | classical (standard norm argument) |
 | Conditional case (S) | VALID as stated | — | (S) is Schmidt's 1970 theorem on linear forms; the [conditional] label is over-cautious |
 | ML-B ⇒ (Q*_2) | VALID | — | — |
-| §8 numerics | reproduced so far: N = 32, 64 rows; Lemma Q, Lemma W values | — | — |
+| §8 numerics | reproduced (`model1d`; `multiscale2d` N = 32, 64, 256; `dirty` N ≤ 256; `maxcentre` N = 64), except one ratio claim | F7 | — |
 
 **Example O.** Constructor A's §7 claim that Example O is open is **refuted**. Corollary C2 proves
 ‖ℤ² ∩ (NW_O + b)‖ ≥ (C₀²/16)[ln²(0.0041N) − 2.41] for all real N ≥ 343 and all b ∈ ℝ². I checked this by hand, and §3 checks the geometry
@@ -100,13 +101,18 @@ Withdraw the claim for "any domain whose boundary is piecewise C² with cusps �
 - If some arc has a point of non-zero curvature, Liflyand–Ramm–Zaslavsky (J. Fourier Anal. Appl. 2 (1996) 287–301; Liflyand 2006,
   Thm 4.2 and Thm 1.3) already give L ≳ N^{1/2}. Their hypothesis is local: one boundary piece of smoothness > 1 with non-vanishing
   curvature. This is much stronger than ln²N.
-- If all arcs are straight, a vertex of conv W is an angle point, which is Travaglini's partially polygonal case (remark, no proof).
+- A genuine cusp (two arcs tangent at a tip) needs a curved arc, so every cusp domain of class (c) falls under the previous case.
+- If all arcs are straight, Travaglini's remark covers W whenever W agrees with one convex angle near some point. Only vertices where W is
+  a union of several sectors are new (C3(b)).
 
-Suggested wording for row C3: "partly known: curved case LRZ 1996 (power growth, b = 0); polygonal case Travaglini 1993 (remark);
-new: complete proof, uniform in real N and b ∈ ℝ², and arcs that are not straight but contain no piece of non-vanishing curvature
-(C3(a), e.g. convex C¹ arcs with zero curvature a.e.)." The rounded-square example on l. 179–180 may stay as an example not covered by
+Suggested wording for row C3: "partly known: curved case, hence all cusp domains of (c), LRZ 1996 (power growth, b = 0); single-angle
+case Travaglini 1993 (remark, no proof). New: complete proof, uniform in real N and b ∈ ℝ²; multi-sector vertices; arcs that are not
+straight but contain no piece of non-vanishing curvature (C3(a), e.g. convex C¹ arcs with zero curvature a.e.)." The rounded-square example on l. 179–180 may stay as an example not covered by
 Yudin (non-convex) or LRZ (no curved C^{1+} piece). It is covered by Travaglini's remark only if one reads "angle" there to include reflex
 angles (at the junctions of the cusps).
+
+**F7 (§8, l. 412; numerical evidence only).** Replace "and ≤ 1.5 for a, b ≤ 4" by "≤ 1.22 for a, b ≤ 3 and ≤ 1.85 for a, b ≤ 4
+(1.845 at (4, 4))". My rerun of `multiscale2d.py 256` gives this ratio table (§3).
 
 Optional, not required:
 
@@ -286,14 +292,26 @@ inequality and Fubini. v ∈ ℤ² is needed so that e(v·s) is a character, and
   - Lemma 1 is respected: ‖R‖ ≥ ‖w1_R‖.
   - All supported points lie in the cone, and the first nonempty column is m₀.
   - S/ln²N grows slowly (0.08 → 0.11), as the ln² bound with an additive loss predicts.
-  - ‖w1_R‖/S ≈ 0.6 is consistent with C₀ ≤ 0.6, the regime in which MPS is known.
-- Constructor B's numerics (`code_B/`): `model1d.py` and the N = 32, 64 rows of `multiscale2d.py` reproduce §8. N = 256: pending.
+  - ‖w1_R‖/S ≈ 0.60–0.67. So (F4) needs only C₀ ≤ 0.59 at these sizes, and known admissible MPS constants are much smaller.
+- Constructor B's numerics (`code_B/`): `model1d.py` and the N = 32, 64 rows of `multiscale2d.py` reproduce §8.
+- `python3 multiscale2d.py 256` (57 s, one core) also reproduces §8:
+  - ‖[0,N]²‖ = 10.470; ¼ΣT = 0.690 (square), 1.227 (W_O); ‖NW_O‖ = 30.871.
+  - Square diagonal T_{a,a} = .0791 .0549 .0504 .0492 .0486 .0516 .0637.
+  - The ratio T_{a,b}(W_O)/T_{a,b}(square) is 1.000–1.001 for a, b ≤ 2, and grows to 4.30 at the largest scales.
+  - But it is **1.845 at (a, b) = (4, 4)**, so the sentence "≤ 1.5 for a, b ≤ 4" (l. 412) is false. The correct bounds are ≤ 1.22 for
+    a, b ≤ 3 and ≤ 1.85 for a, b ≤ 4. This is fix F7 (numerical evidence only; no proof uses it).
+- `python3 dirty.py square,sturm,sturm_inf,random 32 64 128 256` reproduces every entry of the §8 table for N ≤ 256 to the printed digits,
+  e.g. N = 256: 10.29, 42.56, 0.250, 37.13, 1.208, 156.6. It also reproduces the grid-factor remark: 0.1% for the halos and 5% for the
+  square at N = 128.
+- `python3 maxcentre.py sturm_inf 64`: max_v T_{1,1} = 0.946 ("up to 0.95 at (1,1)" confirmed) and ¼Σ max_v T = 1.11. The N = 128 and
+  256 maxcentre figures were not rerun.
 
 ## 4. Literature (duty 2)
 
 Sources read (texts in `/tmp/llp_audit1/src`, `/tmp/ll_host`, `/tmp/ll_hostB/src`; none in the repository):
 
-1. G. Travaglini, Polyhedral summability of multiple Fourier series, Colloq. Math. 65 (1993) 103–115. Read in full, in particular:
+1. G. Travaglini, Polyhedral summability of multiple Fourier series (and explicit formulas for Dirichlet kernels on Tⁿ and on compact Lie
+   groups), Colloq. Math. 65 (1993) 103–115. Read in full, in particular:
    - Theorem 1. Its lower-bound proof (p. 107) concerns summability polyhedral sets: finite unions of non-overlapping integer convex
      polyhedra, origin interior, convexity not needed. The proof fixes a vertex a and takes a smooth cut-off Φ at a, then ‖D_N‖₁ ≥
      c‖ψ_N ∗ D_N‖₁; "Now Yudin's proof works for the polynomial ψ_N ∗ D_N with minor changes."
@@ -312,11 +330,12 @@ Sources read (texts in `/tmp/llp_audit1/src`, `/tmp/ll_host`, `/tmp/ll_hostB/src
    Announced earlier as Thm 1.3 ([L2] VINITI 1986; [L3] Trudy MIAN 180 (1987)).
 4. L. Brandolini, Fourier transform of characteristic functions and Lebesgue constants for multiple Fourier series, Colloq. Math. 65 (1993)
    51–59. Assumes ∂C is a *global* manifold of class [N/2] + 5 and gives L ≍ τ^{(N−1)/2}. It does not cover corners or cusps.
-5. Yu. Kolomoitsev, T. Lomako, On the growth of Lebesgue constants for convex polyhedra, Trans. Amer. Math. Soc. 370 (2018)
+5. Yu. Kolomoitsev, T. Lomako, On the growth of Lebesgue constants for convex polyhedra, Trans. Amer. Math. Soc. 370 (2018) 6909–6932
    (arXiv:1801.00608). Thm 4.2: [0, n₁] × ⋯ × [0, n_d] ⊂ P ⊂ ℝ^d₊ implies L(P) ≳ ∏ log(n_j + 1), via the polydisc Hardy inequality. The
    proof never uses convexity, so it gives C4(ii). It does not apply to W_O, which lies in no translate of a quadrant having a large box
    at the vertex.
-6. J. M. Ash, L. De Carli, Growth of L^p Lebesgue constants for convex polyhedra and other regions, Trans. Amer. Math. Soc. 361 (2009).
+6. J. M. Ash, L. De Carli, Growth of L^p Lebesgue constants for convex polyhedra and other regions, Trans. Amer. Math. Soc. 361 (2009)
+   4215–4232.
    Caution: §1.3 says that for bounded B with non-empty interior "When p = 1, the expected lower bound estimate of γ log^m(1 + N) is
    valid". No proof or citation is given there, and this contradicts the open status recorded by Liflyand 2006 §4.2. We treat it as an
    unsupported remark, not as a solution of (C).
@@ -366,28 +385,38 @@ Conclusions per claim:
   remarks the planar one-angle case. New: complete proof, multi-sector and complementary (reflex) cones, real apex, real N and
   translations, explicit constants.
 - Theorem C′, C1(ii): **new as far as we can tell** (a localized Yudin argument; the method is A's Proposition 3 fibre argument).
-- C2 (Example O): **known in substance** (Travaglini 1993 remark on partially polygonal sets; W_O − (½, ½) is partially polygonal up to its
-  four cusp-tip points, which change L_N by ≤ 4). New: complete proof, constants, real N, all b. In any case the remark settles that
-  Example O was never an open case.
+- C2 (Example O): **known in substance**, from Travaglini's 1993 remark on partially polygonal sets.
+  - The closure of W_O minus (½, ½) is partially polygonal: compact, the closure of its interior, rectifiable boundary, origin interior,
+    and equal to a right angle near (−½, −½).
+  - Its integer dilates give L_N(W_O) for even N, up to the ≤ 4 cusp-tip points, which change the norm by ≤ 4. For odd N they give the
+    translate b = (½, ½).
+  - New: a complete proof, constants, real N, all b.
+  - Either way, Example O was never an open case.
 - C3(a): **partly known**. If Γ contains a piece of smoothness > 1 with non-vanishing curvature: LRZ 1996 (≳ N^{1/2}). If W is convex:
   Yudin 1979. New as far as we can tell: non-straight convex arcs without such a piece (e.g. C¹ arcs with zero curvature a.e., or polygonal
   arcs with infinitely many vertices accumulating) in non-convex W.
 - C3(b): **partly known** (Travaglini 1993 remark for one angle; Theorem 1 for integer polyhedral sets). New: finite unions of sectors with
   real data, with proof.
-- C3(c): **known in substance**. Curved case: LRZ 1996 (stronger, power growth, for b = 0); the difference between closed W and open int W
-  is O(N^{1/3} + ln N) lattice-point terms, negligible against N^{1/2}. Polygonal case: Travaglini 1993 remark. New: a unified,
-  self-contained ln² proof, uniform in real N and b ∈ ℝ². This also makes `NOTE.md` C6 unconditional.
+- C3(c): **largely known**.
+  - Curved case: LRZ 1996 gives the stronger power growth, for b = 0. LRZ's own proof localizes to a disc around the curved piece. There,
+    closed W versus open int W changes the localized kernel by the O(N^{2/3}) lattice points of a strictly convex arc (Jarník's bound),
+    i.e. by O(N^{1/3}) in L¹ ≤ L².
+  - Every genuine cusp of class (c) involves a curved arc, so all cusp domains of the class fall under the curved case.
+  - Polygonal case: covered by Travaglini's remark whenever W agrees with one convex angle near some point (e.g. at a straight-sided wedge
+    tip).
+  - New: hull vertices where W is a union of several sectors (only C3(b) handles them); a unified, self-contained ln² proof, uniform in
+    real N and b ∈ ℝ². This also makes `NOTE.md` C6 unconditional.
 - C4(ii): **known** (Kolomoitsev–Lomako 2018 Thm 4.2; `audit_hostile.md`).
 - Theorems A₀/A, Lemma Q, Theorem B, Lemma W, B1–B4, Proposition D, ML-B: **new as far as we can tell**. No multiscale-localization or
   perturbative lower bound for Lebesgue constants was found. The ingredients are elementary: Fubini, Poisson summation, the conjugate
   kernel, Cauchy–Schwarz.
 - Fact F: **standard** (Poisson summation; the Wiener algebra norm of smooth bumps).
 - Proposition E: **new as far as we can tell**. Its ingredients are standard: coset restriction, Minkowski's second theorem, Yudin-type
-  convex bound. (BA) for (θ, θ²) with θ cubic is classical (Perron/Cassels); (S) is Schmidt 1970.
+  convex bound. (BA) for (θ, θ²) with θ cubic is classical (the standard norm argument); (S) is Schmidt 1970.
 
 ## 5. Bottom line for the coordinator
 
-- Constructor B's results are correct after F1–F6. None of the fixes affects any displayed bound except C4(i), which needs r ≤ N.
+- Constructor B's results are correct after F1–F7. None of the fixes affects any displayed bound except C4(i), which needs r ≤ N.
 - Example O is not open. This should be corrected in `NOTE.md` C9, `AUDIT.md` lines 10 and 55, and the paper's §7, citing Travaglini's
   remark and constructor B's C2.
 - The genuinely open problem remains (Q*_2) with positive-density, non-quasi-periodic protrusions at almost all scales near every corner

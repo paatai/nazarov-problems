@@ -1,7 +1,7 @@
 # NOTE — sphere-skeletons (problem N069 = P037-Q7 = ATT-nsv-allocation-maxima-graph)
 
-Status line: locked note, first version (note-writer = constructor A), 2026-12-07. Nothing below is audited.
-The ledger (§6) is updated at the end of the session from `constructor_A.md`.
+Status line: locked note (note-writer = constructor A), 2026-12-07; §5 last item and §6 updated at the end of the session from
+`constructor_A.md`. Nothing below is audited.
 
 ## 1. Source (verbatim)
 F. Nazarov, M. Sodin, A. Volberg, *Transportation to random zeroes by the gradient flow*, Geom. Funct. Anal. 17 (2007),
@@ -105,18 +105,25 @@ Hard: (S0)(ii) (codimension-one phenomenon in a finite-parameter family), exclus
 - First-order Melnikov conditions alone cannot exclude persistent saddle connections in a finite family (finitely many
   conditions); do not claim (S0)(ii) from them.
 
-## 6. Claims ledger (planned; tags updated from `constructor_A.md` at the end of the session)
+- (added after the numerics) The planar-style candidate "$\mathcal T_N$ = connected plane multigraphs with $N$ faces, minimum degree
+  $\ge3$ and no isthmus" is too weak on the sphere: for $N=4$ it allows 10 maps, of which only 6 occur in $3\cdot10^4$ samples; the
+  missing ones all have a doubled edge in the dual zero graph. Do not use it as the target statement.
+
+## 6. Claims ledger (final tags of this session; proofs in `constructor_A.md`, none audited yet)
 | id | claim | tag |
 |---|---|---|
-| L0a | a.s. all critical points of $V$ are nondegenerate | [to prove] |
-| L0b | a.s. no saddle–saddle connection | [to prove] |
-| L1 | MS ⇒ $K$ connected, faces = the $N$ basins (open disks), $\#\text{saddles}=N+M-2$ | [to prove] |
-| L2 | MS ⇒ isthmus ⇔ loop saddle; degree-1 vertex ⇒ loop saddle with zero-free side of area $2\theta/N$ | [to prove] |
-| L3 | MS ⇒ a loop vertex of degree 2 forces $N=2$; a loop vertex of degree 3 is incident to an isthmus | [to prove] |
-| L4 | realisation principle: $\mathcal T_N$ = types of MS configurations | [to prove] |
-| L5 | $M\le2N-4$ for every configuration of $N\ge3$ distinct points (nondegenerate maxima) | [to prove] |
-| L6 | $\mathcal T_1=\{$one vertex, no edge$\}$, $\mathcal T_2=\{$one vertex with one loop$\}$ | [to prove] |
-| L7 | $N=3$: figure-eight and theta occur; every other type is the digon-with-loop or has an isthmus | [to prove] |
-| L8 | symmetric families: dipole $D_N$ ($N\ge3$), duals of Platonic solids, ... | [to prove] |
-| L9 | conjectural characterisation of $\mathcal T_N$ | [conjecture] |
-| L10 | numerics for $N\le7$ | [numerical] |
+| L0a | a.s. all critical points of $V$ are nondegenerate (Prop 2) | [proved] |
+| L0b | a.s. no saddle–saddle connection | [conditional on Lemma P: no saddle connection persists on an open set] |
+| L1 | MS ⇒ $K$ connected, faces = the $N$ basins (open discs, area $4\pi/N$), $\#\text{saddles}=N+M-2$ (Thm 1) | [proved] |
+| L2 | MS ⇒ isthmus ⇔ loop saddle; 2-edge cut ⇔ double edge of $G$; degree-1 vertex ⇒ zero-free bulb of area $2\theta/N$ | [proved] |
+| L3 | MS ⇒ a loop vertex of degree 2 forces $N=2$; a loop vertex of degree 3 is incident to an isthmus | [proved] |
+| L4 | realisation principle: $T\in\mathcal T_N$ iff $T$ is the type of some MS configuration (Prop 3) | [proved] |
+| L5 | critical points = fixed points of $z\mapsto\overline{R(z)}$, $R=p'/(Np-zp')$; maxima ⇔ $\lvert R'\rvert<1$; $M\le2N-4$ ($N\ge3$), sharp for $N=3,4,6,12$ (Thm 4, Lemma 3.3) | [proved] |
+| L6 | $\mathcal T_1=\{$one vertex, no edge$\}$, $\mathcal T_2=\{$one vertex with one loop$\}$ | [proved] |
+| L7 | $N=3$: figure-eight, theta $\in\mathcal T_3\subset\{$figure-eight, theta, digon-with-loop, dumbbell, two lollipops$\}$ | [proved] |
+| L7' | $\mathcal T_3=\{$figure-eight, theta$\}$ | [conditional on Conjecture C for $N=3$ (no loop at a maximum when $M=2$)]; [numerical] |
+| L8 | $D_N$ ($N\ge3$), petals and nested chains ($N\ge3$), $K_4$, cube, dodecahedron skeletons occur | [proved] |
+| L8' | $N=4$: theta-with-loop and dual of diamond occur; wheels; cube/dodecahedron zeros give octahedron/icosahedron | [numerical] |
+| L9 | Conjecture C: the zero graph $G$ is simple ($K$ 3-edge-connected); $\mathcal T_N=\{G^*: G$ connected simple plane map on $N$ vertices$\}$ | [conjecture] |
+| L10 | $\approx1.04\cdot10^5$ samples, $N=3..8$: no non-simple $G$, no loop saddle, no degree-2 maximum; type lists = prediction for $N=3,4$; $N=5$: 14 of 25 predicted, none outside | [numerical] |
+| L11 | a.s. MS via first-order Melnikov conditions | [failed] |
