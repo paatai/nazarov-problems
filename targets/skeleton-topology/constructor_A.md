@@ -81,6 +81,19 @@ zero, (ii) would give a cycle in $K_{in}$. $\square$
 So "isthmus" splits into: (Q-a) zero-free bulbs (equivalently, degree-1 vertices), and (Q-b) bulbs containing zeros with
 $K_{in}$ not a tree.
 
+**Corollary (bridges) [proved].** An edge-end $e$ at a vertex $m$ belongs to an isthmus iff the two sectors of $m$
+adjacent to $e$ lie in the same basin (`lem:sides`(b)). Let $m$ be the vertex of a bridge $s'$ (a loop of $K$), with
+ends $e_1,e_2$, and let $C$ be the Jordan curve $e_{s'}\cup\{m\}$. The other edge-ends at $m$ form two cyclic blocks,
+one inside $C$ and one outside. The sectors adjacent to $e_1,e_2$ on the outer side of $C$ lie in $B(a_{\rm out})$,
+and those on the inner side in $B(a_{\rm in})$ (`lem:sides`(b)). Hence, if a block has exactly one edge-end, that edge
+is an isthmus (a loop saddle at $a_{\rm out}$, resp. $a_{\rm in}$). The outer block is nonempty a.s. (`lem:bridge`(ii)).
+So **a.s., every bridge vertex has degree $\ge4$, or carries an isthmus.** In particular Conjecture A (§5) implies
+$\deg\ge4$ at every bridge vertex, sharpening the bound $\deg\ge3$ of `lem:bridge`(ii). Conversely, a robust bridge at
+a degree-3 vertex would give $\mathbb P(\text{isthmus})>0$ by §4.1: this is a constructive route to (Q-b). It is
+consistent with the gef-basins data: about $2\%$ of the saddles are bridges, and a degree-3 bridge vertex whose isthmus
+saddle lay in the search window would have shown up as a loop saddle; none did [numerical, inferred, not separately
+counted].
+
 ## 2. Numerical exploration (evidence only) — log
 - `code_A/lattice_model.py`: $U_\sigma(z)=\log|\theta_1(\sqrt\pi z,e^{-\pi})|-y^2$ is exactly $\sqrt\pi(\mathbb Z+i\mathbb Z)$-periodic
   (checked to $4\cdot10^{-16}$; gradient checked against finite differences); local modifications
@@ -383,6 +396,7 @@ no loop saddle"; for degree-1 vertices, "no max–saddle births inside basins".
 |---|---|---|
 | C1 | a.s. $K$ connected, locally finite; faces = basins; sides of $e_s$ = $B(a_1(s)),B(a_2(s))$ | [proved, assembled from cited lemmas] |
 | C1' | loop saddle $\iff$ isthmus of $K$; degree-1 vertex $\iff$ loop saddle with zero-free bulb | [proved] |
+| C1'' | a.s. every bridge vertex has degree $\ge4$ or carries an isthmus (so Conjecture A $\Rightarrow$ bridge vertices have $\deg\ge4$) | [proved] (§1.3 Corollary) |
 | C2 | patches satisfy (T1),(T2); `lem:bridge`(ii) is implied by (T1)-(T2) | [proved] / definitional |
 | C3 | soft realisation principle §4.1 | [proved modulo routine continuous dependence] |
 | C4a | zero-free loop $\iff$ interior critical point of a Neumann potential (§3.3, §3.5) | [proved modulo §3.3(iii) routine + Melnikov sign (§3.5, case $S=0,P\ge1$) + §3.5 corner gap] |
