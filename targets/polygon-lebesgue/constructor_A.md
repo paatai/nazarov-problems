@@ -1,6 +1,6 @@
 # Constructor A — N135 / P006-Q1 (polygon-lebesgue)
 
-Version 2 (2026-12-07). Full proofs of the main results below. Tags follow `targets/ROLES.md`; "[proof written]" means a
+Version 3 (2026-12-07; v3 adds §9.2–9.4: inhomogeneous sums and general polygons). Full proofs of the main results below. Tags follow `targets/ROLES.md`; "[proof written]" means a
 complete proof is in this file but it has **not** yet been audited or blindly reconstructed, so nothing here is final.
 
 ## 0. Results
@@ -33,8 +33,20 @@ $I_\lambda(\alpha)=\frac{2}{\pi^3}\log^2\lambda+O_A(\log\lambda\log\log\lambda)$
 **Corollary 4 (polygon).** If $\mu(\alpha)=2$ then $\lim_{\lambda\to\infty}L_\lambda(W_\alpha)/\log^2\lambda=\frac{8}{\pi^3}$; if $\mu(\alpha)>2$ there is no limit.
 **[conditional on two cited results of [NP]: formula (*) and $\iint|\widetilde{\mathcal D}_\lambda|\sim\frac6{\pi^3}\log^2\lambda$; §9]**
 
+**Theorem 2′ (inhomogeneous sums, §9.2).** Theorems 1–2 hold for $\sum_{m=M_1}^{M_2}\{\alpha m+\theta\}e(mt)$ with any real shift $\theta$
+and any window ($\log\lambda$ replaced by $\log N$, $N=M_2-M_1$; $q_n\le\max(|M_1|,|M_2|)<q_{n+1}$). **[proof written, §9.2]**
+
+**Corollary 5 (polygons without parallel sides).** If $W$ has $s$ sides, no two parallel, $s'$ of them with irrational slopes, all of
+irrationality exponent $2$, then $L_\lambda(W)/\log^2\lambda\to\frac2{\pi^3}(s+s')$; e.g. $\frac{12}{\pi^3}$ for a triangle with three quadratic-irrational
+slopes. **[conditional on [NP §6, Proposition 2 I–II]; §9.3]**
+
+**Proposition 6 (parallel sides).** If every irrational slope of $W$ has irrationality exponent $2$ and its sides lie on at most two lines
+(e.g. $W$ convex), then $L_\lambda(W)=\frac1{2\pi^2}\big(\sum_j\mathcal M_{\alpha_j}+\sum_{\alpha_j\notin\mathbb Q}\mathcal M_{\alpha_j}\big)\log^2\lambda+o(\log^2\lambda)$ (NP's notation).
+**[proof written; conditional on [NP §6, Proposition 2 I–II]; §9.4]**
+
 So the answer to N135 is **yes**: e.g. for the triangle $W_\alpha$ with $\alpha=(\sqrt5-1)/2$ (one side of irrational slope),
-$L_\lambda(W_\alpha)/\log^2\lambda\to8/\pi^3$, i.e. the irrational side counts as two sides in the constant $\frac{2}{\pi^3}\#\{\text{sides}\}$.
+$L_\lambda(W_\alpha)/\log^2\lambda\to8/\pi^3$, i.e. the irrational side counts as two sides in the constant $\frac{2}{\pi^3}\#\{\text{sides}\}$; and also for
+polygons all of whose slopes are irrational (Corollary 5). In general, each irrational direction of exponent $2$ counts twice (Proposition 6).
 
 **Mechanism.** For $\alpha\approx p/q$ the sum is *exactly* a combination of $q$ shifted Dirichlet kernels ("peaks") with
 weights $|w_k|\approx\frac1{2\pi|k|}$ at the points $pk/q$ (Lemma 1). Peak $k$ dominates its neighbourhood of radius
@@ -217,7 +229,9 @@ $\log\frac{\lambda}{q_n}\le\log(a_{n+1}+1)$, so Theorem 2 gives $I_\lambda(\alph
 *Quantitative by-product.* Theorem 2 also describes $\mu(\alpha)>2$ on every scale $[q_n,q_{n+1})$ with $\log A_n=o(\log q_n)$:
 $I_\lambda/\log^2\lambda=\frac{2}{\pi^3}\big(1-(1-\frac{\log q_n}{\log\lambda})^2\big)+o(1)$, which dips to $\frac2{\pi^3}\frac{2M'-1}{M'^2}$ at $\lambda=q_n^{M'}$.
 
-## 9. Corollary 4 (polygons) [conditional on cited results of NP]
+## 9. Polygons [conditional on cited results of NP]
+
+### 9.1 The triangle $W_\alpha$ (Corollary 4)
 
 Cited inputs: (i) [NP §0 item 3), formula (*); re-derived in NP §1] $L_\lambda(W_\alpha)=\iint|\widetilde{\mathcal D}_\lambda|+I_\lambda(\alpha)+O(\log\lambda\log\log\lambda)$;
 (ii) [NP §0 item 3) ("the first term is equivalent to $\frac6{\pi^3}\log^2\lambda$"); NP §6 Proposition 2 I) with $\mathcal M_\alpha=\frac4\pi$ for each of the
@@ -227,13 +241,101 @@ $\mu(\alpha)>2\Rightarrow$ no limit. I checked the derivation of (*) from the de
 $\|R\|_1\le C\log\lambda$ ([NP §1]): splitting at $|s|=1/\log\lambda$ and using that for each $s$ the $t$-integral of the middle term equals $I_\lambda(\alpha)$
 gives (*); the decomposition itself is NP's (Euler–Maclaurin in $n$ plus the Fourier series of $\{n\}$), which I did not re-verify line by line.
 
-**Remark (other polygons; sketch, not a claim).** The proof of Theorem 1 uses only $|T_k|$ and Lemma 3, so it extends to
-$f(t)=\sum_{a\lambda\le m\le b\lambda}\{\alpha m+\theta\}e(mt)$ with arbitrary real $\theta=\theta(\lambda)$: for $\alpha=p/q$,
-$\{pm/q+\theta\}=\{(pm+j_0)/q\}+\beta/q$ ($j_0=\lfloor q\theta\rfloor$, $\beta=\{q\theta\}$), and Lemma 1 gives weights $w_ke(-kj_0/q)$ of the same moduli,
-with kernels $e(M_1(\cdot))D_{M_2-M_1}$; the reduction to $p/q$ produces $O(1)$ extra arithmetic-progression Dirichlet kernels (as noted in
-[NP §6]). Together with [NP §6 Proposition 2 II] this would give $L_\lambda(W)\sim\frac{2}{\pi^3}(s+s')\log^2\lambda$ for a polygon $W$ with $s$ sides,
-no two parallel, $s'$ of which have irrational slopes all of irrationality exponent $2$. Parallel irrational sides lead to coherent
-combinations of peaks whose phases depend on $\lambda$; not analysed.
+### 9.2 Inhomogeneous sums (Theorems 1′, 2′) [proof written]
+
+For integers $M_1\le M_2$, $N=M_2-M_1$, and reals $\beta,\theta$ put $f_\beta(t)=\sum_{m=M_1}^{M_2}\{\beta m+\theta\}e(mt)$ and
+$E(\tau)=\sum_{m=M_1}^{M_2}e(m\tau)=e(M_1\tau)D_N(\tau)$, so $|E|=|D_N|$.
+
+**Theorem 1′.** Under $(\mathrm S_c)$ for $p/q$ ($q\ge2$, $L=\log q+2$), for all integers $M_1\le M_2$ with $N\ge2$ and all real $\theta$:
+$$\Big|\,\|f_{p/q}\|_1-\frac2{\pi^3}\Big[\log^2N-\Big(\log^+\frac Nq\Big)^2\Big]\Big|\le C(\log N+L)\Big(\log L+\log\frac1c\Big).$$
+*Proof.* Let $j_0=\lfloor q\theta\rfloor$, $\beta_0=q\theta-j_0\in[0,1)$, $\bar p$ an inverse of $p$ mod $q$. For every integer $m$,
+$\{pm/q+\theta\}=\{\frac{pm+j_0}q\}+\frac{\beta_0}q$ (the numerator $((pm+j_0)\bmod q)+\beta_0$ is $<q$), and $pm+j_0\equiv p(m+\bar pj_0)\pmod q$, so
+Lemma 1 gives $\{\frac{pm+j_0}q\}=w_0+\sum_{k\in K_q}w_k\,e(-kj_0/q)\,e(-mx_k)$. Hence
+$$f_{p/q}(t)=\Big(w_0+\frac{\beta_0}q\Big)E(t)+\sum_{k\in K_q}w_k\,e(-kj_0/q)\,E(t-x_k).$$
+The weights have the moduli $|w_k|$ of Lemma 1 and $|E|=|D_N|$, so §7 applies verbatim with $\lambda$ replaced by $N$ and
+$T_k(t)=w_ke(-kj_0/q)E(t-x_k)$: (7.1) holds with $\Lambda_N$ (as $w_0+\beta_0/q\le1$); (F1)–(F4), Steps 1–3 and the majorant $M$ use only
+$|T_k|$; Lemma 3 holds for the kernels $E$ with the same constant, because
+$\sum_jc_jE(t-y_j)=e((M_2+1)t)\big[-\frac12\nu_2(\mathbb T)-\frac i2H\nu_2(t)\big]-e(M_1t)\big[-\frac12\nu_3(\mathbb T)-\frac i2H\nu_3(t)\big]$ with
+$\nu_2=\sum_jc_je(-(M_2+1)y_j)\delta_{y_j}$, $\nu_3=\sum_jc_je(-M_1y_j)\delta_{y_j}$; Lemma 5 and Step 6 involve only $|D_N|$. $\square$
+
+**Lemma 2′.** Let $\alpha$ be irrational, $q=q_n\ge2$, $p=p_n$, and $B=\max(|M_1|,|M_2|)<q_{n+1}$. Then for every real $\theta$,
+$\big|\|f_\alpha\|_1-\|f_{p/q}\|_1\big|\le C\log(N+2)$.
+
+*Proof.* $\gamma=\alpha-p/q$ has $|\gamma|<\frac1{qq_{n+1}}$, so $|\gamma m|<\frac1q$ for $M_1\le m\le M_2$. With $j_0,\beta_0$ as above and
+$r_m=(pm+j_0)\bmod q$: $\{pm/q+\theta\}=\frac{r_m+\beta_0}q$ and $\alpha m+\theta\equiv\frac{r_m+\beta_0}q+\gamma m\pmod1$. If $1\le r_m\le q-2$ the right side
+lies in $(0,1)$; if $r_m=0$ it lies in $(-\frac1q,\frac2q)$; if $r_m=q-1$ it lies in $(\frac{q-2}q,\frac{q+1}q)$. Hence
+$\{\alpha m+\theta\}=\{pm/q+\theta\}+\gamma m-\mathbb 1_{P_+}(m)+\mathbb 1_{P_-}(m)$ with $P_+=\{m:r_m=q-1,\ \gamma m\ge\frac{1-\beta_0}q\}$,
+$P_-=\{m:r_m=0,\ \gamma m<-\frac{\beta_0}q\}$. Each $P_\pm\cap[M_1,M_2]$ is a residue class mod $q$ cut by a half-line, i.e. an arithmetic
+progression of difference $q$, so $\|\sum_{m\in P_\pm\cap[M_1,M_2]}e(mt)\|_1\le\max_{J\le N}\Lambda_J\le C\log(N+2)$. Finally
+$\sum_{m=M_1}^{M_2}m\,e(mt)=e(M_1t)\big[M_1D_N(t)+\sum_{j=0}^Nj\,e(jt)\big]$ has norm $\le C(|M_1|+N)\log(N+2)\le3CB\log(N+2)$, and $|\gamma|B<\frac1q$. $\square$
+
+**Theorem 2′.** Let $\alpha$ be irrational, $M_1\le M_2$ integers, $N=M_2-M_1\ge e^2$, $B=\max(|M_1|,|M_2|)\le\rho N$ with $\rho\ge1$, and let $n$
+satisfy $q_n\le B<q_{n+1}$, $q_n\ge2$. Then for every real $\theta$
+$$\Big|\,\|f_\alpha\|_1-\frac2{\pi^3}\Big[\log^2N-\Big(\log^+\frac N{q_n}\Big)^2\Big]\Big|\le C\log(\rho N)\big(\log\log(\rho N)+\log(A_n+2)\big),\qquad
+\log^+\frac N{q_n}\le\log(2a_{n+1}+2).$$
+*Proof.* Lemma 2′, Lemma 4 and Theorem 1′ with $q=q_n\le\rho N$ (so $L\le2\log(\rho N)$, $\log L\le2\log\log(\rho N)$, $\log N+L\le3\log(\rho N)$);
+and $N\le2B<2q_{n+1}\le2(a_{n+1}+1)q_n$. $\square$
+
+### 9.3 Polygons without parallel sides (Corollary 5) [conditional on NP §6, Proposition 2 I–II]
+
+Setting of [NP §6] (draft lines 1206–1531). For a non-vertical side $\Gamma=\{a_\Gamma\le x\le b_\Gamma,\ y=\alpha_\Gamma x+\nu_\Gamma\}$ of $W$ put
+$f_{\Gamma,\lambda}(t)=\sum_{a_\Gamma\lambda\le m\le b_\Gamma\lambda}\{\alpha_\Gamma m+\lambda\nu_\Gamma\}e(mt)$, and for a slope $\alpha$ let
+$\mathcal G_\alpha(t,s)=\sum_{\Gamma:\alpha_\Gamma=\alpha}\varepsilon(\Gamma)e(\nu_\Gamma s)(e(b_\Gamma t)-e(a_\Gamma t))$ and $\mathcal M_\alpha$ the invariant mean of $|\mathcal G_\alpha|$ on $\mathbb R^2$
+($\varepsilon(\Gamma)=\pm1$ from NP's trapezoid decomposition; vertical sides have slope $\infty\in\mathbb Q$ and no boundary term). NP Proposition 2,
+with $\alpha_1,\dots,\alpha_d$ the distinct slopes:
+I) $\iint|\widetilde{\mathcal D}_\lambda|=\frac1{2\pi^2}\big(\sum_j\mathcal M_{\alpha_j}+o(1)\big)\log^2\lambda$;
+II) $L_\lambda=\iint|\widetilde{\mathcal D}_\lambda|+\sum_j\iint_{[-\frac12,\frac12]^2}\big|\sum_{\Gamma:\alpha_\Gamma=\alpha_j}\varepsilon(\Gamma)e(\nu_\Gamma\lambda s)f_{\Gamma,\lambda}(t)\big|\,dt\,ds+o(\log^2\lambda)$.
+A single side gives $\mathcal M_\alpha=\mathrm{mean}\,|e((b-a)t)-1|=\frac4\pi$, so $\frac1{2\pi^2}\mathcal M_\alpha=\frac2{\pi^3}$ (consistent with [NP §0 item 2)]).
+
+**Corollary 5.** Let $W$ be a polygon with $s$ sides, no two parallel, of which $s'$ have irrational slopes, each of irrationality
+exponent $2$. Then $\lim_{\lambda\to\infty}L_\lambda(W)/\log^2\lambda=\frac2{\pi^3}(s+s')$. For example, a triangle whose three slopes are
+distinct quadratic irrationals has limit $\frac{12}{\pi^3}$; so the answer is positive also if "irrational slopes" is read as "all slopes irrational".
+
+*Proof.* Each slope occurs once, so the $j$-th term of II equals $\|f_{\Gamma,\lambda}\|_{L^1(\mathbb T)}$ for the side $\Gamma$ of slope $\alpha_j$, and I gives
+$\frac{2s}{\pi^3}\log^2\lambda\,(1+o(1))$. Rational slope $p/q$: by the displayed formula in the proof of Theorem 1′, $\|f_{\Gamma,\lambda}\|_1\le(1+\sum_k|w_k|)\Lambda_N=O_q(\log\lambda)$,
+uniformly in the shift. Irrational slope of exponent $2$: Theorem 2′ with $M_1=\lceil a_\Gamma\lambda\rceil$, $M_2=\lfloor b_\Gamma\lambda\rfloor$, $\theta=\lambda\nu_\Gamma$, so
+$N=(b_\Gamma-a_\Gamma)\lambda+O(1)$, $B\le(|a_\Gamma|+|b_\Gamma|)\lambda+1$, $\rho$ bounded, $\log q_n\le\log B=\log\lambda+O(1)$; as in the proof of Cor. 3(b),
+$\log(A_n+2)+\log(2a_{n+1}+2)=o(\log q_n)$. Hence $\|f_{\Gamma,\lambda}\|_1=\frac2{\pi^3}\log^2\lambda+o(\log^2\lambda)$. Sum over the sides. $\square$
+
+### 9.4 Parallel sides (Proposition 6) [proof written; conditional on NP §6, Proposition 2 I–II]
+
+**Proposition 6.** Let $W$ be a polygon such that each irrational slope $\alpha_j$ of its sides has irrationality exponent $2$ and the sides of
+slope $\alpha_j$ lie on at most two lines (true for every convex $W$). Then
+$$L_\lambda(W)=\frac1{2\pi^2}\Big(\sum_{j}\mathcal M_{\alpha_j}+\sum_{j:\ \alpha_j\notin\mathbb Q}\mathcal M_{\alpha_j}\Big)\log^2\lambda+o(\log^2\lambda).$$
+So the limit exists, and each irrational direction counts twice.
+
+*Proof.* By I and II it suffices to show, for each irrational slope $\alpha$ with sides $\Gamma_1,\dots,\Gamma_g$ (lines $y=\alpha x+\nu_i$),
+$$\iint_{[-\frac12,\frac12]^2}|Q|=\frac{\mathcal M_\alpha}{2\pi^2}\log^2\lambda+o(\log^2\lambda),\qquad Q(t,s)=\sum_{i=1}^g\varepsilon_ie(\nu_i\lambda s)f_{\Gamma_i,\lambda}(t).$$
+Write $M_1^i=\lceil a_i\lambda\rceil$, $M_2^i=\lfloor b_i\lambda\rfloor$, $E_i(\tau)=\sum_{m=M_1^i}^{M_2^i}e(m\tau)$, $B=\max_i\max(|M_1^i|,|M_2^i|)\asymp\lambda$, and choose $n$ with
+$q_n\le B<q_{n+1}$, $p/q=p_n/q_n$. By Lemma 2′ (for each $i$ and each $s$; the factors $e(\nu_i\lambda s)$ are unimodular) we may replace $\alpha$ by
+$p/q$ at cost $O(\log\lambda)$. By the formula in the proof of Theorem 1′, with $j_i=\lfloor q\lambda\nu_i\rfloor$,
+$$Q_{p/q}(t,s)=Z(t,s)+\sum_{k\in K_q}w_k\,\mathcal K_k(t-x_k,s),\qquad \mathcal K_k(\tau,s)=\sum_{i=1}^g\varepsilon_i\,e(\nu_i\lambda s-kj_i/q)\,E_i(\tau),$$
+where $\|Z(\cdot,s)\|_1\le g\max_i\Lambda_{N_i}=O(\log\lambda)$. Fix $s$. The proof of Theorem 1 (Steps 1–5) applies to $S'=\sum_kT_k$,
+$T_k=w_k\mathcal K_k(\cdot-x_k,s)$, with (F1) replaced by $|T_k|\le\frac g8\phi_k$ (as $|E_i(\tau)|\le\frac1{2\|\tau\|}$), $M$ by $gM$, and $C_W$ by $g^2C_W$
+(apply Lemma 3, in the form used for Theorem 1′, to each $i$). Hence, uniformly in $s$,
+$\int_0^1|Q(t,s)|dt=\sum_k\int_{\mathrm{core}_k}|T_k(t,s)|dt+O_g\big(\log\lambda(\log\log\lambda+\log(A_n+2))\big)$, and the error is $o(\log^2\lambda)$ since
+$\mu(\alpha)=2$. Integrating in $s$, the main term is $\sum_k|w_k|\Phi_k(r_k)$ with $\Phi_k(r)=\int_{-1/2}^{1/2}\int_{-r}^{r}|\mathcal K_k(\tau,s)|d\tau\,ds$.
+Lemma 5′ below replaces Lemma 5 (with $\frac4{\pi^2}$ replaced by $\frac{\mathcal M_\alpha}\pi$ and an error $o(\log\lambda)$ per peak, which costs
+$o(\log\lambda)\sum_k|w_k|=o(\log^2\lambda)$); Step 6 then gives $\sum_k|w_k|\Phi_k(r_k)=\frac{\mathcal M_\alpha}{2\pi^2}\big[\log^2\lambda-(\log^+\frac\lambda q)^2\big]+o(\log^2\lambda)$, and
+$\log^+\frac\lambda{q_n}\le\log\frac{Cq_{n+1}}{q_n}=o(\log\lambda)$. $\square$
+
+**Lemma 5′.** In this setting, uniformly in $k\in K_q$ and $0<r\le\frac12$: $\Phi_k(r)=\frac{\mathcal M_\alpha}\pi\log^+(\lambda r)+o(\log\lambda)$ as $\lambda\to\infty$.
+
+*Proof.* For $|\tau|\le\frac12$: $\frac1{e(\tau)-1}=\frac1{2\pi i\tau}+O(1)$ and $|e((M_2^i+1)\tau)-e(b_i\lambda\tau)|+|e(M_1^i\tau)-e(a_i\lambda\tau)|\le8\pi|\tau|$, so
+$\mathcal K_k(\tau,s)=\frac{G_k(\lambda\tau,\lambda s)}{2\pi i\tau}+O(g)$ with $G_k(u,\sigma)=\sum_i\varepsilon_ic_ie(\nu_i\sigma)(e(b_iu)-e(a_iu))$, $c_i=e(-kj_i/q)$. Sides on
+the same line have the same $\nu_i$, hence the same $j_i$ and $c_i$; grouping by lines,
+$G_k(u,\sigma)=c^{(1)}e(\nu^{(1)}\sigma)h^{(1)}(u)+c^{(2)}e(\nu^{(2)}\sigma)h^{(2)}(u)$ with $h^{(l)}(u)=\sum_{\Gamma_i\subset\text{line }l}\varepsilon_i(e(b_iu)-e(a_iu))$ (and $h^{(2)}\equiv0$ if
+there is one line). The region $|\tau|<1/\lambda$ contributes $O(1)$ (there $|\mathcal K_k|\le\sum_i(N_i+1)=O(\lambda)$), so with $u=\lambda\tau$,
+$$\Phi_k(r)=\frac1{2\pi}\int_{1<|u|<\lambda r}\frac{\bar m_\lambda(u)}{|u|}du+O(1),\qquad \bar m_\lambda(u)=\frac1\lambda\int_{-\lambda/2}^{\lambda/2}|G_k(u,\sigma)|\,d\sigma .$$
+Since $x\mapsto|A+c\,e(x)B|$ is $1$-periodic, $\bar m_\lambda(u)=m(u)+O\big(\frac{g}{\lambda|\nu^{(2)}-\nu^{(1)}|}\big)$ with $m(u)=\int_0^1|h^{(1)}(u)+e(x)h^{(2)}(u)|dx$, which does not
+depend on $k$ or on the phases (this is where "at most two lines" is used). $m$ is a continuous function of finitely many characters
+$e(a_iu),e(b_iu)$, hence uniformly almost periodic, with mean $\bar m=\mathcal M_\alpha$ (compute the invariant mean of $|\mathcal G_\alpha|$ by averaging first
+in $s$). Uniform convergence of $\frac1U\int_x^{x+U}m$ to $\bar m$ gives $\int_1^X\frac{m(u)}u du=\bar m\log X+\eta(X)\log X+O(1)$ with $\eta(X)\to0$, and
+$\sup_{X\le\lambda}\eta(X)\log^+X=o(\log\lambda)$. $\square$
+
+*Remark.* With three or more parallel lines of the same irrational slope (possible for non-convex $W$) the phases
+$e(-k(j_i-j_{i'})/q)$ no longer drop out of $m$, and the main term becomes a weighted average over $k$ of phase-dependent means;
+not analysed.
 
 ## 10. Numerical evidence [numerical]
 
@@ -250,6 +352,11 @@ oversampling 4/16/32), `code_A/sweep.py` (convergent denominators), `code_A/swee
 - $\alpha=[0;1,2,1,3,1,2,1,1,2,5000,1,1,\dots]$ ($q_9=322$, $q_{10}=1610125$): inside $[q_9,q_{10})$, $I_\lambda$ is linear in $\log\lambda$ with slope
   $0.968$, matching the exact slope $\frac4{\pi^2}\big(\sum_{k\in K_q}|w_k|+w_0\big)=0.964$ for $q=322$ (the $w_0$ peak included). After $q_{10}$ the deficit
   relative to $\frac{2}{\pi^3}\log^2\lambda$ is $\approx4.5$, versus $\frac2{\pi^3}\log^2a_{10}=4.68$ predicted by the conjectural general formula of §11.
+- Constant quotients $a_n=10$ (`const10.txt`): $I_\lambda-\frac2{\pi^3}[\log^2\lambda-\log^2\frac\lambda{q_n}]\in[1.35,2.03]$ for $200\le\lambda\le3\cdot10^6$ (40 log-spaced
+  $\lambda$), with a small sawtooth inside each $[q_n,q_{n+1})$; $I/\log^2\lambda$ decreases from $0.112$ to $0.0726$ (limit $0.0645$, gap $\approx1.87/\log^2\lambda$).
+- Inhomogeneous sums (`inhom.py`, `inhom.txt`; golden ratio, windows $[0,\lambda]$, $[-\lambda,2\lambda]$, $[0.5\lambda,0.8\lambda]$, shifts $\theta\in\{0,0.3141,0.7\}$,
+  $\lambda\in\{3\cdot10^3,3\cdot10^4,3\cdot10^5,10^6\}$): $\|f\|_1-\frac2{\pi^3}\log^2N\in[1.69,1.96]$ while $\log^2N$ ranges over $[46,206]$, consistent with
+  Theorem 2′ and with the absence of any dependence on the window or the shift at leading order.
 
 ## 11. Open ends and the next smallest steps
 
@@ -262,5 +369,12 @@ oversampling 4/16/32), `code_A/sweep.py` (convergent denominators), `code_A/swee
    $\Sigma_2\gtrsim\sum_m a_{m+1}$ is too large when $\log a_{m+1}\asymp\log q_m$).
 2. Error term: numerics suggest $I_\lambda(\alpha)=\frac2{\pi^3}\log^2\lambda+O(\log\lambda)$ (perhaps even $+O(1)$) for bounded type; Theorem 2 gives
    $O(\log\lambda\log\log\lambda)$.
-3. Audit checklist (for the hostile auditor): Lemma 3 constant uniform in $N$ and in the atoms; Step 1 case analysis (needs $Y'\ge4/c$);
-   Step 2 off-diagonal bound and $D/r_k\le qY'$; Step 3 inclusion $\mathrm{core}_k\setminus\{k^*=k\}\subseteq\dots$; Step 6 boundary terms; Lemma 2 for $\gamma<0$.
+3. Polygons: (i) the polygon results rest on [NP (*)] (triangle) and on [NP §6, Proposition 2 I–II] (general $W$), the latter proved in NP
+   only in outline ("it is easy to check", "see [] for details"); an independent proof of Proposition 2 II for the polygons of
+   Corollary 5 would make Corollaries 4–5 unconditional. (ii) Three or more parallel lines of one irrational slope (non-convex $W$):
+   open (Remark after Lemma 5′). (iii) "Only if" for polygons: if some irrational slope has $\mu>2$, is there no limit? This needs
+   either the general formula of item 1 (an upper bound $\limsup I'_\lambda/\log^2\lambda\le\frac1{2\pi^2}$ for every slope) or a direct argument
+   excluding cancellation between the oscillations of different slopes.
+4. Audit checklist (for the hostile auditor): Lemma 3 constant uniform in $N$ and in the atoms; Step 1 case analysis (needs $Y'\ge4/c$);
+   Step 2 off-diagonal bound and $D/r_k\le qY'$; Step 3 inclusion $\mathrm{core}_k\setminus\{k^*=k\}\subseteq\dots$; Step 6 boundary terms; Lemma 2 for $\gamma<0$;
+   Lemma 2′ case analysis of $r_m\in\{0,q-1\}$; Lemma 5′ uniformity in $k$ and $r$ (phase independence needs two distinct lines or one).

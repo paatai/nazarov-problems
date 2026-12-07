@@ -1,6 +1,8 @@
 # NOTE — target `bellman-bump` (problem N022, catalogue id P087-Q3)
 
 Status line: Step 1 note written by the note-writer (constructor A). Claims below are tagged; nothing is audited yet.
+Constructor A (v2, `constructor_A.md`): Q answered **no** for all δ_1 < 2c (Theorem A); the threshold-K variants
+are excluded for K ⩽ 1+√3/2 (Theorem B); main open gap is C9 (large K). All [proved] items: audit pending.
 
 ## 1. Source (verbatim, exact location)
 
@@ -58,6 +60,11 @@ Related stronger nonexistence questions (all imply nonexistence for Q):
 * Q-φ (the ε-version, §7 / §9 title): replace the threshold L ⩾ uv by L ⩾ φ(uv), φ(x) = x/ε(1/x). B_2 exists when
   ∫^∞ ε(t)dt/t < ∞ (paper §7). Is this integrability necessary for such a B?
 
+Related weaker question (relevant for the application):
+* Q_K, K ⩾ 1: (W)_K = (W) with (c) required only on {K·uv ⩽ L ⩽ P√(uv)}. The proof of Theorem 6.1 works with any
+  fixed K ⩾ 1 (constructor_A.md §4, Proposition C), so the Bellman route of §9 needs (W)_K for **some** K ⩾ 1 with
+  δ_1 < c. Q is the case K = 1.
+
 ## 3. Known results (verified in the source)
 * Conditional nonexistence (Thm 9.1): no smooth B on Ω with (28) 0⩽B⩽u, (29) B'_A ⩾ cuL, (30) −d²B ⩾ 0 **and**
   (31) B_0 = sup_{uv⩽L⩽P√(uv)} B concave on Ω_0 = {0⩽A⩽1; uv⩽1}. Proof: Lemma 9.2 (B_0 has (B_0)'_A ⩾ cu²v) +
@@ -70,9 +77,12 @@ Related stronger nonexistence questions (all imply nonexistence for Q):
   non-Bellman method; this does not decide Q (openness file A1_bellman.md, block P087-Q3). No later work treats (27).
 
 ## 4. Case split
-1. Q with δ_1 < c (the regime the application needs). Planned: nonexistence by running the Bellman induction on B
-   directly along an explicit dyadic configuration whose charged points sit on L = uv. Looks tractable.
-2. Q with large δ_1 (δ_1 ⩾ c or ⩾ 2c): (d) then no longer forces B'_A + uvB'_L > 0; separate argument needed.
+1. Q with δ_1 < c (the regime the application needs). Settled negatively for all δ_1 < 2c by running the Bellman
+   induction on B directly along an explicit dyadic chain whose charged points sit on L = uv (constructor_A §2).
+2. Q with large δ_1 (δ_1 ⩾ 2c): (d) then no longer forces B'_A + uvB'_L > 0; separate argument needed (not needed
+   for the application).
+2'. Q_K with K > 1 and δ_1 < c: chains at constant product only reach L = uv; satellite cycles (constructor_A §5)
+   settle K ⩽ 1+√3/2 and δ_1/c < 3K/(K+½)²; large K with δ_1/c close to 1 is the remaining gap.
 3. Q-nod and Q-9.1: the authors' real "almost" statement; needs either control of B'_L from concavity alone or a
    way around the missing region L < uv.
 4. Q-φ: necessity of ∫^∞ ε(t)dt/t < ∞ for B_2-type functions.
@@ -91,9 +101,12 @@ Related stronger nonexistence questions (all imply nonexistence for Q):
 ## 6. Claims ledger
 | id | claim | tag |
 |---|---|---|
-| C1 | For all δ>0, P>0, c>0 and 0 ⩽ δ_1 < 2c there is no B with (W) (so none with (27)) | [to prove] (constructor_A.md) |
-| C2 | Scaling reduction: WLOG B = u·F(uv, L, A) | [to prove] |
-| C3 | Within the ansatz B = Cu − h(L,A)/v no B exists, for any δ_1 | [to prove] |
-| C4 | Q with δ_1 ⩾ 2c | [open] |
+| C1 | For all δ>0, P>0, c>0 and 0 ⩽ δ_1 < 2c there is no B with (W) (so none with (27)); (b) not used | [proved] (constructor_A.md §2, Theorem A), audit pending |
+| C2 | Scaling reduction: if (W)_K is solvable, it has a solution B = u·F(uv, L, A) | [proved] (constructor_A.md §7, Prop. D), audit pending |
+| C3 | No B = Cu − h(L,A)/v satisfies (W)_K, for any K ⩾ 1 and any δ_1 | [proved] (constructor_A.md §7, Prop. E), audit pending |
+| C4 | Q with δ_1 ⩾ 2c | [open] (irrelevant for the application) |
 | C5 | Q-nod / Q-9.1 (authors' version without (31)) | [open] |
 | C6 | Q-φ: necessity of ∫^∞ ε(t)dt/t < ∞ | [open] |
+| C7 | Threshold freedom: Thm 6.1's proof works with (27)_K for any K ⩾ 1 (δ_1 < c) | [proved] (constructor_A.md §4, reading of the paper's proof), audit pending |
+| C8 | (W)_K has no solution when δ_1 < 3Kc/(K+½)²; so none with δ_1 < c when K ⩽ 1+√3/2 | [proved] (constructor_A.md §5, Theorem B), audit pending |
+| C9 | (W)_K for K > 1+√3/2 and 3K/(K+½)² ⩽ δ_1/c < 1 — main remaining gap | [open]; heuristic: one-level satellite obstructions stop at δ_1/c ≈ 4/K |

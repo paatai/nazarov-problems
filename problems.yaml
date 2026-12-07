@@ -442,7 +442,7 @@ problems:
   year: 2013
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — answer NO: no function satisfies (27), even in its weakest (locally concave) reading, for any δ, P, c > 0 and δ₁ < 2c, which covers the range δ₁ < c needed in the authors'' argument; also for thresholds L ≥ K·uv when δ₁ < 3Kc/(K+½)²'
   openness_file: catalog/openness/A1_bellman.md
   target: bellman-bump
 - id: N023

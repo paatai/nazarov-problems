@@ -1,0 +1,17 @@
+Rigorous constants for Theorem 6.1(iii) (no zero other than a in D(a, 0.29 sqrt(n))) and Remark 6.2.
+
+For |u| = r < c sqrt(n) and rho = (n-1)/r the proof gives
+    |phi(u) e^{-ium} - 1| <= B_n (e^H - 1),
+    B_n = (n-1)! (n-1)^(1-n) I_0(n-1) <= (pi/2) e^{1/(12(n-1))}       (Robbins + I_0(x) <= e^x sqrt(pi/(8x))),
+    H   = n r^2 / (2 (n-1)^2 (1 - 2r/(n-1))) < c^2 (n/(n-1))^2 / (2 (1 - 2c sqrt(n)/(n-1))),
+valid when 2c sqrt(n)/(n-1) < 1.  F(n, c) := (pi/2) e^{1/(12(n-1))} (e^{Hbar} - 1) with Hbar the last bound
+is decreasing in n (n/(n-1) and sqrt(n)/(n-1) decrease), so F(n0, c) < 1 certifies all n >= n0.
+Interval arithmetic: mpmath.iv.  The exact values of B_n (last lines) are computed in ordinary multiprecision,
+for information only.
+
+n = 64, c = 0.29: 2c sqrt(n)/(n-1) <= 0.073650794, H <= 0.046845741, e^H - 1 <= 0.04796034, B_n <= 1.5728755, F(n,c) <= 0.075435642 < 1: True
+n = 3, c = 0.29: 2c sqrt(n)/(n-1) <= 0.50229473, H <= 0.19009745, e^H - 1 <= 0.20936744, B_n <= 1.6376288, F(n,c) <= 0.34286616 < 1: True
+monotonicity spot check (F decreasing in n): True
+for information: exact B_3 = 1.1397927
+for information: exact B_64 = 1.0033284
+for information: exact B_1000 = 1.0002086

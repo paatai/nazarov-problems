@@ -1,0 +1,13 @@
+Constants of Theorem 3.3 / Corollary 3.4:  N <= g(K) (n-1) + C_K r  for every K > 1, where
+    g(K) = log(2e(K+1)) / log((K^2+1)/(2K)),   C_K = (K+1) / log((K^2+1)/(2K)).
+Interval arithmetic (mpmath.iv).  K = 6 recovers Nazarov's 4(n-1) + 7 lambda r; K = 25 gives 2(n-1) + 10.3 r,
+to be compared with Voorhoeve's 2(n-1) + (4/pi) r.  Also checks g(K) - 1 < 2.8 / log(K/2) on a grid of K
+(the paper proves this inequality analytically for all K > 2).
+
+K = 6 : g = [3.2318125, 3.2318125] (<= 4: True), C = [6.2166341, 6.2166341] (<= 7: True)
+K = 25: g = [1.9590829, 1.9590829] (<= 2: True), C = [10.287547, 10.287547] (<= 10.3: True)
+Voorhoeve's coefficient of r: 4/pi = [1.2732395, 1.2732395]
+g(K) - 1 < 2.8/log(K/2) for K = 2.1, 2.2, ..., 402: True
+eps = 1   : K_eps = 2 e^(2.8/eps) = 32.8893, g(K_eps) <= 1.86233, C(eps) <= C_K = 12.0993
+eps = 0.5 : K_eps = 2 e^(2.8/eps) = 540.853, g(K_eps) <= 1.42645, C(eps) <= C_K = 96.7594
+eps = 0.25: K_eps = 2 e^(2.8/eps) = 146261.0, g(K_eps) <= 1.21306, C(eps) <= C_K = 13059.1

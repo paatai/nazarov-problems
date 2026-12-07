@@ -1,0 +1,50 @@
+Rigorous bounds for the constants of Theorem 5.1 (radius 0.26) and Theorem 7.1 (tight cluster).
+
+For s > 0 put v = 4 s^2 / 3, m1 = sqrt(v) and
+    tau_s(t) = min{ 1, v / t^2, exp(-(t - m1)_+^2 / (48 s^2)) }        (t > 0),
+    beta(s)  = 1 - v/2 - int_0^oo (e^t - 1 - t) tau_s(t) dt,
+    B2(s)    = 1 + int_0^oo e^t tau_s(t) dt.
+(The Gaussian factor is the Meckes-Meckes bound P(|T| >= E|T| + t) <= exp(-n t^2 / (12 L^2)) with L = 2 sqrt(n) s.)
+
+Upper bounds for the integrals are obtained with interval arithmetic (mpmath.iv, outward rounding) as follows.
+For any q in (0, oo) and t* >= q we have tau_s <= 1, tau_s <= v/t^2 and tau_s <= g(t) := exp(-(t - m1)_+^2/(48 s^2)),
+so, with f(t) = e^t - 1 - t or f(t) = e^t,
+    int_0^oo f tau_s <= int_0^q f + v int_q^t* f(t)/t^2 dt + int_t*^T f g + int_T^oo e^t g.
+  * int_0^q f: closed form.
+  * int_q^t* (e^t-1-t)/t^2 dt = sum_{k>=2} (t*^(k-1) - q^(k-1)) / ((k-1) k!): series with an explicit tail bound;
+    int_q^t* e^t/t^2 dt = (same series) + (1/q - 1/t*) + log(t*/q).
+  * int_t*^T f g: upper Riemann sum on a dyadic grid (f increasing; g decreasing for t >= m1, and t* >= m1).
+  * int_T^oo e^t g <= int_T^oo e^-t dt = e^-T, valid when (t - m1)^2 >= 96 s^2 t for all t >= T (checked).
+The split points q (close to m1) and t* (close to the crossing of v/t^2 and g) are exact dyadic numbers; their
+choice affects only the sharpness of the bound, not its validity.
+
+s = 0.05    q = 0.057735  t* = 0.863281 (crossing 0.863480)
+    pieces of the beta integral (upper bounds): A 3.25441e-05  B 0.00158279  C 0.000187476  tail 4.25e-18
+    beta(s) >= 0.9965305204
+    B2(s)   <= 1.124690705
+s = 0.1     q = 0.115470  t* = 1.726562 (crossing 1.726961)
+    pieces of the beta integral (upper bounds): A 0.000264181  B 0.0153088  C 0.00222162  tail 4.25e-18
+    beta(s) >= 0.9755387046
+    B2(s)   <= 1.285509727
+s = 0.25    q = 0.288675  t* = 4.317383 (crossing 4.317402)
+    pieces of the beta integral (upper bounds): A 0.00431628  B 0.516469  C 0.16027  tail 4.26e-18
+    beta(s) >= 0.2772778583
+    B2(s)   <= 2.514888871
+s = 0.26    q = 0.300222  t* = 4.490234 (crossing 4.490099)
+    pieces of the beta integral (upper bounds): A 0.0048699  B 0.619411  C 0.203255  tail 4.26e-18
+    beta(s) >= 0.1273973723
+    B2(s)   <= 2.706131201
+s = 0.265   q = 0.305996  t* = 4.576172 (crossing 4.576447)
+    pieces of the beta integral (upper bounds): A 0.0051641  B 0.677439  C 0.22889  tail 4.26e-18
+    beta(s) >= 0.04169016541
+    B2(s)   <= 2.812798424
+s = 0.267   q = 0.308305  t* = 4.611328 (crossing 4.610986)
+    pieces of the beta integral (upper bounds): A 0.00528507  B 0.702352  C 0.239655  tail 4.26e-18
+    beta(s) >= 0.005182249182
+    B2(s)   <= 2.857742443
+
+Theorem 5.1: beta(0.26) >= 0.12739737 > 0.127 : True
+            beta(0.267) > 0 : True
+Theorem 7.1 (s_a <= 0.1): log(B2/beta) <= 0.27592076 <= 0.28 : True
+            (s_a <= 0.05): log(B2/beta) <= 0.12098358 <= 0.13 : True
+delta = 1/(2e + 0.28/0.26) in [0.1535276, 0.1535276]; > 0.15 : True

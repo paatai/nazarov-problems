@@ -54,7 +54,9 @@ For each completed constructor: hostile audit (+ literature) and blind reconstru
 any statement a writer adds beyond the verified list gets its own blind check before the paper can be final.
 
 ## Seventh wave (launched 18:47 PT; note-writer + constructor A each, time-boxed ~3 h, incremental saving, ≤ 2 cores)
-- bellman-bump (P087-Q3 / N022, existence of the Bellman function (27) of Nazarov–Reznikov–Volberg; the authors 'almost' prove nonexistence): bc-0435b31e…
+- bellman-bump (P087-Q3 / N022, existence of the Bellman function (27) of Nazarov–Reznikov–Volberg): constructor A claims a FULL answer NO (19:26 PT):
+  no B satisfies (27) (weak form) for any δ, P, c > 0 and δ₁ < 2c (the application needs δ₁ < c); also thresholds K·uv with δ₁ < 3Kc/(K+½)².
+  Hostile (bc-510cda0c…) and blind level 1 (bc-26967d91…) running.
 - respectable-interior (P045-Q1 / N152, interior of the respectable matrix functions in L^p; is diag(z̄, 0) interior?): constructor A claims a FULL
   answer NO (19:19 PT): weird functions are dense in L^p (Möbius concentration V_r of a weird W decouples from any fixed Φ), so the respectable set has
   empty interior and diag(z̄, 0) is not interior; BNP's relative claim holds with radius 1/2; L^∞-topology version open. Hostile (bc-3730bb5a…) and

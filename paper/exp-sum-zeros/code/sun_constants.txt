@@ -1,0 +1,14 @@
+Constants of Theorem 5.6 (radius 0.3358) and of the second part of Theorem 7.1 (constant 0.0904).
+
+B(s) = (10/3) s^2 sqrt(1 + e^{16 s^2}) bounds |E e^{iT} - 1| (Proposition 5.7); the factor 10/3 comes from
+(1/2) sqrt(kappa^2 + 32 kappa) <= (1/2) sqrt(16/9 + 128/3) = 10/3 for kappa <= 4/3.
+Interval arithmetic (mpmath.iv).
+
+sqrt(kappa^2 + 32 kappa) at kappa = 4/3: [6.666666667, 6.666666667] (= 20/3)
+B(0.1) = [0.0491427724, 0.0491427724]
+B(0.26) = [0.4478068337, 0.4478068337]
+B(0.3358) = [0.9997793067, 0.9997793067]
+B(0.33582) = [0.9999906695, 0.9999906695]
+B(0.33583) = [1.000096368, 1.000096368]
+B(0.3358) < 1: True;  B(0.33583) > 1: True
+cluster constant 4*(0.1)^2 - log(1 - B(0.1)) = [0.09039135641, 0.09039135641] <= 0.0904: True
