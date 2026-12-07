@@ -108,6 +108,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   form (κ = 0; Knothe/product); open: a single global plan. Blind level 1: T1 VALID, P7 VALID; hostile: T1, P7, P8 VALID, P6 VALID WITH FIXES ⇒ **N105 VERIFIED partial** (02:33 PT;
   1D model-transport proof + obstruction; novelty: new as far as we can tell). Paper FINAL (15 pp.).
 
+## Tenth wave (launched 05:36 PT 2026-12-07; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
+- convex-body-domination (P114-Q3 / N032, scalar sparse domination ⇒ convex body domination? pointwise version, n-dependence): running (bc-369cfb3a…).
+- dilation-lifting (P051-Q1 / N104, deriving the sharp dimensional dilation inequality from the dimension-free one): running (bc-7b5959a1…).
+- lattice-lebesgue (ATT / N223, Lebesgue constants ≳ lnⁿN for dilates of any bounded W containing a ball; n = 2 first): running (bc-03620745…).
+- rough-burgers (P046-Q3 / N170, uniqueness of L^p-data solutions of the critical fractal Burgers equation, distributional class): running (bc-0e3ab367…).
+
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)
   in (R4) with H bounded, ‖H₀‖ = ∞, and (8.2), (8.3), (8.5), (8.6) failing — would answer the paper's Problems 8.3 ((R2)–(R5)) and 8.4
@@ -149,7 +155,7 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
-2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; remaining e.g. N032, N104, N140).
+2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; remaining e.g. N078, N121, N140).
 3. Cleanup pass of `problems/REVIEW_NOTES.md`; sync the problem sheets listed under Phases; rebuild all PDFs.
 4. Final (from ~Dec 8 morning): REPORT.md (problems checked, confirmed open, proved, failed), combined paper.pdf of all final papers
    (pdfunite), README refresh, final STATE.md.

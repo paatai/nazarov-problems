@@ -1,0 +1,22 @@
+PASS  identity (1.1): max rel. error 9.8e-16
+PASS  Lemma 3.1(a): max rel. error 6.7e-16
+PASS  Lemma 3.1(b): max rel. error 4.4e-16
+PASS  Lemma 3.1(c): max rel. error 2.2e-13
+PASS  Lemma 3.1(d): max rel. error 1.5e-12
+PASS  Lemma 3.1(b) pointwise bounds: |theta^mu| <= 2 and (3.2) on all cells
+PASS  Lemma 3.2(i) four-term splitting: max rel. error 4.2e-16
+PASS  Lemma 3.2(ii) duality identity: max rel. error 2.2e-15
+PASS  Lemma 4.1: max ratio lhs/rhs 1.000
+PASS  Lemma 4.3: max ratio lhs/rhs 0.055
+PASS  Lemma 4.4 (with the test function of the proof): max ratio lhs/rhs 0.675
+PASS  Theorem 5.1(iii)/(iv) (one J, with its ancestor): max ratio 0.500
+PASS  Theorem 5.1(i)/(ii), bound for C_B2/C_B3: max ratio 1.000
+PASS  Theorem 5.1(i)/(ii), bound for C_B4/C_B5: max ratio 0.454
+PASS  Lemma 7.1 (all J, local constants): max ratio C_M(J)/Lambda_p(J)^p' 1.000
+PASS  Lemma 8.2 (all J, local constants): max ratio 0.199
+PASS  Lemma 8.3 (bootstrap): max ratio C_LT/((s/4)K)^s 8.532e-01
+PASS  Theorem 1.3(ii): max ratio 1.052e-01
+PASS  Lemma 8.1 (grid, 10 values of p): min of F - (c1 y^2 - c2|x||y|) = -2.22e-16
+PASS  constant identities (Sections 7-9): max error 3.3e-13
+
+20 checks, 0 failed

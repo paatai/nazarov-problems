@@ -4,7 +4,7 @@ Referee: paper auditor 1 (of two). Version audited: `main.tex` md5 d47e5293b6ecb
 6114672a713f11c49aadda7486ed0610 (23 pp.), `STATUS.md` of 2026-12-07 13:05. Scratch: `/tmp/audit1/` (sources downloaded
 fresh from arXiv into `/tmp/audit1/src/`; nothing saved in the repository except this file).
 
-Status of this file: **in progress** (saved incrementally).
+Status of this file: **complete** (2026-12-07). Verdict: **PASS WITH MINOR REVISIONS** (required R1, R2; optional O1–O4; §7).
 
 ---
 
@@ -236,7 +236,173 @@ Lemma 7.1, Proposition 7.3, Corollary 7.4 and Lemmas 8.2–8.5, Theorem 8.7, Cor
 derivations of §1 (items 1–12). I also read Corollaries 6.2–6.4, Remark 6.5, Lemma 8.1 (the paraproduct identity
 Π_A = ½(L_{A+} − L_{A−} + R^{−+}_A − R^{+−}_A)) and Remark 8.6: no errors found. (Lemmas 8.4–8.5, the symmetry
 W∘σ = UWU with U = a₀a₀* − b₀b₀* and the resulting equality of the norms of R^{−+} and R^{+−} over S'_<, are item 9.) (Theorem 4's conditional part rests on Hypothesis (H), which is stated as an assumption from DPTV Lemma 5.1
-and labelled as such in the statement, in Corollary 8.8 and in Problem 10.3.)
+and labelled as such in the statement, in Corollary 8.8, in Remark 8.9 and in Problem 10.3; two sentences of the
+introduction do not repeat the qualifier, see §4 and R2.)
 
 **Summary of §2: the verified core (Theorem 4.6 with Lemmas 4.1–4.5, Definition 4.3, Remark 4.8, Corollary 4.9), Theorem 5.3
 (conditional) and all other proofs are correct as written; no required fix.**
+
+---
+
+## 3. Rerun of `code/` (single-threaded)
+
+Copies of the two scripts were run from `/tmp/audit1/coderun_sm/` (nothing written into `code/`), with
+OMP_NUM_THREADS = OPENBLAS_NUM_THREADS = MKL_NUM_THREADS = 1 (the scripts also set these defaults), Python 3.12.3,
+NumPy 2.5.5, on one core.
+
+| Command | Time | Output vs stored file |
+|---|---|---|
+| `python3 dp3_checks.py all` | 7.7 s | byte-identical to `out_dp3_checks.txt` |
+| `python3 dptv_checks.py 50 3 0.1 100` | 5.4 s | byte-identical to `out_Q50_N3_q0.1_E100.txt` |
+| `python3 dptv_checks.py 50 2 0.3 1` | 0.2 s | byte-identical to `out_Q50_N2_q0.3_E1.txt` |
+| `python3 dptv_checks.py 1000 3 0.45 4` | 5.3 s | byte-identical to `out_Q1000_N3_q0.45_E4.txt` |
+
+(Argument order Q N q α₀/β₀, as in the script's `sys.argv` parsing.) I compared every number quoted in the paper with the
+outputs:
+- §9.1: closed forms of Lemma 4.4 to < 2·10^{-15} (max printed 1.78·10^{-15}); (4.3) to relative error < 2·10^{-11}
+  (max 1.84·10^{-11}); ratios in Lemma 4.5 ≤ 0.80 (max 0.797); maximum of [W_N] at J = I⁰ (printed as level 0, and for the
+  recursion as "act, n = N", where n is the number of remaining steps, i.e. the root); pairing = Λ_N p(I⁰) to twelve digits
+  with all terms positive; ⟨p⟩_J⟨p^{-1}⟩_J ≥ 2^{N−2}; recursion = brute force to ten digits for N ≤ 7.
+- Table 1: all 35 entries agree with the output after rounding (e.g. N = 16: 42.737, 2.671, 88.25/16 = 5.516, 0.4193, 0.0960;
+  N = 65536: 139468.555, 2.128, 3.680, 0.3334, 0.1074).
+- §9.1 norms 4.5551, 8.7762, 13.2228, 17.9275, 22.9074 for N = 2, …, 10 with [W_N] = 10.094, …, 29.296; ratios 0.142–0.146
+  (printed 0.1420–0.1453); Λ_N/‖L_I‖ from 0.60 to 0.65 (printed 0.6015–0.6511); dense = Gram for N ≤ 4.
+- Remark 4.7: [W_N]/N = 5.05 at N = 2 (printed 5.0472) and 2.13 at N = 65536; 0.14[W_N]^{3/2}; 60 to 65 percent. Correct.
+- Lemma 4.5 / Theorem 4.6(4) numerics: max(τ_N − (11/3)N − (10/3)√N) = 23.7165; max_{N≥400} τ_N/N = 3.8698 ≤ 3.9;
+  0.021559 and 0.997506. Consistent with the proofs.
+- §9.2 and Remark 8.6: [W] = Q to nine decimals in all three cases; max_J‖W_JV_J − λ_JId‖/λ_J = 5.9·10^{-14}, 8.2·10^{-15},
+  5.1·10^{-14} (≤ 6·10^{-14}); W∘σ = UWU with error 0.0; dense vs Gram relative error ≤ 7.4·10^{-13} (≤ 8·10^{-13});
+  Lemma 8.1 identity error 0.0; kernel bound of Lemma 8.2 holds; ‖Π_{S_N}‖_W = 7.071068 = 50^{1/2} and 31.622777 = 1000^{1/2};
+  min(2s_n − 1/r) = 1.474975 ≥ 1 (first case); over S'_< the norms of R^{−+} and R^{+−} are 10.674491, 8.688420, 65.512324
+  (equal in each case); over S_< they are 19.633555/10.674550, 18.155314/8.688422, 104.831128/65.512324, i.e. the paper's
+  19.634/10.675, 18.155/8.688, 104.831/65.512 and Remark 8.6's 19.63, 10.67, 10.67.
+
+§§9.3–9.5 use research code that is not included (the paper says so); I did not reproduce them. They are labelled as
+evidence and nothing depends on them.
+
+**Summary of §3: all four runs reproduce the stored outputs exactly; every quoted number checked agrees.**
+
+---
+
+## 4. Wording versus status
+
+- **Theorem 1 is dyadic; classical open.** The abstract says "dyadic matrix A₂ characteristic" and "dyadic characteristic"
+  (l. 54); §1 says "We work in the dyadic setting on I⁰ throughout, as [NPTV, §5.2] does" with the verbatim quotation (l. 89);
+  after Theorem 1, "The characteristic in Theorem 1 is the dyadic one, as in [NPTV, §5.2] … Question 1.1 for the classical
+  characteristic remains open (Problem 10.2)" (l. 114); Remark 4.8 proves [W_N]_{A₂} ≥ 2^{N−2}; Problem 10.2; the last
+  sentence of the abstract. Correct and clear.
+- **Theorem 2 conditional.** The abstract ("conditional on one of their lemmas"), the header of Theorem 2 ("conditional on
+  Hypothesis (DP), that is, on [DP, Lemma 10]"), l. 117 and 122 ("under Hypothesis (DP)"), the title of §5, the header of
+  Theorem 5.3, and the discussion after Problem 10.1 ("conditionally") all mark it. Correct and clear.
+- **Theorem 4 conditional.** The abstract ("assuming their lower bound for a dyadic paraproduct"), the statement of Theorem 4
+  (part (3) is an implication, followed by "we use it as an input and do not reprove it"), Hypothesis (H) with "every statement
+  below that uses Hypothesis (H) is conditional on it" (l. 899), Corollary 8.8, Remark 8.9 and Problem 10.3 are correct.
+  **But two sentences of the introduction state the conditional conclusion without the qualifier**: l. 124 "…, and show that
+  pointwise domination by L_S does not transfer matrix weighted bounds", and l. 156 "Theorem 4 has two consequences. First, a
+  pointwise bound |Tf| ≤ CL_S|f| does not transfer matrix weighted bounds from L_S to T, even for positive T". Both rest on
+  [DPTV, Lemma 5.1] through Hypothesis (H) (STATUS: "VERIFIED, conditional on DPTV Lemma 5.1"; the paper itself promises
+  that everything using (H) is marked conditional). → required **R2**. (The second consequence in l. 156, "the growth of Π
+  comes from the operators R^{∓±}", also presupposes the DPTV lower bound, but it is attributed to DPTV in the same
+  sentence; see optional O2.)
+- **Credits.** l. 161 credits the weight W_N, the test functions, the trace formula (4.2) and [W_N] ≤ C₀N to [DP, §4], and the
+  quadratic test vector, via DP, to [BYY, proof of Proposition 2.9]; this matches DP26 §4, which says exactly this. "What we
+  add" (variance observation and explicit constants) is accurate. The DPTV weights, Lemma 5.1, the balance on stopping
+  intervals [DPTV, §4.5.1] and the "implicit in their formulas" remark (Proposition 7.3) are credited correctly. Theorem 2's
+  proof is credited to [DP, Theorem 1] and [DP, Lemma 10]. Correct.
+- **Cruz-Uribe survey sentence** (l. 161). The quotation "This bound is also the best possible for sparse operators: see Treil
+  and Volberg" is verbatim from CU §4 (arXiv:2508.13352, source l. 1521–1523), where it follows the recollection that the
+  exponent is optimal for p = 2 by DPTV; CU §2 defines sparse operators as T_S f = Σ_Q ⟨f⟩_Q χ_Q, i.e. L_S. The paper only
+  adds, neutrally, that [TV, Theorem 2.4] concerns a weight-dependent operator, and the next sentence notes that for the sparse
+  integral operators of [NPTV, §5] sharpness already follows from DPTV + NPTV domination. Neutral and accurate.
+- **Novelty.** "Theorem 1 is new as far as we can tell", "Theorem 2 is new as far as we can tell as a statement", "As far as we
+  can tell, Theorems 3 and 4 are new" (l. 161, 163); Proposition 7.3 "we have not found it stated there". Appropriate.
+- **d = 2 open.** Abstract (last sentence), l. 122 ("Whether N₂(Q) = O(Q^{3/2−ε}) … is open (Problem 10.1)"), Problem 10.1
+  and the discussion after it. Correct.
+
+---
+
+## 5. Citations (checked against the sources; numbering from compiled sources where needed)
+
+Sources: NPTV from `data/src/P114/main.tex` (compiled in /tmp for numbering); DPTV arXiv:2402.06961, DP26 arXiv:2611.29784,
+BCTW arXiv:1611.06667 (all compiled in /tmp); BYY arXiv:2609.33560, CU arXiv:2508.13352, BW arXiv:1503.06493,
+IKP arXiv:1507.04032 (numbering counted after stripping comments).
+
+| Citation in the paper | Finding |
+|---|---|
+| [NPTV, Theorem 1.1 and Remark 4.4] (l. 79) | Theorem 1.1: two-weight CZO bound with [V]^{sc}_{A∞}[W]^{sc}_{A∞}[V,W]; with Remark 4.4 ([W]^{sc}_{A∞} ≤ 4[W]) gives C[W]^{3/2}. Correct. |
+| [NPTV, §6 "Some remarks", item (i), p. 22] (l. 79–82) | Quotation verbatim; §6 is on p. 22 of the compiled source. Correct. |
+| [NPTV, §5.2] quotation (l. 89, 114) | Verbatim ("In this section we deal only with dyadic operators, and all our A₂ and A∞ conditions are the dyadic ones"). Correct. |
+| [NPTV, §2.1] (l. 89) | §2.1 "What is a sparse family?" compares sparse/Carleson families and the three-lattice trick. Correct. |
+| [NPTV, Lemma 5.6], [Lemma 5.7], [Remark 4.4], [§5], [§6 item (ii)] (l. 93–95, 557, 1008, 1016) | Labels `l:L-sc` = 5.6 (product form, all sparse families), `l:L-sc-simple` = 5.7 (sum form, simple families), `r:A_infty-A_2` = 4.4 ("and the same holds for the dyadic versions"), §5 opening reduces to sparse integral operators with ‖K_Q‖ ≤ |Q|^{-1}, §6(ii) the family [0, 2^{-n}). Correct. |
+| [NPTV, Lemma 4.3] (Lemma 2.2) | [w_e] ≤ [W], also dyadic. Correct. |
+| [NPTV, Lemma 4.1] (Lemma 2.3) | NPTV Lemma 4.1 is ∫_Q M_Q w ≤ 4[w]_{A₂^D}∫_Q w; the paper's Lemma 2.3 is its one-line sparse consequence, and the paper's proof reproduces NPTV's argument. Acceptable; optional O4. |
+| [DPTV, Theorem 1.1], [Lemmas 3.1 and 3.2], [Lemma 3.4], [§§4.3–4.5], [§4.5.1], [Lemma 5.1], [end of §4.5.2] quotation, [§5] | Labels `MainTheorem1` = 1.1 (Hilbert transform, cQ^{3/2}), `l:A2_LMI_prelim`/`l:A2_LMI` = 3.1/3.2, `l:stop` = 3.4, `l:para lower bound` = 5.1; §4.5.1 gives ⟨W^{-1}⟩_I = α_n aa* + β_n bb*, ⟨W⟩_I = β_n^# aa* + α_n^# bb* with α_nβ_n^# = α_n^#β_n = Q (balance on stopping intervals); the quotation "finitely many terms that give us the desired lower bound" is the last sentence of §4.5.2. Correct. |
+| [DP, Theorems 1 and 2], [§3], [§3.1], [§4], [Lemma 10], [Lemma 11] | DP26 uses one global counter: `thm:main` = Theorem 1 (2×2: CQ(1+log Q)^{1/2} upper, cQ(log Q)^{1/2} lower for the alternating multiplier, dyadic characteristic), `thm:alternating-size-three` = Theorem 2 (3×3, cQ^{3/2}), `lem:binary` = Lemma 10, `lem:exampleQ` = Lemma 11 (N/8 ≤ [W] ≤ C₀N); §3.1 and §4 as described. Correct. |
+| [BYY, Theorem 1.1], [§2.3], [§§2.2–2.3], [proof of Proposition 2.9] | Theorem 1.1 as stated (m ≥ 3; m ≥ 2 if the odd part is non-degenerate; exponent 1 + 1/(p(p−1))); §2.2 Cantor-type functions, §2.3 nilpotent-shift weights W = (L*L)^{p/2}, L = De^{−ΦJ}; `prop:norm-ratio` = Proposition 2.9. Correct (for p = 2, W = E^T D² E; optional O3). |
+| [CU, §4], [CU, §2] | See §4 above. Correct. |
+| [BCTW, Theorem 4.1, Lemma 3.6, Theorem 5.5 and the remark after it] | (Introduction is §0.) `well-loc-rel` = 4.1, `lem:well` = 3.6, `cet` = 5.5. Correct. |
+| [BCTW, §2.1.1, remark after Example 2.2] quotation | §2.1.1 "Generalized band operators"; the unnumbered Remark after Example 2.2; quotation verbatim. Correct. |
+| **[BCTW, §4.3]** (l. 163), "which observes that for operators with finitely many terms the second testing condition follows from the first one and the A₂ condition" | **Mislocated.** This observation is BCTW §4.2 ("Applications to estimates of Haar shifts"): its opening paragraph ("if … T is a generalized big Haar shift with finitely many terms, … then condition (ii) follows from a testing condition similar to (i) and the A₂ condition"), Lemma 4.4 (`l:TestHaar`) and Theorem 4.5 (`band-rel`). §4.3 ("Remarks about norm dependence on the A₂ characteristic and complexity") only says that Theorem 4.5 "reduces the problem to finding the optimal estimate in the testing condition (i) and its dual". → required **R1**. (STATUS, table row "Thm 3.4", says "PARTLY KNOWN (BCTW §4.3)"; it should be updated in the same way.) |
+| [BW, Theorem 1.4] | `thm:sparse` = Theorem 1.4: ‖S‖_{L²(W)} ≲ [W]^{3/2} for sparse S. Correct. |
+| [IKP, Proposition 4.7] | Counting the numbered environments outside comments in the arXiv source, the proposition "If W is a matrix A₂ weight and S is a sparse operator then ‖S‖ ≲ [W]^{3/2}" is Proposition 4.7. Correct. |
+| [CT] | C(d) = e·d³(d+1)² as quoted via BCTW Theorem 5.5 and the remark after it (checked in BCTW). Not opened separately. |
+| [TV] Treil–Volberg 2025 | Bibliographic data verified on Crossref (DOI 10.1515/ans-2023-0170): "Matrix weights and a maximal function with exponent 3/2", S. Treil and A. Volberg, Adv. Nonlinear Stud. 25 (2025), no. 2, 285–297 (online 2025-02-26, CC BY 4.0). Exact match. The content of [TV, Theorem 2.4] and [TV, §4] could **not** be verified: the publisher refuses automated downloads (HTTP 202 with an empty body, 405 through the fetch tool) and no arXiv version was found. The description agrees with the repository's problem statement N031 (second-hand). Not a defect of the paper; the TV-related sentences (l. 96, 161, 1008) are low-stakes. |
+| Bibliography entries | I queried Crossref for every DOI: BCTW TAMS 371 (2019), no. 9, 6213–6240; BW JMAA 435 (2016), no. 1, 229–243; IKP JLMS 96 (2017), no. 1, 243–270; NPTV Adv. Math. 318 (2017), 279–306; CT IMRN 2019, no. 11, 3301–3312; TV as above. Titles and authors match. The arXiv numbers of DPTV, DP, BYY and CU are those of the downloaded sources, whose titles match the entries. Correct. |
+
+---
+
+## 6. Build and writing rules
+
+- Three `pdflatex` passes on a copy in `/tmp/audit1/build_sm/` (pdfTeX 1.40.25, TeX Live 2023): all exit 0; the final log has
+  no `Warning`, no `Overfull`/`Underfull` box, no undefined reference or citation, no rerun request. 23 pages. Auxiliary files
+  stayed in /tmp; nothing was written to the paper directory.
+- The committed `main.pdf` (md5 6114672a…) is current: `pdftotext` of it and of the fresh build are identical (layout and raw
+  modes), and the file sizes agree (546970 bytes).
+- Metadata of the committed PDF: Author "Curated by Paata Ivanisvili", Creator empty, Producer empty, Title the paper title,
+  Subject and Keywords empty. Source l. 5 sets `pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}`.
+- Author line: l. 48 `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; no `\address`, `\email`, `\thanks`; the PDF shows
+  "Curated by Paata Ivanisvili" (case preserved) on p. 1 and in the running heads.
+- Acknowledgment: l. 1028–1029, `\subsection*{Acknowledgments}` followed by a single sentence that is exactly the project's
+  standard closing line (character-for-character the acknowledgment used by 38 of the 46 papers under `paper/`). I do not
+  repeat it here, because it contains names that this report must not write.
+- Company/product names: a case-insensitive scan of `main.tex` and of the PDF text for company, laboratory, product, tool and
+  software names, "AI", "agent", "assistant", "LLM", e-mail and web-domain patterns finds only that acknowledgment line (the PDF
+  hits on "AI" are the subscripts a_I). The DP26 source contains an assistance disclosure that the paper (correctly) does not
+  mention.
+
+**Summary of §6: build clean, PDF current, metadata and author line exact, acknowledgment exact, no other names.**
+
+---
+
+## 7. Verdict
+
+**PASS WITH MINOR REVISIONS.**
+
+The mathematics is correct: the independent derivations of items 1–12 all agree with the paper (§1), the verified core
+(Theorem 1 = Theorem 4.6 with Lemmas 4.1–4.5), Theorems 3 and 4 and all other proofs are correct as written (§2), the code
+reproduces exactly (§3), and the build and writing rules are met (§6). Two small textual corrections are required.
+
+### Required changes
+- **R1 (citation, l. 163).** In "an instance of the discussion in \cite[\S4.3]{BCTW}, which observes that for operators with
+  finitely many terms the second testing condition follows from the first one and the $A_2$ condition", replace
+  `\cite[\S4.3]{BCTW}` by `\cite[\S\S4.2--4.3]{BCTW}`. The observation is BCTW §4.2 (opening paragraph, Lemma 4.4,
+  Theorem 4.5); §4.3 is where the reduction to testing condition (i) is discussed. (Update the STATUS row "Thm 3.4",
+  "PARTLY KNOWN (BCTW §4.3)", in the same way.)
+- **R2 (status wording, l. 124 and l. 156).** In l. 124 replace "and show that pointwise domination by $L_\cS$ does not transfer
+  matrix weighted bounds" by "and show, assuming the paraproduct lower bound of \cite[Lemma~5.1]{DPTV}, that pointwise
+  domination by $L_\cS$ does not transfer matrix weighted bounds". In l. 156 replace "First, a pointwise bound" by "First,
+  given the input from \cite[Lemma~5.1]{DPTV}, a pointwise bound".
+
+### Optional changes
+- **O1 (l. 290).** The symbol λ_J in (3.1) clashes with the balance constants λ_J (λ_I) of Corollary 6.3, Proposition 7.3
+  and §9.2; rename it (e.g. θ_J).
+- **O2 (l. 935, and the end of l. 156).** In Remark 8.9, "Unconditionally, Corollary 7.4 shows …; by Theorem 8.7(d), … their
+  Q^{3/2} is carried by R^{−+} and R^{+−}" places a conclusion that needs Hypothesis (H) after "Unconditionally". Split it:
+  "Unconditionally, Corollary 7.4 shows …. Under Hypothesis (H), by Theorem 8.7(d), …". Likewise in l. 156 "the growth of Π
+  comes from …" could read "the growth of Π proved in \cite{DPTV} comes from …".
+- **O3 (l. 99).** "Their weights are of the form E^TDE with D diagonal and E unipotent [BYY, §2.3]": in BYY the weight is
+  (E^TD²E)^{p/2}; write "For p = 2 their weights are of the form …".
+- **O4 (l. 204).** NPTV Lemma 4.1 is the inequality ∫_Q M_Q w ≤ 4[w]∫_Q w; the displayed sparse sum bound is its consequence.
+  Consider "[NPTV, Lemma 4.1] and sparseness" or "cf. [NPTV, Lemma 4.1]" in the lemma's label.
+
+Not verifiable by me: the content of [TV, Theorem 2.4] and [TV, §4] (publisher access blocked; bibliographic data verified).
