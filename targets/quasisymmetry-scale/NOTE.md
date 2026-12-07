@@ -1,4 +1,4 @@
-STATUS: v2 (2026-12-07 23:40 UTC) — note final for this round; constructor A complete (Theorem A answers (b) YES for every $c<j_{0,1}$; (a) open beyond $j_{0,1}\lambda^{-1/2}$). Claim tags: [proved], [conditional on X], [numerical], [failed], [open]. Nothing here has passed audit or blind reconstruction yet.
+STATUS: v3 (2026-12-07 15:49 PT) — Theorem A VERIFIED (hostile audit + blind reconstruction): (b) YES for every $c<j_{0,1}$; (a) open beyond $j_{0,1}\lambda^{-1/2}$. N083 PARTIAL. Paper next. Claim tags: [proved], [conditional on X], [numerical], [failed], [open].
 
 # Target quasisymmetry-scale — N083 (catalog P034-Q3): at which scale does local quasisymmetry break?
 

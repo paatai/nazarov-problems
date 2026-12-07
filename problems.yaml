@@ -1717,8 +1717,21 @@ problems:
   year: 2004
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: question (b) answered YES. For every c < j_{0,1} (the first zero of J_0, about 2.405) and all large n there is a nonzero spherical harmonic of degree n vanishing at the north pole whose positive set occupies at most 17/log n (so at most 35/log of the eigenvalue) of the cap of radius c/n, and for each radius r up to c/n a nonzero harmonic depending on r gives ratio at most 3/log n; so the 1/log(eigenvalue) sign asymmetry of Nazarov–Polterovich–Sodin occurs at the wavelength scale (new as far as we can tell). The construction deforms the contour in a transplantation formula for their example. Folklore complement: every cap of radius larger than the first zero of the zonal harmonic (less than j_{0,1}/(n+1/2)) meets the positive set of every nonzero harmonic. Open: question (a), the slowest admissible decay of the radii, in particular radii c/n with c at least j_{0,1} and radii much larger than the wavelength.'
   openness_file: catalog/openness/C2_nodal.md
+  target: quasisymmetry-scale
+  progress: partial
+  result: partial
+  short_title: Wavelength-scale sign asymmetry of spherical harmonics
+  keywords:
+  - spherical harmonics
+  - nodal sets
+  - quasisymmetry
+  - Laplace eigenfunctions
+  - wavelength scale
+  - sign asymmetry
+  - Bessel functions
+  - contour deformation
 - id: N084
   slug: optimal-lower-bound-for-vol-u-0-in-terms-of-doub
   title: Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$)

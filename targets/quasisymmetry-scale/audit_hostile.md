@@ -1,12 +1,13 @@
-STATUS: DRAFT 2 (2026-12-07 23:50 UTC) — hostile audit with literature check; sections 1–2 final, sections 3–5 being filled in. Audited version: `constructor_A.md` "v2 final for this round" (file dated 2026-12-07 23:06 UTC) and `code_A/` (files dated 2026-12-07 22:46–22:54 UTC). Independent code: `code_audit/audit_checks.py`.
+STATUS: COMPLETE (2026-12-07 23:48 UTC) — hostile audit with literature check. No fatal error: Theorem A VALID; constraint (ii) VALID WITH FIXES; all other [proved] claims VALID; Theorem A new as far as we can tell. Audited version: `constructor_A.md` "v2 final for this round" (file dated 2026-12-07 23:06 UTC) and `code_A/` (files dated 2026-12-07 22:46–22:54 UTC). Independent code: `code_audit/audit_checks.py`.
 
 # Hostile audit (with literature check) of constructor A — target quasisymmetry-scale, N083 / P034-Q3
 
-**Bottom line.** I tried to break every [proved] claim line by line and could not. Theorem A (question (b): YES) is **VALID**,
-with only presentational fixes (none affects any inequality). Lemmas 2.1–2.3 and 3.1–3.3, Remarks 2 and 4, Proposition B,
+**Bottom line.** I tried to break every [proved] claim line by line and could not. No fatal error. Theorem A (question (b): YES) is
+**VALID**, with only one-sentence fixes (none affects any inequality or constant). Lemmas 2.1–2.3 and 3.1–3.3, Remarks 2 and 4, Proposition B,
 Corollary B′ and Lemma 6.1 are VALID. The "constraint (ii)" of §6 is VALID WITH FIXES (it needs a precise formulation, and its
-informal corollary has a loophole). Independent high-precision numerics (interval arithmetic) reproduce the sign mechanism and
-confirm the exact master formula (4.1) at the actual construction. Literature: the statement of Theorem A appears to be **new as far
+informal corollary has a loophole). Independent high-precision numerics (ball arithmetic, with the surrogate NPS function of
+`code_A`) reproduce the sign mechanism, confirm the exact master formula (4.1) at the construction, and confirm the path bound (P3)
+with a wide margin. Literature: the statement of Theorem A appears to be **new as far
 as we can tell**; the closest known result is a *fixed* (not vanishing, not centred) sign imbalance for spherical harmonics at radii
 from C/√λ up to λ^{−1/4}/C (Muirhead–Wigman 2026, deterministic "sign-barrier"), which neither implies nor is implied by Theorem A.
 The ingredients are classical (Bauer–Peschl/Vekua representation, the NPS function), and a contour deformation of an integral
@@ -23,7 +24,7 @@ One problem found outside the audited file: `blind_statements.md` Q3 states Lemm
 | C1c | Lemma 2.3: kernel bound and corollary | **VALID** | Sharp at w = 0 (equality); adversarial search never exceeds 1. |
 | L3.1 | NPS entire function E (6.2)–(6.3) | **VALID** | Proof as in NPS §6.1; constants checked (cos y ≤ −1/2 on the layer, Cauchy-transform bound). |
 | L3.2 | bounds for F_R | **VALID** | — |
-| L3.3 | |φ_j| ≤ (2/log j)^j, j ≥ j₀(R) | **VALID** | — |
+| L3.3 | \|φ_j\| ≤ (2/log j)^j, j ≥ j₀(R) | **VALID** | — |
 | C2 | **Theorem A** (ratio ≤ 17/log n ≤ 35/log λ_n on B(𝐧, c/n), u_n(𝐧)=0, every c < j_{0,1}, n ≥ n₀(c)) | **VALID** (one-sentence fix F1; citations F5) | Every inequality of §4 re-checked, including the numerical constants 1.97, 1.4, 5, 16.5, 17, 35; (P3) also tested numerically (§3.4). All estimates are uniform in n and in r ≤ c/n; the only role of c < j_{0,1} is P_n(cos ϑ) ≥ μ/2 > 0 on B (Mehler–Heine). u_n(𝐧)=0 exactly; u_n ≢ 0 follows from the proof but is not stated (F1). |
 | C2′ | Remark 2: same bound simultaneously for all r ≤ c/n (u_n depending on r) | **VALID** | — |
 | C2″ | Remark 4: u_n is NPS's own transplanted example, δ_N ≈ c/N | **VALID** | Constant 2^jA_j = (n+j)!/(j!(n−j)!) re-derived. |
@@ -206,10 +207,117 @@ Q3 INVALID, which would be a false alarm against constructor A (whose Lemma 6.1 
 Lemma 6.1 (hypothesis on B(x, 2s), conclusion on B(y, s)) or read a Q3 verdict accordingly (fix F7).
 
 ## 3. Independent numerics (evidence only; `code_audit/audit_checks.py`)
-(Filled in below; see §3.1–3.3.)
+All runs are single-threaded (python-flint 0.9 ball arithmetic, mpmath, sympy, numpy, scipy). They test the identities and the sign
+mechanism; none of them replaces a step of the proof, and none can see the 1/log λ asymptotics (NOTE (F6)).
+
+### 3.1 Identities and the kernel bound (`lemma21`, `lemma22`, `lemma23`)
+| check | result |
+|---|---|
+| H_{n,j} = r^{n−j}P_n^{(j)}(x₃/r)(x₁+ix₂)^j harmonic and homogeneous of degree n (sympy, exact), (n, j) ∈ {(3,1), (4,2), (5,5), (6,3), (7,4), (8,1)} | true in all cases |
+| T_n[at^j] = 2·j!(n−j)!/(n+j)!·Re(a P_n^{(j)}(cos ϑ) sin^jϑ e^{ijφ}) on the whole sphere (96 samples, n ≤ 40, ϑ ≤ π − 0.05, 60 digits) | max relative discrepancy 9.2·10⁻⁵⁹ |
+| (2.1) for random p of full degree n ∈ {3, 10, 25, 40}, coefficients up to 10⁶, z up to \|z\| ≈ 1.58 (southern hemisphere), straight and three-segment paths | max \|difference\|/(Σ\|p_j\|(1+\|z\|)ⁿ) = 4.2·10⁻⁴³ |
+| kernel bound of Lemma 2.3, grid λ_n\|w\| ∈ [10⁻¹⁰, 10⁵] × 24 arguments, n ∈ {1, 2, 5, 20, 80, 300}, P_n′ by recurrence | max ratio 1, attained only as w → 0 (equality there) |
+| corollary \|R_z′(t)\| ≤ λ_nεI₀(2√(2λ_n)ε), \|t\| ≤ \|z\| ≤ ε = tan(c/2n), 2400 random samples, n ∈ {10, 100, 1000} | max ratio 0.873 |
+
+### 3.2 The master formula (4.1) at the construction (`terms`)
+Model function: the surrogate F(ζ) = exp(e^R(e^ζ − 1)) of `code_A`, i.e. F_R with the NPS function E replaced by e^{e^w} (E itself is not
+computable in closed form). On |Im ζ| < 3π/2 the surrogate satisfies Lemma 3.2 with κ = e^{1−e^R} (|F| equals the majorant b on Π₊ − R and
+is ≤ e^{1−e^R} elsewhere), so on the discs |ζ| ≤ ρ ≤ 4 used here it is a faithful model of F_R. With n = 400, R = 1.5, ρ = 2.5, c = 2 and
+eight random points off H, the three terms of (4.1), computed by quadrature along the contour Γ of Step 2b, add up to the directly
+summed u to within 3.1·10⁻⁴⁵ (the direct sum involves a 10²¹-fold cancellation). Ranges: 2Re h ∈ [−0.009, 0.018], −P_n(cos ϑ) ∈ [−0.60, −0.30],
+path term ∈ [−0.079, +0.023]. The path term exceeds the proof's budget 3μ/16 = 0.042 in absolute value (with the harmless sign); this is
+expected, since R = 1.5 is far below the R ≈ 16.6 that (R3) requires at c = 2 (c²A/2 = 22.6, μ = 0.224).
+
+### 3.3 Sign pattern and area at radius c/n (`sign`, `signmid`)
+u is evaluated directly from Definition 2.0 (coefficients φ_j(ρ/ε_n)^jF_{n,j}, Taylor degree N with tail < 10⁻¹² on |ζ| ≤ ρ) on a polar grid of
+B(𝐧, c/n) with spherical area weights; "off H" means z ∉ (ε_n/ρ)H with a = 3.
+
+| n | ρ | N | max\|F\| on \|ζ\| ≤ ρ | precision | c | max u off H | area fraction of {u > 0} | area fraction of H |
+|---|---|---|---|---|---|---|---|---|
+| 600 | 2.5 | 504 | 10^21.8 | 267 bits | 1.00 | −0.758 | 0.126 | 0.481 |
+| | | | | | 2.30 | −0.029 | 0.133 | 0.481 |
+| | | | | | 2.50 | +0.076 | 0.178 | 0.481 |
+| | | | | | 2.70 | +0.171 | 0.274 | 0.481 |
+| 1000 | 3.0 | 921 | 10^37.1 | 420 bits | 1.00 | −0.759 | 0.114 | 0.392 |
+| | | | | | 2.00 | −0.206 | 0.116 | 0.392 |
+| | | | | | 2.35 | −0.008 | 0.117 | 0.392 |
+| | | | | | 2.45 | +0.044 | 0.148 | 0.392 |
+| 4000 | 4.0 | 3062 | 10^104.3 | 643 bits | 1.00 | −0.765 | 0.101 | 0.286 |
+| | | | | | 2.30 | −0.053 | 0.101 | 0.286 |
+
+Certification: n = 600, every enclosure radius ≤ 10⁻⁶ (enforced); n = 1000, radius ≤ 1.3·10⁻⁵ and all 3600 grid signs per c certified
+(|midpoint| > radius); n = 4000, midpoint arithmetic (not a rigorous enclosure; about 89 guard digits beyond the 10¹⁰⁴ cancellation),
+2304 grid points per c. Reading:
+- For c < j_{0,1}, u < 0 at every grid point off the rescaled strip, with max u off H close to −J₀(c) (e.g. −0.758 against
+  −J₀(1) = −0.765; the gap near j_{0,1} is the e^{−a} and path terms of (4.1) at these small R), as (4.1) predicts.
+- For c > j_{0,1} (c = 2.45, 2.5, 2.7), positive values appear off H: the construction fails exactly where the role of c < j_{0,1} says
+  it must (§2.5).
+- The positive set stays inside the strip; its area fraction decreases with ρ (0.126, 0.114, 0.101 at ρ = 2.5, 3, 4), while the strip's
+  fraction is ≈ 1.15/ρ.
+- These parameters lie far outside the proven regime (R = 1.5 instead of R(c); ρ chosen freely, whereas ρ = (log n)/8 < 1.04 for
+  n ≤ 4000), so the constant 17/log n is not tested. The numerics test the mechanism only.
+- Agreement with `code_A/demo_output.txt` (n = 480, same R and ρ, different code and grid): at c = 1, max u off H −0.756 vs −0.758, area
+  fraction 0.1257 vs 0.1259, strip fraction 0.4788 vs 0.4811.
+
+### 3.4 The path bound (P3) (`p3`)
+For the majorant b of Lemma 3.2 (exact for the surrogate), I computed ∫_Γ b|dζ| over 367 adversarial endpoints (all rays of length ρ with
+cos ψ ≤ 0 at 0.25° spacing, plus six bent paths) and 300 random endpoints off H, for R ∈ {0, 0.5, 1, 2, 4, 8} and ρ ∈ {2, 10, 50}. The maximal
+ratio to the stated bound 5e^{−R/2} + ρe^{−e^R/2} is 0.251, attained on the vertical ray, where the integral tends to √(π/2)e^{−R/2} =
+1.2533e^{−R/2}. The maximal ratio to the case-wise constants (1.97e^{−R/2}; 2√2e^{−R} + ρe^{−e^R/2}; 1.4e^{−R/2}) is 0.92.
+
+### 3.5 Reproduction of `code_A`
+`check_transmutation.py` was rerun and gives the reported output: the Ferrers form equals Definition 2.0 to all printed digits, the
+eigen-equation residual is ≤ 10⁻¹³, (2.1) agrees on straight and deformed paths to 15 digits, and the kernel-bound ratio is ≤ 0.986.
+The output of `demo_sign_pattern.py` is reproduced independently by §3.3.
 
 ## 4. Literature (novelty check)
-(Filled in below.)
+### 4.1 What was searched (Dec 7, 2026)
+- Forward citations of NPS (Amer. J. Math. 127 (2005); arXiv:math/0402412): 54 citing works in OpenAlex and 62 in a second citation
+  index, titles and abstracts screened; the relevant parts of the full texts of the two closest works (Muirhead–Wigman 2026;
+  Z. Wang 2026) read.
+- arXiv full-database queries on abstracts and titles: "Nazarov–Polterovich–Sodin" and "Nazarov, Polterovich and Sodin";
+  quasi-symmetry/quasisymmetry together with eigenfunctions or Laplace; positivity, Laplace eigenfunctions and area; sign,
+  eigenfunctions and area; nodal sets, spherical harmonics, small scales and sign; joint papers of Logunov and Nazarov. Web searches
+  on the representation of solutions of the spherical eigen-equation (Bauer–Peschl, Vekua).
+- The project catalogue entry (`problems/N083…/problem.tex`): STILL OPEN as of Dec 6, 2026, with 55 citing works screened there.
+
+### 4.2 Findings per claim
+| claim | status | basis |
+|---|---|---|
+| Theorem A and Remark 2 (ratio ≤ C/log λ at radius c/√λ, c < j_{0,1}, disc centred at a zero) | **NEW as far as we can tell** | NPS §7.2 pose the question; their examples work only at δ_N ≲ e^{−N^{c′}}. Muirhead–Wigman (arXiv:2604.22567 v2, 2026) restate the question in their introduction and do not resolve it. Their deterministic Proposition "Sign-barrier", case (b), gives on S^d, for every C/T < r < 1/(C√T) (T ≈ the degree, so C/√λ < r < λ^{−1/4}/C), a spherical harmonic h of degree T with uncentred volume bias (1/\|B\|)∫_B sign(h − ε₁) > ε₁ on B_x(r) (statement read, proof not checked). This is the closest known result: a fixed imbalance (ratio < (1 − ε₁)/2 for −h), not a ratio → 0, and not centred at a zero. It reaches larger radii than Theorem A but neither implies nor is implied by it. No construction with a vanishing ratio at the wavelength scale was found. |
+| C1: T_n and formula (2.1) | **PARTLY KNOWN (classical)** | Solutions of (1 + zz̄)²w_{zz̄} + n(n+1)w = 0 (the eigen-equation in stereographic coordinates) are represented through holomorphic functions by operators with polynomial coefficients or kernels: K. W. Bauer, Bonner Math. Schriften 23 (1965) and J. Reine Angew. Math. 221 (1966), 176–196; K. W. Bauer and S. Ruscheweyh, Lecture Notes in Math. 791 (1980); I. N. Vekua (1967), whom the constructor cites. Formula (2.1), with the complexified zonal harmonic as Riemann function, is a direct instance; the constructor's direct proof is self-contained. |
+| Contour deformation (Step 2b) | **PARTLY KNOWN as an idea** | An unrefereed 2026 preprint (Z. Wang, arXiv:2609.11444) bounds integral transforms of the NPS function (spherical averages ∫E(t + i y·ω)dμ(ω), for harmonic functions in ℝⁿ, n ≥ 3) by moving the contour away from the half-strip. The setting is different (no eigenvalue scale, no transmutation); the combination used in Theorem A appears new. |
+| C2″ (Remark 4) | new observation, elementary | — |
+| C3: Proposition B | **KNOWN in substance** | Domain monotonicity plus the Hopf lemma (folklore; NOTE (K7)); Cheng, Math. Z. 143 (1975). Classical bounds for the first zero of P_n (e.g. ϑ_{n,1} < j_{0,1}/(n + ½), as recalled; consistent with ϑ_{10,1} = 0.22874 < 0.22903) are stronger than (iii). |
+| C3a, C3′, C3″ | elementary; not found stated | Folklore-level consequences of Proposition B. |
+| R3 (Remark 3) | consistent with known bounds | NPS Thm 3.2; Donnelly–Fefferman β ≤ a√λ; the catalogue's wavelength-scale constraint (§2.7). |
+
+One further unrefereed 2026 preprint (arXiv:2611.37608) cites NPS only for an unrelated lemniscate-area question.
 
 ## 5. Required fixes (all minor and fully specified)
-(Filled in below.)
+No fix changes an inequality or a constant of Theorem A.
+
+- **F1 (Theorem A, §4; required).** Replace "ρ ≥ 1" in (N1) by "ρ > 1" (n > e⁸) and add after Step 2: "u_n ≢ 0: since ρ > 1 ≥ ae^{−R} by
+  (R2), ζ₁ = −ρ is not in H, so Step 2 gives u_n(−ε_n) ≤ −μ/16 < 0." (An eigenfunction must be non-zero; the proof already gives it.)
+- **F2 (Remark 3; required).** Tag Remark 3 [heuristic]: the statements "log max_B|u_n| ≈ e^{R+ρ}" and "doubling exponent of order
+  e^R n^{1/8}" are not proved.
+- **F3 (Lemma 6.1; presentational).** Add: "For 2s ≤ π, Area B(x, 2s)/Area B(·, s) = 4cos²(s/2) ≤ 4; for π/2 < s ≤ π, B(x, 2s) = S² and the
+  ratio is 1/sin²(s/2) ≤ 2."
+- **F4 (§6 constraint (ii), claim C3″, and NOTE (F7); required).** State it as: "Let V ⊂ B(0, K) be closed with |V| = 0, and let
+  F_n(y) = f_n(exp_𝐧(y/n))/M_n (any M_n > 0) satisfy |{F_n > 0} ∩ B(0, K)| → 0 and F_n → b locally uniformly on B(0, K) ∖ V, where b
+  extends continuously to a solution of Δb + b = 0 on B(0, K). If K > j_{0,1}, then b ≡ 0." Replace "So for K > j_{0,1} the limit off the
+  veins must be non-smooth across the veins" (and NOTE (F7) "Beyond j_{0,1} the off-vein limit must jump or kink across the veins") by:
+  "So for K > j_{0,1}, under any normalisation for which the off-vein limit exists and is not identically zero, it cannot extend to a
+  solution of Δb + b = 0 across the veins."
+- **F5 (literature; required for the novelty wording).** In the Remark after Lemma 2.2, and for Lemma 2.1 "[classical]", cite Bauer
+  (1965, 1966) and Bauer–Ruscheweyh (LNM 791, 1980) next to Vekua. In Remark (4), cite the unrefereed 2026 preprint arXiv:2609.11444
+  as another use of contour deformation for transforms of the NPS function, and write "As far as we can tell, the new content is the
+  estimate" (likewise in NOTE claim C2). Mention Muirhead–Wigman's sign-barrier as the closest known result (§4.2).
+- **F6 (NOTE ledger (K9); for the note-writer, since the NOTE is locked).** (K9) describes Muirhead–Wigman only as a result on random
+  waves. Add their deterministic Proposition "Sign-barrier" (b): a spherical harmonic with a fixed sign imbalance ε₁ at every radius
+  C/√λ < r < λ^{−1/4}/C (uncentred; not C/log λ). This is relevant context for (S3)–(S5) and question (a).
+- **F7 (coordinator; `blind_statements.md` Q3).** Q3 is the reverse of Lemma 6.1 and is false (§2.13). Restate it as Lemma 6.1 before
+  the blind reconstruction is scored, or read a Q3 verdict accordingly.
+- **F8 (ledger wording).** Record "(b) YES; (b_c) YES for every c < j_{0,1}; (a) open beyond j_{0,1}λ^{−1/2}" (with K = max(1/c, c√2) and
+  C = 35 in question (b)).
+- Optional: note in Step 3 that the bound 17/log n is below 1 only for n > e^{16.5} ≈ 1.5·10⁷ (harmless for an asymptotic statement).

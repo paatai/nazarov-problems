@@ -28,3 +28,22 @@ version (ratio(f, B(x, 2s)) ≤ δ < ¼ ⇒ a zero y ∈ B(x, s) with ratio(f, B
 "u_n depending on r". The genuine fix to the constructor's text: Corollary B′ needs r ≤ π/2.
 Status: Q1–Q3 blind-verified in the constructor's (corrected) form; hostile audit (bc-4a01d76d…) running.
 
+## Hostile audit (bc-4a01d76d…, `audit_hostile.md`), finished 2026-12-07 15:49 PT — recorded by the coordinator
+No fatal error. **Theorem A VALID** (every inequality and constant of §4 re-checked: uniformity in n and r, the role of c < j_{0,1}, u_n(𝐧) = 0, the
+stereographic area step, the DLMF identities); Lemmas 2.1–2.3, 3.1–3.3, Remarks 2 and 4, Proposition B, Corollary B′, Lemma 6.1 VALID; §6 constraint (ii)
+VALID WITH FIXES. Fixes (none changes an inequality or a constant): F1 state u_n ≢ 0 (needs ρ > 1; one sentence); F2 tag Remark 3 [heuristic]; F3 Lemma 6.1
+area identity needs 2s ≤ π (the lemma holds for all s ∈ (ϑ_{n,1}, π]); F4 precise formulation of constraint (ii), whose informal corollary ("the off-vein
+limit must be non-smooth") ignores b ≡ 0; F5 add classical (Bauer–Peschl, Vekua transmutation) and recent references; F7 the blind statement Q3 had
+Lemma 6.1 backwards. Independent numerics (ball arithmetic, evidence only): formula (4.1) to 1e−45; the sign pattern reproduces for n = 600–4000 and fails
+for c > j_{0,1}, as predicted; the path bound (P3) holds with a fourfold margin.
+Literature: Theorem A new as far as we can tell; closest known: Muirhead–Wigman 2026 (a fixed, uncentred sign imbalance at radii C/√λ to λ^{−1/4}/C),
+which neither implies nor is implied by Theorem A; transmutation classical; contour deformation also in an unrefereed 2026 preprint in another setting;
+Proposition B folklore.
+
+## Coordinator's verdict (2026-12-07 15:49 PT)
+**VERIFIED (passed hostile audit and blind reconstruction): Theorem A — question (b) of NPS §7.2 is YES for every c < j_{0,1}** (ratio ≤ 17/log n ≤ 35/log λ_n
+on B(𝐧, c/n), u_n ≢ 0, u_n(𝐧) = 0, n ≥ n₀(c); for each r ≤ c/n a nonzero u_{n,r} with ratio ≤ 3/log n), with Proposition B (ϑ_{n,1} < j_{0,1}/(n + ½);
+Corollary B′ for r ≤ π/2) and Lemma 6.1 (in the constructor's form). Apply F1–F5 and the r ≤ π/2 restriction in the paper.
+Open: question (a) (slowest admissible decay; radii c/n with c ≥ j_{0,1}; radii ≫ λ^{−1/2}). **N083 = PARTIAL in repo** (the wavelength-scale yes/no question is
+settled; the optimal-scale question is open).
+

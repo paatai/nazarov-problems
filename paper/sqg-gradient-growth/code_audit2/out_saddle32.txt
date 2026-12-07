@@ -1,0 +1,5 @@
+datum saddle M=32 N=512 s_max=30: R_max(grid/grid)=1.34831 at s=8.81; grid max at t=0 / exact = 1.000000; R_max(grid/exact)=1.34831; max spectral tail=3.8e-08
+
+real	5m37.545s
+user	5m36.910s
+sys	0m0.588s

@@ -1,5 +1,5 @@
-M=12 N=256 s_max=20: R_max(grid/grid)=1.00213 at s=0.29; grid max at t=0 / exact = 0.999933; R_max(grid/exact)=1.00206; spectral tail=1.1e-19
+datum A M=12 N=256 s_max=20: R_max(grid/grid)=1.00213 at s=0.29; grid max at t=0 / exact = 0.999933; R_max(grid/exact)=1.00206; max spectral tail=6.0e-14
 
-real	0m16.545s
-user	0m15.468s
-sys	0m1.076s
+real	0m16.804s
+user	0m15.825s
+sys	0m0.968s
