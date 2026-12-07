@@ -71,7 +71,7 @@ known. The list "V_k^{1/k}, 2 ≤ k ≤ d" itself is correct for every d. → Fi
 |2β−1|/6. The tetrahedron's section is [−ε(1−t), ε(1−t)] × [0, ε²t]: volume density t(1−t), surface density 1−t, so
 c − c_∂ = 1/2 − 1/3. MRTY family 2D_3. All correct.
 
-**B1.** Step 1: h is Lipschitz, so ∇h exists a.e. on rays and is 0-homogeneous. Divergence theorem on B^d for Lipschitz h:
+**B1.** Step 1: h is Lipschitz, so ∇h exists a.e. (Rademacher). It is 0-homogeneous, so it exists σ-a.e. on the sphere. Divergence theorem on B^d for Lipschitz h:
 ∫_B ∂_i h = ∫_S h u_i dH^{d−1}, and the left side is (1/d)∫_S ∂_i h dH^{d−1}. With s(K) = d∫h u dσ (Schneider's normalization
 κ_d^{−1}∫h u dH^{d−1}; note |S^{d−1}| = dκ_d) this gives s = ∫∇h dσ. ∇h(v) is the unique support point (Schneider Cor. 1.7.3).
 Step 2: dσ = sin^{d−2}ψ dψ dσ_{d−2}/W(π); for d = 2 this is dψ/(2π), with mass 1/2 on each of ±e_2. Step 3: h_K(v) = max_s
@@ -136,6 +136,9 @@ correctly tagged. The evidence items (a)–(d) were checked; for (d), the latera
 (π+2)/(6π) were re-derived, and the 400-gon value 0.272882 was reproduced (§3.8).
 
 ## 3. Independent numerics (`code_audit/`, evidence only)
+Run from `code_audit/` with OMP_NUM_THREADS=1: `check_B1_exact.py`, `check_B1_B6.py 300`, `check_planar_wedge.py`
+(`constants` for §3.7 only), `wedge_precise.py`, `adversarial_B6.py N seed` (N = 6, seed 11; N = 9, seed 12), `mlb_flat.py 1`.
+Each takes < 2 min except the adversarial runs.
 1. `poly3_audit.py`: exact Steiner point from normal-cone solid angles (Van Oosterom–Strackee). Σ external angles = 1 to 1e-12.
    Against Fibonacci quadrature of 3∫h u dσ (4·10^5 nodes): agreement 5–7e-8, limited by the quadrature.
 2. B1 (`check_B1_exact.py`): 200 random multi-scale polytopes (coordinate scales e^{±3}, random rotations), RHS slab by slab.
@@ -185,7 +188,7 @@ Queries (zbMATH Open API, arXiv API, general web search; 2026-12-07) and results
 | arXiv au:Yaskin AND abs:centroid; au:Ryabogin AND abs:"center of mass" | MTY (2212.14456), NRY (2305.15646), MRTY (2611.11635), Grünbaum-type inequalities; nothing on the Steiner point |
 | arXiv au:Brandenberg, au:Gonzalez_Merino, au:Barany, au:Martini, au:Makai with centroid / Steiner | 0 relevant hits |
 | zbMATH Makai–Martini (18 joint papers), Brandenberg / González Merino / Bárány with "Steiner point" | cross-section bodies, sections, antipodality; Steiner trees; nothing relevant |
-| web: Brandenberg–González Merino asymmetry, width, centroid | their work relates Minkowski asymmetry to diameter/width (arXiv 2306.11460, 1612.06767, a 2023 thesis): no Steiner point or centroid (thesis text searched) |
+| web: Brandenberg–González Merino asymmetry, width, centroid | their work relates Minkowski asymmetry to diameter/width (arXiv 2306.11460, 1612.06767; K. von Dichter, doctoral thesis, TU Munich 2023): no Steiner point or centroid (thesis text searched) |
 | web: Schneider "Krümmungsschwerpunkte II"; Steiner point vs Grünbaum measures of symmetry; Steiner point via sections / arctan | standard facts only: definition, planar Fourier description s = (a_1, b_1), characterization theorems (Schneider 1971, Positselskii 1973, Gruber's book §13), Steiner ball. One search-engine summary asserted an "inequality comparing the Steiner point with the centroid" that appears in none of the returned sources; disregarded |
 | Minkowski–Radon | classical (Minkowski d = 2, 3; Radon 1916); confirmed in the survey on affine diameters (Expo. Math. 2005) |
 

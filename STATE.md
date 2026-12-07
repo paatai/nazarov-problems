@@ -139,7 +139,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   𝒯₁, 𝒯₂ exact, figure-eight and theta in 𝒯₃; open: Lemma P, Conjecture C. Hostile (bc-797d7d24…), blind (bc-d11255dd…): running.
 - gef-deviations (P067-Q8 / N078, large/huge deviations of smooth linear statistics of GEF zeros): constructor A (09:21 PT; unaudited):
   t ≍ r: −log P ≍ r²; r ≪ t ≪ r³: −log P ~ 4rt/‖Δh‖_∞ (sharp constant conditional on Seip–Wallstén, else within 0.991); exponential-moment
-  threshold θ = 4/A₊; Gaussian asymptotics fail at t = Kr. Hostile (bc-ad9780c3…), blind (bc-8ceef7a4…): running.
+  threshold θ = 4/A₊; Gaussian asymptotics fail at t = Kr. Blind (09:43 PT): G1–G3 VALID (sharp slope via the published
+  Seip–Wallstén theorem; G3 for θ > 0 as stated). Hostile (bc-ad9780c3…): running.
 - centers-mean-width (P139-Q3 / N121, sharp center constants): constructor A (09:11 PT; unaudited): S_d = (d−1)/d for all d (Steiner point vs
   centroid, width normalization; wedges extremal); S_2 = B_2 = 1/2; (2d−3)/(2d−2) ≤ B_d ≤ 1; mean width: M_d = D_d/γ_d (upper bound conditional
   on the unrefereed MRTY preprint), M_d ≍ √d. Blind B (09:28 PT): mean-width claims VALID (only the d ≥ 3 upper

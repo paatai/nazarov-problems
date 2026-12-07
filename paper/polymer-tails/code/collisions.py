@@ -10,7 +10,7 @@ Collisions are counted for 1 <= s <= T = K s_*.  Only the difference walk X_s = 
 initial offset y - y' is integrated out exactly: E[L_T] = sum_s E[mu(-X_s)], mu = law of y - y' (computed by FFT).
 Lemma 5.4 predicts E[L] = O(n^(1-d)/vbar) for the drifted walks; for simple random walks E[L] is of order n^(2-d).
 
-Run: python3 collisions.py   (single-threaded; about 1-2 minutes)
+Run: python3 collisions.py > collisions_out.txt   (single-threaded; about one minute)
 """
 import os
 
@@ -33,9 +33,10 @@ def offset_law(n):
     l1 = np.abs(g[0]) + np.abs(g[1]) + np.abs(g[2])
     ind = ((l1 <= n) & ((l1 - n) % 2 == 0)).astype(float)
     size = 4 * n + 1
-    f1 = np.fft.rfftn(ind, s=(size,) * D)
-    f2 = np.fft.rfftn(ind[::-1, ::-1, ::-1], s=(size,) * D)
-    corr = np.clip(np.round(np.fft.irfftn(f1 * f2, s=(size,) * D)), 0, None)
+    ax = tuple(range(D))
+    f1 = np.fft.rfftn(ind, s=(size,) * D, axes=ax)
+    f2 = np.fft.rfftn(ind[::-1, ::-1, ::-1], s=(size,) * D, axes=ax)
+    corr = np.clip(np.round(np.fft.irfftn(f1 * f2, s=(size,) * D, axes=ax)), 0, None)
     return corr / ind.sum() ** 2
 
 
@@ -78,7 +79,7 @@ def expected_collisions(n, m, vbar, K, drift, rng):
 
 
 def main():
-    m = int(sys.argv[1]) if len(sys.argv) > 1 else 10000
+    m = int(sys.argv[1]) if len(sys.argv) > 1 else 20000
     ns = [8, 16, 32, 64]
     vbar, K = 1.0 / 6.0, 20.0
     rng = np.random.default_rng(20261207)
