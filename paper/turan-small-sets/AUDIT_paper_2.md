@@ -437,3 +437,132 @@ All six blind items: **VALID**, both by my independent derivation and on reading
   of Lemma 6.2 and Theorem A in my items were checked.
 * Bibliographic data of the standard references listed in Section 4 were not re-verified online.
 * The constant C_Z = 2 sqrt 2 attributed to [Zh, §3.3] was not checked. The results using it are conditional anyway.
+
+## Re-review (round 1)
+
+Re-reviewer: paper auditor 2 (independent; `AUDIT_paper_1.md` not read). Revised version: `main.tex` md5
+da9fe8b1f101e442f827d5d53daa4550 (1027 lines), `main.pdf` md5 08100088535a4db93e23919f0761a4ad (22 pp.). Inputs:
+`REVISIONS.md`, `STATUS.md`, `ROLES.md`, and the revised `main.tex`. Scratch in `/tmp/rr1_6801/`; at most 2 cores; no
+`main.tex` edit, no git write command.
+
+**Verdict: PASS. No required change remains.** All four flagged strengthenings are fully justified; R1 and R2 are applied
+correctly and the proof of Theorem C reads correctly with the merged text; the other applied optional edits add no new
+claim; the declined item has a sound reason; the build is clean and the committed PDF is current; metadata and the
+writing rule hold; `constants.py` reproduces byte-for-byte.
+
+### Strengthenings (each re-derived)
+
+**(1) Audit 2 O1 — rate 7.2v in Proposition 6.5 and Remark 6.6 (ll. 578, 582, 586). VALID.**
+Lemma 6.4 (Lemma S) bounds the ratio by (1 + r_A(x))(1 + c_x r_B(x+sqrt x)), c_x = 2 pi (n^2+4)/sqrt x.
+* r_A(x), r_B(·) >= 1 (take F = empty set), A, B not identically 0 (clusters nonempty), and c_x >= 1 (n >= 2, x < 1/4).
+* Theorem A for A and B_0: spreads <= kappa(n_A−1), kappa(n_B−1), so parameters <= u(x) <= v and <= u(x+sqrt x) <= v,
+  v <= 1/2; hence r_A(x) <= e^{7.2v(n_A−1)}, r_B(x+sqrt x) <= e^{7.2v(n_B−1)} (= 1 if n_A or n_B = 1).
+* Key step: for a, b >= 1, (1+a)(1+b) <= (2a)(2b) = 4ab. With a = r_A(x), b = c_x r_B(x+sqrt x):
+  ratio <= 4 c_x r_A(x) r_B(x+sqrt x) <= 4 c_x e^{7.2v((n_A−1)+(n_B−1))} = 4 c_x e^{7.2v(n−2)} <= (8 pi (n^2+4)/sqrt x)
+  e^{7.2vn}, since 4c_x = 8 pi (n^2+4)/sqrt x and n = n_A+n_B.
+* Near case (Omega <= (16.3n+4.4 sigma_A+4.6 sigma_B)/sqrt x): Lambda(P) = max{sigma_A, Omega+sigma_B} <=
+  (16.3+9kappa)n/sqrt x + kappa n, and n <= 2(n−1), so Theorem A's parameter is <= v; ratio <= e^{7.2v(n−1)} <= the stated
+  bound.
+Both cases obey sup_I|P| <= (8 pi (n^2+4)/sqrt x) e^{7.2vn}. In Remark 6.6 all five 14.4 became 7.2 and the derivation of
+eps'_n = o(n) is unchanged; B(x) = 7.2v(x) = O(x^{1/6}) still, and §1.4's "O(x^{1/6})" is unchanged. The unrelated
+e^{14.4u(n−1)} at l. 772 (proof of Theorem D) is the square of e^{7.2u(n−1)} and is correctly left as is (it is the only
+remaining 14.4 in the file).
+
+**(2) Audit 1 O4 — Remark 6.6 also covers a single kappa-cluster (l. 586). VALID.**
+"At most two nonempty kappa-clusters" (ll. 573, 586) is consistent with Proposition 6.5, which still takes two. The new
+single-cluster branch uses Corollary 3.2(a):
+* a single kappa-cluster with n frequencies has Lambda(P) <= kappa(n−1); apply Cor 3.2(a) with K = kappa <= 1.
+* its threshold is min{1/4, 1/(8kappa)} >= 1/8; the remark's x_0 has x_0 + sqrt(x_0) <= 1/4, hence sqrt(x_0) < 1/4 and
+  x_0 < 1/16 < 1/8, so x < x_0 < threshold (the paper's "x < x_0 < 1/8" is correct).
+* rate B_kappa(x) = 7.2 max{sqrt x, (kappa x)^{1/3}} = 7.2u(x), eps_n = 0, and u(x) <= u(x+sqrt x) <= v(x). So the ratio
+  is <= e^{7.2u(x)(n−1)} <= e^{7.2u(x)n} <= e^{7.2v(x)n}, i.e. B(x) = 7.2v(x) with eps_n-contribution 0 <= eps_n.
+The three branches (one cluster; two clusters with x' < x_0 via Prop 6.5; finitely many n with e^{−sqrt n} >= x_0 via
+Lemma 2.2) give (eq:Q) with B(x) = 7.2v(x) and eps_n = o(n).
+
+**(3) Audit 2 O6 — §11 "An open instance": D >= e^{Cs} covered (new l. 931). VALID.**
+Configuration P = sum_{j=0}^{m−1} e^{ijDt} h_j, h_j in E_s with frequencies in [0, kappa s], s ~ m ~ sqrt n, x = |E| <= 1/8,
+D >= e^{Cs}. I checked every hypothesis of Lemmas 7.2 and 2.2.
+* Smallest frequency 0: e^{ijDt}h_j = e^{i(jD+mu_j)t} htilde_j, mu_j = min freq of h_j in [0, kappa s]; htilde_j has
+  smallest frequency 0 and spread <= kappa s. Centres omega_j = jD+mu_j, so gaps gamma >= D − kappa s >= D/2 (D >= 2 kappa s
+  for suitable C).
+* k <= m groups; Gamma_k <= Gamma_m = e^{O(m)} = e^{O(sqrt n)}.
+* K_0 = max_g(13.6(n_g−1)+3.81 sigma_g) <= 13.6(s−1)+3.81 kappa s <= (13.6+3.81 kappa)s (n_g <= s, sigma_g <= kappa s).
+* Gap condition: gamma >= max{4 pi, 8 pi K_0/eps_0} = max{4 pi, 16 pi K_0 Gamma_m} = e^{O(s)}; since gamma >= D/2 >=
+  e^{Cs}/2, a suitable C (depending on kappa and the implied constants) satisfies it.
+* Measure bound |I∖G| <= 2x + (4 pi/gamma)[1 + (4 C_W Gamma_m + 1)(n + (1/pi) sum sigma_g)]: here 2x <= 1/4 (x <= 1/8);
+  n + (1/pi) sum sigma_g <= n + kappa s m/pi = O(n) = O(s^2); (4 C_W Gamma_m + 1) = e^{O(s)}; so the bracket is e^{O(s)} and
+  (4 pi/gamma) e^{O(s)} <= 8 pi e^{O(s)−Cs} <= 1/4 for suitable C. Hence |I∖G| <= 1/2, i.e. |G| >= 1/2, and on G,
+  sum_g |htilde_g| <= Gamma_m m_S, so each |h_j| = |htilde_j| <= Gamma_m m_S, m_S = sup_{I∖E}|P|.
+* Last step with Lemma 2.2 (not Theorem A): Lemma 2.2 with J = I, F = G, |G| >= 1/2 gives sup_I|h_j| <=
+  (A_N/|G|)^{n_j−1} sup_G|h_j| <= (2A_N)^{n_j−1} Gamma_m m_S <= (2A_N)^{s−1} Gamma_m m_S. Summing over <= m terms:
+  sup_I|P| <= m Gamma_m (2A_N)^{s−1} m_S = e^{O(sqrt n)} m_S.
+* The reviser's choice of Lemma 2.2 over my suggested Theorem A is correct: Theorem A needs its parameter u <= 1/2, but
+  with |I∖G| up to 1/2 one has sqrt(|I∖G|) up to ~0.707 > 1/2, so Theorem A can fail (e.g. a 2-term cluster with spread
+  near kappa s and sx large). Lemma 2.2 needs only |G| >= 1/2 and loses (2A_N)^{n_j−1} <= (2A_N)^{s−1} = e^{O(sqrt n)}.
+The rate e^{O(sqrt n)} = e^{o(n)} shows this is not a family of counterexamples, so it is genuinely covered; the open range
+is now s/x << D << e^{Cs}, consistent with §1.4 (l. 184) and item (2) of §11.
+Optional note (not required): Lemma 7.2 is stated for slow factors of smallest frequency 0; the paper's "with the nonzero
+terms e^{ijDt}h_j as groups" relies on the one-line normalization above, exactly the normalization h_g = e^{−i omega'_g t}
+q_g used in Theorem C and Prop 8.7. For a §11 discussion this is standard shorthand; spelling it out is a courtesy, not a
+correctness fix.
+
+**(4) Audit 1 O6 — strict inequality in §11 (new l. 915). VALID.**
+If Problem Q fails, Lemma 1.1 gives a nondecreasing beta with beta(x) >= b > 0 for all x > 0,
+beta(x) = limsup_n (1/n) log M_n(x). For each x > 0, limsup >= b > (3/4)b, so infinitely many n have
+(1/n) log M_n(x) > (3/4)b, i.e. M_n(x) > e^{(3/4)bn}. As M_n is a supremum, some pair (P, E), P in E_n, |E| <= x, has
+ratio > e^{(3/4)bn} >= e^{(3/4)b n(P)} (n(P) <= n) > e^{(b/2)(n(P)−1)} (as (3/4)n(P) > (1/2)(n(P)−1) for every n(P) >= 1).
+So the display's strict ">" with c = b/2 holds. Taking x = 1/nu -> 0 and, for each nu, n large enough that n(P) >= nu
+(possible since ratio <= (A_N/(1−x))^{n(P)−1} by Lemma 2.2 forces n(P) -> infinity as n -> infinity) gives |E_nu| -> 0 and
+n_nu = n(P_nu) -> infinity. The strict ">" now matches the hypotheses of Corollary 3.2(c) and Remark 3.3 verbatim, so
+item (1) of §11 (Lambda(P_nu)|E_nu| >= c_1(n_nu−1), c_1 = min{1/8, (c/7.2)^3}, and the local density statement) applies as
+cited; for large nu, |E_nu| < min{1/4, (c/7.2)^2} as Cor 3.2(c) requires.
+
+### Required changes R1, R2, and the proof of Theorem C
+**R1 (merged, ll. 641, 643, 655). Correct and complete.** Both provisos I required are present at l. 641 ("d_c > 0" for
+the first statement; "c_1 = 1 or d_{c_1−1} > 0" for the second), with the one-line reason d_c > 0 => omega_{c+1} = M_c+d_c
+and a correct induction on c_2 for the second statement: M_c is attained at some c' >= c_1 (clear if c_1 = 1; if c_1 > 1,
+omega_{c_1} = M_{c_1−1}+d_{c_1−1} > M_{c_1−1}), and omega_{c+1} <= M_c+d_c, giving M_{c_2} − omega_{c_1} <=
+sum_{c_1}^{c_2} kappa(n_c−1) + sum_{c_1}^{c_2−1} d_c. My original counterexamples (F_1 = {0,1}, F_2 = {1/2}; and
+F_1 = {0,…,100}, F_2 = {50.5}, F_3 = {99.5}) are excluded by the provisos. The grouping sentence (l. 643) correctly notes
+every between-group gap is >= gamma > 0 (first statement) and every group has c_1 = 1 or d_{c_1−1} >= gamma (second
+statement), and derives sigma_g <= kappa(n_g−1) + (m−1) n s_{i_*} and sum sigma_g <= n(1 + (m−1) s_{i_*}). Case k >= 2
+(l. 655) now cites the first statement for omega'_{g+1} − omega'_g >= gamma. The proof reads correctly; no result changes.
+**R2 (l. 673). Correct.** C_m = prod_{2<=j<=m} j Gamma_j = e^{O(m^2)}, matching C_1 = 1 and C_m = m Gamma_m C_{m−1}.
+
+### Other applied optional changes (no new claim)
+* Audit 1 O1 (ll. 180, 500): "does not imply" -> "does not give [directly]". Wording.
+* Audit 1 O2 (ll. 55, 156, 184): adds "provided that they occupy a positive proportion of its terms". This narrows the
+  arithmetic-progression claims to Theorem D's hypothesis; for clusters of size <= s_0, "positive proportion of terms" is
+  equivalent to m−1 <= kappa(n−1), so nothing is enlarged.
+* Audit 1 O3 (l. 421): Remark 3.3 reworded as "the local form of Corollary 3.2(c)"; the italic statement and proof are
+  unchanged.
+* Audit 2 O2 (ll. 352–353, 812): [MV, Theorem 2] and [MV, Corollary 2] citations and "(Lemma 2.9(c))"; the sentences are
+  in the proofs, so Lemma 2.9's statement is unchanged. The numbering matches the source.
+* Audit 2 O3 (ll. 711, 714): the justification sqrt x <= (K sqrt x)^{1/3} and the reworded "class of sums as in
+  Corollary 8.2 with fixed L_0 and kappa".
+* Audit 2 O4 (l. 555); O5 (Remark 8.6(b) deleted — l. 780 has no dangling "(a)", c_4 = 2C_2M_0 unchanged); O7 (l. 189
+  flags the conditional Proposition 9.3); O8 (l. 812 "minimal gap gamma").
+None introduces a mathematical claim.
+
+### Declined item
+Audit 1 O5 (an eps_n depending on |E| in §1.1) is declined because it would add a new, unused statement, and the
+revision's policy is to apply the required fixes and verified strengthenings without introducing new claims. Sound.
+
+### Build, metadata, writing rule, code
+* Three pdflatex passes on a /tmp copy: no LaTeX/pdfTeX warnings, no Overfull/Underfull boxes, no undefined
+  references/citations, no "Rerun". 22 pages, 547708 bytes.
+* Committed PDF is current: a date-pinned rebuild (SOURCE_DATE_EPOCH = 1796630786 = committed CreationDate
+  2026-12-07 08:06:26 UTC, FORCE_SOURCE_DATE = 1) is bit-identical to the committed `main.pdf` (md5 08100088…, cmp: 0
+  differing bytes).
+* Metadata: Title correct; Author exactly "Curated by Paata Ivanisvili"; Creator and Producer empty. Source:
+  pdfauthor/pdfcreator/pdfproducer at l. 6; \author{\NoCaseChange{Curated by Paata Ivanisvili}} at l. 49.
+* Writing rule: the only company/software-agent mention in `main.tex`, `STATUS.md`, `REVISIONS.md` and `code/` is the
+  single required acknowledgment line (l. 958), unchanged and still the last line before \begin{thebibliography} (l. 960).
+  No other such name; no auxiliary files remain in the paper directory.
+* `code/constants.py` rerun on 2 cores (taskset -c 0,1): output byte-identical to `code/constants.txt` (33/33 PASS, 0
+  FAIL).
+
+### Conclusion
+**PASS. No required change remains.** The four strengthenings are all VALID; R1/R2 and the Theorem C proof are correct;
+the other optional edits add no new claim; the declined item is justified; the build, metadata, writing rule and
+certified constants all check out.

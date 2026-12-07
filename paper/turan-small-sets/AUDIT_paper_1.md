@@ -421,3 +421,203 @@ After R1 and R2, recompile three times, update `main.pdf` and record the new has
 - I did not check the proofs of [Na00] and [Zh]. The paper labels the results that depend on them conditional.
 - I did not rerun `code/worst_case.py`. Its output file agrees with Table 1, and the paper calls it evidence only.
 - Everything else in tasks 1–5 was checked as described above.
+
+## Re-review (round 1)
+
+**Version reviewed.** `main.tex` md5 da9fe8b1f101e442f827d5d53daa4550 (1027 lines) and `main.pdf` md5
+08100088535a4db93e23919f0761a4ad (22 pages).
+- I compared `main.tex` with the audited version (md5 1ca155a0…) by a word diff. It changes 21 places, all listed in
+  `REVISIONS.md`, and nothing else.
+- Line numbers in this section refer to the current file. They agree with the audited file up to line 780 and are one less
+  afterwards, because Remark 8.6(b) was deleted.
+- I still have not read `AUDIT_paper_2.md`; I know audit 2's items only through `REVISIONS.md`.
+
+### Re-review verdict: PASS
+
+No required change remains.
+
+| Item | Verdict |
+|---|---|
+| Strengthening 1: rate 7.2v in Prop. 6.5 and Remark 6.6 | VALID |
+| Strengthening 2: Remark 6.6 also covers a single κ-cluster | VALID |
+| Strengthening 3: §11, the case x ≤ 1/8, D ≥ e^{Cs} is covered, with ratio ≤ mΓ_m(2A_N)^{s−1} | VALID |
+| Strengthening 4: strict inequality defining a family of counterexamples (line 915) | VALID |
+| (a) R1 (merged text, lines 641, 643, 655) and R2 (line 673) | Applied correctly and completely |
+| (b) Other optional changes | Correct; no further claim |
+| (c) Declined item (my O5) | Sound reason |
+| (d) Build, committed PDF, metadata, writing rule | Pass |
+| (e) Rerun of `code/constants.py` | 33/33 PASS, output identical |
+
+### Strengthening 1 (Prop. 6.5, lines 578–582; Remark 6.6, line 586): VALID
+
+I re-derived the bound from Lemma 6.4 and Theorem A. As in the statement, n = n(P) ≥ 2, 0 < κ ≤ 1, x + √x ≤ ¼ and v ≤ ½.
+- **Near case**, Ω ≤ (16.3n + 4.4σ_A + 4.6σ_B)/√x.
+  - Since σ_A, σ_B ≤ κn, Λ(P) ≤ max{σ_A, Ω + σ_B} ≤ (16.3 + 9κ)n/√x + κn.
+  - With n ≤ 2(n−1), Λ(P)x/(n−1) ≤ 2(16.3 + 9κ)√x + 2κx. Also √x ≤ u(x + √x).
+  - So the parameter of Theorem A is at most v ≤ ½, and the ratio is at most e^{7.2v(n−1)}, below the stated bound.
+- **Far case.** This is the hypothesis of Lemma 6.4, which bounds the ratio by (1 + r_A(x))(1 + c_x r_B(x + √x)) with
+  c_x = 2π(n² + 4)/√x.
+  - r_A(x) ≥ 1 trivially. c_x ≥ 16π > 1 because n ≥ 2 and x < 1, so c_x r_B ≥ 1.
+  - For a, b ≥ 1, (1 + a)(1 + b) ≤ 2a · 2b. Hence the ratio is at most 4c_x r_A(x) r_B(x + √x), and 4c_x = 8π(n² + 4)/√x is
+    the constant in the statement.
+  - The spreads of A and B₀ are at most κ(n_A − 1) and κ(n_B − 1).
+    - If n_A ≥ 2, Theorem A for A with measure x has parameter at most max{√x, (κx)^{1/3}} = u(x) ≤ u(x + √x) ≤ v ≤ ½.
+    - If n_B ≥ 2, Theorem A for B₀ with measure x + √x has parameter at most u(x + √x) ≤ v.
+    - These are exactly the conditions u ≤ ½ of Theorem A, and the hypothesis v ≤ ½ supplies them.
+    - If n_A = 1 or n_B = 1, the corresponding r is 1.
+  - The two clusters are disjoint sets of active frequencies, so n_A + n_B = n, and r_A r_B ≤ e^{7.2v(n−2)} ≤ e^{7.2vn}.
+- **Remark 6.6.** The inequality (eq:Q) at line 75 has the form sup_{I∖E}|P| ≥ e^{−B(|E|)n−ε_n} sup_I|P|.
+  - Take two clusters and x′ = max{x, e^{−√n}} < x₀. Prop. 6.5 at x′ gives the factor 8π(n² + 4)x′^{−1/2}e^{7.2v(x′)n}.
+  - Since x′^{−1/2} ≤ e^{√n/2} and v(x′) ≤ v(x) + v(e^{−√n}), this is e^{7.2v(x)n+ε′_n} with ε′_n as stated.
+  - ε′_n = O(√n), because v(y) = O(y^{1/6}).
+  - Two parts are unchanged: the finitely many n with e^{−√n} ≥ x₀ (Lemma 2.2) and the running maximum ε_n.
+- The only remaining 14.4 (line 772, the proof of Theorem D) is 2 × 7.2, from squaring a sup bound in an L² estimate. It is
+  unrelated, as `REVISIONS.md` says.
+
+### Strengthening 2 (Remark 6.6, single cluster): VALID
+
+- If the active frequencies form one nonempty κ-cluster, then Λ(P) ≤ κ(n − 1). This is the class of Cor. 3.2(a) with K = κ,
+  whose threshold is min{¼, 1/(8κ)} ≥ ⅛ because κ ≤ 1.
+- The remark's x₀ satisfies x₀ + √x₀ ≤ ¼, so x₀ ≤ 0.0429 < ⅛. Every x < x₀ is therefore in range.
+- Cor. 3.2(a) bounds the ratio by e^{7.2u(x)n}, with u(x) = max{√x, (κx)^{1/3}} and ε_n = 0.
+  - u is increasing, so u(x) ≤ u(x + √x) ≤ v(x).
+  - Hence the bound is at most e^{7.2v(x)n} ≤ e^{7.2v(x)n+ε_n}, as ε_n ≥ 0.
+- The statement "at most two nonempty κ-clusters" now matches the proof.
+
+### Strengthening 3 (§11, "An open instance", line 931): VALID
+
+Setting (line 929): P = Σ_{j<m} e^{ijDt}h_j, where h_j ∈ E_s has frequencies in [0, κs] and s ≍ m ≍ √n. Also x = |E| ≤ ⅛
+and m_S = sup_{I∖E}|P|.
+- **Groups.**
+  - Let J be the set of j with h_j ≢ 0, so k = |J| ≤ m, and let μ_j be the smallest frequency of h_j.
+  - The groups of Lemma 7.2 are g_j = e^{−iμ_j t}h_j, at positions ω_j = jD + μ_j. Each has smallest frequency 0, as the
+    lemma requires, and |g_j| = |h_j|.
+  - Each group has n_j ≤ s frequencies and spread σ_j ≤ κs.
+- **Gap condition.**
+  - For consecutive j < j′ in J, ω_{j′} − ω_j ≥ D − κs. Take γ = D − κs, which is at least D/2 once D ≥ 2κs.
+  - Lemma 7.2 needs γ ≥ max{4π, 8πK₀/ε₀}, with ε₀ = 1/(2Γ_k) and K₀ = max_j(13.6(n_j − 1) + 3.81σ_j) ≤ (13.6 + 3.81κ)s.
+  - Since Γ_k ≤ Γ_m, it suffices that D ≥ 2 max{4π, 16π(13.6 + 3.81κ)sΓ_m}.
+  - As Γ_m = 2√(mC_I)(2A_N)^{m−1} = e^{O(m)} = e^{O(s)}, this holds for D ≥ e^{Cs}.
+- **Measure bound.**
+  - Lemma 7.2 gives a set G with |I∖G| ≤ 2x + (4π/γ)[1 + (4C_WΓ_k + 1)(N + Σ_j σ_j/π)]. Here N = Σ_j n_j ≤ ms and
+    Σ_j σ_j ≤ κms.
+  - With γ ≥ D/2, the second term is at most (8π/D)[1 + (4C_WΓ_m + 1)(1 + κ/π)ms] = e^{O(s)}/D. This is at most ¼ once
+    D ≥ e^{Cs}.
+  - Since 2x ≤ ¼, |I∖G| ≤ ½.
+  - C depends only on κ, the constants implied by s ≍ m, C_I, C_W and A_N.
+- **Conclusion.**
+  - On G, |h_j| = |g_j| ≤ Γ_k m_S ≤ Γ_m m_S.
+  - Lemma 2.2 for h_j ∈ E_s on G, which has measure at least ½, gives sup_I|h_j| ≤ (2A_N)^{s−1}Γ_m m_S.
+  - Summing over at most m indices, sup_I|P| ≤ mΓ_m(2A_N)^{s−1}m_S. The logarithm of this factor is O(m + s) = O(√n) = o(n).
+- Using Lemma 2.2 rather than Theorem A on G is necessary, as `REVISIONS.md` says. For an h_j with two terms and spread close
+  to κs, the parameter (Λ|I∖G|/(n_j − 1))^{1/3} can be about (κs/2)^{1/3} > ½, so Theorem A would not apply.
+- The covered range D ≥ e^{Cs} is the upper end of the open window s/|E| ≪ D ≪ e^{Cs}. Lines 184 and 929 now state this
+  window the same way.
+
+### Strengthening 4 (line 915): VALID
+
+- Suppose Problem Q fails. Then β(x) ≥ b > 0 for all x > 0 by Lemma 1.1, where β(x) = limsup (1/n) log M_n(x) (line 84).
+- For x = 1/ν there are arbitrarily large n with (1/n) log M_n(x) > ¾b. Hence there is a pair with P ∈ E_n, |E| ≤ 1/ν and
+  ratio > e^{3bn/4}.
+- Since n(P) ≤ n, this ratio exceeds e^{(3b/4)n(P)} > e^{(b/2)(n(P)−1)}, so the strict inequality holds.
+- Lemma 2.2 bounds the ratio by (A_N/(1 − |E|))^{n(P)−1}. So n(P_ν) → ∞ when the n chosen above tend to infinity.
+- With ">", the hypotheses used in items (1)–(4) match Cor. 3.2(c) and Remark 3.3 verbatim, which was my O6.
+
+### (a) Required changes: applied correctly and completely
+
+- **R1 (line 641, merged text).** It defines M_c = max_{c′≤c}(ω_{c′} + κ(n_{c′} − 1)), so that d_c = max{0, ω_{c+1} − M_c}
+  and every frequency of F₁ ∪ … ∪ F_c is at most M_c. It then proves two statements.
+  - First statement: if d_c > 0, then ω_{c+1} = M_c + d_c, so every later frequency exceeds every earlier one by at least
+    d_c. This is correct, because the frequencies of F_{c′} for c′ > c are at least ω_{c′} ≥ ω_{c+1}.
+  - Second statement: if c₁ = 1 or d_{c₁−1} > 0, then F_{c₁}, …, F_{c₂} lie in an interval of length at most
+    Σ_{c₁≤c≤c₂}κ(n_c − 1) + Σ_{c₁≤c<c₂}d_c.
+    - The induction on c₂ is correct. Its key point is that M_c is attained at some c′ ≥ c₁. This holds because
+      ω_{c₁} = M_{c₁−1} + d_{c₁−1} > M_{c₁−1}.
+    - Together with ω_{c+1} ≤ M_c + d_c, this extends the interval from c₂ to c₂ + 1.
+  - These are my two corrected statements of R1, which passed my randomized test in round 1.
+- **Line 643** now checks the hypotheses of both statements.
+  - Every gap between groups satisfies d_c ≥ γ = ns_{i*+1} > 0, since no d_c lies in [ns_{i*}, ns_{i*+1}).
+  - Every group starts with c₁ = 1 or after such a gap.
+  - The spread bound for the groups then follows from the second statement.
+- **Line 655** uses the first statement: every frequency of a later group exceeds every frequency of an earlier one by at
+  least γ. Hence ω′_{g+1} − ω′_g ≥ γ, the gap hypothesis of Lemma 7.2.
+- The proof of Theorem C reads correctly with the merged text, and nothing else in it changed.
+- **R2 (line 673):** C_m = Π_{2≤j≤m} jΓ_j = e^{O(m²)}, as required, since C₁ = 1 and C_m = mΓ_mC_{m−1}.
+
+### (b) Other optional changes: correct, no further claim
+
+- **My O1 (lines 180, 500).** Both now say "does not give Problem Q (directly)". This is correct and weaker.
+- **My O2 (lines 55, 156, and also 184)** adds "provided that they occupy a positive proportion of its terms". This is correct
+  and narrows the claim.
+  - Informational note on the check in `REVISIONS.md`: it calls this condition equivalent to m − 1 ≤ κ(n − 1). The direction
+    from positive proportion to the hypothesis of Theorem D needs distinct occupied terms to give distinct active frequencies.
+  - That holds when D > Λ₀: the bands [jD, jD + Λ₀] are then disjoint and n ≥ pm.
+  - For D ≤ Λ₀ the sentence is still true by another route. An active frequency lies in at most Λ₀/D + 2 bands, so
+    n ≥ pmD/(Λ₀ + 2D). Hence Λ(P) ≤ mD + Λ₀ = O_p(n), and Cor. 3.2(a) applies.
+  - No change is needed.
+- **My O3 (line 421).** The new opening "Rescaling windows to I and applying Theorem A gives the following local form of
+  Corollary 3.2(c)" describes the argument that follows. It is indeed a local form of Cor. 3.2(c).
+  - For a rescaled window with Λ(P_K) ≤ n − 1, either |E_K| ≥ min{¼, (c/7.2)²}, or Cor. 3.2(c) gives
+    |E_K| ≥ min{⅛, (c/7.2)³}.
+  - min{¼, a²} ≥ min{⅛, a³} for all a > 0, since a² ≥ a³ for a ≤ 1 and ¼ ≥ ⅛.
+- **My O4 and O6** are strengthenings 2 and 4 above.
+- **Audit 2's items**, as listed in `REVISIONS.md`:
+  - **Lemma 2.9(b), (c) (lines 352–353).** The citations [MV, Theorem 2] and [MV, Corollary 2] are correct. I read page 74 of
+    the journal version (J. London Math. Soc. (2) 8 (1974), 73–82).
+    - Theorem 2 is the real-line form. It gives the unweighted bound (1.6), πδ^{−1}Σ|u_r|², and the weighted bound (1.7),
+      (3π/2)Σ|u_r|²δ_r^{−1}.
+    - Corollary 2 is the mean value theorem: (1.8) with T + 2πθ₁δ^{−1} and (1.9) with T + 3πθ₂δ_r^{−1}, where |θ_i| ≤ 1.
+    - Lemma 2.9(b), with 3π/(2γ), follows from (1.7). Lemma 2.9(c), with 3π/γ, follows from (1.9) after the translation
+      t ↦ t + a.
+    - The round-1 item "the weighted Montgomery–Vaughan constant 3π/2 in [MV]" is therefore now checked.
+  - **Lemma 6.4 (line 555).** The parenthesis is right. The hypothesis Ω > (16.3n + 4.4σ_A + 4.6σ_B)/√x gives
+    Ω > 4.4σ_A ≥ σ_A when σ_A > 0, and Ω > 0 = σ_A otherwise.
+  - **Cor. 8.2 (lines 711, 714).**
+    - √x ≤ (K√x)^{1/3} ⟺ x ≤ K, which holds since x < 1 < 2π ≤ K.
+    - Line 714 restricts the conclusion to "every class of sums as in Corollary 8.2 with fixed L₀ and κ", which is what
+      the corollary proves.
+  - **Remark 8.6 (line 780).** Part (b) and the label (a) are deleted. No reference to Remark 8.6(a) or (b) remains, and
+    Lemma 8.5 still uses c₄ = 2C₂M₀ (line 756).
+  - **Line 189.** "…and the conditional Proposition 9.3, are new" is a correct description.
+  - **Line 812.** "the mean value theorem (Lemma 2.9(c))" and "for every value of the minimal gap γ" are correct. Prop. 8.7
+    treats γ < γ₀ by Theorem A (spread at most K′(n − 1)) and γ ≥ γ₀ by windows of length 15π/γ. Its constants are
+    independent of γ.
+- None of these adds a claim beyond the four strengthenings.
+
+### (c) Declined item: sound
+
+My O5 was declined because it would add a statement that the paper does not use, and the revision adds no new claims other
+than verified strengthenings. This is a sound reason: O5 was optional, and the paper is complete without it.
+
+### (d) Build, PDF, metadata, writing rule: pass
+
+- **Build.** I ran three passes of `pdflatex -interaction=nonstopmode -halt-on-error` on a copy in /tmp (2 cores). Each exits
+  with 0. The final log has no warnings, no undefined references or citations, no over- or underfull boxes and no rerun
+  request. The PDF text contains no "??".
+- **Committed PDF is current.**
+  - The text of the rebuilt PDF (`pdftotext -layout`) is identical to that of the committed `main.pdf`.
+  - A rebuild with `SOURCE_DATE_EPOCH=1796630786` (the committed CreationDate, 2026-12-07 08:06:26 UTC) and
+    `FORCE_SOURCE_DATE=1` is bit-identical to the committed file (md5 08100088…).
+- **Numbering.** The compiled numbers of all 70 labels are the same as in the audited version.
+- **Metadata.** `pdfinfo` shows Author "Curated by Paata Ivanisvili", empty Creator and Producer, and 22 pages. The author
+  line in `main.tex` matches.
+- **Writing rule.** I scanned `main.tex`, `STATUS.md`, `REVISIONS.md`, `code/` and the PDF text. The only company names are in
+  the required closing line (line 958, just before the bibliography).
+- **Auxiliary files.** None are in the paper directory, and I removed those of my scratch builds.
+- **Hashes.** `STATUS.md` (lines 10–11 and 122) and `REVISIONS.md` (line 12) record the current hashes.
+
+### (e) `code/constants.py`: pass
+
+- The files in `code/` are byte-identical to the audited version.
+- I ran a copy in /tmp with `taskset -c 0,1 python3 constants.py` (about 2 s).
+- Its output is byte-identical to `code/constants.txt` (md5 f04ba58e…), with 33 PASS and 0 FAIL.
+
+### Unchecked in this round
+
+These items are unaffected by the revision and remain as in round 1:
+- the numbering in the published version of [Er];
+- the standard statements in [BE00], [BE95], [Lo] and [Le];
+- the proofs of [Na00] and [Zh];
+- a rerun of `code/worst_case.py`.
+
+The text that the revision did not change was checked in round 1. I checked all 21 changed places.

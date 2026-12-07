@@ -125,4 +125,10 @@ checks:
   quotation, misprints, labelling, build, metadata and acknowledgment fine. Required: R1 (l. 111) "(R3) and (R5) are contained in (R2)" is false for
   (R3) — reword (no result changes); R2 (ll. 103, 231) NTV97's introduction states the M_v^{1/2}·M_w^{1/2} formulation for the Haar multipliers T_σ,
   not for H — reword the attribution (text in the report). Paper audit 2 pending.
+- 2026-12-07 00:26 PT: paper audit 2 finished (`AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS**. Blind checks, derived before reading the proofs: items 5
+  (Lemmas 5.2–5.3; c_K = π/9216 exactly), 7 (Cor. 5.6), 8 (the whole (8.4) route through Theorem D; c₀ = 3⁻⁶, C₃, c⋆ exactly) and 9 (Theorem E for
+  ‖H₀‖) all VALID. Other proofs, `check_constants.py` (47 checks), clean build (PDF matches the rebuild), metadata, citations (LSSU Thm 1.3, LSUT
+  Thm 10.1, NTV05 §3) and the verbatim quotation (p. 29) fine. Required (wording): R1 (ll. 103, 107, 231) the source never writes M_v^{1/2}HM_w^{1/2};
+  its introduction uses that form only for the Haar multipliers T_σ, and its test functions are continuous (coincides with audit 1's R2); R2 (l. 100)
+  "same paragraph" → "preceding paragraph". Optional O1–O7 (O7: Theorem E for weights bounded above and below). Reviser launched.
 
