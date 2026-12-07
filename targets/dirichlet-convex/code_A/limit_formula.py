@@ -48,7 +48,7 @@ def E_abs(amps, extra_var, K=48):
     for A in big:
         phi = phi * j0(A * t)
     f = (1 - phi) / (t * t)
-    integral = np.trapz(f, t) + 1.0 / t[-1]   # tail: phi ~ 0 on average
+    integral = np.trapezoid(f, t) + 1.0 / t[-1]   # tail: phi ~ 0 on average
     return (2 / np.pi) * integral
 
 
@@ -68,7 +68,7 @@ def L_lim(a, b, n_s=120, n2=48, N1=12, K=48):
             acc += E_abs(amps, ev, K) - (2 / np.pi) * A0
         vals[i] = acc / n2 * 0.5      # mean over xi2 in (0,1/2) times length 1/2
         # integrate over xi1 in (0,1/2): d xi1 = xi1 ds
-    integ = np.trapz(vals * 0.5 * np.exp(-sgrid), sgrid)
+    integ = np.trapezoid(vals * 0.5 * np.exp(-sgrid), sgrid)
     return 4 * integ + Lt_lim(a, b)   # symmetry: 4 quadrants
 
 

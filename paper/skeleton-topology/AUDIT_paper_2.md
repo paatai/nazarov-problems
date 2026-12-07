@@ -325,14 +325,78 @@ Statement: (D, a₀) ∈ 𝒟, V solves (7.1), p ∈ D critical ⇒ ⟨y − p, 
   connected set C \ 𝒵_f, discreteness of 𝒵_f and a₀ ∈ 𝒵_f force rotations about a₀, contradicting nondegeneracy at p ≠ a₀ ✔.
   The final sentence (θ ≥ π allows only c = a₀ and no d) ✔. Item 3: VALID.
 - Attribution: the Neumann-convexity remark and the "variant of the proof of [Hat25, Proposition 1.5]" credit (l. 780) are
-  appropriate; I could not open [Hat25] here to confirm the numbering (see §4 below).
+  appropriate. I confirmed both locators in the arXiv version of [Hat25] (arXiv:2409.03908); see Task 4.
 - Special case check: the disk of Remark 7.3(ii) is convex, so has (H); indeed ∇V₀ = 0 ⇔ (t − 2)(t² − 1) = 0 for z = t a₀,
   giving only −a₀ ∈ ∂D and 2a₀ ∉ D̄ — consistent.
 
 I found no error. **Verdict item 4 (Proposition 7.6, Theorem 1.8(c)): VALID.**
 
 ## Required changes
-(pending)
+All six are local. None changes a statement of the paper. Line numbers refer to `main.tex` md5 11120c19….
+
+**R1 (l. 693, the remark after Definition 7.1): incomplete justification.** The remark claims that D ∩ ∂D(a₀,ε) is an arc of
+length (θ+o(1))ε and that D ∩ D(a₀,ε) is connected. It derives this from Ψ(z) = z − a₀ + o(|z − a₀|) alone. That C⁰
+statement does not prevent the image of a small circle from crossing a bounding ray of Σ(A) several times. The claim is true
+because Ψ is C¹ with DΨ(a₀) = I. Lemma 7.2(c) (area θ/2) and the proof of Proposition 7.6 (N₀ ⊃ D ∩ D(a₀,r) connected) use
+this remark.
+- Replace "this follows from $\Psi(z)=z-a_0+o(|z-a_0|)$." with: "this follows from $\Psi(z)=z-a_0+o(|z-a_0|)$ and
+  $D\Psi(z)=I+o(1)$ as $z\to a_0$: for small $\eps$ the argument of $\Psi(a_0+\eps e^{it})$ has $t$-derivative $1+o(1)$,
+  so it is strictly increasing, and $\Psi(\partial D(a_0,\eps))$ meets each of the two rays bounding $\Sigma(A)$ exactly
+  once."
+
+**R2 (l. 442): stray constant.** ν₂ appears nowhere else in the paper.
+- Replace "Finally, the constants $\nu_1$ and $\nu_2$ in the proof of Theorem~\ref{thm:soft} below are chosen, and then
+  $\eps$." with "Finally, the constant $\nu_1$ in the proof of Theorem~\ref{thm:soft} below is chosen, and then $\eps$."
+
+**R3 (l. 415, Step 1, and l. 461, proof of Lemma 5.2(c)): the Gronwall estimate is used outside N′.** (5.1) is stated, and
+the C¹ convergence X_f → X_g is available, only on N′ = N_η \ ⋃ int D_a (the closed 2η-neighbourhood of X_g minus the zero
+disks), or more generally on compact sets E ⊂ D(0,R₀+1) without zeros of g (l. 408). In case (c), the forward g-orbit of
+p_{s,j} must reach y_{s,j}, with dist(y_{s,j}, X_g) > 3η. That point lies outside N_η, and since η < 1/2 it need not even
+lie in D(0,R₀+1).
+- Step 1: replace "Choose $\eta\in(0,\frac12)$" with "Choose $\eta\in(0,\frac14)$". Replace "contains a point
+  $y_{s,j}$ with $\dist(y_{s,j},X_g)>3\eta$" with "contains a point at distance more than $4\eta$ from $X_g$; let
+  $y_{s,j}$ be the first such point of $\delta_j(s)$ at distance exactly $4\eta$ from $X_g$, and let $A_{s,j}$ be the
+  compact arc of $\delta_j(s)$ from $s$ to $y_{s,j}$. It lies in the closed $4\eta$-neighbourhood of $X_g$, hence in
+  $D(0,R_0+1)$, and contains no zero of $g$."
+- Proof of Lemma 5.2(c): replace "By \eqref{eq:gronwall}," with "By \eqref{eq:gronwall}, applied in case~(b) on $N'$
+  and in case~(c) on a compact neighbourhood $N''\subset D(0,R_0+1)\setminus\cZ_g$ of $A_{s,j}$ (on which $X_f\to X_g$ in
+  $C^1$),". The conclusion "passes within η of y_{s,j}" then gives a point at distance > 3η > 2η, as needed.
+- (Alternatively, keep η < 1/2 and enlarge R₀ so that X_g together with all the arcs A_{s,j} lies in D(0,R₀).)
+
+**R4 (l. 500): missing reason, though the claim is true.** "The vertex $p_\infty$ has degree one, so it lies on the
+boundary of exactly one face of $\Gamma_g^+$, namely the face that contains $\infty$". The arcs λ₁, …, λ_k are not
+confined to D(0,R), so the reader needs a reason why p_∞ is not enclosed.
+- After "namely the face that contains $\infty$" insert: "(each of $\lambda_0,\dots,\lambda_k$, extended into the disks
+  $D_m$, is a cut edge of $\Gamma_g^+$, since it joins two different components when it is added; so every cycle of
+  $\Gamma_g^+$ is a cycle of $\Gamma_g\subset D(0,R_0)$, and $p_\infty$ lies inside no cycle; a vertex of a connected
+  finite plane graph that lies inside no cycle lies on the boundary of the face containing $\infty$; the cycles of
+  $\Gamma_f^+$ lie in $D(0,R_0+1)$)".
+- Alternatively, at l. 498, choose λ₁, …, λ_k ⊂ D(0,R), and choose λ₀ ⊂ D(0,R) except for a final radial segment
+  [Rω, p_∞] with p_∞ = R′ω, R′ > R. Then the ray {tω : t ≥ R′} meets Γ_g^+ and Γ_f^+ only at p_∞.
+
+**R5 (l. 282, proof of Lemma 2.3): statement false as written.** "A face whose boundary meets $e$ meets the two components of
+$D(p,\rho)\setminus e$" fails whenever the two sides of e lie in different faces.
+- Replace "meets the two components of" with "meets one of the two components of" (each of these components lies in a
+  single face for small ρ).
+
+**R6 (§1 l. 124 and §5): one symbol for two objects.** `X_g` denotes the compact set ⋃_{a∈F} closure(B_g(a)) (Theorem 1.5)
+and also the vector field −∇U_g (§2 l. 239 writes X for the field). Both uses occur in the same paragraph at l. 385
+("$X_g(z)=-k/\overline{(z-b)}+O(1)$ … and $X_g$ contains no zero of $g$ other than the points of $F$").
+- Rename the set, e.g. to $W_g$, at its occurrences: ll. 124, 128, 382, 385 (second occurrence), 391, 408 (first
+  occurrence, "$X_g\subset D(0,R_0)$"), 415 (all three), 456, 465, 471, 473.
+- Keep $X_g$ and $X_f$ for the fields: ll. 385 (first), 408 (others), 410, 423, 426, 430, 433, 439, 445, 447.
 
 ## Optional suggestions
-(pending)
+- **O1 (l. 845).** "It is admissible" (Θ) is asserted without proof. Add: "(T1) is clear, and the marked face between the
+  triangle and the theta is simply connected because the closed disk bounded by the theta meets the triangle only at $m$."
+- **O2 (l. 830).** "which is the case $\ell(m)\ge1$" is imprecise: [Iva1, Lemma 7.5(iii)] gives deg(m) − M(m) ≥ 1 when
+  ℓ(m) ≥ 1, which is Lemma 8.2 only when ℓ(m) = 1. Suggest: "which gives $\deg(m)-M(m)\ge1$ whenever $\ell(m)\ge1$."
+- **O3 (proof of Proposition 7.6, Step 1).** Say explicitly that the disk around p used to compare the two parts of
+  D(p,·) \ (ρ₁ ∪ ρ₂) has radius less than dist(p, γ). This is implicit, and the argument is correct.
+- **O4 (l. 588).** The zeros of θ₁ are stated in [DLMF, §20.2(iv)]; 20.2.5 only defines the lattice points. Cite
+  "\cite[\S20.2(iv)]{DLMF}" there, or "20.2.5 and §20.2(iv)".
+- **O5 (`code/constants.txt`).** The stored output contains shell timing lines that the program does not print. This is
+  harmless; regenerate the file without them for exact reproducibility.
+- **O6 (`STATUS.md` l. 13).** "The only mention of companies or software agents …" names nothing, so it does not violate the
+  writing rule. A neutral phrasing such as "The only acknowledgment line is the required last line before the
+  bibliography" avoids the topic altogether.

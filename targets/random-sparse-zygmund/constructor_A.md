@@ -412,15 +412,17 @@ at $m=\frac12$, $1.82\mathrm e{-1},4.98\mathrm e{-2},1.13\mathrm e{-2},2.33\math
 | 0.75 | 1/2 | (5.8e-6 at $n=256$) 9.7e-5 | 5.4e-7 | 4.0e-5 | 1.8e-5 | 5.1e-5 | — | 1.3e-2 ($n=8192$) |
 
 What the numerics show [numerical]:
-1. For $p=0.55,0.6$ the minima show no trend in $n$ ($512\le n\le16000$). They are attained by periodized arcs (or alternation
-   started from them). The ratio best$/v_{\ell_{\max}}$, with $\ell_{\max}$ the longest progression in $A_n$, lies between $0.014$ and $1$,
+1. For $p=0.55,0.6$ the minima show no trend in $n$ ($512\le n\le16000$). In 67 of 72 runs they are attained by periodized arcs (or
+   alternation started from them). The ratio best$/v_{\ell_{\max}}$, with $\ell_{\max}$ the longest progression in $A_n$, lies between $0.014$ and $1$,
    and is $\ge0.99$ in 30 of the 72 runs; the smaller ratios come from non-progression patterns of 4–5 points in one residue class. The
    progression lengths are $\ell=4$ typically and $\ell=5$ sometimes, as predicted by A2.1/A4.3 ($\ell_2=4$; at $p=0.6$, $\frac2{1-p}=5$ is
    an integer and 5-APs occur with probability bounded away from $0$ and $1$).
-2. The $d=1$ searches give much larger values, between $v_3$ and $v_2$, i.e. at the level of pairs and triples, as predicted by A4.3
-   ($\ell_1=2$). Their bottom eigenvectors have participation numbers $2$–$8$; one exception at $p=0.6$, $n=16000$, $m=\frac12$ is spread
-   over about $125$ frequencies, with the larger value $0.12$.
-3. The counts of small eigenvalues behave like pattern counts (A6, evidence), not like $n^{2p-1}$ at fixed small thresholds.
+2. The $d=1$ searches give much larger values; at the largest $n$ they lie between $v_3$ and $v_2$, i.e. at the level of pairs and
+   triples, as predicted by A4.3 ($\ell_1=2$). Their bottom eigenvectors mostly have participation numbers $2$–$8$. One exception, at
+   $p=0.6$, $n=16000$, $m=\frac12$, is spread over about $125$ frequencies, with the larger value $0.12$.
+3. The counts of small eigenvalues behave like pattern counts (A6, evidence). At threshold $m/10$ the count grows like the number
+   $N^2/n\asymp n^{2p-1}$ of adjacent pairs, each giving one eigenvalue $\approx\beta(m)$. At threshold $m/1000$, below the values of the
+   patterns that occur unboundedly often aligned with one arc, it stays bounded.
 4. For $p=0.75$ the accessible $n$ are pre-asymptotic: the longest APs have $6$–$8$ terms, residue classes mod small $d$ have density
    $\approx\delta=n^{-1/4}\in[0.1,0.25]$, comparable to $m$, and values far below $v_{\ell_2}$ ($\ell_2=7$) occur. No clear trend in $n$ is visible.
 
