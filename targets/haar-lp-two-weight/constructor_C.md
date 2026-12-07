@@ -404,7 +404,8 @@ Code is in `code_C/`; outputs were kept in `/tmp` and are summarized here.
 
 **Open side questions (not needed for N004).**
 - Is (B5) needed for M1 and M2?
-- Does (P_a) hold at the threshold $a=\frac1{p-1}$? In the spine family it stays bounded there.
+- Is $K_a$ bounded by a locally bounded function of the (b_p) constants at the threshold $a=\frac1{p-1}$? In the spine family it stays bounded there.
+- Does the scale-invariant bound $K_a\le C_{B1}^a\Phi(\kappa_3,\kappa_5)$ hold for some or all $a\le\frac1{p-1}$?
 
 ## References (as used)
 

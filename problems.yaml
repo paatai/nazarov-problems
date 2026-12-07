@@ -671,7 +671,8 @@ problems:
   - positive operators
   openness_file: catalog/openness/A2_weights.md
   target: sparse-matrix-weights
-  recorded_commit: c804da4
+  recorded_commit: 31a3f93
+  recorded: 2026-12-07 04:26 PT
 - id: N032
   slug: does-scalar-sparse-domination-imply-convex-body
   title: does scalar sparse domination imply convex body domination?

@@ -2,10 +2,10 @@
 
 Referee: paper auditor 2 (independent of paper auditor 1). Audited files: `main.tex` md5 9390415e68e3c63ea84512611eef34ff,
 `main.pdf` md5 9ccda7cb32ce3cac9aecbebf48350344 (checked at the start of the audit). Standards: `targets/ROLES.md`.
-No git write command was run; `main.tex` and `main.pdf` were not edited. Scratch files are in `/tmp/audit2/` and
-`paper/schwartz-interpolation/code_audit2/`.
+No git write command was run; `main.tex` and `main.pdf` were not edited. Scratch files are only in `/tmp/audit2/`
+(no `code_audit2/` directory was needed). `AUDIT_paper_1.md` was not read.
 
-Status of this file: **in progress** (saved incrementally).
+Status of this file: **complete** (saved incrementally during the audit). The verdict is at the end.
 
 ---
 
@@ -500,3 +500,52 @@ the only version, v1); arXiv API records of [BBRSS] and [Ly]; the DOI handle reg
   `code/check_elementary.txt`. The checks are randomized and not vacuous; those relevant to my items ((5.3), Step 1(i)–(ii)
   of Theorem 5.4 under (K2), (B1)–(B4) and the C₃ exponent bookkeeping of Theorem 6.2, the Theorem 7.2 exponent identities
   and min(1,τ²)w_{k₀} ≤ min(w_{k₀},τ²w_m), and the elementary facts of Propositions 9.1–9.2) agree with my derivations.
+
+---
+
+## Verdict
+
+**PASS WITH MINOR REVISIONS.**
+
+**Per-item verdicts (independent derivations, Part 1).**
+
+| Item | Statement | Verdict |
+|---|---|---|
+| 3 | Proposition 9.1 | VALID |
+| 4 | Proposition 9.2 | VALID |
+| 5 | §9: K-closedness implies the regularity clause | VALID |
+| 8 | Theorem 5.4 via the level-2 route, with Remark 5.5 | VALID WITH FIXES (R1, wording only) |
+| 11 | Theorem 6.2 and the constants τ₀, D_χ, n, C₃, C₄, C₅, C_B | VALID |
+| 13 | Theorem 7.2: C₆ and min(1,τ²)w_{k₀} ≤ min(w_{k₀}, τ²w_m) | VALID |
+
+**Other duties.**
+- Every other proof is correct (Part 2).
+- The wording matches the status, except for N in `STATUS.md` (R2).
+- The citations are correct (Part 4). The [MV], [VW] and [ReSi] details were checked only against secondary sources.
+- The build is clean, the committed PDF is current, and the metadata, author line and closing line are as required.
+- The code reproduces 22 of 22 checks single-threaded (Part 5).
+
+**Required changes.**
+- **R1** (`main.tex` l. 650, Remark 5.5, last sentence of the first paragraph). Replace "Three changes make the constants uniform over
+  the whole class $\Cl_\theta$." by "Changes (1) and (2) below make the constants uniform over the whole class $\Cl_\theta$;
+  change (3) is not needed for uniformity, since \cite[Claim~6.1]{KNS} already holds uniformly over $\Cl_\theta$ (its proof
+  uses only convexity and (P3))."
+  - Reason: the proof of KNS Claim 6.1 (journal p. 108) uses only Φ′(t) ≤ θΦ(t)/t and the monotonicity of Φ′. So it gives
+    ε₁ = θ(1 − (1−K^{−1})^{2(p−1)}) for every Φ ∈ 𝔠_θ.
+- **R2** (`STATUS.md` l. 60 and l. 107, not the paper). Replace "N = ⌈((2s′−1)max(p,q)+1)/2⌉" by "N = ((2s′−1)max(p,q)+1)/2".
+  - Reason: this is the exponent printed in Theorem 1.1(ii) (`main.tex` l. 85), and exactly the one proved in
+    Prop. 4.2(ii) (l. 437).
+
+**Optional changes.**
+- **O1** (l. 884). Replace "shows that their $K$-functional is computed by a cutoff in phase space" by "shows that their
+  $K$-functional is bounded, up to a constant, by the cutoff quantity $N_\tau(u)$; the reverse inequality
+  $N_\tau(u)\le2^{(1+\max(p,q)m)/2}K(\tau,u;H_{k_0},H_m)$ is elementary".
+- **O2** (l. 333). Replace "Combined with Lemma~\ref{lem:intersection} it gives \cite[Corollary~2.1]{KNS}" by "Combined with
+  Lemma~\ref{lem:intersection}, and with Lemma~\ref{lem:subpair} for pairs that are not separated, it gives
+  \cite[Corollary~2.1]{KNS}".
+  - Reason: [KNS, Corollary 2.1] is stated for all supercritical pairs.
+- **O3** (l. 64). Replace "Right after this corollary they write" by "In the discussion following this corollary they write".
+  - Reason: the quoted sentence is the second paragraph after the statement of Corollary 2.2, before its proof.
+- **O4** (l. 232). I could not check against [VW] the attribution "who proved it under the assumption that one of the spaces
+  is nuclear". If it cannot be checked, write instead "The theorem goes back to Vogt and Wagner \cite{VW} (see also \cite{V77});
+  in our application all three spaces are nuclear."
