@@ -141,4 +141,4 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
   - |Q(a)|, Λ′ and Λ_n for disc Leja sequences started at a ∈ {0.3, 0.7, 0.9}.
 
 ## Status
-**Awaiting two independent paper audits.**
+**Awaiting two independent paper audits** (running: auditor 1 bc-d6f881e5…, auditor 2 bc-10c3727b…).

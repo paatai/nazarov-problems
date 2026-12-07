@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - intersection-twisted (N107): writer running (bc-b5741f67…).
-- leja-complex (N162): writer running (bc-e3767350…).
+- leja-complex (N162): paper written (15 pp.; 13 beyond-the-list items); paper audits running (bc-d6f881e5…, bc-10c3727b…).
 - sphere-skeletons (N069): paper written (21 pp.; 13 beyond-the-list items); paper audits running (bc-d66ba332…, bc-e34bde9c…).
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -169,7 +169,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - leja-complex (P129-Q1 / N162, polynomial growth of Lebesgue constants of Leja points in ℂ): **N162 PARTIAL** (hostile + blind; 11:54 PT):
   Möbius transfer of the AN Key Lemma; polynomial Λ_n for τ-Leja on every regular compact subset of a circle (τ-Leja on 𝕋, arcs, Cantor
   subsets; O(n^{13/4}) for arcs < π) and for the disc with any interior x_0; AN-form Key Lemma fails in ℂ (Sudler identity; unbounded modulo
-  Hauke's computer-assisted bound). New AFAWCT. Open: general uniformly perfect K (CKL_sep). Paper writer running (bc-e3767350…).
+  Hauke's computer-assisted bound). New AFAWCT. Open: general uniformly perfect K (CKL_sep). Paper written (15 pp.); paper audits running.
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)
