@@ -141,8 +141,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   threshold θ = 4/A₊; Gaussian asymptotics fail at t = Kr. Hostile (bc-ad9780c3…), blind (bc-8ceef7a4…): running.
 - centers-mean-width (P139-Q3 / N121, sharp center constants): constructor A (09:11 PT; unaudited): S_d = (d−1)/d for all d (Steiner point vs
   centroid, width normalization; wedges extremal); S_2 = B_2 = 1/2; (2d−3)/(2d−2) ≤ B_d ≤ 1; mean width: M_d = D_d/γ_d (upper bound conditional
-  on the unrefereed MRTY preprint), M_d ≍ √d. Hostile (bc-b286eed6…), blind A (Steiner pairs; bc-eaf5ff6b…), blind B (mean width;
-  bc-ac17bfa1…): running.
+  on the unrefereed MRTY preprint), M_d ≍ √d. Blind B (09:28 PT): mean-width claims VALID (only the d ≥ 3 upper
+  bound uses the unrefereed preprint). Hostile (bc-b286eed6…), blind A (Steiner pairs; bc-eaf5ff6b…): running.
 - polymer-tails (P131-Q3 / N216, tails of Φ = −ln Z^∞ and moment growth in weak disorder): constructor A (09:05 PT; unaudited): right tail
   −ln Q(Φ > u) ≍ u^{1+d} (the HKLN exponent) for ξ ∈ [a,b], α_dλ < 1 (Thm A lower bound, any β; Thm D upper bound via drifted
   paths, collision lemmas, Talagrand); left tail and moments: (L), (M) false (known sharper, Junk–Lacoin 2025). Blind A (09:19 PT): Thm A, Prop. C VALID.

@@ -1,6 +1,6 @@
-STATUS (2026-12-07 17:35 UTC): FINAL (level 1) — B1 VALID, B2 VALID: own complete proofs (§§2–5), exponent bookkeeping
+STATUS (2026-12-07 17:30 UTC): FINAL (level 1) — B1 VALID, B2 VALID: own complete proofs (§§2–5), exponent bookkeeping
 (§6), numerical sanity checks (§7, evidence only), audit checklist (§8). Comparison with the written proof not done
-(blindness rule).
+(blindness rule); left to the coordinator.
 
 # Blind reconstruction B (level 1) — target polymer-tails, claims B1 and B2
 

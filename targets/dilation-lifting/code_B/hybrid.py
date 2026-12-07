@@ -76,9 +76,9 @@ def value(pairs, lo, hi, m, b, delta, c):
     logw = (m + 1.0) * ls + np.log(Z) - svals * Vc.min() - gammaln(m + 1.0)  # W(ds) = s^m Z ds/Gamma(m+1), ds = s dlogs
     Wd = np.exp(logw)
     g = ZR / Z
-    mass = np.trapz(Wd, ls)
-    Gn = np.trapz(Wd * g, ls)
-    val_pieces = np.trapz(Wd * g ** delta, ls)
+    mass = np.trapezoid(Wd, ls)
+    Gn = np.trapezoid(Wd * g, ls)
+    val_pieces = np.trapezoid(Wd * g ** delta, ls)
     val = (1 - delta) * mono + neut + val_pieces
     return dict(G=G, target=target, val=val, mono=mono, neut=neut, mass=mass, qmass=np.sum(wq * qq), Gn=Gn,
                 Gq=np.sum(wq * qq * right), pb=float(p(np.array([b]))[0] / np.sum(w * p(x))))
