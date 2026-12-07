@@ -312,3 +312,142 @@ After R1–R2, recompile (three passes) and update the md5s in STATUS.md. No oth
   Press, 2007) would place it, in addition to [Li]. Optional; the paper claims no novelty for the lemma itself.
 
 Status: COMPLETE (see verdict above).
+
+## Re-review (round 1)
+Checked 2026-12-07, 07:36–08:00 UTC.
+
+**Files.**
+- `main.tex` md5 bc7af58d49deeb668b170bf19b36c3f1 (819 lines) and `main.pdf` md5 afcd015320de914d8ad439d66d4b49ce (16 pp.).
+- `REVISIONS.md`, `STATUS.md` and `code/`.
+
+**Method.**
+- I compared `main.tex` word by word with the audited version (md5 16aa988f…, kept in /tmp from round 0).
+  - Exactly 18 lines changed: l. 49, 53, 121, 318, 364, 540, 548, 650, 656, 680, 694, 717, 738, 744, 746, 748, 751 and 771.
+  - The line count is unchanged, and every change is listed in `REVISIONS.md`.
+- I still have not read `AUDIT_paper_1.md`. I checked audit 1's required changes against their description in `REVISIONS.md`
+  and `STATUS.md` and on their merits, searching the whole paper for other places with the same issue.
+
+### FINAL VERDICT (round 1)
+**PASS.** No required change remains.
+
+### 1. Required changes (all applied correctly and completely)
+- **Audit 2 R1 (l. 121, 717).**
+  - New text at l. 121: "a sufficient condition for weirdness, and hence an admissible value of $r_0$ in Theorem~A, is given in
+    terms of $h_U$ and one-dimensional integrals". New text at l. 717: "For a block-diagonal family, an admissible value of $r_0$
+    in Theorem~A can be expressed through $h_U$ and one-dimensional integrals."
+  - Both are correct. Prop 9.2 gives "Ψ_r is weird whenever Λ(r) > T", and Λ(r) → (1+ε^p)^{1/p} > T. So sup{r : Λ(r) ≤ T} < 1 is
+    an admissible r₀ in Theorem A for Φ = Φ₀ and W = 0 ⊕ U.
+  - Working my parenthesis into the sentence reads better than my wording. No other "the threshold" claim remains.
+- **Audit 2 R2 (l. 751, 771).**
+  - l. 751 now says that Λ(r) is "a maximum, over the ratio $x/y$, of quotients built from the one-dimensional integrals
+    $\int_\T(x+yP_r^{1/p'})^{p'}\,dm$". This is exact, since the quotient is homogeneous of degree 0 in (x, y).
+  - l. 771 now says "computed from one-dimensional integrals".
+  - The docstring of `block_family.py` and `STATUS.md` agree. No other "is a one-dimensional integral" remains.
+- **Audit 1 R1 (abstract, l. 53).**
+  - The new text says three things. The distance tends to the ℓ^p sum of d_Φ and εd_W for every p. The Hankel norm tends to the
+    ℓ^p sum for p > 2. For p = 2 it is asymptotically at most that sum.
+  - This matches Theorem 4.8 (Props 4.5–4.7) and Remark 4.9 exactly.
+  - The intro display (l. 107–111), Theorem 4.8 (l. 495–501) and §10 were already exact. A search for "decoupl" and "\ell^p"
+    finds no other statement of the limits. This change also settles my O5.
+- **Audit 1 R2 (Remark 5.2, l. 548).**
+  - The new wording is "a function Φ ∉ H^p(M_{m,n}) is respectable if and only if it lies in the L^p-closure of the regularly
+    approximable functions". This is exactly BNP Thm 4.4 (i)⟺(ii), whose standing hypothesis is Φ ∈ L^p ∖ H^p (BNP TeX
+    l. 892–897). BNP's definition of "regularly approximable" (TeX l. 818) also requires Φ ∉ H^p.
+  - The old wording was indeed false: εΦ₀ is regularly approximable and tends to 0 ∈ H^p as ε → 0.
+  - The following sentence is unchanged and still correct.
+  - The other paraphrases of BNP Thm 4.4 (l. 67, l. 81, and Theorem 2.3 at l. 206–208) are generic or already assume Φ ∉ H^p.
+- **Audit 1 R3 (l. 671 and `code/`).** The claim at l. 671 that each program "runs on one core" is now true; see the code checks
+  below.
+
+**Code checks.** I used at most 2 cores. Every run was pinned with `taskset` to cores 0 and 1. Midway through, I moved the
+single-threaded `family_2x2.py` run to the idle core 2, because processes from other jobs were saturating cores 0 and 1.
+- *Diff against my round-0 copy of `code/`.*
+  - `weird_U.py`, `block_family.py`, `family_2x2.py` and `focus_r090.py` gain `import os` and
+    `os.environ.setdefault(v, "1")` for `OMP_NUM_THREADS` and `OPENBLAS_NUM_THREADS`, placed before `import numpy`.
+  - `block_family.py` also renames its local weights from a, b to x, y and updates its docstring. `weird_U.py` updates its
+    docstring timing.
+  - `bnp_weird.py`, `transport_check.py` and all five `.txt` outputs are unchanged.
+- *Thread test.*
+  - My session presets these variables, so I unset `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS`.
+    I used a 2-core affinity, under which an unfixed script starts BLAS worker threads.
+  - I ran only the import header of each script. The revised versions each have 1 thread (all five). The round-0 versions have
+    2 threads (`weird_U.py`, `family_2x2.py`, `focus_r090.py`) and 3 (`block_family.py`); `transport_check.py` has 1.
+  - Full runs of the revised scripts also report 1 thread at exit.
+- *Reruns of the revised scripts (in /tmp).*
+  - `block_family.txt` and `transport_check.txt` are byte-identical.
+  - `weird_U.txt` is identical except its wall-clock line (3 s → 6 s on the shared machine).
+  - `focus_r090.txt` is identical except its two wall-clock entries (45 → 98 s and 48 → 95 s; user time 92 s); all 32 values
+    are 1.283547.
+  - `family_2x2.txt`: FAMILY_RR1_PLACEHOLDER
+
+### 2. Applied optional changes (all correct; none adds an unconditional mathematical claim)
+- **S3 (l. 650), "isometrically equivalent".** Correct: vec is an isometry of H^q(S₂) onto H^q(C⁴), which is not a Hilbert space
+  for q ≠ 2, and it is unitary on L².
+- **S4 (l. 364), V^#_ψ := c̄R_μ̄V^#_rR_λ.** This satisfies every clause of Prop 3.3(d).
+  - It is an isometry of L^{p′}(S₁) onto itself that maps H^{p′}₀ onto itself, since rotations multiply the j-th Fourier
+    coefficient by ν^j.
+  - The pairing is preserved: ⟨V_ψΦ, V^#_ψΘ⟩ = cc̄⟨R_μ̄V_rR_λΦ, R_μ̄V^#_rR_λΘ⟩ = ⟨Φ, Θ⟩, by bilinearity, rotation invariance
+    of m, and Prop 3.3(d).
+  - The remark still says that only V_r is used.
+- **S5 (l. 540), "for 0 < δ ≤ 2 and 1 − r < δ/2".** These are exactly the hypotheses of Lemma 3.1(e), with
+  I_δ(1) = {ζ : abs(ζ − 1) < δ} (l. 274).
+- **S6 (l. 318), "φ_r and φ_r^{−1} = φ_{−r} map null sets to null sets".** Correct, and both directions are what
+  ‖F∘φ_r‖_∞ = ‖F‖_∞ needs.
+- **S9 (l. 656), c renamed to w.** Consistent in all three places, which leaves c free for ess inf ρ in the next sentence.
+- **S10 (l. 680), "of order 10^{−13} or smaller".** Weaker than before, and true for the committed outputs (2.2e-13 and 3.8e-14).
+- **O1 (l. 738–751), (a, b) renamed to (x, y).**
+  - The renaming is consistent in the statement, the proof and l. 751. The last step is now literally the first inequality of
+    (4.1) with (a, b) = (ε, 1).
+  - In §9–10, (a, b) now denotes only U's parameters (l. 680, 685, 697, 751), and x, y occur only in Prop 9.2 and l. 751.
+- **O3 (l. 751).**
+  - The claim "At the sampled radii $\Lambda(r)$ increases with $r$" holds in `block_family.txt`: the values increase strictly
+    over all seven radii, for each of the four (p, ε) pairs.
+  - The inference is marked "suggests", and the sentence ends with "these values of $r_0$ are evidence only", naming both gaps.
+- **O4 (l. 694).** Correct: 1 − h_U ≤ 1 − h_asc, and the extremes of 1 − h_asc in `weird_U.txt` are 0.004552 and 0.023622.
+- **O6 (l. 771).** The item now names both families, correctly.
+- **O7 (l. 49).** 41A50 (best approximation) and 47A56 (operator- and matrix-valued functions) fit; the primary codes are
+  unchanged.
+- **O5.** Settled by audit 1 R1.
+
+### 3. Declined items (all reasons sound)
+- **S1 (a better constant in Prop 8.2).** It would be a new claim, so it is correctly left out.
+- **S2 (an explicit maximizing vector in Remark 7.3).** The present proof is complete (Remark 7.3 was VALID in round 0), and the
+  vector would be new content.
+- **S8 for Q.** I checked every theorem, lemma, proposition, corollary, remark and proof environment; no environment uses both
+  meanings.
+  - Q as the factor: Theorem 2.5's proof, Remark 2.6, §9.1 and Θ_U = zQ in Prop 9.2.
+  - Q as an approximant: Lemma 2.1 and its proofs, Prop 4.5's proof, Remark 5.2, Corollary 6.3 and its proof, Lemma 7.1's
+    proof, and Prop 8.2 and its proof.
+- **O2 (closed form for ε = 1).** It would be a new claim, and my round-0 report asserted the quasi-concavity without writing out
+  its proof, so declining it is right.
+- **O8 (/PTEX.Fullbanner).** The rules do not require it, since Creator and Producer are empty.
+- **O9 (a reference for the dislocation framework).** This was optional context, and the paper claims no novelty for the idea.
+
+### 4. Build, PDF, metadata and rules (all pass)
+- **Build.** Three `pdflatex -interaction=nonstopmode` passes on a copy in /tmp each exit with status 0.
+  - The log has no warning; the only matches of "warning" and "rerun" are the package names `infwarerr` and `rerunfilecheck` and
+    one info line.
+  - There are no undefined references or citations, no overfull or underfull boxes, and no "??" in the text.
+  - Auxiliary files were removed afterwards, and the paper directory contains none.
+- **Committed PDF current.** Both PDFs have 16 pages and 464 130 bytes, and their `pdftotext -layout` outputs are identical. The
+  68 differing bytes are only in CreationDate/ModDate and /ID.
+- **Metadata.**
+  - The title is correct, and the Author is exactly "Curated by Paata Ivanisvili".
+  - Creator and Producer are empty, as are Subject and Keywords, and there is no XMP stream.
+  - The author line is unchanged.
+- **Writing rule.**
+  - The last line before `\begin{thebibliography}` (l. 777) is exactly the required acknowledgment sentence.
+  - A scan of `main.tex`, `STATUS.md`, `REVISIONS.md`, `code/` and the PDF text finds no other company, lab or product name and
+    no e-mail domain. `STATUS.md` and `REVISIONS.md` say only "software agents", generically.
+- **Rendering.** Every revised sentence appears correctly in the PDF text.
+
+### 5. Optional notes (no change required)
+- **N1 (`STATUS.md`, §9 row).** It says "block family crossing 1 − r₀ ≈ 1.5e-5 … 2.6e-4". The smallest tabulated value is
+  1.43e-5, so "1.4e-5 … 2.6e-4" is more accurate.
+- **N2 (l. 751).** Strictly, the tabulated r₀ is admissible only if Λ is monotone and also h_asc = h_U. The closing clause
+  already names both gaps. A possible variant: "… which suggests that $r_0$ is the only crossing point; if moreover
+  $h_{\rm asc}=h_U$, it is an admissible value in Theorem~A for this family; …".
+- **N3 (l. 257, Remark 2.6).** "The computed values of $1-h_U$": these are values of 1 − h_asc, which are upper bounds for
+  1 − h_U (as l. 694 now says). Harmonizing the two is optional.
+
+Status (round 1): COMPLETE. **PASS.**

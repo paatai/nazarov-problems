@@ -1,8 +1,10 @@
-"""R2(a) sanity check: longest run of consecutive integers and longest AP in A_n (uniform floor(n^p)-subset of [n]).
+"""Theorem 1.4(a),(b), evidence only: longest run of consecutive integers and longest arithmetic
+progression (AP) in A_n (uniform floor(n^p)-subset of [n]), with the expected numbers of runs and APs.
 
-Longest AP via the pair DP: L[a,b] = length of the longest AP whose last two terms are A[a] < A[b].
+Longest AP via the pair recursion: L[a,b] = length of the longest AP whose last two terms are A[a] < A[b];
 #{(a,b): L[a,b] >= l} = number of l-term APs contained in A_n.
-Evidence only.
+
+Usage: python3 progressions.py 0.7 4 > progressions.txt
 """
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "2")
@@ -51,7 +53,7 @@ def expected_ap(n, N, l):
 def main():
     p = float(sys.argv[1]) if len(sys.argv) > 1 else 0.7
     ns = [10**4, 3 * 10**4, 10**5]
-    reps = int(sys.argv[2]) if len(sys.argv) > 2 else 5
+    reps = int(sys.argv[2]) if len(sys.argv) > 2 else 4
     rng = np.random.default_rng(20261207)
     l1 = int(np.ceil(1 / (1 - p))) - 1
     l2 = int(np.ceil(2 / (1 - p))) - 1

@@ -208,6 +208,10 @@ def line(s=""):
     print(s)
 
 
+def fl(values):
+    return "[" + ", ".join(str(v) for v in values) + "]"
+
+
 # ----------------------------------------------------------------------------
 # 1. Theorem D(a): the split trees T(m,k)
 # ----------------------------------------------------------------------------
@@ -316,7 +320,7 @@ def section2():
     line("G_0 = 0 identically (so E G_0 = 0)")
     normsq = {x: sum((g * g for g in G[x]), Q23(0)).rational() for x in P}
     vals = sorted(set(normsq.values()))
-    line(f"|G|^2 takes the values {vals}")
+    line(f"|G|^2 takes the values {fl(vals)}")
     absf = {x: abs(f[x].rational()) for x in P}
     E_absf = avg([absf[x] for x in P])
     E_absG = avg([sqrt_rational(normsq[x]) for x in P]).rational()
@@ -380,7 +384,7 @@ def section3():
     line(f"f = 1+(5/3)x1: E f = {avg(f.values())}, E[(5/4)f_+^2 - |grad f|^2] = {val}  (bound 2)")
     assert val == Fr(5, 3)
     # exhaustive search, mean-zero integer functions
-    for n, R in ((2, 4), (3, 2)):
+    for n, R in ((2, 6), (3, 2)):
         best = None
         P = points(n)
         for values in product(range(-R, R + 1), repeat=len(P)):
@@ -420,7 +424,7 @@ def section4():
     P = points(2)
     g = {x: Fr(1 if (x[0] == 1 and x[1] == 1) else 0) for x in P}
     S2 = square_fn_sq(g, 2)
-    line(f"dyadic g = 1_{{A_2}}: values of S(g)^2 = {sorted(set(S2.values()))}, "
+    line(f"dyadic g = 1_{{A_2}}: values of S(g)^2 = {fl(sorted(set(S2.values())))}, "
          f"E S(g)^2 = {avg(S2.values())}, E[g^2 - S(g)^2] = {avg([g[x]**2 - S2[x] for x in P])}")
     assert avg(S2.values()) == Fr(3, 16)
     for K in (Fr(1), Fr(2), Fr(5)):
@@ -432,7 +436,7 @@ def section4():
                 best = (s, [v])
             elif s == best[0]:
                 best[1].append(v)
-        line(f"K={K}: min over v in [0,3] (step 1/800) of H_K(d(1/4+v))+H_K(d(1/4-v)) = {best[0]} at v = {best[1]}")
+        line(f"K={K}: min over v in [0,3] (step 1/800) of H_K(d(1/4+v))+H_K(d(1/4-v)) = {best[0]} at v = {fl(best[1])}")
         assert best[0] == Fr(1, 8)
     line()
 

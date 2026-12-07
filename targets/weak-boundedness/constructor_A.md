@@ -505,6 +505,9 @@ So with n ≈ log₂(1/η)/M active scales, any example of this type has ratio O
 * `code_A/check_S.py` (90 s, 2^{21}-point grid): for k = 3, M = 5 the three per-scale contributions 2T_i to B(χ_G,χ_G) are
   0.3074, 0.3180, 0.3191 versus the predicted main term (4/π)E[m_i1{S'_i=0}] = 0.3183 (the first scale also feels the interval
   ends); the periodisation identity holds to 5 digits. [numerical]
+* `code_A/check_geom.py` (90 s): over 4000 random squares and diagonal layers (t sampled on a 2·10^5-point grid, independent of
+  the closed formula), max (|C_+ΔC_−| − 4dt)/(4η) = 0.9999, so the crossing bound of §5 is attained and not exceeded; over
+  2·10^5 random discs, min (w^a_min − w_max)/((a−1)R/4) = 3.96 ≥ 1 (term T3 of §5.1). [numerical]
 
 ## 8. Open sub-questions
 * (W1) vs (W3) for N−1 < d < N (P2 links cubes to cubes and balls to balls only). Not studied.

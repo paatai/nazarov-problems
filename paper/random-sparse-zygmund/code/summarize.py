@@ -69,3 +69,22 @@ for ps in ((0.55, 0.6),):
     print(f"p in {ps}: d1best / best in [{min(r['d1'] / r['best'] for r in rs2):.2f}, "
           f"{max(r['d1'] / r['best'] for r in rs2):.3g}], median "
           f"{sorted(r['d1'] / r['best'] for r in rs2)[len(rs2) // 2]:.3g}")
+
+
+def tex(x):
+    e = int(f"{x:.1e}".split("e")[1])
+    return f"${x / 10 ** e:.1f}\\cdot10^{{{e}}}$"
+
+
+print()
+print("Part 4: rows of Table 1 of the paper (p in {0.55, 0.6})")
+for p in (0.55, 0.6):
+    for n in sorted({k[2] for k in rows if k[0] == p}):
+        cells = []
+        for m in (0.25, 0.5):
+            rs = rows[(p, m, n)]
+            rat = [r["best"] / r["vl"] for r in rs]
+            cells.append(f"{tex(min(r['best'] for r in rs))} & ${min(rat):.2f}$--${max(rat):.2f}$")
+        ls = sorted(r["lmax"] for r in rows[(p, 0.25, n)])
+        lstr = f"${ls[0]}$--${ls[-1]}$" if ls[0] != ls[-1] else f"${ls[0]}$"
+        print(f"${p}$ & ${n}$ & ${rows[(p, 0.25, n)][0]['N']}$ & {lstr} & {cells[0]} & {cells[1]} \\\\")

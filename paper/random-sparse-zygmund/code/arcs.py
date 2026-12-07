@@ -1,12 +1,16 @@
-"""R3/R4 sanity check (evidence only).
+"""Theorems 1.6 and 1.8, evidence only.
 
-For a random A_n (p=0.7) compute
-  * C_arc(m)  = C(I_m, A_n), I_m an arc of length m (all arcs of length m are equivalent by rotation);
-  * C_per(m)  = max over D and residues rho of C(I_m, Lambda'_rho) = sup over periodized arcs {Dx in I_m};
-and compare with the cluster mechanism of Lemma C:
-  * clusters at scale G (maximal runs with gaps < G), max cluster size, and max over clusters of C(I_m, cluster);
-  * the Schur sum sigma(G) = max_lambda sum_{|lambda'-lambda|>=G} 1/(pi |lambda'-lambda|)  (k=1);
-  * reference values C(I_m, {0..l-1}) for l = l1 (runs) and l = l2 (APs).
+For one random A_n (p = 0.7, so l_1 = 3 and l_2 = 6) compute
+  * C_arc(m) = C(I_m, A_n), I_m an arc of length m (all arcs of length m are equivalent by rotation);
+  * C_per(m) = max over D and residues rho of C(I_m, Lambda'_rho) = sup over the periodized arcs {Dx in I_m}
+    (Lemma 2.1);
+and compare with the cluster mechanism of Lemma 2.4:
+  * G-clusters (maximal runs with gaps < G), the maximal cluster size, and the maximum over clusters of
+    C(I_m, cluster);
+  * the Schur sum max_lambda sum_{|lambda'-lambda| >= G} 1/(pi |lambda'-lambda|) (one arc, k = 1);
+  * the reference values C(I_m, {0, ..., l-1}) for l = l_1 (runs) and l = l_2 (APs).
+
+Usage: python3 arcs.py 100000 > arcs_n1e5.txt;  python3 arcs.py 10000 per > arcs_n1e4.txt
 """
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "2")

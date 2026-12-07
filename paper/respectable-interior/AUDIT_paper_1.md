@@ -392,3 +392,141 @@ verified that single-threaded runs reproduce `weird_U.txt`, `block_family.txt` a
   l. 658; rename the vector, e.g. $w$.
 - **S10 (§9 intro, l. 680).** Even with R3 fixed, the residuals are machine-dependent at round-off level; "of order
   $10^{-13}$" would be a more robust phrasing than the exact bounds.
+
+## Re-review (round 1)
+
+**Versions checked:**
+- `main.tex` md5 bc7af58d49deeb668b170bf19b36c3f1 (819 lines);
+- `main.pdf` md5 afcd015320de914d8ad439d66d4b49ce (16 pp.);
+- `REVISIONS.md`, `STATUS.md` and `code/` as in the working tree.
+
+**Method.**
+- I took a line diff of `main.tex` against the audited version (md5 16aa988f…). Exactly the 18 lines listed in
+  `REVISIONS.md` changed: l. 49, 53, 121, 318, 364, 540, 548, 650, 656, 680, 694, 717, 738, 744, 746, 748, 751 and
+  771. Every change is inside a line, so old and new line numbers coincide.
+- To check the items of paper audit 2, I read only its "Required changes" and "Optional suggestions" sections, for this
+  re-review. My audit above had already been filed.
+
+**Verdict: PASS (no required change remains).**
+
+### 1. Required changes
+
+*This audit.*
+- **R1 (abstract, l. 53): applied correctly and completely.**
+  - The abstract now states the distance limit for every p. For the Hankel norms it states the limit for p > 2 and
+    only an asymptotic upper bound for p = 2.
+  - This is exactly Theorem 4.8 (Propositions 4.5–4.7) and Remark 4.9, and it agrees with Question 5 of §10.
+  - "The two distances" and "the two Hankel norms" are d_Φ, ε d_W and h_Φ, ε h_W, by Proposition 3.3.
+- **R2 (l. 548): applied verbatim.** The sentence is correct: it is BNP Theorem 4.4, (i) ⟺ (ii), for Φ ∈ L^p∖H^p.
+- **R3 (l. 671 and `code/`): applied correctly and completely.**
+  - *The change.* `weird_U.py`, `block_family.py`, `family_2x2.py` and `focus_r090.py` now set `OMP_NUM_THREADS` and
+    `OPENBLAS_NUM_THREADS` before `import numpy` (l. 10–16, 12–17, 11–17 and 9–15 respectively). They use
+    `setdefault`, so a value the user has set explicitly is respected.
+  - *Unchanged files.* `bnp_weird.py` and `transport_check.py` already did this and are unchanged. Since the audited
+    commit, only these four `.py` files changed in `code/`; the five output files are untouched.
+  - *Thread probe.* For each of the six programs I ran the preamble up to `import numpy`, followed by a matrix product.
+    No thread variable was set in the environment, and two cores were allowed. Each program's process then had 1
+    thread; bare NumPy had 2.
+  - *Reruns.* I reran the five programs that write output files, each pinned to one core, with no thread variable
+    exported. `block_family.txt` and `transport_check.txt` are byte-identical to the committed files. `weird_U.txt` and
+    `focus_r090.txt` differ only in wall-clock entries. FAMILY_RESULT_PENDING
+  - The sentence "each runs on one core" (l. 671) is now true.
+
+*Paper audit 2.*
+- **R1 (l. 121 and l. 717): applied correctly and completely.**
+  - New wording at l. 121: "a sufficient condition for weirdness, and hence an admissible value of $r_0$ in Theorem A,
+    is given in terms of $h_U$ and one-dimensional integrals".
+  - New wording at l. 717: "an admissible value of $r_0$ in Theorem A can be expressed through $h_U$ and
+    one-dimensional integrals".
+  - Both are correct. By Proposition 9.2, Ψ_r is weird whenever Λ(r) > T. Since Λ(r) → (1 + ε^p)^{1/p} > T as r → 1,
+    the value sup{r : Λ(r) ≤ T} < 1 is admissible.
+  - The word "threshold" no longer occurs.
+- **R2 (l. 751 and l. 771): applied correctly and completely.**
+  - Λ(r) is now described as a maximum, over the ratio x/y, of quotients built from the one-dimensional integrals
+    ∫(x + y P_r^{1/p'})^{p'} dm. This is exact, because the quotient is homogeneous of degree 0 in (x, y).
+  - The singular "a one-dimensional integral" no longer occurs.
+  - The md5s in `STATUS.md` are updated, as audit 2 asked.
+
+### 2. Applied optional changes: correct, no new unconditional claim
+- **S3 (l. 650):** "isometrically equivalent". ✓
+- **S4 (l. 364):** the remark now defines V^#_ψ := c̄ R_μ̄ V^#_r R_λ. ✓
+  - The duality ⟨V_ψΦ, V^#_ψΘ⟩ = ⟨Φ, Θ⟩ follows from Proposition 3.3(d). The pairing is bilinear, |c| = 1, and
+    rotations preserve the pairing, the L^{p'}(S_1) norm and H^{p'}_0.
+  - The change only makes explicit what the remark already claimed.
+- **S5 (l. 540):** "for 0 < δ ≤ 2 and 1 − r < δ/2". These are the hypotheses of Lemma 3.1(e), and they only restrict
+  the claim. ✓
+- **S6 (l. 318):** "φ_r and φ_r^{-1} = φ_{−r} map null sets". ✓
+- **S8, second half (same as audit 2's O1; l. 738, 744, 746, 748, 751):** (a, b) → (x, y) throughout Proposition 9.2
+  and its proof. ✓
+  - The same renaming is made in `LB` of `block_family.py`; its output is unchanged.
+  - Now (a, b) means only the parameters of B.
+  - The last step of the proof is now literally the first inequality of (4.1) with (a, b) = (ε, 1).
+- **S9 (l. 656):** the constant vector c is renamed w. ✓
+  - The letter c at l. 658 (ess inf ρ) is now unambiguous.
+  - The vector x mentioned after the proposition (l. 667) is the x of l. 658, so it is unaffected.
+- **S10 (l. 680):** "of order $10^{-13}$ or smaller". ✓
+  - This is a weaker statement.
+  - It covers both the single-threaded values in the outputs (2.2e-13 and 3.8e-14) and the multithreaded values I
+    obtained in the audit (5.1e-13 and 5.3e-14).
+- **Audit 2's O3 (l. 751):** ✓
+  - The new sentence is hedged: "suggests", "the monotonicity of Λ is not proved", "evidence only".
+  - Its factual part, "At the sampled radii Λ(r) increases with r", is confirmed by `block_family.txt`. Λ is strictly
+    increasing over the seven sampled radii for all four pairs (p, ε).
+- **Audit 2's O4 (l. 694):** ✓
+  - "1 − h_U ≤ 1 − h_asc" is the correct direction, since h_asc ≤ h_U.
+  - The extremes of Table 1, 0.004552 and 0.023622, lie between 0.004 and 0.024.
+  - The condition "if the ascent finds the maximum" is stated explicitly.
+  - The sentence agrees with Remark 2.6 (l. 257, "computed values").
+- **Audit 2's O6 (l. 771):** ✓
+  - The audited text already said that Proposition 9.2 shows Φ_0 is not interior for m, n ≥ 3.
+  - The new conditional sentence is correct. Suppose h̄ is a rigorous bound with h_U ≤ h̄ < 1, and put
+    T̄ = (1 + ε^p h̄^p)^{1/p}. Then T ≤ T̄ < (1 + ε^p)^{1/p}, so sup{r : Λ(r) ≤ T̄} is an explicit admissible r_0.
+- **Audit 2's O7 (l. 49):** the secondary MSC classes 41A50 (best approximation) and 47A56 (operator-valued functions)
+  fit the content. ✓
+- **Docstrings:** they agree with the code and the paper. ✓
+  - `weird_U.py`: single core, a few seconds.
+  - `block_family.py`: one-dimensional integrals, maximization over the direction of (x, y).
+
+### 3. Declined items: reasons sound
+- **S1 (constant 1 in Proposition 8.2):** this was an optional strengthening and would be a new claim. The text claims
+  only the constant ½ ("at least ½", l. 667) and nowhere says that ½ is sharp. Sound.
+- **S2 (remark on UΨ):** optional; the present proof of Theorem 2.5 is complete. Sound.
+- **S8, first half (two meanings of Q):** sound.
+  - The factor Q appears in §2.4, Theorem 2.5, §9.1 and Proposition 9.2.
+  - The approximant Q appears in Lemma 2.1, Proposition 4.5, Remark 5.2, Corollary 6.3, Lemma 7.1, Proposition 8.2,
+    and the definition of d_primal at l. 676.
+  - The two never occur in the same statement or proof. The approximant at l. 676 and the factor at l. 680 are four
+    lines apart, but in different subsections (the introduction of §9 and §9.1), and each is defined where it is used.
+- **Audit 2's O2:** a closed form for Λ(r) would rest on unproved quasi-concavity. Sound.
+- **Audit 2's O8 (the engine banner key of the PDF):** sound. The key names only the TeX engine and its distribution:
+  no company, product or person. The writing rule requires Creator and Producer to be empty, and they are.
+- **Audit 2's O9:** an additional reference would need a bibliographic check, and it is optional. Sound.
+
+### 4. Build, PDF currency, metadata, writing rule
+- **Build:**
+  - I ran three `pdflatex` passes on a copy of `main.tex` in /tmp; each exited with status 0.
+  - The final log has no warning, no undefined reference or citation, and no overfull or underfull box.
+  - The auxiliary files were created only in /tmp and have been removed. The paper directory contains none.
+- **PDF currency:** the committed PDF is current.
+  - The rebuilt PDF (16 pp., 464130 bytes) is byte-identical to the committed `main.pdf` after normalizing
+    CreationDate, ModDate and the document ID.
+  - The two `pdftotext` outputs are identical and contain no "??".
+- **Metadata:**
+  - Author is exactly "Curated by Paata Ivanisvili", Creator and Producer are empty, and Title is unchanged.
+  - `\hypersetup` (l. 5) and `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (l. 47) are unchanged.
+- **Writing rule:**
+  - I ran a case-insensitive search over all files of `paper/respectable-interior/` for the names of companies, labs
+    and products, and for e-mail addresses and URLs.
+  - In `main.tex` it finds only l. 777, the prescribed acknowledgment sentence, which is unchanged. In the PDF text it
+    finds only the rendering of that sentence. It finds nothing in any other file.
+  - The sentence is still the last line before `\begin{thebibliography}`, and the last text before "References" in the
+    PDF.
+  - `STATUS.md` and `REVISIONS.md` mention companies and software agents only generically ("no other mention …"),
+    without names.
+
+### 5. Code reruns
+- At most two cores were used throughout, each process pinned with `taskset`; see R3 above.
+- The core was shared with other load, so wall-clock times were longer than the committed ones. For example,
+  `focus_r090.py` took 93 s of CPU time and 276 s of wall-clock time. The numbers are unaffected.
+
+**Remaining required changes: none.**

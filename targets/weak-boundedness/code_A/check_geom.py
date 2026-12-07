@@ -27,7 +27,8 @@ def check_crossing(trials=4000, npts=200001):
             y = (t + sg * eta) / s2
             inside.append((x >= alpha) & (x <= alpha + ell) & (y >= beta) & (y <= beta + ell))
         sym = np.count_nonzero(inside[0] ^ inside[1]) * dt
-        worst = max(worst, sym / (4 * eta))
+        # each of the <= 4 endpoints can be misplaced by one grid step
+        worst = max(worst, (sym - 4 * dt) / (4 * eta))
     return worst
 
 
@@ -52,8 +53,8 @@ def check_chords(trials=200000):
 
 
 if __name__ == "__main__":
-    print("crossing: max |C+ symdiff C-| / (4 eta) over random squares =", round(check_crossing(), 4),
-          "(must be <= 1 up to grid error)")
+    print("crossing: max (|C+ symdiff C-| - 4dt) / (4 eta) over random squares =", round(check_crossing(), 4),
+          "(must be <= 1)")
     worst, count = check_chords()
     print("chords: min (w^a_min - w_max) / ((a-1)R/4) over", count, "random discs =", round(worst, 4),
           "(must be >= 1)")

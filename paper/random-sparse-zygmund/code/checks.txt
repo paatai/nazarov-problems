@@ -1,0 +1,27 @@
+1. min over the grid of (1 - sin x/x)/(min(x^2,1)/12) = 1.9023 (at x = 1.0000)
+2. Fejer tail / (3k/(pi(L+1))): random F max 0.2132 at (k, m, L) = (17, 0.7971, 295); equal arcs max 0.2363 at (k, L, h(L+1)) = (5, 5, 0.6058)
+3. (l, m, lambda(E, {0..l-1}), gamma_l m^(2l-1), ok):
+   2 0.1 1.637e-03 1.645e-03 True
+   2 0.25 2.492e-02 2.570e-02 True
+   2 0.5 1.817e-01 2.056e-01 True
+   3 0.1 1.454e-05 3.247e-05 True
+   3 0.25 1.471e-03 3.171e-03 True
+   3 0.5 4.984e-02 1.015e-01 True
+   4 0.1 1.113e-07 6.867e-07 True
+   4 0.25 7.263e-05 4.191e-04 True
+   4 0.5 1.134e-02 5.365e-02 True
+   5 0.1 8.008e-10 1.506e-08 True
+   5 0.25 3.348e-06 5.745e-05 True
+   5 0.5 2.331e-03 2.942e-02 True
+   6 0.1 5.568e-12 3.378e-10 True
+   6 0.25 1.489e-07 8.055e-06 True
+   6 0.5 4.556e-04 1.650e-02 True
+   7 0.1 3.792e-14 7.695e-12 True
+   7 0.25 6.479e-09 1.147e-06 True
+   7 0.5 8.653e-05 9.393e-03 True
+4. residue-class identity: number of mismatches in 30 trials = 0
+5. window identity: max relative error in 10 trials = 2.03e-15
+6. lambda >= B_min - ||X||, ||X|| <= Schur row sum, B_min >= c_J(m), 60 trials: all ok = True
+7. n = 8192, p = 0.6, N = 222: W = 6, s = 9; max #(A cap AP segment of W terms) over all D = 5
+   max #(A cap AP segment of J terms), (D = 1, all D): {2: (2, 2), 3: (2, 3), 5: (3, 4), 9: (3, 5)}; s_1 = 2, s_2 = 5
+8. cluster bound, 300 trials: violations = 0, min(lambda - bound) = 2.455e-04

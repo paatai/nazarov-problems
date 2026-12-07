@@ -1,0 +1,4 @@
+a/b=   1 lam=B=  400.37 A=   400.37  L=   40.8462  Lt=   37.5698  L/Lt= 1.0872  L/sqrt(lam)= 2.0414  Lt/sqrt(lam)= 1.8776  over=8
+a/b=   1 lam=B=  800.37 A=   800.37  L=   58.0343  Lt=   53.3645  L/Lt= 1.0875  L/sqrt(lam)= 2.0513  Lt/sqrt(lam)= 1.8863  over=8
+a/b=   1 lam=B= 1600.37 A=  1600.37  L=   82.2735  Lt=   75.7051  L/Lt= 1.0868  L/sqrt(lam)= 2.0566  Lt/sqrt(lam)= 1.8924  over=8
+DONE
