@@ -108,4 +108,10 @@ bounds quoted in §7.3(2).
   only the negative answer for |x| − (π/2)y with F(x) = |x| persists (replacement text in the report; (29) required only when x ± a ∈ J);
   R2 (l. 170) the novelty exception list must also exclude Lemma 2.2, Cor. 2.3, Remark 2.5 ([IV], [INV]), Lemma 2.4(b) (= [INV, Cor. 2.3]), the
   standard Lemma 3.1 and Harper's inequality. Optional O1–O5. Paper audit 2 (rerun, bc-d6062eb2…) pending.
+- 2026-12-07 00:36 PT: paper audit 2 (rerun) finished (`AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS**, no mathematical error. Blind checks, derived
+  before reading the proofs: Remark 5.1 (1), (2) VALID, (3) VALID WITH FIXES; the paragraph after Theorem C VALID; Remark 6.3 VALID; Remark 6.4 VALID
+  WITH FIXES; Remark 6.5 VALID (13/4 − 2Λ, depth 10, max|f| = 85, ≈ −9.733 reproduced); §7.1(1) VALID WITH FIXES, §7.1(3) VALID; §7.3(2) bounds VALID.
+  Other proofs, `exact_checks.py` (byte-identical), citations, quotation, build, metadata fine. Required: R1 (l. 409) justify Remark 5.1(3);
+  R2 (l. 486) the last sentence of Theorem A(b) uses Lemma 2.4(a), i.e. moves with |b| > y — say so (it still holds starting at (p, y));
+  R3 (l. 476) "Λ, C ≥ 0" → "Λ > 0, C ≥ 0"; R4 (l. 170) narrow the novelty sentence (= audit 1's R2) and add [Ha]. Optional O1–O4. Reviser launched.
 

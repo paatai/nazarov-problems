@@ -269,8 +269,9 @@ All checked line by line; every inequality and constant recomputed. No error fou
   directory was deleted.
 - `pdfinfo main.pdf`: Author "Curated by Paata Ivanisvili", Creator and Producer empty, Title correct.
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, rendered "Curated by Paata Ivanisvili" on p. 1 and in the
-  running heads. The acknowledgment (l. 511) is exactly the project's standard closing line, "This work was done with an AI assistant Bot and
-  an AI assistant agents." (identical in 38 other papers of the repository); no other company or product name appears in `main.tex`.
+  running heads. The acknowledgment (l. 511) is exactly the project's standard closing line (character for character identical to
+  the closing line of 38 other papers of the repository; not reproduced here because of the writing rule); no other company or
+  product name appears in `main.tex`.
 
 ## 6. Verdict and required changes
 **PASS WITH MINOR REVISIONS.** No mathematical error; every proof is correct, and every number was recomputed. The required
@@ -298,13 +299,14 @@ changes are wording-level.
   extremal problem is the standard Bellman principle, and the new part is its realization by relaxed pairs."
 
 Optional suggestions:
-- **O1** (l. 477): the bound in Remark 6.4 can be sharpened to $\E\,\Ot_\eta(f,|\nabla f|)\le\sqrt{(\E f)^2+\eta^2}$, attained by
+- **O1** (l. 476): the bound in Remark 6.4 can be sharpened to $\E\,\Ot_\eta(f,|\nabla f|)\le\sqrt{(\E f)^2+\eta^2}$, attained by
   constants, because $\sqrt{x^2+\eta^2}$ is 1-Lipschitz; then, as in Theorem D, the bound $F$ is the best possible one.
 - **O2** (l. 476): since $M\mapsto M-\beta x$ preserves (29), the hypothesis $\Ot(\pm1,0)>0$ can be weakened to
   $\Ot(1,0)+\Ot(-1,0)>0$ (e.g. $x_+-\Lambda y$).
 - **O3** (l. 506): say where the lower bound comes from: "thus, by \eqref{eq:30} (Remark~\ref{rem:structure}),
   $1/c_p\le\Lambda_{\rm 2pt}(p)\le s_{p'}^{-p}$".
-- **O4** (l. 472): begin Remark 6.3 with "For $\Lambda\ge s_1$ the obstruction in Theorem D(a) is caused by the moves with $b\ne0$";
+- **O4** (l. 472): begin Remark 6.3 with "For $\Lambda\ge s_1$ the obstruction in Theorem~\ref{thm:D}(a) is caused by the moves
+  with $b\ne0$";
   cite "[INV, (5) and the paragraph following it]"; add "(martingale convergence in $L^1$)" after "$\int_0^1|g_n|\to\int_0^1|g|$";
   mention padding to a common dimension in the concatenation.
 
