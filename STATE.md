@@ -80,7 +80,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (22:41 PT): explicit obstacles with the cube bound valid but no real two-point supersolution (Theorem A), including the source's own L¹-Poincaré obstacle
   |x| − Λy (Theorem D; cube bound by Ben-Efraim–Lust-Piquard), sharp-bound gap 1/16 (Theorem B); the least supersolution is a relaxed cube value function
   (Theorem C). Hostile: no fatal error; blind VALID ⇒ **N209 SOLVED (answer no)** (23:13 PT). Paper writer running (bc-0409d1a0…).
-- dirichlet-convex (P006-Q3 / N137, discrete vs continuous Dirichlet kernels for convex domains, absolute constants): bc-a66e38ec…
+- dirichlet-convex (P006-Q3 / N137, discrete vs continuous Dirichlet kernels for convex domains, absolute constants): constructor A claims answer NO (23:26 PT):
+  for axis-parallel centred ellipses E_{a,b}, lim L_λ/L̃_λ exists and is ≥ max{1, 0.0864 log(a/2b)} (Corollary C, from exact random-phase limit
+  formulas for centred ellipses, Theorem B), so (P+) fails with every absolute constant; lower half with constant 1 − o(1) for C^∞ positively curved
+  boundaries (Thm E), segments + curved arcs (Thm G), polygons (Thm A, conditional on polygon-lebesgue lemmas), on average over translates (Rem. F);
+  (P−) for general convex W open. Hostile audit + literature, and blind reconstruction (level 1) of Corollary C: launched.
 - random-sparse-zygmund (W001-Q5 / N233, uniform Zygmund-type inequality for random sparse spectra |A| = n^p): constructor A done (22:36 PT), Q not
   settled; partial claims (Q ⇔ Q for ≤ n−1 arcs; progressions force F(m) ≲ m^{2ℓ−1}; w.h.p. uniform bound for periodized k-arc sets, k ≲ n^{1−p−ε}; sharp
   exponents for arcs and periodized arcs; large sets and fixed sets modulo Bourgain). Hostile: no fatal error; blind VALID ⇒ VERIFIED partial (23:07 PT).

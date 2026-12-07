@@ -1,6 +1,6 @@
 # Constructor A — target `weak-boundedness` (N036 / P030-Q2)
 
-Version 1 (2026-12-07). Notation and the precise statement are those of `NOTE.md` §2. Throughout, for bounded Borel sets E, F,
+Version 2 (2026-12-07). Notation and the precise statement are those of `NOTE.md` §2. Throughout, for bounded Borel sets E, F,
 P_ε(E,F) := ⟨T_εχ_E, χ_F⟩ = ∫_F ∫_E 1_{|x−y|>ε} K(x,y) dμ(y) dμ(x), and Φ_ε(E) := P_ε(E,E).
 (Absolutely convergent: |K| ≤ C_Kε^{−d} on the domain and μ(E), μ(F) < ∞.)
 
@@ -14,7 +14,13 @@ P_ε(E,F) := ⟨T_εχ_E, χ_F⟩ = ∫_F ∫_E 1_{|x−y|>ε} K(x,y) dμ(y) dμ
 | P2 | d > N−1 ⇒ (W1)⇔(W2)_a and (W3)⇔(W4)_a, every a > 1, every μ, K | [proved] §2 |
 | P3 | N = 1 ⇒ all four conditions are equivalent | [proved] §2 |
 | E1 | N = 2, d = 1, every a > 1: explicit μ and smooth antisymmetric CZ kernel K with (W1),(W3) but not (W2)_a, not (W4)_a. Hence (W1)⇏(W2), (W1)⇏(W4), (W3)⇏(W2), (W3)⇏(W4) | [proved] §3 |
-| — | the other 8 ordered pairs (W2↔W4, and every implication whose conclusion is (W1) or (W3)) | open; see §4–§5 |
+| S | N = 2, d = 1, every a > 1: explicit μ and smooth symmetric CZ kernel with (W3),(W4)_a but not (W1), not (W2)_a. Hence (W3)⇏(W1), (W4)⇏(W1), (W4)⇏(W2) | [proved] §4 |
+| S° | circle version of S: (W1),(W2)_a but not (W3), not (W4)_a; would give (W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4) | [sketch] §5 |
+| Q | (W2)⇏(W1) and (W4)⇏(W3) follow from a dyadic martingale lemma (Lemma Q) via the digit calculus of §4 | [conditional on Lemma Q] §6; Lemma Q [heuristic, growth n^{1/4}] |
+
+Diagram for N = 2, d = 1 (every a > 1). The four trivial pairs (Wi)⇒(Wi) hold. Of the 12 others: 7 non-implications are
+proved (E1, S), 3 more are sketched (S°), and (W2)⇒(W1), (W4)⇒(W3) are reduced to Lemma Q. We know no non-trivial
+implication valid for d ≤ N−1; for d > N−1 the implications (W1)⇔(W2), (W3)⇔(W4) hold (P2), and cubes vs balls is open there.
 
 Main mechanism of E1: two parallel segments at distance 2η straddling a face of a cube (or the boundary of a huge ball), and a
 "lacunary" antisymmetric kernel whose cross interaction between the two segments is a Hadamard-lacunary sine series with
@@ -237,11 +243,10 @@ layers (mass 1 per block) of at most 1+r blocks; so μ₀(B(x,r)) ≤ 6r and μ 
 Y_k, hence both lie in L_k^−∪L_k^+. So the spines are invisible to K and different blocks do not interact. On a horizontal line
 at height Y_k ± η_k, K(x,y) = K₁(x₁,y₁) (ζ = 1 there). [proved]
 
-**Lemma 4.4 (offset).** Let E^± ⊂ I and put E^− × {Y_k−η_k}, E^+ × {Y_k+η_k}. Then
-|P_ε(E^+×{Y_k+η_k}, E^−×{Y_k−η_k}) − B_k^ε(χ_{E^+}, χ_{E^−})|/... more precisely
-  |∫_{E^−}∫_{E^+} 1_{|x−y|>ε}K(x,y) du dt − ∫_{E^−}∫_{E^+}1_{|t−u|>ε}K₁(t,u) du dt| ≤ (‖g'‖_∞+1)·min(|E^−|,|E^+|),
-where x = (t, Y_k−η_k), y = (u, Y_k+η_k), and B_k^ε(f,f') is symmetric, so the right-hand integral is ½·(the cross part of
-B_k^ε). *Proof.* φ_{k,i}(x) = c_{k,i}(t) and φ_{k,i}(y) = c_{k,i}(u); |g(2^{M_ki}((t−u)²+4η_k²)^{1/2}) − g(2^{M_ki}|t−u|)| ≤ 2‖g'‖_∞2^{M_ki}η_k,
+**Lemma 4.4 (offset).** Let E^−, E^+ ⊂ I be Borel and write x = (t, Y_k−η_k), y = (u, Y_k+η_k). Then
+  |∫_{E^−}∫_{E^+} 1_{|x−y|>ε}K(x,y) du dt − ∫_{E^−}∫_{E^+} 1_{|t−u|>ε}K₁(t,u) du dt| ≤ (‖g'‖_∞+1)·min(|E^−|,|E^+|),
+i.e. the interaction of the two layers equals the 1D form B_k^ε evaluated on the projected densities, up to this error.
+*Proof.* φ_{k,i}(x) = c_{k,i}(t) and φ_{k,i}(y) = c_{k,i}(u); |g(2^{M_ki}((t−u)²+4η_k²)^{1/2}) − g(2^{M_ki}|t−u|)| ≤ 2‖g'‖_∞2^{M_ki}η_k,
 non-zero only for |t−u| ≤ 2^{1−M_ki}; summing, ≤ Σ_i 2^{M_ki}·2·2‖g'‖2^{M_ki}η_k·2^{3−M_ki}·min ≤ 64‖g'‖η_k2^{M_kk}·min ≤ ‖g'‖·min.
 The truncations differ only where ε²−4η_k² < (t−u)² ≤ ε², which matters only if ε ≥ 2^{−M_kk}/4 (otherwise K = 0 there); that set
 has u-measure ≤ 8η_k²/ε for fixed t and |K| ≤ 8/ε there, giving ≤ 64η_k²ε^{−2}·min ≤ min. ∎ [proved]
@@ -269,8 +274,9 @@ to show |Φ_ε(B∩(L_k^−∪L_k^+))| ≤ C·μ₀(3B ∩ U_k) with C independe
   - R ≥ 4: pick x₀ ∈ B on a layer; 3B ⊃ B̄(x₀,2R) ⊃ {0}×[Y_k−min(2R−1, k+1), Y_k−1], so μ₀(3B∩U_k) ≥ min(R, k). Then
     12k|O|/min(R,k) ≤ 12·max(4√2·k√η_k, 1) = 12.
   - 2^{−M_kk}/4 ≤ R < 4: R ≥ 2η_k, so every t ∈ I with |t−x₀,₁| ≤ R gives a layer point (exactly one of the two layers lies over t)
-    within distance 2R of x₀: μ₀(3B∩U_k) ≥ min(R, 1/2). Then 12k|O|/min(R,1/2) ≤ 96√2·k(η_k/R)^{1/2} + 96k(5η_k)^{1/2}·… ≤
-    200k·2^{−M_kk/2} ≤ 1.
+    within distance 2R of x₀: μ₀(3B∩U_k) ≥ min(R, 1/2). With |O| ≤ 4(2Rη_k)^{1/2}: for R ≤ 1/2,
+    12k|O|/R ≤ 48√2·k(η_k/R)^{1/2} ≤ 96√2·k(η_k2^{M_kk})^{1/2} = 96√2·k2^{−M_kk/2}; for 1/2 < R < 4, 24k|O| ≤ 192√2·k η_k^{1/2}.
+    Both are ≤ 1 because M_k ≥ 12 (2^{M_k} ≥ 1200k ≥ 3600).
   So |Φ_ε(B)| ≤ (52 + 2‖g'‖_∞)μ₀(3B) for all B, ε. [proved]
 
 **(W4)_a holds for every a > 1 with A = 3a.** By symmetry of K the two halves coincide; P_ε(aB,B) = Φ_ε(B) + P_ε(aB\B, B). Fix k
@@ -278,8 +284,12 @@ as above; if B misses the layers of block k, its contribution is 0. With D ⊂ D
 f_{aB\B} = f_{aB} − f_B = 1_{D_a\D} + f_{O_a} − f_O, and by (4.1)
   P_ε(aB\B,B)|_{block k} = B_k^ε(1_{D_a\D}, 1_D) + B_k^ε(1_{D_a\D}, f_O) + B_k^ε(f_{O_a}−f_O, f_B) + O(μ₀(aB∩U_k)).
 D_a\D is a union of ≤ 2 intervals adjacent to D, so the first term is ≤ 66|D_a| ≤ 66μ₀(aB∩U_k) (Lemma 4.3(c)); the others are
-≤ 16k(|O|+|O_a|) by Lemma 4.3(b), and |O_a| ≤ min(1, 4((aR+η_k)η_k)^{1/2}). The two cases above, applied to B and to aB (note
-3aB ⊃ 3B and 3aB ⊃ 3(aB)·(1/a)… precisely: 3aB = 3·(aB)), bound these by Cμ₀(3aB∩U_k). [proved]
+≤ 16k(|O|+|O_a|) by Lemma 4.3(b), and |O_a| ≤ min(1, 4((aR+η_k)η_k)^{1/2}). The two cases above, applied to B (normaliser
+μ₀(3B∩U_k) ≤ μ₀(3aB∩U_k)) and to the disc aB of radius aR (normaliser μ₀(3·aB∩U_k)), bound these by Cμ₀(3aB∩U_k), C
+independent of k, when R ≥ 2^{−M_kk}/4. If R < 2^{−M_kk}/4, then Φ_ε(B) = 0 and all pairs in B × aB are at distance
+< (1+a)2^{−M_kk}/4, so for k ≥ k₀(a) only the finest scale i = k can act; Lemma 4.3(b) with n = 1 and min(‖f‖₁,‖f'‖₁) ≤ ‖f_B‖₁
+gives |P_ε(aB\B,B)|_{block k}| ≤ 4μ₀(B∩U_k) + O(μ₀(aB∩U_k)). (For the finitely many k < k₀(a) every bound holds with a constant
+depending on a.) [proved]
 
 **Conclusion S.** For every a > 1 there are μ on ℝ² with μ(B(x,r)) ≤ r and a smooth symmetric CZ kernel (d = 1) with (W3) and
 (W4)_a but neither (W1) nor (W2)_a. Hence (W3)⇏(W1), (W4)⇏(W1), (W4)⇏(W2) (and again (W3)⇏(W2)). [proved]
