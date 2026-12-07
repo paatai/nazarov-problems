@@ -1,5 +1,8 @@
 # Constructor A — N163 / P138-Q1 (mechanism: (DN)–(Ω) splitting + two-level interpolation)
 
+Author: Curated by Paata Ivanisvili. First pass, 2026-12-07. Statement, notation and sources: `NOTE.md`. Code: none (`code_A/` unused).
+Tags as in `targets/ROLES.md`: **[proved]** = complete proof written here (not yet audited), **[conditional on X]**, **[numerical]**, **[failed]**.
+
 Status of the main claim: **[proved — written proof below; pending hostile audit and blind reconstruction]**.
 
 ## 0. Result
@@ -61,7 +64,7 @@ $p\ge2\ge q$**, so $s_0=1/q$; put $a=p-1\ge1$, $b=q-1\le1$, $ab=1$.
   and that $\bigcap_sH_s\subset\mathcal S$.
 - (S3) For a $p$-separated $\Lambda$: $\#\{\lambda:r\le|\lambda|\le2r\}\le C(1+r)^p$ (gaps $\ge c(1+2r)^{1-p}$ there), hence
   $\sum_\lambda(1+|\lambda|)^{-2p}<\infty$; likewise $\sum_\mu(1+|\mu|)^{-2q}<\infty$. Thus $\sum_\gamma w_s(\gamma)/w_{s+1}(\gamma)<\infty$
-  and $E$ is a nuclear Köthe echelon space (Grothendieck–Pietsch criterion, Meise–Vogt Prop. 28.16).
+  and $E$ is a nuclear Köthe echelon space (Grothendieck–Pietsch criterion, Meise–Vogt Ch. 28).
 - (S4) $\mathcal S\cong\mathfrak s$ (Hermite expansion), and $\mathfrak s$ has (DN) and (Ω) (Vogt's survey "Operators between Fréchet
   spaces", Example (1)–(2) of §6; Meise–Vogt Ch. 29). Directly for (Ω) of $\mathfrak s$ with $\|x\|_k^2=\sum n^{2k}|x_n|^2$: the dual
   norms $\|y\|_k^{*2}=\sum n^{-2k}|y_n|^2$ satisfy $\|y\|^*_{k_1}\le\|y\|_{k_0}^{*\,1-\vartheta}\|y\|_{k_2}^{*\,\vartheta}$ for
@@ -107,12 +110,17 @@ $\forall p\ \exists q\ \forall k\ \exists\vartheta\in(0,1),C:\ \|\cdot\|_q^*\le 
 
 **Theorem 2.4 (splitting theorem).** [cited] Let $0\to F\xrightarrow{j}G\xrightarrow{\pi}H\to0$ be a topologically exact sequence of
 Fréchet spaces with $H\in$(DN) and $F\in$(Ω). If one of the three spaces is nuclear [Vogt 1977, Vogt–Wagner 1980; stated as Theorem 6.1
-in D. Vogt, *Operators between Fréchet spaces*, survey, Wuppertal manuscript], or if all three are Fréchet–Hilbert spaces
-[R. Meise, D. Vogt, *Einführung in die Funktionalanalysis*, Vieweg 1992, §30, "30.1 Splittingsatz" (English: *Introduction to
-Functional Analysis*, Oxford 1997, Thm. 30.1)], then the sequence splits: $\pi$ has a continuous linear right inverse and $j$ a
-continuous linear left inverse. References: D. Vogt, *Charakterisierung der Unterräume von s*, Math. Z. 155 (1977) 109–117;
-D. Vogt, M. J. Wagner, *Charakterisierung der Quotientenräume von s und eine Vermutung von Martineau*, Studia Math. (1980) 225–240
-(volume printed as 68 in Vogt's survey; to be double-checked by the literature role).
+in D. Vogt, *Operators between Fréchet spaces*, survey (Wuppertal manuscript N_03b): "If $0\to F\to G\to E\to0$ is an exact sequence of
+Fréchet spaces, one of which is nuclear, if $E$ has property (DN) and $F$ has property (Ω), then the sequence splits" (verbatim; the
+survey's (DN) and (Ω) are exactly the definitions above)], or if all three are hilbertizable [same survey, Theorem 6.2 (verbatim): "If
+$0\to F\to G\to E\to0$ is an exact sequence of hilbertizable Fréchet spaces, if $E$ has property (DN) and $F$ has property (Ω) then
+the sequence splits", attributed there to Vogt's preprint on interpolation of nuclear operators; textbook proof of the Fréchet–Hilbert
+version: R. Meise, D. Vogt, *Einführung in die Funktionalanalysis*, Vieweg 1992, §30 "Ein Splittingsatz", 30.1 (paraphrase, wording
+not checked); English edition *Introduction to Functional Analysis*, Oxford Grad. Texts Math. 2, Clarendon Press 1997, Ch. 30
+"A splitting theorem"], then the sequence splits: $\pi$ has a continuous linear right inverse and $j$ a continuous linear left inverse. Original sources:
+D. Vogt, *Charakterisierung der Unterräume von s*, Math. Z. 155 (1977) 109–117; D. Vogt, M. J. Wagner, *Charakterisierung der
+Quotientenräume von s und eine Vermutung von Martineau*, Studia Math. 67 (1980), no. 3, 225–240, doi:10.4064/sm-67-3-225-240.
+In our application all three spaces are both nuclear and Fréchet–Hilbert, so either formulation applies.
 
 Hypotheses in our application ($F=X$, $G=E$, $H=E/X$): exactness by Lemma 2.1(a); $X$ has (Ω) and is nuclear (Lemma 2.3, (S4));
 all three are Fréchet–Hilbert. So: **if $E/X$ has (DN), then $X$ is complemented in $E$.**
@@ -331,7 +339,7 @@ By R1 we may assume $(\Lambda,M)$ separated. By Theorem 5.2, $T$ is $(s_0,m)$-K-
 5. **Points to attack (for killer/auditor).** (i) Uniformity in Lemma A: check that every constant in Steps 0–3 depends on $\Phi$ only
    through $\theta$ (list: $\epsilon_1$, $C_1$, $C_2$, $C_2'$, $D_\delta$, $K$, $F_\Lambda$, $F_M$); in particular the local form of Lemma 3.1
    and the use of $\Lambda'$ without separation. (ii) Lemma B, step (d2) tails and the regime $\tau\ge\tau_*$. (iii) Exact hypotheses of
-   Theorem 2.4 (exactness, (Ω) of the *kernel*, (DN) of the *quotient*; Fréchet–Hilbert or nuclear), volume number of Vogt–Wagner.
+   Theorem 2.4 (exactness, (Ω) of the *kernel*, (DN) of the *quotient*; Fréchet–Hilbert or nuclear).
    (iv) Proposition 2.5: nearest points exist; $h\in H_m$; $Th\in X_k$; log-convexity $w_k=\sqrt{w_{k_0}w_m}$. (v) The typo
    correction in the definition of $\mathcal H_{s,p,q}$ (all weights used are the ones of KNS Theorem 2). (vi) R2 symmetry bookkeeping.
 6. **Numerics.** None needed for the logic; a possible evidence check is a discretized test of Lemma A for $\Phi_\tau$ with small $\tau$

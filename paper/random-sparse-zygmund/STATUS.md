@@ -168,4 +168,6 @@ The expectation bound in §9.3(1) is also new. Question 1.1 remains open. `main.
   full, P(Ω′_n) ≥ 1 − η; Prop. 1.5 with c_p the best constant this inequality gives; Prop. 9.4(b); §9.3(1)); remaining RR1 = referee 2's RR1.
   RR1 applied by the coordinator with referee 1's exact text (`REVISIONS.md`, round 2); clean three-pass build; main.tex md5 ca123d00…, main.pdf md5
   4865efed… (18 pp.). Round-2 confirmations requested from both referees.
+- 2026-12-07 01:45 PT: paper audit 2 re-review (round 2, main.tex md5 ca123d00…): **PASS** — RR1 at l. 662 is the only change from round 1 and is the fix
+  asked for; clean three-pass build, committed PDF matches a fresh build, metadata unchanged. Paper audit 1 round-2 confirmation pending.
 

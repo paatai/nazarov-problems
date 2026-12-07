@@ -10,8 +10,8 @@ Status of this file: **in progress** (saved incrementally).
 
 - [NP]: `/tmp/kkr.tex`, md5 cb6810181e5f0008c6c37b22b01bcee4, 1573 lines (= the file cited; several identical copies in /tmp).
 - [CP]: `paper/polygon-lebesgue/main.pdf`, md5 2f104c7ef3a65bba199bdbfbb67e5f94 (text extracted with pdftotext into /tmp).
-- [LPS]: **the full text is open access and I could open it.** Fetched to `/tmp/aud2/lps.pdf` (5 pp., CC BY 4.0) from
-  `https://link.springer.com/content/pdf/10.1007/s10958-026-08673-z.pdf`, and the HTML version via the DOI. J. Math. Sci. (2026), pp. 1–8 in the
+- [LPS]: **the full text is open access and I could open it.** Fetched to `/tmp/aud2/lps.pdf` (5 pp., CC BY 4.0) as the publisher's PDF for
+  doi 10.1007/s10958-026-08673-z, and the HTML version via the DOI. J. Math. Sci. (2026), pp. 1–8 in the
   online-first metadata; received 10 Nov 2025, revised 2 Oct 2026, accepted 9 Oct 2026, published online 22 Oct 2026. The published version has
   **unnumbered** sections: "Introduction", "Upper estimates" (subsections "Known results", "Main result"), "Sharpness: analysis and discussion".
 

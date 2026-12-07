@@ -1,5 +1,8 @@
 # N163 / P138-Q1 — Schwartz-convergent interpolation formula for supercritical pairs (locked note)
 
+Author: Curated by Paata Ivanisvili. Locked note (note-writer, first version 2026-12-07). Catalogue: `problems/N163-*/problem.tex`,
+`catalog/papers/P138.md` (P138-Q1), `catalog/openness/E2_approx_fourier.md` (block "P138-Q1", PARTIALLY SOLVED).
+
 ## 1. Source (verbatim)
 A. Kulikov, F. Nazarov, M. Sodin, *Fourier uniqueness and non-uniqueness pairs*, J. Math. Phys. Anal. Geom. 21 (2025), no. 1,
 84–130; arXiv:2306.14013 [KNS]. Location: §2.2 "Interpolation formula", paragraph after Corollary 2, p. 8 of arXiv v1
@@ -74,11 +77,12 @@ Tractability: all steps look tractable; the delicate points are the uniformity i
 ## 6. Claims ledger (constructor A; see `constructor_A.md`)
 | # | Claim | Status |
 |---|---|---|
-| C1 | (Q+) ⟸ $X$ complemented in $E$ (with polynomial bounds on $a_\gamma$; formula also valid on $H_{s'}$ with convergence in $H_s$) | [proved] §2, Prop. 2.1 (unaudited) |
-| C2 | $E/X$ is nuclear Fréchet–Hilbert with a continuous norm; $X$ has (Ω) | [proved] §2, Lemma 2.2 (unaudited) |
-| C3 | (DN) of $E/X$ ⟹ $X$ complemented (Vogt–Wagner; Meise–Vogt Thm 30.1) | [proved, cited theorem] §2, Prop. 2.3 |
-| C4 | Two-level K-closedness ⟹ (DN) of $E/X$ | [proved] §2, Prop. 2.4 (unaudited) |
+| C1 | (Q+) ⟸ $X$ complemented in $E$ (with polynomial bounds on $a_\gamma$; formula also valid on $H_{s'}$ with convergence in $H_s$) | [proved] §2, Prop. 2.2 (unaudited) |
+| C2 | $E/X$ is nuclear Fréchet–Hilbert with a continuous norm; $X$ has (Ω) | [proved] §2, Lemma 2.3 (unaudited) |
+| C3 | (DN) of $E/X$ ⟹ $X$ complemented (Vogt 1977 / Vogt–Wagner, Studia Math. 67 (1980) 225–240; Vogt's survey Thms 6.1–6.2; Meise–Vogt Ch. 30) | [proved, cited theorem] §2, Thm. 2.4 |
+| C4 | Two-level K-closedness ⟹ (DN) of $E/X$ | [proved] §2, Prop. 2.5 (unaudited) |
 | C5 | Uniform weighted lower frame bound for all convex weights of growth $\le\theta$ (KNS §6.1 with uniform constants) | [proved] §3, Lemma A (unaudited) |
 | C6 | K-functional of $(H_{k_0},H_m)$ ≲ min-weight norm (phase-space box cutoff) | [proved] §4, Lemma B (unaudited) |
-| C7 | Two-level K-closedness of $T(H_{k_0})$ in $(\ell_{k_0},\ell_m)$, all $s_0\le k_0<m$ | [proved] §5, Thm 5.2 (unaudited) |
+| C7 | Two-level K-closedness of $T(H_{k_0})$ in $(\ell_{k_0},\ell_m)$, all $s_0\le k_0<m$ (via the convex model, Lemma 5.1) | [proved] §5, Thm 5.2 (unaudited) |
 | C8 | **Main theorem: (Q+) holds for every supercritical pair** (proves [CR] Conjecture KNS-frame) | [proved] §6 — **pending hostile audit + blind reconstruction** |
+| C9 | Tame version (controlled loss of levels $s'-s$) | [open] constructor §7.3 |

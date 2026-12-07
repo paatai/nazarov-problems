@@ -6,6 +6,7 @@ Scratch: `code_audit2/` (all files < 1 MB; at most 2 cores).
 
 Status of this file: **complete** (2026-12-07). Verdict: **PASS WITH MINOR REVISIONS** (R1–R4, §7).
 Re-review (round 1, `main.tex` 39af02b7…): **REQUIRED CHANGES**, one minor (RR1), §8.
+Re-review (round 2, `main.tex` ca123d00…): **PASS**, §9.
 
 ## 0. Scope and method
 - Independent derivations (my share of the items beyond the verified list): STATUS items 2, 5, 6, 7, 8 = Proposition 1.5;
@@ -454,3 +455,25 @@ All four strengthenings are VALID, and all required changes of both reports are 
 Optional:
 - **OR1 (l.129).** "decays at least like a fixed power of m, and in fact faster than every power" could now say "and in fact
   like exp(−c m^{−p/(1−p)})" (Proposition 1.5).
+
+## 9. Re-review (round 2)
+
+Files: `main.tex` md5 ca123d00ec9eb39bd03f6211a66780c8 (766 lines), `main.pdf` md5 4865efed26176f843a915de9e04f1bc7 (18 pp.),
+both verified. I compared them with the round-1 version (`main.tex` md5 39af02b7…, from the repository history) and read the
+"Round 2" section of `REVISIONS.md`.
+
+- **RR1 is the only change.** `diff` reports a single changed line, l.662. The word diff shows that "Theorem 1.10" became
+  "Theorems 1.9(a) and 1.10" and that "for the sets of measure close to one," was inserted before "for the periodizations".
+  The extracted PDF text differs from the round-1 PDF only in this paragraph, and the references render as "Theorems 1.9(a)
+  and 1.10".
+- **RR1 is satisfied.** The new text is the fix I proposed. Theorem 1.9(a) gives (9.1) with N = 0 and K = 2, at the confidence
+  level 1 − η, for all sets of measure close to one, so the closing sentence ("Beyond these sets, …") is now accurate. It is
+  also consistent with §11, which lists the same three families.
+- **Build.** Three pdflatex passes on a copy in `/tmp/rsz_rr2/build`: no errors, no warnings, no undefined references or
+  citations, and no overfull or underfull boxes. I deleted the auxiliary files afterwards; there are none in the paper
+  directory.
+- **Committed PDF and metadata.** The committed `main.pdf` has the same extracted text as the fresh build (18 pp.). Its
+  metadata are unchanged from round 1: Title as before, Author "Curated by Paata Ivanisvili", and Creator, Producer, Subject
+  and Keywords empty.
+
+**Verdict (round 2): PASS.** No required change remains. The optional OR1 is still open; it is not a condition for passing.
