@@ -5,7 +5,7 @@ Author: Curated by Paata Ivanisvili. Second pass, 2026-12-07 (started 16:16 UTC)
 subsets of s-concave probabilities and a geometric localization theorem*, Discrete Comput. Geom. 31 (2004) 327–335 (Theorem 2,
 checked in a copy in /tmp). Code: `code_B/` (Python, numpy/scipy; LP solver HiGHS through `scipy.optimize.linprog`).
 
-STATUS: DRAFT 4 (17:55 UTC). All sections written; small-δ near-model runs pending; proof re-check pending.
+STATUS: DRAFT 5 (17:25 UTC). All sections written; proofs of §§2–5 re-checked once; one small-δ run pending.
 
 ## 0. Summary
 
@@ -162,19 +162,20 @@ Proof. Put B′₀ = (0, δb) ∈ 𝓑_b. By [BN §6], ν_κ(K ∖ B′₀) = φ
 val ≤ 1 − ν_κ(B′₀) = φ_κ(S(b)) for every certificate, so val ≥ φ_κ(S(b)) forces equality in (2.1) at B′ = B′₀, and since (2.1)
 is a sum of the three inequalities ρ(B′₀) ≤ 1 − ρ([b,c))^δ (w-a.e.), λ_inc(B′₀) ≤ δλ_inc(J), λ_0(B′₀) ≤ λ_0(J), each is an
 equality. We show this is impossible.
-(i) Pieces. Let ρ be log-concave on [0,c] and T(x) = ρ([x,c]); T is log-concave (Prékopa) and T(0) = 1. Equality reads
+(i) Pieces. Let ρ be log-concave on [0,c] and not a Dirac mass, and T(x) = ρ([x,c]); T is log-concave (apply the definition
+[BN (1.4)], κ = 0, to the half-lines [x,c], since [tx+(1−t)y, c] ⊇ t[x,c] + (1−t)[y,c]) and T(0) = 1. Equality reads
 T(δb) = T(b)^δ T(0)^{1−δ}. If T(b) = 0 this says T(δb) = 0: ρ is supported in [0,δb]. If T(b) > 0, the concave function log T
 meets its chord over [0,b] at the interior point δb, hence is affine on [0,b]: T(x) = e^{−λx} there, λ ≥ 0. If λ = 0, ρ is
 supported in [b,c]. If λ > 0, ρ has density λe^{−λx} on (0,b), so its log-density has slope −λ there and, by concavity, its
-density is ≤ λe^{−λx} on (b,c); then T(b) ≤ e^{−λb} − e^{−λc} < e^{−λb}, a contradiction (c < ∞). So w-a.e. piece carries no
-mass in (δb, b). (Diracs: δ_x is tight only for x < δb or x ≥ b.)
+density is ≤ λe^{−λx} on (b,c); then T(b) ≤ e^{−λb} − e^{−λc} < e^{−λb}, a contradiction (c < ∞). A Dirac mass δ_x is tight
+only for 0 < x < δb or x ≥ b. So w-a.e. piece carries no mass in (δb, b).
 (ii) Monotone part. With g nondecreasing on (0,b), ∫_0^{δb} g = δ∫_0^b g iff the averages of g over (0,δb) and (δb,b) agree,
 iff g is a.e. constant (= θ) on (0,b).
 (iii) Neutral part. λ_0(B′₀) = λ_0(J) means λ_0([δb, b)) = 0.
 Hence ν_κ restricted to (δb, b) equals θ·Lebesgue, i.e. p is a.e. constant on (δb,b). But p is strictly decreasing for κ < 1.
 Attainment. Certificates are triples (w, λ_inc, λ_0) with ∫ρ w(dρ) + λ_inc + λ_0 = ν_κ. Take a maximizing sequence. The set
 𝓛̄ of log-concave probabilities on [0,c] (Diracs included) is weakly compact (closed in the compact P([0,c]) by the standard
-fact quoted); so along a subsequence w_n → w weakly as measures on 𝓛̄ (|w_n| ≤ 1). The densities g_n of λ_inc,n are
+fact quoted, which follows from Borell's set-function definition tested on open intervals and the portmanteau theorem); so along a subsequence w_n → w weakly as measures on 𝓛̄ (|w_n| ≤ 1). The densities g_n of λ_inc,n are
 nondecreasing and ≤ p ≤ 1, so by Helly's theorem g_n → g a.e. along a further subsequence, and λ_inc,n → λ_inc in total
 variation. Then λ_0 := ν_κ − ∫ρ w(dρ) − λ_inc ≥ 0 is the weak limit of λ_0,n, so (w, λ_inc, λ_0) is a certificate. Now
 val_n = G + (1−δ)λ_inc,n(J) + ∫ h dw_n, h(ρ) = ρ([b,c])^δ − ρ([b,c]) (because λ_0,n([b,c]) = G − ∫ρ([b,c]) w_n(dρ)). The bounded
@@ -252,10 +253,12 @@ u^{1−κ}j′ = −M u^{1−κ} is decreasing, I^{1/(1−κ)} = u(1 + M(1−u))
 g = (1 + M(1−u))^{1/(1−κ)}, g′ < 0, g″ < 0), so ν is κ-concave; the density near the left end α (finite, I(1) = 1) increases,
 because I′(1) = (1−κ) − M < 0; the right tail is model-like (I(u) ~ (1+M)u^{1−κ}, u → 0). For such ν, every left boundary gap
 is handled by Lemma T with no loss, whatever b.
-(d) [proved] Limits of Lemma T. If I(u) ~ c(1 − u)^γ as u → 1 (behaviour of the density at the left end), then
-u^{1−κ}j′(u) ~ −cγ(1−u)^{γ−1} near u = 1, which is nonincreasing only if γ ≤ 1. A power-type left tail (α = −∞, q ~ |x|^{−(m+1)}
-as for κ-concave measures with this tail) has γ = 1 − κ > 1, so Lemma T fails for it; this includes both hostile counterexamples
-to Lemma M′. If β < ∞ and q(β−) > 0, then Ψ′ ~ c(β − x)^{−1/m−1} near β, which is log-convex there; Lemma T fails again.
+(d) [proved, under the stated regularity] Limits of Lemma T. If I(u) = c(1 − u)^γ(1 + o(1)) and I′(u) = −cγ(1−u)^{γ−1}(1 + o(1))
+as u → 1 (behaviour of the density at the left end), then u^{1−κ}j′(u) = −cγ(1−u)^{γ−1}(1 + o(1)), which is nonincreasing near
+u = 1 only if γ ≤ 1. A power-type left tail (α = −∞, q(x) = c′|x|^{−(m+1)}(1 + o(1)) with the derivative asymptotics, as for
+V^{−(m+1)} with V affine at −∞) has γ = 1 − κ > 1, so Lemma T fails for it; this includes both hostile counterexamples to
+Lemma M′. If β < ∞ and q extends to a C² function near β with q(β) > 0 (e.g. truncated models), then G(x) = q(β)(β−x)(1 + O(β−x))
+and (log Ψ′)″ = (log q)″ + (1 + 1/m)(q′/G + q²/G²) → +∞ as x → β, so Ψ′ is not log-concave; Lemma T fails again.
 So Lemma T needs (roughly) β = ∞ with model-like right tail and a non-heavy left end.
 (e) [proved] Lemma T and the monotone part do not combine through Lemma 4.1 in the obvious way: if λ_inc ≠ 0 has nondecreasing
 density g on J, the remainder ν = μ − λ_inc has density jumping up by g(b−) > 0 at b, so log Ψ_ν′ jumps up at b and Ψ_ν′ is not

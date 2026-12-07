@@ -50,7 +50,10 @@ Own check of the principle: I listed every property of f_k, g_k used in Lemmas 4
 proofs use that **f_k and g_k vanish outside [0,1)** (Lemma 4.5, and through it the cases I ⊄ [0,1) and x ∉ [0,1)
 of Prop. 4.7). This is part of the
 definition of the test functions ("vanishing outside [0,1)") but is not among (S1)–(S4), which only constrain the functions on
-[0,1) (S1, S3, S4) or on cells (S2). Without it the principle is false as stated (one can add arbitrary mass outside [0,1)).
+[0,1) (S1, S3, S4) or on cells (S2). Without it the principle is false as stated. Explicit counterexample: let
+Tu = (∫_1^2 u)·1_{[1,2)}. For all f, g one has |Λ_T(f,g)| = |⟨f⟩_I·⟨g⟩_I| ≤ |I|·⟨⟨f⟩⟩_I·⟨⟨g⟩⟩_I with I = [1,2), and
+Tf ∈ ⟨⟨f⟩⟩_I1_I. So γ^{1,1}_n(T) ≤ 1 and γ^pw_n(T) ≤ 1. Now take the paper's patterns on [0,1) and add 1_{[1,2)} to every
+f_k and g_k; (S1)–(S4) still hold. Then Σ_k∫(Tf_k)g_k = n, and the principle would give γ^{1,1}_n(T) ≥ n/4.27 > 1 for n ≥ 5.
 Fix: see R1 in the verdict. Values in {−1,0,1} on [0,1) follow from (S1), so nothing else is missing.
 Second statement: for the S pattern w = 1_{[0,¼)} − 1_{[¼,½)}, v = 1_{[½,¾)} − 1_{[¾,1)} = w(·−½), so v̂(m) = (−1)^m ŵ(m) and
 ψ(m) = −i sgn(m)(−1)^m|ŵ(m)|² is odd in m (|ŵ(−m)| = |ŵ(m)| for real w), ψ(0) = 0, |ψ(m)| ≤ 4/(π²m²): the sum vanishes.
@@ -143,8 +146,9 @@ and, for constants, `blind_reconstruction_A.md` / `blind_reconstruction_B.md`. E
 - **§6.**
   - Proposition 6.2 is correct: generations of measure ≤ (1−ε_0)^k|R|, |E_P| ≥ 3^{-d}ε_0|3P|, and strict containment from
     Σ|P_j| < |P|.
-  - Remark 6.3 states hypotheses (i)–(iii) of [NPTV, Lemma 3.2] exactly as in `data/src/P114/main.tex` and says where (iii)
-    is used. F3 is applied.
+  - Remark 6.3 states hypotheses (i)–(iii) of [NPTV, Lemma 3.2] faithfully, checked against `data/src/P114/main.tex`.
+    This covers C = C(T,N) independent of f and ε, and "covers" in the sense of NPTV's Definition 3.1. It also says where
+    (iii) is used. F3 is applied.
   - Remark 6.4 is correct. For the John ellipsoid E = SB ⊂ K one has |Se_i| ≤ h_K(e_i) = 1, so det S ≤ 1 by Hadamard's
     inequality. Urysohn's inequality gives M*(AK) ≥ 2|det A|^{1/n}|B|^{-1/n}. The asymptotics are
     2c_n^{-1}|B|^{-1/n} = (1+o(1))·2·√(πn/2)·√(n/(2πe)) = (1+o(1))n/√e.

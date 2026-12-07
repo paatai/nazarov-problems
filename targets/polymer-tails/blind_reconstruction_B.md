@@ -62,7 +62,7 @@ is taken as A. Measurability of d_T is standard here since A is closed; alternat
 
 **Lemma 2 (good set from two moments).** Let ρ be a deterministic probability measure on paths from time s₀, N ≥ s₀,
 F := ln Z_ρ^N as a function of (ξ(y,j))_{s₀ ≤ j ≤ N} (finitely many sites are involved). Suppose
-E_{ρ⊗ρ}[(1+λ)^{N_c}] ≤ C₂ and E_{ρ⊗ρ}[N_c(1+λ)^{N_c}] ≤ M₀. Then for all v > 2 ln 2,
+E_{ρ⊗ρ}[(1+λ)^{N_c}] ≤ C₂ and E_{ρ⊗ρ}[N_c(1+λ)^{N_c}] ≤ M₀. Then for all v > ln 2,
   Q(Z_ρ^N ≤ e^{−v}) ≤ 8C₂ exp(−(v − ln 2)²/(128 β²(b−a)² C₂ M₀)).
 
 *Proof.* F(ξ) = ln Σ_γ ρ(γ) c(β)^{−(N−s₀+1)} exp(β Σ_{j=s₀}^N ξ(γ_j, j)) (sum over the finitely many prefixes) is a
@@ -128,7 +128,7 @@ Hence, for r ≥ 2d,
 Lemma 3 with ϑ = α_d, q = λα_d: C₂ := 1 + λC_B/(1−λα_d), M₀ := (1+λ)C_B r^{2−d}/(1−λα_d)².
 
 **Conclusion.** Let r := ⌊u/(2κ)⌋ (r ≥ 2d for u ≥ u₁). If N < r, Z^N ≥ e^{−D(N+1)} ≥ e^{−κr} ≥ e^{−u/2}. If N ≥ r,
-{Z^N < e^{−u}} ⊂ {Ẑ^N < e^{−u/2}} by Lemma 5. Lemma 2 with v = u/2 gives, for u ≥ max(u₁, 4 ln 2·2),
+{Z^N < e^{−u}} ⊂ {Ẑ^N < e^{−u/2}} by Lemma 5. Lemma 2 with v = u/2 (note u/2 − ln 2 ≥ u/4) gives, for u ≥ max(u₁, 4 ln 2),
   Q(Z^N < e^{−u}) ≤ 8C₂ exp(−(u/4)²/(128β²(b−a)²C₂M₀)) ≤ 8C₂ exp(−c₁ u^d),
 since r^{d−2} ≥ (u/(4κ))^{d−2}; c₁ = (1−λα_d)²/(2048 β²(b−a)²C₂(1+λ)C_B (4κ)^{d−2}). For u large, 8C₂e^{−c₁u^d} ≤ 2e^{−(c₁/2)u^d}.
 With the Fatou reduction, Q(Φ > u) ≤ 2exp(−(c₁/2)u^d) for large u. **B1 holds.** ∎
@@ -228,7 +228,9 @@ All constants depend only on d, β, λ, α_d, a, b, c(β), i.e. on (d, β, law o
 - Boundedness of ξ is used twice: below (w ≥ e^{−D}, worst-case spreading cost) and for Talagrand (range b − a).
 - Uniformity in N comes from (i) defining the good path event E_a through sup over *all* n of the likelihood martingale
   (Doob), and (ii) all moment bounds being for the full collision count N_c ≥ N_c^{(N)}.
-- u^{1+d} is the natural ceiling of this method: with paths of length ≍ u spread over the light cone of volume ≍ u^{1+d},
-  Σ_j ‖p_j‖₂² ≥ (#times)²/(volume) in any time window; the matching lower bound (R−) is outside claims B1/B2 and was not
-  examined here (B2's sentence "together with a matching lower bound … gives ≍" is a conditional remark).
+- u^{1+d} is the natural ceiling of this method (deterministic removal of an initial segment + Talagrand): the
+  deterministic removal of the first r' steps costs ≥ c r', so r' ≲ u; afterwards the paths of any path measure are at time
+  j ≥ r' inside the ℓ¹-ball of radius j, so ‖p_j‖₂² ≥ |B_j|^{−1} ≥ c j^{−d} and E N_c ≥ c Σ_{j≥r'} j^{−d} ≳ u^{1−d}, i.e.
+  u²/M₀ ≲ u^{1+d}. The matching lower bound (R−) is outside claims B1/B2 and was not examined here (B2's sentence
+  "together with a matching lower bound … gives ≍" is a conditional remark).
 - Nothing in the argument is numerical; §7 only records sanity checks.

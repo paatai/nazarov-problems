@@ -133,8 +133,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper FINAL (18 pp.).
 
 ## Eleventh wave (launched 08:16 PT 2026-12-07; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
-- sphere-skeletons (P037-Q7 / N069, skeletons of the gradient flow for N uniform points on the sphere): running (bc-9c8a7c9d…).
-- gef-deviations (P067-Q8 / N078, large and huge deviations of smooth linear statistics of GEF zeros): running (bc-827714b3…).
+- sphere-skeletons (P037-Q7 / N069, skeletons for N uniform points on the sphere): constructor A (09:21 PT; unaudited): structure
+  theorem on the sphere; critical points = fixed points of an anti-holomorphic map, M ≤ 2N − 4 (Fatou/Khavinson–Neumann), sharp for N = 3,4,6,12;
+  𝒯₁, 𝒯₂ exact, figure-eight and theta in 𝒯₃; open: Lemma P, Conjecture C. Hostile (bc-797d7d24…), blind (bc-d11255dd…): running.
+- gef-deviations (P067-Q8 / N078, large/huge deviations of smooth linear statistics of GEF zeros): constructor A (09:21 PT; unaudited):
+  t ≍ r: −log P ≍ r²; r ≪ t ≪ r³: −log P ~ 4rt/‖Δh‖_∞ (sharp constant conditional on Seip–Wallstén, else within 0.991); exponential-moment
+  threshold θ = 4/A₊; Gaussian asymptotics fail at t = Kr. Hostile (bc-ad9780c3…), blind (bc-8ceef7a4…): running.
 - centers-mean-width (P139-Q3 / N121, sharp center constants): constructor A (09:11 PT; unaudited): S_d = (d−1)/d for all d (Steiner point vs
   centroid, width normalization; wedges extremal); S_2 = B_2 = 1/2; (2d−3)/(2d−2) ≤ B_d ≤ 1; mean width: M_d = D_d/γ_d (upper bound conditional
   on the unrefereed MRTY preprint), M_d ≍ √d. Hostile (bc-b286eed6…), blind A (Steiner pairs; bc-eaf5ff6b…), blind B (mean width;

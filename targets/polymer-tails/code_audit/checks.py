@@ -168,7 +168,36 @@ def part3(ns, m, vbar, K, drift=True):
     return out
 
 
+def part6(ns, m, vbar, K, drift=True):
+    """Same as part3 but walkers start uniformly on the cube {|y|_inf <= n} (offset law in closed form,
+    mu(w) = prod_i (2n+1-|w_i|)_+/(2n+1)^2), which allows larger n; collisions split by time windows."""
+    d = 3
+    for n in ns:
+        s_star = n / vbar
+        T = int(K * s_star)
+        edges = [s_star, 5 * s_star, K * s_star]
+        om = sample_ball(m) if drift else None
+        omp = sample_ball(m) if drift else None
+        X = np.zeros((m, d), dtype=np.int64)
+        acc = np.zeros((m, 3))
+        side = 2 * n + 1
+        for s in range(1, T + 1):
+            v = vbar * (1.0 + s / s_star) ** (-d / (d + 2.0))
+            X += step(m, om, v) - step(m, omp, v)
+            mu = np.prod(np.clip(side - np.abs(X), 0, None), axis=1) / side ** (2 * d)
+            k = 0 if s <= edges[0] else (1 if s <= edges[1] else 2)
+            acc[:, k] += mu
+        tot = acc.sum(axis=1)
+        EL, se = tot.mean(), tot.std() / math.sqrt(m)
+        w = acc.mean(axis=0)
+        print("cube n=%3d vbar=%.4f T=%6d %s: E[L_T]=%.3e +- %.1e ; *n^2*vbar=%.4f ; windows (<=s*, <=5s*, <=%ds*): %.2e %.2e %.2e" % (
+            n, vbar, T, "drift" if drift else "plain", EL, se, EL * n ** 2 * vbar, int(K), w[0], w[1], w[2]), flush=True)
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "6":
+        part6([16, 32, 64, 128, 256], 2000, 1 / 6, 20.0, drift=True)
+        sys.exit(0)
     which = sys.argv[1] if len(sys.argv) > 1 else "12"
     if "1" in which:
         for line in part1():
