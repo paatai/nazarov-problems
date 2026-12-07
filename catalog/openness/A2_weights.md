@@ -139,7 +139,7 @@ Search results:
 ### P089-Q2 / P107-Q2: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds?
 - Statement: is \(\inf_{0\le f\ne0}\|M_{\mathcal Q}f\|_p^p/\|f\|_p^p=p/(p-1)\)? Here \(\mathcal Q\) is the family of all intervals on \(\mathbb R\), or, in \(\mathbb R^n\), of all parallelepipeds with sides parallel to \(n\) fixed independent vectors (the strong maximal function after a linear change of variables).
 - How each formulation differs: P089-Q2 (2013 poster) asks it first for the real line and then "the same question in the case of parallelepipeds". P107-Q2 (IMRN 2017) asks it for parallelepipeds in \(\mathbb R^n\), with \(n=1\) as the special case. The mathematical content is identical.
-- Status: STILL OPEN in the literature for all n (our unpublished argument for n=1 is recorded as project progress, audit pending: targets/mini-observations O3; n ≥ 2 open).
+- Status: STILL OPEN in the literature for all n (this project settles it for every n — verified; paper final: paper/maximal-lower-bound; the n = 1 argument is also observation O3 of paper/mini-observations).
 - Evidence:
   - Lower bound \(p/(p-1)\): Lerner (J. Anal. Math. 112 (2010)) for \(n=1\); P107 Corollary 1 (Paata Ivanisvili–Jaye–Nazarov, IMRN 2017 no. 8, 2464–2479, arXiv:1602.05895, doi 10.1093/imrn/rnw106) for parallelepipeds.
   - No paper after 2016 addresses sharpness; the citing works and searches below found nothing.

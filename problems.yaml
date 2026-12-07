@@ -1237,10 +1237,15 @@ problems:
   source: Nazarov–Sodin–Volberg, Transportation to random zeroes by the gradient flow, Geometric and Functional Analysis. GAFA 17, no. 3, 887-935 (2007), arXiv:math/0510654
   source_short: Nazarov–Sodin–Volberg
   year: 2005
-  literature_status: STILL OPEN
+  literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C1_random_zeros.md
+  status_refs:
+  - label: 'D. Elboim, Y. Spinka, O. Yakir, Optimal matchings of randomly perturbed lattices, Int. Math. Res. Not. IMRN 2026 — solves the part on Gaussian perturbations of the lattice (matching tails exp(−cr⁴)); the parts on GEF zeros and the Ginibre process remain open'
+    url: https://doi.org/10.1093/imrn/rnag034
+    locator: §1 (displayed statement after (1.1)) and Theorem 1.1; open parts in §4.2
+
 - id: N064
   slug: tail-of-the-length-of-the-gradient-curve-to-the
   title: Tail of the length of the gradient curve to the sink
@@ -1538,7 +1543,7 @@ problems:
   year: 2010
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact constant −δ²/(2c_1) for α ∈ (1/2,1) (Gaussian moderate deviations)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact constant −δ²/(2c_1) for α ∈ (1/2,1) (Gaussian moderate deviations); paper final'
   progress: partial
   result: partial
   short_title: Exact constants in the Jancovici–Lebowitz–Manificat law
@@ -2400,7 +2405,7 @@ problems:
   catalog_ids:
   - P004-Q1
   - P005-Q2
-  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)
+  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 195-198 (1996)
   source_short: Nazarov
   year: 1992
   literature_status: PARTIALLY SOLVED
@@ -2436,7 +2441,7 @@ problems:
   area: Uncertainty principles, exponential sums and quasianalyticity
   catalog_ids:
   - P004-Q2
-  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)
+  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 195-198 (1996)
   source_short: Nazarov
   year: 1992
   literature_status: SOLVED
@@ -2460,7 +2465,7 @@ problems:
   area: Uncertainty principles, exponential sums and quasianalyticity
   catalog_ids:
   - P004-Q3
-  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)
+  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 195-198 (1996)
   source_short: Nazarov
   year: 1992
   literature_status: STILL OPEN
@@ -2473,7 +2478,7 @@ problems:
   area: Uncertainty principles, exponential sums and quasianalyticity
   catalog_ids:
   - P004-Q4
-  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)
+  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 195-198 (1996)
   source_short: Nazarov
   year: 1992
   literature_status: PARTIALLY SOLVED
@@ -2493,7 +2498,7 @@ problems:
   area: Uncertainty principles, exponential sums and quasianalyticity
   catalog_ids:
   - P004-Q5
-  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)
+  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 195-198 (1996)
   source_short: Nazarov
   year: 1992
   literature_status: STILL OPEN
@@ -2520,7 +2525,7 @@ problems:
   catalog_ids:
   - P004-Q6
   - P005-Q6
-  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)
+  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 195-198 (1996)
   source_short: Nazarov
   year: 1992
   literature_status: STILL OPEN
@@ -3411,7 +3416,7 @@ problems:
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
   status_refs:
-  - label: A. Czemerinski, A. Mikheyenko, N. Tannas, ..., arXiv:2607.22306 (unrefereed 2026 preprint); claims a solution, with a matching lower bound
+  - label: A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, arXiv:2607.22306 (unrefereed 2026 preprint); claims a solution, with a matching lower bound
     url: https://arxiv.org/abs/2607.22306
     locator: Thm 1.1 (upper bound), Thm 1.2 (lower bound)
 - id: N178

@@ -9,7 +9,7 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
 - Openness: DONE (`catalog/openness/*.md` → `OPEN_STATUS.md` via `scripts/build_open_status.py`).
 - Problem collection: `problems.yaml` (237 entries N001–N237), 195 problem PDFs, README index (`scripts/build.sh [ids]` rebuilds PDFs + index).
   Every problem with verified results has a filled header + "Our progress" section (paper final / in preparation). Cleanup pass from
-  `problems/REVIEW_NOTES.md` still TO DO. Problem sheets synced at 16:00 PT for N005, N061, N087, N096, N129, N171, N230; N141/N142 synced at 16:15 PT
+  `problems/REVIEW_NOTES.md` DONE (2026-12-07). Problem sheets synced at 16:00 PT for N005, N061, N087, N096, N129, N171, N230; N141/N142 synced at 16:15 PT
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
@@ -165,8 +165,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
 2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; remaining e.g. N078, N121, N140).
-3. Cleanup pass of `problems/REVIEW_NOTES.md`: cleanup editor running (bc-54c53bde…; proposes yaml changes in `problems/CLEANUP_YAML_CHANGES.md`,
-   report in `problems/CLEANUP_REPORT.md`); then sync the problem sheets listed under Phases; rebuild all PDFs.
+3. Cleanup pass of `problems/REVIEW_NOTES.md`: DONE (41 items; report `problems/CLEANUP_REPORT.md`; the 3 proposed yaml changes applied after
+   checking the evidence; reported inconsistencies fixed). Remaining: rebuild all PDFs before the final report.
 4. Final (from ~Dec 8 morning): REPORT.md (problems checked, confirmed open, proved, failed), combined paper.pdf of all final papers
    (pdfunite), README refresh, final STATE.md.
 

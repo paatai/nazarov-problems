@@ -155,12 +155,34 @@ def f6():
 
 
 def qn():
-    for N in (8, 16, 32, 64):
+    for N in (8, 16, 32, 64, 17, 33, 65):
         M = 2_000_000
         t = (np.arange(M) + 0.5) / M
         d = np.abs(np.sin(np.pi * N * t) / np.sin(np.pi * t))
         L1 = d.mean()
         print(f"qn: N={N}: ||D_N||_1 = {L1:.6f}, ||Q_N|| = ||D_N||_1^2 = {L1*L1:.4f}, 1+ln N = {1+np.log(N):.4f}")
+
+
+def flips(N=8, h=0.5, M=384):
+    """Single-point additions to Q_N inside [-hN,(1+h)N)^2: does the Wiener norm always increase?"""
+    lo, hi = int(-h * N), int((1 + h) * N)
+    Q = [(i, j) for i in range(N) for j in range(N)]
+    a = np.zeros((M, M), dtype=np.complex128)
+    for (i, j) in Q:
+        a[i - lo, j - lo] = 1.0
+    F = np.fft.ifft2(a) * M * M
+    nQ = float(np.mean(np.abs(F)))
+    x = np.arange(M) / M
+    worst = (1e9, None)
+    for i in range(lo, hi):
+        for j in range(lo, hi):
+            if 0 <= i < N and 0 <= j < N:
+                continue
+            ph = np.exp(2j * np.pi * np.add.outer((i - lo) * x, (j - lo) * x))
+            v = float(np.mean(np.abs(F + ph)))
+            if v - nQ < worst[0]:
+                worst = (v - nQ, (i, j))
+    print(f"flips: N={N}, h={h}: ||Q_N|| = {nQ:.4f}; min over single added points of the increment = {worst[0]:.4f} at {worst[1]} (> 0 means strict local min)")
 
 
 def g_flat(s):
@@ -209,3 +231,7 @@ if __name__ == "__main__":
         qn()
     if cmd == "exO":
         exO([int(a) for a in sys.argv[2:]] or [16, 32])
+    if cmd == "flips":
+        flips(8, 0.5)
+        flips(8, 1.0)
+        flips(12, 0.5)

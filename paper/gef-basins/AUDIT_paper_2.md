@@ -235,7 +235,7 @@ The (A3) proof is correct; §2.1 below checks it independently.
 ## 6. Writing rules
 
 - **Author.** `\author{Paata Ivanisvili}` is the only author, and the PDF metadata reads Author = Paata Ivanisvili, with Creator and Producer empty.
-- **Company names.** I searched `main.tex` and the PDF text for company names (Cursor, Grok, xAI, OpenAI, Anthropic, Google, Microsoft, Apple, Amazon, NVIDIA, Intel, AMD, Wolfram, MathWorks, GitHub and others). The only match is the final acknowledgment, line 910, just before the bibliography: "This work was done with Grok Bot and Cursor agents."
+- **Company names.** I searched `main.tex` and the PDF text for company names (Cursor, Grok, xAI, OpenAI, Google, Microsoft, Apple, Amazon, NVIDIA, Intel, AMD, Wolfram, MathWorks, GitHub and others). The only match is the final acknowledgment, line 910, just before the bibliography: "This work was done with Grok Bot and Cursor agents."
 - **Software names.** The software named (Python, python-flint, Arb, mpmath, NumPy, SciPy) consists of open-source projects, not companies.
 - **Code directory.** `code/` contains no company names either.
 

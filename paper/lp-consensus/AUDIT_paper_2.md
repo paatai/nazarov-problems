@@ -164,7 +164,7 @@ The paper is concise, self-contained, and complete. Every lemma used is proved, 
 
 ## 5. Writing rules
 - The only author is Paata Ivanisvili: `\author` on line 38 and `pdfauthor`, confirmed by `pdfinfo`.
-- Searching the TeX and the PDF text for company and product names (Grok, Cursor, OpenAI, Google, xAI, Anthropic, GPT, Microsoft, Wolfram, …) finds only the acknowledgment line (line 545): "This work was done with Grok Bot and Cursor agents."
+- Searching the TeX and the PDF text for company and product names (Grok, Cursor, OpenAI, Google, xAI, GPT, Microsoft, Wolfram, …) finds only the acknowledgment line (line 545): "This work was done with Grok Bot and Cursor agents."
 - There are no other affiliations, e-mails, or thanks.
 
 ## 6. Compilation

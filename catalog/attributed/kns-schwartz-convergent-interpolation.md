@@ -36,7 +36,7 @@ with the series converging in the Fréchet topology of \(\mathcal S\)? (Cassese�
 ## Known
 - **Power pairs:** yes for \((\{\pm cn^\alpha\},\{\pm cn^\beta\})\) with \(\alpha,\beta<2/9\) and suitable \(c\) (Cassese–Ramos 2025). Such a pair is supercritical when \(\alpha+\beta<1\), so most of the range is open.
 - **Critical case:** yes for the critical Radchenko–Viazovska pair \((\sqrt n,\sqrt n)\) and its small perturbations (Ramos–Sousa; Cassese–Ramos).
-- **Related:** Berghaus–Bondarenko–Radchenko (arXiv:2512.18677) show that the Radchenko–Viazovska basis functions do not form a Riesz basis of the even part of the KNS space \(\mathcal H\). They call this "a problem that arises naturally from the work of Kulikov, Nazarov, and Sodin".
+- **Related:** Berghaus–Bondarenko–Radchenko–Seip–Sun (arXiv:2512.18677) show that the Radchenko–Viazovska basis functions do not form a Riesz basis of the even part of the KNS space \(\mathcal H\). They call this "a problem that arises naturally from the work of Kulikov, Nazarov, and Sodin".
 
 ## Assessment
 - **Precision:** precise (a yes/no question for each pair, or for the whole class).

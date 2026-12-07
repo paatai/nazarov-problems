@@ -942,7 +942,7 @@ Counts: STILL OPEN: 122, PARTIALLY SOLVED: 46, UNCLEAR: 40, SOLVED: 48 (total 25
 
 ### P005-Q1: Sharp exponent in the Amrein–Berthier–Nazarov inequality (π/2 conjecture)
 - Statement: Is C(E, Σ) ≤ A_δ e^{(π/2+δ)|E||Σ|} for all E, Σ ⊂ ℝ of finite measure? Here C(E, Σ) is the best constant in ‖f‖²_2 ≤ C(∫_{ℝ∖E}|f|² + ∫_{ℝ∖Σ}|f̂|²) and f̂(λ) = ∫ f(x)e^{−2πiλx}dx.
-- Status: STILL OPEN in the corrected form (is the exponent π — the value for intervals — the worst case?). The literal π/2 conjecture is refuted by combining classical prolate-spheroidal asymptotics (Fuchs 1964, Slepian 1965) with the two-projection formula; this refutation is our own observation (not found in the literature) and is treated as project progress in targets/abn-constant (audit pending).
+- Status: STILL OPEN in the corrected form (is the exponent π — the value for intervals — the worst case?). The literal π/2 conjecture is refuted by combining classical prolate-spheroidal asymptotics (Fuchs 1964, Slepian 1965) with the two-projection formula; this refutation is our own observation (not found in the literature) and is project progress in targets/abn-constant (verified; paper final: paper/abn-constant).
 - Evidence:
   - For two orthogonal projections P_E and P_Σ, the best constant is C = 1/(1 − ‖P_ΣP_E‖) = 1/(1 − √λ_0), where λ_0 is the top eigenvalue of the time–frequency limiting operator (standard two-projection fact).
   - For E = [−a, a] and Σ = [−b, b], λ_0 = λ_0(c) with c = 2πab = (π/2)|E||Σ|, and 1 − λ_0(c) ~ 4√π c^{1/2}e^{−2c}. Sources: W. H. J. Fuchs, J. Math. Anal. Appl. 9 (1964) 317–330, DOI 10.1016/0022-247X(64)90017-4; D. Slepian, J. Math. and Phys. 44 (1965) 99–140, DOI 10.1002/sapm196544199; non-asymptotic bounds in A. Bonami, P. Jaming and A. Karoui, J. Math. Phys. 62 (2021) 033511, DOI 10.1063/1.5140496.
@@ -3367,7 +3367,7 @@ Counts: STILL OPEN: 122, PARTIALLY SOLVED: 46, UNCLEAR: 40, SOLVED: 48 (total 25
 ### P089-Q2 / P107-Q2: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds?
 - Statement: is \(\inf_{0\le f\ne0}\|M_{\mathcal Q}f\|_p^p/\|f\|_p^p=p/(p-1)\)? Here \(\mathcal Q\) is the family of all intervals on \(\mathbb R\), or, in \(\mathbb R^n\), of all parallelepipeds with sides parallel to \(n\) fixed independent vectors (the strong maximal function after a linear change of variables).
 - How each formulation differs: P089-Q2 (2013 poster) asks it first for the real line and then "the same question in the case of parallelepipeds". P107-Q2 (IMRN 2017) asks it for parallelepipeds in \(\mathbb R^n\), with \(n=1\) as the special case. The mathematical content is identical.
-- Status: STILL OPEN in the literature for all n (our unpublished argument for n=1 is recorded as project progress, audit pending: targets/mini-observations O3; n ≥ 2 open).
+- Status: STILL OPEN in the literature for all n (this project settles it for every n — verified; paper final: paper/maximal-lower-bound; the n = 1 argument is also observation O3 of paper/mini-observations).
 - Evidence:
   - Lower bound \(p/(p-1)\): Lerner (J. Anal. Math. 112 (2010)) for \(n=1\); P107 Corollary 1 (Paata Ivanisvili–Jaye–Nazarov, IMRN 2017 no. 8, 2464–2479, arXiv:1602.05895, doi 10.1093/imrn/rnw106) for parallelepipeds.
   - No paper after 2016 addresses sharpness; the citing works and searches below found nothing.

@@ -180,7 +180,7 @@
 
 ### P005-Q1: Sharp exponent in the Amrein–Berthier–Nazarov inequality (π/2 conjecture)
 - Statement: Is C(E, Σ) ≤ A_δ e^{(π/2+δ)|E||Σ|} for all E, Σ ⊂ ℝ of finite measure? Here C(E, Σ) is the best constant in ‖f‖²_2 ≤ C(∫_{ℝ∖E}|f|² + ∫_{ℝ∖Σ}|f̂|²) and f̂(λ) = ∫ f(x)e^{−2πiλx}dx.
-- Status: STILL OPEN in the corrected form (is the exponent π — the value for intervals — the worst case?). The literal π/2 conjecture is refuted by combining classical prolate-spheroidal asymptotics (Fuchs 1964, Slepian 1965) with the two-projection formula; this refutation is our own observation (not found in the literature) and is treated as project progress in targets/abn-constant (audit pending).
+- Status: STILL OPEN in the corrected form (is the exponent π — the value for intervals — the worst case?). The literal π/2 conjecture is refuted by combining classical prolate-spheroidal asymptotics (Fuchs 1964, Slepian 1965) with the two-projection formula; this refutation is our own observation (not found in the literature) and is project progress in targets/abn-constant (verified; paper final: paper/abn-constant).
 - Evidence:
   - For two orthogonal projections P_E and P_Σ, the best constant is C = 1/(1 − ‖P_ΣP_E‖) = 1/(1 − √λ_0), where λ_0 is the top eigenvalue of the time–frequency limiting operator (standard two-projection fact).
   - For E = [−a, a] and Σ = [−b, b], λ_0 = λ_0(c) with c = 2πab = (π/2)|E||Σ|, and 1 − λ_0(c) ~ 4√π c^{1/2}e^{−2c}. Sources: W. H. J. Fuchs, J. Math. Anal. Appl. 9 (1964) 317–330, DOI 10.1016/0022-247X(64)90017-4; D. Slepian, J. Math. and Phys. 44 (1965) 99–140, DOI 10.1002/sapm196544199; non-asymptotic bounds in A. Bonami, P. Jaming and A. Karoui, J. Math. Phys. 62 (2021) 033511, DOI 10.1063/1.5140496.

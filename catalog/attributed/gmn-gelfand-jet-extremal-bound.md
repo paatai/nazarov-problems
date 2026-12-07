@@ -1,6 +1,6 @@
 # Sharp \(L^\infty\) bound for the extremal solution of the Gelfand-type turbulent-jet problem (left open by Gordon–Moroz–Nazarov) *(borderline)*
 
-**Status: SOLVED** (2026).
+**Status: UNCLEAR** (2026; a solution with a matching lower bound is claimed in an unrefereed preprint, see below).
 
 This is borderline because the citing paper describes a gap "left partially unresolved" in a paper Nazarov coauthored; no explicit "question" is quoted. Nazarov also advised the solving project.
 
@@ -8,7 +8,7 @@ This is borderline because the citing paper describes a gap "left partially unre
 P. V. Gordon, V. Moroz, F. Nazarov, *Gelfand-type problem for turbulent jets*, J. Differential Equations 269 (2020), 5959–5996. Theorem 1.2/1.3 gives the upper bound on \(u^*_\alpha(0)\) only under additional assumptions on \(f\).
 
 ## Citing work (verbatim)
-A. Czemerinski, A. Mikheyenko, N. Tannas et al., *Gelfand-type problem for turbulent jets: sharp \(L^\infty\) bound on extremal solutions*, arXiv:2607.22306 (2026; Kent State REU).
+A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, *Gelfand-type problem for turbulent jets: sharp \(L^\infty\) bound on extremal solutions*, arXiv:2607.22306 (2026; Kent State REU).
 - Abstract:
   > "Our main result closes the gap in [GMN], where the question of finding an explicit sharp bound for the \(L^{\infty}\) norm of the extremal solution in the asymptotic limit of strong flows was left partially unresolved. Namely, we obtain the matching upper and lower bounds under no additional assumptions on the nonlinear reaction rate."
 - Introduction:

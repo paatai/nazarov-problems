@@ -1,6 +1,6 @@
 # Blind reconstruction B (level 1) — target rough-burgers (N170)
 
-**Status: IN PROGRESS — §§0–3 (preliminaries, B1, B2) written; B3, B4, numerics pending.**
+**Status: IN PROGRESS — all proofs written (§§0–5); numerical sanity checks (§6) and a final re-read pending.**
 
 Sources used: `targets/ROLES.md`, `targets/rough-burgers/blind_statements_B.md`, `NOTE.md` §§1–5 only (lines 1–89),
 KNS source (`data/src/P046/main.tex` §5), companion paper `paper/burgers-continuity/main.tex` (Lemmas 2.2, 2.6, 3.5, 4.1, 4.4,
@@ -12,9 +12,9 @@ agent's work on this target. Level: 1 (statements only).
 | B1 | VALID (complete proof §2; uniqueness even holds for $\theta=1$, Remark 2.2) |
 | B2(a) | VALID (§3.1) |
 | B2(b) | VALID, with a wording remark (§3.2) |
-| B2(c) | (pending) |
-| B3 | (pending) |
-| B4 | (pending) |
+| B2(c) | VALID for the norm statement ($\|\mathcal K\|=1$ exactly, not attained). The parenthetical is overstated: $\theta=1$ is reachable with this operator (§3.3) |
+| B3 | VALID (complete proof §4: Oleinik-type duality with a mollified one-sided-Lipschitz adjoint) |
+| B4 | VALID for $\mathcal W^b_p(T)$, all $p\in(1,\infty)$. The clause "(and in $\mathcal W^\infty(T)$)" is INCONCLUSIVE as stated: it needs $v\in C([0,T];L^1)$, which is not part of $\mathcal W^\infty(T)$ (§5) |
 
 ---
 
@@ -217,4 +217,163 @@ to $u_0$, so $M_0\le\liminf\operatorname{ess\,sup}S(t_n)u_0$, $m_0\ge\limsup\ope
 class would equal $S(\cdot)u_0$ by step 2. So the correct reading is "every such $v$ equals $S(\cdot)u_0$". By Remark 2.2 the statement extends to
 $\delta_0\le2$, $\delta\le4-\delta_0$.
 
-### 3.3 B2(c) — (pending)
+### 3.3 B2(c) — VALID as a statement about the operator norm; the parenthetical is overstated at $\theta=1$
+
+*Definition of the operator.* For $f\in L^2(\mathbb T\times(0,T))$ let
+$\widehat{\mathcal Kf}(k,t):=i\kappa_k\int_0^te^{-\lambda_k(t-s)}\hat f(k,s)\,ds$. For $f\in L^2(0,T;H^1)$ the Bochner integral
+$\int_0^t\partial_xe^{-(t-s)\Lambda}f(s)\,ds$ converges in $L^2(\mathbb T)$ ($\|\partial_xe^{-r\Lambda}g\|_2\le\|g_x\|_2$) and has these coefficients; for
+general $f\in L^2$ it need not converge absolutely, since $\|\partial_xe^{-r\Lambda}\|_{L^2\to L^2}=\sup_k\lambda_ke^{-\lambda_kr}\approx(er)^{-1}$ is not
+integrable at $r=0$. So the map in B2(c) is understood as $\mathcal K$, its unique bounded extension (or mode-wise). $\mathcal K$ maps real functions to
+real functions, so its norms on real and complex $L^2$ agree.
+
+**Proposition.** $\|\mathcal Kf\|^2\le\sum_{k\ne0}(1-e^{-\lambda_kT})^2\|\hat f(k,\cdot)\|_{L^2(0,T)}^2$; hence $\|\mathcal Kf\|<\|f\|$ for $f\ne0$, and
+$\|\mathcal K\|_{L^2\to L^2}=1$ exactly (not attained), for every $T\in(0,\infty)$.
+
+*Proof.* By Parseval, $\|\mathcal Kf\|^2=\sum_k\|V_k\hat f(k,\cdot)\|^2_{L^2(0,T)}$ with $V_kg(t)=i\kappa_k\int_0^te^{-\lambda_k(t-s)}g(s)ds$; $V_0=0$ and, by Young,
+$\|V_k\|\le\|\lambda_ke^{-\lambda_k\cdot}\|_{L^1(0,T)}=1-e^{-\lambda_kT}$. Lower bound: for $f_n=\cos2\pi nx$ one computes
+$\widehat{\mathcal Kf_n}(\pm n,t)=\pm\frac i2(1-e^{-\lambda_nt})$, i.e. $\mathcal Kf_n=-(1-e^{-\lambda_nt})\sin2\pi nx$, and
+$\|\mathcal Kf_n\|^2/\|f_n\|^2=T^{-1}\int_0^T(1-e^{-\lambda_nt})^2dt\ge1-\frac2{\lambda_nT}\to1$. ∎
+
+The operator relevant to B1 with drift is $U_C\mathcal KU_C^{-1}$ (Remark 2.1), unitarily equivalent to $\mathcal K$, so it has the same norm.
+
+*Assessment of the parenthetical ("so $\theta<1$ cannot be relaxed by an argument based on this operator alone").*
+1. Correct: a contraction argument that uses only $\|\mathcal K\|\le1$ needs $\theta<1$.
+2. Overstated at the endpoint: the same operator gives $\theta=1$, because the norm is not attained and the mode-wise bounds are strict
+   (Remark 2.2, proved). So "$\theta<1$" *can* be relaxed to "$\theta\le1$" by an argument based on $\mathcal K$ alone.
+3. For $\theta>1$: nonuniqueness for the linear problem "$w=-\mathcal K(bw)$, $|b|\le\theta$, $w\ne0$" is *equivalent* to the existence of
+   $f\ne0$ in $L^2(\mathbb T\times(0,T))$ with $|f|\le\theta|\mathcal Kf|$ a.e. (given $f$, put $w=-\mathcal Kf$, $b=f/w$ on $\{w\ne0\}$, $b=0$ elsewhere;
+   given $w,b$, put $f=bw$). Whether such $f$ exist for $\theta$ slightly above $1$ is a pointwise question that the norm does not decide; I did not
+   settle it. So for $\theta>1$ the parenthetical is a heuristic, neither proved nor refuted here.
+
+Verdict: the mathematical content of B2(c) (exact norm $1$) is VALID; the inference in parentheses should read "cannot be relaxed beyond
+$\theta\le1$ by a norm argument".
+
+---
+
+## 4. B3 — VALID
+
+**Claim B3.** $1<p<\infty$, $u_0\in L^p$, $T>0$, $v\in C([0,T];L^1)\cap L^2_{loc}(\mathbb T\times[0,T))$ a distributional solution with datum $u_0$
+satisfying (O). Then $v(t)=S(t)u_0$ for all $t\in[0,T]$; in particular $S(\cdot)u_0$ is the unique distributional solution in $C([0,T];L^1)$
+with $v(x+h,t)-v(x,t)\le h/t$.
+
+The idea is Oleinik's duality (Holmgren) argument for Burgers. On $[\epsilon,\tau]$ both $v$ and $u:=S(\cdot)u_0$ are bounded and
+one-sided Lipschitz, so $a=\frac12(u+v)$ satisfies $\partial_xa\le K$. One solves the backward adjoint problem
+$\varphi_t+a_n\varphi_x-\Lambda\varphi=0$ with a mollified coefficient $a_n$. The one-sided bound survives mollification and gives a Lipschitz bound on
+$\varphi_n$ that is uniform in $n$. With that bound the commutator $\iint w(a-a_n)\partial_x\varphi_n$ tends to $0$, and the maximum principle for
+$\varphi_n$ gives $\|w(\tau)\|_1\le\|w(\epsilon)\|_1$ with constant $1$.
+
+**Lemma 4.1 (adjoint problem under a one-sided Lipschitz bound).** Let $S>0$, $K\ge0$, $b\in C^\infty(\mathbb T\times[0,S])$ (all derivatives
+continuous on the closed strip) with $\partial_xb\le K$, and $\psi\in C^\infty(\mathbb T)$. There is $\phi\in\bigcap_mC^1([0,S];H^m(\mathbb T))$ with
+$$\phi_s+\Lambda\phi=b\,\phi_x\ \text{ on }\mathbb T\times[0,S],\qquad\phi(\cdot,0)=\psi ;$$
+$\phi$, $\phi_s$ and all their $x$-derivatives are continuous on $\mathbb T\times[0,S]$, and
+(a) $\min\psi\le\phi\le\max\psi$; (b) $\|\phi_x(\cdot,s)\|_\infty\le e^{Ks}\|\psi'\|_\infty$ for $0\le s\le S$.
+
+*Proof.* Existence (Galerkin; standard linear theory written out). Let $\|f\|_{H^m}^2=\sum_{j\le m}\|\partial_x^jf\|_2^2$ and let $P_N$ be the
+$L^2$-projection onto $\mathrm{span}\{e_k:|k|\le N\}$; it maps real functions to real functions, commutes with $\partial_x$ and $\Lambda$, and
+$\|P_N\|_{H^m\to H^m}\le1$. The linear ODE $\phi^N_s=-\Lambda\phi^N+P_N(b\phi^N_x)$, $\phi^N(0)=P_N\psi$, in the finite-dimensional space $P_NL^2$
+has a coefficient continuous in $s$, hence a unique $C^1$ solution on $[0,S]$. For $j\ge0$, since $\langle\Lambda f,f\rangle\ge0$ and $P_N$ is
+self-adjoint with $P_N\partial_x^j\phi^N=\partial_x^j\phi^N$,
+$$\tfrac12\tfrac d{ds}\|\partial_x^j\phi^N\|_2^2\le\langle\partial_x^j(b\phi^N_x),\partial_x^j\phi^N\rangle
+=-\tfrac12\langle\partial_xb,(\partial_x^j\phi^N)^2\rangle+\sum_{i=1}^j\tbinom ji\langle\partial_x^ib\,\partial_x^{j+1-i}\phi^N,\partial_x^j\phi^N\rangle
+\le C_j\|\phi^N\|_{H^j}^2,$$
+with $C_j$ depending on $\max_{i\le j}\|\partial_x^ib\|_\infty$. Summing over $j\le m$: $\|\phi^N(s)\|_{H^m}\le e^{C'_ms}\|\psi\|_{H^m}$ for all $m$,
+uniformly in $N$, and then $\|\phi^N_s(s)\|_{H^m}\le C''_m$. By Arzelà–Ascoli (equicontinuity in $H^m$, pointwise boundedness in $H^{m+1}$,
+Rellich) and a diagonal argument, a subsequence converges in $C([0,S];H^m)$ for every $m$ to some $\phi$. In
+$\phi^N(s)=P_N\psi+\int_0^s[-\Lambda\phi^N+P_N(b\phi^N_x)]d\sigma$ we have
+$\|P_N(b\phi^N_x)-b\phi_x\|_{H^m}\le\|b(\phi^N_x-\phi_x)\|_{H^m}+\|(P_N-I)(b\phi_x)\|_{H^m}\to0$ uniformly in $s$ (the set $\{b\phi_x(s)\}$ is compact
+in $H^m$, and $P_N\to I$ strongly with norms $\le1$). Hence $\phi(s)=\psi+\int_0^s[-\Lambda\phi+b\phi_x]d\sigma$ with integrand in $C([0,S];H^m)$ for
+all $m$, so $\phi\in C^1([0,S];H^m)$ and $\phi_s=-\Lambda\phi+b\phi_x$. Since $H^{j+1}(\mathbb T)\subset C^j(\mathbb T)$, the pointwise statements follow.
+
+(a) $M(s):=\max_x\phi(\cdot,s)$ is Lipschitz ($\phi_s$ is bounded). At a.e. $s\in(0,S)$, $M$ is differentiable; pick $x_s$ with
+$\phi(x_s,s)=M(s)$. Then $s'\mapsto M(s')-\phi(x_s,s')\ge0$ vanishes at $s'=s$, so $M'(s)=\phi_s(x_s,s)=-\Lambda\phi(x_s,s)+b\,\phi_x(x_s,s)=-\Lambda\phi(x_s,s)\le0$
+(by C2.2, since $\phi_x(x_s,s)=0$). So $M$ is non-increasing. The same argument applied to $-\phi$, which solves the same equation, gives the
+lower bound.
+
+(b) $q:=\phi_x\in C^1([0,S];H^m)$ for all $m$ and $q_s+\Lambda q=bq_x+(\partial_xb)q$ pointwise. Let $Q(s)=\max_xq(\cdot,s)$; $Q\ge0$ because
+$\int q\,dx=0$, and $Q$ is Lipschitz. At a.e. $s$, as in (a), $Q'(s)=q_s(x_s,s)=-\Lambda q(x_s,s)+(\partial_xb)(x_s,s)\,Q(s)\le KQ(s)$, using
+$\Lambda q(x_s,s)\ge0$, $q_x(x_s,s)=0$, $Q(s)\ge0$ and $\partial_xb\le K$. So $(e^{-Ks}Q)'\le0$ a.e. and $Q(s)\le e^{Ks}Q(0)$. Similarly
+$\underline q(s):=\min_xq(\cdot,s)\le0$ satisfies $\underline q'\ge(\partial_xb)\underline q\ge K\underline q$ a.e. (because $\underline q\le0$ and
+$\partial_xb\le K$), so $\underline q(s)\ge e^{Ks}\underline q(0)$. ∎
+
+Only the upper bound $\partial_xb\le K$ enters (a)–(b); $\|\partial_xb\|_\infty$ enters only the qualitative existence part.
+
+**Proof of B3.** Fix $0<\epsilon<\tau<T$; let $m=\int u_0$, $u(t)=S(t)u_0$, $\kappa=\kappa_\epsilon$.
+
+*Step 1 ($v$ on $[\epsilon,T]$).* By P4: $v(0)=u_0$, $\int v(t)=m$ for all $t$, and (Tr) holds. By (O), $v(t)\in\mathcal O_\kappa$ for a.e. $t\in(\epsilon,T)$
+(for a.e. $t$ the section $v(\cdot,t)$ equals $v(t)$ a.e.). This set of times is dense in $[\epsilon,T]$ and $t\mapsto v(t)\in L^1$ is continuous,
+so P5(a) gives $v(t)\in\mathcal O_\kappa$ for every $t\in[\epsilon,T]$, and P5(b) gives $\|v(t)\|_\infty\le|m|+\kappa$. Hence $|v|\le|m|+\kappa$ a.e. on
+$\mathbb T\times(\epsilon,T)$.
+
+*Step 2 ($u$ on $[\epsilon,\tau]$).* By (S3), $u$ is a smooth classical solution on $\mathbb T\times[\epsilon,\tau]$; by P6(b),
+$u(t)\in\mathcal O_{1/t}\subset\mathcal O_{1/\epsilon}$ and $|u|\le|m|+1/\epsilon$ there. For $\varphi\in C^{1,2}(\mathbb T\times[\epsilon,\tau])$, $t\mapsto\int u(t)\varphi(t)$
+is $C^1$ with derivative $\int(u_t\varphi+u\varphi_t)=\int(\frac12u^2\varphi_x-u\Lambda\varphi+u\varphi_t)$ (integration by parts in $x$;
+$\int\Lambda u\,\varphi=\int u\Lambda\varphi$ by Parseval). Integrating from $\epsilon$ to $\tau$ gives (Tr) for $u$ on $[\epsilon,\tau]$. Also
+$u\in C([0,\infty);L^1)$ with $u(0)=u_0$ (C4.2(a)).
+
+*Step 3 (the coefficient and its mollification).* Let $a=\frac12(u+v)$, $K=\frac12(\kappa+1/\epsilon)$, $A=|m|+K$. By P5(a),
+$a(t):=\frac12(u(t)+v(t))\in\mathcal O_K$ for every $t\in[\epsilon,\tau]$, and $|a|\le A$. Let $\bar a=a$ on $\mathbb T\times(\epsilon,\tau)$,
+$\bar a(x,t)=a(\epsilon)(x)$ for $t\le\epsilon$ and $\bar a(x,t)=a(\tau)(x)$ for $t\ge\tau$; $\bar a$ is measurable, $|\bar a|\le A$, and
+$\bar a(\cdot,t)\in\mathcal O_K$ for a.e. $t\in\mathbb R$. Let $a_n=\rho_n*\bar a$ with a space–time mollifier $\rho_n\ge0$, $\int\rho_n=1$. Then
+$a_n\in C^\infty(\mathbb T\times\mathbb R)$ with bounded derivatives, $|a_n|\le A$,
+$a_n(x+h,t)-a_n(x,t)=\iint\rho_n(y,s)\,[\bar a(x+h-y,t-s)-\bar a(x-y,t-s)]\,dy\,ds\le Kh$ for $h>0$, i.e. $\partial_xa_n\le K$, and $a_n\to a$ in
+$L^1(\mathbb T\times(\epsilon,\tau))$.
+
+*Step 4 (adjoint).* Fix $\psi\in C^\infty(\mathbb T)$. Apply Lemma 4.1 with $S=\tau-\epsilon$, $b(x,s)=a_n(x,\tau-s)$ (so $\partial_xb\le K$), and put
+$\varphi_n(x,t)=\phi(x,\tau-t)$. Then $\varphi_n\in C^{1,2}(\mathbb T\times[\epsilon,\tau])$,
+$\partial_t\varphi_n+a_n\partial_x\varphi_n-\Lambda\varphi_n=0$, $\varphi_n(\tau)=\psi$, $|\varphi_n|\le\|\psi\|_\infty$ and
+$\|\partial_x\varphi_n\|_\infty\le L:=e^{K(\tau-\epsilon)}\|\psi'\|_\infty$, independent of $n$.
+
+*Step 5 (duality).* Let $w=v-u$. Subtract (Tr) for $u$ (Step 2) from (Tr) for $v$ (P4), both with the test function $\varphi_n$ on
+$[\epsilon,\tau]$, and use $\frac12v^2-\frac12u^2=aw$:
+$$\int w(\tau)\psi-\int w(\epsilon)\varphi_n(\epsilon)=\int_\epsilon^\tau\!\!\int w\,(\partial_t\varphi_n+a\,\partial_x\varphi_n-\Lambda\varphi_n)
+=\int_\epsilon^\tau\!\!\int w\,(a-a_n)\,\partial_x\varphi_n .$$
+Hence $|\int w(\tau)\psi|\le\|w(\epsilon)\|_1\|\psi\|_\infty+(2|m|+\kappa+1/\epsilon)\,L\,\|a-a_n\|_{L^1(\mathbb T\times(\epsilon,\tau))}$. Letting $n\to\infty$:
+$|\int w(\tau)\psi|\le\|w(\epsilon)\|_1\|\psi\|_\infty$ for every $\psi\in C^\infty(\mathbb T)$. Taking $\psi_j=\rho_j*\operatorname{sgn}w(\tau)$ ($|\psi_j|\le1$,
+$\psi_j\to\operatorname{sgn}w(\tau)$ a.e. along a subsequence) and using dominated convergence:
+$$\|v(\tau)-S(\tau)u_0\|_1\le\|v(\epsilon)-S(\epsilon)u_0\|_1\qquad(0<\epsilon<\tau<T).$$
+
+*Step 6 ($\epsilon\to0$).* $\|v(\epsilon)-S(\epsilon)u_0\|_1\le\|v(\epsilon)-u_0\|_1+\|u_0-S(\epsilon)u_0\|_1\to0$, since $v(0)=u_0$ (P4.1),
+$v\in C([0,T];L^1)$ and $S(\cdot)u_0\in C([0,\infty);L^1)$. So $v(\tau)=S(\tau)u_0$ for $\tau\in(0,T)$; at $\tau=0$ both equal $u_0$, and at $\tau=T$
+equality follows by continuity. ∎
+
+*Step 7 (the "in particular").* By P6(d), $S(\cdot)u_0\in L^2_{loc}(\mathbb T\times[0,\infty))$ is a distributional solution with datum $u_0$. It lies
+in $C([0,T];L^1)$ (C4.2(a)) and satisfies the Oleinik bound (C4.4(ii)), which is (O) with $\kappa_\epsilon=1/\epsilon$. Conversely, every
+distributional solution in $C([0,T];L^1)$ with the Oleinik bound (for a.e. $t$) satisfies the hypotheses of B3 with $\kappa_\epsilon=1/\epsilon$
+(Definition D includes $L^2_{loc}$), so it equals $S(\cdot)u_0$. ∎
+
+**Remarks 4.2.**
+1. *Where each hypothesis enters.* $C([0,T];L^1)$: the traces (P4: $v(0)=u_0$, (Tr) at $t=\epsilon,\tau$) and the limit $\epsilon\to0$.
+   $L^2_{loc}$: only so that Definition D makes sense near $t=0$ (P4.1). (O): only through $\partial_xa_n\le K$ in Lemma 4.1(b). $p>1$: only
+   through (S3) and in Step 7. The constant $1$ in $\|w(\tau)\|_1\le\|w(\epsilon)\|_1$ does not depend on $\kappa_\epsilon$, so $\kappa_\epsilon$ may blow up
+   arbitrarily fast as $\epsilon\to0$.
+2. *The main statement also holds for $u_0\in L^1$.* By P6(b), $S(t')u_0\in\mathcal O_{1/t'}\subset L^\infty$, so by the semigroup property and (S3)
+   applied to $S(t')u_0$, $S(\cdot)u_0$ is smooth on $\mathbb T\times[t_1,t_2]$ for $0<t_1<t_2$, and Steps 1–6 go through unchanged. (Step 7 needs
+   $p>1$.)
+3. *Why (O) is needed in this argument.* For a merely bounded $a$, $\partial_xa_n$ is not bounded above uniformly in $n$. The backward adjoint
+   then has converging characteristics where $a$ jumps up, $\|\partial_x\varphi_n\|_\infty$ is not bounded uniformly in $n$, and the commutator
+   $\iint w(a-a_n)\partial_x\varphi_n$ need not vanish. This is exactly the gap between B3 and Lemma M in B4 (see §6 for a numerical illustration).
+
+---
+
+## 5. B4 — VALID for $\mathcal W^b_p(T)$; the clause "(and in $\mathcal W^\infty(T)$)" has a gap (INCONCLUSIVE as stated)
+
+**Proof for $\mathcal W^b_p(T)$, $1<p<\infty$.** Let $v\in\mathcal W^b_p(T)$ with datum $u_0\in L^p$, i.e. a distributional solution with
+$v\in C([0,T];L^p)\cap L^2(\mathbb T\times(0,T))\cap L^\infty_{loc}((0,T];L^\infty)$. Fix $\epsilon\in(0,T)$. Then
+$v\in C([\epsilon,T];L^1)\cap L^\infty(\mathbb T\times(\epsilon,T))$, and by P4.4 $v$ is a distributional solution on $[\epsilon,T)$ with datum $v(\epsilon)$.
+Lemma M with $t_1=\epsilon$, $t_2=T$ gives $v(t)=S(t-\epsilon)v(\epsilon)$ for $t\in[\epsilon,T]$. For $0<\epsilon<t\le T$, the semigroup property and (S1)
+give
+$$\|v(t)-S(t)u_0\|_1=\|S(t-\epsilon)v(\epsilon)-S(t-\epsilon)S(\epsilon)u_0\|_1\le\|v(\epsilon)-S(\epsilon)u_0\|_1\le\|v(\epsilon)-u_0\|_1+\|u_0-S(\epsilon)u_0\|_1\xrightarrow[\epsilon\to0]{}0,$$
+using $v(0)=u_0$ (P4.1) and the $L^1$-continuity of $v$ and of $S(\cdot)u_0$ at $t=0$. So every element of $\mathcal W^b_p(T)$ with datum $u_0$ equals
+$S(\cdot)u_0$. ∎ (Moreover $S(\cdot)u_0\in\mathcal W^b_p(T)$, by (S4) with Galilean invariance, P6(b) and P6(d), so the class is exactly
+$\{S(\cdot)u_0\}$; this is not needed for uniqueness.)
+
+**The clause for $\mathcal W^\infty(T)$.** In NOTE §2, $\mathcal W^\infty(T)$ = distributional solutions in $L^\infty(\mathbb T\times(0,T))$, with *no* time
+continuity. The argument above needs (i) $v\in C([\epsilon,T];L^1)$, to invoke Lemma M, and (ii) $v(\epsilon)\to u_0$ in $L^1$. For
+$v\in\mathcal W^\infty(T)$, Lemma P1 applied to each Fourier coefficient (with $F=\widehat{\frac12v^2}(k,\cdot)$) only gives a representative with
+$t\mapsto\hat v(k,t)$ AC for every $k$, i.e. $v\in C_w([0,T];L^2)$ with $v(0)=u_0$ weakly. Strong continuity does not follow from Definition D
+alone; it would follow from an energy equality or from entropy inequalities, which distributional solutions need not satisfy. I could neither
+prove strong continuity for bounded distributional solutions nor apply Lemma M without it.
+- On $\mathcal W^\infty(T)\cap C([0,T];L^1)$ the implication holds: this class lies in $\mathcal W^b_p(T)$ for every $p$, because
+  $\|f\|_p^p\le\|f\|_\infty^{p-1}\|f\|_1$ gives $C([0,T];L^p)$.
+- Smallest missing lemma for the clause as stated: *every bounded distributional solution of (B) on $[0,T)$ with datum $u_0$ has a
+  representative in $C([0,T];L^1)$*, or alternatively a version of Lemma M for weakly continuous bounded $v$.
