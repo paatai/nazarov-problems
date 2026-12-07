@@ -1,4 +1,4 @@
-**Status: COMPLETE (final; saved 2026-12-07 17:26 UTC by the system clock). Verdict: PASS WITH MINOR REVISIONS — 4 required text changes (R1–R4), no mathematical error in any result.**
+**Status: COMPLETE (saved 2026-12-07 17:26 UTC by the system clock). Verdict: PASS WITH MINOR REVISIONS — 4 required text changes (R1–R4), no mathematical error in any result. Re-review round 1 (appended at the end, saved 17:33 UTC): all changes applied correctly; one remaining required change RR1 (undefined symbols in the sentence added at l. 121).**
 
 # Paper audit 2 — paper/convex-body-domination
 
@@ -276,3 +276,84 @@ into a source.
   the optimal exponent as "between 1 and 1 + 1/r + 1/s", but the lower bound 1 is proved only for r, s ∈ [1,2] (see R4). If R3(a)
   is adopted, the reference count becomes twelve.
 - **O8** (`code/check_constants.py`, docstring). "Theorems 1.7 and 1.8" should be "Theorems 1.6 and 1.7".
+
+## Re-review (round 1)
+
+Audited files: `main.tex` md5 7399bcb54493054971371d3d35ab56a2, `main.pdf` md5 02aa9a1c64d0e201aea9bad835a2ab74 (as in
+`REVISIONS.md`), against the pre-revision source `/tmp/cbdp_main_before_rev.tex` (md5 9911f92f…, the version audited above).
+`diff` shows exactly 12 changed source lines (51, 67, 107, 119–121, 157, 536, 556, 726, 748, 788); nothing else changed.
+
+### 1. My required and optional changes
+
+| Item | Where | Applied | Comment |
+|---|---|---|---|
+| R1 | l. 119 | yes, verbatim | "penultimate display" |
+| R2 | l. 556 (Remark 4.11) | yes, verbatim | the counterexample no longer applies; with the support condition the remark follows from §4 as written |
+| R3, option (b) | l. 121 | yes, verbatim | correct by Remark 4.12, but the new sentence uses the symbols 𝖲 and H before they are introduced (l. 143); see RR1 |
+| R4 | l. 788 | yes, in audit 1's wording (R2(a)) | "for r,s ∈ [1,2] a loss of order at least n is necessary …; for r > 2 or s > 2 we have no lower bound": correct, and it contains R4 |
+| O1 | abstract l. 51, l. 157 | yes (abstract and l. 157 in audit 1's equivalent wording) | "Hence, for such r,s, … (r,s) sparse forms is at least 1"; l. 157 "for r,s ∈ [1,2] with 1/r+1/s>1" |
+| O2 | l. 121 | yes | "in the affirmative for 1/r+1/s>1" |
+| O3 | l. 67, l. 107 | yes, verbatim | |
+| O4 | l. 726 | yes, verbatim | [Ler16, Theorem 3.1] is the right place (checked in the journal PDF) |
+| O5 | l. 748 | yes | placed directly after the display; the bound Σ‖T(f1_{3P})‖²_2 ≤ ‖T‖²‖f‖²_∞Σ|3P| ≤ 3^d‖T‖²‖f‖²_∞|R| is right and gives L²(R) convergence of the generation sums, since 1_P D_P = 1_P T(f1_{3P}) − Σ_j 1_{P_j}T(f1_{3P_j}) with the P_j in the next generation (l. 699) |
+| O6 | l. 120 | yes, verbatim | accurate: Hytönen's condition is for disjoint families not strictly inside an exceptional cube that cover all exceptional cubes; for dyadic cubes this is the same as "every exceptional cube lies in a cube of the family", which is how the paper uses "covers" (Remark 6.3) |
+| O7 | `STATUS.md` ll. 18, 50, 106 | yes | "penultimate display" twice; "between 1 (lower bound proved for r, s ∈ [1,2]) and 1 + 1/r + 1/s"; the reference count stays eleven (R3(b), 11 `\bibitem`s) |
+| O8 | `code/check_constants.py` l. 7 | yes | only that docstring line differs; rerun single-threaded, output identical to `code/check_constants.txt` |
+
+### 2. Audit 1's changes
+
+- **Audit 1 R1** (Remark 4.11 support condition) is the same change as my R2; applied once, correctly.
+- **Audit 1 R2** (scope r, s ∈ [1,2]): (a) l. 788, (b) l. 157 and (c) the abstract are applied verbatim and are correct.
+  "For r > 2 or s > 2 we have no lower bound" is accurate: for s > 2 the L^s bodies are larger, so neither the hypothesis nor
+  the conclusion transfers from s = 2.
+- **Audit 1 O7** (Remark 4.10, l. 536): "each bounded on L² with norm at most ½ (the operators T_K act on the mutually orthogonal
+  spaces spanned by the Haar functions of the children of K)". Correct: T_K swaps h_{K−} and h_{K+} and vanishes on the
+  orthogonal complement of their span; these two-dimensional spaces are mutually orthogonal for distinct K, so a sum of T_K
+  over any set of K has norm ≤ 1, and each parity part of ½𝖲 has norm ≤ ½. L² boundedness is part of NPTV's definition of a
+  (generalized) big Haar shift (`data/src/P114/main.tex` l. 1082), and the parity split matches NPTV's definition of
+  1-separated shifts (T_Q ≠ 0 only for Q ∈ ∪_j 𝒟_{k+2j}; l. 1110 there).
+- **Audit 1 O1** (= my O8): see above.
+- None of these changes introduces an error.
+
+### 3. The general real-form claim after R3(b)
+
+`\gamma^{r,s}_1` no longer occurs anywhere. The remaining uses of [LL, Theorem A] are:
+- the abstract, which describes Laukkarinen–Lorist's theorem in their own (complex) setting;
+- l. 121, now restricted to 𝖲 and H via Remark 4.12;
+- l. 157, the lower-bound side, transferred to complex implications by Remark 4.12;
+- §6.2(3), l. 788: "the known loss is at most of order n^{1+1/r+1/s} [LL]" for bilinear forms, which is LL's complex statement,
+  with the lower bound again transferred by Remark 4.12.
+
+No statement still relies on γ^{r,s}_n ≲ n^{1+1/r+1/s}γ^{r,s}_1 for general real forms. Remark 4.12 itself is unchanged and
+still says only what is needed ("This does not affect the comparison with Theorem 1.6").
+
+### 4. Build, PDF, metadata, writing rules
+
+- Three `pdflatex` passes on a copy in `/tmp/cbdp_audit2/build_r1/`: exit 0 each time. The third log has no warning, undefined
+  reference, or over/underfull box; 17 pages.
+- Committed `main.pdf` versus the fresh build: same size (471572 bytes), identical `pdftotext -layout` output. The only byte
+  differences are `/CreationDate`, `/ModDate` and `/ID`.
+- Metadata are unchanged: `\hypersetup` (l. 5) and `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (l. 46) are as
+  before. `pdfinfo` gives Author "Curated by Paata Ivanisvili", Creator and Producer empty, and no XMP. The author line
+  appears on the title page and in the 8 even-page running heads.
+- The last line before `\begin{thebibliography}` is still exactly the mandated acknowledgment sentence (l. 801, unchanged).
+  A name search of the revised source finds no other company, lab, product or agent name.
+- `STATUS.md` (not a paper file): line 21 still lists the pre-revision md5s (9911f…, 39a9…) in the "Paper" bullet, while the
+  Status section (l. 144) has the current ones (optional, for the curator).
+
+### Verdict (round 1): one remaining required change
+
+- **RR1** (§1.3, item 3, l. 121). The sentence added under R3(b), which I proposed, uses the symbols 𝖲 and H 22 lines before
+  they are defined (l. 143). Replace
+  "In our notation, for $T\in\{\Sib,H\}$ this gives $\gamma^{r,s}_n(T)\lesssim_{d,r,s}n^{1+1/r+1/s}$ (Remark~\ref{r:complex})."
+  by
+  "In our notation, for the sibling Haar shift $\Sib$ and the Hilbert transform $H$ of Theorem~\ref{t:intro-forms} below, this
+  gives $\gamma^{r,s}_n(T)\lesssim_{r,s}n^{1+1/r+1/s}$ for $T\in\{\Sib,H\}$ (Remark~\ref{r:complex})."
+  (The subscript d is dropped because both operators act on ℝ.)
+
+Everything else passes. Once RR1 is applied verbatim and the three-pass build is still clean, the paper may be marked final
+without another round of review from me. I applied RR1 verbatim to a scratch copy (`/tmp/cbdp_audit2/build_rr1/`): three
+passes exit 0, no warning or over/underfull box, still 17 pages, and the sentence renders as intended.
+
+Optional (not blocking): in `STATUS.md`, update the md5s in line 21. At l. 788, "we have no lower bound" could read "we have
+no lower bound growing with $n$".

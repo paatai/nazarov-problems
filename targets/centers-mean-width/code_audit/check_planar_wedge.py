@@ -152,24 +152,45 @@ def constants():
     def Finf(n):  # l = t
         I = [mp.mpf(1) / (j + n - 1) for j in range(3)]
         return I[2] / I[1] - I[1] / I[0]
+    def golden(f, lo, hi, it=120):
+        r = (mp.sqrt(5) - 1) / 2
+        a, b = mp.mpf(lo), mp.mpf(hi)
+        for _ in range(it):
+            c, d = b - r * (b - a), a + r * (b - a)
+            if f(c) > f(d):
+                b = d
+            else:
+                a = c
+        return (a + b) / 2
     print("Constants: D_d, gamma_d, M_d = D_d/gamma_d")
-    for n in [2, 3, 4, 10, 100]:
+    for n in [2, 3, 4, 10, 50, 100]:
         if n == 2:
             D = mp.mpf(1) / 6
         else:
-            bs = [mp.mpf(10) ** (x / 20.0) for x in range(-80, 81)]
-            vals = [F(b, n) for b in bs]
-            i = max(range(len(bs)), key=lambda j: vals[j])
-            bopt = mp.findroot(lambda b: mp.diff(lambda x: F(x, n), b), bs[i])
-            D = max(F(bopt, n), F(mp.mpf(0), n), Finf(n))
+            xs = [x / 20.0 for x in range(-80, 81)]
+            vals = [F(mp.mpf(10) ** x, n) for x in xs]
+            i = max(range(len(xs)), key=lambda j: vals[j])
+            xo = golden(lambda x: F(mp.mpf(10) ** x, n), xs[max(i - 1, 0)], xs[min(i + 1, len(xs) - 1)])
+            D = max(F(mp.mpf(10) ** xo, n), F(mp.mpf(0), n), Finf(n))
         g = mp.gamma(mp.mpf(n) / 2) / (mp.sqrt(mp.pi) * mp.gamma(mp.mpf(n + 1) / 2))
-        print("   d=%d: D=%s gamma=%s M=%s" % (n, mp.nstr(D, 12), mp.nstr(g, 12), mp.nstr(D / g, 10)))
+        print("   d=%d: D=%s gamma=%s M=%s M/sqrt(d)=%s" % (n, mp.nstr(D, 12), mp.nstr(g, 12), mp.nstr(D / g, 10),
+                                                       mp.nstr(D / g / mp.sqrt(n), 8)))
+    def Fexp(lam):
+        I = [mp.quad(lambda t: t ** j * mp.exp(lam * t), [0, 1]) for j in range(3)]
+        return I[2] / I[1] - I[1] / I[0]
+    lam = golden(Fexp, -10, 5)
+    print("   D_inf = %s at lambda* = %s; D_inf*sqrt(pi/2) = %s"
+          % (mp.nstr(Fexp(lam), 12), mp.nstr(lam, 8), mp.nstr(Fexp(lam) * mp.sqrt(mp.pi / 2), 10)))
     print("   D_3 exact 1-sqrt(2/3) = %s; M_3 = 2-(2/3)sqrt6 = %s; pi/12 = %s"
           % (mp.nstr(1 - mp.sqrt(mp.mpf(2) / 3), 15), mp.nstr(2 - 2 * mp.sqrt(6) / 3, 12), mp.nstr(mp.pi / 12, 10)))
 
 
 if __name__ == "__main__":
-    planar_tests()
-    minkowski_area_test()
-    wedge_tests()
-    constants()
+    import sys
+    if "constants" in sys.argv:
+        constants()
+    else:
+        planar_tests()
+        minkowski_area_test()
+        wedge_tests()
+        constants()

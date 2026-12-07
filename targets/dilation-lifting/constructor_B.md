@@ -268,6 +268,51 @@ log-concave. A combined lemma needs a different remainder bound (this is the gap
 the hypothesis says exactly that the pushed exponential components stay log-concave. Lemma M′ used e^{−sV} instead, which keeps
 log-concavity for free but does not transfer the tails exactly.
 
+### 5.3 Level splitting: an explicit one-parameter (Mix⁺) certificate
+
+Every κ-concave probability on R with κ = −1/m has a density p = V^{−(m+1)} on its support interval K = (α,β) with V convex
+(Borell's criterion [BN Lemma 3.1], κ_1 = κ/(1−κ) = −1/(m+1)). Let x_m be a minimum point of V (a mode of p). If b ≤ x_m, p is
+nondecreasing on J and Fact 1.2 gives (BG_κ); so let b > x_m.
+
+**Proposition 5.3 [proved].** Let 0 ≤ c ≤ p(b) and K_c = {x ∈ K : p(x) > c} (an interval). Then
+
+  μ = λ_inc + λ_0 + ν_c,  λ_inc = min(p,c)·1_J,  λ_0 = min(p,c)·1_{[b,β)},  ν_c = (p − c)_+,
+
+where λ_inc has nondecreasing density on J and ν_c = V_c^{−(m+1)} on K_c with V_c = φ_c ∘ V convex,
+φ_c(v) = (v^{−(m+1)} − c)^{−1/(m+1)}. Hence ν_c = ∫ ρ_{c,s} W_c(ds) with log-concave ρ_{c,s} ∝ e^{−sV_c} on K_c and
+W_c(ds) = Γ(m+1)^{−1} s^m Z_c(s) ds, Z_c(s) = ∫_{K_c} e^{−sV_c}, and for every B′ ∈ 𝓑_b
+
+  1 − μ(B′) ≥ val(c) := (1−δ) λ_inc(J) + λ_0([b,β)) + ∫ ρ_{c,s}([b,β))^δ W_c(ds).
+
+For c = 0 this is the gamma mixture of Lemma M′. For c = p(b), ν_c lives in J and val(p(b)) = 1 − δμ(J) − (1−δ)∫_J (p − p(b))_+.
+
+Proof. On (α, x_m] p is nondecreasing, so min(p,c) is nondecreasing there and ≤ c; on [x_m, b) p ≥ p(b) ≥ c, so min(p,c) = c.
+φ_c′(v) = (1 − c v^{m+1})^{−(m+2)/(m+1)} is positive and increasing on (0, c^{−1/(m+1)}), so φ_c is convex and increasing there,
+and V_c = φ_c ∘ V is convex on K_c = {V < c^{−1/(m+1)}}; φ_c(V)^{−(m+1)} = V^{−(m+1)} − c. The mixture identity is
+v^{−(m+1)} = Γ(m+1)^{−1}∫_0^∞ s^m e^{−sv} ds (Z_c(s) < ∞ for s > 0: K_c is bounded if c > 0, and V grows at least linearly at
+an infinite end of K since ∫ V^{−(m+1)} < ∞). The bound is (2.1) for this certificate (Fact 1.1 for each ρ_{c,s}, Fact 1.2 for
+λ_inc, λ_0(J) = 0). For c = p(b): p ≤ p(b) on [b, β) (unimodality), so ν_c(J^c) = 0, every ρ_{c,s} has no mass on
+[b,β), λ_0([b,β)) = G(b) and λ_inc(J) = μ(J) − ν_c(J). ∎
+
+The level-c layer on the right of b goes to the neutral part; this is what removes the jump of Remark 5.2(e): ν_c is again
+κ-concave, so the gamma mixture applies to it.
+
+**Corollary 5.4 [proved].** If (1−δ) ∫_J (p − p(b))_+ dx ≤ 1 − δμ(J) − φ_κ(G(b)), then (BG_κ) holds at (b, δ). This covers
+Counterexample 2 of `audit_hostile.md` at δ = 0.01 (cap mass < 5·10^{−7}, margin +1.1e−4 [numerical, closed-form integrals]).
+
+**Conjecture H (sharpened smallest missing lemma).** κ = −1/m, μ κ-concave on R, b to the right of a mode, δ ∈ (0,1):
+max_{0 ≤ c ≤ p(b)} val(c) ≥ φ_κ(G(b)). With Fact 1.2 (b left of the mode) and §1 it would give (K_κ), n = 1, in (1D+).
+
+[numerical, `code_B/hybrid.py`, `scan_hybrid.py`, `laplace_mix.py`] Evidence. (i) c = 0 alone (Lemma M′) reaches the target on
+V = 1+|x|, on the near-model family of §6 (all eleven rows), and on three random piecewise-linear V (§6), and fails only near
+the hostile configurations (it reproduces the hostile values, e.g. 0.9988380 at Counterexample 2, δ = 0.01). (ii) Scan of
+360 configurations V = max(1 − εx, 1 + ax), m = 1, K = (−1000, hi), ε ∈ {1, 3}, a ∈ {0.003, 0.01, 0.03, 0.1, 0.3},
+b ∈ {0.003, 0.01, 0.03, 0.1, 0.3, 1}, δ ∈ {0.01, 0.05, 0.2}, hi ∈ {10, 1000}, c on a 9-point grid in [0, p(b)]: c = 0 fails in
+96 configurations, c = p(b) fails in 89, both fail in one (ε = 3, a = 0.03, b = 0.1, δ = 0.01, hi = 10: −5.4e−6 and −6.7e−6),
+and the best c reaches the target in all 360 (there +3.0e−5); the smallest relative margin (val − φ_κ)/(1 − φ_κ) is 0.11%
+(ε = 3, a = b = 0.003, δ = 0.2, hi = 1000). Values at c = 0 and c = p(b) were re-checked in 40-digit arithmetic (agreement to
+≈ 1e−11).
+
 ## 6. Numerics (evidence only)
 
 Method (`code_B/gaplp.py`, `colgen.py`, `run_cg.py`, `run_m3.py`). μ is replaced by its masses on 60–120 cells (geometric near
@@ -281,12 +326,12 @@ the other (finitely many columns, heuristic pricing), so it is neither an upper 
 | CE1: V = max(1,1−x) on (−1000,5), m = 1, b = 0 | 0.5 | 0.8334721 | 0.9091735 | 0.9076604 | 0.9094720 (+3.0e−4) | — |
 | CE1 with R = 10 | 0.01 | — | 0.9990020 | 0.9989460 | 0.9989812 (−2.1e−5) | — |
 | CE2 (hostile, truncated at −1000) | 0.01 | 0.8999991 | 0.9988901 | 0.9988380 | 0.9988778 (−1.2e−5) | 0.9990000 (+1.1e−4) |
-| V = 1+|x| on (−300,300), m = 1, b = 0.5 | 0.5 | 0.3327778 | 0.4993747 | — | — | 0.6231292 (+1.2e−1) |
-| same, b = 1 | 0.5 | 0.2491667 | 0.3989326 | — | — | 0.5241543 (+1.3e−1) |
-| same, b = 3 | 0.5 | 0.1237500 | 0.2202447 | — | — | 0.3201619 (+1.0e−1) |
-| same, b = 0.5 | 0.1 | 0.3327778 | 0.8329857 | — | — | 0.9116795 (+7.9e−2) |
-| same, b = 1 | 0.1 | 0.2491667 | 0.7684400 | — | — | 0.8730410 (+1.0e−1) |
-| same, b = 3 | 0.1 | 0.1237500 | 0.5854524 | — | — | 0.7545635 (+1.7e−1) |
+| V = 1+|x| on (−300,300), m = 1, b = 0.5 | 0.5 | 0.3327778 | 0.4993747 | 0.5652140 | — | 0.6231292 (+1.2e−1) |
+| same, b = 1 | 0.5 | 0.2491667 | 0.3989326 | 0.4706188 | — | 0.5241543 (+1.3e−1) |
+| same, b = 3 | 0.5 | 0.1237500 | 0.2202447 | 0.2814284 | — | 0.3201619 (+1.0e−1) |
+| same, b = 0.5 | 0.1 | 0.3327778 | 0.8329857 | 0.8884547 | — | 0.9116795 (+7.9e−2) |
+| same, b = 1 | 0.1 | 0.2491667 | 0.7684400 | 0.8479291 | — | 0.8730410 (+1.0e−1) |
+| same, b = 3 | 0.1 | 0.1237500 | 0.5854524 | 0.7169999 | — | 0.7545635 (+1.7e−1) |
 | κ = ½ model, density 1 − x/2 on (0,2), b = 1 | 0.5 | 0.25 | 0.5625 | — | G^δ = 0.5 (Prop. 3.2) | 0.5343144 (−2.8e−2; see the certified bound below) |
 
 (Margins vs target in parentheses.) Readings: [numerical] the hostile counterexamples to Lemma M′ are not obstructions for
@@ -315,26 +360,38 @@ the last cell before c.
 Stress test of Lemma Mix⁺(κ) near the model, κ = −1/m < 0 (`certify.py --case vee`): V(x) = max(1 − εx, 1 + x/m) on
 (−1000, 1000), i.e. the κ-model on the right of the mode 0 and a heavy left tail of mass ≈ 1/(εm); b > 0. As ε → ∞ this tends
 to the model, where (Mix⁺) is exactly tight (Prop. 3.1); Lemma T does not apply (Remark 5.2(d)), and the monotone part can only
-take min(p, p(b)). "conv." = cutting planes converged (min slack > −1e−7, so L ≈ U).
+take min(p, p(b)). "conv." = cutting planes converged (min slack > −1e−7, so L ≈ U). Last column: the gamma mixture of
+Lemma M′ (= c = 0 in Prop. 5.3), exact value in closed form (`laplace_mix.py`, 30 digits), margin vs target in parentheses.
 
-| m | ε | b | δ | target | L | U | L − target |
-|---|---|---|---|---|---|---|---|
-| 1 | 0.3 | 1 | 0.5 | 0.207043 | 0.449709 | — | +2.4e−1 |
-| 1 | 3 | 1 | 0.5 | 0.544992 | 0.594362 | 0.594962 | +4.9e−2 |
-| 1 | 10 | 1 | 0.5 | 0.624535 | 0.640416 | 0.641036 | +1.6e−2 |
-| 1 | 30 | 1 | 0.5 | 0.651721 | 0.657639 | conv. | +5.9e−3 |
-| 1 | 100 | 1 | 0.5 | 0.661804 | 0.664173 | conv. | +2.4e−3 |
-| 1 | 1000 | 1 | 0.5 | 0.665778 | 0.666166 | 0.666350 | +3.9e−4 |
-| 1 | 0.3 | 1 | 0.1 | 0.566257 | 0.842619 | — | +2.8e−1 |
-| 1 | 3 | 0.3 | 0.1 | 0.931607 | 0.947844 | — | +1.6e−2 |
-| 1 | 100 | 0.3 | 0.1 | 0.969612 | 0.970139 | conv. | +5.3e−4 |
-| 1 | 30 | 3 | 0.02 | 0.940806 | 0.943542 | conv. | +2.7e−3 |
-| 1 | 100 | 1 | 0.01 | 0.989883 | 0.990010 | conv. | +1.3e−4 |
-| 2 | 30 | 0.3 | 0.01 | 0.996817 | 0.996878 | conv. | +6.1e−5 |
+| m | ε | b | δ | target | L | U | L − target | gamma (c = 0) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0.3 | 1 | 0.5 | 0.207043 | 0.449709 | — | +2.4e−1 | 0.320206 (+1.1e−1) |
+| 1 | 3 | 1 | 0.5 | 0.544992 | 0.594362 | 0.594962 | +4.9e−2 | 0.577035 (+3.2e−2) |
+| 1 | 10 | 1 | 0.5 | 0.624535 | 0.640416 | 0.641036 | +1.6e−2 | 0.635310 (+1.1e−2) |
+| 1 | 30 | 1 | 0.5 | 0.651721 | 0.657639 | conv. | +5.9e−3 | 0.655493 (+3.8e−3) |
+| 1 | 100 | 1 | 0.5 | 0.661804 | 0.664173 | conv. | +2.4e−3 | 0.663025 (+1.2e−3) |
+| 1 | 1000 | 1 | 0.5 | 0.665778 | 0.666166 | 0.666350 | +3.9e−4 | 0.666000 (+2.2e−4) |
+| 1 | 0.3 | 1 | 0.1 | 0.566257 | 0.842619 | — | +2.8e−1 | — |
+| 1 | 3 | 0.3 | 0.1 | 0.931607 | 0.947844 | — | +1.6e−2 | 0.943301 (+1.2e−2) |
+| 1 | 100 | 0.3 | 0.1 | 0.969612 | 0.970139 | conv. | +5.3e−4 | 0.969878 (+2.7e−4) |
+| 1 | 30 | 3 | 0.02 | 0.940806 | 0.943542 | conv. | +2.7e−3 | 0.942722 (+1.9e−3) |
+| 1 | 100 | 1 | 0.01 | 0.989883 | 0.990010 | conv. | +1.3e−4 | 0.989991 (+1.1e−4) |
+| 2 | 30 | 0.3 | 0.01 | 0.996817 | 0.996878 | conv. | +6.1e−5 | 0.996842 (+2.5e−5) |
 
 [numerical] No failure of (Mix⁺) was found for κ < 0. Two early runs with few cutting-plane rounds showed L below the target
-(−5.8e−4 and −1.4e−3); both rose above the target once the cutting planes converged (last two rows). The margins shrink
-roughly like ε^{−0.8} as the configuration approaches the model, so the conjecture is tight there, as it must be.
+(−5.8e−4 and −1.4e−3); both rose above the target once the cutting planes converged (rows ε = 100, b = 0.3, δ = 0.1 and
+ε = 30, b = 3, δ = 0.02). The margins shrink roughly like ε^{−0.8} as the configuration approaches the model, so the
+conjecture is tight there, as it must be. On this family even the plain gamma mixture of Lemma M′ reaches the target.
+
+Three piecewise-linear V (κ = −1/m; `certify.py --case pl`, K = (−1000, 1000), all converged, so L ≈ U), with the gamma
+mixture's margins at δ = 0.5 / 0.1 / 0.01:
+
+| V | m | b | δ | target | L | U | gamma margins (δ = 0.5 / 0.1 / 0.01) |
+|---|---|---|---|---|---|---|---|
+| max(−1.5−3x, 1−x/2, 1+0.3x, −2.4+2x) | 1 | 1 | 0.5 | 0.488907 | 0.618311 | 0.618311 | +7.3e−2 / +6.2e−2 / +8.7e−3 |
+| same | 1 | 1 | 0.1 | 0.827078 | 0.912225 | 0.912225 | (as above) |
+| max(−0.8−x, 1−0.1x, 1+x/2, −6.5+3x) | 2 | 2 | 0.3 | 0.215470 | 0.400983 | 0.400983 | +6.2e−2 / +1.6e−1 / +3.5e−2 |
+| max(1−5x, 1+0.1x) | 1 | 5 | 0.2 | 0.902856 | 0.905123 | 0.905123 | +2.1e−3 / +1.1e−3 / +1.3e−4 |
 
 ## 7. Open, failed, next
 

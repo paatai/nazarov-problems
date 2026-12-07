@@ -157,4 +157,7 @@ Eleven items.
   Laukkarinen–Lorist bound only justified for S and H), R4 ("necessary loss n" only for r, s ∈ [1,2]); optional O1–O8.
 - 2026-12-07 09:27 PT: revision round 1 applied by the coordinator (all required changes; R3 by restricting to S and H; optional changes as listed in
   `REVISIONS.md`). Re-reviews by both auditors launched.
+- 2026-12-07 09:34 PT: re-review by paper audit 2 (round 1): all changes of both audits correct, nothing relies on the removed general real-form bound,
+  clean build, PDF matches source, STATUS notes fixed. One remaining required change RR1 (l. 121: 𝖲 and H used before their definition at l. 143;
+  replacement sentence given). To be applied together with audit 1's re-review outcome.
 
