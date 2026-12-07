@@ -108,7 +108,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N−1 < d ≤ N, examples for general N ≥ 2, d ≤ N−1. Hostile 1 (§1–§4 + literature): VALID WITH FIXES (F1, F2, P1–P3, E1, S VALID; two wording
   fixes applied; novelty: new as far as we can tell); hostile 2 (§5–§6): S′, R′, Lemma Q VALID, R VALID WITH FIXES (A = a; fixes applied) —
   so all 12 non-implications are hostile-VALID;
-  blind 1 (P2, P3, E1, S; level 1; bc-d1d085e8…): running (no file saved yet); blind 2 (S′, R, R′; level 1; bc-ff18801a…) timed out
+  blind 1 (P2, P3, E1, S; level 1; bc-d1d085e8…) also timed out without saving (02:53 PT) — resumed the same way; blind 2 (S′, R, R′; level 1; bc-ff18801a…) timed out
   without saving (02:52 PT) — resumed with instructions to write up its progress at once and finish within 90 minutes.
 - two-point-bellman (P120-Q4 / N209, is the two-point Bellman condition necessary for gradient inequalities on the cube?): constructor A claims answer NO
   (22:41 PT): explicit obstacles with the cube bound valid but no real two-point supersolution (Theorem A), including the source's own L¹-Poincaré obstacle
