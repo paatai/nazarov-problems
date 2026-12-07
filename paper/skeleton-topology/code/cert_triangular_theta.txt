@@ -1,0 +1,10 @@
+PASS (V2) |w| < 1 on |z| = 0.35 (worst certified margin 0.7612)
+PASS (V3) Re(w e^{i pi/3}) > 1 on |z-M| = 0.16 (worst certified margin 1.073)
+PASS (V4) bound for |L - 1/(z-c)| on |z-c| = 0.12 (worst certified margin -3.256)
+PASS (V4) 1/RC - MH = 5.0778 > |c| + RC = 1.6751  (MH <= 3.2555)
+PASS (V1) grad U != 0 on 10457 boxes covering closed(D) minus the disks (228 boxes inside disks skipped)
+ALL CHECKS PASSED
+
+real	0m6.252s
+user	0m2.072s
+sys	0m0.012s

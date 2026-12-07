@@ -1,0 +1,16 @@
+square: 1/(cosh pi+1) = [0.079415796590031662415691519263111428434013147674370740387599 +/- 5.47e-61]  tail bound = [0.015966967845927226436172392680205179494739604552932522463048 +/- 6.82e-61]
+PASS square: 1/(cosh pi + 1) - 4 sum_{n>=2} n c_n cosh(n pi) > 0
+PASS square: (n/(n+1)) e^{2pi} (1 - q^4) > 1 (n c_n decreasing)
+PASS square: w(e) <= 1 - pi < -1 (saddle at edge midpoint)
+hex: 1/(cosh(2b0)+1) - 4p cosh(2b0) = [0.18648565622223195765022844458823888682178848601103303334635 +/- 3.30e-60]  tail bound = [0.005885656019188289504162912519263136495516267382992807678610 +/- 6.44e-61]
+PASS hex: bracket lower bound > 0
+hex: sum n d_n <= [0.0043902479110153094622892272097624422115928368946421992502873 +/- 8.56e-62]
+PASS hex: kappa^2 (1 - 8 sum n d_n) > 2  (|w(e)| > 1)
+PASS wheel: (N/2)log N - (N+1)/2 > 0 at N=4
+PASS wheel: (N/2)log N - (N+1)/2 > 0 at N=5
+PASS wheel: (N/2)log N - (N+1)/2 > 0 at N=6
+ALL CHECKS PASSED
+
+real	0m0.168s
+user	0m0.041s
+sys	0m0.016s

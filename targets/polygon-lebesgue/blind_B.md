@@ -355,7 +355,8 @@ slopes $-1/\phi,\ 1+\sqrt2,\ -0.42416\ldots,\ \phi$; two lower and two upper sid
 | 1024 | 26.3336 | 18.4726 | 0.398 | −1.711 | −4.131 | −4.652 | −0.671 |
 
 **Leading coefficient of $\iint_Q|\widetilde{\mathcal D}_\lambda|$** (Lemma A; `fit_dtilde.py`, $\lambda=16,32,\dots,4096$, least squares
-$a\log^2\lambda+b\log\lambda+c$): $W_\phi$: $a=0.19567$; two-irrational-side triangle: $a=0.19532$; theory $6/\pi^3=0.19351$. The normalised
+$a\log^2\lambda+b\log\lambda+c$): $W_\phi$: $a=0.19567$; two-irrational-side triangle: $a=0.19532$; theory $6/\pi^3=0.19351$;
+quadrilateral ($s=4$, values of the table below, $\lambda=16,\dots,1024$): $a=0.25830$, theory $8/\pi^3=0.25801$. The normalised
 residual $(\iint|\widetilde{\mathcal D}_\lambda|-\frac6{\pi^3}\log^2\lambda)/\log\lambda$ decreases monotonically and flattens
 ($W_\phi$: $1.044\to0.912$; other triangle: $0.856\to0.778$), as expected for an $O(\log\lambda)$ error with a positive constant term.
 

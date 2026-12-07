@@ -35,7 +35,11 @@ unrefereed 2026 preprint). Numerics (n ≤ 8): worst ratios found at most 1.151 
   sup_I|P| ≤ (πn/2)‖P‖_{L²(I)} of Erdélyi, Sb. Math. 208 (2017) (arXiv:1602.02315), Theorem 2.3, resting on Denisov, Proc. AMS 144 (2016) —
   the Borwein–Erdélyi 2006 inequality for shift-invariant spaces is interior-only and does not suffice (with only Kós 2008 one gets log(2n)).
   Citation fix for Proposition E: cite Erdélyi 2017, Theorem 2.3 (and Denisov 2016).
-- Blind B, launched 17:41 PT (bc-33e6a9d8…, `blind_B.md`): B1 = Theorem M, B2 = P9, B3 = P10 (optional). Pending.
+- Blind B, launched 17:41 PT (bc-33e6a9d8…, `blind_B.md`): B1 = Theorem M, B2 = P9, B3 = P10 (optional). **Timed out at 20:41 PT without saving any
+  file** (no verdict).
+- Relaunched 20:42 PT at LEVEL 2 (statements of key lemmas given without proofs, as allowed after a failed level-1 attempt; incremental saving required):
+  blind B1 (bc-af6d946d…, `blind_B1.md`): Lemma W, Lemma RF, Theorem M (and m = 2); blind B2 (bc-b0477403…, `blind_B2.md`): (Nik), (Mar), period Parseval
+  (with the hostile audit's corrected c₄), P9. P10 not re-attempted (hostile audit reconstructed it, §2.16). Pending.
 
 ## Verdict, part 1 (2026-12-06 18:33 PT; cluster results await blind B)
 - **VERIFIED (hostile + blind A), partial — Q6 stays open:** C1 — for P ∈ E_n with spread Λ and |E| = x, if u = max{√x, (Λx/(n−1))^{1/3}} ≤ 1/2
@@ -43,4 +47,4 @@ unrefereed 2026 preprint). Numerics (n ≤ 8): worst ratios found at most 1.151 
   ε_n = 0, and any counterexample needs Λ(P)|E| ≥ min{1/8, (c/7.2)³}(n−1) (fix F1); T2 — lim_{κ→0} limsup_n (1/(n−1)) log M_n(x; κ) =
   log((1+√x)/(1−√x)), sharp (T1 is the hostile-audited local window bound behind both); E — the sup form of Q6 is equivalent to the L²
   concentration form (via Erdélyi's 2017 whole-interval Nikolskii inequality with Denisov's constant).
-- Theorem M, P9, P10 (and PV, CC, P6, P7, S, RF, P8): hostile VALID / VALID WITH FIXES; M, P9, P10 await blind B (bc-33e6a9d8…).
+- Theorem M, P9, P10 (and PV, CC, P6, P7, S, RF, P8): hostile VALID / VALID WITH FIXES; M and P9 await the level-2 blind checks B1, B2 (relaunched).
