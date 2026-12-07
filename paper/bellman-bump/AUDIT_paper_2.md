@@ -85,13 +85,22 @@ d²F = 0 but F_A ≠ 0, so the conditions F_L = F_A = 0 in case (2) cannot be dr
 Blind verdict 2(c): both statements are correct as stated.
 
 ## Summary
-(pending — proofs of the paper being read now)
+(pending — draft verdicts below)
 
 ## FINAL VERDICT
 (pending)
 
-## Detailed checks
-(pending)
+## Detailed checks (progress notes, 06:45 UTC)
+- Thm 1.1 (§3.2): every point, segment and inequality re-derived — VALID (identical to my own cycle; see final text).
+- Thm 1.2 (§4): every identity (4.1), membership (i)–(iv), move and the bound η/(cΛL₀) ≥ τ/2 re-derived by hand — no problem found.
+- Thm 1.3 (§5): (5.1)–(5.3), Lemma 5.1, steps (1)–(6), recursion (5.4), limit ρ → 3K/(K+½)² re-derived — VALID.
+- Prop. 3.1 proof, Prop. 6.1 proof, Prop. 7.1 proof, Prop. 7.3 proof: agree with my blind derivations.
+- Found so far: Remark 3.2(2), line 271: "the condition (b) is not used" is listed as an improvement of Thm 1.1 over the example, but the
+  example's argument (in \ocW₁, Lemma 2.5 in the gain region) does not use (b) either.
+- Build: 3× pdflatex in /tmp clean (no warnings); committed PDF bit-identical to a rebuild with SOURCE_DATE_EPOCH = its CreationDate;
+  pdfinfo Author/Creator/Producer as required; 13 pp.; the required acknowledgment line is line 596, the last line before the bibliography,
+  and is the only such mention in main.tex/PDF/STATUS/code.
+- code/check_cycles.py re-run: exit 0, 70 s, output byte-identical to code/check_cycles.txt (66361 exact checks).
 
 ## Required changes
 (pending)

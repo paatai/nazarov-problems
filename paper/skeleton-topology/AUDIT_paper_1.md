@@ -4,7 +4,7 @@ Auditor: PAPER AUDITOR 1 (independent; `AUDIT_paper_2.md` was not opened).
 Audited version: `main.tex` md5 11120c1960adbe76502c982479e2b253 (971 lines), `main.pdf` md5
 f76aa724740349c7c589cdb956309b3a (25 pp.). Both files were unchanged during the audit (re-checked at 06:37 UTC).
 
-**Status: COMPLETE** (2026-12-07, started 06:06 UTC).
+**Status: COMPLETE** (2026-12-07, 06:06–06:45 UTC).
 
 ## Summary
 
@@ -138,7 +138,7 @@ timestamp and the document ID derived from it). The metadata is correct and the 
 
 ### 3. Quotations and attribution
 
-- **Question 12.5 (l. 70–74)** is verbatim against `data/src/P037/section12.tex` l. 84–93; the only differences are
+- **Question 12.5 (l. 72–74; locator at l. 76)** is verbatim against `data/src/P037/section12.tex` l. 84–93; the only differences are
   TeX markup (`{\em skeleton}`). In NSV07 the question environment shares the equation counter, numbered within
   sections. §12 has four earlier questions and no numbered display before l. 90, so the question is Question 12.5,
   in §12.4 "The skeleton topology". In the stored arXiv v3 PDF (54 pp., 5 Mar 2007), §12.4 begins on printed page 50
@@ -176,13 +176,16 @@ timestamp and the document ID derived from it). The metadata is correct and the 
 ### 4. References
 
 - There are 30 entries (l. 877–971); every entry is cited and every citation has an entry (checked by script).
-- Titles, authors, journals, volumes, years and pages that I could confirm agree:
-  - [NSV07] GAFA 17 (2007) 887–935; [NS10] ICM 2010 Vol. III, 1450–1484; [Hat25] volume, year, pages and title;
-  - [Iva1] and [Iva2]: titles and author line "Curated by Paata Ivanisvili" match the companion PDFs;
-  - the standard references BB99, BW99, CS19, SW19, GW16, JM20 (with erratum), Joh17, HS14, PWPK10, SSH06, ST04,
-    Fle75, OS98, Pei73 and the books.
-
-  The issue number "no. 3" of [Hat25] could not be confirmed from the sources I saw (O6).
+- Checked against a source, and correct:
+  - [NSV07]: GAFA 17 (2007), no. 3, 887–935 (journal issue listing and the authors' institutional record);
+  - [NS10]: ICM 2010 Vol. III, 1450–1484, New Delhi (arXiv journal reference and the proceedings table of
+    contents);
+  - [Hat25]: volume, year, pages and title (published version);
+  - [Iva1] and [Iva2]: titles and the author line "Curated by Paata Ivanisvili" match the companion PDFs.
+- The remaining entries (BB99, BW99, CS19, SW19, GW16, JM20 with erratum, Joh17, HS14, PWPK10, SSH06, ST04, Fle75,
+  OS98, Pei73 and the books) agree with my knowledge of these standard references but were not re-checked against
+  a source.
+- The issue number "no. 3" of [Hat25] could not be confirmed from the sources I saw (O6).
 - The references contain no technology-company, AI-lab or product names; publishers appear only as standard
   bibliographic data.
 - The book locators (Diestel Lemma 4.2.2, Theorem 4.2.9; Hatcher Proposition 2B.1; Gilbarg–Trudinger Lemma 3.4;
@@ -381,10 +384,10 @@ All are local; none changes a statement of a theorem, proposition or corollary.
     $|p_\infty|>R$ such that $|z|<|p_\infty|$ for all $z\in\Gamma'\cup\lambda_0\cup\dots\cup\lambda_k$ other than
     $p_\infty$". Such a λ₀ exists: run inside the unbounded component of the complement of
     Γ′ ∪ λ₁ ∪ ⋯ ∪ λ_k to its first point on a large circle, then go radially outward.
-  - Fix, at l. 500: after "so it lies on the boundary of exactly one face of $\Gamma_g^+$" insert "; since the ray
-    $\{tp_\infty:t>1\}$ meets neither $\Gamma_g^+$ nor $\Gamma_f^+$ (recall that
+  - Fix, at l. 500: replace ", namely the face that contains $\infty$, and similarly for $\Gamma_f^+$." by "; since
+    the ray $\{tp_\infty:t>1\}$ meets neither $\Gamma_g^+$ nor $\Gamma_f^+$ (recall that
     $\Gamma_f\subset\overline{U_\eta}\subset D(0,R)$ by Lemma~\ref{lem:basins}, and that the added arcs lie in the
-    disks $D_m$), this is".
+    disks $D_m$), this is the face that contains $\infty$, and similarly for $\Gamma_f^+$."
 - **R7 (l. 631, proof of Proposition 6.6).**
   - Problem: "The function $\varphi$ is strictly concave on $[0,\infty)$" is false as written. The series
     Σ d_n sinh(2nβ), with d_n ≍ p^n and p = e^{−π√3}, diverges for β ≥ π√3/2, so φ is not defined there.
@@ -403,10 +406,12 @@ All are local; none changes a statement of a theorem, proposition or corollary.
   saddle. The hypothesis could be dropped or turned into a remark.
 - **O2 (l. 570).** $\bar A$ denotes the mirror image of A, but bars elsewhere denote closures ($\bar e_s$, $\bar D$,
   $\overline\Omega$). Suggest $A^*=\{\bar z:z\in A\}$.
-- **O3 (symbol reuse).** Not wrong, but renaming one member of each pair would help the reader:
+- **O3 (symbol reuse).** Not wrong, but giving each meaning its own symbol would help the reader:
   - θ: Jacobi θ₁ in §6, and the angle of Ω in Lemma 7.2(c) and Remark 7.3;
   - η: the neighbourhood radius in §5, V_η in (F3) and §8, and the quasi-period η_Λ in Lemma 6.7;
-  - κ: the Gronwall constant in (5.1), and κ² = π√3/2 in §6.
+  - κ: the Gronwall constant in (5.1), and κ² = π√3/2 in §6;
+  - A: the area of a fundamental domain (Lemma 6.7), a region in the proof of Proposition 6.3 (l. 570), and the
+    closed sector of directions (Corollary 7.5).
 - **O4 (certificates).**
   - (a) `cert_triangular_theta.py` prints "PASS (V4) bound for |L - 1/(z-c)| … (worst certified margin -3.256)". That
     line only records MH (its test always returns True); print it as information rather than as a PASS with a

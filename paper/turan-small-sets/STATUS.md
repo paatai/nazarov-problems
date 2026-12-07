@@ -4,11 +4,11 @@
   (undated), problem 6 "Variant of Turan's lemma", anchor `unsolvedbody.html#pr6`. Quoted verbatim in §1.1 from the Internet
   Archive capture of 28 August 2008 (the captures of 2 September 2006, 28 August 2008 and 16 June 2010 are byte-identical,
   `targets/turan-small-sets/NOTE.md` §1). **Q6 remains open**; the paper says so in the abstract, in §1.5 and in §11.
-- Paper: `main.tex` / `main.pdf`, **PAGES pp.**, "Turán's lemma with small exceptional sets: partial results on a question of
+- Paper: `main.tex` / `main.pdf`, **22 pp.**, "Turán's lemma with small exceptional sets: partial results on a question of
   Nazarov", author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`, no affiliation, address or e-mail); PDF Author
   "Curated by Paata Ivanisvili", Creator and Producer empty. Three pdflatex passes, with no warnings, no undefined references and
-  no over- or underfull boxes; auxiliary files removed. The only mention of companies or software agents is the required closing
-  line just before the bibliography.
+  no over- or underfull boxes; auxiliary files removed. `main.tex` 1028 lines (md5 1ca155a0…), `main.pdf` md5 82d1ed24….
+  The only mention of companies or software agents is the required closing line just before the bibliography.
 - Written from `targets/turan-small-sets/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`, `blind_A.md`,
   `blind_B1.md`, `blind_B2.md`). Fixes F1–F9 and F11 of `audit_hostile.md` are applied (the audit defines no F10): F1 in Cor. 3.2(c)
   and Remark 3.3; F2 in Lemma 6.2; F3 through the cluster formulation of Theorem C (groups are clusters with lowest active frequency
@@ -28,7 +28,7 @@ Every item marked **beyond the verified list** is *beyond the verified list, nee
 
 | Item | Statement | Status |
 |---|---|---|
-| §1.1, Problem Q, Lemma 1.1 | Q6 quoted verbatim; precise form (complex coefficients, B(0+) = 0, ε_n = o(n)); Q ⇔ β(x) → 0 | quotation checked against the archived page; Lemma 1.1 elementary (proof in §5), VERIFIED with E (blind A) |
+| §1.1, Problem Q, Lemma 1.1 | Q6 quoted verbatim; precise form (complex coefficients, B(0+) = 0, ε_n = o(n)); Q ⇔ β(x) → 0 | quotation checked against the archived page; Lemma 1.1 is the equivalence stated in `NOTE.md` §2, with an elementary proof written for the paper (§5): **beyond the verified list** |
 | Lemmas 2.1–2.4, 2.7–2.11 | Remez; Turán–Nazarov (A_N = 316, [Na93, Thm 1.5]); polynomial limits ([Iv, Lemma 2.2]); Langer; Ingham; Kolmogorov weak (1,1); Hilbert / Montgomery–Vaughan (bilinear form 3π/(2γ)); Markov; Erdélyi–Denisov Nikolskii | known, cited; short proofs or reductions given where the stated form differs from the source |
 | Lemma 2.5, Cor. 2.6 | factorization P = Ce^{βz}QR around a point; bounds (i)–(v), (v) a bound for Im β; K₀ = 13.6(n−1) + 3.81σ | (i)–(iv) as in [Iv, §4], [Na93]; (v) and Cor. 2.6 from blind B1 (part of the verified Lemma RF); constants interval-checked (`code/constants.txt`) |
 | Thm. 3.1 (T1), Thm. A, Cor. 3.2 (C1) | local window bound; Q on {Λ ≤ K(n−1)} with B_K(x) = 7.2max{√x, (Kx)^{1/3}}, ε_n = 0; counterexamples need Λ(P)\|E\| ≥ min{1/8, (c/7.2)³}(n−1) | VERIFIED (hostile + blind A), F1 applied |
@@ -56,8 +56,8 @@ Every item marked **beyond the verified list** is *beyond the verified list, nee
 
 ## Statements beyond the verified list
 Each of the following is *beyond the verified list, needs a blind check by the paper audits*:
-Remark 3.3 (local form), Prop. 3.4 (5.94), Remark 5.2 (L0), Lemma 6.1 (PV), Lemma 6.2 (CC), Prop. 6.3 (P6), Lemma 6.4 (S),
-Prop. 6.5 (P7) with Remark 6.6, Prop. 8.1 (P8), Cor. 8.2 (P8′), Example 8.3, Prop. 8.7 (P10).
+Lemma 1.1 (β-form of Q), Remark 3.3 (local form), Prop. 3.4 (5.94), Remark 5.2 (L0), Lemma 6.1 (PV), Lemma 6.2 (CC),
+Prop. 6.3 (P6), Lemma 6.4 (S), Prop. 6.5 (P7) with Remark 6.6, Prop. 8.1 (P8), Cor. 8.2 (P8′), Example 8.3, Prop. 8.7 (P10).
 
 Changes made for the paper inside verified results (also to be checked): the proof of Lemma 7.2 (deterministic counting,
 factor 4C_WΓ_k + 1); the cluster formulation and the new scales of Theorem C; Lemma 2.5(v) and Cor. 2.6 (from blind B1);
@@ -75,8 +75,8 @@ Twenty-one items. Journal data checked on Crossref: [BE00] Math. Ann. 316 (2000)
 Theory: Advances and Applications 113 (2000) 239–246. [Na93]: data as in the audited sibling papers; Theorem 1.5 (constant 316),
 Lemma 1.3 and Cases 1 and 2 of the proof checked in the archived TeX file `data/pdf/arch_paper.tex`. [NP]: the archived page of
 28 August 2008. [Na95]: the archived `turan2.tex` of 22 March 2023 (the main aim, and the opening paragraph of its §3 "Concluding remarks",
-quoted verbatim in §1.2). [Iv]: the project paper
-`paper/turan-constant/` (Theorem A′, Lemmas 2.2, 2.3, (2.3), §4 and Proposition 6.1 checked against its compiled numbering).
+quoted verbatim in §1.2). [Iv]: the project paper `paper/turan-constant/` (Theorem A′, Lemmas 2.2, 2.3, equation (2.3), §4 and
+Proposition 6.1 checked against its compiled numbering).
 [Zh] arXiv:2607.10501v2 and [Fr] arXiv:2606.24823: unrefereed preprints, titles and authors as on arXiv, cited neutrally.
 Books [BE95], [Le], [Tu] and Remez's note [Re]: standard data, not re-checked.
 
