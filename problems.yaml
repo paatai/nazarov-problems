@@ -442,7 +442,17 @@ problems:
   year: 2013
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — answer NO: no function satisfies (27), even in its weakest (locally concave) reading, for any δ, P, c > 0 and δ₁ < 2c, which covers the range δ₁ < c needed in the authors'' argument; also for thresholds L ≥ K·uv when δ₁ < 3Kc/(K+½)²'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: no function satisfies (27), even in its weakest (locally concave, integrated) reading, for any δ, P, c > 0 and δ₁ < 2c, which covers the range δ₁ < c needed in the authors'' argument; also no function for thresholds L ≥ K·uv when δ₁ < 3Kc/(K+½)²'
+  progress: full
+  result: solved
+  short_title: Nonexistence of the Bellman function (27) for one-sided bumps
+  keywords:
+  - Bellman function
+  - one-sided bump conjecture
+  - Calderón–Zygmund operators
+  - two-weight estimates
+  - local concavity
+  - dyadic martingales
   openness_file: catalog/openness/A1_bellman.md
   target: bellman-bump
 - id: N023

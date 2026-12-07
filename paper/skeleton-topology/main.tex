@@ -311,6 +311,156 @@ Let $H$ be the finite graph obtained from $K_{\rm in}=K\cap\overline\Omega$ by d
 If $\Omega$ contains no zero, $H$ is a finite tree with at least the two vertices $s$ and $m_{\rm in}$. It has at least two leaves, so it has a leaf $m\ne s$. Every edge of $K$ at $m\in\Omega$ lies in $\overline\Omega$, since $J_s\cap K=\{s\}$, so $\deg(m)=\deg_H(m)=1$. The last statement follows from this and part~(c) of Theorem~\ref{thm:structure}.
 \end{proof}
 
+\section{Configurations}\label{sec:config}
+
+A vertex $v$ of a configuration $(\Gamma,\Phi)$ is \emph{interior} if every face of $\Gamma$ whose boundary contains $v$ is marked. Equivalent configurations have the same degrees of corresponding vertices, the same interior vertices, the same cut edges and the same numbers of edges on the boundaries of corresponding faces.
+
+\begin{lemma}\label{lem:degree}
+Let $f\in\cP_1$, let $F\subset\cZ_f$ be finite and nonempty, and let $m$ be an interior vertex of the patch of $F$. Then every edge of $K$ at $m$ is an edge of $\Gamma_F$. In particular, $\deg(m)$ equals the degree of $m$ in $\Gamma_F$, loops counted twice.
+\end{lemma}
+
+\begin{proof}
+Let $V_\eta$ be as in (F3). Every ascending gradient curve that enters $V_\eta$ converges to $m$, and $\overline{V_\eta}$ contains no saddle, so $K\cap V_\eta$ is the union of $m$ and the darts at $m$. Let $W$ be a component of $V_\eta\setminus\Gamma_F$. It is a union of sectors at $m$ and of darts of edges not in $\Gamma_F$, so $m\in\overline W$, and the face of $\Gamma_F$ that contains $W$ has $m$ on its boundary. Since $m$ is interior, this face is marked, that is, it is a basin $B(a)$ with $a\in F$. A dart at $m$ of an edge of $K$ that is not in $\Gamma_F$ lies, apart from $m$, in such a set $W$, hence in a basin; but basins are disjoint from $K$.
+\end{proof}
+
+\begin{lemma}\label{lem:cut}
+Let $f\in\cP_1$, let $F\subset\cZ_f$ be finite and nonempty, and let $e_s$ be an edge of $\Gamma_F$. Then $e_s$ is a cut edge of $\Gamma_F$ if and only if it is an isthmus of $K$. Consequently, $K$ has an isthmus if and only if some patch has a cut edge.
+\end{lemma}
+
+\begin{proof}
+Since $e_s\subset\partial B(a)$ for some $a\in F$, we have $a\in\{a_1(s),a_2(s)\}$, and $B(a)$ is a face of $\Gamma_F$ on one side of $e_s$. If $e_s$ is a cut edge of $\Gamma_F$, then by Lemma~\ref{lem:cutedge} the face of $\Gamma_F$ on the other side is also $B(a)$; since that side lies in $B(a_1(s))\cup B(a_2(s))$, we get $a_1(s)=a_2(s)$, and $e_s$ is an isthmus by Theorem~\ref{thm:structure}(b). Conversely, if $e_s$ is an isthmus, then $a_1(s)=a_2(s)=a$ by Theorem~\ref{thm:structure}(b), both sides of $e_s$ lie in the face $B(a)$ of $\Gamma_F$, and $e_s$ is a cut edge by Lemma~\ref{lem:cutedge}. For the last statement, note that an isthmus $e_s$ is an edge of the patch of $\{a_1(s)\}$.
+\end{proof}
+
+\begin{remark}\label{rem:readings}
+Question~12.5 speaks of finite parts of the skeleton. We read them as patches, which carry the information which faces are basins. Without this information one may ask for a finite plane multigraph $\Gamma_0$ such that almost surely no finite subgraph of $K$ (a finite union of closed edges, with the vertices on it) is equivalent to $\Gamma_0$. Such a $\Gamma_0$ gives an affirmative answer to Question~\ref{q:main}. Indeed, adding finitely many edges we can embed $\Gamma_0$ in a connected finite plane multigraph $\Gamma$ in which every edge lies on the boundary of a bounded face, for instance by joining the components of $\Gamma_0$ by arcs and surrounding the result by a cycle joined to it. The bounded faces of the connected graph $\Gamma$ are simply connected, so $\Gamma$ with all bounded faces marked is admissible, and it is excluded almost surely, because the graph of every patch is a finite subgraph of $K$.
+\end{remark}
+
+\section{Soft realisation}\label{sec:soft}
+
+Throughout this section $g$, $F$, $X_g$ and $\Gamma_g$ are as in Theorem~\ref{thm:soft}, and (S1)--(S4) hold. We use the notation of Section~\ref{sec:prelim} for $g$: $\delta_j(s)$, $\sigma_i(s)$, $n_g(s,a)$, $e_s$ and so on. Now a descending separatrix need not terminate at a zero, and an ascending one need not start at a local maximum. Let $\cS_\Gamma$ and $\cM_\Gamma$ be the sets of saddles and local maxima of $U_g$ on $\Gamma_g$.
+
+\subsection{The patch of \texorpdfstring{$g$}{g}}
+Near a zero $b$ of $g$ of order $k$ we have $X_g(z)=-k/\overline{(z-b)}+O(1)$, so, as in \cite[Lemma~2.2]{Iva1}, every gradient curve that comes close enough to $b$ terminates at $b$. In particular no zero of $g$ lies on the boundary of a basin, and $X_g$ contains no zero of $g$ other than the points of $F$. The sets $B_g(a)$, their closures and their boundaries are invariant under the gradient flow. Hence a gradient curve through a point of $\partial B_g(a)$ stays in this compact set, which contains no zero, and by \cite[Lemma~2.1(b)]{Iva1} it exists for all times and its limit sets in both time directions consist of critical points on $\partial B_g(a)$. These are nondegenerate by (S3), hence isolated, hence finitely many; so every such curve converges in both directions.
+
+\begin{lemma}\label{lem:gpatch}
+\begin{itemize}
+\item[(i)] For $a\in F$, $\partial B_g(a)$ is the union of the closed edges $\bar e_s$ over the saddles $s$ with $n_g(s,a)\ge1$. Both ascending separatrices of such a saddle start at local maxima on $\Gamma_g$, and every point of $\cM_\Gamma$ is an endpoint of such an edge.
+\item[(ii)] $\Gamma_g$, with vertex set $\cM_\Gamma$, is a finite plane multigraph, each $B_g(a)$ with $a\in F$ is one of its faces, and $(\Gamma_g,\{B_g(a):a\in F\})$ is an admissible configuration.
+\item[(iii)] If $s\in\cS_\Gamma$ and $\delta_j(s)$ does not terminate at a zero in $F$, then $\delta_j(s)\cap X_g=\emptyset$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) Let $p\in\partial B_g(a)$ be noncritical. Its gradient curve converges forward to a critical point on $\partial B_g(a)$, which is not a local maximum \cite[Lemma~2.1(c)]{Iva1}, hence a saddle $s$; and backward to a critical point on $\partial B_g(a)$, which is not a saddle by (S4), hence a local maximum. So $p$ lies on an ascending separatrix of a saddle on $\partial B_g(a)$, and this separatrix starts at a local maximum on $\partial B_g(a)$.
+
+Let $s$ be a saddle on $\partial B_g(a)$. We claim that $n_g(s,a)\ge1$. Points of $B_g(a)$ accumulate at $s$, and none of them lies on $\sigma_1(s)\cup\sigma_2(s)$. If one of them lies on $\delta_j(s)$, then $\delta_j(s)$ terminates at $a$. Otherwise there are points of $B_g(a)$ arbitrarily close to $s$ in a quadrant adjacent to some $\delta_j(s)$, as in (F2). By the argument in the proof of \cite[Lemma~7.1(a)]{Iva1} (the Hartman--Grobman theorem \cite[Chapter~IX]{Har82} and continuous dependence on initial conditions), such points leave a small neighbourhood of $s$ close to $\delta_j(s)$ and then follow $\delta_j(s)$ for any prescribed time. If $\delta_j(s)$ terminates at a zero $b$, these points enter the disk around $b$ in which every curve terminates at $b$, so $b=a$. If $\delta_j(s)$ terminates at no zero, we obtain $\delta_j(s)\subset\overline{B_g(a)}$, and since $\delta_j(s)$ does not meet $B_g(a)$, $\delta_j(s)\subset\partial B_g(a)$. Then $\delta_j(s)$ converges to a saddle on $\partial B_g(a)$, which is a saddle--saddle connection in $\Gamma_g$, contradicting (S4). This proves the claim.
+
+If $n_g(s,a)\ge1$, say $a_j(s)=a$, then the two quadrants adjacent to $\delta_j(s)$ lie in $B_g(a)$ by the same argument, so $\sigma_1(s),\sigma_2(s)\subset\partial B_g(a)$, and by the first paragraph both start at local maxima on $\partial B_g(a)$; hence $\bar e_s\subset\partial B_g(a)$. Together with the first paragraph and the claim, this shows that $\partial B_g(a)$ is the union of the points of $\cM_\Gamma$ on it and the closed edges $\bar e_s$ with $n_g(s,a)\ge1$. Finally, let $m\in\partial B_g(a)$ be a local maximum and let $D_m$ be a small closed disk around $m$ such that every ascending curve that meets $D_m$ converges to $m$. If $m$ were an endpoint of no edge $\bar e_s$ with $n_g(s,a)\ge1$, then, by the first paragraph, $\partial B_g(a)\cap D_m=\{m\}$. The connected set $D_m\setminus\{m\}$ meets $B_g(a)$ and misses its boundary, so it lies in $B_g(a)$, and a small circle around $m\notin B_g(a)$ contradicts the simple connectivity of $B_g(a)$.
+
+(ii) By (i), $\Gamma_g$ is the union of finitely many closed edges, which are pairwise disjoint apart from common endpoints and contain no critical point other than the saddle on them; $\bar e_s$ is an arc or a Jordan curve. Each $B_g(a)$ with $a\in F$ is connected, disjoint from $\Gamma_g$, and $\partial B_g(a)\subset\Gamma_g$, so it is a face; it is bounded by (S2) and simply connected. Condition (T1) holds by (i).
+
+(iii) The curve $\delta_j(s)$ meets no basin $B_g(a)$ with $a\in F$, because a curve that meets $B_g(a)$ terminates at $a$. If it met $\partial B_g(a)$, it would lie in $\partial B_g(a)$ by invariance and converge to a saddle on it, which contradicts (S4).
+\end{proof}
+
+\subsection{Robust pieces}\label{sec:robust}
+Fix $R_0$ with $X_g\subset D(0,R_0)$ and put $R=R_0+2$ and $\|f-g\|=\sup_{|z|\le R}|f-g|$. If $\|f-g\|\le\eps$, then $|f-g|$, $|f'-g'|$ and $|f''-g''|$ are at most $2\eps$ on $\bar D(0,R_0+1)$ \cite[Lemma~8.5]{Iva1}. Hence, on every compact set $E\subset D(0,R_0+1)$ on which $g$ has no zero, $X_f\to X_g$ in $C^1(E)$ and $w_f\to w_g$ uniformly on $E$ as $\|f-g\|\to0$. We say that a statement holds \emph{for $f$ close to $g$} if it holds for all entire $f$ with $\|f-g\|\le\eps$, where $\eps>0$ depends only on $g$ and on the constants chosen before. We use the Gronwall estimate in the following form: if $X_g$ is $L$-Lipschitz on a set $N'$ and $Y$ is a $C^1$ field with $|Y-X_g|\le\kappa$ on $N'$, then
+\begin{equation}\label{eq:gronwall}
+|\Phi^Y_t(p)-\Phi^{X_g}_t(q)|\le(|p-q|+\kappa|t|)e^{L|t|}
+\end{equation}
+as long as both orbits stay in $N'$; here $\Phi^Y_t$ is the flow of $Y$, and negative $t$ is allowed. The constants are chosen in the following order.
+
+\smallskip\noindent\emph{Step 1: $\eta$.}
+Choose $\eta\in(0,\frac12)$ such that the closed $2\eta$-neighbourhood $N_\eta$ of $X_g$ contains no zero of $g$ outside $F$ and no critical point of $U_g$ outside $\cS_\Gamma\cup\cM_\Gamma$, and such that for every $s\in\cS_\Gamma$ and every $j$ for which $\delta_j(s)$ does not terminate at a zero in $F$, the curve $\delta_j(s)$ contains a point $y_{s,j}$ with $\dist(y_{s,j},X_g)>3\eta$. This is possible by Lemma~\ref{lem:gpatch}(iii), because the zeros of $g$ are isolated, there are no critical points near the zeros, and the critical points on $X_g$ are nondegenerate, hence isolated.
+
+\smallskip\noindent\emph{Step 2: disks.}
+Choose $\delta\in(0,\eta)$ and $r_m\in(0,\eta)$, $m\in\cM_\Gamma$, such that the closed disks $D_a=\bar D(a,\delta)$, $a\in F$, and $D_m=\bar D(m,r_m)$, $m\in\cM_\Gamma$, are pairwise disjoint, $D_a$ satisfies the hypotheses of \cite[Lemma~8.3]{Iva1} for $g$ (exactly one zero of $g$ in $D_a$, $|g'(z)|>|z|\,|g(z)|$ on $D_a$, and $\ip{\nabla U_g(z)}{z-a}>0$ on $\partial D_a$), and $D_m$ satisfies the hypotheses of \cite[Lemma~8.4]{Iva1} for $g$ ($g\ne0$ and $|w_g|<1$ on $D_m$, and $\ip{\nabla U_g(z)}{z-m}<0$ on $\partial D_m$). This is possible since $a$ is a simple zero, so that $(z-a)L_g(z)\to1$ as $z\to a$, and since $m$ is a nondegenerate local maximum. The hypotheses are strict inequalities on compact sets, so by Rouch\'e's theorem and the convergence above they hold for $f$ close to $g$. Hence, for $f$ close to $g$:
+\begin{itemize}
+\item[(Z)] $f$ has exactly one zero $a(f)$ in $D_a$; it is simple, $U_f$ has no critical point in $D_a$, and every gradient curve of $U_f$ that meets $D_a$ stays in $D_a$ and terminates at $a(f)$;
+\item[(M)] $U_f$ has exactly one critical point $m(f)$ in $D_m$; it is a nondegenerate local maximum, every ascending gradient curve of $U_f$ that meets $D_m$ stays in $D_m$ and converges to $m(f)$, and ascending gradient curves of $U_f$ cross $\partial D_m$ inward and transversally.
+\end{itemize}
+Let $N'=N_\eta\setminus\bigcup_{a\in F}\intr D_a$ and let $L$ be a Lipschitz constant of $X_g$ on $N'$. By Step~1, $g$ has no zero on $N'$, so the convergence above applies on $N'$.
+
+\smallskip\noindent\emph{Step 3: boxes.}
+Let $s\in\cS_\Gamma$. Since $X_g$ is real-analytic, the local stable and unstable manifolds of $s$ are smooth arcs \cite{HPS77}, and there is a smooth diffeomorphism $\Psi_s$ from a neighbourhood of $s$ onto a neighbourhood of $0$, with $\Psi_s(s)=0$, which maps the local unstable manifold into the $x$-axis and the local stable manifold into the $y$-axis. In these coordinates the field $\tilde X_g=(D\Psi_s\,X_g)\circ\Psi_s^{-1}$ has the form $\tilde X_g(x,y)=(x\alpha(x,y),y\beta(x,y))$ with continuous $\alpha,\beta$, since the axes are invariant, and $\alpha(0)=\lambda_u>0>\lambda_s=\beta(0)$ are the eigenvalues of $DX_g(s)$. Choose $r_0>0$ such that $\alpha\ge\lambda_u/2$ and $\beta\le\lambda_s/2$ on $[-r_0,r_0]^2$, such that the sets $\hat Q_s=\Psi_s^{-1}([-r_0,r_0]^2)$ lie in $D(s,\eta)$ and in the box of \cite[Theorem~2.4]{Iva1} for $X_g$ at $s$, are pairwise disjoint and disjoint from the disks of Step~2, and such that $|w_g|>1$ on $\hat Q_s$. Number the separatrices so that $\sigma_1(s),\sigma_2(s)$ leave $\hat Q_s$ at $c_{s,1}=\Psi_s^{-1}(0,r_0)$ and $c_{s,2}=\Psi_s^{-1}(0,-r_0)$, and $\delta_1(s),\delta_2(s)$ run along the positive and the negative $x$-axis. For $0<r_1\le r_0$ let
+\[
+Q_s=\Psi_s^{-1}\bigl([-r_1,r_1]\times[-r_0,r_0]\bigr).
+\]
+On the images of the vertical sides, $\tilde X_g$ points out of the box, with normal component at least $r_1\lambda_u/2$; on the images of the horizontal sides it points in, with normal component at least $r_0|\lambda_s|/2$.
+
+\smallskip\noindent\emph{Step 4: $T$ and $\rho$.}
+For $s\in\cS_\Gamma$ and $i=1,2$, the backward $X_g$-orbit of $c_{s,i}$ is $\sigma_i(s)$, which converges to $m_i(s)$. By \eqref{eq:gronwall} there are $T>0$ and $\rho>0$ such that, for every $C^1$ field $Y$ with $|Y-X_g|\le\rho$ on $N'$ and every $p$ with $|p-c_{s,i}|\le\rho$, the backward $Y$-orbit of $p$ lies in $\intr D_{m_i(s)}$ at some time $t\le T$ and stays within distance $\eta$ of $\sigma_i(s)\cup\{m_i(s)\}$ for $0\le t\le T$.
+
+\smallskip\noindent\emph{Step 5: $r_1$.}
+Choose $r_1\le r_0$ so small that $C_\Psi r_1\le\rho/2$, where $C_\Psi$ is a Lipschitz constant of all maps $\Psi_s^{-1}$ on $[-r_0,r_0]^2$. Then every point of the image of a horizontal side of $Q_s$ is within $\rho/2$ of $c_{s,1}$ or of $c_{s,2}$. For $j=1,2$ let $p_{s,j}=\Psi_s^{-1}(\pm r_1,0)$ be the point where $\delta_j(s)$ leaves $Q_s$, and $p'_{s,j}=\Psi_s^{-1}(\pm r_1/2,0)$; the latter lies on $\delta_j(s)$ at distance at least $\theta=r_1/(2C'_\Psi)$ from $\partial Q_s$, where $C'_\Psi$ is a Lipschitz constant of the maps $\Psi_s$.
+
+\smallskip\noindent\emph{Step 6: arcs on $\partial D_a$.}
+Let $a\in F$. Every descending separatrix $\delta_j(s)$, $s\in\cS_\Gamma$, that terminates at $a$ crosses $\partial D_a$ exactly once, at a point $q_{s,j}$, since $D_a$ traps all gradient curves of $U_g$ that meet it. By \eqref{eq:gronwall} there are open arcs $J_{s,j}\subset\partial D_a$ around $q_{s,j}$ and $\kappa_1>0$ such that, for every $C^1$ field $Y$ with $|Y-X_g|\le\kappa_1$ on $N'$ and every $q\in J_{s,j}$, the backward $Y$-orbit of $q$ reaches the disk of radius $\theta$ about $p'_{s,j}$, hence $\intr Q_s$, and stays within distance $\eta$ of $\delta_j(s)$ until then. Let $C_a=\partial D_a\setminus\bigcup J_{s,j}$. For $q\in C_a$ the backward $g$-orbit of $q$ stays in $B_g(a)$ and in $\{U_g\ge U_g(q)\}$, so it converges to a critical point on $\partial B_g(a)$; this point is not a saddle, since otherwise $q$ would lie on a descending separatrix that terminates at $a$, that is, $q=q_{s,j}$ for some $s,j$. So it is a local maximum $m\in\cM_\Gamma$, and the orbit enters $\intr D_m$. By compactness of $C_a$ there are $T_0,\mu>0$ such that for every $q\in C_a$ there are $m\in\cM_\Gamma$ and $t\le T_0$ with $D(\Phi^{X_g}_{-t}(q),\mu)\subset D_m$.
+
+\smallskip
+Finally, the constants $\nu_1$ and $\nu_2$ in the proof of Theorem~\ref{thm:soft} below are chosen, and then $\eps$.
+
+\subsection{Saddles, separatrices and basins}
+By \cite[Theorem~2.4]{Iva1} and the choice of $r_0$, for $f$ close to $g$ the field $X_f$ has exactly one zero $s(f)$ in $\hat Q_s$, it is a saddle, and, given any $\nu>0$, in the coordinates of $\Psi_s$ the local unstable manifold of $s(f)$ is the graph of a function $y=\phi^u(x)$, $|x|\le r_0$, and its local stable manifold is the graph of a function $x=\phi^s(y)$, $|y|\le r_0$, with $|\phi^u|,|\phi^s|\le\nu$, for $f$ close to $g$ depending on $\nu$. We take $\nu<r_1/2$. Moreover the normal components of $\tilde X_f$ on the sides of $Q_s$ have the same signs as those of $\tilde X_g$. Consequently, for $f$ close to $g$:
+\begin{itemize}
+\item[(S)] the descending separatrices of $s(f)$ leave $Q_s$ through the images of the vertical sides, near $p_{s,1}$ and $p_{s,2}$, and we number them $\delta_1(s(f)),\delta_2(s(f))$ accordingly; the ascending separatrices of $s(f)$ cross the images of the horizontal sides, within $\rho/2$ of $c_{s,1}$ and $c_{s,2}$, and we number them $\sigma_1(s(f)),\sigma_2(s(f))$ accordingly; and a backward $X_f$-orbit that lies in $Q_s$ at time $0$ either stays in $Q_s$ for all negative times and converges to $s(f)$, or it leaves $Q_s$ through the image of a horizontal side.
+\end{itemize}
+The set $N_\eta\setminus(\bigcup_a\intr D_a\cup\bigcup_m\intr D_m\cup\bigcup_s\intr Q_s)$ is compact and contains no critical point and no zero of $g$. Hence, for $f$ close to $g$, the zeros of $f$ in $N_\eta$ are exactly the points $a(f)$, $a\in F$, and the critical points of $U_f$ in $N_\eta$ are exactly the points $m(f)$, $m\in\cM_\Gamma$, and $s(f)$, $s\in\cS_\Gamma$.
+
+\begin{lemma}\label{lem:separatrices}
+For $f$ close to $g$, all $s\in\cS_\Gamma$ and $i,j\in\{1,2\}$:
+\begin{itemize}
+\item[(a)] $\sigma_i(s(f))$ starts at $m_i(s)(f)$;
+\item[(b)] if $\delta_j(s)$ terminates at a zero $a\in F$, then $\delta_j(s(f))$ terminates at $a(f)$;
+\item[(c)] if $\delta_j(s)$ does not terminate at a zero in $F$, then $\delta_j(s(f))$ contains a point at distance more than $2\eta$ from $X_g$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) By (S), $\sigma_i(s(f))$ crosses a horizontal side of $Q_s$ within $\rho/2$ of $c_{s,i}$. By Step~4, traced upward it enters $\intr D_{m_i(s)}$, and by (M) it converges to $m_i(s)(f)$. (b) and (c): by (S), $\delta_j(s(f))$ leaves $Q_s$ at a point $p$ near $p_{s,j}$. The forward $g$-orbit of $p_{s,j}$ enters $\intr D_a$ in case~(b) and passes through $y_{s,j}$ in case~(c), in finite time. By \eqref{eq:gronwall}, the forward $f$-orbit of $p$ enters $D_a$ in case~(b), and then terminates at $a(f)$ by (Z); in case~(c) it passes within $\eta$ of $y_{s,j}$.
+\end{proof}
+
+\begin{lemma}[basin control]\label{lem:basins}
+For $f$ close to $g$ and every $a\in F$, the basin $B_f(a(f))$ lies in the open $\eta$-neighbourhood $U_\eta$ of $X_g$.
+\end{lemma}
+
+\begin{proof}
+By (Z), every point of $B_f(a(f))\setminus D_a$ lies on the backward $f$-orbit of a point $q\in\partial D_a$, and $D_a\subset U_\eta$. Backward $f$-orbits of points of $\partial D_a$ do not return to $\intr D_a$, by (Z).
+
+Let $q\in C_a$. By Step~6 and \eqref{eq:gronwall}, for $f$ close to $g$ the backward $f$-orbit of $q$ stays within $\min(\mu,\eta)$ of the backward $g$-orbit of $q$, which lies in $B_g(a)$, until it enters some $D_m$, at a time $t\le T_0$; afterwards it stays in $D_m$ by (M). Since $D_m$ has radius $r_m<\eta$ and centre on $X_g$, the backward orbit lies in $U_\eta$.
+
+Let $q\in J_{s,j}$. By Step~6, the backward $f$-orbit of $q$ stays within $\eta$ of $\delta_j(s)\subset B_g(a)$ until it reaches $\intr Q_s$. By (S), afterwards it stays in $Q_s\subset D(s,\eta)$ forever, or it leaves $Q_s$ through a horizontal side, within $\rho/2$ of some $c_{s,i}$. In the latter case, by Step~4 it enters $\intr D_{m_i(s)}$, staying within $\eta$ of $\sigma_i(s)\subset X_g$, and then stays in $D_{m_i(s)}$ by (M). In all cases the backward orbit lies in $U_\eta$.
+\end{proof}
+
+\begin{corollary}\label{cor:incidences}
+For $f$ close to $g$: if $t$ is a saddle of $U_f$ with $n_f(t,a(f))\ge1$ for some $a\in F$, then $t=s(f)$ for some $s\in\cS_\Gamma$; and for all $s\in\cS_\Gamma$, $a\in F$ and $i=1,2$ we have $n_f(s(f),a(f))=n_g(s,a)$ and $m_i(s(f))=m_i(s)(f)$. More precisely, $\delta_j(s(f))$ terminates at $a(f)$ if and only if $\delta_j(s)$ terminates at $a$.
+\end{corollary}
+
+\begin{proof}
+A saddle $t$ with $n_f(t,a(f))\ge1$ lies in $\overline{B_f(a(f))}\subset\overline{U_\eta}\subset N_\eta$ by Lemma~\ref{lem:basins}, and not in $D_a$, so it is one of the points $s(f)$. If $\delta_j(s)$ terminates at $a\in F$, then $\delta_j(s(f))$ terminates at $a(f)$ by Lemma~\ref{lem:separatrices}(b). If $\delta_j(s)$ does not terminate at a zero in $F$, then $\delta_j(s(f))$ leaves $U_\eta$ by Lemma~\ref{lem:separatrices}(c), so it lies in no basin $B_f(a'(f))$, $a'\in F$, by Lemma~\ref{lem:basins}. The last claim is Lemma~\ref{lem:separatrices}(a).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:soft}}
+By Lemma~\ref{lem:gpatch}, $\Gamma_g$ is a finite plane multigraph and $(\Gamma_g,\{B_g(a):a\in F\})$ is admissible. Let $f\in\cP_1$ be close to $g$ and put $F_f=\{a(f):a\in F\}$. By Theorem~\ref{thm:structure}(a), Corollary~\ref{cor:incidences} and Lemma~\ref{lem:gpatch}(i),
+\[
+\Gamma_f:=\bigcup_{a\in F}\partial B_f(a(f))=\bigcup_{s\in\cS_\Gamma}\bar e_{s(f)},
+\]
+its vertices are the points $m(f)$, $m\in\cM_\Gamma$, and the maps $m\mapsto m(f)$, $e_s\mapsto e_{s(f)}$, together with the map of darts $(s,i)\mapsto(s(f),i)$, where $(s,i)$ denotes the end of $e_s$ formed by $\sigma_i(s)$, form an isomorphism $\psi$ of abstract multigraphs from $\Gamma_g$ onto $\Gamma_f$. The patch of $F_f$ is $(\Gamma_f,\{B_f(a(f)):a\in F\})$. It remains to find an orientation-preserving homeomorphism $H$ of $\C$ with $H(\Gamma_g)=\Gamma_f$, $H(m)=m(f)$ and $H(B_g(a))=B_f(a(f))$.
+
+\emph{Local structure.} By (M) and its analogue for $g$, $\Gamma_g\cap D_m$ consists of the darts at $m$, each an arc from $m$ to $\partial D_m$ that meets $\partial D_m$ in one point, and $\Gamma_f\cap D_m$ consists of the darts at $m(f)$, with the same property. Let $c_d$ and $c_d(f)$ be the points where the darts $d$ and $\psi(d)$ meet $\partial D_m$. The dart $(s(f),i)$ consists of a piece of the graph of $\phi^s$ in $Q_s$, which lies within $C_\Psi\nu$ of $\sigma_i(s)$, followed by a curve which, by Step~4 and \eqref{eq:gronwall}, stays close to $\sigma_i(s)$ until it enters $D_m$; and $\sigma_i(s)$ crosses $\partial D_m$ transversally. Hence, given $\nu_1>0$, for $f$ close to $g$:
+\begin{itemize}
+\item[(L1)] $|c_d(f)-c_d|<\nu_1$ for every dart $d$;
+\item[(L2)] $\Gamma_f\setminus\bigcup_m\intr D_m$ lies in the $\nu_1$-neighbourhood of $\Gamma_g$.
+\end{itemize}
+We choose $\nu_1$ smaller than half the distance between any two distinct points $c_d$ on the same circle $\partial D_m$. Then $\psi$ maps the counterclockwise cyclic order of the darts at $m$, read off on $\partial D_m$, to that of the darts at $m(f)$. By (M) and the Schoenflies theorem, $D_m$ can be mapped homeomorphically onto a round disk so that the darts become radii; so this cyclic order is the rotation of $\Gamma_g$ at $m$ in the usual sense, and $\psi$ preserves rotation systems.
+
+\emph{Connectors.} Put $\Gamma'=\Gamma_g\cup\bigcup_mD_m$; its components correspond to those of $\Gamma_g$. Choose pairwise disjoint arcs $\lambda_1,\dots,\lambda_k$ such that each $\lambda_l$ joins points of two circles $\partial D_m$, $\partial D_{m'}$ that lie in different components of $\Gamma'\cup\lambda_1\cup\dots\cup\lambda_{l-1}$, its endpoints are not points $c_d$, its interior is disjoint from $\Gamma'\cup\lambda_1\cup\dots\cup\lambda_{l-1}$, and $\Gamma'\cup\lambda_1\cup\dots\cup\lambda_k$ is connected; and choose an arc $\lambda_0$, disjoint from the others, from a point of some circle $\partial D_m$ to a point $p_\infty$ with $|p_\infty|>R$, whose interior is disjoint from $\Gamma'\cup\lambda_1\cup\dots\cup\lambda_k$. Such arcs exist: if $\Gamma'\cup\lambda_1\cup\dots\cup\lambda_{l-1}$ is disconnected, then, since $\C$ is connected, some component of its complement has boundary points in two of its components; following edges and earlier arcs to their ends on the circles $\partial D_m$, one finds boundary points of this open set on circles in both components, and these are accessible from it because the circles are smooth. The arcs $\lambda_l$ are compact and disjoint from $\Gamma_g$, so they have positive distance from $\Gamma_g$, and their endpoints have positive distance from the points $c_d$. We now choose $\nu_1$ smaller than these distances. By (L1) and (L2), the arcs $\lambda_l$ are disjoint from $\Gamma_f$, and their endpoints lie in the sectors of $D_m\setminus\Gamma_f$ between the same two consecutive darts as for $\Gamma_g$. Inside each such sector, join the endpoints lying on its arc of $\partial D_m$ to $m$ (respectively to $m(f)$) by arcs that are pairwise disjoint apart from $m$ (respectively $m(f)$), for instance by radii after a homeomorphism of the closed sector onto a circular sector. This gives connected finite plane multigraphs $\Gamma_g^+\supset\Gamma_g$ and $\Gamma_f^+\supset\Gamma_f$, with the additional vertex $p_\infty$ of degree one, and $\psi$ extends to an isomorphism $\psi^+$ between them that preserves rotation systems.
+
+\emph{The homeomorphism.} By the rotation principle for connected graphs embedded in the sphere \cite[Section~3.2]{MT01}, \cite[Section~3.2]{GrTu87}, there is an orientation-preserving homeomorphism $H$ of the Riemann sphere with $H(\Gamma_g^+)=\Gamma_f^+$ that induces $\psi^+$ on vertices, edges and darts. (The principle is usually stated for edges that are polygonal arcs. Our graphs are tame, since by (M), the Schoenflies theorem and the smoothness of the edges away from the vertices each point has a neighbourhood in which the graph is homeomorphic to a star of segments; so they are equivalent to polygonal ones.) The vertex $p_\infty$ has degree one, so it lies on the boundary of exactly one face of $\Gamma_g^+$, namely the face that contains $\infty$, and similarly for $\Gamma_f^+$. Hence $H$ maps the face of $\Gamma_g^+$ containing $\infty$ onto the face of $\Gamma_f^+$ containing $\infty$, which is an open disk in the sphere, and after composing $H$ with a homeomorphism supported in that face we may assume $H(\infty)=\infty$. Then $H$ restricts to an orientation-preserving homeomorphism of $\C$ with $H(\Gamma_g)=\Gamma_f$ and $H(m)=m(f)$, and it maps faces of $\Gamma_g$ onto faces of $\Gamma_f$.
+
+\emph{Marked faces.} Let $a\in F$ and choose $s\in\cS_\Gamma$ and $j$ with $a_j(s)=a$. By the argument in the proof of Lemma~\ref{lem:gpatch}(i), the face of $\Gamma_g$ on the side of $e_s$ that contains $\delta_j(s)$ near $s$ is $B_g(a)$. By Corollary~\ref{cor:incidences} and the remark after the proof of Theorem~\ref{thm:structure}(a), the face of $\Gamma_f$ on the side of $e_{s(f)}$ that contains $\delta_j(s(f))$ near $s(f)$ is $B_f(a(f))$. In the coordinates of $\Psi_s$, the edges $e_s$ and $e_{s(f)}$ cross $Q_s$ from the top side to the bottom side, as graphs over the $y$-axis, and $\delta_j(s)$ and $\delta_j(s(f))$ leave $Q_s$ through the same vertical side; so they lie on the same side of the edges, both directed from the dart numbered $1$ to the dart numbered $2$. Since $H$ preserves orientation and maps $e_s$ onto $e_{s(f)}$ respecting this direction, $H(B_g(a))=B_f(a(f))$.
+
+Thus the patch of $F_f$ is equivalent to $(\Gamma_g,\{B_g(a):a\in F\})$ for every $f\in\cP_1$ with $\|f-g\|\le\eps$. The event $\{\|f-g\|\le\eps\}$ has positive probability by \cite[Lemma~10.1]{Iva1}, and $\cP_1$ contains a Borel set of full probability by Lemma~\ref{lem:P1}; so the configuration occurs with positive probability. \qed
+
 %%CONTINUE%%
 
 \subsection*{Acknowledgments}

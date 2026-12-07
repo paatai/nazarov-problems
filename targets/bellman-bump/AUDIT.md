@@ -19,4 +19,19 @@ Open: thresholds K > 1.866; the authors' Theorem 9.1 without hypothesis (31). Ex
   open in refereed work (an unrefereed 2026 preprint claims it). Open: thresholds K > 1 + √3/2, Theorem 9.1 without (31), δ₁ ≥ 2c.
 
 ## Blind reconstruction (level 1)
-- Launched 2026-12-06 19:28 PT (bc-26967d91…, `blind_reconstruction.md`): T0 (= Lemma 1.1), T1 (= Theorem A), T2 (= Theorem B). Pending.
+- Launched 2026-12-06 19:28 PT (bc-26967d91…, `blind_reconstruction.md`): T0 (= Lemma 1.1), T1 (= Theorem A), T2 (= Theorem B).
+- Finished 21:13 PT: **all VALID (level 1)**; exact-arithmetic check `code_blind/chain_check.py`. T0 VALID (interior approximation, mean value theorem and
+  a limit give (a), (c), (d); a negative semidefinite Hessian gives concavity on segments whose relative interior is interior). T1 VALID (split X into a
+  point with u = 0, where B = 0, and a point Y on uv = L; harvest with (c), pay once with (d), land on a rescaled copy of X; B/u drops by
+  (λ−1)ℓ[c − δ₁(λ+1)/(2λ)] > 0 per cycle, contradicting 0 ≤ B/u ≤ 1). T2 VALID via a stronger statement: alternating harvests with splits toward the
+  origin exclude every δ₁ < 4c/K, without (b) (and ρ_K = 3K/(K+½)² < 4/K always) — the stronger bound is NOT hostile-checked. Disclosure in the file:
+  after finishing, a search accidentally displayed a few NOTE §§4–6 table lines (no proof text); the reconstruction was complete before that.
+
+## Verdict (21:15 PT)
+- **VERIFIED (hostile + blind): Theorem A — for all δ, P, c > 0 and 0 ≤ δ₁ < 2c no function on Ω̂ satisfies (27), even in its weakest reading
+  (0 ≤ B ≤ u; the A- and L-conditions in integrated form; concavity on segments in Ω̂); with fix A1 (interior chain) the same holds for every
+  B ∈ C²(int Ω̂) satisfying (27) in int Ω̂. This covers the range δ₁ < c needed in the authors' proof of Theorem 6.1, so the Bellman function asked for
+  in P087-Q3 does not exist — N022 SOLVED (answer no). Theorem B (thresholds K·uv: no B when δ₁ < 3Kc/(K+½)²) VERIFIED as well.**
+- Hostile-only (need a blind check before use as results): Proposition C (the authors' scheme works with any threshold K ≥ 1; fix C1), Propositions D, E
+  (fix D1); the blind reconstruction's stronger bound δ₁ < 4c/K is blind-only (needs a hostile check). Open: K > 1 + √3/2 in the range not covered,
+  δ₁ ≥ 2c, the authors' Theorem 9.1 without hypothesis (31).

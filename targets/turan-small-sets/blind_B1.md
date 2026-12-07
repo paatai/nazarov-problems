@@ -38,6 +38,14 @@ Started 2026-12-07 04:42 UTC.
 - 05:06 Numerics (evidence only, `code_blindB1/`): constants arithmetic exact (13.5835 ≤ 13.6, 3.8012 ≤ 3.81); Lemma W on 4000
   random polynomials: max |Z|K/N = 2.24 (proof constant 2π(1+C_H) ≈ 14.75), components ≤ N always; K_0 test on 37 random
   exponential sums: max sup_I|h'/h − Q'/Q| / (13.6(n−1)+3.81σ) = 0.13. Larger K_0 batch running. Now writing full proofs (§§4–8).
+- 05:12 §§4–8 written (Lemma W, Lemma F incl. new Im β bound, RF, Theorem M induction, m = 2). Numerics episode: a hill-climb
+  reported ratio 7.2 for a 2-term sum; traced to an unconverged Newton point returned by my zero finder (|h| ≈ 4.9 at the
+  "zero"); with explicit zeros of 2-term sums (3000 cases) the max ratio is 0.151. Finder fixed (contour moment
+  (1/2πi)∮ z h'/h + Newton + residual check, else subdivide). Rerun: 694 certified sums (n ≤ 6, σ ≤ 30, four families incl.
+  polynomial-like and two-clump): max ratio 0.154. Hill-climb rerunning. Next: hostile self-check of every step (§10).
+- 05:17 Hostile self-pass of §§4–8 done (no gap found); §§9–10 (issues, verdicts) written. More evidence for Lemma F: hill-climb
+  (σ ≤ ~25, n ≤ 5) max ratio 0.158; two-term sums with exact zeros, σ ∈ {10,…,2000}, log|c_2/c_1| ∈ [−40,40]
+  (`check_K0_twoterm.py`): max ratio 0.193 — there |β + R'/R| ≈ σ/2 (Im β ≈ midpoint frequency), so 3.81σ is generous.
 
 ## 3. Conventions and inputs (normalizations matter for the constants)
 - H f(s) = (1/π) p.v.∫ f(t)/(s−t) dt; for a finite positive measure μ, Hμ(s) = lim_{ε→0} (1/π)∫_{|s−t|>ε} dμ(t)/(s−t).
@@ -197,9 +205,9 @@ Each q_j is a sum of m_j ≤ m−1 clusters of the required form, so the inducti
 bound x̃(x) gives sup_I|q_j| ≤ C' e^{B'(x̃(x)) n_j} sup_G|q_j| ≤ C' e^{B'(x̃(x)) n} Γ* m_S. Summing over k' ≤ m groups:
 sup_I|P| ≤ m Γ* C' e^{B'(x̃(x)) n} m_S ≤ C_m e^{B_m(x) n} m_S. ∎
 
-*Comments.* (1) The constants depend only on m, κ and the absolute constants A_N, C_I, C_H (and 7.2 from C1). (2) The induction
-gives B_m(x) of order x^{c/m!}-type powers (each level replaces x by ≍ x^{1/(2m)} inside B'), i.e. B_m(x) → 0 but very slowly;
-x_m is astronomically small (x_2 ≲ 10^{−25} with A_N = 316). (3) No monotonicity of B_{m'} is needed: the induction hypothesis
+*Comments.* (1) The constants depend only on m, κ and the absolute constants A_N, C_I, C_H (and 7.2 from C1). (2) Each level replaces x by
+x̃(x) ≍ x^{1/(2m)} inside B', and B_1(y) ≍ y^{1/3}, so B_m(x) = O_{m,κ}(x^{1/(3·2^{m−1}·m!)}) (B_2 ≍ x^{1/12}, B_3 ≍ x^{1/144}):
+B_m(x) → 0 but very slowly; x_m is astronomically small (x_2 ≲ 10^{−25} with A_N = 316). (3) No monotonicity of B_{m'} is needed: the induction hypothesis
 is applied with the explicit measure bound x̃(x) ≤ x_{m'}. (4) Overlapping or nested bands are harmless: they lie in one component
 of U. (5) The only place where the scale window matters is (X2): the inner spread σ_j ≤ κn_j + (m−1)T_{i*} must be ≪ γ = T_{i*+1}
 by the factor 8π·3.81(m−1)/ε*; the measure loss uses the same ratio.
@@ -216,8 +224,33 @@ All three regimes are covered, the RF gap hypothesis holds exactly when the gap 
 step specializes correctly. Numerically (orientation only; A_N = 316, C_I = 8π/15 from Ingham's cosine weight, C_H ≈ 1.347):
 Γ_2 ≈ 2.3·10³, ε_0(2) ≈ 2.2·10^{−4}, A_2 ≈ 1.4·10⁵, x_2 ≈ 10^{−25}, B_2(x) ≈ 10³ x^{1/12}.
 
-## 9. Verdicts (to be filled)
-- (1) Lemma W: pending
-- (2) Lemma RF: pending
-- (3) Theorem M: pending
-- (4) m = 2: pending
+## 9. Issues found / points a referee should check in the written proof (I could not compare: reading it is not permitted)
+- (I1) *Normalization of C_H.* C_Z = 2π(1+C_H) holds for H = (1/π)p.v.∫ f(t)/(s−t)dt. With H̃ = p.v.∫ (no 1/π) and constant
+  C̃_H = πC_H, the same proof gives C_Z = 2(π + C̃_H), and RF's coefficient would read 4(π + C̃_H)/ε_0. Harmless, but the written
+  proof should state the convention. The interval count is ≤ N (the statement's N+1 is weaker).
+- (I2) *Im β.* Freezing h_g to a constant on windows of length 4π/γ needs a bound on the full log-derivative, including Im β.
+  The paper (Theorem A) bounds only Re β. A bound on Im β is NOT in the paper; I proved |Im β| ≤ σ + π(2(n'−1)+N)/(2η) +
+  Σ_W η/(2(1−η)) (Lemma F(c), horizontal-segment argument count via Langer (a) applied to Im(ξ̄p)), which uses "lowest active
+  frequency 0". The stated K_0 = 13.6(n−1) + 3.81σ is exactly Re β + Im β (η = 1/2) + Σ_W rounded up, so the written proof very
+  likely contains this step; a referee should confirm that it is actually proved there (not only quoted from the paper).
+- (I3) *Window count.* Each Lemma-W interval can meet 2 windows of a fixed grid. A fixed grid gives |I∖G| ≤ 2x + ℓ[(A+2)ΣN_g + 2];
+  to get the stated (A+1)(n + π^{−1}Σσ_g) + k + 1 one needs, e.g., shift-averaging of the grid (§6 Step 1) or a cruder use of
+  N_g + 1 ≤ n_g + σ_g/π. Either version suffices for Theorem M.
+- (I4) *Theorem M.* The induction closes with explicit (astronomical) constants; B_m(x) = O(x^{1/(3·2^{m−1}m!)}). Points to check
+  in the written proof: (i) gaps are defined between components of the union of the *allowed* bands (overlaps handled);
+  (ii) the empty scale window must exist: m windows vs ≤ m−1 gaps; (iii) inner spreads include the merged gaps (≤ (m−1)T_{i*}),
+  which is why RF's gap hypothesis needs T_{i*+1}/T_{i*} ≳ 8π·3.81(m−1)/ε_0; (iv) zero groups must be discarded before RF; with
+  a single surviving group the induction hypothesis applies directly; (v) the induction hypothesis is applied with the explicit
+  measure bound x̃(x) ≤ x_{m'} (no monotonicity of B_{m'} needed).
+- (I5) *Dependencies.* C1 (taken as established, per the task), (NT), (Ing), (Kol), and from `paper/turan-constant`: Langer (a),(b),
+  Hadamard grouping, Lemma `lem:far`, eq. `logder`, the |Re β| argument — all re-checked line by line for W = 1.
+- Numerics (evidence only): Lemma W and the freezing bound of Lemma F are far from tight on all tested examples (ratios ≤ 0.16 of
+  the bound for Lemma F, ≤ 2.24/14.75 for Lemma W).
+
+## 10. Verdicts (level 2; independent reconstruction; comparison with `constructor_A.md` not performed — not permitted)
+- (1) **Lemma W: VALID** — C_Z = 2π(1+C_H) (H normalized with 1/π); at most N closed intervals.
+- (2) **Lemma RF: VALID** — with exactly the stated constants (Γ_k, ε_0, K_0 = 13.6(n_g−1)+3.81σ_g, measure bound); my proof gives
+  the slightly smaller |I∖G| ≤ 2x + (4π/γ)[(4π(1+C_H)/ε_0 + 1)(n − k + π^{−1}Σσ_g) + 2]. Key extra ingredient: the Im β bound (I2).
+- (3) **Theorem M: VALID** — induction on m from C1 and RF, scales T_i = n x^{−i/(2m)}, empty scale window, groups, RF + induction
+  hypothesis on G; x_m, C_m = mΓ_m max_{m'<m}C_{m'}, B_m explicit, B_m(0+) = 0.
+- (4) **m = 2: VALID** — all gap regimes covered; B_2(x) ≍ x^{1/12}, C_2 = 2Γ_2, x_2 ≈ 10^{−25}.

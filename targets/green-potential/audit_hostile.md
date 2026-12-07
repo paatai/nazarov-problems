@@ -2,7 +2,7 @@
 
 Author: Curated by Paata Ivanisvili.
 
-Status: complete except §D13 (independent numerics, being added).
+Status: complete.
 Audited files: `constructor_A.md` version 3, `NOTE.md`, `code_A/` (n1, n2, n3, n3b).
 Source: Nazarov–Treil–Volberg (NTV), J. Amer. Math. Soc. 12 (1999), §8 = `data/src/P011/main.tex`, lines 1969–2250.
 Cited papers read in their TeX sources (kept outside the repository): arXiv:1001.4043 (LSUT, J. Funct. Anal. 263 (2012)),
@@ -53,7 +53,7 @@ reading R4 for all conditions, are not settled by audited claims.
 | id | claim (constructor A) | verdict | novelty |
 |----|------------------------|---------|---------|
 | A1 | Prop. 1: $\sup_zw(z)v(z)\le\|H\|^2$, so (8.1) is necessary | VALID | KNOWN (Treil, in Sarason's note, *Linear and Complex Analysis Problem Book 3*, Part I (1994) pp. 318–319; NTV arXiv:1003.1596 §3; Lacey's primer) |
-| A2 | Prop. 2: one weight $w=1/v$, $v\in A_2$ ⇒ (8.1)–(8.6) | VALID | KNOWN in substance (Petermichl–Wittwer, Michigan Math. J. 50 (2002) 71–87, §3); the proof here is independent |
+| A2 | Prop. 2: one weight $w=1/v$, $v\in A_2$ ⇒ (8.1)–(8.6) | VALID | KNOWN in substance (Petermichl–Wittwer, Michigan Math. J. 50 (2002), §3); the proof here is independent |
 | A3 | Lemma 4: separated supports ⇒ $H$ bounded, (8.1), (8.4) | VALID | boundedness is folklore; the (8.4) part is NEW AS FAR AS WE CAN TELL (elementary) |
 | A4 | Thm. 3: $H$ bounded, (8.2), (8.3), (8.5), (8.6) all fail | VALID (reading R1) | NEW AS FAR AS WE CAN TELL |
 | A5 | Cor. 3': $\|H\|\le C$, constants $\gtrsim\log\frac1\delta$ | VALID | NEW AS FAR AS WE CAN TELL |
@@ -305,7 +305,23 @@ I recomputed every constant:
   * n3 at $N_A=10$ (150 intervals): at the zeros, dual ratio $15.7686$ at $[0.999252,1.00039]$, forward ratio $18.6011$, $A_2$
     ratio $29.66$, and dual ratio on $[0,1]$ equal to $1.8\cdot10^{-22}$. At the centres, dual ratio on $[0,1]$ equal to $3.0479$.
   * n3b: limit $\approx16.4$ along the self-similar family.
-* **Independent check:** `code_audit/a1_stepC_check.py`, results below (being added).
+* **Independent check:** `code_audit/a1_stepC_check.py`, written from scratch, single thread, 3.4 s; output in
+  `code_audit/a1_output.txt`. It discretises $\omega$ at generation 16 with the exact logarithmic formula. The error is second
+  order, because each generation-16 piece is symmetric.
+  * **(F1):**
+    * $u_0=0.129472$, $\theta_0=0.388417$, $c_0=0.111583$.
+    * The zeros of levels $<7$ (127 of them) have $\max|z-\dot z|/|G|=0.2322$. The per-level maxima $0.1076, 0.1620, 0.1933, 0.2125,
+      0.2245$ agree with n2 to all six printed digits.
+    * $\min\mathrm{dist}(z,\partial G_z)/|G_z|=0.268\ge c_0$.
+  * **(C1), (C2)** at 25 200 random points of the cones $S_z$ ($N=6$, $\epsilon=\epsilon_*$). The minimum ratios of actual to claimed
+    value are $1.88$ for $|\nabla W_N|$, $2.94$ for $W_N$ (upper bound) and $25.8$ for $\partial_\eta V_N$. All are at least 1.
+  * **Cone integral $\mathcal B_N(\phi)$** over $\bigcup_zS_z$, by Gauss quadrature, for $N=2,\dots,7$:
+    * $\mathcal B_N/N=0.00204, 0.00222, 0.00234, 0.00241, 0.00246, 0.00250$;
+    * each generation contributes $0.0019$–$0.0027$;
+    * so the growth is linear, about $800\,c_*$ per generation (claimed lower bound $c_*=3.09\cdot10^{-6}$), with
+      $\|\phi\|^2_{L^2(W_N)}=N$.
+
+  This confirms the mechanism of Step C ("one unit per generation") and the direction of every inequality used.
 
 ## Literature
 
@@ -332,13 +348,12 @@ I recomputed every constant:
 * **Prop. 1: KNOWN.**
   * Treil's complex-variable argument is in Sarason's note "Products of Toeplitz operators", *Linear and Complex Analysis Problem
     Book 3*, Part I (1994), pp. 318–319.
-  * Lacey's primer (TeX line 1065) and Lacey II (arXiv:1301.4663, footnote 1) attribute the necessity of the full Poisson $A_2$
-    condition to it.
-  * A complex-variable proof is in NTV arXiv:1003.1596, §3.
-  * Real-variable proofs are in LSUT and in the primer.
-  * The constructor's commutator proof is this argument.
-* **Prop. 2: KNOWN in substance.** Petermichl–Wittwer (Michigan Math. J. 50 (2002) 71–87, §3) prove, for one weight $\omega$ with
-  $Q=\sup_z\omega(z)\omega^{-1}(z)$:
+  * Lacey's primer (TeX line 1065) attributes the necessity of the full Poisson $A_2$ condition to this argument, "with close analogs"
+    in NTV's papers, and says a real-variable proof is in LSUT.
+  * NTV arXiv:1003.1596, §3 ("Necessity in the Main Theorem", TeX lines 660ff.) uses the commutator $H_\mu-M_{\bar b_a}H_\mu M_{b_a}$
+    with a Blaschke factor $b_a$. This is the constructor's proof, up to notation.
+* **Prop. 2: KNOWN in substance.** Petermichl–Wittwer ("A sharp estimate for the weighted Hilbert transform via Bellman functions",
+  Michigan Math. J. 50 (2002), §3) prove, for one weight $\omega$ with $Q=\sup_z\omega(z)\omega^{-1}(z)$:
   * $G(|\nabla\omega^{-1}|^2\omega)\le cQ^2\omega^{-1}$ and $G(|\nabla\omega|^2\omega^{-1})\le cQ^2\omega$. These are (8.3) and (8.2)
     for $w=\omega^{-1}$, $v=\omega$.
   * With $\alpha=\frac{|\nabla\omega||\nabla\omega^{-1}|}{\omega\omega^{-1}}$, the $H_0$ density: $G(\alpha\omega)\le cQ\omega$,
@@ -399,8 +414,10 @@ I recomputed every constant:
     of $x_n$ has length $\lesssim2^{-n}$, so $\int_{C_{x_n}}|\log|t-x_n||\,dt\lesssim2^{-n}(n+1)$; the cell of $0$ contributes
     $\le\int_{-1}^0|\log|t||dt+O(1)$; and $\min(d,1)=1$ off $[-1,\frac32]$. Hence $\log\tilde w,\log\tilde v\in L^1(\mathbb T)$ (also
     $\log\tilde w\le\tilde w$).
-  * Consequently $\tilde w=|g|^2$ and $\tilde v=|f|^2$ with $f,g$ outer, the Toeplitz product $T_fT_{\bar g}$ is bounded (Sarason's
-    setting), and (8.2), (8.3), (8.5), (8.6) all fail.
+  * Consequently $\tilde w=|g|^2$ and $\tilde v=|f|^2$ with $f,g$ outer. The Riesz projection $P_+=\frac12(I+iH)$ is bounded
+    $L^2(\tilde w^{-1})\to L^2(\tilde v)$, because the identity is: $\tilde w\tilde v\le\|H\|^2$ on $\mathbb T$ by Prop. 1 and
+    nontangential limits. So the Toeplitz product $T_fT_{\bar g}$ is bounded (Sarason's setting), and (8.2), (8.3), (8.5), (8.6) all
+    fail.
 * **S2 (NTV's literal setting).** Let $(\tilde w,\tilde v)$ be the S1 pair (or the pair of Theorem 3, or of 3+) and $0<\epsilon\le1$.
   Put $w_*=\tilde w+\epsilon$ and $v_*=\tilde v$. Then $w_*\ge\epsilon$, so trigonometric polynomials are dense in $L^2(w_*^{-1})$
   and NTV's literal definition applies. Moreover $v_*\le2$, and the following hold:

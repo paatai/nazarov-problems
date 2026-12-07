@@ -1,3 +1,4 @@
 p=2.5 (a,b)=(0.3,0.3) eps=1.0 r=0.5: K=32 M=4096  two-block init LB=1.017294  optimized LBblk=1.051803  UB0=||Psi||_p=1.121955  T=1.304063  [55s]
 p=2.5 (a,b)=(0.3,0.3) eps=1.0 r=0.9: K=160 M=4096  two-block init LB=1.098390  optimized LBblk=1.178539  UB0=||Psi||_p=1.240194  T=1.304063  [64s]
 p=2.5 (a,b)=(0.3,0.3) eps=1.0 r=0.95: K=319 M=8192  two-block init LB=1.134880  optimized LBblk=1.212947  UB0=||Psi||_p=1.264445  T=1.304063  [53s]
+p=2.5 (a,b)=(0.3,0.3) eps=1.0 r=0.99: K=1599 M=32768  two-block init LB=1.207557  optimized LBblk=1.260437  UB0=||Psi||_p=1.295399  T=1.304063  [84s]

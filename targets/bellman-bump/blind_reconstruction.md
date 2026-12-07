@@ -5,6 +5,15 @@ statements). Material read: `targets/ROLES.md`; `NOTE.md` §§1–3 only; source
 NOT read (as instructed): `constructor_A.md`, `code_A/`, `NOTE.md` §§4–6, any audit file.
 Code: `code_blind/chain_check.py` (exact rational arithmetic, runs in about 2 s).
 
+**Disclosure.** After all proofs, verdicts and exact checks below were complete, a keyword search over `NOTE.md`
+(meant to locate a label in §2) unintentionally displayed a few one-line entries from §§4–6:
+- claims-table rows C1, C4, C5, C6 and C9;
+- open-problem items 1, 3 and 4.
+No proof text was shown. Row C9 lists (W)_K for large K as open, with a heuristic threshold δ₁/c ≈ 4/K. That agrees
+with Theorem S and Remark 1 below, which were derived before and independently of it. Nothing in this file was
+changed in response to that content. Only this disclosure was added; Remark 2 was then given a cleaner proof that had
+been planned beforehand, plus a corrected reference to the label Q-nod (NOTE §2).
+
 ## Verdicts (level 1)
 
 | claim | verdict | how |
@@ -168,8 +177,13 @@ gives the contradiction.
 Exact check (`chain_check.py`, sections "slide scheme" and "general recipe"): with Fractions, every barycentre,
 membership, (c_K)-threshold and segment condition (quadratics in t checked exactly on [0,1], strictness on (0,1)) is
 verified. The net is checked against the closed form above, and against the lower bound cτKs_n for the recipe. Cases
-include K = 1 with δ₁ = 3c and 3.7c (> 2c); K = 3 with δ₁ = 0.4·c/… and δ₁ = 1.25c (> c, between ρ₃c = 0.735c and
-4c/3); K = 10, 20, 7; and a second u-scale (u₀ = 7/3), which gives the same net, confirming the rescaling invariance.
+include:
+- K = 1 with δ₁ = 3c and 3.7c (> 2c);
+- K = 3 with (c, δ₁) = (1/3, 0.4) (ρ₃c = 0.245 < δ₁ < 4c/3 = 0.444) and (1, 1.25) (ρ₃c = 0.735 < δ₁ < 4c/3 = 1.333,
+  so δ₁ > c);
+- K = 10 and K = 20 with δ₁ strictly between ρ_K c and 4c/K;
+- the recipe at K = 1, 7, 20, run at two u-scales (u₀ = 1 and 7/3). The nets are identical, confirming the rescaling
+  invariance.
 
 ## Remarks (not needed for the verdicts)
 
@@ -181,16 +195,20 @@ include K = 1 with δ₁ = 3c and 3.7c (> 2c); K = 3 with δ₁ = 0.4·c/… and
    - harvest needs −g'(x) ≥ c/max(K,x)² (equality holds);
    - reset needs (x²g)' ≤ δ₁x, i.e. 4c/K − 3cx/K² ≤ δ₁ on [0,K] and c ≤ δ₁x on [K,∞);
    - towers need g decreasing and x·g(x) nondecreasing.
-   Since W/u is R_κ-invariant, no such cycle has positive net when δ₁ ≥ 4c/K, and the slide meets this potential with
-   equality along the way. However W = −(L²/v)g(AL/(uv)) is **not** concave (see Remark 2). So cycles with two alive
-   branches might beat 4c/K; this was not explored. Theorem S is not claimed sharp for (W).
-2. **[proved, about an ansatz only]** If B = u·(C − Ψ(uv, L, A)) with Ψ 1-homogeneous in (uv, L), i.e.
-   Ψ = sψ(L/s, A) with s = uv, then concavity of B forces 2ψ = rψ_r and ψ_A ≡ 0. The reason: the Hessian restricted to
-   the plane spanned by the R_κ-direction and the (v,L)-ray direction is [[*, (2ψ − rψ_r)·s],[(2ψ − rψ_r)·s, 0]], and
-   the A-direction adds a cross term 2sψ_A with no matching square term. This contradicts (c_K). So any admissible B
-   would have to break the (v,L)-scaling at small scales, and the log-type ways of doing so conflict with (d) and (a)
-   (compare the divergence of the source's B₂ when ε ≡ 1). This suggests that nonexistence might hold for every δ₁
-   (question Q-nod of NOTE §2), but I have **no proof** of that.
+   Since W/u is R_κ-invariant, no such cycle has positive net when δ₁ ≥ 4c/K. The potential is exactly tight on the slide's
+   radial towers (x = A·r is unchanged by a radial tower from A = 1/λ to A = 1), and tight up to O(λ − 1) on its
+   harvests. However W = −(L²/v)g(AL/(uv)) is **not** concave: it is 1-homogeneous in (v, L) with W_A ≠ 0, so
+   Remark 2 applies. So cycles with two alive branches might beat 4c/K; this was not explored. Theorem S is not
+   claimed sharp for (W).
+2. **[proved, about an ansatz only]** Let B be C² and concave on int Ω̂, and suppose B − Cu is positively
+   1-homogeneous in (v, L) for some constant C. Example: B = u(C − sψ(L/s, A)) with s = uv, which is the
+   "scale-free" ansatz suggested by the R_κ symmetry. Then B_A ≡ 0, contradicting (c_K).
+   *Proof.* For d = (0, v, L, 0), t ↦ B(x + td) is affine, so dᵀD²B d = 0. Since D²B ≤ 0, this gives D²B·d = 0. In
+   particular 0 = ∂_A(vB_v + LB_L) = ∂_A(B − Cu) = B_A, by Euler's identity. ∎
+   So any admissible B would have to break the (v,L)-scaling at small scales. **[heuristic]** The log-type ways of
+   doing so seem to conflict with (d) and (a) (compare the divergence of the source's B₂ when ε ≡ 1). This suggests
+   that nonexistence might hold for every δ₁ ≥ 0, which a negative answer to Q-nod in NOTE §2 would imply. I have
+   **no proof** of that.
 
 ## Final summary (level 1)
 
