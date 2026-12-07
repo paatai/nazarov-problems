@@ -1,7 +1,191 @@
-STATUS: IN PROGRESS (started 2026-12-07 14:15 UTC). Blind reconstructor A, level 1. Nothing below is final yet.
+STATUS: IN PROGRESS (2026-12-07 ~14:55 UTC). Sections 0–3 (Lemma Q, A1, A2) written; A3 being written. Blind reconstructor A, level 1.
 
 # Blind reconstruction A — target rough-burgers (claims A1–A3)
 
-Sources used: `blind_statements_A.md`, `NOTE.md` §§1–5 only, KNS source `data/src/P046/main.tex` (§1 definition, §5),
-companion paper `paper/burgers-continuity/main.tex` (Prop. 4.2, Lemmas 2.2, 2.6, 3.5, 4.4, Theorem A), general literature.
-Not opened: `constructor_A.md`, `NOTE.md` §§6–7, any audit file, `blind_statements_B.md`, `code_A/`.
+Sources used: `blind_statements_A.md`; `NOTE.md` §§1–5 only; KNS source `data/src/P046/main.tex` (§1 definition of weak solution,
+TeX l. 211–229; §5); the companion paper `paper/burgers-continuity/main.tex` (Prop. 4.2, Lemmas 2.2, 2.6, 3.5, 4.4, Theorem A);
+standard Hardy-space theory. Not opened: `constructor_A.md`, `NOTE.md` §§6–7, any audit file, `blind_statements_B.md`, `code_A/`.
+Level: 1 (statements only). No git write command was run.
+
+## 0. Conventions and standard facts
+
+𝕋 = ℝ/ℤ, f̂(k) = ∫_𝕋 f e^{−2πikx} dx, m = Lebesgue measure on 𝕋 (identified with normalized arc length on ∂𝔻 via x ↦ e^{2πix}).
+H̃ has symbol −i sgn k; Λ has symbol 2π|k|; Λ = ∂_x H̃ = H̃ ∂_x. For real f, g ∈ L²: ∫ f H̃g = −∫ (H̃f) g (Parseval, the symbol is odd and
+purely imaginary), H̃² f = −f + f̂(0), and ∫ H̃f = 0. The p.v. formula H̃f(x) = p.v.∫_0^1 f(y) cot π(x−y) dy has this symbol
+(∫_0^1 sin 2πs cot πs ds = 1, so H̃ sin 2πx = −cos 2πx); the numerics below use that formula, so they test the stated sign.
+
+Hardy spaces on 𝔻 (references: P. L. Duren, *Theory of H^p spaces*, 1970, Thms 1.1–1.2, 2.2, 3.1, 3.2; equivalently Rudin, *Real and
+Complex Analysis*, Ch. 11, 17).
+- (H1) If F(z) = Σ_{k≥0} a_k z^k with Σ|a_k|² < ∞ (F ∈ H²), then F(re^{2πix}) → F*(x) in L²(𝕋) and for a.e. x radially, F* has
+  Fourier coefficients a_k (k ≥ 0) and 0 (k < 0). If F extends continuously to a boundary point, F* equals that value there (a.e.).
+- (H2) *Conjugate relation in H².* If F ∈ H² and a = Re F*, b = Im F*, then b = H̃a + Im F(0) and â(0) = Re F(0).
+  Proof: â(k) = ½(F̂*(k) + conj F̂*(−k)), b̂(k) = (2i)^{−1}(F̂*(k) − conj F̂*(−k)). For k ≥ 1 this gives â(k) = ½a_k, b̂(k) = −i·½a_k
+  = −i â(k); for k ≤ −1, â(k) = ½ conj a_{|k|}, b̂(k) = i â(k); in both cases b̂(k) = −i sgn(k) â(k). For k = 0: â(0) = Re a_0,
+  b̂(0) = Im a_0. ∎
+- (H3) If F ∈ H¹ then F is the Poisson integral of F* (Duren Thm 3.1). A bounded harmonic function in 𝔻 has radial limits a.e. and
+  is the Poisson integral of them (Duren Thm 1.1–1.2 / Fatou).
+- (H4) If F is analytic in 𝔻 with Re F > 0, then F ∈ H^p for every p < 1 (Duren Thm 3.2).
+- (H5) *Löwner's lemma* (proved here). Let I be a non-constant inner function, a = I(0), P_a(ζ) = (1−|a|²)/|ζ−a|². Then the
+  image of m under I* is P_a dm: m(I* ∈ B) = ∫_B P_a dm for every Borel B ⊂ ∂𝔻. In particular m(I* = 1) = 0 and
+  m(I* ∈ J) ≥ ((1−|a|)/(1+|a|)) m(J) > 0 for every non-degenerate arc J.
+  Proof: |I| < 1 in 𝔻 (maximum principle), |I*| = 1 a.e. For g ∈ C(∂𝔻) let G be its Poisson integral, continuous on the closed
+  disc and harmonic inside. G∘I is bounded and harmonic (locally G = Re of an analytic function). At a.e. ζ, I(rζ) → I*(ζ) ∈ ∂𝔻,
+  so G(I(rζ)) → g(I*(ζ)). By (H3), G(a) = G(I(0)) = ∫ g∘I* dm; also G(a) = ∫ g P_a dm. Riesz representation gives the claim. ∎
+
+## 1. The map q
+
+Let A(ζ) = artanh ζ = Σ_{j≥0} ζ^{2j+1}/(2j+1) = ½ Log((1+ζ)/(1−ζ)) on 𝔻 (principal Log; Re((1+ζ)/(1−ζ)) = (1−|ζ|²)/|1−ζ|² > 0).
+A is odd, so A(ζ)² = Σ_{n≥1} c_n ζ^{2n} with
+
+  c_n = Σ_{j+l=n−1} 1/((2j+1)(2l+1)) = (1/2n) Σ_{j+l=n−1} (1/(2j+1) + 1/(2l+1)) = h_n/n,  h_n := Σ_{j=0}^{n−1} 1/(2j+1),
+
+using (2j+1)+(2l+1) = 2n. Comparison with ∫dx/(2x+1) gives ½ log(2n+1) ≤ h_n ≤ 1 + ½ log(2n−1). Put
+E(z) := Σ_{n≥1} c_n z^n and q(z) := 1 + (8/π²) E(z) (z ∈ 𝔻). Then E(ζ²) = A(ζ)², i.e. q(z) = 1 + (8/π²)(artanh √z)² for either
+choice of √z. Since Σ c_n² < ∞, E ∈ H² (indeed q ∈ H^p for all p < ∞, Lemma Q(iv)).
+
+Let Ω := {X + iY : X > ½(1 + Y²)} (the convex side of the parabola X = ½(1+Y²)).
+
+**Lemma Q.** (i) q is a conformal bijection of 𝔻 onto Ω, q(0) = 1.
+(ii) q extends continuously to 𝔻̄ \ {1}; for 0 < x < 1, q(e^{2πix}) = ½(1 + V(x)²) + iV(x), where V(x) = (2/π) log cot(πx/2).
+Hence q maps ∂𝔻 \ {1} bijectively onto ∂Ω, and |q(z)| → ∞ as z → 1 in 𝔻̄ \ {1}.
+(iii) q: 𝔻̄ \ {1} → Ω̄ is a homeomorphism.
+(iv) |q(ζ)| ≤ C (1 + log²|1−ζ|) for ζ ∈ 𝔻 (absolute C). Consequently, for every non-constant inner function I, q∘I ∈ H^p for
+all p < ∞, and (q∘I)* = q(I*) a.e.
+
+*Proof.* (i) tanh maps the strip S = {|Im w| < π/4} conformally onto 𝔻 (w ↦ e^{2w} maps S onto the right half plane, and
+ξ ↦ (ξ−1)/(ξ+1) maps that onto 𝔻); its inverse is A. The map w ↦ tanh² w from S onto 𝔻 identifies exactly w and −w (tanh is
+odd and injective on S), and so does w ↦ w². Hence E(tanh² w) = w² defines E as a bijection of 𝔻 onto S² := {w² : w ∈ S}.
+For w = a + ib ∈ S: Re w² − (4/π²)(Im w²)² + π²/16 = (1 − 16b²/π²)(a² + π²/16) > 0, so S² ⊂ {X' > (4/π²)Y'² − π²/16}.
+Conversely, if X' > (4/π²)Y'² − π²/16, a square root w = a+ib of X'+iY' has b² = ½(√(X'²+Y'²) − X'), and b² < π²/16 ⟺
+√(X'²+Y'²) < X' + π²/8 ⟺ Y'² < (π²/4)X' + π⁴/64 (the right side of the parabola condition also gives X' + π²/8 > 0), which is
+the hypothesis. So S² = {X' > (4/π²)Y'² − π²/16}, and X = 1 + (8/π²)X', Y = (8/π²)Y' turns this into X > ½(1 + Y²).
+(ii) The formula ½Log((1+ζ)/(1−ζ)) is continuous on 𝔻̄ \ {±1}, because there (1+ζ)/(1−ζ) lies in the closed right half plane minus
+{0}. Near z₀ ∈ ∂𝔻 \ {1} choose a continuous branch of √z; √z₀ ≠ ±1, so E = A(√z)² is continuous at z₀. For z = e^{2πix}, 0<x<1,
+take √z = e^{iθ}, θ = πx ∈ (0,π): (1+e^{iθ})/(1−e^{iθ}) = i cot(θ/2) with cot(θ/2) > 0, so A(e^{iθ}) = ½ log cot(πx/2) + iπ/4
+= (π/4)(V(x) + i), E = (π²/16)(V² − 1 + 2iV), q = ½(1+V²) + iV. Since V: (0,1) → ℝ is a bijection (A1(a)), q maps ∂𝔻 \ {1}
+bijectively onto ∂Ω. If z → 1 in 𝔻̄ \ {1}, the root s of z with Re s ≥ 0 tends to 1, and |A(s)| ≥ Re A(s) = ½ log(|1+s|/|1−s|) → ∞.
+(iii) By (i), (ii) and Ω ∩ ∂Ω = ∅, q is a continuous bijection 𝔻̄ \ {1} → Ω̄. It is proper: if K ⊂ Ω̄ is compact, |q| > max_K |w|
+near 1, so q^{−1}(K) is a closed subset of {z ∈ 𝔻̄ : |z−1| ≥ δ}. A proper continuous bijection of locally compact Hausdorff spaces is
+a homeomorphism.
+(iv) Let s be the root of ζ with Re s ≥ 0. Then |1+s| ∈ [1,2), |1−s| = |1−ζ|/|1+s| ∈ [|1−ζ|/2, |1−ζ|], and
+|arg((1+s)/(1−s))| < π/2, so |A(s)| ≤ ½(log 2 + |log|1−ζ|| + log 2 + π/2), which gives the bound. Let I be a non-constant inner
+function and F = 1 − I. Then Re F > 0 and Re(1/F) = Re F/|F|² > 0 in 𝔻, so F, 1/F ∈ H^{1/2} by (H4). For m ≥ 1,
+log^{2m} t ≤ C_m (t^{1/2} + t^{−1/2}) (t > 0), so ∫|q(I(re^{2πix}))|^m dx ≤ C(1 + ‖F‖^{1/2}_{H^{1/2}} + ‖1/F‖^{1/2}_{H^{1/2}}) uniformly in
+r < 1. Finally, at a.e. x, I(re^{2πix}) → I*(x) ∈ ∂𝔻 \ {1} (H5), and q is continuous on 𝔻̄ \ {1}, so (q∘I)* = q(I*) a.e. ∎
+
+## 2. Claim A1
+
+### A1(a) — VALID
+θ = πx/2 runs over (0, π/2) as x runs over (0,1); cot is a decreasing bijection (0,π/2) → (0,∞) and log is an increasing
+bijection (0,∞) → ℝ, so V is a strictly decreasing bijection (0,1) → ℝ, V(0+) = +∞, V(1−) = −∞. V(1−x) = (2/π) log cot(π/2 − πx/2)
+= (2/π) log tan(πx/2) = −V(x). The function θ cot θ decreases on (0, π/2) (its derivative is (½ sin 2θ − θ)/sin²θ < 0) from 1 to
+π/4 at θ = π/4; hence for 0 < x ≤ ½
+
+  1/(2x) ≤ cot(πx/2) ≤ 2/(πx),  so 0 ≤ V(x) ≤ (2/π) log(2/(πx))  (cot(πx/2) ≥ 1 on (0, ½]).
+
+By the antisymmetry, ∫_𝕋 |V|^p = 2∫_0^{1/2} V^p ≤ 2(2/π)^p ∫_0^{1/2} log^p(2/(πx)) dx < ∞ for every p < ∞. V is continuous on (0,1) and
+V(x) → ∞ as x → 0+, so {V > M} contains an interval for every M: V ∉ L^∞. For c ≥ 0, ∫_𝕋 e^{c|V|} = 2∫_0^{1/2} cot(πx/2)^{2c/π} dx,
+and the integrand lies between (2x)^{−2c/π} and (πx/2)^{−2c/π}; it is integrable iff 2c/π < 1. For c < 0 the integrand is ≤ 1.
+So ∫ e^{c|V|} < ∞ iff c < π/2. Finally V ∈ L¹ and x ↦ 1−x preserves m, so V̂(0) = ∫V = −∫V = 0. ∎
+
+### A1(b) — VALID. V̂(k) = −(4i/π²) sgn(k) h_{|k|}/|k| (k ≠ 0), i.e. V(x) = (8/π²) Σ_{k≥1} (h_k/k) sin 2πkx.
+By Lemma Q(ii) and (H1), the boundary function of E ∈ H² is E*(x) = (π²/16)(V(x)² − 1 + 2iV(x)) for a.e. x, and Ê*(k) = c_k (k ≥ 1),
+Ê*(k) = 0 (k ≤ 0). Hence V = (8/π²) Im E*, and by the formula for b̂ in (H2), V̂(k) = (8/π²)(2i)^{−1}c_k = −(4i/π²) h_k/k for
+k ≥ 1, V̂(−k) = conj V̂(k). (Numerically confirmed to 12 digits for k = 1, 2, 3, 5, 10; see §6.) Therefore
+
+  ‖V‖²_{H^s} = Σ_{k≠0} |k|^{2s} |V̂(k)|² = (32/π⁴) Σ_{k≥1} k^{2s−2} h_k²,  with 1 ≤ h_k ≤ 1 + ½ log(2k).
+
+If s < ½, k^{2s−2}(1 + ½ log 2k)² is summable (2 − 2s > 1). If s ≥ ½, the terms are ≥ k^{−1}, and the series diverges. So
+V ∈ H^s iff s < ½ (for s ≤ 0 trivially, since V ∈ L²). ∎
+By-product: Ê*(0) = E(0) = 0 gives ∫V² = 1 (also = (32/π⁴) Σ h_k²/k² = 1, i.e. Σ h_k²/k² = π⁴/32, checked numerically).
+
+### A1(c) — VALID (sign checked)
+Let G := −(8i/π²) E ∈ H², G(0) = 0. By Lemma Q(ii), G* = −(8i/π²)(π²/16)(V² − 1 + 2iV) = V + i(1 − V²)/2 a.e. By (H2) with
+Im G(0) = 0: (1 − V²)/2 = H̃V a.e., i.e. ½V² + H̃V = ½ a.e. ∎
+Sign check: at x = ½, V = 0 and the p.v. integral ∫ V(y) cot π(½ − y) dy = ∫ V(y) tan πy dy has positive integrand on both halves, so
+H̃V(½) > 0, consistent with H̃V(½) = ½. With the opposite convention (symbol +i sgn k) the identity would hold for −V instead.
+Numerically, ½V² + H̃V (p.v. quadrature, 30 digits) equals 0.5 to all printed digits at x = 0.03, 0.1, 0.25, 0.5, 0.77, 0.95.
+
+### A1(d) — VALID
+Let φ ∈ C_c^∞(𝕋 × [0,∞)), supp φ ⊂ 𝕋 × [0, T₁]. Since V ∈ L¹, Fubini gives ∫_0^∞∫ V φ_t = ∫ V(x)(φ(x,T₁) − φ(x,0)) dx = −∫ Vφ(·,0).
+For each t, with Λφ = H̃(φ_x), the skew-adjointness of H̃ on L² (V ∈ L², φ_x smooth) and A1(c):
+
+  ∫_𝕋 (½V² φ_x − V Λφ) dx = ∫_𝕋 (½V² + H̃V) φ_x dx = ½ ∫_𝕋 φ_x dx = 0.
+
+Hence ∫_0^∞∫(Vφ_t + ½V²φ_x − VΛφ) + ∫Vφ(·,0) = 0, and V ∈ L²_loc(𝕋 × [0,∞)): u ≡ V satisfies Definition D with T = ∞.
+KNS sense (TeX l. 211–229, α = ½, (−Δ)^{1/2} = Λ after the harmless rescaling of the period): v ≡ −V lies in L²([0,T],L²) ∩
+C_w([0,T],L²), dv/dt = 0 ∈ L¹([0,T],H^{−1}), (v,φ)(0) = (−V,φ), and for every smooth periodic φ and every t,
+(v,φ)_t = 0 = −[∫(½V²φ_x − VΛφ)] = −½(v²,φ_x) − (v,Λφ). So −V is a stationary weak solution of (79) on every [0,T], with mean-zero
+real datum −V as KNS require. ∎
+
+### A1(e) — VALID (in a stronger form: for every t > 0 and every h ∈ (0,1) the inequality fails on an interval of x)
+Fix t > 0 and h ∈ (0,1). For x ∈ (1−h, 1): x + h − 1 ∈ (0,h) and 1 − x ∈ (0,h), so by periodicity, antisymmetry and monotonicity,
+V(x+h) − V(x) = V(x+h−1) + V(1−x) > V(h) + V(1−x) → +∞ as x → 1−. Hence V(x+h) − V(x) > h/t on an interval (1−δ, 1). ∎
+(V jumps from −∞ to +∞ at x = 0: an increasing, i.e. non-entropic, discontinuity for (B).)
+
+## 3. Claim A2 (uses only the listed known facts (S1)–(S5), the semigroup property and companion Theorem A)
+
+Write w(s) := S(s)V. V is real, has mean zero and lies in every L^p, p < ∞ (A1(a)); ‖V‖₂ = 1.
+
+**Lemma W.** (i) w ∈ C([0,∞); L^p) for every p ∈ [1,∞), and w ∈ C([0,∞); H^s) for every s ∈ (0,½).
+(ii) w is a distributional solution of (B) with datum V (Definition D, T = ∞).
+(iii) For every s > 0, w(s) ∈ H¹(𝕋) ⊂ C(𝕋); in particular ‖w(s)‖_∞ < ∞.
+
+*Proof.* (iii) is (S3). (i) At s = 0: (S4) applied to the mean-zero datum V ∈ L^p gives w(s) → V in L^p for every p ∈ (1,∞), hence
+also in L¹. At s₀ > 0: by (S3), w is smooth (in particular continuous) on the compact set 𝕋 × [s₀/2, 2s₀], hence uniformly continuous
+there, so s ↦ w(s) ∈ C(𝕋) is continuous at s₀ in the sup norm, hence in every L^p. H^s-continuity: V ∈ H^s for 0 < s < ½ by A1(b);
+companion Theorem A gives w ∈ C([0,∞); H^s).
+(ii) Let ψ ∈ C_c^∞(𝕋 × [0,∞)), supp ψ ⊂ 𝕋 × [0,T₁), and 0 < ε < T₁. On 𝕋 × [ε, T₁], w is classical (S3): w_t = −w w_x − Λw with
+continuous derivatives. Integrating by parts in t (Fubini on the compact set) and in x,
+
+  ∫_ε^{T₁}∫_𝕋 w ψ_t = −∫_𝕋 w(ε) ψ(·,ε) + ∫_ε^{T₁}∫_𝕋 (w w_x + Λw) ψ,  ∫ w w_x ψ = −½∫ w² ψ_x,  ∫ (Λw) ψ = ∫ w Λψ,
+
+so ∫_ε^∞∫ (wψ_t + ½w²ψ_x − wΛψ) = −∫ w(ε)ψ(·,ε). By (S2), ‖w(s)‖₂ ≤ 1, so the integral over (0,ε) is bounded by
+ε sup_s (‖ψ_t‖₂ + ½‖ψ_x‖_∞ + ‖Λψ‖₂) → 0; and ∫ w(ε)ψ(·,ε) → ∫ Vψ(·,0) because w(ε) → V in L² and ψ(·,ε) → ψ(·,0) uniformly.
+Hence ∫_0^∞∫(wψ_t + ½w²ψ_x − wΛψ) + ∫ Vψ(·,0) = 0. Also w ∈ C([0,∞);L²) ⊂ L²_loc(𝕋 × [0,∞)). ∎
+
+### A2(a) — VALID
+t₀ = ∞: A1(d), A1(a), A1(b) (u^∞ ≡ V is constant in t, V ∈ L^p ∩ H^s). t₀ = 0: Lemma W. Let 0 < t₀ < ∞ and φ ∈ C_c^∞(𝕋 × [0,∞)).
+On [0,t₀], u = V: ∫_0^{t₀}∫ Vφ_t = ∫ V(φ(·,t₀) − φ(·,0)) and ∫_0^{t₀}∫(½V²φ_x − VΛφ) = 0 (computation of A1(d)). On (t₀,∞),
+substitute t = t₀ + s and ψ(x,s) := φ(x, t₀+s), which belongs to C_c^∞(𝕋 × [0,∞)); Lemma W(ii) gives
+∫_{t₀}^∞∫(uφ_t + ½u²φ_x − uΛφ) = −∫ Vψ(·,0) = −∫ Vφ(·,t₀). Adding the datum term ∫ Vφ(·,0), the total is 0. Continuity: u^{t₀} is
+constant on [0,t₀] and equals w(· − t₀) on [t₀,∞), with w(0) = V; by Lemma W(i) it lies in C([0,∞);L^p) (p ∈ [1,∞)) and in
+C([0,∞);H^s) (s ∈ (0,½)). In particular u^{t₀} ∈ L²_loc(𝕋 × [0,∞)). ∎
+
+### A2(b) — VALID
+Let t₀ < t₁ ≤ ∞ and t ∈ (t₀, t₁] (t ∈ (t₀,∞) if t₁ = ∞). Then u^{t₁}(t) = V, which is not essentially bounded (A1(a)), while
+u^{t₀}(t) = w(t − t₀) with t − t₀ > 0 is bounded (Lemma W(iii)). So u^{t₀}(t) ≠ u^{t₁}(t) as elements of L¹. ∎
+
+### A2(c) — VALID (given the known facts)
+By the convention of `NOTE.md` §2, the KNS solution of (B) with datum V is S(·)V = u⁰. Concretely, by (S4) applied to the mean-zero
+datum −V, −S(·)V is the solution of KNS Theorem 5.3 for (79) with datum −V; KNS Theorem 5.3 asserts that it is real analytic for
+t > 0. (Independent route for t ≥ τ > 0: S(τ)V ∈ H¹ has mean zero, KNS Theorem 1.3 (α = ½, s > ½) gives a solution of (79) from
+−S(τ)V, real analytic in x for t > 0, smooth for t > 0 and in C([0,∞),H¹) by KNS Thm 3.1; by the uniqueness part of companion
+Lemma 4.1 and Prop. 4.2(a),(b) it equals −S(τ + ·)V.) Boundedness for t > 0 is Lemma W(iii) (quantitatively, KNS (96)).
+u^∞ ≡ V is unbounded at every time by A1(a). ∎
+
+### Consequences stated in A2 — VALID
+Fix p ∈ (1,∞) and T ∈ (0,∞). A test function in C_c^∞(𝕋 × [0,T)), extended by 0, lies in C_c^∞(𝕋 × [0,∞)); so the restriction of
+each u^{t₀} to [0,T] satisfies Definition D on [0,T) with datum V ∈ L^p. It lies in C([0,T];L^p) ∩ C([0,T];L²) ⊂ 𝒲_p(T) (A2(a)).
+For 0 ≤ t₀ < t₁ ≤ T the restrictions differ at t = t₁ (A2(b)). Hence {u^{t₀}|_{[0,T]} : t₀ ∈ [0,T]} is a continuum of pairwise distinct
+elements of 𝒲_p(T) with the same datum V; S(·)V = u⁰ is only one of them. So Question Q has a negative answer for every
+p ∈ (1,∞) and every T > 0 (the datum V is real, mean zero, in ∩_{p<∞} L^p, i.e. within KNS's own setting).
+(If T = ∞ is admitted in 𝒲_p(T), t₀ ∈ [0,∞) still works: for mean-zero smooth solutions d/dt‖u‖₂² = −2Σ2π|k||û(k)|² ≤ −4π‖u‖₂²,
+so ‖w(s)‖₂ ≤ e^{−2πs}, and u^{t₀} ∈ L²(𝕋 × (0,∞)); only u^∞ is excluded. Not needed for the claim.)
+
+For (79): u ↦ −u maps distributional solutions of (B) with datum u₀ to those of (79) (Definition D with −½u²φ_x) with datum −u₀
+(the identity just changes sign). For KNS's notion on [0,T], let v := −u^{t₀}|_{[0,T]}:
+- v ∈ L²([0,T],L²) ∩ C([0,T],L²) ⊂ C_w([0,T],L²).
+- dv/dt ∈ L¹([0,T],H^{−1}): put g(s) := −∂_x(½w(s)²) − Λw(s), s > 0. On [s₁,s₂] ⊂ (0,∞), w_t = g pointwise with w_t continuous, so
+  w(s₂) − w(s₁) = ∫_{s₁}^{s₂} g in C(𝕋), and g is continuous into H^{−1}. With ‖∂_x f‖_{H^{−1}}, ‖Λf‖_{H^{−1}} ≤ 2π‖f‖₂, (S5) (q = 4)
+  and (S2): ‖g(s)‖_{H^{−1}} ≤ π‖V‖₄² + 2π. Letting s₁ → 0 (w(s₁) → V in L² ⊂ H^{−1}) gives w(s) = V + ∫_0^s g in H^{−1}, so w is
+  absolutely continuous into H^{−1} with derivative g ∈ L^∞(0,T;H^{−1}). Hence v(t) = −V + ∫_0^t ĝ with ĝ = 0 on (0,t₀) and
+  ĝ(σ) = −g(σ − t₀) on (t₀,T).
+- For smooth periodic φ, (v,φ) is absolutely continuous; for t < t₀, (v,φ)_t = 0 = −½(V²,φ_x) + (V,Λφ) (A1(d)); for t > t₀,
+  (v,φ)_t = −(w_t(t−t₀),φ) = (∂_x(½w²) + Λw, φ) = −½(v²,φ_x) − (v,Λφ); and (v,φ)(0) = (−V,φ).
+So the −u^{t₀}|_{[0,T]}, t₀ ∈ [0,T], are pairwise distinct weak solutions of (79) in the sense of KNS §1 with datum −V, all in
+C([0,T];L^p) for every p < ∞. ∎ (This does not contradict KNS Theorem 1.2: its uniqueness class needs L^{3/(2δ)}([0,T],H^δ),
+δ > ½, and V ∉ H^δ by A1(b).)
+
+What A1–A2 do not touch: for t₀ > 0, u^{t₀} ∉ 𝒲^b_p(T) (unbounded on (0, min(t₀,T)]) and u^{t₀} ∉ ℰ(T) (V ∉ H^{1/2}, A1(b)); so
+Q-b, Q-E, Q-∞ are not addressed.

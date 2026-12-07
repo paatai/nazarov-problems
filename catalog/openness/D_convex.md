@@ -125,7 +125,7 @@ New findings that change catalogue assessments:
   - An unrefereed 2026 preprint, "The symmetric Mahler conjecture and its equality cases", dated Sep 22, 2026 and made public Oct 6, 2026, was produced by an AI system. It proves the inequality for all n, with equality exactly for linear images of Hanner polytopes.
   - It comes with a machine-checked Lean 4 formalization. I checked that the formal main theorem states the inequality faithfully and that an automated statement-versus-proof comparator accepted it.
   - Caveat: public commentaries up to late Nov 2026 report no independent human verification yet.
-  - Earlier: n = 3 by Iriyeh–Shibata, Duke Math. J. 169 (2020); new 3D proofs in arXiv:2605.09334 and arXiv:2605.13795; local minimality of the cube in P055 (Duke 2010).
+  - Earlier: n = 3 by Iriyeh–Shibata, Duke Math. J. 169 (2020). Chen–Li–Xi–Xu, arXiv:2605.09334 (2026), prove the non-symmetric Mahler conjecture in R³ (abstract: "This paper solves the conjecture for general convex bodies in three dimensions") and give a new proof of the symmetric 3D case; a further new symmetric 3D proof is arXiv:2605.13795; local minimality of the cube in P055 (Duke 2010).
   - Gardner's update V3.0 (Sep 14, 2026), written before the release, still lists Mahler's problem as solved only for n = 3.
 - Most recent confirmation of openness: n/a.
 - Best known results now: the inequality and its equality cases for all n (unrefereed, formally verified).
@@ -163,7 +163,7 @@ New findings that change catalogue assessments:
 - Statement: Describe all convex bodies K ⊂ R^d, d ≥ 3, that are fixed points of the projection body operator modulo GL(d), that is ΠK = TK for some T ∈ GL(d). A closely related task is classifying all K with Π²K homothetic to K.
 - Status: STILL OPEN
 - Evidence:
-  - Polytopes are classified (W. Weil 1971): the polytopes with Π²P homothetic to P are the products of centrally symmetric polytopes of dimension 1 or 2. In R³ these are the prisms over symmetric polygons (cubes included).
+  - Polytopes are classified (W. Weil, "Über die Projektionenkörper konvexer Polytope", Arch. Math. (Basel) 22 (1971), 664–672). As stated by Saroglou–Zvavitch, J. Funct. Anal. 272 (2017), arXiv:1511.03381, §1: "Weil proved that if K is a polytope in R^d, then Π²K is homothetic to K if and only if K is a linear image of cartesian products of planar symmetric polygons or line segments." In R³ these are the linear images of prisms over symmetric polygons (cubes included). Weil's paper itself was not accessible.
   - Local results:
     - Saroglou–Zvavitch: if some φK has curvature function close to 1, then Π^mK → B^n, and Π²K homothetic to K forces an ellipsoid.
     - Ivaki, "A local uniqueness theorem for minimizers of Petty's conjectured projection inequality", proves the same under extra smoothness. His paper "The second mixed projection problem and the projection centroid conjectures" (J. Funct. Anal.) treats Π_i, 1 < i < n − 1.
@@ -261,7 +261,7 @@ New findings that change catalogue assessments:
   - Zawalski (arXiv:2507.11850) observes that for symmetric planar K at density 1/2, the question "is K an ellipse if its body of buoyancy B_δ(K) is homothetic to K?" is equivalent to Problem 8. The buoyancy question near the disc was studied by V. Shaw (BIRS 26w5574 talk and UBC thesis, 2026). All of this is planar only.
   - Nothing global for n ≥ 3.
 - Most recent confirmation of openness:
-  - J. Reuter, "Local fixed point results for centroid body operators", Trans. Amer. Math. Soc. (2024), DOI 10.1090/tran/9291, arXiv:2312.10574: "In the class of convex bodies, proving properties for operators globally is challenging. The local study of such operators on convex bodies appears to be a more approachable initial step. … In [ANRY], a local affirmative answer was obtained for the Busemann-Petty problems 5 and 8".
+  - C. Reuter, "Local fixed point results for centroid body operators", Trans. Amer. Math. Soc. (2024), DOI 10.1090/tran/9291, arXiv:2312.10574: "In the class of convex bodies, proving properties for operators globally is challenging. The local study of such operators on convex bodies appears to be a more approachable initial step. … In [ANRY], a local affirmative answer was obtained for the Busemann-Petty problems 5 and 8".
   - None of the 6 OpenAlex full-text hits for 2023–2026 claims global progress: Yaskin (JFA 2024), Reuter (TAMS 2024), MSY (Invent. Math. 2025), arXiv:2605.25666, arXiv:2601.20117, and one paper on minimax inequalities in Aequationes Math. (2024).
 - Best known results now: ellipsoids are the only solutions near the ball (ANRY); n = 2 is solved (Petty).
 - Searches done (2026-12-06):
@@ -450,7 +450,7 @@ New findings that change catalogue assessments:
   - Fish–Ryabogin–Sun–Yaskin (FRSY), arXiv:2610.10229 (Oct 2026):
     - in the plane, K_δ = λ(δ)K for every δ in an interval forces an ellipse, with no symmetry assumption;
     - for n ≥ 3, origin-symmetric smooth K with K_δ homothetic to K for all δ ∈ (δ₀, vol/2) is an ellipsoid.
-  - Werner–Ye, "On the homothety conjecture", Indiana Univ. Math. J. 60 (2011) 1–20: C³ boundary and a single small δ < δ*(K) force an ellipsoid. Earlier: Schütt–Werner and Stancu.
+  - Werner–Ye, "On the homothety conjecture", Indiana Univ. Math. J. 60 (2011) 1–20, Theorem 4.1 (Theorem 2 in arXiv:0911.0642): for every convex body K, with no smoothness assumption, there is δ(K) > 0 such that K_δ homothetic to K for a single δ < δ(K) forces an ellipsoid. Earlier: Schütt–Werner and Stancu (C²₊ boundary).
   - Zawalski, arXiv:2507.11850 (2025): related characterizations of ellipses.
   - V. Shaw (BIRS 26w5574 talk, UBC thesis 2026): a buoyancy version near the disc.
 - Most recent confirmation of openness:

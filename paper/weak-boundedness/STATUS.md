@@ -6,7 +6,7 @@
   from any other (at least formally, we have not constructed any counterexamples)" and the definitions before it are quoted verbatim
   in §1.1 from `data/pdf/P030.txt`, lines 687–709. The OCR artefacts (T_ε, A ≥ 1, C < ∞, χ_Q, μ) were corrected by reading the
   formulas. §1.1 also cites:
-  - their T1 theorem as [NTV, Theorem 0.3] (lines 215–217, p. 155);
+  - their T1 theorem as [NTV03, Theorem 0.3] (lines 215–217, p. 155);
   - the phrase "alternative definitions (not equivalent) that would also work" (lines 219–220, p. 155).
 - Answer, with the scope of `targets/weak-boundedness/AUDIT.md` (coordinator's conclusion, 2026-12-07 05:24 PT):
   - In ℝ² with d = 1, for every a > 1 and with axis-parallel cubes, none of the twelve implications between (W1), (W2)_a, (W3)
@@ -23,6 +23,7 @@
   - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (amsart). PDF Title is the title and PDF Author is "Curated
     by Paata Ivanisvili", with Creator and Producer empty (checked with `pdfinfo`).
   - Built with three pdflatex passes: no warnings, no undefined references, no over- or underfull boxes. Auxiliary files removed.
+    md5 of the final `main.tex`: 15089015a82c6b89efa5f02d0744bd23.
   - The only mention of companies or software agents is the required last line before the bibliography, in the unnumbered
     subsection Acknowledgments.
 - Written from `targets/weak-boundedness/`:
@@ -51,8 +52,8 @@
     - the main term (√2/π)√k for both pairings in Lemma 6.2.
   - Lemma 8.1 follows the constructor's construction (constant 7.7·10⁻⁴; hostile 2 recomputed 7.73·10⁻⁴). The blind's own
     construction (0.0055) is not used.
-  - Literature tags as required: NTV are credited with the question and the definitions. Novelty is stated only as "as far as we
-    can tell, the examples below are new" (§1.1). Theorem 1.2 is presented as elementary.
+  - Literature tags as required: NTV are credited with the question and the definitions. Novelty is stated only as "The examples
+    below are new as far as we can tell" (§1.1). Theorem 1.2 is presented as elementary.
 - Not claimed:
   - equivalence or non-equivalence of cubes and balls for N−1 < d ≤ N;
   - (W4)_a with A = a in Examples S and R′ (we prove A = 3a);
@@ -69,15 +70,15 @@ blind-reconstructed at level 1.
 
 | Item | Statement | Status |
 |---|---|---|
-| §1.1 | Verbatim quote (§0.3.3, pp. 166–167); the T1 theorem [NTV, Thm 0.3] and the remark on p. 155 | from the source (`data/pdf/P030.txt`, ll. 687–709, 215–220) |
-| §1.2 | Growth (1.1), CZ kernels (1.2) as in [NTV, §0], truncated pairings (1.3), (W1), (W2)_a, (W3), (W4)_a with closed axis-parallel cubes and closed balls; A free, a fixed, constants independent of ε | NOTE §2 |
+| §1.1 | Verbatim quote (§0.3.3, pp. 166–167); the T1 theorem [NTV03, Thm 0.3] and the remark on p. 155 | from the source (`data/pdf/P030.txt`, ll. 687–709, 215–220) |
+| §1.2 | Growth (1.1), CZ kernels (1.2) as in [NTV03, §0], truncated pairings (1.3), (W1), (W2)_a, (W3), (W4)_a with closed axis-parallel cubes and closed balls; A free, a fixed, constants independent of ε | NOTE §2 |
 | Thm 1.1, Tables 1–2 | In ℝ², d = 1, every a > 1: each of the twelve implications fails; E1, S, S′, R, R′ cover all pairs | VERIFIED (coordinator's conclusion in `AUDIT.md`) |
 | §1.3, after Table 2 | In every example the failing conditions fail for all (A, C), and T_ε is not uniformly bounded on L²(μ) | follows from the propositions (one line) |
 | Thm 1.2 | For N−1 < d ≤ N: (W1) ⇔ (W2)_a with (max(A,a), C + 4NC_KC₀), (W3) ⇔ (W4)_a with 2C_KC₀; for N = 1 all four are equivalent | VERIFIED (P2, P3: hostile 1 and blind 1a) |
 | Lemma 2.1 | (a) two-sided truncations T_{r,ε}, factor 2; (b) symmetric reformulation of (W2)_a, (W4)_a; (c) antisymmetric kernels: Φ_ε ≡ 0; (d) scaling μ₀ = cμ | (a), (c) VERIFIED (F1, F2); (b), (d) elementary |
 | Remark 2.2 | Conventions: open or half-open cubes and open balls give the same results; axis-parallelism is needed in S′ (45° squares break (W1)); E1 and S are insensitive to orientation | axis-parallelism: both hostile audits; the rest BEYOND |
 | Lemma 3.1 | Separated interaction near a hyperplane or a sphere, with C₀ = 2^{N−1}C₂(N)/(1−2^{−(d−N+1)}) | VERIFIED (P1, hostile 1); the explicit area bound 2N√N(2r)^{N−1} and C₂(N) = 6N√N·2^{3N−2}/v_N are BEYOND |
-| Lemmas 4.1–4.4, Prop. 4.5 | Example E1: smooth antisymmetric kernel; exact cross interaction γ(ρ) of two segments; lacunary moments (exact fourth moment); growth; (W2)_a and (W4)_a fail with P_ε ≥ ½γ(0)(k/6)^{1/2} − E* | VERIFIED (constructor §3, hostile 1, blind 1b); constants as in the constructor |
+| Lemmas 4.1–4.4, Prop. 4.5 | Example E1: smooth antisymmetric kernel; exact cross interaction γ(ρ) of two segments; lacunary moments (exact fourth moment); growth; (W2)_a and (W4)_a fail with P_ε ≥ ½γ(0)(k/6)^{1/2} − E* | VERIFIED (constructor §3, hostile 1, blind 1b); E* as in the constructor; the kernel constant of Lemma 4.1 is BEYOND (trivial) |
 | Lemmas 5.1–5.3 | Periodisation; digit lemma E_N[c_iΨ] = (2/π)E_N[s_iΨ] + O(2π2^{−M}); local form of the convolutions | VERIFIED (constructor Lemma 4.1; blind L2 §1.2–1.5, level 2) |
 | Lemma 5.4 | Calculus: (a) 28.1\|J\| (Λ ≡ 1); (b) 4·min‖·‖₁ per scale, scales with 2^{−Mi} ≥ (8/5)ℓ vanish; (c) 12.2ℓ, with [0,1]-weights | VERIFIED (constructor Lemma 4.3 with fix R-3; blind L2 §1.6, level 2) |
 | Def. 5.5, Lemma 5.6 | Blocks; the kernel is C^∞, symmetric, satisfies (2.1) with C = 8(‖ζ′‖ + c_Λ + 2π + 2‖g′‖), lives near one block, and equals K₁ on a layer | VERIFIED in substance (blind L2 §1.8); lines at mutual distance ≥ 2 and the constant are BEYOND |
@@ -109,7 +110,9 @@ blind-reconstructed at level 1.
    constants (μ₀(B(x,r)) ≤ 4r in Lemma 5.8, ≤ 6r with the spines in Lemma 6.1).
 6. Remark 2.2: open or half-open cubes and open balls give the same results; rotated squares break (W1) in S′; E1 and S do not
    depend on orientation. Also Lemma 2.1(b), (d).
-7. Lemma 3.1, explicit constants: the area bound 2N√N(2r)^{N−1} for spheres and hyperplanes, and C₂(N) = 6N√N·2^{3N−2}/v_N.
+7. Explicit constants:
+   - Lemma 3.1: the area bound 2N√N(2r)^{N−1} for spheres and hyperplanes, and C₂(N) = 6N√N·2^{3N−2}/v_N;
+   - Lemma 4.1: C = 16(β‖Ψ‖_∞ + 2‖∇Ψ‖_∞) + 8‖Ψ‖_∞.
 8. Examples R and R′, the bookkeeping with 12.2:
    - Lemma 9.1: the bound 6.7|J| for all ε on nodes;
    - Lemma 9.2(iii): 50.5ℓ;
@@ -120,7 +123,7 @@ blind-reconstructed at level 1.
 9. Literature statements in §1.1:
    - no comparison of the four definitions was found;
    - later works use one fixed variant: cubes in [To01] (Def. 1.2, with ρQ), balls in [HM];
-   - "as far as we can tell, the examples below are new".
+   - "The examples below are new as far as we can tell".
    These come from the scan in `audit_hostile_1.md`; Tolsa's book [To14] was not readable in full there.
 10. Questions 11.2–11.4 as formulated, including the claim in Question 11.4 that an n^{1/2} example needs a mechanism different from
     that of §8 (by Proposition 8.2).
@@ -155,4 +158,8 @@ and all checks pass. It checks:
 The checks are evidence for the arithmetic, not part of the proofs.
 
 ## Status
-**Awaiting two independent paper audits.**
+**Paper audits 1 and 2 running.**
+
+## Audits
+- 2026-12-07 06:25 PT: paper audit 1 (bc-7d86a31d…) and paper audit 2 (bc-3163bd7d…) launched (time box ~3 h). Blind checks of the statements beyond
+  the verified list, derived before reading the paper's proofs: audit 1 items 1, 3, 4, 5, 6; audit 2 items 2, 7, 8, 9, 10.

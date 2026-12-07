@@ -64,7 +64,7 @@
 ## b5 (convex)
 - Summary table at top of catalog/openness/D_convex.md marks P001-Q1, P055-Q1 SOLVED (stale; yaml/blocks say UNCLEAR). — DONE: D_convex summary recounted from the blocks: SOLVED 5, PARTIALLY SOLVED 2, STILL OPEN 14, UNCLEAR 3 blocks (by ID 5/3/19/3); P001-Q1 and P055-Q1 moved to UNCLEAR as in their blocks and yaml (N101, N106); labelling note updated.
 - Openness-file errors: Reuter is Chase (not J.); arXiv:2605.09334 is the non-symmetric 3D Mahler case; Werner–Ye need no smoothness;
-  "2611.01240" is not an arXiv id (it is an id on an AI-preprint server).
+  "2611.01240" is not an arXiv id (it is an id on an AI-preprint server). — DONE: D_convex: "C. Reuter" (arXiv:2312.10574 author Chase Reuter); arXiv:2605.09334 now described as the non-symmetric 3D Mahler conjecture plus a new symmetric proof (abstract quoted); Werner–Ye now IUMJ 60 (2011) Theorem 4.1 (arXiv Theorem 2), any convex body, no smoothness (checked in arXiv:0911.0642 source); P144.md venue firmed up; N123 citation Theorem 2 → Theorem 4.1 (arXiv Theorem 2); "2611.01240" is already described as an id on a non-arXiv server in D_convex and N101 (no arXiv: prefix anywhere).
 - Unverified/omitted: Weil's classification (N108); Hales 2011 journal ref and Fejes Tóth 1950 (N101); two Barker–Larman special cases (N116).
 - Planar BP Problem 8: ANRY cite Petty 1955, Zawalski calls the proof unpublished. Eggleston 0.2140d vs root 0.2139d (N121).
   KPZ bound c·min{log n, k log k} vanishes at k = 1 as printed (N118).

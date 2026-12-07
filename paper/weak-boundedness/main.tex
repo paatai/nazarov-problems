@@ -65,7 +65,7 @@ One can also replace cubes by balls, to obtain two more definitions.
 
 None of the four definitions above follows from any other (at least formally, we have not constructed any counterexamples), but any one of the definitions works if we assume a priori boundedness on compactly supported functions.
 \end{quote}
-In this paper we construct the missing counterexamples. We have not found a comparison of the four definitions in the literature: later works on the non-homogeneous $T1$ and $Tb$ theorems use one fixed variant, for instance cubes in Tolsa's $T(1)$ theorem \cite{To01} and balls in the work of Hyt\"onen and Martikainen \cite{HM}. As far as we can tell, the examples below are new.
+In this paper we construct the missing counterexamples. We have not found a comparison of the four definitions in the literature: later works on the non-homogeneous $T1$ and $Tb$ theorems use one fixed variant, for instance cubes in Tolsa's $T(1)$ theorem \cite{To01} and balls in the work of Hyt\"onen and Martikainen \cite{HM}. The examples below are new as far as we can tell.
 
 \subsection{Setting}\label{sec:setting}
 Throughout, $N\ge1$ and $0<d\le N$, and $\mu$ is a positive locally finite Borel measure on $\R^N$ with
@@ -230,11 +230,11 @@ K(x,y):=\sum_{j\in\Z}2^j\bigl[\varphi_j(x)+\varphi_j(y)\bigr]\Psi\bigl(2^j(x-y)\
 \end{equation}
 
 \begin{lemma}\label{lem:KE1}
-$K$ is $C^\infty$ off the diagonal, antisymmetric, and satisfies \eqref{eq:gradbound} with $C=8(\beta\|\Psi\|_\infty+2\|\nabla\Psi\|_\infty)+8\|\Psi\|_\infty$.
+$K$ is $C^\infty$ off the diagonal, antisymmetric, and satisfies \eqref{eq:gradbound} with $C=16(\beta\|\Psi\|_\infty+2\|\nabla\Psi\|_\infty)+8\|\Psi\|_\infty$.
 \end{lemma}
 
 \begin{proof}
-The $j$-th term vanishes unless $1/2<2^j|x-y|<2$, which holds for at most two values of $j$, all with $2^j<2/|x-y|$; so the sum is locally finite off the diagonal and $K$ is $C^\infty$ there. Since $\Psi$ is odd, each term changes sign when $x$ and $y$ are exchanged. Each term is at most $2^j\cdot2\|\Psi\|_\infty<4\|\Psi\|_\infty/|x-y|$ in absolute value. Since $|\nabla\varphi_j|\le2^j\beta$, the gradient in $x$ of the $j$-th term is at most $2^{2j}(\beta\|\Psi\|_\infty+2\|\nabla\Psi\|_\infty)<4(\beta\|\Psi\|_\infty+2\|\nabla\Psi\|_\infty)/|x-y|^2$, and the same holds in $y$. Summing over the two active terms gives the claim.
+The $j$-th term vanishes unless $1/2<2^j|x-y|<2$, which holds for at most two values of $j$, all with $2^j<2/|x-y|$; so the sum is locally finite off the diagonal and $K$ is $C^\infty$ there. Since $\Psi$ is odd, each term changes sign when $x$ and $y$ are exchanged. Each term is at most $2^j\cdot2\|\Psi\|_\infty<4\|\Psi\|_\infty/|x-y|$ in absolute value. Since $|\nabla\varphi_j|\le2^j\beta$, the gradient in $x$ of the $j$-th term is at most $2^{2j}(\beta\|\Psi\|_\infty+2\|\nabla\Psi\|_\infty)<4(\beta\|\Psi\|_\infty+2\|\nabla\Psi\|_\infty)/|x-y|^2$, and the same holds in $y$. Summing over the at most two active terms gives $|K(x,y)|\le8\|\Psi\|_\infty/|x-y|$ and $|\nabla_xK(x,y)|+|\nabla_yK(x,y)|\le16(\beta\|\Psi\|_\infty+2\|\nabla\Psi\|_\infty)/|x-y|^2$.
 \end{proof}
 
 \subsection{The cross interaction of two parallel segments}
@@ -868,7 +868,7 @@ For which $N\ge2$ and $0<d\le N-1$ are the four conditions mutually independent?
 \end{question}
 
 \begin{question}\label{q:growth}
-In Examples R and R$'$ the ratio $|\Phi_\eps(Q)|/\mu(AQ)$, respectively $|\Phi_\eps(B)|/\mu(AB)$, on a block with $n$ scales is of order $n^{1/4}$, while in Examples E1, S and S$'$ the violated ratio is of order $n^{1/2}$. Is there an example in which \Wa2 holds and \W1 fails with violation of order $n^{1/2}$ on blocks with $n$ scales? By Proposition~\ref{prop:upper}, such an example would need a mechanism different from that of \S\ref{sec:Q}.
+In Examples R and R$'$, the ratios that violate \W1 and \W3, namely $\Phi_\eps(Q_n)/\mu(AQ_n)$ and $\Phi_\eps(B_n)/\mu(AB_n)$ for small $\eps$, are of order $n^{1/4}$, where $n$ is the number of scales of the block; this follows from Lemmas~\ref{lem:Q} and~\ref{lem:R1} and Proposition~\ref{prop:upper}. The violating ratios exhibited in Examples E1, S and S$'$ are of order $n^{1/2}$. Is there an example in which \Wa2 holds and \W1 fails with violation of order $n^{1/2}$ on blocks with $n$ scales? By Proposition~\ref{prop:upper}, such an example would need a mechanism different from that of \S\ref{sec:Q}.
 \end{question}
 
 \subsection*{Acknowledgments}
