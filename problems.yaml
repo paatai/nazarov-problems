@@ -2200,6 +2200,8 @@ problems:
   - ellipsoids
   - Banach-Mazur distance
   - dynamics of convex body operators
+  recorded: 2026-12-07 12:28 PT
+  recorded_commit: 949853a
 - id: N108
   slug: fixed-points-of-the-projection-body-operator
   title: fixed points of the projection body operator

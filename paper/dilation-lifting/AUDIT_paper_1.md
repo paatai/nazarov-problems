@@ -277,3 +277,40 @@ topology\textup{)}."
 - O7. Add `\pdfsuppressptexinfo=-1` to the preamble, to drop the engine's version string from the PDF info dictionary.
 
 Verdict: PASS WITH MINOR REVISIONS — required changes R1–R6, optional changes O1–O7.
+
+## Re-review (round 1)
+
+Checked 2026-12-07, 20:28–20:40 UTC. Pre-round source: /tmp/dl_before_rev.tex (md5 726572534a34a98a71691c7f4a83aa7e, the version
+audited above). New: `main.tex` md5 d363057a89469acc5eb4055bff4d6b26, `main.pdf` md5 ffb9216c236d117a2eec3fe37a07f0cd.
+`AUDIT_paper_2.md` was again not opened; I checked auditor 2's changes from the diff and from `REVISIONS.md`, Round 1.
+
+- **Inserted text.** The diff touches only lines 51, 148, 154–155, 171, 177, 433, 503, 542, 606, 721, 748, 756, 772, 774 and 813.
+  I compared the new source with my scratch copy, which has R1–R6 and O1–O6 applied. R1–R5 and O1–O5 appear verbatim; the
+  only differences are these:
+  - R6 now reads "on the set of all Borel probability measures on $C$" (merged with auditor 2's R2). Correct: [FGu, Theorem 2]
+    takes Ψ on all probability measures on K.
+  - Paragraph after Theorem C: "(in both cases without the attainment statement)" now covers both per-piece δ′ and
+    n-dimensional pieces. Correct: Remark 7.8(c) is reduced to Remark 7.8(b), for which attainment is not claimed.
+  - Corollary 7.7, last sentence: "no certificate whose pieces are $n$-dimensional log-concave measures … reaches
+    (BG_{1/n}) either; for this class we do not claim attainment." Correct by Remark 7.8(c) and (b), which give the strict
+    inequality for each certificate.
+  - First paragraph after Conjecture 8.11: the analytic inputs now include "the elementary bound of Lemma 3.4(b)". Correct:
+    Proposition 7.5(a) (for b ≤ x_m) and the part λ_inc in Proposition 8.4 use that bound.
+  - §1.6: "the certificate formulation of Section 7, with its weak duality (the duality argument itself is standard), are new as
+    far as we can tell". This is consistent with the audits, which found no LP or certificate formulation, and it is still
+    qualified.
+  - My optional O6 and O7 were not applied, which is acceptable.
+
+  All inserted sentences are grammatical and accurate.
+- **Build.** Three pdflatex passes on a copy of the new `main.tex` in /tmp/audit1/build_r1 give no warnings, no undefined
+  references or citations, no errors and no overfull or underfull boxes; 21 pages, 484682 bytes.
+- **Committed PDF.** It matches the source: same size, identical pdftotext output, and only 64 bytes differ (creation date and
+  document ID).
+- **Unchanged items.**
+  - The diff does not touch the preamble (including the metadata in `\hypersetup`) or the author line
+    `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`.
+  - PDF metadata: title as before, Author "Curated by Paata Ivanisvili"; Subject, Keywords, Creator and Producer are empty.
+  - The acknowledgment block, with the prescribed sentence immediately before `\begin{thebibliography}`, is byte-identical to
+    the pre-round source.
+
+Re-review verdict: PASS.

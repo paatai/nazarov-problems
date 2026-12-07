@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
+- intersection-twisted (N107): writer running (bc-b5741f67…).
 - leja-complex (N162): writer running (bc-e3767350…).
 - sphere-skeletons (N069): paper written (21 pp.; 13 beyond-the-list items); paper audits running (bc-d66ba332…, bc-e34bde9c…).
 - dilation-lifting (N104): both paper audits PASS WITH MINOR REVISIONS; round 1 applied; confirmations running.
@@ -161,10 +162,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   μ, truncation to 𝔻, non-atomic μ, or a counterexample (bc-a572b84a…).
 - sqg-gradient-growth (P039-Q2 / N165, lower bound for the gradient growth G(M) in critical SQG; only G(M) ≥ 1 known): hyperbolic-saddle
   construction (bc-c28e259b…).
-- intersection-twisted (P068-Q1 / N107, fixed and periodic points of the intersection body operator): constructor A (11:38 PT; unaudited):
-  monotone Busemann ratio |IK|^n ≤ |K|^{n−1}|I²K| ⇒ every star body with I^m K = TK is a centred ellipsoid (modulo MSY) — full answer to
-  Lutwak's question if verified; global attraction for convex bodies; dichotomy for star bodies; open: no escape (Lemma M).
-  Blind (12:03 PT): T1–T3, T5, T6 VALID, T4 VALID WITH FIXES (volume pinned by λ). Hostile (bc-0dee2f76…): running.
+- intersection-twisted (P068-Q1 / N107, fixed and periodic points of the intersection body operator): **N107 SOLVED** (hostile + blind; 12:30 PT):
+  for n ≥ 3 every star body with I^m K = TK (any m, any T ∈ GL(n)) is a centred ellipsoid — via the monotone Busemann ratio (known in substance:
+  Wei–Wang–Lu 2015, Lin 2026) and MSY 2025; scalar case = Lin + MSY; full answer not stated anywhere AFAWCT. New AFAWCT: GL twist, global
+  attraction for convex bodies (Thm B), dichotomy for star bodies (Thms C, D). §6.5(c)–(d) retagged heuristic. Open: Lemma M (no escape).
+  Paper writer running (bc-b5741f67…).
 - leja-complex (P129-Q1 / N162, polynomial growth of Lebesgue constants of Leja points in ℂ): **N162 PARTIAL** (hostile + blind; 11:54 PT):
   Möbius transfer of the AN Key Lemma; polynomial Λ_n for τ-Leja on every regular compact subset of a circle (τ-Leja on 𝕋, arcs, Cantor
   subsets; O(n^{13/4}) for arcs < π) and for the disc with any interior x_0; AN-form Key Lemma fails in ℂ (Sudler identity; unbounded modulo
