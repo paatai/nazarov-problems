@@ -23,7 +23,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - gef-deviations (N078): writer running (bc-e2ab5811…).
 - centers-mean-width (N121): writer running (bc-7fbca10b…).
-- polymer-tails (N216): writer running (bc-9d6107cd…).
+- polymer-tails (N216): paper written (16 pp.; 15 beyond-the-list items); paper audits running (bc-f081147b…, bc-11450e5b…).
 - lattice-lebesgue (N223): version 2 written (29 pp.; Example O via Travaglini; localization, multiscale, open-case structure; 24 new
   beyond-the-list items); version-2 paper audits running (auditor 1 bc-97987381…, auditor 2 bc-37e3fb48…).
 
@@ -153,8 +153,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   the unrefereed MRTY preprint for d ≥ 3), M_d ≍ √d. Fixes F1 (A4(c) only d ≥ 3), F2 (B7 ≤). Paper writer running (bc-7fbca10b…).
 - polymer-tails (P131-Q3 / N216, tails of Φ = −ln Z^∞ in weak disorder): **N216 SOLVED** (tail probabilities on the log scale; 09:37 PT;
   hostile + blind A + blind B): (R) −ln Q(Φ > u) ≍ u^{1+d} for bounded ξ, α_dλ < 1 (lower bound any β); (L), (M) false (known sharper,
-  Junk–Lacoin 2025). New AFAWCT: Theorem D (upper bound), infinite-horizon Theorem A. Open: densities, rest of weak disorder. Paper writer
-  running (bc-9d6107cd…).
+  Junk–Lacoin 2025). New AFAWCT: Theorem D (upper bound), infinite-horizon Theorem A. Open: densities, rest of weak disorder. Paper written
+  (16 pp.); paper audits running.
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)
