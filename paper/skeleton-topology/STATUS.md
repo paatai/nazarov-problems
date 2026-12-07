@@ -100,3 +100,9 @@ Also written out for the paper and worth a careful read:
 
 ## Status
 **Awaiting two independent paper audits.** No audit has been run on the paper yet.
+
+## Audits
+- 2026-12-06 22:06 PT: paper audit 1 (bc-b49d69b1…) and paper audit 2 (bc-3b6c38bd…) launched (time box ~3 h, incremental saving). Blind checks of the statements
+  beyond the verified list: audit 1 re-derives items 1 (Prop. 3.3), 3 (Prop. 7.4/Cor. 7.5) and 4 (Prop. 7.6, Proposition H); audit 2 re-derives items 2 (hot-spot
+  reduction) and 5 (gaps lemmas, theta proposition) and checks item 4 line by line as a hostile referee (item 4 had no previous check).
+
