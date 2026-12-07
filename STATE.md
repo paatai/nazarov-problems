@@ -21,7 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), turan-small-sets (22), two-point-bellman (12), zygmund-union (16).
 
 ## Papers in progress
-- dirichlet-convex (N137): writer running (bc-b2ae2859…).
+- dirichlet-convex (N137): paper written (19 pp.; 01:22 PT); paper audits 1, 2 running (bc-550fe7f1…, bc-aad91364…); 10 beyond-the-list items split for blind checks.
 - random-sparse-zygmund (N233): paper written (17 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (00:56, 00:52 PT; all 8 beyond-the-list items blind-checked, VALID or VALID WITH FIXES; wording/qualification fixes); reviser running (bc-e5cb67ab…; may add audit 1's extension of Thm 1.10 to ≈ n^{2(1−p)−ε} arcs only with a full proof, flagged).
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -101,7 +101,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (P−) for general convex W open. Blind (bc-814fb154…): VALID in every part; hostile + literature (bc-c9e4c6c2…): no fatal error, Theorem B and Corollary C
   VALID ⇒ **N137 SOLVED (answer NO)** (00:17 PT). For the disc, Theorem B(ii) gives the existence of lim L_λ/√λ for circular partial sums (case m = 2,
   α = 0 of the Babenko–Shapiro problem, open per Liflyand 2006/2018; new as far as we can tell). Hostile-only: all orientations, Prop. D, Thms E, G.
-  (P−) open. Paper writer running (bc-b2ae2859…).
+  (P−) open. Paper written (19 pp.); paper audits running.
 - random-sparse-zygmund (W001-Q5 / N233, uniform Zygmund-type inequality for random sparse spectra |A| = n^p): constructor A done (22:36 PT), Q not
   settled; partial claims (Q ⇔ Q for ≤ n−1 arcs; progressions force F(m) ≲ m^{2ℓ−1}; w.h.p. uniform bound for periodized k-arc sets, k ≲ n^{1−p−ε}; sharp
   exponents for arcs and periodized arcs; large sets and fixed sets modulo Bourgain). Hostile: no fatal error; blind VALID ⇒ VERIFIED partial (23:07 PT).

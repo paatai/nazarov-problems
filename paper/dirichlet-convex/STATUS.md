@@ -1,0 +1,152 @@
+# Status — paper/dirichlet-convex
+
+- Target: dirichlet-convex (N137 / P006-Q3). The question is the last paragraph of §6 of Nazarov and Podkorytov, *On the behavior of
+  Lebesgue constants for two-dimensional Fourier sums over polygons* (Algebra i Analiz 7 (1995); St. Petersburg Math. J. 7 (1996)): are
+  there absolute constants c, C with c L̃_λ(W) ≤ L_λ(W) ≤ C L̃_λ(W) for large λ, for convex W as for polygons?
+  - The paragraph is quoted verbatim from the English TeX file `kkr.tex`, lines 1555–1567 (kept in /tmp only; md5 cb6810181e5f0008c6c37b22b01bcee4,
+    1573 lines). The misprint [−1/2,1/2] for [−1/2,1/2]² in the last integral is pointed out.
+  - Items 1) and 2) of [NP, §0] (lines 443–460) are paraphrased. They show that the W-dependent comparison for polygons was known before [NP].
+    This supports the reading with absolute constants (Question 1.1), which the hostile audit confirmed as faithful.
+- Answer, with the scope of `targets/dirichlet-convex/AUDIT.md` (coordinator's conclusion, 00:16 PT):
+  - **NO**: the upper inequality fails for every absolute C. For the axis-parallel ellipses E_{a,1} with a > 2e^{C/0.0864},
+    L_λ > C L̃_λ for all large λ (Corollary 1.4, from Theorem 1.3). VERIFIED.
+  - **Open:** the lower inequality with an absolute constant, for general convex bodies (Problem 10.1). It holds with c = 1 in every case the
+    paper proves.
+  - New as far as we can tell (hostile audit, fix L1): for the disc, lim N^{−1/2} ∫_Q |Σ_{|k|≤N} e(k·ξ)| dξ exists (Corollary 1.5). This is the case
+    m = 2, α = 0 of the Babenko–Shapiro question, which Liflyand called "the main open problem in this subject" (2006) and still unsolved (2018).
+  - The abstract, §1.3, §1.4 and §10 all say this.
+- Paper: `main.tex` / `main.pdf`, **19 pp.**, titled "Discrete and continuous Lebesgue constants for convex domains: an answer to a question
+  of Nazarov and Podkorytov".
+  - Author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`), with no affiliation, address or e-mail. PDF Author is "Curated by Paata
+    Ivanisvili", with Creator and Producer empty.
+  - Built in a scratch directory in /tmp with three pdflatex passes: no warnings, no undefined references, no over- or underfull boxes. No auxiliary
+    files are in the paper directory.
+  - The only mention of companies or software agents is the required last line before the bibliography (unnumbered Acknowledgments).
+- Written from `targets/dirichlet-convex/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md` Version 2, `audit_hostile.md`, `blind_reconstruction.md`).
+  - Theorem 1.2 and its lemmas follow constructor §3 (Theorem B; Lemmas S, U, B0, B3). Theorem 1.3 follows constructor §4 (Corollary C), with the
+    same constants. The hostile audit's optional O1 (constant sign of F″ on each arc), O2 (λ₁(ε, N₀, η) explicit) and O3 (the case c₀ = 0 in
+    Lemma 4.2) are included.
+  - Lemma 2.2 is the blind reconstruction's Lemma 8. The moment bounds in Theorem 1.2(iii) are its Lemma 7.
+  - The blind reconstruction's sharper constants are not used: ρ ≥ 0.12228 log(a/b) − 0.11767, and the upper bounds 2.893 and 2.989 + 0.2901 log(a/(2b)).
+  - Theorems 1.6, 1.7 and Proposition 1.8 are the constructor's Proposition D, Theorem E and Remark F. They were hostile-checked, not
+    blind-reconstructed. The paper's proof of Theorem 1.6(b) is new, and its constant is stronger (item 3 below).
+  - Literature fix L1 is applied in §1.4 and §1.6: Babenko 1971/2018, Shapiro 1975 and Liflyand 2006/2018 (with verbatim quotes); Podkorytov 1977,
+    Yudin–Yudin 1977 (Cor. 2) and [LPS, Cor. 2, Prop. 1] for the order of the upper bound; [LPS, end of §2] for the open question on the lower bound.
+    The LPS remark is paraphrased, not quoted (item 10).
+  - Novelty tags follow the hostile audit's table. "New as far as we can tell": Theorem 1.2(ii) with Corollary 1.5, the lower bound of Theorem 1.3, the
+    negative answer (Corollary 1.4), and Theorem 1.6. Known: the order of the upper bound in Theorem 1.3, and the orders in Theorem 1.7 (for which
+    "we have not found the comparison constants in the literature"). Proposition 1.8 is "elementary and probably known".
+- Not included:
+  - The constructor's Theorem A (polygons; conditional on the polygon-lebesgue lemmas): its inputs were not mapped precisely to [CP].
+  - Theorem G (boundaries made of segments and C^∞ arcs). The stadium and circular-segment numbers (ratio about 1.09–1.10) appear in §9 as evidence.
+  - The blind reconstruction's supplement ρ(t,1)/log t → Γ(¾)/(2Γ(¼)), which is not hostile-checked. It appears only as a heuristic (§9) and as a
+    question (Problem 10.3).
+
+## Contents and status of the results
+Numbering is as in the compiled paper. "Verified" refers to the coordinator's conclusion in `AUDIT.md` (hostile audit and blind reconstruction).
+"Hostile-checked" means hostile-checked, not blind-reconstructed. "BEYOND" means beyond the verified list: these items need a blind check by the
+paper audits.
+
+| Item | Statement | Status |
+|---|---|---|
+| §1.1–1.2, Question 1.1 | Definitions; verbatim quote (lines 1555–1567) and misprint; reading with absolute constants; λ₀ may depend on W | from the source; reading faithful (hostile audit) |
+| Thm 1.2 (§4) | Centred ellipses: (i) λ^{−1/2}L̃_λ → (2/π)∫_Q A; (ii) λ^{−1/2}L_λ → Λ(E) = ∫_Q E\|Σ_n A(ξ+n) cos 2πθ_n\| dξ; (iii) Λ > Λ̃ and S/√6 ≤ Λ ≤ S/√2 | axis-parallel ellipses, the disc included: **verified** (Theorem B; blind's Theorem A and Lemma 7). Other orientations: hostile-checked only, BEYOND (item 1) |
+| Lemma 2.1 | Zero sets of nonzero real-analytic functions on connected open sets are null | the identity theorem used by the constructor and hostile-checked; the written proof is BEYOND (item 6, routine) |
+| Lemma 2.2, (2.2) | Lattice sums of an even, nonincreasing f: ∫f − f(0) ≤ Σ_j f(y₀+j) ≤ ∫f + f(0) | blind's Lemma 8; verified |
+| Lemma 3.1 | Smoothing: (a) Poisson; (b) ‖D_λ − P_λ‖_{L²(Q)} ≤ C_W(ελ + λ^{2/3})^{1/2}; (c) count of lattice points within ε of ∂(λW) | constructor's Lemma S; verified. The second statement of (c) (#(ℤ² ∩ ∂(λW)) ≤ C_W λ^{2/3}) is BEYOND (item 7, one line) |
+| Lemma 3.2 | Non-stationary phase; equidistribution via Fejér means | Lemma U; verified |
+| Lemmas 4.1, 4.2 | Bessel form of D̃_λ with C₁ = C_J/(π√(2π)), C₂ = C_J/(2π³); non-degeneracy of Σ c_n h(·+n) | Lemmas B0, B3; verified |
+| Remark 4.3 | Open domains or weight ½ on ∂(λE) change L_λ by O(λ^{1/3}) | BEYOND (item 7) |
+| Remark 4.4 | Off-centre ellipses: exact linear relations between the phases, Step 4 does not apply | remark, no claim |
+| Thm 1.3 (§5) | ρ(a,b) exists, depends on a/b only, and max{1, 0.0864 log(a/(2b))} ≤ ρ ≤ 3.12 + 0.434 log⁺(a/(2b)); (5.1), (5.2): 1.8006√b ≤ Λ̃ ≤ 3.0058√b | **verified** (Corollary C; blind Claim C; same constant π/(4√3 B(½,¼)) = 0.086468) |
+| Cor 1.4 | The answer to Question 1.1 is negative | **verified** |
+| Cor 1.5 | The disc limit exists and exceeds lim λ^{−1/2}L̃_λ(B) = 1.9049… | **verified** (Theorem B(ii) with a = b; novelty per L1). BEYOND: invariance under \|k\| < λ and weight ½ on the circle (item 7) |
+| §1.6, §5.2 | lim λ^{−1/2}L_λ(E_{a,b}) ≥ (2/(π√6)) b^{1/2} log(a/(2b)) | intermediate step of the verified proof (S ≥ (2b^{1/2}/π) log(a/(2b)), Λ ≥ S/√6) |
+| Thm 1.6(a), (6.1), (6.2) | Every centred ellipse: 1 < ρ(E) ≤ 1.1108 + 0.5947(a/b)^{1/2} (stated as 1.12 + 0.60√(a/b)); 1.8006√b ≤ Λ̃ ≤ 3.5745√b | Proposition D(a) and D2: hostile-checked only, BEYOND (item 2) |
+| Thm 1.6(b), Lemma 6.1, √2 example | Badly approximable β = v₂/v₁: ρ(E) ≥ (a/b)^{1/4}/(28(1+C_v)^{3/2}) if (a/b)^{1/2} ≥ 4/\|v₁\|, C_v = 3/(γ\|v₁\|); dispersion lemma (Dirichlet's theorem); β = √2 with γ = (2√2+½)^{−1}, applicable for a/b ≥ 48 | constructor's Proposition D(b) was hostile-checked with the weaker constant (28(2C_v+2)^{3/2})^{−1}. The constant (1+C_v)^{3/2}, Lemma 6.1 as written and the example are BEYOND (item 3) |
+| Thm 1.7 (§7) | C^∞ convex W of positive curvature: (a) lim inf λ^{−1/2}L̃_λ ≥ (2ρ_min)^{1/2}; (b) lim inf λ^{−1/2}(L_λ − L̃_λ) ≥ 0; (c) lim sup λ^{−1/2}(L_λ − L̃_λ) ≤ (2ρ_max/π)^{1/2}; ratio in [1, 1 + (ρ_max/(πρ_min))^{1/2}] | Theorem E: hostile-checked only, BEYOND (item 4) |
+| (7.1), (F6), (7.2) | Hessian of h; two-term asymptotics of 1̂_W (classical: Hlawka, Herz), with a derivation sketch checked against the disc; the kernel expansion | (F6) is classical and cited; the written derivations are BEYOND (item 4) |
+| Prop 1.8 (§8) | L̃_λ(W) ≤ ∫_{[0,1)²} L(λW − τ) dτ for every bounded measurable W | Remark F: hostile-checked only, BEYOND (item 5) |
+| Remark 1.9 | Other readings: W-dependent constants, constants depending on regularity, the lower inequality, integer λ and open domains | restates the results; BEYOND (item 8) |
+| §9, Tables 1–2 | Numerical evidence (model limits, direct values, disc to λ = 1600, a/b to 1024, a rotated ellipse, stadiums) | evidence only. Table 1 and the other runs are from the constructor's and the hostile auditor's programs. Table 2 is reproduced by `code/direct.py` |
+| §10 | Problems 10.1–10.5 | open. BEYOND: the polygon consequence in Problem 10.1 (item 9). Problem 10.3 states the blind's slope as a question only |
+
+## Statements beyond the verified list (each needs a blind check by the paper audits)
+1. Theorem 1.2 for centred ellipses that are not axis-parallel (hostile-checked as Theorem B, not blind-reconstructed). Theorem 1.6 uses it.
+2. Theorem 1.6(a), with the bounds (6.1) and (6.2) for Λ̃ in every orientation (hostile-checked as Proposition D(a) and D2).
+3. Theorem 1.6(b), hostile-checked as Proposition D(b) only in a weaker form:
+   - the constant (a/b)^{1/4}/(28(1+C_v)^{3/2}), where the constructor had (28(2C_v+2)^{3/2})^{−1}, under the hypothesis (a/b)^{1/2} ≥ 4/|v₁|;
+   - Lemma 6.1, the dispersion lemma via Dirichlet's theorem, with the bound 1/(γJ);
+   - the example β = √2: γ = (2√2+½)^{−1}, applicable for a/b ≥ 48 with v = (1, √2)/√3.
+4. Theorem 1.7 (hostile-checked as Theorem E), with these written arguments:
+   - the derivation of (7.1);
+   - the derivation sketch of (F6) (divergence theorem, then stationary phase with uniform remainders), including the signs e(3/8), e(1/8) and its
+     check against the disc;
+   - the expansion (7.2) with c₊ = −e(1/8)ρ(ω_ξ)^{1/2}/(2π|ξ|^{3/2}) and c₋ = e(3/8)ρ(−ω_ξ)^{1/2}/(2π|ξ|^{3/2});
+   - the 1/δ-Lipschitz property of S_δ (via the nearest-point projection onto a disc), the four-phase ray argument in (b), and the Hessian argument
+     in (c).
+5. Proposition 1.8 and the remark after it (hostile-checked as Remark F).
+6. Lemma 2.1: the written proof (a nonvanishing directional derivative of the least order, Rolle's theorem and Fubini's theorem).
+7. Boundary conventions:
+   - the second statement of Lemma 3.1(c);
+   - Remark 4.3;
+   - hence the parts of Corollary 1.5 about |k| < λ and weight ½, and Remark 1.9(4).
+8. Remark 1.9, items (1)–(3). Item (1) for polygons rests on [NP, §0, items 1) and 2)].
+9. Problem 10.1: the lower inequality with c = 1 holds for polygons with no two sides parallel, from [CP, Corollary 7.8] (L_λ = L̃_λ + ∬_Q|Σ_Γ ε_Γ B_Γ|
+   + O_W(log λ log log λ)) and [CP, Lemma 6.5] (L̃_λ = (2s/π³) log²λ + O_W(log λ)). Both are in the FINAL paper `paper/polygon-lebesgue` and were
+   blind-checked VALID by its paper audits; only the combination is new here.
+10. §1.6: the paraphrase of the remark at the end of §2 of [LPS] (the writer could not open the full text; see References).
+
+## References
+Twenty-three items.
+- Checked against sources kept in /tmp (not in the repository):
+  - [NP]: `kkr.tex` (md5 cb6810181e5f0008c6c37b22b01bcee4, 1573 lines), archived copy of 22 March 2023 of the first author's web page. The quote is
+    at lines 1555–1567 and items 1), 2) at lines 443–460, with the §6 title. Line numbers are those of this file. The printed translation was not
+    compared, so the paper gives no page numbers.
+  - [Ba] and [Li18]: the English texts in Eurasian Math. J. 9 (2018), no. 4. They give the quote from §2, Remark 2 of Babenko's preprint, and
+    Liflyand's 2018 preface ("the main open problem posed in this work … yet remains unsolved"; the question on the limit of Λ(N, α)/N^{(m−1)/2−α};
+    [8] there is [Sh], and (3.1) there is the two-sided bound).
+  - [Li06]: the survey PDF. Checked: the quote in §0.6, the quote after Theorem 2.2 (where [Ba2] is [Ba]), Theorems 1.1, 1.2 (Podkorytov's bound)
+    and 2.2, and Theorem 6.1 (Podkorytov's convex sets with Lebesgue constants of order log^p N for every p > 2). Its reference list was used for
+    the data of [Il], [IA], [Sh], [Yu75], [YY], [Po77], [Po84] and [LRZ].
+  - [CP]: the compiled PDF of `paper/polygon-lebesgue` (md5 2f104c7e…, FINAL). Checked: the title, and the statements and numbering of Lemma 6.5
+    and Corollary 7.8.
+- Bibliographic data checked on Crossref (DOIs resolve to the cited works): [Ba] 10.32523/2077-9879-2018-9-4-22-60; [Li18]
+  10.32523/2077-9879-2018-9-4-79-81; [Li06] 10.61091/ojac-105 (no. 1, pp. 1–112); [Sh] 10.1016/0021-9045(75)90012-X; [LPS]
+  10.1007/s10958-026-08673-z (published online 22 October 2026). Also checked on Crossref: [He] Ann. of Math. 75 (1962), no. 1, 81–92; [Hl]
+  Monatsh. Math. 54 (1950), no. 1, 1–36.
+  - [LRZ]: zbMATH gives J. Fourier Anal. Appl. 2, no. 3, 287–301 (1996), as do [Li06] and the paper; Crossref dates the issue June 1995.
+- [LPS]: the full text was not accessible to the writer (an automated access check blocked it). The locations Corollary 2, Proposition 1 and "end of §2", and
+  the content of the remark, are taken from `audit_hostile.md` (literature table and fix L1). The paper paraphrases the remark without quotation
+  marks.
+- Textbooks: [SW] Ch. VII, Cor. 2.6 (Poisson summation; the paper adds the elementary proof for C_c^∞, so nothing depends on the exact numbering);
+  [Ti] Thm 5.9 (van der Corput, as in the hostile audit); [KN] Ch. 2, Thm 2.5 (Erdős–Turán); [Wa] §7.21 and [DLMF] §§10.14, 10.17 (J₁ bounds
+  and Hankel's expansion); [SW] Ch. IV §3 (Fourier transform of the disc); [St] Ch. VIII §1.3 and [Hö] Thm 7.7.5 (stationary phase with uniform
+  remainders). The numbers are standard; they were not re-checked against the books, which were not available.
+
+## Reproducibility (`code/`)
+Python 3 with numpy 2.5.5, scipy 1.18.1 and mpmath 1.3.0. Single-threaded. Each file is below 5 kB.
+- `code/constants.py` (output `code/constants.txt`, a few seconds) recomputes every constant of §§5, 6 and 9 with 30-digit mpmath:
+  - B₀ = B(½,¼) = 5.24411510858, 4√2B₀/π² = 3.00571265385 and 4√2/π = 1.80063263231;
+  - the lower slope π/(4√3B₀) = 0.0864683233814;
+  - the upper-bound terms 2.30940107676, 2.79198853866 (from 16ζ(3)/π² = 1.94870125174), 1.10265779084, 1.11072073454, 2.0033514015 and
+    0.433037125188, with the constant term 3.1142;
+  - 8B₀/(2^{1/4}π²) = 3.57441487361, the tail constant 1.5141455257, 0.59463572591 and 3.5745√6π = 27.5068462075;
+  - γ(√2) = 0.300442209645, against min_{q ≤ 20000} q‖q√2‖ = 0.343145750508;
+  - Λ̃(E_{t,1}) for t = 1, 4, 16, 64, 256, 1024 (1.90494313668, …, 2.96989020754), and the disc value by an independent polar formula;
+  - the heuristic constants 2√2/π^{3/2} = 0.507949087474 and √π/(2B₀) = Γ(¾)/(2Γ(¼)) = 0.168994560017.
+- `code/direct.py` (output `code/direct.txt`, 19 s) recomputes all 24 entries of Table 2:
+  - L_λ from the closed-form column sums, with FFTs in ξ₁ and the midpoint rule at eightfold oversampling;
+  - L̃_λ from G(X) = ∫₀^X |J₁|, computed exactly from the zeros of J₁, with composite Gauss–Legendre quadrature in the angle.
+  - All 24 values agree with the table to within 2·10⁻⁴.
+  - Checks in the output: brute force at λ = 6.37 agrees to 10⁻⁴. Going from eightfold to sixteenfold oversampling changes L_λ by at most
+    1.5·10⁻⁴ (relative); fourfold oversampling differs by up to 6·10⁻⁴. 2000 and 4000 panels for L̃_λ agree to 8 digits.
+- The remaining numbers of §9 (Table 1, the disc to λ = 1600, a/b = 256 and 1024, the rotated ellipse, stadiums) are taken from the outputs of the
+  constructor's and the hostile auditor's programs, as recorded in `constructor_A.md` and `audit_hostile.md`. They were not recomputed here.
+
+## Status
+**Paper audits 1 and 2 running.**
+
+## Audits
+- 2026-12-07 01:22 PT: paper audit 1 (bc-550fe7f1…) and paper audit 2 (bc-aad91364…) launched (time box ~3 h, incremental saving). Blind checks of the
+  statements beyond the verified list, derived before reading the paper's proofs: audit 1 items 1, 2, 3, 6; audit 2 items 4, 5, 7, 8, 9, 10.
