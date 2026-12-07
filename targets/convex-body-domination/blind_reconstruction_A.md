@@ -107,7 +107,8 @@ $Sf_j=\sum_cH_{[c+P_j/4,c+P_j/2)}=g_j$. Hence $\langle Sf_j,g_j\rangle=\|g_j\|_2
 
 ### 3.2 Hilbert transform $H$ (interleaved profile): $\Lambda_H(f,g)\ge n(\lambda_H-0.12\cdot2^{-K})$
 Let $\lambda_H:=\langle H_{\rm per}U_H,V_H\rangle_{L^2(0,1)}=\int_0^1\!\!\int_0^1U_H(y)V_H(x)\cot(\pi(x-y))\,dy\,dx$ (absolutely
-convergent: the supports touch only along segments, giving $\log$-integrable singularities; on the support $|x-y|\le\frac12$).
+convergent: $\mathrm{supp}\,U_H$ and $\mathrm{supp}\,V_H$ are unions of intervals meeting only at endpoints, so
+$|U_H(y)V_H(x)|/|x-y|$ has only $\log$-integrable singularities; on the support $|x-y|\le\frac12$).
 With $\omega=e^{-2\pi i/8}$, $A_k=\sum_iu_i\omega^{ki}$, $B_k=\sum_iv_i\omega^{ki}$, $\hat U(k)=(1-\omega^k)A_k/(2\pi ik)$ and the
 multiplier $-i\,\mathrm{sgn}\,k$ of $H_{\rm per}$,
 $$\lambda_H=\sum_{k\ge1}\frac{|1-\omega^k|^2\,\mathrm{Im}(A_k\overline{B_k})}{2\pi^2k^2}=\sum_{r=1}^8\frac{|1-\omega^r|^2\,\mathrm{Im}(A_r\overline{B_r})}{2\pi^2}\cdot\frac{\psi_1(r/8)}{64}=0.1525655379\ldots$$
@@ -116,8 +117,8 @@ why a different profile is used for $H$; the sparse side below works for any pro
 
 *Finite-volume error.* With $N=1/P_j$ and $c_m=\int_0^1\!\int_0^1U(Y)V(X)\frac{dX\,dY}{X-Y+m}$, substitution gives
 $\langle Hf_j,g_j\rangle=\frac1\pi\int\!\!\int\frac{f_j(y)g_j(x)}{x-y}=\frac{P_j}{\pi}\sum_{|m|<N}(N-|m|)c_m$, while
-$\sum_{m\in\mathbb Z}c_m=\pi\lambda_H$ (the Mittag-Leffler series $\sum_{|m|\le M}(t+m)^{-1}\to\pi\cot\pi t$ converges uniformly
-on $|t|\le\frac12$). For $|m|\ge2$, expanding $\frac1{m+t}=\frac1m-\frac t{m^2}+\frac{t^2}{m^2(m+t)}$ and using
+$\sum_{m\in\mathbb Z}c_m=\pi\lambda_H$ (symmetric summation: $\sum_{1\le|m|\le M}(t+m)^{-1}\to\pi\cot\pi t-\frac1t$ uniformly
+on $|t|\le\frac12$, which contains $x-y$ on the support, and $c_0$ converges absolutely). For $|m|\ge2$, expanding $\frac1{m+t}=\frac1m-\frac t{m^2}+\frac{t^2}{m^2(m+t)}$ and using
 $\int U=\int V=0$ (which kills the first two terms) gives $|c_m|\le\frac{(1/16)(1/4)}{m^2(|m|-1/2)}\le\frac1{48|m|^3}$; also
 $|c_{\pm1}|\le\frac18$. Hence
 $$|\langle Hf_j,g_j\rangle-\lambda_H|\le\tfrac1\pi\textstyle\sum_{|m|\ge N}|c_m|+\tfrac{P_j}{\pi}\sum_{0<|m|<N}|m||c_m|\le0.12\,P_j .$$
@@ -168,8 +169,8 @@ $\Gamma_{j^*}\supset\Gamma_j$ ($j\in C$). If none, all $f_j,g_j$ ($j\in C$) are 
 
 (a): for admissible $\varphi,\psi$ (i.e. $\langle|\varphi|^{r'}\rangle_Q\le1$, $\langle|\psi|^{s'}\rangle_Q\le1$), $a=\langle\varphi f\rangle_Q$,
 $b=\langle\psi g\rangle_Q$, put $\alpha_{L}=\langle\varphi\mathbf 1_{Q_L}\rangle_Q$ etc. Using (P2),
-$\sum_{j\in C}a_jb_j=\alpha_L\beta_R\sum_{C}f_j(p^-)g_j(p^+)+\alpha_R\beta_L\sum_Cf_j(p^+)g_j(p^-)$; by Lemma 4.1 exactly one product
-of modulus $\le1$ survives at most, and by Hölder $|\alpha_L|\le\lambda^{1/r}$, $|\beta_R|\le(1-\lambda)^{1/s}$, $|\alpha_R|\le(1-\lambda)^{1/r}$,
+$\sum_{j\in C}a_jb_j=\alpha_L\beta_R\sum_{C}f_j(p^-)g_j(p^+)+\alpha_R\beta_L\sum_Cf_j(p^+)g_j(p^-)$; by Lemma 4.1 at most one of
+these products is nonzero, and it has modulus $1$; by Hölder $|\alpha_L|\le\lambda^{1/r}$, $|\beta_R|\le(1-\lambda)^{1/s}$, $|\alpha_R|\le(1-\lambda)^{1/r}$,
 $|\beta_L|\le\lambda^{1/s}$. So $|\sum_Ca_jb_j|\le\kappa$.
 (b): $\sum_{j\in C}g_j(x)f_j(y)=0$ if $x,y$ lie on the same side of $p$ (by (P2)); by Lemma 4.1 it has modulus $\le1$ on one of
 the rectangles $Q_R\times Q_L$, $Q_L\times Q_R$ and vanishes on the other. Its average over $Q\times Q$ is $\le\lambda(1-\lambda)\le\frac14$.
@@ -240,7 +241,7 @@ nothing in the proof depends on them.
    quarter shift) all finer coarse coordinates jump coherently at dyadic points ("carries") and a coarse interval can see
    up to $|C|$ cross terms; the proof would then need $K\gtrsim\log n$ and more work. With (P4) the bound is $n$-free.
 2. The "active" block uses $K\ge6$; I take $K\ge8$ for the numerical slack in Lemma 4.2.
-3. Lemma 4.2 uses mean zero (P3) twice: for the off-diagonal Gram entries and (in §3.2) for the decay $c_m=O(|m|^{-3})$.
+3. Mean zero (P3) is used twice: for the off-diagonal Gram entries (Lemma 4.2) and for the decay $c_m=O(|m|^{-3})$ (§3.2).
 4. Only $r,s\le2$ is used, in the fine block ($L^r$ bodies inside the $L^2$ ellipsoid); $\sigma>1$ only in the integral
    outside $[0,1)$.
 5. The test function $g$ in Lemma 1.2 is arbitrary; I use the same $g$ as for forms. $\eta$ may depend on $n$; it only

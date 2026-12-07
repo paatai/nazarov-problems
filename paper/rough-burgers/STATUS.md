@@ -158,4 +158,8 @@ Sixteen items.
 ## Status
 Version 1 written 2026-12-07 (main.tex and main.pdf in this directory). Statements beyond the verified list: items 1–16 above.
 
-**Awaiting two independent paper audits.**
+**Paper audits 1 and 2 running.**
+
+## Audits
+- 2026-12-07 07:43 PT: paper audit 1 (bc-1a4cf04d…) and paper audit 2 (bc-82290903…) launched (time box ~3 h). Blind checks of the statements beyond
+  the verified list, derived before reading the paper's proofs: audit 1 items 1–8; audit 2 items 9–16.

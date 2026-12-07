@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - lattice-lebesgue (N223): writer running (bc-9a7fa86f…).
-- rough-burgers (N170): writer running (bc-6888d2ae…).
+- rough-burgers (N170): paper written (18 pp., 07:43 PT; 16 beyond-the-list items); paper audits 1, 2 running (bc-1a4cf04d…, bc-82290903…).
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -128,7 +128,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   solutions = inner functions through the parabola map (bounded ⇒ constant), uniqueness for small oscillation and in the Oleinik class (every
   L^p datum), reduction of the class bounded for t > 0 to Lemma M (open). Literature: V known formally as the steady inviscid
   Michelson–Sivashinsky flame slope (Thual–Frisch–Hénon 1985; Joulin–Denet 2008); non-uniqueness and the classification new AFAWCT.
-  Paper writer running (bc-6888d2ae…).
+  Paper written (18 pp.); paper audits running.
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)
