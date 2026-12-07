@@ -1,6 +1,7 @@
-STATUS: constructor A, first pass, COMPLETE draft (2026-12-07 23:15 UTC); not audited. §§1–5 written; numerics in §3 may
-still be extended. No counterexample found. New: Theorem 4.1 (s = 1 on spheres), Theorem 4.5 (C*(d,s) ≥ ρ_{d−1}(s) → ∞ as
-s ↑ d−1), Prop. 5.1 (untruncated Menger identity, s = 1); missing lemmas (ML_s), (ML_1) in §5.3.
+STATUS: constructor A, first pass, COMPLETE draft (2026-12-07 23:25 UTC); not audited, self-checked once (§§1–4). §§1–5
+written, and the §3 numerics are final for this pass. No counterexample found. New: Theorem 4.1 (s = 1 on spheres) and
+Theorem 4.5, which gives C*(d,s) ≥ ρ_m(s) → ∞ as s ↑ m for each integer m ≤ d−1, in particular as s ↑ d−1. Also
+Prop. 5.1 (untruncated Menger identity, s = 1). Missing lemmas (ML_s), (ML_1) in §5.3.
 
 # Constructor A — maximum principle for s-Riesz transforms below codimension 1 (N047)
 
@@ -11,13 +12,18 @@ Balls B(x,r) are open; closed balls are covered by μ(B̄(x,r)) ≤ θ_μr^s (Re
 σ_{d−1} = dω_d = |S^{d−1}|.
 
 **Results at a glance.**
-* Not refuted. Numerical counterexample search in ℝ³ (axisymmetric surface densities, LP + post-check, s ∈ {1, 1.25, 1.5,
-  1.75}): bounded ratios, the largest being 1.77 (s = 1) and 2.31 (s = 1.5), with no growth [numerical, §3].
+* Not refuted. Numerical counterexample search in ℝ³ [numerical, §3]. It used axisymmetric surface densities with LP and
+  post-check: 19 regions at s = 1 and 1.5, and disc scans at s = 1.25 and 1.75. There was also an exact homogeneous
+  double-cone family at s = 1.5 and 1.9. All ratios are bounded and none grow. The largest LP ratios are 1.77 (s = 1), 1.85
+  (s = 1.25), 2.31 (s = 1.5) and 2.98 (s = 1.75). Every one stays below the explicit lower bound of Theorem 4.5 except at
+  s = 1, where the hemisphere gives 1.77 > π/2. Among double cones the flat plane is the sharp maximiser.
 * [proved] Density reformulation with explicit constants (Prop. 1.2, Lemma 1.3, Cor. 1.4). Heredity C*(m,s) ≤ C*(d,s)
   (Prop. 2.1). Planar class for m−1 ≤ s < m (Thm 2.3); in ℝ³ this covers every s ∈ [1,2). Spheres for s = 1 (Thm 4.1).
   Isolated clusters excluded (Prop. 4.3). Menger identity for s = 1 (Prop. 5.1).
-* [proved] **Lower bound** C*(d,s) ≥ ρ_m(s) for 1 < s < m ≤ d−1; in ℝ³, C*(3,s) ≥ (√π/2)Γ(1−s/2)/Γ((3−s)/2) ~ 1/(2−s), and
-  C*(3,1) ≥ π/2 (Thm 4.5). So the constant must blow up as s ↑ d−1, while C*(d,d−1) = 1.
+* [proved] **Lower bound** (Thm 4.5). C*(d,s) ≥ ρ_m(s) for 1 < s < m ≤ d−1 and for 0 < s < m = 1. In ℝ³,
+  C*(3,s) ≥ (√π/2)Γ(1−s/2)/Γ((3−s)/2) ~ 1/(2−s), and C*(3,1) ≥ π/2. So the constant must blow up as s ↑ d−1, while
+  C*(d,s) = 1 on [d−1,d). More generally it blows up as s ↑ m for every integer m ≤ d−1, which includes the constant of
+  the solved case 0 < s < 1 [EN18].
 * Missing lemma (§5.3): for non-integer s, nonexistence of s-reflectionless measures with bounded density in ℝ³ (N052(a))
   plus the compactness step. For s = 1, instability of the line (ML_1), which is equivalent to MP(3,1) modulo the
   reflectionless theory.
@@ -416,20 +422,36 @@ P_β(x′) := ∫|x′−y′|^{1−s}|y′|^{−β}dy′ also converges absolut
 here a = m−s+1, b = m−β). It gives P_β = γ(β)|x′|^{m−s+1−β} with
 γ(β) = π^{m/2}Γ((m−s+1)/2)Γ((m−β)/2)Γ((β−m+s−1)/2)/(Γ((s−1)/2)Γ(β/2)Γ((2m−s+1−β)/2)).
 So the field (s−1)^{−1}∇P_β equals γ(β)(m−s+1−β)(s−1)^{−1}|x′|^{−s−β+m}·x̂′. Both sides are analytic in β on the strip of
-absolute convergence of the field, so the identity persists down to β ↓ m−s. Letting ε ↓ 0 (all Gamma factors stay finite;
-Γ(−1/2) = −2√π) gives
+absolute convergence of the field. On the right, the pole of Γ((β−m+s−1)/2) at β = m−s+1 is cancelled by the factor
+m−s+1−β, since (m−s+1−β)Γ((β−m+s−1)/2) = −2Γ((β−m+s+1)/2). So the identity persists down to β ↓ m−s. Letting ε ↓ 0 (all
+Gamma factors stay finite; Γ(−1/2) = −2√π) gives
   c_m(s) = π^{(m+1)/2}Γ((m−s+1)/2)Γ(s/2) / (Γ((s+1)/2)Γ((m−s)/2)Γ((m+1)/2)),
-and with c′_m(s) = π^{(m+1)/2}Γ(s/2)/(Γ(m/2)Γ((s+1)/2)) the ratio is ρ_m(s). Asymptotics: Γ((m−s)/2) ~ 2/(m−s). ∎
+and with c′_m(s) = π^{(m+1)/2}Γ(s/2)/(Γ(m/2)Γ((s+1)/2)) the ratio is ρ_m(s). Asymptotics: Γ((m−s)/2) ~ 2/(m−s).
+*Case (c), m = 1.* The steps above (κ bounds with σ_0 = 2, the normal field, the choice of g, thickening) apply verbatim;
+the "sphere" of radius t is {±t}, and the singularity of κ at u = 0 is |1−e^u|^{−s}. Only the constant needs another
+route, because the composition formula needs a = 2−s < m = 1. For β ∈ (1−s, 1) the outward field at x = 1 of |y|^{−β} on ℝ
+is the absolutely convergent integral
+  I(β) = ∫_1^∞(y−1)^{−s}y^{−β}dy − ∫_0^1(1−y)^{−s}y^{−β}dy − ∫_0^∞(1+y)^{−s}y^{−β}dy
+       = B(s+β−1, 1−s) − B(1−β, 1−s) − B(1−β, s+β−1)
+(substitute y = 1/v in the first integral). With ε := s+β−1 ↓ 0, B(ε,1−s) − B(s−ε,ε) = Γ(ε)[Γ(1−s)/Γ(1−s+ε) − Γ(s−ε)/Γ(s)]
+→ ψ(s) − ψ(1−s) = −π cot(πs), and B(s−ε,1−s) → π/sin(πs). Hence c_1(s) = −lim I = π(1+cos πs)/sin πs = π cot(πs/2).
+Also c′_1(s) = σ_0·½B(s/2,1/2) = √πΓ(s/2)/Γ((s+1)/2), and the ratio is ρ_1(s). By the reflection formula this equals the
+general expression ρ_m(s) at m = 1. ∎
 
 *Checks [numerical].* For m = 2 the closed form of c_2(s) matches the numerical value of ∫κ to 8 digits at five values of s
 (§3). The compactly supported construction reaches 2.505 (s = 1.5) and 7.84 (s = 1.9) at W = 24 (§3). The LP of §3 found
 this profile independently: exactly for s = 1, and an edge-corrected version for s > 1. Among homogeneous double cones the
 plane is the sharp maximiser (§3).
 
-*Remark 4.6.* For d = 2 the same construction on a line (m = 1, 0 < s < 1) formally gives
-ρ_1(s) = Γ((1−s)/2)/(√πΓ(1−s/2)) ~ 2/(π(1−s)). That would make the constant of the solved case 0 < s < 1 [EN18] blow up as
-s ↑ 1 = d−1 too. The composition-formula step needs a = 2−s < m = 1, which fails, so this is [conditional on c_1(s) having
-this closed form]; not checked numerically.
+*Check of (c) [numerical]* (`check_line_d2.py`, desingularised 30-digit quadrature): c_1(s) = π cot(πs/2) and
+ρ_1(s) = 1.6693, 2.9631, 6.7970, 64.102 at s = 0.5, 0.75, 0.9, 0.99, to 12 digits.
+
+*Remark 4.6 (integer dimensions are where the constant degenerates).* At s = m the m-plane carries the reflectionless
+measure H^m (field 0 on the plane in principal value). For s < m the homogeneous models r^{s−m}g(log r) approximate it with
+continuous fields and ratio ρ_m(s) → ∞. At s = m the field jumps across the plane, so thickened sheets see the off-plane
+value on their support: tubes have ratio ≤ 4 for s = m = 1 (Prop. 4.4), and C*(d,d−1) = 1. So the bounds of Theorem 4.5 are
+compatible with C*(d,m) < ∞. They say nothing about the open case s = 1 itself (the line blow-up ends at s = 1⁻), but they
+show that C*(d,·) cannot be bounded on any interval (m−δ, m) with m ≤ d−1 an integer.
 
 ---------------------------------------------------------------------------------------------------------------------------
 ## 5. Where the argument stops; the smallest missing lemma

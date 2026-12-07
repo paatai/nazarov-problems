@@ -308,3 +308,46 @@ After R1–R3, rebuild the PDF (three passes) and update the md5 values in `STAT
 ---
 
 **FINAL VERDICT: PASS WITH MINOR REVISIONS.** The required changes are R1 (abstract: equality only for \(E=\{u\le-\delta\}\)), R2 (§1.3: only the order \(\eta^{1-c}\) is sharp) and R3 (§1.3 One-atom bullet: add \(0<m\le1\)). Optional changes are O1–O11.
+
+## Re-review (round 1)
+
+Date: 2026-12-07 23:25 UTC.
+
+**Files compared.**
+- Old: `/tmp/dc_before_rev.tex` (md5 be9c19e6c1839627949bbcb626470a06).
+- New: `main.tex` (md5 96191c6350debf3cba7814361d8c1290) and `main.pdf` (md5 ac44d2f3dc635eb4cbe85c6f58227730). Both equal the committed HEAD versions.
+- Scope, as requested: the inserted text, the build, whether the PDF matches the source, and the metadata, author line and acknowledgment.
+
+**Diff.** There are exactly ten change sites, all listed in `REVISIONS.md` Round 1, and nothing else changed. Each is correct:
+1. **Abstract, Theorem A equality (R1).** My R1 text is used verbatim: "with equality when $u$ is a negative multiple of a Green function and $E=\{u\le-\delta\}$".
+2. **Abstract, "this order is sharp".** Correct. Only the order \(\eta^{1-c}\) is sharp (Remark 6.4).
+3. **§1.1, "by a factor at least of order $(\log(1/|E|))^{1-c}$".** This matches the wording of [Iv, Corollary 2.3].
+4. **§1.3, One-atom bullet (R3).** "If $0<m\le1$, …" is used verbatim.
+5. **§1.3, closing paragraph (R2).** My R2 text is used verbatim.
+6. **(Q_unif), "$\gamma\in[0,1)$".**
+   - Prop. C(i) still disproves it, since it covers every \(\gamma<1\).
+   - With \(\gamma\ge0\), the right-hand side \(\kappa x^\gamma\) is nondecreasing in \(x=\cpt E\). This makes the proof of Lemma 3.3(ii) literally correct for Q_unif; it was not for negative \(\gamma\).
+7. **Remark 4.3, "Theorem A rests on two classical facts".** Correct. The following sentence, "We therefore regard Theorem A as known in substance", still reads well.
+8. **Prop. C(iii), "\(\asymp_c(\ell/L)^{1-c}\)".** Correct. The two-sided constants of Prop. C(c), 0.85 and \(4^{1-c}/(1-e^{-2c})\), depend on \(c\).
+9. **Remark 6.3, "at most $e(2m)^{1-c}$".** This matches [Iv, Theorem 2.2].
+10. **Remark 7.2(c).** The new text is "the supremum tends, as $|a|\to1$, to about $m\log\frac1m-\theta_mm$ (it is bounded by Lemma S(ii))".
+    - The limit is still offered only as a suggestion ("This suggests"), which is right.
+    - The bound by Lemma S(ii) is correct for measures of mass at most 1. The LP imposes this constraint (`code/lemma_S_lp.py`, docstring line 3).
+    - The earlier, unchanged words "over measures $\mu'$ carried by $\T$" do not state the mass condition. Optional, not required: insert "with $\mu'(\C)\le1$" after "carried by $\T$".
+11. **[BGZ].** "in: Complex analysis and digital geometry, Acta Univ. Upsaliensis Skr. Uppsala Univ. C Organ. Hist. 86, Uppsala Universitet, Uppsala, 2009, pp. 57–74; arXiv:0802.3265". This matches the publication data verified in the first audit (O4).
+
+**Build.**
+- Three `pdflatex` passes on a scratch copy in `/tmp/pa1_rr/build`, all with exit code 0.
+- The final log has no warnings: the only match is the package name `infwarerr`.
+- No undefined references or citations, no overfull or underfull boxes, no rerun request; 11 pages.
+
+**PDF matches source.** After removing `/CreationDate`, `/ModDate` and `/ID`, the fresh PDF is byte-identical to the committed `main.pdf` (416622 bytes each), and the extracted text is identical.
+
+**Metadata and hygiene: unchanged.**
+- Author is "Curated by Paata Ivanisvili".
+- Creator, Producer, Subject and Keywords are empty; Title is the paper title.
+- The author line (line 49) is unchanged: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`.
+- The prescribed acknowledgment block (lines 525–526) is unchanged, directly before the bibliography.
+- A name search of the new source finds nothing besides that sentence.
+
+**Re-review verdict: PASS.**

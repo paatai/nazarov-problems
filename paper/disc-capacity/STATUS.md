@@ -181,6 +181,6 @@ Both scripts run single-threaded. Their outputs are `code/check_numbers_output.t
   Evidence only.
 
 ## Status
-**Both paper audits PASS WITH MINOR REVISIONS** (audit 1: R1–R3; audit 2: R1–R3; all 16 beyond-the-list items VALID in both); revised in
-round 1 (see `REVISIONS.md`): `main.tex` md5 96191c6350debf3cba7814361d8c1290, `main.pdf` md5 ac44d2f3dc635eb4cbe85c6f58227730 (11 pp.).
-Re-review round 1: audit 2 PASS; audit 1 running.
+**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 96191c63…, main.pdf md5 ac44d2f3…, 11 pp.).
+All required changes of both audits are applied (see `REVISIONS.md`). Credit as recorded: Theorem A known in substance (Kołodziej 2005), Theorem B
+routine, Proposition C and Lemma S new as far as we can tell; N147 remains open in the precise form Q-δ₀. Marked final 2026-12-07 15:19 PT.
