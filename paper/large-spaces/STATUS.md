@@ -54,3 +54,7 @@ awaiting two independent paper audits.
 ## Audits
 - 2026-12-06 16:49 PT: paper audit 1 (bc-bd907f0f…) and paper audit 2 (bc-a43cc06f…) launched; both asked to check the (1+ε)M sections proof (derived independently by the blind
   reconstruction, now proved in the paper) and the Ball cotype-2 link.
+- 2026-12-06 16:57 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS**. Every claim correct; the (1+ε)M sections proof
+  and the Ball link check out; quotations verbatim; build and metadata correct. Required: R1 — in the proof of Prop. 5.1(b), add the δ-perturbation and
+  weak-compactness step that gives domination on J from C-largeness (the statement is true); R2 — the quotation note should say 'omitting the end of
+  line 86 and lines 87–96'; R3 — say 'L(K)d(K) ≥ 1 when d(K) > 0'. Revisions wait for paper audit 2.

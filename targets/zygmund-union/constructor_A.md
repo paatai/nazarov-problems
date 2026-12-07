@@ -6,7 +6,7 @@ $\mathcal Z_R=\{\Lambda: R(\Lambda)\le R\}$, $\hat\chi_E(r)=\int_E e^{-irt}d\mu(
 $L^2_\Lambda$, $C(E,\Lambda)$; $\Lambda=\Lambda_1\sqcup\Lambda_2$ (disjoint WLOG), $f=g+h$, $g\in L^2_{\Lambda_1}$, $h\in L^2_{\Lambda_2}$.
 
 **Summary.** Statement attacked: (S) (uniform in $\Lambda_1,\Lambda_2\in\mathcal Z_R$); (W) for all pairs is equivalent to it (A1.3). Not settled.
-Proved: (S) for shift-type unions (uniformly in the shifts), anchored unions (incl. two Hadamard sequences), and, for *every*
+Proved: (S) for shift-type unions (uniformly in the shifts), anchored unions (incl. two lacunary sequences), and, for *every*
 union, on sets $E$ that are unions of $\le k$ arcs or their dilation preimages (bound depending on $k$). (S) is equivalent to a uniform
 count of singular values of the cross compression $X_E=P_{\Lambda_2}\chi_EP_{\Lambda_1}$ near $\mu(E)$ (Lemma S), equivalently to the $k$-uniformity of
 the $k$-arc bounds, because extremal sets for finite $\Lambda\subset[a,a+N]$ are unions of $\le N$ arcs (A7.1(d)). No counterexample found numerically.
@@ -18,7 +18,7 @@ Status summary (details below).
 | A1 | (S) ⇔ finite version ⇔ anti-concentration; (S) for $R$ ⇔ (W) for every pair in $\mathcal Z_R$ | [proved] |
 | A2 | Abstract Nazarov scheme: bad-subspace hypothesis (H) ⇒ explicit bound; hence (S) ⇔ Lemma K ⇔ Lemma X | [proved, modulo N93 Cor. 3.5′ (cited)] |
 | A3 | $\Lambda\subset\bigcup_{j\le J}(\Gamma+s_j)$, $\Gamma\in\mathcal Z_R$: $C(E,\Lambda)\le F_{R,J}(\mu(E))$, uniform in the shifts; in particular $\Lambda_1\cup(\Lambda_1+r)$ uniformly in $r$ | [proved, modulo A2] |
-| A4 | Anchored unions (bounded unanchored cross multiplicity): $C(E,\Lambda)\le F_{R,K}(\mu(E))$; two Hadamard sequences; A4′: $\le T$ heavy cross differences | [proved, modulo A2 and N93 Thm 3.6] |
+| A4 | Anchored unions (bounded unanchored cross multiplicity): $C(E,\Lambda)\le F_{R,K}(\mu(E))$; two lacunary sequences (any ratio $q_0>1$); A4′: $\le T$ heavy cross differences | [proved, modulo A2 and N93 Thm 3.6] |
 | A5 | Fixed $E$, general union: $\int_E|f|^2\ge(\mu(E)-s(E)-\varepsilon)\|f\|^2$ off an explicit finite set of frequencies | [proved] |
 | A6 | (S) restricted to finite unions of $k$ arcs and their periodizations $\{Dt\in F\}$, bound $F_{R,k}(\mu(E))$ uniform in the spectra (A6-arc: $k=1$, second proof) | [proved, modulo N93 Cor. 3.5′ (A6) / §§3.1–3.2 + Lemma 3.3 (A6-arc)] |
 | A7 | Smallest missing lemma = Lemma S (uniform count of singular values of the cross compression $X_E$ near $\mu(E)$), ⇔ (S); evidence | [open]; equivalence [proved] |
@@ -41,7 +41,7 @@ $\int_E|f|^2\ge\frac12\|f\|^2$ for all $f\in L^2_{\Lambda_1\cup\Lambda_2}$ (resp
 =\frac1{2\pi}\int_{-\pi m}^{\pi m}\cos\varphi\,d\varphi=\frac{\sin\pi m}{\pi}$ (the map $t\mapsto rt$ preserves $\mu$). Since
 $x-\sin x\ge x^3/6-x^5/120\ge x^3/12$ on $[0,\pi]$: $m-s(E)\ge m-\frac{\sin\pi m}\pi\ge\frac{\pi^2m^3}{12}$.
 
-**(d) Two-term Turán bound.** For $s\ne0$, $\int_E|c_1+c_2e^{ist}|^2d\mu=m(|c_1|^2+|c_2|^2)+2\operatorname{Re}(c_1\bar c_2\hat\chi_E(-s))
+**(d) Two-term Turán bound.** For $s\ne0$, $\int_E|c_1+c_2e^{ist}|^2d\mu=m(|c_1|^2+|c_2|^2)+2\operatorname{Re}(c_1\bar c_2\hat\chi_E(s))
 \ge(m-s(E))(|c_1|^2+|c_2|^2)\ge\frac{\pi^2m^3}{12}(|c_1|^2+|c_2|^2)$.
 **$J$-term bound** (from N93 Theorem 1.4, $\|p\|_W\le(14/\mu(E))^{J-1}\sup_E|p|$ for $p=\sum_{j\le J}c_jz^{m_j}$, via Chebyshev
 as in N93 Lemma 3.3): $\|p\|_2^2\le\frac2{\mu(E)}\big(\frac{28}{\mu(E)}\big)^{2J-2}\int_E|p|^2$. Put
@@ -192,6 +192,12 @@ $N_j\le r$, $\mu\in(r,2r]$; this interval contains at most one element of $\Lamb
 pair. If $r<0$: $N_k\in[N_j-2|r|,N_j)$, so $N_j-2|r|\le N_j/3$, $N_j\in(|r|,3|r|]$ (as $\mu\ge1$); this interval contains at most one element
 of $\Lambda_1$, which determines $\mu$: at most one pair]. Hence any union of two Hadamard sequences (ratio $\ge3$) satisfies
 $C(E,\Lambda_1\cup\Lambda_2)\le F_{1,2}(\mu(E))$, uniformly in the sequences.
+*Any ratio $q_0>1$* [proved]: if $\Lambda_1,\Lambda_2\subset\mathbb N$ both have ratio $\ge q_0>1$, then $R(\Lambda_i)\le R(q_0):=1+\log\frac{q_0}{q_0-1}/\log q_0$ (if
+$N_j-N_k=r>0$ then $r\ge N_j-N_{j-1}\ge(1-1/q_0)N_j$, so $N_j\in[r,\frac{q_0r}{q_0-1}]$) and nearest-point anchoring has $K_\varphi\le K(q_0):=1+\log\frac{3q_0-1}{q_0-1}/\log q_0$:
+an unanchored pair $(\lambda,\mu)$, $r=\mu-\lambda$, has some $\lambda'\in\Lambda_1\setminus\{\lambda\}$ with $|\mu-\lambda'|\le|r|$, so $0<|\lambda-\lambda'|\le2|r|$ and
+$\lambda,\lambda'\le Y:=\frac{2q_0|r|}{q_0-1}$; if $r>0$ then $\mu\in(r,Y+r]$ (at most $K(q_0)$ elements of $\Lambda_2$; $\mu$ determines $\lambda$), if $r<0$ then
+$\lambda\in(|r|,Y]$ (at most $K(q_0)$ elements of $\Lambda_1$; $\lambda$ determines $\mu$). So $C(E,\Lambda_1\cup\Lambda_2)\le F_{R(q_0),K(q_0)}(\mu(E))$.
+(Such a union is a Sidon set in the sense of harmonic analysis; whether this case also follows from the literature on those sets was not checked.)
 
 **Corollary A4′ (few heavy cross differences) [proved, modulo A4].** Let $\rho_{12}(r)=\#\{(\lambda,\mu)\in\Lambda_1\times\Lambda_2:\mu-\lambda=r\}$. If
 $H:=\{r:\rho_{12}(r)>K\}$ has $|H|\le T$, then $C(E,\Lambda_1\cup\Lambda_2)\le F_{R,K+RT}(\mu(E))$.
@@ -363,14 +369,15 @@ lemma can be stated as "Lemma K on $\bigcup_k\mathcal K_k$ with $N,K$ independen
 is $k$-dependent).
 
 **A7.2 Smallest open test case.** $\Lambda_1=A$ a dense Sidon set (e.g. Erdős–Turán $A_p=\{2px+(x^2\bmod p)\}$), $\Lambda_2=\{a+i(a):a\in A\}\in\mathcal Z_R$
-with displacements $1\le i(a)\le q$, $q\to\infty$ (e.g. $q\asymp p$, the typical gap). A3 gives a bound depending on $J=q+1$; A4 one
+with displacements $1\le i(a)\le q$, $q\to\infty$ (e.g. $q\asymp p$, the typical gap). A3 gives a bound depending on the number of distinct
+displacements, $J=|i(A)|+1\le q+1$ (since $\Lambda\subset\bigcup_{s\in\{0\}\cup i(A)}(A+s)$), so the open case is $|i(A)|\to\infty$; A4 gives one
 depending on $K_\varphi\le q$; A6 covers unions of $k$ arcs uniformly in $q$ but not in $k$; nothing covers general $E$ uniformly in
 $q$. By A5 and A6 a counterexample in this family needs sets $E$ with slowly decaying Fourier tail that are not approximable (in the
 sense of the Consequence of A6) by boundedly many arcs. Here $X_E=X^{\rm anch}+X^{\rm un}$ with
 $X^{\rm anch}e_a=\hat\chi_E(i(a))e_{a+i(a)}$ (all singular values $\le s(E)<m$) and $X^{\rm un}$ of unanchored cross multiplicity $\le q$.
 
 **A7.3 Evidence.**
-- [proved] The essential part is uniform (A7.1(a)); A3, A4 cover all shift-type, anchored and Hadamard situations for every $E$, and
+- [proved] The essential part is uniform (A7.1(a)); A3, A4 cover all shift-type, anchored and lacunary situations for every $E$, and
   A6 covers every union in $\mathcal U_R$ for sets of bounded arc complexity.
 - [heuristic, not a proof] Steinhaus model: if $e^{i\lambda t}$ ($\lambda\in\Lambda_1$) behaved like independent Steinhaus variables $w_\lambda$, independent of
   the low-frequency variables in $e^{ii(\lambda)t}$, then $f=\sum_\lambda w_\lambda(c_\lambda+d_\lambda e^{ii(\lambda)t})$ is, conditionally, a Steinhaus linear form with
@@ -390,6 +397,11 @@ $X^{\rm anch}e_a=\hat\chi_E(i(a))e_{a+i(a)}$ (all singular values $\le s(E)<m$) 
   (`search_single.py`, `search_single_m025.txt`): $R(S)\le2$: $6.8\cdot10^{-4},\,4.1\cdot10^{-3},\,2.6\cdot10^{-3}$; $R(S)\le4$:
   $3.1\cdot10^{-7},\,5.1\cdot10^{-6},\,3.4\cdot10^{-5}$ ($p=11,17,23$). So at these sizes optimized unions of two $\mathcal Z_2$-sets behave like
   single sets with $R\approx3$–$4$: a finite-configuration effect, no union-specific mechanism detected.
+  *Test case A7.2 directly* (`search_disp.py`, `disp_p17.txt`: local search over the displacement function $i:A\to[1,q]$,
+  $R(B)\le2$, $m=1/4$, 2 restarts × 500 moves): $p=17$, $q=1,2,4,8,16,34$: $\inf\lambda_{\min}=1.5\cdot10^{-3},\,4.6\cdot10^{-4},\,7.2\cdot10^{-5},\,4.6\cdot10^{-4},
+  \,8.4\cdot10^{-6},\,4.8\cdot10^{-5}$: not monotone in $q$ (search noise), and never below the single-set level $5.1\cdot10^{-6}$ for $R(S)\le4$ at the
+  same size. $p=31$ (`disp_p31.txt`, 400 moves), $q=1,2,4,8,16,32,62$: $5.4\cdot10^{-3},\,5.1\cdot10^{-4},\,3.9\cdot10^{-3},\,3.0\cdot10^{-3},\,3.7\cdot10^{-3},
+  \,3.0\cdot10^{-3},\,1.1\cdot10^{-3}$: no trend in $q$, and larger than at $p=17$ (small configurations are easier to make bad).
   This is weak evidence for (S) at small sizes only: any finite union has finite $R(\Lambda_1\cup\Lambda_2)$, so numerics at $|\Lambda|\le122$
   cannot separate "bounded below by a tiny constant" from "tends to 0"; the informative families are those where $R(\Lambda_1\cup\Lambda_2)$
   grows with $p$ (shift and displacement unions), and there $\inf_E\lambda_{\min}$ does not decrease.
@@ -403,3 +415,12 @@ $X^{\rm anch}e_a=\hat\chi_E(i(a))e_{a+i(a)}$ (all singular values $\le s(E)<m$) 
 - *Schatten-$p$ bounds* for the off-fiber part: fail by A7.1(c) (backtracking walks give $\operatorname{tr}(X^*X)^{p}=\infty$).
 - *Average cross multiplicity.* $\sum_r\rho_{12}(r)^2\le(1+R)|\Lambda_1||\Lambda_2|$ (additive energy) is only an average bound and gives
   counts growing with $|\Lambda|$.
+- *Fiberwise HS in the test case.* With fibers $\{a,a+i(a)\}$ the diagonal part is uniform (two-term bound $\pi^2m^3/12$), but the
+  unanchored cross part has $\|X^{\rm un}\|_{HS}^2$ up to $\max_r|(A-A)\cap[r-q,r-1]|\,\mu(E)\asymp q\,\mu(E)$ for dense Sidon $A$ and suitable $E$,
+  so the HS count of A4 grows with $q$; any proof must count large singular values without HS.
+
+**A7.5 Suggested next steps.** (1) Lemma K on $\bigcup_k\mathcal K_k$ with $N,K$ independent of $k$ (A7.1(d)): replace the Fourier-tail input in
+A6 Step 1 by a local argument at the scale of the arcs. (2) Test case with $J=|i(A)|$ distinct displacements: improve the dependence
+on $J$ in A3 (currently through the $J$-term Turán bound and $J^2R$ in the HS count) to something summable or logarithmic. (3) For a
+counterexample: the Steinhaus heuristic (A7.3) must fail, so look for dense Sidon $A$ whose displaced differences $(a-a')+i(a)$
+have strong additive structure, together with sets $E$ of unbounded arc complexity.

@@ -2,7 +2,7 @@
 
 Mechanism: Jensen / argument principle / Turán-type lemmas / extremal examples, plus (new) a random-matrix
 representation of the zero condition (HCIZ integral). Statement attacked: (P′) of NOTE.md §2,
-N_p(D(z_0,r)) ≤ (n−1) + r/δ for p ∈ 𝓔_n (|λ_k| ≤ 1). Status: IN PROGRESS (save 5). No claim here has been
+N_p(D(z_0,r)) ≤ (n−1) + r/δ for p ∈ 𝓔_n (|λ_k| ≤ 1). Status: IN PROGRESS (save 6). No claim here has been
 audited or blindly reconstructed yet; "[proved]" means "proof written in full below, awaiting audit".
 
 Notation: Λ = {λ_1,…,λ_n} distinct, c_k ≠ 0 (WLOG), Λ also denotes diag(λ_1,…,λ_n), λ̄ = (1/n)Σλ_k.
@@ -133,7 +133,22 @@ For |u| = c√n: θ = 2c/√n (≤ 1/8 iff √n ≥ 16c) and the bound equals 2�
 n ≥ 64 this is ≤ 0.857 < 1 (code_A/constants.py), and it is increasing in |u|; hence φ ≠ 0 on |u| ≤ 0.29√n. ∎
 Numerics (A8(ii)): the true distance to the next zero is ≈ 0.6n–1.4n; for the two-point (confluent) spectrum {+1, −1}
 with multiplicities n/2, φ(u) = Γ(n/2 + 1/2)(u/2)^{(1−n)/2} J_{(n−1)/2}(u) (Kummer's formula for ₁F₁(a;2a;2iu)), so the
-next zero is exactly j_{(n−1)/2,1} = n/2 + O(n^{1/3}). Conjecture A6″: the next zero is at distance ≥ c n.
+next zero is exactly j_{(n−1)/2,1} = n/2 + O(n^{1/3}).
+
+Conjecture A6″ (sharp form) [numerical]. If p ∈ 𝓔_n has a zero of order n−1 at a, every other zero z satisfies
+|z − a| ≥ j_{(n−1)/2,1} (> (n−1)/2), with equality in the limit of the confluent two-point spectrum {e^{iβ} (×n/2),
+−e^{iβ} (×n/2)} for even n. Equivalent forms: [ζ_1,…,ζ_n] exp ≠ 0 whenever all nodes lie in a disc of radius
+< j_{(n−1)/2,1}; for every polynomial P of degree ≤ n−2, e^ζ − P(ζ) has ≤ n−1 zeros in such a disc (n = 2: radius π,
+which is sharp and true).
+Evidence: code_A/min_first_zero.py minimises the smallest zero of φ over spectra in the closed unit disc (12 random
+starts, Nelder–Mead): n = 2: 3.14159 = j_{1/2,1}; n = 3: 3.87418 (spectrum {1,1,−1}) vs j_{1,1} = 3.83171;
+n = 4: 4.49341 = j_{3/2,1} (spectrum {β,β,−β,−β}, |β| = 1); n = 5: 5.15118 ({1,1,1,−1,−1}) vs j_{2,1} = 5.13562.
+So the minimiser is always a two-point spectrum on a diameter with multiplicities ⌈n/2⌉, ⌊n/2⌋; for odd n the
+minimum is slightly above j_{(n−1)/2,1}. Together with A8(ii) (n ≤ 64, all ≥ 0.6n) this supports the conjecture.
+Heuristic for the n-scale: φ(u) = (n−1)! n^{1−n} (2πi)^{−1}∮ exp(n[σ − ∫log(σ − η) dμ(η)]) dσ with μ the empirical
+measure of η_k = iuλ_k/n; for |u| ≤ cn, c small, this is a small analytic perturbation of the Gamma-function integral
+with a single non-degenerate saddle near σ = 1, so φ ≠ 0. Not made rigorous (uniform error control in the saddle-point
+method is the missing step).
 
 Relevance for (P′): for p with an (n−1)-fold zero at a, (ii) gives (P′) with δ = 1/(2e) for every disc D(z_0,r) with
 |z_0 − a| ≤ r, and for discs with |z_0 − a| ≤ (n−1)/e; discs far from a are not covered (only A3/A4 there).

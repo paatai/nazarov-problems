@@ -1,0 +1,7 @@
+p=31 q=1 m=0.25 inf_lambda_min=5.425e-03 R(B)=1 R(AuB)=31
+p=31 q=2 m=0.25 inf_lambda_min=5.127e-04 R(B)=2 R(AuB)=23
+p=31 q=4 m=0.25 inf_lambda_min=3.892e-03 R(B)=2 R(AuB)=18
+p=31 q=8 m=0.25 inf_lambda_min=3.031e-03 R(B)=2 R(AuB)=7
+p=31 q=16 m=0.25 inf_lambda_min=3.652e-03 R(B)=2 R(AuB)=6
+p=31 q=32 m=0.25 inf_lambda_min=3.022e-03 R(B)=2 R(AuB)=7
+p=31 q=62 m=0.25 inf_lambda_min=1.128e-03 R(B)=2 R(AuB)=7
