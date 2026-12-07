@@ -2,7 +2,7 @@
 
 Mechanism: Jensen / argument principle / Turán-type lemmas / extremal examples, plus (new) a random-matrix
 representation of the zero condition (HCIZ integral). Statement attacked: (P′) of NOTE.md §2,
-N_p(D(z_0,r)) ≤ (n−1) + r/δ for p ∈ 𝓔_n (|λ_k| ≤ 1). Status: IN PROGRESS (save 6). No claim here has been
+N_p(D(z_0,r)) ≤ (n−1) + r/δ for p ∈ 𝓔_n (|λ_k| ≤ 1). Status: IN PROGRESS (save 7). No claim here has been
 audited or blindly reconstructed yet; "[proved]" means "proof written in full below, awaiting audit".
 
 Notation: Λ = {λ_1,…,λ_n} distinct, c_k ≠ 0 (WLOG), Λ also denotes diag(λ_1,…,λ_n), λ̄ = (1/n)Σλ_k.
@@ -21,7 +21,8 @@ For a multiset x = (x_1,…,x_n): x̄ = mean, s(x) = ((1/n)Σ|x_j − x̄|²)^{1
 | A5 | HCIZ criterion: a multiset x_1..x_n lies in the zero multiset of some p ∈ 𝓔_n(Λ), p ≢ 0, iff Φ_Λ(x) := E exp(i Σ_j x_j d_j) = 0 | [proved] (HCIZ formula + analytic continuation; formula checked by Monte Carlo) |
 | A6 | RMS-Hayman: if s(x) ≤ ε_* (= 0.135, or 0.099 with the conservative constant) then Φ_Λ(x) ≠ 0, i.e. no p ≢ 0 vanishes on x; so ≤ n−1 zeros in every disc of radius ε_* | [conditional on the cited concentration inequality (C_κ) on U(n)] |
 | A6′ | (n−1)-fold zero at a: N_p(D(a,R)) ≤ (n−1) + eR for every R > 0 (so no other zero in D(a, 1/e)); for n ≥ 64 no other zero in D(a, 0.29√n) | [proved] (elementary: Hermite–Genocchi, Jensen, Gamma representation of the Dirichlet law) |
-| A6u | ℓ¹-Hayman (n ≥ 64): if Σ_j|x_j − x̄| ≤ 0.29√n then no p ≢ 0 vanishes on x (recovers Hayman's 0.15 n^{−1/2} branch); if n−1 zeros a_j satisfy Σ|a_j − ā| ≤ 0.2√n then N_p(D(ā,R)) ≤ (n−1) + eR + 0.74 for all R | [proved] (unconditional; Dirichlet rows of a unistochastic matrix + convexity) |
+| A6s | (n−1)-fold zero at a, n ≥ 120: no other zero in D(a, n/40) (conjectured sharp radius j_{(n−1)/2,1} ≈ n/2, attained by the two-point spectrum; adversarial numerics for n ≤ 5 agree) | [proved] (saddle point on the Bromwich line with explicit error bounds; constants in code_A/saddle_constants.py) |
+| A6u | ℓ¹-Hayman (n ≥ 64): if Σ_j|x_j − x̄| ≤ 0.29√n then no p ≢ 0 vanishes on x (for discs this is only the analogue of Hayman's 0.15 n^{−1/2} branch; new for spread sets); if n−1 zeros a_j satisfy Σ|a_j − ā| ≤ 0.2√n then N_p(D(ā,R)) ≤ (n−1) + eR + 0.74 for all R | [proved] (unconditional; Dirichlet rows of a unistochastic matrix + convexity) |
 | A7 | Repulsion near a tight cluster: if n−1 of the zeros have RMS spread s_a ≤ 0.05 about their centroid ā, then N_p(D(ā,R)) ≤ (n−1) + eR + 0.73 for all R, and no other zero in D(ā, √n·(ε_*² − s_a²)^{1/2}) | [conditional on (C_κ)] |
 | A8 | Numerics: (i) convex winding certificates (no counterexample found, weak test); (ii) after an (n−1)-fold zero the next zero is at distance ≈ 0.6n–1.4n (all tested spectra), exactly j_{(n−1)/2,1} ≈ n/2 for the two-point spectrum {±1}; (iii) HCIZ formula checked; (iv) a direct optimisation search for large excess failed as a tool (no conclusion) | [numerical] |
 | A9 | Smallest missing lemma: uniform excess at unit scale, sup_{n,p} [N_p(D(0,1)) − (n−1)] < ∞ (necessary for (P)); HCIZ form: a lower bound for |Φ_Λ| at a pivot set when the zeros are spread | open |
@@ -145,10 +146,38 @@ starts, Nelder–Mead): n = 2: 3.14159 = j_{1/2,1}; n = 3: 3.87418 (spectrum {1,
 n = 4: 4.49341 = j_{3/2,1} (spectrum {β,β,−β,−β}, |β| = 1); n = 5: 5.15118 ({1,1,1,−1,−1}) vs j_{2,1} = 5.13562.
 So the minimiser is always a two-point spectrum on a diameter with multiplicities ⌈n/2⌉, ⌊n/2⌋; for odd n the
 minimum is slightly above j_{(n−1)/2,1}. Together with A8(ii) (n ≤ 64, all ≥ 0.6n) this supports the conjecture.
-Heuristic for the n-scale: φ(u) = (n−1)! n^{1−n} (2πi)^{−1}∮ exp(n[σ − ∫log(σ − η) dμ(η)]) dσ with μ the empirical
-measure of η_k = iuλ_k/n; for |u| ≤ cn, c small, this is a small analytic perturbation of the Gamma-function integral
-with a single non-degenerate saddle near σ = 1, so φ ≠ 0. Not made rigorous (uniform error control in the saddle-point
-method is the missing step).
+The n-scale (with a worse constant) is proved in A6s below.
+
+## A6s. Linear-scale repulsion from an (n−1)-fold zero [proved]
+
+Statement. Let n ≥ 120, Λ ⊂ D̄(0,1), and let p ∈ 𝓔_n(Λ) have a zero of order n−1 at a. Then p has no other zero in
+D(a, n/40). (Same proof: n ≥ 140 gives D(a, n/50); n ≥ 371 gives D(a, n/100). Conjectured sharp radius:
+j_{(n−1)/2,1} ≈ n/2, see A6″.)
+Proof. By A6′(i) and Hermite–Genocchi, φ(u) = (n−1)!·I(ζ) with ζ_k = iuλ_k and I(ζ) := [ζ_1,…,ζ_n] exp
+= Σ_k e^{ζ_k}/∏_{l≠k}(ζ_k − ζ_l) (confluent nodes by continuity). Fix u with |u| ≤ cn, c = 1/40; then |ζ_k| ≤ cn.
+Put η_k = ζ_k/n, μ = (1/n)Σδ_{η_k}, |η_k| ≤ c.
+Step 1 (saddle). F(τ) := ∫ dμ(η)/(1 + τ − η) − 1 = −τ + ∫η dμ + ∫ (τ−η)²/(1+τ−η) dμ. On |τ| = 2c the last two terms
+have modulus ≤ c + 9c²/(1−3c) < 2c (as c < 1/12), so by Rouché F has a zero τ* with |τ*| < 2c. Put σ* = 1 + τ*,
+s* = nσ*, r_k = s* − ζ_k = n(1 + ε_k), ε_k = τ* − η_k, |ε_k| ≤ 3c. Then Σ_k 1/r_k = 1 and
+n(1−3c) ≤ |r_k| ≤ n(1+3c), |Im r_k| ≤ 3cn.
+Step 2 (contour). Since Re s* ≥ n(1−2c) > cn ≥ max Re ζ_k and n ≥ 2, the inverse Laplace formula gives
+I = (2πi)^{−1}∫_{Re s = Re s*} e^s ∏_k (s − ζ_k)^{−1} ds (close the contour to the left). With s = s* + iy:
+I = e^{s*} ∏_k r_k^{−1} · J,   J = (1/2π)∫_ℝ e^{L(y)} dy,   e^{L(y)} = e^{iy} ∏_k (1 + iy/r_k)^{−1},
+and, with log(1+x) = x − x²/2 + R(x), |R(x)| ≤ |x|³/(3(1−|x|)), and Σ1/r_k = 1:
+L(y) = −(y²/2) V − Σ_k R(iy/r_k),  V = Σ_k r_k^{−2},  n Re V ≥ v_lo := 1 − (6c + 9c²)/(1−3c)², n|V| ≤ v_hi := (1−3c)^{−2}.
+Step 3 (estimates). Let Y_2 = 12cn. (a) For |y| ≤ Y_2: |iy/r_k| ≤ x_0 := 12c/(1−3c), so |ΣR| ≤ β|y|³ with
+β = n^{−2}/(3(1−x_0)(1−3c)³), and β|y|³ ≤ y² Re V/4 there (12c ≤ v_lo/(4n²β)); hence
+|e^{L} − e^{−y²V/2}| ≤ β|y|³ e^{−y² Re V/4}, whose integral over ℝ is ≤ 16 n²β/v_lo² (independent of n).
+(b) For |y| ≥ Y_2 ≥ 4 max|Im r_k|: |r_k + iy|² ≥ |r_k|² + y²/2, so |e^{L(y)}| ≤ (1 + y²/(2n²(1+3c)²))^{−n/2}, which is
+≤ e^{−y²/(8n(1+3c)²)} for |y| ≤ √2(1+3c)n and ≤ 2^{−(n−2)/2}(1 + y²/(2n²(1+3c)²))^{−1} beyond.
+(c) J_0 := (1/2π)∫ e^{−y²V/2} dy = (2πV)^{−1/2}, |J_0| ≥ (n/(2π v_hi))^{1/2}; its part over |y| > Y_2 is
+≤ e^{−Y_2² Re V/2}/(π Y_2 Re V).
+Summing, |J − J_0| ≤ 8n²β/(π v_lo²) + e^{−(12c)² n v_lo/2}/(12π c v_lo)
++ (1/π)[(8(1+3c)²/(24c)) e^{−(12c)² n/(8(1+3c)²)} + 2^{−(n−2)/2}(π/√2)(1+3c) n].
+code_A/saddle_constants.py evaluates these bounds: for c = 1/40 the margin |J_0| − (bound) is positive for all
+n ≥ 117 (0.13 at n = 120, increasing like 0.37√n). Hence J ≠ 0, I ≠ 0, φ(u) ≠ 0 for |u| ≤ n/40. ∎
+Remark. This is a strong form of Hayman's theorem in the extremal (fully clustered) configuration: Hayman excludes the
+n-th zero only from a disc of radius 0.025 (Theorem 7), A6′/A6u from radius ~√n, A6s from radius n/40.
 
 Relevance for (P′): for p with an (n−1)-fold zero at a, (ii) gives (P′) with δ = 1/(2e) for every disc D(z_0,r) with
 |z_0 − a| ≤ r, and for discs with |z_0 − a| ≤ (n−1)/e; discs far from a are not covered (only A3/A4 there).
@@ -157,9 +186,10 @@ Relevance for (P′): for p with an (n−1)-fold zero at a, (ii) gives (P′) wi
 
 Statement. Let n ≥ 64 and B(c) := 2√2 c² (3 + 24/n)^{1/2} e^{8c²} (B(0.29) ≤ 0.857, B(0.2) ≤ 0.287).
 (a) If a multiset x of n points satisfies Σ_j |x_j − x̄| ≤ 0.29√n, then Φ_Λ(x) ≠ 0 for every admissible Λ, i.e. no
-    p ∈ 𝓔_n∖{0} vanishes on x. Corollaries: every disc of radius 0.145/√n contains ≤ n−1 zeros (this recovers the
-    n^{−1/2}-branch 0.15 n^{−1/2} of Hayman's Theorem 7, not the constant branch); and if p has n−1 zeros at one point a,
-    there is no further zero in D(a, 0.145√n).
+    p ∈ 𝓔_n∖{0} vanishes on x. Corollaries: every disc of radius 0.145/√n contains ≤ n−1 zeros (the analogue of the
+    0.15 n^{−1/2} branch of Hayman's Theorem 7; for n ≥ 64 it is weaker than Hayman's constant branch 0.025, so it is not
+    new for discs); the point of (a) is that it applies to non-concentrated sets, e.g. if p has n−1 zeros at one point a
+    there is no further zero in D(a, 0.145√n), and more generally to any set with small ℓ¹ deviation.
 (b) If p ≢ 0 vanishes on a multiset a = (a_1,…,a_{n−1}) with centroid ā and Σ_j |a_j − ā| ≤ c√n, c ≤ 0.29, then
     N_p(D(ā,R)) ≤ (n−1) + eR + log((1 + c + B(c))/(1 − B(c))) for all R > 0; for c = 0.2 the constant is ≤ 0.74.
 Proof. Let B = (|U_{jk}|²) (unistochastic); each row B_j is uniform on the simplex. With w = x − x̄ (Σw_j = 0) and

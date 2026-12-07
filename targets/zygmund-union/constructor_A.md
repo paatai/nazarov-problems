@@ -396,7 +396,11 @@ $X^{\rm anch}e_a=\hat\chi_E(i(a))e_{a+i(a)}$ (all singular values $\le s(E)<m$) 
   (optimized unions have $R(A\cup B)=5$–$8$: the search builds local clusters). Same search over *single* sets $S$, $|S|=2p$
   (`search_single.py`, `search_single_m025.txt`): $R(S)\le2$: $6.8\cdot10^{-4},\,4.1\cdot10^{-3},\,2.6\cdot10^{-3}$; $R(S)\le4$:
   $3.1\cdot10^{-7},\,5.1\cdot10^{-6},\,3.4\cdot10^{-5}$ ($p=11,17,23$). So at these sizes optimized unions of two $\mathcal Z_2$-sets behave like
-  single sets with $R\approx3$–$4$: a finite-configuration effect, no union-specific mechanism detected.
+  single sets with $R\approx3$–$4$: a finite-configuration effect, no union-specific mechanism detected. Confirmed by `diagnose.py`
+  (`diagnose_m025.txt`): for the optimized $B$ at $p=17,23,31$ the bottom eigenvector has participation number $\approx2.2$ and $>99\%$ of its
+  mass on three consecutive integers ($\{388,389,390\}\subset B$; $\{739\}\subset A$, $\{740,741\}\subset B$; $\{885,886,887\}\subset B$), i.e. the search found
+  small quadratic polynomials $e^{ixt}(c_0+c_1e^{it}+c_2e^{2it})$, allowed already inside one $\mathcal Z_2$ set; only at $p=11$ is it spread over $A$ and $B$
+  (participation $6.1$).
   *Test case A7.2 directly* (`search_disp.py`, `disp_p17.txt`: local search over the displacement function $i:A\to[1,q]$,
   $R(B)\le2$, $m=1/4$, 2 restarts × 500 moves): $p=17$, $q=1,2,4,8,16,34$: $\inf\lambda_{\min}=1.5\cdot10^{-3},\,4.6\cdot10^{-4},\,7.2\cdot10^{-5},\,4.6\cdot10^{-4},
   \,8.4\cdot10^{-6},\,4.8\cdot10^{-5}$: not monotone in $q$ (search noise), and never below the single-set level $5.1\cdot10^{-6}$ for $R(S)\le4$ at the

@@ -58,3 +58,7 @@ awaiting two independent paper audits.
   and the Ball link check out; quotations verbatim; build and metadata correct. Required: R1 — in the proof of Prop. 5.1(b), add the δ-perturbation and
   weak-compactness step that gives domination on J from C-largeness (the statement is true); R2 — the quotation note should say 'omitting the end of
   line 86 and lines 87–96'; R3 — say 'L(K)d(K) ≥ 1 when d(K) > 0'. Revisions wait for paper audit 2.
+- 2026-12-06 16:58 PT: paper audit 2 finished (`AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS**. No mathematical error: the reduction, the gluing
+  construction, the (1+ε)(1+5ε)M sections principle and the Ball cotype-2 link re-derived from the definitions; numerics (m = 2, 3, 4) agree with Theorem 1.6.
+  One required change: the conjecture quotation includes the start of line 86, so the locator 'omitting lines 86–96' must be reworded (main.tex l. 64, 75);
+  same point as audit 1's R2.
