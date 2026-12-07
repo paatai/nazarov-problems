@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (2026-12-07 23:30 UTC). Constructor B. Third save: Sections 1–7 written (gradient formula, conjugacy, moduli, fold points, barriers, Theorem A). Sections 8–11 (separatrices, Lemma P for N = 3, Statement B, numerics) being written.
+STATUS: IN PROGRESS (2026-12-07 23:20 UTC). Constructor B. Fourth save: full write-up (Sections 0–11) in place. Proved: Theorem A (location of all critical points), dumbbell excluded (𝒯₃ ⊆ {(1),(2),(3),(5),(6)}), Lemma P for N = 3 (a.e. configuration of 3 points is Morse–Smale). Open: Statement B (= Conjecture C). Still working on Statement B.
 
 # constructor_B — sphere-skeletons (N069): Conjecture C for N = 3
 
@@ -218,4 +218,144 @@ the only freedom is the presence of the extra pair, which is born and dies only 
 fold surface Σ0 = c*(S_0^in). Numerics: in 3000 random configurations (137 with M = 2), after normalisation to Ch0, all
 critical points were in the predicted regions (`code_B/explore_regions.py`) [numerical].
 
-(sections 8–11 follow in the next save)
+## 8. Separatrices; the weaker form of Conjecture C
+
+**Tube Lemma 8.1** [proved]. Let D be a down-set (as in the proof of Lemma 6.2), D' the disc obtained by attaching the
+trapping discs, and suppose D̄ contains exactly two zeros a ≠ b and D contains exactly one critical point, a
+nondegenerate saddle s. Then one descending separatrix of s ends at a and the other at b.
+
+*Proof.* D' is forward-invariant, and every trajectory in D' converges to a, b or s. Each ascending separatrix of s,
+followed backwards in time, leaves D' (it cannot converge backwards to a critical point of D': the only one is s) and
+never returns (the complement of D' is backward-invariant). So W := e_s ∩ D' is a cross-cut of the disc D' through s,
+and D' \ W has two components D1, D2, each forward-invariant. Points of D_k converge to zeros, so (basins are open, D_k
+is connected) D_k lies in one basin B(z_k), and z_k ∈ D_k (the limit lies in D̄_k, zeros are interior to D' and not on
+W). The descending separatrices leave s into D1 and D2 and end at z1 and z2. Each of a, b lies in D1 or D2 and its
+basin contains a neighbourhood of it, so {z1, z2} = {a, b}. ∎
+
+**Corollary 8.2** [proved]. Let c ∈ Ch0 \ Σ0.
+(a) δ(s2) joins ω and ω², δ(s5) joins 1 and ω² (Tube Lemma with D = S_2^in ∪ S_3^in, resp. S_5^in ∪ S_4^in ∪ S_3^in,
+which by Theorem A and Lemma 6.1 contain no critical point other than s2, resp. s5).
+(b) If M = 1, there is no saddle connection, the configuration is Morse–Smale, G is the path ω — ω² — 1 and K is the
+figure-eight.
+(c) If M = 2, the only possible saddle connections are descending separatrices of s' converging to s2 or s5. If there
+is none, δ(s') lies in the closure of the region T0 of the unit disc bounded by δ(s5), δ(s2) and the arc of C0 from 1
+to ω through e^{iπ/3} (δ(s') cannot cross C0 outwards nor cross δ(s2), δ(s5)), and the type is determined by its
+endpoints:
+
+| endpoints of δ(s') | zero graph G | skeleton (paper's Figure fig:six) |
+|---|---|---|
+| {1, ω} | triangle | (2) theta |
+| {1, ω²} or {ω, ω²} | path with a doubled edge | (3) digon with a loop |
+| {ω², ω²} | star with centre ω², plus a loop at ω² enclosing no zero | (5) |
+| {1, 1} or {ω, ω} | path plus a loop at an end vertex | (6) |
+
+A loop δ(s') ∪ {a} lies in T̄0 and meets ∂T0 only at a, so its interior lies in T0 and contains no zero. In the
+dumbbell (4) the zero-graph loop is dual to the isthmus and separates the two leaves; here the leaves 1, ω are both
+outside the loop. So the dumbbell never occurs.
+
+**Theorem 8.3 (weaker form of Conjecture C)** [proved]. 𝒯₃ ⊆ {(1) figure-eight, (2) theta, (3) digon with a loop,
+(5), (6)}. More precisely, for almost every configuration (after relabelling and mirror image, c ∈ Ch0 \ (Σ0 ∪ E),
+E null by §9): if M = 1 the type is the figure-eight, and if M = 2 it is given by the table above.
+
+## 9. Lemma P for N = 3
+
+**Theorem P3** [proved]. Conjecture conj:P of the paper holds for N = 3. Hence (paper, Corollary cor:conditional) almost
+every configuration of three points is Morse–Smale.
+
+*Proof.* Step 1 (reduction to Ω). Let W be a nonempty connected open set of configurations with nondegenerate critical
+points and saddles s(A), s'(A) such that for every A ∈ W some descending separatrix of s(A) is an ascending separatrix
+of s'(A). The map A ↦ c(A) ∈ H³ is a submersion (quotient by SO(3)), hence open; the walls are nowhere dense; so c(W)
+contains a ball B inside one open chamber, and applying an element of D3h (relabelling and/or mirror image, which
+preserve nondegeneracy and saddle connections) we may assume B ⊂ Ch0. Each c ∈ B has a saddle connection; by Corollary
+8.2(b) M = 2, i.e. B ⊂ Ω, and by Corollary 8.2(a),(c) the connection is a descending separatrix of s' converging to s2
+or s5. So E := {c ∈ Ω : some descending separatrix of s'(c) converges to s2(c) or s5(c)} has nonempty interior.
+
+Step 2 (E is closed in Ω). Let c_n ∈ E, c_n → c ∈ Ω. Near c the two descending separatrices of s' can be labelled
+continuously (half-lines of the descending eigenline); pass to a subsequence with a fixed label b and a fixed target
+s_k. The separatrix b(c) converges to a zero, to s2 or to s5. If to a zero a, it enters a disc around a on whose
+boundary the field points strictly inwards for all configurations near c (F2 and continuity), so b(c_n) does too for
+large n and converges to a: contradiction. If to s_j with j ≠ k: s_j is hyperbolic, so for large n the separatrix
+b(c_n) either converges to s_j or leaves a neighbourhood of s_j close to a descending separatrix of s_j, which ends at a
+zero (Corollary 8.2(a)); in both cases it does not converge to s_k. So b(c) converges to s_k and c ∈ E.
+
+Step 3 (local structure). Let c ∈ E. For each pair (b, s_k) connected at c, the construction in the paper's proof of
+cor:conditional (flow box, transversal analytic arc Σ, real-analytic dependence of the local unstable manifold of s'
+and stable manifold of s_k on the configuration [CFL03]) gives a connected neighbourhood B_c and a real-analytic Δ on
+B_c with: (b, s_k) connected at c' ⇔ Δ(c') = 0. Pairs not connected at c stay unconnected near c (argument of Step 2).
+So E ∩ B_c is the union of at most two real-analytic zero sets.
+
+Step 4 (V := int E is open and closed in Ω). If c ∈ cl(V) ∩ Ω, then c ∈ E (Step 2) and V ∩ B_c is a nonempty open set
+inside at most two analytic zero sets; one of the functions vanishes on an open set, hence on the connected B_c; so
+B_c ⊂ E, B_c ⊂ V and c ∈ V. Since Ω is connected (Theorem A), V = ∅ or V = Ω.
+
+Step 5 (a point of Ω \ E). Let c_ax be on the vertical axis above Π_C. For the dipole, the reflection in ℓ_60
+(w ↦ e^{2iπ/3}w̄, which commutes with h0 and with J_{c_ax}) is a symmetry of the flow fixing ray 60°. The saddle on ray
+60° has its Hessian eigenlines along and across ℓ_60. A descending separatrix along ray 60° would have to run outwards
+to e^{iπ/3} ∈ C0 (impossible: C0 is crossed only inwards, c_ax ∉ Π_C) or inwards to the maximum 0 (impossible); there is
+no other critical point on ray 60°. So the two descending separatrices are exchanged by the reflection, which swaps 1
+and ω and fixes ω²: they end at {1, ω} or both at ω². In the second case the rotation w ↦ ωw (a symmetry of the dipole)
+makes all three saddles loop saddles and G would be three disjoint loops, but G is connected. So they end at 1 and ω.
+For c ∈ Ch0 close to c_ax, the continuation s' of this saddle (Theorem A(ii)) has its descending separatrices ending at
+1 and ω (trapping discs and continuity), so c ∈ Ω \ E. Hence V ≠ Ω, V = ∅, contradicting Step 1. ∎
+
+Remark. Steps 2–4 also show directly that E is a null set (locally a finite union of zero sets of real-analytic
+functions that do not vanish identically), and Σ0 and the walls are null; with Corollary 8.2(b) this gives again that
+almost every configuration of three points is Morse–Smale.
+
+## 10. Statement B (the remaining gap)
+
+**Statement B** [open]. For every c ∈ Ω the descending separatrices of s' end at 1 and at ω.
+
+* [proved] B ⇒ Conjecture C (Theorem 8.3 and the table). Conversely Conjecture C ⇒ B on Ω \ E: the set of c ∈ Ω \ E with
+  endpoints {1, ω} and its complement in Ω \ E are both open, and an open null set is empty.
+* [proved] (B') "E = ∅" ⇒ B: if E = ∅ the endpoint pair is locally constant on the connected set Ω and equals {1, ω}
+  near the axis (Step 5 of §9). So Conjecture C follows from: *no descending separatrix of s' ever converges to s2 or s5*.
+* [proved] Equivalent forms of theta for c ∈ Ω \ E: δ(s') = {1, ω} ⇔ deg m' = 3 ⇔ each of e_{s'}, e_{s2}, e_{s5} has one
+  branch ending at m' ⇔ the face A(m') of G touches all three zeros. (A(m0) ⊃ out, since out is backward-invariant and
+  contains no critical point other than m0; so A(m0) always touches all three zeros.)
+* [numerical] Evidence for B: (i) 3000 configurations with independent uniform points: 137 with M = 2, all with
+  δ(s') = {1, ω} (`explore_regions.py`); (ii) 300 parameters sampled inside Ω through Φ(D2) (w uniform in S_0^in,
+  τ ∈ (τ_0(w), τ*(w)) with extra weight near both ends): 299 theta; the remaining sample lies at relative distance
+  ~1e−5 from Σ0 (|R'(m')| = 1 − 9e−8) where the root finder merged m' and s' (artefact, not a counterexample)
+  (`sample_omega.py`); (iii) probes at distances 1e−2 … 1e−6 from Σ0 along several rays: theta (`fold_probe.py`).
+  Observed refinement: one separatrix of s' stays in S_0^in and ends at 1; the other crosses ray 60° into S_1^in
+  (sometimes continuing into S_2^in) and ends at ω.
+* Structure at the fold [numerical, with an elementary argument]: on Σ0 the merging pair is born on the skeleton, not
+  inside a basin: the parabolic sector of the saddle-node absorbs one ascending separatrix of s2 and one of s5 (an open
+  condition), so that just after the birth m' has degree 3. A generic birth inside a basin would instead create a loop
+  saddle (maps (5)/(6)); this does not happen in any probe.
+
+**Failed attempts** [failed].
+1. Energy: U(s') < min(U(s2), U(s5)) would exclude connections, but it is false near Σ0 (theta there forces e_{s2},
+   e_{s5} to end at m' ≈ s', hence U(s') > U(s2), U(s5)).
+2. Areas: in the loop cases A(m') ⊂ in touches one zero, so its area is ≤ (2/3)π (≤ π/3 if both separatrices stay in
+   S_0^in); I found no lower bound for area A(m').
+3. The trajectory through w = 0 (critical point of h0) descends into S_3^in and ends at ω², and ascends into S_0^in.
+   If it ends at m', the loops at 1 and ω (map (6)) are excluded; I could not prove that it ends at m'.
+4. Fatou: under iteration of f each of m0, m' attracts one of the critical points 0, ∞ of f; this concerns iteration,
+   not the gradient flow, and gave nothing.
+
+**Possible routes.** (a) More barriers: a curve Γ is crossed one way iff for all x ∈ Γ the point h(x) lies on a fixed
+side of the g_c-great circle tangent to Γ at x; c-dependent curves inside S_0^in ∪ S_1^in separating s' from s2 and s5
+would prove (B'). (b) Rigorous computation: Ω is explicitly parametrised by D2 (w ∈ S_0^in, τ_0(w) < τ < τ*(w)), and
+only the endpoints of the two separatrices of one saddle must be certified; the obstacles are the non-compact ends of D2
+(w → 0, w → C0 or the rays, τ → τ_0(w)) and the fold end τ → τ*(w), where a normal-form argument is needed. (c) Since
+the type can change only across the analytic null set E, it would suffice to show that every component of Ω \ E
+meets the region near the axis.
+
+## 11. Numerics and code (all [numerical]; no interval arithmetic; nothing here is used in a proof)
+
+Directory `code_B/` (single-threaded Python 3 with numpy/scipy/matplotlib; total size well below 1 MB; images go to /tmp):
+* `n3lib.py` — critical points for N = 3 (degree-5 polynomial R*(R(z)) = z in a random chart, Newton polish), Möbius
+  helpers, the configuration attached to a parameter.
+* `check_basic.py` — gradient formula (N = 3, 4, 5, 7; 200 trials each; max relative error 6.4e−14); conjugacy
+  h ∘ φ = φ ∘ h0 (500 trials; 2.9e−14); barrier property on the four circles (300 configurations, 389503 points, 0
+  violations).
+* `check_fold.py` — fold point c*(w): at c = c*(w), w is critical with ||R'| − 1| ≤ 2e−13 and chordal residual 3e−14;
+  c*(w) ∈ Ch0 ⇔ w ∈ S_0^in (2000 random w, 0 mismatches).
+* `explore_regions.py` — random configurations, normalisation to Ch0, regions of the critical points, zero graph.
+* `scan_chamber.py`, `fold_probe.py` — scans of Ch0 and the skeleton near Σ0.
+* `sample_omega.py` — sampling of Ω through Φ(D2).
+* `plot_portrait.py` — phase portraits in w-coordinates.
+Reproduce: `cd code_B && python3 check_basic.py && python3 check_fold.py && python3 explore_regions.py 1 3000 &&
+python3 sample_omega.py 1 300`.

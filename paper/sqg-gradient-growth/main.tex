@@ -42,7 +42,7 @@
 \keywords{Surface quasi-geostrophic equation, critical dissipation, Lipschitz norm, gradient growth, vanishing viscosity, nonlinear maximum principle}
 
 \begin{abstract}
-For the critical dissipative surface quasi-geostrophic equation $\theta_t+u\cdot\nabla\theta+(-\Delta)^{1/2}\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, Kiselev, Nazarov and Volberg proved that $\|\nabla\theta(t)\|_\infty\le C\|\nabla\theta_0\|_\infty\exp\exp(C\|\theta_0\|_\infty)$ and wrote that they did not know how sharp this bound is. Let $G(M)$ be the supremum of $\sup_{t\ge0}\|\nabla\theta(t)\|_\infty/\|\nabla\theta_0\|_\infty$ over smooth data with $\|\theta_0\|_\infty\le M$. As far as we can tell, no lower bound beyond the trivial $G(M)\ge1$ was known. We show that for the datum $\theta_0=\frac M2\,(f(x_1)-f(x_2))$ on the torus $(\R/2\pi\Z)^2$, with $f(x)=\sin x+\frac14\cos2x$, the right derivative of $\log\|\nabla\theta(t)\|_\infty$ at $t=0$ equals $\frac M8-\frac43$ exactly. Hence $G(M)>1$ for every $M>\frac{32}3$, both on the torus and on the plane. In the other direction, $\|\nabla\theta(t)\|_\infty$ is non-increasing whenever half the oscillation of $\theta_0$ is at most $0.112$, so $G(M)=1$ for $M\le0.112$; this is known in substance from work of Constantin and Vicol, and we give an explicit constant. For large $M$ the rescaling $\theta(x,t)=M\Theta(x,Mt)$ turns the equation into the surface quasi-geostrophic equation with viscosity $1/M$. We prove an explicit transfer of gradient growth from smooth inviscid solutions to $G$, in terms of the time, the integral of the inviscid Lipschitz norm and the final Hessian. Consequently, $G(M)\to\infty$ on the torus, conditionally on a corrected theorem of Drivas, Elgindi and Jeong on inviscid gradient growth, which is contained in an unrefereed 2026 revision of their published paper. Moreover, an inviscid blow-up of Type~I with a Type~I bound on the Hessian would give $G(M)\ge cM^{a}$ for some $a>0$. The true order of growth of $G$ remains open.
+For the critical dissipative surface quasi-geostrophic equation $\theta_t+u\cdot\nabla\theta+(-\Delta)^{1/2}\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, Kiselev, Nazarov and Volberg proved that $\|\nabla\theta(t)\|_\infty\le C\|\nabla\theta_0\|_\infty\exp\exp(C\|\theta_0\|_\infty)$ and wrote that they did not know how sharp this bound is. Let $G(M)$ be the supremum of the ratio $\|\nabla\theta(t)\|_\infty/\|\nabla\theta_0\|_\infty$ over all times $t\ge0$ and all smooth data with $\|\theta_0\|_\infty\le M$. As far as we can tell, no lower bound beyond the trivial $G(M)\ge1$ was known. We show that for the datum $\theta_0=\frac M2\,(f(x_1)-f(x_2))$ on the torus $(\R/2\pi\Z)^2$, with $f(x)=\sin x+\frac14\cos2x$, the right derivative of $\log\|\nabla\theta(t)\|_\infty$ at $t=0$ equals $\frac M8-\frac43$ exactly. Hence $G(M)>1$ for every $M>\frac{32}3$, both on the torus and on the plane. In the other direction, $\|\nabla\theta(t)\|_\infty$ is non-increasing whenever half the oscillation of $\theta_0$ is at most $0.112$, so $G(M)=1$ for $M\le0.112$; this is known in substance from work of Constantin and Vicol, and we give an explicit constant. For large $M$ the rescaling $\theta(x,t)=M\Theta(x,Mt)$ turns the equation into the surface quasi-geostrophic equation with viscosity $1/M$. We prove an explicit transfer of gradient growth from smooth inviscid solutions to $G$, in terms of the time, the integral of the inviscid Lipschitz norm and the final Hessian. Consequently, $G(M)\to\infty$ on the torus, conditionally on a corrected theorem of Drivas, Elgindi and Jeong on inviscid gradient growth, which is contained in an unrefereed 2026 revision of their published paper. Moreover, an inviscid blow-up of Type~I with a Type~I bound on the Hessian would give $G(M)\ge cM^{a}$ for some $a>0$. The true order of growth of $G$ remains open.
 \end{abstract}
 
 \maketitle
@@ -54,7 +54,7 @@ We consider the critical dissipative surface quasi-geostrophic (SQG) equation
 \begin{equation}\label{eq:sqg}
 \partial_t\theta+u\cdot\nabla\theta+\Lambda\theta=0,\qquad u=\nabla^\perp\Lambda^{-1}\theta,\qquad\theta(\cdot,0)=\theta_0,
 \end{equation}
-where $\Lambda=(-\Delta)^{1/2}$ and $\nabla^\perp=(-\partial_2,\partial_1)$; the precise conventions are fixed in \S\ref{sec:setting}. Kiselev, Nazarov and Volberg \cite{KNV} gave an elementary proof of global well-posedness of \eqref{eq:sqg} for smooth periodic data, based on a nonlocal maximum principle for suitable moduli of continuity. In \S1 of \cite{KNV} (page~2 of arXiv:math/0604185v1; lines 120--137 of its \TeX\ source) they state, for their form of the equation (see \S\ref{sec:setting}):
+where $\Lambda=(-\Delta)^{1/2}$ and $\nabla^\perp=(-\partial_2,\partial_1)$; the precise conventions are fixed in \S\ref{sec:setting}. Kiselev, Nazarov and Volberg \cite{KNV} gave an elementary proof of global well-posedness of \eqref{eq:sqg} for smooth periodic data, based on a nonlocal maximum principle for suitable moduli of continuity. In the introduction of \cite{KNV} (page~2 of arXiv:math/0604185v1) they state, for their form of the equation (see \S\ref{sec:setting}):
 \begin{quote}
 \textbf{Theorem.} The quasi-geostrophic equation with periodic smooth initial data $\theta_0(x)$ has a unique global smooth solution. Moreover, the following estimate holds:
 \[
@@ -129,7 +129,7 @@ m_*=\Bigl(\frac{2\pi^{3/2}}{171\sqrt3}\Bigr)^{2/3}=0.1122\ldots .
 Let $\theta$ be the solution of \eqref{eq:sqg} with $\theta_0\in C^\infty(\T^2)$ or $\theta_0\in\cS(\R^2)$, and suppose that $\frac12\osc\theta_0\le m_*$. Then $t\mapsto\|\nabla\theta(t)\|_\infty$ is non-increasing on $[0,\infty)$. In particular $G_\T(M)=G_\R(M)=1$ for $0<M\le m_*$.
 \end{maintheorem}
 
-Theorem~\ref{thm:B} is known in substance: it follows from the nonlinear maximum principle of Constantin and Vicol and from the proof of \cite[Theorem~3.2]{CV12}, with non-explicit constants, and the introduction of \cite{CV12} notes that at the critical exponent the nonlinear maximum principle readily gives global regularity for data with small $L^\infty$ norm (compare also Constantin, C\'ordoba and Wu \cite{CCW01}). We include a complete proof with an explicit constant. Together with Theorem~\ref{thm:A} it shows that the threshold $M_c=\inf\{M>0:G_\T(M)>1\}$ satisfies $m_*\le M_c\le\frac{32}3$, and the same holds for $G_\R$.
+Theorem~\ref{thm:B} is known in substance: it is what the argument in the proof of \cite[Theorem~3.2]{CV12}, based on the nonlinear lower bound \cite[Theorem~2.5]{CV12}, gives when the ``only small shocks'' condition used there holds at all scales, with constants that are not explicit. Global smooth solutions for data with small $L^\infty$ norm were obtained earlier by Constantin, C\'ordoba and Wu \cite{CCW01}. We include a complete proof with an explicit constant. Together with Theorem~\ref{thm:A} it shows that the threshold $M_c=\inf\{M>0:G_\T(M)>1\}$ satisfies $m_*\le M_c\le\frac{32}3$, and the same holds for $G_\R$.
 
 For large amplitudes we use (G4). Write $\Theta$ for a solution of the inviscid equation (\eqref{eq:visc} with $\eps=0$) and $T^*\in(0,\infty]$ for its maximal time of smooth existence (Theorem~\ref{thm:inviscid}); ``$\Theta$ is smooth on $[0,S]$'' means $S<T^*$. Norms without subscript are $L^2(\T^2)$ norms, and $\|\nabla^2\Theta\|_\infty$ is the supremum of the operator norm of the Hessian.
 
@@ -152,7 +152,7 @@ The loss $e^L$ comes from the $L^2$ stability of the inviscid limit, which is cl
 the supremum being over all non-constant $\Theta(0)\in C^\infty(\T^2)$ and all $S\in[0,T^*)$. Inviscid gradient growth is the subject of a recent theorem of Drivas, Elgindi and Jeong \cite{DEJ}. The version we use is the corrected statement in the revision \cite[v3]{DEJ} posted on 2 December 2026, which is unrefereed and whose final topological step is only sketched (see \S\ref{sec:DEJ}; we state it as Theorem~\ref{thm:DEJ}). We therefore state the consequence as a conditional result.
 
 \begin{maintheorem}[Unbounded growth on the torus, conditional]\label{thm:D}
-Assume Theorem~\ref{thm:DEJ}, or more generally Hypothesis~\ref{hyp:H}: there is a non-constant $\Theta(0)\in C^\infty(\T^2)$ whose inviscid SQG solution has $\sup_{0\le s<T^*}\|\nabla\Theta(s)\|_\infty=\infty$. Then $\lim_{M\to\infty}G_\T(M)=\infty$.
+Assume Theorem~\ref{thm:DEJ}, or more generally Hypothesis~\ref{hyp:H}: there is a non-constant $\Theta(0)\in C^\infty(\T^2)$ whose inviscid SQG solution has unbounded Lipschitz norm on its maximal interval of smooth existence $[0,T^*)$. Then $\lim_{M\to\infty}G_\T(M)=\infty$.
 \end{maintheorem}
 
 The proof gives no rate: neither the time at which the inviscid gradient becomes large nor the quantities $L$ and $H$ of Theorem~\ref{thm:C} are controlled in \cite{DEJ}. Theorem~\ref{thm:C} does give rates from quantitative inviscid input. For instance:
@@ -162,7 +162,11 @@ Suppose that some solution $\Theta$ of the inviscid SQG equation on $\T^2$ with 
 \[
 \frac{c_1}{T^*-s}\le\|\nabla\Theta(s)\|_\infty\le\frac{c_2}{T^*-s},\qquad\|\nabla^2\Theta(s)\|_\infty\le\frac{c_3}{(T^*-s)^2}\qquad(s_0\le s<T^*).
 \]
-Then there are $C_*,M_*>0$ such that $G_\T(M)\ge(M/C_*)^{1/(2+c_2)}$ for all $M\ge M_*$. If in addition $\sup_{s<T^*}\|\nabla\Theta(s)\|<\infty$, the exponent can be taken to be $1/(1+c_2)$.
+Then there are $C_*,M_*>0$ such that
+\[
+G_\T(M)\ge(M/C_*)^{1/(2+c_2)}\qquad\text{for all }M\ge M_*.
+\]
+If in addition $\|\nabla\Theta(s)\|$ is bounded on $[0,T^*)$, the exponent can be taken to be $1/(1+c_2)$.
 \end{maincorollary}
 
 Equivalently: if $G_\T(M)=M^{o(1)}$ as $M\to\infty$, then the inviscid SQG equation on $\T^2$ has no blow-up of this type. The exponent $2$ in the Hessian bound is the smallest possible (Remark~\ref{rem:landau}).
@@ -172,9 +176,9 @@ Equivalently: if $G_\T(M)=M^{o(1)}$ as $M\to\infty$, then the inviscid SQG equat
 
 \emph{Maximum principles.} C\'ordoba and C\'ordoba \cite{CC04} proved the pointwise inequality $2f\Lambda f\ge\Lambda(f^2)$ and the resulting maximum principle for \eqref{eq:sqg}. Constantin and Vicol \cite[Theorem~2.5]{CV12} proved the nonlinear lower bound $\nabla f\cdot\Lambda\nabla f\ge\frac12\Lambda|\nabla f|^2+|\nabla f|^3/(c\|f\|_\infty)$ for $f\in\cS(\R^d)$; Lemma~\ref{lem:lower} below is a version with an explicit constant.
 
-\emph{Lower bounds and growth.} We found no lower bound for $G$ beyond $G\ge1$ in the literature. The closest result is due to Guo and Luo \cite{GL}: the data-to-solution map of \eqref{eq:sqg}, on $\R^2$ or $\T^2$, is not uniformly bounded at the level of $H^1$; they construct smooth compactly supported data, with large $H^1$ norm, whose $H^1$ norm is amplified by an arbitrarily large factor. This concerns $\|\nabla\theta\|_{L^2}$, not $\|\nabla\theta\|_\infty$, and gives no information on $G$. Constantin, Lai, Sharma, Tseng and Wu \cite{CLSTW12} simulated \eqref{eq:visc} with small viscosity from the datum of Constantin, Majda and Tabak; they do not report Lipschitz growth ratios.
+\emph{Lower bounds and growth.} We found no lower bound for $G$ beyond $G\ge1$ in the literature. The closest result is the norm inflation theorem of Guo and Luo \cite[Theorem~1.1]{GL}: on $\R^2$ and on $\T^2$, for every $\eps>0$ there are data with $\|\theta_0\|_{H^{1-\eps}}\le\eps$ such that $\|\theta(T)\|_{H^1}\ge\eps^{-1}\|\theta_0\|_{H^1}$ at some time $T\le\eps$. This concerns $\|\nabla\theta\|_{L^2}$, not $\|\nabla\theta\|_\infty$, and gives no information on $G$. Constantin, Lai, Sharma, Tseng and Wu \cite{CLSTW12} simulated \eqref{eq:sqg} with dissipation coefficient $10^{-3}$, which corresponds to large $M$ in \eqref{eq:visc}, from the datum of Constantin, Majda and Tabak; they report contour plots of smooth solutions and no growth ratios of the Lipschitz norm.
 
-\emph{The inviscid equation.} Constantin, Majda and Tabak \cite{CMT94} proved local well-posedness and a Beale--Kato--Majda type continuation criterion, and studied numerically the formation of fronts from a hyperbolic saddle; C\'ordoba \cite{Co98} excluded blow-up by collapse of a simple hyperbolic saddle. Wu \cite[Theorem~2.3]{Wu97} proved that solutions of \eqref{eq:visc} converge to the inviscid solution in $L^2$, at rate $O(\eps)$, on the lifespan of the latter. Infinite-in-time growth of small scales for smooth inviscid solutions has been proved for several norms: $H^s$ norms (Kiselev and Nazarov \cite{KN12}, arbitrarily large finite growth), the $C^2$ norm (He and Kiselev \cite{HK21}), and the $L^1$ norm of the gradient (Drivas, Elgindi and Jeong \cite[Theorem~3.10]{DEJ}, in the form ``blow-up or linear growth''). Strong ill-posedness in critical spaces was proved by Jeong and Kim \cite{JK24} ($H^2$; the endpoint $W^{1,\infty}$ is only sketched there) and by C\'ordoba and Mart\'{\i}nez-Zoroa \cite{CMZ22} ($C^k$, $k\ge2$, and Sobolev spaces). Only the result of \cite{DEJ} concerns the gradient in a norm that controls $\|\nabla\Theta\|_\infty$ from below on the torus, and only in a qualitative form. The status of \cite[Theorem~3.10]{DEJ} after the revision \cite[v3]{DEJ} is described in \S\ref{sec:DEJ}.
+\emph{The inviscid equation.} Constantin, Majda and Tabak \cite{CMT94} proved local well-posedness and a Beale--Kato--Majda type continuation criterion, and studied numerically the formation of fronts from a hyperbolic saddle; C\'ordoba \cite{Co98} excluded blow-up by collapse of a simple hyperbolic saddle. Wu \cite[Theorem~2.3]{Wu97} proved that solutions of \eqref{eq:visc} converge to the inviscid solution in $L^2$, at rate $O(\eps)$, on the lifespan of the latter. Infinite-in-time growth of small scales for smooth inviscid solutions has been proved for several norms: $H^s$ norms (Kiselev and Nazarov \cite{KN12}, arbitrarily large finite growth), the $C^2$ norm (He and Kiselev \cite{HK21}), and the $L^1$ norm of the gradient (Drivas, Elgindi and Jeong \cite[Theorem~3.10]{DEJ}, in the form ``blow-up or linear growth''). Strong ill-posedness was proved by Jeong and Kim \cite{JK24} in the critical space $H^2$ (the endpoint $W^{1,\infty}$ is only sketched there) and by C\'ordoba and Mart\'{\i}nez-Zoroa \cite{CMZ22} in $C^k$, $k\ge2$, and in Sobolev spaces. Only the result of \cite{DEJ} concerns the gradient in a norm that controls $\|\nabla\Theta\|_\infty$ from below on the torus, and only in a qualitative form. The status of \cite[Theorem~3.10]{DEJ} after the revision \cite[v3]{DEJ} is described in \S\ref{sec:DEJ}.
 
 \subsection{What remains open}
 Theorems~\ref{thm:A}--\ref{thm:D} do not decide the order of growth of $G$: there is no explicit lower bound tending to infinity, and $G_\R(M)\to\infty$ is not proved. By Theorem~\ref{thm:C}, an explicit rate would follow from an inviscid example with explicit control of the time, of $\int\|\nabla\Theta\|_\infty$ and of the final Hessian (Problem~\ref{prob:Q}). The problems are listed in \S\ref{sec:open}, together with numerical evidence (\S\ref{sec:numerics}) and a heuristic discussion.
@@ -193,13 +197,17 @@ We use the following facts.
 \begin{theorem}[Global regularity]\label{thm:global}
 \begin{enumerate}
 \item[(a)] \textup{(\cite{KNV})} For $\theta_0\in C^\infty(\T^2)$, problem \eqref{eq:sqg} has a unique global smooth solution; it belongs to $C([0,T];H^{r})\cap C^1([0,T];H^{r-1})$ for all $r\ge1$ and $T>0$.
-\item[(b)] \textup{(\cite[Main Theorem 2]{Ch})} For $\theta_0\in\cS(\R^2)$, problem \eqref{eq:sqg} has a unique global smooth solution, which satisfies $\sup_{t\ge0}\|\nabla\theta(t)\|_\infty\le C_\gamma\|\nabla\theta_0\|_\infty\exp(C_\gamma\|\theta_0\|_\infty^\gamma)$ for every $\gamma>1$; it belongs to $C([0,T];H^{r}(\R^2))\cap C^1([0,T];H^{r-1}(\R^2))$ for all $r\ge1$ and $T>0$.
+\item[(b)] \textup{(\cite[Main Theorem 2]{Ch})} For $\theta_0\in\cS(\R^2)$, problem \eqref{eq:sqg} has a unique global smooth solution, which satisfies, for every $\gamma>1$ and with $C_\gamma$ depending only on $\gamma$,
+\[
+\|\nabla\theta(t)\|_\infty\le C_\gamma\|\nabla\theta_0\|_\infty\exp(C_\gamma\|\theta_0\|_\infty^\gamma)\qquad(t\ge0);
+\]
+it belongs to $C([0,T];H^{r}(\R^2))\cap C^1([0,T];H^{r-1}(\R^2))$ for all $r\ge1$ and $T>0$.
 \end{enumerate}
 \end{theorem}
 
 The membership in $C([0,T];H^{r})\cap C^1([0,T];H^{r-1})$ is part of what ``smooth solution'' means here. As explained in \cite[\S1]{KNV}, local existence and regularity results for \eqref{eq:sqg} (for instance \cite[Theorems~3.1 and 3.3]{Wu02}) extend a solution in this class as long as $\|\nabla\theta\|_\infty$ stays bounded, and the bounds (1) and \cite[Main Theorem 2]{Ch} provide this. By (G4) and Lemma~\ref{lem:rescale} below, Theorem~\ref{thm:global} holds verbatim for \eqref{eq:visc} with any $\eps>0$.
 
-\begin{theorem}[Inviscid SQG; \cite{CMT94}, see also {\cite[Proposition~2.1]{Wu97}}]\label{thm:inviscid}
+\begin{theorem}[\cite{CMT94}; see also {\cite[Prop.~2.1]{Wu97}}]\label{thm:inviscid}
 Let $r\ge3$ be an integer and $\Theta_0\in H^r$ \textup{(}on $\T^2$ or $\R^2$\textup{)}. There are $T^*\in(0,\infty]$ and a unique solution $\Theta\in C([0,T^*);H^r)\cap C^1([0,T^*);H^{r-1})$ of the inviscid SQG equation with $\Theta(0)=\Theta_0$, defined on a maximal interval; if $T^*<\infty$, then $\int_0^{T^*}\|\nabla\Theta(s)\|_\infty\dd s=\infty$.
 \end{theorem}
 
@@ -210,7 +218,8 @@ Since the criterion does not involve $r$, for $\Theta_0\in C^\infty(\T^2)$ the m
 For $f\in C^2_b(\R^2)$, $x\in\R^2$, $\rho>0$ and $i,j\in\{1,2\}$ put
 \begin{align}
 \widetilde\Lambda f(x)&=\frac1{4\pi}\int_{\R^2}\frac{2f(x)-f(x+z)-f(x-z)}{|z|^3}\dd z,\label{eq:Lambda}\\
-T_{ij}f(x)&=\frac1{2\pi}\Bigl[\int_{|z|<\rho}K_i(z)\bigl(\partial_jf(x+z)-\partial_jf(x)\bigr)\dd z-\int_{|z|=\rho}K_i(z)\frac{z_j}{\rho}f(x+z)\dd\sigma(z)-\int_{|z|>\rho}\partial_jK_i(z)\,f(x+z)\dd z\Bigr].\label{eq:Tij}
+T_{ij}f(x)&=\frac1{2\pi}\int_{|z|<\rho}K_i(z)\bigl(\partial_jf(x+z)-\partial_jf(x)\bigr)\dd z\notag\\
+&\quad-\frac1{2\pi}\int_{|z|=\rho}K_i(z)\frac{z_j}{\rho}f(x+z)\dd\sigma(z)-\frac1{2\pi}\int_{|z|>\rho}\partial_jK_i(z)\,f(x+z)\dd z.\label{eq:Tij}
 \end{align}
 The integrals converge absolutely,
 \begin{equation}\label{eq:kernelbounds}
@@ -229,7 +238,7 @@ By Taylor's formula $|2f(x)-f(x+z)-f(x-z)|\le\|\nabla^2f\|_\infty|z|^2$, and the
 \]
 and $\int_AK_i=0$ because $K$ is odd; together these show that the right side of \eqref{eq:Tij} is the same for $\rho$ and $\rho'$. For a constant $c$ the first part of \eqref{eq:Tij} vanishes and the other two are $O(|c|/\rho)$, so $T_{ij}c=0$ by the independence of $\rho$. Formula \eqref{eq:Lambdapv} follows from \eqref{eq:Lambda} by the substitution $z\mapsto-z$ on half of the integrand.
 
-For $\xi\in\R^2$ let $e_\xi(x)=e^{i\xi\cdot x}$ (we apply the operators to real and imaginary parts). By translation invariance $\widetilde\Lambda e_\xi=\lambda(\xi)e_\xi$ and $T_{ij}e_\xi=\mu_{ij}(\xi)e_\xi$, where $\lambda(\xi)=\widetilde\Lambda e_\xi(0)$ and $\mu_{ij}(\xi)=T_{ij}e_\xi(0)$ are continuous in $\xi$ by dominated convergence. By rotation and scaling, $\lambda(\xi)=\frac{|\xi|}{2\pi}\int_{\R^2}(1-\cos z_1)|z|^{-3}\dd z=|\xi|$, since $\int_\R(z_1^2+z_2^2)^{-3/2}\dd z_2=2z_1^{-2}$ and $\int_\R(1-\cos s)s^{-2}\dd s=\pi$. For $f\in\cS(\R^2)$, the classical representation $R_jf(x)=\frac1{2\pi}\lim_{\delta\to0}\int_{|z|>\delta}z_j|z|^{-3}f(x+z)\dd z$ \cite[Ch.~II, \S4]{St70} (the Fourier transform of the principal value of $z_j|z|^{-3}$ is $-2\pi i\xi_j/|\xi|$), applied to $\partial_jf$, gives $\partial_ju_i(x)=\frac1{2\pi}\lim_{\delta\to0}\int_{|z|>\delta}K_i(z)\partial_jf(x+z)\dd z$. Splitting at $|z|=\rho$, subtracting $\partial_jf(x)$ on $\{\delta<|z|<\rho\}$ (where $\int K_i=0$), and integrating by parts on $\{|z|>\rho\}$ gives $\partial_ju_i=T_{ij}f$. On the other hand, by Fubini's theorem (justified by \eqref{eq:kernelbounds} applied to $e_\xi$), $T_{ij}f(x)=(2\pi)^{-2}\int\hat f(\xi)\mu_{ij}(\xi)e_\xi(x)\dd\xi$ and $\widetilde\Lambda f(x)=(2\pi)^{-2}\int\hat f(\xi)\lambda(\xi)e_\xi(x)\dd\xi$. Since $\partial_ju_i$ has the symbol $m_{ij}(\xi)=-\xi_j\xi^\perp_i/|\xi|$, we get $\mu_{ij}=m_{ij}$ for $\xi\neq0$ (both are continuous there), and $\mu_{ij}(0)=T_{ij}1=0$. Hence $\widetilde\Lambda=\Lambda$ and $T_{ij}f=\partial_ju_i$ on $\cS(\R^2)$, and by density and \eqref{eq:kernelbounds} also on $H^r(\R^2)$, $r>3$ (both sides are continuous from $H^r$ to $C_b$). For smooth periodic $f=\sum_k\hat f_ke_k$ the Fourier series converges in $C^2_b(\R^2)$, so by \eqref{eq:kernelbounds} both operators act termwise, with eigenvalues $\lambda(k)=|k|$ and $\mu_{ij}(k)=m_{ij}(k)$ ($m_{ij}(0)=0$). \qedhere
+For $\xi\in\R^2$ let $e_\xi(x)=e^{i\xi\cdot x}$ (we apply the operators to real and imaginary parts). By translation invariance $\widetilde\Lambda e_\xi=\lambda(\xi)e_\xi$ and $T_{ij}e_\xi=\mu_{ij}(\xi)e_\xi$, where $\lambda(\xi)=\widetilde\Lambda e_\xi(0)$ and $\mu_{ij}(\xi)=T_{ij}e_\xi(0)$ are continuous in $\xi$ by dominated convergence. By rotation and scaling, $\lambda(\xi)=\frac{|\xi|}{2\pi}\int_{\R^2}(1-\cos z_1)|z|^{-3}\dd z=|\xi|$, since $\int_\R(z_1^2+z_2^2)^{-3/2}\dd z_2=2z_1^{-2}$ and $\int_\R(1-\cos s)s^{-2}\dd s=\pi$. For $f\in\cS(\R^2)$, the classical representation $R_jf(x)=\frac1{2\pi}\lim_{\delta\to0}\int_{|z|>\delta}z_j|z|^{-3}f(x+z)\dd z$ \cite[Ch.~III, \S1]{St70} (the Fourier transform of the principal value of $z_j|z|^{-3}$ is $-2\pi i\xi_j/|\xi|$), applied to $\partial_jf$, gives $\partial_ju_i(x)=\frac1{2\pi}\lim_{\delta\to0}\int_{|z|>\delta}K_i(z)\partial_jf(x+z)\dd z$. Splitting at $|z|=\rho$, subtracting $\partial_jf(x)$ on $\{\delta<|z|<\rho\}$ (where $\int K_i=0$), and integrating by parts on $\{|z|>\rho\}$ gives $\partial_ju_i=T_{ij}f$. On the other hand, by Fubini's theorem (justified by \eqref{eq:kernelbounds} applied to $e_\xi$), $T_{ij}f(x)=(2\pi)^{-2}\int\hat f(\xi)\mu_{ij}(\xi)e_\xi(x)\dd\xi$ and $\widetilde\Lambda f(x)=(2\pi)^{-2}\int\hat f(\xi)\lambda(\xi)e_\xi(x)\dd\xi$. Since $\partial_ju_i$ has the symbol $m_{ij}(\xi)=-\xi_j\xi^\perp_i/|\xi|$, we get $\mu_{ij}=m_{ij}$ for $\xi\neq0$ (both are continuous there), and $\mu_{ij}(0)=T_{ij}1=0$. Hence $\widetilde\Lambda=\Lambda$ and $T_{ij}f=\partial_ju_i$ on $\cS(\R^2)$, and by density and \eqref{eq:kernelbounds} also on $H^r(\R^2)$, $r>3$ (both sides are continuous from $H^r$ to $C_b$). For smooth periodic $f=\sum_k\hat f_ke_k$ the Fourier series converges in $C^2_b(\R^2)$, so by \eqref{eq:kernelbounds} both operators act termwise, with eigenvalues $\lambda(k)=|k|$ and $\mu_{ij}(k)=m_{ij}(k)$ ($m_{ij}(0)=0$). \qedhere
 \end{proof}
 
 From now on we write $\Lambda f$ for $\widetilde\Lambda f$ when $f\in C^2_b(\R^2)$.
@@ -330,7 +339,11 @@ Let $\theta_0=\frac M2\phi$. By Proposition~\ref{prop:datum}(i), $\|\theta_0\|_\
 
 (b) By (G2), on the torus of period $2\pi/\lambda$ the datum $\theta_0(\lambda x)$ has right derivative $\lambda(\frac M8-\frac43)$, so the threshold $\frac{32}3$ does not depend on the period. At $M=\frac{32}3$ the first-order rate vanishes and Theorem~\ref{thm:A} says nothing.
 
-(c) For separable data $\phi=f(x_1)-f(x_2)$ with $f$ of mean zero, the same computation at a diagonal point $(\xi,\xi)$, where $|f'|$ is maximal, gives the first-order threshold $\osc f\cdot\frac{(\Lambda f)'(\xi)}{f'(\xi)\,(-\Lambda f(\xi))}$, valid when $\Lambda f(\xi)<0$ and $(\Lambda f)'(\xi)/f'(\xi)>0$. For $f=\sin x+c\cos2x$ it is minimal near $c\approx0.29$, with value $\approx10.58$. Numerical optimization over trigonometric polynomials of degree $6$ gives the value $\approx4.35$; this is not certified (it would require a validated global maximization of $|f'|$), and we only record it as evidence that $M_c\le4.4$.
+(c) Let $f$ be a real trigonometric polynomial with mean zero, let $\xi$ be a point where $|f'|$ attains its maximum, and suppose $\Lambda f(\xi)<0$. For $\theta_0=\frac M{\osc f}(f(x_1)-f(x_2))$, which has $\frac12\osc\theta_0=M$, the point $(\xi,\xi)$ is a maximum point of $|\nabla\theta_0|$, and the computation in the proof of Proposition~\ref{prop:datum} (with $\nabla u[\phi](\xi,\xi)=-\Lambda f(\xi)\begin{pmatrix}0&1\\1&0\end{pmatrix}$, since $(\Lambda^{-1}f)''=-\Lambda f$) shows that the rate \eqref{eq:rate} at $(\xi,\xi)$ is positive if and only if
+\[
+M>M_1(f):=\osc f\cdot\frac{(\Lambda f)'(\xi)}{f'(\xi)\,(-\Lambda f(\xi))}.
+\]
+By (G3) and Lemma~\ref{lem:rate}, $G_\T(M)>1$ for $M>M_1(f)$. For $f=\sin x+\frac14\cos2x$ this is the threshold $\frac{32}3$. For $f=\sin x+c\cos2x$ the minimum of $M_1$ is $\approx10.58$, near $c\approx0.29$. A numerical optimization of $M_1(f)$ over trigonometric polynomials of degree $2,3,4,6$ gave the values $\approx10.58$, $6.19$, $5.25$, $4.35$. These values are not certified (a certificate would need a validated global maximization of $|f'|$ for the optimized $f$), and we record them only as evidence that $M_c\le4.4$, where $M_c$ is the threshold defined after Theorem~\ref{thm:B}.
 \end{remark}
 
 \subsection{The whole plane}
@@ -403,10 +416,14 @@ Suppose in addition that $\theta$ is smooth and periodic or $\theta\in H^r(\R^2)
 
 \begin{proof}
 Since $S$ is symmetric, $|S(x)|=\sup_{|v|=1}|v\cdot S(x)v|=\sup_{|v|=1}|v\cdot\nabla u(x)v|$. By Lemma~\ref{lem:kernel} applied to $\theta-c$ (which does not change $\nabla u$),
+\begin{align*}
+v\cdot\nabla u(x)v&=\frac1{2\pi}\int_{|z|<\rho}(v\cdot K)\,v\cdot(g(x+z)-g(x))\dd z-\frac1{2\pi}\int_{|z|=\rho}(v\cdot K)\frac{v\cdot z}\rho(\theta(x+z)-c)\dd\sigma\\
+&\quad-\frac1{2\pi}\int_{|z|>\rho}(v\cdot\nabla)(v\cdot K)\,(\theta(x+z)-c)\dd z .
+\end{align*}
+For the first integral, $(v\cdot K(z))^2|z|^3=\sin^2\varphi/|z|$ with $\varphi$ the angle between $z$ and $v$, and $\int_{|z|<\rho}\sin^2\varphi\,|z|^{-1}\dd z=\pi\rho$. By the Cauchy--Schwarz inequality and \eqref{eq:D}, the first term is at most
 \[
-v\cdot\nabla u(x)v=\frac1{2\pi}\Bigl[\int_{|z|<\rho}(v\cdot K)\,v\cdot(g(x+z)-g(x))\dd z-\int_{|z|=\rho}(v\cdot K)\frac{v\cdot z}\rho(\theta(x+z)-c)\dd\sigma-\int_{|z|>\rho}(v\cdot\nabla)(v\cdot K)\,(\theta(x+z)-c)\dd z\Bigr].
-\]
-For the first integral, $(v\cdot K(z))^2|z|^3=\sin^2\varphi/|z|$ with $\varphi$ the angle between $z$ and $v$, and $\int_{|z|<\rho}\sin^2\varphi\,|z|^{-1}\dd z=\pi\rho$; by the Cauchy--Schwarz inequality and \eqref{eq:D} the first term is at most $\frac1{2\pi}\sqrt{\pi\rho}\sqrt{2\pi D(g)(x)}=\sqrt{\rho D(g)(x)/2}$. For the other two terms we may take $v=e_1$, by rotation covariance ($K(\mathcal Oz)=\mathcal OK(z)$ for rotations $\mathcal O$). Then $v\cdot K=-z_2|z|^{-3}$ and $(v\cdot\nabla)(v\cdot K)=3z_1z_2|z|^{-5}$, so, with $\int_0^{2\pi}|\sin\varphi\cos\varphi|\dd\varphi=2$, the boundary term is at most $\frac m{2\pi}\cdot\frac2\rho=\frac m{\pi\rho}$ and the last term at most $\frac m{2\pi}\cdot2\int_\rho^\infty3r^{-2}\dd r=\frac{3m}{\pi\rho}$. This proves the first inequality. For the second, minimize $a\sqrt\rho+b/\rho$ over $\rho>0$; the minimum is $3\cdot2^{-2/3}a^{2/3}b^{1/3}$, and with $a=\sqrt{D(g)(x)/2}$, $b=4m/\pi$ it equals $3(2\pi)^{-1/3}(mD(g)(x))^{1/3}$.
+\frac1{2\pi}\sqrt{\pi\rho}\,\sqrt{2\pi D(g)(x)}=\sqrt{\rho D(g)(x)/2}.
+\] For the other two terms we may take $v=e_1$, by rotation covariance ($K(\mathcal Oz)=\mathcal OK(z)$ for rotations $\mathcal O$). Then $v\cdot K=-z_2|z|^{-3}$ and $(v\cdot\nabla)(v\cdot K)=3z_1z_2|z|^{-5}$, so, with $\int_0^{2\pi}|\sin\varphi\cos\varphi|\dd\varphi=2$, the boundary term is at most $\frac m{2\pi}\cdot\frac2\rho=\frac m{\pi\rho}$ and the last term at most $\frac m{2\pi}\cdot2\int_\rho^\infty3r^{-2}\dd r=\frac{3m}{\pi\rho}$. This proves the first inequality. For the second, minimize $a\sqrt\rho+b/\rho$ over $\rho>0$; the minimum is $3\cdot2^{-2/3}a^{2/3}b^{1/3}$, and with $a=\sqrt{D(g)(x)/2}$, $b=4m/\pi$ it equals $3(2\pi)^{-1/3}(mD(g)(x))^{1/3}$.
 \end{proof}
 
 \begin{proposition}\label{prop:small}
@@ -426,7 +443,10 @@ On $\T^2$, Lemma~\ref{lem:danskin} with $X=\T^2$ shows that $\varphi(t)=\|\nabla
 \end{proof}
 
 \begin{remark}
-The constants are not optimized. With cruder choices (a piecewise linear weight in Lemma~\ref{lem:lower} and a piecewise linear cut-off in Lemma~\ref{lem:strain}) the same argument gives the threshold $0.0608\ldots$; we do not know the largest threshold that the pointwise method can give, but it cannot reach the value $\frac{32}3$ of Theorem~\ref{thm:A}, since at the diagonal points of Theorem~\ref{thm:A} the strain term already exceeds the dissipation for $M>\frac{32}3$.
+The constants in Lemmas~\ref{lem:lower} and \ref{lem:strain} are not optimized. On the other hand, Proposition~\ref{prop:small} cannot hold with $m_*$ replaced by any number larger than $\frac{32}3$. Indeed, for the datum $\theta_0$ of Theorem~\ref{thm:A} with $M>\frac{32}3$ we have $m=M$, and at a diagonal point $\bar x$ the rate \eqref{eq:rate} is positive, so that, with $g=\nabla\theta_0$ and by \eqref{eq:gradeq},
+\[
+|S(\bar x)|\,|g(\bar x)|^2\ge-g\cdot Sg\,(\bar x)>g\cdot\Lambda g\,(\bar x)=\tfrac12\Lambda(|g|^2)(\bar x)+\tfrac12D(g)(\bar x)\ge\tfrac12D(g)(\bar x).
+\]
 \end{remark}
 
 \section{Transfer of inviscid growth: proof of Theorem~\ref{thm:C}}\label{sec:C}
@@ -476,7 +496,11 @@ Note first that $H>0$ and $\Gamma\le2\pi H$: each $\partial_j\Theta(S)$ has mean
 \[
 \|\nabla\Theta^\eps(S)\|_\infty\ge\Gamma-(C_0\delta H^2)^{1/3}\ge2Ka-Ka=Ka .
 \]
-By Lemma~\ref{lem:rescale}, the solution $\theta$ of \eqref{eq:sqg} with datum $M\Theta(0)$ is $\theta(x,t)=M\Theta^\eps(x,Mt)$ and satisfies $\|\nabla\theta(S/M)\|_\infty/\|\nabla\theta_0\|_\infty=\|\nabla\Theta^\eps(S)\|_\infty/a\ge K$. Since $\|M\Theta(0)\|_\infty\le M$, we get $G_\T(M)\ge K$.
+By Lemma~\ref{lem:rescale}, the solution $\theta$ of \eqref{eq:sqg} with datum $M\Theta(0)$ is $\theta(x,t)=M\Theta^\eps(x,Mt)$, and it satisfies
+\[
+\frac{\|\nabla\theta(S/M)\|_\infty}{\|\nabla\theta_0\|_\infty}=\frac{\|\nabla\Theta^\eps(S)\|_\infty}{a}\ge K .
+\]
+Since $\|M\Theta(0)\|_\infty\le M$, we get $G_\T(M)\ge K$.
 \end{proof}
 
 \begin{corollary}\label{cor:qual}
@@ -512,7 +536,10 @@ There exist $\omega_0\in C^\infty(\T^2)$ arbitrarily close to $\omega^*=\sin(x_2
 
 What we actually use is weaker:
 \begin{hypothesis}\label{hyp:H}
-There is a non-constant $\Theta_0\in C^\infty(\T^2)$ whose inviscid SQG solution satisfies $\sup_{0\le s<T^*}\|\nabla\Theta(s)\|_\infty=\infty$.
+There is a non-constant $\Theta_0\in C^\infty(\T^2)$ whose inviscid SQG solution $\Theta$, with maximal time $T^*$ of smooth existence, satisfies
+\[
+\sup_{0\le s<T^*}\|\nabla\Theta(s)\|_\infty=\infty .
+\]
 \end{hypothesis}
 
 \begin{lemma}\label{lem:DEJtoH}
@@ -541,7 +568,7 @@ and, since $\|\cdot\|\le2\pi\|\cdot\|_\infty$ on $\T^2$, $P_K\le2\pi\max\{\max_{
 \end{proof}
 
 \begin{remark}\label{rem:landau}
-For $f\in C^2(\R)$ and $h>0$, Taylor's formula gives $2h|f'(0)|\le|f(h)-f(-h)|+h^2\|f''\|_\infty$, and optimizing in $h$ gives $\|f'\|_\infty^2\le2\|f\|_\infty\|f''\|_\infty$. Applied along lines in the direction of $\nabla\Theta(s,x)$, and with $\|\Theta(s)\|_\infty=\|\Theta(0)\|_\infty\le1$, it gives $\|\nabla^2\Theta(s)\|_\infty\ge\frac12\|\nabla\Theta(s)\|_\infty^2\ge c_1^2/(2(T^*-s)^2)$ under the hypotheses of Corollary~\ref{cor:E}. So the Hessian bound assumed there is the best possible one, and the hypothesis cannot be weakened to a two-sided bound on the gradient alone without losing control of $H_K$: a steep but very thin layer is invisible in $L^2$, and Lemma~\ref{lem:testfn} needs the size of the region where $|\nabla\Theta(S_K)|$ is large.
+For $f\in C^2(\R)$ and $h>0$, Taylor's formula gives $2h|f'(0)|\le|f(h)-f(-h)|+h^2\|f''\|_\infty$, and optimizing in $h$ gives $\|f'\|_\infty^2\le2\|f\|_\infty\|f''\|_\infty$. Applied along lines in the direction of $\nabla\Theta(s,x)$, and with $\|\Theta(s)\|_\infty=\|\Theta(0)\|_\infty\le1$, it gives $\|\nabla^2\Theta(s)\|_\infty\ge\frac12\|\nabla\Theta(s)\|_\infty^2\ge c_1^2/(2(T^*-s)^2)$ under the hypotheses of Corollary~\ref{cor:E}. So the exponent $2$ in the Hessian bound of Corollary~\ref{cor:E} cannot be lowered. Our argument needs some bound on the Hessian: Lemma~\ref{lem:testfn} detects a large gradient through the $L^2$ norm, and a steep layer that is too thin is invisible in $L^2$.
 \end{remark}
 
 \section{Numerical evidence}\label{sec:numerics}
@@ -583,14 +610,18 @@ Determine $M_c=\inf\{M:G_\T(M)>1\}$, which lies in $[m_*,\frac{32}3]$ by Theorem
 Does $G(M)\le e^{CM}$ hold, on $\R^2$ (the case $\gamma=1$ of \cite[Main Theorem 2]{Ch}) or on $\T^2$, where only the double exponential (1) is known? Is $G$ bounded by a polynomial in $M$?
 \end{problem}
 
-\emph{Heuristics.} In the units of (G4) (amplitude $1$, viscosity $1/M$, time $s=Mt$), a structure of width $\ell$ under a strain of order one is affected by dissipation only when $\ell\lesssim1/M$. A front formed at a hyperbolic saddle whose inviscid width collapses quickly would therefore saturate at width about $1/M$, giving $\|\nabla\theta\|_\infty$ of order $M$ times its initial value; the numbers of Table~\ref{tab:ratios} for the saddle datum are consistent with this. Twisting and shearing mechanisms, in which the inviscid gradient grows linearly in time, would give growth of order $M^{1/2}$. Conversely, a single front with jump at most $2M$ is subject to a strain of order $M\log M$ at most, which suggests ratios $\lesssim M^{1+o(1)}$ for unit-scale data; nested multi-scale fronts are what the moduli of continuity of \cite{KNV,Ch} guard against, and nothing here excludes them. These considerations suggest, but in no way prove, that $G$ grows polynomially, so that the double exponential in (1) would be far from sharp.
+\emph{Heuristics (not claims).} In the units of (G4) (amplitude $1$, viscosity $1/M$, time $s=Mt$), a structure of width $\ell$ under a strain of order one feels the dissipation only when $\ell\lesssim1/M$. A front formed at a hyperbolic saddle, whose inviscid width collapses quickly, would therefore saturate at width about $1/M$, giving ratios of order $M$; the saddle column of Table~\ref{tab:ratios} is consistent with this. Twisting and shearing, where the inviscid gradient grows linearly in time with filament width about $1/s$, saturate when $1/s\approx s/M$, giving ratios of order $M^{1/2}$. In the other direction, a single front with jump at most $2M$ carries a strain of order at most $M\log M$, which suggests ratios at most $M^{1+o(1)}$ for data of unit scale; nested fronts at many scales are what the moduli of continuity of \cite{KNV,Ch} guard against, and nothing here excludes them. These considerations suggest, but do not prove, that $G$ grows polynomially, in which case the double exponential in (1) would be far from sharp.
 
 \begin{remark}[The saddle mechanism at later times]
-One may try to iterate the mechanism of Remark~\ref{rem:A}(a) at a hyperbolic stagnation point. For a smooth inviscid solution on $\T^2$ that is odd in $x_1$ and in $x_2$, the axis $\{x_1=0\}$ is invariant, $\Theta=0$ and $U_1=0$ there, and along a trajectory $\dot X=U_2(0,X,s)$ on the axis one finds, by differentiating the equation in $x_1$ and using $\partial_1U_1=-\partial_2U_2$, that $\frac{d}{ds}\partial_1\Theta(0,X,s)=\partial_2U_2\,\partial_1\Theta$ and
+One may try to follow the mechanism of Remark~\ref{rem:A}(a) beyond $t=0$, along a separatrix of a hyperbolic stagnation point. Here is the elementary identity behind this, and the reason why it does not give large ratios by itself. Identify $\T^2$ with $[-\pi,\pi)^2$ and let $\Theta$ be a smooth inviscid solution that is odd in $x_1$ and in $x_2$. Oddness in $x_1$ is preserved, since $-\Theta(-x_1,x_2,s)$ is again a solution; then $U_1$ is odd and $U_2$ is even in $x_1$, so on the axis $\{x_1=0\}$ we have $\Theta=\partial_2\Theta=U_1=0$. Differentiating the equation in $x_1$, evaluating on the axis and using $\partial_1U_1=-\partial_2U_2$, we get, along a trajectory $\dot X=U_2(0,X,s)$ with $X(0)\in(0,\pi)$,
 \[
-\frac{\partial_1\Theta}{U_2}(0,X(s),s)=\frac{\partial_1\Theta}{U_2}(0,X(0),0)\,\exp\Bigl(-\int_0^s\frac{\partial_\sigma U_2}{U_2}(0,X(\sigma),\sigma)\dd\sigma\Bigr)
+\frac{d}{ds}\partial_1\Theta(0,X,s)=\partial_2U_2(0,X,s)\,\partial_1\Theta(0,X,s),\qquad\frac{d}{ds}\log|U_2(0,X,s)|=\partial_2U_2(0,X,s)+\frac{\partial_sU_2}{U_2}(0,X,s),
 \]
-as long as $U_2\neq0$ along the trajectory. For a passive scalar transported by a steady saddle the exponential factor equals $1$, and the compression along the separatrix amplifies $\partial_1\Theta$ only by a bounded factor, of the order of $\|U\|_\infty\|\nabla^2\Theta_0\|_\infty/(\partial_2U_2(0,0)\,\|\nabla\Theta_0\|_\infty)$. Large ratios therefore need either a sustained decay of $U_2$ along the trajectory or an additional small scale in the datum, whose own strain is then comparable with the background strain; we were not able to control either regime, and we do not claim anything beyond Theorem~\ref{thm:A} for this mechanism.
+and hence, as long as $U_2(0,X(s),s)\neq0$,
+\[
+\frac{\partial_1\Theta}{U_2}(0,X(s),s)=\frac{\partial_1\Theta}{U_2}(0,X(0),0)\,\exp\Bigl(-\int_0^s\frac{\partial_\sigma U_2}{U_2}(0,X(\sigma),\sigma)\dd\sigma\Bigr).
+\]
+For a passive scalar $\vartheta$, odd in $x_1$ and in $x_2$, transported by a steady velocity field $u$ with the same symmetries and with $u_2(0,y)\neq0$ for $0<|y|<\pi$, the same computation gives that $\partial_1\vartheta/u_2$ is constant along the trajectories on the axis; since the axis flow maps $(0,\pi)$ onto itself and $\partial_1\vartheta(0,\cdot,s)$ is odd in $x_2$, it follows that $\sup_y|\partial_1\vartheta(0,y,s)|\le\|u_2\|_\infty\sup_{0<|y|<\pi}|\partial_1\vartheta(0,y,0)/u_2(0,y)|$ for all $s$. For smooth data the last supremum is finite when $\partial_2u_2(0,0)\neq0$ and $\partial_2u_2(0,\pi)\neq0$. Thus, with a frozen background, the compression along the separatrix amplifies the gradient on the axis only by a bounded factor. Large ratios would need either a sustained decay of $U_2$ at the moving particle or an additional small scale in the datum, whose own strain is then comparable with the background strain. We could not control either regime, and we claim nothing for this mechanism beyond Theorem~\ref{thm:A}.
 \end{remark}
 
 \subsection*{Acknowledgments}
@@ -605,7 +636,7 @@ L.~A. Caffarelli and A.~Vasseur, \emph{Drift diffusion equations with fractional
 H.~Choi, \emph{Global well-posedness of slightly supercritical SQG equations and gradient estimate}, Nonlinearity \textbf{36} (2023), no.~5, 2166--2192; arXiv:2112.06416.
 
 \bibitem[CCW01]{CCW01}
-P.~Constantin, D.~C\'ordoba and J.~Wu, \emph{On the critical dissipative quasi-geostrophic equation}, Indiana Univ. Math. J. \textbf{50} (2001), no.~1, 97--107.
+P.~Constantin, D.~C\'ordoba and J.~Wu, \emph{On the critical dissipative quasi-geostrophic equation}, Indiana Univ. Math. J. \textbf{50} (2001), no.~1, 97--108.
 
 \bibitem[CLSTW12]{CLSTW12}
 P.~Constantin, M.-C. Lai, R.~Sharma, Y.-H. Tseng and J.~Wu, \emph{New numerical results for the surface quasi-geostrophic equation}, J. Sci. Comput. \textbf{50} (2012), no.~1, 1--28.
@@ -629,7 +660,7 @@ D.~C\'ordoba and L.~Mart\'{\i}nez-Zoroa, \emph{Non existence and strong ill-pose
 T.~D. Drivas, T.~M. Elgindi and I.-J. Jeong, \emph{Twisting in Hamiltonian flows and perfect fluids}, Invent. Math. \textbf{238} (2024), no.~1, 331--370; arXiv:2305.09582 (v3, 2 December 2026, with an appendix ``Correction'').
 
 \bibitem[GL26]{GL}
-D.~Guo and X.~Luo, \emph{Norm inflation for the critical SQG equation}, Int. Math. Res. Not. IMRN \textbf{2026}, no.~11; arXiv:2512.08816.
+D.~Guo and X.~Luo, \emph{Norm inflation for the critical SQG equation}, Int. Math. Res. Not. IMRN \textbf{2026}, no.~11, Paper No.~rnag108; arXiv:2512.08816.
 
 \bibitem[HK21]{HK21}
 S.~He and A.~Kiselev, \emph{Small-scale creation for solutions of the SQG equation}, Duke Math. J. \textbf{170} (2021), no.~5, 1027--1041.
@@ -653,7 +684,7 @@ E.~M. Stein, \emph{Singular Integrals and Differentiability Properties of Functi
 J.~Wu, \emph{Inviscid limits and regularity estimates for the solutions of the 2-D dissipative quasi-geostrophic equations}, Indiana Univ. Math. J. \textbf{46} (1997), no.~4, 1113--1124.
 
 \bibitem[Wu02]{Wu02}
-J.~Wu, \emph{The quasi-geostrophic equation and its two regularizations}, Comm. Partial Differential Equations \textbf{27} (2002), 1161--1181.
+J.~Wu, \emph{The quasi-geostrophic equation and its two regularizations}, Comm. Partial Differential Equations \textbf{27} (2002), no.~5--6, 1161--1181.
 
 \end{thebibliography}
 

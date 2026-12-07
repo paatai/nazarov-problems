@@ -252,10 +252,35 @@ h → 0 and do not grow:
 | flat unit disc, p = centre | 1.547 (sup_supp = 1.000) | 2.304 |
 | lower unit hemisphere, p = south pole | 1.766 | 2.249 |
 
-The disc optimum is the scale-invariant profile w ∝ r^{s−2} near the centre, with the maximum just above the centre. This
-led to Theorem 4.5: the profile is exactly the planar s-homogeneous model, whose ratio ρ(s) = π/2 = 1.5708 (s = 1) and 2.622
-(s = 1.5) the LP approaches from below; its graded mesh resolves only about three decades of scales. The hemisphere value
-1.766 > π/2 for s = 1 shows that curvature helps a little; it is the largest ratio found for s = 1.
+The disc optimum puts a singular density at the centre and has its maximum just above the centre (`fit_profile.py`, h = 0.02).
+For s = 1 the optimal weights follow w ∝ r^{−1} = r^{s−2} exactly (fitted exponent −1.000 on 3h < r < 0.5). For s = 1.5 and
+1.75 the profile is steeper (exponents −0.67 and −0.55 instead of −0.5 and −0.25) because of the edge of the disc. This led
+to Theorem 4.5. The profile is the planar s-homogeneous model, with ratio ρ(s) = π/2 = 1.5708 (s = 1), 1.928 (s = 1.25) and
+2.622 (s = 1.5). The LP approaches these from below; the disc scan for s = 1.25 gives 1.845. Its graded mesh resolves only
+about three decades of scales. The hemisphere value 1.766 > π/2 for s = 1 shows that large-scale curvature helps a little;
+it is the largest ratio found for s = 1.
+
+**Line-like structures** (LP with test points hugging the tube; ratio = LP value at x_0 / refined sup on the support):
+
+| region | s = 1 | s = 1.5 |
+|---|---|---|
+| thin torus (major radius 1, minor radius 0.05) | 1.30 | 1.42 |
+| two coaxial thin tori (minor radius 0.04, distance 0.3) | 1.45 | 1.31 |
+| thin straight tube surface (radius 0.05, length 2) | 1.09 | 1.08 |
+
+These are consistent with Prop. 4.4: line-like structures are not where the ratio is large.
+
+**Homogeneous double cones** (`cone_model.py`): density |x|^{s−2} on the double cone of half-angle φ, which is exactly
+scale-invariant, with the log-scale integrals converging absolutely. φ = 90° is the plane and reproduces ρ(s) to 4 digits.
+
+| φ | 90° | 88° | 85° | 75° | 60° | 45° | 30° | 15° |
+|---|---|---|---|---|---|---|---|---|
+| s = 1.5 | 2.622 | 2.324 | 2.069 | 1.665 | 1.325 | 1.299 | 1.413 | 1.366 |
+| s = 1.9 | 10.68 | 2.370 | — | 2.059 (80°) | 1.747 | — | — | — |
+
+The plane is a sharp maximum. Bending the sheet by 2° switches on a normal component on the support of size ≍ c′(s), which
+drops the s = 1.9 ratio from 10.7 to 2.4. So the large ratios of Theorem 4.5 need exact flatness, and no cone is
+reflectionless: the radial component on the cone never vanishes.
 
 **The homogeneous construction, directly** (`homog_planar.py`). For f = |x′|^{s−2}g(log|x′|) on a plane, with g a trapezoid
 (plateau |v| ≤ 1, linear ramps of length W), we compute sup_{supp}|R| and the normal field at height 1 above the centre by
@@ -393,8 +418,9 @@ absolute convergence of the field, so the identity persists down to β ↓ m−s
 and with c′_m(s) = π^{(m+1)/2}Γ(s/2)/(Γ(m/2)Γ((s+1)/2)) the ratio is ρ_m(s). Asymptotics: Γ((m−s)/2) ~ 2/(m−s). ∎
 
 *Checks [numerical].* For m = 2 the closed form of c_2(s) matches the numerical value of ∫κ to 8 digits at five values of s
-(§3). The compactly supported construction reaches 2.505 (s = 1.5) and 7.84 (s = 1.9) at W = 24 (§3). The LP of §3
-discovered this profile independently.
+(§3). The compactly supported construction reaches 2.505 (s = 1.5) and 7.84 (s = 1.9) at W = 24 (§3). The LP of §3 found
+this profile independently: exactly for s = 1, and an edge-corrected version for s > 1. Among homogeneous double cones the
+plane is the sharp maximiser (§3).
 
 *Remark 4.6.* For d = 2 the same construction on a line (m = 1, 0 < s < 1) formally gives
 ρ_1(s) = Γ((1−s)/2)/(√πΓ(1−s/2)) ~ 2/(π(1−s)). That would make the constant of the solved case 0 < s < 1 [EN18] blow up as

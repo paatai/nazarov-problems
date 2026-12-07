@@ -181,4 +181,5 @@ Both scripts run single-threaded. Their outputs are `code/check_numbers_output.t
   Evidence only.
 
 ## Status
-**Awaiting two independent paper audits** (running: auditor 1 bc-a170a1cc…, auditor 2 bc-ec3fab75…).
+**Paper audit 1: PASS WITH MINOR REVISIONS** (R1 abstract equality case E = {u ≤ −δ}; R2 only the order η^{1−c} is sharp; R3 the one-atom
+bound needs 0 < m ≤ 1; all 16 beyond-the-list items VALID). Paper audit 2 (bc-ec3fab75…) running; revisions will be applied together after it.

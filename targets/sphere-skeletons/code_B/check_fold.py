@@ -22,26 +22,25 @@ def config_from_ball(cb):
     a = np.diag([np.exp(-s / 2), np.exp(s / 2)]).astype(complex)  # w -> e^{-s} w moves the point at distance s towards infinity to the origin
     return np.linalg.inv(k) @ a @ k
 
-rng = np.random.default_rng(5)
-worst = 0
-for it in range(300):
-    w = np.sqrt(rng.uniform(0.01, 0.99)) * np.exp(1j * rng.uniform(0, 2 * np.pi)) * (1 if rng.uniform() < 0.5 else 1 / rng.uniform(0.2, 0.99) ** 2)
-    cb = cstar(w)
-    M = config_from_ball(cb)      # M maps cb to the origin; configuration a_j = M(omega^j); point x = M(w)
-    A = np.array([istereo(mob(M, om ** j)) for j in range(3)])
-    al = np.array([mob(M, om ** j) for j in range(3)])
-    z = mob(M, w)
-    # check z is a critical point with |R'| = 1
-    e1, e2, e3 = al.sum(), al[0]*al[1] + al[0]*al[2] + al[1]*al[2], al.prod()
-    p = lambda t: t ** 3 - e1 * t ** 2 + e2 * t - e3
-    dp = lambda t: 3 * t ** 2 - 2 * e1 * t + e2
-    R = lambda t: dp(t) / (3 * p(t) - t * dp(t))
-    hh = 1e-6
-    Rp = (R(z + hh) - R(z - hh)) / (2 * hh)
-    g = np.linalg.norm(sgrad(istereo(z), A))
-    inCh0 = cb[2] > 0 and 0 < np.degrees(np.arctan2(cb[1], cb[0])) < 60
-    inS0in = abs(w) < 1 and 0 < np.degrees(np.angle(w)) < 60
-    worst = max(worst, abs(abs(Rp) - 1), g / 1e3)
-    if inCh0 != inS0in:
-        print('MISMATCH', w, cb)
-print('max | |R\'|-1 | (and grad/1e3):', worst)
+if __name__ == '__main__':
+    rng = np.random.default_rng(7)
+    wr, wg, mism, n = 0, 0, 0, 0
+    for it in range(2000):
+        w = rng.uniform(0.05, 3) * np.exp(1j * rng.uniform(0, 2 * np.pi))
+        cb = cstar(w)
+        M = config_from_ball(cb)          # maps cb to the centre; configuration a_j = M(omega^j), point z = M(w)
+        al = np.array([mob(M, om ** j) for j in range(3)])
+        z = mob(M, w)
+        if not (np.all(np.isfinite(al)) and np.isfinite(z)):
+            continue
+        e1, e2, e3 = al.sum(), al[0] * al[1] + al[0] * al[2] + al[1] * al[2], al.prod()
+        p = z ** 3 - e1 * z ** 2 + e2 * z - e3
+        dp = 3 * z ** 2 - 2 * e1 * z + e2
+        d2p = 6 * z - 2 * e1
+        D = 3 * p - z * dp; Dp = 2 * dp - z * d2p
+        Rz = dp / D; Rp = (d2p * D - dp * Dp) / D ** 2
+        wr = max(wr, abs(abs(Rp) - 1)); wg = max(wg, abs(Rz - np.conj(z)) / (1 + abs(z) ** 2))
+        inCh0 = cb[2] > 0 and 0 < np.degrees(np.arctan2(cb[1], cb[0])) < 60
+        inS0in = abs(w) < 1 and 0 < np.degrees(np.angle(w)) < 60
+        mism += inCh0 != inS0in; n += 1
+    print(n, "samples; max ||R'|-1| =", wr, "; max chordal |R(z)-conj z| =", wg, "; Ch0 vs S_0^in mismatches:", mism)

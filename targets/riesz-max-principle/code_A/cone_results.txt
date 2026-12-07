@@ -1,0 +1,6 @@
+s=1.5 phi=88.0: |R| on cone = 6.46800 (radial -5.7738, axial -2.9152); max off-cone |R| = 15.03335 at psi = 0.0 deg; ratio = 2.3243
+s=1.5 phi=85.0: |R| on cone = 7.20739 (radial -5.8511, axial -4.2085); max off-cone |R| = 14.91334 at psi = 0.0 deg; ratio = 2.0692
+s=1.9 phi=90.0: |R| on cone = 1.21478 (radial -1.2148, axial -0.0000); max off-cone |R| = 12.96990 at psi = 0.0 deg; ratio = 10.6767
+s=1.9 phi=88.0: |R| on cone = 5.46249 (radial -1.3661, axial -5.2889); max off-cone |R| = 12.94700 at psi = 0.0 deg; ratio = 2.3702
+s=1.9 phi=80.0: |R| on cone = 6.02499 (radial -2.0714, axial -5.6577); max off-cone |R| = 12.40332 at psi = 0.0 deg; ratio = 2.0586
+s=1.9 phi=60.0: |R| on cone = 4.75649 (radial -3.7762, axial -2.8922); max off-cone |R| = 8.30888 at psi = 0.0 deg; ratio = 1.7469
