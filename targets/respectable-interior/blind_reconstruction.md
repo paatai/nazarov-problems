@@ -322,7 +322,8 @@ $r=0,0.5,0.8,0.9,0.95,0.97$ versus predicted $\lim d=1.189207$, $\limsup\|H\|\le
 *Reading.* (i) For $r\le0.97$ the optimized dual bound equals the Hankel estimate to $10^{-6}$, i.e. these $\Psi_r$ are numerically
 **respectable**; this does not contradict R2, which only asserts weirdness for $r>r_0$. (ii) The certified bound behaves exactly as Prop. 2.4
 predicts: $\lim d-\mathrm{LB}_2(r)=0.0241,0.0181,0.0152$ at $r=0.9,0.95,0.97$, i.e. $\approx0.06(1-r)^{0.4}=0.06(1-r)^{1/p}$. (iii) The common value
-$d=\|H\|$ satisfies $d-1.3195\approx0.27,0.27,0.26\times(1-r)^{0.4}$: the distance converges to the predicted limit at the rate $(1-r)^{1/p}$. Since
+$d=\|H\|$ satisfies $d-1.3195\approx0.27,0.27,0.26\times(1-r)^{0.4}$: for $r\le0.97$ the distance approaches the predicted limit roughly
+like $(1-r)^{1/p}$ (for $r\ge0.98$ the local exponent grows, see 5.5). Since
 $\|H\|$ must end below $1.3041$ (Prop. 2.5), it has to split off from $d$; with a limiting gap of $0.015$ and corrections of size
 $\approx0.26(1-r)^{0.4}$ this happens only very close to $r=1$. (iv) The rate $(1-r)^{1/p}$ is intrinsic: the tail of the spike is
 $|\varphi'_{-r}|^{1/p}\approx(1-r)^{1/p}|\zeta+1|^{-2/p}$, so all first-order cross terms with a fixed function are $\Theta((1-r)^{1/p})$.
