@@ -54,11 +54,67 @@ derived it, and wrote the derivation below; only then did I read the paper's pro
    q = p_N + 1 ≤ 2N^{1−ε} (uses ε ≤ 1): (i) and (ii) immediate; (iii) (ε ln N − ln(2b_n/r))ⁿ ≥ ½(ε ln N)ⁿ for large N, and
    (ε ln N − ln 2)² with N^ε/2 ≥ λ₀. **Derived.**
 
-### Comparison with the written proofs
-(pending)
+### Comparison with the written proofs, and verdicts
+
+| item | paper's proof vs. mine | verdict |
+|---|---|---|
+| 1. Thm 1.2(i) | Same route (cube in the ball, integer corner b, Λ − b ⊂ [−2λD−1, 2λD+1]ⁿ). The paper's chain is tighter than mine: λ ≥ √n/r from max{1, n/r²} ≥ √n/r; M ≥ ℓ − 1 ≥ λr/√n ≥ 1; CM ≥ 3λD ≥ 2λD + 1 since λD ≥ λr ≥ √n ≥ 1; M ≥ λr/√n ≥ N₀(C); λr/√n ≥ λ^{1/2} ≥ 1. Every step checked. | **VALID** |
+| 2. Thm 1.2(ii) | Same idea; the paper removes R_i ∩ p_iZⁿ instead of Q_{p_i} from the scale-p_i layer, so the other layers contribute nothing (coprimality) and the exceptional set is E_i = (R_i ∩ p_iZⁿ) ∖ Q_{p_i}, \|E_i\| ≤ (4C+1)ⁿ. Bertrand applied to ⌊N/2⌋ ≥ 2 gives N/2 < p_i ≤ N; N ≥ 2p_{i−1}+1 gives p_i > p_{i−1}; η = 2^{−n}/i and ln N ≤ 2 ln p_i give ‖R_i‖ < i⁻¹ lnⁿ p_i. Borel, ball, null set, W ⊂ [−2C,2C]ⁿ: correct. (iii) correct (contains a ball of radius 2r ⇒ closed ball of radius r). | **VALID** |
+| 3. Cor. 2.6 | The paper uses the limit form (Kronecker map φ(k) = Σ k_jM^{j−1}, injective for M > 2 max\|k_j\|; Fejér approximation of \|F_A\| by a real trigonometric polynomial P; ∫₀¹P(γ_M) = ∫P for M large). Correct (P real since Fejér means of a real function are real). Second claim correct. **But** the statement does not say that W is bounded, and ‖Zⁿ ∩ (λW+b)‖ is defined only for finite sets (§1.1). See R1. | **VALID WITH FIXES** (R1, one word) |
+| 4. Rem. 2.5 | Hardy's inequality for fixed y gives Lemma 2.4 with constant 1/π; "such an inequality" is accurate. DEKL (2.62)–(2.67) checked in the source (Duty 4): (2.62) is the Hardy–Littlewood inequality, and (2.63)–(2.67) run the fibre decomposition with weights 1/(γ+1). The last sentence (MPS needed for arbitrary finite fibres) is correct. | **VALID** |
+| 5. Rem. 3.1(a) | Λ_N(W_R) = Q_N ∪ R = R and W_R ∖ [0,1)ⁿ ⊂ N⁻¹R finite: correct. The "Hence" sentence is a correct conditional (constants depending only on the null-set class of W, applied to the class of [0,1)ⁿ); "stronger than (Q*_n) for every C" is correct in the sense "implies". | **VALID** (commentary) |
+| 6. Lemma 4.2, Thm 1.7 | Same as my derivation, with the infimum handled by w ∈ K, w₁ < u + ½, D′ = x₀,₁ − w₁ > ρ/2 ≥ 32. Checked: s ∈ (i − ½, i + 1); for 1 ≤ i ≤ D′ − 1, m < x₀,₁ and the section contains a ball of radius ≥ ρi/(2D′); i₀ + 1 ≤ D′/32 + 2 ≤ D′ − 2 ≤ I; ρi₀/(2D′b_{n−1}) ∈ [1, 2); ρI/(2D′b_{n−1}) ≥ 16ρ/b_n ≥ 16; lnⁿ 2 ≤ ½ lnⁿ x for x ≥ 16; C₀a_{n−1}/(6n) = a_n. Fibres at levels ≥ x₀,₁ are only used through Lemma 2.4 (nonnegative terms), so the general form is right. Thm 1.7: U B̄(x₁,r₁) ⊃ B̄(Ux₁, ρ₁); inf_K x₁ = λu₋ + ξ·b; for integer m < x₀,₁ the preimage x has ξ·x < ξ·x₁ < u₋ + s₀, so A_m = Z^{n−1} ∩ K_m. Second form: both cases b_n/ρ₁ ≥ 1 and < 1 handled. | **VALID** |
+| 7. Lemma 5.2, Cor. 1.6 constants | Sector lemma: the paper shows \|ψ₀\| ≤ π/2 − α by contradiction (a point with cos ψ < 0 at radius ρ/2), then uses only the middle half \|ψ − ψ₀\| < α/2, where cos ψ > sin(α/2), so t/cos ψ < ρ; tan′ ≥ 1 gives length ≥ αt. Checked, including the symmetric case. (a): θ ∈ [s/(2d), 2/3], length 2rθ ≥ rs/d; κ = min{1, r/d}, s₀ = min{1, d/2} correct. (b): the cone {v₂ > M\|v₁\|} ∩ B(p,ρ) ⊂ Ω from the chart (p is on the graph: standard, not stated), α = arctan(1/M), minimiser x* ∈ ∂Ω, u₋ = ξ·x* by density; constants correct (s₀ has the factor ½ because Lemma 5.2 needs s < \|ξ\|ρ sin(α/2)). (c): ρ below the distance to segments not containing x*; B(x*,ρ) ∖ Y is a finite union of open sectors; one lies in int W since W = cl int W; correct. (d): correct. | **VALID** |
+| 8. Rem. 5.4(b), (c) | (b), second part: an existence/coverage statement; e.g. a domain locally above a zigzag graph with slopes ±1 and corners accumulating at a point is Lipschitz, is not a polygon (boundary not a finite union of segments), and has no boundary piece with nonzero curvature, so [Li06, Thm 1.3] (needs such a piece) does not apply. Correct. (c): checked as in my derivation. | **VALID** |
+| 9. Lemma 6.1, Thm 1.8, Cor. 1.9 | Lemma 6.1: the paper's proof is exactly the group-theoretic count (L free of rank r ≤ n − 1, π_q(H ∩ Zⁿ) = π_q(k₀) + span_{Z/q}{π_q(v_i)}, at most q^{n−1} classes) and is **valid for composite q**: no field structure is used. (The verified version used F_q and a prime q; the new count avoids it.) Hyperplanes without lattice points are discarded (F6). Thm 1.8: correct for every integer q > p with N/q ≥ t₀ (Lemma 2.8 with Γ = qZⁿ, then the identity with q′ = q). Cor. 1.9: (i), (ii) with q = p_N + 1; (iii) q ≤ N^{1−ε} + 1 ≤ 2N^{1−ε} uses ε ≤ 1; ln(rN/(qb_n)) ≥ ε ln N − ln(2b_n/r) ≥ 2^{−1/n}ε ln N for large N; (ε ln N − ln 2)² with N/q ≥ N^ε/2 ≥ λ₀. All correct. Note: in Lemma 2.8 the letter q denotes the index of Γ, while in the proof of Thm 1.8 Γ = qZⁿ has index qⁿ; harmless, see O3. | **VALID** |
+
+Also checked in passing (not in my list, no issues found): Remark 6.2(a) (2√N ≤ N^{2/3} ⟺ N ≥ 64), Remark 7.3 (the C ↔ 2C translation), Lemma 7.1 (all bounds; C₁ = √2/(1 − 2/e)), the non-convexity argument after Lemma 7.1 (exp(−1/s) is strictly convex on (0, ½), so the slope of g jumps at 1/j for j ≥ 3), and the cusp constants κ = 2e⁻², s₀ = ½, λ₀ = 4e⁴ in §7.2.
 
 ## Duty 2 — The verified core as written
-(pending)
+
+**Proofs read line by line:** Lemma 2.1, Theorems 2.2/2.3 as stated, Lemma 2.4, Lemma 2.7, Lemma 2.8, Theorem 1.2, Corollary 1.3,
+Proposition 4.1, Lemma 4.2, Corollary 4.3, Theorem 1.7, Theorem 1.5, Lemma 5.2, Corollary 1.6, Lemma 6.1, Theorem 1.8,
+Corollary 1.9. No mathematical error found.
+
+**Theorem 1.5 (the main new planar result), as written.** Step 1: U with first row ξ; fibres of UΛ are injective images of
+Λ^{(m)}; (2.1) and Lemma 2.4 with m₀ = ⌈μ⌉ give (5.1). Step 2: s = (m − μ)/λ ∈ [i/λ, (i+1)/λ); for i ≥ 1 and i + 1 ≤ s₀λ,
+0 < s < s₀, and Lemma 2.7(b) gives 1 + \|Λ^{(m)}\| ≥ (i/i_*)^γ, i_* ≥ 1. Step 3: Lemma 2.7(c) with g = γ ln(t/i_*), i₁ = ⌈i_*⌉ ≤ 2i_*.
+Step 4: X ≥ (2/s₀)^γ ≥ 2/s₀ ⇒ s₀λ ≥ 4 ⇒ I ≥ s₀λ/2; I/i_* = (λ/X)^{1/γ} ≥ λ^{1/(2γ)} ≥ 3 ⇒ I ≥ i₁ + 1; ln²2 ≤ ln²λ/(8γ²) from
+λ ≥ 9^γ and ln²3 ≥ 2 ln²2; the constant γ/6 · (1/(4γ²) − 1/(8γ²)) = 1/(48γ). All correct.
+
+**Match with `constructor_A.md` and the fixes of `AUDIT.md` / `audit_hostile.md`.**
+
+| fix / caveat | where in the paper | applied? |
+|---|---|---|
+| F1 explicit λ₀ | Thm 1.5 statement; Step 4 of its proof | yes |
+| F2 open segments | Def. 1.4 ("may be open, closed or half-open"); Lemma 2.7(b) | yes |
+| F3 sector at the boundary point from the chart, constants | proof of Cor. 1.6(b) with Def. 5.3; κ, s₀ recorded (via Lemma 5.2, different from F3's constants — checked under item 7) | yes |
+| F4 class of polygons; NP's larger class | Cor. 1.6(c); sentence after Cor. 1.6 | yes |
+| F5 + blind B (C4.1): (H) in every direction only for (a)–(c), for (d) only in ξ | Cor. 1.6 header; sentence after Cor. 1.6; Rem. 5.4(c) | yes (wording of the sentence after Cor. 1.6, see R2) |
+| F6 hyperplanes without lattice points | proof of Lemma 6.1 | yes |
+| F7(i) closure of W_O meets ∂D only at the tips, not in W_O | Lemma 7.1(b) | yes |
+| F7(ii) "at least of order ln²N" for each cusp | §7.2 ("at least of the same order, and we have no upper bound") | yes |
+| F7(iii) "equivalent to (Q*_2)" | Remark 7.3 | yes |
+| L1 finite index only | Lemma 2.8 | yes |
+| L2 uniformity credited to DEKL (1.10) | §1.2, Prop. 4.1 header, §1.5 | yes |
+| L3 exponent-one bound standard | §1.2 "Exponent one"; Cor. 2.6 ("This is standard") | yes |
+| L4 piecewise-C² Lipschitz domains | Rem. 5.4(b) | yes |
+| blind A: ε ≤ 1 | Cor. 1.9(iii) | yes |
+| blind A: bounded subsets of lines | text after Cor. 1.9; Rem. 6.2(a) | yes |
+| Thm 1.7 constant a_n/2 (hostile) | Thm 1.7 | yes |
+
+The written proofs follow the verified arguments: Thm 1.2 = Theorem 1 (same construction and constants, (2C′+1)ⁿ = (4C+1)ⁿ);
+Cor. 1.3 = Cor. 1.1; Lemma 2.8 = Lemma 2; Prop. 4.1 + Lemma 4.2 = Prop. 3 (the step is split off as a lemma); Thm 1.5 = Thm 4;
+Cor. 1.6(a), (d) = Cor. 4.1(a), (d); Thm 1.7 = Thm 4′. They depart from the verified text exactly in the places listed as BEYOND
+(Cor. 1.6(b), (c) via Lemma 5.2; Lemma 6.1 for all integers q; Cor. 1.9 with q = p_N + 1), all checked under Duty 1.
+
+**Numerics (`code/example_o.py`).** Rerun single-threaded (OMP/OpenBLAS threads = 1, numpy 2.5.5) in a copy in /tmp:
+8.5 s wall, 7.5 s user; the output is **byte-identical** to `code/example_o.txt`. All numbers quoted in §8 agree with it
+(0.04 % and 0.02 % grid differences; 3.3576 vs 3.3550; ratios in [0.953, 1.113]; H(W_O)/ln N in [2.155, 2.267]; increments
+2.49 → 3.75, 1.72 → 2.31 and 1.30–1.49; 0.248 and 0.251). Checking every entry of Table 1 against the unrounded values
+(`code_audit1/table_check.py`, output `code_audit1/table_check.txt`) finds **two entries not correctly rounded** (double
+rounding from three decimals): N = 16, H(W_O) = 6.28469 is printed as 6.29; N = 384, H(linear) = 16.00457 is printed as 16.01.
+See R3. Nothing else in §8 depends on these two digits.
 
 ## Duty 3 — Wording versus status
 (pending)
