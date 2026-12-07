@@ -133,7 +133,7 @@ For every convex body $K\subset\R^d$ and every $u\in S^{d-1}$,
 
 For completeness we include the short proof in Section~\ref{sec:mw}. Theorem~\ref{thm:MR} is sharp for cones. For the Steiner point there is no inequality of this kind: by Lemma~\ref{lem:wedge} below, $(h_K(u)-\ip{s(K)}u)/w_K(u)$ can be arbitrarily small. Combining this with Theorem~\ref{thm:MR} one gets only $S_d\le1-\frac1{d+1}=\frac d{d+1}$.
 
-As far as we can tell, the sharp constants for pairs of centres that involve the Steiner point have not been studied; we found no inequality between the Steiner point and the centroid or the boundary centroid in terms of widths. For the mean width in dimension $d\ge3$, the openness check that preceded this work found no result; we observe below that, given Theorem~\ref{thm:MRTY}, the answer follows at once from a classical inequality.
+As far as we can tell, the sharp constants for pairs of centres that involve the Steiner point have not been studied; we found no inequality between the Steiner point and the centroid or the boundary centroid in terms of widths. For the mean width in dimension $d\ge3$ we found no result in the literature; we observe below that, given Theorem~\ref{thm:MRTY}, the answer follows at once from a classical inequality.
 
 \subsection{Results on the Steiner point}\label{sec:results-steiner}
 Our results are stated for bodies in a normalized position. Every similarity $x\mapsto\alpha\rho x+a$ ($\alpha>0$, $\rho$ orthogonal, $a\in\R^d$) maps $s(K)$, $c(K)$ and $c(\partial K)$ to the corresponding points of the image (Lemma~\ref{lem:equiv}). Given $K$ and $u$, a suitable similarity maps $u$ to $e_1$ and $K$ to a body $K'$ with
@@ -195,7 +195,7 @@ and the constant $\frac12$ cannot be decreased, already for $u$ parallel to the 
 \end{theorem}
 
 \subsection{Results on the mean width}\label{sec:results-mw}
-The openness check of the question suggested to test thin cones and double cones as extremal bodies for the mean width in $\R^3$. They are far from extremal (Proposition~\ref{prop:families}). Instead, the mean width is at least $\gamma_d$ times the diameter, with equality only in the limit of thin bodies close to a segment, and the extremal bodies of \cite{MRTY} are of this kind. This reduces the mean width to the diameter.
+Thin cones and thin double cones are natural candidates for extremal bodies for the mean width in $\R^3$, but they are far from extremal (Proposition~\ref{prop:families}). Instead, the mean width is at least $\gamma_d$ times the diameter, with equality only in the limit of thin bodies close to a segment, and the extremal bodies of \cite{MRTY} are of this kind. This reduces the mean width to the diameter.
 
 \begin{theorem}[mean width]\label{thm:mw}
 Let $d\ge2$.
@@ -206,11 +206,11 @@ Let $d\ge2$.
 |c(\partial K)-c(K)|<\frac{D_d}{\gamma_d}\,\wb(K).
 \]
 Hence $M_d=D_d/\gamma_d$, and the supremum is not attained. In particular $M_2=\frac\pi{12}$, and, conditionally on $(\mathrm H'_3)$, $M_3=2D_3=2-\frac23\sqrt6=0.3670068\ldots$.
-\item[(iii)] $\frac{\sqrt d}6\le\frac1{6\gamma_d}\le M_d\le\frac d{(d+1)\gamma_d}<\sqrt{3d}$.
+\item[(iii)] $\frac{\sqrt d}6<\frac1{6\gamma_d}\le M_d\le\frac d{(d+1)\gamma_d}<\sqrt{\pi d/2}$.
 \end{enumerate}
 \end{theorem}
 
-Here $\gamma_d=\Gamma(\frac d2)/(\sqrt\pi\,\Gamma(\frac{d+1}2))$, so $\gamma_2=\frac2\pi$, $\gamma_3=\frac12$ and $\gamma_d\sim\sqrt{2/(\pi d)}$. For $d=2$, (ii) is a restatement of the perimeter bound of Theorem~\ref{thm:NRY}, because the perimeter of a planar convex body is $\pi$ times its mean width. Conditionally on $(\mathrm H'_d)$ for all $d$ and on $\lim D_d=0.2016\ldots$, $M_d/\sqrt d\to\sqrt{\pi/2}\,\lim_dD_d=0.2527\ldots$. Proposition~\ref{prop:sizes} treats other size functionals: the circumradius and the $L^p$ means of the width for $p>-1$ reduce to the diameter in the same way, while the minimal width, the inradius, the intrinsic volumes $V_k^{1/k}$ with $2\le k\le d$ (for example the volume, and the surface area for $d\ge3$) and the $L^p$ means of the width for $p\le-1$ admit no bound at all.
+Here $\gamma_d=\Gamma(\frac d2)/(\sqrt\pi\,\Gamma(\frac{d+1}2))$, so $\gamma_2=\frac2\pi$, $\gamma_3=\frac12$ and $\gamma_d\sim\sqrt{2/(\pi d)}$. For $d=2$, (ii) is a restatement of the perimeter bound of Theorem~\ref{thm:NRY}, because the perimeter of a planar convex body is $\pi$ times its mean width. Conditionally on $(\mathrm H'_d)$ for all $d\ge3$, $M_d/\sqrt d\to\sqrt{\pi/2}\,\lim_dD_d=0.2527\ldots$. Proposition~\ref{prop:sizes} treats other size functionals: the circumradius and the $L^p$ means of the width for $p>-1$ reduce to the diameter in the same way, while the minimal width, the inradius, the intrinsic volumes $V_k^{1/k}$ with $2\le k\le d$ (for example the volume, and the surface area for $d\ge3$) and the $L^p$ means of the width for $p\le-1$ admit no bound at all.
 
 \subsection{Comments}\label{sec:comments}
 As far as we can tell, Theorems~\ref{thm:main}, \ref{thm:boundary} and~\ref{thm:revolution}, the formula of Theorem~\ref{thm:section} and the reduction in Proposition~\ref{prop:reduction} are new. Theorem~\ref{thm:mw} and Proposition~\ref{prop:sizes} are immediate consequences of known results (Theorems~\ref{thm:NRY}--\ref{thm:MR}, the monotonicity of the mean width, and the bodies of \cite[\S4]{MRTY}); we have not found them stated. Inequality~\eqref{eq:mwdiam} is classical.
@@ -282,5 +282,585 @@ We use the polar decomposition of $\sigma$ with respect to $e_1$. Every $v\in S^
 \int_{S^{d-1}}F\dd\sigma=\frac1{W(\pi)}\int_{\Sp}\int_0^\pi F(\cos\psi\,e_1+\sin\psi\,\omega)\sin^{d-2}\psi\dd\psi\dd\sip(\omega)
 \end{equation}
 for every nonnegative or integrable Borel function $F$. For $d=2$, \eqref{eq:polar} reads $\int F\dd\sigma=\frac1{2\pi}\int_0^\pi(F(\cos\psi,\sin\psi)+F(\cos\psi,-\sin\psi))\dd\psi$.
+
+\section{The Steiner point through cross-sections}\label{sec:steiner}
+
+For $d\ge2$ and $a\in\R$ let
+\[
+\Phi_d(a)=\frac{W(\frac\pi2+\arctan a)}{W(\pi)},\qquad W(\theta)=\int_0^\theta\sin^{d-2}\varphi\dd\varphi.
+\]
+The function $\Phi_d$ is continuous and strictly increasing, $0<\Phi_d<1$, and $\Phi_d(a)+\Phi_d(-a)=1$ because $\sin^{d-2}$ is symmetric about $\frac\pi2$. For instance $\Phi_2(a)=\frac12+\frac1\pi\arctan a$ and $\Phi_3(a)=\frac12\bigl(1+a/\sqrt{1+a^2}\bigr)$. For a normalized body $K$, $\omega\in\Sp$ and $t\in(0,1)$ we write $G'_\omega(t)$ for the derivative of $G_\omega(t)=h_{K_t}(\omega)$; it exists outside a countable set of $t$ (Lemma~\ref{lem:sections}(iii)).
+
+\begin{theorem}[the Steiner point through cross-sections]\label{thm:section}
+For every normalized convex body $K\subset\R^d$, $d\ge2$,
+\begin{equation}\label{eq:section}
+\ip{s(K)}{e_1}=\int_{\Sp}\int_0^1\Phi_d\bigl(G'_\omega(t)\bigr)\dd t\dd\sip(\omega).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $D$ be the set of $v\in S^{d-1}$ at which $h_K$ is differentiable, and for $v\in D$ let $X(v)=\ip{x_K(v)}{e_1}\in[0,1]$. By Lemma~\ref{lem:meansupport}, $\sigma(S^{d-1}\setminus D)=0$ and $s_1=\int_DX\dd\sigma$.
+
+Fix $\omega\in\Sp$ and $\psi\in(0,\pi)$, and put $v=\cos\psi\,e_1+\sin\psi\,\omega$. If $te_1+z\in K$ with $z\in K_t$, then
+\[
+\ip{te_1+z}v=t\cos\psi+\sin\psi\,\ip z\omega\le\phi(t):=t\cos\psi+\sin\psi\,G_\omega(t),
+\]
+with equality for a suitable $z\in K_t$, because $\sin\psi>0$. Hence $h_K(v)=\max_{[0,1]}\phi$. If $v\in D$ and $x_K(v)=Xe_1+z$ with $X=X(v)$, then $z\in K_X$ and $h_K(v)=\ip{x_K(v)}v\le\phi(X)\le h_K(v)$, so $X(v)$ is a maximizer of $\phi$. The function $\phi$ is concave on $[0,1]$.
+
+Let $t\in(0,1)$ be a point at which $G_\omega$ is differentiable, and let $\theta_t=\frac\pi2+\arctan G'_\omega(t)\in(0,\pi)$. Since $\cot\theta_t=-G'_\omega(t)$,
+\[
+\phi'(t)=\cos\psi+\sin\psi\,G'_\omega(t)=\sin\psi\,(\cot\psi-\cot\theta_t).
+\]
+The cotangent is strictly decreasing on $(0,\pi)$, so $\phi'(t)>0$ if $\psi<\theta_t$ and $\phi'(t)<0$ if $\psi>\theta_t$. If $\phi'(t)>0$, concavity gives $\phi(r)\le\phi(t)+\phi'(t)(r-t)<\phi(t)$ for $r<t$, so every maximizer of $\phi$ is at least $t$; similarly, if $\phi'(t)<0$, every maximizer is at most $t$. Consequently, for $v\in D$,
+\[
+\one\{\psi<\theta_t\}\le\one\{X(v)\ge t\}\qquad\text{and}\qquad\one\{X(v)>t\}\le\one\{\psi\le\theta_t\}
+\]
+for all $t\in(0,1)$ outside a countable set. Integrating over $t\in[0,1]$ and using $X=\int_0^1\one\{X\ge t\}\dd t=\int_0^1\one\{X>t\}\dd t$ we get
+\begin{equation}\label{eq:sandwich}
+\int_0^1\one\{\psi<\theta_t\}\dd t\le X(v)\le\int_0^1\one\{\psi\le\theta_t\}\dd t\qquad(v\in D).
+\end{equation}
+By \eqref{eq:polar} and $\sigma(S^{d-1}\setminus D)=0$, for $\sip$-almost every $\omega$ the point $\cos\psi\,e_1+\sin\psi\,\omega$ lies in $D$ for almost every $\psi\in(0,\pi)$. For such $\omega$ we multiply \eqref{eq:sandwich} by $\sin^{d-2}\psi/W(\pi)$ and integrate over $\psi\in(0,\pi)$. Since $\int_0^\pi\one\{\psi<\theta\}\sin^{d-2}\psi\dd\psi=\int_0^\pi\one\{\psi\le\theta\}\sin^{d-2}\psi\dd\psi=W(\theta)$, Tonelli's theorem turns both bounds into $\int_0^1W(\theta_t)/W(\pi)\dd t=\int_0^1\Phi_d(G'_\omega(t))\dd t$. Hence
+\[
+\frac1{W(\pi)}\int_0^\pi X(\cos\psi\,e_1+\sin\psi\,\omega)\sin^{d-2}\psi\dd\psi=\int_0^1\Phi_d\bigl(G'_\omega(t)\bigr)\dd t
+\]
+for $\sip$-almost every $\omega$, and \eqref{eq:section} follows by integrating over $\omega$ and using \eqref{eq:polar} once more.
+
+All functions involved are Borel measurable. Indeed, $x_K=\nabla h_K$ on $D$, and by Lemma~\ref{lem:sections}(iv) the map $(\omega,t)\mapsto G_\omega(t)$ is continuous, so the one-sided derivatives of $G_\omega$ at $t$, which are limits of continuous difference quotients, are Borel functions of $(\omega,t)$; the set of $(\omega,t)$ at which $G_\omega$ is differentiable is the Borel set where they coincide.
+\end{proof}
+
+\begin{corollary}[planar bodies]\label{cor:planar}
+Let $K=\{(x,y):0\le x\le1,\ g(x)\le y\le G(x)\}$ be a planar convex body, with $G$ concave and $g$ convex. Then
+\[
+\ip{s(K)}{e_1}=\frac12+\frac1{2\pi}\int_0^1\bigl(\arctan G'(x)-\arctan g'(x)\bigr)\dd x.
+\]
+\end{corollary}
+
+\begin{proof}
+Here $\Sp=\{e_2,-e_2\}$, $G_{e_2}=G$ and $G_{-e_2}=-g$, and $\Phi_2(a)+\Phi_2(-b)=1+\frac1\pi(\arctan a-\arctan b)$.
+\end{proof}
+
+For the triangle with vertices $(0,0)$, $(1,-1)$, $(1,1)$, Corollary~\ref{cor:planar} gives $\frac12+\frac1{2\pi}(\frac\pi4+\frac\pi4)=\frac34$; the vertex formula of Section~\ref{sec:notation}, with normal cones of measure $\frac14,\frac38,\frac38$, gives $\frac38+\frac38=\frac34$ as well.
+
+\begin{lemma}[antipodal pairing]\label{lem:pairing}
+Let $K\subset\R^d$ be a normalized convex body. For $\omega\in\Sp$ and $t\in(0,1)$ such that $G_\omega$ and $G_{-\omega}$ are differentiable at $t$ put
+\[
+\Psi(\omega,t)=\tfrac12\bigl(\Phi_d(G'_\omega(t))+\Phi_d(G'_{-\omega}(t))\bigr).
+\]
+Then $s_1=\int_{\Sp}\int_0^1\Psi(\omega,t)\dd t\dd\sip(\omega)$, $0<\Psi(\omega,t)<1$, and $\Psi(\omega,t)\le\frac12$ whenever $w'_\omega(t)\le0$.
+\end{lemma}
+
+\begin{proof}
+The measure $\sip$ is invariant under $\omega\mapsto-\omega$, so \eqref{eq:section} remains true if $G'_\omega$ is replaced by $G'_{-\omega}$; averaging the two formulas gives the first claim. The bounds $0<\Psi<1$ hold because $0<\Phi_d<1$. Where both derivatives exist, $w'_\omega(t)=G'_\omega(t)+G'_{-\omega}(t)$. If $a+b\le0$, then $\Phi_d(b)\le\Phi_d(-a)=1-\Phi_d(a)$ because $\Phi_d$ is increasing, so $\Phi_d(a)+\Phi_d(b)\le1$.
+\end{proof}
+
+\begin{proposition}[the Steiner point and the largest peak time]\label{prop:steiner}
+For every normalized convex body $K\subset\R^d$, $d\ge2$,
+\[
+s_1\le\frac{1+T}2,
+\]
+with strict inequality if $T>0$. In particular $s_1<1$.
+\end{proposition}
+
+\begin{proof}
+Let $\mu=\sip\otimes\dd t$, a probability measure on $\Sp\times[0,1]$, let $\Delta$ be the set of $(\omega,t)\in\Sp\times(0,1)$ at which both $G_\omega$ and $G_{-\omega}$ are differentiable, and let $E=\{(\omega,t)\in\Delta:w'_\omega(t)>0\}$. By Lemma~\ref{lem:sections}(iii) every section $\{t:(\omega,t)\notin\Delta\}$ is countable, so $\mu(\Delta)=1$. If $(\omega,t)\in E$, then $t\le\tau(\omega)\le T$ by Lemma~\ref{lem:concave}(b) applied to $w_\omega$; hence $\mu(E)\le T$. By Lemma~\ref{lem:pairing},
+\[
+s_1=\int_E\Psi\dd\mu+\int_{\Delta\setminus E}\Psi\dd\mu\le\mu(E)+\tfrac12\bigl(1-\mu(E)\bigr)=\tfrac12+\tfrac12\mu(E).
+\]
+If $\mu(E)>0$, the first inequality is strict, because $\Psi<1$ on $E$; then $s_1<\frac12+\frac12\mu(E)\le\frac{1+T}2$. If $\mu(E)=0$, then $s_1\le\frac12$, and $\frac12<\frac{1+T}2$ if $T>0$. Finally, $s_1\le\frac12<1$ if $T=0$, and $s_1<\frac{1+T}2\le1$ if $T>0$.
+\end{proof}
+
+\begin{remark}[an averaged form]\label{rem:average}
+By Lemma~\ref{lem:concave}(a),(b), for each $\omega$ the section $\{t:(\omega,t)\in E\}$ differs from the interval $(0,\tau(\omega))$ by a countable set. By Tonelli's theorem, $\omega\mapsto\tau(\omega)$ is therefore measurable and $\mu(E)=\int_{\Sp}\tau\dd\sip$, so the proof gives
+\[
+s_1\le\frac12+\frac12\int_{\Sp}\tau(\omega)\dd\sip(\omega).
+\]
+For $d=2$ the right-hand side equals $\frac{1+T}2$, since $\tau(e_2)=\tau(-e_2)$. For $d\ge3$ it can be much smaller than $\frac{1+T}2$. The centroid bound of Proposition~\ref{prop:centroid}, on the other hand, involves the largest peak time, so we do not use this refinement.
+\end{remark}
+
+\section{Volumes of cross-sections and the centroid}\label{sec:centroid}
+
+\begin{lemma}[volume of a Minkowski combination]\label{lem:minkowski}
+Let $n\ge1$, let $K,L\subset\R^n$ be nonempty compact convex sets, and let $\omega\in S^{n-1}$ satisfy $w_L(\omega)\ge w_K(\omega)$. Then
+\[
+\vol_n\bigl((1-\lambda)K+\lambda L\bigr)\ge(1-\lambda)^{n-1}\vol_n(K)\qquad\text{for every }\lambda\in[0,1].
+\]
+\end{lemma}
+
+\begin{proof}
+If $\vol_n(K)=0$ there is nothing to prove. Otherwise $w_K(\omega)>0$, hence $w_L(\omega)>0$, and there are $p,q\in L$ with $\ip{q-p}\omega=w_L(\omega)$. Put $e=(q-p)/|q-p|$; then $\ip e\omega=w_L(\omega)/|q-p|>0$. If a segment $[a,a+\ell e]$ with $\ell\ge0$ lies in $K$, then $\ell\ip e\omega\le w_K(\omega)\le w_L(\omega)=|q-p|\ip e\omega$, so $\ell\le|q-p|$. By Fubini's theorem over the orthogonal projection $P_{e^\perp}K$ of $K$ onto $e^\perp$ (every line parallel to $e$ meets $K$ in such a segment, or not at all),
+\[
+\vol_n(K)\le|q-p|\,\vol_{n-1}(P_{e^\perp}K),
+\]
+where $\vol_0$ is the counting measure. Next, for a nonempty compact convex set $M$ and $r\ge0$,
+\[
+\vol_n(M+[0,re])=\vol_n(M)+r\,\vol_{n-1}(P_{e^\perp}M),
+\]
+because a line $y+\R e$ that meets $M$ in a segment $y+[\alpha,\beta]e$ meets $M+[0,re]$ in $y+[\alpha,\beta+r]e$. Since $[p,q]\subset L$, we have $(1-\lambda)K+\lambda L\supseteq\lambda p+(1-\lambda)K+[0,\lambda|q-p|e]$. Applying the last formula with $M=(1-\lambda)K$, $r=\lambda|q-p|$, and then the bound for $\vol_n(K)$,
+\[
+\vol_n\bigl((1-\lambda)K+\lambda L\bigr)\ge(1-\lambda)^n\vol_n(K)+\lambda|q-p|(1-\lambda)^{n-1}\vol_{n-1}(P_{e^\perp}K)\ge(1-\lambda)^{n}\vol_n(K)+\lambda(1-\lambda)^{n-1}\vol_n(K),
+\]
+which is $(1-\lambda)^{n-1}\vol_n(K)$.
+\end{proof}
+
+Equality holds for all $\lambda$ if $K=[0,1]^n$ and $L$ is the edge $[0,e_1]$, since then $(1-\lambda)K+\lambda L=[0,1]\times[0,1-\lambda]^{n-1}$.
+
+\begin{corollary}[decay of the cross-sections]\label{cor:decay}
+Let $K\subset\R^d$ be a normalized convex body, $\omega\in\Sp$, and let $\tau\in(0,1]$ be a maximizer of $w_\omega$. Then
+\[
+A(t)\ge\Bigl(\frac{\tau-t}{\tau-s}\Bigr)^{d-2}A(s)\qquad(0\le s<t<\tau);
+\]
+that is, $t\mapsto A(t)(\tau-t)^{-(d-2)}$ is nondecreasing on $[0,\tau)$.
+\end{corollary}
+
+\begin{proof}
+Put $\lambda=(t-s)/(\tau-s)\in(0,1)$, so that $t=(1-\lambda)s+\lambda\tau$ and, by Lemma~\ref{lem:sections}(ii), $K_t\supseteq(1-\lambda)K_s+\lambda K_\tau$. Since $\tau$ maximizes $w_\omega$, $w_{K_\tau}(\omega)\ge w_{K_s}(\omega)$. Lemma~\ref{lem:minkowski} in $e_1^\perp$ (with $n=d-1$) gives $A(t)\ge(1-\lambda)^{d-2}A(s)$, and $1-\lambda=(\tau-t)/(\tau-s)$.
+\end{proof}
+
+\begin{proposition}[the centroid and the peak times]\label{prop:centroid}
+Let $K\subset\R^d$, $d\ge2$, be a normalized convex body. Then $c_1\ge\tau/d$ for every $\omega\in\Sp$ and every maximizer $\tau$ of $w_\omega$. In particular $c_1\ge T^+/d\ge T/d$.
+\end{proposition}
+
+\begin{proof}
+If $\tau=0$ the claim is $c_1\ge0$. Let $\tau>0$ and $m(t)=A(t)(\tau-t)^{-(d-2)}$ for $t\in[0,\tau)$; $m$ is nondecreasing by Corollary~\ref{cor:decay}. Since $\int_0^\tau t(\tau-t)^{d-2}\dd t=\frac{\tau^d}{d(d-1)}$ and $\int_0^\tau(\tau-t)^{d-2}\dd t=\frac{\tau^{d-1}}{d-1}$, we have $\int_0^\tau(t-\frac\tau d)(\tau-t)^{d-2}\dd t=0$, and therefore
+\[
+\int_0^\tau\Bigl(t-\frac\tau d\Bigr)A(t)\dd t=\int_0^\tau\Bigl(t-\frac\tau d\Bigr)\Bigl(m(t)-m\bigl(\tfrac\tau d\bigr)\Bigr)(\tau-t)^{d-2}\dd t\ge0,
+\]
+because the integrand is nonnegative ($\frac\tau d<\tau$, and $m(t)-m(\frac\tau d)$ has the sign of $t-\frac\tau d$). Moreover $\int_\tau^1(t-\frac\tau d)A(t)\dd t\ge0$. Adding, $\int_0^1(t-\frac\tau d)A(t)\dd t\ge0$. By Fubini's theorem $c_1=\int_0^1tA(t)\dd t/\int_0^1A(t)\dd t$, and $\int_0^1A=|K|>0$, so $c_1\ge\frac\tau d$. The last statement follows by taking $\tau=\tau^+(\omega)$ and the supremum over $\omega$.
+\end{proof}
+
+\begin{remark}[widths, not support functions]\label{rem:widths}
+(a) Proposition~\ref{prop:centroid} becomes false if the peak times are defined with the support functions $h_{K_t}(\omega)$ instead of the widths $w_{K_t}(\omega)$. Let $B\subset e_1^\perp$ be a $(d-1)$-dimensional convex body, $p\in e_1^\perp\setminus B$, and $K=\conv\bigl((\{0\}+B)\cup\{e_1+p\}\bigr)$, an oblique cone. Its sections are $K_t=(1-t)B+tp$, so all widths $(1-t)w_B(\omega)$ decrease and $T=T^+=0$. But $h_{K_t}(\omega)=(1-t)h_B(\omega)+t\ip p\omega$ is increasing in $t$ for every $\omega$ with $\ip p\omega>h_B(\omega)$, and such $\omega$ exist because $p\notin B$; the corresponding peak time is $1$, while $c_1=\int_0^1t(1-t)^{d-1}\dd t/\int_0^1(1-t)^{d-1}\dd t=\frac1{d+1}<\frac1d$.
+
+(b) For $d=2$, Proposition~\ref{prop:centroid} gives $c_1\ge\frac T2$. For $d\ge3$ the bound $c_1\ge\frac T2$ is false: the wedges $W_n$ of Lemma~\ref{lem:wedge} have $T=1$ and $c_1\to\frac1d$. For these wedges $A(t)=2\kappa_{d-2}(1-t)^{d-2}(n^2+nt)$, so Corollary~\ref{cor:decay} is nearly an equality.
+
+(c) Together with Theorem~\ref{thm:MR}, Proposition~\ref{prop:centroid} gives $c_1\ge\max\{\frac{T^+}d,\frac1{d+1}\}$.
+\end{remark}
+
+\section{Proof of Theorems~\ref{thm:main} and~\ref{thm:revolution}}\label{sec:proofmain}
+
+\subsection{The upper bound}
+Let $K$ be normalized. By Propositions~\ref{prop:steiner} and~\ref{prop:centroid},
+\[
+s_1-c_1\le\frac{1+T}2-\frac Td=\frac12+\frac{(d-2)T}{2d}\le\frac{d-1}d.
+\]
+If $T>0$, the first inequality is strict by Proposition~\ref{prop:steiner}. If $T=0$, then $s_1\le\frac12$ and $c_1>0$ (because $A>0$ on $(0,1)$ by Lemma~\ref{lem:sections}(i)), so $s_1-c_1<\frac12\le\frac{d-1}d$. Thus $s_1-c_1<\frac{d-1}d$ for every normalized body. By the remark after Lemma~\ref{lem:equiv} and the normalization of Section~\ref{sec:results-steiner}, \eqref{eq:main} holds for every convex body and every direction. Parts (a) and (b) of Theorem~\ref{thm:main} are Propositions~\ref{prop:steiner} and~\ref{prop:centroid}.
+
+\subsection{Wedges}
+For $n\ge1$ let
+\begin{equation}\label{eq:wedge}
+W_n=\bigl\{(t,y,z)\in\R\times\R^{d-2}\times\R:\ 0\le t\le1,\ |y|\le1-t,\ |z|\le n^2+nt\bigr\},
+\end{equation}
+where $t=x_1$, $y=(x_2,\dots,x_{d-1})$ and $z=x_d$; for $d=2$ the variable $y$ is absent, and $W_n$ is the trapezoid with vertices $(0,\pm n^2)$ and $(1,\pm(n^2+n))$. For $d\ge3$, $W_n$ is the convex hull of $\{0\}\times B^{d-2}\times[-n^2,n^2]$ and the segment $\{1\}\times\{0\}\times[-n^2-n,n^2+n]$, a wedge over this edge.
+
+\begin{lemma}[wedges]\label{lem:wedge}
+$W_n$ is a normalized convex body with $T(W_n)=1$, and
+\[
+\ip{s(W_n)}{e_1}\ge\sigma\bigl(\{\theta\in S^{d-1}:|\theta_d|>2/n\}\bigr)\to1,\qquad\ip{c(W_n)}{e_1}=\frac{\int_0^1t(1-t)^{d-2}(n+t)\dd t}{\int_0^1(1-t)^{d-2}(n+t)\dd t}\to\frac1d
+\]
+as $n\to\infty$.
+\end{lemma}
+
+\begin{proof}
+$W_n$ is an intersection of closed convex sets, it is bounded, and $(\frac12,0,0)$ is an interior point; its projection onto the $x_1$-axis is $[0,1]$. Its section at height $t$ is $(1-t)B^{d-2}\times[-n^2-nt,n^2+nt]$. The width in the direction $e_d\in\Sp$ is $2(n^2+nt)$, which is strictly increasing, so $\tau(e_d)=1$ and $T(W_n)=1$.
+
+Write $\theta=(\theta_1,\theta_y,\theta_d)\in S^{d-1}$. The support function of the section at height $t$ in the direction $(\theta_y,\theta_d)$ is $(1-t)|\theta_y|+(n^2+nt)|\theta_d|$. Hence, as in the proof of Theorem~\ref{thm:section}, $h_{W_n}(\theta)=\max_{t\in[0,1]}\phi_\theta(t)$ with
+\[
+\phi_\theta(t)=|\theta_y|+n^2|\theta_d|+t\beta(\theta),\qquad\beta(\theta)=\theta_1-|\theta_y|+n|\theta_d|,
+\]
+and every point of $F(W_n,\theta)$ has first coordinate in the set of maximizers of $\phi_\theta$. If $\beta(\theta)>0$, the only maximizer is $t=1$. Since $|\theta_1|+|\theta_y|\le\sqrt2<2$, this is the case whenever $|\theta_d|>2/n$. By Lemma~\ref{lem:meansupport}, and since $\ip{x_{W_n}(\theta)}{e_1}\ge0$ for all $\theta$, we get $\ip{s(W_n)}{e_1}\ge\sigma(\{|\theta_d|>2/n\})$, which tends to $\sigma(\{\theta_d\ne0\})=1$.
+
+The section at height $t$ has volume $A(t)=2\kappa_{d-2}(1-t)^{d-2}(n^2+nt)$, which gives the formula for the centroid. Dividing numerator and denominator by $n$ and letting $n\to\infty$, we get the limit $\int_0^1t(1-t)^{d-2}\dd t/\int_0^1(1-t)^{d-2}\dd t=\frac1d$.
+\end{proof}
+
+For $d=2$, Corollary~\ref{cor:planar} with $G=-g=n^2+nt$ gives $\ip{s(W_n)}{e_1}=\frac12+\frac1\pi\arctan n$. For $d=3$, Theorem~\ref{thm:section} gives a closed form: here $\Sp$ is the unit circle of the $(y,z)$-plane, $G'_\omega=n|\omega_z|-|\omega_y|$, and integrating $\Phi_3$ over the circle (an antiderivative of $\theta\mapsto r\cos\theta/\sqrt{1+r^2\cos^2\theta}$ is $\arcsin(r\sin\theta/\sqrt{1+r^2})$) one finds
+\begin{equation}\label{eq:wedge3}
+\ip{s(W_n)}{e_1}=\frac12+\frac1\pi\Bigl(\arcsin\frac n{\sqrt{2+n^2}}-\arcsin\frac1{\sqrt{2+n^2}}\Bigr)\qquad(d=3),
+\end{equation}
+and $\ip{c(W_n)}{e_1}=(2n+1)/(6n+2)$.
+
+By Lemma~\ref{lem:wedge}, $\ip{s(W_n)-c(W_n)}{e_1}/w_{W_n}(e_1)\to1-\frac1d$, so $S_d\ge\frac{d-1}d$. With the strict upper bound, $S_d=\frac{d-1}d$, and no pair $(K,u)$ attains the supremum. This completes the proof of Theorem~\ref{thm:main}.
+
+\subsection{Bodies of revolution}
+
+\begin{definition}\label{def:revolution}
+A convex body $K\subset\R^d$, $d\ge2$, is a \emph{body of revolution} with axis $a+\R e$ ($a\in\R^d$, $e\in S^{d-1}$) if $a+\rho(K-a)=K$ for every orthogonal map $\rho$ of $\R^d$ with $\rho e=e$.
+\end{definition}
+
+For $d=2$ this means that $K$ is symmetric with respect to the line $a+\R e$. In every dimension $d\ge2$ the sections of $K$ by the hyperplanes orthogonal to $e$ are $(d-1)$-dimensional balls centred on the axis, or points of the axis: a nonempty compact convex subset of $e^\perp$ that is invariant under all orthogonal maps of $e^\perp$ is a union of spheres centred at $0$, hence a ball centred at $0$ (every orthogonal map of $e^\perp$ extends to an orthogonal map of $\R^d$ fixing $e$).
+
+\begin{proof}[Proof of Theorem~\ref{thm:revolution}]
+By Lemma~\ref{lem:equiv} we may assume that $a=0$, $e=e_1$ and that $K$ is normalized; the class of bodies of revolution is preserved. Then $K_t=r(t)B_\perp$, where $B_\perp$ is the unit ball of $e_1^\perp$ and $r\ge0$; $w_\omega=2r$ for every $\omega\in\Sp$, so $r$ is concave and continuous on $[0,1]$ and positive on $(0,1)$. Let $\tau_0\le\tau_1$ be the smallest and the largest maximizer of $r$; then $\tau(\omega)=\tau_0$ and $\tau^+(\omega)=\tau_1$ for every $\omega$, so $T=\tau_0$ and $T^+=\tau_1$.
+
+By Proposition~\ref{prop:steiner}, $s_1\le\frac{1+\tau_0}2$, strictly if $\tau_0>0$. By Lemma~\ref{lem:concave}(c), $A=\kappa_{d-1}r^{d-1}$ is nondecreasing on $[0,\tau_1]$. Hence, if $\tau_1>0$,
+\[
+\int_0^{\tau_1}\Bigl(t-\frac{\tau_1}2\Bigr)A(t)\dd t=\int_0^{\tau_1}\Bigl(t-\frac{\tau_1}2\Bigr)\Bigl(A(t)-A\bigl(\tfrac{\tau_1}2\bigr)\Bigr)\dd t\ge0,
+\]
+and $\int_{\tau_1}^1(t-\frac{\tau_1}2)A\dd t\ge0$, so that $c_1\ge\frac{\tau_1}2$; this is trivial if $\tau_1=0$. Therefore $s_1-c_1\le\frac{1+\tau_0}2-\frac{\tau_1}2\le\frac12$. The inequality is strict: if $\tau_0>0$ by the strict bound for $s_1$, and if $\tau_0=0$ because then $s_1\le\frac12$ and $c_1>0$. Since $x\mapsto e_1-x$ maps $K$ to a normalized body of revolution with the same axis, also $c_1-s_1<\frac12$.
+
+Next, $s(K)$ and $c(K)$ lie on the axis. Indeed, let $\rho$ be the orthogonal map that fixes $e_1$ and is $-\mathrm{id}$ on $e_1^\perp$; by Lemma~\ref{lem:equiv}, $s(K)=s(\rho K)=\rho\,s(K)$, so the component of $s(K)$ in $e_1^\perp$ vanishes, and the same holds for $c(K)$. Hence $s(K)-c(K)=(s_1-c_1)e_1$. Since the centres $te_1$ of the sections belong to $K$, $[0,e_1]\subset K$ and $w_K(u)\ge|u_1|$ for every $u\in S^{d-1}$. Therefore
+\[
+|\ip{s(K)-c(K)}u|=|s_1-c_1|\,|u_1|<\tfrac12|u_1|\le\tfrac12w_K(u)
+\]
+if $u_1\ne0$, and the left-hand side vanishes if $u_1=0$. Undoing the normalization proves the inequality of Theorem~\ref{thm:revolution}.
+
+For sharpness, let $F_n=\{(t,x'):0\le t\le1,\ |x'|\le n^2+nt\}$ ($x'\in e_1^\perp$), a truncated cone. As in Lemma~\ref{lem:wedge}, $h_{F_n}(\theta)=\max_{t\in[0,1]}\bigl(n^2|\theta'|+t(\theta_1+n|\theta'|)\bigr)$, so every support point has first coordinate $1$ when $|\theta'|>1/n$, and $s_1(F_n)\ge\sigma(\{|\theta'|>1/n\})\to1$. Moreover $c_1(F_n)=\int_0^1t(1+t/n)^{d-1}\dd t/\int_0^1(1+t/n)^{d-1}\dd t\to\frac12$. Hence $\ip{s(F_n)-c(F_n)}{e_1}/w_{F_n}(e_1)\to\frac12$.
+\end{proof}
+
+\section{The Steiner point and the boundary centroid}\label{sec:boundary}
+
+\begin{lemma}[cutting at a level]\label{lem:cut}
+Let $K\subset\R^d$ be a normalized convex body, $0<\tau\le1$, $0\le\beta\le\tau$, and $Q=K\cap\{x_1\le\tau\}$. Then
+\[
+\int_{\partial K}(x_1-\beta)\dd\Ha^{d-1}(x)\ge\int_{\partial Q}(x_1-\beta)\dd\Ha^{d-1}(x).
+\]
+Moreover $\Ha^{d-1}(\partial K\cap\{x_1\ge\tau\})\ge A(\tau)$; in particular $b_1>0$ for every normalized body.
+\end{lemma}
+
+\begin{proof}
+Since $\tau>0$, $Q$ is a convex body, and its interior is $\mathrm{int}\,K\cap\{x_1<\tau\}$. Hence $\partial Q$ is the disjoint union of $\partial K\cap\{x_1<\tau\}$ and the facet $\tau e_1+K_\tau$. Let $P(x)=x-(x_1-\tau)e_1$ be the orthogonal projection onto the hyperplane $\{x_1=\tau\}$. For $z\in K_\tau$ the set $\{r\ge0:\tau e_1+z+re_1\in K\}$ is an interval $[0,r_0]$, and $\tau e_1+z+r_0e_1$ is a point of $\partial K\cap\{x_1\ge\tau\}$ that $P$ maps to $\tau e_1+z$. So $P(\partial K\cap\{x_1\ge\tau\})\supseteq\tau e_1+K_\tau$, and since $P$ is $1$-Lipschitz, $\Ha^{d-1}(\partial K\cap\{x_1\ge\tau\})\ge\vol_{d-1}(K_\tau)=A(\tau)$. As $x_1-\beta\ge\tau-\beta\ge0$ on $\partial K\cap\{x_1\ge\tau\}$,
+\[
+\int_{\partial K\cap\{x_1\ge\tau\}}(x_1-\beta)\dd\Ha^{d-1}\ge(\tau-\beta)A(\tau)=\int_{\tau e_1+K_\tau}(x_1-\beta)\dd\Ha^{d-1}.
+\]
+Adding $\int_{\partial K\cap\{x_1<\tau\}}(x_1-\beta)\dd\Ha^{d-1}$ to both sides gives the inequality. Finally, $x_1\ge0$ on $\partial K$, so $b_1\ge\frac12\Ha^{d-1}(\partial K\cap\{x_1\ge\frac12\})/\Ha^{d-1}(\partial K)\ge\frac12A(\frac12)/\Ha^{d-1}(\partial K)>0$.
+\end{proof}
+
+\begin{lemma}[nondecreasing chords in the plane]\label{lem:planar}
+Let $Q\subset\R^2$ be a convex body with $\{x_1:x\in Q\}=[0,1]$ whose chord length $f(t)=\Ha^1(Q_t)$ is nondecreasing on $[0,1]$. Then
+\[
+\int_{\partial Q}\Bigl(x_1-\frac12\Bigr)\dd\Ha^1(x)\ge\int_0^1tf'(t)\dd t\ge0;
+\]
+in particular $\ip{c(\partial Q)}{e_1}\ge\frac12$.
+\end{lemma}
+
+\begin{proof}
+Write $Q=\{(t,y):0\le t\le1,\ g(t)\le y\le G(t)\}$ with $G$ concave and $g$ convex; by Lemma~\ref{lem:sections}(iii), $G$, $g$ and $f=G-g$ are continuous on $[0,1]$, and $f>0$ on $(0,1)$. We use right derivatives $G'$, $g'$, $f'=G'-g'$ on $(0,1)$; $G'$ is nonincreasing, $g'$ is nondecreasing, and $f'\ge0$. The boundary of $Q$ consists of the vertical segments $\{0\}\times Q_0$ and $\{1\}\times Q_1$, of lengths $f(0)$ and $f(1)$, and of the graphs of $G$ and $g$ over $[0,1]$, which meet only at their end points. The graph of $G$ is a rectifiable curve, and by the area formula on $[\eps,1-\eps]$ and monotone convergence, $\int_{\mathrm{graph}\,G}\varphi(x_1)\dd\Ha^1=\int_0^1\varphi(t)\sqrt{1+G'(t)^2}\dd t$ for bounded Borel $\varphi$; similarly for $g$. With $\rho=\sqrt{1+G'^2}+\sqrt{1+g'^2}$ we get
+\[
+\int_{\partial Q}\Bigl(x_1-\frac12\Bigr)\dd\Ha^1=\frac{f(1)-f(0)}2+\int_0^1\Bigl(t-\frac12\Bigr)\rho(t)\dd t.
+\]
+Here $\rho\in L^1(0,1)$, since $\int_0^1\rho$ is the total length of the two graphs, and $f'\in L^1(0,1)$ with $\int_0^1f'=f(1)-f(0)$, since $f$ is nondecreasing, continuous on $[0,1]$ and Lipschitz on every $[\eps,1-\eps]$. The function
+\[
+\chi=\rho-f'=\Bigl(\sqrt{1+G'^2}-G'\Bigr)+\Bigl(\sqrt{1+g'^2}+g'\Bigr)
+\]
+is nondecreasing on $(0,1)$, because $a\mapsto\sqrt{1+a^2}-a$ is decreasing, $a\mapsto\sqrt{1+a^2}+a$ is increasing, $G'$ is nonincreasing and $g'$ is nondecreasing. Hence $\int_0^1(t-\frac12)\chi(t)\dd t=\int_0^1(t-\frac12)(\chi(t)-\chi(\frac12))\dd t\ge0$, the integrand being nonnegative. Therefore
+\[
+\int_{\partial Q}\Bigl(x_1-\frac12\Bigr)\dd\Ha^1\ge\frac12\int_0^1f'(t)\dd t+\int_0^1\Bigl(t-\frac12\Bigr)f'(t)\dd t=\int_0^1tf'(t)\dd t\ge0.\qedhere
+\]
+\end{proof}
+
+\subsection{The plane}
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}(i)]
+Let $K$ be a normalized planar convex body. Here $w_{e_2}=w_{-e_2}=f$ is the chord length, and $T=\tau(e_2)$ is its smallest maximizer. We first show $b_1\ge\frac T2$. This is trivial if $T=0$. If $T>0$, let $Q=K\cap\{x_1\le T\}$. Its chord length is $f$ restricted to $[0,T]$, which is nondecreasing by Lemma~\ref{lem:concave}(a). The body $Q'=T^{-1}Q$ satisfies the hypotheses of Lemma~\ref{lem:planar}, so $\int_{\partial Q'}(x_1-\frac12)\dd\Ha^1\ge0$, and by scaling $\int_{\partial Q}(x_1-\frac T2)\dd\Ha^1=T^2\int_{\partial Q'}(x_1-\frac12)\dd\Ha^1\ge0$. Lemma~\ref{lem:cut} with $\tau=T$ and $\beta=\frac T2$ gives $\int_{\partial K}(x_1-\frac T2)\dd\Ha^1\ge0$, that is, $b_1\ge\frac T2$.
+
+Now Proposition~\ref{prop:steiner} gives $s_1-b_1\le\frac{1+T}2-\frac T2=\frac12$, with strict inequality if $T>0$. If $T=0$, then $s_1\le\frac12$ and $b_1>0$ by Lemma~\ref{lem:cut}, so again $s_1-b_1<\frac12$. By the reflection $x\mapsto e_1-x$, $|s_1-b_1|<\frac12$, which is the inequality of (i).
+
+For sharpness consider the trapezoids $W_n$ of \eqref{eq:wedge} with $d=2$. By Lemma~\ref{lem:wedge}, $s_1(W_n)\to1$. The boundary of $W_n$ consists of the vertical sides of lengths $2n^2$ (at $x_1=0$) and $2n^2+2n$ (at $x_1=1$) and of two sides of length $\sqrt{1+n^2}$ whose midpoints have $x_1=\frac12$, so
+\[
+b_1(W_n)=\frac{2n^2+2n+\sqrt{1+n^2}}{4n^2+2n+2\sqrt{1+n^2}}\to\frac12.
+\]
+Hence $\ip{s(W_n)-c(\partial W_n)}{e_1}/w_{W_n}(e_1)\to\frac12$, and $B_2=\frac12$ is not attained.
+\end{proof}
+
+\subsection{Dimensions $d\ge3$}
+For $n\ge1$ and $d\ge3$ let
+\begin{equation}\label{eq:wedgeB}
+V_n=\bigl\{(t,y,z)\in\R\times\R^{d-2}\times\R:\ 0\le t\le1,\ |y|\le n(1-t),\ |z|\le n^3+n^2t\bigr\}.
+\end{equation}
+
+\begin{proposition}[wedges for the boundary centroid]\label{prop:wedgeB}
+For $d\ge3$, $V_n$ is a normalized convex body with $T(V_n)=1$, and as $n\to\infty$,
+\[
+\ip{s(V_n)}{e_1}\to1,\qquad\ip{c(\partial V_n)}{e_1}\to\frac1{2(d-1)}.
+\]
+Consequently $B_d\ge1-\frac1{2(d-1)}=\frac{2d-3}{2d-2}$.
+\end{proposition}
+
+\begin{proof}
+As in Lemma~\ref{lem:wedge}, $V_n$ is a normalized convex body, its width in the direction $e_d$ is $2(n^3+n^2t)$, so $T(V_n)=1$, and $h_{V_n}(\theta)=\max_{t\in[0,1]}\bigl(n|\theta_y|+n^3|\theta_d|+t\beta(\theta)\bigr)$ with $\beta(\theta)=\theta_1-n|\theta_y|+n^2|\theta_d|$. If $|\theta_d|>(n+1)/n^2$, then $n^2|\theta_d|>1+n\ge|\theta_1|+n|\theta_y|$, so $\beta(\theta)>0$ and every support point has first coordinate $1$. Hence $s_1(V_n)\ge\sigma(\{|\theta_d|>(n+1)/n^2\})\to1$.
+
+Let $R=n$, $H=n^2$, $M=n^3$ and $\kappa=\kappa_{d-2}$. Up to $\Ha^{d-1}$-null sets, $\partial V_n$ is the union of the following pieces, on each of which exactly one of the defining inequalities is an equality; the set where $t=1$ is the segment $\{1\}\times\{0\}\times[-M-H,M+H]$, which is $\Ha^{d-1}$-null because $d\ge3$, and pairwise intersections of the pieces have dimension at most $d-2$.
+\begin{enumerate}
+\item[(1)] The base $\{0\}\times RB^{d-2}\times[-M,M]$, of area $2\kappa R^{d-2}M$, on which $x_1=0$.
+\item[(2)] The lateral part $\{|y|=R(1-t)\}$. It is the product of the lateral surface of the cone $\{(t,y):0\le t\le1,\ |y|\le R(1-t)\}\subset\R^{d-1}$ with the $z$-intervals $[-M-Ht,M+Ht]$. Parametrizing $y=R(1-t)\xi$, $\xi\in S^{d-3}$, the tangent vector $\partial_t=(1,-R\xi)$ has length $\sqrt{1+R^2}$ and is orthogonal to the tangent space of the sphere, so the area element is $\sqrt{1+R^2}\,(R(1-t))^{d-3}\dd t\dd\Ha^{d-3}(\xi)\dd z$, and $\Ha^{d-3}(S^{d-3})=(d-2)\kappa$. The area and the first moment $\int x_1\dd\Ha^{d-1}$ of this part are
+\[
+2\sqrt{1+R^2}\,R^{d-3}(d-2)\kappa\int_0^1(1-t)^{d-3}(M+Ht)\dd t\quad\text{and}\quad2\sqrt{1+R^2}\,R^{d-3}(d-2)\kappa\int_0^1t(1-t)^{d-3}(M+Ht)\dd t.
+\]
+\item[(3)] The two facets $z=\pm(M+Ht)$, graphs over the cone $\{|y|\le R(1-t)\}$ with area factor $\sqrt{1+H^2}$. The cone has volume $\kappa R^{d-2}/(d-1)$ and first moment $\kappa R^{d-2}/(d(d-1))$, so the two facets have total area $2\sqrt{1+H^2}\kappa R^{d-2}/(d-1)$ and first moment $2\sqrt{1+H^2}\kappa R^{d-2}/(d(d-1))$.
+\end{enumerate}
+Divide by $2\kappa R^{d-2}M$. Since $(d-2)\int_0^1(1-t)^{d-3}\dd t=1$ and $(d-2)\int_0^1t(1-t)^{d-3}\dd t=\frac1{d-1}$, the total area divided by $2\kappa R^{d-2}M$ is
+\[
+1+\sqrt{1+R^{-2}}\,(d-2)\int_0^1(1-t)^{d-3}\Bigl(1+\frac{Ht}M\Bigr)\dd t+\frac{\sqrt{1+H^2}}{(d-1)M}\longrightarrow2,
+\]
+and the total first moment divided by $2\kappa R^{d-2}M$ is
+\[
+\sqrt{1+R^{-2}}\,(d-2)\int_0^1t(1-t)^{d-3}\Bigl(1+\frac{Ht}M\Bigr)\dd t+\frac{\sqrt{1+H^2}}{d(d-1)M}\longrightarrow\frac1{d-1},
+\]
+because $R\to\infty$, $H/M=1/n\to0$ and $\sqrt{1+H^2}/M\to0$. Hence $b_1(V_n)\to\frac1{2(d-1)}$.
+
+For $d=3$ the same computation as for \eqref{eq:wedge3}, now with $G'_\omega=n^2|\omega_z|-n|\omega_y|$, gives
+\[
+\ip{s(V_n)}{e_1}=\frac12+\frac1\pi\Bigl(\arcsin\frac{n^2}{\sqrt{1+n^2+n^4}}-\arcsin\frac n{\sqrt{1+n^2+n^4}}\Bigr),
+\]
+and the pieces above give $\ip{c(\partial V_n)}{e_1}=\bigl(2\sqrt{1+n^2}(n^3+\frac23n^2)+\frac23n\sqrt{1+n^4}\bigr)\big/\bigl(4n^4+2\sqrt{1+n^2}(2n^3+n^2)+2n\sqrt{1+n^4}\bigr)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}(ii) and (iii)]
+(ii) For a normalized body, $s_1<1$ by Proposition~\ref{prop:steiner}, and $b_1\ge0$ because $\partial K\subset\{x_1\ge0\}$. So $s_1-b_1<1$, and by the reflection $x\mapsto e_1-x$ and the normalization, $|\ip{s(K)-c(\partial K)}u|<w_K(u)$ for all $K$ and $u$; thus $B_d\le1$. The lower bound is Proposition~\ref{prop:wedgeB}.
+
+(iii) Assume $(\mathrm H_d)$. By Theorem~\ref{thm:main} and $(\mathrm H_d)$,
+\[
+|\ip{s(K)-c(\partial K)}u|\le|\ip{s(K)-c(K)}u|+|\ip{c(K)-c(\partial K)}u|<\Bigl(\frac{d-1}d+D_d\Bigr)w_K(u)
+\]
+for every convex body $K\subset\R^d$ and every $u$. Hence $B_d\le\frac{d-1}d+D_d$. For $d=3$, $\frac23+D_3=\frac53-\sqrt{2/3}=0.8501701\ldots$.
+\end{proof}
+
+The strict inequality for each body gives only ``$\le$'' for the supremum $B_d$ in (iii). We do not know whether $B_d<\frac{d-1}d+D_d$: the bodies of \cite[\S4]{MRTY} that are extremal for $(\mathrm H_d)$ are close to segments, while those that are extremal for Theorem~\ref{thm:main} are wedges, but this does not exclude bodies that are nearly extremal for both.
+
+\subsection{A missing lemma}
+The proof of Theorem~\ref{thm:boundary}(i) combines Proposition~\ref{prop:steiner} with the bound $b_1\ge\frac T2$, which comes from Lemmas~\ref{lem:cut} and~\ref{lem:planar}. For $d\ge3$ the same strategy needs the following inequality.
+
+\begin{problem}[the missing lemma]\label{prob:MLB}
+Let $d\ge3$. Is it true that $\ip{c(\partial K)}{e_1}\ge\frac1{2(d-1)}$ for every normalized convex body $K\subset\R^d$ with $T(K)=1$?
+\end{problem}
+
+By Lemma~\ref{lem:concave}(a),(b), $T(K)=1$ holds if and only if for all $0\le s<r<1$ there is $\omega\in\Sp$ with $w_{K_r}(\omega)>w_{K_s}(\omega)$: if $T=1$ and $s<r<1$, take $\omega$ with $\tau(\omega)>r$; if $T<1$, all $w_\omega$ are nonincreasing on $[T,1]$. For $d=2$ the analogue of Problem~\ref{prob:MLB}, with $\frac1{2(d-1)}=\frac12$, holds by Lemma~\ref{lem:planar}.
+
+\begin{proposition}[reduction]\label{prop:reduction}
+Let $d\ge3$ and suppose that the answer to Problem~\ref{prob:MLB} is positive in dimension $d$. Then $b_1\ge\frac T{2(d-1)}$ for every normalized convex body $K\subset\R^d$, and $B_d=\frac{2d-3}{2d-2}$; the supremum is not attained.
+\end{proposition}
+
+\begin{proof}
+Let $K$ be normalized. If $T=0$ there is nothing to prove. Let $T>0$, $Q=K\cap\{x_1\le T\}$ and $Q'=T^{-1}Q$. Then $Q'$ is normalized, its sections are $Q'_t=T^{-1}K_{Tt}$, and its width functions are $t\mapsto T^{-1}w_\omega(Tt)$. Since $\tau(\omega)\le T$ for every $\omega$, the maximum of $w_\omega$ over $[0,T]$ is its maximum over $[0,1]$, first attained at $\tau(\omega)$; so the peak time of $Q'$ in the direction $\omega$ is $\tau(\omega)/T$ and $T(Q')=1$. By hypothesis $\int_{\partial Q'}(x_1-\frac1{2(d-1)})\dd\Ha^{d-1}\ge0$, and by scaling $\int_{\partial Q}(x_1-\frac T{2(d-1)})\dd\Ha^{d-1}\ge0$. Lemma~\ref{lem:cut} with $\tau=T$ and $\beta=\frac T{2(d-1)}$ gives $b_1\ge\frac T{2(d-1)}$. With Proposition~\ref{prop:steiner},
+\[
+s_1-b_1\le\frac{1+T}2-\frac T{2(d-1)}=\frac12+\frac{(d-2)T}{2(d-1)}\le\frac{2d-3}{2d-2},
+\]
+strictly if $T>0$; if $T=0$, then $s_1\le\frac12<\frac12+b_1$ by Lemma~\ref{lem:cut}. With the reflection $x\mapsto e_1-x$ and Proposition~\ref{prop:wedgeB} this proves the claim.
+\end{proof}
+
+\begin{remark}[on Problem~\ref{prob:MLB}]\label{rem:MLB}
+(a) The bound of Problem~\ref{prob:MLB} would be sharp: the wedges $V_n$ of Proposition~\ref{prop:wedgeB} have $T=1$ and $b_1\to\frac1{2(d-1)}$. (b) The proof of Lemma~\ref{lem:planar} uses the fact that the density $\rho$ of the length of $\partial Q$ with respect to $x_1$ exceeds the derivative of the chord length by a nondecreasing function. In $\R^d$ the area density of the lateral boundary at height $t$ is $\int_{S_\perp}\sqrt{1+(\partial_th_{K_t}(\nu))^2}\dd S_{K_t}(\nu)$, where $S_{K_t}$ is the surface area measure of $K_t$ in $e_1^\perp$ (for smooth enough bodies). The integrand is controlled as in the plane, since $\partial_th_{K_t}(\nu)$ is nonincreasing in $t$, but the measure $S_{K_t}$ moves with $t$, and Corollary~\ref{cor:decay} controls only the volumes $A(t)$. (c) Numerical searches in $\R^3$ found no counterexample (Section~\ref{sec:numerics}).
+\end{remark}
+
+\section{The mean width}\label{sec:mw}
+
+\begin{lemma}[mean width and diameter]\label{lem:mwdiam}
+Let $d\ge2$. For every convex body $K\subset\R^d$,
+\begin{equation}\label{eq:mwdiam}
+\wb(K)>\gamma_d\diam K.
+\end{equation}
+Moreover $\gamma_d=\Gamma(\frac d2)/(\sqrt\pi\,\Gamma(\frac{d+1}2))$, $\sqrt{2/(\pi d)}<\gamma_d<1/\sqrt d$, and $\gamma_d\sqrt d\to\sqrt{2/\pi}$ as $d\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Pick $x,y\in K$ with $|x-y|=\diam K=:D$, and let $e=(x-y)/D$ and $S=[y,x]\subset K$. Then $h_S\le h_K$, so $w_K(u)\ge w_S(u)=D|\ip eu|$ for every $u$. Integrating and using the rotation invariance of $\sigma$ we get $\wb(K)\ge D\int|\ip eu|\dd\sigma(u)=\gamma_dD$. If equality held, then $w_K=w_S$ $\sigma$-almost everywhere, hence everywhere, since both are continuous and $\sigma$ has full support. As $h_K(u)-h_S(u)\ge0$ and $h_K(-u)-h_S(-u)\ge0$ add up to $w_K(u)-w_S(u)=0$, this gives $h_K=h_S$, hence $K=S$, which has empty interior.
+
+Under $\sigma$, the coordinate $u_1$ has the density $c_d(1-r^2)^{(d-3)/2}$ on $(-1,1)$, where $c_d=\Gamma(\frac d2)/(\sqrt\pi\,\Gamma(\frac{d-1}2))$. Hence $\gamma_d=2c_d\int_0^1r(1-r^2)^{(d-3)/2}\dd r=2c_d/(d-1)$, which is the stated formula because $\Gamma(\frac{d+1}2)=\frac{d-1}2\Gamma(\frac{d-1}2)$. By the Cauchy--Schwarz inequality, $\gamma_d<(\int u_1^2\dd\sigma)^{1/2}=d^{-1/2}$, strictly because $|u_1|$ is not constant. Since $\log\Gamma$ is strictly convex on $(0,\infty)$, $\Gamma(x+\frac12)^2<\Gamma(x)\Gamma(x+1)=x\Gamma(x)^2$ and $\Gamma(x+1)^2<\Gamma(x+\frac12)\Gamma(x+\frac32)=(x+\frac12)\Gamma(x+\frac12)^2$ for $x>0$. With $x=\frac d2$ the first inequality gives $\gamma_d>\sqrt{2/(\pi d)}$, and the second gives $\gamma_d<\sqrt{2/(\pi d)}\sqrt{(d+1)/d}$; hence $\gamma_d\sqrt d\to\sqrt{2/\pi}$.
+\end{proof}
+
+\begin{lemma}[the constants $D_d$]\label{lem:D3}
+Let $d\ge2$. Every affine function $\ell\ge0$ on $[0,1]$ with $\ell\not\equiv0$ is a positive multiple of $\ell_\lambda(t)=(1-\lambda)(1-t)+\lambda t$ for some $\lambda\in[0,1]$; $f_d(\ell)$ depends only on $\lambda$, continuously, so the maximum $D_d$ in \eqref{eq:Dd} exists. Moreover:
+\begin{enumerate}
+\item[(a)] $f_d(\ell_{1/2})=\frac16$; hence $D_d\ge\frac16$ for every $d$, and $D_2=\frac16$.
+\item[(b)] $D_3=1-\sqrt{2/3}=0.1835034\ldots$, attained only for $\lambda=\lambda^*=\sqrt{3/2}-1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+An affine $\ell$ is nonnegative on $[0,1]$ if and only if $\ell(0),\ell(1)\ge0$, and then $\ell=(\ell(0)+\ell(1))\ell_\lambda$ with $\lambda=\ell(1)/(\ell(0)+\ell(1))$. The quantity $f_d(\ell)$ is invariant under $\ell\mapsto c\ell$, $c>0$. The numbers $I_j(\ell_\lambda)$ are polynomials in $\lambda$, and $I_0,I_1>0$ because $\ell_\lambda>0$ on $(0,1)$; so $\lambda\mapsto f_d(\ell_\lambda)$ is continuous on $[0,1]$.
+
+(a) For $\ell_{1/2}\equiv\frac12$, $f_d=\frac{1/3}{1/2}-\frac{1/2}{1}=\frac16$. For $d=2$, $\ell^{d-2}\equiv1$ for every $\ell$, so $f_2\equiv\frac16$.
+
+(b) For $d=3$ the weight is $\ell_\lambda$ itself, and $I_0=\frac12$, $I_1=\frac{1+\lambda}6$, $I_2=\frac{1+2\lambda}{12}$. With $\mu=1+\lambda\in[1,2]$,
+\[
+f_3=\frac{2\mu-1}{2\mu}-\frac\mu3=1-\frac1{2\mu}-\frac\mu3,
+\]
+which is strictly concave in $\mu$ with its only critical point at $\mu=\sqrt{3/2}\in[1,2]$, where $\frac1{2\mu}=\frac\mu3=\frac1{\sqrt6}$. Hence $D_3=1-\frac2{\sqrt6}=1-\sqrt{2/3}$.
+\end{proof}
+
+\begin{proposition}[thin flat bodies]\label{prop:flat}
+Let $d\ge2$, $\lambda\in[0,1]$, $\ell=\ell_\lambda$, $I_j=I_j(\ell)$, and for $0<\eps\le1$ let
+\[
+K_\eps=\bigl\{(t,y,z)\in\R\times\R^{d-2}\times\R:\ 0\le t\le1,\ |y_i|\le\eps\ell(t)\ (1\le i\le d-2),\ 0\le z\le\eps^2t\bigr\}
+\]
+(for $d=2$, the triangle with vertices $(0,0)$, $(1,0)$, $(1,\eps^2)$). Then $c(K_\eps)=\bigl(\frac{I_2}{I_1},0,\frac{\eps^2I_2}{2I_1}\bigr)$, the $y$-components of $c(\partial K_\eps)$ vanish, its $z$-component lies in $[0,\eps^2]$, and
+\[
+\Bigl|\ip{c(\partial K_\eps)}{e_1}-\frac{I_1}{I_0}\Bigr|\le\frac{\eps^2+(d-2)\eps/\sqrt2}{2I_0}.
+\]
+Moreover, with $\delta_\eps=\eps\sqrt{d-2+\eps^2}$, $|u_1|\le w_{K_\eps}(u)\le|u_1|+2\delta_\eps$ for every $u\in S^{d-1}$, $1\le\diam K_\eps\le1+2\delta_\eps$, and $\frac12\le R(K_\eps)\le\frac12+\delta_\eps$, where $R$ is the circumradius. Consequently, as $\eps\to0$, $|c(K_\eps)-c(\partial K_\eps)|\to f_d(\ell)$, $\diam K_\eps\to1$, $\wb(K_\eps)\to\gamma_d$ and $R(K_\eps)\to\frac12$.
+\end{proposition}
+
+\begin{proof}
+Write $n=d-2$. $K_\eps$ is an intersection of finitely many closed half-spaces, it is bounded, and $(\frac12,0,\frac{\eps^2}4)$ satisfies all defining inequalities strictly, so $K_\eps$ is a convex body. It is invariant under each reflection $y_i\mapsto-y_i$, so by Lemma~\ref{lem:equiv} the $y$-components of both centroids vanish. Note that $0\le\ell\le1$ on $[0,1]$.
+
+The section of $K_\eps$ at $t$ is the box $[-\eps\ell(t),\eps\ell(t)]^n\times[0,\eps^2t]$. By Fubini's theorem, $|K_\eps|=2^n\eps^{n+2}I_1$, $\int_{K_\eps}x_1\dd x=2^n\eps^{n+2}I_2$ and $\int_{K_\eps}x_d\dd x=2^{n-1}\eps^{n+4}I_2$, which gives $c(K_\eps)$.
+
+The boundary of $K_\eps$ is the union of the sets on which one of the defining inequalities is an equality, and two such sets meet in an $\Ha^{d-1}$-null set. Their areas and first moments $\int x_1\dd\Ha^{d-1}$ are as follows. The bottom $\{z=0\}$ has area $2^n\eps^nI_0$ and moment $2^n\eps^nI_1$; the top $\{z=\eps^2t\}$ is a graph over the bottom with area factor $\sqrt{1+\eps^4}$; the end $\{t=1\}$ is the box $[-\eps\ell(1),\eps\ell(1)]^n\times[0,\eps^2]$, with area and moment $(2\eps\ell(1))^n\eps^2$; the set $\{t=0\}\cap K_\eps$ has dimension at most $d-2$. If $n\ge1$, each of the $2n$ facets $\{y_i=\pm\eps\ell(t)\}$ is a graph over $\{(t,(y_j)_{j\ne i},z):0\le t\le1,\ |y_j|\le\eps\ell(t),\ 0\le z\le\eps^2t\}$ with area factor $\rho=\sqrt{1+\eps^2\ell'^2}\le\sqrt2$ (note $|\ell'|\le1$), so it has area $\rho2^{n-1}\eps^{n+1}J_1$ and moment $\rho2^{n-1}\eps^{n+1}J_2$, where $J_k=\int_0^1t^k\ell(t)^{n-1}\dd t$. Dividing by $2^n\eps^n$ and putting $A=1+\sqrt{1+\eps^4}\ge2$,
+\[
+\ip{c(\partial K_\eps)}{e_1}=\frac{AI_1+E_1}{AI_0+E_0},\qquad E_0=\ell(1)^n\eps^2+n\eps\rho J_1,\quad E_1=\ell(1)^n\eps^2+n\eps\rho J_2.
+\]
+Since $0\le E_1\le E_0$ and $0<I_1\le I_0$,
+\[
+\Bigl|\ip{c(\partial K_\eps)}{e_1}-\frac{I_1}{I_0}\Bigr|=\frac{|I_0E_1-I_1E_0|}{I_0(AI_0+E_0)}\le\frac{I_0E_0}{2I_0^2}=\frac{E_0}{2I_0}\le\frac{\eps^2+n\eps/\sqrt2}{2I_0},
+\]
+because $\ell(1)\le1$ and $J_1\le\frac12$. Since $c(\partial K_\eps)$ is an average of points of $K_\eps$, its $z$-component lies in $[0,\eps^2]$; so does that of $c(K_\eps)$.
+
+The segment $S=[0,e_1]$ lies in $K_\eps$, and the point $(t,0,0)\in S$ is at distance at most $(n\eps^2+\eps^4)^{1/2}=\delta_\eps$ from $(t,y,z)\in K_\eps$. Hence $h_S\le h_{K_\eps}\le h_S+\delta_\eps$ on $S^{d-1}$, which gives the bounds for $w_{K_\eps}$ (note $w_S(u)=|u_1|$), for the diameter, and $R(K_\eps)\le\frac12+\delta_\eps$, since $K_\eps$ lies in the ball of radius $\frac12+\delta_\eps$ about $\frac12e_1$; and $R(K_\eps)\ge R(S)=\frac12$. The limits follow: $|c(K_\eps)-c(\partial K_\eps)|$ differs from $|\ip{c(K_\eps)-c(\partial K_\eps)}{e_1}|$ by at most $\eps^2$, and $\wb(K_\eps)\to\int|u_1|\dd\sigma=\gamma_d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:MR}]
+By Lemma~\ref{lem:equiv} we may assume $u=e_1$ and $\{x_1:x\in K\}=[0,w]$ with $w=w_K(u)$; we prove the left inequality, and the right one follows by applying it to $-u$. Let $\varphi(s)=\vol_{d-1}(K\cap\{x_1=s\})^{1/(d-1)}$ for $s\in[0,w]$. By the inclusion of Lemma~\ref{lem:sections}(ii) and the Brunn--Minkowski inequality in dimension $d-1$ (see \cite{Ga}), $\varphi$ is concave on $[0,w]$. By Fubini's theorem, $\ip{c(K)}{e_1}=\int_0^ws\varphi^{d-1}\dd s/\int_0^w\varphi^{d-1}\dd s$. Let $g(s)=\kappa(w-s)$, with $\kappa>0$ chosen so that $\int_0^wg^{d-1}=\int_0^w\varphi^{d-1}$. The function $\varphi-g$ is concave and $(\varphi-g)(w)=\varphi(w)\ge0$, so $E=\{s:\varphi(s)\ge g(s)\}$ is an interval containing $w$. With $s_0=\inf E$ we have $\varphi<g$ on $[0,s_0)$ and $\varphi\ge g$ on $(s_0,w]$, so that $(s-s_0)(\varphi(s)^{d-1}-g(s)^{d-1})\ge0$ for all $s$. Integrating,
+\[
+\int_0^ws\varphi^{d-1}\dd s-\int_0^wsg^{d-1}\dd s\ge s_0\Bigl(\int_0^w\varphi^{d-1}\dd s-\int_0^wg^{d-1}\dd s\Bigr)=0.
+\]
+Hence $\ip{c(K)}{e_1}\ge\int_0^ws(w-s)^{d-1}\dd s/\int_0^w(w-s)^{d-1}\dd s=\frac w{d+1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mw}]
+(i) Apply Proposition~\ref{prop:flat} with a maximizer $\ell$ in \eqref{eq:Dd}: $|c(K_\eps)-c(\partial K_\eps)|/\wb(K_\eps)\to D_d/\gamma_d$.
+
+(ii) For $d=2$, Theorem~\ref{thm:NRY} gives $|c(\partial K)-c(K)|\le\frac16\diam K$, which is $(\mathrm H'_2)$; for $d\ge3$ we assume $(\mathrm H'_d)$. Since $D_d>0$, Lemma~\ref{lem:mwdiam} gives $|c(\partial K)-c(K)|\le D_d\diam K<\frac{D_d}{\gamma_d}\wb(K)$. With (i), $M_d=D_d/\gamma_d$, and the supremum is not attained. For $d=2$, $D_2/\gamma_2=\frac16\cdot\frac\pi2=\frac\pi{12}$; for $d=3$, $D_3/\gamma_3=2D_3=2-2\sqrt{2/3}=2-\frac23\sqrt6$ by Lemma~\ref{lem:D3}.
+
+(iii) The lower bounds follow from (i), $D_d\ge\frac16$ (Lemma~\ref{lem:D3}) and $\gamma_d<1/\sqrt d$. For the upper bound, $c(\partial K)\in K$, because it is the barycentre of a probability measure on the compact convex set $K$; hence $\ip{c(\partial K)}u\le h_K(u)$, while $\ip{c(K)}u\ge-h_K(-u)+\frac{w_K(u)}{d+1}$ by Theorem~\ref{thm:MR}. Thus $\ip{c(\partial K)-c(K)}u\le\frac d{d+1}w_K(u)\le\frac d{d+1}\diam K$. Taking $u$ in the direction of $c(\partial K)-c(K)$ and using Lemma~\ref{lem:mwdiam}, $|c(\partial K)-c(K)|<\frac d{(d+1)\gamma_d}\wb(K)$. Finally $\frac d{(d+1)\gamma_d}<\frac d{d+1}\sqrt{\pi d/2}<\sqrt{\pi d/2}$ by Lemma~\ref{lem:mwdiam}.
+\end{proof}
+
+Conditionally on $(\mathrm H'_d)$ for all $d\ge3$, Theorem~\ref{thm:mw}(ii), Lemma~\ref{lem:mwdiam} and $\lim_dD_d=0.2016\ldots$ \cite{MTY} give $M_d/\sqrt d\to\sqrt{\pi/2}\,\lim_dD_d=0.2527\ldots$.
+
+\subsection{Other size functionals}
+For a convex body $K$ let $R(K)$ and $r(K)$ be its circumradius and inradius, $w_{\min}(K)=\min_uw_K(u)$ its minimal width, $V_k(K)$ its intrinsic volumes \cite[Section~4.2]{Sch}, and for $p\in\R\setminus\{0\}$ let $w_p(K)=(\int w_K^p\dd\sigma)^{1/p}$ and $w_0(K)=\exp\int\log w_K\dd\sigma$. So $w_1=\wb$. For $p>-1$ put $\gamma_{d,p}=w_p([0,e_1])$; since $w_{[0,e_1]}(u)=|u_1|$ and $|u_1|^p$ and $\log|u_1|$ are $\sigma$-integrable for $p>-1$ (by the density of $u_1$ given in the proof of Lemma~\ref{lem:mwdiam}), $0<\gamma_{d,p}<\infty$, and $\gamma_{d,1}=\gamma_d$. For $p\le-1$, $\int|u_1|^p\dd\sigma=\infty$.
+
+\begin{proposition}[other sizes]\label{prop:sizes}
+Let $d\ge2$.
+\begin{enumerate}
+\item[(a)] (Lower bound unconditional; upper bound conditional on $(\mathrm H'_d)$ if $d\ge3$.) $\sup_K|c(K)-c(\partial K)|/R(K)=2D_d$.
+\item[(b)] (Lower bound unconditional; upper bound conditional on $(\mathrm H'_d)$ if $d\ge3$.) For every $p>-1$, $\sup_K|c(K)-c(\partial K)|/w_p(K)=D_d/\gamma_{d,p}$.
+\item[(c)] (Unconditional.) The quotient $|c(K)-c(\partial K)|/F(K)$ is unbounded on the convex bodies of $\R^d$ if $F$ is $w_{\min}$, $r$, $w_p$ with $p\le-1$, or $V_k^{1/k}$ with $2\le k\le d$. In particular there is no bound in terms of the volume, and, for $d\ge3$, none in terms of the surface area.
+\end{enumerate}
+\end{proposition}
+
+For $d=2$ the perimeter is $2V_1$, and the bound $|c(K)-c(\partial K)|\le\frac1{12}\Ha^1(\partial K)$ of Theorem~\ref{thm:NRY} holds and is sharp; so the restriction $d\ge3$ for the surface area in (c) is necessary.
+
+\begin{proof}
+(a), (b) Upper bounds: $|c(K)-c(\partial K)|\le D_d\diam K$ by Theorem~\ref{thm:NRY} if $d=2$ and by $(\mathrm H'_d)$ if $d\ge3$. Moreover $\diam K\le2R(K)$, and $w_p(K)\ge\gamma_{d,p}\diam K$, because $w_p$ is monotone under inclusion, positively homogeneous of degree $1$ and rotation invariant, and $K$ contains a segment of length $\diam K$. Lower bounds: take the bodies $K_\eps$ of Proposition~\ref{prop:flat} with a maximizer $\ell$. Then $|c(K_\eps)-c(\partial K_\eps)|\to D_d$ and $R(K_\eps)\to\frac12$. By the bounds $|u_1|\le w_{K_\eps}(u)\le|u_1|+2\delta_\eps$ and dominated convergence (with the majorant $|u_1|^p$ for $-1<p<0$, the constant $(1+2\delta_1)^p$ for $p>0$, and $|\log|u_1||+\log(1+2\delta_1)$ for $p=0$), $w_p(K_\eps)\to\gamma_{d,p}$.
+
+(c) For $0<\eps\le1$ let $C_\eps=\conv\bigl(\{0\}\cup(e_1+\eps B_\perp)\bigr)$, where $B_\perp$ is the unit ball of $e_1^\perp$. Its section at height $t$ is $t\eps B_\perp$, so $\ip{c(C_\eps)}{e_1}=\int_0^1t\cdot t^{d-1}\dd t/\int_0^1t^{d-1}\dd t=\frac d{d+1}$. The lateral surface $\{t(e_1+\eps\xi):0\le t\le1,\ \xi\in\Sp\}$ has the area element $\sqrt{1+\eps^2}\,(t\eps)^{d-2}\dd t\dd\Ha^{d-2}(\xi)$, because $\partial_t=e_1+\eps\xi$ is orthogonal to the tangent space of the sphere $t\eps\Sp$; with $\Ha^{d-2}(\Sp)=(d-1)\kappa_{d-1}$, its area is $\sqrt{1+\eps^2}\,\eps^{d-2}\kappa_{d-1}$ and its first moment is $\frac{d-1}d$ times this. The base $e_1+\eps B_\perp$ has area $\kappa_{d-1}\eps^{d-1}$. Hence
+\[
+\ip{c(\partial C_\eps)}{e_1}=\frac{\frac{d-1}d\sqrt{1+\eps^2}+\eps}{\sqrt{1+\eps^2}+\eps}\to\frac{d-1}d.
+\]
+As in the proof of Theorem~\ref{thm:revolution}, both centroids lie on the axis $\R e_1$, so $|c(C_\eps)-c(\partial C_\eps)|\to\frac d{d+1}-\frac{d-1}d=\frac1{d(d+1)}>0$. On the other hand $w_{\min}(C_\eps)\le2\eps$, $r(C_\eps)\le\eps$, $V_k(C_\eps)\to V_k([0,e_1])=0$ for $k\ge2$ by the continuity of $V_k$ in the Hausdorff metric \cite[Section~4.2]{Sch}, and for $p\le-1$, $w_{C_\eps}(u)\le|u_1|+2\eps$, so by monotone convergence $\int w_{C_\eps}^p\dd\sigma\ge\int(|u_1|+2\eps)^p\dd\sigma\to\infty$, that is, $w_p(C_\eps)\to0$. Finally, the volume is $V_d$, and for $d\ge3$ the surface area is $2V_{d-1}$ with $2\le d-1\le d$.
+\end{proof}
+
+\subsection{Explicit families in $\R^3$}
+For a convex body $K\subset\R^3$ put $q(K)=|c(K)-c(\partial K)|/\wb(K)$. The next proposition lists the limits of $q$ along some natural families of bodies that converge to the segment $[0,e_1]$, so that $\wb\to\gamma_3=\frac12$.
+
+\begin{proposition}[families in $\R^3$]\label{prop:families}
+Let $d=3$ and $0<\eps\le1$.
+\begin{enumerate}
+\item[(a)] For the cones $C_\eps$ of the proof of Proposition~\ref{prop:sizes}(c), $q(C_\eps)\to\frac16$.
+\item[(b)] For $0<\beta<1$ and the double cones $D_\eps=\conv\bigl(\{0,e_1\}\cup(\beta e_1+\eps B_\perp)\bigr)$, $q(D_\eps)\to\frac{|2\beta-1|}6\le\frac16$.
+\item[(c)] If $K$ is centrally symmetric, $q(K)=0$.
+\item[(d)] For the tetrahedra $T_\eps=\conv\{(0,\pm\eps,0),(1,0,0),(1,0,\eps^2)\}$, $q(T_\eps)\to\frac13$. For every tetrahedron $T$ and $u\in S^2$, $|\ip{c(T)-c(\partial T)}u|\le\frac16w_T(u)$; hence $q(T)<\frac13$.
+\item[(e)] For the bodies $K_\eps$ of Proposition~\ref{prop:flat} with $\lambda=\lambda^*$, $q(K_\eps)\to2D_3=0.3670068\ldots$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+All the bodies in (a), (b), (d), (e) lie within Hausdorff distance $O(\eps)$ of $[0,e_1]$ and contain it, so $\wb\to\frac12$ as in the proof of Proposition~\ref{prop:flat}. (a) By the proof of Proposition~\ref{prop:sizes}(c), $|c-c(\partial C_\eps)|\to\frac1{12}$.
+
+(b) $D_\eps$ is a body of revolution about $\R e_1$ with radius profile $r(t)=\eps\min\{t/\beta,(1-t)/(1-\beta)\}$: a point $\alpha_0\cdot0+\alpha_1e_1+\alpha_2b$ with $b\in\beta e_1+\eps B_\perp$, $\alpha_i\ge0$, $\sum\alpha_i=1$, and first coordinate $t=\alpha_1+\alpha_2\beta$ has distance at most $\alpha_2\eps$ from the axis, and $\alpha_2\le\min\{t/\beta,(1-t)/(1-\beta)\}$, with equality attainable. Hence $\ip{c(D_\eps)}{e_1}=\int_0^1tr^2\dd t/\int_0^1r^2\dd t=\frac{2\beta+1}4$. The boundary is the surface of revolution of $r$, with area density $2\pi r(t)\sqrt{1+r'(t)^2}$; as $\eps\to0$, $\sqrt{1+r'^2}\to1$ uniformly, so $\ip{c(\partial D_\eps)}{e_1}\to\int_0^1tr\dd t/\int_0^1r\dd t=\frac{1+\beta}3$. Both centroids lie on the axis, and $\frac{2\beta+1}4-\frac{1+\beta}3=\frac{2\beta-1}{12}$.
+
+(c) The point reflection that preserves $K$ fixes $c(K)$ and $c(\partial K)$ by Lemma~\ref{lem:equiv}, so both are the centre of $K$.
+
+(d) The section of $T_\eps$ at height $t$ is $(1-t)[(0,-\eps),(0,\eps)]+t[(0,0),(0,\eps^2)]=[-\eps(1-t),\eps(1-t)]\times[0,\eps^2t]$ in the coordinates $(y,z)$, so $T_\eps$ is the body $K_\eps$ of Proposition~\ref{prop:flat} with $d=3$ and $\lambda=0$. For $\ell_0=1-t$, $I_j=\frac1{(j+1)(j+2)}$ and $f_3(\ell_0)=\frac12-\frac13=\frac16$, so $q(T_\eps)\to\frac13$. For a tetrahedron $T$ with vertices $v_1,\dots,v_4$ let $F_i$ be the facet opposite $v_i$, $a_i$ its area, $\mu_i=a_i/\sum_ka_k$, and $V=\sum_jv_j$. Then $c(T)=V/4$, $c(F_i)=(V-v_i)/3$ and $c(\partial T)=\sum_i\mu_ic(F_i)=(V-\sum_i\mu_iv_i)/3$. With $t_i=\ip{v_i}u$ and $\bar t=\sum_it_i$,
+\[
+\ip{c(T)-c(\partial T)}u=-\frac{\bar t}{12}+\frac13\sum_i\mu_it_i.
+\]
+The divergence theorem applied to constant vector fields gives $\sum_ia_in_i=0$, where $n_i$ is the outer unit normal of $F_i$; hence $a_i\le\sum_{k\ne i}a_k$ and $\mu_i\le\frac12$. If $t_{(1)}\le\dots\le t_{(4)}$ are the ordered values of the $t_i$, weights $\mu_i\in[0,\frac12]$ with sum $1$ give $\frac{t_{(1)}+t_{(2)}}2\le\sum_i\mu_it_i\le\frac{t_{(3)}+t_{(4)}}2$, hence
+\[
+|\ip{c(T)-c(\partial T)}u|\le\frac{t_{(3)}+t_{(4)}-t_{(1)}-t_{(2)}}{12}\le\frac{t_{(4)}-t_{(1)}}6=\frac{w_T(u)}6.
+\]
+Taking $u$ in the direction of $c(T)-c(\partial T)$ and using \eqref{eq:mwdiam}, $|c(T)-c(\partial T)|\le\frac16\diam T<\frac1{6\gamma_3}\wb(T)=\frac13\wb(T)$.
+
+(e) This is the proof of Theorem~\ref{thm:mw}(i) for $d=3$; $D_3/\gamma_3=2D_3$.
+\end{proof}
+
+Thus thin cones and double cones are far from extremal for the mean width in $\R^3$: the extremal bodies of Theorem~\ref{thm:mw} have two scales, thickness $\eps$ and flatness $\eps^2$, and they are the extremal bodies for the diameter found in \cite[\S4]{MRTY}.
+
+\section{Numerical evidence}\label{sec:numerics}
+The computations below were made with a short single-threaded script (\texttt{code/numerics.py}, which accompanies the source of this paper). They are evidence only; no statement of the paper depends on them. The polytope computations use exact formulas (the vertex formula of Section~\ref{sec:notation} with normal cones computed from facet normals, closed-form arc integrals for \eqref{eq:section}, and the fact that the widths of the sections of a polytope are affine in $t$ between consecutive vertex levels, which makes $T$ and $T^+$ computable exactly), so the discrepancies reported are rounding errors.
+
+\emph{Constants.} Maximizing $f_d(\ell_\lambda)$ over $\lambda$ gives the following values; the value $D_d/\gamma_d$ equals $M_d$ under $(\mathrm H'_d)$.
+\begin{center}
+\begin{tabular}{rcccccccc}
+$d$ & $2$ & $3$ & $4$ & $5$ & $10$ & $20$ & $100$ & $200$\\
+$D_d$ & $0.1666667$ & $0.1835034$ & $0.1893457$ & $0.1923324$ & $0.1974256$ & $0.1996186$ & $0.2012332$ & $0.2014271$\\
+$D_d/\gamma_d$ & $0.2617994$ & $0.3670068$ & $0.4461352$ & $0.5128863$ & $0.7631748$ & $1.1049674$ & $2.5157874$ & $3.5657425$
+\end{tabular}
+\end{center}
+The values for $d=2,3$ agree with Lemma~\ref{lem:D3} and Theorem~\ref{thm:mw}. For the weights $e^{ct}$ on $[0,1]$ the maximum of $I_2/I_1-I_1/I_0$ over $c$ is $0.2016193$, in agreement with $\lim_dD_d=0.2016\ldots$ \cite{MTY}, and $\sqrt{\pi/2}\cdot0.2016193=0.2526923$; the ratio $D_d/(\gamma_d\sqrt d)$ is $0.2516$ for $d=100$ and $0.2521$ for $d=200$.
+
+\emph{Wedges in $\R^3$.} With $30$ significant digits, \eqref{eq:wedge3} and $\ip{c(W_n)}{e_1}=(2n+1)/(6n+2)$ give $s_1-c_1=0.5850020$, $0.6584288$, $0.6658427$, $0.6665843$, $0.6666584$, $0.6666658$ for $n=10,10^2,\dots,10^6$ (the limit is $\frac23$). For the bodies $V_n$ the formulas after the proof of Proposition~\ref{prop:wedgeB} give $s_1-b_1=0.6738765$, $0.7423838$, $0.7492384$, $0.7499238$, $0.7499924$, $0.7499992$ (the limit is $\frac34$). For $n\in\{1,2,3,5,10,30\}$ these closed forms agree to within $10^{-15}$ with the vertex formula, with the right-hand side of \eqref{eq:section} computed from the polytope, and with the centroids computed from a triangulation.
+
+\emph{Random polygons.} For $3000$ random polygons (convex hulls of $3$ to $11$ Gaussian points with coordinate scales $e^{\pm3}$ and random rotations), Corollary~\ref{cor:planar} agrees with the vertex formula to within $8\cdot10^{-12}$, and the smallest values of $\frac{1+T}2-s_1$, $c_1-\frac T2$ and $b_1-\frac T2$ are $0.0006$, $0.0251$ and $0.0049$. The largest values of $s_1-c_1$ and $s_1-b_1$ are $0.296$ and $0.217$.
+
+\emph{Random polytopes in $\R^3$.} For $400$ random polytopes ($5$ to $12$ points, the same distribution), Theorem~\ref{thm:section} agrees with the vertex formula to within $2\cdot10^{-12}$; the smallest values of $\frac{1+T}2-s_1$ and $c_1-\frac{T^+}3$ are $0.046$ and $0.098$, and the largest value of $s_1-c_1$ is $0.214$.
+
+\emph{Problem~\ref{prob:MLB} in $\R^3$.} We generated $1500$ random bodies of two kinds: prismatoids $\conv((P_0\times\{0\})\cup(P_1\times\{1\}))$ of random polygons or segments, and hulls of random points at several levels with at least two points at level $1$. Of these, $763$ have $T=1$, and the smallest value of $b_1$ among them is $0.329$. A local search (Nelder--Mead from $12$ random starts) over the prismatoids of two rectangles, parametrized by the logarithms of the side lengths, two rotation angles and an offset, and restricted to $T=1$, found the minimum $b_1=0.250001$; no value below $\frac14$ occurred.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item[1.] \emph{The Steiner point and the boundary centroid for $d\ge3$.} Determine $B_d$. Theorem~\ref{thm:boundary} gives $\frac34\le B_3\le1$, and $B_3\le0.8501701$ under $(\mathrm H_3)$. The bound of Theorem~\ref{thm:boundary}(iii) is less than $1$ only for $3\le d\le5$, since $\frac56+D_6>1$. The central question is Problem~\ref{prob:MLB}. Even a weaker answer would help: if $\theta\in(0,\frac12]$ and $b_1\ge\theta$ for every normalized body with $T=1$, then the proof of Proposition~\ref{prop:reduction} gives $b_1\ge\theta T$ for every normalized body and $B_d\le1-\theta$. We do not know whether $B_d<1$ for any $d\ge6$, nor whether $B_d<\frac{d-1}d+D_d$ for $3\le d\le5$.
+\item[2.] \emph{The mean width without Theorem~\ref{thm:MRTY}.} For $d\ge3$, unconditionally we only know $D_d/\gamma_d\le M_d\le d/((d+1)\gamma_d)$; for $d=3$, $0.3670\le M_3\le1.5$. A proof of the diameter bound $(\mathrm H'_3)$ independent of \cite{MRTY} would give $M_3=2-\frac23\sqrt6$.
+\item[3.] \emph{Other sizes for the Steiner pairs.} Theorem~\ref{thm:main} implies $|s(K)-c(K)|<\frac{d-1}d\diam K$, by taking $u$ in the direction of $s(K)-c(K)$. This is probably not sharp, since the wedges $W_n$ have diameters tending to infinity. What are the sharp constants for $|s(K)-c(K)|$ and $|s(K)-c(\partial K)|$ relative to the diameter, the mean width or the circumradius?
+\item[4.] \emph{Other pairs.} What is the sharp constant for $|\ip{s(K)-c(\partial K)}u|/w_K(u)$ for bodies of revolution? How far apart can the centroid and the circumcentre of a convex body in $\R^d$, $d\ge3$, be relative to the diameter or the circumradius (the planar case is due to Eggleston \cite{Eg} and Scott \cite{Sc})? The same questions can be asked for the Steiner point and the circumcentre or the incentre.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{99}
+
+\bibitem{CFG}
+H.~T. Croft, K.~J. Falconer and R.~K. Guy, \emph{Unsolved Problems in Geometry}, Problem Books in Mathematics, Springer-Verlag, New York, 1991.
+
+\bibitem{Eg}
+H.~G. Eggleston, \emph{The centroid and circumcentre of a plane convex set}, Compositio Math. \textbf{21} (1969), 125--136.
+
+\bibitem{Ga}
+R.~J. Gardner, \emph{The Brunn--Minkowski inequality}, Bull. Amer. Math. Soc. (N.S.) \textbf{39} (2002), 355--405.
+
+\bibitem{Gr}
+B. Gr\"unbaum, \emph{Measures of symmetry for convex sets}, in: Convexity, Proc. Sympos. Pure Math. \textbf{7}, Amer. Math. Soc., Providence, RI, 1963, 233--270.
+
+\bibitem{KLS}
+R. Kannan, L. Lov\'asz and M. Simonovits, \emph{Isoperimetric problems for convex bodies and a localization lemma}, Discrete Comput. Geom. \textbf{13} (1995), 541--559.
+
+\bibitem{MRTY}
+S. Myroshnychenko, D. Ryabogin, K. Tatarko and V. Yaskin, \emph{The sharp bound on the distance between the centers of mass of a convex body and its boundary}, preprint, arXiv:2611.11635v1, 2026.
+
+\bibitem{MTY}
+S. Myroshnychenko, K. Tatarko and V. Yaskin, \emph{How far apart can the projection of the centroid of a convex body and the centroid of its projection be?}, Math. Ann. \textbf{390} (2024), 1155--1169.
+
+\bibitem{NRY}
+F. Nazarov, D. Ryabogin and V. Yaskin, \emph{On the maximal distance between the centers of mass of a planar convex body and its boundary}, Discrete Comput. Geom. \textbf{73} (2025), 1016--1036; arXiv:2305.15646.
+
+\bibitem{Ra}
+J. Radon, \emph{\"Uber eine Erweiterung des Begriffs der konvexen Funktionen, mit einer Anwendung auf die Theorie der konvexen K\"orper}, S.-B. Akad. Wiss. Wien \textbf{125} (1916), 241--258.
+
+\bibitem{Ro}
+R.~T. Rockafellar, \emph{Convex Analysis}, Princeton University Press, Princeton, NJ, 1970.
+
+\bibitem{Sch}
+R. Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, second expanded edition, Encyclopedia of Mathematics and its Applications \textbf{151}, Cambridge University Press, Cambridge, 2014.
+
+\bibitem{Sch71}
+R. Schneider, \emph{On Steiner points of convex bodies}, Israel J. Math. \textbf{9} (1971), 241--249.
+
+\bibitem{Sc}
+P.~R. Scott, \emph{Centre of gravity and circumcentre of a convex body in the plane}, Quart. J. Math. Oxford Ser. (2) \textbf{40} (1989), 111--117.
+
+\bibitem{Sh66}
+G.~C. Shephard, \emph{The Steiner point of a convex polytope}, Canad. J. Math. \textbf{18} (1966), 1294--1300.
+
+\end{thebibliography}
 
 \end{document}

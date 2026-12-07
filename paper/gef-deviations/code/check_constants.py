@@ -42,14 +42,16 @@ for _ in range(80):
     lo, hi = (mid, hi) if eps(mid) > 1 else (lo, mid)
 check("Lemma 3.4(a), L^2 = 3.17", float(eps(3.17)) < 1, f"eps = {float(eps(3.17)):.6f} < 1; threshold eps_L = 1 at L^2 = {float(hi):.7f}")
 q = math.exp(-3.17 / 2)
-hand = (1 + 2 * (q + q ** 4 + 1e-6)) ** 2 - 1
-check("Lemma 3.4(a), hand bound at L^2 = 3.17", hand < 1 and q <= 0.20496,
-      f"e^(-1.585) = {q:.6f}, (1 + 2(q + q^4 + 1e-6))^2 - 1 = {hand:.6f} < 1")
+tail3 = sum(math.exp(-1.585 * j * j) for j in range(3, 40))
+theta_hand = 1 + 2 * (0.20495 + 0.20495 ** 4 + 1e-6)
+check("Lemma 3.4(a), hand bound at L^2 = 3.17",
+      q <= 0.20495 and tail3 <= 1e-6 and theta_hand <= 1.41344 and 1.41344 ** 2 - 1 < 0.9979,
+      f"e^(-1.585) = {q:.7f}, sum_(j>=3) = {tail3:.2e}, theta <= {theta_hand:.6f}, 1.41344^2 - 1 = {1.41344 ** 2 - 1:.5f}")
 worst = max(float(eps(2 * a) * mexp(a)) for a in np.linspace(4.5, 80, 800))
 check("Lemma 3.4(a), eps_L <= 4.05 e^(-L^2/2) for L >= 3", worst <= 4.05, f"max over a = L^2/2 >= 4.5 of eps e^a = {worst:.5f}")
 a = 4.5
 analytic = 4 * (1 + 2 * math.exp(-3 * a)) + 4 * math.exp(-a) * (1 + 2 * math.exp(-3 * a)) ** 2
-check("Lemma 3.4(a), analytic constant", analytic <= 4.05, f"4(1+2e^(-3a)) + 4e^(-a)(1+2e^(-3a))^2 at a = 4.5: {analytic:.5f}")
+check("Lemma 3.4(a), analytic constant", analytic <= 4.0445, f"4(1+2e^(-3a)) + 4e^(-a)(1+2e^(-3a))^2 at a = 4.5: {analytic:.6f} <= 4.0445")
 e3 = float(eps(9.0))
 check("Lemma 3.4(a), eps_3", e3 <= 0.045, f"eps_3 = {e3:.6f} <= 0.045")
 check("Remark 1.5 / Cor. 3.6", True, f"pi/3.17 = {math.pi / 3.17:.5f}; pi/threshold = {math.pi / float(hi):.5f}")
@@ -59,7 +61,9 @@ check("Cor. 3.7, log((1+e)/(1-e)) <= 2.1 e", 2 / (1 - 0.045) <= 2.1, f"2/(1-0.04
 check("Cor. 3.7, pi^2/24 <= 0.42", math.pi ** 2 / 24 <= 0.42, f"pi^2/24 = {math.pi ** 2 / 24:.5f}")
 v = 4 * math.pi / 9 * (2.6 * 0.045 + 0.42)
 check("Cor. 3.7(a)", v <= 0.75 and 6.75 / math.pi <= 2.2, f"(4pi/9)(2.6*0.045 + 0.42) = {v:.5f} <= 0.75; 6.75/pi = {6.75 / math.pi:.4f} <= 2.2")
-check("Cor. 3.7(b)", 10.4 * 3.36 <= 144 / 4.1, f"10.4*3.36 = {10.4 * 3.36:.3f} <= 144/4.1 = {144 / 4.1:.3f}")
+check("Cor. 3.7(b)", 144 / 4.05 >= 35.5 and 10.4 * 3.36 <= 35.5,
+      f"144/4.05 = {144 / 4.05:.3f} >= 35.5; 10.4*3.36 = {10.4 * 3.36:.3f} <= 35.5")
+check("Cor. 3.7(b) / Remark 3.8", 3.36 * 9 <= 30.24, f"3.36*9 = {3.36 * 9:.2f}")
 check("Cor. 3.7(b), L^2 = 9 near the top of the range", 2 * math.log(144 / 1.68 ** 2) < 9,
       f"2 log(144/1.68^2) = {2 * math.log(144 / 1.68 ** 2):.4f} < 9")
 

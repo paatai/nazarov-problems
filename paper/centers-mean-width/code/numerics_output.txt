@@ -1,0 +1,29 @@
+== 1. constants ==
+d=  2  D_d=0.166666667  (lambda*=0.000500)  gamma_d=0.636619772  D_d/gamma_d=0.2617994  D_d/(gamma_d sqrt d)=0.185120
+d=  3  D_d=0.183503419  (lambda*=0.224745)  gamma_d=0.500000000  D_d/gamma_d=0.3670068  D_d/(gamma_d sqrt d)=0.211891
+d=  4  D_d=0.189345672  (lambda*=0.308965)  gamma_d=0.424413182  D_d/gamma_d=0.4461352  D_d/(gamma_d sqrt d)=0.223068
+d=  5  D_d=0.192332375  (lambda*=0.354775)  gamma_d=0.375000000  D_d/gamma_d=0.5128863  D_d/(gamma_d sqrt d)=0.229370
+d=  6  D_d=0.194148390  (lambda*=0.383132)  gamma_d=0.339530545  D_d/gamma_d=0.5718142  D_d/(gamma_d sqrt d)=0.233442
+d= 10  D_d=0.197425636  (lambda*=0.434659)  gamma_d=0.258689939  D_d/gamma_d=0.7631748  D_d/(gamma_d sqrt d)=0.241337
+d= 20  D_d=0.199618582  (lambda*=0.469010)  gamma_d=0.180655625  D_d/gamma_d=1.1049674  D_d/(gamma_d sqrt d)=0.247078
+d= 50  D_d=0.200840348  (lambda*=0.487987)  gamma_d=0.113403481  D_d/gamma_d=1.7710245  D_d/(gamma_d sqrt d)=0.250461
+d=100  D_d=0.201233238  (lambda*=0.494055)  gamma_d=0.079988173  D_d/gamma_d=2.5157874  D_d/(gamma_d sqrt d)=0.251579
+d=200  D_d=0.201427101  (lambda*=0.497043)  gamma_d=0.056489526  D_d/gamma_d=3.5657425  D_d/(gamma_d sqrt d)=0.252136
+closed forms: 1-sqrt(2/3)=0.183503419  2-2sqrt(2/3)=0.367006838  pi/12=0.261799388  5/3-sqrt(2/3)=0.850170086
+weight e^{ct}: max_c f = 0.201619274 at c=-2.35332;  sqrt(pi/2)*max = 0.2526923
+== 2. wedges in R^3 (closed forms, 30 digits) ==
+n=1e1  s(W)=0.9237116363 c(W)=0.3387096774 s-c=0.58500196 | s(V)=0.9363933614 b(V)=0.2625168691 s-b=0.67387649
+n=1e2  s(W)=0.9923158849 c(W)=0.3338870432 s-c=0.65842884 | s(V)=0.9936338554 b(V)=0.2512500204 s-b=0.74238383
+n=1e3  s(W)=0.9992315325 c(W)=0.3333888704 s-c=0.66584266 | s(V)=0.9993633803 b(V)=0.250125 s-b=0.74923838
+n=1e4  s(W)=0.9999231532 c(W)=0.3333388887 s-c=0.66658426 | s(V)=0.999936338 b(V)=0.2500125 s-b=0.74992384
+n=1e5  s(W)=0.9999923153 c(W)=0.3333338889 s-c=0.66665843 | s(V)=0.9999936338 b(V)=0.25000125 s-b=0.74999238
+n=1e6  s(W)=0.9999992315 c(W)=0.3333333889 s-c=0.66666584 | s(V)=0.9999993634 b(V)=0.250000125 s-b=0.74999924
+closed forms vs polytope code (vertex formula, Theorem 3.1, centroids), n=1..30: max error 8.88e-16
+== 3. random polygons ==
+3000 polygons: max|Cor 3.2 - vertex formula|=8.0e-12  min((1+T)/2-s1)=0.0006  min(c1-T/2)=0.0251  min(b1-T/2)=0.0049  max(s1-c1)=0.2958  max(s1-b1)=0.2169
+== 4. random polytopes in R^3 ==
+400 polytopes: max|Thm 3.1 - vertex formula|=2.0e-12 (sum of normal-cone measures - 1: 9.1e-12)
+   min((1+T)/2-s1)=0.0459  min(c1-T+/3)=0.0983  max(s1-c1)=0.2138  (T ranges over [0.076, 0.998])
+== 5. Problem 6.4 in R^3 (bodies with T = 1) ==
+random bodies with T=1: 763, min b1 = 0.3288 (Problem 6.4 asks b1 >= 1/4)
+local search over prismatoids of two rectangles with T=1: min b1 = 0.250001

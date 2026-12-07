@@ -8,7 +8,7 @@ that start at time n at independent uniform points of Lambda_n = {y : |y|_1 <= n
     s_* = n/vbar.
 Collisions are counted for 1 <= s <= T = K s_*.  Only the difference walk X_s = S_s - S'_s is simulated; the
 initial offset y - y' is integrated out exactly: E[L_T] = sum_s E[mu(-X_s)], mu = law of y - y' (computed by FFT).
-Lemma 5.4 predicts E[L] = O(n^(1-d)/vbar) for the drifted walks; for simple random walks E[L] is of order n^(2-d).
+Lemma 5.3 gives E[L] = O(n^(1-d)/vbar) for the drifted walks; for simple random walks E[L] is O(n^(2-d)) (Remark 5.8).
 
 Run: python3 collisions.py > collisions_out.txt   (single-threaded; about one minute)
 """

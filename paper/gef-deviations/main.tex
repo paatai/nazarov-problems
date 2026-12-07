@@ -1,0 +1,811 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremT}{Theorem T}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\nbar}{\bar n}
+\newcommand{\Fh}{\widehat F}
+\newcommand{\Phih}{\widehat \Phi}
+\newcommand{\Ph}{\widehat P}
+\newcommand{\Th}{\widehat T}
+\newcommand{\gt}{\tilde g}
+\newcommand{\ut}{\tilde u}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cW}{\mathcal W}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Poi}{Poi}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\corr}{corr}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Out}{Out}
+\raggedbottom
+
+\begin{document}
+
+\title[Deviations of smooth linear statistics of GEF zeros]{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60G55, 30B20; Secondary 60F10, 30H20}
+\keywords{Gaussian entire function, random zeros, linear statistics, large deviations, Fock space, sets of interpolation}
+
+\begin{abstract}
+Let $\cZ$ be the zero set of the Gaussian entire function $F(z)=\sum_{n\ge0}\zeta_nz^n/\sqrt{n!}$, let $h\in C^2_0(\C)$ be real and not identically zero, and let $\nbar(r,h)=\sum_{a\in\cZ}h(a/r)-\frac{r^2}{\pi}\int h\,dm$. The standard deviation of $\nbar(r,h)$ is of order $1/r$, and Tsirelson's theorem gives Gaussian asymptotics for $\log\Prob\{\pm r\,\nbar(r,h)>t\}$ when $t\log^2r/r\to0$. Nazarov and Sodin remarked in their 2010 ICM survey that there had been no results about large or huge deviations, that is, for $t$ comparable to or much larger than $r$. Put $A_+=\max(-\Delta h)$ and $A_-=\max\Delta h$. We prove that $\log\Prob\{\pm r\,\nbar(r,h)>t\}\asymp-r^2$ for $t\asymp r$, and that
+\[
+\log\Prob\{\pm r\,\nbar(r,h)>t\}=-(1+o(1))\,\frac{4rt}{A_\pm}\qquad\text{for } r\ll t\ll r^3 .
+\]
+For $t=\kappa r$ the constants $c_\pm(\kappa)\le C_\pm(\kappa)$ in $-\log\Prob\asymp r^2$ satisfy $c_\pm(\kappa)/\kappa\to4/A_\pm$ and $C_\pm(\kappa)/\kappa\to4/A_\pm$ as $\kappa\to\infty$, and $\kappa^2/\log(e/\kappa)\lesssim c_\pm(\kappa)\le C_\pm(\kappa)\lesssim\kappa^2$ for small $\kappa$. For $t=cr^3$ with small $c$ the order is $r^4$, with constants $(4/A_\pm\pm\delta)c$. Consequently, the cumulant generating function $\log\E e^{\theta r^2\nbar(r,h)}$ is $O(r^2)$ for $0<\theta<4/A_+$ and at least of order $r^4$ for $\theta>4/A_+$, and Tsirelson's Gaussian asymptotics fail at $t=Kr$ for large $K$. The upper bounds for the probabilities come from Jensen's inequality over a cell of a lattice of covolume slightly larger than $\pi$, combined with the theorem of Seip and Wallst\'en on sets of interpolation for the Fock space. The lower bounds come from suppressing the first Taylor coefficients of the function recentred at a maximum point of $\mp\Delta h$, and from a Gaussian tilt of these coefficients.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:question}
+Let $\zeta_0,\zeta_1,\dots$ be independent standard complex Gaussian random variables (with density $\pi^{-1}e^{-|w|^2}$ with respect to the Lebesgue measure $m$ on $\C$), and let
+\[
+F(z)=\sum_{n\ge0}\zeta_n\frac{z^n}{\sqrt{n!}}
+\]
+be the Gaussian entire function. Its zero set $\cZ$ is almost surely a discrete subset of $\C$ whose distribution is invariant under the isometries of the plane \cite{HKPV09,NS10}. For a test function $h$ and $r>0$ the linear statistic
+\[
+n(r,h)=\sum_{a\in\cZ}h\Bigl(\frac ar\Bigr)
+\]
+(zeros counted with multiplicity) has mean $\E n(r,h)=\frac{r^2}{\pi}\int_\C h\dd m$ (Lemma~\ref{lem:identity}); we write $\nbar(r,h)=n(r,h)-\E n(r,h)$. For $h\in C^2_0$, that is, for $h$ of class $C^2$ with compact support,
+\begin{equation}\label{eq:variance}
+\Var n(r,h)=\frac{\zeta(3)+o(1)}{16\pi r^2}\,\|\Delta h\|_{L^2}^2,\qquad r\to\infty,
+\end{equation}
+see \cite[(1.1)]{NS10} and \cite{FH99}. So the fluctuations of $n(r,h)$ are of order $1/r$; they are asymptotically Gaussian \cite{ST04}, \cite[\S1]{Ts19}. In \S1.4.4 of their ICM survey \cite{NS10}, Nazarov and Sodin state the following theorem of Tsirelson \cite{Ts08}; detailed proofs are given in \cite{Ts19}.
+
+\begin{theoremT}[Tsirelson; {\cite[Theorem~1.4]{NS10}}]
+Let $h\in C^2_0$. Then
+\[
+\log\Prob\bigl\{r\,\nbar(r,h)>t\sigma\|\Delta h\|_{L^2}\bigr\}=(1+o(1))\log\Bigl(\frac1{\sqrt{2\pi}}\int_t^\infty e^{-x^2/2}\dd x\Bigr)
+\]
+and
+\[
+\log\Prob\bigl\{r\,\nbar(r,h)<-t\sigma\|\Delta h\|_{L^2}\bigr\}=(1+o(1))\log\Bigl(\frac1{\sqrt{2\pi}}\int_t^\infty e^{-x^2/2}\dd x\Bigr),
+\]
+as $r\to\infty$, $t>0$, and $t\frac{\log^2r}{r}\to0$. Here $\sigma^2=\frac{\zeta(3)}{16\pi}$.
+\end{theoremT}
+
+The survey writes $n(r,h)$ in place of $\nbar(r,h)$; as Tsirelson points out in \cite[\S1]{Ts19}, the centred statistic is meant. Right after the theorem, Nazarov and Sodin write \cite[\S1.4.4]{NS10}:
+\begin{quote}
+It is not clear whether the assumption $t\frac{\log^2r}{r}\to0$ can be replaced by a more natural one $\frac tr\to0$. To the best of our knowledge, until now, there have been no results about large or huge deviations for smooth linear statistics of random complex zeroes when $t$ is comparable or much larger than $r$.
+\end{quote}
+
+The event $\{r\,\nbar(r,h)>t\sigma\|\Delta h\|_{L^2}\}$ is the event $\{\nbar(r,h)>\lambda\}$ with $\lambda=t\sigma\|\Delta h\|_{L^2}/r$. So ``$t$ comparable to $r$'' means a deviation of $\nbar(r,h)$ by a fixed amount $\lambda$, that is, by about $r$ standard deviations (a large deviation), and ``$t$ much larger than $r$'' means $\lambda\to\infty$ (a huge deviation). The factor $\sigma\|\Delta h\|_{L^2}$ only rescales $t$, and we state our results for the events $\{\pm r\,\nbar(r,h)>t\}$. Since $|\nbar(r,h)|\le\|h\|_\infty\#(\cZ\cap D(0,R_0r))+\frac{r^2}{\pi}\|h\|_{L^1}$ when $\supp h\subset D(0,R_0)$, deviations with $t\asymp r^3$, i.e.\ $\lambda\asymp r^2$, are macroscopic: they are comparable to the expected number of zeros in the support of $h(\cdot/r)$.
+
+\subsection{Main results}\label{sec:results}
+Throughout, $h\in C^2_0(\C)$ is real-valued, $h\not\equiv0$, and
+\[
+A_+=\max_\C(-\Delta h),\qquad A_-=\max_\C\Delta h,\qquad \|\Delta h\|_\infty=\max(A_+,A_-).
+\]
+Both $A_+$ and $A_-$ are positive (Lemma~\ref{lem:Apos}). Replacing $h$ by $-h$ changes the sign of $\nbar(r,h)$ and interchanges $A_+$ and $A_-$.
+
+\begin{theorem}[Large deviations, $t\asymp r$]\label{thm:large}
+For $\kappa>0$ let
+\[
+c_\pm(\kappa)=\liminf_{r\to\infty}\frac{-\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\}}{r^2},\qquad C_\pm(\kappa)=\limsup_{r\to\infty}\frac{-\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\}}{r^2}.
+\]
+There are constants $c_h>0$ and $C_h<\infty$, depending only on $h$, such that for every $\kappa>0$ and each choice of sign:
+\begin{enumerate}
+\item[(a)] $0<c_\pm(\kappa)\le C_\pm(\kappa)\le\min\bigl\{4\kappa/A_\pm,\ C_h\kappa^2\bigr\}$;
+\item[(b)] $c_\pm(\kappa)\ge c_h\,\kappa^2/\log(e/\kappa)$ if $\kappa\le1$;
+\item[(c)] $\lim_{\kappa\to\infty}c_\pm(\kappa)/\kappa=\lim_{\kappa\to\infty}C_\pm(\kappa)/\kappa=4/A_\pm$.
+\end{enumerate}
+In particular, for $0<\kappa_1\le\kappa_2$ there are $0<a\le b$ and $r_0$, depending on $h,\kappa_1,\kappa_2$, such that $-br^2\le\log\Prob\{r|\nbar(r,h)|>t\}\le-ar^2$ whenever $r\ge r_0$ and $\kappa_1r\le t\le\kappa_2r$.
+\end{theorem}
+
+Explicit values of the constants in (a) and (b) are given in \S\ref{sec:proof-large}.
+
+\begin{theorem}[Huge deviations, $r\ll t\ll r^3$]\label{thm:huge}
+\begin{enumerate}
+\item[(a)] If $t=t(r)>0$ satisfies $t/r\to\infty$ and $t/r^3\to0$ as $r\to\infty$, then
+\[
+\log\Prob\{\pm r\,\nbar(r,h)>t\}=-(1+o(1))\,\frac{4rt}{A_\pm},\qquad\log\Prob\{r\,|\nbar(r,h)|>t\}=-(1+o(1))\,\frac{4rt}{\|\Delta h\|_\infty}.
+\]
+\item[(b)] For every $\delta>0$ there is $c_0=c_0(h,\delta)>0$ such that for every $c\in(0,c_0]$ and all $r\ge r_1(h,\delta,c)$,
+\[
+\Bigl(\frac4{A_\pm}-\delta\Bigr)c\,r^4\le-\log\Prob\{\pm r\,\nbar(r,h)>cr^3\}\le\Bigl(\frac4{A_\pm}+\delta\Bigr)c\,r^4 .
+\]
+\end{enumerate}
+\end{theorem}
+
+In (a), the lower bound $-\log\Prob\{\pm r\,\nbar(r,h)>t\}\ge(1-o(1))\frac{4rt}{A_\pm}$ uses only $t/r\to\infty$.
+
+\begin{theorem}[Exponential moments at speed $r^2$]\label{thm:cgf}
+Let $\Lambda_r(\theta)=\log\E\exp\bigl(\theta r^2\,\nbar(r,h)\bigr)\in[0,+\infty]$ for $\theta\in\R$.
+\begin{enumerate}
+\item[(a)] If $0<\theta<4/A_+$, then $\Lambda_r(\theta)\le C(h,\theta)(1+r)^2$ for all $r>0$.
+\item[(b)] If $\theta>4/A_+$, then $\Lambda_r(\theta)\ge c(h,\theta)\,r^4$ for all sufficiently large $r$, where $c(h,\theta)>0$.
+\end{enumerate}
+For $\theta<0$ the same holds with $|\theta|$ in place of $\theta$ and $4/A_-$ in place of $4/A_+$, since $\Lambda_r(\theta)$ for $h$ equals $\Lambda_r(-\theta)$ for $-h$.
+\end{theorem}
+
+Here $\Lambda_r(\theta)\ge0$ by Jensen's inequality, since $\E\nbar(r,h)=0$.
+
+\begin{corollary}[Tsirelson's asymptotics fail at $t\asymp r$]\label{cor:tsirelson}
+Let $\sigma^2=\zeta(3)/(16\pi)$ and $K>8\sigma\|\Delta h\|_{L^2}/A_+$. Then
+\[
+\limsup_{r\to\infty}\frac{-\log\Prob\{r\,\nbar(r,h)>Kr\,\sigma\|\Delta h\|_{L^2}\}}{r^2}\le\frac{4K\sigma\|\Delta h\|_{L^2}}{A_+}<\frac{K^2}2 ,
+\]
+whereas the right-hand side of the first formula of Theorem~T with $t=Kr$ equals $-(\frac12+o(1))K^2r^2$. So in Theorem~T the condition $t\log^2r/r\to0$ cannot be replaced by $t\le Kr$. The same holds for the lower tail if $K>8\sigma\|\Delta h\|_{L^2}/A_-$.
+\end{corollary}
+
+\begin{remark}[The constant $4/A_\pm$ and the interpolation theorem]\label{rem:constant}
+Two mechanisms produce the same constant. If the first $n_0\approx S/\pi$ Taylor coefficients of $F$, recentred at a point $w$, have modulus at most $e^{-s}$, then $\log|F(z)|-\frac12|z|^2$ is about $-s$ on a disc of area $S$ around $w$; this costs about $2s$ per coefficient, $2sS/\pi$ in total. In the identity $2\pi r^2\nbar(r,h)=\int\Delta h(z/r)\,(\log|F(z)|-\frac12|z|^2+\frac\gamma2)\dd m(z)$ (Lemma~\ref{lem:identity}) such a well gains the most where $-\Delta h(z/r)$ is maximal, and a deviation $\lambda$ of $\nbar$ costs $\frac4{A_+}r^2\lambda=\frac4{A_+}rt$ (Section~\ref{sec:lower}). In the opposite direction (Section~\ref{sec:upper}), Jensen's inequality over a cell of a lattice of covolume $L^2$ reduces $\E e^{\theta r^2\nbar}$ to moments $\E|\zeta|^{-\beta}$ of Gaussian variables at the lattice points, which are finite only for $\beta<2$; this gives the constant $4\pi/(L^2A_+)$. The covolume $L^2$ can be taken arbitrarily close to $\pi$ because lattices of covolume larger than $\pi$ are sets of interpolation for the Fock space, by the theorem of Seip and Seip--Wallst\'en (Theorem~\ref{thm:seip}); its hypotheses are verified in Lemma~\ref{lem:gram}. Covolume $\pi$ corresponds to the density $1/\pi$ of the zeros.
+
+The interpolation theorem is used exactly for the sharp constant $4/A_\pm$ in the lower bounds for $-\log\Prob$: in the lower bound for $c_\pm(\kappa)/\kappa$ in Theorem~\ref{thm:large}(c), in the lower bounds in Theorem~\ref{thm:huge}(a),(b), and in Theorem~\ref{thm:cgf}(a). With only Gershgorin's theorem one may take $L^2=3.17$ (Lemma~\ref{lem:gram}(a)), and then all these statements hold with $4/A_\pm$ replaced by $\frac{4\pi}{3.17A_\pm}=0.991\cdot\frac4{A_\pm}$ in the lower bounds for $-\log\Prob$: one gets $\frac{4\pi}{3.17A_\pm}\le\liminf_{\kappa\to\infty}\frac{c_\pm(\kappa)}\kappa\le\limsup_{\kappa\to\infty}\frac{C_\pm(\kappa)}\kappa\le\frac4{A_\pm}$ in Theorem~\ref{thm:large}(c), $\liminf\frac{-\log\Prob\{\pm r\nbar>t\}}{4rt/A_\pm}\ge\frac\pi{3.17}$ in Theorem~\ref{thm:huge}(a), the lower bound $(\frac{4\pi}{3.17A_\pm}-\delta)cr^4$ in Theorem~\ref{thm:huge}(b), and the range $0<\theta<\frac{4\pi}{3.17A_+}$ in Theorem~\ref{thm:cgf}(a). All other statements of Theorems~\ref{thm:large}--\ref{thm:cgf} and Corollary~\ref{cor:tsirelson} are proved without the interpolation theorem.
+\end{remark}
+
+\subsection{Known results}\label{sec:known}
+\emph{Moderate deviations.} In the notation of Theorem~\ref{thm:cgf}, Tsirelson proves \cite[(1.5), (1.6)]{Ts19}, for real $h\in C^2_0$,
+\[
+\lim\frac{\Lambda_r(\theta)}{r^2\theta^2}=\frac{\sigma^2}2\|\Delta h\|_{L^2}^2\quad(r\to\infty,\ \theta\to0,\ \theta\log^2r\to0),\qquad
+\lim\frac1{c^2}\log\Prob\Bigl\{\nbar(r,h)\ge\frac{c\sigma}{r}\|\Delta h\|_{L^2}\Bigr\}=-\frac12
+\]
+($r\to\infty$, $c\to\infty$, $c\log^2r/r\to0$); this is Theorem~T for $t\to\infty$. Theorem~\ref{thm:cgf} shows that for fixed $\theta>4/A_+$ the growth of $\Lambda_r(\theta)$ is no longer of order $r^2$, and Corollary~\ref{cor:tsirelson} shows that the Gaussian asymptotics do not extend to $t=Kr$ with large $K$. Whether they extend to $r/\log^2r\lesssim t\ll r$, the first question in the quoted passage, is not addressed here (see Remark~\ref{rem:mdp} for an upper bound in that range).
+
+\emph{An Offord-type estimate.} Sodin \cite[Theorem~3]{So00} proved, for Gaussian analytic functions $\sum_j\omega_j\psi_j$ in a domain $G$ (with independent standard complex Gaussian $\omega_j$ and analytic $\psi_j$ such that $\sum_j|\psi_j|^2$ converges locally uniformly in $G$) and every $\phi\in C^\infty_0(G)$, that $\Prob\{|\int\phi\,(dn-\E\,dn)|\ge\lambda\}\le3e^{-2\pi\lambda/\|\Delta\phi\|_{L^1}}$ for all $\lambda>0$, where $n$ is the counting measure of the zeros. For the Gaussian entire function and $\phi=h(\cdot/r)$ with $h\in C^\infty_0$ one has $\|\Delta\phi\|_{L^1}=\|\Delta h\|_{L^1}$ for every $r$, so
+\[
+\Prob\{|\nbar(r,h)|\ge\lambda\}\le3\exp\bigl(-2\pi\lambda/\|\Delta h\|_{L^1}\bigr):
+\]
+an upper bound whose exponent is linear in $\lambda=t/r$ and does not grow with $r$. It was the only unconditional estimate in the range $t\gtrsim r$ that we found.
+
+\emph{Conditional deviation inequalities.} Let $n(r)$ be the number of zeros in $D(0,r)$. Ghosh and Nishry \cite[Theorems~3 and~8]{GN19} proved, for $\varphi\in C^2_0$ and fixed $C'>0$, that conditionally on the hole event $\{n(r)=0\}$, on $\{n(r)\le pr^2\}$ with $p\in[0,1)$, or on $\{n(r)\ge pr^2\}$ with $p>1$,
+\[
+\Prob\Bigl[\Bigl|n(r,\varphi)-r^2\!\int\varphi\dd\mu_p\Bigr|\ge\lambda\Bigr]\le\exp\Bigl(-\frac{C_p}{\|\nabla\varphi\|_{L^2}^2}\lambda^2+C_\varphi r^2\log^2r\Bigr)\qquad(0<\lambda<C'r^2,\ r\text{ large}),
+\]
+with explicit limiting measures $\mu_p$. These bounds are conditional, are non-trivial only for $\lambda\gg r\log r$, and do not cover $p=1$; no lower bounds are given. They also prove \cite[Theorem~6]{GN19} that $\Prob\{n(r)=\lfloor pr^2\rfloor\}=\exp(-Z_pr^4+O(r^2\log^2r))$ for $p\in[0,\infty)\setminus\{1\}$, with explicit $Z_p$. (Theorem numbers of \cite{GN19} refer to the arXiv version.)
+
+\emph{Indicator statistics.} For $n(r)$, whose fluctuations are of order $\sqrt r$, the logarithmic orders of all deviations are known: this is the Jancovici--Lebowitz--Manificat law \cite{NSV08}, \cite[Theorem~1.3]{NS10}, whose case of deviations of order $r^2$, including the bounds $e^{-Cr^4}\le\Prob\{n(r)=0\}\le e^{-cr^4}$, is due to Sodin and Tsirelson \cite{ST05}. Sharp constants are known for the hole probability, $\log\Prob\{n(r)=0\}=-(\frac{e^2}4+o(1))r^4$ \cite{Nis10}, for $\Prob\{n(r)=\lfloor pr^2\rfloor\}$ with $p\ne1$ \cite[Theorem~6]{GN19} (see also the survey \cite{GN18}), and for overcrowding: for fixed $\alpha>2$ and $\gamma>0$, $\log\Prob\{n(r)\ge r^2+\gamma r^\alpha\}=-(\frac\alpha2-1+o(1))\gamma^2r^{2\alpha}\log r$ \cite[Theorem~3]{Kri06} (theorem number of the arXiv version). These results concern a test function that is not smooth and do not transfer to $h\in C^2_0$, whose fluctuations are of order $1/r$.
+
+\emph{What is new.} As far as we can tell, Theorems~\ref{thm:large}--\ref{thm:cgf} and Corollary~\ref{cor:tsirelson} are new: we found no unconditional large or huge deviation result for smooth linear statistics of the zeros of the Gaussian entire function other than Sodin's estimate above. Two qualifications. The order $r^4$ at $t=cr^3$ (Theorem~\ref{thm:huge}(b)) is in the spirit of the known macroscopic results for $n(r)$ \cite{ST05,GN19}, although we found no explicit statement for smooth $h$; the constants $(4/A_\pm\pm\delta)c$ appear to be new. The part of Remark~\ref{rem:mdp} that lies in the range of Theorem~T is weaker than Theorem~T. The tools (Gaussian density bounds, Gershgorin's theorem, Poisson tail bounds, the Kolmogorov--Rozanov theorem, an entropy inequality) are standard, and the interpolation theorem is that of \cite{Se92a,SW92}.
+
+\subsection{Methods and organization}\label{sec:methods}
+By Green's formula, $X_r:=2\pi r^2\nbar(r,h)=\int g_r\,(u+\frac\gamma2)\dd m$, where $g_r=(\Delta h)(\cdot/r)$ and $u(z)=\log|F(z)|-\frac12|z|^2$ (Lemma~\ref{lem:identity}).
+
+\emph{Upper bounds for the probabilities} (Section~\ref{sec:upper}). Writing $\C$ as the union of the translates of a square cell $Q$ of side $L$, we get $X_r=\int_QS(y)\dd m(y)$, where $S(y)$ is the sum of $g_r(u+\frac\gamma2)$ over the lattice $y+L\Z^2$; Jensen's inequality for the probability measure $L^{-2}dm$ on $Q$ gives $\E e^{\theta X_r}\le\sup_y\E e^{\theta L^2S(y)}$ (Lemma~\ref{lem:jensen}). For fixed $y$ the right-hand side is a mixed moment $\E\prod_j|V_j|^{\beta_j}$ of a Gaussian vector $V$ whose covariance matrix is the Gram matrix of normalized reproducing kernels of the Fock space at the lattice points. If the eigenvalues of these matrices are bounded away from $0$ and $\infty$ uniformly, the moment factorizes up to a factor $e^{O(N)}$, where $N\asymp r^2/L^2$ is the number of lattice points in the support of $g_r$, and each factor is finite if and only if $\beta_j>-2$. This gives Theorem~\ref{thm:A} (with explicit constants), Corollaries~\ref{cor:sharp} and~\ref{cor:small}.
+
+\emph{Lower bounds for the probabilities} (Section~\ref{sec:lower}). We recentre $F$ at $rw_0$, where $-\Delta h(w_0)=A_+$. On the event that the first $n_0\approx\eta^2r^2$ Taylor coefficients of the recentred function have modulus at most $e^{-s}$, an event of probability at least $e^{-n_0(2s+\log2)}$, the function $u$ is at most $-s+O(1)$ on average over the disc $D(rw_0,\eta r)$, while the rest of the field is almost unaffected (Proposition~\ref{prop:well}). For small $\lambda$ we multiply the first $n_0$ coefficients by $e^{-a}$ instead and compare the two laws with an entropy inequality (Proposition~\ref{prop:tilt}).
+
+Section~\ref{sec:proofs} proves the main results, Section~\ref{sec:numerics} reports numerical evidence on lattice Gram matrices, and Section~\ref{sec:open} lists open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+We identify $\C$ with $\R^2$; $m$ is the Lebesgue measure, $D(z,\rho)$ the open disc, $D_\rho=D(0,\rho)$, and $\bar D(z,\rho)$ the closed disc. A standard complex Gaussian random variable $\zeta$ has density $\pi^{-1}e^{-|w|^2}$; we write $N_\C(0,v)$ for the law of $\sqrt v\,\zeta$ ($v>0$). A random vector $V\in\C^N$ is centred circular Gaussian with covariance $\Sigma=\E VV^*$ if $(\Re V,\Im V)$ is a centred Gaussian vector and $\E VV^{T}=0$. $\gamma=0.5772\ldots$ is Euler's constant, $\Poi(\mu)$ the Poisson law with mean $\mu$, $\|\cdot\|_p$ the norm of $L^p(\C,m)$. All logarithms are natural.
+
+\subsection{The Gaussian entire function}
+Almost surely the series defining $F$ converges locally uniformly in $\C$, $F\not\equiv0$, and
+\[
+\E F(z)\overline{F(w)}=\sum_{n\ge0}\frac{(z\bar w)^n}{n!}=e^{z\bar w},\qquad\E F(z)F(w)=0 .
+\]
+We put $\Fh(z)=F(z)e^{-|z|^2/2}$, $u(z)=\log|\Fh(z)|$, and
+\[
+K(z,w)=\E\Fh(z)\overline{\Fh(w)}=\exp\Bigl(z\bar w-\frac{|z|^2+|w|^2}2\Bigr),\qquad|K(z,w)|=e^{-|z-w|^2/2}.
+\]
+
+\begin{lemma}\label{lem:gef}
+\begin{enumerate}
+\item[(a)] For distinct $z_1,\dots,z_N\in\C$ the vector $(\Fh(z_j))_{j\le N}$ is centred circular Gaussian with covariance matrix $(K(z_j,z_k))_{j,k}$. In particular $\Fh(z)$ is standard complex Gaussian, $|\Fh(z)|^2$ has the exponential law with mean $1$, $\E|\Fh(z)|^\theta=\Gamma(1+\frac\theta2)$ for $\theta>-2$ and $=+\infty$ for $\theta\le-2$, and $\E u(z)=-\frac\gamma2$.
+\item[(b)] For $z_0\in\C$ the random function $F_{z_0}(z)=F(z+z_0)e^{-z\bar z_0-|z_0|^2/2}$ has the same distribution as $F$, and $|\Fh_{z_0}(z)|=|\Fh(z+z_0)|$ for all $z$, where $\Fh_{z_0}(z)=F_{z_0}(z)e^{-|z|^2/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The vector is a limit of finite linear combinations of the $\zeta_n$, hence centred circular Gaussian, and its covariance is $(K(z_j,z_k))$. Since $K(z,z)=1$, $|\Fh(z)|^2$ is exponential with mean $1$; then $\E|\Fh(z)|^\theta=\int_0^\infty x^{\theta/2}e^{-x}\dd x$ and $2\E u(z)=\int_0^\infty\log x\,e^{-x}\dd x=-\gamma$.
+
+(b) The finite-dimensional distributions of $F_{z_0}$ are centred circular Gaussian, being linear images of those of $F$, and
+\[
+\E F_{z_0}(z)\overline{F_{z_0}(w)}=e^{(z+z_0)(\bar w+\bar z_0)}e^{-z\bar z_0-|z_0|^2/2}e^{-\bar wz_0-|z_0|^2/2}=e^{z\bar w}.
+\]
+So $F_{z_0}$ and $F$ have the same finite-dimensional distributions, hence the same distribution as random entire functions. Finally $|F(z+z_0)|e^{-\Re(z\bar z_0)-|z_0|^2/2-|z|^2/2}=|F(z+z_0)|e^{-|z+z_0|^2/2}$.
+\end{proof}
+
+\subsection{The basic identity}
+Fix $R_0>0$ with $\supp h\subset D(0,R_0)$ and put $G=\|\Delta h\|_\infty$ and
+\[
+g_r(z)=(\Delta h)\Bigl(\frac zr\Bigr),\qquad\text{so that}\quad |g_r|\le G,\quad -A_+\le g_r\le A_-,\quad\supp g_r\subset D(0,R_0r),\quad\int_\C g_r\dd m=0 .
+\]
+(The last identity is Green's formula $\int\Delta h\dd m=0$.)
+
+\begin{lemma}\label{lem:identity}
+For every $r>0$, almost surely
+\begin{equation}\label{eq:identity}
+X_r:=2\pi r^2\Bigl(n(r,h)-\frac{r^2}\pi\int_\C h\dd m\Bigr)=\int_\C g_r(z)\Bigl(u(z)+\frac\gamma2\Bigr)\dd m(z).
+\end{equation}
+Moreover $\E|X_r|<\infty$ and $\E X_r=0$; hence $\E n(r,h)=\frac{r^2}\pi\int h\dd m$ and $X_r=2\pi r^2\,\nbar(r,h)$.
+\end{lemma}
+
+\begin{proof}
+For an entire function $f\not\equiv0$, $\frac1{2\pi}\Delta\log|f|$ is the counting measure of the zeros of $f$ (with multiplicity) in the sense of distributions, so $\sum_{f(a)=0}\phi(a)=\frac1{2\pi}\int\Delta\phi\,\log|f|\dd m$ for $\phi\in C^\infty_0$. This extends to $\phi\in C^2_0$: if $\phi_\eps=\phi*\chi_\eps$ with a standard mollifier $\chi_\eps$, then $\phi_\eps\to\phi$ and $\Delta\phi_\eps\to\Delta\phi$ uniformly, the supports stay in a fixed compact set, which contains finitely many zeros, and $\log|f|\in L^1_{\rm loc}$. Apply this to $f=F$ and $\phi(z)=h(z/r)$, for which $\Delta\phi=r^{-2}g_r$, and write $\log|F(z)|=u(z)+\frac12|z|^2$. Since $\int\Delta\phi\cdot\frac12|z|^2\dd m=\int\phi\,\Delta(\frac12|z|^2)\dd m=2\int\phi\dd m=2r^2\int h\dd m$ and $\int g_r\dd m=0$,
+\[
+n(r,h)=\frac1{2\pi r^2}\int g_r\Bigl(u+\frac\gamma2\Bigr)\dd m+\frac{r^2}\pi\int h\dd m ,
+\]
+which is \eqref{eq:identity}. By Lemma~\ref{lem:gef}(a), $\E|u(z)|$ is a finite constant (the law of $u(z)$ does not depend on $z$), so $\E\int|g_r||u+\frac\gamma2|\dd m<\infty$, and Fubini's theorem gives $\E X_r=\int g_r(\E u+\frac\gamma2)\dd m=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:Apos}
+$A_+>0$ and $A_->0$.
+\end{lemma}
+
+\begin{proof}
+If $A_+\le0$, then $\Delta h\ge0$; since $\Delta h$ is continuous and $\int\Delta h\dd m=0$, $\Delta h\equiv0$, so $h$ is harmonic with compact support, and $h\equiv0$ by the maximum principle, a contradiction. Apply this to $-h$ to get $A_->0$.
+\end{proof}
+
+For $\lambda\in\R$ we write
+\[
+P_\pm(r,\lambda)=\Prob\{\pm\nbar(r,h)>\lambda\}=\Prob\{\pm X_r>2\pi r^2\lambda\},\qquad\text{so that}\qquad\Prob\{\pm r\,\nbar(r,h)>t\}=P_\pm(r,t/r).
+\]
+Both are non-increasing in $\lambda$. Every statement below about $P_+$ and $A_+$ gives the corresponding statement about $P_-$ and $A_-$ when applied to $-h$, which has the same $R_0$ and $G$.
+
+\begin{lemma}\label{lem:phi}
+The function $\phi(x)=\log\Gamma(1+x)+\gamma x$, $x>-1$, is convex, $\phi(0)=\phi'(0)=0$, so $\phi\ge0$; $\phi(x)\to+\infty$ as $x\downarrow-1$; and $\phi(x)\le\zeta(2)x^2$ for $|x|\le\frac12$.
+\end{lemma}
+
+\begin{proof}
+$\phi'(x)=\psi(1+x)+\gamma$ vanishes at $0$ because $\psi(1)=-\gamma$, and $\phi''=\psi'(1+\cdot)>0$. For $|x|<1$, $\phi(x)=\sum_{k\ge2}\frac{(-1)^k\zeta(k)}kx^k$, so for $|x|\le\frac12$ we get $\phi(x)\le\frac{\zeta(2)}2\sum_{k\ge2}|x|^k=\frac{\zeta(2)x^2}{2(1-|x|)}\le\zeta(2)x^2$. Finally $\Gamma(1+x)\to\infty$ as $x\downarrow-1$.
+\end{proof}
+
+\section{Upper bounds for the probabilities}\label{sec:upper}
+
+\subsection{Jensen's inequality over a lattice cell}
+For $L>0$ let $Q=[0,L)^2\subset\R^2=\C$, and identify $k=(k_1,k_2)\in\Z^2$ with $k_1+ik_2$.
+
+\begin{lemma}\label{lem:jensen}
+For $y\in Q$ put
+\[
+S(y)=\sum_{k\in\Z^2}g_r(y+Lk)\Bigl(u(y+Lk)+\frac\gamma2\Bigr),
+\]
+a sum with finitely many non-zero terms. Almost surely $S(y)$ is finite for all but countably many $y\in Q$, $S\in L^1(Q)$, and $X_r=\int_QS\dd m$. For every $\theta\in\R$,
+\begin{equation}\label{eq:jensen}
+\E e^{\theta X_r}\le\frac1{L^2}\int_Q\E e^{\theta L^2S(y)}\dd m(y)\le\sup_{y\in Q}\E e^{\theta L^2S(y)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Almost surely $F\not\equiv0$, so $u\in L^1_{\rm loc}$ and $\cZ$ is countable. For each $a\in\cZ$ and $k\in\Z^2$ there is exactly one $y$ with $y+Lk=a$, so for $y$ outside a countable set no point of $y+L\Z^2$ is a zero of $F$, and then $S(y)$ is finite. Only the finitely many $k$ with $(Q+Lk)\cap D(0,R_0r)\ne\emptyset$ contribute to $S$. Since $\C$ is the disjoint union of the cells $Q+Lk$ and $g_r(u+\frac\gamma2)\in L^1(\C)$,
+\[
+X_r=\sum_k\int_Qg_r(y+Lk)\Bigl(u(y+Lk)+\frac\gamma2\Bigr)\dd m(y)=\int_QS\dd m ,
+\]
+and $S\in L^1(Q)$. Thus $\theta X_r$ is the mean of the integrable function $\theta L^2S$ with respect to the probability measure $L^{-2}m|_Q$, and Jensen's inequality for $\exp$ gives $e^{\theta X_r}\le L^{-2}\int_Qe^{\theta L^2S(y)}\dd m(y)$ almost surely. Taking expectations and using Tonelli's theorem (the map $(y,\omega)\mapsto S(y)$ is jointly measurable since $\Fh$ is continuous) gives \eqref{eq:jensen}.
+\end{proof}
+
+\subsection{Gaussian vectors with well-conditioned covariance}
+
+\begin{lemma}\label{lem:density}
+Let $V=(V_1,\dots,V_N)$ be a centred circular Gaussian vector in $\C^N$ whose covariance matrix $\Sigma$ has unit diagonal and all eigenvalues in $[\nu_-,\nu_+]$, where $\nu_->0$. Then for all real $\beta_1,\dots,\beta_N>-2$,
+\[
+\E\prod_{j=1}^N|V_j|^{\beta_j}\le\Bigl(\frac{\nu_+}{\nu_-}\Bigr)^N\prod_{j=1}^N\nu_+^{\beta_j/2}\,\Gamma\Bigl(1+\frac{\beta_j}2\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+$V$ has the density $\pi^{-N}(\det\Sigma)^{-1}\exp(-v^*\Sigma^{-1}v)$ on $\C^N$. Since $v^*\Sigma^{-1}v\ge|v|^2/\nu_+$, $\det\Sigma\ge\nu_-^N$, and the integrand $\prod_j|v_j|^{\beta_j}$ is non-negative,
+\[
+\E\prod_j|V_j|^{\beta_j}\le\frac1{\nu_-^N}\prod_{j=1}^N\frac1\pi\int_\C|v|^{\beta_j}e^{-|v|^2/\nu_+}\dd m(v)=\frac1{\nu_-^N}\prod_{j=1}^N\nu_+^{1+\beta_j/2}\,\Gamma\Bigl(1+\frac{\beta_j}2\Bigr),
+\]
+where we used $\frac1\pi\int_\C|v|^\beta e^{-|v|^2/c}\dd m(v)=\int_0^\infty(cx)^{\beta/2}e^{-x}c\dd x=c^{1+\beta/2}\Gamma(1+\frac\beta2)$ for $c>0$, $\beta>-2$.
+\end{proof}
+
+\subsection{Gram matrices of lattice points}
+We use the following theorem; we state it in the normalization of \cite{Se92b}.
+
+\begin{theorem}[Seip \cite{Se92a}; Seip and Wallst\'en \cite{SW92}; announced in {\cite[Theorem~1.2]{Se92b}}]\label{thm:seip}
+Let $\alpha>0$, $d\mu_\alpha(z)=\frac\alpha\pi e^{-\alpha|z|^2}dm(z)$, and let $F^2_\alpha$ be the Hilbert space of entire functions $f$ with $\|f\|^2=\int_\C|f|^2\dd\mu_\alpha<\infty$. A discrete set $\Gamma=\{z_j\}\subset\C$ is called a set of interpolation for $F^2_\alpha$ if for every sequence $(a_j)\in\ell^2$ there is $f\in F^2_\alpha$ with $e^{-\alpha|z_j|^2/2}f(z_j)=a_j$ for all $j$. Then $\Gamma$ is a set of interpolation for $F^2_\alpha$ if and only if $\Gamma$ is uniformly discrete, that is, $\inf_{j\ne k}|z_j-z_k|>0$, and $D^+(\Gamma)<\alpha/\pi$.
+\end{theorem}
+
+Here $D^+(\Gamma)=\limsup_{\rho\to\infty}n^+(\rho)/\rho^2$, where $n^+(\rho)$ is the largest number of points of $\Gamma$ in a translate of $\rho I$, and $I$ is a fixed compact set of measure $1$ whose boundary has measure $0$; by Landau \cite{La67}, $D^+(\Gamma)$ does not depend on $I$. We use only the sufficiency part of Theorem~\ref{thm:seip}, which is due to Seip and Wallst\'en \cite[\S1]{Se92b}, with $\alpha=1$ and for square lattices.
+
+\begin{lemma}\label{lem:gram}
+Let $L>0$, $y\in\C$, let $z_1,\dots,z_N$ be distinct points of $y+L\Z^2$, and let $\Sigma=(K(z_j,z_k))_{j,k=1}^N$ be the covariance matrix of $(\Fh(z_j))_j$. Then $\Sigma$ is Hermitian and positive semidefinite, $\Sigma_{jj}=1$ and $|\Sigma_{jk}|=e^{-|z_j-z_k|^2/2}$. Moreover:
+\begin{enumerate}
+\item[(a)] All eigenvalues of $\Sigma$ lie in $[1-\eps_L,1+\eps_L]$, where
+\[
+\eps_L=\sum_{m\in\Z^2\setminus\{0\}}e^{-L^2|m|^2/2}=\vartheta(L^2/2)^2-1,\qquad\vartheta(a)=\sum_{j\in\Z}e^{-aj^2}.
+\]
+The function $L\mapsto\eps_L$ is decreasing; $\eps_L<1$ if $L^2\ge3.17$; $\eps_L\le4.05\,e^{-L^2/2}$ if $L\ge3$; and $\eps_3\le0.045$.
+\item[(b)] If $L^2>\pi$, there is $c_L>0$, depending only on $L$, such that all eigenvalues of $\Sigma$ are at least $c_L$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$\Sigma$ is a covariance matrix, and $|K(z,w)|=e^{-|z-w|^2/2}$.
+
+(a) By Gershgorin's theorem every eigenvalue of $\Sigma$ lies within $\max_j\sum_{k\ne j}|\Sigma_{jk}|$ of $1$. For fixed $j$ the differences $z_k-z_j$, $k\ne j$, are distinct points of $L\Z^2\setminus\{0\}$, so the sum is at most $\eps_L$; and $\eps_L=\vartheta(L^2/2)^2-1$ because $e^{-L^2|m|^2/2}$ factorizes over the two coordinates of $m$. Each term of $\eps_L$ decreases in $L$. For $L^2=3.17$, i.e.\ $a=L^2/2=1.585$, we have $e^{-a}\le0.20495$ and $\sum_{j\ge3}e^{-aj^2}\le10^{-6}$, so $\vartheta(a)\le1+2(0.20495+0.20495^4+10^{-6})\le1.41344$ and $\eps_L\le1.41344^2-1<0.9979$. Now let $a=L^2/2\ge4.5$. Since $j^2-1\ge3+5(j-2)$ for $j\ge2$,
+\[
+\sum_{j\ge1}e^{-aj^2}\le e^{-a}\Bigl(1+\frac{e^{-3a}}{1-e^{-5a}}\Bigr)\le e^{-a}(1+2e^{-3a}),
+\]
+so $\vartheta(a)\le1+x$ with $x=2e^{-a}(1+2e^{-3a})$, and
+\[
+\eps_L\le2x+x^2=e^{-a}\bigl[4(1+2e^{-3a})+4e^{-a}(1+2e^{-3a})^2\bigr]\le4.05\,e^{-a},
+\]
+because the bracket decreases in $a$ and is at most $4.0445$ at $a=4.5$. In particular $\eps_3\le4.05e^{-4.5}\le0.045$. (Numerically, $\eps_L=0.99777$ for $L^2=3.17$, $\eps_3=0.04493$, and $\eps_L=1$ at $L^2=3.16629$; see \S\ref{sec:numerics}.)
+
+(b) Let $\cF=F^2_1$ be the space of Theorem~\ref{thm:seip} with $\alpha=1$; its reproducing kernel is $e^{z\bar w}$. For $w\in\C$ let $k_w(z)=e^{z\bar w-|w|^2/2}$ be the normalized reproducing kernel, so that $\|k_w\|=1$, $\langle f,k_w\rangle=e^{-|w|^2/2}f(w)$, and $\langle k_{w'},k_w\rangle=e^{-|w|^2/2}k_{w'}(w)=K(w,w')$. Hence, for a finite set $\{w_1,\dots,w_M\}$ and $b\in\C^M$,
+\begin{equation}\label{eq:riesz}
+\Bigl\|\sum_{j}b_jk_{w_j}\Bigr\|^2=\sum_{j,l}b_j\bar b_l\,K(w_l,w_j)=b^*\bigl(K(w_l,w_j)\bigr)_{l,j}\,b .
+\end{equation}
+First let $\Gamma=L\Z^2$. It is uniformly discrete, and a translate of the square $[0,\rho)^2$ contains at most $(\rho/L+1)^2$ points of $\Gamma$, so $D^+(\Gamma)\le1/L^2<1/\pi$. By Theorem~\ref{thm:seip}, $\Gamma$ is a set of interpolation for $\cF$. Consider the map $R:\cF\to\ell^2(\Gamma)$, $Rf=(\langle f,k_w\rangle)_{w\in\Gamma}$. It is bounded: by \eqref{eq:riesz} and part (a), which holds for every $L>0$, $\|\sum_{w\in\Gamma'}b_wk_w\|^2\le(1+\eps_L)\|b\|^2$ for every finite $\Gamma'\subset\Gamma$ and $b\in\C^{\Gamma'}$, hence
+\[
+\sum_{w\in\Gamma'}|\langle f,k_w\rangle|^2=\sup_{\|b\|\le1}\Bigl|\Bigl\langle f,\sum_{w\in\Gamma'}b_wk_w\Bigr\rangle\Bigr|^2\le(1+\eps_L)\|f\|^2 .
+\]
+Since $\Gamma$ is a set of interpolation, $R$ is onto, and by the open mapping theorem there is $M<\infty$ such that every $b\in\ell^2(\Gamma)$ equals $Rf$ for some $f$ with $\|f\|\le M\|b\|$. For finitely supported $b$ and such an $f$,
+\[
+\|b\|^2=\sum_w\langle f,k_w\rangle\bar b_w=\Bigl\langle f,\sum_wb_wk_w\Bigr\rangle\le M\|b\|\,\Bigl\|\sum_wb_wk_w\Bigr\|,
+\]
+so $\|\sum_wb_wk_w\|^2\ge M^{-2}\|b\|^2$. By \eqref{eq:riesz}, all eigenvalues of the matrix $(K(w_l,w_j))_{l,j}$ of every finite subset $\{w_1,\dots,w_M\}$ of $L\Z^2$ are at least $c_L:=M^{-2}$.
+
+Now let $z_j=y+z_j'$ with $z_j'\in L\Z^2$. Expanding the exponent gives $K(z+y,w+y)=e^{i\Im(z\bar y)}K(z,w)e^{-i\Im(w\bar y)}$, so $\Sigma=D\Sigma'D^*$ with $\Sigma'=(K(z_j',z_k'))$ and the unitary diagonal matrix $D=\mathrm{diag}(e^{i\Im(z_j'\bar y)})$. Thus $\Sigma$ and $\Sigma'$ have the same eigenvalues.
+\end{proof}
+
+\subsection{The upper bound}
+
+\begin{theorem}[Theorem A]\label{thm:A}
+Let $L>0$ and $0<\nu_-\le\nu_+<\infty$ be such that for every $y\in\C$ and all distinct $z_1,\dots,z_N\in y+L\Z^2$ the eigenvalues of $(K(z_j,z_k))_{j,k}$ lie in $[\nu_-,\nu_+]$. (By Lemma~\ref{lem:gram}, this holds with $\nu_\pm=1\pm\eps_L$ if $L^2\ge3.17$, and with $\nu_-=c_L$, $\nu_+=1+\eps_L$ if $L^2>\pi$. Since the diagonal entries are $1$, necessarily $\nu_-\le1\le\nu_+$.) Let $0<\theta<2/(L^2A_+)$ and
+\[
+B(L,\theta)=\log\frac{\nu_+}{\nu_-}+\frac{\theta L^2G}2\log\nu_++\max\Bigl\{\phi(x):-\frac{\theta L^2A_+}2\le x\le\frac{\theta L^2A_-}2\Bigr\},
+\]
+with $\phi$ as in Lemma~\ref{lem:phi}. Then $0\le B(L,\theta)<\infty$, and for all $r>0$ and $\lambda\in\R$,
+\begin{equation}\label{eq:thmA}
+\log\E e^{\theta X_r}\le N_rB(L,\theta),\qquad\log P_+(r,\lambda)\le-2\pi\theta r^2\lambda+N_rB(L,\theta),\qquad N_r=\frac{\pi(R_0r+2\sqrt2L)^2}{L^2}.
+\end{equation}
+If $0<\theta<2/(L^2A_-)$, the same bounds hold for $\E e^{-\theta X_r}$ and $P_-(r,\lambda)$, with $A_+$ and $A_-$ interchanged in $B(L,\theta)$.
+\end{theorem}
+
+\begin{proof}
+The interval $[-\theta L^2A_+/2,\theta L^2A_-/2]$ is a compact subset of $(-1,\infty)$, on which $\phi$ is finite and continuous; so $B(L,\theta)<\infty$. All three terms of $B$ are non-negative, by $\nu_-\le1\le\nu_+$ and Lemma~\ref{lem:phi}.
+
+Fix $y\in Q$, let $K_y=\{k\in\Z^2:g_r(y+Lk)\ne0\}$, and put $\beta_k=\theta L^2g_r(y+Lk)$ for $k\in K_y$. Then $-2<-\theta L^2A_+\le\beta_k\le\theta L^2A_-$, and
+\[
+e^{\theta L^2S(y)}=\prod_{k\in K_y}|\Fh(y+Lk)|^{\beta_k}e^{\gamma\beta_k/2}.
+\]
+By Lemma~\ref{lem:gef}(a), $(\Fh(y+Lk))_{k\in K_y}$ is centred circular Gaussian with covariance matrix $(K(y+Lk,y+Lk'))_{k,k'\in K_y}$, whose eigenvalues lie in $[\nu_-,\nu_+]$. Lemma~\ref{lem:density} gives
+\[
+\log\E e^{\theta L^2S(y)}\le|K_y|\log\frac{\nu_+}{\nu_-}+\sum_{k\in K_y}\Bigl[\frac{\beta_k}2\log\nu_++\log\Gamma\Bigl(1+\frac{\beta_k}2\Bigr)+\frac{\gamma\beta_k}2\Bigr]\le|K_y|\,B(L,\theta),
+\]
+because $\log\Gamma(1+x)+\gamma x=\phi(x)$, $\frac{\beta_k}2\log\nu_+\le\frac{\theta L^2G}2\log\nu_+$, and $\frac{\beta_k}2\in[-\frac{\theta L^2A_+}2,\frac{\theta L^2A_-}2]$. (If $K_y=\emptyset$, both sides vanish.) The points $y+Lk$, $k\in K_y$, lie in $D(0,R_0r)$, and $|y|<\sqrt2L$; hence the cells $Lk+Q$, $k\in K_y$, are pairwise disjoint subsets of $D(0,R_0r+2\sqrt2L)$ of area $L^2$, and $|K_y|\le N_r$. Since $B\ge0$, Lemma~\ref{lem:jensen} gives $\log\E e^{\theta X_r}\le N_rB(L,\theta)$, and Chernoff's inequality $P_+(r,\lambda)=\Prob\{X_r>2\pi r^2\lambda\}\le e^{-2\pi\theta r^2\lambda}\E e^{\theta X_r}$ gives the second bound. The statement about $P_-$ is the statement about $P_+$ for $-h$.
+\end{proof}
+
+\begin{corollary}[Sharp slope]\label{cor:sharp}
+For every $\delta>0$ there is $\lambda_1=\lambda_1(h,\delta)<\infty$ such that for all $r\ge1$ and $\lambda\ge\lambda_1$,
+\[
+-\log P_\pm(r,\lambda)\ge\Bigl(\frac4{A_\pm}-\delta\Bigr)r^2\lambda .
+\]
+Without Theorem~\ref{thm:seip}, the same holds with $\frac4{A_\pm}$ replaced by $\frac{4\pi}{3.17A_\pm}$ (and with another $\lambda_1$).
+\end{corollary}
+
+\begin{proof}
+We prove the statement for $P_+$; for $P_-$ apply it to $-h$. Choose $\delta'\in(0,1)$ with $\frac4{A_+}\cdot\frac{1-\delta'}{1+\delta'}\ge\frac4{A_+}-\frac\delta2$, and put $L^2=\pi(1+\delta')$ and $\theta=\frac{2(1-\delta')}{L^2A_+}$. Then $\theta<2/(L^2A_+)$ and $2\pi\theta=\frac4{A_+}\cdot\frac{1-\delta'}{1+\delta'}$. By Lemma~\ref{lem:gram}(b), Theorem~\ref{thm:A} applies with $\nu_-=c_L$ and $\nu_+=1+\eps_L$. For $r\ge1$ we have $N_r\le\pi(R_0+2\sqrt2L)^2r^2/L^2$, so \eqref{eq:thmA} gives
+\[
+-\log P_+(r,\lambda)\ge r^2\Bigl(2\pi\theta\lambda-\frac{\pi(R_0+2\sqrt2L)^2}{L^2}B(L,\theta)\Bigr)\ge\Bigl(2\pi\theta-\frac\delta2\Bigr)r^2\lambda\ge\Bigl(\frac4{A_+}-\delta\Bigr)r^2\lambda
+\]
+for $\lambda\ge\lambda_1:=2\pi(R_0+2\sqrt2L)^2B(L,\theta)/(\delta L^2)$. Without Theorem~\ref{thm:seip}, take $L^2=3.17$, $\theta=\frac{2(1-\delta')}{3.17A_+}$ with $\frac{4\pi(1-\delta')}{3.17A_+}\ge\frac{4\pi}{3.17A_+}-\frac\delta2$, and $\nu_\pm=1\pm\eps_L$ (Lemma~\ref{lem:gram}(a)); the same computation applies.
+\end{proof}
+
+\begin{corollary}[Fixed and small deviations]\label{cor:small}
+Let $L\ge3$, $0<\theta\le1/(L^2G)$ and $\nu_\pm=1\pm\eps_L$. Then $B(L,\theta)\le2.6\,\eps_L+0.42\,\theta^2L^4G^2$, and:
+\begin{enumerate}
+\item[(a)] if $\lambda\ge2.2R_0^2G$ and $r\ge6\sqrt2/R_0$, then $-\log P_\pm(r,\lambda)\ge\frac{\pi}{9G}\,r^2\lambda$;
+\item[(b)] if $0<\lambda\le1.68R_0^2G$, $L(\lambda)^2:=\max\{9,\,2\log(144R_0^4G^2/\lambda^2)\}$ and $r\ge2\sqrt2L(\lambda)/R_0$, then
+\[
+-\log P_\pm(r,\lambda)\ge\frac{\pi\lambda^2r^2}{3.36\,R_0^2G^2L(\lambda)^2}.
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Let $\eps=\eps_L$; then $\eps\le\eps_3\le0.045$ by Lemma~\ref{lem:gram}(a), so $\log\frac{1+\eps}{1-\eps}=\log(1+\frac{2\eps}{1-\eps})\le\frac{2\eps}{1-\eps}\le2.1\eps$ and $\frac{\theta L^2G}2\log(1+\eps)\le\frac\eps2$. For $|x|\le\frac{\theta L^2G}2\le\frac12$, Lemma~\ref{lem:phi} gives $\phi(x)\le\zeta(2)x^2\le\frac{\pi^2}{24}\theta^2L^4G^2\le0.42\,\theta^2L^4G^2$. This proves the bound for $B$. Since $\theta\le1/(L^2G)<2/(L^2A_\pm)$, Theorem~\ref{thm:A} applies to both signs, with the same bound for $B$. If $r\ge2\sqrt2L/R_0$, then $N_r\le\pi(2R_0r)^2/L^2$, and \eqref{eq:thmA} gives
+\begin{equation}\label{eq:bracket}
+-\log P_\pm(r,\lambda)\ge r^2\Bigl[2\pi\theta\lambda-\frac{4\pi R_0^2}{L^2}\bigl(2.6\,\eps_L+0.42\,\theta^2L^4G^2\bigr)\Bigr].
+\end{equation}
+(a) Take $L=3$ and $\theta=1/(9G)$. The bracket is at least $\frac{2\pi\lambda}{9G}-\frac{4\pi}9(2.6\cdot0.045+0.42)R_0^2\ge\frac{2\pi\lambda}{9G}-0.75R_0^2\ge\frac{\pi\lambda}{9G}$, since $\frac{\pi\lambda}{9G}\ge\frac{2.2\pi}9R_0^2\ge0.75R_0^2$.
+
+(b) Take $L=L(\lambda)\ge3$ and $\theta=\lambda/(1.68R_0^2L^2G^2)$; then $\theta\le1/(L^2G)$ because $\lambda\le1.68R_0^2G$. The part of the bracket without $\eps_L$ equals $2\pi\theta\lambda-1.68\pi R_0^2L^2G^2\theta^2=\frac{\pi\lambda^2}{1.68R_0^2L^2G^2}$. By the choice of $L$, $e^{-L^2/2}\le\lambda^2/(144R_0^4G^2)$, so $\eps_L\le4.05e^{-L^2/2}\le\lambda^2/(35.5R_0^4G^2)$, and
+\[
+\frac{4\pi R_0^2}{L^2}\cdot2.6\,\eps_L\le\frac{10.4\,\pi\lambda^2}{35.5\,R_0^2G^2L^2}\le\frac{\pi\lambda^2}{3.36\,R_0^2G^2L^2},
+\]
+because $10.4\cdot3.36=34.944\le35.5$. Hence the bracket is at least $\frac{\pi\lambda^2}{1.68R_0^2G^2L^2}-\frac{\pi\lambda^2}{3.36R_0^2G^2L^2}=\frac{\pi\lambda^2}{3.36R_0^2G^2L^2}$.
+\end{proof}
+
+\begin{remark}[The range $1\le t\le r$]\label{rem:mdp}
+There are $c'>0$ and $r_2<\infty$, depending only on $h$, such that
+\[
+\log\Prob\{\pm r\,\nbar(r,h)>t\}\le-\frac{c'\,t^2}{\log(er/t)}\qquad\text{for }r\ge r_2\text{ and }1\le t\le r .
+\]
+Indeed, let $\lambda=t/r$ and $\lambda_*=1.68R_0^2G$. If $t\le\lambda_*r$, then $L(\lambda)^2\le\max\{9,2\log(144R_0^4G^2r^2)\}$ because $t\ge1$; the right-hand side grows like $\log r$, so $r\ge2\sqrt2L(\lambda)/R_0$ for $r\ge r_2(h)$, and Corollary~\ref{cor:small}(b) applies. Moreover $L(\lambda)^2\le9+2\log^+(144R_0^4G^2)+4\log(r/t)\le C_1\log(er/t)$ with $C_1=13+2\log^+(144R_0^4G^2)$, which gives the bound with $c'=\pi/(3.36R_0^2G^2C_1)$. If $\lambda_*r<t\le r$ (possible only if $\lambda_*<1$), then by monotonicity and Corollary~\ref{cor:small}(b) at $\lambda_*$, where $L(\lambda_*)^2=9$ because $2\log(144/1.68^2)<9$, we get $-\log P_\pm(r,t/r)\ge-\log P_\pm(r,\lambda_*)\ge\frac{\pi\lambda_*^2}{30.24R_0^2G^2}r^2\ge\frac{\pi\lambda_*^2}{30.24R_0^2G^2}\cdot\frac{t^2}{\log(er/t)}$. In the range $t\log^2r/r\to0$ of Theorem~T this bound is weaker than Theorem~T; for $r/\log^2r\lesssim t\le r$ it is an upper bound of the Gaussian order $t^2$ up to the factor $\log(er/t)\lesssim\log\log r$.
+\end{remark}
+
+\section{Lower bounds for the probabilities}\label{sec:lower}
+
+\subsection{Setting}\label{sec:setting}
+Fix $w_0\in\C$ with $-\Delta h(w_0)=A_+$. Call $\eta\in(0,1]$ \emph{admissible} if $\Delta h<0$ on $\bar D(w_0,3\eta)$; admissible $\eta$ exist since $\Delta h(w_0)<0$ and $\Delta h$ is continuous. For admissible $\eta$ put
+\[
+A_\eta=\min_{\bar D(w_0,\eta)}(-\Delta h)\in(0,A_+];\qquad A_\eta\to A_+\quad\text{as }\eta\to0 .
+\]
+Fix $r>0$ and an admissible $\eta$, and put $\rho=\eta r$. Let $\Phi=F_{rw_0}$ (Lemma~\ref{lem:gef}(b)), $\Phih(z)=\Phi(z)e^{-|z|^2/2}$, $\ut=\log|\Phih|$, and $\gt(z)=g_r(z+rw_0)=\Delta h(w_0+z/r)$. Substituting $z\mapsto z+rw_0$ in \eqref{eq:identity} and using $|\Phih(z)|=|\Fh(z+rw_0)|$ we get, almost surely,
+\begin{equation}\label{eq:recentred}
+X_r=\int_\C\gt\,\Bigl(\ut+\frac\gamma2\Bigr)\dd m .
+\end{equation}
+Here $\gt\le-A_\eta$ on $D_\rho$, $\gt\le0$ on $D_{3\rho}$, $|\gt|\le G$, and $\gt$ vanishes outside a disc of radius $R_0r$; hence $\|\gt\|_1\le\pi GR_0^2r^2$ and $\|\gt\|_2\le\sqrt\pi\,GR_0r$. Since $\Phi$ has the law of $F$, we may write
+\[
+\Phi=\sum_{n\ge0}\xi_ne_n,\qquad e_n(z)=\frac{z^n}{\sqrt{n!}},
+\]
+with independent standard complex Gaussian $\xi_n$ (the normalized Taylor coefficients of $\Phi$). By \eqref{eq:recentred}, $X_r=\Psi((\xi_n)_{n\ge0})$, where $\Psi$ is a measurable function defined on the set of sequences for which $\sum_n\xi_ne_n$ converges locally uniformly to a function $\not\equiv0$; this set has full measure for every law of $(\xi_n)$ considered below.
+
+\emph{Parameters.} Let $\rho^2\ge8$, $1\le s\le\rho^2/9$ and $n_0=\lceil\rho^2+3\rho\sqrt s\rceil$. Since $3\sqrt s\le\rho$ and $\rho^2\ge8$,
+\begin{equation}\label{eq:n0}
+\rho^2+3\rho\sqrt s\le n_0\le2\rho^2+1\le2.125\rho^2,\qquad2\sqrt{n_0}\le2.92\rho<3\rho .
+\end{equation}
+Split $\Phi=P+T$ with $P=\sum_{n<n_0}\xi_ne_n$ and $T=\sum_{n\ge n_0}\xi_ne_n$, which are independent, and put $\Ph=Pe^{-|z|^2/2}$, $\Th=Te^{-|z|^2/2}$,
+\[
+p_<(z)=\E|\Ph(z)|^2=e^{-|z|^2}\sum_{n<n_0}\frac{|z|^{2n}}{n!}=\Prob\{\Poi(|z|^2)<n_0\},\qquad p_\ge(z)=\E|\Th(z)|^2=1-p_<(z).
+\]
+
+\begin{lemma}[Poisson tails]\label{lem:poisson}
+For $N\sim\Poi(\mu)$ and $x\ge0$, $\Prob\{N\ge\mu+x\}\le\exp(-\frac{x^2}{2(\mu+x/3)})$ and $\Prob\{N\le\mu-x\}\le\exp(-\frac{x^2}{2\mu})$. Consequently:
+\begin{enumerate}
+\item[(P1)] $p_\ge(z)\le e^{-27s/8}\le e^{-2s}$ for $|z|\le\rho$;
+\item[(P2)] $p_<(z)\le e^{-9|z|^2/32}$ for $|z|^2\ge4n_0$, in particular for $|z|\ge3\rho$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The two inequalities follow from Chernoff's bounds $\Prob\{N\ge\mu+x\}\le e^{-\mu\mathsf h(x/\mu)}$ and $\Prob\{N\le\mu-x\}\le e^{-\mu\mathsf h(-x/\mu)}$, where $\mathsf h(v)=(1+v)\log(1+v)-v$, together with $\mathsf h(v)\ge\frac{v^2}{2(1+v/3)}$ for $v\ge0$ and $\mathsf h(v)\ge\frac{v^2}2$ for $-1\le v\le0$ (for $x>\mu$ the second probability vanishes). (P1): $\Poi(\mu)$ is stochastically increasing in $\mu$, so for $|z|\le\rho$, by \eqref{eq:n0}, $p_\ge(z)\le\Prob\{\Poi(\rho^2)\ge\rho^2+x\}$ with $x=3\rho\sqrt s$; and, since $\sqrt s\le\rho/3$, $\frac{x^2}{2(\rho^2+x/3)}=\frac{9\rho^2s}{2(\rho^2+\rho\sqrt s)}\ge\frac{9\rho^2s}{2\cdot\frac43\rho^2}=\frac{27s}8$. (P2): with $\mu=|z|^2\ge4n_0$ and $x=\mu-n_0\ge\frac34\mu$, $p_<(z)\le\Prob\{\Poi(\mu)\le\mu-x\}\le e^{-9\mu/32}$. If $|z|\ge3\rho$, then $|z|^2\ge9\rho^2\ge4\cdot2.125\rho^2\ge4n_0$.
+\end{proof}
+
+\begin{lemma}[The well event]\label{lem:well}
+Let $\cW=\{|\xi_n|\le e^{-s}\text{ for }0\le n<n_0\}$. Then $\Prob(\cW)\ge e^{-n_0(2s+\log2)}$. Conditionally on $\cW$, the function $T$ is independent of $(\xi_n)_{n<n_0}$ and has its unconditional law, and $\E[|\Ph(z)|^2\mid\cW]\le e^{-2s}p_<(z)$. On $\cW$, $|\Ph(z)|^2\le n_0e^{-2s}p_<(z)$ for all $z$.
+\end{lemma}
+
+\begin{proof}
+$\Prob\{|\xi_0|\le e^{-s}\}=1-e^{-e^{-2s}}\ge e^{-2s}-\frac12e^{-4s}\ge\frac12e^{-2s}$, and the first claim follows by independence. Since $\cW\in\sigma(\xi_n:n<n_0)$, the second claim holds. Given $\cW$, the $\xi_n$, $n<n_0$, are independent, rotation invariant and bounded by $e^{-s}$, so $\E[\xi_n\bar\xi_k\mid\cW]=0$ for $n\ne k$ and $\E[|\Ph(z)|^2\mid\cW]=\sum_{n<n_0}\E[|\xi_n|^2\mid\cW]\,|e_n(z)|^2e^{-|z|^2}\le e^{-2s}p_<(z)$. The last claim is the Cauchy--Schwarz inequality $|\Ph(z)|^2\le(\sum_{n<n_0}|\xi_n|^2)\,p_<(z)$.
+\end{proof}
+
+\begin{lemma}[One-point facts]\label{lem:onepoint}
+Let $\zeta$ be standard complex Gaussian and $b\in\C$.
+\begin{enumerate}
+\item[(a)] $\E\log|b+\zeta|=-\frac\gamma2+\frac12\int_0^{|b|^2}\frac{1-e^{-v}}v\dd v\in[-\frac\gamma2,-\frac\gamma2+\frac{|b|^2}2]$.
+\item[(b)] $\Var\log|b+\zeta|\le2$.
+\item[(c)] \emph{(Kolmogorov and Rozanov \cite{KR60})} Let $(U,V)$ be a Gaussian vector in $\R^k\times\R^l$ and let $\varrho_{\max}$ be the supremum of the correlation coefficients of $\langle a,U\rangle$ and $\langle b,V\rangle$ over $a\in\R^k$, $b\in\R^l$ for which both have positive variance. Then $|\Cov(f(U),g(V))|\le\varrho_{\max}\sqrt{\Var f(U)\,\Var g(V)}$ for all Borel functions $f,g$ with $f(U),g(V)\in L^2$. If $U,V$ are complex random variables (viewed in $\R^2$) such that $(U-\E U,V-\E V)$ is centred circular Gaussian with $\E|U-\E U|^2=\alpha>0$, $\E|V-\E V|^2=\beta>0$ and $\E(U-\E U)\overline{(V-\E V)}=c$, then $\varrho_{\max}=|c|/\sqrt{\alpha\beta}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Jensen's formula, $\frac1{2\pi}\int_0^{2\pi}\log|b+\varrho e^{i\vartheta}|\dd\vartheta=\max(\log|b|,\log\varrho)$. Averaging over $\arg\zeta$, which is independent of $|\zeta|^2=:E\sim{\rm Exp}(1)$, and writing $x=|b|^2>0$,
+\[
+\E\log|b+\zeta|=\frac12\E\max(\log x,\log E)=\frac12\Bigl[(1-e^{-x})\log x+\int_x^\infty e^{-v}\log v\dd v\Bigr]=\frac12\bigl[\log x+E_1(x)\bigr],
+\]
+where $E_1(x)=\int_x^\infty e^{-v}v^{-1}\dd v$ (integrate by parts), and $\log x+E_1(x)=-\gamma+\int_0^x\frac{1-e^{-v}}v\dd v$. The integrand lies in $[0,1]$. For $b=0$ the formula is Lemma~\ref{lem:gef}(a).
+
+(b) Let $X=\log|b+\zeta|$; we use $\Var X\le\E(X-c)^2$ for every $c\in\R$. If $|b|\le1$, take $c=0$. The density of $b+\zeta$ is at most $1/\pi$, so $\Prob\{X<-t\}\le e^{-2t}$ for $t\ge0$ and $\E[X^2;X<0]\le\int_0^\infty2te^{-2t}\dd t=\frac12$; on $\{X\ge0\}$ we have $0\le X\le\log(1+|\zeta|)\le|\zeta|$, so $\E[X^2;X\ge0]\le\E|\zeta|^2=1$. If $|b|>1$, take $c=\log|b|$; then $X-c=\log|1+w|$ with $w=\zeta/b$, whose density $\frac{|b|^2}\pi e^{-|b|^2|w|^2}$ is at most $\frac{|b|^2}\pi e^{-|b|^2/4}\le\frac4{\pi e}$ on $\{|w|\ge\frac12\}\supset\{|1+w|<\frac12\}$. Hence $\Prob\{X-c<-t\}\le\frac4ee^{-2t}$ for $t\ge\log2$, and
+\[
+\E[(X-c)^2;X<c]\le(\log2)^2+\int_{\log2}^\infty2t\,\frac4ee^{-2t}\dd t=(\log2)^2+\frac4e\Bigl(\log2+\frac12\Bigr)\frac14\le0.92 ;
+\]
+also $\E[(X-c)^2;X\ge c]\le\E\log^2(1+|w|)\le\E|w|^2\le1$. So $\Var X\le\max(1.5,1.92)\le2$.
+
+(c) The inequality is the theorem of Kolmogorov and Rozanov \cite{KR60} (for scalar $U$, $V$ it is due to Gebelein). For the circular case, write $U'=U-\E U$, $V'=V-\E V$, $c=|c|e^{i\omega}$. The real covariance matrices of $U'$ and $V'$ are $\frac\alpha2I$ and $\frac\beta2I$, and circularity gives $\E U'V'=0$, so $\E(\Re U'\Re V')=\E(\Im U'\Im V')=\frac12\Re c$ and $\E(\Im U'\Re V')=-\E(\Re U'\Im V')=\frac12\Im c$: the real cross-covariance matrix is $\frac{|c|}2$ times the rotation by $\omega$. For unit vectors $a,b\in\R^2$ the correlation of $\langle a,U'\rangle$ and $\langle b,V'\rangle$ is $\frac{|c|}{\sqrt{\alpha\beta}}\langle a,R_\omega b\rangle$, where $R_\omega$ is a rotation, and its supremum is $|c|/\sqrt{\alpha\beta}$.
+\end{proof}
+
+\subsection{The well}
+
+\begin{proposition}[The well]\label{prop:well}
+In the setting of \S\ref{sec:setting}, assume moreover $s\ge1.34$ and $n_0\ge n_*(G)$, where $n_*(G)$ is the least integer $n_*\ge1$ such that $G(1+n)\frac{32\pi}9e^{-9n/8}\le1$ and $4G^2(\frac{64\pi}9)^2e^{-9n/8}\le1$ for all $n\ge n_*$. Then
+\[
+\Prob\Bigl\{X_r\ge A_\eta\pi\rho^2(s-1.33)-7\pi G\rho^2-6\pi GR_0r-12.5\,G-3\Bigr\}\ge\frac14e^{-n_0(2s+\log2)} .
+\]
+\end{proposition}
+
+\begin{proof}
+Split $\C=D_\rho\cup\Ann\cup\Out$ with $\Ann=D(0,2\sqrt{n_0})\setminus D_\rho$ and $\Out=\{|z|\ge2\sqrt{n_0}\}$, and write $X_r=Y_{\rm in}+Y_{\rm ann}+Y_{\rm out}$ accordingly, using \eqref{eq:recentred}. By \eqref{eq:n0}, $m(\Ann)\le\pi(4n_0-\rho^2)\le\pi(7\rho^2+4)$ and $D_\rho\cup\Ann\subset D_{3\rho}$, so $\gt\le0$ on $D_\rho\cup\Ann$. We show that each of three events $E_1,E_2,E_3$ has conditional probability at least $\frac34$ given $\cW$; then $\Prob(\cW\cap E_1\cap E_2\cap E_3)\ge\frac14\Prob(\cW)$, and the claim follows from the bounds on $Y_{\rm in},Y_{\rm ann},Y_{\rm out}$ below and Lemma~\ref{lem:well}.
+
+($E_1$, inner disc.) Let $M_1=\int_{D_\rho}|\gt|\dd m\ge A_\eta\pi\rho^2$ and $\mu_1=M_1^{-1}|\gt|\one_{D_\rho}m$, a probability measure. Given $\cW$, $\Th$ is independent of $\Ph$ and centred, so by Lemma~\ref{lem:well} and (P1),
+\[
+\E\Bigl[\int|\Phih|^2\dd\mu_1\Bigm|\cW\Bigr]=\int\bigl(\E[|\Ph|^2\mid\cW]+p_\ge\bigr)\dd\mu_1\le2e^{-2s}.
+\]
+By Markov's inequality, $E_1=\{\int|\Phih|^2\dd\mu_1\le8e^{-2s}\}$ has conditional probability at least $\frac34$. On $E_1$, Jensen's inequality gives $\int\ut\dd\mu_1=\frac12\int\log|\Phih|^2\dd\mu_1\le\frac12\log(8e^{-2s})=-s+\frac32\log2$, so, as $\gt=-|\gt|$ on $D_\rho$,
+\[
+Y_{\rm in}=-M_1\int\Bigl(\ut+\frac\gamma2\Bigr)\dd\mu_1\ge M_1\Bigl(s-\frac32\log2-\frac\gamma2\Bigr)\ge A_\eta\pi\rho^2(s-1.33),
+\]
+because $\frac32\log2+\frac\gamma2=1.3283\ldots$ and $s\ge1.34$.
+
+($E_2$, annulus.) Let $M_2=\int_{\Ann}|\gt|\dd m\le\pi G(7\rho^2+4)$; if $M_2=0$, then $Y_{\rm ann}=0$ and we put $E_2=\Omega$. Otherwise, as above, $\E[\int_{\Ann}|\gt||\Phih|^2\dd m\mid\cW]\le\int_{\Ann}|\gt|(e^{-2s}p_<+p_\ge)\dd m\le M_2$, so $E_2=\{\int_{\Ann}|\gt||\Phih|^2\dd m\le4M_2\}$ has conditional probability at least $\frac34$, and on $E_2$ Jensen's inequality gives $\int_{\Ann}|\gt|\ut\dd m\le M_2\log2$. Hence
+\[
+Y_{\rm ann}\ge-\Bigl(\log2+\frac\gamma2\Bigr)M_2\ge-0.99\,\pi G(7\rho^2+4)\ge-7\pi G\rho^2-12.5\,G ,
+\]
+since $\log2+\frac\gamma2=0.9818\ldots$ and $0.99\cdot4\pi\le12.5$.
+
+($E_3$, outer region.) Condition on $(\xi_n)_{n<n_0}$ with $(\xi_n)_{n<n_0}\in\cW$. Then $\Phih(z)=\Ph(z)+\Th(z)$, where $\Ph$ is fixed and $\Th$ is a centred circular Gaussian field with $\E|\Th(z)|^2=p_\ge(z)$. On $\Out$, (P2) gives $p_<\le e^{-9n_0/8}\le e^{-9/8}<\frac12$, so $p_\ge>\frac12$.
+
+\emph{Conditional mean.} Write $\ut(z)=\frac12\log p_\ge(z)+\log|b+\zeta|$ with $b=\Ph(z)/\sqrt{p_\ge(z)}$ and $\zeta=\Th(z)/\sqrt{p_\ge(z)}$. By Lemma~\ref{lem:onepoint}(a), $-\log(1-x)\le2x$ for $x\le\frac12$, and Lemma~\ref{lem:well},
+\[
+\Bigl|\E[\ut(z)\mid P]+\frac\gamma2\Bigr|\le\frac12|\log p_\ge(z)|+\frac{|\Ph(z)|^2}{2p_\ge(z)}\le p_<(z)+n_0p_<(z)\qquad(z\in\Out).
+\]
+Hence, by (P2),
+\[
+\bigl|\E[Y_{\rm out}\mid P]\bigr|\le G(1+n_0)\int_{|z|^2\ge4n_0}e^{-9|z|^2/32}\dd m(z)=G(1+n_0)\frac{32\pi}9e^{-9n_0/8}\le1 .
+\]
+\emph{Conditional variance.} Let $\varrho_T(z,w)=\E\Th(z)\overline{\Th(w)}/\sqrt{p_\ge(z)p_\ge(w)}$. By Lemma~\ref{lem:onepoint}(b),(c), $|\Cov(\ut(z),\ut(w)\mid P)|\le2|\varrho_T(z,w)|$. Since $\E\Th(z)\overline{\Th(w)}=K(z,w)-\E\Ph(z)\overline{\Ph(w)}$, $|K(z,w)|=e^{-|z-w|^2/2}$ and $|\E\Ph(z)\overline{\Ph(w)}|\le\sqrt{p_<(z)p_<(w)}$ by the Cauchy--Schwarz inequality, we have $|\varrho_T(z,w)|\le2(e^{-|z-w|^2/2}+\sqrt{p_<(z)p_<(w)})$ on $\Out\times\Out$. Using $\int e^{-|z-w|^2/2}\dd m(w)=2\pi$, $\|\gt\|_1\le\pi GR_0^2r^2$ and (P2),
+\begin{align*}
+V_{\rm out}:=\Var(Y_{\rm out}\mid P)&\le4\Bigl[G\cdot2\pi\|\gt\|_1+G^2\Bigl(\int_{\Out}\sqrt{p_<}\dd m\Bigr)^2\Bigr]\\
+&\le8\pi^2G^2R_0^2r^2+4G^2\Bigl(\frac{64\pi}9\Bigr)^2e^{-9n_0/8}\le8\pi^2G^2R_0^2r^2+1 .
+\end{align*}
+By Chebyshev's inequality, $E_3=\{Y_{\rm out}\ge-1-2\sqrt{V_{\rm out}}\}$ has conditional probability at least $\frac34$ given $(\xi_n)_{n<n_0}$, hence given $\cW$; on $E_3$, $Y_{\rm out}\ge-1-2(2\sqrt2\pi GR_0r+1)\ge-6\pi GR_0r-3$.
+\end{proof}
+
+\begin{corollary}[Fixed deviations]\label{cor:fixed}
+For every $\lambda>0$ and every admissible $\eta$,
+\[
+\limsup_{r\to\infty}\frac{-\log P_+(r,\lambda)}{r^2}\le\frac{4\lambda}{A_\eta}+\eta^2\Bigl(3.4+\frac{14G}{A_\eta}\Bigr);\qquad\text{hence}\qquad\limsup_{r\to\infty}\frac{-\log P_\pm(r,\lambda)}{r^2}\le\frac{4\lambda}{A_\pm}.
+\]
+\end{corollary}
+
+\begin{proof}
+Put $s=1.34+\frac{7G}{A_\eta}+\frac{2\lambda}{A_\eta\eta^2}$, which does not depend on $r$. For large $r$ we have $\rho^2=\eta^2r^2\ge\max(8,9s,n_*(G))$, so that $n_0\ge\rho^2\ge n_*(G)$, and $\frac{6GR_0}{A_\eta\eta^2r}+\frac{12.5G+3}{\pi A_\eta\eta^2r^2}<0.01$; then the threshold in Proposition~\ref{prop:well} exceeds $\pi r^2[A_\eta\eta^2(s-1.34)-7G\eta^2]=2\pi r^2\lambda$. Hence $-\log P_+(r,\lambda)\le n_0(2s+\log2)+\log4$, where $n_0\le\eta^2r^2+3\eta r\sqrt s+1$. Dividing by $r^2$ and letting $r\to\infty$ gives the bound $\eta^2(2s+\log2)=\frac{4\lambda}{A_\eta}+\eta^2(2.68+\log2+\frac{14G}{A_\eta})$, and $2.68+\log2\le3.4$. Letting $\eta\to0$ gives the bound $4\lambda/A_+$ for $P_+$; for $P_-$ apply this to $-h$.
+\end{proof}
+
+\begin{corollary}[Growing deviations]\label{cor:growing}
+For every $\delta>0$ there are $\lambda_0,c_0,r_0>0$, depending only on $h$ and $\delta$, such that
+\[
+-\log P_\pm(r,\lambda)\le\Bigl(\frac4{A_\pm}+\delta\Bigr)r^2\lambda\qquad\text{whenever }r\ge r_0\text{ and }\lambda_0\le\lambda\le c_0r^2 .
+\]
+\end{corollary}
+
+\begin{proof}
+Consider $P_+$. Choose $\eps\in(0,\frac1{10}]$ and an admissible $\eta$ with $\frac4{A_\eta}(1+2\eps)(1+\eps)^2+\eps\le\frac4{A_+}+\delta$, and put
+\[
+s=\frac{2\lambda}{A_\eta\eta^2}+s_1,\qquad s_1=1.35+\frac{7G}{A_\eta},\qquad c_0=\frac{\eps^2A_\eta\eta^4}{36}.
+\]
+Let $r_0$ be so large that for $r\ge r_0$: $\rho^2\ge\max(8,n_*(G),1/\eps)$, $s_1\le\eps^2\rho^2/18$, and $\frac{6GR_0}{A_\eta\eta^2r}+\frac{12.5G+3}{\pi A_\eta\eta^2r^2}<0.01$. If $\lambda\le c_0r^2$, then $\frac{2\lambda}{A_\eta\eta^2}\le\frac{\eps^2\rho^2}{18}$, so $1.34\le s\le\frac{\eps^2\rho^2}9\le\frac{\rho^2}9$ and $3\rho\sqrt s\le\eps\rho^2$. Proposition~\ref{prop:well} applies, its threshold exceeds $\pi r^2[A_\eta\eta^2(s-1.34)-7G\eta^2]>2\pi r^2\lambda$, and $n_0\le\rho^2(1+\eps)+1\le\rho^2(1+2\eps)$. Hence
+\[
+-\log P_+(r,\lambda)\le\rho^2(1+2\eps)(2s+\log2)+\log4 .
+\]
+Let $\lambda_0$ be so large that $\lambda\ge\lambda_0$ implies $s\ge\frac{\log2}{2\eps}$ and $2s_1\le\frac{2\eps\lambda}{A_\eta\eta^2}$, and that $\log4\le\eps r_0^2\lambda_0$. Then $2s+\log2\le(1+\eps)2s\le(1+\eps)^2\frac{4\lambda}{A_\eta\eta^2}$ and $\log4\le\eps r^2\lambda$, so
+\[
+-\log P_+(r,\lambda)\le\Bigl[\frac4{A_\eta}(1+2\eps)(1+\eps)^2+\eps\Bigr]r^2\lambda\le\Bigl(\frac4{A_+}+\delta\Bigr)r^2\lambda .
+\]
+For $P_-$ apply this to $-h$ and take the larger $\lambda_0,r_0$ and the smaller $c_0$.
+\end{proof}
+
+\subsection{The Gaussian tilt}
+For small $\lambda$ the well is wasteful, since it costs at least $\log2$ per suppressed coefficient. Instead we shrink the first $n_0$ coefficients slightly and compare the two laws.
+
+\begin{lemma}[Change of measure]\label{lem:entropy}
+Let $\Q$ and $\Prob$ be probability measures with $\Q\ll\Prob$, and let $E$ be an event with $\Q(E)>0$. Then
+\[
+\log\Prob(E)\ge\log\Q(E)-\frac{H(\Q|\Prob)+e^{-1}}{\Q(E)},\qquad H(\Q|\Prob)=\E_\Q\log\frac{d\Q}{d\Prob}.
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume $H(\Q|\Prob)<\infty$. Let $\ell=\log\frac{d\Q}{d\Prob}$, which is finite $\Q$-almost surely. By Jensen's inequality for the probability measure $\Q(\cdot\mid E)$, $\Prob(E)\ge\E_\Q[e^{-\ell};E]\ge\Q(E)\exp(-\E_\Q[\ell;E]/\Q(E))$. Moreover $\E_\Q[\ell;E]\le H(\Q|\Prob)+\E_\Q[\ell_-]$ and $\E_\Q[\ell_-]=\E_\Prob[\frac{d\Q}{d\Prob}(\log\frac{d\Q}{d\Prob})_-]\le\sup_{0<x<1}x\log\frac1x=e^{-1}$.
+\end{proof}
+
+\begin{proposition}[The tilt]\label{prop:tilt}
+In the setting of \S\ref{sec:setting}, let $0<a\le0.1$ and $s=\log\frac1a$, assume $s\le\rho^2/9$, and let $\Q$ be the law of $(\xi_n)_{n\ge0}$ under which the $\xi_n$ are independent, $\xi_n\sim N_\C(0,e^{-2a})$ for $n<n_0$ and $\xi_n\sim N_\C(0,1)$ for $n\ge n_0$. Then:
+\begin{enumerate}
+\item[(i)] $H(\Q|\Prob)=n_0(e^{-2a}-1+2a)\le2a^2n_0$;
+\item[(ii)] $\E_\Q X_r\ge A_\eta\pi\rho^2a(1-a^2e^{2a})-23\,Ga\,e^{-81\rho^2/32}$;
+\item[(iii)] $\Var_\Q X_r\le\frac{\pi^4e^{2a}}{24}G^2R_0^3r^3\le5\,G^2R_0^3r^3$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Note that $s\ge\log10>1$, so the setting of \S\ref{sec:setting} applies.
+
+(i) $H(N_\C(0,v)\,|\,N_\C(0,1))=v-1-\log v$, and $e^{-x}-1+x\le x^2/2$ for $x\ge0$.
+
+(ii) Under $\Q$, $\Phih(z)\sim N_\C(0,\sigma_\Q^2(z))$ with $\sigma_\Q^2=e^{-2a}p_<+p_\ge=1-(1-e^{-2a})p_<\in[e^{-2a},1]$. By Lemma~\ref{lem:onepoint}(a) with $b=0$, $\E_\Q\ut(z)=\frac12\log\sigma_\Q^2(z)-\frac\gamma2$, and these expectations are bounded, so by Fubini's theorem $\E_\Q X_r=\frac12\int\gt\log\sigma_\Q^2\dd m$. On $D_{3\rho}$ both factors are non-positive. On $D_\rho$, (P1) gives $p_\ge\le e^{-2s}=a^2$, so $\sigma_\Q^2=e^{-2a}+(1-e^{-2a})p_\ge\le e^{-2a}+2a^3$ and $-\log\sigma_\Q^2\ge2a-\log(1+2a^3e^{2a})\ge2a(1-a^2e^{2a})$; together with $\gt\le-A_\eta$ this gives a contribution of at least $A_\eta\pi\rho^2a(1-a^2e^{2a})$. On $\{|z|\ge3\rho\}$, $|\log\sigma_\Q^2|\le2(1-e^{-2a})p_<\le4ap_<$, because $(1-e^{-2a})p_<\le\frac12$, and $\int_{|z|\ge3\rho}p_<\dd m\le\frac{32\pi}9e^{-81\rho^2/32}$ by (P2); this part contributes at least $-\frac12G\cdot4a\cdot\frac{32\pi}9e^{-81\rho^2/32}\ge-23\,Ga\,e^{-81\rho^2/32}$.
+
+(iii) Under $\Q$, $\Phih$ is a centred circular Gaussian field with covariance
+\[
+K_\Q(z,w)=e^{-(|z|^2+|w|^2)/2}\sum_n\sigma_n^2\frac{(z\bar w)^n}{n!},\qquad\sigma_n^2\in\{e^{-2a},1\}.
+\]
+The orthogonality of the monomials $\bar w^n$ in $L^2(e^{-|w|^2}dm)$ gives
+\[
+\int|K_\Q(z,w)|^2\dd m(w)=\pi e^{-|z|^2}\sum_n\sigma_n^4\frac{|z|^{2n}}{n!}\le\pi .
+\]
+For standard complex Gaussian $\zeta$ we have $\Var\log|\zeta|=\frac14\Var\log|\zeta|^2=\frac{\pi^2}{24}$, so Lemma~\ref{lem:onepoint}(c) gives
+\[
+|\Cov_\Q(\ut(z),\ut(w))|\le\frac{\pi^2}{24}\cdot\frac{|K_\Q(z,w)|}{\sigma_\Q(z)\sigma_\Q(w)}\le\frac{\pi^2}{24}e^{2a}|K_\Q(z,w)| .
+\]
+By the Cauchy--Schwarz inequality in $w$, $\int|K_\Q(z,w)||\gt(w)|\dd m(w)\le\sqrt\pi\|\gt\|_2\le\pi GR_0r$. Integrating against $|\gt(z)|$, with $\|\gt\|_1\le\pi GR_0^2r^2$, gives (iii); note that $\pi^4e^{0.2}/24\le4.96$.
+\end{proof}
+
+\begin{corollary}[Small fixed deviations]\label{cor:tilt}
+For every admissible $\eta$ and $0<\lambda\le0.04\,A_\eta\eta^2$,
+\[
+\limsup_{r\to\infty}\frac{-\log P_+(r,\lambda)}{r^2}\le\frac{8.21\,\lambda^2}{A_\eta^2\eta^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $0<\eps\le0.2$. The function $f(a)=a(1-a^2e^{2a})$ increases on $[0,0.1]$ (its derivative is at least $1-0.032e^{0.2}>0.96$) from $0$ to $f(0.1)=0.09877\ldots>0.096\ge\frac{2\lambda(1+\eps)}{A_\eta\eta^2}$, so there is $a\in(0,0.1]$ with $A_\eta\eta^2f(a)=2\lambda(1+\eps)$. Since $f(a)\ge a(1-0.01e^{0.2})\ge0.9877\,a$, we have $a\le\frac{2\lambda(1+\eps)}{0.9877A_\eta\eta^2}$. For large $r$, $\rho^2\ge\max(8,9\log\frac1a)$, and Proposition~\ref{prop:tilt} gives $\E_\Q X_r\ge2\pi r^2\lambda(1+\eps)-23Ga$; by Chebyshev's inequality,
+\[
+\Q\{X_r\le2\pi r^2\lambda\}\le\frac{5G^2R_0^3r^3}{(2\pi r^2\lambda\eps-23Ga)^2}\to0\qquad(r\to\infty).
+\]
+The measure $\Q$ is equivalent to the law of $(\xi_n)$, and $X_r=\Psi((\xi_n))$. Lemma~\ref{lem:entropy} with $E=\{X_r>2\pi r^2\lambda\}$ and Proposition~\ref{prop:tilt}(i) give
+\[
+\limsup_{r\to\infty}\frac{-\log P_+(r,\lambda)}{r^2}\le\lim_{r\to\infty}\frac{2a^2n_0}{r^2}=2a^2\eta^2\le\frac{8(1+\eps)^2}{0.9877^2}\cdot\frac{\lambda^2}{A_\eta^2\eta^2},
+\]
+since $n_0/r^2\to\eta^2$. Let $\eps\to0$ and note $8/0.9877^2\le8.21$.
+\end{proof}
+
+\section{Proofs of the main results}\label{sec:proofs}
+Recall that $\Prob\{\pm r\,\nbar(r,h)>t\}=P_\pm(r,t/r)$ and $\Prob\{r|\nbar(r,h)|>t\}=P_+(r,t/r)+P_-(r,t/r)$, that $P_\pm(r,\lambda)$ is non-increasing in $\lambda$, and that statements for $P_-$ follow from those for $P_+$ applied to $-h$. For each sign fix an admissible $\eta_\pm$ in the sense of \S\ref{sec:setting} for $\pm h$, and let $A_{\pm,\eta_\pm}$ be the corresponding constant $A_\eta$ for $\pm h$.
+
+\subsection{Proof of Theorem~\ref{thm:large}}\label{sec:proof-large}
+Here $t=\kappa r$, that is, $\lambda=\kappa$ is fixed. Since $P_\pm(r,\kappa)$ is non-increasing in $\kappa$, $c_\pm(\kappa)$ and $C_\pm(\kappa)$ are non-decreasing in $\kappa$. Let $\lambda_*=1.68R_0^2G$ and $C_1=13+2\log^+(144R_0^4G^2)$. We show that the theorem holds with
+\[
+c_h=\min\Bigl\{\frac{\pi}{3.36R_0^2G^2C_1},\ \frac{\pi\lambda_*^2}{30.24R_0^2G^2}\Bigr\},\qquad
+C_h=\max_\pm\max\Bigl\{\frac{8.21}{A_{\pm,\eta_\pm}^2\eta_\pm^2},\ \frac4{A_\pm\kappa_{h,\pm}}\Bigr\},\quad\kappa_{h,\pm}=0.04A_{\pm,\eta_\pm}\eta_\pm^2 .
+\]
+
+\emph{Upper bounds for $C_\pm$.} Corollary~\ref{cor:fixed} gives $C_\pm(\kappa)\le4\kappa/A_\pm$ for every $\kappa>0$. Corollary~\ref{cor:tilt}, applied to $\pm h$, gives $C_\pm(\kappa)\le\frac{8.21\kappa^2}{A_{\pm,\eta_\pm}^2\eta_\pm^2}\le C_h\kappa^2$ for $\kappa\le\kappa_{h,\pm}$, and for $\kappa>\kappa_{h,\pm}$ we have $C_\pm(\kappa)\le\frac{4\kappa}{A_\pm}\le\frac4{A_\pm\kappa_{h,\pm}}\kappa^2\le C_h\kappa^2$. This proves the upper bound in (a).
+
+\emph{Lower bounds for $c_\pm$.} If $\kappa\le\lambda_*$, Corollary~\ref{cor:small}(b) with $\lambda=\kappa$ applies for all large $r$ and gives
+\begin{equation}\label{eq:cpm}
+c_\pm(\kappa)\ge\frac{\pi\kappa^2}{3.36R_0^2G^2L(\kappa)^2},\qquad L(\kappa)^2=\max\Bigl\{9,2\log\frac{144R_0^4G^2}{\kappa^2}\Bigr\}.
+\end{equation}
+If $\kappa\ge2.2R_0^2G$, Corollary~\ref{cor:small}(a) gives $c_\pm(\kappa)\ge\frac{\pi\kappa}{9G}$. If $\lambda_*<\kappa<2.2R_0^2G$, then $c_\pm(\kappa)\ge c_\pm(\lambda_*)>0$ by monotonicity. So $c_\pm(\kappa)>0$ for all $\kappa>0$, which completes the proof of (a).
+
+For (b) let $\kappa\le1$. If $\kappa\le\lambda_*$, then $L(\kappa)^2\le9+2\log^+(144R_0^4G^2)+4\log\frac1\kappa\le C_1\log\frac e\kappa$, because $\log\frac e\kappa\ge1$; so \eqref{eq:cpm} gives $c_\pm(\kappa)\ge c_h\kappa^2/\log(e/\kappa)$. If $\lambda_*<\kappa\le1$, then $L(\lambda_*)^2=9$ because $2\log(144/1.68^2)<9$, and \eqref{eq:cpm} at $\lambda_*$ and monotonicity give $c_\pm(\kappa)\ge c_\pm(\lambda_*)\ge\frac{\pi\lambda_*^2}{30.24R_0^2G^2}\ge c_h\ge c_h\kappa^2/\log(e/\kappa)$.
+
+(c) For $\delta>0$, Corollary~\ref{cor:sharp} gives $c_\pm(\kappa)\ge(\frac4{A_\pm}-\delta)\kappa$ for $\kappa\ge\lambda_1(h,\delta)$. Together with $C_\pm(\kappa)\le4\kappa/A_\pm$ this proves (c).
+
+Finally, let $0<\kappa_1\le\kappa_2$ and $\kappa_1r\le t\le\kappa_2r$. By the definitions of $c_\pm$ and $C_\pm$, for large $r$,
+\[
+\Prob\{r|\nbar|>t\}\le P_+(r,\kappa_1)+P_-(r,\kappa_1)\le2\exp\Bigl(-\frac12\min_\pm c_\pm(\kappa_1)\,r^2\Bigr),\qquad\Prob\{r|\nbar|>t\}\ge P_+(r,\kappa_2)\ge e^{-2C_+(\kappa_2)r^2};
+\]
+this gives the last assertion with $a=\frac14\min_\pm c_\pm(\kappa_1)$ and $b=2C_+(\kappa_2)$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:huge}}
+(a) Let $\lambda=t/r$, so that $\lambda\to\infty$, $\lambda/r^2\to0$ and $r^2\lambda=rt$. Given $\delta>0$, Corollary~\ref{cor:sharp} gives $-\log P_\pm(r,\lambda)\ge(\frac4{A_\pm}-\delta)rt$ once $\lambda\ge\lambda_1(h,\delta)$ (and $r\ge1$), and Corollary~\ref{cor:growing} gives $-\log P_\pm(r,\lambda)\le(\frac4{A_\pm}+\delta)rt$ once $r\ge r_0$ and $\lambda_0\le\lambda\le c_0r^2$. This proves the one-sided statements. For the two-sided one, $\max_\pm P_\pm\le P_++P_-\le2\max_\pm P_\pm$, $\log2=o(rt)$, and $\max(A_+,A_-)=\|\Delta h\|_\infty$.
+
+(b) Let $\delta>0$, let $c_0=c_0(h,\delta)$ be as in Corollary~\ref{cor:growing}, and let $0<c\le c_0$. With $\lambda=cr^2$, Corollary~\ref{cor:sharp} gives the lower bound once $cr^2\ge\lambda_1(h,\delta)$, and Corollary~\ref{cor:growing} gives the upper bound once $r\ge r_0$ and $cr^2\ge\lambda_0$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:cgf}}
+Note that $\theta r^2\nbar(r,h)=\frac\theta{2\pi}X_r$.
+
+(a) Let $0<\theta<4/A_+$. Choose $L$ with $\pi<L^2<\frac{4\pi}{\theta A_+}$; then $\frac\theta{2\pi}<\frac2{L^2A_+}$. By Lemma~\ref{lem:gram}(b), Theorem~\ref{thm:A} applies with $\nu_-=c_L$ and $\nu_+=1+\eps_L$, and gives $\Lambda_r(\theta)\le N_rB(L,\frac\theta{2\pi})$ with $N_r=\pi(R_0r+2\sqrt2L)^2/L^2\le C(h,\theta)(1+r)^2$.
+
+(b) Let $\theta>4/A_+$, put $\delta=\frac12(\theta-\frac4{A_+})$, and let $\lambda_0,c_0,r_0$ be as in Corollary~\ref{cor:growing}. For $r\ge r_0$ with $c_0r^2\ge\lambda_0$,
+\[
+\Lambda_r(\theta)\ge\log\E\bigl[e^{\theta r^2\nbar(r,h)};\,\nbar(r,h)>c_0r^2\bigr]\ge\theta c_0r^4+\log P_+(r,c_0r^2)\ge\Bigl(\theta-\frac4{A_+}-\delta\Bigr)c_0r^4=\delta c_0r^4 .
+\]
+The statement for $\theta<0$ follows by applying (a) and (b) to $-h$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:tsirelson}}
+Let $\lambda=K\sigma\|\Delta h\|_{L^2}$. Then $\{r\,\nbar(r,h)>Kr\sigma\|\Delta h\|_{L^2}\}=\{\nbar(r,h)>\lambda\}$, and Corollary~\ref{cor:fixed} gives the bound $4\lambda/A_+$ for the $\limsup$; it is smaller than $K^2/2$ exactly when $K>8\sigma\|\Delta h\|_{L^2}/A_+$. On the other hand, $\log\bigl(\frac1{\sqrt{2\pi}}\int_{Kr}^\infty e^{-x^2/2}\dd x\bigr)=-(\frac12+o(1))K^2r^2$ by the standard Gaussian tail bounds. If the first formula of Theorem~T held along $t=Kr$, the $\limsup$ would therefore be at least $K^2/2$. For the lower tail apply this to $-h$. \qed
+
+\subsection{\texorpdfstring{Deviations with $t\gg r^3$}{Deviations with t much larger than r cubed}}
+Corollary~\ref{cor:sharp} gives $-\log P_\pm(r,\lambda)\ge(\frac4{A_\pm}-\delta)r^2\lambda$ for all $\lambda\ge\lambda_1$, including $\lambda\gg r^2$, that is, $t\gg r^3$. The following remark shows that this is not sharp there. It relies on a theorem of Krishnapur, which we have not re-proved.
+
+\begin{remark}[Relies on {\cite[Theorem~3]{Kri06}}]\label{rem:krishnapur}
+Let $n(\rho)=\#(\cZ\cap D(0,\rho))$. Krishnapur proved \cite[Theorem~3]{Kri06} that for fixed $\alpha>2$ and $\gamma>0$, $\Prob\{n(\rho)\ge\rho^2+\gamma\rho^\alpha\}=\exp(-(\frac\alpha2-1)\gamma^2\rho^{2\alpha}\log\rho\,(1+o(1)))$ as $\rho\to\infty$. Since $|n(r,h)|\le\|h\|_\infty\,n(R_0r)$ and $|\E n(r,h)|\le\frac{r^2}\pi\|h\|_{L^1}$, the event $\{\pm\nbar(r,h)>\lambda\}$ implies $n(R_0r)>(\lambda-\frac{r^2}\pi\|h\|_{L^1})/\|h\|_\infty$. Let $\beta>2$, $\lambda=r^\beta$ and $2<\alpha<\beta$. For large $r$ the right-hand side exceeds $(R_0r)^2+(R_0r)^\alpha$, and Krishnapur's theorem with $\gamma=1$ and $\rho=R_0r$ gives $-\log P_\pm(r,r^\beta)\ge r^{2\beta'}$ for every $\beta'<\alpha$ and large $r$. As $\alpha<\beta$ is arbitrary, $-\log P_\pm(r,\lambda)\ge\lambda^{2-o(1)}$ for $\lambda=r^\beta$, which is much larger than $r^2\lambda=r^{2+\beta}$ because $2\beta>2+\beta$. So the linear law of Theorem~\ref{thm:huge}(a) fails for $t=r^{1+\beta}$, $\beta>2$. We do not have matching lower bounds for the probabilities in this regime. Also, if $h\ge0$, then $n(r,h)\ge0$ and $P_-(r,\lambda)=0$ for $\lambda\ge\frac{r^2}\pi\int h\dd m$.
+\end{remark}
+
+\section{Numerical evidence}\label{sec:numerics}
+The following computations illustrate Lemma~\ref{lem:gram}; no proof depends on them. Two scripts accompany the paper. The first, \texttt{gram\_eigs.py}, computes in double precision the smallest eigenvalue of the Gram matrix $\Sigma_n=(K(z_j,z_k))$ of the $n\times n$ section $\{L(j+ik):0\le j,k<n\}$ of $L\Z^2$. The second, \texttt{check\_constants.py}, verifies with $30$-digit arithmetic the numerical constants used in the proofs. Table~\ref{tab:gram} lists the results of the first script together with the Gershgorin bound $1-\eps_L$ of Lemma~\ref{lem:gram}(a).
+
+\begin{table}[ht]
+\caption{Smallest eigenvalue of the Gram matrix of the $n\times n$ section of $L\Z^2$.}\label{tab:gram}
+\begin{tabular}{rrrrrrrr}
+$L^2$ & $1-\eps_L$ & $n=6$ & $n=12$ & $n=18$ & $n=24$ & $n=30$ & $n=40$\\ \hline
+$3.00000$ & $-0.10604$ & $5.4\cdot10^{-2}$ & $9.1\cdot10^{-4}$ & $7.1\cdot10^{-7}$ & $2.0\cdot10^{-11}$ & $<10^{-14}$ & $<10^{-14}$\\
+$3.10000$ & $-0.04077$ & $9.4\cdot10^{-2}$ & $1.5\cdot10^{-2}$ & $2.2\cdot10^{-3}$ & $1.6\cdot10^{-4}$ & $4.2\cdot10^{-6}$ & $1.1\cdot10^{-9}$\\
+$\pi$ & $-0.01497$ & $1.1\cdot10^{-1}$ & $3.4\cdot10^{-2}$ & $1.6\cdot10^{-2}$ & $9.2\cdot10^{-3}$ & $6.0\cdot10^{-3}$ & $3.4\cdot10^{-3}$\\
+$3.17000$ & $0.00223$ & $1.3\cdot10^{-1}$ & $5.2\cdot10^{-2}$ & $3.7\cdot10^{-2}$ & $3.3\cdot10^{-2}$ & $3.3\cdot10^{-2}$ & $3.2\cdot10^{-2}$\\
+$3.30000$ & $0.07673$ & $2.1\cdot10^{-1}$ & $1.7\cdot10^{-1}$ & $1.7\cdot10^{-1}$ & $1.7\cdot10^{-1}$ & $1.7\cdot10^{-1}$ & $1.7\cdot10^{-1}$\\
+$4.00000$ & $0.38369$ & $6.1\cdot10^{-1}$ & $6.1\cdot10^{-1}$ & $6.1\cdot10^{-1}$ & $6.1\cdot10^{-1}$ & $6.1\cdot10^{-1}$ & $6.1\cdot10^{-1}$\\
+$9.00000$ & $0.95507$ & $9.6\cdot10^{-1}$ & $9.6\cdot10^{-1}$ & $9.6\cdot10^{-1}$ & $9.6\cdot10^{-1}$ & $9.6\cdot10^{-1}$ & $9.6\cdot10^{-1}$\\
+\end{tabular}
+\end{table}
+
+For $L^2<\pi$ the smallest eigenvalue tends to $0$ rapidly as $n$ grows (for $L^2=3$ it is below the resolution of double precision for $n\ge30$). At $L^2=\pi$ it decreases slowly; between $n=30$ and $n=40$ it behaves like $n^{-1.94}$. For $L^2\ge3.17$ it stabilizes at a positive value, which near $L^2=\pi$ is much larger than the Gershgorin bound: at $L^2=3.17$ the limit is about $0.032$, whereas $1-\eps_L=0.0022$. This is consistent with Theorem~\ref{thm:seip}, by which lattices of covolume $L^2$ are sets of interpolation exactly when $L^2>\pi$, and it shows that Gershgorin's theorem alone cannot reach covolumes below $3.1663$. The computation also confirms the invariance of the spectrum under translations of the lattice (Lemma~\ref{lem:gram}(b)) to $14$ digits for the shift $y=0.37+1.21i$, with $L^2=3.3$ and $n=12$.
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}[The rate function at speed $r^2$]
+Do the limits $\lim_{r\to\infty}r^{-2}\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\}$ exist for fixed $\kappa>0$, and what are they? Theorem~\ref{thm:large} identifies only their order and their behaviour as $\kappa\to\infty$. Since the cost of a deep well is linear in its depth (Proposition~\ref{prop:well}) while small perturbations have a Gaussian cost (Proposition~\ref{prop:tilt}), one expects a variational formula interpolating between the two regimes.
+\end{problem}
+
+\begin{problem}[Small $\kappa$]
+Is $c_\pm(\kappa)\sim C_\pm(\kappa)\sim\frac{\kappa^2}{2\sigma^2\|\Delta h\|_{L^2}^2}=\frac{8\pi\kappa^2}{\zeta(3)\|\Delta h\|_{L^2}^2}$ as $\kappa\to0$, as the extrapolation of Theorem~T to $t=\kappa r$ suggests? Our bounds $c_h\kappa^2/\log(e/\kappa)\le c_\pm(\kappa)\le C_\pm(\kappa)\le C_h\kappa^2$ differ by the factor $\log(e/\kappa)$, which comes from Jensen's inequality over a cell of side $L\approx\sqrt{2\log(1/\kappa)}$ in Corollary~\ref{cor:small}(b).
+\end{problem}
+
+\begin{problem}[Macroscopic and larger deviations]
+Find the order and the constant of $\log\Prob\{\pm r\,\nbar(r,h)>cr^3\}$ for large $c$, and of $\log\Prob\{\pm r\,\nbar(r,h)>t\}$ for $t\gg r^3$. For $t=cr^3$ with large $c$ we only know that the order is at least $r^4$ (Corollary~\ref{cor:sharp}); for $t\gg r^3$, Remark~\ref{rem:krishnapur} gives an upper bound for the probabilities, but we have no lower bounds.
+\end{problem}
+
+\begin{problem}[The intermediate range]
+Do the Gaussian asymptotics of Theorem~T hold for $r/\log^2r\lesssim t\ll r$? This is the first question in the quoted passage of \cite{NS10}. Remark~\ref{rem:mdp} gives an upper bound of the correct order $t^2$ up to the factor $\log(er/t)$.
+\end{problem}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{HKPV09}
+
+\bibitem[FH99]{FH99}
+P.~J. Forrester and G. Honner, \emph{Exact statistical properties of the zeros of complex random polynomials}, J. Phys. A \textbf{32} (1999), no.~16, 2961--2981.
+
+\bibitem[GN18]{GN18}
+S. Ghosh and A. Nishry, \emph{Point processes, hole events, and large deviations: random complex zeros and Coulomb gases}, Constr. Approx. \textbf{48} (2018), 101--136; arXiv:1810.03268.
+
+\bibitem[GN19]{GN19}
+S. Ghosh and A. Nishry, \emph{Gaussian complex zeros on the hole event: the emergence of a forbidden region}, Comm. Pure Appl. Math. \textbf{72} (2019), 3--62; arXiv:1609.00084.
+
+\bibitem[HKPV09]{HKPV09}
+J.~B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag, \emph{Zeros of Gaussian analytic functions and determinantal point processes}, Univ. Lecture Ser., vol.~51, Amer. Math. Soc., Providence, RI, 2009.
+
+\bibitem[KR60]{KR60}
+A.~N. Kolmogorov and Yu.~A. Rozanov, \emph{On strong mixing conditions for stationary Gaussian processes}, Theory Probab. Appl. \textbf{5} (1960), 204--208.
+
+\bibitem[Kri06]{Kri06}
+M. Krishnapur, \emph{Overcrowding estimates for zeroes of planar and hyperbolic Gaussian analytic functions}, J. Stat. Phys. \textbf{124} (2006), 1399--1423; arXiv:math/0510588.
+
+\bibitem[La67]{La67}
+H.~J. Landau, \emph{Necessary density conditions for sampling and interpolation of certain entire functions}, Acta Math. \textbf{117} (1967), 37--52.
+
+\bibitem[NS10]{NS10}
+F. Nazarov and M. Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+
+\bibitem[NSV08]{NSV08}
+F. Nazarov, M. Sodin and A. Volberg, \emph{The Jancovici--Lebowitz--Manificat law for large fluctuations of random complex zeroes}, Comm. Math. Phys. \textbf{284} (2008), 833--865; arXiv:0707.3863.
+
+\bibitem[Nis10]{Nis10}
+A. Nishry, \emph{Asymptotics of the hole probability for zeros of random entire functions}, Int. Math. Res. Not. IMRN \textbf{2010}, no.~15, 2925--2946.
+
+\bibitem[Se92a]{Se92a}
+K. Seip, \emph{Density theorems for sampling and interpolation in the Bargmann--Fock space. I}, J. Reine Angew. Math. \textbf{429} (1992), 91--106.
+
+\bibitem[Se92b]{Se92b}
+K. Seip, \emph{Density theorems for sampling and interpolation in the Bargmann--Fock space}, Bull. Amer. Math. Soc. (N.S.) \textbf{26} (1992), 322--328; arXiv:math/9204238.
+
+\bibitem[SW92]{SW92}
+K. Seip and R. Wallst\'en, \emph{Density theorems for sampling and interpolation in the Bargmann--Fock space. II}, J. Reine Angew. Math. \textbf{429} (1992), 107--113.
+
+\bibitem[So00]{So00}
+M. Sodin, \emph{Zeros of Gaussian analytic functions}, Math. Res. Lett. \textbf{7} (2000), no.~4, 371--381; arXiv:math/0007030.
+
+\bibitem[ST04]{ST04}
+M. Sodin and B. Tsirelson, \emph{Random complex zeroes. I. Asymptotic normality}, Israel J. Math. \textbf{144} (2004), 125--149.
+
+\bibitem[ST05]{ST05}
+M. Sodin and B. Tsirelson, \emph{Random complex zeroes. III. Decay of the hole probability}, Israel J. Math. \textbf{147} (2005), 371--379.
+
+\bibitem[Ts08]{Ts08}
+B. Tsirelson, \emph{Moderate deviations for random fields and random complex zeroes}, preprint (2008), arXiv:0801.1050.
+
+\bibitem[Ts19]{Ts19}
+B. Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach.~V}, preprint (2019), arXiv:1909.03238.
+
+\end{thebibliography}
+
+\end{document}

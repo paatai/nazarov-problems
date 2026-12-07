@@ -1,6 +1,6 @@
 # AUDIT_paper_1 — paper/lattice-lebesgue (paper auditor 1 of 2)
 
-**Status (2026-12-07 16:50 UTC): round 1 DONE (PASS WITH MINOR REVISIONS, R1–R4); re-review round 1 DONE — revisions applied correctly, rerun identical, build clean; NOT FINAL: required change R5 (Example O satisfies the conjecture by corner localisation, [Tr, pp. 107, 110]).**
+**Status (2026-12-07 18:12 UTC): VERSION 2 AUDIT IN PROGRESS (section "Version 2 audit" at the end). Earlier: round 1 PASS WITH MINOR REVISIONS (R1–R4); re-review round 1: required R5 (Example O not open).**
 
 Paper audited: `paper/lattice-lebesgue/main.tex` / `main.pdf` (15 pp.), as committed at the start of this audit.
 
@@ -371,3 +371,11 @@ violating (Q*_n) must have points near N times every corner of Q_N.
 - **O10 (§8 Method; `code/`).** Have `example_o.py` print the square's exact values ‖{0,…,N}‖² and the M = 256 value of ‖Q₈‖,
   or drop the M = 256 value. Both are now printed only by `code_audit1/rereview1_checks.py`.
 - **O11 ([JS23]).** Give the DOI as a link, like the other entries.
+
+## Version 2 audit
+
+Audited files: `main.tex` md5 3b58a010742559d56d0dedf921ae073e, `main.pdf` md5 b560789ec3dea1aceb927255ee82b9ac (29 pp.),
+`code/example_o.py` (dfa318c9…), `code/example_o.txt` (8ae7a9da…), `code/lemma_q.py` (a93ad4a8…), `code/lemma_q.txt` (eb9faaf8…),
+`STATUS.md` and `REVISIONS.md` as committed in f88bcab / 0c14d3b.
+
+(in progress)

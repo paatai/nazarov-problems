@@ -4,6 +4,7 @@
 duties done. Verdict: PASS WITH MINOR REVISIONS (R1–R3, O1–O9).**
 **Re-review (round 1), appended at the end (16:36–16:49 UTC): not yet PASS; one required change remains (RR1, the reproducibility
 sentence of §8).**
+**Version 2 audit, appended at the end: IN PROGRESS (started 18:10 UTC).**
 
 Audited version: `paper/lattice-lebesgue/main.tex` / `main.pdf` as committed at the start of this audit (main.tex 685 lines, 76271 bytes).
 
@@ -437,3 +438,23 @@ pre-revision script takes about 8 s and reproduces `/tmp/example_o_before.txt`.
 correctly. Every number in Table 1 and §8 checks out independently, the rerun reproduces `code/example_o.txt`, and the build is clean. Once
 RR1 is applied, and any regenerated output reproduces the printed values, the paper may be marked final. I have no further mathematical or
 citation issues.
+
+## Version 2 audit
+
+**Status: IN PROGRESS (started 18:10 UTC). Duty 6 done; the other duties are under way.**
+
+Audited files: `main.tex` md5 3b58a010742559d56d0dedf921ae073e, `main.pdf` md5 b560789ec3dea1aceb927255ee82b9ac (29 pp.), `code/lemma_q.py`
+md5 a93ad4a8…, `code/lemma_q.txt` md5 eb9faaf8…, `code/example_o.py` md5 dfa318c9…, `code/example_o.txt` md5 8ae7a9da…. The checksums of
+`main.tex` and `main.pdf` match the request and `STATUS.md`. Scratch files are in `/tmp/llp_audit2/v2/`.
+
+### Duty 6: build, PDF, metadata
+
+- **Build.** Three pdflatex passes on a copy in `/tmp/llp_audit2/v2/build/` all exit with code 0. The final log has no warnings, no undefined
+  references or citations, and no overfull or underfull boxes. The PDF has 29 pages and 607195 bytes.
+- **Match with the committed PDF.** The fresh PDF differs from the committed `main.pdf` only in CreationDate, ModDate and /ID. The
+  `pdftotext -layout` outputs are identical, so the committed PDF matches the source. There are no auxiliary files in the paper directory.
+- **Metadata.** pdfinfo shows Title = the new title, Author "Curated by Paata Ivanisvili", empty Creator and Producer, no XMP stream; there are
+  no PTEX keys (`\pdfsuppressptexinfo=-1`). The source has `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and page 1 shows that line.
+- **Acknowledgment and names.** The required acknowledgment sentence is the unnumbered "Acknowledgments" paragraph directly before
+  `\begin{thebibliography}`, worded exactly as required. A search of the source and of the PDF text finds the names of companies, labs,
+  products and agents only in that sentence.
