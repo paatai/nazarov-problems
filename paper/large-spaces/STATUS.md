@@ -52,5 +52,5 @@ arXiv:2203.05540 (§5.3 discusses Nazarov's theorem, not the two questions). Not
 awaiting two independent paper audits.
 
 ## Audits
-- 2026-12-06 16:49 PT: paper audit 1 and paper audit 2 launched; both asked to check the (1+ε)M sections proof (derived independently by the blind
+- 2026-12-06 16:49 PT: paper audit 1 (bc-bd907f0f…) and paper audit 2 (bc-a43cc06f…) launched; both asked to check the (1+ε)M sections proof (derived independently by the blind
   reconstruction, now proved in the paper) and the Ball cotype-2 link.

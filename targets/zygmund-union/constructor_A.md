@@ -5,6 +5,12 @@ local-estimate machinery used as a black box**. Every claim is tagged. Notation 
 $\mathcal Z_R=\{\Lambda: R(\Lambda)\le R\}$, $\hat\chi_E(r)=\int_E e^{-irt}d\mu(t)$, $s(E)=\sup_{r\ne0}|\hat\chi_E(r)|$,
 $L^2_\Lambda$, $C(E,\Lambda)$; $\Lambda=\Lambda_1\sqcup\Lambda_2$ (disjoint WLOG), $f=g+h$, $g\in L^2_{\Lambda_1}$, $h\in L^2_{\Lambda_2}$.
 
+**Summary.** Statement attacked: (S) (uniform in $\Lambda_1,\Lambda_2\in\mathcal Z_R$); (W) for all pairs is equivalent to it (A1.3). Not settled.
+Proved: (S) for shift-type unions (uniformly in the shifts), anchored unions (incl. two Hadamard sequences), and, for *every*
+union, on sets $E$ that are unions of $\le k$ arcs or their dilation preimages (bound depending on $k$). (S) is equivalent to a uniform
+count of singular values of the cross compression $X_E=P_{\Lambda_2}\chi_EP_{\Lambda_1}$ near $\mu(E)$ (Lemma S), equivalently to the $k$-uniformity of
+the $k$-arc bounds, because extremal sets for finite $\Lambda\subset[a,a+N]$ are unions of $\le N$ arcs (A7.1(d)). No counterexample found numerically.
+
 Status summary (details below).
 | # | Statement | Tag |
 |---|---|---|

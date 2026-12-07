@@ -218,7 +218,7 @@ Nothing uses $\alpha\notin\N$. Exact check for $\alpha=2$: $E[\frac jm(1-\frac j
 $E\varphi_m-\frac32\varphi_{2m}=\frac58\theta m^{-2}+\frac{x(1-x)}m[\frac{2m-2}{2m-1}-\frac34]\ge0$ for every $m\ge1$ already at
 $\theta=1$. The bracket is $\ge0$ for $m\ge3$, and $m=1,2$ follow from $\frac58-\frac3{16}>0$ and $\frac5{32}-\frac1{96}>0$.
 
-Numerics at $\theta=1$, minimum over $k$ of $(E\varphi_m)_k/\varphi_{2m}$ for $m=8..1024$:
+Numerics at $\theta=1$, minimum over $k$ of $(E\varphi_m)_k/\varphi_{2m}$ for $m=16..1024$:
 - $\alpha=1$: 1.439–1.496 (needs 1.207);
 - $\alpha=2$: 2.003–2.165 (needs 1.5);
 - $\alpha=3$: 2.822–2.919 (needs 1.914).

@@ -33,7 +33,7 @@ PAUSED).
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
 - large-spaces (P014-Q3, P014-Q4 / N141, N142): VERIFIED partial (16:04 PT): reduction Q3 ⟺ FD-Q3 + Q4, positive cases, sections principle
-  (all interval sections). Paper writer and sheet sync launched.
+  (all interval sections). Paper written (13 pp.); paper audits 1, 2 running (bc-bd907f0f…, bc-a43cc06f…).
 
 ## Sixth wave (launched 15:47 PT; constructors time-boxed ~3 h, incremental saving)
 - exp-sum-zeros (P004-Q1 / N125, zeros of exponential sums in discs of radius δl): bc-940708a2…
