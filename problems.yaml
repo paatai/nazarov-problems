@@ -2334,6 +2334,8 @@ problems:
     url: https://doi.org/10.1007/BF02259625
     locator: Thm 2
   target: exp-sum-zeros
+  recorded: 2026-12-06 18:53 PT
+  recorded_commit: c9eb1f8
 - id: N126
   slug: level-sets-of-cauchy-integrals-of-measures-proje
   title: 'Level sets of Cauchy integrals of measures: projections and capacity'
