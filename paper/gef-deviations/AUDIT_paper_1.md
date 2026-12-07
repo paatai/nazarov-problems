@@ -99,7 +99,7 @@ Reran both scripts on a copy in `/tmp/audit1_code` (OMP/OPENBLAS/MKL threads = 1
   empty**. Author line in the source: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`;
   no affiliation, address or e-mail.
 - The line "This work was done with Grok Bot and Cursor agents." is the only sentence of the (unnumbered) Acknowledgments subsection
-  and is directly followed by the bibliography (checked in the source, l. 750–753, and in the PDF text, p. 13).
+  and is directly followed by the bibliography (checked in the source, l. 750–753, and in the PDF text, p. 15).
 - Name scan of `paper/gef-deviations/` (main.tex, STATUS.md, code/): no other company, lab, product or agent name. The scripts set the
   environment variable `MKL_NUM_THREADS`; this is the repository's accepted convention (same line in several papers that passed
   audit) and not a finding.

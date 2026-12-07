@@ -187,4 +187,4 @@ The values quoted in §8 are those of `numerics_output.txt`. No statement of the
 ## Status
 `main.tex` md5 303a5e5b47353d2ece54295897500d4a, `main.pdf` md5 62f705d4b325b4028dbcdb87172316ef (18 pp.).
 
-**Awaiting two independent paper audits.**
+**Awaiting two independent paper audits** (running: auditor 1 bc-e85d5069…, auditor 2 bc-f53c4e7f…).
