@@ -25,6 +25,13 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 - rough-burgers (N170): writer running (bc-6888d2ae…).
 - weak-boundedness (N036): paper (21 pp.): both paper audits PASS WITH MINOR REVISIONS; revised (round 1: constant 4C via an integral argument;
   sign fix in Prop. 7.2; NTV's Λ restored in the quotation; optional wording); re-reviews running.
+
+## Fourth wave (launched 09:10 PT) — closed
+salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
+Theorem A′ — now the target turan-small-sets), nodal-concentration (final), five-conditions (final), saw-maximal-paths (unaudited partial results;
+PAUSED).
+
+## Fifth wave (launched 10:52 PT)
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
