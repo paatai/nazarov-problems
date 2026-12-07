@@ -2536,7 +2536,18 @@ problems:
   year: 1995
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — answer YES: for every α of irrationality exponent 2 (e.g. the golden ratio) lim I_λ(α)/log²λ = 2/π³ and L_λ(W_α)/log²λ → 8/π³; for irrational α the limit exists iff the exponent is 2; polygons without parallel sides whose irrational slopes have exponent 2 have limit (2/π³)(sides + irrational sides)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (triangle form answered YES): for every irrational α of irrationality exponent 2 (e.g. the golden ratio) lim I_λ(α)/log²λ = 2/π³, and for irrational α the limit exists iff the exponent is 2; the polygon conclusion L_λ(W_α)/log²λ → 8/π³ (via a re-proof of the formula (*) of Nazarov–Podkorytov) passed the hostile audit, blind check pending'
+  progress: partial
+  result: partial
+  short_title: Lebesgue constants of polygonal Fourier sums with an irrational slope
+  keywords:
+  - Lebesgue constants
+  - polygonal Fourier partial sums
+  - Diophantine approximation
+  - continued fractions
+  - irrationality exponent
+  - Dirichlet kernel
+  - golden ratio
   openness_file: catalog/openness/E1_uncertainty.md
   target: polygon-lebesgue
 - id: N136
@@ -2550,7 +2561,18 @@ problems:
   year: 1995
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — answer YES: ω = Ω = 2/π³ (from the claimed asymptotics for irrationality exponent 2, which holds for almost every α); see target polygon-lebesgue'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: ω = Ω = 2/π³; indeed for every irrational α of irrationality exponent 2 (almost every α, e.g. the golden ratio) lim I_λ(α)/log²λ = 2/π³, and for irrational α the limit exists iff the exponent is 2'
+  progress: full
+  result: solved
+  short_title: Almost-sure liminf and limsup of I_λ(α)/log²λ coincide
+  keywords:
+  - Lebesgue constants
+  - polygonal Fourier partial sums
+  - Diophantine approximation
+  - continued fractions
+  - irrationality exponent
+  - Dirichlet kernel
+  - L¹ norms
   openness_file: catalog/openness/E1_uncertainty.md
   target: polygon-lebesgue
 - id: N137

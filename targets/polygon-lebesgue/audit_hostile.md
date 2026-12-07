@@ -21,7 +21,8 @@ with **draft line numbers**. Independent code and outputs: `code_audit/` (at mos
 * **Verdicts.** Theorem 1, Theorem 2, Corollary 3(a)(b)(d), Corollary 4: **VALID**. Corollary 3(c) and the "no limit" half of
   Corollary 4: **VALID** as stated, i.e. resting on [NP, (4)], whose proof in [NP §5] (lines 1044–1202) I checked; it is complete for
   every fixed $M>2$ and its hypothesis is exactly $\mu(\alpha)>2$. Theorems 1′, 2′, Lemma 2′, Lemmas 7, 7′, 8, 11, Proposition 9: **VALID**.
-  Lemma 10, Proposition 12, Corollary 5, Proposition 6 (with Lemma 5′): **VALID WITH FIXES** (F1 only; optional F2–F4 are cosmetic).
+  Lemma 10, Proposition 12, Corollary 5, Proposition 6 (with Lemma 5′): **VALID WITH FIXES** (F1 only; F2 is an optional sharpening, F3 a
+  tagging requirement).
 * **Numerics** (independent code) confirm all exact identities (Lemma 1 to $10^{-48}$; Lemmas 2, 2′, 4 with zero mismatches) and are
   consistent with the asymptotic claims (golden ratio and $\sqrt2-1$ up to $\lambda\approx6\cdot10^7$; Theorem 1 with random phases; Theorem 2 with
   a partial quotient $10^5$). As expected for errors of order $\log\lambda\log\log\lambda$, they cannot pin the constant $\frac2{\pi^3}$ to better than
@@ -55,7 +56,7 @@ with **draft line numbers**. Independent code and outputs: `code_audit/` (at mos
 | Lemma 8, Proposition 9 (formula (*)) | – | VALID | KNOWN ([NP §0, 3)], lines 463–470; [NP §1]; Podkorytov 1988) |
 | **Corollary 4** ($W_\alpha$: $\frac8{\pi^3}$ iff $\mu=2$; N135) | C4 | **VALID** | "if": NEW AS FAR AS WE CAN TELL; "no limit": KNOWN ([NP]) |
 | Theorem 1′, Theorem 2′ (inhomogeneous, any window) | C6 | VALID | NEW AS FAR AS WE CAN TELL |
-| Lemma 2′ | C6 | VALID | routine extension of [NP §2] |
+| Lemma 2′ | C6 | VALID | routine extension of [NP §3] |
 | Lemma 7′ (= [NP §6 Prop. 2 I]) | C10 | VALID | statement KNOWN ([NP], lines 1512–1517, outline only); full proof new |
 | Lemma 10 (decomposition for general $W$) | C10 | VALID WITH FIXES (F1) | KNOWN ([NP §6], outline) |
 | Lemma 11 (concentration) | C10 | VALID | new tool |
@@ -108,7 +109,7 @@ constructor's numerics put $\Sigma_2c/L^3$ in $[0.2,1]$, far below 64. (iv) Corr
 
 ### 2.7 Theorem 1 (the heart of the matter)
 * (7.1): $|w_0|\Lambda_\lambda\le\frac12\Lambda_\lambda$. Correct.
-* (F1)–(F4). Correct; in particular $|D_\lambda(\delta)|\le\frac1{2\|\delta\|}$ and $|w_k|\le\frac1{4|k|}$ give $|T_k|\le\frac18\phi_k$.
+* The constructor's "Basic facts" (F1)–(F4) of §7 (not the fixes F1–F3 of §5 below). Correct; in particular $|D_\lambda(\delta)|\le\frac1{2\|\delta\|}$ and $|w_k|\le\frac1{4|k|}$ give $|T_k|\le\frac18\phi_k$.
 * **Step 1 (overlaps). This is where I looked hardest for a gap.** Cores are *not* disjoint in general: the core of radius $\frac1{Y'}$ around $x_1$
   can contain $x_{k'}$ for $|k'|\approx q/2$, because $\|x_1-x_{k'}\|$ can be as small as $\frac{2c}q\ll\frac1{Y'}$. The proof does not need disjointness. For
   $|k|\le|k'|$ with intersecting cores it shows $D_{kk'}\ge2r_{k'}$: otherwise $\frac c{2|k'|}\le D_{kk'}<\frac2{|k'|Y'}$, i.e. $Y'<4/c$, which is false. Hence on
@@ -307,6 +308,9 @@ $R=16,32$ shows an absolute error $\lesssim0.005$.
   $\Lambda_\lambda$ (the triangle inequality of [NP §3] loses a factor 2). I found this neither in [NP] nor in the citing literature.
 
 ### 4.3 Related work found, for the curator (does not affect the verdicts)
+* **Normalization.** Kolomoitsev–Liflyand's Theorem C (arXiv:2004.12236 source, lines 281–302) reads $\mathcal L_{nW_\alpha}=\frac{24}\pi\log^2n+2\pi I_n(\alpha)+O(\log n\log\log n)$
+  with $I_n=\int_{-\pi}^{\pi}$, i.e. $I_n=2\pi I_\lambda$. That is $(2\pi)^2$ times [NP]'s (*), although their line 195 puts the factor $(2\pi)^{-d}$ into $\mathcal L_W$. All constants in
+  this audit ($\frac6{\pi^3},\frac2{\pi^3},\frac8{\pi^3}$) are in [NP]'s normalization. The equality $\omega=\Omega$ does not depend on it; in their normalization the common value is $\frac4{\pi^2}$.
 * **Anisotropic simplices (Kolomoitsev–Liflyand).** In their 2D formula the "irrational part" is $2\pi\int_{-\pi}^\pi|\sum_{0\le k\le n_1}\{n_2(1-\frac k{n_1})\}e^{ikx}|dx$. This is an
   inhomogeneous sawtooth sum with slope $-n_2/n_1$, shift $n_2$ and window $[0,n_1]$, exactly of the type covered by Theorems 1′/2′, which would
   make that term explicit in terms of the continued fraction of $n_2/n_1$. This is a possible application, not checked.
@@ -330,16 +334,14 @@ Corollary 5. In §9.3:
 5. Replace $n_0\lambda$ by $N_0$ and $\lambda(\nu-n_0)$ by $\lambda\nu-N_0$ in $S_{1,T}$, $R'$ and $\widetilde{\mathcal D}_{T,\lambda}$.
 
 Nothing else changes. Exceptional lines $m=\lambda x_v$ with $\lambda x_v\notin\mathbb Z$ simply carry no lattice points, and $|E-\tilde E|\le C$ holds for real endpoints.
-Lemmas 7, 7′, 11, Theorem 2′ and Proposition 12 are already uniform in real $\lambda$ ($M_1=\lceil a\lambda\rceil$, $M_2=\lfloor b\lambda\rfloor$, $\theta=\lambda\nu$). Add one sentence to
-Corollary 4: "$L_\lambda(W_\alpha)$ and $I_\lambda(\alpha)$ depend only on $\lfloor\lambda\rfloor$." That sentence is already in the v2 paragraph; move it into the proof.
+Lemmas 7, 7′, 11 and Theorem 2′ are already uniform in real $\lambda$ ($M_1=\lceil a\lambda\rceil$, $M_2=\lfloor b\lambda\rfloor$, $\theta=\lambda\nu$). With the corrected Lemma 10,
+Proposition 12, Corollary 5, Proposition 6 and the remark after Corollary 5 then hold for real $\lambda$ with no further change. Add one sentence
+to the proof of Corollary 4: "$L_\lambda(W_\alpha)$ and $I_\lambda(\alpha)$ depend only on $\lfloor\lambda\rfloor$." That sentence is already in the v2 paragraph; move it into the proof.
 
 **F2 (optional).** Lemma 5′: "$\le8\pi|\tau|$" may be sharpened to "$\le4\pi|\tau|$"; the stated bound is also true.
 
 **F3 (required tag discipline).** Corollary 3(c) and the "no limit" half of Corollary 4 must stay tagged as resting on [NP, (4)] ([NP §5],
 lines 1044–1202; proof checked here). The remark "(converse, partial)" after Corollary 5 must stay [conditional on NP §6 II (lines 1527–1532),
 outlined only], since it needs (4) for inhomogeneous sums with moving window and shift.
-
-**F4 (cosmetic).** §9.2, proof of Theorem 1′: "Lemma 3 holds for the kernels $E$ with the same constant" should read "with constant
-$2C_W$". It is a sum of two terms of the form in Lemma 3, and only absolute constants matter.
 
 No other change is needed for the verdicts in §1.

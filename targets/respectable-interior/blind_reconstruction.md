@@ -54,8 +54,9 @@ $\|H_Wf_k-H_Wf\|_2\le\|W-W_N\|_p(\|f_k\|_q+\|f\|_q)+\|H_{W_N}(f_k-f)\|_2$. $\squ
 
 **(F6) BNP Theorem 4.4, implication (iii)$\Rightarrow$(i)** (hypothesis: $\Phi\in L^p\setminus H^p$). If some dual extremal function of $\Phi$ has
 rank 1 on a set of positive measure, then $\|H_\Phi\|=d_\Phi$. (Checked: (iii)$\Rightarrow$(iv) because the $2\times2$ minors are in
-$H^{p'/2}$ and vanish on a set of positive measure, hence identically; (iv)$\Rightarrow$(i) via BNP Thm 3.6 (`ats`): a rank-one
-$\Psi\in H^{p'}_0$ factors $\Psi=fg^t$, $f\in H^q$, $g\in H^2$, $\|\Psi\|_{L^{p'}}=\|f\|_q\|g\|_2$; $\Psi(0)=0$ lets one move a factor $z$
+$H^{p'/2}$ and vanish on a set of positive measure, hence identically; (iv)$\Rightarrow$(i) via BNP Thm 3.6 (`ats`, built on Lemma 3.5
+`r1e`: Beurling–Lax + outer functions + Smirnov's theorem; re-checked, including $p'=2$, $q=\infty$, where $|f|\equiv1$): a rank-one
+$\Psi\in H^{p'}_0(\mathbb M_{n,m})$ factors $\Psi=fg^t$, $f\in H^q(\mathbb C^n)$, $g\in H^2(\mathbb C^m)$, $\|\Psi\|_{L^{p'}}=\|f\|_q\|g\|_2$; $\Psi(0)=0$ lets one move a factor $z$
 so that $g\in H^2_0$; then (F2) gives $\|H_\Phi\|\ge|\langle\Phi,\Psi\rangle|=d_\Phi$.) Contrapositive used below: **if $\Phi$ is weird, every
 dual extremal function has rank $\ne1$ a.e.**
 
@@ -65,7 +66,7 @@ Checked: Lemma 5.2's proof works for every $p\ge1$ (dual extremal function $AU^*
 maximizing vector $f$ of $H_U$ and $\|f\|_2\le\|f\|_q$; for $p=2$ ($q=\infty$) a maximizing vector exists by weak-* compactness of the unit
 ball of $H^\infty(\mathbb C^2)$ and (F5). **Embedding** for $m,n\ge2$: $W:=\begin{pmatrix}U&0\\0&0\end{pmatrix}\in L^p(\mathbb M_{m,n})$. For
 $Q\in H^p(\mathbb M_{m,n})$ with top-left $2\times2$ block $Q_{11}$, $\|(W-Q)(\zeta)\|\ge\|(U-Q_{11})(\zeta)\|$ (norm of a submatrix), so
-$d_W\ge d_U=1=\|W\|_p\ge d_W$; and $|(H_Wf)(\zeta)|$-wise $H_Wf=(H_U(f_1,f_2)^t,0)$, so $\|H_W\|\le\|H_U\|<1=d_W$. **So weird functions exist in
+$d_W\ge d_U=1=\|W\|_p\ge d_W$; and $H_Wf=(H_U(f_1,f_2)^t,0)$ with $|(f_1,f_2)(\zeta)|\le|f(\zeta)|$, so $\|H_W\|\le\|H_U\|<1=d_W$. **So weird functions exist in
 $L^p(\mathbb M_{m,n})$ for all $2\le p<\infty$, $m,n\ge2$.**
 
 ---
@@ -235,16 +236,17 @@ holds in every $L^s$). **R3 VALID.** $\blacksquare$
 
 Remarks. (i) Equivalently: every p.b.a. $\Phi$ with $\|\Phi-\Phi_0\|_p<\frac12$ is respectable (such $\Phi\notin H^p$ since a p.b.a. element of
 $H^p$ is $0$ and $\|\Phi_0\|_p=1$); this makes BNP's "easy" remark quantitative (radius $\frac12$). (ii) Consistency with R2: for
-$\varepsilon<\frac12$ the weird functions $\Phi_0+\varepsilon V_rW$ of R2 are therefore **not** p.b.a. (iii) Equality cases checked by hand
-($\Phi=\frac12\operatorname{diag}(\bar z,u)$, $|u|=1$, and block versions) are respectable, so the constant is not attained by those; sharpness of
-$\frac12$ is not claimed.
+$\varepsilon<\frac12$ the weird functions $\Phi_0+\varepsilon V_rW$ of R2 are therefore **not** p.b.a. (iii) For $m=n=2$ the inequality is
+strict: $s_1=s_2=s$ means $\Phi(\zeta)=sV$ with $V$ unitary; $e\ge\max(|s-1|,s)$ forces $s=\frac12$, and $\|\frac12V-\operatorname{diag}(\zeta^{-1},0)\|\le\frac12$
+gives $|v_{11}-2\bar\zeta|\le1$, hence $v_{11}=\bar\zeta$ and $V=\operatorname{diag}(\bar\zeta,u)$; but $\frac12\operatorname{diag}(\bar z,u)$ ($|u|=1$) is
+respectable ($\|H\|\ge\|H_{\bar z/2}\|=\frac12=\|\Phi\|_p\ge d_\Phi$). Whether $\frac12$ is the sharp infimum is not claimed.
 
 ---
 
 ## 4. Points where a hostile reader should look (self-audit)
 1. Principal branch and orientation: handled by (a), (1.1). The only place the *phase* of $\varphi'$ matters is the duality (1.2); with
-   the naive transform $(G\circ\varphi)\varphi'^{1/p'}$ the pairing would pick up the unimodular factor $\zeta\bar\varphi(\zeta)$ — this is why
-   $V^\#$ carries $z/\varphi_\rho$.
+   the naive transform $(G\circ\varphi_\rho)\varphi_\rho'^{1/p'}$ the pairing would pick up the unimodular factor $\varphi_\rho(\zeta)\bar\zeta$ (by
+   (1.1)) — this is why $V^\#$ carries $z/\varphi_\rho$ (confirmed numerically, 5.1).
 2. $q=\infty$: weak-* compactness, (F5) for weak-* convergence, maximizing vectors in $H^\infty$ (for (F7)), and the Hölder combination with
    $\ell^\infty$ — all treated.
 3. Prop. 2.5 needs *no* Hankel structure for the concentrating part: the crude bound $d_\Phi\alpha_k\beta_k$ is enough because $\Phi'$ is

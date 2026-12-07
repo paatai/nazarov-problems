@@ -8,7 +8,14 @@ re-proving NP's formula (*)); Theorems 1′, 2′ (inhomogeneous sums); Corollar
 sides); Lemmas 7′, 10, 11, Proposition 12 (NP §6 Proposition 2 re-proved). Conjecture C9 (formula for every α): heuristic only. Numerics consistent.
 
 ## Hostile audit (+ literature)
-- Launched 2026-12-06 20:02 PT (bc-e9c887b2…, `audit_hostile.md`). Pending.
+- Launched 2026-12-06 20:02 PT (bc-e9c887b2…, `audit_hostile.md`).
+- Finished 20:44 PT (`audit_hostile.md`; independent numerics in `code_audit/`): **no fatal error** (constructor_A.md v4). VALID: Theorems 1, 2, 1′, 2′;
+  Corollaries 3(a)–(d), 4; Lemmas 1–8, 2′, 7′, 11; Proposition 9. Corollary 3(c) and the 'no limit' half of Corollary 4 rest on [NP, (4)], whose proof
+  (NP §5, draft lines 1044–1202) was checked. VALID WITH FIXES: Lemma 10, Proposition 12, Corollary 5, Proposition 6 (F1, required: these were proved
+  only for integer λ; put N₀ = ⌊n₀λ⌋ in Lemma 10 and use the trapezoids T_λ(Γ) — then they hold for real λ). F2 optional (Lemma 5′ constant);
+  F3 tag discipline (keep the [NP (4)]-dependent parts tagged; the partial converse after Corollary 5 stays conditional on NP §6 II, outlined only).
+- Novelty: the main results are NEW AS FAR AS WE CAN TELL (papers from 2021 still call both questions open; none of NP's 9 citing works resolves them).
+  N135 answered YES (golden-ratio triangle: limit 8/π³); N136 answered: ω = Ω = 2/π³. Audit numerics agree but pin 2/π³ only to about 10%.
 
 ## Blind reconstructions (level 1)
 - Blind A, launched 20:02 PT (bc-e4d768e9…, `blind_A.md`): P1 = Lemma 1, P2 = Theorem 1, P3 = Theorem 2, P4 = Corollary 3 (a)–(d).
@@ -19,3 +26,11 @@ sides); Lemmas 7′, 10, 11, Proposition 12 (NP §6 Proposition 2 re-proved). Co
   I_λ − (2/π³)log²λ = 1.43, …, 1.89, 1.84 for λ = 10², …, 10⁷, 3·10⁷ (bounded; evidence only).
 - Blind B, launched 20:02 PT (bc-637c77c1…, `blind_B.md`): Q1 = formula (*) and the integral term (Proposition 9, Lemma 7), Q2 = Corollary 4, Q3 =
   Corollary 5 (assuming the triangle input (T) of Theorems 2, 2′). Pending.
+
+## Verdict, part 1 (20:45 PT; the polygon results await blind B)
+- **VERIFIED (hostile + blind A):** Lemma 1, Theorem 1 (rational model), Theorem 2 (irrational α: I_λ(α) = (2/π³)[log²λ − log²(λ/q_n)] +
+  O(log λ (log log λ + log(A_n+2))) for q_n ≤ λ < q_{n+1}), Corollary 3: (a) bounded type (golden ratio): I_λ = (2/π³)log²λ + O(log λ log log λ);
+  (b) μ(α) = 2 ⇒ lim I_λ(α)/log²λ = 2/π³; (c) for irrational α the limit exists iff μ(α) = 2 ('only if' = [NP, (4)], proof checked by both);
+  (d) ω = Ω = 2/π³ — **N136 SOLVED (answer yes)**; the triangle form of N135 is answered (yes).
+- Pending blind B (bc-637c77c1…): formula (*) and the integral term (Proposition 9, Lemma 7), Corollary 4 (L_λ(W_α)/log²λ → 8/π³), Corollary 5;
+  until then N135 is recorded as verified partial (triangle form).

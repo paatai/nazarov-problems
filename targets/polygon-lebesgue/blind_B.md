@@ -174,7 +174,8 @@ and, for $0<|s|\le\frac12$, $\int_{-1/2}^{1/2}|\widetilde{\mathcal D}_\lambda(t,
 *Proof.* Let $M_{\rm exc}=\{m\in\mathbb Z:m/\lambda\in X_W\}$ ($|M_{\rm exc}|\le v$) and $\mathrm{col}(x)=\{y:(x,y)\in\lambda W\}$.
 
 *Step 1 (structure of a column).* Let $x_0\notin\lambda X_W$. A point of the line $\{x=x_0\}$ in $\partial(\lambda W)$ is not a vertex, so it lies
-in the relative interior of exactly one side, which is non-vertical; conversely every non-vertical $\Gamma$ with
+in the relative interior of exactly one side (relative interiors are disjoint, and a non-vertex point of a side is in its relative
+interior), which is non-vertical (vertical sides lie on lines $x\in\lambda X_W$); conversely every non-vertical $\Gamma$ with
 $\lambda a_\Gamma<x_0<\lambda b_\Gamma$ meets the line once, at height $y_\Gamma(x_0)$. These finitely many heights are distinct; the open
 segments of the line between them avoid $\partial(\lambda W)$, hence each lies in $\operatorname{int}(\lambda W)$ or outside $\lambda W$ (the two
 unbounded ones outside). By the half-disc property, just above $y_\Gamma(x_0)$ the line is inside iff $\Gamma$ is a lower side, just
@@ -195,7 +196,9 @@ $S_3=-\sum_{r\ne0}c_r(s)\sum_\Gamma\varepsilon_\Gamma e(\lambda\nu_\Gamma(r+s))\
 
 *Step 4 (estimates; $\mathcal L_\lambda:=\mathcal L(\lambda\operatorname{diam}W)\le C\log\lambda$).*
 - $X$: for $m\in M_{\rm exc}$, $\mathrm{col}(m)$ is a compact subset of a line whose relative boundary lies in $\partial(\lambda W)$, which meets the
-  line in at most $N_W$ points or segments; so $\mathrm{col}(m)$ is a union of at most $N_W$ intervals of length $\le\lambda\operatorname{diam}W$ and
+  line in at most $N_W$ connected pieces (points or segments). The left endpoints of two distinct components of $\mathrm{col}(m)$ cannot lie in
+  the same piece (that piece would be a segment inside $\lambda W$ joining them), so $\mathrm{col}(m)$ is a union of at most $N_W$ intervals of
+  length $\le\lambda\operatorname{diam}W$ and
   $\int_0^1|\sum_{n\in\mathrm{col}(m)}e(ns)|ds\le N_W\mathcal L_\lambda$ by (F1). So $\iint_Q|X|\le vN_W\mathcal L_\lambda$.
 - $Z$: on a line of irrational slope there is at most one lattice point. If $\alpha_\Gamma=p/q$ ($q\ge1$, $\gcd(p,q)=1$), the lattice points of
   the line $y=y_\Gamma(x)$ are empty or $\{(m_0+jq,n_0+jp)\}_{j\in\mathbb Z}$; those counted form $j\in I$ ($I$ an integer interval, $|I|\le\lambda\operatorname{diam}W+1$)
@@ -223,7 +226,8 @@ slips: the sign of the $D_\lambda(t)$ term and of the sawtooth series).
 
 For real $\alpha,\theta$ and an integer $J\ge2$ put $\beta_{\alpha,\theta,J}(\tau)=\sum_{j=0}^J\{\alpha j+\theta\}e(j\tau)$.
 
-**Lemma D.** Let $p/q$ ($\gcd(p,q)=1$, $1\le q\le J$) satisfy $|q\alpha-p|<1/J$ (Dirichlet), $c=\lfloor q\theta\rfloor$, and let $\varphi_q$ be the
+**Lemma D.** Let $p/q$ ($\gcd(p,q)=1$, $1\le q\le J$) satisfy $|q\alpha-p|<1/J$ (it exists by Dirichlet's theorem, which gives $1\le q\le J$ with
+$|q\alpha-p|\le\frac1{J+1}$; reduce the fraction), $c=\lfloor q\theta\rfloor$, and let $\varphi_q$ be the
 1-periodic continuous function with $\varphi_q(x)=x$ on $[0,\frac{q-1}q]$, linear from $\frac{q-1}q$ to $0$ on $[\frac{q-1}q,1]$. Then
 - (D1) $\beta_{\alpha,\theta,J}=\sum_{k\in\mathbb Z}\hat\varphi_q(k)e(kc/q)D_J(\cdot+kp/q)+\mathcal R$ with $\|\mathcal R\|_1\le C\log J$ ($C$ absolute);
 - (D2) $\|\beta_{\alpha,\theta,J}\|_1\le C\log^2J$, absolute $C$, uniformly in $\alpha,\theta$;
