@@ -8,12 +8,13 @@
   Bobkov 2007 (§4, p. 1080), and the invitation in Nazarov–Sodin–Volberg (§1, p. 4 of arXiv:math/0108212), all checked verbatim.
 - Answer, with the scope of `targets/dilation-transport/AUDIT.md` (partial):
   - In dimension one the sharp inequality is proved by "model transport" (MT). For each side of each gap of the closed core of
-    A_δ, the equality case of the extremal measure ν_κ is transported to μ, or to a normalized restriction of μ, by the increasing
-    map, and κ-concavity enters only through the concavity of these maps. The proof uses no localization, no surgery and no
+    A_δ, the equality case of the extremal measure ν_κ is transported by the increasing map from ν_κ to μ, to a normalized
+    restriction of μ, or to the reflection of one of these measures, and κ-concavity enters only through the concavity of these maps. The proof uses no localization, no surgery and no
     rearrangement of μ. It is **not** a single global transference plan. (Theorem 1.2.)
   - Obstruction for κ = 0: the information used by Bobkov's transference-plan scheme, namely the δ-property along the plan's own
-    segments (H_T) together with log-concavity, does not imply the sharp inequality. This holds for every δ, already in dimension
-    one. (Theorem 1.3.) The scope remark (§7.3) says the theorem excludes only arguments that use (H_T) alone, and that C ⊄ A_δ
+    segments (H_T) together with log-concavity, does not imply the sharp inequality with μ(A_δ) replaced by the mass of the source
+    set C of the plan, μ(A) ≥ φ_{0,δ}(μ(C)), which is what such a proof would need ((1.4) itself holds for these sets). This
+    holds for every δ, already in dimension one. (Theorem 1.3.) The scope remark (§7.3) says the theorem excludes only arguments that use (H_T) alone, and that C ⊄ A_δ
     in the example.
   - **Open:** a single global plan in dimension one (Problem 9.1), and n ≥ 2 by transport (Problem 9.2).
   - The abstract, §1.4–1.5, Remark 6.3, §7.1, §7.3, §8.3 and §9 all say this.
@@ -21,11 +22,14 @@
   obstruction for transference plans".
   - Author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`). PDF Author is "Curated by Paata Ivanisvili", with
     Creator and Producer empty. The preamble follows `paper/polygon-lebesgue/main.tex`.
-  - Built with three pdflatex passes: no warnings, no undefined references, no over- or underfull boxes. Auxiliary files removed
-    (`latexmk -c`).
+  - Built with three pdflatex passes: the third pass has no warnings of any kind, no undefined references, no over- or underfull
+    boxes. Auxiliary files removed (`latexmk -c`). Correction: for the audited version (main.tex 6f24414e…) "no warnings" was
+    false; every pass gave the pdfTeX warning "destination with the same identifier (name{equation.7.1}) has been already used"
+    (found by both paper audits). Fixed by R1 (`equation*` for (H_T)); the revised build has no such warning in any pass.
   - The only mention of companies or software agents is the required last line before the bibliography, in an unnumbered
     Acknowledgments subsection.
-  - Files: `main.tex` md5 6f24414e7b71a8e40f8cc98910e6951e, `main.pdf` md5 a9f5bea754e6f686de9204cd40b48072.
+  - Files: `main.tex` md5 1cb4b446291fb7ff155a27298c0f71fb, `main.pdf` md5 2fae769811e112e16974f1b6c09cbb2c (revised version;
+    audited version: 6f24414e7b71a8e40f8cc98910e6951e, a9f5bea754e6f686de9204cd40b48072). Changes: `REVISIONS.md`.
 - Written from `targets/dilation-transport/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`,
   `blind_reconstruction.md`) and the sources listed under References.
   - Theorem 1.2: the constructor's proof (L2 by Abel summation with f = 1/w, P3, P4), with the hostile audit's presentational
@@ -150,7 +154,14 @@ The gap is positive in all seven cases. All numbers in Remark 7.1 come from this
 are not used in any proof.
 
 ## Status
-**Paper audits 1 and 2 running.**
+**Revisions applied (`REVISIONS.md`); awaiting confirmation by both referees.** Paper audits 1 and 2: PASS WITH MINOR
+REVISIONS, no mathematical error. All required changes are applied (audit 1 R1–R7, audit 2 R1–R3; at ll. 35 and 93 one merged
+sentence: the obstruction is for κ = 0, and what fails is μ(A) ≥ φ_{0,δ}(μ(C)), not (1.4)). Optional: audit 1 O1 (first
+part), O2–O5, O6 (cross-reference only), O8 and audit 2 O1–O5 applied; audit 1 O1 (second part), O6 (added concavity claim), O7
+and the κ < 1 add-on of R3 declined, with reasons. One statement change to re-check (`REVISIONS.md`, section "Changes that strengthen a statement"):
+Corollary 7.2 now uses Ĉ = C×Ω, Â = A×Ω with Ω the open convex set carrying λ, and states that μ̂ has supporting convex set
+K×Ω, so that it is literally an instance of (H_T). Build: third pass and final log without any warning; the duplicate-destination
+warning is gone from all passes; 15 pp.
 
 ## Audits
 - 2026-12-07 03:08 PT: paper audit 1 (bc-d82308bc…) and paper audit 2 (bc-6c71997b…) launched (time box ~2.5 h, incremental saving). Blind checks of the
@@ -169,4 +180,13 @@ are not used in any proof.
   obstruction; R3 (l. 407) "strictly larger class" false for κ = 1; R4 (ll. 100, 415) say "the increasing transport map"; R5 (l. 399) Lemma 3.1(c)
   also uses the δ-property on [x−r, x+r]; R6 (l. 498) "x close to x₀" contradicts "small y"; R7 (ll. 35, 98, 112, 399, 415) for right boundary
   gaps and left halves of interior gaps the maps go to the reflections of μ and μ_L. Reviser launched.
+- 2026-12-07 03:56 PT: revisions applied (`REVISIONS.md`): all required changes of both audits (audit 1 R1–R7, audit 2 R1–R3; ll. 35, 93
+  one merged sentence: obstruction for κ = 0, what fails is μ(A) ≥ φ_{0,δ}(μ(C)), not (1.4); small precisions: R3 "with a supporting
+  interval", R5 "apart from the closedness of Ã", R7 "transported by such a map", l. 112 "intervals that share an endpoint of K");
+  optional applied: audit 1 O1 (first part, = audit 2 O3), O2, O3, O4, O5, O6 (cross-reference only), O8 (`p7_check.py` docstring;
+  rerun byte-identical), audit 2 O1, O2, O4, O5; declined with reasons: audit 1 O1 (second part), O6 (concavity claim), O7, R3's
+  κ < 1 add-on; one statement change flagged for re-check: Corollary 7.2 (Ĉ = C×Ω, Â = A×Ω, supporting set K×Ω); three pdflatex
+  passes, third pass and log without any warning, no duplicate-destination warning in any pass, `latexmk -c`; metadata and
+  acknowledgment unchanged; STATUS answer bullets aligned with audit 1 R7 and audit 2 R2; main.tex md5 1cb4b446291fb7ff155a27298c0f71fb,
+  main.pdf md5 2fae769811e112e16974f1b6c09cbb2c (15 pp.). Awaiting confirmation by both referees.
 

@@ -23,7 +23,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - schwartz-interpolation (N163): paper written (20 pp.; 03:54 PT); paper audits 1, 2 running (bc-7d69ed9a…, bc-9fdd38ff…); 14 beyond-the-list items split for blind checks.
 - sparse-matrix-weights (N031): paper written (14 pp.; 03:53 PT); audits deferred until constructor B's verification (d ≥ 3) returns.
-- dilation-transport (N105): paper written (15 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (03:39, 03:34 PT; all 11 beyond-the-list items blind-checked VALID or VALID WITH FIXES; precision/wording fixes); reviser running (bc-dd90e259…).
+- dilation-transport (N105): paper (15 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS; revisions applied (03:57 PT; main.tex md5 1cb4b446…; zero warnings; flagged: Corollary 7.2 statement changed, Ĉ = C×Ω, supporting set K×Ω); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
