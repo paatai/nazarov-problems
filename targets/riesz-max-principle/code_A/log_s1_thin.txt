@@ -1,0 +1,1 @@
+{"region": "thin_torus", "s": 1.0, "panels": 21, "lp_value": 1.769794725617253, "x0": [1.1, 0.0], "dir": [-1, 0], "post_sup_supp": 1.365919026718468, "post_sup_off": 1.7745549051389025, "post_argmax": [1.1, 1.7763568394002505e-15], "post_ratio": 1.299165521840746, "n_active": 1, "seconds": 8.7}

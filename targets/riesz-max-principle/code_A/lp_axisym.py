@@ -241,6 +241,13 @@ def run(name, s, n_per_unit=40, step=0.25, out=None):
             mids.append((float(r[0]), float(z[0]))); mon.append((ci, float(t)))
     Msup = field_matrix(curves, panels, mids, s, mon)
     X0 = x0_grid(curves, step=step)
+    tube = [cv for cv in curves if isinstance(cv, Circ)]
+    for cv in tube:                      # test points hugging thin tori
+        for rad in (1.4, 2.0, 3.0, 5.0):
+            for ang in np.linspace(0, 2 * np.pi, 12, endpoint=False):
+                X0.append((cv.cr + rad * cv.R * np.cos(ang), cv.cz + rad * cv.R * np.sin(ang)))
+    if name == "thin_cyl":
+        X0 += [(0.05 * f, z) for f in (0.0, 0.5, 1.4, 2.0, 3.0, 5.0) for z in np.linspace(-1.2, 1.2, 13)]
     M0 = field_matrix(curves, panels, X0, s)
     dirs = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
     best = (-1, None, None, None)

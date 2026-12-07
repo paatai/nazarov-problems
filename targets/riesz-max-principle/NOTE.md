@@ -1,5 +1,5 @@
-STATUS: locked note v1.0 (2026-12-07), first version by note-writer A; ledger rows for constructor A filled in at the end of
-the first pass (§6). Not audited.
+STATUS: locked note v1.0 (2026-12-07), first version by note-writer A; §6 ledger updated at the end of constructor A's first
+pass (2026-12-07 23:40 UTC). Nothing audited. Not refuted; new rigorous lower bound C*(d,s) ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1 (L14).
 
 # NOTE — target `riesz-max-principle` (problem N047; catalogue P118-Q1 / P083-Q3 / P082-Q2; ATT-eiderman-nazarov-riesz-maximum-principle)
 
@@ -138,8 +138,10 @@ form ℛ^nη for n<d−1." OpenAlex: 0 works citing [EN18] (openness check `cata
 * Flux/average bounds (item 4) bound averages of |R| over spheres from below; they do not bound sup|R| from above.
 * Compactness + reflectionless for **integer** s: flat reflectionless measures exist; the blow-up limit is flat, no contradiction.
 * Infinite flat measures H^s|_L are not in 𝒜_d; their thickenings have |R| ≍ const on the support.
-* Constructions that are locally "line × cross-section" (thin tubes) or planar cannot give counterexamples in d = 3
-  (constructor_A §§2, 4).
+* Constructions that are planar (any continuous profile on a 2-plane, fixed thin thickening), spherical for s = 1, or straight
+  "line × cross-section" tubes (infinite model) cannot give counterexamples in d = 3 (constructor_A Thms 2.3, 4.1, Prop. 4.4).
+* Any argument giving a constant bounded uniformly as s ↑ d−1 (e.g. a perturbation of the s = d−1 harmonic case): impossible,
+  C*(d,s) ≥ ρ_{d−1}(s) → ∞ (constructor_A Thm 4.5).
 * A singular-class positive result does not imply the absolutely continuous case at fixed thickness (thickening transfers
   counterexamples upward, not positive results downward).
 
@@ -152,9 +154,15 @@ form ℛ^nη for n<d−1." OpenAlex: 0 works citing [EN18] (openness check `cata
 | L3 | for 0<s<d−1: MP(d,s) ⟺ (V4); C* ≤ 1 + C_1C′, C′ ≤ c_2C* | [proved] | constructor_A §1, Cor. 1.4 |
 | L4 | far-field bound: s ≥ 1, |R^sμ(x)| ≤ 2(diam supp μ / dist(x, supp μ))^s sup_{supp μ}|R^sμ| | [proved] | constructor_A §1, Lemma 1.5 |
 | L5 | hereditary: C*(m,s) ≤ C*(d,s) for s < m ≤ d | [proved] | constructor_A §2, Prop. 2.1 |
-| L6 | planar class: μ = f dH^m on an m-plane, m−1 ≤ s < m: sup_{ℝ^d}|R^sμ| ≤ C sup_{supp μ}|R^sμ|; s = m−1: C = (1+c_N(s)²)^{1/2}, c_N(s) = √π Γ(s/2+1)/Γ((s+1)/2), c_N(1) = π/2 | [proved] for s = m−1; [conditional on the ENV in-plane principle] for s ∈ (m−1,m) | constructor_A §2, Thm 2.3 |
-| L7 | in d = 3 the planar class satisfies the inequality for every s ∈ [1,2) | [proved] s=1; [conditional on ENV] s∈(1,2) | constructor_A §2 |
-| L8 | line × cross-section model (s = 1, infinite): ratio ≤ 4; thin straight tubes cannot be counterexamples | [proved] (model statement) | constructor_A §4 |
-| L9 | non-integer s: a counterexample sequence yields a nonzero reflectionless measure | [conditional on the lemmas cited in EN18 Thm 2.3] | NOTE §3 item 3; constructor_A §4 |
-| L10 | LP search over axisymmetric densities on surfaces of revolution in ℝ³, s ∈ {1, 1.5}: no large ratio found | [numerical] | constructor_A §3 |
-| L11 | missing lemma (see constructor_A §5) | open | constructor_A §5 |
+| L6 | planar class: μ = f dH^m on an m-plane, 2 ≤ m < d, m−1 ≤ s < m: sup_{ℝ^d}|R^sμ| ≤ (1 + C_1c_g) sup_{supp μ}|R^sμ|; s = m−1: C = (1+c_N(s)²)^{1/2}, c_N(s) = √π Γ(s/2+1)/Γ((s+1)/2), c_N(1) = π/2 | [proved] (the s ∈ (m−1,m) case reproduces the ENV positive-maximum argument in-plane, Lemma 2.2) | constructor_A §2, Thm 2.3 |
+| L7 | in d = 3 every measure with continuous density on a 2-plane satisfies the inequality for every s ∈ [1,2) | [proved] | constructor_A §2, Thm 2.3 |
+| L8 | line × cross-section model (s = 1, infinite): ratio ≤ 4; straight tubes and parallel bundles have |R| ≥ πλ/4 on the support | [proved] (model statement, infinite product) | constructor_A §4, Prop. 4.4 |
+| L9 | non-integer s: a counterexample sequence yields a nonzero reflectionless measure | [conditional on the compactness step (C_s) of EN18 Thm 2.3, not re-verified for s > 1] | NOTE §3 item 3; constructor_A §5.2 |
+| L10 | LP search, axisymmetric piecewise-constant surface densities in ℝ³ (spheres, caps, bands, discs, cylinders, cones, two spheres, nested spheres, disc stacks, annulus + disc), s ∈ {1, 1.5}, with post-check: largest ratios 1.77 (s = 1) and 2.31 (s = 1.5); stable under refinement, saturating as the test point approaches the support; no growth | [numerical] | constructor_A §3 |
+| L11 | missing lemma: (ML_s) = N052(a) in ℝ³ for non-integer s ∈ (1,2) (plus (C_s)); (ML_1) = instability of the line (no μ ∈ 𝒜_3 with θ ≤ 1, |R^1μ| ≤ ε_0 on supp μ, and μ ε_0-close to λH^1 on a line, λ ∈ [1/8,1/2]). MP(3,1) ⟹ (ML_1) [proved]; (ML_1) ⟹ MP(3,1) [conditional on compactness + flatness of 1-reflectionless measures] | open | constructor_A §5.3 |
+| L12 | s = 1, measures f dσ on a round sphere in ℝ³: normal component ≡ −M/2 on the sphere; sup over the sphere = sup over the support (Bochner); θ_μ ≤ 4A; sup_{ℝ³}|R^1μ| ≤ (1 + 4C_1(3,1))A = 2121·A; thin shells are not counterexamples | [proved] | constructor_A §4, Thm 4.1 |
+| L13 | two-point diametral bound robust to constant fields: sup_{supp ν}|R^sν + V| ≥ ν(ℝ^d)/(4 diam^s); isolated dense clusters cannot occur in counterexamples | [proved] | constructor_A §4, Lemma 4.2, Prop. 4.3 |
+| L14 | **explicit lower bound**: for d ≥ 3, 2 ≤ m ≤ d−1, 1 < s < m: C*(d,s) ≥ ρ_m(s) = Γ((m−s)/2)Γ((m+1)/2)/(Γ(m/2)Γ((m+1−s)/2)); C*(d,1) ≥ π/2; in ℝ³: C*(3,s) ≥ (√π/2)Γ(1−s/2)/Γ((3−s)/2) (= 2.62 at s = 1.5, 10.68 at s = 1.9); C*(d,s) ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1 although C*(d,d−1) = 1 | [proved] (closed form via the Riesz composition formula, Landkof (1.1.3), analytically continued; checked numerically to 8 digits) | constructor_A §4, Thm 4.5; §3 |
+| L15 | s = 1, any d, μ ∈ 𝒢_d(1): ∫|R^1μ|²dμ = c²(μ)/6 exactly (untruncated Melnikov–Verdera); counterexamples for s = 1 have c²(μ_n) = o(μ_n(ℝ^d)) | [proved] | constructor_A §5, Prop. 5.1 |
+| L16 | uniform sphere, s = 1: sup_{ℝ³}|R^1σ| / sup_{S²}|R^1σ| = max_{ρ>1} g(ρ) = 1.1997, so C*(3,1) ≥ 1.1997 (superseded by L14) | [proved] (one-variable maximisation) | constructor_A §3 |
+| L17 | d = 2, lines, 0 < s < 1: C*(2,s) ≥ Γ((1−s)/2)/(√πΓ(1−s/2)) → ∞ as s ↑ 1 | [conditional on the closed form of the in-line constant c_1(s)] | constructor_A §4, Remark 4.6 |

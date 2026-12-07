@@ -1,5 +1,6 @@
-STATUS: constructor A, first pass, IN PROGRESS (2026-12-07 23:20 UTC). §§1–4 written (proofs + numerics); §5 (missing lemma) to come.
-No counterexample found; new: Theorem 4.1 (s = 1 on spheres), Theorem 4.5 (C*(d,s) ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1).
+STATUS: constructor A, first pass, COMPLETE draft (2026-12-07 23:35 UTC); not audited. §§1–5 written.
+No counterexample found; new: Theorem 4.1 (s = 1 on spheres), Theorem 4.5 (C*(d,s) ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1),
+Prop. 5.1 (untruncated Menger identity, s = 1); missing lemmas (ML_s), (ML_1) in §5.3.
 
 # Constructor A — maximum principle for s-Riesz transforms below codimension 1 (N047)
 
@@ -386,3 +387,76 @@ discovered this profile independently.
 ρ_1(s) = Γ((1−s)/2)/(√πΓ(1−s/2)) ~ 2/(π(1−s)). That would make the constant of the solved case 0 < s < 1 [EN18] blow up as
 s ↑ 1 = d−1 too. The composition-formula step needs a = 2−s < m = 1, which fails, so this is [conditional on c_1(s) having
 this closed form]; not checked numerically.
+
+---------------------------------------------------------------------------------------------------------------------------
+## 5. Where the argument stops; the smallest missing lemma
+
+**5.1 What is reduced [proved].** MP(3,s) ⟺ the density form θ_μ ≤ C sup_{supp μ}|R^sμ| (Cor. 1.4). Heredity (Prop. 2.1)
+makes d = 3, s ∈ [1,2) the minimal open case. A counterexample sequence μ_n (θ = 1, A_n := sup_{supp}|R^sμ_n| → 0) must
+have the following properties:
+* concentration at scales ≪ diam supp μ_n, since μ_n(ℝ³) ≤ 2A_n(diam)^s (Lemma 1.5);
+* no dense cluster isolated by an empty annulus of ratio ≥ Λ_0 (Prop. 4.3);
+* not planar, at any fixed thickness profile (Thm 2.3);
+* for s = 1: not spherical, and not a thin spherical shell (Thm 4.1);
+* for s = 1: not a straight tube or parallel bundle in the infinite model (Prop. 4.4);
+* not radial [EN18, Prop. 3.1].
+Any valid constant satisfies C*(3,s) ≥ ρ_2(s) ≍ (2−s)^{−1} (Thm 4.5). The numerical search (§3) found largest ratios 1.77
+for s = 1 (hemisphere; above ρ_2(1) = π/2) and 2.31 for s = 1.5 (below ρ_2(1.5) = 2.62, which the LP mesh cannot resolve).
+Neither grows under refinement or as the test point approaches the support.
+
+**Proposition 5.1 (Menger identity, s = 1) [proved].** Let d ≥ 2 and μ ∈ 𝒢_d(1), e.g. μ ∈ 𝒜_d. Then
+  ∫|R^1μ|²dμ = c²(μ)/6,  c²(μ) := ∭c(x,y,z)²dμ(x)dμ(y)dμ(z),
+where c(x,y,z) is the inverse circumradius (0 for collinear triples). Hence c²(μ) ≤ 6A²μ(ℝ^d) with A = sup_{supp μ}|R^1μ|,
+and every counterexample sequence for s = 1 has c²(μ_n) = o(μ_n(ℝ^d)) while θ_{μ_n} = 1.
+*Proof.* Absolute convergence: ∭|K_1(y−x)||K_1(z−x)|dμ³ = ∫(∫|y−x|^{−1}dμ(y))²dμ(x) ≤ Λ_μ²μ(ℝ^d) by (G1); μ has no atoms,
+so coincidences are μ³-null. Hence ∫|R^1μ|²dμ = ∭K_1(y−x)·K_1(z−x)dμ³ and we may symmetrize over the 6 permutations of
+(x,y,z). Take a triangle with sides a = |y−z|, b = |x−z|, c₀ = |x−y|, angles α, β, γ at x, y, z, and circumradius R. Then
+K_1(y−x)·K_1(z−x) + K_1(x−y)·K_1(z−y) + K_1(x−z)·K_1(y−z) = (a cos α + b cos β + c₀ cos γ)/(abc₀).
+Since a cos α + b cos β + c₀ cos γ = R(sin 2α + sin 2β + sin 2γ) = 4R sin α sin β sin γ and abc₀ = 8R³ sin α sin β sin γ,
+this equals 1/(2R²) = c²/2; for collinear triples it is 0. So the 6-term sum is c², and the identity follows. ∎
+
+This is the untruncated Melnikov–Verdera identity. No error term appears because all integrals converge absolutely in 𝒢_d(1).
+
+**5.2 Conditional reductions.**
+* (C_s) *compactness*: weak limits of translated and dilated counterexample sequences, normalised by
+  μ_n(B̄(0,1)) ≥ 1/2, are nonzero s-reflectionless measures ν with θ_ν ≤ 1, in the weak sense of [JN14] (P091). [EN18, Thm 2.3]
+  carries this out for s < 1. Per NOTE §3 item 3, its ingredients other than Prat–Tolsa do not use s < 1. Not re-verified
+  here: **[conditional]**.
+* Non-integer s ∈ (1,2): MP(3,s) ⟸ (C_s) + (F_s), where (F_s) := "every s-reflectionless ν in ℝ³ with θ_ν < ∞ is 0"
+  (= N052(a), open) **[conditional on (C_s), (F_s)]**. Thm 4.5 shows that such a contradiction argument cannot yield
+  constants bounded as s → 2⁻; this is consistent, since it is non-quantitative.
+* s = 1: (F_1) is false (lines). With (C_1) and (Fl_1) := "every 1-reflectionless ν in ℝ³ with θ_ν < ∞ is λH^1|_L for a
+  line L" (reported for s = 1, Tolsa ICM 2026 Q4.10; hypotheses not re-verified), blow-ups of a counterexample at its dense
+  balls are lines λH^1|_L with λ ∈ [1/4, 1/2]. Lines are scale-invariant, so the normalisations available give no
+  contradiction (checked: choosing the minimal scale at which μ(B(x,r)) ≥ r/2 still allows the limit (1/4)H^1|_L).
+
+**5.3 The smallest missing lemma.**
+
+* **(ML_s), non-integer s ∈ (1,2):** (F_s) itself (N052(a) in ℝ³), together with the verification of (C_s). Nothing smaller
+  was isolated. The special classes of §§2, 4 are the cases in which the missing positive-maximum mechanism can be replaced:
+  in-plane ENV, Gauss law, Bochner on S².
+* **(ML_1), s = 1, instability of the line:** there is ε_0 > 0 such that no μ ∈ 𝒜_3 with θ_μ ≤ 1 satisfies both
+  (i) |R^1μ| ≤ ε_0 on supp μ and (ii) |∫φdμ − λ∫_Lφ dH^1| ≤ ε_0 for all 1-Lipschitz φ supported in B(0,1/ε_0), for some
+  line L ∋ 0 and λ ∈ [1/8, 1/2].
+  MP(3,1) ⟹ (ML_1) [proved: testing (ii) with the tent φ = (1−|x|)_+ gives μ(B(0,1)) ≥ λ − ε_0, so θ_μ ≥ 1/10 for
+  ε_0 ≤ 1/40, and Cor. 1.4(b) gives sup_{supp}|R^1μ| ≥ (10c_2C*)^{−1} > ε_0 for small ε_0]. (ML_1) ⟹ MP(3,1) [conditional on
+  (C_1) and (Fl_1): a blow-up limit at a ball with μ_n(B) ≥ r/2 is λH^1|_L with λ ∈ [1/4,1/2]; after translating by ≤ 1 and
+  dilating by 2, condition (ii) holds for large n while (i) holds since A_n → 0]. So, modulo the reflectionless theory, MP(3,1) is exactly the statement that the line is not a limit of
+  continuous-density measures with vanishing field on their support.
+  *Why (ML_1) is plausible (heuristic, not proved).* Near the line, μ must pass from linear density λ ≍ 1 at scale 1 to
+  bounded 3-dimensional density at small scales. A single straight tube costs |R| ≥ πλ_{tube}/4 on the support (Prop. 4.4),
+  so at the tube scale the linear density must be ≲ ε_0. Spreading into a strip costs ≍ πλ at the strip edge (Gauss law,
+  Thm 2.3). Splitting into parallel or branching sub-lines costs ≍ λ on the outer sub-line (Lemma 4.2 with s′ = 0).
+  Wiggling through J scales at angle η lengthens the curve by e^{O(Jη²)}, but costs Menger curvature ≍ Jη²μ(B), which by
+  Prop. 5.1 must be ≲ ε_0²μ(ℝ³).
+  *What a proof would need.* (a) A localized Prop. 5.1:
+    ∫_B|R^1μ|²dμ ≥ c²(μ|_B)/6 − Cθ²μ(ΛB).
+  The constant part of the far field drops out exactly, since ∫R^1(μ|_B)dμ|_B = 0 by antisymmetry, but the O(θ log Λ)
+  mid-range field does not; this is where it stops. (b) A Jones-type lower bound c²(μ|_B) ≳ μ(B)log(λ_top/λ_bottom) for
+  measures that are flat at all scales, without AD-regularity. Neither is available.
+
+**5.4 Status of the question.** Not refuted. No counterexample exists in any of the classes searched or proved (planar,
+spherical for s = 1, radial, axisymmetric surfaces numerically). The answer to "is there C(d,s)" remains open for
+d = 3, s ∈ [1,2). New negative information: C(d,s) must be ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1 (Thm 4.5), so the ENV-type
+constant-1 principle has no bounded-constant continuation below codimension 1. For use in ENV/NToV schemes, the usable
+substitutes proved here are (V3) with explicit constants (Prop. 1.2) and the class results (Thms 2.3, 4.1).

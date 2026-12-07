@@ -1664,8 +1664,20 @@ problems:
   year: 2013
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the exponent improves from 6 to 4, so 2 <= kappa* <= 4 (also with random constants, and with exponent 4 in the log-integrability corollaries); the new step shows that the Rademacher Fourier series which are small on a set E form a space of dimension O(log(1/mu(E))) instead of O(log^2), by a trace argument and the Hanson-Wright inequality, and this is sharp; open: the sharp value (a doubling lemma would give 3)'
   openness_file: catalog/openness/C1_random_zeros.md
+  target: rademacher-exponent
+  progress: partial
+  result: partial
+  short_title: The exponent in the distributional inequality for Rademacher Fourier series
+  keywords:
+  - Rademacher Fourier series
+  - random analytic functions
+  - log-integrability
+  - Hanson-Wright inequality
+  - Turan-type lemma
+  - spectral subspaces
+  - remez-type inequality
 - id: N081
   slug: remove-the-loss-in-the-local-asymmetry-bound-on
   title: Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces

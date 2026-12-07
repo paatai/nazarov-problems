@@ -28,9 +28,9 @@ Independence: every verdict below was fixed before I opened `AUDIT.md` (the laun
 | 9 | §3.7 recursion and **Theorem A** ($\kappa^*\le4$, random constants $\lVert b\rVert_\infty<\frac1{20}\lVert f\rVert_2$) | proved, audit pending | **VALID** | — |
 | 10 | §3.8 corollaries: $\mu\{\lvert f-b\rvert<e^{-\lambda}\lVert f\rVert\}\le2e^{-c\lambda^{1/4}}$, $\int\lvert\log\lvert f-b\rvert\rvert^p\le(Cp)^{4p}$ | proved given A | VALID | — |
 | 11 | §1 exponent budget: $6=2\cdot2+1+1$, total $\int_\mu^1n(x)^2\log\frac1x\frac{dx}x$ | re-derived | VALID WITH FIXES | notation (fix 2) |
-| 12 | Lemma 2.4 ((F1)): $\le N$ frequencies $\Rightarrow\int_Q\lvert f\rvert^2\le(A/\mu)^{2N+1}\int_E\lvert f-b\rvert^2$ | proved | VALID | — |
+| 12 | Lemma 2.4 ((F1)): $\le N$ frequencies $\Rightarrow\int_E\lvert f-b\rvert^2\ge\frac9{10}(\mu/A)^{2N+1}\lVert f\rVert_2^2$ | proved | VALID | — |
 | 13 | Lemma 2.5: Lemma 2.2 sharp up to constants | proved | VALID | optional (fix 6) |
-| 14 | Lemma 4.1: $(C_\tau)$ relaxed to $\mu(E\setminus(E-kt))\le\mu^A$ | proved | VALID WITH FIXES | range of $n$ (fix 1) |
+| 14 | Lemma 4.1: $(C_\tau)$ relaxed to $\mu(\bigcap_{k\le n}(E-kt))\ge\frac12\mu^A$, $t\in(0,\tau]$ | proved | VALID WITH FIXES | range of $n$ (fix 1) |
 | 15 | Example 4.2: the naive choice of $\tau$ fails | proved | VALID | — |
 | 16 | §4.4: DL $\Rightarrow\kappa^*\le3$; gain $\mu n^{-\alpha}$ per step $\Rightarrow3+\alpha$; concentric arcs (iv) | proved | VALID | — |
 | 17 | Lemma 4.3: single-scale sets, $\Delta_{\ell/2}(E)\ge\frac\mu4$ (one step gains $\frac\mu8$) | proved | VALID | — |
@@ -130,7 +130,8 @@ $\log D(\mu)\lesssim\int_\mu^1n(x)^2\log\frac1x\frac{dx}x\asymp\log^4\frac1\mu$.
 - Lemma 3.4: NNS §2.13 gives $\frac\mu2<\mathcal P(\Omega_1)\le2\mu$ using only $n\ge2$ (via $\int_0^1\Delta_t(E)dt=\int m(E_\omega)(1-m(E_\omega))d\mathcal P$);
   $(\mathrm I)\ge0.9025\cdot\frac\mu2\|f\|^2\ge0.45\mu\|f\|^2$; $2\int_F|b|^2\le\frac{\mu}{100n}\|f\|^2$; $2\int_F|f|^2\le\frac{8e\mu}n\log\frac n{2\mu}\|f\|^2\le\frac\mu{10}\|f\|^2$
   iff (P2). (P2) re-checked: at $(C_2,L)=(2000,2.59)$, $C_2L=5180$ versus $80e(L+\log(1.0002C_2)+\log L)=2423$; both partial
-  derivatives positive; numerically the margin $n-80e\log\frac n{2\nu}$ is $\ge3448$ on $(10^{-300},0.9)$ (`code_audit/bookkeeping.out`). Correct.
+  derivatives positive; numerically the margin $n-80e\log\frac n{2\nu}$ is $\ge3448$ on a geometric grid of $(10^{-300},0.9)$
+(`code_audit/bookkeeping.out`). Correct.
 - §3.7: $\psi$ increasing ($x/n(x)$ increasing since $n$ is non-increasing), $\psi(x)\le\frac98x$; the three cases combine because
   $\widetilde L\ge\frac3\nu>2$ and $D\ge1$; $\log^2\frac{12}{\mu_k}=\frac{4n(\mu_k)}{\mu_k}(\mu_{k+1}-\mu_k)\log^2\frac{12}{\mu_k}\le80C_2\int_{\mu_k}^{\mu_{k+1}}\log^3\frac{12}x\frac{dx}x$
   (uses $x\le\frac54\mu_k$ and $\log\frac{12}{\mu_k}\le2\log\frac{12}x$); $\int_\nu^{1.13}\log^3\frac{12}x\frac{dx}x\le\frac14\log^4\frac{12}\nu$. Correct.
@@ -184,8 +185,9 @@ not used anywhere. §4.5's "polynomial-cost doubling $\Rightarrow\kappa^*=2$" ($
 
 ### 2.12 Section 5 — VALID
 $W_E$ is $T_E$-invariant, so the cross terms vanish and $\int_E|f|^2\ge\frac\mu2\|f_2\|^2$; hence $\|f_2\|\le\sqrt{2\delta/\mu}\|f\|$. The
-frequency count from Lemma 2.4 ($b=0$): $(\mu/A)^{2N+1}\le\delta$ forces $N\ge\frac{\log(1/\delta)}{2\log(A/\mu)}-\frac12$; for $\delta\ge(\mu/A)^2$ the
-claimed bound $c\log\frac1\delta/\log\frac2\mu$ is $<1$ for small $c$ and holds trivially. Correct (the constant $c$ must be taken small).
+frequency count from Lemma 2.4 ($b=0$): $\frac9{10}(\mu/A)^{2N+1}\le\delta$ forces $N\ge\frac{\log(0.9/\delta)}{2\log(A/\mu)}-\frac12$; for
+$\delta\ge(\mu/A)^2$ the claimed bound $c\log\frac1\delta/\log\frac2\mu$ is $<1$ for small $c$ and holds trivially. Correct (the constant $c$
+must be taken small).
 
 ### 2.13 Section 1 bookkeeping — VALID (notation fix)
 Re-derived: $\log D\asymp\sum_{\rm steps}n\log\frac n\Delta$ with $\Delta\asymp\frac\mu n$ and $\asymp n$ steps per doubling, i.e.

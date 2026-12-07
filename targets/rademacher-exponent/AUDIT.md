@@ -20,6 +20,21 @@ From `blind_statements.md`, `NOTE.md` §§1–3, NNS (read in full) and Hanson�
   naive substitution (as phrased in the blind statement) is false in two places, fixed in the blind's §3.9: the bad subspace must be redefined through
   T_E, and the long-sections step must be redone, which needs n ≥ C log(2/μ).
 - R4 (few frequencies): the L² Turán lemma on each section plus Jensen gives (C/μ)^{2N+1}, i.e. exponent 2.
-Status: R1–R4 blind-verified; hostile audit (bc-15efb54e…) running — it should confirm that constructor A's proof contains (or needs) the two
-repairs of the blind's §3.9.
+Status: R1–R4 blind-verified.
+
+## Hostile audit (all claims + literature; bc-15efb54e…, `audit_hostile.md`), finished 2026-12-07 15:09 PT — recorded by the coordinator
+**No fatal error. Theorem A (κ* ≤ 4, with random constants) VALID**; Lemmas 2.1, 2.2 and Corollary 2.3 VALID — Corollary 2.3 gives exactly what NNS §2.11
+uses (the random constant b enters only through the one-dimensional span of the projection of 1_E·b, as in NNS), so constructor A's proof already contains
+what the blind's §3.9 repairs; exponent bookkeeping: NNS Appendices A–C and §§2.11–2.15 never tie n to μ; with n ≍ log(1/μ) each step costs
+exp(O(log²)) and the total is ∫ n² log(1/x) dx/x ≍ log⁴. VALID: Lemmas 2.4, 2.5, 3.1–3.4, 4.3, Example 4.2, §5; DL correctly tagged open. VALID WITH
+FIXES: Lemma 4.1 (its constant holds only for n ≤ 2AC₂ log(12/μ); not used by Theorem A). Minor: §1 table notation, a typo in §3.2, §5's c must be small.
+Numerics: exact eigenvalue counts of T_E over 8 families of sets agree with dim W_E = O(log(1/ν)); one family shows the constant in Lemma 2.2 cannot be
+below about 7.6. Literature: about 30 citing works and targeted arXiv searches show no improvement of 6 (every work quotes 6; Nishry's thesis calls 6
+"(probably) not the best possible"); κ* ≤ 4 new as far as we can tell; Lemma 2.1 known in substance (Tao–Vu projection lemma, Hanson–Wright, Talagrand).
+
+## Coordinator's conclusion (2026-12-07 15:09 PT)
+- **VERIFIED (hostile + blind):** Theorem A — κ* ≤ 4 (∫_Q|f|² ≤ exp(C log⁴(2/μ(E))) ∫_E|f − b|², random constants allowed; log-integrability corollaries with
+  exponent 4), new as far as we can tell; the dimension lemma (bad subspace of dimension O(log 1/μ), sharp — Lemma 2.5); Lemma 2.4 (few frequencies obey
+  exponent 2).
+- **N080: PARTIAL** — 2 ≤ κ* ≤ 4 now; open: the sharp value (Lemma DL would give κ* ≤ 3).
 

@@ -36,7 +36,8 @@ random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184
 \textbf{25} (2014), no.~3, 467--494; arXiv:1301.0529; DOI 10.1090/S1061-0022-2014-01300-3~\cite{NNS14}, Section~1.2, Theorem~1.1
 and the remark after it (p.~3 of the arXiv v1 PDF); the example is in Section~4 ``An example'' (p.~18).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: $\kappa^*\le4$ (improving $6$) --- see the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -98,7 +99,28 @@ small probability in $\Omega$. The source does not conjecture a value of $\kappa
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial
+
+\begin{quote}
+\textbf{The exponent $4$.} There is an absolute $C$ such that for every $f\in L^2_{\tt RF}$, every random constant $b$ with $\|b\|_\infty<\frac1{20}\|f\|_2$ and every
+measurable $E\subset Q$ with $\mu(E)>0$,
+\[
+\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log^4\frac2{\mu(E)}\Bigr)\int_E|f-b|^2\,d\mu .
+\]
+Hence $2\le\kappa^*\le4$, and the log-integrability statements of \cite{NNS14} hold with exponent $4$ in place of $6$; as far as we can tell this
+is the first improvement of $6$.
+
+\emph{The new step.} Let $T_E$ be the compression of multiplication by $\mathbf 1_E$ to $L^2_{\tt RF}$. Its spectral subspace for $[0,\frac12\mu(E))$ ---
+the Rademacher Fourier series that are small on $E$ --- has dimension $O(\log\frac2{\mu(E)})$ (instead of $O(\log^2\frac2{\mu(E)})$ in \cite{NNS14});
+the proof is a trace argument combined with the lower tail of Rademacher quadratic forms (Hanson--Wright inequality), and the bound is sharp up to the
+constant. Feeding this dimension into the scheme of \cite{NNS14}, every step costs $\exp(O(\log^2\frac1\mu))$, and the iteration over dilations of $\mu(E)$
+gives $\log^4$.
+
+\noindent\emph{Still open:} the sharp value of $\kappa^*$; a doubling lemma (proved here for single-scale sets) would give $\kappa^*\le3$.
+\end{quote}
+
+Audit record: \texttt{targets/rademacher-exponent/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/rademacher-exponent/}).
 
 \begin{thebibliography}{99}
 \bibitem{Ka26} S.~Kawada, \emph{Universal radial laws for random polynomials: Erd\H{o}s Problem \#522 and non-universal
