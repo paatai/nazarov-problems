@@ -40,3 +40,17 @@ Open: necessity of (8.4) for w, v > 0 a.e. or for doubling weights. Numerics N1�
   relied on LSUT's published check for the boundedness, and reconstructed ‖H_0‖ = ∞ independently); (5) bounded weights satisfy (8.4) (Lemma 7 / G5).
 - Open: necessity of (8.4) alone for weights positive a.e. (or doubling). The auditor's strengthenings S1, S2 (literal/Sarason settings for (8.2), (8.3),
   (8.5), (8.6)) are auditor-verified only; sketch S3 is unaudited.
+
+## Hostile audit B — constructor B, counterexample in the class (R4) (2026-12-07 02:50 PT)
+- Report: `audit_hostile_B.md` (audited `constructor_B.md` md5 785aba1c…, against the final paper main.tex md5 a4c64725…). Every step re-derived
+  by hand. `code_B/check_B.py` rerun: identical output. Independent numerics in `code_auditB/` cover the constants, plus a direct evaluation of
+  U, W, V and their gradients at 60 cone points for N = 13 and 14. Every inequality holds there, with factors 2–45 to spare.
+- Per item: class (R4) **VALID**. Boundedness **VALID WITH FIXES**: F1, wording only — Lemma 1.3(2) should say "for a.e. s", not "for every s". It is
+  conditional exactly on the paper's Prop. 7.3, as Theorem D is. ‖H₀‖ ≥ 0.5127 c⋆ √N for N ≥ 13, hence ‖H₀‖ = ∞: **VALID**; it uses only unconditional
+  results of the paper, and the inequalities taken from the proof of Lemma 7.4 are quoted exactly. Failure of (8.2), (8.3), (8.5), (8.6) at z_N with ratios ≥ cN:
+  **VALID**. S3 is unbounded with the paper's ε_N: **VALID**. No doubling w + u arises from one function added to both weights: **VALID**.
+- Overall: **VALID WITH FIXES** (F1 minor; F2 optional, wording on which inputs are conditional). Conditional on Prop. 7.3: Problem 8.3 is answered NO for
+  weights positive a.e. and in (R3), (R4), (R5); Problem 8.4 is answered NO in (R4). The doubling versions of both remain open.
+- Novelty: **NEW AS FAR AS WE CAN TELL**. Searches covered all works citing NTV 1999 and the main two-weight Hilbert transform papers, plus arXiv
+  and the web. No work studies the necessity question. The only known failure of the related pivotal condition (LSUT 2012) uses point masses,
+  and for A∞ or doubling pairs the pivotal condition cannot fail.

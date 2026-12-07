@@ -411,3 +411,28 @@ Optional:
 Notes for the coordinator (not paper changes): `STATUS.md` item 10 and its [LPS] References entry can be updated (the full text of [LPS]
 is open access and agrees with the paper's labels Corollary 2 and Proposition 1). No proof gap was found anywhere in the paper.
 
+## Re-review (round 1)
+
+Re-reviewed version: `main.tex` md5 000ea833fd9f7934056fb1c0faf75301 (816 lines), `main.pdf` md5 eabbffc6cd6d582d819e1cd70a422479
+(19 pp.), with `REVISIONS.md`, `STATUS.md` and `code/`. Compared by `diff` against my copy of the refereed `main.tex` (md5 36407df2…).
+Started 2026-12-07 10:45 UTC; scratch work in `/tmp/aud2/rr1/`. Status: **in progress**.
+
+### R.1 The strengthening of Theorem 1.6(a): my derivation, written before reading the new proof in `main.tex`
+
+Claim to prove: for every closed ellipse E centred at 0 with semi-axes a ≥ b, lim L_λ(E)/L̃_λ(E) ≤ 1.12 + 0.45(a/b)^{1/2}.
+
+The unchanged part of §6 gives ρ(E) ≤ S(E)/(√2 Λ̃(E)) (Theorem 1.2(iii)), S(E) ≤ (π/2)Λ̃(E) + (∫_{ℝ²∖Q}A²)^{1/2} (√(x+y) ≤ √x + √y,
+Cauchy–Schwarz on Q with |Q| = 1, Tonelli, and the tiling of ℝ²∖Q by the Q + n, n ≠ 0, up to null sets), and Λ̃(E) ≥ 1.8006 b^{1/2}
+((6.1), checked in the first round). So everything rests on a bound for ∫_{ℝ²∖Q}h^{−3}, h(ξ) = (a²(ξ·u)² + b²(ξ·v)²)^{1/2}.
+
+*Key estimate: ∫_{ℝ²∖Q}h^{−3} ≤ 4π/(ab²).* If ξ ∉ Q then |ξ|_∞ > ½, so |ξ| > ½. Put y = (ξ·u, ξ·v) (an isometry) and z = (ay₁, by₂), so
+dξ = dy = dz/(ab) and h = |z|. The condition |y| ≥ ½ reads z₁²/a² + z₂²/b² ≥ ¼, and since a ≥ b, z₁²/a² + z₂²/b² ≤ |z|²/b²; hence
+|z| ≥ b/2 on the image of {|ξ| ≥ ½}. Therefore
+∫_{ℝ²∖Q}h^{−3}dξ ≤ (ab)^{−1}∫_{|z|≥b/2}|z|^{−3}dz = (ab)^{−1}·2π∫_{b/2}^∞r^{−2}dr = (ab)^{−1}·2π·(2/b) = 4π/(ab²).
+(The old bound was 16√2/(ab²) ≈ 22.6/(ab²); 4π ≈ 12.57. For the disc, a = b, the exact value over ℝ²∖Q is 8√2 ≈ 11.31 < 4π, so the new
+bound is not far from sharp there; for a ≫ b the exact value over {|ξ| ≥ ½} is 8E(k)/(ab²) → 8/(ab²), E the complete elliptic integral.)
+
+*Consequence.* ∫_{ℝ²∖Q}A² = (ab/π)²∫_{ℝ²∖Q}h^{−3} ≤ 4a/π, so (∫_{ℝ²∖Q}A²)^{1/2} ≤ 2(a/π)^{1/2} = 1.128379…a^{1/2}, and
+ρ(E) ≤ π/(2√2) + 1.128379/(√2·1.8006)·(a/b)^{1/2} = 1.110721… + 0.443122…(a/b)^{1/2} ≤ 1.12 + 0.45(a/b)^{1/2}.
+(With the exact Λ̃ lower bound 4√2/π instead of 1.8006 the coefficient is exactly √π/4 = 0.443113….) **The strengthened statement is true.**
+

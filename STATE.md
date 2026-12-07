@@ -98,8 +98,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)
   in (R4) with H bounded, ‖H₀‖ = ∞, and (8.2), (8.3), (8.5), (8.6) failing — would answer the paper's Problems 8.3 ((R2)–(R5)) and 8.4
-  negatively; S3 as written is unbounded; no doubling w + u possible; doubling open. Hostile + literature (bc-60a1cfd0…) and blind level 1
-  (bc-d00ab18b…; may use the final paper): running.
+  negatively; S3 as written is unbounded; no doubling w + u possible; doubling open. Hostile + literature: VALID WITH FIXES (one wording
+  fix; novelty: new as far as we can tell). Blind level 1 (bc-d00ab18b…; may use the final paper): running — the only remaining check.
 
 ## Eighth wave (launched 21:56 PT; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
 - weak-boundedness (P030-Q2 / N036, implications between four weak-boundedness conditions for CZOs on non-doubling measures): constructor A claims (23:51 PT) that in ℝ², d = 1,

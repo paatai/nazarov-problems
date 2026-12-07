@@ -37,22 +37,23 @@ def params(Q, delta0, N, dt=float):
     """Eigenvalue sequences of [DPTV, (4.7)-(4.10)] for generations 0..N.
 
     dt=np.longdouble keeps alpha_n ~ r^n and |I| = 4^{-n} representable for N of several thousands.
+    The relations alpha^# = c alpha, beta^# = c beta (c = alpha_0^#/alpha_0) are imposed exactly:
+    computed naively, alpha^#/beta^# = alpha/beta is an unstable fixed point of the recursion
+    (rounding errors grow by 1 + q^2/(1-q^2) per generation).
     """
     Q, delta0, qq = dt(Q), dt(delta0), dt(q)
     r = dt(2) - dt(1) / Q
     a, b = dt(1), (delta0 / qq) ** 2       # alpha_0 = 1, beta_0 from delta_0 = q sqrt(beta_0/alpha_0)
-    a_s, b_s = Q / b, Q / a                # alpha_0^# beta_0 = alpha_0 beta_0^# = Q
+    c = Q / (a * b)                        # alpha_0^# = Q/beta_0 = c alpha_0, beta_0^# = Q/alpha_0 = c beta_0
     out = []
     for n in range(N + 1):
         d = qq * np.sqrt(b / a)
         at = (a - d * d * b) / (1 - d * d)
-        bt = (b - d * d * a) / (1 - d * d)
-        ats = (a_s - d * d * b_s) / (1 - d * d)
-        bts = (b_s - d * d * a_s) / (1 - d * d)
-        s = at * bts / Q
-        out.append(dict(a=a, b=b, a_s=a_s, b_s=b_s, d=d, th=np.arctan(d),
-                        at=at, bt=bt, ats=ats, bts=bts, s=s))
-        a, b_s, a_s, b = r * at, bts / (s * r), r * ats, bt / (s * r)
+        bt = b * (1 - qq * qq) / (1 - d * d)   # = (b - d^2 a)/(1 - d^2), as d^2 a = q^2 b
+        s = c * at * bt / Q
+        out.append(dict(a=a, b=b, a_s=c * a, b_s=c * b, d=d, th=np.arctan(d),
+                        at=at, bt=bt, ats=c * at, bts=c * bt, s=s))
+        a, b = r * at, bt / (s * r)
     return out, r
 
 
@@ -178,20 +179,13 @@ def apply_ops(ell, S_rng, g, which):
     """L_D g or R_D g (or transposes) for piecewise constant g (n_pieces x 2)."""
     cs = np.concatenate([np.zeros((1, 2)), np.cumsum(ell[:, None] * g, axis=0)])
     x = np.concatenate([[0.0], np.cumsum(ell)])
+    rng = np.asarray([t[2:] for t in S_rng])
+    a, m, b = rng[:, 0], rng[:, 1], rng[:, 2]
+    src, dst = {"L": ((a, b), (a, b)), "R": ((a, m), (m, b)), "Rt": ((m, b), (a, m))}[which]
+    avg = (cs[src[1]] - cs[src[0]]) / (x[src[1]] - x[src[0]])[:, None]
     diff = np.zeros((len(ell) + 1, 2))
-    for (n, phi, a, m, b) in S_rng:
-        if which == "L":
-            avg = (cs[b] - cs[a]) / (x[b] - x[a])
-            diff[a] += avg
-            diff[b] -= avg
-        elif which == "R":          # <g>_{I-} 1_{I+}
-            avg = (cs[m] - cs[a]) / (x[m] - x[a])
-            diff[m] += avg
-            diff[b] -= avg
-        elif which == "Rt":         # <g>_{I+} 1_{I-}
-            avg = (cs[b] - cs[m]) / (x[b] - x[m])
-            diff[a] += avg
-            diff[m] -= avg
+    np.add.at(diff, dst[0], avg)
+    np.add.at(diff, dst[1], -avg)
     return np.cumsum(diff, axis=0)[:-1]
 
 

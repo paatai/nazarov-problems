@@ -1,0 +1,292 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\Ac}{\widetilde{A}}
+\newcommand{\mes}{\operatorname{mes}}
+\raggedbottom
+
+\begin{document}
+
+\title[A transport proof of the sharp dilation inequality]{A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60E15, 52A40; Secondary 26D15, 49Q22}
+\keywords{Dilation inequality, $\kappa$-concave measures, log-concave measures, transport maps, transference plans, Knothe map, localization}
+
+\begin{abstract}
+For a Borel subset $A$ of a convex set $K$ and $\delta\in(0,1)$, let $A_\delta$ be the set of points $x\in A$ such that $A$ occupies at least the proportion $1-\delta$ of every segment in $K$ that contains $x$. Bobkov and Nazarov proved the sharp dilation inequality $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$ for $\kappa$-concave probability measures $\mu$, $-\infty<\kappa\le1$. Their proof uses localization and, in dimension one, a surgery of the set and a decreasing rearrangement of the density. They remarked that it is not known whether sharp dilation-type inequalities can be reached by suitable transference plans, even in dimension one. We give a proof in dimension one in which $\kappa$-concavity enters only through the concavity of the increasing maps that push the extremal measure of Bobkov and Nazarov forward to $\mu$ or to normalized restrictions of $\mu$: for each gap of the closed core of $A_\delta$ and each side of it, the equality case of the extremal measure is transported to $\mu$ by such a map. The proof uses no localization, no surgery and no rearrangement of $\mu$. It uses one monotone map for each side of each gap, not a single global plan. We also show that the information used in Bobkov's transference-plan arguments, namely the $\delta$-property along the segments of the plan together with $\kappa$-concavity, does not imply the sharp inequality: for the exponential measure on a half-line and every $\delta\in(0,1)$ we construct sets that satisfy this information and violate the inequality.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Dilation-type inequalities}\label{sec:intro-dilation}
+Let $K\subset\R^n$ be an open convex set, let $A\subset K$ be a Borel set and let $\delta\in[0,1]$. Following Nazarov, Sodin and Volberg \cite{NSV} and Bobkov and Nazarov \cite{BN}, put
+\begin{equation}\label{eq:Adelta}
+A_\delta=\bigl\{x\in A:\ \mes(A\cap\Delta)\ge(1-\delta)\mes(\Delta)\ \text{for every interval }\Delta\subset K\text{ such that }x\in\Delta\bigr\},
+\end{equation}
+where $\mes$ denotes one-dimensional Lebesgue measure on the segment $\Delta$ \cite[p.~54]{BN}. As in \cite[\S2, p.~57]{BN}, the intervals are the closed segments $[a,b]$ joining two points $a,b\in K$, and a degenerate segment carries the Dirac measure, so that for it the condition only says that $x\in A$. It suffices to consider the segments that have $x$ as an endpoint \cite[Remark in \S1]{NSV}, \cite[p.~57]{BN}. For example, if $A$ is the complement in $K$ of an open, convex, centrally symmetric set $B\subset K$, then $A_\delta=K\setminus(\frac2\delta-1)B$ \cite[p.~54]{BN}.
+
+For $u,v\ge0$, $t\in(0,1)$ and $\kappa\in[-\infty,1]$ let $M_\kappa(u,v;t)=(tu^\kappa+(1-t)v^\kappa)^{1/\kappa}$ if $\kappa\notin\{0,-\infty\}$, $M_0(u,v;t)=u^tv^{1-t}$ and $M_{-\infty}(u,v;t)=\min\{u,v\}$; for $\kappa<0$ we put $M_\kappa(u,v;t)=0$ if $uv=0$. The function $M_\kappa(\cdot,\cdot;t)$ is positively homogeneous of degree one. A probability measure $\mu$ on $\R^n$ is called \emph{$\kappa$-concave} if
+\begin{equation}\label{eq:kconc}
+\mu_*\bigl(tX+(1-t)Y\bigr)\ \ge\ M_\kappa\bigl(\mu(X),\mu(Y);t\bigr)
+\end{equation}
+for all Borel sets $X,Y\subset\R^n$ with $\mu(X)\mu(Y)>0$ and all $t\in(0,1)$; here $tX+(1-t)Y=\{tx+(1-t)y:x\in X,\,y\in Y\}$ and $\mu_*$ is the inner measure. See \cite[(1.4)]{BN} and Borell \cite{Bor74,Bor75}. For $\kappa\le0$ the restriction $\mu(X)\mu(Y)>0$ is immaterial, because then the right-hand side of \eqref{eq:kconc} vanishes when $\mu(X)\mu(Y)=0$. The condition becomes stronger as $\kappa$ increases; $\kappa=0$ gives the log-concave measures, and the normalized Lebesgue measure on a convex body in $\R^n$ is $\frac1n$-concave \cite[p.~55]{BN}. In dimension one, Borell's description of $\kappa$-concave measures \cite{Bor75} (see \cite[p.~59 and Lemma~3.1]{BN}) says the following: a $\kappa$-concave probability measure on $\R$ that is not a point mass is concentrated on an open interval $K$, its \emph{supporting interval}, and has there a positive density $p$ such that $p^{\kappa/(1-\kappa)}$ is concave if $0<\kappa<1$, $\log p$ is concave if $\kappa=0$, $p^{\kappa/(1-\kappa)}$ is convex if $\kappa<0$, and $p$ is constant if $\kappa=1$.
+
+For $-\infty<\kappa\le1$ and $\delta\in[0,1]$ put
+\begin{equation}\label{eq:phi}
+\varphi_{\kappa,\delta}(u)=M_\kappa(u,1;\delta)=\bigl(\delta u^\kappa+1-\delta\bigr)^{1/\kappa}\quad(\kappa\ne0),\qquad \varphi_{0,\delta}(u)=u^\delta .
+\end{equation}
+
+\begin{theorem}[Bobkov and Nazarov {\cite[Theorem~1.1]{BN}}]\label{thm:BN}
+Let $\mu$ be a $\kappa$-concave probability measure on $\R^n$, $-\infty<\kappa\le1$, with supporting convex set $K$. For every Borel set $A\subset K$ and every $\delta\in[0,1]$ such that $\mu(A_\delta)>0$,
+\begin{equation}\label{eq:main}
+\mu(A)\ \ge\ \varphi_{\kappa,\delta}\bigl(\mu(A_\delta)\bigr)=\bigl(\delta\,\mu(A_\delta)^\kappa+1-\delta\bigr)^{1/\kappa}.
+\end{equation}
+\end{theorem}
+
+For $\kappa=0$, \eqref{eq:main} reads $\mu(A)\ge\mu(A_\delta)^\delta$; this is the theorem of Nazarov, Sodin and Volberg \cite[\S1]{NSV}, proved there for the uniform measure on a convex body and for log-concave measures. The sharp form for all $\kappa$ was asked for by Bobkov \cite[p.~1080]{Bob07} and proved by Bobkov and Nazarov \cite{BN} and, independently, by Fradelizi \cite[Theorem~1]{Fra}, in an equivalent form for $s$-concave measures. The cases $\delta=0$ and $\delta=1$ are trivial \cite[pp.~57--58]{BN}. The function $\varphi_{\kappa,\delta}$ cannot be improved: equality holds for an explicit one-dimensional measure $\nu_\kappa$ and half-lines \cite[\S6]{BN}; see Lemma~\ref{lem:model}(d) below.
+
+All proofs of \eqref{eq:main} that we know of use localization. Nazarov, Sodin and Volberg \cite{NSV} reduce the problem to dimension one by a bisection (needle) argument and prove the one-dimensional lemma in their Appendix. There they decompose the complement of the core into intervals. The \emph{regular} intervals, on which the density is monotone, are treated by an integration by parts. The (at most one) \emph{exceptional} interval, which contains the mode of the density, is treated by a surgery of the set, followed by the decreasing rearrangement of the density and a comparison with an exponential density. Bobkov and Nazarov \cite{BN} reduce the problem to dimension one by the Lov\'asz--Simonovits localization lemma \cite{LS} (\cite[Lemmas~3.2 and~3.3]{BN}). They then isolate the interval argument of \cite{NSV} for unimodal densities (\cite[Proposition~4.1 and Lemma~4.2]{BN}), show that the decreasing rearrangement preserves $\kappa$-concavity (\cite[\S5]{BN}), and conclude with a transport step for half-lines (\cite[Lemma~6.1]{BN}; see Lemma~\ref{lem:T} below). Fradelizi \cite[\S4]{Fra} uses the localization theorem of Fradelizi and Gu\'edon \cite{FG}. For $s\le\frac12$ it reduces the problem to one-dimensional measures that are $s$-affine on a segment, and the one-dimensional step then uses only the monotonicity of their densities; for $\frac12<s\le1$ he refers to the one-dimensional argument of \cite{NSV}. Klartag's needle decomposition \cite{Kla}, obtained from an $L^1$ optimal transport problem, can replace the localization lemma. Tsuji \cite{Tsu} uses it for dilation inequalities on weighted Riemannian manifolds, and in his one-dimensional step he again relies on the decreasing rearrangement of \cite{NSV,BN} \cite[Remark~4.2]{Tsu}.
+
+\subsection{The question}\label{sec:intro-question}
+Bobkov \cite{Bob03,Bob07} obtained weaker forms of \eqref{eq:main} by transference plans; see \S\ref{sec:intro-BB}. In the introduction of \cite{BN} (\S1, p.~56) Bobkov and Nazarov write:
+\begin{quote}
+Using a transportation argument, somewhat weaker forms of (1.2)--(1.3) and (1.5), including suitable functional formulations, similar to (1.6), were derived in [1--2]. The transport approach, interesting in itself, goes back to the work of H.~Knothe [12] about certain generalizations of the Brunn--Minkowski inequality. J.~Bourgain [5] developed it to study large deviations of polynomials over high-dimensional convex bodies. As it turned out, basic ideas in this approach may properly be adapted to the full range in the hierarchy of convex measures and allow one to involve general functionals rather than polynomials, only.
+
+It is, however, not known whether one may reach sharp dilation-type inequalities by virtue of suitable transference plans, even in dimension one. Instead, here we apply the Lov\'asz--Simonovits localization lemma and with some modifications involve the arguments, proposed in [15] for the log-concave case in dimension one.
+\end{quote}
+In this quotation, [1], [2], [5], [12] and [15] are \cite{Bob03}, \cite{Bob07}, \cite{Bou}, \cite{Kno} and \cite{NSV}; (1.5) of \cite{BN} is our \eqref{eq:main}, (1.2) and (1.3) of \cite{BN} are its cases $\kappa=0$ and $\kappa=\frac1n$ (normalized Lebesgue measure on a convex body), and (1.6) of \cite{BN} is a functional form of it.
+
+The same question appears in Bobkov's papers. In \cite[Remark~2.3, p.~156]{Bob03}, after quoting the sharp inequality of \cite{NSV} and Gu\'edon's sharp inequality for symmetric convex sets, he writes: ``We do not know whether the argument based on the transference plans can appropriately be modified to reach the sharp forms (2.9)-(2.10).'' In \cite[\S4, p.~1080]{Bob07}, after his Theorem~4.1 (inequality \eqref{eq:Bob07} below): ``Although (4.2) is somewhat weaker, we do not know whether the more general inequality (4.1) can be sharpened in a similar manner as $\mu(F)\ge(\delta\mu(F_\delta)^\kappa+(1-\delta))^{1/\kappa}$.'' Nazarov, Sodin and Volberg also invite a different proof of their one-dimensional lemma: they ``offer such a reader to try to prove the lemma by himself before reading our proof in the Appendix in the hope that he might be able to come up with a nicer proof than that of ours, which, though completely natural, lacks in elegance'' \cite[\S1, p.~4 of the arXiv version]{NSV}.
+
+\subsection{Bobkov's transference-plan method}\label{sec:intro-BB}
+The method goes back to Knothe \cite{Kno} and was developed by Bourgain \cite{Bou}. In the form of \cite[proof of Theorem~4.1]{Bob07} (see \cite[proof of Theorem~2.1]{Bob03} for $\kappa=0$) it runs as follows. Let $F\subset K$ be a Borel set and let $G\supset F$ be open. Take a regular set $C\subset K$ (for instance a finite union of open balls) with $\mu(C\cap F_\delta)>0$, let $\mu_C=\mu(\cdot\cap C)/\mu(C)$ be the normalized restriction of $\mu$ to $C$, and let $T\colon C\to K$ be the triangular (Knothe) map that pushes $\mu_C$ forward to $\mu$. For $t\in(0,1)$ put $T_t(x)=tx+(1-t)T(x)$. The $\kappa$-concavity of the density of $\mu$ and an estimate of the Jacobian of $T_t$ give \cite[(4.4)--(4.7)]{Bob07}
+\[
+\mu(G)\ \ge\ M_\kappa\bigl(1,\mu(C)^{-1};t\bigr)\,\mu\bigl(\{x\in C:\ T_t(x)\in G\}\bigr).
+\]
+For $x\in C\cap G_\delta$, the definition of $G_\delta$ applied to the segment joining $x$ and $T(x)$ gives $\mes\{t\in(0,1):T_t(x)\in G\}\ge1-\delta$ (``with $y=T(x)$'' \cite[p.~1082]{Bob07}). Integrating over $x$ and using a pigeonhole argument in the time variable $t$, and then approximating, Bobkov obtains \cite[Theorem~4.1]{Bob07}: if $\mu(F_\delta)>0$, then
+\begin{equation}\label{eq:Bob07}
+\mu(F)\ \ge\ c\,\bigl(t\,\mu(F_\delta)^\kappa+1-t\bigr)^{1/\kappa},\qquad 0\le c\le1-\delta,\quad t=\frac{\delta}{1-c}.
+\end{equation}
+Since $c\le1-\delta$ and $t\ge\delta$, this is weaker than \eqref{eq:main}. The same argument works with other measure-preserving maps, for example the Brenier map \cite[Remark~2.2]{Bob03}, and for convex $F$ and $\kappa=0$ a tensorization argument recovers the sharp bound $\mu(F)\ge\mu(F_\delta)^\delta$ from \eqref{eq:Bob07} \cite[p.~1080]{Bob07}.
+
+Once the plan $T$ is fixed, the only information about the set that enters this argument is the $\delta$-property along the segments of the plan, together with the $\kappa$-concavity of $\mu$. In \S\ref{sec:obstruction} we formalize this information as condition \eqref{eq:HT} and show that it does not imply \eqref{eq:main}.
+
+\subsection{What we mean by a proof by transport}\label{sec:intro-MT}
+Inequality \eqref{eq:main} is a theorem, so the question is about the method. In dimension one we use the following reading.
+\begin{itemize}
+\item[(MT)] \emph{Model transport.} Inequality \eqref{eq:main} for $\mu$ is deduced from its equality case for the extremal measure $\nu_\kappa$ by means of monotone maps between $\nu_\kappa$ and $\mu$, or between $\nu_\kappa$ and normalized restrictions of $\mu$ to subintervals, and $\kappa$-concavity enters only through the concavity of these maps. Elementary interval combinatorics (the decomposition of an open subset of the line into intervals) and the convexity of explicit functions are allowed. Localization and rearrangements of $\mu$ are not used.
+\end{itemize}
+A proof of type (MT) is \emph{not} a proof by a single global transference plan in the sense of \S\ref{sec:intro-BB}. Our proof uses one monotone map for each side of each gap of the closed core of $A_\delta$ (two maps for an interior gap), and the estimates for the different gaps are added by an elementary convexity argument. Whether one global plan can be used is open; see \S\ref{sec:open}. We also stress that in dimension one every transport between atomless measures is a monotone rearrangement of the line, so a one-dimensional proof by transport is also a proof by a change of variables; see Remark~\ref{rem:sense}.
+
+\subsection{Results}\label{sec:intro-results}
+Our first result is a proof of Theorem~\ref{thm:BN} for $n=1$ of type (MT).
+
+\begin{theorem}\label{thm:T1}
+Let $-\infty<\kappa\le1$ and let $\mu$ be a $\kappa$-concave probability measure on $\R$ whose supporting interval is the open interval $K$. Let $A\subset K$ be a Borel set and let $\delta\in(0,1)$ be such that $\mu(A_\delta)>0$. Then
+\[
+\mu(A)\ \ge\ \varphi_{\kappa,\delta}\bigl(\mu(A_\delta)\bigr).
+\]
+\end{theorem}
+
+The proof (\S\S\ref{sec:core}--\ref{sec:proofT1}) runs as follows. We replace $A_\delta$ by its closed core $\Ac$, which has the same measure, and treat each gap $J$ of $\Ac$ (a component of $K\setminus\Ac$) separately; by an elementary convexity argument, which is \cite[Lemma~4.2]{BN}, it suffices to show that $\mu(J\setminus A)\le 1-\varphi_{\kappa,\delta}(1-\mu(J))$. On a gap with one endpoint in $K$ the set $J\setminus A$ is $\delta$-sparse from that endpoint. We pull it back to the extremal measure $\nu_\kappa$ by the increasing map $T$ that pushes $\nu_\kappa$ forward to $\mu$. This map is concave, and a transfer lemma (Lemma~\ref{lem:transfer}) shows that one-sided $\delta$-sparsity with respect to its derivative implies one-sided $\delta$-sparsity with respect to Lebesgue measure; the equality case for $\nu_\kappa$ then gives the bound (Proposition~\ref{prop:boundary}). A gap with both endpoints in $K$ is split at its \emph{transport centre}, the point to which the increasing map pushing the normalized restriction of $\mu$ to $K\setminus J$ forward to $\mu$ sends both endpoints of $J$; the two halves are treated by the boundary-gap bound for normalized restrictions of $\mu$, and the two bounds add up exactly (Proposition~\ref{prop:interior}). The $\kappa$-concavity of $\mu$ enters only through the concavity of the maps from $\nu_\kappa$ (Lemma~\ref{lem:T}), and only through \eqref{eq:kconc} for pairs of half-lines; so the proof applies verbatim to probability measures with $\kappa$-concave tails (Remark~\ref{rem:tails}).
+
+The reduction to single gaps is \cite[Lemma~4.2]{BN} (for $\kappa=0$ the corresponding summation is in the Appendix of \cite{NSV}), and the monotone map from $\nu_\kappa$, its concavity and the resulting bound for half-lines are \cite[Lemma~6.1 and its proof]{BN}. The integration by parts in the transfer lemma is the one used in \cite[Appendix]{NSV} and \cite[(4.6)--(4.7)]{BN} for intervals on which the density is monotone; here it is applied to the derivative of the transport map, which is always monotone. This makes the boundary-gap bound valid for arbitrary sets and arbitrary $\kappa$-concave densities. Together with the splitting of interior gaps at their transport centres, it replaces the surgery of the exceptional interval and the decreasing rearrangement. As far as we can tell, this proof is new.
+
+Our second result shows that the information used in Bobkov's argument (\S\ref{sec:intro-BB}) cannot give the sharp form, already for the extremal log-concave measure on a half-line.
+
+\begin{theorem}\label{thm:P7}
+Let $\mu(dx)=e^x\,dx$ on $K=(-\infty,0)$, a log-concave probability measure, and let $\delta\in(0,1)$. There are $m\in(0,1)$ and a Borel set $B\subset(-\infty,\log m)$, a countable union of intervals, with the following property. Put $C=[\log m,0)$ and $A=K\setminus B$, and let $T\colon(\log m,0)\to K$ be the increasing map that pushes the normalized restriction $\mu_C$ of $\mu$ to $C$ forward to $\mu$. Then $C\subset A$,
+\[
+\bigl|A\cap[T(x),x]\bigr|\ \ge\ (1-\delta)\,\bigl(x-T(x)\bigr)\qquad\text{for every }x\in(\log m,0),
+\]
+and $\mu(A)<\mu(C)^\delta=\varphi_{0,\delta}(\mu(C))$. One can take $m=\min\{\frac12,\eps_\delta/(8\delta(1-\delta))\}$ with $\eps_\delta=(1-\frac2e)\min\{1-\delta,\frac{3\delta}{8e}\}$.
+\end{theorem}
+
+In dimension one the Knothe map and the Brenier map from $\mu_C$ to $\mu$ both coincide with the increasing map $T$. So Theorem~\ref{thm:P7} shows that no way of combining the times $t$ in Bobkov's argument can give \eqref{eq:main} from the information it uses. By Theorem~\ref{thm:T1}, necessarily $C\not\subset A_\delta$ in Theorem~\ref{thm:P7}. Thus Theorem~\ref{thm:P7} excludes only the arguments that use the $\delta$-property along the segments of the plan alone; it does not exclude a plan-based argument that also uses the $\delta$-property of points of $C$ along other segments, for instance the segments anchored at the endpoints of the gaps, which are the ones used in the proof of Theorem~\ref{thm:T1}. See \S\ref{sec:obstruction-scope}. As far as we can tell, Theorem~\ref{thm:P7} is new.
+
+Further results are collected in \S\ref{sec:obstruction-product} and \S\ref{sec:further}. Their proofs are complete but elementary: the obstruction extends to Knothe and Brenier plans of product measures in $\R^n$ (Corollary~\ref{cor:product}); for cylindrical sets in $\R^n$, \eqref{eq:main} follows from Theorem~\ref{thm:T1} and the projection argument of \cite{NSV} (Proposition~\ref{prop:cyl}); and the naive transfer of the operation $A\mapsto A_\delta$ by a monotone map fails for every non-affine $C^2$ map (Proposition~\ref{prop:naive}). In \S\ref{sec:further-highdim} we recall that \eqref{eq:main} in $\R^n$ follows from Theorem~\ref{thm:T1} and the localization lemma of \cite{BN}; localization is not a transport step, so this is not a transport proof in $\R^n$. Open problems are listed in \S\ref{sec:open}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}\label{sec:notation}
+For a Borel set $X\subset\R$ we write $|X|$ for its Lebesgue measure. Throughout we fix $\kappa\in(-\infty,1]$ and $\delta\in(0,1)$, and write $\varphi=\varphi_{\kappa,\delta}$, with $\varphi(0)=\lim_{u\downarrow0}\varphi(u)$, that is, $\varphi(0)=0$ for $\kappa\le0$ and $\varphi(0)=(1-\delta)^{1/\kappa}$ for $\kappa>0$. Put
+\begin{equation}\label{eq:chi}
+\chi(u)=1-\varphi(1-u),\qquad 0\le u\le1.
+\end{equation}
+
+\begin{lemma}\label{lem:phi}
+\begin{itemize}
+\item[(a)] $\varphi$ is continuous, nondecreasing and concave on $[0,1]$, and $\varphi(1)=1$.
+\item[(b)] $\chi$ is continuous, nondecreasing and convex on $[0,1]$, and $\chi(0)=0$. Consequently $\sum_k\chi(u_k)\le\chi(\sum_ku_k)$ for every finite or countable family of numbers $u_k\ge0$ with $\sum_ku_k\le1$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) For $\kappa=0$ and $\kappa=1$ we have $\varphi(u)=u^\delta$ and $\varphi(u)=\delta u+1-\delta$, and the claims are clear. Let $\kappa\notin\{0,1\}$. On $(0,1]$,
+\[
+\varphi'(u)=\delta u^{\kappa-1}\bigl(\delta u^\kappa+1-\delta\bigr)^{\frac1\kappa-1}=\delta\Bigl(\frac{\varphi(u)}{u}\Bigr)^{1-\kappa},\qquad \frac{\varphi(u)}{u}=\bigl(\delta+(1-\delta)u^{-\kappa}\bigr)^{1/\kappa}.
+\]
+If $0<\kappa<1$, the base $\delta+(1-\delta)u^{-\kappa}$ decreases in $u$ and the exponent $1/\kappa$ is positive; if $\kappa<0$, the base increases and the exponent is negative. In both cases $\varphi(u)/u$ is nonincreasing, and since $1-\kappa>0$, $\varphi'$ is positive and nonincreasing on $(0,1]$. So $\varphi$ is increasing and concave on $(0,1]$; it is continuous at $0$ by the definition of $\varphi(0)$, hence concave on $[0,1]$. Clearly $\varphi(1)=1$.
+
+(b) The first sentence follows from (a). A convex function $\chi$ on $[0,1]$ with $\chi(0)=0$ satisfies $\chi(u)\le\frac uU\chi(U)$ for $0\le u\le U\le1$, $U>0$. Given $u_1,\dots,u_N\ge0$ with $U=\sum_ku_k\in(0,1]$, summing $\chi(u_k)\le\frac{u_k}U\chi(U)$ gives $\sum_k\chi(u_k)\le\chi(U)$. For a countable family, $\sum_{k\le N}\chi(u_k)\le\chi(\sum_{k\le N}u_k)\le\chi(\sum_ku_k)$ because $\chi$ is nondecreasing; let $N\to\infty$.
+\end{proof}
+
+\subsection{The extremal measure}\label{sec:model}
+Let $c_\kappa=1/\kappa$ if $\kappa>0$ and $c_\kappa=+\infty$ if $\kappa\le0$. Following \cite[\S6]{BN}, let $\nu_\kappa$ be the probability measure on $(0,c_\kappa)$ with tail function
+\[
+S(\xi)=\nu_\kappa\bigl((\xi,c_\kappa)\bigr)=(1-\kappa\xi)^{1/\kappa}\quad(\kappa\ne0),\qquad S(\xi)=e^{-\xi}\quad(\kappa=0),\qquad 0\le\xi<c_\kappa,
+\]
+and density $p_\kappa(\xi)=(1-\kappa\xi)^{\frac1\kappa-1}$ ($p_0(\xi)=e^{-\xi}$). Thus $\nu_1$ is the uniform distribution on $(0,1)$, $\nu_0$ is the exponential distribution, and for $\kappa<0$ the tails of $\nu_\kappa$ decay like $\xi^{1/\kappa}$. Since $p_\kappa^{\kappa/(1-\kappa)}=1-\kappa\xi$ is affine for $\kappa<1$, $\nu_\kappa$ is $\kappa$-concave by Borell's description; this fact is not used below.
+
+\begin{lemma}\label{lem:model}
+\begin{itemize}
+\item[(a)] $S$ is a decreasing homeomorphism of $[0,c_\kappa)$ onto $(0,1]$, and $p_\kappa$ is positive, continuous and nonincreasing on $(0,c_\kappa)$.
+\item[(b)] For $\xi,\eta\in[0,c_\kappa)$ and $t\in(0,1)$, $S(t\xi+(1-t)\eta)=M_\kappa(S(\xi),S(\eta);t)$.
+\item[(c)] For $\xi\in[0,c_\kappa)$, $\varphi(S(\xi))=S(\delta\xi)$; equivalently, $\nu_\kappa((0,\delta\xi))=\chi\bigl(\nu_\kappa((0,\xi))\bigr)$.
+\item[(d)] \cite[\S6, pp.~71--72]{BN} Let $0<a<\delta c_\kappa$ and $A=(a,c_\kappa)\subset(0,c_\kappa)$. With respect to $K=(0,c_\kappa)$ one has $A_\delta=[a/\delta,c_\kappa)$ and $\nu_\kappa(A)=\varphi(\nu_\kappa(A_\delta))$. As $a$ ranges over $(0,\delta c_\kappa)$, $\nu_\kappa(A_\delta)$ takes every value in $(0,1)$; hence $\varphi_{\kappa,\delta}$ in \eqref{eq:main} cannot be replaced by a larger function.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The formulas show that $S$ is continuous and strictly decreasing, with $S(0)=1$ and $S(\xi)\to0$ as $\xi\to c_\kappa$. For $0<\kappa\le1$ the exponent $\frac1\kappa-1$ is nonnegative and $1-\kappa\xi$ decreases; for $\kappa<0$ the exponent is negative and $1-\kappa\xi$ increases; $p_0=e^{-\xi}$.
+
+(b) For $\kappa\ne0$, $S^\kappa(\xi)=1-\kappa\xi$ is affine, so $S(t\xi+(1-t)\eta)^\kappa=tS(\xi)^\kappa+(1-t)S(\eta)^\kappa$; take the power $1/\kappa$. For $\kappa=0$, $\log S(\xi)=-\xi$ is affine.
+
+(c) By (b) with $\eta=0$ and $t=\delta$, $S(\delta\xi)=M_\kappa(S(\xi),1;\delta)=\varphi(S(\xi))$. Since $\nu_\kappa((0,\xi))=1-S(\xi)$, this is the second form.
+
+(d) Let $x\in A$ and let $\Delta=[y,z]\subset(0,c_\kappa)$ be nondegenerate with $x\in\Delta$. If $y\ge a$, then $|A\cap\Delta|=|\Delta|$. If $y<a$, then $|A\cap\Delta|/|\Delta|=(z-a)/(z-y)$, which increases with $z$ and decreases with $y$; for $z\ge x$ it is at least $(x-a)/(x-y)$, and $\inf_{0<y<a}(x-a)/(x-y)=(x-a)/x$. Hence $x\in A_\delta$ if and only if $(x-a)/x\ge1-\delta$, that is, $x\ge a/\delta$. So $A_\delta=[a/\delta,c_\kappa)$, and $\nu_\kappa(A)=S(a)=\varphi(S(a/\delta))=\varphi(\nu_\kappa(A_\delta))$ by (c). The last assertion follows because $S$ maps $(0,c_\kappa)$ onto $(0,1)$.
+\end{proof}
+
+Part (c) is \cite[(6.1)]{BN}.
+
+\subsection{Monotone maps from the extremal measure}\label{sec:mapT}
+Let $\mu$ be a $\kappa$-concave probability measure on $\R$ with supporting interval $K=(\alpha,\beta)$, $-\infty\le\alpha<\beta\le+\infty$, and let $p>0$ be its density on $K$. Put
+\[
+F(x)=\mu((\alpha,x)),\qquad G(x)=\mu((x,\beta))=1-F(x),\qquad x\in K.
+\]
+Since $p>0$ on $K$, $F$ is an increasing and $G$ a decreasing homeomorphism of $K$ onto $(0,1)$.
+
+\begin{lemma}\label{lem:T}
+Define $T\colon(0,c_\kappa)\to K$ by $G(T(\xi))=S(\xi)$, that is, $T=G^{-1}\circ S$.
+\begin{itemize}
+\item[(a)] $T$ is an increasing homeomorphism of $(0,c_\kappa)$ onto $K$, and $T$ pushes $\nu_\kappa$ forward to $\mu$.
+\item[(b)] $T$ is concave.
+\item[(c)] At every $\xi\in(0,c_\kappa)$ the right derivative $w(\xi)=T'_+(\xi)$ exists; $w$ is finite, positive, nonincreasing and right-continuous on $(0,c_\kappa)$.
+\item[(d)] $|T(X)|=\int_Xw(\xi)\dd\xi$ for every Borel set $X\subset(0,c_\kappa)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) $S$ is a decreasing homeomorphism of $(0,c_\kappa)$ onto $(0,1)$ (Lemma~\ref{lem:model}(a)), and $G^{-1}$ is a decreasing homeomorphism of $(0,1)$ onto $K$; so $T$ is an increasing homeomorphism. For $x=T(\xi)\in K$ we have $\nu_\kappa(T^{-1}((x,\beta)))=\nu_\kappa((\xi,c_\kappa))=S(\xi)=G(x)=\mu((x,\beta))$. So the push-forward of $\nu_\kappa$ under $T$ and $\mu$ agree on the half-lines $(x,\beta)$, $x\in K$, which form a family closed under intersections and generating the Borel sets of $K$; hence they coincide.
+
+(b) Let $\xi,\eta\in(0,c_\kappa)$, $t\in(0,1)$, and put $a=T(\xi)$, $b=T(\eta)$. The Minkowski combination of the half-lines $(a,\beta)$ and $(b,\beta)$ is $t(a,\beta)+(1-t)(b,\beta)=(ta+(1-t)b,\beta)$ (also when $\beta=+\infty$). By \eqref{eq:kconc} and Lemma~\ref{lem:model}(b),
+\[
+G\bigl(ta+(1-t)b\bigr)\ \ge\ M_\kappa\bigl(G(a),G(b);t\bigr)=M_\kappa\bigl(S(\xi),S(\eta);t\bigr)=S\bigl(t\xi+(1-t)\eta\bigr)=G\bigl(T(t\xi+(1-t)\eta)\bigr).
+\]
+Since $G$ is decreasing, $tT(\xi)+(1-t)T(\eta)\le T(t\xi+(1-t)\eta)$.
+
+(c) A concave function on an open interval has finite one-sided derivatives at every point, and its right derivative is nonincreasing and right-continuous. Since $T$ is increasing, $w\ge0$. If $w(\xi_1)=0$ for some $\xi_1$, concavity gives $T(\xi)\le T(\xi_1)+w(\xi_1)(\xi-\xi_1)=T(\xi_1)$ for $\xi>\xi_1$, which contradicts the strict monotonicity of $T$. So $w>0$.
+
+(d) Since $T$ is a homeomorphism, $X\mapsto|T(X)|$ is a Borel measure on $(0,c_\kappa)$. Being concave, $T$ is Lipschitz on compact subintervals, hence absolutely continuous there, with $T'=w$ almost everywhere; so for $[\xi,\eta]\subset(0,c_\kappa)$ we get $|T([\xi,\eta])|=T(\eta)-T(\xi)=\int_\xi^\eta w$. Two Borel measures that are finite on compact subintervals and agree on all compact subintervals coincide.
+\end{proof}
+
+Parts (a) and (b) are \cite[proof of Lemma~6.1]{BN}, where $K=(0,c)$. There $T(0+)=0$, and concavity gives $T(\delta\xi)\ge\delta T(\xi)$, which yields $\mu((\delta a,c))\ge\varphi(\mu((a,c)))$ for $0<a<c$ \cite[(6.2)]{BN}. For a general supporting interval, $T(0+)=\alpha$ may be $-\infty$; this is harmless, because only intervals $(\eta,\xi_0)$ with $\eta>0$ will be used. Only \eqref{eq:kconc} for two half-lines of the form $(x,\beta)$ was used in (b).
+
+\subsection{Restrictions and reflection}\label{sec:restrictions}
+
+\begin{lemma}\label{lem:restriction}
+Let $\mu$ be a $\kappa$-concave probability measure with supporting interval $K$.
+\begin{itemize}
+\item[(a)] If $J\subset K$ is an open interval, the normalized restriction $\mu_J=\mu(\cdot\cap J)/\mu(J)$ is a $\kappa$-concave probability measure with supporting interval $J$.
+\item[(b)] The image $\check\mu$ of $\mu$ under $x\mapsto-x$ is a $\kappa$-concave probability measure with supporting interval $-K$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) $\mu(J)>0$, and $\mu_J$ has the positive density $p/\mu(J)$ on $J$. Let $X,Y$ be Borel sets with $\mu_J(X)\mu_J(Y)>0$ and put $X'=X\cap J$, $Y'=Y\cap J$. Since $J$ is convex, $tX'+(1-t)Y'\subset(tX+(1-t)Y)\cap J$. By \eqref{eq:kconc} for $\mu$ and the homogeneity of $M_\kappa$,
+\[
+(\mu_J)_*\bigl(tX+(1-t)Y\bigr)\ \ge\ \frac{\mu_*(tX'+(1-t)Y')}{\mu(J)}\ \ge\ \frac{M_\kappa(\mu(X'),\mu(Y');t)}{\mu(J)}=M_\kappa\bigl(\mu_J(X),\mu_J(Y);t\bigr).
+\]
+(b) $-(tX+(1-t)Y)=t(-X)+(1-t)(-Y)$.
+\end{proof}
+
+\section{The closed core and its gaps}\label{sec:core}
+In \S\S\ref{sec:core}--\ref{sec:proofT1}, $\mu$ is a $\kappa$-concave probability measure on $\R$ with supporting interval $K=(\alpha,\beta)$, $A\subset K$ is a Borel set, and $B=K\setminus A$. Define the \emph{closed core}
+\[
+\Ac=\bigl\{x\in K:\ |A\cap\Delta|\ge(1-\delta)|\Delta|\ \text{for every interval }\Delta=[y,z]\subset K\text{ with }y<z\text{ and }x\in\Delta\bigr\}.
+\]
+Note that $x\in\Ac$ is not required to lie in $A$.
+
+\begin{lemma}\label{lem:core}
+\begin{itemize}
+\item[(a)] $A_\delta=A\cap\Ac$.
+\item[(b)] $\Ac$ is closed in $K$.
+\item[(c)] $|\Ac\setminus A|=0$. Consequently $\mu(B\cap\Ac)=0$, $A_\delta$ is a Borel set, and $\mu(A_\delta)=\mu(\Ac)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) This is the definition \eqref{eq:Adelta}: the degenerate segments only add the condition $x\in A$.
+
+(b) Let $x_j\in\Ac$, $x_j\to x\in K$, and let $\Delta=[y,z]\subset K$ with $y<z$ and $x\in\Delta$. If $y<x<z$, then $x_j\in\Delta$ for large $j$, and $|A\cap\Delta|\ge(1-\delta)|\Delta|$ because $x_j\in\Ac$. Let $x=y$; the case $x=z$ is symmetric. For large $j$ we have $x_j<z$; put $\Delta_j=[\min\{x_j,y\},z]$. Then $\Delta_j\subset K$ because $K$ is an interval containing $x_j$ and $z$, $\Delta_j$ is nondegenerate and contains $x_j$, so $|A\cap\Delta_j|\ge(1-\delta)|\Delta_j|$. As $j\to\infty$, $|A\cap\Delta_j|\to|A\cap\Delta|$ and $|\Delta_j|\to|\Delta|$. Hence $x\in\Ac$.
+
+(c) Let $x\in\Ac$. For small $r>0$ the interval $[x-r,x+r]$ lies in $K$, so $|A\cap[x-r,x+r]|\ge2(1-\delta)r$; thus the lower density of $A$ at $x$ is at least $1-\delta>0$. By Lebesgue's density theorem, almost every point of $B$ is a point of density zero of $A$. Hence $\Ac\setminus A$ is a null set. Since $\mu$ is absolutely continuous, $\mu(B\cap\Ac)=0$. The set $\Ac$ is Borel by (b), so $A_\delta=A\cap\Ac$ is Borel and $\mu(A_\delta)=\mu(\Ac)-\mu(\Ac\setminus A)=\mu(\Ac)$.
+\end{proof}
+
+With the convention of \cite{BN} recalled in \S\ref{sec:intro-dilation}, the measurability of $A_\delta$ is shown in general in \cite[p.~57]{BN}; in dimension one Lemma~\ref{lem:core} gives it directly. Since $\varphi$ is nondecreasing, Theorem~\ref{thm:T1} follows from the inequality $\mu(A)\ge\varphi(\mu(\Ac))$, which we prove whenever $\Ac\neq\emptyset$.
+
+The set $K\setminus\Ac$ is open, so it is the union of countably many pairwise disjoint open intervals, its components; we call them the \emph{gaps} of $\Ac$.
+
+\begin{lemma}\label{lem:gaps}
+Assume $\Ac\neq\emptyset$. Then no gap equals $K$. If $J=(a,b)$ is a gap, then every endpoint of $J$ that lies in $K$ belongs to $\Ac$, and
+\begin{itemize}
+\item[(P$_a$)] if $a>\alpha$, then $|B\cap(a,x)|\le\delta(x-a)$ for every $x\in(a,b)$;
+\item[(S$_b$)] if $b<\beta$, then $|B\cap(x,b)|\le\delta(b-x)$ for every $x\in(a,b)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+A gap is disjoint from $\Ac\ne\emptyset$, so it is not $K$. If $a\in K$ and $a\notin\Ac$, then $a$ lies in the open set $K\setminus\Ac$, and the component of $K\setminus\Ac$ containing $a$ would meet $J$ and be strictly larger than $J$; this is impossible. So $a\in\Ac$, and similarly for $b$. If $a\in\Ac$ and $x\in(a,b)$, the definition of $\Ac$ applied to $\Delta=[a,x]\subset K$ gives $|A\cap[a,x]|\ge(1-\delta)(x-a)$, that is, $|B\cap(a,x)|\le\delta(x-a)$. The proof of (S$_b$) is the same with $\Delta=[x,b]$.
+\end{proof}
+
+The next lemma is \cite[Lemma~4.2]{BN}, written for the complement $B$ and for the closed core. There it is stated for closed $F\subset(0,1)$, with the components $I_j$ of $(0,1)\setminus F_\delta$ and the hypothesis $\mu(F\cap I_j)\ge\psi(\mu(I_j))$, $\psi(u)=\varphi(1-u)-(1-u)$; since $\mu(F\cap I_j)=\mu(I_j)-\mu(B\cap I_j)$ and $u-\psi(u)=\chi(u)$, the two hypotheses coincide. We include the short proof.
+
+\begin{lemma}[{\cite[Lemma~4.2]{BN}}]\label{lem:reduction}
+Assume $\Ac\ne\emptyset$, and let $(J_k)$ be the gaps of $\Ac$. If $\mu(B\cap J_k)\le\chi(\mu(J_k))$ for every $k$, then $\mu(A)\ge\varphi(\mu(\Ac))=\varphi(\mu(A_\delta))$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:core}(c), $\mu(B)=\mu(B\cap\Ac)+\sum_k\mu(B\cap J_k)=\sum_k\mu(B\cap J_k)$. By Lemma~\ref{lem:phi}(b),
+\[
+\mu(B)\ \le\ \sum_k\chi\bigl(\mu(J_k)\bigr)\ \le\ \chi\Bigl(\sum_k\mu(J_k)\Bigr)=\chi\bigl(1-\mu(\Ac)\bigr)=1-\varphi\bigl(\mu(\Ac)\bigr).
+\]
+Hence $\mu(A)=1-\mu(B)\ge\varphi(\mu(\Ac))$, and $\mu(\Ac)=\mu(A_\delta)$ by Lemma~\ref{lem:core}(c).
+\end{proof}
+
+\bibliographystyle{amsplain}
+\begin{thebibliography}{NSV}
+\bibitem[BN]{BN} S.~G.~Bobkov and F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. in J. Math. Sci. (N.Y.) \textbf{152} (2008), no.~6, 826--839. Page numbers refer to the Zapiski version.
+\end{thebibliography}
+
+\end{document}

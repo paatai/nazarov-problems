@@ -468,3 +468,9 @@ new is assumed. (3) The doubling case of Problems 8.3–8.4 is open; Cor. 7.3 sh
 (or different perturbations of the two weights), and I could not isolate a single missing lemma for it.
 
 <!-- END -->
+
+## Post-audit fix (applied by the coordinator, 2026-12-07 02:48 PT; from `audit_hostile_B.md`)
+- **Lemma 1.3(2).** Read "for every s" as "for a.e. s"; no bound changes. The boundedness statement is conditional exactly on the final paper's
+  Prop. 7.3, as Theorem D is; the lower bound for ‖H₀‖ uses only unconditional results of the paper and quotes the inequalities from the proof of
+  its Lemma 7.4 exactly.
+

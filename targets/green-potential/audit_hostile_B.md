@@ -1,7 +1,14 @@
 # Hostile audit B — green-potential (N006): constructor B's counterexample in the class (R4)
 
-Curated by Paata Ivanisvili. Status: **in progress (version 2: line-by-line check and numerics complete; literature search and
-verdict follow in the next save)**.
+Curated by Paata Ivanisvili
+
+Status: **final (version 3)**.
+
+**Summary.** Every step of constructor B was re-derived and no gap was found. Overall verdict: **VALID WITH FIXES**, with one minor wording
+fix (F1, Lemma 1.3(2): "for every $s$" should be "for a.e. $s$") and one optional wording note (F2). Per item, the class (R4), $\|H_0\|=\infty$, the failure of
+(8.2), (8.3), (8.5), (8.6), the S3 claim and the no-doubling claim are VALID; boundedness is VALID WITH FIXES (F1) and conditional exactly on the
+paper's Prop. 7.3. The conditional inputs are quoted exactly from the final paper. Independent numerics (constants, and direct evaluation of
+$\mathcal U,\mathcal W,\mathcal V$ at 60 cone points for each of $N=13,14$) agree, with wide margins. Novelty: **NEW AS FAR AS WE CAN TELL** (§3).
 
 **Audited version.** `targets/green-potential/constructor_B.md` (51182 bytes, md5 `785aba1c…`, 2026-12-07 09:58), with
 `code_B/check_B.py` (md5 `3755414d…`). Reference: the FINAL paper `paper/green-potential/main.tex` (md5 `a4c64725…`) and its PDF.
@@ -11,7 +18,7 @@ The numbering used by constructor B was checked against the PDF: Lemma 2.6 (tran
 (7.3) = `eq:gradP`, (7.4) = `eq:smeared`, (7.5) = `eq:normal`, Problems 8.3, 8.4. All references in constructor B are correct.
 
 **Method.** Every displayed inequality of constructor B §§1–7 was re-derived by hand (record below). `code_B/check_B.py` was
-rerun: its output is byte-identical to `code_B/check_B_output.txt`. Independent numerics are in `code_auditB/` (§3 below).
+rerun: its output is byte-identical to `code_B/check_B_output.txt`. Independent numerics are in `code_auditB/` (§2 below).
 
 ---
 
@@ -110,7 +117,7 @@ $|g|\le\kappa$ off $B_N$ (Lemma 2.1(3); on other copies $0<U\le\kappa$). In the 
 $\int_{|t-\hat z|\ge\ell_N}2|t-\hat z|^{-2}dt=4/\ell_N$. Lemma 2.1(4) (which is stated for both $A_N$ and $B_N$, and for points of the cones) gives
 $\mathrm{dist}(\zeta,\mathbb R\setminus A_N)\ge8^{-N}$, $\mathrm{dist}(\zeta,\mathbb R\setminus B_N)\ge2^{-N-2}$, and Lemma 1.2 turns these into $4\cdot8^N$ and $4\cdot2^{N+2}$. Summing:
 $\frac1\pi\int|g||t-\zeta|^{-2}\le\frac4\pi(\frac{a_N}{\ell_N}+b_N8^N+4\kappa2^N)=\Xi_N$; the gradient bound is Lemma 1.2, and the value bound follows from
-$\frac\eta{|t-\zeta|^2}\le\eta|t-\zeta|^{-2}$. The closed form of $\Xi_N/8^N$ is right; I recomputed $\Xi_{13}/8^{13}=0.018337$ and $\Xi_{12}/8^{12}=0.041517$, and each of
+$P_{\mathbb H}[g](\zeta)=\frac1\pi\int g(t)\frac{\eta\,dt}{|t-\zeta|^2}\le\eta\cdot\frac1\pi\int|g||t-\zeta|^{-2}dt$. The closed form of $\Xi_N/8^N$ is right; I recomputed $\Xi_{13}/8^{13}=0.018337$ and $\Xi_{12}/8^{12}=0.041517$, and each of
 the three terms of $\Xi_N/8^N$ is decreasing for $N\ge3$. **VALID.**
 
 **Lemma 5.2.** Each displayed step re-derived:
@@ -230,8 +237,8 @@ Written from scratch (exact rationals, 50-digit floating point), not adapted fro
 ### 2.3 Direct evaluation at cone points (`code_auditB/a2_cones.py`, outputs `a2_cones_N13_output.txt`, `a2_cones_N14_output.txt`)
 For $N=13$ and $N=14$, all atoms $Z_{<N}$ were computed as the zeros of $\mathcal H\omega$ in the gaps (Brent's method on
 $[l+c_0|G|,r-c_0|G|]$; $\mathcal H\omega$ by an adaptive Cantor recursion, relative accuracy $\approx10^{-7}$; the zeros sit at relative distance
-$\ge0.254$ from the gap ends, consistent with (6.1)). At $84$ points of the cones $\widehat S_z$ (generations $k=0,1,6,N-1$, including the
-leftmost atom of generation $N-1$, the one next to $\frac13$ and the one closest to its gap end; radii $r_{\min}=4\lambda\epsilon_N$, $\sqrt{r_{\min}r_{\max}}$, $\frac12r_{\max}$,
+$\ge0.254$ from the gap ends, consistent with (6.1)). At $60$ distinct points of the cones $\widehat S_z$ (5 atoms: generations $k=0,1,6$, and
+for $k=N-1$ the leftmost atom and the one next to $\frac13$; the atom closest to its gap end, also requested, is the leftmost one; radii $r_{\min}=4\lambda\epsilon_N$, $\sqrt{r_{\min}r_{\max}}$, $\frac12r_{\max}$,
 $r_{\max}=\rho\lambda|G_z|$; angles $\frac\pi4,\frac\pi2,\frac{3\pi}4$), $\mathcal W,\nabla\mathcal W,\mathcal V,\nabla\mathcal V,P_{\mathbb H}[\widehat V_N],\mathcal U,\nabla\mathcal U$ were evaluated for the
 glued pair (own atom and own dip exactly in relative coordinates; other atoms of copy $N$ and other copies as described in the script).
 $\mathcal U-u_N$ is computed as a sum of nonnegative "complement" terms: computing $\mathcal U$ as $\kappa$ minus nearly equal step
@@ -255,4 +262,79 @@ Extreme values over the sample points ($N=13$; $N=14$ is essentially identical):
 Every inequality used in §§5–6 of constructor B holds at every sample point with a wide margin. This is evidence only; the proofs in §1
 above do not rely on it.
 
-*(Literature search, issues list and verdict follow in the next save.)*
+---
+
+## 3. Literature novelty
+
+**Question.** Is a counterexample known, with $w^{\pm1},v^{\pm1}\in L^1$ (or $w,v>0$ a.e.), to the necessity of (8.4), or of (8.2), (8.3), (8.5),
+(8.6), for $H:L^2(w^{-1})\to L^2(v)$?
+
+**Searches done (2026-12-07; downloaded sources kept in `/tmp` only).**
+1. Bibliographic index (OpenAlex). NTV 1999 (J. Amer. Math. Soc. 12, DOI 10.1090/S0894-0347-99-00310-0) is `W1842691486`. All 272 citing works
+   (`filter=cites:W1842691486`) were screened by title and abstract with the keywords Green function/potential, potential, necess*,
+   counterexample, pivotal, energy condition, Sarason, Toeplitz, positive operator, doubling, $A_\infty$, harmonic/Poisson extension: 58 hits, each
+   inspected. Full-text filter on the same set: "Green potential(s)" and "Green's potential" occur only in Petermichl–Wittwer, Studia Math. 186
+   (2008) (Beurling operator, sufficient conditions only); "pivotal" occurs in 16 two-weight $T1$ papers, none about Green potentials.
+2. Works citing the two-weight Hilbert transform papers: LSUT 2012 (`W1997252656`, 37 works), LSSU 2014 (`W2037177213`, 136), Lacey 2014
+   (`W2962761085`, 117), Hytönen 2018 (`W1550543203`, 68), NTV 2010 = arXiv:1003.1596 (`W1750008662`, 88). Screened with pivotal, Green,
+   absolutely continuous, positive a.e., doubling, $A_\infty$, counterexample, not necessary, necessity, failure: 49 hits, each inspected.
+3. arXiv API: "Green potential" AND "Hilbert transform" (0 results); "Green potential" AND "two weight" (0); "Green potentials" AND weight (10,
+   unrelated); "pivotal condition" (only LSUT, NTV 2010, Grigoriadis 2020 are relevant); "two weight" AND "Hilbert transform" AND counterexample;
+   the same AND necessary; all 32 abstracts with "two weight" AND "Hilbert transform", newest first (to Nov 2026); "Haar multipliers" (15);
+   Sarason AND Toeplitz AND weight.
+4. Web search, two queries. The search engine's automatic summary asserted that NTV had shown by a counterexample that their Green-potential
+   conditions are not necessary. The cited source (arXiv:2610.16123, Li–Shen–Sawyer–Wick, Oct 2026, on Green gradients of domains in
+   $\mathbb R^n$) contains no such statement, and NTV themselves write that they do not know whether the conditions are necessary. Discarded.
+5. Full texts read for the specific question: LSUT arXiv:1001.4043, §10 (the pivotal counterexample: Cantor measure plus point masses at the
+   zeros of $\mathcal H\omega$); Lacey's primer arXiv:1304.5004, §9 (the same example; a footnote notes that for doubling $w$ the necessary energy
+   condition dominates the pivotal condition); Grigoriadis arXiv:2009.12091 (for $\sigma\in A_\infty$ the two-weight $A_p$ condition implies the
+   pivotal condition; for doubling measures that are not $A_\infty$ it is open whether $A_p$ controls it; the only pivotal failure cited is
+   LSUT's measure pair). The earlier hostile audit (`audit_hostile.md`, Literature) had already read LSUT, LSSU, Lacey, Hytönen, NTV 2010,
+   Cruz-Uribe–Martell–Pérez 2007 and Petermichl–Wittwer 2002/2008 and found no work on the necessity question.
+
+**Findings.**
+* No work found, other than the project's own paper, discusses the necessity of (8.2)–(8.6) for the Hilbert transform; a fortiori no
+  counterexample with weights positive a.e. or in (R3)–(R5) is known.
+* The nearest relative is the pivotal condition. `audit_hostile.md` observed that testing $H_0$ on $g=v$ controls a dual pivotal-type sum, which is
+  how the LSUT pair enters Theorem D. The only known failure of the pivotal condition for a bounded pair (LSUT 2012, Thm 10.1) uses a measure with
+  point masses; no absolutely continuous, a.e.-positive or (R4) version was found. For $A_\infty$ pairs (Grigoriadis) and doubling pairs (Lacey's
+  primer, given boundedness) the pivotal condition cannot fail, which is consistent with constructor B's Cor. 7.3 and with the doubling cases
+  being left open.
+* KNOWN ingredients: the LSUT Cantor pair and its boundedness (LSUT 2012; LSSU + Lacey 2014). The smeared and glued pair, Theorem D, and the
+  idea of adding a small positive function to both weights together with the four-pair splitting are from the project's own paper (§8 remark:
+  "We have not carried this out").
+
+**Novelty verdict: NEW AS FAR AS WE CAN TELL.** This covers the counterexample to the necessity of (8.4) with $\tilde w^{\pm1},\tilde v^{\pm1}\in L^1$, which
+answers Problem 8.3 negatively for weights positive a.e. and for (R3), (R4), (R5). It also covers the failure of (8.2), (8.3), (8.5), (8.6) for the same
+(R4) pair, which answers Problem 8.4 negatively for (R4). The side results (Lemma 7.1, Cors. 7.2, 7.3) are elementary and also new as far as we can tell.
+
+---
+
+## 4. Issues
+
+* **F1 (minor wording, Lemma 1.3(2)).** Replace "For every $s=e^{i\theta}\in\mathbb T\setminus\Gamma$" by "For a.e. $s=e^{i\theta}\in\mathbb T\setminus\Gamma$ (namely at every
+  $s\notin\Gamma$ where the truncated conjugate integrals converge to $\tilde f(s)$)". $Hf$ is an a.e.-defined function; the proof already shows the
+  identity at exactly these points. Every use of the lemma (Props. 4.2, 4.3, Lemma 7.1) integrates in $s$, so no bound changes.
+* **F2 (optional wording).** In §0 and in the ledger, say that the $H_0$ and Green-potential claims use only *unconditional* results of the paper
+  (Lemma 7.4 and its proof, (G1), (6.1), (7.1), the test-norm computation of Prop. 7.5), and that the only input that rests on an external
+  theorem is Prop. 7.3 (via Thm 6.3 = [LSSU] + [Lacey]), used only for boundedness. The bound $\sup\widehat V_M\le C_V(\frac94)^M$ is derived from (G1),
+  not stated in the paper; constructor B's proof says so, which is enough.
+* **No gap found.** Slack noticed (no action needed): $\int u^{-1}dm\le7.2\cdot10^4$ (claimed $9\cdot10^4$); (b~) holds from $N=11$ with a smaller $\theta_b$;
+  at cone points the inequalities hold with factors $2$–$45$ to spare (§2.3).
+
+---
+
+## 5. Verdict
+
+| item | verdict |
+|---|---|
+| class (R4): $\tilde w^{\pm1},\tilde v^{\pm1}\in L^1$, $\tilde w,\tilde v\ge u>0$ | **VALID** |
+| boundedness, $\lVert H\rVert^2\le\frac4{\pi^2}(2(\mathfrak N+1)^2+3)+49.6$ | **VALID WITH FIXES** (F1, wording only); conditional exactly on the paper's Prop. 7.3, as Theorem D is |
+| $\lVert H_0\rVert\ge0.5127\,c_\star\sqrt N$ for all $N\ge13$, so $\lVert H_0\rVert=\infty$ | **VALID** (uses only unconditional results of the paper; the (C4) inequalities are quoted exactly) |
+| failure of (8.2), (8.3), (8.5), (8.6) at $z_N$, ratios $\ge1.2\cdot10^{-12}N$, $9.3\cdot10^{-3}N$, $3.5\cdot10^{-12}N$, $2.0\cdot10^{-16}N$ | **VALID** |
+| S3 of `audit_hostile.md` is unbounded as written with the paper's $\epsilon_N$ | **VALID** |
+| adding one function to both weights of Theorem D never gives a doubling $w+u$ with $H$ bounded | **VALID** (as stated: same function in both weights) |
+
+**Overall: VALID WITH FIXES** (one minor wording fix, F1; F2 optional). Conditional on the paper's Prop. 7.3 (as for Theorem D), constructor B's
+pair answers Problem 8.3 negatively for weights positive a.e. and for (R3), (R4), (R5), and Problem 8.4 negatively for (R4). Both problems remain
+open for doubling weights. **Novelty: NEW AS FAR AS WE CAN TELL.**
