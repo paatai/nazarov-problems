@@ -1,5 +1,5 @@
 STATUS: locked note v1.0 (2026-12-07), first version by note-writer A; §6 ledger updated at the end of constructor A's first
-pass (2026-12-07 23:40 UTC). Nothing audited. Not refuted; new rigorous lower bound C*(d,s) ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1 (L14).
+pass (2026-12-07 23:15 UTC). Nothing audited. Not refuted; new rigorous lower bound C*(d,s) ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1 (L14).
 
 # NOTE — target `riesz-max-principle` (problem N047; catalogue P118-Q1 / P083-Q3 / P082-Q2; ATT-eiderman-nazarov-riesz-maximum-principle)
 

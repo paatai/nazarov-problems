@@ -1,13 +1,26 @@
-STATUS: constructor A, first pass, COMPLETE draft (2026-12-07 23:35 UTC); not audited. §§1–5 written.
-No counterexample found; new: Theorem 4.1 (s = 1 on spheres), Theorem 4.5 (C*(d,s) ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1),
-Prop. 5.1 (untruncated Menger identity, s = 1); missing lemmas (ML_s), (ML_1) in §5.3.
+STATUS: constructor A, first pass, COMPLETE draft (2026-12-07 23:15 UTC); not audited. §§1–5 written; numerics in §3 may
+still be extended. No counterexample found. New: Theorem 4.1 (s = 1 on spheres), Theorem 4.5 (C*(d,s) ≥ ρ_{d−1}(s) → ∞ as
+s ↑ d−1), Prop. 5.1 (untruncated Menger identity, s = 1); missing lemmas (ML_s), (ML_1) in §5.3.
 
 # Constructor A — maximum principle for s-Riesz transforms below codimension 1 (N047)
 
 Mechanism A: counterexample search first (d = 3, s ∈ [1,2)), then a special class / structural reduction, then the missing lemma.
 Notation as in `NOTE.md` §2: K(x) = K_s(x) = x|x|^{−s−1}, R^sμ(x) = ∫K(y−x)dμ(y), θ_μ = sup_{x,r} μ(B(x,r))/r^s,
-𝒜_d = measures with continuous compactly supported density ρ ≥ 0, ρ ≢ 0. Balls B(x,r) are open; all measures below give zero
-mass to spheres, so open/closed balls are interchangeable. ω_d = |B(0,1)|, σ_{d−1} = dω_d = |S^{d−1}|.
+𝒜_d = measures with continuous compactly supported density ρ ≥ 0, ρ ≢ 0, C*(d,s) = best constant in MP(d,s) (∈ [1,∞]).
+Balls B(x,r) are open; closed balls are covered by μ(B̄(x,r)) ≤ θ_μr^s (Remark 1.2′). ω_d = |B(0,1)|,
+σ_{d−1} = dω_d = |S^{d−1}|.
+
+**Results at a glance.**
+* Not refuted. Numerical counterexample search in ℝ³ (axisymmetric surface densities, LP + post-check, s ∈ {1, 1.25, 1.5,
+  1.75}): bounded ratios, the largest being 1.77 (s = 1) and 2.31 (s = 1.5), with no growth [numerical, §3].
+* [proved] Density reformulation with explicit constants (Prop. 1.2, Lemma 1.3, Cor. 1.4). Heredity C*(m,s) ≤ C*(d,s)
+  (Prop. 2.1). Planar class for m−1 ≤ s < m (Thm 2.3); in ℝ³ this covers every s ∈ [1,2). Spheres for s = 1 (Thm 4.1).
+  Isolated clusters excluded (Prop. 4.3). Menger identity for s = 1 (Prop. 5.1).
+* [proved] **Lower bound** C*(d,s) ≥ ρ_m(s) for 1 < s < m ≤ d−1; in ℝ³, C*(3,s) ≥ (√π/2)Γ(1−s/2)/Γ((3−s)/2) ~ 1/(2−s), and
+  C*(3,1) ≥ π/2 (Thm 4.5). So the constant must blow up as s ↑ d−1, while C*(d,d−1) = 1.
+* Missing lemma (§5.3): for non-integer s, nonexistence of s-reflectionless measures with bounded density in ℝ³ (N052(a))
+  plus the compactness step. For s = 1, instability of the line (ML_1), which is equivalent to MP(3,1) modulo the
+  reflectionless theory.
 
 ---------------------------------------------------------------------------------------------------------------------------
 ## 1. The density reformulation

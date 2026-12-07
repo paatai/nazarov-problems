@@ -264,7 +264,7 @@ def run(name, s, n_per_unit=40, step=0.25, out=None):
             if w is not None and val > best[0]:
                 best = (val, (r, z), e, w)
     val, x0, e, w = best
-    extra = x0_grid(curves, step=step / 2.5, mind=0.03)
+    extra = x0_grid(curves, step=step / 2.5, mind=0.03) + list(X0)
     sup_supp, sup_off, where = post_check(curves, panels, w, s, extra)
     res = dict(region=name, s=s, panels=len(panels), lp_value=val, x0=x0, dir=e,
                post_sup_supp=sup_supp, post_sup_off=sup_off, post_argmax=where,

@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
+- rademacher-exponent (N080): writer running (bc-9dec2a55…).
 - sqg-gradient-growth (N165): writer running (bc-c97fc14d…).
 - disc-capacity (N147): paper written (11 pp.; 16 beyond-the-list items); paper audits running (bc-a170a1cc…, bc-ec3fab75…).
 
@@ -158,9 +159,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Thirteenth wave (launched 14:08 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h; plus one follow-up constructor B)
 - riesz-max-principle (P118-Q1 / N047, maximum principle for s-Riesz transforms, 1 ≤ s < d − 1): counterexample search in d = 3 / special classes
   (bc-e1e1e6bf…).
-- rademacher-exponent (P090-Q2 / N080, sharp exponent κ* ∈ [2, 6] for Rademacher Fourier series): constructor A (14:40 PT; unaudited):
-  κ* ≤ 4 via a dimension lemma (bad subspace of dimension O(log 1/μ), Hanson–Wright; sharp); open: Lemma DL ⇒ κ* ≤ 3.
-  Blind (15:01 PT): R1–R4 VALID (κ* ≤ 4; two repairs to the naive substitution). Hostile (bc-15efb54e…): running.
+- rademacher-exponent (P090-Q2 / N080, sharp exponent for Rademacher Fourier series): **N080 PARTIAL** (hostile + blind; 15:10 PT):
+  κ* ≤ 4 (from 6; new AFAWCT) via the dimension lemma (bad subspace O(log 1/μ), Hanson–Wright; sharp); 2 ≤ κ* ≤ 4; open: sharp value (DL ⇒ 3).
+  Paper writer running (bc-9dec2a55…).
 - quasisymmetry-scale (P034-Q3 / N083, local asymmetry of spherical harmonics at the wavelength scale): constructor A (15:07 PT;
   unaudited): question (b) YES for every c < j_{0,1} (ratio ≤ 35/log λ on caps of radius c/n at a zero); obstruction beyond j_{0,1} for sign-definite
   backgrounds; open: (a) beyond j_{0,1}. Hostile (bc-4a01d76d…), blind (bc-b7b870e6…): running.

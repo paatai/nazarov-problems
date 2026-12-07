@@ -1678,6 +1678,8 @@ problems:
   - Turan-type lemma
   - spectral subspaces
   - remez-type inequality
+  recorded: 2026-12-07 15:09 PT
+  recorded_commit: db3feb7
 - id: N081
   slug: remove-the-loss-in-the-local-asymmetry-bound-on
   title: Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces
