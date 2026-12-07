@@ -97,7 +97,9 @@ reconstruction). "BEYOND" means beyond the verified list: these items need a bli
 5. Remark 5.1: the consequence of Krishnapur's theorem for t = r^{1+β}, β > 2, and P₋(r,λ) = 0 for h ≥ 0. This relies on a cited
    theorem and is labelled as such in the paper.
 6. §1.3, "What is new": the novelty statements ("as far as we can tell") and the two qualifications, as summarized from
-   `audit_hostile.md` §6. Also the sentence that Sodin's bound "was the only unconditional estimate in the range t ≳ r that we found".
+   `audit_hostile.md` §6. Corrected in round 1 after both paper audits: the unconditional bound stated without proof in [GN19, §8.5]
+   (missed by `audit_hostile.md`) is now cited in §1.3, §5.5 and Problem 7.3; Sodin's bound is no longer called the only unconditional
+   estimate; at t = cr³ only the matching lower bound for the probabilities and the constants (4/A_± ± δ)c are claimed as new.
 
 ## References
 Eighteen items.
