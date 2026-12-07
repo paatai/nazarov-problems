@@ -265,11 +265,21 @@ $\varepsilon$), although that part of $\mathcal D_\lambda-P_\lambda$ is concentr
 bounds (curvature measure singular, infinitely many sides, e.g. Podkorytov's domains with $L_\lambda\asymp\log^p\lambda$), where $\widetilde L_\lambda$ may lie anywhere
 between $\log^2\lambda$ and $\lambda^{1/2}$ and no asymptotics of $\widehat{\chi_W}$ is available.
 
-**Smallest missing lemma (for (P−) on the class "finitely many segments + finitely many $C^\infty$ arcs of positive curvature").**
-*(M)* $\mathcal D_\lambda=P^{\rm curv}_\lambda+\mathcal D^{\rm flat}_\lambda+\mathcal E_\lambda$ with $\|\mathcal E_\lambda\|_{L^1(Q)}=o(\lambda^{1/2})$, where $P^{\rm curv}_\lambda$ is the smoothed (Lemma S) contribution of the
-curved arcs and $\mathcal D^{\rm flat}_\lambda$ the trapezoid decomposition of Lemma 10 for the segments, cut off near the arcs' endpoints. Given (M) and the
-local stationary-phase expansion on the arcs, the argument of Theorem E(b) is expected to go through, because the flat contributions should be
-$O(\log^2\lambda)=o(\lambda^{1/2})$ (not checked). Evidence: Theorem A, Theorem E, Remark F, and every computed example has $L_\lambda>\widetilde L_\lambda$ (§8).
+**Smallest missing lemmas (for (P−) on the class $\mathcal K$: $\partial W$ = finitely many segments and finitely many $C^\infty$ arcs of positive curvature).**
+For $W\in\mathcal K$ with at least one arc, $\widetilde L_\lambda\gtrsim\lambda^{1/2}$ is expected, while segments and corners should contribute $O(\log^2\lambda)$ to $\widetilde L_\lambda$ and to $L_\lambda$.
+The proof of Theorem E(b) then needs two inputs that are not available:
+- *(M1) smoothing with mixed boundary:* $\|\mathcal D_\lambda-P_\lambda\|_{L^1(Q)}=O(\varepsilon^{1/2}\lambda^{1/2})+o(\lambda^{1/2})$. Split $\mathcal D_\lambda-P_\lambda=\sum_k(\chi_{\lambda W}-g)(k)e(k\cdot\xi)$ into
+  the points within $\varepsilon$ of the arcs (count $\le C_W(\varepsilon\lambda+\lambda^{2/3})$ by the proof of Lemma S, then $L^2$) and those within $\varepsilon$ of the segments.
+  For a segment of rational slope the latter lie on $O(1)$ lattice lines with constant coefficients except $O(1)$ points near the ends, so the
+  $L^1$ norm is $O(\log\lambda)$. For an irrational slope the coefficients are $\psi(\operatorname{dist}/\varepsilon)$, a smooth function of $\{\alpha m+\theta\}$; an $O_\varepsilon(\log^2\lambda)$
+  bound should follow from Lemma 1-type expansions. Not written.
+- *(M2) transition directions:* uniform control of $\widehat{\chi_W}(r\omega)$ for $\omega$ whose stationary point $x(\pm\omega)$ is within $\delta$ of an endpoint of an arc
+  (Fresnel-type transition to a corner or a segment), in the form $\int_{\{\zeta:\ \omega_\zeta\ \delta\text{-close to a transition},\ |\zeta|\le\lambda\}}|\widehat{\chi_W}(\zeta)|\,d\zeta\le\omega(\delta)\lambda^{1/2}+o(\lambda^{1/2})$ with $\omega(\delta)\to0$.
+  Given (M1), (M2) and the ray argument (which uses only injectivity of $x$ on the arcs), the decorrelation proof of Theorem E(b) is expected to give
+  $\liminf L_\lambda/\widetilde L_\lambda\ge1$ on $\mathcal K$.
+
+Evidence: Theorem A, Theorem E, Remark F, and every computed example has $L_\lambda>\widetilde L_\lambda$, including stadiums with long flat sides (§8).
+Outside $\mathcal K$ (no flat pieces and no curvature bounds) we have no mechanism.
 **Conjecture** (not claimed): $\liminf_\lambda L_\lambda/\widetilde L_\lambda\ge1$ for every convex $W$ with $0\in\operatorname{int}W$.
 
 ## 8. Numerical evidence [numerical]
@@ -293,6 +303,12 @@ $L/\sqrt Y\approx2.00+0.511\log(a/b)$ up to $a/b=1024$ ($Y=200$, $a/b=1024$: $L=
 
 Rotated ellipses, centre $(0.31,0.17)$ (off-centre: Theorem E applies, Theorem B does not), $Y=60$, ratio $L/\widetilde L$ for $a/b=1,4,16,64,256$:
 angle $0$: $1.14,1.21,1.38,1.59,1.83$; angle $\arctan\frac12$: $1.14,1.23,1.47,1.76,2.10$; angle $\pi/4$: $1.14,1.20,1.33,1.51,1.72$; angle $0.618$:
-$1.14,1.22,1.49,1.98,2.66$. For the last two "irrational" angles the increments of $L/\sqrt Y$ grow by $\approx\sqrt2$ per factor $4$ in $a/b$, i.e. like $(a/b)^{1/4}$,
-matching Proposition D(b). The axis-parallel off-centre slope is $0.565$ (complex-Gaussian value $0.563$) versus $0.511$ centred (real-Gaussian $0.508$).
-In every computed case $L_\lambda>\widetilde L_\lambda$.
+$1.14,1.22,1.49,1.98,2.66$. Increments of $L/\sqrt Y$ per factor $4$ in $a/b$: angle $\pi/4$ (axes of slopes $\pm1$): $0.85,0.94,0.93,0.93$ (constant,
+logarithmic growth as in Corollary C); angle $\arctan\frac12$ (slopes $\frac12,-2$): $0.89,1.07,1.12,1.17$; angle $0.618$ (irrational slopes $\tan0.618=0.7106\ldots$ and
+$-1.407\ldots$, Diophantine type not checked): $0.88,1.26,1.79,2.36$, growing by $\approx\sqrt2$ per step, i.e. like $(a/b)^{1/4}$, as in Proposition D(b). The
+axis-parallel off-centre slope is $0.565$ (complex-Gaussian value $0.563$) versus $0.511$ centred (real-Gaussian $0.508$).
+
+Mixed boundary (not covered by Theorems A, E): stadium $\{|y|\le r,\ |x|\le\ell+\sqrt{r^2-y^2}\}$, $r=\lambda+0.37$, $\ell=\ell_0\lambda$ (two horizontal segments
+of length $2\ell$, two half-disc caps), code `code_A/stadium.py`, output `stadium_out.txt` ($\widetilde L$ by Gauss–Legendre in the angle; checked against the
+disc formula to $10^{-5}$ relative, oversampling $4$ vs $8$: $0.06\%$). $L/\widetilde L$ at $\lambda=20,40,80,160$: $\ell_0=0$ (disc): $1.096,1.092,1.091,1.090$;
+$\ell_0=0.3$: $1.101,1.094,1.095,1.093$; $\ell_0=1$: $1.103,1.096,1.095,1.092$; $\ell_0=3$: $1.100,1.091,1.090,1.088$. In every computed case $L_\lambda>\widetilde L_\lambda$.

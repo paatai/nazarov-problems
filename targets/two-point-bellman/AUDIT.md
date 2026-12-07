@@ -12,4 +12,9 @@ above 0.78393 < √(2/π). Open: an intrinsic positive criterion; smallest open 
 - Launched 2026-12-06 22:43 PT (bc-05b070e1…, `audit_hostile.md`). Pending.
 
 ## Blind reconstruction (level 1)
-- Launched 2026-12-06 22:43 PT (bc-a5d9c3b1…, `blind_reconstruction.md`): T1 (= Theorem A), T2 (= Theorem D), T3 (= Theorem C). Pending.
+- Launched 2026-12-06 22:43 PT (bc-a5d9c3b1…, `blind_reconstruction.md`): T1 (= Theorem A), T2 (= Theorem D), T3 (= Theorem C).
+- Finished by 23:04 PT: **all VALID (level 1)**; answer to N209: NO; numerics agree. T1 VALID: (i) even with the sharper bound 2(Ef)₊² (via E|∇f|² ≥ 2 Var f − W₁
+  and W₁ ≤ ½(‖f₊‖₂ + ‖f₋‖₂)²); (ii) ∫S(g)² = Var g, so one tall narrow spike gives +∞; (iii) dyadic Bellman induction, (29) ⇒ (25). T2 VALID: (i) an explicit
+  self-similar finite tree (one b = 0 step, k doublings, one transfer step) with values T_N = α + ρT_{N−1}, ρ > 1, α/(ρ − 1) > Λ, so they diverge; (ii) a
+  self-contained semigroup proof gives E|f − Ef| ≤ (π/2)E|∇f| in the cube normalisation ∂_j f = ½(f − f∘S_j) (so Λ = π/2 is correct). T3 VALID:
+  concatenation, plus the vector form of (29) along the coordinate filtration. Hostile audit pending.

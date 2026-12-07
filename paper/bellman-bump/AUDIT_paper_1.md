@@ -422,3 +422,47 @@ Theorems 1.1 and 1.3 alone (K ≤ 1 + √3/2, with (b) when K > 1; line 110) is 
     checks passed".
   - `thm12_mid.py`: the τ = 1/100 and 1/250 rows, the K = 4 / 999/1000 row, δ₁ = 0 and K = 100; "190489 exact checks passed".
   - The larger `thm12_check.py` duplicates these rows and was stopped before finishing, since it adds nothing.
+
+## Re-review (round 1)
+
+Revised version: `main.tex` md5 44bb4d99dbfbfed8c1022edb41cc20a2 (632 lines; identical to `git show 897c78a:paper/bellman-bump/main.tex`;
+the working tree is clean), `main.pdf` md5 0acd347e63447ee3c46cab827e9f5d75 (13 pp.). It was compared with the audited version
+f25ab31f… = `git show b36a24b:paper/bellman-bump/main.tex`. `REVISIONS.md` and `AUDIT_paper_2.md` (for its R1) were read.
+
+**Verdict: PASS.**
+
+### 1. Diff against the audited version
+`diff` reports exactly four changed lines, `57c57`, `113c113`, `271c271` and `587c587`. Each is a replacement inside an existing
+line; the line count is still 632 and no other byte of `main.tex` changed.
+
+| Line | Edit | Applied as specified? | Correct? |
+|---|---|---|---|
+| 57 (§1.1) | my R3: "the preprint [NRV] proves it for" → "the unrefereed preprint [NRV] gives a proof for" | yes, verbatim | yes: neutral, and consistent with the treatment of [Zho] in the same paragraph |
+| 113 (§1.4) | my R1: "as do the cases δ₁ ≥ 4c/K, which are not useful" → "as do the range δ₁ ≥ max{c, 4c/K}, which is not useful" | yes, verbatim | yes: with the preceding clause (K > 4, 4c/K ≤ δ₁ < c) it covers exactly δ₁ ≥ 4c/K for every K > 0, and only δ₁ ≥ c is called not useful. "as do …, and Theorem 9.1 …" has a compound subject, so the plural verb is right |
+| 271 (Remark 3.2(2)) | audit 2's R1: "three respects: …; the condition (b) is not used; and …" → "two respects: …; and δ₁ < c is replaced by δ₁ < 2c. Neither argument uses the condition (b)." | yes, verbatim (compared with `AUDIT_paper_2.md` lines 414–418) | yes, see below |
+| 587 (after Question 8.2) | my R2: "Such functions would not be useful …" → "For δ₁ ≥ c such functions would not be useful … (for K > 4 the range 4c/K ≤ δ₁ < c is Question~\ref{q:large}) …" | yes, verbatim | yes. `q:large` renders as "Question 8.1" |
+
+On line 271: Remark 3.2(2) is carried out for B ∈ 𝒲̄₁, the class without (b). It uses only two conclusions of Lemma 2.5: ≥ 0
+when a_J = 0, and ≥ (c − δ₁)a_Ju_JL_J when L_J ≥ u_Jv_J, which holds with equality at the charged intervals I_k. Neither
+conclusion involves (b); only the "in all cases" bound of Lemma 2.5 does. So the old clause wrongly listed "(b) is not used" as an
+improvement of Theorem 1.1, and the new text is accurate. I missed this clause in round 1 (my additional check of Remark 3.2
+verified the argument but not this sentence); audit 2 was right to require the fix.
+
+### 2. Build (`/tmp/audit1_rebuild`, 3 × `pdflatex -interaction=nonstopmode`)
+- All passes exit 0. The log has no warnings, errors, undefined references or citations, and no over- or underfull boxes. The
+  only grep hits are the package names `infwarerr` and `rerunfilecheck`, the latter reporting "File `main.out` has not changed".
+- `pdftotext` shows no "??".
+- The committed PDF is current. The rebuilt PDF has the same length (415573 B), 13 pages and identical `pdftotext -layout`
+  text; the 62 differing bytes are exactly `/CreationDate`, `/ModDate` and `/ID`.
+- All four edits render as intended (PDF text lines 43–44, 141, 391–392, 802–803).
+- Metadata is unchanged: Title "Nonexistence of a Bellman function for one-sided bumps"; Author exactly "Curated by Paata
+  Ivanisvili"; Creator and Producer empty.
+- Lines 1–40 (preamble, `\hypersetup`, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`) and lines 595–598 (the
+  acknowledgment block before `\begin{thebibliography}`) are byte-identical to the audited version. So the required last line is
+  unchanged, and there is still no other mention of companies or agents.
+
+### Optional (bookkeeping, not in the paper)
+- `STATUS.md` line 17 (the "Paper:" bullet) still gives the audited md5s (f25ab31f…, f44b7dcb…) without saying so. The history
+  entry at line 75 has the current ones (44bb4d99…, 0acd347e…). Update line 17, or label its values "audited version".
+
+No further changes are required.

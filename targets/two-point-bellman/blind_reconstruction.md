@@ -155,7 +155,7 @@ $$T_0=-\Lambda,\qquad T_N=\alpha+\rho\,T_{N-1},\qquad \alpha=\tau\big(1-2^{-k-1}
 Hence $T_N=\rho^N\big(\frac{\alpha}{\rho-1}-\Lambda\big)-\frac{\alpha}{\rho-1}$. Choose $\tau=\frac1{2\Lambda}$ and $k$ with
 $2^{k+1}\ge4\Lambda$. Then $\alpha\ge\frac34\tau$, and $\sqrt{1+z}\le1+\frac z2$ gives
 $\rho-1\le\frac{\tau^2(1+4^{-k-1})}2\le\frac58\tau^2$, so $\frac{\alpha}{\rho-1}\ge\frac6{5\tau}=\frac{12}5\Lambda>\Lambda$, while
-$\rho>1$. Therefore $T_N\to+\infty$. By Lemma 0.1, $M(0,1)\ge T_N$ for all $N$, i.e. $M(0,1)=+\infty$; scaling the trees by
+$\rho>1$. Therefore $T_N\to+\infty$. (For $\Lambda\le0$ take any $\tau>0$, $k=0$: then $\alpha>0$, $T_0\ge0$, $\rho>1$.) By Lemma 0.1, $M(0,1)\ge T_N$ for all $N$, i.e. $M(0,1)=+\infty$; scaling the trees by
 $y>0$ gives $M(0,y)=+\infty$, and (29) with $a=0$, $y=0$, $b=1$ gives $M(0,0)\ge M(0,1)$. ∎
 
 *Cross-check.* `code_blind/t2_tree.py` builds these trees move by move from rule (29), enumerates all leaves (total probability
@@ -213,7 +213,8 @@ With T2(i): $(\widetilde O,F)=(|x|-\Lambda y,\;|x|)$, $\Lambda\ge\pi/2$, is a co
 ## T3. The relaxed class — VALID
 
 *Reading.* $n\ge0$ arbitrary; $f,G_0,\dots,G_n$ arbitrary real functions on $\{-1,1\}^n$ (no sign condition on $G_0$);
-constraint $\mathbb E[G_j\mid\mathcal F_j]=\mathbb E[\partial_jf\mid\mathcal F_j]$ ($1\le j\le n$), $\mathbb EG_0=y\ge0$.
+constraint $\mathbb E[G_j\mid\mathcal F_j]=\mathbb E[\partial_jf\mid\mathcal F_j]$ ($1\le j\le n$), $\mathbb EG_0=y\ge0$;
+$\widetilde O$ continuous as in N209 (only "bounded below on bounded sets" is used, in (c)).
 
 **Lemma T3.0.** $\mathbb E[\partial_jf\mid\mathcal F_j]=\Delta_jf$. *Proof.* Averaging over $x_{j+1},\dots,x_n$ commutes with
 $S_j$, so $\mathbb E[\partial_jf\mid\mathcal F_j]=\frac12(f_j-f_j\circ S_j)$, and $f_{j-1}=\frac12(f_j+f_j\circ S_j)$. ∎
@@ -223,8 +224,8 @@ square function) are admissible, with $G_0\equiv y$.
 **(a) $\mathbf M\ge\widetilde O$:** $n=0$ (or $f\equiv x$, $G_0\equiv y$, $G_j\equiv0$) gives $\widetilde O(x,y)$.
 
 **(b) $\mathbf M$ satisfies (29).** Given $x,a,b$, $y\ge0$, put $y_\pm=\sqrt{a^2+(y\pm b)^2}$ and take admissible pairs
-$(f^\pm,G^\pm)$ for $(x\pm a,y_\pm)$; by adding dummy coordinates (with $G_j\equiv0$ there; $\Delta_jf=0$) both live on
-$\{-1,1\}^n$. On $\{-1,1\}^{1+n}\ni(\epsilon,x')$ ($\epsilon$ the new **first** coordinate) set $f(\epsilon,x')=f^\epsilon(x')$,
+$(f^\pm,G^\pm)$ for $(x\pm a,y_\pm)$; by appending dummy coordinates **at the end** (nothing depends on them, $G_j\equiv0$
+there, $\Delta_jf=0$; the earlier constraints are unchanged) both live on $\{-1,1\}^n$. On $\{-1,1\}^{1+n}\ni(\epsilon,x')$ ($\epsilon$ the new **first** coordinate) set $f(\epsilon,x')=f^\epsilon(x')$,
 $G_{j+1}(\epsilon,x')=G^\epsilon_j(x')$ for $j\ge1$, and on the branch $\epsilon$, with $\theta_\epsilon=G^\epsilon_0/y_\epsilon$:
 $G_0=\theta_\epsilon\,(y+\epsilon b)$, $G_1=\theta_\epsilon\,\epsilon a$ (if $y_\epsilon=0$, i.e. $a=0=y+\epsilon b$, put
 $G_0=G^\epsilon_0$, $G_1=0$). Then $\mathbb Ef=x$; $\Delta_1f=\epsilon a=\mathbb E[G_1\mid\mathcal F_1]$ because
@@ -245,8 +246,17 @@ $\mathbb E[M(Z_{k+1})\mid\mathcal F_k]\le M(Z_k)$. Iterating, $\mathbb E\widetil
 so $\mathbf M\le M$. With (a), (b): $\mathbf M$ is the least such function. ∎
 
 *Consequences.* N209 holds for $(\widetilde O,F)$ iff $\mathbf M(\cdot,0)\le F$; $\mathbf M$ dominates both the cube value
-$\sup\mathbb E\widetilde O(f,\sqrt{y^2+|\nabla f|^2})$ and the dyadic value (27). For T1 and T2, $\mathbf M$ is $+\infty$
-(at $(p,q)$ for all $p$ in T1, at $(0,y)$ in T2), while the cube values are finite.
+$\sup\mathbb E\widetilde O(f,\sqrt{y^2+|\nabla f|^2})$ and the dyadic value (27). For T1 and T2, $\mathbf M\equiv+\infty$
+while the cube values are finite: in T1, $\mathbf M(p,0)=+\infty$ for all $p$ (by (ii), dyadic pairs), hence $\mathbf M\equiv+\infty$
+by Lemma 0.3; in T2, $\mathbf M(0,\cdot)\equiv+\infty$ and (29) with $a=x$ gives
+$2\mathbf M(x,y)\ge\mathbf M(2x,\cdot)+\mathbf M(0,\cdot)=+\infty$.
+
+*Points for the hostile auditor.* (1) T3(b) uses the literal reading "no sign constraint on $G_0$"
+($G_0=\theta_\epsilon(y+\epsilon b)$ may be negative); with a constraint $G_0\ge0$ the construction would need
+monotonicity of $\mathbf M$ and was not checked. (2) Lemma 0.3 uses the Bernstein–Doetsch theorem (only for real-valued
+$M(x,\cdot)$, locally bounded below). (3) T1(i) Step 2 is trivial when $W_1=0$. (4) T2(ii) does not depend on the
+Ben-Efraim–Lust-Piquard citation. (5) T2(i) needs only finitely many applications of (29) per tree; no limit interchange
+except $N\to\infty$ in the scalar bound $M(0,1)\ge T_N$.
 
 ---
 
@@ -255,7 +265,12 @@ $\sup\mathbb E\widetilde O(f,\sqrt{y^2+|\nabla f|^2})$ and the dyadic value (27)
   $\inf_{\mathbb Ef=0}\mathbb E|\nabla f|^2/\mathbb Ef_+^2=1.6\ (\ge\frac43)$.
 - `t2_l1_check`: $n\le4$, ratio $\mathbb E|f-\mathbb Ef|/\mathbb E|\nabla f|\le1$; $\max|\nabla L^{-1}g|\le1.0607$.
 - `t2_tree`: explicit trees, exact leaf enumeration agrees with the recursion; $T_N\to\infty$ for $\Lambda=\pi/2,5,50$.
-- `t3_check`: (pending at time of saving).
+- `t3_check`: 20000 random relaxed pairs ($n\le6$, random lifts $G_j=\Delta_jf+$ noise with zero $\mathcal F_j$-mean, random
+  $G_0$): $\mathbb EM(f,|G|)\le M(\mathbb Ef,\mathbb EG_0)$ for the source's supersolution $M=\operatorname{Re}(x+iy)^{3/2}$ with
+  0 violations, while the control $x^2-\frac12y^2$ (which violates (29) whenever $|a|>|b|$) is violated in 13144 cases; the
+  concatenation of T3(b) is admissible with the averaged value (error $\le1.5\cdot10^{-14}$) in 2000/2000 random cases.
+
+All scripts are single-process (at most 2 BLAS threads), run in seconds, and produce outputs well under 1 MB.
 
 ## Verdicts (level 1)
 - **T1: VALID** (i) with the sharper bound $2(\mathbb Ef)_+^2$; (ii); (iii).

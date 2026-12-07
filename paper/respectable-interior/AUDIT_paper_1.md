@@ -43,12 +43,15 @@ order of imports in four programs. They change no result and no number in the PD
 - Lemma 2.1 (l. 160–188). (a) Best approximants exist (L^p(M_{m,n}) is reflexive for 1 < p < ∞); the duality formula and
   the existence of a dual extremal function follow from Hahn–Banach. (b) H_{Φ−Q} = H_Φ for Q ∈ H^p, since Qf ∈ H² by
   Hölder. (c) h_Φ ≤ d_Φ. (d) h and d are 1-Lipschitz in L^p, so the weird set is open and {h = d} = R_p ∪ H^p is closed.
-  BNP's "the set of respectable functions is closed" (BNP l. 929–934) is slightly inaccurate, since H^p lies in its closure;
-  the paper's formulation is the correct one. (e) Compactness: for a bounded sequence converging coefficientwise,
+  BNP's sentence "the set of respectable functions is closed in L^p" (BNP l. 938) is slightly inaccurate, since H^p lies in
+  its closure; the paper's formulation is the correct one. (e) Compactness: for a bounded sequence converging coefficientwise,
   approximate Φ by a trigonometric polynomial Φ_η (p < ∞), for which H_{Φ_η} depends on finitely many coefficients.
   Maximizing vectors exist by weak compactness for q < ∞ and by weak-* compactness for q = ∞ (H^∞(C^n) is weak-* closed).
   Correct for every q ∈ (2,∞].
-- Lemma 2.2 (l. 189–201): padding by zero blocks and scaling preserve h, d and weirdness. Correct.
+- Lemma 2.2 (l. 189–201): (a) padding by zero blocks preserves h and d (compression of a matrix does not increase its
+  norm); (b) so does multiplication by constant unitary matrices. Correct.
+- Constancy of rank (l. 204): the k×k minors of Θ ∈ H^{p'} lie in H^{p'/k} and vanish identically or only on a null set.
+  Correct. Theorem 2.3 is stated with "rank 1 on a set of positive measure", which is how it is used in Lemma 6.2.
 - Theorems 2.3 and 2.4 (l. 206–216) quote BNP Theorem 4.4 (iii)⇒(i) (BNP l. 891–912) and Theorem 6.1 (BNP l. 1421–1458)
   correctly. BNP prove them for p > 2 and call the case p = 2 an elementary exercise (BNP l. 123–125, page 3). I checked
   that the case p = 2 goes through: the Sarason-type factorization of BNP Theorem 3.1 (BNP l. 550–590) holds for p = 2, and
@@ -102,39 +105,50 @@ order of imports in four programs. They change no result and no number in the PD
   V^#_ψ := c̄ R_{μ̄}V^#_rR_λ (Suggestion S4).
 
 ### 3.4 Decoupling (§4, l. 367–511)
-- Definition 4.1 and Lemma 4.2 (concentration of V^{1/t}_r u at ζ = 1 and of V^{1/t}_{−r}u at −1): via Lemma 3.1(e) and
-  absolute continuity of ∫|u|^t. Correct for 1 ≤ t < ∞.
-- Lemma 4.3 (norm splitting). (a) If u_k concentrates at 1, v_k at −1 (both bounded in L^t of a finite-dimensional normed
-  space), then ‖u_k + v_k‖_t^t − ‖u_k‖_t^t − ‖v_k‖_t^t → 0. (b) If u_k concentrates at a and A is fixed, then
-  ‖A + u_k‖^t_t − ‖A‖^t_t − ‖u_k‖^t_t → 0. Exact hypotheses: (b) holds for every t ≥ 1. (a) is stated for 1 < t < ∞, and
-  the paper uses it only with t ∈ {p, p', q, 2} ⊂ (1,∞). Splitting the circle into I_δ(1), I_δ(−1) and the rest, and using
-  |x + y|^t ≤ (1+η)|x|^t + C_η|y|^t, gives both; the proofs on l. 395–411 are correct.
-- Lemma 4.4 (two-frame lemma, the replacement for Brezis–Lieb; l. 413–440). Hypotheses: 1 < t < ∞, f_k ⇀ f weakly in
-  L^t(C^n), g_k := V^{1/t}_{−r_k}f_k ⇀ g weakly, r_k → 1. Conclusion: ‖f‖_t^t + ‖g‖_t^t ≤ liminf ‖f_k‖_t^t. The proof
-  takes compact K ⊂ T∖{1} and L ⊂ T∖{−1} carrying all but η of ‖f‖^t_t and ‖g‖^t_t. For large k the sets K and
-  φ_k^{-1}(L) are disjoint, and ∫_{φ_k^{-1}(L)}|f_k|^t = ∫_L|g_k|^t; weak lower semicontinuity on K and on L then gives
-  the claim. Correct. The paper uses it only for p > 2 (t = q < ∞). For p = 2 no such lemma is needed: the bound uses only
-  ‖f‖_∞, ‖g‖_∞ ≤ 1 (weak-* lower semicontinuity). The example 1 + z^k ⇀ 1 (l. 413) correctly shows that weak convergence
-  alone does not split norms.
-- Proposition 4.5 (lower bound for the distance, all p ∈ [2,∞)). The test function is
-  Ξ_k = α_1Θ_1 + α_2V^#_kΘ_2 ∈ H^{p'}_0, with Θ_1, Θ_2 dual extremal for Φ and W and the weights chosen by the equality
-  case of Hölder in R². Cross terms vanish by Lemma 4.2 and ‖Ξ_k‖_{p'} → ‖(α_1, α_2)‖_{ℓ^{p'}} by Lemma 4.3(a) with t = p'
-  and the trace norm. Then d_{X_k} ≥ ⟨X_k, Ξ_k⟩/‖Ξ_k‖ → (d_Φ^p + ε^pd_W^p)^{1/p}. Upper bound: test with Q_Φ + V_rQ_W and
-  Lemma 4.3(a) with t = p. Correct, including p = 2 (t = p' = 2).
-- Proposition 4.6 (upper bound for the Hankel norm, the delicate step). Take near-maximizing f_k (‖f_k‖_q = 1) with
-  f_k ⇀ f and g_k := V^{1/q}_{−r_k}f_k ⇀ g (weak-* if q = ∞, along a subsequence). By compactness (Lemma 2.1(e)),
-  H_Φf_k → H_Φf, and H_W g_k → H_W g, so H_{V_kW}f_k = V^{1/2}_kH_Wg_k = V^{1/2}_kH_Wg + o(1). The cross term
-  (H_Φf, V^{1/2}_kH_Wg) → 0 because V^{1/2}_kH_Wg ⇀ 0 in L² (concentration at 1). Hence
-  lim h²_{X_k} = h²_Φ‖f‖²_q-type bound ≤ h_Φ²x² + ε²h_W²y² with x = ‖f‖_q, y = ‖g‖_q. For p > 2: x^q + y^q ≤ 1 by Lemma 4.4
-  (t = q), and Hölder in R² with exponents q/2 and p/2 (2/q + 2/p = 1) gives ≤ (h_Φ^p + ε^ph_W^p)^{2/p}. For p = 2:
-  x, y ≤ 1 directly, which gives ≤ h_Φ² + ε²h_W², the claimed bound with p = 2. Both cases correct; I also checked that
-  the limit exists along the chosen subsequence and that the argument applies to every sequence r_k → 1.
-- Proposition 4.7 (lower bound for the Hankel norm, p > 2 only): test vector α_1f_1 + α_2V^{1/q}_kf_2 with maximizing
-  vectors f_1, f_2, Lemma 4.3(a) with t = q and t = 2, and the cross term → 0. Correct. Remark 4.9 correctly explains why
-  this fails at p = 2 (the L^∞ norm does not split). Remark 4.10 (sketch of a three-profile extension) is correct as a
-  sketch.
-- Theorem 4.8 (l. 495–500): it assembles 4.5–4.7 exactly as stated (distance limit for all p; Hankel limsup for all p,
-  limit for p > 2). Correct.
+- Definition 4.1 and Lemma 4.2 (l. 371–385): for 1 ≤ t < ∞ and G ∈ L^t(X), V^{1/t}_kG concentrates at 1 and
+  V^{1/t}_{−r_k}G at −1. The proof uses ∫_E|V^{1/t}_kG|^t = ∫_{φ_k(E)}|G|^t for E = T∖I_δ(1), Lemma 3.1(e) (φ_k(E) lies in
+  an arc of length O((1 − r_k)/δ) around −1), absolute continuity of the integral, and Lemma 3.2(vi) for −1. Correct.
+- Lemma 4.3 (l. 387–411), weak-null and norm-splitting statements, for (u_k) concentrating at a in L^t(X), 1 ≤ t < ∞.
+  (a) If t > 1, then ∫|u_k||v| dm → 0 for every v ∈ L^{t'}, so u_k → 0 weakly. The hypothesis t > 1 is needed, since
+  t' < ∞ is used to make ‖v‖_{L^{t'}(I_δ(a))} small. (b) For every fixed A ∈ L^t(X),
+  ‖A + u_k‖_t^t − ‖A‖_t^t − ‖u_k‖_t^t → 0, for every t ≥ 1. The proof applies Minkowski's inequality separately on I_δ(a)
+  and on its complement, and uses |x^t − y^t| ≤ t(2C')^{t−1}|x − y| on [0, 2C']. Correct. Uses checked against these
+  hypotheses: (a) is used with t = p and t = p' ∈ (1,2] (Proposition 4.5), t = 2 (cross terms in Propositions 4.6 and
+  4.7) and t = q < ∞ (Proposition 4.7, p > 2 only); (b) with t = p' and the trace norm and t = p and the operator norm
+  (Proposition 4.5), and t = q (Proposition 4.7). All uses satisfy the hypotheses.
+- Lemma 4.4 (two-frame lemma replacing Brezis–Lieb, l. 416–428). Hypotheses: 1 < t < ∞, f_k ∈ L^t(X),
+  g_k := V^{1/t}_{−r_k}f_k, f_k → f and g_k → g weakly in L^t(X). Conclusion: ‖f‖_t^t + ‖g‖_t^t ≤ liminf‖f_k‖_t^t. With
+  K = T∖I_δ(1) and L = T∖I_η(−1), Lemma 3.1(e) gives φ_k(K) ⊂ I_η(−1) for large k, so K ∩ φ_k^{-1}(L) = ∅. Since
+  f_k = V^{1/t}_kg_k, ∫_{φ_k^{-1}(L)}|f_k|^t = ∫_L|g_k|^t; weak lower semicontinuity of the restricted norms and monotone
+  convergence in δ, η give the claim. Correct. It is used only for p > 2 (t = q < ∞); for p = 2 the bound needs only
+  ‖f‖_∞, ‖g‖_∞ ≤ 1. The example ‖1 + z^k‖_t^t ↛ 1 + ‖z^k‖_t^t for t ≠ 2 (l. 413) is correct (e.g. t = 4: 6 ≠ 2).
+- (4.1) (l. 430–434): ax + by ≤ (a^p + b^p)^{1/p}(x^{p'} + y^{p'})^{1/p'} with equality at (a^{p−1}, b^{p−1}), and for
+  p > 2, a²x² + b²y² ≤ (a^p + b^p)^{2/p}(x^q + y^q)^{2/q} (exponents p/2, q/2) with equality at (a^{p/q}, b^{p/q}), since
+  2 + 2p/q = p. Correct.
+- Proposition 4.5 (distance, all p ∈ [2,∞), l. 436–458). Lower bound: Ξ_k = αΘ_1 + βV^#_kΘ_2 ∈ H^{p'}_0 with Θ_1, Θ_2
+  dual extremal for Φ and W (or 0 if in H^p). The pairing identity of Proposition 3.3(d) gives the main terms
+  αd_Φ + βεd_W. The cross terms vanish by Lemmas 4.2 and 4.3(a) with t = p and t = p', and
+  ‖Ξ_k‖^{p'} → α^{p'}‖Θ_1‖^{p'} + β^{p'}‖Θ_2‖^{p'} by Lemma 4.3(b) with t = p' (A = αz̄Θ_1). The choice
+  (α, β) = (d_Φ^{p−1}, (εd_W)^{p−1}) gives liminf d ≥ (d_Φ^p + ε^pd_W^p)^{1/p}. Upper bound: Q_1 + εV_kQ_2 ∈ H^p and
+  Lemma 4.3(b) with t = p. Correct, including p = 2.
+- Proposition 4.6 (Hankel upper bound, the delicate step, l. 461–475). After passing to a subsequence with h_{X_k} → limsup,
+  take f_k with ‖f_k‖_q = 1 and ‖H_{X_k}f_k‖ ≥ h_{X_k} − 1/k, and g_k := V^{1/q}_{−r_k}f_k (‖g_k‖_q = 1,
+  f_k = V^{1/q}_kg_k). By Lemma 2.1(e), along a further subsequence f_k → f and g_k → g weakly (weak-* if q = ∞), and
+  H_Φf_k → H_Φf, H_Wg_k → H_Wg in L². By Proposition 3.3(a), H_{V_kW}f_k = V^{1/2}_kH_Wg_k, so
+  H_{X_k}f_k = H_Φf + εV^{1/2}_kH_Wg + o(1). The cross term (H_Φf, V^{1/2}_kH_Wg) → 0 by Lemmas 4.2 and 4.3(a) with t = 2.
+  Hence lim h²_{X_k} ≤ ‖H_Φf‖² + ε²‖H_Wg‖² ≤ h_Φ²x² + ε²h_W²y² with x = ‖f‖_q, y = ‖g‖_q. For p = 2, x, y ≤ 1 gives
+  h_Φ² + ε²h_W², which is the claim for p = 2. For p > 2, weak convergence in H^q implies weak convergence in L^q, and
+  Lemma 4.4 with t = q gives x^q + y^q ≤ 1, so the second form of (4.1) finishes. Both cases are correct; the reduction to
+  sequences is legitimate since r_k → 1 is arbitrary (l. 493).
+- Proposition 4.7 (Hankel lower bound, p > 2 only, l. 477–491): F_k = αf_1 + βV^{1/q}_kf_2 with maximizing vectors f_1, f_2.
+  The two mixed terms αεV^{1/2}_kH_W(V^{1/q}_{−r_k}f_1) and βH_Φ(V^{1/q}_kf_2) tend to 0 in L², because these sequences
+  are weakly null in H^q (Lemmas 4.2, 4.3(a), t = q) and by compactness. The remaining cross term tends to 0 as before,
+  ‖F_k‖_q^q → α^q + β^q by Lemma 4.3(b), and the choice (α, β) = (h_Φ^{p/q}, (εh_W)^{p/q}) gives the claim. Correct.
+  Remark 4.9 correctly says the p = 2 lower bound is not claimed, because Lemma 4.3(b) is unavailable in L^∞.
+- Remark 4.10 (l. 507–512): the identity ⟨Ψ, fg^t⟩ = (H_Ψf, ḡ) for f ∈ H^q, g ∈ H²_0, the three-term Hölder inequality
+  with exponents p, q, 2, and lower semicontinuity off I_δ(−1) give the displayed bound. Correct as a sketch.
+- Theorem 4.8 (l. 495–501) assembles Propositions 4.5–4.7 exactly as stated: distance limit for all p, Hankel limsup for all
+  p, Hankel limit for p > 2. Correct.
 
 ### 3.5 Theorem A and Corollary B (§5, l. 513–549)
 - Theorem A (l. 517–523): ‖εV_rW‖_p = ε‖W‖_p, and by Theorem 4.8 with h_Φ ≤ d_Φ, h_W < d_W,
@@ -164,9 +178,16 @@ order of imports in four programs. They change no result and no number in the PD
 
 ### 3.7 §9: Lemma 9.1, Proposition 9.2, and the identity V_rV_r = V_s (l. 697, 716–749)
 - φ_r∘φ_r = φ_s with s = 2r/(1 + r²) (direct computation), and both branches are positive at 0, so V_rV_r = V_s. Correct.
-- Lemma 9.1 and Proposition 9.2 (block-diagonal family, admissible r_0 through h_U and a one-dimensional integral): the
-  block-diagonal splitting of h and d, the convexity estimate and the integral bound are correct. "The threshold r_0" in
-  l. 121 and l. 717 means an admissible value (Suggestion S7).
+- Lemma 9.1 (l. 719–732): h of a block-diagonal function is at most the ℓ^p sum. For p > 2 this follows from Hölder in R²
+  (exponents p/2, q/2) and the pointwise inequality |f_1|^q + |f_2|^q ≤ |f|^q (q/2 ≥ 1); for p = 2 it is immediate.
+  Correct.
+- Proposition 9.2 (l. 734–749). h_{V_{−r}z̄} = h_{z̄} = 1 and Lemma 9.1 give h_{Ψ_r} ≤ T. The test function
+  G = diag(bV^#_{−r}z, aΘ_U) ∈ H^{p'}_0(M_3) has ⟨Ψ_r, G⟩ = b + aε and ‖G(ζ)‖_{S_1} = a + bP_{−r}^{1/p'} (block-diagonal
+  trace norms add), so d ≥ Λ(r). Λ(r) → (1 + ε^p)^{1/p} follows from Lemma 4.3(b) with (a, b) = (ε^{p−1}, 1) and the
+  bound Λ ≤ (1 + ε^p)^{1/p} from superadditivity of u^{p'} and ∫P_r = 1. Finally
+  V_{−r}(Φ_0 + εV_r(0⊕U)) = Ψ_r. All correct. The result is a sufficient condition (Λ(r) > T), so "the threshold r_0"
+  on l. 121 and l. 717 means an admissible value (Suggestion S7). The crossing points in Table 3 use h_asc ≤ h_U and are
+  labelled evidence only (l. 751).
 
 ### 3.8 Numerics: reruns and independent checks (evidence only; no proof depends on them)
 Reruns in `/tmp/audit1/code` (copies of the committed programs):
@@ -196,8 +217,9 @@ Independent checks (`/tmp/audit1/my_checks.py`, `/tmp/audit1/nehari_conv.py`, (a
 ### 3.9 Task 3: quotation, attribution, novelty, the L^∞ question
 - Quotation (l. 66–76): word for word identical to the Remark ending BNP §5 (BNP l. 1392–1402; `\be` is `\infty` by
   `classstart.tex` l. 130). Equation number (5.5) and page 24 of arXiv:0805.4366v1 confirmed in the local PDF. The
-  paper's reading of the garbled phrase ("the function which is close to …" read as Φ_0 being an interior point) is stated
-  as an interpretation and is the natural one.
+  last quoted sentence is garbled in BNP itself; the paper says so (l. 77) and reads it as asking whether the function
+  (5.5) is an interior point of the respectable set in L^p(M_{m,n}). This is explicitly an interpretation and the natural
+  one.
 - Attribution: the construction of U, Lemmas 5.2–5.3, Theorems 4.4 and 6.1, the definitions of respectable, weird, order
   and regularly approximable, and Lemma 4.6 (as the model for Lemma 6.1) are credited to BNP. The isometries are credited
   to Forelli, and Brezis–Lieb and Lions are cited for the method. The two patches and the implicit step are labelled as
@@ -234,8 +256,9 @@ Independent checks (`/tmp/audit1/my_checks.py`, `/tmp/audit1/nehari_conv.py`, (a
 
 ## 4. Statements beyond the verified list: own derivations (written BEFORE reading the paper's proofs of §§7–8)
 
-The text of this section up to §4.3 was written into this file at 06:50–06:52 UTC, before I read the proofs on
-l. 613–627 and l. 647–667. Only the statements and the definitions of §7 had been read.
+The text of §4.1 and §4.2 was written into this file at 06:50–06:52 UTC, before I read the proofs on l. 613–627 and
+l. 647–667. At that point I had read only the definitions of §7 and the statements of Lemma 7.1, Proposition 7.2, Remark 7.3,
+Question 8.1 and Proposition 8.2. The only later addition there is the paragraph marked "added after the derivation".
 
 ### 4.1 2(a) Lemma 7.1, Proposition 7.2, Remark 7.3 (order > k)
 Setting (paper l. 603–607, BNP §6): for Φ ∈ L^p(M_n), 1 ≤ k ≤ n, H^{k}_Φ F = P_-(ΦF) on H^q(S_2^{n,k}); order = least k with

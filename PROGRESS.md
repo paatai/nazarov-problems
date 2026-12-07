@@ -305,3 +305,4 @@
 - 2026-12-06 22:58 PT — random-sparse-zygmund blind reconstruction (level 1): reduction to ≤ n−1 arcs, progression lower bound, uniform bound for periodized k-arc sets (with its constant) and the sharp exponents all VALID; the Bourgain-based statements valid at fixed confidence (enough for '≥ 0.99'). Hostile audit pending.
 - 2026-12-06 23:00 PT — respectable-interior paper audit 2: PASS WITH MINOR REVISIONS (no mathematical error; blind check of the block family VALID; second readings of Props. 7.2, 8.2 VALID; two wording fixes). Paper audit 1 pending.
 - 2026-12-06 23:02 PT — bellman-bump paper audit 2: PASS WITH MINOR REVISIONS (all beyond-the-list statements VALID). Both audits' wording fixes applied by the coordinator (13 pp.); re-reviews requested.
+- 2026-12-06 23:04 PT — two-point-bellman blind reconstruction (level 1): Theorems A, D, C all VALID (answer NO; the π/2 normalisation confirmed by a self-contained semigroup proof). Hostile audit pending.
