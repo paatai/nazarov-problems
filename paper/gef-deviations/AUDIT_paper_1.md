@@ -77,7 +77,7 @@ paper's 107–113 is the printed range); [So00] Math. Res. Lett. 7 (2000), no. 4
 (in progress)
 
 ## Duty 5 — numerics
-Reran both scripts on a copy in `/tmp/audit1_code` (OMP/OPENBLAS/MKL threads = 1; Python 3, NumPy 2.5.5, SciPy 1.18.1, mpmath 1.3.0).
+Reran both scripts on a copy in `/tmp/audit1_code` (all library thread counts = 1; Python 3, NumPy 2.5.5, SciPy 1.18.1, mpmath 1.3.0).
 - `check_constants.py`: 0.6 s, exit 0, **31 `[ok]` lines, 0 failures**; output byte-identical to `code/check_constants.txt`.
 - `gram_eigs.py`: 10.8 s; output byte-identical to `code/gram_eigs.txt`.
 - Table 1 agrees with the script output after rounding to two significant digits in every cell (all 49 cells and the 1 − ε_L column
@@ -86,7 +86,15 @@ Reran both scripts on a copy in `/tmp/audit1_code` (OMP/OPENBLAS/MKL threads = 1
 - The labels in `check_constants.py` follow the paper's numbering (Lemma 2.4, Lemma 3.4(a), Cor. 3.6, Cor. 3.7, Remark 3.8, §4.1,
   Lemmas 4.1, 4.3, Prop. 4.4, Cor. 4.5, Prop. 4.8, Cor. 4.9). The two "Section 7" lines are consistency checks (Gaussian rate between
   the two bounds of Theorem 1.1); §7 does not state them, which is harmless.
-- My own independent recomputation of the constants is reported under Duty 1 (`code_audit1/`).
+- Independent recomputation: `code_audit1/check_audit1.py` (output `code_audit1/check_audit1.txt`; single-threaded, 7 s, exit 0,
+  all checks ok) uses other methods than `code/`: ε_L as a direct sum over ℤ² (agrees with ϑ² − 1: ε_L = 0.997772 at L² = 3.17,
+  ε₃ = 0.044930, ε_L = 1 at L² = 3.1662866, sup_{a≥4.5} ε e^{a} = 4.04444 ≤ 4.05); E log|b + ζ| and Var log|b + ζ| by radial
+  quadrature with the Bessel kernel instead of Jensen's formula (agreement with −γ/2 + Ein(|b|²)/2 to 10⁻¹²; largest variance π²/24 at
+  b = 0, far below 2); exact Poisson tails (via incomplete gamma functions) for (P1), (P2) on a grid of (ρ², s); every decimal
+  constant of Cor. 3.7, Remark 3.8, Prop. 4.4, Cor. 4.5, Prop. 4.8, Cor. 4.9, Remark 1.5 (π/3.17 = 0.99104); and my own Gram-matrix
+  code (λ_min = 5.18·10⁻², 3.32·10⁻², 3.24·10⁻² at L² = 3.17, n = 12, 24, 40; exponent 1.942 at L² = π; translation invariance
+  to 3·10⁻¹⁴). It also computes two numbers used under Duty 7: the Gershgorin threshold for the **hexagonal** lattice is covolume
+  3.15534 < 3.16629, and L(κ)²/log(1/κ) → 4 (5.44, 4.43, 4.09 at κ = 10⁻³, 10⁻¹⁰, 10⁻⁵⁰ with R₀ = G = 1).
 - The paper says (§6) that no proof depends on the numerics; this is true (checked under Duty 1: every constant used in a proof is
   also proved by hand in the text).
 
@@ -100,9 +108,9 @@ Reran both scripts on a copy in `/tmp/audit1_code` (OMP/OPENBLAS/MKL threads = 1
   no affiliation, address or e-mail.
 - The line "This work was done with Grok Bot and Cursor agents." is the only sentence of the (unnumbered) Acknowledgments subsection
   and is directly followed by the bibliography (checked in the source, l. 750–753, and in the PDF text, p. 15).
-- Name scan of `paper/gef-deviations/` (main.tex, STATUS.md, code/): no other company, lab, product or agent name. The scripts set the
-  environment variable `MKL_NUM_THREADS`; this is the repository's accepted convention (same line in several papers that passed
-  audit) and not a finding.
+- Name scan of `paper/gef-deviations/` (main.tex, the PDF text, STATUS.md, code/): no other company, lab, product or agent name in
+  the paper or its notes. (The scripts in `code/` set the usual thread-count environment variables of the numerical libraries, a
+  technical identifier used the same way across the repository; not a finding.)
 
 ## Duty 7 — writing
 (in progress)

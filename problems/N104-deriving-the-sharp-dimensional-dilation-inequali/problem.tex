@@ -128,12 +128,23 @@ precise list of what the argument excludes.
 \item[(iii)] For $\kappa<0$ the gamma mixture $V^{-(m+1)}=\Gamma(m+1)^{-1}\int_0^\infty s^me^{-sV}\,ds$, $m=-1/\kappa$, is lossless at the extremal model,
 but the natural mixture lemma that would turn it into a derivation of $(K_\kappa)$ from (LC) is false: for $m=1$, $V(x)=1+|x|$, $\delta=\frac12$ the
 two sides are $\sqrt2(\pi+2)/8<10/11$. A monotone variant also fails in a high-precision numerical example.
+\item[(iv)] \emph{Gap-level certificates, $\kappa>0$} (second pass). The one-dimensional argument needs analytic input only on one boundary gap.
+There, the largest class of linear certificates built from (LC) --- an arbitrary decomposition of $\mu$, chosen after seeing $\mu$, into
+log-concave pieces (each bounded by (LC)), a part with nondecreasing density on the gap and a neutral part --- does not reach $(K_\kappa)$ at the
+extremal model for any $\kappa\in(0,1)$; the optimum is attained, so no limit of certificates works either. In particular this route cannot give
+the sharp inequality for convex bodies. As far as we can tell this is new.
+\item[(v)] \emph{Gap-level certificates, $\kappa<0$.} Such certificates reach the target in many cases: a transport decomposition (for tails $G$
+with $(G^{\kappa})'$ log-concave), a lemma combining a monotone part with a remainder, level-splitting certificates, all two-piece profiles on the
+line, and a reduction from intervals to half-lines, which settles the counterexamples to the mixture lemma in (iii). One explicit conjecture
+(``some level splitting always works'', supported by about 2000 numerical configurations) would give the derivation of $(K_\kappa)$, $n=1$.
 \end{itemize}
-\noindent\emph{Still open:} derivations outside these classes --- with a parameter depending on the data, applications of (LC) to sets other than
-liftings of $A$, or nonlinear combinations of its instances, which is what the Brunn--Minkowski argument uses --- and the case $\kappa<0$.
+\noindent\emph{Still open:} the conjecture in (v) (it would give the derivation for $\kappa<0$, $n=1$); derivations outside these classes ---
+with applications of (LC) to sets other than liftings of $A$ or nonlinear combinations of its instances, which is what the Brunn--Minkowski
+argument uses.
 \end{quote}
 
-Audit record: \texttt{targets/dilation-lifting/AUDIT.md}.
+Audit record: \texttt{targets/dilation-lifting/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/dilation-lifting/}).
 
 \begin{thebibliography}{NSV02}
 \bibitem[BM16]{BM16} S.~G.~Bobkov, J.~Melbourne, \emph{Hyperbolic measures on infinite dimensional spaces}, Probab.\ Surv.\ \textbf{13} (2016),

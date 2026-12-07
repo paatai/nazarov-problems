@@ -4,7 +4,7 @@ Author: Curated by Paata Ivanisvili. Role: hostile auditor + literature check (`
 Audited: `constructor_B.md` (marked COMPLETE 2026-12-07 18:05 UTC) and `code_B/` (as of 18:01 UTC).
 Own code: `code_auditB/` (single-threaded Python; exact rationals, mpmath, numpy/scipy). Raw outputs: `/tmp/auditB_*`.
 
-STATUS: IN PROGRESS (last save 2026-12-07 18:48 UTC; started 18:03). Verdict: no fatal error in any [proved] theorem,
+STATUS: COMPLETE (2026-12-07 18:52 UTC; started 18:03). Verdict: no fatal error in any [proved] theorem,
 proposition, lemma or corollary. Theorem 3.3, the main negative result, is VALID; it needs only a citation for the
 compactness step.
 - **Remark 3.4(e) is INVALID as stated** (§2.3). With B′ a set, its "premises" are equivalent to B′ ∈ 𝓑_b and give the
@@ -142,9 +142,10 @@ Cor. 5.4 margin exactly; the Conjecture H scan counts and margins; the κ-model 
   μ((0, δb)). The general "the exact value sup_{B′} μ(B′) is always reached" needs LP value = set value, i.e. fractional h
   approximated by sets. This is plausible but unproved; the remark is untagged, so no verdict change.
 - **Remark 3.4(e): INVALID.** The premises are
-  P1 = {ρ(B′) ≤ 1 − ρ([b,β))^δ : ρ log-concave, ρ ≤ μ} and P2 = {λ(B′) ≤ δλ(J) : λ ≤ μ|_J with nondecreasing density}.
-  - *P2 alone already equals the sparse-set condition.* Take λ = c·1_{(y,b)} dx with 0 < c ≤ inf_{(y,b)} p; this is
-    allowed, since a κ-concave p is continuous and > 0 inside K (at the κ-model, c = p(b) works for every y). It gives
+  P1 = {ρ(B′) ≤ 1 − ρ([b,β))^δ : ρ a log-concave probability with tρ ≤ μ for some t > 0} and
+  P2 = {λ(B′) ≤ δλ(J) : λ ≤ μ|_J with nondecreasing density}.
+  - *P2 alone already equals the sparse-set condition.* Take λ = γ·1_{(y,b)} dx with 0 < γ ≤ inf_{(y,b)} p. This is allowed,
+    since a κ-concave p is continuous and > 0 inside K (at the κ-model, γ = p(b) works for every y). It gives
     |B′ ∩ (y,b)| ≤ δ(b − y). So a set B′ ⊂ J satisfies P2 iff B′ ∈ 𝓑_b, and by Facts 1.1–1.2 every B′ ∈ 𝓑_b also
     satisfies P1.
   - *So the bound is the true value.* The best bound on μ(B′) obtainable from the premises is sup_{𝓑_b} μ(B′). At the
@@ -191,7 +192,10 @@ Cor. 5.4 margin exactly; the Conjecture H scan counts and margins; the κ-model 
 
   VALID.
 - **Cor. 5.4.** VALID. My recomputation of the Counterexample 2 numbers in exact rational arithmetic (§4, N1) gives
-  margin +1.0998757890e−4 and cap 1.0007e−7. Both agree with the constructor's "< 5·10^{−7}, +1.1e−4".
+  margin +1.0998757890e−4 and cap 1.0007e−7. Both agree with the constructor's "< 5·10^{−7}, +1.1e−4". For m = 1 every
+  quantity in the hypothesis of Cor. 5.4 is a rational number, so the application to Counterexample 2, tagged
+  [numerical, closed-form integrals], is in fact a proof by exact arithmetic. It may be retagged [proved] with the rationals
+  of N1 (`code_auditB/cor54_exact.py`).
 - **Prop. 5.5.** Re-derived:
   - The pieces are two-sided exponentials with mass ratio (1/ε) : (1/a).
   - W = Γ(m,1), independent of ε and a.
@@ -246,8 +250,8 @@ support. The obstruction sits at the cone-minus-slab configuration, so it answer
 this class. My independent numerical bound (§4, N3; not certified) puts the loss there at about 2.7e−2, i.e. 4.8% of the
 target, for n = 2, and 4.5e−2 (10.6%) for n = 3.
 
-(2) **B′-uniformity is essential, and the obvious enlargements are degenerate.** No negative result is possible beyond the
-uniform linear class:
+(2) **B′-uniformity is essential, and the obvious enlargements are degenerate.** Each of the three enlargements below contains
+trivially complete arguments, so no negative result of this type can hold for it:
 - (a) *Coverings* (3.4(d)): the exact value is reached by the bathtub, without (LC).
 - (b) *The premises applied to B′ as a set* (corrected 3.4(e), §2.3): this is equivalent to B′ ∈ 𝓑_b, i.e. to proving
   (BG_κ) itself.
@@ -308,11 +312,12 @@ in x; interior levels use nested mpmath quadrature in v = V(x).
   0.156%, 0.445% and 5.2%. The minimum, 0.1074%, is at (3, 0.003, 0.003, 0.2, 1000), as claimed ("0.11%").
 
 **N3. Upper bound for Φ⁺ at the κ-models** (`code_auditB/kappa_half_dual.py`, `verify_f.py`; my own cutting-plane dual).
-- *Method.* f is piecewise constant on a graded mesh (40 cells in J, 30 in [b, c)). (D2) is imposed at all cell edges and
-  (D3) by bounds. (D1) cuts come from log-affine pieces (s, t, a), by Prop. 2.4.
+- *Method.* f is piecewise constant on a graded mesh: 40 cells in J and 30 in [b, c), or 60 and 45. (D2) is imposed at all
+  cell edges and (D3) by bounds. (D1) cuts come from log-affine pieces (s, t, a), by Prop. 2.4. The LP is solved by HiGHS.
 - *Pricing.* Each round prices over a (s, t, a) grid plus a search over every pair (s-cell, t-cell): a grid in (s, t, z)
   with a = sinh z, |a| ≤ 1e5, then Nelder–Mead in the box.
-- *Final check.* A 5 × 5 × 241 grid in every one of the 1200 cell pairs, with Nelder–Mead in every pair.
+- *Final check.* A 5 × 5 × 241 grid in every cell pair (1200 pairs for 70 cells, 2700 for 105 cells), with Nelder–Mead
+  in every pair.
 - U = ∫ f dμ + (largest violation found).
 
 | model | cells | target | G^δ | ∫ f dμ | largest (D1) violation found, at (s, t, a) | U | U − target | constructor's U |
@@ -346,8 +351,8 @@ Sources read: BN (`data/pdf/P051_bobkov.txt`: (1.4), Thm 1.1, Lemmas 3.1, 3.3, 4
 1072–1100; Thm 4.1 and the tensorization remark); Bobkov–Melbourne (*Hyperbolic measures on infinite dimensional spaces*,
 Probab. Surveys 13 (2016), arXiv:1405.2961; Thm 1.3 and its proof outline). I also checked abstracts or introductions of
 Tsuji (AGMS 9 (2021), doi 10.1515/agms-2020-0128; and EJP 2024, doi 10.1214/24-ejp1122), Klartag (Mem. AMS 2017, needle
-decompositions), Eskenazis–Nayar–Tkocz (Ann. Probab. 46 (2018), Gaussian mixtures), and the full OpenAlex list of the 20
-works citing BN.
+decompositions), Eskenazis–Nayar–Tkocz (Ann. Probab. 46 (2018), Gaussian mixtures), and the full list of the 20 works
+citing BN in an open bibliographic citation index.
 
 Findings:
 - **No derivation of a κ ≠ 0 dilation (Remez-type) inequality from the κ = 0 case is in the literature I found.**
@@ -357,14 +362,16 @@ Findings:
     the one dimensional case appears to be rather delicate)") and Tsuji 2021 (CD(0,N) needles via Klartag).
   - Bobkov 2007 Thm 4.1 is non-sharp, proved by the Knothe map.
   - P051-Q1 appears open.
-- **No LP-duality or certificate formulation of the boundary-gap step was found.** FG's Krein–Milman localization is the
-  nearest relative: it is an extreme-point argument, used here (Prop. 2.4) to reduce the dual constraint. Mixture transfer
-  of inequalities is known in other contexts (e.g. Gaussian mixtures, ENT 2018). There, as in Prop. 3.2, linearity in the
-  measure is what makes it work.
+- **No LP-duality or certificate formulation of the boundary-gap step was found.** The nearest relatives:
+  - FG's Krein–Milman localization, an extreme-point argument, used here (Prop. 2.4) to reduce the dual constraint.
+  - Klartag's needle decomposition, which comes from L¹ optimal-transport (Kantorovich) duality. That decomposes the
+    ambient measure into needles; it does not give a dual for the one-dimensional boundary-gap step.
+  - Mixture transfer of inequalities in other contexts (e.g. Gaussian mixtures, ENT 2018). There, as in Prop. 3.2,
+    linearity in the measure is what makes it work.
 - **Equality and support facts behind Theorem 3.3 are partly known.**
-  - Fradelizi 2009 (p. 2070) gives the extremal measures as s-affine on a segment, with support [−1, a/s] for s > 0 and
-    [−1, ∞) for s ≤ 0. He stresses that for s > 0 "the situation changes drastically" because s-concave probabilities have
-    bounded support.
+  - Fradelizi 2009 (remarks after Theorem 1) gives the extremal measures as s-affine on a segment, with support
+    [−1, a/s] for s > 0 and [−1, ∞) for s ≤ 0. He stresses that for s > 0 "the situation changes drastically" because
+    s-concave probabilities have bounded support.
   - NSV's sharpness examples are exponential.
   - The extremal κ-models and the identity ν_κ(K ∖ B′₀) = φ_κ(ν_κ([b,c))) are BN §6.
 

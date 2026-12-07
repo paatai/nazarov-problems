@@ -1,0 +1,29 @@
+[ok] Lemma 3.4(a) eps at L^2=3.17: direct sum 0.997772, theta^2-1 agrees; < 0.9979
+[ok] Lemma 3.4(a) eps_3: eps_3 = 0.044930
+[ok] Lemma 3.4(a) threshold: eps_L = 1 at L^2 = 3.1662866
+[ok] Lemma 3.4(a) eps_L <= 4.05 e^{-L^2/2}, L >= 3: max eps*e^a over a in [4.5,60] = 4.04444
+[ok] Section 6, hexagonal lattice: Gershgorin sum = 1 at covolume 3.15534 (square lattice: 3.16629)
+[ok] Lemma 2.4: phi/x^2 in [0.6713, 1.1350], zeta(2) = 1.6449
+[ok] Cor 3.7: 2/0.955=2.0942, pi^2/24=0.4112, (4pi/9)(0.537)=0.7498, 6.75/pi=2.1486, 144/4.05=35.556
+[ok] Remark 3.8 / Sec 5.1: 2 log(144/1.68^2) = 7.8645; 3.36*9 = 30.24
+       L(kappa)^2/log(1/kappa) at kappa=0.001 (R0=G=1): 5.4389  (tends to 4; Problem 7.2)
+       L(kappa)^2/log(1/kappa) at kappa=1e-10 (R0=G=1): 4.4317  (tends to 4; Problem 7.2)
+       L(kappa)^2/log(1/kappa) at kappa=1e-50 (R0=G=1): 4.0863  (tends to 4; Problem 7.2)
+[ok] eq (4.2): 2 sqrt(2.125) = 2.9155
+[ok] Lemma 4.1 (P1),(P2) exact: P(Poi(rho^2)>=n0) <= e^{-27s/8} and P(Poi(4n0)<n0) <= e^{-9n0/8} on a grid of (rho^2, s)
+[ok] Lemma 4.3(a): radial quadrature agrees with -gamma/2 + Ein(|b|^2)/2 at |b| = 0, .3, 1, 2, 5
+[ok] Lemma 4.3(b): max Var log|b+zeta| on that grid = 0.41123 (pi^2/24 = 0.41123) <= 2
+[ok] Lemma 4.3(b) constants: (log2)^2 + (4/e)(log2+1/2)/4 = 0.91939
+[ok] Prop 4.4: 1.5log2+g/2=1.32833, log2+g/2=0.98176, 0.99*4pi=12.4407, e^(-9/8)=0.3247
+[ok] Cor 4.5: 2.68+log2 = 3.3731
+[ok] Prop 4.8: 64pi/9=22.3402, pi^4 e^0.2/24=4.9573
+[ok] Cor 4.9: min f'=0.9609, f(0.1)=0.098779, 1-0.01e^0.2=0.987786, 8/0.9877^2=8.2005
+[ok] Remark 1.5: pi/3.17 = 0.99104
+[ok] Problem 7.2: 1/(2 sigma^2) = 8 pi/zeta(3) = 20.9081
+       lambda_min at L^2 = 3.17000, n = (12, 24, 40): 5.18e-02, 3.32e-02, 3.24e-02
+       lambda_min at L^2 = 3.14159, n = (30, 40): 5.96e-03, 3.41e-03
+       local exponent between n = 30 and 40: 1.942
+       lambda_min at L^2 = 3.30000, n = (12,): 1.67e-01
+[ok] Lemma 3.4(b) translation invariance: max eigenvalue difference 2.7e-14
+
+ALL OK

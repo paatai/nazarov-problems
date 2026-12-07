@@ -113,3 +113,12 @@ arguments. We fix the following classes; claims must say which.
 | C5″ | (K_κ), κ < 0, n = 1, derived in class (1D+) from (LC) via the gamma mixture | [conditional on Lemma M′] (constructor_A Thm 5.1) |
 | C6 | Gamma mixture is lossless at the model ν_κ, κ < 0 | [proved] (constructor_A Prop. 4.1) |
 | C7 | Hölder in s + comonotone coupling (condition (Q)) does not prove Lemma M′ | [numerical] (constructor_A §7) |
+
+## Second pass: verified results and fixes (2026-12-07 10:51 PT)
+- VERIFIED (hostile B + blind B): constructor B Theorem 3.3, Props 3.1, 3.2, Lemma 4.1, Lemma 5.1, Props 5.3, 5.5, Lemma 5.6, Cor. 5.7.
+- WITHDRAWN: Remark 3.4(e) (nonlinear combination of the premises) — false as stated (hostile B, F1).
+- Fixes: Prop. 5.5's title should read "(BG_κ) for two-piece V on the line" (the gamma mixture alone fails for b < 0); Remark 3.4(b): attainment
+  not extended to per-piece δ′; Remark 5.8 needs a Fatou argument; cite Borell 1974 Thm 2.2 for the compactness in Theorem 3.3; §6 "certified"
+  → numerical.
+- Open: Conjecture H (some level c ∈ [0, p(b)] reaches φ_κ(G(b)) for κ-concave μ on half-lines) ⇒ (K_κ), n = 1, κ < 0, from (LC) within (1D+).
+

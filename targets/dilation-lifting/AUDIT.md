@@ -84,3 +84,28 @@ From `blind_statements_B.md`, `NOTE.md` §§1–5 and [BN] only, own proofs. **D
 Coordinator's check: both fixes concern the wording of the blind statements, not `constructor_B.md`. Status: constructor B's main claims
 (Thm 3.3, Props 3.1–3.2, Lemma 4.1, Lemma 5.1, Props 5.3, 5.5, Lemma 5.6, Cor. 5.7) blind-verified; hostile audit B (bc-6d8d215b…) running.
 
+## Hostile audit B (all [proved] claims of constructor B, fairness, literature; bc-6d8d215b…, `audit_hostile_B.md`), finished 2026-12-07 10:51 PT — recorded by the coordinator
+**No fatal error in any [proved] theorem, proposition, lemma or corollary; Theorem 3.3 VALID** (needs a citation for compactness: Borell 1974,
+Thm 2.2). VALID: Facts 1.1–1.2, the §1 reduction (half-lines suffice for κ < 0), Def. 2.1, Props 2.2, 2.4 (wording F5), Cor. 2.3, Props 3.1, 3.2
+(and both bullets), Remarks 3.4(a), (c), (d) (at the model), Lemma 4.1 (incl. κ ≤ 0), Lemma 5.1, Remarks 5.2(a)–(f), Prop. 5.3, Cor. 5.4 (margin
+recomputed exactly: +1.0998758e−4), Prop. 5.5 as stated, Lemma 5.6, Cor. 5.7. Remark 3.4(b): VALID for the no-certificate part; attainment is
+not extended to per-piece δ′ (F3). Remark 5.8: VALID WITH FIXES (F6: a Fatou argument; "right extensions"). **Remark 3.4(e): INVALID** (F1): with
+B′ a set, its premises are equivalent to B′ ∈ 𝓑_b and give the exact value without (LC); (Mix⁺) is dual only to the signed relaxation; §0 and
+§7.1 must stop citing (e) as an extension of Theorem 3.3. F2: the title of Prop. 5.5 and its §0 bullet overclaim — the gamma mixture fails for
+b < 0 (there Fact 1.2 is used). F7, F8: wording (§6 "certified" → numerical). Fairness: (Mix⁺) is the right B′-uniform linear class at a gap;
+set-adapted decompositions are tautological for κ > 0, so no negative result is possible there. Numerics reproduced independently (Conjecture H
+scan 96/89/1 failures, best margin +2.95e−5, smallest relative margin 0.107%; gap bounds 0.5355 vs 0.5625 (n = 2), 0.3770 vs 0.4219 (n = 3)).
+Literature: no derivation of a κ ≠ 0 dilation inequality from κ = 0, and no LP-duality/certificate formulation, was found (BN, Fradelizi 2009,
+Bobkov–Melbourne, Tsuji prove the κ case directly); Theorem 3.3 new as far as we can tell (ingredients in Fradelizi 2009).
+
+## Coordinator's conclusion, second pass (2026-12-07 10:51 PT)
+- **VERIFIED (hostile B + blind B):** Theorem 3.3 (0 < κ < 1, in particular (1.3) at the cone: no (Mix⁺) gap-level certificate built from (LC)
+  reaches the target at the model; the optimum is attained, so no limit works; also with per-piece δ′ and cylinder pieces for the
+  no-certificate part); Props 3.1 (κ < 0: gamma mixture optimal at the model), 3.2 (Jensen barrier for (Mix)); Lemma 4.1 (Combination Lemma);
+  Lemma 5.1 (Lemma T); Props 5.3 (level splitting), 5.5 ((BG_κ) for two-piece V on ℝ for every b: gamma mixture for b ≥ 0, monotone part for
+  b < 0); Lemma 5.6 and Cor. 5.7 (half-lines suffice; both counterexamples of the first hostile audit are settled within (Mix⁺)). Hostile-only:
+  Props 2.2–2.4, Cor. 5.4, Remarks 3.4(a)–(d), 5.2, 5.8 (with F6).
+- WITHDRAWN: Remark 3.4(e).
+- **N104 remains PARTIAL**: the κ > 0 barrier now covers all gap-level linear certificates from (LC); κ < 0, n = 1, reduces to Conjecture H
+  (numerical evidence only). Open: Conjecture H; derivations outside (Mix⁺)/(1D+).
+
