@@ -361,3 +361,17 @@ By R1 we may assume $(\Lambda,M)$ separated. By Theorem 5.2, $T$ is $(s_0,m)$-K-
 | C10 | Tame version (fixed loss of levels) | [open] | §7.3 |
 
 All claims are unaudited. No numerics were used.
+
+## Post-audit fixes (applied by the coordinator, 2026-12-07 02:31 PT; verbatim from `audit_hostile_1.md`, none changes a statement or a proof step)
+- **F1.** Ledger numbering: `NOTE.md` §6 uses C7 = Thm 5.2 and C8 = Main Theorem; this file's §8 uses C7 = Lemma 5.1, C8 = Thm 5.2,
+  C9 = Main Theorem, C10 = tame version. (Mapping recorded in `NOTE.md` §7.)
+- **F2.** (In `NOTE.md`, applied there.) The "2005 paper on Fréchet frames" is S. Pilipović, D. T. Stoeva, N. Teofanov, *Frames for Fréchet
+  spaces*, Bull. Cl. Sci. Math. Nat. Sci. Math. 32 (2007), 69–84, Thm 5.3 / Cor. 5.4 (as cited in [CR] §4).
+- **F3 (Thm 2.4, l. 118).** Replace "paraphrase, wording not checked" by the checked wording (`audit_hostile_1.md`, A4): Meise–Vogt 30.1
+  assumes E, F, G Fréchet–Hilbert; Vogt's survey Thm 6.1 assumes one of the three spaces nuclear; add Vogt N_12. The survey's (Ω) exponent t
+  is 1 − ϑ.
+- **F4 (§7, Remark 2).** Replace by the accurate statement of `audit_hostile_1.md` A7: (F1) is used at every level; only the uniformity in τ
+  is confined to σ > 1 in Lemma A plus the single level k₀.
+- **F5 (S3).** Replace "Σ w_s/w_{s+1} < ∞, hence nuclear (Grothendieck–Pietsch)" by "Σ_γ (w_s/w_{s+2})^{1/2} < ∞ (Grothendieck–Pietsch for
+  ℓ²-Köthe spaces); equivalently, the inclusions ℓ_{s+1} ↪ ℓ_s are Hilbert–Schmidt".
+

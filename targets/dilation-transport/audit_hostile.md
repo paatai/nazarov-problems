@@ -3,7 +3,7 @@
 Curated by Paata Ivanisvili. Hostile auditor with literature-novelty duty. Audited version: `constructor_A.md` as of 2026-12-07
 (first pass), together with `NOTE.md` (locked note, first version 2026-12-07). Scratch code: `code_audit/`.
 
-Status of this file: **work in progress** (saved incrementally; sections 1–3 complete, 4–6 pending).
+Status of this file: **complete** (saved incrementally; final version 2026-12-07). Verdict table: §6.
 
 ## 0. Sources actually read for this audit
 
@@ -14,6 +14,8 @@ Status of this file: **work in progress** (saved incrementally; sections 1–3 c
 - [Bob03] Bobkov, Large deviations via transference plans (author's homepage PDF, /tmp): Thm 2.1 (pp. 153–155), Remarks 2.2–2.3.
 - [Bob07] Bobkov, EJP 12 (2007) (author's homepage PDF, /tmp): §4, Thm 4.1 and its proof (pp. 1079–1082).
 - [Fr] Fradelizi, arXiv:0807.0080v1 (/tmp): Thm 1, §4 Step 1 (Fradelizi–Guédon localization), Step 2 (1D, monotone densities).
+- [Kl] Klartag, Mem. AMS 249 (2017), arXiv:1408.6322 (/tmp): Def. 1.1, Thm 1.2. [Ts21] Tsuji, AGMS 9 (2021), arXiv:2104.04705:
+  §1, Remark 4.2. Literature-novelty sources (full texts grepped, /tmp): see §5.1.
 
 ## 1. T1 — line-by-line check
 
@@ -116,6 +118,16 @@ density ∝ 1 − 0.2 sin 3x on (0,1): both tails log-concave, density not log-c
 over [BN], whose 1D argument needs unimodality; (d) drop "[NSV, Appendix, Observation 1]" as the source of §2.3 or call it
 "the analogue of".
 
+Numerical check of (c) (`code_audit/tail_class_check.py`; exact cell masses from F, LP relaxation, 2000 cells per gap). For
+p ∝ 1 − 0.2 sin 3x on (0,1) (second differences: log F and log G concave up to rounding 4·10⁻¹², log p not concave), the worst
+ratio μ(B∩J)/χ(μ(J)) is 0.979 / 0.987 / 0.995 over 18 boundary gaps and 0.962 / 0.976 / 0.991 over 30 interior gaps
+(δ = 0.2 / 0.5 / 0.8). Controls where G is *not* log-concave (p ∝ e^{−x}(1+0.15 sin 6x) on (0,3), p ∝ e^{−2x}(1+0.1 sin(12x+0.5))
+on (0,4)): boundary-gap ratios up to 1.049 and 1.052. An LP solution can be realized by an actual set: put B at the end of
+each cell away from the anchoring endpoint (left end under suffix constraints, right end under prefix constraints). This keeps
+every constraint exactly and changes the mass by O(h) in total, which is negligible against a 5% excess. Then A := K∖B has
+A_δ ⊃ K∖J, so these control measures actually violate (1.5).
+So the tail condition in (c) cannot be dropped.
+
 ## 2. P6, P7 (+ Knothe/product extension), N7, P8
 
 ### 2.1 P6 (cylindrical sets)
@@ -150,7 +162,14 @@ over [BN], whose 1D argument needs unimodality; (d) drop "[NSV, Appendix, Observ
   (conditionals of μ_C and μ given x_1 are both γ), and it is also the Brenier (McCann) map, being the gradient of the convex
   function Φ(x_1) + |x'|²/2 (uniqueness; no moment condition needed for the monotone-gradient form). Segments [x,T(x)] are parallel
   to e_1, so (H_T) reduces to the 1D one, and μ(A), μ(C) are the 1D values. Correct; μ is log-concave.
-- **Verdict P7 (incl. the product-measure Knothe/Brenier extension): VALID.**
+- Scope (not stated in constructor_A, should be). In P7 necessarily C ⊄ A_δ: by T1, μ(A) ≥ φ(μ(A_δ)), so μ(A) < φ(μ(C)) forces
+  μ(A_δ) < μ(C). Concretely, B ⊃ [x0−ℓ, x0) with x0 = log m, so points x ∈ C with x − x0 < ℓ(1−δ)/δ fail the δ-property on
+  [x0−ℓ, x]. P7 therefore does not produce a configuration with C ⊂ A_δ. What it shows is that no argument using only
+  "C ⊂ A, (H_T) on C, μ κ-concave" can reach φ. That is exactly the information the BB proofs use once the plan is fixed, so
+  the obstruction applies to the scheme as written. It does not exclude a plan-based proof that also uses the δ-property of
+  points of C along other segments (for instance segments anchored at gap endpoints, as in P3). Wording fix: in constructor_A §9,
+  Consequence (a), "cannot be made sharp" → "cannot be made sharp using only (H_T)".
+- **Verdict P7 (incl. the product-measure Knothe/Brenier extension): VALID** (one wording fix to the gloss, Consequence (a)).
 
 ### 2.3 N7 (cones) — numerical
 Independent LP (`code_audit/n7_check.py`, cone marginal density ∝ (x+n)^{n−1} on (−n,0), gap mass exactly 0.05, N = 1000/4000,
@@ -168,4 +187,184 @@ cylindrical sets is correct (linear functionals are affine on segments). Tag [nu
   δ = 1/2, L = 0.1, η = 0.003125: preimage ratio 0.496875 < 1/2, image ratio 0.50297 ≥ 1/2.
 - **Verdict P8: VALID** (for C² maps, as stated).
 
-(Sections 3–6 — C5/R5′, interpretation, literature novelty, final verdicts — follow.)
+## 3. C5 and R5′ (checked only as cited / conditional statements)
+
+### 3.1 C5 (n ≥ 2 by [BN Lemma 3.3] + T1)
+- [BN Lemma 3.3, pp. 61–62]: if (3.5) μ(B^δ) ≥ R^{(κ)}(μ(B)) holds for every δ ∈ (0,1), every open B ⊂ (0,1) and every κ-concave
+  probability supported on (0,1), then it holds for every Borel B ⊂ K and every κ-concave μ on R^n with supporting convex set K.
+  The proof combines Lovász–Simonovits-type localization ([BN Lemma 3.2], κ-needles) for finite unions of balls with outer
+  approximation of compact B and exhaustion K_1 ↑ K.
+- T1 supplies the hypothesis. (i) Dual form: with A = (0,1)∖B, A_δ = (0,1)∖B^δ [BN (2.1)]. This needs BN's closed-interval
+  convention, which gives A_δ = A∩Ã (§1.2). Then (1.5) ⟺ (2.3) [BN p. 59, remark after Thm 2.1]; if μ(A_δ) = 0, then
+  μ(B^δ) = 1 and (2.3) is immediate. (ii) "Supported on (0,1)": if the supporting interval K′ of a needle is smaller than (0,1), then B^δ computed in
+  (0,1) contains B^δ computed in K′ (there are more test intervals), so T1 on K′ gives (3.5) on (0,1). This is why
+  presentational fix (a) in §1.8 matters. (iii) Degenerate needles (point masses) satisfy (3.5) trivially.
+- The constructor correctly says this step is Lovász–Simonovits bisection, not transport.
+- **Verdict C5 (as cited): VALID.**
+
+### 3.2 R5′ (Klartag needles + T1)
+- [Kl, Thm 1.2]: n ≥ 2, N ∈ (−∞,1) ∪ [n,∞], (M,d,μ) an n-dimensional weighted Riemannian manifold of class CD(ρ,N) that is
+  geodesically convex; f ∈ L¹(μ), ∫f dμ = 0, ∫|f|·d(x0,·) dμ < ∞. Conclusion: μ = ∫μ_I dν(I) over minimizing geodesics I, where
+  each μ_I is a point mass or a CD(ρ,N)-needle and ∫_I f dμ_I = 0.
+- Hypotheses as listed in constructor_A §8, checked. M = int K: an open convex set is geodesically convex, and completeness is
+  not required. For μ = e^{−ψ}dx with ψ smooth, CD(0,N) ⟺ Hess ψ ≥ ∇ψ⊗∇ψ/(N−n) ⟺ μ is (1/N)-concave (N > n: e^{−ψ/(N−n)}
+  concave; N < 0: e^{ψ/(n−N)} convex; N = ∞: ψ convex). So N = 1/κ, with κ < 0 ↔ N < 0, κ ∈ (0,1/n] ↔ N ∈ [n,∞),
+  κ = 0 ↔ N = ∞. Correct.
+- A CD(0,N)-needle has density f with f^{1/(N−1)} concave (N > 1) or convex (N < 0) ([Kl, Def. 1.1, Example 3]). That is, it
+  is a κ-concave 1D measure with κ = 1/N ([BN Lemma 3.1], n = 1). So "needles being κ-concave" follows from the theorem and is
+  not an extra hypothesis (cosmetic).
+- Gluing: f = 1_B − μ(B) gives μ_I(B) = μ(B)μ_I(M) for ν-a.e. I. For intervals Δ ⊂ I, m_Δ(B∩I) = m_Δ(B), so
+  (B∩I)^{δ,I} ⊂ B^δ ∩ I. T1 in dual form on each needle, then integration, gives μ(B^δ) ≥ R(μ(B)). Correct. (Measurability:
+  B^δ is σ-compact for open B; general Borel B is handled as in [BN Lemma 3.3].)
+- Correctly declared as missing:
+  - First-moment condition. It fails for some κ-concave μ, e.g. the n-dimensional Cauchy law (κ = −1, since
+    p^{−1/(n+1)} ∝ (1+|x|²)^{1/2} is convex). Fix: truncate to bounded convex K_1 (the normalized restriction is κ-concave), then
+    let K_1 ↑ K as at the end of [BN Lemma 3.3]. Routine.
+  - Smoothness of ψ. Either a κ-concavity-preserving approximation (enough in total variation on a fixed K, since A_δ depends
+    only on A and K) or a nonsmooth needle decomposition is needed. Not written.
+  [Ts21, Remark 4.2] (read) recovers the theorem along this route, with needles plus the NSV/BN rearrangement for κ = 0; with T1
+  in place of the rearrangement the route is plausible.
+- The needles come from an L¹-optimal-transport potential. So R5′ is transport-based localization, not a transference-plan proof
+  in the Bourgain–Bobkov sense (constructor_A says so).
+- **Verdict R5′: correctly labelled [conditional].** The listed hypotheses match [Kl, Thm 1.2]. One cosmetic fix: κ-concavity
+  of the needles is automatic. The two approximation steps (first moment, needed e.g. for κ ≤ −1; smoothness) must be written
+  out before R5′ can be upgraded.
+
+## 4. Interpretation
+
+### 4.1 What the source asks
+[BN p. 56] (`data/pdf/P051_bobkov.txt`, lines 92–103): "Using a transportation argument, somewhat weaker forms of (1.2)–(1.3)
+and (1.5) [...] were derived in [1–2]. The transport approach [...] goes back to [...] Knothe [...]. J. Bourgain developed it
+[...]. It is, however, not known whether one may reach sharp dilation-type inequalities by virtue of suitable transference
+plans, even in dimension one." In context, "transference plans" means plans in the Knothe–Bourgain–Bobkov sense, and "even in
+dimension one" marks the 1D case itself as open for such methods. [Bob03, Remark 2.3] asks the same about "the argument based on
+the transference plans".
+
+### 4.2 What T1 answers, and in which sense
+T1 proves (1.5) for n = 1, every κ ∈ (−∞,1] and every Borel A. κ-concavity enters only through the concavity of the increasing
+maps ν_κ → μ and ν_κ → μ_L, μ_R (normalized restrictions to the two sides of the transport center of each interior gap). There is
+no localization, no NSV surgery, and no rearrangement of μ ([BN §5]). This is a fair answer to the "even in dimension one" part
+of the question in the sense (MT) fixed in NOTE §2, and constructor_A §7 states the scope correctly. Hostile qualifications:
+- (a) In 1D every transport between atomless measures is the quantile map, and concavity of T = G^{-1}∘S is equivalent to
+  κ-concavity of the tail G. So "T1 by transport" can be restated as "T1 by the change of variables ξ = S^{-1}(G(x)) plus Abel
+  summation (L2)". The real gain is that in the model variable the weight w = T′ is always monotone. NSV's regular-interval
+  integration by parts needs the density p itself to be monotone, hence their exceptional interval. This is a real
+  simplification, but "transport" carries less weight in 1D than in R^n.
+- (b) The skeleton (closed core, gaps, superadditivity of χ = [BN Lemma 4.2]) is BN/NSV's. T1 replaces only the per-gap
+  estimate.
+- (c) P3 uses the bathtub inequality for the model density p_κ, which is already decreasing. That compares a set against a fixed
+  monotone function; it is not a rearrangement of μ. The (MT) clause "elementary" allows it, but a strict reader of
+  "no rearrangement" should be told.
+- (d) There is one map per gap side (two maps per interior gap), not a single global plan. C8 remains open.
+
+### 4.3 What is not answered
+- (i) A single global plan, in 1D or Knothe/Brenier in R^n (C8, open).
+- (ii) n ≥ 2 by transport. C5 uses Lovász–Simonovits bisection. R5′ is conditional and is a needle localization (built from an
+  L¹ plan) plus T1 on the needles. P6 covers only cylindrical sets, which reduce to 1D by a projection; nothing in it is specific
+  to Knothe maps. So the multidimensional "transference plan" question in the Bourgain–Bobkov sense remains open.
+- (iii) Equality cases and stability are not addressed.
+- Side remark on NOTE §5 ("tensorization works only for convex sets", [Bob07 p. 1080]): for convex F, δF_δ + (1−δ)K ⊂ cl F,
+  because for x ∈ F_δ and y ∈ K, F∩[x,y] is a segment starting at x of length ≥ (1−δ)|x−y|. Hence (1.4) with t = δ alone gives
+  μ(F) ≥ φ(μ(F_δ)) (∂F is μ-null). The convex case is trivial and does not bear on the question.
+
+### 4.4 Is P7 a meaningful obstruction to BB as in [Bob03, Thm 2.1], [Bob07, Thm 4.1]?
+Yes, with the scope stated in §2.2. Once the plan is fixed, the BB proofs use exactly three things: C ⊂ A; (H_T) on C ([Bob07
+p. 1082], "with y = T(x)"; [Bob03 (2.6)]); and κ-concavity through Jacobian estimates ([Bob07 (4.4)–(4.7)]; [Bob03 (2.3)–(2.5)]).
+P7 exhibits (μ,A,C) satisfying all three with μ(A) < φ(μ(C)). Here μ is the extremal exponential model itself, and the example
+also works in R^n through product measures, for which the Knothe and Brenier plans coincide. So no reweighting of the
+time-integration (no replacement of the pigeonhole step) can reach φ. Since T1 holds, C ⊄ A_δ in P7. What is lost is the
+δ-property of points of C along segments other than their own transport segments, which are exactly the segments anchored at
+gap endpoints that P3 uses. P7 does not rule out a global plan whose analysis uses C ⊂ A_δ along more segments (C8).
+
+### 4.5 Recommendation for the catalogue
+Record P051-Q2 as **partially answered**, not "solved":
+- n = 1: positive, in the (MT) sense (T1).
+- The Bourgain–Bobkov single-plan scheme using only (H_T): negative (P7, in 1D and for product measures in R^n).
+- n ≥ 2 by transference plans: open.
+
+## 5. Literature novelty
+
+### 5.1 Searches performed (2026-12-07)
+- **OpenAlex `filter=cites:`** (complete lists, cursor paging), titles screened:
+  - BN 2008 (W2031568495): 20 citing works.
+  - Fradelizi 2009 (W2122977648): 29.
+  - NSV arXiv record (W2257659477): 6.
+  - NSV, Israel J. 2003, "Local dimension-free estimates ..." (W2076677123): 20.
+  - [Bob07] (W2109336881): 74.
+  - [Bob03] (book chapter) is not indexed in OpenAlex; the title search returns no record.
+- **Full texts read or grepped** for "transport", "transference", "Knothe", "monotone", "rearrang", "dilation", "Bourgain":
+  - Guédon–Nayar–Tkocz, IMPAN Lecture Notes 2 (2014), author PDF.
+  - Bobkov–Melbourne, Probab. Surveys 2016 (arXiv:1405.2961).
+  - Melbourne, PhD thesis, UMN 2015 (hdl 11299/175262).
+  - Marsiglietti–Melbourne, DCG 2023 (arXiv:2004.12005).
+  - Tsuji, AGMS 2021 (arXiv:2104.04705); Tsuji, EJP 2024 (arXiv:2305.07268).
+  - Lafi–Zvavitch, CMB 2025 (arXiv:2403.15682).
+  - Melbourne–Roberto (arXiv:2110.03641).
+  - Alqasem–Aravinda–Marsiglietti 2026 (arXiv:2610.05439).
+  - Huang–Tang–Wang 2026 (arXiv:2610.14880).
+  - Kolesnikov 2026 (arXiv:2610.21669).
+  - [Kl], [Fr], [Bob03], [Bob07], [BN], [NSV].
+- **arXiv API queries:**
+  - `abs:"dilation inequality"`; `abs:"dilation-type"`; `abs:dilation AND abs:concave AND abs:transport`
+  - `abs:"dilation" AND abs:"s-concave"`; `abs:"dilation" AND abs:"log-concave" AND abs:"sharp"`; `abs:dilation AND abs:needle`
+  - `abs:"Nazarov" AND abs:"Sodin" AND abs:"Volberg"`; `abs:"Remez" AND abs:"concave measure"`
+  - `abs:"Bourgain" AND abs:"Knothe" AND abs:"polynomials"`; `ti:"transport-majorization"`
+- **Web searches:** "sharp dilation inequality one-dimensional proof monotone transport map s-concave measure Bobkov Nazarov";
+  "transference plans sharp form dilation inequality Bobkov question answered transport proof Nazarov-Sodin-Volberg"; "Knothe map
+  Bourgain argument limitation counterexample sharp concentration log-concave dilation transport obstruction".
+  Search-engine summaries were ignored (some misdescribed the sources); only primary texts were used.
+- Not available: MathSciNet/zbMATH reviews. Works indexed neither by OpenAlex nor by arXiv could be missed.
+
+### 5.2 What the literature says
+- The question is stated as open in [BN p. 56], [Bob03 Remark 2.3] and [Bob07 p. 1080] (the last concerns the sharp form
+  itself).
+- Later works describe transport results as weaker:
+  - [Fr §1]: "the concentration inequalities obtained in all these results using Knothe transport map are not optimal"; [Fr §4]
+    uses localization instead.
+  - Bobkov–Melbourne 2016, remark after Cor. 7.2 (same remark in Melbourne's thesis): a transport argument gives (7.5) and "a
+    slightly weaker variant of (7.4)".
+  - [Ts21 §1]: "Bobkov [2], [3] showed a weak type of (1.5) using triangular maps in mass transport theory, and Bobkov and
+    Nazarov [6] and Fradelizi [13] used the localization method".
+- Every sharp proof found uses localization: NSV (κ = 0), BN, Fr, Tsuji (needles), Bobkov–Melbourne and Kalinin
+  (infinite-dimensional localization), Marsiglietti–Melbourne (discrete analogue: extreme points plus discrete Prékopa–Leindler).
+  The 1D step is NSV surgery plus rearrangement (NSV, BN, [Ts21 Remark 4.2]) or monotone-density Brunn–Minkowski (Fr, which
+  refers to NSV for s > 1/2).
+- The only transport step inside a sharp proof is [BN Lemma 6.1] (half-lines). It uses the same map as constructor_A
+  Lemma 2.4.
+
+### 5.3 Conclusions
+- **T1 as a whole: NEW AS FAR AS WE CAN TELL.** It is a 1D proof of the sharp (1.5) for all κ and all Borel sets, with
+  κ-concavity used only through concave monotone maps from the model, and no rearrangement, surgery or localization. Status of
+  the ingredients:
+  - Gap reduction and superadditivity: KNOWN ([BN Lemma 4.2], [NSV Appendix]).
+  - Concave monotone map from ν_κ: KNOWN ([BN Lemma 6.1]).
+  - Bathtub principle: classical.
+  - L2: PARTLY KNOWN. It is NSV's regular-interval integration by parts (Abel summation), moved to the model variable, where
+    the weight T′ is monotone.
+  - P4 (split at the transport center): NEW AS FAR AS WE CAN TELL.
+- **Tail-class strengthening** (§1.8(c)): NEW AS FAR AS WE CAN TELL; minor.
+- **P6:** KNOWN reduction ([NSV] Claim) plus T1; routine.
+- **P7: NEW AS FAR AS WE CAN TELL.** No counterexample to, or obstruction for, the BB scheme was found. The closest statements
+  are [Bob03 Remark 2.3] (optimizing γ in the pigeonhole step "does not give an improvement") and the open-question sentences
+  above.
+- **P8:** elementary; not found stated anywhere; folklore level.
+- **N7:** numerical only; nothing to compare with.
+
+## 6. Final verdicts
+
+| Item | Verdict | Required fixes |
+|---|---|---|
+| T1 (with L2, P3, P4) | **VALID** | none required; optional presentational (a)–(d) in §1.8 |
+| P6 | **VALID WITH FIXES** | endpoint-form lifting of bad intervals; correct preimage inclusion for κ-concavity of μ∘P^{-1} (§2.1) |
+| P7 (incl. product Knothe/Brenier) | **VALID** | wording of constructor_A §9(a): "using only (H_T)"; add the scope remark (§2.2) |
+| P8 | **VALID** | — |
+| N7 | numerical evidence reproduced; tag [numerical] correct | correct the description of the gap parameter in `code_A/ht_explicit.py` |
+| C5 (as cited) | **VALID** | say that T1 is applied on the needle's supporting interval and transferred to (0,1) by monotonicity in K |
+| R5′ | correctly **[conditional]** | needle κ-concavity is automatic; first-moment truncation and smoothing still to be written |
+
+**Interpretation.** T1 is a fair answer to "even in dimension one", in the model-transport sense. It is not a single global
+plan, and n ≥ 2 is not done by transport. P7 is a meaningful but scoped obstruction for the Bourgain–Bobkov scheme. P051-Q2
+should be recorded as partially answered.
+
+**Novelty.** T1: NEW AS FAR AS WE CAN TELL (half-line transport step and gap skeleton KNOWN; L2 PARTLY KNOWN; P4 new).
+P7: NEW AS FAR AS WE CAN TELL. P6: corollary of a KNOWN technique.

@@ -46,3 +46,65 @@ Date: 2026-12-07.
 **Scope.** Hard analysis only (§3–§5). The splitting theorem (Thm 2.4) and Lemmas 2.1–2.3 are not certified here; they are auditor
 1's scope. I re-derived Prop. 2.5 as a consumer check and agree with it. The main theorem still needs the §2 audit and a blind
 reconstruction before it counts as proved.
+
+## Hostile auditor 1 — architecture (§1, §2, §6, §7) and literature novelty
+
+Curated by Paata Ivanisvili
+
+Date: 2026-12-07.
+- Version audited: `constructor_A.md` at c3b7b8b (unchanged since), read in full together with `NOTE.md`.
+- Scope: §1, §2, §5 as it feeds §2, §6 and §7; whether the statements of Lemma A, Lemma B, Lemma 5.1 and Thm 5.2 match their use;
+  literature novelty. Full report: `audit_hostile_1.md`.
+- Independence: the report was finalized before I read auditor 2's block above. I did not read `audit_hostile_2.md`.
+
+| Claim (NOTE numbering) | Verdict |
+|---|---|
+| C1 = Prop. 2.2 (complemented ⟹ Schwartz formula) | **VALID** |
+| C2 = Lemma 2.3 (quotient nuclear Fréchet–Hilbert, $q_s$ norms, $X\in(\Omega)$) | **VALID WITH FIXES** (F5) |
+| C3 = Thm 2.4 (Vogt–Wagner / Meise–Vogt splitting theorem, applied) | **VALID WITH FIXES** (F3) |
+| C4 = Prop. 2.5 (two-level K-closedness ⟹ (DN) of $E/X$) | **VALID** |
+| C5–C7 as used (Lemma A, Lemma B, Lemma 5.1 feeding Thm 5.2) | **VALID as used** |
+| R1 (KNS Claim 1), R2 (symmetry $p\leftrightarrow q$) | **VALID** |
+| C8 = Main Theorem | **VALID WITH FIXES** (F1–F5) |
+| Novelty | **NEW AS FAR AS WE CAN TELL** |
+
+For C5–C7: the statements match their use; Lemma B, Lemma 5.1 and the assembly of Thm 5.2 were re-checked in full, and Lemma A for
+constant dependence only.
+
+**Key checks.**
+- **Splitting theorem.** The wording was checked against the sources: Vogt's survey Thm 6.1 ("one of which is nuclear") and Thm 6.2,
+  and Meise–Vogt 30.1 ($E,F,G$ Fréchet–Hilbert).
+  - Hypotheses hold: $0\to X\to E\to E/X\to0$ is exact, all three spaces are nuclear and Fréchet–Hilbert, the kernel $X\cong\mathfrak s$
+    has (Ω), and (DN) is required of the quotient in the quotient norms $q_s$.
+  - The theorem is used in the right direction.
+  - (DN) of $E/X$ is also necessary, since $E$ has (DN). So the reduction is sharp.
+- **Prop. 2.5.** No hidden uniformity: the constants may depend on $k$.
+  - The only uniformity needed is in $\tau=\alpha/\beta$ at fixed $(k_0,m)$, and that is exactly Thm 5.2.
+  - The fact that the $q_s$ are norms (the "moreover" clause of KNS Thm 2) is essential, and it was verified in the source
+    (KNS l. 487–489, 1754–1758).
+- **[CR] example $\mathcal D([0,2\pi])$.** The proof fails there exactly at two steps, and both hold on $\mathbb R$:
+  1. the "moreover" clause, so the $q_s$ are not norms and $E/X\cong\mathbb C^{\mathbb N}$;
+  2. the analogue of Lemma B, because of a boundary layer: the K-closedness constant is $\asymp\tau^{-1/2}$, numerically $0.7\,\tau^{-1/2}$.
+  The false [FFS] route, (DN) of the range, is never used.
+- **R1 and [CR] Cor. 4.2.** KNS Claim 1 was re-checked. Prop. 2.2 proves the needed direction of [CR] Cor. 4.2 directly.
+- **Numerics (evidence only).** In a $p=q=2$ KNS model the K-closedness ratio stays bounded for $N\le200$ ($\le1.07$ for $c=0.7$, $\le3.27$
+  for $c=0.9$), with no bump at intermediate $\tau$. The [CR] control grows like $\tau^{-1/2}$.
+
+**Fixes** (all minor; fully specified in report §V):
+- F1: align the ledger numbering of NOTE and the constructor.
+- F2: NOTE §3, "2005 paper" → Pilipović–Stoeva–Teofanov, Bull. Cl. Sci. Math. Nat. Sci. Math. 32 (2007) 69–84.
+- F3: Thm 2.4, replace "wording not checked" by the checked wording.
+- F4: §7 Remark 2: (F1) is used at every level, not only at $k_0$.
+- F5: (S3), nuclearity via $\sum(w_s/w_{s+2})^{1/2}<\infty$ or via Hilbert–Schmidt inclusions.
+
+**Literature.**
+- The KNS question is unchanged in the journal version (J. Math. Phys. Anal. Geom. 21 (2025)). The [CR] conjecture "KNS-frame"
+  (arXiv:2503.15733, the only version) is open.
+- Sources checked:
+  - works citing KNS (29) and [CR] (3) in OpenAlex, and the same in a second citation index;
+  - arXiv searches since 2025, and full-text greps of the closest preprints;
+  - Radchenko's 9ECM survey (2026).
+- None proves or refutes the conjecture, and none uses the (DN)/(Ω) plus K-closedness mechanism for Fourier interpolation.
+
+**Overall: VALID WITH FIXES. No fatal gap.** Together with auditor 2's VALID on Lemmas A, B, 5.1 and Thm 5.2, both hostile audits pass.
+The blind reconstruction is still required before C8 is tagged [proved].

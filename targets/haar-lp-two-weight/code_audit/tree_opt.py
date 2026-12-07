@@ -2,7 +2,8 @@
 
 Weights on [0,1) constant on 2^n leaves, parametrized node by node:
 <v>_{I-} = <v>_I (1 + a_I), <v>_{I+} = <v>_I (1 - a_I), a_I = tanh(alpha_I), and likewise w with b_I.
-Maximize log rho for rho in {rho_LT, rho_MQ, rho3_LT} (see tree_consts.py) with L-BFGS-B
+Maximize log rho for rho in {rho_LT, rho_MQ, rho3_LT, rho3_MQ} (see tree_consts.py;
+rho3_MQ = MQ^{(p-2)/2} / max(B1, B3^{p-1}), a sharpened form of M1) with L-BFGS-B
 (finite differences) from random and structured starts, for several depths n.
 Usage: python3 tree_opt.py p key [n1 n2 ...]
 """
@@ -31,6 +32,8 @@ def leaves(params, n):
 def objective(params, n, p, key):
     v, w = leaves(params, n)
     c = consts(v, w, p)
+    if key == "rho3_MQ":
+        c[key] = c["MQ"] ** ((p - 2) / 2) / max(c["B1"], c["B3"] ** (p - 1))
     r = c[key]
     if not np.isfinite(r) or r <= 0:
         return 50.0
@@ -54,6 +57,8 @@ def run(n, p, key, restarts, seed):
             best = (res.fun, res.x)
     v, w = leaves(best[1], n)
     c = consts(v, w, p)
+    if key == "rho3_MQ":
+        c[key] = c["MQ"] ** ((p - 2) / 2) / max(c["B1"], c["B3"] ** (p - 1))
     return np.exp(-best[0]), c
 
 

@@ -122,4 +122,68 @@ again equivalent. Proof sketch: put $W_m=w(J^{(m)})$, $|J|=1$.
 - Also: (B5) and the M1 quantity $C_{MQ}$ (see §4.1) grow linearly in N, at the same rate as (B3).
 - The constructor's numerics are reproducible and match the analytic rates.
 
+## 4. Killer duty: M1, M2, M2′
+
+### 4.1 A scalar (Sawyer-type) form of the quadratic $A_p$, hence of M1 [proved here]
+Let $p>2$, $r=p/2$, $r'=p/(p-2)$. Define the dyadic operator $\mathcal M_{v,w}\psi(x)=\sup_{Q\ni x}\langle w\rangle_Q\langle|\psi|v\rangle_Q$ and
+$$C_{MQ}:=\sup_J\frac1{v(J)}\int_J\sup_{I\subseteq J,\ I\ni x}\big(\langle v\rangle_I\langle w\rangle_I\big)^{r'}w(x)\,dx .$$
+**Claim.** $[w,v]_{p,p}^2\le\|\mathcal M_{v,w}\|_{L^{r'}(v)\to L^{r'}(w)}\le r\,[w,v]_{p,p}^2$ and $C_{MQ}\le\|\mathcal M_{v,w}\|^{r'}\le(2r)^{r'}C_{MQ}$.
+Hence $[w,v]_{p,p}\approx_pC_{MQ}^{(p-2)/(2p)}$.
+
+*Proof.*
+- Put $\lambda_Q=a_Q^2$. The quadratic $A_p$ inequality reads $\|\sum_Q\lambda_Q\langle w\rangle_Q^2\chi_Q\|_{L^r(v)}\le[w,v]^2\|\sum_Q\lambda_Q\chi_Q\|_{L^r(w)}$. Pair the left side with $0\le\psi\in L^{r'}(v)$ and use $\langle w\rangle_Q^2\int_Q\psi v=\int_Q\langle w\rangle_Q\langle\psi v\rangle_Q\,w$; Hölder gives the first inequality.
+- Conversely, linearize $\mathcal M_{v,w}\psi$ on a finite family by disjoint sets $E_Q\subseteq Q$ and pair with $0\le\phi\in L^r(w)$. With $\lambda_Q:=w(Q)^{-1}\int_{E_Q}\phi w$ we get $\int\mathcal M_{v,w}\psi\,\phi w=\sum_Q\lambda_Q\langle w\rangle_Q^2\int_Q\psi v$, and $\|\sum_Q\lambda_Q\chi_Q\|_{L^r(w)}\le r\|\phi\|_{L^r(w)}$ by duality and Doob in $L^{r'}(w)$.
+- $\mathcal M_{v,w}\psi=\sup_Q\beta_Q\langle|\psi|\rangle^v_Q\chi_Q$ with $\beta_Q=\langle v\rangle_Q\langle w\rangle_Q$. Sawyer's proof for the dyadic maximal function uses nothing about $\beta_Q\ge0$:
+  - take level sets $\{\mathcal M\psi>2^k\}$, maximal intervals $Q^k_j$, and the disjoint sets $E^k_j=Q^k_j\setminus\{\mathcal M\psi>2^{k+1}\}$;
+  - restricted testing gives the Carleson condition $\sum_{Q^k_j\subseteq R}\beta_{Q^k_j}^{r'}w(E^k_j)\le C_{MQ}\,v(R)$;
+  - conclude with the Carleson embedding in $L^{r'}(v)$.
+- The lower bound is the test $\psi=\chi_J$. ∎
+
+Consequences.
+1. **Theorem C becomes fully scalar.** For $p>2$,
+   $\mathfrak N\approx_pC_{MQ}^{(p-2)/(2p)}+C_{B2}^{1/p}+C_{B3}^{1/p'}+C_{B4}^{1/p}+C_{B5}^{1/p'}+C_{LT}^{(p-2)/(2p)}$.
+   (B1) is absorbed, since the single-interval part of $C_{MQ}$ is exactly $C_{B1}^{2/(p-2)}$: $(\langle v\rangle_J\langle w\rangle_J)^{r'}w(J)/v(J)=(\langle v\rangle_J\langle w\rangle_J^{p-1})^{2/(p-2)}$.
+   This is a complete Sawyer-type characterization of (E_p): each condition is tested on indicators. I suggest adding it to the write-up.
+2. **M1 and M2 are parallel.** Both are scalar dual-testing conditions on the side of exponent $r'$, with the same homogeneity $\Lambda^{2/(p-2)}$:
+   - (M1) $\int_J\sup_{I\subseteq J,I\ni x}(\langle v\rangle_I\langle w\rangle_I)^{r'}w\lesssim_{K_b}v(J)$;
+   - (M2) $\int_J\big(\sum_{I\subseteq J,I\ni x}\tfrac14q_I^2\langle v\rangle_I\langle w\rangle_I\big)^{r'}w\lesssim_{K_b}v(J)$.
+3. Grouping points by their maximizing interval, $C_{MQ}$ can exceed $C_{B1}^{2/(p-2)}$ only through *nested* families of intervals. Along them, $v$-mass is reused across scales while a fixed fraction of the $w$-mass is released at each scale.
+4. Novelty of 4.1: not found stated ([Vu17] §3, [LT], [HV18]). It is a routine duality-plus-Sawyer argument; I use it as a tool and do not claim it.
+
+### 4.2 Anatomy of a putative counterexample (heuristic only)
+Using 4.1, M1 fails with (b_p) finite only if there are nested generations $I_0\supset I_1\supset\cdots$ with three properties:
+- (B1) nearly saturated;
+- most $v$-mass passed to the next generation;
+- a fixed fraction θ of the $w$-mass released in each generation.
+
+Passing the $v$-mass on at saturation forces $\langle v\rangle$ to grow by about $|I_k|/|I_{k+1}|$ per generation.
+- If this happens along dyadic steps where averages nearly double, those steps are jumps with $|p_I|\approx2$. The released $w$-mass then sees $\sum|\Delta_Iv|^2\gtrsim\langle v\rangle_{I_k}^2$, and its (B3) contribution is $\asymp C_{B1}^{p'-1}\theta\,v(I_k)$. Its MQ contribution is $\asymp C_{B1}^{2/(p-2)}\theta\,v(I_k)$. So (B3) diverges at the same rate (this is the C10 mechanism).
+- Making the jumps small by spreading $v$ over many children forces the gaps that hold the released $w$-mass to be small, so $w$ is large there, and (B1) at small scales forces $v$ to be small near the gaps.
+  - Single-gap check: a gradual transition (relative jumps δ) over $L$ scales gives $\langle v\rangle_G\approx(1-\delta)^L\langle v\rangle_{I_k}$.
+  - But (B1) on the gap $G$ (with $|G|=2^{-L}|I_k|$) needs $\langle v\rangle_G\lesssim(\theta2^L)^{1-p}\langle v\rangle_{I_k}$.
+  - So $(1-\delta)2^{p-1}\lesssim1$, i.e. jumps of fixed size, which (B3) charges.
+  - I could not exclude multi-gap configurations whose transition halos overlap.
+
+This agrees with the constructor's §5.3. It is not a proof.
+
+### 4.3 Examples and numerics (evidence only; code in `code_audit/`)
+Normalized ratios (scale-invariant under $v\to\lambda v$, $w\to\mu w$):
+- $\rho_{LT}=C_{LT}^{(p-2)/2}/K$ and $\rho_{MQ}=C_{MQ}^{(p-2)/2}/K$, with $K=\max(B1,B2,B3^{p-1},B4,B5^{p-1})$;
+- $\rho'_{LT}=C_{LT}^{(p-2)/2}/\max(B1,B3^{p-1})$ (tests M2′) and $\rho'_{MQ}=C_{MQ}^{(p-2)/2}/\max(B1,B3^{p-1})$.
+
+Note $\rho_{MQ}\ge B1/K$ always, and $\rho_{MQ}=1$ is attained trivially by one interval. A counterexample to M1, M2 or M2′ needs the corresponding ratio to be unbounded.
+
+| Family | Size | p | sup ρ_LT | sup ρ_MQ | sup ρ′_LT |
+|---|---|---|---|---|---|
+| C10 spine, α = 2 (analytic family) | N = 16…128 | 3, 4 | → 0 | → 0 | → 0 |
+| spines, all $2N$ parameters optimized (L-BFGS-B + Nelder–Mead, 6 restarts) | N = 4, 8, 12, 16, 24 | 3 | 0.20, 0.22, 0.19, 0.20, 0.23 | 1.000 (all N) | 0.95, 1.01, 1.03, 0.89, 0.95 |
+| same | same | 4 | 0.079, 0.095, 0.096, 0.093, 0.093 | 1.000 (all N) | 0.49, 0.49, 0.55, 0.52, 0.49 |
+| general trees, every node free ($2(2^n-1)$ parameters, L-BFGS-B, 6 restarts) | n = 4, 5, 6, 7 | 3 | ≤ ρ′_LT | 1.000 (all n) | 1.09, 1.10, 0.87, 1.00 |
+
+- C10 at α = 2: $B1=1$; B2 and B4 bounded ($B4\to4^p$); B3, B5, LT and MQ all grow linearly. Data at p = 3, N = 16/32/64/128: B3 = 37/73/146/291, LT = 0.19/0.45/0.97/2.01, MQ = 11/22/42/84.
+- Vuorinen's example (C8): $C_{MQ}=\infty$ and (B3) diverges linearly.
+- Caveat: trees of depth ≤ 7 cannot show slow (e.g. logarithmic) divergence. The spine families (analytic up to N = 128, optimized up to N = 24) only partly cover this.
+
+**Verdict on the killer duty.** I found no counterexample to M1, M2 or M2′. Every mechanism I tested that makes $C_{MQ}$ or $C_{LT}$ large makes (B3) large at a comparable or faster rate. The evidence favors M1 and M2′, hence M2, i.e. a *positive* answer to Q_p. This is evidence only. Both lemmas remain open.
+
 (continued below)

@@ -52,7 +52,8 @@ supercritical pair contains a separated supercritical sub-pair; put $a_\lambda=0
   subspace $X$; Cor. 4.2: absolutely $\mathcal S$-convergent formula ⟺ $X$ complemented in $\mathfrak s\oplus\mathfrak s$.
 - [CR, subsection "Conjecture … and topological aspects of complementedness"]: frame bounds at every level do **not** suffice in
   general: for $\mathcal D([0,2\pi])$ and Fourier coefficients, the range is $\cong\mathfrak s$, frames at all levels $H^s_0$, but
-  the range is not complemented (quotient $\cong\mathbb C^{\mathbb N}$). They also note that a claim in a 2005 paper on Fréchet frames
+  the range is not complemented (quotient $\cong\mathbb C^{\mathbb N}$). They also note that a claim in a paper on Fréchet frames (S. Pilipović, D. T. Stoeva, N. Teofanov, *Frames for Fréchet
+  spaces*, Bull. Cl. Sci. Math. Nat. Sci. Math. 32 (2007), 69–84, Thm 5.3 / Cor. 5.4, as cited in [CR] §4)
   ("[FFS], Cor. 5.4") is false.
 - Related: Berghaus–Bondarenko–Radchenko–Seip–Sun arXiv:2512.18677; Lysen arXiv:2509.17600; Radchenko 9ECM survey.
 
@@ -90,4 +91,10 @@ Tractability: all steps look tractable; the delicate points are the uniformity i
 ## 7. Verification progress (2026-12-07 02:25 PT)
 - Hostile auditor 2 (§3–§5; `audit_hostile_2.md`): Lemma A, Lemma B, Lemma 5.1, Theorem 5.2 all VALID, statements exactly as §2 and §6 use them;
   seven cosmetic remarks. Pending: hostile auditor 1 (§2 splitting architecture, literature), blind reconstruction (level 1).
+- 2026-12-07 02:31 PT: hostile auditor 1 (§1, §2, §6, §7, literature; `audit_hostile_1.md`): no fatal gap; C1, C4 VALID; C2, C3 VALID WITH FIXES (F5, F3);
+  C5–C7 VALID as used; C8 (main theorem) VALID WITH FIXES (F1–F5, all minor, none changes a statement or proof step); in the Cassese–Ramos
+  𝒟([0,2π]) example the proof breaks exactly at its two analytic inputs (the KNS closedness clause and Lemma B), both valid on ℝ; the false
+  Fréchet-frame route is never used. Novelty: NEW AS FAR AS WE CAN TELL. F2 applied above; F1, F3–F5 recorded as post-audit fixes in
+  `constructor_A.md`. Ledger numbering (F1): this note's C7 = constructor's C8 (Thm 5.2), this note's C8 = constructor's C9 (main theorem).
+  Pending: blind reconstruction (level 1).
 

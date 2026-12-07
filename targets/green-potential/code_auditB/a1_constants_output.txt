@@ -1,0 +1,47 @@
+== Lemma 2.1, exact rationals, N = 1..200 ==
+violations: none
+
+== Lemma 3.1: int_T u^{-1} dm with the exact weight dt/(pi(1+t^2)) ==
+int_R U^{-1} dt/(1+t^2) <= 224769.6627   => int_T u^{-1} dm <= 71546.40575 (claim <= 9e4)
+
+== Prop 4.2: (u,v) ==
+C_V = 721.987973 ; 9^(1-alpha) = 2.25
+max_M C_V (9/4)^M a_M = 2.284415071 at M = 2 ; far sum closed form = 0.07495093791
+B_uv^2 = 4.584018377
+
+== Prop 4.3: (w,u) ==
+sum N^2 (3/8)^N closed form = 2.112  (264/125 = 2.112 )
+sum 8^-N a_N/l_N = 61.58592 ; sum u_N|D_N| = 2.3667e-14 ; B_wu^2 = 45.00386924
+B_uv^2 + B_wu^2 + kappa^2 = 49.58798762 (claim <= 49.6)
+
+== Lemma 5.1: Xi_N / 8^N ==
+N=10: Xi/8^N = 0.20457658
+N=11: Xi/8^N = 0.092927421
+N=12: Xi/8^N = 0.041545122
+N=13: Xi/8^N = 0.018337299
+N=14: Xi/8^N = 0.0080133884
+N=20: Xi/8^N = 5.7348109e-5
+monotone decreasing for 2<=N<500: True
+first N with Xi_N <= 8^N/25: 13
+first N with Xi_N < (192/(625 pi)) 8^N: 11
+
+== Lemma 5.2 / Prop 5.3 constants ==
+delta1 = 8.21036e-10  delta2(13) = 2.02106e-22  theta_a = 0.999999999042124  theta_b = 0.5909384566  theta_d = 0.8677473386  theta = 0.5127852724
+2/9*16/25*1/2*1/12*96/(625 pi)/pi = 9.22247929331e-5  vs c4/9 = 9.22247929331e-5
+c_star = 1.1709647e-8  theta*c_star = 6.0045344e-9
+(b~) perturbation/main: uniform 25 pi/192 = 0.409062 ; actual at N=13: Xi/8^N / (192/(625 pi)) = 0.187527
+(d~) u_N/P <= 25 pi/(512 sqrt 2) = 0.108469 ; Xi eta/P <= pi/16 (uniform) = 0.19635  actual N=13: 0.090013
+
+== Section 6 constants ==
+W~(z0) <= 0.5829578  V~(z0) <= 0.32830989  G_H coef >= 1.5995611
+c_d = 0.002299184  X_min = 1130.718  c_K = 5.758409e-5  C_up = 304029.8793
+c82 = 4.0168e-13  c83 = 0.0054653  c85 = 2.04865e-12  c86 = 6.66989e-17
+ratios: (8.2) 1.2235e-12  (8.3) 0.0093751  (8.5) 3.5142e-12  (8.6) 2.0316e-16
+int_{pi/4}^{3pi/4} sin^2 = 1.2853981634  pi/4+1/2 = 1.2853981634
+R/R0 at k=0 over 9^N: 121.5 ; R/(16 lam eps) at k=0 over 9^N: 30.375
+
+== Lemma 7.1 / Cor 7.2 ==
+cot(1) = 0.64209262 > 1/2;  x cot x decreasing on (0,1]: True
+N=1: S3 lower bound for ||H||^2 = (log2/2pi)^2 * N^2 8^-N/(2 eps_N) = 58208.8
+N=13: S3 lower bound for ||H||^2 = (log2/2pi)^2 * N^2 8^-N/(2 eps_N) = 4.04302e+7
+N=40: S3 lower bound for ||H||^2 = (log2/2pi)^2 * N^2 8^-N/(2 eps_N) = 9.20571e+9
