@@ -32,7 +32,10 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman functions and two weight inequalities for Haar multipliers}, J. Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928; DOI 10.1090/S0894-0347-99-00310-0; arXiv:math/9711209. Location: \S10 ``Concluding remarks'', item~1), p.~35 of the arXiv PDF.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: the two natural copies of the
+$p=2$ list are equivalent and necessary for every $p$, and for $p>2$ the uniform estimate is characterized by the copied list plus a
+quadratic $A_p$ condition and a Lai--Treil adjoint testing condition; whether the copied list implies these two remains open
+--- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -69,7 +72,32 @@ Fix $1<p<\infty$, $p\neq2$, and consider the uniform two-weight estimate
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Partial result; the question remains open.} Write $\Delta_If=\langle f\rangle_{I_-}-\langle f\rangle_{I_+}$ and fix $1<p<\infty$.
+\begin{itemize}
+\item[(i)] \emph{One copied list.} The two natural copies of the list of \cite{NTV} coincide: the Sawyer-type testing conditions
+$\sup_\sigma\int_J|T_\sigma(\chi_Jw)|^pv\le Cw(J)$ and $\sup_\sigma\int_J|T_\sigma(\chi_Jv)|^{p'}w\le Cv(J)$ are equivalent, with constants depending only on
+$p$, to the joint $A_p$ condition $\langle v\rangle_J\langle w\rangle_J^{p-1}\le C$ together with the square-function testing conditions
+$\int_J(\sum_{I\subseteq J}|\Delta_Iw|^2\chi_I)^{p/2}v\le Cw(J)$, $\int_J(\sum_{I\subseteq J}|\Delta_Iv|^2\chi_I)^{p'/2}w\le Cv(J)$ and the two testing
+conditions for the positive operator $T_0$. Both are necessary for the uniform estimate.
+\item[(ii)] \emph{Characterization for $p>2$.} The uniform estimate $\sup_\sigma\|T_\sigma(fw)\|_{L^p(v)}\le C\|f\|_{L^p(w)}$ holds if and only if
+the copied list holds and, in addition, (M1) a quadratic $A_p$ condition and (M2) a Lai--Treil adjoint testing condition hold, with
+equivalent constants; for $1<p<2$ the dual statement holds. The proof splits $T_\sigma(\cdot w)$ as in \cite{NTV} into four parts and uses
+Burkholder's inequalities, the two-weight square-function theory of \cite{Vu17}, the testing theorem for positive dyadic operators and a
+Rubio de Francia-type argument.
+\item[(iii)] \emph{Reduction.} Consequently the copied list characterizes the $L^p$ estimate at exponent $p>2$ if and only if it implies
+(M1) and (M2). Model computations and numerical searches (spines, optimized dyadic trees for $p=3,4$, the separating example of
+\cite{Vu17}) found no weights satisfying the copied list but violating (M1) or (M2).
+\end{itemize}
+The structural identity behind (ii), comparing the uniform norm with two weighted square-function norms and the norm of $T_0$, was
+checked by the hostile audit; for $p=2$ it is the reduction of \cite{NTV}.
+
+\noindent\emph{Open:} whether the copied list implies (M1) and (M2). By (iii), a counterexample to the question must violate one of them.
+\end{quote}
+
+Audit record: \texttt{targets/haar-lp-two-weight/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NTV} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman functions and two weight inequalities for Haar multipliers}, J. Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928; DOI 10.1090/S0894-0347-99-00310-0; arXiv:math/9711209.

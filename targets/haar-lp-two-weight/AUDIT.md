@@ -41,3 +41,18 @@ Evidence on M1 and M2: no counterexample found.
 - Every tested mechanism that inflates $C_{LT}$ or $C_{MQ}$ inflates (B3) at a comparable rate.
 - The evidence favors M1 and M2′, i.e. a positive answer to Q_p. Both remain OPEN.
 - Literature: no prior resolution of P011-Q1 was found.
+
+## Blind reconstruction, level 1 (bc-1568c9c0…, `blind_reconstruction.md`), finished 2026-12-07 03:06 PT — recorded by the coordinator
+**Theorem B VALID, Theorem C VALID (p < 2 by duality), Corollary (reduction) VALID**, no missing step, explicit p-dependent constants. Mechanism:
+for Theorem B, T_σ(χ_J w) splits into a v-adapted Haar sum, the positive operator T₀ and a bounded ancestor term; Burkholder + Khintchine give
+(A1) ⟺ (B1)+(B2)+(B4) and, by the swap (v,w,p) ↔ (w,v,p′), (A2) ⟺ (B1)+(B3)+(B5). For Theorem C, the L^p form of the NTV splitting
+T = Σ₁+Σ₂+Σ₃+Σ₄: Σ₁ by [w,v]_{p,p}; Σ₂ reduced by Jensen to a positive operator on L^{p/2} whose testing constants are (B2) and C_LT (Treil's
+theorem); Σ₃ a stopping-time embedding at p′ < 2 needing only (B3); Σ₄ by (B4), (B5). Lower bounds: R-boundedness of Haar projections gives
+[w,v]_{p,p}; for C_LT the inequality χ_I ≤ 2|ε^v_I|² + ½p_I²χ_I with T₀ absorbing the error and a Carleson-embedding necessity argument.
+
+## Coordinator's conclusion (2026-12-07 03:06 PT)
+- **VERIFIED (passed hostile audit and blind reconstruction), partial result for N004:** Theorem B (the two copied lists (a_p), (b_p) coincide for
+  every p and are necessary), Theorem C (for p > 2: the uniform estimate ⟺ (b_p) + quadratic A_p + the Lai–Treil adjoint testing condition (LT_p);
+  dual for p < 2) and the reduction (the copied list suffices iff the missing lemmas M1, M2 hold). Theorem A is hostile-checked (partly known).
+- Open: M1, M2 (constructor B running). Novelty: Theorems B, C and the reduction new as far as we can tell.
+

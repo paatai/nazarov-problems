@@ -90,7 +90,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   unaudited): not settled; Theorem B (the two copied lists coincide, necessary), Theorem A (uniform norm ≈ square functions + T₀), Theorem C
   (p > 2: characterization with quadratic A_p and the Lai–Treil adjoint testing (LT_p)); reduction to missing lemmas M1 ((b_p) ⇒ quadratic A_p)
   and M2 ((b_p) ⇒ (LT_p)). Hostile: all VALID (C2, C7 with fixes); Theorems B, C, Cor. C.1 new as far as we can tell, Theorem A partly
-  known; no counterexample to M1, M2. Blind level 1 of Theorems B, C, Cor. C.1 (bc-1568c9c0…) and constructor B on M1/M2 (bc-032bf1b7…): running.
+  known; no counterexample to M1, M2. Blind level 1: Theorems B, C, Cor. C.1 VALID ⇒ **N004 VERIFIED partial** (03:07 PT). Constructor B
+  on M1/M2 (bc-032bf1b7…): running; paper after it returns.
 - dilation-transport (P051-Q2 / N105, transport proof of the sharp dilation inequalities): constructor A (01:51 PT; unaudited): n = 1 sharp (1.5)
   by model transport (one monotone map ν_κ → μ per gap; transfer lemma L2; BN's reduction to single gaps); R^n via BN localization (not
   transport); cylindrical sets via Knothe; obstruction P7: the Bourgain–Bobkov information along the plan's own segments cannot give the sharp
