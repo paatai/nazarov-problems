@@ -15,7 +15,7 @@
   - For κ < 0 the gamma mixture is lossless at the extremal measure; the naive mixture lemma is false; certificates reach
     (BG_κ) in several classes; half-lines suffice (Theorem D).
   - **Open:** Conjecture H (Conjecture 8.11, numerical evidence only), and derivations outside the classes (§1.5, §10).
-  - The abstract, §1.4–1.5, §8.6 and §10 all say this.
+  - The abstract, §1.4–1.5, §8.5 and §10 all say this.
 - Paper: `main.tex` / `main.pdf`, **21 pp.**, titled "Deriving dimensional dilation inequalities from the log-concave one:
   liftings, barriers and gap certificates".
   - Author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`). PDF Author is "Curated by Paata Ivanisvili", with
@@ -155,4 +155,7 @@ The numerics of §9.2–9.3 (cutting-plane duals, LP tests, scans) are reported 
 `code_auditB/` and were not rerun for the paper.
 
 ## Status
+Coordinator's build fix before the audits: `hypertexnames=false` added to the hyperref options (the tagged equations (LC), (K_κ), (BG_κ)
+produced a duplicate-destination warning `equation.1.1`); no text change. Current `main.tex` md5 726572534a34a98a71691c7f4a83aa7e, `main.pdf` md5 44e8d4f36099df12fe7dd9bef982430d (21 pp.).
+
 **Awaiting two independent paper audits.**

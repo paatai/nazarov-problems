@@ -197,8 +197,8 @@ $\partial_t\frac12|g|^2(x_0,0)=-\lambda^3F_\varphi^2\,e\cdot\partial_eu[\varphi]
 compressive strain $Q>0$ along $\nabla\varphi$ at the maximum point; the stretching term is cubic and the dissipation quadratic in $\lambda$, which is the
 quantitative form of "large data can grow". (2) By Danskin's theorem (F6 plus the trivial converse) the right derivative of $\log\|\nabla\theta(t)\|_\infty$ at
 $t=0$ equals $\max(\lambda Q-B)$ over all maximum points $x_0$. (3) $Q$ and $B$ depend on $x_0$; the maximum point is not determined by local data.
-(4) The case $\nabla^2\varphi(x_0)\nabla\varphi(x_0)=0$ (first-order condition at $x_0$) forces $\partial_e\partial_{e^\perp}\varphi(x_0)=0$, so the strain at $x_0$ cannot come from
-the local Taylor expansion alone: $Q$ is a genuinely nonlocal quantity. Separable data make the maximum point and $Q$ explicit.
+(4) At $x_0$ the first-order condition $\nabla^2\varphi(x_0)\nabla\varphi(x_0)=0$ gives $\partial_e^2\varphi(x_0)=\partial_e\partial_{e^\perp}\varphi(x_0)=0$; $Q$ is a nonlocal quantity, not
+determined by the jet of $\varphi$ at $x_0$. Separable data make the maximum point and $Q$ explicit.
 
 **Separable data.** On $\mathbb T^2$ let $\varphi(x)=f(x_1)-f(x_2)$, $f\in C^\infty(\mathbb T)$ with mean $0$. On functions of $x_1$ alone $\Lambda$ acts as $|\partial|$ (Fourier
 modes $(k,0)$), so with $\mathcal F:=|\partial|^{-1}f$: $\Lambda^{-1}\varphi=\mathcal F(x_1)-\mathcal F(x_2)$, $u[\varphi]=(\mathcal F'(x_2),\mathcal F'(x_1))$,

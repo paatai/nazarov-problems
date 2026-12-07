@@ -238,7 +238,152 @@ Section~\ref{sec:prelim} collects formulas for $U_A$, a polynomial vector field 
 
 \section{Preliminaries}\label{sec:prelim}
 
+Throughout, $A=(a_1,\dots,a_N)$ is a configuration. For a rotation $\rho$ of $S^2$ we have $U_{\rho A}(\rho x)=U_A(x)$, so $\rho$ maps gradient curves, basins, critical points, separatrices and skeletons of $A$ to those of $\rho A$. We use this to place given points at $0$ or $\infty$ of the chart. Recall that $z\mapsto1/z$ is the rotation by $\pi$ about the $x_1$-axis.
+
+\subsection{Formulas}\label{sec:formulas}
+The round metric is $\lambda(z)^2|dz|^2$ with $\lambda(z)=2/(1+|z|^2)$, so that $\nabla_S=\lambda^{-2}\nabla$ and $\Delta_S=\lambda^{-2}\Delta$ in the chart, where $\nabla$ and $\Delta$ are the Euclidean gradient and Laplacian.
+
+\begin{lemma}\label{lem:formulas}
+Let $p$ be as in~\eqref{eq:pR}.
+\begin{enumerate}
+\item[(a)] On $\C\setminus A$ we have $U_A(z)=\log|p(z)|-\frac N2\log(1+|z|^2)+C(A)$ for a constant $C(A)$, and
+\begin{equation}\label{eq:dU}
+2\partial_zU_A(z)=\frac{p'(z)}{p(z)}-\frac{N\bar z}{1+|z|^2}.
+\end{equation}
+\item[(b)] $\Delta_SU_A=-N/2$ on $S^2\setminus A$. If $a_i=0$, then $U_A(z)=\log|z|+h(z)$ near $0$, with $h$ real-analytic near $0$.
+\item[(c)] At a critical point the trace of the Hessian of $U_A$ with respect to the round metric is $-N/2$. Hence $U_A$ has no local minima, and every nondegenerate critical point is a local maximum or a saddle.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By~\eqref{eq:chordal}, $\log|x-a_i|=\log|z-a_i|-\frac12\log(1+|z|^2)+c_i$ if $a_i\in\C$, and $\log|x-e_3|=-\frac12\log(1+|z|^2)+\log2$. Summing over $i$ gives the formula for $U_A$, and differentiating it gives~\eqref{eq:dU}.
+
+(b) Off $A$, $\Delta\log|p|=0$ and $\Delta\log(1+|z|^2)=4(1+|z|^2)^{-2}$, so $\Delta_SU_A=\lambda^{-2}\cdot(-\frac N2)\cdot4(1+|z|^2)^{-2}=-\frac N2$. If $a_i=0$, then by (a) $h=U_A-\log|z|$ is a sum of the terms $\log|z-a_j|$, $j\ne i$, $a_j\in\C$, of $-\frac N2\log(1+|z|^2)$ and of a constant, so it is real-analytic near $0$.
+
+(c) The trace of the Hessian is the Laplacian. At a local minimum the Hessian would be positive semidefinite, with nonnegative trace. At a nondegenerate critical point the two eigenvalues are nonzero with negative sum, so either both are negative or they have opposite signs.
+\end{proof}
+
+\subsection{A polynomial vector field}
+The field $X_A$ is singular at the points of $A$. We also use the field
+\begin{equation}\label{eq:Y}
+Y_A(x)=-P_x\sum_{i=1}^N(x-a_i)\prod_{j\ne i}|x-a_j|^2,\qquad P_x=I-xx^{\mathsf T},\quad x\in S^2,
+\end{equation}
+which is tangent to $S^2$ and polynomial in $(x,A)$. Put $\Psi_A(x)=\prod_j|x-a_j|^2=e^{2U_A(x)}$.
+
+\begin{lemma}\label{lem:Y}
+\begin{enumerate}
+\item[(a)] $Y_A=\Psi_AX_A$ on $S^2\setminus A$.
+\item[(b)] The zeros of $Y_A$ are the points of $A$ and the critical points of $U_A$. At $a_k$ the linear part of $Y_A$ is $-c_k\,\mathrm{Id}$ with $c_k=\prod_{j\ne k}|a_k-a_j|^2>0$. At a critical point $c$ of $U_A$ the linear part is $-\Psi_A(c)\Hess_SU_A(c)$, where the Hessian is regarded as an endomorphism of $T_cS^2$.
+\item[(c)] $\Psi_A$ decreases strictly along every nonconstant orbit of $Y_A$. The nonconstant orbits of $Y_A$ contained in $S^2\setminus A$ are the gradient curves, with a different time parametrisation, and $Y_A$ has no periodic orbits. If all critical points of $U_A$ are nondegenerate, then $Y_A$ has finitely many zeros, all hyperbolic: sinks at the points of $A$, sources at the local maxima and saddles at the saddles of $U_A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The Euclidean gradient of $\log|x-a_i|$ in $\R^3$ is $(x-a_i)/|x-a_i|^2$, and $\nabla_S=P_x\nabla_{\R^3}$ on $S^2$. Hence $\Psi_A\nabla_SU_A=P_x\sum_i(x-a_i)\prod_{j\ne i}|x-a_j|^2=-Y_A$.
+
+(b) Since $\Psi_A>0$ off $A$, the zeros of $Y_A$ in $S^2\setminus A$ are the critical points. At $a_k$ the terms with $i\ne k$ in~\eqref{eq:Y} contain the factor $|x-a_k|^2$ and vanish to second order. For the term with $i=k$, let $x(\eps)$ be a curve in $S^2$ with $x(0)=a_k$ and $x'(0)=v\in T_{a_k}S^2$; then $\frac{d}{d\eps}P_{x(\eps)}(x(\eps)-a_k)|_{\eps=0}=P_{a_k}v=v$, so the linear part is $-c_k\mathrm{Id}$. At a critical point $c$, differentiate $Y_A=-\Psi_A\nabla_SU_A$ and use $\nabla_SU_A(c)=0$.
+
+(c) Off the zeros, $\frac{d}{dt}\Psi_A=\ip{\nabla_S\Psi_A}{Y_A}=\ip{2\Psi_A\nabla_SU_A}{-\Psi_A\nabla_SU_A}=-2\Psi_A^2|\nabla_SU_A|^2<0$. By (a) the orbits of $Y_A$ in $S^2\setminus A$ are the trajectories of $X_A$. Nondegenerate critical points are isolated, and they do not accumulate at the points of $A$, because $|\nabla_SU_A|\to\infty$ there by Lemma~\ref{lem:formulas}(b); so there are finitely many. At $a_k$ both eigenvalues are $-c_k<0$; at a local maximum the Hessian is negative definite, so the linear part is positive definite; at a saddle the eigenvalues have opposite signs.
+\end{proof}
+
+\subsection{Gradient curves}
+\begin{lemma}[Arrival at the points of $A$]\label{lem:trap}
+Let $a_i\in A$. There is a closed geodesic disc $D_i$ centred at $a_i$ that contains no other point of $A$ and no critical point of $U_A$, such that the following hold.
+\begin{enumerate}
+\item[(a)] On $\partial D_i$ the field $X_A$ points strictly into $D_i$. A gradient curve that meets $D_i\setminus\{a_i\}$ stays in $D_i$, its distance to $a_i$ decreases strictly, and it reaches $a_i$ in finite time. Every gradient curve meets $\partial D_i$ at most once.
+\item[(b)] Every gradient curve that reaches $a_i$ arrives in a direction, that is, in a conformal chart with $a_i=0$ the argument of the point of the curve has a limit as the curve tends to $0$. Distinct gradient curves arrive in distinct directions, every direction occurs, and the map that sends $q\in\partial D_i$ to the direction of arrival of the gradient curve through $q$ is a homeomorphism of $\partial D_i$ onto the circle of directions.
+\end{enumerate}
+The discs $D_1,\dots,D_N$ can be chosen pairwise disjoint.
+\end{lemma}
+
+\begin{proof}
+Rotate so that $a_i=0$ and write $U_A=\log|z|+h$ as in Lemma~\ref{lem:formulas}(b), with $h$ real-analytic on $\{|z|<r_1\}$. In polar coordinates $z=re^{i\phi}$, since $X_A=-\lambda^{-2}\nabla U_A$, the gradient curves satisfy
+\[
+\dot r=-\lambda^{-2}\Big(\frac1r+\partial_rh\Big),\qquad \dot\phi=-\lambda^{-2}\frac{\partial_\phi h}{r^2}.
+\]
+Choose $r_0<r_1$ such that $1+r\partial_rh\ge\frac12$ for $r\le r_0$, and let $D_i=\{|z|\le r_0\}$, a geodesic disc centred at $0$. As $\lambda^{-2}\ge\frac14$, we get $\dot r\le-1/(8r)$, so $\frac{d}{dt}r^2\le-\frac14$ in $D_i\setminus\{0\}$. This gives (a): the radial component of $X_A$ on $\partial D_i$ is negative, a gradient curve cannot leave $D_i$ once it has met $D_i\setminus\{0\}$, $r$ decreases strictly and reaches $0$ in finite time, and a curve cannot meet $\partial D_i$ twice. Also $\nabla U_A\ne0$ in $D_i\setminus\{0\}$, so $D_i$ contains no critical point; decreasing $r_0$ we can make the discs pairwise disjoint and free of other points of $A$.
+
+(b) Since $r$ decreases strictly along a gradient curve in $D_i\setminus\{0\}$, the curve is the graph of a function $\phi(r)$, $0<r\le r'$, which solves
+\[
+\frac{d\phi}{dr}=g(r,\phi),\qquad g(r,\phi)=\frac{-\sin\phi\,h_x(re^{i\phi})+\cos\phi\,h_y(re^{i\phi})}{1+r\big(\cos\phi\,h_x(re^{i\phi})+\sin\phi\,h_y(re^{i\phi})\big)},
+\]
+because $\partial_\phi h/r=-\sin\phi\,h_x+\cos\phi\,h_y$ and $r\partial_rh=r(\cos\phi\,h_x+\sin\phi\,h_y)$. Shrinking $r_0$, the function $g$ is real-analytic and bounded on $[-r_0,r_0]\times\R$ and $2\pi$-periodic in $\phi$. Hence $\phi(r)$ has a limit $\phi(0)$ as $r\to0$, and $\phi$ extends to a solution on $[0,r']$. Conversely, for each $\phi_0\in\R$ the solution with $\phi(0)=\phi_0$ exists on $[0,r_0]$, and $\{re^{i\phi(r)}:0<r\le r_0\}$ is an arc of a gradient curve arriving in the direction $e^{i\phi_0}$. By uniqueness for this equation with initial value at $r=0$, two gradient curves arriving in the same direction coincide. The map $\phi_0\mapsto\phi(r_0)$ modulo $2\pi$ is continuous and injective from the circle to the circle, hence a homeomorphism, and its inverse is the map in~(b).
+\end{proof}
+
+\begin{lemma}[Limits of gradient curves]\label{lem:limits}
+Assume that all critical points of $U_A$ are nondegenerate, and let $x\in S^2$ be neither a point of $A$ nor a critical point. Let $\gamma$ be the gradient curve through $x$.
+\begin{enumerate}
+\item[(a)] $\gamma$ is defined for all negative times and converges, as $t\to-\infty$, to a critical point $c$ with $U_A(c)>U_A(x)$.
+\item[(b)] Either $\gamma$ reaches a point of $A$ in finite time, or $\gamma$ is defined for all positive times and converges, as $t\to+\infty$, to a saddle $s$; in the latter case $\gamma$ is one of the two ascending separatrices of $s$.
+\item[(c)] For a saddle $s$ the sets $\delta_1(s)\cup\{s\}\cup\delta_2(s)$ and $\sigma_1(s)\cup\{s\}\cup\sigma_2(s)$ are smooth curves through $s$ which cross transversally at $s$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Along $\gamma$ the function $U_A$ increases as $t$ decreases. The set $\{U_A\ge U_A(x)\}$ is compact and disjoint from $A$, and $X_A$ is smooth on it, so $\gamma$ exists for all $t\le0$. Its $\alpha$-limit set is nonempty, compact, connected and invariant, and $U_A$ is constant on it, equal to $\sup_\gamma U_A$; since $U_A$ is strictly monotone along nonconstant gradient curves, the $\alpha$-limit set consists of critical points, and since these are isolated it is a single critical point $c$, with $U_A(c)>U_A(x)$.
+
+(b) If $\gamma$ meets one of the discs $D_j$ of Lemma~\ref{lem:trap}, it reaches $a_j$ in finite time. Otherwise $\gamma$ stays in the compact set $S^2\setminus\bigcup_j\intr D_j$, on which $X_A$ is smooth, so it exists for all $t\ge0$, and as in (a) it converges to a critical point $c$ with $U_A(c)<U_A(x)$. The point $c$ is not a local maximum: near a nondegenerate local maximum $c$ we have $U_A<U_A(c)$ off $c$, while $U_A(\gamma(t))>U_A(c)$ for all $t$. So $c$ is a saddle, and $\gamma$ is a gradient curve converging to $c$ as $t\to+\infty$, that is, an ascending separatrix of $c$.
+
+(c) By Lemma~\ref{lem:Y}, $s$ is a hyperbolic saddle of the real-analytic field $Y_A$. By the stable manifold theorem~\cite[Chapter~2]{PdM82}, the points whose $Y_A$-orbits converge to $s$ as $t\to+\infty$ (respectively $t\to-\infty$) form an injectively immersed smooth curve through $s$, tangent at $s$ to the corresponding eigenline of the linear part; this curve consists of $s$ and two orbits, which are the separatrices by Lemma~\ref{lem:Y}(c). The two eigenlines are distinct.
+\end{proof}
+
+\subsection{Plane topology}\label{sec:topology}
+We use the following facts.
+\begin{enumerate}
+\item[(P1)] (Jordan curve theorem) If $Z\subset S^2$ is a Jordan curve, then $S^2\setminus Z$ has exactly two components, and every point of $Z$ lies on the boundary of both~\cite[Proposition~2B.1]{Hat02}. If moreover $Z$ contains a smooth open arc $\alpha$ and $q\in\alpha$, then every small disc $\Delta$ centred at $q$ is cut by $\alpha$ into two components, and these lie in different components of $S^2\setminus Z$. (If both lay in the same component $\Omega$, the other component would not meet $\Delta$, although $q$ lies on its boundary.)
+\item[(P2)] A domain $D\subsetneq S^2$ homeomorphic to an open disc has connected boundary. Indeed, if $\phi$ is a homeomorphism of the unit disc onto $D$, then $\partial D$ is the intersection of the decreasing family of compact connected sets $\overline{\phi(\{r<|z|<1\})}$, $0<r<1$.
+\item[(P3)] \cite[Lemma~4.2.2]{Die17} An edge of a multigraph embedded in $S^2$ lies on the boundary of exactly two faces if it lies on a cycle, and on the boundary of exactly one face otherwise. Euler's formula $V-E+F=1+c$ holds for a multigraph embedded in $S^2$ with $V$ vertices, $E$ edges, $F$ faces and $c$ components~\cite[Theorem~4.2.9]{Die17}.
+\end{enumerate}
+The results cited in (P3) are stated in~\cite{Die17} for graphs in the plane whose edges are polygonal arcs. Multigraphs reduce to graphs by subdividing edges, a graph in $S^2$ that misses a point is a graph in the plane after a stereographic projection from that point, and the proofs use only the Jordan curve theorem and the local structure near interior points of edges and near vertices; they apply to the graphs considered here, whose edges are smooth away from their endpoints (compare~\cite[Section~2.4]{Iva3}). An edge $e$ is an isthmus if and only if it lies on no cycle. If $e$ is a smooth open arc, $q\in e$ and $\Delta$ is a small disc centred at $q$, then $\Delta\setminus e$ has two components; choosing them consistently along $e$, the faces containing them do not depend on $q$, and we call them the \emph{faces on the two sides of $e$}.
+
+\begin{lemma}\label{lem:cutedge}
+Let $e$ be an edge of a multigraph $\Gamma$ embedded in $S^2$, and assume that $e$ is a smooth open arc. Then $e$ is an isthmus of $\Gamma$ if and only if the faces on the two sides of $e$ coincide.
+\end{lemma}
+
+\begin{proof}
+A face whose boundary meets $e$ meets one of the two components of $\Delta\setminus e$ for a suitable small disc $\Delta$ centred at a point of $e$, so it is one of the faces on the two sides of $e$; conversely, these faces have $e$ on their boundary. Hence the faces on the two sides of $e$ coincide if and only if $e$ lies on the boundary of exactly one face, that is, by (P3), if and only if $e$ lies on no cycle.
+\end{proof}
+
+A connected multigraph embedded in $S^2$ all of whose faces are discs is determined up to homeomorphism of $S^2$ by its \emph{rotation system}, the cyclic order of the edge ends (\emph{darts}) around each vertex, up to relabelling and up to reversing all cyclic orders; conversely, a rotation system is realised in $S^2$ if and only if the number of its face cycles satisfies Euler's formula~\cite[Section~3.2]{MT01}. The cyclic order at a vertex $v$ is the order in which the edges at $v$ cross a small circle around $v$ that each of them crosses once. (The rotation principle is stated for tame embeddings; the graphs below are tame, since their edges are smooth arcs away from the vertices and, near each vertex, the graph is homeomorphic to a finite star of segments.)
+
 \section{Genericity and realisation}\label{sec:generic}
+
+\begin{proof}[Proof of Proposition~\ref{prop:generic}]
+This is the case $n=1$, $m=N$ of~\cite[Theorem~1.4]{Sun15}: for sections $s$ of $\mathcal O(N)$ over $\mathbb{CP}^1$ outside a Lebesgue null set, $|s|^2$ has only nondegenerate critical points away from its zeros. A section is a polynomial $c\,p$ with $p$ as in~\eqref{eq:pR}, $|s|^2=|c|^2|p|^2(1+|z|^2)^{-N}=|c|^2e^{2(U_A-C(A))}$ by Lemma~\ref{lem:formulas}(a), and the map $(c,A)\mapsto c\,p$ is a local diffeomorphism from $\C^*\times\{A\in\Conf_N:\infty\notin A\}$ onto an open subset of $\C^{N+1}$, so null sets correspond. For completeness we give a direct proof.
+
+The configurations with a point at $\infty$ or with $\sum_ia_i=0$ form a null set, so we may assume that $\infty\notin A$ and $\sum_ia_i\ne0$. Then $\infty$ is not a critical point (Lemma~\ref{lem:fixed}(c) below), and by Lemma~\ref{lem:formulas}(a) the critical points are the zeros in $\C\setminus A$ of
+\[
+F(z,A)=2\partial_zU_A(z)=\sum_{i=1}^N\frac1{z-a_i}-\frac{N\bar z}{1+|z|^2}.
+\]
+Since $F=\partial_xU_A-i\partial_yU_A$, the real Jacobian determinant of $z\mapsto F(z,A)$ equals $-\det\Hess U_A$, so a critical point is nondegenerate if and only if it is a regular zero of $F(\cdot,A)$. Fix distinct $a_2,\dots,a_N\in\C$ and consider $\Phi(z,a_1)=F(z,a_1,a_2,\dots,a_N)$ on the open set $W\subset\C^2$ where $a_1\notin\{a_2,\dots,a_N\}$ and $z\notin\{a_1,\dots,a_N\}$. Since $\Phi$ is holomorphic in $a_1$ with $\partial\Phi/\partial a_1=(z-a_1)^{-2}\ne0$, its real derivative in the $a_1$-direction is invertible. Hence $0$ is a regular value of $\Phi$, $Z=\Phi^{-1}(0)$ is a smooth surface, and at $(z,a_1)\in Z$ the tangent space is $\{(u,-(D_{a_1}\Phi)^{-1}D_z\Phi\,u)\}$. So the projection $\pi(z,a_1)=a_1$ restricted to $Z$ has surjective derivative at $(z,a_1)$ if and only if $D_z\Phi(z,a_1)$ is invertible. By Sard's theorem, almost every $a_1$ is a regular value of $\pi|_Z$, and for such $a_1$ every zero of $\Phi(\cdot,a_1)$ is regular. By Fubini's theorem, almost every $A$ has only nondegenerate critical points.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:realise}]
+Let $A$ be Morse--Smale. Then $Y_A$ is a Morse--Smale vector field on $S^2$ in the sense of dynamical systems: by Lemma~\ref{lem:Y} it has finitely many zeros, all hyperbolic, and no periodic orbits; there are no orbits joining saddles, since away from $A$ the orbits of $Y_A$ are the gradient curves; and since $\Psi_A$ is a strict Lyapunov function, the $\alpha$- and $\omega$-limit set of every orbit is a zero. By Peixoto's theorem~\cite{Pei62} (see also~\cite[Chapter~4]{PdM82}), Morse--Smale vector fields on a closed surface form an open set in the $C^1$ topology and are structurally stable. Since $A'\mapsto Y_{A'}$ is continuous into $C^1$ vector fields, there is a neighbourhood $\mathcal N$ of $A$ in $\Conf_N$ such that for $A'\in\mathcal N$ the field $Y_{A'}$ is Morse--Smale and there is a homeomorphism $h$ of $S^2$ mapping orbits of $Y_A$ onto orbits of $Y_{A'}$ and preserving their time orientation. Then $h$ maps zeros to zeros (the one-point orbits), sinks to sinks, sources to sources and saddles to saddles, since these classes are distinguished by the orbits converging to the zero as $t\to\pm\infty$. The sinks of $Y_{A'}$ are the points of $A'$, because a critical point of $U_{A'}$ that is a sink would be a local minimum (Lemma~\ref{lem:Y}(b)), which does not exist. Hence all critical points of $U_{A'}$ are nondegenerate, $A'$ has no saddle connection, and $A'$ is Morse--Smale. Moreover $h$ maps the local maxima of $U_A$ onto those of $U_{A'}$, and for each saddle $s$ it maps the set of points whose orbits converge to $s$ as $t\to+\infty$, which is $e_s$, onto the corresponding set $e_{h(s)}$. So $h(K_A)=K_{A'}$, with vertices mapped to vertices, and $A'$ has the type of $A$.
+
+The law of $N$ independent uniform points has a positive density on $(S^2)^N$, and $\Conf_N$ has full measure. If a type is the type of some Morse--Smale configuration $A$, it is the type of all configurations in the open set $\mathcal N$, which has positive probability; conversely, a type in $\cT_N$ is by definition the type of some Morse--Smale configuration.
+\end{proof}
+
+\subsection{Saddle connections}
+We do not know whether almost every configuration is Morse--Smale. By Proposition~\ref{prop:generic} it remains to exclude saddle connections, and the following statement would suffice.
+
+\begin{conjecture}[No persistent saddle connection]\label{conj:P}
+Let $N\ge3$, let $\mathcal W\subset\Conf_N$ be a nonempty connected open set of configurations whose critical points are all nondegenerate, and let $s(A)$ and $s'(A)$ be saddles of $U_A$ depending continuously on $A\in\mathcal W$. Then there is $A\in\mathcal W$ such that no descending separatrix of $s(A)$ is an ascending separatrix of $s'(A)$.
+\end{conjecture}
+
+For $N\le2$ there is at most one saddle (Theorem~\ref{thm:small}), and a gradient curve cannot join a saddle to itself because $U_A$ decreases strictly along it; so saddle connections do not occur.
+
+\begin{corollary}[conditional on Conjecture~\ref{conj:P}]\label{cor:conditional}
+If Conjecture~\ref{conj:P} holds for some $N\ge3$, then almost every configuration of $N$ points is Morse--Smale.
+\end{corollary}
+
+\begin{proof}
+Let $\mathcal G\subset\Conf_N$ be the open set of configurations whose critical points are all nondegenerate; it has full measure by Proposition~\ref{prop:generic}. Every $A_0\in\mathcal G$ has a connected neighbourhood on which the critical points, being nondegenerate zeros of the real-analytic map $(z,A)\mapsto F(z,A)$, are given by finitely many real-analytic functions of $A$ (implicit function theorem; near $\infty$ use the chart $1/z$), and by Lindel\"of's theorem countably many such neighbourhoods cover $\mathcal G$. Fix one of them, $\mathcal V$, and two saddles $s(A),s'(A)$ on it, and let $C$ be the set of $A\in\mathcal V$ such that a descending separatrix of $s(A)$ is an ascending separatrix of $s'(A)$. It suffices to show that $C$ is a null set.
+
+Let $A_1\in C$, let $\gamma$ be the connecting gradient curve and $q\in\gamma$. Choose a flow box $\mathcal B$ for $Y_{A_1}$ around $q$, a closed square in which the orbits are parallel segments entering through one side and leaving through the opposite side, such that $U_{A_1}<U_{A_1}(q)-\eta$ on the exit side for some $\eta>0$, and a smooth transversal arc $\Sigma\subset\mathcal B$ through $q$ that each of these segments crosses once and on which $U_{A_1}>U_{A_1}(q)-\eta/4$. By continuity, for $A$ in a small connected neighbourhood $\mathcal V_1\subset\mathcal V$ of $A_1$, the square $\mathcal B$ is a flow box for $Y_A$ with the same transversal $\Sigma$, $U_A<U_A(q)-\eta/2$ on the exit side and $U_A>U_A(q)-\eta/2$ on $\Sigma$. Then an orbit of $Y_A$ crosses $\Sigma$ at most once: after crossing $\Sigma$ it leaves $\mathcal B$ through the exit side, and afterwards $U_A<U_A(q)-\eta/2$ along it. The local unstable manifold of $s(A)$ and the local stable manifold of $s'(A)$ depend real-analytically on $A$; this follows from~\cite[Remark~1 after Theorem~1.1]{CFL03}, applied to the time-one maps of $Y_A$, which are real-analytic in $(x,A)$, after moving the saddles to the origin by a real-analytic change of coordinates. Flowing for a bounded time, the relevant branches cross $\Sigma$ at points $u(A)$ and $v(A)$ that depend real-analytically on $A\in\mathcal V_1$, after shrinking $\mathcal V_1$. Let $\Delta(A)$ be the signed distance from $u(A)$ to $v(A)$ along $\Sigma$. Since each branch is a single orbit and crosses $\Sigma$ only once, $A\in C\cap\mathcal V_1$ if and only if $\Delta(A)=0$. If $\Delta$ vanished identically on $\mathcal V_1$, the connection would persist on the connected open set $\mathcal V_1$, contrary to Conjecture~\ref{conj:P}. So $\Delta$ is a nonzero real-analytic function on the connected set $\mathcal V_1$, and its zero set $C\cap\mathcal V_1$ is null. By Lindel\"of's theorem countably many such sets $\mathcal V_1$ cover $C$, so $C$ is null.
+\end{proof}
+
+We expect that Conjecture~\ref{conj:P} can be proved by computing the first variation of $\Delta$ under the motion of one point of $A$, but we have not done so. Without it, the skeleton of a configuration that is not Morse--Smale is not defined in this paper, and Question~12.6 is answered here for Morse--Smale configurations only; by Proposition~\ref{prop:realise} this does not affect which types occur with positive probability among Morse--Smale configurations.
 
 \section{Proof of the structure theorem}\label{sec:structure}
 
