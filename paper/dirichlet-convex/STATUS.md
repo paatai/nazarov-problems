@@ -165,7 +165,8 @@ Python 3 with numpy 2.5.5, scipy 1.18.1 and mpmath 1.3.0. Single-threaded. Each 
   constructor's and the hostile auditor's programs, as recorded in `constructor_A.md` and `audit_hostile.md`. They were not recomputed here.
 
 ## Status
-**Revisions applied (`REVISIONS.md`); awaiting confirmation by both referees.** Both paper audits: PASS WITH MINOR REVISIONS. All required
+**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 000ea833…, main.pdf md5 eabbffc6…, 19 pp.,
+including the strengthened Theorem 1.6(a), re-derived by both referees). Both paper audits: PASS WITH MINOR REVISIONS. All required
 changes are applied (audit 1 R1–R4, audit 2 R1–R2; audit 1's R2 and audit 2's R1 merged into one sentence). Optional: audit 1 O1, O3–O7 and
 audit 2 O1–O4, O7 applied; audit 1 O2, O8 and audit 2 O5, O6 declined. One statement is strengthened and must be re-checked: Theorem 1.6(a),
 constant 0.60 → 0.45. The reviser also corrected the translation pages of [Yu75]. `main.pdf`: 19 pp.
@@ -197,4 +198,8 @@ constant 0.60 → 0.45. The reviser also corrected the translation pages of [Yu7
   `constants.py` reproduces); [Gu]: the survey prints the integral squared, so the reviser is right (the auditor's first-power quotation was wrong;
   either form is safe for sets inside the square), use in Problems 10.1–10.2 consistent; [CoS], [Gu], [Yu75] correct; clean build, PDF current,
   metadata fine. Paper audit 2 re-review pending.
+- 2026-12-07 02:58 PT: paper audit 2 re-review (round 1, main.tex md5 000ea833…): **PASS** — Theorem 1.6(a) with 0.45 fully justified (key bound
+  ∫_{R²∖Q} h⁻³ ≤ 4π/(ab²) derived first by a linear change of variables; numerically the largest value is 8√2 ≈ 11.31 < 4π); required changes of
+  both reports applied correctly ([LPS] sentence matches the article; Podkorytov's bound with a ≥ b, λb ≥ 1; [CoS], [Gu], [Yu75] accurate);
+  clean build, PDF bit-identical to a rebuild, metadata fine, `constants.py` reproduces. Status: **FINAL** (passed two independent paper audits).
 

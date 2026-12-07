@@ -415,7 +415,8 @@ is open access and agrees with the paper's labels Corollary 2 and Proposition 1)
 
 Re-reviewed version: `main.tex` md5 000ea833fd9f7934056fb1c0faf75301 (816 lines), `main.pdf` md5 eabbffc6cd6d582d819e1cd70a422479
 (19 pp.), with `REVISIONS.md`, `STATUS.md` and `code/`. Compared by `diff` against my copy of the refereed `main.tex` (md5 36407df2…).
-Started 2026-12-07 10:45 UTC; scratch work in `/tmp/aud2/rr1/`. Status: **in progress**.
+Started 2026-12-07 10:45 UTC; scratch work in `/tmp/aud2/rr1/` and `/tmp/aud2_rr1_bitid/`. Status: **complete**; verdict **PASS**
+(see R.6).
 
 ### R.1 The strengthening of Theorem 1.6(a): my derivation, written before reading the new proof in `main.tex`
 
@@ -436,7 +437,7 @@ bound is not far from sharp there; for a ≫ b the exact value over {|ξ| ≥ ½
 ρ(E) ≤ π/(2√2) + 1.128379/(√2·1.8006)·(a/b)^{1/2} = 1.110721… + 0.443122…(a/b)^{1/2} ≤ 1.12 + 0.45(a/b)^{1/2}.
 (With the exact Λ̃ lower bound 4√2/π instead of 1.8006 the coefficient is exactly √π/4 = 0.443113….) **The strengthened statement is true.**
 
-*Comparison with the new proof (`main.tex` lines 492–506, read after the above): VALID.* I checked each step.
+*Comparison with the new proof (`main.tex` lines 492–507, read after the above): VALID.* I checked each step.
 - **Inclusion.** ℝ²∖Q ⊂ {|ξ| ≥ ½}.
 - **Polar coordinates.** These are taken in the orthonormal frame (u, v), and h(ξ) = r g(s) with g(s) = (a²cos²s + b²sin²s)^{1/2}. The
   bound ∫_{1/2}^∞ r^{−2}dr · ∫_0^{2π}g^{−3} = 2∫_0^{2π}g^{−3} = 4∫_0^π g^{−3} is correct, since g has period π.
@@ -464,4 +465,163 @@ and the inclusion {|y| ≥ ½} ↦ {|z| ≥ b/2}). Both give exactly 4π/(ab²).
 the order (a/b)^{1/2}, so they are unaffected.
 
 **Verdict on the strengthening: fully justified; no reversion is needed.**
+
+### R.2 Required changes of both reports
+
+The diff has 18 hunks in the body and three in the bibliography. Four of the body hunks form the new proof of Theorem 1.6(a) (R.1).
+Every hunk is accounted for below or in R.3; there is no other change.
+
+**My R1 merged with referee 1's R2 (line 184): applied, and it now matches the article exactly.**
+- *Location.* I re-read the open-access text of [LPS] (HTML and PDF, copies in /tmp).
+  - The last section is "Sharpness: analysis and discussion". Its last two paragraphs are the remark ("The result obtained is somewhat
+    surprising. … the logarithmic factor in the latter may be necessary. … Hence, a sharp lower estimate is open even for the case where
+    B is the unit ball, and as R, we consider the family of diagonal matrices in Example 2.") and "Concluding, …".
+  - After that come only the declarations ("Data availability", author contribution, funding).
+  - So "At the end of [LPS] (in the penultimate paragraph of its last section, ``Sharpness: analysis and discussion''; the sections are
+    not numbered)" is right.
+- *Content.*
+  - "The latter" in the remark is (3), the bound of [LPS, Corollary 2], i.e. Podkorytov's bound restated, which is the bound the paper's
+    previous sentence discusses.
+  - Example 2 of [LPS] is R = diag(R₁, …, R_d), so "diagonal dilations of the unit ball (the unit disc in dimension two)" is faithful.
+- *Wording.* My wording is used, plus "the penultimate paragraph of", which is correct.
+- *`STATUS.md`.* Updated in lines 36–37 and 104 and in the [LPS] note (lines 129–133).
+
+**My R2 (line 184): applied verbatim.** The text reads "proved that, for $a\ge b$ and $\lambda b\ge1$, … with an absolute constant $C$
+for every set …". This also settles referee 1's O6.
+
+**Referee 1's R1 (now line 685): applied verbatim.** The new sentence is correct: Theorem 1.3 gives 0.0864 ≤ liminf ρ(t,1)/log t and
+limsup ρ(t,1)/log t ≤ 0.434, as line 722 also says.
+
+**Referee 1's R3 (line 184; bibitem [CoS], lines 742–743): applied correctly.** This is the main option, with the adjustments listed in
+`REVISIONS.md`. I checked them against the article itself, read in an archived copy of the publisher's PDF in /tmp, 10 pp.
+- **p. 617 (introduction).** "Recently Yudin [12] obtained the estimate ‖F_R‖₁ = O(R^{(N−1)/2}) if f is the characteristic function of a
+  closed balanced set C, whose boundary has finite upper Minkowski measure." So "Yudin [Yu75] for balanced sets …, in both cases with
+  boundary of finite upper Minkowski measure" is right.
+- **Example 1 (p. 619).** The characteristic function of an open bounded set whose boundary has finite upper Minkowski measure satisfies
+  (3)–(6) with n = α = β = 0.
+- **Theorem 1 (p. 621).** Here F_R(t) = Σ_m f(R^{−1}m)e(m·t) on T^N, identified with the unit cube Q_N centred at 0, which is exactly
+  the paper's normalisation, and the theorem holds "for all R > 0", so real dilations are covered. With γ = min(1, α + ½, β + 3/2) = ½
+  (their (10)) and N = 2, we have n + γ = ½ < N/2 and p_f = 4/3 > 1, so (17) gives ‖F_R‖₁ ≤ A R^{1/2}.
+- **Conclusion.** "[CoS, Theorem 1 and Example 1] for all bounded open sets" is accurate and agrees with [Li06, Theorem 4.1], whose
+  statement I re-read.
+- **"For convex $W$ also Podkorytov's bound above".** This is correct: a convex body has interval sections and lies in some centred
+  rectangle [−a, a]×[−b, b], so the bound gives O_W(λ^{1/2}) for λ ≥ 1/b.
+- **Line 186.** "the orders are classical" is now accurate.
+- **Bibliographic data of [CoS].** These agree with the DOI record and zbMATH 0503.42019: Trans. Amer. Math. Soc. 266 (1981), no. 2,
+  617–627.
+  - The title's "on the N-dimensional torus" is as in the article and zbMATH; the DOI record has "of the".
+  - The archived scan's last numbered page is 626, while every registry gives 617–627. No change is needed.
+
+**Referee 1's R4 (lines 701–705, 707, 716; bibitem [Gu], lines 751–752): applied correctly.**
+- **(a): two deliberate deviations from the report's text, both right.**
+  - *The square.* I checked it in the page image of [Li06, p. 19], Theorem 1.4: "Assume that a convex set B is included into T². Then
+    for sufficiently large N the inequality ‖S_{NB}‖ ≥ CN^{1/2}(∫_T √ρ(φ) dφ)² holds, where ρ(φ) is the curvature radius of ∂B at the
+    point where max{x₁cos φ + x₂sin φ : x ∈ B} is attained". The survey adds that liminf ‖S_{NB}‖/N^{1/2} = 0 forces ρ = 0 for almost
+    all φ.
+  - *The class.* It is restricted to convex bodies W ⊂ (−π, π)² with 0 ∈ int W.
+  - *Independent confirmation.* The zbMATH review of [Gu] (0831.42004) states L(RW) ≥ (√R/2000)(∫_{−π}^{π}√ρ(φ) dφ)² for every
+    compact convex W ⊂ ℝ² and all sufficiently large real R, "without assumptions on the smoothness of the boundary", where ρ(φ) is the
+    curvature radius at the point with outer normal (cos φ, sin φ). It adds the same remark on liminf.
+  - *So the displayed statement is a special case of both sources.* "With a constant C > 0" is true (the review even gives the absolute
+    constant 1/2000), "no smoothness of ∂W is assumed" and "unless ρ = 0 almost everywhere" are as in both sources, and "it does not
+    compare L_N(W) with L̃_N(W)" is accurate.
+  - *Attribution.* "According to [Li06, Theorem 1.4]" is appropriate, since the article itself was not consulted.
+- **(b) and (c): verbatim.**
+- **(d): the bibitem agrees with the zbMATH record.** It has Vestnik S.-Peterburg. Univ. Ser. I Mat. Mekh. Astronom. 1993, no. 2,
+  119–121, and the English translation in vol. 26, no. 2, 69–71. The spelling "Gutierrez Gonzales" is as in zbMATH and [Li06].
+
+**[Yu75], corrected by the reviser (line 809): correct.** The DOI record 10.1007/BF01149012 gives V. A. Yudin, "Behavior of Lebesgue
+constants", Math. Notes 17, issue 3, 233–235 (March 1975). Reference [12] of [CoS] also gives 233–235. The old pages 369–374, taken
+from [Li06], were wrong.
+
+**Conclusion.** All required changes of both reports are applied correctly and completely.
+
+### R.3 Optional changes, declined items
+
+**Applied optional changes: all correct, and none adds a claim beyond what is described.**
+- **Referee 1's O1.** This is the strengthening (R.1).
+- **Referee 1's O3 (line 656).** In `code/direct.txt`, 4.646572 (brute force) against 4.646136 (oversampling 8) is 4.4·10⁻⁴ absolute
+  and 0.94·10⁻⁴ relative, so "agrees to $10^{-4}$ in relative terms" is right.
+- **Referee 1's O4 (line 176).** The [Li18] quotation now ends with its "?", as in the source.
+- **Referee 1's O5 (line 243).** The argument is now complete. The set of points near which F vanishes is open by definition and
+  nonempty under the contradiction hypothesis. It is closed in U: at a limit point all derivatives vanish by continuity, so F vanishes
+  near it by analyticity.
+- **Referee 1's O6.** It is part of my R2.
+- **Referee 1's O7 and my O7 (line 184).** The text has "see [Li06, §1 and Theorem 4.2]" and the Podkorytov pointer, which is correct
+  (see R.2).
+- **My O1 (lines 160 and 701).** "for every bounded measurable set" matches the hypothesis of Proposition 1.8.
+- **My O2 (line 477).** "of the last expression" is right.
+- **My O3 (lines 160 and 420).** "but contain 0 in their interior" and "if 0 ∈ int(E + x₀)" supply the hypothesis 0 ∈ int W of
+  Theorem 1.7.
+- **My O4 (lines 117 and 475).** With C ≥ 0, a > 2e^{C/0.0864} forces a > 2 > b = 1, inside Theorem 1.3, and the proof's
+  ρ(a,1) ≥ 0.0864 log(a/2) > C holds.
+
+**Declined items: the reasons are sound.**
+- **Referee 1's O2.** It improves only a constant in Theorem 1.6(b) and would require rewriting a verified statement and proof.
+- **Referee 1's O8.** It is a research question. Even with the absolute constant of [Gu], the suggested argument needs a new upper bound
+  for L̃_λ, i.e. a new claim.
+- **My O5.** The Hessian argument was found correct by both audits.
+- **My O6.** It would add a new statement that no result needs.
+
+### R.4 Build, PDF, metadata, writing rule, code, `STATUS.md`
+
+**Build.** Three pdflatex passes on a copy in /tmp all exit with status 0. The final log has no warning (the only match is the banner of
+the package infwarerr), no undefined reference or citation, and no overfull or underfull box. I deleted the auxiliary files in /tmp
+afterwards. The paper directory contains no auxiliary file and no `__pycache__`.
+
+**The committed PDF is current.**
+- A rebuild with SOURCE_DATE_EPOCH set to the PDF's CreationDate (2026-12-07 10:35:07 UTC) and FORCE_SOURCE_DATE=1 is bit-identical to
+  `main.pdf` (md5 eabbffc6cd6d582d819e1cd70a422479).
+- Without these settings, the text extracted by pdftotext is identical.
+
+**Metadata.**
+- pdfinfo gives Title = the paper's title, Author = "Curated by Paata Ivanisvili", empty Creator and Producer, empty Subject and
+  Keywords, and 19 pages.
+- Line 43 is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and `pdfauthor` is set accordingly.
+- The author line occurs 11 times in the PDF text and is never upper-cased.
+
+**Writing rule.**
+- `main.tex` contains no company or product name except the project's standard acknowledgment line (line 735). That line is unchanged
+  from the refereed version and identical to the closing line of 41 other `paper/*/main.tex`.
+- `REVISIONS.md`, `STATUS.md`, `code/` and this report contain none.
+- Third-party texts ([LPS], [Li06], [CoS], the zbMATH and DOI records) were kept in /tmp only.
+
+**Code.** `code/constants.py` was rerun single-threaded (taskset -c 0; OMP/OPENBLAS/MKL threads = 1) from a copy in /tmp, taking
+0.5 s. Its output is byte-identical to `code/constants.txt` (md5 dbd5ab0074dd075b72c6981257eb5c4e). `code/direct.py` and
+`code/direct.txt` have the same md5 sums as in the refereed version; I spot-checked them in round 1 (§4).
+
+**`STATUS.md`.** It is updated consistently:
+- the [LPS] location;
+- the constants of Theorem 1.6(a), old and new (line 70);
+- the `constants.py` lines;
+- the notes on [CoS], [Gu], [Yu75] and [Li06];
+- the dated audit lines.
+
+`main.tex` has 25 `\bibitem`s.
+
+### R.5 Optional remarks for this round (no change required)
+- **[Gu] (lines 701–705).** If desired, "with a constant $C>0$" could become "with an absolute constant $C>0$ ($C=1/2000$ in the zbMATH
+  review of \cite{Gu})". The review also states the bound for every compact convex W ⊂ ℝ² and real dilations. The present, weaker
+  wording is correct.
+- **ρ(φ) for a general convex body.** For such a body ρ(φ) is defined only for almost every φ, so "(defined for almost every φ)" could
+  be added. The paper's wording is that of both sources.
+
+**Scratch-directory note.** The scratch path `/tmp/aud2/rr1` turned out to contain files of an unrelated earlier run (05:25–05:34 UTC).
+I did not use them. My `rm -f main.*` in its `build/` subdirectory, run before building, may have removed that run's LaTeX outputs there.
+These were scratch files in /tmp only; nothing in the repository was affected.
+
+### R.6 Verdict (re-review, round 1)
+
+**PASS — no required change remains.**
+- The strengthened Theorem 1.6(a), 1 < lim L_λ(E)/L̃_λ(E) ≤ 1.12 + 0.45√(a/b), is fully justified. I derived the key estimate
+  ∫_{ℝ²∖Q}h^{−3} ≤ 4π/(ab²) independently, checked the paper's proof line by line, and confirmed it numerically.
+- The required changes of both reports are applied correctly and completely:
+  - the [LPS] sentence matches the article exactly;
+  - Podkorytov's bound carries a ≥ b, λb ≥ 1 and an absolute constant;
+  - [CoS], [Gu] and the corrected [Yu75] pages are accurate and correctly used.
+- The applied optional changes are correct, and the declined items have sound reasons.
+- The build is clean, the committed PDF is current, and the metadata and writing rule hold.
+- `code/constants.py` reproduces `constants.txt` exactly.
+
+Status: **complete** (2026-12-07, 10:57 UTC).
 

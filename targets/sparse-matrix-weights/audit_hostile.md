@@ -6,7 +6,7 @@ Version audited: `constructor_A.md` as committed in `3d9856b` (sections 0–6, c
 Sources checked against: BCTW = Bickel–Culiuc–Treil–Wick, arXiv:1611.06667 (TeX downloaded to `/tmp`, not saved in the repo);
 DPTV = Domelevo–Petermichl–Treil–Volberg, arXiv:2402.06961 (TeX in `/tmp`); P114 = NPTV, `data/src/P114/main.tex`.
 
-Status of this file: work in progress (saved incrementally).
+Status of this file: complete (verdicts in §8; scratch code and raw outputs in `code_audit/`).
 
 ---
 
@@ -172,4 +172,182 @@ Verdict (4): **VALID WITH FIXES**, conditional on DPTV Lemma 5.1 (I did not re-p
 $\|R_{-+}\|=\|R_{+-}\|$ is false over DPTV's $\mathcal S_<$; use $\mathcal S'_<=\bigcup_{0<n<N}\mathcal S_n$ as above (or state the max); (ii) truncation depth
 as in DPTV; (iii) say once which index set the numerics use (`code_A` uses generations $0..N-1$, for which the equality does hold).
 
-(Sections 5–8 — numerics re-run, killer tests of (X), literature — follow; last saved 10:45 UTC.)
+## 5. Item (5): numerics
+
+Re-runs of the constructor's code (single thread):
+- `python3 tv_weight.py c,cm,cmq 8,16 5`: $\|L\|=24.883,\ 27.371,\ 27.791$ ($Q=8$) and $43.105,\ 45.707,\ 46.149$ ($Q=16$), identical to `RESULTS.md`.
+- `python3 dptv_tree.py 1e6 2,4,8 0.45 L_S,L_S+,R_-+,Pi 80`: entries $2.8192,1.6209,2.8115,1.9747$ ($N=2$), $2.9849,1.3504,3.1719,2.1417$ ($N=4$),
+  $3.3022,1.1910,4.0124,2.8494$ ($N=8$), identical. (The printed slopes at $N=8$ differ only because they are finite differences with respect to
+  the previous $N$ of the run.)
+
+Independent checks with my own code (`code_audit/bruteforce_check.py`: the DPTV weight built explicitly on $2^{2N+3}$ cells, with the
+Lemma 3.4 completions; dense linear algebra):
+
+| $Q,N,q$ | $[W]^{dy}$ over **all** dyadic intervals | max non-balance of $\langle W\rangle_J\langle V\rangle_J$, all $J$ | $\|L_{\mathcal S}\|$ dense / Gram formula | Lemma 4.1 identity error | $\max(K_R-2K_{L_{\mathcal S}})$ |
+|---|---|---|---|---|---|
+| $50,2,0.3$ | 50.000000 | $8\cdot10^{-15}$ | 16.67063841 / 16.67063841 | 0 | $-1.6\cdot10^{-2}$ |
+| $10^3,3,0.45$ | 1000.000000 | $2\cdot10^{-12}$ | 93.04153529 / same (rel. diff. $10^{-15}$) | 0 | $<0$ |
+
+So: the truncated DPTV weight has $[W]^{dy}=Q$ exactly; it is balanced on every dyadic interval (§3); Proposition 1.1 is confirmed;
+Lemma 4.1 and the kernel domination of Theorem C(c) are confirmed. The one discrepancy found is the $R_{\mp\pm}$ symmetry (§4), which
+depends on the index set: `code_A` uses generations $0..N-1$, where the symmetry holds; DPTV's $\mathcal S_<$ is generations $1..N$.
+
+Verdict (5): the numerics are reproducible and correctly labelled as evidence. Fix: state the index set used in §5.2.
+
+## 6. Killer duty: tests of (X) on my own $2\times2$ weights
+
+### 6.1 Tool: exact infinite-depth testing for self-similar two-child weights
+`code_audit/ifs_testing.py` covers the DPTV geometry. The $\mathcal S$-children of $I$ are $I_{-+}=[\frac14,\frac12)$ and $I_{++}=[\frac34,1)$ (relative), with
+$W(\varphi_i x)=A_i^{\mathsf T}W(x)A_i$. "Gadgets" sit on $I_{--}$ and $I_{+-}$: arbitrary admissible pairs $(w_j,v_j)$, realized by DPTV Lemma 3.4.
+$\mathcal S$ is the set of all images of $I^0$ and is $\frac12$-sparse. The averages are exact fixed points
+$\mathbf w=\frac14(w_1+w_2)+\frac14\sum A_i^{\mathsf T}\mathbf wA_i$ (similarly for $\mathbf v$). With
+$X=\frac1{|I^0|}\int W\Phi$ and $Y=\frac1{|I^0|}\int\Phi W\Phi$, one has
+$$X=\mathbf w\mathbf v+\tfrac14\textstyle\sum A_i^{\mathsf T}XA_i^{-\mathsf T},\qquad Y=\mathbf v\mathbf w\mathbf v+2\,\mathrm{Herm}\big(\mathbf v(X-\mathbf w\mathbf v)\big)+\tfrac14\sum A_i^{-1}YA_i^{-\mathsf T},$$
+so $T_W^2=\lambda_{\max}(\mathbf v^{-1/2}Y\mathbf v^{-1/2})$. The dual uses $W\leftrightarrow V$ and $A_i\to A_i^{-\mathsf T}$. Splitting $Y$ into a diagonal part $D$
+(the same equation without the Herm term) and a cross part $Z=Y-D$ gives (X) exactly.
+- By congruence and scale invariance, the test at any $J\in\mathcal S$ equals the test at $I^0$. Intervals not in $\mathcal S$ give smaller ratios
+  ($|J|\langle V\rangle_J\ge|K|\langle V\rangle_K$ for the $\mathcal S$-interval $K\subset J$).
+- Hence $\max(T_W,T_V)=T_{loc}$ exactly, and by Theorem A, $T_{loc}\le\|L_{\mathcal S}\|\le K_2(2T_{loc}+24.4Q)$.
+- Validation, with exact matches:
+  - against explicit recursion over words: $T_W=6.1371$ by fixed point vs $6.1359$ at depth 16;
+  - against brute force on realized truncated weights (`ifs_bruteforce.py`, depths 2–4): $[W]^{dy}$ over all dyadic intervals and the
+    testing value at $I^0$ agree to all printed digits (e.g. $11.919911$ and $5.810439$).
+
+### 6.2 Results (`killer_scan.py`, `killer_compare.py`, `killer_continue.py`, `killer_broad.py`; outputs `*.out` in `code_audit/`)
+I maximized $T=\max(T_W,T_V)$ subject to $[W]^{dy}\le Q$ over 20 real parameters: general $A_1,A_2$, and gadgets of arbitrary orientation and
+eccentricity. These families have non-normal $\langle W\rangle\langle V\rangle$ along chains with two $\mathcal S$-children.
+
+| family | $Q=10$ | $30$ | $100$ | $300$ | $10^3$ | $3\cdot10^3$ | $10^4$ | $3\cdot10^4$ | $10^5$ |
+|---|---|---|---|---|---|---|---|---|---|
+| commuting optimum, $T/[W]^{dy}$ | 2.89 | 2.97 | 2.97 | 2.73 | 2.79 | | | | |
+| general optimum, $T/[W]^{dy}$ | 2.95 | 2.99 | 3.23 | 3.50 | 3.61 | 3.68 | 3.71 | 3.72 | 3.71 |
+| general optimum: (X)$/([W]^2\langle\mathbf ve,e\rangle)$ | 5.8 | 5.7 | 8.6 | 10.1 | 11.0 | 11.5 | 11.8 | 11.9 | 11.7 |
+
+- The best branch has two nearly critical directions ($\rho_W\approx0.996$, $\rho_V\approx0.9999$), coupled by fixed small rotations
+  ($\approx0.02$–$0.03$ rad, unchanged along the continuation). Its gain over commuting weights is a bounded factor ($\approx1.25$).
+  The diagonal part stays $\approx2[W]^2$.
+- Random restarts with equal budget (30 starts) give lower maxima (2.71 at $Q=100$, 1.92 at $Q=10^4$).
+- Non-normality of $\langle W\rangle\langle V\rangle$ at optima is up to $0.64$ (measured by $\|PP^{\mathsf T}-P^{\mathsf T}P\|/\|P\|^2$).
+
+**DP26 weights.** DP26 is Domelevo–Petermichl, arXiv:2611.29784, Nov. 2026, §3. Its real $2\times2$ weight
+$W=\begin{pmatrix}p^{-1}+qb^2&-qb\\-qb&q\end{pmatrix}$ has two continuing grandchildren, and on it the alternating martingale multiplier grows like
+$Q\sqrt{\log Q}$. I tested the Lerner operator of its active family $\mathcal I$, which is $\frac12$-sparse (`dp26_weight_test.py`,
+`dp26_ifs.py`, `dp26_ifs_scan.py`).
+- Truncated after $N\le18$ steps, with path-dependent biases (DP26's Bellman maximizers, which equal $a\equiv\frac14$ at these $N$), random
+  or zero biases: $T_{loc}/[W]^{dy}\in[0.79,1.04]$ and $\|L_{\mathcal I}\|/[W]^{dy}\le1.27$ (Gram formula, $N\le8$), for $[W]^{dy}\le44$.
+  Validated against brute force at $N=4$: $[W]^{dy}=10.329402$, $\|L_{\mathcal I}\|=8.449264$, both ways.
+- With constant bias $a$ the untruncated weight is exactly self-similar. The congruences $S_B=\begin{pmatrix}1&0\\-B&1\end{pmatrix}$ and
+  $\mathrm{diag}(p^{-1/2},q^{1/2})$ give $A_\omega=\begin{pmatrix}(2s)^{-1/2}&0\\-\omega\sqrt N\sqrt{2s(1+\omega a)}&\sqrt{2s(1+\omega a)}\end{pmatrix}$, and its
+  $[W]^{dy}$ agrees exactly with the truncated computation (30.600 and 43.814 at $N=18$). Supremum over $a$:
+
+  | $N$ | $10^2$ | $10^3$ | $10^4$ | $10^5$ | $10^6$ | $10^7$ |
+  |---|---|---|---|---|---|---|
+  | $[W]^{dy}$ at the best $a$ | $2.4\cdot10^2$ | $2.1\cdot10^3$ | $1.9\cdot10^4$ | $1.8\cdot10^5$ | $1.7\cdot10^6$ | $1.7\cdot10^7$ |
+  | $\sup_aT/[W]^{dy}$ | 1.82 | 2.57 | 3.08 | 3.37 | 3.51 | 3.59 |
+
+  Increments shrink geometrically (0.38 down to 0.03 per factor 3 in $N$), and the extrapolated plateau is $\approx3.7$. Growth like $\sqrt{\log Q}$
+  would shrink the increments only by a factor $\approx1.3$ over this range. The optimal bias behaves like $a\approx N^{-1/3}$. Each fixed $a$
+  saturates: $1.342$ for $a=0$, $\approx3.1$ for $a=0.1$, $2.53$ for $a=\frac14$.
+
+**Conclusion on (X).** In every family tested, (X) is at most $12\,Q^2\langle\langle V\rangle_Je,e\rangle$ and $T_{loc}\le3.8\,Q$, saturating in $Q$ up to
+$Q\sim10^7$. I found **no evidence of growth beyond $Q$**. Limits of this evidence:
+- self-similar families have scale-independent geometry, so mechanisms with scale-dependent parameters (DPTV's $\theta_n$; DP26's
+  path-dependent biases at $N\gg20$) are covered only partially;
+- a $\sqrt{\log Q}$ effect could not be seen at the truncated sizes.
+In DP26 the same geometry does produce $Q\sqrt{\log Q}$ for the alternating multiplier, so this is a meaningful but not decisive data point.
+
+## 7. Literature and novelty
+
+Searches were run on 2026-12-07.
+- arXiv API, newest first:
+  - `all:"matrix weights" AND all:sparse`; `all:"matrix weight" AND all:sparse AND all:lower`; `all:"convex body" AND all:sparse AND all:matrix`;
+  - `abs:"positive sparse" AND abs:matrix`; `abs:"matrix weight(s)" AND abs:"lower bound"`; `abs:"matrix weighted" AND abs:sparse`;
+  - `abs:"matrix A_2" AND abs:sparse`; `abs:"A_2 conjecture" AND abs:matrix`; `abs:Lerner AND abs:matrix AND abs:weight`;
+  - `au:Treil|Volberg|Petermichl AND abs:matrix`; `au:Domelevo`; `au:Skreb`; IKP; Culiuc–Treil; Bickel–Wick.
+- Citation graphs (Semantic Scholar API), with all 2023–2026 titles screened and about 15 abstracts read: 88 works cite P114 = NPTV
+  (arXiv:1701.01907), 28 cite DPTV (arXiv:2402.06961), and 9 cite BCTW (arXiv:1611.06667).
+- Web searches: Treil–Volberg 2025; the 9ECM survey on the matrix $\mathbf A_2$ conjecture; the Cruz-Uribe survey (arXiv:2508.13352);
+  "positive operator dominated by sparse, matrix weight, 3/2"; "Sharp matrix-weighted Doob inequalities".
+
+Findings.
+- **No work found gives a lower bound $\gg Q$ for the plain sparse operator $L_{\mathcal S}\otimes I_d$, or an upper bound better than $Q^{3/2}$
+  ($d=2$).**
+  - The upper bound is Bickel–Wick (arXiv:1503.06493, Thm 1.4) and Isralowitz–Kwon–Pott (arXiv:1507.04032).
+  - Treil–Volberg, Adv. Nonlinear Stud. 25 (2025), no. 2, 285–297, gives $Q^{3/2}$ for the *weight-dependent* operator
+    $\widetilde L_{\mathcal E,W}f=\sum\langle W^{-1}\rangle_I\langle Wf\rangle_I\mathbf 1_{E_I}$.
+  - The Cruz-Uribe survey sentence "This bound is also the best possible for sparse operators: see Treil and Volberg" refers to that operator.
+    It does not settle N031, and NOTE.md is right on this point.
+- **Most relevant new item: DP26 = Domelevo–Petermichl, arXiv:2611.29784 (22 Nov 2026).** For real $2\times2$ weights:
+  - every scalar martingale multiplier is $\lesssim Q\sqrt{1+\log Q}$;
+  - the alternating one is $\gtrsim Q\sqrt{\log Q}$, on a weight with two continuing grandchildren;
+  - for $3\times3$ the alternating one is $\gtrsim Q^{3/2}$;
+  - a corollary: the sibling Haar swap is $\lesssim Q\sqrt{\log Q}$.
+
+  It does not treat $L_{\mathcal S}$ (no mention of sparse or Lerner operators outside the bibliography), and it anticipates none of items
+  (1)–(4). It matters for the target:
+  - it exhibits a third regime $Q\ll Q\sqrt{\log Q}\ll Q^{3/2}$ for $2\times2$ dyadic operators, so linearity is not the default guess for M1;
+  - its Schur-complement parametrization and its summation estimate over arbitrary subfamilies of a stopping tree are the closest
+    existing technology for (X);
+  - the dimension matters ($d=2$ vs $d\ge3$), so NOTE.md and constructor A should say which $d$ is targeted (M1 is stated for $2\times2$;
+    DP26 is for real weights).
+
+  Recommendation: add DP26 to NOTE.md (known results) and to constructor §6.
+- Other 2025–2026 items screened, none bearing on items (1)–(4):
+  - Domelevo–Kakaroumpas–Petermichl–Treil–Volberg, Poisson $\mathbf A_2$ (arXiv:2605.19637);
+  - Jiao–Quan–Wu–Xie, matrix $A_p$ conjecture (arXiv:2609.14584);
+  - Bu–Yang–Yuan, convolution CZO lower bounds for $m\ge3$ (arXiv:2609.33560), and weak type (arXiv:2611.22671);
+  - Laukkarinen–Lorist, sparse implies convex body (arXiv:2608.24802);
+  - Cen (arXiv:2610.40820); Cruz-Uribe–Laukkarinen–Moen (arXiv:2607.18175); Hong–Yin (arXiv:2610.29118);
+  - Chen–Jiao–Quan–Wu, Doob (Trans. AMS 2026) and square functions (arXiv:2605.09372);
+  - Benito-de la Cigoña et al. (arXiv:2506.15570); Claro et al. (arXiv:2511.07839); Yang–Yuan–Zhang (arXiv:2609.34403);
+  - Hytönen (arXiv:2402.10630); Fladung–Petermichl (arXiv:2509.09491).
+  
+  Older: Culiuc–Treil (arXiv:1508.01716); Nazarov–Petermichl–Škreb–Treil (arXiv:2201.10337); Domelevo–Petermichl–Škreb
+  (arXiv:1906.08715, failure of the matrix bilinear embedding).
+- DPTV status: still arXiv:2402.06961; two of its authors cite it as a preprint in November 2026 (DP26). I found no journal version.
+  This replaces my earlier wording.
+
+Novelty per item:
+- **(1) Gram identity: PARTLY KNOWN.** It is an elementary consequence of $\|XY^*\|^2=\rho(X^*XY^*Y)$. The one-term case
+  $\|\mathbb E_I\|_{L^2(W)}=\|\langle W\rangle_I^{1/2}\langle V\rangle_I^{1/2}\|$ is standard (Treil–Volberg 2025, §1.1; NPTV). I found no explicit statement for
+  families, but it is routine.
+- **(2) Testing reduction: PARTLY KNOWN.** It is a direct corollary of BCTW Thm 4.1 and Lemma 3.6, and BCTW §4.3 itself says that for finitely
+  many terms the theorem reduces the problem to the testing conditions. DPTV §5 splits $\|\Pi(W^{-1}\mathbf 1e)\|^2$ into the same diagonal sum,
+  which they call "known" to be bounded, plus cross terms that carry the lower bound. Explicit constants, the ancestor Lemma 2.2, and the clean
+  statement "the question is exactly (X)" are new as formulated, but of modest novelty.
+- **(3) Theorem B, $(H_C)$, balanced and commuting criteria, Cor. 3.3: NEW AS FAR AS WE CAN TELL.** No statement of $(H_C)$ or of the
+  balanced-average criterion was found. The observation that the DPTV weight is balanced on every dyadic interval is implicit in DPTV's
+  formulas but not stated there.
+- **(4) Theorem C: NEW AS FAR AS WE CAN TELL.** It is a short corollary of DPTV Lemma 5.1, Corollary 3.3 and Lemma 4.1. Closest prior
+  statements:
+  - BCTW §2.1.1, the suspicion that bounds for $T_{|a|}$ need not give bounds for $T_a$;
+  - Treil–Volberg 2025, a weight-dependent positive operator with $Q^{3/2}$;
+  - DPTV §6, positive pieces with disjoint supports bounded by $Q$.
+
+  I found no fixed positive kernel operator $R\le2L_{\mathcal S}$ with $\|L_{\mathcal S}\|\lesssim Q\ll Q^{3/2}\lesssim\|R\|$ on one weight in the
+  literature.
+
+## 8. Verdicts
+
+| item | verdict | novelty |
+|---|---|---|
+| (1) $\|L_{\mathcal S}\|^2=\rho(G_WG_V)$ | **VALID** | PARTLY KNOWN (elementary) |
+| (2) BCTW reduction to (LT); only (X) can exceed $Q^2$ | **VALID** | PARTLY KNOWN |
+| (3) Theorem B under $(H_C)$; commuting, balanced, DPTV families | **VALID** | NEW AS FAR AS WE CAN TELL |
+| (4) Theorem C ($R\le2L_{\mathcal S}$, $\|R\|\gtrsim Q^{3/2}$; conditional on DPTV Lemma 5.1) | **VALID WITH FIXES** | NEW AS FAR AS WE CAN TELL |
+| (5) numerics | reproducible; evidence only | — |
+
+Required fixes, all minor and fully specified.
+- **F1 (Theorem C(b)).** $\|R_{-+}\|=\|R_{+-}\|$ is false over DPTV's $\mathcal S_<$ for the Lemma-3.4-truncated weight. Either define $\Pi,R_{\mp\pm},\mathcal S_\pm$ over
+  $\mathcal S'_<=\bigcup_{0<n<N}\mathcal S_n$ (then the reflection proof is correct, and the generation-$N$ part costs $\le\sqrt Q$ in $\|\Pi\|$),
+  or replace the equality by $\max(\|R_{-+}\|,\|R_{+-}\|)\ge c_0Q^{3/2}-C_0Q$. See §4 for the numbers.
+- **F2 (Theorem C statement).** Use the truncation depth of DPTV Lemma 5.1 ($\gtrsim Q$ generations); part (a) holds for every truncation.
+- **F3 (§5.2 and Cor. 3.3).** State the index sets ($\mathcal S_<$ vs generations $0..N-1$ in `code_A`).
+- Optional:
+  - one sentence on BCTW's $\mathbb Z$-indexed filtration (§2.1);
+  - the strengthening that every dyadic interval of the DPTV weight is balanced (§3);
+  - add DP26 to the known results and to the M1 discussion (§7).
+
+(X) / M1: still open. No counterexample was found, and the evidence is as in §6.
+
+Status: complete (last saved 11:20 UTC).
