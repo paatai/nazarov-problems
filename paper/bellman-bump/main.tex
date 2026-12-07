@@ -1,0 +1,160 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Nonexistence of a Bellman function for one-sided bumps},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Oh}{\widehat{\Omega}}
+\newcommand{\Oi}{\Omega^{\circ}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cWb}{\mathcal{W}^{\mathrm{b}}}
+\newcommand{\ocW}{\overline{\mathcal{W}}}
+\newcommand{\ocWb}{\overline{\mathcal{W}}{}^{\mathrm{b}}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\ave}[1]{\langle #1\rangle}
+\newcommand{\cK}{\textup{(c$_K$)}}
+\raggedbottom
+
+\begin{document}
+
+\title{Nonexistence of a Bellman function for one-sided bumps}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 42B25, 49L20}
+\keywords{Bellman function, one-sided bump conjecture, separated bumps, two-weight inequalities, Calder\'on--Zygmund operators}
+
+\begin{abstract}
+In their work on the one-sided bump conjecture for Calder\'on--Zygmund operators, F.~Nazarov, A.~Reznikov and A.~Volberg ask whether there is a function $B(u,v,L,A)$ on $\Oh=\{0\le A\le1;\ u,v,L\ge0;\ uv\le\delta;\ L\le P\sqrt{uv}\}$ with $0\le B\le u$, $B'_A\ge0$, $B'_A\ge c\,uL$ where $L\ge uv$, $uv\,B'_L\ge-\delta_1uL$ for a sufficiently small $\delta_1$, and $-d^2B\ge0$. They observe that such a function would prove the conjecture in full generality, and they prove its nonexistence under an additional concavity hypothesis. We show that no such function exists, for any $\delta,P,c>0$ and $0\le\delta_1<2c$, even without the condition $B'_A\ge0$; the function would be used only for $\delta_1<c$. The result applies to every function of class $C^2$ in the interior of $\Oh$ that satisfies the conditions there, and to a weak form of the conditions. Their argument works equally well with the threshold $L\ge uv$ replaced by $L\ge K\,uv$ for any $K\ge1$. For these variants we prove nonexistence when $\delta_1<4c/K$, which excludes every useful $\delta_1$ when $K\le4$, and, by a different argument that uses $B'_A\ge0$, when $\delta_1<3Kc/(K+\frac12)^2$. The proofs iterate cycles of elementary moves that end at a rescaled copy of the starting point. These results close this Bellman route for the stated thresholds; they say nothing about the conjecture itself.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The conjecture}\label{sec:conj}
+Let $u$ and $v$ be weights on $\R$, that is, locally integrable functions that are positive almost everywhere. For an interval $I$ let $\ave{v}_I=|I|^{-1}\int_Iv$, and for a Young function $\Phi$ let $\|u\|_{L^\Phi_I}=\inf\{\lambda>0\colon |I|^{-1}\int_I\Phi(u/\lambda)\le1\}$. The one-sided, or separated, bump conjecture (see \cite{CRV}, \cite[\S1]{NRV}, \cite{Ler22}) asserts that if
+\begin{equation}\label{eq:intPhi}
+\int^\infty\frac{dt}{\Phi(t)}<\infty
+\end{equation}
+and
+\begin{equation}\label{eq:bump}
+\sup_I\|u\|_{L^\Phi_I}\ave{v}_I<\infty\qquad\text{and}\qquad\sup_I\ave{u}_I\|v\|_{L^\Phi_I}<\infty,
+\end{equation}
+then every Calder\'on--Zygmund operator $T$ satisfies $\|T(fu)\|_{L^2(v)}\le C\|f\|_{L^2(u)}$. If both weights are bumped on the same interval, that is, if $\sup_I\|u\|_{L^\Phi_I}\|v\|_{L^\Phi_I}<\infty$, the corresponding statement is a theorem \cite{Le13}, \cite{NRTV}. The one-sided conjecture has been confirmed for logarithmic bumps \cite{CRV}, \cite{La}, and the preprint \cite{NRV} proves it for the class of Young functions described in \cite[Theorem~3.1]{NRV}; separated conditions with entropy bumps are treated in \cite{LS}, \cite{TV}, \cite{RS}. The conjecture is open in the refereed literature; Lerner \cite{Ler22} writes ``This conjecture is still open.'' A recent unrefereed preprint \cite{Zho} claims a proof in $L^2$ for a class of doubling Young functions, through positive dyadic operators, and outlines an argument that removes the doubling assumption; we have not checked it, and nothing in this paper depends on it.
+
+\subsection{The Bellman approach of Nazarov, Reznikov and Volberg}\label{sec:nrv}
+In \cite{NRV} the conjecture is reduced, by Lerner's theorem and a testing theorem \cite[\S5]{NRV}, to a dyadic inequality, \eqref{eq:glav} below, which is then proved with a Bellman function of the form
+\[
+\cB(I)=B_2(u_I,v_I,L_I,A_I)+\int_0^\infty B_1\bigl(N_I(t),A_I\bigr)\,dt;
+\]
+here $u_I,v_I$ are averages of the weights, $L_I$ and $A_I$ are Carleson sums, and $N_I$ is the normalized distribution function of $u$ on $I$ (Section~\ref{sec:dyadic}). The function $B_1$ is taken from \cite{NRTV}, and it is the only place where the bump condition enters. The construction of $B_2$ uses an additional integrability condition, (9) in \cite{NRV}, which restricts the class of Young functions. In Section~9 of \cite{NRV}, on pages 14--15, the authors ask whether this condition can be dispensed with (the numbers (8), (9) and Theorem~6.1 below refer to \cite{NRV}):
+\begin{quote}
+Integrability condition (9) on function $\eps$ was used in constructing $B_2$ in a very essential way. A natural question arises, why not to get rid of $\eps$? Suppose we can build function $B$ in the domain $\Oh$ such that
+\[
+\Oh = \{(u,v,L,A)\colon 0\leqslant A \leqslant 1; \; u,v,L \geqslant 0; \; uv\leqslant \delta; \; L\leqslant P\cdot \sqrt{uv}\}.
+\]
+\begin{equation}\label{eq:27}\tag{27}
+\begin{aligned}
+& 0\leqslant B\leqslant u;\\
+& (B)'_A \geqslant 0\\
+&(B)'_A\geqslant c\cdot u\cdot L, \; \mbox{when} \; P \sqrt{uv}\ge L\geqslant uv; \\
+&uv(B)'_L \geqslant -\delta_1 uL, \; \mbox{for sufficiently small $\delta_1$ in the whole of $\Oh$}; \\
+& -d^2\,B \geqslant 0.
+\end{aligned}
+\end{equation}
+Looking at the proof of Theorem 6.1 we immediately see that this $B$ can replace our $B_2$ in this proof and, thus, give us (8) \emph{without} any extra conditions on $\Phi$ or corresponding $\Psi$ apart a necessary condition of integrability: $\int^\infty\frac{dt}{\Phi(t)}<\infty$.
+
+Hence, the existence of such a function would prove (as we have explained before) the one-sided bump conjecture in full generality.
+
+\emph{Remark} 5. However, we are inconclusive whether $B$ as in (27) exists. We ``almost'' prove below that it does not exist.
+\end{quote}
+After this remark the authors prove \cite[Theorem~9.1]{NRV} that there is no smooth function $B$ on $\{0\le A\le1;\ u,v,L\ge0;\ uv\le1;\ P\sqrt{uv}\ge L\ge uv\}$ with $0\le B\le u$, $B'_A\ge c\,uL$ and $-d^2B\ge0$ which satisfies the additional hypothesis (31) of \cite{NRV}: the function $\sup\{B(u,v,L,A)\colon uv\le L\le P\sqrt{uv}\}$ is concave in $(u,v,A)$.
+
+\subsection{Results}\label{sec:results}
+The domain $\Oh$ is not convex (Remark~\ref{rem:domain}), so the condition $-d^2B\ge0$ in \eqref{eq:27} can only mean local concavity, and the conditions \eqref{eq:27} can be read in more than one way. We prove nonexistence for the weakest reading we know (Definition~\ref{def:classes}): $B$ is defined only in the interior $\Oi$ of $\Oh$, the inequalities for $(B)'_A$ and $(B)'_L$ are replaced by their integrated forms, and concavity is required on segments contained in $\Oi$. Every $B\in C^2(\Oi)$ that satisfies \eqref{eq:27} at all points of $\Oi$, and every function on $\Oh$ that satisfies the integrated conditions on $\Oh$, is of this kind (Lemma~\ref{lem:readings}). For $K>0$ we denote by (27)$_K$ the conditions \eqref{eq:27} with the threshold $L\ge uv$ replaced by $L\ge K\,uv$; thus (27)$_1$ is \eqref{eq:27}.
+
+\begin{theorem}\label{thm:A}
+Let $\delta,P,c>0$ and $0\le\delta_1<2c$. No function $B\colon\Oi\to\R$ satisfies the conditions \eqref{eq:27}, with the possible exception of $(B)'_A\ge0$, in the weak sense of Definition~\ref{def:classes}. In particular, there is no $B\in C^2(\Oi)$ such that $0\le B\le u$, $(B)'_A\ge c\,uL$ where $L\ge uv$, $uv(B)'_L\ge-\delta_1uL$ and $-d^2B\ge0$ at every point of $\Oi$.
+\end{theorem}
+
+In the argument of \cite{NRV} the conditions \eqref{eq:27} enter through the inequality $(B'_A+uv\,B'_L)(x)\ge(c-\delta_1)\,uL$ at points $x$ with $L\ge uv$ (see \eqref{eq:mainB} below), so they are useful only for $\delta_1<c$. Theorem~\ref{thm:A} therefore shows that the function asked for in \cite[\S9]{NRV} does not exist.
+
+The threshold $L\ge uv$ plays no special role in the argument of \cite{NRV}: for every $K\ge1$, a function satisfying (27)$_K$ on $\Oh$ with $\delta_1<c$ would serve equally well (Proposition~\ref{prop:threshold} and Remark~\ref{rem:threshold}; for $K=1$ this is the observation of the authors quoted above). For these variants we prove the following two results.
+
+\begin{theorem}\label{thm:S}
+Let $K>0$, $\delta,P,c>0$ and $0\le\delta_1<4c/K$. No function $B\colon\Oi\to\R$ satisfies the conditions \textup{(27)}$_K$, with the possible exception of $(B)'_A\ge0$, in the weak sense of Definition~\ref{def:classes}.
+\end{theorem}
+
+\begin{theorem}\label{thm:B}
+Let $K\ge1$, $\delta,P,c>0$ and $0\le\delta_1<3Kc/(K+\frac12)^2$. No function $B\colon\Oi\to\R$ satisfies the conditions \textup{(27)}$_K$ in the weak sense of Definition~\ref{def:classes}.
+\end{theorem}
+
+\begin{corollary}\label{cor:usable}
+Let $0<K\le4$, $\delta,P,c>0$ and $0\le\delta_1<c$. No function $B\colon\Oi\to\R$ satisfies the conditions \textup{(27)}$_K$, with the possible exception of $(B)'_A\ge0$, in the weak sense of Definition~\ref{def:classes}.
+\end{corollary}
+
+For $K=1$, Theorem~\ref{thm:S} improves the bound $2c$ of Theorem~\ref{thm:A} to $4c$, and since $3K/(K+\frac12)^2<4/K$, it also contains Theorem~\ref{thm:B}. We keep the three statements because their proofs use three different cycles (see Section~\ref{sec:method}), and the proofs of Theorems~\ref{thm:A} and~\ref{thm:B} do not depend on that of Theorem~\ref{thm:S}. Theorems~\ref{thm:A} and~\ref{thm:B} alone give Corollary~\ref{cor:usable} for $0<K\le1+\sqrt3/2$, with the condition $(B)'_A\ge0$ when $K>1$: for $K\le1$ the conditions (27)$_K$ imply \eqref{eq:27}, and $3K/(K+\frac12)^2\ge1$ for $1\le K\le1+\sqrt3/2$.
+
+\subsection{What the results do and do not say}\label{sec:meaning}
+The function asked for in \cite[\S9]{NRV} would be a single function of the four variables $(u_I,v_I,L_I,A_I)$, the same for all Young functions $\Phi$, which produces the gain in the Bellman induction at every point with $L\ge uv$, while the bump condition enters only through $B_1$. Theorems~\ref{thm:A}--\ref{thm:B} show that this route is closed for the thresholds $L\ge K\,uv$ with $K\le4$, and, by Theorems~\ref{thm:A} and~\ref{thm:B} alone, for $K\le1+\sqrt3/2$. They do not say anything about the one-sided bump conjecture itself. The mechanism is already visible in a dyadic example (Proposition~\ref{prop:dyadic}): weights that satisfy the joint $A_2$ condition, with the Bellman points of all charged intervals on the surface $L=uv$, for which the sum in \eqref{eq:glav} is unbounded. These weights have unbounded bump constants, so the example is consistent with the conjecture; but a function $B$ with \eqref{eq:27} would bound the sum without using the bump condition. For thresholds $K>4$ and $4c/K\le\delta_1<c$ the existence of $B$ remains open, as do the cases $\delta_1\ge4c/K$, which are not useful for the argument of \cite{NRV}, and Theorem~9.1 of \cite{NRV} without the hypothesis (31); see Section~\ref{sec:open}.
+
+\subsection{Method}\label{sec:method}
+The proofs use only the following consequences of (27)$_K$: the bounds $0\le B\le u$; a gain $c\,uL(A-A')$ when $A$ increases from $A'$ to $A$ at a point with $L\ge K\,uv$; a loss of at most $\delta_1(L^2-L'^2)/(2v)$ when $L$ decreases from $L$ to $L'$; and concavity along segments, mostly in the form $B(z+t(y-z))\ge t\,B(y)$ for segments that start at a point $z$ with $u=0$. All conditions are invariant under the maps $(u,v,L,A)\mapsto(\mu u,v/\mu,L,A)$, $\mu>0$, with gains and losses proportional to $u$. Hence the normalized value $g=B/u$, which lies in $[0,1]$, behaves well under these maps, and it suffices to find a cycle of moves which starts at a point $x$, ends at the image of $x$ under one of these maps, and increases $g$ by a fixed positive amount: iterating the cycle contradicts $g\le1$. In the cycles for Theorems~\ref{thm:A} and~\ref{thm:S} every splitting of a point into two points has one endpoint with $u=0$, which is discarded. The cycle for Theorem~\ref{thm:B} also contains a splitting with two endpoints in $\Oi$, and keeps both of them; this leads to a recursive inequality with two different rescalings (Section~\ref{sec:B}). We work with moves inside $\Oi$ rather than with the dyadic dynamics of Section~\ref{sec:dyadic}; this avoids the boundary of $\Oh$ and gives better constants.
+
+\subsection{Further results}\label{sec:further}
+In Section~\ref{sec:threshold} we prove that the threshold in the argument of \cite{NRV} can be changed (Proposition~\ref{prop:threshold}). In Section~\ref{sec:constructions} we show that if (27)$_K$ has a solution in the weak sense, then it has one of the form $uF(uv,L,A)$, and we give the concavity criterion for functions of this form (Proposition~\ref{prop:scaling}); we also show that no function of the form $Cu-h(L,A)/v$, which is the form of the function $B_2$ in \cite[\S7]{NRV}, satisfies the conditions (27)$_K$ other than the one for $(B)'_L$, for any $K>0$ (Proposition~\ref{prop:ansatz}). We are not aware of any work after \cite{NRV} that discusses the function \eqref{eq:27}, and the results are new as far as we can tell.
+
+%%END-OF-BODY%%
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{NRTV}
+
+\bibitem[CRV]{CRV}
+D.~Cruz-Uribe, A.~Reznikov and A.~Volberg, \emph{Logarithmic bump conditions and the two-weight boundedness of Calder\'on--Zygmund operators}, Adv. Math. \textbf{255} (2014), 706--729, \href{https://doi.org/10.1016/j.aim.2014.01.016}{doi:10.1016/j.aim.2014.01.016}; arXiv:1112.0676.
+
+\bibitem[La]{La}
+M.~T.~Lacey, \emph{On the separated bumps conjecture for Calder\'on--Zygmund operators}, Hokkaido Math. J. \textbf{45} (2016), no.~2, 223--242, \href{https://doi.org/10.14492/hokmj/1470139402}{doi:10.14492/hokmj/1470139402}; arXiv:1310.3507.
+
+\bibitem[LS]{LS}
+M.~T.~Lacey and S.~Spencer, \emph{On entropy bumps for Calder\'on--Zygmund operators}, Concr. Oper. \textbf{2} (2015), no.~1, \href{https://doi.org/10.1515/conop-2015-0003}{doi:10.1515/conop-2015-0003}.
+
+\bibitem[Le13]{Le13}
+A.~K.~Lerner, \emph{On an estimate of Calder\'on--Zygmund operators by dyadic positive operators}, J. Anal. Math. \textbf{121} (2013), no.~1, 141--161, \href{https://doi.org/10.1007/s11854-013-0030-1}{doi:10.1007/s11854-013-0030-1}.
+
+\bibitem[Ler22]{Ler22}
+A.~K.~Lerner, \emph{On separated bump conditions for Calder\'on--Zygmund operators}, Proc. Amer. Math. Soc. \textbf{150} (2022), no.~3, 1197--1208, \href{https://doi.org/10.1090/proc/15712}{doi:10.1090/proc/15712}; arXiv:2008.05866. The quotation is from the subsection ``On the separated bump conjecture''.
+
+\bibitem[NRTV]{NRTV}
+F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal. Math. \textbf{121} (2013), no.~1, 255--277, \href{https://doi.org/10.1007/s11854-013-0035-9}{doi:10.1007/s11854-013-0035-9}; arXiv:1202.2406.
+
+\bibitem[NRV]{NRV}
+F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653. Numbers of sections, statements, equations and pages refer to the fourth arXiv version (18 January 2014).
+
+\bibitem[RS]{RS}
+R.~Rahm and S.~Spencer, \emph{Entropy bumps and another sufficient condition for the two-weight boundedness of sparse operators}, Israel J. Math. \textbf{223} (2018), no.~1, 197--204, \href{https://doi.org/10.1007/s11856-017-1613-9}{doi:10.1007/s11856-017-1613-9}.
+
+\bibitem[TV]{TV}
+S.~Treil and A.~Volberg, \emph{Entropy conditions in two weight inequalities for singular integral operators}, Adv. Math. \textbf{301} (2016), 499--548, \href{https://doi.org/10.1016/j.aim.2016.06.021}{doi:10.1016/j.aim.2016.06.021}; arXiv:1408.0385.
+
+\bibitem[Zho]{Zho}
+Y.~Zhou, \emph{The separated {O}rlicz bump theorem in {$L^2$}}, unrefereed preprint (2026), arXiv:2610.35949.
+
+\end{thebibliography}
+
+\end{document}

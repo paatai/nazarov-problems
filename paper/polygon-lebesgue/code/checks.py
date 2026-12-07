@@ -3,7 +3,7 @@
 (1) Lemma 3.1(a),(b): {r/q} = w_0 + sum_k w_k e(-kr/q); bounds for |w_k|; Lambda_q <= (1+log q)/2.
 (2) Lemma 7.1: the inhomogeneous exact formula, coefficientwise.
 (3) Lemma 7.2: the carry identity {alpha j+theta} = {pj/q+theta} + gamma j - 1_{P+} + 1_{P-}.
-(4) Lemma 2.5: d*||d p_n/q_n||*(A_n+2) >= 1 for 0 < d < q_n (convergents with q_n <= 2*10^5).
+(4) Lemma 2.6: d*||d p_n/q_n||*(A_n+2) >= 1 for 0 < d < q_n (convergents with q_n <= 2*10^5).
 (5) Lemma 2.3(a): |{|sum a_k cot pi(t-phi_k)| > s}| = (2/pi) arctan(A/s).
 (6) Lemma 6.2: the one-column formula, series truncated at |r| <= 10^6.
 """
@@ -134,7 +134,7 @@ for name, a in tests.items():
         dist = np.minimum(r, q - r) / q
         worst = min(worst, float((d * dist).min()) * (An + 2))
         count += 1
-    log("(4) Lemma 2.5, %-32s %2d convergents: min d*||d p/q||*(A_n+2) = %.4f" % (name, count, worst))
+    log("(4) Lemma 2.6, %-32s %2d convergents: min d*||d p/q||*(A_n+2) = %.4f" % (name, count, worst))
 
 # (5)
 G = 2 * 10 ** 7

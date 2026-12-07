@@ -2,10 +2,10 @@
     Lemma 3.1(b), 2 <= q <= 3000: min 2 pi |k||w_k| = 1.000000 (>= 1), max |w_k|/upper bound = 1.000000 (<= 1), max Lambda_q/((1+log q)/2) = 0.5748 (<= 1)
 (2) Lemma 7.1, 200 random (p/q, theta), 0 <= j < 3q: max error 1.93e-12
 (3) Lemma 7.2 carry identity (exact rational arithmetic), 300 random (alpha, theta, N): 439685 values, 0 failures; P+ and P- are progressions with difference q: True
-(4) Lemma 2.5, golden ratio                     25 convergents: min d*||d p/q||*(A_n+2) = 1.0000
-(4) Lemma 2.5, sqrt 2                           14 convergents: min d*||d p/q||*(A_n+2) = 1.3333
-(4) Lemma 2.5, e                                13 convergents: min d*||d p/q||*(A_n+2) = 1.0000
-(4) Lemma 2.5, pi                                7 convergents: min d*||d p/q||*(A_n+2) = 1.0002
-(4) Lemma 2.5, [0;1,1,1,1,500,1,1,200,1,...]     6 convergents: min d*||d p/q||*(A_n+2) = 1.0000
+(4) Lemma 2.6, golden ratio                     25 convergents: min d*||d p/q||*(A_n+2) = 1.0000
+(4) Lemma 2.6, sqrt 2                           14 convergents: min d*||d p/q||*(A_n+2) = 1.3333
+(4) Lemma 2.6, e                                13 convergents: min d*||d p/q||*(A_n+2) = 1.0000
+(4) Lemma 2.6, pi                                7 convergents: min d*||d p/q||*(A_n+2) = 1.0002
+(4) Lemma 2.6, [0;1,1,1,1,500,1,1,200,1,...]     6 convergents: min d*||d p/q||*(A_n+2) = 1.0000
 (5) Lemma 2.3(a), 4 random configurations, s in {0.3,1,3,10}, grid of 2*10^7 points: max |measure - (2/pi) arctan(A/s)| = 9.0e-08
 (6) Lemma 6.2, 10 cases (including integer endpoints), |r| <= 10^6: max error 3.2e-07

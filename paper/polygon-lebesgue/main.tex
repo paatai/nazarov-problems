@@ -476,7 +476,7 @@ If $\log a_{n+1}\ge\eps\log q_n$ for infinitely many $n$, then $|\alpha-p_n/q_n|
 Theorem~\ref{thm:main} describes $I_\lambda(\alpha)$ also for many $\alpha$ with $\mu(\alpha)>2$. Suppose that $\log a_{n+1}\ge\eps\log q_n$ and $\log A_n=o(\log q_n)$ along a subsequence of $n$. Along it, $I_\lambda(\alpha)/\log^2\lambda$ is close to $2/\pi^3$ at $\lambda=q_n$ and at most $\frac2{\pi^3}\bigl(1-(\frac{\eps}{1+\eps})^2\bigr)+o(1)$ at $\lambda=q_n^{1+\eps}$, which shows directly that the limit does not exist. If the large partial quotients are not that sparse, then $\log A_n$ may be comparable to $\log q_n$, and the error term of Theorem~\ref{thm:main} is of the order of the main term.
 \end{remark}
 
-\section{Polygons: the decomposition and the triangle $W_\alpha$}\label{sec:polygons}
+\section{Polygons: the decomposition and the triangle \texorpdfstring{$W_\alpha$}{W\_alpha}}\label{sec:polygons}
 
 \subsection{Polygons and boundary sums}
 
@@ -558,10 +558,10 @@ Now let $m\in M_{\rm exc}$. The set $\partial(\lambda W)\cap\{x=m\}$ has at most
 -\sum_{r\ne0}c_r(s)\sum\nolimits^{(m)}_\Gamma\eps_\Gamma\,e\bigl(y_\Gamma(m)(r+s)\bigr),
 \end{multline*}
 where $\sum^{(m)}$ runs over the sides with $\lambda a_\Gamma<m<\lambda b_\Gamma$. Multiplying by $e(mt)$ and summing over $m$ gives $\cD_\lambda=X+S_1-\sum_\Gamma\eps_\Gamma B^\flat_\Gamma+Z+S_3$, where $X=\sum_{m\in M_{\rm exc}}e(mt)\sum_{n\in\mathrm{col}(m)}e(ns)$, $S_1=\sum_{m\notin M_{\rm exc}}e(mt)\,g(m,s)$, $B^\flat_\Gamma$ is $B_\Gamma$ with the terms $m\in M_{\rm exc}$ removed,
-\[
-Z=\sum_{\Gamma\text{ lower}}\ \sum_{\substack{m\in(\lambda a_\Gamma,\lambda b_\Gamma)\setminus M_{\rm exc}\\ y_\Gamma(m)\in\Z}}e(mt+y_\Gamma(m)s),\qquad
+\begin{gather*}
+Z=\sum_{\Gamma\text{ lower}}\ \sum_{\substack{m\in(\lambda a_\Gamma,\lambda b_\Gamma)\setminus M_{\rm exc}\\ y_\Gamma(m)\in\Z}}e(mt+y_\Gamma(m)s),\\
 S_3=-\sum_{r\ne0}c_r(s)\sum_\Gamma\eps_\Gamma\,e(\lambda\nu_\Gamma(r+s))\sum_{m\in(\lambda a_\Gamma,\lambda b_\Gamma)\setminus M_{\rm exc}}e\bigl(m(t+\alpha_\Gamma(r+s))\bigr).
-\]
+\end{gather*}
 So $R_\lambda=X+(S_1-\tD_\lambda)+\sum_\Gamma\eps_\Gamma(B_\Gamma-B^\flat_\Gamma)+Z+S_3$, and we estimate the five terms.
 
 \emph{Step 3: estimates.} By Step 1 and Lemma~\ref{lem:dirichlet}(a), $\iint_Q|X|\le v_W(2N_W+1)\mathcal L$. The difference $B_\Gamma-B_\Gamma^\flat$ has at most $v_W$ terms of modulus at most $\frac12$. For each $s$, Lemma~\ref{lem:dirichlet}(a) gives $\int_{-1/2}^{1/2}|S_3|\dd t\le\frac{2\log2}\pi N_W(\mathcal L+v_W)$. For $Z$, consider a lower side $\Gamma$. If $\alpha_\Gamma$ is irrational, the line $y=y_\Gamma(x)$ contains at most one lattice point. If $\alpha_\Gamma=p/q$ in lowest terms, its lattice points are empty or of the form $(m_0+jq,n_0+jp)$, $j\in\Z$, and the terms of $Z$ coming from $\Gamma$ form a sum over $j$ in an integer interval $I$ with $|I|\le\lambda\diam W+1$, minus at most $v_W$ terms. The map $(t,s)\mapsto qt+ps$ maps the Lebesgue measure of $\T^2$ to that of $\T$, so $\iint_Q|\sum_{j\in I}e(j(qt+ps))|=\|\sum_{j\in I}e(j\,\cdot)\|_1\le\mathcal L$. Hence $\iint_Q|Z|\le N_W(\mathcal L+v_W)$.
@@ -643,7 +643,7 @@ For $\lambda\ge e^2$ this follows from Proposition~\ref{prop:decomp} and Lemma~\
 
 We show in Section~\ref{sec:nopar} that $M_\lambda\le C_W\log^2\lambda$ for every polygon (Corollary~\ref{cor:star-all}). For the triangle $W_\alpha$ this bound follows from Section~\ref{sec:peaks-exact}.
 
-\subsection{The triangle $W_\alpha$}
+\subsection{The triangle \texorpdfstring{$W_\alpha$}{W\_alpha}}
 
 \begin{proposition}[{formula $(*)$ of \cite{NP}}]\label{prop:star}
 For every $\alpha>0$ and every real $\lambda\ge3$,
@@ -814,5 +814,130 @@ and $e^{-\sqrt{\log\lambda}}\log^2\lambda$ is bounded. This proves the formula. 
 By Theorem~\ref{thm:nopar}, $L_\lambda(W)=\frac{2s}{\pi^3}\log^2\lambda+s'\cdot\frac2{\pi^3}\log^2\lambda+o(\log^2\lambda)$.
 \end{proof}
 
-% ---------------------------------------------------------------- PART 4 BELOW
+\begin{remark}\label{rem:converse}
+Let $W$ be a polygon without parallel sides, let $\Gamma_1$ be a side whose slope $\alpha$ is irrational, and suppose that all other irrational slopes of sides of $W$ have irrationality exponent $2$. Suppose also that, as in Remark~\ref{rem:largequotients}, $\log a_{n+1}\ge\eps\log q_n$ and $\log A_n=o(\log q_n)$ along a subsequence of $n$, for the continued fraction of $\alpha$ and some $\eps>0$. Then $L_\lambda(W)/\log^2\lambda$ has no limit. Indeed, by Theorem~\ref{thm:nopar}, $L_\lambda(W)/\log^2\lambda=\frac2{\pi^3}(s+s'-1)+\|\beta_{\Gamma_1}\|_1/\log^2\lambda+o(1)$, where $s'$ is the number of sides of irrational slope. The number $J=J(\lambda)$ of Lemma~\ref{lem:boundary-sums} for $\Gamma_1$ tends to infinity with $\lambda$ and changes by at most $2$ at each discontinuity. So for large $n$ in the subsequence there are $\lambda_n$ and $\lambda_n'$ with $q_n\le J(\lambda_n)\le q_n+2$ and $q_n^{1+\eps/2}\le J(\lambda'_n)\le q_n^{1+\eps/2}+2<q_{n+1}$, and $\log J=\log\lambda+O(1)$. By Lemma~\ref{lem:boundary-sums} and Theorem~\ref{thm:shifted}, $\|\beta_{\Gamma_1}\|_1/\log^2\lambda$ equals $\frac2{\pi^3}+o(1)$ at $\lambda=\lambda_n$ and $\frac2{\pi^3}\bigl(1-(\frac{\eps}{2+\eps})^2\bigr)+o(1)$ at $\lambda=\lambda_n'$.
+\end{remark}
+
+\section{Numerical illustration}\label{sec:numerics}
+
+The computations in this section are evidence only; nothing in Sections~\ref{sec:prelim}--\ref{sec:nopar} depends on them. The scripts and their complete outputs accompany the source file of this paper, in the directory \texttt{code} (\texttt{common.py}; \texttt{checks.py} with output \texttt{checks.txt}; \texttt{norms.py} with output \texttt{norms.txt}); they run in about a minute on two processor cores.
+
+\emph{Method.} An irrational $\alpha$ given by its partial quotients is replaced by a convergent $P/Q$ with $2^{40}\le Q<2^{49}$, and the residues $vP\bmod Q$ are computed exactly in integer arithmetic. As in the proof of Lemma~\ref{lem:reduction}, for $0<v\le\lambda$ this changes $\{\alpha v\}$ by less than $\lambda/Q^2<10^{-17}$. The $L^1$ norms are Riemann sums of the modulus on $32M$ equispaced points, where $M\ge\lambda+1$ is the length of the fast Fourier transform; in all computations reported below they differ by at most $6\cdot10^{-3}$ from the Riemann sums on $16M$ points.
+
+\emph{Checks of the lemmas} (\texttt{checks.txt}). The identities of Lemma~\ref{lem:exact}(a) ($2\le q\le60$) and Lemma~\ref{lem:exact-shift} ($200$ random cases) hold to within $2\cdot10^{-12}$, and the bounds of Lemma~\ref{lem:exact}(b) hold for $2\le q\le3000$. The carry identity in the proof of Lemma~\ref{lem:reduction-shift} holds in exact rational arithmetic for all $439685$ values of $j$ in $300$ random cases, and the sets $P_\pm$ are progressions with difference $q$. The inequality $d\,\|dp_n/q_n\|\,(A_n+2)\ge1$ of Lemma~\ref{lem:separation} holds for all $0<d<q_n$ and all convergents with $2\le q_n\le2\cdot10^5$ of the golden ratio, $\sqrt2$, $e$, $\pi$ and $[0;1,1,1,1,500,1,1,200,1,1,\dots]$; equality occurs, for instance, for $2/3$. The identity of Lemma~\ref{lem:weak}(a) holds to within $10^{-7}$ on a grid of $2\cdot10^7$ points, and the formula of Lemma~\ref{lem:column}, with the series truncated at $|r|\le10^6$, to within $4\cdot10^{-7}$, also for integer endpoints.
+
+\emph{The golden ratio} (Table~\ref{tab:golden}). For the Fibonacci numbers $\lambda=F_k$, $1597\le\lambda\le3.5\cdot10^6$, the difference $D=I_\lambda-\frac2{\pi^3}\log^2\lambda$ stays between $1.60$ and $1.76$, while $\log^2\lambda$ grows from $54$ to $227$; so $I_\lambda/\log^2\lambda$ decreases slowly towards $2/\pi^3=0.0645$, in agreement with Corollary~\ref{cor:main}(a). The second differences of $I_{F_k}$ in $k$ alternate in sign; the mean of the last eight is $0.0286$, while the main term gives $\frac4{\pi^3}\log^2\frac{1+\sqrt5}2=0.0299$.
+
+\begin{table}[ht]
+\caption{$I_\lambda(\alpha)$ for the golden ratio $\alpha$ and $\lambda=F_k$; $D=I_\lambda-\frac2{\pi^3}\log^2\lambda$.}\label{tab:golden}
+\begin{tabular}{rrrrrr}
+$k$ & $\lambda$ & $I_\lambda$ & $D$ & $D/\log\lambda$ & $I_\lambda/\log^2\lambda$\\\hline
+17 & 1597 & 5.1369 & 1.6277 & 0.2207 & 0.0944\\
+19 & 4181 & 6.1558 & 1.6711 & 0.2004 & 0.0885\\
+21 & 10946 & 7.2777 & 1.6979 & 0.1826 & 0.0841\\
+23 & 28657 & 8.5063 & 1.7120 & 0.1668 & 0.0808\\
+25 & 75025 & 9.8415 & 1.7132 & 0.1526 & 0.0781\\
+27 & 196418 & 11.2840 & 1.7023 & 0.1397 & 0.0760\\
+29 & 514229 & 12.8352 & 1.6805 & 0.1278 & 0.0742\\
+31 & 1346269 & 14.4956 & 1.6483 & 0.1168 & 0.0728\\
+33 & 3524578 & 16.2659 & 1.6066 & 0.1066 & 0.0716
+\end{tabular}
+\end{table}
+
+\emph{One large partial quotient} (Table~\ref{tab:bigquotient}). For $\alpha=[0;1,1,1,1,1,1,1,1,1,10^5,1,1,\dots]$ we have $q_9=55$ and $q_{10}=5500034$. On $[q_9,q_{10})$ the main term of Theorem~\ref{thm:main} is $T=\frac2{\pi^3}(\log^2\lambda-\log^2\frac\lambda{55})$, which grows only linearly in $\log\lambda$. The computed $I_\lambda$ follows $T$: the ratio $(I_\lambda-T)/\log\lambda$ decreases, not quite monotonically, from $0.35$ to $0.25$, while $\frac2{\pi^3}\log^2\lambda-I_\lambda$ grows to $4.7$, and at $\lambda=5.5\cdot10^6$ we have $I_\lambda/\log^2\lambda=0.045$.
+
+\begin{table}[ht]
+\caption{$I_\lambda(\alpha)$ for $\alpha=[0;1,\dots,1,10^5,1,\dots]$ with $q_9=55$, and the main term $T$ of Theorem~\ref{thm:main}.}\label{tab:bigquotient}
+\begin{tabular}{rrrrrr}
+$\lambda$ & $I_\lambda$ & $T$ & $I_\lambda-T$ & $(I_\lambda-T)/\log\lambda$ & $\frac2{\pi^3}\log^2\lambda$\\\hline
+55 & 2.4489 & 1.0358 & 1.4130 & 0.3526 & 1.0358\\
+550 & 4.0569 & 2.2262 & 1.8307 & 0.2901 & 2.5682\\
+5500 & 5.7565 & 3.4166 & 2.3400 & 0.2717 & 4.7845\\
+55000 & 7.4589 & 4.6069 & 2.8519 & 0.2613 & 7.6848\\
+550000 & 9.1568 & 5.7973 & 3.3595 & 0.2542 & 11.2691\\
+5500000 & 10.8062 & 6.9877 & 3.8185 & 0.2460 & 15.5374
+\end{tabular}
+\end{table}
+
+\emph{Inhomogeneous sums.} For the golden ratio, $N\in\{10^4,10^5,10^6\}$ and $\theta\in\{0,0.1,0.25,0.5,2^{-1/2},0.9\}$, the differences $\|f_{\alpha,\theta,N}\|_1-\frac2{\pi^3}\log^2N$ lie between $1.82$ and $1.95$, and for each $N$ they vary by less than $0.05$ with $\theta$, as Theorem~\ref{thm:shifted} suggests.
+
+\emph{Two scales} (Table~\ref{tab:twoscales}). Let $\alpha_a=[0;1,1,1,1,1,a,1,1,\dots]$, so that $q_5=8$ and $q_6=8a+5$, and let $g$ be the golden ratio. For $\lambda\ge q_6$ the main terms of Theorem~\ref{thm:main} for $\alpha_a$ and $g$ differ by less than $0.01$ at the values of $\lambda$ below, so the difference $\Delta=I_\lambda(g)-I_\lambda(\alpha_a)$ lies within the error term of Theorem~\ref{thm:main}, which contains $\log\lambda\log(a+2)$. We compare $\Delta$ with the difference $\Delta_{\rm Q}$ of the main terms of Question~\ref{q:general} below, in which the term $\frac2{\pi^3}\log^2\frac{q_6}{q_5}$ dominates.
+
+\begin{table}[ht]
+\caption{Two scales: $\Delta=I_\lambda(g)-I_\lambda(\alpha_a)$ and the difference $\Delta_{\rm Q}$ predicted by the formula of Question~\ref{q:general}.}\label{tab:twoscales}
+\begin{tabular}{rrrrr}
+$a$ & $\lambda$ & $I_\lambda(\alpha_a)$ & $\Delta$ & $\Delta_{\rm Q}$\\\hline
+30 & 262143 & 11.7831 & 0.1725 & 0.6573\\
+30 & 1048575 & 14.2155 & 0.1164 & 0.6590\\
+30 & 4194303 & 16.6745 & 0.2395 & 0.6574\\
+300 & 262143 & 10.9941 & 0.9615 & 1.9308\\
+300 & 1048575 & 13.4530 & 0.8789 & 1.9315\\
+300 & 4194303 & 16.0565 & 0.8575 & 1.9321\\
+3000 & 262143 & 9.3600 & 2.5956 & 3.8947\\
+3000 & 1048575 & 11.9352 & 2.3967 & 3.8946\\
+3000 & 4194303 & 14.5923 & 2.3218 & 3.8944
+\end{tabular}
+\end{table}
+
+The measured $\Delta$ is between $18\%$ and $67\%$ of $\Delta_{\rm Q}$, the ratio increasing with $a$. A correction of order $\log a$, which the $o(\log^2\lambda)$ error in Question~\ref{q:general} allows, would account for this, so these runs neither confirm nor refute the formula.
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}\label{q:error}
+Is $I_\lambda(\alpha)=\frac2{\pi^3}\log^2\lambda+O(\log\lambda)$ for every $\alpha$ with bounded partial quotients?
+\end{question}
+
+Corollary~\ref{cor:main}(a) gives the error $O(\log\lambda\log\log\lambda)$; the factor $\log\log\lambda$ comes from the radii $\rho_k$ of the windows in Proposition~\ref{prop:peaks}, which are smaller than $1/|k|$ by a factor of order $\log^2q$. For the golden ratio, the data of Table~\ref{tab:golden} are consistent with a bounded error.
+
+\begin{question}\label{q:general}
+Is it true that for every irrational $\alpha$, with $q_n\le\lambda<q_{n+1}$,
+\[
+I_\lambda(\alpha)=\frac2{\pi^3}\Bigl(\log^2\lambda-\log^2\frac\lambda{q_n}-\sum_{m<n}\log^2\frac{q_{m+1}}{q_m}\Bigr)+o(\log^2\lambda)\,?
+\]
+\end{question}
+
+Here is a heuristic. In the setting of Proposition~\ref{prop:peaks} with $p/q=p_n/q_n$, the points $x_k$ with $q_m\le|k|<q_{m+1}$, $m<n$, lie in combs $x_k,x_{k+q_m},x_{k+2q_m},\dots$ of spacing about $\|q_m\alpha\|\approx1/q_{m+1}$. A peak in such a comb should dominate only on a window of radius about $1/q_{m+1}$ instead of $1/|k|$, and so contribute about $\frac4{\pi^2}|w_k|\log\frac{q_{m+1}}{|k|}$ less; summing over $q_m\le|k|<q_{m+1}$ gives $\frac2{\pi^3}\log^2\frac{q_{m+1}}{q_m}$. The extra sum is $o(\log^2\lambda)$ if $\mu(\alpha)=2$, in agreement with Corollary~\ref{cor:main}(b), and it is always within the error term of Theorem~\ref{thm:main}. A positive answer would determine $\omega(\alpha)$ and $\Omega(\alpha)$ for every $\alpha$. The numerical evidence of Table~\ref{tab:twoscales} is inconclusive.
+
+\begin{question}\label{q:converse}
+Let $W$ be a polygon without parallel sides, and suppose that some side of $W$ has an irrational slope $\alpha$ with $\mu(\alpha)>2$. Does $\lim_{\lambda\to\infty}L_\lambda(W)/\log^2\lambda$ fail to exist?
+\end{question}
+
+For the triangle $W_\alpha$ the answer is yes (Corollary~\ref{cor:triangle}), and Remark~\ref{rem:converse} covers the case of a single such side whose large partial quotients are isolated. In general one would need a version of item 4) of \cite{NP} for the sums $f_{\alpha,\theta,N}$, uniform in $\theta$, and control of several slopes of exponent greater than $2$.
+
+\begin{question}\label{q:parallel}
+Does $\lim_{\lambda\to\infty}L_\lambda(W)/\log^2\lambda$ exist for polygons with parallel sides of irrational slope, for instance for a parallelogram two of whose sides have slope $\frac{1+\sqrt5}2$?
+\end{question}
+
+For parallel sides of the same slope $\alpha$ the boundary sums $B_\Gamma$ in Corollary~\ref{cor:star-all} have the same shear $t+\alpha s$ and differ by the phases $e(\lambda\nu_\Gamma s)$, so Lemma~\ref{lem:nointeraction} does not separate them. Nazarov and Podkorytov treat groups of parallel sides in \cite[\S6, Proposition~2, lines 1503--1535]{NP}, where the contribution of each group is described in terms of quantities satisfying analogues of items 1)--5); the asymptotics of these quantities is not known to us.
+
+Finally, the ``irrational part'' of the two-dimensional formula of Kolomoitsev and Liflyand \cite[\S1]{KLi21} for the simplex $\{x_1,x_2\ge0,\ x_1/n_1+x_2/n_2\le1\}$ is, in our normalization and up to the factor $4\pi^2$, the norm of $f_{\alpha,\theta,N}$ with $\alpha=-n_2/n_1$, $\theta=n_2$ and $N=\lfloor n_1\rfloor$. Theorem~\ref{thm:shifted} evaluates it when $n_2/n_1$ is a fixed irrational number; for anisotropic dilations, in which $n_2/n_1$ varies, its error term depends on the continued fraction of $n_2/n_1$, and we have not pursued this.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{KLi21}
+
+\bibitem[Bo]{Bo}
+G.~Boole, \emph{On the comparison of transcendents, with certain applications to the theory of definite integrals}, Philos. Trans. R. Soc. Lond. \textbf{147} (1857), 745--803, \href{https://doi.org/10.1098/rstl.1857.0037}{doi:10.1098/rstl.1857.0037}.
+
+\bibitem[Kh]{Kh}
+A.~Ya.~Khinchin, \emph{Continued fractions}, University of Chicago Press, Chicago, 1964.
+
+\bibitem[KL18]{KL18}
+Yu.~Kolomoitsev and T.~Lomako, \emph{On the growth of Lebesgue constants for convex polyhedra}, Trans. Amer. Math. Soc. \textbf{370} (2018), no.~10, 6909--6932, \href{https://doi.org/10.1090/tran/7225}{doi:10.1090/tran/7225}; arXiv:1801.00608.
+
+\bibitem[KLi21]{KLi21}
+Yu.~Kolomoitsev and E.~Liflyand, \emph{Asymptotics of the Lebesgue constants for a $d$-dimensional simplex}, Proc. Amer. Math. Soc. \textbf{149} (2021), no.~7, 2911--2926, \href{https://doi.org/10.1090/proc/15438}{doi:10.1090/proc/15438}; arXiv:2004.12236. Remark numbers are those of the arXiv version.
+
+\bibitem[NP]{NP}
+F.~L.~Nazarov and A.~N.~Podkorytov, \emph{On the behavior of Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian); English transl. in St. Petersburg Math. J. \textbf{7} (1996), no.~4, 663--680. Quoted from the English AMS-\TeX{} file \texttt{kkr.tex} posted on the first author's web page, Michigan State University; archived copy of 22 March 2023: \url{https://web.archive.org/web/20230322041041/https://users.math.msu.edu/users/fedja/Published/kkr.tex}.
+
+\bibitem[Po]{Po}
+A.~N.~Podkorytov, \emph{On asymptotics of the Dirichlet kernel of Fourier sums with respect to a polygon}, Zap. Nauchn. Sem. Leningrad. Otdel. Mat. Inst. Steklov. (LOMI) \textbf{149} (1986), 142--149 (Russian); English transl.: \emph{Asymptotic behavior of the Dirichlet kernel of Fourier sums with respect to a polygon}, J. Soviet Math. \textbf{42} (1988), no.~2, 1640--1646, \href{https://doi.org/10.1007/BF01665052}{doi:10.1007/BF01665052}.
+
+\bibitem[Sk]{Sk}
+M.~A.~Skopina, \emph{Lebesgue constants of multiple de la Vall\'ee-Poussin sums over polyhedra}, Zap. Nauchn. Sem. Leningrad. Otdel. Mat. Inst. Steklov. (LOMI) \textbf{125} (1983), 154--165 (Russian); English transl. in J. Soviet Math. \textbf{26} (1984), no.~6, 2404--2411, \href{https://doi.org/10.1007/BF01680022}{doi:10.1007/BF01680022}.
+
+\end{thebibliography}
+
 \end{document}

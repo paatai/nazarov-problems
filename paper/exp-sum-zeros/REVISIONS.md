@@ -225,3 +225,9 @@ with a refinement of' → 'the value $0.0508$ that his proof gives with the refi
 No other change. Improvement factors over the previous constants: 0.26/0.0508 ≈ 5.1, 0.3358/0.0508 ≈ 6.6. Three pdflatex passes: no warnings, no
 over/underfull boxes, no '??'; auxiliary files removed; metadata unchanged (Author 'Curated by Paata Ivanisvili', Creator/Producer empty).
 
+## Round 3 (21:50 PT; optional note of audit 2's round-2 confirmation)
+Both auditors passed round 2 (md5 2b9e69e5…). Audit 2 noted (optional) that l. 114 used b_k and ρ₀ without defining them. Applied: 'improves the
+coefficient bound of [Ha, Lemma 1] that Hayman uses on p. 129 of [Ha] to $|b_k|\le(\sqrt{n/2})^k\rho_0^k$ for $k>1$' → 'sharpens the coefficient bound
+of [Ha, Lemma 1] that Hayman uses on p. 129 of [Ha] by the factor $2^{-k/2}$ in the $k$-th coefficient ($k\ge2$)'. Nothing else changed.
+main.tex md5 a7c76bdf591eba4a3a9462ac78e475ba (778 lines), main.pdf md5 b6c307ecd5df2ee9f61fec7c58a9cfa8 (15 pp.); clean 3-pass build; metadata unchanged.
+
