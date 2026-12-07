@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), turan-small-sets (22), two-point-bellman (12), zygmund-union (16).
 
 ## Papers in progress
+- schwartz-interpolation (N163): writer running (bc-550f39b6…).
 - sparse-matrix-weights (N031): writer running (bc-0297e603…).
 - dilation-transport (N105): paper written (15 pp.; 03:08 PT); paper audits 1, 2 running (bc-d82308bc…, bc-6c71997b…); 11 beyond-the-list items split for blind checks.
 
@@ -85,7 +86,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   conjecture. Hostile 2 (Lemmas A, B, 5.1, Thm 5.2): all VALID; hostile 1 (architecture + literature): main theorem VALID WITH FIXES
   (five minor citation/wording fixes, applied as post-audit fixes), CR counterexample correctly avoided, novelty: new as far as we can tell.
   Blind level 1: INCONCLUSIVE; blind level 2: VALID (all statements reconstructed) ⇒ **N163 SOLVED (answer YES)** (03:10 PT; proves the
-  Cassese–Ramos KNS-frame conjecture; non-constructive). Paper writer: launching.
+  Cassese–Ramos KNS-frame conjecture; non-constructive). Paper writer running (bc-550f39b6…).
 - haar-lp-two-weight (P011-Q1 / N004, two-weight L^p (p ≠ 2) bounds for the Haar multiplier family vs the copied list): constructor A (01:53 PT;
   unaudited): not settled; Theorem B (the two copied lists coincide, necessary), Theorem A (uniform norm ≈ square functions + T₀), Theorem C
   (p > 2: characterization with quadratic A_p and the Lai–Treil adjoint testing (LT_p)); reduction to missing lemmas M1 ((b_p) ⇒ quadratic A_p)
