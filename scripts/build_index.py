@@ -87,6 +87,10 @@ def paper_title(target):
     t = re.sub(r"\^\{([^{}]*)\}", r"^\1", t).replace("$", "")
     t = re.sub(r"\\texorpdfstring\{[^{}]*\}\{([^{}]*)\}", r"\1", t)
     t = re.sub(r"\\emph\{([^{}]*)\}|\\textit\{([^{}]*)\}", lambda k: k.group(1) or k.group(2), t)
+    for acc, table in (('"', {"o": "ö", "a": "ä", "u": "ü", "O": "Ö", "A": "Ä", "U": "Ü"}),
+                       ("'", {"e": "é", "a": "á", "o": "ó", "E": "É"}), ("`", {"e": "è", "a": "à"})):
+        for ch, rep in table.items():
+            t = t.replace("\\" + acc + "{" + ch + "}", rep).replace("\\" + acc + ch, rep)
     t = t.replace("~", " ").replace("--", "–")
     return " ".join(t.split())
 
