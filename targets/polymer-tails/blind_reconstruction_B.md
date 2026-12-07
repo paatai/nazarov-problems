@@ -1,4 +1,6 @@
-STATUS (2026-12-07 17:45 UTC): DRAFT 1 — full proofs of B1 and B2 written (§§2–6); numerical sanity checks pending (§7).
+STATUS (2026-12-07 17:35 UTC): FINAL (level 1) — B1 VALID, B2 VALID: own complete proofs (§§2–5), exponent bookkeeping
+(§6), numerical sanity checks (§7, evidence only), audit checklist (§8). Comparison with the written proof not done
+(blindness rule).
 
 # Blind reconstruction B (level 1) — target polymer-tails, claims B1 and B2
 
@@ -28,12 +30,14 @@ N_c := #{j ≥ s₀ : γ_j = γ'_j} (collision count) and N_c^{(N)} := #{s₀ �
 Tools used (all standard; hypotheses checked where used):
 - **(T1) Talagrand's convex-distance inequality** [M. Talagrand, Publ. Math. IHÉS 81 (1995), Thm 4.1.1]: for a product
   probability measure P on Ω = ∏_{i∈I} Ω_i (I finite) and A ⊂ Ω measurable, ∫ exp(d_T(x,A)²/4) dP(x) ≤ 1/P(A), where
-  d_T(x,A) = inf{|s|₂ : s ∈ conv U_A(x)}, U_A(x) = {s ∈ {0,1}^I : ∃ y ∈ A with s_i ≥ 1{x_i ≠ y_i} ∀i}.
+  d_T(x,A) = inf{|ζ|₂ : ζ ∈ conv U_A(x)}, U_A(x) = {ζ ∈ {0,1}^I : ∃ y ∈ A with ζ_i ≥ 1{x_i ≠ y_i} ∀i}.
 - **(T2) Paley–Zygmund:** for Y ≥ 0 with ⟨Y⟩ = 1, Q(Y ≥ 1/2) ≥ 1/(4⟨Y²⟩).
 - **(T3) Hoeffding's lemma / inequality:** if X ∈ [α, α+ℓ] a.s., ln⟨e^{τ(X−⟨X⟩)}⟩ ≤ τ²ℓ²/8; for independent X_s ∈ [0, ℓ_s],
   P(Σ X_s ≤ ⟨Σ X_s⟩ − x) ≤ exp(−2x²/Σ ℓ_s²). Doob's maximal inequality for the non-negative submartingale e^{τM_n}.
-- **(T4) Local bound:** sup_z q_t^z ≤ C_d t^{−d/2}, t ≥ 1 (local CLT; e.g. Lawler–Limic, *Random Walk: A Modern
-  Introduction*, CUP 2010, Thm 2.1.1 / Prop. 2.4.4).
+- **(T4) Local bound:** sup_z q_t^z ≤ C_d t^{−d/2}, t ≥ 1 (a consequence of the local CLT; self-contained proof: write the
+  walk as "choose a coordinate I_s uniformly, then a fair sign"; given (I_s), the coordinates are independent 1-d simple
+  walks with n_i = #{s ≤ t : I_s = i} steps, and sup_k binom(n,k)2^{−n} ≤ 2/√(πn) for n ≥ 1; by Hoeffding
+  P(n_i < t/(2d)) ≤ e^{−t/(2d²)}; hence sup_z q_t^z ≤ (8d/(πt))^{d/2} + d e^{−t/(2d²)} ≤ C_d t^{−d/2}).
 - **(T5) Replica formula:** for any deterministic probability measure ρ on paths from time s₀,
   ⟨(Z_ρ^N)²⟩ = E_{ρ⊗ρ}[(1+λ)^{N_c^{(N)}}] and ⟨(Z_ρ^N)² · μ^{⊗2}[N_c^{(N)}]⟩ = E_{ρ⊗ρ}[N_c^{(N)}(1+λ)^{N_c^{(N)}}], where μ is the
   polymer (Gibbs) measure of Z_ρ^N. (Proof: expand the square; each path visits one site per time; independence of
@@ -52,13 +56,18 @@ Then for every s > K: Q(F(ξ) ≤ −s) ≤ p₀^{−1} exp(−(s − K)²/(4(b�
 
 *Proof.* Ω = [a,b]^I, A := {x ∈ Ω : F(x) ≤ −s}. (i) conv A ⊂ {y ∈ [a,b]^I : F(y) ≤ −s} since F is convex. (ii) For x ∈ 𝒢
 and y ∈ conv A: −s ≥ F(y) ≥ F(x) + ∇F(x)·(y − x) ≥ −K − L|y − x|₂, hence |y − x|₂ ≥ (s − K)/L. (iii) For x ∈ Ω,
-dist₂(x, conv A) ≤ (b−a) d_T(x, A): if s = Σ_k θ_k s^k ∈ conv U_A(x) with s^k ≥ 1{x ≠ y^k} componentwise, y^k ∈ A, put
-ȳ = Σ_k θ_k y^k ∈ conv A; then |ȳ_i − x_i| ≤ Σ_k θ_k |y^k_i − x_i| ≤ (b−a) Σ_k θ_k 1{y^k_i ≠ x_i} ≤ (b−a) s_i, so
-|ȳ − x|₂ ≤ (b−a)|s|₂; take the infimum over s. (iv) By (ii)–(iii), d_T(x, A) ≥ t := (s−K)/((b−a)L) on 𝒢, and (T1) gives
+dist₂(x, conv A) ≤ (b−a) d_T(x, A): if ζ = Σ_k ω_k ζ^k ∈ conv U_A(x) (ω_k ≥ 0, Σω_k = 1) with ζ^k ≥ 1{x ≠ y^k}
+componentwise, y^k ∈ A, put ȳ = Σ_k ω_k y^k ∈ conv A; then |ȳ_i − x_i| ≤ Σ_k ω_k |y^k_i − x_i| ≤ (b−a) Σ_k ω_k 1{y^k_i ≠ x_i}
+≤ (b−a) ζ_i, so |ȳ − x|₂ ≤ (b−a)|ζ|₂; take the infimum over ζ. (iv) By (ii)–(iii), d_T(x, A) ≥ t := (s−K)/((b−a)L) on 𝒢, and (T1) gives
 Q(A) p₀ e^{t²/4} ≤ Q(A) ∫ e^{d_T(·,A)²/4} dQ ≤ 1. ∎
 
 (The gradient is evaluated at the *good* point x ∈ 𝒢, not at the bad point; this is why the bad set, a convex sublevel set,
-is taken as A. Measurability of d_T is standard here since A is closed; alternatively use the outer integral.)
+is taken as A.) *Measurability-free formulation:* steps (i)–(iii) are the proof of the standard corollary of (T1) for convex
+Lipschitz functions [Talagrand 1995, §6; Ledoux, *The Concentration of Measure Phenomenon*, AMS 2001, §4.2]: if h is convex
+and 1-Lipschitz on ℝ^I and the coordinates are independent with values in [0,1], then P(h ≤ m)P(h ≥ m + t) ≤ e^{−t²/4}.
+Apply it to h(x) := dist₂(x, 𝒦)/(b−a) with the closed convex set 𝒦 := {y ∈ [a,b]^I : F(y) ≤ −s} (in the rescaled
+coordinates (x−a)/(b−a)), m = 0: {h ≤ 0} = {F(ξ) ≤ −s} and, by (ii), 𝒢 ⊂ {h ≥ (s−K)/((b−a)L)}; all sets involved are
+Borel since h is continuous.
 
 **Lemma 2 (good set from two moments).** Let ρ be a deterministic probability measure on paths from time s₀, N ≥ s₀,
 F := ln Z_ρ^N as a function of (ξ(y,j))_{s₀ ≤ j ≤ N} (finitely many sites are involved). Suppose
@@ -92,13 +101,13 @@ and E[N_c(1+λ)^{N_c}] ≤ (1+λ)Σ_k kλ^{k−1}ϑ^{k−1}E N_c. Average over �
 
 **Lemma 4 (return sum for pairs of drifted walks).** For ε ∈ [−η, η]^d, η < 1, let μ_ε(±e_i) := (1 ± ε_i)/(2d)
 (a probability on the 2d unit vectors). Let e_j ~ μ_{ε(j)}, e'_j ~ μ_{ε'(j)}, all independent, with arbitrary sequences
-ε(j), ε'(j) ∈ [−η,η]^d. Then for all k ≥ 1, P(Σ_{j≤k}(e_j − e'_j) = 0) ≤ (2π)^{−d}∫ψ_η^{2k}, and
+ε(j), ε'(j) ∈ [−η,η]^d. Then for all k ≥ 1, P(Σ_{j≤k}(e_j − e'_j) = 0) ≤ (2π)^{−d}∫ψ_η^{2k} (ψ_η defined in the proof), and
   Σ_{k≥1} P(Σ_{j≤k}(e_j − e'_j) = 0) ≤ ϑ_η := (α_d + η²)/(1 − η²).
 
 *Proof.* The characteristic function of μ_ε is φ_ε(θ) = (1/d)Σ_i(cos θ_i + iε_i sin θ_i), so
-|φ_ε|² = φ₀² + ((1/d)Σ ε_i sin θ_i)² ≤ φ₀² + η² s², with φ₀ = (1/d)Σcos θ_i and s = (1/d)Σ|sin θ_i|. The point
-(c̄, s) with c̄ = (1/d)Σ|cos θ_i| ≥ |φ₀| is an average of unit vectors of ℝ², so s² ≤ 1 − c̄² ≤ 1 − φ₀². Hence
-ψ_η² := φ₀² + η²s² ≤ 1 − (1−η²)(1 − φ₀²). By (T6) and independence,
+|φ_ε|² = φ₀² + ((1/d)Σ ε_i sin θ_i)² ≤ φ₀² + η² s̄², with φ₀ = (1/d)Σcos θ_i and s̄ = (1/d)Σ|sin θ_i|. The point
+(c̄, s̄) with c̄ = (1/d)Σ|cos θ_i| ≥ |φ₀| is an average of unit vectors of ℝ², so s̄² ≤ 1 − c̄² ≤ 1 − φ₀². Hence
+ψ_η² := φ₀² + η²s̄² ≤ 1 − (1−η²)(1 − φ₀²) (< 1 a.e.). By (T6) and independence,
 P(Σ(e_j − e'_j) = 0) = (2π)^{−d}∫ ∏_j φ_{ε(j)} conj(φ_{ε'(j)}) ≤ (2π)^{−d}∫ ψ_η^{2k}. Summing the geometric series,
 Σ_k ≤ (2π)^{−d}∫ ψ_η²/(1−ψ_η²) ≤ (2π)^{−d}∫ [φ₀² + η²(1−φ₀²)]/[(1−η²)(1−φ₀²)] = (α_d + η²)/(1−η²), because
 (2π)^{−d}∫ φ₀²/(1−φ₀²) = Σ_{t≥1}(2π)^{−d}∫φ₀^{2t} = Σ_{t≥1} q_{2t}^0 = α_d (monotone convergence). ∎
@@ -234,3 +243,46 @@ All constants depend only on d, β, λ, α_d, a, b, c(β), i.e. on (d, β, law o
   u²/M₀ ≲ u^{1+d}. The matching lower bound (R−) is outside claims B1/B2 and was not examined here (B2's sentence
   "together with a matching lower bound … gives ≍" is a conditional remark).
 - Nothing in the argument is numerical; §7 only records sanity checks.
+
+## 7. Numerical sanity checks [numerical — evidence only]
+
+Code: `code_blindB/checks.py` (single-threaded numpy; outputs `code_blindB/checks_out.txt`, `checks_out_strong.txt`), d = 3.
+
+1. **Lemma 4** (return sum of drifted pairs, midpoint rule on the torus with n = 96 and 160 points per axis, linear
+   extrapolation in the mesh size). For η = 0 the extrapolated value is 0.51639, reproducing α₃ = π₃/(1−π₃) = 0.51639
+   (π₃ = 0.3405373). For constant drift pairs with η ∈ {0.1, 0.3, 0.5} (equal, opposite, one-sided drifts) all values lie
+   below the bound (α₃+η²)/(1−η²); e.g. η = 0.5, equal drifts (½,½,½): 0.622 ≤ 1.022. Equal drifts do *increase* the
+   return sum above α₃ (0.520, 0.551, 0.622 for η = 0.1, 0.3, 0.5), confirming that the drift must be small for q < 1.
+2. **Lemma 7** (exact convolution, 400-node Gauss–Legendre in a): m·max_z ∫P(Y^a = z)da/2 ∈ [0.34, 0.998] for
+   n ∈ {20, 100, 400} and several drift profiles, against the proven constant C₁ ≈ 10.03 (asymptotically the value is 1:
+   the a-mixture is uniform over an interval of length 2m on one parity class).
+3. **Collision proxy** S(r) := Σ_{t≤t_max}‖p_t‖₂² by Monte Carlo (10⁵ i.i.d. walkers; unbiased U-statistic: coinciding pairs
+   / binom(10⁵,2) at each time), start uniform on X_r:
+   - free walk after spreading (B1 construction), t_max = 4r²: r·S(r) = 0.466, 0.514, 0.550, 0.572 for r = 4, 8, 16, 32
+     (the untruncated tail adds ≈ 0.23/r), i.e. S ≍ r^{−1} = r^{2−d}, as in §4;
+   - decelerating random drift (B2 construction, θ = 7/12), t_max = 64r: with the proof's η = 0.4 the range r ≤ 32 is
+     pre-asymptotic (drift beats diffusion only for r ≫ (d/η)² ≈ 56; fitted slope −1.29, r²S still rising); with η = 1
+     (a legitimate walk; only Lemma 4's tilt condition needs small η) the local log-log slopes are
+     −1.63, −1.79, −1.89, −1.93 for r = 8→16→32→64→128 and r²S(r) = 2.30, 2.97, 3.44, 3.72, 3.91 saturates, i.e.
+     S ≍ r^{−2} = r^{1−d}, as in Lemma 8.
+   What the numerics do not show: anything about the constants C₃, the tail t > 64r (handled analytically in Lemma 8), or
+   about Talagrand's step; they only corroborate the two collision exponents 2 − d and 1 − d that drive the tail exponents.
+
+## 8. Checklist for the hostile audit (how each potential gap is handled)
+
+1. *Talagrand gives a bound with the gradient at the wrong point.* For a convex F the lower tail needs the gradient at
+   the good point; Lemma 1 takes the bad sublevel set as A (convex hull stays inside it) and the good set 𝒢 as the set of
+   far points. No global Lipschitz bound is needed.
+2. *Overlap on the good set.* Controlled through ⟨Z²R⟩ = E[N_c(1+λ)^{N_c}] (T5), not through ⟨R⟩, so no division by Z.
+3. *Tilted moments.* Lemma 3 uses only independent increments given the parameters; the binomial expansion handles
+   (1+λ)^{N_c} without any renewal-time technology; the needed return sum is ϑ_η < 1/λ (Lemma 4, explicit).
+4. *Change of measure with random likelihood ratio.* Restriction to a path event E_a of probability > 1/2 on which the
+   likelihood ratio is bounded *for all times simultaneously* (Doob); the restricted mixture ρ̃ is dominated by 2ρ̄, so
+   the loss of the Markov property is harmless.
+5. *Mixture over drift directions.* Averaging the comparison inequality over a (each a separately) avoids the likelihood
+   ratio of the mixture; the mixture is essential for the spread Γ(t)^d of the time-t marginal (a single deterministic
+   drift would merely translate the initial cloud X_r, so ‖p_t‖₂² ≍ r^{−d} until diffusion takes over at t ≍ r², giving
+   back the r^{2−d} of §4).
+6. *Uniformity in N and passage to Φ.* All bounds are uniform in N; Fatou passes to Z = lim Z^N.
+7. *Parity.* X_r has a fixed parity; collisions are compared at equal times, so no parity issue arises; |X_r| ≥ (r/(2d))^d.
+8. *Exponent window.* θ ∈ (1/2, 1 − 1/d) exists iff d ≥ 3; θ = 3/4 − 1/(2d) is used, all constants explicit.

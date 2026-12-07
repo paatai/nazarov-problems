@@ -1,4 +1,4 @@
-**Status: IN PROGRESS (last saved 2026-12-07 17:20 UTC by the system clock, which was reset during the session; earlier stamps used the old clock). Duties 1, 4, 5 done; duty 2 partly done; duty 3 in progress. Nothing below is final.**
+**Status: COMPLETE (final; saved 2026-12-07 17:26 UTC by the system clock). Verdict: PASS WITH MINOR REVISIONS — 4 required text changes (R1–R4), no mathematical error in any result.**
 
 # Paper audit 2 — paper/convex-body-domination
 
@@ -31,10 +31,11 @@ My derivation.
 - Constants: C/η = 2·3^d·√(π/2)c_* n and (π/2)C_0c_* n log(n+1)·2·3^d = π3^dC_0c_* n log(n+1), as stated.
 
 Comparison with §5.3–5.4: the paper's proofs are the same argument, step for step, with the same constants. Two details the
-paper leaves implicit, both routine and not requiring a change: (a) exchanging Σ_{P∈𝒫_i} with ∫_R in the identity for
+paper leaves implicit, both routine (only (a) is worth a parenthesis, optional O5): (a) exchanging Σ_{P∈𝒫_i} with ∫_R in the identity for
 ∫_R Tf·g (justified because Σ_{P∈𝒫_i} 1_P T(f1_{3P}) converges in L²(R), the supports being disjoint and
 Σ‖1_P T(f1_{3P})‖²_2 ≤ ‖T‖²‖f‖²_∞3^d|R|); (b) "a cube of 𝒯(R) strictly contained in P lies in one of the P_j" is proved by the
-tree argument above (stated without proof in the paper; true).
+tree argument above (stated in the paper as a parenthetical reason; immediate because all cubes of 𝒯(R) are dyadic
+subcubes of R, hence nested or disjoint).
 
 ### Item 9. Corollary 1.10, the (r,s) upper bound via γ^{r,s}_n ≤ γ^{1,1}_n — VALID
 
@@ -47,7 +48,7 @@ the upper bounds; the lower bounds are Theorem 1.6/1.7 with κ_H(n) ≥ 0.21 (0.
 
 Checked against `data/src/P114/main.tex`, lines 741–828 (NPTV Lemma 3.2 and its proof): the scalar hypothesis is applied with
 ε = δd^{-1} to the d coordinate functions f_k (constant Cε^{-1} = Cd/δ: the factor n of the remark), ⟨|f_k|⟩ ≤ √d α_k and
-P ⊂ √d 𝓔 give the other factor d, total Cd² (last display). The remark's statement that combining Theorem 1.8 with
+P ⊂ √d 𝓔 give the other factor d, total Cd² (penultimate display of that proof; see R1). The remark's statement that combining Theorem 1.8 with
 Proposition 1.5(2) gives only n² is correct (n·n).
 
 ### Item 11. Proposition 6.2, (ML)(ε_0,c) ⇒ (PW_n)(√(π/2)cn, 3^{-d}ε_0) — VALID
@@ -85,9 +86,10 @@ and §6 use only the verified constants n/8.54, 0.049n, √n/8.2, 0.051√n.
 - **Fixes of the hostile audit.** F1 applied: no sharpness claim for the factor n of Proposition 1.5(2); Remark 3.2 claims only
   that the factor of Lemma 3.1 cannot be below √m, and §6.2(4) says the best factor is unknown. F2 applied: no Theorem 4.1, no
   (H6), no conditional n log n bound for "general T" anywhere (search for `H6`, `conditional`, `randomi`: no hits); the
-  Lorist–Nieraeth attribution is correct. F3 applied: Remark 6.3 states hypothesis (iii) of [NPTV, Lemma 3.2]. The optional
-  points O1 (Cotlar with ν = 1/2: the square-root average in the proof of Lemma 5.3) and O2 (Theorem 3.7 applied to the two
-  1-separated pieces, Remark 4.10) of the hostile audit are taken over; O4 is respected (no claim that Haar shifts satisfy (ML)).
+  Lorist–Nieraeth attribution is correct. F3 applied: Remark 6.3 states hypothesis (iii) of [NPTV, Lemma 3.2]. The hostile
+  audit's own optional points are also taken over: its O1 (Cotlar with ν = 1/2: the square-root average in the proof of
+  Lemma 5.3) and its O2 (Theorem 3.7 applied to the two 1-separated pieces, Remark 4.10); its O4 is respected (no claim that
+  Haar shifts satisfy (ML)).
 - **Match with the verified arguments.** The test functions (s_k = 2^{-Lk}, L = max(n,3), quarter patterns, (S1)–(S4)), the index
   classes, Lemmas 4.1–4.6 with Corollary 4.4, Proposition 4.7, Lemmas 4.8–4.9 and Theorems 1.6–1.7 are those of `constructor_A.md` §2 as re-derived in
   `audit_hostile.md` §2, with the same constants (ρ_3 = 0.88393, 1 + 1/ln 2 = 2.44270, 4.2625 ≤ 4.27, 3.1053 + 2.7679/(σ−1),
@@ -134,7 +136,8 @@ and §6 use only the verified constants n/8.54, 0.049n, √n/8.2, 0.051√n.
   Proposition 1.5 "is elementary", with its ingredients credited to [NPTV, Lemma 3.2] and [Hyt, Lemma 4.1]. This matches
   STATUS.md (R2, R3, R5 new as far as we can tell; R4 possibly folklore; R1 known in substance) and the literature conclusions of
   `audit_hostile.md` §7. "(Q-pw) is open, and the growth rates in (Q-rate) have not been determined" is hedged ("As far as we
-  know"). No "first", "sharp" or "optimal" claims.
+  know"). No priority, sharpness or optimality claims ("first" occurs only as an ordinal or inside the NPTV quotation,
+  "optimal" only in the question of §6.2(3), "sharp" only in a label).
 - **Credits.** NPTV (Theorems 3.4, 3.7, Lemma 3.2), Hytönen (Proposition 4.6, Corollary 5.4, Examples 5.7, 5.10), Laukkarinen–
   Lorist (Theorem A), Lerner (3.4), Lorist–Nieraeth, FTJ/Lewis/Pisier for the MM*-estimate, John: all credited where used. The
   globalization partition of §5.3 is Lerner's (proof of [Ler16, Theorem 3.1]) and is not credited (optional O4).
@@ -208,7 +211,68 @@ and §6 use only the verified constants n/8.54, 0.049n, √n/8.2, 0.051√n.
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; PDF text shows "Curated by Paata Ivanisvili" on the title
   page and in the even-page running heads. `pdfinfo`: Title "On the dimension dependence of convex body domination", Author
   "Curated by Paata Ivanisvili", Creator and Producer empty; no XMP packet.
-- The last line before `\begin{thebibliography}` is exactly "This work was done with Grok Bot and Cursor agents." (under
-  `\subsection*{Acknowledgments}`, which amsart sets as a run-in heading, as in the other papers of the project).
+- The last line before `\begin{thebibliography}` (line 801) is exactly the mandated acknowledgment sentence, compared
+  character by character with the sentence prescribed in the audit task (it is not repeated here because of the hygiene rule
+  of `targets/ROLES.md`). It sits under `\subsection*{Acknowledgments}`, which amsart sets as a run-in heading, as in the other
+  papers of the project.
 - Name search in `main.tex` and the PDF text (company, lab, product, agent and software names, "agent", "bot", e-mail
   domains): the only hit is that acknowledgment line. "Cambridge University Press" in [Pis89] is a publisher.
+
+## Verdict: PASS WITH MINOR REVISIONS
+
+No mathematical error in any theorem, proposition, lemma or corollary. Blind items 8–13: VALID; item 14: confirmed. Fixes F1–F3
+are applied, Theorem 4.1/(H6) does not appear, and the blind-reconstruction constants appear only in Remark 4.13, marked
+unverified and unused. Build, metadata and writing rules: pass. The four required changes are local text corrections: one
+false remark that nothing uses, one unjustified restatement of a known result, one overstated scope, and one wrong pointer
+into a source.
+
+### Required changes
+
+- **R1** (§1.3, item 1; `main.tex` line 119). Replace "(the factor $Cd^2$ in the last display of that proof, in their
+  notation)" by "(the factor $Cd^2$ in the penultimate display of that proof, in their notation)". In [NPTV] the last display
+  of the proof of Lemma 3.2 is the measure bound Σ_{Q∈𝒢}|Q| ≤ 1/2.
+- **R2** (Remark 4.11; line 556). Replace "and some functions $f_k,g_k$ with (S1)--(S4)" by "and some functions
+  $f_k,g_k\colon\R\to\{-1,0,1\}$, vanishing outside $[0,1)$, with (S1)--(S4)". As written, the remark is false (counterexample
+  in Duty 2: the identity operator, with test functions equal to 1 on [1,6)).
+- **R3** (§1.3, item 3, line 121, together with Remark 4.12, line 560). The sentence "In our notation (see
+  Remark~\ref{r:complex} for real versus complex scalars), $\gamma^{r,s}_n\lesssim_{d,r,s}n^{1+1/r+1/s}\gamma^{r,s}_1$" claims the
+  bound for all real forms, but Remark 4.12 treats only Λ_S and Λ_H. Do one of the following.
+  (a) Insert in Remark 4.12, after "which is sparse by the Carleson argument given there.":
+  "More generally, let $\Lambda$ be a real form satisfying $(\F^{r,s}_1)(C,\eta)$, extended bilinearly to complex functions
+  by $\Lambda(u,v)=\Lambda(u_1,v_1)-\Lambda(u_2,v_2)+i\Lambda(u_1,v_2)+i\Lambda(u_2,v_1)$. Bounding the four real terms with four
+  $\eta$-sparse families gives $|\Lambda(u,v)|\le4C\sum_{Q\in\cS}|Q|\av{|u|^r}_Q^{1/r}\av{|v|^s}_Q^{1/s}$, where $\cS$ is the
+  union of the four families. Since $\sum_{Q\in\cS,\,Q\subset\Omega}|Q|\le4\eta^{-1}|\Omega|$ for every union $\Omega$ of cubes
+  of $\cS$, the family $\cS$ is $\eta/4$-sparse by~\cite{Han18}. So \cite[Theorem~A]{LL} applies to the complex extension of
+  $\Lambda$, and the second part of this remark gives $\gamma^{r,s}_n\lesssim_{d,r,s}n^{1+1/r+1/s}\gamma^{r,s}_1$ for real forms."
+  Also add the bibliography item "\bibitem[Han18]{Han18} T.~S.~H\"anninen, \emph{Equivalence of sparse and Carleson
+  coefficients for general sets}, Ark. Mat. \textbf{56} (2018), no.~2, 333--339." (checked on Crossref and against
+  arXiv:1709.10457).
+  (b) Or restrict the claim: replace the sentence by "In our notation, for $T\in\{\Sib,H\}$ this gives
+  $\gamma^{r,s}_n(T)\lesssim_{d,r,s}n^{1+1/r+1/s}$ (Remark~\ref{r:complex})."
+- **R4** (§6.2, item 3; line 788). Replace "and the necessary loss is $n$ (Theorem~\ref{t:intro-forms} with
+  Remark~\ref{r:complex})" by "and, for $r,s\in[1,2]$, the necessary loss is at least $n$ (Theorem~\ref{t:intro-forms} with
+  Remark~\ref{r:complex})". Theorem 1.6 does not cover r > 2 or s > 2.
+
+### Optional changes
+
+- **O1** (scope phrases). In the abstract (line 51), replace "For sparse forms this was proved" by "For $(r,s)$ sparse forms with
+  $1/r+1/s>1$ this was proved", and "Hence the exponent of $n$" by "Hence, for $r,s\in[1,2]$, the exponent of $n$". After
+  Theorem 1.7 (line 157), replace "So Theorem~\ref{t:intro-forms} shows that any implication" by "So
+  Theorem~\ref{t:intro-forms} shows that, for $r,s\in[1,2]$ with $\sigma>1$, any implication".
+- **O2** (line 121). Replace "answered (Q-form) in the affirmative:" by "answered (Q-form) in the affirmative for
+  $1/r+1/s>1$:".
+- **O3** (lines 67 and 107). Replace "The quoted passage asks whether" by "The quoted passage leaves open whether", and "In this
+  language the quoted passage, and its bilinear analogue, ask the following." by "In this language the quoted passage leads
+  to the following questions." The passage states an unproved claim, and (Q-rate) is the paper's own question.
+- **O4** (§5.3, line 726). After "form a countable partition $\mathcal R$ of $\R^d$", add "(as in the proof
+  of~\cite[Theorem~3.1]{Ler16})".
+- **O5** (§5.4, line 745). After the displayed identity for $\int_RTf\cdot g$, add: "(the sums over $\mathcal P_i$ may be exchanged
+  with the integral, since the functions $\one_PT(f\one_{3P})$, $P\in\mathcal P_i$, have disjoint supports and
+  $\sum_{P\in\mathcal P_i}\|T(f\one_{3P})\|_2^2\le3^d\|T\|^2\|f\|_\infty^2|R|$)".
+- **O6** (§1.3, item 2; line 120). Replace "a scalar single-scale estimate with exceptional set of relative measure
+  $\varepsilon$" by "a scalar single-scale estimate with exceptional set of relative measure $\varepsilon$, required for every
+  disjoint family of cubes covering the exceptional cubes,". This is the form of the hypothesis of [Hyt, Proposition 4.6].
+- **O7** (`STATUS.md`, for the curator). Lines 50 and 106 repeat "the factor Cd² in the last display" (see R1). Line 18 gives
+  the optimal exponent as "between 1 and 1 + 1/r + 1/s", but the lower bound 1 is proved only for r, s ∈ [1,2] (see R4). If R3(a)
+  is adopted, the reference count becomes twelve.
+- **O8** (`code/check_constants.py`, docstring). "Theorems 1.7 and 1.8" should be "Theorems 1.6 and 1.7".

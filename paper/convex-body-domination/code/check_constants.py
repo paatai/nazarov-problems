@@ -4,7 +4,7 @@ Single-threaded, standard library only. Run: python3 check_constants.py
 
 Checks:
   * rho_3, the bounds 4.27, 3.11 + 2.77/(sigma-1) and 4.07 sqrt(n) of Proposition 4.7;
-  * the final constants of Theorems 1.7 and 1.8 (n/8.54, 0.049 n, sqrt(n)/8.2, 0.051 sqrt(n));
+  * the final constants of Theorems 1.6 and 1.7 (n/8.54, 0.049 n, sqrt(n)/8.2, 0.051 sqrt(n));
   * c_H = 4G/pi^2 and the boundary bound 1 + (zeta(2)+zeta(3))/(16 pi) < 1.06 of Lemma 4.9;
   * Lemma 4.9 itself for small N, computing <H W, V> exactly from closed-form interval integrals;
   * the Gaussian constant: c_m^{-1} <= sqrt(pi m / 2) (Lemma 2.4(2)).

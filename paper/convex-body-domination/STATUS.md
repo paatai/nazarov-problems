@@ -15,7 +15,7 @@
   - R5: Dini Calderón–Zygmund operators have γ^{1,1}_n ≲ n log(n+1). New as far as we can tell.
   - Consequence (Cor. 1.10): n ≲ γ^{1,1}_n(H) ≲ n log(n+1) and √n ≲ γ^pw_n(H) ≲ n.
   - **Open** (§6): (Q-pw) itself; the order of γ^pw_n(H) between √n and n; whether the logarithm in R5 is needed; the optimal
-    exponent in general scalar-to-convex-body implications for forms (between 1 and 1 + 1/r + 1/s); the best factor in R1.
+    exponent in general scalar-to-convex-body implications for forms (between 1 (lower bound proved for r, s ∈ [1,2]) and 1 + 1/r + 1/s); the best factor in R1.
   - The abstract, §1.4–1.5 and §6 all say this.
 - Paper: `main.tex` / `main.pdf`, **17 pp.**, titled "On the dimension dependence of convex body domination"
   (`main.tex` md5 9911f92f6b88ab04ee54203afcdc9e80, `main.pdf` md5 39a9db92ba5c6c4783e2c431ae9208ff).
@@ -47,7 +47,7 @@ audit re-derived. "BEYOND" means beyond the verified list: these items need a bl
 |---|---|---|
 | §1.1 | Verbatim quote of [NPTV, §1]; the notation change (their d, N are our n, d) | from the source |
 | Defs. 1.1–1.3, Question 1.4 | Convex body averages, sparse families, (PW_n)(C,η), (F^{r,s}_n)(C,η), γ^pw_n, γ^{r,s}_n = inf C/η; questions (Q-pw), (Q-form), (Q-rate) | definitions, as in `constructor_A.md` |
-| §1.3 | Known results: [NPTV, Thms. 3.4, 3.7, Lemma 3.2] (order n² from the factor Cd² in the last display of that proof); [Hyt, Prop. 4.6, Cor. 5.4] (cn^{3/2}, (1−nε)-sparse); [LL, Thm. A] (n^{1+1/r+1/s}, 1/(2·3^d)-sparse, complex scalars); [Ler16, (3.4)] via [Hyt, Ex. 5.7]; [Hyt, Ex. 5.10]; [LoN] | cited; statements checked in the sources (see References) |
+| §1.3 | Known results: [NPTV, Thms. 3.4, 3.7, Lemma 3.2] (order n² from the factor Cd² in the penultimate display of that proof); [Hyt, Prop. 4.6, Cor. 5.4] (cn^{3/2}, (1−nε)-sparse); [LL, Thm. A] (n^{1+1/r+1/s}, 1/(2·3^d)-sparse, complex scalars); [Ler16, (3.4)] via [Hyt, Ex. 5.7]; [Hyt, Ex. 5.10]; [LoN] | cited; statements checked in the sources (see References) |
 | Lemmas 2.1–2.4, Thm. 2.5, Lemmas 2.7–2.8 | Convex body averages (support function, inclusions, linear images, restriction to subcubes, sums); Σ\|Q\|a_Q ≤ η^{-1}∫m; sparse L² bound; ⟨\|F\|⟩ = c_m^{-1}M*(⟨⟨F⟩⟩) and c_m^{-1} ≤ √(πm/2); John; change of frame; duality M*(A^{-*}π_V L) ≤ (K·L) M(AK) | standard; the same steps appear in the verified proofs of R1, R4, R5 |
 | Thm. 2.6 | MM*-estimate M(AK)M*(AK) ≤ C_0 log(m+1), cited from [FTJ], [Lew], [Pis82], [Pis89, Chs. 2–3] | cited, as in the verified R5 |
 | Prop. 1.5(1) | Reformulation: (1.1) for f ⟺ scalar bounds for all θ·f with the same family | verified (R1) |
@@ -103,7 +103,7 @@ Eleven items.
 - Checked against the source TeX:
   - [NPTV17] (`data/src/P114/main.tex`, `data/pdf/P114_arxiv.txt`): the quotation; Theorem 3.4 (Dini CZOs); Definition 3.6
     and Theorem 3.7 (r-separated big Haar shifts, and the splitting of a complexity-r shift into r+1 separated ones);
-    Lemma 3.2 with hypotheses (i)–(iii) and the factor Cd² in the last display of its proof (applied with ε = δd^{-1});
+    Lemma 3.2 with hypotheses (i)–(iii) and the factor Cd² in the penultimate display of its proof (applied with ε = δd^{-1});
     Lemma 3.5, which quotes [Ler16, Lemma 3.2]; Definition 2.1 (classical sparseness, which implies sparseness in our sense).
   - [Hyt24] (arXiv:2301.00617 TeX and compiled .aux, kept in /tmp, not in the repository): Proposition 4.6, Corollary 5.4,
     Lemma 4.1, Example 5.7 (the class of Dini CZOs, and that [Ler16, (3.4)] is "formally slightly weaker") and Example 5.10
@@ -140,7 +140,8 @@ Eleven items.
 - c_m^{-1} ≤ √(πm/2) (Lemma 2.4(2)).
 
 ## Status
-**Paper audit 1: PASS WITH MINOR REVISIONS (R1, R2; O1–O8). Paper audit 2 running. Revisions after audit 2.**
+**Both paper audits PASS WITH MINOR REVISIONS; revised (round 1, see `REVISIONS.md`); re-reviews by both auditors running.**
+- Current files: `main.tex` md5 7399bcb54493054971371d3d35ab56a2, `main.pdf` md5 02aa9a1c64d0e201aea9bad835a2ab74 (17 pp.).
 
 ## Audits
 - 2026-12-07 08:53 PT: paper audit 1 (bc-6db8cf8c…) and paper audit 2 (bc-b1440265…) launched (time box ~3 h). Blind checks of the statements beyond
@@ -150,4 +151,10 @@ Eleven items.
   independent calculation confirms the pairing values for H and the S pattern; quote verbatim; citations match; clean build. Required R1 (Remark 4.11
   must also require f_k, g_k to vanish outside [0,1); counterexample in the report), R2 (the lower bound is proved only for r, s ∈ [1,2]: §6.2(3), line 157
   and the abstract must say so); optional O1–O8.
+- 2026-12-07 09:27 PT: paper audit 2 (bc-b1440265…, `AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS.** No mathematical error; items 8–13 VALID, item 14
+  confirmed (blind constants only in Remark 4.13, labelled unverified); F1–F3 applied, Theorem 4.1/(H6) absent; check script reproduces; own checks in
+  `code_audit2/` agree; clean build. Required R1 ("penultimate display"), R2 (Remark 4.11 hypothesis; identity operator counterexample), R3 (restated
+  Laukkarinen–Lorist bound only justified for S and H), R4 ("necessary loss n" only for r, s ∈ [1,2]); optional O1–O8.
+- 2026-12-07 09:27 PT: revision round 1 applied by the coordinator (all required changes; R3 by restricting to S and H; optional changes as listed in
+  `REVISIONS.md`). Re-reviews by both auditors launched.
 
