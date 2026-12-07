@@ -1,6 +1,6 @@
 # Paper audit 2 — paper/haar-lp-two-weight
 
-**Status: COMPLETE (started 13:43 UTC, finished 14:20 UTC). Verdict: PASS WITH MINOR REVISIONS (R1–R4 required, O1–O6 optional).**
+**Status: COMPLETE (finished 14:16 UTC). Verdict: PASS WITH MINOR REVISIONS (R1–R4 required, O1–O6 optional).**
 
 Auditor: paper auditor 2 (independent of paper auditor 1). Paper audited: `main.tex` / `main.pdf` as committed at the start of
 the audit (md5 recorded in §5).
@@ -83,7 +83,7 @@ The scope sentence ("nothing about sequences that are unbounded or not bounded a
 
 **Item 11, §1.4(a) and the reading of [NTV99] — VALID (one optional wording change).** Source: the published full text of
 [NTV99] (J. Amer. Math. Soc. 12 (1999), 909–928), obtained through the DOI landing text by a web search and read in a scratch file
-outside the repository (the publisher's PDF itself is behind a bot check, as `STATUS.md` reports). Checked:
+outside the repository (a direct download of the publisher's PDF is refused, as `STATUS.md` also reports). Checked:
 - p. 911 (introduction): "We will restrict ourselves to the L²-case exclusively. Our methods allow us to treat the L^p-case as
   well, but since the main result of our paper – Sawyer type theorem for Haar multipliers – fails in any L^p with p ≠ 2, we decided
   not to include the corresponding pieces." The paper's quotation is verbatim (the text extraction loses only the ≠ sign). The
@@ -291,6 +291,8 @@ Sources were downloaded to `/tmp/hlp_audit2/` only: arXiv TeX sources of [Tr], [
 
 ## 5. Build and writing rules
 
+- **Files audited.** These are unchanged from HEAD throughout the audit: `main.tex` md5 94153950ad0ffc69a6bacbca1f8d290d
+  (790 lines); `main.pdf` md5 9dd7f9abfee28b5d719eeb213a92062d.
 - **Build.** `main.tex` was copied to `/tmp/hlp_audit2/build/` and pdflatex (TeX Live) was run three times; all three exited
   with 0.
   - `main.log` contains no "Warning", no undefined references or citations, and no Overfull/Underfull boxes.
@@ -309,7 +311,8 @@ Sources were downloaded to `/tmp/hlp_audit2/` only: arXiv TeX sources of [Tr], [
   blank line and `\begin{thebibliography}` ✓. I do not repeat the sentence here because of the writing rule.
 - **Names.** I searched `main.tex` and the PDF text for company, lab, product and agent names and for e-mail domains,
   case-insensitively, with patterns for the usual technology-company, lab and product names plus "agent", "AI", "LLM", "@"
-  and ".com". The only hits are the required acknowledgment line. ✓
+  and ".com". The only real hits are on line 727, the required acknowledgment line. The other matches (lines 173, 765,
+  768) are "llm" inside "Bellman". ✓
 - **Repository hygiene for this audit.** Downloads went to `/tmp/hlp_audit2/` only. I wrote this file and nothing else in the
   repository, apart from the optional `code_audit2/` described in §2. I ran no git write commands.
 
@@ -331,7 +334,7 @@ Sources were downloaded to `/tmp/hlp_audit2/` only: arXiv TeX sources of [Tr], [
 - **Required changes.** One wording change in the abstract (the novelty rule) and one bibliographic title.
 
 ### Required changes
-- **R1.** Lemma 7.1, proof, main.tex line 547 (labels interchanged; this is hostile audit C's fix F1).
+- **R1.** Lemma 7.1, proof, main.tex line 546 (labels interchanged; this is hostile audit C's fix F1).
   - Replace `For $I\in\cD_n(J)$ we have $W_{I_\pm}=W_I(1\pm\frac12r^w_I)$ and $V_{I_\pm}-V_I=\pm\frac12\Delta_Iv$. Hence
     $P(I_\pm\,|\,I)=\frac12(1\pm\frac12r^w_I)$,`
   - by `For $I\in\cD_n(J)$ we have $W_{I_\pm}=W_I(1\mp\frac12r^w_I)$ and $V_{I_\pm}-V_I=\mp\frac12\Delta_Iv$. Hence
@@ -361,14 +364,14 @@ After R1–R4, recompile (three passes) and recommit the PDF with the same metad
   sentence refers to sequences $a$ that are unbounded or not bounded away from $0$`. Likewise in §10, question 2 (line 720):
   replace `for some $a$ that is not bounded above and below` by `for some $a$ that is unbounded or not bounded away from $0$`.
   This avoids the reading "neither bounded above nor bounded below".
-- **O3.** Remark 10.1: after "as in \cite{NTV99}" add `(with the truncations $T^{\cA}_\sigma$; [NTV99] uses the untruncated
-  operators, see Remark~\ref{r:trunc})`.
+- **O3.** Remark 10.1, line 701: after "as in \cite{NTV99}" add ` (there with untruncated operators; see
+  Remark~\ref{r:trunc})`. This makes explicit that (A1)_ℝ and (A2)_ℝ keep the truncations T^𝒜_σ.
 - **O4.** Remark 8.4, line 674: replace `proves a packing estimate for the stopping intervals from \eqref{e:MS}` by `proves a
   packing estimate for the stopping intervals from \eqref{B1} and \eqref{e:MS}`. This matches constructor C, Lemma 1.
 - **O5.** Remark 10.2: write the bounds of a as $0<m\le a_I\le M<\infty$ instead of $c$, $C$, and the conclusion as
   $\NN^a\le\frac{C(p)}{c(p)}\frac Mm\big((C^a_{A1})^{1/p}+(C^a_{A2})^{1/p'}\big)$ with $C(p)$, $c(p)$ as in
   Theorem~\ref{t:main}. At present the letters $C$, $c$ and $C(p)$ are reused with other meanings.
-- **O6.** §1.1, line 67: the parenthesis `(Section~10, ``Concluding remarks'', item~1), p.~35 of arXiv:math/9711209v1)` reads
+- **O6.** §1.1, line 66: the parenthesis `(Section~10, ``Concluding remarks'', item~1), p.~35 of arXiv:math/9711209v1)` reads
   as unbalanced. Suggested: `(Section~10, ``Concluding remarks'', first item, p.~35 of arXiv:math/9711209v1)`.
 
 ### Note on public claims

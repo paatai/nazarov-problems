@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - weak-boundedness (N036): writer running (bc-71bb275c…).
-- haar-lp-two-weight (N004): paper written (16 pp., 05:43 PT; 12 beyond-the-list items); paper audits 1, 2 running (bc-0911650e…, bc-bccce590…).
+- haar-lp-two-weight (N004): paper written (16 pp.); paper audit 1 PASS WITH MINOR REVISIONS (06:14 PT; R1, R2 citation typos; O1–O7); audit 2 running (bc-bccce590…).
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -110,7 +110,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Tenth wave (launched 05:36 PT 2026-12-07; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
 - convex-body-domination (P114-Q3 / N032, scalar sparse domination ⇒ convex body domination? pointwise version, n-dependence): running (bc-369cfb3a…).
 - dilation-lifting (P051-Q1 / N104, deriving the sharp dimensional dilation inequality from the dimension-free one): running (bc-7b5959a1…).
-- lattice-lebesgue (ATT / N223, Lebesgue constants ≳ lnⁿN for dilates of any bounded W containing a ball; n = 2 first): running (bc-03620745…).
+- lattice-lebesgue (ATT / N223, Lebesgue constants ≳ lnⁿN for dilates of any bounded W containing a ball; n = 2 first): constructor A
+  (06:14 PT; unaudited): conjecture open; (C) ⟺ lattice statement (Q*_n) (counterexample cube ∪ countable rational set if it fails), descent
+  n ⇒ n−1; n = 2 for a fat extreme (star-shaped w.r.t. a disc, Lipschitz domains, polygons, polynomial cusps); n ≥ 2 locally convex extreme;
+  protrusions on ≤ N^{1−ε} hyperplanes removable; smallest open case: square + four exponentially thin cusps. Hostile (bc-c711b807…), blind A
+  (Thm 1, Cor. 1.1, Lemma 2, Thm 5; bc-71e7a647…), blind B (Thm 4, Cor. 4.1, Thm 4′; bc-16ec5805…): running.
 - rough-burgers (P046-Q3 / N170, uniqueness of L^p-data solutions of the critical fractal Burgers equation, distributional class): constructor A
   (06:12 PT; unaudited) claims answer NO: V(x) = (2/π) log cot(πx/2) solves ½V² + H̃V = ½ — an unbounded stationary distributional
   solution in every L^p — so V and S(·)V (bounded for t > 0) are two solutions in C([0,T]; L^p), every p; L² stationary solutions = Im q(I*), I inner

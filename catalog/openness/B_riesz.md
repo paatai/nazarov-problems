@@ -7,14 +7,14 @@ All searches and checks were run on 2026-12-06. Twins are grouped in one block, 
 
 | Status | Count | IDs |
 |---|---|---|
-| SOLVED | 10 | P030-Q1 (negative), P052-Q2 (negative), P052-Q3 (Lean-verified, unrefereed), P069-Q1 (negative), P069-Q2, P082-Q1 and P110-Q1 (unrefereed 2026 claim, Lean-verified, unrefereed), P083-Q2 (immediate corollary of JNRT), P097-Q1 (as stated, for \(s\in(d-1,d)\)), P108-Q3 |
+| SOLVED | 7 | P030-Q1 (negative), P052-Q2 (negative), P069-Q1 (negative), P069-Q2, P083-Q2 (immediate corollary of JNRT), P097-Q1 (as stated, for \(s\in(d-1,d)\)), P108-Q3 |
 | PARTIALLY SOLVED | 7 | P049-Q1, P053-Q1, P083-Q1, P104-Q2, P085-Q1, P092-Q2, P104-Q1 |
 | STILL OPEN | 18 | P030-Q2, P052-Q1, P108-Q1, P110-Q2, P111-Q1, P075-Q1, P092-Q1, P086-Q1, P091-Q1, P082-Q2, P083-Q3, P118-Q1, P111-Q2, P104-Q3, P097-Q2, P094-Q1, P108-Q2, P110-Q4 |
-| UNCLEAR | 2 | P069-Q3 (claimed direct proof, unrefereed), P110-Q3 (methodological question) |
+| UNCLEAR | 5 | P052-Q3, P082-Q1 and P110-Q1 (claimed solved in unrefereed 2026 work, Lean-verified), P069-Q3 (claimed direct proof, unrefereed), P110-Q3 (methodological question) |
 
-Labelling note. Three SOLVED entries (P052-Q3, P082-Q1, P110-Q1) rest on proofs that are unrefereed but formally verified in Lean 4/Mathlib.
+Labelling note. Three entries (P052-Q3, P082-Q1, P110-Q1) rest on proofs that are unrefereed but formally verified in Lean 4/Mathlib.
 I checked that each formal statement matches the catalogue problem. I also rebuilt the P052-Q3 proof locally and printed its axioms.
-If unrefereed claims should always be UNCLEAR, reclassify these three; nobody should spend effort attacking them in any case.
+Under the status policy for unrefereed claims (catalog/INSTRUCTIONS_openness.md) they are UNCLEAR, as in their blocks below; nobody should spend effort attacking them in any case.
 
 New findings that change catalogue assessments:
 - David–Semmes in codimension > 1 is claimed solved in an unrefereed 2026 preprint (Sept/Oct 2026), with the main theorem formalized in Lean.
@@ -105,7 +105,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 - Evidence:
   - Codimension 1 is solved. For \(\mu(B(x,r))\le r^{n-1}\), \(\|R_\mu\|^2+\|\mu\|\approx\int_0^\infty\!\!\int\beta^{n-1,2}_\mu(x,r)^2\frac{\mu(B(x,r))}{r^{n-1}}\,d\mu\,\frac{dr}{r}+\|\mu\|\).
     - The \(\lesssim\) direction is Girela-Sarrión (arXiv:1505.07264; J. Anal. Math. 2019), for all \(m\) and all odd kernels.
-    - The \(\gtrsim\) direction is Dąbrowski–Tolsa (arXiv:2106.00303) plus Tolsa (arXiv:2106.00680), published as Mem. AMS 321 (2026), no. 1634, doi 10.1090/memo/1634.
+    - The \(\gtrsim\) direction is Dąbrowski–Tolsa (arXiv:2106.00303) plus Tolsa (arXiv:2106.00680); the two proofs are merged in Dąbrowski–Tolsa, arXiv:2402.08615, published as Mem. AMS 321 (2026), no. 1634, doi 10.1090/memo/1634.
   - For all \(m\), \(L^2\)-boundedness of all radial-type (Mattila–Preiss) kernels implies the right-hand side is finite: Jaye–Nazarov–Tolsa, Adv. Math. 339 (2018), arXiv:1612.04754.
   - For AD-regular \(\mu\) with \(2\le m\le n-2\), \(\gtrsim\) would follow from the unrefereed 2026 claim (P082-Q1).
 - Most recent confirmation of openness: Mattila (arXiv:2112.00540, CUP 2023): "The validity of \('\gtrsim'\) in Theorem DT21 for \(1<m<n-1\) is an open question, as it should be, since the David-Semmes conjecture is then open." The unrefereed 2026 preprint covers only AD-regular measures; I found no general-measure result through 2026-12-06.

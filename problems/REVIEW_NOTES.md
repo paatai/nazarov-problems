@@ -48,9 +48,9 @@
   (Alibaud 2007; Alibaud–Andreianov–Ouédraogo 2020) — OK. — DONE: statuses stay UNCLEAR (policy in catalog/INSTRUCTIONS_openness.md); rechecked 2026-12-07: arXiv:2611.12830 (Zhang) v1, arXiv:2607.22306 v1, Zenodo 10.5281/zenodo.20318611 (Dahlke, preprint) have no journal version; Tao arXiv:2512.12455 is "J. Anal. Math. (to appear)" only per arXiv:2611.12830 [Tao25] (E2 updated); N177 yaml label elides P. Yao (CLEANUP_YAML_CHANGES #2); a tracker name in the P062-Q2 block replaced by a neutral description. N170 not changed.
 
 ## b2 (Riesz / nonhomogeneous)
-- P030-Q2 dates NTV to IMRN 1997; it is Acta Math. 190 (2003). P049 swaps titles of arXiv:2106.00303 and 2106.00680.
-- P091 calls codimension 1 "settled" — openness file and Tolsa say still open (check wording).
-- Summary table at top of catalog/openness/B_riesz.md still marks P052-Q3, P082-Q1, P110-Q1 SOLVED (stale; blocks + yaml say UNCLEAR).
+- P030-Q2 dates NTV to IMRN 1997; it is Acta Math. 190 (2003). P049 swaps titles of arXiv:2106.00303 and 2106.00680. — DONE: B_riesz P030-Q2 block now cites NTV, Acta Math. 190 (2003), no. 2, 151–239 (Crossref 10.1007/BF02392690), §0.3.3 p. 167; P049.md titles corrected (arXiv:2106.00303 Dąbrowski–Tolsa "…subcritical Wolff-type energy condition"; arXiv:2106.00680 Tolsa "…Painlevé problem for Lipschitz harmonic functions") and the merged version arXiv:2402.08615 = Mem. AMS 321 (2026) no. 1634 added (also in B_riesz); N037 bibitems already correct.
+- P091 calls codimension 1 "settled" — openness file and Tolsa say still open (check wording). — DONE: P091.md now separates the David-Semmes problem in codimension 1 (settled by NToV, P082) from the flatness of reflectionless measures, open even for n=d−1 (Tolsa arXiv:2512.14534, §1, quoted); B_riesz block and sheet N051 already said open.
+- Summary table at top of catalog/openness/B_riesz.md still marks P052-Q3, P082-Q1, P110-Q1 SOLVED (stale; blocks + yaml say UNCLEAR). — DONE: B_riesz summary table recounted from the blocks: SOLVED 7, PARTIALLY SOLVED 7, STILL OPEN 18, UNCLEAR 5 (P052-Q3, P082-Q1, P110-Q1 moved to UNCLEAR, as in their blocks and yaml N040/N046); labelling note updated.
 - Hunt–Muckenhoupt–Wheeden is 1973 (P069). N053's Math. Z. paper is vol. 294 (2020). N058's Tolsa citation: Publ. Mat. 48 (2004).
 - Several theorem/section numbers in catalog P104, P083 wrong (PDFs follow sources). N054: positive-measure sub-question answered
   negatively by the arcsine measure (2008).

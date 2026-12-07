@@ -196,8 +196,14 @@ family. All checked statements are local, so they are tested with their local co
 The quadratic A_p constant is not computed: it is a supremum over sequences.
 
 ## Status
-**Paper audits 1 and 2 running.**
+**Paper audit 1: PASS WITH MINOR REVISIONS (R1, R2; O1–O7). Paper audit 2 running. Revisions after audit 2.**
 
 ## Audits
 - 2026-12-07 05:43 PT: paper audit 1 (bc-0911650e…) and paper audit 2 (bc-bccce590…) launched (time box ~3 h). Blind checks of the statements
   beyond the verified list, derived before reading the paper's proofs: audit 1 items 1–6; audit 2 items 7–12.
+- 2026-12-07 06:14 PT: paper audit 1 (bc-0911650e…, `AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS.** Items 1–6 all VALID by independent
+  derivation (closed form of Thm 1.3(ii) agrees numerically to 4·10⁻¹⁵; Remark 2.1 with an optional wording fix); core proofs match the verified
+  arguments, constants right; `check_lemmas.py` reproduces the committed output (20/20); wording neutral; all quotations and theorem numbers
+  check out, including the published [NTV99] sentence; clean build. Required R1 (l. 765: drop the leading "The" from the [NTV97] title), R2
+  (l. 66: unmatched parenthesis); optional O1–O7.
+
