@@ -42,7 +42,7 @@ def thm2_check(v, p):
     for l in range(n):
         eps = (-1.0) ** pig[l]
         child = np.repeat(X[l + 1], 2 ** (n - l - 1))
-        L += np.repeat(eps * X[l], 2 ** (n - l)) * 0 + np.repeat(eps, 2 ** (n - l)) * (child - np.repeat(X[l], 2 ** (n - l)))
+        L += np.repeat(eps, 2 ** (n - l)) * (child - np.repeat(X[l], 2 ** (n - l)))
     XF = piX[n]                            # X_F for F = pi(leaf) i.e. the F with leaf in E_F
     leafX = X[n]
     okA = np.all(Mv <= 2 * XF * (1 + 1e-12))

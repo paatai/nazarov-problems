@@ -2043,6 +2043,8 @@ problems:
   - log-concavity
   openness_file: catalog/openness/D_convex.md
   target: dilation-transport
+  recorded: 2026-12-07 02:33 PT
+  recorded_commit: d98372c
 - id: N106
   slug: symmetric-mahler-conjecture
   title: symmetric Mahler conjecture
