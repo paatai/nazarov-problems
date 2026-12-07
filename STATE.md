@@ -46,7 +46,7 @@ PAUSED).
   (faces of K = basins; isthmus = loop saddle; bridge vertices have degree ≥ 4 or an isthmus; soft realisation principle; high-degree vertices,
   monogons and all finite patches of the three regular tilings occur with positive probability; loop saddles reduced to a Neumann hot-spot lemma).
   Hostile (bc-e36dfd41…) and blind level 1 (bc-57057ec8…) running.
-- bernoulli-factory (P047-Q1 / N185): SOLVED (16:49 PT): HNP Conjecture 34 VERIFIED (all r ≥ 0; fair-coin reading). Paper written (14 pp.); paper audits running.
+- bernoulli-factory (P047-Q1 / N185): SOLVED (16:49 PT): HNP Conjecture 34 VERIFIED (all r ≥ 0; fair-coin reading). Paper (14 pp.): both audits PASS WITH MINOR REVISIONS; revised; re-reviews running.
 - zygmund-union (P005-Q3 / N132): VERIFIED partial (17:45 PT; hostile + blind): weak ⇔ strong; shifted case uniform in r and J translates;
   anchored unions incl. two lacunary sequences; k-arc sets uniformly in the spectra; essential spectrum; (S) ⇔ Lemma S ⇔ k-uniformity. Question open.
   Paper written (15 pp.); paper audits running.
