@@ -1,0 +1,382 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Non-uniqueness of rough-data solutions of the critical fractal Burgers equation},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{lemmaM}{Lemma M}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ht}{\widetilde H}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\Ec}{\mathcal{E}}
+\newcommand{\Oc}{\mathcal{O}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\Log}{Log}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\DeclareMathOperator*{\essinf}{ess\,inf}
+\DeclareMathOperator{\osc}{ess\,osc}
+\raggedbottom
+
+\begin{document}
+
+\title[Non-uniqueness for the critical fractal Burgers equation]{Non-uniqueness of rough-data solutions of the critical fractal Burgers equation}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 35R11; Secondary 35Q35, 35A02, 35L65, 30H10}
+\keywords{Fractal Burgers equation, critical dissipation, rough initial data, non-uniqueness, distributional solutions, inner functions, Oleinik estimate}
+
+\begin{abstract}
+Kiselev, Nazarov and Shterenberg constructed, for every $u_0\in L^p$ of the circle with $1<p<\infty$, a solution of the critical fractal Burgers equation $u_t=uu_x-(-\Delta)^{1/2}u$ which is real analytic for $t>0$ and converges to $u_0$ in $L^p$, and they asked whether this solution is unique. We show that uniqueness fails among distributional solutions in $C([0,T];L^p)$ for every $p\in(1,\infty)$, and also among weak solutions in their sense. The function $U(x)=\frac2\pi\log\tan\frac{\pi x}2$, $0<x<1$, lies in every $L^p$ with $p<\infty$ and in $H^s$ for every $s<\frac12$, and it is a stationary solution: $\frac12U^2-\widetilde HU=\frac12$, where $\widetilde H$ is the conjugate function. The solution of Kiselev, Nazarov and Shterenberg with datum $U$ is bounded for $t>0$, so the two solutions differ, and switching from $U$ to it at any time gives a one-parameter family of solutions with the same datum. The identity comes from a conformal map of the disc onto a parabolic region. The same map shows that the stationary solutions in $L^2$ correspond to inner functions, and that bounded stationary solutions are constant. On the positive side, we prove uniqueness for pairs of solutions whose sum stays within distance less than $2$ of a function of time, and uniqueness, for every $L^p$ datum, among solutions that satisfy a one-sided Lipschitz (Oleinik) bound for $t>0$. Uniqueness among solutions that are bounded for $t>0$ is reduced to a single lemma, which we state as an open problem; uniqueness in the energy class also remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:question}
+Kiselev, Nazarov and Shterenberg \cite{KNS} studied the Burgers equation with fractional dissipation $u_t=uu_x-(-\Delta)^\alpha u$ on the circle. The value $\alpha=\frac12$ is critical: the equation is then invariant under $u(x,t)\mapsto u(Bx,Bt)$, $B>0$, and the dissipation has the same order as the nonlinear term. For $\alpha=\frac12$ and real data $u_0\in H^s$, $s>\frac12$, they proved that there is a unique global solution in $C([0,\infty),H^s)$ and that it is real analytic for $t>0$ \cite[Theorems~3.1 and~3.2]{KNS}. Section~5 of \cite{KNS} treats rough data. Equation and page numbers of \cite{KNS} refer to its arXiv version, arXiv:0804.3549v1; in the journal version the equations (79) and (95)--(97) cited below are numbered (80) and (96)--(98), while sections, theorems, lemmas and remarks have the same numbers in both versions. In the notation of \cite{KNS} the equation is
+\begin{equation}\label{eq:kns}
+u_t=uu_x-(-\Delta)^{1/2}u,\qquad u(x,0)=u_0(x),
+\end{equation}
+which is equation (79) of \cite{KNS}, and the main result of that section reads as follows.
+\begin{quote}
+\textbf{Theorem 5.3} \emph{Let $u_0\in L^p$ for some $p\in(1,\infty)$. Then there exists a solution $u(x,t)$ of the equation \textup{(79)} such that $u$ is real analytic for $t>0$,}
+\begin{equation*}
+\|u(\cdot,t)-u_0(\cdot)\|_{L^p}\to0\quad\text{as } t\to0;\tag{95}
+\end{equation*}
+\begin{equation*}
+t^{1/p}\|u(\cdot,t)\|_{L^\infty}\le C(\|u_0\|_{L^p}),\quad 0<t\le1;\tag{96}
+\end{equation*}
+\begin{equation*}
+F(t)^{-1}\|u(\cdot,t)\|_{W^1_\infty}\le C(\|u_0\|_{L^p}),\quad 0<t\le1;\tag{97}
+\end{equation*}
+\emph{Here $F$ is defined in \textup{(85)}.}
+\end{quote}
+Here $F$ is an explicit positive function on $(0,1]$, and \cite{KNS} works with real data of mean zero. The solution is obtained as the limit of a subsequence of smooth solutions whose data are smooth and converge to $u_0$ in $L^p$. Its uniqueness is raised twice in \cite{KNS}. In the introduction (p.~4 of arXiv:0804.3549v1) the authors write:
+\begin{quote}
+``In Section~5, we prove existence of solutions with rough initial data, $u_0\in L^p$, $1<p<\infty$, when $\alpha=1/2$ (the case $\alpha>1/2$ is similar). These solutions become smooth immediately for $t>0$, however the behavior near zero may be quite singular. The uniqueness for such solutions is not known and remains an interesting open problem.''
+\end{quote}
+Immediately after Theorem~5.3 (p.~31 of arXiv:0804.3549v1; p.~237 of the journal version) they write:
+\begin{quote}
+``\emph{Remark} 2. Another interesting open question is the uniqueness of the solution from Theorem~5.3. Due to the highly singular nature of estimates as $t$ approaches zero, the usual uniqueness argument based on some sort of Gronwall inequality does not seem to go through.''
+\end{quote}
+The question is also item~2 of the open problems at the end of Kiselev's survey \cite{Ki}: ``Prove or disprove uniqueness of solutions to Burgers or SQG equation with rough ($L^p$) initial data.''
+
+The answer depends on the class of solutions in which uniqueness is asked. By \cite[Proposition~4.2]{Co} the solution of Theorem~5.3 is a well defined function of $u_0$ (it depends neither on the approximating data, nor on the subsequence, nor on $p$), and by \cite[Remark~4.3]{Co} it is the only function in $C([0,T];L^1)$ with value $u_0$ at $t=0$ that is a smooth solution on every compact subinterval of $(0,T]$. What is open is uniqueness among weak solutions, which are not known to be smooth for $t>0$. The weak solutions of \cite{KNS} are defined as follows (p.~2 of arXiv:0804.3549v1):
+\begin{quote}
+``\emph{Definition.} We say that $u\in L^2([0,T],L^2)\cap C_w([0,T],L^2)$ and such that $du/dt\in L^1([0,T],H^{-1})$ is a weak solution of (1) for $t\in(0,T)$ if for any smooth periodic function $\varphi(x)$ we have
+\[
+(u,\varphi)_t=-\frac12(u^2,\varphi_x)-(u,(-\Delta)^\alpha\varphi),\ \ \text{a.e. } t\in(0,T),\ \ (u,\varphi)(0)=(u_0,\varphi).\text{''}\tag{2}
+\]
+\end{quote}
+Here (1) is the equation $u_t=uu_x-(-\Delta)^\alpha u$, $u(x,0)=u_0(x)$, $C_w([0,T],L^2)$ is the class of weakly continuous $L^2$-valued functions, and $(\cdot,\cdot)$ is the $L^2$ pairing; in our case $\alpha=\frac12$. For these weak solutions \cite[Theorem~2.8]{KNS} gives conditional uniqueness: if $u_0\in H^s$ with $s>\frac12$, a weak solution in $C([0,T],L^2)\cap L^{3/(2\delta)}([0,T],H^\delta)$ for some $\delta\in(\frac12,1]$ coincides with the smooth solution (see also \cite[Theorems~1.2 and~3.1]{KNS}).
+
+\subsection{Notation and notion of solution}\label{sec:notation-intro}
+We work on $\T=\R/\Z$; functions on $\T$ are $1$-periodic functions on $\R$, $\int f=\int_0^1f(x)\,dx$, and $\hat f(k)=\int_0^1f(x)e^{-2\pi ikx}\,dx$. The operator $\Lambda=(-\Delta)^{1/2}$ has symbol $2\pi|k|$, and the conjugate function operator $\Ht$ has symbol $-i\sgn k$ (with $\sgn0=0$), so that $\Lambda=\partial_x\Ht$. For $s\ge0$ we use $\|f\|_{H^s}^2=|\hat f(0)|^2+\sum_{k\ne0}|k|^{2s}|\hat f(k)|^2$. The length of the circle plays no role (Remark~\ref{rem:circles}). A function $u$ solves \eqref{eq:kns} if and only if $-u$ solves
+\begin{equation}\label{eq:B}
+u_t+uu_x+\Lambda u=0,
+\end{equation}
+and, as in \cite{Co}, we work with \eqref{eq:B} in the proofs. For $0<T\le\infty$ we write $C_c^\infty(\T\times[0,T))$ for the set of restrictions to $\T\times[0,T)$ of functions $\varphi\in C^\infty(\T\times\R)$ that vanish for $t\ge T'$, for some $T'<T$; and $L^2_{loc}(\T\times[0,T))$ for the functions that are square integrable on $\T\times(0,T')$ for every $T'<T$.
+
+\begin{definition}\label{def:D}
+Let $0<T\le\infty$ and $u_0\in L^1(\T)$. A function $u\in L^2_{loc}(\T\times[0,T))$ is a \emph{distributional solution of \eqref{eq:B} on $[0,T)$ with datum $u_0$} if
+\begin{equation}\label{eq:D}
+\int_0^T\!\!\int_\T\Big(u\varphi_t+\frac12u^2\varphi_x-u\Lambda\varphi\Big)\,dx\,dt+\int_\T u_0(x)\varphi(x,0)\,dx=0\qquad\text{for all }\varphi\in C_c^\infty(\T\times[0,T)).
+\end{equation}
+A function $u$ is a distributional solution of \eqref{eq:kns} with datum $u_0$ if $-u$ is a distributional solution of \eqref{eq:B} with datum $-u_0$; equivalently, \eqref{eq:D} holds with $\frac12u^2\varphi_x$ replaced by $-\frac12u^2\varphi_x$.
+\end{definition}
+
+For $u_0\in L^1(\T)$ we denote by $S(t)u_0$ the solution of \eqref{eq:B} constructed in \cite[Proposition~4.2]{Co}: it is the limit in $L^1(\T)$, uniformly in $t\ge0$, of the smooth solutions with smooth data converging to $u_0$ in $L^1$ (see Section~\ref{sec:S}). For real $u_0\in L^p$ of mean zero, $1<p<\infty$, every solution of \eqref{eq:kns} produced by the proof of \cite[Theorem~5.3]{KNS} equals $-S(t)(-u_0)$ for $t>0$ \cite[Proposition~4.2(d)]{Co}. We call $S(\cdot)u_0$ the \emph{KNS solution} of \eqref{eq:B} with datum $u_0$, and $-S(\cdot)(-u_0)$ the KNS solution of \eqref{eq:kns}. (Data with non-zero mean are reduced to mean zero by a Galilean transformation, \cite[Proposition~4.2(e)]{Co}.)
+
+\begin{definition}\label{def:classes}
+Let $0<T<\infty$ and $1<p<\infty$. We consider the following sets of distributional solutions of \eqref{eq:B} on $[0,T)$.
+\begin{itemize}
+\item[(a)] $\W_p(T)$: the distributional solutions in $C([0,T];L^p(\T))\cap L^2(\T\times(0,T))$.
+\item[(b)] $\W^b_p(T)$: the elements of $\W_p(T)$ that belong to $L^\infty(\T\times(\eps,T))$ for every $\eps\in(0,T)$.
+\item[(c)] $\Ec(T)$ (energy class): the distributional solutions in $L^\infty(0,T;L^2(\T))\cap L^2(0,T;H^{1/2}(\T))$.
+\item[(d)] $\Oc(T)$ (Oleinik class): the distributional solutions $u\in C([0,T];L^1(\T))\cap L^2_{loc}(\T\times[0,T))$ such that for every $\eps\in(0,T)$ there is $\kappa_\eps<\infty$ with
+\begin{equation}\label{eq:O}
+u(x+h,t)-u(x,t)\le\kappa_\eps h\qquad\text{for a.e. }t\in(\eps,T),\ \text{every }h>0\text{ and a.e. }x\in\T.
+\end{equation}
+\end{itemize}
+For \eqref{eq:kns} the classes are defined through $u\mapsto-u$; in particular \eqref{eq:O} becomes $u(x+h,t)-u(x,t)\ge-\kappa_\eps h$.
+\end{definition}
+
+For $u_0\in L^p$ the KNS solution belongs to $\W_p(T)$, $\W^b_p(T)$ and $\Oc(T)$, and to $\Ec(T)$ if $u_0\in L^2$ (Lemma~\ref{lem:Sdist} and \eqref{eq:Sbound}). The question is whether it is the only element of these classes with datum $u_0$.
+
+\subsection{Results}\label{sec:results}
+Our main result answers the question negatively in $\W_p(T)$, for every $p$, and for the weak solutions of \cite{KNS}.
+
+\begin{theorem}[Non-uniqueness]\label{thm:main}
+Let $U(x)=\frac2\pi\log\tan\frac{\pi x}2$ for $0<x<1$, extended to a $1$-periodic function on $\R$.
+\begin{itemize}
+\item[(a)] $U$ has mean zero, $U\in L^p(\T)$ for every $p<\infty$, $U\in H^s(\T)$ for every $s<\frac12$, $U\notin L^\infty(\T)$, $U\notin H^{1/2}(\T)$, and
+\begin{equation}\label{eq:Uid}
+\frac12U^2-\Ht U=\frac12\qquad\text{a.e. on }\T.
+\end{equation}
+\item[(b)] Let $u_{\rm KNS}$ be the KNS solution of \eqref{eq:kns} with datum $U$. For $t_0\in[0,\infty]$ put $u^{t_0}(t)=U$ for $0\le t\le t_0$ and $u^{t_0}(t)=u_{\rm KNS}(t-t_0)$ for $t>t_0$. Then each $u^{t_0}$ is a distributional solution of \eqref{eq:kns} on $[0,\infty)$ with datum $U$, and a weak solution of \eqref{eq:kns} in the sense of the Definition of \cite{KNS} quoted above on $[0,T]$ for every $T>0$. Moreover $u^{t_0}\in C([0,\infty);L^p(\T))$ for every $p\in[1,\infty)$ and $u^{t_0}\in C([0,\infty);H^s(\T))$ for every $s\in(0,\frac12)$.
+\item[(c)] $\|u_{\rm KNS}(t)\|_\infty\le\frac1{2t}$ for every $t>0$. Consequently $u^{t_0}(t)\ne u^{t_1}(t)$ whenever $t_0<t\le t_1\le\infty$ and $t<\infty$.
+\end{itemize}
+In particular, for every $p\in(1,\infty)$ and every $T>0$, uniqueness fails for \eqref{eq:kns} in the class $\W_p(T)$ and among the weak solutions of \cite{KNS} in $C([0,T];L^2)\cap C([0,T];H^s)$, $s<\frac12$; the restrictions of $u^{t_0}$, $0\le t_0\le T$, to $[0,T]$ are pairwise distinct.
+\end{theorem}
+
+The function $u^0=u_{\rm KNS}$ is the solution of \cite[Theorem~5.3]{KNS}; it is real analytic for $t>0$. The function $u^\infty\equiv U$ is a stationary solution that is unbounded at every time. In the notation of \eqref{eq:B} the stationary solution is $V=-U$, that is,
+\begin{equation}\label{eq:V}
+V(x)=\frac2\pi\log\cot\frac{\pi x}2\quad(0<x<1),\qquad\frac12V^2+\Ht V=\frac12 .
+\end{equation}
+The identity \eqref{eq:V} is the statement that the boundary values of the analytic function
+\begin{equation}\label{eq:q}
+q(z)=1+\frac8{\pi^2}\big(\artanh\sqrt z\big)^2=1+\frac8{\pi^2}\sum_{n\ge1}\frac{O_n}nz^n,\qquad O_n=\sum_{m=0}^{n-1}\frac1{2m+1},
+\end{equation}
+lie on the parabola $\{X+iY:X=\frac12+\frac12Y^2\}$; indeed $q$ maps the unit disc $\D$ conformally onto the parabolic region
+\[
+\Omega=\Big\{X+iY:\ X>\frac12+\frac12Y^2\Big\},
+\]
+and $q(e^{2\pi ix})=\frac12+\frac12V(x)^2+iV(x)$ for $0<x<1$ (Lemmas~\ref{lem:q} and~\ref{lem:conformal}). The same map describes all stationary solutions in $L^2$. Recall that a bounded analytic function $I$ in $\D$ is \emph{inner} if its boundary function $I^*$ satisfies $|I^*|=1$ a.e.
+
+\begin{theorem}[Stationary solutions]\label{thm:stationary}
+Let $u\in L^2(\T)$ be real valued. The following are equivalent:
+\begin{itemize}
+\item[(i)] the function $(x,t)\mapsto u(x)$ is a distributional solution of \eqref{eq:B} on $[0,\infty)$ with datum $u$;
+\item[(ii)] $\frac12u^2+\Ht u=C$ a.e. on $\T$ for some constant $C$;
+\item[(iii)] $u$ is a.e. equal to a constant, or $u=\operatorname{Im}q(I^*)$ a.e. for a non-constant inner function $I$.
+\end{itemize}
+In (ii), $C=\frac12\|u\|_2^2$; in (iii), if $I$ is non-constant, then $C=\operatorname{Re}q(I(0))-\frac12$ and $\int u=\operatorname{Im}q(I(0))$. Every bounded $u$ satisfying (i) is constant.
+\end{theorem}
+
+In (iii), $q(I^*)$ is defined a.e., because $q$ extends continuously to $\overline\D\setminus\{1\}$ and $I^*\ne1$ a.e. (Section~\ref{sec:stationary}). For $I(z)=z$ one obtains $V$, and for $I(z)=z^n$ the function $V(nx)$. By Galilean invariance, every travelling wave $u(x,t)=W(x-ct)$ with $W\in L^2$ is a Galilean boost of a stationary solution, so bounded travelling waves are constant as well (Remark~\ref{rem:examples}). Thus the stationary mechanism behind Theorem~\ref{thm:main} produces only unbounded solutions. This is in contrast with dissipation of order $\lambda<1$, where Alibaud and Andreianov \cite{AA} constructed bounded stationary weak solutions that are not entropy solutions.
+
+On the positive side we prove two uniqueness theorems. The first one needs no regularity at all, only a smallness condition on the sum of the two solutions; it is invariant under Galilean boosts.
+
+\begin{theorem}[Small oscillation]\label{thm:osc}
+Let $0<T<\infty$ and let $u,v\in L^2(\T\times(0,T))$ be distributional solutions of \eqref{eq:B} on $[0,T)$ with data $u_0,v_0\in L^1(\T)$ such that $u_0-v_0\in L^2(\T)$. Suppose that there are a measurable function $c:(0,T)\to\R$ and $\theta\in[0,1)$ such that
+\begin{equation}\label{eq:osc}
+|u(x,t)+v(x,t)-2c(t)|\le2\theta\qquad\text{for a.e. }(x,t)\in\T\times(0,T).
+\end{equation}
+Then $\|u-v\|_{L^2(\T\times(0,T))}\le(1-\theta)^{-1}T^{1/2}\|u_0-v_0\|_{L^2(\T)}$. In particular, if $u_0=v_0$ then $u=v$ a.e.
+\end{theorem}
+
+For bounded data of oscillation less than $2$ this gives uniqueness of the KNS solution among bounded solutions of controlled oscillation (Corollary~\ref{cor:osc}). The constant $1$ in $\theta<1$ is the exact $L^2$ norm of the critical Duhamel operator $f\mapsto\int_0^t\partial_xe^{-(t-s)\Lambda}f(s)\,ds$ (Remark~\ref{rem:norm}). The second theorem applies to every $L^p$ datum and requires a one-sided bound for $t>0$, at any rate as $t\to0$; it is the condition that the stationary solution $V$ violates.
+
+\begin{theorem}[Oleinik class]\label{thm:oleinik}
+Let $1<p<\infty$, $u_0\in L^p(\T)$ and $0<T<\infty$. Then $S(\cdot)u_0\in\Oc(T)$, and every $v\in\Oc(T)$ with datum $u_0$ satisfies $v(t)=S(t)u_0$ for all $t\in[0,T]$. In particular, the KNS solution is the only distributional solution in $C([0,T];L^1)\cap L^2_{loc}(\T\times[0,T))$ that satisfies the Oleinik bound $v(x+h,t)-v(x,t)\le h/t$ for a.e. $t$, every $h>0$ and a.e. $x$.
+\end{theorem}
+
+Uniqueness in $\W^b_p(T)$ reduces to the following statement, which we have not been able to prove.
+
+\begin{lemmaM}[open]
+Let $t_1<t_2$, and let $v\in L^\infty(\T\times(t_1,t_2))\cap C([t_1,t_2];L^1(\T))$ be such that $(x,s)\mapsto v(x,t_1+s)$ is a distributional solution of \eqref{eq:B} on $[0,t_2-t_1)$ with datum $v(t_1)$. Then $v(t)=S(t-t_1)v(t_1)$ for every $t\in[t_1,t_2]$.
+\end{lemmaM}
+
+By Theorem~\ref{thm:oleinik} and \cite[Lemma~4.4(ii)]{Co}, Lemma~M is equivalent to the statement that every such $v$ satisfies a one-sided bound \eqref{eq:O} on $(t_1+\eps,t_2)$ for every $\eps>0$ (Section~\ref{sec:M}).
+
+\begin{proposition}[Reduction]\label{prop:reduction}
+Suppose that Lemma~M holds. Then for every $p\in(1,\infty)$, every $u_0\in L^p(\T)$ and every $T>0$, the KNS solution $S(\cdot)u_0$ is the only element of $\W^b_p(T)$ with datum $u_0$.
+\end{proposition}
+
+Table~\ref{tab:status} summarizes what is known about uniqueness, for the equation \eqref{eq:B}, a datum $u_0\in L^p$, $1<p<\infty$, and $0<T<\infty$.
+
+\begin{table}[ht]
+\caption{Uniqueness of solutions of \eqref{eq:B} with datum $u_0\in L^p(\T)$, $1<p<\infty$, on $[0,T]$.}\label{tab:status}
+\begin{tabular}{p{8.4cm}p{2.6cm}p{4.2cm}}
+\toprule
+Class of solutions & Uniqueness & Reference\\
+\midrule
+$C([0,T];L^1)$, smooth on compact subsets of $\T\times(0,T]$ & yes & \cite[Remark~4.3]{Co}\\
+$\Oc(T)$: one-sided Lipschitz bound for $t>0$, any rate & yes & Theorem~\ref{thm:oleinik}\\
+bounded, $\osc u(t)+\osc v(t)\le4\theta<4$ (bounded data) & yes & Theorem~\ref{thm:osc}, Corollary~\ref{cor:osc}\\
+$C([0,T],L^2)\cap L^{3/(2\delta)}(H^\delta)$, $\delta\in(\frac12,1]$, data in $H^s$, $s>\frac12$ & yes & \cite[Theorem~2.8]{KNS}\\
+$\W_p(T)$, every $p$; $C([0,T];H^s)$, $s<\frac12$; weak solutions of \cite{KNS} & no & Theorem~\ref{thm:main}\\
+$\W^b_p(T)$ (bounded for $t>0$) & open & Proposition~\ref{prop:reduction} (Lemma~M)\\
+bounded, large oscillation, $C([0,T];L^1)$ & open & Lemma~M\\
+$\Ec(T)$ (energy class) & open & Section~\ref{sec:open}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The counterexample of Theorem~\ref{thm:main} lies outside $\W^b_p(T)$ and outside $\Ec(T)$: for $t_0>0$ the solution $u^{t_0}$ is unbounded on $(0,t_0]$, and $U\notin H^{1/2}$ (Remark~\ref{rem:untouched}). We do not know whether uniqueness holds in these classes. We also do not know whether a bounded or smooth datum can have two solutions in $\W_p(T)$ (Section~\ref{sec:open}).
+
+\subsection{Relation to previous work}\label{sec:literature}
+The profile $U$ and the identity \eqref{eq:Uid} are known at a formal level in flame-front theory. The slope $s=\phi_x$ of a steady solution $\phi(x,t)=-ct+\phi(x)$ of the inviscid Michelson--Sivashinsky equation $\phi_t+\frac12\phi_x^2=I(\phi)$, where $I$ has symbol $|k|$ on $2\pi$-periodic functions, satisfies $(\frac12s^2)_x=I(s)$, which after the substitution $x\mapsto2\pi x$ is the stationary form of \eqref{eq:kns}. Thual, Frisch and H\'enon \cite[eq.~(4.22)]{TFH} obtained the slope of the steady periodic front of maximal amplitude as an integral against an explicit pole density. Joulin and Denet \cite[Section~IV]{JD} gave its closed form, $\pi\phi_x=-2\sgn(x)\log|\cot(x/4)|$ for $|x|<\pi$, which is $U(x/2\pi)$; they checked the equation formally for $x\ne0$, and they found a one-parameter family of such profiles \cite[eq.~(35)]{JD}, which corresponds to the M\"obius maps in Theorem~\ref{thm:stationary} (Remark~\ref{rem:examples}). These works do not consider the profile as a solution of the dissipative Cauchy problem, and they give no proof. The function $q$ is classical in geometric function theory: it maps $\D$ onto the parabolic region $\{(\operatorname{Im}w)^2<2\operatorname{Re}w-1\}=\Omega$ and is used to define uniformly convex and parabolic starlike functions \cite{MM,Ro}. As far as we can tell, the rigorous proof of \eqref{eq:Uid}, the interpretation of $U$ as a distributional and weak solution of \eqref{eq:kns}, the non-uniqueness result of Theorem~\ref{thm:main}, and the classification of Theorem~\ref{thm:stationary} with the rigidity of bounded stationary solutions are new.
+
+For dissipation $(-\partial_{xx})^{\lambda/2}$ of order $\lambda\in(0,1)$ on $\R$, Alibaud and Andreianov \cite[Theorem~1.1]{AA} proved that bounded weak solutions need not be unique. Their counterexample is a bounded odd stationary weak solution whose averages over $(0,h)$ and $(-h,0)$ tend to $1$ and $-1$ \cite[Proposition~5.2]{AA}, so that it violates the Oleinik inequality $\partial_xu\le1/t$ satisfied by entropy solutions \cite[Proposition~3.1]{AA}; entropy solutions are unique \cite{Al}. For $\lambda>1$ bounded weak solutions are unique \cite{DGV}. At the critical order $\lambda=1$ a stationary discontinuity must have infinite one-sided limits (Remark~\ref{rem:heuristic}), and by Theorem~\ref{thm:stationary} non-constant stationary solutions are unbounded; Theorem~\ref{thm:main} shows that one such unbounded profile suffices for non-uniqueness in $\W_p(T)$.
+
+Theorem~\ref{thm:oleinik} is proved by Oleinik's duality method \cite{Ol}: one solves a linear adjoint problem backward in time and uses the one-sided bound to control the derivative of its solution. Alibaud and Andreianov \cite[Remark~3.1]{AA} write that they think that the Oleinik inequality gives a necessary and sufficient condition for a weak solution to be an entropy solution (for $\lambda<1$ on $\R$). Theorem~\ref{thm:oleinik} is a statement of this kind at the critical order on $\T$, with the KNS solution in place of the entropy solution. A nonlocal adjoint problem was used in a uniqueness proof for the Ostrovsky--Hunter equation by Coclite and di Ruvo \cite{CdR}. Theorem~\ref{thm:osc} is elementary; we did not find it in the literature. Well-posedness at the critical order in strong classes is proved in \cite{KNS,DDL,MW}, and existence of solutions smooth for $t>0$ for $L^2$ data on $\R^N$ in \cite{ChCz}; the relation of these works to Lemma~M is discussed in Section~\ref{sec:M}.
+
+The facts about the KNS solution that we use are taken from the companion paper \cite{Co}, which proves that the solution of \cite[Theorem~5.3]{KNS} belongs to $C([0,\infty);H^r)$ when $u_0\in H^r$, $0<r<\frac12$. They are recalled, with their numbers in \cite{Co}, in Section~\ref{sec:S}.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects notation, facts about Hardy spaces, two lemmas on distributional solutions, and the properties of the KNS solution. Section~\ref{sec:explicit} constructs the stationary solution $V$. Theorem~\ref{thm:main} is proved in Section~\ref{sec:nonuniq}, Theorem~\ref{thm:stationary} in Section~\ref{sec:stationary}, Theorem~\ref{thm:osc} in Section~\ref{sec:osc}, and Theorem~\ref{thm:oleinik} in Section~\ref{sec:oleinik}. Section~\ref{sec:M} discusses Lemma~M and proves Proposition~\ref{prop:reduction}, and Section~\ref{sec:open} lists open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}\label{sec:notation}
+We write $\|\cdot\|_p$ for the norm of $L^p(\T)$. For real $f,g\in L^2(\T)$, $\int fg=\sum_k\hat f(k)\hat g(-k)$. The operator $\Ht$ acts on $L^2(\T)$ by $\widehat{\Ht f}(k)=-i\sgn(k)\hat f(k)$; it maps real functions to real functions of mean zero, $\|\Ht f\|_2\le\|f\|_2$, and $\Ht\cos2\pi kx=\sin2\pi kx$, $\Ht\sin2\pi kx=-\cos2\pi kx$ for $k\ge1$. We use two identities, valid for real $f,g\in L^2(\T)$ and $\varphi\in C^\infty(\T)$:
+\begin{equation}\label{eq:F1}
+\int(\Ht f)g=-\int f\,\Ht g,
+\end{equation}
+since both sides equal $\sum_k(-i\sgn k)\hat f(k)\hat g(-k)$; and
+\begin{equation}\label{eq:F2}
+\Ht(\varphi')=(\Ht\varphi)'=\Lambda\varphi,
+\end{equation}
+since the symbols are $2\pi ik\cdot(-i\sgn k)=2\pi|k|$. For $\varphi\in C^\infty(\T)$, $\Lambda\varphi\in C^\infty(\T)$, and $\int(\Lambda f)g=\int f\Lambda g$ for $f,g\in C^\infty(\T)$. If $\varphi$ is a function on $\T\times I$, $I$ an interval, whose $x$-derivatives up to order $3$ are continuous on $\T\times I$, then $\Lambda\varphi$ is continuous on $\T\times I$ and $\sup_x|\Lambda\varphi(x,t)|\le C\sup_x|\partial_x^3\varphi(x,t)|$, because $|\hat\varphi(k,t)|\le(2\pi|k|)^{-3}\sup_x|\partial_x^3\varphi(x,t)|$ for $k\ne0$ and $\hat\varphi(0,t)$ does not enter. The space $H^{-1}(\T)$ is normed by $\|f\|_{H^{-1}}^2=|\hat f(0)|^2+\sum_{k\ne0}k^{-2}|\hat f(k)|^2$; for $f\in L^2(\T)$,
+\begin{equation}\label{eq:Hminus}
+\|\partial_xf\|_{H^{-1}}\le2\pi\|f\|_2,\qquad\|\Lambda f\|_{H^{-1}}\le2\pi\|f\|_2 .
+\end{equation}
+For a real measurable $f$ on $\T$ we write $\osc f=\esssup f-\essinf f$. If $I\subset\R$ is a compact interval, $C^\infty(\T\times I)$ denotes the functions on $\T\times I$ whose partial derivatives of all orders exist (one-sided at the endpoints of $I$) and are continuous on $\T\times I$.
+
+\subsection{Hardy spaces}\label{sec:hardy}
+Let $\D=\{|z|<1\}$ and let $P_z(x)=\frac{1-|z|^2}{|e^{2\pi ix}-z|^2}$ be the Poisson kernel; $P_z>0$, $\int P_z=1$, and $P_z(x)\le\frac{1+|z|}{1-|z|}$. For $f\in L^1(\T)$ we write $P[f](z)=\int P_z(x)f(x)\,dx$. We use the following standard facts; see \cite[Chapters~1--2]{Du}.
+\begin{itemize}
+\item[(H1)] If $F(z)=\sum_{n\ge0}c_nz^n$ with $\sum|c_n|^2<\infty$ (that is, $F\in H^2$), then $F(re^{2\pi ix})\to F^*(x):=\sum_nc_ne^{2\pi inx}$ in $L^2(\T)$ as $r\to1$, $F=P[F^*]$, and $F$ has the nontangential limit $F^*(x)$ at a.e.\ $x$. Conversely, if $G^*\in L^2(\T)$ and $\widehat{G^*}(k)=0$ for all $k<0$, then $P[G^*]=\sum_{n\ge0}\widehat{G^*}(n)z^n\in H^2$ has boundary function $G^*$. For $F\in H^2$, $\sup_{r<1}\int|F(re^{2\pi ix})|^2dx=\sum_n|c_n|^2$.
+\item[(H2)] If $F$ is bounded and analytic in $\D$ and $F\not\equiv0$, then $F$ has nontangential limits $F^*$ a.e.\ and $\log|F^*|\in L^1(\T)$; in particular $F^*\ne0$ a.e.
+\item[(H3)] If $h$ is bounded and harmonic in $\D$, then $h$ has nontangential limits $h^*$ a.e.\ and $h=P[h^*]$. If $f\in L^\infty(\T)$ is continuous on an open arc $J$, then $P[f]$ extends continuously to $\D\cup J$ with boundary values $f$ on $J$.
+\end{itemize}
+We also use two elementary consequences.
+
+\begin{itemize}
+\item[(H4)] If $F\in H^2$ and $F^*=A+iB$ with $A,B$ real, then $A=-\Ht B+\operatorname{Re}F(0)$. Indeed, $\widehat{F^*}(k)=0$ for $k<0$ and $A,B$ are real, so $\hat A(k)=\frac12\widehat{F^*}(k)=i\hat B(k)$ for $k>0$ and $\hat A(k)=\frac12\overline{\widehat{F^*}(-k)}=-i\hat B(k)$ for $k<0$; thus $\hat A(k)=i\sgn(k)\hat B(k)=-\widehat{\Ht B}(k)$ for $k\ne0$, and $\hat A(0)=\operatorname{Re}\widehat{F^*}(0)=\operatorname{Re}F(0)$.
+\item[(H5)] If $F\in H^2$ and $\omega:\D\to\D$ is analytic, then $F\circ\omega\in H^2$. Indeed, by (H1), Cauchy--Schwarz and $\int P_z=1$, $|F(z)|^2\le P[|F^*|^2](z)=:h(z)$ for $z\in\D$. The function $h$ is positive and harmonic, hence the real part of an analytic function in $\D$, so $h\circ\omega$ is harmonic, and the mean value property gives $\int|F(\omega(re^{2\pi ix}))|^2dx\le\int h(\omega(re^{2\pi ix}))\,dx=h(\omega(0))\le\frac{1+|\omega(0)|}{1-|\omega(0)|}\|F^*\|_2^2$ for $0<r<1$. By (H1), $F\circ\omega\in H^2$.
+\end{itemize}
+
+\subsection{Two lemmas on distributional solutions}\label{sec:traces}
+
+\begin{lemma}[Time traces]\label{lem:trace}
+Let $0<T\le\infty$, $u_0\in L^1(\T)$, and let $v$ be a distributional solution of \eqref{eq:B} on $[0,T)$ with datum $u_0$ such that $v\in C([0,T);L^1(\T))$. Then:
+\begin{itemize}
+\item[(a)] $v(0)=u_0$;
+\item[(b)] for $0\le t_1<t_2<T$ and $\varphi\in C^\infty(\T\times[t_1,t_2])$,
+\begin{equation}\label{eq:trace}
+\int_\T v(t_2)\varphi(t_2)\,dx-\int_\T v(t_1)\varphi(t_1)\,dx=\int_{t_1}^{t_2}\!\!\int_\T\Big(v\varphi_t+\frac12v^2\varphi_x-v\Lambda\varphi\Big)\,dx\,dt;
+\end{equation}
+\item[(c)] for every $t_1\in[0,T)$, the function $(x,s)\mapsto v(x,t_1+s)$ is a distributional solution of \eqref{eq:B} on $[0,T-t_1)$ with datum $v(t_1)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Let $\eta_n\ge0$ be smooth functions on $\R$ supported in $[-\frac1n,\frac1n]$ with $\int\eta_n=1$. If $\zeta:\R\to\R$ is Lipschitz and $\zeta'$ is integrable, then $\zeta*\eta_n\to\zeta$ uniformly and $(\zeta*\eta_n)'=\zeta'*\eta_n\to\zeta'$ in $L^1(\R)$.
+
+(a) Fix $\phi\in C^\infty(\T)$ and $\delta\in(0,T)$, let $\zeta_\delta(t)=1$ for $t\le0$, $\zeta_\delta(t)=1-t/\delta$ for $0\le t\le\delta$ and $\zeta_\delta(t)=0$ for $t\ge\delta$, and put $\zeta_{\delta,n}=\zeta_\delta*\eta_n$. For $\delta+\frac1n<T$ the function $\phi(x)\zeta_{\delta,n}(t)$ is an admissible test function in \eqref{eq:D}. With $g(t)=\int v(x,t)\phi(x)\,dx$, which is continuous on $[0,T)$, \eqref{eq:D} reads
+\[
+\int_0^Tg(t)\zeta_{\delta,n}'(t)\,dt+\int_0^T\!\!\int_\T\Big(\frac12v^2\phi'-v\Lambda\phi\Big)\zeta_{\delta,n}\,dx\,dt+\zeta_{\delta,n}(0)\int_\T u_0\phi=0.
+\]
+Letting $n\to\infty$ (the integrands are supported in $t\le\delta+\frac1n$, where $g$ is bounded and $v\in L^2$) gives
+\[
+\frac1\delta\int_0^\delta g(t)\,dt=\int_\T u_0\phi+\int_0^\delta\!\!\int_\T\Big(\frac12v^2\phi'-v\Lambda\phi\Big)\zeta_\delta\,dx\,dt .
+\]
+As $\delta\to0$ the left side tends to $g(0)=\int v(0)\phi$, and the last integral tends to $0$ because $v\in L^2(\T\times(0,\delta_1))$ for some $\delta_1>0$. Hence $\int v(0)\phi=\int u_0\phi$ for every $\phi\in C^\infty(\T)$, and $v(0)=u_0$.
+
+(b) For $0<\delta<\frac14(t_2-t_1)$ let $\zeta_\delta$ be the continuous piecewise linear function that vanishes on $(-\infty,t_1+\delta]$ and on $[t_2-\delta,\infty)$, equals $1$ on $[t_1+2\delta,t_2-2\delta]$, and is linear on $[t_1+\delta,t_1+2\delta]$ and on $[t_2-2\delta,t_2-\delta]$. For $n>2/\delta$ the function $\zeta_{\delta,n}=\zeta_\delta*\eta_n$ is supported in $[t_1+\frac\delta2,t_2-\frac\delta2]$, so $\varphi\zeta_{\delta,n}$, extended by zero, belongs to $C^\infty(\T\times\R)$, vanishes for $t\ge t_2$ and near $t=0$, and is admissible in \eqref{eq:D}. Since $(\varphi\zeta_{\delta,n})_t=\varphi_t\zeta_{\delta,n}+\varphi\zeta_{\delta,n}'$,
+\[
+\int_0^T\!\!\int_\T\Big(v\varphi_t+\frac12v^2\varphi_x-v\Lambda\varphi\Big)\zeta_{\delta,n}\,dx\,dt+\int_\R g(t)\zeta_{\delta,n}'(t)\,dt=0,\qquad g(t)=\int_\T v(x,t)\varphi(x,t)\,dx .
+\]
+The function $g$ is continuous on $[t_1,t_2]$, because $v\in C([t_1,t_2];L^1)$ and $\varphi$ is uniformly continuous; and $\varphi_t$, $\varphi_x$, $\Lambda\varphi$ are bounded on $\T\times[t_1,t_2]$ (Section~\ref{sec:notation}), while $v\in L^2(\T\times(t_1,t_2))$. Letting $n\to\infty$ and then $\delta\to0$, and using
+\[
+\int_\R g\zeta_\delta'=\frac1\delta\int_{t_1+\delta}^{t_1+2\delta}g-\frac1\delta\int_{t_2-2\delta}^{t_2-\delta}g\ \longrightarrow\ g(t_1)-g(t_2),
+\]
+we obtain \eqref{eq:trace}.
+
+(c) Let $\varphi\in C_c^\infty(\T\times[0,T-t_1))$ vanish for $s\ge T''$, where $T''<T-t_1$, and put $\psi(x,t)=\varphi(x,t-t_1)$. Apply (b) to $\psi$ on $[t_1,t_2]$ with $t_1+T''<t_2<T$; since $\psi(t_2)=0$, the substitution $t=t_1+s$ turns \eqref{eq:trace} into \eqref{eq:D} for $(x,s)\mapsto v(x,t_1+s)$ with datum $v(t_1)$. This function belongs to $L^2_{loc}(\T\times[0,T-t_1))$ because $v\in L^2_{loc}(\T\times[0,T))$.
+\end{proof}
+
+\begin{lemma}[Galilean invariance]\label{lem:galilei}
+Let $u$ be a distributional solution of \eqref{eq:B} on $[0,T)$ with datum $u_0$, and let $\lambda\in\R$. Then $w(x,t)=u(x-\lambda t,t)+\lambda$ is a distributional solution of \eqref{eq:B} on $[0,T)$ with datum $u_0+\lambda$.
+\end{lemma}
+
+\begin{proof}
+Given $\varphi\in C_c^\infty(\T\times[0,T))$, put $\tilde\varphi(y,t)=\varphi(y+\lambda t,t)$, again an admissible test function. Then $\varphi_t(y+\lambda t,t)=\tilde\varphi_t(y,t)-\lambda\tilde\varphi_y(y,t)$, $\varphi_x(y+\lambda t,t)=\tilde\varphi_y(y,t)$ and $(\Lambda\varphi)(y+\lambda t,t)=(\Lambda\tilde\varphi)(y,t)$. The substitution $x=y+\lambda t$ gives
+\[
+\int_0^T\!\!\int_\T\Big(w\varphi_t+\frac12w^2\varphi_x-w\Lambda\varphi\Big)
+=\int_0^T\!\!\int_\T\Big((u+\lambda)(\tilde\varphi_t-\lambda\tilde\varphi_y)+\frac12(u+\lambda)^2\tilde\varphi_y-(u+\lambda)\Lambda\tilde\varphi\Big).
+\]
+Expanding, the terms $\mp\lambda u\tilde\varphi_y$ cancel, $\int\tilde\varphi_y\,dy=0$ and $\int\Lambda\tilde\varphi\,dy=0$, and $\lambda\int_0^T\!\int\tilde\varphi_t=-\lambda\int\tilde\varphi(y,0)\,dy$. By \eqref{eq:D} for $u$ the right side equals $-\int u_0\tilde\varphi(\cdot,0)-\lambda\int\tilde\varphi(\cdot,0)=-\int(u_0+\lambda)\varphi(\cdot,0)$.
+\end{proof}
+
+\subsection{One-sided Lipschitz functions}\label{sec:onesided}
+
+\begin{lemma}\label{lem:onesided}
+Let $f\in L^1(\T)$ be real, $m=\int f$ and $\kappa\ge0$, and suppose that for a.e.\ $h\in(0,1)$ we have $f(x+h)-f(x)\le\kappa h$ for a.e.\ $x\in\T$. Then $|f(x)-m|\le\frac\kappa2$ for a.e.\ $x$. In particular $\|f\|_\infty\le|m|+\frac\kappa2$ and $\osc f\le\kappa$.
+\end{lemma}
+
+\begin{proof}
+The set $N=\{(x,h)\in\T\times(0,1):f(x+h)-f(x)>\kappa h\}$ is measurable, and almost all of its sections $\{x:(x,h)\in N\}$ are null, so $N$ is null by Tonelli's theorem. Hence for a.e.\ $x$ the inequality $f(x+h)\le f(x)+\kappa h$ holds for a.e.\ $h\in(0,1)$; integrating it over $h\in(0,1)$ and using periodicity gives $m\le f(x)+\frac\kappa2$. The map $(x,h)\mapsto(x+h,h)$ preserves the measure of $\T\times(0,1)$, so the set $\{(y,h):f(y)-f(y-h)>\kappa h\}$, the image of $N$, is null as well; hence for a.e.\ $y$ we have $f(y)\le f(y-h)+\kappa h$ for a.e.\ $h\in(0,1)$, and integrating over $h$ gives $f(y)\le m+\frac\kappa2$.
+\end{proof}
+
+\subsection{The KNS solution}\label{sec:S}
+We use the following facts from \cite{Co}. A \emph{smooth solution on $[t_1,t_2]$} is a function all of whose derivatives $\partial_x^mu$, $\partial_x^m\partial_tu$ are continuous on $\T\times[t_1,t_2]$ and which satisfies \eqref{eq:B} pointwise \cite[Definition~2.4]{Co}. For $\psi\in H^1(\T)$ there is $U_\psi\in C([0,\infty);H^1(\T))$ with $U_\psi(0)=\psi$ which is a smooth solution on every $[t_1,t_2]\subset(0,\infty)$ \cite[Lemma~2.6]{Co}, and it is the only function in $C([0,\infty);L^1(\T))$ with value $\psi$ at $t=0$ which is a smooth solution on every such interval \cite[Lemma~4.1]{Co}. For $u_0\in L^1(\T)$:
+\begin{itemize}
+\item[(S1)] \cite[Proposition~4.2(a)]{Co} If $\psi_N\in C^\infty(\T)$ and $\|\psi_N-u_0\|_1\to0$, then $U_{\psi_N}$ converges in $L^1(\T)$, uniformly in $t\ge0$, to a function $S(\cdot)u_0\in C([0,\infty);L^1(\T))$ with $S(0)u_0=u_0$, which does not depend on the choice of $(\psi_N)$. For $u_0,v_0\in L^1(\T)$ and $t\ge0$, $\int(S(t)u_0-S(t)v_0)_+\le\int(u_0-v_0)_+$ and $\|S(t)u_0-S(t)v_0\|_1\le\|u_0-v_0\|_1$. Moreover $S(t)\psi=U_\psi(t)$ for $\psi\in H^1(\T)$.
+\item[(S2)] \cite[Proposition~4.2(b)]{Co} $S(t+s)u_0=S(t)S(s)u_0$ for $s,t\ge0$.
+\item[(S3)] \cite[Proposition~4.2(c)]{Co} If $u_0\in L^2(\T)$, then $\|S(t)u_0\|_2\le\|u_0\|_2$.
+\item[(S4)] \cite[Proposition~4.2(d)]{Co} If $1<p<\infty$ and $u_0\in L^p(\T)$ has mean zero, then every solution of \eqref{eq:kns} with datum $u_0$ produced by the proof of \cite[Theorem~5.3]{KNS} equals $-S(t)(-u_0)$ for every $t>0$.
+\item[(S5)] \cite[Proposition~4.2(f) and Remark~4.3]{Co} If $u_0\in L^p(\T)$ for some $p\in(1,\infty)$, then $S(t)u_0\in H^1(\T)$ for $t>0$, and $S(\cdot)u_0$ is a smooth solution on every interval $[t_1,t_2]\subset(0,\infty)$.
+\item[(S6)] \cite[Lemma~4.4(ii)]{Co} For $t>0$ and $h>0$, $S(t)u_0(x+h)-S(t)u_0(x)\le h/t$ for a.e.\ $x$.
+\item[(S7)] \cite[Remark~4.3]{Co} If $u_0\in L^p(\T)$ for some $p\in(1,\infty)$, $v\in C([0,T];L^1(\T))$, $v(0)=u_0$, and $v$ is a smooth solution on every compact subinterval of $(0,T]$, then $v(t)=S(t)u_0$ for $0\le t\le T$.
+\item[(S8)] \cite[Theorem~A, which is Theorem~8.2(d)]{Co} If $0<r<\frac12$ and $u_0\in H^r(\T)$ is real, then $S(\cdot)u_0\in C([0,\infty);H^r(\T))$.
+\end{itemize}
+We derive some consequences.
+\begin{itemize}
+\item[(P1)] \emph{Constants are fixed points}: $S(t)c=c$ for $c\in\R$. Indeed, the constant function $c$ belongs to $C([0,\infty);L^1)$ and is a smooth solution on every interval, so $U_c=c$ by the uniqueness statement of \cite[Lemma~4.1]{Co}, and $S(t)c=U_c(t)$ by (S1).
+\item[(P2)] \emph{The mean is preserved}: $\int S(t)u_0=\int u_0$. For a smooth solution $u$, $\frac d{dt}\int u=-\int(\frac12u^2)_x-\int\Lambda u=0$; since $U_\psi\in C([0,\infty);H^1)$, $\int U_\psi(t)=\int\psi$ for $t\ge0$, and (S1) gives the claim.
+\item[(P3)] \emph{$L^q$ bounds}: $\|S(t)u_0\|_q\le\|u_0\|_q$ for $1\le q<\infty$ and $u_0\in L^q$. For $q=1$ this is (S1) with $v_0=0$ and (P1). For $q>1$ and a smooth solution $u$, $\frac d{dt}\int|u|^q=-q\int|u|^{q-2}u\,(uu_x+\Lambda u)$; here $\int|u|^{q-2}u^2u_x=\int\partial_xG(u)=0$ with $G(s)=\int_0^s|\sigma|^q\,d\sigma$, and $\int|u|^{q-2}u\,\Lambda u\ge0$ by the positivity lemma \cite[Lemma~2.3]{Co} applied with the non-decreasing function $s\mapsto|s|^{q-2}s$. Hence $\|U_{\psi}(t)\|_q\le\|\psi\|_q$ for $\psi\in C^\infty(\T)$. Take for $\psi_N$ the Fej\'er means of $u_0$; then $\psi_N\to u_0$ in $L^q$ and in $L^1$, a subsequence of $U_{\psi_N}(t)$ converges a.e.\ to $S(t)u_0$ by (S1), and Fatou's lemma gives the claim.
+\item[(P4)] \emph{Maximum principle}: if $m_0\le u_0\le M_0$ a.e., then $m_0\le S(t)u_0\le M_0$ a.e. Indeed, by (S1) and (P1), $\int(S(t)u_0-M_0)_+\le\int(u_0-M_0)_+=0$, and similarly for $m_0$.
+\item[(P5)] \emph{Boundedness for $t>0$}: by (S6), Lemma~\ref{lem:onesided} with $\kappa=1/t$, and (P2),
+\begin{equation}\label{eq:Sbound}
+\Big\|S(t)u_0-\int u_0\Big\|_\infty\le\frac1{2t}\qquad(u_0\in L^1(\T),\ t>0).
+\end{equation}
+\end{itemize}
+
+\begin{lemma}\label{lem:Sdist}
+Let $1<p<\infty$, $u_0\in L^p(\T)$ and $u(t)=S(t)u_0$. Then:
+\begin{itemize}
+\item[(a)] $\int_0^\tau\|u(t)\|_2^2\,dt<\infty$ for every $\tau<\infty$, and $u$ is a distributional solution of \eqref{eq:B} on $[0,\infty)$ with datum $u_0$;
+\item[(b)] $u\in C([0,\infty);L^r(\T))$ for every $r\in[1,p]$;
+\item[(c)] if $u_0\in L^2(\T)$, then $\int_0^T\|u(t)\|_{H^{1/2}}^2\,dt\le(T+\frac1{4\pi})\|u_0\|_2^2$ for every $T>0$; in particular $u\in\Ec(T)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) If $p\ge2$, then $\|u(t)\|_2\le\|u(t)\|_p\le\|u_0\|_p$ by (P3). If $1<p<2$, then by \eqref{eq:Sbound} and (P3), with $m=\int u_0$,
+\[
+\|u(t)\|_2^2\le\|u(t)\|_\infty^{2-p}\|u(t)\|_p^p\le\Big(|m|+\frac1{2t}\Big)^{2-p}\|u_0\|_p^p,
+\]
+which is integrable near $t=0$ because $2-p<1$. Let $\varphi\in C_c^\infty(\T\times[0,\infty))$ vanish for $t\ge T_1$, and let $0<\eps<T_1$. By (S5), $u$ is a smooth solution on $[\eps,T_1]$. Multiplying \eqref{eq:B} by $\varphi$ and integrating by parts in $t$ and in $x$, and using $\int(\Lambda u)\varphi=\int u\Lambda\varphi$, we get
+\[
+\int_\eps^\infty\!\!\int_\T\Big(u\varphi_t+\frac12u^2\varphi_x-u\Lambda\varphi\Big)+\int_\T u(\eps)\varphi(\eps)=0 .
+\]
+As $\eps\to0$, $u(\eps)\to u_0$ in $L^1$ by (S1) and $\varphi(\eps)\to\varphi(0)$ uniformly, so the last term tends to $\int u_0\varphi(0)$; and $\int_0^\eps\int|u\varphi_t+\frac12u^2\varphi_x-u\Lambda\varphi|\le C_\varphi\int_0^\eps(\|u(t)\|_1+\|u(t)\|_2^2)\,dt\to0$. This is \eqref{eq:D}.
+
+(b) For $t_0>0$, $u$ is continuous on $\T\times[t_0/2,2t_0]$ by (S5), hence continuous at $t_0$ as a map into $C(\T)$. At $t_0=0$: $u(t)\to u_0$ in $L^1$ and $\|u(t)\|_p\le\|u_0\|_p$, so $u(t)\to u_0$ weakly in $L^p$ (test first against bounded functions, which are dense in $L^{p'}$). Hence $\|u_0\|_p\le\liminf_{t\to0}\|u(t)\|_p\le\limsup_{t\to0}\|u(t)\|_p\le\|u_0\|_p$, and since $L^p$ is uniformly convex, weak convergence together with convergence of the norms gives $u(t)\to u_0$ in $L^p$; this is the argument of \cite[p.~31]{KNS}. Convergence in $L^r$, $r\le p$, follows.
+
+(c) For a smooth solution on $[\eps,\tau]$, $\frac12\frac d{dt}\|u\|_2^2=-\int u^2u_x-\int u\Lambda u=-2\pi\sum_k|k||\hat u(k,t)|^2$, so $\int_\eps^\tau\sum_{k\ne0}|k||\hat u(k,t)|^2\,dt\le\frac1{4\pi}\|u(\eps)\|_2^2\le\frac1{4\pi}\|u_0\|_2^2$ by (S3). Let $\eps\to0$ and $\tau\to T$, and add $\int_0^T|\hat u(0,t)|^2dt\le T\|u_0\|_2^2$. Together with (S3) this gives $u\in L^\infty(0,T;L^2)\cap L^2(0,T;H^{1/2})$.
+\end{proof}
+
+%END-OF-PART-ONE
+
+\begin{thebibliography}{DGV03}
+
+\bibitem[AA10]{AA}
+N.~Alibaud and B.~Andreianov, \emph{Non-uniqueness of weak solutions for the fractal Burgers equation}, Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire \textbf{27} (2010), no.~4, 997--1016; arXiv:0907.3695.
+
+\end{thebibliography}
+
+\end{document}

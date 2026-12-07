@@ -13,18 +13,16 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 46
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 47
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13),
 cww-constant (17), dilation-transport (15), dirichlet-convex (19), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16),
 jlm-constants (16), large-spaces (13), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), random-sparse-zygmund (18), respectable-interior (16), schwartz-interpolation (20),
-skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), zygmund-union (16).
+skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
 - lattice-lebesgue (N223): writer running (bc-9a7fa86f…).
 - rough-burgers (N170): writer running (bc-6888d2ae…).
-- weak-boundedness (N036): paper (21 pp.): both paper audits PASS WITH MINOR REVISIONS; revised (round 1: constant 4C via an integral argument;
-  sign fix in Prop. 7.2; NTV's Λ restored in the quotation; optional wording); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -144,7 +142,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   so all 12 non-implications are hostile-VALID;
   blind 1 (P2, P3, E1, S) timed out, then stopped with a service error (03:14 PT) — replaced by blind 1a (P2, P3): VALID, and blind 1b
   (E1, S): VALID; blind 2: S′ VALID, R and R′ INCONCLUSIVE at level 1; level-2 blind for R, R′: VALID ⇒ **N036 SOLVED** (05:24 PT):
-  none of the 12 non-trivial implications holds (ℝ², d = 1, every a > 1); P2, P3 equivalences. Paper written (21 pp.); paper audits running.
+  none of the 12 non-trivial implications holds (ℝ², d = 1, every a > 1); P2, P3 equivalences. Paper FINAL (21 pp.).
 - two-point-bellman (P120-Q4 / N209, is the two-point Bellman condition necessary for gradient inequalities on the cube?): constructor A claims answer NO
   (22:41 PT): explicit obstacles with the cube bound valid but no real two-point supersolution (Theorem A), including the source's own L¹-Poincaré obstacle
   |x| − Λy (Theorem D; cube bound by Ben-Efraim–Lust-Piquard), sharp-bound gap 1/16 (Theorem B); the least supersolution is a relaxed cube value function

@@ -158,7 +158,10 @@ and all checks pass. It checks:
 The checks are evidence for the arithmetic, not part of the proofs.
 
 ## Status
-**Both paper audits PASS WITH MINOR REVISIONS; revised (round 1, see `REVISIONS.md`); re-reviews by both auditors running.**
+**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 d464b230…, main.pdf md5 63a98649…,
+21 pp.).
+- Every required change of both audits is applied (audit 1 R1; audit 2 R1–R3), and the optional ones except audit 2 O1, O2; the
+  re-reviews' remaining optional notes (υ → ξ₂ in Lemma 7.1; Zygmund's Theorem (8.20); two wording nits) were not applied.
 - Current files: `main.tex` md5 d464b230f47a65187f6424ba10cedcc8, `main.pdf` md5 63a98649e7447f90a0d3a5a531172aae (21 pp.).
 
 ## Audits
@@ -179,4 +182,6 @@ The checks are evidence for the arithmetic, not part of the proofs.
   Prop. 7.2 correct and consistent through the proof and in R′; the restored Λ matches the journal scan, pp. 166–167; clean build; PDF matches
   source). Optional O-rr1 (υ in the proof of Lemma 7.1 prints like v; ξ₁, ξ₂ would be clearer) held back unless another round is needed.
   Waiting for audit 2's re-review.
+- 2026-12-07 07:17 PT: re-review by paper audit 2 (round 1): **PASS** (its R1–R3 and O3–O5 applied correctly; audit 1's changes correct; clean
+  build; PDF matches source; STATUS.md says Λ). Paper marked FINAL.
 
