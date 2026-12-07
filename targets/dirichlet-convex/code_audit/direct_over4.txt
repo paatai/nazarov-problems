@@ -1,0 +1,5 @@
+a/b=   4 lam=B=   50.37 A=   201.48  L=   19.2683  Lt=   16.7049  L/Lt= 1.1535  L/sqrt(lam)= 2.7149  Lt/sqrt(lam)= 2.3537  over=4
+a/b=   4 lam=B=  200.37 A=   801.48  L=   38.9626  Lt=   33.9072  L/Lt= 1.1491  L/sqrt(lam)= 2.7525  Lt/sqrt(lam)= 2.3954  over=4
+a/b=  64 lam=B=   50.37 A=  3223.68  L=   29.3423  Lt=   19.7470  L/Lt= 1.4859  L/sqrt(lam)= 4.1344  Lt/sqrt(lam)= 2.7824  over=4
+a/b=  64 lam=B=  200.37 A= 12823.68  L=   59.0401  Lt=   39.9744  L/Lt= 1.4769  L/sqrt(lam)= 4.1709  Lt/sqrt(lam)= 2.8240  over=4
+DONE

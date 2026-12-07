@@ -2,7 +2,7 @@
 
 Status: locked note, version 1.1 (2026-12-07). Maintained by the coordinator; first version by note-writer A. Version 1.1
 (note-writer A): two factual corrections (§4 item 3, §5 last bullet) and the ledger now records constructor A's claims,
-not yet checked by the checker.
+not yet checked by the checker (rows 5c, 5d' upgraded after constructor A's §5 was rewritten with diagonal layers).
 
 ## 1. Source (verbatim, exact location)
 F. Nazarov, S. Treil, A. Volberg, *The Tb-theorem on non-homogeneous spaces*, Acta Math. 190 (2003), no. 2, 151–239,
@@ -85,8 +85,9 @@ There are alternative definitions (not equivalent) that would also work."); §0.
 | 4' | d > N−1: (W1) vs (W3) | open | constructor_A §8 |
 | 5a | (E1) in ℝ², d = 1, antisymmetric smooth K, every a > 1 | [proved] (constructor A, unchecked) | constructor_A §3 |
 | 5b | (E4) in ℝ², d = 1, symmetric smooth K, every a > 1 ("Example S") | [proved] (constructor A, unchecked) | constructor_A §4 |
-| 5c | (E3) in ℝ², d = 1 ("Example S°", concentric circles) | [conditional on the arc versions of constructor_A Lemmas 4.3–4.4 and cube/annulus crossing bounds] | constructor_A §5 |
+| 5c | (E3) in ℝ², d = 1, symmetric smooth K, every a > 1 ("Example S′", diagonal layers, no spine) | [proved] (constructor A, unchecked) | constructor_A §5 |
 | 5d | (E2), cube half: (W2)_a ∧ ¬(W1) in ℝ², d = 1, symmetric smooth K ("Example R") | [proved] (constructor A, unchecked) | constructor_A §6.2 |
-| 5d' | (E2), ball half: (W4)_a ∧ ¬(W3) (circle version of R) | [conditional on X°, as 5c] | constructor_A §6.2 |
+| 5d' | (E2), ball half: (W4)_a ∧ ¬(W3) in ℝ², d = 1, symmetric smooth K ("Example R′", diagonal layers) | [proved] (constructor A, unchecked) | constructor_A §5.1 |
+| 5f | Hence in ℝ², d = 1, all 12 non-trivial implications fail, for every a > 1 | [proved] (constructor A, unchecked; from 5a–5d') | constructor_A §0 |
 | 5e | Lemma Q (dyadic martingale model), growth ≍ n^{1/4} (lower bound by construction, matching upper bound) | [proved] (constructor A, unchecked) | constructor_A §6 |
 | 6 | Examples for general N ≥ 2, d ≤ N−1 | open | constructor_A §8 |

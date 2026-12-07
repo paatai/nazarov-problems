@@ -50,7 +50,7 @@ the paper's proofs line by line. Verdicts are on the paper's text.
 | Lemma 2.1 (e) | trig. polynomial Φ_η = Σ_{abs(j)≤N}: Φ_η(g − S_N g) has no negative frequencies, so H_{Φ_η} has finite rank; q = ∞: L^1 separable ⇒ weak-* sequential compactness, H^∞ weak-* closed; maximizing vector incl. q = ∞ | VALID |
 | Lemma 2.2, rank constancy (minors in H^{p'/k}) | compression argument; constant unitaries | VALID |
 | Thm 2.5 (BNP U) | U*U = I; AU* = zQ; ‖Θ_U(ζ)‖_{S₁} = tr A = 1, rank 2; d_U = 1; BNP Lemma 5.3 (C = C* analytic ⇒ constant); f with ‖f‖_q = 1, ‖H_Uf‖ = 1 ⇒ abs(f) = 1, Uf ∈ H²₋; ff*U* ∈ H^∞₀; F = (z̄ff*U*)Q^{−1} ∈ H^∞; AF* = ff* = FA; tr(BC) = (c₁₁−c₂₂)α + c₂₁β + c₁₂β̄ + c₂₂ ≡ 1 ⇒ C = I (rank 2), contradiction; example α = ½ + a cos2θ, β = be^{iθ}, a²+b² < ¼ satisfies the hypotheses | VALID |
-| Example 2.6 | Θ = zE₁₁, H_{Φ₀}e₁ = z̄e₁ | VALID |
+| Example 2.7 | Θ = zE₁₁, H_{Φ₀}e₁ = z̄e₁ | VALID |
 | Lemma 3.1 (a)–(e) | φ_r′, φ_r^{−1} = φ_{−r}; branch identity (c) (1 − rφ_{−r}(w) = (1−r²)/(1+rw), Re(1+rw) > 0); (d); abs(φ_r′) = P_r and ζφ_r′/φ_r = P_r; change of variables; (e) via abs(1−rζ) ≥ δ/2 | VALID |
 | Lemma 3.2 (i)–(vi) | isometries; V^s_{−r}V^s_r = id; H^t → H^t (polynomials + closedness), H^∞ via V⁰ = V^{1/2}·(φ_r′)^{−1/2}, (φ_r′)^{−1/2} = (1−r²)^{−1/2}(1−rz); V^{1/2} unitary, commutes with P₋; V_{−r} = RV_rR | VALID |
 | Prop 3.3 (a)–(d), Remark 3.4 | H_{V_rΦ}V^{1/q}_r = V^{1/2}_rH_Φ (uses 1/p + 1/q = 1/2; for q = ∞ read V⁰); V^# isometric, onto H^{p'}_0, inverse zV^{1/p'}_{−r}(z̄·); tr(V_rΦ·V^#_rΘ) = tr(ΦΘ)∘φ_r·P_r; general automorphisms ψ = λφ_r(μ̄z) | VALID |

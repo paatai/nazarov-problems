@@ -98,4 +98,10 @@ Books [BE95], [Le], [Tu] and Remez's note [Re]: standard data, not re-checked.
   Remarks 3.3, 5.2 all VALID; sources, conditional labels, novelty wording, Q6 stated as open; build clean, PDF bit-identical to a date-pinned rebuild.
   Required: R1 (l. 641) a sentence in the proof of Theorem C is false in general (counterexample in the report) — restrict it to d_c > 0 and to cluster runs
   starting after a positive gap (results unaffected); R2 (l. 673) ∏_{j≤m} → ∏_{2≤j≤m}. Paper audit 2 pending.
+- 2026-12-06 23:46 PT: paper audit 2 finished (`AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS** — all six beyond-the-list items, derived before reading the
+  proofs, VALID (Lemma 6.4, Prop. 6.5 / Remark 6.6, Prop. 8.1, Cor. 8.2, Example 8.3, Prop. 8.7); Lemma 2.5(v), Cor. 2.6, Lemmas 8.4, 8.5, Theorem D and the
+  Theorem C induction/freezing check out; `constants.py` reproduces byte for byte (33/33), `worst_case.py` identical through 36/53 rows (rest spot-checked,
+  T values and Table 1 verified); PDF rebuilds bit-identically; metadata and closing line fine. Required (both coincide with audit 1's): R1 (ll. 640–641)
+  two sentences of the proof of Theorem C false as worded (counterexamples given; true for the groups the proof uses; fix specified); R2 (l. 673) Remark
+  7.3(a): C_m = ∏_{2≤j≤m} jΓ_j. Optional O1–O8. Reviser launched.
 

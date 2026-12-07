@@ -1,0 +1,26 @@
+B(1/2,1/4)                 = 5.244115109  check int_R (1+u^2)^(-3/4) du = 5.244115109
+Lt upper  2/pi^2*2sqrt2*B  = 3.005712654 (claimed 3.0057)
+Lt lower  4sqrt2/pi        = 1.800632632 (claimed 1.8006)
+2/(pi sqrt6)               = 0.2598989337 (claimed 0.2599)
+0.25990.../3.0057...       = 0.08646832338 (claimed >= 0.0864)
+16 zeta(3)/pi^2            = 1.948701252 (claimed <= 1.949)
+32 zeta(2)/pi^2            = 5.333333333 (claimed 16/3 = 5.3333333 )
+sqrt(16/3)                 = 2.309401077 (claimed 2.309)
+2 sqrt(16 zeta3/pi^2)      = 2.791917801 (claimed 2.792)
+2 sqrt3/pi                 = 1.102657791 (claimed 1.103)
+2.309+2.792 exact          = 5.101318878 (claimed 5.101)
+pi/(2sqrt2)                = 1.110720735 (claimed 1.111)
+5.101/(sqrt2*1.8006)       = 2.003283239 (claimed 2.003)
+sum                        = 3.114003973 (claimed <= 3.12)
+1.103/(sqrt2*1.8006)       = 0.4330127019 (claimed <= 0.434)
+Prop D: Lt upper           = 3.574414874 (claimed 3.575)
+Prop D: sqrt(16sqrt2/pi^2) = 1.514145526 (claimed 1.514)
+Prop D: 1.514/(sqrt2*1.8006)= 0.5946035575 (claimed 0.595 / 0.60)
+Prop D: 3.575*sqrt6*pi     = 27.50619113 (claimed < 28)
+Thm E: int_{|x|<1/2}|x|^-3/2 = 8.885765876  2sqrt2 pi = 8.885765876
+
+Grid checks of the inequalities in the proof of Corollary C (b=1):
+  U1: (a^2b^2/pi^2) sum_{n1!=0} / (16b/3) (<=1): worst = 0.24500
+  U2a: s0/(1.949 a^2) (<=1): worst = 0.43739
+  low(alpha>=b): sum*alpha^2 (>=1): worst = 1.97862
+  U2b: s0/(3/(pi^2 x1^2)) (<=1): worst = 0.66600

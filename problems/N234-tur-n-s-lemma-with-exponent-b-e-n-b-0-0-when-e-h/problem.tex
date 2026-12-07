@@ -34,7 +34,11 @@
 \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~6
 (anchor \texttt{\#pr6}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q6.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: if the frequencies have spread
+$\Lambda\le K(n-1)$, the inequality holds with $B(x)=7.2\max\{\sqrt x,(Kx)^{1/3}\}$ and $\epsilon_n=0$, and for spread $\Lambda\le\kappa(n-1)$
+with $\kappa\to0$ the optimal rate is $\log\frac{1+\sqrt x}{1-\sqrt x}$; the answer is also yes for any fixed number of polynomial-like
+clusters of frequencies at arbitrary positions and for any number of clusters of bounded size on a lattice; the sup form is equivalent to an
+$L^2$ concentration form; the question remains open in general; paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -97,7 +101,47 @@ $B(x)=Ax$ in the periodic setting.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Partial result; the question remains open.} For $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ let $\Lambda=\max_k\rho_k-\min_k\rho_k$ be the
+spread of its frequencies, let $x=|E|$, and let $L(x)=\log\frac{1+\sqrt x}{1-\sqrt x}=2\sqrt x\,(1+O(x))$.
+\begin{itemize}
+\item[(i)] \emph{Bounded spread.} If $u=\max\{\sqrt x,(\Lambda x/(n-1))^{1/3}\}\le\frac12$, then
+$\sup_I|P|\le e^{7.2u(n-1)}\sup_{I\setminus E}|P|$; the blind reconstruction gives the constant $5.94$ in place of $7.2$. Hence the problem
+has a positive answer for sums with $\Lambda\le K(n-1)$, with $B(x)=7.2\max\{\sqrt x,(Kx)^{1/3}\}$ for $x\le\min\{\frac14,\frac1{8K}\}$ and
+$\epsilon_n=0$. Consequently, a family of counterexamples with $\sup_{I\setminus E}|P|\le e^{-cn}\sup_I|P|$ for a fixed $c>0$ and $|E|\to0$
+must have $\Lambda|E|\ge\min\{\frac18,(c/7.2)^3\}(n-1)$.
+\item[(ii)] \emph{Sharp rate for small spread.} Let $\mathcal M_n(x;\kappa)$ be the supremum of $\sup_I|P|/\sup_{I\setminus E}|P|$ over
+$n$-term sums with $\Lambda\le\kappa(n-1)$ and measurable sets with $|E|\le x$. Then
+$\lim_{\kappa\to0}\limsup_{n\to\infty}\frac1{n-1}\log\mathcal M_n(x;\kappa)=L(x)$; the lower bound comes from the Chebyshev example recalled
+above.
+\item[(iii)] \emph{Clusters.} Fix $m\ge1$ and $\kappa\in(0,1]$. For $P=\sum_{c=1}^me^{i\omega_ct}p_c$ with arbitrary $\omega_c\in\R$ and $p_c$ an
+$n_c$-term sum with frequencies in $[0,\kappa(n_c-1)]$, $\sum_cn_c=n$, the problem has a positive answer with some $B_m(0+)=0$ and bounded
+$\epsilon_n$ (the constants are of size $e^{O(m^2)}$, not uniform in $m$). For any number of clusters of bounded size on a lattice,
+$P=\sum_{j<m}e^{ijDt}h_j$ with $h_j$ an $s_0$-term sum with frequencies in $[0,\Lambda_0]$ and $m-1\le\kappa(n-1)$, one has
+$\sup_I|P|\le C\sqrt m\,e^{B(x)(n-1)}\sup_{I\setminus E}|P|$ for every spacing $D>0$, with $B(x)=O(x^{1/6})$; here $C$ and the implied
+constant depend on $s_0$, $\Lambda_0$ and $\kappa$. For both results the blind reconstruction was at level~2: the statements of the key lemmas
+were given to the reconstructor, their proofs were not.
+\item[(iv)] \emph{$L^2$ form.} Up to a factor $|F|$ and terms of order $\log n$ in the exponent, the problem is equivalent to the $L^2$
+concentration bound $\int_I|P|^2\le e^{2B(|F|)n+o(n)}\int_{I\setminus F}|P|^2$ for measurable $F\subset I$ of small measure (in one direction
+with $B$ replaced by $x\mapsto\sup_{0<y\le2x}B(y)$). The proof uses a known whole-interval Nikolskii inequality,
+$\sup_I|P|\le\frac{\pi n}2\|P\|_{L^2(I)}$ for $n$-term sums.
+\end{itemize}
+
+\noindent\emph{Open:} the question in general. By (i) and (iii), a counterexample needs spread of order at least $n/|E|$ and a number of
+clusters that tends to infinity as $|E|\to0$, for instance many large clusters at intermediate scales.
+\end{quote}
+Mechanism: around a point where $|P|$ is maximal, on a window of length $h>x$, factor $P=Ce^{\beta z}QR$, where the polynomial $Q$ collects
+the zeros of $P$ near the window (at most $n-1+\Lambda h/(2\pi\theta)$ of them, $0<\theta\le\frac12$) and $Ce^{\beta z}R$ has no zeros near
+the window. The sharp Remez inequality for $Q$ gives the main term $L(x/h)$ per zero, and the oscillation of $\log|Ce^{\beta z}R|$ over the
+window is at most $6.32\,\theta(n-1)+1.17\,\Lambda h$; choosing $h$ and $\theta$ gives (i) and (ii). The cluster results combine (i) for single
+clusters with an induction on the number of clusters, in which groups of frequencies separated by large gaps are handled by a relative
+freezing lemma, and, on a lattice, with an estimate over the periods of $e^{iDt}$ that carry at least half of the $L^2$ mass.
+
+Audit record: \texttt{targets/turan-small-sets/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets: partial results on a question of Nazarov}
+(\texttt{paper/turan-small-sets/main.tex}; paper in preparation).
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of

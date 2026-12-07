@@ -34,7 +34,12 @@
 \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~5
 (anchor \texttt{\#pr5}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q5.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: the question reduces to sets $E$
+that are unions of at most $n-1$ arcs; with probability tending to $1$, arithmetic progressions in $A_n$ force every admissible $F$ to
+satisfy $F(x)\le\gamma x^{2\ell-1}$ with $\ell=\lceil2/(1-p)\rceil-1\ge4$; with probability tending to $1$ a bound depending only on $|E|$
+holds for every dilate of a union of up to about $n^{1-p-\varepsilon}$ arcs, with sharp exponents for arcs and periodized arcs; at a fixed
+confidence level, large sets and every fixed set are covered; general sets remain open; paper in preparation --- see the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -96,7 +101,41 @@ $\frac12<p<1$ only the case of $|E|$ close to $2\pi$, from the uniform $\Lambda(
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Partial result; the question remains open.} Write $m=\mu(E)=|E|/(2\pi)$, and for $j\in\{1,2\}$ let $\ell_j=\lceil j/(1-p)\rceil-1$,
+the largest $\ell$ with $\ell(1-p)<j$; thus $\ell_2\ge4$. A \emph{periodized arc} is a set $\{x:Dx\in I\}$ with $D\in\N$ and $I$ an arc.
+\begin{itemize}
+\item[(i)] \emph{Reduction.} The question has a positive answer if and only if it has a positive answer for sets $E$ that are unions of at
+most $n-1$ arcs.
+\item[(ii)] \emph{Necessary decay of $F$.} With probability tending to $1$, $A_n$ contains arithmetic progressions of length $\ell_2$, and
+then $C(E,A_n)\ge\gamma\,m^{-(2\ell_2-1)}$ for some periodized arc $E$ with $\mu(E)=m$. Hence every admissible $F$ satisfies
+$F(x)\le\gamma'x^{2\ell_2-1}$, with constants depending only on $p$.
+\item[(iii)] \emph{Dilates of unions of arcs.} For every $\varepsilon>0$ there is $s=s(p,\varepsilon)$ such that, on one event of probability
+tending to $1$, $C(E,A_n)\le4\cdot28^{2s-2}m^{-(2s-1)}$ for every set $E=\{x:Dx\in F\}$ with $D\in\N$ and $F$ a union of at most
+$\kappa(m,n)$ arcs, where $\kappa(m,n)\ge c(m)\,n^{1-p-\varepsilon}/\log n$. In particular the question has a positive answer when $E$ is
+restricted to dilates of unions of at most $k$ arcs, for every fixed $k$.
+\item[(iv)] \emph{Sharp exponents.} Let $m$ be fixed and $j\in\{1,2\}$ with $j/(1-p)\notin\Z$. With probability tending to $1$, the largest
+value of $C(E,A_n)$ over arcs $E$ ($j=1$), respectively over periodized arcs $E$ ($j=2$), with $\mu(E)=m$ lies between
+$\gamma\,m^{-(2\ell_j-1)}$ and $4\cdot28^{2\ell_j-2}m^{-(2\ell_j-1)}$.
+\item[(v)] \emph{Large sets and fixed sets.} At any fixed confidence level, for instance $0.99$, and with constants independent of $n$:
+$C(E,A_n)\le2$ when $\mu(E)$ is close to $1$ (as recalled above), and, using \cite{Bou}, $C(E,A_n)$ is bounded in terms of $\mu(E)$ for every
+fixed set $E$, and uniformly over every family of sets that is compact in $L^1$.
+\end{itemize}
+
+\noindent\emph{Open:} the question itself, for general sets $E$, which may be chosen after $A_n$. By (i) and (iii) it remains to treat
+unions of more than about $n^{1-p-\varepsilon}$ and at most $n-1$ arcs that are not dilates of unions of fewer arcs.
+\end{quote}
+Mechanism: for a fixed spectrum in $\{1,\dots,n\}$ the worst set of given measure is a sublevel set of $|P|^2$, a trigonometric polynomial
+of degree at most $n-1$, which gives (i). A progression $a+d\{0,\dots,\ell-1\}$ in $A_n$ carries the polynomial $e^{iat}(e^{idt}-1)^{\ell-1}$,
+which is small on a short periodized arc around the points where $e^{idt}=1$; such progressions exist with high probability when
+$\ell(1-p)<2$, which gives (ii). For (iii) and (iv), with high probability every arithmetic progression of length $n^{1-p-\varepsilon}$
+contains at most $s$ points of $A_n$; this splits $A_n$ into bounded clusters, each cluster is controlled by Nazarov's form of Tur\'an's
+lemma \cite[Theorem~1.4]{Naz93}, and the interaction between clusters is bounded by a Schur test.
+
+Audit record: \texttt{targets/random-sparse-zygmund/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili (\texttt{paper/random-sparse-zygmund/}; paper in preparation).
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of

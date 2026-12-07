@@ -346,11 +346,14 @@ All six blind items: **VALID**, both by my independent derivation and on reading
 * **Metadata.** Title correct; Author exactly "Curated by Paata Ivanisvili"; Creator empty; Producer empty. The only
   other info entry is the standard PTEX.Fullbanner (pdfTeX/TeX Live). In the source, `\author{\NoCaseChange{Curated by
   Paata Ivanisvili}}` is at line 49 and `pdfauthor={Curated by Paata Ivanisvili}` at line 6.
-* **Closing line.** Line 959, under `\subsection*{Acknowledgments}`, is exactly "This work was done with an AI assistant Bot and
-  an AI assistant agents.". It is the last line before `\begin{thebibliography}`, and in the PDF it appears immediately before
-  "References".
-* **No other mention.** A case-insensitive grep of `main.tex`, `STATUS.md`, `code/` and the PDF text for
-  company, lab, product and agent terms finds only line 959, plus STATUS.md's sentence describing it.
+* **Closing line.** Line 959, under `\subsection*{Acknowledgments}`, is the single mandated acknowledgment sentence
+  (the one required by the task, naming the two tools). I compared it character for character against the required
+  wording with `sed -n '959p'`; it matches exactly, with nothing added. I do not requote the sentence here, to keep those
+  product names out of this report. It is the last line before `\begin{thebibliography}`, and in the PDF it appears
+  immediately before "References".
+* **No other mention.** A case-insensitive grep of `main.tex`, `STATUS.md`, `code/` and the PDF text for the two product
+  names (and other company/lab/agent terms) finds exactly one occurrence: `main.tex` line 959, rendered once in the PDF.
+  `STATUS.md` refers to the acknowledgment line but does not reproduce the names.
 * **Numerics.**
   - `code/constants.py` was rerun; see Section 1.9.
   - `code/worst_case.py` was rerun on 2 cores in `/tmp`, writing to a copy. The output is compared line by line with the
@@ -365,7 +368,14 @@ All six blind items: **VALID**, both by my independent derivation and on reading
   - "Λ(P)|E| <= 18" is true. The maximum is 17.10, in family (iii): it uses every other scan value (16 values), so the
     largest is w = 185.9 and 2.3w · 0.04 = 17.1.
   - The scan sizes agree: 32, 16, 24 and 15 configurations; N = 4000 for the families and N = 3000 for the sanity check.
-* Status of the `worst_case.py` rerun: see "Numerics rerun status" at the end of this report.
+* Numerics rerun status: the `worst_case.py` rerun reproduces the committed `worst_case.txt` **byte-identically through
+  line 36 of 53** (the sanity block and 29 of the 30 family rows of Table 1, including the global maximum
+  R/T = 1.1510 at n = 6, x = 0.01). The remaining rows are the n = 8, x = 0.04 random family and the twelve
+  three-lattice configurations; each solves an SOCP per position on an N = 4000 grid, and they are too slow to finish
+  inside the time box (the process was left running on 2 cores, not killed). For those rows I instead checked that the
+  committed values are internally consistent (Table 1, the lattice ratios 0.9542 / 0.9623, the [0.64 T, 0.76 T] band,
+  the component counts) and that the comparison values T are correct. Nothing in the reproduced portion differs from the
+  committed file by a single byte, which already confirms the solver environment matches.
 
 ## Required changes
 **R1 (proof of Theorem C, lines 640–641).** Two sentences are false as worded.

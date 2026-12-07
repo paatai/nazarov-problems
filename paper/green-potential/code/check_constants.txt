@@ -1,0 +1,63 @@
+Part 1. Elementary inequalities and constants
+------------------------------------------------------------
+[OK ] Lemma 5.2(a): (sqrt5+sqrt6)/2 < 5/2   (2.342779)
+[OK ] Lemma 5.2(a): c1 = (1 - m(1/2))/3 > 0   (c1 = 0.077161)
+[OK ] Lemma 5.3(e): 18*64*4*2 = 9216
+[OK ] Lemma 5.3(e): area of A is (pi/3)*((2r)^2 - r^2)/2 = pi r^2/2
+[OK ] Thm 5.4(ii): (1/2)(1/256)(sqrt3/4) = sqrt3/2048
+[OK ] Thm 5.4(iii): (1/2)(1/16)(1/4)*2 = 1/64 and (pi/3)/64 = pi/192
+[OK ] Thm 5.4(iv): (1/16)(1/20) = 1/320 and (pi/3)/320 = pi/960
+[OK ] Prop 4.3(a): min_u (1+u)^2+2u^2 = 2/3 at u = -1/3
+[OK ] Prop 4.3(d): (pi/4)(1/2)(pi/8)(3Q^2+2Q)Q = (pi^2/64)Q^2(3Q+2)
+[OK ] Lemma 6.1: (3/4)(3/2)^6 - 6 > 0   (= 2.5430)
+[OK ] Lemma 6.1: 2^(-k-7)/(2*3^(-k-7)) = (3/4)(3/2)^(k+6), k = 0..5
+[OK ] (G1): 3^alpha = 2
+[OK ] (G2): (2/9)^m = (3^-m)^(2-alpha), m = 0..6
+[OK ] (G3): sum_{m<k} 2^(k-m-1) 3^(m+1) <= 3*3^k, k = 0..12
+[OK ] (G4): 36/5 + 63/5 = 99/5 and (7/5)*9 = 63/5
+[OK ] Prop 6.4: 8 sqrt(A B') = 36 C_F c0^(alpha-2)
+[OK ] Prop 6.4: s_k (c0 3^(-k-1))^(2(alpha-1)) = (9/4) c0^(-2(1-alpha)) 2^-k, k = 0..8
+[OK ] Prop 6.4: 2 sum_{k>=0} min(A 2^-k, B Om^2 2^k) <= 8 sqrt(AB) Om (Om on a grid)
+      alpha = 0.630930, c0 = 3^-6 = 1.371742e-03
+      C_F = 10.8380, C_sigma = 3.4747e+05, C_3 = 1.0523e+07
+      C' = 3.8812e+06, A_2 bound 32C'/(2-alpha) = 9.0718e+07
+      C_Sigma = 3.3016e+06, T^2 bound = 4.3165e+07
+[OK ] Lemma 7.1(b): (3/8) sqrt(9/5) < 1   (0.5031)
+[OK ] Lemma 7.1: eps_N (d_N/2)^-2 = 1/4 and 2 eps_N/d_N^2 = 1/8
+[OK ] (7.1): 2^(-n-1) - (25/128) 8^-n >= 2^(-n-2), n = 1..40
+[OK ] (7.1): 1/16 + 17/128 = 25/128
+[OK ] Prop 7.3: Sigma bound (partial sums, n,m <= 40) <= 288/525 < 1   (0.548571)
+[OK ] Prop 7.3: ||W||_1 <= (9/5)/7 = 9/35
+[OK ] Lemma 7.4: rho = c0/8 < 1e-3   (rho = 1.7147e-04)
+[OK ] Lemma 7.4(a): 4 C_3 rho^2 / 9 = 11/80
+[OK ] Lemma 7.4(a): (576/(5 pi))(1 + 1/7) = 4608/(35 pi) < 42   (41.9078)
+[OK ] Lemma 7.4(a): other copies contribute < 42 for N = 3..29
+[OK ] Lemma 7.4(a): 42 <= (1/20) 9/(pi rho^2)   (4.8719e+06)
+[OK ] Lemma 7.4(a): 4/5 - 11/80 - 1/20 >= 1/2
+[OK ] Lemma 7.4(a): 16/9 + 11/80 + 1/20 <= 3
+[OK ] Lemma 7.4(b): (1/2)(12/25)(16/25) = 96/625
+[OK ] Lemma 7.4(d): (17/16)^2 + rho^2/9 <= 25/16
+[OK ] Lemma 7.4(d): 64(1 + 1/7) = 512/7 < (16/25) 512
+[OK ] Lemma 7.4: rho|G_z| + eps <= (3/16) c0 |G_z|
+[OK ] Lemma 7.4(ii): 1 - 3/16 = 13/16 and 2 rho = c0/4 <= (13/16) c0
+[OK ] Lemma 7.4: 8 eps_N = c0^2 9^-N/2 <= rho 3^-N for N >= 1
+[OK ] (7.4): 1/(1 + 1/16) = 16/17 >= 4/5
+[OK ] (7.5): (a^2 - eta^2)/(a^2+eta^2)^2 >= 12/(25 a^2) for a >= 2 eta (grid)
+[OK ] Prop 7.5: (2/9)(16/25)(1/2)(1/12)(96/625) = (c4 pi^2)/9 with c4 pi^2 = 128/15625
+      c4 = 8.300231e-04, c_star = pi c4 rho/(27 sqrt2) = 1.170965e-08
+[OK ] Lemma 8.1: cot(1) > 1/2   (cot 1 = 0.6421)
+[OK ] Lemma 8.1: x cot x decreasing on (0,1] (grid)
+[OK ] Cor 8.2: log2/(16 sqrt2) >= 1/36   (0.03063 vs 0.02778)
+[OK ] Cor 8.2: (1-rho)^2 + 2 rho (1-cos t) <= 2 delta^2 for 1-delta <= rho < 1, |t| <= delta (grid)
+
+Part 2. Commutator identities on random trigonometric polynomials
+------------------------------------------------------------
+[OK ] Lemma 5.1: H(tf) - tHf = -2i fhat(-1)   (max error 0.00e+00)
+[OK ] (3.1): H(bf) - bHf = -2i(1-|z|^2)(int f k dm) K   (max error 1.21e-14)
+
+Part 3. Zeros of the Hilbert transform of the Cantor measure (Lemma 6.1)
+------------------------------------------------------------
+[OK ] Lemma 6.1: H omega(a + c0|G|) > 0 > H omega(b - c0|G|) in all 15 gaps of generations 0-3
+      min over these gaps of dist(z, R minus G)/|G| = 0.3067   (Lemma 6.1 guarantees >= c0 = 1.37e-03)
+
+ALL CHECKS PASSED

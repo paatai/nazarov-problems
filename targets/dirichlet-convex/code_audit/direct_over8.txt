@@ -1,0 +1,16 @@
+a/b=   1 lam=B=   25.37 A=    25.37  L=    9.9026  Lt=    9.0123  L/Lt= 1.0988  L/sqrt(lam)= 1.9660  Lt/sqrt(lam)= 1.7893  over=8
+a/b=   1 lam=B=   50.37 A=    50.37  L=   14.1564  Lt=   12.9430  L/Lt= 1.0937  L/sqrt(lam)= 1.9946  Lt/sqrt(lam)= 1.8237  over=8
+a/b=   1 lam=B=  100.37 A=   100.37  L=   20.1907  Lt=   18.5151  L/Lt= 1.0905  L/sqrt(lam)= 2.0153  Lt/sqrt(lam)= 1.8481  over=8
+a/b=   1 lam=B=  200.37 A=   200.37  L=   28.7464  Lt=   26.4049  L/Lt= 1.0887  L/sqrt(lam)= 2.0308  Lt/sqrt(lam)= 1.8654  over=8
+a/b=   4 lam=B=   25.37 A=   101.48  L=   13.5270  Lt=   11.6828  L/Lt= 1.1578  L/sqrt(lam)= 2.6856  Lt/sqrt(lam)= 2.3195  over=8
+a/b=   4 lam=B=   50.37 A=   201.48  L=   19.2581  Lt=   16.7049  L/Lt= 1.1528  L/sqrt(lam)= 2.7135  Lt/sqrt(lam)= 2.3537  over=8
+a/b=   4 lam=B=  100.37 A=   401.48  L=   27.4250  Lt=   23.8250  L/Lt= 1.1511  L/sqrt(lam)= 2.7374  Lt/sqrt(lam)= 2.3781  over=8
+a/b=   4 lam=B=  200.37 A=   801.48  L=   38.9531  Lt=   33.9072  L/Lt= 1.1488  L/sqrt(lam)= 2.7519  Lt/sqrt(lam)= 2.3954  over=8
+a/b=  16 lam=B=   25.37 A=   405.92  L=   17.1042  Lt=   13.1197  L/Lt= 1.3037  L/sqrt(lam)= 3.3958  Lt/sqrt(lam)= 2.6047  over=8
+a/b=  16 lam=B=   50.37 A=   805.92  L=   24.3127  Lt=   18.7293  L/Lt= 1.2981  L/sqrt(lam)= 3.4257  Lt/sqrt(lam)= 2.6390  over=8
+a/b=  16 lam=B=  100.37 A=  1605.92  L=   34.5413  Lt=   26.6825  L/Lt= 1.2945  L/sqrt(lam)= 3.4478  Lt/sqrt(lam)= 2.6633  over=8
+a/b=  16 lam=B=  200.37 A=  3205.92  L=   49.0361  Lt=   37.9445  L/Lt= 1.2923  L/sqrt(lam)= 3.4642  Lt/sqrt(lam)= 2.6806  over=8
+a/b=  64 lam=B=   25.37 A=  1623.68  L=   20.6745  Lt=   13.8420  L/Lt= 1.4936  L/sqrt(lam)= 4.1046  Lt/sqrt(lam)= 2.7481  over=8
+a/b=  64 lam=B=   50.37 A=  3223.68  L=   29.3322  Lt=   19.7470  L/Lt= 1.4854  L/sqrt(lam)= 4.1329  Lt/sqrt(lam)= 2.7824  over=8
+a/b=  64 lam=B=  100.37 A=  6423.68  L=   41.6258  Lt=   28.1192  L/Lt= 1.4803  L/sqrt(lam)= 4.1549  Lt/sqrt(lam)= 2.8067  over=8
+a/b=  64 lam=B=  200.37 A= 12823.68  L=   59.0304  Lt=   39.9744  L/Lt= 1.4767  L/sqrt(lam)= 4.1702  Lt/sqrt(lam)= 2.8240  over=8

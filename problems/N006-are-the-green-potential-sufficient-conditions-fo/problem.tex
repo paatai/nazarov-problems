@@ -32,7 +32,11 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman functions and two weight inequalities for Haar multipliers}, J. Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928; DOI 10.1090/S0894-0347-99-00310-0; arXiv:math/9711209. Location: \S8, p.~29 of the arXiv PDF (the question), Theorems~8.2 and 8.3 on p.~30.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: no, boundedness of
+$H\colon L^2(w^{-1})\to L^2(v)$ forces only (8.1): conditions (8.2), (8.3) and both conditions of Theorem~8.3 fail for explicit pairs with $H$
+bounded, also with weights positive almost everywhere, and (8.4) fails for an absolutely continuous version of a Cantor-type pair of Lacey,
+Sawyer and Uriarte-Tuero, with weights that vanish outside an arc, as the formulation of the source allows; whether (8.4) alone is necessary
+for weights positive almost everywhere remains open; paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -72,7 +76,41 @@ Are these conditions necessary? That is, does boundedness of $H:L^2(w^{-1})\to L
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: no.} Boundedness of $H\colon L^2(w^{-1})\to L^2(v)$ implies (8.1) and none of the other conditions. Boundedness is
+understood as $\|H(\varphi w)\|_{L^2(v)}\le C\|\varphi\|_{L^2(w)}$; this makes sense for finite positive measures $w,v$, so weights may vanish on
+sets, as in the operator form $M_v^{1/2}HM_w^{1/2}$ used in \cite{NTV}.
+\begin{itemize}
+\item[(i)] Condition (8.1) is necessary: $\sup_{z\in\mathbb D}w(z)v(z)\le\|H\|^2_{L^2(w^{-1})\to L^2(v)}$ (known).
+\item[(ii)] For one-weight pairs $w=1/v$ with $v\in A_2$, all the conditions (8.1)--(8.4) and both conditions $M\le Cw$, $N\le Cv$ of
+Theorem~8.3 hold (known in substance). So a counterexample must be a genuinely two-weight pair.
+\item[(iii)] Conditions (8.2) and (8.3) and both conditions $M\le Cw$, $N\le Cv$ of Theorem~8.3 are not necessary: there are explicit pairs
+for which $H$ is bounded and each of these four conditions fails for every $C$, including pairs with both weights positive almost everywhere
+(in those examples $w^{-1}$ and $\log w$ are not integrable).
+\item[(iv)] Condition (8.4) is not necessary in this formulation: an absolutely continuous version, supported in an arc, of the Cantor-type pair
+of Lacey, Sawyer and Uriarte-Tuero (a Cantor measure and point masses at zeros of its Hilbert transform in the gaps of the Cantor set) has $H$
+bounded and $\|H_0\|_{L^2(w^{-1})\to L^2(v)}=\infty$. For the Cantor-type pair itself, boundedness of $H$ follows from the two-weight
+characterization \cite{LSSUT,L}, after checking the Poisson $A_2$ condition and both testing conditions on all intervals. The pair is known;
+that it violates (8.4) is new as far as we can tell.
+\item[(v)] Bounded weights always satisfy (8.4): $\|H_0\|_{L^2(w^{-1})\to L^2(v)}\le\pi\sqrt{\|w\|_\infty\|v\|_\infty}$.
+\end{itemize}
+
+\noindent\emph{Open:} whether (8.4) alone is necessary for weights that are positive almost everywhere (or doubling).
+\end{quote}
+Mechanism: (8.1) follows by testing $H$ against Blaschke factors: the commutator of $H$ with multiplication by the Blaschke factor at $z$ has
+rank one, and its norm from $L^2(w^{-1})$ to $L^2(v)$ is $2\sqrt{w(z)v(z)}$. For (8.2), (8.3) and the conditions of Theorem~8.3, Poisson
+tails suffice: if $w$ is concentrated in a narrow smeared atom at positive distance from the support of $v$, then $H$ is bounded for a trivial
+reason, while near the atom $G(|v'|^2w)/v$ is comparable to the logarithmic potential of the atom, and the constants in all four conditions
+are at least of order $\log(1/\text{width})$ at bounded $\|H\|$. A sequence of atoms of shrinking widths gives a single pair, and adding a
+small positive function to both weights makes them positive almost everywhere. Condition (8.4) is not broken by separated supports or by bounded weights. Testing $H_0$ against $v$ gives a
+necessary condition for (8.4), a global sum over the point masses of $w$, which diverges for the Cantor-type pair; truncation, smearing and
+gluing of rescaled copies then give absolutely continuous weights.
+
+Audit record: \texttt{targets/green-potential/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, \emph{On the necessity of the Green-potential conditions of Nazarov, Treil and Volberg for the two-weight
+Hilbert transform} (\texttt{paper/green-potential/main.tex}; paper in preparation).
 
 \begin{thebibliography}{99}
 \bibitem{NTV} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman functions and two weight inequalities for Haar multipliers}, J. Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928; DOI 10.1090/S0894-0347-99-00310-0; arXiv:math/9711209.

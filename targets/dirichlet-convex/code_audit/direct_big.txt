@@ -1,0 +1,3 @@
+a/b= 256 lam=B=  100.37 A= 25694.72  L=   48.6906  Lt=   28.8378  L/Lt= 1.6884  L/sqrt(lam)= 4.8601  Lt/sqrt(lam)= 2.8785  over=8
+a/b=1024 lam=B=  100.37 A=102778.88  L=   55.7536  Lt=   29.1971  L/Lt= 1.9096  L/sqrt(lam)= 5.5651  Lt/sqrt(lam)= 2.9143  over=8
+DONE

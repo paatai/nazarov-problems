@@ -29,7 +29,9 @@
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} L.~Baratchart, F.~L.~Nazarov, V.~V.~Peller, \emph{Analytic approximation of matrix functions in $L^p$}, J.\ Approx.\ Theory \textbf{158} (2009), no.~2, 242--278; arXiv:0805.4366, DOI 10.1016/j.jat.2008.08.009 \cite{BNP}. Location: \S5 ``Weird matrix functions'', closing Remark after Theorem~5.4, p.~24 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: no, weird matrix functions are dense in
+$L^p(\M_{m,n})$ for every $2\le p<\infty$ and $m,n\ge2$, so the set of respectable functions has empty interior and $\Phi_0$ is not an
+interior point; paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -65,7 +67,38 @@ Let $m,n\ge2$. Does the set of respectable functions have nonempty interior in $
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: no} (to both questions). Let $2\le p<\infty$ and $m,n\ge2$. For $0<r<1$ let $\varphi_r(z)=(z-r)/(1-rz)$ and
+$(V_rF)(\zeta)=F(\varphi_r(\zeta))\,\varphi_r'(\zeta)^{1/p}$ for $\zeta\in\T$.
+\begin{itemize}
+\item[(i)] If $W\in L^p(\M_{m,n})$ is weird and $\Phi\in L^p(\M_{m,n})$ is arbitrary, then for every $\varepsilon>0$ the function
+$\Phi+\varepsilon V_rW$ is weird for all $r$ sufficiently close to $1$.
+\item[(ii)] Consequently the weird functions form an open dense subset of $L^p(\M_{m,n})$; its complement, the respectable functions together
+with $H^p(\M_{m,n})$, is nowhere dense, and the set of respectable functions has empty interior. In particular $\Phi_0$ is not an interior
+point: with the weird unitary-valued $2\times2$ function $U$ of \cite[Theorem~5.4]{BNP}, extended by zeros to an $m\times n$ function
+$U\oplus0$, the function $\Phi_0+\varepsilon V_r(U\oplus0)$ is weird for $r$ close to $1$ and lies at $L^p$-distance exactly $\varepsilon$ from
+$\Phi_0$.
+\item[(iii)] The statement of \cite{BNP} about $p$-badly approximable functions holds with an explicit radius: every $p$-badly approximable
+weird function is at $L^p$-distance at least $\frac12$ from $\Phi_0$.
+\end{itemize}
+\noindent\emph{Open:} the same questions for the $L^\infty$ topology. The perturbations in (ii) are small in $L^p$ but large in $L^\infty$: the
+pointwise norm of $\varepsilon V_r(U\oplus0)$ is $\varepsilon\bigl(\frac{1-r^2}{|1-r\zeta|^2}\bigr)^{1/p}$, of size
+$\varepsilon\bigl(\frac{1+r}{1-r}\bigr)^{1/p}$ at $\zeta=1$.
+\end{quote}
+Mechanism: $V_r$ is an isometry of $L^p(\M_{m,n})$ onto itself that maps $H^p(\M_{m,n})$ onto itself and preserves the norm of the Hankel
+operator, so it maps weird functions to weird functions; as $r\to1$ it moves almost all of the mass of $W$ into a shrinking arc around $1$. In
+this limit the problem decouples: $\dist_{L^p}(\Phi+\varepsilon V_rW,H^p)^p$ tends to $\dist_{L^p}(\Phi,H^p)^p+\varepsilon^p\dist_{L^p}(W,H^p)^p$,
+while $\limsup_{r\to1}\|H_{\Phi+\varepsilon V_rW}\|^p\le\dist_{L^p}(\Phi,H^p)^p+\varepsilon^p\|H_W\|^p$. Since $\|H_W\|<\dist_{L^p}(W,H^p)$ for weird
+$W$, the sum is weird for $r$ close to $1$. For (iii), if $\Phi$ is $p$-badly approximable and weird, then by the characterization
+\cite[Thm.~4.4]{BNP} quoted above every dual extremal function of $\Phi$ has rank at least $2$ almost everywhere; this forces the two largest
+singular values of $\Phi(\zeta)$ to coincide for almost every $\zeta$, and since those of $\Phi_0(\zeta)$ are $1$ and $0$, Weyl's inequality gives
+$\|\Phi(\zeta)-\Phi_0(\zeta)\|\ge\frac12$ almost everywhere.
+
+Audit record: \texttt{targets/respectable-interior/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, \emph{Weird matrix functions are dense in $L^p$: on a question of Baratchart, Nazarov and Peller}
+(\texttt{paper/respectable-interior/main.tex}; paper in preparation).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

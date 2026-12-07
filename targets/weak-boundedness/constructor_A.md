@@ -1,6 +1,6 @@
 # Constructor A — target `weak-boundedness` (N036 / P030-Q2)
 
-Version 3 (2026-12-07). Notation and the precise statement are those of `NOTE.md` §2. Throughout, for bounded Borel sets E, F,
+Version 4 (2026-12-07). Notation and the precise statement are those of `NOTE.md` §2. Throughout, for bounded Borel sets E, F,
 P_ε(E,F) := ⟨T_εχ_E, χ_F⟩ = ∫_F ∫_E 1_{|x−y|>ε} K(x,y) dμ(y) dμ(x), and Φ_ε(E) := P_ε(E,E).
 (Absolutely convergent: |K| ≤ C_Kε^{−d} on the domain and μ(E), μ(F) < ∞.)
 
@@ -15,15 +15,16 @@ P_ε(E,F) := ⟨T_εχ_E, χ_F⟩ = ∫_F ∫_E 1_{|x−y|>ε} K(x,y) dμ(y) dμ
 | P3 | N = 1 ⇒ all four conditions are equivalent | [proved] §2 |
 | E1 | N = 2, d = 1, every a > 1: explicit μ and smooth antisymmetric CZ kernel K with (W1),(W3) but not (W2)_a, not (W4)_a. Hence (W1)⇏(W2), (W1)⇏(W4), (W3)⇏(W2), (W3)⇏(W4) | [proved] §3 |
 | S | N = 2, d = 1, every a > 1: explicit μ and smooth symmetric CZ kernel with (W3),(W4)_a but not (W1), not (W2)_a. Hence (W3)⇏(W1), (W4)⇏(W1), (W4)⇏(W2) | [proved] §4 |
-| S° | circle version of S: (W1),(W2)_a but not (W3), not (W4)_a; gives (W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4) | [conditional on X°] §5, X° = arc versions of Lemmas 4.3–4.4 + cube/annulus crossing bounds |
+| S′ | N = 2, d = 1, every a > 1: S with diagonal layers and no spine: (W1),(W2)_a but not (W3), not (W4)_a. Hence (W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4) | [proved] §5 |
 | Q | Lemma Q (dyadic martingale model of "(W2)-quantity bounded, (W1)-quantity large"), growth ≥ 7·10^{−4}n^{1/4}; and n^{1/4} is optimal | [proved] §6 |
 | R | N = 2, d = 1, every a > 1: symmetric smooth CZ kernel and μ with (W2)_a but not (W1) (built on Lemma Q). Hence (W2)⇏(W1) | [proved] §6.2 |
-| R° | circle version of R: (W4)_a ∧ ¬(W3), hence (W4)⇏(W3) | [conditional on X°] §6.2 |
+| R′ | N = 2, d = 1, every a > 1: R with diagonal layers: (W4)_a but not (W3). Hence (W4)⇏(W3) | [proved] §5.1 |
 
-Diagram for N = 2, d = 1 (every a > 1). The four trivial pairs (Wi)⇒(Wi) hold. Of the 12 others, 8 non-implications are
-proved (E1, S, R): (W1)⇏(W2), (W1)⇏(W4), (W3)⇏(W2), (W3)⇏(W4), (W3)⇏(W1), (W4)⇏(W1), (W4)⇏(W2), (W2)⇏(W1). The other 4,
-(W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4) (S°) and (W4)⇏(W3) (R°), depend only on X°, the circle versions of the same estimates. We know no non-trivial
-implication valid for d ≤ N−1; for d > N−1 the implications (W1)⇔(W2), (W3)⇔(W4) hold (P2), and cubes vs balls is open there.
+Diagram for N = 2, d = 1 (every a > 1). The four trivial pairs (Wi)⇒(Wi) hold. All 12 other ordered pairs fail:
+E1 gives (W1)⇏(W2), (W1)⇏(W4), (W3)⇏(W2), (W3)⇏(W4); S gives (W3)⇏(W1), (W4)⇏(W1), (W4)⇏(W2); S′ gives (W1)⇏(W3),
+(W2)⇏(W3), (W2)⇏(W4); R gives (W2)⇏(W1); R′ gives (W4)⇏(W3). [proved] So in ℝ² with d = 1 no non-trivial implication holds,
+for any fixed a > 1. For d > N−1 the implications (W1)⇔(W2), (W3)⇔(W4) hold (P2), and cubes vs balls is open there. For general
+N ≥ 2 and d ≤ N−1 we have not written the examples (see §8).
 
 Main mechanism of E1: two parallel segments at distance 2η straddling a face of a cube (or the boundary of a huge ball), and a
 "lacunary" antisymmetric kernel whose cross interaction between the two segments is a Hadamard-lacunary sine series with
@@ -300,21 +301,103 @@ depending on a.) [proved]
 Remark. The spine is what kills (W3)/(W4) for huge balls, which mimic the flat face (as in E1): such a ball contains
 L_k^− only, but 3B contains a spine of length ≈ k, while the self-interaction of one layer is at most 4k (Lemma 4.3(b)).
 
-## 5. Example S° (circles): (W1) ∧ (W2)_a ∧ ¬(W3) ∧ ¬(W4)_a — [conditional on X°, see the end of this section]
+## 5. Example S′ (diagonal layers, no spine): (W1) ∧ (W2)_a ∧ ¬(W3) ∧ ¬(W4)_a
 
-Same as §4 with the two parallel layers replaced by two concentric circles of circumference 1 (radius ρ₀ = 1/(2π)) and radii
-ρ₀ ∓ η_k, carrying the complementary densities χ_{G_k}(τ) and χ_{G_k^c}(τ) in the arclength parameter τ ∈ [0,1), with
-φ_{k,i}(x) := ζ(|x−c_k| − ρ₀) cos(2π2^{M_ki}τ(x)), τ(x) := arg(x−c_k)/(2π), centres c_k far apart, no spine.
-* ¬(W3), ¬(W4)_a: the disc B̄(c_k, ρ₀) contains exactly the inner circle. On a circle, g(2^{M_ki}·chord) is rotation invariant and
-  differs from g(2^{M_ki}|τ−τ'|) by O(2^{−2M_ki}) on its support (chord = π^{−1}sin(π|τ−τ'|)), and the densities are exactly
-  1-periodic, so Lemmas 4.1–4.2 hold up to summable errors: Φ(B̄(c_k,ρ₀)) ≳ √k and P(aB, B) ≳ √k, while μ(AB) = O(A).
-* (W1), (W2)_a: a straight face can lie between circles of radii ρ₀ ± η over arclength ≤ 8(ρ₀η)^{1/2} only. So for a cube Q the
-  projected density is 1_D + f_O with D a union of ≤ 4 arcs and |O| ≤ 64(ρ₀η_k)^{1/2}; the analogue of the (W3) argument of §4.3
-  (now with μ(AQ) ≳ min(side, 1) and the kernel inactive below scale 2^{−M_kk} ≫ k²(ρ₀η_k)^{1/2}) gives (W1) and (W2)_a.
-Missing for a full proof: the arc version of Lemma 4.3 and Lemma 4.4 with the curvature error terms, and the elementary
-cube/annulus crossing bounds (together: X°). Given X°, this gives (W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4). [conditional on X°]
+Idea: rotate the layers of §4 to the direction e := (1,1)/√2. Faces of axis-parallel cubes then cross the layers at 45°, so a
+cube contains one layer without the other only over a parameter set of length ≤ 4η; but huge balls can still contain exactly
+one layer (as in E1). The 1D calculus of §4 is unchanged, because Θ is radial and everything else is written in the coordinates
+along and across the layers.
 
-## 6. The two diagonal pairs (W2)⇒(W1) and (W4)⇒(W3): a dyadic lemma and Example R
+*Data.* e^⊥ := (−1,1)/√2. For odd k ≥ 3 let M_k, η_k, G_k, c_{k,i} be as in §4, and let p_k := (0, Y'_k) with Y'_3 := 0,
+Y'_{k+2} := Y'_k + k/η_{k+2}. Block coordinates: t_k(x) := ⟨x−p_k, e⟩, s_k(x) := ⟨x−p_k, e^⊥⟩. Kernel: K as in §4.1 with
+φ_{k,i}(x) := ζ(s_k(x)) cos(2π2^{M_ki}t_k(x)). Measure: block k consists of the inner layer L_k^− := {p_k + te − η_ke^⊥ : t ∈ I}
+with density χ_{G_k}(t)dt and the outer layer L_k^+ := {p_k + te + η_ke^⊥ : t ∈ I} with density χ_{I\G_k}(t)dt; no spine;
+μ₀ := sum over k, U_k := L_k^−∪L_k^+.
+The lines {s_k = 0} are parallel, at mutual distance |Y'_k − Y'_{k'}|/√2 ≥ 3/η_5 > 1, so the strips {|s_k| < 1/4} are disjoint and
+the CZ verification of §4.1 applies verbatim. Different blocks are at distance > 2, so μ₀(B(x,r)) ≤ 4r (radius r ≤ 1: one
+block, two segments of density ≤ 1; r > 1: at most 1+r blocks of mass 1). "Where K lives", Lemma 4.4 and (4.1) hold verbatim
+in the coordinate t_k, since the rigid motion x ↦ (t_k(x), s_k(x)) carries block k, its strip and its kernel terms onto those
+of §4 (with Y_k replaced by 0). [proved]
+
+**¬(W3) and ¬(W4)_a.** R_k := 1/(4η_k), B_k := B̄(p_k − R_ke^⊥, R_k). In block coordinates the centre is (0, −R_k). Then
+(t, −η_k) ∈ B_k iff t² ≤ 2R_kη_k − η_k² = 1/2 − η_k², so L_k^− ⊂ B_k; the top of B_k has s = 0 < η_k, so B_k ∩ L_k^+ = ∅; and
+L_k^+ ⊂ aB_k for k ≥ k₁(a), exactly as in §3.5. For fixed A and k large, AB_k ⊂ B̄(p_k, (A+1)R_k) meets no other block, since
+the other blocks are at distance ≥ (k−2)/η_k − 2 from p_k. Hence, for ε < 2^{−M_kk}/2, Φ_ε(B_k) = B_k(χ_{G_k},χ_{G_k}) ≥
+√k/(2√2π) − 1/4 and P_ε(aB_k,B_k) = B_k(1_I,χ_{G_k}) + O(1) ≥ (√2/π)√k − O(1) (Lemma 4.2 and (4.1)), while μ₀(AB_k) ≤
+μ₀(A·aB_k) ≤ 1. So (W3) and (W4)_a fail for every A, C. [proved]
+
+**Crossing bound.** Let Q be a closed square of side ℓ, and C_± := {t ∈ I : p_k + te ± η_ke^⊥ ∈ Q}. Then C_± are intervals and
+|C_+ΔC_−| ≤ 4η_k. Indeed, if Q − p_k = [α,α+ℓ]×[β,β+ℓ], then p_k + te + σηe^⊥ − p_k = ((t−ση)/√2, (t+ση)/√2), so the point lies in
+Q iff t ∈ [u_σ, v_σ] with u_σ := max(√2α+ση, √2β−ση) and v_σ := min(√2(α+ℓ)+ση, √2(β+ℓ)−ση). Changing σ moves u_σ and v_σ by
+≤ 2η each, so |[u_+,v_+]Δ[u_−,v_−]| ≤ 4η (also when one of them is empty: the other then has length < 4η), and intersecting
+with I does not increase the symmetric difference. [proved]
+
+**Normaliser.** If Q contains a layer point x₀ = p_k + t₀e ± η_ke^⊥ and ℓ ≥ 4η_k, then B̄(x₀,ℓ) ⊂ 3Q contains both layers over
+[t₀−ℓ/2, t₀+ℓ/2] ∩ I (distance ≤ (ℓ²/4 + 4η_k²)^{1/2} ≤ ℓ), so μ₀(3Q∩U_k) ≥ min(ℓ/2, 1/2). [proved]
+
+**(W1) holds with A = 3.** Fix Q, ε and a block k met by Q. Put D := C_−∩C_+, O := C_+ΔC_−, so f_Q = 1_D + f_O with
+0 ≤ f_O ≤ 1_O and |O| ≤ 4η_k. If √2ℓ < 2^{−M_kk}/2, K = 0 on Q×Q. Otherwise ℓ ≥ 2^{−M_kk}/(2√2) ≥ 4η_k, and by (4.1) and
+Lemma 4.3(a),(b),
+  |Φ_ε(Q∩U_k)| ≤ 37|D| + 12k|O| + 2(‖g'‖+1)μ₀(Q∩U_k),
+with |D| ≤ μ₀(Q∩U_k) and 12k|O| ≤ 48kη_k ≤ 48kη_k·4√2·2^{M_kk}·min(ℓ/2,1/2) = 192√2·k2^{−M_kk}·min(ℓ/2,1/2) ≤ μ₀(3Q∩U_k).
+Summing over the disjoint U_k: |Φ_ε(Q)| ≤ (40+2‖g'‖_∞)μ₀(3Q) for all Q and ε. [proved]
+
+**(W2)_a holds with A = 3a.** By symmetry the two halves coincide, and P_ε(aQ,Q) = Φ_ε(Q) + P_ε(aQ\Q,Q). With D ⊂ D_a (both
+intervals) and O, O_a the sets above for Q and aQ (|O_a| ≤ 4η_k by the crossing bound applied to aQ), f_{aQ\Q} =
+1_{D_a\D} + f_{O_a} − f_O, and as in the proof of (W4)_a in §4.3,
+  |P_ε(aQ\Q,Q)|_{block k}| ≤ 66|D_a| + 16k(|O|+|O_a|) + O(μ₀(aQ∩U_k)) ≤ 66μ₀(aQ∩U_k) + 128kη_k + O(μ₀(aQ∩U_k)).
+If √2ℓ ≥ 2^{−M_kk}/2, then 128kη_k ≤ μ₀(3Q∩U_k) as above. If √2ℓ < 2^{−M_kk}/2, then Φ_ε(Q∩U_k) = 0, all pairs in Q × aQ are at
+distance < (1+a)2^{−M_kk}/4, so for k ≥ k₀(a) only the scale i = k acts, and Lemma 4.3(b) gives ≤ 4μ₀(Q∩U_k) + O(μ₀(aQ∩U_k)).
+(For the finitely many k < k₀(a), Lemma 4.3(b) gives the bound 4k·μ₀(Q∩U_k) + O(μ₀(aQ∩U_k)).) [proved]
+
+**Conclusion S′.** For every a > 1 there are μ on ℝ² with μ(B(x,r)) ≤ r and a smooth symmetric CZ kernel (d = 1) with (W1) and
+(W2)_a but neither (W3) nor (W4)_a. Hence (W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4) (and again (W1)⇏(W4)). [proved]
+
+### 5.1 Example R′ (diagonal version of R): (W4)_a ∧ ¬(W3)
+*Data.* For n ≥ 2^{10} take M_n, η_n, θ, λ_i, Λ_i as in §6.2, p_n := (0, Y'_n) with Y'_{2^{10}} := 0, Y'_{n+1} := Y'_n + n/η_{n+1},
+block coordinates t_n, s_n as above, φ_{n,i}(x) := ζ(s_n(x))Λ_i(t_n(x))cos(2π2^{M_ni}t_n(x)), and block n consisting of
+L_n^− := {p_n + te − η_ne^⊥ : t ∈ I} with density θ(t)dt and L_n^+ := {p_n + te + η_ne^⊥ : t ∈ I} with density (1−θ(t))dt. As
+above, K is a smooth symmetric CZ kernel, μ₀(B(x,r)) ≤ 4r, and the 1D calculus of §6.2 (Lemmas 4.3, 4.4, (4.1), R1, R2) holds
+verbatim in the coordinate t_n. Write θ_− := θ, θ_+ := 1−θ. [proved]
+
+**¬(W3).** B_n := B̄(p_n − R_ne^⊥, R_n), R_n := 1/(4η_n), contains L_n^− and misses L_n^+ (as above), and AB_n meets no other
+block for n large. So for ε < 2^{−M_nn}/2, Φ_ε(B_n) = B(θ,θ) ≥ (8/π)·7·10^{−4}n^{1/4} − 1/4 (Lemmas R1 with J = I, and Q(b)),
+while μ₀(AB_n) ≤ 1. [proved]
+
+**(W4)_a holds with A = 3a.** Fix B = B̄(z,R), ε > 0, and a block n met by B. Write z = p_n + t_ze + s_ze^⊥, h_σ := |s_z − ση_n|,
+w_σ := ((R² − h_σ²)_+)^{1/2}, w_σ^a := ((a²R² − h_σ²)_+)^{1/2}. Then C_σ := {t ∈ I : p_n + te + ση_ne^⊥ ∈ B} = [t_z−w_σ, t_z+w_σ] ∩ I
+(empty if R < h_σ), and C_σ^a likewise. These are concentric, so D := C_−∩C_+ is an interval and O := C_−ΔC_+ = C_{σ*}\C_{−σ*}
+(σ* the index with the longer chord) is a union of ≤ 2 intervals; f_B = 1_D + θ_{σ*}1_O, and likewise f_{aB} = 1_{D_a} + θ_{σ_a}1_{O^a}.
+As in §4.3, |w_− − w_+|² ≤ |h_+² − h_−²| = 4|s_z|η_n ≤ 4(R+η_n)η_n, and the same holds for w^a_±.
+* Case R < 2^{−M_nn}/4: Φ_ε(B∩U_n) = 0, and for n ≥ n₀(a) only the scale i = n acts on B × aB, so Lemma 4.3(b) and (4.1) give
+  |P_ε(aB,B)|_n| ≤ 4μ₀(B∩U_n) + O(μ₀(aB∩U_n)).
+* Case R ≥ 2^{−M_nn}/4. For n ≥ n₀(a), (a−1)R ≥ 2η_n. If t ∈ C_σ, the point x := p_n + te + ση_ne^⊥ lies in B, and
+  |x − 2ση_ne^⊥ − z| ≤ R + 2η_n ≤ aR, so t ∈ C_σ^a ∩ C_{−σ}^a. Hence D ∪ O ⊂ D_a. By (4.1),
+  P_ε(aB,B)|_n = B^ε(1_{D_a},1_D) + B^ε(1_{D_a},θ_{σ*}1_O) + B^ε(θ_{σ_a}1_{O^a}, f_B) + O(2(‖g'‖+1)μ₀(aB∩U_n)).
+  (T1) B^ε(1_{D_a},1_D) = B^ε(1_D,1_D) + B^ε(1_{D_a\D},1_D), and D_a\D is a union of ≤ 2 intervals adjacent to D, so
+  |T1| ≤ 44|D| + 66|D_a| (Lemmas R2 and 4.3(c)).
+  (T2) For each of the ≤ 2 intervals O' of O: B^ε(1_{D_a},θ_{σ*}1_{O'}) = B^ε(1_{O'},θ_{σ*}1_{O'}) + B^ε(1_{D_a\O'},θ_{σ*}1_{O'}). The
+  first term is ≤ 33|O'| for θ and ≤ (33+44)|O'| for 1−θ (Lemma R2), the second is ≤ 66|D_a| (Lemma 4.3(c), with weight
+  θ_{σ*} ∈ [0,1] on O' as allowed in §6.2, since D_a\O' is a union of ≤ 2 intervals adjacent to O'). So |T2| ≤ 286|D_a|.
+  (T3) f_B lives on {|t−t_z| ≤ w_max} and O^a ⊂ {|t−t_z| > w^a_min} (w_max := max_σ w_σ, w^a_min := min_σ w^a_σ). Since B meets a
+  layer, min_σ h_σ ≤ R, so h_σ ≤ R + 2η_n for both σ, and (w^a_σ)² − w_σ² ≥ min((a²−1)R², a²R² − (R+2η_n)²) ≥ (a²−1)R²/2 once
+  R ≥ 16η_n/(a²−1) (true for n ≥ n₀(a)). Thus w^a_σ − w_σ ≥ (a²−1)R²/(2(a+1)R) = (a−1)R/2, and
+  w^a_min − w_max ≥ (a−1)R/2 − 2(2Rη_n)^{1/2} ≥ (a−1)R/4 for n ≥ n₀(a). If (a−1)R/4 ≥ 2^{1−M_n}, the supports are farther apart
+  than the range 2^{1−M_ni} of every scale, so T3 = 0. Otherwise R < R_a := 2^{3−M_n}/(a−1) ≤ 1/2 (n ≥ n₀(a)), and Lemma 4.3(b)
+  gives |T3| ≤ 4n|O^a| ≤ 8n|w^a_− − w^a_+| ≤ 16n(2aRη_n)^{1/2}.
+  Normalisers: |D| ≤ |D_a| ≤ μ₀(aB∩U_n) (both layers over D_a lie in aB, total density 1), and, as in §4.3,
+  μ₀(3aB∩U_n) ≥ μ₀(3B∩U_n) ≥ min(R, 1/2). In the last subcase, |T3|/min(R,1/2) ≤ 16n(2aη_n/R)^{1/2} ≤ 16n(8a)^{1/2}2^{−M_nn/2} ≤ 1
+  for n ≥ n₀(a).
+Hence |P_ε(aB,B)|_n| ≤ C_aμ₀(3aB∩U_n) for n ≥ n₀(a), and for the finitely many n < n₀(a), Lemma 4.3(b) gives
+|P_ε(aB,B)|_n| ≤ 4nμ₀(B∩U_n) + O(μ₀(aB∩U_n)). Summing over n, and by symmetry for P_ε(B,aB), (W4)_a holds. [proved]
+
+**Conclusion R′.** For every a > 1 there are μ on ℝ² with μ(B(x,r)) ≤ r and a smooth symmetric CZ kernel (d = 1) with (W4)_a
+but not (W3). Hence (W4)⇏(W3). [proved]
+
+Remark. Two concentric circles (the disc B̄(c,ρ₀) separates them, while a cube face can lie between them only over arclength
+O((ρ₀η)^{1/2})) would serve the same purpose, but they need curved versions of Lemmas 4.3–4.4. The diagonal layers avoid this.
+
+## 6. The pairs (W2)⇒(W1) and (W4)⇒(W3): a dyadic lemma and Example R
 
 ### 6.1 Reduction and Lemma Q
 
@@ -402,7 +485,7 @@ In (β), (γ), |J_a| ≤ μ₀(aQ∩U_n) (both layers over J_a lie in aQ, total 
 |P_ε(aQ,Q)| = |P_ε(Q,aQ)| ≤ Cμ₀(aQ) with C depending only on a. [proved]
 
 **Conclusion R.** (W2)_a ⇏ (W1) for every a > 1 (N = 2, d = 1, symmetric smooth kernel). [proved]
-With the circles of §5 in place of the flat layers, the same construction gives (W4)_a ∧ ¬(W3). [conditional on X°]
+With diagonal layers in place of horizontal ones, the same construction gives (W4)_a ∧ ¬(W3) (Example R′, §5.1). [proved]
 The growth is only ≈ (log(1/η))^{1/4}; by the upper bound below this is the best this mechanism can give.
 
 **Upper bound (n^{1/4} is optimal for this mechanism).** Under (a), |E Σ_{i=1}^nλ_iθ_{i−1}d_i| ≤ 1 + ½(1+2√n)^{1/2}.
@@ -425,6 +508,6 @@ So with n ≈ log₂(1/η)/M active scales, any example of this type has ratio O
 
 ## 8. Open sub-questions
 * (W1) vs (W3) for N−1 < d < N (P2 links cubes to cubes and balls to balls only). Not studied.
-* Examples for general N ≥ 2 and d ≤ N−1: E1 and S use N = 2, d = 1. For integer d ≤ N−1 one expects the same constructions with
+* Examples for general N ≥ 2 and d ≤ N−1: E1, S, S′, R, R′ use N = 2, d = 1. For integer d ≤ N−1 one expects the same constructions with
   layers L × ℝ^{d−1}-pieces (products with unit cubes) and kernels acting in the first coordinate; for non-integer d ≤ N−1 one
   needs d-dimensional "layers" (e.g. a segment times a self-similar set). Not done.

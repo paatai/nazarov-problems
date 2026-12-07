@@ -38,7 +38,13 @@ Section~12.4 ``The skeleton topology'', Question~12.5 (p.~53 of the arXiv v3 PDF
 Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~2.2.3 ``Comments and questions''
 (p.~14 of the arXiv v1 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: almost surely the skeleton is a
+connected, locally finite plane multigraph whose faces are exactly the basins, its isthmuses are exactly the edges of loop saddles, a vertex
+of degree $1$ forces a loop saddle with a zero-free bulb, and a vertex carrying a loop has degree at least $4$ unless it is incident to an
+isthmus; every configuration of basins realised in a structurally stable way by an entire function occurs with positive probability, so
+vertices of every degree $d\ge3$, monogon faces and all finite patches of the square, hexagonal and triangular tilings occur; whether
+isthmuses occur is open, and Question~12.5 remains open; paper final (passed two independent paper audits) --- see the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -98,7 +104,60 @@ almost surely never occur? Equivalently, is every admissible finite configuratio
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Partial result; Question~12.5 remains open.} For a saddle point $s$ of $U$ the edge $e_s$ of $\mathcal S$ consists of $s$ and its
+two ascending gradient curves; $s$ is a \emph{loop saddle} if its two descending gradient curves end at the same zero $a$, and then they bound,
+together with $s$ and $a$, a bounded domain, the \emph{bulb} of $s$. Finite parts are read as \emph{patches}: for a finite set $F$ of zeros, the
+union of the boundaries of their basins, with the local maxima on it as vertices and the basins of the zeros in $F$ as marked faces, up to
+orientation-preserving homeomorphisms of $\C$. A configuration is \emph{admissible} if every edge and every vertex lies on the boundary of a
+marked face and every marked face is simply connected. The question is read as: is some admissible configuration excluded almost surely?
+\begin{itemize}
+\item[(i)] \emph{Structure} (Theorem~1.4 of the paper). Almost surely $\mathcal S$ is a closed, connected, locally finite plane multigraph whose
+faces are exactly the basins; every basin is bounded and homeomorphic to a disc, and its boundary is connected and is a finite union of closed
+edges, so every patch is admissible. For every saddle $s$ the two sides of $e_s$ lie in the same basin if and only if $s$ is a loop saddle, and
+if and only if $e_s$ is an isthmus (an edge whose removal disconnects $\mathcal S$). If a vertex $m$ has degree $1$, its edge is $e_s$ for a loop
+saddle $s$ whose bulb contains $m$ and no zero of $f$. A vertex that carries a loop of $\mathcal S$ has degree at least $4$ or is incident to
+an isthmus.
+\item[(ii)] \emph{Soft realisation} (Theorem~1.5). Let $g$ be an entire function and $F$ a finite set of zeros of $g$ such that the zeros in $F$
+are simple, their basins for the gradient flow of $\log|g|-\frac12|z|^2$ are bounded, all critical points in these basins are nondegenerate,
+and no saddle--saddle connection lies on their boundaries. Then the configuration of these basins is admissible and occurs in $f$ with positive
+probability.
+\item[(iii)] \emph{Examples} (Theorem~1.6). With positive probability there occur: for every $N\ge4$ the wheel with $N$ bounded faces, whose
+hub is a vertex of degree $N$ of $\mathcal S$ (from $z^N-1$); the monogon, a single vertex with a loop around one basin (from $ze^z$); and every
+finite patch of the tilings of the plane by squares, by regular hexagons and by equilateral triangles (from Jacobi theta and Weierstrass sigma
+functions; the triangular case is computer-assisted, in ball arithmetic). Hence vertices of every degree $d\ge3$, and faces bounded by $1$,
+$3$, $4$ and $6$ edges, occur with positive probability. Vertices of degree $1$ and $2$ are not covered.
+\item[(iv)] \emph{Vertices of degree one} (Theorem~1.8; beyond the target's verified list, each part re-derived independently in a paper
+audit). Almost surely the bulb of every loop saddle with a zero-free bulb contains a vertex of degree $1$, so $\mathcal S$ has a vertex of
+degree $1$ if and only if some loop saddle has a zero-free bulb. If every Jordan domain $D$ with a corner at a boundary point $a_0$ (and smooth
+boundary elsewhere) has the hot-spot property, namely that no solution of $\Delta V=-2$ in $D$ with $\partial_nV=0$ on $\partial D\setminus\{a_0\}$
+and $V-\log|z-a_0|$ bounded near $a_0$ has a critical point in $D$, then almost surely $\mathcal S$ has no vertex of degree $1$. The hot-spot
+property holds for convex domains; a zero-free bulb is neither convex nor star-shaped with respect to a critical point of $U$ in it.
+\item[(v)] \emph{A conditional restriction} (Proposition~1.9; beyond the target's verified list, re-derived independently in a paper audit). For
+a local maximum $m$ let $M(m)$ be the number of basins whose closure contains $m$; almost surely $\deg(m)-M(m)$ is at least the number of loops
+at $m$. If equality holds almost surely at every local maximum (an open question), then the following admissible configuration $\Theta$, which
+has no cut edge, is excluded almost surely: a triangle with vertices $m,u,w$ and three further edges from $m$ to a vertex inside it, with all
+three bounded faces marked.
+\end{itemize}
+
+\noindent\emph{Open:} Question~12.5 itself. In particular it is open whether $\mathcal S$ has an isthmus with positive probability; a negative
+answer would be a non-trivial almost sure restriction (no patch has a cut edge). The hot-spot property is proved only for convex domains, and
+loop saddles whose bulbs contain zeros are not addressed. Also open: whether vertices of degree $2$ occur, whether $\Theta$ occurs, and whether
+every admissible configuration without cut edges is realised by an entire function as in (ii). The paper states as a conjecture that every
+admissible configuration without cut edges occurs with positive probability and that almost surely $\mathcal S$ has no isthmus.
+\end{quote}
+Mechanism: (i) is plane topology applied to the separatrices and sectors of the gradient flow, together with a quantitative absence of long
+gradient curves that follows from \cite[Theorem~1.4]{NSV07}. (ii) combines the fact that the Gaussian entire function approximates any given
+entire function on any compact set with positive probability with a structural stability argument for finitely many basins; the perturbed
+configuration is identified through rotation systems of plane graphs. In a zero-free bulb $U$ satisfies $\Delta U=-2$, its normal derivative
+vanishes on the boundary, which consists of two gradient curves, and $U-\log|z-a_0|$ is bounded near the zero $a_0$; by (iv) the bulb contains a
+local maximum of $U$, which is a critical point of this Neumann problem. This is how the hot-spot property would exclude vertices of degree $1$.
+
+Audit record: \texttt{targets/skeleton-topology/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, \emph{On the topology of the skeleton of the gradient flow of the Gaussian entire function potential}
+(\texttt{paper/skeleton-topology/main.pdf}; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\

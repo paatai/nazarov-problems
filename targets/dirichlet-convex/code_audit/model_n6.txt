@@ -1,0 +1,4 @@
+a/b=     1  Lt=1.9049  Lam=2.0707  Lam/Lt=1.0870  S=3.3580  S/sqrt6=1.3709  S/sqrt2=2.3744  [nodes=6, M=8000]
+a/b=     4  Lt=2.4343  Lam=2.7927  Lam/Lt=1.1472  S=4.5745  S/sqrt6=1.8675  S/sqrt2=3.2347  [nodes=6, M=8000]
+a/b=    16  Lt=2.7192  Lam=3.5026  Lam/Lt=1.2881  S=5.8203  S/sqrt6=2.3761  S/sqrt2=4.1156  [nodes=6, M=8000]
+a/b=    64  Lt=2.8624  Lam=4.2086  Lam/Lt=1.4703  S=7.0683  S/sqrt6=2.8856  S/sqrt2=4.9980  [nodes=6, M=8000]
