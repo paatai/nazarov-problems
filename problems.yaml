@@ -1327,7 +1327,7 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the skeleton is almost surely a connected, locally finite plane multigraph whose faces are exactly the basins; an edge with the same basin on both sides (an isthmus) is exactly a loop saddle, and a vertex of degree 1 forces a loop saddle with a zero-free bulb; every bridge vertex has degree at least 4 unless it carries an isthmus; stable entire models make their configurations occur with positive probability, so vertices of every degree, monogon faces and every finite patch of the square, hexagonal and triangular tilings occur; whether isthmuses ever occur is open (reduced to a Neumann hot-spot problem in one direction); open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the skeleton is almost surely a connected, locally finite plane multigraph whose faces are exactly the basins; an edge with the same basin on both sides (an isthmus) is exactly a loop saddle, and a vertex of degree 1 forces a loop saddle with a zero-free bulb; every bridge vertex has degree at least 4 unless it carries an isthmus; stable entire models make their configurations occur with positive probability, so vertices of every degree, monogon faces and every finite patch of the square, hexagonal and triangular tilings occur; whether isthmuses ever occur is open (reduced to a Neumann hot-spot problem in one direction); open; paper final'
   progress: partial
   result: partial
   short_title: Topological restrictions on finite parts of the gradient-flow skeleton of the Gaussian entire function

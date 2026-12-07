@@ -13,12 +13,12 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 35
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 36
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13),
 cww-constant (17), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13),
 jlm-constants (16), large-spaces (13), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20),
-small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), zygmund-union (16).
+skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), zygmund-union (16).
 
 ## Papers in progress
 - two-point-bellman (N209): writer running (bc-0409d1a0…).
@@ -26,7 +26,6 @@ small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16),
 - green-potential (N006): writer running (bc-99db6c37…).
 - respectable-interior (N152): paper written (16 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (23:09, 22:59 PT); reviser running (bc-7e1eae7d…).
 - turan-small-sets (N234): paper written (22 pp.); paper audit 1: PASS WITH MINOR REVISIONS (23:18 PT; R1, R2 in the proof of Theorem C, results unaffected); paper audit 2 running (bc-d62651f3…).
-- skeleton-topology (N068): paper written (25 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (22:44, 22:38 PT); revisions applied (23:10 PT); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with

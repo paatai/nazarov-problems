@@ -155,7 +155,7 @@ existing source line, so old and new line numbers agree.
   Theorem~\ref{thm:structure}(c)".
 - O6 (DOI of [Hat25]): not applied.
   - No entry of the bibliography carries a DOI, and the entry identifies the article without one.
-  - The Crossref record of doi:10.4171/JST/569 (fetched into /tmp only) confirms the entry as it stands: L. Hatcher, "A hot spots
+  - The DOI metadata record of doi:10.4171/JST/569 (fetched into /tmp only) confirms the entry as it stands: L. Hatcher, "A hot spots
     theorem for the mixed eigenvalue problem with small Dirichlet region", Journal of Spectral Theory 15 (2025), issue 3, pages
     1367–1382. This also confirms the issue number, which the auditor had not confirmed.
 
@@ -211,4 +211,4 @@ existing source line, so old and new line numbers agree.
   the section on the items beyond the verified list, the row of Theorem 1.5, the Status section, and one line appended to the
   Audits log). New: `REVISIONS.md`.
 - Unchanged: `code/`.
-- Kept in /tmp only: the Crossref record of [Hat25].
+- Kept in /tmp only: the DOI metadata record of [Hat25].

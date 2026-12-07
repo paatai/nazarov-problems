@@ -1,6 +1,6 @@
 # Constructor A — N137 / P006-Q3 (dirichlet-convex)
 
-Author: Curated by Paata Ivanisvili. Version 1 (2026-12-07). Tags as in `targets/ROLES.md`: **[proved]** = complete proof written in
+Author: Curated by Paata Ivanisvili. Version 2 (2026-12-07; adds §6A, Theorem G, and the numerics at an irrational orientation and for circular segments). Tags as in `targets/ROLES.md`: **[proved]** = complete proof written in
 this file (not yet audited), **[conditional on X]**, **[numerical]** (evidence only), **[failed]**.
 
 Notation of `NOTE.md`: $e(x)=e^{2\pi ix}$, $Q=[-\frac12,\frac12]^2$, $\mathcal D_\lambda(\xi)=\sum_{k\in\mathbb Z^2\cap\lambda W}e(k\cdot\xi)$,
@@ -21,8 +21,8 @@ arcs of positive curvature with at least one arc (Theorem G), and, conditionally
 | C | $E_{a,b}=\{x_1^2/a^2+x_2^2/b^2\le1\}$, $a\ge b$: $\max\{1,\,0.0864\log\frac a{2b}\}\le\lim_\lambda L_\lambda/\widetilde L_\lambda\le3.12+0.434\log^+\frac a{2b}$ | [proved] §4 |
 | D | every centred ellipse, semi-axes $a\ge b$: $1<\lim L_\lambda/\widetilde L_\lambda\le1.12+0.60\sqrt{a/b}$; if the minor axis has badly approximable slope, $\lim L_\lambda/\widetilde L_\lambda\ge c_v(a/b)^{1/4}$ | [proved] §5 |
 | E | $W$ convex, $\partial W\in C^\infty$, curvature $>0$, radii of curvature in $[\rho_{\min},\rho_{\max}]$: $\liminf L_\lambda/\widetilde L_\lambda\ge1$, $\limsup L_\lambda/\widetilde L_\lambda\le1+(\rho_{\max}/(\pi\rho_{\min}))^{1/2}$ | [proved, using the classical asymptotics (F4)] §6 |
-| G | $W\in\mathcal K$: $\partial W$ = finitely many segments and $C^\infty$ arcs of curvature $>0$, at least one arc (corners allowed): $\widetilde L_\lambda\asymp_W\lambda^{1/2}$, $\liminf L_\lambda/\widetilde L_\lambda\ge1$ | [proved, using (F4) locally] §6A |
 | F | every bounded measurable $W$, every $\lambda$: $\widetilde L_\lambda(W)\le\int_{[0,1)^2}L(\lambda W-\tau)\,d\tau$ | [proved] §7 |
+| G | $W\in\mathcal K$: $\partial W$ = finitely many segments and $C^\infty$ arcs of curvature $>0$, at least one arc (corners allowed): $\widetilde L_\lambda\asymp_W\lambda^{1/2}$, $\liminf L_\lambda/\widetilde L_\lambda\ge1$ | [proved, using (F4) locally] §6A |
 
 So the ratio $L_\lambda/\widetilde L_\lambda$ is controlled by the shape (curvature pinching, eccentricity) and by the arithmetic of the
 orientation, not by an absolute constant: $\asymp1+\log\frac ab$ for axis-parallel ellipses, $\gtrsim(a/b)^{1/4}$ for badly approximable
@@ -366,8 +366,8 @@ Evidence: Theorems A, E, G, Remark F, and every computed example has $L_\lambda>
 Code in `code_A/`: `lebesgue.py` (rows of lattice points, FFT in one variable, Riemann sum on an oversampled grid; $\widetilde L$ for ellipses
 through $\int_0^{2\pi}G(R(\theta))d\theta$ with $G(r)=\int_0^r|J_1(2\pi\rho)|d\rho$ and $R$ the radial function of the image of $Q$), `ellipse_scan.py`, `rotated.py`,
 `limit_formula.py` (the limits of Theorem B: $\mathbb E|X|=\frac2\pi\int_0^\infty(1-\prod_nJ_0(a_nt))t^{-2}dt$ with the 48 largest amplitudes exact and the rest
-Gaussianised), `limit_rot.py`, `stadium.py`. Outputs `scan1.txt`, `scan2.txt`, `rot1.txt`, `limit_out.txt`, `limit_rot_out.txt`, `rot_centred.txt`,
-`stadium_out.txt`. Oversampling 4 vs 8 agrees to $0.1\%$.
+Gaussianised), `limit_rot.py`, `stadium.py`, `segment.py`. Outputs `scan1.txt`, `scan2.txt`, `rot1.txt`, `limit_out.txt`, `limit_rot_out.txt`,
+`rot_centred.txt`, `stadium_out.txt`, `segment_out.txt`. Oversampling 4 vs 8 agrees to $0.1\%$.
 
 Axis-parallel centred ellipses, semi-axes $X+0.37$, $Y+0.37$ in lattice units ($X/Y=a/b$), normalised by $\sqrt Y$:
 
@@ -396,4 +396,8 @@ $a/b=16$: formula $2.9076$, $4.1421$ (ratio $1.4246$), extrapolated $2.9079$, $4
 Mixed boundary (Theorem G applies to the dilations $\lambda W$; the computed family below differs from them by the bounded shift $0.37$ of the radius): stadium $\{|y|\le r,\ |x|\le\ell+\sqrt{r^2-y^2}\}$, $r=\lambda+0.37$, $\ell=\ell_0\lambda$ (two horizontal segments
 of length $2\ell$, two half-disc caps), code `code_A/stadium.py`, output `stadium_out.txt` ($\widetilde L$ by Gauss–Legendre in the angle; checked against the
 disc formula to $10^{-5}$ relative, oversampling $4$ vs $8$: $0.06\%$). $L/\widetilde L$ at $\lambda=20,40,80,160$: $\ell_0=0$ (disc): $1.096,1.092,1.091,1.090$;
-$\ell_0=0.3$: $1.101,1.094,1.095,1.093$; $\ell_0=1$: $1.103,1.096,1.095,1.092$; $\ell_0=3$: $1.100,1.091,1.090,1.088$. In every computed case $L_\lambda>\widetilde L_\lambda$.
+$\ell_0=0.3$: $1.101,1.094,1.095,1.093$; $\ell_0=1$: $1.103,1.096,1.095,1.092$; $\ell_0=3$: $1.100,1.091,1.090,1.088$.
+Circular segments $W_c=\{x^2+y^2\le1,\ y\ge-c\}$ (one rational chord, two corners; class $\mathcal K$), true dilations $\lambda W_c$, code `code_A/segment.py`, output
+`segment_out.txt` ($\widetilde L$ checked against the disc formula as $c\to1$: $0.04\%$ at oversampling $4$, $0.001\%$ at $8$). $L/\widetilde L$ at $\lambda=20.3,40.3,80.3,160.3$:
+$c=0.2$: $1.120,1.102,1.100,1.096$; $c=0.5$: $1.119,1.108,1.106,1.104$; $c=0.8$: $1.114,1.102,1.105,1.101$; $\widetilde L/\sqrt\lambda\approx1.63,1.71,1.80$ (disc: $1.905$).
+In every computed case $L_\lambda>\widetilde L_\lambda$.

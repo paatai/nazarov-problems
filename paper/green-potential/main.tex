@@ -414,6 +414,134 @@ Let $w$, $v$ be weights satisfying \eqref{c82} and \eqref{c83} with a constant $
 Let $F=|w'|^2v$, a smooth function on $\D$, and $W=w+G(F)$. By \eqref{c83}, $w\le W\le(1+C)w$. We claim that $G(F)\in C^\infty(\D)$ and $\Delta G(F)=-2\pi F$. Fix a disc $D'$ with $\overline{D'}\subset\D$ and $\chi\in C_c^\infty(\D)$ with $\chi=1$ on $D'$. Then $G(F(1-\chi))$ is finite, and it is harmonic on $D'$, because it is an integral of positive harmonic functions of $z\in D'$ that is finite at one point. Moreover $G(F\chi)(z)=\int\log\frac1{|z-\zeta|}F\chi\,dA+\int\log|1-\bar z\zeta|\,F\chi\,dA$, where the first term is the logarithmic potential of a function in $C_c^\infty$, which is smooth with Laplacian $-2\pi F\chi$, and the second term is harmonic. This proves the claim. Hence $-\Delta W=2\pi|w'|^2v$, and Lemma~\ref{lem:embed} with $\varrho=v$ gives $\int_\D\log\frac1{|z|}f^2\frac{|w'|^2}{w^2}v\,dA\le(1+C)^2\|f\|^2_{L^2(w^{-1})}$. Symmetrically, by \eqref{c82}, $\int_\D\log\frac1{|z|}g^2\frac{|v'|^2}{v^2}w\,dA\le(1+C)^2\|g\|^2_{L^2(v^{-1})}$. Conclude as in the proof of Proposition~\ref{prop:onew}(c), using $(vw)^{-1/2}\le c^{-1/2}$.
 \end{proof}
 
+\section{An explicit pair: proof of Theorem~\ref{thm:C}}\label{sec:C}
+
+\subsection{A boundedness certificate}
+Let $v_*(t)=\frac14|1-t|^2$, so that $v_*(e^{i\theta})=\sin^2(\theta/2)$.
+
+\begin{lemma}\label{lem:certificate}
+Let $w$ be a weight with $\Lambda=\operatorname{ess\,sup}_{t\in\T}|1-t|^2w(t)<\infty$. Then $H$ is bounded from $L^2(w^{-1})$ to $L^2(v_*)$, with $\|H\|\le\frac12\bigl(\Lambda^{1/2}+2\|w\|_{L^1}^{1/2}\bigr)$.
+\end{lemma}
+
+\begin{proof}
+For $f\in L^2$ we have $P_+(tf)=\hat f(-1)+tP_+f$, hence $H(tf)-tHf=-2i\hat f(-1)$. Both sides are continuous from $L^1$ to the space of measurable functions with convergence in measure, so this identity holds for $f\in L^1$, and it gives
+\[
+(1-t)Hf=H\bigl((1-t)f\bigr)-2i\hat f(-1),\qquad f\in L^1(\T).
+\]
+Let $f\in L^2(w^{-1})$. Then $\|(1-t)f\|_{L^2}^2=\int|1-t|^2|f|^2\,dm\le\Lambda\|f\|_{L^2(w^{-1})}^2$, and $H$ is unitary on $L^2$. Moreover $|\hat f(-1)|\le\|f\|_{L^1}\le\|w\|_{L^1}^{1/2}\|f\|_{L^2(w^{-1})}$ by~\eqref{eq:L1}. Since $\|Hf\|_{L^2(v_*)}=\frac12\|(1-t)Hf\|_{L^2}$, the claim follows.
+\end{proof}
+
+\subsection{The pair}
+Let $m(r)=(\log(e/r))^{-1/2}$ for $0<r\le1$. This function increases from $0$ to $m(1)=1$, so there is a probability measure $\nu$ on $[0,1)$ with $\nu([1-r,1))=m(r)$ for $0<r\le1$. Put
+\[
+P_\rho(t)=\frac{1-\rho^2}{|1-\rho t|^2}\quad(0\le\rho<1),\qquad w_0=\int_{[0,1)}P_\rho\,d\nu(\rho),\qquad w=w_0+\frac{|1+t|^2}4,\qquad v=v_*=\frac{|1-t|^2}4 .
+\]
+The divergence behind Theorem~\ref{thm:C} is
+\begin{equation}\label{eq:divergence}
+\int_0^{1/2}m(r)^2\,\frac{dr}r=\int_0^{1/2}\frac{dr}{r\log(e/r)}=\infty .
+\end{equation}
+
+\begin{lemma}\label{lem:Cbasic}
+\begin{enumerate}
+\item[(a)] $\|w\|_{L^1}=\frac32$, $w\ge c_1=\frac13(1-m(\frac12))>0$ on $\T$, and $|1-t|^2w(t)\le5$. Hence $\|H\|_{L^2(w^{-1})\to L^2(v)}\le\frac12(\sqrt5+\sqrt6)<\frac52$.
+\item[(b)] The Poisson extensions are $w_0(z)=\int u_\rho(z)\,d\nu(\rho)$ with $u_\rho(z)=\frac{1-\rho^2|z|^2}{|1-\rho z|^2}$, $w(z)=w_0(z)+\frac{1+\operatorname{Re}z}2$ and $v(z)=\frac{1-\operatorname{Re}z}2$, and
+\[
+w'(z)=\int_{[0,1)}\frac{\rho\,d\nu(\rho)}{(1-\rho z)^2}+\frac14,\qquad v'(z)=-\frac14 .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Tonelli's theorem $\|w_0\|_{L^1}=1$, and $\int|1+t|^2\,dm=2$. For $\rho<\frac12$ we have $P_\rho\ge\frac{1-\rho}{1+\rho}\ge\frac13$, which gives the lower bound. For $t\in\T$ we have $|1-t|\le(1-\rho)+|\rho-t|\le2|t-\rho|$ and $|1-\rho t|=|t-\rho|$, so $|1-t|^2P_\rho(t)\le4(1-\rho^2)\le4$ and $|1-t|^2w_0\le4$; also $|1-t|^2|1+t|^2/4=|1-t^2|^2/4\le1$. Lemma~\ref{lem:certificate} gives the bound for $\|H\|$.
+
+(b) The function $P_\rho$ is the real part of $\frac{1+\rho t}{1-\rho t}$, so its Poisson extension is $\operatorname{Re}\frac{1+\rho z}{1-\rho z}=u_\rho(z)$, with $\partial_zu_\rho=\rho(1-\rho z)^{-2}$. Since $|1-\rho z|\ge1-|z|$, we may differentiate under the integral sign. Finally $|1\pm t|^2/4=(1\pm\operatorname{Re}t)/2$.
+\end{proof}
+
+\begin{lemma}\label{lem:sector}
+Let $S=\{\zeta=1-re^{i\alpha}:0<r\le\frac12,\ |\alpha|\le\frac\pi6\}$. For $\zeta=1-re^{i\alpha}\in S$:
+\begin{enumerate}
+\item[(a)] $1-|\zeta|^2\ge r$, $1-|\zeta|\ge\frac r2$, and $P(\zeta,1)=\frac{1-|\zeta|^2}{|1-\zeta|^2}\ge\frac1r$;
+\item[(b)] $\frac{\sqrt3}4r\le v(\zeta)\le\frac r2$;
+\item[(c)] $|w'(\zeta)|\ge\operatorname{Re}w'(\zeta)\ge\frac{m(r)}{16r^2}$;
+\item[(d)] $w(\zeta)\le\frac5r$;
+\item[(e)] if $r\le\frac14$, then $K(\zeta)=G(|w'v'|)(\zeta)\ge c_Km(r)$ with $c_K=\frac\pi{9216}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $1-|\zeta|^2=2r\cos\alpha-r^2\ge\sqrt3r-r^2\ge r$; then $1-|\zeta|\ge\frac12(1-|\zeta|^2)$ and $|1-\zeta|=r$. (b) $v(\zeta)=\frac12(1-\operatorname{Re}\zeta)=\frac12r\cos\alpha$.
+
+(c) We have $1-\rho\zeta=(1-\rho)+\rho re^{i\alpha}$, whose argument lies between $0$ and $\alpha$. Hence $|\arg(1-\rho\zeta)^{-2}|\le\frac\pi3$ and $\operatorname{Re}(1-\rho\zeta)^{-2}\ge\frac12|1-\rho\zeta|^{-2}>0$. If $\rho\ge1-r$, then $\rho\ge\frac12$ and $|1-\rho\zeta|\le(1-\rho)+\rho r\le2r$. By Lemma~\ref{lem:Cbasic}(b), $\operatorname{Re}w'(\zeta)\ge\int_{[1-r,1)}\frac\rho2\,\frac{d\nu(\rho)}{4r^2}\ge\frac{m(r)}{16r^2}$.
+
+(d) Since $1-\rho|\zeta|\le|1-\rho\zeta|$, we have $u_\rho(\zeta)\le\frac{2(1-\rho|\zeta|)}{|1-\rho\zeta|^2}\le\frac2{|1-\rho\zeta|}$. As $|\alpha|\le\frac\pi6$, $|1-\rho\zeta|^2\ge(1-\rho)^2+\rho^2r^2$. Hence $u_\rho(\zeta)\le\frac2{\rho r}\le\frac4r$ for $\rho\ge\frac12$ and $u_\rho(\zeta)\le\frac2{1-\rho}\le4\le\frac2r$ for $\rho<\frac12$. So $w_0(\zeta)\le\frac4r$, and $\frac12(1+\operatorname{Re}\zeta)\le1\le\frac1r$.
+
+(e) Let $A=\{1-se^{i\beta}:r\le s\le2r,\ |\beta|\le\frac\pi6\}\subset S$; its area is $\frac\pi2r^2$. For $\zeta'=1-se^{i\beta}\in A$ we have $1-\bar\zeta\zeta'=re^{-i\alpha}\zeta'+se^{i\beta}$, so $|1-\bar\zeta\zeta'|\le r+s\le3r$, while $(1-|\zeta|^2)(1-|\zeta'|^2)\ge rs\ge r^2$ by (a). By~\eqref{eq:Greenlower}, $G(\zeta,\zeta')\ge\frac{r^2}{2\cdot9r^2}=\frac1{18}$. By (c) and the monotonicity of $m$, $|w'(\zeta')|\ge\frac{m(s)}{16s^2}\ge\frac{m(r)}{64r^2}$, and $|v'|=\frac14$. Hence $K(\zeta)\ge\frac1{18}\cdot\frac{m(r)}{64r^2}\cdot\frac14\cdot\frac\pi2r^2=\frac{\pi m(r)}{9216}$.
+\end{proof}
+
+\subsection{Failure of the conditions}
+
+\begin{theorem}[Theorem~\ref{thm:C}]\label{thm:Cfull}
+For the pair $(w,v)$ above, $H$ is bounded from $L^2(w^{-1})$ to $L^2(v)$ with norm less than $\frac52$, $w\ge c_1>0$, $\log w\in L^1$, and:
+\begin{enumerate}
+\item[(i)] $G(|v'|^2w)(x)/v(x)\to\infty$ as $x\to1^-$, so \eqref{c82} fails;
+\item[(ii)] $G(|w'|^2v)\equiv+\infty$ on $\D$, so \eqref{c83} fails;
+\item[(iii)] $M\equiv+\infty$ on $\D$, so \eqref{c85} fails;
+\item[(iv)] $N(x)/v(x)\to\infty$ as $x\to1^-$, so \eqref{c86} fails.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first assertions are Lemma~\ref{lem:Cbasic}(a); $\log w\in L^1$ because $c_1\le w\in L^1$. In polar coordinates about the point $1$, $dA=r\,dr\,d\alpha$ on $S$.
+
+(ii) By Lemma~\ref{lem:sector}(a)--(c) and~\eqref{eq:divergence},
+\[
+\int_\D(1-|\zeta|)|w'|^2v\,dA\ge\int_S\frac r2\cdot\frac{m(r)^2}{256r^4}\cdot\frac{\sqrt3r}4\,dA=\frac\pi3\cdot\frac{\sqrt3}{2048}\int_0^{1/2}m(r)^2\frac{dr}r=\infty .
+\]
+By~\eqref{eq:Greenlower}, $G(|w'|^2v)(z)\ge\frac18(1-|z|^2)\int_\D(1-|\zeta|)|w'|^2v\,dA=\infty$ for every $z\in\D$.
+
+(iii) We have $M=G(K|w'||v'|/v)$. By Lemma~\ref{lem:sector}, on $S\cap\{r\le\frac14\}$ the density $(1-|\zeta|)K|w'||v'|/v$ is at least $\frac r2\cdot c_Km(r)\cdot\frac{m(r)}{16r^2}\cdot\frac14\cdot\frac2r=\frac{c_Km(r)^2}{64r^2}$. Hence $\int_\D(1-|\zeta|)K|w'||v'|v^{-1}\,dA\ge\frac{\pi c_K}{192}\int_0^{1/4}m(r)^2\frac{dr}r=\infty$, and $M\equiv\infty$ as in (ii).
+
+(i) Let $x\in(0,1)$. Since $|v'|^2=\frac1{16}$ and $v(x)=\frac{1-x}2$, \eqref{eq:Greenlower} gives
+\[
+\frac{G(|v'|^2w)(x)}{v(x)}=\frac{G(w)(x)}{8(1-x)}\ge\frac1{16}\int_\D\frac{1-|\zeta|^2}{|1-x\zeta|^2}\,w(\zeta)\,dA(\zeta).
+\]
+By Fatou's lemma and Tonelli's theorem,
+\[
+\liminf_{x\to1^-}\frac{G(|v'|^2w)(x)}{v(x)}\ge\frac1{16}\int_\D P(\zeta,1)w_0(\zeta)\,dA(\zeta)=\frac1{16}\int_{[0,1)}\int_\D P(\zeta,1)u_\rho(\zeta)\,dA(\zeta)\,d\nu(\rho).
+\]
+For $\zeta=se^{i\varphi}$ we have $P(\zeta,1)=\sum_{j\in\mathbb Z}s^{|j|}e^{ij\varphi}$ and $u_\rho(\zeta)=P(\rho\zeta,1)=\sum_{k\in\mathbb Z}(\rho s)^{|k|}e^{ik\varphi}$. Integrating first in $\varphi$ and then in $s$,
+\[
+\int_\D P(\zeta,1)u_\rho(\zeta)\,dA(\zeta)=2\pi\sum_{k\in\mathbb Z}\rho^{|k|}\int_0^1s^{2|k|+1}\,ds=\pi\sum_{k\in\mathbb Z}\frac{\rho^{|k|}}{|k|+1}\ge\pi\sum_{k\ge0}\frac{\rho^k}{k+1}\ge\pi\log\frac1{1-\rho}.
+\]
+Finally, by the layer-cake formula,
+\[
+\int_{[0,1)}\log\frac1{1-\rho}\,d\nu(\rho)=\int_0^\infty\nu\bigl([1-e^{-\lambda},1)\bigr)\,d\lambda=\int_0^\infty m(e^{-\lambda})\,d\lambda=\int_0^\infty\frac{d\lambda}{(1+\lambda)^{1/2}}=\infty .
+\]
+
+(iv) We have $N=G(K|w'||v'|/w)$. As in (i),
+\[
+\frac{N(x)}{v(x)}\ge\int_\D\frac{1-|\zeta|^2}{|1-x\zeta|^2}\,K\,\frac{|w'|}{4w}\,dA,
+\]
+and Fatou's lemma and Lemma~\ref{lem:sector} give
+\[
+\liminf_{x\to1^-}\frac{N(x)}{v(x)}\ge\int_{S\cap\{r\le1/4\}}\frac1r\cdot c_Km(r)\cdot\frac{m(r)}{16r^2}\cdot\frac r{20}\,dA=\frac{\pi c_K}{960}\int_0^{1/4}m(r)^2\frac{dr}r=\infty.\qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:Creadings}
+The pair of Theorem~\ref{thm:Cfull} belongs to the classes (R1), (R2), (R3) and (R5): $w\ge c_1$, so $w^{-1}\in L^\infty$; $v>0$ except at $t=1$; and $\log w,\log v\in L^1$. It does not belong to (R4), because $v^{-1}=\sin^{-2}(\theta/2)\notin L^1$. By Corollary~\ref{cor:O1} below, this cannot be repaired by changing $v$: no weight $v$ with $v^{-1}\in L^1$ makes $H$ bounded from $L^2(w^{-1})$ to $L^2(v)$ for this $w$. By Lemma~\ref{lem:density}, $H$ is bounded on trigonometric polynomials, which is the literal setting of~\cite{NTV97}.
+\end{remark}
+
+The truncated pairs give the part of Theorem~\ref{thm:E} concerning \eqref{c82} and \eqref{c83}.
+
+\begin{corollary}\label{cor:Etwo}
+For $n\ge2$ let $w_n=\int_{[0,1-1/n]}P_\rho\,d\nu(\rho)+\frac14|1+t|^2$ and $v=\frac14|1-t|^2$. Then $w_n$ and $v$ are bounded, $\|H\|_{L^2(w_n^{-1})\to L^2(v)}<\frac52$, and the best constants in \eqref{c82} and \eqref{c83} for the pair $(w_n,v)$ tend to $\infty$ as $n\to\infty$.
+\end{corollary}
+
+\begin{proof}
+For $\rho\le1-\frac1n$ we have $P_\rho\le\frac{1+\rho}{1-\rho}\le2n$, so $w_n\le2n+1$. The proof of Lemma~\ref{lem:Cbasic}(a) gives $\|w_n\|_{L^1}\le\frac32$ and $|1-t|^2w_n\le5$, so $\|H\|<\frac52$. The proof of Theorem~\ref{thm:Cfull}(i), with $\nu$ restricted to $[0,1-\frac1n]$, shows that the best constant in \eqref{c82} is at least $\frac\pi{16}\int_{[0,1-1/n]}\log\frac1{1-\rho}\,d\nu(\rho)$, which tends to $\infty$ by monotone convergence. For \eqref{c83}, note that $w_n(0)\le\frac32$ and that $w_n'\to w'$ pointwise on $\D$ by dominated convergence, because $|\rho(1-\rho\zeta)^{-2}|\le(1-|\zeta|)^{-2}$. By Fatou's lemma and Theorem~\ref{thm:Cfull}(ii), $\liminf_nG(|w_n'|^2v)(0)\ge G(|w'|^2v)(0)=\infty$, so the best constant in \eqref{c83}, which is at least $G(|w_n'|^2v)(0)/w_n(0)$, tends to $\infty$.
+\end{proof}
+
 %%CONTINUE%%
 
 \end{document}

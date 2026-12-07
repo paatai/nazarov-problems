@@ -56,6 +56,8 @@ sums over $\lambda W$), $\widetilde{\mathcal D}_\lambda(\xi)=\int_{\lambda W}e(x
 - Classical facts: for convex planar $K$, $\big(\int_{S^1}|\widehat{\chi_K}(r\omega)|^2d\omega\big)^{1/2}\le C_K r^{-3/2}$ (Podkorytov 1991; Brandolini–Hofmann–Iosevich
   2003 in all dimensions; not used so far); for $C^\infty$ boundary with positive curvature, the two-term stationary-phase asymptotics of $\widehat{\chi_K}$
   (Hlawka 1950, Herz 1962), with $|\widehat{\chi_K}(\zeta)|\le C_K|\zeta|^{-3/2}$; used in `constructor_A.md` as (F4), normalisation checked against the disc.
+  For every planar convex $K$: $|\widehat{\chi_K}(r\omega)|\le\frac3r[\text{lengths of the chords at depth }\frac1r\text{ in directions }\pm\omega]$ (Podkorytov; proof written in
+  `constructor_A.md` §6A, Lemma G1).
 
 ## 4. Case split
 
@@ -86,11 +88,11 @@ not yet audited or blindly reconstructed (ROLES.md standard not yet met).
 | D2 | Axis-parallel ellipses $E_{a,b}$, $a\ge b$: $1.80\sqrt b\le\lim_\lambda\lambda^{-1/2}\widetilde L_\lambda\le3.01\sqrt b$ (same lower bound for every orientation; upper $3.58\sqrt b$) | [proved] (constructor_A §4, §5) |
 | D3 | Axis-parallel ellipses: $\max\{1,0.0864\log\frac a{2b}\}\le\lim L_\lambda/\widetilde L_\lambda\le3.12+0.434\log^+\frac a{2b}$; hence **(P+) fails, the answer to (P) is no** | [proved] (constructor_A §4, Corollary C) |
 | D4 | $C^\infty$ convex $W$ with positive curvature: $\liminf L_\lambda/\widetilde L_\lambda\ge1$, $\limsup\le1+(\rho_{\max}/(\pi\rho_{\min}))^{1/2}$; with D3, constants must depend on the curvature pinching | [proved, using the classical asymptotics (F4)] (constructor_A §6, Theorem E) |
-| D5 | (P−) for general convex $W$ (conjecture: $\liminf L_\lambda/\widetilde L_\lambda\ge1$) | open; holds on average over lattice translates for every $W$ ([proved], constructor_A §7, Remark F); open cases and smallest missing lemma in constructor_A §7; stadiums $L/\widetilde L\approx1.09$ [numerical] |
-| D9 | Class $\mathcal K$ ($\partial W$ = finitely many segments and $C^\infty$ arcs of curvature $>0$, at least one arc, corners allowed; e.g. stadiums): $\widetilde L_\lambda\asymp_W\lambda^{1/2}$ and $\liminf L_\lambda/\widetilde L_\lambda\ge1$ | [proved, using (F4) locally] (constructor_A §6A, Theorem G) |
+| D5 | (P−) for general convex $W$ (conjecture: $\liminf L_\lambda/\widetilde L_\lambda\ge1$) | open; holds on average over lattice translates for every $W$ ([proved], constructor_A §7, Remark F); open cases and smallest missing lemma in constructor_A §7; stadiums and circular segments $L/\widetilde L\approx1.09$–$1.10$ at $\lambda\approx160$ [numerical] |
 | D6 | Centred ellipses, any orientation: $\lambda^{-1/2}L_\lambda\to\Lambda=\int_Q\mathbb E|\sum_nA(\xi+n)\cos2\pi\theta_n|$, $\lambda^{-1/2}\widetilde L_\lambda\to\frac2\pi\int_QA$, $A=\frac{|E|}{\pi^2}h_E^{-3/2}$; $\Lambda>\widetilde\Lambda$ | [proved] (constructor_A §3, Theorem B); formulas checked to $\approx0.5\%$ [numerical] |
 | D7 | Centred ellipses: $\lim L/\widetilde L\le1.12+0.60\sqrt{a/b}$; $\ge c_v(a/b)^{1/4}$ if the minor axis has badly approximable slope | [proved] (constructor_A §5, Proposition D) |
 | D8 | Axis-parallel slope: $\lim L/\widetilde L\approx0.169\log\frac ab$ (real-Gaussian value) | [numerical] (fit $0.511/2.95\approx0.173$) |
+| D9 | Class $\mathcal K$ ($\partial W$ = finitely many segments and $C^\infty$ arcs of curvature $>0$, at least one arc, corners allowed; e.g. stadiums): $\widetilde L_\lambda\asymp_W\lambda^{1/2}$ and $\liminf L_\lambda/\widetilde L_\lambda\ge1$ | [proved, using (F4) locally] (constructor_A §6A, Theorem G) |
 
 ## 7. Outcome of the first pass (constructor A)
 

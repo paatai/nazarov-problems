@@ -162,9 +162,182 @@ Remarks. (i) The growth of the ratio is only (log₂(1/η_k))^{1/2} = (J_k+4)^{1
 have T_ε1 unbounded in BMO (NOTE §5); here T_ε1 restricted to the inner segment is essentially γ(0)F_k. (iii) Huge balls
 (radius ≈ 1/η) mimic the cube face; this is why the same block kills (W4).
 
-## 4. Status of the remaining pairs (work in progress, see next version)
-* (W2)⇔(W4)? Expected false both ways; candidate constructions in §4 of the next version.
-* Implications with conclusion (W1) or (W3) need kernels with a non-trivial symmetric part (F2). Under study.
+## 4. Example S (N = 2, d = 1, symmetric kernel): (W3) ∧ (W4)_a ∧ ¬(W1) ∧ ¬(W2)_a
 
-## 6. Numerics (evidence only)
-See `code_A/` (to be added).
+By F2 a counterexample whose conclusion is (W1) or (W3) needs a non-antisymmetric kernel. Here K is symmetric. The idea:
+two parallel layers at distance 2η carry *complementary* densities χ_G and χ_{G^c}, so that every set containing both layers
+over an interval J sees the density 1_J, on which the kernel is neutral, while a cube face between the layers sees χ_G
+alone. A sparse-scale "digit" kernel and an exact periodisation identity make B(χ_G, χ_G) computable.
+
+### 4.1 Periodisation and the digit kernel
+Fix ω ∈ C_c^∞((−1/8,1/8)), ω ≥ 0, ∫ω = 1, and put g := ω * 1_{[3/4,7/4]}. Then g ∈ C_c^∞((5/8,15/8)), 0 ≤ g ≤ 1, ∫g = 1 and
+Σ_{n∈ℤ} g(s+n) = (ω * Σ_n 1_{[3/4,7/4]}(·+n))(s) = 1 for all s. Put Θ(z) := g(|z|) (z ∈ ℝ², smooth since g = 0 near 0) and, on ℝ,
+θ_j(s) := 2^j g(2^j|s|); ∫θ_j = 2.
+
+**Lemma 4.1 (periodisation).** If P: ℝ → ℝ is bounded, measurable and 2^{−j}-periodic, then (θ_j * P)(t) = 2·2^j∫_0^{2^{−j}}P
+for every t.
+*Proof.* ∫θ_j(s)P(t−s)ds = ∫_0^{2^{−j}} P(t−s) Σ_n θ_j(s+n2^{−j}) ds, and Σ_n θ_j(s+n2^{−j}) = 2^j Σ_n [g(2^js+n) + g(−2^js−n)] = 2^{j+1}
+(g vanishes on (−∞,0], so g(|x|) = g(x)+g(−x)). ∎ [proved; checked numerically in §7]
+
+*Digits.* For t ∈ ℝ let b_1b_2… be the binary digits of frac(t) (a.e. unique). Fix an integer M ≥ 6 and an odd k ≥ 3. For
+1 ≤ i ≤ k put s_i(t) := +1 if (b_{Mi+1}, b_{Mi+2}) ∈ {00, 11} and −1 otherwise (so s_i = sign cos(2π2^{Mi}t) a.e.),
+S := Σ_i s_i, G := {t ∈ [−1/2,1/2): S(t) > 0}. Under Lebesgue measure on [−1/2,1/2) the digits are i.i.d. fair bits, so the s_i
+are i.i.d. uniform signs (disjoint digit pairs). Write c_i(t) := cos(2π2^{Mi}t), θ_i := θ_{Mi}, θ_i^ε := θ_i 1_{|s|>ε}, and
+  B^ε(f,f') := Σ_{i=1}^k [∫ c_i f' (θ_i^ε * f) + ∫ c_i f (θ_i^ε * f')]   (B := B^0).
+This is the bilinear form ∫∫ f'(t)f(u)K₁(t,u)1_{|t−u|>ε}, K₁(t,u) := Σ_i 2^{Mi}[c_i(t)+c_i(u)]g(2^{Mi}|t−u|).
+
+**Lemma 4.2 (main term).** B(χ_G, χ_G) ≥ √k/(2√2 π) − k(8π+256)2^{−M} and B(1_I, χ_G) ≥ (√2/π)√k − k(8π+144)2^{−M}, I := [−1/2,1/2).
+
+*Proof.* (1) Let x_i := Σ_{i'<i}s_{i'}; it is constant on dyadic intervals of length 2^{−(M(i−1)+2)}. Let Good_i be the set of
+t ∈ I such that [t−2^{1−Mi}, t+2^{1−Mi}] ⊂ I lies in one such dyadic interval; |I\Good_i| ≤ 2^{M(i−1)+3}·2^{2−Mi} = 2^{5−M}.
+(2) For t ∈ Good_i and |s| ≤ 2^{1−Mi}, χ_G(t−s) = P_t(t−s) with P_t(v) := 1{x_i(t) + Σ_{i'≥i}s_{i'}(v) > 0}, which is
+2^{−Mi}-periodic (s_{i'}(v), i' ≥ i, depends on frac(2^{Mi}v) only). By Lemma 4.1, (θ_i*χ_G)(t) = 2m_i(t), where
+m_i := P(x_i + ς_i + … + ς_k > 0) with fresh i.i.d. signs ς (the mean of P_t over a period). Also |θ_i*χ_G| ≤ 2 everywhere.
+Hence T_i := ∫c_iχ_G(θ_i*χ_G) = 2∫_I c_iχ_G m_i + R_i, |R_i| ≤ 4·2^{5−M}.
+(3) Let 𝔅 be the σ-algebra of all block digits (b_{Mi'+1}, b_{Mi'+2})_{i'≤k}; χ_G and m_i are 𝔅-measurable. Write
+frac(2^{Mi}t) = q/4 + W + 2^{−M}F', q := 2b_{Mi+1}+b_{Mi+2}, W := Σ_{l=3}^{M} b_{Mi+l}2^{−l}, F' := frac(2^{M(i+1)}t). The digits in W are not
+block digits, so given (𝔅, F'), W is uniform on {n2^{−M} : 0 ≤ n < 2^{M−2}}, and E[c_i | 𝔅, F'] is a Riemann sum (mesh 2^{−M}, one
+point per cell) of 4∫_{q/4}^{(q+1)/4}cos(2πv)dv = (2/π)s_i. So |E[c_i|𝔅] − (2/π)s_i| ≤ 2π2^{−M} and
+∫_I c_iχ_Gm_i = (2/π)E[s_iχ_Gm_i] + r_i, |r_i| ≤ 2π2^{−M}.
+(4) s_i is independent of (x_i, (s_{i'})_{i'>i}), and E[s 1{y+s>0}] = ½1{y ∈ {0,1}} for an integer y and a uniform sign s. With
+S'_i := S − s_i (a sum of k−1 signs, even because k is odd): E[s_iχ_Gm_i] = ½E[m_i 1{S'_i = 0}].
+(5) If x_i ≥ 0 then m_i ≥ P(ς_i+…+ς_k > 0) ≥ 1/4. Flipping all s_{i'}, i' ≠ i, preserves {S'_i = 0} and maps x_i ↦ −x_i, so
+P(x_i ≥ 0, S'_i = 0) ≥ ½P(S'_i=0) = ½·C(k−1,(k−1)/2)2^{−(k−1)} ≥ ½(2k)^{−1/2}. Hence E[m_i1{S'_i=0}] ≥ (8√(2k))^{−1}.
+(6) T_i ≥ (4/π)·½·(8√(2k))^{−1} − 4π2^{−M} − 2^{7−M}, and B(χ_G,χ_G) = 2Σ_iT_i gives the first bound.
+(7) For B(1_I, χ_G) = Σ_i[∫c_iχ_G(θ_i*1_I) + ∫_I c_i(θ_i*χ_G)]: θ_i*1_I = 2 except on a set of measure ≤ 2^{3−Mi}, and
+∫c_iχ_G = (2/π)E[s_iχ_G] + O(2π2^{−M}) = (1/π)P(S'_i = 0) + O(2π2^{−M}) ≥ (π√(2k))^{−1} − 2π2^{−M}; by (2)–(3),
+∫_I c_i(θ_i*χ_G) = 2(2/π)E[s_im_i] + O(4π2^{−M} + 2^{7−M}) = O(4π2^{−M} + 2^{7−M}) since m_i is independent of s_i. Sum over i. ∎ [proved]
+
+**Lemma 4.3 (neutral intervals, size, adjacency).** For every ε ≥ 0:
+(a) |B^ε(1_J,1_J)| ≤ 37|J| for every interval J;
+(b) |B^ε(f,f')| ≤ 4·n(ℓ)·min(‖f‖₁,‖f'‖₁) if 0 ≤ f,f' ≤ 1 are supported in an interval of length ℓ, n(ℓ) := #{i ≤ k : 2^{−Mi} < 2ℓ};
+(c) |B^ε(1_E,1_F)| ≤ 66ℓ if F is an interval, E is a union of at most two intervals, E ∩ F = ∅, and E ∪ F ⊂ an interval of length ℓ.
+*Proof.* Only scales with 2^{−Mi}/2 < (diameter of the supports) contribute, since g(2^{Mi}|t−u|) = 0 for |t−u| ≤ 2^{−Mi}/2; and
+Σ_{i: 2^{−Mi}<2ℓ}2^{−Mi} ≤ 2.04ℓ. (a) For t ∈ J at distance ≥ 2^{1−Mi} from ∂J, θ_i^ε*1_J(t) = ∫θ_i^ε ∈ [0,2] is independent of t;
+|∫_{J'}c_i| ≤ 2^{−Mi}/π on any interval J'; the rest has measure ≤ 2^{2−Mi} and integrand ≤ 2. So each of the two terms is
+≤ 9·2^{−Mi}. (b) |∫c_if'(θ_i^ε*f)| ≤ ∫|f'|(θ_i*|f|) = ∫|f|(θ_i*|f'|) ≤ 2min(‖f‖₁,‖f'‖₁). (c) For t ∈ F, θ_i^ε*1_E(t) ≠ 0 only
+within 2^{1−Mi} of the ≤ 2 common endpoints, a set of measure ≤ 2^{3−Mi}; so each term is ≤ 2^{4−Mi}. ∎ [proved]
+
+*The kernel.* Let M_k be the least integer ≥ 6 with 2^{M_k} ≥ 1200k, η_k := 2^{−2M_kk}, Y_k := 10k², for odd k ≥ 3. Fix
+ζ ∈ C_c^∞((−1/4,1/4)) with 0 ≤ ζ ≤ 1 and ζ = 1 on [−1/8,1/8]. Let G_k, c_{k,i}, B_k^ε denote the objects above with (M,k) = (M_k,k),
+and
+  K(x,y) := Σ_{k odd ≥3} Σ_{i=1}^{k} 2^{M_ki}[φ_{k,i}(x)+φ_{k,i}(y)] Θ(2^{M_ki}(x−y)),  φ_{k,i}(x) := ζ(x₂−Y_k)cos(2π2^{M_ki}x₁).
+The (k,i) term vanishes unless 2^{−M_ki}/2 < |x−y| < 2^{1−M_ki} (≤ 1/32) and min(|x₂−Y_k|,|y₂−Y_k|) < 1/4; the annuli for
+different i are disjoint (2^{M_k} > 4), and the horizontal strips for different k are disjoint. So at each (x,y) at most one term
+is non-zero, K is C^∞ off the diagonal, symmetric, |K(x,y)| ≤ 2·2^{M_ki}·‖g‖_∞ ≤ 4/|x−y|, and
+|∇_xK| + |∇_yK| ≤ 2·2^{2M_ki}(‖ζ'‖_∞ + 2π + 2‖g'‖_∞) ≤ C₁/|x−y|²; hence the Hölder (here Lipschitz) CZ condition. [proved]
+
+### 4.2 The measure
+Block k: inner layer L_k^− := G_k × {Y_k−η_k}, outer layer L_k^+ := (I\G_k) × {Y_k+η_k}, spine V_k := {0} × [Y_k−k−1, Y_k−1]. Put
+μ₀ := Σ_k H¹|_{L_k^−∪L_k^+∪V_k}, U_k := L_k^−∪L_k^+∪V_k. Consecutive blocks are at distance ≥ 39k > 2. Growth: a disc of radius
+r ≤ 1 meets one block, with μ₀-mass ≤ 2r+2r+2r; a disc of radius r > 1 meets the line {x₁ = 0} (all spines) in length ≤ 2r and the
+layers (mass 1 per block) of at most 1+r blocks; so μ₀(B(x,r)) ≤ 6r and μ := μ₀/6 has μ(B(x,r)) ≤ r. [proved]
+
+*Where K lives.* If (x,y) ∈ supp μ₀ × supp μ₀ and K(x,y) ≠ 0, then both points are within vertical distance 1/4+1/32 of some
+Y_k, hence both lie in L_k^−∪L_k^+. So the spines are invisible to K and different blocks do not interact. On a horizontal line
+at height Y_k ± η_k, K(x,y) = K₁(x₁,y₁) (ζ = 1 there). [proved]
+
+**Lemma 4.4 (offset).** Let E^± ⊂ I and put E^− × {Y_k−η_k}, E^+ × {Y_k+η_k}. Then
+|P_ε(E^+×{Y_k+η_k}, E^−×{Y_k−η_k}) − B_k^ε(χ_{E^+}, χ_{E^−})|/... more precisely
+  |∫_{E^−}∫_{E^+} 1_{|x−y|>ε}K(x,y) du dt − ∫_{E^−}∫_{E^+}1_{|t−u|>ε}K₁(t,u) du dt| ≤ (‖g'‖_∞+1)·min(|E^−|,|E^+|),
+where x = (t, Y_k−η_k), y = (u, Y_k+η_k), and B_k^ε(f,f') is symmetric, so the right-hand integral is ½·(the cross part of
+B_k^ε). *Proof.* φ_{k,i}(x) = c_{k,i}(t) and φ_{k,i}(y) = c_{k,i}(u); |g(2^{M_ki}((t−u)²+4η_k²)^{1/2}) − g(2^{M_ki}|t−u|)| ≤ 2‖g'‖_∞2^{M_ki}η_k,
+non-zero only for |t−u| ≤ 2^{1−M_ki}; summing, ≤ Σ_i 2^{M_ki}·2·2‖g'‖2^{M_ki}η_k·2^{3−M_ki}·min ≤ 64‖g'‖η_k2^{M_kk}·min ≤ ‖g'‖·min.
+The truncations differ only where ε²−4η_k² < (t−u)² ≤ ε², which matters only if ε ≥ 2^{−M_kk}/4 (otherwise K = 0 there); that set
+has u-measure ≤ 8η_k²/ε for fixed t and |K| ≤ 8/ε there, giving ≤ 64η_k²ε^{−2}·min ≤ min. ∎ [proved]
+
+Consequently, for a Borel set E, writing f_E^− := projection density of E ∩ L_k^− (i.e. χ_{G_k ∩ {t : (t,Y_k−η_k) ∈ E}}),
+f_E^+ likewise, and f_E := f_E^− + f_E^+:
+  Φ_ε(E ∩ (L_k^−∪L_k^+)) = B_k^ε(f_E, f_E) + O(2(‖g'‖+1)μ₀(E∩U_k)),  P_ε(F, E)|_{block k} = B_k^ε(f_F, f_E) + O(2(‖g'‖+1)μ₀((E∪F)∩U_k)).   (4.1)
+
+### 4.3 Verification
+**¬(W1) and ¬(W2)_a.** Q_k := [−1/2,1/2] × [Y_k−1, Y_k]. Then Q_k ∩ supp μ₀ = L_k^− ∪ {(0,Y_k−1)}, so for ε < 2^{−M_kk}/2,
+Φ_ε(Q_k) = B_k(χ_{G_k}, χ_{G_k}) ≥ √k/(2√2π) − 1/4 by Lemma 4.2 (k(8π+256)2^{−M_k} ≤ 1/4). For k ≥ k₀(a) (η_k ≤ (a−1)/2),
+aQ_k ∩ supp μ₀ = L_k^−∪L_k^+ ∪ (a piece of V_k), so by (4.1) P_ε(aQ_k, Q_k) = B_k(1_I, χ_{G_k}) + O(1) ≥ (√2/π)√k − O(1). For every
+fixed A ≥ 1 and k large, μ₀(AQ_k) ≤ μ₀(A·aQ_k) ≤ 1 + Aa (one block, the spine contributes ≤ Aa). Both ratios → ∞, so (W1) and
+(W2)_a fail for every choice of A, C (both halves of (W2): K is symmetric). [proved]
+
+**(W3) holds with A = 3.** Let B = B̄(z,R), ε > 0. Φ_ε(B) = Σ_k Φ_ε(B∩(L_k^−∪L_k^+)); fix k with B ∩ (L_k^−∪L_k^+) ≠ ∅; it suffices
+to show |Φ_ε(B∩(L_k^−∪L_k^+))| ≤ C·μ₀(3B ∩ U_k) with C independent of k, B, ε (the sets U_k are disjoint).
+* If R < 2^{−M_kk}/4, then diam B < 2^{−M_kk}/2 and K = 0 on B×B: Φ_ε = 0.
+* Otherwise let C_± := {t ∈ I : (t, Y_k±η_k) ∈ B}; these are concentric intervals (centre z₁) intersected with I, so one
+  contains the other. Put D := C_−∩C_+ and O := (C_−∪C_+)\D. Then f_B = 1_D + f_O with 0 ≤ f_O ≤ 1_O (on D the two layers have
+  complementary densities). By (4.1) and Lemma 4.3(a),(b),
+    |Φ_ε(B∩(L_k^−∪L_k^+))| ≤ 37|D| + 12k|O| + 2(‖g'‖+1)μ₀(B∩U_k).
+  Here |D| ≤ μ₀(B∩U_k). If w_± are the half-chords of the full disc at heights Y_k±η_k (0 if empty), |w_−−w_+|² ≤ |w_−²−w_+²| =
+  4|z₂−Y_k|η_k ≤ 4(R+η_k)η_k (also when one chord is empty), so |O| ≤ min(1, 4((R+η_k)η_k)^{1/2}).
+  - R ≥ 4: pick x₀ ∈ B on a layer; 3B ⊃ B̄(x₀,2R) ⊃ {0}×[Y_k−min(2R−1, k+1), Y_k−1], so μ₀(3B∩U_k) ≥ min(R, k). Then
+    12k|O|/min(R,k) ≤ 12·max(4√2·k√η_k, 1) = 12.
+  - 2^{−M_kk}/4 ≤ R < 4: R ≥ 2η_k, so every t ∈ I with |t−x₀,₁| ≤ R gives a layer point (exactly one of the two layers lies over t)
+    within distance 2R of x₀: μ₀(3B∩U_k) ≥ min(R, 1/2). Then 12k|O|/min(R,1/2) ≤ 96√2·k(η_k/R)^{1/2} + 96k(5η_k)^{1/2}·… ≤
+    200k·2^{−M_kk/2} ≤ 1.
+  So |Φ_ε(B)| ≤ (52 + 2‖g'‖_∞)μ₀(3B) for all B, ε. [proved]
+
+**(W4)_a holds for every a > 1 with A = 3a.** By symmetry of K the two halves coincide; P_ε(aB,B) = Φ_ε(B) + P_ε(aB\B, B). Fix k
+as above; if B misses the layers of block k, its contribution is 0. With D ⊂ D_a and O, O_a the sets above for B and aB,
+f_{aB\B} = f_{aB} − f_B = 1_{D_a\D} + f_{O_a} − f_O, and by (4.1)
+  P_ε(aB\B,B)|_{block k} = B_k^ε(1_{D_a\D}, 1_D) + B_k^ε(1_{D_a\D}, f_O) + B_k^ε(f_{O_a}−f_O, f_B) + O(μ₀(aB∩U_k)).
+D_a\D is a union of ≤ 2 intervals adjacent to D, so the first term is ≤ 66|D_a| ≤ 66μ₀(aB∩U_k) (Lemma 4.3(c)); the others are
+≤ 16k(|O|+|O_a|) by Lemma 4.3(b), and |O_a| ≤ min(1, 4((aR+η_k)η_k)^{1/2}). The two cases above, applied to B and to aB (note
+3aB ⊃ 3B and 3aB ⊃ 3(aB)·(1/a)… precisely: 3aB = 3·(aB)), bound these by Cμ₀(3aB∩U_k). [proved]
+
+**Conclusion S.** For every a > 1 there are μ on ℝ² with μ(B(x,r)) ≤ r and a smooth symmetric CZ kernel (d = 1) with (W3) and
+(W4)_a but neither (W1) nor (W2)_a. Hence (W3)⇏(W1), (W4)⇏(W1), (W4)⇏(W2) (and again (W3)⇏(W2)). [proved]
+
+Remark. The spine is what kills (W3)/(W4) for huge balls, which mimic the flat face (as in E1): such a ball contains
+L_k^− only, but 3B contains a spine of length ≈ k, while the self-interaction of one layer is at most 4k (Lemma 4.3(b)).
+
+## 5. Example S° (circles): (W1) ∧ (W2)_a ∧ ¬(W3) ∧ ¬(W4)_a — [sketch, not fully verified]
+
+Same as §4 with the two parallel layers replaced by two concentric circles of circumference 1 (radius ρ₀ = 1/(2π)) and radii
+ρ₀ ∓ η_k, carrying the complementary densities χ_{G_k}(τ) and χ_{G_k^c}(τ) in the arclength parameter τ ∈ [0,1), with
+φ_{k,i}(x) := ζ(|x−c_k| − ρ₀) cos(2π2^{M_ki}τ(x)), τ(x) := arg(x−c_k)/(2π), centres c_k far apart, no spine.
+* ¬(W3), ¬(W4)_a: the disc B̄(c_k, ρ₀) contains exactly the inner circle. On a circle, g(2^{M_ki}·chord) is rotation invariant and
+  differs from g(2^{M_ki}|τ−τ'|) by O(2^{−2M_ki}) on its support (chord = π^{−1}sin(π|τ−τ'|)), and the densities are exactly
+  1-periodic, so Lemmas 4.1–4.2 hold up to summable errors: Φ(B̄(c_k,ρ₀)) ≳ √k and P(aB, B) ≳ √k, while μ(AB) = O(A).
+* (W1), (W2)_a: a straight face can lie between circles of radii ρ₀ ± η over arclength ≤ 8(ρ₀η)^{1/2} only. So for a cube Q the
+  projected density is 1_D + f_O with D a union of ≤ 4 arcs and |O| ≤ 64(ρ₀η_k)^{1/2}; the analogue of the (W3) argument of §4.3
+  (now with μ(AQ) ≳ min(side, 1) and the kernel inactive below scale 2^{−M_kk} ≫ k²(ρ₀η_k)^{1/2}) gives (W1) and (W2)_a.
+Missing for a full proof: the arc version of Lemma 4.3 and Lemma 4.4 with the curvature error terms, and the elementary
+cube/annulus crossing bounds. If completed this gives (W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4). [sketch]
+
+## 6. The two diagonal pairs (W2)⇒(W1) and (W4)⇒(W3): reduction to a dyadic lemma — [conditional]
+
+In §4 the failure of (W1) came together with the failure of (W2), because with complementary layers the (W2) quantity is
+B(1_I, θ) (θ := inner density) and the (W1) quantity is B(θ,θ). With the digit calculus of Lemma 4.2, a density θ that is a
+function of the block signs, and kernel amplitudes λ_i(x) (functions of the coarser block signs, smoothed at scale
+2^{−M(i−1)−5}, so |∇λ_i| ≲ 2^{Mi}) inserted into φ_{k,i}, one gets on every dyadic "node" interval J at level l (an atom of the
+first l block signs), with θ_i := E[θ | s_1..s_i], θ_i − θ_{i−1} = d_is_i:
+  B(1_J, θ1_J) = (4/π)|J|·E_J[Σ_{i>l} λ_i d_i] + small,  B(θ1_J, θ1_J) = (8/π)|J|·E_J[Σ_{i>l} λ_i θ_{i−1} d_i] + small.
+For cubes and flat complementary layers (no spine needed), (W2) reduces to the first quantity being O(|J|) uniformly over node
+intervals (general intervals split into node intervals plus adjacency terms, Lemma 4.3(c)), and ¬(W1) to the second being
+unbounded. Hence:
+
+**Lemma Q (smallest missing lemma, dyadic).** For every L there are n, a martingale θ_i = E[θ|F_i] on n fair signs with
+θ ∈ [0,1], θ_i − θ_{i−1} = d_is_i, and F_{i−1}-measurable λ_i ∈ [−1,1], such that
+  (a) |E[Σ_{i>l}λ_id_i | F_l]| ≤ 1 for all l and all atoms of F_l,  (b) E[Σ_{i=1}^n λ_iθ_{i−1}d_i] ≥ L.
+[open; heuristic construction below]. Lemma Q + the transference just described ⇒ (W2)⇏(W1) (flat layers) and, with the
+circles of §5, (W4)⇏(W3). [conditional on Lemma Q and on the transference estimates, which follow §4 line by line]
+
+*Heuristic for Lemma Q (growth n^{1/4}).* Take θ := ½ + clip(d·Σ_{l≤n}s_l, [−¼,¼]) with d = 1/(16√n), r := ⌊1/d⌋,
+λ'_i := clip(r^{−1/2}Σ_{l=1}^{r}s_{i−l}, [−1,1]), b_i := E[λ'_id_i|F_{i−1−r}]/E[d_i|F_{i−1−r}], λ_i := (λ'_i − b_i)/2. Then
+E[λ_id_i|F_{i−1−r}] = 0 exactly, so in (a) only the r terms after l survive: |E_l Σ_{i>l}λ_id_i| ≤ rd ≤ 1 [proved for this
+choice]. Also E[θ_{i−1−r}λ_id_i] = 0, so (b) equals Σ_iE[(θ_{i−1}−θ_{i−1−r})λ_id_i] ≈ ½d²√r·E[X clip X]·n ≈ c·n^{1/4} (X ~ N(0,1)),
+up to the effect of the clipping, which has probability ≈ e^{−8} [error terms not estimated]. A Cauchy–Schwarz argument
+(E[θ_nA_n] = E⟨θ, M^A⟩ with A_m := Σ_{i≤m}λ_id_i, M^A_m := E_m A_n, and E⟨M^A⟩ ≲ E Σ|d_i| ≲ √n) shows n^{1/4} is the largest
+possible growth at fixed n, consistent with the heuristic. [heuristic]
+
+## 7. Numerics (evidence only)
+* `code_A/check_E1.py` (2 s): Lemma 3.1 identity I_j(t) = γ(2^{j+1}η)sin(2^jβt) matches quadrature to 3·10^{−12} (30 random
+  (j,t), a = 1.5, η = 2^{−12}); γ(0) = 0.2711 > 0 for χ = exp(−1/((r−½)(2−r))). Lemma 3.2: the exact formula
+  ∫F⁴ = (12k²−6k−24(k−2))/16 agrees with brute-force enumeration for k = 1..8, and ∫|F| ≥ (k/6)^{1/2} for k ≤ 16 (the rows k = 32,
+  64 printed by the script are aliased by the 2^{20}-point grid and must be ignored). [numerical]
+* `code_A/check_S.py` (90 s, 2^{21}-point grid): for k = 3, M = 5 the three per-scale contributions 2T_i to B(χ_G,χ_G) are
+  0.3074, 0.3180, 0.3191 versus the predicted main term (4/π)E[m_i1{S'_i=0}] = 0.3183 (the first scale also feels the interval
+  ends); the periodisation identity holds to 5 digits. [numerical]
+
+## 8. Open sub-questions
+* (W1) vs (W3) for N−1 < d < N (P2 links cubes to cubes and balls to balls only). Not studied.
+* Examples for general N ≥ 2 and d ≤ N−1: E1 and S use N = 2, d = 1. For integer d ≤ N−1 one expects the same constructions with
+  layers L × ℝ^{d−1}-pieces (products with unit cubes) and kernels acting in the first coordinate; for non-integer d ≤ N−1 one
+  needs d-dimensional "layers" (e.g. a segment times a self-similar set). Not done.

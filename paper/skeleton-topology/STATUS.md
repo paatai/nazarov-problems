@@ -85,10 +85,10 @@ Also written out for the paper and worth a careful read:
 
 ## References
 30 items, all cited.
-- Journal and proceedings items, checked against Crossref (volume, issue, pages, year):
+- Journal and proceedings items, checked against the DOI metadata (volume, issue, pages, year):
   - BB99, BW99, CS19, Fle75, GW16, Hat25, HS14, Joh17, NSV07, OS98, Pei73, PWPK10, SSH06, ST04, SW19;
   - JM20, together with its erratum, Ann. of Math. 195 (2022), 337–362;
-  - NS10, pp. 1450–1484; Crossref lists the distribution year 2011, while the volume is dated 2010.
+  - NS10, pp. 1450–1484; the DOI metadata list the distribution year 2011, while the volume is dated 2010.
 - Books (Arn88, Die17, GrTu87, GT01, Har82, Hat02, HKPV09, HPS77, MT01, Per01) carry standard bibliographic data. The
   locators were cited from the standard editions and not re-read against a copy, so the paper audits should confirm them:
   - Diestel, Lemma 4.2.2 and Theorem 4.2.9;
@@ -104,9 +104,10 @@ Also written out for the paper and worth a careful read:
   12,938 maxima, Questions 12.1 and 12.4, Remark 12.3, Theorem B, and Theorem 1 of [Iva2].
 
 ## Status
-**Revisions applied, awaiting confirmation by both auditors.** Both paper audits returned PASS WITH MINOR REVISIONS. All
-required changes are applied (audit 1 R1–R8, audit 2 R1–R6, duplicates merged), together with seven of the twelve optional
-suggestions; `REVISIONS.md` lists each change with old and new line numbers, and the reasons for the five declined suggestions.
+**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 d61296e3…, main.pdf md5 16e0ddf2…;
+`REVISIONS.md`). All required changes are applied (audit 1 R1–R8, audit 2 R1–R6, duplicates merged), together with seven of the
+twelve optional suggestions; `REVISIONS.md` lists each change with old and new line numbers, and the reasons for the five declined
+suggestions.
 
 ## Audits
 - 2026-12-06 22:06 PT: paper audit 1 (bc-b49d69b1…) and paper audit 2 (bc-3b6c38bd…) launched (time box ~3 h, incremental saving). Blind checks of the statements
@@ -125,5 +126,5 @@ suggestions; `REVISIONS.md` lists each change with old and new line numbers, and
   audit 2 R6); R4 (l. 442) delete ν₂ (= audit 2 R2); R5 (l. 456, 461) Gronwall bound used outside N′ — weaken to distance η (cf. audit 2 R3); R6 (l. 498, 500)
   choose p_∞ on the unbounded face (cf. audit 2 R4); R7 (l. 631) concavity holds only on [0, π√3/2); R8 (l. 642) Lemma 6.7 needs the p_j pairwise
   incongruent mod Λ.
-- 2026-12-06 23:10 PT: revisions applied (`REVISIONS.md`): all required changes (audit 1 R1–R8, audit 2 R1–R6, duplicates merged; the Gronwall item reconciled as η < 1/4, y_{s,j} the first point at distance 4η, (5.1) applied on a compact neighbourhood N″ ⊂ D(0,R₀+1) ∖ 𝒵_g; the set renamed 𝓑_g) and optional audit 1 O2, O5 and audit 2 O1–O4, O6; declined audit 1 O1, O3, O4, O6 and audit 2 O5, with reasons; only Lemma 6.7 gains a hypothesis; certificates unaffected; `main.tex` d61296e3… (971 lines), `main.pdf` 16e0ddf2… (25 pp.). Awaiting confirmation by both auditors.
-
+- 2026-12-06 23:10 PT: revisions applied (`REVISIONS.md`): all required changes (audit 1 R1–R8, audit 2 R1–R6, duplicates merged; the Gronwall item reconciled as η < 1/4, y_{s,j} the first point at distance 4η, (5.1) applied on a compact neighbourhood N″ ⊂ D(0,R₀+1) ∖ 𝒵_g; the set renamed 𝓑_g) and optional audit 1 O2, O5 and audit 2 O1–O4, O6; declined audit 1 O1, O3, O4, O6 and audit 2 O5, with reasons; only Lemma 6.7 and Remark 4.3 gain a hypothesis (each is weakened); certificates unaffected; `main.tex` d61296e3… (971 lines), `main.pdf` 16e0ddf2… (25 pp.). Awaiting confirmation by both auditors.
+- 2026-12-06 23:24 PT: re-reviews (round 1, main.tex md5 d61296e3…, main.pdf md5 16e0ddf2…): paper audit 2 **PASS** — its R1–R6 and audit 1's R1–R8 applied correctly, including the Gronwall fix (η < 1/4, first point at distance 4η, the estimate applied on N″) and the pairwise-incongruence hypothesis in Lemma 6.7; optional changes correct, no new claims; clean three-pass build, PDF current, metadata and writing rule fine (three non-blocking remarks in `AUDIT_paper_2.md`). Paper audit 1 **PASS** — R1–R8 and audit 2's required items correct; the reworked R5 Gronwall argument holds step by step; every use of Lemma 6.7, in the paper and in the certificate script, meets the new hypothesis; nothing new claimed; rebuild clean, PDF and metadata current. Optional notes not applied to the final text (DLMF 20.5.1 for simple zeros; the letter N′ at l. 408); in `STATUS.md`/`REVISIONS.md` the DOI agency's name is replaced by "the DOI metadata". Status: **FINAL** (passed two independent paper audits).
