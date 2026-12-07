@@ -157,6 +157,142 @@ Theorems~\ref{thm:C}, \ref{thm:D} and~\ref{thm:E} are new as far as we can tell.
 \subsection{Organization}
 Section~\ref{sec:prelim} collects tools: a Riesz-type inequality for Green potentials, an embedding lemma, the definitions of boundedness, and the transfer between the circle and the line. Section~\ref{sec:A} proves Theorem~\ref{thm:A}, Section~\ref{sec:B} proves Theorem~\ref{thm:B} and two further positive results, and Section~\ref{sec:C} proves Theorem~\ref{thm:C} and the part of Theorem~\ref{thm:E} concerning \eqref{c82} and \eqref{c83}. Section~\ref{sec:cantor} presents the Cantor pair and verifies the hypotheses of the two-weight theorem, and Section~\ref{sec:D} proves Theorem~\ref{thm:D} and the rest of Theorem~\ref{thm:E}. Section~\ref{sec:open} discusses the open questions.
 
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Green potentials}
+We use two classical facts. The first is a form of the Riesz decomposition of nonnegative superharmonic functions.
+
+\begin{lemma}\label{lem:riesz}
+Let $s\in C^2(\D)$ satisfy $s\ge0$ and $\Delta s\le0$. Then $G(-\Delta s)\le2\pi s$ on $\D$.
+\end{lemma}
+
+\begin{proof}
+Fix $z\in\D$ and $|z|<r<1$, and let $G_r(z,\zeta)=G(z/r,\zeta/r)$ be the Green function of $D_r=\{|\zeta|<r\}$. Green's representation formula on $\overline{D_r}$ gives
+\[
+s(z)=\int_\T P_{z/r}(t)\,s(rt)\,dm(t)+\frac1{2\pi}\int_{D_r}G_r(z,\zeta)\bigl(-\Delta s(\zeta)\bigr)\,dA(\zeta).
+\]
+The first term is nonnegative. For $r<r'<1$ the function $G_{r'}(z,\cdot)-G_r(z,\cdot)$ is harmonic in $D_r$, because the logarithmic poles at $z$ cancel, and it is nonnegative on $\partial D_r$; hence $G_r\le G_{r'}$ on $D_r$. Moreover $G_r(z,\zeta)\to G(z,\zeta)$ as $r\to1$. By monotone convergence, $\frac1{2\pi}\int_\D G(z,\zeta)(-\Delta s(\zeta))\,dA(\zeta)\le s(z)$.
+\end{proof}
+
+\begin{lemma}\label{lem:laplace}
+\begin{enumerate}
+\item[(a)] Let $u=(u_1,\dots,u_k)$ be a $k$-tuple of real harmonic functions on an open set, and let $B$ be a $C^2$ function on an open set containing the range of $u$. Then $\Delta(B\circ u)=\sum_{i,j}\partial_i\partial_jB(u)\,\nabla u_i\cdot\nabla u_j$. In particular, if $-d^2B(x)[h,h]\ge\kappa(x)h_1^2$ for all $x$ and all $h\in\R^k$, then $-\Delta(B\circ u)\ge\kappa(u)|\nabla u_1|^2=4\kappa(u)|u_1'|^2$.
+\item[(b)] If $x$ is a real harmonic function and $W>0$ is a $C^2$ function, then
+\[
+\Delta\Bigl(\frac{x^2}{W}\Bigr)=\frac2W\Bigl|\nabla x-\frac xW\nabla W\Bigr|^2-\frac{x^2}{W^2}\Delta W.
+\]
+\item[(c)] If $u>0$ is harmonic, then $\Delta(u^2)=8|u'|^2$, $\Delta(1/u)=8|u'|^2/u^3$ and $\Delta\log u=-4|u'|^2/u^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By the chain rule, $\partial_l^2(B\circ u)=\sum_{i,j}\partial_i\partial_jB(u)\,\partial_lu_i\,\partial_lu_j+\sum_i\partial_iB(u)\,\partial_l^2u_i$; sum over $l$ and use $\Delta u_i=0$. For the second statement apply the hypothesis to $h=(\partial_lu_1,\dots,\partial_lu_k)$ for $l=1,2$ and add. (b) and (c) are direct computations; (c) follows from (a) with $B(x)=x^2$, $1/x$ and $\log x$.
+\end{proof}
+
+The next lemma is the mechanism of the proof of Theorem~8.2 in~\cite{NTV97}, in a form that we use several times.
+
+\begin{lemma}\label{lem:embed}
+Let $w$ be a weight, and let $W\in C^2(\D)$ satisfy $w\le W\le\Lambda w$ and $-\Delta W\ge c\,|w'|^2\varrho$ on $\D$, where $\Lambda\ge1$, $c>0$ and $\varrho\ge0$ is a Borel function. Then for every $f\in L^2(w^{-1})$,
+\[
+\int_\D\log\frac1{|z|}\,|f(z)|^2\,\frac{|w'(z)|^2}{w(z)^2}\,\varrho(z)\,dA(z)\le\frac{2\pi\Lambda^2}{c}\int_\T|f|^2w^{-1}\,dm.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $|f(z)|$ is at most the Poisson extension of $|f|$ at $z$, we may assume $f\ge0$. Then $f^2/w\in L^1$; let $p=P[f^2/w]-f^2/W$ on $\D$, where $f=f(z)$ is the Poisson extension. By the Cauchy--Schwarz inequality, $f(z)^2\le P[f^2/w](z)\,w(z)\le P[f^2/w](z)\,W(z)$, so $p\ge0$. By Lemma~\ref{lem:laplace}(b),
+\[
+\Delta p=-\frac2W\Bigl|\nabla f-\frac fW\nabla W\Bigr|^2+\frac{f^2}{W^2}\Delta W\le-\frac{c}{\Lambda^2}\,f^2\,\frac{|w'|^2}{w^2}\,\varrho\le0 .
+\]
+Lemma~\ref{lem:riesz} at $z=0$, where $G(0,\zeta)=\log(1/|\zeta|)$, gives $\frac c{\Lambda^2}\int_\D\log\frac1{|\zeta|}f^2\frac{|w'|^2}{w^2}\varrho\,dA\le2\pi p(0)\le2\pi\int_\T f^2w^{-1}\,dm$.
+\end{proof}
+
+We shall also use the elementary inequalities, for $z,\zeta\in\D$ and $x\in(0,1)$,
+\begin{equation}\label{eq:Greenlower}
+G(z,\zeta)\ge\frac{(1-|z|^2)(1-|\zeta|^2)}{2|1-\bar z\zeta|^2}\ge\frac{(1-|z|^2)(1-|\zeta|)}{8},\qquad
+G(x,\zeta)\ge\frac{(1-x)(1-|\zeta|^2)}{2|1-x\zeta|^2},
+\end{equation}
+which follow from $\log\frac1y\ge\frac{1-y^2}2$ for $0<y\le1$, applied to $y=|z-\zeta|/|1-\bar z\zeta|$, for which $1-y^2=(1-|z|^2)(1-|\zeta|^2)/|1-\bar z\zeta|^2$. We also use $1-|z|\le\log(1/|z|)$.
+
+\subsection{Boundedness of \texorpdfstring{$H$}{H} and of \texorpdfstring{$H_0$}{H0}}
+For a weight $w$, let $L^2(w^{-1})$ be the space of measurable functions $f$ on $\T$ that vanish almost everywhere on $\{w=0\}$ and satisfy $\|f\|_{L^2(w^{-1})}^2=\int_\T|f|^2w^{-1}\,dm<\infty$. By the Cauchy--Schwarz inequality,
+\begin{equation}\label{eq:L1}
+\|f\|_{L^1}\le\|w\|_{L^1}^{1/2}\|f\|_{L^2(w^{-1})},
+\end{equation}
+so $L^2(w^{-1})\subset L^1(\T)$. For $f\in L^1(\T)$ the conjugate function $\tilde f$ exists almost everywhere, and we put $Hf=\tilde f-i\hat f(0)$; on $L^2$ this is the operator $i(I-2P_+)$. By Kolmogorov's theorem~\cite[Chapter~III]{Ga}, $f\mapsto Hf$ is continuous from $L^1(\T)$ to the space of measurable functions with the topology of convergence in measure.
+
+\begin{definition}\label{def:bdd}
+Let $w$ and $v$ be weights. We say that $H$ is bounded from $L^2(w^{-1})$ to $L^2(v)$ if
+\[
+\|H\|=\|H\|_{L^2(w^{-1})\to L^2(v)}=\sup\bigl\{\|Hf\|_{L^2(v)}:\ \|f\|_{L^2(w^{-1})}\le1\bigr\}<\infty .
+\]
+\end{definition}
+
+Writing $f=\varphi w$ with $\varphi\in L^2(w)$, this is the inequality $\|H(\varphi w)\|_{L^2(v)}\le\|H\|\|\varphi\|_{L^2(w)}$, and writing $f=w^{1/2}h$ with $h\in L^2$, it is the boundedness of $M_v^{1/2}HM_w^{1/2}$ on $L^2(\T)$, which is the formulation of~\cite{NTV97}.
+
+\begin{lemma}\label{lem:density}
+Let $w,v$ be weights, and suppose that $\|Hf\|_{L^2(v)}\le B\|f\|_{L^2(w^{-1})}$ for all $f$ in a dense subset of $L^2(w^{-1})$. Then $\|H\|\le B$. If $w^{-1}\in L^1$, the trigonometric polynomials form a dense subset of $L^2(w^{-1})$.
+\end{lemma}
+
+\begin{proof}
+If $f_n\to f$ in $L^2(w^{-1})$, then $f_n\to f$ in $L^1$ by~\eqref{eq:L1}, so $Hf_n\to Hf$ in measure, and a subsequence converges almost everywhere; Fatou's lemma gives $\|Hf\|_{L^2(v)}\le B\|f\|_{L^2(w^{-1})}$. If $w^{-1}\in L^1$, then $w>0$ almost everywhere and trigonometric polynomials belong to $L^2(w^{-1})$. Bounded functions are dense in $L^2(w^{-1})$, and for bounded $g$ the Fej\'er means $\sigma_ng$ are bounded by $\|g\|_\infty$ and converge to $g$ almost everywhere; by dominated convergence, with dominating function $4\|g\|_\infty^2w^{-1}$, they converge to $g$ in $L^2(w^{-1})$.
+\end{proof}
+
+For the operator $H_0$ we use the following definition. For weights $w$, $v$ and nonnegative $f,g\in L^1(\T)$,
+\[
+(H_0f,g)=\int_\D f(z)g(z)\left|\frac{w'(z)}{w(z)}\right|\left|\frac{v'(z)}{v(z)}\right|(1-|z|)\,dA(z)\in[0,\infty],
+\]
+and
+\[
+\|H_0\|=\|H_0\|_{L^2(w^{-1})\to L^2(v)}=\sup\bigl\{(H_0f,g):\ f,g\ge0,\ \|f\|_{L^2(w^{-1})}\le1,\ \|g\|_{L^2(v^{-1})}\le1\bigr\}\in[0,\infty].
+\]
+By Tonelli's theorem, $(H_0f,g)=\iint h(s,t)f(s)g(t)\,dm(s)\,dm(t)$ for the kernel $h$ of Section~\ref{sec:intro}. Since $h\ge0$, and since $L^2(v^{-1})$ is the dual of $L^2(v)$ under the pairing $\int Fg\,dm$, the quantity $\|H_0\|$ is the norm of the integral operator with kernel $h$ from $L^2(w^{-1})$ to $L^2(v)$, finite or infinite. Condition~\eqref{c84} means $\|H_0\|<\infty$.
+
+\subsection{Transfer to the line}\label{sec:transfer}
+Let $\HH=\{\zeta=\xi+i\eta:\eta>0\}$. For a finite positive Borel measure $\mu$ on $\R$, or for $F\in L^1(\R)$, $F\ge0$, let
+\[
+\PH[\mu](\zeta)=\frac1\pi\int_\R\frac{\eta\,d\mu(t)}{(\xi-t)^2+\eta^2}
+\]
+be its Poisson extension, and for $F\in L^1(\R)$ let $\Hl F(x)=\mathrm{p.v.}\int_\R\frac{F(t)}{x-t}\,dt$ be the unnormalized Hilbert transform on the line; it exists almost everywhere and is of weak type $(1,1)$~\cite[Chapter~III]{Ga}. We write $\|F\|_1=\int_\R|F|\,dt$. For weights on $\R$ we use capital letters, and their Poisson extensions are denoted $\cW=\PH[W]$, $\cV=\PH[V]$, with $\cW'=\partial\cW/\partial\zeta$. Let
+\[
+\Phi(\zeta)=\frac{\zeta-i}{\zeta+i},
+\]
+which maps $\HH$ onto $\D$ and $\R$ onto $\T\setminus\{1\}$, preserving orientation, with $dm(\Phi(t))=\frac{dt}{\pi(1+t^2)}$.
+
+\begin{lemma}\label{lem:transfer}
+Let $W,V\ge0$ be integrable functions on $\R$ that vanish outside $[0,1]$ and are not zero almost everywhere, and define weights $w$, $v$ on $\T$ by $w\circ\Phi=W$, $v\circ\Phi=V$ on $\R$ and $w(1)=v(1)=0$.
+\begin{enumerate}
+\item[(i)] If $\|\Hl(\varphi W)\|_{L^2(V)}\le B\|\varphi\|_{L^2(W)}$ for all $\varphi\in L^2(W)$, then
+\[
+\|H\|_{L^2(w^{-1})\to L^2(v)}\le2\bigl(B^2/\pi^2+\|W\|_1\|V\|_1\bigr)^{1/2}.
+\]
+\item[(ii)] $w\circ\Phi=\cW$ and $v\circ\Phi=\cV$ on $\HH$. If $F,G\ge0$ are integrable on $\R$ and vanish outside $[0,1]$, and $f,g$ are defined on $\T$ by $f\circ\Phi=F$, $g\circ\Phi=G$, then
+\[
+(H_0f,g)\ge\frac29\int_{\HH\cap\{|\zeta|\le2\}}\PH[F]\,\PH[G]\,\frac{|\cW'|}{\cW}\,\frac{|\cV'|}{\cV}\,\eta\,dA(\zeta),
+\]
+and $\|f\|_{L^2(w^{-1})}^2\le\frac1\pi\int_\R F^2W^{-1}dt$, $\|g\|_{L^2(v^{-1})}^2\le\frac1\pi\int_\R G^2V^{-1}dt$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $e^{i\tau}=\Phi(t)$ and $e^{i\theta}=\Phi(x)$. Then $d\tau=\frac{2\,dt}{1+t^2}$ and
+\[
+\cot\frac{\theta-\tau}2=\frac{1+tx}{x-t},\qquad\frac{1+tx}{(x-t)(1+t^2)}=\frac1{x-t}+\frac{t}{1+t^2}.
+\]
+Let $f\in L^1(\T)$ vanish outside $\Phi([0,1])$ and let $F=f\circ\Phi$. Since $\tilde f(e^{i\theta})=\mathrm{p.v.}\frac1{2\pi}\int f(e^{i\tau})\cot\frac{\theta-\tau}2\,d\tau$, we get
+\begin{equation}\label{eq:transferH}
+Hf\circ\Phi=\frac1\pi\Hl F+c_F,\qquad c_F=\frac1\pi\int_\R F(t)\frac{t-i}{1+t^2}\,dt,\qquad|c_F|\le\|F\|_1,
+\end{equation}
+almost everywhere on $\R$. For smooth $F$ with compact support this holds everywhere: the angular truncation $\{|\tau-\theta|>\delta\}$ corresponds to the complement of an interval $(x-\delta_-,x+\delta_+)$ with $\delta_+/\delta_-\to1$ as $\delta\to0$, and $|\int_{x+\delta_-}^{x+\delta_+}F(t)\frac{dt}{x-t}|\le\|F\|_\infty\log(\delta_+/\delta_-)$. The general case follows by density, because both sides of~\eqref{eq:transferH} depend continuously on $F\in L^1$ with values in the space of measurable functions with convergence in measure. The bound on $c_F$ holds because $(|t|+1)/(1+t^2)\le\pi$.
+
+(i) Let $f\in L^2(w^{-1})$. Then $f=\varphi w$ with $\varphi\in L^2(w)$, $f$ vanishes outside $\Phi([0,1])$, and $F=f\circ\Phi=\tilde\varphi W$ with $\tilde\varphi=\varphi\circ\Phi$. Since $1+t^2\le2$ on $[0,1]$, $\|f\|_{L^2(w^{-1})}^2=\int_0^1|\tilde\varphi|^2W\frac{dt}{\pi(1+t^2)}\ge\frac1{2\pi}\|\tilde\varphi\|_{L^2(W)}^2$. By~\eqref{eq:transferH}, the hypothesis and~\eqref{eq:L1} on $\R$,
+\[
+\|Hf\|_{L^2(v)}^2\le\frac1\pi\int_\R\Bigl|\frac1\pi\Hl F+c_F\Bigr|^2V\,dt\le\frac2\pi\Bigl(\frac{B^2}{\pi^2}+\|W\|_1\|V\|_1\Bigr)\|\tilde\varphi\|_{L^2(W)}^2,
+\]
+and (i) follows.
+
+(ii) Since $\Phi(t)-\Phi(\zeta)=\frac{2i(t-\zeta)}{(t+i)(\zeta+i)}$ and $1-|\Phi(\zeta)|^2=\frac{4\eta}{|\zeta+i|^2}$, we have $P_{\Phi(\zeta)}(\Phi(t))=\frac{\eta(1+t^2)}{|t-\zeta|^2}$, and therefore $u(\Phi(\zeta))=\PH[u\circ\Phi](\zeta)$ for every $u\in L^1(\T)$ vanishing outside $\Phi([0,1])$. If $z=\Phi(\zeta)$, the chain rule gives $|w'(z)|=|\cW'(\zeta)|/|\Phi'(\zeta)|$, and similarly for $v$, so the measure $|w'/w||v'/v|\,dA$ is invariant under $\Phi$. For $|\zeta|\le2$ we have $1-|\Phi(\zeta)|\ge\frac12(1-|\Phi(\zeta)|^2)\ge\frac{2\eta}9$. The lower bound for $(H_0f,g)$ follows by restricting the integral to $\Phi(\HH\cap\{|\zeta|\le2\})$. Finally, $\|f\|_{L^2(w^{-1})}^2=\int_0^1F^2W^{-1}\frac{dt}{\pi(1+t^2)}\le\frac1\pi\int F^2W^{-1}dt$, and similarly for $g$.
+\end{proof}
+
 %%CONTINUE%%
 
 \end{document}

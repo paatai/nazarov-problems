@@ -26,7 +26,7 @@ small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16),
 - respectable-interior (N152): paper written (16 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (23:09, 22:59 PT); reviser running (bc-7e1eae7d…).
 - turan-small-sets (N234): paper written (22 pp.); paper audits 1, 2 running (bc-1120e03a…, bc-d62651f3…).
 - polygon-lebesgue (N135, N136): paper written (20 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (22:48, 22:39 PT; all beyond-the-list statements blind-checked VALID); revisions applied (23:07 PT); re-reviews running.
-- skeleton-topology (N068): paper written (25 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (22:44, 22:38 PT); reviser running (bc-b126c98b…).
+- skeleton-topology (N068): paper written (25 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (22:44, 22:38 PT); revisions applied (23:10 PT); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -48,7 +48,7 @@ PAUSED).
   sup ⇔ L² (E). Hostile also VALID (with fixes) for Theorem M, P8–P10 and the cluster tools; blind B timed out (no file); relaunched at level 2: B2 VALID ⇒ P9 VERIFIED (21:11 PT); B1 VALID ⇒ Theorem M VERIFIED (21:17 PT). Paper written (22 pp.); paper audits running.
 - skeleton-topology (P037-Q6 / N068): VERIFIED partial (20:09 PT; hostile + blind): K connected, locally finite, faces = basins; isthmus = loop saddle;
   degree-1 vertex ⇒ loop saddle with zero-free bulb; bridge vertices of degree ≥ 4 unless an isthmus; soft realisation; any degree, monogons, all finite
-  patches of the three regular tilings occur. Question open. Paper (25 pp.): both audits PASS WITH MINOR REVISIONS; reviser running.
+  patches of the three regular tilings occur. Question open. Paper (25 pp.): both audits PASS WITH MINOR REVISIONS; revised; re-reviews running.
 - bernoulli-factory (P047-Q1 / N185): SOLVED (16:49 PT): HNP Conjecture 34 VERIFIED (all r ≥ 0; fair-coin reading). Paper FINAL (18:59 PT; 14 pp.).
 - zygmund-union (P005-Q3 / N132): VERIFIED partial (17:45 PT; hostile + blind): weak ⇔ strong; shifted case uniform in r and J translates;
   anchored unions incl. two lacunary sequences; k-arc sets uniformly in the spectra; essential spectrum; (S) ⇔ Lemma S ⇔ k-uniformity. Question open.

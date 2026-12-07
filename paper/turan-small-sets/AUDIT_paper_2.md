@@ -353,8 +353,10 @@ All six blind items: **VALID**, both by my independent derivation and on reading
   company, lab, product and agent terms finds only line 959, plus STATUS.md's sentence describing it.
 * **Numerics.**
   - `code/constants.py` was rerun; see Section 1.9.
-  - `code/worst_case.py` was rerun on 2 cores in `/tmp` and compared line by line with `worst_case.txt` (extent in the
-    status line at the end of this section).
+  - `code/worst_case.py` was rerun on 2 cores in `/tmp`, writing to a copy. The output is compared line by line with the
+    committed `worst_case.txt` (extent in the "Numerics rerun status" line at the end of this report).
+  - The comparison values T = T_{n-1}((1+x)/(1-x)) in `worst_case.txt` were recomputed independently and agree to the
+    five printed digits (e.g. T = 1.18675 at n = 4, x = 0.01; 2.15986 at n = 8, x = 0.01; 8.57223 at n = 8, x = 0.04).
   - Table 1 against `worst_case.txt`: all 30 entries agree.
   - The three-cluster paragraph agrees: 0.9542 for n = 6 and 0.9623 for n = 8, at w = 5 with comp = 1; for w >= 100
     all R/T lie in [0.6464, 0.7520], inside [0.64, 0.76]; for w >= 200 the components number 3–8.

@@ -294,7 +294,8 @@ Verdict: VALID.
 - Full text read and searched ("necess", "two-point", "two point", "Bellman", "supersolution", "converse"): the C. R. note;
   the TeX sources of arXiv:1811.05584, 2303.06738, 2304.03878, 2004.09704, 1802.04411 and 2609.26287; arXiv:2602.20462
   (Durcik–Ivanisvili–Roos–Xie, *Sharp isoperimetric inequalities on the Hamming cube II: the critical exponent*, 2026).
-  Abstracts only for arXiv:1711.10578 and the Nayar–Rutkowski paper (a direct proof of a sufficiency-type inequality).
+  arXiv:1711.10578 (TeX source) cites the C. R. note only in passing, in a list of isoperimetric-type PDE methods, and
+  never uses "necessary". Abstract only for the Nayar–Rutkowski paper (a direct proof of a sufficiency-type inequality).
   Table of contents and preview only for the monograph.
 - Lecture slides by A. Volberg (ICMAT, 29 May 2018), slide 33: the necessity question is restated as open.
 - Davis/Wang: G. Wang, *Sharp square-function inequalities for conditionally symmetric martingales*, Trans. AMS 328 (1991),
