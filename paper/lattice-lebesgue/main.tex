@@ -183,7 +183,7 @@ Let $W\subset\R^2$ be bounded, and suppose that one of the following holds.
 Then there is $\lambda_0(W)$ such that $\|\Z^2\cap(\lambda W+b)\|\ge\frac{C_0^2}{17}\ln^2\lambda$ for all real $\lambda\ge\lambda_0(W)$ and all $b\in\R^2$.
 \end{theorem}
 
-In (a), lattice points on the boundary rays may or may not belong to $\lambda W+b$; this is what allows $\Omega\subset W\subset\bar\Omega$ with an arbitrary part of the boundary. Theorem~\ref{thm:localintro} applies, for example, to every bounded $W$ with a hull vertex $x_0$ of $\conv\bar W$ near which $W$ is a finite union of sectors at $x_0$ (Corollary~\ref{cor:tame}(b)), and to every $W=\cl(\interior W)\ne\emptyset$ whose boundary is a finite union of regular embedded $C^2$ arcs meeting only at endpoints (Corollary~\ref{cor:tame}(c)). It also applies to the set $W_O$ of Section~\ref{sec:exampleO}, a square with four exponentially thin cusps, for which condition (H) fails in every direction: near each corner of the square, $W_O$ coincides with the square, and
+In (a), lattice points on the boundary rays may or may not belong to $\lambda W+b$; this is what allows $\Omega\subset W\subset\bar\Omega$ with an arbitrary part of the boundary. Theorem~\ref{thm:localintro} applies, for example, to every bounded $W$ with a vertex $x_0$ of $\conv\bar W$ near which $W$ lies between $x_0+C^\circ$ and $x_0+C$ for some cone $C$ (Corollary~\ref{cor:tame}(b)), and to every $W=\cl(\interior W)\ne\emptyset$ whose boundary is a finite union of regular embedded $C^2$ arcs meeting only at endpoints (Corollary~\ref{cor:tame}(c)). It also applies to the set $W_O$ of Section~\ref{sec:exampleO}, a square with four exponentially thin cusps, for which condition (H) fails in every direction: near each corner of the square, $W_O$ coincides with the square, and
 \[
 \|\Z^2\cap(NW_O+b)\|\ge\frac{C_0^2}{16}\big[\ln^2(0.0041N)-2.41\big]\qquad(N\ge343,\ b\in\R^2)
 \]
@@ -688,6 +688,10 @@ In each case we verify the hypothesis of Corollary~\ref{cor:local}(i) or (ii). T
 \emph{Case 2: otherwise.} Then, by continuity, every arc has zero curvature everywhere, so every arc is a segment, because the arcs are regular. Let $x_0$ be an extreme point of $\conv W$. Then $x_0\in W\setminus\interior W$, so $x_0\in\partial W$, and $x_0$ is an endpoint of every arc containing it, because it is not an interior point of a segment contained in $W$. These arcs leave $x_0$ in distinct directions, since two of them would otherwise share points other than endpoints. For small $\delta>0$, $\partial W\cap B(x_0,\delta)$ is the union of $s\ge1$ radii of $B(x_0,\delta)$, and $B(x_0,\delta)\setminus\partial W$ is the union of $s$ open sectors, each contained in $\interior W$ or in $\R^2\setminus W$. Every point of a radius is a limit of points of $\interior W$, so it lies in the closure of an adjacent sector contained in $\interior W$. Hence $W\cap B(x_0,\delta)$ is the union of the closures in $B(x_0,\delta)$ of the sectors contained in $\interior W$, and $s\ge2$, since for $s=1$ we would get $x_0\in\interior W$. Splitting each closed sector of angle at least $\pi$ into two or three closed convex sectors gives a cone $C$ with $(x_0+C^\circ)\cap B(x_0,\delta)\subset W\cap B(x_0,\delta)\subset x_0+C$, and (b) applies.
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{thm:localintro}]
+(a) The cone $C$ is admissible (see the remarks after Definition~\ref{def:corner}), and Corollary~\ref{cor:local}(i) gives $\|\Z^2\cap(\lambda W+b)\|\ge\frac{C_0^2}{16}\ln^2\lambda-O(\ln\lambda)$ with an implied constant independent of $b$. (b) This is Corollary~\ref{cor:tame}(a).
+\end{proof}
+
 \begin{corollary}[one corner of $Q_N$]\label{cor:onecorner}
 Let $N\ge1$ and let $R\subset\Z^2$ be finite with $Q_N\subset R$.
 \begin{enumerate}[label=(\roman*)]
@@ -775,7 +779,7 @@ Multiplying by $N$ and translating by $b$ shows that $\Z^2\cap(NW_O+b)$ has a cl
 The right side of Corollary~\ref{cor:exampleO} is positive only for $N>1150$; the constants are not optimized.
 
 \begin{remark}[credit]\label{rem:exampleOcredit}
-Corollary~\ref{cor:exampleO} is in substance a remark of Travaglini \cite[p.~110]{Tr}: the closure of $W_O-(\frac12,\frac12)$ is compact, the closure of its interior, contains the origin in its interior, has a rectifiable boundary and agrees with an angle on a disc, so it is partially polygonal in his sense, and he states that the Lebesgue constants of such sets are at least of order $\log^2N$, referring to the proof of his Theorem~1. No proof is written there; his dilations are by integers about the origin, without translations. Corollary~\ref{cor:exampleO} gives a complete proof with explicit constants, for $W_O$ itself (which is not closed), for real $N$ and for all translates.
+Corollary~\ref{cor:exampleO} is in substance a remark of Travaglini \cite[p.~110]{Tr}: the closure of $W_O-(\frac12,\frac12)$ is compact, the closure of its interior, contains the origin in its interior, has a boundary of finite length, hence of finite upper Minkowski measure, and agrees with an angle on a disc, so it is partially polygonal in his sense, and he states that the Lebesgue constants of such sets are at least of order $\log^2N$, referring to the proof of his Theorem~1. No proof is written there; his dilations are by integers about the origin, without translations. Corollary~\ref{cor:exampleO} gives a complete proof with explicit constants, for $W_O$ itself (which is not closed), for real $N$ and for all translates.
 \end{remark}
 
 \subsection{The fibre and coset methods on \texorpdfstring{$W_O$}{W\_O}}
@@ -1003,7 +1007,7 @@ where $\{x\}$ is the fractional part. Then $Q_N\subset R_N\subset[-\frac N2,\fra
 \]
 \end{proposition}
 
-For example, $\varphi(x)=1-2\dist(x,[0,N-1]^2)/N$ gives protrusions whose density decreases linearly from $1$ to $0$ away from the square; they have positive weighted density near every corner at every scale.
+For example, $\varphi(x)=1-2\dist(x,[0,N-1]^2)/N$ gives protrusions whose density decreases linearly from $1$ to $0$ away from the square. Near every corner of $Q_N$, most lattice points outside $Q_N$ at distance $o(N)$ from the corner belong to $R_N$, so Theorem~\ref{thm:B} does not apply at small scales.
 
 \begin{proof}
 If $k\in Q_N$, then $\vartheta(k)=1>\{k\cdot\alpha\}$; so $Q_N\subset R_N$. Let $T\ge1$.
@@ -1071,7 +1075,7 @@ The difficulty is two-sided. If $Q^{(n)}_N\subset R\subset\Z_{\ge0}^n$ with $R$ 
 
 \section{Numerical experiments}\label{sec:numerics}
 
-The computations in this section are evidence only; nothing in the proofs depends on them. The script \texttt{code/example\_o.py} (single-threaded, about three minutes) reproduces all numbers below; its output is \texttt{code/example\_o.txt}.
+The computations in this section are evidence only; nothing in the proofs depends on them. The scripts \texttt{code/example\_o.py} (about three minutes) and \texttt{code/lemma\_q.py} (about ninety seconds), both single-threaded, reproduce all numbers below; their outputs are \texttt{code/example\_o.txt} and \texttt{code/lemma\_q.txt}.
 
 \subsection{Method}
 For a finite $A\subset\Z^2\cap[-N,2N]^2$ we approximate $\|A\|$ by the mean of $|F_A|$ over the grid $\{(j_1/M,j_2/M):0\le j_1,j_2<M\}$, computed by the fast Fourier transform, with $M=f\cdot(3N+1)$; the grid factor is $f=8$. For the square the grid values differ from the exact values $\|\{0,\dots,N\}\|^2$ by less than $0.004$ for every $N$ in the table, and for $W_O$ the values with $f=4$ and $f=8$ differ by $0.04\%$ at $N=64$ and $0.02\%$ at $N=128$. As a check, Gauss--Legendre quadrature gives $\|Q_8\|=\|\{0,\dots,7\}\|^2=3.3576$ (Lemma~\ref{lem:elem}(d)), while the grid with $M=256$ gives $3.3550$ and the grid with $M=1024$ gives $3.3575$. We compare three sets: the closed square $[0,1]^2$; $W_O$; and the square with four triangular cusps $\cR^\nu\{(2-s,y):0<s\le1,\ |y-\frac12|\le0.3s\}$, which satisfies (H) in every direction (``linear cusps''; for this set the membership test is done in exact integer arithmetic, since lattice points lie on its boundary). For a finite $A\subset\Z^2$ whose columns $A_m$ are intervals we also compute
@@ -1104,6 +1108,8 @@ $N$ & $L_N$(square) & $L_N(W_O)$ & $L_N$(linear) & $H$(square) & $H(W_O)$ & $H$(
 \emph{Reading.} The ratio $L_N(W_O)/\ln^2N$ stays between $0.95$ and $1.12$, and $L_N(W_O)>L_N(\text{square})$ for every $N$ in the table. This is consistent with Corollary~\ref{cor:exampleO}, whose constant is much smaller. The fibre sum for $W_O$ is about $2.16\ln N$ for $N\ge64$ ($H(W_O)/\ln N$ lies between $2.15$ and $2.27$ for all $N$ in the table). The fibre sums for the square and for the linear cusps grow faster: for $N$ from $16$ to $256$ their increments per doubling of $N$ increase from $2.49$ to $3.75$ and from $1.72$ to $2.31$, respectively, while those of $H(W_O)$ stay between $1.30$ and $1.49$. This agrees with Heuristic~\ref{heur:count}: the bound of Theorem~\ref{thm:hanson} in a fixed direction loses a growing factor on $W_O$, while the norm itself does not drop. The range of $N$ is far too small to distinguish $\ln N$ from $\ln N\ln\ln N$, or to estimate the exponent of $\ln N$.
 
 \emph{Single-point additions.} For $N=8$ and $N=12$ we added to $Q_N$, one at a time, each lattice point of the box $[-N/2,3N/2)^2$ outside $Q_N$, and computed the norm on the grid with $M=64\cdot2N$ points in each coordinate ($M=1024$ for $N=8$ and $M=1536$ for $N=12$; doubling $M$ changes the smallest increase by less than $0.0002$). The smallest increase was $0.245$ for $N=8$ and $0.248$ for $N=12$. Thus, in these cases, $Q_N$ is a strict local minimum of the norm under the addition of a single point of this box, in accordance with $(\mathrm Q^*_2)$; this says nothing about large $N$ or about other supersets.
+
+\emph{The quadrant model.} The script \texttt{code/lemma\_q.py} computes $I(L)=\int_{S_L}|g_L|$ for $L=2^a$, $3\le a\le12$, from the identities $\operatorname{Re}g_L=\frac12$ and $\operatorname{Im}g_L(s)=\frac12\int\rho_L(u)\cot\pi(s-u)\dd u$ on $S_L$ (proof of Lemma~\ref{lem:Q}), by Gauss--Legendre quadrature, and checks the values for $L=8$ and $L=16$ against partial sums of the series. The values decrease from $0.2250$ at $L=8$ to $0.2219$ for $L\ge512$, and the minimum of $\operatorname{Im}g_L/L$ on $S_L$ increases from $0.151$ to $0.160$. So the term $T_{a,b}$ of a lattice quadrant lies between $0.049$ and $0.051$ for $3\le a,b\le12$, about three times the bound $\tau_0=0.0174$ used in Theorem~\ref{thm:B}.
 
 \section{Open problems}\label{sec:problems}
 

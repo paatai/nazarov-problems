@@ -103,3 +103,14 @@ read as $n(r,h)-\mathbb E n(r,h)$.)
 | C7 | MDP-range upper bound $\log P_\pm\le-c\,t^2/\log(Cr/t)$ for $1\le t\le r$ | [proved] (audit pending) | constructor_A Cor 2.6(2) |
 | C8 | Exact rate function $J_\pm(\lambda)$ for fixed $\lambda$; removal of $\log(1/\lambda)$ for small $\lambda$; regimes (C) with large constant and (D) sharp | open (upper bound on probabilities in (D) [conditional on Krishnapur], constructor_A Rem 4.5) | constructor_A §5 |
 | C9 | Gaussian tilt: $\limsup_r r^{-2}(-\log P_\pm(r,\lambda))\le\frac{8.21\lambda^2}{A_{\pm,\eta}^2\eta^2}$ for $0<\lambda\le0.04A_{\pm,\eta}\eta^2$ (added during construction) | [proved] (audit pending) | constructor_A Prop 3.8, Cor 3.9 |
+
+## Fixes after the hostile audit (2026-12-07 09:54 PT)
+- F1: Lemma 2.3(2) is the Seip / Seip–Wallstén interpolation theorem (J. Reine Angew. Math. 429 (1992) 91–106, 107–113): Γ is a set of
+  interpolation for F²_α iff Γ is uniformly discrete and D⁺(Γ) < α/π; for y + Lℤ² in F²_1 the hypothesis is L² > π. The restriction map is
+  bounded by the Gershgorin upper bound. Tag: "cited theorem; hypotheses verified" (coordinator's policy), so the sharp constants 4/A_± are
+  unconditional.
+- F2 (cosmetic): in Lemma 2.1, for y outside a countable set no point of y + Lℤ² is a zero of F.
+- F3: in Theorem 4.1 both κ → ∞ limits use Lemma 2.3(2); with Gershgorin only, 4π/(3.17A_±) ≤ liminf c_±(κ)/κ ≤ limsup C_±(κ)/κ ≤ 4/A_±.
+- F4: the t-unit summary of Corollary 2.6 (1 ≤ t ≤ r) holds with h-dependent constants c′, C′ ≥ e and r ≥ r₂(h), via monotonicity in λ.
+- The blind statement G3 ("all θ < 4/A₊") should read 0 < θ < 4/A₊, as in Proposition 4.3.
+

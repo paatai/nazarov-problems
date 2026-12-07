@@ -30,3 +30,25 @@ From `blind_statements.md` only, own proofs. **G1, G2, G3 VALID** (G3 in the ran
 Status: G1–G3 blind-verified; hostile audit (bc-ad9780c3…) running; it should also confirm that the sharp slope rests only on the published
 Seip–Wallstén theorem.
 
+## Hostile audit (all claims + literature; bc-ad9780c3…, `audit_hostile.md`), finished 2026-12-07 09:54 PT — recorded by the coordinator
+**No fatal error.** All 19 items VALID or VALID WITH FIXES (minor). VALID: Lemmas 2.1, 2.2, 3.1–3.3, 3.7; Theorems 2.4, 4.2; Corollaries 2.5,
+3.5, 3.6, 3.9, 4.4; Propositions 3.4, 3.8, 4.3. VALID WITH FIXES: Lemma 2.3(2) (F1: state the exact Seip / Seip–Wallstén theorem — Γ is a set of
+interpolation for F²_α iff uniformly discrete with D⁺(Γ) < α/π; for y + Lℤ² this is L² > π, checked in Seip's announcement arXiv:math/9204238,
+Thm 1.2; add that the restriction map is bounded, by the Gershgorin upper bound), Theorem 4.1 (F3: both κ → ∞ limits use Lemma 2.3(2); with
+Gershgorin only, 4π/(3.17A_±) ≤ liminf c_±(κ)/κ ≤ limsup C_±(κ)/κ ≤ 4/A_±), Corollary 2.6 (F4: the summary "1 ≤ t ≤ r" needs h-dependent
+constants via monotonicity); F2 cosmetic (Lemma 2.1, null set of y). Every constant recomputed; lattice Gram matrices show the critical
+spacing L² = π. Literature: the t ≍ r and t ≫ r results are new as far as we can tell (arXiv queries, citing-work sweeps of 12 key papers,
+HKPV Ch. 7, surveys); exceptions: standard tools, the cited interpolation theorem, the part of Cor. 2.6(2) inside Tsirelson's moderate range
+(known sharper), and the order r⁴ at t = cr³ (partly known).
+
+## Coordinator's conclusion (2026-12-07 09:54 PT)
+- Policy: Lemma 2.3(2) is a published, refereed theorem (Seip; Seip–Wallstén 1992) whose exact hypotheses are verified (hostile + blind), so
+  the tag "conditional on the cited theorem" becomes "cited theorem; hypotheses verified": the sharp constants are unconditional results.
+- **VERIFIED (hostile + blind):** (a) t ≍ r: log P{±r n̄(r,h) > t} ≍ −r²; for t = κr, c(κ) ≤ liminf ≤ limsup ≤ min(4κ/A_±, C_hκ²), with
+  c(κ) ≳ κ²/log(e/κ) for small κ and c(κ) ~ 4κ/A_± as κ → ∞; (b) r ≪ t ≪ r³: log P{±r n̄ > t} = −(1+o(1))·4rt/A_± (A_+ = max(−Δh),
+  A_− = max Δh), and log P{r|n̄| > t} = −(1+o(1))·4rt/‖Δh‖_∞; t = cr³ with small c: order r⁴ with constants (4/A_± ± δ)c; (c) the cumulant
+  generating function at speed r² has the threshold θ = 4/A₊ (θ > 0); (d) Tsirelson's Gaussian asymptotics fail at t = Kr for large K.
+- **N078: PARTIAL** — the order of magnitude is determined for t ≍ r and the exact asymptotics for r ≪ t ≪ r³ (and t = cr³, c small); open:
+  the rate function for fixed κ (and the log(1/κ) for small κ), and lower bounds for t = cr³ with large c and t ≫ r³ (only conditional, on
+  Krishnapur's overcrowding theorem).
+

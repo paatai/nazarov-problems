@@ -1,0 +1,19 @@
+Lemma 9.3: I(L) = int_{S_L} |g_L|, exact formula (Re g_L = 1/2, Im g_L by quadrature)
+ a      L        I(L)     min_{S_L} Im g_L / L
+ 3      8  0.224957   0.15131
+ 4     16  0.222657   0.15752
+ 5     32  0.222088   0.15906
+ 6     64  0.221946   0.15944
+ 7    128  0.221911   0.15954
+ 8    256  0.221902   0.15956
+ 9    512  0.221900   0.15957
+10   1024  0.221899   0.15957
+11   2048  0.221899   0.15957
+12   4096  0.221899   0.15957
+bound used in Lemma 9.3: I(L) >= 0.1321, min Im g_L / L >= 0.1321
+
+check against partial sums of the series (J terms; |g - partial sum| <= tail bound on S_L):
+L =   8: series 0.224957 (tail bound 0.0010 on |g_L|, times |S_L| = 1.30e-04); exact 0.224957
+L =  16: series 0.222657 (tail bound 0.0042 on |g_L|, times |S_L| = 2.59e-04); exact 0.222657
+
+T_ab(S) = I(2^a) I(2^b) for 3 <= a, b <= 12: min 0.0492, max 0.0506; tau_0 = 0.0174

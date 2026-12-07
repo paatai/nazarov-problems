@@ -1,6 +1,6 @@
 # Blind reconstruction (level 1) — sphere-skeletons, claims S1–S4
 
-Status line (2026-12-07, 18:05 UTC): IN PROGRESS — §§0–3 written (setting, S2, S1); S3 being written; S4 next.
+Status line (2026-12-07, 18:15 UTC): IN PROGRESS — §§0–4 written (setting, S2, S1, S3); S4 being written.
 Inputs used: `blind_statements.md`, `NOTE.md` §§1–5 only, `paper/skeleton-topology/main.tex` [Iva3], general literature.
 Not opened: `constructor_A.md`, `NOTE.md` §6, any audit file, `code_A/`. Level: **1** (statements only).
 Own code: `code_blind/` (numerical evidence and exact sympy checks; single-threaded, tiny).
@@ -200,3 +200,173 @@ circle $i\mathbb R\cup\{\infty\}$, a circle of degenerate maxima: not MS.) $\squ
 
 **S1 verdict: VALID** (all parts reconstructed; MS used for: descending separatrices end at zeros and ascending ones start at maxima,
 which gives the partition 3.3, the sides 3.5 and the faces; S2-type nondegeneracy alone gives 3.4 and 3.8).
+
+## 4. S3 (critical points via an anti-holomorphic map; $M\le 2N-4$) — proof, with one correction
+
+**(4.1) The equation and the map.** Chart as in (1.1) (it also works if $\infty$ is one of the points, with $\deg p=N-1$).
+For $z\in\mathbb C\setminus\{a_i\}$: $\partial_zV=0\iff L(1+|z|^2)=N\bar z$. If this holds then $zL=N|z|^2/(1+|z|^2)\ne N$, so
+$\bar z=L/(N-zL)=p'/(Np-zp')=R(z)$; conversely $\bar z=R(z)\in\mathbb C$ gives $\bar z(N-zL)=L$, i.e. the equation. The points
+$a_i$ never satisfy $\bar z=R(z)$: $R(a_i)=-1/a_i$ (and $R(0)=\infty$ if $a_i=0$), and $\bar a_i=-1/a_i$ is impossible.
+$p'$ and $Np-zp'$ have no common zero (it would be a multiple zero of $p$), $\deg p'=N-1$ (or $N-2$ if $\infty\in a$) and
+$Np-zp'=\sum_k(N-k)c_kz^k$ ($p=\sum c_kz^k$) has degree $\le N-1$ with $z^{N-1}$-coefficient $c_{N-1}=-\sum a_i$ (or $=1$ if
+$\infty\in a$); so **$\deg R=N-1$**, and if $\infty\notin a$, $R(\infty)=\infty\iff\sum a_i=0\iff\infty$ is critical (1.2).
+So, with $f(z)=\overline{R(z)}$ (anti-holomorphic, of degree $N-1$ on $\widehat{\mathbb C}$), **the critical points of $V$ are
+exactly the fixed points of $f$ in $\widehat{\mathbb C}$** (in a chart with $\infty\notin a$). This is the first part of S3. ✔
+
+**(4.2) The Hessian identity.** $R'=(NL'+L^2)/(N-zL)^2$. At a critical point $N-zL=N/(1+|z|^2)$ and $L=N\bar z/(1+|z|^2)$, so
+$$R'(z)=\frac{(1+|z|^2)^2}{N}L'(z)+\bar z^2=-\frac{\partial_z^2V(z)}{\partial_z\partial_{\bar z}V(z)}.$$
+By (1.1): **a critical point is a nondegenerate maximum iff $|R'(z)|<1$, a nondegenerate saddle iff $|R'(z)|>1$, and degenerate iff
+$|R'(z)|=1$.** (Numerically confirmed to $10^{-13}$ on random configurations, `code_blind/crit.py`.)
+
+*Correction to the literal wording of S3.* "A critical point is a local maximum iff $|R'(z)|<1$": the "if" direction always holds;
+the "only if" holds for nondegenerate critical points (in particular for all MS configurations, the setting in which $M$ is used),
+but **fails at degenerate local maxima, which exist.** Counterexample: $N=4$, $a=\{1/\sqrt3,-1/\sqrt3,i,-i\}$ (no point at $\infty$).
+$V$ is even ($a=-a$), $L(0)=-\sum 1/a_i=0$, so $0$ is critical, and $R'(0)=L'(0)/N=-\frac14\sum a_i^{-2}=-\frac14(3+3-1-1)=-1$:
+$|R'(0)|=1$. Taylor expansion ($\log|z-a|=\log|a|-{\rm Re}\sum_k (z/a)^k/k$, $\sum a_i^{-2}=4$, $\sum a_i^{-4}=20$, odd sums $0$):
+$$V(z)-V(0)=-2{\rm Re}(z^2)-2|z|^2-5{\rm Re}(z^4)+|z|^4+O(|z|^6)=-4x^2-4x^4+32x^2y^2-4y^4+O(|z|^6).$$
+For $|z|^2\le1/16$, $32x^2y^2\le2x^2$, so $V(z)-V(0)\le-2x^2-4x^4-4y^4+C|z|^6<0$ for $0<|z|<r$: **$0$ is a strict (degenerate) local
+maximum with $|R'(0)|=1$.** (Numerically $\max_{|z|=r}(V-V(0))\approx-4r^4$, `crit.py`.) Such configurations form a null set (S2), so
+nothing else in S1–S4 is affected.
+
+**(4.3) Finiteness ($N\ge3$).** $Q=f\circ f=\bar R\circ R$ ($\bar R(w)=\overline{R(\bar w)}$) is a rational map of degree $(N-1)^2\ge4$,
+hence $\ne{\rm id}$, with $(N-1)^2+1$ fixed points counted with multiplicity; fixed points of $f$ are fixed points of $Q$. So for
+$N\ge3$ every configuration has finitely many critical points (all isolated). At a fixed point $z_0$ of $f$,
+$Q'(z_0)=\bar R'(\bar z_0)R'(z_0)=|R'(z_0)|^2$.
+
+**(4.4) Fatou count.** *Claim: for $N\ge3$, $f$ has at most $2N-4$ attracting fixed points ($|R'|<1$) in $\widehat{\mathbb C}$.*
+Let $z_0$ be one. It is an attracting fixed point of $Q$ ($0\le Q'(z_0)<1$); let $A$ be its immediate basin for $Q$. By Fatou's
+theorem [Milnor, *Dynamics in one complex variable*, 3rd ed., Thm 8.6: for a rational map of degree $\ge2$ the immediate basin of
+every attracting cycle contains a critical point] $A$ contains a critical point $c$ of $Q$. Since $f\circ Q=Q\circ f$ and $f(z_0)=z_0$,
+$f$ maps the basin of $z_0$ into itself and, being continuous, maps the component $A$ into $A$. $Q$ is not locally injective at
+$c$ iff $R$ is not locally injective at $c$ or $\bar R$ is not at $R(c)$, i.e. $R$ is not at $\overline{R(c)}=f(c)$. So $c$ or
+$f(c)$ is a critical point of $R$ lying in $A$. Immediate basins of distinct attracting fixed points are disjoint, and $R$ has at most
+$2\deg R-2=2N-4$ critical points (Riemann–Hurwitz). $\square$
+
+**(4.5) Bounds for nondegenerate (in particular MS) configurations, $N\ge3$.** Choose (by a rotation, which changes nothing in the
+counts) a chart in which $\infty$ is neither a point nor critical. Then the critical points are the fixed points of $f$ in
+$\mathbb C$, the maxima are the attracting ones (4.2), so **$M\le2N-4$**; by Poincaré–Hopf (3.8, which needs only nondegeneracy)
+**$S=N+M-2\le3N-6$**, and the total is **$M+S=N+2M-2\le5N-10$**. ✔
+
+**(4.6) Arbitrary configurations ($N\ge3$; beyond what the MS reading needs).**
+(i) *$M\le2N-4$ for every configuration, degenerate maxima included.* The critical points are finite (4.3), so each local maximum
+$z_k$ is a strict local maximum (an isolated critical point that is a non-strict maximum would have nearby points of equal value,
+which are maxima, hence critical). Take disjoint closed discs $\Delta_k\ni z_k$ avoiding the $a_i$ with $\max_{\partial\Delta_k}V<V(z_k)$.
+$V_{a'}\to V_a$ uniformly on $\bigcup\Delta_k$ as $a'\to a$, so for $a'$ close to $a$ each $\Delta_k$ contains an interior local
+maximum of $V_{a'}$; by S2 such $a'$ can be taken nondegenerate, and (4.5) gives $M(a)\le M(a')\le2N-4$.
+(ii) *Total $\le5N-10$ for every configuration.* (Remark; this is the Khavinson–Neumann bound $5n-5$, $n=N-1$, for
+$\bar z=R(z)$; my own route:) a degenerate critical point $z_0$ has Hessian of rank exactly $1$ (trace $<0$), so its index is
+$\iota\in\{-1,0,1\}$ (implicit function theorem: in suitable coordinates $\nabla V\sim(u,g(y))$). It is a parabolic fixed point of
+$Q$ with multiplier $|R'(z_0)|^2=1$, so by the parabolic analogue of Fatou's theorem [Milnor, 3rd ed., §10 (Thm 10.15)] each
+immediate parabolic basin of $z_0$ contains a critical point of $Q$; $f$ permutes these basins with $f^2=Q$ fixing each, and as in
+(4.4) the union of the immediate basins of $z_0$ contains a critical point of $R$. All these unions (over attracting and parabolic
+fixed points) are pairwise disjoint, so $A+D\le2N-4$, where $A$, $D$ count nondegenerate maxima and degenerate critical points.
+Poincaré–Hopf: $B=A+N-2+\sum_{\rm deg}\iota_j$ for the number $B$ of nondegenerate saddles, so the total is
+$A+B+D=2A+N-2+\sum_j(1+\iota_j)\le2(A+D)+N-2\le5N-10$. (Only this remark uses the parabolic theorem.)
+
+**(4.7) Attainment.** *$N=3$:* $a=\{0,\sqrt3,-\sqrt3\}$ (three equally spaced points on a great circle) has $M=2$ (§5.3; the two
+poles $\pm i$ are fixed by a rotation of order $3$, hence nondegenerate maxima by (1.3)); it is MS (§5.3).
+*$N=4,6,12$ (vertices of the regular tetrahedron, octahedron, icosahedron).* Each face centre is fixed by a rotation of order $3$
+preserving the vertex set, so by (1.3) the $F=2N-4$ face centres ($3F=2E$, $N-E+F=2$) are nondegenerate maxima: $M\ge2N-4$, and
+$M=2N-4$ by (4.6)(i) (or by (4.5) once nondegeneracy is known). So the bound is attained. Moreover these configurations are **MS**:
+* each edge midpoint is fixed by a rotation of order 2 preserving the vertex set, hence critical (1.3); exact computation
+  (`code_blind/platonic_exact.py`, sympy, with ${\rm Hess}_SV(t,t')=\sum_i\big[\frac{t\cdot t'}{2(1-c_i)}-\frac{(x_i\cdot t)(x_i\cdot t')}
+  {2(1-c_i)^2}\big]-\frac N2t\cdot t'$, $c_i=x_0\cdot x_i$, derived from $V=\sum\log|x-x_i|$) gives Hessian eigenvalues
+  (along the edge, across it) $=(-1-\sqrt3,\ \sqrt3-1)$, $(-4,1)$, $(-3-\tfrac{11}{5}\sqrt5,\ -3+\tfrac{11}{5}\sqrt5)$, so the $3N-6$
+  edge midpoints are nondegenerate saddles; face centres give $-\frac N4 I$ as predicted;
+* there are no other critical points: $2N-4+3N-6=5N-10$ and the exact count of solutions of $\bar z=R(z)$ in a chart is $5N-10$:
+  tetrahedron with vertices $0,\sqrt2\omega^k$ ($\omega=e^{2\pi i/3}$): $R=(r^3-4z^3)/(3r^3z)$, $r^3=2\sqrt2$, the equation becomes
+  $z^3=r^3(1-3|z|^2)/4\in\mathbb R$, i.e. $4\rho^3+6\sqrt2\rho^2-2\sqrt2=0$ (one positive root) for $z^3>0$ and
+  $4\rho^3-6\sqrt2\rho^2+2\sqrt2=0$ (two positive roots) for $z^3<0$: $9$ points, plus $\infty$ ($\sum a_i=0$): $10$;
+  octahedron with vertices $0,\pm1,\pm i,\infty$: $R=(5z^4-1)/(z^5-5z)$, the equation is $z^4=(5|z|^2-1)/(|z|^2-5)\in\mathbb R$,
+  giving $u=|z|^2\in\{3\pm2\sqrt2\}$ ($z^4>0$) and $u\in\{1,2\pm\sqrt3\}$ ($z^4<0$): $20$ points;
+  icosahedron with vertices $0,\infty$ and the zeros of $z^{10}+11z^5-1$ (Klein's form): with $w=z^5$, $r=|z|^2$ the equation is
+  $(r-11)w^2+66(r-1)w+1-11r=0$; complex roots need $r^6-11r^5+11r-1=0$ and negative discriminant $400(11r^2-23r+11)$, which leaves
+  only $r=1$, $w=\pm i$ ($10$ points); real roots $w=\pm\rho^5$ lead to two degree-12 integer polynomials with exactly $4$ positive
+  roots each (exact Sturm count, `code_blind/ico_count.py`; residuals $<10^{-29}$): $40$ points; total $50$;
+* every edge $[v,v']$ lies on a mirror great circle; the open arc $(v,v')$ contains exactly one critical point, its midpoint, so
+  $V|_{(v,v')}$ (which $\to-\infty$ at both ends) has its maximum there, the negative eigendirection is along the edge, and the two
+  half-arcs are the descending separatrices; they terminate at $v,v'$. So no saddle connection exists.
+
+**S3 verdict: VALID** for the intended reading (fixed-point characterisation; max/saddle criterion for nondegenerate critical
+points; $M\le2N-4$, $S\le3N-6$, total $\le5N-10$ for MS — indeed all nondegenerate — configurations; attainment for $N=3,4,6,12$ by
+MS configurations). **Correction:** the literal biconditional "local maximum iff $|R'|<1$" is false for degenerate critical points
+(explicit counterexample above); $M\le2N-4$ nevertheless holds for every configuration ((4.6)(i)).
+
+## 5. S4 (small $N$) — proof
+
+**(5.0) Realisation principle.** *The set of MS configurations is open in the space of $N$-tuples of distinct points, and the
+skeleton type is locally constant on it.* Hence $\{a:\ a \text{ MS},\ {\rm type}(a)=T\}$ is open, so "$T$ is the type of some MS
+configuration" and "$T$ occurs with positive probability" are equivalent (the uniform product law has a positive continuous
+density), and the two definitions of $\mathcal T_N$ (blind statements vs. NOTE §2) coincide.
+*Proof.* By (1.4), $a$ is MS iff $Y_a$ is a Morse–Smale vector field on $S^2$: its zeros are hyperbolic iff $a$ is nondegenerate;
+it has no closed orbits and its nonwandering set is its zero set (strict Lyapunov function $\Psi$); and stable/unstable manifolds
+are transversal iff there is no saddle connection (on a surface the only possibly non-transversal pairs are the 1-dimensional
+$W^u(s)$, $W^s(s')$ of saddles, which meet iff they share an orbit; $W^u(s)\cap W^s(s)=\{s\}$ as $V$ decreases strictly). Morse–Smale
+fields on a closed surface form an open set of $\mathfrak X^1(S^2)$ and are structurally stable [Peixoto, Topology 1 (1962) 101–120;
+Palis–Smale, Proc. Symp. Pure Math. 14 (1970); Palis–de Melo, *Geometric theory of dynamical systems*, Ch. 4], and $a\mapsto Y_a$ is
+continuous into $\mathfrak X^1(S^2)$ (polynomial in $(x,a)$). So for $a'$ near $a$, $a'$ is MS and some homeomorphism $h$ of $S^2$
+maps orbits of $Y_a$ onto orbits of $Y_{a'}$, preserving their orientation. $h$ maps sinks to sinks, sources to sources and saddles to
+saddles (topological characterisations); the sinks of $Y_{a'}$ are exactly the points $a'_j$ (no local minima of $V_{a'}$), the
+sources its maxima; $h(W^s(s))=W^s(h(s))$, so $h(e_s)=e_{h(s)}$, $h(K_a)=K_{a'}$ with vertices to vertices. $\square$
+
+**(5.1) $\mathcal T_1$.** Rotate $a_1$ to $0$: $V=\log|z|-\frac12\log(1+|z|^2)$ increases with $|z|$; the only critical point is
+$\infty$, a nondegenerate maximum ((1.2): $\sum a_i=0$, $|\sum a_i^2|=0<1$); no saddles, so MS; $K=\{\infty\}$: **one vertex, no
+edge**, for every configuration. ✔
+
+**(5.2) $\mathcal T_2$.** By 3.10, the MS configurations with $N=2$ are exactly the non-antipodal pairs (a set of full measure), and
+each has $M=S=1$ with $K$ = **one vertex carrying one loop** (a great-circle-like Jordan curve through the maximum and the saddle;
+the two faces are the two basins, hemispheres up to homeomorphism, each of area $2\pi$). So $\mathcal T_2$ consists of exactly this
+one type (in agreement with the case "one vertex, one loop" quoted in NOTE §5). ✔
+
+**(5.3) $N=3$: the figure-eight and the theta occur.** Let $a_t=\{-t,0,t\}$, $t>0$ (three points on the great circle
+$\mathbb R\cup\{\infty\}$, the middle one equidistant from the others; $t=\sqrt3$ is the equilateral case). Then $p=z^3-t^2z$,
+$R=(t^2-3z^2)/(2t^2z)=\frac1{2z}-\frac{3z}{2t^2}$, $R'=-\frac1{2z^2}-\frac3{2t^2}$, and $\bar z=R(z)\iff z^2=t^2(1-2|z|^2)/3\in\mathbb R$:
+* $z=x$ real: $x^2=t^2/(3+2t^2)$, two points $\pm x_0\in(-t,t)\setminus\{0\}$, with $|R'|=(3+t^2)/t^2>1$: nondegenerate saddles;
+* $z=iy$: $y^2=t^2/(2t^2-3)$, solvable iff $t^2>3/2$; then $|R'(\pm iy_0)|=|t^2-3|/t^2<1$: nondegenerate maxima;
+* $\infty$: critical ($\sum a_i=0$) with $|\sum a_i^2|/N=2t^2/3$: a nondegenerate maximum if $t^2<3/2$, a saddle if $t^2>3/2$.
+
+(These agree with the numerics in `crit.py`.) The circle $C=\mathbb R\cup\{\infty\}$ is a mirror circle ($z\mapsto\bar z$ preserves
+$a_t$), so at points of $C$ the Hessian eigendirections are tangent and normal to $C$.
+*Saddles $\pm x_0$:* $(0,t)$ contains no critical point but $x_0$, and $V\to-\infty$ at $0,t$, so $V|_{(0,t)}$ is maximal at $x_0$; the
+tangent eigenvalue is $\le0$, hence $<0$ (nondegenerate saddle), so the invariant arcs $(0,x_0)$ and $(x_0,t)$ are the descending
+separatrices of $x_0$; they terminate at $0$ and $t$. Same for $-x_0$.
+*Case $t^2<3/2$ (e.g. $t=1$):* $M=1$ (at $\infty$), $S=2$; all descending separatrices end at points of $a_t$, so $a_t$ is MS; both edges
+are loops at the only vertex: $K$ is the **figure-eight**.
+*Case $t^2>3/2$ (e.g. $t=\sqrt3$):* $M=2$ ($\pm iy_0$), $S=3$ ($\pm x_0,\infty$). The arc $(t,+\infty]\cup[-\infty,-t)$ of $C$ contains no
+critical point but $\infty$, so the descending separatrices of $\infty$ are $(t,\infty)$ and $(-\infty,-t)$; hence $a_t$ is MS. Each
+saddle on $C$ has one ascending separatrix in the invariant open half-plane $H=\{{\rm Im}\,z>0\}$ and one in $-H$; the one in $H$
+converges backward to a maximum in $\overline H$ (MS), and the only one is $iy_0$; similarly in $-H$. So all three edges join $iy_0$ to
+$-iy_0$: $K$ is the **theta**.
+Both cases are open conditions on $a$, so by (5.0) the figure-eight and the theta belong to $\mathcal T_3$. ✔
+(For $t=\sqrt3$, $M=2=2N-4$: the case $N=3$ of the attainment in S3.)
+
+**(5.4) $\mathcal T_3$ is contained in a list of six maps.** Let $a$ be MS, $N=3$. By S1, $K$ is a connected tame plane multigraph
+in $S^2$ with exactly $3$ faces and $S=M+1$ edges; by S3 (4.5), $M\le2N-4=2$. So $(M,S)\in\{(1,2),(2,3)\}$. A connected graph embedded
+in $S^2$ is determined up to homeomorphism of $S^2$ by its rotation system, up to isomorphism and global reversal (rotation principle,
+[Mohar–Thomassen, *Graphs on surfaces*, §3.2]; the embeddings are tame by 3.6 and cellular since $K$ is connected). Enumeration:
+* $M=1$: two loops at one vertex; they cannot interlace (two Jordan curves through $m$ crossing at $m$ would cross again), so the
+  unique map is the figure-eight.
+* $M=2$, $k\ge1$ edges $u$–$v$ and $3-k$ loops: up to $u\leftrightarrow v$, $(k,\ell_u,\ell_v)\in\{(3,0,0),(2,1,0),(1,1,1),(1,2,0)\}$;
+  each gives one map except $(1,2,0)$, where the pendant edge lies in one of the three faces of the figure-eight, two of which are
+  equivalent: two maps.
+
+The six maps (vertex degrees; numbers of sides of the three faces):
+
+| # | map | degrees | faces | isthmus? |
+|---|---|---|---|---|
+| 1 | figure-eight (one vertex, two loops) | 4 | 1,1,2 | no |
+| 2 | theta (two vertices, three parallel edges) | 3,3 | 2,2,2 | no |
+| 3 | digon $u$–$v$ with a loop at $u$ inside one digon face | 4,2 | 1,2,3 | no |
+| 4 | barbell: loops at $u$ and $v$ joined by an edge | 3,3 | 1,1,4 | yes |
+| 5 | figure-eight with a pendant edge in the face bounded by both loops | 5,1 | 1,1,4 | yes |
+| 6 | figure-eight with a pendant edge inside one monogon | 5,1 | 1,2,3 | yes |
+
+They are pairwise non-homeomorphic (degree and face data), and a brute-force enumeration of all rotation systems with $\le2$
+vertices, $M+1$ edges and genus $0$ (`code_blind/maps_n3.py`) finds exactly these six. The other conditions of S1 exclude none of
+them for $N=3$ (a degree-2 loop vertex would force $M=S=1$; "isthmus iff loop saddle" constrains the flow, not the abstract map).
+Hence $\{1,2\}\subset\mathcal T_3\subset\{1,\dots,6\}$. ✔ (Maps 4–6 need a loop saddle by 3.9, map 3 a vertex of degree 2; I have not
+decided whether they occur — this is not part of S4.)
+
+**S4 verdict: VALID** ($\mathcal T_1$ and $\mathcal T_2$ determined, figure-eight and theta realised by explicit MS configurations,
+the six-map list derived; the realisation principle (5.0) via structural stability of Morse–Smale fields is used for "positive
+probability").

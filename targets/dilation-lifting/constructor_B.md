@@ -396,7 +396,10 @@ V = max(1 − x, 1 + 0.01x, 1.1 + A(x − 10)) on R (m = 1, b = 0.01, δ = 0.01)
 5.2e−5 (A = 100); as A → ∞ this tends to Counterexample 2. The level splitting with c ∈ [0.5, 1]·p(b) gives +1.1e−4 there.
 (b) On 180 random piecewise-linear V on (α, ∞) (1–3 affine pieces on each side of the mode, κ ∈ {−1, −½, −⅓}, b log-uniform
 in (0.01, 30), δ ∈ {0.5, 0.2, 0.05, 0.01}, 70 of them with a finite left end α where p(α) > 0) the gamma mixture alone reaches
-the target in all cases; steep right kinks after a flat stretch, as in (a), are rare in such samples.
+the target in all cases; steep right kinks after a flat stretch, as in (a), are rare in such samples. (c) Three-piece
+V = max(1 − εx, 1 + ax, 1 + aR + A(x − R)) on (−10^7, 10^7), m = 1 (`scan_kink.py`), ε ∈ {0.3, 1, 3}, a ∈ {0.003, 0.03, 0.3},
+R ∈ {0.3, 3, 30}, A ∈ {3, 30, 300}, b ∈ {0.1, 0.5, 0.9, 2}·R, δ ∈ {0.01, 0.1}: 648 configurations; the gamma mixture and the
+best c reach the target in all, the envelope fails in 205.
 So, after Corollary 5.7(i), the smallest missing lemma is Conjecture H for κ-concave measures on half-lines (α, ∞).
 
 ## 6. Numerics (evidence only)

@@ -1,6 +1,6 @@
 # Hostile audit (with literature check) — gef-deviations (N078 = P067-Q8), constructor_A.md
 
-STATUS: DONE (started 2026-12-07 17:20 UTC, finished 17:55 UTC). **No fatal error found.** All 19 audited items are VALID or
+STATUS: DONE (started 2026-12-07 17:20 UTC, finished 17:53 UTC). **No fatal error found.** All 19 audited items are VALID or
 VALID WITH FIXES; every fix is minor and fully specified in §2. Literature: the large ($t\asymp r$) and huge ($t\gg r$) deviation
 results for smooth linear statistics of GEF zeros are **new as far as we can tell**. Exceptions: the standard tools, the cited
 interpolation theorem, the part of Cor. 2.6(2) that falls in Tsirelson's moderate-deviation range (known in a sharper form), and
@@ -31,7 +31,7 @@ Version audited: `constructor_A.md` 2026-12-07 17:17:09 UTC (40658 bytes, unchan
 | Theorem 4.1 | VALID WITH FIXES | F3: the existence of both limits as $\kappa\to\infty$ (not only the lower one) uses Lemma 2.3(2). Elementary statement: $\frac{4\pi}{3.17A_\pm}\le\liminf c_\pm/\kappa\le\limsup C_\pm/\kappa\le\frac4{A_\pm}$. |
 | Theorem 4.2 | VALID | Sharp constant uses Lemma 2.3(2); elementary version within the factor $0.991$. |
 | Proposition 4.3 | VALID | (i) the threshold $4/A_+$ uses Lemma 2.3(2), the threshold $4\pi/(3.17A_+)$ is elementary; (ii) is elementary. |
-| Corollary 4.4 | VALID | Normalization $\sigma^2=\zeta(3)/(16\pi)$ re-derived independently (§3.10). |
+| Corollary 4.4 | VALID | Normalization $\sigma^2=\zeta(3)/(16\pi)$ re-derived independently (§3.12). |
 | (not in the list) Remark 4.5 | VALID as tagged | Uses Krishnapur's overcrowding theorem in the regime $r\to\infty$, $m=r^\alpha$, $\alpha>2$, which the HKPV book's notes to Ch. 7 confirm is covered by that paper. |
 
 Fatal errors: **none**. Quantifier, limit-interchange and constant errors: none affecting any statement.
