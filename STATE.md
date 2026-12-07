@@ -21,7 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), zygmund-union (16).
 
 ## Papers in progress
-- two-point-bellman (N209): writer running (bc-0409d1a0…).
+- two-point-bellman (N209): paper written (11 pp.; 00:06 PT); paper audits 1, 2 running (bc-b835e27d…, bc-84b5f2ff…); Theorem B and remarks beyond the verified list split for blind checks.
 - random-sparse-zygmund (N233): writer running (bc-1cbc0235…).
 - green-potential (N006): paper written (18 pp.; 23:55 PT); paper audits 1, 2 running (bc-897d2c78…, bc-db48d1c8…); 12 beyond-the-list items split between them for blind checks.
 - turan-small-sets (N234): paper written (22 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (23:18, 23:46 PT; the same two fixes in the proof of Theorem C and Remark 7.3(a), results unaffected); reviser running (bc-9fd3f2b5…).

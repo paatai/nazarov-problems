@@ -1,0 +1,102 @@
+# Status — paper/two-point-bellman
+
+- Target: two-point-bellman (P120-Q4; problem N209). The necessity question of Ivanisvili, Nazarov and Volberg, *Square
+  functions and the Hamming cube: duality*, Discrete Analysis 2018, Paper No. 1 (arXiv:1706.01930), Section 3.1, p. 8:
+  displays (28)–(30), the paragraph after them and footnote 1, quoted verbatim from the arXiv source
+  `data/src/P120/ivanisvili2017.tex` (lines 506–516; footnote 1 at line 511). Section, page, equation and footnote numbers
+  checked on the official arXiv PDF (18 pp.): Section 3.1 starts on p. 7, the quotation and footnote 1 are on p. 8, and
+  "(29) clearly implies (25)" is on p. 9. **Answer: negative** (Theorems A, B, D). The "right Bellman function" asked for in
+  the quotation is identified as the value function of a relaxed problem (Theorem C).
+- Paper: `main.tex` / `main.pdf`, **11 pp.**, "The two-point Bellman condition is not necessary for gradient estimates on the
+  Hamming cube", author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`); PDF Author "Curated by Paata
+  Ivanisvili", Creator and Producer empty. Three pdflatex passes, with no warnings, no undefined references and no over- or
+  underfull boxes; auxiliary files removed. The only mention of companies or software agents is the required last line
+  before the bibliography. `main.tex` 547 lines (md5 1c77b038…), `main.pdf` md5 5ba7e7f1….
+- Written from `targets/two-point-bellman/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`,
+  `blind_reconstruction.md`, and the code folders). Fixes of `audit_hostile.md`:
+  - F1: Davis's constant s₁ = 1.3069297… (smallest positive zero of ₁F₁(−½, ½, x²/2)) is sharp for dyadic martingales
+    (source p. 3; Davis; Wang). Remark 6.3 states the dyadic threshold Λ ≥ s₁ for |x| − Λy as a known fact with references,
+    not as a conditional claim, and uses the exact constant instead of "≈ 1.303". The computer-assisted dyadic certificate
+    (TP4) is omitted, because it is weaker than this known result.
+  - F2: σ(1) = 1 for Boolean functions (E|∇f| ≥ E|f − Ef|) is proved in [DIRX, Theorem 1.3], arXiv:2602.20462, cited as an
+    unrefereed preprint, by a Kahn–Park-type induction on a two-point inequality for a function of one variable, not by a
+    function of the form (29) (Related work, §1). The cos 15° barrier (TP6) is omitted.
+  - F3: the obstacle of Theorem B is called continuous; the paper never calls it Lipschitz or smooth (only d = dist(·, {0,1})
+    is said to be 1-Lipschitz).
+  - From `blind_reconstruction.md`: Theorem A(a) with the sharper bound 2(Ef)₊² and the range c ≤ 4/3 (Proposition 3.2);
+    the self-similar tree, as a second proof of Theorem D(a) (Remark 6.2); the self-contained semigroup proof of
+    E|f − Ef| ≤ (π/2)E|∇f| (Theorem D(b), following arXiv:1811.05584, §§2–3).
+  - Recommended additions: R1 (normalization ∂_jf = ½(f − f∘S_j), §1.1, and the semigroup proof) and R2 (bounded ranges,
+    §7.1(2), with the strict condition 0 < 85t < dist(0, ℝ∖J) because the tree attains |x| = 85) applied. R4 is moot, since
+    Theorem A is proved by Proposition 3.2. R5: Bernstein–Doetsch is cited from the original paper [BD], and its proof is
+    included in Lemma 2.4(a).
+- Theorem D(a) is proved with the constructor's explicit tree T_t(m,k) (only dyadic moves and splits, closed-form value,
+  depth 10 and value 13/4 − π for Λ = π/2), checked exactly by the hostile audit. The blind reconstruction's self-similar tree
+  is the second proof (Remark 6.2).
+
+## Contents and status of the results
+Numbering as in the compiled paper. "Verified" means that the item is on the verified list of the task (the target's
+Lemmas 1–3, Theorems A, C, D(i), D(ii)), checked in `AUDIT.md` / `audit_hostile.md` and, for Theorems A, C, D, by the blind
+reconstruction. Items marked **beyond the verified list, needs a blind check by the paper audits** have complete proofs in
+the paper but were not re-derived blind.
+
+| Item | Statement | Status |
+|---|---|---|
+| §1.1, Question 1.1 | verbatim quotation of [INV, §3.1, p. 8] with footnote 1; Question 1.1: continuous Õ, F: ℝ → ℝ, cube bound (1.1) for all n and f; is there a real-valued M with (28), (29) for all x, a, b ∈ ℝ, y ≥ 0, and M(·,0) ≤ F? | reading as locked in `NOTE.md` §2; continuity of Õ added (only strengthens negative answers); the footnote's monotonicity and any regularity of M are irrelevant by Lemma 2.4 |
+| Def. 2.1, Lemma 2.2, Cor. 2.3 | two-point trees; value of a finite tree ≤ M(root) when (29) holds at the nodes used; dyadic consequence E Õ(g, S(g)) ≤ M(Eg, 0) | part of target Lemma 1; verified |
+| Lemma 2.4, Remark 2.5 | M(x,y) ≤ M(x,0); on each vertical line M ≡ +∞, or M is real, t ↦ M(x,\|t\|) is concave, and M(x,·) is continuous and non-increasing (Bernstein–Doetsch, proof included); vector form (2.4) = [INV, Cor. 2.3]; (30) holds for every real-valued two-point supersolution above a continuous obstacle | target Lemma 1; verified; Bernstein–Doetsch credited [BD] |
+| Lemma 3.1 | E\|∇f\|² = Σ\|S\| f̂(S)²; the level-one part is odd | target Lemma 2; verified; standard |
+| Prop. 3.2 | E\|∇f\|² ≥ 2(U² + W² − μ²) − ½(U + W)²; E[c f₊² − \|∇f\|²] ≤ 2μ₊² for 0 ≤ c ≤ 4/3; E\|∇f\|² ≥ (4/3)E f₊² if Ef = 0 | blind reconstruction T1(i) and its Remark (1) (range c ≤ 4/3); verified; NEW as far as we can tell |
+| Theorem A | Õ_c = c x₊² − y², 1 < c ≤ 4/3: (a) E Õ_c(f, \|∇f\|) ≤ 2(Ef)₊²; (b) no real-valued dyadic (hence two-point) supersolution above Õ_c, and every two-point supersolution above it is ≡ +∞ (dyadic spikes) | verified (target Theorem A; blind T1); NEW as far as we can tell |
+| Remark 3.3 | (1) best constant c* in E\|∇f\|² ≥ c* E f₊² (Ef = 0) lies in [4/3, 8/5] (example x₁ + x₂ + ½x₁x₂); (2) real-analytic obstacle (5/16)(t + √(t² + 1))² − y² | **beyond the verified list, needs a blind check by the paper audits** (elementary; values checked in `code`, §3) |
+| Lemma 4.1 | master bound E[φ(f) − \|∇f\|²] ≤ x² + sup_{v≥0} ½(Ψ(x+v) + Ψ(x−v)) | target Lemma 3; verified |
+| Theorem B | Õ_K = x² − y² − K d(x), K ≥ 1: x² − K d(x) ≤ B_K(x) ≤ x²; B_K(1/4) = 0, attained by 1{x₁ = x₂ = 1}; x² − y² is a two-point supersolution above Õ_K; every real-valued dyadic supersolution above Õ_K has M(1/4, 0) ≥ 1/16, and the least value over two-point supersolutions is 1/16 | **beyond the verified list, needs a blind check by the paper audits** (`audit_hostile.md`: VALID WITH FIXES, F3 applied; not re-derived blind); NEW as far as we can tell |
+| Remark 4.2 | edge-isoperimetric inequality at density 1/4 [Ha] is not certifiable by two-point supersolutions | **beyond the verified list, needs a blind check by the paper audits** (TP7) |
+| Def. 1.2, Theorem C | relaxed pairs (f, G), E[G_j \| F_j] = E[∂_jf \| F_j]; 𝐌 = sup E Õ(f, \|G\|) is the least two-point supersolution above Õ; (a) ⟺ (b) 𝐌(·,0) ≤ F ⟺ (c) the relaxed bound for pairs with G₀ ≡ 0 | verified (target Theorem C; blind T3); general principle standard, relaxed-pair realization NEW as far as we can tell |
+| paragraph after Theorem C | Question 1.1 has a positive answer for (Õ, F) iff the cube bound implies the relaxed bound (target Corollary C1) | **beyond the verified list, needs a blind check by the paper audits** (immediate from Theorem C) |
+| Remark 5.1 | (1) 𝐌 = supremum of values of two-point trees; (2) concatenation versus the cube cross term; (3) 𝐌 ≡ +∞ in Theorems A and D, 𝐌(1/4, 0) = 1/16 in Theorem B | **beyond the verified list, needs a blind check by the paper audits** |
+| Lemma 6.1, Theorem D(a) | the tree T_t(m,k) has value t((m−1)(1 − 2^{−k}) + 1 − Λ√m); for every Λ > 0, M ≥ \|x\| − Λy with the two instances (1.4) of (29) forces M(·,0) ≡ +∞; 13/4 − π at (m,k) = (4,2), Λ = π/2 | verified (target Theorem D(i); exact tree values in `audit_hostile.md` §3.6 and `code`, §1); NEW as far as we can tell |
+| Remark 6.2 | self-similar trees: T_N = α + ρT_{N−1}, τ = 1/(2Λ), 2^{k+1} ≥ 4Λ give T_N → +∞ | blind reconstruction T2(i) (VALID there); recursion re-checked exactly in `code`, §1b |
+| Theorem D(b) | E\|f − Ef\| ≤ (π/2)E\|∇f\| (Ben-Efraim–Lust-Piquard), semigroup proof following [ILvHV, §§2–3] | KNOWN, credited [BELP]; proof verified (blind T2(ii)) |
+| Remark 6.3 | dyadic supersolution above \|x\| − Λy with U(x,0) ≤ \|x\| exists iff Λ ≥ s₁ (Davis, Wang; F1); the dyadic truncation argument for sharpness | **beyond the verified list, needs a blind check by the paper audits** (relies on the sharpness of s₁ for mean-zero dyadic martingales [Da], [INV, p. 3], [Wa]) |
+| Remark 6.4 | no real-valued two-point supersolution above Õ ≥ κ\|x\| − Λy − C (κ > 0); hence none above any continuous, positively 1-homogeneous Õ with Õ(±1, 0) > 0; real-analytic example √(x² + η²) − (π/2)y (target Corollary D1) | **beyond the verified list, needs a blind check by the paper audits** (the 1-homogeneous sentence is new in the paper) |
+| Remark 6.5 | T₁(4,2) as a relaxed pair of dimension 10 with Ef = 0, G₀ ≡ 0, relaxed value 13/4 − 2Λ; cube value of the same f ≈ −9.733 at Λ = π/2 | **beyond the verified list, needs a blind check by the paper audits** (exact check in `code`, §2; also `audit_hostile.md`, `tree_as_relaxed_pair.py`) |
+| §7.1 | (1) the proofs of all negative results use only moves with b = 0 or \|b\| = y, so they hold if (29) is required only for \|b\| ≤ y (also with M required non-increasing); (2) bounded ranges J: Theorem D persists if 0 ∈ int J, Theorem B if J ⊇ [0,1], Theorem A uses unbounded martingales; (3) real-analytic obstacles | **beyond the verified list, needs a blind check by the paper audits** (from `audit_hostile.md` §2 and R2) |
+| Prop. 7.1 | for Õ = φ(x) − y² the cube bound with F = φ forces Õ itself to satisfy (29) | **beyond the verified list, needs a blind check by the paper audits** (`audit_hostile.md`, "Q-tight background": VALID) |
+| §7.3 | open: (1) intrinsic criterion on (Õ, F); (2) L^p obstacles \|x\|^p − Λy^p, 1 < p < 2: 1/c_p ≤ Λ_2pt(p) ≤ s_{p'}^{−p} ([INV, (41), Lemma 2.2, Theorem 1.1]); is Λ_2pt(p) = 1/c_p? does it tend to +∞ as p → 1+?; (3) the constant c* | open questions; the bounds in (2) are consequences of the source and should be checked by the paper audits |
+
+Novelty wording in the paper: "new as far as we can tell", except Theorem D(b) and the facts quoted from [BD], [Da], [Wa].
+
+## Code
+`code/exact_checks.py` (single process, run with `taskset -c 0`, about 5 s; output `code/exact_checks.txt`, ends with "all
+assertions passed"). Exact arithmetic in ℚ, ℚ(√2, √3) and sympy; lines marked "numerical" evaluate π, square roots or a zero
+of ₁F₁. Sections: (1) values of T(m,k), symbolic in Λ, against Lemma 6.1, and 13/4 − π; (1b) the self-similar trees of
+Remark 6.2, built move by move from rule (29), against the recursion (N ≤ 3), and the parameter inequalities, checked exactly
+for Λ ∈ {1/2, 1, 5, 50}; (2) T(4,2) as a relaxed pair of dimension 10 via the concatenation of Theorem C(i), with all
+constraints checked exactly, E|f| = 13/4, E|G| = 2, max |f| = 85, cube and dyadic values of the same f; (3) Theorem A: the
+quadratic-form identities, spikes, the examples 8/5 and 5/3, and small exhaustive searches; (4) Theorem B: 1{x₁ = x₂ = 1} for
+n = 2, 3, 4, the dyadic value 1/16, and a grid check of the Huber-type minimization; (5) identities (2.1), (2.2) and
+Lemma 3.1(a) on random integer functions; (6) s₁.
+
+## References
+Ten items, bibliographic data checked (sources kept in `data/src` or `/tmp`): [INV] Discrete Analysis 2018, Paper No. 1,
+18 pp., arXiv:1706.01930 (quotation checked word by word against the TeX source; all pinpoint citations checked on the
+official arXiv PDF: Section 3.1 pp. 7–8; (27) p. 8; Corollary 2.3 p. 6; Lemma 2.2 p. 5 (the two-point supersolution with
+boundary value c|x|^p used in §7.3); (3) p. 2; (5) and Davis p. 3; Theorem 1.1 p. 2; Theorem 3.1 pp. 8–10; (41) p. 11;
+"(29) clearly implies (25)" p. 9); [INVc] C. R. Math. Acad. Sci. Paris 355 (2017), no. 10, 1072–1076 (Theorem 2.3 = vector
+form); [IV] Rev. Mat. Iberoam. 36 (2020), no. 1, 79–97, arXiv:1608.04021 (= reference [11] of the source); [BELP] Probab.
+Theory Related Fields 141 (2008), no. 3–4, 569–602; [Da] Duke Math. J. 43 (1976), no. 4, 697–704; [Wa] Trans. Amer. Math. Soc.
+328 (1991), no. 1, 393–419; [BD] Math. Ann. 76 (1915), no. 4, 514–526; [Ha] J. Soc. Indust. Appl. Math. 12 (1964), no. 1,
+131–135; [DIRX] arXiv:2602.20462 (2026), unrefereed preprint, Theorem 1.3 and its Kahn–Park-type proof checked in the arXiv
+text; [ILvHV] arXiv:1811.05584 (2018), unrefereed preprint (still unpublished as of 2026-12-07), §§2–3 used for the
+semigroup proof.
+
+## Status
+**Paper audits 1 and 2 running.** Beyond the verified list, and to be checked blind by the paper audits: Theorem B
+with Remark 4.2; Remark 3.3; the paragraph after Theorem C and Remark 5.1; Remarks 6.3, 6.4, 6.5; §7.1; Proposition 7.1; the
+bounds quoted in §7.3(2).
+
+## Audits
+- 2026-12-06 00:06 PT: paper audit 1 (bc-b835e27d…) and paper audit 2 (bc-84b5f2ff…) launched (time box ~3 h, incremental saving). Blind checks of the
+  statements beyond the verified list, derived before reading the paper's proofs: audit 1 Theorem B, Remarks 3.3, 4.2, Proposition 7.1, §7.1(2);
+  audit 2 Remark 5.1, the paragraph after Theorem C, Remarks 6.3–6.5, §7.1(1), (3), and the bounds of §7.3(2).

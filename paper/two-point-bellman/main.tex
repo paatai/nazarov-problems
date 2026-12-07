@@ -321,7 +321,7 @@ If $M\ge\Ot_c$ is a dyadic supersolution, Corollary~\ref{cor:dyadic} gives $M(p,
 (2) The obstacle may be taken real-analytic. The function $\phi(t)=\frac5{16}\bigl(t+\sqrt{t^2+1}\bigr)^2$ satisfies $0\le\phi(t)-\frac54t_+^2\le\frac58$ for all $t\in\R$. Hence $\Ot(x,y)=\phi(x)-y^2$ satisfies $\E\,\Ot(f,|\nabla f|)\le2(\E f)_+^2+\frac58$ by \eqref{eq:cA}, while there is no real-valued dyadic supersolution $M\ge\Ot$, because $\Ot\ge\Ot_{5/4}$.
 \end{remark}
 
-\section{An attained bound that two-point functions miss: proof of Theorem~\ref{thm:B}}\label{sec:B}
+\section{An attained bound that two-point supersolutions miss: proof of Theorem~\ref{thm:B}}\label{sec:B}
 
 \begin{lemma}\label{lem:master}
 Let $\varphi\colon\R\to\R$, $\psi(t)=\varphi(t)-t^2$ and $\Psi(s)=\sup_{r\in\R}\bigl(\psi(s+r)-r^2\bigr)\in(-\infty,+\infty]$. Then for all $n\ge1$ and all $f\colon\{-1,1\}^n\to\R$ with $\E f=x$,
@@ -446,7 +446,7 @@ A family of trees that renews itself gives a second proof of Theorem~\ref{thm:D}
 \[
 T_N=\alpha+\rho\,T_{N-1},\qquad \alpha=\tau\bigl(1-2^{-k-1}\Lambda\bigr),\qquad \rho=2^{-k-1}R=\sqrt{1+\tau^2+4^{-k-1}\tau^2},
 \]
-that is, $T_N=\rho^N\bigl(\frac{\alpha}{\rho-1}-\Lambda\bigr)-\frac{\alpha}{\rho-1}$. For $\tau=1/(2\Lambda)$ and $2^{k+1}\ge4\Lambda$ we have $\alpha\ge\frac34\tau$ and $\rho-1\le\frac58\tau^2$, so $\frac{\alpha}{\rho-1}\ge\frac{12}5\Lambda>\Lambda$ and $T_N\to+\infty$. By Lemma~\ref{lem:tree}, $M(0,1)=+\infty$ for every two-point supersolution $M\ge\Ot$. Besides dyadic moves and splits, these trees use the move $(a,b)=(x,-y)$, which brings a branch back to $x=0$ so that the cycle can be repeated.
+that is, $T_N=\rho^N\bigl(\frac{\alpha}{\rho-1}-\Lambda\bigr)-\frac{\alpha}{\rho-1}$. For $\tau=1/(2\Lambda)$ and $2^{k+1}\ge4\Lambda$ we have $\alpha\ge\frac34\tau$ and $\rho-1\le\frac58\tau^2$, so $\frac{\alpha}{\rho-1}\ge\frac{12}5\Lambda>\Lambda$ and $T_N\to+\infty$ (for $\Lambda=\pi/2$, $\tau=1/\pi$ and $k=2$, already $T_{10}\approx0.66>0$). By Lemma~\ref{lem:tree}, $M(0,1)=+\infty$ for every two-point supersolution $M\ge\Ot$. Besides dyadic moves and splits, these trees use the move $(a,b)=(x,-y)$, which brings a branch back to $x=0$ so that the cycle can be repeated.
 \end{remark}
 
 \subsection{The cube inequality}
@@ -473,7 +473,7 @@ The obstruction in Theorem~\ref{thm:D}(a) is caused by the moves with $b\ne0$. L
 \end{remark}
 
 \begin{remark}\label{rem:D1}
-More generally, if $\Ot\ge\kappa|x|-\Lambda y-C$ with $\kappa>0$ and $\Lambda,C\ge0$, then there is no real-valued two-point supersolution $M\ge\Ot$, since $(M+C)/\kappa$ would be one above $|x|-(\Lambda/\kappa)y$. This applies to every continuous, positively $1$-homogeneous $\Ot$ with $\Ot(1,0)>0$ and $\Ot(-1,0)>0$: with $\kappa=\frac12\min\{\Ot(1,0),\Ot(-1,0)\}$ there is $\Lambda\ge0$ such that $\Ot\ge\kappa|x|-\Lambda y$ on the compact set $\{(x,y):|x|+y=1,\ y\ge0\}$ (near $(\pm1,0)$ this holds for every $\Lambda\ge0$ by continuity, and on the rest of the set $y$ is bounded below by a positive constant), and both sides are $1$-homogeneous. For instance, $\Ot_\eta(x,y)=\sqrt{x^2+\eta^2}-\frac\pi2y$ with $\eta>0$ is real-analytic and satisfies $\E\,\Ot_\eta(f,|\nabla f|)\le|\E f|+\eta$ by Theorem~\ref{thm:D}(b).
+More generally, if $\Ot\ge\kappa|x|-\Lambda y-C$ with $\kappa>0$ and $\Lambda,C\ge0$, then there is no real-valued two-point supersolution $M\ge\Ot$, since $(M+C)/\kappa$ would be one above $|x|-(\Lambda/\kappa)y$. This applies to every continuous, positively $1$-homogeneous $\Ot$ with $\Ot(\pm1,0)>0$: for $\kappa=\frac12\min\Ot(\pm1,0)$ and $\Lambda$ large, $\Ot\ge\kappa|x|-\Lambda y$ holds near $(\pm1,0)$ by continuity and on the rest of the compact set $\{|x|+y=1,\ y\ge0\}$ because $y$ is bounded below there, hence everywhere by homogeneity. For instance, $\Ot_\eta(x,y)=\sqrt{x^2+\eta^2}-\frac\pi2y$ with $\eta>0$ is real-analytic and satisfies $\E\,\Ot_\eta(f,|\nabla f|)\le|\E f|+\eta$ by Theorem~\ref{thm:D}(b).
 \end{remark}
 
 \begin{remark}\label{rem:Dpair}
@@ -483,7 +483,7 @@ The proof of Theorem~\ref{thm:C}(i) turns the tree $T_1(4,2)$ into a relaxed pai
 \section{Further remarks and open questions}\label{sec:remarks}
 
 \subsection{Variants of the question}
-(1) \emph{Restricted moves.} In the proof of \eqref{eq:vector} the move $(a,B)$ satisfies $|B|\le Y$. All negative results above use only moves with $b=0$ or $b=y$, so they remain valid if \eqref{eq:29} is required only for $|b|\le y$, and if in addition $M$ is required to be non-increasing in $y$.
+(1) \emph{Restricted moves.} In the proof of \eqref{eq:vector} the move $(a,B)$ satisfies $|B|\le Y$. The proofs of all negative results above use only moves with $b=0$ or $|b|=y$, so these results remain valid if \eqref{eq:29} is required only for $|b|\le y$, and also if in addition $M$ is required to be non-increasing in $y$.
 
 (2) \emph{Bounded ranges.} In \cite[Theorem~3.1]{INV} functions with values in an interval $J$ are considered. If $f$ is required to take values in $J$ and $M$ is defined on $J\times[0,\infty)$, Theorem~\ref{thm:D} persists whenever $0$ is an interior point of $J$: with $\Lambda=\pi/2$ and $0<85t<\dist(0,\R\setminus J)$, the tree $T_t(4,2)$ stays in $J\times[0,\infty)$ and gives $M(0,0)\ge t(\frac{13}4-\pi)>0=F(0)$. Theorem~\ref{thm:B} persists whenever $J\supseteq[0,1]$, since the functions used there take values in $\{0,1\}$. Theorem~\ref{thm:A} uses unbounded martingales.
 

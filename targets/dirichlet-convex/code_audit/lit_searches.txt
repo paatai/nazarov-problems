@@ -1,0 +1,127 @@
+# Literature searches for the hostile audit (2026-12-07). OpenAlex via oa.py, arXiv via ax.py.
+
+## OpenAlex works citing W2909604255
+count: 6
+W7154234904 2026 | Q-PIPE: A Practical Quantum Phase Encoding Method | arXiv
+W3027259207 2022 | Riesz projection and bounded mean oscillation for Dirichlet series | Studia Mathematica
+W2065768511 1977 | Discrete imbedding theorems and Lebesgue constants | Mathematical Notes
+W4391172122 2024 | Projection constants for spaces of Dirichlet polynomials | Mathematische Annalen
+W2089789509 1979 | Fourier-Laplace series on a sphere | Journal of Mathematical Sciences
+W3195918889 2021 | Lebesgue constants of Riesz type means of negative order | Journal of Mathematical Analysis and Applications
+
+## OpenAlex works citing W2911072867
+count: 2
+W3027259207 2022 | Riesz projection and bounded mean oscillation for Dirichlet series | Studia Mathematica
+W3195918889 2021 | Lebesgue constants of Riesz type means of negative order | Journal of Mathematical Analysis and Applications
+
+## OpenAlex works citing W2184247572
+count: 45
+W2056420885 2012 | The Wiener algebra of absolutely convergent Fourier integrals: an overview | Analysis and Mathematical Physics
+W7165557606 2026 | Hyperbolic Lebesgue constants | Israel Journal of Mathematics
+W4390754372 2024 | Ground state energy of the dilute spin-polarized Fermi gas: Upper bound via cluster expansion | Journal of Functional Analysis
+W7161044618 2026 | Pitt’s Inequalities and Bounds for Dirichlet Kernels | Journal of Fourier Analysis and Applications
+W2768582168 2021 | Hardy–Littlewood and Ulyanov inequalities | Memoirs of the American Mathematical Society
+W4400257656 2024 | Almost Optimal Upper Bound for the Ground State Energy of a Dilute Fermi Gas via Cluster Expansion | Annales Henri Poincaré
+W2000938784 2010 | Dimension Reduction and Adaptation in Conditional Density Estimation | Journal of the American Statistical Association
+W2081697892 2010 | Conditions for the absolute convergence of Fourier integrals | Journal of Approximation Theory
+W3027259207 2022 | Riesz projection and bounded mean oscillation for Dirichlet series | Studia Mathematica
+W2076274425 2007 | A Hardy–Littlewood theorem for multiple series | Journal of Mathematical Analysis and Applications
+W2962974220 2010 | On L-convergence of trigonometric series | Journal of Mathematical Analysis and Applications
+W1657629646 2008 | On L1 -convergence of Fourier series | Journal of Mathematical Analysis and Applications
+W2469128084 2011 | On Absolute Convergence of Fourier Integrals | Real Analysis Exchange
+W4391172122 2024 | Projection constants for spaces of Dirichlet polynomials | Mathematische Annalen
+W2509881232 2017 | Lebesgue constants for polyhedral sets and polynomial interpolation on Lissajous–Chebyshev nodes | Journal of Complexity
+W4415432170 2025 | Lebesgue points and summability of higher dimensional Fourier transforms | Altay Conference Proceedings in Mathematics
+W3008066807 2022 | Sharp Constants of Approximation Theory. IV. Asymptotic Relations in General Settings | Analysis Mathematica
+W4248504733 2016 | Multiple Fourier transforms and trigonometric series in line with Hardy’s variation | Contemporary mathematics - American Mathematical Society
+W2594477839 2018 | On the growth of Lebesgue constants for convex polyhedra | Transactions of the American Mathematical Society
+W1963851499 2009 | Growth of 𝐿^{𝑝} Lebesgue constants for convex polyhedra and other regions | Transactions of the American Mathematical Society
+W2099265391 2009 | Triangular Dirichlet Kernels and Growth of L p Lebesgue Constants | Journal of Fourier Analysis and Applications
+W2981974128 2019 | The Lebesgue Constants of Fourier Partial Sums | Applied and numerical harmonic analysis
+W1985602099 2010 | An Interplay of Multidimensional Variations in Fourier Analysis | Journal of Fourier Analysis and Applications
+W2159641517 2009 | Necessary Conditions for Integrability of the Fourier Transform | Georgian Mathematical Journal
+W4403793051 2024 | Critical Exponents of the Riesz Projection | Computational Methods and Function Theory
+W3020522702 2020 | Asymptotics of the Lebesgue constants for a $d$-dimensional simplex | Proceedings of the American Mathematical Society
+W2889163032 2018 | Условия Салема в непериодическом случае | Математические заметки
+W4409893557 2016 | Some generalizations of Lebesgue's theorem for two-dimensional functions | Annales Universitatis Scientiarum Budapestinensis de Rolando Eötvös Nominatae Sectio computatorica
+W2754003312 2017 | Marcinkiewicz summability of Fourier series, Lebesgue points and strong summability | Acta Mathematica Academiae Scientiarum Hungaricae
+W2901181011 2018 | Salem’s Conditions in the Nonperiodic Case | Mathematical Notes
+W3195918889 2021 | Lebesgue constants of Riesz type means of negative order | Journal of Mathematical Analysis and Applications
+W2768081422 2017 | One-Dimensional Fourier Transforms | Applied and numerical harmonic analysis
+W4240833620 2021 | Fourier Series | Pathways in mathematics
+W4291163802 2022 | HYPERBOLIC LEBESGUE CONSTANTS IN DIMENSION TWO | Journal of Mathematical Sciences
+W2136370649 2014 | Split functions, Fourier transforms and multipliers | Collectanea mathematica
+W2738947292 2012 | The Fourier transform of a function of bounded variation | Dipòsit Digital de Documents de la UAB (Universitat Autònoma de Barcelona)
+W2767290457 2017 | One-Dimensional Hardy Spaces | Applied and numerical harmonic analysis
+W2767411295 2017 | Multi-Dimensional Hardy Spaces | Applied and numerical harmonic analysis
+W2767491857 2017 | ℓ q -Summability of Multi-Dimensional Fourier Transforms | Applied and numerical harmonic analysis
+W2767501740 2017 | Rectangular Summability of Multi-Dimensional Fourier Transforms | Applied and numerical harmonic analysis
+W2767636607 2017 | Multi-Dimensional Fourier Transforms | Applied and numerical harmonic analysis
+W3085957733 2021 | Asymptotics of the Lebesgue constants for bivariate approximation processes | Applied Mathematics and Computation
+W7117970043 2025 | Spaces of Trigonometric Series and the Wiener Algebra | Applied and numerical harmonic analysis
+W7223085102 2026 | MATRIX SUMMATION OF FOURIER SERIES | Journal of Mathematical Sciences
+W7225406924 2026 | Hyperbolic Lebesgue Constants in Dimension Three | Mathematics
+
+## OpenAlex works citing W2981974128
+count: 8
+W7165557606 2026 | Hyperbolic Lebesgue constants | Israel Journal of Mathematics
+W4390754372 2024 | Ground state energy of the dilute spin-polarized Fermi gas: Upper bound via cluster expansion | Journal of Functional Analysis
+W4400257656 2024 | Almost Optimal Upper Bound for the Ground State Energy of a Dilute Fermi Gas via Cluster Expansion | Annales Henri Poincaré
+W3020522702 2020 | Asymptotics of the Lebesgue constants for a $d$-dimensional simplex | Proceedings of the American Mathematical Society
+W3085957733 2021 | Asymptotics of the Lebesgue constants for bivariate approximation processes | Applied Mathematics and Computation
+W4310267027 2022 | A General Theorem on Lebesgue Constants | Journal of Mathematical Sciences
+W7223085102 2026 | MATRIX SUMMATION OF FOURIER SERIES | Journal of Mathematical Sciences
+W7225406924 2026 | Hyperbolic Lebesgue Constants in Dimension Three | Mathematics
+
+## OpenAlex works citing W3195918889
+count: 2
+W4321128576 2022 | Uniform with Respect to the Parameter $$a\in(0,1)$$ Two-Sided Estimates of the Sums of Sine and Cosine Series with Coefficients $$1/k^{a}$$  | Proceedings of the Steklov Institute of Mathematics
+W7241980427 2026 | Синус-ряды с монотонными коэффициентами. Оценки с точными константами | Успехи математических наук
+
+## OpenAlex title search: lebesgue constants spherical
+count: 2
+W2006838515 1975 | Lebesgue constants for spherical partial sums | Journal of Approximation Theory
+W2911072867 2018 | Babenko's work on spherical Lebesgue constants | Eurasian Mathematical Journal
+
+## OpenAlex title search: lebesgue constants bochner-riesz
+count: 0
+
+## OpenAlex title search: lebesgue constants ellipse
+count: 0
+
+## OpenAlex title search: lebesgue constants elliptic
+count: 0
+
+## arXiv: all:"Lebesgue constants" AND all:spherical
+total: 0
+
+## arXiv: all:"Lebesgue constants" AND all:ellipse
+total: 1
+2606.23409v1 2026-06-22 | When do perturbed Chebyshev--Lobatto points remain Chebyshev? | Hao-Ning Wu
+
+## arXiv: all:"Lebesgue constants" AND all:elliptic
+total: 3
+1803.02075v2 2018-03-06 | Development of a New Spectral Collocation Method Using Laplacian Eigenbasis for Elliptic Partial Differential Equations  | Po-Yi Wu, Cheng-Hong Robert Kao, Tony Wen-Hann Sheu
+1508.01125v1 2015-08-05 | A Dynamically Adaptive Sparse Grid Method for Quasi-Optimal Interpolation of Multidimensional Analytic Functions | Miroslav K. Stoyanov, Clayton G. Webster
+1505.00190v1 2015-04-24 | Lebesgue constants on compact manifolds | A. Kushpel
+
+## arXiv: all:"Lebesgue constants" AND all:Babenko
+total: 0
+
+## arXiv: all:"Lebesgue constant" AND all:"Bochner-Riesz"
+total: 0
+
+## arXiv: all:"Lebesgue constants" AND all:anisotropic
+total: 2
+2009.07114v1 2020-09-15 | Asymptotics of the Lebesgue constants for bivariate approximation processes | Yurii Kolomoitsev, Tetiana Lomako
+2004.12236v1 2020-04-25 | Asymptotics of the Lebesgue constants for a $d$-dimensional simplex | Yurii Kolomoitsev, Elijah Liflyand
+
+## arXiv: all:"Lebesgue constants" AND all:asymptotics AND all:multiple
+total: 0
+
+## arXiv: all:"Dirichlet kernel" AND all:ellipse
+total: 0
+
+## arXiv: all:"Lebesgue constants" AND all:convex AND all:domains
+total: 1
+1605.07443v1 2016-05-24 | Spectral/hp Hull: A Degree of Freedom Reducing Discontinuous Spectral Element Method for Conservation Laws with Applicat | A. Ghasemi, L. K. Taylor, J. C. Newman
