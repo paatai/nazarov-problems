@@ -1,0 +1,36 @@
+zeros check (Newton vs scipy, first 2000): 2.2737367544323206e-13
+G check R=5.0: rel.diff +2.4e-15
+G check R=50.0: rel.diff +3.1e-15
+G check R=500.0: rel.diff +3.6e-15
+G check R=900.0: rel.diff +3.6e-15
+disc A=25.37: Ltilde=9.007982  angular=9.007982
+disc A=200.37: Ltilde=26.380243  angular=26.380243
+== direct_over8.txt
+a/b=   1 lam=   25.37  L=   9.9026  Lt_old=   9.0123  Lt=   9.0080 (-4.79e-04)  L/Lt= 1.0993  L/sqrt(lam)= 1.9660  Lt/sqrt(lam)= 1.7884  over=8
+a/b=   1 lam=   50.37  L=  14.1564  Lt_old=  12.9430  Lt=  12.9342 (-6.83e-04)  L/Lt= 1.0945  L/sqrt(lam)= 1.9947  Lt/sqrt(lam)= 1.8224  over=8
+a/b=   1 lam=  100.37  L=  20.1907  Lt_old=  18.5151  Lt=  18.4997 (-8.33e-04)  L/Lt= 1.0914  L/sqrt(lam)= 2.0153  Lt/sqrt(lam)= 1.8466  over=8
+a/b=   1 lam=  200.37  L=  28.7464  Lt_old=  26.4049  Lt=  26.3802 (-9.34e-04)  L/Lt= 1.0897  L/sqrt(lam)= 2.0308  Lt/sqrt(lam)= 1.8636  over=8
+a/b=   4 lam=   25.37  L=  13.5270  Lt_old=  11.6828  Lt=  11.6754 (-6.30e-04)  L/Lt= 1.1586  L/sqrt(lam)= 2.6856  Lt/sqrt(lam)= 2.3180  over=8
+a/b=   4 lam=   50.37  L=  19.2581  Lt_old=  16.7049  Lt=  16.6917 (-7.92e-04)  L/Lt= 1.1538  L/sqrt(lam)= 2.7135  Lt/sqrt(lam)= 2.3519  over=8
+a/b=   4 lam=  100.37  L=  27.4250  Lt_old=  23.8250  Lt=  23.8034 (-9.05e-04)  L/Lt= 1.1521  L/sqrt(lam)= 2.7374  Lt/sqrt(lam)= 2.3760  over=8
+a/b=   4 lam=  200.37  L=  38.9531  Lt_old=  33.9072  Lt=  33.8737 (-9.88e-04)  L/Lt= 1.1500  L/sqrt(lam)= 2.7519  Lt/sqrt(lam)= 2.3930  over=8
+a/b=  16 lam=   25.37  L=  17.1042  Lt_old=  13.1197  Lt=  13.1106 (-6.92e-04)  L/Lt= 1.3046  L/sqrt(lam)= 3.3958  Lt/sqrt(lam)= 2.6029  over=8
+a/b=  16 lam=   50.37  L=  24.3127  Lt_old=  18.7293  Lt=  18.7137 (-8.35e-04)  L/Lt= 1.2992  L/sqrt(lam)= 3.4257  Lt/sqrt(lam)= 2.6368  over=8
+a/b=  16 lam=  100.37  L=  34.5413  Lt_old=  26.6825  Lt=  26.6575 (-9.36e-04)  L/Lt= 1.2957  L/sqrt(lam)= 3.4478  Lt/sqrt(lam)= 2.6608  over=8
+a/b=  16 lam=  200.37  L=  49.0361  Lt_old=  37.9445  Lt=  37.9062 (-1.01e-03)  L/Lt= 1.2936  L/sqrt(lam)= 3.4642  Lt/sqrt(lam)= 2.6779  over=8
+a/b=  64 lam=   25.37  L=  20.6745  Lt_old=  13.8420  Lt=  13.8320 (-7.20e-04)  L/Lt= 1.4947  L/sqrt(lam)= 4.1046  Lt/sqrt(lam)= 2.7462  over=8
+a/b=  64 lam=   50.37  L=  29.3322  Lt_old=  19.7470  Lt=  19.7302 (-8.51e-04)  L/Lt= 1.4867  L/sqrt(lam)= 4.1329  Lt/sqrt(lam)= 2.7800  over=8
+a/b=  64 lam=  100.37  L=  41.6258  Lt_old=  28.1192  Lt=  28.0925 (-9.49e-04)  L/Lt= 1.4817  L/sqrt(lam)= 4.1549  Lt/sqrt(lam)= 2.8041  over=8
+a/b=  64 lam=  200.37  L=  59.0304  Lt_old=  39.9744  Lt=  39.9338 (-1.02e-03)  L/Lt= 1.4782  L/sqrt(lam)= 4.1702  Lt/sqrt(lam)= 2.8211  over=8
+== direct_over4.txt
+a/b=   4 lam=   50.37  L=  19.2683  Lt_old=  16.7049  Lt=  16.6917 (-7.92e-04)  L/Lt= 1.1544  L/sqrt(lam)= 2.7149  Lt/sqrt(lam)= 2.3519  over=4
+a/b=   4 lam=  200.37  L=  38.9626  Lt_old=  33.9072  Lt=  33.8737 (-9.88e-04)  L/Lt= 1.1502  L/sqrt(lam)= 2.7525  Lt/sqrt(lam)= 2.3930  over=4
+a/b=  64 lam=   50.37  L=  29.3423  Lt_old=  19.7470  Lt=  19.7302 (-8.51e-04)  L/Lt= 1.4872  L/sqrt(lam)= 4.1344  Lt/sqrt(lam)= 2.7800  over=4
+a/b=  64 lam=  200.37  L=  59.0401  Lt_old=  39.9744  Lt=  39.9338 (-1.02e-03)  L/Lt= 1.4785  L/sqrt(lam)= 4.1709  Lt/sqrt(lam)= 2.8211  over=4
+== direct_big.txt
+a/b= 256 lam=  100.37  L=  48.6906  Lt_old=  28.8378  Lt=  28.8103 (-9.55e-04)  L/Lt= 1.6900  L/sqrt(lam)= 4.8601  Lt/sqrt(lam)= 2.8757  over=8
+a/b=1024 lam=  100.37  L=  55.7536  Lt_old=  29.1971  Lt=  29.1692 (-9.57e-04)  L/Lt= 1.9114  L/sqrt(lam)= 5.5651  Lt/sqrt(lam)= 2.9115  over=8
+== direct_disc.txt
+a/b=   1 lam=  400.37  L=  40.8462  Lt_old=  37.5698  Lt=  37.5320 (-1.01e-03)  L/Lt= 1.0883  L/sqrt(lam)= 2.0414  Lt/sqrt(lam)= 1.8757  over=8
+a/b=   1 lam=  800.37  L=  58.0343  Lt_old=  53.3645  Lt=  53.3080 (-1.06e-03)  L/Lt= 1.0887  L/sqrt(lam)= 2.0513  Lt/sqrt(lam)= 1.8843  over=8
+a/b=   1 lam= 1600.37  L=  82.2735  Lt_old=  75.7051  Lt=  75.6222 (-1.10e-03)  L/Lt= 1.0880  L/sqrt(lam)= 2.0566  Lt/sqrt(lam)= 1.8903  over=8

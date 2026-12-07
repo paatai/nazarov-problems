@@ -87,7 +87,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   for axis-parallel centred ellipses E_{a,b}, lim L_λ/L̃_λ exists and is ≥ max{1, 0.0864 log(a/2b)} (Corollary C, from exact random-phase limit
   formulas for centred ellipses, Theorem B), so (P+) fails with every absolute constant; lower half with constant 1 − o(1) for C^∞ positively curved
   boundaries (Thm E), segments + curved arcs (Thm G), polygons (Thm A, conditional on polygon-lebesgue lemmas), on average over translates (Rem. F);
-  (P−) for general convex W open. Hostile audit + literature (bc-c9e4c6c2…) and blind reconstruction, level 1, of Corollary C (bc-814fb154…): running.
+  (P−) for general convex W open. Blind reconstruction, level 1, of Corollary C (bc-814fb154…): VALID in every part (κ = 0.08647; sharper upper bound;
+  exact slope Γ(¾)/(2Γ(¼)) = 0.169 as a supplement). Hostile audit + literature (bc-c9e4c6c2…): running.
 - random-sparse-zygmund (W001-Q5 / N233, uniform Zygmund-type inequality for random sparse spectra |A| = n^p): constructor A done (22:36 PT), Q not
   settled; partial claims (Q ⇔ Q for ≤ n−1 arcs; progressions force F(m) ≲ m^{2ℓ−1}; w.h.p. uniform bound for periodized k-arc sets, k ≲ n^{1−p−ε}; sharp
   exponents for arcs and periodized arcs; large sets and fixed sets modulo Bourgain). Hostile: no fatal error; blind VALID ⇒ VERIFIED partial (23:07 PT).
