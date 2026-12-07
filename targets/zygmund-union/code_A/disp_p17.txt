@@ -1,3 +1,4 @@
 p=17 q=1 m=0.25 inf_lambda_min=1.471e-03 R(B)=1 R(AuB)=17
 p=17 q=2 m=0.25 inf_lambda_min=4.609e-04 R(B)=2 R(AuB)=10
 p=17 q=4 m=0.25 inf_lambda_min=7.249e-05 R(B)=2 R(AuB)=6
+p=17 q=8 m=0.25 inf_lambda_min=4.613e-04 R(B)=2 R(AuB)=6
