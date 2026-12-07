@@ -30,3 +30,23 @@ pointwise orthogonal, mean zero, vanishing at period ends; g_j = Sf_j for S, H-p
 give at most one cross term, at most one active coordinate, the fine block almost orthonormal (≤ 1/4, independent of n); ∫sup ≤ 5/4 for forms,
 fine part ≈ √n/4 pointwise. The stronger constants are the blind's own claims (not hostile-audited); a paper may state them only with a check.
 
+## Hostile audit (all claims + literature; bc-f837cb2e…, `audit_hostile.md`), finished 2026-12-07 07:59 PT — recorded by the coordinator
+**No fatal error.** VALID: Prop. 1.1; Lemmas 2.1–2.9 with Prop. 2.7; Theorems 2.10, 2.11; Lemma 3.1; Theorems 3.2, 3.3; Theorem 4.1 as a
+conditional statement. VALID WITH FIXES: Prop. 1.2 (F1: delete the unproved remark that the factor n is sharp — the example shows only √n);
+Prop. 5.1 (F3: its side remark omits hypothesis (iii) of P114 Lemma 3.2). **INVALID: the "Status of (H6)" paragraph** — (H6) does not follow
+from pointwise sparse domination; it fails for the Hilbert transform already for n = 1 (indicators of two δ-intervals meeting at the midpoint of
+a dyadic cube: left side ≍ δ, right side ≲ δ²; same for Riesz transforms); so R6 is only conditional and does not cover general T (F2); also
+"Nieraeth (Math. Z. 2022)" should be Lorist–Nieraeth. Every constant re-derived; own exact numerical checks in `code_audit/` agree.
+Literature (25+ papers read; works citing P114 and Hytönen screened): no lower bound on the n-dependence and no rate below n² for CZOs found.
+R2–R5 new as far as we can tell (R4 possibly folklore); R1 elementary, partly known.
+
+## Coordinator's conclusion (2026-12-07 07:59 PT)
+- **N032 VERIFIED partial (hostile + blind A + blind B):** (R2) γ^{1,1}_n ≥ cn for the sibling Haar shift and the Hilbert transform (also
+  γ^{r,s}_n ≳_σ n, r, s ∈ [1,2]) — the factor n in convex body domination of sparse forms is necessary, so the exponent of Laukkarinen–Lorist cannot
+  go below 1; (R3) γ^{pw}_n ≥ c√n for both; (R4) Dini CZOs: γ^{pw}_n ≲ n (previously n²); (R5) Dini CZOs: γ^{1,1}_n ≲ n log(n+1); hence
+  n ≲ γ^{1,1}_n(H) ≲ n log(n+1); (R1) reformulation and (PW_n) ⇒ (F^{1,1}_n) with factor √(π/2) n.
+- Fixes for a paper: F1–F3 (hostile); R6 only as a conditional statement, without the (H6) status paragraph (or with the counterexample);
+  the blind's stronger constants (n/5, 0.122n, √n/5, 0.122√n) only with a separate check.
+- Open: Q-pw (does scalar pointwise sparse domination imply pointwise convex body domination?), the missing lemma ML; the gap √n vs n for
+  CZOs pointwise; log factor for forms.
+

@@ -684,7 +684,7 @@ problems:
   year: 2017
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the dependence on the vector dimension n is determined up to logarithms for sparse forms: the constant must grow at least linearly in n already for a dyadic Haar shift and for the Hilbert transform (so the factor n is necessary), and at least like √n for pointwise domination; for Calderón–Zygmund operators (Dini kernels) pointwise convex body domination holds with constant of order n (previously n²) and the sparse form bound with order n log n; open: whether scalar pointwise sparse domination implies pointwise convex body domination in general'
   openness_file: catalog/openness/A2_weights.md
   status_refs:
   - label: A. Laukkarinen, E. Lorist, unrefereed 2026 preprint; proves the sparse-form version
@@ -693,6 +693,19 @@ problems:
   - label: T. Hytönen, J. Math. Anal. Appl. 529 (2024); localized sparse bounds imply convex body domination
     url: https://doi.org/10.1016/j.jmaa.2023.127565
     locator: Cor. 5.4
+  progress: partial
+  result: partial
+  short_title: Dimension dependence in convex body domination
+  keywords:
+  - convex body domination
+  - sparse domination
+  - matrix weights
+  - Haar shifts
+  - Hilbert transform
+  - Calderón–Zygmund operators
+  - John position
+  - ℓ-position
+
 - id: N033
   slug: the-exact-constant-c-in-b-c-on-3-chang-wilson-wo
   title: the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function)
