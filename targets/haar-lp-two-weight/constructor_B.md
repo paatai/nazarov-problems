@@ -13,17 +13,18 @@ $\eta_I=X_IY_I^{p-1}$ (so (B1) is $\sup_I\eta_I\le C_{B1}$).
 
 | # | Claim | Tag |
 |---|---|---|
-| B-1 | **Theorem 1.** For $p>2$ the quadratic $A_p$ condition is equivalent to a scalar Sawyer testing condition (MT) for the positive maximal operator $g\mapsto\sup_{Q\ni x}\langle w\rangle_Q\langle gv\rangle_Q$: $c_p\,C_{MT}\le[w,v]_{p,p}^{2r'}\le r^{r'}C_{MT}$ | [proved] §1 |
+| B-1 | **Theorem 1.** For $p>2$ the quadratic $A_p$ condition is equivalent to a scalar Sawyer testing condition (MT) for the positive maximal operator $g\mapsto\sup_{Q\ni x}\langle w\rangle_Q\langle gv\rangle_Q$: $c_p\,C_{MT}\le[w,v]_{p,p}^{2r'}\le r^{r'}C_{MT}$ | [proved] §1 (found independently in `audit_hostile.md` §4.1) |
 | B-2 | **Theorem 2.** For every $1<p<\infty$, (B1) and the family testing on $v$ imply Sawyer testing for the dyadic maximal operator $M(\cdot v):L^{p'}(v)\to L^{p'}(w)$: $C_{MS}\le 8^{p'}C_{B1}^{1/(p-1)}+(8/3)^{p'}\widetilde C_{A2}$, and $\widetilde C_{A2}\le(\frac{\beta_p}{2}C_{B3}^{1/p'}+\frac14C_{B5}^{1/p'})^{p'}$. The key is one multiplier with signs alternating along the principal intervals of $v$. | [proved] §2 |
 | B-3 | **Theorem 3 = M1.** For $p>2$: $[w,v]_{p,p}^{2r'}\le r^{r'}C_{B1}^{r'/(p-1)}\big(8^{p'}C_{B1}^{1/(p-1)}+(8/3)^{p'}(\frac{\beta_p}{2}C_{B3}^{1/p'}+\frac14C_{B5}^{1/p'})^{p'}\big)$. So **(b_p) ⇒ quadratic $A_p$**, quantitatively, using only (B1), (B3), (B5) | [proved] §3 |
-| B-4 | Corollary: by B-3 the missing lemma M1 of constructor A is settled. With constructor A's Theorem C, (b_p) ⇒ (E_p) at exponent $p>2$ **iff** M2 holds, i.e. iff (b_p) ⇒ (LT_p) quantitatively | [conditional on constructor A's Theorem C / Corollary C.1, unaudited] §3 |
+| B-4 | Corollary: by B-3 the missing lemma M1 of constructor A is settled. With constructor A's Theorem C, (b_p) ⇒ (E_p) at exponent $p>2$ **iff** M2 holds, i.e. iff (b_p) ⇒ (LT_p) quantitatively | [conditional on constructor A's Theorem C / Corollary C.1, rated VALID in `AUDIT.md`, not re-checked here] §3 |
 | B-5 | Corollary: (b_p) implies the two-weight bounds $\|M(gv)\|_{L^{p'}(w)}\le p\,C_{MS}^{1/p'}\|g\|_{L^{p'}(v)}$ and $\|M(fw)\|_{L^{p}(v)}\le p'\,C_{MS*}^{1/p}\|f\|_{L^{p}(w)}$ for the dyadic maximal operator, for every $1<p<\infty$ | [proved] §2 |
 | B-6 | Sufficient Carleson condition for (LT_p): if $\sum_{I\subseteq J}q_I^2\eta_I^{2/p}v(I)\le K v(J)$ for all $J$, then $C_{LT}\le(r'K)^{r'}$ | [proved] §4.1 |
-| B-7 | Inside every Y-corona (two-sided ratio-2 stopping for $\langle w\rangle$), $(q_I^2)$ is $w$-Carleson with constant 32 (Lemma 4.3). With Carleson domination (Lemma 4.2), this gives $C_{LT}\le(\frac{96r'}{1-\theta})^{r'}C^\uparrow_{MT,\theta}$ (Prop. 4.4), where $C^\uparrow_{MT,\theta}$ is (MT) with a factor $\theta^{-\#\text{up-coronas}}$ | [proved] §4.2 |
+| B-7 | Inside every Y-corona (two-sided ratio-2 stopping for $\langle w\rangle$), $(q_I^2)$ is $w$-Carleson with constant 32 (Lemma 4.3). Hence $C_{LT}\le(\frac{96r'}{1-\theta})^{r'}C^\uparrow_{MT,\theta}$ (Prop. 4.4). **But** $C^\uparrow_{MT,\theta}=\infty$ for some pairs with (b_p), $C_{LT}$, $C_{MT}$ bounded (Remark 4.6), so this route cannot prove M2 | [proved] §4.2–4.3 |
+| B-11 | Corrected reduction: $C_{LT}\le(32r')^{r'}C_{MT\Sigma}$, where $C_{MT\Sigma}$ is (MT) with the supremum replaced by the sum over Y-coronas of corona-local suprema (Prop. 4.7). Under $w$, $\log_2\langle w\rangle$ drifts up by $\ge0.279$ per corona transition (Lemma 4.8), and transitions below a level $T$ number $\lesssim\log(T/\langle w\rangle_K)$ on average (Lemma 4.9). For weights of depth $n$: $C_{LT}\le(32r'(n+1))^{r'}C_{MT}$, so (b_p) ⇒ (LT_p) with polynomial loss in $n$ (Cor. 4.10) | [proved] §4.3 |
 | B-8 | **$A_\infty$ case of M2.** If $w$ is entropy-$A_\infty$, then $C_{LT}\le(8r'[w]_{\rm Ent})^{r'}C_{MT}$. So (b_p) ⇒ (LT_p) for such $w$, and with Theorem C, (b_p) ⇒ (E_p) | [proved]; the last step is [conditional on constructor A's Theorem C] §4.2 |
 | B-9 | Heuristic: long plateaus of $\langle v\rangle\langle w\rangle$ across Y-coronas are paid for by (B1)-slack or by $w$-improbable steps; constructor A's "flat" regime cannot occur inside one corona | [heuristic] §5 |
 | B-10 | Constrained search, depth 6–10. With $C_{B2},\dots,C_{B5}\le10$ (normalized, $C_{B1}=1$) at $p=3$: $C_{MT}\le2$ and $C_{LT}\le 46$. No growth in the depth in any experiment | [numerical] §6 |
-| M2 | (b_p) ⇒ (LT_p) | **open**; reduced to the Missing Lemma (MT$^\uparrow_\theta$), §7 |
+| M2 | (b_p) ⇒ (LT_p) | **open**; reduced to the Missing Lemma (MT$\Sigma$), §7 |
 
 ## 0. Conventions I checked against NOTE.md
 
@@ -183,7 +184,7 @@ $$(X_QY_Q)^{r'}\le C_{B1}^{r'/(p-1)}X_Q^{r'(p-2)/(p-1)}=C_{B1}^{r'/(p-1)}X_Q^{p'
   - The upper bound of Theorem 1 holds, tested against random and adversarial $b_Q$, with ratio $\le0.82$.
   - On the C10 spine the alternating-sign multiplier has $\int|L|^{p'}w/v(R)$ growing linearly in $N$, as it must.
 
-**Corollary 3.1 (B-4) [conditional on constructor A's Theorem C and Corollary C.1, unaudited].**
+**Corollary 3.1 (B-4) [conditional on constructor A's Theorem C and Corollary C.1; the hostile audit `AUDIT.md` rates both VALID; I did not re-check them].**
 - For $p>2$, (b_p) ⇒ (E_p) holds quantitatively **iff** M2 holds: $C_{LT}\le\Phi_2(C_{B1},\dots,C_{B5})$.
 - Equivalently, a counterexample to (Q_p) must be a weight pair satisfying (b_p) for which (LT_p) fails. The quadratic $A_p$ can no longer fail.
 - By Theorem C, $\mathfrak N\approx_p(\text{b}_p\text{ constants})+C_{LT}^{(p-2)/(2p)}$, after absorbing $[w,v]_{p,p}$ via Theorem 3.
@@ -282,10 +283,10 @@ $$\int_Jw\log\frac w{Y_J}=\sum_{I\subseteq J}w(I)\,\phi(q_I/2)\ \ge\ \tfrac18\su
   - If $J\cap S=\emptyset$, both weights vanish on $J$. If $J\subseteq S$, both are constant on $J$.
   - If $J=[0,2^{-k})\supsetneq S$, the only intervals $I\subseteq J$ with $\Delta_Iv\ne0$ or $\Delta_Iw\ne0$ are $I_i=[0,2^{-i})$, $k\le i<m$. There $X_{I_i}=a2^{i-m}$, $Y_{I_i}=b2^{i-m}$ and $p_{I_i}=q_{I_i}=2$.
   - Every sum in (B2)–(B5) and (LT_p) is then geometric and dominated by its term at $I_{m-1}$. For example, the (LT_p) ratio at $J$ is $\le(16/3)^{r'}\eta_S^{2/(p-2)}$.
-  - Hence, by constructor A's Theorem C (rated VALID in `AUDIT.md`), $\mathfrak N$ is bounded independently of $m$.
+  - Hence $\mathfrak N$ is bounded independently of $m$ [conditional on constructor A's Theorem C, rated VALID in `AUDIT.md`].
 - *The penalized constant blows up.* Along the spine, the corona tops are $I_0,I_2,I_4,\dots$, all of them up-coronas. So $\kappa^\uparrow_R(S)=\lfloor m/2\rfloor$ and
 $$C^\uparrow_{MT,\theta}\ \ge\ \frac{(\Lambda_S\theta^{-\lfloor m/2\rfloor})^{r'}w(S)}{v(R)}=\eta_S^{2/(p-2)}\,\theta^{-r'\lfloor m/2\rfloor}\ \xrightarrow[m\to\infty]{}\ \infty\qquad\text{for every }\theta<1.$$
-- *Conclusion.* (MT$^\uparrow_\theta$) is not even necessary for (E_p). The single-supremum domination (Lemma 4.2) is too lossy across coronas when $\Lambda$ *grows* along the chain, as it does here by a factor 4 per level.
+- *Conclusion.* The condition $C^\uparrow_{MT,\theta}<\infty$, called (MT$^\uparrow_\theta$) below, does not follow from (b_p), (LT_p) and (MT) together. Given Theorem C, it is not even necessary for (E_p). The single-supremum domination (Lemma 4.2) is too lossy across coronas when $\Lambda$ *grows* along the chain, as it does here by a factor 4 per level.
 - *Numerical confirmation* [numerical], `code_B/verify_sec4b.py`, $p=3$, $a=b=1$, $m=4,\dots,14$: (B1)–(B5), $C_{LT}$, $C_{MT}$ are constant in $m$, while $C^\uparrow_{MT,0.7}$ grows by the factor $0.7^{-3}\approx2.9$ per up-corona.
 
 **Proposition 4.7 [proved].** Let $p>2$. For $G\in\mathcal G(R)$ and $x\in G$ put $\lambda_G(x):=\sup\{X_IY_I:\ x\in I\in\mathrm{cor}(G)\}$, and $\lambda_G(x)=0$ for $x\notin G$. Define
@@ -309,7 +310,7 @@ $$\int\sum_{I\subseteq R}q_I^2\Lambda_I\chi_I\,h\,w=\sum_G\sum_{I\in\mathrm{cor}
 - *Setup.* Let $G\in\mathcal G(R)$ with $w(G)>0$. On $G$ let $\xi=\log_2(Y_{G'}/Y_G)$ on each child $G'\in\mathrm{ch}(G)$, and $\xi=\log_2(w/Y_G)$ on the remainder $G\setminus\bigcup\mathrm{ch}(G)$. Let $P_G:=w(\bigcup\mathrm{ch}(G))/w(G)$.
 - *Conclusion.*
 $$\frac1{w(G)}\int_G\xi\,w\ \ge\ \Big(1-\frac1{2\ln2}\Big)P_G\ \approx\ 0.279\,P_G.$$
-- *Interpretation.* Under $w\,dx$, $\log_2\langle w\rangle$ has drift at least $0.279$ per corona transition, uniformly over all weights. This settles the drift question left open in the previous version of §7.
+- *Interpretation.* Under $w\,dx$, $\log_2\langle w\rangle$ has drift at least $0.279$ per corona transition, uniformly over all weights. This is the uniform drift bound that the heuristic of §5 needs.
 
 *Proof.*
 1. **The constraint.** $\frac1{w(G)}\int_G2^{-\xi}w=\frac{Y_G}{w(G)}\big(\sum_{G':w(G')>0}|G'|+|G\setminus\textstyle\bigcup\mathrm{ch}(G)|\big)\le1$. On the remainder $Y_G/2\le w\le2Y_G$ a.e., by Lebesgue differentiation, so $2^{-\xi}w=Y_G$ there.
@@ -328,15 +329,22 @@ $$\sum_{G'\in\mathrm{ch}(G)}(Y_G/Y_{G'})^sw(G')\le\int_Gu^sw\le w(G)-k_s\,w(\tex
 
 *Numerical check* [numerical], `code_B/verify_sec4b.py`, random cascades at depth 10: the ratio in Lemma 4.8 is $\ge1.32$ (bound 1), and the left side of Lemma 4.9 at $s=\frac12$ is $\le0.14\,k_s^{-1}w(K)$.
 
+**Corollary 4.10 (M2 with a loss polynomial in the depth) [proved].**
+- *Hypothesis.* $p>2$, and $v,w$ are constant on the dyadic intervals of length $2^{-n}|R_0|$ inside $R_0$. All intervals are taken inside $R_0$.
+- *Conclusion.* $C_{LT}\le\big(32r'(n+1)\big)^{r'}C_{MT}$. Combined with Theorem 3, (b_p) ⇒ (LT_p) with constant $\big(32r'(n+1)\big)^{r'}\Phi_{M1}(C_{B1},C_{B3},C_{B5})$, where $\Phi_{M1}$ is the right side of Theorem 3.
+- *Consequence.* A counterexample to M2 needs depth $n\gtrsim_p(C_{LT}/\Phi_{M1})^{1/r'}$.
+
+*Proof.* A point of $R$ lies in at most $n+1$ Y-coronas of $\mathcal G(R)$, since corona tops are nested and strictly decreasing and there are no transitions below the scale $2^{-n}|R_0|$. So $\sum_G\lambda_G\le(n+1)\mathcal M_R$ and $C_{MT\Sigma}\le(n+1)^{r'}C_{MT}$. Apply Prop. 4.7. ∎
+
 ## 5. Why M2 should hold, and where a proof breaks (heuristics, not claimed)
 
-1. **What a counterexample to M2 must do.** By §4 it needs, on a large $w$-set, many *up*-Y-coronas along which $\Lambda_I=X_IY_I$ stays comparable to its supremum. A single growing chain is excluded: there the sum is dominated by its last term and (MT) applies.
+1. **What a counterexample to M2 must do.** By Prop. 4.7 it needs, on a large $w$-set, many Y-coronas along which the corona-local maxima of $\Lambda_I=X_IY_I$ stay comparable to their supremum. A single growing chain is excluded: there the sum is dominated by its last term and (MT) applies (compare Remark 4.6).
 2. **Plateaus of $\Lambda$ across Y-coronas.** Between consecutive coronas $Y$ changes by a factor $\ge2$ up or $\le\frac12$ down. For $\Lambda$ to stay comparable, $X$ must move the opposite way.
    - *(Y up, X down) steps* cost nothing in $w$-measure. But each multiplies $\eta=\Lambda Y^{p-2}$ by about $2^{p-2}$, so by (B1) at most $\frac{\log_2(C_{B1}/\eta_{\rm start})}{p-2}$ of them can occur net.
    - *(Y down, X up) steps* gain slack but cost $w$-measure: the down-children of a corona carry at most half of its $w$-mass.
    - $1/Y$ is a martingale under $w\,dx$, so along corona steps $\log Y$ has positive drift. Long balanced plateaus should therefore have exponentially small $w$-probability.
    - The resulting bound $(\log\frac{C_{B1}}{\eta_{\rm start}})^{r'}\Lambda^{r'}w(G)\approx(\log\frac{C_{B1}}{\eta})^{r'}\eta^{2/(p-2)}v(G)$ is harmless for each corona top $G$.
-   - These are exactly the estimates (MT$^\uparrow_\theta$) of §7 would need. Making the large-deviation step rigorous, uniformly over all dyadic structures, is the gap.
+   - These are exactly the estimates (MT$\Sigma$) of §7 needs. The drift itself is now proved uniformly (Lemmas 4.8–4.9). The gap is the $r'$-moment and the summation over $\Lambda$-levels (§7, item 4).
 3. **Constructor A's "flat tree" regime is not a separate danger.** By Lemma 4.3, inside a Y-corona the total $\sum q_I^2w(I)$ is $\le32\,w$. Many $w$-jumps with $\langle w\rangle$ flat are impossible, and long jump sequences force corona changes, which is item 2.
 4. **Constructor A's C10.** There (LT) and (MT) blow up together (both $\asymp N$). By Theorem 3 this mechanism is now excluded under (b_p).
 
@@ -367,29 +375,39 @@ Reading:
 
 ## 7. The main remaining gap
 
-After Theorem 3, and conditional on constructor A's Theorem C, N004 at exponent $p>2$ is equivalent to M2, i.e. (b_p) ⇒ (LT_p). By Proposition 4.4 a sufficient statement (smallest I could isolate) is:
+After Theorem 3, and conditional on constructor A's Theorem C (rated VALID in `AUDIT.md`), N004 at exponent $p>2$ is equivalent to M2, i.e. (b_p) ⇒ (LT_p). By Proposition 4.7 a sufficient statement, the smallest I could isolate, is:
 
-**Missing Lemma (MT$^\uparrow_\theta$).** There is $\theta=\theta(p)\in(0,1)$ such that
-$$C^\uparrow_{MT,\theta}\le\Phi(p,C_{B1},\dots,C_{B5}).$$
-In words: the maximal testing condition (MT), which holds by Theorems 1–3, survives a geometric amplification $\theta^{-\kappa^\uparrow}$. Here $\kappa^\uparrow$ is the number of *upward* Y-corona transitions above the interval: steps where $\langle w\rangle$ more than doubles relative to the current corona top.
+**Missing Lemma (MT$\Sigma$).** $C_{MT\Sigma}\le\Phi(p,C_{B1},\dots,C_{B5})$, i.e. for every dyadic $R$
+$$\int_R\Big(\sum_{G\in\mathcal G(R)}\ \sup_{x\in I\in\mathrm{cor}(G)}\langle v\rangle_I\langle w\rangle_I\Big)^{\frac p{p-2}}w(x)\,dx\ \le\ \Phi\;v(R).$$
+In words: the corona-local maximal functions of $\Lambda=\langle v\rangle\langle w\rangle$, summed over the chain of Y-coronas through $x$, obey the same testing inequality as their supremum (MT). (MT) holds by Theorem 3.
 
-Why this is the natural form:
-- At an up-transition, either $\Lambda=XY$ drops by a factor $\theta$, which is harmless, or $\eta=XY^{p-1}$ grows by a factor $\ge\theta2^{p-2}$.
-- For $\theta>2^{2-p}$ the second option exhausts the (B1) budget geometrically.
-- The budget can only be replenished by down-transitions of $\langle w\rangle$ (which halve the $w$-mass, so they are free in Prop. 4.4) or by drops of $\langle v\rangle$ (which the alternating multiplier of Theorem 2 controls).
-- I could not organize this into a proof: the replenishment steps interleave with the up-steps along a path.
+*Withdrawn.* An earlier save of this section proposed the penalized form (MT$^\uparrow_\theta$) of Prop. 4.4, i.e. $C^\uparrow_{MT,\theta}\le\Phi$. Remark 4.6 shows it fails for pairs with (b_p), (LT_p) and (MT) bounded, so it is not a valid route.
+
+**Why (MT$\Sigma$) should hold: budget accounting.** Only items 1 and 2 are proved.
+1. [proved] If $\lambda_G(x)\ge\lambda$, then $Y_G\le2(C_{B1}/\lambda)^{1/(p-2)}$, by (B1) at an interval of $\mathrm{cor}(G)$ where $\Lambda$ is close to $\lambda$. So a $\Lambda$-level caps $\langle w\rangle$.
+2. [proved] Lemma 4.8: under $w\,dx$, $\log_2\langle w\rangle$ drifts upward by $\ge0.279$ per corona transition, uniformly.
+   - Lemma 4.9 can also be run from an arbitrary $Q\in\mathrm{cor}(G_Q)$ instead of a corona top. The first-generation coronas inside $Q$ give $\Phi_0\le2w(Q)$, and the transitions out of $G_Q$ inside $Q$ add at most $w(Q)$.
+   - Consider the transitions, at points of $Q$, out of $G_Q$ or out of coronas $G\subseteq Q$ with $Y_G\le T$. For $T\ge Y_Q$, the $w$-integral over $Q$ of their number is $\le3k_s^{-1}(T/Y_Q)^sw(Q)\le72(2+\log_2\frac T{Y_Q})w(Q)$.
+   - Take $Q$ maximal with $\Lambda_Q>\lambda$, so $\Lambda_Q\le4\lambda$. Item 1 gives the cap $T=2(4C_{B1}/\Lambda_Q)^{1/(p-2)}$, i.e. $\log_2\frac T{Y_Q}\le1+\frac{2+\log_2(C_{B1}/\eta_Q)}{p-2}$.
+3. Each $\Lambda$-level therefore contributes about $\Lambda_Q\log(eC_{B1}/\eta_Q)\lesssim_pC_{B1}^{1/(p-1)}X_Q^{(p-2)/(p-1)}$. Its $r'$-th power is $\lesssim C_{B1}^{r'/(p-1)}X_Q^{p'}$, exactly the quantity that Theorem 2 (testing for $M(\cdot v)$) controls.
+4. **What is missing.**
+   - (i) An $r'$-moment form of Lemma 4.9 (exponential tails) that restarts at every stopping interval.
+   - (ii) The summation over the dyadic $\Lambda$-levels $2^j$. Along a point $x$ the per-level terms $2^j\log(eC_{B1}/\eta_{Q_j(x)})$ need not be geometric in $j$. If $\log(eC_{B1}/\eta_{Q_j})=2^{k-j}$, their sum is $(k+1)$ times their maximum.
+   - In that scenario, if level $j$ really carries about $\log(eC_{B1}/\eta_{Q_j})/(p-2)$ coronas, it spends the whole (B1) budget. Since $\eta_{Q_{j+1}}\ll C_{B1}$, the budget must be recovered before level $j+1$ is entered, while $\Lambda$ doubles.
+   - [proved] Since $\langle w\rangle_I^{p-2}=\eta_I/\Lambda_I$, lowering $\eta$ by a factor $F$ while $\Lambda$ at least doubles forces $\langle w\rangle$ to drop by a factor $\ge(2F)^{1/(p-2)}$. The set of points of $I$ lying in a subinterval $J$ with $\langle w\rangle_J\le\langle w\rangle_I/D$ has $w$-measure $\le w(I)/D$: take the maximal such $J$; then $\sum_J w(J)=\sum_J\langle w\rangle_J|J|\le\langle w\rangle_I|I|/D$.
+   - In the scenario above $F\approx\exp(c\,2^{k-j})$, so the $(k+1)$ loss lives on a set whose $w$-measure is a product of such factors. The scenario is therefore not a counterexample. A proof must make this trade-off quantitative for all configurations, for instance with a Bellman function in $(\langle v\rangle,\langle w\rangle,\text{budget})$. I did not complete this.
 
 Evidence:
 - **For.**
-  - (MT$^\uparrow_\theta$) holds when $\kappa^\uparrow$ is bounded, by Theorem 3.
-  - It holds when $w$ is entropy-$A_\infty$, where (LT) follows directly (Corollary 4.5).
-  - The heuristic of §5 shows that long $\Lambda$-plateaus across coronas need either (B1)-slack, which is exponentially penalized by $\eta^{2/(p-2)}$, or $w$-improbable down-steps.
-  - No counterexample to (LT) was found numerically under (b_p) (§6).
-  - Every model studied (spines, saturated chains, cascades) gives (LT) bounded by powers of the (b_p) constants once (MT) holds.
+  - (MT$\Sigma$) holds with constant $N^{r'}C_{MT}$ when every point lies in at most $N$ Y-coronas (Theorem 3).
+  - (LT) holds directly when $w$ is entropy-$A_\infty$ (Corollary 4.5).
+  - On every test pair (MT$\Sigma$) stays bounded: the spine pair of Remark 4.6 ($2.03$ for all $m$); the spike pair (it equals (MT)); random cascades. On all 39 extremizers saved by the constrained searches of §6 ($p\in\{2.5,3,4,6\}$, $n\in\{6,8,10\}$), the normalized $C_{MT\Sigma}$ is $\le8.2$ with no growth in $n$, and $C_{MT\Sigma}/C_{MT}\le13$ [numerical, `code_B/mts_extremizers.py`].
+  - The uniform drift of Lemma 4.8 is the large-deviation input that the heuristic of §5 needs.
+  - No counterexample to (LT) under (b_p) was found numerically, here (§6) or in the hostile audit's independent searches.
   - The Cantor-tree analogue of the Lai–Treil counterexample, with the symbol $|\Delta_Iw|^2$ forced by the weight, sits at the same (B1)-critical rate as C10. There (B3) and (MT) grow linearly in the depth, so it is excluded by Theorem 3.
 - **Against / caution.**
-  - (MT$^\uparrow_\theta$) may be strictly stronger than what (LT) requires. Lemma 4.2 is lossy when $\Lambda$ decays along the chain of coronas, so a proof of M2 might have to avoid (MT$^\uparrow_\theta$).
-  - The large-deviation step needs a uniform lower bound on the drift of $\log Y$ per corona step under $w\,dx$. Jensen gives positivity, but I have not checked a uniform bound when the up-jumps of $Y$ are huge.
+  - (MT$\Sigma$) counts every corona with its full local maximum, whatever the size of the jumps inside it. For smooth $w$, $C_{LT}$ can be smaller than $C_{MT\Sigma}$ by the number of dyadic levels per corona. So (MT$\Sigma$) may be strictly stronger than M2.
+  - The constant $(32r')^{r'}$ of Prop. 4.7 is far from sharp: on the extremizers $C_{LT}\le10^{-2}(32r')^{r'}C_{MT\Sigma}$.
   - Lai–Treil's example (Lebesgue vs. a Cantor measure with a free symbol) shows that dual testing can fail with all direct conditions intact. Here the symbol $|\Delta_Iw|^2$ is tied to the weight, and I could not reproduce such a failure.
 
 Dual remark for $p<2$: everything above applies to the swapped pair $(v,w)$ at exponent $p'$ (NOTE §2 self-duality).
@@ -399,5 +417,6 @@ Dual remark for $p<2$: everything above applies to the swapped pair $(v,w)$ at e
 - [Bu] D. L. Burkholder, square function inequality for martingales with constant $\max(s,s')-1$ (used in Lemma 2.1 for the dyadic martingale of $f$ under $u\,dx$ on an interval).
 - Doob's maximal inequality for dyadic martingales under a locally finite measure: $\|M^\sigma g\|_{L^t(\sigma)}\le t'\|g\|_{L^t(\sigma)}$, $1<t<\infty$ (Lemmas 1.2, 4.2).
 - E. Sawyer's testing theorem for maximal operators: Lemma 1.2 is a self-contained dyadic version with constant $t'$.
-- Constructor A's Theorem C / Corollary C.1 (this folder; unaudited), used only in Corollary 3.1 and the last sentence of Corollary 4.5.
+- Constructor A's Theorem C / Corollary C.1 (this folder; rated VALID by the hostile audit, `AUDIT.md`), used only in Corollary 3.1, the last sentence of Corollary 4.5, and the remark on $\mathfrak N$ in Remark 4.6.
+- The hostile audit (`audit_hostile.md` §4.1) independently states and proves Theorem 1, as a routine duality-plus-Sawyer argument. I claim no novelty for Theorem 1.
 - Stein's $L\log L$ lemma for the dyadic maximal function: $\int_J w\log^+(w/\langle w\rangle_J)\lesssim\int_JM_J w$; used only in the remark after Corollary 4.5.

@@ -1,0 +1,506 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Schwartz-convergent Fourier interpolation for all supercritical pairs},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\fs}{\mathfrak{s}}
+\newcommand{\fr}{\mathfrak{r}}
+\newcommand{\Cl}{\mathfrak{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\jp}[1]{\langle #1\rangle}
+\newcommand{\DN}{\textup{(DN)}}
+\newcommand{\Om}{\textup{($\Omega$)}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sign}{sign}
+
+\begin{document}
+
+\title[Schwartz-convergent Fourier interpolation]{Schwartz-convergent Fourier interpolation for all supercritical pairs}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 42A38; Secondary 42C15, 46A11, 46A63, 46B70}
+\keywords{Fourier uniqueness pairs, Fourier interpolation, Schwartz space, frames, splitting of short exact sequences, property (DN), $K$-functional}
+
+\begin{abstract}
+Let $1<p,q<\infty$ with $\frac1p+\frac1q=1$. Kulikov, Nazarov and Sodin proved that every supercritical pair $(\Lambda,M)$ of discrete subsets of $\R$ is a Fourier uniqueness pair. They also showed that, for every $s$ with $s\min(p,q)\ge1$, there is an interpolation formula $f=\sum_{\lambda\in\Lambda}f(\lambda)a_\lambda+\sum_{\mu\in M}\hat f(\mu)b_\mu$ converging in a weighted Sobolev space $\cH_{s,p,q}$. The functions $a_\lambda,b_\mu$ depend on $s$, and the authors asked whether there is a similar formula convergent in the topology of the Schwartz space $\cS$. We show that the answer is yes for every supercritical pair: there are $a_\lambda,b_\mu\in\cS$, independent of $s$, such that the formula holds for every $f\in\cS$ with absolute convergence in $\cS$. For separated pairs this is equivalent to the statement that the range of the sampling map $f\mapsto((f(\lambda))_\lambda,(\hat f(\mu))_\mu)$ is complemented in the space of rapidly decreasing sequences, which was conjectured by Cassese and Ramos. The proof is not constructive. We verify the property (DN) for the quotient of the sequence space by the range, and then apply the splitting theorem of Vogt and Wagner. The analytic input is a two-level estimate for $K$-functionals. It combines a lower frame bound whose weights run over a class of convex functions, with constants uniform over the class, with a cutoff lemma in phase space. The lower frame bound is a variant of an argument of Kulikov, Nazarov and Sodin.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:question}
+Throughout the paper $1<p,q<\infty$ are conjugate exponents, $\frac1p+\frac1q=1$, and the Fourier transform is normalized by $\hat f(\xi)=\int_\R f(x)e^{-2\pi i x\xi}\,dx$. Let $\Lambda=(\lambda_j)_{j\in\Z}$ and $M=(\mu_j)_{j\in\Z}$ be increasing sequences of real numbers with $\lambda_j\to\pm\infty$ and $\mu_j\to\pm\infty$ as $j\to\pm\infty$. Following Kulikov, Nazarov and Sodin \cite[Definition~1.2]{KNS}, the pair $(\Lambda,M)$ is called \emph{supercritical} (with parameters $p$ and $q$) if
+\begin{equation}\label{eq:supercritical}
+\limsup_{|j|\to\infty}|\lambda_j|^{p-1}(\lambda_{j+1}-\lambda_j)<\frac12
+\qquad\text{and}\qquad
+\limsup_{|j|\to\infty}|\mu_j|^{q-1}(\mu_{j+1}-\mu_j)<\frac12 .
+\end{equation}
+For instance, if $a>0$, $\Lambda=\{\sign(j)(\frac p2a|j|)^{1/p}\}_{j\in\Z}$ and $M=\{\sign(j)(\frac q2a|j|)^{1/q}\}_{j\in\Z}$, then both limits in \eqref{eq:supercritical} exist and equal $\frac a2$, so the pair is supercritical for $a<1$; the case $p=q=2$, $a=1$ is the pair $\Lambda=M=\{\pm\sqrt n:n\ge0\}$ of Radchenko and Viazovska \cite[\S1.2]{KNS}.
+
+Kulikov, Nazarov and Sodin proved that every supercritical pair is a uniqueness pair for the Schwartz space $\cS$ \cite[Theorem~1.3(i)]{KNS}: if $f\in\cS$, $f|_\Lambda=0$ and $\hat f|_M=0$, then $f=0$. They proved this in a larger Hilbert space $\cH$, and they obtained a quantitative form of uniqueness \cite[Theorem~1.8]{KNS}, recalled in Theorem~\ref{thm:KNS} below, in a scale of weighted Sobolev spaces $\cH_{s,p,q}$. From it they deduced \cite[Corollary~2.2]{KNS} that for every $s$ with $s\min(p,q)\ge1$ there are functions $a_\lambda,b_\mu\in\cH_{s,p,q}$ such that
+\begin{equation}\label{eq:formula}
+f=\sum_{\lambda\in\Lambda}f(\lambda)\,a_\lambda+\sum_{\mu\in M}\hat f(\mu)\,b_\mu
+\end{equation}
+for every $f\in\cH_{s,p,q}$, with convergence in $\cH_{s,p,q}$. Right after this corollary they write \cite[\S2.2, p.~90]{KNS} (p.~8 of the arXiv version):
+\begin{quote}
+``On the other hand, it is important to note that the functions $a_\lambda, b_\mu$ depend on $s$ and that we do not know whether there exists a similar interpolation formula convergent in the topology of the Schwartz space $\mathcal S$.''
+\end{quote}
+We show that such a formula exists for every supercritical pair.
+
+\subsection{Main results}\label{sec:results}
+For $s>0$ let $H_s=\cH_{s,p,q}$ be the Hilbert space of all $f\in L^2(\R)$ with
+\begin{equation}\label{eq:Hs-norm}
+\|f\|_{H_s}^2=\int_\R(1+|x|^{2ps})|f(x)|^2\,dx+\int_\R(1+|\xi|^{2qs})|\hat f(\xi)|^2\,d\xi<\infty
+\end{equation}
+(see Remark~\ref{rem:typo} for the way this norm is printed in \cite{KNS}), and put
+\[
+s_0=\frac1{\min(p,q)} .
+\]
+A family $(x_\gamma)_{\gamma\in\Gamma}$ of complex numbers indexed by a countable set $\Gamma$ of real numbers, or by a disjoint union of such sets, is \emph{rapidly decreasing} if $\sup_\gamma(1+|\gamma|)^k|x_\gamma|<\infty$ for every $k\in\N$. These families form a Fréchet space $\fr(\Gamma)$ with the seminorms $x\mapsto\sup_\gamma(1+|\gamma|)^k|x_\gamma|$, $k\in\N$.
+
+\begin{theorem}\label{thm:main}
+Let $(\Lambda,M)$ be a supercritical pair with parameters $p$ and $q$. There are functions $a_\lambda\in\cS$, $\lambda\in\Lambda$, and $b_\mu\in\cS$, $\mu\in M$, with the following properties.
+\begin{enumerate}
+\item[(i)] For every $f\in\cS$ the interpolation formula \eqref{eq:formula} holds, and the series converges absolutely in $\cS$: $\sum_\lambda|f(\lambda)|\,\rho(a_\lambda)+\sum_\mu|\hat f(\mu)|\,\rho(b_\mu)<\infty$ for every continuous seminorm $\rho$ on $\cS$.
+\item[(ii)] For every $s\ge s_0$ there are $s'\ge s$ and $C<\infty$ such that, with $N=\frac12\bigl((2s'-1)\max(p,q)+1\bigr)$,
+\[
+\|a_\lambda\|_{H_s}\le C(1+|\lambda|)^N\quad(\lambda\in\Lambda),\qquad \|b_\mu\|_{H_s}\le C(1+|\mu|)^N\quad(\mu\in M).
+\]
+\item[(iii)] For every rapidly decreasing pair $(x,y)\in\fr(\Lambda\sqcup M)$, $x=(x_\lambda)_{\lambda\in\Lambda}$, $y=(y_\mu)_{\mu\in M}$, the series $R(x,y)=\sum_\lambda x_\lambda a_\lambda+\sum_\mu y_\mu b_\mu$ converges absolutely in $\cS$, and $R\colon\fr(\Lambda\sqcup M)\to\cS$ is a continuous linear map.
+\item[(iv)] For every $s\ge s_0$ there is $s'\ge s$ such that, for every $f\in H_{s'}$, the formula \eqref{eq:formula} holds with unconditional convergence in $H_s$.
+\end{enumerate}
+\end{theorem}
+
+The functions $a_\lambda,b_\mu$ do not depend on $s$; this answers the question of \cite{KNS} quoted above. By (i) and (iii), the operator $R$ is a continuous left inverse of the sampling map $f\mapsto((f(\lambda))_\lambda,(\hat f(\mu))_\mu)$ from $\cS$ to $\fr(\Lambda\sqcup M)$.
+
+A supercritical pair is \emph{separated} if $\Lambda$ is $p$-separated and $M$ is $q$-separated in the sense of \cite[Definition~1.6]{KNS} (Definition~\ref{def:separated} below). Every supercritical pair contains a separated supercritical pair \cite[Claim~1.7]{KNS}, and Theorem~\ref{thm:main} is deduced from the following statement about separated pairs.
+
+\begin{theorem}\label{thm:complemented}
+Let $(\Lambda,M)$ be a separated supercritical pair and $\Gamma=\Lambda\sqcup M$. Then the range
+\[
+X=\bigl\{\bigl((f(\lambda))_{\lambda\in\Lambda},(\hat f(\mu))_{\mu\in M}\bigr):f\in\cS\bigr\}
+\]
+of the sampling map is a complemented subspace of $\fr(\Gamma)$.
+\end{theorem}
+
+Conversely, if $a_\lambda,b_\mu$ satisfy (i) and (iii) of Theorem~\ref{thm:main} and $T$ denotes the sampling map, then $TR$ is a continuous projection of $\fr(\Gamma)$ onto $X$. Hence, for separated pairs, Theorem~\ref{thm:complemented} is equivalent to the existence of $a_\lambda,b_\mu\in\cS$ with (i) and (iii); this equivalence is due to Cassese and Ramos \cite[Corollary~4.2]{CR}, and the direction we need is proved in Proposition~\ref{prop:formula} below. For a separated supercritical pair, $\fr(\Gamma)$ is the space $\fs\oplus\fs$ of \cite{CR} (Remark~\ref{rem:ss}), and the functionals $f\mapsto f(\lambda)$, $f\mapsto\hat f(\mu)$ form an $\fs$-frame for $\cS$ in the sense of \cite[Definition~2.3]{CR} by \cite[Proposition~4.1]{CR}. Theorem~\ref{thm:complemented} says that this frame is \emph{strong}, that is, that the range $X$ is complemented. This was conjectured by Cassese and Ramos \cite[Conjecture~4.5]{CR}:
+\begin{quote}
+``Every $\mathfrak s-$frame for $\mathcal S$ induced by a pair of sequences as in Theorem 2 of [KNS] is a strong frame.''
+\end{quote}
+Theorem~2 of the arXiv version of \cite{KNS} is Theorem~1.8 of the published version, which concerns separated supercritical pairs.
+
+The proof of Theorem~\ref{thm:complemented}, and hence of Theorem~\ref{thm:main}, is not constructive. The projection onto $X$ is provided by a splitting theorem for short exact sequences of Fréchet spaces (Theorem~\ref{thm:splitting}), and we obtain neither a formula for the functions $a_\lambda,b_\mu$ nor an explicit value of the number $s'$ in (ii) and (iv).
+
+\subsection{Context}\label{sec:context}
+Radchenko and Viazovska \cite{RV} discovered, by means of modular forms, an interpolation formula with nodes $\Lambda=M=\{\sqrt n:n\ge0\}$ for even Schwartz functions; for arbitrary $f\in\cS$ their formula also involves the values $f'(0)$ and $\hat f'(0)$ (see \cite[\S1.1]{KNS}). In the language of \eqref{eq:supercritical} this pair is critical. Ramos and Sousa \cite{RS1} developed an analytic approach to discrete Fourier uniqueness pairs, and in \cite{RS2} they constructed interpolation formulas for perturbations of the nodes of Radchenko and Viazovska. Kulikov, Nazarov and Sodin \cite{KNS} proved that supercritical pairs are uniqueness pairs and subcritical pairs are not, and proved the quantitative uniqueness theorem and the interpolation formulas in $\cH_{s,p,q}$ mentioned above.
+
+Cassese and Ramos \cite{CR} introduced frames for Fréchet spaces into this subject. They showed that the existence of an $\cS$-convergent interpolation formula is equivalent to the complementedness of the range of the sampling map \cite[Corollary~4.2]{CR}. They proved Schwartz-convergent interpolation formulas for small perturbations $\sqrt{n+\eps_n}$, $|\eps_n|<c(1+n)^{-5/4-\delta}$, of the nodes of Radchenko and Viazovska \cite[Theorem~1.2]{CR}, and, giving a first partial answer to the question of \cite{KNS}, for pairs of even sequences with $\limsup_{n\to\infty}|x_{n+1}|^D|x_{n+1}-x_n|\le c$, where $D>\frac72$ and $c$ is sufficiently small \cite[Theorem~1.3]{CR}; such pairs form a subset of the supercritical range. They also observed that the analogous complementedness statement fails for the Fourier coefficients of smooth functions supported in $[0,2\pi]$ \cite[\S6.2]{CR}: there the range is isomorphic to $\fs$ and satisfies both properties \DN{} and \Om{}, but it is not complemented. This example is a counterexample to a corollary in \cite{PST} claiming, roughly, that the property \DN{} of the range suffices. In Section~\ref{sec:CR} we explain which ingredients of our proof fail in that example. About Conjecture~4.5 Cassese and Ramos wrote that it ``seems to be out of reach with our current methods'' \cite[\S6.2]{CR}.
+
+Berghaus, Bondarenko, Radchenko, Seip and Sun \cite{BBRSS} obtained precise estimates for the basis functions of Radchenko and Viazovska, and showed that these functions do not form a Riesz basis of the Hilbert space used by Kulikov, Nazarov and Sodin. Lysen \cite{Ly} found critical and strongly asymmetric Fourier uniqueness pairs, some of which yield frames and hence interpolation formulas. For a survey of Fourier uniqueness pairs and interpolation formulas see \cite{Ra}.
+
+As far as we can tell, Theorems~\ref{thm:main} and~\ref{thm:complemented} are new: we have not found an answer to the question of \cite{KNS}, or a proof of Conjecture~4.5 of \cite{CR}, in the literature.
+
+\subsection{Outline of the proof}\label{sec:outline}
+By \cite[Claim~1.7]{KNS} it suffices to treat separated pairs. Let $T$ be the sampling map and $E=\fr(\Gamma)$. The quantitative uniqueness theorem of \cite{KNS} implies that $T$ is an isomorphism of $\cS$ onto a closed subspace $X$ of $E$, that $E$ is a nuclear Fréchet space whose topology is given by Hilbert norms, and that $X\cong\cS$ has the property \Om{} of Vogt and Wagner. By the splitting theorem (Theorem~\ref{thm:splitting}), $X$ is complemented as soon as the quotient $E/X$ has the property \DN{}. Conversely, \DN{} of $E/X$ is necessary for complementedness (Remark~\ref{rem:necessity}). This reduction is carried out in Section~\ref{sec:reduction}; here the regularity statement in \cite[Theorem~1.8]{KNS} is essential, since it implies that the natural quotient seminorms on $E/X$ are norms.
+
+We deduce \DN{} of $E/X$ from a \emph{two-level $K$-closedness} of the sampling map: for $k_0=s_0$ and every $m>k_0$,
+\[
+K(\tau,u;H_{k_0},H_m)\le C\,K(\tau,Tu;\ell_{k_0},\ell_m)\qquad(u\in H_{k_0},\ \tau>0),
+\]
+where $K$ is the $K$-functional of real interpolation and $\ell_s$ are the weighted $\ell^2$ spaces in which $T$ maps $H_s$ (Proposition~\ref{prop:Kclosed-DN}). The $K$-closedness (Theorem~\ref{thm:Kclosed}) has two analytic ingredients.
+\begin{itemize}
+\item \emph{A lower frame bound with weights in a convex class} (Theorem~\ref{thm:lemmaA}). For every weight $\Phi$ from a class $\Cl_\theta$ of convex functions, the integrals $\int|f|^2\Phi(|x|^{2(p-1)})$ and $\int|\hat f|^2\Phi(|\xi|^2)$ (suitably truncated) are bounded by the corresponding weighted sums of $|f(\lambda)|^2$ and $|\hat f(\mu)|^2$, with constants that do not depend on $\Phi$. This is a variant of the argument of \cite[\S6.1]{KNS}.
+\item \emph{A cutoff lemma in phase space} (Theorem~\ref{thm:lemmaB}): the $K$-functional of the couple $(H_{k_0},H_m)$ is bounded by the weighted $L^2$ norm of $u$ and $\hat u$ with the weights $\min(\jp{x}^{2pk_0},\tau^2\jp{x}^{2pm})$ and $\min(\jp{\xi}^{2qk_0},\tau^2\jp{\xi}^{2qm})$.
+\end{itemize}
+The weights $\min(t^{\theta_0},\tau^2t^{\theta_1})$ are comparable to functions in the convex class, uniformly in $\tau$ (Lemma~\ref{lem:convexmodel}), and the sequence $K$-functional is comparable to a weighted $\ell^2$ norm with the analogous weights (Lemma~\ref{lem:Kseq}). Combining these facts with the lower frame bound of \cite{KNS} at the single level $k_0$ gives the $K$-closedness.
+
+\subsection{Notation}\label{sec:notation}
+We write $\jp{x}=(1+x^2)^{1/2}$ and $\N=\{1,2,\dots\}$. For a disjoint union $\Gamma=\Lambda\sqcup M$ and $\gamma\in\Gamma$, $|\gamma|$ is the absolute value of the corresponding real number; formally, $\Gamma=(\Lambda\times\{1\})\cup(M\times\{2\})$. Constants $C,c$ may depend on the pair $(\Lambda,M)$, on $p$ and on the levels $s$ under consideration, but never on the functions, sequences or the parameter $\tau$ to which the estimates are applied. We use Peetre's inequality
+\begin{equation}\label{eq:Peetre}
+\jp{x}^{2r}\le 2^r\jp{x-y}^{2r}\jp{y}^{2r}\qquad(x,y\in\R,\ r\ge0),
+\end{equation}
+which follows from $1+x^2\le1+2(x-y)^2+2y^2\le2(1+(x-y)^2)(1+y^2)$, and the elementary inequalities
+\begin{equation}\label{eq:bracket}
+1+|x|^{2r}\le2\jp{x}^{2r}\le 2^{r+1}(1+|x|^{2r})\qquad(x\in\R,\ r\ge0).
+\end{equation}
+
+\section{Preliminaries on Fréchet spaces}\label{sec:frechet}
+
+\subsection{Fréchet--Hilbert spaces and nuclearity}
+All vector spaces are complex. The topology of a Fréchet space $F$ is given by an increasing sequence of seminorms $\|\cdot\|_1\le\|\cdot\|_2\le\cdots$, a \emph{fundamental system}; we also use fundamental systems indexed by an increasing sequence of real numbers. A seminorm is \emph{Hilbertian} if it has the form $\|x\|=\langle x,x\rangle^{1/2}$ for a positive semidefinite Hermitian form $\langle\cdot,\cdot\rangle$, and $F$ is a \emph{Fréchet--Hilbert space} if it has a fundamental system of Hilbertian seminorms. For a seminorm $\|\cdot\|_k$ of a fundamental system let $F_k$ be the completion of $F/\ker\|\cdot\|_k$; it is a Hilbert space if $\|\cdot\|_k$ is Hilbertian. The space $F$ is \emph{nuclear} if for every $k$ there is $m\ge k$ such that the canonical map $F_m\to F_k$ is nuclear; this does not depend on the fundamental system, and closed subspaces and Hausdorff quotients of nuclear Fréchet spaces are nuclear \cite[Chapter~28]{MV}. If all $F_k$ are Hilbert spaces, it suffices that for every $k$ there be $m\ge k$ with $F_m\to F_k$ a Hilbert--Schmidt operator, because the composition of two Hilbert--Schmidt operators is nuclear (trace class).
+
+For $y$ in the dual space $F'$ and a seminorm $\|\cdot\|_k$ let
+\[
+\|y\|_k^*=\sup\{|y(x)|:\|x\|_k\le1\}\in[0,\infty].
+\]
+Then $\|y\|_k^*<\infty$ if and only if $y$ is continuous with respect to $\|\cdot\|_k$, the dual norms decrease as $k$ increases, and $\|y\|_k^*=0$ only for $y=0$: if $y$ vanishes on $\{\|x\|_k\le1\}$, it vanishes on every $x$, because either $x/\|x\|_k$ or every multiple of $x$ lies in this set. If $|\cdot|\le C\|\cdot\|$ for two seminorms, then $\{\|x\|\le1\}\subset\{|x|\le C\}$, and hence
+\begin{equation}\label{eq:dualdomination}
+\|y\|^*\le C|y|^*\qquad(y\in F').
+\end{equation}
+
+\subsection{The properties \DN{} and \Om}
+The following properties were introduced by Vogt \cite{V77} and by Vogt and Wagner \cite{VW}; see \cite[Chapter~29]{MV}.
+
+\begin{definition}\label{def:DNOmega}
+Let $F$ be a Fréchet space with an increasing fundamental system of seminorms $(\|\cdot\|_k)_{k\in\N}$.
+\begin{enumerate}
+\item[\DN] $F$ has the property \DN{} if there is $k_0$ such that for every $k$ there are $m$ and $C$ with
+\[
+\|x\|_k^2\le C\|x\|_{k_0}\|x\|_m\qquad(x\in F).
+\]
+\item[\Om] $F$ has the property \Om{} if for every $k$ there is $l$ such that for every $m$ there are $\vartheta\in(0,1)$ and $C$ with
+\[
+\|y\|_l^*\le C\,(\|y\|_k^*)^{1-\vartheta}(\|y\|_m^*)^{\vartheta}\qquad(y\in F').
+\]
+\end{enumerate}
+\end{definition}
+
+In \Om{} the right-hand side may be $+\infty$; for $y\ne0$ all dual norms are positive, so no product $0\cdot\infty$ occurs. If $F$ has \DN, then $\|\cdot\|_{k_0}$ is a norm: if $\|x\|_{k_0}=0$, then $\|x\|_k=0$ for all $k$, so $x=0$.
+
+\begin{lemma}\label{lem:invariance}
+If $F$ has \DN{} \textup{(}resp.\ \Om\textup{)} with respect to one increasing fundamental system of seminorms, then it has \DN{} \textup{(}resp.\ \Om\textup{)} with respect to every increasing fundamental system of seminorms. Both properties are inherited by every Fréchet space isomorphic to $F$, and \DN{} is inherited by closed subspaces.
+\end{lemma}
+
+\begin{proof}
+Let $(\|\cdot\|_k)$ and $(|\cdot|_j)$ be increasing fundamental systems. Each seminorm of one system is dominated by a constant multiple of a seminorm of the other.
+
+\DN: suppose $(\|\cdot\|_k)$ has \DN{} with $k_0$. Choose $j_0$ and $C_0$ with $\|\cdot\|_{k_0}\le C_0|\cdot|_{j_0}$. Given $j$, choose $k$ with $|\cdot|_j\le C_1\|\cdot\|_k$, then $m$ with $\|x\|_k^2\le C\|x\|_{k_0}\|x\|_m$, then $j'$ with $\|\cdot\|_m\le C_2|\cdot|_{j'}$. Then $|x|_j^2\le C_1^2C\,C_0C_2\,|x|_{j_0}|x|_{j'}$.
+
+\Om: suppose $(\|\cdot\|_k)$ has \Om. Given $j$, choose $k$ with $|\cdot|_j\le C_1\|\cdot\|_k$, so that $\|y\|_k^*\le C_1|y|_j^*$ by \eqref{eq:dualdomination}; let $l$ correspond to $k$ in \Om, and choose $j'$ with $\|\cdot\|_l\le C_2|\cdot|_{j'}$, so that $|y|_{j'}^*\le C_2\|y\|_l^*$. Given $j''$, choose $m$ with $|\cdot|_{j''}\le C_3\|\cdot\|_m$, so that $\|y\|_m^*\le C_3|y|_{j''}^*$. With $\vartheta,C$ from \Om{} for $(k,l,m)$,
+\[
+|y|_{j'}^*\le C_2\|y\|_l^*\le C_2C(\|y\|_k^*)^{1-\vartheta}(\|y\|_m^*)^\vartheta\le C_2CC_1C_3\,(|y|_j^*)^{1-\vartheta}(|y|_{j''}^*)^\vartheta .
+\]
+If $A\colon G\to F$ is an isomorphism of Fréchet spaces, then $(\|A\cdot\|_k)$ is a fundamental system on $G$, and $\|y\circ A^{-1}\|^*$ computed with respect to $\|A\cdot\|_k$ equals $\|y\|_k^*$; so both properties pass from $F$ to $G$. Finally, the restrictions of the seminorms of $F$ to a closed subspace form a fundamental system there, and the inequality in \DN{} restricts.
+\end{proof}
+
+Let $\fs$ be the space of sequences $x=(x_n)_{n\in\N}$ with $\|x\|_k^2=\sum_n n^{2k}|x_n|^2<\infty$ for all $k\in\N$, with these norms; equivalently, $x$ is rapidly decreasing.
+
+\begin{lemma}\label{lem:s-omega}
+The space $\fs$ has the properties \DN{} and \Om.
+\end{lemma}
+
+\begin{proof}
+\DN{} follows from the Cauchy--Schwarz inequality: $\|x\|_k^2=\sum_n|x_n|\cdot n^{2k}|x_n|\le\|x\|_0\|x\|_{2k}$, where $\|x\|_0^2=\sum_n|x_n|^2$ (which is also a continuous norm, so we may add it to the fundamental system).
+
+For \Om{} we first describe the dual norms. Let $y\in\fs'$ and $y_n=y(e_n)$, where $e_n$ are the unit vectors. Every $x\in\fs$ is the limit in $\fs$ of its truncations, so $y(x)=\sum_nx_ny_n$. By the Cauchy--Schwarz inequality, and by testing with truncations of the sequence $(n^{-2k}\overline{y_n})_n$, we get
+\[
+\|y\|_k^*=\Bigl(\sum_n n^{-2k}|y_n|^2\Bigr)^{1/2}\in[0,\infty].
+\]
+Given $k$, let $l=k+1$. For $m\le l$ we have $\|y\|_l^*\le\min(\|y\|_k^*,\|y\|_m^*)$, and \Om{} holds with any $\vartheta$ and $C=1$. For $m>l$ let $\vartheta=\frac{l-k}{m-k}\in(0,1)$, so that $n^{-2l}=(n^{-2k})^{1-\vartheta}(n^{-2m})^{\vartheta}$. By Hölder's inequality with exponents $\frac1{1-\vartheta}$ and $\frac1\vartheta$,
+\[
+\sum_nn^{-2l}|y_n|^2=\sum_n\bigl(n^{-2k}|y_n|^2\bigr)^{1-\vartheta}\bigl(n^{-2m}|y_n|^2\bigr)^{\vartheta}\le\Bigl(\sum_nn^{-2k}|y_n|^2\Bigr)^{1-\vartheta}\Bigl(\sum_nn^{-2m}|y_n|^2\Bigr)^{\vartheta},
+\]
+that is, $\|y\|_l^*\le(\|y\|_k^*)^{1-\vartheta}(\|y\|_m^*)^{\vartheta}$.
+\end{proof}
+
+\begin{lemma}[{\cite[Theorem~V.13]{ReSi}}]\label{lem:S-s}
+The map $f\mapsto(\langle f,h_{n-1}\rangle)_{n\in\N}$, where $(h_n)_{n\ge0}$ are the Hermite functions, is an isomorphism of the Fréchet space $\cS=\cS(\R)$ onto $\fs$. In particular, $\cS$ has the property \Om.
+\end{lemma}
+
+The second statement follows from the first by Lemmas~\ref{lem:invariance} and~\ref{lem:s-omega}.
+
+\subsection{The splitting theorem}
+A sequence $0\to F\xrightarrow{\ j\ }G\xrightarrow{\ \pi\ }E\to0$ of Fréchet spaces and continuous linear maps is \emph{exact} if $j$ is injective, $\pi$ is surjective and $j(F)=\ker\pi$. It \emph{splits} if $\pi$ has a continuous linear right inverse $\rho\colon E\to G$. In that case $P=\mathrm{id}_G-\rho\pi$ is a continuous linear projection of $G$ onto $j(F)$: indeed $\pi P=0$, so $P(G)\subset j(F)$, and $Px=x$ for $x\in j(F)=\ker\pi$.
+
+\begin{theorem}[Splitting theorem]\label{thm:splitting}
+Let $E$, $F$ and $G$ be Fréchet--Hilbert spaces, and let $0\to F\to G\to E\to0$ be an exact sequence of continuous linear maps. If $E$ has the property \DN{} and $F$ has the property \Om, then the sequence splits.
+\end{theorem}
+
+This is \cite[Theorem~30.1]{MV}, where it is proved for Fréchet--Hilbert spaces. The theorem goes back to Vogt and Wagner \cite{VW} (see also \cite{V77}), who proved it under the assumption that one of the spaces is nuclear; in our application all three spaces are nuclear. We use it in the following form: \emph{if $G$ is a Fréchet--Hilbert space and $F\subset G$ is a closed subspace such that $F$ has \Om, and $G/F$ is a Fréchet--Hilbert space with \DN, then $F$ is complemented in $G$}; apply Theorem~\ref{thm:splitting} to $0\to F\to G\to G/F\to0$. The direction of the hypotheses matters: the example of Cassese and Ramos recalled in Section~\ref{sec:CR} is an exact sequence $0\to F\to\fs\to G/F\to0$ with $F\cong\fs$, which has both \DN{} and \Om, that does not split; there $G/F$ is isomorphic to $\C^\N$, which has no continuous norm and therefore does not have \DN.
+
+\subsection{\texorpdfstring{$K$}{K}-functionals}
+Let $A_1\subset A_0$ be normed spaces with $\|a\|_{A_0}\le c\|a\|_{A_1}$ for $a\in A_1$. For $a\in A_0$ and $\tau>0$ the $K$-functional is
+\[
+K(\tau,a;A_0,A_1)=\inf\bigl\{\|a_0\|_{A_0}+\tau\|a_1\|_{A_1}:a=a_0+a_1,\ a_0\in A_0,\ a_1\in A_1\bigr\}
+\]
+(see \cite[Chapter~3]{BL}). Clearly $K(\tau,a;A_0,A_1)\le\|a\|_{A_0}$, and if $J$ is a linear map with $\|Ja\|_{B_j}=\|a\|_{A_j}$ on $A_j$ for $j=0,1$ and $J(A_j)=B_j$, then $K(\tau,Ja;B_0,B_1)=K(\tau,a;A_0,A_1)$.
+
+\begin{lemma}\label{lem:Kseq}
+Let $\Gamma$ be a countable set, $\omega_0,\omega_1\colon\Gamma\to(0,\infty)$ with $\omega_0\le\omega_1$, and let $\ell^2(\omega_j)$ be the weighted spaces with norms $\|y\|_{\ell^2(\omega_j)}^2=\sum_\gamma\omega_j(\gamma)|y_\gamma|^2$. Then for all $y\in\ell^2(\omega_0)$ and $\tau>0$,
+\[
+\frac12\sum_{\gamma}\min(\omega_0(\gamma),\tau^2\omega_1(\gamma))|y_\gamma|^2\le K(\tau,y;\ell^2(\omega_0),\ell^2(\omega_1))^2\le 2\sum_{\gamma}\min(\omega_0(\gamma),\tau^2\omega_1(\gamma))|y_\gamma|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\tilde\omega=\min(\omega_0,\tau^2\omega_1)$. If $y=y^0+y^1$ with $y^j\in\ell^2(\omega_j)$, then $\tilde\omega|y_\gamma|^2\le2\tilde\omega|y^0_\gamma|^2+2\tilde\omega|y^1_\gamma|^2\le2\omega_0|y^0_\gamma|^2+2\tau^2\omega_1|y^1_\gamma|^2$; summing over $\gamma$ gives $\sum\tilde\omega|y_\gamma|^2\le2(\|y^0\|_{\ell^2(\omega_0)}+\tau\|y^1\|_{\ell^2(\omega_1)})^2$, and the first inequality follows by taking the infimum. For the second, let $y^1_\gamma=y_\gamma$ if $\tau^2\omega_1(\gamma)<\omega_0(\gamma)$ and $y^1_\gamma=0$ otherwise, and $y^0=y-y^1$. Then $\|y^0\|^2_{\ell^2(\omega_0)}+\tau^2\|y^1\|^2_{\ell^2(\omega_1)}=\sum\tilde\omega|y_\gamma|^2$, and $(a+b)^2\le2(a^2+b^2)$.
+\end{proof}
+
+\section{Function spaces, sampling, and the results of Kulikov, Nazarov and Sodin}\label{sec:KNS}
+
+\subsection{The spaces}
+Let $\cH$ be the Hilbert space of $f\in L^2(\R)$ with
+\[
+\|f\|_\cH^2=\int_\R(1+x^2)|f(x)|^2\,dx+\int_\R(1+\xi^2)|\hat f(\xi)|^2\,d\xi<\infty .
+\]
+This is the space $\cH$ of \cite{KNS}, defined there as the set of $f$ with $f,\hat f\in H_1$ and $\|f\|^2_{\cH}=\|f\|^2_{H_1}+\|\hat f\|^2_{H_1}$, where $\|g\|^2_{H_t}=\int(1+|\xi|^{2t})|\hat g(\xi)|^2\,d\xi$; by Plancherel's theorem $\|\hat f\|^2_{H_1}=\int(1+x^2)|f(x)|^2\,dx$. The spaces $H_s$ were defined in \eqref{eq:Hs-norm}.
+
+\begin{remark}\label{rem:typo}
+In \cite[Definition~1.5]{KNS} the space $\cH_{s,p,q}$ is defined as the set of $f$ with $f\in H_{qs}$ and $\hat f\in H_{ps}$, but its norm is printed as $\|f\|^2_{H_{ps}}+\|\hat f\|^2_{H_{qs}}$, which for $p\ne q$ is not compatible with the definition of the set. The norm compatible with the set is $\|f\|^2_{H_{qs}}+\|\hat f\|^2_{H_{ps}}$, which is \eqref{eq:Hs-norm}. It is also the norm used in the proofs: the final display of \cite[\S6.1]{KNS} bounds $\int|f|^2\max(K,|x|)^{2ps}+\int|\hat f|^2\max(K,|\xi|)^{2qs}$ from below by $c\|f\|^2_{\cH_{s,p,q}}$, and \cite[\S6.3]{KNS} uses the weights $(1+|x|)^{2sp}$ and $|\xi|^{2qs}$. It is also the norm that matches the weights in Theorem~\ref{thm:KNS} below. For $p=q=2$ the two expressions coincide. The arXiv version of \cite{KNS} has the same misprint.
+\end{remark}
+
+\begin{lemma}\label{lem:basic}
+\textup{(a)} $\cH$ and $H_s$, $s>0$, are Hilbert spaces.
+
+\textup{(b)} For $s_0\le s\le s'$ we have $H_{s'}\subset H_s\subset\cH$, $\|f\|_{H_s}\le\sqrt2\|f\|_{H_{s'}}$ and $\|f\|_{\cH}\le\sqrt2\|f\|_{H_s}$.
+
+\textup{(c)} Every $f\in\cH$ has a continuous representative, $\hat f$ is continuous, and $|f(x)|,|\hat f(\xi)|\le\sqrt\pi\|f\|_\cH$ for all $x,\xi\in\R$. In particular $|f(x)|,|\hat f(\xi)|\le\sqrt{2\pi}\|f\|_{H_s}$ for $f\in H_s$, $s\ge s_0$.
+\end{lemma}
+
+\begin{proof}
+(a) The map $f\mapsto(f,\hat f)$ is an isometry of $H_s$ onto a subspace of $L^2((1+|x|^{2ps})dx)\times L^2((1+|\xi|^{2qs})d\xi)$. The subspace is closed: if $f_n\to g$ and $\hat f_n\to h$ in the weighted spaces, then also in $L^2$, and $h=\hat g$ by Plancherel's theorem. The same argument applies to $\cH$.
+
+(b) If $|x|\le1$, then $1+|x|^{2r}\le2\le2(1+|x|^{2r'})$ for all $r,r'\ge0$; if $|x|\ge1$ and $r\le r'$, then $|x|^{2r}\le|x|^{2r'}$. Hence $1+|x|^{2ps}\le2(1+|x|^{2ps'})$, and similarly on the Fourier side. Since $ps\ge1$ and $qs\ge1$ for $s\ge s_0$, the same argument gives $1+x^2\le2(1+|x|^{2ps})$ and $1+\xi^2\le2(1+|\xi|^{2qs})$.
+
+(c) By the Cauchy--Schwarz inequality, $\int|\hat f|\le(\int(1+\xi^2)^{-1}d\xi)^{1/2}(\int(1+\xi^2)|\hat f|^2)^{1/2}\le\sqrt\pi\|f\|_\cH$, so $\hat f\in L^1$, and $f$ agrees almost everywhere with the continuous function $x\mapsto\int\hat f(\xi)e^{2\pi ix\xi}d\xi$, which is bounded by $\sqrt\pi\|f\|_\cH$. In the same way $f\in L^1$, $\int|f|\le\sqrt\pi\|f\|_\cH$, and $\hat f$ is continuous and bounded by $\sqrt\pi\|f\|_\cH$. The last statement follows from (b).
+\end{proof}
+
+From now on elements of $\cH$ are identified with their continuous representatives.
+
+\begin{lemma}\label{lem:density}
+For every $s>0$, $C_c^\infty(\R)$ is dense in $H_s$.
+\end{lemma}
+
+\begin{proof}
+Fix $\chi\in C_c^\infty(\R)$ with $0\le\chi\le1$ and $\chi=1$ on $[-1,1]$. Let $f\in H_s$ and $g_n(x)=\chi(x/n)f(x)$. On the space side, $\int(1+|x|^{2ps})|f-g_n|^2\to0$ by dominated convergence. On the Fourier side, $\hat g_n=\phi_n*\hat f$ with $\phi_n(\xi)=n\hat\chi(n\xi)$. Let $L^2_w$ be the space $L^2(\jp{\xi}^{2qs}d\xi)$, whose norm is equivalent to the Fourier part of the $H_s$ norm by \eqref{eq:bracket}. By \eqref{eq:Peetre}, $\jp{\xi}^{qs}|(\phi_n*h)(\xi)|\le2^{qs/2}\bigl((\jp{\cdot}^{qs}|\phi_n|)*(\jp{\cdot}^{qs}|h|)\bigr)(\xi)$, so by Young's inequality the operators $h\mapsto\phi_n*h$ are bounded on $L^2_w$ with norm at most $2^{qs/2}\int\jp{\zeta/n}^{qs}|\hat\chi(\zeta)|\,d\zeta\le2^{qs/2}\int\jp{\zeta}^{qs}|\hat\chi(\zeta)|\,d\zeta$ for all $n\ge1$. For continuous $h$ supported in $[-r,r]$, we have $(\phi_n*h)(\xi)-h(\xi)=\int(h(\xi-\zeta/n)-h(\xi))\hat\chi(\zeta)\,d\zeta\to0$ for every $\xi$ (recall $\int\hat\chi=\chi(0)=1$), the left-hand side is bounded by $2\|h\|_\infty\|\hat\chi\|_1$, and for $|\xi|\ge2r$ it equals $\int_{|\xi-\zeta/n|\le r}h(\xi-\zeta/n)\hat\chi(\zeta)\,d\zeta$, which is bounded by $\|h\|_\infty\int_{|\zeta|\ge|\xi|/2}|\hat\chi|\le C_{h}\jp{\xi}^{-qs-1}$. By dominated convergence $\phi_n*h\to h$ in $L^2_w$. Such functions $h$ are dense in $L^2_w$ and the operators are uniformly bounded, hence $\phi_n*\hat f\to\hat f$ in $L^2_w$, and $g_n\to f$ in $H_s$.
+
+So we may assume that $f$ vanishes outside a compact set $Q$. Let $\rho\in C_c^\infty(\R)$ be non-negative, supported in $[-1,1]$, with $\int\rho=1$, and $\rho_\eps(x)=\eps^{-1}\rho(x/\eps)$. Then $f*\rho_\eps\in C_c^\infty(\R)$ vanishes outside the $1$-neighbourhood $Q_1$ of $Q$ for $\eps\le1$, and $f*\rho_\eps\to f$ in $L^2$; since the weight $1+|x|^{2ps}$ is bounded on $Q_1$, the space part of $\|f*\rho_\eps-f\|_{H_s}$ tends to $0$. On the Fourier side $\widehat{f*\rho_\eps}=\hat\rho(\eps\,\cdot)\hat f$ with $|\hat\rho|\le1$ and $\hat\rho(\eps\xi)\to1$, so $\int(1+|\xi|^{2qs})|1-\hat\rho(\eps\xi)|^2|\hat f(\xi)|^2\,d\xi\to0$ by dominated convergence.
+\end{proof}
+
+\begin{lemma}\label{lem:intersection}
+$\bigcap_{s\ge s_0}H_s=\cS$, and the norms $\|\cdot\|_{H_s}$, $s\ge s_0$, define the topology of $\cS$.
+\end{lemma}
+
+\begin{proof}
+Let $D=\frac{d}{dx}$. If $f\in\cS$, then $\hat f\in\cS$, and $\|f\|_{H_s}$ is bounded by a constant times $\sup_x(1+|x|)^{ps+1}|f(x)|+\sup_\xi(1+|\xi|)^{qs+1}|\hat f(\xi)|$; since the Fourier transform is continuous on $\cS$, each $\|\cdot\|_{H_s}$ is a continuous norm on $\cS$.
+
+Conversely, let $a,b\ge0$ be integers and let $f\in C_c^\infty(\R)$. Integrating by parts $b$ times and using the Leibniz rule,
+\[
+\|x^aD^bf\|_2^2=(-1)^b\int D^b\bigl(x^{2a}D^bf\bigr)\,\bar f\,dx=(-1)^b\sum_{i=0}^{\min(b,2a)}\binom bi\frac{(2a)!}{(2a-i)!}\int x^{2a-i}D^{2b-i}f\,\bar f\,dx .
+\]
+By the Cauchy--Schwarz inequality, $|\int x^{c}D^{d}f\,\bar f|\le\|D^df\|_2\|x^cf\|_2$, and $\|D^df\|_2=(2\pi)^d\|\xi^d\hat f\|_2\le(2\pi)^d\|f\|_{H_s}$ if $d\le qs$, while $\|x^cf\|_2\le\|f\|_{H_s}$ if $c\le ps$. Hence, if $s\ge2\max(a,b)/\min(p,q)$, then
+\begin{equation}\label{eq:xaDb}
+\|x^aD^bf\|_2\le C_{a,b}\|f\|_{H_s}.
+\end{equation}
+For $f\in H_s$ choose $f_n\in C_c^\infty(\R)$ with $f_n\to f$ in $H_s$ (Lemma~\ref{lem:density}). By \eqref{eq:xaDb}, $(x^aD^bf_n)$ is a Cauchy sequence in $L^2$; since $f_n\to f$ in $L^2$, its limit is the distribution $x^aD^bf$, so \eqref{eq:xaDb} holds for $f$. If $f\in\bigcap_sH_s$, then all distributional derivatives $D^bf$ lie in $L^2$, so $f$ is smooth. Moreover $\sup|g|\le\|g\|_2+\|g'\|_2$ for $g$ with $g,g'\in L^2$, since $|g(x)|^2=\int_{-\infty}^x(|g|^2)'\le2\|g\|_2\|g'\|_2$; applied to $g=x^aD^bf$, with $g'=ax^{a-1}D^bf+x^aD^{b+1}f$, this bounds $\sup|x^aD^bf|$ by a constant times $\|f\|_{H_s}$ for $s$ large enough. Hence $f\in\cS$, and every seminorm $\sup|x^aD^bf|$ of $\cS$ is dominated by some $\|\cdot\|_{H_s}$.
+\end{proof}
+
+\subsection{Results of Kulikov, Nazarov and Sodin}
+We use the numbering of the published version of \cite{KNS}; Definition~1.6, Claim~1.7, Theorem~1.8 and Corollaries~2.1 and~2.2 there are Definition~4, Claim~1, Theorem~2 and Corollaries~1 and~2 of the arXiv version.
+
+\begin{definition}[{\cite[Definition~1.6]{KNS}}]\label{def:separated}
+An increasing sequence $\Lambda=(\lambda_j)_{j\in\Z}$ with $\lambda_j\to\pm\infty$ as $j\to\pm\infty$ is \emph{$p$-separated} if there is $c>0$ such that
+\[
+\lambda_{j+1}-\lambda_j\ge\frac{c}{(1+\min(|\lambda_j|,|\lambda_{j+1}|))^{p-1}}\qquad(j\in\Z).
+\]
+A supercritical pair $(\Lambda,M)$ is \emph{separated} if $\Lambda$ is $p$-separated and $M$ is $q$-separated.
+\end{definition}
+
+\begin{lemma}[{\cite[Claim~1.7]{KNS}}]\label{lem:subpair}
+For any supercritical pair $(\Lambda,M)$ there is a supercritical pair $(\Lambda',M')$ with $\Lambda'\subset\Lambda$ and $M'\subset M$ such that $\Lambda'$ is $p$-separated and $M'$ is $q$-separated.
+\end{lemma}
+
+\begin{theorem}[{\cite[Theorem~1.8]{KNS}}]\label{thm:KNS}
+Let $(\Lambda,M)$ be a separated supercritical pair with parameters $p,q>1$, $\frac1p+\frac1q=1$, and let $s>0$ be such that $s\min(p,q)\ge1$. Then there exist numbers $c,C>0$ such that, for every $f\in\cH$,
+\[
+c\|f\|^2_{H_s}\le\sum_{\lambda\in\Lambda}(1+|\lambda|)^{(2s-1)p+1}|f(\lambda)|^2+\sum_{\mu\in M}(1+|\mu|)^{(2s-1)q+1}|\hat f(\mu)|^2\le C\|f\|^2_{H_s}.
+\]
+\end{theorem}
+
+Here both sides may be infinite, and the norm is \eqref{eq:Hs-norm} (Remark~\ref{rem:typo}). Right after the theorem, the authors of \cite{KNS} add: ``By the left-hand inequality, if the expression in the brackets is finite for a function $f\in\cH$, then $f$ belongs to the space $\cH_{s,p,q}$.'' We refer to this statement as the \emph{regularity clause} of Theorem~\ref{thm:KNS}; in \cite[\S6.2]{KNS} the lower bound is first proved for $f\in\cH_{s,p,q}$ and then extended to all $f\in\cH$ for which the sums are finite, using \cite[\S6.1]{KNS}. Combined with Lemma~\ref{lem:intersection} it gives \cite[Corollary~2.1]{KNS}: a function $f\in\cH$ belongs to $\cS$ if and only if $f(\lambda_j)$ and $\hat f(\mu_j)$ are $O(|\lambda_j|^{-r})$ and $O(|\mu_j|^{-r})$ for every $r<\infty$. We shall use the regularity clause in the following form.
+
+\begin{corollary}\label{cor:regularity}
+Let $(\Lambda,M)$ be a separated supercritical pair, $s_0\le s\le s'$ and $f\in H_s$. If the middle expression in Theorem~\ref{thm:KNS} with $s'$ in place of $s$ is finite, then $f\in H_{s'}$.
+\end{corollary}
+
+We also need the following stable form of the Poincaré--Wirtinger inequality.
+
+\begin{lemma}[{\cite[Lemma~3.1]{KNS}}]\label{lem:wirtinger}
+For any $\eps>0$, all $\alpha<\beta$ and all functions $g\in H_1(\R)$,
+\[
+\int_\alpha^\beta|g|^2\le(1+\eps)\Bigl(\frac{\beta-\alpha}\pi\Bigr)^2\int_\alpha^\beta|g'|^2+(1+\eps^{-1})(\beta-\alpha)\bigl(|g(\alpha)|^2+|g(\beta)|^2\bigr).
+\]
+\end{lemma}
+
+\subsection{Sequence spaces}\label{sec:sequences}
+Let $(\Lambda,M)$ be a pair of discrete sets and $\Gamma=\Lambda\sqcup M$. For $s\ge s_0$ define the weight $w_s$ on $\Gamma$ by
+\begin{equation}\label{eq:weights}
+w_s(\lambda)=(1+|\lambda|)^{(2s-1)p+1}\quad(\lambda\in\Lambda),\qquad w_s(\mu)=(1+|\mu|)^{(2s-1)q+1}\quad(\mu\in M),
+\end{equation}
+and let $\ell_s=\ell^2(\Gamma,w_s)$ be the Hilbert space of sequences $y=(y_\gamma)_{\gamma\in\Gamma}$ with $\|y\|^2_{\ell_s}=\sum_\gamma w_s(\gamma)|y_\gamma|^2<\infty$. The exponents in \eqref{eq:weights} are affine in $s$, positive for $s\ge s_0$ (because $s_0\ge\frac12$), and increase with $s$; hence $w_s\le w_{s'}$ for $s\le s'$, and
+\begin{equation}\label{eq:weights-geometric}
+w_k=(w_{k_0}w_m)^{1/2}\quad\text{if }k=\tfrac12(k_0+m),\qquad \frac{w_s}{w_{s+1}}(\lambda)=(1+|\lambda|)^{-2p},\quad\frac{w_s}{w_{s+1}}(\mu)=(1+|\mu|)^{-2q}.
+\end{equation}
+Let $E=\bigcap_{s\ge s_0}\ell_s$ with the norms $\|\cdot\|_{\ell_s}$, $s\in s_0+\N_0$, where $\N_0=\{0,1,2,\dots\}$. The sampling map is
+\[
+Tf=\bigl((f(\lambda))_{\lambda\in\Lambda},(\hat f(\mu))_{\mu\in M}\bigr)\qquad(f\in\cH).
+\]
+In this notation Theorem~\ref{thm:KNS} says that $c_s\|f\|^2_{H_s}\le\|Tf\|^2_{\ell_s}\le C_s\|f\|^2_{H_s}$ for $f\in\cH$ and $s\ge s_0$; we fix such constants $c_s,C_s$.
+
+\begin{lemma}\label{lem:E}
+Let $(\Lambda,M)$ be a separated supercritical pair. Then:
+\begin{enumerate}
+\item[(a)] $\#\{\lambda\in\Lambda:|\lambda|\le r\}\le C(1+r)^p$ and $\#\{\mu\in M:|\mu|\le r\}\le C(1+r)^q$ for $r\ge0$, and
+\[
+\sigma_\Gamma:=\sum_{\lambda\in\Lambda}(1+|\lambda|)^{-2p}+\sum_{\mu\in M}(1+|\mu|)^{-2q}<\infty .
+\]
+\item[(b)] $E$ is a nuclear Fréchet--Hilbert space, and $E=\fr(\Gamma)$ with equivalent systems of seminorms.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $\lambda_j<\lambda_{j+1}$ both lie in $[-r,r]$, then $\lambda_{j+1}-\lambda_j\ge c(1+r)^{1-p}$, so $[-r,r]$ contains at most $1+2rc^{-1}(1+r)^{p-1}\le C(1+r)^p$ points of $\Lambda$. With $n(r)=\#\{\lambda:|\lambda|\le r\}$ and $\alpha>p$, summation by parts gives $\sum_\lambda(1+|\lambda|)^{-\alpha}=\int_0^\infty\alpha(1+r)^{-\alpha-1}n(r)\,dr<\infty$. The same holds for $M$ with $q$.
+
+(b) The norms $\|\cdot\|_{\ell_s}$ are Hilbertian and increase with $s$. Since $\ell_s$ is complete and the finitely supported sequences belong to $E$ and are dense in every $\ell_s$, $E$ is a Fréchet space and the local Hilbert spaces are $E_s=\ell_s$. The vectors $w_{s+1}(\gamma)^{-1/2}e_\gamma$, $\gamma\in\Gamma$, form an orthonormal basis of $\ell_{s+1}$, and $\sum_\gamma\|w_{s+1}(\gamma)^{-1/2}e_\gamma\|^2_{\ell_s}=\sum_\gamma w_s(\gamma)/w_{s+1}(\gamma)=\sigma_\Gamma$ by \eqref{eq:weights-geometric}. Thus the inclusions $\ell_{s+1}\to\ell_s$ are Hilbert--Schmidt, the inclusions $\ell_{s+2}\to\ell_s$ are nuclear, and $E$ is nuclear. Finally, $(1+|\gamma|)^{2k}|y_\gamma|^2\le\|y\|^2_{\ell_s}$ as soon as both exponents in \eqref{eq:weights} are at least $2k$; conversely, $\|y\|^2_{\ell_s}\le\sigma_\Gamma\sup_\gamma(1+|\gamma|)^{2k}|y_\gamma|^2$ as soon as $2k\ge(2s-1)\max(p,q)+1+2\max(p,q)$, by (a).
+\end{proof}
+
+\begin{remark}\label{rem:ss}
+Let $(\Lambda,M)$ be a separated supercritical pair. Then $|\lambda_j|\asymp|j|^{1/p}$ and $|\mu_j|\asymp|j|^{1/q}$ for $|j|\ge j_1$, so $E=\fr(\Gamma)$ is the space $\fs\oplus\fs$ of sequences indexed by the integers used in \cite[\S4]{CR}. Indeed, by \eqref{eq:supercritical} there is $j_0$ such that $0<\lambda_{j+1}-\lambda_j\le\frac12\lambda_j^{1-p}$ for $j\ge j_0$, where we may assume $\lambda_{j_0}>0$; then $\lambda_{j+1}/\lambda_j\le\frac32$ and $\lambda_{j+1}^p-\lambda_j^p\le p\lambda_{j+1}^{p-1}(\lambda_{j+1}-\lambda_j)\le\frac p2(\frac32)^{p-1}$, so $\lambda_j^p\le Cj$ for large $j$. By Definition~\ref{def:separated}, $(1+\lambda_{j+1})^p-(1+\lambda_j)^p\ge p(1+\lambda_j)^{p-1}(\lambda_{j+1}-\lambda_j)\ge pc$ for $j\ge j_0$, so $(1+\lambda_j)^p\ge pc\,j-C'$. The negative indices and $M$ are treated in the same way. Consequently, rapid decrease in $|\gamma|$ and rapid decrease in the index $j$ are the same condition.
+\end{remark}
+
+\subsection{Symmetry}
+The roles of the space and frequency sides can be exchanged.
+
+\begin{lemma}\label{lem:symmetry}
+Let $(\Lambda,M)$ be a separated supercritical pair with parameters $(p,q)$. Then $(\Lambda^\sharp,M^\sharp)=(M,-\Lambda)$ is a separated supercritical pair with parameters $(q,p)$. The map $f\mapsto\hat f$ is an isometry of $\cH_{s,p,q}$ onto $\cH_{s,q,p}$ for every $s$, and the sampling map $T^\sharp$ of $(\Lambda^\sharp,M^\sharp)$ satisfies $T^\sharp\hat f=J(Tf)$, where $J$ sends a sequence $((x_\lambda)_{\lambda\in\Lambda},(y_\mu)_{\mu\in M})$ to $((y_\mu)_{\mu\in M},(x_{-\nu})_{\nu\in-\Lambda})$. The map $J$ is an isometry of $\ell_s$ onto the space $\ell_s^\sharp$ defined by \eqref{eq:weights} for $(\Lambda^\sharp,M^\sharp)$ with parameters $(q,p)$.
+\end{lemma}
+
+\begin{proof}
+The conditions on $M$ in \eqref{eq:supercritical} and Definition~\ref{def:separated} are the conditions required of $\Lambda^\sharp$ with the parameter $q$. Write $-\Lambda=(\nu_j)_{j\in\Z}$ with $\nu_j=-\lambda_{-j}$. Then $\nu_{j+1}-\nu_j=\lambda_{-j}-\lambda_{-j-1}$ and $|\nu_j|=|\lambda_{-j}|$. The gaps of $\Lambda$ tend to $0$ by \eqref{eq:supercritical}, so $|\lambda_{i+1}|/|\lambda_i|\to1$ as $|i|\to\infty$; hence $\limsup_{|j|\to\infty}|\nu_j|^{p-1}(\nu_{j+1}-\nu_j)=\limsup_{|i|\to\infty}|\lambda_{i+1}|^{p-1}(\lambda_{i+1}-\lambda_i)=\limsup_{|i|\to\infty}|\lambda_i|^{p-1}(\lambda_{i+1}-\lambda_i)<\frac12$. The separation condition is invariant under $\lambda\mapsto-\lambda$. Next, $\hat{\hat f}(x)=f(-x)$, so
+\[
+\|\hat f\|^2_{\cH_{s,q,p}}=\int(1+|x|^{2qs})|\hat f(x)|^2\,dx+\int(1+|\xi|^{2ps})|f(-\xi)|^2\,d\xi=\|f\|^2_{\cH_{s,p,q}},
+\]
+and $f\mapsto\hat f$ is onto because the Fourier transform is invertible on $L^2$. Finally $T^\sharp\hat f=((\hat f(\mu))_{\mu\in M},(f(-\nu))_{\nu\in-\Lambda})=J(Tf)$, and the weight of $\mu\in\Lambda^\sharp=M$ for the parameter $q$, and of $\nu=-\lambda\in M^\sharp$ for the parameter $p$, are $w_s(\mu)$ and $w_s(\lambda)$.
+\end{proof}
+
+\section{Reduction to the property \DN}\label{sec:reduction}
+
+In this section $(\Lambda,M)$ is a separated supercritical pair, $\Gamma=\Lambda\sqcup M$, and $E$, $\ell_s$, $T$ are as in Section~\ref{sec:sequences}. Let
+\[
+X=T(\cS),\qquad X_s=T(H_s)\quad(s\ge s_0).
+\]
+
+\begin{lemma}\label{lem:T}
+\textup{(a)} $T$ is an isomorphism of $\cS$ onto the closed subspace $X$ of $E$.
+
+\textup{(b)} For $s\ge s_0$, $X_s$ is a closed subspace of $\ell_s$, and it is the closure of $X$ in $\ell_s$.
+
+\textup{(c)} For $s_0\le s\le s'$ we have $X_s\cap\ell_{s'}=X_{s'}$. Moreover $X_s\cap E=X$.
+\end{lemma}
+
+\begin{proof}
+(a) For $f\in\cS$ and $s\ge s_0$ we have $f\in H_s$, and $c_s\|f\|^2_{H_s}\le\|Tf\|^2_{\ell_s}\le C_s\|f\|^2_{H_s}$. Since the norms $\|\cdot\|_{H_s}$ define the topology of $\cS$ (Lemma~\ref{lem:intersection}) and the norms $\|\cdot\|_{\ell_s}$ define that of $E$, the map $T\colon\cS\to E$ is well defined, continuous and injective, and its inverse $X\to\cS$ is continuous. Being isomorphic to the complete space $\cS$, $X$ is closed in $E$.
+
+(b) If $Tf_n\to y$ in $\ell_s$ with $f_n\in H_s$, then $(f_n)$ is a Cauchy sequence in $H_s$ by the lower bound; its limit $f$ satisfies $Tf_n\to Tf$ in $\ell_s$ by the upper bound, so $y=Tf\in X_s$. Since $\cS$ is dense in $H_s$ (Lemma~\ref{lem:density}) and $T\colon H_s\to\ell_s$ is bounded, $X$ is dense in $X_s$.
+
+(c) Clearly $X_{s'}\subset X_s$, and $X_{s'}\subset\ell_{s'}$ by the upper bound at the level $s'$. Conversely, if $y=Tf$ with $f\in H_s$ and $y\in\ell_{s'}$, then $f\in H_{s'}$ by Corollary~\ref{cor:regularity}. If $y=Tf\in E$ with $f\in H_s$, then $f\in H_{s'}$ for all $s'\ge s$, hence $f\in\cS$ by Lemma~\ref{lem:intersection}, and $y\in X$.
+\end{proof}
+
+\begin{proposition}\label{prop:formula}
+Suppose that $X$ is complemented in $E$, and let $P\colon E\to E$ be a continuous linear projection onto $X$. Let $R=T^{-1}P\colon E\to\cS$, and let $a_\lambda=Re_\lambda$, $b_\mu=Re_\mu$, where $e_\gamma$, $\gamma\in\Gamma$, are the unit vectors. Then $a_\lambda,b_\mu\in\cS$ have the properties \textup{(i)}--\textup{(iv)} of Theorem~\ref{thm:main}.
+\end{proposition}
+
+\begin{proof}
+$R$ is continuous by Lemma~\ref{lem:T}(a). For $x\in E$ and $s\ge s_0$, the Cauchy--Schwarz inequality and \eqref{eq:weights-geometric} give
+\[
+\sum_\gamma|x_\gamma|\,\|e_\gamma\|_{\ell_s}=\sum_\gamma|x_\gamma|w_s(\gamma)^{1/2}\le\|x\|_{\ell_{s+1}}\sigma_\Gamma^{1/2},
+\]
+so $x=\sum_\gamma x_\gamma e_\gamma$ converges absolutely in $E$. Let $\rho$ be a continuous seminorm on $\cS$; there are $s$ and $C$ with $\rho(Rz)\le C\|z\|_{\ell_s}$ for $z\in E$. Hence $\sum_\gamma|x_\gamma|\rho(Re_\gamma)<\infty$, and $Rx=\sum_\gamma x_\gamma Re_\gamma$ with absolute convergence in $\cS$. This is (iii), because $E=\fr(\Gamma)$ (Lemma~\ref{lem:E}(b)). If $f\in\cS$, then $Tf\in X$, $PTf=Tf$ and $f=RTf=\sum_\lambda f(\lambda)a_\lambda+\sum_\mu\hat f(\mu)b_\mu$, which is (i).
+
+(ii) By continuity of $R$, for $s\ge s_0$ there are $s'\ge s$ and $C$ with $\|Rz\|_{H_s}\le C\|z\|_{\ell_{s'}}$ for $z\in E$. Hence $\|a_\lambda\|_{H_s}\le Cw_{s'}(\lambda)^{1/2}=C(1+|\lambda|)^{((2s'-1)p+1)/2}$ and $\|b_\mu\|_{H_s}\le C(1+|\mu|)^{((2s'-1)q+1)/2}$; both exponents are at most $N$.
+
+(iv) With $s,s',C$ as in (ii), let $f\in H_{s'}$, so that $y=Tf\in\ell_{s'}$. For finite sets $F\subset\Gamma$ we have $\|\sum_{\gamma\in F}y_\gamma Re_\gamma\|_{H_s}\le C\bigl(\sum_{\gamma\in F}w_{s'}(\gamma)|y_\gamma|^2\bigr)^{1/2}$, so the series $\sum_\gamma y_\gamma Re_\gamma$ converges unconditionally in $H_s$, and its sum $\bar R y$ satisfies $\|\bar Ry\|_{H_s}\le C\|y\|_{\ell_{s'}}$. The map $f\mapsto\bar RTf$ is continuous from $H_{s'}$ to $H_s$ and equals the identity on the dense subspace $\cS$ (by (i)); since $H_{s'}\subset H_s$ continuously, $\bar RTf=f$ for all $f\in H_{s'}$.
+\end{proof}
+
+For $s\ge s_0$ let $Q\colon E\to E/X$ be the quotient map and
+\[
+q_s(Qx)=\inf_{z\in X}\|x-z\|_{\ell_s}\qquad(x\in E).
+\]
+
+\begin{lemma}\label{lem:quotient}
+\textup{(a)} $q_s(Qx)=\dist_{\ell_s}(x,X_s)=\|\Pi_sx\|_{\ell_s}$, where $\Pi_s$ is the orthogonal projection of $\ell_s$ onto $X_s^\perp$.
+
+\textup{(b)} Each $q_s$ is a Hilbertian norm on $E/X$, $q_s\le q_{s'}$ for $s\le s'$, and $(q_s)_{s\in s_0+\N_0}$ is a fundamental system of $E/X$. In particular $E/X$ is a nuclear Fréchet--Hilbert space.
+
+\textup{(c)} $X$ is a nuclear Fréchet--Hilbert space with the property \Om.
+\end{lemma}
+
+\begin{proof}
+(a) holds because $X$ is dense in the closed subspace $X_s$ of $\ell_s$ (Lemma~\ref{lem:T}(b)).
+
+(b) The seminorm $\|\Pi_s\cdot\|_{\ell_s}$ comes from the semi-inner product $\langle\Pi_sx,\Pi_sy\rangle_{\ell_s}$, which vanishes when $x$ or $y$ lies in $X$; so $q_s$ is Hilbertian. If $q_s(Qx)=0$, then $x\in X_s\cap E=X$ by (a) and Lemma~\ref{lem:T}(c), so $Qx=0$. Monotonicity follows from that of $\|\cdot\|_{\ell_s}$. The quotient seminorms of a fundamental system of $E$ form a fundamental system of $E/X$, which is a Fréchet space because $X$ is closed (Lemma~\ref{lem:T}(a)), and it is nuclear as a quotient of the nuclear space $E$ (Lemma~\ref{lem:E}(b)).
+
+(c) The restrictions of $\|\cdot\|_{\ell_s}$ to $X$ are Hilbertian and form a fundamental system of $X$, and $X$ is nuclear as a closed subspace of $E$. By Lemma~\ref{lem:T}(a) and Lemma~\ref{lem:S-s}, $X\cong\cS\cong\fs$, so $X$ has \Om{} by Lemmas~\ref{lem:invariance} and~\ref{lem:s-omega}.
+\end{proof}
+
+\begin{definition}\label{def:Kclosed}
+Let $s_0\le k_0<m$. The sampling map is \emph{$(k_0,m)$-$K$-closed} if there is $C<\infty$ such that
+\[
+K(\tau,u;H_{k_0},H_m)\le C\,K(\tau,Tu;\ell_{k_0},\ell_m)\qquad\text{for all }u\in H_{k_0}\text{ and }\tau>0.
+\]
+\end{definition}
+
+The $K$-functionals refer to the norms of $H_{k_0}\supset H_m$ and $\ell_{k_0}\supset\ell_m$; note that $Tu\in\ell_{k_0}$ for $u\in H_{k_0}$. The reverse inequality $K(\tau,Tu;\ell_{k_0},\ell_m)\le\max(C_{k_0},C_m)^{1/2}K(\tau,u;H_{k_0},H_m)$ always holds, by the upper bound in Theorem~\ref{thm:KNS}.
+
+\begin{proposition}\label{prop:Kclosed-DN}
+Let $k_0\ge s_0$ and suppose that the sampling map is $(k_0,m)$-$K$-closed for every $m>k_0$. Then $E/X$ has the property \DN, with dominating norm $q_{k_0}$.
+\end{proposition}
+
+\begin{proof}
+Let $k>k_0$, $m=2k-k_0$, and let $C\ge1$ be the constant of $(k_0,m)$-$K$-closedness. Let $x\in E$ with $Qx\ne0$, and put $\alpha=q_{k_0}(Qx)$ and $\beta=q_m(Qx)$; both are positive by Lemma~\ref{lem:quotient}(b). By Lemma~\ref{lem:quotient}(a) and since $X_{k_0}$ and $X_m$ are closed subspaces of Hilbert spaces, there are $f_0\in H_{k_0}$ and $f_1\in H_m$ with
+\[
+\|x-Tf_0\|_{\ell_{k_0}}=\alpha,\qquad\|x-Tf_1\|_{\ell_m}=\beta .
+\]
+Let $u=f_0-f_1\in H_{k_0}$ and $\tau=\alpha/\beta$. Since $Tu=(x-Tf_1)-(x-Tf_0)$ with $x-Tf_1\in\ell_m$ and $x-Tf_0\in\ell_{k_0}$,
+\[
+K(\tau,Tu;\ell_{k_0},\ell_m)\le\|x-Tf_0\|_{\ell_{k_0}}+\tau\|x-Tf_1\|_{\ell_m}=2\alpha .
+\]
+By $K$-closedness there is a decomposition $u=g_0+g_1$ with $g_0\in H_{k_0}$, $g_1\in H_m$ and $\|g_0\|_{H_{k_0}}+\tau\|g_1\|_{H_m}\le4C\alpha$. Let $h=f_0-g_0=f_1+g_1$; the second expression shows $h\in H_m$. Using the upper bound in Theorem~\ref{thm:KNS},
+\begin{align*}
+\|x-Th\|_{\ell_{k_0}}&\le\|x-Tf_0\|_{\ell_{k_0}}+C_{k_0}^{1/2}\|g_0\|_{H_{k_0}}\le(1+4CC_{k_0}^{1/2})\,\alpha,\\
+\|x-Th\|_{\ell_m}&\le\|x-Tf_1\|_{\ell_m}+C_m^{1/2}\|g_1\|_{H_m}\le\beta+C_m^{1/2}\,\frac{4C\alpha}{\tau}=(1+4CC_m^{1/2})\,\beta .
+\end{align*}
+Since $Th\in X_m\subset X_k$ and $w_k=(w_{k_0}w_m)^{1/2}$ by \eqref{eq:weights-geometric}, the Cauchy--Schwarz inequality gives
+\[
+q_k(Qx)^2\le\|x-Th\|^2_{\ell_k}=\sum_\gamma\bigl(w_{k_0}^{1/2}|(x-Th)_\gamma|\bigr)\bigl(w_m^{1/2}|(x-Th)_\gamma|\bigr)\le\|x-Th\|_{\ell_{k_0}}\|x-Th\|_{\ell_m},
+\]
+and therefore
+\[
+q_k(Qx)^2\le(1+4CC_{k_0}^{1/2})(1+4CC_m^{1/2})\,q_{k_0}(Qx)\,q_m(Qx).
+\]
+This also holds if $Qx=0$. For $k\le k_0$ we have $q_k^2\le q_{k_0}^2\le q_{k_0}q_m$ for every $m\ge k_0$. With $k_0=s_0$ and $k\in s_0+\N_0$ we have $m=2k-k_0\in s_0+\N_0$, so this is \DN{} for the fundamental system of Lemma~\ref{lem:quotient}(b); by Lemma~\ref{lem:invariance} the same holds for every fundamental system. For general $k_0\ge s_0$ the same argument applies to the fundamental system $(q_s)_{s\in k_0+\N_0}$.
+\end{proof}
+
+\begin{corollary}\label{cor:reduction}
+If the sampling map is $(s_0,m)$-$K$-closed for every $m>s_0$, then $X$ is complemented in $E$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:E}(b) and Lemma~\ref{lem:quotient}, $E$, $X$ and $E/X$ are Fréchet--Hilbert spaces, $X$ has \Om, and $E/X$ has \DN{} by Proposition~\ref{prop:Kclosed-DN}. Theorem~\ref{thm:splitting}, in the form stated after it, shows that $X$ is complemented.
+\end{proof}
+
+\begin{remark}\label{rem:necessity}
+The property \DN{} of $E/X$ is also necessary for the complementedness of $X$. If $P$ is a continuous projection of $E$ onto $X$, then $Q$ restricts to a continuous bijection of the closed subspace $\ker P$ onto $E/X$, which is an isomorphism by the open mapping theorem. The space $E$ has \DN, since $\|y\|^2_{\ell_k}\le\|y\|_{\ell_{k_0}}\|y\|_{\ell_{2k-k_0}}$ by \eqref{eq:weights-geometric} and the Cauchy--Schwarz inequality, so $\ker P$ and $E/X$ have \DN{} by Lemma~\ref{lem:invariance}. Thus the reduction loses nothing.
+\end{remark}
+
+\end{document}

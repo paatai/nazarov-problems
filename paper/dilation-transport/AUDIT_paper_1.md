@@ -85,8 +85,30 @@ any κ ∈ [−∞,1] (at a strict interior local minimum p^{κ/(1−κ)} fails 
 quasi-concave). Numerical check (`code_audit1/items_1_3_5.py`): min(p′G + p²) ≈ 0.772, min(p² − p′F) ≈ 0.655 on a grid;
 (log p)″(3π/10) = 25/9. Conclusion: correct.
 
+### Item 6 (Remark 7.1): own computation
+Closed forms: ε_{1/2} = (1 − 2/e)·min{1/2, 3/(16e)} = (3/(16e))(1 − 2/e) = 0.0182266640; m = ε/(8·¼) = ε/2 = 0.009113332;
+τ = ε/(2(½+ε)) = 0.01758561. Independent script `code_audit1/item6_independent.py` (y₀ by `findroot`, B′ summed to z = 60 with the
+rigorous tail bound 0 ≤ omitted ≤ e^{−60}, exact check of (7.2) at the right end of every empty interval):
+δ = ½, explicit parameters: y₀ = 0.47868516, μ(C)^δ = 0.9954329, μ(A) = 0.99434364, gap = 1.0892626·10⁻³, proof bound
+m e^{−τ}(δ+ε) − (1−(1−m)^δ) = 7.3349646·10⁻⁵. δ = ½, m = 0.3, τ = 0.002: μ(C)^δ = 0.83666003, μ(A) = 0.82024551 (gap 0.0164).
+δ = 0.2 and 0.8 also agree with `code/p7_check_output.txt` (gaps 3.7267·10⁻⁴, 2.2099·10⁻³).
+Rerun of `code/p7_check.py` with `taskset -c 0`: 29.0 s, output byte-identical to the committed `code/p7_check_output.txt`.
+
 ### Item 7 (§7.3(a)): own derivation (notation checked against the proof of Theorem 1.3, see §3)
 If B ⊃ (x₀ − y₀, x₀) (a "greedy prefix" of length y₀ just left of x₀ = log m) and x ∈ C = [x₀,0), then the closed segment
 Δ = [x₀ − y₀, x] ⊂ K contains x, and |A ∩ Δ| = x − x₀ (since A ∩ Δ = [x₀, x] up to the null set {x₀ − y₀}), |Δ| = x − x₀ + y₀.
 x ∈ A_δ would require x − x₀ ≥ (1−δ)(x − x₀ + y₀) ⟺ x − x₀ ≥ (1−δ)y₀/δ. So every x ∈ C with x − x₀ < (1−δ)y₀/δ (there are
 such x, e.g. x = x₀, since x₀ < 0) is not in A_δ, and C ⊄ A_δ.
+(Checked afterwards against Step 4 of the proof of Theorem 1.3: B′ ⊃ (0, y₀], so B = x₀ − B′ ⊃ [x₀ − y₀, x₀), as assumed.)
+
+## 2. Comparison with the paper and verdicts on items 1–7
+
+| Item | Paper's text | Comparison | Verdict |
+|---|---|---|---|
+| 1 | Remark 4.2(b), lines 313–314 | Same three ranges of η and the same bounds (the paper bounds the middle range by 1/20 < ½·19/20). Agrees with §1. | **VALID** |
+| 2 | Remark 5.2(b), line 379 | Same statement, no proof given; my derivation (§1, item 2) supplies it, with Ť_L the map of Lemma 2.3 for the reflection of μ_L, exactly as the paper defines it. | **VALID** |
+| 3 | Remark 5.2(c), line 381 | Same argument (homogeneity + concavity + 1-homogeneity ⇒ superadditivity of M_κ(·,·;δ)); also μ_L((α,a)) = μ_R((b,β)) = s, checked. The concavity of M_κ on [0,∞)² for κ ≤ 1 is stated without proof; it is standard and also follows from Lemma 2.1(a) by the perspective argument in §1. | **VALID** |
+| 4 | Sentence after the proof of Theorem 1.2, line 396 | Same. The proof of Theorem 1.2 uses μ(A_δ) > 0 only to get Ã ≠ ∅ (line 387). | **VALID** |
+| 5 | Remark 6.2, lines 402–412 | (i) The paper's list of uses (Lemma 2.3(b): first inequality of (6.1); symmetric part of Prop. 4.4: second; Prop. 5.1: G/G(z) on K_R and F/F(z) on K_L; Lemma 3.1(c): absolute continuity) is the same as mine. (ii) Example: same computation, including the bound c ≥ 10/11 (immediate from 1 + sin(5x)/10 ≤ 11/10). **But** the sentence "This class is strictly larger than the class of κ-concave measures" (line 407) is false for κ = 1: for κ = 1 the two inequalities (6.1) say that G and F = 1 − G are both concave, so G is affine on K, K is bounded and μ is uniform, i.e. 1-concave. For every κ < 1 the sentence is true (perturbations p = c(1 + ε sin Nx) with |p′| ≤ (1−κ)p² have κ-concave tails, since (G^κ)″ and (log G)″ have the sign of (κ−1)p² − Gp′ up to the factor κ, and fail κ-concavity at an interior strict local minimum of p); the paper only gives κ = 0. See R3. | **VALID WITH FIXES** (R3) |
+| 6 | Remark 7.1, line 490 | All numbers agree with my independent computation and with a rerun of the paper's script (§1, item 6); the description of the script (truncation at z = 80, omitted part positive, grid check of (7.2)) is accurate. | **VALID** |
+| 7 | §7.3(a), line 494 | Same argument, B ⊃ [x₀ − y₀, x₀) stated explicitly. The first sentence (via Theorem 1.2: μ(A_δ) < μ(C), hence C ⊄ A_δ) is also correct. | **VALID** |

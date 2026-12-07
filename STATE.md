@@ -112,8 +112,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N−1 < d ≤ N, examples for general N ≥ 2, d ≤ N−1. Hostile 1 (§1–§4 + literature): VALID WITH FIXES (F1, F2, P1–P3, E1, S VALID; two wording
   fixes applied; novelty: new as far as we can tell); hostile 2 (§5–§6): S′, R′, Lemma Q VALID, R VALID WITH FIXES (A = a; fixes applied) —
   so all 12 non-implications are hostile-VALID;
-  blind 1 (P2, P3, E1, S) timed out, then stopped with a service error (03:14 PT) — replaced by blind 1a (P2, P3; bc-c3c2599b…) and blind 1b
-  (E1, S; bc-58d4f692…), both required to save from the start; blind 2 (S′, R, R′; bc-ff18801a…, resumed after a timeout): running.
+  blind 1 (P2, P3, E1, S) timed out, then stopped with a service error (03:14 PT) — replaced by blind 1a (P2, P3): VALID, and blind 1b
+  (E1, S; bc-58d4f692…): running; blind 2 (S′, R, R′; bc-ff18801a…, resumed after a timeout): running.
 - two-point-bellman (P120-Q4 / N209, is the two-point Bellman condition necessary for gradient inequalities on the cube?): constructor A claims answer NO
   (22:41 PT): explicit obstacles with the cube bound valid but no real two-point supersolution (Theorem A), including the source's own L¹-Poincaré obstacle
   |x| − Λy (Theorem D; cube bound by Ben-Efraim–Lust-Piquard), sharp-bound gap 1/16 (Theorem B); the least supersolution is a relaxed cube value function

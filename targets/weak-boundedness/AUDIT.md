@@ -34,3 +34,11 @@ Established (N = 2, d = 1, every a > 1, axis-parallel cubes): S′: (W1) ∧ (W2
 A = a): (W2)_a ∧ ¬(W1), so (W2)_a⇏(W1); Lemma Q, and the O(n^{1/4}) upper bound within the dyadic model. With E1 and S
 (auditor 1), all 12 ordered pairs are settled. Evidence (`code_audit2/`): exact evaluation of Lemma Q (0.0151 at n = 1024 versus
 the bound 0.0040), toy checks of Lemma R1 and of the R-1 mechanism, exact crossing-bound clipping over 4·10⁵ squares.
+
+## Blind reconstruction 1a, level 1 (bc-c3c2599b…, `blind_reconstruction_1a.md`), finished 2026-12-07 03:31 PT — recorded by the coordinator
+**(P2) VALID, (P3) VALID** (reconstructed). Key lemma: the interaction of a cube or ball S with aS∖S is ≤ C·μ(aS), proved by counting the
+boundary subcubes (where d > N−1 enters) and a quadratic potential induction over scales; explicit constants; only the size bound of K is used.
+(P3): in ℝ cubes are balls, so (P2) applies. Coordinator's comparison: the same mechanism as constructor A's Lemma P1 (separated interaction
+near a hyperplane or a sphere via a covering count of the boundary layer), with a different bookkeeping. Pending: blind 1b (E1, S), blind 2
+(S′, R, R′).
+

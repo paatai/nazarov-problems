@@ -159,3 +159,210 @@ Derivation of the hypothesis of Lemma 3.3 from Theorem 1.2. Let ν be a κ-conca
 trivial cases δ ∈ {0,1} at the end. Localization is not a transport step.
 
 ---
+
+## Part 2. Comparison with the paper's proofs of items 8–11, and verdicts
+
+### Item 8 — Corollary 7.2 (lines 502–512): **VALID** (one optional precision, O1)
+The paper's proof follows the same route as mine: log-concave density eˣq(y)1_{x<0} [Bor75]; μ̂_Ĉ = μ_C⊗λ; the Knothe map
+built recursively from conditional laws (independence of x and y under both measures, same λ-conditionals for the
+y-coordinates), giving T on x and the identity on y for every ordering; T̂ = ∇Φ with Φ(x,y) = ∫_{x₁}^x T + |y|²/2 and the
+Brenier–McCann uniqueness for the absolutely continuous source; the segment [T(x),x]×{y}; masses. Checked each step; all
+correct. Two tacit points, both standard and harmless: (i) "q is the log-concave density of λ" uses Borell's theorem (a
+log-concave measure with a density has a log-concave density); (ii) Φ is defined on (log m,0)×ℝ^{n−1} only, whereas
+McCann's theorem is about convex functions on ℝⁿ; Φ extends (e.g. by +∞ for x < log m and by Φ(0,y) for x ≥ 0, since
+T(0−) = 0 and T is integrable at log m) to a convex function on ℝⁿ with the same gradient on a set of full measure, so the
+uniqueness applies. The formal point noted in 1.8 (Ĉ = C×ℝ^{n−1} and Â = A×ℝ^{n−1} are not subsets of the supporting set
+K×L of μ̂ when the density of λ is not positive everywhere, while (H_T) at line 421 is defined for C, A ⊂ K) does not affect
+the corollary as stated, but it does affect its use as an instance of (H_T) at lines 429 and 514 and in Problem 9.2; see O1.
+
+### Item 9 — Proposition 8.1 (lines 521–537): **VALID**
+Same argument as mine. Step 1 lifts only segments with endpoint P(x) (choose x″ ∈ K with P(x″) = s′; [x,x″] ⊂ K) and then
+splits a general segment of I at s — this is the correct "endpoint form" (a segment through x in a fixed direction may leave
+K). Step 2: absolute continuity, ν(ℝ∖I) = 0, positivity on open subintervals of I, and κ-concavity of μ∘P⁻¹ via compact
+subsets Z of tP⁻¹(X)+(1−t)P⁻¹(Y) (P(Z) compact, μ₁(P(Z)) ≥ μ(Z), inner measure = sup over compact subsets) — correct. The
+identification "its supporting interval is I" is left to the reader ("by the properties of μ₁ just shown"); the two-line
+argument is in 1.9, step 3 (I ⊂ K′ because K′ cannot miss a subinterval of I of positive mass; K′ ⊂ I because ν(ℝ∖I) = 0
+and the density is positive on K′). Acceptable as written. Step 3: measurability of A_δ via [BN, p. 57]; E_δ is Borel by
+Lemma 3.1 applied in I (not said, but immediate); μ(A) = μ₁(E) because μ(ℝⁿ∖K) = 0. Correct.
+
+### Item 10 — Proposition 8.2 (lines 542–568): **VALID** (one optional precision, O2)
+The paper treats T″(x′) < 0 directly, with the criterion for points to the left of the removed interval, and reflects for
+T″(x′) > 0 — the mirror image of my proof (I did the convex case on the right and reflected), consistent with my computation
+that for concave T the failure is on the left. I checked every line:
+- Criterion (line 547): the three cases z ≤ y₁, y₁ < z ≤ y₂ (ratio (y₁−w)/(z−w), nonincreasing in w and z, so ≥ (y₁−x)/(y₂−x)),
+  z > y₂ (ratio 1−(y₂−y₁)/(z−w) ≥ (y₁−x)/(y₂−x)); attained at [x,y₂]. Correct, both directions.
+- Taylor: T(x′+h)−T(x′) = a₁h − ½a₂h² + r(h) with r(h) = ½(T″(ξ)−T″(x′))h², |r(h)| ≤ ω(L)h². Correct.
+- With θ = a₂δ/(4a₁), α = (1−δ)(1−θL): x′ ∉ A′_δ since α < 1−δ; N−(1−δ)D = a₁L(α−(1−δ)) + ½a₂L²((1−δ)−α²) + r(αL) − (1−δ)r(L)
+  (I re-expanded it), α−(1−δ) = −(1−δ)θL, (1−δ)−α² ≥ δ(1−δ), |r(αL)|+(1−δ)|r(L)| ≤ 2ω(L)L², and
+  −a₁(1−δ)θ + ½a₂δ(1−δ) = ¼a₂δ(1−δ); so N−(1−δ)D ≥ L²(¼a₂δ(1−δ) − 2ω(L)) > 0 by the choice ω(L) < a₂δ(1−δ)/8. Correct.
+- Reflection: (T⁻)⁻¹(z) = −T⁻¹(−z), (−X)_δ = −(X_δ); both identities at line 567 check out, and −A⁻ is again the complement
+  of an open interval. Correct.
+- O2: ω(L) at line 549 is defined as a supremum over |s| ≤ L, which uses T″ at x′+s for s < 0, i.e. at points that need
+  not lie in U when only [x′,x′+L] ⊂ U is required (line 553). Only 0 ≤ s ≤ L is used.
+My proof (strict convexity of T on a short interval; no Taylor estimate) is shorter; the paper's quantitative version is
+also correct.
+
+### Item 11 — Corollary 8.3 (lines 570–585): **VALID**
+The written proof contains exactly the points of my derivation: Lemma 3.3 of [BN] reduces to K = (0,1), open B and
+κ-concave ν concentrated on (0,1); point masses (x ∈ B ⊂ B^δ, or ν(B) = 0); the supporting interval K′ ⊂ (0,1); Theorem 1.2
+on K′ and the direction (1.5) ⟹ (2.3) of [BN, p. 59] (I re-derived it for κ > 0, κ = 0, κ < 0 in 1.11, including the range
+condition b < 1−(1−δ)^{1/κ} for κ > 0); the case ν(A′_δ) = 0; B′^δ (in K′) ⊂ B^δ (in (0,1)); ν(B′) = ν(B). The way back from
+(8.1) in ℝⁿ to (1.4) is the equivalence stated before the corollary (lines 571–576, [BN, p. 59]); the trivial cases
+δ ∈ {0,1} are covered by line 67 ([BN, pp. 57–58]). The citations check against the source: B^δ on p. 58, (2.1), (2.2)
+and the properties of R (p. 58), Theorem 2.1 (pp. 58–59), the equivalence (p. 59), Lemma 3.3 (p. 61, statement quoted in
+1.11). The remark after the proof (line 585) correctly says that the reduction rests on the Lovász–Simonovits lemma and is
+not a transport argument.
+
+---
+
+## Part 3. The verified core, line by line
+
+### Theorem 1.2 and its lemmas (lines 105–110, 130–394): correct as written
+- Lemma 2.1 (138–153): φ′ = δ(φ/u)^{1−κ} and φ/u = (δ+(1−δ)u^{−κ})^{1/κ} re-derived; monotonicity of φ/u in both cases
+  0<κ<1 and κ<0; continuity at 0 via the definition of φ(0); (b) superadditivity from χ(u) ≤ (u/U)χ(U). Correct.
+- Lemma 2.2 (162–179): S′ = −p_κ; (b) from S^κ affine; (c) from (b) with η = 0, t = δ; (d) the ratio (z−a)/(z−y)
+  increases in z and y, infimum (x−a)/x (not attained, which is fine for "≥ 1−δ for all y"), A_δ = [a/δ,c_κ). Agrees with
+  [BN, (6.1), p. 71] and [BN, p. 72] ("A_δ = (a,c)_δ = [a/δ,c)").
+- Lemma 2.3 (190–212): π-system of half-lines (x,β) plus total mass; (b) uses (1.2) only for (a,β),(b,β); (c) w > 0 by the
+  supporting-line inequality; (d) agreement on compact subintervals. Correct. The comparison with [BN, proof of Lemma 6.1]
+  (line 214: T(0+) = 0, T(δξ) ≥ δT(ξ), (6.2)) matches the source (p. 72, (6.2)–(6.3)).
+- Lemma 2.4 (218–232): (μ_J)_*(S) ≥ μ_*(S∩J)/μ(J) and homogeneity of M_κ. Correct.
+- Lemma 3.1 (241–255): (b) the endpoint case with Δ_j = [min{x_j,y},z]; (c) lower density ≥ 1−δ on Ã and the density theorem.
+  Correct.
+- Lemma 3.2, Lemma 3.3 (261–285): correct; the translation of [BN, Lemma 4.2] (line 273: u − ψ(u) = χ(u)) checked against
+  the source (p. 63: closed F, components I_j of (0,1)∖F_δ, ψ(u) = φ(1−u) − (1−u)).
+- Lemma 4.1 (289–309): f = 1/w is positive, bounded by 1/w(ξ₀), nondecreasing, right-continuous on [η,ξ₀]; f(ξ) =
+  f(η)+σ((η,ξ]); Tonelli gives (4.2); hypothesis (4.1) at η and at every ζ (no atoms, so (ζ,ξ₀) vs [ζ,ξ₀) is immaterial);
+  (4.2) for X = (η,ξ₀) closes the estimate; monotone convergence as η ↓ 0. Correct.
+- Lemma 4.3 (317–323): correct (if ∫_I ρ = ∞ the claim is trivial; in the application ρ = p_κ ≤ 1).
+- Proposition 4.4 (327–347): W(E∩(η,ξ₀)) = |B′∩(T(η),x₀)| by Lemma 2.3(d); Lemma 4.1; bathtub with ℓ = δξ₀ < c_κ; Lemma 2.2(c);
+  reflection for the symmetric part (−B′ satisfies (4.3) at −x₀ for μ̌); equality case for ν_κ. Correct.
+- Proposition 5.1 (355–374): s(1−v) − u = v(1−u−v) > 0; F(z) = u/s, G(z) = v/s; μ_R((b,β)) = v/(v/s) = s and
+  μ_L((α,a)) = s; Proposition 4.4 for μ_R at x₀ = b and its symmetric part for μ_L at x₀ = a; the two bounds add to
+  (u/s+v/s)(1−φ(s)) = χ(μ((a,b))). Correct.
+- §6 (386–394): the three gap types exhaust the possibilities (Lemma 3.2: no gap is K); Lemma 3.3 concludes. Correct.
+
+### Theorem 1.3 and the scope remark (lines 118–124, 418–498): correct as written
+- Step 1: μ_C((x₀,x)) = (eˣ−m)/(1−m) = e^{T(x)}; T(x) < x ⟺ eˣ < 1.
+- Step 2: for T(x) < x₀, e^{T(x)} = me^{−y} gives x = x₀ + log(1+(1−m)e^{−y}) and x−T(x) = h(y); B∩[T(x),x] =
+  x₀−(B′∩(0,y]). Correct.
+- Step 3: μ(B) = m∫_{B′}e^{−z}dz.
+- Step 4: h′ = (1+(1−m)e^{−y})^{−1} ∈ (0,1); g strictly decreasing with g(0) = δlog(2−m) > 0; r_j ∈ (0,δτ); disjointness;
+  N(c_j) = δh(c_j). Correct.
+- Step 5: the three cases, using that h is increasing and 1-Lipschitz. Correct.
+- Step 6: r_je^{−c_j} ≥ δe^{−τ}∫_{c_{j−1}}^{c_j}h′e^{−z}; I = ∫M′e^{−z} = ∫Me^{−z} (boundary terms vanish since 0 ≤ M(z) ≤ z);
+  M = δz + D; log(1+(1−m)v) ≥ v/2 − v²/8 ≥ 3v/8 ≥ 3/(8e) for v ∈ [e^{−1},1]; ∫₀¹ze^{−z} = 1−2/e. Correct.
+- Step 7: 1−(1−m)^δ ≤ δm + 2δ(1−δ)m² (Lagrange remainder, (1−θ)^{δ−2} ≤ 2^{2−δ} ≤ 4); 2δ(1−δ)m ≤ ε_δ/4;
+  e^{−τ} ≥ 1−τ = (δ+ε_δ/2)/(δ+ε_δ); the chain of inequalities at lines 483–485, with strictness from ε_δ/2 > ε_δ/4. Correct.
+- §7.3(a) (494): μ(A_δ) < μ(C) by Theorem 1.2 and strict monotonicity of φ_{0,δ}; |A∩[x₀−y₀,x]| = x−x₀ and
+  x−x₀ < (1−δ)(x−x₀+y₀) ⟺ x−x₀ < (1−δ)y₀/δ. Correct (this is `STATUS.md` item 7: VALID).
+- Remark 7.1 numbers: recomputed independently (mpmath, 30 digits): ε_{1/2} = 0.0182266640, m = 0.0091133320,
+  τ = 0.0175856100, μ(C)^δ = 0.9954329048, proof lower bound 7.33496·10⁻⁵; μ(A) = 0.9943436 and the m = 0.3 values match
+  `code/p7_check_output.txt` (`STATUS.md` item 6: VALID as numbers). See O4 for the wording "illustrate a proved statement".
+
+## Part 4. Every other proof and claim (items 1–7 of `STATUS.md`, remarks)
+
+The other referee derives items 1–7; I checked them as written.
+- Item 1, Remark 4.2(b) (line 314): w is nondecreasing; for η < 1, (1−η)/10 + 1/20 < ½((1−η)/10 + 1) ⟺ 1−η < 9; for
+  1 ≤ η < 21/20, 1/20 < 19/40; |E| = 21/20 > 1. VALID.
+- Item 2, Remark 5.2(b) (line 379): the two-sided model gives mass u/s = F(z) to (−c_κ,0), so 0 ↦ z; restrictions are the
+  monotone maps ν_κ → μ_R and ν̌_κ → μ_L, the latter equal to ξ ↦ −Ť_L(−ξ) (increasing; pushes ν̌_κ to μ_L). VALID.
+- Item 3, Remark 5.2(c) (line 381): F(z′)φ(u/F(z′)) = M_κ(u,F(z′);δ); M_κ(·,·;δ) is concave and 1-homogeneous on [0,∞)² for
+  κ ≤ 1 (power mean of order ≤ 1; for κ < 0 with the convention M = 0 on the axes), hence superadditive, so the bound is
+  ≥ 1−M_κ(s,1;δ) = χ(μ(J)). VALID.
+- Item 4, sentence after §6 (line 396): only Ã ≠ ∅ is used in Lemmas 3.2–3.3 and Propositions 4.4–5.1; φ(0) = (1−δ)^{1/κ} for
+  κ > 0. VALID.
+- Item 5, Remark 6.2 (lines 402–411): the extension needs F, G homeomorphisms (true when the density is positive a.e.), the
+  first inequality of (6.1) for Lemma 2.3(b), the second via reflection, and the tails G/G(z), F/F(z) of μ_R, μ_L; all
+  hold. Example: c = (1+(1−cos5)/50)^{−1} ≈ 0.98588 ≥ 10/11; |p′| ≤ c/2; p² ≥ 0.81c² ≥ (81/110)c; (log G)″ =
+  −(p′G+p²)/G² ≤ (|p′|−p²)/G² < 0 (using G ≤ 1), similarly for F; at 3π/10 ≈ 0.942: p = 0.9c, p′ = 0, p″ = 2.5c, so
+  (log p)″ > 0; p increases on (0,π/10), decreases on (π/10,3π/10), increases on (3π/10,1): not unimodal. VALID. Wording
+  issue at line 403 ("common endpoint at infinity"): see R3.
+- Item 6: see Part 3 (VALID as numbers).
+- Item 7: see Part 3 (VALID).
+- Remark 6.3 (line 415): the equivalence "T concave ⟺ first inequality of (6.1)" holds (the converse direction: concavity
+  of T gives S(tξ+(1−t)η) = M_κ(G(a),G(b);t) ≤ G(ta+(1−t)b)). Correct.
+- §7.1 (lines 421–429): if C ⊂ A_δ then (H_T) holds (the segment [x,T(x)] lies in K and contains x). Correct.
+- §7.3(b) (line 496): "the segments [y,x₀] anchored at an endpoint x₀ of a gap … which are not transport segments of the
+  plan T: μ_Ã → μ" — for a gap (a,b) the plan sends a and b to one point z*; when z* lies in the gap, [a,z*] and [z*,b] are
+  transport segments and are among the anchored segments used. "In general not" is accurate; see O3.
+- Lead-in of §8.2 (line 540): the inclusion for affine T holds with equality; a C² map with T″ ≡ 0 is affine. Correct.
+- Remark 8.4 (line 588): Klartag's Theorem 1.2 is stated for weighted Riemannian manifolds (smooth positive density) and
+  functions with ∫|f|d(x₀,x)dμ < ∞, as the paper says; ν_{−1} has no first moment. Correct; the route is explicitly not
+  claimed.
+- Problems 9.1–9.3 (lines 593–603): stated as open; the deduction in Problem 9.1 ("by Theorem 1.3, such a proof must use …")
+  is right, because a proof that used only (H_T) for C = Ã would apply verbatim to the pairs (A,C) of Theorem 1.3.
+
+## Part 5. Wording versus status
+
+- Theorem 1.2: novelty hedged ("As far as we can tell, this proof is new", line 114); the sense of "transport" is defined in
+  §1.4 (MT) with both disclaimers (not a single global plan; in dimension one a transport is a change of variables), and
+  repeated in the abstract, line 100 and Remark 6.3. Credits to [BN] are explicit: the reduction is [BN, Lemma 4.2], the
+  monotone map, its concavity and the half-line bound are [BN, Lemma 6.1 and its proof], the integration by parts is that of
+  [NSV, Appendix] and [BN, (4.6)–(4.7)] (lines 112–114, 214, 273, 312, 350). Good.
+- Theorem 1.3: hedged ("As far as we can tell", line 126), with the scope stated right after the theorem (line 126) and in
+  §7.3 (C ⊄ A_δ; only arguments using (H_T) alone are excluded). Good. However, the abstract (line 35), line 93 and line 494
+  say that the information "does not imply the sharp inequality" / "(H_T) … do[es] not imply (1.4)", and the abstract says
+  the constructed sets "violate the inequality". Read literally, that is a counterexample to Theorem 1.1, which holds for
+  every set. What is proved is that (H_T) and log-concavity do not imply μ(A) ≥ φ_{0,δ}(μ(C)), that is, (1.4) with μ(A_δ)
+  replaced by the mass of the source set C of the plan (§7.1, lines 425–427, states it correctly). See R2.
+- n ≥ 2: Corollary 8.3 is labelled [BN, Theorem 1.1]; line 128 and line 585 say that localization is not transport and that
+  Corollary 8.3 is not a transport proof in ℝⁿ; Remark 8.4 explicitly does not claim the needle route. Good.
+- Hostile-only results (Corollary 7.2, Propositions 8.1–8.2): the paper calls them "complete but elementary" (line 128) and
+  carries no verification labels; no paper under `paper/` labels verification status in the text (searched), and
+  `STATUS.md` labels them correctly. With this audit, items 8–11 now have an independent derivation (Part 1), all VALID.
+- Open problems: §9 and line 100 state them as open; line 514 says the extension of Theorem 1.3 to κ ≠ 0 and to convex
+  bodies was not attempted. Good.
+
+## Part 6. Citations and quotations
+
+Checked against the source texts (BN: `data/pdf/P051_bobkov.txt`; NSV: `data/src/P020/main.tex`, `data/pdf/P020_arxiv.txt`;
+Bob03, Bob07, Fra, Kla, Tsu, McC: PDFs/text extractions in /tmp, outside the repository).
+- [BN] quote (lines 73–77): verbatim, both paragraphs, §1, p. 56 (source lines 92–105, between the page headers 56 and
+  57). Reference numbers [1], [2], [5], [12], [15] = Bob03, Bob07, Bou, Kno, NSV (BN reference list, p. 77). (1.2), (1.3),
+  (1.5), (1.6) identified correctly (line 78).
+- [BN] locations: definition and example p. 54; (1.4) and "1/n-concave" p. 55; Theorem 1.1 p. 55; closed/degenerate segments,
+  endpoint remark, measurability p. 57; δ ∈ {0,1} pp. 57–58; B^δ, (2.1), (2.2), Theorem 2.1 p. 58; equivalence p. 59;
+  Borell's description and Lemma 3.1 p. 59; Lemmas 3.2–3.3 pp. 60–61; Proposition 4.1 and Lemma 4.2 p. 63; (4.6)–(4.7)
+  p. 64 (generalization p. 65); surgery (exceptional case) pp. 65–66; §5 rearrangement, Lemma 5.3; (6.1) p. 71; A_δ =
+  [a/δ,c) p. 72; Lemma 6.1, (6.2), (6.3) p. 72. All as cited.
+- [Bob03] Remark 2.3, p. 156 (journal pp. 151–175): the quoted sentence is verbatim and is preceded by the NSV lemma and
+  Guédon's inequality (2.10), as line 80 says. Remark 2.2 (Brenier map) and Theorem 2.1 as cited.
+- [Bob07] (vol. 12, paper no. 39, pp. 1072–1100): Theorem 4.1 = (1.3) of the paper (0 ≤ c ≤ 1−δ, t = δ/(1−c)); the quote
+  verbatim on p. 1080; the tensorization remark for convex F on p. 1080; (4.4)–(4.7) on p. 1081 with B(t) = {x ∈ A:
+  T_t(x) ∈ G}; "with y = T(x)" on p. 1082.
+- [NSV]: arXiv title as in the bibliography; the quote is verbatim on p. 4 of the arXiv PDF, in §1 (§1 = pp. 1–7); the
+  Remark on endpoint segments and the Claim (with the inclusion proved by endpoint lifting) in §1; the log-concave remark on
+  p. 7 (in §1); the Appendix (regular intervals, at most one exceptional interval, surgery, decreasing rearrangement,
+  comparison with an exponential) as described on line 69. Minor nuance, no change needed: NSV only say that monotonicity
+  "is enough to ensure the desired estimate" for regular intervals; the integration by parts is written out in [BN,
+  (4.6)–(4.7)].
+- [Fra]: Theorem 1 (equivalent form, s-concave); "Bobkov and Nazarov [BN] simultaneously and independently proved Theorem 1"
+  is in the source; §4: the NSV argument "extends directly to the case s ≤ 1", and for s ≤ 1/2 the shorter proof "only
+  use[s] the monotonicity of the density" of an s-affine ν — line 69 is accurate.
+- [Kla, Theorem 1.2], [Tsu, §1 and Remark 4.2] ("the decreasing rearrangement used in [25] and [6]"), [McC] (Main Theorem:
+  source vanishing on (d−1)-dimensional sets; ∇ψ unique a.e.) as cited. [McC] bibliographic data confirmed from the scan
+  header (Duke Math. J. 80, no. 2, November 1995); [Bre] data agree with [Bob03]'s reference list.
+- Bibliographic data of [Bor74], [Bor75], [Bou], [FG], [Kno], [LS], [NSV] agree with [BN]'s reference list.
+
+## Part 7. Build, metadata, code
+
+- Three `pdflatex` passes on a scratch copy (`/tmp/audit2_build`): exit 0; no LaTeX warnings, no undefined references, no
+  over-/underfull boxes; **but one pdfTeX warning in every pass**:
+  `pdfTeX warning (ext4): destination with the same identifier (name{equation.7.1}) has been already used, duplicate
+  ignored` (at the shipout of page 10). Cause: line 422 `\begin{equation}\label{eq:HT}\tag{H$_T$}` steps the equation
+  counter with hyperref and creates the anchor `equation.7.1`; amsmath then undoes the step for the tag, so (7.1) =
+  \eqref{eq:Ncond} (line 443) creates `equation.7.1` again and its anchor is dropped (the in-PDF link for "(7.1)" points to
+  the (H_T) display). `STATUS.md` says "no warnings". Fix tested (R1): `equation*` at lines 422 and 424 — after three passes
+  the log has no warning of any kind, and `pdftotext` output is identical to the committed PDF.
+- Committed PDF is current: the rebuilt PDF has the same size (428621 bytes), differs in 70 bytes (timestamps/ID only), and
+  `pdftotext -layout` output is identical.
+- `pdfinfo`: Author "Curated by Paata Ivanisvili", Creator and Producer empty, 15 pages, title as stated. Source:
+  `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`, `pdfcreator={}`,
+  `pdfproducer={}`; the rendered title block and running heads show "Curated by Paata Ivanisvili".
+- Acknowledgments (lines 605–606): one line, identical to the standard closing line used in 33 other papers under `paper/`;
+  no other company, laboratory or product name occurs in `main.tex` (searched).
+- Code spot check: `code/p7_check.py` rerun on one core (`taskset -c 0`, 29 s); output byte-identical to
+  `code/p7_check_output.txt`.
+
+---
