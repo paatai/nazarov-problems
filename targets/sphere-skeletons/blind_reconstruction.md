@@ -1,6 +1,6 @@
 # Blind reconstruction (level 1) — sphere-skeletons, claims S1–S4
 
-Status line (2026-12-07, 17:50 UTC): IN PROGRESS — §§0–2 written (setting, S2); S1 being written; S3, S4 next.
+Status line (2026-12-07, 18:05 UTC): IN PROGRESS — §§0–3 written (setting, S2, S1); S3 being written; S4 next.
 Inputs used: `blind_statements.md`, `NOTE.md` §§1–5 only, `paper/skeleton-topology/main.tex` [Iva3], general literature.
 Not opened: `constructor_A.md`, `NOTE.md` §6, any audit file, `code_A/`. Level: **1** (statements only).
 Own code: `code_blind/` (numerical evidence and exact sympy checks; single-threaded, tiny).

@@ -1,6 +1,6 @@
 # Hostile audit (with literature check) — gef-deviations (N078 = P067-Q8), constructor_A.md
 
-STATUS: DONE (started 2026-12-07 17:20 UTC, finished 17:55 UTC). **No fatal error found.** All 20 audited items are VALID or
+STATUS: DONE (started 2026-12-07 17:20 UTC, finished 17:55 UTC). **No fatal error found.** All 19 audited items are VALID or
 VALID WITH FIXES; every fix is minor and fully specified in §2. Literature: the large ($t\asymp r$) and huge ($t\gg r$) deviation
 results for smooth linear statistics of GEF zeros are **new as far as we can tell**. Exceptions: the standard tools, the cited
 interpolation theorem, the part of Cor. 2.6(2) that falls in Tsirelson's moderate-deviation range (known in a sharper form), and
@@ -99,7 +99,8 @@ integrable.
 distinct points of $L\mathbb Z^2\setminus\{0\}$. Recomputed values: $\epsilon_L=1.014967$ ($L^2=\pi$), $0.997772$ ($3.17$),
 $0.979979$ ($3.2$), $0.616309$ ($4$), $0.044930$ ($9$); threshold $L^2=3.1662866$. The bound $\max_{a\ge4.5}\epsilon\,e^{a}=
 4.04444\le4.05$ confirms $\epsilon_L\le4.1e^{-L^2/2}$ for $L\ge3$, and the analytic proof of $4.05$ is correct. Uniformity in $y$:
-$K(z+y,w+y)=e^{i\Im(z\bar y)}K(z,w)e^{-i\Im(w\bar y)}$ checked, and verified numerically (identical spectra to 12 digits).
+$K(z+y,w+y)=e^{i\Im(z\bar y)}K(z,w)e^{-i\Im(w\bar y)}$ checked, and verified numerically (identical smallest eigenvalue to 12
+digits).
 (2) See F1.
 
 3.5 **Theorem 2.4.** $\theta<2/(L^2A_+)$ gives $\theta_k>-2$. The factorization of $e^{\theta L^2S}$, the identity
@@ -132,7 +133,7 @@ integrate to $G(1+n_0)\frac{32\pi}9e^{-9n_0/8}$. Variance: Kolmogorov–Rozanov 
 bound on $V_{\rm out}$ is uniform in $P$, so $E_3$ may be defined with that bound. $4\sqrt2\pi=17.77\le6\pi$. The union bound
 gives conditional probability $\ge\frac14$. $n_*(G)$ is finite (computed: $3,7,11,15,24$ for $G=0.1,1,10,10^2,10^4$).
 
-3.10 **Cor. 3.5, 3.6.** In Cor. 3.5 the threshold exceeds $2\pi r^2\lambda$ exactly when the stated $0.01$-condition holds
+3.10 **Cor. 3.5, 3.6.** In Cor. 3.5 the threshold exceeds $2\pi r^2\lambda$ as soon as the stated $0.01$-condition holds
 (rechecked algebraically), and $\eta^2(2s+\log2)=\frac{4\lambda}{A_\eta}+\eta^2(2.68+\log2+\frac{14G}{A_\eta})$. Cor. 3.6:
 $s\le\frac{\epsilon^2\rho^2}9$ (the two halves are each $\frac{\epsilon^2\rho^2}{18}$); $n_0\le(1+2\epsilon)\rho^2$;
 $2s+\log2\le2s(1+\epsilon)\le\frac{4\lambda}{A_\eta\eta^2}(1+\epsilon)^2$. (The proof's condition
@@ -160,9 +161,10 @@ $t=Kr$; the corollary says only that the range cannot be extended to $t\le Kr$ f
 ## 4. Attacks tried (special cases and consistency checks); all survived
 
 - **Hole probability versus the upper bound.** Take $h=(1-|z|^2)_+^2$, which is $C^{1,1}$ and allowed by Remark (i):
-  $\Delta h=-8+16|z|^2$ on the unit disc, $A_\pm=8$, $\mathbb En(r,h)=r^2/3$. The hole event gives
-  $P_-(r,r^2/3-0)\ge e^{-(e^2/4+o(1))r^4}$, while Thm 2.4 gives $-\log P_-\ge(\frac12-\delta)\frac{r^4}3$. These are consistent,
-  since $\frac16<\frac{e^2}4$.
+  $\Delta h=-8+16|z|^2$ on the unit disc, $A_\pm=8$, $\mathbb En(r,h)=r^2/3$. On the hole event $\{n(r)=0\}$ one has
+  $\bar n(r,h)=-r^2/3$, so $P_-(r,\lambda)\ge e^{-(e^2/4+o(1))r^4}$ for every $\lambda<r^2/3$. Thm 2.4 gives
+  $-\log P_-(r,\lambda)\ge(\frac12-\delta)r^2\lambda$, which tends to $(\frac12-\delta)\frac{r^4}3$ as $\lambda\uparrow r^2/3$.
+  These are consistent, since $\frac16<\frac{e^2}4$.
 - **Deterministic cap for $h\ge0$.** $P_-(r,\lambda)=0$ for $\lambda\ge\frac{r^2}\pi\int h$, while Cor. 3.6 claims $P_->0$ up to
   $\lambda=c_0r^2$. The well's gain is at most $A_\eta\pi\eta^4r^4/9$, and subharmonicity of $h-A_\eta|z-w_0|^2/4$ on
   $D(w_0,\eta)$ gives $\int h\ge\pi A_\eta\eta^4/8$. So the gain stays below the cap $2r^4\int h$; no contradiction.
@@ -237,7 +239,7 @@ arXiv API, titles and abstracts, all dates:
 - `abs:"linear statistics" AND abs:zeros AND abs:deviations` (1)
 - `abs:"random complex zeros/zeroes"` (4+4)
 - `abs:"Gaussian Taylor series"` (2)
-- `abs:"hole probability"` (44)
+- `abs:"hole probability"` (44); `abs:"hole event"` (430, almost all from physics, screened)
 - `abs:overcrowding AND abs:zeros` (7)
 - `abs:"moderate deviations" AND abs:zeros` (46)
 - `abs:"smooth linear statistics"` (30)
@@ -302,5 +304,5 @@ Closest hits found, none of which proves the claims:
 
 ## 7. Side remarks on `NOTE.md` (outside the audited items)
 - Sodin 2000's constant $2\pi$ is confirmed in the arXiv text; the HKPV book's Thm 7.1.1 has $\pi$ (weaker). No effect.
-- The HKPV draft also prints $\frac{3e^2}4$ for the hole-probability constant, the same misprint that `NOTE.md` reports for the
+- The HKPV draft appears to print $\frac{3e^2}4$ as well (the text extraction is ambiguous), the same misprint that `NOTE.md` reports for the
   ICM survey. The value used in §4 above is Nishry's $\frac{e^2}{4}$; the consistency check holds with either value.

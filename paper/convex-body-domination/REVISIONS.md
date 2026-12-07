@@ -27,10 +27,12 @@ Source before the round saved as /tmp/cbdp_main_before_rr1.tex (md5 7399bcb54493
 
 | Request | Location | Change |
 |---|---|---|
-| Audit 1 RR1, option (a) (required) | Remark 4.12, end | the "Third, …" paragraph proposed by audit 1, verbatim: the bound of [LL, Theorem A] holds for every real form (four real pairs, Lemma 2.4, [LoN, (2.1)], then the second part of the remark), giving $\gamma^{r,s}_n(\Lambda)\lesssim_{d,r,s}n^{1+1/r+1/s}\gamma^{r,s}_1(\Lambda)$ |
+| Audit 1 RR1, option (a) (required) | Remark 4.12, end | the "Third, …" paragraph proposed by audit 1, verbatim: the bound of [LL, Theorem A] holds for every real form (four real pairs, Lemma 2.2, [LoN, (2.1)], then the second part of the remark), giving $\gamma^{r,s}_n(\Lambda)\lesssim_{d,r,s}n^{1+1/r+1/s}\gamma^{r,s}_1(\Lambda)$ |
 | Audit 1 RR1(a) + audit 2 RR1 (required; merged) | §1.3 item 3, l. 121 | "In our notation this gives $\gamma^{r,s}_n(\Lambda)\lesssim_{d,r,s}n^{1+1/r+1/s}\gamma^{r,s}_1(\Lambda)$ for every real form $\Lambda$, and $\gamma^{r,s}_n(T)\lesssim_{r,s}n^{1+1/r+1/s}$ for $T\in\{\Sib,H\}$, the sibling Haar shift and the Hilbert transform of Theorem~\ref{t:intro-forms} below (Remark~\ref{r:complex})." (audit 1's general statement; audit 2's naming of 𝖲 and H before first use and its subscript $r,s$ for these operators on ℝ) |
 
 With RR1(a), the abstract (l. 51) and §6.2(3) (l. 788) are justified as written (audit 1). Correction to Round 1: the note "O5 (not needed
 after R3(b))" was wrong; the real-form issue is now settled by RR1(a). Build: three pdflatex passes, 0 warnings, no over/underfull boxes; 17 pp.;
 metadata unchanged (Author "Curated by Paata Ivanisvili", empty Creator/Producer).
+
+Re-reviews round 2 (2026-12-07 09:51 PT): audit 1 PASS, audit 2 PASS. Change-log fix (audit 2): the sparse-sum lemma used in the Round 2 paragraph is Lemma 2.2 (was written "Lemma 2.4" above; corrected).
 

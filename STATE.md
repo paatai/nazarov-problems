@@ -13,8 +13,8 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 48
-abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13),
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 49
+abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), dilation-transport (15), dirichlet-convex (19), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16),
 jlm-constants (16), large-spaces (13), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), random-sparse-zygmund (18), respectable-interior (16), rough-burgers (18), schwartz-interpolation (20),
@@ -23,7 +23,6 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - centers-mean-width (N121): writer running (bc-7fbca10b…).
 - polymer-tails (N216): writer running (bc-9d6107cd…).
-- convex-body-domination (N032): paper (17 pp.): both paper audits PASS WITH MINOR REVISIONS; revised (round 1: Remark 4.11 hypothesis; r, s ∈ [1,2] scope; restated LL bound restricted to S, H; wording); re-reviews running.
 - lattice-lebesgue (N223): version 1 audited (round-1 re-reviews: R5 Example O not open; RR1 fixed); version 2 being written (bc-9a7fa86f…), then version-2 audits.
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -113,7 +112,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - convex-body-domination (P114-Q3 / N032, scalar sparse domination ⇒ convex body domination; n-dependence): **N032 VERIFIED partial**
   (08:01 PT; hostile + blind A + blind B): γ^{1,1}_n ≥ cn and γ^{pw}_n ≥ c√n for the sibling Haar shift and the Hilbert transform (the factor
   n for forms is necessary); Dini CZOs: γ^{pw}_n ≲ n (was n²), γ^{1,1}_n ≲ n log n; R6 only conditional ((H6) false for H at n = 1 — hostile).
-  Open: Q-pw for general T. New AFAWCT (R4 possibly folklore). Paper written (17 pp.); paper audits running.
+  Open: Q-pw for general T. New AFAWCT (R4 possibly folklore). Paper FINAL (09:51 PT; 17 pp.; both round-2 re-reviews PASS).
 - dilation-lifting (P051-Q1 / N104, deriving the sharp dimensional dilation inequality from the dimension-free one): **N104 VERIFIED partial,
   modest** (08:16 PT; hostile + blind): lifting exactness (known: Bobkov–Melbourne 2016), reduction to 1/N-concave marginals, Jensen barrier
   for linear derivations (near-definitional; new AFAWCT), gamma mixture lossless at the model, naive mixture lemma false; Lemma M′ FALSE

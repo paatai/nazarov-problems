@@ -140,25 +140,8 @@ Eleven items.
 - c_m^{-1} ≤ √(πm/2) (Lemma 2.4(2)).
 
 ## Status
-**Both paper audits PASS WITH MINOR REVISIONS; revised (rounds 1 and 2, see `REVISIONS.md`); round-1 re-reviews: one remaining change each (RR1),
-applied in round 2; audit 1 re-review round 2: PASS ("may be marked final"); audit 2 confirmation running.**
-- Current files: `main.tex` md5 938d226945c3044f04b535c8f7ddae98, `main.pdf` md5 de5e44374794e3e5aaf6cf968269f818 (17 pp.).
-
-## Audits
-- 2026-12-07 08:53 PT: paper audit 1 (bc-6db8cf8c…) and paper audit 2 (bc-b1440265…) launched (time box ~3 h). Blind checks of the statements beyond
-  the verified list, derived before reading the paper's proofs: audit 1 items 1–7; audit 2 items 8–14.
-- 2026-12-07 09:24 PT: paper audit 1 (bc-6db8cf8c…, `AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS.** Items 1, 2, 3, 5, 6, 7 VALID; item 4 (Remark 4.11)
-  VALID WITH FIXES. Main results (Prop. 1.5, Theorems 1.6–1.9, Cor. 1.10) correct with fixes F1–F3 and right constants; `code/` reruns identically; an
-  independent calculation confirms the pairing values for H and the S pattern; quote verbatim; citations match; clean build. Required R1 (Remark 4.11
-  must also require f_k, g_k to vanish outside [0,1); counterexample in the report), R2 (the lower bound is proved only for r, s ∈ [1,2]: §6.2(3), line 157
-  and the abstract must say so); optional O1–O8.
-- 2026-12-07 09:27 PT: paper audit 2 (bc-b1440265…, `AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS.** No mathematical error; items 8–13 VALID, item 14
-  confirmed (blind constants only in Remark 4.13, labelled unverified); F1–F3 applied, Theorem 4.1/(H6) absent; check script reproduces; own checks in
-  `code_audit2/` agree; clean build. Required R1 ("penultimate display"), R2 (Remark 4.11 hypothesis; identity operator counterexample), R3 (restated
-  Laukkarinen–Lorist bound only justified for S and H), R4 ("necessary loss n" only for r, s ∈ [1,2]); optional O1–O8.
-- 2026-12-07 09:27 PT: revision round 1 applied by the coordinator (all required changes; R3 by restricting to S and H; optional changes as listed in
-  `REVISIONS.md`). Re-reviews by both auditors launched.
-- 2026-12-07 09:34 PT: re-review by paper audit 2 (round 1): all changes of both audits correct, nothing relies on the removed general real-form bound,
-  clean build, PDF matches source, STATUS notes fixed. One remaining required change RR1 (l. 121: 𝖲 and H used before their definition at l. 143;
-  replacement sentence given). To be applied together with audit 1's re-review outcome.
-
+**FINAL** (passed two independent paper audits; both round-2 re-reviews PASS on main.tex md5 938d2269…, main.pdf md5 de5e4437…,
+17 pp.).
+- Every required change of both audits is applied (round 1: audit 1 R1, R2; audit 2 R1–R4; round 2: audit 1 RR1(a) — real-to-complex
+  reduction in Remark 4.12 — and audit 2 RR1, merged in §1.3 item 3), and most optional ones (see `REVISIONS.md`).
+- Marked final 2026-12-07 09:51 PT.
