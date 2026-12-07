@@ -1,6 +1,6 @@
 # Constructor A — W001-Q6 (N234): Turán's lemma with exponent B(|E|)n, B(0+)=0
 
-Version 3 (§5bis new: Lemma PV, Lemma CC, P6, P7, splitting lemma S; §6 reformulations and gap; §7 numerics). Notation as in `NOTE.md` §2: $\mathcal E_n$, active frequencies, spread $\Lambda=\Lambda(P)$, $I=[0,1]$,
+Version 3 (§5bis new: Lemma PV, Lemma CC, P6, P7, splitting lemma S; §5ter new: Lemmas W, RF, Theorem M; §6 reformulations and gap; §7 numerics). Notation as in `NOTE.md` §2: $\mathcal E_n$, active frequencies, spread $\Lambda=\Lambda(P)$, $I=[0,1]$,
 $x=|E|$, and
 $$L(\varepsilon):=\log\frac{1+\sqrt\varepsilon}{1-\sqrt\varepsilon}=2\,\mathrm{artanh}\sqrt\varepsilon=\mathrm{arcosh}\frac{1+\varepsilon}{1-\varepsilon},\qquad\rho_x=e^{L(x)} .$$
 Mechanism assigned to A: reduction to the polynomial-like regime (Hadamard factorization in a *local window* around the maximum

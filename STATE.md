@@ -13,15 +13,15 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 29
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 30
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), burgers-continuity (14), chemotaxis-bound (13),
 cww-constant (17), energy-chain (23), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13),
-jlm-constants (16), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
+jlm-constants (16), large-spaces (13), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14),
 small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16).
 
 ## Papers in progress
-- none (all papers written this session are final).
+- bernoulli-factory (N185): writer running (bc-f6f60ebf…).
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -33,7 +33,7 @@ PAUSED).
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
 - large-spaces (P014-Q3, P014-Q4 / N141, N142): VERIFIED partial (16:04 PT): reduction Q3 ⟺ FD-Q3 + Q4, positive cases, sections principle
-  (all interval sections). Paper written (13 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (16:58 PT); revisions applied (17:12 PT); re-reviews running.
+  (all interval sections). Paper FINAL (17:18 PT; 13 pp.; both re-reviews PASS).
 
 ## Sixth wave (launched 15:47 PT; constructors time-boxed ~3 h, incremental saving)
 - exp-sum-zeros (P004-Q1 / N125, zeros of exponential sums in discs of radius δl): bc-940708a2…

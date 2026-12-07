@@ -51,7 +51,7 @@ theorem, not the two questions). Not inspected: Lust-Piquard, J. Funct. Anal. 14
 (1997) (Nazarov's reference [4]); it is not cited.
 
 ## Status
-revisions applied, awaiting confirmation by both auditors.
+**FINAL** (passed two independent paper audits; both re-reviews PASS on main.tex md5 67e6abac…, main.pdf md5 25ac8d82…).
 
 ## Audits
 - 2026-12-06 16:49 PT: paper audit 1 (bc-bd907f0f…) and paper audit 2 (bc-a43cc06f…) launched; both asked to check the (1+ε)M sections proof (derived independently by the blind
@@ -69,3 +69,4 @@ revisions applied, awaiting confirmation by both auditors.
   applied, O2 declined; `main.tex` 528 lines (md5 67e6abac…), `main.pdf` 13 pp. (md5 25ac8d82…), clean three-pass build.
 - 2026-12-06 17:14 PT: re-reviews requested from both paper auditors (audit 1 also re-derives the new flat-vector value blind before reading its proof).
 - 2026-12-06 17:16 PT: paper audit 2 re-review **PASS** (main.tex md5 67e6abac…, main.pdf md5 25ac8d82…): locator matches a fresh coe.tex; audit 1's R1 proof correct, R3 applied; the flat-vector value and the limit 2√2/π checked line by line and numerically; [Ve] matches Crossref; clean rebuild, PDF current. Its optional §7 wording nit ('adding to v' → 'combining v with') is not applied, so the audited version stays final. Paper audit 1 re-review pending.
+- 2026-12-06 17:18 PT: paper audit 1 re-review **PASS** (same version): R1–R3 applied correctly, locator matches a fresh coe.tex, no new errors, [Ve] DOI confirmed on Crossref; its blind derivation and numerics give λ_a = 1/(√2 sin(π/2m)) for the flat vector, matching the new proof; clean 3-pass rebuild identical to the committed PDF. Status: **FINAL** (passed two independent paper audits).

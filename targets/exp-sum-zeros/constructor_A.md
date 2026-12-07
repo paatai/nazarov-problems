@@ -2,7 +2,7 @@
 
 Mechanism: Jensen / argument principle / Turán-type lemmas / extremal examples, plus (new) a random-matrix
 representation of the zero condition (HCIZ integral). Statement attacked: (P′) of NOTE.md §2,
-N_p(D(z_0,r)) ≤ (n−1) + r/δ for p ∈ 𝓔_n (|λ_k| ≤ 1). Status: IN PROGRESS (save 8). No claim here has been
+N_p(D(z_0,r)) ≤ (n−1) + r/δ for p ∈ 𝓔_n (|λ_k| ≤ 1). Status: IN PROGRESS (save 9). No claim here has been
 audited or blindly reconstructed yet; "[proved]" means "proof written in full below, awaiting audit".
 
 Notation: Λ = {λ_1,…,λ_n} distinct, c_k ≠ 0 (WLOG), Λ also denotes diag(λ_1,…,λ_n), λ̄ = (1/n)Σλ_k.
@@ -258,7 +258,8 @@ two points ±0.99: 4.5, 7.7, 11.8, 16.9, 22.9, 30.0, 38.1 (≈ j_{(n−1)/2,1}/0
 recover the known n = 2 optimum (K = 1 at r = 2); no conclusion drawn from it.
 (v) code_A/forced_zeros.py ("forced zeros"): prescribe n−1 zeros (pivots) in D(0, 0.9r), take the unique p, and count
 N_p(D(0,r)) − (n−1) by the argument principle (mpmath, 70–130 digits). n ∈ {9, 16}; spectra grid / random / circle;
-pivots uniform in the disc / equispaced on a random diameter / on a circle; r ∈ {1, 2, 4}; 10 samples each (540 runs):
+pivots uniform in the disc / equispaced on a random diameter / on a circle; r ∈ {1, 2, 4}; 10 samples each (540 runs);
+and n ∈ {25, 36}, grid / random spectra, uniform pivots, r ∈ {2, 4, 8}, 4 samples each (48 runs, 130 digits):
 the count was 0 in every run. Sanity checks are detected correctly: sin z gives 2 extra zeros at r = 4 and 0 at r = 3;
 the real spectrum with real equispaced pivots gives 2 extra zeros at n = 5, r = 8. So typical configurations carry no
 extra zeros at all at these scales; this says nothing about the worst case, which needs special structure.

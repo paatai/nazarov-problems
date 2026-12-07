@@ -337,3 +337,84 @@ K = A(B₂²), and a = m^{−1/2}(1, …, 1) ∈ S₊(m).
 - Results: for m = 2, …, 12, 50 and 200 the grid minimum equals 1/(√2 sin(π/2m)) to relative error ≤ 5·10⁻¹⁴. Examples:
   m = 3 gives √2; m = 6 gives 2.7320508 = 1 + √3; m = 200 gives 90.03256.
 - L·d² ≥ 1, 0.9428, 0.9239, 0.9153, … decreases to 0.90032; strict monotonicity checked for 2 ≤ m < 2000.
+
+**Comparison with the paper's new proof** (new l. 373, read after the derivation above): it agrees with mine.
+- Lower bound: "the last display of the proof of Theorem 1.6(b) … before its final step". That display gives
+  m^{−1/2} ≤ r(2/m)^{1/2} sin(π/2m) for every admissible x, i.e. r ≥ (√2 sin(π/2m))^{−1}. This is my step 4 (some θ_j lies within
+  π/(2m) of α + π/2 mod π).
+- Attainment: α = π/(2m) − π/2 is my minimizer with k = 0.
+  - θ_j − α = (2j−1)π/(2m) + π/2, so |cos(θ_j − α)| = sin((2j−1)π/(2m)).
+  - The arguments (2j−1)π/(2m) lie in (0, π), and the minimum over j is sin(π/2m), at j = 1 and j = m.
+  - With r = (√2 sin(π/2m))^{−1}: |(Ax)_j| ≥ r(2/m)^{1/2} sin(π/2m) = m^{−1/2}, and ‖x‖ = r. ✔
+- Monotonicity: the decrease to 2√2/π via sin t/t is correct. The statement that "2√2/π is the largest κ with λ_a(K) ≥ κ d(K)^{−2}
+  for all m ≥ 2" is correct, because the values are strictly decreasing with limit 2√2/π, which is not attained.
+- "We have not determined L(K)" is accurate.
+- Theorem 1.6(b) and (4.3) are unchanged and consistent with the new value.
+- Optional exploration, evidence only, not a claim of the paper (`/tmp/aud1r/Lsup.py`): random search with local refinement over
+  a ∈ S₊(m), for m = 3, 4, 5. It finds no a with λ_a(K) larger than the flat value. This suggests L(K) = λ_flat(K) for small m.
+  The paper rightly makes no claim about L(K).
+
+### Item 1: my R1–R3
+- **R1 (Proposition 5.1(b), new l. 396): applied correctly.** The text is my replacement in the paper's notation.
+  - (1−δ²)^{1/2}a + δe ∈ S₊(I): disjoint supports, norm 1, positive entries.
+  - The hypothesis "cl K is C-large" gives u^δ ∈ C·cl K with |u^δ_j| ≥ (1−δ²)^{1/2}a_j on J.
+  - A weakly convergent subsequence exists because C·cl K is closed, convex and bounded, as stated in (a). Its limit u lies in
+    C·cl K and satisfies |u_j| ≥ a_j by coordinatewise convergence.
+  - The case J = I is the hypothesis itself. The rest of the proof is unchanged and correct.
+- **R2 (locator, new l. 63): applied correctly.** It now reads "(Part~1, lines 70--100; the omission marked [\dots] runs from the
+  middle of line 86 to the end of line 96)".
+  - I checked it against a fresh copy of `coe.tex` from the archived URL in [Na]: 989 lines, md5 c3402904982be7cf9e50b36405998875,
+    byte-identical to my round-0 copy.
+  - Line 86 reads "this dual problem exists. An interesting exception is the space". The quotation keeps the first sentence, and
+    "[\dots]" (new l. 71) stands exactly where the omission begins.
+  - Line 96 ends "then to solve the coefficient problem itself."; line 97 is blank; the quotation resumes with "Despite …" at
+    line 98.
+  - New l. 75, "The omitted passage says that …", is accurate.
+- **R3 (new l. 116 and (3.1), new l. 232): applied correctly.** Both now read "L(K)d(K) ≥ 1 when d(K) > 0". The proof below (3.1)
+  is unchanged and still proves d(K) ≥ 1/L(K). The only later use (Theorem 1.6(a), "equality holds by (3.1)") has d(K) > 0
+  standing. The compiled equation has no overfull box.
+
+### Item 2: other changes listed in `REVISIONS.md`
+I made an exact `diff` against my saved copy of the audited `main.tex` (md5 60c02603593dda7b045a162d1db03c42, matching the
+"audited" entry in `REVISIONS.md`). The diff contains exactly the eleven hunks that `REVISIONS.md` lists (l. 40, 63, 75, 116, 169,
+197, 232, 373–374, 396, 497, 523). No statement of a theorem, proposition, lemma, corollary or question changed.
+- **Abstract (l. 40):** "symmetric convex bodies K" → "compact convex symmetric sets K". This is exactly the class of
+  Question 1.4. ✔
+- **⟨·,·⟩ notation (§1.4, l. 169):** "⟨u,v⟩ = Σ_j u_j v_j for the inner product of ℓ²(I) and of ℝ^k; (f,g) for L²". The first
+  occurrence of \langle in the file is this definition. Later uses (l. 245–249 Lemma 3.1, ℓ²; l. 343–352 Theorem 1.6(b), ℝ^k) are
+  covered. ✔
+- **Remark after Lemma 2.1 (l. 197):** "the sequences a^{(k)} are chosen for k ≥ 1 and the series is written from k = 0". This is
+  accurate against the fresh source: line 61 has "for every k=1,2,…", and line 65 has Σ_{k=0}^∞ 2^{−k}a_j^{(k)}. It is stated
+  factually and without blame. ✔
+- **§7 sentence (l. 497):** correct.
+  - If d(K) ≥ 1−δ, then by compactness some v ∈ K has Σ a_j|v_j| = s_K(a) ≥ 1−δ.
+  - Hence ‖|v| − a‖₂² = ‖v‖² + 1 − 2Σ a_j|v_j| ≤ 2δ, which gives |v_j| ≥ a_j − (2δ)^{1/2}. That is no positive lower bound when
+    a_j ≤ (2δ)^{1/2}.
+  - The rest of the sentence describes a difficulty and makes no claim. ✔
+- **[Ve] (l. 523):** I checked Crossref (api.crossref.org/works/10.1112/blms.70230) myself.
+  - Record: W. Verreault, "Plank theorems and their applications: A survey", Bull. Lond. Math. Soc., volume 58, issue 1, article
+    number e70230; online 9 Nov 2025, print Jan 2026.
+  - The entry "58 (2026), no. 1, Paper No. e70230, doi:10.1112/blms.70230 [linked]; arXiv:2203.05540" is correct. ✔
+- **O2 (not applied):** the stated reasons are acceptable. P_N is P_J for J = {1,…,N}, and the two usages of p, q never meet.
+- **New paragraph (l. 373):** see item 3. Correct.
+- New errors introduced by the revision: none found.
+
+### Item 4: compilation, PDF currency, metadata, writing rule
+- **Build:** `main.tex` copied to /tmp/aud1r/build, three pdflatex passes, all with exit code 0. The log scan finds no warnings, no
+  undefined references or citations, no over- or underfull boxes, and no "Rerun" requests. 13 pages.
+- **PDF currency:** the `pdftotext` output of the committed `main.pdf` (md5 25ac8d82…) is identical to that of the fresh build,
+  both in raw and in layout mode. So the committed PDF is current. "??" count: 0.
+- **Metadata (committed PDF):** Title unchanged; Author "Curated by Paata Ivanisvili"; Creator and Producer empty; no metadata
+  stream.
+- **Author line:** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, rendered in mixed case on page 1, with no affiliation or
+  e-mail. ✔
+- **Writing rule:** a grep of `main.tex` and the PDF text for company, AI-lab and product names and e-mail signs finds hits only
+  in the single acknowledgment line (l. 500, the last line before the bibliography). ✔
+
+### Re-review verdict: **PASS**
+- All three required changes (R1–R3) are applied correctly.
+- The optional changes O1, O3, O4 and O5, and audit 2's items, are correct and introduce no new errors.
+- The one new mathematical statement, the exact value λ_a(K) = (√2 sin(π/2m))^{−1} at the flat vector, matches my blind
+  derivation and the numerics.
+- The build is clean, the PDF is current, and the metadata and writing rule are respected.
+- No remaining required changes.

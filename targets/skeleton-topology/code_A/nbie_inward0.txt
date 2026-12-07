@@ -1,0 +1,1 @@
+rnd20 0 inward increase at boundary max 0.004086649529694404
