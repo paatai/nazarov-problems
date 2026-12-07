@@ -2550,8 +2550,8 @@ problems:
   - golden ratio
   openness_file: catalog/openness/E1_uncertainty.md
   target: polygon-lebesgue
-  recorded: 2026-12-06 20:46 PT
-  recorded_commit: c23d34e
+  recorded: 2026-12-06 20:53 PT
+  recorded_commit: d2e7874
 - id: N136
   slug: do-the-almost-sure-liminf-and-limsup-coincide
   title: Do the almost-sure liminf and limsup coincide (ω = Ω)?

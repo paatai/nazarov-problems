@@ -31,7 +31,8 @@ Started: 2026-12-07 04:42 UTC.
   (PP) via one integration by parts with the antiderivative vanishing at both ends of the period, then Hilbert's
   inequality with constant π applied pointwise in t; gives c_4 = 2 C_2 M_0 (≤ claimed 5 C_2 max{M_0, M_0²});
   (P9) good periods + C1 rescaled; small-D case by C1 directly. Writing full proofs next (§3–§6), then numerics.
-- 04:55 — §3 (Nik) and §4 (Mar) written in full.
+- 04:53 — §3 (Nik), §4 (Mar), §5 (PP), §6 (P9) written in full. Next: numerical sanity checks (§7), code in
+  `code_blindB2/` (≤ 2 cores).
 
 Conventions. ‖·‖ is the Euclidean norm on C^m; ‖g‖_2 = ‖g‖_{L²(I)}; sup means pointwise sup (all functions here are
 continuous). For an exponential sum f ≢ 0, "active frequencies" are the distinct frequencies with nonzero coefficient after
@@ -108,3 +109,79 @@ sup|f_1'| ≤ K_0 sup|f_1| + sup|g|·2N_0² sup|Q| ≤ (K_0 + 2N_0²e^{K_0}) sup
 constructor handled Im β. Irrelevant for P9, which only needs some M_0(s0, Λ0) (Lemma 4.1).
 
 **(Mar): VALID** (my constant: Lemma 4.1; the hinted explicit constant is consistent with the sketch above).
+
+## 5. (PP) — proof, with the better constant c_4 = 2C_2M_0 [proved here]
+
+**Lemma 5.1 (Hilbert's inequality, finite form, constant π).** For m ≥ 1 and u, v ∈ C^m (indices 0, …, m−1):
+|Σ_{j≠k} u_j \bar v_k/(j−k)| ≤ π‖u‖‖v‖.
+
+*Proof.* Let σ(θ) = i(π − θ) on (0, 2π), 2π-periodic; |σ| ≤ π. Its Fourier coefficients are σ̂(0) = 0 and, for ℓ ≠ 0,
+σ̂(ℓ) = (1/2π)∫_0^{2π} i(π−θ)e^{−iℓθ}dθ = (i/2π)·(2π/(iℓ)) = 1/ℓ. With A(θ) = Σ_j u_j e^{−ijθ}, B(θ) = Σ_k v_k e^{−ikθ}
+(trigonometric polynomials, so the termwise computation is exact):
+Σ_{j≠k} u_j\bar v_k/(j−k) = Σ_{j,k} u_j\bar v_k σ̂(j−k) = (1/2π)∫_0^{2π} σ A \bar B dθ, of modulus ≤ π‖A‖‖B‖ = π‖u‖‖v‖
+(Cauchy–Schwarz and Parseval in L²(dθ/2π)). ∎
+
+**Lemma 5.2 (PP).** Let P = Σ_{j<m} e^{ijDt}h_j, h_j ∈ E_{s0} with frequencies in [0, Λ0], h = (h_j)_j, H = ∫_I‖h‖²,
+T = 2π/D ≤ 1 and W = [a, a+T] ⊂ I. Then
+  |∫_W|P|² − ∫_W‖h‖²| ≤ 2T ∫_W ‖h'(t)‖‖h(t)‖ dt ≤ 2C_2M_0 T² H.
+So (PP) holds with c_4 = 2C_2M_0 ≤ 5C_2 max{M_0, M_0²}; the hypothesis T ≤ 1/4 is not needed (only W ⊂ I).
+
+*Proof.* |P(t)|² = ‖h(t)‖² + Σ_{j≠k} e^{i(j−k)Dt} h_j(t)\overline{h_k(t)}. For ℓ ∈ Z∖{0} let
+Ψ_ℓ(t) = (e^{iℓDt} − e^{iℓDa})/(iℓD). Then Ψ_ℓ' = e^{iℓDt} and Ψ_ℓ(a) = Ψ_ℓ(a+T) = 0 (e^{iℓDT} = e^{2πiℓ} = 1): this is the
+exact orthogonality over a full period. Integrating by parts (the h_j are smooth),
+∫_W e^{iℓDt}φ = −∫_W Ψ_ℓ φ' for φ = h_j\bar h_k. Hence
+  O := ∫_W(|P|² − ‖h‖²) = −(1/(iD)) ∫_W [S_t(h',h) − S_a(h',h) + S_t(h,h') − S_a(h,h')] dt,
+where S_τ(x, y) := Σ_{j≠k} e^{i(j−k)Dτ} x_j\bar y_k/(j−k), evaluated at x = h'(t) or h(t), y = h(t) or h'(t). Lemma 5.1 with
+u_j = x_j e^{ijDτ}, v_k = y_k e^{ikDτ} gives |S_τ(x,y)| ≤ π‖x‖‖y‖. So |O| ≤ (4π/D)∫_W‖h'‖‖h‖ = 2T∫_W‖h'‖‖h‖.
+By (Nik) and (Mar) applied to each h_j: for all t ∈ I, ‖h(t)‖² ≤ Σ_j sup_I|h_j|² ≤ C_2 Σ_j‖h_j‖_2² = C_2H and
+‖h'(t)‖² ≤ M_0² Σ_j sup_I|h_j|² ≤ M_0²C_2H. Hence ∫_W‖h'‖‖h‖ ≤ T·M_0C_2H. ∎
+
+(Without Hilbert's inequality, |Ψ_ℓ(t)| ≤ t − a would give an extra factor m; the Hilbert step is what makes the error
+independent of m.) **(PP): VALID**, with the claimed c_4 (indeed with 2C_2M_0 ≤ c_4).
+
+## 6. Proposition P9 — proof [proved here, conditional only on C1 (given as verified) and NT]
+
+**C1 as used.** For P ∈ E_n, n ≥ 2, with spread Λ and measurable E ⊂ I with |E| = y: if u = max{√y, (Λy/(n−1))^{1/3}} ≤ 1/2
+then sup_I|P| ≤ e^{7.2u(n−1)} sup_{I∖E}|P|. It also holds with |E| ≤ y: enlarge E inside I to a measurable E' with |E'| = y
+(possible for y ≤ 1); sup_{I∖E'}|P| ≤ sup_{I∖E}|P|.
+
+**Constants** (all depend only on s0, Λ0, κ; A_N is absolute):
+- C_2 = 2(2A_N)^{2(s0−1)}; M_0 = M_0(s0, Λ0) from Lemma 4.1 (any admissible Markov constant works); c_4 = 2C_2M_0 (or the
+  claimed 5C_2 max{M_0, M_0²}; the proof only uses that (PP) holds with c_4).
+- T_* = min{1/4, 2π/Λ0, 1/(4(C_2 + c_4))} (with 2π/Λ0 := +∞ if Λ0 = 0), D_* = 2π/T_*, K_A = κD_* + Λ0.
+- x_9 = min{1/16, 1/(16C_2²), 1/(256π²(κ+1)²), 1/(8K_A)}.
+- B_9(x) = 7.2·max{x^{1/4}, (2π(κ+1))^{1/3} x^{1/6}, (K_A x)^{1/3}} ≤ 7.2·max{1, (2π(κ+1))^{1/3}, K_A^{1/3}}·x^{1/6} for x ≤ 1.
+- C = √(2C_2) ≥ 2.
+
+**Claim.** For every D > 0, every P as in P9 and every measurable E ⊂ I with |E| ≤ x, 0 < x ≤ x_9:
+sup_I|P| ≤ C√m e^{B_9(x)(n−1)} sup_{I∖E}|P|.
+
+*Proof.* (F1) Every frequency of P lies in [0, (m−1)D + Λ0], so Λ(P) ≤ (m−1)D + Λ0 (also when frequencies of different
+blocks merge or cancel). (F2) By Cauchy–Schwarz and the bound ‖h(t)‖² ≤ C_2H of Lemma 5.2,
+sup_I|P| ≤ sup_t Σ_j|h_j(t)| ≤ √m sup_t‖h(t)‖ ≤ √(mC_2H). (F3) H > 0, since P ≢ 0.
+
+*Case A: D ≤ D_*.* By (F1) and m − 1 ≤ κ(n−1), Λ(P) ≤ κ(n−1)D_* + Λ0 ≤ K_A(n−1) (n − 1 ≥ 1). So
+u = max{√x, (Λ(P)x/(n−1))^{1/3}} ≤ max{√x, (K_Ax)^{1/3}} ≤ 1/2 (x ≤ 1/16, x ≤ 1/(8K_A)), and C1 gives
+sup_I|P| ≤ e^{7.2u(n−1)} sup_{I∖E}|P| with 7.2u ≤ B_9(x) (√x ≤ x^{1/4}); and C√m ≥ 1.
+
+*Case B: D > D_*.* Then T = 2π/D < T_*, so T < 1/4, TΛ0 < 2π and (C_2 + c_4)T < 1/4. Let W_i = [iT, (i+1)T],
+0 ≤ i < K := ⌊1/T⌋; these are the full periods in I, and |I ∖ ∪_i W_i| = 1 − KT < T. Call W_i good if |E ∩ W_i| ≤ √x·T.
+If b ≥ 1 periods are bad then b√xT < Σ_bad|E ∩ W_i| ≤ x, so the bad periods have total length bT ≤ √x. With G the union of
+the good periods, |I ∖ G| ≤ √x + T.
+*L² mass on G.* By Lemma 5.2 on each good period and KT ≤ 1: ∫_G|P|² ≥ ∫_G‖h‖² − Kc_4T²H ≥ ∫_G‖h‖² − c_4TH, while
+∫_{I∖G}‖h‖² ≤ |I∖G|·C_2H ≤ (√x + T)C_2H. Hence ∫_G|P|² ≥ H(1 − C_2√x − (C_2 + c_4)T) > H/2 (C_2√x ≤ 1/4).
+As ∫_G|P|² ≤ |G|·max_{good W} sup_W|P|² ≤ max_{good W} sup_W|P|², some good period W = [a, a+T] has sup_W|P|² > H/2.
+*C1 on W.* P_W(τ) := P(a + Tτ), τ ∈ I, lies in E_n with exactly n active frequencies Tρ and spread
+TΛ(P) ≤ 2π(m−1) + TΛ0 < 2πκ(n−1) + 2π ≤ 2π(κ+1)(n−1). E_W := {τ ∈ I : a + Tτ ∈ E} has |E_W| = |E ∩ W|/T ≤ √x. With y = √x:
+u_W = max{x^{1/4}, (TΛ(P)√x/(n−1))^{1/3}} ≤ max{x^{1/4}, (2π(κ+1))^{1/3}x^{1/6}} ≤ 1/2 (x ≤ 1/16,
+x ≤ 1/(256π²(κ+1)²)). C1: sup_W|P| = sup_I|P_W| ≤ e^{7.2u_W(n−1)} sup_{I∖E_W}|P_W| = e^{7.2u_W(n−1)} sup_{W∖E}|P|
+≤ e^{B_9(x)(n−1)} sup_{I∖E}|P|.
+*Conclusion.* By (F2), sup_I|P| ≤ √(mC_2H) < √(2mC_2)·sup_W|P| ≤ C√m e^{B_9(x)(n−1)} sup_{I∖E}|P|. ∎
+
+**Checks.** (i) Every constant is a function of (A_N, s0, Λ0, κ) only; nothing depends on D, m, n, E or P. (ii) B_9(x) =
+O(x^{1/6}) and B_9(0+) = 0. (iii) The large-D threshold must include T ≤ 2π/Λ0 (to get TΛ0 ≤ 2π ≤ 2π(n−1)); the small-D
+constant K_A then depends on κ, s0, Λ0 through D_*; both are fine for fixed (s0, Λ0, κ). (iv) √m ≤ (1 + κ(n−1))^{1/2} = e^{o(n)}.
+(v) The decomposition P = Σ e^{ijDt}h_j enters only through H and (PP); n enters only through C1 and m − 1 ≤ κ(n−1).
+(vi) Side remark (same proof): the threshold x^α·T, 0 < α < 1, gives B(x) = O(x^{α/3}); the claim's x^{1/6} is α = 1/2.
+
+**(P9): VALID** (given C1 and NT).
