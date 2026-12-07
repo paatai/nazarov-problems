@@ -24,7 +24,8 @@ def coronas(Y, n):
             gl, gi = top[l - 1][i // 2]
             YG = Y[gl][gi]
             if Y[l][i] > 2 * YG or Y[l][i] < 0.5 * YG:
-                top[l][i] = (l, i); kap[l][i] = kap[l - 1][i // 2] + 1
+                top[l][i] = (l, i)
+                kap[l][i] = kap[l - 1][i // 2] + (1 if (Y[l][i] > 2 * YG or not UP_ONLY) else 0)
             else:
                 top[l][i] = (gl, gi); kap[l][i] = kap[l - 1][i // 2]
     return top, kap
@@ -54,7 +55,18 @@ def check(p=3.0, n=10, theta=0.7):
         Lsum += np.repeat(dY[l] ** 2 * X[l] / Y[l], 2 ** (n - l))
     for l in range(n + 1):
         Csup = np.maximum(Csup, np.repeat(X[l] * Y[l] * theta ** (-kap[l].astype(float)), 2 ** (n - l)))
-    lhs = np.mean(Lsum ** rp * w); rhs = (32 * rp / (1 - theta)) ** rp * np.mean(Csup ** rp * w)
+    const = (96 if UP_ONLY else 32) * rp / (1 - theta)
+    lhs = np.mean(Lsum ** rp * w); rhs = const ** rp * np.mean(Csup ** rp * w)
+    # Carleson constant of alpha_I = q_I^2 theta^kappa(I) w.r.t. w, at every J (finite depth)
+    A = [np.zeros(2 ** l) for l in range(n + 1)]
+    worstC = 0.0
+    for l in range(n - 1, -1, -1):
+        own = (dY[l] / Y[l]) ** 2 * Y[l] * 2.0 ** -l * theta ** kap[l].astype(float)
+        A[l] = own + A[l + 1][0::2] + A[l + 1][1::2]
+        ratio = A[l] / (theta ** kap[l].astype(float) * Y[l] * 2.0 ** -l)
+        worstC = max(worstC, float(np.max(ratio)))
+    global WORSTC
+    WORSTC = max(WORSTC, worstC)
     # entropy identity at root
     ent = np.mean(w * np.log(w / Y[0][0]))
     phi = lambda a: 0.5 * ((1 + a) * np.log1p(a) + (1 - a) * np.log1p(-a))
@@ -62,9 +74,15 @@ def check(p=3.0, n=10, theta=0.7):
     return worst43, lhs / rhs, abs(ent - ssum) / max(ent, 1e-300), np.max(kap[n])
 
 
+UP_ONLY = False
+WORSTC = 0.0
+
 if __name__ == "__main__":
-    res = [check(p=p) for p in [2.5, 3.0, 4.0] for _ in range(15)]
-    print("max Lemma4.3 ratio (<=32):", round(max(r[0] for r in res), 3))
-    print("max Prop4.4 LHS/RHS (<=1):", f"{max(r[1] for r in res):.2e}")
-    print("max rel. error entropy identity:", f"{max(r[2] for r in res):.1e}")
-    print("max number of corona levels kappa:", max(r[3] for r in res))
+    for UP_ONLY in (False, True):
+        WORSTC = 0.0
+        res = [check(p=p) for p in [2.5, 3.0, 4.0] for _ in range(15)]
+        bound = (96 if UP_ONLY else 32) / (1 - 0.7)
+        print(f"UP_ONLY={UP_ONLY}: max Lemma4.3 ratio (<=32): {max(r[0] for r in res):.3f}; "
+              f"max Carleson const of q^2 theta^kappa: {WORSTC:.3f} (<= {bound:.1f} relative to theta^kappa(J) w(J)); "
+              f"max Prop LHS/RHS (<=1): {max(r[1] for r in res):.2e}; "
+              f"entropy rel.err {max(r[2] for r in res):.1e}; max kappa {max(r[3] for r in res)}")

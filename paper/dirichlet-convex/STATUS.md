@@ -192,4 +192,9 @@ constant 0.60 → 0.45. The reviser also corrected the translation pages of [Yu7
   `code/constants.py` rerun; [Yu75] translation pages corrected (233–235); [CoS], [Gu], [Yu75] data verified (see `REVISIONS.md`); clean
   three-pass build; main.tex md5 000ea833fd9f7934056fb1c0faf75301, main.pdf md5 eabbffc6cd6d582d819e1cd70a422479 (19 pp.). Awaiting confirmation
   by both referees.
+- 2026-12-07 02:56 PT: paper audit 1 re-review (round 1, main.tex md5 000ea833…): **PASS** — Theorem 1.6(a) with 0.45 VALID (key estimate derived first:
+  ∫_{R²∖Q} h⁻³ ≤ 2∫g⁻³ ≤ 4π/(ab²), giving ρ ≤ π/(2√2) + (√π/4)√(a/b) ≈ 1.1107 + 0.4431√(a/b); proof matches, roundings safe, numerics agree,
+  `constants.py` reproduces); [Gu]: the survey prints the integral squared, so the reviser is right (the auditor's first-power quotation was wrong;
+  either form is safe for sets inside the square), use in Problems 10.1–10.2 consistent; [CoS], [Gu], [Yu75] correct; clean build, PDF current,
+  metadata fine. Paper audit 2 re-review pending.
 

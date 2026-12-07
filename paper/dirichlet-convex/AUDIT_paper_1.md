@@ -424,3 +424,148 @@ Independent derivations: item 1 (Theorem 1.2 for every orientation) **VALID**; i
   absolute and L̃_λ(W) ≤ C′λ^{1/2}∫ρ^{1/2}(1 + o(1)) with an absolute C′, the two together would give the lower inequality with the
   absolute constant C/C′. For domains such as {x₁⁴ + x₂⁴ ≤ 1} the second bound should follow from (F6) away from the flat points.
   Podkorytov's 1991 almost-everywhere asymptotics for convex curves ([P7] in [Li06]) may be relevant.
+
+## Re-review (round 1)
+
+Re-reviewed files: `main.tex` (md5 000ea833fd9f7934056fb1c0faf75301, 816 lines), `main.pdf` (md5 eabbffc6cd6d582d819e1cd70a422479,
+19 pages), `REVISIONS.md` and `STATUS.md`. I compared `main.tex` with the audited version (md5 36407df2…) by a line diff. Line numbers in
+this section refer to the new `main.tex`. Of referee 2's report I read only its list of changes (§8), not its re-review. Scratch work is
+in `/tmp/rr1/`.
+
+**Verdict: PASS.** No required change remains. The strengthened Theorem 1.6(a) is fully justified (VALID). The bound of [Gu] is quoted
+in the form that [Li06, Theorem 1.4] prints, with the integral squared, and the paper uses it consistently.
+
+### R.1 Theorem 1.6(a) with 0.45 instead of 0.60: VALID
+The strengthening is my optional suggestion O1, which rests on §1.3 of this report. I re-derived the key estimate before reading the new
+proof.
+
+*Own derivation.* Let E be a centred ellipse with semi-axes a ≥ b along orthonormal directions u, v. Let
+h(ξ) = (a²(ξ·u)² + b²(ξ·v)²)^{1/2} and A = (ab/π)h^{−3/2}.
+1. Pointwise √(x+y) ≤ √x + √y and the Cauchy–Schwarz inequality on Q (|Q| = 1) give 𝒮(E) ≤ ∫_Q A + (∫_{R²∖Q} A²)^{1/2}, because the
+   squares Q + n, n ≠ 0, tile R²∖Q up to null sets. Here ∫_Q A = (π/2)Λ̃(E).
+2. Key estimate. If ξ ∉ Q, then |ξ| ≥ |ξ|_∞ > ½. In polar coordinates ξ = r(cos s·u + sin s·v) (Jacobian r), h = r·g(s) with
+   g(s)² = a²cos²s + b²sin²s. Hence
+   ∫_{R²∖Q} h^{−3} ≤ ∫_{1/2}^∞ r^{−2} dr · ∫_0^{2π} g^{−3} ds = 2∫_0^{2π} g^{−3} ds.
+   Since a ≥ b, g ≥ b. Moreover ∫_0^{2π} g^{−2} ds = 4∫_0^∞ dt/(a² + b²t²) = 2π/(ab), with t = tan s. Hence ∫_0^{2π} g^{−3} ≤ 2π/(ab²)
+   and ∫_{R²∖Q} h^{−3} ≤ 4π/(ab²). (Exactly, ab²∫_0^{2π} g^{−3} = 4E(k) with k² = 1 − b²/a², and E(k) ≤ π/2.) Therefore
+   ∫_{R²∖Q} A² = (ab/π)²∫_{R²∖Q} h^{−3} ≤ 4a/π.
+3. By Theorem 1.2(iii), Λ(E) ≤ 𝒮(E)/√2. By (6.1), Λ̃(E) ≥ (4√2/π)b^{1/2} for every orientation (verified in §1.3). So
+   ρ(E) = Λ/Λ̃ ≤ π/(2√2) + (4a/π)^{1/2}/(√2·(4√2/π)b^{1/2}) = π/(2√2) + (√π/4)(a/b)^{1/2} = 1.110721… + 0.443113…·(a/b)^{1/2},
+   which is at most 1.12 + 0.45(a/b)^{1/2}.
+
+*Comparison with the new proof (lines 491–506).* The structure and every constant agree. The paper proves ∫_0^π g^{−3} ≤ π/(ab²) with the
+substitution w = (a/b)cot s. I checked each step:
+- the substitution maps (0, π) onto R;
+- g² = b²sin²s·(1 + w²), sin²s = (1 + b²w²/a²)^{−1} and ds = −(b/a)sin²s dw;
+- the resulting integrand is (ab²)^{−1}(1 + b²w²/a²)^{1/2}(1 + w²)^{−3/2};
+- its bound by (ab²)^{−1}(1 + w²)^{−1} uses b ≤ a, and is the inequality g ≥ b written in the new variable.
+
+All roundings go in the safe direction:
+- 2/√π = 1.1283792 ≤ 1.1284;
+- 1.8006 ≤ 4√2/π = 1.8006326, a lower bound used in a denominator;
+- 1.1284/(√2·1.8006) = 0.4431297 ≤ 0.4432;
+- π/(2√2) = 1.1107207 ≤ 1.1108.
+
+The proof uses only Theorem 1.2(iii) and (6.1), both verified in round 0.
+
+*Numerics (mpmath, 25 digits).*
+- For a/b = 1, 1.5, 2, 4, 16, 64, 1024, the values of ab²∫_0^{2π} g^{−3} are 6.2831853, 5.28848, 4.84422, 4.28921, 4.02862, 4.00246 and
+  4.0000149. They equal 4E(k) and are at most 2π.
+- Without enlarging R²∖Q to {|ξ| ≥ ½}, the values of ab²∫_{R²∖Q} h^{−3}, maximised over seven orientations, are 11.3137, 9.6148, 8.9443,
+  8.2462, 8.0156, 8.00098 and 8.000004. All are below 4π = 12.566.
+- The new §6 lines of `code/constants.py` print the same angular values for a/b = 1, 4, 64, 1024.
+
+*Consistency.* The constant appears only in the statement (line 137). No "0.60", "0.5947" or "1.5142" remains in `main.tex`, and the row
+for Theorem 1.6(a) in `STATUS.md` is updated. No reversion is needed.
+
+### R.2 The bound of Gutierrez Gonzales [Gu]: the squared form is correct, and its use is consistent
+I read [Li06, Theorem 1.4] (p. 19) on the rendered page image, not only in the text layer. It says: "Assume that a convex set B is
+included into T². Then for sufficiently large N the inequality ‖S_{NB}‖ ≥ CN^{1/2}(∫_T √ρ(φ) dφ)²". The integral is squared.
+
+My report quoted the bound with the first power (§4.5 and R4(a)) and said that scaling removes the hypothesis B ⊂ T². That was a
+misquotation, and the reviser's text is right.
+- The squared form is not scale-invariant. Replacing W by tW multiplies (∫ρ^{1/2})² by t, while L_N(tW) = L_{tN}(W) grows like t^{1/2}.
+  That is why the hypothesis B ⊂ T² is needed. Scaling by an integer factor recovers only the qualitative bound L_N(W) ≥ c_W N^{1/2} for
+  larger W.
+- For B ⊂ T² the squared form is the weaker one. Indeed ∫ρ^{1/2} ≤ (2π∫ρ)^{1/2} ≤ (2π·8π)^{1/2} = 4π, because ∫ρ dφ is at most the
+  perimeter of ∂B, which is at most 8π. So the paper's statement is true whichever form [Gu] itself contains. I could not consult [Gu]
+  itself.
+
+Use in §10:
+- Lines 701–705, after Problem 10.1, quote the bound "according to [Li06, Theorem 1.4]". They restrict it to convex bodies
+  W ⊂ (−π,π)² with 0 ∈ int W, which is a special case of the survey's hypothesis. They keep "for all sufficiently large N", "a constant
+  C > 0", the survey's definition of ρ, and the absence of smoothness assumptions. ‖S_{NB}‖ is L_N(B) in the paper's normalisation
+  (checked in round 0).
+- "This bounds L_N(W) from below by a multiple of N^{1/2} unless ρ = 0 almost everywhere" is correct, because (∫ρ^{1/2})² > 0 exactly
+  when ρ is not a.e. zero.
+- "It does not compare L_N(W) with L̃_N(W)" is correct. Because the bound is not scale-invariant, it cannot give the absolute constant
+  asked for in Problem 10.1.
+- Line 716, under Problem 10.2 ("For the lower half see also the bound of [Gu] quoted after Problem 10.1"), is a pointer and adds no
+  claim.
+- Line 707 ("The simplest cases in which the inequality with c = 1 is open are") is as in my R4(b).
+
+My optional suggestion O8 assumed the first-power form with an absolute constant, so it lapses. Declining it was right.
+
+### R.3 New and corrected references
+- **[CoS]** (lines 742–744): Trans. Amer. Math. Soc. 266 (1981), no. 2, 617–627. This agrees with the DOI record of
+  10.1090/S0002-9947-1981-0617555-7 and with zbMATH 0503.42019, including the title "L^p norms of certain kernels on the N-dimensional
+  torus". I checked the citation in the article itself, using an archived copy of the publisher's PDF (10 pages, kept in `/tmp`):
+  - The introduction (p. 617) says that Yudin [12] proved ‖F_R‖₁ = O(R^{(N−1)/2}) "if f is the characteristic function of a closed
+    balanced set C, whose boundary has finite upper Minkowski measure". This supports line 184, "Yudin for balanced sets … with boundary
+    of finite upper Minkowski measure".
+  - Example 1 (p. 619): if S is open and bounded and its boundary has finite upper Minkowski measure, then 1_S satisfies (3)–(6) with
+    n = α = β = 0 ("This example corresponds to the case considered by Yudin [12]"). Condition (7) is imposed only when n ≥ 1.
+  - Theorem 1(a) has γ = min(1, α + ½, β + 3/2) = ½ and, for N = 2, p_f = 2N/(N + 2(n + γ)) = 4/3. For p = 1 it gives
+    ‖F_R‖₁ ≤ A·R^{1/2}.
+  - So "[CoS, Theorem 1 and Example 1] for all bounded open sets" is exact.
+- **[Gu]** (lines 750–752) agrees with zbMATH 0831.42004 and with the reference list of [Li06].
+- **[Yu75]** (line 809): the DOI 10.1007/BF01149012 resolves to V. A. Yudin, "Behavior of Lebesgue constants", Math. Notes 17, no. 3,
+  233–235 (1975). zbMATH 0321.42016 and reference [12] of [CoS] give the same pages. [Li06] gives 369–374 for the translation, which is
+  wrong, and the same Russian pages, 401–405, as the paper. The correction is right.
+
+### R.4 Checks (a)–(e)
+**(a) Required changes of both reports.** All are applied correctly and completely.
+- A1-R1 (line 685) is applied verbatim.
+- A1-R2 and A2-R1 (line 184) are merged into one sentence in referee 2's wording, with "in the penultimate paragraph of its last
+  section". This matches the text of [LPS], checked in round 0.
+- A1-R3 (line 184) gives Yudin's bound for balanced sets, with the definition, and [CoS] for all bounded open sets (see R.3).
+- A2-R2 (line 184) adds "for a ≥ b and λb ≥ 1" and "with an absolute constant C".
+- A1-R4(a)–(d) (lines 701–707, line 716 and the new bibitem) is applied with the correct squared form (see R.2).
+
+**(b) Applied optional changes.** All are correct, and the only new mathematical claim is Theorem 1.6(a) (R.1).
+- A1-O3 (line 656) is supported by `code/direct.txt`: 4.646572 against 4.646136 is 0.94·10⁻⁴ in relative terms.
+- A1-O4 (line 176) is applied.
+- A1-O5 (line 243): the argument is now complete, since the set of points near which F vanishes is open, nonempty and closed in the
+  connected set U.
+- A1-O6 is applied as part of A2-R2.
+- A1-O7 is applied in referee 2's form, "see [Li06, §1 and Theorem 4.2]". The reason is sound: [Li06, Theorem 1.3] is Liflyand's own
+  result, and the sentence does not name him.
+- A2-O1 (lines 160 and 701), A2-O2 (line 477) and A2-O3 (lines 160 and 420) are applied.
+- A2-O4 (lines 117 and 475) is correct: for C ≥ 0, a > 2e^{C/0.0864} ≥ 2 > b = 1, and the proof gives ρ(a,1) ≥ 0.0864·log(a/2) > C.
+- A2-O7 (line 184), "for convex W also Podkorytov's bound above", is correct: the sections of a convex set are intervals, and λb ≥ 1 for
+  large λ.
+
+**(c) Declined items.** The reasons are sound.
+- A1-O2 would improve only a constant, at the cost of rewriting a statement and its proof.
+- A1-O8 rests on a wrong premise (see R.2).
+- A2-O5 would replace a verified argument with no gain.
+- A2-O6 would add a statement that no result needs.
+
+**(d) Build and metadata.**
+- Three pdflatex passes on a copy in `/tmp` all exit with status 0. The log has no warnings, no undefined references and no overfull or
+  underfull boxes. The PDF has 19 pages.
+- A rebuild with SOURCE_DATE_EPOCH set to the committed CreationDate (2026-12-07 10:35:07 UTC) and FORCE_SOURCE_DATE=1 is bit-identical
+  to the committed `main.pdf` (md5 eabbffc6…). So the committed PDF is current.
+- pdfinfo shows Author "Curated by Paata Ivanisvili" and an empty Creator and Producer. The `\author` line (line 43) is unchanged.
+- The paper directory contains no auxiliary files.
+- The writing rule of `targets/ROLES.md` holds. Apart from the standard acknowledgment (line 735), which is unchanged and identical in 41
+  other papers, `main.tex`, `STATUS.md` and `REVISIONS.md` name no company or product. A publisher in a bibliographic entry and the DOI
+  registry named in `STATUS.md` are not technology companies, AI labs or their products.
+
+**(e) Code.** I reran `code/constants.py` single-threaded (taskset -c 0, OMP/OPENBLAS/MKL_NUM_THREADS=1) from a copy in `/tmp`.
+- It exits with status 0 after about 1 s, and its output is byte-identical to `code/constants.txt`.
+- The new §6 lines give 6.28318530718, 4.28921088758, 4.00246366504 and 4.00001491121 for a/b = 1, 4, 64, 1024, together with
+  2/√π = 1.1283791671 and 1.1284/(√2·1.8006) = 0.443129674492. These agree with my independent values in R.1.
+
+**Note for the curator (not a change to the paper).** `STATUS.md` line 82 still says "to be re-checked" for the strengthened constant.
+This re-review has checked it.

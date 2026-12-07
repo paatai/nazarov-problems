@@ -436,3 +436,32 @@ bound is not far from sharp there; for a ≫ b the exact value over {|ξ| ≥ ½
 ρ(E) ≤ π/(2√2) + 1.128379/(√2·1.8006)·(a/b)^{1/2} = 1.110721… + 0.443122…(a/b)^{1/2} ≤ 1.12 + 0.45(a/b)^{1/2}.
 (With the exact Λ̃ lower bound 4√2/π instead of 1.8006 the coefficient is exactly √π/4 = 0.443113….) **The strengthened statement is true.**
 
+*Comparison with the new proof (`main.tex` lines 492–506, read after the above): VALID.* I checked each step.
+- **Inclusion.** ℝ²∖Q ⊂ {|ξ| ≥ ½}.
+- **Polar coordinates.** These are taken in the orthonormal frame (u, v), and h(ξ) = r g(s) with g(s) = (a²cos²s + b²sin²s)^{1/2}. The
+  bound ∫_{1/2}^∞ r^{−2}dr · ∫_0^{2π}g^{−3} = 2∫_0^{2π}g^{−3} = 4∫_0^π g^{−3} is correct, since g has period π.
+- **Substitution.** On (0, π), w = (a/b)cot s is a decreasing C¹ bijection onto ℝ, with sin s > 0. We have
+  a²cos²s + b²sin²s = b²sin²s(1 + w²), sin²s = (1 + b²w²/a²)^{−1} and ds = −(b/a)sin²s dw. These give
+  ∫_0^π g^{−3} = (ab²)^{−1}∫_ℝ(1 + b²w²/a²)^{1/2}(1 + w²)^{−3/2}dw ≤ π/(ab²), because b ≤ a.
+- **Constants.** 4a/π, 2/√π = 1.1283792 ≤ 1.1284, 1.1284/(√2·1.8006) = 0.4431297 ≤ 0.4432, π/(2√2) = 1.1107207 ≤ 1.1108, and
+  1.1108 + 0.4432√t ≤ 1.12 + 0.45√t.
+- **The other steps of §6 are unchanged.** These are Theorem 1.2(iii), the tiling and Cauchy–Schwarz step, and (6.1); they were checked
+  in round 1. Theorem 1.6(a) needs only E centred, which Theorem 1.2 covers for every orientation.
+
+The paper's route (polar coordinates and the substitution, the same as referee 1's §1.3) differs from mine (a linear change of variables
+and the inclusion {|y| ≥ ½} ↦ {|z| ≥ b/2}). Both give exactly 4π/(ab²).
+
+*Numerical cross-check (evidence only; `/tmp/aud2/rr1/tail_check.py`).*
+- **Method.** I computed ab²∫_{ℝ²∖Q}h^{−3} exactly as a one-dimensional integral. In the direction θ the ray leaves Q at radius
+  1/(2max(|cos θ|, |sin θ|)), so the value is ∫_0^{2π}2max(|cos θ|, |sin θ|)·ab²·h(θ)^{−3}dθ.
+- **Range.** a/b ∈ {1, 1.5, 2, 4, 16, 64, 256, 1024}, and 25 orientations of the major axis, φ = kπ/48, 0 ≤ k ≤ 24.
+- **Results.** The maximum is 11.313708 = 8√2 (the disc). For a/b = 2 the values lie between 8.485 and 8.944, and for a/b = 1024
+  between 5.662 and 8.000. All are below 4π = 12.566371; the old bound was 16√2 = 22.627417.
+- **`code/constants.py`.** It prints ab²∫_0^{2π}g^{−3} = 2π, 4.28921088758, 4.00246366504 and 4.00001491121 for a/b = 1, 4, 64,
+  1024. These equal 4E(k) with k² = 1 − b²/a², and all are ≤ 2π as claimed.
+
+*Dependants.* No occurrence of 0.60, 0.5947, 1.5142 or 16√2 remains in `main.tex`. Line 144, Remark 1.9(2) and Problem 10.3 use only
+the order (a/b)^{1/2}, so they are unaffected.
+
+**Verdict on the strengthening: fully justified; no reversion is needed.**
+
