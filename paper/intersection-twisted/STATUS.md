@@ -70,7 +70,7 @@ Numbering is as in the compiled paper. "Verified" refers to `AUDIT.md`: the host
 | Remark 3.2 | n = 2: ρ_{I²K}(u) = 2(ρ_K(u) + ρ_K(−u)); equality in Lemma 3.1 iff K = −K (then c = 4) | BEYOND (item 1) |
 | Theorem A, Cor. 1.2 | n ≥ 3: I^m K = TK ⇒ K is a centred ellipsoid; [B_d] is the only fixed and the only periodic point in 𝕊_d | short consequence of known results (the scalar case is Lin26 + MSY); verified (T2, hostile) |
 | Remark 3.3 | Borel version up to null sets: measurability, symmetry of the incidence measure for Borel functions, null sets, positivity of \|I^j K\|, then [MSY25, Remark 1.4] | verified with fix F1; the written measure-theoretic details are BEYOND (item 8) |
-| Prop. 4.1 | n ≥ 2, without MSY: (a) I^m K = TK ⇒ I²K = cK; (b) I²K = TK ⇒ I²K = \|det T\|^{1/n}K; (c) I²K = cRK, R ∈ O(n) ⇒ RK = K and R(IK) = IK | NEW as far as we can tell (for T = c·Id and even m, (a) is in [Lin26, Thm 1.2]); verified (T3; hostile for (c)) |
+| Prop. 4.1 | n ≥ 2, without MSY: (a) I^m K = TK ⇒ I²K = cK; (b) I²K = TK ⇒ I²K = \|det T\|^{1/n}K; (c) I²K = cRK, R ∈ O(n) ⇒ RK = K and R(IK) = IK | NEW as far as we can tell (for T = c·Id and every m, (a) is in [Lin26, Thm 1.2], applied to I^{2m}K = c′K); verified (T3; hostile for (c)) |
 | Lemma 4.2 | I^m(AB_n) = c_m(A) A^{(m)} B_n, with c_m(A) = ω_{n−1}^{e_m}\|det A\|^{f_m} | verified (T4) |
 | Prop. 4.3 | (a) solutions are exactly the AB_n with T = c_m(A)A^{(m)}VA^{−1}, V ∈ O(n); (b) a solution exists iff T = λA^{(m)}VA^{−1}; sAB_n is a solution iff s^N = λ/c_m(A); (c) the volume of every solution is ω_n ω_{n−1}^{−n/(n−2)} \|det T\|^{1/N}, and λ = \|det T\|^{1/n} for even m | NEW as far as we can tell; verified in the blind's corrected form (T4, hostile) |
 | Cor. 4.4 | (a) even m: T is diagonalizable over ℂ with all eigenvalues of modulus \|det T\|^{1/n}; (b) odd m: T is congruent to an orthogonal matrix, and its cosquare is similar to an orthogonal one; (c) a definite symmetric part gives admissibility for odd m; (d) T = [[1,2],[0,−1]]⊕1 | NEW as far as we can tell; (a)–(c) and (d) for odd m verified (constructor consequences (i)–(iii), T4, hostile); (d) for even m BEYOND (item 2) |
@@ -178,6 +178,6 @@ of the paper is taken from them.
   - Table 2 and the statements in §8.2 match the output.
 
 ## Status
-**Paper audit 1: PASS WITH MINOR REVISIONS** (R1 [FNRZ10] title; R2 cross-reference in Remark 3.3; R3 scope of Lin's result (every period
-after doubling); R4 §8.2 wording vs Table 2; R5 abstract phrasing; all 9 beyond-the-list items hold). Paper audit 2 (bc-3c7f87fa…) running;
-revisions will be applied together after it.
+**Both paper audits PASS WITH MINOR REVISIONS** (audit 1: R1–R5; audit 2: R1–R6; all 9 beyond-the-list items valid); revised in round 1
+(see `REVISIONS.md`): `main.tex` md5 05e1ad4a885cb1689849e60426471ca5, `main.pdf` md5 7029196e8948cb6dff99e65a435322b5 (17 pp.; was 16).
+Confirmation of the inserted text by both auditors running.
