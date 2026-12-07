@@ -22,7 +22,7 @@ small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16).
 
 ## Papers in progress
 - bernoulli-factory (N185): paper written (14 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (18:13, 18:24 PT); revisions applied (18:41 PT); re-reviews running.
-- zygmund-union (N132): writer running (bc-256d86c9…).
+- zygmund-union (N132): paper written (15 pp.); paper audits 1, 2 running (bc-75a25a7a…, bc-451ea748…).
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -50,7 +50,7 @@ PAUSED).
 - bernoulli-factory (P047-Q1 / N185): SOLVED (16:49 PT): HNP Conjecture 34 VERIFIED (all r ≥ 0; fair-coin reading). Paper written (14 pp.); paper audits running.
 - zygmund-union (P005-Q3 / N132): VERIFIED partial (17:45 PT; hostile + blind): weak ⇔ strong; shifted case uniform in r and J translates;
   anchored unions incl. two lacunary sequences; k-arc sets uniformly in the spectra; essential spectrum; (S) ⇔ Lemma S ⇔ k-uniformity. Question open.
-  Paper writer running (bc-256d86c9…).
+  Paper written (15 pp.); paper audits running.
 For each completed constructor: hostile audit (+ literature) and blind reconstruction in parallel; then paper writer; then two paper audits;
 any statement a writer adds beyond the verified list gets its own blind check before the paper can be final.
 

@@ -69,4 +69,6 @@ Comm. Math. Phys. 402 (2023), no. 2, 1513–1549 (zbMATH 1528.42012; Theorem 4.3
 **Draft complete; awaiting two independent paper audits.**
 
 ## Audits
-- (none yet)
+- 2026-12-06 18:52 PT: paper audit 1 (bc-75a25a7a…) and paper audit 2 (bc-451ea748…) launched. Statements beyond the verified list get blind checks:
+  audit 1 re-derives the sharpness claims of Remarks 6.2–6.3 (and checks the explicit constants of Remark 5.2); audit 2 re-derives the direct proof
+  of Corollary 1.4 and the anchoring bound of Remark 5.5 (and checks Example 5.4, Corollary 5.3) before reading the paper's arguments.
