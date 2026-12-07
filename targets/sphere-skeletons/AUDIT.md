@@ -32,3 +32,23 @@ nothing there was changed afterwards (later edits: rigor and citation fixes, lis
 the reconstruction counts as level 1.
 Status: S1–S4 blind-verified (S3 with the correction); hostile audit (bc-797d7d24…) running.
 
+## Hostile audit (all claims + literature; bc-797d7d24…, `audit_hostile.md`), finished 2026-12-07 11:07 PT — recorded by the coordinator
+**No fatal error.** VALID: Theorem 1(a)–(d), (f); Propositions 2, 3; Lemmas 3.1–3.3 (3.3 avoids the gap in Khavinson–Neumann noted by
+Luce–Sète–Liesen); Theorem 4; Theorem 5(i), (ii); dipoles; Platonic configurations (tetrahedron, octahedron, icosahedron; cube and
+dodecahedron numerical, reproduced); nested chains. VALID WITH FIXES: Theorem 1(e) (F1 wording; F2 the argument that distinct separatrices reach
+a zero from distinct directions), Theorem 5(iii) and petals (F4: Lemmas 3.1–3.2 hold with a zero at ∞), petals (prove the loops are not
+nested); Lemma P correctly tagged missing (F3: index the covering sentence by the saddle connection); F6 cosmetic. Numerics (own code): all
+explicit configurations reproduced; no configuration with M > 2N − 4 for N = 4–20; random sampling for N = 3, 4 finds only the types
+Conjecture C predicts. Literature: Theorem 1(c) is Holden–Peres–Zhai Prop. 1; Proposition 2 is Sun 2013, Thm 1.4 (equivalent form); Theorem 4
+uses the Khavinson–Neumann method, Lemma 3.2's test appears in local form in a 2017 paper on spin coherent states, and Kidambi–Newton
+(Physica D, 2000) bound the critical points by (N−1)² + 1 = 5N − 10 for N = 3, 4 (so Theorem 4 is partly known); new as far as we can tell:
+Theorem 4 for N ≥ 5, Theorem 1(f), and the skeleton results of Theorem 5 and §5.
+
+## Coordinator's conclusion (2026-12-07 11:07 PT)
+- **VERIFIED (hostile + blind):** Theorem 1 (structure on the sphere: connected skeleton, N disc faces of area 4π/N, S = N + M − 2, isthmus ⇔
+  loop saddle; (e) with F1, F2; (f)), Proposition 2 (a.s. nondegenerate critical points), Lemmas 3.1–3.2 (critical points = fixed points of
+  z ↦ conj(R(z)); a NONDEGENERATE critical point is a maximum iff |R′| < 1 — blind correction), Theorem 4 (M ≤ 2N − 4, S ≤ 3N − 6,
+  #crit ≤ 5N − 10; sharp for N = 3, 4, 6, 12), Theorem 5 (𝒯₁, 𝒯₂ exact; figure-eight and theta in 𝒯₃; 𝒯₃ within six maps). Hostile-only:
+  Proposition 3 (realisation principle), Lemma 3.3, families (dipoles, Platonic, petals with fixes, nested chains).
+- **N069: PARTIAL** — open: 𝒯₃ = {figure-eight, theta} (conditional on Conjecture C) and 𝒯_N for N ≥ 4; Lemma P.
+

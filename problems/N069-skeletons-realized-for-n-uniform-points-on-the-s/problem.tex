@@ -37,7 +37,8 @@ Section~12.4 ``The skeleton topology'', Question~12.6 (p.~53 of the arXiv v3 PDF
 (2) Attributed in N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\
 Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238~\cite{HPZ21}, Section~1.1, paragraph before Theorem~4.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: structure theorem and the bound $M\le2N-4$ for
+all $N$; the realized skeletons for $N\le2$; two realized skeletons for $N=3$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -97,7 +98,29 @@ configurations of positive measure.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial
+
+\begin{quote}
+\textbf{Structure (every $N$, almost every configuration).} The skeleton is connected; its faces are the $N$ basins, which are topological
+discs of spherical area $4\pi/N$ (known \cite[Proposition~1]{HPZ21}); the numbers $M$ of maxima and $S$ of saddles satisfy $S=N+M-2$; and a saddle is
+an isthmus of the skeleton exactly when it lies on a loop. Almost surely all critical points are nondegenerate (known in an equivalent form).
+
+\textbf{Critical points.} In a chart where no $a_i$ is at $\infty$, with $p(z)=\prod(z-a_i)$, the critical points of $V$ are the fixed points of the
+anti-holomorphic map $z\mapsto\overline{R(z)}$, $R=p'/(Np-zp')$, and a nondegenerate critical point is a maximum exactly when it is attracting
+($|R'|<1$). By an argument of Khavinson--Neumann type, $M\le2N-4$, $S\le3N-6$, and there are at most $5N-10$ critical points ($N\ge3$); these bounds are
+attained for $N=3$ and for the vertices of the regular tetrahedron, octahedron and icosahedron. (For $N=3,4$ the total count also follows from a
+bound of Kidambi--Newton, 2000.)
+
+\textbf{Small $N$.} For $N=1$ the skeleton is a single vertex and for $N=2$ it is determined exactly. For $N=3$ both the figure-eight (one vertex with
+two loops) and the theta (two vertices joined by three edges) occur with positive probability, and every skeleton for $N=3$ belongs to an explicit
+list of six embedded maps.
+
+\noindent\emph{Still open:} whether only the figure-eight and the theta occur for $N=3$ (supported by random sampling); the classification for
+$N\ge4$; a lemma excluding persistent saddle connections (Lemma P).
+\end{quote}
+
+Audit record: \texttt{targets/sphere-skeletons/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/sphere-skeletons/}).
 
 \begin{thebibliography}{99}
 \bibitem{HPZ21} N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\

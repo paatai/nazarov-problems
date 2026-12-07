@@ -127,3 +127,12 @@ Hard: (S0)(ii) (codimension-one phenomenon in a finite-parameter family), exclus
 | L9 | Conjecture C: the zero graph $G$ is simple ($K$ 3-edge-connected); $\mathcal T_N=\{G^*: G$ connected simple plane map on $N$ vertices$\}$ | [conjecture] |
 | L10 | $\approx1.04\cdot10^5$ samples, $N=3..8$: no non-simple $G$, no loop saddle, no degree-2 maximum; type lists = prediction for $N=3,4$; $N=5$: 14 of 25 predicted, none outside | [numerical] |
 | L11 | a.s. MS via first-order Melnikov conditions | [failed] |
+
+## Fixes after the hostile audit and the blind reconstruction (2026-12-07 11:07 PT)
+- Lemma 3.2: "a local maximum iff |R′(z₀)| < 1" holds for NONDEGENERATE critical points only (degenerate maximum at a = {±1/√3, ±i}, z = 0).
+- F1, F2 (Theorem 1(e)): wording; add that distinct separatrices reach a zero from distinct directions. F3 (Lemma P): index the covering
+  sentence by the saddle connection. F4 (Theorem 5(iii), petals): Lemmas 3.1–3.2 hold with a zero at ∞; petals: prove the loops are not
+  nested. F6 cosmetic.
+- Literature: Theorem 4 partly known (Kidambi–Newton 2000: (N−1)² + 1 critical points, = 5N − 10 for N = 3, 4); Theorem 1(c) = HPZ Prop. 1;
+  Proposition 2 = Sun 2013, Thm 1.4.
+

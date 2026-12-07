@@ -1415,8 +1415,20 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every skeleton is connected with N disc faces of equal area, S = N + M − 2 saddles, and an isthmus exactly at loop saddles; critical points are the fixed points of an anti-holomorphic rational map, so there are at most 2N − 4 maxima and 5N − 10 critical points in total (sharp for N = 3, 4, 6, 12; partly known for N = 3, 4); for N = 1, 2 the realized skeletons are determined, and for N = 3 the figure-eight and the theta both occur with positive probability, within an explicit list of six candidate maps; open: whether only these two occur for N = 3 (a conjecture supported by sampling), and N ≥ 4'
   openness_file: catalog/openness/C1_random_zeros.md
+  target: sphere-skeletons
+  progress: partial
+  result: partial
+  short_title: Skeletons of gravitational allocation for N random points on the sphere
+  keywords:
+  - gravitational allocation
+  - random points on the sphere
+  - basin boundaries
+  - critical points
+  - anti-holomorphic dynamics
+  - Morse–Smale flows
+  - embedded graphs
 - id: N070
   slug: asymptotic-normality-of-n-r-h-for-every-h-c-1-0
   title: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$
