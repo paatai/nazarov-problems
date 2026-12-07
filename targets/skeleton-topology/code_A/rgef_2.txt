@@ -1,0 +1,2 @@
+samples 2000  real crit 8765  (max 2924, saddle_h 4032, saddle_v 1809)
+upper separatrices: to real zero 0, to non-real zero 1809, escaped 0, stalled 0

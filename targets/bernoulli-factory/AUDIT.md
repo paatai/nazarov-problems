@@ -11,4 +11,9 @@ Interpretation: (ii) read as (ii′) — the literal integrality condition (ii) 
 - Launched 2026-12-06 16:18 PT (bc-81d7fe7e…, `audit_hostile.md`). Pending.
 
 ## Blind reconstruction (level 2)
-- Launched 2026-12-06 16:18 PT (bc-213e1055…, `blind_reconstruction.md`). Pending.
+- Launched 2026-12-06 16:18 PT; finished 16:39 PT (`blind_reconstruction.md`). Theorem A **VALID WITH FIXES**: independent complete proof for all
+  r ≥ 0 (dyadic degrees; gaps filled by elevation, HNP Lemma 9; rounding to (ii′) preserves consistency).
+- Discrepancies (with the coordinator's condensed lemma summary): a per-step consistency bound n → n+1 with a fixed D is false (r = 0,
+  f = 1/2 + c|y − 1/2|: middle coefficient of f_{n+1} − E f_n is −c/(2n), ratio c√(n+1)); the dyadic bound O(Δ_{2n}^α) holds and suffices —
+  constructor_A's proof is dyadic (Proposition 10, Lemma 11). The barrier's lower bound is not needed. Constants: K1 with M/r!, K2 with 2^{j−1} j!.
+  The literal (ii) is impossible at p = 0, so (ii′) is the right reading.

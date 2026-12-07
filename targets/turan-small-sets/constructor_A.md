@@ -1,6 +1,6 @@
 # Constructor A — W001-Q6 (N234): Turán's lemma with exponent B(|E|)n, B(0+)=0
 
-Version 2 (§6 written; §7 numerics preliminary). Notation as in `NOTE.md` §2: $\mathcal E_n$, active frequencies, spread $\Lambda=\Lambda(P)$, $I=[0,1]$,
+Version 3 (§5bis new: Lemma PV, Lemma CC, P6, P7, splitting lemma S; §6 reformulations and gap; §7 numerics). Notation as in `NOTE.md` §2: $\mathcal E_n$, active frequencies, spread $\Lambda=\Lambda(P)$, $I=[0,1]$,
 $x=|E|$, and
 $$L(\varepsilon):=\log\frac{1+\sqrt\varepsilon}{1-\sqrt\varepsilon}=2\,\mathrm{artanh}\sqrt\varepsilon=\mathrm{arcosh}\frac{1+\varepsilon}{1-\varepsilon},\qquad\rho_x=e^{L(x)} .$$
 Mechanism assigned to A: reduction to the polynomial-like regime (Hadamard factorization in a *local window* around the maximum
@@ -15,12 +15,16 @@ point + the sharp measurable Remez inequality for algebraic polynomials), plus a
 | P3 | Periodic case: frequencies in $\omega\mathbb Z$, $\omega\ge2\pi$: $\sup_I|P|\le\sqrt n\,e^{2A(n-1)x}\sup_{I\setminus E}|P|$ ($x\le\frac13$) | [conditional on Nazarov's complete Turán lemma on $\mathbb T$ (published, OTAA 113, 2000; constant $A$ unspecified)] (§4) |
 | P4 | $E$ of small diameter: $E\subset[a,a+\delta]$: $B=4\,\mathrm{arcosh}(1+\frac{4\delta}{1-\delta})\le8\sqrt{2\delta/(1-\delta)}$; $E\subset[1-\delta,1]$: $B=4L(\delta)$; $\epsilon_n=\log(C n)$ | [conditional on Zhang, arXiv:2607.10501v2, Thm 1.1 (unrefereed)] (§5) |
 | P5 | $E$ a union of at most $m$ intervals: $B_m(x)=8\sqrt3\,(4x)^{1/(2m)}$ for $x\le x_m$ | [conditional on Zhang] (§5) |
+| PV | Positive variation of $\arg q$ over disjoint zero-free intervals of a unit interval: $\le(4\pi+1)(n'-1)+(3+\frac2\pi)\sigma$ (frequencies in $[0,\sigma]$) | [proved] (§5bis) |
+| P6 | Polynomial-like cluster ($\sigma\le\kappa(n-2)$) + one outlier at **any** distance, measurable $E$: $\sup_I|p|\le33e^{7.2u(n-1)}\sup_{I\setminus E}|p|$, $u=\max\{\sqrt x,((25.8+4.44\kappa)x)^{1/3}\}$ | [proved] (§5bis) |
+| P7 | Two polynomial-like clusters at any distance, measurable $E$: Q6 with $B(x)=O(x^{1/6})$, $\epsilon_n=o(n)$ | [proved] (§5bis) |
 | E | Q6 $\Leftrightarrow$ $L^2$ concentration bound $\int_{I\setminus F}|P|^2\ge e^{-\varphi(|F|)n-o(n)}\int_I|P|^2$, $\varphi(0+)=0$ (Nazarov's remark (i) on an interval) | [proved, given Erdélyi's Nikolskii inequality] (§6.1) |
 | L0 | $\|P\|_{L^0(I)}\le e^{6.76(n-1)x/(1-x)}\|P\|_{L^0(I\setminus E)}$ (geometric means) — does not imply Q6 | [proved] (§6.2) |
 | G | Remaining gap: measurable $E$ with many components and $\Lambda|E|\gtrsim n$ (non-periodic); smallest missing lemma = Lemma M (§6.4) | [to prove] |
 
 What T1/C1/T2 say about a counterexample: it must have $\Lambda(P)|E|\ge c\,n$ (spread at least of order $n/|E|$); with P4/P5
-(conditional) also $E$ must have unboundedly many components as $|E|\to0$; with P3, $P$ must not be periodic of period $\le1$.
+(conditional) also $E$ must have unboundedly many components as $|E|\to0$; with P3, $P$ must not be periodic of period $\le1$; with P6/P7,
+its frequencies must not form one or two polynomial-like clusters (plus at most one outlier) — at least three groups are needed.
 
 ## 1. Tools (exact statements)
 **(R) Remez inequality** (E. J. Remez, 1936; see Borwein–Erdélyi, *Polynomials and Polynomial Inequalities*, GTM 161, Springer
@@ -138,6 +142,94 @@ The interval $[t_*,1]$ is covered by $[t_*,t_*+d_k+|G_k|]$ and at most one more 
 $\frac12\le d_k(1+\frac1\eta)+x\le x(2+\frac1\eta)^k+x\le x((3/\eta)^m+1)$ (as $\eta\le1$). With $\eta=3(4x)^{1/m}$: $(3/\eta)^m=\frac1{4x}$, so the right
 side is $\frac14+x<\frac12$ (since $4x\le(\eta/3)^m<1/12$), a contradiction. $\square$
 
+## 5bis. Two separated clusters, measurable $E$ (Lemma PV, Propositions P6, P7) [proved — new in v3, needs audit]
+Mechanism: on $I\setminus E$ a near-cancellation $A\approx-B$ between two clusters forces $\arg(A/B)$ to stall while $e^{i\Omega t}$ rotates; a
+polynomial-like sum can supply only $O(n+\sigma)$ of total *positive* argument increase on $I$, while the stalling needs $\Omega\cdot|\text{set}|$.
+
+**Lemma PV (positive variation of the argument).** Let $q\in\mathcal E_{n'}$ ($n'\ge1$) have all frequencies in $[0,\sigma]$, and let $[a_1,b_1],\dots,[a_r,b_r]$
+be disjoint closed subintervals of an interval $I_0$ of length $1$ on which $q$ has no zeros; let $\Delta_i$ be the increase of a continuous
+branch of $\arg q$ on $[a_i,b_i]$. Then
+$$\textstyle\sum_i\Delta_i\le V(n',\sigma):=(4\pi+1)(n'-1)+(3+\frac2\pi)\sigma .$$
+*Proof.* Translate so that $I_0=[-\frac12,\frac12]$. If $n'=1$, $q=ce^{i\lambda t}$, $\lambda\in[0,\sigma]$, and $\sum\Delta_i\le\lambda$. Let $n'\ge2$, active frequencies
+$\lambda_1<\dots<\lambda_{n'}$. Replacing $q$ by $e^{-i\lambda_1t}q$ lowers $\sum\Delta_i$ by $\lambda_1\sum(b_i-a_i)\le\lambda_1$ and replaces $\sigma$ by $\sigma'=\lambda_{n'}-\lambda_1$; as
+$V(n',\sigma')+\lambda_1\le V(n',\sigma)$, we may assume $\lambda_1=0$, $\lambda_{n'}=\sigma$. Factor as in (Fa) with $W=1$: $q=Ce^{\beta z}QR$, $N=\deg Q\le n'-1+\sigma/\pi$ (La(a)),
+$\Sigma_1:=\sum_{|\mathrm{Re}z_j|>1}|\mathrm{Re}z_j|^{-2}\le(n'-1)+2\sigma/\pi$ (turan-constant Lemma `lem:far`, valid for every $W>0$), and
+$|R'/R(z)|\le|z|\Sigma_1/(1-W')$ for $|\mathrm{Re}z|\le W'<1$ (eq. `logder`).
+*Step 1 ($\mathrm{Im}\beta$).* Take $a\in(-\frac12-\epsilon,-\frac12)$, $b\in(\frac12,\frac12+\epsilon)$ with no zeros of $q$ on the lines $\mathrm{Re}z=a,b$, and $h\in(0,\epsilon)$ with no
+zeros on $H=[a,b]+ih$. Let $\Delta_H$ be the increase of $\arg q$ along $H$. As $\mathrm{Im}z\to+\infty$, $q(z)=c_1(1+o(1))$, and as $\mathrm{Im}z\to-\infty$,
+$q(z)=c_{n'}e^{i\sigma z}(1+o(1))$, uniformly for $\mathrm{Re}z\in[a,b]$. The argument principle on $[a,b]\times[h,Y]$ and on $[a,b]\times[-Y,h]$ ($Y\to\infty$; zero counts
+$\ge0$), with La(b) on the four vertical sides, gives $-2\pi(n'-1)\le\Delta_H\le\sigma(b-a)+2\pi(n'-1)$. Along $H$, $\arg e^{\beta z}$ increases by $(b-a)\mathrm{Im}\beta$,
+each factor $z-z_j$ of $Q$ turns by less than $\pi$, and $|\Delta_H\arg R|\le\frac{\Sigma_1}{1/2-\epsilon}\int_a^b(|t|+h)dt$. Since $b-a>1$ and $\beta$ does not depend on
+$\epsilon$, letting $\epsilon\to0$: $|\mathrm{Im}\beta|\le\sigma+2\pi(n'-1)+\pi N+\Sigma_1/2$.
+*Step 2.* On each $[a_i,b_i]$, $\arg q=\mathrm{const}+t\,\mathrm{Im}\beta+\sum_{j\in\mathcal N}\arg(t-z_j)+\arg R(t)$. For fixed $j$, $t\mapsto\arg(t-z_j)$ is nondecreasing on $\mathbb R$
+with total increase $\pi$ if $\mathrm{Im}z_j>0$, nonincreasing if $\mathrm{Im}z_j<0$, and locally constant off $z_j$ if $z_j\in\mathbb R$; so its increases over disjoint
+zero-free intervals sum to $\le\pi$. And $\sum_i|\Delta_i\arg R|\le\int_{-1/2}^{1/2}|R'/R|\le2\Sigma_1\int_{-1/2}^{1/2}|t|dt=\Sigma_1/2$ ($W'=\frac12$). Hence
+$\sum_i\Delta_i\le|\mathrm{Im}\beta|+\pi N+\Sigma_1/2\le\sigma+2\pi(n'-1)+2\pi N+\Sigma_1\le(4\pi+1)(n'-1)+(3+\frac2\pi)\sigma$. $\square$
+
+**Lemma CC (no near-cancellation on a large set).** Let $A\in\mathcal E_{n_A}$ have frequencies in $[0,\sigma_A]$, $B=e^{i\Omega t}B_0$ with $B_0\in\mathcal E_{n_B}$
+having frequencies in $[0,\sigma_B]$, $\Omega>\sigma_A$, $A,B\not\equiv0$. Let $0<\eta\le\frac1{16}$, $\eta'=\arcsin\eta$, and let $Y\subset I$ be measurable with
+$|A+B|\le\eta|B|$ on $Y$. Then
+$$\Omega\bigl(|Y|-\tfrac{4\eta'}\pi\bigr)\le V(n_A,\sigma_A)+V(n_B,\sigma_B)+2\eta'\bigl(4n_An_B-1\bigr)+\tfrac{4\eta'}\pi\sigma_B .$$
+*Proof.* On $Y$, $B\ne0$ and $F:=-A/B$ satisfies $|F-1|\le\eta$, so $|\arg F|\le\eta'$ (mod $2\pi$). Let $\Sigma=\{t\in I:A(t)B(t)\ne0,\ |\arg F(t)|\le\eta'\ (\mathrm{mod}\ 2\pi)\}\supset Y$,
+with components $J_1,\dots,J_r$. *Counting.* $\arg F=\arg(-A\bar B)$. Every endpoint of a $J_i$ interior to $I$ is a zero of $g_+g_-$, $g_\pm:=\mathrm{Im}(e^{\mp i\eta'}(-A\bar B))$:
+either $|\arg F|=\eta'$ there, or $AB=0$ there (if $AB\ne0$ at a limit point of $J_i$ then $|\arg F|\le\eta'<\frac\pi2$ there and the point belongs to $J_i$).
+The frequencies of $A\bar B$ lie in $[-\Omega-\sigma_B,\sigma_A-\Omega]\subset(-\infty,0)$, those of its conjugate in $(0,\infty)$, and the extreme term of $A\bar B$ is a
+single nonzero product; so $g_\pm\in\mathcal E_{2n_An_B}\setminus0$ with spread $\le2(\Omega+\sigma_B)$, and La(a) on the strip $|\mathrm{Re}z-\frac12|\le\frac12$ gives at most
+$2n_An_B-1+(\Omega+\sigma_B)/\pi$ zeros in $I$ for each sign. Distinct components have distinct right endpoints, so $r\le4n_An_B-1+2(\Omega+\sigma_B)/\pi$.
+*Argument.* Choose closed $[a_i,b_i]\subset J_i$ with $\sum(b_i-a_i)\ge|\Sigma|-\epsilon$. On $J_i$ the continuous branch of $\arg F$ stays in one interval
+$[2\pi k-\eta',2\pi k+\eta']$, so $\Delta_{[a_i,b_i]}\arg A-\Delta_{[a_i,b_i]}\arg B\ge-2\eta'$, i.e. $\Delta_i\arg A+\Delta_i\arg\tilde B\ge\Omega(b_i-a_i)-2\eta'$, where
+$\tilde B=e^{i\sigma_Bt}\overline{B_0}\in\mathcal E_{n_B}$ has frequencies in $[0,\sigma_B]$ and $\arg\tilde B=\sigma_Bt-\arg B_0$ (so $-\Delta_i\arg B_0\le\Delta_i\arg\tilde B$). Summing and
+applying Lemma PV to $A$ and to $\tilde B$ on $I_0=I$: $\Omega(|Y|-\epsilon)-2\eta'r\le V(n_A,\sigma_A)+V(n_B,\sigma_B)$. Insert the bound on $r$ and let $\epsilon\to0$. $\square$
+
+**Proposition P6 (polynomial-like cluster + one outlier at any distance).** Let $n\ge3$, $p=q+ce^{i\Omega t}$ with $q\in\mathcal E_{n-1}$ having
+frequencies in an interval of length $\sigma$, $d=\mathrm{dist}(\Omega,\text{that interval})$, and $E\subset I$ measurable, $|E|=x\le\frac1{10}$, $S=I\setminus E$.
+(i) If $d>17.2n+3.44\sigma$, then $|c|\le16\sup_S|p|$ and $\sup_I|p|\le33\,\frac{\sup_I|q|}{\sup_S|q|}\,\sup_S|p|$.
+(ii) If $\sigma\le\kappa(n-2)$ and $u:=\max\{\sqrt x,((25.8+4.44\kappa)x)^{1/3}\}\le\frac12$, then for **every** $\Omega$: $\sup_I|p|\le33\,e^{7.2u(n-1)}\sup_S|p|$.
+
+*Proof.* (i) Using $t\mapsto e^{i\sigma t}\overline{(\cdot)}$ if needed and a frequency shift (neither changes $|p|$), $q$ has frequencies in $[0,\sigma]$ and
+$\Omega=\sigma+d>\sigma$. Suppose $|c|>16m_S$, $m_S=\sup_S|p|$. Lemma CC with $A=q$, $B=ce^{i\Omega t}$ ($n_B=1$, $\sigma_B=0$), $\eta=\frac1{16}$, $Y=S$, $|Y|\ge0.9$,
+$\eta'<0.06255$: $0.8203\,\Omega\le V(n-1,\sigma)+0.1251(4n-5)\le14.07n+3.637\sigma$, so $\Omega\le17.16n+4.434\sigma$, contradicting $d>17.2n+3.44\sigma$.
+Hence $|c|\le16m_S$, $\sup_S|q|\le17m_S$ and $\sup_I|p|\le\sup_I|q|+|c|\le33\frac{\sup_I|q|}{\sup_S|q|}m_S$ (if $q|_S\equiv0$ then $q\equiv0$).
+(ii) If $d>17.2n+3.44\sigma$, use (i) and C1 for $q$ ($n-1$ terms, spread $\le\kappa(n-2)$, so its $u_q\le\max\{\sqrt x,(\kappa x)^{1/3}\}\le u$). Otherwise
+$\Lambda(p)\le\sigma+d\le17.2n+4.44\sigma\le(25.8+4.44\kappa)(n-1)$ (as $n\le1.5(n-1)$), and C1 applies to $p$. $\square$
+
+**Proposition P7 (two polynomial-like clusters at any distance).** Let $p=A+B$, $A\in\mathcal E_{n_A}$, $B\in\mathcal E_{n_B}$, $n=n_A+n_B$, the frequencies of $A$
+in $[0,\sigma_A]$, those of $B$ in $[\Omega,\Omega+\sigma_B]$, $\Omega>\sigma_A$, with $\sigma_A\le\kappa(n_A-1)$, $\sigma_B\le\kappa(n_B-1)$ (read $\sigma=0$ if one term), $\kappa\le1$.
+Let $E\subset I$, $|E|=x$, $S=I\setminus E$, and $g:=x+\sqrt x\le\frac14$. Put $u(y)=\max\{\sqrt y,(\kappa y)^{1/3}\}$ and assume
+$v:=\max\{u(g),(2(16.3+9\kappa)\sqrt x+2\kappa x)^{1/3}\}\le\frac12$. Then
+$$\sup_I|p|\le\frac{8\pi(n^2+4)}{\sqrt x}\,e^{14.4\,v\,n}\,\sup_S|p| ,$$
+and on this class Q6 holds with $B(x)=15.4\,v(x)=O(x^{1/6})$ and some $\epsilon_n=o(n)$ (remark (b)).
+
+*Proof.* Let $m_S=\sup_S|p|$, $r_A=e^{7.2u(x)(n_A-1)}$, $r_B(y)=e^{7.2u(y)(n_B-1)}$ (C1; $u(y)\le v\le\frac12$ for $y\le g$).
+*Level set of $B$.* $G:=\{|B|\ge\lambda\sup_I|B|\}$ with $\lambda=1/(2r_B(g))$ has $|G|\ge g$ (else C1 with exceptional set $G$ gives $\sup_I|B|\le r_B(g)\lambda\sup_I|B|$).
+*Far case* $\Omega>\Omega_*:=(16.3n+4.4\sigma_A+4.6\sigma_B)/\sqrt x$. Let $\eta=\sin\frac{\sqrt x}{8n_An_B+8}$ ($\le\frac1{16}$) and suppose $\sup_S|B|>m_S/(\lambda\eta)$. On
+$Y=S\cap G$ ($|Y|\ge g-x=\sqrt x$): $|B|\ge\lambda\sup_S|B|>m_S/\eta$, so $|A+B|\le m_S<\eta|B|$. Lemma CC with $\eta'=\frac{\sqrt x}{8n_An_B+8}$: $\frac{4\eta'}\pi\le\frac{\sqrt x}6$,
+$2\eta'(4n_An_B-1)\le\sqrt x\le1$, $\frac{4\eta'}\pi\sigma_B\le\frac{\sigma_B}6$, hence $\frac56\sqrt x\,\Omega\le13.57(n-2)+3.64\sigma_A+3.81\sigma_B+1$, i.e. $\Omega\le\Omega_*$: contradiction.
+So $\sup_S|B|\le\tau m_S$ with $\tau=\frac{2r_B(g)}\eta\le\frac{2\pi(n^2+4)}{\sqrt x}r_B(g)$ (as $\sin s\ge\frac{2s}\pi$ and $n_An_B\le\frac{n^2}4$), $\sup_S|A|\le(1+\tau)m_S$, and
+$\sup_I|p|\le r_A\sup_S|A|+r_B(x)\sup_S|B|\le(r_A+r_B(x))(1+\tau)m_S\le4e^{7.2u(x)n}\tau m_S\le\frac{8\pi(n^2+4)}{\sqrt x}e^{7.2(u(x)+u(g))n}m_S$.
+*Near case* $\Omega\le\Omega_*$. Then $\Lambda(p)\le\Omega_*+\sigma_B\le(16.3+9\kappa)n/\sqrt x+\kappa n$, so $\Lambda(p)x/(n-1)\le2(16.3+9\kappa)\sqrt x+2\kappa x$ ($n\ge2$), and C1
+for $p$ gives $\sup_I|p|\le e^{7.2v(n-1)}m_S$. $\square$
+
+*Remarks.* (a) P6/P7 are the cases $m=2$ of Lemma M (§6.4), for measurable $E$, with no restriction on the distance between the clusters.
+(b) *Removing $x^{-1/2}$ (Q6 needs $\epsilon_n$ independent of $E$).* Since $v(y)\ge y^{1/6}$, the equation $\log(1/y)=2v(y)n$ has a solution $x_n$ with
+$x_n\to0$ and $v(x_n)\to0$ as $n\to\infty$. A set of measure $x$ also has measure $\le x':=\max\{x,x_n\}$, and P7 is monotone in the bound on $|E|$;
+apply it with $x'$: $\frac12\log\frac1{x'}\le v(x')n$, so $\log\frac{\sup_I|p|}{\sup_S|p|}\le15.4\,v(x)\,n+\bigl[15.4\,v(x_n)n+2\log n+5\bigr]$ whenever P7's hypotheses hold
+at $x'$ (true for $n\ge n_1(\kappa)$); for $n<n_1$ Nazarov's bound $(A/(1-x))^{n-1}$ is a constant. So on the two-cluster class Q6 holds with
+$B(x)=15.4\,v(x)=O(x^{1/6})$ and $\epsilon_n=o(n)$.
+(c) **Splitting lemma S** [proved; it is the far case of P7 verbatim]. For arbitrary $A\in\mathcal E_{n_A}$ (frequencies in $[0,\sigma_A]$) and
+$B\in\mathcal E_{n_B}$ (frequencies in $[\Omega,\Omega+\sigma_B]$), let $r_A(y),r_B(y)$ be the worst ratios $\sup_I/\sup_{I\setminus G}$ over measurable $G$ with $|G|\le y$.
+If $x+\sqrt x\le\frac14$ and $\Omega>(16.3n+4.4\sigma_A+4.6\sigma_B)/\sqrt x$, then for $|E|=x$:
+$\sup_I|A+B|\le(r_A(x)+r_B(x))\bigl(1+\frac{2\pi(n^2+4)}{\sqrt x}r_B(x+\sqrt x)\bigr)\sup_{I\setminus E}|A+B|$. (No polynomial-like assumption is used.)
+So Q6 passes from the two sides to the sum across any gap $\gg(n+\text{spreads})/\sqrt x$; with a bounded number of such splits this covers
+hierarchically separated unions of boundedly many polynomial-like clusters.
+(d) The method does not iterate cheaply: each split costs $\mathrm{poly}(n/x)\,r_B(x+\sqrt x)$, so depth $\gg n/\log(n/x)$ is useless, and the gap must
+dominate the spread of *both* sides; $m\ge3$ clusters with comparable gaps (e.g. lattice centres $0,D,2D$) are not covered — there the
+near-cancellation $q_0+zq_1+z^2q_2\approx0$, $z=e^{iDt}$, is excluded by a circle-Remez argument in $z$ only after freezing the slow variable, and
+freezing costs errors at the level of $\sup|P|$, i.e. exponentially larger than the values being propagated (unless $D\ge e^{cn}$).
+(e) [numerical] Lemma PV checked on 400 random/adversarial sums ($n'\le8$, $\sigma\le80$; zeros placed just above the real axis; dominant far
+terms; progressions): worst observed ratio (positive variation)/$V$ $=0.26$ (`code_A/check_pv.py`); the coefficient $3+\frac2\pi$ of $\sigma$ is loose
+(truth $\approx1$ for $a+be^{i\sigma t}$, $|b|>|a|$).
+
 ## 6. Reformulations, the $L^0$ remark, failed routes, and the remaining gap
 
 ### 6.1 Proposition E (sup form $\Leftrightarrow$ $L^2$ form) [proved, given the cited Nikolskii inequality]
@@ -190,16 +282,19 @@ mean $1$, sup $2^{n-1}$; yet its Q6 loss is only $\approx(n-1)\pi^2x^2/8$.
 - **F9 Averaging the power-sum recurrence over random steps**: the averaged weights are exponentially large.
 
 ### 6.4 The hard core and the smallest missing lemma [to prove]
-**What remains.** By C1 (pointwise form, see below), P3, P4/P5 (conditional), a counterexample $\sup_{I\setminus E}|P|\le e^{-cn}\sup_I|P|$ must have:
-$\Lambda(P)|E|\ge(c/7.2)^3(n-1)$; $E$ with unboundedly many components; $P$ not periodic of period $\le1$; and — by C1 rescaled to any
+**What remains.** By C1 (pointwise form, see below), P3, P4/P5 (conditional), P6/P7, a counterexample $\sup_{I\setminus E}|P|\le e^{-cn}\sup_I|P|$ must have:
+$\Lambda(P)|E|\ge(c/7.2)^3(n-1)$; $E$ with unboundedly many components; $P$ not periodic of period $\le1$; frequencies not forming $\le2$
+polynomial-like clusters (nor two groups split by a gap $\gg(n+\text{spreads})/\sqrt{|E|}$, given Q6 for each group: lemma S); and — by C1 rescaled to any
 window $K\ni t_*$, $K\subset I$ (spread $\Lambda|K|$, relative measure $x_K=|E\cap K|/|K|$; for $\Lambda|K|\le n-1$ one has $u\le x_K^{1/3}$) — $E$ must have
 relative density $x_K\ge\min\{\frac18,(c/7.2)^3\}$ in **every** window $K\ni t_*$ with $\Lambda|K|\le n-1$, where $t_*$ is a maximum point.
 (T1's proof bounds $\sup_K|P|/\sup_{K\setminus E}|P|$ for any window $K$; it uses $t_*$ only through $\sup_I|P|=\sup_K|P|$.)
 
-**Smallest missing lemma (two scales).** The first configuration not covered by T1/C1 or P3 is *separated polynomial-like clusters*:
+**Smallest missing lemma (two scales).** The natural class beyond T1/C1 and P3 is *separated polynomial-like clusters* (P6/P7 settle $m=2$):
 $$P(t)=\sum_{c=1}^m e^{i\omega_ct}q_c(t),\qquad q_c\in\mathcal E_{n_c}\text{ with frequencies in }[0,\kappa(n_c-1)],\ \textstyle\sum n_c=n,\qquad|\omega_c-\omega_{c'}|\ge D\ (c\ne c').$$
-*Lemma M [to prove].* For every $\eta>0$ there are $\kappa_\eta,x_\eta>0$ such that for all such $P$ with $\kappa\le\kappa_\eta$, all $D\ge2\pi$ and all $E$
-with $|E|\le x_\eta$: $\sup_I|P|\le e^{\eta n+o(n)}\sup_{I\setminus E}|P|$.
+*Lemma M [to prove for $m\ge3$; proved for $m=2$ by P7, and for $m=2$, $n_2=1$ by P6].* For every $\eta>0$ there are $\kappa_\eta,x_\eta>0$ such that for all
+such $P$ with $\kappa\le\kappa_\eta$, all $D\ge2\pi$ and all $E$ with $|E|\le x_\eta$: $\sup_I|P|\le e^{\eta n+o(n)}\sup_{I\setminus E}|P|$.
+The smallest open instance is $m=3$ with comparable gaps (e.g. centres $0,D,2D$ with $D\gg n/\sqrt x$; for $D\le n/\sqrt x$ C1 gives $B=O(x^{1/6})$):
+Lemma CC needs the gap to dominate the spread of both sides, which fails for both splits $\{0\}\,|\,\{D,2D\}$ and $\{0,D\}\,|\,\{2D\}$.
 - For $D\to\infty$ with $E$ *fixed*, Lemma M holds with the polynomial-like rate: the phases $(\omega_ct)_c$ wind fast, so on every
   neighbourhood of a density point of $I\setminus E$ the sup of $|P|$ tends to $\sup_\phi|\sum_ce^{i\phi_c}q_c(t)|$ over the closure of the phase
   orbit, and for each fixed phase vector $t\mapsto\sum_ce^{i\phi_c}q_c(t)$ is polynomial-like (frequencies in $[0,\kappa(n-1)]$), so T2 applies.

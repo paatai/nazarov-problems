@@ -1,0 +1,526 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On two questions of Nazarov about large spaces in the coefficient problem},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Sp}{S_{+}}
+\newcommand{\cK}{\overline{K}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Sol}{Sol}
+\raggedbottom
+
+\begin{document}
+
+\title[Two questions of Nazarov on large spaces]{On two questions of Nazarov about large spaces in the coefficient problem}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42C05, 46B20; Secondary 52A21, 42A16}
+\keywords{Coefficient problem, large spaces, Bessel systems, plank problem, Bang's lemma, duality, cotype}
+
+\begin{abstract}
+Let $\{\psi_j\}$ be an orthonormal system in $L^2(T,\mu)$, where $\mu$ is a probability measure, and let $X\subset L^2(T,\mu)$ be a Banach space with $\|f\|_2\le\|f\|_X$. Nazarov calls $X$ large if for every sequence of positive numbers $a_j$ with $\sum_ja_j^2=1$ some $F\in X$ satisfies $|(F,\psi_j)|\ge a_j$ for all $j$. In his paper on the Bang solution of the coefficient problem he recalls an old conjecture that characterizes large spaces by a dual condition, and which he and others believe to be false. He also remarks that it is not known whether largeness with respect to all finite subsystems, with a uniform bound for the norm, implies largeness. Both questions remain open, and we do not settle them. We show that the conjecture holds if and only if the finite-subsystem question has a positive answer and the following question about symmetric convex bodies $K$ in the Euclidean unit ball of $\R^m$ has a positive answer: if, for every positive unit vector $a$, the vector $c\,a$ is dominated coordinatewise by a convex combination of vectors $(|v_1|,\dots,|v_m|)$ with $v\in K$, is every such $a$ dominated by a single one with $v\in C(c)K$, where $C(c)$ does not depend on $m$? In particular, a negative answer to the finite-subsystem question disproves the conjecture, and a negative answer to the finite-dimensional question yields, by gluing finite blocks, a counterexample that is reflexive and has an $L^2$-closed unit ball. The finite-dimensional question has a positive answer for unconditional bodies, for ellipsoids, where the optimal $C(c)$ is of order $c^{-2}$, and, by Nazarov's theorem, for images of $L^p$-balls, $2\le p\le\infty$. The finite-subsystem question has a positive answer when the set of coefficient sequences of the unit ball of $X$ is closed or solid, and whenever, for some enumeration of the system, the sections of its closure by all finite intervals of coordinates are uniformly large; this covers the case of uniformly bounded coordinate projections. We also observe that the conjecture fails for incomplete normed spaces, and that a positive answer to the finite-dimensional question would show that every Banach space of cotype~$2$ has a property asked about by K.~Ball.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Large spaces}
+Let $(T,\mu)$ be a probability space, write $(f,g)=\int_Tfg\,d\mu$ for real functions $f,g\in L^2=L^2(T,\mu)$, and let $\{\psi_j\}_{j\in I}$ be real functions in $L^2$ indexed by a countable set $I$. Let $X\subset L^2$ be a linear space of functions with a norm such that $\|f\|_2\le\|f\|_X$ for $f\in X$. In Part~1 of \cite{Na}, where $\{\psi_j\}$ is an orthonormal system, Nazarov introduced the following notion (lines 48--53):
+\begin{quote}
+``\emph{We will call the space $X$ large (with respect to the system $\{\psi_j\}$) if for every sequence $\{a_j\}$ of positive numbers satisfying $\sum_ja_j^2=1$ there exists a function $F\in X$ such that $|(F,\psi_j)|\ge a_j$ for every $j$.}''
+\end{quote}
+Since $\sum_j(F,\psi_j)^2\le\|F\|_2^2\le\|F\|_X^2$, a space is large when Bessel's inequality is the only restriction on the size of the coefficients of its elements. From the end of Part~1 on, Nazarov assumes only that $\{\psi_j\}$ is a \emph{Bessel system}:
+\begin{equation}\label{eq:bessel}
+\Bigl\|\sum_jc_j\psi_j\Bigr\|_2\le\Bigl(\sum_jc_j^2\Bigr)^{1/2}\qquad\text{for all finitely supported $(c_j)$}.
+\end{equation}
+His main theorem \cite[Part~2]{Na} says that if \eqref{eq:bessel} holds, $2\le p\le\infty$, $\frac1p+\frac1q=1$ and $\|\psi_j\|_q\ge\beta>0$ for all $j$, then for every sequence of positive numbers $a_j$ with $\sum_ja_j^2=1$ there is $F\in L^p(T)$ with
+\begin{equation}\label{eq:nazarov}
+\|F\|_p\le\Bigl(\frac{3\pi}2\Bigr)^{1-2/p}\beta^{-2}\le5\beta^{-2}\qquad\text{and}\qquad|(F,\psi_j)|\ge a_j\ \text{ for every $j$}.
+\end{equation}
+The condition $\|\psi_j\|_q\ge\beta$ is necessary, because $|(F,\psi_j)|\le\|F\|_p\|\psi_j\|_q$. In Part~3 he proves that if $T$ is a topological space and the space $C(T)$ of bounded continuous functions, with the supremum norm, is dense in $L^2(T)$, then $C(T)$ is large whenever \eqref{eq:bessel} holds and $\int_T|\psi_j|\,d\mu\ge\beta>0$ for all $j$. For $C(\T)$ and the trigonometric system this is the theorem of de~Leeuw, Kahane and Katznelson \cite{dLKK}. Nazarov's proofs adapt Bang's solution of the plank problem \cite{Bg}. Whether the space $U(\T)$ of functions with uniformly convergent Fourier series is large under the same assumptions was left open in \cite[Part~5]{Na}.
+
+\subsection{The two questions}
+After the definition, Nazarov writes (Part~1, lines 70--100, omitting lines 86--96):
+\begin{quote}
+``Which spaces are large and which are not ? There exists the following Conjecture: \emph{$X$ is large iff there is a constant $c>0$ such that for every sequence $\{b_j\}$ of positive numbers satisfying $\sum_jb_j^2=1$ one can find $f\in X$ such that
+\[
+\|f\|_X=1\quad\text{and}\quad\sum_jb_j|(f,\psi_j)|\ge c.
+\]}
+The conjecture means that the set of sequences $\{\,\{|(f,\psi_j)|\}:f\in X,\ \|f\|_X\le1\}$ (which is star-like with respect to the origin, but by no means convex) can be treated up to a certain extent as a convex set and one may switch from the problem to its dual and back.
+
+In most cases when $X$ is known to be large (including those we will add below to the existing list) it is very easy to see that the element $f$ solving this dual problem exists. [\dots]
+
+Despite the conjecture above is quite old, there has been found no evidence of that the fact so general should hold. So, a lot of people now (me among them) believe that it is false.''
+\end{quote}
+The omitted lines say that $U(\T)$ is an exception: for it, checking the dual condition ``is only a very little bit easier then to solve the coefficient problem itself''. In Part~3, in the subsection ``From boundedness to continuity'' (lines 622--637), after the proof that $L^\infty(T)$ is large, he writes:
+\begin{quote}
+``If $T$ is a topological space and the space $C(T)$ of bounded continuous functions (with the same norm as in $L^\infty$) is dense in $L^2(T)$, there is a temptation to improve the constructed function $g$ with large Fourier coefficients to a continuous one.
+
+Indeed, if the set $\{\psi_j\}$ is finite, all we need is to take the new function $F'\in C(T)$ sufficiently close to $F$ in $L^2$-norm. We can do it for any finite system with uniform estimate for the norm, the space $C(T)$ is complete and therefore $\dots$ nothing follows ! One of many strange things connected with the problem is that nobody can prove or disprove the result that general (namely, it is not known whether it is always enough to check that $X$ is large with respect to all finite subsystems of the system $\{\psi_j\}$ (which you may assume even exactly orthogonal) with uniform estimate for the norm to conclude that $X$ is large).''
+\end{quote}
+Nazarov then proves by a direct argument that $C(T)$ is large.
+
+\noindent We quote from the English AMS-\TeX{} file \texttt{coe.tex} of \cite{Na} that the author posted on his web page; an archived copy of 22 March 2023 is cited in the bibliography. The file has five parts (``Possible introduction'', ``Between $L^2$ and $L^\infty$'', ``Beyond $L^\infty$'', ``How Bang solved the plank problem'' and ``Concluding remarks (written a year later)''), which we call Parts~1--5, and we give locations by the line numbers of the file. We could not compare it with the printed translation, so we give no page numbers.
+
+To state the two questions precisely we use the following terms. For $J\subset I$ let $\Sp(J)$ be the set of $a\in\ell^2(J)$ with $a_j>0$ for all $j\in J$ and $\sum_{j\in J}a_j^2=1$.
+
+\begin{definition}\label{def:main}
+Let $C,c>0$.
+\begin{enumerate}
+\item[(i)] $X$ is \emph{$C$-large} if for every $a\in\Sp(I)$ there is $F\in X$ with $\|F\|_X\le C$ and $|(F,\psi_j)|\ge a_j$ for all $j\in I$.
+\item[(ii)] $X$ satisfies $(D_c)$ if for every $b\in\Sp(I)$ there is $f\in X$ with $\|f\|_X=1$ and $\sum_{j\in I}b_j|(f,\psi_j)|\ge c$. It satisfies (D) if it satisfies $(D_c)$ for some $c>0$.
+\item[(iii)] $X$ is \emph{finitely $C$-large} if for every finite set $J\subset I$ and every $a\in\Sp(J)$ there is $F\in X$ with $\|F\|_X\le C$ and $|(F,\psi_j)|\ge a_j$ for all $j\in J$.
+\end{enumerate}
+\end{definition}
+
+Condition (D) is the condition of the conjecture. In (ii) the requirement $\|f\|_X=1$ may be replaced by $\|f\|_X\le1$: such an $f$ is nonzero, and $f/\|f\|_X$ does at least as well. In (iii) nothing is required of the coefficients $(F,\psi_j)$ with $j\notin J$; this is our reading of ``large with respect to all finite subsystems \dots\ with uniform estimate for the norm''. Nazarov notes (Part~1, lines 58--68) that a large space is $C$-large for some $C$ (Lemma~\ref{lem:uniform} below). Taking $a=b$ then gives (D) with $c=1/C$ (Corollary~\ref{cor:trivial}). So the content of the conjecture is the converse implication.
+
+\begin{question}[Nazarov's duality conjecture]\label{q:duality}
+Let $X\subset L^2(T)$ be a Banach space with $\|f\|_2\le\|f\|_X$ for $f\in X$, and let $\{\psi_j\}_{j\in I}$ be an orthonormal system. If $X$ satisfies \textup{(D)}, must $X$ be large?
+\end{question}
+
+\begin{question}[Finite subsystems]\label{q:finite}
+Let $X$ and $\{\psi_j\}_{j\in I}$ be as in Question~\ref{q:duality}, with $I$ infinite. If $X$ is finitely $C$-large for some $C<\infty$, must $X$ be large?
+\end{question}
+
+Nazarov speaks of ``some other space of functions'' (Part~1, lines 37--39) and does not require completeness. Without it, however, both statements fail for a trivial reason: the linear span of an infinite orthonormal system, with the $L^2$ norm, satisfies $(D_c)$ for every $c<1$ and is finitely $1$-large, but it is not large (Proposition~\ref{prop:normed}). All spaces considered in \cite{Na} are complete; the iteration of de~Leeuw, Kahane and Katznelson described in Part~1 uses completeness (``$\sum_k\|F_k-F_{k+1}\|_X<+\infty$ which is more than enough for the existence of the limit'', lines 148--150); and the second quotation singles it out. So we read both questions for Banach spaces. The parenthesis ``(which you may assume even exactly orthogonal)'' says that the second question is open already for orthonormal systems, while the setting of Part~3 is that of Bessel systems. Both questions have the same answer for orthonormal and for Bessel systems (Remark~\ref{rem:bessel}).
+
+The core of Question~\ref{q:duality} is a question about finite-dimensional convex bodies. Let $\R^m=\ell^2(\{1,\dots,m\})$, let $B_2^m$ be its closed unit ball, write $\Sp(m)=\Sp(\{1,\dots,m\})$ and $|v|=(|v_1|,\dots,|v_m|)$, and let inequalities between vectors be meant coordinatewise. For a compact convex set $K\subset B_2^m$ that is symmetric ($K=-K$), possibly lower-dimensional, and for $a\in\Sp(m)$, put
+\[
+\lambda_a(K)=\min\{\lambda\ge0:\ \text{there is $v\in\lambda K$ with $|v|\ge a$}\},\qquad L(K)=\sup_{a\in\Sp(m)}\lambda_a(K),
+\]
+with $\min\emptyset=\infty$, and
+\[
+d(K)=\inf_{b\in\Sp(m)}\ \max_{v\in K}\ \sum_{j=1}^mb_j|v_j|.
+\]
+Thus $L(K)\le C$ means that every $a\in\Sp(m)$ is dominated by a single vector $|v|$ with $v\in CK$, while by Lemma~\ref{lem:convex}, $d(K)\ge c$ means that for every $a\in\Sp(m)$ the vector $c\,a$ is dominated by a convex combination of vectors $|v|$ with $v\in K$. If $K$ is the set of coefficient vectors $((f,\psi_j))_{j=1}^m$ of the unit ball of a space $X$ with respect to a finite system, and $K$ is compact, then $X$ is $C$-large if and only if $L(K)\le C$, and $X$ satisfies $(D_c)$ if and only if $d(K)\ge c$. This makes precise Nazarov's remark that the conjecture means that the (non-convex) set of the vectors $|v|$ ``can be treated up to a certain extent as a convex set''. Always $L(K)\,d(K)\ge1$, by \eqref{eq:elementary} below.
+
+\begin{question}[Finite-dimensional form]\label{q:fd}
+Is there a function $\varphi:(0,1]\to(0,\infty)$ such that $L(K)\le\varphi(d(K))$ for every $m\ge1$ and every compact convex symmetric set $K\subset B_2^m$ with $d(K)>0$?
+\end{question}
+
+\subsection{Results}
+We do not answer Questions~\ref{q:duality}--\ref{q:fd}. Our main observation is that Question~\ref{q:duality} splits exactly into Questions~\ref{q:finite} and~\ref{q:fd}.
+
+\begin{theorem}\label{thm:reduction}
+\begin{enumerate}
+\item[(a)] Question~\ref{q:duality} has a positive answer if and only if Questions~\ref{q:finite} and~\ref{q:fd} both have positive answers.
+\item[(b)] If $X\subset L^2(T)$ is a normed space with $\|\cdot\|_2\le\|\cdot\|_X$, $\{\psi_j\}$ is a Bessel system and $X$ is finitely $C$-large, then $X$ satisfies $(D_c)$ for every $c<1/C$. In particular, every counterexample to Question~\ref{q:finite} is a counterexample to Question~\ref{q:duality}.
+\item[(c)] If Question~\ref{q:fd} has a negative answer, then there are a reflexive Banach space $X\subset L^2[0,1]$ with $\|f\|_2\le\|f\|_X$, whose unit ball is closed in $L^2[0,1]$, and an orthonormal system $\{\psi_j\}_{j\in I}$ such that $X$ satisfies \textup{(D)} but is not large. Moreover, there is a partition of $I$ into finite sets $I_n$ such that $X$ is the $\ell^2$-sum of the finite-dimensional spaces $X\cap\spn\{\psi_j:j\in I_n\}$.
+\item[(d)] Question~\ref{q:fd} has a positive answer if and only if Question~\ref{q:duality} has a positive answer for all Banach spaces $X$ whose unit ball is closed in $L^2(T)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:fdclasses}
+Let $K\subset B_2^m$ be compact, convex and symmetric, with $d(K)>0$.
+\begin{enumerate}
+\item[(a)] If $K$ is unconditional, that is, $(\eps_jv_j)_j\in K$ for all $v\in K$ and all signs $\eps_j=\pm1$, then $L(K)=1/d(K)$.
+\item[(b)] If $K$ is an ellipsoid, that is, $K=A(B_2^k)$ for some $k$ and some linear map $A:\R^k\to\R^m$, then $L(K)\le d(K)^{-2}$. Conversely, for every $m\ge2$ there is a two-dimensional ellipsoid $K\subset B_2^m$ with $d(K)=(2/m)^{1/2}$ and $L(K)\ge\frac{2\sqrt2}\pi\,d(K)^{-2}$.
+\item[(c)] If $K=\{((f,\psi_j))_{j=1}^m:\|f\|_p\le1\}$ for some $p\in[2,\infty]$ and some Bessel system $\psi_1,\dots,\psi_m$ in $L^2(T,\mu)$, $\mu$ a probability measure, then $L(K)\le(\frac{3\pi}2)^{1-2/p}d(K)^{-2}\le5\,d(K)^{-2}$.
+\end{enumerate}
+\end{theorem}
+
+Part (a) is folklore. The bound in (b) is the case $p=2$ of Nazarov's theorem, whose proof in this case is Bang's argument, and the example in (b) is Nazarov's example showing that \eqref{eq:nazarov} is sharp up to a constant \cite[Part~2, Remark~1]{Na}, rescaled. Part (c) is a direct consequence of \eqref{eq:nazarov}. By (b), the product $L(K)\,d(K)$ is unbounded already for ellipsoids, so in Question~\ref{q:fd} one cannot take $\varphi(c)=C/c$.
+
+For the second question, let $\Phi f=((f,\psi_j))_{j\in I}$, let $K=\Phi(B_X)\subset\ell^2(I)$ be the \emph{coefficient body} of $X$, where $B_X$ is the closed unit ball of $X$, and let $\cK$ be the closure of $K$ in $\ell^2(I)$.
+
+\begin{theorem}\label{thm:finite}
+Let $X\subset L^2(T)$ be a Banach space with $\|\cdot\|_2\le\|\cdot\|_X$, let $\{\psi_j\}_{j\in I}$ be a Bessel system, and suppose that $X$ is finitely $C$-large. Then $X$ is large in each of the following cases.
+\begin{enumerate}
+\item[(a)] $K$ is closed in $\ell^2(I)$; for instance, the unit ball of $X$ is closed in $L^2(T)$, or $K$ is the unit ball of an $\ell^2$-sum of finite-dimensional spaces with respect to a partition of $I$ into finite sets. Then $X$ is $C$-large.
+\item[(b)] $K$ is solid: if $v\in K$, $w\in\ell^2(I)$ and $|w|\le|v|$, then $w\in K$. Then $X$ is $C'$-large for every $C'>C$, and every square-summable sequence is the coefficient sequence $\Phi F$ of some $F\in X$.
+\item[(c)] For some enumeration $I=\{1,2,\dots\}$ the coordinate projections $P_Nv=(v_1,\dots,v_N,0,0,\dots)$ satisfy $P_N(\cK)\subset M_1\cK$ for all $N$. Then $X$ is $C'$-large for every $C'>2M_1C$.
+\end{enumerate}
+\end{theorem}
+
+Part (c) follows from a more general principle (Theorem~\ref{thm:sections}), which does not assume finite largeness: if, for some enumeration of $I$, the sections of $\cK$ by all finite intervals of coordinates are uniformly $M$-large, then $X$ is $M'$-large for every $M'>M$. Hence a counterexample to Question~\ref{q:finite} must have a coefficient body that is neither closed nor solid and whose closure has, for every enumeration of $I$, interval sections that are not uniformly large.
+
+Finally, in a survey of 2001 K.~Ball asked for which Banach spaces $Z$ the following holds: for every sequence of unit vectors $z_i\in Z$ that satisfies an upper $2$-estimate and every square-summable sequence $(w_i)$, there is $\phi\in Z^*$ with $|\phi(z_i)|>w_i$ for every $i$. He suggested that the answer might be the spaces of cotype~$2$ \cite[\S3.4]{Ba2}.
+
+\begin{proposition}\label{prop:ballintro}
+If Question~\ref{q:fd} has a positive answer, then every Banach space of cotype~$2$ has the property in Ball's question.
+\end{proposition}
+
+This is Proposition~\ref{prop:ball}, where the definitions are recalled; the cotype-$2$ case of Ball's question is a special case of Question~\ref{q:duality} for spaces with $L^2$-closed unit balls (Remark~\ref{rem:ball}).
+
+Lemma~\ref{lem:uniform} is Nazarov's, Theorem~\ref{thm:fdclasses} is folklore or a consequence of Nazarov's theorem, as explained above, Theorem~\ref{thm:finite}(a) is the standard weak-compactness argument (compare Ball's remark on the plank problem in \cite[\S3.2]{Ba2}), and Theorem~\ref{thm:finite}(b) is folklore. As far as we can tell, Theorem~\ref{thm:reduction}, Theorem~\ref{thm:sections} with Corollary~\ref{cor:projections} (that is, Theorem~\ref{thm:finite}(c)) and Proposition~\ref{prop:ballintro} are new; all of them are elementary. Theorem~\ref{thm:sections} is proved by an iteration of ``minor corrections'' of the kind that Nazarov describes for the theorem of de~Leeuw, Kahane and Katznelson \cite[Part~1, lines 110--150]{Na}. For the characters of a compact abelian group, a set $E$ of characters for which the section $K\cap\ell^2(E)$ of the coefficient body is large is called massive for $X$ by Kislyakov \cite{Ki}. We found no later work that discusses Question~\ref{q:duality} or Question~\ref{q:finite}; neither is mentioned in the survey of plank theorems \cite[\S5.3]{Ve}, which discusses Nazarov's theorem. Both questions remain open. By Theorem~\ref{thm:reduction}, a negative answer to Question~\ref{q:finite} or to Question~\ref{q:fd} would confirm Nazarov's belief that the conjecture is false.
+
+\subsection{Notation}
+For $v\in\ell^2(I)$ we write $|v|=(|v_j|)_{j\in I}$, and inequalities between vectors are meant coordinatewise. For $J\subset I$ we identify $\ell^2(J)$ with the subspace of $\ell^2(I)$ of vectors that vanish off $J$, we write $P_J:\ell^2(I)\to\ell^2(J)$ for the coordinate projection, $v\one_J=P_Jv$, and for $I=\N=\{1,2,\dots\}$ we write $\one_{(N,\infty)}$ for the indicator function of $\{j:j>N\}$. For a set $K$ and $t\ge0$, $tK=\{tv:v\in K\}$, and $e_j$ is the $j$-th unit vector. A set $K$ is symmetric if $K=-K$.
+
+\section{Coefficient bodies}\label{sec:bodies}
+
+Throughout this section $\{\psi_j\}_{j\in I}$ is a Bessel system and $X\subset L^2$ is a normed space with $\|\cdot\|_2\le\|\cdot\|_X$. For $f\in L^2$ and finitely supported $(c_j)$, \eqref{eq:bessel} gives $\sum_jc_j(f,\psi_j)=(f,\sum_jc_j\psi_j)\le\|f\|_2\|c\|_2$. Hence
+\begin{equation}\label{eq:dualbessel}
+\Phi f=((f,\psi_j))_{j\in I}\in\ell^2(I),\qquad \|\Phi f\|_2\le\|f\|_2\qquad(f\in L^2),
+\end{equation}
+so $\Phi:L^2\to\ell^2(I)$ is a bounded linear map and $\|\Phi f\|_2\le\|f\|_X$ on $X$. Also, by \eqref{eq:bessel} and the Cauchy criterion, $\sum_jc_j\psi_j$ converges in $L^2$ for every $c\in\ell^2(I)$, and its norm is at most $\|c\|_2$. The coefficient body $K=K_X=\Phi(B_X)$ is convex, symmetric and contained in the unit ball of $\ell^2(I)$. Since $(F,\psi_j)=(\Phi F)_j$ and $F\in\|F\|_XB_X$, we have:
+\begin{align}
+&X\text{ is $C$-large}\iff\forall a\in\Sp(I)\ \exists v\in CK:\ |v|\ge a;\label{eq:Clarge}\\
+&X\text{ satisfies $(D_c)$}\iff\forall b\in\Sp(I)\ \exists v\in K:\ \textstyle\sum_jb_j|v_j|\ge c;\label{eq:Dc}\\
+&X\text{ is finitely $C$-large}\iff\forall J\subset I\text{ finite}\ \forall a\in\Sp(J)\ \exists v\in CK:\ |v_j|\ge a_j\ (j\in J).\label{eq:fClarge}
+\end{align}
+For \eqref{eq:Dc}, note that if $v=\Phi f$ with $\|f\|_X\le1$ and $\sum_jb_j|v_j|\ge c>0$, then $f\ne0$, and $f/\|f\|_X$ has norm $1$ and a sum at least $c$. For an arbitrary convex symmetric set $K$ in the unit ball of $\ell^2(I)$ we use the right-hand sides of \eqref{eq:Clarge}--\eqref{eq:fClarge} as the definitions of ``$K$ is $C$-large'', ``$K$ satisfies $(D_c)$'' and ``$K$ is finitely $C$-large'', and we call $K$ \emph{large} if for every $a\in\Sp(I)$ there are $\lambda<\infty$ and $v\in\lambda K$ with $|v|\ge a$. Then $X$ is large if and only if $K_X$ is large. For $b\in\ell^2(I)$ with $b\ge0$ put
+\[
+s_K(b)=\sup_{v\in K}\sum_jb_j|v_j|.
+\]
+Since $|v|$ lies in the unit ball of $\ell^2(I)$ for $v\in K$, we have $|s_K(b)-s_K(b')|\le\|b-b'\|_2$, and since $v\mapsto\sum_jb_j|v_j|$ is continuous on $\ell^2(I)$, $s_K=s_{\cK}$. Clearly $(D_c)$ implies $s_K\ge c$ on $\Sp(I)$, which implies $(D_{c'})$ for every $c'<c$; if the supremum is attained, for instance if $K$ is compact, then $(D_c)$ is equivalent to $s_K\ge c$ on $\Sp(I)$.
+
+\begin{lemma}[Nazarov]\label{lem:uniform}
+Let $K\subset\ell^2(I)$ be convex and symmetric. If $K$ is large, then there is $C_0<\infty$ such that $K$ is $C$-large for every $C>C_0$. In particular, a large normed space $X$ is $C$-large for some $C$.
+\end{lemma}
+
+\begin{proof}
+For $a\in\ell^2(I)$ with positive entries let $N(a)=\inf\{\lambda\ge0:\ \exists v\in\lambda K,\ |v|\ge a\}\in[0,\infty]$. Then $N(ta)=tN(a)$ for $t>0$, and $N(a')\le N(a)$ if $0<a'\le a$. Suppose that $N$ is unbounded on $\Sp(I)$, and choose $a^{(k)}\in\Sp(I)$ with $N(a^{(k)})\ge4^k$ for $k\ge1$. The series $\tilde a=\sum_{k\ge1}2^{-k}a^{(k)}$ converges in $\ell^2(I)$, $\tilde a$ has positive entries, and $\frac12\le\|\tilde a\|_2\le1$, because $\tilde a\ge\frac12a^{(1)}$. For $a=\tilde a/\|\tilde a\|_2\in\Sp(I)$ we get $a\ge\tilde a\ge2^{-k}a^{(k)}$, hence $N(a)\ge2^{-k}N(a^{(k)})\ge2^k$ for every $k$, so $N(a)=\infty$, contradicting largeness. Thus $C_0=\sup_{\Sp(I)}N<\infty$. If $C>C_0$ and $a\in\Sp(I)$, there are $\lambda<C$ and $v\in\lambda K$ with $|v|\ge a$, and $\lambda K\subset CK$ since $0\in K$.
+\end{proof}
+
+This is the argument of \cite[Part~1, lines 58--68]{Na}; we start the series at $k=1$, so that $\|\tilde a\|_2\le1$.
+
+\begin{corollary}\label{cor:trivial}
+If $K$ is $C$-large, then $K$ satisfies $(D_{1/C})$. In particular, a large normed space satisfies \textup{(D)}.
+\end{corollary}
+
+\begin{proof}
+For $b\in\Sp(I)$ take $v\in CK$ with $|v|\ge b$. Then $v/C\in K$ and $\sum_jb_j|v_j|/C\ge\sum_jb_j^2/C=1/C$.
+\end{proof}
+
+\begin{remark}[The sign form of (D)]\label{rem:sign}
+For $b\in\Sp(I)$ and $\eps\in\{-1,1\}^I$ the series $g_{\eps,b}=\sum_j\eps_jb_j\psi_j$ converges in $L^2$, and
+\[
+s_{K_X}(b)=\sup_{\eps\in\{-1,1\}^I}\ \sup_{f\in B_X}\,(f,g_{\eps,b}).
+\]
+Indeed, $(f,g_{\eps,b})=\sum_j\eps_jb_j(f,\psi_j)\le\sum_jb_j|(f,\psi_j)|$, with equality if $\eps_j$ is the sign of $(f,\psi_j)$. Let $\Lambda_j\in X^*$ be the functional $f\mapsto(f,\psi_j)$, and $\Lambda_{\eps,b}\in X^*$ the functional $f\mapsto(f,g_{\eps,b})$, which is the weak$^*$ sum of the series $\sum_j\eps_jb_j\Lambda_j$. Then the condition $s_{K_X}\ge c$ on $\Sp(I)$, which lies between $(D_c)$ and $(D_{c'})$ for $c'<c$, says that $\sup_\eps\|\Lambda_{\eps,b}\|_{X^*}\ge c\|b\|_2$ for all $b\in\ell^2(I)$ with $b\ge0$; this is a lower $2$-estimate for the $\Lambda_j$ in a max-over-signs form. By \eqref{eq:bessel} the $\Lambda_j$ also satisfy the upper estimate $\|\sum_jc_j\Lambda_j\|_{X^*}\le\|c\|_2$ for finitely supported $(c_j)$. We use this form in Section~\ref{sec:ball}.
+\end{remark}
+
+\begin{lemma}[Realization]\label{lem:realization}
+Let $V\subset\ell^2(I)$ be a linear subspace with a norm $\|\cdot\|_V$ such that $\|v\|_2\le\|v\|_V$ for $v\in V$, and let $\{e_j\}_{j\in I}$ be an orthonormal system in $L^2[0,1]$. Let $X_V=\{\sum_jv_je_j:v\in V\}$ with $\|\sum_jv_je_j\|_{X_V}=\|v\|_V$. Then $\|g\|_2\le\|g\|_{X_V}$ for $g\in X_V$, the coefficient body of $X_V$ with respect to $\{e_j\}$ is $B_V=\{v\in V:\|v\|_V\le1\}$, $X_V$ is a Banach space if and only if $V$ is complete, and the unit ball of $X_V$ is closed in $L^2[0,1]$ if and only if $B_V$ is closed in $\ell^2(I)$.
+\end{lemma}
+
+\begin{proof}
+The map $U:\ell^2(I)\to L^2[0,1]$, $Uv=\sum_jv_je_j$, is a linear isometry with $(Uv,e_j)=v_j$. Hence $X_V=U(V)$ is isometric to $V$, $\|Uv\|_2=\|v\|_2\le\|v\|_V$, and the coefficient body is $\Phi(U(B_V))=B_V$. Finally, $U(B_V)$ is closed in $L^2[0,1]$ if and only if it is closed in the closed subspace $U(\ell^2(I))$, that is, if and only if $B_V$ is closed in $\ell^2(I)$.
+\end{proof}
+
+\begin{remark}[Bessel and orthonormal systems]\label{rem:bessel}
+Let $X$ be a Banach space and $\{\psi_j\}$ a Bessel system. Since $\Phi:X\to\ell^2(I)$ is bounded, $\ker\Phi$ is closed, and $E=\Phi(X)$ with the quotient norm $\|v\|_E=\inf\{\|f\|_X:f\in X,\ \Phi f=v\}$ is a Banach space isometric to $X/\ker\Phi$, with $\|v\|_2\le\|v\|_E$. Moreover $\{v:\|v\|_E<1\}\subset K\subset B_E\subset(1+\delta)K$ for every $\delta>0$. By Lemma~\ref{lem:realization}, $X_E$ is a Banach space with an orthonormal system whose coefficient body is $B_E$. If $K\subset K'\subset(1+\delta)K$ for every $\delta>0$, then $K$ is large if and only if $K'$ is, $K$ satisfies (D) if and only if $K'$ does, and $K$ is finitely $C$-large for some $C$ if and only if $K'$ is; only the constants change, by factors $1+\delta$. Consequently Questions~\ref{q:duality} and~\ref{q:finite} have the same answers for Bessel systems as for orthonormal systems.
+\end{remark}
+
+\section{The reduction to finite dimensions}\label{sec:reduction}
+
+\subsection{Finite-dimensional bodies}
+Let $K\subset B_2^m$ be compact, convex and symmetric. By compactness the minimum in the definition of $\lambda_a(K)$ is attained when it is finite, and $s_K(b)=\max_{v\in K}\sum_jb_j|v_j|$. Hence $K$ is $C$-large if and only if $L(K)\le C$, and $d(K)=\inf_{\Sp(m)}s_K$. Moreover,
+\begin{equation}\label{eq:elementary}
+d(K)\le1,\qquad L(K)\,d(K)\ge1,\qquad d(tK)=t\,d(K),\quad L(tK)=t^{-1}L(K)\quad(0<t\le1).
+\end{equation}
+Indeed, $s_K(b)\le\|b\|_2$ because $K\subset B_2^m$. If $v\in\lambda K$ and $|v|\ge a$, then $s_K(a)\ge\sum_ja_j|v_j|/\lambda\ge1/\lambda$; hence $s_K(a)\ge1/\lambda_a(K)\ge1/L(K)$ for every $a\in\Sp(m)$, and $d(K)\ge1/L(K)$. The scaling relations are immediate.
+
+\begin{lemma}[Convex combinations]\label{lem:convex}
+Let $K$ be a convex symmetric subset of the unit ball of $\ell^2(I)$ and $c>0$. Let $\Sol(K)=\{u\in\ell^2(I):0\le u\le|v|\text{ for some }v\in K\}$, let $W$ be the closure of $\conv\Sol(K)$ in $\ell^2(I)$, and let $B^+=\{a\in\ell^2(I):a\ge0,\ \|a\|_2\le1\}$.
+\begin{enumerate}
+\item[(a)] $s_K(b)\ge c$ for all $b\in\Sp(I)$ if and only if $cB^+\subset W$.
+\item[(b)] If $I=\{1,\dots,m\}$ and $K$ is compact, then $d(K)\ge c$ if and only if for every $a\in\Sp(m)$ there are $v^{(1)},\dots,v^{(m+1)}\in K$ and $\lambda_1,\dots,\lambda_{m+1}\ge0$ with $\sum_i\lambda_i=1$ and $\sum_i\lambda_i|v^{(i)}|\ge c\,a$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The set $\conv\Sol(K)$ is solid: if $0\le x\le\sum_i\lambda_iu_i$ with $u_i\in\Sol(K)$, $\lambda_i>0$ and $\sum_i\lambda_i=1$, let $\tau_j=x_j/\sum_i\lambda_iu_{i,j}$ (and $\tau_j=0$ if the denominator vanishes); then $\tau_j\in[0,1]$, the vectors $(\tau_ju_{i,j})_j$ lie in $\Sol(K)$, and $x=\sum_i\lambda_i(\tau_ju_{i,j})_j$. So $W$ is solid too: if $0\le x\le w$ and $w=\lim w_n$ with $w_n\in\conv\Sol(K)$, then the coordinatewise minima $\min(x,w_n)$ lie in $\conv\Sol(K)$ and converge to $\min(x,w)=x$. For $b\ge0$ we have $\sup_W\langle b,\cdot\rangle=\sup_{\Sol(K)}\langle b,\cdot\rangle=s_K(b)$.
+
+(a) If $cB^+\subset W$ and $b\in\Sp(I)$, then $s_K(b)=\sup_W\langle b,\cdot\rangle\ge\langle b,cb\rangle=c$. Conversely, suppose that $ca\notin W$ for some $a\in B^+$. By the Hahn--Banach theorem there is $\theta\in\ell^2(I)$ with $\langle\theta,ca\rangle>\sup_{w\in W}\langle\theta,w\rangle$. Let $\theta^+=\max(\theta,0)$. For $w\in W$ the vector $w\one_{\{\theta>0\}}$ lies in $W$, and $\langle\theta,w\one_{\{\theta>0\}}\rangle=\langle\theta^+,w\rangle$. Hence
+\[
+\sup_W\langle\theta^+,\cdot\rangle\le\sup_W\langle\theta,\cdot\rangle<\langle\theta,ca\rangle\le\langle\theta^+,ca\rangle\le c\|\theta^+\|_2.
+\]
+Since $0\in W$, the left side is nonnegative, so $\theta^+\ne0$, and $b=\theta^+/\|\theta^+\|_2$ satisfies $b\ge0$, $\|b\|_2=1$ and $s_K(b)<c$. Fix $e\in\Sp(I)$. As $\delta\downarrow0$, the vectors $(b+\delta e)/\|b+\delta e\|_2\in\Sp(I)$ converge to $b$, and $s_K$ is continuous, so $s_K(b')<c$ for some $b'\in\Sp(I)$.
+
+(b) The set $\Sol(K)$ is the image of the compact set $K\times[0,1]^m$ under $(v,\tau)\mapsto(\tau_j|v_j|)_j$, hence compact, and so is its convex hull. Thus $W=\conv\Sol(K)$. If $d(K)\ge c$, then $ca\in W$ for $a\in\Sp(m)$ by (a), and by Carath\'eodory's theorem $ca=\sum_{i\le m+1}\lambda_iu_i$ with $u_i\in\Sol(K)$, that is, $u_i\le|v^{(i)}|$ for some $v^{(i)}\in K$. Conversely, given such a convex combination for $a=b\in\Sp(m)$, we get $\sum_i\lambda_i\sum_jb_j|v^{(i)}_j|\ge c\sum_jb_j^2=c$, so $s_K(b)\ge c$.
+\end{proof}
+
+For infinite $I$, part (a) describes (D), up to the difference between $(D_c)$ and $s_K\ge c$ discussed in Section~\ref{sec:bodies}, as domination by elements of the closed convex hull $W$; in finite dimensions the closure is not needed.
+
+\begin{lemma}\label{lem:phistar}
+For $0<c\le1$ let $\varphi^*(c)=\sup\{L(K)\}$, the supremum over all $m\ge1$ and all compact convex symmetric $K\subset B_2^m$ with $d(K)\ge c$. Then $\varphi^*$ is nonincreasing, $\varphi^*(c)\ge1/c$, and Question~\ref{q:fd} has a positive answer if and only if $\varphi^*(c)<\infty$ for every $c\in(0,1]$; in that case $L(K)\le\varphi^*(d(K))$ for every $K$.
+\end{lemma}
+
+\begin{proof}
+Monotonicity is clear, and $\varphi^*(c)\ge1/c$ because the interval $K=[-c,c]\subset B_2^1$ has $d(K)=c$ and $L(K)=1/c$. Suppose that $L(K)\le\varphi(d(K))$ for all $K$. If $d(K)=d\ge c$, then $K'=(c/d)K\subset B_2^m$ has $d(K')=c$, and by \eqref{eq:elementary}, $L(K)=(c/d)L(K')\le L(K')\le\varphi(c)$. Hence $\varphi^*\le\varphi$. Conversely, if $\varphi^*$ is finite, it is an admissible choice of $\varphi$.
+\end{proof}
+
+\begin{lemma}[Projections]\label{lem:projection}
+Let $K$ be a convex symmetric subset of the unit ball of $\ell^2(I)$ with $s_K(b)\ge c$ for all $b\in\Sp(I)$, and let $J\subset I$ be finite and nonempty. Then $K_J=\overline{P_J(K)}\subset\ell^2(J)$ is compact, convex, symmetric, contained in the unit ball of $\ell^2(J)$, and $d(K_J)\ge c$.
+\end{lemma}
+
+\begin{proof}
+Only $d(K_J)\ge c$ needs proof. Let $b\in\Sp(J)$ and $\delta\in(0,1)$. If $J=I$, then $s_{K_J}(b)\ge s_K(b)\ge c$. Otherwise fix $e\in\Sp(I\setminus J)$ and put $b^\delta=(1-\delta^2)^{1/2}b+\delta e\in\Sp(I)$. There is $v\in K$ with $\sum_{j\in I}b^\delta_j|v_j|\ge c-\delta$. Since $\sum_{j\notin J}e_j|v_j|\le\|v\|_2\le1$, we get $\sum_{j\in J}b_j|v_j|\ge c-2\delta$, and $P_Jv\in K_J$. Hence $s_{K_J}(b)\ge c$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:reduction}}
+
+\begin{lemma}\label{lem:finiteD}
+Let $X$ be a normed space and $\{\psi_j\}$ a Bessel system. If $X$ is finitely $C$-large, then $X$ satisfies $(D_c)$ for every $c<1/C$.
+\end{lemma}
+
+\begin{proof}
+Let $b\in\Sp(I)$ and $c<1/C$. Choose a finite set $J\subset I$ with $\|b\one_J\|_2\ge cC$ (if $I$ is finite, $J=I$), and put $a=b\one_J/\|b\one_J\|_2\in\Sp(J)$. Take $F\in X$ with $\|F\|_X\le C$ and $|(F,\psi_j)|\ge a_j$ for $j\in J$. Then $\sum_{j\in I}b_j|(F,\psi_j)|\ge\sum_{j\in J}b_ja_j=\|b\one_J\|_2\ge cC$. So $F\ne0$, and $f=F/\|F\|_X$ satisfies $\|f\|_X=1$ and $\sum_jb_j|(f,\psi_j)|\ge cC/\|F\|_X\ge c$.
+\end{proof}
+
+\begin{proposition}\label{prop:fdtofinite}
+Suppose that $\varphi^*(c)<\infty$ for some $c\in(0,1]$. Let $X$ be a normed space and $\{\psi_j\}$ a Bessel system, and suppose that $s_{K}(b)\ge c$ for all $b\in\Sp(I)$, where $K=K_X$; this holds if $X$ satisfies $(D_c)$. Then $X$ is finitely $C$-large for every $C>\varphi^*(c)$.
+\end{proposition}
+
+\begin{proof}
+Let $J\subset I$ be finite and $a\in\Sp(J)$. By Lemma~\ref{lem:projection}, $d(K_J)\ge c$, so $L(K_J)\le\varphi^*(c)$, and there is $u\in\varphi^*(c)K_J$ with $|u_j|\ge a_j$ for $j\in J$. Let $t=C/\varphi^*(c)>1$. Since $tu$ lies in the closure of $C\,P_J(K)$, there is $v\in K$ with $|Cv_j-tu_j|\le(t-1)\min_{i\in J}a_i$ for $j\in J$, and then $|Cv_j|\ge ta_j-(t-1)a_j=a_j$. If $v=\Phi g$ with $g\in B_X$, then $F=Cg$ satisfies $\|F\|_X\le C$ and $|(F,\psi_j)|\ge a_j$ for $j\in J$.
+\end{proof}
+
+\begin{proposition}[Gluing]\label{prop:gluing}
+Let $c\in(0,1]$, and let $K_n\subset B_2^{m_n}$, $n\ge1$, be compact convex symmetric sets with $d(K_n)\ge c$ and $L(K_n)\to\infty$. Let $\{\psi_j\}_{j\in I}$ be an orthonormal system in $L^2[0,1]$, where $I=\bigcup_nI_n$ is a disjoint union of sets with $|I_n|=m_n$, and identify $\ell^2(I_n)$ with $\R^{m_n}$. Then there is a reflexive Banach space $X\subset L^2[0,1]$ with $\|\cdot\|_2\le\|\cdot\|_X$, whose unit ball is closed in $L^2[0,1]$ and which is the $\ell^2$-sum of the spaces $X\cap\spn\{\psi_j:j\in I_n\}$, such that $X$ satisfies $(D_c)$ but is not large.
+\end{proposition}
+
+\begin{proof}
+Let $V_n=\spn K_n\subset\ell^2(I_n)$ with the gauge $\|y\|_{K_n}=\inf\{t>0:y\in tK_n\}$. Since $K_n$ is compact, convex, symmetric and spans $V_n$, this is a norm on $V_n$ with closed unit ball $K_n$, and $\|y\|_2\le\|y\|_{K_n}$ because $K_n\subset B_2^{m_n}$. Let $V$ be the set of $y\in\ell^2(I)$ with $y_n:=P_{I_n}y\in V_n$ for all $n$ and $\|y\|_V=(\sum_n\|y_n\|_{K_n}^2)^{1/2}<\infty$. Then $V$ is the $\ell^2$-sum of the finite-dimensional spaces $V_n$, so it is a reflexive Banach space, and $\|y\|_2\le\|y\|_V$. The ball $B_V$ is closed in $\ell^2(I)$: if $y^k\in B_V$ and $y^k\to y$ in $\ell^2(I)$, then $y^k_n\to y_n$ in $V_n$ for each $n$, and by Fatou's lemma for series $\sum_n\|y_n\|_{K_n}^2\le\liminf_k\sum_n\|y^k_n\|_{K_n}^2\le1$. Let $X=X_V$ be given by Lemma~\ref{lem:realization}, with $e_j=\psi_j$. Then $X$ has all the stated properties, and its coefficient body is $B_V$; it remains to check (D) and non-largeness for $B_V$.
+
+$(D_c)$: let $b\in\Sp(I)$, $b_n=P_{I_n}b$ and $\beta_n=\|b_n\|_2>0$, so that $\sum_n\beta_n^2=1$. Since $b_n/\beta_n\in\Sp(I_n)$ and $K_n$ is compact, there is $w_n\in K_n$ with $\sum_{j\in I_n}b_j|w_{n,j}|\ge c\beta_n$. Let $y$ have blocks $y_n=\beta_nw_n$. Then $\|y\|_V^2\le\sum_n\beta_n^2=1$ and $\sum_jb_j|y_j|\ge c\sum_n\beta_n^2=c$.
+
+Not large: otherwise $B_V$ is $C$-large for some $C$ by Lemma~\ref{lem:uniform}. Fix $\delta\in(0,1)$ with $(1-\delta^2)^{-1/2}<2$, choose $n$ with $L(K_n)>2C$ and $a\in\Sp(I_n)$ with $\lambda_a(K_n)>2C$, and let $e\in\Sp(I\setminus I_n)$. The vector $\alpha=(1-\delta^2)^{1/2}a+\delta e$ lies in $\Sp(I)$, so there is $y\in CB_V$ with $|y|\ge\alpha$. Then $\|y_n\|_{K_n}\le\|y\|_V\le C$, so $y_n\in CK_n$, and $|y_n|\ge(1-\delta^2)^{1/2}a$. Hence $\lambda_a(K_n)\le C(1-\delta^2)^{-1/2}<2C$, a contradiction.
+\end{proof}
+
+The space of Proposition~\ref{prop:gluing} is not finitely $C$-large for any $C$, by Theorem~\ref{thm:finite}(a); so for it the obstruction is finite-dimensional, while for a counterexample to Question~\ref{q:finite} it would be infinite-dimensional.
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
+(b) is Lemma~\ref{lem:finiteD}. (c) If Question~\ref{q:fd} has a negative answer, then $\varphi^*(c)=\infty$ for some $c\in(0,1]$ by Lemma~\ref{lem:phistar}, so there are $K_n$ with $d(K_n)\ge c$ and $L(K_n)>n$, and Proposition~\ref{prop:gluing} applies.
+
+(a) Suppose that Question~\ref{q:duality} has a positive answer. If $X$ and $\{\psi_j\}$ are as in Question~\ref{q:finite} and $X$ is finitely $C$-large, then $X$ satisfies (D) by (b), hence is large; so Question~\ref{q:finite} has a positive answer. By (c), Question~\ref{q:fd} has a positive answer. Conversely, suppose that Questions~\ref{q:finite} and~\ref{q:fd} have positive answers, and let $X$ satisfy $(D_c)$. By Lemma~\ref{lem:phistar} and Proposition~\ref{prop:fdtofinite}, $X$ is finitely $C$-large for some $C$. If $I$ is finite, taking $J=I$ shows that $X$ is $C$-large; if $I$ is infinite, $X$ is large because Question~\ref{q:finite} has a positive answer.
+
+(d) If Question~\ref{q:fd} has a positive answer and $X$ satisfies (D), then $X$ is finitely $C$-large for some $C$, as in (a). If moreover the unit ball of $X$ is closed in $L^2(T)$, then $X$ is $C$-large by Proposition~\ref{prop:closure}(c) below. If Question~\ref{q:fd} has a negative answer, the space of (c) has an $L^2$-closed unit ball, satisfies (D) and is not large.
+\end{proof}
+
+\subsection{Two remarks on the formulation}
+
+\begin{proposition}\label{prop:normed}
+Let $I$ be infinite, let $\{\psi_j\}_{j\in I}$ be orthonormal, and let $X$ be the set of finite linear combinations of the $\psi_j$, with $\|\cdot\|_X=\|\cdot\|_2$. Then $X$ satisfies $(D_c)$ for every $c<1$ and is finitely $1$-large, but $X$ is not large.
+\end{proposition}
+
+\begin{proof}
+Given $b\in\Sp(I)$ and $c<1$, choose a finite $J$ with $\|b\one_J\|_2\ge c$ and let $f=\sum_{j\in J}b_j\psi_j/\|b\one_J\|_2$. Then $\|f\|_X=1$ and $\sum_jb_j|(f,\psi_j)|=\|b\one_J\|_2\ge c$. For finite $J$ and $a\in\Sp(J)$, $F=\sum_{j\in J}a_j\psi_j$ has norm $1$ and $(F,\psi_j)=a_j$ for $j\in J$. But every $F\in X$ has only finitely many nonzero coefficients, while every $a\in\Sp(I)$ has infinitely many positive entries.
+\end{proof}
+
+\begin{remark}[One scale of the decomposition of de~Leeuw, Kahane and Katznelson]\label{rem:dlkk}
+Let $\{\psi_j\}$ be orthonormal. The method of de~Leeuw, Kahane and Katznelson, as described in \cite[Part~1, lines 101--110 and 193--195]{Na}, assumes that for every $a\in\Sp(I)$ there are signs $\eps_j$ such that for every $A>0$ the sum $\sum_j\eps_ja_j\psi_j$ can be written as $g_A+h_A$ with $\|g_A\|_X\le A$ and $\|h_A\|_2\le\Delta(A)$, and it concludes that $X$ is large if $\int^\infty\Delta(A)\,dA/A<\infty$. A single scale already gives (D): suppose that for some $A_0>0$ and $\Delta_0<1$ every $a\in\Sp(I)$ admits signs $\eps_j$ and a decomposition $\sum_j\eps_ja_j\psi_j=g+h$ with $g\in X$, $\|g\|_X\le A_0$ and $\|h\|_2\le\Delta_0$. Then $X$ satisfies $(D_c)$ with $c=(1-\Delta_0)/A_0$. Indeed, for $b\in\Sp(I)$ apply this with $a=b$ and let $G=\sum_j\eps_jb_j\psi_j=g+h$, so that $\|G\|_2=1$. Then
+\[
+\sum_jb_j|(g,\psi_j)|\ge\sum_j\eps_jb_j(g,\psi_j)=(g,G)=\|G\|_2^2-(h,G)\ge1-\Delta_0>0,
+\]
+so $g\ne0$, and $f=g/\|g\|_X$ satisfies $\|f\|_X=1$ and $\sum_jb_j|(f,\psi_j)|\ge(1-\Delta_0)/A_0$. Thus a positive answer to Question~\ref{q:duality} would imply that, for Banach spaces, the hypothesis of the method at a single scale already implies largeness.
+\end{remark}
+
+\section{Three classes of finite-dimensional bodies}\label{sec:fd}
+
+In this section we prove Theorem~\ref{thm:fdclasses}. Throughout, $K\subset B_2^m$ is compact, convex and symmetric, and $d=d(K)>0$. Since $s_K$ is continuous and $e_j$ is a limit of vectors in $\Sp(m)$, we have
+\begin{equation}\label{eq:width}
+\max_{v\in K}|v_j|=s_K(e_j)\ge d\qquad(j=1,\dots,m).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fdclasses}\textup{(a)}]
+Let $K$ be unconditional. If $v\in K$ and $|w|\le|v|$, then $w\in K$: write $w_j=t_jv_j$ with $t_j\in[-1,1]$; the linear map $t\mapsto(t_jv_j)_j$ sends the cube $[-1,1]^m$, the convex hull of its vertices, onto the convex hull of the vectors $(\eps_jv_j)_j$, $\eps\in\{-1,1\}^m$, which lie in $K$. Let $a\in\Sp(m)$. By Lemma~\ref{lem:convex}(b) there are $v^{(i)}\in K$ and a convex combination with $d\,a\le u=\sum_i\lambda_i|v^{(i)}|$. Each $|v^{(i)}|$ lies in $K$, so $u\in K$, and hence $d\,a\in K$. Thus $\lambda_a(K)\le1/d$, so $L(K)\le1/d(K)$, and equality holds by \eqref{eq:elementary}.
+\end{proof}
+
+For unconditional $K$ and $b\ge0$ we have $s_K(b)=\max_{v\in K}\langle b,v\rangle$, and the support function of $K$ satisfies $h_K(\theta)=h_K(|\theta|)$. Hence $d(K)$ is the inradius of $K$, the largest $r$ with $rB_2^m\subset K$, and $L(K)$ is its reciprocal.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fdclasses}\textup{(b)}]
+Let $K=A(B_2^k)$ and let $\phi_j=A^{\mathsf T}e_j\in\R^k$ be the rows of $A$, so that $(Ax)_j=\langle x,\phi_j\rangle$. Since $K\subset B_2^m$, we have $\|A\|\le1$, so $\|\sum_jc_j\phi_j\|_2=\|A^{\mathsf T}c\|_2\le\|c\|_2$. For $b\ge0$,
+\begin{equation}\label{eq:ellsign}
+s_K(b)=\max_{\|x\|_2\le1}\ \max_{\eps\in\{-1,1\}^m}\Bigl\langle x,\sum_j\eps_jb_j\phi_j\Bigr\rangle=\max_{\eps}\Bigl\|\sum_j\eps_jb_j\phi_j\Bigr\|_2,
+\end{equation}
+and in particular $\|\phi_j\|_2=s_K(e_j)\ge d$ by \eqref{eq:width}. Let $a\in\Sp(m)$, choose signs $\eps$ that maximize $\|\sum_j\eps_ja_j\phi_j\|_2$, and let $w=\sum_j\eps_ja_j\phi_j$. Changing the sign of $\eps_i$ does not increase the norm: $\|w-2\eps_ia_i\phi_i\|_2^2\le\|w\|_2^2$, that is, $\eps_i\langle w,\phi_i\rangle\ge a_i\|\phi_i\|_2^2\ge a_id^2$. So $x=d^{-2}w$ satisfies $\|x\|_2\le d^{-2}\|(\eps_ja_j)_j\|_2=d^{-2}$ and $|(Ax)_i|\ge a_i$ for all $i$. Hence $\lambda_a(K)\le d^{-2}$.
+
+For the example, let $m\ge2$, $\theta_j=\pi j/m$, $\phi_j=(2/m)^{1/2}(\cos\theta_j,\sin\theta_j)\in\R^2$, and $(Ax)_j=\langle x,\phi_j\rangle$ for $x\in\R^2$. If $x=r(\cos\alpha,\sin\alpha)$, then
+\[
+\|Ax\|_2^2=\frac{2r^2}m\sum_{j=1}^m\cos^2(\theta_j-\alpha)=\frac{r^2}m\sum_{j=1}^m\bigl(1+\cos(2\pi j/m-2\alpha)\bigr)=r^2,
+\]
+because $\sum_{j=1}^me^{2\pi ij/m}=0$. So $A$ is an isometry and $K=A(B_2^2)\subset B_2^m$. By \eqref{eq:ellsign}, $d(K)\le s_K(e_1)=\|\phi_1\|_2=(2/m)^{1/2}$, while for $b\in\Sp(m)$, averaging over independent random signs gives
+\[
+s_K(b)^2=\max_\eps\Bigl\|\sum_j\eps_jb_j\phi_j\Bigr\|_2^2\ge\mathbb E\Bigl\|\sum_j\eps_jb_j\phi_j\Bigr\|_2^2=\sum_jb_j^2\|\phi_j\|_2^2=\frac2m.
+\]
+Hence $d(K)=(2/m)^{1/2}$. Let $a=m^{-1/2}(1,\dots,1)$ and $x=r(\cos\alpha,\sin\alpha)$ with $|Ax|\ge a$. The points $\theta_j$ are spaced by $\pi/m$ modulo $\pi$, so for some $j$ the number $\theta_j-\alpha-\frac\pi2$ lies within $\frac\pi{2m}$ of a multiple of $\pi$, and then
+\[
+m^{-1/2}\le|(Ax)_j|=r(2/m)^{1/2}|\cos(\theta_j-\alpha)|\le r(2/m)^{1/2}\sin\frac\pi{2m}\le r(2/m)^{1/2}\frac\pi{2m}.
+\]
+Thus $r\ge\sqrt2\,m/\pi$, and $L(K)\ge\lambda_a(K)\ge\sqrt2\,m/\pi=\frac{2\sqrt2}\pi\,d(K)^{-2}$.
+\end{proof}
+
+The example is Nazarov's \cite[Part~2, Remark~1, lines 335--370]{Na}, where it shows that \eqref{eq:nazarov} is sharp up to a constant factor for small $\beta$; his functions on the two-point probability space are, up to a constant factor, our vectors $\phi_j$. It gives the lower bound
+\begin{equation}\label{eq:philower}
+\varphi^*(c)\ge\frac{\sqrt2}\pi\,c^{-2}\qquad(0<c\le1)
+\end{equation}
+for the function $\varphi^*$ of Lemma~\ref{lem:phistar}: for $m=\lfloor2/c^2\rfloor\ge2$ the example has $d(K)\ge c$ and $L(K)\ge\sqrt2\,m/\pi\ge\frac{\sqrt2}\pi(2c^{-2}-1)\ge\frac{\sqrt2}\pi c^{-2}$. By part (b), among ellipsoids with $d(K)\ge c$ the largest value of $L(K)$ lies between $\frac{\sqrt2}\pi c^{-2}$ and $c^{-2}$. In particular, $L(K)\,d(K)$ is unbounded already for two-dimensional ellipsoids.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fdclasses}\textup{(c)}]
+Let $\frac1p+\frac1q=1$, so $1\le q\le2$. Since $\mu$ is a probability measure, $\|f\|_2\le\|f\|_p$ and $\psi_j\in L^2\subset L^q$. The unit ball of $L^p$ is weakly compact if $p<\infty$ and weak$^*$ compact, as the unit ball of the dual of $L^1$, if $p=\infty$, and the maps $f\mapsto(f,\psi_j)$ are continuous for these topologies. Hence $K$ is compact, and $K\subset B_2^m$ by \eqref{eq:dualbessel}. By duality, $s_K(e_j)=\sup_{\|f\|_p\le1}|(f,\psi_j)|=\|\psi_j\|_q$, so $\|\psi_j\|_q\ge d(K)$ by \eqref{eq:width}. Nazarov's theorem \eqref{eq:nazarov} with $\beta=d(K)$ gives, for every $a\in\Sp(m)$, a function $F$ with $\|F\|_p\le(\frac{3\pi}2)^{1-2/p}d(K)^{-2}$ and $|(F,\psi_j)|\ge a_j$ for all $j$. Thus $\lambda_a(K)\le(\frac{3\pi}2)^{1-2/p}d(K)^{-2}$, and $(\frac{3\pi}2)^{1-2/p}\le\frac{3\pi}2<5$.
+\end{proof}
+
+In the setting of (c), $d(K)$ is comparable to $\beta=\min_j\|\psi_j\|_q$. We showed $d(K)\le\beta$. Conversely, as in Remark~\ref{rem:sign}, $s_K(b)=\max_\eps\|\sum_j\eps_jb_j\psi_j\|_q$, and since $L^q$ has cotype~$2$ for $1\le q\le2$, with some constant $C_q$, we get $s_K(b)\ge C_q^{-1}(\sum_jb_j^2\|\psi_j\|_q^2)^{1/2}\ge C_q^{-1}\beta$ for $b\in\Sp(m)$. The same computation applies to infinite Bessel systems. So for $X=L^p(T)$, $2\le p\le\infty$, condition (D) is equivalent to the trivial necessary condition $\inf_j\|\psi_j\|_q>0$, in accordance with Nazarov's remark that for the known large spaces the dual problem is easy, and Nazarov's theorem \cite[Part~2]{Na} says that the conjecture holds for these spaces.
+
+\section{Finite largeness}\label{sec:finite}
+
+In this section $X\subset L^2(T)$ is a normed space with $\|\cdot\|_2\le\|\cdot\|_X$, $\{\psi_j\}_{j\in I}$ is a Bessel system, $K=K_X$ and $\cK$ is the closure of $K$ in $\ell^2(I)$. We prove Theorem~\ref{thm:finite}.
+
+\begin{proposition}\label{prop:closure}
+\begin{enumerate}
+\item[(a)] If $\cK$ is finitely $C$-large, then $\cK$ is $C$-large.
+\item[(b)] If $X$ is finitely $C$-large, then $\cK$ is $C$-large. Conversely, if $\cK$ is $C$-large, then $X$ is finitely $C'$-large for every $C'>C$.
+\item[(c)] If $X$ is finitely $C$-large and $K$ is closed in $\ell^2(I)$, then $X$ is $C$-large. The set $K$ is closed if the unit ball of $X$ is closed in $L^2(T)$, and also if $K$ is the unit ball of the $\ell^2$-sum of finite-dimensional normed spaces $V_n\subset\ell^2(I_n)$, where $\{I_n\}$ is a partition of $I$ into finite sets.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) If $I$ is finite, take $J=I$. Otherwise enumerate $I=\{j_1,j_2,\dots\}$, let $a\in\Sp(I)$ and $J_N=\{j_1,\dots,j_N\}$. Since $a\one_{J_N}/\|a\one_{J_N}\|_2\in\Sp(J_N)$ and $\|a\one_{J_N}\|_2\le1$, there are $v^N\in C\cK$ with $|v^N_j|\ge a_j$ for $j\in J_N$. The set $C\cK$ is convex, closed and bounded, hence weakly compact in $\ell^2(I)$, so a subsequence of $(v^N)$ converges weakly to some $v\in C\cK$. Weak convergence implies convergence of each coordinate, so $|v_j|\ge a_j$ for every $j$.
+
+(b) The first statement follows from (a), since $K\subset\cK$. For the second, let $J\subset I$ be finite, $a\in\Sp(J)$, and take $u\in C\cK$ with $|u_j|\ge a_j$ for $j\in J$. Let $t=C'/C$. Since $tu\in C'\cK$, there is $v\in K$ with $|C'v_j-tu_j|\le(t-1)\min_{i\in J}a_i$ for $j\in J$, and then $|C'v_j|\ge a_j$ for $j\in J$. If $v=\Phi g$ with $g\in B_X$, then $F=C'g$ has the required properties.
+
+(c) The first statement follows from (b), since $\cK=K$. If $B_X$ is closed in $L^2(T)$, it is a closed bounded convex subset of $L^2(T)$, hence weakly compact, and so is its image $K$ under the bounded linear map $\Phi$; weakly compact sets are closed. For the $\ell^2$-sum, the argument in the proof of Proposition~\ref{prop:gluing} shows that its unit ball is closed in $\ell^2(I)$; it uses only that each $V_n$ is finite-dimensional.
+\end{proof}
+
+By Lemma~\ref{lem:uniform}, which applies to the convex symmetric set $\cK$, and Proposition~\ref{prop:closure}(b), $X$ is finitely $C$-large for some $C$ if and only if $\cK$ is large. So Question~\ref{q:finite} asks: \emph{if $X$ is a Banach space and the closure of its coefficient body is large, must the coefficient body itself be large?} For example, if $C(T)$ is dense in $L^2(T)$, then, after truncation, the unit ball of $C(T)$ is dense in the unit ball of $L^\infty(T)$ in the metric of $L^2(T)$ (compare \cite[Part~3, lines 645--647]{Na}). Since the coefficient body of $L^\infty(T)$ is weak$^*$ compact, hence closed, the closure of the coefficient body of $C(T)$ is the coefficient body of $L^\infty(T)$, which is large. Nazarov's proof that $C(T)$ is large \cite[Part~3, lines 639--709]{Na} passes from the closure to the body by a direct construction.
+
+\begin{proposition}[Solid coefficient bodies]\label{prop:solid}
+Let $X$ be a Banach space, and suppose that $K$ is solid and that $X$ is finitely $C$-large. Then for every $a\in\ell^2(I)$ and every $C'>C$ there is $F\in X$ with $\Phi F=a$ and $\|F\|_X\le C'\|a\|_2$. In particular, $X$ is $C'$-large for every $C'>C$.
+\end{proposition}
+
+\begin{proof}
+Let $E=\Phi(X)$ with the quotient norm $\|\cdot\|_E$ of Remark~\ref{rem:bessel}, so that $E$ is a Banach space, $\|v\|_2\le\|v\|_E$, and $\{v:\|v\|_E<1\}\subset K\subset B_E$. If $v\in E$ and $|w|\le|v|$, then $w\in E$ and $\|w\|_E\le\|v\|_E$: for every $t>\|v\|_E$ we have $v\in tK$, hence $w\in tK\subset tB_E$, because $tK$ is solid. Let $u\ne0$ be finitely supported, with support $J$. Then $|u|/\|u\|_2$ restricted to $J$ lies in $\Sp(J)$, so there is $v\in CK$ with $|v_j|\ge|u_j|/\|u\|_2$ for $j\in J$, that is, $|u|/\|u\|_2\le|v|$. Hence $\|u\|_E\le C\|u\|_2$.
+
+If $I$ is finite, this proves the claim, because $\{v:\|v\|_E<1\}\subset K$. Otherwise enumerate $I=\N$ and let $a\in\ell^2(\N)$ and $a^N=a\one_{\{1,\dots,N\}}$. Then $\|a^N-a^{N'}\|_E\le C\|a^N-a^{N'}\|_2$, so $(a^N)$ is a Cauchy sequence in $E$, and its limit in $E$ is also its limit $a$ in $\ell^2(\N)$. Thus $a\in E$ and $\|a\|_E\le C\|a\|_2$. If $a\ne0$ and $C'>C$, then $\|a/(C'\|a\|_2)\|_E<1$, so $a\in C'\|a\|_2K$, that is, $a=\Phi F$ with $\|F\|_X\le C'\|a\|_2$.
+\end{proof}
+
+For example, $K$ is solid if $X$ has the ideal property (if $g$ is measurable, $f\in X$ and $|g|\le|f|$, then $g\in X$ and $\|g\|_X\le\|f\|_X$) and $\psi_j=\mu(A_j)^{-1/2}\one_{A_j}$ for disjoint sets $A_j$ of positive measure: if $v=\Phi f$ and $|w|\le|v|$, then $g=\sum_j(w_j/v_j)f\one_{A_j}$, with $w_j/v_j=0$ when $v_j=0$, satisfies $|g|\le|f|$ and $\Phi g=w$. The coefficient body of the space $X_V$ of Lemma~\ref{lem:realization} is solid whenever $V$ is a solid subspace of $\ell^2(I)$ with a lattice norm, that is, $w\in V$ and $\|w\|_V\le\|v\|_V$ whenever $v\in V$ and $|w|\le|v|$.
+
+\begin{theorem}[Sections principle]\label{thm:sections}
+Let $X$ be a Banach space, let $\{\psi_j\}_{j\in\N}$ be a Bessel system, and let $M>0$. Suppose that for all integers $1\le p\le q$ and every $a\in\Sp(\{p,\dots,q\})$ there is $u\in M\cK$ with $u_j=0$ for $j\notin\{p,\dots,q\}$ and $|u_j|\ge a_j$ for $p\le j\le q$. Then $X$ is $M'$-large for every $M'>M$.
+\end{theorem}
+
+\begin{proof}
+Fix $a\in\Sp(\N)$ and $\eps\in(0,\frac12)$. We construct integers $0=N_0<N_1<N_2<\cdots$, functions $F_k\in X$ and vectors $u^k$, $k\ge1$. Write $B_k=\{N_{k-1}+1,\dots,N_k\}$, $G_k=F_1+\dots+F_k$ (with $G_0=0$) and
+\[
+\eta_k=2^{-k}\eps\min_{1\le j\le N_k}a_j.
+\]
+Suppose that $N_{k-1}$ and $G_{k-1}$ have been constructed. Choose $N_k>N_{k-1}$ with
+\begin{equation}\label{eq:tails}
+\|a\one_{(N_k,\infty)}\|_2\le\eps^k\qquad\text{and}\qquad\|(\Phi G_{k-1})\one_{(N_k,\infty)}\|_2\le\eps^k.
+\end{equation}
+Let $c^k=(\Phi G_{k-1})\one_{B_k}$ and $t^k=(1+\eps)(a+|c^k|)\one_{B_k}$. Applying the hypothesis to the interval $B_k$ and to $t^k/\|t^k\|_2\in\Sp(B_k)$, we get $u^k\in M\|t^k\|_2\cK$ with $u^k_j=0$ for $j\notin B_k$ and $|u^k_j|\ge t^k_j$ for $j\in B_k$. Since $u^k/(M\|t^k\|_2)\in\cK$, there is $g_k\in B_X$ with $\|M\|t^k\|_2\Phi g_k-u^k\|_2\le\eta_k$. Put $F_k=M\|t^k\|_2\,g_k$ and $r^k=\Phi F_k-u^k$; thus $\|F_k\|_X\le M\|t^k\|_2$ and $\|r^k\|_2\le\eta_k$.
+
+\emph{Norms.} We have $c^1=0$ and $\|a\one_{B_1}\|_2\le1$, so $\|t^1\|_2\le1+\eps$. For $k\ge2$, \eqref{eq:tails} at step $k-1$ gives $\|a\one_{B_k}\|_2\le\eps^{k-1}$, and since $u^{k-1}$ vanishes on $(N_{k-1},\infty)$,
+\[
+\|c^k\|_2\le\|(\Phi G_{k-1})\one_{(N_{k-1},\infty)}\|_2\le\|(\Phi G_{k-2})\one_{(N_{k-1},\infty)}\|_2+\|r^{k-1}\|_2\le\eps^{k-1}+\eta_{k-1}.
+\]
+Hence $\|t^k\|_2\le(1+\eps)(2\eps^{k-1}+\eta_{k-1})$ for $k\ge2$. Since $\eta_k\le2^{-k}\eps$ and $\eps<\frac12$,
+\[
+\sum_{k\ge1}\|F_k\|_X\le M(1+\eps)\Bigl(1+\frac{2\eps}{1-\eps}+\eps\Bigr)\le M(1+\eps)(1+5\eps).
+\]
+So the series $F=\sum_kF_k$ converges in the Banach space $X$, $\|F\|_X\le M(1+\eps)(1+5\eps)$, and $\Phi F=\sum_k\Phi F_k$ in $\ell^2(\N)$, because $\|\Phi f\|_2\le\|f\|_X$.
+
+\emph{Coefficients.} Let $j\in B_k$. For $i<k$ the terms $(\Phi F_i)_j$ add up to $c^k_j$, and for $i>k$ we have $u^i_j=0$, so $(\Phi F_i)_j=r^i_j$. Hence
+\[
+(\Phi F)_j=c^k_j+u^k_j+\sum_{i\ge k}r^i_j,
+\qquad
+|(\Phi F)_j|\ge(1+\eps)(a_j+|c^k_j|)-|c^k_j|-\sum_{i\ge k}\eta_i\ge a_j,
+\]
+since $j\le N_k\le N_i$ gives $\eta_i\le2^{-i}\eps a_j$ for $i\ge k$, and $\sum_{i\ge k}2^{-i}\le1$. As the sets $B_k$ cover $\N$, $|(F,\psi_j)|\ge a_j$ for all $j$. Given $M'>M$, choose $\eps$ with $(1+\eps)(1+5\eps)\le M'/M$.
+\end{proof}
+
+The proof uses sections by intervals $B_k$ that do not start at $1$, chosen in the course of the construction. We do not know whether it suffices to assume that the sections of $\cK$ by the initial intervals $\{1,\dots,q\}$ are uniformly large.
+
+\begin{corollary}[Bounded coordinate projections]\label{cor:projections}
+Let $X$ be a Banach space and $\{\psi_j\}_{j\in\N}$ a Bessel system, and let $P_N$ be the coordinate projection onto $\ell^2(\{1,\dots,N\})$, with $P_0=0$. If $X$ is finitely $C$-large and $P_N(\cK)\subset M_1\cK$ for all $N$, then $X$ is $C'$-large for every $C'>2M_1C$. The inclusion $P_N(\cK)\subset M_1\cK$ holds, for instance, if there are operators $S_N$ on $X$ with $\|S_N\|\le M_1$ and $\Phi S_Nf=P_N\Phi f$ for $f\in X$.
+\end{corollary}
+
+\begin{proof}
+Let $1\le p\le q$, and let $P=P_q-P_{p-1}$ be the coordinate projection onto $\ell^2(\{p,\dots,q\})$. For $v\in\cK$ we have $Pv=P_qv-P_{p-1}v\in M_1\cK+M_1\cK=2M_1\cK$, by convexity and symmetry. Given $a\in\Sp(\{p,\dots,q\})$, take $v\in CK$ with $|v_j|\ge a_j$ for $p\le j\le q$; then $u=Pv\in2M_1C\cK$ satisfies the hypothesis of Theorem~\ref{thm:sections} with $M=2M_1C$. For the last statement, $P_N(K)=\Phi(S_N(B_X))\subset M_1K$, and $P_N$ is continuous.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Part (a) is Proposition~\ref{prop:closure}(c), part (b) is Proposition~\ref{prop:solid}, and part (c) is Corollary~\ref{cor:projections}.
+\end{proof}
+
+Consequently, the coefficient body of a counterexample to Question~\ref{q:finite} is neither closed nor solid, and for every enumeration of $I$ and every $M$ some section of $\cK$ by a finite interval of coordinates fails to be $M$-large. By Theorem~\ref{thm:reduction}(b), such a space would also disprove the conjecture.
+
+\section{A question of K.~Ball}\label{sec:ball}
+
+Let $Z$ be a real Banach space. A sequence $(z_i)_{i\ge1}$ in $Z$ satisfies an \emph{upper $2$-estimate} with constant $M$ if $\|\sum_ia_iz_i\|\le M(\sum_ia_i^2)^{1/2}$ for all finitely supported $(a_i)$. The space $Z$ has \emph{cotype~$2$} with constant $C_Z$ if $(\sum_{i=1}^n\|x_i\|^2)^{1/2}\le C_Z(\mathbb E\|\sum_{i=1}^n\eps_ix_i\|^2)^{1/2}$ for all $x_1,\dots,x_n\in Z$, where $\eps_1,\dots,\eps_n$ are independent random signs. In \cite[\S3.4]{Ba2}, after noting that Nazarov's theorem and Bang's lemma give the case of $L^1$ and of $L^2$, K.~Ball writes:
+\begin{quote}
+``if $X$ is either $L^1$ or $L^2$, and $(x_i)$ is a sequence of unit vectors in $X$, satisfying an upper-2-estimate, then for any square-summable sequence $(w_i)$, there is a functional $\phi$ in $X^*$ for which $|\phi(x_i)|>w_i$ for every $i$. The obvious question is `For which $X$ is this true?' A natural guess would be `Spaces of cotype 2.'\,''
+\end{quote}
+We quote from the version of \cite{Ba2} that the author posted on his web page (see the bibliography); we did not compare it with the printed version. Let us say that $Z$ has \emph{property~(B)} if the conclusion holds for every sequence of unit vectors in $Z$ with an upper $2$-estimate and every square-summable sequence $(w_i)$. For comparison, Ball's plank theorem \cite{Ba1}, recalled by Nazarov in \cite[Part~5]{Na}, gives the conclusion $|\phi(x)|\ge w_\phi$ with the roles of vectors and functionals exchanged, in every Banach space, for summable sequences.
+
+\begin{proposition}\label{prop:ball}
+Let $Z$ be a real Banach space of cotype~$2$ with constant $C_Z$, let $(z_i)_{i\ge1}$ be unit vectors in $Z$ with an upper $2$-estimate with constant $M$, and let $c=1/(C_ZM)$. For $n\ge1$ the sets
+\[
+K_n=\bigl\{M^{-1}(\phi(z_1),\dots,\phi(z_n)):\ \phi\in Z^*,\ \|\phi\|\le1\bigr\}
+\]
+are compact, convex, symmetric, contained in $B_2^n$, and satisfy $d(K_n)\ge c$. If $\varphi^*(c)<\infty$, then for every sequence of positive numbers $w_i$ with $\sum_iw_i^2<\infty$ there is $\phi\in Z^*$ with $\|\phi\|\le\varphi^*(c)\|w\|_2/M$ and $|\phi(z_i)|\ge w_i$ for every $i$. In particular, if Question~\ref{q:fd} has a positive answer, then every Banach space of cotype~$2$ has property~\textup{(B)}.
+\end{proposition}
+
+\begin{proof}
+Note that $C_Z\ge1$ and $M\ge\|z_1\|=1$, so $c\in(0,1]$. The set $K_n$ is the image of the weak$^*$ compact unit ball of $Z^*$ under a weak$^*$ continuous linear map, so it is compact, and it is clearly convex and symmetric. For $\|\phi\|\le1$ and $a\in\R^n$ we have $\sum_ia_i\phi(z_i)=\phi(\sum_ia_iz_i)\le M\|a\|_2$, so $\|(\phi(z_i))_{i\le n}\|_2\le M$ and $K_n\subset B_2^n$. For $b\in\Sp(n)$,
+\[
+s_{K_n}(b)=\frac1M\max_{\eps}\ \sup_{\|\phi\|\le1}\phi\Bigl(\sum_{i\le n}\eps_ib_iz_i\Bigr)=\frac1M\max_\eps\Bigl\|\sum_{i\le n}\eps_ib_iz_i\Bigr\|\ge\frac1M\Bigl(\mathbb E\Bigl\|\sum_{i\le n}\eps_ib_iz_i\Bigr\|^2\Bigr)^{1/2}\ge\frac1{MC_Z},
+\]
+by cotype~$2$ and $\|z_i\|=1$. So $d(K_n)\ge c$.
+
+Suppose $\varphi^*(c)<\infty$, let $w$ be as in the statement and $n\ge1$. Let $a=w\one_{\{1,\dots,n\}}/\|w\one_{\{1,\dots,n\}}\|_2\in\Sp(n)$. Since $L(K_n)\le\varphi^*(c)$, there is $\phi$ with $\|\phi\|\le1$ and $\varphi^*(c)M^{-1}|\phi(z_i)|\ge a_i$ for $i\le n$. Then $\phi_n=\varphi^*(c)M^{-1}\|w\one_{\{1,\dots,n\}}\|_2\,\phi$ satisfies $\|\phi_n\|\le\varphi^*(c)\|w\|_2/M$ and $|\phi_n(z_i)|\ge w_i$ for $i\le n$. By the Banach--Alaoglu theorem the sequence $(\phi_n)$ has a weak$^*$ cluster point $\phi$ with $\|\phi\|\le\varphi^*(c)\|w\|_2/M$. For each $i$, $\phi(z_i)$ is a cluster point of the numbers $\phi_n(z_i)$, $n\ge i$, all of which have absolute value at least $w_i$; so $|\phi(z_i)|\ge w_i$. For property~(B), given a square-summable sequence $(w_i)$, apply this to the positive square-summable sequence $(2|w_i|+2^{-i})$.
+\end{proof}
+
+\begin{remark}\label{rem:ball}
+Proposition~\ref{prop:ball} also follows from Theorem~\ref{thm:reduction}(d), because the cotype-$2$ case of Ball's question is a special case of Question~\ref{q:duality} for spaces with $L^2$-closed unit balls. Indeed, let $Z$, $(z_i)$ and $M$ be as in Proposition~\ref{prop:ball}. By the upper $2$-estimate, $\sum_iy_iz_i$ converges in $Z$ for $y\in\ell^2(\N)$, and $\Theta\phi=(\phi(z_i))_{i\ge1}$ defines a bounded operator $\Theta:Z^*\to\ell^2(\N)$ that is continuous from the weak$^*$ topology to the weak topology. Let $V=\Theta(Z^*)$ with the norm $\|v\|_V=\min\{M\|\phi\|:\Theta\phi=v\}$; the minimum is attained by weak$^*$ compactness, $V$ is isometric to $Z^*/\ker\Theta$, $\|v\|_2\le\|v\|_V$, and the unit ball $B_V=\Theta(M^{-1}B_{Z^*})$ is weakly compact, hence closed in $\ell^2(\N)$. The space $X_V$ of Lemma~\ref{lem:realization} has an $L^2$-closed unit ball, it satisfies (D) by the computation in the proof of Proposition~\ref{prop:ball}, and it is large if and only if the conclusion of Ball's question holds for $(z_i)$. A positive answer to Question~\ref{q:fd} would thus confirm one half of Ball's guess, namely that cotype~$2$ is sufficient for property~(B). We do not consider whether it is necessary.
+\end{remark}
+
+\section{Concluding remarks}\label{sec:open}
+
+Questions~\ref{q:duality}, \ref{q:finite} and~\ref{q:fd} remain open; this paper settles none of them. By Theorem~\ref{thm:reduction}, Nazarov's conjecture is equivalent to the conjunction of the finite-dimensional Question~\ref{q:fd} and the infinite-dimensional Question~\ref{q:finite}, and it would be disproved by a negative answer to either. The known positive cases of Question~\ref{q:fd} (Theorem~\ref{thm:fdclasses}) all come with a bound of the form $L(K)\le C\,d(K)^{-2}$, and by \eqref{eq:philower} no bound of a better order in $d(K)$ can hold. We do not know whether $\varphi^*(c)<\infty$ for any $c<1$; for $c=1$, the bodies with $d(K)=1$ satisfy $s_K(b)=1$ for all $b\in\Sp(m)$, and we have not examined this case. For Question~\ref{q:finite}, the positive cases of Theorem~\ref{thm:finite} rest on closedness, solidity, or uniform largeness of interval sections of $\cK$, and we do not know whether uniform largeness of the initial sections $\cK\cap\ell^2(\{1,\dots,q\})$ suffices.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{dLKK}
+
+\bibitem[Ba1]{Ba1}
+K.~Ball, \emph{The plank problem for symmetric bodies}, Invent. Math. \textbf{104} (1991), no.~3, 535--543.
+
+\bibitem[Ba2]{Ba2}
+K.~Ball, \emph{Convex geometry and functional analysis}, in: W.~B.~Johnson and J.~Lindenstrauss (eds.), Handbook of the Geometry of Banach Spaces, Vol.~I, Amsterdam, 2001, 161--194. Quoted from the version posted on the author's web page, University College London; archived copy of 15 October 2008: \url{http://web.archive.org/web/20081015192244/http://www.ucl.ac.uk/~ucahkmb/expos/handall.pdf}.
+
+\bibitem[Bg]{Bg}
+T.~Bang, \emph{A solution of the ``plank problem''}, Proc. Amer. Math. Soc. \textbf{2} (1951), 990--993.
+
+\bibitem[dLKK]{dLKK}
+K.~de~Leeuw, Y.~Katznelson and J.-P.~Kahane, \emph{Sur les coefficients de Fourier des fonctions continues}, C. R. Acad. Sci. Paris S\'er. A \textbf{285} (1977), no.~16, 1001--1003.
+
+\bibitem[Ki]{Ki}
+S.~V.~Kislyakov, \emph{Fourier coefficients of continuous functions and a class of multipliers}, Ann. Inst. Fourier (Grenoble) \textbf{38} (1988), no.~2, 147--183.
+
+\bibitem[Na]{Na}
+F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl. in St. Petersburg Math. J. \textbf{9} (1998), no.~2, 407--419. Quoted from the English AMS-\TeX{} file \texttt{coe.tex} posted on the author's web page, Michigan State University; archived copy of 22 March 2023: \url{https://web.archive.org/web/20230322023104/https://users.math.msu.edu/users/fedja/Published/coe.tex}.
+
+\bibitem[Ve]{Ve}
+W.~Verreault, \emph{Plank theorems and their applications: a survey}, Bull. Lond. Math. Soc. \textbf{58} (2026), no.~1, Paper No.~e70230; arXiv:2203.05540. Section numbers are those of the second arXiv version.
+
+\end{thebibliography}
+
+\end{document}
+

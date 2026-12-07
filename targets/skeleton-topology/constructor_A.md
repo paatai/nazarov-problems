@@ -1,7 +1,7 @@
 # constructor_A — skeleton-topology (P037-Q6 / N068)
 
 Mechanism assigned (self): explicit robust configurations + support lemma; reduction of the key test case (isthmus = loop
-saddle) to a deterministic construction. Status: IN PROGRESS (second save, 00:26 UTC).
+saddle) to a deterministic construction. Status: IN PROGRESS (third save, 00:29 UTC).
 
 ## 0. Plan
 1. Structure of $K$ (claim C1) from gef-basins Prop 4.1 + NSV Thm 1.2/1.4.
@@ -30,3 +30,12 @@ saddle) to a deterministic construction. Status: IN PROGRESS (second save, 00:26
   zeros and one conjugate pair added): **0 loop saddles** (outputs `scanB_1.txt`, `scanB_2.txt`).
   Consistent with the "Voronoi heuristic": a saddle between two nearby zeros sends its separatrices to those two zeros.
 - `poly_model.py` reproduces the gef-basins double edge of $g_D$ (saddles $\pm0.26777i$, max $0$, $U(0)-U(s)=4.4\cdot10^{-4}$).
+- `scan_C.py` (seeds 11,12; 8000 random polynomials $\prod_{j\le n}(z-a_j)$, $2\le n\le6$, zeros uniform in a disc of
+  radius $0.8$–$2.5$; both descending separatrices of every saddle traced): **0 loop saddles** (`scanC_11.txt`,
+  `scanC_12.txt`).
+- `spur.py`: $g=z\,e^{p(z)}$, $p$ real cubic forcing a real max / vertical-descent saddle / max triple on $(0,\infty)$:
+  the upper separatrix always escapes to $\infty$ (6/6 designs). `crater_spur.py`: same with a ring of $N\in\{6,8,12\}$
+  zeros of radius $\rho\in\{1.6,2.2\}$ around $0$ (blocks escape): the upper separatrix ends at a NON-real ring zero or
+  escapes (24/24). Reason (see §3): the curvature $w(s)>1$ needed at a vertical-descent saddle must be supplied either by a
+  zero in the vertical cone above $s$ (which captures $\delta_1$) or by a large harmonic term (which tilts the whole
+  neighbourhood and sends $\delta_1$ away).

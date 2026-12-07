@@ -55,16 +55,19 @@ Regime-restricted versions: $\mathcal M_n(x;\kappa)$, $\beta(x;\kappa)$ = same w
   far-zero and exponential-factor bounds; loss $(4r)^{n-1}e^{6.4\theta(n-1)+\Lambda|I|(2.3+\frac2\pi\log(1+\frac1{4\theta}))}$),
   Theorem A′ (sharp fixed-ratio rate $\rho(r)=2r-1+2\sqrt{r^2-r}$ in the regime $\Lambda|I|=o(n)$; note $\rho(\frac1{1-x})=\rho_x$),
   Makai–de Bruijn sharp power-sum factor $P_{m,n}=\sum_{j<n}2^j\binom{m+j}j$.
-- **Best known before this target:** $\log\rho_x\le\beta(x)\le\log316-\log(1-x)$. Even for $E$ an end interval the best general
-  bound is the power-sum bound $\limsup_nM_n(r)^{1/(n-1)}\le2r^r/(r-1)^{r-1}\to2$ as $r=\frac1{1-x}\to1$ (turan-constant
-  Appendix A), so **the end-interval case of Q6 is also open** for arbitrary frequencies.
+- **Best known before this target:** $\log\rho_x\le\beta(x)\le\log316-\log(1-x)$. For $E$ an end interval, the bound from Turán's
+  power-sum theorem is $\limsup_nM_n(r)^{1/(n-1)}\le2r^r/(r-1)^{r-1}\to2$ as $r=\frac1{1-x}\to1$ (turan-constant Appendix A). **Correction
+  (v2):** an unrefereed 2026 preprint (R. Zhang, arXiv:2607.10501v2, Thm 1.1: $|g(X)|\le Ck\,e^{4k\,\mathrm{arcosh}X}\|g\|_{L^2[-1,1]}$, $X\ge1$,
+  arbitrary real frequencies; cited in turan-constant as \cite{Zh}) gives rate $\rho(r)^4\to1$, so the end-interval and interval cases of Q6
+  hold **conditionally on that preprint** (constructor_A P4: $B=4L(x)$ for an end interval, $8\sqrt{2x/(1-x)}$ for any interval).
 
 ## 4. Case split / sub-questions
 - (a) Moderate spread: $\Lambda(P)\,|E|=o(n)$ (contains $\Lambda\le Kn$). Polynomial-like at the scale of a window of length
   $h$ with $|E|\ll h\ll n/\Lambda$: factorization + measurable polynomial Remez. Tractable. Sub-question (a′): sharp rate
   $\log\rho_x$ when $\Lambda=o(n)$ (measurable analogue of Theorem A′).
 - (b) Periodic: frequencies in $\omega\mathbb Z$, period $2\pi/\omega\le1$: reduce to $\mathbb T$ (P017). Tractable given P017.
-- (c) $E$ an end interval / an interval, arbitrary frequencies: equivalent to $\lim_{r\to1+}\limsup_nM_n(r)^{1/(n-1)}=1$. Open.
+- (c) $E$ an end interval / an interval, arbitrary frequencies: equivalent to $\lim_{r\to1+}\limsup_nM_n(r)^{1/(n-1)}=1$. Settled
+  conditionally on Zhang's preprint (see §3 correction); unconditionally open.
 - (d) Hard core: $\Lambda|E|\gtrsim n$ with no periodic structure; needs a "complete Turán lemma" for sparse exponential sums on
   intervals (Nazarov's remark (i)).
 - (e) Counterexample search: fixed frequency sets (clusters, APs, geometric), convex optimisation of $\sup_{I\setminus E}|P|$
@@ -88,3 +91,19 @@ Regime-restricted versions: $\mathcal M_n(x;\kappa)$, $\beta(x;\kappa)$ = same w
 - Q6-3 [to prove] Periodic case (b): $B(x)=2Ax$ (conditional on the P017 theorem, constant $A$ unspecified there).
 - Q6-4 [to explore] cluster decomposition / two far clusters; isolate the smallest missing lemma for (d).
 - Q6-5 [numerical] convex-optimisation search for frequency sets beating $\log\rho_x$ at small $x$.
+
+## 7. Ledger update (constructor A, v3; details and proofs in `constructor_A.md`; nothing here has been audited)
+- Q6-1 → **T1/C1 [proved]**: local-window bound; on $\{\Lambda\le K(n-1)\}$, $B_K(x)=7.2\max\{\sqrt x,(Kx)^{1/3}\}$, $\epsilon_n=0$. Every
+  counterexample needs $\Lambda(P)|E|\ge(c/7.2)^3(n-1)$, and $E$ of relative density $\ge\min\{\frac18,(c/7.2)^3\}$ in every window $K\ni t_*$ with $\Lambda|K|\le n-1$.
+- Q6-2 → **T2 [proved]**: $\lim_{\kappa\to0}\limsup_n\frac1{n-1}\log\mathcal M_n(x;\kappa)=\log\rho_x$ (measurable $E$, polynomial-like regime).
+- Q6-3 → **P3 [conditional on Nazarov's theorem on $\mathbb T$, OTAA 2000]**: frequencies in $\omega\mathbb Z$, $\omega\ge2\pi$: $B(x)=2Ax$, $\epsilon_n=\frac12\log n$.
+- Q6-4 → **PV, CC, P6, P7 [proved]**: positive-variation bound for $\arg$ of an $n$-term sum; no near-cancellation between separated clusters on a
+  set of positive measure; Q6 for (polynomial-like cluster + one outlier at any distance), $B=7.2\max\{\sqrt x,((25.8+4.44\kappa)x)^{1/3}\}$, and for
+  two polynomial-like clusters at any distance, $B=O(x^{1/6})$, $\epsilon_n=o(n)$.
+- **P4/P5 [conditional on Zhang's preprint]**: $E$ an interval: $B=8\sqrt{2x/(1-x)}$ ($4L(x)$ at an end); $E$ a union of $\le m$ intervals: $B_m=8\sqrt3(4x)^{1/(2m)}$.
+- **E [proved, given Erdélyi's Nikolskii inequality]**: Q6 $\Leftrightarrow$ the $L^2$ concentration bound on an interval (Nazarov's remark (i)).
+- **L0 [proved, elementary]**: geometric-mean version with $B=6.76\,x/(1-x)$; does not imply Q6.
+- Q6-5 → **[numerical]**: SOCP + superlevel-set alternation, $n\le8$, $x\in\{0.01,0.04\}$, five frequency families: all optima found are single
+  (end) intervals; ratios exceed $T_{n-1}(\frac{1+x}{1-x})$ only through far outliers, by $\le15\%$ at $n=6$, $x=0.01$.
+- **Open (smallest missing case):** Lemma M for $m\ge3$ polynomial-like clusters with comparable gaps $D\gg n/\sqrt x$ (e.g. centres $0,D,2D$),
+  measurable $E$; in general, the $L^2$ concentration bound for $\Lambda|E|\gtrsim n$, non-periodic $P$.

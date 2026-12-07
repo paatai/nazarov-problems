@@ -12,10 +12,10 @@ Status summary (details below).
 | A1 | (S) ⇔ finite version ⇔ anti-concentration; (S) for $R$ ⇔ (W) for every pair in $\mathcal Z_R$ | [proved] |
 | A2 | Abstract Nazarov scheme: bad-subspace hypothesis (H) ⇒ explicit bound; hence (S) ⇔ Lemma K ⇔ Lemma X | [proved, modulo N93 Cor. 3.5′ (cited)] |
 | A3 | $\Lambda\subset\bigcup_{j\le J}(\Gamma+s_j)$, $\Gamma\in\mathcal Z_R$: $C(E,\Lambda)\le F_{R,J}(\mu(E))$, uniform in the shifts; in particular $\Lambda_1\cup(\Lambda_1+r)$ uniformly in $r$ | [proved, modulo A2] |
-| A4 | Anchored unions (bounded unanchored cross multiplicity): $C(E,\Lambda)\le F_{R,K}(\mu(E))$ | [proved, modulo A2 and N93 Thm 3.6] |
+| A4 | Anchored unions (bounded unanchored cross multiplicity): $C(E,\Lambda)\le F_{R,K}(\mu(E))$; two Hadamard sequences; A4′: $\le T$ heavy cross differences | [proved, modulo A2 and N93 Thm 3.6] |
 | A5 | Fixed $E$, general union: $\int_E|f|^2\ge(\mu(E)-s(E)-\varepsilon)\|f\|^2$ off an explicit finite set of frequencies | [proved] |
-| A6 | (S) restricted to arcs $E$ (and to $D$-periodic copies of arcs) | [proved, modulo N93 §3.2 (cited)] |
-| A7 | Smallest missing lemma = Lemma X (uniform essential angle), with evidence | [open] |
+| A6 | (S) restricted to arcs $E$ (and to $D$-periodic copies of arcs) | [proved, modulo N93 §§3.1–3.2 and Lemma 3.3 (cited)] |
+| A7 | Smallest missing lemma = Lemma S (uniform count of singular values of the cross compression $X_E$ near $\mu(E)$), ⇔ (S); evidence | [open]; equivalence [proved] |
 
 ---------------------------------------------------------------------------------------------------------------------------
 
@@ -63,19 +63,23 @@ $\sup\{C(E,\Lambda_1\cup\Lambda_2):\mu(E)\ge m\}=\infty$. Hence "(W) for all pai
 
 *Proof.* Assume $\Phi_R(m)=\infty$. By A1.1 there are finite $A_j\subset\Lambda_1^{(j)}$, $B_j\subset\Lambda_2^{(j)}$ with
 $\Lambda_i^{(j)}\in\mathcal Z_R$, WLOG $A_j\cap B_j=\emptyset$, sets $E_j$ with $\mu(E_j)\ge m$ and trigonometric polynomials
-$p_j$, $\operatorname{spec}p_j\subset A_j\cup B_j$, $\|p_j\|=1$, $\int_{E_j}|p_j|^2<1/j$. Let $d_j=\operatorname{diam}(A_j\cup B_j)$.
-Choose primes $D_1<D_2<\dots$ with $D_k>\max_{i<k}d_i$, and integers $N_j$ growing so fast that
-$N_j>4\sum_{i<j}(N_i+D_id_i)+4D_jd_j$ for all $j$ (super-lacunary). Put
+$p_j$, $\operatorname{spec}p_j\subset A_j\cup B_j$, $\|p_j\|=1$, $\int_{E_j}|p_j|^2<1/j$. Let $d_j=\operatorname{diam}(A_j\cup B_j)$,
+WLOG $A_j\cup B_j\subset[0,d_j]$. Choose inductively, for $j=1,2,\dots$: first a prime $D_j>\max_{i<j}\max(d_i,D_i)$ that divides
+**no nonzero element of the finite set** $\Delta_{<j}:=\{x-y:\ x,y\in\bigcup_{i<j}(N_i+D_i(A_i\cup B_i))\}$, then an integer
+$N_j>4\sum_{i<j}(N_i+D_id_i)+4D_jd_j$ (super-lacunary). Put
 $\Lambda_1=\bigcup_j(N_j+D_jA_j)$, $\Lambda_2=\bigcup_j(N_j+D_jB_j)$, $q_j(t)=e^{iN_jt}p_j(D_jt)$, $\tilde E_j=\{t:D_jt\in E_j\}$.
 Since $t\mapsto D_jt$ preserves $\mu$: $\|q_j\|=1$, $\mu(\tilde E_j)=\mu(E_j)\ge m$, $\int_{\tilde E_j}|q_j|^2=\int_{E_j}|p_j|^2<1/j$,
 and $\operatorname{spec}q_j\subset(N_j+D_jA_j)\cup(N_j+D_jB_j)$. So $C(\tilde E_j,\Lambda_1\cup\Lambda_2)>j$.
-*$R(\Lambda_1)\le R$:* let $x-y=r\ne0$ with $x=N_j+D_ja$, $y=N_k+D_ka'$. If $j=k$, $r=D_j(a-a')$ with $0<|a-a'|\le d_j$; the
-super-lacunarity puts all differences with $j\ne k$ in $\{|r|>N_{\max(j,k)}/2\}$ and the within-block ones in $\{|r|\le D_jd_j\}$,
-and the intervals $[N_j-N_k-D_jd_j-D_kd_k,\,N_j-N_k+D_jd_j+D_kd_k]$ ($j>k$) are pairwise disjoint and disjoint from all
-within-block ranges. (i) Within-block: $D_j(a-a')=D_k(b-b')$, $j<k$, nonzero, forces $D_k\mid(a-a')$ (distinct primes),
-impossible as $0<|a-a'|\le d_j<D_k$; so a within-block difference value occurs in one block only, with $\le R(A_j)\le R$
-representations. (ii) Cross-block, fixed $(j,k)$, $j>k$: $D_ja-D_ka'=D_jb-D_kb'$ gives $D_j(a-b)=D_k(a'-b')$; then $D_j\mid(a'-b')$
-with $|a'-b'|\le d_k<D_j$, so $a'=b'$, $a=b$: multiplicity 1. Hence $R(\Lambda_1)\le\max(R,1)=R$; same for $\Lambda_2$. ∎
+*$R(\Lambda_1)\le R$* (same for $\Lambda_2$). A nonzero difference $x-y$, $x\in N_j+D_jA_j$, $y\in N_k+D_kA_k$, is of *type* $(j,k)$.
+Sizes: type $(j,j)$ differences are nonzero multiples of $D_j$ with $|r|\le D_jd_j<N_j/4$; type $(j,k)$, $j>k$, lie in
+$I_{jk}=[N_j-N_k-D_jd_j-D_kd_k,\ N_j-N_k+D_jd_j+D_kd_k]\subset(N_j/4,\ 2N_j)$ (use $N_k,D_jd_j,D_kd_k<N_j/4$), and type $(k,j)$ in $-I_{jk}$.
+Claim: one value $r\ne0$ is never of two different types. (a) $(j,k)$ vs $(j',k')$, $j>k$, $j'>k'$, $j>j'$: $I_{j'k'}\subset(-\infty,N_j/4)$
+since $N_{j'}+D_{j'}d_{j'}+D_{k'}d_{k'}<N_j/4$. (b) $(j,k)$ vs $(j,k')$, $k>k'$: equality $D_ja-D_ka''-N_k=D_jb-D_{k'}b''-N_{k'}$ gives
+$D_j(a-b)=(N_k+D_ka'')-(N_{k'}+D_{k'}b'')\in\Delta_{<j}\setminus\{0\}$ (nonzero by the sizes), contradicting the choice of $D_j$.
+(c) $(j,k)$, $j\ne k$, vs $(i,i)$: if $i\le\max(j,k)$ then $|r|>N_{\max(j,k)}/4>D_id_i$; if $i>\max(j,k)$ then $r\in\Delta_{<i}\setminus\{0\}$ is
+not a multiple of $D_i$. (d) $(i,i)$ vs $(i',i')$, $i<i'$: $D_{i'}(a-a')=D_i(b-b')$ forces $D_{i'}\mid(b-b')$, impossible as $0<|b-b'|\le d_i<D_{i'}$.
+Multiplicities within one type: type $(j,j)$: $\le R(A_j)\le R$. Type $(j,k)$, $j>k$: $D_ja-D_ka'=D_jb-D_kb'$ gives
+$D_j(a-b)=D_k(a'-b')$, so $D_j\mid(a'-b')$ with $|a'-b'|\le d_k<D_j$: $a'=b'$, $a=b$; multiplicity 1. Hence $R(\Lambda_1)\le R$. ∎
 
 *Remark.* So the two forms in the problem sheet are equivalent; the problem is a uniform statement about finite sets. The
 construction also shows that any counterexample can be realized inside one fixed pair $\Lambda_1,\Lambda_2$.
@@ -151,8 +155,9 @@ $|\sigma_1|\ge|\sigma_2|\ge\dots$ are its eigenvalues, $(n+1)\sigma_{n+1}^2\le J
 the first $n$ eigenvectors, $|\langle\mathcal Q_EU,U\rangle|\le\frac{\rho_J}2\|U\|^2$ for $U\perp V$, whence
 $\int_E|f|^2\ge\frac{\rho_J(\mu(E))}2\|f\|^2$. Monotonicity: $\rho_J$ is nondecreasing, so $N,K$ are nonincreasing. Large sets: A0(b). ∎
 
-*Explicit size* ($J=2$): $n(\mu)\approx 16\cdot 4R\cdot144/(\pi^4\mu^6)\cdot 64\lesssim 10^4R\mu^{-6}$, so
-$\log C(E,\Lambda)\lesssim R\mu^{-13}\log(R/\mu)$ — far worse than Nazarov's $\mu^{-2-\varepsilon}$, but depending on $(R,\mu(E))$ only.
+*Explicit size* ($J=2$): $N(\mu)=\lceil 2304R/(\pi^4\mu^6)\rceil\approx 23.7R\mu^{-6}$, $n(\mu)=\max\{N(\mu/2),8(1+R)\}\approx1514R\mu^{-6}$,
+so $\log C(E,\Lambda)\le(4n/\mu+1)\log W(\mu)+\log 2\lesssim (8n^2/\mu)\log(n^5/\mu^2)\lesssim R^2\mu^{-13}\log(2R/\mu)$ — far worse than
+Nazarov's $\mu^{-2-\varepsilon}$, but depending on $(R,\mu(E))$ only. (Corrected from an earlier save, which had $R$ instead of $R^2$.)
 
 ---------------------------------------------------------------------------------------------------------------------------
 
@@ -173,7 +178,22 @@ of such pairs with $\nu'-\nu=r$ is $\le R+R+K+K$, so this operator is self-adjoi
 As in A3, (H) holds with $K(\mu)=2C_{\rm Naz}(\mu,R+2)$, $N(\mu)=\lceil 8(R+K)C_{\rm Naz}(\mu,R+2)^2\rceil$; A0(b) and A2 conclude. ∎
 
 Examples: $\Lambda_2\subset\Lambda_1+r$ ($\varphi(\mu)=\mu-r$, $K_\varphi\le R$); "star" blocks $N_k+(\{0\}\cup J_k)$ with
-super-lacunary $N_k$ and every element of every $J_k$ repeated infinitely often (union not in any $\mathcal Z_{R'}$, but $K_\varphi\le1$).
+super-lacunary $N_k$ and every element of every $J_k$ repeated infinitely often (union not in any $\mathcal Z_{R'}$, but $K_\varphi\le1$);
+**two Hadamard sequences** $\Lambda_1=\{N_k\}$, $\Lambda_2=\{M_k\}\subset\mathbb N$, both with ratio $\ge3$ (so $R(\Lambda_i)=1$), e.g. $M_k=N_k+s_k$
+with arbitrary $s_k$: with $\varphi(\mu)$ = a nearest point of $\Lambda_1$ (ties broken arbitrarily), $K_\varphi\le 2$ [proved: let
+$\mu=N_j+r\in\Lambda_2$, $\varphi(\mu)\ne N_j$, so some $N_k\ne N_j$ has $|\mu-N_k|\le|r|$. If $r>0$: $N_k\in(N_j,N_j+2r]$, so $3N_j\le N_k\le N_j+2r$,
+$N_j\le r$, $\mu\in(r,2r]$; this interval contains at most one element of $\Lambda_2$ (ratio $\ge3$), and $\mu$ determines $N_j=\mu-r$: at most one
+pair. If $r<0$: $N_k\in[N_j-2|r|,N_j)$, so $N_j-2|r|\le N_j/3$, $N_j\in(|r|,3|r|]$ (as $\mu\ge1$); this interval contains at most one element
+of $\Lambda_1$, which determines $\mu$: at most one pair]. Hence any union of two Hadamard sequences (ratio $\ge3$) satisfies
+$C(E,\Lambda_1\cup\Lambda_2)\le F_{1,2}(\mu(E))$, uniformly in the sequences.
+
+**Corollary A4′ (few heavy cross differences) [proved, modulo A4].** Let $\rho_{12}(r)=\#\{(\lambda,\mu)\in\Lambda_1\times\Lambda_2:\mu-\lambda=r\}$. If
+$H:=\{r:\rho_{12}(r)>K\}$ has $|H|\le T$, then $C(E,\Lambda_1\cup\Lambda_2)\le F_{R,K+RT}(\mu(E))$.
+*Proof.* Order $H$. For $\mu\in\Lambda_2$ with $H(\mu):=\{r\in H:\mu-r\in\Lambda_1\}\ne\emptyset$ put $\varphi(\mu)=\mu-\min H(\mu)$; otherwise let $\varphi(\mu)\in\Lambda_1$ be
+arbitrary. An unanchored pair $(\mu-r,\mu)$ with $r\notin H$: at most $\rho_{12}(r)\le K$ of them. With $r\in H$: then $\mu-r'\in\Lambda_1$ for some
+$r'\in H\setminus\{r\}$, so $(\mu-r')-(\mu-r)=r-r'$ is a difference of $\Lambda_1$; for each $r'$ at most $R$ such $\mu$, so at most $R(T-1)$ pairs.
+Hence $K_\varphi\le K+RT$; apply A4. ∎
+(The test case of A7.2 has $H\supset[1,q]$ typically, so $T\ge q$: this bound is not uniform there.)
 
 ---------------------------------------------------------------------------------------------------------------------------
 
@@ -201,8 +221,124 @@ structure). (ii) Lemma K holds uniformly on any family of sets with $\sup_E\vare
 
 ---------------------------------------------------------------------------------------------------------------------------
 
-## A6. (S) for arcs [proved, modulo N93 §3.2 and Lemma 3.3 (cited)] — details in progress
+## A6. (S) for arcs and periodized arcs [proved, modulo N93 §§3.1–3.2 (periodic form) and Lemma 3.3 (cited)]
 
-(written up in the next save)
+**Theorem A6.** Let $R\ge1$, $\Lambda_1,\Lambda_2\in\mathcal Z_R$ disjoint, and let $E=\{t:Dt\in I\}$ with $D\in\mathbb N$ and $I\subset\mathbb T$ an
+arc (so $\mu(E)=|I|=:\mu$, normalized length). Then $C(E,\Lambda_1\cup\Lambda_2)\le W_a(\mu)^{\lceil\log_2(1/\mu)\rceil}$ (and $\le W_a(\mu)$ if
+$\mu\ge1/2$), where with $L=\lceil 640(1+R)/\mu^6\rceil$, $n=4RL(4L+5)$ and the absolute constant $A\ge1$ of N93 Lemma 3.3,
+$$W_a(\mu)=2(2A)^{2n}\Big[1+4(4n)^{2n}\{200(n+1)\}^{4n}(n+1)\tfrac{192}{\pi^2\mu^3}\Big].$$
+Consequently $\log C(E,\Lambda)\le B\,R^3\mu^{-12}\log^2(2R/\mu)$, $B$ absolute: (S) holds on this class of sets, uniformly in the spectra.
 
-## A7. Missing lemma and evidence — in progress
+*Cited results* (stated with hypotheses; draft line numbers).
+- (N93 §1 + §3.2, l. 3374–3480, valid verbatim for 1-periodic functions, l. 3796–3824.) Let $f\in EP^n_{\rm loc}(\tau,\kappa)$ on the circle,
+  i.e. for every $t\in(0,\tau)$ there are $a_0,\dots,a_n$, $\sum|a_k|^2=1$, with $\|\sum_ka_kf_{kt}\|_{L^2(\mathbb T)}\le\kappa$, $f_{kt}(z)=f(e^{2\pi ikt}z)$.
+  Then there are $\lambda_1,\dots,\lambda_n\in\mathbb R$ and $\Phi\ge0$ with $\|\Phi\|_{L^2(\mathbb T)}\le\{200(n+1)\}^{2n}\kappa$ such that for every
+  $M\ge1$ and every interval $J$ of length $\le\min(M\tau,1)$ (view $f$ as 1-periodic on $\mathbb R$) some $p_J(x)=\sum_{j\le n}c_je^{2\pi i\lambda_jx}$
+  satisfies $|f-p_J|\le M^n\Phi$ on $J$.
+- (N93 Lemma 3.3, l. 3491.) If $p$ is an exponential polynomial of order $n$ with imaginary exponents, $I$ an interval, $e\subset I$,
+  $|e|>0$, then $\|p\|_{L^2(I)}\le\{A|I|/|e|\}^{n-1/2}\|p\|_{L^2(e)}$.
+
+*Step 1 (Lemma K on arcs).* For an arc $I'$ of length $m$: $s(I')=\sup_{r\ne0}|\sin(\pi mr)/(\pi r)|\le\sin(\pi m)/\pi$ and
+$\varepsilon_L(I')^2=\sum_{0<|r|\le L}\frac{r^2}{(L+1)^2}|\hat\chi_{I'}(r)|^2+\sum_{|r|>L}|\hat\chi_{I'}(r)|^2\le\frac{2L}{\pi^2(L+1)^2}+\frac2{\pi^2L}\le\frac4{\pi^2L}$
+(as $|\hat\chi_{I'}(r)|\le1/(\pi|r|)$). With $L_a(m)=\lceil10(1+R)/m^6\rceil$ we get $2(1+R)^{1/2}\varepsilon_L\le\frac{4(1+R)^{1/2}}{\pi\sqrt L}\le\frac{\pi^2m^3}{24}$
+(since $9216/\pi^6<10$), so A5 gives $S_{I'}$, $|S_{I'}|\le N_a(m):=4RL_a(m)(4L_a(m)+5)$, with
+$\int_{I'}|u|^2\ge\frac{\pi^2m^3}{24}\|u\|^2$ whenever $\hat u|_{S_{I'}}=0$. $N_a$ and $K_a(m):=24/(\pi^2m^3)$ are nonincreasing.
+
+*Step 2 ($EP_{\rm loc}$).* Let $E$ be an arc, $|E|=\mu<1$, $n:=N_a(\mu/2)$ (this is the $n$ of the theorem), $\tau:=\mu/(2n)$. For $t\in(0,\tau)$,
+$E_t:=\bigcap_{k=0}^ne^{-2\pi ikt}E$ is an arc of length $\mu-nt\ge\mu/2$, so $|S_{E_t}|\le n$. Given $f\in L^2_\Lambda$, pick $a_k$ ($\sum|a_k|^2=1$)
+with $u:=\sum_{k=0}^na_kf_{kt}$ satisfying $\hat u|_{S_{E_t}}=0$ ($n$ linear conditions, $n+1$ unknowns; $u\in L^2_\Lambda$). By Step 1 and
+Cauchy–Schwarz, $\|u\|^2\le K_a(\mu/2)\int_{E_t}|u|^2\le K_a(\mu/2)\sum_k\int_{E_t}|f_{kt}|^2\le(n+1)K_a(\mu/2)\int_E|f|^2=:\kappa^2$, since
+$e^{2\pi ikt}E_t\subset E$. So $f\in EP^n_{\rm loc}(\tau,\kappa)$. Note $K_a(\mu/2)=192/(\pi^2\mu^3)$.
+
+*Step 3 (doubling).* Let $J\supset E$ be the concentric arc of length $\min(2\mu,1)$; $|J|\le4n\tau$, so with $M=4n$ the cited
+approximation gives $p_J$ with $|f-p_J|\le(4n)^n\Phi$ on $J$. Lemma 3.3 with $e=E$, $|J|/|E|\le2$:
+$\|f\|_{L^2(J)}\le\|p_J\|_{L^2(J)}+(4n)^n\|\Phi\|\le(2A)^{n-1/2}\big(\|f\|_{L^2(E)}+(4n)^n\|\Phi\|\big)+(4n)^n\|\Phi\|
+\le(2A)^{n-1/2}\big(\|f\|_{L^2(E)}+2(4n)^n\|\Phi\|\big)$. Squaring and inserting $\|\Phi\|^2\le\{200(n+1)\}^{4n}\kappa^2$:
+$\int_J|f|^2\le W_a(\mu)\int_E|f|^2$.
+
+*Step 4 (iteration).* Let $\mathcal A(\mu)=\sup\{C(E,\Lambda):\Lambda\in\mathcal U_R,\ E\text{ an arc},\ |E|\ge\mu\}\in[1,\infty]$ (nonincreasing). For an arc
+$E$ with $|E|=\mu'\ge\mu$: $\|f\|^2\le C(J,\Lambda)\int_J|f|^2\le\mathcal A(\min(2\mu',1))W_a(\mu')\int_E|f|^2$, and $W_a$ is nonincreasing, so
+$\mathcal A(\mu)\le W_a(\mu)\,\mathcal A(\min(2\mu,1))$ in $[0,\infty]$, with $\mathcal A(1)=1$. After $\lceil\log_2(1/\mu)\rceil$ steps the claim follows for arcs.
+
+*Step 5 (periodized arcs).* For $E=\{Dt\in I\}$ write $f(t)=\sum_{j=0}^{D-1}e^{ijt}F_j(Dt)$, $\operatorname{spec}F_j\subset\Lambda^{(j)}:=\{(\lambda-j)/D:\lambda\in\Lambda,\
+\lambda\equiv j\ (D)\}$. Substituting $t=(s+2\pi k)/D$ and using Parseval for the discrete Fourier transform in $k$:
+$\int_E|f|^2=\sum_j\int_I|F_j|^2$ and $\|f\|^2=\sum_j\|F_j\|^2$. Each $\Lambda^{(j)}=\Lambda^{(j)}_1\sqcup\Lambda^{(j)}_2$ with $\Lambda_i^{(j)}$ an affine image of a
+subset of $\Lambda_i$, so $R(\Lambda_i^{(j)})\le R$. Hence $C(E,\Lambda)\le\max_jC(I,\Lambda^{(j)})\le\mathcal A(|I|)$. ∎
+
+*Size.* $n\le 4R(641(1+R)\mu^{-6})(2565(1+R)\mu^{-6})\le 7\cdot10^6R(1+R)^2\mu^{-12}$, $\log W_a\le 7n\log(Bn)$, giving the stated bound.
+
+*Remarks.* (i) For a *fixed* $\Lambda$ the weak form on arcs is trivial: if arcs $E_j\to E_\infty$ had $C(E_j,\Lambda)\to\infty$, then a fixed arc
+$E'\Subset E_\infty$ lies in all $E_j$ for large $j$, and $C(E_j,\Lambda)\le C(E',\Lambda)<\infty$ (Mikheev + $\Lambda(4)$). A6 is the uniform statement.
+(ii) The proof needs (H) only for the sets $E_t$ (arcs again) and replaces Corollary 3.5′ by a doubling step that keeps the class of
+arcs; this is why the argument does not extend to general $E$: Corollary 3.5′ produces sets $E\cup\tilde E'$ with uncontrolled
+Fourier tails, and finite unions of $k$ arcs already lose the doubling step (components of $J$ can have small $E$-density).
+(iii) Rotations and the periodization of Step 5 preserve the class; A6 holds for every $E$ that is a rotation of $\{Dt\in I\}$.
+(iv) Alternative one-step proof for an arc with $\mu<7/8$ [proved, modulo N93 Cor. 3.5′ in its periodic form, l. 3846–3876]: with
+$\tilde E=\mathbb T\setminus E$, $\psi(s)=\mu(\tilde E\setminus e^{2\pi is}\tilde E)=s$ for $s\le\min(\mu,1-\mu)$, so in the proof of A2 $\sigma=\nu=\mu/(2n)$,
+$\tau=\nu/n$, and Nazarov's $M=8n\mu(\tilde E)/\nu$ has $M\tau=8(1-\mu)>1$. In that branch of the periodic Corollary 3.5 the whole period is one white
+interval and the conclusion is $\int_{\mathbb T}|f|^2\le(A'''n^3/\nu^2)^{2n}(\tilde\kappa^2+\kappa^2)$, i.e. $C(E,\Lambda)\le(4A'''n^5/\mu^2)^{2n}(1+(n+1)K_a(\mu/2))$ with
+$n=N_a(\mu/2)$, no iteration. For $\mu\ge7/8$ use a sub-arc of length $7/8$. The same one-step argument works for unions of $k$ arcs as
+long as $k<8(1-\mu)$ (then $\psi(s)\le ks$ gives $M\tau\ge8(1-\mu)/k>1$, and A5 with $\varepsilon_L^2\le4k^2/(\pi^2L)$ gives (H) for the sets $E_t$).
+
+---------------------------------------------------------------------------------------------------------------------------
+
+## A7. The smallest missing lemma, and evidence
+
+**A7.1 Reformulation as a singular-value statement [proved].** Write $T_E=\begin{pmatrix}G_1&X_E^*\\X_E&G_2\end{pmatrix}$ on
+$\ell^2(\Lambda_1)\oplus\ell^2(\Lambda_2)$ with $G_i=\mu(E)I+Q_i$, $\|Q_i\|_{HS}^2\le R\mu(E)(1-\mu(E))$ (N93 step (i)), and the **cross compression**
+$X_E=P_{\Lambda_2}\chi_EP_{\Lambda_1}$, matrix $(\hat\chi_E(\mu-\lambda))_{\mu\in\Lambda_2,\lambda\in\Lambda_1}$ (up to the sign convention). Let $\sigma_1\ge\sigma_2\ge\dots$
+be its singular values. $T_0:=\begin{pmatrix}\mu I&X_E^*\\X_E&\mu I\end{pmatrix}$ has spectrum $\{\mu\pm\sigma_k\}\cup\{\mu\}$, and by min-max, for $\delta>0$,
+$\#\{{\rm eig}(T_E)<c\}\le\#\{\sigma_k>\mu-c-\delta\}+2R\mu/\delta^2$ and $\#\{\sigma_k>\mu-c\}\le\#\{{\rm eig}(T_E)<c+\delta\}+2R\mu/\delta^2$. Hence
+
+> **Lemma S$_R$ (missing).** There are $N_R(m)<\infty$, $\delta_R(m)>0$ such that for all disjoint $\Lambda_1,\Lambda_2\in\mathcal Z_R$ and all
+> $E$ with $\mu(E)=m$: $\#\{k:\sigma_k(X_E)>m-\delta_R(m)\}\le N_R(m)$.
+
+is equivalent to Lemma K$_R$, hence (A2) to (S)$_R$ and (A1.3) to (W) for all pairs. (K⇒S: if $\#\{{\rm eig}(T_E)<1/K\}\le N$, the
+second inequality with $c=\delta=1/(2K)$ gives S$_R$ with $\delta_R=1/(2K)$, $N_R=N+8R\mu K^2$. S⇒K: the first inequality with
+$c=\delta=\delta_R/2$ gives K with $1/K=\delta_R/2$, count $\le N_R+8R\mu/\delta_R^2$. In particular (S) gives S$_R$ with $\delta_R=1/(2F_R)$.)
+Known about $X_E$ [proved]: (a) $\|X_E\|_{\rm ess}\le s(E)\le\sin(\pi m)/\pi<m$ (A5: ess. spectrum of $T_E$ in $[m-s(E),1]$ and $Q_i$ compact),
+so for each $E$ only finitely many $\sigma_k$ exceed $m-\delta$ once $\delta<m-s(E)$; the issue is uniformity in $E$. (b) Structure:
+$X_E=\sum_{r\ne0}\hat\chi_E(r)S_r$ (entrywise), $S_r$ the partial isometry $e_\lambda\mapsto e_{\lambda+r}$ on $D_r:=\Lambda_1\cap(\Lambda_2-r)$; the "cherry
+bound" $|D_r\cap D_{r'}|\le R$, $|(D_r+r)\cap(D_{r'}+r')|\le R$ for $r\ne r'$ holds. (c) $X_E$ is in general **not compact** (shift case:
+$X_E=\hat\chi_E(\pm1)U+{\rm HS}$, $U$ the shift isometry), so no Schatten-norm bound can work; A3/A4 succeed by moving the
+non-compact part into finite "fibers" bounded below by a Turán lemma, and the rest is Hilbert–Schmidt. The fibers there do not
+depend on $E$; in general they would have to (A5 chooses them by the Fourier scale $L$ of $E$, which is not uniform).
+
+**A7.2 Smallest open test case.** $\Lambda_1=A$ a dense Sidon set (e.g. Erdős–Turán $A_p=\{2px+(x^2\bmod p)\}$), $\Lambda_2=\{a+i(a):a\in A\}\in\mathcal Z_R$
+with displacements $1\le i(a)\le q$, $q\to\infty$ (e.g. $q\asymp p$, the typical gap). A3 gives a bound depending on $J=q+1$; A4 one
+depending on $K_\varphi\le q$; A6 covers arcs; nothing covers general $E$ uniformly in $q$. Here $X_E=X^{\rm anch}+X^{\rm un}$ with
+$X^{\rm anch}e_a=\hat\chi_E(i(a))e_{a+i(a)}$ (all singular values $\le s(E)<m$) and $X^{\rm un}$ of unanchored cross multiplicity $\le q$.
+
+**A7.3 Evidence.**
+- [proved] The essential part is uniform (A7.1(a)); A3, A4, A6 cover all shift-type, anchored, Hadamard and arc situations.
+- [heuristic, not a proof] Steinhaus model: if $e^{i\lambda t}$ ($\lambda\in\Lambda_1$) behaved like independent Steinhaus variables $w_\lambda$, independent of
+  the low-frequency variables in $e^{ii(\lambda)t}$, then $f=\sum_\lambda w_\lambda(c_\lambda+d_\lambda e^{ii(\lambda)t})$ is, conditionally, a Steinhaus linear form with
+  coefficient norm $\sum_\lambda|c_\lambda+d_\lambda e^{ii(\lambda)t}|^2$, whose integral over any $F$ is $\ge(\mu(F)-s(F))\|f\|^2$ (bathtub, termwise); this gives
+  uniform anti-concentration. Dense Sidon sets are far from independent, so this is only a heuristic.
+- [numerical] `code_A/probe.py`, `probe2.py` (grid $G=2^{15}$, alternating minimization: bottom eigenvector of $T_E$ ↔ $E$ = sublevel set of
+  measure $m$, 6 starts × ≤40 iterations; the output is an upper bound for $\inf_E\lambda_{\min}(T_E)$, i.e. a lower bound for $\sup_EC(E,\Lambda)$). At
+  $m=1/2$, $A=A_p$, $p=7,\dots,53$ ($|A|=p$): single Sidon set of size $2p$: $\lambda_{\min}\approx0.12$–$0.14$; $A\cup(A+1)$: $0.028\to0.058$
+  (increasing in $p$); $A\cup\{a+i(a)\}$, $i(a)$ uniform in $[1,p]$: $0.04$–$0.065$; uniform in $[1,4]$: mostly $0.04$–$0.065$ with
+  isolated dips to $0.002$–$0.011$ at small $p$ (local clusters of 4–5 nearby frequencies, finite-configuration effects); $A\cup A'$
+  ($A'$ a second Erdős–Turán-type set): $0.011$–$0.068$. Structured $B$ ($2A+1$, $N+7-A$, $A+(a\bmod3)+1$, block-dependent shifts,
+  $A+(x^2\bmod7)+1$), $p=11,\dots,61$: all in $[0.018,0.07]$, no downward trend. At $m=1/4$ (`probe_m025.txt`): single $0.020$–$0.029$;
+  $A\cup(A+1)$: $0.0015\to0.0063$; random displacements: $0.003$–$0.018$ for $p\ge13$ (dips to $10^{-6}$–$10^{-4}$ at $p\le11$, local clusters).
+  *Optimizing $B$ itself* (`search.py`: 1500 local moves of single elements of $B$, constraint $R(B)\le2$, $A=A_p$, $m=1/4$, start $B=A+1$;
+  `search_m025.txt`): $\inf\lambda_{\min}$ found $=3.2\cdot10^{-6},\,7.3\cdot10^{-5},\,2.6\cdot10^{-4},\,3.8\cdot10^{-4}$ for $p=11,17,23,31$
+  (optimized unions have $R(A\cup B)=5$–$8$: the search builds local clusters). Same search over *single* sets $S$, $|S|=2p$
+  (`search_single.py`, `search_single_m025.txt`): $R(S)\le2$: $6.8\cdot10^{-4},\,4.1\cdot10^{-3},\,2.6\cdot10^{-3}$; $R(S)\le4$:
+  $3.1\cdot10^{-7},\,5.1\cdot10^{-6},\,3.4\cdot10^{-5}$ ($p=11,17,23$). So at these sizes optimized unions of two $\mathcal Z_2$-sets behave like
+  single sets with $R\approx3$–$4$: a finite-configuration effect, no union-specific mechanism detected.
+  This is weak evidence for (S) at small sizes only: any finite union has finite $R(\Lambda_1\cup\Lambda_2)$, so numerics at $|\Lambda|\le122$
+  cannot separate "bounded below by a tiny constant" from "tends to 0"; the informative families are those where $R(\Lambda_1\cup\Lambda_2)$
+  grows with $p$ (shift and displacement unions), and there $\inf_E\lambda_{\min}$ does not decrease.
+
+**A7.4 Failed routes [failed].**
+- *Large spectrum split.* $\chi_E=\psi_\eta+\rho_\eta$ with $\psi_\eta$ = the part on $\{|\hat\chi_E|\ge\eta\}$ ($\le m/\eta^2$ frequencies): the remainder need
+  not be small in operator norm on $L^2_\Lambda$ even for one Sidon set $A$, $|A|=N$. Rigorous version (unbounded multiplier): for
+  $g=N^{-1/2}\sum_{a\in A}e^{iat}$, $\rho=|g|^2-1$ has $\|\hat\rho\|_\infty=1/N$, $\|\rho\|_2^2=1-1/N$, and $\langle\rho g,g\rangle=\|g\|_4^4-1=1-1/N$ [proved].
+  Bounded version [heuristic, CLT]: $F=\{|g|^2\ge1\}$ should give $\langle(\chi_F-\mu(F))g,g\rangle\approx1/e$ with $\sup_{r\ne0}|\hat\chi_F(r)|=O(1/N)$.
+  So smallness of coefficients cannot replace the HS count; only the *count* of large eigenvalues matters.
+- *Schatten-$p$ bounds* for the off-fiber part: fail by A7.1(c) (backtracking walks give $\operatorname{tr}(X^*X)^{p}=\infty$).
+- *Average cross multiplicity.* $\sum_r\rho_{12}(r)^2\le(1+R)|\Lambda_1||\Lambda_2|$ (additive energy) is only an average bound and gives
+  counts growing with $|\Lambda|$.
