@@ -10,6 +10,7 @@ statements of Definition 6.1, Lemmas 6.2, 6.3(a), Proposition 6.4, Lemmas 6.5, 6
 06:14 UTC: §§2–5, §6 and the NP checks done (see Detailed checks); §7–§9, references, build and numerics pending.
 06:29 UTC: quotations/attribution (T3), references (T4), build and reruns of `checks.py`, `norms.py` (T5) done; numerical
 cross-check N1 of Proposition 6.4 running.
+06:44 UTC: N1 done except (C2) at λ = 1602.31; Summary, verdict, required changes and optional suggestions written.
 
 ## Summary
 - **Mathematics (task 1).** Every inequality, constant and quantifier of the verified results was checked line by line: the exact
@@ -19,7 +20,9 @@ cross-check N1 of Proposition 6.4 running.
 - **Beyond the verified list (task 2).** I derived Proposition 6.4 (every polygon, every real λ ≥ 3), Lemma 6.5 (s sides),
   Lemma 6.6, Theorem 6.7 and Remark 5.2 before reading the paper's proofs (D1–D6), then compared. All five are **VALID**; the paper's
   proof of Proposition 6.4 takes a different route from mine in the x-direction (three s-ranges instead of rows), and both work.
-  A numerical check (N1) on two non-convex polygons with non-integer λ ≤ 801 is consistent with ∬|R_λ| = O(log λ).
+  A numerical check (N1) on three non-convex polygons (columns of two intervals, lattice points on a lower side, vertical
+  sides, irrational slopes) with non-integer λ up to 1602 is consistent with ∬|R_λ| = O(log λ); for the cleanest of them the ratio
+  ∬|R_λ|/log λ stays in [0.69, 0.72] while the boundary sums grow like log²λ.
 - **Quotations and attribution (task 3).** Both questions and item 4) are quoted verbatim with correct draft line numbers; the
   credits to NP, Kolomoitsev–Lomako and Kolomoitsev–Liflyand are fair, and novelty is phrased "as far as we can tell". Three
   citation/attribution inaccuracies: a wrong line range (R1), an overstated identification of Corollary 7.8 with NP's formula (R2),
@@ -279,22 +282,29 @@ point-in-polygon test). Two polygons, non-integer λ:
 (lattice points on λΓ for every λ), a vertical side, a reflex vertex, an upper side of slope −φ⁻¹ and a steep lower side;
 (C) a C-shaped octagon (0,0), (1, 0.1), (1.05, 0.4), (0.4, 0.4 + 0.65(√2 − 1)/4), (0.38, 0.7), (1.1, 0.7 + 0.144φ⁻¹), (1.08, 1.1),
 (−0.05, 1): the lines 0.4 < x < 1.05 meet ∂W four times (columns of two intervals); irrational slopes −(√2 − 1)/4 (upper) and
-φ⁻¹/5 (lower), a lower side of slope 1/10 through the origin, short steep sides (A_W = 20, so s₀ = 1/80).
+φ⁻¹/5 (lower), a lower side of slope 1/10 through the origin, short steep sides (A_W = 20, so s₀ = 1/80);
+(C2) a C-shaped pentagon with long, gently sloped sides, (0,0), (1, 0.1), (0.4, 0.1 + 0.6(√2 − 1)), (1, 0.7), (0, 0.7 + φ⁻¹/2): columns
+of two intervals for 0.4 < x < 1, irrational slopes −(√2 − 1) (upper), 2 − √2 (lower), −φ⁻¹/2 (upper), a lower side of slope 1/10
+through the origin and a vertical side (A_W = 2 − √2, so s₀ = 0.427).
 
-| λ | (P) ∬\|R_λ\| | /log λ | (P) ∬\|D_λ − D̃_λ\| | (C) ∬\|R_λ\| | /log λ | (C) ∬\|D_λ − D̃_λ\| |
-|---|---|---|---|---|---|---|
-| 50.37 | 3.199 | 0.816 | 3.499 | 3.329 | 0.849 | 4.135 |
-| 100.73 | 3.864 | 0.838 | 4.463 | 4.530 | 0.982 | 5.650 |
-| 200.21 | 4.598 | 0.868 | 5.599 | 5.779 | 1.091 | 7.450 |
-| 400.93 | 5.489 | 0.916 | 6.882 | 7.219 | 1.205 | 9.544 |
-| 801.17 | (running) | | | 8.466 | 1.266 | 11.867 |
+| λ | (P) ∬\|R_λ\| | /log λ | (C) ∬\|R_λ\| | /log λ | (C2) ∬\|R_λ\| | /log λ | (C2) ∬\|D_λ − D̃_λ\| |
+|---|---|---|---|---|---|---|---|
+| 50.37 | 3.199 | 0.816 | 3.329 | 0.849 | 2.710 | 0.691 | 3.991 |
+| 100.73 | 3.864 | 0.838 | 4.530 | 0.982 | 3.207 | 0.695 | 5.022 |
+| 200.21 | 4.598 | 0.868 | 5.779 | 1.091 | 3.760 | 0.710 | 6.275 |
+| 400.93 | 5.489 | 0.916 | 7.219 | 1.205 | 4.255 | 0.710 | 7.603 |
+| 801.17 | 5.827 | 0.871 | 8.466 | 1.266 | 4.800 | 0.718 | 9.151 |
+| 1602.31 | 5.994 | 0.812 | 10.101 | 1.369 | (running) | | |
 
-N_g = 1024 and 2048 agree to 10⁻⁴ at λ = 100.73. The increments of ∬|R_λ| per doubling of λ are 0.67, 0.73, 0.89 for (P) and 1.20,
-1.25, 1.44, 1.25 for (C): they do not grow linearly in log λ as a log²λ term would force, so the data are consistent with
-∬|R_λ| ≈ C log λ + c (C ≈ 1.8–2 for (C)). The slow rise of the ratio comes from the short steep sides (lengths 0.02–0.05 in x), whose
-Dirichlet-kernel terms grow like log(0.02λ) and only switch on for λ ≳ 50; for (C) more than 97% of ∬|R_λ| sits in |s| ≥ s₀, the range
-where the proof bounds S₁ and D̃_λ separately by Dirichlet-kernel norms. Meanwhile ∬|D_λ − D̃_λ| − ∬|R_λ| grows (for (C): 0.81, 1.12,
-1.67, 2.32, 3.40), as the irrational boundary sums should. Evidence only; the verdict rests on D2 and the paper's proof.
+N_g = 1024 and 2048 agree to 10⁻⁴ at λ = 100.73. For (C2), where the crude range s₀ ≤ |s| ≤ 1/2 of the proof is almost empty, the
+increments of ∬|R_λ| per doubling of λ are 0.50, 0.55, 0.49, 0.55 and ∬|R_λ|/log λ stays in [0.69, 0.72], while
+∬|D_λ − D̃_λ| − ∬|R_λ| = 1.28, 1.81, 2.51, 3.35, 4.35 grows faster than log λ, as the three irrational boundary sums should: a clean
+confirmation of ∬|R_λ| = O(log λ) with the boundary sums of Proposition 6.4 removed. For (P) the increments are 0.67, 0.73, 0.89,
+0.34, 0.17 and the ratio levels off. For (C) the ratio still rises slowly (increments 1.20, 1.25, 1.44, 1.25, 1.64); there more than
+97% of ∬|R_λ| sits in |s| ≥ s₀ = 1/80, the range where the proof bounds S₁ and D̃_λ separately by Dirichlet-kernel norms of length
+λ(b_Γ − a_Γ), and the short steep sides (lengths 0.02–0.05 in x) are still pre-asymptotic at λ ≤ 1600 (λ·0.02 ≤ 32); the values stay
+far below the constant of the proof (of order N_W𝓛/(2πs₀) ≈ 100𝓛 here, 𝓛 = 1 + log(1 + λ diam W)). Evidence only; the verdict
+rests on D2 and the paper's proof.
 
 ## Required changes
 **R1 (line 723).** Item 1) of NP (= (iv)) is proved at draft lines 739–781, not within 785–834. Replace

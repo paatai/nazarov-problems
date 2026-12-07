@@ -1,35 +1,205 @@
 # Paper audit 1 — paper/skeleton-topology
 
-Auditor: PAPER AUDITOR 1 (independent; `AUDIT_paper_2.md` not read).
-Audited version: `main.tex` md5 11120c1960adbe76502c982479e2b253 (971 lines), `main.pdf` md5 f76aa724740349c7c589cdb956309b3a (25 pp.).
+Auditor: PAPER AUDITOR 1 (independent; `AUDIT_paper_2.md` was not opened).
+Audited version: `main.tex` md5 11120c1960adbe76502c982479e2b253 (971 lines), `main.pdf` md5
+f76aa724740349c7c589cdb956309b3a (25 pp.). Both files were unchanged during the audit (re-checked at 06:37 UTC).
 
-**Status: IN PROGRESS** (started 2026-12-07 06:06 UTC).
+**Status: COMPLETE** (2026-12-07, started 06:06 UTC).
 
 ## Summary
-(to be written)
 
-## FINAL VERDICT
-(pending)
+The paper proves: (Theorem 1.4) almost surely the skeleton K is a connected, locally finite plane multigraph whose
+faces are exactly the basins, all bounded; K has an isthmus exactly when U has a loop saddle; a vertex of degree one
+forces a loop saddle with a zero-free bulb; a vertex carrying a loop has degree at least 4 unless it is incident to an
+isthmus. (Theorem 1.5) Every admissible
+configuration realised in a structurally stable way by an entire function occurs with positive probability.
+(Theorem 1.6) Wheels, the monogon and all finite patches of the square, hexagonal and triangular tilings occur (the
+triangular case is computer-assisted). (§7, Theorem 1.8) A hot-spot property: zero-free bulbs are not convex.
+(§8, Proposition 1.9) A gap-counting inequality excluding the configuration Θ under an affirmative answer to
+[Iva1, Question 12.4]. §9 gives numerics and §10 open problems. The paper says clearly, three times, that Question 12.5
+of NSV07 remains open.
+
+I checked the whole mathematical content line by line, reran both certificates, verified all quotations, locators and
+references against the stored sources, and rebuilt the PDF. **I found no error that affects any stated theorem,
+proposition or corollary.** I found eight local defects, all with short fixes (R1–R8):
+- a false intermediate sentence in the proof of Proposition 3.3 (R1);
+- a remark that fails in a degenerate case (R2);
+- a notation clash (R3) and an unused constant (R4) in §5;
+- a perturbation estimate in Lemma 5.2(c) applied outside the set where it holds (R5);
+- a missing condition for identifying the unbounded face in the proof of Theorem 1.5 (R6);
+- a concavity claim made on a domain where the defining series diverges (R7);
+- a missing hypothesis in Lemma 6.7 (R8).
+
+Beyond-the-list items (each derived independently before I read the paper's proof):
+- item 1, Proposition 3.3 (= Theorem 1.8(a)): **VALID**;
+- item 3, Proposition 7.4 and Corollary 7.5: **VALID**;
+- item 4, Proposition 7.6 and Theorem 1.8(c): **VALID**.
+
+The flagged consequence "vertices of every degree d ≥ 3 occur" is **VALID**. Rerunning the certificates gave output
+identical to the committed `.txt` files. The quotations are verbatim with correct locators, and the attributions and
+references are correct. The build is clean, and the committed PDF is current (a fresh build differs only in the
+timestamp and the document ID derived from it). The metadata is correct and the writing rule is respected.
+
+## FINAL VERDICT: **PASS WITH MINOR REVISIONS** (R1–R8 below)
 
 ## Detailed checks
-(in progress — running notes, to be consolidated)
 
-- §2–§3 (Theorem 1.4(a)–(d), Lemmas 2.3, 3.1, 3.2): read line by line; correct.
-- Proposition 3.3 (paper's proof, l. 350–354): correct; see comparison below. Small imprecision l. 353 ("every edge
-  of K at m lies in Ω̄" is false for the edge e_s if the leaf is m_in; the conclusion deg(m) = deg_H(m) holds because
-  every ascending separatrix starting at m ∈ Ω lies in Ω).
-- §4: Lemmas 4.1, 4.2 correct. Remark 4.3: gap for Γ₀ with isolated vertices (no union of closed edges is equivalent to
-  such a Γ₀, so the hypothesis holds vacuously while the conclusion is not established).
-- §5: correct in substance. Precision points: (i) X_g denotes both the set ⋃ closures of basins (l. 124, 128, 382, 385,
-  391, 408, 415, 456, 465, 471, 473) and the field −∇U_g (l. 385, 408–410, 423, 426, 433, 439, 445, 447);
-  (ii) l. 442 mentions a constant ν₂ that is never used; (iii) Lemma 5.2(c) (l. 461) applies (5.1) along the arc of
-  δ_j(s) up to y_{s,j}, which leaves N' (dist(y_{s,j}, X_g) > 3η > 2η) — (5.1) was stated on N'; (iv) l. 498/500:
-  "|p_∞| > R" does not guarantee that p_∞ lies on the face containing ∞ if some λ_l (l ≥ 1) leaves D(0,R).
-- §6.1–6.4: Lemmas 6.1, 6.2, Propositions 6.3, 6.4 recomputed; correct.
-- §6.3: Propositions 6.5, 6.6 recomputed (bracket 0.07941 − 0.01597 resp. 0.18646 − 0.00589; w(e) ≤ 1 − π resp.
-  w(e) ≈ −1.6259); correct. φ in Proposition 6.6 is defined by a series converging only for β < π√3/2, so "strictly
-  concave on [0, ∞)" (l. 631) should read "on [0, b₀]". Lemma 6.7 needs "p_j pairwise incongruent mod Λ" for simple
-  zeros (holds for ±p).
+### 1. Mathematics (line by line)
+
+- **§1 statements vs. proofs.** Theorems 1.4, 1.5, 1.6, 1.8, Proposition 1.9, the conjecture and the questions say
+  exactly what is proved later (no overclaiming; the triangular case is marked computer-assisted at l. 54 and l. 143).
+- **§2.** Formula (2.1) (∇U_g = conj(L) − z, Hessian entries, eigenvalues −1 ± |w|), the gradient-curve facts, the set
+  𝒫₀, Definition 2.1 of 𝒫₁ and Lemma 2.2 (via [NSV07, Theorem 1.4] and Borel–Cantelli, as in the proof of
+  [Iva1, Proposition 4.1]) are correct. Facts (F1)–(F5) agree with the cited statements of [Iva1] (see §3 below).
+  Plane-topology facts (P1)–(P4) and Lemma 2.3 (an edge is a cut edge iff the same face lies on both sides) are
+  correct.
+- **§3, structure of K.** The following are correct:
+  - Theorem 1.4(a): K is closed, connected, locally finite, with no isolated vertices; its faces are exactly the
+    basins, each bounded and a topological disk whose boundary is the union of the closed edges ē_s with n(s,a) ≥ 1.
+  - Lemma 3.1, and Lemma 3.2 (bulb: invariance, J_s ∩ K = {s}, connectedness of K ∩ Ω̄).
+  - Theorem 1.4(b): isthmus ⇔ loop saddle ⇔ both sides of e_s in one face.
+  - Theorem 1.4(c): degree one ⇒ loop saddle, K ∩ Ω̄ = σ ∪ {s, m}, zero-free bulb.
+  - Theorem 1.4(d): a vertex carrying a loop has degree ≥ 4 or is incident to an isthmus.
+
+  Proposition 3.3 is correct; see D1 and R1.
+- **§4, patches.** Definitions (T1), (T2), Lemma 4.1 (an interior vertex of an admissible patch has the same degree in
+  K) and Lemma 4.2 are correct. Remark 4.3: see R2.
+- **§5, soft realisation.** Lemma 5.1, the ordered choice of constants (Steps 1–7), the Gronwall estimate (5.1),
+  Lemma 5.2 (a), (b), Lemma 5.3 (basin control), Corollary 5.4 and the proof of Theorem 1.5 (rotation systems,
+  Schoenflies, connectors, marked faces) are correct in substance. Precision defects: R3, R4, R5, R6.
+- **§6, explicit configurations.**
+  - Lemma 6.1 (symmetry) is correct. Lemma 6.2 (triangle lemma) is correct; see O1.
+  - Proposition 6.3 (wheel, perturbation of z^N − 1, N ≥ 4) was recomputed: h, t₁ < 1 < √(N−2) < t₂ < √N < t₃,
+    t₃² ∈ (N, N+1), the values of |w| and the critical values.
+  - Proposition 6.4 (monogon; the function z e^z of [Iva1, Proposition 8.9]) is correct.
+  - Propositions 6.5 and 6.6 (theta models, square and hexagonal) were recomputed. The bracket lower bounds are
+    0.07941 − 0.01597 > 0 and 0.18646 − 0.00589 > 0, and w(e) ≤ 1 − π and w(e) ≈ −1.6259 respectively, as stated;
+    for the concavity claim see R7.
+  - Lemma 6.7: η_Λ(λ) = (π/A) λ̄ follows from the Legendre relation, and the periodicity of U_f from kπ = A and
+    Σ p_j = 0; see R8.
+  - Proposition 6.8 (computer-assisted): see §2 below.
+  - The proof of Theorem 1.6 is correct.
+- **Flagged consequence (l. 54, l. 143): "for every d ≥ 3 vertices of degree d occur with positive probability".**
+  For d ≥ 4, the centre of the wheel patch of Proposition 6.3 (N = d) is an interior vertex with all faces marked,
+  so by Lemma 4.1 it has degree d in K. For d = 3, use an interior vertex of a patch of the hexagonal tiling
+  (Proposition 6.6 with Theorem 1.5 and Lemma 4.1). Faces bounded by 1, 3, 4 and 6 edges come from the monogon, the
+  wheels or the triangular tiling, the square tiling and the hexagonal tiling. **VALID.**
+- **§7.** Definition 7.1 (class 𝒟, property (H)), Lemma 7.2 (Poincaré linearisation of |z − a₀|²X at a₀, angle θ,
+  Green's formula |Ω| = θ/2, existence of a critical point in Ω), Theorem 1.8(b), Remark 7.3 (disk example: the
+  critical points are −a₀ and 2a₀, as stated), Proposition 7.4, Corollary 7.5, Proposition 7.6 and Theorem 1.8(c)
+  are correct; see D2 and D3.
+- **§8.**
+  - Lemma 8.1: (a) by the sup-of-exit-times argument; (b) the gap G(e) is bounded by the two distinct sectors of
+    B(a_out) adjacent to the darts of e; (c) the nesting int C(e′) ⊂ int C(e) gives a contradiction.
+  - Lemma 8.2 (ℓ(m) ≤ deg(m) − M(m)).
+  - Proof of Proposition 1.9: no loop at v; all three edges go from v to one vertex m; Euler's formula gives three
+    faces Φ, Φ′, Ψ of Θ₀; G₀ = {d₁′, d₂′, d₃′} is an extra gap of Φ₃ at m; hence ℓ(m) ≤ deg(m) − M(m) − 1. This holds
+    for either cyclic order of the darts at m.
+  - The configuration Θ: 4 vertices, 6 edges, 3 bounded faces by Euler, admissible, no cut edge.
+
+  All of the above was checked line by line and is correct.
+- **§9.** Every number was recomputed from `code/numerics/*.txt`:
+  - (i) 6437 maxima and 441 loop vertices with degrees 9–25; 264/6437 = 4.10%; 441 · 0.0410 = 18.1.
+  - (ii) 12,796 maxima with 1008 loops, and 12,796 + 12,938 = 25,734.
+  - (iii) 509 + 2509 = 3018 vertices of degree 3, split 478 + 2333 = 2811 and 31 + 176 = 207, with 0 having two or
+    three two-edge faces. p = 207/9054 = 0.02286; 3018 (3p²(1−p) + p³) = 4.66; (1 − 0.001544)^3018 = 0.0094; the
+    fraction of two-edge faces among all basins is (14706 + 73740)/(38390 + 191927) = 0.384.
+  - The quoted [Iva1, §11] figures (8000 samples, 2,506,802 saddles, the bound 1.2·10⁻⁶ by the rule of three,
+    383,906 maxima, 12,938 maxima) agree with [Iva1].
+- **§10** is consistent with the body (Question 12.5 open; Θ, degree two, general realisation, the sphere).
+
+### 2. Computer-assisted certificates
+
+- **Rerun.** I copied `code/` to `/tmp/skel_paper_audit1/` and ran `constants.py`, `cert_tilings.py` and
+  `cert_triangular_theta.py` (python-flint 0.9.0, one core, one thread). All three outputs are identical to the
+  committed `.txt` files apart from timing. For example, for the triangular model: zero disc 10 > 6.4004; uniqueness
+  0.37767 < 1 and 0.86314 < 2.2519; 106 enclosure, 320 mean-value and 118 outside boxes, depth 6;
+  w(0) = −1.6259637 + 2.8162518 i, |w(0)| = 3.2519275 > 3.25. The theta certificate gives margins (V2) 0.7612,
+  (V3) 1.073, (V4) 5.0778 > 1.6751, and (V1) uses 10457 boxes. The numbers quoted in Proposition 6.8
+  (l. 658–675: 0.1, 0.3, 10457, w(0), 3.25) match.
+- **Rigour.**
+  - Ball arithmetic at 96 bits throughout. θ₁, ζ and ℘ are evaluated by the library's rigorous routines, which
+    include truncation bounds, so no hand-written tail bounds are needed.
+  - Boxes are converted to balls with outward-inflated radii.
+  - The circle covers enclose every arc with a sagitta pad; the wrap-around gap 2π − 2·`math.pi` ≈ 2.4·10⁻¹⁶ is
+    covered (I checked that the first-arc enclosure reaches −9.6·10⁻¹⁰ in sin).
+  - Zero discs use the maximum principle on |u| = 0.3.
+  - The uniqueness boxes use sup|w − w(v)| < |1 − |w(v)||, which gives at most one critical point and
+    nondegeneracy.
+  - The cover of T_δ uses either 0 ∉ G(box) or the mean-value test |G(c)| > (sup|w| + 1) · half-diagonal, which is
+    valid because ‖D(conj L − z)‖ ≤ |w| + 1.
+  - Theta certificate: (V2) with the maximum principle gives strict concavity; (V3) with the minimum principle gives
+    injectivity of ∇U; (V4) excludes critical points in D(c, RC); (V1) covers the rest.
+  - I verified the periodicity of the theta quotient (a′ = 3/2, a₀ = 1/2) and the formulas for L and w.
+  - An independent Newton scan of T found only the critical points 0 and μ = −0.6733868 + 1.1663402 i, as certified.
+
+  The only blemishes are cosmetic or float-rounding effects of order 10⁻¹² or less, against margins of at least
+  0.76; see O4. **The certificates are rigorous for the purpose stated.**
+
+### 3. Quotations and attribution
+
+- **Question 12.5 (l. 70–74)** is verbatim against `data/src/P037/section12.tex` l. 84–93; the only differences are
+  TeX markup (`{\em skeleton}`). In NSV07 the question environment shares the equation counter, numbered within
+  sections. §12 has four earlier questions and no numbered display before l. 90, so the question is Question 12.5,
+  in §12.4 "The skeleton topology". In the stored arXiv v3 PDF (54 pp., 5 Mar 2007), §12.4 begins on printed page 50
+  and the question is on page 51, so "pages 50–51 of arXiv:math/0510654v3" is correct.
+- **ICM 2010 twin (l. 76)** is verbatim against `data/src/P067/ICM2010-final.tex` l. 879–881. It sits in §2.2.3
+  "Comments and questions", confirmed in the stored PDF text ("2.2.3. Comments and questions", sentence at line 674).
+- **Attribution (l. 225–227).** The partition into basins is [NSV07, Theorem 1.2] (stored PDF: "Theorem 1.2
+  (partition)"). The absence of long gradient curves is [NSV07, Theorem 1.4] ("long gradient curve", between
+  Theorems 1.3 and 1.5). The §12.3 quotation "can be extracted from the analysis of perturbations of the polynomial
+  z^n − 1" is verbatim (source l. 80–81, inside §12.3 "Statistics of the basins"), and the paraphrase (a lower bound
+  for the tail of the number M of basins meeting at a maximum; M ≤ deg) is accurate. [NSV07, Question 12.6] (the
+  sphere, l. 871) is correct.
+- **Hatcher (l. 780).** In the published version (J. Spectr. Theory 15 (2025), 1367–1382) and in the arXiv version,
+  Definition 1.4 is Neumann convexity and Proposition 1.5 is the no-interior-critical-point statement whose proof
+  uses the Bessel function J₀. "A variant of the proof of [Hat25, Proposition 1.5] with V(p) − ½|z − p|² in place of
+  a multiple of a Bessel function" is a fair description.
+- **[Iva1] locators** were checked against `paper/gef-basins/main.pdf` (md5 de6f81a22ca78b736c2bc54276c3aedc):
+  - (2.1)–(2.2), Lemmas 2.1(b),(c), 2.2, 2.3, Theorem 2.4 and §2.3 (basins homeomorphic to disks);
+  - Proposition 4.1 = (F1); Lemma 7.1 = (F2); Lemma 7.4 = (F3); Lemma 7.5 and its proof (iii) = (F4);
+    Lemmas 7.2, 7.3 = (F5);
+  - Lemmas 8.3 (zero disk), 8.4 (maximum disk), 8.5 (derivative bounds); Proposition 8.9 (z e^z, a bridge);
+    Lemma 10.1 (approximation with positive probability);
+  - Remark 12.3, Questions 12.1 and 12.4, Theorem B;
+  - the §11 counts (2,506,802 saddles; two double edges, each with a maximum of degree 2 between two nearly
+    degenerate saddles; 12,938 maxima; 383,906 maxima; 8000 samples).
+
+  All are correct. The terminology is translated correctly: an [Iva1] "bridge" is a loop of K (so "loops of K occur
+  by [Iva1, Theorem B]" is right), and an [Iva1] "loop saddle" gives an isthmus of K, which [Iva1, Question 12.1]
+  leaves open; the paper does not claim to settle it (l. 149).
+- **[Iva2, Theorem 1]** (P(N₀ ≥ N) > 0 for all N ≥ 2) supports "basins with arbitrarily many neighbours" (l. 146).
+- **Novelty** is stated as required: "As far as we can tell, the remaining results of this paper are new." (l. 227).
+- **Openness.** The abstract (l. 54), l. 78 (emphasised) and l. 864 (emphasised) all say Question 12.5 remains open;
+  nothing in the paper suggests otherwise.
+
+### 4. References
+
+- There are 30 entries (l. 877–971); every entry is cited and every citation has an entry (checked by script).
+- Titles, authors, journals, volumes, years and pages that I could confirm agree:
+  - [NSV07] GAFA 17 (2007) 887–935; [NS10] ICM 2010 Vol. III, 1450–1484; [Hat25] volume, year, pages and title;
+  - [Iva1] and [Iva2]: titles and author line "Curated by Paata Ivanisvili" match the companion PDFs;
+  - the standard references BB99, BW99, CS19, SW19, GW16, JM20 (with erratum), Joh17, HS14, PWPK10, SSH06, ST04,
+    Fle75, OS98, Pei73 and the books.
+
+  The issue number "no. 3" of [Hat25] could not be confirmed from the sources I saw (O6).
+- The references contain no technology-company, AI-lab or product names; publishers appear only as standard
+  bibliographic data.
+- The book locators (Diestel Lemma 4.2.2, Theorem 4.2.9; Hatcher Proposition 2B.1; Gilbarg–Trudinger Lemma 3.4;
+  Arnold Ch. 5; Perko §2.7; Mohar–Thomassen §3.2; Gross–Tucker §3.2; DLMF 20.2.1, 20.2.5/6, 20.5.10, 23.2.6, 23.2.8,
+  23.2.14, 23.2.17) were not re-read by me. They are the standard places, and the facts used from them are correct.
+
+### 5. Build, metadata, writing rule
+
+- I ran `pdflatex` three times in `/tmp/skel_paper_audit1/build`. Exit code 0 each time. `main.log` has no warnings,
+  no overfull or underfull boxes, no undefined references or citations, and no rerun request. 25 pages.
+- `pdfinfo`: Title correct; Author exactly "Curated by Paata Ivanisvili"; Creator and Producer empty. Source: l. 7
+  (hypersetup), l. 8 (`\pdfsuppressptexinfo=-1`), l. 48 `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`.
+- **The committed `main.pdf` is current.** The `pdftotext` outputs are identical, and the binary differs only in
+  CreationDate/ModDate and the trailer /ID (72 bytes in two regions).
+- The last line before the bibliography (l. 875, under `\subsection*{Acknowledgments}`) is exactly the prescribed
+  acknowledgment sentence, identical to the companion papers. A search of `main.tex`, the PDF text, `STATUS.md` and
+  `code/` (including `numerics/`) finds no other mention of companies, AI labs or software agents.
 
 ## Derivations for STATUS items 1, 3, 4 (done before reading the paper's proofs)
 
@@ -71,8 +241,14 @@ Hence Ω contains a zero ⇔ G has a cycle. Cycles of G avoid s (degree 1), so t
 If Ω contains no zero, G is a finite forest; the tree containing s has a leaf v ≠ s; v ∈ Ω and deg_K(v) = deg_G(v) = 1.
 The last sentence of Proposition 3.3 follows with Theorem 1.4(c).
 
-*Verdict (my derivation):* the statement holds; the only inputs are Lemma 3.1, (F1), (P2), (P4), [Iva1, Lemma 2.2]
-and Theorem 1.4(a). → see the comparison below for the verdict on the paper's proof.
+*Comparison with the paper (l. 350–354).* The paper's H is my G. The paper uses the connectedness of K ∩ Ω̄
+(Lemma 3.2(ii), which I checked) and proves the two implications directly. A zero b gives a bounded face B(b) of the
+plane graph ∂B(b) ⊂ K ∩ Ω̄, hence a cycle by (P4). A cycle Z ⊂ Ω has its interior in Ω, and that interior meets a basin
+B(b) ⊂ int Z, so b ∈ Ω. My route classifies all faces of G instead. Both are correct; the paper's is shorter. One
+sentence of the paper is false as written (l. 353: "every edge of K at m ∈ Ω lies in Ω̄" fails for the edge e_s at
+m_in), but its conclusion deg(m) = deg_H(m) is true for the reason in my Step 3; see R1.
+
+**Verdict, item 1 (Proposition 3.3 / Theorem 1.8(a)): VALID** (wording fix R1).
 
 ### D2 (item 3, Proposition 7.4 and Corollary 7.5)
 
@@ -83,9 +259,9 @@ and Theorem 1.4(a). → see the comparison below for the verdict on the paper's 
 Π_q(y) = −|∇U(y)|⟨q(y), v(y)⟩ ≥ 0 by (2); Π_q(s) = 0. Π_q is continuous on Ω̄∖{a₀} and superharmonic in Ω by (1).
 
 *Case q(a₀) ≠ 0.* Π_q = ⟨q(a₀), e⟩/|z−a₀| + O(1) with e = (z−a₀)/|z−a₀|. The directions e of points of Ω near a₀ tend
-to Ā (Lemma 7.2(a)), and ⟨q(a₀), ·⟩ ≥ c > 0 near the compact set Ā by (3); so Π_q → +∞ at a₀. Then
-{Π_q ≤ −ε} ∩ Ω̄ is a compact subset of Ω, so a negative infimum would be an interior minimum; the strong minimum
-principle gives Π_q > 0 in Ω (Π_q is not constant).
+to the closed sector of directions of Ω at a₀ (Lemma 7.2(a)), and ⟨q(a₀), ·⟩ ≥ c > 0 near that compact set by (3);
+so Π_q → +∞ at a₀. Then {Π_q ≤ −ε} ∩ Ω̄ is a compact subset of Ω, so a negative infimum would be an interior minimum;
+the strong minimum principle gives Π_q > 0 in Ω (Π_q is not constant).
 
 *Case q(a₀) = 0.* qG = q/(z−a₀) + qh extends continuously to a₀ with value q′(a₀), and Re q′(a₀) ≥ 0 by (1) and
 continuity. So min_{Ω̄} Π_q ≥ 0 unless attained inside; in all cases Π_q ≥ 0 in Ω, and either Π_q > 0 in Ω or Π_q ≡ 0.
@@ -97,8 +273,15 @@ about a₀ on Ω̄∖{a₀}, so δ₁ and δ₂ are radial segments from a₀, b
 *Corollary 7.5.* (a) q = z − c: Re q′ = 1, q(a₀) = a₀ − c satisfies (3), and (d/dt)|γ − c|² = 2⟨γ − c, γ′⟩ with γ′ a positive
 multiple of v, so "|z−c| nonincreasing along δⱼ towards a₀" ⇔ (2) on δⱼ. (b) q ≡ d likewise.
 
-*Verdict (my derivation):* the statement holds; inputs: Lemma 7.2(a),(b) (sector of directions, smoothness up to J∖{a₀}),
-Proposition 3.3 (critical point in Ω), the strong minimum principle.
+*Comparison with the paper (l. 754–758, 768–771).* The paper handles the singularity at a₀ uniformly with
+Π_q − ε log(|z − a₀|/R) instead of my case split, and applies the strong minimum principle to get Π_q > 0 or
+Π_q ≡ 0. The critical point of Lemma 7.2(d) forces Π_q ≡ 0. For the endgame, the paper extends Π_q ≡ 0 to ℂ∖𝒵_f by
+real-analyticity and uses invariance of U under the rigid motions generated by q (Re q′ ≡ 0). The discrete zero set
+is invariant, so the motion is a rotation about a₀, and the critical point p would lie on a circle of critical
+points, contradicting nondegeneracy. My endgame (both δⱼ would equal the radial segment [a₀, s]) is different; both
+are correct. The proof of Corollary 7.5 is correct, and so is the remark at l. 771 (the case θ ≥ π).
+
+**Verdict, item 3 (Proposition 7.4 and Corollary 7.5): VALID.**
 
 ### D3 (item 4, Proposition 7.6 and Theorem 1.8(c))
 
@@ -132,10 +315,108 @@ Sanity check of the hypotheses: for the disk D of radius 1/√2 with a₀ = 1/�
 (on |z| = |a₀| = R, ∂_r log|z − a₀| = 1/(2R) = R), and its only critical point in D̄ is −a₀ ∈ ∂D: consistent with
 Proposition 7.6 (no interior critical point for a convex pair); the area identity |D| = θ/2 = π/2 is forced.
 
-*Verdict (my derivation):* the statement holds. → comparison below.
+*Comparison with the paper (l. 780–796).* The paper uses the same function, (V(p) − ½|z − p|²) − V up to sign, and
+the same three ingredients: alternating sectors at p, Hopf's lemma, and a Jordan curve through p. It arranges them
+differently. Step 1: assuming the inequality, a Jordan curve in the negative nodal domain N₀ that reaches a₀,
+together with (P2), shows that some negative sector at p lies in a nodal domain N ≠ N₀. Step 2: Hopf's lemma at the
+minimum of the function on N̄ gives a boundary point y with ⟨y − p, n(y)⟩ < 0. My route proves the Hopf step first
+(every negative nodal domain reaches a₀), then uses connectedness of D near a₀ to get a single negative nodal domain,
+and closes with the maximum principle on a trapped positive nodal domain. Both are correct. The deduction of
+Theorem 1.8(c) (l. 794–796) is correct: (Ω, a₀) ∈ 𝒟 with V = U by Lemma 7.2, a critical point in Ω by Lemma 7.2(d),
+and the distance statement from Corollary 7.5(a). The attribution to [Hat25] is appropriate (§3 above).
+
+**Verdict, item 4 (Proposition 7.6 / Theorem 1.8(c)): VALID.**
+
+I also checked STATUS items 2 (Lemma 7.2 / Theorem 1.8(b)) and 5 (Lemmas 8.1, 8.2 / Proposition 1.9) line by line,
+without independent derivations; both are correct (§1 above).
 
 ## Required changes
-(pending)
+
+All are local; none changes a statement of a theorem, proposition or corollary.
+
+- **R1 (l. 353, proof of Proposition 3.3).** The sentence "Every edge of $K$ at $m\in\Omega$ lies in $\overline\Omega$,
+  since $J_s\cap K=\{s\}$, so $\deg(m)=\deg_H(m)=1$." is false when the leaf m is m_in: the half σ_out of the edge e_s
+  lies outside Ω̄. Replace it by: "Every ascending separatrix that starts at $m\in\Omega$ lies in $\Omega$, because
+  $\Omega$ is invariant; it belongs either to an edge of $K$ contained in $\Omega$ or, if it is $\sigma_{\rm in}$, to the
+  edge $\sigma_{\rm in}\cup\{s\}$ of $H$. Hence $\deg(m)=\deg_H(m)=1$."
+- **R2 (l. 377, Remark 4.3).**
+  - Problem: if Γ₀ has an isolated vertex (e.g. Γ₀ is a single point), then no "finite subgraph of K (a finite union
+    of closed edges, with the vertices on it)" is equivalent to Γ₀, whatever the plane graph. So the hypothesis holds
+    vacuously, but the conclusion fails: an occurrence of the enlarged patch Γ does not produce a subgraph of K of
+    that kind equivalent to Γ₀.
+  - Fix: after "one may ask for a finite plane multigraph $\Gamma_0$" insert "without isolated vertices".
+    Alternatively, change the parenthesis to "(a finite union of closed edges and of vertices)"; with either change
+    the argument of the remark is correct as written.
+- **R3 (notation X_g, Theorem 1.5 and §5).**
+  - Problem: X_g denotes two different objects, and l. 385 uses both meanings in consecutive sentences.
+    - The set ⋃_{a∈F} closure(B_g(a)): l. 124, 128, 382, 385 (second occurrence, "X_g contains no zero"), 391, 415
+      (twice), 456, 465, 471, 473.
+    - The vector field −∇U_g: l. 385 (first occurrence), 408 (twice, including X_f), 410, 423, 426, 430, 433, 439;
+      X_f at l. 445, 447.
+  - Fix: rename the set, e.g. to $\mathcal X_g$ (currently unused), at the listed set occurrences. Keep X_g, X_f for
+    the fields, which matches X = −∇U_g in §2 (l. 239).
+- **R4 (l. 442).** ν₂ is never used. Replace the sentence by "Finally, the constant $\nu_1$ in the proof of
+  Theorem~\ref{thm:soft} below is chosen, and then $\eps$."
+- **R5 (Lemma 5.2(c), l. 456, and its proof, l. 461).**
+  - Problem: the proof applies (5.1) along the g-orbit of p_{s,j} up to y_{s,j}. But (5.1) holds only "as long as
+    both orbits stay in N′" (l. 412), and N′ ⊂ N_η, the closed 2η-neighbourhood of X_g, while
+    dist(y_{s,j}, X_g) > 3η (l. 415). So "passes within η of y_{s,j}" is not justified.
+  - Part (c) is used only at l. 481, to conclude that δ_j(s(f)) leaves U_η, so a weaker distance suffices.
+  - Fix, at l. 456: replace "at distance more than $2\eta$ from $X_g$" by "at distance more than $\eta$ from $X_g$".
+  - Fix, at l. 461: replace "in case~(c) it passes within $\eta$ of $y_{s,j}$" by: "in case~(c) let $y'_{s,j}$ be the
+    first point of $\delta_j(s)$ after $p_{s,j}$ at distance $3\eta/2$ from $X_g$, which exists because
+    $\dist(y_{s,j},X_g)>3\eta$. The arc of $\delta_j(s)$ from $p_{s,j}$ to $y'_{s,j}$ lies in $N_\eta$; it does not
+    meet $\bigcup_{a\in F}D_a$, since $D_a$ traps gradient curves and $\delta_j(s)$ does not terminate in $F$. So it
+    lies in $N'$, at positive distance from $\bigcup_{a\in F}D_a$. By \eqref{eq:gronwall}, for $f$ close to $g$ the
+    forward $f$-orbit of $p$ stays in $N'$ and passes within $\eta/4$ of $y'_{s,j}$, hence through a point at distance
+    more than $\eta$ from $X_g$."
+  - With R3, write $\mathcal X_g$ for the set here.
+  - Alternative fix: state (5.1) on the closed 4η-neighbourhood of X_g minus ⋃ int D_a, with η < 1/4 and the
+    zero-free condition of Step 1 imposed on that neighbourhood.
+- **R6 (l. 498 and l. 500, proof of Theorem 1.5).**
+  - Problem: l. 500 asserts that p_∞ lies on the boundary of "the face that contains ∞", for Γ_g⁺ and for Γ_f⁺. The
+    choice at l. 498 ("a point $p_\infty$ with $|p_\infty|>R$") does not ensure this, because the arcs
+    λ₁, …, λ_k (and λ₀) are not confined to D(0,R) and may enclose p_∞.
+  - Fix, at l. 498: replace "to a point $p_\infty$ with $|p_\infty|>R$" by "to a point $p_\infty$ with
+    $|p_\infty|>R$ such that $|z|<|p_\infty|$ for all $z\in\Gamma'\cup\lambda_0\cup\dots\cup\lambda_k$ other than
+    $p_\infty$". Such a λ₀ exists: run inside the unbounded component of the complement of
+    Γ′ ∪ λ₁ ∪ ⋯ ∪ λ_k to its first point on a large circle, then go radially outward.
+  - Fix, at l. 500: after "so it lies on the boundary of exactly one face of $\Gamma_g^+$" insert "; since the ray
+    $\{tp_\infty:t>1\}$ meets neither $\Gamma_g^+$ nor $\Gamma_f^+$ (recall that
+    $\Gamma_f\subset\overline{U_\eta}\subset D(0,R)$ by Lemma~\ref{lem:basins}, and that the added arcs lie in the
+    disks $D_m$), this is".
+- **R7 (l. 631, proof of Proposition 6.6).**
+  - Problem: "The function $\varphi$ is strictly concave on $[0,\infty)$" is false as written. The series
+    Σ d_n sinh(2nβ), with d_n ≍ p^n and p = e^{−π√3}, diverges for β ≥ π√3/2, so φ is not defined there.
+  - Fix: replace it by "The series converges for $0\le\beta<\pi\sqrt3/2$, an interval containing $[0,b_0]$, and
+    $\varphi$ is strictly concave there, since
+    $\varphi''(\beta)=-2\tanh\beta\,\operatorname{sech}^2\beta-16\sum_{n\ge1}n^2d_n\sinh(2n\beta)<0$ for $\beta>0$".
+    (b₀ = π/(2√3) ≈ 0.907 < π√3/2 ≈ 2.72.)
+- **R8 (l. 642, Lemma 6.7).** The zeros of ∏_j σ_Λ(z − p_j) are simple only if the p_j are pairwise incongruent
+  modulo Λ. Replace "if $p_1,\dots,p_k\in\C$ satisfy" by "if $p_1,\dots,p_k\in\C$ are pairwise incongruent modulo
+  $\Lambda$ and satisfy". The only application (l. 656, with ±p) satisfies this.
 
 ## Optional suggestions
-(pending)
+
+- **O1 (l. 532, Lemma 6.2).** "If in addition $e$ is a saddle" is automatic. e is a nondegenerate critical point at
+  which the gradient curve (e,h) terminates, so by [Iva1, Lemma 2.1(c)] it is not a local maximum, hence it is a
+  saddle. The hypothesis could be dropped or turned into a remark.
+- **O2 (l. 570).** $\bar A$ denotes the mirror image of A, but bars elsewhere denote closures ($\bar e_s$, $\bar D$,
+  $\overline\Omega$). Suggest $A^*=\{\bar z:z\in A\}$.
+- **O3 (symbol reuse).** Not wrong, but renaming one member of each pair would help the reader:
+  - θ: Jacobi θ₁ in §6, and the angle of Ω in Lemma 7.2(c) and Remark 7.3;
+  - η: the neighbourhood radius in §5, V_η in (F3) and §8, and the quasi-period η_Λ in Lemma 6.7;
+  - κ: the Gronwall constant in (5.1), and κ² = π√3/2 in §6.
+- **O4 (certificates).**
+  - (a) `cert_triangular_theta.py` prints "PASS (V4) bound for |L - 1/(z-c)| … (worst certified margin -3.256)". That
+    line only records MH (its test always returns True); print it as information rather than as a PASS with a
+    negative margin.
+  - (b) Some quantities use `float(arb.upper())`, which rounds to nearest rather than outward: MH in (V4), the upper
+    bounds in (V2), and the M1 selection key in `cert_tilings.py`. Also, the circles in `cert_triangular_theta.py`
+    are centred at the float midpoints of M and c, while (V4) uses |C| and 1/RC. For a strictly outward-rounded
+    certificate, keep ball values (or add a 10⁻¹² safety term) and use 1/(RC + |c − c′|).
+  - These effects are at most about 10⁻¹², against margins of 0.76 (V2), 1.07 (V3) and 3.40 (V4), so the results
+    stand.
+- **O5 (l. 351).** "as in the proof of part~(c)" could read "as in the proof of Theorem~\ref{thm:structure}(c)".
+- **O6 ([Hat25]).** Add the DOI 10.4171/JST/569. I confirmed volume 15, year 2025, pages 1367–1382 and the title,
+  but not the issue number "no. 3".

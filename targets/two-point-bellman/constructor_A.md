@@ -1,6 +1,7 @@
 # Constructor A — two-point-bellman (N209 = P120-Q4)
 
-Status: first pass, written 2026-12-07. All [proved] items are self-checked only; hostile audit and blind reconstruction pending.
+Status: first pass, written 2026-12-07 (§§0–11). All [proved] items are self-checked only; hostile audit and blind
+reconstruction pending. The computer-assisted item §8(3a) has an interval-arithmetic certificate.
 
 ## 0. Results in one paragraph
 The answer to Q (NOTE.md §2) is **negative**, in the strongest form: there is a continuous (even real-analytic) obstacle
@@ -8,8 +9,8 @@ $\widetilde O$ for which the cube inequality holds with a finite explicit $F$, b
 satisfies (29) at all (Theorem A). There is also a version where the cube bound is sharp and attained, and every two-point
 supersolution exceeds it at one point by $1/16$ (Theorem B). Most strikingly, the source's own motivating example fails: for the
 $L^1$-Poincaré obstacle $|x|-\Lambda y$ the cube bound $|\mathbb Ef|$ is attained by constants (for $\Lambda\ge\pi/2$, by
-Ben-Efraim–Lust-Piquard), yet no real-valued $M$ satisfies (29) above it, for any $\Lambda$ (Theorem D, §9). That proof is a 10-level
-explicit tree using the split move $a=0$, $b=y$. Theorems A and B use the following mechanism: (29) at $b=0$ is the dyadic
+Ben-Efraim–Lust-Piquard), yet no real-valued $M$ satisfies (29) above it, for any $\Lambda$ (Theorem D, §9). For $\Lambda=\pi/2$ the
+proof is an explicit 10-level tree of dyadic moves and split moves ($a=0$, $b=y$), worth $\frac{13}4-\pi>0$, followed by scaling. Theorems A and B use the following mechanism: (29) at $b=0$ is the dyadic
 condition (25), so a two-point supersolution also certifies the dyadic square-function inequality, while on the cube
 $\mathbb E|\nabla f|^2$ exceeds $\mathrm{Var} f$ by at least the squared norm of the part of $f$ of degree at least 2, and the
 degree-1 part of $f$ has a symmetric distribution. For the second half of the question ("the right Bellman function") we
@@ -314,3 +315,32 @@ gradients nor dyadic square functions.
 (4) For P120-Q1: no proof of $T_1\ge c$, for any $c>0$, can go through a function satisfying (28)–(29) with this obstacle. This is
 consistent with the degeneration $s_{p'}\to0$ as $p\to1^+$ noted in the source. For $p>1$ the obstacle $|x|^p-\Lambda y^p$ is
 strictly concave in $y$, a split costs a factor $2^{p-1}$, and the argument does not apply.
+
+## 10. Numerics (evidence only; scripts in `code_A/`, at most one core each)
+- `cube_checks.py` / `.out` [numerical].
+  - One-sided Poincaré ratio $\min\mathbb E|\nabla f|^2/\mathbb Ef_+^2$ over mean-zero $f$ on $\{-1,1\}^n$: $2.0$ for $n=1$, and $1.6$ for
+    $n=2,\dots,6$ (proved bound: $\ge\frac43$).
+  - The Theorem A bound is never violated: the maximum of LHS $-F_A$ over 150 optimised trials with $n=3$ is $-7\cdot10^{-6}$.
+  - Theorem B: the supremum at mean $\frac14$ is $0$ for $n=2,3,4$ ($K=1$) and for $n=2,3$ ($K=\frac12$).
+- `l1_ratio_vs_N.py` / `.out` [numerical]. Best $\mathbb E|W_\tau|/\mathbb E\sqrt\tau$ for the unit-step random walk with $\tau\le N$:
+  $1.03,\,1.08,\,1.12,\,1.15,\,1.17,\,1.19$ for $N=10,\dots,3000$. Slow convergence, which is why the scale-adaptive chain of §8(3a) is used.
+- `l1_chain.py`, `l1_chain_verify.py` (search), then `l1_certificate.py` / `.out` [proved, computer-assisted; interval arithmetic].
+  This is §8(3a): ratio $1.2756343718\ldots>\sqrt{\pi/2}$.
+- `l1_relaxed_vi.py` / `.out` [numerical; grid interpolation, not a certificate]. Value iteration for the homogeneous game with obstacle
+  $|x|-\Lambda y$. Dyadic moves only: threshold $\Lambda^*\in[1.3030,1.3031]$ (cf. $s_1=1.3069$). With general $b$: positive for every
+  tested $\Lambda\le2$, explained and proved exactly by Theorem D.
+- `l1_split_tree.py` / `.out`: the Theorem D trees evaluated node by node; they agree with the closed form.
+
+## 11. Remaining gaps and smallest missing lemmas
+1. *Audit.* Every [proved] item above is self-checked only. The hostile audit and blind reconstruction should target Theorem C
+   (concatenation and vector induction), Lemma 3, and the elementary but decisive Theorem D.
+2. *Positive side (case (D)).* For which classes of $\widetilde O$ is Q true? By Theorem C, Q holds for $(\widetilde O,F)$ exactly when
+   the cube inequality implies the relaxed one. What is missing is an intrinsic description of such $\widetilde O$, beyond the trivial
+   family $\phi(x)-y^2$ that is tight at constants (NOTE.md §6, "Q-tight background"). The smallest open instance is $|x|^p-\Lambda y^p$ with $1<p<2$,
+   with $F=|x|^p$. There the split (Theorem D) is no longer free, and the Fourier mechanism (Theorem A) does not apply.
+3. *$c^*$.* Is the one-sided Poincaré constant equal to $\frac85$ (numerics) or to something smaller as $n\to\infty$? Only
+   $c^*\ge\frac43$ is proved. Only the location of the threshold in Theorem A, Remark (1) depends on it.
+4. *Two-point limit for $\sigma(1)$ (P120-Q3).* The dyadic barrier is $\cos15^\circ$ (§8(2)). The relaxed game could give a smaller
+   barrier. Unlike Theorem D, the split does not help there: with the obstacle only at $x=\pm1$, splits make the later increments
+   $\sqrt{y^2+a^2}-y$ costlier, by convexity. Computing the relaxed value of that game is open.
+5. *Dyadic $L^1$ constant.* Whether dyadic martingales attain Davis' $s_1$ (§8(3b)); numerics give $\approx1.303$ on a grid.

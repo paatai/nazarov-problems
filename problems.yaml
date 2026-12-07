@@ -3976,7 +3976,7 @@ problems:
   year: 2017
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — answer NO: there are obstacles (including the source''s own L¹-Poincaré obstacle |x| − Λy) for which the cube inequality holds for all n but no real-valued two-point supersolution exists; the least supersolution is identified as the value function of a relaxed cube problem'
   openness_file: catalog/openness/G_prob_comb.md
   target: two-point-bellman
 - id: N210

@@ -1,6 +1,8 @@
 # Target two-point-bellman — is the two-point Bellman condition necessary on the Hamming cube? (N209 = P120-Q4)
 
 Status (catalogue): STILL OPEN (`catalog/openness/G_prob_comb.md`, block P120-Q4). Attack launched 2026-12-07.
+Constructor A (unaudited): Q answered NEGATIVELY (TP1, TP2, and TP8, the last tight at constants, for the source's $L^1$ example);
+Q-right answered (TP3). Hostile audit and blind reconstruction pending.
 Claim tags: [proved] (pointer to written proof), [conditional on X], [numerical] (evidence only), [failed], [to prove].
 
 ## 1. Source (verbatim)
@@ -58,6 +60,9 @@ clearly implies (25). It will definitely give some estimate for the square funct
 - (A) Negative answer via the dyadic obstruction: any $M$ as in Q satisfies (25), hence certifies the dyadic inequality
   $\int\widetilde O(g,S(g))\le F(\int g)$. So Q fails as soon as a valid cube inequality has a false dyadic analogue. Mechanism
   for the cube side: $\mathbb E|\nabla f|^2-\mathrm{Var}f=\sum_S(|S|-1)_+\hat f(S)^2$ and the degree-$\le1$ part has a symmetric law.
+- (A') Negative answer via the relaxed (non-dyadic) obstruction: the least supersolution is a sup over relaxed pairs (TP3). These
+  include "split" moves ($a=0$, $b=y$), which cost nothing for obstacles linear in $y$. So Q can fail even when the dyadic inequality
+  holds (TP8, the $L^1$-Poincaré obstacle).
 - (B) Q-right: characterize the least two-point supersolution as the value of a relaxed cube problem.
 - (C) Consequences for natural inequalities (e.g. $L^1$-Poincaré, P120-Q1): limits of what the two-point method can prove.
 - (D) Positive results for restricted classes of $\widetilde O$ (e.g. when the dyadic and cube values coincide) — open.
@@ -66,7 +71,9 @@ clearly implies (25). It will definitely give some estimate for the square funct
 - The natural candidate $V(x,y)=\sup\{\mathbb E\widetilde O(f,\sqrt{|\nabla f|^2+y^2}):\mathbb Ef=x\}$ does not satisfy (29) in general
   (it would contradict TP1/TP2); concatenation $f(x',x_{n+1})=f_{x_{n+1}}(x')$ produces the non-constant cross term
   $\frac14(f_+-f_-)^2$ in $|\nabla f|^2$.
-- Any proof of necessity must fail for $\widetilde O=\frac54x_+^2-y^2$ (TP1).
+- Any proof of necessity must fail for $\widetilde O=\frac54x_+^2-y^2$ (TP1), and for $|x|-\frac\pi2y$ with $F=|x|$ (TP8), where the
+  bound is tight at constants and the dyadic analogue holds.
+- Proving the $L^1$-Poincaré inequality (P120-Q1, any constant) through (28)–(29) with obstacle $|x|-y/c$ is impossible (TP8).
 - Numerics are evidence only.
 
 ## 6. Claims ledger (constructor A; proofs in `constructor_A.md`; audit pending for all)

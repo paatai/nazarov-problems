@@ -1,0 +1,6 @@
+N=   10  first=1: 1.03192  first=2: 1.00000  first=4: 1.00000
+N=   30  first=1: 1.08125  first=2: 1.04760  first=4: 1.00000
+N=  100  first=1: 1.12326  first=2: 1.09385  first=4: 1.04383
+N=  300  first=1: 1.15110  first=2: 1.12746  first=4: 1.08826
+N= 1000  first=1: 1.17453  first=2: 1.15932  first=4: 1.12810
+N= 3000  first=1: 1.19242  first=2: 1.18145  first=4: 1.15719

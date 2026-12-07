@@ -374,6 +374,15 @@ Theorems 1.1 and 1.3 alone (K ≤ 1 + √3/2, with (b) when K > 1; line 110) is 
   and Theorem 1.1 becomes the simpler special cycle. This is a presentation choice for the coordinator; the current layering
   (verified 2c first) is honest.
 
-## Numerics, continued
-(pending: τ = 1/100 and 1/250 for K ∈ {1/4, 1, 2, 4, 6}; τ = 1/1000 (K = 1) and 1/2000 (K = 5/2); K = 4 with δ₁/c = 999/1000;
-δ₁ = 0; K = 100.)
+## Numerics, continued (my `thm12_check.py`; all checks exact)
+
+| K | c | δ₁/c | δ, P | τ | n | Λ | η/(cΛL₀) (≥ τ/2) | per-k checks |
+|---|---|---|---|---|---|---|---|---|
+| 1/4 | 1 | 396/25 | 1, 1 | 1/100 | 2394 | 400.41 | 0.0050338 | all k |
+| 1 | 2/3 | 99/25 | 1/1000, 3 | 1/100 | 2394 | 400.41 | 0.0050338 | all k |
+| 2 | 5 | 99/50 | 9, 1/7 | 1/100 | 2394 | 400.41 | 0.0050338 | all k |
+| 1 | 1 | 999/250 | 1, 1 | 1/1000 | 33173 | 4000.95 | 0.00050037 | k ∈ {0,1,2,n−2,n−1,n} + monotonicity in k |
+
+In every row, every identity, membership (points and half-open segments, decided exactly), move shape and gain-region condition
+holds. The step-by-step increment equals the paper's closed form η, and consecutive cycles chain exactly. (Remaining cases still
+running at the time of writing: see the final note below.)
