@@ -1,7 +1,7 @@
 # constructor_A — skeleton-topology (P037-Q6 / N068)
 
 Mechanism assigned (self): explicit robust configurations + support lemma; reduction of the key test case (isthmus = loop
-saddle) to a deterministic problem. Status: IN PROGRESS (eleventh save, 02:01 UTC). Nothing here is audited.
+saddle) to a deterministic problem. Status: IN PROGRESS (twelfth save, 02:14 UTC). Nothing here is audited.
 
 References to `paper/gef-basins/main.tex` are by label: `prop:global`, `lem:sink`, `lem:sides`, `lem:S0`, `lem:NS`,
 `lem:sectors`, `lem:bridge`, `lem:trap`, `lem:zerodisk`, `lem:support`, `thm:B`, `lem:maxmod` (section "Open problems"),
@@ -20,7 +20,10 @@ section "Numerical evidence". $\mathcal P_0$ is the full-measure class of sectio
    - Bridge vertices: degree $\ge9$ in 441 bridges.
    UNDECIDED.
 4. General realisability (C5): conjecture + realised families only (§4.2, §5). All finite patches of the three regular
-   tilings are realised [proved, computer-assisted, unaudited].
+   tilings are realised [proved, computer-assisted, unaudited]. Vertices of degree $\ge N$ and monogons are realised
+   [proved modulo routine continuity].
+5. A second candidate restriction, (R2) "cut vertices of $K$ only at loops", comes from gef-basins' open question on
+   $\deg-M$ (§5 Caveat). It would contradict Conjecture A, for example on a "theta" blob. Open.
 
 ## 1. Structure of the skeleton and the patch formulation
 
@@ -170,6 +173,12 @@ So the lollipop is far from occurring. Bridges sit at high-degree maxima, a marg
   - So the margin is thinner than in the zero-free case ($-0.49$ against $-1.3$), but still max-type. This is a narrow
     test for (Q-b): loops around zeros can also arise from interior saddles of potentials with sinks, which only the
     sampling of §2 and of gef-basins covers.
+- `cut_vertices.py` (test of (R2), §5 Caveat; gef-basins pipeline, read-only import; window $|z|<8$).
+  - 600 fresh samples (seeds 700000–700599): 12,796 maxima tested, 1,008 bridges at them.
+  - $\deg(m)-M(m)\ne\#\{\text{bridges at }m\}$ at **0** maxima (`cut_vertices.txt`).
+  - Together with gef-basins: 0 exceptions in 25,734 maxima (95% bound about $1.2\cdot10^{-4}$ per maximum).
+  - Benchmark: if non-loop blobs were as common as loops around $\ge2$ basins (24/950 of bridges, about $0.002$ per
+    maximum), about 25 would have been expected here.
 - CPU: from 01:28 every run was pinned to one BLAS thread per process (at most two processes). Earlier numpy runs did not
   pin threads and may have exceeded the two-core budget for short periods.
 
@@ -445,15 +454,20 @@ $\deg(m)-M(m)$ equals the number of bridges at $m$ a.s.; their data has no excep
   In both, the surrounding basin is pinched at $m$, and $m$ has $\ge2$ further edges (as in the bridge corollary).
   These configurations are admissible and isthmus-free, so **Conjecture A would then be false**, and the answer would
   be "no isthmus, and cut vertices only at loops".
-- Evidence [numerical, from gef-basins]: no exception among 12,938 maxima. The digon needs a degree-2 maximum (rate
+- Evidence [numerical]: no exception among 12,938 maxima in gef-basins, and none among 12,796 further maxima on fresh
+  seeds (`cut_vertices.py`, §2). The digon needs a degree-2 maximum (rate
   about $3\cdot10^{-6}$ per maximum), so its absence says little. The theta needs no rare vertex: about 4% of maxima
   have degree 3. Moats around $\ge2$ basins also do occur, in 24 of 950 bridges (these enclose $\ge2$ zeros, since a
   single enclosed zero with $S\ge2$ forces a loop saddle). So the absence of thetas is mild evidence that non-loop
   blobs are suppressed, and possibly excluded. No mechanism is known.
 - So the robust part of the conjecture is the inclusion $\mathcal R\subseteq\{$admissible, isthmus-free$\}$. Which of
   the two answers holds for the blobs is open.
-**Answer to Question 12.5 as far as established:** the only candidate non-trivial a.s. restriction found is "no isthmus /
-no loop saddle"; for degree-1 vertices, "no max–saddle births inside basins". Its smallest visible consequences are no
+**Answer to Question 12.5 as far as established.** There are two candidate non-trivial a.s. restrictions.
+- (R1) "No isthmus / no loop saddle"; for degree-1 vertices, "no max–saddle births inside basins". This is the one
+  analysed below, and it is reduced to the hot-spot lemma.
+- (R2) "Cut vertices of $K$ only at loops" (the Caveat above). It is untouched here: no reduction yet.
+
+The smallest visible consequences of (R1) are no
 vertex of degree 1 and no bridge at a vertex of degree 3 (§1.3 Corollary). The second is the minimal case of (Q-b): a
 "lollipop", where an isthmus ends at a vertex whose only other edge is a loop around a monogon basin.
 - [proved, modulo routine points] It holds a.s. for degree-1 vertices if the hot-spot lemma holds for all corner domains,
@@ -477,6 +491,7 @@ vertex of degree 1 and no bridge at a vertex of degree 3 (§1.3 Corollary). The 
 | C4d | max–saddle births: double edge if $W^{uu}_\pm$ of the fold end at different zeros, degree-1 vertex otherwise (§3.5') | [proved, generic folds] |
 | C5 | every admissible isthmus-free configuration occurs with positive probability | [conjecture; realised families §4.2; in tension with gef-basins' open question on $\deg-M$ (cut vertices), §5 Caveat] |
 | C5b | vertices of degree $\ge N$ (any $N$) and monogon faces occur with positive probability (§4.2) | [proved modulo routine continuity] |
+| C6 | (R2): a.s. $\deg(m)-M(m)=\#$bridges at $m$, i.e. cut vertices of $K$ only at loops; a yes refutes Conjecture A (theta blob) | [numerical: 0 exceptions in 25,734 maxima]; OPEN, no mechanism, no construction (§5 Caveat) |
 | C5a | every finite patch of each regular tiling (square, honeycomb, triangular) occurs with positive probability | [proved, computer-assisted (`cert_square.py`, `cert_hex.py`, `cert_tri.py`), modulo the routine points of §4.1; unaudited] |
 
 ## 7. Points for audit and blind reconstruction
@@ -499,3 +514,7 @@ vertex of degree 1 and no bridge at a vertex of degree 3 (§1.3 Corollary). The 
   - the mean-value inequalities;
   - that the box cover contains $T$.
   An independent re-implementation (e.g. with mpmath intervals) would be the natural blind check.
+- (R2) is new in this session's last part (§5 Caveat). The separation step (a basin in two non-adjacent sectors at $m$
+  makes $m$ a cut vertex) uses only the argument of §1.3(i). The claim that the digon and theta are admissible and
+  isthmus-free should be checked by hand. A robust realisation of a theta blob would refute (R2), answer the gef-basins
+  question in the negative, and is the natural next construction; none was attempted.

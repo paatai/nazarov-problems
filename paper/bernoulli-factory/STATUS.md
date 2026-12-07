@@ -71,4 +71,9 @@
 - 2026-12-06 17:47 PT: paper audit 1 (bc-bdffee1d…) and paper audit 2 (bc-a6678679…) launched. Statements beyond the verified list get blind checks:
   audit 1 re-derives Lemma 3.1 (boundedness and continuity from the literal hypothesis) and Proposition 2.4 (fair-coin Result 3, converse direction)
   before reading the proofs; audit 2 re-derives Remark 8.1 (log n loss of B_n for r = 1) and Remark 7.4 (no fixed-D consistency n → n+1).
+- 2026-12-06 18:14 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS**. No mathematical error; constants depend only on r, δ, M;
+  external results used within their hypotheses; all four fixes of the target audit applied; the auditor's own derivations of Lemma 3.1 and
+  Proposition 2.4 (blind, before reading the proofs) match the paper; quotations verbatim; references, build, PDF and code reruns fine. Required:
+  R1 (l. 84) 'second sentence of Conjecture 34' → 'last sentence'; R2 (l. 108) HNP's sufficiency proof is in Sections 4–5, not 4–6 (Section 6 is
+  the Lorentz counterexample); R3 (l. 621) Λ₄ = 26779651/3 ≈ 8.93·10⁶, not the integer 8926550. Revisions wait for paper audit 2.
 

@@ -1,0 +1,6 @@
+seeds 700000..700599: 12796 maxima tested, 1008 bridges at them
+maxima with deg - M != #bridges: 0
+
+real	3m32.941s
+user	7m5.531s
+sys	0m0.278s

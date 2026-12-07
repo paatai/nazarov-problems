@@ -1,0 +1,33 @@
+T1: 3*sqrt(pi)+1                                          6.317361553  <     6.32  PASS
+T1: 3/(2 sqrt(pi))+1/pi                                   1.164594262  <     1.17  PASS
+C1 bracket                                                7.112225057  <     7.12  PASS
+C1: max_{u<=1/2} L(u^2)/u                                 2.197224577 <= 2.66666666666666666666666666667  PASS
+PV: 4 pi + 1                                              13.56637061  <   13.567  PASS
+PV: 3 + 2/pi                                              3.636619772  <   3.6367  PASS
+P6: arcsin(1/16)                                         0.0625407618  <  0.06255  PASS
+P6: 0.9 - 4 eta'/pi                                      0.8203706289 >=   0.8203  PASS
+P6: 2 eta' (for 0.1251)                                  0.1250815236 <=   0.1251  PASS
+P6: (4pi+1)+0.5004 (coef of n)                            14.06677061 <=    14.07  PASS
+P6: 14.07/0.8203                                          17.15226137 <=    17.16  PASS
+P6: 3.637/0.8203                                          4.433743752 <=    4.434  PASS
+P7: 3+2/pi+1/6 (sigma_B coef)                             3.803286439 <=     3.81  PASS
+P7: (6/5)*13.57                                                16.284 <=     16.3  PASS
+P7: (6/5)*3.64                                                  4.368 <=      4.4  PASS
+P7: (6/5)*3.81                                                  4.572 <=      4.6  PASS
+P7: 4/(16 pi) <= 1/6                                    0.07957747155 <= 0.166666666666666666666666666667  PASS
+RF: coefficient of (n_g-1)                                13.58345874 <=    13.59  PASS
+RF: coefficient of sigma_g                                3.801214034 <=     3.81  PASS
+M: 8 pi 3.81                                              95.75574408 <=     96.0  PASS
+M: 8 pi 17.41                                             437.5610248 <=    438.0  PASS
+Ingham: lower constant at T=2pi/gamma (gamma=1)                   3.0 >=      3.0  PASS
+P8(a): 1/sin(1/2)                                         2.085829643 <=      2.1  PASS
+P9: 2 sqrt(4/3)                                           2.309401077 <=     2.31  PASS
+P9: 4/3                                                   1.333333333 <=     1.34  PASS
+P9: c_4=5C_2M_0^2 is justified only for M_0 >=           0.9239013934              info
+P10: MV relative error 3pi/gamma / T, T=15pi/gamma                0.2 <=      0.2  PASS
+P10: 7.5 pi/(15 pi) (off-diag / T^3)                              0.5 <=      0.5  PASS
+P10: 1/3+1/2                                             0.8333333333 <=     0.84  PASS
+P10: 2 sqrt(1.2*0.84) + 2*0.8                             3.607984064 <=     3.61  PASS
+L0: 1+log 316                                             6.755742214  <     6.76  PASS
+P5: max arcosh(1+2eta)/(2 sqrt eta)                       0.999958338 <=      1.0  PASS
+(R): max L(eps)(1-eps)/(2 sqrt eps)                      0.9993331999 <=      1.0  PASS
