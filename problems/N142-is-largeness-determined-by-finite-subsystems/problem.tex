@@ -26,7 +26,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: coefficient problems and plank-type arguments).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419; no arXiv version \cite{N97}. Part~3, subsection ``From boundedness to continuity''.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: yes for lattice norms (solid coefficient body), unit balls closed in $L^2$, $\ell^2$-sums of finite blocks, and whenever all interval sections of the closed coefficient body are uniformly large (in particular when the coordinate projections onto initial segments are uniformly bounded); open in general; paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -49,7 +49,25 @@ Let $\{\psi_j\}$ be an orthonormal system in $L^2(T)$. Suppose there is $C<\inft
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial; the question remains open.
+
+\begin{quote}
+\textbf{Notation.} $\Phi f=((f,\psi_j))_j$; $K=\Phi(B_X)\subset B_{\ell^2}$ is the \emph{coefficient body} of $X$ and $\overline K$ its closure in $\ell^2$; $X$ is \emph{finitely $C$-large} if it satisfies the hypothesis of the problem with constant $C$. In each of the cases (i)--(iii) a finitely $C$-large Banach space $X$ is large, and (iv) is a general sufficient condition:
+\begin{itemize}
+\item[(i)] \emph{Lattice norms}, i.e.\ $K$ is solid: $v\in K$ and $|w_j|\le|v_j|$ for all $j$ imply $w\in K$. Then for every $C'>C$ every $a\in\ell^2$ is the coefficient sequence of some $F\in X$ with $\|F\|_X\le C'\|a\|_2$; in particular $X$ is $C'$-large.
+\item[(ii)] \emph{Unit ball closed in $L^2$} (the remark under Previous results; re-verified): $X$ is $C$-large.
+\item[(iii)] \emph{$\ell^2$-sums of finite blocks}: the index set splits into finite blocks $I_n$, and $X=\{\sum_nf_n:\ f_n\in X_n,\ \sum_n\|f_n\|_{X_n}^2<\infty\}$ with $\|\sum_nf_n\|_X=(\sum_n\|f_n\|_{X_n}^2)^{1/2}$, where $X_n\subset\operatorname{span}\{\psi_j:j\in I_n\}$ carries a norm $\|\cdot\|_{X_n}\ge\|\cdot\|_2$. Then $X$ is $C$-large.
+\item[(iv)] \emph{Sections principle.} Enumerate the index set by $\N$. Suppose that for some $M$ all interval sections of $\overline K$ are $M$-large: for every finite interval $B=\{p+1,\dots,q\}$ and every positive unit vector $(a_j)_{j\in B}$ some $w\in M\overline K$ with $w_j=0$ for $j\notin B$ has $|w_j|\ge a_j$ for $j\in B$. Then $X$ is $8M$-large. In particular, if $X$ is finitely $C$-large and the initial-segment projections $P_Nv=(v_1,\dots,v_N,0,0,\dots)$ satisfy $P_N(\overline K)\subset M_1\overline K$ for all $N$, then $X$ is $16M_1C$-large.
+\item[(v)] \emph{Completeness is essential}: for an infinite orthonormal system, the span of the $\psi_j$ (finite linear combinations) with the $L^2$ norm is finitely $1$-large but not large.
+\end{itemize}
+Items (i)--(iii) are elementary; the sections principle (iv) is new as far as we can tell.
+
+\textbf{Open:} the question in general. A counterexample needs a coefficient body that is not solid, a unit ball that is not closed in $L^2$, no decomposition as an $\ell^2$-sum of finite blocks, and, for every enumeration of the index set, interval sections of $\overline K$ that are not uniformly large (so no enumeration makes the initial-segment projections uniformly bounded on $\overline K$). Natural test cases are the disc algebra, $U(\T)$ and subspaces $C_\Lambda$ of $C(\T)$. Whether (iv) holds with the initial segments $\{1,\dots,q\}$ alone in place of all intervals is undecided. A counterexample would also disprove the duality conjecture N141, since a finitely $C$-large space satisfies its dual condition with every constant $c<1/C$ (see the N141 sheet).
+\end{quote}
+Mechanism: in (i) solidity discards the coordinates off a finite set, so every finitely supported $x$ lies in $C\|x\|_2K$, and completeness passes to the limit; in (ii) coordinatewise lower bounds survive weak limits in $L^2$ of the finite solutions; in (iii) the problem splits into the finite blocks. For (iv) the index set is cut into consecutive blocks chosen one after another. On the current block one solves the shifted target $2a_j+|r_j|$, where $r$ collects the coefficients produced so far, by an element of the ball whose coefficient vector is $\ell^2$-close to an element of the section. Its spill-over off the block is small in $\ell^2$, and on the finitely many earlier coordinates it is small compared with $a$. The norms of the corrections are summable, so their sum converges in $X$ by completeness and solves the target. Completeness cannot be dropped: for the span in (v), $\overline K=B_{\ell^2}$ and every interval section is $1$-large.
+
+\noindent Audit record: \texttt{targets/large-spaces/AUDIT.md}.\\
+Paper in preparation: \texttt{paper/large-spaces/}.
 
 \begin{thebibliography}{99}
 \bibitem{N97} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419.

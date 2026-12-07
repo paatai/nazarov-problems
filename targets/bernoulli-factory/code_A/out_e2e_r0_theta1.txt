@@ -1,0 +1,35 @@
+alpha=1 theta=1.0: min_k ratio over m<=2048 = 1.4318  (1+gamma = 1.2071)
+alpha=1 theta=2.0: min_k ratio over m<=2048 = 1.4485  (1+gamma = 1.2071)
+alpha=1 theta=5.0: min_k ratio over m<=2048 = 1.4932  (1+gamma = 1.2071)
+alpha=1 theta=20.0: min_k ratio over m<=2048 = 1.6394  (1+gamma = 1.2071)
+end-to-end with theta=1.0
+alpha=1 weier        n=   16  D_iii=  0.4097
+alpha=1 weier        n=   32  D_iii=  0.6317  D_iv=  0.5951
+alpha=1 weier        n=   64  D_iii=  0.7480  D_iv=  1.1119
+alpha=1 weier        n=  128  D_iii=  0.9736  D_iv=  1.0984
+alpha=1 weier        n=  256  D_iii=  1.0596  D_iv=  1.7424
+alpha=1 weier        n=  512  D_iii=  1.1879  D_iv=  1.7522
+alpha=1 weier        n= 1024  D_iii=  1.2486  D_iv=  2.1586
+alpha=1 weier        n= 2048  D_iii=  1.3248  D_iv=  2.1510
+alpha=1 weier        n= 4096  D_iii=  1.3527  D_iv=  2.4602
+alpha=1 weier        n= 8192  D_iii=  1.3926  D_iv=  2.3839
+alpha=1 mid_xlogx    n=   16  D_iii=  0.1945
+alpha=1 mid_xlogx    n=   32  D_iii=  0.2147  D_iv=  0.3736
+alpha=1 mid_xlogx    n=   64  D_iii=  0.2324  D_iv=  0.4236
+alpha=1 mid_xlogx    n=  128  D_iii=  0.2464  D_iv=  0.4728
+alpha=1 mid_xlogx    n=  256  D_iii=  0.2574  D_iv=  0.5155
+alpha=1 mid_xlogx    n=  512  D_iii=  0.2659  D_iv=  0.5502
+alpha=1 mid_xlogx    n= 1024  D_iii=  0.2723  D_iv=  0.5797
+alpha=1 mid_xlogx    n= 2048  D_iii=  0.2771  D_iv=  0.6025
+alpha=1 mid_xlogx    n= 4096  D_iii=  0.2805  D_iv=  0.6196
+alpha=1 mid_xlogx    n= 8192  D_iii=  0.2830  D_iv=  0.6325
+alpha=1 bdry_xlogx   n=   16  D_iii=  0.1788
+alpha=1 bdry_xlogx   n=   32  D_iii=  0.1794  D_iv=  0.3522
+alpha=1 bdry_xlogx   n=   64  D_iii=  0.1797  D_iv=  0.3493
+alpha=1 bdry_xlogx   n=  128  D_iii=  0.1798  D_iv=  0.3479
+alpha=1 bdry_xlogx   n=  256  D_iii=  0.1799  D_iv=  0.3473
+alpha=1 bdry_xlogx   n=  512  D_iii=  0.1799  D_iv=  0.3469
+alpha=1 bdry_xlogx   n= 1024  D_iii=  0.1799  D_iv=  0.3467
+alpha=1 bdry_xlogx   n= 2048  D_iii=  0.1799  D_iv=  0.3467
+alpha=1 bdry_xlogx   n= 4096  D_iii=  0.1799  D_iv=  0.3466
+alpha=1 bdry_xlogx   n= 8192  D_iii=  0.1799  D_iv=  0.3466

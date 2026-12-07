@@ -1,0 +1,4 @@
+sampled Zygmund constant of W: M >= 14.625 (analytic upper bound 2*pi^2+8 = 27.74)
+r=0: max |R|/bound(2.1) = 0.0322  (Lemma 6 claims <= 1)
+r=1: max |R|/bound(2.1) = 0.0093  (Lemma 6 claims <= 1)
+r=2: max |R|/bound(2.1) = 0.0044  (Lemma 6 claims <= 1)

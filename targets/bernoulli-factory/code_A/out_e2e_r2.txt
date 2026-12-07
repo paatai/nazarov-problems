@@ -1,0 +1,28 @@
+alpha=3 theta=1.0: min_k ratio over m<=2048 = 2.8220  (1+gamma = 1.9142)
+alpha=3 theta=2.0: min_k ratio over m<=2048 = 2.8268  (1+gamma = 1.9142)
+alpha=3 theta=5.0: min_k ratio over m<=2048 = 2.8282  (1+gamma = 1.9142)
+alpha=3 theta=20.0: min_k ratio over m<=2048 = 2.8305  (1+gamma = 1.9142)
+alpha=3 weier        n=   16  D_iii=  1.0245
+alpha=3 weier        n=   32  D_iii=  2.0332  D_iv=  2.1176
+alpha=3 weier        n=   64  D_iii=  4.0744  D_iv=  5.7104
+alpha=3 weier        n=  128  D_iii=  5.8565  D_iv= 10.2656
+alpha=3 weier        n=  256  D_iii=  7.1007  D_iv= 13.7528
+alpha=3 weier        n=  512  D_iii=  7.9113  D_iv= 15.9569
+alpha=3 weier        n= 1024  D_iii=  8.4319  D_iv= 17.1443
+alpha=3 weier        n= 2048  D_iii=  8.8007  D_iv= 17.8865
+alpha=3 mid_x3logx   n=   16  D_iii=  0.2152
+alpha=3 mid_x3logx   n=   32  D_iii=  0.4006  D_iv=  0.3391
+alpha=3 mid_x3logx   n=   64  D_iii=  0.5687  D_iv=  0.6390
+alpha=3 mid_x3logx   n=  128  D_iii=  0.6634  D_iv=  0.9512
+alpha=3 mid_x3logx   n=  256  D_iii=  0.7025  D_iv=  1.1572
+alpha=3 mid_x3logx   n=  512  D_iii=  0.7162  D_iv=  1.2481
+alpha=3 mid_x3logx   n= 1024  D_iii=  0.7206  D_iv=  1.2827
+alpha=3 mid_x3logx   n= 2048  D_iii=  0.7216  D_iv=  1.2940
+alpha=3 bdry_x3logx  n=   16  D_iii=  0.0389
+alpha=3 bdry_x3logx  n=   32  D_iii=  0.0522  D_iv=  0.0386
+alpha=3 bdry_x3logx  n=   64  D_iii=  0.0606  D_iv=  0.0523
+alpha=3 bdry_x3logx  n=  128  D_iii=  0.0645  D_iv=  0.0624
+alpha=3 bdry_x3logx  n=  256  D_iii=  0.0662  D_iv=  0.0675
+alpha=3 bdry_x3logx  n=  512  D_iii=  0.0670  D_iv=  0.0698
+alpha=3 bdry_x3logx  n= 1024  D_iii=  0.0673  D_iv=  0.0708
+alpha=3 bdry_x3logx  n= 2048  D_iii=  0.0675  D_iv=  0.0713

@@ -26,7 +26,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: coefficient problems and plank-type arguments).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419; no arXiv version \cite{N97}. Part~1 (``Possible introduction''), after the definition of large spaces.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: for Banach spaces the duality characterization is equivalent to a finite-dimensional core together with N142 (so a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and $L^p$-images ($2\le p\le\infty$); the normed-space reading is false; the core, N142 and the question itself remain open; paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -42,10 +42,12 @@ Despite the conjecture above is quite old, there has been found no evidence of t
 \noindent --- \cite[Part~1]{N97}.
 
 \subsection*{Precise restatement}
-Let $(T,\mu)$ be a probability space, $\{\psi_j\}$ a real orthonormal system in $L^2(T)$ (or a Bessel system: $\|\sum_jc_j\psi_j\|_2\le(\sum_jc_j^2)^{1/2}$), and $X\subset L^2(T)$ a normed space with $\|f\|_2\le\|f\|_X$. $X$ is \emph{large} if for every positive $(a_j)$ with $\sum_ja_j^2=1$ there is $F\in X$ with $|(F,\psi_j)|\ge a_j$ for all $j$ \cite[Part~1]{N97}. Say that $X$ satisfies the \emph{dual condition} (D) if there is $c>0$ such that for every positive $(b_j)$ with $\sum_jb_j^2=1$ some $f\in X$ with $\|f\|_X=1$ has $\sum_jb_j|(f,\psi_j)|\ge c$.
+Let $(T,\mu)$ be a probability space, $\{\psi_j\}$ a real orthonormal system in $L^2(T)$ (or a Bessel system: $\|\sum_jc_j\psi_j\|_2\le(\sum_jc_j^2)^{1/2}$), and $X\subset L^2(T)$ a Banach space with $\|f\|_2\le\|f\|_X$. $X$ is \emph{large} if for every positive $(a_j)$ with $\sum_ja_j^2=1$ there is $F\in X$ with $|(F,\psi_j)|\ge a_j$ for all $j$ \cite[Part~1]{N97}. Say that $X$ satisfies the \emph{dual condition} (D) if there is $c>0$ such that for every positive $(b_j)$ with $\sum_jb_j^2=1$ some $f\in X$ with $\|f\|_X=1$ has $\sum_jb_j|(f,\psi_j)|\ge c$.
 \begin{problem*}
-Is every space satisfying (D) large? (The author and others expect a counterexample.)
+Is every Banach space $X$ satisfying (D) large? (The author and others expect a counterexample.)
 \end{problem*}
+\noindent The source speaks only of ``some other space of functions on $T$''. We read it as ``Banach space'': all examples in \cite{N97} ($L^p$, $C(T)$, $U(\T)$, $H^\infty$) are complete, the author points to completeness when discussing finite subsystems (N142), and for a merely normed $X$ the statement is trivially false whenever the system is infinite. Indeed, $X=\operatorname{span}\{\psi_j\}$ (finite linear combinations) with the $L^2$ norm satisfies (D) with every $c<1$, via $f=\sum_{j\le N}b_j\psi_j/(\sum_{j\le N}b_j^2)^{1/2}$ with $N$ large, but it is not large, because each of its elements has only finitely many nonzero coefficients.
+
 \noindent The implication ``large $\Rightarrow$ (D)'' is elementary: \cite[Part~1]{N97} shows that a large space admits solutions with $\|F\|_X\le C$, $C$ independent of $(a_j)$; taking $a_j=b_j$ gives $\sum_jb_j|(F,\psi_j)|\ge1$, so $f=F/\|F\|_X$ works with $c=1/C$.
 
 \section{Previous results}\label{sec:prev}
@@ -56,10 +58,38 @@ Is every space satisfying (D) large? (The author and others expect a counterexam
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial; the question remains open.
+
+\begin{quote}
+\textbf{Notation.} $X$ is a Banach space as in the precise restatement, and $K=\{((f,\psi_j))_j:\|f\|_X\le1\}\subset B_{\ell^2}$ is its \emph{coefficient body}; (D) and largeness depend only on $K$. For a compact symmetric convex set $K\subset B_2^m$ ($B_2^m$ is the Euclidean unit ball of $\R^m$; $K$ may be lower-dimensional) put
+\[
+d(K)=\inf_b\max_{v\in K}\sum_jb_j|v_j|,\qquad L(K)=\sup_a\inf\bigl\{\lambda>0:\ \exists\,v\in\lambda K,\ |v_j|\ge a_j\ \forall j\bigr\},
+\]
+where $a$ and $b$ range over the vectors with positive entries and unit Euclidean norm. For a finite system (and $K$ closed), $d(K)\ge c$ is (D) with constant $c$, and $L(K)$ is the best norm bound in the definition of largeness; always $L(K)\ge1/d(K)$. Call $X$ \emph{finitely $C$-large} if it satisfies the hypothesis of N142 with constant $C$: for every finite set $J$ of indices and every positive unit vector $(a_j)_{j\in J}$ some $F$ with $\|F\|_X\le C$ has $|(F,\psi_j)|\ge a_j$ for $j\in J$.
+
+\textbf{FD-Q3 (finite-dimensional core).} Is there a function $\varphi:(0,1]\to(0,\infty)$ such that $L(K)\le\varphi(d(K))$ for every $m$ and every compact symmetric convex $K\subset B_2^m$ with $d(K)>0$?
+\begin{itemize}
+\item[(i)] \emph{Reduction.} As statements about all Banach spaces $X$ and all orthonormal (equivalently, Bessel) systems, N141 has a positive answer if and only if FD-Q3 and N142 both have positive answers. More precisely:
+(a) if FD-Q3 fails, there are $c>0$ and bodies $K_n\subset B_2^{m_n}$ with $d(K_n)\ge c$ and $L(K_n)\to\infty$; realized on disjoint finite blocks of an orthonormal system in $L^2[0,1]$ and glued with the $\ell^2$-norm, they give a reflexive Banach space $X$, with unit ball closed in $L^2$, that satisfies (D) with constant $c$ and is not large;
+(b) a finitely $C$-large $X$ satisfies (D) with every constant $c<1/C$, so every counterexample to N142 is a counterexample to N141;
+(c) if FD-Q3 holds ($\varphi$ may be taken nonincreasing), every $X$ satisfying (D) with constant $c$ is finitely $C$-large for every $C>\varphi(c)$, hence large whenever N142 holds for $X$, e.g.\ whenever its unit ball is closed in $L^2$.
+\item[(ii)] \emph{Classes where FD-Q3 holds.} $L(K)=1/d(K)$ if $K$ is unconditional (invariant under sign changes of coordinates); $L(K)\le d(K)^{-2}$ if $K$ is an ellipsoid $A(B_2^k)$ with $\|A\|\le1$; $L(K)\le5\,d(K)^{-2}$ if $K=\{((f,\psi_j))_{j\le m}:\|f\|_{L^p(\mu)}\le1\}$ for a Bessel system $\psi_1,\dots,\psi_m$ on a probability space and $2\le p\le\infty$. For ellipsoids the order $d(K)^{-2}$ is attained up to a constant factor (Nazarov's example \cite[Part~2, Remark~1]{N97}), so $L(K)\,d(K)$ is unbounded already for ellipsoids and FD-Q3 cannot hold with $\varphi(d)=C/d$.
+\item[(iii)] \emph{The normed-space reading is false}: for an infinite system, the span of the $\psi_j$ with the $L^2$ norm satisfies (D) but is not large (see the precise restatement).
+\end{itemize}
+The reduction (i) is elementary and new as far as we can tell; in (ii) the unconditional case is folklore and the other two cases are immediate consequences of Nazarov's theorems \cite[Part~2]{N97}.
+
+\textbf{Open:} FD-Q3 and N142, hence N141 itself; for neither is a proof or a counterexample known. A counterexample through FD-Q3 must avoid the classes in (ii); one through N142 must avoid the classes listed on the N142 sheet (lattice norms, unit balls closed in $L^2$, $\ell^2$-sums of finite blocks, uniformly large interval sections of the closed coefficient body).
+
+\emph{Related question.} K.~Ball \cite[\S3.4]{Ball} notes that by Nazarov's theorem and Bang's lemma, respectively, if $Y=L^1$ or $Y=L^2$ and $(x_i)$ are unit vectors of $Y$ with an upper $2$-estimate $\|\sum_ic_ix_i\|\le M(\sum_ic_i^2)^{1/2}$, then for every square-summable $(w_i)$ some $y^*\in Y^*$ has $|y^*(x_i)|>w_i$ for all $i$. He asks for which $Y$ this is true; a natural guess, he writes, would be the spaces of cotype~2. A positive answer to FD-Q3 would give it for every $Y$ of cotype~2: cotype~2 yields (D) for the body $\{(y^*(x_i))_i:\|y^*\|\le1\}\subset M B_{\ell^2}$, which is weakly compact in $\ell^2$, so the step of N142 is automatic. This implication is an elementary observation recorded in the hostile audit; it has not been independently reconstructed.
+\end{quote}
+Mechanism: (D) asks that every target $a$, multiplied by $c$, be dominated coordinatewise by a convex combination of the vectors $|v|=(|v_j|)_j$, $v\in K$ (exactly so in finite dimensions; this is the content of the author's remark, quoted above, that the set of coefficient moduli can be treated up to a certain extent as a convex set), whereas largeness asks for domination by a single $|v|$. (D) passes to the coordinate projections of $K$ onto finite sets of indices, which are finite-dimensional bodies, and a uniform bound on $L$ for all of them is exactly finite largeness with a uniform constant, the hypothesis of N142; this gives (i)(b) and (i)(c). In (i)(a), (D) is checked block by block, while a solution for the glued space restricts to a solution in each block, so $L(K_n)\to\infty$ rules out largeness. In (ii), solidity and separation turn the convex combination into a single vector for unconditional bodies; for ellipsoids Bang's sign-maximization argument produces a single vector, and Nazarov's theorem does the same for $L^p$-images.
+
+\noindent Audit record: \texttt{targets/large-spaces/AUDIT.md}.\\
+Paper in preparation: \texttt{paper/large-spaces/}.
 
 \begin{thebibliography}{99}
 \bibitem{N97} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419.
 \bibitem{Ver} W.~Verreault, \emph{Plank theorems and their applications: a survey}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{58} (2026), no.~1, e70230 (published online 2025), DOI 10.1112/blms.70230, arXiv:2203.05540.
+\bibitem{Ball} K.~Ball, \emph{Convex geometry and functional analysis}, in: Handbook of the Geometry of Banach Spaces, Vol.~I (W.~B.~Johnson, J.~Lindenstrauss, eds.), North-Holland, Amsterdam, 2001, 161--194, DOI 10.1016/S1874-5849(01)80006-1.
 \end{thebibliography}
 \end{document}

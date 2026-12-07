@@ -2,6 +2,8 @@
 
 Status (literature): PARTIALLY SOLVED / integer case open (catalog/openness/G_prob_comb.md, block P047-Q1). Launched 2026-12-06
 (note-writer + constructor A). Claim tags: [proved] (with pointer), [conditional on X], [numerical] (evidence only), [failed], [to prove].
+Status (this target): constructor A claims a complete proof of (C34) for all $r\ge0$ (constructor_A.md, Theorem A); awaiting hostile
+audit, blind reconstruction and a novelty check. See §6.
 
 ## 1. Source (verbatim)
 O. Holtz, F. Nazarov, Y. Peres, *New coins from old, smoothly*, Constr. Approx. 33 (2011), no. 3, 331–363; arXiv:0808.1936 (v3,
@@ -34,8 +36,10 @@ at the extra cost $2^{1-n}$ (rounding), hence a factory with $\P_p(N>n)\le C''\D
 
 Interpretation choices: (a) "$r$ times differentiable" is read as $f\in C^r$ (continuity of $f^{(r)}$; automatic for $r=0$ since a
 bounded Zygmund function is continuous; standard in DeVore–Lorentz's definition of $\mathrm{Lip}^*$); (b) "(i)–(iv)" is read with (ii′)
-(fair coin available), as in HNP Theorem 8; (c) the Zygmund condition is used for all $t$ (equivalent to $\omega^*(h)=O(h)$ as $h\to0$,
-since $f^{(r)}$ is bounded).
+(fair coin available), as in HNP Theorem 8 and Theorem 13. The literal (ii) cannot be meant: $\binom n0=1$ forces
+$g_n(0)=a(n,0)\in\mathbb Z\cap[0,f(0)]=\{0\}$ and $h_n(0)=b(n,0)\in\mathbb Z\cap[f(0),1]=\{1\}$, so $h_n(0)-g_n(0)=1\ne O(\Delta_n(0)^\alpha)$
+for every $f$ with $0<f(0)<1$ [proved, one line]; (c) the Zygmund condition is used for all $t$ (equivalent to $\omega^*(h)=O(h)$ as
+$h\to0$, since $f^{(r)}$ is bounded).
 
 ## 3. Known results (checked in the HNP source unless stated)
 - HNP Theorem 8 ($\alpha>0$, $\alpha\notin\N$): $f\in C^\alpha[0,1]$ iff $f$ simulable at rate $\Delta_n^\alpha$ (sufficiency: Sections 4–5,
@@ -48,6 +52,9 @@ since $f^{(r)}$ is bounded).
   $\sup_p\P_p(N>n)=O(n^{-\alpha/2})$ in the integer case, which is weaker than $\Delta_n^\alpha$ near $p\in\{0,1\}$.
 - Koskela–Karvonen–Łatuszyński–Spanò, arXiv:2510.01941v2 (Sep 2026): restates that the integer case should involve generalised
   Lipschitz spaces (latest confirmation of openness, per openness block).
+- Quick web check by constructor A (2026-12-06, two queries; not a substitute for `literature.md`): no claimed resolution found.
+  P. Occil's online notes on Bernoulli factory algorithms (open-questions document dated 2026-07-30, and supplemental notes) list only
+  the necessity direction (HNP Theorem 13) and call Conjecture 34 "not yet proved".
 - Where HNP's proof uses $\alpha\notin\N$ (verified in the TeX):
   1. Lemma 19 (simultaneous approximation by Lorentz operators $Q_{n,r}$, $r=\lceil\alpha\rceil-1$): uses
      $|f^{(i)}(y)-\text{Taylor}|\le\|f\|_{C^\alpha}|y-x|^{\alpha-i}$; for Zygmund $f^{(r)}$ the degree-$r$ Taylor remainder loses
@@ -63,7 +70,7 @@ since $f^{(r)}$ is bounded).
 - r ≥ 1: positive operators saturate at $\Delta_n^2$ (counterexample: $f=\frac12+c(y-\frac12)^2\log|y-\frac12|$ has
   $|B_nf-f|(\frac12)\asymp(\log n)/n\gg\Delta_n^2$), so one needs non-positive quasi-interpolants reproducing $\Pi_{r+1}$ that use
   only $f$ (no $f^{(r+1)}$).
-- Planned mechanism (constructor A): direct (non-iterated) quasi-interpolant $f_n=\sum_k\lambda_{n,k}(f)p_{n,k}$ with local functionals
+- Mechanism (constructor A; carried out, see §6 BF2): direct (non-iterated) quasi-interpolant $f_n=\sum_k\lambda_{n,k}(f)p_{n,k}$ with local functionals
   $\lambda_{n,k}$ supported on an interval of length $\asymp\Delta_n(k/n)$ at $k/n$, reproducing the degree-$n$ Bernstein coefficients of
   every $P\in\Pi_{r+1}$; consistency from exactness of degree elevation on $\Pi_{r+1}$ + local polynomial approximation of Zygmund
   functions at scale $\Delta$ with a log-free remainder.
@@ -76,11 +83,22 @@ since $f^{(r)}$ is bounded).
 - Uniform-in-$p$ results (Taylor 2026) do not give the endpoint rate $n^{-\alpha}$.
 
 ## 6. Claims ledger
-- BF1 [to prove] (C34) for r = 0.
-- BF2 [to prove] (C34) for all r ≥ 0 (full Conjecture 34), via the local quasi-interpolant.
-- BF3 [to prove] Bernstein "blossom moments" bound $|\mu_{n,j}(x)|\le C_j\Delta_n(x)^j$ ($\mu_{n,j}(k/n)$ = degree-$n$ Bernstein
-  coefficient of $(y-k/n)^j$ at index $k$).
-- BF4 [to prove] Log-free local polynomial approximation of $f$ with $f^{(r)}$ Zygmund at scale $\Delta$:
-  $|f(y)-P_x(y)|\le C_rM\Delta^{r+1}(1+|y-x|/\Delta)^{r+2}$, $P_x\in\Pi_{r+1}$.
-- BF5 [to check] Rounding to (ii′) preserves consistency (iv).
-- BF6 [numerical, to run] Checks of BF2's estimates (A) $|f-f_n|/\Delta_n^\alpha$ and (B) coefficient increments, $\alpha=1,2,3$.
+All [proved] items below are proofs written by constructor A in `constructor_A.md`; none has been audited or blind-reconstructed yet.
+- BF1 (C34) for r = 0 — [proved, pending audit] constructor_A.md Theorem A with $r=0$ (there $f_n=B_nf$; one-paragraph version at
+  the end of §5).
+- BF2 (C34) for all r ≥ 0 (full Conjecture 34) — [proved, pending hostile audit + blind reconstruction] constructor_A.md Theorem A
+  (§§1–5): $g_n,h_n=f_n\mp DB_n\varphi_n$ with $f_n=\sum_k\lambda_{n,k}(f)p_{n,k}$, $\lambda_{n,k}$ = Bernstein coefficient of the
+  degree-$(r+1)$ interpolant of $f$ at $r+2$ nodes spread over an interval of length $\Delta_n(k/n)/2$ containing $k/n$; $\varphi_n$ = HNP's barrier.
+- BF2′ Characterization for integer α: $f$ (continuous, values in $(0,1)$) is simulable at rate $\Delta_n^{r+1}$ iff $f\in C^r$ and
+  $f^{(r)}$ is Zygmund — [proved, pending audit] constructor_A.md Corollary B (⇐ BF2; ⇒ HNP Theorem 13, plus HNP Theorem 8's converse
+  with any non-integer $\alpha'\in(r,r+1)$ for $f\in C^r$).
+- BF3 Bernstein "blossom moments" $|\mu_{n,j}(k/n)|\le e\,j!\,4^j\Delta_n(k/n)^j$ for $n\ge2j$ ($\mu_{n,j}(k/n)$ = $k$-th degree-$n$
+  Bernstein coefficient of $(y-k/n)^j$) — [proved] constructor_A.md Lemma 3; [numerical] sharp constants ≈ 1, 2, 3, 7, 20, 51 ($j=2..7$).
+- BF4 Log-free local approximation $|f(y)-P_x(y)|\le\frac{8M}{r!}\Delta^{r+1}(1+|y-x|/\Delta)^{r+2}$, $P_x$ = degree-$r$ Taylor
+  polynomial + (chord slope of $f^{(r)}$ over a length-$\Delta$ interval at $x$)$\cdot(y-x)^{r+1}/(r+1)!$ — [proved] constructor_A.md Lemma 6.
+- BF5 Rounding to (ii′) preserves (iv), gap cost $2^{1-n}$ — [proved] constructor_A.md Lemma 12.
+- BF6 Estimates (A), (B) and the assembled family (barrier ratio, smallest admissible $D$), $\alpha=1..4$ — [numerical]
+  constructor_A.md §7, `code_A/out_*.txt`; all bounded in $n$ up to $n=2^{11}$–$2^{12}$.
+- BF7 (side) Short proof of HNP Theorem 8 sufficiency for $\alpha\notin\N$ by the same direct quasi-interpolant (no Lorentz operators,
+  no iteration) — [proved, same argument] constructor_A.md §6 Remark 1. Not the target.
+- Literal reading with (ii) instead of (ii′) is false at $p=0$ — [proved, one line] §2(b).
