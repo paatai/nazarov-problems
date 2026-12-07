@@ -153,6 +153,69 @@ two end pieces. (2) The hypothesis γ ≥ 8πK_0/ε_0 is used exactly once (K_0 
 bound is ≥ 2ℓ > 1 and trivial). (3) Nothing about the band structure of q_g beyond Lemma F is used; the gaps enter only through
 (Ing).
 
+## 7. Theorem M — proof by induction on m  [VALID, given C1, (NT), (Ing), (Kol) and the paper's Theorem A machinery]
+Fix κ ∈ (0,1]. Absolute constants: Γ_k, ε_0(k) = 1/(2Γ_k), A_k := 4π(1+C_H)/ε_0(k) = 8π(1+C_H)Γ_k, all nondecreasing in k
+(ε_0 nonincreasing). For a given m write Γ* = Γ_m, ε* = ε_0(m), A* = A_m. Throughout, m_S := sup_{I∖E}|P|; if P ≡ 0 or n = 1
+(|P| constant) there is nothing to prove, and |E| = 0 is trivial (I∖E is dense and P continuous).
+
+**Base m = 1.** |P| = |p_1|, p_1 ∈ E_n, spread Λ ≤ κ(n−1), so Λ|E|/(n−1) ≤ κ|E|. With x_1 = 1/8, C_1 = 1,
+B_1(x) := 7.2 max{√x, (κx)^{1/3}}: for |E| ≤ x ≤ 1/8, u(|E|) = max{√|E|, (Λ|E|/(n−1))^{1/3}} ≤ max{√x,(κx)^{1/3}} ≤ x^{1/3} ≤ 1/2,
+and C1 (applied with its x := |E|) gives sup_I|P| ≤ e^{7.2u(n−1)} m_S ≤ e^{B_1(x)n} m_S. B_1(0+) = 0.
+
+**Inductive step m ≥ 2.** Assume (x_{m'}, C_{m'}, B_{m'}) exist for all m' < m; put C' = max_{m'<m} C_{m'},
+B'(y) = max_{m'<m} B_{m'}(y) (defined for 0 < y ≤ x' := min_{m'<m} x_{m'}; B'(0+) = 0).
+
+*Bands and gaps.* B_c := ω_c + [0, κ(n_c−1)] contains all frequencies of e^{iω_c t}p_c. U := ∪_c B_c is a union of r ≤ m disjoint
+closed intervals U_1 < … < U_r with gaps d_1, …, d_{r−1} > 0 (at most m−1 numbers).
+
+*Scales.* For x ∈ (0,1) let s_i := x^{−i/(2m)} (i = 0, …, m; s_0 = 1) and T_i := n s_i. The m half-open windows [T_i, T_{i+1}),
+0 ≤ i ≤ m−1, are disjoint and there are ≤ m−1 gaps, so some i* has **no d_j ∈ [T_{i*}, T_{i*+1})**. Merge consecutive components of U
+across every gap d_j < T_{i*}; this gives groups 1, …, k (in increasing order), group j consisting of m_j clusters with n_j terms.
+Every unmerged gap satisfies d_j ≥ T_{i*}, hence d_j ≥ T_{i*+1}. The hull H_j of group j (smallest interval containing its bands)
+has length ≤ Σ_{c∈j}|B_c| + (#gaps merged inside j)·T_{i*}, so Σ_j |H_j| ≤ κ(n − m) + (m−1)T_{i*}, and dist(H_j, H_{j+1}) ≥ T_{i*+1}.
+
+*Smallness conditions defining x_m.* Let u_a(x) := max{√x, (κx + 2(m−1)x^{(m+1)/(2m)})^{1/3}} and
+x̃(x) := 2x + 4π[(A*+1)(1 + m/π) + m + 1] x^{1/(2m)}; both increase to 0 as x ↓ 0. Choose x_m ∈ (0, 1/8] so that for x ≤ x_m:
+ (X1) x ≤ x' and x̃(x) ≤ x';  (X2) x^{−1/(2m)} ≥ max{4π, (8π/ε*)(13.6 + 3.81κ + 3.81(m−1))};  (X3) u_a(x) ≤ 1/2.
+Define C_m := m Γ* C' and B_m(x) := max{7.2 u_a(x), B'(x̃(x)), B'(x)} on (0, x_m]; then B_m > 0 and B_m(0+) = 0. Fix |E| ≤ x ≤ x_m.
+
+*Case (a): k = 1.* All active frequencies of P lie in H_1, so for n ≥ 2, Λ(P) ≤ κ(n−1) + (m−1)T_{i*} ≤ κ(n−1) + (m−1)n s_{m−1},
+Λ(P)/(n−1) ≤ κ + 2(m−1)x^{−(m−1)/(2m)}, and Λ(P)x/(n−1) ≤ κx + 2(m−1)x^{(m+1)/(2m)}. Hence u(|E|) ≤ u_a(x) ≤ 1/2 by (X3), and
+C1 gives sup_I|P| ≤ e^{7.2u_a(x)(n−1)} m_S ≤ C_m e^{B_m(x)n} m_S.
+
+*Case (b): k ≥ 2.* Then each group has m_j ≤ m−1 clusters. Let q_j := Σ_{c∈j} e^{iω_c t}p_c ∈ E_{n_j}; discard the q_j ≡ 0 and let k'
+be the number left. k' = 0: P ≡ 0. k' = 1: P = q_j has ≤ m−1 clusters and n_j ≤ n terms; the induction hypothesis with E and
+x ≤ x' (X1) gives sup_I|P| ≤ C' e^{B'(x)n} m_S ≤ C_m e^{B_m(x)n} m_S. k' ≥ 2: let ω_j be the lowest active frequency of q_j,
+h_j := e^{−iω_j t}q_j (lowest active frequency 0), σ_j := Λ(q_j) ≤ |H_j|. Then ω_{j+1} − ω_j ≥ dist(H_j, H_{j+1}) ≥ T_{i*+1} =: γ.
+RF hypotheses: K_0 = max_j{13.6(n_j−1) + 3.81σ_j} ≤ n[13.6 + 3.81κ + 3.81(m−1)s_{i*}], and since s_{i*+1} = s_1 s_{i*}, s_{i*} ≥ 1,
+(X2) gives γ = n s_1 s_{i*} ≥ (8π/ε*)n[(13.6 + 3.81κ) + 3.81(m−1)s_{i*}] ≥ 8πK_0/ε_0(k'), and γ ≥ s_1 ≥ 4π. RF (with E, k' ≤ m)
+yields G ⊂ I with Σ_j|q_j| ≤ Γ_{k'} m_S ≤ Γ* m_S on G and, using 4π/γ = 4π/(n s_{i*+1}), s_{i*+1} ≥ s_1 = x^{−1/(2m)},
+π^{−1}Σσ_j ≤ π^{−1}(κn + (m−1)n s_{i*}), s_{i*}/s_{i*+1} = x^{1/(2m)}, κ ≤ 1:
+  |I∖G| ≤ 2x + (4π/γ)[(A*+1)(n + π^{−1}Σσ_j) + k' + 1]
+        ≤ 2x + 4π(A*+1)[(1 + 1/π) + (m−1)/π] x^{1/(2m)} + 4π(m+1) x^{1/(2m)} = x̃(x) ≤ x'.
+Each q_j is a sum of m_j ≤ m−1 clusters of the required form, so the induction hypothesis with exceptional set I∖G and measure
+bound x̃(x) gives sup_I|q_j| ≤ C' e^{B'(x̃(x)) n_j} sup_G|q_j| ≤ C' e^{B'(x̃(x)) n} Γ* m_S. Summing over k' ≤ m groups:
+sup_I|P| ≤ m Γ* C' e^{B'(x̃(x)) n} m_S ≤ C_m e^{B_m(x) n} m_S. ∎
+
+*Comments.* (1) The constants depend only on m, κ and the absolute constants A_N, C_I, C_H (and 7.2 from C1). (2) The induction
+gives B_m(x) of order x^{c/m!}-type powers (each level replaces x by ≍ x^{1/(2m)} inside B'), i.e. B_m(x) → 0 but very slowly;
+x_m is astronomically small (x_2 ≲ 10^{−25} with A_N = 316). (3) No monotonicity of B_{m'} is needed: the induction hypothesis
+is applied with the explicit measure bound x̃(x) ≤ x_{m'}. (4) Overlapping or nested bands are harmless: they lie in one component
+of U. (5) The only place where the scale window matters is (X2): the inner spread σ_j ≤ κn_j + (m−1)T_{i*} must be ≪ γ = T_{i*+1}
+by the factor 8π·3.81(m−1)/ε*; the measure loss uses the same ratio.
+
+## 8. Sanity check m = 2  [VALID]
+Two clusters, scales T_0 = n, T_1 = n x^{−1/4}, T_2 = n x^{−1/2}. If the bands overlap (r = 1): no gap, one group with spread
+≤ κ(n−2), C1 directly: B ≤ 7.2 max{√x, (κx)^{1/3}}. If r = 2 with gap d:
+- d ∈ [n, n x^{−1/4}): i* = 1, d < T_1 is merged; spread ≤ κ(n−2) + d < κn + n x^{−1/4}; C1 with u ≤ (κx + 2x^{3/4})^{1/3}.
+- d < n: i* = 0, merged; spread ≤ κn + n; u ≤ ((κ+2)x)^{1/3}.
+- d ≥ n x^{−1/4}: i* = 0, two groups = the two clusters, σ_c ≤ κ(n_c−1) (no merged gap), γ = n x^{−1/4} ≥ (8π/ε_0(2))·17.41 n
+  needs x ≤ (ε_0(2)/(8π·17.41))⁴; RF: |I∖G| ≤ 2x + 4π[(A_2+1)(1 + κ/π) + 3] x^{1/4} =: x̃; then C1 on each cluster with exceptional
+  set I∖G: sup_I|p_c| ≤ e^{7.2 x̃^{1/3} n_c} Γ_2 m_S, so sup_I|P| ≤ 2Γ_2 e^{7.2 x̃^{1/3} n} m_S: B_2(x) ≍ x^{1/12}, C_2 = 2Γ_2.
+All three regimes are covered, the RF gap hypothesis holds exactly when the gap is outside the merged range, and the induction
+step specializes correctly. Numerically (orientation only; A_N = 316, C_I = 8π/15 from Ingham's cosine weight, C_H ≈ 1.347):
+Γ_2 ≈ 2.3·10³, ε_0(2) ≈ 2.2·10^{−4}, A_2 ≈ 1.4·10⁵, x_2 ≈ 10^{−25}, B_2(x) ≈ 10³ x^{1/12}.
+
 ## 9. Verdicts (to be filled)
 - (1) Lemma W: pending
 - (2) Lemma RF: pending

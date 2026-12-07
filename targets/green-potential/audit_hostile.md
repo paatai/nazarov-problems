@@ -256,10 +256,12 @@ I recomputed every constant:
   in $\{|\zeta|\le1\}$.
 
 ### D11. §6.6: the cited theorem and (T0)–(T2) — VALID
-* **The cited theorem against its text.** In arXiv:1201.4319, Theorem 1.3 (label `t:main`, TeX lines 130–179) is stated for locally
-  finite measures with no common point masses and the hard truncations $H_{\epsilon,\delta}$, uniformly over truncations. It uses
-  $P(\sigma,I)=\int\frac{|I|}{|I|^2+\mathrm{dist}^2}$ and gives $\mathscr N\approx\mathscr A_2^{1/2}+\mathscr T$. Its local part is
-  arXiv:1301.4663. Proposition `p:A22` (lines 270–287) compares smooth and hard truncations under $A_2$.
+* **The cited theorem against its text.** In arXiv:1201.4319, the main theorem (label `t:main`, TeX lines 161–180) is stated for
+  locally finite positive Borel measures with no common point masses. The norm inequality is
+  $\sup_{0<\epsilon<\delta}\|H_{\epsilon,\delta}(f\sigma)\|_{L^2(w)}\le\mathscr N\|f\|_{L^2(\sigma)}$, uniform over hard truncations
+  (lines 132–148). The theorem uses $P(\sigma,I)=\int\frac{|I|}{|I|^2+\mathrm{dist}^2}$ (line 155) and gives
+  $\mathscr N\approx\mathscr A_2^{1/2}+\mathscr T$. Its local part is arXiv:1301.4663. Proposition `p:A22` (lines 273–288) shows
+  that, under $A_2$, uniform bounds for hard and for smooth truncations are equivalent.
 * **The hypotheses hold.**
   * Local finiteness: $\sigma(\mathbb R)=\frac95$ and $\omega(\mathbb R)=1$.
   * No common atoms, because $\omega$ is atomless.
