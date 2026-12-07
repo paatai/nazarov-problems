@@ -8,7 +8,9 @@ Q(sqrt2, sqrt3), sympy for symbolic Lambda; mpmath only where a real number
 are marked "numerical".
 
 Sections:
-  1. Theorem D(a): values of the split trees T(m,k), symbolic in Lambda.
+  1. Theorem D(a): values of the split trees T(m,k), symbolic in Lambda;
+     1b. the self-similar trees of the second proof, built move by move from
+     rule (29), against their recursion.
   2. Theorems C and D: the tree T(4,2) as a relaxed pair of dimension 10,
      built by the concatenation in the proof of Theorem C(i); all constraints
      checked exactly; relaxed value versus cube value of the same f.
@@ -253,6 +255,83 @@ def section1():
     for (m, k) in [(2, 2), (3, 2), (2, 3), (2, 9)]:
         val = (m - 1) * (1 - sp.Rational(1, 2 ** k)) + 1 - sp.pi / 2 * sp.sqrt(m)
         line(f"  for comparison (m,k)=({m},{k}) at Lambda=pi/2: {sp.N(val, 12)} (numerical)")
+    line()
+    section1b()
+
+
+def move(x, y, a, b):
+    """The two children of the move (a,b) at (x,y) in rule (29)."""
+    return [(x + a, sp.sqrt(a ** 2 + (y + b) ** 2)), (x - a, sp.sqrt(a ** 2 + (y - b) ** 2))]
+
+
+def obstacle_D(x, y):
+    return sp.Abs(x) - Lam * y
+
+
+def selfsimilar_value(x, y, N, tau, k):
+    """Value of the self-similar tree: N cycles from (x,y) = (0,Y), then stop."""
+    assert x == 0
+    if N == 0:
+        return obstacle_D(x, y)
+    total = 0
+    for (x1, y1) in move(x, y, tau * y, 0):
+        prob, part, yy = sp.Rational(1, 2), 0, y1
+        for _ in range(k):
+            stay, leaf = move(x1, yy, 0, yy)
+            assert stay == (x1, 2 * yy) and leaf == (x1, 0)
+            part += prob / 2 * obstacle_D(*leaf)
+            prob, yy = prob / 2, 2 * yy
+        leaf, cont = move(x1, yy, x1, -yy)
+        assert sp.simplify(leaf[0] - 2 * x1) == 0 and sp.simplify(leaf[1] - sp.Abs(x1)) == 0
+        part += prob / 2 * obstacle_D(*leaf)
+        part += prob / 2 * selfsimilar_value(cont[0], cont[1], N - 1, tau, k)
+        total += part
+    return total
+
+
+def section1b():
+    line("== 1b. Theorem D(a), second proof: the self-similar trees ==")
+    line("trees built move by move from rule (29); recursion T_0 = -Lambda, T_N = alpha + rho*T_(N-1),")
+    line("alpha = tau(1 - 2^(-k-1) Lambda), rho = sqrt(1 + tau^2 + 4^(-k-1) tau^2)")
+    for tau in [sp.Rational(3, 4), sp.Rational(1, 3)]:
+        for k in [0, 1, 2]:
+            alpha = tau * (1 - Lam / 2 ** (k + 1))
+            rho = sp.sqrt(1 + tau ** 2 + tau ** 2 / 4 ** (k + 1))
+            T = -Lam
+            for N in [1, 2, 3]:
+                T = alpha + rho * T
+                v = selfsimilar_value(sp.Integer(0), sp.Integer(1), N, tau, k)
+                ok = sp.simplify(sp.expand(v - T)) == 0
+                assert ok
+            line(f"tau = {tau}, k = {k}: tree values for N = 1, 2, 3 equal the recursion exactly: {ok}")
+    line("parameter choice tau = 1/(2 Lambda), 2^(k+1) >= 4 Lambda (k minimal):")
+    for L in [sp.Rational(1, 2), sp.Integer(1), sp.Integer(5), sp.Integer(50)]:
+        tau = 1 / (2 * L)
+        k = 0
+        while 2 ** (k + 1) < 4 * L:
+            k += 1
+        alpha = tau * (1 - L / 2 ** (k + 1))
+        rho = sp.sqrt(1 + tau ** 2 + tau ** 2 / 4 ** (k + 1))
+        rho2 = 1 + tau ** 2 + tau ** 2 / 4 ** (k + 1)
+        assert sp.simplify(rho ** 2 - rho2) == 0 and rho2.is_Rational
+        assert alpha >= sp.Rational(3, 4) * tau
+        assert (1 + sp.Rational(5, 8) * tau ** 2) ** 2 >= rho2  # rho - 1 <= (5/8) tau^2
+        assert (alpha / (sp.Rational(12, 5) * L) + 1) ** 2 > rho2  # alpha/(rho-1) > (12/5) Lambda
+        q = alpha / (rho - 1)
+        line(f"  Lambda = {L}: k = {k}; alpha >= (3/4)tau, rho - 1 <= (5/8)tau^2, "
+             f"alpha/(rho-1) > (12/5)Lambda (exact); alpha/(rho-1) = {sp.N(q, 8)} (numerical)")
+    L = mp.pi / 2
+    tau, k = 1 / (2 * L), 2
+    alpha = tau * (1 - L / 2 ** (k + 1))
+    rho = mp.sqrt(1 + tau ** 2 + tau ** 2 / 4 ** (k + 1))
+    T = -L
+    vals = {}
+    for N in range(1, 101):
+        T = alpha + rho * T
+        vals[N] = T
+    line(f"  Lambda = pi/2: k = 2, alpha/(rho-1) = {mp.nstr(alpha / (rho - 1), 12)}, "
+         f"T_10 = {mp.nstr(vals[10], 12)}, T_100 = {mp.nstr(vals[100], 12)} (numerical)")
+    assert vals[10] > 0
     line()
 
 

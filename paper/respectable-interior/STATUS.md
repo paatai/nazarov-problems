@@ -83,8 +83,8 @@ topics; "weird"/"respectable" only in BNP and CLY) follows `audit_hostile.md` §
 - Optimal radius ρ* ∈ [½, 1]; explicit r₀ in Theorem A; existence of order > 2 for n ≥ 3; the p = 2 limit of h.
 
 ## Status
-**Revisions applied, awaiting confirmation by both auditors.** Both paper audits returned PASS WITH MINOR REVISIONS with no
-mathematical error. All required changes are applied (audit 1 R1–R3, audit 2 R1–R2). Of the optional suggestions, audit 1
+**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 bc7af58d…, main.pdf md5 afcd0153…).
+Both paper audits returned PASS WITH MINOR REVISIONS with no mathematical error. All required changes are applied (audit 1 R1–R3, audit 2 R1–R2). Of the optional suggestions, audit 1
 S3–S7, S9, S10 and part of S8, and audit 2 O1 and O3–O7 are applied. Audit 1 S1, S2 and S8 for Q, and audit 2 O2, O8 and O9
 are declined. `REVISIONS.md` gives the details and the reasons.
 
@@ -109,3 +109,4 @@ are declined. `REVISIONS.md` gives the details and the reasons.
   in Prop. 8.2, a new claim), S2 and S8 for Q; audit 2 O2, O8, O9. `main.tex` 819 lines, md5 bc7af58d…; `main.pdf` md5 afcd0153…, 16 pp. Awaiting confirmation
   by both auditors.
 - 2026-12-06 23:56 PT: paper audit 2 re-review (round 1, main.tex md5 bc7af58d…): **PASS** — all five required changes (its R1–R2, audit 1's R1–R3) applied correctly and completely, none of the issues recurs elsewhere; applied optional changes correct, no unconditional claim added; declined items soundly reasoned; clean three-pass build, committed PDF matches a fresh build, metadata and writing rule fine; the thread fix verified (revised programs run single-threaded; all five reproduce every committed number on ≤ 2 cores). Three optional wording notes. Paper audit 1 re-review pending.
+- 2026-12-06 23:57 PT: paper audit 1 re-review (round 1, main.tex md5 bc7af58d…): **PASS** — its R1–R3 and audit 2's R1–R2 applied correctly and completely; applied optional changes correct, no unconditional claim added; declined items soundly reasoned; clean three-pass build, committed PDF matches a rebuild (dates and document ID normalized), metadata and writing rule fine; all six programs run on one thread, the five that write output files reproduce the committed numbers. Status: **FINAL** (passed two independent paper audits).

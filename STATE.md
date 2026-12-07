@@ -13,18 +13,17 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 36
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 37
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13),
 cww-constant (17), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13),
 jlm-constants (16), large-spaces (13), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
-nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20),
+nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), respectable-interior (16),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), zygmund-union (16).
 
 ## Papers in progress
 - two-point-bellman (N209): writer running (bc-0409d1a0…).
 - random-sparse-zygmund (N233): writer running (bc-1cbc0235…).
 - green-potential (N006): paper written (18 pp.; 23:55 PT); paper audits 1, 2 running (bc-897d2c78…, bc-db48d1c8…); 12 beyond-the-list items split between them for blind checks.
-- respectable-interior (N152): paper written (16 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (23:09, 22:59 PT); revisions applied (23:35 PT; main.tex md5 bc7af58d…); re-reviews running.
 - turan-small-sets (N234): paper written (22 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (23:18, 23:46 PT; the same two fixes in the proof of Theorem C and Remark 7.3(a), results unaffected); reviser running (bc-9fd3f2b5…).
 
 ## Fourth wave (launched 09:10 PT) — closed

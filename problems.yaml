@@ -2884,7 +2884,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: weird matrix functions are dense in L^p(M_{m,n}) for every 2 ≤ p < ∞ and m, n ≥ 2 (a Möbius-concentrated copy of a weird function added to any Φ stays weird), so the respectable set has empty interior and diag(z̄, 0) is not an interior point; BNP''s relative statement holds with radius 1/2; the L^∞-topology version stays open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: weird matrix functions are dense in L^p(M_{m,n}) for every 2 ≤ p < ∞ and m, n ≥ 2 (a Möbius-concentrated copy of a weird function added to any Φ stays weird), so the respectable set has empty interior and diag(z̄, 0) is not an interior point; BNP''s relative statement holds with radius 1/2; the L^∞-topology version stays open; paper final'
   progress: full
   result: solved
   short_title: Respectable matrix functions have empty interior in L^p
