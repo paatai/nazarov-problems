@@ -1,0 +1,90 @@
+# Target turan-small-sets — Turán's lemma with exponent B(|E|)n, B(0+)=0, for small exceptional sets (W001-Q6, problem N234)
+
+Status (literature): STILL OPEN (`catalog/openness/W001_unsolved_page.md`, block W001-Q6). Launched 2026-12-06 (note-writer +
+constructor A). Claim tags: [proved] (with pointer), [conditional on X], [numerical] (evidence only), [failed], [to prove].
+
+## 1. Source (verbatim)
+F. Nazarov, "Unsolved problems", web page, Univ. of Wisconsin–Madison (undated; Internet Archive captures 2006-09-02, 2008-08-28,
+2010-06-16, byte-identical), problem 6, anchor `unsolvedbody.html#pr6`,
+https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html
+(catalogue: `catalog/papers/W001.md`, W001-Q6; problem sheet `problems/N234-*/problem.tex`):
+
+> 6) Variant of Turan's lemma
+>
+> Let I=[0,1]. Let E be a measurable subset of I of very small measure. Does there exist a function B(x) tending to 0 as x tends
+> to 0 such that for any exponential polynomial P(t)=∑_{1≤k≤n}exp(iρ_{k}t), which is a linear combination of n arbitrary purely
+> imaginary exponents (ρ_{k} belong to R), the maximum of |P| over the complement of E in I is at least e^{-B(|E|) n+o(n)} times
+> the maximum over the entire I?
+
+Origin: sup-norm form of remark (i) closing Nazarov's 1995 preprint of "Complete version of Turán's lemma for trigonometric
+polynomials on the unit circumference" (published OTAA 113, 2000, without the remark): "I have no idea how to get the good estimate
+for arbitrary exponential polynomials and sets E close to the whole interval I" (quoted from `catalog/openness/E1_uncertainty.md`,
+P017 note; the preprint text is not stored locally).
+
+## 2. Precise statement (fixed interpretation)
+Notation. $\mathcal E_n$ = functions $P(t)=\sum_{k=1}^n c_ke^{i\rho_kt}$, $c_k\in\mathbb C$, $\rho_k\in\mathbb R$. For $P\ne0$ the
+active frequencies are those with $c_k\ne0$ (distinct frequencies merged); spread $\Lambda(P)=\max\rho_k-\min\rho_k$ over active ones.
+$I=[0,1]$; $|\cdot|$ = Lebesgue measure. $\sup_{I\setminus E}$ is the pointwise sup; the essential-sup reading gives the same
+problem, because $N=\{t\in I\setminus E:|P(t)|>\operatorname{ess\,sup}_{I\setminus E}|P|\}$ is null and $E\cup N$ has the same measure.
+
+**Problem Q6.** Are there $x_0>0$, $B:(0,x_0)\to(0,\infty)$ with $B(x)\to0$ ($x\to0+$), and $\epsilon_n=o(n)$ independent of
+$P,E$, such that for all $n$, all $P\in\mathcal E_n$ and all measurable $E\subset I$ with $0<|E|<x_0$:
+$$\sup_{I\setminus E}|P|\ \ge\ e^{-B(|E|)\,n-\epsilon_n}\sup_I|P| ?$$
+Coefficients are arbitrary complex numbers (the page's formula omits them, the text says "linear combination").
+
+Equivalent extremal function: $\mathcal M_n(x)=\sup\{\sup_I|P|/\sup_{I\setminus E}|P|:\ P\in\mathcal E_n\setminus0,\ |E|\le x\}$ and
+$\beta(x)=\limsup_n\frac1n\log\mathcal M_n(x)$. Q6 $\iff$ $\beta(x)\to0$ as $x\to0+$ (take $B=\beta+$slack, $\epsilon_n$ from the
+limsup; conversely $\beta\le B$). Equivalently (level-set form): for every $c>0$ there is $x_c>0$ with
+$|\{t\in I:|P(t)|>e^{-cn-\epsilon_n}\sup_I|P|\}|\ge x_c$ for all $P\in\mathcal E_n$.
+Regime-restricted versions: $\mathcal M_n(x;\kappa)$, $\beta(x;\kappa)$ = same with $\Lambda(P)\le\kappa(n-1)$ (note $|I|=1$).
+
+## 3. Known results (with sources)
+- **Nazarov's Turán lemma** (St. Petersburg Math. J. 5 (1994), Thm 1.5; TeX `data/pdf/arch_paper.tex`): real frequencies,
+  $\sup_I|P|\le(A|I|/|F|)^{n-1}\sup_F|P|$ for measurable $F\subset I$, $A=316$. With $F=I\setminus E$: $\beta(x)\le\log A-\log(1-x)$,
+  i.e. $B\to\log A\neq0$. Friedland, arXiv:2606.24823 (2026): modular proof, no sharp constant, no $B(0+)=0$.
+- **Lower bound** [proved, elementary; turan-constant Lemma poly]: polynomial limits $P(u_\varepsilon)$ of
+  $T_{n-1}(\frac{2t}{1-x}-1)$, $E=(1-x,1]$: $\mathcal M_n(x;\kappa)\ge T_{n-1}(\frac{1+x}{1-x})\ge\frac12\rho_x^{\,n-1}$ for every
+  $\kappa>0$, where $\rho_x=\frac{1+\sqrt x}{1-\sqrt x}$. Hence any admissible $B$ satisfies $B(x)\ge\log\rho_x=2\,\mathrm{artanh}\sqrt x\ge2\sqrt x$.
+- **Polynomial Remez inequality** (Remez 1936; sharp, measurable sets; complex coefficients via $\mathrm{Re}(\bar\xi Q)$): for an
+  algebraic polynomial $Q$ of degree $\le N$, an interval $K$, $F\subset K$ with $|F|\ge(1-\varepsilon)|K|$:
+  $\sup_K|Q|\le T_N(\frac{1+\varepsilon}{1-\varepsilon})\sup_F|Q|\le\rho_\varepsilon^{N}\sup_F|Q|$.
+- **Periodic analogue** (P017, Nazarov 2000, Theorem): integer frequencies on $\mathbb T$, $\mu(E)\ge1/3$, $0\le q\le2$:
+  $\|p\|_{L^q(\mathbb T)}\le e^{A(n-1)\mu(\mathbb T\setminus E)}\|p\|_{L^q(E)}$ ($A$ absolute, unspecified). With $q=2$ and
+  Cauchy–Schwarz: $\sup_{\mathbb T}|p|\le\sqrt n\,e^{A(n-1)\mu(\mathbb T\setminus E)}\sup_E|p|$, i.e. $B(x)=Ax$ on $\mathbb T$.
+- **Project results reused** (`paper/turan-constant/`, VERIFIED): Theorem A (factorization $P=Ce^{\beta z}QR$, Langer's lemma,
+  far-zero and exponential-factor bounds; loss $(4r)^{n-1}e^{6.4\theta(n-1)+\Lambda|I|(2.3+\frac2\pi\log(1+\frac1{4\theta}))}$),
+  Theorem A′ (sharp fixed-ratio rate $\rho(r)=2r-1+2\sqrt{r^2-r}$ in the regime $\Lambda|I|=o(n)$; note $\rho(\frac1{1-x})=\rho_x$),
+  Makai–de Bruijn sharp power-sum factor $P_{m,n}=\sum_{j<n}2^j\binom{m+j}j$.
+- **Best known before this target:** $\log\rho_x\le\beta(x)\le\log316-\log(1-x)$. Even for $E$ an end interval the best general
+  bound is the power-sum bound $\limsup_nM_n(r)^{1/(n-1)}\le2r^r/(r-1)^{r-1}\to2$ as $r=\frac1{1-x}\to1$ (turan-constant
+  Appendix A), so **the end-interval case of Q6 is also open** for arbitrary frequencies.
+
+## 4. Case split / sub-questions
+- (a) Moderate spread: $\Lambda(P)\,|E|=o(n)$ (contains $\Lambda\le Kn$). Polynomial-like at the scale of a window of length
+  $h$ with $|E|\ll h\ll n/\Lambda$: factorization + measurable polynomial Remez. Tractable. Sub-question (a′): sharp rate
+  $\log\rho_x$ when $\Lambda=o(n)$ (measurable analogue of Theorem A′).
+- (b) Periodic: frequencies in $\omega\mathbb Z$, period $2\pi/\omega\le1$: reduce to $\mathbb T$ (P017). Tractable given P017.
+- (c) $E$ an end interval / an interval, arbitrary frequencies: equivalent to $\lim_{r\to1+}\limsup_nM_n(r)^{1/(n-1)}=1$. Open.
+- (d) Hard core: $\Lambda|E|\gtrsim n$ with no periodic structure; needs a "complete Turán lemma" for sparse exponential sums on
+  intervals (Nazarov's remark (i)).
+- (e) Counterexample search: fixed frequency sets (clusters, APs, geometric), convex optimisation of $\sup_{I\setminus E}|P|$
+  subject to $P(t_*)=1$; compare $\frac1{n-1}\log$ ratio with $\log\rho_x$.
+
+## 5. Forbidden / false routes
+- Methods using only $n$ samples (Turán's power sums, Makai–de Bruijn, Lagrange at $n$ nodes): factor $\ge P_{0,n}=2^n-1$ even
+  for $E=\emptyset$-limit; can never give $B(0+)=0$.
+- Nazarov's measurable Turán lemma (any constant $A>1$): loses $A^{n-1}$ even when $|E|\to0$.
+- Treating $P$ as a trigonometric polynomial of degree $\sim\Lambda/2\pi$: Remez loss $e^{c\Lambda|E|}$, useless when $\Lambda|E|\gg n$.
+- Bounds via $\sum|c_k|$: coefficients are unbounded relative to $\sup_I|P|$ when frequencies coalesce.
+- Crude oscillation bounds for the zero-free factor of the Hadamard factorization on a window of length $h$ cost
+  $e^{c(\theta n+\Lambda h)}$: fine only for $\Lambda h\ll n$; this is why (a) needs $\Lambda|E|=o(n)$.
+- "Generic" (independent) frequencies give only polynomial losses (equidistribution on $\mathbb T^n$, Gaussian tails), so a
+  counterexample must be structured (polynomial-like, periodic, or multi-scale).
+
+## 6. Claims ledger (initial; updates in §7)
+- Q6-1 [to prove] Theorem 1 (moderate spread): explicit $\beta(x,\Lambda/n)\to0$ as $x(1+\Lambda/n)\to0$ with
+  $\log\frac{\sup_I|P|}{\sup_{I\setminus E}|P|}\le n\,\beta$; in particular $B_K(x)=C(1+K)^{1/3}x^{1/3}$ on $\{\Lambda\le Kn\}$.
+- Q6-2 [to prove] Theorem 2 (sharp polynomial-like rate): $\lim_{\kappa\to0}\beta(x;\kappa)=\log\rho_x$ for each $x\in(0,1)$.
+- Q6-3 [to prove] Periodic case (b): $B(x)=2Ax$ (conditional on the P017 theorem, constant $A$ unspecified there).
+- Q6-4 [to explore] cluster decomposition / two far clusters; isolate the smallest missing lemma for (d).
+- Q6-5 [numerical] convex-optimisation search for frequency sets beating $\log\rho_x$ at small $x$.

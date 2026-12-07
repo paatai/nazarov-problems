@@ -35,7 +35,9 @@
 Mat.\ Fiz.\ Anal.\ Geom.\ \textbf{11} (2004), no.~4, 492--506; arXiv:math/0410341; Zbl 1076.30031~\cite{NS04}.
 Location: Section~1 ``Main results'', the sentence right after Theorem~1.1 (p.~2 of the arXiv v1 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes, $\kappa^*(\rho)\ge1-86\rho$, so
+$\kappa^*(\rho)\to1$ as $\rho\to0$, while $\kappa^*(\rho)<1$ for every $\rho\in(0,1)$; the true rate is open; paper final (passed two
+independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -103,7 +105,36 @@ $A(r,S,f)\ge(1-\varepsilon)\,\alpha/(2\pi)$ for all sectors $S$ with vertex at $
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: yes.} (Theorem A) Let $f$ be a non-constant entire function of order $\rho<1$ and let $\varepsilon>0$. There are
+arbitrarily large $r$ such that
+\[
+\operatorname{Area}\bigl(\{z\in r\mathbb D\colon f(z)\ne0,\ \arg f(z)\in\Omega\}\bigr)\ge(1-C_A\rho-\varepsilon)\,|\Omega|\,\frac{r^2}2
+\]
+simultaneously for all measurable sets of directions $\Omega\subset\mathbb R/2\pi\mathbb Z$, where $C_A=85.185\ldots<85.19$ is an
+absolute constant. Hence $\kappa^*(\rho)\ge1-C_A\rho>1-86\rho$, so $\kappa^*(\rho)\to1$ as $\rho\to0^+$, and Theorem~1.1 of
+\cite{NS04} holds with $\kappa(\rho)=1-86\rho$ for $0<\rho<1/86$. For order zero the lower bound of \cite[Theorem~1.2]{NS04} becomes
+multiplicative: $A(r,S,f)\ge(1-\varepsilon)\alpha/(2\pi)$ for all sectors at once, at arbitrarily large $r$. (Theorem B) Conversely,
+$\kappa^*(\rho)<1$ for every $\rho\in(0,1)$; this is implicit in the examples of \cite{NS04}. The new part is the explicit bound
+$1-\kappa^*(\rho)\ge\exp(-3.85/\rho-3.5)$ for $0<\rho\le\frac12$. Thus $e^{-3.85/\rho-3.5}\le1-\kappa^*(\rho)\le86\rho$ for
+$0<\rho\le\frac12$. (One-circle sharpness, Proposition~3.4 of the paper, checked by a blind reconstruction and both paper audits) The
+estimate on a single circle used in the proof, which is linear in the ratio $\mu$ of the numbers of zeros in an annulus around the
+circle and inside it, cannot be improved in order: there are polynomials whose deficiency on the unit circle is at least
+$\mu/(2+\mu)-\varepsilon$.
+
+\noindent\emph{Open:} the true order of $1-\kappa^*(\rho)$ as $\rho\to0^+$ (a heuristic in the paper suggests $\rho^2$; nothing is
+proved about it).
+\end{quote}
+Mechanism: a counting lemma of Koksma type, applied to a branch of $\arg f$ on the circle $\{|z|=s\}$, bounds the deficiency of the
+distribution of $\arg f$ there by $O(\mu)$ plus a small error. For a function of order $\rho$, averaging logarithms of ratios of zero
+counts over $\log r$ then yields radii at which the weighted mean deficiency is at most $C_A\rho+\varepsilon$. Theorem B tests
+Fryntov's function $f=1+\prod_k(1-z/T^k)^{\lfloor T^{k\rho}\rfloor}$ on the complement of a thin sector around the positive axis.
+
+Audit record: \texttt{targets/small-order-argument/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, \emph{On the coarse equidistribution of the argument of entire functions of small order} (\texttt{paper/small-order-argument/main.pdf}; paper final,
+passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{NS04} F.~Nazarov and M.~Sodin, \emph{Coarse equidistribution of the argument of entire functions of finite order},

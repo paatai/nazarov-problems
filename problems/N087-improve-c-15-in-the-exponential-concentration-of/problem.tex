@@ -36,7 +36,9 @@ Remark~1.2 ``Sharpness of Theorem~1.1'' (p.~2 of the arXiv v1 PDF) [P040-Q1].
 (Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237, DOI~10.1142/9789814324359\_0106; \S5.4
 ``Rigorous results'', after Theorem~5.7 (p.~25) [P067-Q15].\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial: $c(\varepsilon)=c_\gamma\varepsilon^{3+\gamma}$
+for every $\gamma>0$, so $p_*\le3$; the optimal exponent $p_*$ is open; paper final (passed two independent paper audits) --- see the
+section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statements}
@@ -96,7 +98,32 @@ heavily on specific properties of Laplace eigenfunctions'' and gives no better $
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Theorem.} For every integer $m\ge3$ there are constants $c_m>0$ and $C'_m<\infty$ such that for all $n\ge1$, all
+$\varepsilon\in(0,1)$ and every median $a_n$ of $N(f_n)/n^2$,
+\[
+\P\Bigl\{\Bigl|\frac{N(f_n)}{n^2}-a_n\Bigr|>\varepsilon\Bigr\}\le C'_m\exp\Bigl(-c_m\frac{\varepsilon^{3+6/m}}{\log^5(e/\varepsilon)}\,n\Bigr).
+\]
+Consequently, for every $\gamma>0$, Theorem~1.1 of \cite{NS09} holds with $c(\varepsilon)=c_\gamma\varepsilon^{3+\gamma}$ for
+$0<\varepsilon<1$; that is, $p_*\le3$ (the power $15$ is reduced to $3+\gamma$). A first, shorter step with absolute constants gives
+$\P\{|N(f_n)/n^2-a_n|>\varepsilon\}\le16\exp(-c_0\varepsilon^9n/\log^2(e/\varepsilon))$. The constants $c_\gamma$ decay faster than
+$e^{-C/\gamma}$ for every $C$ as $\gamma\to0$, so no bound $c(\varepsilon)\ge\varepsilon^{3+o(1)}$ is claimed. As a consequence,
+$\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$ for every $\gamma>0$ (problem N096).
+
+\noindent\emph{Open:} the optimal exponent $p_*$. We know $p_*\le3$; whether $p=3$ itself is admissible is open, and the lower bound
+$p_*\ge\frac12$ is only heuristic.
+\end{quote}
+Mechanism: the proof keeps the scheme of \cite{NS09}, namely one-sided stability of $N$ under small perturbations outside a rare
+exceptional set, combined with Gaussian isoperimetry, and removes three losses. Stability is proved near each nodal line at scale
+$1/n$. The Hessian on near-critical cells is controlled by Gaussian concentration of a local $L^2$ amplitude. The number of nodal lines
+near a small set of cells is bounded by counting zeros of the analytic continuation of $f_n$ along small circles, together with a
+small-ball estimate that survives small perturbations. Heuristically, the exponent $3$ is the limit of this one-sided scheme.
+
+Audit record: \texttt{targets/nodal-concentration/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Exponential concentration of
+the number of nodal domains of random spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$}
+(\texttt{paper/nodal-concentration/main.pdf}; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\

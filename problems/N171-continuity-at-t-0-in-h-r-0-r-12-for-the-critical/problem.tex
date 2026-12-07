@@ -26,7 +26,7 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} A.~Kiselev, F.~Nazarov, R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn.\ Partial Differ.\ Equ.\ \textbf{5} (2008), no.~3, 211--240; arXiv:0804.3549, DOI 10.4310/DPDE.2008.v5.n3.a2 \cite{KNS}. Location: Remark~1 after Theorem~5.3, end of \S5, p.~31 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes on the circle, $u\in C([0,\infty);H^r)$ for real $u_0\in H^r$, $0<r<\frac12$, with $\sup_t[u(t)]_r^2\le K_r[u_0]_r^2$; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -56,7 +56,20 @@ Is it true that $\|u(\cdot,t)-u_0\|_{H^r}\to0$ as $t\to0^+$, i.e.\ $u\in C([0,T]
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: yes} (on the circle, the setting of \cite{KNS}). Let $0<r<\frac12$ and let $u_0\in H^r(\Sm^1)$ be real valued; no boundedness or size condition is imposed. The solution of Theorem~5.3 of \cite{KNS} is the $L^1$-limit of the smooth solutions with smooth approximating data; the whole approximating sequence converges, and the limit does not depend on the approximation, on the subsequence or on $p$. This solution satisfies $u\in C([0,\infty);H^r)$; in particular $\|u(\cdot,t)-u_0\|_{H^r}\to0$ as $t\to0^+$. Moreover, with $[\cdot]_r$ the Gagliardo seminorm,
+\[
+\sup_{t>0}[u(t)]_r^2\le K_r[u_0]_r^2,\qquad K_r=2^{1+2r}+\frac{3^{1+2r}}{2(1-2r)}+\frac{2^{3+4r}}{3}=O\bigl((1-2r)^{-1}\bigr).
+\]
+Data with non-zero mean are reduced to mean zero by a Galilean transformation.
+
+\noindent\emph{Still open:} the uniqueness of rough-data solutions (problem N170), which the result does not need, and the optimal constant $K_r$ (numerical experiments, evidence only, indicate that $[u(t)]_r$ can exceed $[u_0]_r$, so some constant larger than $1$ is needed).
+\end{quote}
+Mechanism: no energy estimate in $H^r$ is used. The proof combines three scalar properties of the equation: the $L^1$-comparison principle, Galilean invariance and the one-sided Oleinik bound. A layer-cake formula splits $[u(t)]_r^2$ into a rarefaction part, which never increases, and a compression part, whose increase tends to $0$ as $t\to0$; the latter follows from comparison with a Galilean boost of the solution and a subdivision inequality based on the Oleinik bound.
+
+Audit record: \texttt{targets/burgers-continuity/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{On a question of Kiselev, Nazarov and Shterenberg: continuity in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation} (\texttt{paper/burgers-continuity/main.pdf}; paper final, passed two independent paper audits).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

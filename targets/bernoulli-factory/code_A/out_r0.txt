@@ -1,0 +1,30 @@
+== r=0 alpha=1 test=weier [quasi-interpolant]
+n=    16  max|f-f_n|/D^a=  0.6011 (at x=5.000e-01)  max||lam||=  1.000  coef range=[0.3898,0.7500]
+n=    32  max|f-f_n|/D^a=  0.8449 (at x=5.000e-01)  max||lam||=  1.000  coef range=[0.3856,0.7500]  max|incr_k|/D_n(k/n)^a=  0.4568 (k/n=3.125e-01)
+n=    64  max|f-f_n|/D^a=  0.9291 (at x=5.000e-01)  max||lam||=  1.000  coef range=[0.3849,0.7500]  max|incr_k|/D_n(k/n)^a=  0.7260 (k/n=5.156e-01)
+n=   128  max|f-f_n|/D^a=  1.1418 (at x=5.000e-01)  max||lam||=  1.000  coef range=[0.3780,0.7500]  max|incr_k|/D_n(k/n)^a=  0.6430 (k/n=4.922e-01)
+n=   256  max|f-f_n|/D^a=  1.1900 (at x=5.000e-01)  max||lam||=  1.000  coef range=[0.3786,0.7500]  max|incr_k|/D_n(k/n)^a=  0.9347 (k/n=4.922e-01)
+n=   512  max|f-f_n|/D^a=  1.2917 (at x=5.000e-01)  max||lam||=  1.000  coef range=[0.3781,0.7500]  max|incr_k|/D_n(k/n)^a=  0.8782 (k/n=4.980e-01)
+n=  1024  max|f-f_n|/D^a=  1.3260 (at x=5.000e-01)  max||lam||=  1.000  coef range=[0.3769,0.7500]  max|incr_k|/D_n(k/n)^a=  1.0275 (k/n=4.961e-01)
+n=  2048  max|f-f_n|/D^a=  1.3830 (at x=5.000e-01)  max||lam||=  1.000  coef range=[0.3758,0.7500]  max|incr_k|/D_n(k/n)^a=  0.9853 (k/n=5.010e-01)
+n=  4096  max|f-f_n|/D^a=  1.3948 (at x=5.000e-01)  max||lam||=  1.000  coef range=[0.3757,0.7500]  max|incr_k|/D_n(k/n)^a=  1.0955 (k/n=5.020e-01)
+== r=0 alpha=1 test=mid_xlogx [quasi-interpolant]
+n=    16  max|f-f_n|/D^a=  0.2864 (at x=5.825e-01)  max||lam||=  1.000  coef range=[0.3164,0.6836]
+n=    32  max|f-f_n|/D^a=  0.2877 (at x=5.587e-01)  max||lam||=  1.000  coef range=[0.3162,0.6838]  max|incr_k|/D_n(k/n)^a=  0.2790 (k/n=4.375e-01)
+n=    64  max|f-f_n|/D^a=  0.2888 (at x=4.587e-01)  max||lam||=  1.000  coef range=[0.3162,0.6838]  max|incr_k|/D_n(k/n)^a=  0.2770 (k/n=5.469e-01)
+n=   128  max|f-f_n|/D^a=  0.2890 (at x=5.288e-01)  max||lam||=  1.000  coef range=[0.3161,0.6839]  max|incr_k|/D_n(k/n)^a=  0.2769 (k/n=4.688e-01)
+n=   256  max|f-f_n|/D^a=  0.2891 (at x=5.203e-01)  max||lam||=  1.000  coef range=[0.3161,0.6839]  max|incr_k|/D_n(k/n)^a=  0.2766 (k/n=4.766e-01)
+n=   512  max|f-f_n|/D^a=  0.2892 (at x=4.857e-01)  max||lam||=  1.000  coef range=[0.3161,0.6839]  max|incr_k|/D_n(k/n)^a=  0.2758 (k/n=4.824e-01)
+n=  1024  max|f-f_n|/D^a=  0.2892 (at x=5.101e-01)  max||lam||=  1.000  coef range=[0.3161,0.6839]  max|incr_k|/D_n(k/n)^a=  0.2760 (k/n=4.883e-01)
+n=  2048  max|f-f_n|/D^a=  0.2892 (at x=4.929e-01)  max||lam||=  1.000  coef range=[0.3161,0.6839]  max|incr_k|/D_n(k/n)^a=  0.2760 (k/n=4.917e-01)
+n=  4096  max|f-f_n|/D^a=  0.2893 (at x=4.949e-01)  max||lam||=  1.000  coef range=[0.3161,0.6839]  max|incr_k|/D_n(k/n)^a=  0.2759 (k/n=4.941e-01)
+== r=0 alpha=1 test=bdry_xlogx [quasi-interpolant]
+n=    16  max|f-f_n|/D^a=  0.2842 (at x=6.641e-02)  max||lam||=  1.000  coef range=[0.3167,0.5000]
+n=    32  max|f-f_n|/D^a=  0.2904 (at x=3.149e-02)  max||lam||=  1.000  coef range=[0.3164,0.5000]  max|incr_k|/D_n(k/n)^a=  0.3466 (k/n=3.125e-02)
+n=    64  max|f-f_n|/D^a=  0.2935 (at x=1.562e-02)  max||lam||=  1.000  coef range=[0.3162,0.5000]  max|incr_k|/D_n(k/n)^a=  0.3466 (k/n=1.562e-02)
+n=   128  max|f-f_n|/D^a=  0.2951 (at x=7.812e-03)  max||lam||=  1.000  coef range=[0.3161,0.5000]  max|incr_k|/D_n(k/n)^a=  0.3466 (k/n=7.812e-03)
+n=   256  max|f-f_n|/D^a=  0.2959 (at x=3.906e-03)  max||lam||=  1.000  coef range=[0.3161,0.5000]  max|incr_k|/D_n(k/n)^a=  0.3466 (k/n=3.906e-03)
+n=   512  max|f-f_n|/D^a=  0.2963 (at x=1.953e-03)  max||lam||=  1.000  coef range=[0.3161,0.5000]  max|incr_k|/D_n(k/n)^a=  0.3466 (k/n=1.953e-03)
+n=  1024  max|f-f_n|/D^a=  0.2965 (at x=9.766e-04)  max||lam||=  1.000  coef range=[0.3161,0.5000]  max|incr_k|/D_n(k/n)^a=  0.3466 (k/n=9.766e-04)
+n=  2048  max|f-f_n|/D^a=  0.2966 (at x=4.883e-04)  max||lam||=  1.000  coef range=[0.3161,0.5000]  max|incr_k|/D_n(k/n)^a=  0.3466 (k/n=4.883e-04)
+n=  4096  max|f-f_n|/D^a=  0.2966 (at x=2.441e-04)  max||lam||=  1.000  coef range=[0.3161,0.5000]  max|incr_k|/D_n(k/n)^a=  0.3466 (k/n=2.441e-04)

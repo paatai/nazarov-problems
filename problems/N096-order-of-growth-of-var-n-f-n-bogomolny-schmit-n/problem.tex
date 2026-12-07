@@ -27,13 +27,16 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
 \textbf{Source:} F.~Nazarov, M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J.\ Math.\ Phys.\
 \textbf{61} (2020), no.~12, 123302; arXiv:2006.07730, DOI~10.1063/5.0018588; \S1 Introduction (p.~1 of the arXiv v1
 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial: $\operatorname{Var}N(f_n)\le
+C_\gamma n^{10/3+\gamma}$ for every $\gamma>0$ (earlier $Cn^{7/2}$; both improve $n^{4-2/15}$); two papers, each final (passed two
+independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -97,17 +100,26 @@ whether a CLT holds in this case.''
 verified (passed hostile audit and blind reconstruction) --- partial result (upper bound).
 
 \begin{quote}
-\textbf{Theorem.} For the number $N(f_n)$ of nodal domains of the random spherical harmonic of degree $n$,
-$\operatorname{Var}N(f_n)\le Cn^{7/2}$ for all $n$ (with a non-effective constant $C$), improving the bound $n^{4-2/15}$ of Nazarov--Sodin.
-\end{quote}
-The proof is a spherical adaptation of the method of Beliaev--McAuley--Muirhead (planar $R^{7/2}$): an exact variance identity along the
-Gaussian (Ornstein--Uhlenbeck) interpolation for the bounded-variation function $N$ on coefficient space, a pivotal-jump bound, two-point
-Kac--Rice estimates (with a non-degeneracy condition proved for large $n$ by compactness), and the decay of Legendre correlations. The
-conjectured order is $n^2$ (Monte Carlo: $\operatorname{Var}N/n^2\approx0.12$--$0.13$ for $n\le160$; numerical evidence only). Lower bounds
-remain open.
+\textbf{Theorem.} For every $\gamma>0$ there is $C_\gamma<\infty$ such that the number $N(f_n)$ of nodal domains of the random
+spherical harmonic of degree $n$ satisfies $\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$ for all $n\ge1$; that is, goal (a)
+holds with every $\sigma<\frac23$. This improves our earlier bound $\operatorname{Var}N(f_n)\le Cn^{7/2}$ (with a non-effective
+constant $C$), which in turn improved the bound $n^{4-2/15}$ of Nazarov--Sodin.
 
-Audit record: \texttt{targets/nodal-variance/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{An $n^{7/2}$ bound for the variance of the number of
-nodal domains of random spherical harmonics} (\texttt{paper/nodal-variance/main.pdf}; passed two independent paper audits).
+\noindent\emph{Open:} the conjectured order $n^{2+o(1)}$ (and $\operatorname{Var}N(f_n)\sim bn^2$), which is far below these upper
+bounds, and any quantitative lower bound (goal (b)).
+\end{quote}
+Mechanism: the bound $n^{10/3+\gamma}$ follows from our exponential concentration estimate for $N(f_n)/n^2$ around its median with rate
+$\varepsilon^{3+6/m}/\log^5(e/\varepsilon)$, $m\ge3$, and a prefactor independent of $\varepsilon$ (problem N087), since a rate
+$\varepsilon^p$ gives $\operatorname{Var}N(f_n)\lesssim n^{4-2/p}$. The earlier bound $n^{7/2}$ is a spherical adaptation of the method
+of Beliaev--McAuley--Muirhead (planar $R^{7/2}$): an exact variance identity along the Gaussian (Ornstein--Uhlenbeck) interpolation, a
+pivotal-jump bound, two-point Kac--Rice estimates and the decay of Legendre correlations. Monte Carlo simulations give
+$\operatorname{Var}N/n^2\approx0.12$--$0.13$ for $n\le160$ (numerical evidence only).
+
+Audit records: for the bound $n^{10/3+\gamma}$, \texttt{targets/nodal-concentration/AUDIT.md}; for the bound $n^{7/2}$,
+\texttt{targets/nodal-variance/AUDIT.md}. Papers: Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal domains of random
+spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$} (\texttt{paper/nodal-concentration/main.pdf}; paper final,
+passed two independent paper audits); Curated by Paata Ivanisvili, \emph{An $n^{7/2}$ bound for the variance of the number of nodal
+domains of random spherical harmonics} (\texttt{paper/nodal-variance/main.pdf}; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{NS20} F.~Nazarov, M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J.\ Math.\ Phys.\ \textbf{61}

@@ -9,8 +9,8 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
 - Openness: DONE (`catalog/openness/*.md` → `OPEN_STATUS.md` via `scripts/build_open_status.py`).
 - Problem collection: `problems.yaml` (237 entries N001–N237), 195 problem PDFs, README index (`scripts/build.sh [ids]` rebuilds PDFs + index).
   Every problem with verified results has a filled header + "Our progress" section (paper final / in preparation). Cleanup pass from
-  `problems/REVIEW_NOTES.md` still TO DO. Problem sheets to sync after this session's verifications: N061, N087, N096, N129, N171, N005 (paper
-  pointers), N141/N142/N230/N210 (claims), and N141's statement (Banach-space reading) once large-spaces is verified.
+  `problems/REVIEW_NOTES.md` still TO DO. Problem sheets synced at 16:00 PT for N005, N061, N087, N096, N129, N171, N230; still to sync: N141/N142
+  (claims; and N141's statement — Banach-space reading — once large-spaces is verified).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
 ## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 29
