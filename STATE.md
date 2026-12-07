@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), zygmund-union (16).
 
 ## Papers in progress
+- polygon-lebesgue (N135, N136): writer running (bc-4d6c1e6f…).
 - skeleton-topology (N068): writer running (bc-54c1ba1f…).
 - exp-sum-zeros (N125): paper written (15 pp.); paper audits 1, 2 running (bc-f1c6cf9a…, bc-6f60e92c…).
 
@@ -68,7 +69,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   for μ(α) = 2 (golden ratio included) lim I_λ(α)/log²λ = 2/π³ and L_λ(W_α)/log²λ → 8/π³; the limit exists iff μ(α) = 2; hence ω = Ω = 2/π³ (N136);
   polygons with exponent-2 slopes. Hostile: no fatal error (20:44 PT); blind A VALID ⇒ VERIFIED (20:45 PT): triangle asymptotics, limit iff μ(α) = 2,
   **N136 SOLVED** (ω = Ω = 2/π³); blind B VALID ⇒ **N135 SOLVED** (20:53 PT): L_λ(W_α)/log²λ → 8/π³ for μ(α) = 2 (golden ratio). Corollary 5 (general
-  polygons) conditional on Theorem 2′ (hostile only). Paper writer launched.
+  polygons) conditional on Theorem 2′ (hostile only). Paper writer running (bc-4d6c1e6f…).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
