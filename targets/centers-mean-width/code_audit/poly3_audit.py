@@ -160,6 +160,35 @@ class Poly3:
             total += (t1 - t0) * integ
         return total
 
+    def cross_section_rhs_exact(self):
+        """Same as cross_section_rhs, with the arc integrals in closed form:
+        int (1 + g/sqrt(1+g^2))/2 dth, g = r cos(th - th_v), has antiderivative th/2 + asin(r sin(th - th_v)/sqrt(1+r^2))/2."""
+        lev = self.levels()
+        total = 0.0
+        for k in range(len(lev) - 1):
+            t0, t1 = lev[k], lev[k + 1]
+            Q, Vv = self.section(0.5 * (t0 + t1), with_vel=True)
+            ok = ~np.isnan(Vv[:, 0])
+            Q, Vv = Q[ok], Vv[ok]
+            idx = ConvexHull(Q).vertices
+            m = len(idx)
+            integ = 0.0
+            for r in range(m):
+                prev, cur, nxt = Q[idx[r - 1]], Q[idx[r]], Q[idx[(r + 1) % m]]
+                e_in, e_out = cur - prev, nxt - cur
+                th_a = np.arctan2(-e_in[0], e_in[1])
+                th_b = np.arctan2(-e_out[0], e_out[1])
+                while th_b < th_a:
+                    th_b += 2 * np.pi
+                vv = Vv[idx[r]]
+                rr = np.hypot(vv[0], vv[1])
+                th_v = np.arctan2(vv[1], vv[0])
+                q = rr / np.sqrt(1 + rr * rr)
+                F = lambda th: th / 2 + np.arcsin(np.clip(q * np.sin(th - th_v), -1, 1)) / 2
+                integ += (F(th_b) - F(th_a)) / (2 * np.pi)
+            total += (t1 - t0) * integ
+        return total
+
     def peak_time(self):
         """Exact largest peak time T for the direction e_1 (projection must be [0,1])."""
         lev = self.levels()

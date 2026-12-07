@@ -1,6 +1,7 @@
-**Status (2026-12-07 17:25 UTC): COMPLETE — verdict PASS WITH MINOR REVISIONS. Items 1–7: six VALID, item 4 VALID
-WITH FIXES. Two required changes (R1 Remark 4.11; R2 the (r,s) range of the lower bound in §6.2(3), §1.4 and the
-abstract), eight optional ones.**
+**Status (2026-12-07 17:45 UTC): RE-REVIEW (round 1) COMPLETE — not yet PASS: one remaining required change (RR1: the
+real-form use of [LL, Theorem A] in §1.3 item 3, §6.2(3) and the abstract); see the last section. Original audit
+(17:25 UTC): PASS WITH MINOR REVISIONS; items 1–7: six VALID, item 4 VALID WITH FIXES; R1, R2 required, O1–O8
+optional.**
 
 # Paper audit 1 — `paper/convex-body-domination/main.tex` (md5 9911f92f6b88ab04ee54203afcdc9e80), `main.pdf` (md5 39a9db92ba5c6c4783e2c431ae9208ff)
 
@@ -323,3 +324,133 @@ Optional changes:
   definition of a big Haar shift.
 - **O8** Lemma 5.3 (Cotlar step): write the positive part, $(|T_\varepsilon F(x)|-c'MF(x))_+\le|TF(\xi)|$ on $E$, before
   taking square roots.
+
+## Re-review (round 1)
+
+2026-12-07, 17:30–17:45 UTC. Revised `main.tex` (md5 7399bcb54493054971371d3d35ab56a2) and `main.pdf` (md5
+02aa9a1c64d0e201aea9bad835a2ab74, 17 pp.), diffed against the pre-revision source `/tmp/cbdp_main_before_rev.tex` (md5
+9911f92f6b88ab04ee54203afcdc9e80). The diff touches twelve lines (51, 67, 107, 119–121, 157, 536, 556, 726, 748, 788),
+exactly the changes listed in `REVISIONS.md`. Preamble, author line, acknowledgment and bibliography are untouched.
+Scratch: `/tmp/cbdp_audit1/rr1/`.
+
+### 1. Changes requested by this audit
+- **R1** (Remark 4.11, l. 556): applied. The range $\{-1,0,1\}$ added from audit 2 follows from (S1) once $f_k,g_k$
+  vanish outside $[0,1)$, so it is harmless. The remark is now true.
+- **R2(a)–(c)** (l. 788, l. 157, abstract l. 51): applied with the proposed wording.
+- **O1**: the docstring now says "Theorems 1.6 and 1.7". This is the only change in `code/`. A rerun of
+  `code/check_constants.py` gives output identical to `code/check_constants.txt`.
+- **O7** (Remark 4.10, l. 536): correct. $T_K$ swaps $h_{K_-}$ and $h_{K_+}$ and vanishes on the orthogonal complement of
+  their span. These two-dimensional spans are mutually orthogonal for distinct $K$, so each parity part of $\frac12S$ has
+  $L^2$ norm at most $\frac12$.
+
+### 2. Changes requested by audit 2
+- **"Penultimate display"** (l. 119): correct (checked in `data/src/P114/main.tex`). In the proof of [NPTV, Lemma 3.2],
+  the factor $Cd^2$ appears in the display $Tf\in Cd^2\mathcal E+\dots\subset Cd^2\langle\langle f\rangle\rangle_{3Q_0}+\dots$.
+  The last display is $\sum_{Q\in\mathcal G}|Q|\le d\cdot(2d)^{-1}=1/2$.
+  **Correction to my first report:** in Duty 2 (the Remark 5.8 bullet) I accepted "the factor Cd² in the last display".
+  That was wrong, and audit 2 is right. No other place in the paper refers to that display.
+- **§5.4 parenthetical** (proof of Theorem 1.9, l. 748): correct, and no new error.
+  - $\|T(f1_{3P})\|_2^2\le\|T\|^2\|f\|_\infty^2|3P|$ and $\sum_{P\in\mathcal P_i}|3P|=3^d\sum_{P\in\mathcal P_i}|P|\le3^d|R|$,
+    since the $P$ are disjoint subcubes of $R$.
+  - With disjoint supports, $\sum_{P\in\mathcal P_i}1_PT(f1_{3P})$ converges in $L^2$.
+  - Since $1_PD_P=1_PT(f1_{3P})-\sum_j1_{P_j}T(f1_{3P_j})$ with $P_j\in\mathcal P_{i+1}$, the same bound covers the sums of
+    the $D_P$.
+  - $g\in L^2$ then allows the exchange with the integral.
+- **Remark 4.10, parity sentence**: correct; see O7 above.
+- **Hytönen wording** (l. 120): acceptable.
+  - The source requires the estimate "whenever $Q_j\subset Q_0$ are disjoint, not strictly contained in any $\hat Q_k$,
+    and cover all $\hat Q_k$". For disjoint dyadic families this is equivalent to "every $\hat Q_k$ is contained in some
+    $Q_j$", which is the meaning of "covers" in Remark 6.3.
+  - If "covering" is read as covering the union, the paper's phrase asks for more. It then describes a slightly weaker
+    result, which is still true.
+  - Optional: add "(every exceptional cube contained in a cube of the family)".
+- **§1.3 item 3, restricted sentence** (l. 121): correct for $S$ and $H$. The route is the first part of Remark 4.12,
+  then [LL, Theorem A], then the second part of Remark 4.12 with the factor 4.
+- **l. 67 and l. 107** ("leaves open whether"; "leads to the following questions"): accurate. The quoted passage says "We
+  were not able to prove the result in such generality".
+- **l. 726** ("as in the proof of [Ler16, Theorem 3.1]"): correct. The paper's partition ($Q_0$ and the $3^d-1$ outer
+  cubes of each $3^{k+1}Q_0$) is the one built in that proof.
+- `STATUS.md` (audit 2 O7): the two "penultimate" edits and the note on the exponent range are correct.
+
+**Does anything still rely on the removed general claim? Yes, three statements.** (Q-form) is a question about real
+forms: Definition 1.3 uses real functions ("Functions are real-valued unless stated otherwise"). [LL, Theorem A] concerns
+complex forms, as the first sentence of Remark 4.12 says. After R3(b) the paper transfers LL's bound to real forms only
+for $S$ and $H$, yet these three statements use it for every real form:
+1. §1.3 item 3 (l. 121): "Laukkarinen and Lorist [LL, Theorem A] answered (Q-form) in the affirmative for
+   $1/r+1/s>1$". The next sentence restricts to $T\in\{S,H\}$, which reads as inconsistent with this one.
+2. §6.2(3) (l. 788): "For bilinear forms with $(r,s)$ sparse bounds, $1/r+1/s>1$, the known loss is at most of order
+   $n^{1+1/r+1/s}$ [LL, Theorem A]".
+3. Abstract (l. 51): "For $(r,s)$ sparse forms with $1/r+1/s>1$ this was proved by Laukkarinen and Lorist". Here "this"
+   is the implication for operators on $\mathbb R^n$-valued functions.
+
+`STATUS.md` line 18 (the upper end $1+1/r+1/s$ for general forms) depends on the same claim. Line 157 and Remark 4.12 use
+only $S$ and $H$ and are unaffected.
+
+The three statements are true, by the reduction in RR1(a) below, so the problem is a missing justification, not a false
+claim. Still, the note in `REVISIONS.md` that O5 is "not needed after R3(b)" does not hold.
+
+### Remaining required change
+- **RR1** (Remark 4.12 and §1.3 item 3). Option (a) is preferred.
+  - **(a)** At the end of Remark 4.12, after "and Theorem~\ref{t:intro-forms} gives $C_n/\eta_n\gtrsim n$.", add:
+
+    "Third, the bound of~\cite[Theorem~A]{LL} holds for every real form. Let $\Lambda$ satisfy
+    $(\F^{r,s}_1)(C,\eta)$ with $1/r+1/s>1$, extend it bilinearly to complex functions, and let $u=u_1+iu_2$,
+    $v=v_1+iv_2$ with $u_j,v_k\in L^\infty_c(\R^d)$ real. With $m(x)=\sup_{Q\ni
+    x}\av{|u|^r}_Q^{1/r}\av{|v|^s}_Q^{1/s}$, Lemma~\ref{l:sparsesum} applied to the four families given for the pairs
+    $(u_j,v_k)$ yields $|\Lambda(u,v)|\le\sum_{j,k}|\Lambda(u_j,v_k)|\le4C\eta^{-1}\int_{\R^d}m$. By~\cite[(2.1)]{LoN},
+    as at the start of the proof of~\cite[Theorem~3.4]{LL}, there is a $\frac12$-sparse family $\cS$ with
+    $\int_{\R^d}m\lesssim_{d,r,s}\sum_{Q\in\cS}|Q|\av{|u|^r}_Q^{1/r}\av{|v|^s}_Q^{1/s}$. So \cite[Theorem~A]{LL}
+    applies to the complex extension of $\Lambda$ with constant $\lesssim_{d,r,s}\eta^{-1}C$, and the second part gives
+    $\gamma^{r,s}_n(\Lambda)\lesssim_{d,r,s}n^{1+1/r+1/s}\gamma^{r,s}_1(\Lambda)$."
+
+    In §1.3 item 3, replace "In our notation, for $T\in\{\Sib,H\}$ this gives
+    $\gamma^{r,s}_n(T)\lesssim_{d,r,s}n^{1+1/r+1/s}$ (Remark~\ref{r:complex})." with "In our notation this gives
+    $\gamma^{r,s}_n(\Lambda)\lesssim_{d,r,s}n^{1+1/r+1/s}\gamma^{r,s}_1(\Lambda)$ for every real form $\Lambda$, and
+    $\gamma^{r,s}_n(T)\lesssim_{d,r,s}n^{1+1/r+1/s}$ for $T\in\{\Sib,H\}$ (Remark~\ref{r:complex})."
+
+    Statements 2 and 3 are then justified as written. Audit 2's R3(a) text, which uses [Han18], is an equivalent
+    alternative.
+    - Why the reduction works:
+      - for $n=1$, $(\F^{r,s}_1)$ is the scalar $(r,s)$ bound;
+      - each family gives $|\Lambda(u_j,v_k)|\le C\eta^{-1}\int m$, because $|u_j|\le|u|$ and $|v_k|\le|v|$;
+      - $\int m<\infty$ for $u,v\in L^\infty_c$, because $1/r+1/s>1$;
+      - "sparse" in [LoN] means $\frac12$-sparse (its §2.2), and (2.1) there is the equivalence between
+        $\|M_{\vec r}\|_{L^1}$ and sparse forms.
+
+      So LL's hypothesis holds with $C_{\mathrm{Sp}}\lesssim\eta^{-1}C$ and sparseness $\frac12$.
+    - Test build: three pdflatex passes on a copy containing both edits finish with no warnings and no over- or
+      underfull boxes, and the paper stays at 17 pp.
+  - **(b)** If no mathematics is to be added, qualify the three statements as statements about complex forms:
+    - l. 121: "answered the analogue of (Q-form) for complex scalars in the affirmative for $1/r+1/s>1$";
+    - l. 788: "For complex bilinear forms with $(r,s)$ sparse bounds";
+    - l. 51: "For complex $(r,s)$ sparse forms with $1/r+1/s>1$ this was proved".
+
+    This leaves the real case unaddressed, although it follows as in (a). Option (a) is therefore preferable. With (b),
+    `STATUS.md` line 18 should also say that the upper end is known for complex forms.
+
+Still optional: the Hytönen precision above, and my earlier O6 and O8, which were not applied.
+
+### 3. Build, PDF, metadata
+- **Build.** Three pdflatex passes on a copy in `/tmp/cbdp_audit1/rr1/build/` each exit with status 0. The log has no
+  LaTeX or package warnings, no undefined references or citations, no rerun request and no overfull or underfull boxes;
+  its only match for "warning" is a package banner.
+- **Committed PDF.** The built PDF has 17 pages and 471572 bytes, the same as the committed one.
+  - The pdftotext output is identical.
+  - All 17 pages rendered at 80 dpi are pixel-identical.
+  - All 70 differing bytes lie inside the CreationDate, ModDate and /ID strings.
+
+  So the committed PDF matches the source, and both md5s match `REVISIONS.md` and `STATUS.md`.
+- **Metadata.** Both PDFs have Title "On the dimension dependence of convex body domination", Author "Curated by Paata
+  Ivanisvili", and empty Creator and Producer.
+- **Unchanged parts of the source.** Lines 1–48, including the hypersetup and
+  `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, are unchanged. So are the Acknowledgments subsection (l. 800–801,
+  directly before the bibliography) and the bibliography, byte for byte.
+- **Writing rule.** A name grep finds no company or product names in `main.tex` outside the mandated acknowledgment line,
+  and none in `REVISIONS.md` or in this report.
+
+### Verdict (round 1)
+**Not yet PASS. One required change remains, RR1:** the real-form use of [LL, Theorem A] in §1.3 item 3, §6.2(3) and the
+abstract. Either add the reduction to Remark 4.12 (option (a)) or qualify the three statements as complex (option (b)).
+All other revisions are applied correctly and introduce no error, and the build and PDF are clean. Once RR1 is applied as
+written and the paper rebuilds cleanly, I would pass it; checking the inserted text is enough, and no further full review
+is needed.

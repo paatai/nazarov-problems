@@ -143,7 +143,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - centers-mean-width (P139-Q3 / N121, sharp center constants): constructor A (09:11 PT; unaudited): S_d = (d−1)/d for all d (Steiner point vs
   centroid, width normalization; wedges extremal); S_2 = B_2 = 1/2; (2d−3)/(2d−2) ≤ B_d ≤ 1; mean width: M_d = D_d/γ_d (upper bound conditional
   on the unrefereed MRTY preprint), M_d ≍ √d. Blind B (09:28 PT): mean-width claims VALID (only the d ≥ 3 upper
-  bound uses the unrefereed preprint). Hostile (bc-b286eed6…), blind A (Steiner pairs; bc-eaf5ff6b…): running.
+  bound uses the unrefereed preprint). Hostile (bc-b286eed6…), blind A (Steiner pairs; bc-eaf5ff6b…): running. Blind A VALID (09:43 PT; A1–A4).
 - polymer-tails (P131-Q3 / N216, tails of Φ = −ln Z^∞ in weak disorder): **N216 SOLVED** (tail probabilities on the log scale; 09:37 PT;
   hostile + blind A + blind B): (R) −ln Q(Φ > u) ≍ u^{1+d} for bounded ξ, α_dλ < 1 (lower bound any β); (L), (M) false (known sharper,
   Junk–Lacoin 2025). New AFAWCT: Theorem D (upper bound), infinite-horizon Theorem A. Open: densities, rest of weak disorder. Paper writer

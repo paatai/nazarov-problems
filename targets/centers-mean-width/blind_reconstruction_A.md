@@ -1,4 +1,4 @@
-**STATUS (2026-12-07): complete for A1–A4; final numerical remark (§9) may still be extended. Verdicts: A1 VALID, A2 VALID (including the refined form), A3 VALID, A4 VALID.**
+**STATUS (2026-12-07): FINAL. Verdicts: A1 VALID, A2 VALID (including the refined form, with T read via section widths), A3 VALID, A4 VALID (even with strict inequality). Comparison with the written proof not done (forbidden by the blindness rule).**
 
 # Blind reconstruction A (level 1) — target centers-mean-width
 
@@ -220,9 +220,22 @@ b ≤ largest maximizer of f_{−v}). The *largest* maximizer is what Lemma 1 ne
 Minkowski-sum-with-a-segment volume formula, Fubini/Tonelli, a Crofton-type identity on the planar boundary (proved in Step 1),
 Chebyshev's integral inequality. No Brunn–Minkowski inequality is needed (Lemma 2a is a substitute that uses the width peak).
 
-**8.3 Where the d ≥ 3 boundary-centroid problem stands (not part of the claims).** The A3 family has T = 1 and b₁ → 1/(2d−2).
-So an inequality "b₁ ≥ T/(2d−2)" (the d-dimensional analogue of Lemma 3) would combine with Lemma 1 to give
-B_d = (2d−3)/(2d−2); I have neither proved nor refuted it (see §9 for a numerical test).
+**8.3 Where the d ≥ 3 boundary-centroid problem stands (not part of the claims; unaudited).** The A3 family has T = 1 and
+b₁ → 1/(2d−2). So "b₁ ≥ T/(2d−2)" (the d-dimensional analogue of Lemma 3) would combine with Lemma 1 to give
+**B_d = (2d−3)/(2d−2)** (since (1+T)/2 − T/(2d−2) ≤ (2d−3)/(2d−2)). What I can show:
+- *[proved here] Reduction.* Exactly as in Steps 1–2 of §4 (Crofton in ℝ^d: γ_d ∫_{∂K} g = ∫dσ(e)∫_{P_{e^⊥}K}[g(x₊)+g(x₋)]dy;
+  the directions e ⊥ u are σ-null; for e₁ ≠ 0 the shear (t,x′) ↦ (t, x′ − t e′/e₁) maps e-chords to u-chords and keeps all
+  section widths, hence T), "b₁ ≥ T/(2d−2) for all K" follows from the **chord lemma CHL_d**: *for every convex body L with
+  P_uL = [0,1], with u-chords y + [α(y), β(y)]u over P := P_{u^⊥}L, ∫_P (α + β) dy ≥ (T/(d−1)) |P|.* CHL₂ is Step 3 of §4.
+- *[proved here] Two cases of CHL_d (d ≥ 3).* With π(t) := H^{d−1}(P_{u^⊥}(L ∩ {x₁ ≥ t})) one has ∫_P(α+β) = 2∫₀¹π − ∫₀¹A
+  (as in Step 3). Let S = [p,q] ⊂ L_T realize w_{v*}(T), ℓ := |q−p|, e := (q−p)/ℓ, Q := H^{d−2}(P_{e^⊥}P), W := |P|. From
+  P_{u^⊥}(L ∩ {x₁ ≥ t}) ⊇ λP + (1−λ)S (λ = 1 − t/T) and the segment formula, π(t) ≥ λ^{d−1}W + λ^{d−2}(1−λ)ℓQ on [0,T]; from
+  (ii) of Lemma 2a, A(t) ≤ ℓQ on [0,T]; and π ≥ A. Integrating: CHL_d holds if **W ≤ ℓQ** (use 2π − A ≥ π) or if
+  **W ≥ (d+1)ℓQ** (use 2π − A ≥ 2π − ℓQ). The case W ≤ ℓQ contains the A3 wedges and the prisms (cone over B^{d−2}) × [0,M]
+  (for d = 3 the triangular prism {|y| ≤ R(1−t), 0 ≤ z ≤ M} is an *exact* equality case of CHL₃ with T = 1).
+- *[open] The window ℓQ < W < (d+1)ℓQ* (sections sheared along e relative to S) is the smallest missing piece; the crude bounds
+  above provably do not close it (for W = (1+ε)ℓQ the needed gain is of order ε, the bounds supply only order ε²). Numerically
+  (§9) CHL₃ is not violated.
 
 ## 9. Numerical evidence (not proof) — `code_blindA/`
 
@@ -234,3 +247,6 @@ B_d = (2d−3)/(2d−2); I have neither proved nor refuted it (see §9 for a num
   max(s₁ − c₁) = 0.257, max(s₁ − (1+T)/2) = −0.010, max(T/3 − c₁) = −0.130. Wedge families as quoted in §3 and §6.
 - `climb.py`: adversarial random-search hill-climbing with multi-scale vertex coordinates: best s₁ − c₁ = 0.480 (d = 2, bound
   1/2), s₁ − b₁ = 0.427 (d = 2, bound 1/2), s₁ − c₁ = 0.495 (d = 3, bound 2/3). No value above the claimed suprema.
+- `bdry3d.py`, `chl3d.py` (remark 8.3 only): hill-climbing min of b₁ − T/4 in ℝ³ = +0.091 (no violation; weak search);
+  CHL₃ gap mean(α+β) − T/2: random polytopes min +0.37, hill-climbing min +0.16, wedge (R, H, M) = (50, 50², 50³) +0.012
+  (near equality, as predicted). The hill-climbs do not reach the degenerate extremal shapes, so this is weak evidence.

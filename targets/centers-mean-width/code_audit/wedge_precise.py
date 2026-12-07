@@ -32,3 +32,17 @@ if __name__ == "__main__":
         v1 = sx(k, 1) - cx(k * k, k)
         v2 = sx(k * k, k) - cbx(k ** 3, k * k, k)
         print("k=1e%d: s-c = %s   s-c_b = %s" % (e, mp.nstr(v1, 10), mp.nstr(v2, 10)))
+
+
+def sx_closed(a, tau):
+    """Closed form of the d = 3 wedge Steiner point (arc integral of Phi_3 in closed form)."""
+    a, tau = mp.mpf(a), mp.mpf(tau)
+    R = mp.sqrt(1 + a * a + tau * tau)
+    return mp.mpf(1) / 2 + (mp.asin(a / R) - mp.asin(tau / R)) / mp.pi
+
+
+if __name__ == "__main__":
+    for (L, a, tau, poly) in [(100, 10, 1, 0.92371164), (1000, 100, 10, 0.93639336), (1e4, 100, 1, 0.99231589),
+                              (1e6, 1e4, 100, 0.99363386)]:
+        print("closed-form s_x(L=%g,a=%g,tau=%g) = %s (polytope code %.8f; quadrature %s)"
+              % (L, a, tau, mp.nstr(sx_closed(a, tau), 10), poly, mp.nstr(sx(a, tau), 10)))

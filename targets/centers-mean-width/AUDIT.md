@@ -24,3 +24,20 @@ upper bound does:
   tetrahedra give 1/6 or 0; every tetrahedron satisfies |⟨c − c(∂T),u⟩| ≤ w_T(u)/6, so 1/3 is the supremum over tetrahedra (wording fix: "thin
   tetrahedra give 1/3" holds only for the specific family).
 
+## Blind reconstruction A, level 1 (bc-eaf5ff6b…, `blind_reconstruction_A.md`), finished 2026-12-07 09:43 PT — recorded by the coordinator
+From `blind_statements_A.md` only, own proofs. **All four claims VALID** (A1 = B2, A2 = B6 with the refined form, A3 = B3 + unconditional B7,
+A4 = B4, even strict):
+- Shared Lemma 1 (antipodal pairing of support points): x(θ)₁ + x(−θ)₁ ≤ 1 + T, hence ⟨s,u⟩ ≤ (1+T)/2.
+- A2: Lemma 2a — A(t)/(τ−t)^{d−2} is nondecreasing on [0,τ) for **every** maximizer τ of a section width t ↦ w_{K_t}(v) (Minkowski sum with a
+  segment of K_τ realizing the width; each chord of K_s parallel to that segment has v-extent ≤ w_{K_s}(v)); then ⟨c,u⟩ ≥ T/d by Chebyshev;
+  strictness from s ∈ int K; wedges conv({0}×B^{d−2}×[0,n²], {1}×{0}×[−n,n²+n]) give (d−1)/d.
+- A1: the s–c part is A2 with d = 2; c(∂K) via a Crofton formula and a shear, reduced to a chord lemma (concavity of a projection length); tall
+  trapezoids are sharp. A3: upper bound trivial; wedges with base radius n, slope n², length n³ give (2d−3)/(2d−2). A4 (strict): section
+  volumes increase up to the peak; frusta are sharp.
+Coordinator's check of the caveat (§8.1 of the blind file): the refined form is false if T is read with support functions h_{K_t}(v) (oblique
+cones), true with widths. `constructor_A.md` uses widths (w_t(ω) = G_ω(t) + G_{−ω}(t)), so no conflict. Definitions of T differ: the constructor
+takes T_S = sup of the *smallest* width maximizers, the blind file T_L = sup of the *largest* (T_S ≤ T_L). Hence the centroid half c₁ ≥ T/d is
+verified in the stronger form with T_L (Lemma 2a holds for every maximizer); the Steiner half is blind-verified with T_L, while the constructor's
+stronger s₁ ≤ (1+T_S)/2 (Lemma B1'' + (P1)) awaits the hostile verdict. The main claim S_d = (d−1)/d follows from either pair.
+Status: A1–A4 (= B2, B3/B7 unconditional, B4, B6) and B1–B4 of blind B (= A1, A2, A3, A5) blind-verified; hostile audit (bc-b286eed6…) running.
+

@@ -5,7 +5,8 @@ Author: Curated by Paata Ivanisvili. Second pass, 2026-12-07 (started 16:16 UTC)
 subsets of s-concave probabilities and a geometric localization theorem*, Discrete Comput. Geom. 31 (2004) 327–335 (Theorem 2,
 checked in a copy in /tmp). Code: `code_B/` (Python, numpy/scipy; LP solver HiGHS through `scipy.optimize.linprog`).
 
-STATUS: DRAFT 5 (17:25 UTC). All sections written; proofs of §§2–5 re-checked once; one small-δ run pending.
+STATUS: DRAFT 6 (17:50 UTC). All sections written; §§5.3–5.4 (level splitting, right-truncation transfer) added; final
+consistency pass pending.
 
 ## 0. Summary
 
@@ -25,9 +26,10 @@ and (Mix) without the monotone part. Its best bound is an infinite linear progra
 - (§3) [proved] **Theorem 3.3 (main negative, task (b)).** For 0 < κ < 1 — in particular κ = 1/n, n ≥ 2, i.e. (1.3) at the cone —
   no (Mix⁺) certificate (with the monotone part and pieces on arbitrary subintervals; also with a per-piece δ′ and relative
   cores, and with n-dimensional pieces for cylinder sets, Remarks 3.4(b),(c)) reaches the target at the model configuration;
-  for (Mix⁺) itself the optimal value is attained, hence strictly below the target, so no limit of certificates works either. Mechanism, now proved for this class: at the extremal configuration every (LC) instance used must be
-  an equality, equality forces exponential pieces on a half-line, and the κ-model (κ > 0) has bounded support; the only other
-  tight input, a uniform monotone piece, needs a constant density, which is the case κ = 1. [numerical] Size of the gap:
+  for (Mix⁺) itself the optimal value is attained, hence strictly below the target, so no limit of certificates works
+  either. Mechanism, now proved for this class: at the extremal configuration every (LC) instance used must be an equality,
+  equality forces exponential pieces on a half-line, and the κ-model (κ > 0) has bounded support; the only other tight
+  input, a uniform monotone piece, needs a constant density, which is the case κ = 1. [numerical] Size of the gap:
   Φ⁺ ≤ 0.5353 vs 0.5625 (n = 2) and Φ⁺ ≤ 0.3775 vs 0.4219 (n = 3), by cutting-plane dual certificates (§6).
 - (§4) [proved] **Combination Lemma**: a nondecreasing-density part plus a remainder that satisfies the boundary-gap
   inequality for its own normalization combine to the boundary-gap inequality for μ (all κ ≤ 1). This answers the objection
@@ -48,16 +50,24 @@ and (Mix) without the monotone part. Its best bound is an infinite linear progra
 - (§5.3) [numerical] **Conjecture H**: the best c in Prop. 5.3 always reaches φ_κ(G(b)). In a scan of 360 right-truncated
   configurations the gamma mixture (c = 0) fails in 96, the envelope (c = p(b)) in 89, both in one, the best c in none
   (smallest relative margin 0.11%). Conjecture H would give Lemma Mix⁺(κ), hence (K_κ), n = 1, in (1D+).
+- (§5.4) [proved] **Right truncations can be removed (Lemma 5.6, Cor. 5.7).** Since χ_κ(t)/t is nondecreasing, the
+  boundary-gap inequality passes from a measure to its normalized restriction to (α, β). Every κ-concave measure on (α, β) is
+  a limit of such restrictions of κ-concave measures on (α, ∞) (affine continuation of V). So it suffices to derive (BG_κ) on
+  half-lines (α, ∞); with Prop. 5.5 this proves (BG_κ) from (LC) for every right truncation of two-piece V, including
+  Counterexample 2 of the hostile audit. [numerical] The gamma mixture alone still fails on some half-line measures (steep right
+  kink after a flat stretch, which tends to Counterexample 2), where the level splitting succeeds.
 - (§6) [numerical] LP experiments (cellwise relaxation, column generation; evidence only): (Mix⁺) reaches the target on the
   two hostile counterexamples to Lemma M′ (for the first one trivially: its density is nondecreasing on the gap), on V = 1+|x|,
   and on a near-model family with heavy left tail (V = max(1−εx, 1+x/m), ε up to 1000, δ down to 0.02), where the converged
   margins are small but positive (e.g. +5.3e−4, +2.7e−3) and shrink as ε → ∞; (Mix) without the monotone part appears to fail
-  at δ = 0.01 on both hostile counterexamples (margins −1.2e−5, −2.1e−5, not certified); the gamma route stays below the target
-  at Counterexample 2 also after any right truncation of the support (−4.0e−3 … −5.7e−5).
+  at δ = 0.01 on both hostile counterexamples (margins −1.2e−5, −2.1e−5, not certified); the gamma mixture of the measure
+  itself stays below the target at Counterexample 2 also after any right truncation of the support (−4.0e−3 … −5.7e−5),
+  whereas the gamma mixture of the untruncated extension succeeds (Cor. 5.7(ii)). Three random piecewise-linear V: (Mix⁺)
+  converged with large margins.
 - Open (smallest missing lemma, §7): **Lemma Mix⁺(κ)**: for every κ-concave μ (κ < 0) and every b, some (Mix⁺) certificate
-  reaches φ_κ(G(b)); explicit form: Conjecture H. With §1 it would give (K_κ), n = 1, in (1D+) from (LC). Evidence for: §§5.3, 6.
-  Not proved. The κ > 0 picture (Theorem 3.3) shows that this lemma is genuinely κ-sensitive: it is false for every κ ∈ (0,1)
-  at the model.
+  reaches φ_κ(G(b)); explicit form: Conjecture H; by Cor. 5.7(i) it is enough to prove either on half-lines (α, ∞). With §1 it
+  would give (K_κ), n = 1, in (1D+) from (LC). Evidence for: §§5.3–5.4, 6. Not proved. The κ > 0 picture (Theorem 3.3) shows
+  that this lemma is genuinely κ-sensitive: it is false for every κ ∈ (0,1) at the model.
 
 ## 1. Setting: one left boundary gap
 
@@ -74,7 +84,8 @@ condition at b on the intervals [y,b]). The boundary-gap inequality is
 By the elementary steps of (1D+) (closed core, superadditivity of χ_κ [BN Lemma 4.2], splitting an interior gap at its
 transport centre [DT Prop. 5.1], reflection x ↦ −x), (K_κ) for all κ-concave μ on intervals follows from (BG_κ) for all
 κ-concave μ on intervals and all b (restrictions of κ-concave measures to subintervals are κ-concave). This is the reduction
-used in constructor_A Thm 5.1 (audited VALID as an implication, `audit_hostile.md` A7).
+used in constructor_A Thm 5.1 (audited VALID as an implication, `audit_hostile.md` A7). For κ < 0, half-lines (α, ∞) suffice
+(Cor. 5.7(i)).
 
 Fact 1.1 [proved]. For every log-concave probability ρ on K and B′ ∈ 𝓑_b: ρ(B′) ≤ 1 − ρ([b,β))^δ.
 Proof. Put A = K ∖ B′. Every x ∈ [b, β) lies in A_δ: for an interval [x, y] ⊂ K, B′ ∩ [x,y] = ∅; for [y, x] with y < b,
@@ -342,6 +353,40 @@ and the best c reaches the target in all 360 (there +3.0e−5); the smallest rel
 (ε = 3, a = b = 0.003, δ = 0.2, hi = 1000). Values at c = 0 and c = p(b) were re-checked in 40-digit arithmetic (agreement to
 ≈ 1e−11).
 
+### 5.4 Right truncations can be removed
+
+**Lemma 5.6 (right-truncation transfer) [proved].** κ ≤ 1. Let μ̃ be a probability on (α, β̃), α < b < β < β̃ ≤ ∞, with
+Z = μ̃((α,β)) > 0, and μ = μ̃(· ∩ (α,β))/Z. If μ̃(B′) ≤ χ_κ(μ̃(J)) for all B′ ∈ 𝓑_b, then μ(B′) ≤ χ_κ(μ(J)) for all B′ ∈ 𝓑_b.
+Proof. J = (α,b) and 𝓑_b are the same for μ and μ̃. φ_κ(G) = M_κ(G,1;δ) is concave in G (κ ≤ 1), so χ_κ(t) = 1 − φ_κ(1−t)
+is convex on [0,1] with χ_κ(0) = 0, and χ_κ(t)/t is nondecreasing. With t = μ̃(J) ≤ v = μ(J) = t/Z (if t = 0 there is
+nothing to prove): μ(B′) = μ̃(B′)/Z ≤ χ_κ(t)/Z = v · χ_κ(t)/t ≤ χ_κ(v). ∎
+
+**Corollary 5.7 [proved].** κ = −1/m.
+(i) If (BG_κ) follows from (LC) (through (Mix⁺) certificates, or any other argument whose analytic input is (LC)) for every
+κ-concave probability on every interval (α, ∞), α ∈ [−∞, ∞), then it follows from (LC) for every κ-concave probability on
+every interval.
+(ii) (BG_κ) follows from (LC) for every restriction of μ_{ε,a} ∝ max(1 − εx, 1 + ax)^{−(m+1)} (ε, a > 0) to an interval
+(−∞, R), every b < R and every δ: Prop. 5.5 for μ_{ε,a}, then Lemma 5.6. This includes Counterexample 2 of `audit_hostile.md`
+(ε = 1, a = 0.01, R = 10), where the gamma mixture of μ itself fails. Likewise every right truncation of a measure in Lemma T's
+class is covered.
+Proof of (i). Let μ = V^{−(m+1)} (normalized) on (α, β), β < ∞, and b < β_k ↑ β. Let V_k = V on (α, β_k] and
+V_k(x) = V(β_k) + a_k(x − β_k) for x > β_k, with a_k = max(V′_+(β_k), 1) (finite, β_k interior). V_k is convex and V_k^{−(m+1)}
+is integrable on (α, ∞), so μ̃_k ∝ V_k^{−(m+1)} is κ-concave on (α, ∞) and its normalized restriction to (α, β_k) is μ_k, the
+normalized restriction of μ. Lemma 5.6 gives (BG_κ) for μ_k. For fixed B′ ∈ 𝓑_b, μ_k(B′) → μ(B′) and μ_k(J) → μ(J), and χ_κ is
+continuous. ∎
+
+The transfer uses (LC) for log-concave pieces of μ̃_k, which are not pieces of μ; this is still a derivation from (LC) plus the
+convexity of χ_κ (it is not a covering certificate in the sense of Remark 3.4(d): the dominating measure is itself κ-concave
+and is bounded through (LC) only).
+
+[numerical, `laplace_mix.py`] Two remarks on what remains. (a) The gamma mixture alone is not enough on (α, ∞): for
+V = max(1 − x, 1 + 0.01x, 1.1 + A(x − 10)) on R (m = 1, b = 0.01, δ = 0.01) it misses the target by 3.5e−5 (A = 10) and
+5.2e−5 (A = 100); as A → ∞ this tends to Counterexample 2. The level splitting with c ∈ [0.5, 1]·p(b) gives +1.1e−4 there.
+(b) On 180 random piecewise-linear V on (α, ∞) (1–3 affine pieces on each side of the mode, κ ∈ {−1, −½, −⅓}, b log-uniform
+in (0.01, 30), δ ∈ {0.5, 0.2, 0.05, 0.01}, 70 of them with a finite left end α where p(α) > 0) the gamma mixture alone reaches
+the target in all cases; steep right kinks after a flat stretch, as in (a), are rare in such samples.
+So, after Corollary 5.7(i), the smallest missing lemma is Conjecture H for κ-concave measures on half-lines (α, ∞).
+
 ## 6. Numerics (evidence only)
 
 Method (`code_B/gaplp.py`, `colgen.py`, `run_cg.py`, `run_m3.py`). μ is replaced by its masses on 60–120 cells (geometric near
@@ -438,11 +483,14 @@ mixture's margins at δ = 0.5 / 0.1 / 0.01:
   and use (LC) at their own δ′ with relative cores; limits of certificates are excluded (attainment). The mechanism
   ("equality forces exponential configurations") is proved for the inequalities that occur.
 - Task (c), κ < 0: correct replacement lemmas on subclasses: Lemma T [proved]; the level-splitting certificates of Prop. 5.3
-  with Cor. 5.4 (small cap) [proved]; Prop. 5.5 (two-piece V on the line, heavy left tail) [proved]. The Combination Lemma
-  [proved] removes the additivity objection to mixing the monotone step with mixtures. The gamma route fails at
-  Counterexample 2 for every right truncation of the support [numerical]. The candidate that suffices is Conjecture H (an
-  explicit one-parameter certificate), open, with numerical support (no failure in 360 configurations, nor in the LP tests).
-  No configuration was found where every admissible decomposition loses; the near-model family is tight but positive.
+  with Cor. 5.4 (small cap) [proved]; Prop. 5.5 (two-piece V on the line, heavy left tail) [proved]; the right-truncation
+  transfer, Lemma 5.6 and Cor. 5.7 [proved], which reduces everything to half-lines and settles both hostile counterexamples
+  inside the (LC) framework (the first by Fact 1.2, the second by Prop. 5.5 + Lemma 5.6, or by Cor. 5.4). The Combination Lemma
+  [proved] removes the additivity objection to mixing the monotone step with mixtures. The gamma mixture of μ itself fails at
+  Counterexample 2 for every right truncation of the support, and also on some half-line measures [numerical]. The candidate
+  that suffices is Conjecture H on half-lines (an explicit one-parameter certificate), open, with numerical support (no
+  failure in 360 scan configurations, the steep-kink family, or the LP tests). No configuration was found where every
+  admissible decomposition loses; the near-model family is tight but positive.
 
 ### 7.2 Smallest missing lemma (κ < 0)
 
@@ -450,17 +498,19 @@ mixture's margins at δ = 0.5 / 0.1 / 0.01:
 μ = ∫ρ w(dρ) + λ_inc + λ_0 (log-concave ρ; λ_inc with nondecreasing density on (α,b); λ_0 ≥ 0) with
 ∫ ρ([b,β))^δ w(dρ) + (1−δ)λ_inc((α,b)) + λ_0([b,β)) ≥ φ_κ(μ([b,β))).
 Known cases [proved]: p nondecreasing on (α,b) (λ_inc = μ|_J); μ log-concave (w = δ_μ, since G^δ ≥ φ_κ(G)); the model (gamma);
-Lemma T's class; small cap (Cor. 5.4); V = max(1 − εx, 1 + ax) on R (Prop. 5.5).
-Explicit form to prove: Conjecture H (§5.3), max over 0 ≤ c ≤ p(b) of the level-splitting value. The first open cases are
-right-truncated ones: two-piece V on (−∞, R) (Counterexamples 1–2 are of this type) with b right of the mode and a cap that
-is not small. There the computation of Prop. 5.5 breaks because ρ_s([b,R)) is no longer θe^{−sab} with θ independent of s, and
-the mixing law of (p − c)_+ is no longer Γ(m,1). A proof of Conjecture H on this two-parameter (plus R, b, c) family would be
-the natural next step; one configuration (ε = 3, a = 0.03, b = 0.1, δ = 0.01, R = 10) needs an interior c.
+Lemma T's class; small cap (Cor. 5.4); V = max(1 − εx, 1 + ax) on R (Prop. 5.5); and, through Lemma 5.6 (where the bound
+comes from (LC) for pieces of an extension rather than from a decomposition of μ), every right truncation of these.
+Explicit form to prove: Conjecture H (§5.3), max over 0 ≤ c ≤ p(b) of the level-splitting value, and by Cor. 5.7(i) only on
+half-lines (α, ∞). The first open cases: three-piece V on R with a steep right kink after a flat stretch (§5.4, remark (a)),
+where the gamma mixture fails and an interior or top level c is needed; and two-piece V with a finite left end α. In both,
+the computation of Prop. 5.5 breaks: ρ_s([b,∞)) is no longer θe^{−sab} with θ independent of s, and the mixing law of
+(p − c)_+ is no longer Γ(m,1). In the scan, one configuration (ε = 3, a = 0.03, b = 0.1, δ = 0.01, R = 10) needs an interior c.
 
 ### 7.3 Failed routes (all [failed] unless marked)
 
 - The gamma mixture (Lemma M, M′): false (constructor_A, hostile audit); also with right truncations of K at Counterexample 2
-  [numerical, `code_B/gamma_trunc.py`: margins −4.0e−3 (β′ = 0.02) … −5.7e−5 (β′ = 10)].
+  [numerical, `code_B/gamma_trunc.py`: margins −4.0e−3 (β′ = 0.02) … −5.7e−5 (β′ = 10)]; also on half-lines, so Cor. 5.7(i)
+  does not rescue it as a universal certificate (§5.4, remark (a)) [numerical, closed form].
 - Decomposition of a heavy left tail into uniform pieces [u, b + t]: first-order cost exceeds the gamma's
   (e.g. 0.1142 vs 0.1061 vs the needed 0.1 at Counterexample 1, R = 10) [numerical, closed-form integrals].
 - Lemma T for heavy left tails or densities positive at a finite right end (Remark 5.2(d)) [proved failure of the hypothesis].
