@@ -1,7 +1,7 @@
 # constructor_A — skeleton-topology (P037-Q6 / N068)
 
 Mechanism assigned (self): explicit robust configurations + support lemma; reduction of the key test case (isthmus = loop
-saddle) to a deterministic problem. Status: IN PROGRESS (eighth save, 01:45 UTC). Nothing here is audited.
+saddle) to a deterministic problem. Status: IN PROGRESS (eleventh save, 02:01 UTC). Nothing here is audited.
 
 References to `paper/gef-basins/main.tex` are by label: `prop:global`, `lem:sink`, `lem:sides`, `lem:S0`, `lem:NS`,
 `lem:sectors`, `lem:bridge`, `lem:trap`, `lem:zerodisk`, `lem:support`, `thm:B`, `lem:maxmod` (section "Open problems"),
@@ -9,12 +9,18 @@ section "Numerical evidence". $\mathcal P_0$ is the full-measure class of sectio
 (conditions of `prop:global`, bounded basins, finite degrees).
 
 ## 0. Plan / outcome summary
-1. Structure of $K$ (C1): §1 [proved, assembling cited results].
+1. Structure of $K$ (C1): §1 [proved, assembling cited results]. Isthmuses = loop saddles. A bridge vertex has degree
+   $\ge4$ or carries an isthmus (§1.3 Corollary) [proved].
 2. Soft realisation principle (C3): §4 [proved modulo routine continuous-dependence details].
 3. Loop saddles (C4): reduced to a deterministic Neumann problem (§3.3, §3.5) [proved modulo routine points: the extension
    near $a_0$, the trapping-disc estimate, a Melnikov sign; plus the corner gap of §3.5];
-   partial obstruction (§3.4) [proved]; numerics: none found anywhere (§2) [numerical]. UNDECIDED.
-4. General realisability (C5): conjecture + realised families only (§4.2, §5).
+   partial obstruction (§3.4) [proved]. Numerics (§2, §1.3) [numerical]: none found anywhere.
+   - Zero-free margin: $U_{nn}\le-1.3$ at the global boundary maximum.
+   - Margin with interior sinks: $-0.49$.
+   - Bridge vertices: degree $\ge9$ in 441 bridges.
+   UNDECIDED.
+4. General realisability (C5): conjecture + realised families only (§4.2, §5). All finite patches of the three regular
+   tilings are realised [proved, computer-assisted, unaudited].
 
 ## 1. Structure of the skeleton and the patch formulation
 
@@ -89,10 +95,16 @@ and those on the inner side in $B(a_{\rm in})$ (`lem:sides`(b)). Hence, if a blo
 is an isthmus (a loop saddle at $a_{\rm out}$, resp. $a_{\rm in}$). The outer block is nonempty a.s. (`lem:bridge`(ii)).
 So **a.s., every bridge vertex has degree $\ge4$, or carries an isthmus.** In particular Conjecture A (§5) implies
 $\deg\ge4$ at every bridge vertex, sharpening the bound $\deg\ge3$ of `lem:bridge`(ii). Conversely, a robust bridge at
-a degree-3 vertex would give $\mathbb P(\text{isthmus})>0$ by §4.1: this is a constructive route to (Q-b). It is
-consistent with the gef-basins data: about $2\%$ of the saddles are bridges, and a degree-3 bridge vertex whose isthmus
-saddle lay in the search window would have shown up as a loop saddle; none did [numerical, inferred, not separately
-counted].
+a degree-3 vertex would give $\mathbb P(\text{isthmus})>0$ by §4.1: this is a constructive route to (Q-b). Then
+$K_{in}=\{m\}\cup e_{s'}$, a "lollipop", which is the minimal (Q-b) configuration.
+[numerical] `code_A/bridge_degrees.py` uses the gef-basins Monte Carlo pipeline (read-only import), on 300 fresh samples
+(seeds 500000–500299, window $|z|<8$; `bridge_degrees.txt`).
+- There are 6437 maxima, 264 of them of degree 3, and 441 bridge vertices.
+- **Every bridge vertex has degree between 9 and 25 (median 14); none has degree $<9$.** About 18 of degree 3 would be
+  expected if bridge vertices had the overall degree distribution.
+- There are 0 loop saddles.
+
+So the lollipop is far from occurring. Bridges sit at high-degree maxima, a margin not explained by anything proved here.
 
 ## 2. Numerical exploration (evidence only) — log
 - `code_A/lattice_model.py`: $U_\sigma(z)=\log|\theta_1(\sqrt\pi z,e^{-\pi})|-y^2$ is exactly $\sqrt\pi(\mathbb Z+i\mathbb Z)$-periodic
@@ -227,7 +239,7 @@ zero-free loop is never "radially monotone" about its outlet, or about any point
 §3.1, where the separatrices first bend away from $a_0$. For $q$ vanishing at all zeros in $D$, the same argument covers
 bulbs with zeros (Q-b), but (1) together with several zeros of $q$ fails on convex $D$ (Noshiro–Warschawski).
 
-### 3.5 Equivalence theorem [proved modulo the routine points of §3.3(iii) and §4.1]
+### 3.5 Equivalence theorem [proved modulo the routine points of §3.3(iii), §4.1 and a Melnikov sign]
 Consider:
 (A) $\mathbb P(K$ has a vertex of degree 1$)>0$;
 (B) some entire function has a nondegenerate loop saddle with zero-free bulb;
@@ -343,6 +355,19 @@ of $F_f$. $\square$
   at a degree-2 vertex): `thm:B` (computer-assisted) [proved, cited]. Monogon faces ($S(a)=1$): 2.5% of zeros in the
   gef-basins numerics [numerical].
 - Faces with $\ge N$ neighbours, any $N$: `paper/basin-tails` flower [proved, cited].
+- Vertices of degree $\ge N$, any $N\ge3$ [proved, modulo the routine continuity of §4.1]. Let $g=z^N-1$ and
+  $U=\log|z^N-1|-\frac12|z|^2$.
+  - $0$ is critical with $w(0)=0$, so it is a nondegenerate maximum.
+  - On the ray at angle $\pi/N$ (a mirror line), $U(r)=\log(1+r^N)-r^2/2$, and $U'(r)=0\iff h(r):=Nr^{N-2}-1-r^N=0$.
+    Here $h(0)=-1$, $h(1)=N-2>0$, and $h'=Nr^{N-3}(N-2-r^2)>0$ on $(0,1)$. So there is a unique simple root
+    $r_1\in(0,1)$, with $U'<0$ on $(0,r_1)$.
+  - At $r_1e^{i\pi/N}$: $U_{rr}>0$, hence $U_{\varphi\varphi}/r^2=-2-U_{rr}<-2$. This is a nondegenerate saddle whose
+    inward ascending separatrix runs along the ray to $0$.
+  - By $N$-fold symmetry, $\deg(0)\ge N$ for $g$. The $N$ edges persist under $\sup_{|z|\le2}|f-g|\le\varepsilon$
+    (stable manifolds, trapping disc of the maximum), so $\mathbb P(\exists$ a vertex of degree $\ge N)>0$.
+- Monogon faces ($S(a)=1$): $g_B$ has only the two critical points of its bridge, so the loop encloses one zero and no
+  critical point. For $\varepsilon$ small no critical point appears inside, and Rouché keeps one zero there, so the
+  enclosed basin is a monogon [proved: `thm:B` plus routine continuity].
 - Finite patches of the square tiling (all faces 4-gons, all interior degrees 4). Take $g=\sigma$, the Weierstrass sigma
   function of $\sqrt\pi(\mathbb Z+i\mathbb Z)$. It is entire, and $U_\sigma$ is periodic (`lattice_model.py`).
   - [proved] The cell centres are critical and are nondegenerate maxima, because 90° symmetry forces Hess
@@ -353,11 +378,20 @@ of $F_f$. $\square$
     (numerically $-2.18844$).
   - [proved] Their ascending (descending) separatrices run along the invariant symmetry lines to the adjacent centres
     (zeros), so there are no saddle connections.
-  - [numerical] There are no other critical points: Newton from 4900 seeds per cell finds exactly the three above
-    (`lattice_crit.txt`). This is consistent with the torus index count $1+1-2=0$.
+  - [proved, computer-assisted] There are no other critical points: `cert_square.py` (python-flint ball arithmetic,
+    output `cert_square_output.txt`).
+    - $U$ is invariant under p4m: it is periodic, a periodic solution with these singularities is unique up to a
+      constant, and finite-order symmetries fix the constant. So it suffices to treat the triangle
+      $T=\{0\le y\le x\le\sqrt\pi/2\}$.
+    - On boxes around the centre $C$ and the midpoint $E$, $|w-w(C)|\le0.26<1$ and $|w-w(E)|\le0.29<|w(E)|-1=1.19$.
+      Since $G(z+h)-G(z)=\int(wh-\bar h)$, $G$ is injective on each box.
+    - The rest of $T$ is covered by 101 boxes on which a ball enclosure of $G$, or of $zG$ near the zero $0$, excludes
+      $0$ (mean-value form $|G(z)-G(z_b)|\le(\sup|w|+1)|z-z_b|$). The theta tails are bounded explicitly.
+    - Negative control: without the two boxes the cover fails exactly at $C$.
+    - Newton from 4900 seeds per cell (`lattice_crit.txt`) agrees. Torus index count: $1+1-2=0$.
   So the basins are the squares around the zeros, (S1)–(S4) hold for every finite set of zeros, and §4.1 applies to
-  $g=\sigma$: **every finite patch of the square tiling occurs with positive probability** [proved modulo the numerical
-  absence of extra critical points].
+  $g=\sigma$: **every finite patch of the square tiling occurs with positive probability** [proved, computer-assisted,
+  modulo §4.1; unaudited].
 - Finite patches of the honeycomb (hexagonal faces, all interior degrees 3). Take the hexagonal lattice
   $\Lambda=\omega_1(\mathbb Z+\tau\mathbb Z)$, $\tau=e^{i\pi/3}$, covolume $\pi$, $a=\pi/\omega_1$, and
   $U=\log|\theta_1(az|\tau)|-(\mathrm{Im}\,az)^2/(\pi\,\mathrm{Im}\,\tau)$. It is $\Lambda$-periodic with $\Delta U=-2$, equals
@@ -367,9 +401,24 @@ of $F_f$. $\square$
   - [proved] Edge midpoints: $v=\pi/2$, $q^2=-e^{-\pi\sqrt3}$ is real, and
     $w=1-\frac{\pi\sqrt3}{2}\cdot\frac{1-9\epsilon+O(\epsilon^3)}{1-\epsilon+O(\epsilon^3)}$ with $\epsilon=e^{-\pi\sqrt3}$,
     so $w\in[-1.72,-1.61]$: nondegenerate saddles. Separatrices run along the reflection lines.
-  - [numerical] No other critical points: Newton from 4900 seeds finds 2 maxima and 3 saddles per cell, $|w|=1.625964$
-    (`hex_crit.txt`); index count $1+2-3=0$.
+  - [proved, computer-assisted] No other critical points: `cert_hex.py` (output `cert_hex_output.txt`). Same method
+    on the p6m triangle $\mathrm{conv}\{0,\omega_1/2,\omega_1(\frac12+\frac{i}{2\sqrt3})\}$ (area $\pi/12$). Box
+    bounds: $|w-w(C)|\le0.61<1$ and $|w-w(E)|\le0.17<0.626$; the rest is covered by 97 boxes. Negative control fails
+    at $C$. Newton (`hex_crit.txt`) agrees: 2 maxima and 3 saddles per cell, $|w|=1.625964$; index count $1+2-3=0$.
   So **every finite patch of the honeycomb occurs with positive probability** [same tag as the square tiling].
+- Finite patches of the triangular tiling (triangular faces, all interior degrees 6). Place the zeros on the honeycomb
+  vertex set: Bravais lattice $\omega(\mathbb Z+\tau\mathbb Z)$ with $\omega^2\,\mathrm{Im}\,\tau=2\pi$, zeros at
+  $\mp\omega(1+\tau)/6$ modulo the lattice. Then $U=\sum_j\log|\theta_1(a(z-p_j)|\tau)|-y^2$, $a=\pi/\omega$, is periodic
+  (the offsets sum to $0$) with $\Delta U=-2$, and $f=\prod_j\theta_1(a(z-p_j))e^{z^2/2}$ (`cert_tri.py`).
+  - [proved] The hexagon centres $X$ have $w=0$ (6-fold symmetry), so they are maxima.
+  - [proved] The edge midpoints $M$ are critical, with $|w(M)|=3.2519>1$: saddles. Their ascending directions point to
+    the two adjacent hexagon centres and their descending directions along the edge, both along mirror lines.
+  - [proved, computer-assisted] There are no other critical points: `cert_tri.py` on the p6m triangle $\{M,Z,X\}$
+    (output `cert_tri_output.txt`). Box bounds: $|w-w(X)|\le0.10<1$ and $|w-w(M)|\le0.37<2.25$; the rest is
+    covered by 210 boxes. Negative control fails at $X$.
+  So $K$ is the triangular lattice of hexagon centres, the basins are its triangles, and **every finite patch of the
+  triangular tiling occurs with positive probability** [same tag]. With the square tiling and the honeycomb, all three
+  regular tilings are realised.
 Degree-2 vertices: by C1 and §1.3, a degree-2 vertex is either the middle of a double edge of $G$, or lies on a path of
 isthmuses. A loop at a degree-2 vertex is excluded by (T1)–(T2).
 
@@ -403,7 +452,29 @@ vertex of degree 1 and no bridge at a vertex of degree 3 (§1.3 Corollary). The 
 | C3 | soft realisation principle §4.1 | [proved modulo routine continuous dependence] |
 | C4a | zero-free loop $\iff$ interior critical point of a Neumann potential (§3.3, §3.5) | [proved modulo §3.3(iii) routine + Melnikov sign (§3.5, case $S=0,P\ge1$) + §3.5 corner gap] |
 | C4b | no zero-free loop with radially monotone bulb (§3.4) | [proved] |
-| C4c | loop saddles a.s. absent | [conjecture; numerical support §2 and gef-basins numerics] |
+| C4c | loop saddles a.s. absent | [conjecture; numerical support §2, gef-basins numerics, and bridge-vertex degrees $\ge9$ in 441 bridges (§1.3)] |
 | C4d | max–saddle births: double edge if $W^{uu}_\pm$ of the fold end at different zeros, degree-1 vertex otherwise (§3.5') | [proved, generic folds] |
 | C5 | every admissible isthmus-free configuration occurs with positive probability | [conjecture; realised families §4.2] |
-| C5a | every finite patch of the square tiling, and of the honeycomb, occurs with positive probability | [proved modulo numerical absence of extra critical points] |
+| C5b | vertices of degree $\ge N$ (any $N$) and monogon faces occur with positive probability (§4.2) | [proved modulo routine continuity] |
+| C5a | every finite patch of each regular tiling (square, honeycomb, triangular) occurs with positive probability | [proved, computer-assisted (`cert_square.py`, `cert_hex.py`, `cert_tri.py`), modulo the routine points of §4.1; unaudited] |
+
+## 7. Points for audit and blind reconstruction
+- Routine points, each to be written out:
+  - §3.3(iii): analytic continuation of $h$ across $\partial D$ at $a_0$.
+  - The trapping-disc estimate at $a_0$ for the Runge approximants.
+  - The Melnikov sign in §3.5 (case $S=0$, $P\ge1$).
+  - §4.1: continuity of the patch under sup-norm perturbations (implicit function theorem, continuity of stable
+    manifolds, Rouché).
+- The corner gap (C$_{\rm wide}\Rightarrow$C$_{\rm smooth}$) is open. The direction needed for the conjecture
+  (hot-spot lemma $\Rightarrow$ no degree-1 vertices) does not use it.
+- Known pitfalls:
+  - The shortcut in §3.5 (two maxima force an interior saddle) is false; the case analysis replaces it.
+  - The rotation-function argument of §3.6 does not exclude axis maxima.
+  - At $N=384$ the boundary-integral optimiser produces artefacts near thin necks and high curvature. All quoted
+    optimisation values were re-checked at $N=1024$ and $2048$.
+- The lattice certificates (§4.2) need checking:
+  - the theta tail bounds (`tail()`, factor 4 for the geometric tail);
+  - the sinc form near $0$;
+  - the mean-value inequalities;
+  - that the box cover contains $T$.
+  An independent re-implementation (e.g. with mpmath intervals) would be the natural blind check.

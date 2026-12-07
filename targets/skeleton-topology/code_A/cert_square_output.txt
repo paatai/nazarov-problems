@@ -1,0 +1,4 @@
+box C: w0 = 0e-16 + 0e-17j, gap ||w0|-1| >= 1.0000, max|w - w0| <= 0.25901 -> unique, nondegenerate
+box E: w0 = -2.18844 + 0e-79j, gap ||w0|-1| >= 1.1884, max|w - w0| <= 0.28330 -> unique, nondegenerate
+cover of T certified: 97 G-boxes, 4 H-boxes near 0, max depth 5
+CERTIFIED: in T the only critical points of U are E (saddle) and C (maximum).

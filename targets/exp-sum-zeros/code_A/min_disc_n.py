@@ -62,7 +62,11 @@ class Phi:
         return np.abs(r).min() if len(r) else np.inf
 
 
-def objective(v, ph, n):
+def mindist(z):
+    return min(abs(a - b) for a, b in itertools.combinations(z, 2))
+
+
+def objective(v, ph, n, ph_check=None):
     lam = v[:n] + 1j * v[n:2 * n]
     s = v[2 * n:3 * n] + 1j * v[3 * n:]
     lam = lam - lam.mean(); s = s - s.mean()
@@ -70,25 +74,33 @@ def objective(v, ph, n):
     if ml < 1e-6 or ms < 1e-6:
         return 1e6
     lam = lam / ml; s = s / ms
+    if mindist(lam) < 0.05 or mindist(s) < 0.05:
+        return 10.0
     t = ph.t0(lam, s)
+    if ph_check is not None:
+        t2 = ph_check.t0(lam, s)
+        if abs(t - t2) > 1e-6 * max(1.0, t2):
+            return 10.0
     return t
 
 
 if __name__ == "__main__":
     for n in [int(x) for x in sys.argv[1:]] or [2, 3, 4]:
-        ph = Phi(n, 46 if n <= 3 else 40)
+        ph = Phi(n, 36 if n <= 3 else 32)
+        ph1 = Phi(n, 44 if n <= 3 else 38)
         ph2 = Phi(n, 56 if n <= 3 else 48)
         best = (np.inf, None)
-        for start in range(24 if n <= 3 else 12):
+        for start in range(10 if n <= 3 else 6):
             v0 = rng.normal(size=4 * n)
-            res = minimize(objective, v0, args=(ph, n), method="Nelder-Mead",
-                           options={"maxiter": 3000, "xatol": 1e-7, "fatol": 1e-9})
+            res = minimize(objective, v0, args=(ph, n, ph1), method="Nelder-Mead",
+                           options={"maxiter": 1500, "xatol": 1e-6, "fatol": 1e-8})
             if res.fun < best[0]:
                 best = (res.fun, res.x)
         v = best[1]
         chk = objective(v, ph2, n)
         lam = v[:n] + 1j * v[n:2 * n]; lam = lam - lam.mean(); lam = lam / mec(lam)
         s = v[2 * n:3 * n] + 1j * v[3 * n:]; s = s - s.mean(); s = s / mec(s)
-        print("n=%d rho_n <= %.5f (check with more terms %.5f)" % (n, best[0], chk))
+        print("n=%d rho_n <= %.5f (check with more terms %.5f; min distances %.3f %.3f)"
+              % (n, best[0], chk, mindist(lam), mindist(s)))
         print("   spectrum", np.round(lam, 4))
         print("   shape   ", np.round(s, 4), flush=True)

@@ -12,6 +12,34 @@ def bounds(s, kappa=12.0):
     B2 = 1 + quad(lambda t: np.exp(t) * tail(t), 0, m1 + 60 * s * np.sqrt(kappa), points=[m1], limit=400)[0]
     return B1, B2
 
+def bounds2(s, kappa=12.0):
+    """Sharper version used in A6/A7 (save 13): tail <= min{1, E|Y|^2/t^2, Gaussian}, E|Y|^2 <= (4/3) s^2, and the
+    second-order expansion |E e^{iY}| >= 1 - E|Y|^2/2 - E psi_3(|Y|), psi_3(x) = e^x - 1 - x - x^2/2.
+    Returns (lower bound for |E e^{iY}|, upper bound for E e^{|Y|})."""
+    m1 = 2 / np.sqrt(3) * s
+    v2 = 4 / 3 * s * s
+    def tail(t):
+        g = 1.0 if t <= m1 else np.exp(-(t - m1) ** 2 / (4 * kappa * s * s))
+        if t > 0:
+            g = min(g, v2 / t ** 2)
+        return min(1.0, g)
+    up = m1 + 60 * s * np.sqrt(kappa)
+    pts = [m1, np.sqrt(v2)]
+    B3 = quad(lambda t: (np.exp(t) - 1 - t) * tail(t), 0, up, points=pts, limit=500)[0]
+    B2 = 1 + quad(lambda t: np.exp(t) * tail(t), 0, up, points=pts, limit=500)[0]
+    return 1 - v2 / 2 - B3, B2
+
+for kappa in (12.0,):
+    lo, hi = 1e-3, 1.0
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if bounds2(mid, kappa)[0] > 0 else (lo, mid)
+    print("sharper: kappa=%g eps_* = %.4f; lower bound at s=0.26: %.4f, at s=0.265: %.4f"
+          % (kappa, lo, bounds2(0.26)[0], bounds2(0.265)[0]))
+    for s in (0.05, 0.1):
+        lb, B2 = bounds2(s, kappa)
+        print("   s=%.2f  |E e^{iY}| >= %.4f  E e^{|Y|} <= %.4f  C1 = %.4f" % (s, lb, B2, np.log(B2 / lb)))
+
 for kappa in (12.0, 24.0):
     lo, hi = 1e-4, 1.0
     for _ in range(60):

@@ -107,9 +107,10 @@ N ≤ (n−1) + Δr/δ.
 - L2, L3 → A4 (explicit (1+ε) form; with ε = 1: N ≤ 2(n−1) + 10.3 r).
 - L4 → A5 (HCIZ criterion), A6′ and A6s (an (n−1)-fold zero at a: no other zero in D(a, 1/e), in D(a, 0.29√n) for n ≥ 64, in
   D(a, n/40) for n ≥ 120), A6u (ℓ¹ criterion, no citation), A6/A7 (RMS versions, using the concentration inequality
-  of Meckes–Meckes 2013, Cor. 17, checked in arXiv:1210.2681; A6 gives ≤ n−1 zeros in every disc of radius 0.135, i.e.
-  l = 1 of (P) with δ = 0.135 instead of Hayman's 0.025), A9 (the smallest missing lemma). This sharpens §5, last item:
+  of Meckes–Meckes 2013, Cor. 17, checked in arXiv:1210.2681; A6 gives ≤ n−1 zeros in every disc of radius 0.26, i.e.
+  l = 1 of (P) with δ = 0.26 instead of Hayman's 0.025), A9 (the smallest missing lemma). This sharpens §5, last item:
   concentrating zeros is not only bounded by multiplicity n−1 but repels all other zeros to distance ≍ n.
-- L5 → A8 (partial: LP certificates and first-zero computations only; r_l for l ≥ 2 was not computed).
+- L5 → A8 (partial: LP certificates, first-zero computations, forced-zero counts for prescribed zero sets, and the l = 1
+  radius ρ_n for n ≤ 4: π/2, ≤ 1.850, ≤ 2.226; r_l for l ≥ 2 was not computed).
 - Hayman's Theorem 7 (quoted in §3) was checked by constructor A against the text of the paper (kept outside the repository):
   "at most n−1 zeros in |z − z_0| < Δ^{−1} max{0.025, 0.15 n^{−1/2}}" is as stated there.

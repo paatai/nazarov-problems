@@ -2,7 +2,7 @@
 
 Mechanism: Jensen / argument principle / Turán-type lemmas / extremal examples, plus (new) a random-matrix
 representation of the zero condition (HCIZ integral). Statement attacked: (P′) of NOTE.md §2,
-N_p(D(z_0,r)) ≤ (n−1) + r/δ for p ∈ 𝓔_n (|λ_k| ≤ 1). Status: IN PROGRESS (save 9). No claim here has been
+N_p(D(z_0,r)) ≤ (n−1) + r/δ for p ∈ 𝓔_n (|λ_k| ≤ 1). Status: IN PROGRESS (save 12). No claim here has been
 audited or blindly reconstructed yet; "[proved]" means "proof written in full below, awaiting audit".
 
 Notation: Λ = {λ_1,…,λ_n} distinct, c_k ≠ 0 (WLOG), Λ also denotes diag(λ_1,…,λ_n), λ̄ = (1/n)Σλ_k.
@@ -19,12 +19,12 @@ For a multiset x = (x_1,…,x_n): x̄ = mean, s(x) = ((1/n)Σ|x_j − x̄|²)^{1
 | A3 | N ≤ (n−1) + (2r/π) ℓ(Λ), ℓ(Λ) = length of a shortest polygonal path through Λ ≤ 6√n + 8; so (P′) holds with δ = π/(2L) for all spectra lying on a curve of length L (δ = 1/4 for Λ ⊂ unit circle) | [proved modulo the cited Khovanskii–Yakovenko Rolle lemma for the Voorhoeve index; known result] |
 | A4 | N ≤ [(n−1) log(2e(K+1)) + (K+1) r]/log((K²+1)/(2K)) for every K > 1; hence (1+ε)(n−1) + C(ε) r; hence (P) holds for all l ≥ εn with δ = δ(ε) | [proved] (re-optimisation of P005 Lemma 4.2's proof) |
 | A5 | HCIZ criterion: a multiset x_1..x_n lies in the zero multiset of some p ∈ 𝓔_n(Λ), p ≢ 0, iff Φ_Λ(x) := E exp(i Σ_j x_j d_j) = 0 | [proved] (HCIZ formula + analytic continuation; formula checked by Monte Carlo) |
-| A6 | RMS-Hayman: if s(x) ≤ ε_* = 0.135 then Φ_Λ(x) ≠ 0, i.e. no p ≢ 0 vanishes on x; so every disc of radius 0.135 contains ≤ n−1 zeros (Hayman's Theorem 7 has 0.025; later literature not checked) | [proved, using the cited concentration inequality (C_12) on U(n), checked in the source] |
+| A6 | RMS-Hayman: if s(x) ≤ ε_* = 0.26 then |Φ_Λ(x)| ≥ 0.12, i.e. no p ≢ 0 vanishes on x; so every disc of radius 0.26 contains ≤ n−1 zeros (Hayman's Theorem 7 has 0.025; later literature not checked systematically) | [proved, using the cited concentration inequality (C_12) on U(n), checked in the source] |
 | A6′ | (n−1)-fold zero at a: N_p(D(a,R)) ≤ (n−1) + eR for every R > 0 (so no other zero in D(a, 1/e)); for n ≥ 64 no other zero in D(a, 0.29√n) | [proved] (elementary: Hermite–Genocchi, Jensen, Gamma representation of the Dirichlet law) |
 | A6s | (n−1)-fold zero at a, n ≥ 120: no other zero in D(a, n/40) (conjectured sharp radius j_{(n−1)/2,1} ≈ n/2, attained by the two-point spectrum; adversarial numerics for n ≤ 5 agree) | [proved] (saddle point on the Bromwich line with explicit error bounds; constants in code_A/saddle_constants.py) |
 | A6u | ℓ¹-Hayman (n ≥ 64): if Σ_j|x_j − x̄| ≤ 0.29√n then no p ≢ 0 vanishes on x (for discs this is only the analogue of Hayman's 0.15 n^{−1/2} branch; new for spread sets); if n−1 zeros a_j satisfy Σ|a_j − ā| ≤ 0.2√n then N_p(D(ā,R)) ≤ (n−1) + eR + 0.74 for all R | [proved] (unconditional; Dirichlet rows of a unistochastic matrix + convexity) |
-| A7 | Repulsion near a tight cluster: if n−1 of the zeros have RMS spread s_a ≤ 0.05 about their centroid ā, then N_p(D(ā,R)) ≤ (n−1) + eR + 0.48 for all R, and no other zero in D(ā, √n·(ε_*² − s_a²)^{1/2}); (P′) with δ = 0.11 for all discs D(z_0,r) with |z_0 − ā| ≤ r | [proved, using (C_12)] |
-| A8 | Numerics: (i) convex winding certificates (no counterexample found, weak test); (ii) after an (n−1)-fold zero the next zero is at distance ≈ 0.6n–1.4n (all tested spectra), exactly j_{(n−1)/2,1} ≈ n/2 for the two-point spectrum {±1}; (iii) HCIZ formula checked; (iv) a direct optimisation search for large excess failed as a tool (no conclusion); (v) random or structured prescribed zero sets (n ≤ 36, r ≤ 8) produce no extra zeros in the disc | [numerical] |
+| A7 | Repulsion near a tight cluster: if n−1 of the zeros have RMS spread s_a ≤ 0.1 about their centroid ā, then N_p(D(ā,R)) ≤ (n−1) + eR + 0.28 for all R, and no other zero in D(ā, √n·(0.26² − s_a²)^{1/2}); (P′) with δ = 0.15 for all discs D(z_0,r) with |z_0 − ā| ≤ r | [proved, using (C_12)] |
+| A8 | Numerics: (i) convex winding certificates (no counterexample found, weak test); (ii) after an (n−1)-fold zero the next zero is at distance ≈ 0.6n–1.4n (all tested spectra), exactly j_{(n−1)/2,1} ≈ n/2 for the two-point spectrum {±1}; (iii) HCIZ formula checked; (iv) a direct optimisation search for large excess failed as a tool (no conclusion); (v) random or structured prescribed zero sets (n ≤ 36, r ≤ 8) produce no extra zeros in the disc; (vi) smallest disc with n zeros: π/2 (n = 2), ≤ 1.850 (n = 3), ≤ π/√2 = 2.221 (n = 4), ≤ 2.568 (n = 5), nothing below π/2 found (Conjecture H: radius π/2 always allows ≤ n−1 zeros); n-gon examples P_n = Σ e^{iω^k z} (P_4 = 2cos z + 2cosh z, 4 zeros on |z| = π/√2) | [numerical] |
 | A9 | Smallest missing lemma: uniform excess at unit scale, sup_{n,p} [N_p(D(0,1)) − (n−1)] < ∞ (necessary for (P)); HCIZ form: a lower bound for |Φ_Λ| at a pivot set when the zeros are spread | open |
 
 ---
@@ -215,32 +215,35 @@ random matrices", Electron. Commun. Probab. 18 (2013), arXiv:1210.2681, Appendix
 from their Theorem 15 (log-Sobolev constant 6/N on U(N) with the HS metric) by the Herbst argument. The numbers for
 the conservative κ = 24 are kept only as a robustness margin.
 
-Statement. Let n ≥ 2 and let x be a multiset of n points with RMS spread s(x) ≤ ε_* := 0.135. Then Φ_Λ(x) ≠ 0 for
-every admissible Λ; i.e. no p ∈ 𝓔_n∖{0} vanishes on x. (With κ = 24 in place of 12 the same holds with 0.099.)
-Corollaries. (a) Every disc of radius ε_* contains ≤ n−1 zeros (n points in a disc of radius ρ have s ≤ ρ); this is
-Hayman's Theorem 7 with 0.025 replaced by ε_*. (b) If p has n−1 zeros (with multiplicity) whose RMS spread about their
+Statement. Let n ≥ 2 and let x be a multiset of n points with RMS spread s(x) ≤ ε_* := 0.26. Then
+|e^{−inx̄λ̄} Φ_Λ(x)| ≥ 0.12 for every admissible Λ; in particular no p ∈ 𝓔_n∖{0} vanishes on x.
+Corollaries. (a) Every disc of radius 0.26 contains ≤ n−1 zeros (n points in a disc of radius ρ have s ≤ ρ); this is
+Hayman's Theorem 7 with 0.025 replaced by 0.26. (b) If p has n−1 zeros (with multiplicity) whose RMS spread about their
 centroid ā is s_a < ε_*, then p has no further zero in D(ā, √n·(ε_*² − s_a²)^{1/2}) (for x = (a, ā+u):
 s(x)² = ((n−1)/n)(s_a² + |u|²/n)).
-Proof. By A5(a) Φ_Λ(x) = e^{inx̄λ̄} E e^{iY}, Y = tr(WUΛU*), W = diag(x − x̄). |Y| is L-Lipschitz with
-L ≤ 2‖W‖_HS‖Λ‖_op ≤ 2√n s (A5(c)), and E|Y| ≤ (E|Y|²)^{1/2} ≤ (2/√3)s =: m_1 (A5(b), n ≥ 2). By (C_12) applied
-to F = |Y| (κ = 12), P(|Y| > m_1 + t) ≤ exp(−t²/(4κs²)). Then |E e^{iY}| ≥ 1 − Eψ(|Y|) and
-Eψ(|Y|) = ∫_0^∞ (e^t − 1) P(|Y| > t) dt ≤ ∫_0^∞ (e^t − 1) min{1, e^{−(t−m_1)_+²/(4κs²)}} dt =: B_1(s);
-B_1 is increasing in s and B_1(s) < 1 for s < 0.1359 (code_A/constants.py; 0.0996 for κ = 24). ∎
+Proof. By A5(a) Φ_Λ(x) = e^{inx̄λ̄} E e^{iY}, Y = tr(WUΛU*), W = diag(x − x̄), with EY = 0 and
+E|Y|² ≤ v := (4/3)s² (A5(b), n ≥ 2). |Y| is L-Lipschitz with L ≤ 2‖W‖_HS‖Λ‖_op ≤ 2√n s (A5(c)) and
+E|Y| ≤ √v =: m_1, so (C_12) applied to F = |Y| gives P(|Y| > m_1 + t) ≤ exp(−t²/(4κs²)), κ = 12; Chebyshev gives
+P(|Y| > t) ≤ v/t². Put T(t) := min{1, v/t², e^{−(t−m_1)_+²/(4κs²)}} ≥ P(|Y| > t). Since
+|e^{iX} − 1 − iX + X²/2| ≤ ψ_3(|X|) := e^{|X|} − 1 − |X| − |X|²/2 and |E Y²| ≤ E|Y|²,
+|E e^{iY}| ≥ 1 − v/2 − Eψ_3(|Y|) ≥ 1 − v/2 − ∫_0^∞ (e^t − 1 − t) T(t) dt =: β(s).
+β is decreasing in s; β(0.26) = 0.127 (code_A/constants.py, bounds2; β > 0 up to s = 0.267). ∎
+(The first version, with |E e^{iY}| ≥ 1 − Eψ(|Y|) and no Chebyshev term, gave 0.135; κ = 24 would give 0.099 there.)
 
 ## A7. Repulsion near a tight cluster [proved, using (C_12)]
 
-Statement. Let p ≢ 0 vanish on a multiset a = (a_1,…,a_{n−1}) with centroid ā and RMS spread s_a ≤ 0.05. Then for every
-R > 0: N_p(D(ā,R)) ≤ (n−1) + eR + C_1, with C_1 = 0.48 (C_1 = 0.73 if κ = 24).
+Statement. Let p ≢ 0 vanish on a multiset a = (a_1,…,a_{n−1}) with centroid ā and RMS spread s_a ≤ 0.1. Then for every
+R > 0: N_p(D(ā,R)) ≤ (n−1) + eR + C_1, with C_1 = 0.28 (C_1 = 0.13 if s_a ≤ 0.05).
 Proof. Put G(w) = Φ_Λ(a_1,…,a_{n−1}, w). By A5 (with the confluent extension) the function
 w ↦ det[rows of a; (e^{iλ_k w})_k]/Δ(a) equals a non-zero constant times ∏_j (w − a_j)·G(w). If G ≢ 0 the matrix of
 rows of a has rank n−1, so p is a multiple of this determinant and N_p(D) ≤ #{j : a_j ∈ D} + N_G(D) ≤ (n−1) + N_G(D).
 Now G(ā + u) = e^{iā trΛ} E exp(iY_a + iu d_n) with Y_a = tr(W_a UΛU*), W_a = diag(a_1 − ā, …, a_{n−1} − ā, 0)
-(trace 0, ‖W_a‖_HS² = (n−1)s_a², so the n-point RMS spread is ≤ s_a). Hence |G(ā+u)| ≤ e^{|u|} E e^{|Y_a|} ≤ e^{|u|} B_2(s_a)
-with B_2(s) = 1 + ∫_0^∞ e^t min{1, e^{−(t−m_1)_+²/(4κs²)}} dt, and |G(ā)| = |E e^{iY_a}| ≥ 1 − B_1(s_a) > 0 (so G ≢ 0).
-Jensen in D(ā, eR): N_G(D(ā,R)) ≤ eR + log(B_2/(1 − B_1)). Numerically at s = 0.05: B_1 = 0.095, B_2 = 1.459 (κ = 12);
-B_1 = 0.188, B_2 = 1.680 (κ = 24). ∎
-So N_p(D(z_0,r)) ≤ (n−1) + 2e r + 0.48 for all discs with |z_0 − ā| ≤ r whenever n−1 of the zeros form a cluster of
-RMS spread ≤ 0.05; with A6(a) for r ≤ 0.135 this is (P′) for these discs with δ = 1/(2e + 0.48/0.135) ≈ 0.11.
+(trace 0, ‖W_a‖_HS² = (n−1)s_a², so E|Y_a|² ≤ s_a² and L ≤ 2√n s_a: all bounds of A6 apply with s = s_a). Hence
+|G(ā+u)| ≤ e^{|u|} E e^{|Y_a|} ≤ e^{|u|} B_2(s_a) with B_2(s) = 1 + ∫_0^∞ e^t T(t) dt, and |G(ā)| = |E e^{iY_a}| ≥ β(s_a) > 0
+(so G ≢ 0). Jensen in D(ā, eR): N_G(D(ā,R)) ≤ eR + log(B_2/β). Numerically (code_A/constants.py, bounds2):
+s = 0.1: β = 0.9755, B_2 = 1.2855, log(B_2/β) = 0.276; s = 0.05: β = 0.9965, B_2 = 1.1247, log = 0.121. ∎
+So N_p(D(z_0,r)) ≤ (n−1) + 2e r + 0.28 for all discs with |z_0 − ā| ≤ r whenever n−1 of the zeros form a cluster of
+RMS spread ≤ 0.1; with A6(a) for r ≤ 0.26 this is (P′) for these discs with δ = 1/(2e + 0.28/0.26) ≈ 0.15.
 Without (C_12) the same holds under the ℓ¹ hypothesis of A6u(b).
 
 ## A8. Numerics [numerical]
@@ -263,21 +266,39 @@ and n ∈ {25, 36}, grid / random spectra, uniform pivots, r ∈ {2, 4, 8}, 4 sa
 the count was 0 in every run. Sanity checks are detected correctly: sin z gives 2 extra zeros at r = 4 and 0 at r = 3;
 the real spectrum with real equispaced pivots gives 2 extra zeros at n = 5, r = 8. So typical configurations carry no
 extra zeros at all at these scales; this says nothing about the worst case, which needs special structure.
+(vi) code_A/min_disc_n.py (l = 1 of (P)): ρ_n := inf radius of a disc containing n zeros of some p ∈ 𝓔_n. For a
+spectrum Λ (minimal enclosing radius 1) and a shape s ∈ ℂ^n, the smallest zero t_0 of t ↦ Φ_Λ(ts) (Taylor series by
+Cauchy–Binet, two truncation orders must agree) gives n zeros t_0 s of one p; Nelder–Mead over (Λ, s), 10 (n = 3) and
+6 (n = 4) random starts, near-coincident points excluded. Best found: ρ_2 = π/2 = 1.5708 (exact, A1); ρ_3 ≤ 1.8498,
+attained by Λ = cube roots of unity and the zeros at the vertices of an equilateral triangle of circumradius 1.849813
+(root re-verified with a 30-digit determinant); ρ_4 ≤ 2.2257 (spread configuration, local search).
+The optimiser's n = 3 configuration is the first member of the family P_n(z) = Σ_{k<n} e^{iω^k z} = n Σ_j (iz)^{nj}/(nj)!
+(ω = e^{2πi/n}), whose zeros near 0 form a regular n-gon of circumradius R_n = |u_0|^{1/n}, u_0 = first negative zero of
+Σ_j u^j/(nj)!: R_2 = π/2, R_3 = 1.849813, R_4 = π/√2 = 2.221441 (P_4 = 2cos z + 2cosh z, zeros (π/2)(±1 ± i)),
+R_5 = 2.607251, R_6 = 2.994336, R_8 = 3.764387 (u_0 ≈ −n!, so R_n ≈ n/e). So ρ_4 ≤ π/√2 < 2.2257. The cluster
+configuration of A6″ gives j_{(n−1)/2,1}/2 = 1.9159, 2.2467, 2.5678, 2.8817 for n = 3, 4, 5, 6; it beats P_n for n ≥ 5.
+Hence ρ_n ≤ min(R_n, j_{(n−1)/2,1}/2) ≈ n/4 for large n. No configuration below π/2 was found.
+Conjecture H [numerical, weak evidence]: every open disc of radius π/2 contains at most n − 1 zeros of any p ∈ 𝓔_n
+(ρ_n ≥ π/2, sharp for n = 2); i.e. Hayman's constant 0.025 (0.26 by A6) could be raised to π/2. The best values found
+increase with n (1.571, 1.850, 2.221, 2.568); growth ρ_n ≍ n would be consistent with A6s and with (v), but nothing is
+proved, and the search covered n ≤ 4 only.
 
 ## A9. The smallest missing lemma [open]
 
-By Hayman (r < 0.025) and A4 (r ≥ εn, any fixed ε), (P′) is equivalent, up to the value of δ, to:
+By A6 (r ≤ 0.26; Hayman: r < 0.025) and A4 (r ≥ εn, any fixed ε), (P′) is equivalent, up to the value of δ, to:
 (L) there is C with N_p(D(z_0,r)) ≤ (n−1) + C r for all n, all p ∈ 𝓔_n and all 1 ≤ r ≤ εn.
 Its unit-scale case (L_1): sup_{n,p} [N_p(D(0,1)) − (n−1)] < ∞ is already open (known: (n−1) + O(√n) by A3, and
 (1+ε)(n−1) + C(ε) by A4). Both known routes have a structural loss: Jensen-type arguments lose a factor
 log(2eK)/log(K/2) > 1 on the (n−1) term (the centre value is compared with a maximum), and Voorhoeve-type arguments
 lose the path length ℓ(Λ) ≍ √n.
 HCIZ form of the gap: by A5, N zeros z_1..z_N of one p force Φ_Λ(z_S) = 0 for every n-subset S. This is impossible for
-subsets with ℓ¹ deviation ≤ 0.29√n (A6u, no citation), for subsets of RMS spread ≤ 0.135 (A6, via (C_12)), and for
+subsets with ℓ¹ deviation ≤ 0.29√n (A6u, no citation), for subsets of RMS spread ≤ 0.26 (A6, via (C_12)), and for
 S = (a,…,a,w) with |w − a| < n/40 (A6s); A6u/A7 give (P′) near a tight cluster. Missing: a lower bound of the form
 |Φ_Λ(x_S)| ≥ e^{−C(1 + r²)} for SOME n-subset S of any N ≥ (n−1) + Cr points of D(0,r) (spread configurations), which
 would give (L) with an extra r² (i.e. (n−1) + C(r + r²), uniformly in n) via the Jensen step of A7 (the upper bound
 E e^{|Y_a|} ≤ e^{C(r + r²)} for a pivot set of RMS spread ≤ r follows from (C_12)).
+The numerics A8(v)–(vi) point the same way as (L) and suggest the stronger Conjecture H for l = 1; they test typical and
+small-n configurations only.
 
 ## Audit checklist (external inputs, by claim)
 
