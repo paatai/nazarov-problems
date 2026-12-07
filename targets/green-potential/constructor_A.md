@@ -1,6 +1,6 @@
 # Constructor A — N006 / P011-Q3 (necessity of the NTV Green-potential conditions)
 
-Version 3. Notation and normalisations as in `NOTE.md` §2. Tags: [proved] (= written proof, audit pending), [conditional on X],
+Author: Curated by Paata Ivanisvili. Version 3. Notation and normalisations as in `NOTE.md` §2. Tags: [proved] (= written proof, audit pending), [conditional on X],
 [numerical], [failed]. A [proved] claim may cite a published, refereed theorem; the cited hypotheses are then checked in the text.
 
 **Precise statement attacked.** For integrable $w,v\ge0$ on $\mathbb T$ (also: finite positive measures), does boundedness of
@@ -519,9 +519,20 @@ $H$ is also trivially bounded, $\|H\|\le\sqrt{\|w\|_\infty\|v\|_\infty}$, since 
   lemma:** for the glued pair $(W,V)$ of Thm. 6, find a bounded $U>0$ a.e. such that (a) $\mathcal H:L^2(W^{-1})\to L^2(U)$ and $\mathcal H:L^2(U^{-1})\to L^2(V)$
   are bounded, and (b) $P[U]$ and $|\nabla P[U]|$ are small against the main terms on the cones $T_N(S_z)$ of Step D, as (U1)–(U2) are in
   §5.1. Unlike in Thm. 3+, (a) is a genuine two-weight problem, because $U$ must be positive on $\mathrm{supp}\,V$, a set of positive measure.
+  *Possible route (not checked, no claim):* domination by one-weight pairs. If $u_0,u_1\in A_2$ with $V\le Cu_0$ and $W\le Cu_1^{-1}$ on
+  $\mathrm{supp}\,W$, then $U=\min(u_1,u_0^{-1},\kappa)$ satisfies (a), and a small enough $\kappa>0$ (depending on the copy) should give (b). Candidates:
+  $u_0=\mathrm{dist}(x,F)^{-\gamma}$ and $u_1=\mathrm{dist}(x,F')^{\gamma'}$, where $F'$ is the set of (rescaled) atom positions and $F$ is the set of centres of
+  the intervals of $T_N(K_N)$, over all $N$. Both sets have Assouad dimension $\log_32$ (heuristic), so the $A_2$ range of distance weights
+  ($|\beta|<1-\dim_A$, a published characterisation to be checked) allows $\gamma,\gamma'<1-\log_32\approx0.369$. The constraint $V\le Cu_0$
+  needs $\gamma>\log\frac32/\log24\approx0.128$. The constraint $W\le Cu_1^{-1}$ with $\epsilon_N=\epsilon3^{-N}$ needs $\gamma'\ge\log3/\log24\approx0.346$.
+  The two are compatible, but only just. Gluing with smaller copies, $T_N(x)=2^{-N}+\lambda_Nx$ with $\lambda_N=81^{-N}$, relaxes both constraints
+  to $\gamma,\gamma'\ge\frac15$: the constraints read $(3^N/\lambda_N)^{\gamma}\gtrsim(3/2)^N$ and $(3^N/\lambda_N)^{\gamma'}\gtrsim3^N$. Step D would then have to be redone with $\lambda_N$
+  in place of $8^{-N}$. This is a plan for a later round, not a claim.
 * Not addressed: doubling or $A_\infty$ weights, for any of (8.2)–(8.6). Thm. 3+ has $w,v>0$ a.e. but very irregular weights, and Prop. 2 shows
   that the one-weight $A_2$ case satisfies everything. A natural next question is whether (8.2)–(8.6) become necessary when both weights are
   doubling.
 * Numerical cross-checks of §6.6 [numerical]: N2 shows convergent norms for the truncated pair at the zeros (up to 4095 atoms). It also shows
   the predicted failure of the bulk dual-testing bound at the centres, where the square of the testing quantity grows by $\approx0.35$ per generation.
+  N3 computes the testing and $A_2$ ratios directly, taking the sup over truncations. At the zeros they stay bounded (n3b: geometric
+  convergence to $\approx17.4$ along a scaling family). At the centres the dual ratio on $[0,1]$ grows linearly in the depth.
 

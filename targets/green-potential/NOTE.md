@@ -1,6 +1,6 @@
 # N006 / P011-Q3 — Are the Green-potential sufficient conditions of NTV (Thm 8.2, 8.3) necessary for the two-weight Hilbert transform?
 
-Status of this note: written by the note-writer (first pass). §3–§6 were updated with constructor A's results (constructor_A.md,
+Author: Curated by Paata Ivanisvili. Status of this note: written by the note-writer (first pass). §3–§6 were updated with constructor A's results (constructor_A.md,
 version 3). The claims ledger is at the end; every claim carries a tag. All [proved] entries are awaiting hostile audit and blind
 reconstruction.
 

@@ -129,7 +129,7 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — answer NO: only (8.1) is necessary; (8.2), (8.3) and the conditions of Theorem 8.3 fail for a pair with H bounded (also with weights positive a.e.), and (8.4) fails for an absolutely continuous version of the Lacey–Sawyer–Uriarte-Tuero Cantor pair (weights supported in an arc); necessity of (8.4) for a.e.-positive or doubling weights open'
   openness_file: catalog/openness/A1_bellman.md
   target: green-potential
 - id: N007

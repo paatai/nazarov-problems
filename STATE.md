@@ -61,7 +61,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   answer NO (19:19 PT): weird functions are dense in L^p (Möbius concentration V_r of a weird W decouples from any fixed Φ), so the respectable set has
   empty interior and diag(z̄, 0) is not interior; BNP's relative claim holds with radius 1/2; L^∞-topology version open. Hostile: no fatal error,
   new AFAWCT (20:05 PT); blind level 1 (bc-bc0e7fbc…) running.
-- green-potential (P011-Q3 / N006, necessity of the Green-potential conditions for the two-weight Hilbert transform): bc-1a8fedcc…
+- green-potential (P011-Q3 / N006, necessity of the Green-potential conditions for the two-weight Hilbert transform): constructor A claims answer NO
+  (20:22 PT): only (8.1) is necessary; (8.2), (8.3), M ≤ Cw, N ≤ Cv fail for smeared atoms (also with w, v > 0 a.e.); (8.4) fails for an a.c. version
+  of the Lacey–Sawyer–Uriarte-Tuero Cantor pair (arc-supported weights; via the 2014 characterisation); open: (8.4) for a.e.-positive or doubling
+  weights. Hostile (bc-ce294dbc…) and blind level 1 (bc-49ce9a35…) running.
 - polygon-lebesgue (P006-Q1 / N135, can L_λ/log²λ converge for a polygon with an irrational slope?): constructor A claims a FULL answer YES (19:59 PT):
   for μ(α) = 2 (golden ratio included) lim I_λ(α)/log²λ = 2/π³ and L_λ(W_α)/log²λ → 8/π³; the limit exists iff μ(α) = 2; hence ω = Ω = 2/π³ (N136);
   polygons with exponent-2 slopes. Hostile (bc-e9c887b2…), blind A (bc-e4d768e9…: triangle, N136) and blind B (bc-637c77c1…: polygons) running.
