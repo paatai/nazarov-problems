@@ -558,7 +558,7 @@ Items 2 and 3 together are K-closedness, a quantitative two-level statement. It 
 $K(\tau,u)\le C\tau$ for all $\tau$ implies $u\in H_m$, by reflexivity. Through Proposition 2.5 it is exactly what (DN) of
 $E/X$ needs.
 
-## 15. Numerical sanity check (evidence only)
+## 15. Numerical sanity check [numerical] (evidence only)
 
 This section is not part of any proof. A minimum over a finite-dimensional subspace is only an *upper* bound for the infimum
 over $H_{k_0}$, so the computation could have refuted Theorem 5.2 (by tending to $0$), but it cannot confirm it.

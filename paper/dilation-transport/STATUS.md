@@ -150,4 +150,8 @@ The gap is positive in all seven cases. All numbers in Remark 7.1 come from this
 are not used in any proof.
 
 ## Status
-**Awaiting two independent paper audits.**
+**Paper audits 1 and 2 running.**
+
+## Audits
+- 2026-12-07 03:08 PT: paper audit 1 (bc-d82308bc…) and paper audit 2 (bc-6c71997b…) launched (time box ~2.5 h, incremental saving). Blind checks of the
+  statements beyond the verified list, derived before reading the paper's proofs: audit 1 items 1–7; audit 2 items 8–11.
