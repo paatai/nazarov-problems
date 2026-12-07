@@ -164,7 +164,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - intersection-twisted (P068-Q1 / N107, fixed and periodic points of the intersection body operator): constructor A (11:38 PT; unaudited):
   monotone Busemann ratio |IK|^n ≤ |K|^{n−1}|I²K| ⇒ every star body with I^m K = TK is a centred ellipsoid (modulo MSY) — full answer to
   Lutwak's question if verified; global attraction for convex bodies; dichotomy for star bodies; open: no escape (Lemma M).
-  Hostile (bc-0dee2f76…), blind (bc-fcd39886…): running.
+  Blind (12:03 PT): T1–T3, T5, T6 VALID, T4 VALID WITH FIXES (volume pinned by λ). Hostile (bc-0dee2f76…): running.
 - leja-complex (P129-Q1 / N162, polynomial growth of Lebesgue constants of Leja points in ℂ): **N162 PARTIAL** (hostile + blind; 11:54 PT):
   Möbius transfer of the AN Key Lemma; polynomial Λ_n for τ-Leja on every regular compact subset of a circle (τ-Leja on 𝕋, arcs, Cantor
   subsets; O(n^{13/4}) for arcs < π) and for the disc with any interior x_0; AN-form Key Lemma fails in ℂ (Sudler identity; unbounded modulo

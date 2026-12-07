@@ -1,6 +1,6 @@
-STATUS (2026-12-07 19:38 UTC, v0.3): sections 0–6 written (G→∞ on T^2; small-data rigidity; explicit threshold 32/3 on T^2 and R^2;
-R^2 conditional; explicit conditional rate via L^2 vanishing viscosity, Type-I bridge, Lemma Q); sections 7–8 (numerics table, claim list) in progress.
-Nothing audited.
+STATUS (2026-12-07 20:05 UTC, v0.4): sections 0–8 written (G→∞ on T^2; small-data rigidity; explicit threshold 32/3 on T^2 and R^2;
+R^2 conditional; explicit conditional rate via L^2 vanishing viscosity, Type-I bridge, Lemma Q; numerics; claim list). Four numerics entries of §7 pending
+(runs in progress). Nothing audited.
 
 # Constructor A — target sqg-gradient-growth (P039-Q2, problem N165)
 
@@ -293,7 +293,8 @@ $$G_{\mathbb T}(M)\ge K\qquad\text{for all }M\ge M_K:=\frac{27\kappa_0}{4}\,\fra
 solution $\theta^{(c)}=c\,\Theta^{1/c}(\cdot,c\,\cdot)$ has datum $c\Theta_{0,K}$ ($\|\cdot\|_\infty\le c$) and ratio $\ge K$ at $t=S_K/c$. Since $G$ is non-decreasing, $G(M)\ge K$ for $M\ge M_K$. $\square$
 
 *What this says about rates.* The loss is $e^{L_K}$, where $L_K$ is the *Lipschitz history* of the inviscid example; $H_K$, $P_K$, $S_K$ enter polynomially.
-- If $L_K=O(\log K)$ and $H_K=K^{O(1)}$, then $M_K=K^{O(1)}$ and $G_{\mathbb T}(M)\gtrsim M^{a}$. This happens for "Riccati-fast" inviscid growth, see Corollary 6.3.
+- If $L_K=O(\log K)$ and $H_K,S_K,P_K,a_K^{-1}$ are $K^{O(1)}$, then $M_K=K^{O(1)}$ and $G_{\mathbb T}(M)\gtrsim M^{a}$. This happens for "Riccati-fast" inviscid growth,
+  see Corollary 6.3.
 - If the inviscid gradient grows like $\exp(e^{cs})$ (what the Constantin–Majda–Tabak saddle numerics suggest; not re-checked), then $L_K\approx K/\log K$ and the
   route gives only $G\gtrsim\log M\cdot\log\log M$.
 - For comparison, Lemma 2.2 (Sobolev route) loses $e^{CA_KS_K}$ with $A_K\ge cK$ (Sobolev embedding), i.e. at best polylogarithmic rates.
@@ -358,6 +359,44 @@ A quantitative version of the twisting argument would need, besides the explicit
 Lipschitz history, which is the harder half (nothing prevents fast transient growth elsewhere — which would itself be good for $G$, but must be quantified).
 Heuristic rates beyond what Lemma Q can give need a genuinely viscous construction at the dissipative scale: for front-like data ($H_K\approx K^2$,
 $P_K\approx K^{1/2}$) Proposition 6.1 has $M_K\gtrsim K^{3/2}$ even when $L_K=O(1)$, so it cannot reach the heuristic $G\approx M$ of saturated fronts.
+
+## 7. Numerics [numerical; evidence only]
+
+Code in `code_A/` (numpy only, single thread): `sqg_sim.py` (pseudo-spectral critical SQG on $[0,2\pi)^2$, $2/3$ dealiasing, integrating-factor RK4 that
+treats $\Lambda$ exactly, CFL $0.4$; records $\mathcal R(t)=\|\nabla\theta(t)\|_\infty/\|\nabla\theta_0\|_\infty$ on the grid and the spectral tail
+$\max_{0.8N/3<|k|}|\hat\theta_k|/\max_k|\hat\theta_k|$ as resolution diagnostic), `scan.py` (runs, results in `results_*.txt`), `check_rate.py`, `check_thm2.py`,
+`threshold_M1.py`. Data are normalised to $\|\theta_0\|_\infty=M$; time is reported in turnover units $s=Mt$; "$M=10^6$" is an inviscid proxy.
+
+*Checks of the theorems.* (i) Theorem 3: the $t=0^+$ rate $\frac M8-\frac43$ is reproduced to 5 digits for $M\in\{8,10,\frac{32}3,11,12,16,32\}$ (§4).
+(ii) Theorem 2: on 60 random trigonometric polynomials (degree $\le8$, random spectral slopes), at 400 points each, $\min D[f]\,m/(c_DF^3)=6.98\ge1$ and
+$\max|e\cdot\partial_eu|/(\text{strain bound})=0.44\le1$: both pointwise inequalities of §3 hold with room (the constants are conservative).
+
+*Growth ratios.* $\mathcal R_{\max}=\max_{s\le s_{\max}}\mathcal R$.
+
+| datum | $M$ | $N$ | $s_{\max}$ | $\mathcal R_{\max}$ | $s$ at max |
+|---|---|---|---|---|---|
+| Thm 3 ($\frac M2(f(x_1)-f(x_2))$) | 8 | 256 | 20 | 1.00000 | 0 |
+| | 11 | 256 | 20 | 1.00021 | 0.07 |
+| | 12 | 256 | 20 | 1.00213 | 0.29 |
+| | 16 | 256 / 512 | 20 | 1.02302 / 1.02297 | 1.20 |
+| | 24 | 512 | 20 | 1.0896 | 3.20 |
+| | 32 | 512 | 20 | 1.1719 | 4.96 |
+| | 48 | 768 | 20 | 1.3211 | 6.43 |
+| | 64 | 1024 / 768 | 16 | 1.4345 / SEP64_768 | 7.10 |
+| | $10^6$ | 1024 | 16 | 3.626 (still increasing; tail $1.6\cdot10^{-5}$) | 16 |
+| CMT ($\frac M{\sqrt2}(\sin x_1\sin x_2+\cos x_2)$) | 16 | 256 | 20 | 1.0000 (monotone decay) | 0 |
+| | 32 | 512 | 30 | 1.3483 | 8.81 |
+| | 48 | 768 | 26 | 1.9328 | 9.93 |
+| | 64 | 1024 / 768 | 24 | 2.7387 / CMT64_768 (first local max 2.60 at $s\approx10.8$) | 18.5 |
+| | 96 | 1536 | 14 | CMT96 | |
+| | $10^6$ | 1024 | 12 | CMTINV | |
+
+*Reading.* (a) Consistent with Theorem 3: no growth at $M=8<\frac{32}3$, tiny growth just above the threshold. (b) Consistent with Proposition 2.1: for each
+datum $\mathcal R_{\max}(M)$ increases with $M$ towards the inviscid ratio of that datum (for the Theorem 3 datum the inviscid ratio is $\ge3.6$ by $s=16$; its
+initial inviscid rate $\log(1.053)/0.44\approx0.12$ matches the limit $\frac18$ of $\frac1M(\frac M8-\frac43)$). (c) The saddle (CMT) datum needs $M\gtrsim20$ before anything
+grows (dissipation of the large scales wins for smaller $M$), then grows quickly with $M$: $\mathcal R_{\max}-1\approx0.35,0.93,1.74$ at $M=32,48,64$.
+(d) No rate for $G$ can be read off: $G$ is a supremum over all data, while for a fixed datum $\mathcal R_{\max}(M)$ saturates at that datum's inviscid supremum.
+The numbers only show that moderate amplitudes already give order-one growth factors, far below anything like $\exp\exp(CM)$.
 
 ## 8. Claim list and audit targets
 
