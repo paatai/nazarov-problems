@@ -23,7 +23,7 @@ small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16),
 ## Papers in progress
 - respectable-interior (N152): writer running (bc-e1dcad73…).
 - turan-small-sets (N234): writer running (bc-62c87a13…).
-- bellman-bump (N022): writer running (bc-7e40d906…).
+- bellman-bump (N022): paper written (13 pp.); paper audits 1, 2 running (bc-b85dd173…, bc-6ecec683…).
 - polygon-lebesgue (N135, N136): paper written (20 pp.); paper audits 1, 2 running (bc-4a063836…, bc-feae83e6…).
 - skeleton-topology (N068): paper written (25 pp.); paper audits 1, 2 running (bc-b49d69b1…, bc-3b6c38bd…).
 
@@ -58,7 +58,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Seventh wave (launched 18:47 PT; note-writer + constructor A each, time-boxed ~3 h, incremental saving, ≤ 2 cores)
 - bellman-bump (P087-Q3 / N022, existence of the Bellman function (27) of Nazarov–Reznikov–Volberg): constructor A claims a FULL answer NO (19:26 PT):
   no B satisfies (27) (weak form) for any δ, P, c > 0 and δ₁ < 2c (the application needs δ₁ < c); also thresholds K·uv with δ₁ < 3Kc/(K+½)².
-  Hostile: no fatal error, answers P087-Q3 as posed, new AFAWCT (20:01 PT); blind VALID ⇒ **N022 SOLVED (answer no)** (21:15 PT). Paper writer running (bc-7e40d906…).
+  Hostile: no fatal error, answers P087-Q3 as posed, new AFAWCT (20:01 PT); blind VALID ⇒ **N022 SOLVED (answer no)** (21:15 PT). Paper written (13 pp.); paper audits running.
 - respectable-interior (P045-Q1 / N152, interior of the respectable matrix functions in L^p; is diag(z̄, 0) interior?): constructor A claims a FULL
   answer NO (19:19 PT): weird functions are dense in L^p (Möbius concentration V_r of a weird W decouples from any fixed Φ), so the respectable set has
   empty interior and diag(z̄, 0) is not interior; BNP's relative claim holds with radius 1/2; L^∞-topology version open. Hostile: no fatal error,

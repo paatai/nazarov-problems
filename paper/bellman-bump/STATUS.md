@@ -59,3 +59,9 @@ text of [LS], [RS], [TV], [La] nor that of Zhou's preprint was read; they are ci
 
 ## Status
 **Awaiting two independent paper audits.**
+
+## Audits
+- 2026-12-06 22:13 PT: paper audit 1 (bc-b85dd173…) and paper audit 2 (bc-6ecec683…) launched (time box ~2.5 h). Theorem 1.2 / Corollary 1.4 (blind-derived, never
+  hostile-checked) get a hostile line-by-line check from audit 1 (and a second reading from audit 2); audit 2 re-derives Proposition 3.1, Proposition 6.1 and
+  Propositions 7.1, 7.3 before reading the proofs; audit 1 also checks Remark 2.3 and Lemmas 2.4, 2.5.
+

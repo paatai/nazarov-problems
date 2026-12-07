@@ -5,8 +5,9 @@ Version audited: `main.tex` md5 53a871c29da705fddd0ffb13862d63a1 (945 lines), `m
 NP draft: `kkr.tex` fetched into `/tmp/pa1/` from the Wayback Machine (the `web/2022` link redirects to the snapshot of
 2023-03-22 04:10:41 GMT; 1573 lines; md5 cb6810181e5f0008c6c37b22b01bcee4; all four CDX snapshots have the same digest).
 
-Status: IN PROGRESS (06:20 UTC: derivations of task 2 written, before reading the paper's proofs of §6 and Remark 5.2;
-only the statements of Definition 6.1, Lemmas 6.2, 6.3(a), Proposition 6.4, Lemmas 6.5, 6.6 and Theorem 6.7 were read).
+Status: IN PROGRESS. 06:06 UTC: derivations of task 2 written, before reading the paper's proofs of §6 and Remark 5.2 (only the
+statements of Definition 6.1, Lemmas 6.2, 6.3(a), Proposition 6.4, Lemmas 6.5, 6.6 and Theorem 6.7 had been read).
+06:14 UTC: §§2–5, §6 and the NP checks done (see Detailed checks); §7–§9, references, build and numerics pending.
 
 ## Summary
 (pending)
