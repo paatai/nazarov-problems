@@ -6,7 +6,7 @@ Notation as in `NOTE.md` §2: ambient $\mathbb R^d$, vector dimension $n$, $\lan
 
 * **R1** [proved, elementary] $(\mathrm{PW}_n)(C,\eta)$ holds iff one $\eta$-sparse family dominates $T(\theta\cdot f)$ for all $\theta\in\mathbb R^n$ simultaneously; and $(\mathrm{PW}_n)(C,\eta)\Rightarrow(\mathrm F^{1,1}_n)(\sqrt{\pi/2}\,nC,\eta)$.
 * **R2** [proved, new] Lower bound for forms. For the sibling Haar shift $S$ (and for the Hilbert transform $H$), for every $n$: $\gamma^{1,1}_n(S)\ge n/8.6$, $\gamma^{1,1}_n(H)\ge n/20.5$ (and $\ge(1-o(1))\,n/11.5$), and $\gamma^{r,s}_n\ge c_\sigma n$ for $r,s\in[1,2]$, $\sigma=1/r+1/s>1$. Both operators have scalar sparse bounds with absolute constants. Hence the factor $n$ in any "scalar $\Rightarrow$ convex body" theorem is necessary, and the exponent $1+1/r+1/s$ of Laukkarinen–Lorist cannot be lowered below $1$.
-* **R3** [proved, new] Lower bound for pointwise domination: $\gamma^{\rm pw}_n(S)\ge\sqrt n/8.7$, $\gamma^{\rm pw}_n(H)\ge\sqrt n/20.5$.
+* **R3** [proved, new] Lower bound for pointwise domination: $\gamma^{\rm pw}_n(S)\ge\sqrt n/8.2$, $\gamma^{\rm pw}_n(H)\ge0.051\sqrt n$.
 * **R4** [proved; the $n$-dependence is new as far as we know] Dini Calderón–Zygmund operators: $\gamma^{\rm pw}_n(T)\le C_T\,n$ (P114's proof gives $n^2$).
 * **R5** [proved; new as far as we know] Dini Calderón–Zygmund operators: $\gamma^{1,1}_n(T)\le C_T\,n\log(n+1)$ (Hytönen's Corollary 5.4 gives $n^{5/2}$ after choosing $\varepsilon\sim1/n$; Laukkarinen–Lorist give $n^3$). Together with R2: $n\lesssim\gamma^{1,1}_n(H)\lesssim n\log(n+1)$.
 * **R6** [conditional on hypothesis (H6), an $n$-uniform $\ell^2_n$-valued local sparse form bound] general $T$: $\gamma^{1,1}_n\lesssim n\log(n+1)$.
@@ -130,10 +130,101 @@ with $\kappa_S=\frac12$ and $\kappa_H=0.37-0.16/n\ (\ge0.21)$. So $\gamma^{1,1}_
 
 *Proof.* Take $L=\max(n,3)$ and the test functions of §2.1. If $\mathcal S$ is $\eta$-sparse, then $\sum_{I\in\mathcal S}|I|P_{r,s}(I)\le\eta^{-1}\sum_I|E_I|\inf_{E_I}M_{r,s}\le\eta^{-1}\int M_{r,s}$. Combine with Lemmas 2.8, 2.9 and Proposition 2.7. $\square$
 
-**Theorem 2.11 (pointwise).** [proved, new] For $T\in\{S,H\}$, if $(\mathrm{PW}_n)(C,\eta)$ holds then $C/\eta\ge\kappa_T\,n/(4.31\sqrt n)$; thus $\gamma^{\rm pw}_n(S)\ge\sqrt n/8.7$ and $\gamma^{\rm pw}_n(H)\ge0.049\sqrt n$.
+**Theorem 2.11 (pointwise).** [proved, new] For $T\in\{S,H\}$, if $(\mathrm{PW}_n)(C,\eta)$ holds then $C/\eta\ge\kappa_T\,n/(4.07\sqrt n)$; thus $\gamma^{\rm pw}_n(S)\ge\sqrt n/8.2$ and $\gamma^{\rm pw}_n(H)\ge0.051\sqrt n$.
 
 *Proof.* As in Proposition 1.2, $|\Lambda_T(f,g)|\le C\sum_{I\in\mathcal S}|I|\,P^{\rm pw}(I)$ with $P^{\rm pw}(I)=\frac1{|I|^2}\int_I\int_I|g(x)\cdot f(y)|\,dy\,dx$. For $J\subset[0,1)$ use the partition of §2.2: coarse non-straddled coordinates give $g_k(x)f_k(y)=0$ on $J\times J$; each straddled or transition coordinate gives $\langle|g_k|\rangle_J\langle|f_k|\rangle_J\le\frac14$; and by Cauchy–Schwarz the fine block gives
 $\big(\frac1{t^2}\int_J\int_J|\sum_{k\in\mathsf F}g_k(x)f_k(y)|^2\big)^{1/2}=\operatorname{tr}(\mathcal H\mathcal G)^{1/2}\le(\|\mathcal G\|\operatorname{tr}\mathcal H)^{1/2}\le(0.884\cdot\tfrac34\,n)^{1/2}\le0.815\sqrt n$.
-So $P^{\rm pw}(J)\le0.815\sqrt n+\frac14(1+|\mathsf N(J)|)$, and $P^{\rm pw}(I)=(|J|/|I|)^2P^{\rm pw}(J)$ when $I$ leaves $[0,1)$. As in Proposition 2.7, $\int\sup_{I\ni x}P^{\rm pw}(I)\,dx\le3(0.815\sqrt n+\frac14)+\frac14(1+2.443\frac nL)\le2.45\sqrt n+1.86\le4.31\sqrt n$ for $L=\max(n,3)$. $\square$
+So $P^{\rm pw}(J)\le0.815\sqrt n+\frac14(1+|\mathsf N(J)|)$, and $P^{\rm pw}(I)=(|J|/|I|)^2P^{\rm pw}(J)$ when $I$ leaves $[0,1)$ (then $\mathsf N(J)=\varnothing$). As in Proposition 2.7, $\int\sup_{I\ni x}P^{\rm pw}(I)\,dx\le3(0.815\sqrt n+\frac14)+\frac14(1+2.443\frac nL)\le2.45\sqrt n+1.62\le4.07\sqrt n$ for $L=\max(n,3)$. Finally $|\Lambda_T(f,g)|\ge\kappa_Tn$. $\square$
 
-**Remarks.** (1) Only (S1)–(S4) and the size of the pairing were used, so any operator with scalar sparse bounds and $|\langle Tf_k,g_k\rangle|\ge\kappa$ for such patterns satisfies $\gamma^{1,1}_n\gtrsim\kappa n$. (2) The mechanism: the $n$ coordinates live at scales separated by $2^{L}\ge2^n$; on any interval, the coordinates finer than the interval form an almost orthonormal system (Lemma 2.3), the coarser ones are invisible except at the $\lesssim1+\frac nL\sum_j\log\frac{s_j}{\delta_j}$ scales whose grid passes nearby (Lemma 2.6). So every convex-body sparse sum is $O(1)$ while the pairing is $\asymp n$. (3) For pointwise bounds the fine block costs $\sqrt n$ instead of $1$, because $\langle|b\cdot f|\rangle_J\approx|b|$ for a fixed vector $b=g(x)$, $|b|\approx\sqrt n$; this is why only $\sqrt n$ is obtained there.
+**Remarks.** (1) Only (S1)–(S4) and the size of the pairing were used, so any operator with scalar sparse bounds and $|\langle Tf_k,g_k\rangle|\ge\kappa$ for such patterns satisfies $\gamma^{1,1}_n\gtrsim\kappa n$. (2) The mechanism: the $n$ coordinates live at scales separated by $2^{L}\ge2^n$; on any interval, the coordinates finer than the interval form an almost orthonormal system (Lemma 2.3), the coarser ones are invisible except at the $\lesssim1+\frac nL\sum_j\log\frac{s_j}{\delta_j}$ scales whose grid passes nearby (Lemma 2.6). So every convex-body sparse sum is $O(1)$ while the pairing is $\asymp n$. (3) For pointwise bounds the fine block costs $\sqrt n$ instead of $1$, because $\langle|b\cdot f|\rangle_J\approx|b|$ for a fixed vector $b=g(x)$, $|b|\approx\sqrt n$; this is why only $\sqrt n$ is obtained there. (4) The openness block suggested trying to lower the factor $n$ of Laukkarinen–Lorist to $n^{1/2}$; Theorem 2.10 shows that this is impossible for forms, already for $H$.
+
+---
+
+## 3. Upper bounds for Dini Calderón–Zygmund operators
+
+$T$ is a Dini CZO as in Hytönen's Example 5.7: $L^2$-bounded, kernel with $|K(x,y)|\le c_K|x-y|^{-d}$ and Dini modulus $\omega$ in both variables. $C_1,C_2,\dots$ depend only on $d,c_K,\|\omega\|_{\rm Dini},\|T\|_{L^2\to L^2}$.
+
+**Input (CZ1)** [cited, standard]. $T\otimes I_n$ is an $\ell^2_n$-valued CZO with kernel $K(x,y)I_n$, the same kernel constants and the same $L^2$ norm. Hence $T\otimes I_n$ and the local grand maximal truncation
+$\mathcal M_{T,Q_0}F(x)=\sup_{P\ni x,\,P\subset Q_0}\operatorname{ess\,sup}_{\xi\in P}|T(F\mathbf 1_{3Q_0\setminus3P})(\xi)|$
+are of weak type $(1,1)$ from $L^1(\mathbb R^d;\ell^2_n)$ with constants independent of $n$: Lerner's pointwise bound $\mathcal M_TF\lesssim MF+T^*F$ (Lerner, New York J. Math. 22 (2016), Lemma 3.2; P114 Lemma 3.5) uses only kernel size and smoothness in operator norm, and $T^*$ (maximal truncations) of a Hilbert-space-valued CZO is of weak type $(1,1)$ by Cotlar's inequality. Hytönen's Example 5.10 records the same Banach-valued version of Lerner's local estimate.
+
+**Lemma 3.1 (vector localization, $n$-free)** [proved from (CZ1)]. For every cube $Q_0$, $\varepsilon\in(0,1]$ and $F\in L^\infty(\mathbb R^d;\mathbb R^n)$ there are pairwise disjoint dyadic subcubes $P_j$ of $Q_0$ with $\sum_j|P_j|\le\varepsilon|Q_0|$ and
+$$\Big|T(F\mathbf 1_{3Q_0})(x)-\sum_jT(F\mathbf 1_{3P_j})(x)\mathbf 1_{P_j}(x)\Big|\le C_1\varepsilon^{-1}\langle|F|\rangle_{3Q_0}\quad\text{for a.e. }x\in Q_0.$$
+
+*Proof.* Lerner's argument with Euclidean norms. Let $\alpha=C\varepsilon^{-1}\langle|F|\rangle_{3Q_0}$ and $E=\{x\in Q_0:|T(F\mathbf 1_{3Q_0})(x)|>\alpha\}\cup\{x\in Q_0:\mathcal M_{T,Q_0}(F\mathbf 1_{3Q_0})(x)>\alpha\}$. By (CZ1), $|E|\le C'\alpha^{-1}\int_{3Q_0}|F|\le2^{-d-1}\varepsilon|Q_0|$ for $C$ large. Let $P_j$ be the maximal dyadic subcubes of $Q_0$ with $|P_j\cap E|>2^{-d-1}|P_j|$; then $|P_j\cap E|\le\frac12|P_j|$, $\sum|P_j|\le2^{d+1}|E|\le\varepsilon|Q_0|$ and $|E\setminus\bigcup P_j|=0$. Off $\bigcup P_j$ the left side is $|T(F\mathbf 1_{3Q_0})|\le\alpha$ a.e. On $P_j$ it equals $|T(F\mathbf 1_{3Q_0\setminus3P_j})(x)|\le\mathcal M_{T,Q_0}(F\mathbf 1_{3Q_0})(\xi)\le\alpha$ for any $\xi\in P_j\setminus E$ (a set of positive measure). $\square$
+
+**Theorem 3.2 (pointwise, R4)** [proved; P114's proof gives $n^2$]. For $f\in L^\infty_c(\mathbb R^d;\mathbb R^n)$ there is a $\frac12$-sparse family $\mathcal S$ with
+$$Tf(x)\in2\sqrt{\pi/2}\,C_1\,n\sum_{Q\in\mathcal S}\langle\!\langle f\rangle\!\rangle_{3Q}\mathbf 1_Q(x)\quad\text{a.e.}$$
+Since $\{3Q\}$ is $\frac{3^{-d}}2$-sparse and all bodies contain $0$, $(\mathrm{PW}_n)(2\sqrt{\pi/2}C_1n,\frac{3^{-d}}2)$ holds and $\gamma^{\rm pw}_n(T)\le4\sqrt{\pi/2}\,3^dC_1\,n$.
+
+*Proof.* Local step. Fix $Q$; let $K=\langle\!\langle f\rangle\!\rangle_{3Q}$. If $K$ spans a proper subspace $V$, then $f\in V$ a.e. on $3Q$ (for $\theta\perp V$, $\langle|\theta\cdot f|\rangle_{3Q}=h_K(\theta)=0$), all functions below take values in $V$, and we work in $V$; if $K=\{0\}$ there is nothing to do. So assume $K$ has interior. Choose $A$ with $B\subset AK\subset\sqrt nB$ (John). Then $\langle|Af|\rangle_{3Q}=c_n^{-1}\int_{S^{n-1}}h_{AK}\,d\sigma\le c_n^{-1}\sqrt n\le\sqrt{\pi/2}\,n$. Lemma 3.1 with $F=Af$, $\varepsilon=\frac12$ gives cubes $P_j=P_j(Q)$ and, by linearity,
+$A\,r_Q(x)\in2C_1\sqrt{\pi/2}\,n\,B\subset2C_1\sqrt{\pi/2}\,n\,AK$, where $r_Q=T(f\mathbf 1_{3Q})-\sum_jT(f\mathbf 1_{3P_j})\mathbf 1_{P_j}$ on $Q$. So $r_Q(x)\in2\sqrt{\pi/2}C_1n\langle\!\langle f\rangle\!\rangle_{3Q}$ a.e. on $Q$.
+Iteration. Partition $\mathbb R^d$ into cubes $R$ with $\operatorname{supp}f\subset3R$ (a cube $Q_0\supset\operatorname{supp}f$ and the $3^d-1$ non-central subcubes of each $3^kQ_0\setminus3^{k-1}Q_0$). On $R$, $Tf=T(f\mathbf 1_{3R})$; apply the local step to $R$, then to each $P_j(R)$, and so on. Generation $m$ has total measure $\le2^{-m}|R|$, so a.e. $x$ lies in finitely many generations and $Tf(x)=\sum_{Q\ni x}r_Q(x)$. The sets $E_Q=Q\setminus\bigcup_jP_j(Q)$ are disjoint with $|E_Q|\ge\frac12|Q|$. $\square$
+
+**Cited theorem (MM\*-estimate).** There is an absolute $C_0$ such that every symmetric convex body $K\subset\mathbb R^n$ has a linear image $\tilde K$ with $M(\tilde K)M^*(\tilde K)\le C_0\log(n+1)$, where $M(K)=\int_{S^{n-1}}\|\theta\|_K\,d\sigma$, $M^*(K)=\int_{S^{n-1}}h_K\,d\sigma$ (the $\ell$-position: Figiel–Tomczak-Jaegermann, Lewis, and Pisier's bound for the $K$-convexity constant; see Pisier, *The volume of convex bodies and Banach space geometry*, Ch. 3).
+
+**Theorem 3.3 (forms, R5)** [proved, given (CZ1) and the MM\*-estimate; new as far as we know]. For $f,g\in L^\infty_c(\mathbb R^d;\mathbb R^n)$ there is a $\frac{3^{-d}}2$-sparse family $\mathcal S$ with
+$$|\Lambda_T(f,g)|\le\pi C_0C_1\,n\log(n+1)\sum_{Q\in\mathcal S}|Q|\,\langle\!\langle f\rangle\!\rangle_Q\cdot\langle\!\langle g\rangle\!\rangle_Q .$$
+So $\gamma^{1,1}_n(T)\le2\pi\,3^dC_0C_1\,n\log(n+1)$; with Theorem 2.10, $\gamma^{1,1}_n(H)\asymp n$ up to $\log(n+1)$.
+
+*Proof.* Choose $Q_0\supset\operatorname{supp}f\cup\operatorname{supp}g$; then $\Lambda(f,g)=\langle T(f\mathbf 1_{3Q_0}),g\mathbf 1_{Q_0}\rangle$. Local step at $Q$ with $K=\langle\!\langle f\rangle\!\rangle_{3Q}$, $L=\langle\!\langle g\rangle\!\rangle_Q$, $t=K\cdot L$. Degenerate $K\subset V$: $r_Q\in V$, so $g$ may be replaced by its projection onto $V$, which changes neither $\int r_Q\cdot g$ nor $K\cdot L$. Otherwise take $A$ with $AK$ in $\ell$-position and the cubes of Lemma 3.1 for $F=Af$, $\varepsilon=\frac12$. With $G=A^{-T}g$:
+$\big|\langle T(f\mathbf 1_{3Q}),g\mathbf 1_Q\rangle-\sum_j\langle T(f\mathbf 1_{3P_j}),g\mathbf 1_{P_j}\rangle\big|=\big|\int_Q(Ar_Q)\cdot G\big|\le2C_1|Q|\langle|F|\rangle_{3Q}\langle|G|\rangle_Q$.
+Now $\langle|F|\rangle_{3Q}=c_n^{-1}M^*(AK)$ and $\langle|G|\rangle_Q=c_n^{-1}M^*(A^{-T}L)$. Since $L\subset tK^\circ$, $A^{-T}L\subset t(AK)^\circ$ and $M^*((AK)^\circ)=M(AK)$. Hence the right side is $\le2C_1c_n^{-2}t\,M(AK)M^*(AK)|Q|\le\pi C_0C_1n\log(n+1)\,|Q|\,K\cdot L$ (using $c_n^{-2}\le\pi n/2$). Then $|Q|\,\langle\!\langle f\rangle\!\rangle_{3Q}\cdot\langle\!\langle g\rangle\!\rangle_Q\le|3Q|\,\langle\!\langle f\rangle\!\rangle_{3Q}\cdot\langle\!\langle g\rangle\!\rangle_{3Q}$ since $\langle\!\langle g\rangle\!\rangle_Q\subset3^d\langle\!\langle g\rangle\!\rangle_{3Q}$. Iterate as in Theorem 3.2 inside $Q_0$; the remainder at generation $m$ is $\le\|T\|\|f\|_\infty\|g\|_\infty3^{d/2}2^{-m}|Q_0|\to0$. $\square$
+
+**Comparison** [proved, not new]. Hytönen's Proposition 4.6 with Auerbach's lemma (Laukkarinen–Lorist Lemma 2.1) instead of his Lemma 4.1 lowers his $n^{3/2}$ to $n$; this is in Laukkarinen–Lorist. The improvement in Theorem 3.3 comes from (a) the $n$-free $\ell^2_n$-valued localization, which avoids stopping on $n$ separate coordinates (the source of the extra powers $n^{1/r+1/s}$ in Laukkarinen–Lorist and of $\varepsilon\sim1/n$ in Hytönen), and (b) the $\ell$-position, which costs $n\log n$ instead of the $n^{3/2}$ of John's position or the $n$ of Auerbach's lemma followed by coordinatewise stopping.
+
+---
+
+## 4. General operators: a conditional $n\log n$ bound
+
+**Hypothesis (H6).** Fix a dyadic lattice $\mathcal D$. There are $C',\eta'$ independent of $n$ such that for every $Q\in\mathcal D$, $F\in L^\infty(Q;\mathbb R^n)$ and $0\le v\in L^\infty(Q)$ there is an $\eta'$-sparse $\mathcal S\subset\mathcal D(Q)$ with $\int|TF|\,v\le C'\sum_{P\in\mathcal S}|P|\langle|F|\rangle_P\langle v\rangle_P$ (Euclidean norm $|TF|$).
+
+**Theorem 4.1 (R6)** [conditional on (H6) and $T$ bounded on some $L^p$, $1<p<\infty$]. For $f,g\in L^\infty_c(\mathbb R^d;\mathbb R^n)$ there is a $\frac12$-sparse $\mathcal S\subset\mathcal D$ with
+$|\Lambda_T(f,g)|\le32\pi C_0C'\eta'^{-1}\,n\log(n+1)\sum_{P\in\mathcal S}|P|\langle\!\langle f\rangle\!\rangle_P\cdot\langle\!\langle g\rangle\!\rangle_P$.
+
+*Proof.* Fix $Q$, take $A$ with $A\langle\!\langle f\rangle\!\rangle_Q$ in $\ell$-position (degenerate case as before), $F=A\mathbf 1_Qf$, $G=A^{-T}\mathbf 1_Qg$. Let $\mathcal F_Q$ be the maximal $R\in\mathcal D(Q)$ with $\langle|F|\rangle_R>4\langle|F|\rangle_Q$ or $\langle|G|\rangle_R>4\langle|G|\rangle_Q$: two **scalar** stopping conditions, so $\sum_{\mathcal F_Q}|R|\le\frac12|Q|$ with no dependence on $n$. By the randomization identity (Laukkarinen–Lorist Lemma 2.4, applied coordinatewise) and invariance under $(A,A^{-T})$, the local part equals $\mathbb E\,\Lambda(m_\omega F,n_\omega G)$, and by (H6) with $v=|n_\omega G|$,
+$|\Lambda(m_\omega F,n_\omega G)|\le C'\sum_{P\in\mathcal S_\omega}|P|\langle|m_\omega F|\rangle_P\langle|n_\omega G|\rangle_P$.
+Terms with $P\subset R\in\mathcal F_Q$ vanish; for the others $\langle|F|\rangle_P\le4\langle|F|\rangle_Q$, $\langle|G|\rangle_P\le4\langle|G|\rangle_Q$, and $0\le m_\omega,n_\omega\le2$. So the local part is $\le64C'\eta'^{-1}|Q|\langle|F|\rangle_Q\langle|G|\rangle_Q\le64C'\eta'^{-1}\frac{\pi n}2C_0\log(n+1)|Q|\,\langle\!\langle f\rangle\!\rangle_Q\cdot\langle\!\langle g\rangle\!\rangle_Q$ as in Theorem 3.3. Iterate exactly as in the proof of Laukkarinen–Lorist Theorem 2.6. $\square$
+
+Status of (H6). For $n=1$ it is the uniform local dyadic form of the *absolute* sparse bound $\int|Tu||v|\lesssim\sum|Q|\langle|u|\rangle_Q\langle|v|\rangle_Q$, which follows from pointwise sparse domination. Nieraeth's Theorem 1.1 (Math. Z. 2022) upgrades the scalar absolute bound to $\ell^2_n$-valued functions; its constant depends on the lattice through UMD and Fefferman–Stein type constants, which for the 1-complemented sublattices $\ell^2_n\subset\ell^2$ are bounded independently of $n$. Not verified here: (a) that the constant in Nieraeth's proof depends on $X$ only through such quantities; (b) the passage from his global statement to the uniform local dyadic form (Laukkarinen–Lorist Proposition 2.7 does this for scalar signed forms when $1/r+1/s>1$; the non-dyadic case needs their Section 3). If (a)–(b) hold, every operator with a pointwise (or absolute $(1,1)$) scalar sparse bound has $\gamma^{1,1}_n\lesssim n\log(n+1)$, which matches Theorem 2.10 up to the logarithm. For *signed* scalar forms (the hypothesis of Laukkarinen–Lorist) the Rademacher trick $\Lambda(f,g)=\mathbb E_\rho\Lambda(\rho\cdot f,\rho\cdot g)$ does not give (H6): the stopping would have to control $\langle|\rho\cdot F|\rangle_P$ for all $2^n$ sign vectors $\rho$ [failed].
+
+---
+
+## 5. The pointwise question (Q-pw): the missing lemma
+
+**(ML)** There are $C',\varepsilon_0>0$ such that for all $n$, cubes $Q_0$ and $F\in L^\infty(\mathbb R^d;\mathbb R^n)$ there are disjoint dyadic subcubes $P_j\subset Q_0$ with $\sum|P_j|\le(1-\varepsilon_0)|Q_0|$ and $|T(F\mathbf 1_{3Q_0})-\sum_jT(F\mathbf 1_{3P_j})\mathbf 1_{P_j}|\le C'\langle|F|\rangle_{3Q_0}$ a.e. on $Q_0$.
+
+**Proposition 5.1** [proved]. (ML) implies $\gamma^{\rm pw}_n(T)\le c_d\,C'\varepsilon_0^{-1}\,n$. (Proof of Theorem 3.2 verbatim, with sparseness $\varepsilon_0$.) Already the scalar version of (ML) with a free parameter $\varepsilon$ and constant $C'\varepsilon^{-1}$ gives $\gamma^{\rm pw}_n\lesssim n^2$ (P114 Lemma 3.2).
+
+Evidence and status.
+* (ML) holds for Dini CZOs (Lemma 3.1), for operators whose grand maximal truncation is of weak type $(1,1)$ on $\ell^2$-valued functions (same proof), and for Haar shifts (the proof of P114 Theorem 3.7). [proved/cited]
+* Whether scalar pointwise sparse domination implies (ML), even for $n=1$, is open. Lerner–Ombrosi give a sufficient condition for pointwise sparse bounds (weak type of $M^\#_{T,\alpha}$), but no converse is known. [open]
+* Pointwise randomization [proved identity; failed as a route]. With $m_\omega,n_\omega$ as in Laukkarinen–Lorist Lemma 2.4 one has, for a.e. $x\in Q$,
+$\mathbb E\big[n_\omega(x)\,T(m_\omega F)(x)\big]=T(F\mathbf 1_Q)(x)-\sum_{R\in\mathcal F_Q}T(F\mathbf 1_R)(x)\mathbf 1_R(x)$.
+A pointwise sparse bound for $T(m_\omega F)$ then bounds the right side by $4C\lambda\langle|F|\rangle_Q\cdot\#\{P\in\mathcal S_\omega:\ P\ni x,\ P\not\subset R\ \forall R\in\mathcal F_Q\}$, and this multiplicity is not bounded (it is bounded only on average, by sparseness). So randomization gives the localization in an averaged (exponential-integrability) sense, not in $L^\infty$, and (ML) does not follow.
+* The gap for CZOs, $\sqrt n\lesssim\gamma^{\rm pw}_n\lesssim n$: the upper bound loses $c_n^{-1}M^*(AK)/r(AK)$, which is $\asymp n$ for the cube in every position; improving it needs more than an $\ell^2_n$-norm bound on the localized operator. The lower bound loses $\sqrt n$ in the fine block (Remark 3 of §2.5). [open]
+
+---
+
+## 6. Numerical checks [numerical]
+
+`code_A/check_examples.py` (output in `code_A/check_examples.out`, runtime a few seconds, one core):
+* $\langle Hf_k,g_k\rangle$ computed from exact cell-by-cell double integrals ($\iint(x-y)^{-1}$ via $\Phi(u)=u\log|u|-u$) for $N=1/s_k=1,\dots,1024$ periods: converges to $c_{\rm H}=0.371227$, error $\approx-0.069\,s_k$ (proved bound $1.06\,s_k$). The half-period pattern gives pairings of size $O(s_k)$, as predicted.
+* Convex-body products $P_{1,1}(I)$ for $(n,L)\in\{(2,3),(3,3),(4,3)\}$ and both patterns, over all dyadic intervals and several hundred random intervals: lower estimates by alternating maximization never exceed $0.59$; no interval violates the proved upper bound of Corollary 2.4 or the $L^2$ Gram bound.
+
+---
+
+## 7. Claims ledger
+
+| id | claim | status |
+|---|---|---|
+| C1 | Prop. 1.1 (simultaneous sparse domination); Prop. 1.2 (pointwise $\Rightarrow$ form with factor $\sqrt{\pi/2}\,n$) | [proved] |
+| C2 | Thm 2.10: $\gamma^{1,1}_n(S)\ge n/8.54$, $\gamma^{1,1}_n(H)\ge0.049n$; $\gamma^{r,s}_n\ge\kappa n/(3.11+2.77/(\sigma-1))$ for $r,s\in[1,2]$, $\sigma>1$ | [proved; new] |
+| C3 | Thm 2.11: $\gamma^{\rm pw}_n(S)\ge\sqrt n/8.2$, $\gamma^{\rm pw}_n(H)\ge0.051\sqrt n$ | [proved; new] |
+| C4 | Thm 3.2: Dini CZOs, $\gamma^{\rm pw}_n\le C\,n$ | [proved, given cited vector-valued CZ theory (CZ1); $n$-dependence new as far as we know] |
+| C5 | Thm 3.3: Dini CZOs, $\gamma^{1,1}_n\le C\,n\log(n+1)$ | [proved, given (CZ1) and the MM\*-estimate; new as far as we know] |
+| C6 | Thm 4.1: general $T$, $\gamma^{1,1}_n\lesssim C'\eta'^{-1}n\log(n+1)$ | [conditional on (H6)] |
+| C7 | Q-pw for general $T$; (ML) | [open]; Prop. 5.1 [proved] |
+| C7' | Pointwise randomization identity; insufficient for (ML) | [proved identity; failed route] |
+| C8 | Numerical checks of §6 | [numerical] |
+| C9 | Rademacher route to (H6) from signed forms | [failed] |

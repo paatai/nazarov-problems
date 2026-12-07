@@ -1,0 +1,18 @@
+Part A: Hilbert pairing, c_H = 4G/pi^2 = 0.371227
+  N=    1  <Hf,g>=0.303913  error=-6.73e-02  bound 1.06 s=1.06e+00
+  N=    2  <Hf,g>=0.336843  error=-3.44e-02  bound 1.06 s=5.30e-01
+  N=    4  <Hf,g>=0.353927  error=-1.73e-02  bound 1.06 s=2.65e-01
+  N=    8  <Hf,g>=0.362563  error=-8.66e-03  bound 1.06 s=1.33e-01
+  N=   16  <Hf,g>=0.366893  error=-4.33e-03  bound 1.06 s=6.63e-02
+  N=   64  <Hf,g>=0.370143  error=-1.08e-03  bound 1.06 s=1.66e-02
+  N=  256  <Hf,g>=0.370956  error=-2.71e-04  bound 1.06 s=4.14e-03
+  N= 1024  <Hf,g>=0.371159  error=-6.77e-05  bound 1.06 s=1.04e-03
+  half-period pattern, N=16: <Hf,g>=-3.45e-03
+  half-period pattern, N=256: <Hf,g>=-2.15e-04
+Part B: convex-body products of the test families
+  n=2 L=3 pattern S: 911 intervals, max lower est. 0.5000, max Gram bound 1.0000, violations of proved bounds: 0
+  n=2 L=3 pattern H: 911 intervals, max lower est. 0.5000, max Gram bound 1.0000, violations of proved bounds: 0
+  n=3 L=3 pattern S: 4495 intervals, max lower est. 0.5000, max Gram bound 1.0000, violations of proved bounds: 0
+  n=3 L=3 pattern H: 4495 intervals, max lower est. 0.5778, max Gram bound 1.0000, violations of proved bounds: 0
+  n=4 L=3 pattern S: 8341 intervals, max lower est. 0.5900, max Gram bound 1.0372, violations of proved bounds: 0
+  n=4 L=3 pattern H: 8341 intervals, max lower est. 0.5744, max Gram bound 0.9978, violations of proved bounds: 0

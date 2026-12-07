@@ -1,0 +1,18 @@
+# Dirichlet kernel check: ||{0..N-1}||_Z (quadrature) and ||Q_N|| = ||{0..N-1}||^2
+N=8: 1.832384  3.357631
+N=16: 2.113166  4.465470
+N=32: 2.394053  5.731489
+N=64: 2.674966  7.155443
+# grid check for L_N(W_O): factor 4 vs factor 8
+N=64: factor4 16.4937  factor8 16.4877  rel.diff 3.67e-04
+N=128: factor4 22.4342  factor8 22.4303  rel.diff 1.70e-04
+# N | L(square) | L(W_O) | L(lin) | H(square) | H(W_O) | H(lin) | ln^2 N | L(W_O)/ln^2 N | H(W_O)/ln N
+16 | 4.568 | 8.554 | 8.580 | 7.353 | 6.285 | 6.501 | 7.687 | 1.113 | 2.267  (grid factor 8)
+32 | 5.792 | 12.159 | 11.842 | 9.840 | 7.584 | 8.221 | 12.011 | 1.012 | 2.188  (grid factor 8)
+64 | 7.190 | 16.488 | 15.963 | 12.761 | 9.009 | 10.138 | 17.296 | 0.953 | 2.166  (grid factor 8)
+128 | 8.756 | 22.430 | 20.824 | 16.100 | 10.457 | 12.252 | 23.542 | 0.953 | 2.155  (grid factor 8)
+256 | 10.470 | 30.871 | 26.232 | 19.846 | 11.950 | 14.563 | 30.749 | 1.004 | 2.155  (grid factor 4)
+384 | 11.551 | 36.940 | 29.587 | 22.222 | 12.829 | 16.005 | 35.410 | 1.043 | 2.156  (grid factor 4)
+# single-point additions to Q_N inside [-hN,(1+h)N)^2: ||Q_N||, smallest increment, at point
+N=8, h=0.5: ||Q_N|| = 3.3550; min increment 0.2478 at (0, -1)
+N=12, h=0.5: ||Q_N|| = 3.9831; min increment 0.2514 at (-1, 0)

@@ -1,5 +1,7 @@
-STATUS: FINAL (2026-12-07 14:53 UTC). Verdict: PASS WITH MINOR REVISIONS — one required change (R1, a wrong constant in
-§2 that affects no result) and nine optional ones. All five blind-checked items are VALID.
+STATUS: RE-REVIEW ROUND 1 FINAL (2026-12-07 15:15 UTC). Round-1 verdict: PASS (paper may be marked final; no remaining
+required changes; two optional cosmetic items O-rr1 and O-rr2). See "Re-review (round 1)" at the end. The original audit
+below (2026-12-07 14:53 UTC) had verdict PASS WITH MINOR REVISIONS: one required change (R1, a wrong constant in §2 that
+affects no result) and nine optional ones. All five blind-checked items are VALID.
 
 # Paper audit 1 — paper/weak-boundedness
 
@@ -305,3 +307,99 @@ Optional:
 - **O8** (line 262). `\cite[Chapter~V]{Zy}` → `\cite[Chapter~V, \S6]{Zy}`.
 - **O9** (not the paper; `STATUS.md` line 62). "non-concentric pairs of discs" → "concentric pairs of discs with radius ratio
   larger than $a$". The paper (line 858) is correct.
+
+## Re-review (round 1)
+
+Re-reviewed version: `main.tex` md5 d464b230f47a65187f6424ba10cedcc8 (891 lines) and `main.pdf` md5
+63a98649e7447f90a0d3a5a531172aae (21 pages), as recorded in `REVISIONS.md`. Checked by diffing against the pre-revision
+source `/tmp/wb_main_before_rev.tex`, whose md5 15089015… is the version audited above. Line numbers in this section refer to
+the new `main.tex`.
+
+**Scope of the diff.** The diff has exactly 16 hunks, at old lines 56, 58, 62, 79, 92, 176, 179, 262, 449, 560, 600, 602, 616,
+716, 867 and 871. Every hunk is one of the changes listed in `REVISIONS.md`. Nothing else changed: in particular not the
+title, author line, metadata, statements of results, tables or bibliography.
+
+### (1) My R1 and O1–O9
+
+- **R1 (line 180): resolved correctly.** Put D = |x−y| and L = |x−x′| ≤ D/2. The segment z_s, 0 ≤ s ≤ L, stays at distance
+  at least D − s ≥ D/2 from y, so K is smooth along it. Integrating |∇_xK(z_s,y)| ≤ C/(D−s)² gives
+  |K(x,y) − K(x′,y)| ≤ C∫₀^L (D−s)^{−2} ds = CL/(D(D−L)) ≤ 2CL/D². The same bound holds for the second difference, using
+  |∇_yK(y,z_s)| ≤ C/|y−z_s|². So the sum in (1.2) is at most 4CL/D², and the size bound C/D ≤ 4C/D. Hence C_K = 4C is now
+  correct. (Two nits, no change needed: the final addition 2C + 2C is left to the reader, and z_s presupposes x′ ≠ x, where the
+  claim is trivial.)
+- **O1 (lines 79–82): applied.** The sentence is accurate: a kernel satisfying NTV's condition with α > 1 also satisfies it
+  with α = 1, at constant 2^{1−α}C, so the classes agree up to the constant. Moving T_ε to a display changes nothing
+  mathematically.
+- **O2 (line 453): applied.** [Λ_i(t)c_i(t) + Λ_i(u)c_i(u)] matches φ_i(x) = ζ(s(x))Λ_i(t(x))c_i(t(x)) (Definition 5.5) and
+  ζ(±η) = 1.
+- **O3 (line 564): applied.** η_k < (a−1)/2 and Y_k + η_k < Y_k − ½ + a/2 (strict).
+- **O4 (line 720): applied.** "If E ∪ F meets only one layer of β_n, then err_n = 0" is correct by Lemma 5.6(c).
+- **O5 (lines 604–606): applied, and the formulas are right.** I re-derived u_σ = max(√2ξ + ση, √2υ − ση) and
+  v_σ = min(√2(ξ+ℓ) + ση, √2(υ+ℓ) − ση) from p_k + te + σηe^⊥ = ((t − ση)/√2, Y′_k + (t + ση)/√2). However, I rendered the
+  page, and in print υ (upsilon) is nearly indistinguishable from the italic v of v_σ in the same display. That letter was my
+  own suggestion. This is cosmetic, not an error; see O-rr1 below.
+- **O6 (line 183): applied.**
+  - Lemmas 6.3 (chord) and 6.4 (normaliser), and the inclusions in the proof of Proposition 10.1, are the right references.
+  - The cited inclusions hold verbatim for the open and half-open versions: for open B, q ∈ B gives B̄(q,2R) ⊂ B(z,3R), and
+    chords of open discs are open intervals of the same length.
+  - The new orientation sentence is accurate: R′ claims only ball conditions, and the failing cube conditions of E1 and S
+    are witnessed by axis-parallel squares.
+- **O7 (line 871): applied.** "all d ∈ (0, N−1] ∖ {1}" gives (0,1) for N = 2. Together with the three d = 1 implications for
+  N ≥ 3, it is exactly the open range.
+- **O8 (line 266): applied.** [Zy, Chapter V, §6].
+- **O9 (`STATUS.md` line 62): applied.** It now reads "concentric pairs of discs with radius ratio larger than a".
+
+### (2) Audit 2's changes
+
+- **Audit 2 R1, sign in the proof of Proposition 7.2 (line 620): correct, and consistent with the rest of the proof.**
+  - Since c_k = p_k − R_k e^⊥, we have p_k + te ± η_k e^⊥ − c_k = te + (R_k ± η_k)e^⊥, so the squared distance is
+    t² + (R_k ± η_k)².
+  - For the lower sign "−" this is at most R_k² when |t| ≤ ½, because t² ≤ ¼ < ½ − η_k² = 2R_kη_k − η_k². For "+" it
+    exceeds R_k².
+  - By Definition 5.5 (lines 417–419), the "−" layer is L⁻ = {p + te − ηe^⊥}, which carries w⁻ = 1_{G_k}. So "lower sign"
+    now means the lower layer, inside B_k.
+  - This is consistent with everything that follows:
+    - "B_k contains the lower layer … and misses the upper one" and f^{β′_k}_{B_k} = 1_{G_k};
+    - the aB_k condition (a²−1)R_k² ≥ ¾ + η_k², which is the "+" layer computation with 2R_kη_k = ½;
+    - c_k lying on the −e^⊥ side, towards β′_{k−2}, at distance (k−2)/(√2η_k);
+    - Example R′ (line 815), which refers back to this proof and needs f_{B_n} = w⁻ = θ.
+  - With the old ∓, "the lower sign" was the "+" layer, which lies outside B_k; that contradicted the next sentence. This was
+    a genuine slip, and I missed it in round 1.
+- **Audit 2 R3, NTV's Λ in the quotation (lines 56, 58, 62, 96): correct.**
+  - I rendered pp. 166–167 of the journal scan (`data/pdf/P030.pdf`, PDF pages 16–17, 300 dpi; images in
+    `/tmp/wb_audit1/rr1/`). NTV print "Λ⩾1, C<∞ such that |⟨Tχ_Q, χ_Q⟩| ⩽ Cμ(ΛQ)" and
+    "|⟨Tχ_{Q′}, χ_Q⟩| ⩽ Cμ(ΛQ), |⟨Tχ_Q, χ_{Q′}⟩| ⩽ Cμ(ΛQ′)."
+  - The restored quotation now agrees with the scan word for word, including the paragraph break and the final period. The
+    only difference is ⩽ versus ≤, which is typographic.
+  - The OCR text renders Λ as "A". My round-1 check compared the quotation with the OCR only, so I missed this.
+  - The note at line 96, "A (denoted Λ in [NTV])", is accurate, and the OCR note in `STATUS.md` (lines 7–8) is updated.
+- **Audit 2 O3, Question 11.4 (line 875): correct.** Proposition 8.2's hypotheses are exactly the constraints used in §8
+  (Lemma 8.1), so "the martingale quantity of §8 is at most 1 + ½n^{1/4} under the constraints used there" is accurate. The
+  question remains a question.
+- **Audit 2 O5:** merged into Remark 2.2 (see O6 above).
+- **Audit 2 O1, O2 (not applied):** optional. The stated constants (48.4 in Proposition 6.5; 4NC_KC₀ and 2C_KC₀ in Theorem 1.2)
+  are valid as written; I verified them in round 1.
+- None of these changes introduces an error.
+
+### (3) Build, PDF, writing rules
+
+- **Build.** Three pdflatex passes on a fresh copy in `/tmp/wb_audit1/build_rr1/` all exit 0. `main.log` has no warnings, no
+  undefined references and no overfull or underfull boxes; the only "rerun" lines are rerunfilecheck info messages.
+- **Committed PDF vs source.** The rebuild has 21 pages and the same size (491536 bytes) as the committed `main.pdf`.
+  `pdftotext -layout` output is identical, and the files differ in only 66 bytes (timestamps and ID). So the committed PDF
+  matches the source.
+- **Metadata.** `pdfinfo` gives the paper title, Author "Curated by Paata Ivanisvili", and empty Creator and Producer.
+- **Author line and acknowledgment.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (line 40) is unchanged, and the
+  name appears on the title page and all 10 running heads. "This work was done with Grok Bot and Cursor agents." (line 879) is
+  unchanged and is still the last line before the bibliography.
+- **Names.** The only company, product or agent names in `main.tex` and in the PDF text are in that acknowledgment line.
+
+### Verdict (round 1): PASS — the paper may be marked final
+
+There are no remaining required changes.
+
+Optional:
+- **O-rr1** (lines 604–606, proof of Lemma 7.1). For legibility, replace υ, which prints like the v of v_σ: write
+  $Q=[\xi_1,\xi_1+\ell]\times[Y_k'+\xi_2,Y_k'+\xi_2+\ell]$ and, in the display, $\sqrt2\xi_1+\sigma\eta,\ \sqrt2\xi_2-\sigma\eta$
+  and $\sqrt2(\xi_1+\ell)+\sigma\eta,\ \sqrt2(\xi_2+\ell)-\sigma\eta$.
+- **O-rr2** (line 180). Optionally end the sentence with "; so the sum in \eqref{eq:CZ} is at most $4C|x-x'|/|x-y|^2$."

@@ -175,4 +175,8 @@ The checks are evidence for the arithmetic, not part of the proofs.
   R2 (l. 176: integral argument for 4C, or 8C), R3 (NTV write Λ in the quotation); optional O1–O5.
 - 2026-12-07 07:06 PT: revision round 1 applied by the coordinator (all required changes; optional changes except audit 2 O1, O2); see `REVISIONS.md`.
   Re-reviews by both auditors launched.
+- 2026-12-07 07:12 PT: re-review by paper audit 1 (round 1): **PASS** (integral argument correct, C_K = 4C; O1–O9 applied; audit 2's sign fix in
+  Prop. 7.2 correct and consistent through the proof and in R′; the restored Λ matches the journal scan, pp. 166–167; clean build; PDF matches
+  source). Optional O-rr1 (υ in the proof of Lemma 7.1 prints like v; ξ₁, ξ₂ would be clearer) held back unless another round is needed.
+  Waiting for audit 2's re-review.
 
