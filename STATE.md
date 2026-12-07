@@ -21,7 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
-- convex-body-domination (N032): writer running (bc-d629d018…).
+- convex-body-domination (N032): paper written (17 pp., 08:53 PT; 14 beyond-the-list items); paper audits 1, 2 running (bc-6db8cf8c…, bc-b1440265…).
 - lattice-lebesgue (N223): paper (16 pp.): both paper audits PASS WITH MINOR REVISIONS; revised (round 1: numerics rerun at grid factor 8, single-point minima 0.245/0.248; Travaglini/Podkorytov; wording); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -111,7 +111,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - convex-body-domination (P114-Q3 / N032, scalar sparse domination ⇒ convex body domination; n-dependence): **N032 VERIFIED partial**
   (08:01 PT; hostile + blind A + blind B): γ^{1,1}_n ≥ cn and γ^{pw}_n ≥ c√n for the sibling Haar shift and the Hilbert transform (the factor
   n for forms is necessary); Dini CZOs: γ^{pw}_n ≲ n (was n²), γ^{1,1}_n ≲ n log n; R6 only conditional ((H6) false for H at n = 1 — hostile).
-  Open: Q-pw for general T. New AFAWCT (R4 possibly folklore). Paper writer running (bc-d629d018…).
+  Open: Q-pw for general T. New AFAWCT (R4 possibly folklore). Paper written (17 pp.); paper audits running.
 - dilation-lifting (P051-Q1 / N104, deriving the sharp dimensional dilation inequality from the dimension-free one): **N104 VERIFIED partial,
   modest** (08:16 PT; hostile + blind): lifting exactness (known: Bobkov–Melbourne 2016), reduction to 1/N-concave marginals, Jensen barrier
   for linear derivations (near-definitional; new AFAWCT), gamma mixture lossless at the model, naive mixture lemma false; Lemma M′ FALSE

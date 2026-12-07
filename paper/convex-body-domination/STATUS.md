@@ -140,4 +140,8 @@ Eleven items.
 - c_m^{-1} ≤ √(πm/2) (Lemma 2.4(2)).
 
 ## Status
-**Awaiting two independent paper audits.**
+**Paper audits 1 and 2 running.**
+
+## Audits
+- 2026-12-07 08:53 PT: paper audit 1 (bc-6db8cf8c…) and paper audit 2 (bc-b1440265…) launched (time box ~3 h). Blind checks of the statements beyond
+  the verified list, derived before reading the paper's proofs: audit 1 items 1–7; audit 2 items 8–14.
