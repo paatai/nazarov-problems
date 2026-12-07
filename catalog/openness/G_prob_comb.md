@@ -424,7 +424,7 @@
 
 ### P120-Q2: Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2
 - Statement: For 1 ≤ p < 2, what are the optimal dimension-free constants c_p and T_p in c_p (E|f|^p − |Ef|^p) ≤ E|∇f|^p and T_p E|f − Ef|^p ≤ E|∇f|^p, over all n and all real f on {−1,1}^n?
-- Status: PARTIALLY SOLVED. The endpoint p = 1 is claimed (P120-Q1) and has refereed improvements; nothing new for 1 < p < 2.
+- Status: PARTIALLY SOLVED. The endpoint p = 1 is claimed (P120-Q1); the improvements of the classical bound at p = 1 are preprints (arXiv:1811.05584, arXiv:2407.04835; no journal version found on arXiv or Crossref, 2026-12-07); nothing new for 1 < p < 2.
 - Evidence:
   - p = 1: T_1 = c_1 = √(2/π) is claimed (P120-Q1). Preprint (no journal version found): the L¹ constant is < π/2, i.e. T_1 > 2/π (arXiv:1811.05584).
   - 1 < p < 2: no new bounds were found.
@@ -465,7 +465,7 @@
   suggested angle=look for a counterexample: a valid cube inequality (Õ, F) proved by other means (e.g. Talagrand-type isoperimetry) whose least two-point supersolution exceeds F.
 
 ### P121-Q1: Exponentially many maximal self-avoiding paths (non-directed case)
-- Statement: For i.i.d. non-degenerate weights with values in a finite set Θ on ℤ^d (d ≥ 2), is there δ > 0 such that, for all large n, the number of weight-maximizing self-avoiding paths of length n from 0 is at most 2^{δn} with probability at most e^{−δn} (and similarly point to point)?
+- Statement: For i.i.d. weights with values in a finite set Θ on ℤ^d (d ≥ 2), is there δ > 0 such that, for all large n, the number of weight-maximizing self-avoiding paths of length n from 0 is at most 2^{δn} with probability at most e^{−δn} (and similarly point to point)?
 - Status: STILL OPEN.
 - Evidence:
   - None of the 6 citing works of Duminil-Copin–Kesten–Nazarov–Peres–Sidoravicius (Ann. Probab. 48 (2020)) treats self-avoiding or undirected maximal paths. They include Benjamini–Tzalik arXiv:2311.10014, Fukushima–Junk (PTRF 2022), a survey and theses.

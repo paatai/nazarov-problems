@@ -1,6 +1,6 @@
 # Paper audit 1 — paper/haar-lp-two-weight
 
-**Status line: IN PROGRESS (started 13:44 UTC; 14:20 UTC: blind derivations of items 1–6 done from statements only, comparison with the written proofs next). Audited `main.tex` md5 94153950ad0ffc69a6bacbca1f8d290d, `main.pdf` md5 9dd7f9abfee28b5d719eeb213a92062d.**
+**Status line: FINAL (VM clock: started 13:44 UTC, final save 14:12 UTC). Verdict: PASS WITH MINOR REVISIONS — two required one-line text fixes (R1 bibliography title, R2 unmatched parenthesis), seven optional changes. Duty 1: items 1–6 all VALID. Audited `main.tex` md5 94153950ad0ffc69a6bacbca1f8d290d and `main.pdf` md5 9dd7f9abfee28b5d719eeb213a92062d (unchanged from start to end of the audit).**
 
 Protocol for duty 1: the statements of all theorems, lemmas, propositions and remarks were extracted with the proof blocks and
 §9 removed (`/tmp/hlp_audit1/statements.txt`); items 1–6 were derived from these statements alone, and only then were the
@@ -36,7 +36,7 @@ finite A lies in some A_n, so by the triangle inequality (for 𝔑) and convexit
 finite A equal the suprema over (A_n), and these are nondecreasing in n. Fatou (a.e. limit) or norm convergence gives
 ‖T_σ(fw)‖ ≤ 𝔑‖f‖; conversely T^A_σ(fw) = ½(T_{σ′}(fw) + T_{σ″}(fw)) for σ′, σ″ = σ on A, ±1 off A, so
 𝔑 ≤ sup_σ‖T_σ(·w)‖. **Derived.** (Minor wording point: "σ′, σ″ … equal ±1 on A′ \ A" must be read, in the limit statement, as
-"±1 on D \ A"; see O-list.)
+"±1 on D \ A"; see O1.)
 
 **Item 4 (direct p = 2 case).** (i) For p = 2, ‖(Σ(a_Q⟨w⟩_Q)²χ_Q)^{1/2}‖²_{L²(v)} = Σ a_Q²⟨w⟩_Q²⟨v⟩_Q|Q| ≤ C_B1 Σ a_Q² w(Q), so
 [w,v]_{2,2} ≤ C_B1^{1/2} (with equality, by one Q). (ii) Upper bound by the splitting: Σ_1 by Lemma 4.1 (L^p(v)), Lemma 3.1(d)
@@ -59,18 +59,201 @@ of the bound in the random test, never above). With Prop. 6.1 and β_p = p−1:
 𝔑 ≤ [4p^{3/2}(p−1)³ + (p−1)C_Tr(p/2)^{1/2}max(1, 2γ_p) + 2^{1+1/p′}p(p−1) + ¼C_Tr(p)]·𝒦.
 Lower side: Theorem 5.1(iii)+(iv) give C_A1^{1/p} + C_A2^{1/p′} ≤ 2C_B1^{1/p} + β_p(C_B2^{1/p} + C_B3^{1/p′}) +
 ¼(C_B4^{1/p} + C_B5^{1/p′}) ≤ max(2, β_p)𝒦; Theorem 5.1(i),(ii),(v) give
-𝒦 ≤ [10 + (2 + 8β_p)(A_p^{−1} + A_{p′}^{−1})]·max-type combination of C_A1^{1/p}, C_A2^{1/p′} ≤ (…)·𝔑. **Derived** (to be
+𝒦 ≤ [10 + (2 + 8β_p)(A_p^{−1} + A_{p′}^{−1})]·max-type combination of C_A1^{1/p}, C_A2^{1/p′} ≤ (…)·𝔑. **Derived** (then
 compared with the written §9).
 
 ### Comparison with the written proofs, and verdicts
 
 | Item | Written proof | Agreement with the blind derivation | Verdict |
 |---|---|---|---|
-| 1 (§9) | §9, lines 677–696 | Same reductions: Λ ≤ p(p−1)K_3 (the paper says "p(p−1) ≥ 1"; ¼ ≤ p(p−1) is also used tacitly and holds), [w,v]_{p,p} ≤ p^{3/2}(p−1)K_3, the homogeneity count, the same γ_p, and "max ≤ sum" in (6.1) (I used max(1, 2γ_p); equivalent). The lower side: the five bounds of Thm 5.1(i),(ii),(v) displayed at line 681 are exactly mine, and C_A1^{1/p} + C_A2^{1/p′} ≤ max(2, β_p)𝒦 from (iii)+(iv) is correct. The p < 2 step uses 𝒦_{p′}(w,v) = 𝒦_p(v,w) (Lemma 2.2(ii)), correct. | **VALID** |
-| 2 (Thm 1.3(ii)) | proof at line 669–671 | Identical arithmetic; (s/4)(4/c_1) and (s/4)(c_2/c_1) as stated; agreement to 4·10⁻¹⁵ numerically. | **VALID** |
-| 3 (Rem. 2.1) | the remark itself | Identical. One wording point: in the "Conversely" sentence σ′, σ″ must be defined on all of 𝒟 (σ on 𝒜, ±1 off 𝒜), not only on 𝒜′ \ 𝒜 as in the first sentence; this is what the argument uses. Optional fix O1. | **VALID** (O1 optional) |
-| 4 (p = 2) | Lemma 4.2(c) (lines 346–348), Prop. 6.1 last paragraph (line 485), §9 line 692 | Identical: [w,v]_{2,2}² = sup⟨v⟩⟨w⟩ = C_B1; Lemma 4.3 with t = 2, A = C_B2 gives 2^{3/2}·2 = 4√2; β_2 = 1; Σ_3 constant 2^{3/2}·2 = 4√2. Remark: the plain Carleson embedding (Lemma 7.2 with t = 2) would give 2C_B2^{1/2}; the stated constant is valid, not sharp. | **VALID** |
-| 5 (Lemma 7.1, p ≤ 2) | lines 545–555 | Identical (Doob decomposition under P = w dx/w(J), drift ¼V_I r^v_I r^w_I, increments bounded by \|Δ_I v\|χ_I, Doob (p′)′ = p, Burkholder β_{p′} = β_p). No step uses p ≥ 2. | **VALID** |
-| 6 (Lemma 7.3 general; Rem. 7.5) | lines 576–582, 610–612 | Identical level-set proof (Ω_k = {φ_N > 2^k}, E(Q,k) = Q \ Ω_{k+1}, Carleson embedding with weight σ). No property of λ or t is used. Remark 7.5: 2(p′)′C_M^{1/p′} ≤ 2pΛ_p. | **VALID** |
+| 1 (§9) | §9, lines 677–696 | Same reductions: Λ ≤ p(p−1)K_3 (the paper says "p(p−1) ≥ 1"; ¼ ≤ p(p−1) is also used tacitly and holds), [w,v]_{p,p} ≤ p^{3/2}(p−1)K_3, the homogeneity count, the same γ_p, and "max ≤ sum" in (6.1) (I used max(1, 2γ_p); equivalent). The lower side: the five bounds of Thm 5.1(i),(ii),(v) displayed at line 680 are exactly mine, and C_A1^{1/p} + C_A2^{1/p′} ≤ max(2, β_p)𝒦 from (iii)+(iv) is correct. The p < 2 step uses 𝒦_{p′}(w,v) = 𝒦_p(v,w) (Lemma 2.2(ii)), correct. | **VALID** |
+| 2 (Thm 1.3(ii)) | proof at lines 669–671 | Identical arithmetic; (s/4)(4/c_1) and (s/4)(c_2/c_1) as stated; agreement to 4·10⁻¹⁵ numerically. | **VALID** |
+| 3 (Rem. 2.1) | the remark itself (line 193) | Identical. One wording point: in the "Conversely" sentence σ′, σ″ must be defined on all of 𝒟 (σ on 𝒜, ±1 off 𝒜), not only on 𝒜′ \ 𝒜 as in the first sentence; this is what the argument uses. Optional fix O1. | **VALID** (O1 optional) |
+| 4 (p = 2) | Lemma 4.2(c) (lines 346–348), Prop. 6.1 (line 465 and its proof), §9 line 694 | Identical: [w,v]_{2,2}² = sup⟨v⟩⟨w⟩ = C_B1; Lemma 4.3 with t = 2, A = C_B2 gives 2^{3/2}·2 = 4√2; β_2 = 1; Σ_3 constant 2^{3/2}·2 = 4√2. Remark: the plain Carleson embedding (Lemma 7.2 with t = 2) would give 2C_B2^{1/2}; the stated constant is valid, not sharp (O6). | **VALID** |
+| 5 (Lemma 7.1, p ≤ 2) | lines 541–555 | Identical (Doob decomposition under P = w dx/w(J), drift ¼V_I r^v_I r^w_I, increments bounded by \|Δ_I v\|χ_I, Doob (p′)′ = p, Burkholder β_{p′} = β_p). No step uses p ≥ 2. | **VALID** |
+| 6 (Lemma 7.3 general; Rem. 7.5) | lines 568–582, 610–612 | Identical level-set proof (Ω_k = {φ_N > 2^k}, E(Q,k) = Q \ Ω_{k+1}, Carleson embedding with weight σ). No property of λ or t is used. Remark 7.5: 2(p′)′C_M^{1/p′} ≤ 2pΛ_p. | **VALID** |
 
 **Summary of duty 1: items 1–6 all VALID; no required changes; one optional wording fix (O1).**
+
+## Duty 2 — the verified core as written
+
+Read line by line: Theorems 1.1–1.3 (lines 110–155) and every proof in §§2–9: Lemma 2.2; Lemmas 3.1–3.2; Lemmas 4.1–4.5;
+Theorem 5.1 with Propositions 5.2–5.3; Propositions 6.1–6.2 and Remark 6.3; Lemmas 7.1–7.4, the proof of Theorem 1.3(i) and
+Remark 7.5; Lemmas 8.1–8.3 and the proof of Theorem 1.3(ii); §9; also Remark 1.4(i) and Remarks 10.1–10.3. These were compared
+with the verified arguments recorded in `targets/haar-lp-two-weight/AUDIT.md` (constructor C Theorems 3–4, hostile audit C) and
+`targets/haar-lp-two-weight/blind_reconstruction.md`.
+
+1. **No mathematical error found.** Each proof follows the verified argument in mechanism, and every constant follows from the
+   stated inputs. Points checked in detail:
+   - §3: the identities for r^μ, θ^μ, λ^μ, D^μ, d^μ (Lemma 3.1), the four-term splitting Σ_1–Σ_4 and the duality identity (2.1)
+     (Lemma 3.2), re-derived by hand.
+   - Lemma 4.1: the martingale under μ dx/μ(J) with F_0 = 0; within one generation the supports are disjoint, so
+     |d_{k+1}|² = Σ c_I²|θ^μ_I|²; |θ^μ_I| ≤ 2χ_I; the last claim via E_kf − E_0f (constant 2β_t).
+   - Lemma 4.2: Khintchine plus Burkholder for the ℛ-bound; [w,v]_{p,p} ≤ 2(B_p/A_p)𝔑; C_B1 ≤ [w,v]^p_{p,p} by a single Q.
+   - Lemmas 4.3–4.5: constant 2^{1+1/t}t′A^{1/t} for t ≤ 2; constant t/(t−q) in Lemma 4.4. In Lemma 4.5(b), Treil's theorem is
+     applied with t = p/2 and (p/2)′ = s, so the second testing condition is (LT_p) with C_2^s = 4^s C_LT.
+   - Theorem 5.1 (Propositions 5.2–5.3): averaging over σ with Khintchine A_p, A_{p′} gives (B2), (B3). (B1) comes from
+     𝒜 = {Ĵ}, the parent of J, for which |T^𝒜_σ(χ_Jw)| = ½⟨w⟩_J on J. (B4) comes from σ_I = sgn(r^v_I r^w_I) together with
+     Lemma 4.1 and (B2). In (5.1) the ancestors contribute a constant bounded by ⟨w⟩_J (geometric series). The constants agree
+     with §9, line 680.
+   - Prop. 6.1: Σ_1 ≤ 4β_p²[w,v]_{p,p}, Σ_2 ≤ β_pK_par, Σ_3 ≤ 2^{1+1/p′}pβ_pC_B3^{1/p′}, Σ_4 ≤ ¼K_0.
+     Prop. 6.2: Steps 1–4 with K_1, K_2 as stated, and C_LT ≤ 4^{−s}(sK_2²𝔑²)^s ⇔ C_LT^{1/(2s)} ≤ (s/4)^{1/2}K_2𝔑.
+   - §7: Lemma 7.2 (layer cake and Doob; (t′)^t); Lemma 7.3 (2t′A^{1/t}); Lemma 7.4 ([w,v]² ≤ 𝔐 by L^{p/2}-duality).
+     Theorem 1.3(i) follows from C_MT ≤ C_B1^{p/((p−1)(p−2))}C_M and C_M ≤ Λ^{p′}; the last step uses C_B1^{1/p} ≤ Λ.
+   - §8: Lemma 8.1 gives c_1 = β(β−1)2^{β−3} = (p−1)(p−2)/(2^{2/p}p²) and c_2 = 2αβ = 4(p+2)(p−1)/p². Lemma 8.2 uses the second
+     differences of Φ_I = V_I^{1+2/p}W_I^{2−2/p}, with the cross term handled by (B5) and (e:MS). Lemma 8.3 (the bootstrap) gives
+     Θ ≤ ((s/4)K_Φ)^s on finite trees, and then N → ∞.
+   - §9: see item 1 above.
+2. **Constants versus the verified record.** The paper takes Burkholder's constant β_t = t*−1. This is exactly [Bu88,
+   Theorem 3.1] (checked in duty 4), which is two-sided and holds for Hilbert-space-valued martingales, so both directions used
+   in Lemma 4.1 are covered. The blind reconstruction kept an abstract admissible β_s (its line 125: (s*−1)max(B_s, A_s^{−1})),
+   which is at least the paper's value. Likewise, Prop. 6.2 has A_{p′}^{−1} where the blind reconstruction has √2 (its lines
+   395–409). Since 1 < p′ < 2 and A_t is nondecreasing, A_{p′} ≥ A_1 = 2^{−1/2}, so A_{p′}^{−1} ≤ √2. The paper's constants are
+   therefore those of the verified argument or smaller.
+3. **Code.** I reran `code/check_lemmas.py` single-threaded (the script sets OMP/OPENBLAS/MKL to one thread) on a copy in
+   `/tmp/hlp_audit1/code_copy/`: 20 checks, 0 failed, 4.25 s. The output is byte-identical to `code/check_lemmas.txt` (empty
+   diff).
+
+**Summary of duty 2: the core as written matches the verified arguments; constants correct; code reproduces; no required change.**
+
+## Duty 3 — wording versus status
+
+- **Abstract (line 47).** It reports the [NTV97] expectation correctly ("strong indications … would not be equivalent"). The
+  result is stated for "the copied list", and the abstract says which copy: C_B2 and C_B3 are square-function testing
+  constants. The relation to [NTV99] is only "discussed". No overclaim.
+- **Novelty (line 159).** Theorem 1.2 is described as "assembled from known tools … We did not find the statement in the
+  literature". Theorems 1.1, 1.3 and 5.1 are "new as far as we can tell", which is the required phrasing. A grep finds no
+  "first", "resolve", "settle", "disprove" or "refute" applied to the paper's own results.
+- **§1.4 (lines 167–182) is neutral.**
+  - (a) gives both readings of the p. 911 sentence and states what the results do not cover (sequences a that are unbounded
+    or not bounded away from 0).
+  - (b) attributes Nazarov's example to Vuorinen's report and says that it is not in print.
+  - (c)–(e) describe the other works accurately and claim only consistency with them.
+  - The closing summary is neutral.
+- **Scope is clear.**
+  - The results concern the family {T_σ} (Remark 1.4, §1.4(a)).
+  - They extend only to bounded sequences a (Remark 10.2).
+  - Other L^p copies of the Carleson conditions are not considered (Remark 1.4(iii)).
+  - The proof's constant blows up as p ↓ 2 (Remark 10.3).
+  - The open questions are in §10.
+- **Consistency with STATUS.md.**
+  - Every claim marked BEYOND items 1–6 is now blind-checked VALID (duty 1).
+  - Remark 8.4 quotes the bound of an alternative route without proof and says so ("we do not reproduce it"). That is item 9,
+    assigned to audit 2.
+- **Hostile auditor's recommendation.** The recommendation of an independent expert reading is respected in the sense
+  required: novelty is hedged, and the discussion of the conflict with [NTV99] is conditional and attributed.
+- **Optional wording points.**
+  - O3: §9, "the quantitative form".
+  - O4: line 239, "first proved in [LSU]".
+  - O5: open question 4, "does not suffice".
+
+## Duty 4 — citations and quotations
+
+**Sources.**
+- [NTV97]: `data/src/P011/main.tex`, plus my own compile in `/tmp/hlp_audit1/ntv97/` (36 pp.).
+- [NTV99]: the published full text, retrieved through DOI 10.1090/S0894-0347-99-00310-0 by a search service. The publisher's
+  PDF download was refused (HTTP 403).
+- [Tr], [LT], [Vu17], [Vu16], [ALSU]: arXiv sources 1201.1455, 1507.05570, 1504.05759, 1412.2127 and 2301.10046, kept in
+  `/tmp/hlp_audit1/src/`. Theorem numbers for [LT] and [Vu17] were taken from the compiled `.aux` files.
+- [Bu88]: the full text on numdam.
+- [NTV08]: arXiv math/0702758.
+- Journal data: the arXiv API, Crossref and publisher pages.
+
+| Citation in the paper | Source | Result |
+|---|---|---|
+| [NTV97] quotation (line 68) | `data/src/P011/main.tex` lines 2430–2437 | verbatim (only line breaks differ) |
+| "Section 10, 'Concluding remarks', item 1 … p. 35 of arXiv:math/9711209v1" (line 66) | `\setcounter{section}{-1}` (line 82) makes "Concluding remarks" §10; p. 35 of 36 in my compile; arXiv lists only v1 | correct (but see R2 for the parenthesis) |
+| Cotlar–Sadosky continuation (line 70) | lines 2439–2440, "(see [CS2])"; [CS2] is the paper's [CS] | accurate |
+| (A1), (A2) at p = 2 = [NTV97, Thm 0.1] | lines 289–300 (local testing, normalized by 1/\|J\|) | correct |
+| (B1)–(B5) at p = 2 = [NTV97, Thms 0.2–0.3]; T_0 with α_I = \|r^v_I r^w_I\|\|I\| | lines 310–372 | correct; (B1) is NTV's condition (1) itself, so "multiplied by \|J\|" applies only to (B2)–(B5) (O2) |
+| [NTV99, p. 911] quotation (line 72) | published text, introduction | wording identical (the dashes are em-dashes in print). The sentence is about 950 words into the introduction of an article on pp. 909–928, which fits p. 911; the retrieved text has no page markers, so the page is plausible but not independently confirmed |
+| [NTV99, §4] as described in §1.4(a) | published §4: T_0(a) for an arbitrary sequence a; the theorem for a fixed sequence of positive numbers and all σ, with testing over ℝ; "At the present moment we are unable to answer this question for an individual operator T_0(a). We are quite sure that in general the answer is negative" | accurate ("called there the main result" matches p. 911) |
+| [NTV08], individual multipliers at p = 2 | Thm 1.2 (band operators) | accurate |
+| [Tr, Thm 2.1] (paper's Thm 2.3) | Treil source | statement and hypotheses match. For "first proved in [LSU]" (line 239), Treil's footnote also mentions an unpublished manuscript of Nazarov covering all p (O4) |
+| [LT] Thm 1.8 (p ≤ 2, one testing condition), Thm 1.9 (p > 2, plus adjoint testing), §3 (triadic counterexample, Lebesgue/Cantor, symbol independent of the measures) | LT source and `.aux` | accurate; (LT_p) is their adjoint testing condition up to the factor 4^s |
+| [Vu17] §3 (quadratic 𝒜_{p,q}), Lemmas 3.1, 3.2, Thm 4.1, Thm 5.1, §1 | source and `.aux` | accurate (Cor. 5.3 could also be mentioned, O7) |
+| [Vu16] §1 quotation, §4 paraphrase | source | verbatim / accurate |
+| [ALSU] Remark 2 quotation; the construction (two-tailed A_p, both L^p testing conditions, unboundedness from the failure of the HV quadratic Muckenhoupt condition) | source | verbatim / accurate; four authors correct |
+| [Bu88, Thm 3.1], β_t = t*−1 (line 222) | Astérisque 157–158, 75–94, Thm 3.1: (p*−1)^{−1}‖S(f)‖_p ≤ ‖f‖_p ≤ (p*−1)‖S(f)‖_p for H-valued martingales | exact |
+| [Bu66] (constant depending on t); Doob (constant t′); Khintchine (A_t = 1 for t ≥ 2, B_t = 1 for t ≤ 2 by Hölder; optimal constants in [Haa]) | standard | correct |
+| [Sa], [St], [Du], [HV], [Ha] | as used in Lemma 7.3, Remark 6.3, Remark 8.4, §1.4(c), §1.4(e) | appropriate |
+
+**Bibliographic data.** These entries agree with the publisher or arXiv records:
+
+| Entry | Data |
+|---|---|
+| ALSU | J. Anal. Math. 156 (2025), no. 1, 27–33 |
+| LT | J. Funct. Anal. 275 (2018), no. 1, 45–72 |
+| Vu16 | J. Fourier Anal. Appl. 22 (2016), no. 5, 1059–1075 |
+| Vu17 | Studia Math. 237 (2017), no. 1, 25–56 |
+| Tr | Abel Symp. 9, 185–195 |
+| Hä | Israel J. Math. 219 (2017), no. 1, 71–114 |
+| HV | Mathematika 64 (2018), 284–302 |
+| NTV08 | Math. Res. Lett. 15 (2008), no. 3, 583–597 |
+| NTV99 | J. Amer. Math. Soc. 12 (1999), no. 4, 909–928 |
+| Sa | Studia Math. 75 (1982), no. 1, 1–11 |
+| Du | Illinois J. Math. 6 (1962) |
+| Bu88 | Astérisque 157–158 (1988), 75–94 |
+| LSU | arXiv:0911.3437 |
+
+For Hä, the published title says "operator-valued", as the paper has it; only the arXiv title says "vector-valued".
+
+**One error.** The title of [NTV97] in the preprint is "Bellman functions and two weight inequalities for Haar multipliers",
+without the leading "The" (arXiv record and `\title` at lines 58–59 of the source). The paper's entry (line 765) has "The Bellman
+functions …"; the "The" belongs to the published JAMS title. See R1.
+
+## Duty 5 — build and writing rules
+
+- **Build.** Three pdflatex passes in `/tmp/hlp_audit1/build/` all exited with code 0. `main.log` has 0 matches for LaTeX,
+  Package, Class or Font warnings, undefined references, and overfull or underfull boxes. The log ends with "Output written on
+  main.pdf (16 pages, 473812 bytes)".
+- **Committed PDF matches the source.**
+  - The `pdftotext -layout` outputs of the rebuilt and committed PDFs are identical (empty diff).
+  - All 16 pages rendered at 50 dpi have identical PNG md5 sums.
+  - The fonts are the same; only CreationDate and ModDate differ.
+- **Author line and metadata.**
+  - The source has `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and the title page and running heads show exactly
+    "Curated by Paata Ivanisvili".
+  - PDF Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty, as are Subject and Keywords.
+  - There is no XMP stream and no PTEX.Fullbanner.
+- **Last line before the bibliography** (line 727) is exactly "This work was done with Grok Bot and Cursor agents." It is
+  followed by a blank line and `\begin{thebibliography}`. In the PDF it is the last text before "References".
+- **No other company, lab, product or agent name** appears in `main.tex` or in the PDF text. The grep's only other hits were
+  "llm" inside "Bellman".
+- **Typo found while reading.** Line 66 has an unmatched closing parenthesis, visible in the PDF (p. 2: "… item 1), p. 35 of
+  arXiv:math/9711209v1) they wrote:"). See R2.
+
+## Verdict: **PASS WITH MINOR REVISIONS**
+
+The mathematics is correct as written. Items 1–6 are all VALID, the core matches the verified record with correct constants,
+and the code reproduces. The wording is neutral and novelty is hedged as required. The build is clean and the writing rules
+are met. Two one-line text fixes are required.
+
+### Required changes
+
+- **R1** (bibliography, `main.tex` line 765, entry [NTV97]). Replace
+  `\emph{The Bellman functions and two weight inequalities for Haar multipliers}, preprint (1997)` by
+  `\emph{Bellman functions and two weight inequalities for Haar multipliers}, preprint (1997)`.
+- **R2** (§1.1, `main.tex` line 66). Replace
+  `(Section~10, ``Concluding remarks'', item~1), p.~35 of arXiv:math/9711209v1) they wrote:` by
+  `(Section~10, ``Concluding remarks'', item~1, p.~35 of arXiv:math/9711209v1) they wrote:`.
+
+### Optional changes
+
+- **O1** (Remark 2.1, line 193). Replace "Conversely, the identity with $\cA'=\cA_n$, $n\to\infty$, gives" by "Conversely, if
+  $\sigma',\sigma''$ agree with $\sigma$ on $\cA$ and equal $+1$ and $-1$, respectively, on $\cD\setminus\cA$, the identity with
+  $\cA'=\cA_n$, $n\to\infty$, gives".
+- **O2** (line 106). Replace "and \eqref{B1}--\eqref{B5} are the conditions of \cite[Theorems~0.2 and~0.3]{NTV97} multiplied by
+  $|J|$" by "\eqref{B1} is condition~(1) of \cite[Theorem~0.2]{NTV97}, and \eqref{B2}--\eqref{B5} are the remaining conditions
+  of \cite[Theorems~0.2 and~0.3]{NTV97} multiplied by $|J|$".
+- **O3** (§9, line 694). "This is the quantitative form of" → "This is a quantitative form of".
+- **O4** (line 239). "for general $t$ it was first proved in \cite{LSU}" → "for general $t$ it was proved in \cite{LSU}". Treil
+  also mentions an unpublished manuscript of Nazarov that covers all t.
+- **O5** (§10, open question 4, line 722). "scalar testing does not suffice (Nazarov's example, as reported in \cite{Vu16})" →
+  "scalar testing is reported not to suffice (Nazarov's unpublished example, as reported in \cite{Vu16})". This matches §1.4(b),
+  which says the example is not in print.
+- **O6** (Prop. 6.1, p = 2 clause, and §9, line 694). The Σ_2 constant 4√2C_B2^{1/2} can be improved to 2C_B2^{1/2} by
+  Lemma 7.2 with t = 2. This is cosmetic; the stated constant is correct.
+- **O7** (§1.4(e)). Optionally also cite [Vu17, Corollary 5.3]: the family of all shifts with parameters (m, n) is ℛ-bounded if
+  and only if the quadratic testing conditions and the quadratic 𝒜_{p,q} condition hold. Low priority; the present citation of
+  Theorem 5.1 is accurate.

@@ -30,3 +30,10 @@ match and the sheet rebuilt with `scripts/build.sh <id>`.
     (P037-Q1 alone).
   - Sheet N063 already lists the $\mathcal S$-part as solved and states what remains. Its header still shows the yaml
     value STILL OPEN.
+
+## 2. N177 — `status_refs[0].label` (author list)
+- Old: `A. Czemerinski, A. Mikheyenko, N. Tannas, ..., arXiv:2607.22306 (unrefereed 2026 preprint); claims a solution, with a matching lower bound`
+- New: `A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, arXiv:2607.22306 (unrefereed 2026 preprint); claims a solution, with a matching lower bound`
+- Evidence: arXiv abstract page https://arxiv.org/abs/2607.22306 (v1, 24 Jul 2026), `citation_author` entries: Czemerinski, Alex;
+  Mikheyenko, Alexander; Tannas, Noah; Yao, Philip (four authors). Sheet N177 (`\bibitem{CMTY}`) and
+  `catalog/openness/F_operators_pde.md` (N177 block, Evidence) already list the four authors. No status change.

@@ -19,33 +19,33 @@
 
 ## b1 (weights)
 - N024: upper bound written as ((p+1)/(p−1))^n — openness file says (p/(p−1))^n for rectangles (product examples) — CHECK against
-  P107 and fix; n=1 sharpness is a project claim (maximal-lower-bound target), not yet verified.
-- P087 reference [Le] points to Lerner's A₂ paper (possibly a wrong reference in the source; quoted as printed).
-- Openness-file citation fixes: Rahm–Spencer is 2018 (not 2017); P109's "Stein–Weiss" should be N. J. Weiss, TAMS 140 (1969) 35–54.
-- N020, N021, N031, N032 rely on unrefereed preprints (UNCLEAR). N005: "five conditions" is an interpretation.
+  P107 and fix; n=1 sharpness is a project claim (maximal-lower-bound target), not yet verified. — DONE: both bounds are right but rest on different facts. The sheet's ((p+1)/(p−1))^n comes from the indicator of a cube (‖M1_{[0,1]}‖_p^p=(p+1)/(p−1)); the openness (p/(p−1))^n uses the n=1 argument of the openness check. P107 (arXiv PDF, §1.2) gives no upper bound. Sheet kept; A2_weights.md now states the dependence, and its stale summary table now lists P089-Q2/P107-Q2 as STILL OPEN, as in the block.
+- P087 reference [Le] points to Lerner's A₂ paper (possibly a wrong reference in the source; quoted as printed). — DONE: confirmed — data/src/P087/main.tex \bibitem{Le} = Lerner, 'A simple proof of A₂ conjecture', IMRN 2012, while Lerner's bump-conjecture paper is the source's [Ler] (arXiv:1202.1860). N020 already explains this; note added to the Location line of catalog/papers/P087.md (quote unchanged).
+- Openness-file citation fixes: Rahm–Spencer is 2018 (not 2017); P109's "Stein–Weiss" should be N. J. Weiss, TAMS 140 (1969) 35–54. — DONE: Rahm–Spencer → Israel J. Math. 223 (2018), no. 1, 197–204 (Crossref: print Feb 2018) in A1_bellman.md (also year added in catalog/papers/P077.md, with Lerner PAMS 150 (2022)); Stein–Weiss: Crossref lists 'On the convergence of Poisson integrals', TAMS 140 (1969) 35–54 as E. M. Stein and N. J. Weiss, so the name stays; full citation added in A2_weights.md and catalog/papers/P099.md (P109 bib prints 'J. N. Weiss', 1960, 39–54). N026 already correct.
+- N020, N021, N031, N032 rely on unrefereed preprints (UNCLEAR). N005: "five conditions" is an interpretation. — KEPT: already stated in the sheets (N020/N021 'The claim (why UNCLEAR)' paragraphs, N031 'Conditional' on the Domelevo–Petermichl preprint, N032 'preprint, August 2026, unrefereed'); N005 carries an 'Interpretation note'. No change.
 
 ## b8 (probability)
-- FIXED: Constr. Approx. volume 333 → 33 (master list + yaml; PDFs N185/N186 used the correct volume per writer).
-- FIXED: "O. Amir" → "G. Amir" (Gideon Amir) in targets/lp-consensus/NOTE.md.
-- Catalog P047 lemma numbers should be 4 and 9; catalog P054 equation should be (9); catalog P120 writes T_p ≥ 2/π but correct is (2/π)^p.
+- FIXED: Constr. Approx. volume 333 → 33 (master list + yaml; PDFs N185/N186 used the correct volume per writer). — DONE: verified. Crossref DOI 10.1007/s00365-010-9108-5 gives Constr. Approx. 33 (2011), no. 3, 331–363. problems.yaml, data/master_list.json and the N185/N186 sheets have 33. The only remaining '333' is in catalog/batches/G_prob_comb_misc.json, which is outside the allowed files (reported).
+- FIXED: "O. Amir" → "G. Amir" (Gideon Amir) in targets/lp-consensus/NOTE.md. — DONE: verified (read-only). arXiv:2508.19411 lists Gideon Amir; targets/lp-consensus/NOTE.md, N217, N218 and catalog/papers/P142.md all have G. Amir; no 'O. Amir' left outside this file.
+- Catalog P047 lemma numbers should be 4 and 9; catalog P054 equation should be (9); catalog P120 writes T_p ≥ 2/π but correct is (2/π)^p. — DONE: P047 Lemma 1 → 4 and Lemma 5 → 9 (arXiv v3 PDF: Lemma 4 series representation, Lemma 9 reduction to n ∈ bℕ); P054: the DLTT bound is (7), not (1.4), and Borwein–Erdélyi is (9) (arXiv v1 PDF), both fixed; P120 already reads T_p ≥ (2/π)^p with the normalization note (source (3) and (42) checked), no change.
 - P121 "non-degenerate" hypothesis unnecessary. Rahman–Virág is arXiv:1402.0485 (not 1402.0258). arXiv:1811.05584 called refereed —
-  no journal version found.
-- N194 UNCLEAR though Ferudun's argument looks correct; N200/N201 PARTIALLY SOLVED despite unverified AI-assisted Zenodo claims.
+  no journal version found. — DONE: P121 theorems assume only i.i.d. weights with values in a finite set (source §2: degenerate case 'trivial'), so the hypothesis was removed in catalog/papers/P121.md and G_prob_comb.md (N211 'Our progress' not touched). Rahman–Virág arXiv:1402.0485 confirmed (arXiv API), and no 1402.0258 is left. arXiv:1811.05584 has no journal version on arXiv or Crossref; the P120-Q2 status line no longer calls it refereed.
+- N194 UNCLEAR though Ferudun's argument looks correct; N200/N201 PARTIALLY SOLVED despite unverified AI-assisted Zenodo claims. — KEPT: N194 follows the status policy (catalog/INSTRUCTIONS_openness.md: claims only in AI-assisted unrefereed preprints → UNCLEAR). N200/N201 PARTIALLY SOLVED rests on refereed results (CNP 2013 d=2; Gopalkrishnan–Miller–Shiu 2014; Xu, J. Math. Biol. 92 (2026), no. 5, 74, Crossref-verified), not on the Zenodo claims, which the blocks list only as context. No change.
 
 ## b6 (uncertainty)
-- PDFs use published translation data for P004–P007, P014 (yaml has Russian-original/draft titles) — fine.
+- PDFs use published translation data for P004–P007, P014 (yaml has Russian-original/draft titles) — fine. — KEPT: no action requested (sheets use the published translations; yaml titles left to the coordinator).
 - N125 (P005-Q1): STILL OPEN in corrected form; the summary table at the top of catalog/openness/E1_uncertainty.md still says
-  "SOLVED 2" (stale) — fix the table in cleanup. The π/2 refutation is project target abn-constant (audit running).
-- N146 (P026-Q1): literal |E|^c fails by factor 2^{c−1} (mini-observation O2, unaudited).
-- Sartori theorem numbering differs between versions; Tijdeman "Indag. Math. 74" is volume 33; P026 misprints P022's arXiv number.
+  "SOLVED 2" (stale) — fix the table in cleanup. The π/2 refutation is project target abn-constant (audit running). — DONE: summary of catalog/openness/E1_uncertainty.md recounted from the block status lines: SOLVED 1, PARTIALLY SOLVED 2, STILL OPEN 16, UNCLEAR 5 (24). P005-Q1 moved to STILL OPEN, and the summary marks the π/2 refutation as a project observation. (P005-Q1 is N131, not N125.)
+- N146 (P026-Q1): literal |E|^c fails by factor 2^{c−1} (mini-observation O2, unaudited). — KEPT: arithmetic checked (ratio → 2^{c−1}). The observation is no longer unaudited: targets/mini-observations/AUDIT.md has O2 VALID WITH FIXES and O2′ (no bound κ(c)|E|^c). N146's Previous results still says 'audit pending' and calls κ(c)|E|^c open, which conflicts with its own 'Our progress'. Reported, not rewritten (project result).
+- Sartori theorem numbering differs between versions; Tijdeman "Indag. Math. 74" is volume 33; P026 misprints P022's arXiv number. — DONE: Sartori locators checked in the arXiv v3 source (Theorem 4.3 'Nazarov', Appendix A), and 'arXiv v3 numbering' added in E1 (sheets N127/N128/N132 already say v3). Tijdeman → Nederl. Akad. Wetensch. Proc. Ser. A 74 = Indag. Math. 33 (1971) 1–7 (zbMATH 0211.09201) in E1. P026's 'arXiv CA/0208238' for P022 is a misprint for math/0208233 (arXiv API); note added in catalog/papers/P026.md.
 
 ## b7 (approximation / operators / PDE)
 - Catalog corrections (PDFs follow the papers): P046 F(t) = (∫_0^t G)^{-1}; P096 equations (1.7)–(1.10); arXiv:2112.06416 is by
   Hyungjun Choi; arXiv:2405.02607 is Chen–He–Li–Yan; arXiv:2512.18677 has five authors; P044 Abi-Khuzam constant log(16/|φ(0)|^4),
-  Shayya bound C/log(N/π); P048 bound 2π(n−1+√n) conflated with 2π(2n−1); P057 trigeq is (7.7), Bernstein Acta Math. vol. 37.
-- P038, P062 openness restatements differ from the papers (check).
+  Shayya bound C/log(N/π); P048 bound 2π(n−1+√n) conflated with 2π(2n−1); P057 trigeq is (7.7), Bernstein Acta Math. vol. 37. — DONE: P046 restatement now F(t)=(∫_0^t G)^{-1} (eqs. (85), (97)); P096 cites Thm 1.2, (1.7)–(1.10); Choi already correct; Chen–He–Li–Yan fixed in E2_approx_fourier and N159 bibitem (JFA 288 (2025) 110853); 2512.18677 five authors already in E2/N163 (two catalog/attributed files outside scope, reported); P044: F_operators_pde now has Shayya C/log(N/π) and Abi-Khuzam log(16/|φ(0)|^4), Thm 1(i); P048 both bounds separated; P057 trigeq (7.7); Bernstein Acta Math. 37 already correct in N155/N156 (Crossref 10.1007/BF02401828).
+- P038, P062 openness restatements differ from the papers (check). — DONE: E2_approx_fourier P038-Q2 now states the BM energy theorem as in P038 §3.4 p. 730 (L^p_ω, p<∞, and full admissibility of ω_ε, not of ω); P062-Q1 formula corrected to t^{d/p}‖T_m[η(t·)]‖_p (HNS (1.1)); P062-Q2 now uses a compact interval I as in HNS (1.2); P038-Q1 agreed.
 - N153, N158, N177 rest on unrefereed 2026 preprints (UNCLEAR). N170 partial status: supported by published entropy/kinetic theory
-  (Alibaud 2007; Alibaud–Andreianov–Ouédraogo 2020) — OK.
+  (Alibaud 2007; Alibaud–Andreianov–Ouédraogo 2020) — OK. — DONE: statuses stay UNCLEAR (policy in catalog/INSTRUCTIONS_openness.md); rechecked 2026-12-07: arXiv:2611.12830 (Zhang) v1, arXiv:2607.22306 v1, Zenodo 10.5281/zenodo.20318611 (Dahlke, preprint) have no journal version; Tao arXiv:2512.12455 is "J. Anal. Math. (to appear)" only per arXiv:2611.12830 [Tao25] (E2 updated); N177 yaml label elides P. Yao (CLEANUP_YAML_CHANGES #2); a tracker name in the P062-Q2 block replaced by a neutral description. N170 not changed.
 
 ## b2 (Riesz / nonhomogeneous)
 - P030-Q2 dates NTV to IMRN 1997; it is Acta Math. 190 (2003). P049 swaps titles of arXiv:2106.00303 and 2106.00680.

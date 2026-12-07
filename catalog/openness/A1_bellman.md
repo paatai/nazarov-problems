@@ -362,7 +362,7 @@ WebSearch (5 results per query):
     - loglog bumps under ε-conditions: P087 itself;
     - separated bumps with an extra penalty: M. Lacey, Hokkaido Math. J. 45 (2016) 223–242, DOI 10.14492/hokmj/1470139402;
     - separated entropy bumps with the square α²: S. Treil and A. Volberg, Adv. Math. 301 (2016) 499–548, DOI 10.1016/j.aim.2016.06.021;
-    - M. Lacey and S. Spencer, Concr. Oper. 2 (2015), DOI 10.1515/conop-2015-0003; R. Rahm and S. Spencer, Israel J. Math. 223 (2017) 197–204, DOI 10.1007/s11856-017-1613-9;
+    - M. Lacey and S. Spencer, Concr. Oper. 2 (2015), DOI 10.1515/conop-2015-0003; R. Rahm and S. Spencer, Israel J. Math. 223 (2018), no. 1, 197–204, DOI 10.1007/s11856-017-1613-9;
     - A. Lerner, "On separated bump conditions for Calderón–Zygmund operators", Proc. Amer. Math. Soc. 150 (2022) 1197–1208, DOI 10.1090/proc/15712, arXiv:2008.05866, improved bounds.
 - Most recent confirmation of openness: Lerner, Proc. Amer. Math. Soc. 150 (2022): "This conjecture is still open. In the particular case when A(t) = t^p/log^{1+ε}(e+t) it was confirmed in [2, 5, 6]; in general, (5.1) and (5.2) represent the currently best known bounds towards this conjecture." No refereed paper after 2022 changes this.
 - Best known results now: refereed results are log bumps and iterated log bumps under extra conditions, Lerner's 2022 bounds, and Treil–Volberg's entropy bumps with α². The full conjecture is claimed (unrefereed).

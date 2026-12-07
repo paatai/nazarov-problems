@@ -1,0 +1,16 @@
+N=8 h=0.5 start=square: grid(g=4) 3.3156; fine 3.3550 (+-0.008); |R|=64; 3.1s
+N=8 h=0.5 start=full_box: grid(g=4) 3.9420; fine 3.9376 (+-0.001); |R|=99; 3.2s
+N=8 h=0.5 start=random_half: grid(g=4) 6.5890; fine 6.9715 (+-0.000); |R|=137; 3.3s
+N=8: ||Q_N|| = 3.3550; (ln N)^2 = 4.324; ln N = 2.079
+N=12 h=0.5 start=square: grid(g=4) 3.9323; fine 3.9831 (+-0.010); |R|=144; 5.2s
+N=12 h=0.5 start=full_box: grid(g=4) 4.8757; fine 5.1673 (+-0.059); |R|=576; 4.7s
+N=12 h=0.5 start=random_half: grid(g=4) 9.4475; fine 9.9964 (+-0.000); |R|=302; 5.9s
+N=12: ||Q_N|| = 3.9831; (ln N)^2 = 6.175; ln N = 2.485
+N=16 h=0.5 start=square: grid(g=4) 4.4018; fine 4.4615 (+-0.012); |R|=256; 7.8s
+N=16 h=0.5 start=full_box: grid(g=4) 5.3760; fine 5.7091 (+-0.067); |R|=1024; 7.0s
+N=16 h=0.5 start=random_half: grid(g=4) 12.2466; fine 12.9329 (+-0.000); |R|=577; 15.4s
+N=16: ||Q_N|| = 4.4615; (ln N)^2 = 7.687; ln N = 2.773
+N=24 h=0.5 start=square: grid(g=4) 5.1086; fine 5.1820 (+-0.015); |R|=576; 16.4s
+N=24 h=0.5 start=full_box: grid(g=4) 6.1227; fine 6.5187 (+-0.080); |R|=2304; 15.5s
+N=24 h=0.5 start=random_half: grid(g=4) 18.4630; fine 18.9993 (+-0.000); |R|=1307; 76.8s
+N=24: ||Q_N|| = 5.1820; (ln N)^2 = 10.100; ln N = 3.178

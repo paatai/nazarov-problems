@@ -94,7 +94,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 - Statement: for CZ kernels and measures with \(\mu(B(x,r))\le r^d\), decide all implications and non-implications among four conditions. (W1) is \(|\langle T\chi_Q,\chi_Q\rangle|\le C\mu(AQ)\); (W2) is the dilated cross version with \(\chi_{aQ},\chi_Q\); (W3) and (W4) are the analogues with balls.
 - Status: STILL OPEN (low confidence and low interest: no later paper addresses it).
 - Evidence: later nonhomogeneous T1/Tb theory (NTV, Tolsa's monograph) fixes one weak-boundedness formulation; no comparison of these four variants was located. The source itself says no counterexamples were constructed.
-- Most recent confirmation of openness: none beyond the source paper (NTV, IMRN 1997); no 2023–2026 paper mentions the question.
+- Most recent confirmation of openness: none beyond the source paper (NTV, "The Tb-theorem on non-homogeneous spaces", Acta Math. 190 (2003), no. 2, 151–239, DOI 10.1007/BF02392690, §0.3.3, p. 167); no 2023–2026 paper mentions the question.
 - Best known results now: none specific.
 - Searches done: OpenAlex citing P030 (368, titles keyword-filtered for "weak boundedness"); OpenAlex full text "weak boundedness property" (189, first 100 titles scanned, nothing relevant); WebSearch "weak boundedness property cubes balls non-doubling measure counterexample Calderón–Zygmund" (nothing relevant); 2026-12-06.
 - Attack assessment: precision=precise; tractability=medium; key difficulty=little interest, and possibly folklore; suggested angle=build non-doubling measures concentrated near cube faces versus spheres to separate the cube and ball conditions.

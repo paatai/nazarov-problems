@@ -84,11 +84,12 @@ $\|A\|$ is invariant under translations of $A$ and under $A\mapsto UA$, $U\in GL
 
 | id | claim | status |
 |---|---|---|
-| C1 | (C) for all bounded $W$ containing a ball (fixed $n$) ⟺ (Q$^*_n$); a counterexample may be taken $W$ = cube ∪ countable set of rational points | [to prove] |
-| C2 | Coset monotonicity: $\|A\cap(a+\Gamma)\|\le\|A\|$ for every subgroup $\Gamma\le\mathbb Z^n$ | [to prove] |
-| C3 | Convex $K\subset\mathbb R^n$ containing a ball of radius $\rho\ge2$: $\|\mathbb Z^n\cap K\|\ge c_n\ln^n\rho$, uniform in position and diameter (re-proof of Yudin) | [to prove] |
-| C4 | $n=2$: $W$ with a polynomially fat extreme in some lattice direction (e.g. star-shaped w.r.t. a ball) satisfies (C) | [to prove] |
-| C5 | $W\supset K$ convex body, $\Lambda_N(W\setminus K)$ covered by $\le N^{1-\varepsilon}$ hyperplanes ⇒ $L_N(W)\ge c\,\varepsilon^n\ln^nN$ | [to prove] |
-| C6 | $n=2$, piecewise-$C^2$ domains satisfy (C) (from Liflyand Thm 1.3 and the polygon bound; hypotheses to be checked) | [to prove] |
-| C7 | Numerics: local search for small-norm $R$ with $[0,N)^2\subset R\subset[-CN,CN]^2$ | [numerical] (to do) |
+| C1 | (C) for all bounded $W$ containing a ball (fixed $n$) ⟺ (Q$^*_n$); a counterexample may be taken $W$ = cube ∪ countable set of rational points | [to prove]; proof written in `constructor_A.md` Thm 1, Cor 1.1 (§2), with (Q$^*_n$)⇒(Q$^*_{n-1}$); awaiting audit |
+| C2 | Coset monotonicity: $\|A\cap(a+\Gamma)\|\le\|A\|$ for every subgroup $\Gamma\le\mathbb Z^n$ | [to prove]; proof written in `constructor_A.md` Lemma 2 (§3), standard; awaiting audit |
+| C3 | Convex $K\subset\mathbb R^n$ containing a ball of radius $\rho\ge2$: $\|\mathbb Z^n\cap K\|\ge c_n\ln^n\rho$, uniform in position and diameter (re-proof of Yudin) | [to prove]; proof written in `constructor_A.md` Prop 3 (§4) for $\rho\ge64^{n-1}$ with $c=C_0^n/(6^{n-1}n!)$ and $\ln(\rho/64^{n-1})$; smaller $\rho$ from $\|A\|\ge1$; awaiting audit |
+| C4 | $n=2$: $W$ with a polynomially fat extreme in some lattice direction (e.g. star-shaped w.r.t. a ball) satisfies (C) | [to prove]; proof written in `constructor_A.md` Thm 4, Cor 4.1 (§5): condition (H); covers star-shaped w.r.t. a disc, $\Omega\subset W\subset\bar\Omega$ with $\Omega$ Lipschitz, polygons, polynomial cusps; $n$-dimensional variant Thm 4′; awaiting audit |
+| C5 | $W\supset K$ convex body, $\Lambda_N(W\setminus K)$ covered by $\le N^{1-\varepsilon}$ hyperplanes ⇒ $L_N(W)\ge c\,\varepsilon^n\ln^nN$ | [to prove]; proof written in `constructor_A.md` Thm 5 (§6), also for $W_0$ satisfying (H) when $n=2$; awaiting audit |
+| C6 | $n=2$, piecewise-$C^2$ domains (finitely many pieces) satisfy (C) | [conditional on Liflyand Thm 1.3 as stated in Liflyand (2006), hypotheses not re-checked in [L2,3], and the polygon bound]: a piece with a point of non-zero curvature gives $\gtrsim N^{1/2}$; otherwise $W$ is a polygon |
+| C7 | Numerics: local search for small-norm $R$ with $[0,N)^2\subset R\subset[-CN,CN]^2$ | [numerical] `constructor_A.md` §8: greedy and annealing searches ($N\le32$) found no superset of $Q_N$ with smaller norm |
 | C8 | (Q$^*_2$) itself | open |
+| C9 | (C) for Example O of `constructor_A.md` §7 (square ∪ four polygonal cusps of width $e^{-1/s}$): the smallest case not covered by C3–C6 | open; [numerical] $L_N/\ln^2N\in[0.95,1.11]$ for $16\le N\le384$, while the one-direction fibre sum grows like $\approx2.2\ln N$ (`constructor_A.md` §8) |

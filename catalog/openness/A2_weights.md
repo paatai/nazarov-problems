@@ -221,7 +221,7 @@ Search results:
 - Statement: for each \(Q\), is \(\sup_{|\varepsilon_J|\le1}\) of the weighted weak-type constant over \([w]_{A_1}\le Q\) equal to the supremum over \(\varepsilon_J\in\{-1,1\}\)?
 - Status: PARTIALLY SOLVED (equal up to an absolute factor, both \(\asymp Q\log Q\); exact equality known only without weights).
 - Evidence:
-  - P109 §2.6 (Stein–Weiss lemma, valid for any measure): the \([-1,1]\) supremum is at most an absolute constant, \(2(2+\log2\cdot\sum_kk2^{-k})\), times the \(\pm1\) supremum. Both are \(\asymp Q\log Q\) (previous block).
+  - P109 §2.6 (Stein–Weiss lemma, valid for any measure; E. M. Stein and N. J. Weiss, "On the convergence of Poisson integrals", Trans. Amer. Math. Soc. 140 (1969), 35–54, DOI 10.1090/S0002-9947-1969-0241685-X, which P109's bibliography prints as "J. N. Weiss", 1960, 39–54): the \([-1,1]\) supremum is at most an absolute constant, \(2(2+\log2\cdot\sum_kk2^{-k})\), times the \(\pm1\) supremum. Both are \(\asymp Q\log Q\) (previous block).
   - Exact equality in the unweighted case:
     - P109 Corollary 2.7 ("the fact of this coincidence is absolutely not evident").
     - Reznikov–Volberg, "The weak type estimates of two different martingale transforms coincide", Trends in Mathematics (2019) 259–274, doi 10.1007/978-3-030-14640-5_11.

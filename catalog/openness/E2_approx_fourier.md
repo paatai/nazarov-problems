@@ -67,7 +67,7 @@
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=the hard half of BM2 needs a multiplier that kills a Cartwright-class function on Λ, which is exactly what BM1 supplies; suggested angle=run the Havin–Mashreghi–Nazarov "pits and hills" construction directly on majorants of the form min(1, dist(x, Λ))·(smoothing), with the logarithmic integral controlled by the BM density.
 
 ### P038-Q2: Real-variable proof of the Beurling–Malliavin "energy" theorem
-- Statement: Using the real-variable (Hilbert-transform) method of Havin–Mashreghi–Nazarov, prove that if Ω ∈ L¹(dP) and the Dirichlet-type energy E(Ω/x) < ∞, then for every σ > 0 there is a nonzero f ∈ L² with |f| ≤ e^{−Ω} and spec f ⊂ [0, σ].
+- Statement: Using the real-variable (Hilbert-transform) method of Havin–Mashreghi–Nazarov, prove the Beurling–Malliavin theorem in the form stated in P038 (§3.4, p. 730): if Ω = |log ω| ∈ L¹(dP) and the Dirichlet-type energy E(Ω/x) < ∞, then for every p ∈ [1, ∞) the space L^p_ω contains a nonzero function with spectrum of arbitrarily small width, and (p = ∞) for every ε > 0 the regularized majorant ω_ε(x) = |Ext ω|(x + iε) is fully admissible (ω itself if Ω ∈ Lip₁(ℝ)).
 - Status: STILL OPEN.
 - Evidence:
   - No elementary or real-variable proof of the energy theorem has been found.
@@ -108,7 +108,7 @@
 - Statement: For every n ≥ 1 and every monic polynomial p of degree n, is length{|p| = 1} ≤ length{|zⁿ − 1| = 1} = 2^{1/n}B(1/2, 1/(2n)) = 2n + 4 log 2 + O(1/n)?
 - Status: UNCLEAR. A solution in every degree is claimed in unrefereed 2026 work. Rigorously, the conjecture is settled for all sufficiently large n (Tao) and for n ≤ 2; n = 3 is covered by a preprint.
 - Evidence:
-  - T. Tao, "The maximal length of the Erdős–Herzog–Piranian lemniscate in high degree", arXiv:2512.12455 (v1 13 Dec 2025, v2 22 Dec 2025; cited as J. Anal. Math., to appear). Theorem 1.1(iv): for all sufficiently large n, ℓ(∂E₁(p)) ≤ ℓ(∂E₁(p₀)), with equality iff p = (z−z₀)ⁿ − e^{iθ}.
+  - T. Tao, "The maximal length of the Erdős–Herzog–Piranian lemniscate in high degree", arXiv:2512.12455 (v1 13 Dec 2025, v2 22 Dec 2025; cited as "J. Anal. Math. (to appear)" in arXiv:2611.12830, ref. [Tao25]; no journal version found on Crossref/zbMATH, 2026-12-07). Theorem 1.1(iv): for all sufficiently large n, ℓ(∂E₁(p)) ≤ ℓ(∂E₁(p₀)), with equality iff p = (z−z₀)ⁿ − e^{iθ}.
   - Tao's remark: "All implied constants in our arguments are effectively computable… reduces to checking the conjecture for an explicitly bounded number of n, although we have made no attempt to optimize this bound."
   - n = 2: Eremenko–Hayman, Michigan Math. J. 46 (1999).
   - n = 3: B. E. Dahlke, "The cubic Erdős–Herzog–Piranian lemniscate inequality", Zenodo 2026, doi:10.5281/zenodo.20318611 (preprint).
@@ -178,7 +178,7 @@
 - Attack assessment: precision=semi ("closed form" is undefined); tractability in a 2-day intense effort=low; key difficulty=there is no structural handle; suggested angle=high-precision computation followed by integer-relation (PSLQ) searches against candidate constants (unlikely to succeed).
 
 ### P062-Q1: Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1)
-- Statement: For all d ≥ 2 and 1 < p < 2d/(d+1), is ‖T_m‖_{L^p(ℝ^d)→L^p} ≍ sup_{t>0} t^{d/p} ‖F⁻¹[m η(t·)]‖_p for every radial m? (For m supported in an annulus this says: T_m is bounded ⇔ \hat m ∈ L^p.)
+- Statement: For all d ≥ 2 and 1 < p < 2d/(d+1), is ‖T_m‖_{L^p(ℝ^d)→L^p} ≍ sup_{t>0} t^{d/p} ‖T_m[η(t·)]‖_{L^p} for every radial m, with η a fixed nonzero Schwartz function (the equivalence (1.1) of HNS, Theorem 1.1)? (For m supported in an annulus this says: T_m is bounded ⇔ \hat m ∈ L^p.)
 - Status: PARTIALLY SOLVED.
 - Evidence:
   - HNS, the paper itself: d ≥ 4 and p < (2d−2)/(d+1).
@@ -208,7 +208,7 @@
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=controlling tangencies and multiple intersections of thin annuli in low dimensions, a Kakeya-type obstruction stronger than Bochner–Riesz; suggested angle=upgrade Cladek's ℝ³ restricted strong type to strong type (her remark: replace ‖K‖_{L^{p,1}} by ‖K‖_p), or feed newer circle/sphere tangency incidence bounds into her multiple-intersection lemma.
 
 ### P062-Q2: Sogge's local smoothing conjecture
-- Statement: For d ≥ 2, q > 2d/(d−1) and α > d(1/2 − 1/q) − 1/2, is (∫₁² ‖e^{it√−Δ}f‖_q^q dt)^{1/q} ≤ C‖f‖_{L^q_α}?
+- Statement: For d ≥ 2, q > 2d/(d−1), α > d(1/2 − 1/q) − 1/2 and a compact interval I, is (∫_I ‖e^{it√−Δ}f‖_q^q dt)^{1/q} ≤ C_I‖f‖_{L^q_α} (inequality (1.2) of HNS; often stated with I = [1, 2])?
 - Status: UNCLEAR. A solution in every dimension is claimed by an unrefereed, AI-generated 2026 preprint that comes with a Lean formalization. Rigorously, the conjecture is known for d = 2.
 - Evidence:
   - d = 2: Guth–Wang–Zhang, Ann. of Math. 192 (2020), arXiv:1909.10693. Their sharp cone square-function estimate gives the conjecture for all p ≥ 4.
@@ -222,7 +222,7 @@
     - Claimed consequences: Bochner–Riesz, Stein's square function, restriction in the interior of the range, and Kakeya/Nikodym.
     - Its authors report a Lean formalization of six target statements (lean/docs/079.md). [a public tracking website] counted 2,261 files with no `sorry` but did not build them.
     - Exposition: X. Wang, arXiv:2611.30274 (23 Nov 2026).
-    - Status trackers: [a public tracking website] (checked 29 Nov 2026) says "Under expert review: None named … Peer reviewed: Not yet". DARC (distributedagenthub.xyz) says "No verifications yet".
+    - Status trackers: [a public tracking website] (checked 29 Nov 2026) says "Under expert review: None named … Peer reviewed: Not yet". [a second public tracking website] says "No verifications yet".
     - An earlier preprint by the same group (24 Sep 2026, 165 pp.) claimed only d = 3.
 - Most recent confirmation of openness:
   - Gan–He–Li–Wu 2025, before the claim: "Prior to this work, the decoupling range p > 2 + 4/(n−1) is the best-known result … when n ≥ 3."
@@ -244,7 +244,7 @@
   - (b) at λ = d(1/p − 1/2) − 1/2, T_{ρ_λ} maps L^p to L^{p,∞} for p < 2d/(d+1).
 - Status: PARTIALLY SOLVED.
 - Evidence:
-  - (a), d = 2: the Guth–Wang–Zhang sharp square-function estimate in ℝ³ (2020), combined with Mockenhaupt's reduction (1993), gives the cone multiplier conjecture in ℝ³. Gao et al., J. Funct. Anal. 2025, arXiv:2405.02607, state: "The sharp reverse square function estimate in ℝ³ was recently obtained by Guth, Wang and Zhang, thereby resolving the cone multiplier conjecture and the local smoothing conjecture in ℝ³".
+  - (a), d = 2: the Guth–Wang–Zhang sharp square-function estimate in ℝ³ (2020), combined with Mockenhaupt's reduction (1993), gives the cone multiplier conjecture in ℝ³. Chen–He–Li–Yan, "On pointwise convergence of cone multipliers", J. Funct. Anal. 288 (2025), 110853, DOI 10.1016/j.jfa.2025.110853, arXiv:2405.02607, §1, state: "The sharp reverse square function estimate in ℝ³ was recently obtained by Guth, Wang and Zhang, thereby resolving the cone multiplier conjecture and the local smoothing conjecture in ℝ³".
   - (a), d ≥ 3: the Wolff ℓ^{p′} plate inequality holds in the optimal range p′ > 2(d+1)/(d−1) (Bourgain–Demeter; see Seeger 2017, Problem 10). Combined with the Garrigós–Seeger plate-decomposition argument, this gives (a) for 1 < p < 2(d+1)/(d+3). This is my inference from standard reductions; I found no single paper stating it.
   - The Oct 2026 preprint claims cone restriction, not cone multipliers. No implication from local smoothing to the cone multiplier conjecture is known; both follow from the square-function conjecture.
   - (b): HNS (this paper), Corollary 1.3, proves the endpoint for d ≥ 4 and p < 2(d−1)/(d+1). Nothing is known for d = 2, 3.

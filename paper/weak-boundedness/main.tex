@@ -43,7 +43,7 @@
 \keywords{Calder\'on--Zygmund operators, non-doubling measures, weak boundedness property, $T1$ theorem, lacunary series, martingales}
 
 \begin{abstract}
-In their paper on the $Tb$ theorem on non-homogeneous spaces, Nazarov, Treil and Volberg list four definitions of weak boundedness for the truncations $T_\eps$ of a Calder\'on--Zygmund operator with respect to a measure $\mu$ of growth $\mu(B(x,r))\le r^d$: a bound $|\langle T_\eps\chi_Q,\chi_Q\rangle|\le C\mu(AQ)$ for all cubes $Q$, a bound for the pairs $(aQ,Q)$ with a fixed $a>1$, and the same two conditions for balls. They remark that none of the four definitions follows from any other, at least formally, and that they have not constructed counterexamples. We construct them. For $\mu$ on $\R^2$ with $\mu(B(x,r))\le r$, smooth kernels of dimension $1$ and every $a>1$, each of the twelve implications between the four conditions fails. Five examples suffice. In the first, the kernel is antisymmetric and the pairing of two parallel segments placed on the two sides of an edge of a square is a lacunary trigonometric sum; in the others, the kernel is symmetric and lives on pairs of parallel segments carrying complementary densities, and the decisive quantities are computed with martingales on binary digits. In the example where the condition on pairs $(aQ,Q)$ holds but the condition on single cubes fails, the violation grows like the fourth root of the number of scales, and we show that this is optimal for the underlying dyadic mechanism. We also observe that if $N-1<d\le N$, then on $\R^N$ the condition for single cubes is equivalent to the condition for pairs of cubes, and likewise for balls; in particular all four conditions are equivalent on the line.
+In their paper on the $Tb$ theorem on non-homogeneous spaces, Nazarov, Treil and Volberg list four definitions of weak boundedness for the truncations $T_\eps$ of a Calder\'on--Zygmund operator with respect to a measure $\mu$ of growth $\mu(B(x,r))\le r^d$: a bound $|\langle T_\eps\chi_Q,\chi_Q\rangle|\le C\mu(AQ)$ for all cubes $Q$, a bound for the pairs $(aQ,Q)$ with a fixed $a>1$, and the same two conditions for balls. They remark that none of the four definitions follows from any other, at least formally, and that they have not constructed counterexamples. We construct them: for every $a>1$, each of the twelve implications between the four conditions fails for suitable measures $\mu$ on $\R^2$ with $\mu(B(x,r))\le r$ and smooth kernels of dimension~$1$. Five examples suffice. In the first, the kernel is antisymmetric and the pairing of two parallel segments placed on the two sides of an edge of a square is a lacunary trigonometric sum; in the others, the kernel is symmetric and lives on pairs of parallel segments carrying complementary densities, and the decisive quantities are computed with martingales on binary digits. In the example where the condition on pairs $(aQ,Q)$ holds but the condition on single cubes fails, the violation grows like the fourth root of the number of scales, and we show that the martingale quantity producing it cannot grow faster. We also observe that if $N-1<d\le N$, then on $\R^N$ the condition for single cubes is equivalent to the condition for pairs of cubes, and likewise for balls; in particular all four conditions are equivalent on the line.
 \end{abstract}
 
 \maketitle
@@ -51,7 +51,7 @@ In their paper on the $Tb$ theorem on non-homogeneous spaces, Nazarov, Treil and
 \section{Introduction}\label{sec:intro}
 
 \subsection{The question}\label{sec:question}
-Let $\mu$ be a positive Borel measure on $\R^N$ with $\mu(B(x,r))\le r^d$ for all balls, and let $K$ be a Calder\'on--Zygmund kernel of dimension $d$. In \cite{NTV} Nazarov, Treil and Volberg develop the $T1$ and $Tb$ theorems for such non-homogeneous spaces. For kernels that are not antisymmetric, their $T1$ theorem \cite[Theorem~0.3]{NTV} assumes, besides $BMO$ conditions on $T1$ and $T^*1$, that $T$ is \emph{weakly bounded}, and they note on p.~155 that there are ``alternative definitions (not equivalent) that would also work''. The operator $T$ is interpreted through its truncations $T_\eps$, and in \S0.3.3 (``A priori boundedness'', last paragraphs, pp.~166--167 of the journal) they write:
+Let $\mu$ be a positive Borel measure on $\R^N$ with $\mu(B(x,r))\le r^d$ for all balls, and let $K$ be a Calder\'on--Zygmund kernel of dimension $d$. In \cite{NTV} Nazarov, Treil and Volberg develop the $T1$ and $Tb$ theorems for such non-homogeneous spaces (see also \cite{NTV97,To01}, and \cite{To14} for an account of the theory). Their $T1$ theorem \cite[Theorem~0.3]{NTV} characterises the boundedness of $T$ by the conditions $T1,T^*1\in BMO$ together with \emph{weak boundedness}, and they note on p.~155 that, besides the simplest definition of weak boundedness, there are ``alternative definitions (not equivalent) that would also work''. The operator $T$ is interpreted through its truncations $T_\eps$, and in \S0.3.3 (``A priori boundedness'', last paragraphs, pp.~166--167 of the journal) they write:
 \begin{quote}
 There are several possible definitions of weak boundedness for the regularized operators $T_\eps$ (or $T_{r,\eps}$). The simplest is to call the operator $T$ weakly bounded if there exist $A\ge1$, $C<\infty$ such that
 \[
@@ -127,7 +127,7 @@ R$'$ (\S\ref{sec:Rp}) & symmetric & \Wa4 ($A=3a$) & \W3 & $\gtrsim n^{1/4}$\\
 \end{tabular}
 \end{table}
 
-The measure of Example~E1 depends on $a$; the measures and kernels of Examples S, S$'$, R and R$'$ do not, and serve all $a>1$ at once. In every example the failing conditions fail for every choice of $A$ and $C$, and $T_\eps$ is not uniformly bounded on $L^2(\mu)$: if $\|T_\eps\|_{L^2(\mu)\to L^2(\mu)}\le C$ for all $\eps$, then $|P_\eps(E,F)|\le C\mu(E)^{1/2}\mu(F)^{1/2}$, and all four conditions hold with $A=a$. According to the remark quoted above, each of the four conditions can serve as the weak boundedness hypothesis of the $T1$ theorem of \cite{NTV}, which also assumes that $T1$ and $T^*1$ belong to $BMO$; so in examples of this kind the truncations cannot satisfy those $BMO$ conditions uniformly.
+The measure of Example~E1 depends on $a$; the measures and kernels of Examples S, S$'$, R and R$'$ do not, and serve all $a>1$ at once. In every example the failing conditions fail for every choice of $A$ and $C$, and $T_\eps$ is not uniformly bounded on $L^2(\mu)$: if $\|T_\eps\|_{L^2(\mu)\to L^2(\mu)}\le C$ for all $\eps$, then $|P_\eps(E,F)|\le C\mu(E)^{1/2}\mu(F)^{1/2}$, and all four conditions hold with $A=a$.
 
 For $N\ge2$ and $d>N-1$ the situation is different, and on the line all four conditions are equivalent.
 
@@ -142,7 +142,7 @@ Theorem~\ref{thm:positive} does not relate cubes to balls, and for $N\ge2$ and $
 \subsection{The examples}\label{sec:ideas}
 All examples consist of far-apart \emph{blocks}, each made of two parallel segments (``layers'') at a tiny distance $2\eta$ from each other, carrying arc-length measure with densities at most $1$, and a kernel built from scales $2^{-j}$ at which it oscillates along the layers. By antisymmetry, Example~E1 satisfies \W1 and \W3 trivially. Its inner layer lies just inside an edge of a square $Q$, and the outer layer just outside, inside $aQ$; then $P_\eps(aQ,Q)$ is the integral over the inner layer of a lacunary sine series with about $\log_2(1/\eta)$ terms, and placing the inner layer where this series is positive makes $P_\eps(aQ,Q)$ of order $(\log 1/\eta)^{1/2}$, while $\mu(AQ)$ stays bounded. Huge discs, of radius about $1/\eta$, cut the block in the same way, so \Wa4 fails as well.
 
-In the other examples the kernel is symmetric, and the two layers of a block carry complementary densities $w$ and $1-w$. A set that contains both layers over an interval $J$ then sees the density $\one_J$, on which the kernel is harmless, while a set whose boundary runs between the layers sees $w$ alone. The kernel is a sum over sparse scales $2^{-Mi}$, $i=1,\dots,n$, of oscillating bumps whose sign at scale $2^{-Mi}$ is essentially a fair random sign $s_i$ read off from two binary digits; a periodisation identity (Lemma~\ref{lem:period}) turns the pairings into martingale expressions in $s_1,\dots,s_n$ (Lemmas~\ref{lem:mainS} and~\ref{lem:R1}). In Example~S the layers are horizontal and $w=\one\{s_1+\dots+s_n>0\}$; squares can cut between the layers, discs essentially cannot (a disc that does so is huge, and it is penalised by an extra vertical segment, the ``spine''). In Example~S$'$ the layers are diagonal, so that the faces of axis-parallel squares cross them at $45^\circ$, while huge discs can still cut between them. Examples R and R$'$ are the analogues with $w=\theta$ given by a martingale construction (Lemma~\ref{lem:Q}) and with amplitudes $\Lambda_i$ inserted into the kernel: the pairing $P_\eps(aQ,Q)$ becomes a sum $\E\sum_{i>l}\lambda_id_i$ that is bounded on every dyadic node, while $\Phi_\eps(Q)$ becomes $\E\sum\lambda_i\theta_{i-1}d_i$, which grows like $n^{1/4}$. By Proposition~\ref{prop:upper}, $n^{1/4}$ is the largest possible order within this dyadic model.
+In the other examples the kernel is symmetric, and the two layers of a block carry complementary densities $w$ and $1-w$. A set that contains both layers over an interval $J$ then sees the density $\one_J$, on which the kernel is harmless, while a set whose boundary runs between the layers sees $w$ alone. The kernel is a sum over sparse scales $2^{-Mi}$, $i=1,\dots,n$, of oscillating bumps whose sign at scale $2^{-Mi}$ is essentially a fair random sign $s_i$ read off from two binary digits; a periodisation identity (Lemma~\ref{lem:period}) turns the pairings into martingale expressions in $s_1,\dots,s_n$ (Lemmas~\ref{lem:mainS} and~\ref{lem:R1}). In Example~S the layers are horizontal and $w=\one\{s_1+\dots+s_n>0\}$; squares can cut between the layers, discs essentially cannot (a disc that does so is huge, and it is penalised by an extra vertical segment, the ``spine''). In Example~S$'$ the layers are diagonal, so that the faces of axis-parallel squares cross them at $45^\circ$, while huge discs can still cut between them. Examples R and R$'$ are the analogues with $w=\theta$ given by a martingale construction (Lemma~\ref{lem:Q}) and with amplitudes $\Lambda_i$ inserted into the kernel: the pairing $P_\eps(aQ,Q)$ becomes a sum $\E\sum_{i>l}\lambda_id_i$ that is bounded on every dyadic node, while $\Phi_\eps(Q)$ becomes $\E\sum\lambda_i\theta_{i-1}d_i$, which grows like $n^{1/4}$. By Proposition~\ref{prop:upper}, this martingale quantity is at most $1+\frac12n^{1/4}$ under the constraint that keeps the pairs $(aQ,Q)$ bounded (see Remark~\ref{rem:optimal}).
 
 \subsection{Organisation}
 Section~\ref{sec:basic} collects basic facts. Section~\ref{sec:positive} proves Theorem~\ref{thm:positive}. Section~\ref{sec:E1} contains Example~E1. Section~\ref{sec:digit} develops the digit kernel and its one-dimensional calculus, used in Examples S (\S\ref{sec:S}) and S$'$ (\S\ref{sec:Sp}). Section~\ref{sec:Q} contains the martingale lemma and its optimality, used in Examples R (\S\ref{sec:R}) and R$'$ (\S\ref{sec:Rp}). Section~\ref{sec:open} discusses higher dimensions and open questions. Theorem~\ref{thm:main} follows from Propositions~\ref{prop:E1}, \ref{prop:S}, \ref{prop:Sp}, \ref{prop:R} and~\ref{prop:Rp}.
@@ -176,7 +176,7 @@ All kernels below are $C^\infty$ off the diagonal and satisfy
 Then \eqref{eq:CZ} holds with $d=1$, $\alpha=1$ and $C_K=4C$: if $|x-y|\ge2|x-x'|$, every point $z$ of the segment $[x,x']$ satisfies $|z-y|\ge|x-y|-|x-x'|\ge|x-y|/2$, and the mean value theorem gives $|K(x,y)-K(x',y)|\le4C|x-x'|/|x-y|^2$, and in the same way $|K(y,x)-K(y,x')|\le4C|x-x'|/|x-y|^2$.
 
 \begin{remark}[Conventions]\label{rem:conventions}
-In \cite{NTV} cubes are half-open, $B(x,r)$ denotes the open ball, and the balls of the weak boundedness conditions are not specified further. We use closed cubes and closed balls. The constructions below are insensitive to this choice. In the proofs of the failing conditions, the cubes and balls used contain or miss the relevant segments with room to spare, so their open or half-open versions differ from them by $\mu$-null sets. In the proofs of the conditions that hold, only the following facts are used: a cube or a ball meets each segment of the support of $\mu$ in a segment, cubes satisfy the crossing bound of Lemma~\ref{lem:crossing}, and for Example~E1 antisymmetry, which applies to all sets; these facts hold for open and half-open cubes and for open balls. In Theorem~\ref{thm:positive} hyperplanes and spheres are $\mu$-null when $d>N-1$ (step (i) of the proof of Lemma~\ref{lem:separated}), so open and closed versions agree up to null sets. On the other hand, axis-parallelism is used in Example~S$'$: a square rotated by $45^\circ$ can have a face between the two diagonal layers along a whole unit length, and then \W1 fails exactly as \W3 does. Examples E1 and S do not depend on the orientation of the cubes.
+In \cite{NTV} cubes are half-open, $B(x,r)$ denotes the open ball, and the balls of the weak boundedness conditions are not specified further. We use closed cubes and closed balls. The constructions below are insensitive to this choice. In the proofs of the failing conditions, the cubes and balls used contain or miss the relevant segments with room to spare, so their open or half-open versions differ from them by $\mu$-null sets. In the proofs of the conditions that hold, only the following facts are used: a cube or a ball meets each segment of the support of $\mu$ in a segment, cubes satisfy the crossing bound of Lemma~\ref{lem:crossing}, and for Example~E1 antisymmetry, which applies to all sets; these facts hold for open and half-open cubes and for open balls. In Theorem~\ref{thm:positive} hyperplanes and spheres are $\mu$-null when $d>N-1$ (step (iii) of the proof of Lemma~\ref{lem:separated}), so open and closed versions agree up to null sets. On the other hand, axis-parallelism is used in Example~S$'$: a square rotated by $45^\circ$ can have a face between the two diagonal layers along a whole unit length, and then \W1 fails exactly as \W3 does. Examples E1 and S do not depend on the orientation of the cubes.
 \end{remark}
 
 \section{Equivalences for \texorpdfstring{$d>N-1$}{d>N-1}}\label{sec:positive}
@@ -307,7 +307,7 @@ where $I_j(t)$ is defined by the integral of Lemma~\ref{lem:cross} with $\tau=Y_
 \begin{itemize}
 \item $j\ge J_k+4$: then $\rho_j\ge2$, so $2^j|x-y|\ge2$ for all pairs and $I_j=0$.
 \item $J_k<j\le J_k+3$: then $j\ge j_0$, and Lemma~\ref{lem:cross} gives $|I_j|\le4\|h\|_\infty$.
-\item $j_0\le j\le J_k$: then $I_j(t)=\gamma(\rho_j)\sin(2^j\beta t)$ with $\rho_j\le1/8$, and $\sum_{j\le J_k}|\gamma(\rho_j)-\gamma(0)|\le4.2\|h'\|_\infty\sum_{i\ge3}4^{-i}\le0.1\|h'\|_\infty$.
+\item $j_0\le j\le J_k$: then $I_j(t)=\gamma(\rho_j)\sin(2^j\beta t)$ with $\rho_j\le1/8$, and, since $\sum_{i\ge3}4^{-i}=1/48$, we have $\sum_{j\le J_k}|\gamma(\rho_j)-\gamma(0)|\le4.2\|h'\|_\infty/48\le0.1\|h'\|_\infty$.
 \item $j<j_0$: the $u$-support of the integrand has length at most $2^{2-j}$, so $|I_j|\le2^j\cdot2\|\Psi\|_\infty\cdot2^{2-j}=8\|\Psi\|_\infty$; and $I_j\ne0$ forces $2^j(a+1)>1/2$, since $|x-y|\le(a+1)/2+2\eta_k<a+1$. So at most $N_a:=j_0+\log_2(2(a+1))+1$ such $j$ contribute.
 \end{itemize}
 Hence $\mathcal I(t)=\gamma(0)F_k(t)+\mathcal E_k(t)$ with $|\mathcal E_k(t)|\le\mathcal E^*:=8\|\Psi\|_\infty N_a+12\|h\|_\infty+0.1\|h'\|_\infty$, a bound independent of $k$ and $t$. The frequencies $2^j\beta=2\pi2^{j-m}$, $j\ge j_0\ge m$, are integer multiples of $2\pi$, so $F_k$ is $1$-periodic and odd; thus $\int_{-1/2}^{1/2}F_k=0$ and $\int_{-1/2}^{1/2}F_k^+=\frac12\int_{-1/2}^{1/2}|F_k|\ge\frac12(k/6)^{1/2}$ by Lemma~\ref{lem:lacunary} (with $i_0=j_0-m$). Therefore
@@ -372,7 +372,10 @@ In general, $0\le\kappa_i^\eps*f\le2$ whenever $0\le f\le1$.
 \end{lemma}
 
 \begin{proof}
-$\kappa_i^\eps(t-\cdot)$ is supported in the window $W:=(t-2^{1-Mi},t+2^{1-Mi})\subset J$, which gives (a). In (b), $W$ also lies in the level-$(i-1)$ node $N$ containing $t$, and on $N$ we have $\Psi(u)=P(u):=\psi(s_1(N),\dots,s_{i-1}(N),s_i(u),\dots,s_n(u))$, where $P$ is defined on all of $\R$ by this formula. Adding $2^{-Mi}$ to $u$ changes only binary digits of $\frc(u)$ at positions $\le Mi$, so $P$ is $2^{-Mi}$-periodic; and over a period the digits at positions $>Mi$ are independent fair bits, so the mean of $P$ over a period is $\E[\Psi\mid\cF_{i-1}](t)$. Lemma~\ref{lem:period} gives (b). The last statement holds because $0\le\kappa_i^\eps\le\kappa_i$ and $\int\kappa_i=2$.
+$\kappa_i^\eps(t-\cdot)$ is supported in the window $W:=(t-2^{1-Mi},t+2^{1-Mi})\subset J$, which gives (a). In (b), $W$ also lies in the level-$(i-1)$ node $N$ containing $t$, and on $N$ we have $\Psi=P$, where
+\[
+P(u):=\psi\bigl(s_1(N),\dots,s_{i-1}(N),s_i(u),\dots,s_n(u)\bigr),\qquad u\in\R.
+\] Adding $2^{-Mi}$ to $u$ changes only binary digits of $\frc(u)$ at positions $\le Mi$, so $P$ is $2^{-Mi}$-periodic; and over a period the digits at positions $>Mi$ are independent fair bits, so the mean of $P$ over a period is $\E[\Psi\mid\cF_{i-1}](t)$. Lemma~\ref{lem:period} gives (b). The last statement holds because $0\le\kappa_i^\eps\le\kappa_i$ and $\int\kappa_i=2$.
 \end{proof}
 
 \subsection{One-dimensional forms}
@@ -428,7 +431,7 @@ Let $(\beta)$ be a countable family of blocks with the same unit vector $e$ and 
 \end{lemma}
 
 \begin{proof}
-The term $(\beta,i)$ vanishes unless $\frac582^{-Mi}<|x-y|<\frac{15}82^{-Mi}$ (with the block's $M$) and $\min(|s_\beta(x)|,|s_\beta(y)|)<1/4$. Since $\frac{15}82^{-Mi}\le\frac{15}8 2^{-6}<1/32$, both $|s_\beta(x)|$ and $|s_\beta(y)|$ are then less than $9/32$. The closed strips $\{|s_\beta|\le9/32\}$ of distinct blocks are disjoint, because the lines are at mutual distance at least $2$, and they form a locally finite family; and for distinct $i$ the closed annuli $\frac582^{-Mi}\le|x-y|\le\frac{15}82^{-Mi}$ are disjoint, because $2^M>3$. Since $\operatorname{supp}g$ and $\operatorname{supp}\zeta$ are compact subsets of $(5/8,15/8)$ and $(-1/4,1/4)$, the closed supports of the terms are pairwise disjoint, and they form a locally finite family off the diagonal. Hence $K$ is $C^\infty$ off the diagonal, and at each point at most one term has a non-zero value or derivative. Each term is symmetric. For the active term, $|K(x,y)|\le2\cdot2^{Mi}<\frac{15}4|x-y|^{-1}$, and, since $|\nabla\varphi_i|\le\|\zeta'\|_\infty+c_\Lambda2^{Mi}+2\pi2^{Mi}\le(\|\zeta'\|_\infty+c_\Lambda+2\pi)2^{Mi}$ and $|\nabla\Theta|\le\|g'\|_\infty$,
+The term $(\beta,i)$ vanishes unless $\frac582^{-Mi}<|x-y|<\frac{15}82^{-Mi}$ (with the block's $M$) and one of $|s_\beta(x)|$, $|s_\beta(y)|$ is less than $1/4$. Since $\frac{15}82^{-Mi}<1/32$, both are then less than $9/32$. The closed strips $\{|s_\beta|\le9/32\}$ of distinct blocks are disjoint, because the lines are at mutual distance at least $2$, and they form a locally finite family; and for distinct $i$ the closed annuli $\frac582^{-Mi}\le|x-y|\le\frac{15}82^{-Mi}$ are disjoint, because $2^M>3$. Since $\operatorname{supp}g$ and $\operatorname{supp}\zeta$ are compact subsets of $(5/8,15/8)$ and $(-1/4,1/4)$, the closed supports of the terms are pairwise disjoint, and they form a locally finite family off the diagonal. Hence $K$ is $C^\infty$ off the diagonal, and at each point at most one term has a non-zero value or derivative. Each term is symmetric. For the active term, $|K(x,y)|\le2\cdot2^{Mi}<\frac{15}4|x-y|^{-1}$, and, since $|\nabla\varphi_i|\le\|\zeta'\|_\infty+c_\Lambda2^{Mi}+2\pi2^{Mi}\le(\|\zeta'\|_\infty+c_\Lambda+2\pi)2^{Mi}$ and $|\nabla\Theta|\le\|g'\|_\infty$,
 \[
 |\nabla_xK(x,y)|+|\nabla_yK(x,y)|\le2\cdot2^{2Mi}\bigl(\|\zeta'\|_\infty+c_\Lambda+2\pi+2\|g'\|_\infty\bigr)\le\frac{(15/8)^2\cdot2\,(\|\zeta'\|_\infty+c_\Lambda+2\pi+2\|g'\|_\infty)}{|x-y|^2}.
 \]
@@ -445,7 +448,10 @@ P_\eps^\beta(E,F):=\int_F\int_E\one_{\{|x-y|>\eps\}}K_\beta(x,y)\dd\mu_\beta(y)\
 \begin{proof}
 Write $r:=|x-y|=((t-u)^2+4\eta^2)^{1/2}$. Since $\zeta(\pm\eta)=1$, $K_\beta(x,y)=\sum_i2^{Mi}[\Lambda_ic_i(t)+\Lambda_ic_i(u)]g(2^{Mi}r)$, and $D=\one_{\{r>\eps\}}(K_\beta(x,y)-K_1(t,u))+(\one_{\{r>\eps\}}-\one_{\{|t-u|>\eps\}})K_1(t,u)$. First, $0\le r-|t-u|\le2\eta$, so the $i$-th term of $K_\beta(x,y)-K_1(t,u)$ is at most $2^{Mi}\cdot2\|g'\|_\infty2^{Mi}\cdot2\eta$, and it vanishes unless $|t-u|<\frac{15}82^{-Mi}$. Integrating in $u$ over an interval of length $\frac{15}42^{-Mi}$ and summing, $\int|K_\beta-K_1|\dd u\le15\|g'\|_\infty\eta\sum_{i\le n}2^{Mi}\le15.3\|g'\|_\infty2^{-Mn}$. Second, the other difference is non-zero only if $|t-u|\le\eps<r$. Then $K_1(t,u)\ne0$ forces $\frac582^{-Mi}<|t-u|<\frac{15}82^{-Mi}$ for some $i$, so $|t-u|>\frac582^{-Mn}>2\eta$ and $\eps>|t-u|\ge\frac582^{-Mn}$; moreover $|K_1(t,u)|\le2\cdot2^{Mi}<\frac{15}4|t-u|^{-1}\le7.5\,\eps^{-1}$, because $|t-u|>(\eps^2-4\eta^2)^{1/2}\ge\eps/2$. For fixed $t$ the set of such $u$ has measure at most $2(\eps-(\eps^2-4\eta^2)^{1/2})\le8\eta^2/\eps$. So this part contributes at most $60\eta^2\eps^{-2}\le60\cdot\frac{64}{25}2^{-2Mn}\le2^{-Mn}$, since $2^{Mn}\ge2^{18}$. The bounds are symmetric in $t$ and $u$, which proves the first claim.
 
-For \eqref{eq:reduction}, split $P_\eps^\beta(E,F)$ into the four parts in which $x$ and $y$ run over prescribed layers: $P_\eps^\beta(E,F)=\sum_{\sigma,\tau\in\{\pm\}}\iint f_F^\sigma(t)f_E^\tau(u)\one_{\{|x-y|>\eps\}}K_\beta(x,y)\dd u\dd t$ with $x=p+te+\sigma\eta e^\perp$, $y=p+ue+\tau\eta e^\perp$. For $\sigma=\tau$ the integrand is exactly $f_F^\sigma(t)f_E^\sigma(u)\one_{\{|t-u|>\eps\}}K_1(t,u)$, by Lemma~\ref{lem:blockkernel}(c). For $\sigma\ne\tau$ it is $f_F^\sigma(t)f_E^\tau(u)[\one_{\{|t-u|>\eps\}}K_1(t,u)+D(t,u)]$. The main terms add up to $\Gamma_\beta^\eps(f_E,f_F)$. Since $0\le f_E^\tau,f_F^\sigma\le1$, the error of the part $(\sigma,\tau)$ is at most $\delta_\beta\min(\|f_F^\sigma\|_1,\|f_E^\tau\|_1)$, and $\min(\|f_F^+\|_1,\|f_E^-\|_1)+\min(\|f_F^-\|_1,\|f_E^+\|_1)\le\min(\|f_F\|_1,\|f_E\|_1)$.
+For \eqref{eq:reduction}, split $P_\eps^\beta(E,F)$ into the four parts in which $x$ and $y$ run over prescribed layers:
+\[
+P_\eps^\beta(E,F)=\sum_{\sigma,\tau\in\{\pm\}}\iint f_F^\sigma(t)f_E^\tau(u)\one_{\{|x-y|>\eps\}}K_\beta(x,y)\dd u\dd t,\qquad x=p+te+\sigma\eta e^\perp,\ y=p+ue+\tau\eta e^\perp.
+\] For $\sigma=\tau$ the integrand is exactly $f_F^\sigma(t)f_E^\sigma(u)\one_{\{|t-u|>\eps\}}K_1(t,u)$, by Lemma~\ref{lem:blockkernel}(c). For $\sigma\ne\tau$ it is $f_F^\sigma(t)f_E^\tau(u)[\one_{\{|t-u|>\eps\}}K_1(t,u)+D(t,u)]$. The main terms add up to $\Gamma_\beta^\eps(f_E,f_F)$. Since $0\le f_E^\tau,f_F^\sigma\le1$, the error of the part $(\sigma,\tau)$ is at most $\delta_\beta\min(\|f_F^\sigma\|_1,\|f_E^\tau\|_1)$, and $\min(\|f_F^+\|_1,\|f_E^-\|_1)+\min(\|f_F^-\|_1,\|f_E^+\|_1)\le\min(\|f_F\|_1,\|f_E\|_1)$.
 \end{proof}
 
 Since $g'=\omega(\cdot-3/4)-\omega(\cdot-7/4)$, we have $\|g'\|_\infty\le\|\omega\|_\infty$; we fix $\omega$ with $\|\omega\|_\infty\le8$ (a rescaled standard bump will do). Then $\delta_\beta\le129\cdot2^{-Mn}$. In all our examples $Mn\ge36$, so
@@ -453,6 +459,429 @@ Since $g'=\omega(\cdot-3/4)-\omega(\cdot-7/4)$, we have $\|g'\|_\infty\le\|\omeg
 \delta_\beta\le2^{-28}.
 \end{equation}
 
-%%CONTINUE%%
+\begin{lemma}[Growth and localisation]\label{lem:blockgrowth}
+Let $(\beta)$ be a family of blocks as in Lemma~\ref{lem:blockkernel}, let $\nu$ be a positive Borel measure such that $K(x,y)=0$ whenever $x$ or $y$ lies in the support of $\nu$, and put $\mu_0:=\sum_\beta\mu_\beta+\nu$. Then for all bounded Borel sets $E,F$ and $\eps>0$,
+\[
+P_\eps(E,F)=\sum_\beta P_\eps^\beta(E,F)=\sum_\beta\bigl(\Gamma_\beta^\eps(f^\beta_E,f^\beta_F)+\mathrm{err}_\beta\bigr),\qquad|\mathrm{err}_\beta|\le\delta_\beta\min\bigl(\mu_\beta(E),\mu_\beta(F)\bigr),
+\]
+where $P_\eps$ is computed with $\mu_0$ and $K$, and $f^\beta_E$ denotes the projected density of $E$ for the block $\beta$. If $\nu=0$ and $w^-_\beta+w^+_\beta\le1$ for every block, then $\mu_0(B(x,r))\le4r$ for all $x\in\R^2$ and $r>0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:blockkernel}(b) and the hypothesis on $\nu$, the only pairs $(x,y)$ in the support of $\mu_0\otimes\mu_0$ with $K(x,y)\ne0$ are pairs of points on layers of one block $\beta$, and there $K=K_\beta$, because the terms of the other blocks vanish in the strip of $\beta$. This gives the first identity, and Lemma~\ref{lem:offset} gives the second.
+
+Now let $\nu=0$ and $w^-_\beta+w^+_\beta\le1$, so that every block has mass at most $1$. A disc of radius $r$ meets each layer in a segment of length at most $2r$, so its $\mu_\beta$-measure is at most $\min(4r,1)$. Each layer has diameter $1$, and layers of distinct blocks are at distance at least $2-2\eta_\beta-2\eta_{\beta'}\ge1$; so if $r<1/2$, the disc meets at most one block and $\mu_0(B(x,r))\le4r$. If $r\ge1/2$ and the disc meets $m$ blocks, the lines of these blocks are parallel, pairwise at distance at least $2$, and at distance at most $r+\frac18$ from $x$; so $2(m-1)\le2r+\frac14$, and $\mu_0(B(x,r))\le m\le r+\frac98\le4r$.
+\end{proof}
+
+In all our examples $w^-+w^+=1$ on $I$, so every block has mass exactly $1$, and then for a Borel set $E$ and a block $\beta$,
+\begin{equation}\label{eq:twolayers}
+\mu_\beta(E)\ge|\{t\in I:\text{both }p+te\pm\eta e^\perp\in E\}|.
+\end{equation}
+
+\section{Example S: discs cannot cut between the layers}\label{sec:S}
+
+\subsection{Construction}
+For odd $k\ge3$ let $M_k$ be the least integer $M\ge6$ with $2^M\ge1200k$; then $M_k\ge12$. Let $\beta_k$ be the block with $p=(0,Y_k)$, $Y_k:=10k^2$, $e=(1,0)$, $M=M_k$, $n=k$, $\Lambda_i\equiv1$ (so $c_\Lambda=0$), and densities
+\[
+w^-:=\one_{G_k},\qquad w^+:=\one_{I\setminus G_k},\qquad G_k:=\{t\in I:S_k(t)>0\},\quad S_k:=s_1+\dots+s_k,
+\]
+where the digit signs $s_i$ are formed with $M=M_k$; since $k$ is odd, $S_k\ne0$. Thus $\eta_k:=\eta_{\beta_k}=2^{-2M_kk}$. Let $V_k:=\{0\}\times[Y_k-k-1,Y_k-1]$ (the \emph{spine}) and
+\[
+\mu_0:=\sum_{k\ge3\text{ odd}}\bigl(\mu_{\beta_k}+\mathcal H^1|_{V_k}\bigr),\qquad\mu:=\mu_0/6,\qquad K:=\sum_{k\ge3\text{ odd}}K_{\beta_k}.
+\]
+Put $U_k:=[-\frac12,\frac12]\times[Y_k-k-1,Y_k+1]$; it contains the layers of $\beta_k$ and the spine $V_k$, and the sets $U_k$ are pairwise disjoint: the vertical gap between $U_k$ and $U_{k+2}$ is $Y_{k+2}-Y_k-k-4=39k+36\ge153$.
+
+\begin{lemma}\label{lem:Sbasic}
+$K$ is symmetric, $C^\infty$ off the diagonal and satisfies \eqref{eq:gradbound}; it vanishes at every pair with a point on a spine, and the conclusion of Lemma~\ref{lem:blockgrowth} holds with $\nu=\sum_k\mathcal H^1|_{V_k}$. Moreover $\mu_0(B(x,r))\le6r$, so $\mu$ satisfies \eqref{eq:growth} with $d=1$.
+\end{lemma}
+
+\begin{proof}
+The lines $\R\times\{Y_k\}$ are at mutual distance at least $40k+40\ge2$, so Lemma~\ref{lem:blockkernel} applies. A point of $V_k$ has $|s_{\beta_k}|\ge1$ and is at distance more than $1$ from all other lines, so $K$ vanishes at pairs with a point on a spine by Lemma~\ref{lem:blockkernel}(b). For the growth, each block has mass $1$ and $\mu_0(B(x,r)\cap U_k)\le\min(4r,1)+\min(2r,k)$. If $r<1$, the disc meets at most one $U_k$, so $\mu_0(B(x,r))\le6r$. If $r\ge1$, let $k_1<\dots<k_m$ be the indices of the sets $U_k$ met by the disc. The gaps between consecutive ones are at least $39k_j+36$, $j<m$, and lie in an interval of length $2r$, so $\sum_{j<m}\mu_0(U_{k_j})=\sum_{j<m}(1+k_j)\le2r/36$, and $\mu_0(B(x,r))\le r/18+1+2r\le4r$.
+\end{proof}
+
+\subsection{The main terms}
+
+\begin{lemma}\label{lem:mainS}
+Let $k\ge3$ be odd and let $\Gamma=\Gamma^0$ be the form of the block $\beta_k$, so $M=M_k$, $n=k$, $\Lambda_i\equiv1$; write $G=G_k$, $S=S_k$, and let $\E$ denote the expectation with respect to independent fair signs (equivalently, the average over $I$). Then
+\[
+\Gamma(\one_I,\one_G)=\tfrac2\pi\E|S|+e_1,\qquad\Gamma(\one_G,\one_G)=\tfrac2\pi\E|S|+e_2,\qquad|e_1|\le k(40+4\pi)2^{-M},\quad|e_2|\le k(64+8\pi)2^{-M},
+\]
+and $\E|S|\ge(k/2)^{1/2}$. Consequently $\Gamma(\one_I,\one_G)\ge\frac{\sqrt2}\pi\sqrt k-0.05$ and $\Gamma(\one_G,\one_G)\ge\frac{\sqrt2}\pi\sqrt k-0.075$.
+\end{lemma}
+
+\begin{proof}
+Put $\theta_{i-1}:=\E[\one_G\mid\cF_{i-1}]$ and $D_i:=\E[s_i\one_G\mid\cF_{i-1}]$. We use three facts about the nodes of level $i-1$, $1\le i\le k$: there are $|N_{i-1}|^{-1}$ of them; $2^{-Mi}\le2^{2-M}|N_{i-1}|$ by \eqref{eq:nodeperiod}; and by Lemma~\ref{lem:local}, on such a node $N$, outside the set $Z_N$ of points within $2^{1-Mi}$ of the endpoints of $N$ (which has measure at most $2^{2-Mi}$), we have $\kappa_i*\one_I=2$ and $\kappa_i*\one_G=2\theta_{i-1}(N)$, while both convolutions take values in $[0,2]$ everywhere.
+
+\emph{First identity.} $\Gamma_i(\one_I,\one_G)=T_i+T_i'$ with $T_i:=\int_Ic_i\one_G(\kappa_i*\one_I)$ and $T_i':=\int_Ic_i(\kappa_i*\one_G)$. The set where $\kappa_i*\one_I\ne2$ on $I$ has measure at most $2^{2-Mi}$, so $T_i=2\int_Ic_i\one_G+r_i$ with $|r_i|\le2^{3-Mi}\le2^{3-M}$. By Lemma~\ref{lem:digit} on each node of level $i-1$, $\int_Ic_i\one_G=\frac2\pi\E[s_i\one_G]+r_i'$ with $|r_i'|\le2\pi2^{-M}$. For $T_i'$, on each node $N$ of level $i-1$ we have $\int_Nc_i(\kappa_i*\one_G)=2\theta_{i-1}(N)\int_Nc_i+r_N=r_N$ with $|r_N|\le2|Z_N|\le2^{3-Mi}$, by \eqref{eq:nodeperiod}; summing over the nodes, $|T_i'|\le2^{3-Mi}|N_{i-1}|^{-1}\le2^{5-M}$. Hence
+\[
+\Gamma(\one_I,\one_G)=\tfrac4\pi\sum_{i=1}^k\E[s_i\one_G]+e_1,\qquad|e_1|\le k(2^3+4\pi+2^5)2^{-M}.
+\]
+Finally $\sum_i\E[s_i\one_G]=\E[S\one_{\{S>0\}}]=\E[S^+]=\frac12\E|S|$, since $S$ is symmetric.
+
+\emph{Second identity.} $\Gamma_i(\one_G,\one_G)=2\int_Ic_i\one_G(\kappa_i*\one_G)$. On each node $N$ of level $i-1$, replacing $\kappa_i*\one_G$ by $2\theta_{i-1}(N)$ costs at most $2\cdot2|Z_N|\le2^{4-Mi}$, which sums to at most $2^{6-M}$; and $4\theta_{i-1}(N)\int_Nc_i\one_G=4|N|\theta_{i-1}(N)\bigl(\frac2\pi D_i(N)+r_N'\bigr)$ with $|r_N'|\le2\pi2^{-M}$, by Lemma~\ref{lem:digit}. Hence
+\[
+\Gamma(\one_G,\one_G)=\tfrac8\pi\sum_{i=1}^k\E[\theta_{i-1}D_i]+e_2,\qquad|e_2|\le k(2^6+8\pi)2^{-M}.
+\]
+Write $S'=s_1+\dots+s_{i-1}$ and $S''=s_{i+1}+\dots+s_k$. Then $D_i=\frac12\bigl(\mathbb P(S'+1+S''>0\mid S')-\mathbb P(S'-1+S''>0\mid S')\bigr)=\frac12\mathbb P(S''=-x)|_{x=S'}$, because $S'+S''$ is even. Under the global sign change $s\mapsto-s$, which preserves the law of $(s_1,\dots,s_k)$, $D_i$ is invariant ($S''$ is symmetric) and $\theta_{i-1}$ becomes $1-\theta_{i-1}$ ($S\ne0$ and $s_i+S''$ is symmetric). Hence $\E[\theta_{i-1}D_i]=\E[(1-\theta_{i-1})D_i]=\frac12\E[D_i]$, and $\sum_i\E[D_i]=\sum_i\E[s_i\one_G]=\frac12\E|S|$. This gives the second identity.
+
+\emph{The lower bound.} Let $k=2m+1$ and $p_m:=\binom{2m}m4^{-m}=\mathbb P(s_1+\dots+s_{2m}=0)$. By the computation above, $\E|S|=2\sum_i\E[D_i]=\sum_i\mathbb P(S-s_i=0)=kp_m$. Since $(2j-1)^2\ge(2j-2)\,2j$, we have $p_m^2=\prod_{j=1}^m\frac{(2j-1)^2}{(2j)^2}\ge\frac14\prod_{j=2}^m\frac{j-1}j=\frac1{4m}$, so $\E|S|\ge\frac{2m+1}{2\sqrt m}\ge\bigl(\frac{2m+1}2\bigr)^{1/2}$. Finally $2^M\ge1200k$ gives $k(40+4\pi)2^{-M}\le0.044$ and $k(64+8\pi)2^{-M}\le0.075$, and $\frac2\pi(k/2)^{1/2}=\frac{\sqrt2}\pi\sqrt k$.
+\end{proof}
+
+\subsection{Discs}
+For a disc $B$ and a block $\beta_k$ let $T_k^\pm(B):=\{t\in I:(t,Y_k\pm\eta_k)\in B\}$, $D_k(B):=T_k^+(B)\cap T_k^-(B)$ and $O_k(B):=T_k^+(B)\triangle T_k^-(B)$. Then $D_k(B)$ is an interval, and the projected density of $B$ is $f^{\beta_k}_B=\one_{D_k(B)}+f_{O}$ with $0\le f_O\le\one_{O_k(B)}$.
+
+\begin{lemma}\label{lem:chord}
+Let $B=\overline B(z,R)$, $c\in\R$, $\eta>0$ and $T^\pm:=\{t\in\R:(t,c\pm\eta)\in B\}$. If $B$ meets one of the two lines $\R\times\{c\pm\eta\}$, then $|T^+\triangle T^-|\le4(\eta(R+\eta))^{1/2}$.
+\end{lemma}
+
+\begin{proof}
+Let $H_\pm:=\max(R^2-(c\pm\eta-z_2)^2,0)$. Then $T^\pm$ is the interval $[z_1-H_\pm^{1/2},z_1+H_\pm^{1/2}]$ (or empty), so $|T^+\triangle T^-|\le2|H_+^{1/2}-H_-^{1/2}|\le2|H_+-H_-|^{1/2}$. Since $x\mapsto\max(x,0)$ is $1$-Lipschitz, $|H_+-H_-|\le|(c+\eta-z_2)^2-(c-\eta-z_2)^2|=4\eta|c-z_2|$, and $|c-z_2|\le R+\eta$ because $B$ meets one of the lines.
+\end{proof}
+
+\begin{lemma}\label{lem:normS}
+Let $k\ge3$ be odd and let $B=\overline B(z,R)$ contain a point of a layer of $\beta_k$, with $R\ge\eta_k^{1/2}/4$. Then $k\,|O_k(B)|\le\mu_0(3B\cap U_k)$.
+\end{lemma}
+
+\begin{proof}
+Let $q=(t_0,Y_k\pm\eta_k)\in B$ with $t_0\in I$; then $\overline B(q,2R)\subset3B$. The disc $\overline B(q,2R)$ contains the points $(t,Y_k\pm\eta_k)$ with $|t-t_0|\le2R-2\eta_k$, so by \eqref{eq:twolayers} $\mu_0(3B\cap U_k)\ge|I\cap[t_0-2R+2\eta_k,t_0+2R-2\eta_k]|\ge\min(2R-2\eta_k,\frac12)\ge\min(R,\frac12)$, as $R\ge\eta_k^{1/2}/4\ge2\eta_k$. If $R\ge2$, then $\overline B(q,2R)$ also contains the points $(0,Y_k-1-v)$ of the spine with $0\le v\le\min(k,2R-2)$, whose distance from $q$ is at most $v+2$; so $\mu_0(3B\cap U_k)\ge\min(k,R)$. By Lemma~\ref{lem:chord}, $|O_k(B)|\le\min(1,4(\eta_k(R+\eta_k))^{1/2})$.
+
+If $R\ge k$, then $k|O_k(B)|\le k=\min(k,R)$. If $2\le R<k$, then $k|O_k(B)|\le4k(2k\eta_k)^{1/2}\le6k^{3/2}2^{-12k}<1\le\min(k,R)$. If $R<2$, then $\eta_k^{1/2}\le4R$ gives $(\eta_kR)^{1/2}\le2\eta_k^{1/4}R$ and $\eta_k\le4R\eta_k^{1/2}\le\eta_k^{1/4}R$, so $k|O_k(B)|\le12k\eta_k^{1/4}R\le12k2^{-6k}R\le R/4\le\min(R,\frac12)$.
+\end{proof}
+
+\subsection{Verification}
+
+\begin{proposition}\label{prop:S}
+In Example~S, for every $a>1$, \W3 holds with $A=3$ and \Wa4 holds with $A=3a$, while \W1 and \Wa2 fail for every choice of $A\ge1$ and $C<\infty$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:basic}(d) we may work with $\mu_0$. By Lemma~\ref{lem:Sbasic}, $P_\eps(E,F)=\sum_k\bigl(\Gamma_k^\eps(f_E,f_F)+\mathrm{err}_k\bigr)$, where $\Gamma_k^\eps$ is the form of the block $\beta_k$, $f_E=f_E^{\beta_k}$, and $|\mathrm{err}_k|\le2^{-28}\min(\mu_{\beta_k}(E),\mu_{\beta_k}(F))$ by \eqref{eq:deltasmall}.
+
+\emph{Failure of \W1 and \Wa2.} Fix $A\ge1$ and let $k\ge A+2$ be odd and so large that $\eta_k\le(a-1)/2$. Let $Q_k:=[-\frac12,\frac12]\times[Y_k-1,Y_k]$. Then $Q_k$ contains the lower layer of $\beta_k$, misses the upper layer, and meets the spine $V_k$ in one point; $AQ_k$ meets no $U_j$ with $j\ne k$, because the gaps computed above exceed $A$. So $f^{\beta_k}_{Q_k}=\one_{G_k}$, $f^{\beta_j}_{Q_k}=0$ for $j\ne k$, and $\mu_0(AQ_k)\le1+A$. The square $aQ_k$ contains both layers of $\beta_k$, because $Y_k+\eta_k\le Y_k-\frac12+\frac a2$; so $f^{\beta_k}_{aQ_k}=\one_I$. For $0<\eps\le\frac582^{-M_kk}$ all scales are untruncated and Lemma~\ref{lem:mainS} gives
+\[
+\Phi_\eps(Q_k)\ge\tfrac{\sqrt2}\pi\sqrt k-0.08,\qquad P_\eps(aQ_k,Q_k)\ge\tfrac{\sqrt2}\pi\sqrt k-0.06.
+\]
+Since $\mu_0(AQ_k)\le1+A$ and $k$ can be arbitrarily large, \W1 and the first half of \Wa2 fail for every $C$.
+
+\emph{\W3 with $A=3$.} Let $B=\overline B(z,R)$ and $\eps>0$, and fix a block $\beta_k$ with $f_B:=f^{\beta_k}_B\ne0$; so $B$ contains a point of a layer of $\beta_k$. If $R<\eta_k^{1/2}/4=2^{-M_kk}/4$, all pairs of points of $B$ are at distance less than $\frac582^{-M_kk}$, so $K=0$ on $B\times B$ and the contribution of $\beta_k$ is $0$. Otherwise write $D=D_k(B)$, $O=O_k(B)$ and $f_B=\one_D+f_O$. By bilinearity and symmetry,
+\[
+\Gamma_k^\eps(f_B,f_B)=\Gamma_k^\eps(\one_D,\one_D)+2\Gamma_k^\eps(\one_D,f_O)+\Gamma_k^\eps(f_O,f_O),
+\]
+and by Lemma~\ref{lem:calculus}(a),(b) this is at most $28.1|D|+12k|O|$ in absolute value. By \eqref{eq:twolayers} $|D|\le\mu_{\beta_k}(B)$, and by Lemma~\ref{lem:normS} $12k|O|\le12\mu_0(3B\cap U_k)$. Summing over $k$, and using that the sets $U_k$ are disjoint,
+\[
+|\Phi_\eps(B)|\le(28.1+2^{-28})\mu_0(B)+12\mu_0(3B)\le40.2\,\mu_0(3B).
+\]
+
+\emph{\Wa4 with $A=3a$.} Since $K$ is symmetric, $P_\eps(B,aB)=P_\eps(aB,B)$, and since $\mu_0(3aB)\le\mu_0(3a\cdot aB)$ it suffices to bound $|P_\eps(aB,B)|$ by a multiple of $\mu_0(3aB)$. Let $B=\overline B(z,R)$, $\eps>0$, and fix a block $\beta_k$ with $f_B\ne0$. Put $D=D_k(B)$, $O=O_k(B)$, $D_a=D_k(aB)$, $O_a=O_k(aB)$; then $D\subset D_a$, $f_B=\one_D+f_O$ and $f_{aB}=\one_{D_a}+f_{O_a}$.
+
+Suppose first $R\ge\eta_k^{1/2}/4$. Write $\Gamma_k^\eps(f_{aB},f_B)=\Gamma_k^\eps(\one_D,\one_D)+\Gamma_k^\eps(\one_{D_a\setminus D},\one_D)+\Gamma_k^\eps(f_{O_a},\one_D)+\Gamma_k^\eps(f_{aB},f_O)$. Lemma~\ref{lem:calculus}(a), (c) (with $F=D$, $E=D_a\setminus D$, $\ell=|D_a|$) and (b) bound the four terms by $28.1|D|$, $12.2|D_a|$, $4k|O_a|$ and $4k|O|$. By \eqref{eq:twolayers}, $|D|\le\mu_{\beta_k}(B)$ and $|D_a|\le\mu_{\beta_k}(aB)$, and Lemma~\ref{lem:normS}, applied to $B$ and to $aB$ (which has radius $aR\ge R$ and contains the same layer point), gives $k|O|\le\mu_0(3B\cap U_k)$ and $k|O_a|\le\mu_0(3aB\cap U_k)$. Hence the contribution of $\beta_k$ is at most $(28.1+12.2+4+4+2^{-28})\mu_0(3aB\cap U_k)\le48.4\,\mu_0(3aB\cap U_k)$.
+
+Suppose now $R<\eta_k^{1/2}/4$. Pairs of points of $B\times aB$ are at distance at most $(1+a)R<(1+a)2^{-M_kk}/4$, and so are the corresponding parameters $t,u$ of the one-dimensional form. If $2^{M_k}\ge\frac25(1+a)$, this is at most $\frac582^{-M_k(k-1)}$, so all scales $i<k$ vanish and $|\Gamma_k^\eps(f_{aB},f_B)|=|\Gamma_{k,k}^\eps(f_{aB},f_B)|\le4\|f_B\|_1=4\mu_{\beta_k}(B)$ by Lemma~\ref{lem:calculus}(b). If $2^{M_k}<\frac25(1+a)$, then $1200k<\frac25(1+a)$, and Lemma~\ref{lem:calculus}(b) gives $|\Gamma_k^\eps(f_{aB},f_B)|\le4k\mu_{\beta_k}(B)\le\frac{1+a}{750}\mu_{\beta_k}(B)$. In both cases the contribution of $\beta_k$ is at most $(4.01+\frac{1+a}{750})\mu_0(B\cap U_k)$.
+
+Summing over $k$, $|P_\eps(aB,B)|\le\max\bigl(48.4,4.01+\frac{1+a}{750}\bigr)\mu_0(3aB)$.
+\end{proof}
+
+Here $\Gamma_{k,k}^\eps$ denotes the $k$-th scale of the form of $\beta_k$. Lemma~\ref{lem:normS} is where the spine is needed: a disc that cuts between the two layers along a set of length comparable to $1$ has radius of order $1/\eta_k$, and then $3B$ contains the whole spine, of length $k$.
+
+\section{Example S\texorpdfstring{$'$}{'}: squares cannot cut between diagonal layers}\label{sec:Sp}
+
+\subsection{Construction}
+Let $e:=(1,1)/\sqrt2$, so $e^\perp=(-1,1)/\sqrt2$. For odd $k\ge3$ let $M_k$, $\eta_k=2^{-2M_kk}$, $G_k$ and the densities be as in Example~S, and let $\beta_k'$ be the block with $p=p_k:=(0,Y_k')$, unit vector $e$, $M=M_k$, $n=k$, $\Lambda_i\equiv1$, $w^-=\one_{G_k}$ and $w^+=\one_{I\setminus G_k}$, where $Y_3':=0$ and $Y_{k+2}':=Y_k'+k/\eta_{k+2}$. The distance between the lines of $\beta_k'$ and $\beta_{k+2}'$ is $k/(\sqrt2\eta_{k+2})\ge3/(\sqrt2\eta_5)$. Put
+\[
+\mu_0:=\sum_{k\ge3\text{ odd}}\mu_{\beta_k'},\qquad\mu:=\mu_0/4,\qquad K:=\sum_{k\ge3\text{ odd}}K_{\beta_k'}.
+\]
+By Lemmas~\ref{lem:blockkernel} and~\ref{lem:blockgrowth}, $K$ is symmetric, $C^\infty$ off the diagonal and satisfies \eqref{eq:gradbound}, and $\mu$ satisfies \eqref{eq:growth} with $d=1$. Let $U_k':=\{p_k+te+se^\perp:|t|\le1,|s|\le1\}$; these sets are pairwise disjoint and $\mu_0|_{U_k'}=\mu_{\beta_k'}$.
+
+\begin{lemma}[Crossing bound]\label{lem:crossing}
+Let $Q$ be an axis-parallel closed square, $k\ge3$ odd, and $C^\pm:=\{t\in\R:p_k+te\pm\eta_ke^\perp\in Q\}$. Then $C^\pm$ are intervals and $|C^+\triangle C^-|\le4\eta_k$.
+\end{lemma}
+
+\begin{proof}
+Let $Q=[\alpha,\alpha+\ell]\times[Y_k'+\beta,Y_k'+\beta+\ell]$. Since $p_k+te+\sigma\eta e^\perp=\bigl((t-\sigma\eta)/\sqrt2,\,Y_k'+(t+\sigma\eta)/\sqrt2\bigr)$ for $\sigma\in\{\pm1\}$ and $\eta=\eta_k$, we get $C^\sigma=[u_\sigma,v_\sigma]$ (empty if $u_\sigma>v_\sigma$) with
+\[
+u_\sigma=\max\bigl(\sqrt2\alpha+\sigma\eta,\ \sqrt2\beta-\sigma\eta\bigr),\qquad v_\sigma=\min\bigl(\sqrt2(\alpha+\ell)+\sigma\eta,\ \sqrt2(\beta+\ell)-\sigma\eta\bigr).
+\]
+Hence $|u_+-u_-|\le2\eta$ and $|v_+-v_-|\le2\eta$. If both intervals are non-empty, $|C^+\triangle C^-|\le|u_+-u_-|+|v_+-v_-|\le4\eta$. If $C^\sigma=\emptyset$, then $|C^{-\sigma}|=(v_{-\sigma}-u_{-\sigma})_+\le(v_\sigma-u_\sigma+4\eta)_+\le4\eta$.
+\end{proof}
+
+\subsection{Verification}
+
+\begin{proposition}\label{prop:Sp}
+In Example~S$'$, for every $a>1$, \W1 holds with $A=3$ and \Wa2 holds with $A=3a$, while \W3 and \Wa4 fail for every choice of $A\ge1$ and $C<\infty$.
+\end{proposition}
+
+\begin{proof}
+We work with $\mu_0$. By Lemma~\ref{lem:blockgrowth} and \eqref{eq:deltasmall}, $P_\eps(E,F)=\sum_k(\Gamma_k^\eps(f_E,f_F)+\mathrm{err}_k)$, where now $\Gamma_k^\eps$ and $f_E=f_E^{\beta'_k}$ refer to $\beta_k'$, and $|\mathrm{err}_k|$ is at most $2^{-28}$ times the smaller of $\mu_{\beta'_k}(E)$ and $\mu_{\beta'_k}(F)$.
+
+\emph{Failure of \W3 and \Wa4.} Fix $A\ge1$. Let $R_k:=1/(4\eta_k)$, $c_k:=p_k-R_ke^\perp$ and $B_k:=\overline B(c_k,R_k)$. For $|t|\le\frac12$ we have $|p_k+te\mp\eta_ke^\perp-c_k|^2=t^2+(R_k\mp\eta_k)^2$, which is at most $R_k^2$ for the lower sign, because $t^2\le\frac14<2R_k\eta_k-\eta_k^2$, and larger than $R_k^2$ for the upper sign. So $B_k$ contains the lower layer of $\beta_k'$ and misses the upper one. The disc $aB_k$ contains both layers as soon as $(a^2-1)R_k^2\ge\frac34+\eta_k^2$. The line of $\beta'_{k-2}$ lies on the same side as $c_k$, at distance $(k-2)/(\sqrt2\eta_k)$ from the line of $\beta'_k$, and the lines of $\beta'_j$, $j>k$, lie on the other side; the layers of $\beta_j'$ lie within distance $\eta_j$ of its line. Hence $A\,aB_k$ meets no block other than $\beta_k'$ as soon as $(k-2)/(\sqrt2\eta_k)-1>(1+Aa)R_k$, that is, for all large $k$. For such $k$ we have $f^{\beta_k'}_{B_k}=\one_{G_k}$, $f^{\beta_k'}_{aB_k}=\one_I$, all other projected densities vanish, and $\mu_0(AB_k)\le\mu_0(A\,aB_k)\le1$. For $0<\eps\le\frac582^{-M_kk}$, Lemma~\ref{lem:mainS} gives $\Phi_\eps(B_k)\ge\frac{\sqrt2}\pi\sqrt k-0.08$ and $P_\eps(aB_k,B_k)\ge\frac{\sqrt2}\pi\sqrt k-0.06$. So \W3 and \Wa4 fail for every $C$.
+
+\emph{\W1 with $A=3$.} Let $Q$ be a closed square of side $\ell$, $\eps>0$, and fix $k$ with $f_Q:=f_Q^{\beta'_k}\ne0$; so $Q$ contains a point $q=p_k+t_0e\pm\eta_ke^\perp$ with $t_0\in I$. If $\sqrt2\ell\le\frac582^{-M_kk}$, then all pairs of points of $Q$ are at distance at most $\frac582^{-M_kk}$ and the contribution of $\beta_k'$ vanishes. Otherwise $\ell>0.44\,\eta_k^{1/2}$. Since $q\in Q$, $\overline B(q,\ell)\subset3Q$, and $\overline B(q,\ell)$ contains the points $p_k+te\pm\eta_ke^\perp$ with $|t-t_0|\le\ell-2\eta_k$; by \eqref{eq:twolayers},
+\begin{equation}\label{eq:normSp}
+\mu_0(3Q\cap U_k')\ge\min\bigl(\ell-2\eta_k,\tfrac12\bigr)\ge0.43\,\eta_k^{1/2}.
+\end{equation}
+Let $D:=C^+\cap C^-\cap I$ and $O:=(C^+\triangle C^-)\cap I$ with $C^\pm$ as in Lemma~\ref{lem:crossing}. Then $f_Q=\one_D+f_O$ with $0\le f_O\le\one_O$, $|O|\le4\eta_k$, and, as in the proof of Proposition~\ref{prop:S}, $|\Gamma_k^\eps(f_Q,f_Q)|\le28.1|D|+12k|O|\le28.1\mu_{\beta'_k}(Q)+48k\eta_k$. By \eqref{eq:normSp}, $48k\eta_k\le48k2^{-M_kk}\cdot\eta_k^{1/2}\le0.01\,\mu_0(3Q\cap U'_k)$. Summing over $k$, $|\Phi_\eps(Q)|\le(28.1+0.01+2^{-28})\mu_0(3Q)\le28.2\,\mu_0(3Q)$.
+
+\emph{\Wa2 with $A=3a$.} By symmetry it suffices to bound $|P_\eps(aQ,Q)|$ by a multiple of $\mu_0(3aQ)$. Let $Q$ have side $\ell$, and fix $k$ with $f_Q\ne0$, so that $Q$ contains a layer point $q$ as before. Points of $Q$ and of $aQ$ are at distance at most $(1+a)\ell/\sqrt2$; if this is at most $\frac582^{-M_kk}$, the contribution of $\beta_k'$ vanishes. Otherwise $a\ell>\frac{5\sqrt2}8\frac a{1+a}\eta_k^{1/2}\ge0.44\,\eta_k^{1/2}$, and since $q\in aQ$, the argument of \eqref{eq:normSp} applied to $aQ$ gives $\mu_0(3aQ\cap U_k')\ge0.43\,\eta_k^{1/2}$. Let $D,O$ be as above for $Q$ and $D_a,O_a$ the same sets for $aQ$. Then $D\subset D_a$ are intervals, $|O|,|O_a|\le4\eta_k$, and as in the proof of Proposition~\ref{prop:S},
+\[
+|\Gamma_k^\eps(f_{aQ},f_Q)|\le28.1|D|+12.2|D_a|+4k(|O|+|O_a|)\le28.1\mu_{\beta'_k}(Q)+12.2\mu_{\beta'_k}(aQ)+32k\eta_k,
+\]
+and $32k\eta_k\le0.01\,\mu_0(3aQ\cap U'_k)$. Summing over $k$, $|P_\eps(aQ,Q)|\le40.4\,\mu_0(3aQ)$.
+\end{proof}
+
+The orientation of the squares enters only through Lemma~\ref{lem:crossing}. For a square with sides parallel to $e$ and $e^\perp$, one side can run between the two layers of a block along its whole length, and the computation that disproves \W3 then disproves \W1 as well.
+
+\section{A martingale lemma and its optimality}\label{sec:Q}
+
+In this section $s_1,s_2,\dots$ are independent fair signs, $\cF_m$ is the $\sigma$-algebra generated by $s_1,\dots,s_m$ ($\cF_0$ is trivial), and a sequence $(x_i)$ is \emph{predictable} if each $x_i$ is $\cF_{i-1}$-measurable. Examples S and S$'$ use the density $\one\{s_1+\dots+s_n>0\}$; in Examples R and R$'$ the density and the amplitudes of the kernel come from the following lemma.
+
+\begin{lemma}\label{lem:Q}
+Let $n\ge2^{10}$. There are predictable $\lambda_1,\dots,\lambda_n$ with $|\lambda_i|\le1$ and predictable $d_1,\dots,d_n\ge0$ such that $\theta_m:=\frac12+\sum_{i\le m}s_id_i\in(0,1)$ for $0\le m\le n$ and
+\begin{itemize}
+\item[(a)] $\bigl|\E\bigl[\sum_{l<i\le n}\lambda_id_i\bigm|\cF_l\bigr]\bigr|\le1$ for every $0\le l\le n$;
+\item[(b)] $\E\bigl[\sum_{i=1}^n\lambda_i\theta_{i-1}d_i\bigr]\ge7.7\cdot10^{-4}\,n^{1/4}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Put $d:=1/(16\sqrt n)$, $r:=\lfloor16\sqrt n\rfloor$ (so $r\ge512$), $W_m:=s_1+\dots+s_m$, and let $\tau$ be the least $m\le n$ with $|W_m|\ge4\sqrt n$ ($\tau:=\infty$ if there is none). Let $d_i:=d\,\one_{\{\tau\ge i\}}$, which is predictable. Then $\theta_m=\frac12+dW_{m\wedge\tau}$, and $|W_{m\wedge\tau}|<4\sqrt n+1$ gives $|\theta_m-\frac12|<\frac14+\frac1{512}$, so $\theta_m\in(0,1)$.
+
+For $r<i\le n$ put $X_i:=r^{-1/2}\sum_{j=1}^rs_{i-j}$ and $\lambda_i':=\max(-1,\min(1,X_i))$; these are $\cF_{i-1}$-measurable, and $X_i$ is independent of $\cF_{i-1-r}$. Let $b_i:=\E[\lambda_i'd_i\mid\cF_{i-1-r}]/\E[d_i\mid\cF_{i-1-r}]$ where the denominator is positive and $b_i:=0$ elsewhere. Then $b_i$ is $\cF_{i-1-r}$-measurable and $|b_i|\le1$, because $d_i\ge0$ and $|\lambda'_i|\le1$. Put $\lambda_i:=(\lambda_i'-b_i)/2$ for $r<i\le n$ and $\lambda_i:=0$ for $i\le r$. Then $(\lambda_i)$ is predictable, $|\lambda_i|\le1$, and, since $d_i=0$ almost surely where $\E[d_i\mid\cF_{i-1-r}]=0$,
+\begin{equation}\label{eq:centred}
+\E[\lambda_id_i\mid\cF_{i-1-r}]=0\qquad(r<i\le n).
+\end{equation}
+
+(a) Let $0\le l\le n$. For $i>l+r$ we have $\cF_l\subset\cF_{i-1-r}$, so $\E[\lambda_id_i\mid\cF_l]=0$ by \eqref{eq:centred}. The remaining indices $l<i\le\min(n,l+r)$ are at most $r$ in number, and $|\lambda_id_i|\le d$; so the conditional expectation in (a) is at most $rd\le1$ in absolute value.
+
+(b) By \eqref{eq:centred}, $\E[\lambda_id_i]=0$ for every $i$. On $\{\tau\ge i\}$ we have $\theta_{i-1}-\frac12=dW_{i-1}$, so
+\[
+\E\Bigl[\sum_{i=1}^n\lambda_i\theta_{i-1}d_i\Bigr]=\E\Bigl[\sum_{i=1}^n\lambda_i\bigl(\theta_{i-1}-\tfrac12\bigr)d_i\Bigr]=d^2\sum_{i=r+1}^n\E\bigl[\lambda_iW_{i-1}\one_i\bigr],\qquad\one_i:=\one_{\{\tau\ge i\}}=d_i/d.
+\]
+Fix $r<i\le n$ and write $W_{i-1}=W_{i-1-r}+r^{1/2}X_i$. By \eqref{eq:centred}, $\E[\lambda_i\one_i\mid\cF_{i-1-r}]=0$, and $W_{i-1-r}$ is $\cF_{i-1-r}$-measurable; hence $\E[\lambda_iW_{i-1-r}\one_i]=0$ and
+\[
+\E[\lambda_iW_{i-1}\one_i]=\tfrac12r^{1/2}\bigl(\E[\lambda_i'X_i\one_i]-\E[b_iX_i\one_i]\bigr).
+\]
+Let $p:=\mathbb P(\tau\le n)$. Since $\E[X_i\mid\cF_{i-1-r}]=0$, we have $\E[b_iX_i\one_i]=-\E[b_iX_i(1-\one_i)]$, so by the Cauchy--Schwarz inequality and $\E X_i^2=1$, $|\E[b_iX_i\one_i]|\le\E[|X_i|\one_{\{\tau<i\}}]\le p^{1/2}$; in the same way $\E[\lambda_i'X_i\one_i]\ge\E[\lambda_i'X_i]-p^{1/2}$. For real $x$ we have $x\max(-1,\min(1,x))\ge x^2-x^4/4$: this is clear for $|x|\le1$, and for $y=|x|>1$ it reads $1-y+y^3/4\ge0$, which holds because the minimum of the left side over $y\ge1$ is $1-\frac2{\sqrt3}+\frac2{3\sqrt3}>0$. Since $\E X_i^2=1$ and $\E X_i^4=3-2/r$, we get $\E[\lambda_i'X_i]\ge\frac14$. Finally, $e^{\gamma W_m}$ is a non-negative submartingale for $\gamma>0$, so Doob's maximal inequality \cite[\S4.4]{Du} gives $\mathbb P(\max_{m\le n}W_m\ge4\sqrt n)\le e^{-4\gamma\sqrt n}(\cosh\gamma)^n\le e^{-4\gamma\sqrt n+n\gamma^2/2}=e^{-8}$ for $\gamma=4/\sqrt n$; with the same bound for $-W$, $p\le2e^{-8}$ and $p^{1/2}\le0.026$. Therefore
+\[
+\E[\lambda_iW_{i-1}\one_i]\ge\tfrac12r^{1/2}\bigl(\tfrac14-0.052\bigr)\ge0.099\,r^{1/2}.
+\]
+Since $\sqrt n\ge32$, we have $r\ge16\sqrt n-1\ge15.96\sqrt n$, so $r^{1/2}\ge3.99\,n^{1/4}$, and $n-r\ge n-16\sqrt n\ge n/2$. Hence
+\[
+\E\Bigl[\sum_{i=1}^n\lambda_i\theta_{i-1}d_i\Bigr]\ge\frac1{256n}\cdot\frac n2\cdot0.099\cdot3.99\,n^{1/4}\ge7.7\cdot10^{-4}\,n^{1/4}.\qedhere
+\]
+\end{proof}
+
+The order $n^{1/4}$ cannot be improved under the constraints of Lemma~\ref{lem:Q}.
+
+\begin{proposition}\label{prop:upper}
+Let $n\ge1$, let $\lambda_1,\dots,\lambda_n$ and $d_1,\dots,d_n$ be predictable with $|\lambda_i|\le1$, let $\theta_0\in[0,1]$ be a constant, and put $\theta_m:=\theta_0+\sum_{i\le m}s_id_i$. Assume that $\theta_n\in[0,1]$ and that $|\E[\sum_{l<i\le n}\lambda_id_i\mid\cF_l]|\le1$ for every $0\le l\le n$. Then
+\[
+\Bigl|\E\Bigl[\sum_{i=1}^n\lambda_i\theta_{i-1}d_i\Bigr]\Bigr|\le1+\tfrac12n^{1/4}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $R_m:=\E[\sum_{m<i\le n}\lambda_id_i\mid\cF_m]$ for $0\le m\le n$; then $|R_m|\le1$ and $R_n=0$. Since $\lambda_md_m$ is $\cF_{m-1}$-measurable, $R_{m-1}=\lambda_md_m+\E[R_m\mid\cF_{m-1}]$, so $\xi_m:=R_m-R_{m-1}+\lambda_md_m=R_m-\E[R_m\mid\cF_{m-1}]$ satisfies $\E[\xi_m\mid\cF_{m-1}]=0$. Hence, with $\Delta R_m:=R_m-R_{m-1}$ and summation by parts,
+\begin{align*}
+\E\Bigl[\sum_m\lambda_m\theta_{m-1}d_m\Bigr]&=-\E\Bigl[\sum_m\theta_{m-1}\Delta R_m\Bigr]=-\E\Bigl[\theta_nR_n-\theta_0R_0-\sum_m(\theta_m-\theta_{m-1})R_m\Bigr]\\
+&=\theta_0R_0+\E\Bigl[\sum_ms_md_mR_m\Bigr].
+\end{align*}
+Since $\E[s_md_mR_{m-1}]=0$, the last expectation equals $\E[\sum_ms_md_m\Delta R_m]$, which by the Cauchy--Schwarz inequality is at most $(\E\sum_md_m^2)^{1/2}(\E\sum_m(\Delta R_m)^2)^{1/2}$ in absolute value. The increments of the martingale $(\theta_m)$ are orthogonal, so $\E\sum_md_m^2=\E(\theta_n-\theta_0)^2$, which is the variance of $\theta_n\in[0,1]$, hence at most $\frac14$. Next, $(\Delta R_m)^2=R_m^2-R_{m-1}^2-2R_{m-1}\Delta R_m$ and $\E[R_{m-1}\Delta R_m]=-\E[R_{m-1}\lambda_md_m]$, so
+\[
+\E\sum_m(\Delta R_m)^2=\E[R_n^2-R_0^2]+2\E\sum_mR_{m-1}\lambda_md_m\le2\E\sum_m|d_m|\le2\Bigl(n\,\E\sum_md_m^2\Bigr)^{1/2}\le\sqrt n.
+\]
+Hence $|\E\sum_m\lambda_m\theta_{m-1}d_m|\le|\theta_0R_0|+\frac12n^{1/4}\le1+\frac12n^{1/4}$.
+\end{proof}
+
+\begin{remark}[Optimality, heuristic]\label{rem:optimal}
+In Examples R and R$'$ the violated pairing is, up to an error of at most $1/16$, the quantity $\frac8\pi\E[\sum\lambda_i\theta_{i-1}d_i]$ (Lemma~\ref{lem:R1}), while the conditions that hold are proved from bound (a) on all dyadic nodes (Lemmas~\ref{lem:R1} and~\ref{lem:R2}). By Proposition~\ref{prop:upper}, within this mechanism the violation on a block with $n$ scales is at most of order $n^{1/4}$, so Lemma~\ref{lem:Q} is optimal up to the constant. We expect that every example built in this way (two close parallel layers carrying densities $\theta$ and $1-\theta$, and a kernel whose scales act through fair digit signs) has violation $O(n^{1/4})$ per block; this is a heuristic statement, which we have not formulated or proved in general. In Examples S and S$'$ the violation is of order $n^{1/2}$.
+\end{remark}
+
+\section{Example R: pairs of squares without single squares}\label{sec:R}
+
+\subsection{Construction}\label{sec:Rconstr}
+For an integer $n\ge2^{10}$ let $M_n$ be the least integer $M\ge12$ with $2^M\ge2^{14}n$; then $M_n\ge24$. Let $\eta_n:=2^{-2M_nn}$ and $Y_n:=10n^2$. Let $\lambda_i,d_i,\theta_m$ be as in Lemma~\ref{lem:Q} for this $n$, realised on $I$ through the digit signs $s_i$ formed with $M=M_n$: for $t\in I$ we put $\lambda_i(t):=\lambda_i(s_1(t),\dots,s_{i-1}(t))$, and similarly $d_i(t)$, $\theta_m(t)$ and $\theta:=\theta_n$; we put $\lambda_i(t):=0$ for $t\notin I$. Fix $\rho\in C_c^\infty((-1,1))$ with $\rho\ge0$ and $\int\rho=1$, let $\rho_w(x):=w^{-1}\rho(x/w)$, $w_i:=2^{3-M_ni}$, and
+\[
+\Lambda_i:=\lambda_i*\rho_{w_i}.
+\]
+The function $\lambda_i$ is constant on the nodes of level $i-1$ and vanishes outside $I$, so it is a step function whose jumps have size at most $2$ and lie in $\cE_{i-1}$. Distinct points of $\cE_{i-1}$ are at distance at least $|N_{i-1}|\ge2^{M-2}2^{-Mi}>2w_i$. Hence $\Lambda_i\in C^\infty$, $|\Lambda_i|\le1$, $\Lambda_i=\lambda_i$ outside the $w_i$-neighbourhood of $\cE_{i-1}$, $|\Lambda_i'|\le2\|\rho\|_\infty/w_i=\frac14\|\rho\|_\infty2^{M_ni}$, and for every interval $J$
+\begin{equation}\label{eq:TV}
+\TV(\Lambda_i;J)\le2\,\#\{p\in\cE_{i-1}:\dist(p,J)<w_i\}\le2\Bigl(\frac{|J|}{|N_{i-1}|}+2\Bigr),
+\end{equation}
+since $\Lambda_i'=\sum_p(\text{jump at }p)\,\rho_{w_i}(\cdot-p)$ and the points $p$ counted lie in an interval of length $|J|+2w_i\le|J|+|N_{i-1}|$.
+
+Let $\beta_n$ be the block with $p=(0,Y_n)$, $e=(1,0)$, $M=M_n$, $n$ scales, amplitudes $\Lambda_1,\dots,\Lambda_n$ (so $c_\Lambda=\frac14\|\rho\|_\infty$), and densities $w^-:=\theta$, $w^+:=1-\theta$. Put
+\[
+\mu_0:=\sum_{n\ge2^{10}}\mu_{\beta_n},\qquad\mu:=\mu_0/4,\qquad K:=\sum_{n\ge2^{10}}K_{\beta_n},\qquad U_n:=[-1,1]\times[Y_n-1,Y_n+1].
+\]
+The lines $\R\times\{Y_n\}$ are at mutual distance at least $20n+10$. By Lemmas~\ref{lem:blockkernel} and~\ref{lem:blockgrowth}, $K$ is symmetric, $C^\infty$ off the diagonal and satisfies \eqref{eq:gradbound}, $\mu$ satisfies \eqref{eq:growth} with $d=1$, and $P_\eps(E,F)=\sum_n(\Gamma_n^\eps(f_E,f_F)+\mathrm{err}_n)$ with $|\mathrm{err}_n|\le2^{-28}\min(\mu_{\beta_n}(E),\mu_{\beta_n}(F))$, where $\Gamma_n^\eps$ is the form of $\beta_n$ and $f_E=f_E^{\beta_n}$. If $E$ and $F$ meet only one layer of $\beta_n$, then $\mathrm{err}_n=0$, by Lemma~\ref{lem:blockkernel}(c).
+
+\subsection{The calculus for Example R}
+Fix $n\ge2^{10}$, write $M=M_n$ and $\Gamma^\eps=\Gamma_n^\eps$, and recall that $n2^{-M}\le2^{-14}$. For a level-$l$ node $J$, $\E_J$ denotes the average over $J$; by \S\ref{sec:digit}, $\E_J[\Psi]$ is the value on $J$ of $\E[\Psi\mid\cF_l]$. We also use $\E[s_i\theta\mid\cF_{i-1}]=d_i$, which holds because $\theta=\theta_{i-1}+s_id_i+\sum_{m>i}s_md_m$ and $\E[s_is_md_m\mid\cF_{m-1}]=0$ for $m>i$.
+
+\begin{lemma}\label{lem:R1}
+Let $0\le l<n$ and let $J$ be a level-$l$ node. Then
+\[
+\Gamma(\one_J,\theta\one_J)=\tfrac4\pi|J|\,\E_J\Bigl[\sum_{i>l}\lambda_id_i\Bigr]+e_1,\qquad\Gamma(\theta\one_J,\theta\one_J)=\tfrac8\pi|J|\,\E_J\Bigl[\sum_{i>l}\lambda_i\theta_{i-1}d_i\Bigr]+e_2,
+\]
+with $|e_1|,|e_2|\le n2^{10-M}|J|\le|J|/16$. Moreover $|\Gamma^\eps(\one_J,\theta\one_J)|\le6.7|J|$ for every $\eps>0$.
+\end{lemma}
+
+\begin{proof}
+Scales $i\le l$ vanish, by Lemma~\ref{lem:calculus}(b), because $|J|=|N_l|<\frac582^{-Ml}$. Fix $i>l$. Then $J$ is a union of nodes of level $i-1$, and $\partial J\subset\cE_{i-1}$. Let $Z\subset J$ be the set of points within $2^{1-Mi}$ of $\cE_{i-1}$, and $Z'\subset J$ the set of points within $w_i$ of $\cE_{i-1}$. Each node of level $i-1$ contributes at most $2^{2-Mi}$ to $|Z|$ and at most $2w_i=2^{4-Mi}$ to $|Z'|$, so $|Z|\le2^{4-M}|J|$ and $|Z'|\le2^{6-M}|J|$ by \eqref{eq:nodeperiod}. Off $Z$, Lemma~\ref{lem:local} gives $\kappa_i*\one_J=2$ and $\kappa_i*\theta\one_J=2\theta_{i-1}$; on $Z$ both functions take values in $[0,2]$. Off $Z'$ we have $\Lambda_i=\lambda_i$, and $|\Lambda_i-\lambda_i|\le2$ on $Z'$. On each node $N$ of level $i-1$, Lemma~\ref{lem:digit} gives $\E_N[c_i\theta]=\frac2\pi d_i(N)+\varrho_N$ with $|\varrho_N|\le2\pi2^{-M}$, and $\int_Nc_i=0$.
+
+Now $\Gamma_i(\one_J,\theta\one_J)=\int_J\Lambda_ic_i\theta(\kappa_i*\one_J)+\int_J\Lambda_ic_i(\kappa_i*\theta\one_J)$. In the first integral we replace $\kappa_i*\one_J$ by $2$, at a cost of at most $2|Z|\le2^{5-M}|J|$, then $\Lambda_i$ by $\lambda_i$, at a cost of at most $4|Z'|\le2^{8-M}|J|$, and obtain $2\sum_N|N|\lambda_i(N)\E_N[c_i\theta]=\frac4\pi|J|\E_J[\lambda_id_i]+O(4\pi2^{-M}|J|)$. In the second integral we replace $\kappa_i*\theta\one_J$ by $2\theta_{i-1}$ and $\Lambda_i$ by $\lambda_i$, at the same costs, and obtain $2\sum_N\lambda_i(N)\theta_{i-1}(N)\int_Nc_i=0$. So the error of scale $i$ is at most $(2^6+2^9+4\pi)2^{-M}|J|\le2^{10-M}|J|$. Similarly, $\Gamma_i(\theta\one_J,\theta\one_J)=2\int_J\Lambda_ic_i\theta(\kappa_i*\theta\one_J)$; replacing $\kappa_i*\theta\one_J$ by $2\theta_{i-1}$ costs at most $4|Z|$, replacing $\Lambda_i$ by $\lambda_i$ costs at most $8|Z'|$, and $4\sum_N|N|\lambda_i(N)\theta_{i-1}(N)\E_N[c_i\theta]=\frac8\pi|J|\E_J[\lambda_i\theta_{i-1}d_i]+O(8\pi2^{-M}|J|)$; the error is at most $(2^6+2^9+8\pi)2^{-M}|J|\le2^{10-M}|J|$. Summing over the at most $n$ scales $l<i\le n$ gives the two identities.
+
+For general $\eps$, the untruncated scales form an initial segment $\{1,\dots,m\}$, killed scales vanish, and the partial scale, if any, contributes at most $4|J|$ by Lemma~\ref{lem:calculus}(b). The computation above applies to the untruncated scales, so $\Gamma^\eps(\one_J,\theta\one_J)=\frac4\pi|J|\E_J[\sum_{l<i\le m}\lambda_id_i]+e_1'+e_3$ with $|e_1'|\le|J|/16$ and $|e_3|\le4|J|$. With $R_j:=\E[\sum_{i>j}\lambda_id_i\mid\cF_j]$ we have $\E_J[\sum_{l<i\le m}\lambda_id_i]=R_l(J)-\E_J[R_m]$ if $m>l$ (and $0$ otherwise), which is at most $2$ in absolute value by Lemma~\ref{lem:Q}(a). Hence $|\Gamma^\eps(\one_J,\theta\one_J)|\le(\frac8\pi+\frac1{16}+4)|J|\le6.7|J|$.
+\end{proof}
+
+\begin{lemma}\label{lem:R2}
+Let $J\subset I$ be an interval with $\ell:=|J|>0$, and let $\eps>0$. Then
+\[
+\text{(i)}\ |\Gamma^\eps(\one_J,\one_J)|\le31.8\,\ell,\qquad\text{(ii)}\ |\Gamma^\eps(\one_J,\theta\one_J)|\le18.7\,\ell,\qquad\text{(iii)}\ |\Gamma^\eps(\one_J,(1-\theta)\one_J)|\le50.5\,\ell.
+\]
+\end{lemma}
+
+\begin{proof}
+(i) By Lemma~\ref{lem:local}(a), $\Gamma_i^\eps(\one_J,\one_J)=2\int_J\Lambda_ic_i(\kappa_i^\eps*\one_J)=2m_i(\eps)\int_J\Lambda_ic_i+r_i$ with $|r_i|\le2^{4-Mi}$, as in the proof of Lemma~\ref{lem:calculus}(a). Integrating by parts against $C_i(t):=\sin(2\pi2^{Mi}t)/(2\pi2^{Mi})$ and using \eqref{eq:TV},
+\[
+\Bigl|\int_J\Lambda_ic_i\Bigr|\le\frac{2+\TV(\Lambda_i;J)}{2\pi2^{Mi}}\le\frac{6+2\ell/|N_{i-1}|}{2\pi2^{Mi}}\le\frac3\pi2^{-Mi}+\frac4\pi2^{-M}\ell,
+\]
+by \eqref{eq:nodeperiod}. So $|\Gamma_i^\eps(\one_J,\one_J)|\le(\frac{12}\pi+16)2^{-Mi}+\frac{16}\pi2^{-M}\ell$, and $\Gamma_i^\eps(\one_J,\one_J)=0$ unless $2^{-Mi}<1.6\ell$. Summing, $|\Gamma^\eps(\one_J,\one_J)|\le(\frac{12}\pi+16)\cdot1.6\,(1-2^{-24})^{-1}\ell+\frac{16}\pi n2^{-M}\ell\le31.8\,\ell$.
+
+(ii) If $\ell=1$, then $J$ is the level-$0$ node up to a null set and Lemma~\ref{lem:R1} gives the bound $6.7$. If $\ell<|N_n|$, all scales vanish by Lemma~\ref{lem:calculus}(b). Otherwise let $0\le l<n$ be such that $|N_{l+1}|\le\ell<|N_l|$. Scales $i\le l$ vanish because $\ell<|N_l|<\frac582^{-Ml}$, killed scales vanish, and scale $l+1$ and the partial scale contribute at most $4\ell$ each. It remains to treat the untruncated scales $i$ with $l+2\le i\le m$; for these, $2^{-Mi}\le2^{2-M}|N_{i-1}|\le2^{2-M}\ell$.
+
+\emph{Localisation.} Let $G_i$ be the set of $t\in J$ with $\dist(t,\R\setminus J)\ge2^{1-Mi}$ and $\dist(t,\cE_{i-1})\ge2^{1-Mi}$. At most $\ell/|N_{i-1}|+2$ points of $\cE_{i-1}$ lie within $2^{1-Mi}$ of $J$, so $|J\setminus G_i|\le(\ell/|N_{i-1}|+3)2^{2-Mi}\le2^{6-M}\ell$. On $G_i$, Lemma~\ref{lem:local} gives $\kappa_i*\one_J=2$ and $\kappa_i*\theta\one_J=2\theta_{i-1}$, so $\Gamma_i(\one_J,\theta\one_J)=\int_J\Lambda_ic_i(2\theta+2\theta_{i-1})+R_i$ with $|R_i|\le4|J\setminus G_i|\le2^{8-M}\ell$. Replacing $\Lambda_i$ by $\lambda_i$ costs at most $8\cdot(\ell/|N_{i-1}|+2)\cdot2w_i\le3\cdot2^{9-M}\ell$.
+
+\emph{Splitting into nodes.} $J$ is the union of the nodes $N$ of level $i-1$ contained in $J$ (the \emph{full} nodes) and of two remnants of measure at most $|N_{i-1}|$ each, on which the integrand is at most $4$. On a full node, $\int_N\lambda_ic_i(2\theta+2\theta_{i-1})=\lambda_i(N)\bigl(2\int_Nc_i\theta+2\theta_{i-1}(N)\int_Nc_i\bigr)=|N|\lambda_i(N)\bigl(\frac4\pi d_i(N)+\varrho_N\bigr)$ with $|\varrho_N|\le4\pi2^{-M}$, by Lemma~\ref{lem:digit} and \eqref{eq:nodeperiod}.
+
+\emph{Regrouping.} Let $\mathcal N^*$ be the family of the maximal nodes of level at least $l+1$ contained in $J$; they are pairwise disjoint. Every full node $N$ of level $i-1\ge l+1$ lies in exactly one $N^*\in\mathcal N^*$, whose level $L^*$ is at most $i-1$; conversely, for $i-1\ge L^*$ every node of level $i-1$ contained in $N^*$ is full. Hence
+\[
+\sum_{i=l+2}^m\ \sum_{N\text{ full, level }i-1}\tfrac4\pi|N|\lambda_i(N)d_i(N)=\tfrac4\pi\sum_{N^*\in\mathcal N^*}|N^*|\,\E_{N^*}\Bigl[\sum_{L^*<i\le m}\lambda_id_i\Bigr],
+\]
+and each expectation on the right is at most $2$ in absolute value, by Lemma~\ref{lem:Q}(a) at the levels $L^*$ and $m$, as in the proof of Lemma~\ref{lem:R1}. So the main terms contribute at most $\frac8\pi\ell$.
+
+\emph{Total.} Adding the contributions, $|\Gamma^\eps(\one_J,\theta\one_J)|\le4\ell+4\ell+\frac8\pi\ell+8\sum_{j\ge l+1}|N_j|+n(2^8+3\cdot2^9+4\pi)2^{-M}\ell\le(8+2.547+8.001+0.111)\ell\le18.7\,\ell$.
+
+(iii) follows from (i) and (ii), since $\Gamma^\eps(\one_J,(1-\theta)\one_J)=\Gamma^\eps(\one_J,\one_J)-\Gamma^\eps(\one_J,\theta\one_J)$.
+\end{proof}
+
+\subsection{Verification}
+
+\begin{proposition}\label{prop:R}
+In Example~R, for every $a>1$, \Wa2 holds with $A=a$, while \W1 fails for every choice of $A\ge1$ and $C<\infty$.
+\end{proposition}
+
+\begin{proof}
+We work with $\mu_0$.
+
+\emph{Failure of \W1.} Let $Q_n:=[-\frac12,\frac12]\times[Y_n-1,Y_n]$. It contains the lower layer of $\beta_n$, misses the upper layer, and for $n\ge A+1$ the square $AQ_n$ meets no other block; so $\mu_0(AQ_n)\le1$ and $\Phi_\eps(Q_n)=\Gamma_n^\eps(\theta\one_I,\theta\one_I)$. For $0<\eps\le\frac582^{-M_nn}$, Lemma~\ref{lem:R1} with $J=I$, $l=0$, and Lemma~\ref{lem:Q}(b) give
+\[
+\Phi_\eps(Q_n)\ge\tfrac8\pi\cdot7.7\cdot10^{-4}\,n^{1/4}-\tfrac1{16}\ge1.9\cdot10^{-3}\,n^{1/4}-\tfrac1{16}.
+\]
+Letting $n\to\infty$ shows that \W1 fails for every $A$ and $C$.
+
+\emph{\Wa2 with $A=a$.} Since $K$ is symmetric, $P_\eps(Q,aQ)=P_\eps(aQ,Q)$, and since $\mu_0(aQ)\le\mu_0(a\cdot aQ)$, it suffices to prove $|P_\eps(aQ,Q)|\le C_a\mu_0(aQ)$ with $C_a:=\max(62.7,4n_0(a))+1$, where $n_0(a)$ is the least $n_0\ge2^{10}$ with $2^{M_nn}\ge6.4a/(a-1)$ for all $n\ge n_0$ (the map $n\mapsto M_nn$ is non-decreasing). Let $Q$ have centre $(z_1,z_2)$ and half-side $r>0$, put $V:=[z_2-r,z_2+r]$, $V_a:=[z_2-ar,z_2+ar]$, $J:=I\cap[z_1-r,z_1+r]$ and $J_a:=I\cap[z_1-ar,z_1+ar]$, and let $h_n^\pm:=Y_n\pm\eta_n$ be the heights of the layers of $\beta_n$. Then $Q$ meets the layer at height $h_n^\pm$ in $J\times\{h_n^\pm\}$ if $h_n^\pm\in V$ and not at all otherwise, and the same holds for $aQ$ with $V_a$ and $J_a$. Let $P_n:=\Gamma_n^\eps(f_{aQ},f_Q)+\mathrm{err}_n$ be the contribution of $\beta_n$. We distinguish cases.
+\begin{itemize}
+\item[(A)] $h_n^\pm\in V$. Then $f_Q=\one_J$ and $f_{aQ}=\one_{J_a}$, and $\Gamma_n^\eps(\one_{J_a},\one_J)=\Gamma_n^\eps(\one_J,\one_J)+\Gamma_n^\eps(\one_{J_a\setminus J},\one_J)$ is at most $31.8|J|+12.2|J_a|\le44|J_a|$ in absolute value, by Lemma~\ref{lem:R2}(i) and Lemma~\ref{lem:calculus}(c).
+\item[(B)] $h_n^-\in V$, $h_n^+\notin V$; then $h_n^+>z_2+r$. (B1) If $h_n^+\in V_a$, then $f_Q=\theta\one_J$, $f_{aQ}=\one_{J_a}$, and Lemma~\ref{lem:R2}(ii) and Lemma~\ref{lem:calculus}(c) bound $|\Gamma_n^\eps(\one_J,\theta\one_J)+\Gamma_n^\eps(\one_{J_a\setminus J},\theta\one_J)|$ by $18.7|J|+12.2|J_a|\le30.9|J_a|$. (B2) If $h_n^+\notin V_a$, then $z_2+ar<h_n^+\le z_2+r+2\eta_n$, so $r<2\eta_n/(a-1)$ and $|J_a|\le2ar<4a\eta_n/(a-1)$. Both $Q$ and $aQ$ meet only the lower layer, so $P_n=\Gamma_n^\eps(\theta\one_{J_a},\theta\one_J)$. If $n\ge n_0(a)$, then $|J_a|\le\frac582^{-M_nn}$, so $K_1$ vanishes on $J_a\times J_a$ and $P_n=0$; if $n<n_0(a)$, Lemma~\ref{lem:calculus}(b) gives $|P_n|\le4n\|\theta\one_J\|_1\le4n_0(a)\mu_{\beta_n}(Q)$.
+\item[(C)] $h_n^+\in V$, $h_n^-\notin V$: as in (B), with the layers exchanged and $\theta$ replaced by $1-\theta$, using Lemma~\ref{lem:R2}(iii); the bound in (C1) is $50.5|J|+12.2|J_a|\le62.7|J_a|$, and (C2) is as (B2).
+\item[(D)] $h_n^\pm\notin V$: then $f_Q=0$ and $P_n=0$.
+\end{itemize}
+In the cases (A), (B1) and (C1), $aQ$ contains both layers over $J_a$, so $\mu_{\beta_n}(aQ)=|J_a|$. With $|\mathrm{err}_n|\le2^{-28}\mu_{\beta_n}(Q)$ we get $|P_n|\le C_a\mu_{\beta_n}(aQ)$ in all cases, and summing over $n$ gives $|P_\eps(aQ,Q)|\le C_a\mu_0(aQ)$.
+\end{proof}
+
+\section{Example R\texorpdfstring{$'$}{'}: pairs of balls without single balls}\label{sec:Rp}
+
+\subsection{Construction}
+Let $e:=(1,1)/\sqrt2$. For $n\ge2^{10}$ let $M_n,\eta_n,\Lambda_i,\theta$ be as in Example~R, and let $\beta_n'$ be the block with $p=p_n:=(0,Y_n')$, unit vector $e$, $M=M_n$, $n$ scales, amplitudes $\Lambda_1,\dots,\Lambda_n$ and densities $w^-=\theta$, $w^+=1-\theta$, where $Y'_{2^{10}}:=0$ and $Y'_{n+1}:=Y'_n+n/\eta_{n+1}$. Put
+\[
+\mu_0:=\sum_{n\ge2^{10}}\mu_{\beta'_n},\qquad\mu:=\mu_0/4,\qquad K:=\sum_{n\ge2^{10}}K_{\beta'_n},\qquad U_n':=\{p_n+te+se^\perp:|t|\le1,|s|\le1\}.
+\]
+The lines of $\beta_n'$ and $\beta_{n+1}'$ are at distance $n/(\sqrt2\eta_{n+1})\ge2$, so Lemmas~\ref{lem:blockkernel} and~\ref{lem:blockgrowth} apply as in Example~R. The form of $\beta_n'$ is the same as the form of $\beta_n$, so Lemmas~\ref{lem:R1} and~\ref{lem:R2} apply to it.
+
+\subsection{Verification}
+
+\begin{proposition}\label{prop:Rp}
+In Example~R$'$, for every $a>1$, \Wa4 holds with $A=3a$, while \W3 fails for every choice of $A\ge1$ and $C<\infty$.
+\end{proposition}
+
+\begin{proof}
+We work with $\mu_0$.
+
+\emph{Failure of \W3.} Let $R_n:=1/(4\eta_n)$, $c_n:=p_n-R_ne^\perp$ and $B_n:=\overline B(c_n,R_n)$. As in the proof of Proposition~\ref{prop:Sp}, $B_n$ contains the lower layer of $\beta'_n$ and misses the upper one. The lines of $\beta'_m$, $m<n$, lie on the side of $c_n$, at distance at least $(n-1)/(\sqrt2\eta_n)$ from the line of $\beta'_n$, and those with $m>n$ lie on the other side, at distance at least $n/(\sqrt2\eta_{n+1})$. Hence $AB_n$ meets no other block as soon as $(n-1)/(\sqrt2\eta_n)-1>(1+A)R_n$, which holds for all large $n$. Then $\mu_0(AB_n)\le1$, and for $0<\eps\le\frac582^{-M_nn}$ the computation of Proposition~\ref{prop:R} gives $\Phi_\eps(B_n)\ge1.9\cdot10^{-3}n^{1/4}-\frac1{16}$. So \W3 fails for every $A$ and $C$.
+
+\emph{\Wa4 with $A=3a$.} By symmetry of $K$ and $\mu_0(3aB)\le\mu_0(3a\cdot aB)$, it suffices to bound $|P_\eps(aB,B)|$ by $C_a'\mu_0(3aB)$, with $C_a':=\max(123.8,15n_0'(a))$, where $r_*(a):=\max(1,2/(a-1))$ and $n_0'(a)$ is the least $n_0\ge2^{10}$ with $2^{M_nn}\ge3.2a\,r_*(a)$ for all $n\ge n_0$. Fix a disc $B=\overline B(z,r)$, $\eps>0$ and a block $\beta_n'$; write $\eta:=\eta_n$, use the block coordinates $(t,s)$ of $\beta_n'$, so that the layers are $L^\sigma=\{s=\sigma\eta,\ t\in I\}$, $\sigma\in\{\pm\}$, and write $z=(z_t,z_s)$. Let $P_n$ be the contribution of $\beta_n'$. For $\sigma\in\{\pm\}$ and $\varrho>0$ let $\rho_\sigma:=|z_s-\sigma\eta|$, $h_\sigma(\varrho):=(\varrho^2-\rho_\sigma^2)^{1/2}$ and $J^\sigma(\varrho):=I\cap[z_t-h_\sigma(\varrho),z_t+h_\sigma(\varrho)]$ (empty if $\varrho<\rho_\sigma$); this is the $t$-projection of $\overline B(z,\varrho)\cap L^\sigma$. The reflection $s\mapsto-s$ exchanges the two layers and the densities $\theta$ and $1-\theta$; we assume $z_s\le0$ and comment on the other case at the end. Then $\rho_-\le\rho_+$, so $J^+(\varrho)\subset J^-(\varrho)$ for all $\varrho$. If $B$ misses the line $\{s=-\eta\}$, it misses both layers and $P_n=0$. Otherwise $\rho_-\le r$, so $|z_s|\le r+\eta$.
+
+\emph{Tiny discs, $r<r_*(a)\eta$.} Then $\diam(aB)<2ar_*(a)\eta$. If $n\ge n_0'(a)$, this is at most $\frac582^{-M_nn}$, so $K=0$ on $aB\times aB$ and $P_n=0$. If $n<n_0'(a)$, then for every point $x$ of a layer, $\int|K(x,y)|\dd\mu_{\beta'_n}(y)\le\sum_{i\le n}2\cdot2^{M_ni}\mu_{\beta'_n}(\overline B(x,\frac{15}82^{-M_ni}))\le15n$ by Lemma~\ref{lem:blockgrowth}, so $|P_n|\le15n_0'(a)\mu_{\beta'_n}(B)$.
+
+\emph{Main case, $r\ge r_*(a)\eta$.} We have $\rho_+^2-\rho_-^2=4\eta(-z_s)\le4\eta(r+\eta)$. Hence:
+\begin{itemize}
+\item[(1)] $J^-(r)\subset J^+(ar)$, because $h_-(r)^2\le h_+(ar)^2$ is equivalent to $\rho_+^2-\rho_-^2\le(a^2-1)r^2$, and $4\eta(r+\eta)\le(a^2-1)r^2$ holds for $r\ge2\eta/(a-1)$, the positive root of $(a^2-1)x^2-4\eta x-4\eta^2$;
+\item[(2)] $J^-(ar)\subset J^+(3ar)$, because this is equivalent to $\rho_+^2-\rho_-^2\le8a^2r^2$, and $4\eta(r+\eta)\le8r^2$ for $r\ge\eta$.
+\end{itemize}
+Put $F:=J^+(r)$, $D:=J^-(r)\setminus F=D_L\cup D_R$ (at most two intervals), $F_a:=J^+(ar)$, $D_a:=J^-(ar)\setminus F_a$ and $\hat J:=J^-(ar)$. Then $f_B=\one_F+\theta\one_D$ and $f_{aB}=\one_{F_a}+\theta\one_{D_a}$; $F\cup D=J^-(r)\subset F_a$ by (1); $D_a\cap F_a=\emptyset$; and all these sets lie in the interval $\hat J$. By (2) and $J^+(3ar)\subset J^-(3ar)$,
+\[
+\mu_0(3aB\cap U'_n)=\int_{J^-(3ar)}\theta+\int_{J^+(3ar)}(1-\theta)\ge|J^+(3ar)|\ge|\hat J|.
+\]
+By bilinearity and symmetry,
+\[
+\Gamma_n^\eps(f_{aB},f_B)=\Gamma_n^\eps(\one_{F_a},\one_F)+\sum_{X\in\{L,R\}}\Gamma_n^\eps(\one_{F_a},\theta\one_{D_X})+\Gamma_n^\eps(\one_F,\theta\one_{D_a})+\sum_{X\in\{L,R\}}\Gamma_n^\eps(\theta\one_{D_a},\theta\one_{D_X}).
+\]
+We bound the terms with Lemma~\ref{lem:R2} and Lemma~\ref{lem:calculus}(c): the first, written as $\Gamma_n^\eps(\one_F,\one_F)+\Gamma_n^\eps(\one_{F_a\setminus F},\one_F)$, by $31.8|F|+12.2|F_a|$; each term of the first sum, written as $\Gamma_n^\eps(\one_{D_X},\theta\one_{D_X})+\Gamma_n^\eps(\one_{F_a\setminus D_X},\theta\one_{D_X})$, by $18.7|D_X|+12.2|F_a|$; the third, with the interval $F$ and the set $D_a$ disjoint from $F$, by $12.2|\hat J|$; and each term of the last sum, with the interval $D_X\subset F_a$ and the set $D_a$ disjoint from it, by $12.2|\hat J|$. Since $|F|+|D_L|+|D_R|=|J^-(r)|\le|\hat J|$ and $|F_a|\le|\hat J|$,
+\[
+|\Gamma_n^\eps(f_{aB},f_B)|\le31.8|\hat J|+3\cdot12.2|F_a|+3\cdot12.2|\hat J|\le105|\hat J|\le105\,\mu_0(3aB\cap U'_n).
+\]
+If $z_s>0$, the same argument with the layers exchanged applies, with $\theta$ replaced by $1-\theta$ and Lemma~\ref{lem:R2}(iii) in place of (ii), and gives $123.7\,\mu_0(3aB\cap U_n')$. Adding $|\mathrm{err}_n|\le2^{-28}\mu_{\beta_n'}(B)$, we get $|P_n|\le C_a'\mu_0(3aB\cap U_n')$ in all cases, and summing over $n$ gives $|P_\eps(aB,B)|\le C_a'\mu_0(3aB)$.
+\end{proof}
+
+The factor $3a$ comes from the terms containing $\theta\one_{D_a}$: they are bounded by $|\hat J|$, the length of the chord of $aB$ on the nearer layer, and (2) shows that $3aB$ contains both layers over $\hat J$. We have not examined whether \Wa4 holds with $A=a$ in this example.
+
+\section{Higher dimensions and open questions}\label{sec:open}
+
+\subsection{Embedding into higher dimensions}
+Let $N\ge3$ and let $\iota:\R^2\to\R^N$, $\iota(x):=(x,0)$. Given one of our examples $(\mu,K)$ on $\R^2$, let $\tilde\mu:=\iota_\#\mu$, and let $\tilde K$ be defined on $\R^N$ by the same formulas, with $\Psi(Z):=Z_1h(|Z|)$ and $\Theta(Z):=g(|Z|)$ for $Z\in\R^N$, and with the functions $\varphi_j$, $\varphi_i$ evaluated at the projection $X'=(X_1,X_2)$ of $X\in\R^N$.
+
+\begin{proposition}\label{prop:embedding}
+Let $N\ge3$ and $a>1$. The following nine implications fail for measures $\tilde\mu$ on $\R^N$ with $\tilde\mu(B(X,r))\le r$ and kernels $\tilde K$ that are $C^\infty$ off the diagonal and satisfy \eqref{eq:gradbound}: \W1$\Rightarrow$\Wa2, \W1$\Rightarrow$\W3, \W1$\Rightarrow$\Wa4, \Wa2$\Rightarrow$\W1, \Wa2$\Rightarrow$\W3, \Wa2$\Rightarrow$\Wa4, \W3$\Rightarrow$\W1, \W3$\Rightarrow$\Wa2 and \W3$\Rightarrow$\Wa4.
+\end{proposition}
+
+\begin{proof}
+The proofs of Lemmas~\ref{lem:KE1} and~\ref{lem:blockkernel} apply verbatim to $\tilde K$ (the strips become the slabs $\{X:|s_\beta(X')|\le9/32\}$, and the annuli become spherical shells), so $\tilde K$ is $C^\infty$ off the diagonal, satisfies \eqref{eq:gradbound}, and is antisymmetric, respectively symmetric. Since $\iota^{-1}(B(X,r))$ is empty or a disc of radius at most $r$, $\tilde\mu$ satisfies \eqref{eq:growth} with $d=1$. Since $\tilde K(\iota(x),\iota(y))=K(x,y)$ and $|\iota(x)-\iota(y)|=|x-y|$, the pairings satisfy $\tilde P_\eps(E,F)=P_\eps(\iota^{-1}E,\iota^{-1}F)$.
+
+\emph{Cubes.} Let $\tilde Q=c+[-\ell/2,\ell/2]^N$ and $Q:=(c_1,c_2)+[-\ell/2,\ell/2]^2$. For $\lambda\ge1$, $\iota^{-1}(\lambda\tilde Q)$ equals $\lambda Q$ if $\max_{j\ge3}|c_j|\le\lambda\ell/2$ and is empty otherwise. If $\tilde Q$ meets $\iota(\R^2)$, then $\iota^{-1}(\lambda\tilde Q)=\lambda Q$ for all $\lambda\ge1$; otherwise $\tilde\mu(\tilde Q)=0$, and $\tilde\Phi_\eps(\tilde Q)$, $\tilde P_\eps(a\tilde Q,\tilde Q)$ and $\tilde P_\eps(\tilde Q,a\tilde Q)$ vanish. Hence \W1 and \Wa2 hold for $(\tilde\mu,\tilde K)$ with given $(A,C)$ if and only if they hold for $(\mu,K)$.
+
+\emph{Balls.} Let $\tilde B=\overline B(c,r)$, write $c=(c',c'')$ with $c'\in\R^2$, and let $h:=|c''|$. If $h>r$, all pairings involving $\tilde B$ vanish. Otherwise $\iota^{-1}(\tilde B)=D:=\overline B(c',(r^2-h^2)^{1/2})$ and, for $\lambda\ge1$, $\iota^{-1}(\lambda\tilde B)=\overline B(c',(\lambda^2r^2-h^2)^{1/2})\supset\lambda D$. Hence, if \W3 holds for $(\mu,K)$ with $(A,C)$, then $|\tilde\Phi_\eps(\tilde B)|=|\Phi_\eps(D)|\le C\mu(AD)\le C\tilde\mu(A\tilde B)$, so \W3 holds for $(\tilde\mu,\tilde K)$. Conversely, for balls centred in $\iota(\R^2)$ the correspondence is exact, so if \W3 or \Wa4 fails for $(\mu,K)$, it fails for $(\tilde\mu,\tilde K)$.
+
+Applying this to Examples E1 (\W1 and \W3 hold, \Wa2 and \Wa4 fail), S$'$ (\W1 and \Wa2 hold, \W3 and \Wa4 fail), R (\Wa2 holds, \W1 fails) and S (\W3 holds, \W1 and \Wa2 fail) gives the nine non-implications.
+\end{proof}
+
+The argument does not transfer the validity of \Wa4: the dilates of $D$ are not the traces of the dilates of $\tilde B$ when $h>0$, so the pair $(\iota^{-1}(a\tilde B),D)$ is a pair of concentric discs with ratio of radii larger than $a$ and depending on $h$. Therefore Examples S and R$'$ do not give the three remaining non-implications \Wa4$\Rightarrow$\W1, \Wa4$\Rightarrow$\Wa2 and \Wa4$\Rightarrow$\W3 in $\R^N$, $N\ge3$. We have not checked whether the proofs of Propositions~\ref{prop:S} and~\ref{prop:Rp} can be adapted to such pairs.
+
+\subsection{Open questions}
+
+\begin{question}\label{q:cubesballs}
+Let $N\ge2$ and $N-1<d\le N$. Is \W1 equivalent to \W3? By Theorem~\ref{thm:positive}, a positive answer would make all four conditions equivalent in this range.
+\end{question}
+
+\begin{question}\label{q:higher}
+For which $N\ge2$ and $0<d\le N-1$ are the four conditions mutually independent? Theorem~\ref{thm:main} answers this for $N=2$, $d=1$. Open cases include $0<d<1$ in $\R^2$, non-integer $d$, integers $2\le d\le N-1$, and, for $N\ge3$ and $d=1$, the three implications \Wa4$\Rightarrow$\W1, \Wa4$\Rightarrow$\Wa2 and \Wa4$\Rightarrow$\W3 not covered by Proposition~\ref{prop:embedding}.
+\end{question}
+
+\begin{question}\label{q:growth}
+In Examples R and R$'$ the ratio $|\Phi_\eps(Q)|/\mu(AQ)$, respectively $|\Phi_\eps(B)|/\mu(AB)$, on a block with $n$ scales is of order $n^{1/4}$, while in Examples E1, S and S$'$ the violated ratio is of order $n^{1/2}$. Is there an example in which \Wa2 holds and \W1 fails with violation of order $n^{1/2}$ on blocks with $n$ scales? By Proposition~\ref{prop:upper}, such an example would need a mechanism different from that of \S\ref{sec:Q}.
+\end{question}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{NTV03}
+\bibitem[Du]{Du} R.~Durrett, \emph{Probability: Theory and Examples}, 5th ed., Cambridge Series in Statistical and Probabilistic Mathematics 49, Cambridge University Press, Cambridge, 2019.
+\bibitem[HM]{HM} T.~Hyt\"onen and H.~Martikainen, \emph{Non-homogeneous $Tb$ theorem and random dyadic cubes on metric measure spaces}, J. Geom. Anal. \textbf{22} (2012), no.~4, 1071--1107, \href{https://doi.org/10.1007/s12220-011-9230-z}{doi:10.1007/s12220-011-9230-z}.
+\bibitem[NTV97]{NTV97} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Cauchy integral and Calder\'on--Zygmund operators on nonhomogeneous spaces}, Int. Math. Res. Not. \textbf{1997}, no.~15, 703--726, \href{https://doi.org/10.1155/S1073792897000469}{doi:10.1155/S1073792897000469}.
+\bibitem[NTV03]{NTV} F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math. \textbf{190} (2003), no.~2, 151--239, \href{https://doi.org/10.1007/BF02392690}{doi:10.1007/BF02392690}.
+\bibitem[To01]{To01} X.~Tolsa, \emph{Littlewood--Paley theory and the $T(1)$ theorem with non-doubling measures}, Adv. Math. \textbf{164} (2001), no.~1, 57--116, \href{https://doi.org/10.1006/aima.2001.2011}{doi:10.1006/aima.2001.2011}.
+\bibitem[To14]{To14} X.~Tolsa, \emph{Analytic Capacity, the Cauchy Transform, and Non-homogeneous Calder\'on--Zygmund Theory}, Progress in Mathematics 307, Birkh\"auser/Springer, Cham, 2014, \href{https://doi.org/10.1007/978-3-319-00596-6}{doi:10.1007/978-3-319-00596-6}.
+\bibitem[Zy]{Zy} A.~Zygmund, \emph{Trigonometric Series}, Vols.~I and~II, 3rd ed., Cambridge Mathematical Library, Cambridge University Press, Cambridge, 2002.
+\end{thebibliography}
 
 \end{document}

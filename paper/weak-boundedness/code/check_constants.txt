@@ -1,0 +1,13 @@
+OK  Lemma 4.3: int F^4 = (12k^2-6k-24(k-2)_+)/16 <= 3k^2/4, int|F| >= (k/6)^(1/2), k=1..6
+OK  Lemma 4.2 / Prop. 4.5 constants 4/0.96 <= 4.2, 4.2/48 <= 0.1
+OK  Lemma 5.2: conditional mean of c_i is (2/pi)s_i up to 2*pi*2^-M (M=6,8,12)
+OK  Lemma 5.4 (28.1, 12.2), Lemma 5.6 (kernel), Lemma 5.7 (offset, delta <= 129*2^-Mn <= 2^-28) constants; a bump in C_c^inf((-1/8,1/8)) with sup 6.90 <= 8
+OK  Lemma 6.2: E|S_k| = k p_m >= (k/2)^(1/2), error constants 0.044, 0.075
+OK  Lemma 6.2: sum_i E[theta_{i-1} D_i] = E|S|/4 (k=3,5,7,9, exact)
+OK  Lemma 6.4 and Prop. 6.5 constants (40.2, 48.4)
+OK  Prop. 7.2 constants (0.44, 0.43, 28.2, 40.4)
+OK  Lemma 8.1 constants (x clip x >= x^2 - x^4/4, E X^4 = 3-2/r, sqrt(2e^-8) <= 0.026, 7.7e-4)
+    toy n=16, r=3, d=0.125: max|E[sum_(i>l) lambda_i d_i | F_l]| = 0.0788 <= r*d = 0.375, E[sum lambda theta d] = 0.02538 > 0
+OK  Lemma 8.1 construction on a toy instance: (8.1) exact, bound (a), positivity, Prop. 8.2 bound
+OK  Lemmas 9.1-9.2 and Props. 9.3, 10.1 constants (6.7, 31.712 <= 31.8, 18.657 <= 18.7, 105, 123.8)
+All checks passed.

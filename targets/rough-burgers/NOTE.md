@@ -96,3 +96,19 @@ Ambiguity: KNS do not specify the class. Uniqueness in class X means: X contains
   non-constant ones lie in no $H^{1/2}$, BMO or $L^\infty$.
 - C4 [to prove] Small oscillation: bounded distributional solutions $u,v$ with the same datum and $|u+v-2c(t)|\le2\theta<2$ coincide.
 - C5 [open] Q-b, Q-E, Q-∞ (large oscillation).
+
+## 7. Ledger updates (after constructor A; nothing below is [proved] until audit + blind reconstruction)
+- C1 → `constructor_A.md` Theorem 1, Lemma 2.1 (§2) [claimed by constructor A; audit + blind reconstruction pending].
+- C2 → Theorem 2 (§3) [claimed; pending]. Answer to Q: **NO**, for every $p\in(1,\infty)$; also in $C([0,T];H^s)$, $s<\frac12$, and for KNS's
+  weak-solution notion. The datum is $V$ for (B), $-V=\frac2\pi\log\tan\frac{\pi x}2$ for (79).
+- C3 → Proposition 3, Lemma 4.1 (§4) [claimed; pending].
+- C4 → Theorem 4, Corollary 5.2 (§5) [claimed; pending].
+- C6 (new) → Theorem 5 (§6) [claimed; pending]: for every $u_0\in L^p$, $1<p<\infty$, the KNS solution is the unique distributional solution in
+  $C([0,T];L^1)\cap L^2_{loc}$ satisfying, for each $\varepsilon>0$, $v(x+h,t)-v(x,t)\le\kappa_\varepsilon h$ ($t>\varepsilon$, $h>0$, a.e. $x$) for (B), i.e.
+  $v(x+h,t)-v(x,t)\ge-\kappa_\varepsilon h$ for (79). Method: Oleinik duality with the adjoint $\varphi_t+a\varphi_x-\Lambda\varphi=0$.
+- C5 [open] → §7 of `constructor_A.md`. Q-b and Q-∞ reduce to **Lemma M** (bounded distributional solutions at $\lambda=1$ satisfy the Oleinik
+  bound; Proposition 7.1 [claimed]). Q-E is open; the counterexample is not in $\mathcal E$.
+- Literature point (for K5, K7). The introduction of K5 says that weak-solution uniqueness (for bounded weak solutions) "has been generalized
+  to the critical case λ = 1" by KNS, Dong–Du–Li, Miao–Wu and Chan–Czubak "for a large class of initial data". Read literally, this is Lemma M.
+  KNS prove only K2, and Chan–Czubak contain no uniqueness statement. Dong–Du–Li and Miao–Wu are well-posedness results in their own classes,
+  checked from abstracts only. To be checked by the auditors. Without boundedness the sentence is false (C2).

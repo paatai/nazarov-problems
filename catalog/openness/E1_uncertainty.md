@@ -9,9 +9,9 @@
   - P008 duplicates P006. P008 has no question ids of its own, so the three P006 blocks carry "/ P008".
   - P005-Q6 is "the same problem as P004-Q6" (catalogue entry of P005-Q6) and is grouped with it.
 - Status counts (24 blocks, twins counted once):
-  - SOLVED: 2 (P004-Q2; P005-Q1 in its literal form — the conjectured constant π/2 is false, and the corrected version with π is open).
+  - SOLVED: 1 (P004-Q2).
   - PARTIALLY SOLVED: 2 (P004-Q1 / P005-Q2, P004-Q4).
-  - STILL OPEN: 15 (P004-Q3, P004-Q5, P004-Q6 / P005-Q6, P005-Q3, P005-Q4, P005-Q5, P006-Q1 / P008, P006-Q2 / P008, P006-Q3 / P008, P007-Q1, P014-Q1, P014-Q2, P014-Q3, P014-Q4, P026-Q1 in its corrected form).
+  - STILL OPEN: 16 (P004-Q3, P004-Q5, P004-Q6 / P005-Q6, P005-Q1 in its corrected form (is π, the value for intervals, the worst case? the refutation of the literal π/2 form is a project observation, not a literature result; see the block), P005-Q3, P005-Q4, P005-Q5, P006-Q1 / P008, P006-Q2 / P008, P006-Q3 / P008, P007-Q1, P014-Q1, P014-Q2, P014-Q3, P014-Q4, P026-Q1 in its corrected form).
   - UNCLEAR: 5 (P022-Q1, P022-Q2, P022-Q3, P026-Q2, P026-Q3; all vague or underspecified).
   - Plus a note block for P017, which has no catalogued question.
 
@@ -22,7 +22,7 @@
 - Status: PARTIALLY SOLVED.
 - Evidence:
   - The case l = 1 ("As far as I understand, this is unclear even for l = 1") was already settled by W. K. Hayman, "Differential inequalities and local valency", Pacific J. Math. 44 (1973) 117–137. His Theorem 7: an exponential polynomial of order n whose frequencies satisfy max|ω| = Δ "has at most n − 1 zeros in |z − z_0| < Δ^{−1} × max{0.025, 0.15n^{−1/2}}". So δ = 0.025 works for l = 1.
-  - Large l: Tijdeman, Indag. Math. 74 (1971) 1–7, DOI 10.1016/S1385-7258(71)80003-3 (as quoted by Hayman): any disc of radius R contains at most 3(n−1) + 4RΔ zeros. With R = δl and Δ ≤ 1 this is ≤ l + n − 2 as soon as l ≥ (2n−1)/(1−4δ). So the problem holds for l ≥ Cn (my remark).
+  - Large l: Tijdeman, Nederl. Akad. Wetensch. Proc. Ser. A 74 = Indag. Math. 33 (1971) 1–7, DOI 10.1016/S1385-7258(71)80003-3 (as quoted by Hayman): any disc of radius R contains at most 3(n−1) + 4RΔ zeros. With R = δl and Δ ≤ 1 this is ≤ l + n − 2 as soon as l ≥ (2n−1)/(1−4δ). So the problem holds for l ≥ Cn (my remark).
   - Spectra of bounded path length: A. Khovanskii and S. Yakovenko, "Generalized Rolle theorem in ℝⁿ and ℂ", J. Dynam. Control Systems 2 (1996) 103–123, DOI 10.1007/BF02259625, Theorem 2. In a bounded convex domain U, a quasipolynomial of degree d with spectrum Λ has at most d − 1 + (1/π)ℓ(Λ)·diam U zeros, where ℓ(Λ) is the length of the shortest polyline through Λ, and this is < d − 1 + 2(√#Λ + 1)·diam Λ·diam U. My remark on the consequences:
     - The problem holds with an absolute δ whenever ℓ(Λ) = O(1), e.g. real frequencies or frequencies on a curve of bounded length.
     - In general it holds with δ ≍ n^{−1/2}.
@@ -93,7 +93,7 @@
   - Only special classes are known. Nazarov's unpublished 1995 preprint, "Summability of large powers of logarithm of classic lacunary series and its simplest consequences" (on the author's preprint page), Theorem 2:
     - if R(Λ) < ∞ and the difference set DΛ is a Λ(p)-set, then C(E) ≤ exp{B/μ(E)^{4/p+ε}}, hence f has uniform log^{p/4−ε}-integrability;
     - the author adds that the power −4/p−ε "cannot be replaced by −1/(2p−1)+ε".
-  - A refereed proof of that theorem is Theorem 4.3 and Appendix A of A. Sartori, "Asymptotic nodal length and log-integrability of toral eigenfunctions", Comm. Math. Phys. (2023), arXiv:2101.06985, DOI 10.1007/s00220-023-04752-3. The hypothesis is on DΛ, not on Λ, and the exponent p/4 is far from (p−2)/2.
+  - A refereed proof of that theorem is Theorem 4.3 and Appendix A (arXiv v3 numbering) of A. Sartori, "Asymptotic nodal length and log-integrability of toral eigenfunctions", Comm. Math. Phys. (2023), arXiv:2101.06985, DOI 10.1007/s00220-023-04752-3. The hypothesis is on DΛ, not on Λ, and the exponent p/4 is far from (p−2)/2.
   - Mikheev's theorem (1975) gives only finiteness of C(E, Λ) for each E when Λ is a Λ(p)-set (p > 2), with no uniformity.
 - Most recent confirmation of openness: No paper restating the conjecture was found. Sartori 2023 (Theorem 4.3) still needs the difference-set hypothesis, which indicates that no implication from the Λ(p) property alone was available.
 - Best known results now:

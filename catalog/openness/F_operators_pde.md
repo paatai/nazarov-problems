@@ -184,9 +184,9 @@ Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 12, UNCLEAR 0.
     - $(C,\alpha)$ convergence holds for all $\alpha>0$ (Shapiro, JMAA 333 (2007), DOI 10.1016/j.jmaa.2006.10.054).
   - Quantitative bounds (Shayya 2011):
     - $\sum_n|b_{n,n-k}|^2/n<\infty$;
-    - $\frac1N\sum_{n=M}^{M+N}|b_{n,n}|^2\le C/\log N$.
+    - $\frac1N\sum_{n=M}^{M+N}|b_{n,n}|^2\le C/\log(N/\pi)$ for $M\ge1$, $N\ge2$ (as quoted in Abi-Khuzam, arXiv:1909.06634, (1.3)).
   - Quantitative bounds (Abi-Khuzam):
-    - $\sum_{m\ne p}|b_{m,m-k}|^2/|m-p|\le\log(16/|\varphi(0)|^2)$;
+    - $\sum_{m\ne p}|b_{m,m-k}|^2/|m-p|\le\log(16/|\varphi(0)|^4)$ (arXiv:1909.06634, Theorem 1(i), stated on $T^d$ with $\hat f(0)$ in place of $\varphi(0)$);
     - hence, for every fixed $q\ge1$, $\frac1p\sum_{m=M}^{M+p}|b_{m,m-k}|^2\le C'/(\log p\,\log\log p\cdots\log_{q+1}p)$ uniformly in $k$ and $M$.
   - A counterexample would need $\varphi(0)\ne0$, $m(\{|\varphi|=1\})>0$, and a non-Rajchman push-forward of $\zeta^k\mathbf 1_E\,dm$ under $\bar\zeta\varphi$.
 - Searches done (2026-12-06):
