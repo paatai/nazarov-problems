@@ -106,13 +106,21 @@ makes the last sentence of that proof read as if c_L depended on the number of p
 5. **Remark 5.1 — VALID, correctly labelled as relying on [Kri06, Theorem 3].** The quoted statement is Krishnapur's Theorem 3
    verbatim (Duty 3b). {±n̄ > λ} ⊂ {n(R₀r) > (λ − r²‖h‖₁/π)/‖h‖_∞}; for λ = r^β, 2 < α < β, the right side exceeds (R₀r)² + (R₀r)^α for
    large r, and Krishnapur with ρ = R₀r gives −log P_± ≥ r^{2β′} for every β′ < α, hence ≥ λ^{2−o(1)} ≫ r^{2+β} since 2β > 2 + β.
-   P₋(r,λ) = 0 for h ≥ 0 and λ ≥ (r²/π)∫h since −n̄ ≤ E n(r,h). (Notation: R2.)
-6. **Novelty paragraph and "the only unconditional estimate in the range t ≳ r that we found" — VALID.** It matches
-   `audit_hostile.md` §6.3 claim by claim (Theorems 1.1–1.3 and Cor 1.4 "new as far as we can tell"; order r⁴ at t = cr³ "in the spirit"
-   of [ST05, GN19], constants new; the part of Remark 3.8 in Tsirelson's range weaker than Theorem T; tools standard; interpolation
-   theorem cited). The [GN19] bounds are conditional, the [ST05]/[NSV08]/[Kri06]/[Nis10] results concern n(r), and Tsirelson's results
-   need t log²r/r → 0, so Sodin's bound is indeed the only unconditional one for smooth h at t ≳ r among the works cited and searched.
-   See Duty 4 for my own searches.
+   P₋(r,λ) = 0 for h ≥ 0 and λ ≥ (r²/π)∫h since −n̄ ≤ E n(r,h). (Notation: R2.) The mathematics of the remark is right, but the
+   sentence introducing it in §5.5 must mention that [GN19, §8.5] states the stronger rate λ² for all λ (R5(d)). Keeping the remark is
+   reasonable, since it rests on a fully proved published theorem whereas [GN19] only says the bound "can be derived from our proof".
+6. **Novelty paragraph and "the only unconditional estimate in the range t ≳ r that we found" — VALID WITH FIXES (R5).** The
+   hedged novelty of Theorems 1.1–1.3 and Cor 1.4 stands. The [GN19, §8.5] bound Cλ² − O(r² log² r) is trivial for λ ≲ r log r and
+   weaker than Cor 3.6 for λ ≪ r² (λ² ≪ r²λ). It gives no lower bound for any probability. Through tail integration it gives only
+   Λ_r(θ) = O(r⁴), not O(r²). So it implies none of Theorems 1.1, 1.2(a), 1.3, Cor 1.4, nor the constants of 1.2(b). The rest matches
+   `audit_hostile.md` §6.3 claim by claim (order r⁴ at t = cr³ "in the spirit" of [ST05, GN19]; constants new; the part of Remark 3.8
+   in Tsirelson's range weaker than Theorem T; tools standard; interpolation theorem cited). Three sentences are false as written:
+   - "It was the only unconditional estimate in the range t ≳ r that we found";
+   - "we found no unconditional large or huge deviation result ... other than Sodin's estimate above";
+   - "although we found no explicit statement for smooth h". [GN19, §8.5] is an explicit unconditional statement for smooth φ. At
+     t = cr³ it already gives the lower bound of order r⁴ for −log P, i.e. one half of the order statement in Theorem 1.2(b).
+
+   `audit_hostile.md` §6.1 summarized [GN19] from `NOTE.md` §3 ("only conditional deviation inequalities") and missed this passage.
 
 ## Duty 3 — citations and bibliographic data
 
@@ -154,7 +162,17 @@ paper's 107–113 is the printed range); [So00] Math. Res. Lett. 7 (2000), no. 4
   P{n(r) = ⌊pr²⌋} = exp(−Z_p r⁴ + O(r² log² r)) for p ∈ [0,∞)∖{1}, with the remark "Z₀ = e²/4 ... follows from the results in
   [Nishry]", Theorem 8 = bound conditional on F(p;r) = {n(r) ≤ pr²}, p ∈ [0,1), or M(p;r) = {n(r) ≥ pr²}, p > 1, of the form
   exp(−C_p λ²/𝔇(φ) + C_φ r² log² r) with 𝔇(φ) = ‖∇φ‖²_{L²}, for λ ∈ (0, C′r²), r large, φ ∈ C²₀, n(φ;r) = Σφ(z/r). The paper's
-  paraphrase (including "do not cover p = 1" and "non-trivial only for λ ≫ r log r") is correct.
+  paraphrase of these three theorems (including "do not cover p = 1" and "non-trivial only for λ ≫ r log r") is correct.
+  **But the paper's account of [GN19] is incomplete.** In the Discussion, §8.5 "Large deviations for linear statistics" (TeX
+  l. 2862–2879; sections: 1 Introduction, …, 8 Discussion with §§8.1–8.5), Ghosh and Nishry quote the Offord estimate and add: "The
+  following bound can be derived from our proof of Theorem 8: P{|n(φ;r) − (r²/π)∫φ dm| ≥ λ} ≤ exp(−Cλ²/‖∇φ‖²_{L²} + O(r² log² r)),
+  λ > 0." This bound is **unconditional**, for smooth φ. It is non-trivial for λ ≫ r log r (t ≫ r² log r), gives
+  −log P ≥ c²r⁴C/‖∇h‖² − O(r² log² r) at t = cr³, and gives a λ² rate for t ≫ r³. This contradicts three sentences of §1.3 and the
+  framing of §5.5 (R5). (How I found it: the read-only `git log` I ran at 18:55 to confirm that the audited files had not changed
+  showed a coordinator commit message mentioning "literature correction GN19 §8.5". I did not open `AUDIT_paper_2.md` or that
+  commit's diffs. I read §8.5 in the arXiv TeX myself, and also §2.4 (the proof idea for the conditional theorem) and §8.3 (the
+  Zeitouni–Zelditch LDP for truncated polynomials, not the GEF). So this one finding is not independent of audit 2. My first pass over
+  [GN19] had covered Theorems 1–9 and the remark on Z₀ but not the Discussion.)
 - **[Nis10]** The constant e²/4 (not the survey's 3e²/4) is confirmed by the [GN19] TeX (l. 2656 and the remark after Theorem 6).
 - **[Kri06]** arXiv TeX: Theorem 3 (`thm:verylarge`; counter: Thm 1 planar, Thm 2 hyperbolic, Thm 3, Thm 4 moderate): "Fix α > 2. Then
   P[n(r) ≥ r² + γr^α] = exp(−(α/2 − 1)γ² r^{2α} log r (1 + o(1)))"; n(r) counts zeros of the planar GAF Σ a_n zⁿ/√(n!) in D(0,r).

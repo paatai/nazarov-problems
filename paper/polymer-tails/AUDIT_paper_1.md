@@ -289,3 +289,46 @@ Notation is consistent apart from the letter κ (optional O1). The remaining rem
 
 VERDICT: PASS WITH MINOR REVISIONS — required changes R1 (Remark 4.3: add "ξ non-degenerate") and R2 (Remark 5.7: correct the
 statement of where w ≥ e^{−D} is used); optional O1–O11.
+
+## Re-review (round 1)
+Checked on 2026-12-07 at 18:57 UTC against `REVISIONS.md`, Round 1.
+
+Versions:
+- Pre-round source: `/tmp/pt_before_rev.tex`, md5 76e179850c66a64cc521dd50045157db. This is the version audited above.
+- New source: `main.tex`, md5 b0efa6cd8d493dcb0d84bb5a74190dd0.
+- New PDF: `main.pdf`, md5 c53398fd180bec042ff5278feba535e1.
+
+Diff against the pre-round source:
+- There are six hunks, on lines 116, 124, 311, 355, 532 and 601. No lines were added or removed.
+- Applying exactly seven string replacements to the pre-round source reproduces the new `main.tex` byte for byte. Nothing else
+  changed.
+- The seven replacements:
+  - R1 (Remark 4.3), my text verbatim.
+  - R2 (Remark 5.7), my text verbatim.
+  - O3 (Lemma 5.5). Lemma 5.5 is used only conditionally on (y, ω, y′, ω′), where Δ_n = y − y′ is deterministic, so the
+    added hypothesis holds where the lemma is applied.
+  - O5 (§1.6).
+  - O6 (§1.4).
+  - O10 (Remark 3.3).
+  - "\cite[Corollary~1(ii)]{BA09}" in §1.4. This is correct: in the published BA09, Cor. 1(ii) is the statement
+    R_ε(T) ≍ T^{1+d} iff ∫₁^∞ G^{−1/d} < ∞.
+- Each inserted sentence is grammatical and mathematically correct.
+
+Build:
+- Three pdflatex passes on a scratch copy, all exiting with status 0.
+- Pass 1 has only the usual first-pass undefined references, and pass 2 only "Label(s) may have changed" and the rerun note
+  for `main.out`.
+- Pass 3 has no warnings, no undefined references and no over- or underfull boxes. The PDF has 16 pages.
+
+Committed PDF:
+- It matches the new source: it is byte-identical to my rebuild except for /CreationDate, /ModDate and /ID (66 bytes).
+- The `pdftotext` outputs are identical.
+
+Unchanged items:
+- `pdfinfo` still shows Author "Curated by Paata Ivanisvili", with Creator and Producer empty.
+- Line 42 (`\author{\NoCaseChange{Curated by Paata Ivanisvili}}`) is unchanged.
+- The acknowledgment sentence on line 660 is byte-identical to the pre-round version and is still the last text line before
+  `\begin{thebibliography}` (line 662).
+- No new names occur.
+
+VERDICT (round 1): PASS.
