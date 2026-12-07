@@ -19,3 +19,13 @@ Not applied (optional): audit 1 O3 / audit 2 O4 (constant c′ in Remark 3.8; th
 SZZ08), audit 2 O3 (abstract), O6 (code). Note: audit 1 reports that its R5 finding is not independent of audit 2 (a commit message pointed
 to [GN19, §8.5]); both audits checked the source themselves. Build: three pdflatex passes, 0 warnings, no over/underfull boxes; 17 pp.;
 metadata unchanged.
+
+## Round 2 (2026-12-07 11:12 PT), after the round-1 re-reviews (audit 2 PASS; audit 1: one remaining change)
+`main.tex` md5 fb3c4b63b1cc60b17208c67b5341ffef, `main.pdf` md5 79c8dc8e4750c812f54e2cbb04007abe (17 pp.).
+
+| Request | Location | Change |
+|---|---|---|
+| Audit 1 re-review (required) | §6 | `$L^2>3.1662866\ldots$` → `$L^2>3.1662865\ldots$` (exact threshold 3.16628655129…; recomputed by the coordinator with mpmath, 40 digits: ε_L − 1 = +3.1e−8 at 3.1662865, −2.9e−8 at 3.1662866) |
+
+Not applied: audit 2's optional renaming of the paragraph header "Conditional deviation inequalities". Build: three passes, clean; 17 pp.
+

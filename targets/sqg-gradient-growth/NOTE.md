@@ -25,7 +25,8 @@ Problem sheet: `problems/N165-sharpness-of-the-knv-double-exponential-gradient/p
 
 ## 2. Precise statement (interpretation fixed here)
 **Equation.** $\Lambda=(-\Delta)^{1/2}$ (Fourier symbol $|k|$), $R_j=\partial_j\Lambda^{-1}$ (symbol $ik_j/|k|$; on $\mathbb R^2$,
-$R_jf(x)=\frac1{2\pi}\,\mathrm{p.v.}\!\int\frac{x_j-y_j}{|x-y|^3}f(y)\,dy$), $u=\nabla^\perp\Lambda^{-1}\theta=(-R_2\theta,R_1\theta)$, and
+$R_jf(x)=-\frac1{2\pi}\,\mathrm{p.v.}\!\int\frac{x_j-y_j}{|x-y|^3}f(y)\,dy$, since $\Lambda^{-1}$ has kernel $\frac1{2\pi|x|}$; the "usual" Riesz transform
+is $-R_j$), $u=\nabla^\perp\Lambda^{-1}\theta=(-R_2\theta,R_1\theta)$, $\nabla^\perp=(-\partial_2,\partial_1)$, and
 $$\textbf{(SQG}_1\textbf{)}\qquad \theta_t+u\cdot\nabla\theta+\Lambda\theta=0 .$$
 On $\mathbb R^2$, $\Lambda f(x)=\frac1{2\pi}\mathrm{p.v.}\!\int\frac{f(x)-f(y)}{|x-y|^3}dy$ (the same formula holds for bounded smooth periodic $f$).
 KNV's sign convention ($\theta_t=u\cdot\nabla\theta-\Lambda\theta$) is equivalent: $\theta\mapsto-\theta$ maps one to the other (both $u$ and
