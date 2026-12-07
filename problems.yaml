@@ -1732,6 +1732,8 @@ problems:
   - sign asymmetry
   - Bessel functions
   - contour deformation
+  recorded: 2026-12-07 15:50 PT
+  recorded_commit: '6971500'
 - id: N084
   slug: optimal-lower-bound-for-vol-u-0-in-terms-of-doub
   title: Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$)

@@ -66,7 +66,8 @@ what is proved; O1.)
 sin(x₂)" (TeX lines 1716–1722 of the v3 source), and that exact statement suffices: Lemma 6.3 needs only (a) ω_0 ∈ C^∞(𝕋²) with
 ‖ω_0 − sin x₂‖ < π√2 (allowed by "arbitrarily close in L²"), hence non-constant, since ‖c − sin x₂‖² = 4π²c² + 2π²; (b) the
 dichotomy "blows up in finite time" (read as T* < ∞; the v3 proof begins by assuming a global smooth solution) or
-‖∇ω(t)‖_{L¹} ≥ c_0t for all t; (c) the convention: v3 fixes ∇^⊥ = (−∂₂, ∂₁) in its introduction, so u = −∇^⊥Λ^{-1}ω and Θ = −ω
+‖∇ω(t)‖_{L¹} ≥ c_0t for all t; (c) the convention: v3 fixes ∇^⊥ := (−∂₂, ∂₁) at the start of its §3 ("Applications to two-dimensional perfect fluids"), so
+u = −∇^⊥Λ^{-1}ω and Θ = −ω
 solves the paper's equation with the same velocity (the alternative in the paper's parenthesis is not needed; O3). Then T* < ∞ gives
 sup‖∇Θ‖_∞ = ∞ by the criterion of Thm 2.2, and T* = ∞ gives ‖∇Θ(s)‖_∞ ≥ c_0s/(4π²). The proof of Theorem D from Hypothesis 6.2 and
 Corollary 5.5 is correct. Conditional label: clear in the abstract, in §1.3 ("We therefore state the consequence as a conditional
@@ -150,7 +151,7 @@ G_𝕋(M) ≥ K. a > 0 because a solution with constant datum is global. VALID. 
   (the docstring says "about 10 seconds"; O7).
 - Independent solver `code_audit2/ratio_check.py` (written for this audit; same scheme as §7: 2/3 dealiasing, integrating-factor RK4,
   CFL 0.4), datum A: M = 12, N = 256: R_max = 1.00213 at s = 0.29 (Table 1: 1.0021); M = 24, N = 512: R_max = 1.08961 at s = 3.20
-  (Table 1: 1.0896), maximal relative Fourier tail ≤ 5·10⁻¹⁵. Grid maximum of |∇θ_0| / exact (3√6/8)M = 0.99993 (N = 256) and
+  (Table 1: 1.0896); relative size of the Fourier coefficients near the cut-off at s = 20: 10⁻¹⁹ (M = 12), 5·10⁻¹⁵ (M = 24). Grid maximum of |∇θ_0| / exact (3√6/8)M = 0.99993 (N = 256) and
   0.99998 (N = 512), so grid-normalised and exactly normalised ratios agree to 10⁻⁴. These two entries are not among those the paper
   says were reproduced, so they add independent evidence. Saddle datum, M = 32, N = 512: pending.
 - The ratios R_max/M = 0.042, 0.040, 0.043, 0.043 follow from Table 1 (1.3483/32 = 0.0421, 1.9328/48 = 0.0403, 2.7387/64 = 0.0428,
@@ -163,8 +164,8 @@ G_𝕋(M) ≥ K. a > 0 because a solution with constant datum is global. VALID. 
   only in the trailer (creation date and ID). The committed PDF was produced from the audited `main.tex`.
 - `pdfinfo`: Author "Curated by Paata Ivanisvili"; Creator and Producer empty. Title correct.
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; rendered without capitalisation.
-- The required acknowledgment line (line 637) is present verbatim, in an unnumbered Acknowledgments subsection directly before
-  `\begin{thebibliography}`. No other company, lab, product or agent name occurs in `main.tex`, the PDF text, `STATUS.md` or `code/`.
+- The required acknowledgment line (line 636) is present verbatim, in an unnumbered Acknowledgments subsection directly before
+  `\begin{thebibliography}` (line 638; line 637 is blank). No other company, lab, product or agent name occurs in `main.tex`, the PDF text, `STATUS.md` or `code/`.
   The bibliography names a scientific publisher in [KN12] (standard bibliographic form; not a technology company, so not covered by
   the writing rule of `ROLES.md`; O10).
 
