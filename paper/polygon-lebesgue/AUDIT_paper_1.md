@@ -348,3 +348,137 @@ $\theta$, and several slopes of exponent greater than $2$ would in addition requ
   non-vertical sides).
 - **O5.** Proposition 6.4 for general polygons has no numerical companion in `code/`; a check like N1 (non-convex polygon,
   two-interval columns, lattice points on a lower side, non-integer λ) could be added to `checks.py`.
+
+## Re-review (round 1)
+
+Re-review by paper auditor 1, 07:09–07:17 UTC, of the revision described in `REVISIONS.md`; `AUDIT_paper_2.md` was read for this
+round.
+
+**Version checked.**
+- `main.tex` md5 ae06bf845126a6ab1e3795cef2f94808 (945 lines) and `main.pdf` md5 2f104c7ef3a65bba199bdbfbb67e5f94 (20 pp.), as stated
+  in the request and in `REVISIONS.md`.
+- The working tree and HEAD agree for both files: `main.tex` was last committed in 897c78a, `main.pdf` in the later 89e5361.
+- NP draft: the copy of `kkr.tex` used in round 0 (md5 cb6810181e5f0008c6c37b22b01bcee4, 1573 lines; line numbers are `awk` NR).
+- Against the audited version (md5 53a871c2…), `diff` shows exactly 14 changed lines, each replaced by one line: 70, 136, 141, 367,
+  476, 495, 644, 723, 737, 745, 791, 905, 913, 915. This is the list in `REVISIONS.md`. Nothing else changed, in particular not
+  lines 5, 36 and 918.
+
+### 1. My required changes
+- **R1 (l. 723): applied correctly.** The sentence now gives one range per item, and each range is right in `kkr.tex`.
+  - §3 begins at line 735.
+  - Item 1) is proved at 739–781, ending "proving (1).".
+  - The upper bound in item 2) is proved at 785–807 ("proving a half of (2)").
+  - Item 5) is proved at 811–834 ("proving (5).").
+  - This per-item form, from audit 2, is more informative than my range 739–834.
+- **R2 (l. 791): applied correctly; the paragraph now says precisely what is new.** Checked against `kkr.tex`, §6:
+  - The paragraph attributes each step of NP's argument to the right lines:
+    - the decomposition at 1210–1244 has the remainder "small terms" (1236, 1243);
+    - the separation of D̃ from the boundary sums is asserted at 1256–1257;
+    - the separation of slopes is sketched at 1257–1265, with property 5) and the shear inequality;
+    - the formula at 1269–1279 has Σ_α over the groups of parallel sides and the remainder o(log²λ).
+  - The stated addition is a complete proof of the separation step for every polygon and every real λ ≥ 3, with the remainder
+    O_W(log λ log log λ). This is exactly Corollary 7.8 (Theorem 6.7 with Lemma 7.5(i)).
+  - "Up to O_W(log λ), NP's second term is Σ_α ∬_Q|Σ_{α_Γ = α} ε_Γ B_Γ|" is correct:
+    - the closed range of m adds at most two terms of modulus less than 1 per side;
+    - {x} = ψ(x) + 1/2 adds (1/2)e(λν_Γ s) times a Dirichlet kernel in t + α_Γ s, of L¹ norm at most (1/2)(1 + log(J + 1));
+    - NP's ε(Γ), which is +1 when W and T(Γ) lie on the same side of Γ, is our ε_Γ.
+  - Without parallel sides this term is Σ_Γ‖β_Γ‖₁ + O_W(log λ). Lemmas 6.5 and 7.5(ii) then turn NP's formula into the first formula
+    of Theorem 7.9 with o(log²λ) in place of O(log^{3/2}λ).
+  - This is consistent with the new sentence at l. 136 and with the unchanged novelty sentence (l. 143), which does not claim
+    Theorem 7.9.
+- **R3 (l. 905, with l. 913): applied correctly, and clearly conditional.**
+  - Source: part II of Proposition 2 is at 1521–1532 (the I′_λ(α_j) "satisfy (1)-(4) and two-dimentional analog of (5)"), and 𝓜_α
+    is defined at 1454–1465.
+  - The only unconditional content is the evaluation for a single side, which is elementary and correct:
+    - 𝓜 is the mean of |e((b_Γ − a_Γ)t) − 1| = 2|sin π(b_Γ − a_Γ)t|, i.e. 4/π; this is recalled at l. 911 ("below");
+    - so I′_λ(α_Γ) = (π/4)‖Σ_{λa_Γ ≤ m ≤ λb_Γ}{α_Γm + λν_Γ}e(m·)‖₁ = (π/4)‖β_Γ‖₁ + O_W(log λ), at the same costs as in R2.
+  - The consequence is introduced by "Granting item 4) for I′_λ" and followed by "We state this only conditionally, since the proof
+    in [NP, §6] is an outline."
+    - Its formula L_λ/log²λ = (2/π³)(s + s′ − 1) + (4/π)I′_λ(α)/log²λ + o(1) follows from both assertions of Theorem 7.9 and the
+      evaluation above.
+    - μ(α) > 2 gives the hypothesis of NP's item 4): |α − p/q| ≤ q^{−M} infinitely often, for some M > 2.
+    - Without parallel sides, "exactly one side" means "exactly one slope". The case without other irrational slopes is included.
+  - The last sentence ("rule out that the oscillations of their contributions cancel") is better than my "control of their
+    interaction". By Lemma 7.7, sides of distinct slopes do not interact in L¹; what remains open is whether a sum of several
+    non-convergent quotients can converge.
+  - Line 913 now points to the I′_λ(α_j) recalled after Question 9.3 and keeps "their asymptotics is not determined there". This is
+    consistent with the novelty claim for Theorem 1.6.
+
+### 2. Audit 2's required changes
+- **R1 (Lemma 7.5, l. 737 and 745): applied correctly, and every use satisfies the new hypothesis.**
+  - The lemma is correct under λ ≥ max(3, 5/(b_Γ − a_Γ)):
+    - λ(b_Γ − a_Γ) − 2 ≤ J ≤ λ(b_Γ − a_Γ) gives J ≥ 3 and J ≥ (3/5)λ(b_Γ − a_Γ), so |log J − log λ| ≤ C_W;
+    - log λ > 1 absorbs the additive constants in (i)–(iii), and e^{−√log J} ≤ C_W e^{−√log λ}.
+  - Uses (`grep lem:boundary-sums`: l. 644, 788, 791, 806, 810, 818):
+    - l. 644 is the forward reference to M_λ ≤ C_W log²λ for λ ≥ 3, which the proof of Corollary 7.8 provides.
+    - l. 788 applies (i) "for large λ". For 3 ≤ λ below max_Γ max(3, 5/(b_Γ − a_Γ)), M_λ ≤ Σ_Γ(λ(b_Γ − a_Γ) + 1)/2 is bounded, and
+      log λ log log λ ≥ log 3 · log log 3 > 0.
+    - l. 791 uses (ii) asymptotically.
+    - l. 806 and 810 lie in the proof of Theorem 7.9, which begins "We may assume that λ is large" (l. 802).
+    - l. 818 (Remark 7.10) applies the lemma at λ_n, λ′_n → ∞.
+    - There is no other use.
+- **R2 (l. 722/723):** the same point as my R1; applied in audit 2's per-item form (see above).
+- **R3 (l. 791 and l. 136): applied correctly.**
+  - Line 791: as under my R2.
+  - Line 136 is accurate: "With o(log²λ) in place of O(log^{3/2}λ), this formula is, in substance, what the formula of [NP, §6,
+    lines 1269–1279] gives for polygons without parallel sides". "In substance" covers the differences between {·} and ψ and
+    between closed and open ranges of m, which cost O_W(log λ). The line points to the precise statement after Corollary 7.8.
+
+### 3. Optional changes; no new unconditional claim
+- **My O1 (l. 70):** correct; it matches the wording of KL18 (source lines 195–199).
+- **My O2 (l. 915):** correct.
+  - With x = 2πt, the term of KLi21, 2π∫_{−π}^{π}|Σ_{0≤k≤n₁}{n₂(1 − k/n₁)}e^{ikx}|dx, equals 4π²‖f_{α,θ,N}‖₁ exactly, with
+    α = −n₂/n₁, θ = n₂ and N = ⌊n₁⌋.
+  - §1.2 states the normalization factor 4π².
+- **My O3 (Remark 5.2, l. 476):** correct.
+  - For large n of the subsequence, a_{n+1} ≥ q_n^ε and q_{n+1} = a_{n+1}q_n + q_{n−1} give q_n < q_n^{1+ε} ≤ a_{n+1}q_n < q_{n+1}.
+  - The values 2/π³ + o(1) and (2/π³)(1 − (ε/(1 + ε))²) + o(1) agree with D6. The error is o(log²λ) because Theorem 1.3 involves
+    A_n only.
+  - "At most" → "equals" is the only strengthened statement in the revision, and it is immediate from Theorem 1.3.
+- **My O4 (l. 495):** correct.
+  - The convention that Γ runs over non-vertical sides in Σ ε_Γ B_Γ and Σ‖β_Γ‖₁ fits every later use: M_λ, Theorem 6.7,
+    Proposition 6.8, Corollary 7.8, Theorem 7.9 and Remark 7.10.
+  - It does not touch sums over all sides (F_W and s in Lemma 6.5).
+- **My O5:** not applied. This is acceptable: the numerics are evidence only, and N1 is recorded above.
+- **Audit 2's O1 (l. 644):** correct. Lemma 7.5(i) gives the bound for large λ, and the proof of Corollary 7.8 gives it for every
+  λ ≥ 3.
+- **Audit 2's O3 (l. 367):** correct.
+  - Bounding the ordered pairs with i > j by those with i < j justifies the factor 2.
+  - 2 · 27.1 = 54.2 ≤ 55 matches the statement of Lemma 4.3 (J₁ = J + 1).
+- **Audit 2's O5 (l. 141):** correct. 1246–1279 is the range used at l. 669; it covers the inhomogeneous sums (1246–1252), the
+  separation (1256–1265) and the formula (1269–1279).
+- **Audit 2's O2, O4 and O6:** not applied. This is acceptable: the constant in Lemma 7.2 is not used, §1.4 says that the printed
+  translation was not compared, and the numerics are evidence only.
+- **No new unconditional claim.**
+  - The theorem-type statements are unchanged except the hypothesis of Lemma 7.5, which is strengthened, so the lemma is weaker.
+  - The new unconditional sentences are:
+    - the evaluation of NP's second term, and of I′_λ for a single side (elementary);
+    - the identity at l. 915 (exact);
+    - the value in Remark 5.2 (immediate from Theorem 1.3).
+  - Every new statement about [NP] is either attributed ("asserts", "sketched") or explicitly conditional.
+
+### 4. Build, metadata, writing rule
+- **Build.** Three pdflatex passes on a copy in `/tmp/pa1/rr1/build` each exit with 0.
+  - `main.log` has no warning, no undefined reference or citation, no overfull or underfull box and no error. The only
+    case-insensitive hits are two occurrences of the package name `infwarerr`.
+  - The PDF text has no "??".
+  - The new cross-references render as intended: Corollary 7.8, Lemmas 7.4–7.7, Lemmas 6.5 and 7.5(ii), Remark 7.10,
+    Theorem 7.9, Question 9.3 and §1.2.
+- **Committed PDF current.** `pdftotext -layout` gives identical text for the committed `main.pdf` and for the fresh build;
+  20 pages.
+- **Metadata.**
+  - The Title is unchanged, and the Author is exactly "Curated by Paata Ivanisvili".
+  - Creator, Producer, Subject and Keywords are empty.
+  - There is no XMP stream (`pdfinfo -meta` prints nothing), and all 29 fonts are embedded.
+  - The `\hypersetup` line (l. 5) and `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (l. 36) are unchanged.
+- **Writing rule.**
+  - In `main.tex` and in the PDF text, the only mention of tools is the prescribed acknowledgment sentence (l. 918). It is
+    unchanged and still the last line before the bibliography.
+  - A case-insensitive search of `REVISIONS.md`, `STATUS.md` and this report for company and product names finds nothing.
+
+### Verdict (round 1): PASS
+- My R1–R3 and audit 2's R1–R3 are applied correctly.
+- The applied optional changes are correct and introduce no new error, and the reasons for the ones not applied are sound.
+- No new unconditional claim was added.
+- The build is clean, the committed PDF is current, and the metadata and the writing rule are respected.
+- No required change remains.

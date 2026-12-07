@@ -386,9 +386,14 @@ where we minimized over $ah_2$. If $1\le xy$, then $0\le B(x,y)\le x$. Let $s=B(
 
 (c) Let $W=w+B(w,v)=2w-w^{-1}v^{-2}$. By the proof of (a) with the roles of $v$ and $w$ exchanged, $w\le W\le2w$ and $-\Delta W\ge\frac{16}{3Q^2}|w'|^2/w\ge\frac{16}{3Q^3}|w'|^2v$, because $1/w\ge v/Q$. Lemma~\ref{lem:embed} with $\varrho=v$ gives
 \[
-\int_\D\log\frac1{|z|}\,f^2\,\frac{|w'|^2}{w^2}\,v\,dA\le\frac{3\pi Q^3}2\|f\|_{L^2(w^{-1})}^2,
+\int_\D\log\frac1{|z|}\,f^2\,\frac{|w'|^2}{w^2}\,v\,dA\le\frac{3\pi Q^3}2\|f\|_{L^2(w^{-1})}^2,\qquad
+\int_\D\log\frac1{|z|}\,g^2\,\frac{|v'|^2}{v^2}\,w\,dA\le\frac{3\pi Q^3}2\|g\|_{L^2(v^{-1})}^2,
 \]
-and symmetrically $\int_\D\log\frac1{|z|}\,g^2\frac{|v'|^2}{v^2}\,w\,dA\le\frac{3\pi Q^3}2\|g\|_{L^2(v^{-1})}^2$. For $f,g\ge0$ write $fg\frac{|w'|}w\frac{|v'|}v=\bigl[fv^{1/2}\frac{|w'|}w\bigr]\bigl[gw^{1/2}\frac{|v'|}v\bigr](vw)^{-1/2}$, use $vw\ge1$, $1-|z|\le\log(1/|z|)$ and the Cauchy--Schwarz inequality.
+the second by symmetry. For $f,g\ge0$ write
+\[
+fg\,\frac{|w'|}w\,\frac{|v'|}v=\Bigl[fv^{1/2}\frac{|w'|}w\Bigr]\Bigl[gw^{1/2}\frac{|v'|}v\Bigr](vw)^{-1/2},
+\]
+and use $vw\ge1$, $1-|z|\le\log(1/|z|)$ and the Cauchy--Schwarz inequality.
 
 (d) Let $s=\log(wv)$. Then $0\le s\le\log Q$ and $-\Delta s=4|w'|^2/w^2+4|v'|^2/v^2$ by Lemma~\ref{lem:laplace}(c), so Lemma~\ref{lem:riesz} gives $G(|w'|^2/w^2+|v'|^2/v^2)\le\frac\pi2\log Q$. Since $|w'v'|=wv\frac{|w'|}w\frac{|v'|}v\le\frac Q2\bigl(\frac{|w'|^2}{w^2}+\frac{|v'|^2}{v^2}\bigr)$, we get $K\le\frac\pi4Q\log Q$. Next, $s=w-1/v\ge0$ and $\Delta s=-8|v'|^2/v^3$, so $G(|v'|^2/v^3)\le\frac\pi4w$. Now
 \[
