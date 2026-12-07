@@ -20,3 +20,11 @@ Source before the round saved as /tmp/ss_before_rev.tex (md5 5f52cbdcbf8932a1913
 | Audit 1 O1 (optional) | §1 | "a linear bound …, attained for $N=3,4,6,12$" (instead of "sharp") |
 
 Not applied (optional): audit 1 O4, O8; audit 2 O1–O9. Build: three pdflatex passes, 0 warnings, no over/underfull boxes; 21 pp.; metadata unchanged.
+
+## Round 2 (2026-12-07 13:05 PT), after the round-1 re-reviews (audit 2 PASS; audit 1: one remaining change)
+`main.tex` md5 7f1e0d2d97ff5b2b4bcfe9795b0962e6, `main.pdf` md5 9057780d406a64a4547025e7fa73d496 (21 pp.).
+
+| Request | Location | Change |
+|---|---|---|
+| Audit 1 re-review (required) | §1.4 | "when no zero has $|r'|=1$" → "when no zero has $|r'|=1$ and $r(\infty)\ne\infty$" (Khavinson–Neumann's proof gives 3n − 3 only when deg q ≥ deg p) |
+

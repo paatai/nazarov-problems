@@ -271,3 +271,64 @@ with
   $|w|\le\delta$ …" and in the rest of that paragraph.
 
 **Final verdict: PASS WITH MINOR REVISIONS (required R1–R5; optional O1–O8).**
+
+## Re-review (round 1)
+
+Scope, as requested: the inserted text (diff of `main.tex` against /tmp/ss_before_rev.tex, md5 5f52cbdc…), the build, the
+committed PDF, and the metadata, author line and acknowledgment. `main.tex` has md5 3851a49defb7aaf65a716a345df516d3 and `main.pdf`
+has md5 e79b5b8604f8082e5cddf3437ef22ce3, as stated. The diff changes exactly lines 69, 151, 232, 334, 336, 384, 387, 478, 516, 698
+and 753, as listed in `REVISIONS.md`, Round 1. Line numbers below refer to the new `main.tex`.
+
+**Inserted text.**
+- Line 69 (my O1): "attained for $N=3,4,6,12$" is correct (the theta graph for $N=3$ and the tetrahedron, octahedron and
+  icosahedron, as audited in Duty 1).
+- Lines 151 and 516 (my R1) are verbatim.
+- Line 384 (Corollary 3.2; my R2 merged with auditor 2's R7) is correct. $\Sigma$ is now a compact real-analytic arc in the interior
+  of $\mathcal B$, with $q$ in its relative interior and transversal to $Y_{A_1}$. The continuity step on a small connected
+  $\mathcal V_1$ gives transversality, exit through the exit side without a return to $\Sigma$, and the two strict inequalities for
+  $U_A$. Hence the first-hit map from $\Sigma$ to the exit side is defined on all of $\Sigma$ and depends real-analytically on the
+  point and on $A$ (CFL03, Remark 1, together with the analytic dependence of the flow), and the identity theorem applies on the
+  connected set $\mathcal V_1$. This closes the gap that R2 addressed.
+- Line 387 (my R3) is verbatim.
+- Line 232 (§1.4). The Kidambi sentence (my R4) is verbatim. The Platonic sentence and the reference to the general bounds in
+  Remark 5.6(a) are correct. The attribution of the $2n-2$ bound to [KhN06, Proposition 1] is correct: that proposition bounds the
+  number of points with $\bar z=r(z)$ and $|r'(z)|\le1$ by $2n-2$, and its proof, which uses Fatou's theorem, needs no regularity
+  assumption. The sentence on Luce, Sète and Liesen (my R5) is correct.
+- Line 232, the remaining issue. The clause "and their proof gives at most $3n-3$ zeros with $|r'|>1$ when no zero has $|r'|=1$" is
+  not accurate. The proof of Ansatz 1 in [KhN06] assumes that $r$ is regular (no zero with $|r'|=1$), but it derives the bound of at
+  most $3n-3$ zeros with $|r'|>1$ only in its case (1), $\deg q\ge\deg p$, that is, $r(\infty)\ne\infty$. In case (2),
+  $r(\infty)=\infty$, the proof applies case (1) to the function obtained by the change of variables $w=1/z$ and concludes only the
+  total bound $5n-5$. That step needs the new function to be regular, which does not follow from the regularity of $r$ [LSL15, p. 2].
+  This is exactly the gap described in the next sentence of the paper, so the clause as written claims that the defective step is
+  valid for every regular $r$. Adding "and $r(\infty)\ne\infty$" restricts the clause to case (1), where the proof is correct, and
+  agrees with the parenthesis in the next sentence.
+- Line 334, (P1): the new derivation of the second statement from [Hat02, Proposition 2B.1(a)] is correct. $Z\setminus\beta$ is an
+  arc, so its complement is connected. $W$ is open in that complement, and it is closed there because its closure lies in $W\cup Z$
+  and misses $\beta\subset O$. $W$ is nonempty, and it is proper because it misses $\beta$.
+- Line 336, (P3) (my O6): Euler's formula $V-E+F=2$ for connected multigraphs, cited as [Die17, Theorem 4.2.9], is correct. The
+  passage from multigraphs on $S^2$ to plane graphs is explained in the unchanged line 338.
+- Line 478: "$2-3+3=2$" is correct (three vertices $s,a_i,m$ and three edges).
+- Line 698 (clustered against uniform samples): the figures are correct. For $N=5$ the constructor's outputs give the histogram
+  $\{M=1: 9719,\ M=2: 275,\ M=3: 5\}$ for the 9999 accepted clustered samples (`targets/sphere-skeletons/code_A/out/c5.json`), so
+  280 have $M\ge2$. The uniform histogram is $\{12896, 2026, 73, 5\}$ for $M=1,2,3,4$ (`u5.json`), so 2104 of 15000 have $M\ge2$.
+  Clustered samples also have fewer maxima for $N=3$ (1 of 10000 against 833 of 20000) and for $N=4$ (113 of 10000 against 1786 of
+  20000), the other values of $N$ with clustered samples.
+- Line 753 (Markov's inequality) is correct. $2(N+M-2)/M=2+2(N-2)/M$, and $M/N\to0$ in probability by Markov's inequality and
+  $\mathbb E M\le CN/\log N$ [HPZ21, Theorem 4].
+
+**Build and PDF.** Three pdflatex passes on a copy in /tmp gave no LaTeX or package warnings, no undefined references and no
+overfull or underfull boxes; the output has 21 pages. The rebuilt PDF has the same size as the committed `main.pdf` (493143 bytes) and
+differs from it only in /CreationDate, /ModDate and /ID (70 bytes). The pdftotext outputs are identical, so the committed PDF matches
+the source.
+
+**Metadata, author line, acknowledgment.** By pdfinfo, the title is unchanged, the author is "Curated by Paata Ivanisvili", and
+Creator and Producer are empty. Line 42, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and the one-sentence acknowledgment
+directly before the bibliography (lines 755–756) are not in the diff, so they are unchanged.
+
+**Optional.** In line 232 the pointer [LSL15, Theorem 1.1] supports the last clause ("stated the bound … for every $r$") rather than
+"pointed out a gap"; it could be moved to the end of that sentence.
+
+**Test of the remaining change.** The string "when no zero has $|r'|=1$. Luce" occurs exactly once. With the insertion below, the
+three-pass build is still clean and has 21 pages.
+
+**Verdict (round 1): one remaining change. In line 232 of `main.tex` (§1.4), replace "when no zero has $|r'|=1$. Luce" with "when no zero has $|r'|=1$ and $r(\infty)\ne\infty$. Luce"; with this change, PASS.**

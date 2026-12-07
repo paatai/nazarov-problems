@@ -79,7 +79,7 @@ Our first result answers Question~\ref{q:main}.
 Let $n\ge3$ and let $K\subset\R^n$ be a star body. If $I^mK=TK$ for some integer $m\ge1$ and some $T\in\GL(n)$, then $K$ is a centred ellipsoid.
 \end{theoremA}
 
-No symmetry of $K$ is assumed; in particular every solution is origin-symmetric. Theorem~A also holds for bounded star-shaped Borel sets of positive volume, with the equation and the conclusion understood up to null sets (Remark~\ref{r:borel}).
+No symmetry of $K$ is assumed; in particular every solution is origin-symmetric. Theorem~A also holds, with the equation and the conclusion understood up to null sets, for bounded star-shaped sets of positive volume with a Borel radial function (Remark~\ref{r:borel}).
 
 \begin{corollary}\label{c:answer}
 For every $d\ge3$ the class of $B_d$ is the only fixed point and the only periodic point of $\mathcal I$ in $\mathbb S_d$. Thus the answer to Question~\ref{q:main} is yes.
@@ -116,7 +116,7 @@ Lemma~\ref{l:mono}, the monotonicity of $\beta$, is known in substance. It is th
 
 The case $T=c\,\Id$ of Theorem~A also follows at once from \cite{Lin26} and \cite{MSY25}. In \cite[Theorem~1.2]{Lin26}, Lin proves for a family of operators $I_m$ that a functional $\mathcal E_m$ does not decrease along orbits, with equality only at dilation-fixed points, and concludes that periodic points up to dilation are fixed points up to dilation. For $m=n-1$ the operator $I_{n-1}$ is a multiple of $I^2$ and $\mathcal E_{n-1}$ is a constant multiple of $\beta^{1/n}$, so $I^{2m}K=cK$ implies $I^2K=c'K$, and \cite[Theorem~1.1]{MSY25} then shows that $K$ is a centred ellipsoid. This consequence is not stated in \cite{Lin26}, and the general case of Theorem~A follows in the same way once one uses the $\GL(n)$-invariance of $\beta$. As far as we can tell, Theorem~A has not been stated before. Spektor wrote in 2026 that ``the global periodic problem $I^mK=cK$ for $m\ge3$ [\dots] remains open'' \cite[\S1.3]{Spe26}, and, discussing a global approach, ``we regard the identification of a workable functional as the central difficulty'' \cite[\S6.2]{Spe26}. Theorem~A should therefore be regarded as a short consequence of known results.
 
-Propositions~\ref{p:twistfree} and~\ref{p:solutions}, Corollary~\ref{c:admissible}, Theorems~B, C and~D, and Lemma~\ref{l:smoothing} are new as far as we can tell; their proofs are short given the results we cite. The proof of Theorem~B is an invariance argument of LaSalle type. Saroglou and Zvavitch \cite[Theorem~1.3]{SZ17} combined Schneider's inequality with a local convergence theorem for iterated projection bodies in a similar way, and Alfonseca and Kim \cite[Theorem~2]{AK15} showed that for origin-symmetric convex bodies of revolution in high dimension $\dBM(I^2K,B_n)$ is close to $1$. Lower-order intersection body operators are treated in \cite{LX25} and \cite{Lin26}; we do not consider them.
+Propositions~\ref{p:twistfree} and~\ref{p:solutions}, Corollary~\ref{c:admissible}, Theorems~B, C and~D, and Lemma~\ref{l:smoothing} are new as far as we can tell; their proofs are short given the results we cite. The proof of Theorem~B is an invariance argument of LaSalle type. Saroglou and Zvavitch \cite[Theorem~1.3]{SZ17} combined Schneider's inequality with a local convergence theorem for iterated projection bodies in a similar way, and Alfonseca and Kim \cite[Theorem~2]{AK15} showed that for origin-symmetric convex bodies of revolution in high dimension $\dBM(I^2K,B_n)$ is close to $1$. Fixed and periodic points of related operators of lower order are studied in \cite{LX25} and \cite{Lin26}; we do not consider them.
 
 \subsection{Organization}
 Section~\ref{s:prelim} collects definitions and standard facts. Section~\ref{s:periodic} contains Lemma~\ref{l:mono}, the proof of Theorem~A and its extension to Borel sets. Section~\ref{s:twist} treats the twists. Theorem~B is proved in Section~\ref{s:convex} and Theorems~C and~D in Section~\ref{s:star}. Section~\ref{s:limits} shows what the quantity $\beta$ cannot detect and contains a heuristic discussion, clearly separated from the proofs. Section~\ref{s:numerics} reports numerical experiments, which are evidence only, and Section~\ref{s:open} lists open problems.
@@ -380,7 +380,9 @@ Conversely, if $I^mK=TK$, then $K=AB_n$ for some $A\in\GL(n)$ by Theorem~A, and 
 
 (b) The ``only if'' part follows from (a). For the rest, let $T=\lambda A^{(m)}VA^{-1}$ and $s>0$. Then $T=\lambda_s(sA)^{(m)}V(sA)^{-1}$ with $\lambda_s=\lambda$ if $m$ is even and $\lambda_s=\lambda s^2$ if $m$ is odd. If also $T=c\,(sA)^{(m)}V'(sA)^{-1}$ with $c>0$ and $V'\in\Or(n)$, then $\lambda_sV=cV'$, and taking absolute values of determinants gives $c=\lambda_s$. Hence, by (a), $sAB_n$ is a solution if and only if $c_m(sA)=\lambda_s$. Since $c_m(sA)=s^{nf_m}c_m(A)$, and $nf_m=N$ for even $m$ and $nf_m=N+2$ for odd $m$, this condition reads $s^Nc_m(A)=\lambda$ in both cases. As $N\ge1$, it determines $s$ uniquely.
 
-(c) Let $E=AB_n$ be a solution, with $T=c_m(A)A^{(m)}VA^{-1}$ as in (a). Then $\abs{\det T}=c_m(A)^n\abs{\det A}^{(-1)^m-1}=\omega_{n-1}^{ne_m}\abs{\det A}^{nf_m+(-1)^m-1}=\omega_{n-1}^{ne_m}\abs{\det A}^N$. Since $e_m/N=1/(n-2)$, this gives $\abs{\det A}=\omega_{n-1}^{-n/(n-2)}\abs{\det T}^{1/N}$ and $\abs E=\omega_n\abs{\det A}$. If $m$ is even, then $\abs{\det T}=\lambda^n\abs{\det V}=\lambda^n$ for every representation $T=\lambda AVA^{-1}$.
+(c) Let $E=AB_n$ be a solution, with $T=c_m(A)A^{(m)}VA^{-1}$ as in (a). Then
+\[\abs{\det T}=c_m(A)^n\abs{\det A}^{(-1)^m-1}=\omega_{n-1}^{ne_m}\abs{\det A}^{nf_m+(-1)^m-1}=\omega_{n-1}^{ne_m}\abs{\det A}^N .\]
+Since $e_m/N=1/(n-2)$, this gives $\abs{\det A}=\omega_{n-1}^{-n/(n-2)}\abs{\det T}^{1/N}$ and $\abs E=\omega_n\abs{\det A}$. If $m$ is even, then $\abs{\det T}=\lambda^n\abs{\det V}=\lambda^n$ for every representation $T=\lambda AVA^{-1}$.
 \end{proof}
 
 So a matrix $T=\lambda A^{(m)}VA^{-1}$ always admits a solution, but $AB_n$ is a solution only for the value $\lambda=c_m(A)$; in general the solution among the dilates of $AB_n$ is the one with the volume given in~(c).
@@ -414,7 +416,7 @@ Let $n\ge3$, and let $K$ and $L$ be star bodies with $\liminf_{j\to\infty}\dBM(K
 \end{lemma}
 
 \begin{proof}
-Choose $j_1<j_2<\cdots$ with $\dBM(K_{j_k},L)\to1$. By Lemma~\ref{l:bm}(c), $\beta(K_{j_k})\to\beta(L)$; since $\beta(K_j)$ is nondecreasing, $\beta_\infty=\lim_j\beta(K_j)$ exists and equals $\beta(L)$. By Lemma~\ref{l:bm}(b), $\dBM(K_{j_k+1},IL)\le\dBM(K_{j_k},L)^{n-1}\to1$, so $\beta(IL)=\lim_k\beta(K_{j_k+1})=\beta_\infty=\beta(L)$. By Lemma~\ref{l:mono}, $I^2L=cL$ for some $c>0$, and by \cite[Theorem~1.1]{MSY25}, $L$ is a centred ellipsoid. Then $\dBM(K_j,L)=\dBM(K_j,B_n)$ by Lemma~\ref{l:bm}(a), and $\beta(L)=\beta(B_n)$ by Corollary~\ref{c:linear}(c).
+Choose $j_1<j_2<\cdots$ with $\dBM(K_{j_k},L)\to1$. By Lemma~\ref{l:bm}(c), $\beta(K_{j_k})\to\beta(L)$. Since $\beta(K_j)$ is nondecreasing, the limit $\beta_\infty$ of $\beta(K_j)$ exists and equals $\beta(L)$. By Lemma~\ref{l:bm}(b), $\dBM(K_{j_k+1},IL)\le\dBM(K_{j_k},L)^{n-1}\to1$, so $\beta(IL)=\lim_k\beta(K_{j_k+1})=\beta_\infty=\beta(L)$. By Lemma~\ref{l:mono}, $I^2L=cL$ for some $c>0$, and by \cite[Theorem~1.1]{MSY25}, $L$ is a centred ellipsoid. Then $\dBM(K_j,L)=\dBM(K_j,B_n)$ by Lemma~\ref{l:bm}(a), and $\beta(L)=\beta(B_n)$ by Corollary~\ref{c:linear}(c).
 \end{proof}
 
 \begin{lemma}\label{l:strict}
@@ -439,7 +441,7 @@ If $C$ and $C'$ are convex bodies containing $B_n$ whose Hausdorff distance is $
 \end{equation}
 
 \begin{proof}[Proof of Theorem~B]
-Let $K_{j_0}$ be an origin-symmetric convex body. By Busemann's theorem and Lemma~\ref{l:basic}(b), every $K_j$ with $j\ge j_0$ is an origin-symmetric convex body. Suppose that $\dBM(K_j,B_n)\not\to1$. Then there are $\eta>0$ and indices $j_0\le j_1<j_2<\cdots$ with $\dBM(K_{j_k},B_n)\ge1+\eta$ for all $k$. By John's theorem there are $T_k\in\GL(n)$ with $B_n\subseteq C_k\subseteq\sqrt n\,B_n$, where $C_k=T_kK_{j_k}$. By Blaschke's selection theorem we may assume, after passing to a subsequence, that $C_k$ converges in the Hausdorff metric to a compact convex set $L$. Then $B_n\subseteq L\subseteq\sqrt n\,B_n$ and $L=-L$, so $L$ is an origin-symmetric convex body, and by \eqref{eq:hausdorff} and Lemma~\ref{l:bm}(a), $\dBM(K_{j_k},L)=\dBM(C_k,L)\to1$. By Lemma~\ref{l:cluster}, $L$ is a centred ellipsoid, so $\dBM(K_{j_k},B_n)=\dBM(K_{j_k},L)\to1$, a contradiction. Hence $\dBM(K_j,B_n)\to1$. By Lemma~\ref{l:bm}(c) and Corollary~\ref{c:linear}(c), $\beta(K_j)\to\beta(B_n)$, and the sequence is nondecreasing by Lemma~\ref{l:mono}. If $K$ itself is an origin-symmetric convex body that is not an ellipsoid, the sequence is strictly increasing by Lemma~\ref{l:strict}.
+Let $j_0\ge0$ be such that $K_{j_0}$ is an origin-symmetric convex body ($j_0=0$ in the first statement). By Busemann's theorem and Lemma~\ref{l:basic}(b), the bodies $K_j$ with $j\ge j_0$ are all origin-symmetric convex bodies. Suppose that $\dBM(K_j,B_n)\not\to1$. Then there are $\eta>0$ and indices $j_0\le j_1<j_2<\cdots$ with $\dBM(K_{j_k},B_n)\ge1+\eta$ for all $k$. By John's theorem there are $T_k\in\GL(n)$ with $B_n\subseteq C_k\subseteq\sqrt n\,B_n$, where $C_k=T_kK_{j_k}$. By Blaschke's selection theorem we may assume, after passing to a subsequence, that $C_k$ converges in the Hausdorff metric to a compact convex set $L$. Then $B_n\subseteq L\subseteq\sqrt n\,B_n$ and $L=-L$, so $L$ is an origin-symmetric convex body, and by \eqref{eq:hausdorff} and Lemma~\ref{l:bm}(a), $\dBM(K_{j_k},L)=\dBM(C_k,L)\to1$. By Lemma~\ref{l:cluster}, $L$ is a centred ellipsoid, so $\dBM(K_{j_k},B_n)=\dBM(K_{j_k},L)\to1$, a contradiction. Hence $\dBM(K_j,B_n)\to1$. By Lemma~\ref{l:bm}(c) and Corollary~\ref{c:linear}(c), $\beta(K_j)\to\beta(B_n)$, and the sequence is nondecreasing by Lemma~\ref{l:mono}. If $K$ itself is an origin-symmetric convex body that is not an ellipsoid, the sequence is strictly increasing by Lemma~\ref{l:strict}.
 \end{proof}
 
 \section{Dynamics on star bodies}\label{s:star}
@@ -547,11 +549,152 @@ The set of classes $[K]\in\Sc$ with $\dBM(I^jK,B_n)\to1$ is open. Indeed, if $\d
 
 \section{What the monotone quantity does not detect}\label{s:limits}
 
-\section{What the monotone quantity does not detect}\label{s:limits}
+By Theorem~D, an orbit that does not converge to the ball escapes to infinity in the Banach--Mazur distance, while $\beta$ increases along it. In this section we show that a lower bound on $\beta$, and even near-equality in Lemma~\ref{l:mono}, is compatible with a large Banach--Mazur distance from the ellipsoids. Throughout, $n\ge3$, and for $r,\ell,R,t>0$ we put
+\[Z(r,\ell)=\{x:\ \abs{x'}\le r,\ \abs{x_n}\le\ell\},\qquad D(R,t)=\{x:\ \abs x\le R,\ \abs{x_n}\le t\}.\]
+
+\begin{lemma}\label{l:far}
+Let $K$ be a star body.
+\begin{enumerate}
+\item[(a)] If $B_n\subseteq K\subseteq B_n\cup Z(r,\ell)$ and $K$ contains a point $y$ with $\abs{y_n}\ge\ell_0>0$, then $\dBM(K,B_n)\ge\min\{\ell_0/2,\,1/(3r)\}$.
+\item[(b)] If $\omega B_n\subseteq K\subseteq\omega B_n\cup D(R,t)$ for some $\omega>0$, and $K$ contains a point $y$ with $\abs{y'}\ge R_0>0$, then $\dBM(K,B_n)\ge\min\{R_0/(2\omega),\,\omega/(3t)\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l:bm}(e) it suffices to consider a centred ellipsoid $E$ and $s\ge1$ with $E\subseteq K\subseteq sE$.
+
+(a) If $E\subseteq\{\abs{x_n}\le2\}$, then $y\in sE$ gives $\ell_0\le2s$. Otherwise there is $p\in E$ with $\abs{p_n}>2$; then $p\notin B_n$, so $p\in Z(r,\ell)$ and $\abs{p'}\le r$. Let $q\in E$; since $E=-E$ we may replace $q$ by $-q$ and assume $p_nq_n\ge0$. The midpoint $x=(p+q)/2$ lies in $E\subseteq K$ and $\abs{x_n}=(\abs{p_n}+\abs{q_n})/2>1$, so $x\notin B_n$ and $x\in Z(r,\ell)$; hence $\abs{q'}=\abs{2x'-p'}\le3r$. Thus $E\subseteq\{\abs{x'}\le3r\}$, and $e_1\in B_n\subseteq sE$ gives $1\le3rs$.
+
+(b) If $E\subseteq\{\abs{x'}\le2\omega\}$, then $y\in sE$ gives $R_0\le2\omega s$. Otherwise there is $p\in E$ with $\abs{p'}>2\omega$; then $p\notin\omega B_n$, so $p\in D(R,t)$ and $\abs{p_n}\le t$. Let $q\in E$, where as before we may assume $\langle p',q'\rangle\ge0$. The midpoint $x=(p+q)/2\in E\subseteq K$ satisfies $\abs{x'}\ge\langle x',p'\rangle/\abs{p'}\ge\abs{p'}/2>\omega$, so $x\in D(R,t)$ and $\abs{q_n}=\abs{2x_n-p_n}\le3t$. Thus $E\subseteq\{\abs{x_n}\le3t\}$, and $\omega e_n\in sE$ gives $\omega\le3ts$.
+\end{proof}
+
+\begin{lemma}\label{l:sections}
+Let $0<r\le\ell$ and $u\in\Sp$.
+\begin{enumerate}
+\item[(a)] If $u_n\neq0$ and $r\abs{u'}\le\ell\abs{u_n}$, then $\Ha^{n-1}(Z(r,\ell)\cap u^\perp)=\omega_{n-1}r^{n-1}/\abs{u_n}$. If $u_n=0$, then $\Ha^{n-1}(Z(r,\ell)\cap u^\perp)=2\omega_{n-2}r^{n-2}\ell$.
+\item[(b)] In general $\Ha^{n-1}(Z(r,\ell)\cap u^\perp)\le\min\{\omega_{n-1}r^{n-1}/\abs{u_n},\,C_nr^{n-2}\ell\}$, where $C_n=2\sqrt2\,\omega_{n-2}+\sqrt2\,\omega_{n-1}$ and the first term is read as $+\infty$ if $u_n=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $u_n\ne0$, then $u^\perp$ is the graph of $x'\mapsto-\langle u',x'\rangle/u_n$ over $\R^{n-1}$, and the projection $x\mapsto x'$ maps $u^\perp$ onto $\R^{n-1}$ and multiplies $(n-1)$-dimensional volume by $\abs{u_n}$. It maps $Z(r,\ell)\cap u^\perp$ into $\{\abs{x'}\le r\}$, and onto this ball if and only if $\abs{\langle u',x'\rangle}\le\ell\abs{u_n}$ whenever $\abs{x'}\le r$, that is, if and only if $r\abs{u'}\le\ell\abs{u_n}$. This proves the first formula in (a) and the first bound in (b). If $u_n=0$, then $Z(r,\ell)\cap u^\perp$ is the product of an $(n-2)$-dimensional ball of radius $r$ in $u^\perp\cap e_n^\perp$ and the segment $[-\ell e_n,\ell e_n]$, which gives the second formula in (a).
+
+For the second bound in (b), if $\abs{u_n}\ge1/\sqrt2$, then the first bound gives at most $\sqrt2\,\omega_{n-1}r^{n-1}\le\sqrt2\,\omega_{n-1}r^{n-2}\ell$. If $\abs{u_n}<1/\sqrt2$, then $\abs{u'}>1/\sqrt2$; write $u'=\abs{u'}w$ with $w\in\R^{n-1}$, $\abs w=1$. Every $x\in u^\perp$ can be written as $x'=z-(u_nx_n/\abs{u'})w$ with $z\in\R^{n-1}$, $z\perp w$, so $u^\perp$ is the graph of a linear map over the coordinates $(z,x_n)$ that multiplies $(n-1)$-dimensional volume by $(1+u_n^2/\abs{u'}^2)^{1/2}=1/\abs{u'}$. For $x\in Z(r,\ell)\cap u^\perp$ we have $\abs z\le r$ and $\abs{x_n}\le\ell$. Hence $\Ha^{n-1}(Z(r,\ell)\cap u^\perp)\le\abs{u'}^{-1}\,\omega_{n-2}r^{n-2}\cdot2\ell\le2\sqrt2\,\omega_{n-2}r^{n-2}\ell$.
+\end{proof}
+
+\begin{proposition}\label{p:spike}
+Let $n\ge3$. There are origin-symmetric star bodies $K_\eps\subset\R^n$, $0<\eps<1/2$, such that $\beta(K_\eps)\ge\beta_0$ for a constant $\beta_0>0$ depending only on $n$, while $\dBM(K_\eps,B_n)\to\infty$ and $\dBM(IK_\eps,B_n)\to\infty$ as $\eps\to0$.
+\end{proposition}
+
+\begin{proof}
+Let $h=\eps^{-(n-1)/n}$, let $\chi:[0,\infty)\to[0,1]$ be continuous with $\chi=1$ on $[0,1/2]$ and $\chi=0$ on $[1,\infty)$, and for $\theta\in\Sp$ let $\phi(\theta)=\arccos\abs{\theta_n}\in[0,\pi/2]$ be the angle between $\theta$ and the line $\R e_n$. Let $K_\eps$ be the star body with $\rho_{K_\eps}(\theta)=\max\{1,h\chi(\phi(\theta)/\eps)\}$; it is origin-symmetric.
+
+If $\rho_{K_\eps}(\theta)>1$, then $\phi(\theta)<\eps$. Hence every $x=s\theta\in K_\eps\setminus B_n$ satisfies $\abs{x'}=s\sin\phi(\theta)\le h\eps=\eps^{1/n}$ and $\abs{x_n}\le h$, that is, $K_\eps\subseteq B_n\cup Z(\eps^{1/n},h)$. Since $he_n\in K_\eps$, Lemma~\ref{l:far}(a) gives $\dBM(K_\eps,B_n)\ge\min\{h/2,\eps^{-1/n}/3\}\to\infty$. Moreover $\abs{K_\eps}\le\omega_n+\abs{Z(\eps^{1/n},h)}=\omega_n+2\omega_{n-1}$ and $\abs{IK_\eps}\ge\abs{IB_n}=\omega_{n-1}^n\omega_n$, so $\beta(K_\eps)\ge\beta_0=\omega_{n-1}^n\omega_n(\omega_n+2\omega_{n-1})^{1-n}$.
+
+For $\theta\in S_u$ we have $\abs{u_n}=\abs{\langle u,e_n-\theta_n\theta\rangle}\le\abs{e_n-\theta_n\theta}=\sin\phi(\theta)$. Hence, if $\abs{u_n}\ge\sin\eps$, then $\rho_{K_\eps}=1$ on $S_u$ and $\rho_{IK_\eps}(u)=\omega_{n-1}$. Let $R_\eps=\max\rho_{IK_\eps}$. A point $x=s\theta\in IK_\eps$ with $s>\omega_{n-1}$ has $\abs{\theta_n}<\sin\eps$, so $\abs{x_n}<R_\eps\sin\eps$; thus $\omega_{n-1}B_n\subseteq IK_\eps\subseteq\omega_{n-1}B_n\cup D(R_\eps,R_\eps\sin\eps)$. By Lemma~\ref{l:sections}(b) with $r=\eps^{1/n}\le\ell=h$,
+\[R_\eps\le\omega_{n-1}+C_n\eps^{(n-2)/n}h=\omega_{n-1}+C_n\eps^{-1/n}\le C_n'\eps^{-1/n}.\]
+On the other hand, for $u=e_1$ the section $K_\eps\cap u^\perp$ contains all points $s\theta$ with $\theta\in S_u$, $\phi(\theta)\le\eps/2$ and $0\le s\le h$. The directions $\theta\in S_u$ with $\phi(\theta)\le\eps/2$ form two antipodal caps of angular radius $\eps/2$ in the $(n-2)$-sphere $S_u$, of total measure at least $c_n\eps^{n-2}$ with $c_n>0$. Hence $\rho_{IK_\eps}(e_1)\ge c_nh^{n-1}\eps^{n-2}/(n-1)=c_n\eps^{-1/n}/(n-1)$, and $y=\rho_{IK_\eps}(e_1)e_1\in IK_\eps$ has $\abs{y'}\ge c_n\eps^{-1/n}/(n-1)$. Lemma~\ref{l:far}(b) with $\omega=\omega_{n-1}$ and $t=R_\eps\sin\eps\le C_n'\eps^{1-1/n}$ gives
+\[\dBM(IK_\eps,B_n)\ge\min\Big\{\frac{c_n\eps^{-1/n}}{2(n-1)\omega_{n-1}},\ \frac{\omega_{n-1}\eps^{-(n-1)/n}}{3C_n'}\Big\}\to\infty .\qedhere\]
+\end{proof}
+
+\begin{proposition}\label{p:nostab}
+Let $n\ge3$ and, for $0<\eps<1$, let $K_\eps=B_n\cup Z(\eps,1/\eps)$. Then $K_\eps$ is an origin-symmetric star body, $\dBM(K_\eps,B_n)\ge1/(3\eps)$, and
+\[\beta(K_\eps)\to\beta(B_n),\qquad\beta(IK_\eps)\to\beta(B_n)\qquad(\eps\to0).\]
+In particular $\abs{IK_\eps}^n/(\abs{K_\eps}^{n-1}\abs{I^2K_\eps})\to1$: near-equality in Lemma~\ref{l:mono} does not imply closeness to an ellipsoid in the Banach--Mazur distance.
+\end{proposition}
+
+\begin{proof}
+$K_\eps$ is the union of two origin-symmetric convex bodies, so $\rho_{K_\eps}=\max\{1,\rho_{Z(\eps,1/\eps)}\}$ is positive and continuous. Since $e_n/\eps\in K_\eps$, Lemma~\ref{l:far}(a) gives $\dBM(K_\eps,B_n)\ge\min\{1/(2\eps),1/(3\eps)\}$. Next, $\omega_n\le\abs{K_\eps}\le\omega_n+2\omega_{n-1}\eps^{n-2}\to\omega_n$.
+
+Write $\rho_{IK_\eps}=\omega_{n-1}+z$. By Lemma~\ref{l:basic}(c) and Lemma~\ref{l:sections}(b), $0\le z(u)\le\min\{\omega_{n-1}\eps^{n-1}/\abs{u_n},\,C_n\eps^{n-3}\}$. For $p\ge1$, splitting $\Sp$ into $\{\abs{u_n}\le\eps\}$, whose measure is at most $C\eps$, and its complement, we get
+\[\int_{\Sp}z^p\,d\sigma\le C\eps\,(C_n\eps^{n-3})^p+\sigma(\Sp)(\omega_{n-1}\eps^{n-2})^p\to0,\]
+where $C$ depends only on $n$. Expanding $(\omega_{n-1}+z)^n$ in \eqref{eq:vol} gives $\abs{IK_\eps}\to\abs{IB_n}$. Similarly, by Lemma~\ref{l:basic}(a), $\rho_{I^2K_\eps}=\omega_{n-1}R\big((\omega_{n-1}+z)^{n-1}\big)=\omega_{n-1}^n+\omega_{n-1}Rw$, where $w=(\omega_{n-1}+z)^{n-1}-\omega_{n-1}^{n-1}$ is continuous, nonnegative, and bounded by a polynomial in $z$ without constant term. For $1\le k\le n$, Jensen's inequality gives $(Rw)^k\le R(w^k)$, and $\int R(w^k)\,d\sigma=\int w^k\,d\sigma\to0$ by Lemma~\ref{l:selfadj}. Expanding $(\omega_{n-1}^n+\omega_{n-1}Rw)^n$ gives $\abs{I^2K_\eps}\to\abs{I^2B_n}$. Hence $\beta(K_\eps)\to\beta(B_n)$ and $\beta(IK_\eps)\to\beta(IB_n)=\beta(B_n)$.
+\end{proof}
+
+\begin{remark}[a heuristic, not used anywhere]\label{r:heuristic}
+Lemma~\ref{l:sections}(a) suggests how an orbit can stay far from the ball for many steps. Let $K=B_n\cup Z(r,\ell)$ with $r$ small and $\ell$ large. For directions $u$ that are not nearly orthogonal to $e_n$, the section $K\cap u^\perp$ is a unit ball together with a slanted slice of the cylinder of volume $\omega_{n-1}r^{n-1}/\abs{u_n}$, while for $u\perp e_n$ the slice has volume $2\omega_{n-2}r^{n-2}\ell$. So $IK$ is roughly the ball $\omega_{n-1}B_n$ with a thin flat disc around $e_n^\perp$ attached, of radius of order $r^{n-2}\ell$. Conversely, a ball with a thin flat disc attached has large sections only by hyperplanes nearly containing the disc, so its intersection body is a ball with a thin needle along $e_n$ attached. One therefore expects orbits that alternate between needle-like and disc-like shapes, far from all ellipsoids, as long as the shapes remain thin. We have not been able to turn this into a proof. The family of unions of a ball with a cylinder or with a disc is not invariant under $I$ (the image of a cylinder is a disc whose radius varies with the height), and a model in which every iterate is replaced by an exact cylinder or disc is not accurate even at leading order, so we do not draw quantitative conclusions from it. Numerically the alternation does occur (Section~\ref{s:numerics}).
+\end{remark}
 
 \section{Numerical evidence}\label{s:numerics}
 
+The computations in this section are evidence only; nothing in Sections~\ref{s:prelim}--\ref{s:limits} depends on them. The two scripts used are distributed with the source of this paper (directory \texttt{code}); they are single-threaded and take about one and a half minutes in total.
+
+\subsection{The inequality of Lemma~\ref{l:mono}}
+For fourteen star bodies in $\R^3$ we computed $\beta(K)$, $\beta(IK)$ and the ratio $Q(K)=\abs{IK}^3/(\abs K^2\abs{I^2K})$, which by Lemma~\ref{l:mono} is at most $1$, with equality if and only if $I^2K=cK$. Radial functions are sampled on a randomly rotated product grid ($36$ Gauss--Legendre nodes in the height, $72$ equally spaced longitudes), and $R_0$ is computed by the trapezoidal rule with $160$ nodes on each great circle. The bodies are: the ball; an ellipsoid; six bodies with $\rho_K=\exp(p)$ for random polynomials $p$ of degree $3$ containing odd monomials; unions of $3$, $4$, $5$ and $6$ balls whose centres are not the origin but which contain the origin; a body with a H\"older-$\frac12$ radial function; and a body with three sharp bumps. All but the first two are not ellipsoids, and all but the first two are not origin-symmetric. The ratio $Q$ equals $1$ to ten digits for the ball and the ellipsoid, and lies between $0.8088$ and $0.9910$ for the twelve other bodies (Table~\ref{tab:lemma1}). The relative error in Lutwak's identity $\abs{IK}=\Vt(K,I^2K)$ (Corollary~\ref{c:lutwak}) is below $2.3\cdot10^{-13}$ for the ball, the ellipsoid, the six smooth exponential bodies and the bumpy body, and below $2.1\cdot10^{-4}$ for the non-smooth bodies, where the quadrature converges slowly. The same script checks the linear rule (Lemma~\ref{l:linear}) and the invariance $\beta(AK)=\beta(K)$ for three bodies, with relative errors at most $1.5\cdot10^{-14}$ for a smooth body and at most $7.5\cdot10^{-4}$ for two non-smooth ones.
+
+\begin{table}[ht]
+\caption{The ratio $Q(K)=\abs{IK}^3/(\abs K^2\abs{I^2K})$ for test bodies in $\R^3$; $\beta(B_3)=3\pi^2/4\approx7.402203$.}\label{tab:lemma1}
+\begin{tabular}{lccc}
+\hline
+body & $\beta(K)$ & $\beta(IK)$ & $Q(K)$\\
+\hline
+ball & 7.402203 & 7.402203 & 1.0000000000\\
+ellipsoid & 7.402203 & 7.402203 & 1.0000000000\\
+exponential, no.~0 & 7.334784 & 7.402049 & 0.9909126492\\
+exponential, no.~1 & 7.024845 & 7.401945 & 0.9490539195\\
+exponential, no.~2 & 6.222639 & 7.399043 & 0.8410059975\\
+exponential, no.~3 & 7.094488 & 7.391505 & 0.9598164704\\
+exponential, no.~4 & 6.215739 & 7.391735 & 0.8409039715\\
+exponential, no.~5 & 6.452237 & 7.396077 & 0.8723864539\\
+union of 3 balls & 7.055408 & 7.389398 & 0.9548015096\\
+union of 4 balls & 5.963612 & 7.373129 & 0.8088304665\\
+union of 5 balls & 6.373118 & 7.395229 & 0.8617877737\\
+union of 6 balls & 7.044934 & 7.398723 & 0.9521824527\\
+H\"older body & 7.032778 & 7.394115 & 0.9511318501\\
+bumpy body & 6.056734 & 7.335185 & 0.8257098754\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Orbits that stay far from the ball}
+We followed the orbits of $K=B_3\cup Z(r,\ell)$ in $\R^3$, which are invariant under rotations about the $x_3$-axis and under $x\mapsto-x$. For such bodies $I$ reduces to a one-dimensional integral transform of the profile of the radial function, which we evaluate on a grid of $6000$ colatitudes; each iterate is rescaled, which changes neither $\beta$ nor $\dBM$. The Banach--Mazur distance to $B_3$ is computed exactly, up to discretization, as follows. A centred ellipsoid $E_P=\{x:\ x^tPx\le1\}$ satisfies $E_P\subseteq K\subseteq sE_P$ if and only if $\rho_K(\theta)^{-2}\le\theta^tP\theta\le s^2\rho_K(\theta)^{-2}$ for all $\theta\in S^2$. These conditions are linear in $P$, so the set of admissible $P$ is convex and invariant under the rotations about the $x_3$-axis, which preserve $K$; averaging over these rotations shows that it suffices to consider $P=\mathrm{diag}(a,a,c)$. The smallest admissible $s$ for such $P$ depends only on $c/a$, so the distance is a one-parameter minimization, which we carry out by a scan followed by golden-section search. As a check, the script returns $1.000000$ for a spheroid with axis ratio $3$ and $1.414214$ for the cylinder $B_2\times[-1,1]$, whose distance to $B_3$ is $\sqrt2$.
+
+Table~\ref{tab:orbits} shows two orbits with $r=0.03$, with $\ell\approx685.2$ and $\ell\approx703.7$. For the first nine iterates $j=0,\dots,8$ the distance stays above $7$ in the first orbit and above $12$ in the second, while $\beta(I^jK)$ increases slowly from about $3.98$; afterwards the orbits approach the ball quickly. For $j\le6$ the ratio $\max\rho_{I^jK}/\min\rho_{I^jK}$ alternates between values above $400$ (even $j$) and values between $22$ and $29$ (odd $j$), that is, between needle-like and disc-like shapes, as in Remark~\ref{r:heuristic}. For $r=0.1$, with $\ell=40$ and $\ell\approx61.7$, the distances start at $9.71$ and $9.87$ and are below $1.4$ from $j=7$ and from $j=12$ on, respectively. In all four runs the distance at $j=13$ is below $1.2$, and $\beta(I^jK)$ increases at every step, as Lemma~\ref{l:mono} requires.
+
+\begin{table}[ht]
+\caption{Orbits of $K=B_3\cup Z(0.03,\ell)$: the values of $\beta(I^jK)$ and $\dBM(I^jK,B_3)$.}\label{tab:orbits}
+\begin{tabular}{ccccc}
+\hline
+& \multicolumn{2}{c}{$\ell\approx685.2$} & \multicolumn{2}{c}{$\ell\approx703.7$}\\
+$j$ & $\beta(I^jK)$ & $\dBM(I^jK,B_3)$ & $\beta(I^jK)$ & $\dBM(I^jK,B_3)$\\
+\hline
+0 & 3.9815 & 33.29 & 3.9769 & 33.30\\
+1 & 4.0343 & 24.91 & 4.0259 & 25.51\\
+2 & 4.0942 & 24.82 & 4.0753 & 24.48\\
+3 & 4.1633 & 19.85 & 4.1070 & 21.02\\
+4 & 4.3373 & 22.72 & 4.1642 & 21.27\\
+5 & 4.7601 & 14.58 & 4.2435 & 17.31\\
+6 & 5.6861 & 24.03 & 4.4395 & 19.61\\
+7 & 6.7980 & 7.05 & 4.8922 & 12.48\\
+8 & 7.3085 & 22.13 & 5.8044 & 20.07\\
+9 & 7.3830 & 1.57 & 6.8202 & 5.92\\
+10 & 7.3944 & 2.23 & 7.2868 & 16.29\\
+11 & 7.3983 & 1.07 & 7.3706 & 1.53\\
+12 & 7.4002 & 1.08 & 7.3885 & 2.05\\
+13 & 7.4011 & 1.03 & 7.3952 & 1.09\\
+\hline
+\end{tabular}
+\end{table}
+
 \section{Open problems}\label{s:open}
+
+\begin{problem}[no escape]\label{pr:noescape}
+Let $n\ge3$. Is $\liminf_{j\to\infty}\dBM(I^jK,B_n)<\infty$ for every star body $K\subset\R^n$? By Theorem~D this is equivalent to the global convergence $\dBM(I^jK,B_n)\to1$ for every star body $K$.
+\end{problem}
+
+Theorem~B gives a positive answer for bodies with an origin-symmetric convex iterate, and Remark~\ref{r:basin} shows that the set of classes whose orbits converge is open. Propositions~\ref{p:spike} and~\ref{p:nostab} show that bounds on $\beta$ alone, even near its maximal value, do not bound the Banach--Mazur distance to the ball.
+
+\begin{problem}[rates]\label{pr:rates}
+Let $n\ge3$ and $\eta>0$. Is there an explicit integer $J(n,\eta)$ such that $\dBM(I^jK,B_n)\le1+\eta$ for all $j\ge J(n,\eta)$ and all origin-symmetric convex bodies $K\subset\R^n$? More modestly, can one bound the number of steps after which the orbit of a given convex body enters the neighbourhood of Theorem~\ref{t:fnrz}?
+\end{problem}
+
+\begin{problem}[convex bodies without symmetry]\label{pr:nonsym}
+Let $n\ge3$. Does $\dBM(I^jK,B_n)\to1$ hold for every convex body $K\subset\R^n$ with the origin in its interior? The proof of Theorem~B uses Busemann's theorem, which is a statement about origin-symmetric convex bodies.
+\end{problem}
+
+\begin{problem}[lingering]\label{pr:linger}
+Let $n\ge3$. Are there, for every $D$ and $J$, star bodies $K\subset\R^n$ with $\dBM(I^jK,B_n)\ge D$ for $0\le j\le J$? Remark~\ref{r:heuristic} and the experiments of Section~\ref{s:numerics} suggest that unions of a ball and a thin cylinder are candidates.
+\end{problem}
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
@@ -597,6 +740,9 @@ E.~Lutwak and G.~Zhang, \emph{Blaschke--Santal\'o inequalities}, J. Differential
 \bibitem[MSY25]{MSY25}
 E.~Milman, S.~Shabelman, and A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558.
 
+\bibitem[SZ17]{SZ17}
+C.~Saroglou and A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), no.~2, 613--630.
+
 \bibitem[Sch87]{Sch87}
 R.~Schneider, \emph{Geometric inequalities for Poisson processes of convex bodies and cylinders}, Results Math. \textbf{11} (1987), 165--185.
 
@@ -608,9 +754,6 @@ S.~Spektor, \emph{Quantitative stability of the intersection body operator near 
 
 \bibitem[SW71]{SW71}
 E.~M. Stein and G.~Weiss, \emph{Introduction to Fourier Analysis on Euclidean Spaces}, Princeton University Press, Princeton, NJ, 1971.
-
-\bibitem[SZ17]{SZ17}
-C.~Saroglou and A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), no.~2, 613--630.
 
 \bibitem[WWL15]{WWL15}
 B.~Wei, W.~Wang, and F.~Lu, \emph{Inequalities for radial Blaschke--Minkowski homomorphisms}, Ann. Polon. Math. \textbf{113} (2015), no.~3, 243--253.
