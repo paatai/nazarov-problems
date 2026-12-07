@@ -120,7 +120,7 @@ lattice-centred clusters with a bounded slow Lipschitz ratio. P9 and P10 settle 
 - **P10 [proved; condensed]**: the same for bounded-size clusters at arbitrary real positions with comparable gaps (min gap $\gamma$, spread
   $\le\kappa'(k-1)\gamma$), for every $\gamma$. It replaces orthogonality and Hilbert's inequality by the Montgomery–Vaughan mean value theorem and their
   generalized Hilbert inequality.
-- **P4/P5 [conditional on Zhang's preprint]**: $E$ an interval: $B=8\sqrt{2x/(1-x)}$ ($4L(x)$ at an end); $E$ a union of $\le m$ intervals: $B_m=8\sqrt3(4x)^{1/(2m)}$.
+- **P4/P5 [conditional on an unrefereed 2026 preprint, arXiv:2607.10501v2]**: $E$ an interval: $B=8\sqrt{2x/(1-x)}$ ($4L(x)$ at an end); $E$ a union of $\le m$ intervals: $B_m=8\sqrt3(4x)^{1/(2m)}$.
 - **E [proved, given Erdélyi's Nikolskii inequality]**: Q6 $\Leftrightarrow$ the $L^2$ concentration bound on an interval (Nazarov's remark (i)).
 - **L0 [proved, elementary]**: geometric-mean version with $B=6.76\,x/(1-x)$; does not imply Q6.
 - Q6-5 → **[numerical]**: SOCP + superlevel-set alternation, $n\le8$, $x\in\{0.01,0.04\}$, five frequency families: all optima found are single

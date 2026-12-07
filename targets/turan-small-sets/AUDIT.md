@@ -9,7 +9,21 @@ Conditional: P3 (periodic case, on Nazarov's theorem on the circle, OTAA 2000), 
 unrefereed 2026 preprint). Numerics (n ≤ 8): worst ratios found at most 1.151 times the polynomial value.
 
 ## Hostile audit (+ literature)
-- Launched 2026-12-06 17:41 PT (bc-59013287…, `audit_hostile.md`): all [proved] claims, the conditional deductions, novelty. Pending.
+- Launched 2026-12-06 17:41 PT; finished 18:31 PT (`audit_hostile.md`; numerics in `code_audit/`). **No claim INVALID or INCOMPLETE.**
+  VALID: T1, T2, PV, P6, P7 (+ remark (b)), S, W, RF, P8 and instances (a)–(c) (the multiplier bound in (c) is standard and correctly stated), E
+  ((N) checked against the source), L0; P3 (conditional on Nazarov, OTAA 113 (2000)); P4, P5 (conditional on the unrefereed 2026 preprint
+  arXiv:2607.10501v2, Thm 1.1). VALID WITH FIXES: C1 (F1: the consequences need min{1/8, (c/7.2)³}), CC (F2: discard the finite set {A = B = 0}),
+  M (F3: use each group's lowest ACTIVE frequency), P8′ (F7: add σ ≤ 16πL₀; L₀ = 2.1), P9 (F4: c₄ = 5C₂ max{M₀, M₀²}, M₀ := K₀ + Λ₀ + 2N₀²e^{K₀};
+  F5: only for fixed s₀, Λ₀, κ — constants e^{O(s₀+Λ₀)}, so not Q6 for classes whose cluster size grows as |E| → 0), P10 (F4(b), F6: define
+  T = 15π/γ, γ₀ > Λ₀, x₁₀, B₁₀; condensed but checkable, reconstructed in the audit §2.16). Optional F8 (E(b) without the factor x), F9
+  (citations: Nikolskii inequality (N) = Erdélyi, Sb. Math. 208 (2017) 433–464, Thm 2.1.3 = arXiv:1602.02315v1 Thm 2.3, constant π/2 from
+  Denisov, Proc. AMS 144 (2016); the Borwein–Erdélyi 2006 inequality is interior-only; drop 'modulo a standard multiplier bound'; cite the 2026
+  preprint as unrefereed — naming its author is allowed, the writing rule excludes only company names), F11 (rename the constant of Lemma W to C_W).
+- Novelty: T1/C1, T2 (upper bound; the lower bound is classical; the interval analogue is the project's Theorem A′), PV, CC, P6, P7, S, RF,
+  Theorem M, P8, P9, P10, P5: NEW AS FAR AS WE CAN TELL. E: known ingredients (Erdélyi 2017 + Chebyshev), equivalence not found stated (its L²
+  form on an interval is Nazarov's 1995 remark (i)). W standard; L0 folklore-level; P3 routine corollary of Nazarov 2000; P4 a rephrasing of the
+  preprint's Thm 1.1. Closest known: Nazarov 1993 (B → log A), Borwein–Erdélyi, Math. Ann. 316 (2000) (real exponents, interior point).
+  **Q6 still open as far as we can tell.**
 
 ## Blind reconstructions (level 1)
 - Blind A, launched 17:41 PT (bc-0548e987…, `blind_A.md`): A1 = C1 (absolute constant; 7.2 claimed), A2 = T2 (lower bound and the limit L(x)),
@@ -22,3 +36,11 @@ unrefereed 2026 preprint). Numerics (n ≤ 8): worst ratios found at most 1.151 
   the Borwein–Erdélyi 2006 inequality for shift-invariant spaces is interior-only and does not suffice (with only Kós 2008 one gets log(2n)).
   Citation fix for Proposition E: cite Erdélyi 2017, Theorem 2.3 (and Denisov 2016).
 - Blind B, launched 17:41 PT (bc-33e6a9d8…, `blind_B.md`): B1 = Theorem M, B2 = P9, B3 = P10 (optional). Pending.
+
+## Verdict, part 1 (2026-12-06 18:33 PT; cluster results await blind B)
+- **VERIFIED (hostile + blind A), partial — Q6 stays open:** C1 — for P ∈ E_n with spread Λ and |E| = x, if u = max{√x, (Λx/(n−1))^{1/3}} ≤ 1/2
+  then sup_I|P| ≤ e^{7.2u(n−1)} sup_{I∖E}|P| (blind constant 5.94); hence Q6 holds on {Λ ≤ K(n−1)} with B_K(x) = 7.2 max{√x, (Kx)^{1/3}},
+  ε_n = 0, and any counterexample needs Λ(P)|E| ≥ min{1/8, (c/7.2)³}(n−1) (fix F1); T2 — lim_{κ→0} limsup_n (1/(n−1)) log M_n(x; κ) =
+  log((1+√x)/(1−√x)), sharp (T1 is the hostile-audited local window bound behind both); E — the sup form of Q6 is equivalent to the L²
+  concentration form (via Erdélyi's 2017 whole-interval Nikolskii inequality with Denisov's constant).
+- Theorem M, P9, P10 (and PV, CC, P6, P7, S, RF, P8): hostile VALID / VALID WITH FIXES; M, P9, P10 await blind B (bc-33e6a9d8…).

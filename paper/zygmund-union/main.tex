@@ -1,0 +1,608 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On Nazarov's question about unions of two Zygmund spectra},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\hc}{\widehat{\chi}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sess}{\sigma_{\mathrm{ess}}}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\re}{Re}
+\raggedbottom
+
+\begin{document}
+
+\title[Unions of two Zygmund spectra]{On Nazarov's question about unions of two Zygmund spectra}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A55; Secondary 42A16, 47B35}
+\keywords{Lacunary Fourier series, Zygmund's theorem, uncertainty principle, Tur\'an's lemma, local estimates, Sidon sets}
+
+\begin{abstract}
+For $\Lambda\subset\Z$ let $R(\Lambda)$ be the largest number of representations of a nonzero integer as a difference of two elements of $\Lambda$. Zygmund proved that if $R(\Lambda)<\infty$, then $\|f\|_{L^2(\T)}^2\le C(E,\Lambda)\int_E|f|^2$ for every $f\in L^2(\T)$ with spectrum in $\Lambda$ and every set $E$ of positive measure, and Nazarov showed that $C(E,\Lambda)$ can be chosen to depend only on the measure of $E$ and on $R(\Lambda)$. Nazarov remarked that it remains unclear whether a constant depending only on the measure of $E$ is possible when $\Lambda$ is a union of two spectra, each satisfying Zygmund's condition. This question remains open, and we do not settle it. We show that its weak form (a bound for each fixed pair of spectra) is equivalent to its strong form (a bound depending only on the measure of $E$ and on the two values of $R$). We prove the strong form when $\Lambda$ lies in $J$ translates of one spectrum with $R\le R_0$, with a bound depending only on $R_0$, $J$ and the measure of $E$, uniformly in the translations; for anchored unions, which include any two lacunary sequences with ratio at least $q_0>1$, with a bound depending only on $q_0$ and the measure of $E$; and, for arbitrary unions, when $E$ is a union of at most $k$ arcs or the preimage of such a set under $x\mapsto Dx$, with a bound depending only on $R$, $k$ and the measure of $E$. For a fixed set $E$, the essential spectrum of the compression of $\chi_E$ to functions with spectrum in the union lies in $[\mu(E)-s(E),\mu(E)+s(E)]$, where $s(E)$ is the largest modulus of a nonzero Fourier coefficient of $\chi_E$. Finally, the question is equivalent to a uniform bound on the number of large singular values of the cross compression of $\chi_E$, and to the boundedness, as $k\to\infty$, of the optimal constants for unions of $k$ arcs. We state the simplest case that we cannot decide.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $\T=\R/\Z$ carry Lebesgue measure $\mu$, let $e_r(x)=e^{2\pi irx}$ for $r\in\Z$, and for $f\in L^2(\T)$ let $\hat f(r)=\int_\T f\,\overline{e_r}\,d\mu$ and $\spec f=\{r\in\Z:\hat f(r)\ne0\}$. For $\Lambda\subset\Z$ put $L^2_\Lambda=\{f\in L^2(\T):\spec f\subset\Lambda\}$,
+\begin{equation}\label{eq:R}
+N_\Lambda(r)=\#\{(\lambda,\lambda')\in\Lambda\times\Lambda:\lambda-\lambda'=r\}\quad(r\in\Z),\qquad R(\Lambda)=\sup_{r\ne0}N_\Lambda(r),
+\end{equation}
+and, for a measurable set $E\subset\T$ with $\mu(E)>0$, let $C(E,\Lambda)\in[1,\infty]$ be the best constant in
+\begin{equation}\label{eq:C}
+\|f\|_{L^2(\T)}^2\le C(E,\Lambda)\int_E|f|^2\,d\mu\qquad(f\in L^2_\Lambda).
+\end{equation}
+Zygmund \cite{Zy} proved that $C(E,\Lambda)<\infty$ for every such $E$ whenever $R(\Lambda)<\infty$. Nazarov \cite[Theorem~3.6]{Na1} proved that the constant can be chosen to depend only on $\mu(E)$ and $R(\Lambda)$: for every $\eps>0$,
+\begin{equation}\label{eq:Naz}
+C(E,\Lambda)\le\exp\bigl\{B(\eps,R(\Lambda))\,\mu(E)^{-2-\eps}\bigr\},
+\end{equation}
+where $B(\eps,R)$ depends only on $\eps$ and $R$. Immediately after this theorem and its Corollary~3.7, in \S3.4 of \cite{Na1} (lines 3778--3784 of the source file), he writes:
+\begin{quote}
+``\emph{Unfortunately, condition \textup{(3.1)} plays the same crucial role in our proof as it did in original Zygmund's proof. It remains unclear, for example, whether the estimate of the constant $C(E,\Lambda)$ depending only on the measure of $E$ is possible if $\Lambda$ is a union of two spectra, each of them satisfying \textup{(3.1)}.}''
+\end{quote}
+Here (3.1) is the condition $R(\Lambda)<\infty$, and $C(E,\Lambda)$ is the constant in inequality (3.2) of \cite{Na1}, which is \eqref{eq:C}; Nazarov works on the unit circle with normalized arc length, which we identify with $\T$ via $z=e^{2\pi ix}$. The question remains open, and we do not settle it. This paper collects what we can prove about it.
+
+\subsection{Two forms of the question}
+For $R\in\N=\{1,2,\dots\}$ let $\cZ_R=\{\Lambda\subset\Z:R(\Lambda)\le R\}$ and $\cU_R=\{\Lambda_1\cup\Lambda_2:\Lambda_1,\Lambda_2\in\cZ_R\}$, and for $0<m\le1$ put
+\[
+\Phi_R(m)=\sup\{C(E,\Lambda):\Lambda\in\cU_R,\ \mu(E)\ge m\}\in[1/m,\infty]
+\]
+(the lower bound comes from $f=e_\lambda$). The question can be read in two ways.
+\begin{itemize}
+\item[(W)] For all $\Lambda_1,\Lambda_2\subset\Z$ with $R(\Lambda_1),R(\Lambda_2)<\infty$ and all $m\in(0,1]$, $\sup\{C(E,\Lambda_1\cup\Lambda_2):\mu(E)\ge m\}<\infty$.
+\item[(S)] For all $R\in\N$ and $m\in(0,1]$, $\Phi_R(m)<\infty$.
+\end{itemize}
+The strong form (S) is the analogue of \eqref{eq:Naz}, and (S) implies (W). For a fixed set $E$ there is no difficulty: $C(E,\Lambda_1\cup\Lambda_2)<\infty$ by Mikheev's theorem, as Nazarov observes for $S_p$-systems (Remark~\ref{rem:qual}). The question is about the dependence of the constant on $E$.
+
+\subsection{Results}
+None of the following results settles the question. The first one shows that its two forms are equivalent.
+
+\begin{theorem}\label{thm:ws}
+Let $R\in\N$ and $m_0\in(0,1)$ with $\Phi_R(m_0)=\infty$. Then there are $\Lambda_1,\Lambda_2\in\cZ_R$ with $\sup\{C(E,\Lambda_1\cup\Lambda_2):\mu(E)=m_0\}=\infty$. Consequently, \textup{(W)} holds for all pairs in $\cZ_R$ if and only if $\Phi_R<\infty$ on $(0,1]$; in particular, \textup{(W)} and \textup{(S)} are equivalent.
+\end{theorem}
+
+The proof glues finite near-extremal configurations along a sparse sequence of dilations. The remaining results give the strong form in special situations. For $\Lambda=\Lambda_1\cup\Lambda_2$ with $\Lambda_i\in\cZ_R$, the function $N_\Lambda$ may be unbounded (for instance, if $\Lambda_1$ is infinite and $\Lambda_2=\Lambda_1+1$), so \eqref{eq:Naz} does not apply.
+
+\begin{theorem}\label{thm:translates}
+For $R,J\in\N$ there is a function $F_{R,J}:(0,1]\to[1,\infty)$ with the following property. If $\Gamma\in\cZ_R$, $s_1,\dots,s_J\in\Z$ and $\Lambda\subset\bigcup_{j=1}^J(\Gamma+s_j)$, then $C(E,\Lambda)\le F_{R,J}(\mu(E))$ for every measurable $E\subset\T$ with $\mu(E)>0$. In particular, if $\Lambda_1\in\cZ_R$, $r\in\Z$ and $\Lambda_2\subset\Lambda_1+r$, then $C(E,\Lambda_1\cup\Lambda_2)\le F_{R,2}(\mu(E))$, uniformly in $r$.
+\end{theorem}
+
+For the next result, let $\Lambda_1,\Lambda_2\subset\Z$ be disjoint. We call a map $\varphi:\Lambda_2\to\Lambda_1$ an \emph{anchoring}, and we define its \emph{unanchored cross multiplicity}
+\begin{equation}\label{eq:Kphi}
+K_\varphi=\sup_{r\in\Z}\#\{(\lambda,\lambda')\in\Lambda_1\times\Lambda_2:\ \lambda-\lambda'=r,\ \varphi(\lambda')\ne\lambda\}.
+\end{equation}
+For example, if $\Lambda_2\subset\Lambda_1+r$, then $\varphi(\lambda')=\lambda'-r$ has $K_\varphi\le R(\Lambda_1)$.
+
+\begin{theorem}\label{thm:anchored}
+For $R\in\N$ and $K\in\Z_{\ge0}$ there is a function $G_{R,K}:(0,1]\to[1,\infty)$ such that $C(E,\Lambda_1\cup\Lambda_2)\le G_{R,K}(\mu(E))$ whenever $\Lambda_1,\Lambda_2\in\cZ_R$ are disjoint and admit an anchoring with $K_\varphi\le K$.
+\end{theorem}
+
+\begin{corollary}\label{cor:lacunary}
+For $q_0>1$ there is a function $H_{q_0}:(0,1]\to[1,\infty)$ such that $C(E,\Lambda_1\cup\Lambda_2)\le H_{q_0}(\mu(E))$ whenever $\Lambda_1,\Lambda_2\subset\N$ are $q_0$-lacunary, that is, $\lambda'\ge q_0\lambda$ for any two consecutive elements $\lambda<\lambda'$ of the same $\Lambda_i$.
+\end{corollary}
+
+In Section~\ref{sec:clusters} we also show that Theorem~\ref{thm:anchored} applies when only boundedly many differences of an element of $\Lambda_2$ and an element of $\Lambda_1$ have many representations (Corollary~\ref{cor:heavy}), and we give an anchored union that is not contained in finitely many translates of any set $\Gamma$ with $R(\Gamma)<\infty$ (Example~\ref{ex:anchored}).
+
+For general unions we obtain the strong form for sets $E$ of bounded complexity. Let $\cA_k$ be the family of subsets of $\T$ that are unions of at most $k$ closed arcs.
+
+\begin{theorem}\label{thm:arcs}
+For $R,k\in\N$ there is a function $F^{\rm arc}_{R,k}:(0,1]\to[1,\infty)$ such that $C(E,\Lambda_1\cup\Lambda_2)\le F^{\rm arc}_{R,k}(\mu(E))$ for all $\Lambda_1,\Lambda_2\in\cZ_R$, all $D\in\N$ and all sets $E=\{x\in\T:Dx\in F\}$ with $F\in\cA_k$.
+\end{theorem}
+
+For a fixed set $E$ the problem is well behaved modulo finite rank. For $\Lambda\subset\Z$ let $P_\Lambda$ be the orthogonal projection of $L^2(\T)$ onto $L^2_\Lambda$ and $T_E=P_\Lambda\chi_E|_{L^2_\Lambda}$, so that $\ip{T_Ef}{f}=\int_E|f|^2\,d\mu$ and $C(E,\Lambda)=1/\min\sigma(T_E)$. For disjoint $\Lambda_1,\Lambda_2$ the \emph{cross compression} is $X_E=P_{\Lambda_2}\chi_E|_{L^2_{\Lambda_1}}:L^2_{\Lambda_1}\to L^2_{\Lambda_2}$. Let $\hc_E(r)=\int_Ee_{-r}\,d\mu$ and $s(E)=\sup_{r\ne0}|\hc_E(r)|$.
+
+\begin{theorem}\label{thm:ess}
+Let $R\in\N$, $\Lambda_1,\Lambda_2\in\cZ_R$, $\Lambda=\Lambda_1\cup\Lambda_2$, and let $E\subset\T$ be measurable with $\mu(E)>0$. Then the essential spectrum of $T_E$ on $L^2_\Lambda$ is contained in $[\mu(E)-s(E),\mu(E)+s(E)]$, and $\mu(E)-s(E)\ge\mu(E)-\sin(\pi\mu(E))/\pi>0$. If $\Lambda_1\cap\Lambda_2=\emptyset$, then the essential norm of $X_E$ is at most $s(E)$.
+\end{theorem}
+
+In general the interval cannot be shortened (Remark~\ref{rem:sharp}). Finally, we reformulate (S). For a bounded self-adjoint operator $T$ and a Borel set $I\subset\R$, $\one_I(T)$ denotes the spectral projection of $T$ for $I$, and $\rank$ is the dimension of its range (possibly infinite); $|X|=(X^*X)^{1/2}$.
+
+\begin{theorem}\label{thm:reform}
+For $R\in\N$ the following are equivalent.
+\begin{enumerate}
+\item[(a)] $\Phi_R(m)<\infty$ for all $m\in(0,1]$.
+\item[(b)] There are functions $N_R:(0,1)\to\Z_{\ge0}$ and $K_R:(0,1)\to[1,\infty)$ such that $\rank\one_{[0,1/K_R(m))}(T_E)\le N_R(m)$ for every $\Lambda\in\cU_R$ and every $E$ with $\mu(E)=m\in(0,1)$; equivalently, there is a subspace $V\subset L^2_\Lambda$ with $\dim V\le N_R(m)$ and $\|f\|^2\le K_R(m)\int_E|f|^2\,d\mu$ for all $f\in L^2_\Lambda\ominus V$.
+\item[(c)] There are functions $N'_R:(0,1)\to\Z_{\ge0}$ and $\delta_R:(0,1)\to(0,1)$ with $\delta_R(m)<m$ such that $\rank\one_{(m-\delta_R(m),\infty)}(|X_E|)\le N'_R(m)$ for all disjoint $\Lambda_1,\Lambda_2\in\cZ_R$ and every $E$ with $\mu(E)=m\in(0,1)$.
+\item[(d)] There is a function $\delta_R:(0,1]\to(0,1]$ such that $\mu\{x\in\T:|f(x)|<\delta_R(m)\|f\|\}<m$ for all $m\in(0,1]$, all $\Lambda\in\cU_R$ and all $f\in L^2_\Lambda$.
+\item[(e)] For every $m\in(0,1)$, $\sup_{k\in\N}\cC_{R,k}(m)<\infty$, where $\cC_{R,k}(m)=\sup\{C(E,\Lambda):\Lambda\in\cU_R,\ E\in\cA_k,\ \mu(E)\ge m\}$.
+\end{enumerate}
+Moreover, $\Phi_R(m)$ does not change if $\Lambda$ is restricted to finite sets, and for every finite $\Lambda\subset\Z$ contained in an interval $[a,a+N]$ with $N\in\N$, the supremum of $C(E,\Lambda)$ over all $E$ with $\mu(E)\ge m$ is attained at a set $E\in\cA_N$ with $\mu(E)=m$.
+\end{theorem}
+
+By Theorem~\ref{thm:arcs}, every $\cC_{R,k}(m)$ is finite, but our bound grows with $k$. So (S) is exactly the question whether the optimal constants for unions of $k$ arcs stay bounded as $k\to\infty$. Similarly, Theorem~\ref{thm:ess} shows that for each fixed $E$ the subspace $V$ in (b) exists with a dimension bounded in terms of the rate of convergence of the Fej\'er means of $\chi_E$ (Remark~\ref{rem:fixedE}); (b) asks for a bound in terms of $\mu(E)$ alone.
+
+\subsection{Relation to earlier work}\label{sec:prior}
+Nazarov's proof of \eqref{eq:Naz} has two parts. A Hilbert--Schmidt estimate, which is the only place where (3.1) is used \cite[lines 3911--3946]{Na1}, shows that $\int_E|f|^2\ge\frac12\mu(E)\|f\|^2$ for $f$ outside a subspace of dimension at most $4R(\Lambda)/\mu(E)$. A local estimate for functions whose translates are nearly linearly dependent \cite[Corollary~3.5$'$]{Na1} is then used to enlarge $E$ step by step. Proposition~\ref{prop:N} below records the second part with the first part replaced by an abstract hypothesis. It is due to Nazarov: it is the proof of \cite[Theorem~3.6]{Na1}, and the expansion step is stated in this form, with the Hilbert--Schmidt count as hypothesis, as the ``Main lemma'' of the preprint \cite{Na2}. Our quantitative results consist in verifying this hypothesis, or a variant of it, for unions.
+
+The mechanism of Theorem~\ref{thm:translates}, namely splitting the spectrum into fibres, estimating each fibre by a Tur\'an-type lemma, and estimating the interaction between fibres by a Hilbert--Schmidt norm, is that of \cite[\S3.5]{Na1}, where it is used on the real line for spectra $\Sigma=\bigcup_j\Sigma_j$ with a bounded cross-multiplicity function. On the circle, Kovrijkine \cite[\S1.4.3, Lemma~5]{Ko} used it for spectra contained in $\bigcup_{m=0}^M(\Lambda'+m)$ with $R(\Lambda')<\infty$, with a constant depending on $M$. In particular, the case $\Lambda_2\subset\Lambda_1+r$ of Theorem~\ref{thm:translates} is known for each fixed $r$, with a constant depending on $r$. What is new in Theorem~\ref{thm:translates}, as far as we can tell, is the uniformity in the translations, which comes from Nazarov's Tur\'an lemma \cite[Theorem~1.4]{Na1}, whose constant does not depend on the frequencies.
+
+For finite unions of lacunary sequences, qualitative results (with constants depending on $E$) are classical; see Zygmund \cite{Zy}, Mikheev's theorem \cite{Mi} as quoted in \cite[\S3.4]{Na1}, the book \cite{HJ}, and the survey \cite{BD}. Quantitative estimates depending only on $\mu(E)$ are known for a single spectrum with $R(\Lambda)<\infty$: \eqref{eq:Naz}, the sharper bounds of \cite{Na2} under additional lacunarity, and the use of these methods in \cite{Sa}. As far as we can tell, Theorems~\ref{thm:ws}, \ref{thm:anchored}, \ref{thm:arcs}, \ref{thm:ess} and \ref{thm:reform} and Corollary~\ref{cor:lacunary} are new. The proof of Theorem~\ref{thm:ess} is a quantitative variant of Zygmund's argument for finite unions of lacunary sequences (smoothing of $\chi_E$ and removal of finitely many frequencies), as presented in \cite{BD}.
+
+\subsection{What remains open}
+Nazarov's question remains open in both forms. The simplest case that we cannot decide is described in Section~\ref{sec:test}: $\Lambda_1=A$ is a finite Sidon set and $\Lambda_2=\{a+i(a):a\in A\}$ is a displaced copy with $R(\Lambda_2)\le2$, where the displacement function $i$ takes unboundedly many values. Numerical experiments in this family (Section~\ref{sec:test}) show no decay of the optimal constants, but they are evidence only.
+
+\subsection*{Organization}
+Section~\ref{sec:prelim} collects elementary facts. Section~\ref{sec:nazarov} states the results of \cite{Na1} that we use and Nazarov's expansion scheme. Theorem~\ref{thm:ws} is proved in Section~\ref{sec:ws}, Theorems~\ref{thm:translates} and \ref{thm:anchored} and Corollary~\ref{cor:lacunary} in Section~\ref{sec:clusters}, Theorem~\ref{thm:ess} in Section~\ref{sec:ess}, Theorem~\ref{thm:arcs} in Section~\ref{sec:arcs}, and Theorem~\ref{thm:reform} in Section~\ref{sec:reform}. Section~\ref{sec:test} discusses the test case, and Section~\ref{sec:open} contains concluding remarks.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $\|\cdot\|$ and $\ip\cdot\cdot$ are the norm and the inner product of $L^2(\T)$, all sets are measurable, and $|I|$ is the length of an arc $I$. We have $\ip{T_Ee_\lambda}{e_{\lambda'}}=\hc_E(\lambda'-\lambda)$, $\hc_E(-r)=\overline{\hc_E(r)}$, $\hc_E(0)=\mu(E)$ and $\sum_{r\in\Z}|\hc_E(r)|^2=\mu(E)$. Since $0\le T_E\le I$, we have $C(E,\Lambda)=1/\min\sigma(T_E)$, with $1/0=\infty$. The essential spectrum $\sess(T)$ of a bounded self-adjoint operator $T$ is its spectrum with the isolated eigenvalues of finite multiplicity removed; by Weyl's theorem it does not change under compact perturbations. Note that $R(\Lambda)=0$ if and only if $\#\Lambda\le1$, and $\cZ_0\subset\cZ_1$; we always take $R\ge1$.
+
+\begin{lemma}\label{lem:elem}
+Let $\Lambda\subset\Z$ and $\mu(E)>0$.
+\begin{enumerate}
+\item[(a)] $C(E,\Lambda)$ is nonincreasing in $E$ and nondecreasing in $\Lambda$, and $R(\Lambda)$ is nondecreasing in $\Lambda$. For $m\in(0,1]$, $\sup\{C(E,\Lambda):\mu(E)\ge m\}=\sup\{C(E,\Lambda):\mu(E)=m\}$.
+\item[(b)] $C(E,\Lambda)=\sup\{C(E,\Lambda'):\Lambda'\subset\Lambda\text{ finite}\}$.
+\item[(c)] Let $D\in\N$, $c\in\Z$, $\Lambda'\subset\Z$, let $F\subset\T$ and $E=\{x\in\T:Dx\in F\}$. Then $\mu(E)=\mu(F)$, $C(E,D\Lambda'+c)=C(F,\Lambda')$ and $R(D\Lambda'+c)=R(\Lambda')$.
+\item[(d)] If $\Lambda_1,\Lambda_2\in\cZ_R$, then $\Lambda_1\cup\Lambda_2=\Lambda_1\cup(\Lambda_2\setminus\Lambda_1)$, and $\Lambda_2\setminus\Lambda_1\in\cZ_R$ is disjoint from $\Lambda_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The first two statements are clear. If $\mu(E)\ge m$, choose $E'\subset E$ with $\mu(E')=m$; then $C(E',\Lambda)\ge C(E,\Lambda)$.
+(b) The inequality $\ge$ follows from (a). Let $0\ne f\in L^2_\Lambda$ and $f_N=\sum_{\lambda\in\Lambda,|\lambda|\le N}\hat f(\lambda)e_\lambda$. Then $\|f_N\|\to\|f\|$ and $\int_E|f_N|^2\to\int_E|f|^2$, so the quotient $\|f\|^2/\int_E|f|^2$ (which is $\infty$ if the denominator vanishes) is the limit of the corresponding quotients for $f_N$, and these are at most $C(E,\spec f_N)$.
+(c) The map $x\mapsto Dx$ preserves $\mu$, which gives $\mu(E)=\mu(F)$. The functions in $L^2_{D\Lambda'+c}$ are exactly the functions $f(x)=e_c(x)g(Dx)$ with $g\in L^2_{\Lambda'}$, and for them $\|f\|=\|g\|$ and $\int_E|f|^2\,d\mu=\int_\T\chi_F(Dx)|g(Dx)|^2\,dx=\int_F|g|^2\,d\mu$. Finally, $N_{D\Lambda'+c}(Dr)=N_{\Lambda'}(r)$, and $N_{D\Lambda'+c}$ vanishes off $D\Z$.
+(d) is clear.
+\end{proof}
+
+By (d), when we deal with $\Lambda_1\cup\Lambda_2$ we may assume that $\Lambda_1\cap\Lambda_2=\emptyset$; then $\|g+h\|^2=\|g\|^2+\|h\|^2$ for $g\in L^2_{\Lambda_1}$ and $h\in L^2_{\Lambda_2}$.
+
+\begin{lemma}\label{lem:L4}
+\textup{(a)} If $\Gamma\in\cZ_R$ and $g\in L^2_\Gamma$, then $\|g\|_4^4\le(1+R)\|g\|^4$.
+
+\textup{(b)} If $\Lambda\subset\Gamma_1\cup\dots\cup\Gamma_J$ with $\Gamma_j\in\cZ_R$ and $f\in L^2_\Lambda$, then $\|f\|_4^2\le J(1+R)^{1/2}\|f\|^2$. Consequently, $|\int_\T u|f|^2\,d\mu|\le J(1+R)^{1/2}\|u\|\,\|f\|^2$ for $u\in L^2(\T)$, and $C(E,\Lambda)\le2$ if $\mu(\T\setminus E)\le1/(4J^2(1+R))$.
+
+In particular, $\|f\|_4\le\sqrt2(1+R)^{1/4}\|f\|$ for $\Lambda\in\cU_R$ and $f\in L^2_\Lambda$, and $C(E,\Lambda)\le2$ whenever $\Lambda\in\cU_R$ and $\mu(E)\ge\mu_R:=1-1/(16(1+R))$.
+\end{lemma}
+
+\begin{proof}
+(a) Let first $g=\sum_\gamma c_\gamma e_\gamma$ be a trigonometric polynomial. Then $|g|^2=\sum_rb_re_r$ with $b_0=\|g\|^2$ and $b_r=\sum_{\gamma-\gamma'=r}c_\gamma\overline{c_{\gamma'}}$. For $r\ne0$ the last sum has at most $R$ terms, so $|b_r|^2\le R\sum_{\gamma-\gamma'=r}|c_\gamma|^2|c_{\gamma'}|^2$ by the Cauchy--Schwarz inequality, and therefore $\|g\|_4^4=\sum_r|b_r|^2\le(1+R)\|g\|^4$. For general $g$ apply this to the partial sums of the Fourier series and use Fatou's lemma along an a.e.\ convergent subsequence.
+(b) Write $\Lambda$ as a disjoint union of sets $\Lambda_j\subset\Gamma_j$ and $f=\sum_jf_j$ with $f_j\in L^2_{\Lambda_j}$. By (a) and the Cauchy--Schwarz inequality, $\|f\|_4\le\sum_j\|f_j\|_4\le(1+R)^{1/4}\sum_j\|f_j\|\le(1+R)^{1/4}J^{1/2}\|f\|$. Hence $|\int u|f|^2|\le\|u\|\,\|f\|_4^2\le J(1+R)^{1/2}\|u\|\,\|f\|^2$, and with $u=\chi_{\T\setminus E}$ we get $\int_{\T\setminus E}|f|^2\le\frac12\|f\|^2$ if $\mu(\T\setminus E)\le1/(4J^2(1+R))$. The last statement is the case $J=2$.
+\end{proof}
+
+\begin{lemma}\label{lem:bathtub}
+Let $\mu(E)=m\in(0,1)$ and $\beta(m)=m-\sin(\pi m)/\pi$.
+\begin{enumerate}
+\item[(a)] $s(E)\le\min\{m,1-m\}$ and $s(E)\le\sin(\pi m)/\pi$.
+\item[(b)] $\beta$ is increasing on $[0,1]$, and $\beta(m)\ge\pi^2m^3/12$.
+\item[(c)] For $r\ne0$ and $a,b\in\C$, $\int_E|a+be_r|^2\,d\mu\ge(m-s(E))(|a|^2+|b|^2)\ge\beta(m)(|a|^2+|b|^2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Clearly $|\hc_E(r)|\le\mu(E)$, and $\hc_E(r)=-\hc_{\T\setminus E}(r)$ for $r\ne0$. Fix $r\ne0$ and choose $\theta$ with $|\hc_E(r)|=\int_Eu\,d\mu$, where $u(x)=\cos(2\pi rx-\theta)$. Since $x\mapsto rx$ preserves $\mu$, $u$ has the same distribution as $y\mapsto\cos(2\pi y)$ on $[-\frac12,\frac12)$. Hence there is $t$ such that $U=\{u\ge t\}$ has measure $m$, and $\int_Uu\,d\mu=\int_{-m/2}^{m/2}\cos(2\pi y)\,dy=\sin(\pi m)/\pi$. As $u\ge t$ on $U$ and $u<t$ off $U$,
+\[
+\int_Eu\,d\mu-\int_Uu\,d\mu=\int_{E\setminus U}u\,d\mu-\int_{U\setminus E}u\,d\mu\le t\bigl(\mu(E\setminus U)-\mu(U\setminus E)\bigr)=0.
+\]
+(b) We have $\beta'(m)=1-\cos(\pi m)\ge0$. With $x=\pi m\in(0,\pi)$, $x-\sin x\ge x^3/6-x^5/120\ge x^3/12$ because $x^2<10$; thus $\beta(m)=(x-\sin x)/\pi\ge\pi^2m^3/12$.
+(c) We have $\int_E|a+be_r|^2\,d\mu=m(|a|^2+|b|^2)+2\re\bigl(a\bar b\,\hc_E(r)\bigr)$ and $2|a\bar b\,\hc_E(r)|\le s(E)(|a|^2+|b|^2)$; then use (a).
+\end{proof}
+
+\begin{lemma}\label{lem:turan}
+Let $\nu_1,\dots,\nu_J\in\Z$ be distinct, $\mu(E)=m>0$ and $a\in\C^J$. Then
+\[
+\int_E\Bigl|\sum_{j=1}^Ja_je_{\nu_j}\Bigr|^2d\mu\ge c_J(m)\sum_{j=1}^J|a_j|^2,
+\]
+where $c_1(m)=m$, $c_2(m)=\beta(m)$ and $c_J(m)=\frac m2\bigl(\frac m{28}\bigr)^{2J-2}$ for $J\ge3$. For fixed $m$, $c_J(m)$ is nonincreasing in $J$; for fixed $J$, it is nondecreasing in $m$.
+\end{lemma}
+
+\begin{proof}
+For $J\le2$ this is Lemma~\ref{lem:bathtub}. For $J\ge3$ we use Nazarov's version of Tur\'an's lemma \cite[Theorem~1.4]{Na1} (lines 1114--1127): if $p(z)=\sum_{k=1}^nc_kz^{m_k}$ with integers $m_1<\dots<m_n$ and $e$ is a measurable subset of the unit circle, then $\sum_k|c_k|\le(14/\mu(e))^{n-1}\sup_{z\in e}|p(z)|$. Let $p=\sum_ja_je_{\nu_j}$ with $a\ne0$. Then $p$ has finitely many zeros, so $\int_E|p|^2>0$. The set $e=\{x\in E:|p(x)|^2\le\frac2m\int_E|p|^2\}$ has $\mu(e)\ge m/2$ by Chebyshev's inequality, and Theorem~1.4 of \cite{Na1}, applied on $e$, gives
+\[
+\Bigl(\sum_j|a_j|^2\Bigr)^{1/2}\le\sum_j|a_j|\le\Bigl(\frac{28}m\Bigr)^{J-1}\Bigl(\frac2m\int_E|p|^2\Bigr)^{1/2}.
+\]
+This is the argument of \cite[Lemma~3.3]{Na1}. The monotonicity in $m$ follows from Lemma~\ref{lem:bathtub}(b), and the monotonicity in $J$ from $m\ge\beta(m)\ge\pi^2m^3/12\ge c_3(m)$ and $c_{J+1}(m)=(m/28)^2c_J(m)$ for $J\ge3$.
+\end{proof}
+
+\begin{lemma}\label{lem:HS}
+Let $Q$ be a bounded self-adjoint operator on a Hilbert space with an orthonormal basis $(u_i)$, and suppose that $\sum_{i,j}|\ip{Qu_i}{u_j}|^2\le H$. For $\eta>0$ let $V$ be the closed span of the eigenvectors of $Q$ whose eigenvalues have absolute value greater than $\eta$. Then $\dim V\le H/\eta^2$, and $|\ip{Qg}{g}|\le\eta\|g\|^2$ for $g\perp V$.
+\end{lemma}
+
+\begin{proof}
+$Q$ is a Hilbert--Schmidt operator with $\|Q\|_{HS}^2\le H$, hence compact. By the spectral theorem, $Q=\sum_l\sigma_l\ip{\cdot}{v_l}v_l$ for an orthonormal family of eigenvectors $v_l$ with $\sum_l\sigma_l^2\le H$. At most $H/\eta^2$ indices satisfy $|\sigma_l|>\eta$, and for $g\perp V$ we have $\ip{Qg}{g}=\sum_{|\sigma_l|\le\eta}\sigma_l|\ip{g}{v_l}|^2$.
+\end{proof}
+
+\begin{remark}[qualitative finiteness]\label{rem:qual}
+Let $\Lambda\in\cU_R$. By Lemma~\ref{lem:L4} and H\"older's inequality, $\int_E|f|^2\le\mu(E)^{1/2}\|f\|_4^2\le2(1+R)^{1/2}\mu(E)^{1/2}\|f\|^2$ for $f\in L^2_\Lambda$. So $\Lambda$ satisfies the hypothesis of Mikheev's theorem \cite{Mi}, as stated in \cite[lines 3724--3735]{Na1}, and therefore $C(E,\Lambda)<\infty$ for every $E$ of positive measure. This is Nazarov's observation for $S_p$-systems, $p>2$ \cite[lines 3737--3744]{Na1}, with $p=4$. For a fixed $E$, Theorem~\ref{thm:ess} gives more information.
+\end{remark}
+
+\section{Nazarov's expansion scheme}\label{sec:nazarov}
+
+We use the following results of \cite{Na1}. There they are formulated on the unit circle, with rotations $z\mapsto e^{2\pi it}z$; in our additive notation a rotation is a translation $x\mapsto x+t$, and the set $e^{2\pi it}\tilde E$ of \cite{Na1} is $\tilde E+t$.
+
+\begin{definition}[{\cite[lines 2916--2927 and 3879--3885]{Na1}}]\label{def:EP}
+Let $n\in\N$ and $\tau,\kappa>0$. A function $f\in L^2(\T)$ belongs to $EP^n_{\rm loc}(\tau,\kappa)$ if for every $t\in(0,\tau)$ there are $a_0(t),\dots,a_n(t)\in\C$ with $\sum_k|a_k(t)|^2=1$ and $\bigl\|\sum_{k=0}^na_k(t)f(\cdot+kt)\bigr\|\le\kappa$.
+\end{definition}
+
+\begin{theorem}[{\cite[Corollary~3.5$'$, lines 3889--3900]{Na1}}]\label{thm:cor35}
+There is an absolute constant $A'''\ge1$ with the following property. Let $n\in\N$, $0<\tau\le1$, $\kappa,\tilde\kappa>0$, and let $\tilde E\subset\T$ satisfy $0<\mu(\tilde E)<1$ and $\nu:=\mu(\tilde E\setminus(\tilde E+n\tau))>0$. If $f\in EP^n_{\rm loc}(\tau,\kappa)$ and $\int_{\T\setminus\tilde E}|f|^2\,d\mu\le\tilde\kappa^2$, then there is $\tilde E'\subset\tilde E$ with $\mu(\tilde E')\ge\nu/2$ and
+\[
+\int_{(\T\setminus\tilde E)\cup\tilde E'}|f|^2\,d\mu\le\Bigl(\frac{A'''n^3\mu(\tilde E)^2}{\nu^2}\Bigr)^{2n}(\tilde\kappa^2+\kappa^2).
+\]
+\end{theorem}
+
+In \cite{Na1}, Theorem~\ref{thm:cor35} is the periodic form of Corollary~3.5 (lines 3639--3690), which is proved on the real line. Nazarov explains (lines 3795--3876) that \S\S3.1--3.2 of \cite{Na1} carry over to $1$-periodic functions without change, and he lists the corrections needed in \S3.3; the assumptions $\tau\le1$ and $\mu(\tilde E)<1$ are two of them (lines 3827--3833). For Theorem~\ref{thm:arcs} we also need a statement contained in the proof.
+
+\begin{lemma}[{\cite[proof of Corollary~3.5$'$]{Na1}}]\label{lem:white}
+There is an absolute constant $A''\ge1$ with the following property. Let $n,\tau,\kappa,\tilde\kappa,\tilde E,\nu,f$ be as in Theorem~\ref{thm:cor35}, and put $\gamma=\nu/(8\mu(\tilde E))$ and $M_0=8n\mu(\tilde E)/\nu$.
+\begin{enumerate}
+\item[(i)] If $M_0\tau>1$, then $\int_\T|f|^2\,d\mu\le\bigl(A'''n^3\mu(\tilde E)^2/\nu^2\bigr)^{2n}(\tilde\kappa^2+\kappa^2)$.
+\item[(ii)] Let $M_0\tau\le1$ and let $P$ be an integer with $1\le P\le1/(M_0\tau)$. Divide $\T$ into $P$ closed arcs of length $1/P$, call such an arc $I$ white if $\mu(I\setminus\tilde E)\ge\gamma|I|$, and let $W$ be the union of the white arcs. Then $\mu(\tilde E\cap W)\ge\nu/2$ and
+\[
+\int_W|f|^2\,d\mu\le\Bigl(\frac{A''n^2}{\gamma P\tau}\Bigr)^{2n}(\tilde\kappa^2+\kappa^2).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Where this is in \cite{Na1}]
+In the argument preceding Corollary~3.5 (lines 3519--3609), the real line is divided into intervals of length $M\tau$, where $M>1$ is a parameter, and an interval $J$ is called white if $\mu(J\setminus E)\ge\gamma\mu(J)$, where $E$ plays the role of our $\tilde E$. Inequality $(**)$ (line 3591) states that the integral of $|f|^2$ over the union of the white intervals is at most $(A''n^2M/\gamma)^{2n}(\tilde\kappa^2+\kappa^2)$, for every $M>1$ and $\gamma\in(0,1)$; it follows from the approximation of $f$ by exponential polynomials on intervals of length $M\tau$ (\S3.2) and from the $L^2$ form of Tur\'an's lemma (Lemma~3.3, lines 3491--3502). Lemma~3.4 (lines 3611--3637) states that $\mu(E\setminus(E+t))\le\mu(E_w)+(2\gamma+2n/M)\mu(E)$ if $\gamma<1/2$ and $|t|\le n\tau$, where $E_w$ is the part of $E$ in white intervals; with $\gamma=\nu/(8\mu(E))$, $t=n\tau$ and $M\ge M_0$ this gives $\mu(E_w)\ge\nu/2$, as in the proof of Corollary~3.5. In the periodic setting Nazarov requires in addition that $1/(M\tau)$ be an integer (correction c), lines 3840--3846), so that the intervals form a partition of the period into $1/(M\tau)$ arcs. When $M_0\tau\le1$ he takes some $M\in[M_0,2M_0]$; when $M_0\tau>1$ he takes the period itself as the only interval, which is white, and obtains (i) (lines 3854--3876; in line 3876, ``$E'=\R\setminus E$'' should read ``$E'=E$''). The argument uses only $M>1$, $M\ge M_0$ and $1/(M\tau)\in\N$, so it applies to $M=1/(P\tau)$ for every integer $P$ as in (ii), and gives (ii).
+\end{proof}
+
+\begin{proposition}[Nazarov]\label{prop:N}
+Let $\Lambda\subset\Z$, $\mu_*\in(0,1)$, $K_*\ge1$, and let $N:(0,1)\to\Z_{\ge0}$ and $K:(0,1)\to[1,\infty)$ be functions with the following properties.
+\begin{itemize}
+\item[(N1)] $C(E,\Lambda)\le K_*$ for every $E$ with $\mu(E)\ge\mu_*$.
+\item[(N2)] For every $E'\subset\T$ with $0<\mu(E')<1$ there is a subspace $V\subset L^2_\Lambda$ with $\dim V\le N(\mu(E'))$ and $\|g\|^2\le K(\mu(E'))\int_{E'}|g|^2\,d\mu$ for all $g\in L^2_\Lambda\ominus V$.
+\end{itemize}
+Let $E\subset\T$ with $m:=\mu(E)\in(0,\mu_*)$, and put
+\[
+n=\max\bigl\{1,\,N(m/2),\,\lceil1/(2(1-\mu_*))\rceil\bigr\},\qquad\cW=\Bigl(\frac{4A'''n^5}{m^2}\Bigr)^{2n}\bigl(1+(n+1)K(m/2)\bigr).
+\]
+Then $C(E,\Lambda)\le K_*\cW^{\lceil4n/m\rceil}$.
+\end{proposition}
+
+\begin{proof}
+Fix $f\in L^2_\Lambda$ and $\eta>0$. We construct sets $E=E_0\subset E_1\subset\dots\subset E_J$ with $\mu(E_J)\ge\mu_*$ and, for $0\le j<J$,
+\begin{equation}\label{eq:step}
+\mu(E_{j+1})\ge\mu(E_j)+\frac m{4n},\qquad\int_{E_{j+1}}|f|^2\,d\mu\le\cW\Bigl(\int_{E_j}|f|^2\,d\mu+\eta\Bigr).
+\end{equation}
+Then $J\le\lceil4n/m\rceil$, by induction $\int_{E_j}|f|^2\le\cW^j(\int_E|f|^2+j\eta)$ (as $\cW\ge1$), and (N1) gives $\|f\|^2\le K_*\cW^J(\int_E|f|^2+J\eta)$. Letting $\eta\to0$ proves the proposition.
+
+Suppose that $G:=E_j$ has been constructed with $m_j:=\mu(G)\in[m,\mu_*)$, and put $\tilde\kappa^2=\int_G|f|^2+\eta$ and $\psi(s)=\mu(G\setminus(G+s))$ for $s\in[0,1]$. Then $\psi$ is continuous with $\psi(0)=0$, and:
+\begin{itemize}
+\item $\mu(G\setminus(G-s))=\mu(G)-\mu(G\cap(G-s))=\mu(G)-\mu((G+s)\cap G)=\psi(s)$;
+\item with $\tilde E=\T\setminus G$ we have $\tilde E\setminus(\tilde E+s)=\tilde E\cap(G+s)$, so $\mu(\tilde E\setminus(\tilde E+s))=\mu(G+s)-\mu(G\cap(G+s))=\psi(s)$;
+\item $\int_0^1\psi(s)\,ds=m_j-m_j^2$, since $\int_0^1\mu(G\cap(G+s))\,ds=\mu(G)^2$ by Fubini's theorem.
+\end{itemize}
+Since $1-m_j>1-\mu_*\ge1/(2n)$, we have $\int_0^1\psi>m_j/(2n)$. Hence $\sigma:=\min\{s\in[0,1]:\psi(s)\ge m_j/(2n)\}$ exists, $\sigma>0$, $\psi(\sigma)=m_j/(2n)$, and $\psi(s)<m_j/(2n)$ for $0\le s<\sigma$. Put $\tau=\sigma/n\in(0,1]$.
+
+\emph{Near linear dependence.} We show that $f\in EP^n_{\rm loc}(\tau,\kappa)$ with $\kappa^2=(n+1)K(m/2)\tilde\kappa^2$. Let $t\in(0,\tau)$ and $G_t=\bigcap_{i=0}^n(G-it)$. For $1\le i\le n$ we have $it<\sigma$, so $\mu(G\setminus(G-it))=\psi(it)<m_j/(2n)$, and hence $\mu(G_t)>m_j/2\ge m/2$. Choose $E'\subset G_t$ with $\mu(E')=m/2$, and let $V$ be the subspace given by (N2) for $E'$; then $\dim V\le N(m/2)\le n$. The functions $f_i=f(\cdot+it)$, $0\le i\le n$, belong to $L^2_\Lambda$, so there is $a\in\C^{n+1}$ with $\sum_i|a_i|^2=1$ and $g:=\sum_ia_if_i\perp V$. Since $|g|^2\le\sum_i|f_i|^2$ pointwise and $\int_{G_t}|f_i|^2=\int_{G_t+it}|f|^2\le\int_G|f|^2$,
+\[
+\|g\|^2\le K(m/2)\int_{E'}|g|^2\le K(m/2)\int_{G_t}|g|^2\le K(m/2)(n+1)\tilde\kappa^2=\kappa^2.
+\]
+
+\emph{Expansion.} We apply Theorem~\ref{thm:cor35} to $\tilde E=\T\setminus G$: we have $0<\mu(\tilde E)<1$, $\tau\le1$, $\nu=\mu(\tilde E\setminus(\tilde E+n\tau))=\psi(\sigma)=m_j/(2n)>0$, and $\int_{\T\setminus\tilde E}|f|^2=\int_G|f|^2\le\tilde\kappa^2$. We obtain $\tilde E'\subset\tilde E$ with $\mu(\tilde E')\ge m_j/(4n)\ge m/(4n)$ and
+\[
+\int_{G\cup\tilde E'}|f|^2\le\Bigl(\frac{4A'''n^5}{m_j^2}\Bigr)^{2n}\bigl(1+(n+1)K(m/2)\bigr)\tilde\kappa^2\le\cW\Bigl(\int_G|f|^2+\eta\Bigr),
+\]
+where we used $\mu(\tilde E)\le1$ and $\nu^2=m_j^2/(4n^2)$. Then $E_{j+1}=G\cup\tilde E'$ satisfies \eqref{eq:step}.
+\end{proof}
+
+\begin{remark}[attribution]\label{rem:nazarov}
+Proposition~\ref{prop:N} is Nazarov's argument from the proof of \cite[Theorem~3.6]{Na1} (lines 3985--4262), where (N2) is obtained from (3.1) as follows. By the identity $\int_E|f|^2=\mu(E)\|f\|^2+\ip{Q_Ef}{f}$, where $Q_E$ has the matrix entries $\hc_E(\lambda'-\lambda)$, $\lambda\ne\lambda'$, and $\|Q_E\|_{HS}^2=\sum_{r\ne0}N_\Lambda(r)|\hc_E(r)|^2\le R(\Lambda)\mu(E)(1-\mu(E))$ (lines 3911--3946), Lemma~\ref{lem:HS} gives (N2) with $N(m')\le4R(\Lambda)(1-m')/m'$ and $K(m')=2/m'$, and $N(m')=0$ for $m'>4R(\Lambda)/(4R(\Lambda)+1)$. The expansion step is stated in this form, with this Hilbert--Schmidt count as hypothesis, as the ``Main lemma'' of \cite{Na2}. We have included the proof to make explicit that only $N(m/2)$ and $K(m/2)$ enter, so that no monotonicity of $N$ and $K$ is needed.
+\end{remark}
+
+\section{The weak and the strong form}\label{sec:ws}
+
+\begin{lemma}\label{lem:glue}
+Let $R\in\N$, and for $j\in\N$ let $L_j\in\N$ and let $A_j\subset[1,L_j]$ be finite sets with $R(A_j)\le R$. Put $D_1=1$ and $D_{j+1}=2D_jL_j+1$. Then $\Lambda=\bigcup_jD_jA_j$ satisfies $R(\Lambda)\le R$.
+\end{lemma}
+
+\begin{proof}
+We have $D_jA_j\subset[D_j,D_jL_j]$ and $D_jL_j<D_{j+1}/2$, so $D_iL_i<D_j/2$ for $i<j$, and the blocks $D_jA_j$ lie in disjoint intervals in increasing order. Let $r>0$ and let $(\lambda,\lambda')\in\Lambda^2$ with $\lambda-\lambda'=r$, $\lambda\in D_jA_j$, $\lambda'\in D_iA_i$. Then $i\le j$. If $i=j$, then $r=D_j(a-a')$ with $a,a'\in A_j$, so $D_j\mid r$ and $r\in[D_j,D_jL_j]$. If $i<j$, then $r=D_ja-D_ia'$ with $D_ja\ge D_j$ and $0<D_ia'\le D_iL_i<D_j/2$, so $r\in(D_j/2,D_jL_j)$ and $D_j\nmid r$. In both cases $r\in(D_j/2,D_jL_j]$; these intervals are disjoint for different $j$, so $r$ determines $j$. If $D_j\mid r$, only pairs inside the block $D_jA_j$ occur, and there are at most $N_{A_j}(r/D_j)\le R$ of them. If $D_j\nmid r$, only pairs with $i<j$ occur. Then $D_ja=r+D_ia'\in[r+1,r+D_j/2)$, an interval of length less than $D_j$, so $a$ is determined; next, $v=D_ja-r=D_ia'\in[D_i,D_iL_i]$ determines $i$, because these intervals are disjoint, and $a'=v/D_i$. So there is at most one such pair. Negative $r$ are treated by symmetry, and $R(\Lambda)\le\max\{R,1\}=R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ws}]
+Let $\Phi_R(m_0)=\infty$. For every $j\in\N$ there are $\Lambda^{(j)}_1,\Lambda^{(j)}_2\in\cZ_R$ and a set $E_j$ with $\mu(E_j)=m_0$ such that $C(E_j,\Lambda^{(j)}_1\cup\Lambda^{(j)}_2)>j$ (Lemma~\ref{lem:elem}(a)). By Lemma~\ref{lem:elem}(b),(d) there are disjoint finite sets $A^1_j\subset\Lambda^{(j)}_1$ and $A^2_j\subset\Lambda^{(j)}_2$ with $C(E_j,A^1_j\cup A^2_j)>j$; as $L^2_{A^1_j\cup A^2_j}$ is finite-dimensional, there is a trigonometric polynomial $p_j$ with $\spec p_j\subset A^1_j\cup A^2_j$, $\|p_j\|=1$ and $\int_{E_j}|p_j|^2<1/j$. Multiplying $p_j$ by a character, which does not change $|p_j|$, we may assume that $A^1_j\cup A^2_j\subset[1,L_j]$ for some $L_j\in\N$; then $R(A^i_j)\le R$ still holds. Let $D_1=1$, $D_{j+1}=2D_jL_j+1$, and $\Lambda_i=\bigcup_jD_jA^i_j$ for $i=1,2$. By Lemma~\ref{lem:glue}, $\Lambda_1,\Lambda_2\in\cZ_R$. By Lemma~\ref{lem:elem}(c), the function $f_j(x)=p_j(D_jx)$ satisfies $\spec f_j\subset D_j(A^1_j\cup A^2_j)\subset\Lambda_1\cup\Lambda_2$, $\|f_j\|=1$, and $\int_{E'_j}|f_j|^2=\int_{E_j}|p_j|^2<1/j$, where $E'_j=\{x:D_jx\in E_j\}$ has measure $m_0$. Hence $C(E'_j,\Lambda_1\cup\Lambda_2)>j$ for every $j$.
+
+The other statements follow: if (W) holds for all pairs in $\cZ_R$ then $\Phi_R(m)<\infty$ for $m\in(0,1)$, and $\Phi_R(1)=1$; conversely, $\Phi_R<\infty$ implies (W) for pairs in $\cZ_R$. Since every pair with $R(\Lambda_1),R(\Lambda_2)<\infty$ lies in some $\cZ_R$, (W) is equivalent to (S).
+\end{proof}
+
+Thus a counterexample to (S) can always be realized inside a single pair of spectra, and (S) is a statement about finite sets (Theorem~\ref{thm:reform}).
+
+\section{Bounded clusters}\label{sec:clusters}
+
+The next lemma generalizes the Hilbert--Schmidt step of Remark~\ref{rem:nazarov} from singletons to clusters.
+
+\begin{lemma}\label{lem:clusters}
+Let $\Lambda\subset\Z$ be partitioned into sets $C_\alpha$ (clusters). Write $\lambda\sim\lambda'$ if $\lambda$ and $\lambda'$ lie in the same cluster, and suppose that
+\[
+N'(r):=\#\{(\lambda,\lambda')\in\Lambda^2:\lambda-\lambda'=r,\ \lambda\not\sim\lambda'\}\le R'\qquad\text{for all }r\ne0.
+\]
+Let $E'\subset\T$ with $\mu(E')=m'\in(0,1)$, and let $c>0$ be such that $\int_{E'}|g|^2\ge c\|g\|^2$ for every $\alpha$ and every $g\in L^2_{C_\alpha}$. Then there is a subspace $V\subset L^2_\Lambda$ with $\dim V\le4R'm'(1-m')/c^2$ such that $\int_{E'}|g|^2\ge\frac c2\|g\|^2$ for all $g\in L^2_\Lambda\ominus V$.
+\end{lemma}
+
+\begin{proof}
+Let $T=T_{E'}$ on $L^2_\Lambda$, let $Y=\bigoplus_\alpha P_{C_\alpha}TP_{C_\alpha}$ be its block-diagonal part with respect to the decomposition $L^2_\Lambda=\bigoplus_\alpha L^2_{C_\alpha}$, and let $Q=T-Y$. Both are bounded and self-adjoint. Writing $g=\sum_\alpha g_\alpha$ with $g_\alpha\in L^2_{C_\alpha}$, we get $\ip{Yg}{g}=\sum_\alpha\int_{E'}|g_\alpha|^2\ge c\|g\|^2$. The matrix entries of $Q$ in the basis $(e_\lambda)$ are $\hc_{E'}(\lambda'-\lambda)$ for $\lambda\not\sim\lambda'$ and $0$ otherwise, so their square sum is $\sum_{r\ne0}N'(r)|\hc_{E'}(r)|^2\le R'\sum_{r\ne0}|\hc_{E'}(r)|^2=R'm'(1-m')$. By Lemma~\ref{lem:HS} with $\eta=c/2$ there is $V$ with $\dim V\le4R'm'(1-m')/c^2$ and $|\ip{Qg}{g}|\le\frac c2\|g\|^2$ for $g\perp V$, and then $\int_{E'}|g|^2=\ip{Yg}{g}+\ip{Qg}{g}\ge\frac c2\|g\|^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:translates}]
+Let $\Gamma$, $s_1,\dots,s_J$ and $\Lambda$ be as in the theorem. For $\lambda\in\Lambda$ let $j(\lambda)=\min\{j:\lambda-s_j\in\Gamma\}$ and $\gamma(\lambda)=\lambda-s_{j(\lambda)}$, and for $\gamma\in\Gamma$ let $C_\gamma=\{\lambda\in\Lambda:\gamma(\lambda)=\gamma\}$. Two distinct elements of $C_\gamma$ have distinct values of $j(\lambda)$, so $\#C_\gamma\le J$, and by Lemma~\ref{lem:turan}, $\int_{E'}|g|^2\ge c_J(\mu(E'))\|g\|^2$ for $g\in L^2_{C_\gamma}$ and every $E'$. Let $(\lambda,\lambda')$ be a pair of elements of different clusters with $\lambda-\lambda'=r\ne0$, and put $j=j(\lambda)$, $j'=j(\lambda')$, $\gamma=\gamma(\lambda)$, $\gamma'=\gamma(\lambda')$. Then $(j,j',\gamma,\gamma')$ determines $(\lambda,\lambda')$, $\gamma\ne\gamma'$, and $\gamma-\gamma'=r-s_j+s_{j'}$. For fixed $(j,j')$ there are at most $N_\Gamma(r-s_j+s_{j'})\le R$ such pairs $(\gamma,\gamma')$, because $r-s_j+s_{j'}=\gamma-\gamma'\ne0$. Hence $N'(r)\le J^2R$, and Lemma~\ref{lem:clusters} gives (N2) of Proposition~\ref{prop:N} with
+\[
+N(m')=\bigl\lfloor4J^2Rm'(1-m')/c_J(m')^2\bigr\rfloor,\qquad K(m')=2/c_J(m').
+\]
+Since the sets $\Gamma+s_j$ belong to $\cZ_R$, Lemma~\ref{lem:L4}(b) gives (N1) with $\mu_*=1-1/(4J^2(1+R))$ and $K_*=2$. By Proposition~\ref{prop:N}, for $m=\mu(E)<\mu_*$,
+\[
+C(E,\Lambda)\le2\cW^{\lceil4n/m\rceil},\qquad n=\max\{N(m/2),2J^2(1+R)\},\qquad\cW=\Bigl(\frac{4A'''n^5}{m^2}\Bigr)^{2n}\Bigl(1+\frac{2(n+1)}{c_J(m/2)}\Bigr),
+\]
+and $C(E,\Lambda)\le2$ for $m\ge\mu_*$. These bounds depend only on $R$, $J$ and $m$. For the last statement note that $\Lambda_1\cup\Lambda_2\subset(\Lambda_1+0)\cup(\Lambda_1+r)$.
+\end{proof}
+
+\begin{remark}\label{rem:translates}
+(1) The set $\Lambda$ in Theorem~\ref{thm:translates} need not belong to any $\cU_{R'}$, and $R(\Lambda)$ may be infinite. (2) Since $c_2(m/2)=\beta(m/2)\ge\pi^2m^3/96$, the proof gives $n\le773R/m^5$ for $J=2$, and hence $\log F_{R,2}(m)\le BR^2m^{-11}\log(2R/m)$ with an absolute constant $B$; this is much weaker than \eqref{eq:Naz} for a single spectrum. (3) In \cite[\S1.4.3, Lemma~5]{Ko} the fibres are the sets $\{\lambda'+m:0\le m\le M\}$, $\lambda'\in\Lambda'$, and the diagonal part is estimated by Tur\'an's lemma for polynomials of degree $M$, which leads to a constant depending on $M$. Lemma~\ref{lem:turan} depends only on the number of frequencies in a cluster, not on their positions.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:anchored}]
+Let $\Lambda_1,\Lambda_2\in\cZ_R$ be disjoint and let $\varphi$ be an anchoring with $K_\varphi\le K$; we may assume $\Lambda_1\ne\emptyset$. For $\lambda\in\Lambda_1$ let $C_\lambda=\{\lambda\}\cup\varphi^{-1}(\lambda)$. These clusters partition $\Lambda=\Lambda_1\cup\Lambda_2$, and $R(C_\lambda)\le R+2$: adding the point $\lambda$ to $\varphi^{-1}(\lambda)\subset\Lambda_2$ creates, for each $r\ne0$, at most two new representations of $r$ (one with $\lambda$ as the first element and one with $\lambda$ as the second). By \cite[Theorem~3.6]{Na1} with $\eps=1$, for each $\rho\in\{1,\dots,R+2\}$ there is $B_\rho$ such that $C(E',\Lambda')\le\exp(B_\rho/\mu(E')^3)$ whenever $R(\Lambda')=\rho$; if $R(\Lambda')=0$, then $\#\Lambda'\le1$ and $C(E',\Lambda')\le1/\mu(E')$. We do not know how $B_\rho$ depends on $\rho$, so we put
+\[
+c_*(m')=\min\bigl\{m',\ \exp(-B_\rho/m'^3):1\le\rho\le R+2\bigr\};
+\]
+then $\int_{E'}|g|^2\ge c_*(\mu(E'))\|g\|^2$ for every cluster $C_\lambda$ and every $g\in L^2_{C_\lambda}$.
+
+Let $r\ne0$ and consider pairs $(\nu,\nu')\in\Lambda^2$ with $\nu-\nu'=r$ in different clusters. Pairs inside $\Lambda_1$ or inside $\Lambda_2$ contribute at most $2R$. A pair with $\nu\in\Lambda_1$ and $\nu'\in\Lambda_2$ lies in different clusters if and only if $\varphi(\nu')\ne\nu$, so there are at most $K_\varphi\le K$ of them; the same bound holds for pairs with $\nu\in\Lambda_2$ and $\nu'\in\Lambda_1$, which are pairs $(\nu',\nu)\in\Lambda_1\times\Lambda_2$ with difference $-r$. Hence $N'(r)\le2R+2K$, and Lemma~\ref{lem:clusters} gives (N2) with $N(m')=\lfloor8(R+K)m'(1-m')/c_*(m')^2\rfloor$ and $K(m')=2/c_*(m')$. Lemma~\ref{lem:L4} gives (N1) with $\mu_*=\mu_R$ and $K_*=2$, and Proposition~\ref{prop:N} gives a bound depending only on $R$, $K$ and $\mu(E)$.
+\end{proof}
+
+\begin{corollary}\label{cor:heavy}
+Let $\Lambda_1,\Lambda_2\in\cZ_R$ be disjoint, $K,T\in\Z_{\ge0}$, and $\rho_{12}(r)=\#\{(\lambda,\lambda')\in\Lambda_1\times\Lambda_2:\lambda'-\lambda=r\}$. If $\#\{r:\rho_{12}(r)>K\}\le T$, then $C(E,\Lambda_1\cup\Lambda_2)\le G_{R,K+RT}(\mu(E))$.
+\end{corollary}
+
+\begin{proof}
+Exchanging $\Lambda_1$ and $\Lambda_2$ if necessary (which replaces $\rho_{12}(r)$ by $\rho_{12}(-r)$), we may assume $\Lambda_1\ne\emptyset$. Let $H=\{r:\rho_{12}(r)>K\}$. For $\lambda'\in\Lambda_2$ let $H(\lambda')=\{r\in H:\lambda'-r\in\Lambda_1\}$; put $\varphi(\lambda')=\lambda'-\min H(\lambda')$ if $H(\lambda')\ne\emptyset$, and let $\varphi(\lambda')\in\Lambda_1$ be arbitrary otherwise. Fix $r$ and count the pairs $(\lambda'-r,\lambda')\in\Lambda_1\times\Lambda_2$ with $\varphi(\lambda')\ne\lambda'-r$. If $r\notin H$ there are at most $\rho_{12}(r)\le K$ of them. If $r\in H$, then $r\in H(\lambda')$, so $r_0=\min H(\lambda')$ is an element of $H\setminus\{r\}$ with $\lambda'-r_0\in\Lambda_1$; for each of the at most $T-1$ choices of $r_0$, the pair $(\lambda'-r_0,\lambda'-r)\in\Lambda_1^2$ has difference $r-r_0\ne0$, so there are at most $R$ such $\lambda'$. Hence $K_\varphi\le K+RT$, and Theorem~\ref{thm:anchored} applies.
+\end{proof}
+
+\begin{example}\label{ex:anchored}
+Let $(N_k)_{k\ge1}$ and $(j_k)_{k\ge1}$ be positive integers with $j_k<N_k/4$, $N_{k+1}>4(N_k+j_k)$, and such that every positive integer equals $j_k$ for infinitely many $k$. Let $\Lambda_1=\{N_k\}$, $\Lambda_2=\{N_k+j_k\}$, and $\varphi(N_k+j_k)=N_k$. Both $\Lambda_i$ have consecutive ratios greater than $4$, so $R(\Lambda_i)\le1$ (for $l<k$ the difference $N_k-N_l$ lies in $(\frac34N_k,N_k)$, and these intervals are disjoint), and the sets are disjoint. Every $j\in\N$ has infinitely many representations $(N_k+j_k)-N_k$, so $R(\Lambda_1\cup\Lambda_2)=\infty$. The unanchored pairs are $(N_l,N_k+j_k)$ with $l\ne k$: for $l>k$ the difference lies in $(\frac34N_l,N_l)$ and determines $l$ and then $k$; for $l<k$ it lies in $(-\frac54N_k,-\frac34N_k)$ and determines $k$ and then $l$. These intervals are pairwise disjoint, so $K_\varphi\le1$, and Theorem~\ref{thm:anchored} applies. On the other hand, $\Lambda_1\cup\Lambda_2$ is not contained in finitely many translates $\Gamma+s_1,\dots,\Gamma+s_J$ of any $\Gamma$ with $R(\Gamma)<\infty$: choose $j\notin\{s_b-s_a\}$; for infinitely many $k$ with $j_k=j$ the same pair $(a,b)$ satisfies $N_k-s_a\in\Gamma$ and $N_k+j-s_b\in\Gamma$, and then the nonzero difference $j+s_a-s_b$ has infinitely many representations in $\Gamma$. So Theorem~\ref{thm:translates} does not apply, and neither does \eqref{eq:Naz}.
+\end{example}
+
+\begin{proof}[Proof of Corollary~\ref{cor:lacunary}]
+We give a direct proof which does not use \cite[Theorem~3.6]{Na1}. By Lemma~\ref{lem:elem}(d) we may replace $\Lambda_2$ by $\Lambda_2\setminus\Lambda_1$, which is again $q_0$-lacunary; so let $\Lambda_1\cap\Lambda_2=\emptyset$. Any two elements $\lambda''<\lambda$ of the same $\Lambda_i$ satisfy $\lambda\ge q_0\lambda''$, and an interval $(a,b]$ with $0<a<b$ contains at most $1+\log(b/a)/\log q_0$ elements of $\Lambda_i$.
+
+\emph{$R(\Lambda_i)\le R_0:=\lfloor1+\log(q_0/(q_0-1))/\log q_0\rfloor$.} If $\lambda-\lambda''=r>0$ with $\lambda,\lambda''\in\Lambda_i$, then $\lambda''\le\lambda/q_0$, so $\lambda\in(r,rq_0/(q_0-1)]$, and $\lambda$ determines $\lambda''$.
+
+\emph{Clusters.} Let $K_0=1+\lceil1/(\sqrt{q_0}-1)\rceil$, so that $(K_0/(K_0-1))^2\le q_0$. Call $(\lambda,\lambda')\in\Lambda_1\times\Lambda_2$ close if $|\lambda-\lambda'|<\max\{\lambda,\lambda'\}/K_0$. If $(\lambda,\lambda')$ is close, then $\lambda'$ lies in the open interval $(\lambda(K_0-1)/K_0,\lambda K_0/(K_0-1))$, whose endpoints have ratio at most $q_0$, so it contains at most one element of $\Lambda_2$; symmetrically for $\lambda$. Hence the close pairs form a matching, and we take as clusters the close pairs and the remaining singletons. By Lemma~\ref{lem:turan}, $\int_{E'}|g|^2\ge c_2(\mu(E'))\|g\|^2$ for $g$ in each cluster space.
+
+\emph{Cross multiplicity.} Pairs of distinct clusters inside $\Lambda_1$ or inside $\Lambda_2$ with difference $r\ne0$ number at most $2R_0$. If $(\lambda,\lambda')\in\Lambda_1\times\Lambda_2$ is not close and $\lambda-\lambda'=r$, then $\max\{\lambda,\lambda'\}\le K_0|r|$, and $\max\{\lambda,\lambda'\}>|r|$ because both are positive. If the maximum is $\lambda$, then $\lambda\in\Lambda_1\cap(|r|,K_0|r|]$, which leaves at most $1+\log K_0/\log q_0$ choices, each determining $\lambda'$; the same holds if the maximum is $\lambda'$. Counting also the pairs in $\Lambda_2\times\Lambda_1$, we get $N'(r)\le R'(q_0):=2R_0+4(1+\log K_0/\log q_0)$.
+
+By Lemma~\ref{lem:clusters}, (N2) holds with $N(m')=\lfloor4R'(q_0)m'(1-m')/\beta(m')^2\rfloor$ and $K(m')=2/\beta(m')$; by Lemma~\ref{lem:L4}, (N1) holds with $\mu_*=\mu_{R_0}$ and $K_*=2$. Proposition~\ref{prop:N} gives a bound depending only on $q_0$ and $\mu(E)$.
+\end{proof}
+
+\begin{remark}\label{rem:lacanchor}
+Corollary~\ref{cor:lacunary} is also a special case of Theorem~\ref{thm:anchored}. If $\varphi(\lambda')$ is a point of $\Lambda_1$ nearest to $\lambda'$, then $K_\varphi\le1+\log\frac{3q_0-1}{q_0-1}/\log q_0$: for an unanchored pair $(\lambda,\lambda')$ with $r=\lambda'-\lambda$, the points $\lambda$ and $\varphi(\lambda')$ are distinct elements of $\Lambda_1$ at distance at most $2|r|$, so $\lambda\le Y:=2q_0|r|/(q_0-1)$; if $r>0$, then $\lambda'\in(r,Y+r]$ determines the pair, and if $r<0$, then $\lambda\in(|r|,Y]$ does. The point of Corollary~\ref{cor:lacunary} is that such unions need not lie in any $\cZ_{R'}$; for instance $R(\{4^k\}\cup\{4^k+1\})=\infty$.
+\end{remark}
+
+\section{Fixed sets: the essential spectrum}\label{sec:ess}
+
+For $L\in\N$ let $\sigma_L\chi_E=\sum_{|r|\le L}(1-\frac{|r|}{L+1})\hc_E(r)e_r$ be the Fej\'er mean of $\chi_E$.
+
+\begin{lemma}\label{lem:scale}
+Let $\Lambda_1,\Lambda_2\in\cZ_R$ be disjoint, $\Lambda=\Lambda_1\cup\Lambda_2$ and $L\in\N$. Let $B_i$ be the set of $\lambda\in\Lambda_i$ such that $0<|\lambda-\lambda''|\le2L$ for some $\lambda''\in\Lambda_i$, and put $B=B_1\cup B_2$ and $\Lambda^0=\Lambda\setminus B$.
+\begin{enumerate}
+\item[(a)] $\#B\le8LR$.
+\item[(b)] For every $E$ with $\mu(E)>0$ and every $g\in L^2_{\Lambda^0}$,
+\[
+\bigl(\mu(E)-s(E)-\eps_L(E)\bigr)\|g\|^2\le\int_E|g|^2\,d\mu\le\bigl(\mu(E)+s(E)+\eps_L(E)\bigr)\|g\|^2,
+\]
+where $\eps_L(E)=2(1+R)^{1/2}\|\chi_E-\sigma_L\chi_E\|$.
+\item[(c)] If $E\in\cA_k$, then $\eps_L(E)\le4k(1+R)^{1/2}/(\pi\sqrt L)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Every $\lambda\in B_i$ is the first entry of a pair $(\lambda,\lambda'')\in\Lambda_i^2$ with $\lambda-\lambda''\in\{\pm1,\dots,\pm2L\}$, and there are at most $4LR$ such pairs.
+
+(b) Let $\lambda\ne\lambda'$ be elements of $\Lambda^0$ with $|\lambda-\lambda'|\le L$. They cannot lie in the same $\Lambda_i$, since then both would belong to $B_i$. If $\lambda\in\Lambda_1\cap\Lambda^0$ had two such partners $\lambda'_1\ne\lambda'_2$ in $\Lambda_2\cap\Lambda^0$, then $0<|\lambda'_1-\lambda'_2|\le2L$ and $\lambda'_1\in B_2$, which is impossible; the same holds with $\Lambda_1$ and $\Lambda_2$ exchanged. So the pairs $\{\lambda,\lambda'\}\subset\Lambda^0$ with $0<|\lambda-\lambda'|\le L$ form a matching. Let $\phi=\sigma_L\chi_E$; it is a real trigonometric polynomial with $\hat\phi(0)=\mu(E)$, $\hat\phi(r)=0$ for $|r|>L$, and $|\hat\phi(r)|\le|\hc_E(r)|\le s(E)$ for $r\ne0$. For a trigonometric polynomial $g=\sum_{\lambda\in\Lambda^0}c_\lambda e_\lambda$,
+\[
+\int_\T\phi|g|^2\,d\mu=\mu(E)\|g\|^2+\sum_{\{\lambda,\lambda'\}}2\re\bigl(c_\lambda\overline{c_{\lambda'}}\,\hat\phi(\lambda'-\lambda)\bigr),
+\]
+where the sum runs over the pairs of the matching. Each term is at most $s(E)(|c_\lambda|^2+|c_{\lambda'}|^2)$ in absolute value, and every $\lambda$ belongs to at most one pair, so $|\int\phi|g|^2-\mu(E)\|g\|^2|\le s(E)\|g\|^2$. By Lemma~\ref{lem:L4}(b) with $J=2$, $|\int(\chi_E-\phi)|g|^2|\le\eps_L(E)\|g\|^2$. This proves (b) for trigonometric polynomials, and both sides are continuous on $L^2$.
+
+(c) For an arc $[a,b]$, $|\int_a^be_{-r}|\le1/(\pi|r|)$, so $|\hc_E(r)|\le k/(\pi|r|)$ for $E\in\cA_k$ and $r\ne0$. Hence
+\[
+\|\chi_E-\sigma_L\chi_E\|^2=\sum_{0<|r|\le L}\frac{r^2}{(L+1)^2}|\hc_E(r)|^2+\sum_{|r|>L}|\hc_E(r)|^2\le\frac{2k^2}{\pi^2L}+\frac{2k^2}{\pi^2L},
+\]
+using $\sum_{r>L}r^{-2}\le1/L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ess}]
+$T_E$ depends only on $\Lambda$, so by Lemma~\ref{lem:elem}(d) we may assume $\Lambda_1\cap\Lambda_2=\emptyset$. Fix $L$, let $B,\Lambda^0$ be as in Lemma~\ref{lem:scale}, and let $P^0$ be the orthogonal projection of $L^2_\Lambda$ onto $L^2_{\Lambda^0}$. Since $I-P^0$ is the projection onto $L^2_B$, which has dimension at most $8LR$, the operator $T_E-P^0T_EP^0=(I-P^0)T_E+P^0T_E(I-P^0)$ has finite rank. By Weyl's theorem, $\sess(T_E)=\sess(P^0T_EP^0)=\sess(T^0)$, where $T^0=P^0T_E|_{L^2_{\Lambda^0}}$. By Lemma~\ref{lem:scale}(b), the numerical range of the self-adjoint operator $T^0$, and hence its spectrum, lies in $[\mu(E)-s(E)-\eps_L(E),\mu(E)+s(E)+\eps_L(E)]$. Since Fej\'er means converge in $L^2$, $\eps_L(E)\to0$ as $L\to\infty$, and the first statement follows. The lower bound for $\mu(E)-s(E)$ is Lemma~\ref{lem:bathtub}.
+
+For the last statement write $T_E=\mu(E)I+Y+Q$ on $L^2_{\Lambda_1}\oplus L^2_{\Lambda_2}$, where $Y=\begin{pmatrix}0&X_E^*\\X_E&0\end{pmatrix}$ and $Q=\begin{pmatrix}Q_1&0\\0&Q_2\end{pmatrix}$ with $Q_i=P_{\Lambda_i}\chi_E|_{L^2_{\Lambda_i}}-\mu(E)I$. As in Remark~\ref{rem:nazarov}, $\|Q_i\|_{HS}^2\le R\mu(E)(1-\mu(E))$, so $Q$ is compact and $\sess(Y)=\sess(T_E)-\mu(E)\subset[-s(E),s(E)]$. Since $Y^2=X_E^*X_E\oplus X_EX_E^*$, we get $\sess(X_E^*X_E)\subset\sess(Y^2)\subset[0,s(E)^2]$, that is, $\|X_E\|_{\rm ess}\le s(E)$.
+\end{proof}
+
+\begin{remark}[sharpness]\label{rem:sharp}
+Let $\Lambda_1=\{4^j:j\in\N\}$, $\Lambda_2=\Lambda_1+1$ (so $R(\Lambda_i)=1$), and let $E$ be an arc of length $m\in(0,1)$. Then $|\hc_E(r)|=|\sin(\pi rm)|/(\pi|r|)\le\sin(\pi m)/\pi=|\hc_E(1)|$, so $s(E)=\sin(\pi m)/\pi$, and both endpoints $m\pm s(E)$ belong to $\sess(T_E)$. Indeed, with $\theta=\hc_E(1)/|\hc_E(1)|$ the functions $g^\pm_j=(e_{4^j}\pm\theta e_{4^j+1})/\sqrt2$ form two orthonormal sequences with $\int_E|g^\pm_j|^2=m\pm s(E)$. If an orthonormal sequence $(g_j)$ satisfies $\ip{Tg_j}{g_j}\le c$ for a bounded self-adjoint $T$, then $\inf\sess(T)\le c$: otherwise, for some $c'>c$ the spectral projection $P=\one_{(-\infty,c')}(T)$ has finite rank, $\|Pg_j\|\to0$, and $\liminf_j\ip{Tg_j}{g_j}\ge c'$. Together with Theorem~\ref{thm:ess} this gives $m-s(E)\in\sess(T_E)$, and the same argument applied to $-T_E$ gives $m+s(E)\in\sess(T_E)$. In this example $m-s(E)=\beta(m)$, so the lower bound of Lemma~\ref{lem:bathtub} is attained.
+\end{remark}
+
+\begin{remark}[fixed sets]\label{rem:fixedE}
+Lemma~\ref{lem:scale} shows that for every $E$ with $\mu(E)=m$ and every $L$ with $\eps_L(E)\le\beta(m)/2$, statement (b) of Theorem~\ref{thm:reform} holds for $E$ with $V=L^2_B$, $\dim V\le8LR$, and $K=2/\beta(m)$. The subspace $V$ depends only on $\Lambda_1,\Lambda_2$ and $L$, not on $E$. So a version of (b) holds uniformly on every family of sets $E$ with $\sup_E\|\chi_E-\sigma_L\chi_E\|\to0$ as $L\to\infty$, for instance on $\cA_k$. Proposition~\ref{prop:N} cannot be applied directly to such a family, because the sets $G_t$ in its proof are intersections of $n+1$ translates and leave the family; Section~\ref{sec:arcs} deals with this problem for $\cA_k$.
+\end{remark}
+
+\section{Finite unions of arcs}\label{sec:arcs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:arcs}]
+\emph{Step 0: reduction to $D=1$ and disjoint spectra.} Let $\Lambda=\Lambda_1\cup\Lambda_2$, $E=\{x:Dx\in F\}$ with $F\in\cA_k$, and for $\rho\in\{0,\dots,D-1\}$ let $\Lambda_\rho=\Lambda\cap(D\Z+\rho)$. Write $f\in L^2_\Lambda$ as $f=\sum_\rho f_\rho$ with $f_\rho\in L^2_{\Lambda_\rho}$. The Fourier coefficients of $\chi_E(x)=\chi_F(Dx)$ vanish off $D\Z$, while $\spec(f_\rho\overline{f_{\rho'}})\subset D\Z+\rho-\rho'$ for trigonometric polynomials; hence $\int_Ef_\rho\overline{f_{\rho'}}=0$ for $\rho\ne\rho'$, first for trigonometric polynomials and then in general. So $\int_E|f|^2=\sum_\rho\int_E|f_\rho|^2$ and $\|f\|^2=\sum_\rho\|f_\rho\|^2$, which gives $C(E,\Lambda)=\max_\rho C(E,\Lambda_\rho)$. By Lemma~\ref{lem:elem}(c), $C(E,\Lambda_\rho)=C(F,\Lambda'_\rho)$ with $\Lambda'_\rho=(\Lambda_\rho-\rho)/D=\Lambda'_{1,\rho}\cup\Lambda'_{2,\rho}$, where $\Lambda'_{i,\rho}=(\Lambda_i\cap(D\Z+\rho)-\rho)/D\in\cZ_R$, and $\mu(F)=\mu(E)$. So it suffices to treat $E\in\cA_k$, and by Lemma~\ref{lem:elem}(d) we may assume $\Lambda_1\cap\Lambda_2=\emptyset$.
+
+Fix $R$, $k$ and $m=\mu(E)\in(0,1)$. If $m\ge\mu_R$, then $C(E,\Lambda)\le2$ by Lemma~\ref{lem:L4}; so let $m<\mu_R$. Put
+\[
+L=\Bigl\lceil\Bigl(\frac{8k(1+R)^{1/2}}{\pi\beta(m/2)}\Bigr)^2\Bigr\rceil,\qquad n=8LR,\qquad\nu_*=\frac1{12}\min\Bigl\{\frac{\pi^2m^2}{k^2},1\Bigr\}\frac m{16(1+R)},
+\]
+let $V=L^2_B$ with $B$ as in Lemma~\ref{lem:scale} for this $L$, so $\dim V\le n$, and let
+\[
+\cW=\Bigl(\frac{128A''A'''n^3}{\nu_*^2}\Bigr)^{2n}\Bigl(1+\frac{2(n+1)}{\beta(m/2)}\Bigr).
+\]
+
+\emph{Step 1: a lower bound off $V$, uniform over $\cA_k$.} If $E'\in\cA_k$, $\mu(E')\ge m/2$ and $g\in L^2_\Lambda\ominus V=L^2_{\Lambda^0}$, then $\int_{E'}|g|^2\ge\frac12\beta(m/2)\|g\|^2$. Indeed, by Lemma~\ref{lem:scale}(b),(c) and Lemma~\ref{lem:bathtub}, $\int_{E'}|g|^2\ge(\beta(\mu(E'))-4k(1+R)^{1/2}/(\pi\sqrt L))\|g\|^2$; here $\beta(\mu(E'))\ge\beta(m/2)$, and the choice of $L$ makes the subtracted term at most $\beta(m/2)/2$.
+
+\emph{Step 2: two properties of $\psi_G$.} Let $G\in\cA_k$ with $m_G:=\mu(G)\in[m,\mu_R)$, and let $\psi_G(s)=\mu(G\setminus(G+s))$. Then:
+\begin{enumerate}
+\item[(a)] $\psi_G(s)\le ks$ for all $s\ge0$;
+\item[(b)] there is $s\in(0,m_G/(2k)]$ with $\psi_G(s)\ge\nu_*$.
+\end{enumerate}
+For (a), write $G$ as a union of $c\le k$ disjoint closed arcs $[a_i,b_i]$. If $x\in[a_i,b_i]$ and $x\ge a_i+s$, then $x-s\in G$; so $G\setminus(G+s)\subset\bigcup_i[a_i,a_i+s)$. For (b), Parseval's identity gives $\mu(G\cap(G+s))=\sum_r|\hc_G(r)|^2\cos(2\pi rs)$, so $\psi_G(s)=\sum_{r\ne0}|\hc_G(r)|^2(1-\cos2\pi rs)$. With $s_0=m_G/(2k)$ and $\mathrm{sinc}\,x=\sin x/x$,
+\[
+\frac1{s_0}\int_0^{s_0}\psi_G(s)\,ds=\sum_{r\ne0}|\hc_G(r)|^2\bigl(1-\mathrm{sinc}(2\pi rs_0)\bigr).
+\]
+For real $x$ we have $1-\mathrm{sinc}\,x\ge\min\{x^2,1\}/12$: for $|x|\le\pi$ the alternating series $x^2/3!-x^4/5!+\dots$ has decreasing terms, so its sum is at least $\frac{x^2}6(1-\frac{x^2}{20})\ge\frac{x^2}{12}$, and for $|x|>\pi$ we have $1-\mathrm{sinc}\,x\ge1-1/\pi$. As $|r|\ge1$, the average above is at least
+\[
+\frac1{12}\min\Bigl\{\frac{\pi^2m_G^2}{k^2},1\Bigr\}\sum_{r\ne0}|\hc_G(r)|^2=\frac1{12}\min\Bigl\{\frac{\pi^2m_G^2}{k^2},1\Bigr\}m_G(1-m_G)\ge\nu_*,
+\]
+because $m_G\ge m$ and $1-m_G>1-\mu_R=1/(16(1+R))$. Since $\psi_G$ is continuous and $\psi_G(0)=0$, it attains a value at least its average at some $s\in(0,s_0]$.
+
+\emph{Step 3: one expansion step inside $\cA_k$.} Let $G\in\cA_k$ with $m_G=\mu(G)\in[m,\mu_R)$, let $f\in L^2_\Lambda$, $\eta>0$, and $\tilde\kappa^2=\int_G|f|^2+\eta$. We show: either $\|f\|^2\le\cW\tilde\kappa^2$, or there is $W\in\cA_k$ with $\mu(W)\ge m_G+\nu_*/4$ and $\int_W|f|^2\le\cW\tilde\kappa^2$.
+
+Take $s$ from Step 2(b), put $\nu=\psi_G(s)\ge\nu_*$ and $\tau=s/n\le1$; by Step 2(a), $ks\ge\nu$. Write $G=\bigcup_{i\le c}[a_i,b_i]$ as in Step 2, and for $t\in(0,\tau)$ let $G^\flat_t=\bigcup\{[a_i,b_i-nt]:b_i-a_i\ge nt\}$. Then $G^\flat_t+it\subset G$ for $0\le i\le n$, $G^\flat_t\in\cA_k$, and, since every arc loses length at most $nt$, $\mu(G^\flat_t)\ge m_G-cnt>m_G-ks\ge m_G/2\ge m/2$. The functions $f(\cdot+it)$, $0\le i\le n$, lie in $L^2_\Lambda$, and $\int_{G^\flat_t}|f(\cdot+it)|^2\le\int_G|f|^2$. As $\dim V\le n$, there is $a\in\C^{n+1}$ with $\sum_i|a_i|^2=1$ and $g=\sum_ia_if(\cdot+it)\perp V$, and Step 1 and the pointwise bound $|g|^2\le\sum_i|f(\cdot+it)|^2$ give
+\[
+\|g\|^2\le\frac2{\beta(m/2)}\int_{G^\flat_t}|g|^2\le\frac{2(n+1)}{\beta(m/2)}\tilde\kappa^2=:\kappa^2.
+\]
+So $f\in EP^n_{\rm loc}(\tau,\kappa)$. We apply Lemma~\ref{lem:white} to $\tilde E=\T\setminus G$. As in the proof of Proposition~\ref{prop:N}, $\mu(\tilde E\setminus(\tilde E+n\tau))=\psi_G(s)=\nu$; moreover $0<\mu(\tilde E)<1$, $\int_{\T\setminus\tilde E}|f|^2\le\tilde\kappa^2$, $\gamma=\nu/(8\mu(\tilde E))\in[\nu/8,1/8]$ and $M_0=8n\mu(\tilde E)/\nu\le8n/\nu$.
+
+If $M_0\tau>1$, Lemma~\ref{lem:white}(i) gives $\|f\|^2\le(A'''n^3/\nu^2)^{2n}(\tilde\kappa^2+\kappa^2)\le\cW\tilde\kappa^2$. If $M_0\tau\le1$, let $P=\min\{k,\lfloor1/(M_0\tau)\rfloor\}\ge1$ and $M'=1/(P\tau)$. If $P=\lfloor1/(M_0\tau)\rfloor$, then $P\ge1/(2M_0\tau)$ and $M'\le2M_0\le16n/\nu$; if $P=k$, then $M'=n/(ks)\le n/\nu$. The union $W$ of the white arcs is a union of at most $P\le k$ arcs, so $W\in\cA_k$, and by Lemma~\ref{lem:white}(ii)
+\[
+\int_W|f|^2\le\Bigl(\frac{A''n^2M'}{\gamma}\Bigr)^{2n}(\tilde\kappa^2+\kappa^2)\le\Bigl(\frac{128A''n^3}{\nu^2}\Bigr)^{2n}\Bigl(1+\frac{2(n+1)}{\beta(m/2)}\Bigr)\tilde\kappa^2\le\cW\tilde\kappa^2.
+\]
+For the measure of $W$: by Lemma~\ref{lem:white}(ii), $\mu(W\cap\tilde E)\ge\nu/2$. A black arc $I$ satisfies $\mu(I\cap\tilde E)>(1-\gamma)|I|$, so the black arcs have total length less than $\mu(\tilde E)/(1-\gamma)$, and
+\[
+\mu(G\setminus W)=\sum_{I\text{ black}}\mu(I\setminus\tilde E)\le\frac{\gamma\mu(\tilde E)}{1-\gamma}\le\frac87\gamma\mu(\tilde E)=\frac\nu7.
+\]
+Hence $\mu(W)=\mu(W\cap G)+\mu(W\cap\tilde E)\ge m_G-\nu/7+\nu/2\ge m_G+\nu_*/4$.
+
+\emph{Step 4: iteration.} Fix $f\in L^2_\Lambda$ and $\eta>0$, and start with $G_0=E$. As long as $\mu(G_j)<\mu_R$, apply Step 3 to $G=G_j$. Either it gives $\|f\|^2\le\cW(\int_{G_j}|f|^2+\eta)$ and we stop, or it gives $G_{j+1}=W\in\cA_k$ with $\mu(G_{j+1})\ge\mu(G_j)+\nu_*/4$ and $\int_{G_{j+1}}|f|^2\le\cW(\int_{G_j}|f|^2+\eta)$. The quantities $L$, $n$, $V$, $\nu_*$ and $\cW$ depend only on $R$, $k$ and $m$, so after at most $\lceil4/\nu_*\rceil$ steps either we have stopped or $\mu(G_j)\ge\mu_R$, in which case $\|f\|^2\le2\int_{G_j}|f|^2$ by Lemma~\ref{lem:L4}. As in the proof of Proposition~\ref{prop:N}, letting $\eta\to0$ we obtain $C(E,\Lambda)\le F^{\rm arc}_{R,k}(m):=2\cW^{\lceil4/\nu_*\rceil}$.
+\end{proof}
+
+\begin{remark}\label{rem:arcs}
+Two modifications of Proposition~\ref{prop:N} are needed here. The sets $G_t=\bigcap_{i\le n}(G-it)$ used there may consist of $(n+1)k$ arcs, whereas the codimension $8LR$ provided by Lemma~\ref{lem:scale} grows with the number of arcs; the inner sets $G^\flat_t$ have at most $k$ arcs. And the choice $P\le k$ in Lemma~\ref{lem:white}(ii) keeps the iterates in $\cA_k$, so that the increment $\nu_*/4$ does not deteriorate. The resulting bound $F^{\rm arc}_{R,k}$ tends to infinity with $k$; by Theorem~\ref{thm:reform}(e) a bound independent of $k$ would prove (S).
+\end{remark}
+
+\section{Reformulations}\label{sec:reform}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reform}]
+For $\Lambda=\Lambda_1\cup\Lambda_2$ with disjoint $\Lambda_i$ and $f=g+h$, $g\in L^2_{\Lambda_1}$, $h\in L^2_{\Lambda_2}$, we have
+\begin{equation}\label{eq:block}
+\int_E|f|^2\,d\mu=\ip{A_1g}{g}+\ip{A_2h}{h}+2\re\ip{X_Eg}{h},\qquad A_i=P_{\Lambda_i}\chi_E|_{L^2_{\Lambda_i}}=\mu(E)I+Q_i,
+\end{equation}
+where $\|Q_i\|_{HS}^2\le R\mu(E)(1-\mu(E))$ if $\Lambda_i\in\cZ_R$ (Remark~\ref{rem:nazarov}).
+
+\emph{The two forms of (b).} If $V$ is as in (b), then the range $H$ of $\one_{[0,1/K)}(T_E)$, $K=K_R(m)$, satisfies $H\cap(L^2_\Lambda\ominus V)=\{0\}$, because $\ip{T_Ef}{f}<\|f\|^2/K$ for $0\ne f\in H$; hence $\dim H\le\dim V$. Conversely, $V=H$ has the required property by the spectral theorem.
+
+(a)$\Rightarrow$(b): take $N_R=0$ and $K_R=\Phi_R$. (b)$\Rightarrow$(a): (b) gives (N2) of Proposition~\ref{prop:N} for every $\Lambda\in\cU_R$ with $N=N_R$ and $K=K_R$, and Lemma~\ref{lem:L4} gives (N1) with $\mu_*=\mu_R$ and $K_*=2$; so Proposition~\ref{prop:N} bounds $C(E,\Lambda)$ in terms of $R$, $\mu(E)$, $N_R$ and $K_R$.
+
+(c)$\Rightarrow$(a): Let $\Lambda\in\cU_R$; by Lemma~\ref{lem:elem}(d), $\Lambda=\Lambda_1\cup\Lambda_2$ with disjoint $\Lambda_i\in\cZ_R$. Let $\mu(E')=m'\in(0,1)$ and $\delta=\min\{\delta_R(m'),m'/2\}$; decreasing $\delta$ decreases the rank in (c). Let $H_+$ be the range of $\one_{(m'-\delta,\infty)}(|X_{E'}|)$, so $\dim H_+\le N'_R(m')$ and $\|X_{E'}g\|=\||X_{E'}|g\|\le(m'-\delta)\|g\|$ for $g\in L^2_{\Lambda_1}\ominus H_+$. By Lemma~\ref{lem:HS} with $\eta=\delta/2$ there are subspaces $V_i\subset L^2_{\Lambda_i}$ with $\dim V_i\le4Rm'/\delta^2$ and $|\ip{Q_iu}{u}|\le\frac\delta2\|u\|^2$ for $u\in L^2_{\Lambda_i}\ominus V_i$. Let $V=(H_++V_1)\oplus V_2$. If $f=g+h\perp V$, then by \eqref{eq:block}
+\[
+\int_{E'}|f|^2\ge\Bigl(m'-\frac\delta2\Bigr)(\|g\|^2+\|h\|^2)-2(m'-\delta)\|g\|\,\|h\|\ge\frac\delta2\|f\|^2.
+\]
+So (N2) holds with $N(m')=N'_R(m')+\lfloor8Rm'/\delta^2\rfloor$ and $K(m')=2/\delta$, and Proposition~\ref{prop:N} with (N1) from Lemma~\ref{lem:L4} gives (a).
+
+(a)$\Rightarrow$(c): Let $m\in(0,1)$. Since $\Phi_R(m)\ge1/m$, $\delta:=1/(4\Phi_R(m))\le m/4$. Let $\Lambda_1,\Lambda_2\in\cZ_R$ be disjoint, $\mu(E)=m$, and let $H_+$ be the range of $\one_{(m-\delta,\infty)}(|X_E|)$. Let $n_i$ be the number of eigenvalues of $Q_i$, with multiplicity, of absolute value greater than $\delta$; by Lemma~\ref{lem:HS}, $n_i\le Rm(1-m)/\delta^2$. Suppose that $\dim H_+>n_1+n_2$. Let $X_E=U|X_E|$ be the polar decomposition. Since $|X_E|\ge m-\delta>0$ on $H_+$, $U$ is isometric on $H_+$, and we can choose $0\ne g\in H_+$ such that $g$ is orthogonal to the $n_1$ eigenvectors of $Q_1$ just mentioned and $Ug$ is orthogonal to the $n_2$ eigenvectors of $Q_2$. Let $f=g-Ug$. Then $\|f\|^2=2\|g\|^2$, $\ip{X_Eg}{Ug}=\ip{|X_E|g}{g}\ge(m-\delta)\|g\|^2$, $\ip{A_1g}{g}\le(m+\delta)\|g\|^2$ and $\ip{A_2Ug}{Ug}\le(m+\delta)\|g\|^2$, so by \eqref{eq:block}
+\[
+\int_E|f|^2\le2(m+\delta)\|g\|^2-2(m-\delta)\|g\|^2=2\delta\|f\|^2=\frac{\|f\|^2}{2\Phi_R(m)},
+\]
+which contradicts $C(E,\Lambda_1\cup\Lambda_2)\le\Phi_R(m)$. Hence (c) holds with $\delta_R(m)=1/(4\Phi_R(m))$ and $N'_R(m)=\lfloor32Rm(1-m)\Phi_R(m)^2\rfloor$.
+
+(a)$\Rightarrow$(d): Let $\delta_R(m)^2=1/(2\Phi_R(m))$. If $f\ne0$ and $F=\{|f|<\delta_R(m)\|f\|\}$ had $\mu(F)\ge m$, then $\|f\|^2\le\Phi_R(m)\int_F|f|^2\le\frac12\|f\|^2$. (d)$\Rightarrow$(a): If $\mu(E)\ge m$, then $E\cap\{|f|\ge\delta_R(m/2)\|f\|\}$ has measure at least $m/2$, so $\int_E|f|^2\ge\frac m2\delta_R(m/2)^2\|f\|^2$.
+
+\emph{Finite sets and extremal sets.} The first statement follows from Lemma~\ref{lem:elem}(b), since finite subsets of a set in $\cU_R$ belong to $\cU_R$. Let $\Lambda\subset[a,a+N]$ be finite and $m\in(0,1)$ (for $m=1$ there is nothing to prove). For $0\ne f\in L^2_\Lambda$, $u=|f|^2$ is a nonnegative real trigonometric polynomial of degree at most $N$, and we put $\Psi(f)=\inf\{\int_Eu\,d\mu:\mu(E)\ge m\}$. If $u$ is constant, every $E$ with $\mu(E)=m$, for instance an arc, attains $\Psi(f)$. Otherwise every level set of $u$ is finite, so $c\mapsto\mu\{u\le c\}$ is continuous and there is $c\ge0$ with $\mu\{u\le c\}=m$; as in the proof of Lemma~\ref{lem:bathtub}(a), the set $\{u\le c\}$ attains $\Psi(f)$. The function $z^N(u-c)$, $z=e^{2\pi ix}$, is a nonzero polynomial of degree at most $2N$, so $u-c$ has at most $2N$ zeros on $\T$, counted with multiplicity. Each component of $\{u\le c\}$ of positive length is a closed arc whose two endpoints are distinct zeros of $u-c$, and distinct components have distinct endpoints; the remaining components are points. Removing them, we obtain a set $E_f\in\cA_N$ with $\mu(E_f)=m$ that attains $\Psi(f)$. Since $|\Psi(f)-\Psi(g)|\le\||f|^2-|g|^2\|_{L^1}\le\|f-g\|\,\|f+g\|$, the function $\Psi$ is continuous on the unit sphere of the finite-dimensional space $L^2_\Lambda$, and it is positive there. Let $f_*$ be a minimizer. Then
+\[
+\sup_{\mu(E)\ge m}C(E,\Lambda)=\sup_{\|f\|=1}\frac1{\Psi(f)}=\frac1{\Psi(f_*)}\le C(E_{f_*},\Lambda).
+\]
+
+(a)$\Rightarrow$(e) is trivial. (e)$\Rightarrow$(a): Let $\Lambda\in\cU_R$ and $\mu(E)\ge m$. Every finite $\Lambda'\subset\Lambda$ belongs to $\cU_R$ and lies in an interval $[a,a+N]$, so by the above $C(E,\Lambda')\le\cC_{R,N}(m)\le\sup_k\cC_{R,k}(m)$. By Lemma~\ref{lem:elem}(b), $C(E,\Lambda)\le\sup_k\cC_{R,k}(m)$.
+\end{proof}
+
+\begin{remark}\label{rem:arcsK}
+Statement (b) of Theorem~\ref{thm:reform} for all $E$ follows from (b) for all $E$ in $\bigcup_k\cA_k$, with $N_R$ and $K_R$ independent of $k$. Indeed, given $E$ with $\mu(E)=m$ and $\eps>0$, there is $E''\in\bigcup_k\cA_k$ with $\mu(E'')=m$ and $\mu(E\triangle E'')<\eps$. If $V$ is the subspace for $E''$, then by Lemma~\ref{lem:L4} we have $\int_E|f|^2\ge\int_{E''}|f|^2-2(1+R)^{1/2}\eps^{1/2}\|f\|^2\ge(1/K_R(m)-2(1+R)^{1/2}\eps^{1/2})\|f\|^2$ for $f\perp V$, and the right-hand side is at least $\|f\|^2/(2K_R(m))$ for small $\eps$. In the proof of Theorem~\ref{thm:arcs} the dimension of the subspace $V=L^2_B$ grows like $k^2$.
+\end{remark}
+
+\section{A test case}\label{sec:test}
+
+The following family is, as far as we can see, the simplest one that is not covered by Theorems~\ref{thm:translates}--\ref{thm:arcs}. Let $A\subset\Z$ be a finite Sidon set, that is, $R(A)\le1$, and let $i:A\to\N$ be a map such that $B=\{a+i(a):a\in A\}$ has $\#A$ elements, is disjoint from $A$, and satisfies $R(B)\le2$. Then $A,B\in\cZ_2$, so $A\cup B\in\cU_2$.
+
+\begin{question}\label{q:test}
+Is there, for every $m\in(0,1)$, a constant $c(m)>0$ such that $\int_E|f|^2\,d\mu\ge c(m)\|f\|^2$ for all $A$ and $i$ as above, all $E$ with $\mu(E)=m$, and all $f\in L^2_{A\cup B}$?
+\end{question}
+
+A negative answer would disprove (S) for $R=2$, and by Theorem~\ref{thm:ws} it would give a single pair $\Lambda_1,\Lambda_2\in\cZ_2$ for which (W) fails. Our results give the following partial answers.
+\begin{itemize}
+\item If $i$ takes at most $J-1$ values, then $A\cup B\subset\bigcup_{s\in\{0\}\cup i(A)}(A+s)$, and Theorem~\ref{thm:translates} gives $c(m)$ depending only on $m$ and $J$.
+\item The anchoring $a+i(a)\mapsto a$ has $K_\varphi\le\#i(A)$: for fixed $r$ and $d\in i(A)$ there is at most one pair $(a',a)\in A^2$ with $a'-a=r+d\ne0$. More generally, Theorem~\ref{thm:anchored} gives a bound depending on $\min_\varphi K_\varphi$.
+\item For $E\in\cA_k$, or $E=\{x:Dx\in F\}$ with $F\in\cA_k$, Theorem~\ref{thm:arcs} gives a bound depending only on $m$ and $k$, for all $A$ and $i$.
+\end{itemize}
+For an odd prime $p$, the Erd\H{o}s--Tur\'an set $A_p=\{2px+(x^2\bmod p):0\le x<p\}$ is a Sidon set \cite{ET}. We do not know the answer to Question~\ref{q:test} even for $A=A_p$ and maps $i:A_p\to\{1,\dots,2p\}$. By Theorem~\ref{thm:arcs} and Remark~\ref{rem:fixedE}, a negative answer would require sets $E$ whose Fej\'er means converge slowly and which are not unions of boundedly many arcs, or preimages of such unions under $x\mapsto Dx$. In terms of Lemma~\ref{lem:clusters}, the natural clusters $\{a,a+i(a)\}$ have the lower bound $\beta(m)$ of Lemma~\ref{lem:bathtub}, but we do not know how to choose clusters of bounded size with bounded cross multiplicity when $\#i(A)$ is large.
+
+\emph{Numerical experiments.} We discretized as follows. For a set $E$ that is a union of cells $[j/G,(j+1)/G)$ of the grid with $G=2^{15}$ cells, the matrix $(\hc_E(x-y))_{x,y\in S}$ is computed from the exact Fourier coefficients of the cells. Its smallest eigenvalue is then exactly $\min\sigma(T_E)$ on $L^2_S$, so every number reported below is $1/C(E,S)$ for an explicit set $E$ of measure exactly $m$, and an upper bound for $\inf_{\mu(E)=m}1/C(E,S)$. To find small values we alternate between the bottom eigenvector $f$ and the set of the $mG$ cells where $|f|$ is smallest (six starting sets, at most forty steps each). The code and its output are in the directory \texttt{code} accompanying this paper. Table~\ref{tab:num} lists, for $m=1/4$, the smallest values found for: a Sidon set with $2p$ elements (the first $2p$ elements of $A_{p'}$, $p'$ the least prime $\ge2p$); $A_p\cup(A_p+1)$, which is covered by Theorem~\ref{thm:translates}; $A_p\cup B$ with random displacements $i(a)\in\{1,\dots,2p\}$ subject to the constraints; $A_p\cup B$ after a local search over the displacements (150 proposals); and a single set $S$ with $2p$ elements after a local search under the constraint $R(S)\le R(A_p\cup B)$.
+
+\begin{table}[ht]
+\caption{Smallest values of $\min\sigma(T_E)$ found, $\mu(E)=1/4$.}\label{tab:num}
+\centering
+NUMERICS TABLE
+\end{table}
+
+NUMERICS DISCUSSION
+
+\section{Concluding remarks}\label{sec:open}
+
+Nazarov's question remains open in both forms, which are equivalent by Theorem~\ref{thm:ws}. Our positive results cover unions with bounded cluster structure (Theorems~\ref{thm:translates} and \ref{thm:anchored}) and sets $E$ of bounded arc complexity (Theorem~\ref{thm:arcs}), and they reduce the general case to a uniform count of large singular values of the cross compression (Theorem~\ref{thm:reform}(c)), or equivalently to the uniformity in $k$ of the optimal constants for unions of $k$ arcs (Theorem~\ref{thm:reform}(e)). In each of these results the expansion part of the argument is Nazarov's (Proposition~\ref{prop:N}); what is missing in general is the counting part. Theorem~\ref{thm:ess} shows that for each fixed set $E$ the bad subspace is finite-dimensional, with a dimension controlled by the Fourier tail of $\chi_E$, so a counterexample would have to come from sets $E$ with increasingly fine structure. We do not know the answer to Question~\ref{q:test}, which is the simplest instance of the problem that we cannot decide. The constants obtained in our proofs are explicit but far from those in \eqref{eq:Naz}; we have not tried to optimize them.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{Na2}
+
+\bibitem[BD]{BD}
+A.~Bonami and B.~Demange, \emph{A survey on uncertainty principles related to quadratic forms}, Collect. Math. 2006, Vol. Extra, 1--36.
+
+\bibitem[ET]{ET}
+P.~Erd\H{o}s and P.~Tur\'an, \emph{On a problem of Sidon in additive number theory, and on some related problems}, J. London Math. Soc. \textbf{16} (1941), no.~4, 212--215.
+
+\bibitem[HJ]{HJ}
+V.~Havin and B.~J\"oricke, \emph{The Uncertainty Principle in Harmonic Analysis}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{28}, Berlin, 1994.
+
+\bibitem[Ko]{Ko}
+O.~Kovrijkine, \emph{Some estimates of Fourier transforms}, Ph.D. thesis, California Institute of Technology, Pasadena, 2000.
+
+\bibitem[Mi]{Mi}
+I.~M.~Miheev, \emph{On lacunary series}, Math. USSR-Sb. \textbf{27} (1975), no.~4, 481--502.
+
+\bibitem[Na1]{Na1}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl. in St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717. Quoted from the English AMS-\TeX{} file \texttt{paper.tex}, dated 28 December 1992, posted on the author's web page, Michigan State University; archived copy of 22 March 2023: \url{https://web.archive.org/web/20230322034253/https://users.math.msu.edu/users/fedja/Published/paper.tex}. Line numbers refer to this file.
+
+\bibitem[Na2]{Na2}
+F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences}, preprint, 1995. Plain \TeX{} file \texttt{logp.tex} posted on the author's web page, Michigan State University; archived copy of 22 March 2023: \url{https://web.archive.org/web/20230322021940/https://users.math.msu.edu/users/fedja/Preprints/logp.tex}.
+
+\bibitem[Sa]{Sa}
+A.~Sartori, \emph{Asymptotic nodal length and log-integrability of toral eigenfunctions}, Comm. Math. Phys. \textbf{402} (2023), no.~2, 1513--1549.
+
+\bibitem[Zy]{Zy}
+A.~Zygmund, \emph{On a theorem of Hadamard}, Ann. Soc. Polon. Math. \textbf{21} (1948), 52--69.
+
+\end{thebibliography}
+
+\end{document}

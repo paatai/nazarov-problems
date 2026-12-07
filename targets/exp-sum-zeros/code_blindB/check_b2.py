@@ -1,4 +1,4 @@
-"""Sanity checks (evidence only) for the B2 reduction.
+r"""Sanity checks (evidence only) for the B2 reduction.
 
 p has an (n-1)-fold zero at 0  <=>  p(z) = C z^{n-1} Phi(z),  Phi(z) = E exp(i z <s, lam>),  s ~ Dirichlet(1,...,1).
 For z = n t e^{i th}, b_k = i e^{i th} lam_k:
@@ -96,10 +96,14 @@ tests = {
     "pm1": lambda n: np.array([1.0] * (n // 2) + [-1.0] * (n - n // 2)) + 1e-9 * rng.standard_normal(n),
     "circle": lambda n: np.exp(2j * pi * np.arange(n) / n),
     "random_disc": lambda n: (lambda z: z / np.maximum(1, np.abs(z)))(rng.uniform(-1, 1, n) + 1j * rng.uniform(-1, 1, n)),
-    "three_pts": lambda n: np.exp(2j * pi * np.arange(n) % 3 / 3),
+    "three_pts": lambda n: np.exp(2j * pi * (np.arange(n) % 3) / 3) + 1e-9 * rng.standard_normal(n),
     "one_vs_rest": lambda n: np.array([1.0] + [-1.0] * (n - 1)) + 1e-9 * rng.standard_normal(n),
 }
+import sys
+only = sys.argv[1:]
 for name, gen in tests.items():
+    if only and name not in only:
+        continue
     for n in (40, 120):
         lam = gen(n).astype(complex)
         row = []

@@ -252,3 +252,62 @@ j_{(n−1)/2,1} > (n−1)/2); see §5. (3) For n = 2, (iii)-type statements are 
 has zeros only at 2πk/(λ_1−λ_2), |·| ≥ π.
 
 **Verdict A6′: VALID** for (i), (ii), (iii) (level 1). Dependencies: Reduction R, Vandermonde, residue theorem, T3, T5, T7.
+
+## 5. Numerical sanity checks (evidence only; code in `code_blindA/`, outputs in `code_blindA/*.out`, fixed seeds)
+
+**`check_turan_A4_A1.py`.**
+- T1, 3000 random instances (n ≤ 6, m ≤ 5, |z_j| ≥ 1, some nearly coincident nodes): max of
+  |S_0| / (n(2e(m+n−1)/n)^{n−1} max|S_k|) = 1.0000, attained only for n = 1, |z| = 1 (an equality case); over n ≥ 2: 0.33.
+- T2, 400 random instances (n ≤ 5, complex exponents, random J ⊂ I = [0,1]): max ratio to the bound 0.98 (n = 1, where e^{σ|I|}
+  is nearly attained); over n ≥ 2: 0.049.
+- A4 constants: g(K) = log(2e(K+1))/log((K²+1)/(2K)) is decreasing and > 1 on [1.01, 10^9]; C_K is minimised at K ≈ 5.86
+  (C ≈ 6.22, g ≈ 3.28); Nazarov's K = 6 gives g = 3.232, C = 6.217 (his rounded 4(n−1) + 7λr). Smallest admissible K and best
+  C(ε): ε = 1: K = 22.6, C = 9.73; ε = 0.5: K = 238, C = 50.1; ε = 0.25: K = 2.8·10^4, C = 2.9·10^3; ε = 0.1: K = 4.6·10^10,
+  C = 1.9·10^9. Resulting δ(ε) = 1/(2C(ε/2)) for Problem 1 in the range l ≥ εn: ε = 1: 0.0100; ε = 0.5: 1.7·10^{−4};
+  ε = 0.25: 2.4·10^{−8}; ε = 0.1: 2.2·10^{−20}. (Since g(K) − 1 ≈ log(4e)/log(K/2), K_ε ≈ 2(4e)^{1/ε}: δ(ε) = exp(−Θ(1/ε))
+  by this method.)
+- A1: 2000 random n = 2 sums and discs: N − ⌈2r/π⌉ ≤ 0 always, with equality in 178 cases.
+
+**`check_A5_hciz.py`** (Haar unitaries by QR of complex Ginibre matrices with phase correction, 4·10^5 samples).
+- HCIZ with complex a, b: |MC − formula|/s.e. = 0.24 (n = 2), 0.75 (n = 3), 1.32 (n = 4).
+- Criterion, distinct x (n = 2, 3, 4): x = (n−1 prescribed points, plus a further zero of the kernel element p):
+  |κ_ΛG(x)| ≈ 10^{−16} and MC Φ_Λ(x) is 0 within 1.8 s.e.; for random x, MC agrees with κ_ΛG(x) ≠ 0.
+- Confluent x = (y, y, x_3), n = 3 (p(y) = p′(y) = 0, x_3 a further zero): |κ_ΛG| ≈ 2·10^{−16}, MC = 0 within 1.6 s.e.;
+  perturbed x_3 and a generic confluent x give nonzero values matching MC (|diff|/s.e. ≤ 2.05). Supports Φ_Λ = κ_ΛG on the
+  confluent set.
+
+**`check_A6.py`** (φ evaluated exactly from the divided-difference formula with adaptive multiprecision).
+- Hermite–Genocchi: MC over the simplex (4·10^5 Dirichlet(1,…,1) samples) vs the exact formula, n = 6, u = 1.7 − 0.9i:
+  agreement within 0.45 s.e.
+- Constants of (iii): exact B_64 = 1.0033 (bound 1.5729), B_3 = 1.140 (bound 1.638). F(64, 0.29) = 0.07544. F(n, 0.29)
+  decreases in n; F(3, 0.29) = 0.343; F(2, 0.29) = 2.6 (the method fails only at n = 2, which is trivial). Largest c with
+  F(64, c) < 1: 0.863; for n = 10^7: 0.9923 (limit √(2 log(1+2/π)) = 0.9926).
+- max_{|u| = 0.29√n} |φ(u)e^{−ium} − 1| (= sup over the closed disc, maximum principle), seven spectra (uniform in the disc,
+  uniform on the circle, two clusters at ±1, equispaced on [−1,1], roots of unity, one point at −1 and the rest near +1, three
+  clusters at the cube roots of unity), n = 64 and 128: largest value 0.040 (two clusters, which maximise |Σμ_k²| = n), matching the
+  second-order prediction r²|Σμ_k²|/(2n(n+1)); the proof's bound is 0.0755.
+- Nearest zero of φ (argument principle on circles, then a secant step): see the table below.
+
+PART3_TABLE_PLACEHOLDER
+
+## 6. Summary
+
+| claim | verdict | level | key idea of the reconstruction |
+|---|---|---|---|
+| A1 | VALID | 1 | zeros of a 2-term sum form an arithmetic progression of step 2π/|λ_1−λ_2| ≥ π; sin z gives sharpness |
+| A4 | VALID | 1 | Lemma 4.2 argument with R = Kr: Turán on segments through the centre plus Blaschke factors; K → ∞ gives 1+ε |
+| A5 | VALID | 1 | HCIZ continued to complex arguments gives Φ_Λ = κ_Λ·det[f_k[x_1,…,x_j]] (entire); Newton–Hermite interpolation |
+| A6′ | VALID | 1 | Vandermonde kernel ⇒ p(a+·) = C′·(divided difference of e^{iuζ}); Hermite–Genocchi; Jensen; contour integral about the centroid with ρ = (n−1)/|u| |
+
+**Issues found (none fatal; items a written proof must contain):**
+1. A1: "exactly when δ ≤ π/2" is for **open** discs; for closed discs the threshold is δ < π/2.
+2. A4: the interval Turán lemma with complex exponents must carry the factor e^{|I|max|Re λ_k|}; its derivation from Turán's
+   power-sum lemma needs the shift p ↦ e^{σt}p because that lemma assumes |z_j| ≥ 1 (done in T2). The draft's display of the
+   Lemma 4.2 bound has a harmless sign slip inside the log.
+3. A5: HCIZ is usually stated for Hermitian matrices; using it at x ∈ ℂ^n and complex Λ needs the analytic-continuation step
+   (Step 1). The confluent case (repeated x_j) needs Φ_Λ = κ_Λ·G with G **entire** (Step 2) plus the Hermite-interpolation
+   lemma (Step 3); "by continuity" alone would not give the "only if" direction for repeated points.
+4. A6′(ii): the inequality N ≤ (n−1) + eR at R = 1/e only gives N ≤ n; the conclusion "no zero in D(a,1/e) other than a"
+   needs the strict form of Jensen's inequality (each zero in D(0,R) contributes > 1).
+5. A6′(iii): true as stated, and stronger than stated: it holds for every n (n ≥ 3 by the same estimate, n ≤ 2 trivially) and
+   with 0.86√n for n ≥ 64. Numerically the true zero-free radius around an (n−1)-fold zero is of order n (table above).

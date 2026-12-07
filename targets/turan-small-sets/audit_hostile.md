@@ -19,7 +19,8 @@ Audit numerics: `code_audit/` (`constants.py`, `extremal.py`, `t2_lower.py` and 
   - F5: P9's "valid for $s_0\lesssim\log(1/x)$" and its Remark (a) overstate the range of cluster sizes.
   - F6: P10 must define $\gamma_0,x_{10},B_{10}$ and needs $\gamma_0>\Lambda_0$.
   - F7: P8′ needs the inherited hypothesis $\sigma\le16\pi L_0$.
-  - F9: citation and writing-rule fixes. F8 (optional) removes the factor $x$ in E(b).
+  - F9: citation and writing-rule fixes. F11: one symbol, $C_Z$, names two different constants. F8 (optional) removes the factor $x$
+    in E(b).
 - **Cited results checked against the sources.**
   - Erdélyi's inequality (N), used in E and in P9 Remark (a), is exactly Theorem 2.3 of arXiv:1602.02315v1, which is Theorem 2.1.3
     of the published version (Sb. Math. 208 (2017) 433–464). The hypotheses match: real frequencies, complex coefficients, the
@@ -27,8 +28,9 @@ Audit numerics: `code_audit/` (`constants.py`, `extremal.py`, `t2_lower.py` and 
     (2016) 1029–1039.
   - The Borwein–Erdélyi Nikolskii inequality for shift-invariant spaces (Proc. AMS 134 (2006)) holds only on interior intervals
     $[a+\delta,b-\delta]$, so it would *not* suffice for E; the constructor cites the right theorem.
-  - Thm 1.1 of the unrefereed 2026 preprint arXiv:2607.10501v2 is as quoted (P4/P5). Nazarov's OTAA 2000 theorem is as quoted
-    (P3), and the normalization of $L^2(E)$ does not matter there.
+  - Thm 1.1 of the unrefereed 2026 preprint arXiv:2607.10501v2 is as quoted (P4/P5). It is stated with $\lesssim$; the explicit
+    constant $C_Z=2\sqrt2$ comes from its proof (§3.3).
+  - Nazarov's OTAA 2000 theorem is as quoted (P3), and the normalization of $L^2(E)$ does not matter there.
 - **Numerics (§2.20).** In every test the inequalities hold with large margins.
   - C1: the worst ratios found are at most 11% of the C1 exponent and at most 1.0022 times the polynomial Remez value
     $T_{n-1}(\frac{1+x}{1-x})$.
@@ -53,8 +55,8 @@ Audit numerics: `code_audit/` (`constants.py`, `extremal.py`, `t2_lower.py` and 
 | P6 | **VALID** | NEW AS FAR AS WE CAN TELL | — |
 | P7 (+ remark (b)) | **VALID** | NEW AS FAR AS WE CAN TELL | — |
 | Lemma S | **VALID** | NEW AS FAR AS WE CAN TELL | — |
-| Lemma W | **VALID** | standard (weak type (1,1)) | — |
-| Lemma RF | **VALID** | NEW AS FAR AS WE CAN TELL | — |
+| Lemma W | **VALID** | standard (weak type (1,1)) | F11 (notation) |
+| Lemma RF | **VALID** | NEW AS FAR AS WE CAN TELL | F11 (notation) |
 | Theorem M | **VALID WITH FIXES** | NEW AS FAR AS WE CAN TELL | F3 |
 | P8, instances (a), (c) | **VALID** ((c): the multiplier bound is standard and correctly stated) | NEW AS FAR AS WE CAN TELL | F9 (tag) |
 | P8′ | **VALID WITH FIXES** | NEW AS FAR AS WE CAN TELL | F7 |
@@ -96,13 +98,14 @@ Audit numerics: `code_audit/` (`constants.py`, `extremal.py`, `t2_lower.py` and 
 - With $h=x/u^2$ and $\theta=0.26u$: $x<h\le1$, $\theta\le0.13$, $L(u^2)=\log\frac{1+u}{1-u}\le\frac83u$ for $u\le\frac12$ (the max of $L(u^2)/u$ is $2.197$),
   and $\Lambda h\le(n-1)u$ since $y\le u^3$.
 - Bracket: $\frac83(1+\frac1{0.52\pi})+6.32\cdot0.26+1.17=7.11223<7.12<7.2$.
-- Consequence (i) is correct: $u\le\frac12\iff x\le\frac14$ and $Kx\le\frac18$.
+- Consequence (i) is correct: since $y\le Kx$, $u\le\frac12$ holds whenever $x\le\frac14$ and $Kx\le\frac18$.
 - Consequence (ii) is **wrong as stated** for fixed $x$. The loss exponent is $7.2(n-1)\max\{\sqrt x,o(1)\}$, which is not $o(n)$.
   The correct statement is: loss $\le7.2\sqrt x\,(n-1)+o(n)$ uniformly over families with $\Lambda(P)|E|=o(n)$.
 - Consequence (iii) is **wrong as stated** when $c>3.6$, because C1 is silent when $\Lambda x/(n-1)>\frac18$. The correct bound is
   $\Lambda(P)|E|\ge\min\{\frac18,(c/7.2)^3\}(n-1)$ (for $|E|<\min\{\frac14,(c/7.2)^2\}$).
-- The same error is in `NOTE.md` §7, line 100. Line 101 there, with the window version, is correct: rescaling a window $K\ni t_*$
-  with $\Lambda|K|\le n-1$ to unit length gives spread $\le n-1$, so C1 applies with $u=x_K^{1/3}$ and gives the stated density.
+- The same error is in `NOTE.md` §7, lines 100–101, first half ("Every counterexample needs $\Lambda(P)|E|\ge(c/7.2)^3(n-1)$"). The
+  second half, the window version, is correct: rescaling a window $K\ni t_*$ with $\Lambda|K|\le n-1$ to unit length gives spread
+  $\le n-1$, so C1 applies with $u=x_K^{1/3}$ and gives the stated density.
 
 ### 2.4 Theorem T2 — VALID
 - Upper bound: T1 with $h=1$ and $\theta=\sqrt\kappa\le\frac12$ (since $\kappa\le\frac14$). Then $\frac{\Lambda}{2\pi\theta}\le\frac{\sqrt\kappa(n-1)}{2\pi}$ and
@@ -127,8 +130,10 @@ Audit numerics: `code_audit/` (`constants.py`, `extremal.py`, `t2_lower.py` and 
 - $\sup|p|\le\sum|c_k|\le\sqrt n\|p\|_{L^2(\mathbb T)}$ by normalized Parseval. Correct.
 
 ### 2.6 Propositions P4, P5 — VALID (conditional on an unrefereed 2026 preprint)
-- Cited statement, checked against arXiv:2607.10501v2: $|g(X)|\le2\sqrt2\,k\,e^{4k\,\mathrm{arcosh}X}\|g\|_{L^2[-1,1]}$ for $X\ge1$, any $k$-term
-  sum with arbitrary real frequencies, unnormalized $L^2$. So $C_Z=2\sqrt2$.
+- Cited statement, checked against arXiv:2607.10501v2: Theorem 1.1 gives $|g(X)|\lesssim k\,e^{4k\,\mathrm{arcosh}X}\|g\|_{L^2[-1,1]}$ for $X\ge1$, any
+  $k$-term sum with arbitrary real frequencies, unnormalized $L^2$.
+  - Its proof (§3.3, from Propositions 3.7 and 3.10) gives the explicit constants $2\sqrt2$ for $1\le X\le2$ and $1$ (with $e^{3k\,\mathrm{arcosh}X}$) for $X\ge2$.
+  - So $C_Z=2\sqrt2$ works for every $X\ge1$, as used.
 - (Z): an affine map of $J$ onto $[-1,1]$ sends $t$ at distance $d$ to $X=1+2d/|J|$. Frequencies are rescaled, which is allowed.
   $\|g\|_{L^2[-1,1]}\le\sqrt2\sup$. And $\mathrm{arcosh}(1+\delta)\le\sqrt{2\delta}$.
 - P4(i): $1+2d/|J|\le\frac{1+\delta}{1-\delta}$ and $\mathrm{arcosh}\frac{1+\delta}{1-\delta}=L(\delta)$. The sup over the closed $J$ equals the sup over
@@ -187,6 +192,7 @@ Audit numerics: `code_audit/` (`constants.py`, `extremal.py`, `t2_lower.py` and 
 - $|w|\ge K$ implies $\max(|\mathrm{Re}w|,|\mathrm{Im}w|)\ge K/2$.
 - $\Phi=|Q'|^2-K^2|Q|^2$ has exact degree $2N$ and negative leading coefficient, so $\{\Phi\ge0\}$ is a union of $\le N$ compact
   intervals.
+- The constant $2\pi(1+C_H)$ is called $C_Z$ in the text, the same symbol as the preprint's constant in §5 (F11).
 
 ### 2.12 Lemma RF — VALID
 - (a): $|\beta_g|+|R_g'/R_g|\le(\frac{3\sqrt\pi}2+3\pi+\frac32)(n_g-1)+(\frac3{2\sqrt\pi}+2+\frac3\pi)\sigma_g=13.5835(n_g-1)+3.8012\sigma_g$, recomputed.
@@ -208,10 +214,14 @@ Audit numerics: `code_audit/` (`constants.py`, `extremal.py`, `t2_lower.py` and 
   and $x^{-1/2}\ge876/\epsilon_0$ (since $8\pi\cdot17.41=437.6\le438$). And $\gamma\ge4\pi$ holds.
 - Measure bookkeeping: with $\gamma\ge n/\sqrt x$, $\sum_g\sigma_g\le(m-1)\gamma/M+\kappa n$ and $k\le m$, one gets
   $x''\le2x+(\frac{4\pi(1+C_H)}{\epsilon_0}+1)[4\pi(1+\frac1\pi)\sqrt x+4(m-1)x^{1/(4m)}]+4\pi(m+1)\sqrt x\le\xi_m(x)$ with the stated $c_m$.
-- Gap (F3): Lemma RF needs $h_g=e^{-i\omega_gt}q_g$ to have lowest *active* frequency $0$. The proof defines $\omega_g$ as "its lowest
-  frequency", meaning the left end of the group's first band; if that cluster's lowest coefficient vanishes, the hypothesis fails.
-  The repair is to take the lowest active frequency and drop groups that vanish identically. Gaps between consecutive groups stay
-  $\ge\gamma$, and $\sigma_g$ only decreases.
+- Ambiguity (F3): Lemma RF needs $h_g=e^{-i\omega_gt}q_g$ to have lowest *active* frequency $0$, but the proof only says "with $\omega_g$
+  its lowest frequency".
+  - If this means the left end $\omega_c$ of the group's first band, the hypothesis fails when that cluster has no active frequency at
+    $\omega_c$; the clusters are only assumed to have frequencies in $[0,\kappa(n_c-1)]$. Clusters inside a group may also overlap and
+    cancel, possibly to $q_g\equiv0$.
+  - The repair is to take the lowest active frequency of $q_g$ and drop groups that vanish identically. Gaps between consecutive
+    groups stay $\ge\gamma$, because every frequency of a later group exceeds every frequency of an earlier one by $\ge\gamma$, and $\sigma_g$
+    only decreases.
 
 ### 2.14 Proposition P8, Corollary P8′, instances — P8 VALID; P8′ VALID WITH FIXES (F7)
 - P8:
@@ -229,8 +239,8 @@ Audit numerics: `code_audit/` (`constants.py`, `extremal.py`, `t2_lower.py` and 
   It is correctly tagged as a statement about limit objects.
 - Instance (c):
   - $h_j=a_j+b_je^{ij\tau s}$ with $\sigma\le(m-1)\tau\le1$, and $\Phi=A(e^{i\theta})+B(e^{i(\theta+\tau s)})$.
-  - $iτzB'=T_\mu(\Delta_\tau B)$ with $\mu(v)=\frac{iv}{e^{iv}-1}$, which is analytic on $[0,1]$ ($\mu(0)=1$); and
-    $\|\Delta_\tau B\|_\infty\le2M'$.
+  - The identity is $i\tau zB'=T_\mu(\Delta_\tau B)$, with $\mu(v)=\frac{iv}{e^{iv}-1}$ analytic on $[0,1]$ ($\mu(0)=1$). The text omits the factor $i$, which
+    does not matter since only moduli are used. Also $\|\Delta_\tau B\|_\infty\le2M'$.
   - Multiplier bound: for $\psi\in C_c^\infty$ with $\psi=\mu$ on $[0,1]$, Poisson summation gives
     $\sum_j\psi(j\tau)e^{ij\theta}=\frac1\tau\sum_k\hat\psi(\frac{2\pi k-\theta}\tau)$, so
     $\|K_\tau\|_{L^1(d\theta/2\pi)}\le\frac1{2\pi}\cdot\frac1\tau\int_{\mathbb R}|\hat\psi(\theta/\tau)|d\theta=\frac1{2\pi}\|\hat\psi\|_{L^1}$, uniformly in $\tau$.
@@ -267,8 +277,9 @@ Audit numerics: `code_audit/` (`constants.py`, `extremal.py`, `t2_lower.py` and 
     $\epsilon_n=\frac12\log n+(s_0-1)\log(2A_N)+O(1)$ depends on the class.
   - Hence "valid for $s_0\lesssim\log(1/x)$" (summary table, P9 row; `NOTE.md` §7, lines 117–118) must be read as a uniformity remark.
     It is not Q6 for a class whose $s_0$ grows as $x\to0$, because $\epsilon_n$ may not depend on $E$.
-  - Remark (a) is internally inconsistent. With (N), $C_2=(\pi s_0/2)^2$, but the small-$D$ branch still needs $D_0x\to0$ with
-    $D_0=e^{O(s_0+\Lambda_0)}$, so sizes up to $x^{-1/4}$ are **not** allowed. The range stays $s_0+\Lambda_0\lesssim\log(1/x)$.
+  - In Remark (a), the clause "sizes up to $\approx x^{-1/4}$ are allowed" contradicts the caveat in the same sentence ("$D_0$ still grows
+    like $e^{O(s_0+\Lambda_0)}$ through (Mar)"). With (N), $C_2=(\pi s_0/2)^2$, but the small-$D$ branch still needs $D_0x\to0$, so sizes up to
+    $x^{-1/4}$ are **not** allowed. The range stays $s_0+\Lambda_0\lesssim\log(1/x)$.
 - Numerics: the two period-Parseval inequalities hold on 200 random and near-cancelling instances, with worst ratios $0.41$ and
   $0.52$ (Part E).
 
@@ -292,19 +303,20 @@ The condensed proof was reconstructed step by step:
   $\gamma_0:=\max\{2\Lambda_0,60\pi,120\pi C_2,271\pi M_0C_2\}$, from $T\le\frac14$, $C_2T\le\frac18$ and $3.61TM_0C_2\le0.2$.
   It also needs $\sqrt x\le1/(8C_2)$ and $B_{10}(x)=7.2\max\{(15\pi(\kappa'+1)\sqrt x)^{1/3},((\kappa'\gamma_0+\Lambda_0)x)^{1/3}\}\le3.6$.
   F4(b) applies to (Mar) here as well.
-- Numerics: Gram eigenvalues lie in $[0.912,1.083]\subset[0.8,1.2]$ and $\|K\|\le3.00\le\frac{3\pi}2$, for $k\le60$, lattice and random gaps
-  (Part D1).
+- Numerics (Part D1): Gram eigenvalues lie in $[0.912,1.083]\subset[0.8,1.2]$ and $\|K\|\le3.00\le\frac{3\pi}2$. This was tested for
+  $k\in\{5,20,60\}$, 30 gap patterns each (the lattice, and random gaps $\ge\gamma$).
 
 ### 2.17 Proposition E — VALID; cited inequality (N) verified
 - Source check of (N):
   - Erdélyi, arXiv:1602.02315v1, Theorem 2.3: $\|f\|_{[0,1]}\le\frac{\pi n}2\|f\|_{L^2[0,1]}$ for
     $f\in\mathcal T_n=\{\sum_{j\le n}a_je^{i\lambda_jt}:a_j\in\mathbb C,\ \lambda_1<\dots<\lambda_n\}$, the sup taken over the whole closed interval.
-  - Published as T. Erdélyi, *Inequalities for exponential sums*, Sb. Math. 208 (2017), no. 3, 433–464 (Mat. Sb. 208:3, 127–160),
-    Theorem 2.1.3 there.
+  - Published as T. Erdélyi, *Inequalities for exponential sums*, Sb. Math. 208 (2017), no. 3, 433–464 (Mat. Sb. 208:3, 132–164),
+    Theorem 2.1.3 there. This was checked in the author's version dated November 8, 2016, whose proof applies Theorem 2.1.1 in the
+    same way.
   - Proof: (1.5), $|f(0)|\le\frac{\pi n}2\|f\|_{L^2[0,1]}$ for $\mathrm{Re}\lambda\ge0$, which contains $\mathcal T_n$. This is Denisov's constant
     (S. Denisov, Proc. AMS 144 (2016) 1029–1039), extended by Erdélyi via Kós's method and Lachance–Saff–Varga.
-  - It is applied at both ends of $[0,y]$ and $[y,1]$ (using $f(-t)\in\mathcal T_n$), and the results are added. I re-derived this step.
-  - The proof's text says "$y\in[-1,1]$" and "Theorem 2.1"; these are typos for $[0,1]$ and the endpoint inequality.
+  - The proof applies the endpoint inequality (Theorem 2.1 there, with the constant $\frac\pi2$ of (1.5) in place of $(\gamma+\varepsilon_n)^{1/2}$) on $[0,y]$
+    and on $[y,1]$ (using $f(-t)\in\mathcal T_n$), and adds the two. I re-derived this step. The proof's "$y\in[-1,1]$" is a typo for $y\in[0,1]$.
   - Fewer than $k$ active terms only improve the bound.
 - The shift-invariant-space inequality (Borwein–Erdélyi, Proc. AMS 134 (2006) 3243–3246; Thm 14.7 of 1602.02315) bounds only
   $\|f\|_{[a+\delta,b-\delta]}$. It cannot replace (N), because $\sup_I|P|$ may be attained at an endpoint.
@@ -319,9 +331,11 @@ The condensed proof was reconstructed step by step:
 - The example $(1+e^{i\omega t})^{n-1}$, $\omega\in2\pi\mathbb Z$, is correct (Q6 loss $\approx(n-1)\pi^2x^2/8$ for $\omega=2\pi$).
 
 ### 2.19 Consistency of `NOTE.md` §7 with `constructor_A.md`
-- Line 100: F1.
-- Lines 113–115: P8 omits $\sigma\le16\pi L_0$ (F7), and "$L_0=2$" is exact only for the limit object (approximants: $\le2.09$).
+- Lines 100–101: F1.
+- Lines 112–115: P8 omits $\sigma\le16\pi L_0$ (F7), and "$L_0=2$" (line 114) is exact only for the limit object (approximants: $\le2.09$).
+  Line 115 still says "modulo a standard multiplier bound" (F9).
 - Lines 116–119: F5.
+- Lines 62, 72 and 123 name the author of the unrefereed 2026 preprint (F9).
 - The rest matches.
 
 ### 2.20 Audit numerics (`code_audit/`, evidence only)
@@ -331,11 +345,13 @@ The condensed proof was reconstructed step by step:
     $\frac1{n-1}\log R=0.31$ versus $1.06$ (T2) and $1.44$ (C1).
   - Part B: alternating SOCP worst-case search (superlevel-set $E$, then max of $\mathrm{Re}P(t_*)$ subject to $|P|\le1$ off $E$), for $n\in\{6,10\}$,
     spread $K(n-1)$ with $K\in\{1,4,16\}$, $x\in\{0.005,0.02\}$, equispaced and random frequencies.
-    - The largest value of $\log R/(7.2u(n-1))$ is $0.105$.
+    - Over the cases where C1 applies ($u\le\frac12$; the four cases with $7.2u=4.92$ are excluded), the largest value of
+      $\log R/(7.2u(n-1))$ is $0.105$.
     - The largest $R/T_{n-1}(\frac{1+x}{1-x})$ is $1.0022$ ($n=6$, $K=16$, $x=0.005$). This agrees with the constructor's observation that
       ratios exceed $T$ only slightly, through outliers.
-  - Part C: P9-type lattice clusters ($s_0=2$, $m\in\{3,5\}$, $D\in\{40,200\}$). $\frac1{n-1}\log R\le0.069$ and is always $<L(x)$. These
-    values of $x$ are outside P9's range ($u\le\frac12$ needs $x\lesssim10^{-4}$), so this is only a sanity check of the conclusion.
+  - Part C: P9-type lattice clusters ($s_0=2$, $m\in\{3,5\}$, $D\in\{40,200\}$, $x\in\{0.005,0.02\}$). $\frac1{n-1}\log R\le0.069$ and is
+    always $<L(x)$. These values of $x$ are outside P9's range ($u\le\frac12$ needs $x\lesssim2\cdot10^{-4}$ here), so this is only a sanity
+    check of the conclusion.
   - Parts D1, D2, E: see §§2.15–2.17.
 - `t2_lower.py`: the T2 lower bound is attained (ratio/$T=1.00000$ for $n\le64$).
 
@@ -345,13 +361,14 @@ The condensed proof was reconstructed step by step:
 OpenAlex (counts, identifiers and the two reference lists in item 2 were re-queried at the end of the audit, with identical results):
 1. `works/W2115704532` (Nazarov, *Complete version of Turán's lemma …*, OTAA 113 (2000) 239–246): `cited_by_count` 21.
    `filter=cites:W2115704532` returns 20 works, all read by title. None treats the interval case with small exceptional sets. The
-   2026 ones are arXiv:2608.22037 (eigenfunction non-localization on polygons), arXiv:2606.24823 (Friedland) and arXiv:2608.17197.
+   2026 ones are arXiv:2608.22037 (eigenfunction non-localization on polygons), arXiv:2606.24823 (a modular proof of the measurable
+   Turán–Nazarov inequality) and arXiv:2608.17197 (natural boundaries).
 2. Nazarov's 1993 paper (Algebra i Analiz 5:4 (1993) 3–66; St. Petersburg Math. J. 5 (1994) 663–717) is **not indexed** as a work, so
    no `cites:` query is possible.
    - `title.search`: "exponential polynomials uncertainty" → 1 (unrelated); "Local estimates of exponential polynomials" → 0;
      "Local estimates for exponential polynomials" → 0; "estimates exponential polynomials applications inequalities uncertainty" → 0.
-   - The reference lists of W2021639831 (Jaming, J. Approx. Theory 149 (2007), 13 indexed references) and W7165789510 (Friedland
-     2026, 11 indexed references) do not contain it.
+   - The reference lists of W2021639831 (Jaming, J. Approx. Theory 149 (2007), 13 indexed references) and W7165789510 (the 2026
+     preprint arXiv:2606.24823, 11 indexed references) do not contain it.
    - Proxy for citing works: `fulltext.search:"Local estimates for exponential polynomials"` → 196 (newest 60 read). Intersected with
      title/abstract "Remez" → 16 and with "Turan" → 14 (all read).
 3. `filter=cites:W2091906515` (Borwein–Erdélyi, *Pointwise Remez- and Nikolskii-type inequalities for exponential sums*, Math. Ann. 316
@@ -395,8 +412,8 @@ Sources read in full or in the relevant part:
   - No statement with $B(0+)=0$ was found in the paper's restatements or in works citing it.
 - **Nazarov, OTAA 113 (2000)**: the complete Turán lemma on $\mathbb T$ (integer frequencies), $e^{A(n-1)\mu(\mathbb T\setminus E)}$. This is the
   input of P3.
-- **Borwein–Erdélyi, Math. Ann. 316 (2000), Thm 2.1**, and Erdélyi Sb. Math. 2017, Thm 14.5 (survey numbering):
-  $\sup|f(0)|=e^{\Theta(\min\{ns,(ns)^2\})}$ over $f=a_0+\sum a_je^{\lambda_jt}$ with $|\{|f|\le1\}\cap[-1,1]|\ge2-s$.
+- **Borwein–Erdélyi, Math. Ann. 316 (2000), Thm 2.1**: $\sup|f(0)|=e^{\Theta(ns)}$ for $s\in(0,\frac12]$, over $f=a_0+\sum a_je^{\lambda_jt}$ with
+  $|\{|f|\le1\}\cap[-1,1]|\ge2-s$. Erdélyi's survey (arXiv:1602.02315, Thm 14.5) states it as $e^{\Theta(\min\{ns,(ns)^2\})}$.
   - This is for **real** exponents and coefficients, pointwise at an interior point.
   - It does not cover purely imaginary exponents with complex coefficients, nor the sup over the closed interval, so it overlaps none
     of T1/C1/T2.
@@ -404,8 +421,8 @@ Sources read in full or in the relevant part:
 - **The unrefereed 2026 preprint arXiv:2607.10501v2, Thm 1.1**: near-endpoint extrapolation with exponent $O(k\sqrt\delta)$. P4(i) is
   its rephrasing. The preprint notes (its §1.2.2) that Nazarov's lemma loses $e^{O(k)}$ near the endpoint; it does not treat
   measurable exceptional sets.
-- **Friedland, arXiv:2606.24823** (unrefereed 2026 preprint): a modular proof of the measurable Turán–Nazarov inequality with the sharp
-  exponent $m-1$. "No sharpness is claimed for the absolute constant in the algebraic base", so there is no $B(0+)=0$.
+- **An unrefereed 2026 preprint, arXiv:2606.24823**: a modular proof of the measurable Turán–Nazarov inequality with the sharp
+  exponent $m-1$. It states that "No sharpness is claimed for the absolute constant in the algebraic base", so there is no $B(0+)=0$.
 - **Other recent work**: fractal Turán–Nazarov (arXiv:2607.17505, integer frequencies, Hausdorff content), observability papers
   (2610.31876, 2607.26904) and Friedland–Yomdin (metric span). None concerns sets of small measure with $B(0+)=0$.
 
@@ -424,10 +441,10 @@ Sources read in full or in the relevant part:
   E close to the whole interval I") remains the latest explicit statement.
 
 ## 4. Required fixes (fully specified)
-- **F1 (C1; `NOTE.md` §7 line 100).**
+- **F1 (C1; `NOTE.md` §7 lines 100–101).**
   - In `constructor_A.md` §2 (consequences of C1), item (ii), replace "which is $o(n)$ uniformly over all $P$ with
     $\Lambda(P)|E|=o(n)$" by "which is $\le7.2\sqrt x\,(n-1)+o(n)$ uniformly over families with $\Lambda(P)|E|=o(n)$".
-  - In consequence (iii), and in `NOTE.md` line 100, replace "$\Lambda(P)|E|\ge(c/7.2)^3(n-1)$" by
+  - In consequence (iii), and in the first half of `NOTE.md` lines 100–101, replace "$\Lambda(P)|E|\ge(c/7.2)^3(n-1)$" by
     "$\Lambda(P)|E|\ge\min\{\frac18,(c/7.2)^3\}(n-1)$ (for $|E|<\min\{\frac14,(c/7.2)^2\}$)". The reason is that C1 says nothing when
     $\Lambda x/(n-1)>\frac18$, and $(c/7.2)^3>\frac18$ once $c>3.6$.
 - **F2 (Lemma CC).** After "On $Y$, $B\ne0$", insert: "except on the finite set $\{A=B=0\}\cap I$, which we discard. If $B\ne0$ then
@@ -455,16 +472,22 @@ Sources read in full or in the relevant part:
   - "MV mean value in the form $|\int_0^T|\sum a_ge^{i\omega_gt}|^2-T\|a\|^2|\le\frac{3\pi}\gamma\|a\|^2$, from MV Thm 1";
   - "the bilinear Hilbert bound $\frac{3\pi}{2\gamma}\|u\|\|v\|$ ($iK$ Hermitian) may replace $\frac{6\pi}\gamma$".
   Apply F4(b).
-- **F7 (P8′; `NOTE.md` lines 113–115).** Add the hypothesis $\sigma\le16\pi L_0$, which holds in instances (a)–(c) since $\sigma\le1$. It is
-  needed for $\sigma\le D$ in the branch $D\ge16\pi L_0$ (P8 step (3)) and for the spread bound in the branch $D<16\pi L_0$. Write
-  "$L_0=2.1$" for the approximants in instance (a).
-- **F8 (optional, E(b)).** The factor $x$ can be removed. Apply (b) with $F\subset F'$, $|F'|=x':=\max\{x,e^{-\sqrt n}\}$; this gives
+- **F7 (P8′; `NOTE.md` lines 112–115).** Add the hypothesis $\sigma\le16\pi L_0$, which holds in instances (a)–(c) since $\sigma\le1$. It is
+  needed for $\sigma\le D$ in the branch $D\ge16\pi L_0$ (P8 step (3)) and for the spread bound in the branch $D<16\pi L_0$. In `NOTE.md`
+  line 114 write "$L_0=2.1$": the approximants used in the proof have $L\le2.086$, and $L=2$ holds only for the limit object.
+- **F8 (optional, E(b)).** The factor $x$ can be removed. For $n$ so large that $2e^{-\sqrt n}<x_0$, apply (b) to $F'\supset F$ with
+  $|F'|=x':=\max\{x,e^{-\sqrt n}\}$. Since $x'\ge e^{-\sqrt n}$ and $B^*$ is nondecreasing, this gives
   $\int_{I\setminus F}|P|^2\ge e^{-2B^*(2x)n-\eta_n'}\int_I|P|^2$ with $\eta_n'=2\epsilon_n+\sqrt n+2nB^*(2e^{-\sqrt n})=o(n)$.
 - **F9 (citations, tags, writing rule).**
-  - Cite (N) as "T. Erdélyi, Sb. Math. 208 (2017) 433–464, Thm 2.1.3 (= arXiv:1602.02315v1, Thm 2.3); constant from S. Denisov, Proc. AMS
-    144 (2016) 1029–1039". Delete "as quoted in … Lemma 2.2; to be checked against the source by the auditor".
-  - In the P8 row of the summary table and in instance (c), delete "modulo a standard multiplier bound", since the bound is proved in
-    §2.14 by Poisson summation.
-  - Writing rule: in `constructor_A.md` (§0 rows P4/P5; §5; §6.1) and `NOTE.md` (§7 line 123), refer to arXiv:2607.10501v2 neutrally, as
-    "an unrefereed 2026 preprint (arXiv:2607.10501v2, Thm 1.1)", instead of by author name.
+  - In `constructor_A.md` lines 415–416, cite (N) as "T. Erdélyi, Sb. Math. 208 (2017) 433–464, Thm 2.1.3 (= arXiv:1602.02315v1,
+    Thm 2.3); constant $\frac\pi2$ from S. Denisov, Proc. AMS 144 (2016) 1029–1039". Delete "as quoted in … Lemma 2.2; to be checked
+    against the source by the auditor".
+  - Delete "modulo a standard multiplier bound" in `constructor_A.md` line 25 (P8 row) and in `NOTE.md` line 115. In
+    `constructor_A.md` line 354, replace "[proved, modulo this standard multiplier bound]" by "[proved]" and add the two-line
+    Poisson-summation proof of §2.14 above.
+  - Writing rule (the audit brief: refer to unrefereed preprints neutrally). Refer to arXiv:2607.10501v2 as "an unrefereed 2026 preprint
+    (arXiv:2607.10501v2, Thm 1.1)" and drop the author's name. This affects `constructor_A.md` lines 18–19 (§0 rows P4/P5), 128–129
+    (§5 heading and cited result), 415 (§6.1) and 449 (§6.3, failed route F4), and `NOTE.md` lines 62, 72 and 123.
   - (R): keep "numbering to be checked", or cite the form quoted in Borwein–Erdélyi, Math. Ann. 316 (2000), §1.
+- **F11 (notation).** `constructor_A.md` uses $C_Z$ for two different constants: the preprint's constant in (Z) (§5, $C_Z=2\sqrt2$) and
+  $2\pi(1+C_H)$ in Lemma W and Lemma RF(b) (§5ter). Rename the latter $C_W$.

@@ -1,3 +1,16 @@
 (3) nearest zero of phi (i.e. nearest zero of p other than a, after translation)
    n=  8 uniform disc            : first zero in (10.542,10.550], |z|=  10.546 (zero 10.349+2.032j), |z|/n=1.318, 0.29sqrt(n)=0.820
    n=  8 uniform circle          : first zero in (7.099,7.105], |z|=   7.104 (zero -3.594+6.128j), |z|/n=0.888, 0.29sqrt(n)=0.820
+   n=  8 two clusters +-1        : first zero in (7.068,7.073], |z|=   7.071 (zero 7.071-0.028j), |z|/n=0.884, 0.29sqrt(n)=0.820  [Bessel j_(nu,1), nu=(n-1)/2: 6.988]
+   n=  8 equispaced [-1,1]       : first zero in (21.935,21.951], |z|=  21.947 (zero -21.947+0.000j), |z|/n=2.743, 0.29sqrt(n)=0.820
+   n=  8 roots of unity          : first zero in (11.281,11.290], |z|=  11.285 (zero -4.318-10.426j), |z|/n=1.411, 0.29sqrt(n)=0.820
+   n=  8 one at -1, rest near +1 : first zero in (7.563,7.569], |z|=   7.563 (zero 5.635+5.045j), |z|/n=0.945, 0.29sqrt(n)=0.820
+   n=  8 three clusters          : first zero in (7.440,7.446], |z|=   7.443 (zero -6.482-3.659j), |z|/n=0.930, 0.29sqrt(n)=0.820
+   n= 16 uniform disc            : first zero in (17.259,17.271], |z|=  17.260 (zero 17.133-2.094j), |z|/n=1.079, 0.29sqrt(n)=1.160
+   n= 16 uniform circle          : first zero in (13.701,13.711], |z|=  13.708 (zero -13.684-0.811j), |z|/n=0.857, 0.29sqrt(n)=1.160
+   n= 16 two clusters +-1        : first zero in (11.965,11.974], |z|=  11.969 (zero 11.969-0.048j), |z|/n=0.748, 0.29sqrt(n)=1.160  [Bessel j_(nu,1), nu=(n-1)/2: 11.657]
+   n= 16 equispaced [-1,1]       : no zero with |u| < 42
+   n= 16 roots of unity          : first zero in (23.022,23.040], |z|=  23.036 (zero 19.154-12.798j), |z|/n=1.440, 0.29sqrt(n)=1.160
+   n= 16 one at -1, rest near +1 : first zero in (12.775,12.784], |z|=  12.777 (zero -7.424+10.399j), |z|/n=0.799, 0.29sqrt(n)=1.160
+   n= 16 three clusters          : first zero in (12.765,12.775], |z|=  12.770 (zero -11.120-6.279j), |z|/n=0.798, 0.29sqrt(n)=1.160
+   n= 32 uniform disc            : first zero in (33.308,33.333], |z|=  33.323 (zero 15.722-29.381j), |z|/n=1.041, 0.29sqrt(n)=1.640
