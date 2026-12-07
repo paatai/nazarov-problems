@@ -288,6 +288,8 @@ We use the following standard facts; see \cite[Chapter~IV, \S2]{SW71} and \cite[
 and $n+2l-1\ge1+2l$. (b) Jensen's inequality for the probability measure $\Ha^{n-2}/((n-1)\omega_{n-1})$ on $S_u$ gives $(Rg)^2\le R(g^2)$, and $\int R(g^2)\,d\sigma=\int g^2\,R1\,d\sigma=\int g^2\,d\sigma$ by Lemma~\ref{l:selfadj}. The formula for $Rg$ follows from (H6) and the boundedness of $R$. (c) By (H1) the odd components of $g$ vanish, and by (b) and (H6), $v_{n,k}g_k=0$ for even $k$, so $g_k=0$ by (a).
 \end{proof}
 
+For $n=3$ the exponent in (a) is sharp: $v_{3,2l}=\binom{2l}{l}4^{-l}\sim(\pi l)^{-1/2}$. (The display following \cite[(2.1)]{FNRZ11} gives the order $k^{-(d-2)}$; we only use the bound~(a).)
+
 \section{The monotone quantity and periodic points}\label{s:periodic}
 
 \begin{lemma}\label{l:mono}
@@ -331,7 +333,7 @@ For a bounded Borel function $\rho\ge0$ on $\Sp$ let $K_\rho=\{r\theta:\ \theta\
 \[\int\rho_{IK}\,d\sigma=\frac1{n-1}\int\rho_K^{n-1}R_01\,d\sigma=\omega_{n-1}\int\rho_K^{n-1}\,d\sigma>0,\]
 and $(\int\rho_{IK}\,d\sigma)^n\le\sigma(\Sp)^{n-1}\int\rho_{IK}^n\,d\sigma$.
 
-\emph{The chain.} The proofs of Corollary~\ref{c:lutwak}, Lemma~\ref{l:dualmink} and Lemma~\ref{l:mono} apply verbatim, with the equality case $\rho_{I^2K}=c\rho_K$ almost everywhere, and the proof of Lemma~\ref{l:linear} applies to Borel sets, so $\beta(TK)=\beta(K)$. Since $\rho_{I^mK}=\rho_{TK}$ almost everywhere, the previous paragraph gives $\rho_{I^{m+1}K}=\rho_{I(TK)}$ almost everywhere, so $\beta(I^mK)=\beta(TK)=\beta(K)$. As in the proof of Theorem~A, $I^2K=cK$ up to a null set. By \cite[Remark~1.4]{MSY25}, $K$ can be modified on a null set so that it becomes a centred ellipsoid.
+\emph{The chain.} The proofs of Corollary~\ref{c:lutwak}, Lemma~\ref{l:dualmink} and Lemma~\ref{l:mono} apply verbatim, with the equality case $\rho_{I^2K}=c\rho_K$ almost everywhere, and the proof of Lemma~\ref{l:linear} applies to Borel sets, so $\beta(TK)=\beta(K)$. Since $\rho_{I^mK}=\rho_{TK}$ almost everywhere, the previous paragraph gives $\rho_{I^{m+1}K}=\rho_{I(TK)}$ almost everywhere, so $\beta(I^mK)=\beta(TK)=\beta(K)$. As in the proof of Theorem~A, $I^2K=cK$ up to a null set. By \cite[Remark~1.4]{MSY25}, \cite[Theorem~1.1]{MSY25} holds for star-shaped bounded Borel sets in $\R^n$, $n\ge3$, satisfying $I^2K=cK$ up to null sets: such a set with $\abs K>0$ can be modified on a null set so that it becomes a centred ellipsoid. This proves the claim.
 \end{remark}
 
 \section{Twisted equations}\label{s:twist}

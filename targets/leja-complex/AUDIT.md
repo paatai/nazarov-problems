@@ -51,3 +51,9 @@ From `blind_statements.md`, `NOTE.md` §§1–3 and [AN] only, own proofs. **L1,
 - **N162: PARTIAL** — open: polynomial growth for general uniformly perfect K ⊂ ℂ (reduced to CKL_sep; next cases: two circles, analytic curves,
   τ-Leja on the disc).
 
+## Literature correction (paper audit 2 of `paper/leja-complex`, bc-10c3727b…; recorded 2026-12-07 13:06 PT)
+Irigoyen, Ann. Polon. Math. 119 (2017) 23–47 (arXiv:1411.5527), Theorem 1.3 and Corollary 1.4: Λ_N = O(N^{1+2A/ln 2}) for the images Φ(η_j) of a
+disc Leja sequence (started on 𝕋) under the exterior conformal map Φ onto ℂ̄ ∖ K, where ∂K is an Alper-smooth Jordan curve. These points are in
+general not Leja sequences of K, so Theorems A–C remain new as far as we can tell, but novelty statements must be restricted to Leja and τ-Leja
+sequences (missed by the openness check and the hostile audit). The N162 sheet's "Previous results" is corrected.
+

@@ -1,4 +1,5 @@
-"""Numerical checks (evidence only) of Lemma 1, Lutwak's identity and the linear rule in R^3 (Section 8.1 of the paper).
+"""Numerical checks (evidence only) of Lemma 3.1, Lutwak's identity (Corollary 2.6) and the linear rule (Lemma 2.3)
+in R^3 (Section 8.1 of the paper).
 
 Test bodies: the ball, an ellipsoid, random exp-polynomials with odd terms, unions of off-centre balls,
 a Hoelder-1/2 body and a spiky body (all but the first two are not ellipsoids, most are not origin-symmetric),
@@ -7,9 +8,9 @@ on a randomly rotated sphere grid; also an explicit check of the linear rule and
 Usage: python3 lemma1_check.py [fine|coarse]   (single-threaded; about 80 s for "fine").
 
   rho_{IK}(u) = (1/2) int_{S^2 cap u^perp} rho_K^2          (n = 3)
-  Lemma 1:      |IK|^3 <= |K|^2 |I^2 K|,  i.e.  beta(K) <= beta(IK),  beta(K) = |IK| / |K|^2
-  Lutwak:       |IK| = V~_1(K, I^2 K) = (1/3) int rho_K^2 rho_{I^2 K}
-  Lemma 2.1:    rho_{I(AK)}(u) = |det A| rho_{IK}(A^t u)   (rho extended (-1)-homogeneously)
+  Lemma 3.1:    |IK|^3 <= |K|^2 |I^2 K|,  i.e.  beta(K) <= beta(IK),  beta(K) = |IK| / |K|^2
+  Cor. 2.6:     |IK| = V~_1(K, I^2 K) = (1/3) int rho_K^2 rho_{I^2 K}
+  Lemma 2.3:    rho_{I(AK)}(u) = |det A| rho_{IK}(A^t u)   (rho extended (-1)-homogeneously)
 
 Single-threaded numpy; nested great-circle quadrature (no interpolation).
 """
@@ -177,8 +178,8 @@ def main():
               f"{r['ratio']:20.10f} {r['lut']:15.2e}")
     print(f"# max |IK|^3/(|K|^2|I^2K|) over non-ellipsoids should be < 1; max over all = {worst:.10f}")
 
-    # Lemma 2.1 pointwise and GL-invariance of beta
-    print("\n# Lemma 2.1: rho_{I(AK)}(u) vs |det A| rho_{IK}(A^t u)  and  beta(AK) vs beta(K)")
+    # Lemma 2.3 pointwise and GL-invariance of beta
+    print("\n# Lemma 2.3: rho_{I(AK)}(u) vs |det A| rho_{IK}(A^t u)  and  beta(AK) vs beta(K)")
     for name, rho in [bodies[3], bodies[8], bodies[12]]:
         while True:
             A = RNG.standard_normal((3, 3)) * 0.3 + np.eye(3)
@@ -195,7 +196,7 @@ def main():
         relerr = np.max(np.abs(got - pred) / pred)
         bK = vol(make_I(rho, M)(X), W) / vol(rho(X), W) ** 2
         bAK = vol(make_I(rAK, M)(X), W) / vol(rAK(X), W) ** 2
-        print(f"{name:34s} cond(A)={np.linalg.cond(A):5.2f}  max rel err (Lemma 2.1) = {relerr:.2e};"
+        print(f"{name:34s} cond(A)={np.linalg.cond(A):5.2f}  max rel err (Lemma 2.3) = {relerr:.2e};"
               f"  beta(K)={bK:.6f}  beta(AK)={bAK:.6f}  rel diff={abs(bAK - bK) / bK:.1e}")
 
     # three-step chain beta(K) <= beta(IK) <= beta(I^2 K) on a coarse grid (needs |I^3 K|)

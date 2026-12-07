@@ -141,4 +141,6 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
   - |Q(a)|, Λ′ and Λ_n for disc Leja sequences started at a ∈ {0.3, 0.7, 0.9}.
 
 ## Status
-**Awaiting two independent paper audits** (running: auditor 1 bc-d6f881e5…, auditor 2 bc-10c3727b…).
+**Paper audit 2: PASS WITH MINOR REVISIONS** (R1 Hauke equation numbers; R2 Pouchol conditional at line 120; R3 published versions of
+[Ha], [Ir], [Ch15]; R4 novelty restricted to Leja/τ-Leja sequences, citing Irigoyen's bound for conformal images of disc Leja points).
+Paper audit 1 (bc-d6f881e5…) running; revisions will be applied together after it.

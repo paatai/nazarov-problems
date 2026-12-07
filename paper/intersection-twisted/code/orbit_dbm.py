@@ -12,7 +12,7 @@ group of K; averaging over the group gives an optimal M = diag(1, 1, t) up to sc
     d_BM(K, B_3) = min_{t > 0} max_g [rho(g) sqrt(q_t(g))] / min_g [rho(g) sqrt(q_t(g))],  q_t(g) = sin^2 g + t cos^2 g,
 with g the colatitude. The ratio is quasiconvex in t; a scan in log t followed by golden-section refinement finds the minimum.
 
-Initial body: B_3 union the cylinder {|x'| <= r, |x_3| <= ell} with ell = E0 / (1.5 r^2), E0 = excess volume fraction.
+Initial body: B_3 union the cylinder Z(r, ell) = {|x'| <= r, |x_3| <= ell} with ell = E0 / (1.5 r^2), i.e. E0 = |Z(r, ell)| / |B_3|.
 Usage: python3 orbit_dbm.py r E0 [E0 ...]      e.g.  python3 orbit_dbm.py 0.03 0.925 0.95   (single-threaded, ~10 s)
 """
 import os
