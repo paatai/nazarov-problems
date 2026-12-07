@@ -121,11 +121,11 @@ Almost surely the following hold.
 Part~(c) refines the observation of \cite[Remark~12.3]{Iva1} that a vertex of degree one forces a loop saddle, and part~(d) sharpens the bound $\deg\ge3$ of \cite[Lemma~7.5]{Iva1}. Our second theorem is a soft realisation principle. For an entire function $g$ we write $U_g=\log|g|-\frac12|z|^2$ and $B_g(a)$ for the basin of a zero $a$ of $g$ under the gradient flow of $U_g$.
 
 \begin{theorem}[soft realisation]\label{thm:soft}
-Let $g$ be an entire function, let $F$ be a finite nonempty set of zeros of $g$, and put $X_g=\bigcup_{a\in F}\overline{B_g(a)}$ and $\Gamma_g=\bigcup_{a\in F}\partial B_g(a)$. Assume:
+Let $g$ be an entire function, let $F$ be a finite nonempty set of zeros of $g$, and put $\mathcal B_g=\bigcup_{a\in F}\overline{B_g(a)}$ and $\Gamma_g=\bigcup_{a\in F}\partial B_g(a)$. Assume:
 \begin{itemize}
 \item[(S1)] every $a\in F$ is a simple zero of $g$;
 \item[(S2)] the basins $B_g(a)$, $a\in F$, are bounded;
-\item[(S3)] all critical points of $U_g$ on $X_g$ are nondegenerate;
+\item[(S3)] all critical points of $U_g$ on $\mathcal B_g$ are nondegenerate;
 \item[(S4)] no saddle--saddle connection of $U_g$ is contained in $\Gamma_g$.
 \end{itemize}
 Then $\Gamma_g$, with the local maxima of $U_g$ on it as vertices, is a finite plane multigraph, $(\Gamma_g,\{B_g(a):a\in F\})$ is an admissible configuration, and there are $R,\eps>0$ such that this configuration occurs in every $f$ in the almost sure set $\cP_1$ of Section~\textup{\ref{sec:prelim}} with $\sup_{|z|\le R}|f-g|\le\eps$. In particular it occurs with positive probability.
@@ -279,7 +279,7 @@ Let $\Gamma$ be a finite plane multigraph whose edges are smooth open arcs, and 
 \end{lemma}
 
 \begin{proof}
-A face whose boundary meets $e$ meets the two components of $D(p,\rho)\setminus e$ for some $p\in e$ and small $\rho$, so it is one of the faces on the two sides of $e$; conversely, these faces have $e$ on their boundary. So the faces on the two sides of $e$ coincide if and only if $e$ lies on the boundary of exactly one face, that is, by (P4), if and only if $e$ lies on no cycle.
+A face whose boundary meets $e$ meets one of the two components of $D(p,\rho)\setminus e$ for some $p\in e$ and small $\rho$, so it is one of the faces on the two sides of $e$; conversely, these faces have $e$ on their boundary. So the faces on the two sides of $e$ coincide if and only if $e$ lies on the boundary of exactly one face, that is, by (P4), if and only if $e$ lies on no cycle.
 \end{proof}
 
 \section{The structure of the skeleton}\label{sec:structure}
@@ -348,9 +348,9 @@ Let $s$ be a loop saddle with bulb $\Omega$. Then $\Omega$ contains a zero if an
 \end{proposition}
 
 \begin{proof}
-Let $H$ be the finite graph obtained from $K_{\rm in}=K\cap\overline\Omega$ by declaring $s$ a vertex; its edges are the edges of $K$ contained in $\Omega$ and the edge $\sigma_{\rm in}\cup\{s\}$ from $m_{\rm in}$ to $s$. By Lemma~\ref{lem:bulb}(ii), $H$ is connected, and $s$ has degree one in $H$, so no cycle of $H$ passes through $s$. If $b\in\Omega$ is a zero, then, as in the proof of part~(c), $B(b)\subset\Omega$ and $\partial B(b)\subset K_{\rm in}$. Since $B(b)$ is a bounded face of the finite plane multigraph $\partial B(b)$, this graph is not a forest, so $K_{\rm in}$ contains a cycle. Conversely, let $Z$ be a cycle of $H$. Then $Z\subset K_{\rm in}\setminus\{s\}\subset\Omega$, and the interior of $Z$ lies in $\Omega$, because the connected unbounded set $\C\setminus\Omega$ does not meet $Z$. The interior of $Z$ is a nonempty open set and $K$ is a locally finite union of arcs, so the interior of $Z$ meets a basin $B(b)$; since $B(b)$ is connected and disjoint from $Z$, it lies in the interior of $Z$, and $b\in\Omega$.
+Let $H$ be the finite graph obtained from $K_{\rm in}=K\cap\overline\Omega$ by declaring $s$ a vertex; its edges are the edges of $K$ contained in $\Omega$ and the edge $\sigma_{\rm in}\cup\{s\}$ from $m_{\rm in}$ to $s$. By Lemma~\ref{lem:bulb}(ii), $H$ is connected, and $s$ has degree one in $H$, so no cycle of $H$ passes through $s$. If $b\in\Omega$ is a zero, then, as in the proof of Theorem~\ref{thm:structure}(c), $B(b)\subset\Omega$ and $\partial B(b)\subset K_{\rm in}$. Since $B(b)$ is a bounded face of the finite plane multigraph $\partial B(b)$, this graph is not a forest, so $K_{\rm in}$ contains a cycle. Conversely, let $Z$ be a cycle of $H$. Then $Z\subset K_{\rm in}\setminus\{s\}\subset\Omega$, and the interior of $Z$ lies in $\Omega$, because the connected unbounded set $\C\setminus\Omega$ does not meet $Z$. The interior of $Z$ is a nonempty open set and $K$ is a locally finite union of arcs, so the interior of $Z$ meets a basin $B(b)$; since $B(b)$ is connected and disjoint from $Z$, it lies in the interior of $Z$, and $b\in\Omega$.
 
-If $\Omega$ contains no zero, $H$ is a finite tree with at least the two vertices $s$ and $m_{\rm in}$. It has at least two leaves, so it has a leaf $m\ne s$. Every edge of $K$ at $m\in\Omega$ lies in $\overline\Omega$, since $J_s\cap K=\{s\}$, so $\deg(m)=\deg_H(m)=1$. The last statement follows from this and part~(c) of Theorem~\ref{thm:structure}.
+If $\Omega$ contains no zero, $H$ is a finite tree with at least the two vertices $s$ and $m_{\rm in}$. It has at least two leaves, so it has a leaf $m\ne s$. Every ascending separatrix that starts at $m\in\Omega$ lies in $\Omega$, because $\Omega$ is invariant; it belongs either to an edge of $K$ contained in $\Omega$ or, if it is $\sigma_{\rm in}$, to the edge $\sigma_{\rm in}\cup\{s\}$ of $H$. Hence $\deg(m)=\deg_H(m)=1$. The last statement follows from this and part~(c) of Theorem~\ref{thm:structure}.
 \end{proof}
 
 \section{Configurations}\label{sec:config}
@@ -374,21 +374,21 @@ Since $e_s\subset\partial B(a)$ for some $a\in F$, we have $a\in\{a_1(s),a_2(s)\
 \end{proof}
 
 \begin{remark}\label{rem:readings}
-Question~12.5 speaks of finite parts of the skeleton. We read them as patches, which carry the information which faces are basins. Without this information one may ask for a finite plane multigraph $\Gamma_0$ such that almost surely no finite subgraph of $K$ (a finite union of closed edges, with the vertices on it) is equivalent to $\Gamma_0$. Such a $\Gamma_0$ gives an affirmative answer to Question~\ref{q:main}. Indeed, adding finitely many edges we can embed $\Gamma_0$ in a connected finite plane multigraph $\Gamma$ in which every edge lies on the boundary of a bounded face, for instance by joining the components of $\Gamma_0$ by arcs and surrounding the result by a cycle joined to it. The bounded faces of the connected graph $\Gamma$ are simply connected, so $\Gamma$ with all bounded faces marked is admissible, and it is excluded almost surely, because the graph of every patch is a finite subgraph of $K$.
+Question~12.5 speaks of finite parts of the skeleton. We read them as patches, which carry the information which faces are basins. Without this information one may ask for a finite plane multigraph $\Gamma_0$ without isolated vertices such that almost surely no finite subgraph of $K$ (a finite union of closed edges, with the vertices on it) is equivalent to $\Gamma_0$. Such a $\Gamma_0$ gives an affirmative answer to Question~\ref{q:main}. Indeed, adding finitely many edges we can embed $\Gamma_0$ in a connected finite plane multigraph $\Gamma$ in which every edge lies on the boundary of a bounded face, for instance by joining the components of $\Gamma_0$ by arcs and surrounding the result by a cycle joined to it. The bounded faces of the connected graph $\Gamma$ are simply connected, so $\Gamma$ with all bounded faces marked is admissible, and it is excluded almost surely, because the graph of every patch is a finite subgraph of $K$.
 \end{remark}
 
 \section{Soft realisation}\label{sec:soft}
 
-Throughout this section $g$, $F$, $X_g$ and $\Gamma_g$ are as in Theorem~\ref{thm:soft}, and (S1)--(S4) hold. We use the notation of Section~\ref{sec:prelim} for $g$: $\delta_j(s)$, $\sigma_i(s)$, $n_g(s,a)$, $e_s$ and so on. Now a descending separatrix need not terminate at a zero, and an ascending one need not start at a local maximum. Let $\cS_\Gamma$ and $\cM_\Gamma$ be the sets of saddles and local maxima of $U_g$ on $\Gamma_g$.
+Throughout this section $g$, $F$, $\mathcal B_g$ and $\Gamma_g$ are as in Theorem~\ref{thm:soft}, and (S1)--(S4) hold. We use the notation of Section~\ref{sec:prelim} for $g$: $\delta_j(s)$, $\sigma_i(s)$, $n_g(s,a)$, $e_s$ and so on. Now a descending separatrix need not terminate at a zero, and an ascending one need not start at a local maximum. Let $\cS_\Gamma$ and $\cM_\Gamma$ be the sets of saddles and local maxima of $U_g$ on $\Gamma_g$.
 
 \subsection{The patch of \texorpdfstring{$g$}{g}}
-Near a zero $b$ of $g$ of order $k$ we have $X_g(z)=-k/\overline{(z-b)}+O(1)$, so, as in \cite[Lemma~2.2]{Iva1}, every gradient curve that comes close enough to $b$ terminates at $b$. In particular no zero of $g$ lies on the boundary of a basin, and $X_g$ contains no zero of $g$ other than the points of $F$. The sets $B_g(a)$, their closures and their boundaries are invariant under the gradient flow. Hence a gradient curve through a point of $\partial B_g(a)$ stays in this compact set, which contains no zero, and by \cite[Lemma~2.1(b)]{Iva1} it exists for all times and its limit sets in both time directions consist of critical points on $\partial B_g(a)$. These are nondegenerate by (S3), hence isolated, hence finitely many; so every such curve converges in both directions.
+Near a zero $b$ of $g$ of order $k$ we have $X_g(z)=-k/\overline{(z-b)}+O(1)$, so, as in \cite[Lemma~2.2]{Iva1}, every gradient curve that comes close enough to $b$ terminates at $b$. In particular no zero of $g$ lies on the boundary of a basin, and $\mathcal B_g$ contains no zero of $g$ other than the points of $F$. The sets $B_g(a)$, their closures and their boundaries are invariant under the gradient flow. Hence a gradient curve through a point of $\partial B_g(a)$ stays in this compact set, which contains no zero, and by \cite[Lemma~2.1(b)]{Iva1} it exists for all times and its limit sets in both time directions consist of critical points on $\partial B_g(a)$. These are nondegenerate by (S3), hence isolated, hence finitely many; so every such curve converges in both directions.
 
 \begin{lemma}\label{lem:gpatch}
 \begin{itemize}
 \item[(i)] For $a\in F$, $\partial B_g(a)$ is the union of the closed edges $\bar e_s$ over the saddles $s$ with $n_g(s,a)\ge1$. Both ascending separatrices of such a saddle start at local maxima on $\Gamma_g$, and every point of $\cM_\Gamma$ is an endpoint of such an edge.
 \item[(ii)] $\Gamma_g$, with vertex set $\cM_\Gamma$, is a finite plane multigraph, each $B_g(a)$ with $a\in F$ is one of its faces, and $(\Gamma_g,\{B_g(a):a\in F\})$ is an admissible configuration.
-\item[(iii)] If $s\in\cS_\Gamma$ and $\delta_j(s)$ does not terminate at a zero in $F$, then $\delta_j(s)\cap X_g=\emptyset$.
+\item[(iii)] If $s\in\cS_\Gamma$ and $\delta_j(s)$ does not terminate at a zero in $F$, then $\delta_j(s)\cap\mathcal B_g=\emptyset$.
 \end{itemize}
 \end{lemma}
 
@@ -405,14 +405,14 @@ If $n_g(s,a)\ge1$, say $a_j(s)=a$, then the two quadrants adjacent to $\delta_j(
 \end{proof}
 
 \subsection{Robust pieces}\label{sec:robust}
-Fix $R_0$ with $X_g\subset D(0,R_0)$ and put $R=R_0+2$ and $\|f-g\|=\sup_{|z|\le R}|f-g|$. If $\|f-g\|\le\eps$, then $|f-g|$, $|f'-g'|$ and $|f''-g''|$ are at most $2\eps$ on $\bar D(0,R_0+1)$ \cite[Lemma~8.5]{Iva1}. Hence, on every compact set $E\subset D(0,R_0+1)$ on which $g$ has no zero, $X_f\to X_g$ in $C^1(E)$ and $w_f\to w_g$ uniformly on $E$ as $\|f-g\|\to0$. We say that a statement holds \emph{for $f$ close to $g$} if it holds for all entire $f$ with $\|f-g\|\le\eps$, where $\eps>0$ depends only on $g$ and on the constants chosen before. We use the Gronwall estimate in the following form: if $X_g$ is $L$-Lipschitz on a set $N'$ and $Y$ is a $C^1$ field with $|Y-X_g|\le\kappa$ on $N'$, then
+Fix $R_0$ with $\mathcal B_g\subset D(0,R_0)$ and put $R=R_0+2$ and $\|f-g\|=\sup_{|z|\le R}|f-g|$. If $\|f-g\|\le\eps$, then $|f-g|$, $|f'-g'|$ and $|f''-g''|$ are at most $2\eps$ on $\bar D(0,R_0+1)$ \cite[Lemma~8.5]{Iva1}. Hence, on every compact set $E\subset D(0,R_0+1)$ on which $g$ has no zero, $X_f\to X_g$ in $C^1(E)$ and $w_f\to w_g$ uniformly on $E$ as $\|f-g\|\to0$. We say that a statement holds \emph{for $f$ close to $g$} if it holds for all entire $f$ with $\|f-g\|\le\eps$, where $\eps>0$ depends only on $g$ and on the constants chosen before. We use the Gronwall estimate in the following form: if $X_g$ is $L$-Lipschitz on a set $N'$ and $Y$ is a $C^1$ field with $|Y-X_g|\le\kappa$ on $N'$, then
 \begin{equation}\label{eq:gronwall}
 |\Phi^Y_t(p)-\Phi^{X_g}_t(q)|\le(|p-q|+\kappa|t|)e^{L|t|}
 \end{equation}
 as long as both orbits stay in $N'$; here $\Phi^Y_t$ is the flow of $Y$, and negative $t$ is allowed. The constants are chosen in the following order.
 
 \smallskip\noindent\emph{Step 1: $\eta$.}
-Choose $\eta\in(0,\frac12)$ such that the closed $2\eta$-neighbourhood $N_\eta$ of $X_g$ contains no zero of $g$ outside $F$ and no critical point of $U_g$ outside $\cS_\Gamma\cup\cM_\Gamma$, and such that for every $s\in\cS_\Gamma$ and every $j$ for which $\delta_j(s)$ does not terminate at a zero in $F$, the curve $\delta_j(s)$ contains a point $y_{s,j}$ with $\dist(y_{s,j},X_g)>3\eta$. This is possible by Lemma~\ref{lem:gpatch}(iii), because the zeros of $g$ are isolated, there are no critical points near the zeros, and the critical points on $X_g$ are nondegenerate, hence isolated.
+Choose $\eta\in(0,\frac14)$ such that the closed $2\eta$-neighbourhood $N_\eta$ of $\mathcal B_g$ contains no zero of $g$ outside $F$ and no critical point of $U_g$ outside $\cS_\Gamma\cup\cM_\Gamma$, and such that for every $s\in\cS_\Gamma$ and every $j$ for which $\delta_j(s)$ does not terminate at a zero in $F$, the curve $\delta_j(s)$ contains a point at distance more than $4\eta$ from $\mathcal B_g$. This is possible by Lemma~\ref{lem:gpatch}(iii), because the zeros of $g$ are isolated, there are no critical points near the zeros, and the critical points on $\mathcal B_g$ are nondegenerate, hence isolated. For such $s$ and $j$ let $y_{s,j}$ be the first point of $\delta_j(s)$, starting from $s$, at distance $4\eta$ from $\mathcal B_g$. The arc of $\delta_j(s)$ from $s$ to $y_{s,j}$ lies in the closed $4\eta$-neighbourhood of $\mathcal B_g$, hence in $D(0,R_0+1)$, and contains no zero of $g$.
 
 \smallskip\noindent\emph{Step 2: disks.}
 Choose $\delta\in(0,\eta)$ and $r_m\in(0,\eta)$, $m\in\cM_\Gamma$, such that the closed disks $D_a=\bar D(a,\delta)$, $a\in F$, and $D_m=\bar D(m,r_m)$, $m\in\cM_\Gamma$, are pairwise disjoint, $D_a$ satisfies the hypotheses of \cite[Lemma~8.3]{Iva1} for $g$ (exactly one zero of $g$ in $D_a$, $|g'(z)|>|z|\,|g(z)|$ on $D_a$, and $\ip{\nabla U_g(z)}{z-a}>0$ on $\partial D_a$), and $D_m$ satisfies the hypotheses of \cite[Lemma~8.4]{Iva1} for $g$ ($g\ne0$ and $|w_g|<1$ on $D_m$, and $\ip{\nabla U_g(z)}{z-m}<0$ on $\partial D_m$). This is possible since $a$ is a simple zero, so that $(z-a)L_g(z)\to1$ as $z\to a$, and since $m$ is a nondegenerate local maximum. The hypotheses are strict inequalities on compact sets, so by Rouch\'e's theorem and the convergence above they hold for $f$ close to $g$. Hence, for $f$ close to $g$:
@@ -453,24 +453,24 @@ For $f$ close to $g$, all $s\in\cS_\Gamma$ and $i,j\in\{1,2\}$:
 \begin{itemize}
 \item[(a)] $\sigma_i(s(f))$ starts at $m_i(s)(f)$;
 \item[(b)] if $\delta_j(s)$ terminates at a zero $a\in F$, then $\delta_j(s(f))$ terminates at $a(f)$;
-\item[(c)] if $\delta_j(s)$ does not terminate at a zero in $F$, then $\delta_j(s(f))$ contains a point at distance more than $2\eta$ from $X_g$.
+\item[(c)] if $\delta_j(s)$ does not terminate at a zero in $F$, then $\delta_j(s(f))$ contains a point at distance more than $2\eta$ from $\mathcal B_g$.
 \end{itemize}
 \end{lemma}
 
 \begin{proof}
-(a) By (S), $\sigma_i(s(f))$ crosses a horizontal side of $Q_s$ within $\rho/2$ of $c_{s,i}$. By Step~4, traced upward it enters $\intr D_{m_i(s)}$, and by (M) it converges to $m_i(s)(f)$. (b) and (c): by (S), $\delta_j(s(f))$ leaves $Q_s$ at a point $p$ near $p_{s,j}$. The forward $g$-orbit of $p_{s,j}$ enters $\intr D_a$ in case~(b) and passes through $y_{s,j}$ in case~(c), in finite time. By \eqref{eq:gronwall}, the forward $f$-orbit of $p$ enters $D_a$ in case~(b), and then terminates at $a(f)$ by (Z); in case~(c) it passes within $\eta$ of $y_{s,j}$.
+(a) By (S), $\sigma_i(s(f))$ crosses a horizontal side of $Q_s$ within $\rho/2$ of $c_{s,i}$. By Step~4, traced upward it enters $\intr D_{m_i(s)}$, and by (M) it converges to $m_i(s)(f)$. (b) and (c): by (S), $\delta_j(s(f))$ leaves $Q_s$ at a point $p$ near $p_{s,j}$. The forward $g$-orbit of $p_{s,j}$ reaches a point $z_1\in\intr D_a\setminus\{a\}$ in case~(b), and it passes through $y_{s,j}$ in case~(c), since the arc of $\delta_j(s)$ from $s$ to $p_{s,j}$ lies in $Q_s\subset D(s,\eta)$; this happens in finite time. Let $A$ be the arc of this orbit from $p_{s,j}$ to $z_1$, respectively to $y_{s,j}$. It is compact, contains no zero of $g$ and lies in $D(0,R_0+1)$, in case~(c) by Step~1; so it has a compact neighbourhood $N''\subset D(0,R_0+1)\setminus\cZ_g$, on which $X_f\to X_g$ in $C^1$. By \eqref{eq:gronwall}, applied on $N''$, for $f$ close to $g$ the forward $f$-orbit of $p$ passes within any prescribed distance of the endpoint of $A$. So in case~(b) it enters $D_a$, and then terminates at $a(f)$ by (Z); in case~(c) it passes within $\eta$ of $y_{s,j}$, hence through a point at distance more than $3\eta$ from $\mathcal B_g$.
 \end{proof}
 
 \begin{lemma}[basin control]\label{lem:basins}
-For $f$ close to $g$ and every $a\in F$, the basin $B_f(a(f))$ lies in the open $\eta$-neighbourhood $U_\eta$ of $X_g$.
+For $f$ close to $g$ and every $a\in F$, the basin $B_f(a(f))$ lies in the open $\eta$-neighbourhood $U_\eta$ of $\mathcal B_g$.
 \end{lemma}
 
 \begin{proof}
 By (Z), every point of $B_f(a(f))\setminus D_a$ lies on the backward $f$-orbit of a point $q\in\partial D_a$, and $D_a\subset U_\eta$. Backward $f$-orbits of points of $\partial D_a$ do not return to $\intr D_a$, by (Z).
 
-Let $q\in C_a$. By Step~6 and \eqref{eq:gronwall}, for $f$ close to $g$ the backward $f$-orbit of $q$ stays within $\min(\mu,\eta)$ of the backward $g$-orbit of $q$, which lies in $B_g(a)$, until it enters some $D_m$, at a time $t\le T_0$; afterwards it stays in $D_m$ by (M). Since $D_m$ has radius $r_m<\eta$ and centre on $X_g$, the backward orbit lies in $U_\eta$.
+Let $q\in C_a$. By Step~6 and \eqref{eq:gronwall}, for $f$ close to $g$ the backward $f$-orbit of $q$ stays within $\min(\mu,\eta)$ of the backward $g$-orbit of $q$, which lies in $B_g(a)$, until it enters some $D_m$, at a time $t\le T_0$; afterwards it stays in $D_m$ by (M). Since $D_m$ has radius $r_m<\eta$ and centre on $\mathcal B_g$, the backward orbit lies in $U_\eta$.
 
-Let $q\in J_{s,j}$. By Step~6, the backward $f$-orbit of $q$ stays within $\eta$ of $\delta_j(s)\subset B_g(a)$ until it reaches $\intr Q_s$. By (S), afterwards it stays in $Q_s\subset D(s,\eta)$ forever, or it leaves $Q_s$ through a horizontal side, within $\rho/2$ of some $c_{s,i}$. In the latter case, by Step~4 it enters $\intr D_{m_i(s)}$, staying within $\eta$ of $\sigma_i(s)\subset X_g$, and then stays in $D_{m_i(s)}$ by (M). In all cases the backward orbit lies in $U_\eta$.
+Let $q\in J_{s,j}$. By Step~6, the backward $f$-orbit of $q$ stays within $\eta$ of $\delta_j(s)\subset B_g(a)$ until it reaches $\intr Q_s$. By (S), afterwards it stays in $Q_s\subset D(s,\eta)$ forever, or it leaves $Q_s$ through a horizontal side, within $\rho/2$ of some $c_{s,i}$. In the latter case, by Step~4 it enters $\intr D_{m_i(s)}$, staying within $\eta$ of $\sigma_i(s)\subset\mathcal B_g$, and then stays in $D_{m_i(s)}$ by (M). In all cases the backward orbit lies in $U_\eta$.
 \end{proof}
 
 \begin{corollary}\label{cor:incidences}

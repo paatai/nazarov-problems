@@ -87,4 +87,9 @@ topics; "weird"/"respectable" only in BNP and CLY) follows `audit_hostile.md` §
 - 2026-12-06 22:34 PT: paper audit 1 (bc-c7298059…) and paper audit 2 (bc-b9e02b9d…) launched (time box ~2.5 h). Blind checks of the statements beyond the
   verified list: audit 1 re-derives Lemma 7.1 / Prop. 7.2 / Remark 7.3 (order > k) and Prop. 8.2 (L^∞ partial result); audit 2 re-derives Lemma 9.1 / Prop. 9.2
   (block family) and gives a second reading of Props. 7.2, 8.2.
+- 2026-12-06 23:00 PT: paper audit 2 finished (`AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS** — main line re-derived with no mathematical error (Möbius
+  covariance, the distance and Hankel-norm limits, Theorems A and C, Corollary B); build, metadata, references and BNP credit fine; `block_family.py`,
+  `family_2x2.py` reproduce. Beyond the list, all VALID: Lemma 9.1 and Prop. 9.2 (its advance derivations match), Props. 7.2 and 8.2 (second reading), ρ* ≤ 1,
+  Remarks 4.10, 5.2, 6.4. Required: R1 (l. 121, 717) 'the threshold r₀' → 'an admissible value of r₀' (Prop. 9.2 gives only a sufficient condition); R2
+  (l. 751, 771) Λ(r) is a maximum over a/b built from one-dimensional integrals, not 'a one-dimensional integral'. Paper audit 1 pending.
 

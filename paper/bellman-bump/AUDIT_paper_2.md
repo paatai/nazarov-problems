@@ -206,7 +206,10 @@ Required change: R1 only (line 271). The optional suggestions O1–O5 are not co
 
 ### Task 4: references (lines 598–630)
 
-- All eleven entries are cited in the text, and all journal data and DOIs are correct (checked against the publishers' records).
+- All ten entries are cited in the text, on lines 49 and 58.
+- The eight DOIs resolve in Crossref to the stated authors, titles, journals, volumes, issues and pages. Crossref lists online-first
+  dates of 2021 for Lerner and 2017 for Rahm–Spencer; the print years given, 2022 and 2018, are correct.
+- The seven arXiv identifiers match their entries (arXiv API). The current NRV version is v4, as stated.
 - The NRV entry is a "preprint (2013)" and pins the arXiv version. The Zhou entry is an "unrefereed preprint (2026)".
 - The text describes no unrefereed preprint as established.
 - No company names appear anywhere except the required acknowledgment line.
@@ -232,7 +235,23 @@ Required change: R1 only (line 271). The optional suggestions O1–O5 are not co
   +2.4·10⁻⁸ and +1.3·10⁻¹¹, both nonnegative.
 - NRV's T = 100√(uv) − uv/(A+1): the Hessian is negative semidefinite on {uv ≤ 2, 0 ≤ A ≤ 1} in 20000 samples (largest normalized
   eigenvalue ≤ 2.2·10⁻¹⁶). See also the analytic proof under 2(b).
-- Theorems 1.1, 1.2 and 1.3: as described above. RESULTS_PLACEHOLDER
+- Theorems 1.1, 1.2 and 1.3: as described above. Results:
+  - Theorem 1.1: all seven parameter sets pass.
+  - Theorem 1.2: all nine parameter sets pass. In the hardest case, τ = 0.01 (K = 4, δ₁/c = 0.99, n = 2394), η/(cΛL₀) = 0.005034,
+    which is at least τ/2.
+  - Theorem 1.3: ρ(d, λ_d) increases with d towards 3K/(K+½)² for every K tested:
+
+    | K | ρ at d = 3, 6, 10, 14 | limit 3K/(K+½)² |
+    |---|---|---|
+    | 1 | 1.3061, 1.3299, 1.33312, 1.33332 | 4/3 |
+    | 3/2 | 1.0684, 1.1181, 1.12457, 1.12497 | 1.125 |
+    | 2 | 0.8904, 0.9517, 0.95948, 0.95997 | 0.96 |
+    | 3 | 0.6495, 0.7251, 0.73410, 0.73466 | 0.734694 |
+    | 933/500 | 0.9332, 0.9920, 0.99951, 0.999977 | 1.0000079 |
+    | 10 | not admissible, 0.2607, 0.27146, 0.27207 | 0.272109 |
+
+    K = 933/500 lies just below 1 + √3/2, where the limit is just above 1.
+  - Total: 46615 exact checks passed, exit code 0, 431 s. The output is in `/tmp/audit2/my_checks.out`.
 
 ## Derivations for 2(a)–(c) (blind) and comparison with the paper
 

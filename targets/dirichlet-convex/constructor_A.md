@@ -96,8 +96,8 @@ outer normal $(\cos\psi,\sin\psi)$: $\psi\in[\frac\pi4,\frac{3\pi}4]$, $[\frac{5
 arcs that are graphs over the $y$-axis. For the arc $\lambda\Gamma=\{y=f(x)\}$, $f(x)=\lambda F(x/\lambda)$ on $[\lambda x_-,\lambda x_+]$: if $\operatorname{dist}((m,n),\lambda\Gamma)<\varepsilon$ with nearest
 point $(x_0,f(x_0))$, then either $m\in[\lambda x_-,\lambda x_+]$ and $|n-f(m)|<\varepsilon+|m-x_0|<2\varepsilon$, or $m$ is one of $\le2$ integers within $\varepsilon$ of $\lambda x_\pm$ (each with $\le1$
 admissible $n$). As $2\varepsilon<\frac12$, the count is $\le2+\#\{m\in[\lambda x_-,\lambda x_+]:\|f(m)\|<2\varepsilon\}$. With $M\le\lambda\operatorname{diam}W+1$ integers $m$, (F6) applied to the two
-intervals $[0,2\varepsilon)$, $(1-2\varepsilon,1)$ and (F5) applied to $hf$ ($r=h\kappa_-/\lambda$, $\kappa=2^{3/2}\kappa_+/\kappa_-$) give
-$\#\{\cdot\}\le4\varepsilon M+\frac{12M}{H+1}+C\sum_{h\le H}\frac1h\,C_W\lambda^{1/2}(h^{1/2}+h^{-1/2})\le4\varepsilon M+C_W(\lambda H^{-1}+\lambda^{1/2}H^{1/2})$. Take $H=\lceil\lambda^{1/3}\rceil$ and sum over the
+intervals $[0,2\varepsilon)$, $(1-2\varepsilon,1)$ and (F5) applied to $\ell f$, $\ell\in\mathbb N$ ($r=\ell\kappa_-/\lambda$, $\kappa=2^{3/2}\kappa_+/\kappa_-$), give
+$\#\{\cdot\}\le4\varepsilon M+\frac{12M}{H+1}+C\sum_{\ell\le H}\frac1\ell\,C_W\lambda^{1/2}(\ell^{1/2}+\ell^{-1/2})\le4\varepsilon M+C_W(\lambda H^{-1}+\lambda^{1/2}H^{1/2})$. Take $H=\lceil\lambda^{1/3}\rceil$ and sum over the
 four arcs: $N_\varepsilon(\lambda)\le C_W(\varepsilon\lambda+\lambda^{2/3})$. The facts on $\widehat\varphi$: $\varphi\ge0$ even with $\int\varphi=1$ and compact support. $\square$
 
 **Lemma U (non-stationary phase; equidistribution).** Let $K\subset\mathbb R^2$ be compact, $U\supset K$ open.
@@ -154,8 +154,10 @@ $|\mathbb E|X_1|-\mathbb E|X_2||\le(\mathbb E|X_1-X_2|^2)^{1/2}$ and $\mathbb E|
 as $N_0\to\infty,\eta\to0$, and $I(\varepsilon)\to\Lambda(E)$ as $\varepsilon\to0$ (dominated convergence, $|\widehat\varphi|\le1$, $\widehat\varphi(\varepsilon y)\to1$, dominating function
 $(\frac12\sum_nA(\xi+n)^2)^{1/2}\le A(\xi)+C_E$, integrable on $Q$). Choosing $\varepsilon$, then $N_0$, then $\eta$ gives $\limsup_\lambda|\lambda^{-1/2}L_\lambda-\Lambda(E)|\le\delta$ for every $\delta>0$.
 
-(iii) Let $X=\sum_na_n\cos2\pi\theta_n$, $a_n=A(\xi+n)$. Conditional Jensen given $\theta_0$: $\mathbb E|X|\ge\mathbb E|a_0\cos2\pi\theta_0|=\frac2\pi a_0$, so $\Lambda\ge\widetilde\Lambda$; strict, because for
-$Y=X-a_0\cos2\pi\theta_0$ (symmetric, independent of $\theta_0$, $P(|Y|>|a_0|)>0$ for $\xi$ in a set of positive measure) $\mathbb E|c+Y|=\mathbb E\frac{|c+Y|+|c-Y|}2\ge\mathbb E\max(|c|,|Y|)>|c|$.
+(iii) Let $X=\sum_na_n\cos2\pi\theta_n$, $a_n=A(\xi+n)$, $\xi\in Q\setminus\{0\}$. Conditional Jensen given $\theta_0$: $\mathbb E|X|\ge\mathbb E|a_0\cos2\pi\theta_0|=\frac2\pi a_0$, so $\Lambda\ge\widetilde\Lambda$.
+Strict: $Y=X-a_0\cos2\pi\theta_0$ is symmetric, independent of $\theta_0$, and $P(Y>t)>0$ for every $t$ (as $\sum_{n\ne0}a_n=\infty$, choose a finite $S$ with $\sum_Sa_n>t$;
+then $P(\cos2\pi\theta_n\approx1\ \forall n\in S,\ \sum_{n\notin S\cup\{0\}}a_n\cos2\pi\theta_n\ge0)>0$). Hence for every real $c$, $\mathbb E|c+Y|=\mathbb E\frac{|c+Y|+|c-Y|}2\ge\mathbb E\max(|c|,|Y|)>|c|$;
+apply this with $c=a_0\cos2\pi\theta_0$ and integrate over $\theta_0$ and $\xi$.
 Moments: $\mathbb EX^2=\frac12\sum a_n^2=:\sigma^2$, $\mathbb EX^4=\frac34(\sum a_n^2)^2-\frac38\sum a_n^4\le3\sigma^4$ (finite sums; infinite sums by Fatou). Hölder
 $\mathbb EX^2\le(\mathbb E|X|)^{2/3}(\mathbb EX^4)^{1/3}$ gives $\mathbb E|X|\ge\sigma^3/(3\sigma^4)^{1/2}=\sigma/\sqrt3$, and $\mathbb E|X|\le\sigma$. $\square$
 
@@ -180,15 +182,15 @@ $\sum_j\le\frac8{ba^2n_1^2}+\frac8{a^3|n_1|^3}\le\frac{16}{ba^2n_1^2}$, total $\
 i.e. $\le1.949\frac{a^2}b$ always and $\le\frac{3b}{\pi^2\xi_1^2}$ if $|\xi_1|\ge\frac ba$. Integrating the square roots: $\int_Q(\sum_{n\ne0}A^2)^{1/2}\le\sqrt b\,(2.309+2.792+1.103\log^+\frac a{2b})$.
 So $\Lambda\le\frac1{\sqrt2}(\frac\pi2\widetilde\Lambda+\sqrt b(5.101+1.103\log^+\frac a{2b}))$ and, with $\widetilde\Lambda\ge1.8006\sqrt b$, $\Lambda/\widetilde\Lambda\le1.111+2.003+0.434\log^+\frac a{2b}$. $\square$
 
-Remark (true slope). In the region $|\xi_1|\gg b/a$ the largest amplitude is $o$ of the total ($\max_nA^2/\sum_nA^2\lesssim\frac b{a|\xi_1|}$) and
-$\sum_nA(\xi+n)^2=\frac{2b}{\sin^2\pi\xi_1}(1+o(1))$; a Wasserstein CLT then gives $\Lambda=\sqrt b\,(\frac{2\sqrt2}{\pi^{3/2}}\log\frac ab+O(1))$ and
-$\lim L/\widetilde L=0.169\log\frac ab+O(1)$. Not written in full; consistent with the numerics ($L/\sqrt Y\approx2.00+0.511\log\frac ab$, $\frac{2\sqrt2}{\pi^{3/2}}=0.508$). **[numerical]**
+Remark (expected true slope; not proved). In the region $|\xi_1|\gg b/a$ the largest amplitude is small compared with the total
+($\max_nA^2/\sum_nA^2\lesssim\frac b{a|\xi_1|}$) and $\sum_nA(\xi+n)^2\approx\frac{2b}{\sin^2\pi\xi_1}$, so a quantitative central limit theorem should give
+$\Lambda=\sqrt b\,(\frac{2\sqrt2}{\pi^{3/2}}\log\frac ab+O(1))$, i.e. $\lim L/\widetilde L\approx0.169\log\frac ab$. The numerics agree: $L/\sqrt Y\approx2.00+0.511\log\frac ab$, and $\frac{2\sqrt2}{\pi^{3/2}}=0.508$. **[numerical]**
 
 ## 5. Proposition D: all centred ellipses; dependence on the orientation [proved]
 
 **Proposition D.** Let $E$ be a centred ellipse with semi-axes $a\ge b$. (a) $1<\lim_\lambda L_\lambda/\widetilde L_\lambda\le1.12+0.60\sqrt{a/b}$.
 (b) If the minor-axis direction $v=(v_1,v_2)$ has $v_1\ne0$ and $\beta=v_2/v_1$ badly approximable, $\|q\beta\|\ge\gamma/q$ for all $q\in\mathbb N$, then
-$\lim_\lambda L_\lambda/\widetilde L_\lambda\ge c_v(a/b)^{1/4}$ whenever $(a/b)^{1/2}\ge\max(4/|v_1|,1)$, with $c_v=\big(27.5\,(2C_v+2)^{3/2}\big)^{-1}$, $C_v=\frac3{\gamma|v_1|}$.
+$\lim_\lambda L_\lambda/\widetilde L_\lambda\ge c_v(a/b)^{1/4}$ whenever $(a/b)^{1/2}\ge\max(4/|v_1|,1)$, with $c_v=\big(28\,(2C_v+2)^{3/2}\big)^{-1}$, $C_v=\frac3{\gamma|v_1|}$.
 
 *Proof.* Let $T\xi=(a\,\xi\cdot u,\,b\,\xi\cdot v)$, so $h(\xi)=|T\xi|$, $\det T=ab$, and $\widetilde\Lambda=\frac2{\pi^2}\int_{T(Q)}|\zeta|^{-3/2}d\zeta$. Since the smallest singular value of $T$ is
 $b$, $|T^{-1}\zeta|_\infty\le|\zeta|/b$, so $T(Q)\supset\{|\zeta|\le b/2\}$ and $\widetilde\Lambda\ge1.8006\sqrt b$. Since $|\xi\cdot v|\le|v|_1/2\le2^{-1/2}$ on $Q$, $T(Q)\subset\{|\zeta_2|\le b/\sqrt2\}$ and
@@ -203,7 +205,7 @@ $\frac1{2q_k}+\frac1{q_{k+1}}\le\frac3{2q_k}$, and $q_k>\gamma q_{k+1}>\gamma J$
 $n\in\mathbb Z^2$, $t\in[R,2R]$ with $|\xi+n-t\sigma v|\le C_v/R$, $\sigma=\operatorname{sgn}v_1$ (follow the line $t\sigma v$; it meets $\{x_1\in\mathbb Z\}$ at heights $j\beta$ (mod 1), at least $\lfloor R|v_1|\rfloor-1\ge R|v_1|/2$
 consecutive $j$ with $t\in[R,2R]$; move along the line by less than $1/|v_1|$ to match $x_1$). *Amplitude:* take $R=(a/b)^{1/2}$ and $\zeta=\xi+n$: $|\zeta\cdot u|\le C_v/R$,
 $|\zeta\cdot v|\le2R+C_v/R$, so $h(\zeta)\le C_v\sqrt{ab}+2\sqrt{ab}+C_vb^{3/2}a^{-1/2}\le(2C_v+2)\sqrt{ab}$ and $A(\zeta)\ge(ab)^{1/4}/(\pi(2C_v+2)^{3/2})$ for every $\xi\in Q$. Hence
-$\Lambda\ge\mathcal S/\sqrt6\ge(ab)^{1/4}/(\sqrt6\pi(2C_v+2)^{3/2})$ and $\Lambda/\widetilde\Lambda\ge(a/b)^{1/4}/(3.575\sqrt6\pi(2C_v+2)^{3/2})$; $3.575\sqrt6\pi<27.5$. $\square$
+$\Lambda\ge\mathcal S/\sqrt6\ge(ab)^{1/4}/(\sqrt6\pi(2C_v+2)^{3/2})$ and $\Lambda/\widetilde\Lambda\ge(a/b)^{1/4}/(3.575\sqrt6\pi(2C_v+2)^{3/2})$; $3.575\sqrt6\pi<28$. $\square$
 
 So within centred ellipses the ratio is bounded in terms of $a/b$ alone, but its growth in $a/b$ ranges from logarithmic (rational orientation,
 Corollary C) to at least $(a/b)^{1/4}$ (badly approximable orientation).
@@ -232,8 +234,9 @@ $\frac2\delta$-Lipschitz, $\sigma=G_\delta(\xi;\lambda h(\xi),\lambda h(-\xi))+O
 $\lambda^{-1/2}\int_{Q_\eta}T_n\sigma=\int_{Q_\eta}F(\xi,\lambda\Phi(\xi))d\xi+o(1)$ with phases $\Phi=(h(\xi),h(-\xi),h(\xi+n),h(-\xi-n))$ and
 $F=\widehat\varphi(\cdot)\,[c_+(\xi+n)e(\theta_3)+c_-(\xi+n)e(-\theta_4)]\,G_\delta(\xi;\theta_1,\theta_2)$. The frequencies of $F$ are $c=(k_1,k_2,1,0)$ and $(k_1,k_2,0,-1)$, $k\in\mathbb Z^2$, and
 $\widehat F(\cdot,0)=0$. *Ray argument:* for such $c$, $\nabla\Phi_c(\xi)=k_1x(\omega_\xi)-k_2x(-\omega_\xi)+x(\pm\omega_{\xi+n})$ (sign $+$ for the first family, $-$ for the second). Along a ray
-$\xi=r\omega$ ($r>0$, $\omega\not\parallel n$) the first two terms are constant, while $r\mapsto\omega_{r\omega+n}$ is injective and $x$ is injective; so $\nabla\Phi_c$ vanishes at
-most once on the ray, and the critical set is null (polar coordinates). Lemma U(b) gives $\lambda^{-1/2}\int_{Q_\eta}T_n\sigma\to0$. Collecting, with Lemma S(b) and
+$\xi=r\omega$ ($r>0$, $\omega\not\parallel n$) the first two terms are constant, while $r\mapsto\omega_{r\omega+n}$ is injective (the point $r\omega+n$ runs along a line
+missing $0$) and $x$ is injective; so $\nabla\Phi_c$ vanishes at most once on the ray, and the (closed) critical set is null (polar coordinates).
+All phases are $C^\infty$ near $Q_\eta$, since $Q_\eta$ avoids $0$ and $-n$. Lemma U(b) gives $\lambda^{-1/2}\int_{Q_\eta}T_n\sigma\to0$. Collecting, with Lemma S(b) and
 $\int_{Q\setminus Q_\eta}|\widetilde{\mathcal D}_\lambda|\le C_W\lambda^{1/2}\eta^{1/2}$:
 $\liminf\lambda^{-1/2}(L_\lambda-\widetilde L_\lambda)\ge-[C\varepsilon^2\sup_\lambda\lambda^{-1/2}\widetilde L_\lambda+\delta+C_W\eta^{1/2}+\tau(N_0)+(C_W\varepsilon)^{1/2}]$; choose $\varepsilon$, then $N_0$, then $\eta,\delta$. With (a), (b) follows.
 

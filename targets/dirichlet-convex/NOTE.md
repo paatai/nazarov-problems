@@ -48,13 +48,14 @@ sums over $\lambda W$), $\widetilde{\mathcal D}_\lambda(\xi)=\int_{\lambda W}e(x
   Theorem 2′ (inhomogeneous sums), Lemma 7′ (= NP Prop. 2 I), Lemma 10 (decomposition $\mathcal D=\widetilde{\mathcal D}-\sum_\Gamma\varepsilon e(\lambda\nu s)f_\Gamma(t+\alpha s)+R$, $\|R\|_1\le C_W\log\lambda$),
   Proposition 12 (= NP Prop. 2 II), Corollary 5, Proposition 6; fix F1 (real $\lambda$) required for Lemma 10/Prop. 12.
 - Disc: $L_\lambda\asymp\lambda^{1/2}$ (classical growth of Lebesgue constants of circular partial sums; recorded in the openness check), and
-  $\widetilde L_\lambda\asymp\lambda^{1/2}$ (since $|\widehat{\chi_B}(\zeta)|\asymp|\zeta|^{-3/2}$ on average). So (P) holds for the disc with $W$-dependent... in fact
-  with constants depending only on the disc (one domain).
+  $\widetilde L_\lambda\asymp\lambda^{1/2}$ (since $|\widehat{\chi_B}(\zeta)|\asymp|\zeta|^{-3/2}$ on average). So both inequalities hold for the disc with some constants; for a
+  single domain this says nothing about absolute constants.
 - Convex domains (from the catalogue/openness check; not re-verified here): Podkorytov's convex domains with $L_R\sim c\log^pR$ for every $p>2$
   [Pod85] and domains bounded by broken lines with intermediate growth [Pod84]; Kolomoitsev–Lomako (TAMS 2018) treat polyhedra only;
   Liflyand–Podkorytov–Skopina (2026) use $\widetilde L$ as a model, "in many cases" equivalent; no comparison theorem for general convex $W$.
-- Classical facts used below: for convex planar $K$, $\big(\int_{S^1}|\widehat{\chi_K}(r\omega)|^2d\omega\big)^{1/2}\le C_K r^{-3/2}$ (Podkorytov 1991; Brandolini–Hofmann–Iosevich
-  2003 in all dimensions) — to be checked before use; for $C^2$ boundary with curvature $\ge\kappa_0>0$, $|\widehat{\chi_K}(\zeta)|\le C_K|\zeta|^{-3/2}$ (stationary phase).
+- Classical facts: for convex planar $K$, $\big(\int_{S^1}|\widehat{\chi_K}(r\omega)|^2d\omega\big)^{1/2}\le C_K r^{-3/2}$ (Podkorytov 1991; Brandolini–Hofmann–Iosevich
+  2003 in all dimensions; not used so far); for $C^\infty$ boundary with positive curvature, the two-term stationary-phase asymptotics of $\widehat{\chi_K}$
+  (Hlawka 1950, Herz 1962), with $|\widehat{\chi_K}(\zeta)|\le C_K|\zeta|^{-3/2}$; used in `constructor_A.md` as (F4), normalisation checked against the disc.
 
 ## 4. Case split
 

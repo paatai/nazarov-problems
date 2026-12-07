@@ -5,7 +5,7 @@ Version audited: `main.tex` md5 1ca155a086b8b8ccdf7ae7f6fb57aa3c (1028 lines), `
 — both hashes confirmed at the start of the audit.
 Started 2026-12-07 06:45 UTC. Scratch work in `/tmp/pa1_tss/`.
 
-**Status: IN PROGRESS** (saved 07:20 UTC; sections are filled in as the audit proceeds).
+**Status: IN PROGRESS** (saved 07:00 UTC; sections are filled in as the audit proceeds).
 
 ## Progress log (to be replaced by the final report)
 - Quotation of Q6: checked against the Internet Archive captures of 2 Sep 2006, 28 Aug 2008, 16 Jun 2010 (all three
@@ -22,6 +22,12 @@ Started 2026-12-07 06:45 UTC. Scratch work in `/tmp/pa1_tss/`.
 - Thm B, Remark 4.1: checked, no error.
 - Lemma 1.1, Prop. E, Remark 5.1, Remark 5.2: checked (blind derivations of Lemma 1.1 and Remark 5.2 done first).
 - Blind derivations of Lemma 6.1, Lemma 6.2, Prop. 6.3 done (to be written below), before reading their proofs.
+  Comparison: 6.1 and 6.3 same route and constants; 6.2 different route (paper: components of Σ counted by right
+  endpoints; mine: area formula), mine gives a stronger bound that implies the paper's. All VALID.
+- Lemma 6.4, Prop. 6.5, Remark 6.6 read and checked (not on my blind list): no error.
+- §7: Lemma 7.1 VALID; Lemma 7.2 (rewritten) VALID; Theorem C VALID, but the sentence at lines 640–641 is false in
+  general (both claims; counterexample κ=1, F₁ = 11 points in [0,10], F₂={1}, F₃={5}); the proof only uses it for runs
+  that start at c=1 or after a positive gap, where it holds → required wording fix. Remark 7.3(a): C_m = ∏_{2≤j≤m} jΓ_j.
 
 ## Summary
 (pending)

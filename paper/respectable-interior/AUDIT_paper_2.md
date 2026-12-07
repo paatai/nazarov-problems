@@ -7,7 +7,7 @@ Sources used: the paper itself (main line re-derived from its definitions and le
 Scratch work: `/tmp/audit2_build` (build), `/tmp/audit2_code` (reruns), `/tmp/audit2_scratch` (independent checks).
 
 Progress log (UTC): 06:40 derivations D1–D2 below written into this file (before reading main.tex l. 722–765); 06:43 §§1–9 read and
-checked; 06:44 build; 06:44–06:57 reruns and independent numerics; 06:47–06:49 references; 06:58 report completed.
+checked; 06:44 build; 06:44–06:57 reruns and independent numerics; 06:47–06:49 references; 06:58 report completed; 06:59 line references re-verified, p = 2 note added.
 
 ## Summary
 The paper answers both questions of the Remark closing §5 of Baratchart–Nazarov–Peller (BNP) negatively. For m, n ≥ 2 and
@@ -82,6 +82,16 @@ The paper's proofs coincide with these derivations; nothing in them is weaker or
 Ψ = fgᵗ with f ∈ H^q, g ∈ H²₀ (their Thm 3.6); (iii)⇒(iv) is rank constancy. The paper's statement that the p = 2 adjustment
 concerns the H^q factor becoming bounded is accurate. Thm 2.4 = BNP Thm 6.1. Both are used only in Theorem C and §§7–8, as
 the paper states (l. 216); Theorem A and Corollary B do not depend on them. Confirmed by tracing every reference in §§4–5.
+
+I also checked the p = 2 case of (iv)⇒(i) myself, because Theorem C at p = 2 depends on it.
+- A rank-one Ψ ∈ H²₀(M_{n,m}) can be written Ψ = s·αβᵗ, where α and β are inner vector functions (column and row of Ψ divided
+  by outer functions) and s is a scalar outer function divided by an inner function.
+- Removing the greatest common inner divisors of the components of α and of β moves that inner denominator into α and β.
+- This gives Ψ = fgᵗ with f ∈ H^∞, abs(f) = 1 a.e., and g ∈ H², abs(g) = ‖Ψ‖_{S₁}. A factor z moves from f to g if f(0) = 0,
+  so that g ∈ H²₀.
+- Then d_Φ = ⟨Φ, fgᵗ⟩ = (H_Φf, ḡ) ≤ h_Φ.
+
+This is consistent with the paper's remark.
 
 ### 2. Statements beyond the verified list (task 2)
 
