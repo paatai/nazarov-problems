@@ -239,16 +239,19 @@ $Q\sqrt{\log Q}$. I tested the Lerner operator of its active family $\mathcal I$
   Validated against brute force at $N=4$: $[W]^{dy}=10.329402$, $\|L_{\mathcal I}\|=8.449264$, both ways.
 - With constant bias $a$ the untruncated weight is exactly self-similar. The congruences $S_B=\begin{pmatrix}1&0\\-B&1\end{pmatrix}$ and
   $\mathrm{diag}(p^{-1/2},q^{1/2})$ give $A_\omega=\begin{pmatrix}(2s)^{-1/2}&0\\-\omega\sqrt N\sqrt{2s(1+\omega a)}&\sqrt{2s(1+\omega a)}\end{pmatrix}$, and its
-  $[W]^{dy}$ agrees exactly with the truncated computation (30.600 and 43.814 at $N=18$). Supremum over $a$:
+  $[W]^{dy}$ agrees exactly with the truncated computation (30.600 and 43.814 at $N=18$). Supremum over DP26's range $0\le a\le\frac14$
+  (their §3, TeX line 558; 60-point log grid from $10^{-4}$, then refined):
 
   | $N$ | $10^2$ | $10^3$ | $10^4$ | $10^5$ | $10^6$ | $10^7$ |
   |---|---|---|---|---|---|---|
   | $[W]^{dy}$ at the best $a$ | $2.4\cdot10^2$ | $2.1\cdot10^3$ | $1.9\cdot10^4$ | $1.8\cdot10^5$ | $1.7\cdot10^6$ | $1.7\cdot10^7$ |
   | $\sup_aT/[W]^{dy}$ | 1.82 | 2.57 | 3.08 | 3.37 | 3.51 | 3.59 |
 
-  Increments shrink geometrically (0.38 down to 0.03 per factor 3 in $N$, i.e. by a factor $\approx13$), and the extrapolated plateau is
-  $\approx3.7$. Growth like $\sqrt{\log Q}$ would shrink the increments only by a factor $\approx1.7$ over this range. The optimal bias behaves like $a\approx N^{-1/3}$. Each fixed $a$
-  saturates: $1.342$ for $a=0$, $\approx3.1$ for $a=0.1$, $2.53$ for $a=\frac14$.
+  - On the finer grid ($N=10^2,3\cdot10^2,\dots,10^7$) the increments shrink roughly geometrically, from $0.38$ to $0.031$ (a factor
+    $\approx12$). The extrapolated plateau is $\approx3.7$. Growth like $\sqrt{\log Q}$ would shrink the increments only by a factor
+    $\approx1.7$ over this range.
+  - The optimal bias behaves like $a\approx1.6\,N^{-1/3}$; at $N=10^2$ it is the endpoint $a=\frac14$.
+  - Each fixed $a$ saturates: $1.342$ for $a=0$, $\approx3.1$ for $a=0.1$, $2.53$ for $a=\frac14$.
 
 **Conclusion on (X).** In every family tested, (X) is at most $12\,Q^2\langle\langle V\rangle_Je,e\rangle$ and $T_{loc}\le3.8\,Q$, saturating in $Q$ up to
 $Q\sim10^7$. I found **no evidence of growth beyond $Q$**. Limits of this evidence:
@@ -267,6 +270,11 @@ Searches were run on 2026-12-07.
   - `au:Treil|Volberg|Petermichl AND abs:matrix`; `au:Domelevo`; `au:Skreb`; IKP; Culiuc–Treil; Bickel–Wick.
 - Citation graphs (Semantic Scholar API), with all 2023–2026 titles screened and about 15 abstracts read: 88 works cite P114 = NPTV
   (arXiv:1701.01907), 28 cite DPTV (arXiv:2402.06961), and 9 cite BCTW (arXiv:1611.06667).
+- OpenAlex `filter=cites:<Wid>`, with all 2025–2026 titles screened: 93 works cite NPTV (W2577805260), 46 cite DPTV (W4391831401),
+  and 2 cite Treil–Volberg 2025 (W4407986412): the Cruz-Uribe survey, and Li–Liang–Shen–Wick, "Commutators with two matrix weights",
+  arXiv:2609.17054. I also read the abstracts of three titles not in the Semantic Scholar list: that one, the Bu–Yang–Yuan–Zhao survey
+  (2026), and Bownik–Cruz-Uribe, "Extrapolation and factorization of matrix weights" (2026). None concerns lower bounds for sparse
+  operators.
 - Web searches: Treil–Volberg 2025; the 9ECM survey on the matrix $\mathbf A_2$ conjecture; the Cruz-Uribe survey (arXiv:2508.13352);
   "positive operator dominated by sparse, matrix weight, 3/2"; "Sharp matrix-weighted Doob inequalities".
 
@@ -353,4 +361,8 @@ Required fixes, all minor and fully specified.
 
 (X) / M1: still open. No counterexample was found, and the evidence is as in §6.
 
-Status: complete (last saved 11:20 UTC).
+Note, read after this audit was complete: `AUDIT.md` records a blind reconstruction that reports a direct lower bound
+$\|R\otimes I_2\|\ge0.03\,Q^{3/2}$ for a positive operator $R\le2L_{\mathcal S}$ on the DPTV weight, obtained by testing on $W^{-1}a_{I^0}$. If
+adopted, Theorem C(b) would no longer depend on DPTV Lemma 5.1 or on the symmetry step that F1 corrects. I have not checked that argument.
+
+Status: complete (last saved 2026-12-07 11:03 UTC).

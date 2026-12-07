@@ -32,7 +32,10 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306; DOI 10.1016/j.aim.2017.08.001; arXiv:1701.01907. Location: \S6 ``Some remarks'', item (i), p.~22 (arXiv PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: for $2\times2$ weights the linear
+bound $\|L_{\mathcal S}\otimes I_2\|\lesssim(1+C)^{1/2}[W]_{\mathbf A_2}$ holds under a condition on nested averages that covers the weights of the
+known $Q^{3/2}$ lower bounds, and on those weights a positive operator dominated by $2L_{\mathcal S}$ has norm $\gtrsim Q^{3/2}$; the question remains
+open; paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -65,7 +68,36 @@ which gives $\alpha=3/2$; one may ask for the ``sum'' form $[W,V]^{1/2}_{\mathbf
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Partial result; the question remains open.} Dyadic setting on $[0,1)$, $d=2$, $V=W^{-1}$, $Q=[W]^{dy}_{\mathbf A_2}$.
+\begin{itemize}
+\item[(i)] \emph{Linear bound for a class of weights.} Suppose that for all nested intervals $I'\subset I$ of a sparse family $\mathcal S$
+\[
+\operatorname{Re}\bigl(\langle V\rangle_I\langle W\rangle_{I'}\langle V\rangle_{I'}\bigr)\le C\,Q\,\langle V\rangle_I
+\]
+(as self-adjoint matrices), and the same with $W$ and $V$ interchanged. Then $\|L_{\mathcal S}\otimes I_2\|_{L^2(W)\to L^2(W)}\le C'(1+C)^{1/2}Q$
+with an absolute $C'$ (the blind reconstruction gives $C'=155$). This applies with $C=1$ when all averages commute, and when
+$\langle W\rangle_I\langle V\rangle_I$ is a scalar matrix for every $I$; the latter covers the weight families of \cite{DPTV}. The proof combines a
+testing theorem for well-localized operators with matrix weights (Bickel--Culiuc--Treil--Wick) with the scalar $\mathbf A_2$ property of
+$\langle Ve,e\rangle$.
+\item[(ii)] \emph{Pointwise domination does not transfer.} On the weight of \cite{DPTV}, with $\mathcal S$ their stopping family and
+$Rf=\sum_{I\in\mathcal S}\langle f\rangle_{I_-}\mathbf 1_{I_+}$, one has $0\le Rf\le2L_{\mathcal S}f$ pointwise for $f\ge0$, and
+$\|L_{\mathcal S}\otimes I_2\|_{L^2(W)}\lesssim Q$ by (i), but $\|R\otimes I_2\|_{L^2(W)}\gtrsim Q^{3/2}$ (this part uses Lemma~5.1 of \cite{DPTV}).
+So matrix-weighted bounds for positive operators cannot be obtained from pointwise sparse domination alone, and the known $Q^{3/2}$
+examples are not counterexamples for $L_{\mathcal S}$.
+\end{itemize}
+Checked by the hostile audit only: the exact formula $\|L_{\mathcal S}\|^2=\rho(G_WG_V)$ with block Gram matrices of indicators of $\mathcal S$-intervals
+(elementary), and the reduction of the question to a single cross-term inequality inside the testing condition.
+
+\noindent\emph{Open:} the question itself. Numerically no growth beyond $Q$ was found for $2\times2$ weights. A 2026 preprint of
+Domelevo and Petermichl (arXiv:2611.29784) shows that $2\times2$ martingale multipliers have sharp growth $Q\sqrt{1+\log Q}$ while
+$3\times3$ ones reach $Q^{3/2}$, so the answer may depend on the dimension $d$.
+\end{quote}
+
+Audit record: \texttt{targets/sparse-matrix-weights/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/sparse-matrix-weights/}).
 
 \begin{thebibliography}{99}
 \bibitem{NPTV} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306; DOI 10.1016/j.aim.2017.08.001; arXiv:1701.01907.

@@ -558,4 +558,53 @@ $E/X$ needs.
 
 ## 15. Numerical sanity check (evidence only)
 
-See §15 below, appended after the computation.
+This section is not part of any proof. A minimum over a finite-dimensional subspace is only an *upper* bound for the infimum
+over $H_{k_0}$, so the computation could have refuted Theorem 5.2 (by tending to $0$), but it cannot confirm it.
+
+**What is computed.** Scratch script `/tmp/l2num/kclosed_check.py` (at most 2 threads).
+- Parameters: $p=q=2$, so $s_0=\frac12$; $k_0=\frac12$ and $m\in\{1,\frac32,2\}$.
+- Nodes: $\Lambda=M=\{\operatorname{sign}(j)\sqrt{a|j|}\}_{j\in\mathbb Z}$. This is the KNS example ([KNS] lines 307–320): it is
+  separated, supercritical for $a<1$ and subcritical for $a>1$; $a=1$ is the Radchenko–Viazovska pair.
+- Subspace: $V_N=\operatorname{span}\{h_0,\dots,h_{N-1}\}$, the Hermite functions, with $\hat h_n=(-i)^nh_n$.
+- Quantity:
+  $$\lambda(\tau,N)=\min_{0\ne u\in V_N}\frac{\sum_\Gamma\tilde w_\tau|(Tu)_\gamma|^2}{N_\tau(u)^2},\qquad \tilde w_\tau=\min(w_{k_0},\tau^2w_m).$$
+  Steps 1–4 of §12 prove exactly $N_\tau(u)^2\le C\sum_\Gamma\tilde w_\tau|Tu|^2$ with $C$ independent of $\tau$. So the
+  reconstruction predicts $\inf_{\tau,N}\lambda(\tau,N)>0$ for supercritical pairs.
+- Method: a generalized Hermitian eigenvalue problem. Integrals use the trapezoid rule with step $2\cdot10^{-3}$ on
+  $|x|\le\sqrt{(2N+1)/(2\pi)}+6$; $\tau$ runs over 26 log-spaced values in $[10^{-4},10]$.
+
+**Results.** Each entry is $\min_\tau\lambda(\tau,N)$. In every supercritical case this minimum is attained at $\tau\ge1$, that is,
+at the pure level-$k_0$ weight.
+
+| pair | $N=25$ | $50$ | $100$ | $200$ | $300$ | $400$ | value at $\tau=10^{-4}$ (level $m$) |
+|---|---|---|---|---|---|---|---|
+| $a=0.6$, $m=1$ | 0.611 | 0.527 | 0.508 | 0.472 | 0.459 | 0.446 | 1.16 |
+| $a=0.6$, $m=\frac32$ | 0.611 | 0.527 | 0.508 | 0.472 | | | 1.57 |
+| $a=0.9$, $m=1$ | 0.0352 | 0.0298 | 0.0252 | 0.0223 | | | 0.125–0.142 |
+| $a=0.9$, $m=2$ | 0.0352 | 0.0298 | 0.0252 | 0.0223 | | | 0.90 |
+| $a=0.95$, $m=1$ | 5.3e-3 | 4.4e-3 | 3.8e-3 | 3.2e-3 | 3.0e-3 | 2.8e-3 | 0.024–0.029 |
+| $a=1.05$, $m=1$ (subcritical) | 1.1e-5 | 2.2e-10 | $\le10^{-14}$ | $\le10^{-14}$ | | | |
+| $a=1.2$, $m=1$ (subcritical) | 4.5e-9 | $\le10^{-14}$ | $\le10^{-14}$ | $\le10^{-14}$ | | | |
+| $a=1.3$ and $a=2$ (subcritical) | $\le5\cdot10^{-11}$ | $\le10^{-14}$ | $\le10^{-14}$ | $\le10^{-14}$ | | | |
+
+The rows for $a\in\{0.6,0.9,1.3,2\}$ with $N\le200$ use the full 26-point $\tau$ grid. The rows for $a\in\{0.95,1.05,1.2\}$ use
+$\tau\in\{10^{-3},0.1,0.3,0.6,1,10\}$, so their last column is the value at $\tau=10^{-3}$. The columns $N=300,400$ use
+$\tau\in\{0.1,0.3,0.6,1\}$. "$\le10^{-14}$" means machine zero; some computed values there are slightly negative.
+
+**Observations.**
+1. **No dip at mixed weights.** For every supercritical pair and every $N$, mixing the two weights never gave a smaller ratio
+   than the pure level-$k_0$ weight. For example, at $a=0.6$, $m=1$, $N=200$ the profile is: 1.157 for $\tau\le0.1$, then 1.141
+   ($\tau=0.25$), 1.080 ($0.4$), 0.855 ($0.63$), and 0.472 for $\tau\ge1$. It decreases monotonically from the level-$m$ value to
+   the level-$k_0$ value. This is more than Theorem 5.2 needs, which is only a uniform positive lower bound.
+2. **The test detects failure.** The transition at the critical density is sharp. At $a=0.95$ the minimum stays near
+   $3\cdot10^{-3}$, while at $a=1.05$ it collapses to machine zero by $N=100$. This matches non-uniqueness for subcritical pairs.
+3. **Slow decrease in $N$.** In the supercritical cases the minimum decreases slowly as $N$ grows; at $a=0.6$ it is 0.472, 0.459
+   and 0.446 for $N=200,300,400$. The minimizer stays concentrated near the phase-space origin: its weighted root-mean-square
+   $|x|$ and $|\xi|$ are 0.8, 1.0 and 1.3 at $N=100,200,400$. This is consistent with convergence from above to the positive
+   level-$k_0$ constant of KNS Theorem 2, which covers the endpoint $s=s_0$ (its hypothesis is $s\min(p,q)\ge1$). Finite-$N$
+   numerics cannot determine that limit.
+
+**Limitation.** For $m=1$ the two weights cross at $\langle x\rangle=1/\tau$. For $N\le400$ the effective support is
+$|x|,|\xi|\lesssim11$, so mixed weights are genuinely probed only for $\tau\in[0.1,1]$. For $m=2$ the crossing is at
+$\langle x\rangle=\tau^{-1/3}$, and the probed window widens to about $[10^{-3},1]$. Outside these windows, $\lambda(\tau,N)$ is
+just the level-$m$ or level-$k_0$ ratio.

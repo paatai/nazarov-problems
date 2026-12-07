@@ -295,3 +295,17 @@ Evidence against / what a counterexample needs:
 Suggested next steps:
 1. Optimize $\mathcal S$-averages directly. Proposition 1.1 makes $\|L_{\mathcal S}\|$ a function of finitely many PSD matrices subject to the LMIs $\langle V\rangle^{-1}\le\langle W\rangle\le Q\langle V\rangle^{-1}$ and to martingale consistency on the full tree (DPTV Lemma 3.4 gives realizability). Search a self-similar two-child ansatz with unbalanced products.
 2. Try to prove (X) by a stopping time on the angle between $\langle V\rangle_{I'}$ and $\langle V\rangle_I$ (relative condition number $\|\langle V\rangle_{I'}^{-1/2}\langle V\rangle_I\langle V\rangle_{I'}^{-1/2}\|$). On stopping intervals where $(H_C)$ fails, use the $\mathbf A_2$ LMI to show that $\langle V\rangle$ must lose mass in the misaligned direction, as in TV's eccentricity bookkeeping.
+
+## Post-audit fixes (applied by the coordinator, 2026-12-07 03:04 PT; from `audit_hostile.md`; the main conclusions are unaffected)
+- **Theorem C(b), symmetry.** ‖R_{−+}‖ = ‖R_{+−}‖ is false over DPTV's 𝒮_< (generations 1..N; e.g. 18.16 vs 8.69 at Q = 50). Define
+  𝒮′_< := ⋃_{0<n<N} 𝒮_n (generations whose halves are rotation children) and take Π, R_{∓±}, 𝒮_± over 𝒮′_<, with σ swapping halves only at
+  generations < N; then the symmetry proof is correct and ‖Π_{𝒮′_<}‖ ≥ ‖Π_{𝒮_<}‖ − √Q, so each ‖R_{∓±}‖_{𝒮′_<} ≥ c₀Q^{3/2} − C₀Q − √Q ≥ (c₀/2)Q^{3/2}
+  for large Q. Over 𝒮_< itself both norms are ≥ c₀Q^{3/2} − C₀Q − 3√Q but not equal. (Alternative: state max(‖R_{−+}‖, ‖R_{+−}‖) ≥ c₀Q^{3/2} − C₀Q.)
+- **Theorem C, truncation.** Read "truncated after finitely many generations" as "truncated after the (finite, but ≳ Q) number of generations
+  used in DPTV Lemma 5.1"; part (a) holds for every truncation, part (b) only for DPTV's.
+- **Notation / numerics.** DPTV define 𝒮_< = 𝒮 ∖ {I⁰} = ⋃_{n>0} 𝒮_n; `code_A` uses generations 0..N−1 (where the symmetry does hold). Lemma 4.1 holds
+  for any index set.
+- **Theorem C(c).** R ≤ 2L_S holds in the kernel (entrywise, positivity-preserving) sense, the sense relevant for |Rf| ≤ 2L_S|f|.
+- **Recommended strengthening of Theorem B (hostile only).** On the DPTV weight every dyadic interval is balanced, so every sparse family on it is
+  ≲ Q (implicit in DPTV).
+

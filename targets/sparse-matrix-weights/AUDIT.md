@@ -12,3 +12,37 @@
   ‖L_S‖ ≤ 220Q. Numerics (evidence): ‖Rf‖/‖L_S f‖ ≈ 0.097·√Q up to Q = 1280.
 Hostile audit pending.
 
+## Hostile audit, with literature-novelty duty (bc-1fd883dd…, `audit_hostile.md`; scratch code and outputs in `code_audit/`), finished 2026-12-07 03:03 PT
+Version audited: `constructor_A.md` at `3d9856b`, with `code_A/`.
+- **(1) Gram identity ‖L_S‖² = ρ(G_W G_V): VALID.** Novelty: PARTLY KNOWN (elementary; the one-term case is standard).
+- **(2) BCTW testing reduction to (LT); only the cross terms (X) can exceed Q²: VALID.** Optional fix: one sentence on BCTW's ℤ-indexed filtration.
+  Novelty: PARTLY KNOWN (BCTW §4.3 says the same for finitely many terms; DPTV §5 uses the same diagonal/cross split).
+- **(3) Theorem B under (H_C); commuting, scalar ⟨W⟩⟨V⟩, DPTV families: VALID.** Recommended strengthening: the truncated DPTV weight is
+  balanced on every dyadic interval, so ‖L_F‖ ≲ Q there for every sparse family F. Novelty: NEW AS FAR AS WE CAN TELL.
+- **(4) Theorem C (R ≤ 2L_S kernelwise, ‖R‖ ≳ Q^{3/2}; conditional on DPTV Lemma 5.1): VALID WITH FIXES.** Novelty: NEW AS FAR AS WE CAN TELL.
+  - F1: ‖R₋₊‖ = ‖R₊₋‖ is false over DPTV's S_< = ⋃_{n>0} S_n. The generation-N halves are the Lemma 3.4 completions, which are not
+    swap-symmetric; brute force at Q = 50, N = 2 gives 18.16 vs 8.69. Take Π, R₋₊, R₊₋, S_± over ⋃_{0<n<N} S_n (then the reflection proof
+    is correct, and the cost is ≤ √Q in ‖Π‖), or state max(‖R₋₊‖, ‖R₊₋‖) ≥ c₀Q^{3/2} − C₀Q.
+  - F2: use the truncation depth of DPTV Lemma 5.1 (≳ Q generations), not "finitely many".
+  - F3: state the index sets (code_A uses generations 0..N−1, where the equality does hold).
+- **(5) Numerics:** reproduced exactly. Independent brute force confirms [W]^dy = Q over all dyadic intervals, the balance, the Gram
+  formula, Lemma 4.1 and the kernel domination.
+- **(X), killer duty: no growth beyond Q found.** I used exact infinite-depth testing for self-similar 2×2 weights with two S-children and
+  non-normal ⟨W⟩⟨V⟩ (20 parameters, optimized), and for DP26-type weights. Results: T_loc ≤ 3.8Q and (X) ≤ 12Q²⟨⟨V⟩e,e⟩, saturating up to
+  Q ≈ 1.7·10⁷. Truncated DP26 weights give T_loc/[W] ≤ 1.04. Constructions with scale-dependent parameters are only partly covered, so this
+  is evidence only.
+- **Literature:** no lower bound ≫ Q, and no upper bound below Q^{3/2}, was found for L_S ⊗ I_d. The new relevant item is Domelevo–Petermichl,
+  arXiv:2611.29784 (Nov 2026): real 2×2 martingale multipliers are ≲ Q√log Q (sharp), and 3×3 ones reach Q^{3/2}. So M1 may depend on
+  the dimension and need not be linear. Recommend adding it to NOTE.md and not confining the counterexample search to 2×2.
+- The blind reconstruction above reports a direct Q^{3/2} lower bound that would make Theorem C(b) unconditional. I have not checked it.
+
+## Coordinator's conclusion (2026-12-07 03:04 PT)
+- **VERIFIED (passed hostile audit and blind reconstruction), partial result for N031:** (i) linear bound ‖L_S ⊗ I₂‖_{L²(W)} ≲ (1+C)^{1/2}Q (blind:
+  155√(1+C)Q) for every sparse family whenever the nested averages satisfy Re(⟨V⟩_I⟨W⟩_{I′}⟨V⟩_{I′}) ≤ CQ⟨V⟩_I for I′ ⊂ I and the dual condition —
+  in particular for commuting averages and for scalar ⟨W⟩_I⟨V⟩_I, which covers the Domelevo–Petermichl–Treil–Volberg weight families; (ii) on
+  the DPTV weight, with R over the DPTV stopping family, 0 ≤ Rf ≤ 2L_S f pointwise while ‖R ⊗ I₂‖ ≳ Q^{3/2} and ‖L_S ⊗ I₂‖ ≲ Q: pointwise domination by
+  sparse operators does not transfer matrix-weighted bounds (conditional on DPTV Lemma 5.1, a published-preprint input; fixes applied).
+- Hostile only: the Gram identity (partly known), the reduction to the cross term (X) (partly known), the strengthening on DPTV weights.
+- Open: the question itself (α < 3/2 for general 2×2 and d×d weights); hostile numerics: no growth beyond Q for 2×2; the new Domelevo–Petermichl
+  preprint (arXiv:2611.29784: Q√log Q for 2×2 martingale multipliers, Q^{3/2} for 3×3) suggests the answer may depend on the dimension.
+

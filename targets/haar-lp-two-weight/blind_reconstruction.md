@@ -65,6 +65,23 @@ $$(u,h_I)=\tfrac12|I|^{1/2}\Delta_Iu,\qquad (u,h_I)h_I=\tfrac12\,\Delta_Iu\;\var
   $s\ge1$.
 * For $1<s<\infty$, write $s'=s/(s-1)$ and $s^*=\max(s,s')$.
 
+*Forms of the conditions used (those of the task).* Here $p_I=\Delta_Iv/\langle v\rangle_I$ and $q_I=\Delta_Iw/\langle w\rangle_I$.
+Each condition is required for all $J\in\mathcal D$, and $C_{Bk}$ denotes the best constant.
+$$\text{(B1)}\ \langle v\rangle_J\langle w\rangle_J^{p-1}\le C_{B1};\qquad
+\text{(B2)}\ \int_J\Big(\sum_{I\in\mathcal D(J)}|\Delta_Iw|^2\chi_I\Big)^{p/2}v\le C_{B2}\,w(J);\qquad
+\text{(B3)}\ \int_J\Big(\sum_{I\in\mathcal D(J)}|\Delta_Iv|^2\chi_I\Big)^{p'/2}w\le C_{B3}\,v(J);$$
+$$\text{(B4)}\ \int_J\Big(\sum_{I\in\mathcal D(J)}|p_Iq_I|\langle w\rangle_I\chi_I\Big)^{p}v\le C_{B4}\,w(J);\qquad
+\text{(B5)}\ \int_J\Big(\sum_{I\in\mathcal D(J)}|p_Iq_I|\langle v\rangle_I\chi_I\Big)^{p'}w\le C_{B5}\,v(J).$$
+* $[w,v]_{p,p}$ is the best constant in
+  $\|(\sum_Q(a_Q\langle w\rangle_Q)^2\chi_Q)^{1/2}\|_{L^p(v)}\le C\|(\sum_Qa_Q^2\chi_Q)^{1/2}\|_{L^p(w)}$ over finitely supported
+  $(a_Q)_{Q\in\mathcal D}$, $a_Q\ge0$.
+* $C_{LT}=\sup_J\frac1{v(J)}\int_J\big(\sum_{I\in\mathcal D(J)}\frac14|\Delta_Iw|^2\frac{\langle v\rangle_I}{\langle w\rangle_I}\chi_I\big)^{p/(p-2)}w$
+  for $p>2$.
+
+At $p=2$ these are the five NTV conditions (1.1)–(1.3), (T1), (T2) of the project's $p=2$ paper, in the normalization
+$f\in L^2(w)\leftrightarrow fw\in L^2(w^{-1})$. A different fixed normalization (for instance a factor $\frac14$ inside a sum)
+changes the constants below by factors depending only on $p$, so no verdict depends on it.
+
 **1.1 Truncation convention.** For a finite $\mathcal A\subset\mathcal D$ and $\sigma\in\{-1,1\}^{\mathcal D}$ put
 $T^{\mathcal A}_\sigma u=\sum_{I\in\mathcal A}\sigma_I(u,h_I)h_I$. The operator inequalities in (E$_p$), (A1$_p$), (A2$_p$) are read
 a priori on truncations, uniformly in $\mathcal A$ and $\sigma$:
@@ -124,7 +141,9 @@ Lacey–Sawyer–Uriarte-Tuero, arXiv:0911.3437, and for exponent 2 by NTV.
   * (ii) for every $I_0\in\mathcal D$,
 $$\int_{I_0}\Big(\sum_{I\in\mathcal D(I_0)}\alpha_I\mu(I)\chi_I\Big)^rd\nu\le C_2^r\mu(I_0),\qquad
 \int_{I_0}\Big(\sum_{I\in\mathcal D(I_0)}\alpha_I\nu(I)\chi_I\Big)^{r'}d\mu\le C_2^{r'}\nu(I_0).$$
-* Moreover $C_2\le C_1\le C_T(r)\,C_2$, where $C_T(r)$ depends only on $r$ (Treil's Proposition 2.2 gives an explicit value).
+* Moreover $C_2\le C_1\le C_T(r)\,C_2$, where $C_T(r)$ depends only on $r$. An explicit value can be read off from Treil's
+  Proposition 2.2 (constants $A=2^{1+1/r}r'$, $B=4(r')^r$) and its dual, after normalizing $C_2=1$ by scaling $\alpha$:
+  $C_T(r)\le2^{1+1/r}r'+4(r')^r+2^{1+1/r'}r+4r^{r'}$.
 * In Treil's notation $I\subset I_0$ includes $I=I_0$. The testing conditions are *local*: they involve only $I\subseteq I_0$ and
   integration over $I_0$.
 
@@ -417,8 +436,10 @@ This is the "dual statement"; nothing further needs proof.
   $C_{LT}<\infty$. This is the special case $b_I=|\Delta_Iw|\chi_I$ (constant on $I$) of Lai–Treil, arXiv:1507.05570, Thm 1.9, whose
   condition (1.11) reads $4^{p/(p-2)}C_{LT}$ in our notation. In this special case Jensen's inequality reduces the problem to a
   classical positive dyadic operator. Lai–Treil need "shifted" positive operators because their $b_I$ may vary on the children.
-* (ii) $\Sigma_2$ itself has the non-constant symbol $|\Delta_Iw|\,|\varepsilon^v_I|$. Step 3 of (L3) is what lets one pass to the
-  constant symbol, at the price of $T_0$ (the defect is supported where $|p_I|$ is close to $2$).
+* (ii) $\Sigma_2$ itself has the non-constant symbol $|\Delta_Iw|\,|\varepsilon^v_I|$, with
+  $|\varepsilon^v_I|=\langle v\rangle_{I_\mp}/\langle v\rangle_I$ on $I_\pm$. Step 3 of (L3) is what lets one pass to the constant
+  symbol, at the price of $T_0$. The correction term $\frac12p_I^2\chi_I$ in (3.1) matters only on a half where $|\varepsilon^v_I|$ is
+  small, which forces $|p_I|$ close to $2$.
 * (iii) (B1) is absent from Theorem C because $C_{B1}\le[w,v]^p_{p,p}$ (Lemma 4.2(c)).
 * (iv) The necessity constant for $C_{LT}$ grows like $(p-2)^{-1/2}$ as $p\downarrow2$, and $C_T(p/2)$ in (6.1) also blows up. Both
   are harmless for "$\approx_p$" at fixed $p>2$. I did not check whether the blow-up is necessary.
@@ -473,6 +494,36 @@ Script: `/tmp/blind_code/check_identities.py`, scratch, not saved in the reposit
   * the inequality (3.1).
 * *Result.* The maximal scaled discrepancy was $\le3\cdot10^{-15}$. The maximum of $\chi_I-2|\varepsilon^v_I|^2-\frac12p_I^2$ was
   $\le0$ (up to $10^{-11}$). No check failed.
+
+A second script, `/tmp/blind_code/check_lemmas.py`, covers 400 random trees each of depth 2–7, with log-normal weights and Cauchy
+data.
+* Lemma 4.3: the ratio of the left side to $2^{1+1/s}s'A^{1/s}\|g\|$ never exceeded $0.18$.
+* Lemma 4.4: the pointwise inequality $\varphi^\rho\le\rho\sum a_I\varphi^\uparrow(I)^{\rho-1}$ held everywhere (equality where
+  only one interval is active). The chain $\int\varphi^\rho\sigma\le\rho\sum\mu_I(\langle f\rangle^\sigma_I)^q$ with
+  $f=\varphi^{1/(s-q)}$ held with ratio $\le0.78$.
+
+These checks test the algebra and the two embedding lemmas only. They say nothing about the external theorems [Bu], [Tr].
+
+## 9a. Points a written proof must handle (for the coordinator's comparison step)
+
+While reconstructing, I found three places where a natural shortcut is false. A written proof should be checked at these points.
+
+1. **$\Sigma_1$.** The coefficient is $\lambda^w_ID^w_If$, not $\langle w\rangle_ID^w_If$, and one must use Lemma 3.1(d),
+   $\lambda^w_I|D^w_If|=2\langle w\rangle_{I_\pm}|d^w_If|$ on $I_\pm$. The cruder bound
+   $\|(\sum|D^w_If|^2\chi_I)^{1/2}\|_{L^p(w)}\lesssim\|f\|_{L^p(w)}$ is **false**. For example, $f=M\chi_{I_+}$ gives
+   $\int_I|D^w_If|^pw=M^pw(I)$, while $\|f\|^p=M^pw(I_+)$, and $w(I)/w(I_+)$ can be arbitrarily large.
+2. **Necessity of $C_{LT}$.** Burkholder's lower bound applied to $\Sigma_2$ gives only the degenerate square function with weights
+   $|\varepsilon^v_I|^2=(\langle v\rangle_{I_\mp}/\langle v\rangle_I)^2$ on $I_\pm$, not (Q). The passage to (Q) needs (3.1) together
+   with the boundedness of $T_0$, which is itself $\lesssim\mathfrak N$ through (B4), (B5) and Treil's theorem. A proof that claims
+   (Q) directly "by Burkholder" has a gap there, although the gap is fixable as in step 3 of (L3).
+3. **R-boundedness.** For $[w,v]_{p,p}\lesssim\mathfrak N$, the two children of one parent use the same Haar projection, so the
+   R-boundedness estimate must allow repeated indices (Lemma 4.2(a) does). Treating only distinct projections needs a split into
+   left and right children, which costs a factor of at most $2^{1/2}$.
+
+Two further points are not pitfalls but must be right. First, the positive-operator theorem must be the version with *local*
+testing (sums over $I\subseteq J$, integrals over $J$); Treil's Theorem 2.1 is of that form. Second, the $\Sigma_3$ term for $p>2$
+uses an embedding at exponent $p'<2$, which needs only (B3). At exponent $>2$ the analogous embedding needs an extra adjoint
+condition (Lai–Treil).
 
 ---
 

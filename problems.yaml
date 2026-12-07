@@ -644,7 +644,18 @@ problems:
   year: 2017
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for 2×2 matrix weights the bound ‖L_S ⊗ I₂‖_{L²(W)} ≲ (1+C)^{1/2}[W]_{A₂} holds for every sparse family whenever the nested averages satisfy Re(⟨V⟩_I⟨W⟩_{I′}⟨V⟩_{I′}) ≤ C[W]_{A₂}⟨V⟩_I (I′ ⊂ I) and the dual condition, in particular for commuting averages and for scalar ⟨W⟩_I⟨V⟩_I — this covers the weights behind the known Q^{3/2} lower bounds of Domelevo–Petermichl–Treil–Volberg; on their weight a positive operator R with 0 ≤ Rf ≤ 2L_S f has norm ≳ Q^{3/2} while ‖L_S‖ ≲ Q, so pointwise domination does not transfer matrix-weighted bounds; the question (α < 3/2 for general weights) remains open'
+  progress: partial
+  result: partial
+  short_title: Matrix-weighted bounds for positive sparse operators
+  keywords:
+  - matrix weights
+  - sparse operators
+  - matrix A2 condition
+  - two-weight testing
+  - Carleson embedding
+  - dyadic harmonic analysis
+  - positive operators
   openness_file: catalog/openness/A2_weights.md
   target: sparse-matrix-weights
 - id: N032

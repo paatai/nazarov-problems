@@ -75,7 +75,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   unaudited): open; ‖L_S‖² = ρ(G_W G_V); reduction (via Bickel–Culiuc–Treil–Wick) to one testing inequality with a single cross term (X);
   linear bound under a nested-averages condition covering commuting averages and the DPTV families; the positive operator R ≤ 2L_S has
   norm ≳ Q^{3/2} on the DPTV weight (pointwise domination does not transfer); numerics linear. Blind level 1: both claims VALID (linear
-  bound ≤ 155√(1+C)Q; Claim 2 with R over the DPTV stopping family). Hostile + literature + killer on (X) (bc-1fd883dd…): running.
+  bound ≤ 155√(1+C)Q; Claim 2 with R over the DPTV stopping family). Hostile: (1)–(3) VALID, Theorem C VALID WITH FIXES ⇒ **N031 VERIFIED
+  partial** (03:05 PT; novelty: Theorems B, C new as far as we can tell). Literature: Domelevo–Petermichl arXiv:2611.29784 (Q√log Q for 2×2
+  multipliers, Q^{3/2} for 3×3) — dimension may matter. Paper writer and a 3×3 follow-up: to launch.
 - schwartz-interpolation (P138-Q1 / N163, Schwartz-convergent interpolation formula for supercritical pairs): constructor A claims YES (01:50 PT; unaudited,
   non-constructive): X = T(𝒮) complemented in E via Vogt–Wagner splitting ((Ω) for X, (DN) for E/X), (DN) from two-level K-closedness
   (Lemma A uniform frame bound over convex weights; Lemma B phase-space cutoff; Lemma 5.1) — would prove the Cassese–Ramos KNS-frame
