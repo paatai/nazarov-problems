@@ -5,6 +5,7 @@ Referee 2 of 2 (independent; the report of referee 1 was not read). Audited vers
 `paper/two-point-bellman/code_audit2/`. No git write command was run; `main.tex` and `main.pdf` were not edited.
 
 Status: **final**. Verdict: **PASS WITH MINOR REVISIONS** (required changes R1–R4 in §6; no mathematical error found).
+Re-review (round 1) of the revised version (`main.tex` md5 04dc9894…): **PASS**, see the last section.
 
 ## 0. Procedure
 For the items of duty 1 (Remark 5.1 (1)–(3); the paragraph after Theorem C; Remarks 6.3, 6.4, 6.5; §7.1 (1), (3); the bounds of
@@ -309,4 +310,132 @@ Optional suggestions:
   with $b\ne0$";
   cite "[INV, (5) and the paragraph following it]"; add "(martingale convergence in $L^1$)" after "$\int_0^1|g_n|\to\int_0^1|g|$";
   mention padding to a common dimension in the concatenation.
+
+## Re-review (round 1)
+Audited version: `main.tex` md5 04dc9894d11d5ad07aee0f1585b45408, `main.pdf` md5 dea744187b57ba67cc71ebddcf84f37f (12 pp.), with
+`REVISIONS.md` and the updated `STATUS.md`. No git write command was run; `main.tex` and `main.pdf` were not edited.
+
+Status: **final**. Verdict: **PASS** (no required change remains).
+
+### RR1. Independent derivations of the two strengthened statements (written before reading the revised text)
+**(S1) Theorem D under restricted moves: M ≡ +∞ when (29) is required only for |b| ≤ y.** Claim: if
+M: ℝ × [0, ∞) → (−∞, +∞] satisfies M ≥ |x| − Λy (Λ > 0) and the two instances of (29) used in Theorem D(a) (b = 0, and
+(a, b) = (0, y)) for all x, a ∈ ℝ, y ≥ 0, then M(x_0, y_0) = +∞ for every x_0 ∈ ℝ, y_0 ≥ 0. (Every M satisfying (29) for |b| ≤ y
+satisfies these instances.)
+Proof. Run the tree T_t(m, k) of §6.1 from (x_0, y_0) instead of (0, 0): the same moves (round j: a dyadic move with a = tα_j,
+α_j = 2^{k(j−1)}, then, for j < m, k splits (a, b) = (0, y) on the surviving branch; the branch sent to y = 0 by a split is stopped
+by moves a = b = 0). Dyadic moves and splits do not depend on x except through the state, and splits do not change x, so the
+x-coordinates are x_0 + X with X exactly as for the start (0, 0). For the y-coordinates, by induction on j: after the dyadic move of
+round j the surviving branch has Y² = 4^{k(j−1)}(jt² + y_0²). Indeed, for j = 1, Y² = t² + y_0²; k splits multiply Y by 2^k on the
+surviving branch (Y > 0 there since t > 0); and the dyadic move of round j + 1, a = t2^{kj}, gives
+Y² = 4^{kj}t² + 4^{kj}(jt² + y_0²) = 4^{kj}((j + 1)t² + y_0²). Stopped branches have Y = 0 (a split sends (x, y) to (x, 2y) and
+(x, |y − y|) = (x, 0)). The surviving branch after round m has probability 2^{−k(m−1)}, so E Y_N = √(mt² + y_0²) ≤ t√m + y_0,
+while E|x_0 + X_N| ≥ E|X_N| − |x_0| = t((m − 1)(1 − 2^{−k}) + 1) − |x_0| by Lemma 6.1. Hence the value of the tree is at least
+tV − |x_0| − Λy_0 with V = (m − 1)(1 − 2^{−k}) + 1 − Λ√m. Every move used is a dyadic move (b = 0), a split (|b| = y) or a stop
+(an identity), so Lemma 2.2 (whose proof only uses the node inequalities at the moves of the tree) gives
+M(x_0, y_0) ≥ tV − |x_0| − Λy_0 for all t > 0. For k = 2 and an integer m > 16Λ²/9, V > 0 (as in the proof of Theorem D(a)), so
+M(x_0, y_0) = +∞. Lemma 2.4(a), which needs moves with |b| > y, is not used. **The strengthened statement is true.**
+
+**(S2) Remark 6.4: sharp cube bound for Õ_η(x, y) = √(x² + η²) − (π/2)y, η > 0.** Claim: E Õ_η(f, |∇f|) ≤ √((E f)² + η²) for all
+n and f, with equality for constant f; hence F(x) = √(x² + η²) is the least function F for which the cube bound holds.
+Proof. φ(x) = √(x² + η²) satisfies |φ'(x)| = |x|/√(x² + η²) < 1, so φ(f) ≤ φ(E f) + |f − E f| pointwise. By
+E|f − E f| ≤ (π/2)E|∇f| (Theorem D(b) applied to f − E f, or its proof), E φ(f) − (π/2)E|∇f| ≤ φ(E f). For f ≡ x both sides equal
+φ(x). Any admissible F must satisfy F(x) ≥ E Õ_η(x, 0) = φ(x) (constants), so φ is the least admissible F. Since Õ_η ≥ |x| − (π/2)y,
+Remark 6.4's first sentence (κ = 1, Λ = π/2, C = 0) and Theorem D(a) exclude any real-valued two-point supersolution above Õ_η, so
+Question 1.1 has a negative answer for (Õ_η, φ). Õ_η is real-analytic on ℝ² (η > 0). **The strengthened statement is true.**
+
+### RR2. Comparison with the revised text of the two strengthenings
+The changed lines were identified by a line diff and a word diff against the audited version (`git show` of the earlier
+commit into `/tmp`, read-only): exactly l. 91, 170, 303, 305, 311, 313, 321, 374, 376, 381, 383, 407, 409, 472, 476, 486, 488,
+494, 498, 501, 506 changed (547 lines before and after), as listed in `REVISIONS.md`. The author line (l. 35) and the
+acknowledgment (l. 510–511) are unchanged.
+- **(S1), §7.1(1), l. 486.** The new text names both exceptions (the last sentence of Theorem A(b), and the conclusion
+  M ≡ +∞ after the proof of Theorem D(a), l. 442), says that they use Lemma 2.4(a), whose proof uses |b| > y, and shows that
+  they persist. Theorem A(b) part: the tree of the proof of Corollary 2.3 started at (p, y) has parameters (a_k, 0) and states
+  (E[g|𝓕_k], (y² + Σ_{i≤k}(d_ig)²)^{1/2}), ends at (g, (S(g)² + y²)^{1/2}), and Õ_c(x, (s² + y²)^{1/2}) = Õ_c(x, s) − y²
+  (Õ_c = cx₊² − y²), so Lemma 2.2 gives M(p, y) ≥ E Õ_c(g, S(g)) − y² → +∞. Correct. Theorem D part: the stated
+  E Y_N = √(mt² + y²) ≤ t√m + y and the value bound tV − |x| − Λy agree with my derivation (S1). The split is defined in §6.1
+  (l. 416) as the move (a, b) = (0, y) with the current y, so b_k(ε') = Y_k(ε') is a function of the past signs (Definition 2.1),
+  and the tree runs unchanged from (x, y): the alive/dead pattern and the x-increments do not depend on the start, and Y > 0
+  after every dyadic move. Lemma 2.2 is stated node by node (l. 212: (29) is only needed at the moves of the tree), so it
+  applies under restricted moves. The other negative results do use only b = 0 or |b| = y. I rechecked Remark 6.2 ("for the
+  full condition (29)", l. 445): its extra move (a, b) = (x, −2^kcY), taken at the state (x, 2^kcY), has |b| = y. So the
+  sentence "The proofs of all negative results above use only moves with b = 0 or |b| = y, except for …" is now accurate.
+  **(S1) VALID: fully justified.** (Optional: §6.1 defines T_t(m, k) "started at (x_0, 0)"; writing "(x_0, y_0)" there, or adding
+  "by the recursion in the proof of Lemma 6.1, now with Y_1² = t² + y²" after E Y_N = √(mt² + y²) in l. 486, would make the
+  extension explicit. Not required: the moves are state-relative, and the computation is one line.)
+- **(S2), Remark 6.4, l. 476.** The new text is "E Õ_η(f, |∇f|) ≤ √((E f)² + η²), with equality for constant functions,
+  because √(f² + η²) ≤ √((E f)² + η²) + |f − E f| and E|f − E f| ≤ (π/2)E|∇f| (Theorem D(b))". This is my derivation (S2). The
+  pointwise inequality is the 1-Lipschitz property, and E|f − E f| ≤ (π/2)E|∇f| is Theorem D(b) (l. 159) applied to f − E f
+  (mean zero, same gradient), and also the first line of its proof (l. 454). The equality case is correct. **(S2) VALID: fully
+  justified.**
+
+### RR3. Required changes of both reports
+- **Audit 2 R1** (l. 409): my replacement text, verbatim. Each step is correct ((ii) gives 𝐌 ≤ x² − y², so 𝐌 is real-valued;
+  by (i), it is a dyadic supersolution above Õ_K; Theorem B(b) gives ≥ 1/16 = (1/4)²). Applied correctly and completely.
+- **Audit 2 R2** (l. 486): applied, extended to the second exception (correctly, see RR2). Complete.
+- **Audit 2 R3** (l. 476): "with $\kappa>0$, $\Lambda>0$ and $C\ge0$". Applied.
+- **Audit 2 R4 merged with audit 1 R2** (l. 170): the new sentence excepts the sufficiency direction (the standard Bellman
+  induction of Lemma 2.2 and Corollary 2.3, and the estimate (30) in Remark 2.5, with [IV, INV]); Lemma 2.4(b) as
+  [INV, Corollary 2.3] once part (a) is known; the standard Lemma 3.1; Theorem D(b); the facts quoted from [BD, Da, Ha, INV, Wa];
+  and it adds the sentence on the Bellman principle behind Theorem C. Every item of my R4 is present. The reviser's choice to
+  except only "the estimate (30)" from Remark 2.5 is sound: the remark (l. 258–259) otherwise consists of a restatement of Lemma
+  2.4(a), which is new, and the identification of (vector) with [INV, Corollary 2.3], which is excepted as Lemma 2.4(b). Adding
+  [INV] to the quoted sources only narrows the claim. Applied correctly.
+- **Audit 1 R1** (l. 488): referee 1's replacement text (read only for this check, after my round-1 report was final) is used,
+  with its parenthetical moved into a separate sentence after the tree argument ("Part (a) of Theorem D itself does not persist
+  if J is bounded, since then the constant $\sup_{x\in J}|x|$ is a real-valued two-point supersolution above $|x|-\Lambda y$").
+  Content identical. Verified: the constant C = sup_J |x| satisfies (29) with equality and C ≥ |x| ≥ |x| − Λy on J × [0, ∞). With
+  85t < dist(0, ℝ∖J), every state of T_t(4, 2) from (0, 0) has |x| ≤ 85t, so both children x ± a lie in J. Lemma 2.2 then gives
+  M(0, 0) ≥ t(13/4 − π) > 0 = F(0), and Theorem D(b) gives the cube bound for J-valued f. No overfull box (RR6). Applied correctly
+  and completely.
+
+### RR4. Other applied optional changes
+All are correct and add no claim beyond the following, each verified:
+- l. 91 (audit 1 O2): "for every real-valued M ≥ Õ satisfying (29), y ↦ M(x, y) is continuous and non-increasing (Lemma 2.4)".
+  This is exactly the second case of Lemma 2.4(a) (l. 236) and is weaker than the old wording.
+- l. 303–313, 321, 374–383, 407, 472, 494–501 (audit 1 O3): K → R in the proof of Theorem A (R is used elsewhere only as a
+  local constant in Remark 6.2, l. 445); f_± → f^{(±)}, g_± → g^{(±)}; \phi → \varphi. Purely notational; I rechecked every
+  edited formula.
+- l. 488 (audit 1 O4): "Theorem A(b) fails if J is bounded, since then c sup_J x₊² − y² is a real-valued two-point supersolution
+  above Õ_c". Verified: with C = c sup_J x₊², 2(C − y²) minus the right side of (29) equals 2a² + 2b² ≥ 0, and C − y² ≥ Õ_c on
+  J × [0, ∞).
+- l. 494 (audit 1 O1): "if φ is continuous" only adds a hypothesis.
+- l. 472 (my O4): s₁ is now defined before "For Λ ≥ s₁ the obstruction … is caused by the moves with b ≠ 0", which the colon
+  ties to the existing "if and only if Λ ≥ s₁". The citation is now "[INV, (5) and the paragraph following it]" (correct: the
+  sharpness sentence is the second sentence of that paragraph, p. 3). "(martingale convergence in L¹)" and the padding to a
+  common dimension were added. Correct.
+- l. 506 (my O3): "thus, by (30) (Remark 2.5), 1/c_p ≤ Λ_2pt(p) ≤ s_{p'}^{−p}". Correct.
+- `code/exact_checks.py` (audit 1 O5): the diff against the audited version is a comment, the variable name dj → pj, one
+  printed label ("E[partial_j f|F_j]", which is what `cond_exp(pj, n, j)` computes; equal to d_jf by (2.1)), and K → R.
+  Cosmetic.
+
+### RR5. Declined items
+- My O2 (weaken Õ(±1, 0) > 0 to Õ(1, 0) + Õ(−1, 0) > 0) was declined because nothing in the paper uses the generalization and
+  the reviser wanted to keep new claims to a minimum. Sound.
+- Audit 1 O3, the rename of d(·): declined because d(·) (with an argument) and d_k (with a subscript) are distinguishable and the
+  rename would touch the statement of Theorem B. Sound.
+- (`REVISIONS.md` calls l. 445 "the proof of Lemma 6.1"; it is Remark 6.2. This is a slip in `REVISIONS.md` only.)
+
+### RR6. Build, PDF, metadata, writing rule
+- Three `pdflatex` passes on a copy in `/tmp` (one core): exit 0 each time. The final log has no warnings, no undefined references
+  or citations, no over- or underfull boxes, and no rerun request; 12 pages, 403619 bytes. The rebuilt PDF is identical to the
+  committed `main.pdf` after removing the dates and the document ID, and the `pdftotext` outputs are identical, so the committed
+  PDF is current. The scratch directory was deleted afterwards.
+- `pdfinfo`: Author "Curated by Paata Ivanisvili", Creator and Producer empty, Title unchanged. The author line (l. 35) is
+  unchanged, and "Curated by Paata Ivanisvili" appears on p. 1 and in the running heads.
+- Writing rule: in `main.tex` and the PDF text, the only company or product names are those in the unchanged standard
+  acknowledgment line (l. 511). `REVISIONS.md`, `STATUS.md` and `code/` contain none. `STATUS.md` is consistent with
+  `REVISIONS.md`.
+
+### RR7. Code
+`taskset -c 0 python3 code/exact_checks.py`: exit 0, 4.9 s, "all assertions passed". The output is byte-identical to the
+committed `code/exact_checks.txt` (md5 9a974dae…), which differs from the audited output only in the label on its line 37.
+
+### RR8. Verdict
+**PASS.** All required changes of both reports are applied correctly and completely. The two strengthened statements (§7.1(1):
+M ≡ +∞ for Theorem D when (29) is required only for |b| ≤ y; Remark 6.4: the sharp bound √((E f)² + η²)) are VALID and fully
+justified. The other changes are correct and add no unverified claim, the declined items have sound reasons, the build is
+clean, the PDF is current, and metadata and the writing rule hold. No required change remains. Optional: the clarification at
+the end of the (S1) item of RR2.
 

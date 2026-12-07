@@ -319,3 +319,65 @@ All verified items were re-checked line by line; no mathematical error found. De
   heads; no address/e-mail.
 - Acknowledgment (lines 510–511): exactly the required sentence. A case-insensitive scan of `main.tex`, the PDF text, `STATUS.md` and
   `code/` for company, product and AI names finds nothing else.
+
+---
+
+## Re-review (round 1)
+
+- Re-reviewed files: `main.tex` md5 04dc9894d11d5ad07aee0f1585b45408, `main.pdf` md5 dea744187b57ba67cc71ebddcf84f37f (12 pp.),
+  `REVISIONS.md`, `STATUS.md`. Started 2026-12-07 09:03 UTC. Status of this section: **in progress**.
+
+### A. Independent derivations of the two strengthened claims (written before reading the new text)
+
+**(S1) Restricted moves, Theorem D.** Claim as announced: if (29) is required only for |b| ≤ y, every M ≥ |x| − Λy satisfying it
+is ≡ +∞ (so the least such function, and a fortiori 𝐌, is ≡ +∞). Derivation. Let M: ℝ × [0,∞) → (−∞,+∞], M ≥ |x| − Λy, satisfy
+(29) for all x, a ∈ ℝ, y ≥ 0 and |b| ≤ y. Both instances (1.4) (b = 0, and (a,b) = (0,y)) and the trivial move a = b = 0 satisfy
+|b| ≤ y, so the proof of Theorem D(a) (Lemma 2.2 along T_t(m,2) translated to (x₀,0)) applies verbatim: M(x₀,0) ≥ tV − |x₀| for all
+t > 0, hence M(x₀,0) = +∞ for every x₀. For y > 0 the split at (x,y), which has |b| = y, gives 2M(x,y) ≥ M(x,2y) + M(x,0) = +∞, and
+M(x,2y) > −∞, so M(x,y) = +∞. Hence M ≡ +∞. Lemma 2.4(a) is not needed (its proof uses a = y = 0 with b ≠ 0, i.e. |b| > y). The
+same two steps give M ≡ +∞ in Theorem A (dyadic spikes give M(p,0) = +∞, then the split). The pointwise infimum of functions
+satisfying (28) and any family of instances of (29) satisfies them again, so "the least such function" is well defined and is ≡ +∞.
+Adding the requirement that M be non-increasing in y only shrinks the class. **Expected verdict: correct, if stated this way.**
+
+**(S2) Remark 6.4 with the sharp bound.** Claim as announced: for Õ_η(x,y) = √(x² + η²) − (π/2)y (η > 0),
+E Õ_η(f,|∇f|) ≤ √((E f)² + η²) for all f. Derivation. Let u(t) = √(t² + η²): convex and 1-Lipschitz, with derivative
+σ(t) = t/√(t² + η²) ∈ (−1,1). The tangent line at f(x), evaluated at E f, gives u(E f) ≥ u(f(x)) + σ(f(x))(E f − f(x)) for every
+x; averaging, E u(f) − u(E f) ≤ E[(f − E f)·σ(f)]. The proof of Theorem D(b) gives, for every g: {−1,1}ⁿ → ℝ,
+E[(f − E f)g] ≤ (π/2)‖g‖_∞ E|∇f|: with h = Σ_{S≠∅}|S|^{−1}ĝ(S)w_S one has E[(f − E f)g] = Σ_{S≠∅} f̂(S)ĝ(S) = Σ_j E[∂_jf ∂_jh] ≤
+E[|∇f||∇h|] and |∇h| ≤ ∫₀^∞ |∇P_t g| dt ≤ (π/2)‖g‖_∞ (the bound |∇P_tg| ≤ e^{−t}(1 − e^{−2t})^{−1/2}‖g‖_∞ holds for every g; the
+choice g = sgn(f − E f) is used only at the end of that proof). With g = σ(f), ‖g‖_∞ ≤ 1:
+E u(f) − (π/2)E|∇f| ≤ u(E f) = √((E f)² + η²). Equality for constants, so F(x) = √(x² + η²) = Õ_η(x,0) is the best possible bound.
+(The same argument works for every convex 1-Lipschitz u.) Since Õ_η ≥ |x| − (π/2)y, Theorem D(a) excludes every real-valued
+two-point supersolution above Õ_η; so Question 1.1 has a negative answer for the real-analytic Õ_η and its best bound F = Õ_η(·,0).
+**Expected verdict: correct.**
+
+### B. Comparison with the revised text
+
+- **Scope of the revision.** `diff` against the audited version (`git show 0d2701a:…/main.tex`, md5 1c77b038…) changes exactly
+  the 21 lines listed in `REVISIONS.md` (91, 170, 303, 305, 311, 313, 321, 374, 376, 381, 383, 407, 409, 472, 476, 486, 488, 494,
+  498, 501, 506); 547 lines before and after. The author line and the acknowledgment line are unchanged.
+- **(S1) §7.1(1), l. 486.** The paper argues differently from my (S1): it starts the trees at (x,y) instead of first proving
+  M(x,0) = +∞ and then splitting. I checked its argument. Definition 2.1 allows any starting point, and Lemma 2.2 needs (29) only
+  at the nodes used. *Theorem A(b):* the tree of Corollary 2.3 for g (moves (a_k,0)) started at (p,y) has
+  Y_{k+1} = (a_k² + Y_k²)^{1/2}, hence ends at (g,(S(g)² + y²)^{1/2}); Õ_c(x,(s² + y²)^{1/2}) = Õ_c(x,s) − y², so
+  M(p,y) ≥ E Õ_c(g,S(g)) − y² → +∞. Only b = 0 is used, so in fact every dyadic supersolution above Õ_c is ≡ +∞. *Theorem D:*
+  started at (x,y), the moves of T_t(m,2) (a = tα_j, splits (0,Y), stops) and the alive/dead events do not depend on y, and the
+  x-coordinates are x + those of the tree from (0,0). On A_j the y-coordinate after the j-th dyadic move is
+  2^{k(j−1)}(jt² + y²)^{1/2} (induction: Y_{j+1}² = t²4^{kj} + 4^kY_j²); dead branches end with Y = 0; Pr(A_m) = 2^{−k(m−1)}. So
+  E Y_N = (mt² + y²)^{1/2} ≤ t√m + y, E|X_N| ≥ t(3m+1)/4 − |x| (Lemma 6.1, k = 2), and the value is ≥ tV − |x| − Λy with
+  V = (3m+1)/4 − Λ√m > 0 for m > 16Λ²/9. Letting t → ∞ gives M(x,y) = +∞. All moves have b = 0 or |b| = y. The list of
+  exceptions is complete: the only uses of Lemma 2.4(a) inside negative results are the last sentence of the proof of
+  Theorem A(b) (l. 315) and l. 442. Remark 5.1(3) also cites Lemma 2.4(a), but it concerns 𝐌, which satisfies (29) in full.
+  Remark 6.2 uses the move (x,−y) (|b| = y), and Remarks 3.3(2), 4.2 and 6.3 and Theorem B(b) use only dyadic moves. Adding
+  "non-increasing in y" only shrinks the class. **Verdict on (S1): VALID.** (The shorter route of my (S1), via M(x,0) = +∞ and
+  one split, would also do; no change needed.)
+- **(S2) Remark 6.4, l. 476.** The paper's proof: t ↦ √(t² + η²) is 1-Lipschitz (its derivative t/√(t² + η²) has modulus < 1),
+  so √(f² + η²) ≤ √((E f)² + η²) + |f − E f| pointwise. Taking expectations and using E|f − E f| ≤ (π/2)E|∇f|, which is how
+  the paper describes Theorem D(b) (l. 164) and what its proof shows (l. 454), gives E Õ_η(f,|∇f|) ≤ √((E f)² + η²). Constants give equality.
+  This is shorter than my tangent-line argument and needs only the inequality as stated. **Verdict on (S2): VALID.** (The
+  sentence "For instance, Õ_η …" follows the sentence on 1-homogeneous obstacles, but Õ_η is an instance of the first sentence
+  of the remark (κ = 1, Λ = π/2, C = 0), not a homogeneous one. This was already so in the audited version and is not misleading.)
+- **`code/exact_checks.py`**, rerun with `taskset -c 0`: exit 0, 4.93 s wall, "all assertions passed", output byte-identical to
+  the committed `code/exact_checks.txt` (md5 9a974dae…). The code diff against the audited version only renames: the comment
+  and printed label now say "E[G_j|F_j] = E[partial_j f|F_j]" (the function `partial` computes ½(f − f∘S_j)), the variable `dj`
+  is now `pj`, and the local constant K is now R. So my O5 is applied correctly.

@@ -20,6 +20,7 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\T}{\mathbb{T}}
+\newcommand{\C}{\mathbb{C}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\cD}{\mathcal{D}}
 \newcommand{\tD}{\widetilde{\mathcal{D}}}
@@ -206,7 +207,7 @@ We use the following standard facts, with the stated hypotheses.
 \[
 \sum_{k\in\Z^2}g(k)e(k\cdot\xi)=\sum_{n\in\Z^2}\hat g(n-\xi),
 \]
-and both series converge absolutely. (The hypothesis in \cite{SW} is $|f(x)|+|\hat f(x)|\le C(1+|x|)^{-2-\delta}$ for some $\delta>0$; it holds for $f(x)=g(x)e(x\cdot\xi)$, whose Fourier transform is $\hat g(\cdot-\xi)$.)
+and both series converge absolutely. (The hypothesis in \cite{SW} is $|f(x)|+|\hat f(x)|\le C(1+|x|)^{-2-\delta}$ for some $\delta>0$; it holds for $f(x)=g(x)e(x\cdot\xi)$, whose Fourier transform is $\hat g(\cdot-\xi)$. For $g\in C_c^\infty$ the identity is also elementary: the periodisation $\sum_mf(x+m)$ is a $C^\infty$ function on $\R^2/\Z^2$ whose $m$-th Fourier coefficient is $\hat f(m)=\hat g(m-\xi)$, and its Fourier series converges absolutely; evaluate at $x=0$.)
 
 \smallskip\noindent\textbf{(F2) The Bessel function $J_1$} \cite[\S7.21]{Wa}, \cite[\S\S10.14, 10.17]{DLMF}. There is an absolute constant $C_J$ such that
 \[
@@ -281,10 +282,10 @@ Let $W\subset\R^2$ be a compact convex set whose boundary is a $C^2$ curve with 
 Let $k=(m,n)\in\Z^2$ with $\dist(k,\lambda\Gamma_1)<\eps$, and let $(x_0,f(x_0))$ be a nearest point of $\lambda\Gamma_1$. Then $|m-x_0|<\eps$ and $|n-f(x_0)|<\eps$. If $m\in[\lambda x_-,\lambda x_+]$, then $|n-f(m)|<\eps+|f(x_0)-f(m)|\le\eps+|x_0-m|<2\eps\le\frac14$, so $n$ is determined by $m$ and $\|f(m)\|<2\eps$. Otherwise $m$ is one of at most two integers within $\eps$ of $\lambda x_\pm$ outside $[\lambda x_-,\lambda x_+]$, each with at most one admissible $n$. Hence the number of such $k$ is at most $2+\#\{m\in\Z\cap[\lambda x_-,\lambda x_+]:\|f(m)\|<2\eps\}$.
 
 Let $M=\#(\Z\cap[\lambda x_-,\lambda x_+])\le\lambda\diam W+1$. If $M\le1$ there is nothing to prove. Otherwise $\lambda(x_+-x_-)\ge1$, and we apply (F5) to the numbers $f(m)$ and the intervals $[0,2\eps)$ and $[1-2\eps,1)$, and (F4) to $hf$ on $[\lambda x_-,\lambda x_+]$ for $h\in\N$, with $r=h\kappa_-/\lambda$ and $\kappa=2^{3/2}\kappa_+/\kappa_-$; the endpoint $m=\lambda x_-$, if it is an integer, changes the sum by at most $1$. This gives
-\[
-\#\{m:\|f(m)\|<2\eps\}\le4\eps M+\frac{12M}{H+1}+\frac8\pi\sum_{h=1}^H\frac1h\Bigl(1+C_0\kappa\lambda\diam W\Bigl(\frac{h\kappa_-}\lambda\Bigr)^{1/2}+C_0\Bigl(\frac\lambda{h\kappa_-}\Bigr)^{1/2}\Bigr)
-\le4\eps M+\frac{12M}{H+1}+C_W\lambda^{1/2}H^{1/2}
-\]
+\begin{align*}
+\#\{m:\|f(m)\|<2\eps\}&\le4\eps M+\frac{12M}{H+1}+\frac8\pi\sum_{h=1}^H\frac1h\Bigl(1+C_0\kappa\lambda\diam W\Bigl(\frac{h\kappa_-}\lambda\Bigr)^{1/2}+C_0\Bigl(\frac\lambda{h\kappa_-}\Bigr)^{1/2}\Bigr)\\
+&\le4\eps M+\frac{12M}{H+1}+C_W\lambda^{1/2}H^{1/2}
+\end{align*}
 for $\lambda\ge1$, since $\sum_{h\le H}(h^{-1}+h^{-1/2}+h^{-3/2})\le C H^{1/2}$. With $H=\lceil\lambda^{1/3}\rceil$ we get $12M/(H+1)\le C_W\lambda^{2/3}$ and $\lambda^{1/2}H^{1/2}\le2\lambda^{2/3}$. Summing over the four arcs, $N_\eps(\lambda)\le C_W(\eps\lambda+\lambda^{2/3})$ with $C_W$ independent of $\eps$. Every lattice point on $\partial(\lambda W)$ is counted in $N_\eps(\lambda)$ for every $\eps$; letting $\eps\to0$ gives the second bound.
 
 (b) By Parseval's identity on $Q$, $\|\cD_\lambda-P_\lambda\|_{L^2(Q)}^2=\sum_k|\one_{\lambda W}(k)-g(k)|^2$. Here $0\le g\le1$. If $\dist(k,\partial(\lambda W))\ge\eps$, the open disc of radius $\eps$ about $k$ is connected and misses $\partial(\lambda W)$, so it lies in $\interior(\lambda W)$ or in $\R^2\setminus\lambda W$; since $\operatorname{supp}\varphi_\eps$ lies in the closed disc of radius $\eps$ and the circle is a null set, $g(k)=\one_{\lambda W}(k)$. Hence the sum is at most $N_\eps(\lambda)$, and (c) and the Cauchy--Schwarz inequality ($|Q|=1$) give (b).
@@ -307,7 +308,7 @@ Let $K\subset\R^2$ be compact and $U\supset K$ open.
 (b) The Fej\'er means $F_R(\xi,\theta)=\sum_{|c|_\infty\le R}\prod_{j=1}^N\bigl(1-\frac{|c_j|}{R+1}\bigr)\hat F(\xi,c)e(c\cdot\theta)$ are convolutions in $\theta$ of $F$ with a positive approximate identity on $\T^N$; since $F$ is uniformly continuous on the compact set $K\times\T^N$, $F_R\to F$ uniformly on $K\times\T^N$. $F_R$ involves only frequencies $c\in\cC$, and its coefficient at $c=0$ is $\hat F(\xi,0)$. By (a), applied to $f=\hat F(\cdot,c)\in C(K)$ and $\Phi_c$ for each $c\in\cC\setminus\{0\}$, $\int_KF_R(\xi,\lambda\Phi(\xi))\dd\xi\to\int_K\hat F(\xi,0)\dd\xi$ for each $R$. Hence $\limsup_\lambda|\int_KF(\xi,\lambda\Phi(\xi))\dd\xi-\int_K\hat F(\xi,0)\dd\xi|\le|K|\sup_{K\times\T^N}|F-F_R|$, which tends to $0$ as $R\to\infty$.
 \end{proof}
 
-\section{Centred ellipses: proof of Theorem~\ref{thm:ellipse}}\label{sec:ellipse}
+\section{Centred ellipses: proof of \texorpdfstring{Theorem~\ref{thm:ellipse}}{Theorem 1.2}}\label{sec:ellipse}
 
 In this section $E$ is a closed ellipse centred at $0$ with semi-axes $a\ge b>0$, $u$ and $v$ are unit vectors in the directions of its major and minor axes, and
 \[
@@ -350,7 +351,7 @@ Let $S\subset\Z^2$ be finite and $c\in\Z^S\setminus\{0\}$. Then $\Phi_c(\xi)=\su
 $h$ is the square root of a positive definite quadratic form, hence real-analytic on $\R^2\setminus\{0\}$, and the terms with $c_n=0$ do not contribute; so $\Phi_c$ is real-analytic on $\Omega$, which is connected (the plane minus finitely many points). Suppose the critical set has positive measure. By Lemma~\ref{lem:analytic} applied to $|\nabla\Phi_c|^2$, $\nabla\Phi_c\equiv0$ on $\Omega$, so $\Phi_c$ is constant on $\Omega$. Take $n_0$ with $c_{n_0}\ne0$ and a disc $D$ about $-n_0$ containing no other point $-n$, $n\in S$. On $D\setminus\{-n_0\}$, $c_{n_0}h(\xi+n_0)=\Phi_c(\xi)-\sum_{n\ne n_0}c_nh(\xi+n)$, and the right-hand side is real-analytic on all of $D$. Since $h$ is continuous, $h$ would then be differentiable at $0$; but $t\mapsto h(t\eta)=|t|h(\eta)$ with $h(\eta)>0$ is not differentiable at $t=0$. (If $c_0=0$, then $\Omega\supset Q$ and the point $-n_0$ lies outside $Q$; the argument uses only that $\Omega$ is connected.)
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:ellipse}}
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:ellipse}}{Theorem 1.2}}
 For $0<\eta<\frac b2$ let $Q_\eta=\{\xi\in Q:h(\xi)\ge\eta\}$, a compact set. For $\xi\in Q_\eta$ and every $n\in\Z^2$ we have $h(\xi+n)\ge\eta$ (for $n\ne0$ because $h(\xi+n)\ge\frac b2$). By \eqref{eq:smallset},
 \begin{equation}\label{eq:smallQ}
 \int_{Q\setminus Q_\eta}h^{-3/2}\le\frac{4\pi\eta^{1/2}}{ab},\qquad|Q\setminus Q_\eta|\le\frac{\pi\eta^2}{ab}.
@@ -382,14 +383,15 @@ where $\Phi=(h(\cdot+n))_{n\in S}$ and $C(\eta)=C_2|E|(\eta^{-5/2}+\sum_{n\ne0}(
 
 \emph{Step 5 (the set $Q\setminus Q_\eta$).} On $Q\setminus Q_\eta$, by Lemma~\ref{lem:kernel} and \eqref{eq:shift},
 \[
-|P_\lambda(\xi)|\le|\tD_\lambda(\xi)|+\sum_{n\ne0}|T_n(\xi)|\le C_1|E|\lambda^{1/2}h(\xi)^{-3/2}+\lambda^{1/2}C_3(\eps),\qquad C_3(\eps)=C_1|E|\sum_{n\ne0}\Bigl(\frac{b|n|_\infty}2\Bigr)^{-3/2}\psi_\eps\Bigl(\frac{|n|_\infty}2\Bigr),
+|P_\lambda(\xi)|\le|\tD_\lambda(\xi)|+\sum_{n\ne0}|T_n(\xi)|\le C_1|E|\lambda^{1/2}h(\xi)^{-3/2}+\lambda^{1/2}C_3(\eps),
 \]
-so by \eqref{eq:smallQ}, $\lambda^{-1/2}\int_{Q\setminus Q_\eta}|P_\lambda|\le4\pi^2C_1\eta^{1/2}+C_3(\eps)\pi\eta^2/(ab)$.
+where $C_3(\eps)=C_1|E|\sum_{n\ne0}(b|n|_\infty/2)^{-3/2}\psi_\eps(|n|_\infty/2)<\infty$, so by \eqref{eq:smallQ}, $\lambda^{-1/2}\int_{Q\setminus Q_\eta}|P_\lambda|\le4\pi^2C_1\eta^{1/2}+C_3(\eps)\pi\eta^2/(ab)$.
 
 \emph{Step 6 (combination).} By Steps 1--5 and $|Q_\eta|\le1$, for $\lambda\ge\max(1,1/\eta)$,
-\[
-\bigl|\lambda^{-1/2}L_\lambda-I(\eps,\eta,N_0)\bigr|\le C_E(\eps+\lambda^{-1/3})^{1/2}+4\pi^2C_1\eta^{1/2}+\frac{C_3(\eps)\pi\eta^2}{ab}+\tau_\eps(N_0)+\frac{C(\eta)}\lambda+\Bigl|\int_{Q_\eta}|G(\xi,\lambda\Phi)|\dd\xi-I(\eps,\eta,N_0)\Bigr|,
-\]
+\begin{multline*}
+\bigl|\lambda^{-1/2}L_\lambda-I(\eps,\eta,N_0)\bigr|\le C_E(\eps+\lambda^{-1/3})^{1/2}+4\pi^2C_1\eta^{1/2}+\frac{C_3(\eps)\pi\eta^2}{ab}+\tau_\eps(N_0)+\frac{C(\eta)}\lambda\\
++\Bigl|\int_{Q_\eta}|G(\xi,\lambda\Phi(\xi))|\dd\xi-I(\eps,\eta,N_0)\Bigr|,
+\end{multline*}
 and the last term tends to $0$ as $\lambda\to\infty$.
 
 \emph{Step 7 (the model).} For $\xi\in Q\setminus\{0\}$ let $X^\eps_\xi=\sum_nA(\xi+n)\hat\varphi(\eps(\xi+n))\cos2\pi\theta_n$ and $I(\eps)=\int_Q\E|X^\eps_\xi|\dd\xi$. As in \S\ref{sec:random}, using $|\hat\varphi|\le1$, \eqref{eq:CE} and \eqref{eq:dominate},
@@ -418,7 +420,7 @@ Replacing $\lambda E$ by its interior, or giving the lattice points on $\partial
 If $E$ is replaced by $E+x_0$ with $x_0\ne0$, then $\tD_\lambda$ is multiplied by $e(\lambda x_0\cdot\xi)$, and $\tD_\lambda(\xi)$ becomes a combination of the two phases $e(\pm\lambda h_E(\pm\xi)+\lambda x_0\cdot\xi)$. Since $h_{E+x_0}(\xi)-h_{E+x_0}(-\xi)=2x_0\cdot\xi$ is linear, the phases of the translates $\xi+n$ satisfy exact linear relations modulo constants, and the argument of Step~4 does not apply as it stands. Theorem~\ref{thm:smooth} applies to $E+x_0$.
 \end{remark}
 
-\section{Axis-parallel ellipses: proofs of Theorem~\ref{thm:axis} and Corollaries~\ref{cor:no} and~\ref{cor:disc}}\label{sec:axis}
+\section{Axis-parallel ellipses: proofs of \texorpdfstring{Theorem~\ref{thm:axis} and Corollaries~\ref{cor:no} and~\ref{cor:disc}}{Theorem 1.3 and Corollaries 1.4 and 1.5}}\label{sec:axis}
 
 Let $E=E_{a,b}$, $a\ge b>0$. Here $u=(1,0)$, $v=(0,1)$, $h(\eta)=(a^2\eta_1^2+b^2\eta_2^2)^{1/2}$ and $A(\eta)=\frac{ab}\pi h(\eta)^{-3/2}$. By Theorem~\ref{thm:ellipse} the limit $\rho(a,b)=\Lambda(E)/\tLam(E)$ exists. With $t=a/b$ and $g_t(\eta)=(t^2\eta_1^2+\eta_2^2)^{1/2}$ we have $h=b\,g_t$ and $A=b^{1/2}\frac t\pi g_t^{-3/2}$, so $\Lambda(E_{a,b})=b^{1/2}\Lambda(E_{t,1})$ and $\tLam(E_{a,b})=b^{1/2}\tLam(E_{t,1})$; hence $\rho(a,b)$ depends only on $a/b$.
 
@@ -436,7 +438,7 @@ Lower bound: $R_{a,b}\supset\{|\zeta|\le\frac b2\}$ and $\int_{|\zeta|\le b/2}|\
 \tLam(E)\ge\frac{4\sqrt2}\pi\,b^{1/2}\ge1.8006\,b^{1/2}.
 \end{equation}
 
-\subsection{Lower bound for $\cS$}
+\subsection{Lower bound for \texorpdfstring{$\cS$}{S}}
 Let $\xi\in Q$ with $\frac ba\le|\xi_1|\le\frac12$ and put $\alpha=a|\xi_1|\ge b$. Keeping only the terms $n=(0,j)$, $j\in\Z$, and using the lower bound in \eqref{eq:column},
 \[
 \sum_{n\in\Z^2}A(\xi+n)^2\ge\frac{a^2b^2}{\pi^2}\sum_{j\in\Z}\bigl(\alpha^2+b^2(\xi_2+j)^2\bigr)^{-3/2}\ge\frac{a^2b^2}{\pi^2}\Bigl(\frac2{b\alpha^2}-\frac1{\alpha^3}\Bigr)\ge\frac{a^2b^2}{\pi^2}\cdot\frac1{b\alpha^2}=\frac b{\pi^2\xi_1^2},
@@ -451,7 +453,7 @@ By Theorem~\ref{thm:ellipse}(iii) and \eqref{eq:tLamup},
 \]
 Together with $\rho(a,b)>1$ (Theorem~\ref{thm:ellipse}(iii)) this proves the lower bound of Theorem~\ref{thm:axis}; for $a<2b$ the logarithm is negative.
 
-\subsection{Upper bound for $\cS$}
+\subsection{Upper bound for \texorpdfstring{$\cS$}{S}}
 By $\sqrt{x+y}\le\sqrt x+\sqrt y$, $\cS(E)\le\int_QA+\int_Q(\sum_{n\ne0}A(\xi+n)^2)^{1/2}\dd\xi$, and $\int_QA=\frac\pi2\tLam(E)$. Let $\xi\in Q$.
 
 \emph{Terms with $n_1\ne0$.} Here $\alpha=a|\xi_1+n_1|\ge\frac a2|n_1|$, and the upper bound in \eqref{eq:column} gives $\sum_{n_2\in\Z}(\alpha^2+b^2(\xi_2+n_2)^2)^{-3/2}\le\frac8{ba^2n_1^2}+\frac8{a^3|n_1|^3}\le\frac{16}{ba^2n_1^2}$, because $b\le a|n_1|$. Summing over $n_1\ne0$ and multiplying by $\frac{a^2b^2}{\pi^2}$, the contribution to $\sum_{n\ne0}A(\xi+n)^2$ is at most $\frac{a^2b^2}{\pi^2}\cdot\frac{32\zeta(2)}{ba^2}=\frac{16}3b$.
@@ -459,21 +461,22 @@ By $\sqrt{x+y}\le\sqrt x+\sqrt y$, $\cS(E)\le\int_QA+\int_Q(\sum_{n\ne0}A(\xi+n)
 \emph{Terms with $n_1=0$, $n_2=j\ne0$.} By \eqref{eq:shift}, $|\xi_2+j|\ge\frac{|j|}2$, so their sum is at most $\frac{a^2b^2}{\pi^2}\sum_{j\ne0}(b|j|/2)^{-3}=\frac{16\zeta(3)}{\pi^2}\cdot\frac{a^2}b\le1.9488\frac{a^2}b$. If $|\xi_1|\ge\frac ba$, then $\alpha=a|\xi_1|\ge b$, and \eqref{eq:column} gives the bound $\frac{a^2b^2}{\pi^2}(\frac2{b\alpha^2}+\frac1{\alpha^3})\le\frac{a^2b^2}{\pi^2}\cdot\frac3{b\alpha^2}=\frac{3b}{\pi^2\xi_1^2}$.
 
 \emph{Integration.} Using $\sqrt{x+y}\le\sqrt x+\sqrt y$ again, and $|\{\xi\in Q:|\xi_1|<b/a\}|\le\frac{2b}a$,
-\[
-\int_Q\Bigl(\sum_{n\ne0}A(\xi+n)^2\Bigr)^{1/2}\dd\xi\le\Bigl(\frac{16}3b\Bigr)^{1/2}+\frac{2b}a(1.9488)^{1/2}\frac a{b^{1/2}}+\int_{\{b/a\le|\xi_1|\le1/2\}}\frac{\sqrt3\,b^{1/2}}{\pi|\xi_1|}\dd\xi\le b^{1/2}\Bigl(5.1014+1.1027\log^+\frac a{2b}\Bigr),
-\]
+\begin{align*}
+\int_Q\Bigl(\sum_{n\ne0}A(\xi+n)^2\Bigr)^{1/2}\dd\xi&\le\Bigl(\frac{16}3b\Bigr)^{1/2}+\frac{2b}a(1.9488)^{1/2}\frac a{b^{1/2}}+\int_{\{b/a\le|\xi_1|\le1/2\}}\frac{\sqrt3\,b^{1/2}}{\pi|\xi_1|}\dd\xi\\
+&\le b^{1/2}\Bigl(5.1014+1.1027\log^+\frac a{2b}\Bigr),
+\end{align*}
 since $\sqrt{16/3}=2.30940\ldots$, $2\sqrt{1.9488}=2.79199\ldots$ and $\frac{2\sqrt3}\pi=1.10265\ldots$ (the last integral is $0$ if $a<2b$). By Theorem~\ref{thm:ellipse}(iii) and \eqref{eq:tLamlow},
 \[
 \rho(a,b)\le\frac{\cS(E)}{\sqrt2\,\tLam(E)}\le\frac\pi{2\sqrt2}+\frac{5.1014+1.1027\log^+\frac a{2b}}{\sqrt2\cdot1.8006}\le1.1108+2.0034+0.4331\log^+\frac a{2b},
 \]
 which is at most $3.12+0.434\log^+\frac a{2b}$. This completes the proof of Theorem~\ref{thm:axis}. \qed
 
-\subsection{Proofs of Corollaries~\ref{cor:no} and~\ref{cor:disc}}
+\subsection{Proofs of \texorpdfstring{Corollaries~\ref{cor:no} and~\ref{cor:disc}}{Corollaries 1.4 and 1.5}}
 \emph{Corollary~\ref{cor:no}.} Let $C<\infty$ and $a>2e^{C/0.0864}$. By Theorem~\ref{thm:axis}, $\rho(a,1)\ge0.0864\log\frac a2>C$. Since $L_\lambda(E_{a,1})/\tL_\lambda(E_{a,1})\to\rho(a,1)$, there is $\lambda_0$ with $L_\lambda(E_{a,1})>C\tL_\lambda(E_{a,1})$ for $\lambda\ge\lambda_0$. So no absolute constant $C$ satisfies the upper inequality of Question~\ref{q:NP} for all convex bodies, and the answer is negative.
 
 \emph{Corollary~\ref{cor:disc}.} Apply Theorem~\ref{thm:ellipse} to the unit disc $B=E_{1,1}$: $h(\eta)=|\eta|$, $A(\eta)=\pi^{-1}|\eta|^{-3/2}$ and $\cD_\lambda(\xi)=\sum_{|k|\le\lambda}e(k\cdot\xi)$. Part (ii) gives the limit, and part (iii) gives $\Lambda(B)>\tLam(B)=\frac2{\pi^2}\int_Q|\xi|^{-3/2}\dd\xi$; the numerical value $1.9049\ldots$ of the last integral is computed in Section~\ref{sec:numerics}. The other boundary conventions are covered by Remark~\ref{rem:boundary}. \qed
 
-\section{The orientation of the ellipse: proof of Theorem~\ref{thm:orientation}}\label{sec:orientation}
+\section{The orientation of the ellipse: proof of \texorpdfstring{Theorem~\ref{thm:orientation}}{Theorem 1.6}}\label{sec:orientation}
 
 Let $E$, $a\ge b$, $u$, $v$, $h$ and $A$ be as in Section~\ref{sec:ellipse}, let $T\xi=(a\,\xi\cdot u,\,b\,\xi\cdot v)$, so that $h(\xi)=|T\xi|$ and $|\det T|=ab$, and let $\rho(E)=\lim_{\lambda\to\infty}L_\lambda(E)/\tL_\lambda(E)=\Lambda(E)/\tLam(E)$ (Theorem~\ref{thm:ellipse}).
 
@@ -528,7 +531,7 @@ since $3.5745\sqrt6\,\pi<27.51$. \qed
 
 For example, $\beta=\sqrt2$ satisfies the hypothesis of (b) with $\gamma=(2\sqrt2+\frac12)^{-1}$: if $p$ is the integer nearest to $q\sqrt2$, then $|q\sqrt2-p|\,(q\sqrt2+p)=|2q^2-p^2|\ge1$ and $q\sqrt2+p<(2\sqrt2+\frac12)q$. So for the centred ellipses whose minor axis has the direction $(1,\sqrt2)/\sqrt3$, Theorem~\ref{thm:orientation}(b) applies when $a/b\ge48$, and the ratio grows at least like $(a/b)^{1/4}$, whereas for axis-parallel ellipses it grows at most like $0.434\log(a/b)$ by Theorem~\ref{thm:axis}.
 
-\section{Smooth convex domains: proof of Theorem~\ref{thm:smooth}}\label{sec:smooth}
+\section{Smooth convex domains: proof of \texorpdfstring{Theorem~\ref{thm:smooth}}{Theorem 1.7}}\label{sec:smooth}
 
 \subsection{Geometry and the continuous kernel}
 Let $W$ be as in Theorem~\ref{thm:smooth} and $h=h_W$; then $h>0$ on $\R^2\setminus\{0\}$, since $0\in\interior W$. Since $\partial W$ is a $C^\infty$ curve with positive curvature, the map sending a point of $\partial W$ to its outer unit normal is a $C^\infty$ diffeomorphism of $\partial W$ onto the unit circle $S^1$. For $\omega\in S^1$ let $x(\omega)$ be the point of $\partial W$ with outer normal $\omega$, and $\rho(\omega)$ the radius of curvature of $\partial W$ at $x(\omega)$; $\rho$ is continuous and $\rho_{\min}\le\rho\le\rho_{\max}$. For $\eta\ne0$ let $\omega_\eta=\eta/|\eta|$, and let $\tau_\eta$ be $\omega_\eta$ rotated by $+\frac\pi2$. Then, for $\eta\ne0$,
@@ -545,7 +548,7 @@ For the reader's convenience we indicate the derivation. By the divergence theor
 \[
 \widehat{\one_W}(r\omega)=\frac{i}{2\pi r}\int_0^{2\pi}e\bigl(-r\,x(\psi)\cdot\omega\bigr)\,(\omega\cdot n(\psi))\,\rho(\psi)\dd\psi ,
 \]
-where $n(\psi)=(\cos\psi,\sin\psi)$, $x(\psi)=x(n(\psi))$, $\rho(\psi)=\rho(n(\psi))$, and $\rho(\psi)\,d\psi$ is the arc length. The phase $f(\psi)=-x(\psi)\cdot\omega$ has $f'(\psi)=-\rho(\psi)\tau(\psi)\cdot\omega$, which vanishes exactly at the two angles with $n(\psi)=\pm\omega$, where $f=\mp h(\pm\omega)$ and $f''=\pm\rho(\pm\omega)$, and the amplitude $(\omega\cdot n)\rho$ equals $\pm\rho(\pm\omega)$. The method of stationary phase for one-dimensional integrals with nondegenerate critical points \cite[Ch.~VIII, \S1.3]{St}, whose remainder bounds depend only on finitely many derivatives of the phase and of the amplitude and on a lower bound for $|f''|$ at the critical points (here $\rho_{\min}$), gives the two main terms with error $O_W(r^{-3/2})$ for the integral, uniformly in $\omega$; the factor $\frac i{2\pi r}$ gives the formula. For the unit disc the formula reduces to the asymptotics of $J_1(2\pi r)/r$ in (F2). Since $|\widehat{\one_W}|\le|W|$, (F6) implies $|\widehat{\one_W}(\zeta)|\le C_W(1+|\zeta|)^{-3/2}$.
+where $n(\psi)=(\cos\psi,\sin\psi)$, $x(\psi)=x(n(\psi))$, $\rho(\psi)=\rho(n(\psi))$, and $\rho(\psi)\,d\psi$ is the arc length. The phase $f(\psi)=-x(\psi)\cdot\omega$ has $f'(\psi)=-\rho(\psi)\tau(\psi)\cdot\omega$, which vanishes exactly at the two angles with $n(\psi)=\pm\omega$, where $f=\mp h(\pm\omega)$ and $f''=\pm\rho(\pm\omega)$, and the amplitude $(\omega\cdot n)\rho$ equals $\pm\rho(\pm\omega)$. The method of stationary phase for one-dimensional integrals with nondegenerate critical points (\cite[Ch.~VIII, \S1.3]{St}; \cite[Theorem~7.7.5]{Ho} for remainder bounds that depend only on finitely many derivatives of the phase and of the amplitude and on a lower bound for $|f''|$ near the critical points, here $\rho_{\min}$), applied after a smooth partition of unity separating the two critical points, and integration by parts away from them, gives the two main terms with error $O_W(r^{-3/2})$ for the integral, uniformly in $\omega$; the factor $\frac i{2\pi r}$ gives the formula. For the unit disc the formula reduces to the asymptotics of $J_1(2\pi r)/r$ in (F2). Since $|\widehat{\one_W}|\le|W|$, (F6) implies $|\widehat{\one_W}(\zeta)|\le C_W(1+|\zeta|)^{-3/2}$.
 
 \smallskip
 We apply (F6) to $\tD_\lambda(\xi)=\lambda^2\widehat{\one_W}(-\lambda\xi)$ with $r=\lambda|\xi|$ and $\omega=-\omega_\xi$, so that $rh(\omega)=\lambda h(-\xi)$ and $rh(-\omega)=\lambda h(\xi)$. Since both sides of (F6) are bounded for $1\le r\le r_0$, the error bound holds for all $r\ge1$ with a constant $C_W$. Hence, for $\lambda|\xi|\ge1$,
@@ -627,9 +630,12 @@ If $\xi$ is not on the line $\ell$ through $-n$ and $-m$, then $\tau_{\xi+n}$ an
 \]
 With Lemma~\ref{lem:smoothing}(b) we obtain $\limsup_\lambda\lambda^{-1/2}(L_\lambda-\tL_\lambda)\le C_W\eps^{1/2}+\tau_\eps(N_0)+(2\rho_{\max}/\pi)^{1/2}$; let $N_0\to\infty$ and then $\eps\to0$.
 
-\emph{The ratio.} By (a), $\lambda^{-1/2}\tL_\lambda$ stays between two positive constants for large $\lambda$. Hence (b) gives $\liminf L_\lambda/\tL_\lambda\ge1$, and (a) and (c) give $\limsup L_\lambda/\tL_\lambda\le1+(2\rho_{\max}/\pi)^{1/2}(2\rho_{\min})^{-1/2}$. \qed
+\emph{The ratio.} By (a), $\lambda^{-1/2}\tL_\lambda$ stays between two positive constants for large $\lambda$. Hence the lower bound $\liminf_{\lambda\to\infty}L_\lambda/\tL_\lambda\ge1$ follows from (b), and by (a) and (c)
+\[
+\limsup_{\lambda\to\infty}\frac{L_\lambda}{\tL_\lambda}\le1+\frac{(2\rho_{\max}/\pi)^{1/2}}{(2\rho_{\min})^{1/2}}=1+\Bigl(\frac{\rho_{\max}}{\pi\rho_{\min}}\Bigr)^{1/2}.\qquad\qed
+\]
 
-\section{Averages over translations: proof of Proposition~\ref{prop:average}}\label{sec:average}
+\section{Averages over translations: proof of \texorpdfstring{Proposition~\ref{prop:average}}{Proposition 1.8}}\label{sec:average}
 
 For $\tau\in\R^2$ let $\cD^{(\tau)}(\xi)=\sum_{k\in\Z^2\cap(\lambda W-\tau)}e(k\cdot\xi)=\sum_{k\in\Z^2}\one_{\lambda W}(k+\tau)e(k\cdot\xi)$, a finite sum since $W$ is bounded. Then
 \[
@@ -641,9 +647,9 @@ In particular, for every bounded measurable $W$ and every $\lambda>0$ there is $
 
 \section{Numerical evidence}\label{sec:numerics}
 
-The computations in this section are evidence only; no proof depends on them. The only number used in a statement is the value $\frac2{\pi^2}\int_Q|\xi|^{-3/2}\dd\xi=1.90494\ldots$ in Corollary~\ref{cor:disc}, a one-dimensional integral after passing to polar coordinates. The script \texttt{constants.py} in the directory \texttt{code} accompanying the source of this paper recomputes it, the constants of Sections~\ref{sec:axis} and~\ref{sec:orientation}, and the values of $\tLam$ in Table~\ref{tab:model}; the script \texttt{direct.py} recomputes the direct values for $a/b\in\{1,4,16\}$ in Table~\ref{tab:direct}. The other values were computed during the verification of the results with two independent sets of programs.
+The computations in this section are evidence only; no proof depends on them. The only number used in a statement is the value $\frac2{\pi^2}\int_Q|\xi|^{-3/2}\dd\xi=1.90494\ldots$ in Corollary~\ref{cor:disc}, a one-dimensional integral after passing to polar coordinates. The script \texttt{constants.py} in the directory \texttt{code} accompanying the source of this paper recomputes it, the constants of Sections~\ref{sec:axis} and~\ref{sec:orientation}, and the values of $\tLam$ in Table~\ref{tab:model}. The script \texttt{direct.py} recomputes all entries of Table~\ref{tab:direct}; its values (in \texttt{direct.txt}) differ from those in the table by at most $2\cdot10^{-4}$. Both scripts run single-threaded, in less than half a minute. The other values were computed during the verification of the results with two independent sets of programs.
 
-\emph{Methods.} $L_\lambda(E_{a,b})$ is computed by summing the Dirichlet kernel along the columns $k_1=\mathrm{const}$ in closed form and evaluating the resulting trigonometric polynomial with fast Fourier transforms on a grid that oversamples its degree at least four times; brute-force evaluation in small cases agrees to $10^{-4}$. For $\tL_\lambda(E_{a,b})$ the substitution $\zeta=(a\xi_1,b\xi_2)$ and polar coordinates give $\tL_\lambda=\int_0^{2\pi}G_\lambda(r(\psi))\dd\psi$ with $G_\lambda(r)=\frac1{2\pi}\int_0^{2\pi\lambda r}|J_1|$ and $r(\psi)$ the distance from $0$ to the boundary of $[-\frac a2,\frac a2]\times[-\frac b2,\frac b2]$ in the direction $\psi$; $G_\lambda$ is computed exactly from the zeros of $J_1$ and $\int J_1=-J_0$. In the limit $\Lambda$ the expectation was computed in two ways: through the characteristic function $\E e^{isX_\xi}=\prod_nJ_0(sA(\xi+n))$, and by Monte Carlo sampling of the $32$ largest amplitudes with a Gaussian approximation of the rest. We take $\lambda=Y+0.37$ with integer $Y$, to avoid lattice points on $\partial(\lambda E)$; values at integer $\lambda$ differ by less than $10^{-3}$ in relative terms.
+\emph{Methods.} $L_\lambda(E_{a,b})$ is computed by summing the Dirichlet kernel along the columns $k_1=\mathrm{const}$ in closed form and evaluating the resulting trigonometric polynomial with fast Fourier transforms on a grid that oversamples its degree four or eight times (in \texttt{direct.py} eight times; there, doubling the oversampling changes $L_\lambda$ by $2\cdot10^{-5}$ in relative terms in the case tested, and a brute-force evaluation in a small case agrees to $10^{-4}$). For $\tL_\lambda(E_{a,b})$ the substitution $\zeta=(a\xi_1,b\xi_2)$ and polar coordinates give $\tL_\lambda=\int_0^{2\pi}G_\lambda(r(\psi))\dd\psi$ with $G_\lambda(r)=\frac1{2\pi}\int_0^{2\pi\lambda r}|J_1|$ and $r(\psi)$ the distance from $0$ to the boundary of $[-\frac a2,\frac a2]\times[-\frac b2,\frac b2]$ in the direction $\psi$; $G_\lambda$ is computed exactly from the zeros of $J_1$ and $\int J_1=-J_0$. In the limit $\Lambda$ the expectation was computed in two ways: through the characteristic function $\E e^{isX_\xi}=\prod_nJ_0(sA(\xi+n))$, and by Monte Carlo sampling of the $32$ largest amplitudes with a Gaussian approximation of the rest. We take $\lambda=Y+0.37$ with integer $Y$, to avoid lattice points on $\partial(\lambda E)$; in the cases we checked ($a/b\in\{1,2\}$, $\lambda\in\{100,325,400\}$), the ratios at integer $\lambda$ differ from those at nearby $\lambda=Y+0.37$ by less than $10^{-3}$ in relative terms.
 
 \begin{table}[ht]
 \caption{The limits of Theorem~\ref{thm:ellipse} for $E_{t,1}$ ($b=1$): $\tLam$, $\Lambda$ and $\rho=\Lambda/\tLam$ from the two programs.}\label{tab:model}
@@ -670,7 +676,7 @@ $64$ & $1.4947$ & $1.4867$ & $1.4817$ & $1.4782$ & $4.1549$ & $4.1702$
 \end{tabular}
 \end{table}
 
-\emph{The disc.} At $\lambda=400.37$, $800.37$, $1600.37$ we found $\lambda^{-1/2}L_\lambda(B)=2.0414$, $2.0513$, $2.0566$ and $\lambda^{-1/2}\tL_\lambda(B)=1.8757$, $1.8843$, $1.8903$. The products $(1.9049-\lambda^{-1/2}\tL_\lambda)\lambda^{1/2}$ are $0.584$, $0.583$, $0.584$, and the products $(2.0705-\lambda^{-1/2}L_\lambda)\lambda^{1/2}$ stay between $0.54$ and $0.59$ for $100\le\lambda\le1600$. This is consistent with convergence at the rate $\lambda^{-1/2}$ to the limits of Corollary~\ref{cor:disc}, and with a value of about $2.07$ for the limit of $\lambda^{-1/2}L_\lambda(B)$.
+\emph{The disc.} For the unit disc $B$ and $\lambda=400.37$, $800.37$, $1600.37$, the values of $\lambda^{-1/2}L_\lambda(B)$ are $2.0414$, $2.0513$, $2.0566$, and those of $\lambda^{-1/2}\tL_\lambda(B)$ are $1.8757$, $1.8843$, $1.8903$. The products $(1.9049-\lambda^{-1/2}\tL_\lambda)\lambda^{1/2}$ are $0.584$, $0.583$, $0.584$, and the products $(2.0705-\lambda^{-1/2}L_\lambda)\lambda^{1/2}$ stay between $0.54$ and $0.59$ for $100\le\lambda\le1600$. This is consistent with convergence at the rate $\lambda^{-1/2}$ to the limits of Corollary~\ref{cor:disc}, and with a value of about $2.07$ for the limit of $\lambda^{-1/2}L_\lambda(B)$.
 
 \emph{Large eccentricity.} At $\lambda=100.37$, for $t=256$ and $t=1024$ we found $\lambda^{-1/2}L_\lambda=4.8601$, $5.5651$, $\lambda^{-1/2}\tL_\lambda=2.8757$, $2.9115$, and $L_\lambda/\tL_\lambda=1.6900$, $1.9114$. The increments of $\lambda^{-1/2}L_\lambda$ when $t$ is multiplied by $4$, from $t=1$ to $t=1024$, are $0.722$, $0.710$, $0.707$, $0.705$, $0.705$, that is, about $0.509$ per unit of $\log t$, while $\lambda^{-1/2}\tL_\lambda$ approaches the bound $3.0058$ of \eqref{eq:tLamup}. So the ratio grows like about $0.169\log t$, inside the window $[0.0864,0.434]$ of Theorem~\ref{thm:axis}. A heuristic (not a proof) explains these numbers: for $b/a\ll|\xi_1|\le\frac12$ the variance of $X_\xi$ is about $2\cdot\frac12\cdot\frac{b}{\pi^2\xi_1^2}$ by \eqref{eq:column}, and if $X_\xi$ were Gaussian, then $\E|X_\xi|\approx(2/\pi)^{1/2}b^{1/2}/(\pi|\xi_1|)$ and $\Lambda(E_{a,b})\approx b^{1/2}\bigl(\frac{2\sqrt2}{\pi^{3/2}}\log\frac ab+O(1)\bigr)$, with $\frac{2\sqrt2}{\pi^{3/2}}=0.5079\ldots$; dividing by $\lim_{t\to\infty}\tLam(E_{t,1})=\frac{4\sqrt2}{\pi^2}B_0$ suggests $\rho(t,1)/\log t\to\frac{\sqrt\pi}{2B_0}=\frac{\Gamma(3/4)}{2\Gamma(1/4)}=0.16899\ldots$ (Problem~\ref{prob:slope}).
 
@@ -681,7 +687,11 @@ In all computed cases, including stadiums (rectangles with two half-discs attach
 \section{Open problems}\label{sec:open}
 
 \begin{problem}[the lower inequality]\label{prob:lower}
-Is there an absolute constant $c>0$ such that $\liminf_{\lambda\to\infty}L_\lambda(W)/\tL_\lambda(W)\ge c$ for every convex body $W$ with $0\in\interior W$? Is $\liminf_{\lambda\to\infty}L_\lambda(W)/\tL_\lambda(W)\ge1$ for all such $W$?
+Is there an absolute constant $c>0$ such that
+\[
+\liminf_{\lambda\to\infty}\frac{L_\lambda(W)}{\tL_\lambda(W)}\ge c
+\]
+for every convex body $W$ with $0\in\interior W$? Does this hold with $c=1$?
 \end{problem}
 
 The second inequality holds for centred ellipses (Theorem~\ref{thm:ellipse}(iii)) and for convex domains with $C^\infty$ boundary of positive curvature (Theorem~\ref{thm:smooth}), and on average over translations for every bounded set (Proposition~\ref{prop:average}). It also holds for polygons with no two sides parallel: by \cite[Corollary~7.8]{CP}, $L_\lambda(W)\ge\tL_\lambda(W)-O_W(\log\lambda\log\log\lambda)$ for every polygon $W$ and every real $\lambda\ge3$, and by \cite[Lemma~6.5]{CP}, $\tL_\lambda(W)=\frac{2s}{\pi^3}\log^2\lambda+O_W(\log\lambda)$ if $W$ has $s$ sides, no two of them parallel. In all our computations $L_\lambda>\tL_\lambda$ (Section~\ref{sec:numerics}).
@@ -689,7 +699,10 @@ The second inequality holds for centred ellipses (Theorem~\ref{thm:ellipse}(iii)
 Our method needs two ingredients: an approximation of $\cD_\lambda$ by the periodisation $P_\lambda$ of a smoothed continuous kernel, and the asymptotic orthogonality of the translates $n\ne0$ to the sign of $\tD_\lambda$. For general convex bodies the first one is missing. Lemma~\ref{lem:smoothing}(b) bounds the error by the square root of the number of lattice points near $\partial(\lambda W)$, which is of order $(\eps\lambda)^{1/2}$; this is negligible when $\tL_\lambda\asymp\lambda^{1/2}$, but $\tL_\lambda$ can be much smaller: it is of order $\log^2\lambda$ for polygons, and the convex domains of Podkorytov \cite{Po84} (see \cite[Theorem~6.1]{Li06}) have Lebesgue constants of the intermediate orders $\log^p\lambda$, $p>2$. The smallest missing statement seems to be the following smoothing estimate: for every convex body $W$ with $0\in\interior W$ and every $\delta>0$ there are $\eps>0$ and $\lambda_0$ such that $\|\cD_\lambda-P_\lambda\|_{L^1(Q)}\le\delta\,\tL_\lambda(W)$ for $\lambda\ge\lambda_0$, where $P_\lambda$ is as in Lemma~\ref{lem:smoothing}, possibly with an anisotropic mollifier depending on $\lambda$. The simplest open cases are convex polygons with infinitely many vertices accumulating at one point, and domains such as $\{x_1^4+x_2^4\le1\}$, whose boundary is smooth but has points of zero curvature, where (F6) fails.
 
 \begin{problem}[constants depending on $W$]\label{prob:wdep}
-Is $0<\liminf_{\lambda\to\infty}L_\lambda(W)/\tL_\lambda(W)\le\limsup_{\lambda\to\infty}L_\lambda(W)/\tL_\lambda(W)<\infty$ for every convex body $W$ with $0\in\interior W$?
+Is it true that for every convex body $W$ with $0\in\interior W$
+\[
+0<\liminf_{\lambda\to\infty}\frac{L_\lambda(W)}{\tL_\lambda(W)}\le\limsup_{\lambda\to\infty}\frac{L_\lambda(W)}{\tL_\lambda(W)}<\infty\,?
+\]
 \end{problem}
 
 This holds for polygons \cite[\S0]{NP}, for centred ellipses and for convex domains with $C^\infty$ boundary of positive curvature. The upper half fails with constants independent of $W$ (Corollary~\ref{cor:no}).
@@ -716,7 +729,7 @@ This work was done with Grok Bot and Cursor agents.
 \begin{thebibliography}{DLMF}
 
 \bibitem[Ba]{Ba}
-K.~I.~Babenko, \emph{On the mean convergence of multiple Fourier series and the asymptotics of the Dirichlet kernel of spherical means}, Preprint no.~52, Inst. Prikl. Mat. Akad. Nauk SSSR, Moscow, 1971 (Russian); English transl. by E.~Liflyand, Eurasian Math. J. \textbf{9} (2018), no.~4, 22--60, \href{https://doi.org/10.32523/2077-9879-2018-9-4-22-60}{doi:10.32523/2077-9879-2018-9-4-22-60}.
+K.~I.~Babenko, \emph{On the mean convergence of multiple Fourier series and the asymptotics of the Dirichlet kernel of spherical means}, Preprint no.~52, Inst. Prikl. Mat. Akad. Nauk SSSR, Moscow, 1971 (Russian); English transl. by E.~Liflyand, Eurasian Math. J. \textbf{9} (2018), no.~4, 22--60, \url{https://doi.org/10.32523/2077-9879-2018-9-4-22-60}.
 
 \bibitem[CP]{CP}
 Curated by Paata Ivanisvili, \emph{On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes}, companion preprint, 2026.
@@ -730,6 +743,9 @@ C.~S.~Herz, \emph{Fourier transforms related to convex sets}, Ann. of Math. (2) 
 \bibitem[Hl]{Hl}
 E.~Hlawka, \emph{\"Uber Integrale auf konvexen K\"orpern. I}, Monatsh. Math. \textbf{54} (1950), 1--36.
 
+\bibitem[H\"o]{Ho}
+L.~H\"ormander, \emph{The analysis of linear partial differential operators. I}, 2nd ed., Springer, Berlin, 1990.
+
 \bibitem[IA]{IA}
 V.~A.~Il'in and Sh.~A.~Alimov, \emph{Conditions for the convergence of expansions corresponding to self-adjoint extensions of elliptic operators. I}, Differentsial'nye Uravneniya \textbf{7} (1971), 670--710 (Russian); English transl. in Differential Equations \textbf{7} (1971), 516--543.
 
@@ -740,13 +756,13 @@ V.~A.~Il'in, \emph{Problems of localization and convergence for Fourier series i
 L.~Kuipers and H.~Niederreiter, \emph{Uniform distribution of sequences}, Wiley, New York, 1974.
 
 \bibitem[Li06]{Li06}
-E.~Liflyand, \emph{Lebesgue constants of multiple Fourier series}, Online J. Anal. Comb. \textbf{1} (2006), Art.~5, 112~pp., \href{https://doi.org/10.61091/ojac-105}{doi:10.61091/ojac-105}.
+E.~Liflyand, \emph{Lebesgue constants of multiple Fourier series}, Online J. Anal. Comb. \textbf{1} (2006), Art.~5, 112~pp., \url{https://doi.org/10.61091/ojac-105}.
 
 \bibitem[Li18]{Li18}
-E.~Liflyand, \emph{Babenko's work on spherical Lebesgue constants}, Eurasian Math. J. \textbf{9} (2018), no.~4, 79--81, \href{https://doi.org/10.32523/2077-9879-2018-9-4-79-81}{doi:10.32523/2077-9879-2018-9-4-79-81}.
+E.~Liflyand, \emph{Babenko's work on spherical Lebesgue constants}, Eurasian Math. J. \textbf{9} (2018), no.~4, 79--81, \url{https://doi.org/10.32523/2077-9879-2018-9-4-79-81}.
 
 \bibitem[LPS]{LPS}
-E.~Liflyand, A.~Podkorytov and M.~Skopina, \emph{Matrix summation of Fourier series}, J. Math. Sci. (N.Y.), published online 22 October 2026, \href{https://doi.org/10.1007/s10958-026-08673-z}{doi:10.1007/s10958-026-08673-z}.
+E.~Liflyand, A.~Podkorytov and M.~Skopina, \emph{Matrix summation of Fourier series}, J. Math. Sci. (N.Y.), published online 22 October 2026, \url{https://doi.org/10.1007/s10958-026-08673-z}.
 
 \bibitem[LRZ]{LRZ}
 E.~Liflyand, A.~G.~Ramm and A.~I.~Zaslavsky, \emph{Estimates from below for Lebesgue constants}, J. Fourier Anal. Appl. \textbf{2} (1996), no.~3, 287--301.
@@ -761,7 +777,7 @@ A.~N.~Podkorytov, \emph{On the Lebesgue constants for double Fourier series}, Ve
 A.~N.~Podkorytov, \emph{Intermediate rates of growth of Lebesgue constants in the two-dimensional case}, Zap. Nauchn. Sem. Leningrad. Otdel. Mat. Inst. Steklov. (LOMI) \textbf{139} (1984), 148--155 (Russian); English transl. in J. Soviet Math. \textbf{36} (1987), 276--282.
 
 \bibitem[Sh]{Sh}
-H.~S.~Shapiro, \emph{Lebesgue constants for spherical partial sums}, J. Approx. Theory \textbf{13} (1975), 40--44, \href{https://doi.org/10.1016/0021-9045(75)90012-X}{doi:10.1016/0021-9045(75)90012-X}.
+H.~S.~Shapiro, \emph{Lebesgue constants for spherical partial sums}, J. Approx. Theory \textbf{13} (1975), 40--44, \url{https://doi.org/10.1016/0021-9045(75)90012-X}.
 
 \bibitem[St]{St}
 E.~M.~Stein, \emph{Harmonic analysis: real-variable methods, orthogonality, and oscillatory integrals}, Princeton Univ. Press, Princeton, NJ, 1993.

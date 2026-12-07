@@ -133,4 +133,9 @@ files: `main.tex` md5 04dc9894d11d5ad07aee0f1585b45408, `main.pdf` md5 dea744187
   (§7.1(1) M ≡ +∞ for Theorem D under |b| ≤ y; Remark 6.4 sharp bound √((Ef)² + η²)); `code/exact_checks.py` rerun with `taskset -c 0` (all
   assertions passed, only one printed label changed); three clean pdflatex passes; main.tex md5 04dc9894d11d5ad07aee0f1585b45408, main.pdf md5
   dea744187b57ba67cc71ebddcf84f37f (12 pp.). Awaiting confirmation by both referees.
+- 2026-12-07 01:09 PT: paper audit 2 re-review (round 1, main.tex md5 04dc9894…): **PASS** — both strengthenings re-derived and VALID: §7.1(1) (started at
+  (x, y), the tree T_t(m,2) uses only dyadic moves, splits and stops; its expected final y is √(mt² + y²) ≤ t√m + y, so Lemma 2.2 gives
+  M(x, y) ≥ tV − |x| − Λy for every t > 0; Lemma 2.4(a) not needed) and Remark 6.4 (√(x² + η²) is 1-Lipschitz, Theorem D(b) for f − Ef, equality for
+  constants); required changes of both reports applied correctly and completely; other edits add no unverified claim; clean build, PDF current,
+  metadata and writing rule fine, code reruns byte-identically. Paper audit 1 re-review pending.
 

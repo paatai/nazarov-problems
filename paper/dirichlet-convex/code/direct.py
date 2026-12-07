@@ -3,12 +3,12 @@
 L_lambda: the Dirichlet kernel is summed in closed form along the columns k1 = const,
     D(xi) = sum_{|k1| <= t*lam} e(k1 xi1) * sin((2m+1) pi xi2) / sin(pi xi2),  m = m(k1),
 and |D| is integrated over Q by the midpoint rule on an N1 x N2 grid (FFT in xi1), with
-N1 >= OS*(2*t*lam+1) and N2 >= OS*(2*lam+1); D is even in xi2, so only xi2 > 0 is used.
+N1 >= OS*(2*t*lam+1) and N2 >= OS*(2*lam+1), OS = 8; D is even in xi2, so only xi2 > 0 is used.
 tL_lambda: tL = (2/pi) int_0^{pi/2} G(2 pi lam r(psi)) dpsi, where r(psi) is the distance
 from 0 to the boundary of [-t/2,t/2]x[-1/2,1/2] in the direction psi and
 G(X) = int_0^X |J_1|, computed exactly from the zeros of J_1 and int J_1 = -J_0.
 
-Single-threaded (set OMP_NUM_THREADS=1); about one minute.  Usage: python3 direct.py > direct.txt
+Single-threaded (set OMP_NUM_THREADS=1); a few minutes.  Usage: python3 direct.py > direct.txt
 """
 import math
 import sys
@@ -21,7 +21,7 @@ def next_pow2(n):
     return 1 << (int(n) - 1).bit_length()
 
 
-def L_direct(t, lam, os=4, chunk=64):
+def L_direct(t, lam, os=8, chunk=32):
     K1 = int(math.floor(t * lam))
     k1 = np.arange(-K1, K1 + 1)
     m = np.floor(np.sqrt(np.maximum(lam * lam - (k1 / t) ** 2, 0.0))).astype(np.int64)
@@ -61,14 +61,19 @@ def G_factory(Xmax):
     return G
 
 
-def tL_direct(t, lam, n=40000):
+def tL_direct(t, lam, panels=4000, nodes=16):
+    """Composite Gauss-Legendre rule with `panels` panels of `nodes` nodes on each of the two pieces."""
     G = G_factory(2 * math.pi * lam * math.hypot(t, 1) / 2 + 10)
     pc = math.atan(1.0 / t)
-    x, w = np.polynomial.legendre.leggauss(n)
+    x, w = np.polynomial.legendre.leggauss(nodes)
     total = 0.0
     for a, b, r in ((0.0, pc, lambda p: t / (2 * np.cos(p))), (pc, math.pi / 2, lambda p: 1 / (2 * np.sin(p)))):
-        p = 0.5 * (b - a) * x + 0.5 * (b + a)
-        total += 0.5 * (b - a) * np.sum(w * G(2 * math.pi * lam * r(p)))
+        edges = np.linspace(a, b, panels + 1)
+        h = 0.5 * np.diff(edges)
+        mid = 0.5 * (edges[1:] + edges[:-1])
+        p = (mid[:, None] + h[:, None] * x[None, :]).ravel()
+        ww = (h[:, None] * w[None, :]).ravel()
+        total += np.sum(ww * G(2 * math.pi * lam * r(p)))
     return 2.0 / math.pi * total
 
 
@@ -89,12 +94,13 @@ if __name__ == "__main__":
     out = sys.stdout
     out.write("checks\n")
     out.write("  brute force t=1, lam=6.37, 512^2 grid:  L = %.6f\n" % brute_L(1, 6.37))
-    out.write("  column/FFT  t=1, lam=6.37, OS=4:        L = %.6f\n" % L_direct(1, 6.37))
+    out.write("  column/FFT  t=1, lam=6.37, OS=4 / 8:    L = %.6f / %.6f\n" % (L_direct(1, 6.37, os=4), L_direct(1, 6.37)))
     out.write("  column/FFT  t=1, lam=6.37, OS=16:       L = %.6f\n" % L_direct(1, 6.37, os=16))
-    out.write("  column/FFT  t=4, lam=25.37, OS=4 / 8:   L = %.6f / %.6f\n" % (L_direct(4, 25.37), L_direct(4, 25.37, os=8)))
-    out.write("  tL t=4, lam=25.37, n=20000 / 40000:     %.8f / %.8f\n" % (tL_direct(4, 25.37, n=20000), tL_direct(4, 25.37)))
+    out.write("  column/FFT  t=4, lam=25.37, OS=4/8/16: L = %.6f / %.6f / %.6f\n" % (L_direct(4, 25.37, os=4), L_direct(4, 25.37), L_direct(4, 25.37, os=16)))
+    out.write("  tL t=4, lam=25.37, 2000 / 4000 panels:  %.8f / %.8f\n" % (tL_direct(4, 25.37, panels=2000), tL_direct(4, 25.37)))
+    out.flush()
     out.write("\n  t     lambda      L/sqrt(lam)  tL/sqrt(lam)  L/tL\n")
-    for t in (1, 4, 16):
+    for t in (1, 4, 16, 64):
         for lam in (25.37, 50.37, 100.37, 200.37):
             L = L_direct(t, lam)
             tL = tL_direct(t, lam)
