@@ -400,7 +400,7 @@ Code is in `code_C/`; outputs were kept in `/tmp` and are summarized here.
 - Theorem C and Theorem B (constructor A): VERIFIED.
 - B's Theorems 1–3 and the bound on $C_{MS}$: VALID in the B audit, reconstructed in `blind_reconstruction_B.md`.
 
-**Constants.** $c_1(p)$ is explicit but enormous. Sharp constants and the exact $p$-dependence are not addressed.
+**Constants.** $c_1(p)$ is explicit but enormous. `code_C/constants.py` gives about $2.5\cdot10^{37}$, $9.3\cdot10^{19}$, $1.9\cdot10^{12}$ and $9.0\cdot10^{8}$ at $p=2.5,3,4,6$. Sharp constants and the exact $p$-dependence are not addressed.
 
 **Open side questions (not needed for N004).**
 - Is (B5) needed for M1 and M2?

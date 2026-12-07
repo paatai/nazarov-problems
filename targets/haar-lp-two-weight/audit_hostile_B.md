@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 Role: hostile auditor. Audited version: `constructor_B.md` as of 2026-12-07 11:51 UTC (final save of that session), with code in `code_B/`.
 Scratch code of this audit: `code_auditB/`. Conventions: those of `constructor_B.md` §0 (they agree with NOTE §2; its (LT_p) has no factor $\frac14$, which changes $C_{LT}$ by $4^{-r'}$ only). Throughout $p>2$, $r=p/2$, $r'=p/(p-2)$, $X_I=\langle v\rangle_I$, $Y_I=\langle w\rangle_I$, $\Lambda_I=X_IY_I$, $\eta_I=X_IY_I^{p-1}$.
 
-Status of this file: second save (Theorems 1–3, §4 and §7 of constructor B checked). Later sections are added below as the audit proceeds.
+Status of this file: COMPLETE (all duties done; verdict table in §9).
 
 ---
 
@@ -70,7 +70,7 @@ Indeed $C_{MS}^{1/p'}\le8C_{B1}^{1/p}+\frac83\widetilde C_{A2}^{1/p'}\lesssim_pK
 **Verdict on Theorem 3 (M1): VALID.**
 
 **Corollary 3.1** (with constructor A's Theorem C / Corollary C.1, both VERIFIED in `AUDIT.md`): for $p>2$, (b_p) ⇒ (E_p) quantitatively iff (b_p) ⇒ (LT_p) quantitatively. The logic is correct: Corollary C.1 says (b_p) suffices iff M1 and M2, and M1 now holds. By the linear form above, Theorem C becomes, for pairs with (b_p),
-$\mathfrak N\approx_pC_{B1}^{1/p}+C_{B2}^{1/p}+C_{B3}^{1/p'}+C_{B4}^{1/p}+C_{B5}^{1/p'}+C_{LT}^{(p-2)/(2p)}$; the last bullet of Corollary 3.1 should be read in this normalization (minor wording fix). **Verdict: VALID** (conditional only on the already verified Theorem C).
+$\mathfrak N\approx_pC_{B1}^{1/p}+C_{B2}^{1/p}+C_{B3}^{1/p'}+C_{B4}^{1/p}+C_{B5}^{1/p'}+C_{LT}^{(p-2)/(2p)}$; the last bullet of Corollary 3.1 ("(b_p) constants") is correct only in this normalization, and absorbing $[w,v]_{p,p}$ needs the linear form above. **Verdict: VALID WITH FIX** (wording: state the normalization; conditional only on the already verified Theorem C).
 
 ## 4. Constructor B §4 (partial results toward M2)
 
@@ -164,3 +164,115 @@ $$n^T_Q\le4+2\log_2\tfrac T{Y_Q}+2\sum_{a\in\mathbb A,\,a\ge1/(2T)}U_a .$$
 **VALID** (with the corrected $A_t$, $A_{r'}$ of Prop. 7.1).
 
 **Summary of §7.** (b_p) + (P$_a$) for some $a<\frac2{p-2}$ ⇒ (MT$\Sigma$) ⇒ (LT_p) is proved, with explicit constants after the $A_t$ fix. With Theorem C (VERIFIED), this gives (b_p) + (P$_a$) ⇒ (E_p). (P$_a$) itself is open.
+
+## 6. Numerics rerun (evidence only)
+
+All code is in `code_auditB/` and written independently of `code_B/` (evaluator `ev.py`).
+
+| Check | Setting | Result (bound) |
+|---|---|---|
+| Theorem 2 per $R$ | random, antisymmetric and spiky pairs, $p\in\{2.5,3,4,6\}$, depth 8, 36 pairs per $p$ | ratio $\le0.134$ (1) |
+| Lemma 2.1 | same | $\le0.448$ (1) |
+| Facts (a), (c) of Theorem 2 | every leaf | hold |
+| Theorem 1 lower bound, explicit $b$ of the proof | same | ratio $\ge5.27$ ($\ge1$) |
+| Theorem 1 upper bound, L-BFGS lower estimate of $[w,v]^2$ | same | $\le0.803$ (1) |
+| Theorem 3 | same | $\le0.012$ (1) |
+| $C_{MT}\le C_{B1}^{r'/(p-1)}C_{MS}$ | same | holds |
+| Theorem 2 adversarial: max of $C_{MS}$/(its bound) | evolution strategy, depths 7 and 9, all four $p$ | $\le0.083$ (1) |
+| Theorem 3 adversarial: max of $C_{MT}$/(its bound) | same | $\le0.081$ (1) |
+| Lemma 4.3 | 300 cascades (depth 10) and hill-climb (depth 8) | $\le11.41$ (32) |
+| Remark 4.6, perturbed pair | $m=4..12$, $p=3,4$ | (b_p), $C_{LT}$, $C_{MT}$ constant in $m$; penalized constant $\times\theta^{-r'}$ per up-corona |
+| Prop. 7.1 | 24 cascades, depth 8, every path | stated downcrossing bound fails (735 cases); corrected bound and the count inequality hold; moments $\le0.045\times$ the bound |
+
+Remark on constructor B's code: `code_B/conds.py::testing_max` (documented "max over R (level < n)") and the $C_{MT}$ loop in `code_B/verify_thm.py` skip the leaf-level intervals $R$. For step weights these intervals are legitimate, and they contribute $\max_{\rm leaves}\eta^{2/(p-2)}$.
+- So the reported $C_{MT}$ values are underestimates. Example: on a random pair at $p=2.5$, my evaluator found the Theorem-1 upper ratio $1.006$ with the same omission and $\le0.803$ after including the leaves.
+- Consequences: the Theorem-1 checks in `verify_thm.py` are conservative (a smaller $C_{MT}$ in the denominator). The tabulated normalized $C_{MT}$ values and the "$C_{MT}\le2$ only" searches use the underestimate. No proof is affected, and the qualitative "no growth" readings stand.
+
+## 7. Killer duty: (P$_a$), M2, M2′
+
+Target: weights with (b_p) for which (P$_a$) fails for every $a<\frac2{p-2}$, or for which (LT_p) fails. No counterexample was found. Findings:
+
+**7.1 What a counterexample to (P$_a$) for all $a<\frac2{p-2}$ must look like [proved reductions].**
+- $K_a/C_{B1}^a$ is nonincreasing in $a$, and $K_{2/(p-2)}\le cC_{MT}<\infty$ under (b_p) (Theorem 3 and the endpoint claim). So the $\mathcal Q^*$-intervals must carry small $\eta$.
+- Let $V_j$ be the normalized $v$-mass of the $\mathcal Q^*(R)$-intervals with $\eta_Q/C_{B1}\in(2^{-j-1},2^{-j}]$. We need $\sum_j2^{-2j/(p-2)}V_j<\infty$ and $\sum_j2^{-ja}V_j=\infty$ for every $a<\frac2{p-2}$, e.g. $V_j\approx2^{2j/(p-2)}j^{-2}$. So a $v$-typical point must lie in about $2^{2j/(p-2)}j^{-2}$ intervals of $\mathcal Q^*(R)$ at $\eta$-level $2^{-j}$.
+- Along the path of a point, $\Lambda$ at least doubles every two $\mathcal Q^*$-steps. With $\eta$ frozen at $\eta_0$, $X^{p-2}=\Lambda^{p-1}/\eta_0$ and $Y^{p-2}=\eta_0/\Lambda$. So $\langle v\rangle$ grows and $\langle w\rangle$ decays geometrically in the number of steps: $v$ concentrates on the chain while $w$ leaves it.
+
+**7.2 Concentrated plateaus are killed by (B3) [computation].**
+- If $v$ concentrates along a chain $Q_1\supsetneq Q_2\supsetneq\cdots$, the $w$-mass leaving at step $k$ sees a Haar coefficient of $v$ of size $\gtrsim X_{Q_k}$. So $C_{B3}v(R)\gtrsim\sum_kX_{Q_k}^{p'}(w(Q_k)-w(Q_{k+1}))\approx\sum_k\eta_{Q_k}^{1/(p-1)}v(Q_k)$, using $X^{p'}w(Q)=\eta^{1/(p-1)}v(Q)$. This re-derives constructor B's heuristic.
+- With $N\approx2^{2j/(p-2)}j^{-2}$ steps at $\eta\approx2^{-j}$: since $\frac1{p-1}<\frac2{p-2}$, the (B3) cost is $\approx2^{j(\frac2{p-2}-\frac1{p-1})}j^{-2}\to\infty$.
+- The same computation disposes of the natural route to "(LT_p) fails while (MT) holds", namely nested plateaus with $\sum_k\eta_k^{2/(p-2)}<\infty=\sum_k\eta_k^{2/(p-2)}\log^{r'}(1/\eta_k)$. That route forces $\sum_k\eta_k^{1/(p-1)}=\infty$, i.e. $C_{B3}=\infty$.
+
+**7.3 Small jumps do not help [computation + numerics].**
+- Many dyadic levels with relative jumps $d\ll1$ per $\mathcal Q^*$-step lower the (B3) charge to $\approx d^{p'/2}\eta^{1/(p-1)}v(Q)$. But $v$ then cannot concentrate: the chain child keeps the fraction $(1+d/2)/2$ of the $v$-mass. If the mass is spread over branching chains, one is in a diffusion regime where both the number of $\Lambda$-record doublings and the (B3) charge are scale invariant.
+- For (LT) itself small jumps are worse: per corona the (LT) integrand is $\approx d\Lambda$, so $C_{LT}\propto d^{r'}$ against $C_{B3}\propto d^{p'/2}$, with $r'>1>p'/2$. A counterexample to M2 or M2′ needs saturated jumps.
+- Numerics (`packing_audit.py`, my own $K_a$ evaluator). Self-similar family: left child $X(1+\alpha),Y(1-\beta)$, right child $X(1-\alpha),Y(1+\beta)$, with $\beta$ chosen so that $\eta$ is constant along left paths (the plateau mechanism in every subtree).
+  - For $\alpha=0.6$, depths $8\to13$: normalized $K_a$ grows $1.73\to2.23$ ($p=3$) together with $C_{B3}$ ($6.2\to8.6$). The ratio $K_a/C_{B3}\approx0.26$–$0.28$ is stable.
+  - For $\alpha=0.15$: $K_a\approx0.8$–$0.9$, $C_{B3}\approx1$, $C_{MT}\approx1.5$, while (B2), (B4), (B5), (LT) $\to0$.
+  - $K_a$ hardly depends on $a\in[\frac1{p-1},0.95\cdot\frac2{p-2}]$ here, because the relevant $\mathcal Q^*$-intervals have $\eta\approx C_{B1}$.
+
+**7.4 Constrained search.** Evolution strategy on cascades of depth 8, $p\in\{2.5,3,4,6\}$, maximizing normalized $K_a$ at the midpoint $a$ of $(\frac1{p-1},\frac2{p-2})$ under normalized $C_{B2..B5}\le10$:
+- maximum $K_a/C_{B1}^a=2.80$, and $2.80$ at $a=\frac1{p-1}$;
+- (B4) is the binding constraint;
+- this is consistent with constructor B's $\le4.26$.
+
+**7.5 Verdict of the killer duty.** No counterexample to (P$_a$), M2 or M2′. Every mechanism tried that inflates $K_a$ or $C_{LT}$ inflates (B3) at a comparable or faster rate. The evidence favors (P$_a$) for $a\in[\frac1{p-1},\frac2{p-2})$ and M2. All three remain OPEN.
+- Caution on the route: (P$_a$) counts $\mathcal Q^*$-intervals with no weight for the jump sizes, while (LT) carries $q_I^2$. So (P$_a$), like (MT$\Sigma$), may be strictly stronger than M2. I found no instance where this matters.
+
+## 8. Literature novelty
+
+Searches (in addition to `audit_hostile.md` §5):
+- arXiv API, title/abstract queries:
+  - "quadratic" ∧ "two weight" ∧ maximal;
+  - au:Kangas ∧ weight; au:Hänninen ∧ weight;
+  - "martingale transforms" ∧ "two weight";
+  - "quadratic A_p" ∨ "quadratic Muckenhoupt";
+  - "Haar multipliers" ∧ weight;
+  - "R-bounded" ∧ "two weight";
+  - "two weight" ∧ "maximal function" ∧ martingale.
+- Web searches: Reguera–Scurry joint estimates; quadratic $A_{p,q}$ vs maximal function and R-bounded averaging operators; Kangas two-weight; Lai–Treil; "uniformly bounded martingale transforms ⇒ maximal bound"; Beznosova–Reznikov Carleson sequences.
+- Texts read or grepped:
+  - Vuorinen (arXiv 1504.05759); Hytönen–Vuorinen (arXiv 1608.07199); Hänninen (arXiv 1404.6933);
+  - Reguera–Scurry (arXiv 1109.2027); NTV 2008 (math/0702758); NTV 1999 (`data/src/P011`);
+  - Beznosova–Chung–Moraes–Pereyra (arXiv 1602.02084); Lai–Treil (arXiv 1507.05570); Beznosova–Reznikov (arXiv 1201.0520);
+  - Alexis–Luna-Garcia–Sawyer–Uriarte-Tuero (arXiv 2308.15739); Sawyer–Wick (arXiv 2308.10733, abstract).
+- Two automatic search summaries claimed implications that the papers do not contain: "uniform martingale-transform bounds do not imply maximal bounds", attributed to 1602.02084, and "uniform Haar-multiplier bounds imply the maximal bound", attributed to math/0702758. Grep shows that 1602.02084 proves only the converse direction, and that math/0702758 mentions the maximal operator only when describing Sawyer's theorem. Both claims are discarded.
+
+Findings:
+1. **The quadratic $A_p$ already has a testing characterization.** Hänninen (arXiv 1404.6933, Theorem 1.3) characterizes $L^p_C(\sigma)\to L^q_D(\omega)$ bounds, $p\le q$, of positive dyadic operators $\sum_Q\lambda_Q\int_Qf\,d\sigma\,1_Q$ by direct and dual $L^\infty$ testing. Here the coefficients $\lambda_Q$ are positive operators between Banach lattices $C,D$, with $C,D^*$ having the dyadic Hardy–Littlewood property.
+   - With $C=D=\ell^2(\mathcal D)$ and $\lambda_Q=|Q|^{-1}e_Q\otimes e_Q$, the operator norm is $\approx_p[w,v]_{p,p}$. The reverse direction uses the dyadic Stein inequality for the $w$-martingale.
+   - Hytönen–Vuorinen treat a different mixed-norm operator $L^p(\sigma;\ell^2)\to L^p(\omega)$, $p\ge2$.
+   - The 2023 Hilbert/Riesz papers use quadratic Muckenhoupt conditions but do not relate them to maximal operators.
+2. **Theorem 1.** The upper bound is the two-weight form of the Fefferman–Stein duality argument ($L^{p/2}$-duality turns a square sum into a pairing with a maximal operator), plus Sawyer's testing theorem (Sawyer 1982, dyadic form for $\sup_Q\lambda_Q\langle\cdot\,\sigma\rangle_Q1_Q$). The scalar maximal-testing form $[w,v]^{2r'}_{p,p}\approx C_{MT}$ was not found stated. **PARTLY KNOWN** (routine method; a testing characterization of a different, vector-valued $L^\infty$ type is known via Hänninen).
+3. **Theorem 2 / Corollary 2.2.** Not found.
+   - NTV (1999, 2008) characterize the $p=2$ uniform estimate but state no maximal consequence.
+   - Beznosova–Chung–Moraes–Pereyra prove the opposite direction (maximal bounds plus extra conditions ⇒ martingale transforms).
+   - Reguera–Scurry show that a single operator (the Hilbert transform, measures vanishing on sets of positive measure) does not control the maximal operator. This is consistent with Theorem 2, which uses the sign family through a multiplier adapted to $v$.
+   - **NEW AS FAR AS WE CAN TELL**, including $p=2$.
+4. **Theorem 3 (M1).** Not found; independently reconstructed (blind reconstruction B in `AUDIT.md`). **NEW AS FAR AS WE CAN TELL.**
+5. **Corollary 4.5.** The Carleson step is known. $[w]_{\rm Ent}$ is exactly the dyadic $RH_1$ constant, and "$(q_I^2)$ is $w$-Carleson ⟺ $w\in RH_1^d$" is Buckley's inequality: Buckley 1993 for doubling weights; Beznosova–Reznikov 2014, Theorem II.7, with constants comparable and no doubling. The entropy identity gives the explicit constant 8. The consequence (b_p) + $RH_1^d$ ⇒ (LT_p), and ⇒ (E_p) with Theorem C, was not found. **PARTLY KNOWN.**
+6. **The rest.**
+   - Corollary 4.10: trivial.
+   - Prop. 7.1: a standard upcrossing argument (Dubins 1962) for the martingale $1/\langle w\rangle$.
+   - Prop. 7.2, (P$_a$) and Remark 4.6: project-internal, new as far as we can tell.
+   - Kangas: again no relevant work found.
+   - P011-Q1: no resolution found.
+
+## 9. Verdicts
+
+| Item | Verdict | Novelty |
+|---|---|---|
+| Theorem 1 (with Lemma 1.2) | VALID (constant $r^{r'}$, sharper than the first audit's) | PARTLY KNOWN |
+| Theorem 2 | VALID | NEW AS FAR AS WE CAN TELL |
+| Lemma 2.1 | VALID | routine (constructor A's Theorem B(c), localized) |
+| Corollary 2.2 | VALID (optional wording) | NEW AS FAR AS WE CAN TELL |
+| Theorem 3 = M1 | VALID; linear form $[w,v]_{p,p}\lesssim_pC_{B1}^{1/p}+C_{B3}^{1/p'}+C_{B5}^{1/p'}$ added | NEW AS FAR AS WE CAN TELL |
+| Corollary 3.1 | VALID WITH FIX (state the normalization of the last bullet) | new reduction |
+| Prop. 4.1, Lemmas 4.2–4.3, Prop. 4.4, 4.7, Lemmas 4.8–4.9 | VALID | new partial results (routine tools) |
+| Corollary 4.5 | VALID | PARTLY KNOWN (Buckley's inequality; consequence new) |
+| Corollary 4.10 | VALID, but weaker than the trivial $C_{LT}\le(4n)^{r'}C_{MT}$ | trivial |
+| Prop. 7.1 | VALID WITH FIX ($D_a\le U_a+\mathbf 1[M_0>a]$; $A_t\to A_t+1$) | routine use of Dubins |
+| Prop. 7.2 and the endpoint claim | VALID | new reduction |
+| Refutation (Remark 4.6) | VALID WITH FIX (perturb to positive weights) | new model computation |
+| (P$_a$), M2, M2′ | OPEN; no counterexample; evidence favors them | — |
+
+All fixes are minor and fully specified above. No item is INVALID.

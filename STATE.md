@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - schwartz-interpolation (N163): paper written (20 pp.; 03:54 PT); paper audits 1, 2 running (bc-7d69ed9a…, bc-9fdd38ff…); 14 beyond-the-list items split for blind checks.
-- sparse-matrix-weights (N031): paper written (14 pp.; 03:53 PT); audits deferred until constructor B's verification (d ≥ 3) returns.
+- sparse-matrix-weights (N031): paper being revised to add the d ≥ 3 theorem (bc-f502e09d…); then two paper audits.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
