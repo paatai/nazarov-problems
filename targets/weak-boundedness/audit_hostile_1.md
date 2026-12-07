@@ -8,7 +8,7 @@ both variables; all truncations T_ε, ε > 0, uniformly; closed axis-parallel cu
 Source check: the quoted passage of NTV 2003, §0.3.3, pp. 166–167, and the CZ-kernel definition of §0 (p. 153) were compared
 with `data/pdf/P030.txt`; NOTE §1–§2 reproduce them faithfully.
 
-Status of this file: work in progress (second save: §1–§4 done; §0 coverage, §7–§8, literature pending).
+Status of this file: final. Scratch code: `code_audit1/audit_E1.py`, `code_audit1/audit_S.py` (numerical evidence only).
 
 ## 1. F1, F2 (§1)
 **F1(a).** 1_{ε<|x−y|≤r} = 1_{|x−y|>ε} − 1_{|x−y|>r}, so P^{(r,ε)} = P_ε − P_r and every bound C·μ(·) for the one-sided family
@@ -215,7 +215,10 @@ axis-parallel cubes. E1 and S are insensitive to this choice.
 ## 6. §7 (numerics) and §8 (open questions)
 §7 is labelled evidence and makes no proof claim. Re-runs: `code_A/check_E1.py` reproduces its figures exactly (Lemma 3.1
 error 2.77·10^{−12}, γ(0) = 0.271120, exact fourth moments for k = 1…8; the aliased k = 32, 64 rows are correctly flagged).
-[check_S.py / check_geom.py re-run: see addendum below.] My independent numerics (`code_audit1/`, see §§3–4 above) agree
+`code_A/check_S.py` reproduces 2T_i = 0.30738, 0.31796, 0.31912 against 0.31831 and the periodisation identity
+(0.79999 = 0.79999); `code_A/check_geom.py` reproduces 0.9999 (crossing bound) and 3.9566 (chord margin). These match the
+figures quoted in §7 (the stated running times are optimistic: check_S.py took several CPU-minutes here, because it uses a
+direct convolution at the coarsest scale; immaterial). My independent numerics (`code_audit1/`, see §§3–4 above) agree
 with every analytic claim of §3–§4 that I tested. Note that check_S.py uses M = 5, outside the hypothesis M ≥ 6 of
 Lemma 4.2; my run uses M = 6 and gives the same picture.
 §8: the first bullet should read "N−1 < d ≤ N" (d = N is not covered either: P2 does not link cubes with balls); this is
@@ -255,3 +258,41 @@ Conclusion:
 * (ii) P2/P3: **NEW AS FAR AS WE CAN TELL** (no statement found), but elementary: it is the standard fact that interactions
   across a hyperplane or sphere are integrable when d > N−1. It should be presented as an observation, not a theorem of
   independent weight.
+
+## 8. Summary of verdicts
+| item | verdict |
+|---|---|
+| F1, F2 (§1) | VALID |
+| Lemma P1 (§2) | VALID |
+| Proposition P2 (§2) | VALID |
+| Corollary P3 (§2) | VALID (parenthetical constant refers to the point case only; harmless) |
+| sentence "Consequence: every counterexample needs N ≥ 2 and d ≤ N−1" (§2) | INVALID as stated; fix (a) |
+| Example E1 (§3) | VALID (optional presentation fixes (c), (d)) |
+| Example S (§4) | VALID |
+| §0 diagram: coverage of the 12 pairs | VALID as logic; 5 of the 12 pairs conditional on S′, R, R′ (auditor 2) |
+| §7 numerics | reproduced; evidence only |
+| §8 | VALID WITH FIX (b) |
+
+Required fixes (minor, fully specified):
+(a) §2, after P3: replace "Consequence: every counterexample needs N ≥ 2 and d ≤ N−1." by "Consequence: every counterexample
+    to (W1)⇔(W2)_a or (W3)⇔(W4)_a needs N ≥ 2 and d ≤ N−1; every counterexample to any of the twelve implications needs
+    N ≥ 2."
+(b) §8, first bullet: "N−1 < d < N" → "N−1 < d ≤ N".
+Recommended (not errors under NOTE §2): state in §0 that the cube conditions are for axis-parallel cubes (S′ depends on it;
+E1 and S do not). Optional: (c) §3.1 "at most 3 values of j" → "at most 2"; (d) §3.5 ¬(W4)_a: replace "distance to the
+other blocks is ≥ (k−1)/η_k − 2" by the explicit conditions (A+1)/(4η_k) < (k−1)/η_k − 1 and (A−1)/(4η_k) < 2k/η_k − 1
+(true for k ≥ k(A)), for AB_k and, with A = a, for aB_k.
+
+Established by §0–§4 (after fix (a)), under the NOTE §2 interpretation:
+* F1, F2; P1; P2 ((W1)⇔(W2)_a and (W3)⇔(W4)_a for every a > 1 whenever d > N−1); P3 (all four conditions equivalent for
+  N = 1, every 0 < d ≤ 1).
+* E1: for every a > 1 there are μ on ℝ² with μ(B(x,r)) ≤ r and a smooth antisymmetric CZ kernel of dimension 1 with (W1) and
+  (W3) but neither (W2)_a nor (W4)_a.
+* S: there are μ on ℝ² with μ(B(x,r)) ≤ r and a smooth symmetric CZ kernel of dimension 1 with (W3) and (W4)_a for every
+  a > 1, but neither (W1) nor (W2)_a for any a > 1.
+* Hence 7 of the 12 implications fail (N = 2, d = 1): (W1)⇏(W2)_a, (W1)⇏(W4)_a, (W3)⇏(W2)_a, (W3)⇏(W4)_a, (W3)⇏(W1),
+  (W4)_a⇏(W1), (W4)_a⇏(W2)_a. In particular the cube–ball question is settled in one direction, (W3) ⇏ (W1), and the
+  directions (W1)⇒(W2)_a, (W3)⇒(W4)_a of P2 fail at N = 2, d = 1 = N−1, so the hypothesis d > N−1 of P2 cannot be dropped.
+  The remaining five non-implications, and so the full "no implication holds" diagram, stand or fall with S′, R, R′.
+* Nothing in §0–§4 decides the cube-versus-ball implications for N ≥ 2, N−1 < d ≤ N (open, as §8 says after fix (b)).
+No fatal error found in §0–§4, §7–§8.

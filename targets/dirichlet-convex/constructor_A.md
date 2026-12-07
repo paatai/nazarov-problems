@@ -401,3 +401,14 @@ Circular segments $W_c=\{x^2+y^2\le1,\ y\ge-c\}$ (one rational chord, two corner
 `segment_out.txt` ($\widetilde L$ checked against the disc formula as $c\to1$: $0.04\%$ at oversampling $4$, $0.001\%$ at $8$). $L/\widetilde L$ at $\lambda=20.3,40.3,80.3,160.3$:
 $c=0.2$: $1.120,1.102,1.100,1.096$; $c=0.5$: $1.119,1.108,1.106,1.104$; $c=0.8$: $1.114,1.102,1.105,1.101$; $\widetilde L/\sqrt\lambda\approx1.63,1.71,1.80$ (disc: $1.905$).
 In every computed case $L_\lambda>\widetilde L_\lambda$.
+
+## Post-audit fixes (applied by the coordinator, 2026-12-07 00:16 PT; from `audit_hostile.md`)
+- **A1 (Theorem A, tag).** The conditional tag of Theorem A also depends on the displayed bound from the proof of Theorem 1′ in
+  `targets/polygon-lebesgue/` (§9.2 there; hostile-VALID): for a rational slope $p/q$ and any shift, $\|f_{p/q}\|_1\le(1+\sum_{K_q}|w_k|)\Lambda_N$
+  (used in Step 2). Read the tag of Theorem A as: [conditional on Lemmas 1, 2′, 7′, 10 (with fix F1), Prop. 12(a) and the bound in the proof of
+  Theorem 1′ of `targets/polygon-lebesgue/`].
+- **L1 (literature).** Theorem B(ii) with $a=b$ shows that $\lim_{N\to\infty}N^{-1/2}\int_Q|\mathcal D_N|$ exists for circular partial sums; this is the
+  case $m=2$, $\alpha=0$ of the problem of Babenko (1971) and Shapiro (1975), called open by Liflyand (2006, 2018). Any write-up must cite it, and
+  cite Podkorytov (1977), Yudin–Yudin (1977) and Liflyand–Podkorytov–Skopina (2026) for the order of the upper bound in Corollary C and for
+  $\widetilde L_\lambda\asymp(\lambda b)^{1/2}$ (exact references in `audit_hostile.md`).
+

@@ -25,7 +25,10 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Lebesgue constants of two-dimensional Fourier sums).\\
 \textbf{Source:} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian; zbMATH 0846.42009, where it is titled ``\ldots double Fourier sums over rectangles''; catalogued also as P008); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~4, 663--680; no arXiv version \cite{NP}. Final paragraph of \S6 (``What to do with an arbitrary polygon''), after Proposition~2.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: no, there are no absolute constants:
+for the axis-parallel ellipses $E_{a,b}$ the ratio $L_\lambda/\widetilde L_\lambda$ tends to a limit that is at least $0.0864\log\frac a{2b}$, so
+the upper inequality fails for every absolute $C$; the lower inequality for general convex $W$ remains open; paper in preparation
+--- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -60,7 +63,40 @@ c\iint_{[-1/2,1/2]^2}|\widetilde{\mathcal D}_\lambda|\le\iint_{[-1/2,1/2]^2}|\ma
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: no.} Write $Q=[-\frac12,\frac12]^2$, $L_\lambda=\iint_Q|\mathcal D_\lambda|$ and $\widetilde L_\lambda=\iint_Q|\widetilde{\mathcal D}_\lambda|$. Let
+$E_{a,b}=\{x_1^2/a^2+x_2^2/b^2\le1\}$ with $a\ge b>0$, $h(\eta)=(a^2\eta_1^2+b^2\eta_2^2)^{1/2}$ and $A=\frac{ab}\pi h^{-3/2}$. Then, as
+$\lambda\to\infty$ through the reals,
+\[
+\lambda^{-1/2}\widetilde L_\lambda(E_{a,b})\to\frac2\pi\int_QA,\qquad
+\lambda^{-1/2}L_\lambda(E_{a,b})\to\int_Q\E\Bigl|\sum_{n\in\Z^2}A(\xi+n)\cos2\pi\theta_n\Bigr|\,d\xi,
+\]
+where the $\theta_n$ are independent and uniform on $[0,1)$, and the limit $\rho(a,b)$ of $L_\lambda/\widetilde L_\lambda$ satisfies
+\[
+\max\Bigl\{1,\ 0.0864\log\frac a{2b}\Bigr\}\le\rho(a,b)\le3.12+0.434\log^+\frac a{2b}.
+\]
+Hence for every $C$ the ellipse with $a/b>2e^{C/0.0864}$ violates $L_\lambda\le C\widetilde L_\lambda$ for all large $\lambda$. For the disc
+($a=b$) the second limit shows that $\lim_{\lambda\to\infty}\lambda^{-1/2}L_\lambda$ exists for circular partial sums. This is the case $m=2$,
+$\alpha=0$ of a question of Babenko \cite{Ba71} and Shapiro \cite{Sh75}, which Liflyand called open \cite{Li06,Li18}; as far as we can tell,
+this case had not been settled. The upper bound for $\rho(a,b)$ is known in order \cite{Pod77,YY77,LPS}; the constants are new.
+
+Checked by the hostile audit only (not by a blind reconstruction): the limit formulas for centred ellipses of every orientation; growth
+at least of order $(a/b)^{1/4}$ when the minor axis has a badly approximable slope; and $\liminf L_\lambda/\widetilde L_\lambda\ge1$ for
+convex domains with $C^\infty$ boundary of positive curvature and for boundaries made of finitely many segments and curved arcs.
+
+\noindent\emph{Open:} the lower inequality $L_\lambda\ge c\,\widetilde L_\lambda$ with an absolute $c>0$ for general convex $W$ (for instance
+with infinitely many sides or with singular curvature).
+\end{quote}
+Mechanism: smoothing the indicator of $\lambda E$ and Poisson summation write $\mathcal D_\lambda$, up to a small error in $L^1(Q)$, as a
+sum of shifted continuous kernels $\widetilde{\mathcal D}_\lambda(\xi+n)\approx\lambda^{1/2}A(\xi+n)\cos(2\pi\lambda h(\xi+n)-\frac{3\pi}4)$. The
+phases $\lambda h(\xi+n)$ become jointly equidistributed as $\lambda\to\infty$, because each $h(\cdot+n)$ is singular at its own point $-n$,
+so no non-trivial integer combination of them is constant; this gives the random-phase limit. For a long ellipse, about $a|\xi_1|/b$
+shifted terms in the column $n_1=0$ have comparable size, and integrating $d\xi_1/|\xi_1|$ gives the logarithm.
+
+Audit record: \texttt{targets/dirichlet-convex/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/dirichlet-convex/}).
 
 \begin{thebibliography}{99}
 \bibitem{NP} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~4, 663--680.
@@ -68,5 +104,11 @@ No progress yet.
 \bibitem{Pod85} A.~N.~Podkorytov, \emph{Intermediate rates of growth of Lebesgue constants}, Vestnik Leningrad.\ Univ.\ Mat.\ Mekh.\ Astronom.\ 1985, no.~2, 104--107 (Russian); English transl.\ Vestnik Leningrad Univ.\ Math.\ \textbf{18} (1985), no.~2, 67--70.
 \bibitem{KL18} Yu.~Kolomoitsev, T.~Lomako, \emph{On the growth of Lebesgue constants for convex polyhedra}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{370} (2018), no.~10, 6909--6932, DOI 10.1090/tran/7225, arXiv:1801.00608.
 \bibitem{LPS} E.~Liflyand, A.~Podkorytov, M.~Skopina, \emph{Matrix summation of Fourier series}, J.\ Math.\ Sci.\ (N.Y.), published online 22 October 2026, DOI 10.1007/s10958-026-08673-z.
+\bibitem{Ba71} K.~I.~Babenko, \emph{On the mean convergence of multiple Fourier series and the asymptotics of the Dirichlet kernel of spherical means}, Preprint no.~52, Inst.\ Prikl.\ Mat.\ Akad.\ Nauk SSSR, Moscow, 1971 (Russian); English transl.\ Eurasian Math.\ J.\ \textbf{9} (2018), no.~4, 22--60, DOI 10.32523/2077-9879-2018-9-4-22-60.
+\bibitem{Sh75} H.~S.~Shapiro, \emph{Lebesgue constants for spherical partial sums}, J.\ Approx.\ Theory \textbf{13} (1975), 40--44, DOI 10.1016/0021-9045(75)90012-X.
+\bibitem{Li06} E.~Liflyand, \emph{Lebesgue constants of multiple Fourier series}, Online J.\ Anal.\ Comb.\ \textbf{1} (2006), DOI 10.61091/ojac-105.
+\bibitem{Li18} E.~Liflyand, \emph{Babenko's work on spherical Lebesgue constants}, Eurasian Math.\ J.\ \textbf{9} (2018), no.~4, 79--81, DOI 10.32523/2077-9879-2018-9-4-79-81.
+\bibitem{Pod77} A.~N.~Podkorytov, Vestnik Leningrad.\ Univ.\ 1977, no.~7, 79--84 (Russian).
+\bibitem{YY77} A.~A.~Yudin, V.~A.~Yudin, \emph{Discrete imbedding theorems and Lebesgue constants}, Mat.\ Zametki \textbf{22} (1977), no.~3, 381--394 (Russian).
 \end{thebibliography}
 \end{document}

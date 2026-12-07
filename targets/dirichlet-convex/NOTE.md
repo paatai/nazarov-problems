@@ -102,3 +102,10 @@ centred ellipses D6) with constant $1$. Open: (P−) for general convex $W$ (deg
 infinitely many sides or singular curvature measure, no mechanism). Next steps: hostile audit of Theorems B, E, G and Corollary C; blind
 reconstruction of Corollary C; literature check whether the ellipse phenomenon (lattice-orientation dependence of Lebesgue constants of
 elliptic partial sums) is known.
+
+## 8. Verification outcome (2026-12-07 00:16 PT)
+D3 (and D6 for axis-parallel ellipses, the disc included): **verified** (hostile VALID + blind VALID, level 1) — the answer to (P) is NO.
+D2, D4, D6 (all orientations), D7, D9, Remark F: hostile VALID only. D1: conditional, VALID WITH FIXES (fix A1 applied in constructor_A.md).
+Literature fix L1 (Babenko–Shapiro problem for the disc; Podkorytov 1977, Yudin–Yudin 1977, Liflyand–Podkorytov–Skopina 2026) recorded in
+constructor_A.md, post-audit fixes. D5 ((P−) for general convex W) open.
+

@@ -266,4 +266,38 @@ constant \(\frac29\cdot\frac{16}{25}\cdot\frac12\cdot\frac1{12}\cdot\frac{96}{62
 
 ## Part III. The other proofs (duty 2)
 
-(in progress)
+All read line by line after Parts I–II were written (including auditor 1's items, which I did not blind-check).
+
+- **Lemmas 2.1–2.3, (2.1), Lemma 2.5 (lines 166–239).** Standard; checked. Lemma 2.3: \(f^2\le P[f^2/w]\,w\le P[f^2/w]\,W\), Lemma 2.2(b), and
+  Lemma 2.1 at \(z=0\) give the constant \(2\pi\Lambda^2/c\). (2.1): \(\log\frac1y\ge\frac{1-y^2}2\) and \(1-y^2=(1-|z|^2)(1-|\zeta|^2)/|1-\bar z\zeta|^2\);
+  the middle bound uses \(|1-\bar z\zeta|\le2\), \(1-|\zeta|^2\ge1-|\zeta|\). **Correct.**
+- **Lemma 2.6 (lines 262–295; auditor 1's item 11).** \(\tau=-\pi+2\arctan t\), so \(\cot\frac{\theta-\tau}2=\cot(\arctan x-\arctan t)=\frac{1+tx}{x-t}\) and
+  \(d\tau=\frac{2dt}{1+t^2}\); the partial fractions and \(c_F=\frac1\pi\int F\frac{t-i}{1+t^2}\) (from \(Hf=\tilde f-i\hat f(0)\)) are right; the principal-value
+  correspondence and the density argument are fine. (i): \(\|f\|^2\ge\frac1{2\pi}\|\tilde\varphi\|^2_{L^2(W)}\) and \(\|Hf\|^2\le\frac2{\pi^3}(B^2+\|W\|_1\|V\|_1)\|\tilde\varphi\|^2\) give
+  \(\frac2\pi(B^2+\|W\|_1\|V\|_1)^{1/2}\). (ii): \(\Phi(t)-\Phi(\zeta)=\frac{2i(t-\zeta)}{(t+i)(\zeta+i)}\), \(1-|\Phi(\zeta)|^2=\frac{4\eta}{|\zeta+i|^2}\),
+  \(P_{\Phi(\zeta)}(\Phi(t))=\frac{\eta(1+t^2)}{|t-\zeta|^2}\); conformal invariance of \(|w'/w||v'/v|\,dA\); \(1-|\Phi(\zeta)|\ge\frac{2\eta}9\) for \(|\zeta|\le2\). **Correct.**
+- **Prop. 3.1 (lines 303–323).** Expansion of \(b\), the coefficient computation, \(\int f_+k=0\), the extension to \(L^1\), and the test function
+  \(f=\bar kw\) (\(\|f\|^2=\int fk=\frac{w(z)}{1-|z|^2}\), \(\|K\|^2_{L^2(v)}=\frac{v(z)}{1-|z|^2}\)) all check. **Correct**, constant 1.
+- **Remark 3.2 (auditor 1's item 1).** For \(e^{i\theta}\in-I\), \(\frac{\theta-\tau}2\in[\frac\pi2-\delta,\frac\pi2+\delta]\), so \(|\cot|\le\tan\delta\); \(\|w\|_1=\|v\|_1=1\) and
+  \(w(0)v(0)=1\), so the ratio \(\sup wv/\|f\mapsto\tilde f\|^2\ge\cot^2\delta\to\infty\). **Correct.** (Here \(-I\) means the antipodal arc \(\{-t:t\in I\}\); clear enough.)
+- **Prop. 4.1 (lines 340–350).** (ii) \(s=\|v\|_\infty v-v^2\), \(\Delta s=-8|v'|^2\), \(8G(|v'|^2)\le2\pi\|v\|_\infty v\). (iii) \(W=w+\kappa(P[w^2]-w^2)\), \(w\le W\le2w\),
+  \(-\Delta W=8\kappa|w'|^2\), constant \(2\pi\cdot4/(8\kappa)=\pi\|w\|_\infty\). **Correct.**
+- **Prop. 4.2 (lines 354–366; auditor 1's item 2).** \(|\cot|\le2/d\) on \(J\times I\); \(|u'|\le u/(1-|z|^2)\) from \(u'=\int u\,t(t-z)^{-2}dm\); density
+  \(\le(1-|z|^2)^{-1}\); \(\max(|s-z|,|t-z|)\ge d/2\) and \(\int_\D P_z(s)\,dA=\pi\) give \(h\le8\pi/d^2\). **Correct.**
+- **Prop. 4.3 (lines 379–406; auditor 1's item 3).** Hessian of \(B=x-x^{-1}y^{-2}\): \(-d^2B=\frac2{x^3y^2}[(h_1+ah_2)^2+2a^2h_2^2]\), minimum over
+  \(ah_2\) is \(\frac23h_1^2\); \(-\Delta s\ge\frac{16}{3Q^2}|v'|^2/v\); (b)–(c) constants \(\frac{3\pi}8Q^3\), \(\frac{3\pi}2Q^3\) (Lemma 2.3 with \(\Lambda=2\),
+  \(c=\frac{16}{3Q^3}\), \(\varrho=v\)); (d) \(-\Delta\log(wv)=4|w'|^2/w^2+4|v'|^2/v^2\), \(K\le\frac\pi4Q\log Q\); \(G(|v'|^2/v^3)\le\frac\pi4w\) from \(s=w-1/v\);
+  \(\frac12(\frac{3\pi}8Q^2+\frac\pi4Q)\cdot\frac\pi4Q\log Q=\frac{\pi^2}{64}Q^2(3Q+2)\log Q\). Last paragraph: Cauchy–Schwarz and Prop. 3.1. **Correct.**
+- **Prop. 4.4 (lines 410–416; auditor 1's item 4).** \(w\le W=w+G(F)\le(1+C)w\) by (8.3); the regularity of \(G(F)\) (split by a cut-off \(\chi\);
+  Harnack for the far part, which is finite because \(G(F)\le Cw\); logarithmic potential of \(F\chi\in C_c^\infty\) plus a harmonic term) is
+  correct; Lemma 2.3 with \(c=2\pi\), \(\Lambda=1+C\) gives \((1+C)^2\). **Correct.**
+- **Lemma 8.1, Cor. 8.2, remark (lines 850–888; auditor 1's item 10).** \(\|f\|^2\le a\); \(x\cot x\ge\cot1=0.642>\frac12\) on \((0,1]\) and
+  \(\frac{\theta+\delta}2\le0.625\); \(\tilde f\ge\frac{2a}{3\theta}\); Cauchy–Schwarz with \(\int_\Gamma dm/|\theta|=\frac1\pi\log\frac1{2\delta}\). Cor. 8.2:
+  \(|1-\rho e^{i\theta}|^2\le2\delta^2\), \(P_\rho\ge\frac1{4\delta}\), \(m(\delta)-m(\frac\delta2)\ge\frac{\log2}{2^{5/2}L^{3/2}}\) (as \(L\ge\log2\)),
+  \(\frac{\log2}{16\sqrt2}=0.0306\ge\frac1{36}\); the final bound \(\to\infty\). The general inequality \(A\delta\log^2\frac1{2\delta}\le\frac{9\pi^3B^2}4\int v^{-1}\) follows.
+  **Correct.**
+- **Four-pair splitting remark (item 12).** I checked the stated implication: with \(f_1=fw/(w+U)\), \(f_2=fU/(w+U)\) one has
+  \(\|f_1\|_{L^2(w^{-1})},\|f_2\|_{L^2(U^{-1})}\le\|f\|_{L^2((w+U)^{-1})}\) and \(\|Hf\|^2_{L^2(v+U)}=\|Hf\|^2_{L^2(v)}+\|Hf\|^2_{L^2(U)}\). **Correct**; it is
+  presented as an idea, "We have not carried this out" (line 898).
+
+(Constants script and build: see Part V.)
