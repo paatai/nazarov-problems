@@ -1,6 +1,6 @@
-STATUS (2026-12-07 20:41 UTC, v0.6): sections 0–8 written (G→∞ on T^2; small-data rigidity; explicit threshold 32/3 on T^2 and R^2;
+STATUS (2026-12-07 21:22 UTC, v1.0, pass complete): sections 0–8 written (G→∞ on T^2; small-data rigidity; explicit threshold 32/3 on T^2 and R^2;
 R^2 conditional; explicit conditional rate via L^2 vanishing viscosity, Type-I bridge, Lemma Q; numerics; claim list). Self-check of §3 constants and of
-Theorem 3' done. §7: one viscous run (CMT, M=96) and one resolution check of the inviscid proxy still running. Nothing audited.
+Theorem 3' done; all §7 runs complete. Nothing audited: every result is [claimed] or weaker.
 
 # Constructor A — target sqg-gradient-growth (P039-Q2, problem N165)
 
@@ -33,7 +33,8 @@ Notation as in `NOTE.md` §2. Tags: **[claimed]** = complete proof written here,
   by a bounded factor; large ratios need an extra small scale, which leaves the quasilinear regime.
 - **Numerics** (§7) [numerical]: the $t=0^+$ formula of Theorem 3 is confirmed to 5 digits; the inequalities of Theorem 2 hold with margin on random data;
   growth ratios $\mathcal R(M)$ for the Theorem 3 datum and for the Constantin–Majda–Tabak saddle datum increase with $M$ ($\mathcal R_{\max}=1.43$, resp. $2.74$,
-  at $M=64$), towards inviscid ratios $\ge3.6$, resp. $\approx20$ by $s=10.4$ with super-exponential growth (table in §7).
+  at $M=64$); inviscid ratios $\ge3.6$, resp. $\ge31$ by $s=11$ with super-exponential growth; for the saddle datum $\mathcal R_{\max}\approx M/24$ on
+  $32\le M\le96$ (fitted exponent $1.01$), as the front-saturation heuristic predicts (table in §7).
 
 ## 1. Standard facts used (with hypotheses)
 - **(F1) Global smooth solutions.** For $\theta_0\in C^\infty(\mathbb T^2)$ (KNV Theorem) or $\theta_0\in\mathcal S(\mathbb R^2)$ (Choi, Main Thm 2) the critical
@@ -312,7 +313,8 @@ at a fixed $M$, contradicting $G(M)<\infty$.) $\square$
 **Heuristic picture (not claims).** Units: $\|\Theta\|_\infty=1$, viscosity $\varepsilon=1/M$, time $s=Mt$; a structure of width $\ell$ under strain $O(1)$ feels the
 dissipation (rate $\varepsilon/\ell$) only once $\ell\lesssim1/M$.
 - *Frontogenesis at a saddle* (Constantin–Majda–Tabak geometry): if the inviscid front width collapses fast (numerically roughly double-exponentially in $s$), it
-  saturates at $\ell\sim1/M$ after $s\sim\log\log M$ turnover times: $\|\nabla\Theta\|_\infty\sim M$, i.e. $G\gtrsim M$.
+  saturates at $\ell\sim1/M$ after $s\sim\log\log M$ turnover times: $\|\nabla\Theta\|_\infty\sim M$, i.e. $G\gtrsim M$ (§7: $\mathcal R_{\max}\approx M/24$ for
+  $32\le M\le96$).
 - *Twisting/shearing* (Drivas–Elgindi–Jeong, Kiselev–Nazarov, Guo–Luo geometry): $\|\nabla\Theta\|_\infty\sim s$ with filament width $\sim1/s$; dissipation wins at $1/s\sim s/M$:
   $G\gtrsim M^{1/2}$.
 - *Separatrix compression at an odd-odd hyperbolic point* (the mechanism suggested for constructor A): see Lemma 6.2 below; a perturbation of width $\delta$
@@ -393,19 +395,25 @@ $\max|e\cdot\partial_eu|/(\text{strain bound})=0.44\le1$: both pointwise inequal
 | | 32 | 512 | 30 | 1.3483 | 8.81 |
 | | 48 | 768 | 26 | 1.9328 | 9.93 |
 | | 64 | 1024 / 768 | 24 | 2.7387 / 2.7386 (tail $1.2\cdot10^{-6}$; first local max 2.60 at $s\approx10.8$) | 18.5 |
-| | 96 | 1536 | 14 | CMT96 | |
+| | 96 | 1536 | 14 | 4.0908 (tail $2.7\cdot10^{-8}$) | 11.25 |
 | | $10^6$ | 1024 | 12 | 42.3 (still increasing; tail $1.9\cdot10^{-4}$, under-resolved for $s\gtrsim10.5$) | 12 |
+| | $10^6$ | 1536 | 11 | 31.26 (still increasing; tail $3.9\cdot10^{-5}$) | 11 |
 
 *Reading.* (a) Consistent with Theorem 3: no growth at $M=8<\frac{32}3$, tiny growth just above the threshold. (b) Consistent with Proposition 2.1: for each
 datum $\mathcal R_{\max}(M)$ increases with $M$ towards the inviscid ratio of that datum (for the Theorem 3 datum the inviscid ratio is $\ge3.6$ by $s=16$; its
 initial inviscid rate $\log(1.053)/0.44\approx0.12$ matches the limit $\frac18$ of $\frac1M(\frac M8-\frac43)$). (c) The saddle (CMT) datum needs $M\gtrsim20$ before anything
-grows (dissipation of the large scales wins for smaller $M$), then grows quickly with $M$: $\mathcal R_{\max}-1\approx0.35,0.93,1.74$ at $M=32,48,64$.
+grows (dissipation of the large scales wins for smaller $M$), then grows quickly with $M$: $\mathcal R_{\max}-1\approx0.35,0.93,1.74,3.09$ at $M=32,48,64,96$. In fact $\mathcal R_{\max}/M=0.042,0.040,0.043,0.043$
+(fitted exponent $1.01$ on $[32,96]$; with the first local maximum $2.60$ at $M=64$ instead of the later one, $0.041$), and the time of the first maximum
+increases slowly ($s\approx8.8,9.9,10.8,11.25$). This linear law $\mathcal R_{\max}\approx M/24$ is what the front-saturation heuristic of §6 predicts (front
+width $\approx1/M$); a factor 3 in $M$ says nothing about asymptotics.
 (d) Inviscid CMT proxy: $\mathcal R=1.34,\,2.84,\,7.26,\,19.8$ at $s=4.1,\,7.1,\,9.0,\,10.4$; $d\log\mathcal R/ds$ rises from $0.17$ to $0.78$ on $[4,10.4]$ and $\log\log\mathcal R$
 grows at slope $\approx0.3$ on $[7,10.4]$, i.e. faster than exponential and compatible with the double-exponential frontogenesis reported in the literature;
-after $s\approx10.5$ the growth slows while the spectral tail rises, which we read as loss of resolution (front width a few grid cells at $\mathcal R\approx40$).
+after $s\approx10.5$ the growth slows at $N=1024$ while the spectral tail rises. The $N=1536$ rerun agrees within $5\%$ up to $s=10.4$ ($12.2$ vs $12.9$ at $s=9.83$,
+$19.1$ vs $19.8$ at $s=10.38$) and keeps $d\log\mathcal R/ds\approx0.75$–$0.8$ up to $s=11$ ($29.5$ vs $28.4$ at $s=10.92$), so the slowdown is a resolution effect.
 For Proposition 6.1 this is the unfavourable case $L_K\approx K/\log K$.
-(e) No rate for $G$ can be read off: $G$ is a supremum over all data, while for a fixed datum $\mathcal R_{\max}(M)$ saturates at that datum's inviscid supremum.
-The numbers only show that moderate amplitudes already give order-one growth factors, far below anything like $\exp\exp(CM)$.
+(e) No rate for $G$ can be proved from such data: $G$ is a supremum over all data, a fixed datum with bounded inviscid supremum (possibly the Theorem 3
+datum) saturates, and the range of $M$ is short. The numbers show order-one to order-$M/24$ growth factors at moderate amplitudes, consistent with a
+polynomial $G$ and far below anything like $\exp\exp(CM)$.
 
 ## 8. Claim list and audit targets
 

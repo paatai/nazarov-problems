@@ -142,5 +142,5 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
 ## Status
 **Both paper audits PASS WITH MINOR REVISIONS** (audit 1: R1–R5; audit 2: R1–R4); revised in round 1 (see `REVISIONS.md`): `main.tex`
 md5 c2799049607de4b4d50018b4d792a810, `main.pdf` md5 ae7d9ceee2080013c28cbc339395312f (15 pp.). Novelty now restricted to Leja and τ-Leja
-sequences, crediting Calvi–Phung and Irigoyen for polynomial bounds on conformal images of disc Leja sequences. Confirmation of the inserted text
-by both auditors running.
+sequences, crediting Calvi–Phung and Irigoyen for polynomial bounds on conformal images of disc Leja sequences. Re-review round 1: audit 2
+PASS (Calvi–Phung attribution confirmed via the zbMATH review); audit 1 running.

@@ -246,3 +246,59 @@ same way throughout.
 O6 (`code/checks.py` docstring). Replace "about 15 s" with "about 2 s".
 
 VERDICT: PASS WITH MINOR REVISIONS (required R1–R4; optional O1–O6).
+
+## Re-review (round 1)
+
+Re-review by paper auditor 2, 2026-12-07. I checked only what was requested: the text inserted in `main.tex` (md5
+c2799049607de4b4d50018b4d792a810), found by a word diff against /tmp/lc_before_rev.tex (md5 ec66bcd9bb0309b8a33145205486b6a7); the
+build; the committed PDF; the metadata, author line and acknowledgment; and `STATUS.md`. Both sources have 701 lines, and every
+change is inside an existing line (lines 99, 120, 152, 155, 159, 363, 399, 476, 580, 626, 652 and 670–676). The blobs committed at
+HEAD have the stated md5 sums. I did not read `AUDIT_paper_1.md`.
+
+1. Novelty (line 155), my R4 merged with auditor 1's R4: confirmed, no objection. The zbMATH review of [CP] (Zbl 1222.41003)
+   states the result in the form the sentence uses. Let K be a compact set whose boundary is an Alper-smooth Jordan curve, let φ map
+   the exterior of the disc conformally onto the exterior of K, and let (e_k) be a Leja sequence of the disc with e_0 = 1. Then the
+   Lebesgue constants of φ(e_0), …, φ(e_{k−1}) grow at most polynomially in k. So "where ∂K is an Alper-smooth Jordan curve" is
+   right for both [CP] and [Ir], and "started on T" matches e_0 = 1 up to a rotation. The exponent 1 + 2A/log 2 is attributed to
+   [Ir] alone, as it should be ([Ir, Corollary 1.4]). Three further sources agree:
+   - the introduction of Calvi–Phung, Proc. Amer. Math. Soc. 140 (2012), arXiv:1102.3629;
+   - Białas-Cież, Kosek and Stawiska, arXiv:1709.06630 ("Different methods were used to prove (in [CP1] and [Ir]) …", about Leja
+     sequences on a circle carried over by the Riemann map);
+   - [Ir], whose estimate (5.3) is proved "using the same method as for [CP, Theorem 13]".
+   I could not open the full text of [CP], so its hypothesis is taken from the review. The closing clause, "these points are in
+   general not a Leja sequence of K", is correct.
+
+2. Remark 7.9 (line 580) is my R1 verbatim. It agrees with [Ha] (arXiv v1), §3: "We verify (31)–(33) for all n ⩽ 7 and hence,
+   N < F8 = 21, by explicit computations, so we will assume … n ⩾ 8, N ⩾ 22". N = 21 is a Fibonacci number, so P_21 ≥ P_1 by
+   [Ha, Theorem 2(ii)], and N = 21 also lies in the paper's own finite range N ≤ 21. Section 4 of `code/checks.py` does that
+   computation in 50-digit arithmetic, and `code/checks.txt` (line 19) records the minimum 1.86406484763 at N = 1, as the remark
+   states.
+
+3. Related work (line 159), auditor 1's R5 with my O3. In [AN, §3] the configuration is x_0 = 0, x_j = (−Λ)^{j−1} with
+   Λ = 1 + 1/τ, giving I_τ = τ⁻¹(1/τ + 1/(τ+1))^{q−1}. The same section announces the universal bound τ⁻¹(2/τ)^{q−1}, which is
+   proved in §5. So \cite[\S\S3, 5]{AN} is the right citation, and "no bound for I_τ in terms of q alone is subexponential" is
+   correct. Here Δ = 1 and D = Λ^{q−2}(Λ + 1), so D/Δ grows exponentially, as stated. Dropping "without separation" is right,
+   because every |x_j − x_0| ≥ 1 = Δ.
+
+4. My R2 (line 120) and R3 ([Ch15], [Ha] and [Ir] in the bibliography) are verbatim. Auditor 1's R1 (Proposition 5.2(a),
+   line 399): both bounds hold, and the second follows from the first because D ≤ 2r. Auditor 1's R2 (line 152): the hedged
+   sentence matches Corollary 7.6 (for four points I_1 = P_2(α) > 2) and Proposition 7.8 (under (H), I_1 is unbounded while
+   D = Δ = 1, so no bound C(D/Δ)^A can hold). Optional items: my O1 (line 363), O2 (line 626), O4 (line 476) and O5 (line 159) are
+   verbatim. Auditor 1's O2 (line 652) and O6 (line 99) are correct; line 99 agrees with Theorem C, which allows any starting point
+   a ∈ K with |a| < 1, including a = 0. My O6 was not applied; it was optional, and I do not object.
+
+Build. Three pdflatex passes on a copy in /tmp all exit with code 0. The log has no LaTeX or package warnings (the only line
+matching "warning" is the infwarerr package banner), no undefined references and no over/underfull boxes; the output has 15 pages.
+The rebuilt PDF has the same size (466622 bytes) and the same pdftotext output as the committed `main.pdf`; the bytes differ only
+in CreationDate, ModDate and the trailer /ID. Metadata of the committed PDF: Title unchanged, Author "Curated by Paata Ivanisvili",
+Creator and Producer empty. The `\hypersetup` line (line 7) and the author line `\author{\NoCaseChange{Curated by Paata
+Ivanisvili}}` (line 38) are unchanged. The acknowledgment heading and sentence (lines 646–647) are byte-identical to the pre-round
+source and are followed by a blank line and `\begin{thebibliography}`.
+
+`STATUS.md`. The Remark 7.9 row (line 82), item 11 of the 13-item list (lines 105–107) and the [Ha] entry under References
+(line 123) use the numbering of arXiv v1: §2.2, (19)–(21), (28)–(29), Corollary 5(i), proof of (32), Theorem 2(ii), N ≥ 22.
+Line 123 says that [Ha] is cited with its journal data (Acta Arith. 204 (2022), 41–82) and the numbering of arXiv v1, which
+matches the bibliography entry (line 673). In item 11, "N < 21 checked there" quotes Hauke correctly; the remaining case N = 21 is
+covered as in item 2.
+
+VERDICT (re-review, round 1): PASS.

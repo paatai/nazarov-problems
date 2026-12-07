@@ -266,3 +266,92 @@ VERDICT: PASS WITH MINOR REVISIONS. Required: R1 (split the false chain in Propo
 "cannot be weakened" in the introduction), R3 (correct the [Ha] equation numbers in Remark 7.9 and `STATUS.md`), R4 (novelty
 sentence: Calvi–Phung's conformal-image result), R5 (correct the description of the example of [AN, §3]). Optional: O1–O6.
 All 13 BEYOND items: 11 VALID, 2 VALID WITH FIXES, 0 INVALID. Build, metadata and numerics: PASS.
+
+## Re-review (round 1)
+
+STATUS: COMPLETE (paper auditor 1; finished 2026-12-07 21:21 UTC). Scope as requested: the inserted text only (word diff of
+/tmp/lc_before_rev.tex against `main.tex`), the build, the match of the committed PDF with the source, metadata, author line,
+acknowledgment, and `STATUS.md`. `AUDIT_paper_2.md` was not read. Scratch: /tmp/la1/rr1 (build), /tmp/la1/src/cp (Calvi–Phung sources).
+
+**Inputs.** /tmp/lc_before_rev.tex has md5 ec66bcd9bb0309b8a33145205486b6a7, the same as `main.tex` at commit 8ddebe8. `main.tex` has
+md5 c2799049607de4b4d50018b4d792a810 and `main.pdf` has ae7d9ceee2080013c28cbc339395312f, both as stated. Both versions of the source
+have 701 lines. The 14 changed hunks are at lines 99, 120, 152, 155, 159, 363, 399, 476, 580, 626, 652, 670, 672–673 and 675–676.
+Each corresponds to a row of `REVISIONS.md`, Round 1, and nothing else changed.
+
+**(1) Novelty (line 155).**
+- The attribution to Calvi–Phung is accurate. Their 2011 paper is reprinted as Chapter 1 of Phung Van Manh's thesis (Toulouse), where
+  §1.5 "Alper-smooth Jordan curves", Theorem 1.13, states the following. Let ∂K be an Alper-smooth Jordan curve, let φ be the
+  conformal map of the exterior of the unit disc onto the exterior of K, and let E be a Leja sequence for the closed disc with
+  e_0 = 1. Then Δ(φ(E_k)) grows at most like a polynomial in k. Irigoyen's published proof of his Theorem 1.3 cites this result as
+  "[4, Theorem 13]", where [4] is Calvi–Phung 2011, and the zbMATH review of [CP] (Zbl 1222.41003) says the same. [CP] gives no
+  explicit exponent, so attaching the exponent to [Ir] alone is right.
+- Irigoyen: in the published version (Ann. Polon. Math. 119.1, 2017), Theorem 1.3 and Corollary 1.4 are as cited.
+  - Theorem 1.3 assumes |η_1| = 1 and bounds the Lagrange polynomials of Φ(η_1),…,Φ(η_N) on K by O(N^{2A/ln 2}).
+  - Corollary 1.4 gives Λ_N(K) = O(N^{1+2A/ln 2}), with A depending only on K.
+  - His §1.3 says that the image "will not necessarily be a Leja sequence for K".
+  - In arXiv:1411.5527v2 the same statements are numbered Theorem 2 and Corollary 2. The bibitem now leads with the journal, so the
+    journal numbering is the right one.
+  - The only other citation of [Ir] (line 161) has no theorem number.
+- The restriction to "Leja and $\tau$-Leja sequences" is consistent with the rest of the paragraph and with `audit_hostile.md`.
+
+**(2) Remark 7.9 (line 580).** All five pointers are correct against Hauke v1.
+- §2.2 gives the decomposition, with the shifts in (19)–(21), ε ∈ (−0.19, 0.3).
+- (29) defines the minorant P_β, which is "computable in finitely many steps".
+- §3 takes P and P* "with parameters K_0, T, δ, γ determined by Corollary 5", and part (i) of Corollary 5 is the golden-ratio case,
+  ε ∈ [a,b] ⊆ [−0.19, 0.3].
+- (28) is pseudo-concavity, f(x) ≥ min{f(a), f(b)} on [a,b], and Hauke notes that it holds for P_β.
+- The proof of (32) gives min{P(−0.19), P(0.3)} ≈ 1.13.
+
+The [Ha22] bibitem keeps the sentence "Section and equation numbers refer to arXiv version~1."
+
+**(3) The real line (line 159).** My R5 is applied verbatim, with \cite[\S\S3, 5]{AN}.
+- In AN v1 the example x_0 = 0, x_j = (−Λ)^{j−1} is in §3 ("The idea of the proof of Theorem 2").
+- The bound τ^{−q}2^{q−1} = τ^{−1}(2/τ)^{q−1} is announced there ("as we shall see in Section 5") and proved in §5 ("Proof of the Key
+  Lemma"), so the citation is correct.
+- "He also states the lower bound" is appropriate for an unrefereed preprint.
+
+**(4) Other required changes.**
+- R1 (line 399) and R2 (line 152) are applied verbatim.
+- The Pouchol sentence (line 120), "If the improved exponent … stated in the unrefereed preprint \cite{Po} is admissible, … ; this is
+  conditional on \cite{Po}", is correct. It is slightly redundant, but no change is needed.
+- Published versions, checked with Crossref and zbMATH:
+  - [Ha22]: Acta Arith. 204 (2022), no. 1, 41–82 (doi 10.4064/aa211129-23-3).
+  - [Ir17]: Ann. Polon. Math. 119 (2017), no. 1, 23–47 (doi 10.4064/ap4027-2-2017), with the title as printed, so leaving my O3
+    unapplied is right.
+  - [Ch15]: Curves and Surfaces, Lecture Notes in Comput. Sci. 9213, 2015, 109–128 (doi 10.1007/978-3-319-22804-4_9).
+- The new labels [Ha22] and [Ir17] render, and no stale label remains in `main.tex` or `STATUS.md`.
+- The publisher imprint in [Ch15] is ordinary bibliographic data, like the publisher in [Ra]. It is not a technology company or an AI
+  lab.
+
+**(5) Optional changes applied.** All are correct.
+- Remark 4.2 (line 363), "is at most the bound \eqref{eq:AN} … times the factor $\cos(\Theta/2)^{-\kappa}$", follows from
+  2r/d*(K) ≤ 1/cos(Θ/2).
+- §9 (line 626), "the bound of Theorem~\ref{thm:KL} fails in the plane already for $\tau=1$ and four points". Theorem 2.4 defines D
+  and Δ as the maximal and minimal distances from t_0. In Corollary 7.6, D = Δ = 1, so the bound is 2, while I_1 = P_2(α) = 2.5183….
+- Remark 6.1(2) (line 476), "For every $\tau<1$, points of $\D$ close to a point of maximum on $\T$ are admissible, by continuity",
+  holds because |ω_k| is continuous with maximum M > 0 on T and τM < M.
+- The [AN] bibitem now reads "Page references are to arXiv version~1."
+- Line 99, "started at an arbitrary point of the open disc", matches Theorem C.
+
+**Build.** I built a copy in /tmp/la1/rr1 with three pdflatex passes (each exits 0).
+- The final log has 0 warnings, no overfull or underfull boxes, no undefined references or citations, and no rerun request.
+- The PDF has 15 pages, and the text contains no "??".
+- The rebuilt PDF has the same size as the committed `main.pdf` (466622 bytes). It is byte-identical once /CreationDate, /ModDate and
+  /ID are masked, and its pdftotext output is identical, so the committed PDF matches the source.
+
+**Metadata, author line, acknowledgment.**
+- pdfinfo shows the title unchanged, Author "Curated by Paata Ivanisvili", and empty Creator and Producer.
+- Lines 1–40 (preamble, \hypersetup, the \author line) and the acknowledgment (lines 646–648, directly before
+  \begin{thebibliography}) are identical to the pre-round source.
+
+**STATUS.md** (committed at ef27179). These are correct, and "re-checked against the arXiv v1 text" is now accurate.
+- The table row for Remark 7.9 (line 82) and item 11 (lines 105–106) now cite §2.2, (19)–(21), (29) with (28) and Corollary 5(i),
+  the proof of (32), and Theorem 2(ii).
+- The [Ha] sources line (line 123) adds that the paper cites the journal data with the numbering of arXiv v1.
+
+**Optional (non-blocking).**
+- (a) In line 155, replace `Calvi and Phung \cite{CP}` by `Calvi and Phung \cite[Theorem~13]{CP}`.
+- (b) In line 580, replace `with the parameters fixed in \cite[Corollary~5(i)]{Ha}, and the bound extends` by
+  `with the parameters fixed in \cite[Corollary~5(i)]{Ha}; the bound extends`. This avoids two consecutive "and" clauses.
+
+VERDICT (re-review round 1): PASS.

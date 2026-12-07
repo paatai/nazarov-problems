@@ -1,4 +1,4 @@
-STATUS (2026-12-07 20:41 UTC, v1.2): locked note; claim ledger (§6) updated by constructor A (`constructor_A.md`, pass nearly complete).
+STATUS (2026-12-07 21:22 UTC, v1.3): locked note; claim ledger (§6) updated by constructor A (`constructor_A.md`, pass complete; ready for audit).
 No claim is [proved] (nothing audited yet). Literature verdict on entry: PARTIALLY SOLVED (upper bound improved by Choi on R^2; no lower bound known).
 
 # Target sqg-gradient-growth — true growth of the KNV gradient bound for critical SQG (P039-Q2, problem N165)
@@ -130,5 +130,5 @@ near $0$, and where is the threshold $M_c=\inf\{M:G(M)>1\}$? (Q5) $\mathbb T^2$ 
 | C6a | explicit conditional rate: $G_{\mathbb T}(M)\ge K$ for $M\ge\frac{27\kappa_0}4S_KP_Ke^{L_K}H_K^2/(Ka_K)^3$ | [claimed] | §6, Prop 6.1 |
 | C6b | two-sided Type-I inviscid blow-up with polynomial Hessian control $\Rightarrow G_{\mathbb T}(M)\gtrsim M^a$ | [claimed] | §6, Cor 6.3 |
 | C6c | odd-odd saddle: $\partial_1\theta/u_2$ changes along the separatrix only by $\exp(-\int\partial_su_2/u_2)$ (transported for a passive scalar on a frozen saddle), so bounded Lipschitz amplification; Mechanism A as stated | [claimed] (identity); [failed] (mechanism) | §6, Lemma 6.2 |
-| C7 | growth ratios $\mathcal R(M)$ for the C2 datum and the Constantin–Majda–Tabak saddle datum ($\mathcal R_{\max}=1.43$, resp. $2.74$, at $M=64$; inviscid proxies $\ge3.6$ by $s=16$, resp. $\approx20$ by $s=10.4$ with super-exponential growth); check of the C2 rate formula; check of the C1 inequalities | [numerical] | §7, `code_A/` |
+| C7 | growth ratios $\mathcal R(M)$ for the C2 datum and the Constantin–Majda–Tabak saddle datum ($\mathcal R_{\max}=1.43$, resp. $2.74$, at $M=64$; for the saddle datum $\mathcal R_{\max}\approx M/24$ on $32\le M\le96$; inviscid proxies $\ge3.6$ by $s=16$, resp. $\ge31$ by $s=11$ with super-exponential growth); check of the C2 rate formula; check of the C1 inequalities | [numerical] | §7, `code_A/` |
 | C8 | threshold $M_c\le4.4$ (optimised separable profiles, first-order criterion) | [numerical] | §4 |
