@@ -1,0 +1,84 @@
+# Status — paper/respectable-interior
+
+- Target: respectable-interior (P045-Q1; problem N152). Question of Baratchart, Nazarov and Peller, *Analytic approximation
+  of matrix functions in L^p*, J. Approx. Theory 158 (2009), no. 2, 242–278, arXiv:0805.4366: the Remark closing §5
+  (page 24 of arXiv:0805.4366v1), quoted verbatim in §1.1 of the paper (checked word by word against the v1 text in
+  `data/pdf/`, git-ignored). The paper notes that the last sentence is garbled as printed and states how it reads it. Both
+  questions ("nonempty interior in L^p(M_{m,n})?", "is diag(z̄,0) interior?") are **answered negatively** for m, n ≥ 2 and
+  2 ≤ p < ∞ (Corollary B).
+- Paper: `main.tex` / `main.pdf`, **16 pp.**, "Weird matrix functions are dense in L^p: on a question of Baratchart, Nazarov
+  and Peller". Author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`); PDF Author "Curated by Paata
+  Ivanisvili", Creator and Producer empty. Three pdflatex passes, with no warnings, no undefined references and no over- or
+  underfull boxes; auxiliary files removed. The only mention of companies or software agents is the required last line
+  before the bibliography. `main.tex` 819 lines (md5 16aa988f…), `main.pdf` md5 d134a560….
+- Written from `targets/respectable-interior/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`,
+  `blind_reconstruction.md`, `code_A/`, `code_audit/`). Fixes 1–3 of `audit_hostile.md` are applied: Fix 1 is Remark 3.4
+  (general automorphisms reduced to φ_r by rotations; only φ_r is used); Fix 2 is the proof of Corollary B(ii)
+  (R_p ∪ H^p = {h = d} is the complement of the open dense weird set); Fix 3 is Corollary 6.3 (any best approximant, any
+  m × n, invariance by Lemma 2.1(b)). The literature section follows `audit_hostile.md` §4. The three-term Hölder argument
+  of `blind_reconstruction.md` is included as a sketch (Remark 4.10); the main proof keeps the two-frame lemma
+  (Lemma 4.4), which also gives the exact limits.
+
+## Contents and status of the results
+Numbering as in the compiled paper.
+
+| Item | Statement | Status |
+|---|---|---|
+| Lemma 2.1 | duality, invariance under H^p, h ≤ d, Lipschitz bounds (weird set open), compactness of H_Φ with weak / weak-* limits (q = ∞ included), maximizing vectors | known [BNP (4.1), Lemmas 4.1, 4.3, Cor. 4.2]; short proofs included because p = 2 is needed |
+| Lemma 2.2 | W ⊕ 0 and constant unitaries preserve h and d | elementary |
+| Thms. 2.3, 2.4 | [BNP, Thm. 4.4 (iii)⇒(i)], [BNP, Thm. 6.1] | KNOWN, cited; p = 2 adjustment checked; used only in Theorem C and §§7–8, **not** in Theorem A or Corollary B |
+| Thm. 2.5 | BNP's U (their Lemma 5.2 + Thm. 5.4) is p-badly approximable and weird for **every** p ∈ [2, ∞); d_U = 1, Θ_U = zQ dual extremal of rank 2 | KNOWN, credited; the two additions (p = 2 maximizing vector by weak-* compactness, Lemma 2.1(e); tr(BC) ≡ 1 forces C = I for every constant C) and the implicit step F = ff*A⁻¹ ∈ H^∞ are written out and credited as additions; verified |
+| Lemmas 3.1–3.2, Prop. 3.3, Remark 3.4 | Möbius covariance: V_r preserves L^p norm, H^p, h, d, the weird set, R_p, p-badly approximable functions; V^#_r preserves H^{p'}_0 and the pairing; general automorphisms via rotations (Fix 1) | standard ingredients [Fo]; verified (`AUDIT.md`, `audit_hostile.md`); identities also checked numerically (`transport_check.txt`, errors ≤ 6.3e-13) |
+| Def. 4.1, Lemmas 4.2–4.4 | concentration, weak nullity and norm splitting; two-frame lemma ‖f‖^t + ‖g‖^t ≤ liminf ‖f_k‖^t (replaces Brezis–Lieb) | NEW as far as we can tell (elementary); verified |
+| Props. 4.5–4.7, Thm. 4.8 | decoupling: d^p → d_Φ^p + ε^p d_W^p (all p); limsup h^p ≤ h_Φ^p + ε^p h_W^p (all p, including p = 2, q = ∞); equality of the limit for p > 2 | NEW as far as we can tell; verified |
+| Remark 4.9 | p = 2 lower bound for h not claimed | — |
+| Remark 4.10 | three-term Hölder route (from `blind_reconstruction.md`), sketch only, not used | sketch; see beyond-verified list |
+| **Theorem A** (§5) | W weird, Φ arbitrary, ε > 0 ⟹ Φ + εV_rW weird for r close to 1; ‖εV_rW‖_p = ε‖W‖_p | NEW as far as we can tell; verified |
+| **Corollary B** (§5) | m, n ≥ 2, 2 ≤ p < ∞: (i) weird functions open and dense; (ii) R_p nowhere dense, empty interior (Fix 2); (iii) Φ₀ = diag(z̄,0) respectable and p-badly approximable but not interior: Φ₀ + εV_r(U ⊕ 0) weird, at L^p-distance exactly ε | NEW as far as we can tell; verified; answers the BNP question negatively |
+| Remark 5.1 | the perturbation has L^∞ norm ε((1+r)/(1−r))^{1/p}; limiting gap (ε^p/p)(1 − h_U^p) + O(ε^{2p}) for p > 2 | elementary |
+| Remark 5.2 | regularly approximable functions are nowhere dense | immediate from [BNP, Thm. 4.4] and Corollary B; see beyond-verified list |
+| Lemmas 6.1–6.2, **Theorem C** | p-badly approximable weird ⟹ s₀ = s₁ a.e. ⟹ ‖Φ(ζ) − Φ₀(ζ)‖ ≥ ½ a.e.; radius ½ in the first assertion of the BNP Remark | target's Prop. 5.1 with matrix Lemma 5.0; NEW as far as we can tell; verified |
+| Remark after Thm. C, §10 item 2 | the optimal radius ρ* satisfies ½ ≤ ρ* ≤ 1 (upper bound from t(U ⊕ 0), t → 0) | upper bound new in the paper (one line); see beyond-verified list |
+| Corollary 6.3 | weird X with ‖X − Φ₀‖_p ≤ ½ − δ ⟹ every best approximant has ‖Q‖_p ≥ δ (Fix 3) | verified (with Fix 3) |
+| Remark 6.4 | 0 is an almost best approximant of Φ₀ + εV_r(U ⊕ 0) but far from every best approximant | elementary; see beyond-verified list |
+| Lemma 7.1, **Prop. 7.2**, Remark 7.3 | order > k (via I_k ⊗ Φ): open, and dense if nonempty; U ⊕ 0 has order exactly 2 | target's Prop. 6.1; **beyond the verified list, needs a blind check by the paper audits** |
+| Question 8.1, **Prop. 8.2** | L^∞ question stated as open; for 2 × 2 p-badly approximable weird G: ‖G − (Φ₀ − Q)‖_∞ ≥ ½ ess inf ‖G(·)‖ for all Q ∈ H^p | target's Prop. 7.1; **beyond the verified list, needs a blind check by the paper audits** |
+| Lemma 9.1, **Prop. 9.2** | block inequality h_{diag(Ψ₁,Ψ₂)} ≤ (h₁^p + h₂^p)^{1/p}; block family diag(V_{−r}z̄, εU) ∈ M₃: h ≤ (1 + ε^p h_U^p)^{1/p}, d ≥ Λ(r) → (1 + ε^p)^{1/p} (a second proof of Corollary B(iii) for m, n ≥ 3, with threshold given by h_U and a 1-D integral) | new in the paper; **beyond the verified list, needs a blind check by the paper audits** |
+| §9 numerics, Tables 1–3 | 1 − h_U between 0.004 and 0.024 (three parameter pairs, p = 2.5…8); transition respectable → weird along Φ₀ + εV_sU, p = 4 (weird-looking for r ≥ 0.9, i.e. s ≥ 0.9945); block family crossing 1 − r₀ ≈ 1.5e-5 … 2.6e-4 | **evidence only**, stated as such; not used in any proof |
+| §10 | open questions: L^∞ topology; optimal radius ρ* ∈ [½, 1]; explicit r₀; order > 2 for n ≥ 3; p = 2 Hankel limit | — |
+
+## Beyond the verified list (needs a blind check by the paper audits)
+Complete proofs are in the paper, but these statements are not covered by `AUDIT.md` / `audit_hostile.md` /
+`blind_reconstruction.md` as written:
+1. Lemma 7.1 and Proposition 7.2 (functions of order > k: open, dense if nonempty), and Remark 7.3 (U ⊕ 0 has order exactly 2).
+2. Proposition 8.2 (partial L^∞ result for 2 × 2) and the discussion after it.
+3. Lemma 9.1 and Proposition 9.2 (block inequality and block-diagonal family).
+4. The bound ρ* ≤ 1 (remark after Theorem C, §10 item 2), Remark 6.4 (almost best vs best approximants), Remark 5.2
+   (regularly approximable functions nowhere dense): short consequences, written for the paper.
+5. Remark 4.10: a sketch only (from `blind_reconstruction.md`), explicitly not used.
+
+## Code (`code/`, Python 3 + NumPy/SciPy, single thread, all files < 10 kB; evidence only)
+- `bnp_weird.py`: module (U by block-Toeplitz Cholesky factorization; Hankel ascent; dual and primal distance bounds).
+- `transport_check.py` → `transport_check.txt` (≈ 2 s): identities of Lemmas 3.1–3.2 and Prop. 3.3, max error 6.3e-13.
+- `weird_U.py` → `weird_U.txt` (≈ 3 s): Table 1; residuals ≤ 2.2e-13; K = 96 and K = 192 agree.
+- `family_2x2.py` → `family_2x2.txt` (≈ 13 min): Table 2.
+- `focus_r090.py` → `focus_r090.txt` (≈ 2 min): r = 0.9, ε = 1, 16 starts × K ∈ {600, 900}: all h_asc = 1.283547 < d_dual = 1.283742.
+- `block_family.py` → `block_family.txt` (< 1 min): Table 3.
+`weird_U.py` and `transport_check.py` were re-run after the final docstring edits; outputs identical.
+
+## References
+Twelve items; bibliographic data (authors, title, journal, volume, issue, pages, year) re-checked against OpenAlex on
+2026-12-07: [BNP] JAT 158(2) 242–278, doi 10.1016/j.jat.2008.08.009; [BS] JFA 191(1) 52–122; [Be] JAT 174 113–120;
+[BL] PAMS 88(3) 486–490; [CLY] Trans. LMS 8(1) 299–412; [Co] JFA 257(3) 659–682; [Fo] Canad. J. Math. 16 721–728;
+[Li] Ann. IHP Anal. Non Linéaire 1(2) 109–145; [Ne] Ann. of Math. 65 153–162; [Pe] Springer Monographs in Math., 2003;
+[Pr] JAT 116(2) 380–396; [WM] Acta Math. 98 111–150. BNP locations (Remark at the end of §5, p. 24; Lemmas 4.1, 4.3,
+4.6, 5.1–5.3; Thms. 4.4, 5.4, 6.1; Cor. 2.2; Definition after Thm. 6.6; p. 3 on p = 2) refer to arXiv v1 (checked against
+the local v1 copy). Literature statement ("new as far as we can tell"; six citing works, three of them on scalar or other
+topics; "weird"/"respectable" only in BNP and CLY) follows `audit_hostile.md` §4.
+
+## Unresolved
+- The L^∞-topology question (Question 8.1) is open; the perturbations of Corollary B are small in L^p but large in L^∞.
+- Optimal radius ρ* ∈ [½, 1]; explicit r₀ in Theorem A; existence of order > 2 for n ≥ 3; the p = 2 limit of h.
+
+## Status
+**DRAFT — awaiting two independent paper audits.**

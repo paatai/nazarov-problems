@@ -1,6 +1,6 @@
 """Numerical tools for Section 9 (evidence only).
 
-* BNPWeird: the 2x2 weird function U = conj(z) Q^{-1} A of Baratchart-Nazarov-Peller (Theorem 2.3 of the paper),
+* BNPWeird: the 2x2 weird function U = conj(z) Q^{-1} A of Baratchart-Nazarov-Peller (Theorem 2.5 of the paper),
   for B = [[alpha, beta], [conj(beta), 1 - alpha]], alpha = 1/2 + a cos(2 theta), beta = b z.  The factorizations
   B = Psi^* Psi and A^2 = Q Q^* (A = Psi Psi^*) are computed by Bauer's method (Cholesky factor of a block Toeplitz
   matrix), which converges geometrically here because B is a trigonometric polynomial with eigenvalues in [c, 1].

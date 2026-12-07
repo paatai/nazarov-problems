@@ -1,7 +1,7 @@
 """Section 9.1 of the paper (evidence only): the weirdness gap 1 - ||H_U|| of the BNP function U.
 
 For B = [[alpha, beta], [conj(beta), 1 - alpha]], alpha = 1/2 + a cos(2 theta), beta = b e^{i theta}, U = conj(z) Q^{-1} A
-(bnp_weird.BNPWeird).  Theorem 2.3: ||U(zeta)|| = 1, d_U = 1 and ||H_U|| < 1 for every p in [2, infinity).
+(bnp_weird.BNPWeird).  Theorem 2.5: ||U(zeta)|| = 1, d_U = 1 and ||H_U|| < 1 for every p in [2, infinity).
 Reported: the residuals of the two factorizations; the LOWER bound h_asc for ||H_U : H^q -> H^2_-|| from multi-start
 ascent over vector polynomials of degree < K (best value and spread over the starts, for two values of K); for p = 4 also
 the dual lower bound and the primal upper bound for d_U (exact value 1).

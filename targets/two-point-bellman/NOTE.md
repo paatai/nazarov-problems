@@ -70,17 +70,31 @@ clearly implies (25). It will definitely give some estimate for the square funct
 - Numerics are evidence only.
 
 ## 6. Claims ledger (constructor A; proofs in `constructor_A.md`; audit pending for all)
-- TP0 [proved] Any real-valued $M\ge\widetilde O$ ($\widetilde O$ locally bounded below) with (29) is concave and non-increasing in
-  $y$ (Bernstein–Doetsch); and satisfies (25), hence $\int\widetilde O(g,S(g))\le M(\int g,0)$ for finite dyadic $g$.
-- TP1 [proved] **Q has a negative answer, with no finite supersolution at all:** for $\widetilde O(x,y)=\frac54x_+^2-y^2$,
-  $\mathbb E[\frac54f_+^2-|\nabla f|^2]\le3(\mathbb Ef)_+^2+\frac12(\mathbb Ef)_-^2$ for all $n,f$, but no real-valued
-  $M\ge\widetilde O$ satisfies (29) (not even (25)).
-- TP2 [proved] Sharp-value version: $\widetilde O(x,y)=x^2-y^2-K\,\mathrm{dist}(x,\{0,1\})$, $K\ge1$: the sharp cube bound at
-  $\mathbb Ef=\frac14$ is $0$ (attained by a codimension-2 subcube indicator), while every two-point supersolution has
+- TP0 [proved, ca §2 Lemma 1] Any $M\ge\widetilde O$ ($\widetilde O$ continuous) with (29), values in $(-\infty,\infty]$: on each
+  vertical line $M$ is $\equiv+\infty$ or real, concave and non-increasing in $y$ (Bernstein–Doetsch); vector form of (29);
+  (25) holds, hence $\int\widetilde O(g,S(g))\le M(\int g,0)$ for finite dyadic $g$.
+- TP1 [proved, ca §5 Thm A] **Q has a negative answer, with no finite supersolution at all:** for $\widetilde O(x,y)=\frac54x_+^2-y^2$,
+  $\mathbb E[\frac54f_+^2-|\nabla f|^2]\le3(\mathbb Ef)_+^2+\frac12(\mathbb Ef)_-^2$ for all $n,f$ (Fourier + symmetry, Lemma 3),
+  but no real-valued $M\ge\widetilde O$ satisfies (29) (not even (25)); the dyadic supremum is $+\infty$.
+- TP2 [proved, ca §6 Thm B] Sharp-value version: $\widetilde O_K(x,y)=x^2-y^2-K\,\mathrm{dist}(x,\{0,1\})$, $K\ge1$: the sharp cube
+  bound at $\mathbb Ef=\frac14$ is $0$ (attained by a codimension-2 subcube indicator), while every two-point supersolution has
   $M(\frac14,0)\ge\frac1{16}$.
-- TP3 [proved] Q-right: the least two-point supersolution equals the value of the relaxed problem in which $\partial_jf$ is
-  replaced by any $G_j$ with $\mathbb E[G_j\mid\mathcal F_j]=\mathbb E[\partial_jf\mid\mathcal F_j]$ ($\mathcal F_j=\sigma(x_1..x_j)$);
-  (28)–(29) with $M(\cdot,0)\le F$ are necessary and sufficient for the relaxed inequality.
-- TP4 [to prove / conditional on sharpness of Davis' constant for dyadic martingales] Two-point certificates of
-  $c\,(\mathbb E|f|-|\mathbb Ef|)\le\mathbb E|\nabla f|$ need $c\le1/s_1\approx0.765<\sqrt{2/\pi}$.
-- TP5 [numerical, to do] brute-force checks of TP1/TP2 on small cubes.
+- TP3 [proved, ca §7 Thm C] Q-right: the least two-point supersolution is $\mathbf M(x,y)=\sup\mathbb E\widetilde O(f,|G|)$ over
+  relaxed pairs ($\mathbb Ef=x$, $G=(G_0,\dots,G_n)$, $\mathbb EG_0=y$, $\mathbb E[G_j|\mathcal F_j]=\mathbb E[\partial_jf|\mathcal F_j]$,
+  $\mathcal F_j=\sigma(x_1..x_j)$). (28)–(29) with $M(\cdot,0)\le F$ $\iff$ the relaxed inequality; cube ($G=\nabla f$) and dyadic
+  ($G_j=d_jf$) are the two extreme members.
+- TP4 [proved, computer-assisted (50-digit interval arithmetic, `code_A/l1_certificate.py`), ca §8(3a)] Two-point (even dyadic)
+  certificates of $c\,(\mathbb E|f|-|\mathbb Ef|)\le\mathbb E|\nabla f|$ need $c<0.78393<\sqrt{2/\pi}\approx0.79788$. The witness is an explicit
+  finite dyadic martingale with $\int|g|/\int S(g)=1.27563\ldots$, using steps proportional to the current square function.
+  So the two-point method cannot reach the conjectured sharp constant of P120-Q1.
+  [conditional on Davis' constant being approached by dyadic martingales, ca §8(3b)] the barrier is $c\le1/s_1\approx0.7652$.
+- TP5 [numerical, `code_A/cube_checks.out`] $n\le6$: one-sided Poincaré ratio $\min\mathbb E|\nabla f|^2/\mathbb Ef_+^2$ (mean 0)
+  $=1.6$ ($\ge4/3$ as proved); TP1 bound never violated ($n=3$, 150 optimised trials); TP2 sup at mean $\frac14$ is $0$ for $n=2,3,4$.
+- TP6 [proved, ca §8(2)] (P120-Q3) a rank-3 balanced $\pm1$ dyadic $g_\star$ has $\int S(g_\star)=\cos15^\circ\approx0.9659$, so no
+  two-point supersolution with obstacle $M(\pm1,y)\ge-y$ can prove $\sigma(1)>\cos15^\circ$ (in particular not $\sigma(1)=1$).
+- TP7 [proved, ca §6 Rem. 2] two-point supersolutions cannot certify Harper's edge-isoperimetric bound at $\mu=\frac14$.
+- Open refinement Q-tight: counterexample with $F=\widetilde O(\cdot,0)$ (bound attained by constants, as in all of the source's
+  examples)? For $\widetilde O=\phi(x)-y^2$ the answer is positive (n=1 forces $\phi-t^2$ concave). For
+  $(\widetilde O,F)=(|x|-y/c,\,|x|)$, which is tight at constants, TP4 gives [proved, conditional on $T_1>0.78393$]: if the best cube
+  $L^1$-Poincaré constant $T_1$ exceeds $0.78393$ (in particular if the conjecture $T_1=\sqrt{2/\pi}$ of P120-Q1 holds), then Q-tight has a
+  negative answer, with $c\in(0.78393,T_1]$.

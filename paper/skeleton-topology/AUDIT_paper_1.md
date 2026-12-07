@@ -12,7 +12,24 @@ Audited version: `main.tex` md5 11120c1960adbe76502c982479e2b253 (971 lines), `m
 (pending)
 
 ## Detailed checks
-(in progress)
+(in progress — running notes, to be consolidated)
+
+- §2–§3 (Theorem 1.4(a)–(d), Lemmas 2.3, 3.1, 3.2): read line by line; correct.
+- Proposition 3.3 (paper's proof, l. 350–354): correct; see comparison below. Small imprecision l. 353 ("every edge
+  of K at m lies in Ω̄" is false for the edge e_s if the leaf is m_in; the conclusion deg(m) = deg_H(m) holds because
+  every ascending separatrix starting at m ∈ Ω lies in Ω).
+- §4: Lemmas 4.1, 4.2 correct. Remark 4.3: gap for Γ₀ with isolated vertices (no union of closed edges is equivalent to
+  such a Γ₀, so the hypothesis holds vacuously while the conclusion is not established).
+- §5: correct in substance. Precision points: (i) X_g denotes both the set ⋃ closures of basins (l. 124, 128, 382, 385,
+  391, 408, 415, 456, 465, 471, 473) and the field −∇U_g (l. 385, 408–410, 423, 426, 433, 439, 445, 447);
+  (ii) l. 442 mentions a constant ν₂ that is never used; (iii) Lemma 5.2(c) (l. 461) applies (5.1) along the arc of
+  δ_j(s) up to y_{s,j}, which leaves N' (dist(y_{s,j}, X_g) > 3η > 2η) — (5.1) was stated on N'; (iv) l. 498/500:
+  "|p_∞| > R" does not guarantee that p_∞ lies on the face containing ∞ if some λ_l (l ≥ 1) leaves D(0,R).
+- §6.1–6.4: Lemmas 6.1, 6.2, Propositions 6.3, 6.4 recomputed; correct.
+- §6.3: Propositions 6.5, 6.6 recomputed (bracket 0.07941 − 0.01597 resp. 0.18646 − 0.00589; w(e) ≤ 1 − π resp.
+  w(e) ≈ −1.6259); correct. φ in Proposition 6.6 is defined by a series converging only for β < π√3/2, so "strictly
+  concave on [0, ∞)" (l. 631) should read "on [0, b₀]". Lemma 6.7 needs "p_j pairwise incongruent mod Λ" for simple
+  zeros (holds for ±p).
 
 ## Derivations for STATUS items 1, 3, 4 (done before reading the paper's proofs)
 

@@ -1,8 +1,8 @@
 """Section 9.3 of the paper (evidence only, because ||H_U|| is known only numerically): the block family, m = n = 3.
 
-Psi_r = diag(eps U, V_{-r} conj(z)) with U = BNP weird function (a, b) = (0.3, 0.38).  Proposition 9.2:
+Psi_r = diag(V_{-r} conj(z), eps U) with U = BNP weird function (a, b) = (0.3, 0.38).  Proposition 9.2:
   ||H_{Psi_r}|| <= T := (1 + eps^p ||H_U||^p)^{1/p}   for every r,
-  dist(Psi_r, H^p) >= LB(r) := max_{a,b >= 0} (a eps + b) / || a + b P_r^{1/p'} ||_{L^{p'}},
+  dist(Psi_r, H^p) >= LB(r) := max_{a,b >= 0} (a eps + b) / || a + b P_r^{1/p'} ||_{L^{p'}}   (Lambda(r) in the paper),
 so Psi_r is weird as soon as LB(r) > T; LB(r) -> (1 + eps^p)^{1/p} > T as r -> 1.  LB(r) is a one-dimensional integral
 (Poisson kernel P_r), computed by adaptive quadrature; ||H_U|| is replaced by the numerical lower bound h_asc of
 weird_U.py (recomputed here), so the crossing radius r0 printed below is evidence, not a proof.

@@ -2,21 +2,164 @@
 
 Auditor: paper auditor 1 (independent; `AUDIT_paper_2.md` not read). Started 2026-12-07 06:00 UTC.
 Version audited: `main.tex` md5 53a871c29da705fddd0ffb13862d63a1 (945 lines), `main.pdf` md5 5b7a63464e81863e5b5f6cfe1c710917 (20 pp.).
-NP draft: `kkr.tex` fetched into `/tmp/pa1/` from the Wayback Machine (the `web/2022` link redirects to the snapshot of
+NP draft: `kkr.tex` fetched into `/tmp/pa1/` from the web archive (the `web/2022` link redirects to the snapshot of
 2023-03-22 04:10:41 GMT; 1573 lines; md5 cb6810181e5f0008c6c37b22b01bcee4; all four CDX snapshots have the same digest).
 
 Status: IN PROGRESS. 06:06 UTC: derivations of task 2 written, before reading the paper's proofs of §6 and Remark 5.2 (only the
 statements of Definition 6.1, Lemmas 6.2, 6.3(a), Proposition 6.4, Lemmas 6.5, 6.6 and Theorem 6.7 had been read).
 06:14 UTC: §§2–5, §6 and the NP checks done (see Detailed checks); §7–§9, references, build and numerics pending.
+06:29 UTC: quotations/attribution (T3), references (T4), build and reruns of `checks.py`, `norms.py` (T5) done; numerical
+cross-check N1 of Proposition 6.4 running.
 
 ## Summary
-(pending)
+- **Mathematics (task 1).** Every inequality, constant and quantifier of the verified results was checked line by line: the exact
+  formula (Lemma 3.1), the reduction (Lemma 3.2), Proposition 4.1 with Lemmas 4.3–4.7 (case b_k = w_k, window [0, λ]), Theorem 4.2,
+  Theorem 1.3, Lemma 5.1, Corollary 1.4 (including NP's statement (4) against NP §2 and its proof in NP §5), Proposition 6.8 and
+  Corollary 1.5. No error found; all explicit constants (55, 2.5, 27L, 6L, 6.6L³/c, 33L, …) check out.
+- **Beyond the verified list (task 2).** I derived Proposition 6.4 (every polygon, every real λ ≥ 3), Lemma 6.5 (s sides),
+  Lemma 6.6, Theorem 6.7 and Remark 5.2 before reading the paper's proofs (D1–D6), then compared. All five are **VALID**; the paper's
+  proof of Proposition 6.4 takes a different route from mine in the x-direction (three s-ranges instead of rows), and both work.
+  A numerical check (N1) on two non-convex polygons with non-integer λ ≤ 801 is consistent with ∬|R_λ| = O(log λ).
+- **Quotations and attribution (task 3).** Both questions and item 4) are quoted verbatim with correct draft line numbers; the
+  credits to NP, Kolomoitsev–Lomako and Kolomoitsev–Liflyand are fair, and novelty is phrased "as far as we can tell". Three
+  citation/attribution inaccuracies: a wrong line range (R1), an overstated identification of Corollary 7.8 with NP's formula (R2),
+  and an omission of NP's Proposition 2 II in the discussion of Question 9.3 (R3).
+- **References (task 4)** correct. **Build (task 5)** clean, committed PDF current, metadata and author line exact, the only
+  mention of tools is the prescribed sentence at line 918; `checks.py` and `norms.py` reproduce `checks.txt` and `norms.txt` byte for
+  byte, and every number in §8 matches.
 
 ## FINAL VERDICT
-(pending)
+**PASS WITH MINOR REVISIONS** (R1–R3 below; all three are wording/citation fixes, none affects a result).
 
 ## Detailed checks
-(pending)
+
+### T1. Mathematics of the verified results (line by line)
+**§2 (lines 151–248).**
+- Lemma 2.1 (162–174): (a) |sin πτ| ≥ 2‖τ‖ and 2(1/2 + (1/2)log N) = 1 + log N ✓; (b) 1 − e(τ) = −2i sin(πτ)e(τ/2) gives
+  G = 1/2 + (i/2)cot πτ ✓; (c) ✓; (d) Σ v e(vτ) = N D_N − Σ_{u<N} D_u ✓, bound 2N(1 + log(N + 1)) ✓.
+- Lemma 2.2 (176–189): 1/sin y − 1/y ≤ (y³/6)/(2y²/π) = πy/12 ≤ π²/24 ✓; |Θ| ≤ 1/2 actually, ≤ 1 as stated ✓; the
+  integration by parts and the constant 4/π² ✓.
+- Lemma 2.3(a) (194–207): Herglotz function F with Re F > 0, F(e(t)) = i f(t) (checked: (e(φ)+e(t))/(e(φ)−e(t)) = i cot π(t − φ)),
+  U = π^{−1}arg(F − is) ∈ (−1/2, 1/2), boundary values ±1/2, U(0) = −π^{−1}arctan(s/A); hence |{f > s}| = 1/2 − π^{−1}arctan(s/A)
+  for all real s and |{|f| > s}| = (2/π)arctan(A/s) ✓. (b) |P| ≤ B + (|f_u| + |f_v|)/2 ✓; four-part splitting with Σ ≤ √2 Σ|c_k| and
+  the weighted pigeonhole give 8√2/(πσ) ✓; for y ≥ 2B: 2·(8√2/π)·(2B/y) = 14.40B/y < 15B/y ✓.
+- Lemma 2.4 (216–226): d_m ≥ mδ/2 in case (a), d_m ≥ (m − 1)δ/2 in case (b) ✓; Σ_{i=2}^{n} 1/i ≤ log n ✓.
+- (2.1) and Lemma 2.6 (229–248): the integer representation (d, b) = x(q_m, p_m) + y(q_{m+1}, p_{m+1}), xy < 0 for y ≠ 0, x ≠ 0, the
+  sign alternation of q_mβ − p_m, and β_{m+1} ≤ a_{m+1} + 1, q_{m−1} ≤ q_m ≤ d, m + 1 ≤ n ✓ (m = 0 with q_{−1} = 0 and the case
+  q_0 = q_1 = 1 also fine).
+
+**§3 (250–288).** Lemma 3.1: ωF = F + q ✓, ĥ(0) = w₀, ĥ(k) = w_k ✓, inversion ✓; (b) bounds and Λ_q ≤ (1 + log q)/2 ✓ (each |k|
+at most twice); (c) ✓. Lemma 3.2: |γv| < 1/q for v ≤ λ < q_{n+1} ✓, the two cases q ∤ v, q | v ✓, the identity for the difference ✓;
+the final bound (2/q)(1 + log(λ + 1)) + 1 + log λ ≤ 3(1 + log(λ + 1)) holds also for q = 1 (n = 0) ✓.
+
+**§4 (290–449), case b_k = w_k, window [0, λ]; in fact every step uses only |b_k| = |w_k| and N, so the proof as written also covers
+arbitrary phases and windows (item 1 of the beyond-the-list statements; for audit 2, but I found no problem).**
+- Theorem 4.2 (310–319): w₀ < 1/2, |T_q(λ + 1) − T_q(λ)| ≤ C ✓; additive terms absorbed since (log λ + L)log L ≥ 1.8 ✓.
+- Bookkeeping (323–332): Λ ≤ L/2 ✓; J = ⌊log₂(q/2)⌋, |B_j| ≤ 2^{j+1}, J₁ ≤ log₂ q ≤ 1.4427 log q ≤ 1.45L ✓; (4.1): 0 < |k − k′| < q ✓;
+  δ_j = c2^{−j−2} ✓.
+- Windows (334–357): Y = 8L²/c ≥ 32/c, ρ_k ≤ c/(32|k|) ✓; (4.2): c/(2|k′|) ≥ 2c/(L²|k′|) = 16ρ_{k′} since L² ≥ 4 ✓;
+  U_k ∩ U_{k′} ≠ ∅ ⟹ |k′| > 15|k| ✓; (4.3) ✓; sandwich (4.4) ✓.
+- Lemma 4.3 (362–368): Lemma 2.4(a) gives (2^{j+3}/c)(1 + (j + 1)log 2) ✓; 16(1 + m log 2) ≤ 27.1m for m ≥ 1 (16 + 11.09 = 27.09) ✓;
+  Σ_{m ≤ J₁} m² ≤ J₁³ ✓; with the symmetry factor 2: 54.2 ≤ 55 ✓.
+- Lemma 4.4 (372–381): |k′| > 15|k| ✓; at most 2^{j+4−i}/(cY) + 1 indices ✓; log(3·2^{m+1}) ≤ m + 3 ✓; block sum
+  (8/(cY) + 2^{i−j−1})(j − i + 3) ✓; Σ_{j ≤ J} Σ_{m ≤ j}(m + 3) ≤ 4J₁³ ✓; Σ_{m ≥ 1} 2^{−m−1}(m + 3) = 2.5 ✓.
+- Lemma 4.5 (383–392): both cases k ∉ Π(k′) (‖t − x_{k′}‖ ≥ d/2 on U_k) and k ∈ Π(k′) (V_k ∩ U_{k′} = ∅, ρ_{k′} ≤ ‖t − x_{k′}‖ < 3ρ_k)
+  ✓; E_U via (4.3), (4.2) ✓; numerics: (59.5/8)·3.05 = 22.68, 2.5·1.45 = 3.63, so E_B ≤ 26.4L ≤ 27L; (220/120)·3.05 = 5.59 ≤ 6 ✓.
+- Lemma 4.6 (397–411): η_j = 2^{−j−1}/Y ✓; Lemma 2.4(b) gives Y/2 + (j + 1)log 2/c per block ✓; log 2·J₁(J₁ + 1)/2 ≤ 0.7J₁² ✓;
+  Z₀ ≤ 5.8L³/c + 1.47L²/c ≤ 6.54L³/c ✓; layer-cake with min(1, 15Λ/y) ✓; monotonicity of x(1 + log⁺(Z₀/x)) ✓; 6.6/7.5 < 1 ✓.
+- Lemma 4.7 (415–434): replacement cost ≤ (K/q)(1 + log(X/K)) ✓ (both cases; ⌊q/2⌋ ≥ q/3 for q ≥ 2); the q-even term ✓;
+  Σ_{k ≤ K}(1/k)log(X/k) = (1/2)(log²X − log²(X/K)) + O(1 + log X) ✓; the comparison of log²(X/K′) with (log⁺(2X/q))² in the cases
+  q = 2, X < ⌈q/2⌉, X ≥ ⌈q/2⌉ (1 < q/(2K′) ≤ 2 checked for q = 3 and q ≥ 4) ✓.
+- Proof of Proposition 4.1 (436–449): Nρ_k = X/|k| ✓; log 8 ≤ 3 log L ✓; 0 ≤ log²N − log²X ≤ 2 log N log Y ✓; 2X/q ≤ N/q ✓; the
+  elementary inequality (log⁺u)² − (log⁺v)² ≤ 2 log⁺u log(u/v) (three cases) ✓; X < 1 case ✓; 27L + 6L = 33L ✓.
+
+**§5 (451–478).** Theorem 1.3: reduction to ⌊λ⌋ changes the main term by ≤ (4/π³)log λ/⌊λ⌋ ✓; L ≤ 2 log λ and
+log L ≤ 2 log log λ for λ ≥ 8 (log log 8 = 0.732 > log 2) ✓. Lemma 5.1 ✓ (q_{n+1} ≤ (a_{n+1} + 1)q_n). Corollary 1.4: (a) q_n = 1 ⟹
+q_{n+1} ≤ A + 1 ✓; (b) q_2 ≥ 2 ✓; (c) see T2; (d) p > −q^{1−M} > −1 and p < q + q^{1−M} < q + 1 give 0 ≤ p ≤ q ✓, Borel–Cantelli-type
+covering ✓.
+
+**§6 verified parts.** Proposition 6.8 (648–661): sides, signs ε = −1 (bottom), +1 (hypotenuse) ✓; β_{Γ₀} = −(1/2)Σ_{0<m<λ}e(mτ) ✓;
+‖β_{Γ₁} − S_λ‖₁ ≤ 1 + (1/2)(1 + log λ) ✓; M_λ ≤ I_λ + C log λ ✓; I_λ(α) ≤ C_α log²λ (rational, integer and irrational cases, Lemma 3.2
+with ⌊λ⌋) ✓; Lemma 6.5 with three distinct slopes ✓. Corollary 1.5 (663–665) ✓ (λW_α ∩ Z² depends only on ⌊λ⌋; 6/π³ + 2/π³).
+
+### T2. Corollary 1.4(c) and NP's statement (4)
+NP §2, item 4) (draft lines 662–664): "if α ∉ Q and |α − p/q| ≤ 1/q^M with some M > 2 for infinitely many rationals p/q, then no limit
+… exists". The paper's use (line 470): μ(α) > 2, 2 < M < μ(α) ⟹ |α − p/q| < q^{−M} infinitely often ✓ (hypothesis matches; NP allow
+arbitrary rationals). NP's proof in §5 (lines 1044–1202) checked line by line: reduction |I_λ(α) − I_λ(p/q)| ≤ C log λ for
+λ ≤ q^{M−1} (γλ ≤ 1/q) ✓; λ = ℓq − 1, 1 ≤ ℓ ≤ q^{M−2} ✓; |φ̂(k) − 1/(2πik)| = 1/(2q) + O(|k|/q²) for 0 < |k| ≤ q/2 ✓; replacement
+of F by the step function f, ∫|F − f| = O(1) ✓; on Δ_j the substitution β = q(t − j/q) gives |e(ℓβ) − 1|·|−1/(4π²k_jβ) + b_j| with
+b_j independent of ℓ ✓; Σ|b_j| ≤ (π/4)I_{q−1}(p/q) + O(log q) ✓ (evenness); first term (1/|k_j|)((2/π³)log ℓ + O(1)) ✓; min-integral
+≤ (2/|k_j|)(1 + log⁺(|k_j||b_j|)) ✓; log⁺x ≤ εx + 2 log(1/ε) ✓, ε = 1/log q gives O(log q log log q) ✓; so
+I_{ℓq−1}(p/q) = (4/π³)log q log ℓ + const(q) + o(log²q), which contradicts L(α)(log q + log ℓ)² + o(log²q) on
+log ℓ ∈ [0, (M − 2)log q] (strict convexity, also when L(α) = 0) ✓. (Harmless typo in NP line 1131: "j ≠ 0" should be "j = 0".)
+**Corollary 1.4(c) and the "only if" part of Corollary 1.5 are correctly derived and correctly attributed.**
+
+### T3. Quotations and attribution
+Sources in `/tmp/pa1/`: the NP draft (above) and the arXiv sources of [KL18] (1801.00608) and [KLi21] (2004.12236); line numbers
+are those of the files, counted with `awk`.
+- NP §0 item 3) (paper lines 70–72): verbatim against draft lines 478–484; the quotation starts in the middle of line 478, as the paper
+  says; only macros differ (`\build{\int\!\!\int}` → `\iint`, `\wt{\Dc}` → `\widetilde{\mathcal D}`) ✓.
+- NP §2 question (lines 80–86): verbatim against draft lines 692–702, starting in the middle of line 692 with "If we denote";
+  `\underline{\lim}`, `\overline{\lim}` rendered as `\varliminf`, `\varlimsup` ✓.
+- Item 4) (line 80): verbatim against draft lines 662–664 (final semicolon dropped) ✓. Main proposition at 639–672 ✓; the paraphrases
+  of items 1), 2), 3), 5) match ✓; "proved in [NP, §5]" ✓ (lines 1044–1202, see T2).
+- §0 items 1)–3) at 443–484 ✓; formula (*) at 464–474 ✓; its reference is blank (`[]`) in the draft ✓, and "presumably [Po]" is
+  hedged ✓.
+- Method and credits (line 139): Lemma 3.2 ↔ NP §3 lines 785–807 (Dirichlet's theorem, the two signs of γ) ✓; NP's infinite expansion
+  Σ φ̂(k)D_λ(t + kα) at 739–781 ✓; isolating a single peak ↔ the lower bound of NP §4 ✓. Line 141: §6 outline at 1206–1290, property
+  5) and the shear inequality ✓. Line 544: NP §1 lines 496–624 (derivation of (*)) and §6 lines 1210–1245 (trapezoids T(Γ), "small
+  terms") ✓. Line 669 (1246–1279) ✓. Line 757: the shear inequality is stated without proof at 1258–1265 ✓.
+- **Line 723**: "these are proved in \cite[\S3, lines 785--834]{NP}" — item 1) (= (iv)) is proved at lines 739–781 (ending "proving
+  (1)"); the upper half of item 2) at 785–807 and item 5) at 811–834. → R1.
+- **Line 791**: "Corollary 7.8 is the formula of [NP, §6, lines 1269–1279]" — NP's formula reads
+  L_λ = ∬|D̃_{W,λ}| + Σ_α ∬|Σ_{Γ: α_Γ = α} ε(Γ) e^{2πiν_Γλs} Σ_{a_Γλ ≤ m ≤ b_Γλ} {αm + λν_Γ} e^{2πim(t+αs)}| + o(log²λ), i.e. the
+  boundary sums are already split into groups of parallel sides, whereas Corollary 7.8 has the single term ∬|Σ_Γ ε_Γ B_Γ|. Corollary
+  7.8 is the separation of D̃_λ from the boundary sums (NP lines 1256–1257); the separation of slopes (1257–1265) is carried out in
+  the paper only for polygons without parallel sides (Theorem 7.9). → R2.
+- **Line 905** (after Question 9.3): NP §6, Proposition 2, part II (lines 1521–1532) asserts that the quantities I′_λ(α_j) "satisfy
+  (1)-(4) and two-dimentional analog of (5)", in particular item 4). For a side Γ without parallel partner, 𝓜_α I′_λ(α) = ‖β_Γ‖₁ +
+  O(log λ) (𝓜_α = 4/π; {·} versus ψ and closed versus open ranges cost Dirichlet kernels). So, granting NP's assertion, Question 9.3
+  has a positive answer whenever exactly one slope of W has μ > 2 and the other slopes are rational (NP's Proposition 2 alone) or have
+  exponent 2 (with Theorems 7.3 and 7.9). The paper mentions part II only for Question 9.4 (line 913) and says at line 905 that
+  "one would need a version of item 4) of [NP] for the sums f_{α,θ,N}, uniform in θ", which hides that NP assert such a statement
+  (with the sketchy §6 proof that the paper itself calls an outline, line 141). → R3.
+- [KLi21]: Theorem C (source lines 286–301) restates NP's results with norms over [−π,π]² and [−π,π]: factors 4π² and 2π ✓; the
+  common value 2π·2/π³ = 4/π² (line 121) ✓. The quotation at line 93 is verbatim from the remark at source lines 484–488, the first
+  remark of §2 (Remark 2.1 in the arXiv numbering) ✓. The two-dimensional formula (source lines 333–340) and line 915 ✓ (see O2).
+- [KL18]: "does not hold in general" (line 93) is verbatim from source line 201 ✓. Line 70 says that the rational-slope asymptotics
+  "is derived in [KL18, §1] from a result of Skopina"; KL18 (lines 195–199) only state that it "follows from the result of Skopina
+  [Sk] (see also [NP], [P2])" → O1.
+- Novelty: line 93 "As far as we can tell, neither question has been answered."; line 143 "As far as we can tell, … are new." ✓,
+  consistent with `targets/polygon-lebesgue/AUDIT.md`; the "only if" parts and the rational cases are credited to NP and the work
+  recalled there ✓.
+
+### T4. References
+All seven entries agree with Crossref (the five DOIs re-resolved during this audit: authors, title, journal, volume, issue, pages,
+year) and with zbMATH Open for the Russian originals:
+[Bo] Philos. Trans. R. Soc. Lond. 147 (1857) 745–803, doi:10.1098/rstl.1857.0037 ✓; [Kh] Khinchin, *Continued fractions*, Univ. of
+Chicago Press, 1964 ✓; [KL18] Trans. Amer. Math. Soc. 370 (2018), no. 10, 6909–6932, doi:10.1090/tran/7225, arXiv:1801.00608 ✓;
+[KLi21] Proc. Amer. Math. Soc. 149 (2021), no. 7, 2911–2926, doi:10.1090/proc/15438, arXiv:2004.12236 ✓; [NP] Algebra i Analiz 7
+(1995), no. 4, 214–238; St. Petersburg Math. J. 7 (1996), no. 4, 663–680; the archive URL (timestamp 20230322041041) is the snapshot
+audited ✓; [Po] Zap. Nauchn. Sem. LOMI 149 (1986) 142–149; J. Soviet Math. 42 (1988), no. 2, 1640–1646, doi:10.1007/BF01665052 ✓;
+[Sk] Zap. Nauchn. Sem. LOMI 125 (1983) 154–165; J. Soviet Math. 26 (1984), no. 6, 2404–2411, doi:10.1007/BF01680022 ✓.
+No company names in the bibliography ✓.
+
+### T5. Build, writing rule, numerics
+- Three `pdflatex` passes of a copy in `/tmp/pa1/build`: exit 0; final log without warnings, undefined references or citations, and
+  without overfull/underfull boxes; 20 pages ✓.
+- The committed `main.pdf` is current: `pdftotext` of the committed PDF and of the fresh build are identical, and `main.pdf`
+  (05:54:46) is newer than `main.tex` (05:53:53) ✓.
+- Metadata (`pdfinfo`): Title = paper title, Author "Curated by Paata Ivanisvili", Creator, Producer, Subject, Keywords empty, no XMP
+  stream; all 29 fonts embedded ✓. Line 5 (`\hypersetup`) and line 36 (`\author{\NoCaseChange{Curated by Paata Ivanisvili}}`) ✓.
+- The last line before the bibliography (line 918, under `\subsection*{Acknowledgments}`) is exactly the prescribed
+  acknowledgment sentence, character for character (not repeated here because of the writing rule) ✓. A case-insensitive search of
+  `main.tex`, the PDF text, `STATUS.md` and `code/` for company, product and AI-lab names and email domains finds nothing else ✓.
+- `code/checks.py` rerun (copy in `/tmp`, 2 threads, 14 s): output byte-identical to `checks.txt` ✓. `code/norms.py` rerun (67 s):
+  byte-identical to `norms.txt` ✓. Every number in §8 and Tables 1–3 matches: D ∈ [1.6066, 1.7596], log²λ from 54.4 to 227.3, mean of
+  the last eight second differences 0.0286 against (4/π³)log²φ = 0.0299; (I − T)/log λ from 0.353 to 0.246 (not monotone),
+  (2/π³)log²λ − I = 4.73 and I/log²λ = 0.0449 at 5.5·10⁶; inhomogeneous differences in [1.828, 1.943] with spread 0.029, 0.042, 0.038
+  < 0.05 per N; Δ/Δ_{9.2} from 0.177 to 0.666 ("between 18% and 67%"), |Δ_{1.3}| ≤ 0.0098 < 0.01; largest grid discrepancy
+  5.7·10⁻³ < 6·10⁻³; λ/Q² < 4.6·10⁻¹⁸ < 10⁻¹⁷ ✓. (The scripts use α = [0; 1, 1, …] = φ − 1, which gives the same sums as φ.)
 
 ## Derivations for the statements beyond the verified list (task 2)
 
@@ -107,8 +250,89 @@ Two sequences tending to ∞ with different limits: no limit. (The hypothesis fo
 e.g. a_{n+1} = q_n^n gives log A_n/log q_n → 1.) (1 + 2x)/(1 + x)² is decreasing on x > 0, so ε is the best exponent available.
 **Verdict D6: VALID.**
 
+### Comparison with the paper (read after D1–D6 were written)
+- Lemma 6.2 (499–517): same Stieltjes argument; the series is obtained by Parseval against the periodization of e(ys)1_{[y₁,y₂]}
+  (correct, r + s ≠ 0); |c_r| ≤ 1/(2π|r|(2|r| − 1)) and Σ_{r≥1} 1/(r(2r − 1)) = 2 log 2 ✓. Agrees with D1.
+- Lemma 6.3 (519–533): (a) the majorant is even and radially nonincreasing, (2/π)(1 + log(πℓ/2)) ≤ 1 + log(1 + ℓ) for ℓ ≥ 2/π ✓;
+  (b) h(τ) = 1/(e(τ) − 1) − 1/(2πiτ) is holomorphic in |τ| < 1, 0 ≤ m₂ + 1 − B < 1, 0 < m₁ − A ≤ 1, bound 2 + 2C_h ✓.
+- Proposition 6.4 (536–577): Steps 1–3 coincide with my regular/irregular column analysis (X, B − B^♭, S₃, Z; for Z the paper uses
+  that (t,s) ↦ qt + ps pushes Haar measure of T² to that of T, equivalent to my per-s argument) ✓. For S₁ − D̃_λ the paper uses the
+  1/s representation and three s-ranges: |s| ≤ λ^{−2} (both ≤ C_Wλ²), λ^{−2} ≤ |s| ≤ s₀ = min(1/2, 1/(4A_W)) (|t + α_Γ s| ≤ 3/4, so
+  Lemma 6.3(b) gives O(1/|s|), integral O(log λ)), s₀ ≤ |s| ≤ 1/2 (each part separately O(L/s₀)). This is a different route from my
+  row-wise argument (D2); both are valid. Every real λ ≥ 3 is covered and C_W depends only on W (C₁ absolute, s₀ via A_W) ✓.
+  The attribution sentence (line 544: NP §1 lines 496–624 for W_α, §6 lines 1210–1245 for general polygons) matches the draft ✓.
+- Lemma 6.5 (581–618): same sector argument as D3, with explicit cones (θ₀, ε = sin(θ₀/4), ε′ = tan(θ₀/4) < 1/2, |y| ≤ |ξ| ≤ 2|y|),
+  the boundary layers {1/2 ≤ |y| ≤ 1} ∪ {R/2 ≤ |y| ≤ R} and {R/2 ≤ |y| ≤ √2R} handled by (6.3), H − |G_Γ| ≤ |x|/(2π²|y|³) ✓,
+  ∬_{Ω_Γ}H = (2/π²)∫_1^R K(ℓε′y)dy/y = (2/π³)log²R + O(log R) ✓; D̃_λ(t,s) = λ²F_W(λt, λs) ✓.
+- Lemma 6.6 (622–631) and Theorem 6.7 (633–642): identical to D4, D5 (including the range 3 ≤ λ < e²) ✓.
+- Remark 5.2 (475–477): the paper's bound (2/π³)(1 − (ε/(1 + ε))²) at λ = q_n^{1+ε} equals my (2/π³)(1 + 2ε)/(1 + ε)² ✓
+  (the value is attained up to o(1), so "at most" is correct); q_n^{1+ε} < q_{n+1} holds as in D6 (the remark leaves this implicit).
+**Verdicts for the beyond-the-list statements of my assignment:** Proposition 6.4 (general polygon, real λ ≥ 3): **VALID**;
+Lemma 6.5 (general s): **VALID**; Lemma 6.6 (general polygon): **VALID**; Theorem 6.7 (general polygon): **VALID**;
+Remark 5.2: **VALID**.
+
+### N1. Numerical cross-check of Proposition 6.4 (scratch scripts `/tmp/pa1/prop64_check.py`, `/tmp/pa1/prop64_big.py`)
+R_λ = D_λ − D̃_λ + Σ_Γ ε_Γ B_Γ on the grid t = j/N_g, s = (k + 1/2)/N_g of Q (N_g ≈ 10λ): D_λ by an exact separable DFT over the
+lattice points of λW (boundary points included), D̃_λ by the edge formula, B_Γ by definition (ψ, open ranges, ε_Γ computed by a
+point-in-polygon test). Two polygons, non-integer λ:
+(P) the non-convex pentagon (0,0), (1, 1/2), (1, 1.1), (1/2, 0.6), (−0.2, 0.6 + 0.7φ⁻¹): a lower side of slope 1/2 through the origin
+(lattice points on λΓ for every λ), a vertical side, a reflex vertex, an upper side of slope −φ⁻¹ and a steep lower side;
+(C) a C-shaped octagon (0,0), (1, 0.1), (1.05, 0.4), (0.4, 0.4 + 0.65(√2 − 1)/4), (0.38, 0.7), (1.1, 0.7 + 0.144φ⁻¹), (1.08, 1.1),
+(−0.05, 1): the lines 0.4 < x < 1.05 meet ∂W four times (columns of two intervals); irrational slopes −(√2 − 1)/4 (upper) and
+φ⁻¹/5 (lower), a lower side of slope 1/10 through the origin, short steep sides (A_W = 20, so s₀ = 1/80).
+
+| λ | (P) ∬\|R_λ\| | /log λ | (P) ∬\|D_λ − D̃_λ\| | (C) ∬\|R_λ\| | /log λ | (C) ∬\|D_λ − D̃_λ\| |
+|---|---|---|---|---|---|---|
+| 50.37 | 3.199 | 0.816 | 3.499 | 3.329 | 0.849 | 4.135 |
+| 100.73 | 3.864 | 0.838 | 4.463 | 4.530 | 0.982 | 5.650 |
+| 200.21 | 4.598 | 0.868 | 5.599 | 5.779 | 1.091 | 7.450 |
+| 400.93 | 5.489 | 0.916 | 6.882 | 7.219 | 1.205 | 9.544 |
+| 801.17 | (running) | | | 8.466 | 1.266 | 11.867 |
+
+N_g = 1024 and 2048 agree to 10⁻⁴ at λ = 100.73. The increments of ∬|R_λ| per doubling of λ are 0.67, 0.73, 0.89 for (P) and 1.20,
+1.25, 1.44, 1.25 for (C): they do not grow linearly in log λ as a log²λ term would force, so the data are consistent with
+∬|R_λ| ≈ C log λ + c (C ≈ 1.8–2 for (C)). The slow rise of the ratio comes from the short steep sides (lengths 0.02–0.05 in x), whose
+Dirichlet-kernel terms grow like log(0.02λ) and only switch on for λ ≳ 50; for (C) more than 97% of ∬|R_λ| sits in |s| ≥ s₀, the range
+where the proof bounds S₁ and D̃_λ separately by Dirichlet-kernel norms. Meanwhile ∬|D_λ − D̃_λ| − ∬|R_λ| grows (for (C): 0.81, 1.12,
+1.67, 2.32, 3.40), as the irrational boundary sums should. Evidence only; the verdict rests on D2 and the paper's proof.
+
 ## Required changes
-(pending)
+**R1 (line 723).** Item 1) of NP (= (iv)) is proved at draft lines 739–781, not within 785–834. Replace
+"these are proved in \cite[\S3, lines 785--834]{NP}." by
+"these are proved in \cite[\S3, lines 739--834]{NP}."
+
+**R2 (line 791).** NP's formula at lines 1269–1279 already splits the boundary term into groups of parallel sides
+(Σ_α ∬|Σ_{Γ:α_Γ=α} …|), while Corollary 7.8 has the single term ∬|Σ_Γ ε_Γ B_Γ|. Replace the sentence
+"Corollary~\ref{cor:star-all} is the formula of \cite[\S6, lines 1269--1279]{NP}, where the remainder is $o(\log^2\lambda)$." by
+"Corollary~\ref{cor:star-all} makes precise the separation of $\tD_\lambda$ from the boundary sums in \cite[\S6, lines
+1256--1257]{NP}. The formula of \cite[\S6, lines 1269--1279]{NP}, with remainder $o(\log^2\lambda)$, in addition splits the second
+term into the contributions $\iint_Q|\sum_{\Gamma:\,\alpha_\Gamma=\alpha}\eps_\Gamma B_\Gamma|$ of the groups of parallel sides; for
+polygons without parallel sides this splitting, with remainder $O(\log^{3/2}\lambda)$, is carried out in the proof of
+Theorem~\ref{thm:nopar}."
+
+**R3 (line 905, after Question 9.3).** The paragraph should not suggest that no version of item 4) for the boundary sums is
+available: NP's §6, Proposition 2, part II (lines 1521–1532) asserts it. Replace the last sentence
+"In general one would need a version of item 4) of \cite{NP} for the sums $f_{\alpha,\theta,N}$, uniform in $\theta$, and control of
+several slopes of exponent greater than $2$." by
+"Part II of \cite[\S6, Proposition~2]{NP} (lines 1521--1532) states that the quantities $I'_\lambda(\alpha_j)$ attached there to the
+slopes of $W$, which for a polygon without parallel sides equal $\frac\pi4\|\beta_\Gamma\|_1+O(\log\lambda)$, satisfy analogues of
+items 1)--4). Granting this, Theorems~\ref{thm:shifted} and~\ref{thm:nopar} give a positive answer whenever exactly one slope of $W$
+has irrationality exponent greater than $2$ and the other irrational slopes have exponent $2$. The argument of \cite[\S6]{NP} is only
+an outline, however; a complete proof would need a version of item 4) of \cite{NP} for the sums $f_{\alpha,\theta,N}$, uniform in
+$\theta$, and several slopes of exponent greater than $2$ would in addition require control of their interaction."
 
 ## Optional suggestions
-(pending)
+- **O1 (line 70).** KL18 only state the rational-slope asymptotics as following from Skopina's result (source lines 195–199):
+  "is derived in \cite[\S1]{KL18} from a result of Skopina \cite{Sk}" → "is stated in \cite[\S1]{KL18} as a consequence of a result
+  of Skopina \cite{Sk}".
+- **O2 (line 915).** Say on which side the factor sits. KLi21's term is $2\pi\int_{-\pi}^{\pi}|\sum_{0\le k\le n_1}\{n_2(1-k/n_1)\}
+  e^{ikx}|\,dx=4\pi^2\|f_{\alpha,\theta,N}\|_1$ (source lines 337–338; their other terms $\frac{16}\pi\log n_1\log n_2$ and
+  $\frac8\pi\log^2n_1$ are likewise $4\pi^2$ times ours), so e.g. "equals $4\pi^2\|f_{\alpha,\theta,N}\|_1$, that is,
+  $\|f_{\alpha,\theta,N}\|_1$ in our normalization, with …"; the current "in our normalization and up to the factor $4\pi^2$" is correct
+  but can be read either way.
+- **O3 (Remark 5.2, line 476).** Add that q_n^{1+ε} ≤ a_{n+1}q_n < q_{n+1}, so that Theorem 1.3 applies at λ = q_n^{1+ε} with the
+  same n; the value there is (2/π³)(1 − (ε/(1+ε))²) + o(1), so "at most" may be replaced by "equal to".
+- **O4 (Theorem 6.7, line 634).** Write Σ over non-vertical sides in M_λ, as in Proposition 6.4 (β_Γ is defined only for
+  non-vertical sides).
+- **O5.** Proposition 6.4 for general polygons has no numerical companion in `code/`; a check like N1 (non-convex polygon,
+  two-interval columns, lattice points on a lower side, non-integer λ) could be added to `checks.py`.

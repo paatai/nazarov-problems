@@ -6,7 +6,7 @@ invariant under V_r (Proposition 3.3); the computation uses X_r = V_{-r} Phi0 + 
 degree of order 1/(1-r) instead of 1/(1-s).
 Reported:  d_dual <= dist(X, H^p) <= d_primal  and  h_asc <= ||H_X||, against the limits of Theorem 4.8:
 d -> (1 + eps^p)^{1/p},  h -> (1 + eps^p h_U^p)^{1/p}  (s -> 1).
-Run:  python3 family_2x2.py > family_2x2.txt      (single core, about 15 minutes)
+Run:  python3 family_2x2.py > family_2x2.txt      (single core, about 13 minutes)
 """
 import time
 

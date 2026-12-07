@@ -1,0 +1,819 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Weird matrix functions are dense in L\textasciicircum p: on a question of Baratchart, Nazarov and Peller},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{corB}{Corollary B}
+\newtheorem*{thmC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\M}{\mathbb{M}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Pm}{\mathbb{P}_-}
+\newcommand{\Pp}{\mathbb{P}_+}
+\newcommand{\Sone}{\boldsymbol{S}_1}
+\newcommand{\Stwo}{\boldsymbol{S}_2}
+\newcommand{\Rp}{\mathcal{R}_p}
+\newcommand{\bH}{\boldsymbol{H}}
+\newcommand{\Kc}{\mathcal{K}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\vect}{vec}
+\DeclareMathOperator{\Log}{Log}
+\DeclareMathOperator*{\essinf}{ess\,inf}
+\raggedbottom
+
+\begin{document}
+
+\title[Weird matrix functions are dense]{Weird matrix functions are dense in $L^p$:\\ on a question of Baratchart, Nazarov and Peller}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 47B35, 30H10; Secondary 41A10, 30J10}
+\keywords{Hankel operators, analytic approximation of matrix functions, $L^p$ distance to Hardy classes, Nehari theorem, respectable and weird matrix functions, M\"obius transformations}
+
+\begin{abstract}
+Let $2\le p<\infty$ and $\frac1p+\frac1q=\frac12$. For a matrix function $\Phi\in L^p(\M_{m,n})$ on the unit circle, Baratchart, Nazarov and Peller compared the distance from $\Phi$ to the Hardy class $H^p(\M_{m,n})$ with the norm of the Hankel operator $H_\Phi:H^q(\C^n)\to H^2_-(\C^m)$. The two numbers coincide for scalar functions. A matrix function $\Phi\notin H^p$ is called respectable if they coincide and weird otherwise, and Baratchart, Nazarov and Peller constructed a weird $2\times2$ function. They asked whether the set of respectable functions has nonempty interior in $L^p(\M_{m,n})$, and in particular whether $\diag(\bar z,0)$ is an interior point. We show that both answers are negative for $m,n\ge2$: the weird functions form an open dense subset of $L^p(\M_{m,n})$, so the respectable functions form a nowhere dense set. The proof transplants a weird function to a small arc by a M\"obius change of variables that preserves the whole problem. As the arc shrinks, the distance and the Hankel norm of the sum of a fixed function and a transplanted one decouple as $\ell^p$ sums. The perturbations are small in $L^p$ but large in $L^\infty$, and the corresponding question for the $L^\infty$ topology remains open. We also prove that every $p$-badly approximable weird function is at $L^p$ distance at least $\frac12$ from $\diag(\bar z,0)$, which makes precise a statement of Baratchart, Nazarov and Peller about $p$-badly approximable functions, and we record a density result for functions of higher order and a partial result for the $L^\infty$ topology.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $\T$ be the unit circle with normalized Lebesgue measure $m$, let $2\le p<\infty$, and define $q\in(2,\infty]$ by $\frac1p+\frac1q=\frac12$; thus $q=\frac{2p}{p-2}$, and $q=\infty$ exactly when $p=2$. By Nehari's theorem \cite{Ne}, \cite[Ch.~1, \S1]{Pe}, the distance in $L^\infty$ from a function $\varphi\in L^\infty(\T)$ to the Hardy class $H^\infty$ equals the norm of the Hankel operator $f\mapsto\Pm(\varphi f)$ from $H^2$ to $H^2_-=L^2\ominus H^2$, and the same holds for matrix functions \cite[Ch.~2]{Pe}. For $2\le p<\infty$ and scalar $\varphi\in L^p$ the analogous formula is
+\begin{equation}\label{eq:scalar}
+\|H_\varphi:H^q\to H^2_-\|=\dist_{L^p}(\varphi,H^p),\qquad H_\varphi f=\Pm(\varphi f),
+\end{equation}
+on which the approach of Baratchart and Seyfert \cite{BS} and of Prokhorov \cite{Pr} to best analytic approximation in $L^p$ is based; see \cite[\S2]{BNP}.
+
+Baratchart, Nazarov and Peller \cite{BNP} studied analytic approximation of matrix functions in $L^p$. For $\Phi\in L^p(\M_{m,n})$, a function on $\T$ with values in the space $\M_{m,n}$ of complex $m\times n$ matrices with the operator norm, let $d_\Phi$ be the distance in $L^p(\M_{m,n})$ from $\Phi$ to $H^p(\M_{m,n})$ and $h_\Phi$ the norm of the Hankel operator $H_\Phi f=\Pm(\Phi f)$ from $H^q(\C^n)$ to $H^2_-(\C^m)$ (precise definitions are in Section~\ref{sec:prelim}). Always $h_\Phi\le d_\Phi$ \cite[Lemma~4.3]{BNP}. A function $\Phi\notin H^p$ is \emph{respectable} if $h_\Phi=d_\Phi$ and \emph{weird} if $h_\Phi<d_\Phi$ \cite[Definition after Theorem~4.4]{BNP}. Baratchart, Nazarov and Peller characterized respectable functions in several ways \cite[Theorem~4.4]{BNP}, constructed a weird $2\times2$ function \cite[Theorem~5.4]{BNP}, and proved a distance formula valid for all $\Phi$, in terms of a Hankel operator acting on matrix functions \cite[Theorem~6.1]{BNP}. In the Remark at the end of Section~5 of \cite{BNP} (page~24 of arXiv:0805.4366v1) they explain that both classes are massive: the weird functions form an open nonempty set, and they continue:
+\begin{quote}
+``Secondly, if $\Phi\in L^p(\M_{m,n})$ and $Q$ is an arbitrary function in $H^\infty(\M_{m,n})$, then $\Phi$ is respectable if and only if $\Phi-Q$ is. Thus to characterize the set of respectable matrix functions, we can restrict ourselves to the case of $p$-badly approximable respectable matrix functions. It is easy to see that the set of respectable badly approximable matrix functions has nonempty interior in the set of $p$-badly approximable matrix functions. Indeed, it is easy to verify that the $p$ badly approximable matrix function
+\[
+\Phi=\begin{pmatrix}\bar z&\mathbf 0\\ \mathbf 0&\mathbf 0\end{pmatrix}\qquad\qquad(5.5)
+\]
+belongs to the interior of the set of respectable $p$-badly approximable functions.
+
+However, we do not know whether the set of respectable matrix functions has nonempty interior in the space $L^p(\M_{m,n})$. In particular, we do not know whether the matrix function $\Phi$ defined in (5.5) belongs to the interior of the set of respectable matrix functions has nonempty interior in the space $L^p(\M_{m,n})$.''
+\end{quote}
+The last sentence is garbled as printed; we read it as asking whether the function (5.5) is an interior point of the set of respectable functions in $L^p(\M_{m,n})$. Here (5.5) denotes the $m\times n$ function
+\[
+\Phi_0:=\begin{pmatrix}\bar z&0\\0&0\end{pmatrix}\in L^p(\M_{m,n}),\qquad m,n\ge2,
+\]
+with $\bar z$ in the upper left corner and zeros elsewhere. A function $\Phi$ is \emph{$p$-badly approximable} if $\|\Phi\|_{L^p}=d_\Phi$, that is, if $0$ is a best approximant of $\Phi$. Interior is meant in the norm topology of $L^p(\M_{m,n})$. If $\min(m,n)=1$, every $\Phi\notin H^p$ is respectable, because its dual extremal functions are vector functions and hence have rank one \cite[Theorem~4.4]{BNP}; so the question concerns $m,n\ge2$.
+
+\subsection{Results}
+We write $\Rp=\Rp(m,n)$ for the set of respectable functions in $L^p(\M_{m,n})$. For $r\in(-1,1)$ let
+\[
+\phi_r(z)=\frac{z-r}{1-rz},\qquad (V_rF)(\zeta)=F(\phi_r(\zeta))\,\phi_r'(\zeta)^{1/p}\quad(\zeta\in\T),
+\]
+for scalar, vector or matrix functions $F$ on $\T$, with the branch of $\phi_r'(\zeta)^{1/p}$ fixed in Section~\ref{sec:mobius}. These are the classical isometries of $H^p$ \cite{Fo}. Each $V_r$ is an isometry of $L^p(\M_{m,n})$ onto itself which preserves $d_\Phi$ and $h_\Phi$ (Proposition~\ref{prop:covariance}). As $r\to1$, the function $V_rW$ concentrates near $\zeta=1$.
+
+\begin{thmA}
+Let $2\le p<\infty$, let $W\in L^p(\M_{m,n})$ be weird, let $\Phi\in L^p(\M_{m,n})$ and $\eps>0$. Then there is $r_0\in(0,1)$ such that $\Phi+\eps V_rW$ is weird for every $r\in(r_0,1)$. Moreover $\|\eps V_rW\|_{L^p}=\eps\|W\|_{L^p}$ for every $r$.
+\end{thmA}
+
+Weird functions exist in $L^p(\M_{m,n})$ for every $p\in[2,\infty)$ and all $m,n\ge2$: Baratchart, Nazarov and Peller construct a unitary-valued weird function $U\in L^p(\M_2)$ (Theorem~\ref{thm:BNP}; we check that their construction works for every $p\in[2,\infty)$, with two small additions to their proof), and $U$ can be placed in the upper left corner of an $m\times n$ matrix (Lemma~\ref{lem:embed}). We denote this $m\times n$ function by $U\oplus0$.
+
+\begin{corB}
+Let $2\le p<\infty$ and $m,n\ge2$.
+\begin{enumerate}
+\item[(i)] The weird functions form an open dense subset of $L^p(\M_{m,n})$.
+\item[(ii)] The set $\Rp$ of respectable functions is nowhere dense in $L^p(\M_{m,n})$; in particular it has empty interior.
+\item[(iii)] The function $\Phi_0$ is respectable and $p$-badly approximable, but it is not an interior point of $\Rp$. Explicitly, for every $\eps>0$ the function $\Phi_0+\eps V_r(U\oplus0)$ is weird for all $r<1$ sufficiently close to $1$, and its distance to $\Phi_0$ in $L^p(\M_{m,n})$ is exactly $\eps$.
+\end{enumerate}
+\end{corB}
+
+So both questions of the quoted Remark have negative answers. The weird functions in (iii) are close to $\Phi_0$ in $L^p$ but not in $L^\infty$: the perturbation $\eps V_r(U\oplus0)$ has pointwise norm $\eps P_r^{1/p}$, where $P_r$ is the Poisson kernel at $r$, so it is of size $\eps(\frac{1+r}{1-r})^{1/p}$ near $\zeta=1$. We do not know whether $\Phi_0$ is an interior point of $\Rp$ for the $L^\infty$ topology (Question~\ref{q:Linfty}).
+
+Theorem~A follows from a decoupling theorem (Theorem~\ref{thm:decoupling}): as $r\to1$,
+\begin{equation}\label{eq:decouple-intro}
+d_{\Phi+\eps V_rW}^p\to d_\Phi^p+\eps^pd_W^p\qquad\text{and}\qquad\limsup_{r\to1}h_{\Phi+\eps V_rW}^p\le h_\Phi^p+\eps^ph_W^p,
+\end{equation}
+and the second relation is a limit as well if $p>2$. Since $h_\Phi\le d_\Phi$ and $h_W<d_W$, the strict inequality $h<d$ survives in the limit.
+
+The first statement of the quoted Remark is correct, with an explicit radius.
+
+\begin{thmC}
+Let $2\le p<\infty$ and $m,n\ge2$. If $\Phi\in L^p(\M_{m,n})$ is $p$-badly approximable and weird, then $\|\Phi(\zeta)-\Phi_0(\zeta)\|\ge\frac12$ for almost every $\zeta\in\T$; in particular $\|\Phi-\Phi_0\|_{L^p}\ge\frac12$. Consequently every $p$-badly approximable $\Phi$ with $\|\Phi-\Phi_0\|_{L^p}<\frac12$ is respectable.
+\end{thmC}
+
+Together with Corollary~B this shows that a weird function close to $\Phi_0$ must have all its best approximants far from $0$ (Corollary~\ref{cor:farQ}), although $0$ is a best approximant of $\Phi_0$.
+
+Further results are the following. For square matrix functions, Baratchart, Nazarov and Peller defined the order of $\Phi$ through Hankel operators on spaces of matrix functions, respectable functions being those of order one \cite[\S6]{BNP}. The functions of order larger than $k$ form an open set which is dense as soon as it is nonempty (Proposition~\ref{prop:order}). In the $L^\infty$ topology we obtain a necessary condition for weird functions near $\Phi_0$ (Proposition~\ref{prop:Linfty}). Section~\ref{sec:numerics} reports numerical evidence: the size of the gap $1-h_U$ for the function $U$, the transition from respectable to weird along the family $\Phi_0+\eps V_r(U\oplus0)$, and an explicit block-diagonal family for which the threshold $r_0$ of Theorem~A is determined by $h_U$ and a one-dimensional integral. The numerics are evidence only and are not used in any proof.
+
+\subsection{The idea}
+The operators $V_r$ preserve all the structure of the problem: the $L^p$ norm, the Hardy classes, the projection $\Pm$ (after the corresponding change of variables on $H^q$ and $H^2_-$), and the duality between $L^p(\M_{m,n})$ and $L^{p'}(\Sone)$ (Proposition~\ref{prop:covariance}). As $r\to1$, the function $\eps V_rW$ lives on an arc of length of order $1-r$ around $1$, while in the frame of $W$, that is after applying $V_{-r}$, the fixed function $\Phi$ lives near $-1$. A dual test function for $\Phi+\eps V_rW$ is assembled from dual extremal functions of $\Phi$ and of $W$, transported to their own frames; the cross terms vanish in the limit, which gives the lower bound for the distance in \eqref{eq:decouple-intro}. For the Hankel norm, a near-maximizing sequence $f_k$ has a weak limit $f$, and the transported sequence $V^{1/q}_{-r_k}f_k$ has a weak limit $g$. By compactness of Hankel operators, $H_\Phi$ sees $f_k$ only through $f$ and $H_W$ sees the transported sequence only through $g$. The two weak limits live in different frames, which yields $\|f\|_q^q+\|g\|_q^q\le1$ (Lemma~\ref{lem:twoprofile}), and H\"older's inequality in $\R^2$ gives the upper bound in \eqref{eq:decouple-intro}. Weak convergence alone gives no such splitting, as $1+z^k\to1$ weakly in $H^q$ shows; Lemma~\ref{lem:twoprofile} replaces the Brezis--Lieb lemma \cite{BL}, which needs convergence almost everywhere, and is in the spirit of the concentration-compactness principle \cite{Li}.
+
+\subsection{Literature}
+We found no treatment of the question of \cite{BNP} in the literature. None of the works citing \cite{BNP} that we found discusses the density of weird functions or the interior of the respectable set; these are \cite{Co}, \cite{Be}, \cite{CLY}, and three papers on scalar problems or other topics. The terms ``weird'' and ``respectable'' matrix function occur, as far as we can tell, only in \cite{BNP} and in \cite{CLY}, where the dichotomy of \cite{BNP} is recalled. The results of this paper are new as far as we can tell. Their ingredients are classical: the operators $V_r$ are the standard isometries of Hardy spaces \cite{Fo}, the compactness of $H_\Phi$ is \cite[Lemma~4.1]{BNP}, and the construction of the weird function $U$ is that of \cite[\S5]{BNP}.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects notation and the facts we use, including the construction of $U$ (Theorem~\ref{thm:BNP}). Section~\ref{sec:mobius} proves the M\"obius covariance, Section~\ref{sec:decoupling} the decoupling theorem, and Section~\ref{sec:proofsAB} Theorem~A and Corollary~B. Section~\ref{sec:thmC} proves Theorem~C, Section~\ref{sec:order} treats higher orders, Section~\ref{sec:Linfty} the $L^\infty$ topology, and Section~\ref{sec:numerics} the numerical evidence. Section~\ref{sec:open} lists open questions.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+For a matrix $A\in\M_{m,n}$ we write $\|A\|$ for its operator norm from $\C^n$ to $\C^m$ (with the Euclidean norms), $s_0(A)\ge s_1(A)\ge\dots$ for its singular values, and $\|B\|_{\Sone}$ for the trace norm of $B\in\M_{n,m}$, the sum of its singular values. Then
+\begin{equation}\label{eq:trace}
+|\tr(AB)|\le\|A\|\,\|B\|_{\Sone}\qquad(A\in\M_{m,n},\ B\in\M_{n,m}),
+\end{equation}
+and $(\M_{n,m},\|\cdot\|_{\Sone})$ is the dual of $(\M_{m,n},\|\cdot\|)$ under the pairing $(A,B)\mapsto\tr(AB)$. Recall that $s_j(A)=\min\{\|A-K\|:\rank K\le j\}$; in particular
+\begin{equation}\label{eq:weyl}
+|s_j(A)-s_j(A')|\le\|A-A'\|\qquad(A,A'\in\M_{m,n}).
+\end{equation}
+
+For a finite-dimensional normed space $X$ (below: $\C^n$ with the Euclidean norm, $\M_{m,n}$ with the operator norm, or $\M_{n,m}$ with the trace norm) and $1\le t\le\infty$, let $L^t(X)=L^t(\T,m;X)$ with the norm $\|F\|_t=\|\,|F(\cdot)|_X\|_{L^t}$, and let $H^t(X)$ be the subspace of functions whose Fourier coefficients $\widehat F(j)=\int_\T F\bar z^j\,dm$ vanish for $j<0$; $H^t_0(X)$ consists of the $F\in H^t(X)$ with $\widehat F(0)=0$. We identify functions in $H^t(X)$ with their analytic extensions to the unit disc $\D$. Further $H^2_-(\C^m)=L^2(\C^m)\ominus H^2(\C^m)$, and $\Pm$, $\Pp$ are the orthogonal projections of $L^2(\C^m)$ onto $H^2_-(\C^m)$ and $H^2(\C^m)$. We write $L^p(\M_{m,n})$, $H^p(\M_{m,n})$ for the spaces with the operator norm on $\M_{m,n}$, and $L^{p'}(\Sone^{n,m})$ for $L^{p'}(\M_{n,m})$ with the trace norm, where $p'=\frac p{p-1}$. The pairing
+\[
+\langle\Phi,\Theta\rangle=\int_\T\tr\big(\Phi(\zeta)\Theta(\zeta)\big)\,dm(\zeta)\qquad(\Phi\in L^p(\M_{m,n}),\ \Theta\in L^{p'}(\Sone^{n,m}))
+\]
+identifies $L^{p'}(\Sone^{n,m})$ with the dual of $L^p(\M_{m,n})$. For $\Phi\in L^p(\M_{m,n})$ and $f\in H^q(\C^n)$ H\"older's inequality gives $\|\Phi f\|_2\le\|\Phi\|_p\|f\|_q$, so
+\[
+H_\Phi:H^q(\C^n)\to H^2_-(\C^m),\qquad H_\Phi f=\Pm(\Phi f),
+\]
+is bounded. We put
+\[
+h_\Phi:=\|H_\Phi\|,\qquad d_\Phi:=\dist_{L^p}\big(\Phi,H^p(\M_{m,n})\big).
+\]
+A \emph{best approximant} of $\Phi$ is a $Q\in H^p(\M_{m,n})$ with $\|\Phi-Q\|_p=d_\Phi$, and $\Phi$ is \emph{$p$-badly approximable} if $\|\Phi\|_p=d_\Phi$. If $\Phi\notin H^p(\M_{m,n})$, a \emph{dual extremal function} of $\Phi$ is a $\Theta\in H^{p'}_0(\M_{n,m})$ with $\|\Theta\|_{L^{p'}(\Sone)}=1$ and $\langle\Phi,\Theta\rangle=d_\Phi$. As in \cite{BNP}, $\Phi\notin H^p(\M_{m,n})$ is \emph{respectable} if $h_\Phi=d_\Phi$ and \emph{weird} if $h_\Phi<d_\Phi$; $\Rp$ denotes the set of respectable functions. Finally, $\Phi_0$ is the function defined in the introduction, $m,n\ge2$, and for a function $W\in L^p(\M_{m',n'})$ with $m'\le m$, $n'\le n$ we write $W\oplus0$ for the $m\times n$ function with $W$ in the upper left corner and zeros elsewhere.
+
+\subsection{Basic facts}
+
+\begin{lemma}\label{lem:basic}
+Let $2\le p<\infty$ and $\Phi\in L^p(\M_{m,n})$.
+\begin{enumerate}
+\item[(a)] \textup{(Duality.)} $d_\Phi=\max\{|\langle\Phi,\Theta\rangle|:\Theta\in H^{p'}_0(\M_{n,m}),\ \|\Theta\|_{L^{p'}(\Sone)}\le1\}$. Every $\Phi$ has a best approximant, and every $\Phi\notin H^p(\M_{m,n})$ has a dual extremal function.
+\item[(b)] \textup{(Invariance.)} If $Q\in H^p(\M_{m,n})$ and $f\in H^q(\C^n)$, then $Qf\in H^2(\C^m)$. Consequently $H_{\Phi-Q}=H_\Phi$ and $d_{\Phi-Q}=d_\Phi$ for every $Q\in H^p(\M_{m,n})$. In particular, if $Q$ is a best approximant of $\Phi$, then $\Phi-Q$ is $p$-badly approximable, and it is weird if and only if $\Phi$ is weird.
+\item[(c)] $h_\Phi\le d_\Phi$.
+\item[(d)] For $\Psi\in L^p(\M_{m,n})$, $|h_\Phi-h_\Psi|\le\|\Phi-\Psi\|_p$ and $|d_\Phi-d_\Psi|\le\|\Phi-\Psi\|_p$. Hence the set of weird functions is open, and its complement $\{\Phi:h_\Phi=d_\Phi\}=\Rp\cup H^p(\M_{m,n})$ is closed.
+\item[(e)] \textup{(Compactness.)} Let $(f_k)$ be a bounded sequence in $H^q(\C^n)$ and $f\in H^q(\C^n)$ with $\widehat{f_k}(j)\to\widehat f(j)$ for every $j\ge0$. Then $H_\Phi f_k\to H_\Phi f$ in $L^2(\C^m)$. Every bounded sequence in $H^q(\C^n)$ has a subsequence that converges weakly, or weak-$*$ if $q=\infty$, to some $f\in H^q(\C^n)$; then $\widehat{f_k}(j)\to\widehat f(j)$ for all $j$, and $\|f\|_q\le\liminf_k\|f_k\|_q$. In particular $H_\Phi$ has a maximizing vector, that is, an $f\in H^q(\C^n)$ with $\|f\|_q=1$ and $\|H_\Phi f\|_2=h_\Phi$.
+\end{enumerate}
+\end{lemma}
+
+Parts (a), (c) and (e) are in \cite{BNP} (formula (4.1), Lemma~4.3, Lemma~4.1 and Corollary~4.2), where the proofs are written for $p>2$; we include short proofs, because we need (e) for $q=\infty$ in the form stated.
+
+\begin{proof}
+(a) For $Q\in H^p$ and $\Theta\in H^{p'}_0$ we have $\langle Q,\Theta\rangle=0$, since $\langle Cz^j,\Theta\rangle=\tr(C\,\widehat\Theta(-j))=0$ for constant matrices $C$ and $j\ge0$, and analytic polynomials are dense in $H^p$. Hence $|\langle\Phi,\Theta\rangle|=|\langle\Phi-Q,\Theta\rangle|\le\|\Phi-Q\|_p\|\Theta\|_{L^{p'}(\Sone)}$ by \eqref{eq:trace} and H\"older's inequality. Conversely, the same computation shows that $H^{p'}_0(\M_{n,m})$ is the annihilator of $H^p(\M_{m,n})$ under the duality above, so the Hahn--Banach theorem gives the formula, with the maximum attained. Best approximants exist because $L^p(\M_{m,n})$ is reflexive and $H^p(\M_{m,n})$ is a closed subspace. If $\Phi\notin H^p$, then $d_\Phi>0$; multiplying a maximizer $\Theta$ by a unimodular constant we get $\langle\Phi,\Theta\rangle=d_\Phi$, and then $\|\Theta\|=1$.
+
+(b) Let $Q_j$ be analytic polynomials with $Q_j\to Q$ in $L^p$. Then $Q_jf\in H^2(\C^m)$ and $\|Q_jf-Qf\|_2\le\|Q_j-Q\|_p\|f\|_q\to0$, and $H^2$ is closed. Hence $\Pm(Qf)=0$ and $H_{\Phi-Q}=H_\Phi$; $d_{\Phi-Q}=d_\Phi$ because $H^p$ is a linear space. If $Q$ is a best approximant, then $\|\Phi-Q\|_p=d_\Phi=d_{\Phi-Q}$.
+
+(c) For $Q\in H^p$ and $f\in H^q(\C^n)$, by (b), $\|H_\Phi f\|_2=\|\Pm((\Phi-Q)f)\|_2\le\|\Phi-Q\|_p\|f\|_q$.
+
+(d) $\|H_\Phi f-H_\Psi f\|_2\le\|(\Phi-\Psi)f\|_2\le\|\Phi-\Psi\|_p\|f\|_q$, and $d$ is the distance to a set. A function with $h_\Phi<d_\Phi$ has $d_\Phi>0$, so it is not in $H^p$; thus the weird set is $\{h<d\}$, which is open. By (c) its complement is $\{h=d\}$, and $\Phi\in H^p$ if and only if $d_\Phi=0$, in which case $h_\Phi=0$.
+
+(e) Let $\eta>0$ and choose a trigonometric polynomial $\Phi_\eta$ with $\|\Phi-\Phi_\eta\|_p<\eta$; let $N$ be its degree. For $g\in H^q(\C^n)$ put $S_Ng=\sum_{0\le j<N}\widehat g(j)z^j$. All Fourier coefficients of $\Phi_\eta(g-S_Ng)$ with negative index vanish, so $H_{\Phi_\eta}g=\Pm(\Phi_\eta S_Ng)$ depends only on $\widehat g(0),\dots,\widehat g(N-1)$, and therefore $H_{\Phi_\eta}f_k\to H_{\Phi_\eta}f$ in $L^2$. Since $\|H_\Phi g-H_{\Phi_\eta}g\|_2\le\eta\|g\|_q$ by the proof of (d),
+\[
+\limsup_k\|H_\Phi f_k-H_\Phi f\|_2\le\eta\Big(\sup_k\|f_k\|_q+\|f\|_q\Big),
+\]
+and $\eta>0$ is arbitrary. If $2<q<\infty$, then $L^q(\C^n)$ is reflexive and $H^q(\C^n)$ is a closed subspace, so bounded sequences have weakly convergent subsequences with limits in $H^q(\C^n)$. If $q=\infty$, then $L^\infty(\C^n)$ is the dual of the separable space $L^1(\C^n)$, so bounded sequences have weak-$*$ convergent subsequences, and $H^\infty(\C^n)$ is weak-$*$ closed, being the common kernel of the functionals $F\mapsto\widehat F(j)$, $j<0$, which are given by functions in $L^1$. In both cases $\widehat F(j)$ is a continuous linear functional of the relevant type, and the norm is lower semicontinuous. Finally, let $\|f_k\|_q=1$ and $\|H_\Phi f_k\|_2\to h_\Phi$, and pass to a subsequence converging weakly (weak-$*$) to $f$. Then $\|f\|_q\le1$ and $\|H_\Phi f\|_2=h_\Phi$. If $h_\Phi>0$, this forces $\|f\|_q=1$; if $h_\Phi=0$, every unit vector is maximizing.
+\end{proof}
+
+\begin{lemma}\label{lem:embed}
+Let $2\le p<\infty$.
+\begin{enumerate}
+\item[(a)] If $W\in L^p(\M_{m',n'})$ with $m'\le m$ and $n'\le n$, then $h_{W\oplus0}=h_W$ and $d_{W\oplus0}=d_W$. In particular $W\oplus0$ is weird if and only if $W$ is weird.
+\item[(b)] If $S\in\M_m$ and $S'\in\M_n$ are constant unitary matrices, then $h_{S\Phi S'}=h_\Phi$ and $d_{S\Phi S'}=d_\Phi$ for every $\Phi\in L^p(\M_{m,n})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $f=(f',f'')$ with $f'\in H^q(\C^{n'})$. Then $H_{W\oplus0}f=(H_Wf',0)$ and $|f'|\le|f|$ pointwise, with equality if $f''=0$; hence $h_{W\oplus0}=h_W$. For $Q\in H^p(\M_{m',n'})$ we have $\|(W\oplus0-Q\oplus0)(\zeta)\|=\|(W-Q)(\zeta)\|$, so $d_{W\oplus0}\le d_W$. Conversely, if $\widetilde Q\in H^p(\M_{m,n})$ has upper left $m'\times n'$ block $Q'$, then $Q'\in H^p(\M_{m',n'})$ and $\|(W\oplus0-\widetilde Q)(\zeta)\|\ge\|(W-Q')(\zeta)\|$, because compressing a matrix does not increase its norm; hence $d_{W\oplus0}\ge d_W$.
+
+(b) Multiplication by $S$ and $S'$ preserves the pointwise norms, the Hardy classes and $\Pm$, and $H_{S\Phi S'}f=SH_\Phi(S'f)$.
+\end{proof}
+
+\subsection{Facts from \texorpdfstring{\cite{BNP}}{[BNP]}}
+We use two results of Baratchart, Nazarov and Peller. For $\Theta\in H^{p'}(\M_{n,m})$ the rank of $\Theta(\zeta)$ is constant almost everywhere: each $k\times k$ minor of $\Theta$ belongs to $H^{p'/k}$, so it either vanishes identically or vanishes only on a null set.
+
+\begin{theorem}[{\cite[Theorem~4.4, (iii)$\Rightarrow$(i)]{BNP}}]\label{thm:BNP44}
+Let $2\le p<\infty$ and $\Phi\in L^p(\M_{m,n})\setminus H^p(\M_{m,n})$. If $\Phi$ has a dual extremal function $\Theta$ with $\rank\Theta(\zeta)=1$ on a set of positive measure, then $\Phi$ is respectable.
+\end{theorem}
+
+For square $\Phi\in L^p(\M_n)$ consider the Hankel operator $\bH_\Phi F=\Pm(\Phi F)$ from $H^q(\Stwo^n)$ to $H^2_-(\Stwo^n)$, where $\Stwo^n$ is $\M_n$ with the Hilbert--Schmidt norm and $\Pm$ acts entrywise.
+
+\begin{theorem}[{\cite[Theorem~6.1]{BNP}}]\label{thm:BNP61}
+Let $2\le p<\infty$ and $\Phi\in L^p(\M_n)$. Then $\|\bH_\Phi\|=d_\Phi$.
+\end{theorem}
+
+Baratchart, Nazarov and Peller state these results for $2\le p<\infty$; their proofs are written for $2<p<\infty$, with the remark that the adjustment to $p=2$ is elementary \cite[p.~3]{BNP}. We have checked this adjustment for the two statements above: it concerns the factorization results of \cite[\S3]{BNP}, in which the factor in $H^q$ becomes a bounded analytic function when $q=\infty$. Theorems~\ref{thm:BNP44} and~\ref{thm:BNP61} are used in Theorem~C and in Sections~\ref{sec:order} and~\ref{sec:Linfty}, but not in Theorem~A or Corollary~B.
+
+\subsection{The weird function of Baratchart, Nazarov and Peller}
+We recall the construction of \cite[\S5]{BNP} and check that it gives a weird function for every $p\in[2,\infty)$. Let $\alpha$ be a real and $\beta$ a complex bounded measurable function on $\T$ such that the functions $1,\alpha,\beta,\bar\beta$ are linearly independent and $\alpha(1-\alpha)-|\beta|^2\ge c_0>0$ almost everywhere, and put
+\[
+B=\begin{pmatrix}\alpha&\beta\\\bar\beta&1-\alpha\end{pmatrix}.
+\]
+For instance, $\alpha=\frac12+a\cos2\theta$ and $\beta=b\,e^{i\theta}$ with $a,b>0$ and $a^2+b^2<\frac14$ (here $\zeta=e^{i\theta}$). Then $B=B^*$, $\tr B=1$ and $\det B\ge c_0$, so the eigenvalues of $B(\zeta)$ lie in $[c,1]$ for some $c>0$. By the factorization theorem of Wiener and Masani \cite{WM}, there is $\Phi_1\in H^\infty(\M_2)$ with $\Phi_1^{-1}\in H^\infty(\M_2)$ and $B^t=\Phi_1\Phi_1^*$; then $\Psi:=\Phi_1^t$ satisfies $\Psi^{\pm1}\in H^\infty(\M_2)$ and $B=\Psi^*\Psi$ almost everywhere. The matrix $A=\Psi\Psi^*$ has the same eigenvalues as $B$, so $cI\le A\le I$ and $\tr A=1$; again by \cite{WM} there is $Q\in H^\infty(\M_2)$ with $Q^{-1}\in H^\infty(\M_2)$ and $A^2=QQ^*$. Put
+\[
+U=\bar zQ^{-1}A.
+\]
+Then $U^*U=A(QQ^*)^{-1}A=I$, so $U$ is unitary-valued, and
+\begin{equation}\label{eq:AUstar}
+AU^*=zA^2(Q^*)^{-1}=zQ.
+\end{equation}
+
+\begin{theorem}[{\cite[Lemma~5.2 and Theorem~5.4]{BNP}}]\label{thm:BNP}
+For every $p\in[2,\infty)$ the function $U$ is $p$-badly approximable and weird. More precisely, $d_U=\|U\|_p=1$, the function $\Theta_U:=AU^*=zQ$ is a dual extremal function of $U$ with $\|\Theta_U(\zeta)\|_{\Sone}=1$ and $\rank\Theta_U(\zeta)=2$ for almost every $\zeta$, and $h_U<1$.
+\end{theorem}
+
+\begin{proof}
+Since $U$ is unitary and $A\ge0$, the singular values of $\Theta_U(\zeta)=A(\zeta)U(\zeta)^*$ are the eigenvalues of $A(\zeta)$, so $\|\Theta_U(\zeta)\|_{\Sone}=\tr A(\zeta)=1$ and $\rank\Theta_U(\zeta)=2$. By \eqref{eq:AUstar}, $\Theta_U\in H^\infty_0(\M_2)$, and $\langle U,\Theta_U\rangle=\int\tr(UAU^*)\,dm=\int\tr A\,dm=1$. By Lemma~\ref{lem:basic}(a), $d_U\ge1=\|U\|_p\ge d_U$. This is \cite[Lemma~5.2]{BNP}.
+
+We need the following fact \cite[Lemma~5.3]{BNP}: \emph{if $F\in H^\infty(\M_2)$ satisfies $AF^*=FA$, then $F=\Psi C\Psi^{-1}$ for a constant self-adjoint matrix $C$.} Indeed, $C:=\Psi^{-1}F\Psi\in H^\infty(\M_2)$, and $AF^*=\Psi\Psi^*(\Psi^*)^{-1}C^*\Psi^*=\Psi C^*\Psi^*$ while $FA=\Psi C\Psi^*$; since $\Psi$ is invertible, $C=C^*$, so both $C$ and $\bar C$ are bounded analytic, and $C$ is constant.
+
+Suppose that $h_U=1$. By Lemma~\ref{lem:basic}(e) there is $f\in H^q(\C^2)$ with $\|f\|_q=1$ and $\|H_Uf\|_2=1$. (For $q=\infty$, that is $p=2$, the existence of $f$ requires the weak-$*$ argument of Lemma~\ref{lem:basic}(e); this is the first addition to the proof in \cite{BNP}.) Then
+\[
+1=\|\Pm(Uf)\|_2\le\|Uf\|_2=\|f\|_2\le\|f\|_q=1,
+\]
+so $|f|=1$ almost everywhere and $Uf\in H^2_-(\C^2)$. Thus $f\in H^\infty(\C^2)$, and $\overline{Uf}$ is a bounded vector function in $H^2_0$; hence $\overline{Uf}\,f^t\in H^\infty_0(\M_2)$, and so is its transpose $f(Uf)^*=ff^*U^*$. By \eqref{eq:AUstar}, $A^{-1}=\bar zU^*Q^{-1}$, so
+\[
+F:=ff^*A^{-1}=\big(\bar z\,ff^*U^*\big)Q^{-1}\in H^\infty(\M_2).
+\]
+(This step is implicit in \cite{BNP}.) Moreover $AF^*=ff^*=FA$, so $F=\Psi C\Psi^{-1}$ with $C$ constant and self-adjoint, $\rank C=\rank F(\zeta)=1$, and $ff^*=FA=\Psi C\Psi^*$. Therefore
+\[
+\tr(BC)=\tr(\Psi^*\Psi C)=\tr(\Psi C\Psi^*)=\tr(ff^*)=|f|^2=1\quad\text{a.e.}
+\]
+For a constant matrix $C=(c_{ij})$ we have $\tr(BC)=(c_{11}-c_{22})\alpha+c_{21}\beta+c_{12}\bar\beta+c_{22}$, so $\tr(BC)\equiv1$ and the linear independence of $1,\alpha,\beta,\bar\beta$ force $c_{11}=c_{22}=1$ and $c_{12}=c_{21}=0$, that is, $C=I$, which has rank two. This contradiction shows $h_U<1$. (In \cite[Lemma~5.1]{BNP} a rank-one self-adjoint $C$ is parametrized assuming $c_{11}\ne0$; the computation above covers all $C$ at once, and is the second addition.)
+\end{proof}
+
+\begin{remark}\label{rem:Uexample}
+The construction of $U$ does not involve $p$, so one function $U$ is weird for all $p\in[2,\infty)$ simultaneously. For the trigonometric polynomial $B$ of the example, $\Psi$ and $Q$ can be computed numerically by spectral factorization; see Section~\ref{sec:numerics}, where the computed values of $1-h_U$ lie between $0.004$ and $0.024$ for the parameters tested.
+\end{remark}
+
+\begin{example}\label{ex:Phi0}
+The function $\Phi_0$ is $p$-badly approximable and respectable, with $h_{\Phi_0}=d_{\Phi_0}=\|\Phi_0\|_p=1$. Indeed, $\Theta=z\,E_{11}\in H^{p'}_0(\M_{n,m})$, where $E_{11}$ is the matrix unit, has $\|\Theta(\zeta)\|_{\Sone}=1$ and $\langle\Phi_0,\Theta\rangle=1$, so $d_{\Phi_0}\ge1=\|\Phi_0\|_p$ by Lemma~\ref{lem:basic}(a). For the constant vector $e_1$ we have $H_{\Phi_0}e_1=\bar ze_1$, so $h_{\Phi_0}\ge1$, and $h_{\Phi_0}\le d_{\Phi_0}$.
+\end{example}
+
+\section{M\"obius covariance}\label{sec:mobius}
+
+For $r\in(-1,1)$ let $\phi_r(z)=\frac{z-r}{1-rz}$. Then $\phi_r$ is an automorphism of $\D$, analytic on $\{|z|<1/|r|\}$, with $\phi_r^{-1}=\phi_{-r}$ and $\phi_r'(z)=\frac{1-r^2}{(1-rz)^2}$. For $s\in\R$ we put
+\[
+(\phi_r')^s(z):=(1-r^2)^s\exp\big(-2s\Log(1-rz)\big),
+\]
+where $\Log$ is the principal branch of the logarithm. Since $\operatorname{Re}(1-rz)>0$ for $|z|<1/|r|$, this function is analytic and zero-free there, and $(\phi_r')^s(\phi_r')^u=(\phi_r')^{s+u}$, $(\phi_r')^1=\phi_r'$, $|(\phi_r')^s|=|\phi_r'|^s$. Let
+\[
+P_r(\zeta)=\frac{1-r^2}{|1-r\zeta|^2}\qquad(\zeta\in\T)
+\]
+be the Poisson kernel at $r$, and for $a\in\T$ and $\delta>0$ let $I_\delta(a)=\{\zeta\in\T:|\zeta-a|<\delta\}$.
+
+\begin{lemma}\label{lem:mobius}
+Let $r\in(-1,1)$ and $\zeta\in\T$.
+\begin{enumerate}
+\item[(a)] $|\phi_r'(\zeta)|=P_r(\zeta)$ and $\zeta\phi_r'(\zeta)/\phi_r(\zeta)=P_r(\zeta)$.
+\item[(b)] $\int_\T G(\phi_r(\zeta))P_r(\zeta)\,dm(\zeta)=\int_\T G\,dm$ for every $G\in L^1(\T)$ and every measurable $G\ge0$.
+\item[(c)] $(\phi_r')^s(\phi_{-r}(w))\,(\phi_{-r}')^s(w)=1$ for $|w|\le1$ and $s\in\R$.
+\item[(d)] $\phi_{-r}(z)=-\phi_r(-z)$ and $(\phi_{-r}')^s(z)=(\phi_r')^s(-z)$.
+\item[(e)] If $0<r<1$, $0<\delta\le2$, $|\zeta-1|\ge\delta$ and $1-r<\delta/2$, then $|\phi_r(\zeta)+1|\le4(1-r)/\delta$ and $P_r(\zeta)\le8(1-r)/\delta^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The first identity is clear. Since $\zeta-r=\zeta(1-r\bar\zeta)$, we have $(1-r\zeta)(\zeta-r)=\zeta|1-r\zeta|^2$, and hence $\zeta\phi_r'(\zeta)/\phi_r(\zeta)=\zeta(1-r^2)/\big((1-r\zeta)(\zeta-r)\big)=P_r(\zeta)$.
+
+(b) Write $\phi_r(e^{i\theta})=e^{i\gamma(\theta)}$ with $\gamma$ continuous. Then $i\gamma'(\theta)e^{i\gamma(\theta)}=i\zeta\phi_r'(\zeta)$ for $\zeta=e^{i\theta}$, so $\gamma'(\theta)=\zeta\phi_r'(\zeta)/\phi_r(\zeta)=P_r(\zeta)>0$ by (a). Thus $\gamma$ is an increasing diffeomorphism of $\R$ with $\gamma(\theta+2\pi)=\gamma(\theta)+2\pi$, and (b) is the change of variables formula.
+
+(c) We have $1-r\phi_{-r}(w)=\frac{1-r^2}{1+rw}$, and $\operatorname{Re}(1+rw)>0$, so $\Log\big(\frac{1-r^2}{1+rw}\big)=\log(1-r^2)-\Log(1+rw)$. Hence $(\phi_r')^s(\phi_{-r}(w))=(1-r^2)^{-s}\exp(2s\Log(1+rw))$, while $(\phi_{-r}')^s(w)=(1-r^2)^s\exp(-2s\Log(1+rw))$.
+
+(d) Both identities follow directly from the definitions.
+
+(e) $\phi_r(\zeta)+1=\frac{(1-r)(1+\zeta)}{1-r\zeta}$ and $|1-r\zeta|\ge|1-\zeta|-(1-r)|\zeta|\ge\delta/2$. Hence $|\phi_r(\zeta)+1|\le4(1-r)/\delta$ and $P_r(\zeta)\le2(1-r)/(\delta/2)^2$.
+\end{proof}
+
+For a function $F$ on $\T$ with values in a finite-dimensional space (scalars, vectors or matrices) and $s\in\R$ we define
+\[
+V^s_rF:=(F\circ\phi_r)\,(\phi_r')^s,\qquad V_r:=V^{1/p}_r,\qquad(RF)(\zeta):=F(-\zeta).
+\]
+Composition with $\phi_r$ is well defined on classes of functions equal almost everywhere, because $\phi_r$ restricts to a diffeomorphism of $\T$. For $q=\infty$ we read $V^{1/q}_r$ as $V^0_r$.
+
+\begin{lemma}\label{lem:V}
+Let $r\in(-1,1)$, let $X$ be a finite-dimensional normed space and $1\le t<\infty$.
+\begin{enumerate}
+\item[(i)] $V^{1/t}_r$ is an isometry of $L^t(X)$, and $V^0_r$ is an isometry of $L^\infty(X)$.
+\item[(ii)] $V^s_{-r}V^s_rF=F$ for every $s\in\R$; hence the maps in \textup{(i)} are bijective, with inverses $V^{1/t}_{-r}$ and $V^0_{-r}$.
+\item[(iii)] $V^{1/t}_r$ maps $H^t(X)$ onto $H^t(X)$, and $V^0_r$ maps $H^\infty(X)$ onto $H^\infty(X)$.
+\item[(iv)] $V^s_rF\cdot V^u_rG=V^{s+u}_r(FG)$ for functions $F,G$ whose pointwise product is defined.
+\item[(v)] $V^{1/2}_r$ is a unitary operator on $L^2(\C^m)$ which commutes with $\Pm$.
+\item[(vi)] $V^s_{-r}=RV^s_rR$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $|V^{1/t}_rF|^t=|F\circ\phi_r|^tP_r$, so the first claim follows from Lemma~\ref{lem:mobius}(b). The second holds because $\phi_r$ maps null sets of $\T$ to null sets.
+
+(ii) By Lemma~\ref{lem:mobius}(c), $(V^s_{-r}V^s_rF)(w)=F(\phi_r(\phi_{-r}(w)))\,(\phi_r')^s(\phi_{-r}(w))\,(\phi_{-r}')^s(w)=F(w)$.
+
+(iii) For an analytic polynomial $F$, the function $V^{1/t}_rF$ is analytic on a neighbourhood of $\overline\D$, hence in $H^t$. Analytic polynomials are dense in $H^t$, $V^{1/t}_r$ is isometric and $H^t$ is closed in $L^t$, so $V^{1/t}_r(H^t)\subset H^t$; by (ii), applied with $-r$, the map is onto. If $F\in H^\infty$, then $F\in H^2$, so $V^{1/2}_rF\in H^2$, and by (iv)
+\[
+V^0_rF=V^{1/2}_rF\cdot(\phi_r')^{-1/2},\qquad(\phi_r')^{-1/2}(z)=(1-r^2)^{-1/2}(1-rz),
+\]
+is in $H^2$ and bounded, hence in $H^\infty$. Again (ii) gives ontoness.
+
+(iv) This is the identity $(\phi_r')^s(\phi_r')^u=(\phi_r')^{s+u}$.
+
+(v) By (i) and (ii), $V^{1/2}_r$ is unitary. By (iii) it maps $H^2$ onto $H^2$, hence $H^2_-=(H^2)^\perp$ onto $H^2_-$, and so it commutes with the orthogonal projection $\Pm$.
+
+(vi) By Lemma~\ref{lem:mobius}(d), $(V^s_{-r}F)(z)=F(-\phi_r(-z))(\phi_r')^s(-z)=(V^s_rRF)(-z)$.
+\end{proof}
+
+\begin{proposition}\label{prop:covariance}
+Let $2\le p<\infty$, $r\in(-1,1)$ and $\Phi\in L^p(\M_{m,n})$.
+\begin{enumerate}
+\item[(a)] $H_{V_r\Phi}\,V^{1/q}_r=V^{1/2}_r\,H_\Phi$ on $H^q(\C^n)$. Hence $h_{V_r\Phi}=h_\Phi$.
+\item[(b)] $V_r$ is an isometry of $L^p(\M_{m,n})$ onto itself which maps $H^p(\M_{m,n})$ onto itself. Hence $d_{V_r\Phi}=d_\Phi$.
+\item[(c)] $V_r$ maps the set of weird functions, the set $\Rp$ and the set of $p$-badly approximable functions onto themselves.
+\item[(d)] The map $V^\#_r\Theta:=z\,V^{1/p'}_r(\bar z\Theta)$ is an isometry of $L^{p'}(\Sone^{n,m})$ onto itself which maps $H^{p'}_0(\M_{n,m})$ onto itself, and $\langle V_r\Phi,V^\#_r\Theta\rangle=\langle\Phi,\Theta\rangle$ for $\Theta\in L^{p'}(\Sone^{n,m})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $g\in H^q(\C^n)$. Then $\Phi g\in L^2(\C^m)$, and by Lemma~\ref{lem:V}(iv), (v),
+\[
+H_{V_r\Phi}(V^{1/q}_rg)=\Pm\big(V^{1/p+1/q}_r(\Phi g)\big)=\Pm V^{1/2}_r(\Phi g)=V^{1/2}_r\Pm(\Phi g)=V^{1/2}_rH_\Phi g.
+\]
+Since $V^{1/q}_r$ is an isometry of $H^q(\C^n)$ onto itself and $V^{1/2}_r$ is an isometry, $h_{V_r\Phi}=h_\Phi$.
+
+(b) This is Lemma~\ref{lem:V}(i)--(iii), applied entrywise for the Hardy class.
+
+(c) This follows from (a), (b) and $\|V_r\Phi\|_p=\|\Phi\|_p$.
+
+(d) $\Theta\in H^{p'}_0$ if and only if $\bar z\Theta\in H^{p'}$, so Lemma~\ref{lem:V}(ii), (iii) show that $V^\#_r$ maps $H^{p'}_0$ onto itself, with inverse $\Theta\mapsto zV^{1/p'}_{-r}(\bar z\Theta)$. Pointwise $\|V^\#_r\Theta(\zeta)\|_{\Sone}=\|\Theta(\phi_r(\zeta))\|_{\Sone}P_r(\zeta)^{1/p'}$, so $V^\#_r$ is isometric by Lemma~\ref{lem:mobius}(b). Finally, $V^\#_r\Theta(\zeta)=\zeta\,\overline{\phi_r(\zeta)}\,\Theta(\phi_r(\zeta))\,(\phi_r')^{1/p'}(\zeta)$ and $\overline{\phi_r(\zeta)}=1/\phi_r(\zeta)$, so by Lemma~\ref{lem:mobius}(a)
+\[
+\tr\big(V_r\Phi(\zeta)\,V^\#_r\Theta(\zeta)\big)=\tr(\Phi\Theta)(\phi_r(\zeta))\,\frac{\zeta\phi_r'(\zeta)}{\phi_r(\zeta)}=\tr(\Phi\Theta)(\phi_r(\zeta))\,P_r(\zeta),
+\]
+and Lemma~\ref{lem:mobius}(b) gives $\langle V_r\Phi,V^\#_r\Theta\rangle=\langle\Phi,\Theta\rangle$.
+\end{proof}
+
+\begin{remark}\label{rem:automorphisms}
+Every automorphism of $\D$ has the form $\psi(z)=\lambda\phi_r(\bar\mu z)$ with $r\in[0,1)$ and $|\lambda|=|\mu|=1$. For any analytic branch of $(\psi')^{1/p}$ on $\overline\D$ (two branches differ by a unimodular constant factor) we have $(F\circ\psi)(\psi')^{1/p}=c\,R_{\bar\mu}V_rR_\lambda F$, where $(R_\nu F)(\zeta)=F(\nu\zeta)$ and $|c|=1$. Rotations and unimodular constants preserve $L^t$ norms, the classes $H^t$ and $H^t_0$, the projection $\Pm$ and the pairing, so Proposition~\ref{prop:covariance} holds for $V_\psi F:=(F\circ\psi)(\psi')^{1/p}$ as well. We use only the maps $V_r$.
+\end{remark}
+
+\section{Decoupling}\label{sec:decoupling}
+
+Throughout this section $2\le p<\infty$, $(r_k)$ is a sequence in $(0,1)$ with $r_k\to1$, and we write $V^s_k:=V^s_{r_k}$, $V_k:=V^{1/p}_k$ and $V^\#_k:=V^\#_{r_k}$. Further, $X$ denotes a finite-dimensional normed space with norm $|\cdot|$.
+
+\begin{definition}\label{def:conc}
+Let $1\le t<\infty$. A sequence $(u_k)$ in $L^t(X)$ \emph{concentrates at} $a\in\T$ if $\sup_k\|u_k\|_t<\infty$ and $\int_{\T\setminus I_\delta(a)}|u_k|^t\,dm\to0$ for every $\delta>0$.
+\end{definition}
+
+\begin{lemma}\label{lem:conc}
+Let $1\le t<\infty$ and $G\in L^t(X)$. Then $(V^{1/t}_kG)$ concentrates at $1$ and $(V^{1/t}_{-r_k}G)$ concentrates at $-1$.
+\end{lemma}
+
+\begin{proof}
+The norms are bounded by Lemma~\ref{lem:V}(i). Let $0<\delta\le2$ and $E=\T\setminus I_\delta(1)$. Since $\mathbf 1_E=\mathbf 1_{\phi_k(E)}\circ\phi_k$, Lemma~\ref{lem:mobius}(b) gives
+\[
+\int_E|V^{1/t}_kG|^t\,dm=\int_\T\mathbf 1_{\phi_k(E)}(\phi_k(\zeta))\,|G(\phi_k(\zeta))|^tP_k(\zeta)\,dm(\zeta)=\int_{\phi_k(E)}|G|^t\,dm,
+\]
+where $P_k=P_{r_k}$. By Lemma~\ref{lem:mobius}(e), $\phi_k(E)\subset\{w\in\T:|w+1|\le4(1-r_k)/\delta\}$ once $1-r_k<\delta/2$, and the measure of this arc tends to $0$; so the integral tends to $0$ by the absolute continuity of the integral. The second assertion follows from the first, applied to $RG$, since $V^{1/t}_{-r_k}=RV^{1/t}_kR$ by Lemma~\ref{lem:V}(vi).
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+Let $1\le t<\infty$, and let $(u_k)$ concentrate at some point $a\in\T$ in $L^t(X)$.
+\begin{enumerate}
+\item[(a)] If $t>1$, then $\int_\T|u_k|\,|v|\,dm\to0$ for every $v\in L^{t'}(\T)$, $t'=\frac t{t-1}$. In particular $u_k\to0$ weakly in $L^t(X)$.
+\item[(b)] For every $A\in L^t(X)$, $\ \|A+u_k\|_t^t-\|A\|_t^t-\|u_k\|_t^t\to0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $C=\sup_k\|u_k\|_t$, $\delta>0$, $I=I_\delta(a)$ and $J=\T\setminus I$. (a) By H\"older's inequality,
+\[
+\int_\T|u_k|\,|v|\,dm\le C\,\|v\|_{L^{t'}(I)}+\|u_k\|_{L^t(J)}\|v\|_{t'}.
+\]
+The second term tends to $0$ as $k\to\infty$, and the first tends to $0$ as $\delta\to0$, because $t'<\infty$.
+
+(b) Put $\omega(\delta)=\|A\|_{L^t(I)}$; then $\omega(\delta)\to0$ as $\delta\to0$. By Minkowski's inequality,
+\[
+\big|\|A+u_k\|_{L^t(J)}-\|A\|_{L^t(J)}\big|\le\|u_k\|_{L^t(J)},\qquad\big|\|A+u_k\|_{L^t(I)}-\|u_k\|_{L^t(I)}\big|\le\omega(\delta).
+\]
+All norms involved are at most $C'=C+\|A\|_t$, and $|x^t-y^t|\le t(2C')^{t-1}|x-y|$ for $0\le x,y\le2C'$. Splitting each of the three $t$-th powers into its parts on $I$ and on $J$ we obtain
+\[
+\big|\|A+u_k\|_t^t-\|A\|_t^t-\|u_k\|_t^t\big|\le t(2C')^{t-1}\big(\|u_k\|_{L^t(J)}+\omega(\delta)\big)+\omega(\delta)^t+\|u_k\|_{L^t(J)}^t.
+\]
+Letting $k\to\infty$ and then $\delta\to0$ proves (b).
+\end{proof}
+
+The next lemma replaces the Brezis--Lieb lemma \cite{BL}, which is not available here: weak convergence in $L^t$ does not give convergence almost everywhere, and indeed $\|1+z^k\|_t^t\not\to1+\|z^k\|_t^t$ for $t\ne2$, although $1+z^k\to1$ weakly. The point is that the two weak limits below are taken in different frames.
+
+\begin{lemma}\label{lem:twoprofile}
+Let $1<t<\infty$, $f_k\in L^t(X)$ and $g_k:=V^{1/t}_{-r_k}f_k$. If $f_k\to f$ and $g_k\to g$ weakly in $L^t(X)$, then
+\[
+\|f\|_t^t+\|g\|_t^t\le\liminf_k\|f_k\|_t^t.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $0<\delta,\eta\le2$, $K=\T\setminus I_\delta(1)$ and $L=\T\setminus I_\eta(-1)$. By Lemma~\ref{lem:mobius}(e), $\phi_k(K)\subset I_\eta(-1)$ for all large $k$, so that $K\cap\phi_k^{-1}(L)=\varnothing$. Since $f_k=V^{1/t}_kg_k$ by Lemma~\ref{lem:V}(ii), we have $|f_k|^t=|g_k\circ\phi_k|^tP_k$, and Lemma~\ref{lem:mobius}(b) gives, for large $k$,
+\[
+\|f_k\|_t^t\ge\int_K|f_k|^t\,dm+\int_{\phi_k^{-1}(L)}|f_k|^t\,dm=\int_K|f_k|^t\,dm+\int_L|g_k|^t\,dm.
+\]
+Restriction to $K$ (to $L$) is a bounded linear map, so $f_k|_K\to f|_K$ weakly in $L^t(K;X)$ and $g_k|_L\to g|_L$ weakly in $L^t(L;X)$; norms are weakly lower semicontinuous. Hence $\liminf_k\|f_k\|_t^t\ge\int_K|f|^t\,dm+\int_L|g|^t\,dm$. Letting $\delta,\eta\to0$ gives the claim by monotone convergence.
+\end{proof}
+
+We use H\"older's inequality in $\R^2$ in the following two forms: for $a,b,x,y\ge0$,
+\begin{equation}\label{eq:holder2}
+ax+by\le(a^p+b^p)^{1/p}(x^{p'}+y^{p'})^{1/p'},\qquad a^2x^2+b^2y^2\le(a^p+b^p)^{2/p}(x^q+y^q)^{2/q},
+\end{equation}
+the second for $p>2$ (exponents $\frac p2$ and $\frac q2$). Equality holds in the first for $(x,y)=(a^{p-1},b^{p-1})$ and in the second for $(x,y)=(a^{p/q},b^{p/q})$, because $2+\frac{2p}q=p$.
+
+\begin{proposition}\label{prop:dist}
+Let $\Phi,W\in L^p(\M_{m,n})$, $\eps>0$ and $X_k:=\Phi+\eps V_kW$. Then $d_{X_k}^p\to d_\Phi^p+\eps^pd_W^p$.
+\end{proposition}
+
+\begin{proof}
+\emph{Lower bound.} By Lemma~\ref{lem:basic}(a) there are $\Theta_1,\Theta_2\in H^{p'}_0(\M_{n,m})$ of norm at most $1$ in $L^{p'}(\Sone)$ with $\langle\Phi,\Theta_1\rangle=d_\Phi$ and $\langle W,\Theta_2\rangle=d_W$ (take $\Theta_j=0$ if the corresponding function lies in $H^p$). For $\alpha,\beta\ge0$ let $\Xi_k:=\alpha\Theta_1+\beta V^\#_k\Theta_2\in H^{p'}_0(\M_{n,m})$. By Proposition~\ref{prop:covariance}(d), $\langle V_kW,V^\#_k\Theta_2\rangle=\langle W,\Theta_2\rangle$, so
+\[
+\langle X_k,\Xi_k\rangle=\alpha d_\Phi+\beta\eps d_W+\alpha\eps\langle V_kW,\Theta_1\rangle+\beta\langle\Phi,V^\#_k\Theta_2\rangle.
+\]
+By \eqref{eq:trace}, $|\langle V_kW,\Theta_1\rangle|\le\int\|V_kW\|\,\|\Theta_1\|_{\Sone}\,dm$ and $|\langle\Phi,V^\#_k\Theta_2\rangle|\le\int\|\Phi\|\,\|V^{1/p'}_k(\bar z\Theta_2)\|_{\Sone}\,dm$. Both tend to $0$ by Lemmas~\ref{lem:conc} and~\ref{lem:split}(a), with $t=p$ and $t=p'\in(1,2]$ respectively. Next, $\|\Xi_k(\zeta)\|_{\Sone}=\|\alpha\bar z\Theta_1+\beta V^{1/p'}_k(\bar z\Theta_2)\|_{\Sone}$, so Lemmas~\ref{lem:conc} and~\ref{lem:split}(b), with $t=p'$ and the trace norm, give
+\[
+\|\Xi_k\|^{p'}_{L^{p'}(\Sone)}\to\alpha^{p'}\|\Theta_1\|^{p'}+\beta^{p'}\|\Theta_2\|^{p'}\le\alpha^{p'}+\beta^{p'}.
+\]
+Since $d_{X_k}\ge|\langle X_k,\Xi_k\rangle|/\|\Xi_k\|_{L^{p'}(\Sone)}$ by Lemma~\ref{lem:basic}(a), we get
+\[
+\liminf_kd_{X_k}\ge\frac{\alpha d_\Phi+\beta\eps d_W}{(\alpha^{p'}+\beta^{p'})^{1/p'}}\qquad\text{whenever }(\alpha,\beta)\ne(0,0).
+\]
+By the equality case of \eqref{eq:holder2}, the choice $(\alpha,\beta)=(d_\Phi^{p-1},(\eps d_W)^{p-1})$ gives $\liminf_kd_{X_k}\ge(d_\Phi^p+\eps^pd_W^p)^{1/p}$ (if both vanish there is nothing to prove).
+
+\emph{Upper bound.} Let $Q_1$ and $Q_2$ be best approximants of $\Phi$ and $W$ (Lemma~\ref{lem:basic}(a)). Then $Q_1+\eps V_kQ_2\in H^p$ by Proposition~\ref{prop:covariance}(b), and Lemmas~\ref{lem:conc} and~\ref{lem:split}(b), with $t=p$ and the operator norm, give
+\[
+d_{X_k}^p\le\big\|(\Phi-Q_1)+\eps V_k(W-Q_2)\big\|_p^p\to\|\Phi-Q_1\|_p^p+\eps^p\|W-Q_2\|_p^p=d_\Phi^p+\eps^pd_W^p.\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:hankelupper}
+Let $\Phi,W\in L^p(\M_{m,n})$, $\eps>0$ and $X_k:=\Phi+\eps V_kW$. Then $\limsup_kh_{X_k}^p\le h_\Phi^p+\eps^ph_W^p$.
+\end{proposition}
+
+\begin{proof}
+Passing to a subsequence we may assume that $h_{X_k}$ converges to the $\limsup$. Choose $f_k\in H^q(\C^n)$ with $\|f_k\|_q=1$ and $\|H_{X_k}f_k\|_2\ge h_{X_k}-\frac1k$, and put $g_k:=V^{1/q}_{-r_k}f_k$. By Lemma~\ref{lem:V}, $g_k\in H^q(\C^n)$, $\|g_k\|_q=1$ and $f_k=V^{1/q}_kg_k$. By Lemma~\ref{lem:basic}(e) we may pass to a further subsequence such that $f_k\to f$ and $g_k\to g$ weakly (weak-$*$ if $q=\infty$) in $H^q(\C^n)$, with $\|f\|_q,\|g\|_q\le1$, and then $H_\Phi f_k\to H_\Phi f$ and $H_Wg_k\to H_Wg$ in $L^2$. By Proposition~\ref{prop:covariance}(a), $H_{V_kW}f_k=H_{V_kW}V^{1/q}_kg_k=V^{1/2}_kH_Wg_k$. Since $V^{1/2}_k$ is unitary,
+\[
+H_{X_k}f_k=H_\Phi f_k+\eps V^{1/2}_kH_Wg_k=H_\Phi f+\eps V^{1/2}_kH_Wg+o(1)\quad\text{in }L^2(\C^m).
+\]
+Moreover $\|H_\Phi f+\eps V^{1/2}_kH_Wg\|_2^2=\|H_\Phi f\|_2^2+\eps^2\|H_Wg\|_2^2+2\eps\operatorname{Re}(H_\Phi f,V^{1/2}_kH_Wg)$, and the last term tends to $0$ by Lemmas~\ref{lem:conc} and~\ref{lem:split}(a) with $t=2$. Hence, with $x=\|f\|_q$ and $y=\|g\|_q$,
+\[
+\lim_kh_{X_k}^2\le\|H_\Phi f\|_2^2+\eps^2\|H_Wg\|_2^2\le h_\Phi^2x^2+\eps^2h_W^2y^2.
+\]
+If $p=2$, then $x,y\le1$ and we are done. If $p>2$, then $q<\infty$, weak convergence in $H^q$ implies weak convergence in $L^q$, and Lemma~\ref{lem:twoprofile} with $t=q$ gives $x^q+y^q\le\liminf_k\|f_k\|_q^q=1$. The second inequality in \eqref{eq:holder2} completes the proof.
+\end{proof}
+
+\begin{proposition}\label{prop:hankellower}
+Let $2<p<\infty$, $\Phi,W\in L^p(\M_{m,n})$, $\eps>0$ and $X_k:=\Phi+\eps V_kW$. Then $\liminf_kh_{X_k}^p\ge h_\Phi^p+\eps^ph_W^p$.
+\end{proposition}
+
+\begin{proof}
+Here $2<q<\infty$. Let $f_1,f_2\in H^q(\C^n)$ be maximizing vectors of $H_\Phi$ and $H_W$ (Lemma~\ref{lem:basic}(e)), let $\alpha,\beta\ge0$ and $F_k:=\alpha f_1+\beta V^{1/q}_kf_2$. By Proposition~\ref{prop:covariance}(a),
+\[
+H_{X_k}F_k=\alpha H_\Phi f_1+\alpha\eps V^{1/2}_kH_W\big(V^{1/q}_{-r_k}f_1\big)+\beta H_\Phi\big(V^{1/q}_kf_2\big)+\beta\eps V^{1/2}_kH_Wf_2.
+\]
+The sequences $V^{1/q}_kf_2$ and $V^{1/q}_{-r_k}f_1$ tend to $0$ weakly in $H^q$ (Lemmas~\ref{lem:conc} and~\ref{lem:split}(a)), so the second and third terms tend to $0$ in $L^2$ by Lemma~\ref{lem:basic}(e). The cross term between the first and the last term tends to $0$ as in the proof of Proposition~\ref{prop:hankelupper}, so $\|H_{X_k}F_k\|_2^2\to\alpha^2h_\Phi^2+\beta^2\eps^2h_W^2$, while $\|F_k\|_q^q\to\alpha^q+\beta^q$ by Lemma~\ref{lem:split}(b). Hence
+\[
+\liminf_kh_{X_k}\ge\frac{(\alpha^2h_\Phi^2+\beta^2\eps^2h_W^2)^{1/2}}{(\alpha^q+\beta^q)^{1/q}}\qquad((\alpha,\beta)\ne(0,0)).
+\]
+The choice $(\alpha,\beta)=(h_\Phi^{p/q},(\eps h_W)^{p/q})$, the equality case of \eqref{eq:holder2}, gives $\liminf_kh_{X_k}\ge(h_\Phi^p+\eps^ph_W^p)^{1/p}$ (if both vanish there is nothing to prove).
+\end{proof}
+
+Since the sequence $r_k\to1$ was arbitrary, Propositions~\ref{prop:dist}--\ref{prop:hankellower} give the following.
+
+\begin{theorem}\label{thm:decoupling}
+Let $2\le p<\infty$, $\Phi,W\in L^p(\M_{m,n})$ and $\eps>0$. Then, as $r\to1^-$,
+\[
+d_{\Phi+\eps V_rW}^p\to d_\Phi^p+\eps^pd_W^p\qquad\text{and}\qquad\limsup_{r\to1}h_{\Phi+\eps V_rW}^p\le h_\Phi^p+\eps^ph_W^p.
+\]
+If $2<p<\infty$, then also $h_{\Phi+\eps V_rW}^p\to h_\Phi^p+\eps^ph_W^p$.
+\end{theorem}
+
+\begin{remark}\label{rem:p2}
+For $p=2$ we do not claim the lower bound of Proposition~\ref{prop:hankellower}: its proof uses Lemma~\ref{lem:split}(b) in $L^q$, which is not available for $q=\infty$. Theorem~A needs only the upper bound.
+\end{remark}
+
+\begin{remark}\label{rem:threeterm}
+For Theorem~A alone, Lemma~\ref{lem:twoprofile} can be avoided at the cost of replacing $h_\Phi$ by $d_\Phi$ in Proposition~\ref{prop:hankelupper}. We sketch the argument for $2<p<\infty$. By Lemma~\ref{lem:basic}(b) we may subtract a best approximant from $\Phi$ and so assume $\|\Phi\|_p=d_\Phi$. By Proposition~\ref{prop:covariance}, $X_k$ may be replaced by $\Psi_k:=V_{-r_k}X_k=\Phi_k+\eps W$, where $\Phi_k:=V_{-r_k}\Phi$ concentrates at $-1$ and $\|\Phi_k\|_p=d_\Phi$. For $f\in H^q(\C^n)$ and $g\in H^2_0(\C^m)$ we have $\langle\Psi,fg^t\rangle=(H_\Psi f,\bar g)$, so $h_{\Psi}$ is the supremum of $|\langle\Psi,fg^t\rangle|$ over $\|f\|_q\le1$, $\|g\|_2\le1$. Take nearly extremal pairs $(f_k,g_k)$ for $\Psi_k$ with weak limits $f$ and $g$. The $W$-term tends to $\eps(H_Wf,\bar g)$, of modulus at most $\eps h_W\|f\|_q\|g\|_2$. With $I=I_\delta(-1)$, the $\Phi_k$-term is at most $d_\Phi\|f_k\|_{L^q(I)}\|g_k\|_{L^2(I)}+o(1)$. By the three-term H\"older inequality $x_1y_1z_1+x_2y_2z_2\le\|x\|_{\ell^p}\|y\|_{\ell^q}\|z\|_{\ell^2}$ and the lower semicontinuity of the norms on $\T\setminus I$,
+\[
+\limsup_kh_{\Psi_k}\le(d_\Phi^p+\eps^ph_W^p)^{1/p}\big(1+\|f\|_{L^q(I)}^q\big)^{1/q}\big(1+\|g\|_{L^2(I)}^2\big)^{1/2},
+\]
+and $\delta\to0$ gives $\limsup_kh_{X_k}\le(d_\Phi^p+\eps^ph_W^p)^{1/p}$. If $W$ is weird, this is smaller than the limit $(d_\Phi^p+\eps^pd_W^p)^{1/p}$ of $d_{X_k}$.
+\end{remark}
+
+\section{Proofs of Theorem A and Corollary B}\label{sec:proofsAB}
+
+\begin{proof}[Proof of Theorem~A]
+By Proposition~\ref{prop:covariance}(b), $\|\eps V_rW\|_p=\eps\|W\|_p$. Put $X_r=\Phi+\eps V_rW$. By Theorem~\ref{thm:decoupling}, Lemma~\ref{lem:basic}(c) for $\Phi$, and the weirdness of $W$,
+\[
+\liminf_{r\to1}\big(d_{X_r}^p-h_{X_r}^p\big)\ge\big(d_\Phi^p+\eps^pd_W^p\big)-\big(h_\Phi^p+\eps^ph_W^p\big)\ge\eps^p\big(d_W^p-h_W^p\big)>0.
+\]
+Hence there is $r_0\in(0,1)$ such that $h_{X_r}<d_{X_r}$ for $r\in(r_0,1)$. Then $d_{X_r}>0$, so $X_r\notin H^p$, and $X_r$ is weird.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~B]
+By Theorem~\ref{thm:BNP} and Lemma~\ref{lem:embed}(a), $W:=U\oplus0$ is weird in $L^p(\M_{m,n})$, and $\|W(\zeta)\|=1$ for almost every $\zeta$, so $\|W\|_p=1$.
+
+(i) The weird set is open by Lemma~\ref{lem:basic}(d). Given $\Phi\in L^p(\M_{m,n})$ and $\rho>0$, Theorem~A with $\eps=\rho/2$ gives a weird function $\Phi+\eps V_rW$ at distance $\rho/2$ from $\Phi$.
+
+(ii) By Lemma~\ref{lem:basic}(d) and (i), $\Rp\cup H^p(\M_{m,n})$ is the complement of an open dense set, hence closed with empty interior. It contains the closure of $\Rp$, so $\Rp$ is nowhere dense.
+
+(iii) $\Phi_0$ is respectable and $p$-badly approximable by Example~\ref{ex:Phi0}. Theorem~A with $\Phi=\Phi_0$ shows that $\Phi_0+\eps V_rW$ is weird for $r$ close to $1$, and $\|\eps V_rW\|_p=\eps$.
+\end{proof}
+
+\begin{remark}\label{rem:size}
+The perturbation in Corollary~B(iii) has pointwise norm $\|\eps V_rW(\zeta)\|=\eps P_r(\zeta)^{1/p}$, so
+\[
+\|\eps V_rW\|_{L^\infty}=\eps\Big(\frac{1+r}{1-r}\Big)^{1/p}\to\infty\qquad(r\to1),
+\]
+while it is of size at most $\eps(8(1-r))^{1/p}/\delta^{2/p}$ outside $I_\delta(1)$ (Lemma~\ref{lem:mobius}(e)). If $2<p<\infty$, Theorem~\ref{thm:decoupling} and Example~\ref{ex:Phi0} give the size of the gap in the limit:
+\[
+\lim_{r\to1}\big(d_{X_r}-h_{X_r}\big)=(1+\eps^p)^{1/p}-(1+\eps^ph_U^p)^{1/p}=\frac{\eps^p}{p}\big(1-h_U^p\big)+O(\eps^{2p})\qquad(\eps\to0),
+\]
+where $X_r=\Phi_0+\eps V_rW$. The proof gives no explicit $r_0$; see Section~\ref{sec:numerics}.
+\end{remark}
+
+\begin{remark}\label{rem:regular}
+Baratchart, Nazarov and Peller call $\Phi\notin H^p$ \emph{regularly approximable} if it has a best approximant $Q$ such that the space of maximizing vectors of the matrix $(\Phi-Q)(\zeta)$ is one-dimensional for $\zeta$ in a set of positive measure, and they show that the respectable functions are exactly the functions in the $L^p$-closure of the regularly approximable ones \cite[Theorem~4.4]{BNP}. In particular every regularly approximable function is respectable, so by Corollary~B the regularly approximable functions form a nowhere dense subset of $L^p(\M_{m,n})$ when $m,n\ge2$. This is in contrast with the density of matrices whose space of maximizing vectors is one-dimensional, which is discussed in the Remark after \cite[Theorem~4.4]{BNP}.
+\end{remark}
+
+\section{Proof of Theorem C}\label{sec:thmC}
+
+The following matrix lemma is a variant of \cite[Lemma~4.6]{BNP}.
+
+\begin{lemma}\label{lem:matrix}
+Let $A\in\M_{m,n}$ and $B\in\M_{n,m}$ with $|\tr(AB)|=\|A\|\,\|B\|_{\Sone}$ and $\rank B\ge2$. Then $s_0(A)=s_1(A)$.
+\end{lemma}
+
+\begin{proof}
+Write $B=\sum_{j=1}^R\lambda_jx_jy_j^*$ with $R=\rank B$, $\lambda_j>0$, and orthonormal systems $(x_j)$ in $\C^n$ and $(y_j)$ in $\C^m$. Then
+\[
+|\tr(AB)|=\Big|\sum_{j=1}^R\lambda_jy_j^*Ax_j\Big|\le\sum_{j=1}^R\lambda_j\|Ax_j\|\le\|A\|\sum_{j=1}^R\lambda_j=\|A\|\,\|B\|_{\Sone}.
+\]
+Equality forces $\|Ax_j\|=\|A\|$ for all $j$, so $\big((\|A\|^2-A^*A)x_j,x_j\big)=0$ and hence $A^*Ax_j=\|A\|^2x_j$, since $\|A\|^2-A^*A\ge0$. Thus the eigenspace of $A^*A$ for the eigenvalue $\|A\|^2=s_0(A)^2$ contains the orthonormal vectors $x_1,x_2$, and $s_1(A)=s_0(A)$.
+\end{proof}
+
+\begin{lemma}\label{lem:pbaweird}
+Let $2\le p<\infty$, $m,n\ge2$, and let $\Phi\in L^p(\M_{m,n})$ be $p$-badly approximable and weird. Then $s_0(\Phi(\zeta))=s_1(\Phi(\zeta))$ for almost every $\zeta\in\T$.
+\end{lemma}
+
+\begin{proof}
+Since $\Phi\notin H^p$, it has a dual extremal function $\Theta$ (Lemma~\ref{lem:basic}(a)). By \eqref{eq:trace} and H\"older's inequality,
+\[
+d_\Phi=\langle\Phi,\Theta\rangle\le\int_\T|\tr(\Phi\Theta)|\,dm\le\int_\T\|\Phi\|\,\|\Theta\|_{\Sone}\,dm\le\|\Phi\|_p\|\Theta\|_{L^{p'}(\Sone)}=\|\Phi\|_p=d_\Phi.
+\]
+Hence $|\tr(\Phi(\zeta)\Theta(\zeta))|=\|\Phi(\zeta)\|\,\|\Theta(\zeta)\|_{\Sone}$ for almost every $\zeta$. The rank of $\Theta(\zeta)$ is constant almost everywhere; it is not $0$, because $\Theta\ne0$, and it is not $1$, because otherwise $\Phi$ would be respectable by Theorem~\ref{thm:BNP44}. So $\rank\Theta(\zeta)\ge2$ almost everywhere, and Lemma~\ref{lem:matrix} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~C]
+Let $\rho(\zeta)=s_0(\Phi(\zeta))=s_1(\Phi(\zeta))$, which holds almost everywhere by Lemma~\ref{lem:pbaweird}. Since $s_0(\Phi_0(\zeta))=1$ and $s_1(\Phi_0(\zeta))=0$, inequality \eqref{eq:weyl} gives
+\[
+\|\Phi(\zeta)-\Phi_0(\zeta)\|\ge\max\big(|\rho(\zeta)-1|,\rho(\zeta)\big)\ge\tfrac12\quad\text{for almost every }\zeta,
+\]
+and hence $\|\Phi-\Phi_0\|_p\ge\|\Phi-\Phi_0\|_{L^1}\ge\frac12$. If $\Phi$ is $p$-badly approximable and $\|\Phi-\Phi_0\|_p<\frac12$, then $\|\Phi\|_p>\frac12$, so $d_\Phi=\|\Phi\|_p>0$ and $\Phi\notin H^p$; by what we just proved $\Phi$ is not weird, so it is respectable.
+\end{proof}
+
+Theorem~C shows that the first assertion of the quoted Remark holds with radius $\frac12$: the ball of radius $\frac12$ about $\Phi_0$ in the set of $p$-badly approximable functions consists of respectable functions. We do not know the largest such radius; it is at most $1$, since $t\,(U\oplus0)$ is $p$-badly approximable and weird for every $t>0$ and $\|t\,(U\oplus0)-\Phi_0\|_p\le1+t$ (Section~\ref{sec:open}).
+
+\begin{corollary}\label{cor:farQ}
+Let $2\le p<\infty$, $m,n\ge2$ and $0<\delta\le\frac12$. If $X\in L^p(\M_{m,n})$ is weird and $\|X-\Phi_0\|_p\le\frac12-\delta$, then every best approximant $Q$ of $X$ satisfies $\|Q\|_p\ge\delta$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:basic}(b), $X-Q$ is $p$-badly approximable and weird, so $\|X-Q-\Phi_0\|_p\ge\frac12$ by Theorem~C. Hence $\|Q\|_p\ge\|X-Q-\Phi_0\|_p-\|X-\Phi_0\|_p\ge\delta$.
+\end{proof}
+
+\begin{remark}\label{rem:almostbest}
+For $0<\eps<\frac12$ and $X_r=\Phi_0+\eps V_r(U\oplus0)$, Corollary~B and Corollary~\ref{cor:farQ} show that, for $r$ close to $1$, every best approximant of $X_r$ has norm at least $\frac12-\eps$. On the other hand $\|X_r\|_p^p\to1+\eps^p$ by Lemmas~\ref{lem:conc} and~\ref{lem:split}(b), and $d_{X_r}^p\to1+\eps^p$ by Theorem~\ref{thm:decoupling}, so $0$ is an almost best approximant of $X_r$ which stays far from all best approximants. This is possible because the operator norm on $\M_{m,n}$ is not uniformly convex, and hence neither is $L^p(\M_{m,n})$.
+\end{remark}
+
+\section{Functions of higher order}\label{sec:order}
+
+For $\Phi\in L^p(\M_n)$ and $1\le k\le n$, Baratchart, Nazarov and Peller \cite[\S6]{BNP} consider the Hankel operator
+\[
+H^{\{k\}}_\Phi:H^q(\Stwo^{n,k})\to H^2_-(\Stwo^{n,k}),\qquad H^{\{k\}}_\Phi F=\Pm(\Phi F),
+\]
+where $\Stwo^{n,k}$ is $\M_{n,k}$ with the Hilbert--Schmidt norm. Thus $H^{\{1\}}_\Phi=H_\Phi$ and $H^{\{n\}}_\Phi=\bH_\Phi$. Adding zero columns shows that $\|H^{\{k\}}_\Phi\|$ is nondecreasing in $k$, and $\|H^{\{n\}}_\Phi\|=d_\Phi$ by Theorem~\ref{thm:BNP61}. The \emph{order} of $\Phi$ is the least $k$ with $\|H^{\{k\}}_\Phi\|=d_\Phi$ \cite[Definition after Theorem~6.6]{BNP}; a function $\Phi\notin H^p$ is respectable if and only if it has order one. Hence $\Phi$ has order larger than $k$ if and only if $\|H^{\{k\}}_\Phi\|<d_\Phi$. We write $I_k\otimes\Phi=\diag(\Phi,\dots,\Phi)\in L^p(\M_{nk})$ ($k$ copies).
+
+\begin{lemma}\label{lem:vec}
+Let $2\le p<\infty$, $\Phi\in L^p(\M_n)$ and $1\le k\le n$. Then $\|H^{\{k\}}_\Phi\|=h_{I_k\otimes\Phi}$ and $d_{I_k\otimes\Phi}=d_\Phi$.
+\end{lemma}
+
+\begin{proof}
+Let $\vect:\M_{n,k}\to\C^{nk}$ stack the columns of a matrix. Then $|\vect F|=\|F\|_{\Stwo}$ and $\vect(\Phi F)=(I_k\otimes\Phi)\vect F$; moreover $\vect$, applied pointwise, maps $H^q(\Stwo^{n,k})$ isometrically onto $H^q(\C^{nk})$ and commutes with $\Pm$. Hence $H_{I_k\otimes\Phi}=\vect\circ H^{\{k\}}_\Phi\circ\vect^{-1}$. Since $\|I_k\otimes A\|=\|A\|$, using $I_k\otimes Q$ for $Q\in H^p(\M_n)$ gives $d_{I_k\otimes\Phi}\le d_\Phi$. Conversely, if $\widetilde Q\in H^p(\M_{nk})$ has upper left $n\times n$ block $Q'$, then $\|(I_k\otimes\Phi-\widetilde Q)(\zeta)\|\ge\|(\Phi-Q')(\zeta)\|$, so $d_{I_k\otimes\Phi}\ge d_\Phi$.
+\end{proof}
+
+\begin{proposition}\label{prop:order}
+Let $2\le p<\infty$, $1\le k\le n$, and let $\mathcal O_{>k}$ be the set of functions in $L^p(\M_n)$ of order larger than $k$. Then $\mathcal O_{>k}$ is open. If $W\in\mathcal O_{>k}$, then for every $\Phi\in L^p(\M_n)$ and $\eps>0$ there is $r_0<1$ such that $\Phi+\eps V_rW\in\mathcal O_{>k}$ for all $r\in(r_0,1)$. In particular, $\mathcal O_{>k}$ is either empty or open and dense in $L^p(\M_n)$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:vec}, $\Phi\in\mathcal O_{>k}$ if and only if $h_{I_k\otimes\Phi}<d_{I_k\otimes\Phi}$, that is, if and only if $I_k\otimes\Phi$ is weird. The map $\Phi\mapsto I_k\otimes\Phi$ is a linear isometry from $L^p(\M_n)$ into $L^p(\M_{nk})$, and the weird set is open, so $\mathcal O_{>k}$ is open. Since $V_r$ acts entrywise, $I_k\otimes(\Phi+\eps V_rW)=I_k\otimes\Phi+\eps V_r(I_k\otimes W)$, and Theorem~A, applied to the weird function $I_k\otimes W$, gives the second assertion.
+\end{proof}
+
+\begin{remark}\label{rem:order2}
+For $n\ge2$ the function $U\oplus0\in L^p(\M_n)$ has order exactly $2$. Its order is larger than $1$ because it is weird. Restricting $H^{\{2\}}_{U\oplus0}$ to the functions $F$ whose first two rows form an $F'\in H^q(\Stwo^{2})$ and whose other rows vanish, we get $\|H^{\{2\}}_{U\oplus0}\|\ge\|\bH_U\|=d_U=1=d_{U\oplus0}$ by Theorem~\ref{thm:BNP61} and Lemma~\ref{lem:embed}(a). So $\mathcal O_{>1}$ is open and dense in $L^p(\M_n)$ by Corollary~B, but we do not know whether $\mathcal O_{>k}$ is nonempty for some $2\le k<n$; the construction of \cite{BNP} gives functions of order $2$.
+\end{remark}
+
+\section{The \texorpdfstring{$L^\infty$}{L-infinity} topology}\label{sec:Linfty}
+
+By Remark~\ref{rem:size}, the perturbations used in Corollary~B are small in $L^p$ but unbounded in $L^\infty$ as $r\to1$. The following question remains open.
+
+\begin{question}\label{q:Linfty}
+Let $2\le p<\infty$ and $m,n\ge2$. Is there $\delta>0$ such that every $\Phi\in L^p(\M_{m,n})$ with $\|\Phi-\Phi_0\|_{L^\infty}<\delta$ is respectable? Here respectability is defined, as before, through $d_\Phi$ and $h_\Phi$.
+\end{question}
+
+The next proposition gives a necessary condition for weird functions that are close to $\Phi_0$ in $L^\infty$, in the case $m=n=2$.
+
+\begin{proposition}\label{prop:Linfty}
+Let $2\le p<\infty$, let $G\in L^p(\M_2)$ be $p$-badly approximable and weird, and let $\rho(\zeta)=\|G(\zeta)\|$. Then for every $Q\in H^p(\M_2)$,
+\[
+\|G-(\Phi_0-Q)\|_{L^\infty}\ge\tfrac12\essinf_{\zeta\in\T}\rho(\zeta).
+\]
+Consequently, if $\Phi\in L^p(\M_2)$ is weird and $Q$ is a best approximant of $\Phi$, then $\|\Phi-\Phi_0\|_{L^\infty}\ge\frac12\essinf_\zeta\|(\Phi-Q)(\zeta)\|$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:pbaweird}, both singular values of the $2\times2$ matrix $G(\zeta)$ equal $\rho(\zeta)$, that is, $G^*G=\rho^2I$ almost everywhere, and therefore $|G(\zeta)x|=\rho(\zeta)|x|$ for $x\in\C^2$.
+
+By Lemma~\ref{lem:vec} with $k=n=2$, the operator $\bH_G=H^{\{2\}}_G$ is unitarily equivalent to $H_{I_2\otimes G}$, which has a maximizing vector by Lemma~\ref{lem:basic}(e). So there is $F\in H^q(\Stwo^2)$ with $\|F\|_{L^q(\Stwo)}=1$ and $\|\Pm(GF)\|_{L^2(\Stwo)}=\|\bH_G\|=d_G$, by Theorem~\ref{thm:BNP61}. Since $\|AF\|_{\Stwo}\le\|A\|\,\|F\|_{\Stwo}$ for matrices,
+\[
+d_G=\|\Pm(GF)\|_{L^2(\Stwo)}\le\|GF\|_{L^2(\Stwo)}\le\|G\|_p\|F\|_{L^q(\Stwo)}=d_G,
+\]
+so $\Pp(GF)=0$. Thus both columns of $F$ belong to the linear space $\Kc_G=\{x\in H^q(\C^2):Gx\in H^2_-(\C^2)\}$, and $\Kc_G\ne\{0\}$ because $F\ne0$.
+
+We claim that $\dim\Kc_G\ge2$. Otherwise $\Kc_G$ is spanned by one function $x_0$, and $F=x_0c^t$ for a constant vector $c\ne0$. Then $\|F(\zeta)\|_{\Stwo}=|x_0(\zeta)|\,|c|$ and $\Pm(GF)=(H_Gx_0)c^t$, so $\|H_Gx_0\|_2=d_G\|x_0\|_q$. Hence $h_G\ge d_G$, and $G$ would be respectable.
+
+Choose linearly independent $x,y\in\Kc_G$. If $x_1(0)=0$, where $x_1$ is the first coordinate of $x$, keep $x$; otherwise replace $x$ by $y_1(0)x-x_1(0)y$. In both cases we obtain $x\in\Kc_G\setminus\{0\}$ with $x_1(0)=0$. Let $Y=\Phi_0-Q$, $\delta=\|G-Y\|_{L^\infty}$ (we may assume $\delta<\infty$) and $c=\essinf\rho$. Since $x_1(0)=0$, the function $\Phi_0x=(\bar zx_1,0)^t$ lies in $H^2(\C^2)$; also $Qx\in H^2(\C^2)$ by Lemma~\ref{lem:basic}(b). Hence $Yx\in H^2(\C^2)$, while $Gx\in H^2_-(\C^2)$, so
+\[
+Yx=\Pp(Yx)=\Pp\big((Y-G)x\big)\qquad\text{and}\qquad\|Yx\|_2\le\|(Y-G)x\|_2\le\delta\|x\|_2.
+\]
+On the other hand $\|Yx\|_2\ge\|Gx\|_2-\delta\|x\|_2=\|\rho\,|x|\|_2-\delta\|x\|_2\ge(c-\delta)\|x\|_2$. Since $x\ne0$, we get $c-\delta\le\delta$, that is, $\delta\ge c/2$.
+
+For the consequence, $G=\Phi-Q$ is $p$-badly approximable and weird by Lemma~\ref{lem:basic}(b), and $G-(\Phi_0-Q)=\Phi-\Phi_0$.
+\end{proof}
+
+Thus a weird $\Phi\in L^p(\M_2)$ with $\|\Phi-\Phi_0\|_{L^\infty}<\delta$ has a residual $\rho=\|(\Phi-Q)(\cdot)\|$ with $\essinf\rho\le2\delta$, and the vector $x$ in the proof satisfies $\int\rho^2|x|^2\,dm\le4\delta^2\int|x|^2\,dm$. This does not settle Question~\ref{q:Linfty}: residuals of best approximation can be small on small sets (in the scalar case, for instance, the modulus of a $p$-badly approximable function can be any $\omega\in L^p$ with $\log\omega\in L^1$ \cite[Corollary~2.2]{BNP}), and we have no evidence either way. A unitary-valued $p$-badly approximable weird function, such as $U$, has $\rho=1$ and is therefore at $L^\infty$-distance at least $\frac12$ from $\Phi_0+H^p(\M_2)$.
+
+\section{Numerical evidence}\label{sec:numerics}
+
+The computations in this section are evidence only; no proof in this paper depends on them. The programs, written in Python~3 with NumPy and SciPy, and their outputs are in the directory \texttt{code} accompanying this paper; each runs on one core and is run as \texttt{python3 name.py > name.txt}. Functions are sampled at $M$ equally spaced points of $\T$, and integrals over $\T$ are replaced by means over these points. For $X\in L^p(\M_2)$ we use three quantities.
+\begin{itemize}
+\item $h_{\rm asc}$ is the largest value of $\|\Pm(Xf)\|_2/\|f\|_q$ found by a quasi-Newton ascent over vector polynomials $f$ of degree less than $K$, started from several initial vectors. It is a lower bound for $h_X$.
+\item $d_{\rm dual}$ is the largest value of $|\langle X,\Theta\rangle|/\|\Theta\|_{L^{p'}(\Sone)}$ found in the same way over matrix polynomials $\Theta=\sum_{j=1}^K\widehat\Theta(j)z^j$. It is a lower bound for $d_X$ by Lemma~\ref{lem:basic}(a).
+\item $d_{\rm primal}=\|X-Q\|_p$ for a matrix polynomial $Q$ of degree less than $K$, obtained by minimizing smoothed versions of $\|X-Q\|_p$. It is an upper bound for $d_X$.
+\end{itemize}
+These bounds are subject to truncation and quadrature errors, which we have not estimated rigorously. The identities of Lemma~\ref{lem:V} and Proposition~\ref{prop:covariance} were also tested numerically (program \texttt{transport\_check.py}, for $p\in\{2,3,4\}$ and $r\in\{0.35,-0.6,0.8\}$), with errors below $10^{-12}$.
+
+\subsection{The function \texorpdfstring{$U$}{U}}
+We computed $U$ for $(a,b)\in\{(0.3,0.38),(0.3,0.3),(0.2,0.2)\}$; the smallest eigenvalue of $B$ on $\T$ is $0.0159$, $0.0757$ and $0.2172$, respectively. The factorizations $B^t=\Phi_1\Phi_1^*$ and $A^2=QQ^*$ were computed from Cholesky factorizations of block Toeplitz matrices of order $802$ formed from the Fourier coefficients. On the grid, $\max|U^*U-I|\le2.2\cdot10^{-13}$ and $\max|AU^*-zQ|\le3.8\cdot10^{-14}$. Table~\ref{tab:U} lists $h_{\rm asc}$ for $M=1024$ and $K=192$; the values for $K=96$ agree in all digits shown, and in each case at least four of eight starting vectors gave values within $1.2\cdot10^{-15}$ of the largest one. For $p=4$ and $(a,b)=(0.3,0.38)$ we also found $d_{\rm dual}=1.000000$ and $d_{\rm primal}=1.001273$, in accordance with $d_U=1$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c|ccccc}
+$(a,b)$ & $p=2.5$ & $p=3$ & $p=4$ & $p=6$ & $p=8$\\ \hline
+$(0.3,0.38)$ & $0.977129$ & $0.979244$ & $0.982536$ & $0.986841$ & $0.989513$\\
+$(0.3,0.3)$ & $0.976378$ & $0.979258$ & $0.983332$ & $0.988044$ & $0.990684$\\
+$(0.2,0.2)$ & $0.986591$ & $0.988605$ & $0.991237$ & $0.994008$ & $0.995448$
+\end{tabular}
+\medskip
+\caption{The lower bound $h_{\rm asc}$ for $h_U$ (program \texttt{weird\_U.py}).}\label{tab:U}
+\end{table}
+
+So the gap $1-h_U$ appears to be between $0.004$ and $0.024$ for these parameters; by Remark~\ref{rem:size}, the limiting gap $d_{X_r}-h_{X_r}$ in Corollary~B(iii) is then small but definite.
+
+\subsection{The family \texorpdfstring{$\Phi_0+\eps V_sU$}{Phi0 + eps Vs U}}
+Let $p=4$, $(a,b)=(0.3,0.38)$, and $X=\Phi_0+\eps V_sU\in L^4(\M_2)$ with $s\in(0,1)$. Write $s=2r/(1+r^2)$ with $r\in(0,1)$. A direct computation gives $\phi_r\circ\phi_r=\phi_s$, and the two analytic branches $\big((\phi_r')^{1/p}\circ\phi_r\big)(\phi_r')^{1/p}$ and $(\phi_s')^{1/p}$ of the $p$-th root of $\phi_s'=(\phi_r'\circ\phi_r)\,\phi_r'$ are both positive at $0$; hence $V_rV_r=V_s$, and $V_{-r}X=V_{-r}\Phi_0+\eps V_rU$ by Lemma~\ref{lem:V}(ii). We computed $h_{\rm asc}$, $d_{\rm dual}$ and $d_{\rm primal}$ for $V_{-r}X$, which have the same $h$ and $d$ as $X$ by Proposition~\ref{prop:covariance}, with $K=\max(96,\lceil60/(1-r)\rceil)$ and six starting vectors for $h_{\rm asc}$. The results are in Table~\ref{tab:family}. By Theorem~\ref{thm:decoupling}, as $s\to1$ the distance tends to $(1+\eps^4)^{1/4}$ and the Hankel norm to $(1+\eps^4h_U^4)^{1/4}$, that is, to $1.189207$ and $1.178960$ for $\eps=1$ and to $2.030543$ and $1.997220$ for $\eps=2$ (with $h_U$ replaced by $h_{\rm asc}$).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccrr|ccc|r}
+$\eps$ & $r$ & $s$ & $K$ & $M$ & $d_{\rm dual}$ & $d_{\rm primal}$ & $h_{\rm asc}$ & $d_{\rm dual}-h_{\rm asc}$\\ \hline
+$1$ & $0.50$ & $0.80000$ & $120$ & $1024$ & $1.687974$ & $1.687976$ & $1.687976$ & $-0.000002$\\
+$1$ & $0.70$ & $0.93960$ & $200$ & $2048$ & $1.512164$ & $1.512165$ & $1.512165$ & $-0.000001$\\
+$1$ & $0.80$ & $0.97561$ & $300$ & $4096$ & $1.398170$ & $1.398173$ & $1.398173$ & $-0.000003$\\
+$1$ & $0.90$ & $0.99448$ & $600$ & $8192$ & $1.283742$ & $1.284113$ & $1.283547$ & $0.000194$\\
+$1$ & $0.95$ & $0.99869$ & $1200$ & $16384$ & $1.232425$ & $1.233125$ & $1.229388$ & $0.003037$\\
+$2$ & $0.90$ & $0.99448$ & $600$ & $8192$ & $2.107357$ & $2.109664$ & $2.092226$ & $0.015131$
+\end{tabular}
+\medskip
+\caption{The family $X=\Phi_0+\eps V_sU$ for $p=4$ (program \texttt{family\_2x2.py}).}\label{tab:family}
+\end{table}
+
+For $r\le0.8$ the lower bound $h_{\rm asc}$ for $h_X$ and the upper bound $d_{\rm primal}$ for $d_X$ agree to six digits, so $h_X=d_X$ within the accuracy of the computation; these $X$ appear to be respectable. For $r=0.9$ and $r=0.95$ we find $h_{\rm asc}<d_{\rm dual}$, which is what Theorem~A predicts for $s$ close to $1$. The margin at $r=0.9$, $\eps=1$ is small, so we repeated this case with sixteen starting vectors and with $K=600$ and $K=900$ (program \texttt{focus\_r090.py}): all thirty-two runs gave $h_{\rm asc}=1.283547$, and $d_{\rm dual}=1.283742$ for both values of $K$. Since $h_{\rm asc}$ is only a lower bound for $h_X$, this is evidence, and not a proof, that $X$ is weird for these parameters. The convergence to the limits is slow: the concentration at $\zeta=1$ is governed by $1-s$, and the decoupling of Section~\ref{sec:decoupling} is only asymptotic.
+
+\subsection{A block-diagonal family}
+For block-diagonal functions, the threshold in Theorem~A can be expressed through $h_U$ and a one-dimensional integral. For $\Psi_j\in L^p(\M_{m_j,n_j})$ write $\diag(\Psi_1,\Psi_2)\in L^p(\M_{m_1+m_2,n_1+n_2})$ for the block-diagonal function.
+
+\begin{lemma}\label{lem:block}
+Let $2\le p<\infty$ and $\Psi_j\in L^p(\M_{m_j,n_j})$, $j=1,2$. Then $h_{\diag(\Psi_1,\Psi_2)}\le\big(h_{\Psi_1}^p+h_{\Psi_2}^p\big)^{1/p}$.
+\end{lemma}
+
+\begin{proof}
+Let $f=(f_1,f_2)\in H^q(\C^{n_1+n_2})$ and $h_j=h_{\Psi_j}$. Then
+\[
+\|H_{\diag(\Psi_1,\Psi_2)}f\|_2^2=\|H_{\Psi_1}f_1\|_2^2+\|H_{\Psi_2}f_2\|_2^2\le h_1^2\|f_1\|_q^2+h_2^2\|f_2\|_q^2.
+\]
+If $p=2$, then $q=\infty$ and the right-hand side is at most $(h_1^2+h_2^2)\|f\|_\infty^2$. If $p>2$, then $\frac2p+\frac2q=1$, and H\"older's inequality in $\R^2$ with exponents $\frac p2$ and $\frac q2$ bounds the right-hand side by
+\[
+\big(h_1^p+h_2^p\big)^{2/p}\big(\|f_1\|_q^q+\|f_2\|_q^q\big)^{2/q}\le\big(h_1^p+h_2^p\big)^{2/p}\|f\|_q^2,
+\]
+because $|f_1|^q+|f_2|^q=(|f_1|^2)^{q/2}+(|f_2|^2)^{q/2}\le(|f_1|^2+|f_2|^2)^{q/2}=|f|^q$ pointwise, as $\frac q2\ge1$.
+\end{proof}
+
+\begin{proposition}\label{prop:block}
+Let $2\le p<\infty$, $\eps>0$, and for $r\in(0,1)$ let $\Psi_r=\diag(V_{-r}\bar z,\eps U)\in L^p(\M_3)$, where the first block is $1\times1$. Then
+\[
+h_{\Psi_r}\le T:=\big(1+\eps^ph_U^p\big)^{1/p}\qquad\text{and}\qquad d_{\Psi_r}\ge\Lambda(r):=\max_{a,b\ge0,\ (a,b)\ne(0,0)}\frac{a\eps+b}{\|a+bP_r^{1/p'}\|_{L^{p'}}},
+\]
+and $\Lambda(r)\to(1+\eps^p)^{1/p}>T$ as $r\to1$. Hence $\Psi_r$ is weird whenever $\Lambda(r)>T$, and so is $\Phi_0+\eps V_r(0\oplus U)$, which has the same $h$ and $d$; here $0\oplus U=\diag(0,U)$ and $\Phi_0=\diag(\bar z,0,0)$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:covariance}(a), $h_{V_{-r}\bar z}=h_{\bar z}=1$, since $H_{\bar z}f=f(0)\bar z$ for scalar $f\in H^q$. Lemma~\ref{lem:block} gives $h_{\Psi_r}\le T$. For the distance, let $a,b\ge0$ and $G=\diag\big(b\,V^\#_{-r}z,\ a\,\Theta_U\big)\in H^{p'}_0(\M_3)$, with $\Theta_U=zQ$ as in Theorem~\ref{thm:BNP}. By Proposition~\ref{prop:covariance}(d) and Theorem~\ref{thm:BNP},
+\[
+\langle\Psi_r,G\rangle=b\,\langle V_{-r}\bar z,V^\#_{-r}z\rangle+a\eps\langle U,\Theta_U\rangle=b\,\langle\bar z,z\rangle+a\eps=b+a\eps.
+\]
+Moreover $|V^\#_{-r}z|=|\phi_{-r}'|^{1/p'}=P_{-r}^{1/p'}$ and $\|\Theta_U\|_{\Sone}=1$, so $\|G(\zeta)\|_{\Sone}=a+bP_{-r}(\zeta)^{1/p'}$. Since $P_{-r}(\zeta)=P_r(-\zeta)$, Lemma~\ref{lem:basic}(a) gives $d_{\Psi_r}\ge\Lambda(r)$. For fixed $a,b$, the functions $P_r^{1/p'}=|V^{1/p'}_r1|$ concentrate at $1$ in $L^{p'}$ as $r\to1$ (Lemma~\ref{lem:conc}; concentration depends only on the modulus), so $\|a+bP_r^{1/p'}\|_{p'}^{p'}\to a^{p'}+b^{p'}$ by Lemma~\ref{lem:split}(b). Choosing $(a,b)=(\eps^{p-1},1)$, for which $(a\eps+b)/(a^{p'}+b^{p'})^{1/p'}=(1+\eps^p)^{1/p}$, we get $\liminf_{r\to1}\Lambda(r)\ge(1+\eps^p)^{1/p}$. Conversely, $(a+bu)^{p'}\ge a^{p'}+b^{p'}u^{p'}$ for $a,b,u\ge0$ and $\int_\T P_r\,dm=1$, so $\|a+bP_r^{1/p'}\|_{p'}\ge(a^{p'}+b^{p'})^{1/p'}$, and the first inequality in \eqref{eq:holder2} gives $\Lambda(r)\le(1+\eps^p)^{1/p}$ for every $r$. Finally $V_{-r}\big(\Phi_0+\eps V_r(0\oplus U)\big)=\Psi_r$ by Lemma~\ref{lem:V}(ii), so Proposition~\ref{prop:covariance} applies.
+\end{proof}
+
+Thus, for $m,n\ge3$, the family $\Phi_0+\eps V_r(0\oplus U)$, padded with zeros, is weird as soon as $\Lambda(r)>T$, and $\Lambda(r)$ is an explicit one-dimensional integral. Table~\ref{tab:block} gives the crossing point $r_0$, where $\Lambda(r_0)=T$, with $h_U$ replaced by its numerical value $h_{\rm asc}$ for $(a,b)=(0.3,0.38)$; since $h_{\rm asc}\le h_U$, these values of $r_0$ are evidence only. For $p=4$ and $\eps=1$, for instance, $\Lambda(r)=1.137840$, $1.170164$, $1.182695$ and $1.187065$ for $1-r=10^{-2},10^{-3},10^{-4},10^{-5}$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cc|cccc}
+$p$ & $\eps$ & $h_{\rm asc}$ & $T$ & $\lim_{r\to1}\Lambda(r)$ & $1-r_0$\\ \hline
+$3$ & $1$ & $0.979244$ & $1.246983$ & $1.259921$ & $1.31\cdot10^{-4}$\\
+$3$ & $0.5$ & $0.979244$ & $1.037688$ & $1.040042$ & $1.43\cdot10^{-5}$\\
+$4$ & $1$ & $0.982536$ & $1.178960$ & $1.189207$ & $2.61\cdot10^{-4}$\\
+$4$ & $0.5$ & $0.982536$ & $1.014254$ & $1.015272$ & $1.47\cdot10^{-5}$
+\end{tabular}
+\medskip
+\caption{The block family of Proposition~\ref{prop:block} (program \texttt{block\_family.py}).}\label{tab:block}
+\end{table}
+
+\section{Open questions}\label{sec:open}
+
+\begin{enumerate}
+\item Question~\ref{q:Linfty}: is $\Phi_0$ an interior point of the respectable set for the $L^\infty$ topology? The perturbations in Corollary~B are small in $L^p$ but large in $L^\infty$ (Remark~\ref{rem:size}), and Proposition~\ref{prop:Linfty} gives only a necessary condition.
+\item Let $\rho_*$ be the infimum of $\|G-\Phi_0\|_p$ over all $p$-badly approximable weird $G\in L^p(\M_{m,n})$. Theorem~C gives $\rho_*\ge\frac12$. For $t>0$ the function $t\,(U\oplus0)$ is $p$-badly approximable and weird, and $\|t\,(U\oplus0)-\Phi_0\|_p\le1+t$; hence $\rho_*\le1$. What is $\rho_*$?
+\item Find an explicit $r_0$ in Corollary~B(iii). For $m,n\ge3$ and the family of Proposition~\ref{prop:block}, which also shows that $\Phi_0$ is not an interior point of $\Rp$, a rigorous upper bound for $h_U$ smaller than $1$ would give one, since $\Lambda(r)$ is a one-dimensional integral.
+\item For $n\ge3$, are there functions in $L^p(\M_n)$ of order larger than $2$ (Remark~\ref{rem:order2})?
+\item For $p=2$, does $h_{\Phi+\eps V_rW}^2\to h_\Phi^2+\eps^2h_W^2$ hold as $r\to1$ (Remark~\ref{rem:p2})?
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{CLY}
+
+\bibitem[BNP]{BNP}
+L.~Baratchart, F.~L. Nazarov and V.~V. Peller, \emph{Analytic approximation of matrix functions in $L^p$}, J.~Approx. Theory \textbf{158} (2009), no.~2, 242--278, doi:10.1016/j.jat.2008.08.009; arXiv:0805.4366. Page numbers refer to the arXiv version v1.
+
+\bibitem[BS]{BS}
+L.~Baratchart and F.~Seyfert, \emph{An $L^p$ analog to AAK theory for $p\ge2$}, J.~Funct. Anal. \textbf{191} (2002), no.~1, 52--122.
+
+\bibitem[Be]{Be}
+R.~V. Bessonov, \emph{Analytic approximation in $L^p$ and coinvariant subspaces of the Hardy space}, J.~Approx. Theory \textbf{174} (2013), 113--120.
+
+\bibitem[BL]{BL}
+H.~Br\'ezis and E.~Lieb, \emph{A relation between pointwise convergence of functions and convergence of functionals}, Proc. Amer. Math. Soc. \textbf{88} (1983), no.~3, 486--490.
+
+\bibitem[CLY]{CLY}
+D.~Chiotis, Z.~A. Lykova and N.~J. Young, \emph{Exterior products of operators and superoptimal analytic approximation}, Trans. London Math. Soc. \textbf{8} (2021), no.~1, 299--412.
+
+\bibitem[Co]{Co}
+A.~A. Condori, \emph{On the sum of superoptimal singular values}, J.~Funct. Anal. \textbf{257} (2009), no.~3, 659--682.
+
+\bibitem[Fo]{Fo}
+F.~Forelli, \emph{The isometries of $H^p$}, Canad. J. Math. \textbf{16} (1964), 721--728.
+
+\bibitem[Li]{Li}
+P.-L. Lions, \emph{The concentration-compactness principle in the calculus of variations. The locally compact case, part~1}, Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire \textbf{1} (1984), no.~2, 109--145.
+
+\bibitem[Ne]{Ne}
+Z.~Nehari, \emph{On bounded bilinear forms}, Ann. of Math. (2) \textbf{65} (1957), 153--162.
+
+\bibitem[Pe]{Pe}
+V.~V. Peller, \emph{Hankel Operators and Their Applications}, Springer Monographs in Mathematics, Springer-Verlag, New York, 2003.
+
+\bibitem[Pr]{Pr}
+V.~A. Prokhorov, \emph{On $L^p$-generalization of a theorem of Adamyan, Arov, and Krein}, J.~Approx. Theory \textbf{116} (2002), no.~2, 380--396.
+
+\bibitem[WM]{WM}
+N.~Wiener and P.~Masani, \emph{The prediction theory of multivariate stochastic processes. I. The regularity condition}, Acta Math. \textbf{98} (1957), 111--150.
+
+\end{thebibliography}
+
+\end{document}

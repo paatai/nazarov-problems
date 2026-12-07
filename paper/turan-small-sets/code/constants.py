@@ -53,12 +53,12 @@ pr("\nTheorem 3.1 (local Remez-type bound)")
 results.append(check("3sqrt(pi)+1", 3 * sqrtpi + 1, "<=", "6.32"))
 results.append(check("3/(2sqrt(pi))+1/pi", 3 / (2 * sqrtpi) + 1 / pi, "<=", "1.17"))
 
-pr("\nTheorem A (proof in Section 3)")
-results.append(check("L(1/4)/(1/2) = 2 log 3", L(iv.mpf(1) / 4) * 2, "<=", "2.6667"))
+pr("\nTheorem A (proof in Section 3) and (2.2)")
+results.append(check("L(1/4)/(1/2) = 2 log 3  [< 8/3]", L(iv.mpf(1) / 4) * 2, "<=", "2.6666"))
 br = iv.mpf(8) / 3 * (1 + 1 / (iv.mpf("0.52") * pi)) + iv.mpf("6.32") * iv.mpf("0.26") + iv.mpf("1.17")
 results.append(check("(8/3)(1+1/(0.52 pi)) + 6.32*0.26 + 1.17", br, "<=", "7.12"))
 
-pr("\nRemark 3.4 (constant 5.94): sigma = 1.1, omega = 2")
+pr("\nProposition 3.4 (constant 5.94): sigma = 1.1, omega = 2")
 sig, om = iv.mpf("1.1"), iv.mpf(2)
 g = iv.sqrt(2 * pi / om**2 + 5 / om + 2 / pi)
 h = 1 / om**2 + 2 / (pi * om)
@@ -66,8 +66,8 @@ u = iv.mpf("0.5")
 psi = (1 + om / pi) * L(sig * u**2) + (g / sig) * u + (h / (2 * sig**2)) * u**2 / (1 - u / (sig * om))
 results.append(check("g/sigma", g / sig, "<=", "1.97243"))
 results.append(check("h/(2 sigma^2)", h / (2 * sig**2), "<=", "0.234840"))
-results.append(check("C = 2 Psi(1/2)", 2 * psi, "<=", "5.9371"))
-results.append(check("C = 2 Psi(1/2)", 2 * psi, ">=", "5.937"))
+results.append(check("C = 2 Psi(1/2)", 2 * psi, "<=", "5.93702"))
+results.append(check("C = 2 Psi(1/2)", 2 * psi, ">=", "5.93701"))
 
 pr("\nLemma 6.1 and Proposition 6.3 (two clusters, one outlier)")
 eta = mpf(1) / 16
@@ -82,15 +82,15 @@ results.append(check("3+2/pi (coefficient of sigma)", 3 + 2 / pi, "<=", "3.637")
 results.append(check("14.07/0.8203", iv.mpf("14.07") / iv.mpf("0.8203"), "<=", "17.16"))
 results.append(check("3.637/0.8203", iv.mpf("3.637") / iv.mpf("0.8203"), "<=", "4.434"))
 
-pr("\nLemma 6.5 (splitting lemma), eta' = sqrt(x)/(8 n_A n_B + 8), sqrt(x) <= 1/4")
+pr("\nLemma 6.4 (splitting lemma), eta' = sqrt(x)/(8 n_A n_B + 8), sqrt(x) <= 1/4")
 d = 1 - 1 / (4 * pi)
 results.append(check("1 - 1/(4pi)", d, ">=", "0.9204"))
-results.append(check("(4pi+1)/(1-1/(4pi))  [<= 16.3]", (4 * pi + 1) / d, "<=", "16.3"))
-results.append(check("(3+2/pi)/(1-1/(4pi))  [<= 4.4]", (3 + 2 / pi) / d, "<=", "4.4"))
-results.append(check("(3+2/pi+1/(16pi))/(1-1/(4pi))  [<= 4.6]", (3 + 2 / pi + 1 / (16 * pi)) / d, "<=", "4.6"))
+results.append(check("(4pi+1)/(1-1/(4pi))  [< 16.3]", (4 * pi + 1) / d, "<=", "14.75"))
+results.append(check("(3+2/pi)/(1-1/(4pi))  [< 4.4]", (3 + 2 / pi) / d, "<=", "3.96"))
+results.append(check("(3+2/pi+1/(16pi))/(1-1/(4pi))  [< 4.6]", (3 + 2 / pi + 1 / (16 * pi)) / d, "<=", "3.98"))
 
-pr("\nLemma 7.2 (relative freezing)")
-results.append(check("e^{1/4}", iv.exp(iv.mpf(1) / 4), "<=", "1.3334"))
+pr("\nLemma 7.2 (relative freezing): e^{eps0}-1 <= eps0 e^{1/4} <= (4/3) eps0 for eps0 <= 1/4")
+results.append(check("e^{1/4}  [< 4/3]", iv.exp(iv.mpf(1) / 4), "<=", "1.3333"))
 
 pr("\nProposition 8.7 (exact rational arithmetic)")
 for name, ok in [("1/3 + 1/5 = 8/15", F(1, 3) + F(1, 5) == F(8, 15)),
@@ -98,17 +98,19 @@ for name, ok in [("1/3 + 1/5 = 8/15", F(1, 3) + F(1, 5) == F(8, 15)),
                  ("0.8 + 1.6 = 2.4", F(8, 10) + F(16, 10) == F(24, 10)),
                  ("0.8 * 0.75 - 0.2 = 0.4", F(8, 10) * F(3, 4) - F(2, 10) == F(4, 10)),
                  ("3 pi/gamma = T/5 for T = 15 pi/gamma", F(3, 1) == F(15, 5)),
+                 ("2.4 T M0 C2 <= 0.2 for gamma >= 180 pi C2 M0: 2.4 * 15/180 = 0.2", F(24, 10) * F(15, 180) == F(2, 10)),
+                 ("C2 T <= 1/8 for gamma >= 120 pi C2: 15/120 = 1/8", F(15, 120) == F(1, 8)),
                  ("120^2 = 14400", 120**2 == 14400)]:
     pr(f"{'PASS' if ok else 'FAIL'}  {name}")
     results.append(ok)
 
-pr("\nRemark 5.3 and Example 8.3")
+pr("\nRemark 5.2 and Example 8.3")
 results.append(check("1 + log 316", 1 + iv.log(iv.mpf(316)), "<=", "6.76"))
-results.append(check("1/sin(1/2)", 1 / iv.sin(iv.mpf("0.5")), "<=", "2.1"))
+results.append(check("1/sin(1/2)", 1 / iv.sin(iv.mpf("0.5")), "<=", "2.09"))
 
 pr(f"\nAll certified checks pass: {all(results)} ({sum(results)}/{len(results)})")
 
-pr("\nNumerical (floating point, not a certificate): the limit as u -> 0 of the constant of Remark 3.4,")
+pr("\nNumerical (floating point, not a certificate): the limit as u -> 0 of the constant of Proposition 3.4,")
 pr("min over sigma >= 1, omega > 0 of 2 sqrt(sigma)(1+omega/pi) + g(omega)/sigma")
 mp.prec = 53
 best = None

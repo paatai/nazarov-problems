@@ -2,16 +2,206 @@
 
 Auditor: paper auditor 2 (independent; `AUDIT_paper_1.md` not read).
 Audited version: `main.tex` md5 53a871c29da705fddd0ffb13862d63a1 (945 lines), `main.pdf` md5 5b7a63464e81863e5b5f6cfe1c710917 (20 pp.).
-Started 2026-12-07 06:00 UTC.
-
-## Status of this report
-IN PROGRESS. Sections are filled as the audit proceeds.
+Report created 2026-12-07 05:59 UTC. Scratch work in `/tmp/pa2poly` only; at most 2 cores; no git write commands.
+Source of [NP]: `kkr.tex` fetched from the archive URL of the task; the 2022 URL redirects to the snapshot 20230322041041
+cited in the paper (md5 cb6810181e5f0008c6c37b22b01bcee4, 1573 lines). All "kkr.tex line" references below are to this file.
 
 ## Summary
-(pending)
+The paper answers two questions of Nazarov and Podkorytov [NP]. Theorem 1.3 gives
+I_λ(α) = (2/π³)(log²λ − log²(λ/q_n)) + O(log λ (log log λ + log(A_n + 2))). From it the paper gets ω = Ω = 2/π³ (Corollary 1.4(d))
+and the existence of lim L_λ(W_α)/log²λ = 8/π³ when μ(α) = 2 (Corollary 1.5). It extends the latter to polygons without parallel
+sides (Theorem 1.6, limit (2/π³)(s + s′)).
+
+- **Main line.** I re-derived it (Theorem 4.2, Theorem 1.3, Corollary 1.4(a)–(d), Proposition 6.8, Corollary 1.5, and all lemmas
+  they use) and found no mathematical error. Every inequality, constant and quantifier I checked is correct.
+- **Beyond the verified list.** Before reading the paper's proofs I derived these statements myself: Proposition 4.1 with
+  arbitrary phases and windows, all of §7, and Remark 7.10. All of them hold, and the paper's proofs agree with my derivations.
+- **Three small defects need fixing:**
+  1. Lemma 7.5 needs λ ≥ 3 in its hypothesis. As stated, its bounds fail at λ = 1 for sides of horizontal length ≥ 5.
+  2. A line range in the [NP] citation at line 722 is wrong.
+  3. Line 791 understates [NP]: their formula at kkr.tex lines 1269–1279 already separates the sides of different slopes. For
+     polygons without parallel sides it is the first formula of Theorem 7.9 with o(log²λ), and the paper should say so.
+- **Build, rules and numerics.**
+  - The build is clean and the committed PDF is current.
+  - The metadata and the acknowledgment line follow the project rules.
+  - The scripts reproduce `checks.txt` and `norms.txt` byte for byte.
+  - My own computation for a triangle with three quadratic-irrational slopes (λ ≤ 6400) is consistent with Theorem 7.9.
 
 ## FINAL VERDICT
-(pending)
+**PASS WITH MINOR REVISIONS.** Required changes R1–R3 are at the end of this report; none of them affects any result.
+
+Verdicts on the statements beyond the verified list (STATUS.md items 1 and 3, Remark 7.10; derivations in Part 2):
+
+| Statement | Verdict |
+|---|---|
+| Proposition 4.1 for arbitrary phases (\|b_k\| = \|w_k\|) and windows [M, M′] | VALID |
+| Lemma 7.1 (shifted exact formula) | VALID |
+| Lemma 7.2 (reduction with carries) | VALID |
+| Theorem 7.3 (inhomogeneous sums, uniform in θ) | VALID |
+| Lemma 7.4 (i)–(iv) | VALID |
+| Lemma 7.5 | VALID after R1 (as stated it fails for λ ≤ 1, which the hypothesis allows when b_Γ − a_Γ ≥ 5; no use is affected) |
+| Lemma 7.6 (shear inequality) | VALID |
+| Lemma 7.7 (no interaction) | VALID |
+| Corollary 7.8 | VALID |
+| Theorem 7.9, hence Theorem 1.6 | VALID |
+| Remark 7.10 | VALID |
+
+I also checked STATUS.md items 2 and 4 line by line, but not blind (I read the proofs first). Those are Proposition 6.4, Lemma 6.6
+and Theorem 6.7 for general polygons, Lemma 6.5 for general s, and Remark 5.2. All are correct.
+
+## Part 1. Main line: detailed checks (task 1)
+
+I read every proof line by line and recomputed every constant. Where the text says "clearly" or "the same", I wrote the step out.
+
+**§2.**
+- Lemma 2.1: in (a), ‖E‖₁ ≤ 2(½ + ½ log N) = 1 + log N. In (c), use τ ↦ qτ. In (d), use Σ v e(vτ) = N D_N − Σ_{u<N} D_u, which
+  gives 2N(1 + log(N+1)).
+- Lemma 2.2: 1/sin y − 1/y ≤ π²/24 < 1 on (0, π/2]. The integration by parts uses |Θ| ≤ 1.
+- Lemma 2.3(a): the harmonic-function proof of the periodic Boole identity is correct. U = (1/π)arg(F − is) takes values in
+  (−½, ½) because Re F > 0, its boundary values are ±½, and U(0) = −(1/π)arctan(s/A).
+- Lemma 2.3(b): |P| ≤ B + ½(|f_u| + |f_v|). Splitting into four parts costs a factor √2, and 2·(8√2/π)·2 = 14.4 < 15.
+- Lemma 2.4: d_m ≥ (m − 1)δ/2, and d_m ≥ mδ/2 in case (a).
+- Lemma 2.6: x ≠ 0, and xy < 0 when y ≠ 0. Consecutive q_mβ − p_m have opposite signs, and the last one vanishes when m + 1 = n.
+  Then 1/(q_m(a_{m+1} + 2)) ≥ 1/((A_n + 2)d). Equality does occur for 2/3 (d = 1, A_n + 2 = 3), as the paper states.
+
+**§3.**
+- Lemma 3.1: (a) F = q/(ω − 1) and inversion on Z/q. (b) The bounds on |w_k|; each |k| occurs at most twice, so
+  Λ_q ≤ ½(1 + log q). (c) Correct.
+- Lemma 3.2: the cases q ∤ v (where {pv/q} ∈ [1/q, 1 − 1/q]) and q | v; |γ|λ < 1/q; the constant 3 is correct.
+
+**§4.**
+- Proposition 4.1 and Lemmas 4.3–4.7: see Part 2(a). I derived it first, then checked the paper's proof constant by constant.
+- Theorem 4.2: S_λ(p/q) = w₀D_λ + P with M = 0, M′ = λ, N = λ + 1. Since w₀ < ½, |I_λ − ‖P‖₁| ≤ 1 + log(λ + 1), and
+  T_q(λ + 1) − T_q(λ) = O(log λ/λ).
+- Peak structure and the factor 2: the triangle inequality gives Λ_q‖D_λ‖₁ ≈ (4/π³) log q log λ. The truth is
+  (2/π³) log q (2 log λ − log q), half of that for q ≈ λ, because peak k keeps only (4/π²)|w_k| log(λ/|k|) up to the window loss.
+  So "twice the truth" (line 138) is correct.
+
+**§5.**
+- Theorem 1.3: replacing λ by ⌊λ⌋ changes the main term by at most (4/π³) log q_n/λ = O(1). The proof then combines Lemma 3.2,
+  Lemma 2.6 and Theorem 4.2 with log(1/c) = log(A_n + 2). For λ ≥ 8, L ≤ 2 log λ and log L ≤ 2 log log λ
+  (log log 8 = 0.73 > log 2). The hypotheses λ ≥ 8 and q_n ≥ 2 are exactly what the proof uses.
+- Lemma 5.1: correct, including uniformity of log(λ/q_n) = o(log λ) on [q_n, q_{n+1}).
+- Corollary 1.4:
+  - (a) If q_n = 1, then q_{n+1} ≤ A + 1, so q_n ≥ 2 once λ ≥ A + 2. The main term is (2/π³) log²λ + O_A(1).
+  - (b) q_n ≥ 2 for λ ≥ q₂.
+  - (c) "If" is (b). "Only if" is NP item 4) with 2 < M < μ(α); μ is a supremum, so such approximations occur infinitely often.
+  - (d) In the covering argument, 0 ≤ p ≤ q because q^{1−M} < 1, and the total length Σ 2(q + 1)q^{−M} tends to 0. Then
+    ω(α) = Ω(α) = 2/π³ almost everywhere, so ω = Ω = 2/π³.
+- Remark 5.2: q_n^{1+ε} ≤ a_{n+1}q_n < q_{n+1}, and the ratio 1 − (ε/(1+ε))² is right.
+
+**§6.**
+- Definition 6.1 and the half-disc argument: correct.
+- Lemma 6.2: I checked it at s = 0, where the count is ⌊y₂⌋ − ⌈y₁⌉ + 1. I also checked:
+  - the Stieltjes integration by parts with ψ(y−) = −ψ(−y);
+  - ψ̂(r) = −1/(2πir) and the sign of c_r;
+  - Σ|c_r| ≤ 2 log 2/π.
+
+  `checks.txt` (6) confirms the formula numerically.
+- Lemma 6.3: (a) (2/π)(1 + log(πℓ/2)) ≤ 1 + log(1 + ℓ) for ℓ ≥ 2/π; the minimum of the difference is ≈ 0.73, at ℓ ≈ 1.75.
+  (b) Correct.
+- Proposition 6.4, for all polygons:
+  - Step 1 (structure of the columns) and Step 2 (Euler–Maclaurin with −ψ(−y) = ψ(y) + 1_Z(y)) are correct.
+  - Step 3 bounds the five remainders X, S₁ − D̃_λ, B − B^♭, Z and S₃ correctly. For Z, the map (t, s) ↦ qt + ps preserves
+    measure. The choice s₀ = min(½, 1/(4A_W)) gives |t + α_Γ s| ≤ ¾ in Lemma 6.3(b). The three s-ranges are handled correctly.
+  - The bound ∫|D̃_λ(t, s)| dt ≤ C_W log λ/|s| holds.
+- Lemma 6.5, for general s: I checked the edge formula, the disjoint cones of half-angle θ₀/4, (6.2) and (6.3),
+  H − |G_Γ| ≤ |x|/(2π²|y|³), K(Z) = (2/π) log Z + O(1), and the scaling ∬_Q|D̃_λ| = ∬_{[−λ/2,λ/2]²}|F_W|.
+- Lemma 6.6: ||a − b| − |a| − |b|| ≤ 2 min(|a|, |b|), with the cut at |s| = 1/log λ; the factor 4 is absorbed in C_W.
+- Theorem 6.7: correct. For small λ all quantities are bounded and log 3 · log log 3 > 0.
+- Proposition 6.8 (formula (*)):
+  - the sides of W_α and their signs (hypotenuse upper, bottom lower), and β_{Γ₀} = −½ Σ e(m·);
+  - the comparison with S_λ (the terms v = 0 and v = λ, and ψ versus {·});
+  - I_λ(α) ≤ C_α log²λ in all three cases;
+  - s = 3 in Lemma 6.5, since the slopes 0, ∞ and α are distinct.
+- Corollary 1.5: the lattice set depends only on ⌊λ⌋. Rational α gives I_λ = O_α(log λ). The irrational case follows from
+  Corollary 1.4(c), and the error for bounded partial quotients from Corollary 1.4(a).
+
+**No error found in the main line.**
+
+## Part 3. Problems, openness, novelty, credit (task 3)
+
+**Quotations and citations.**
+- I checked these kkr.tex quotations word for word: §0 item 3) (lines 478–484, Question 1.1), §2 (lines 692–702, Question 1.2),
+  item 4) (lines 662–664) and formula (*) (lines 464–474). The main proposition is at lines 639–672.
+- The paper says the citation in (*) is blank in the file. That is correct: kkr.tex line 464 reads "In [] the case of $W$ being a
+  triangle". "Presumably [Po]" is a fair reading.
+- I checked the [KLi21] Remark 2.1 quotation and the [KL18] phrase "does not hold in general" against the arXiv sources.
+- The [KLi21] normalization factors 4π² and 2π, and the value 4/π², are right.
+- The "irrational part" remark at the end of §9 is right: α = −n₂/n₁, θ = n₂, N = ⌊n₁⌋, with the factor 4π².
+
+**Problems and openness.**
+- Questions 1.1 and 1.2 are stated faithfully.
+- Line 93 ("As far as we can tell, neither question has been answered") is consistent with targets/polygon-lebesgue/AUDIT.md:
+  "new as far as we can tell"; papers from 2021 still call both questions open.
+- §9 poses Questions 9.1–9.4 as the paper's own. The heuristic for 9.2 is labelled as a heuristic, and calling Table 3
+  "inconclusive" is fair.
+
+**Novelty.**
+- The novelty sentence (line 142) claims: Proposition 4.1, Theorem 1.3, Corollary 1.4(a), (b), (d), the existence part of
+  Corollary 1.5 for irrational α, Theorem 7.3 and Theorem 1.6. It credits the "only if" parts and the rational case to NP and the
+  earlier work.
+- This is consistent with AUDIT.md, and it rightly does not claim Theorem 7.9 (see R3).
+- Theorem 1.6 is new as far as I can tell. NP's Proposition 2 II (kkr.tex 1521–1532) leaves the asymptotics of the slope
+  contributions open, and evaluating them needs Theorem 7.3, uniform in θ.
+
+**Credit to NP**, all correct:
+- reduction to a convergent (§3, 785–807);
+- the infinite expansion (739–781);
+- the single-peak idea (§4);
+- the proof of item 4) (§5, 1044–1202);
+- the decomposition (§1, 496–624; §6, 1210–1245);
+- the separation outline (§6);
+- the shear inequality (1258–1265);
+- M_α (1454–1465) and Proposition 2 I/II (1503–1517, 1521–1532).
+
+There are two inaccuracies. Line 722 has a wrong line range, which R2 fixes. Line 791 understates NP's formula, which R3 fixes.
+
+## Part 4. References (task 4)
+
+- **Crossref.** All five DOIs resolve to the cited works, with matching authors, titles, volumes, issues and pages:
+  - [Bo] 10.1098/rstl.1857.0037
+  - [KL18] 10.1090/tran/7225
+  - [KLi21] 10.1090/proc/15438
+  - [Po] 10.1007/BF01665052
+  - [Sk] 10.1007/BF01680022
+- **zbMATH.** All data agree with the bibliography:
+  - [NP] Zbl 0859.42011: St. Petersburg Math. J. 7, No. 4, 663–680 (1996), translated from Algebra Anal. 7, No. 4, 214–238 (1995).
+  - [Po] Zbl 0592.42008 (Russian original, Zap. LOMI 149, 142–149) and Zbl 0658.42007 (J. Sov. Math. 42, No. 2, 1640–1646).
+  - [Sk] Zbl 0516.42013 (Zap. LOMI 125, 154–165) and Zbl 0556.42004 (J. Sov. Math. 26, 2404–2411).
+- **Title of [NP].** The paper uses the title of kkr.tex (line 397). zbMATH gives the printed translation as "On the behavior of
+  *the* Lebesgue constants …" (optional O4).
+- **Other entries.** The arXiv identifiers 1801.00608 and 2004.12236 are correct, and [Kh] is standard.
+- **Rule check.** The bibliography contains no company names; the university name and the web-archive URL are neither
+  technology companies nor AI labs.
+
+## Part 5. Build, rules, numerics (task 5)
+
+**Build and rules.**
+- **Build.** I ran pdflatex three times in `/tmp/pa2poly/build` on an unmodified copy of `main.tex`.
+  - The log has no errors, warnings, undefined references, or overfull/underfull boxes. The only regex hit is the package name
+    `infwarerr`.
+  - The output is 20 pages, and its pdftotext output is identical to that of the committed `main.pdf`, so the committed PDF is
+    current.
+- **Metadata** (pdfinfo of the committed PDF): Author "Curated by Paata Ivanisvili"; Creator and Producer empty (line 5); the
+  `\author` line (36) is exactly "Curated by Paata Ivanisvili".
+- **Acknowledgment line.** The last line before the bibliography (line 918, under `\subsection*{Acknowledgments}` at line 917) is
+  exactly the prescribed acknowledgment sentence. I searched main.tex, STATUS.md and code/ case-insensitively for company, lab,
+  product and agent names. There is no other occurrence in the paper or its code; STATUS.md only notes that the required
+  sentence is the only one.
+
+**Rerun of the paper's numerics.**
+- I copied the code to `/tmp/pa2poly/code`, deleted the outputs, and ran with `taskset -c 0,1` and the thread variables set to 2.
+  `checks.py` took 14 s and `norms.py` 63 s.
+- Both reproduce `checks.txt` and `norms.txt` **byte for byte**.
+- Every number in §8 agrees with these outputs after rounding:
+  - Tables 1–3;
+  - the ranges 1.60–1.76 and 54 → 227;
+  - 0.0286 versus 0.0299, and 0.35 → 0.25 (not monotone), 4.7 and 0.045;
+  - 1.82–1.95, variation below 0.05 in θ, and below 0.01 between main terms;
+  - 18 %–67 %;
+  - the accuracy bounds 6·10⁻³, 2·10⁻¹², 10⁻⁷ and 4·10⁻⁷, and the 439685 values in 300 cases.
+- "About a minute on two processor cores" matches the measured 77 s.
 
 ## Part 2(a). Own derivation of Proposition 4.1 for arbitrary phases and windows (written BEFORE reading the proof in §4)
 
@@ -119,8 +309,9 @@ Then f = f_{p′/q′} + γΣ_j j e(j·) ∓ Σ_{P±} e(j·), and: f_{p′/q′}
 by the layer cake, or from Lemma 7.2 + (iv) with q′ ≤ N. (iii) E = {|f| > y₀}, y₀ = C₂ log N·e^{√log N}: |E| ≤ e^{−√log N} and
 ∫_{T∖E}|f| ≤ ∫₀^{y₀} min(1, C₂log N/y)dy = C₂ log N(1 + √log N) ≤ 2C₂ log^{3/2}N for N ≥ 3 (log 3 > 1). **VALID.**
 
-**Lemma 7.5.** The number of integers in an open interval of length ℓ lies in (ℓ − 1, ℓ + 1), so J ∈ (ℓ − 2, ℓ) with
-ℓ = λ(b_Γ − a_Γ) ≥ 5, hence J ≥ 4. Substituting m = m₀ + j: β_Γ(τ) = e(m₀τ)Σ_{j ≤ J}({α_Γ j + θ_Γ} − ½)e(jτ), which is the
+**Lemma 7.5.** The number of integers in an open interval of length ℓ lies in [ℓ − 1, ℓ + 1), so J ∈ [ℓ − 2, ℓ) with
+ℓ = λ(b_Γ − a_Γ) ≥ 5, hence J ≥ 3. (My first draft said "(ℓ − 1, ℓ + 1)" and "J ≥ 4". That is wrong when ℓ = 5 and the endpoints
+are integers; J ≥ 3 is what Lemma 7.4 needs.) Substituting m = m₀ + j: β_Γ(τ) = e(m₀τ)Σ_{j ≤ J}({α_Γ j + θ_Γ} − ½)e(jτ), which is the
 formula; the norm difference is ≤ ½‖D_J‖₁. (i), (ii), (iii) from Lemma 7.4(i), (iv), (iii) with N = J, using log J = log λ + O_W(1)
 and e^{−√log J} ≤ C_W e^{−√log λ} (√x − √(x − c) ≤ c/√x). **VALID.**
 
@@ -143,6 +334,26 @@ parallel sides), so Lemma 7.7 with ω = ε_Γ, θ = λν_Γ, g = β_Γ, E = E_Γ
 ‖β_Γ‖₁ = ‖f_{α_Γ,θ_Γ(λ),J(λ)}‖₁ + O(log λ), and Theorem 7.3 — uniform in θ, which is essential because θ_Γ moves with λ — with
 Lemma 5.1 gives (2/π³)log²J + o(log²J), and log J = log λ + O(1); bounded type: O(log λ log log λ). Theorem 1.6 follows.
 **VALID.**
+
+**Comparison with the paper's §7 proofs (lines 684–819), read after the derivations above.** The proofs agree with my
+derivations. The differences below are not errors, except the one recorded as R1:
+- **Lemma 7.2** (line 698). The paper bounds both progression sums, giving 2/q + 2 ≤ 4. At most one of P± is nonempty
+  (P₊ ≠ ∅ forces γ > 0, P₋ ≠ ∅ forces γ < 0), which would give 3 (optional O2). The remark at line 700 is correct: P₊ = ∅ for
+  θ = 0, and the lemma then reduces to Lemma 3.2.
+- **Theorem 7.3.** Same argument. At line 711, w₀ + β₀/q < (q − 1)/(2q) + 1/q ≤ 1.
+- **Lemma 7.4(ii).** The paper applies Lemma 2.3(b) to f_{p/q} and Chebyshev's inequality to R = f_α − f_{p/q}, with
+  ‖R‖₁ ≤ 4(1 + log(N + 1)). This is shorter than my three-part decomposition, and the constants are right. Parts (iv), (i) and
+  (iii) are as in my derivation. The Dirichlet step uses |qα − p| < 1/N with q ≤ N, which is correct.
+- **Lemma 7.5.** The paper's J ≥ 3 is right; see my correction above. But the hypothesis λ ≥ 5/(b_Γ − a_Γ) does not make λ
+  large:
+  - for a side with b_Γ − a_Γ ≥ 5 it allows λ = 1 (and λ < 1 when b_Γ − a_Γ > 5);
+  - there (i) and (ii) would force ‖β_Γ‖₁ ≤ 0, and log^{3/2}λ in (iii) is undefined for λ < 1.
+
+  The proof needs log J = log λ + O_W(1) with log λ bounded away from 0, so λ ≥ 3 must be added (R1). All uses of the lemma are
+  for large λ: Corollary 7.8 ("for large λ"), Theorem 7.9 ("We may assume that λ is large") and Remark 7.10.
+- **Lemmas 7.6 and 7.7, Corollary 7.8, Theorem 7.9 and Remark 7.10.** Same arguments as mine, and the constants are right: the
+  factor 2 in Lemma 7.7, the bounded e^{−√log λ}log²λ, and the exponent 1 + ε/2 in Remark 7.10.
+- **Attributions** at lines 722 and 791: see R2 and R3.
 
 ## Part 2(c). Own derivation of Remark 7.10
 

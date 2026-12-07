@@ -98,48 +98,27 @@ def alternate_periodized(S, d, k, nalt=NALT):
     return best
 
 
-def class_value_arc(S, d, Ah):
-    """Exact value of the periodized arc {dx mod 1 in [0,m)} on L^2_S."""
+def class_value_arc(S, d, Ah, m):
+    """Exact value of the periodized arc {dx mod 1 in [0,m)} on L^2_S (block diagonal over the
+    residue classes mod d; two-element classes {x, x+jd} have value m - |Ah[j]|)."""
     S = np.asarray(S, dtype=np.int64)
-    best = 1.0
     res = S % d
-    for rho in np.unique(res):
-        T = (S[res == rho] - rho) // d
-        if len(T) < 2:
-            continue
+    order = np.lexsort((S, res))
+    r_sorted, s_sorted = res[order], S[order]
+    bounds = np.flatnonzero(np.diff(r_sorted)) + 1
+    starts = np.concatenate(([0], bounds))
+    ends = np.concatenate((bounds, [len(S)]))
+    sizes = ends - starts
+    best = m
+    two = starts[sizes == 2]
+    if len(two):
+        j = (s_sorted[two + 1] - s_sorted[two]) // d
+        best = min(best, float(m - np.abs(Ah[j % G]).max()))
+    for a, b in zip(starts[sizes >= 3], ends[sizes >= 3]):
+        T = (s_sorted[a:b] - r_sorted[a]) // d
         D = T[:, None] - T[None, :]
-        best = min(best, np.linalg.eigvalsh(Ah[D % G])[0])
+        best = min(best, float(np.linalg.eigvalsh(Ah[D % G])[0]))
     return best
-
-
-def longest_ap(S, n):
-    Sset = np.zeros(n + 2, bool)
-    Sset[S] = True
-    best = (1, 1)
-    for d in range(1, n):
-        # length of runs in each residue class for step d
-        for start in S[S - d < 1] if d < n else []:
-            pass
-        x = Sset[1:n + 1]
-        L = np.zeros(n + 1, np.int32)
-        for i in range(n, 0, -1):
-            pass
-        break
-    # vectorized: for each d, dynamic programming over positions
-    pos = np.zeros(n + 1, bool)
-    pos[S] = True
-    bestl, bestd = 1, 1
-    for d in range(1, n // max(1, bestl) + 1):
-        run = np.zeros(n + 1, np.int32)
-        run[1:] = pos[1:]
-        # run[i] = run[i-d]+1 if pos[i]
-        for i in range(d + 1, n + 1):
-            if pos[i] and pos[i - d]:
-                run[i] = run[i - d] + 1
-        l = run.max()
-        if l > bestl:
-            bestl, bestd = int(l), d
-    return bestl, bestd
 
 
 def longest_ap_fast(S, n):
@@ -194,21 +173,28 @@ def run_case(p, n, seed, m, PV):
     S = np.sort(rng.choice(np.arange(1, n + 1), N, replace=False)).astype(np.int64)
     k = int(round(m * G))
     results = []
+    d1best = []
     # starts with d = 1
     arc = np.zeros(G, bool)
     arc[:k] = True
-    results.append(("arc",) + alternate(S, arc, k)[:1])
+    b = alternate(S, arc, k)
+    results.append(("arc", b[0]))
+    d1best.append(b)
     mm = np.zeros(G, bool)
     mm[rng.choice(G, k, replace=False)] = True
-    results.append(("random",) + alternate(S, mm, k)[:1])
+    b = alternate(S, mm, k)
+    results.append(("random", b[0]))
+    d1best.append(b)
     for t in range(4):
         c = rng.standard_normal(N) + 1j * rng.standard_normal(N)
-        results.append((f"sub{t}",) + alternate(S, lowest_mask(values_at_midpoints(S, c), k), k)[:1])
+        b = alternate(S, lowest_mask(values_at_midpoints(S, c), k), k)
+        results.append((f"sub{t}", b[0]))
+        d1best.append(b)
     # periodized arcs: exact values for all d <= n (classes), keep the NPER best
     Ah = fhat(arc)
     vals = []
     for d in range(1, n):
-        vals.append((class_value_arc(S, d, Ah), d))
+        vals.append((class_value_arc(S, d, Ah, m), d))
     vals.sort()
     per = vals[:NPER]
     for v, d in per:
@@ -220,15 +206,30 @@ def run_case(p, n, seed, m, PV):
     l, dl = longest_ap_fast(S, n)
     out = dict(p=p, n=n, N=N, seed=seed, m=m, best=float(best[1]), start=best[0],
                lmax=l, dl=dl, vl=PV.get(l, float('nan')))
-    # eigenvalue counts for the best d=1 set found among d=1 starts
-    d1 = [r for r in results if not r[0].startswith("per")]
+    # diagnostics for the best d=1 set: participation number of the bottom eigenvector, its
+    # frequency span, and eigenvalue counts below m/10, m/100, m/1000
+    bb = min(d1best, key=lambda t: t[0])
+    w, v = bb[2], bb[3]
+    pw = np.abs(v) ** 2
+    out["part"] = float(1.0 / np.sum(pw ** 2))
+    top = np.argsort(pw)[::-1]
+    cum = np.cumsum(pw[top])
+    k99 = int(np.searchsorted(cum, 0.99) + 1)
+    sup = np.sort(S[top[:k99]])
+    out["k99"] = k99
+    out["span99"] = int(sup[-1] - sup[0])
+    out["cnt"] = tuple(int(np.sum(w < m * t)) for t in (0.1, 0.01, 0.001))
+    out["d1"] = float(bb[0])
     return out, results
 
 
 def main():
     quick = len(sys.argv) > 1 and sys.argv[1] == "quick"
-    ps = [0.6, 0.75] if not quick else [0.75]
-    ns = [256, 512, 1024, 2048, 4096] if not quick else [256, 512]
+    plan = {0.55: [512, 1024, 2048, 4096, 8192, 16000],
+            0.6: [512, 1024, 2048, 4096, 8192, 16000],
+            0.75: [256, 512, 1024, 2048, 4096, 8192]}
+    if quick:
+        plan = {0.75: [256, 512]}
     seeds = [1, 2, 3] if not quick else [1]
     ms = [0.25, 0.5]
     t0 = time.time()
@@ -236,15 +237,17 @@ def main():
     for m in ms:
         PVs[m] = prog_values(int(round(m * G)))
         print(f"# progression values m={m}: " + ", ".join(f"v{l}={v:.3e}" for l, v in PVs[m].items()), flush=True)
-    print("# p n N seed m best start lmax d_lmax v_lmax  [all start values]", flush=True)
-    for p in ps:
+    print("# p n N seed m best start lmax d_lmax v_lmax | d1best part k99 span99 cnt(<m/10,<m/100,<m/1000)"
+          " | all start values", flush=True)
+    for p, ns in plan.items():
         for n in ns:
             for seed in seeds:
                 for m in ms:
                     out, res = run_case(p, n, seed, m, PVs[m])
                     tag = " ".join(f"{r[0]}:{r[1]:.2e}" for r in res)
                     print(f"{p} {n} {out['N']} {seed} {m} {out['best']:.3e} {out['start']} "
-                          f"{out['lmax']} {out['dl']} {out['vl']:.3e} | {tag}  [{time.time()-t0:.0f}s]", flush=True)
+                          f"{out['lmax']} {out['dl']} {out['vl']:.3e} | {out['d1']:.3e} {out['part']:.1f} "
+                          f"{out['k99']} {out['span99']} {out['cnt']} | {tag}  [{time.time()-t0:.0f}s]", flush=True)
 
 
 if __name__ == "__main__":
