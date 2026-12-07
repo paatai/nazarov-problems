@@ -1,0 +1,482 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Periodic and twisted fixed points of the intersection body operator, and its dynamics on convex bodies},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Sp}{S^{n-1}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Or}{\mathrm{O}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\dBM}{d_{\mathrm{BM}}}
+\newcommand{\Vt}{\widetilde V_1}
+\newcommand{\Ha}{\mathcal{H}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\Sc}{\mathcal{S}_n}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\raggedbottom
+
+\begin{document}
+
+\title[Periodic points of the intersection body operator]{Periodic and twisted fixed points of the intersection body operator, and its dynamics on convex bodies}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A20, 52A38; Secondary 52A40, 44A12}
+\keywords{Intersection body, periodic points, ellipsoids, Banach--Mazur distance, dual mixed volumes, spherical Radon transform}
+
+\begin{abstract}
+Let $I$ be Lutwak's intersection body operator on star bodies in $\R^n$. Fish, Nazarov, Ryabogin and Zvavitch asked, following Lutwak, whether $I$ has fixed or periodic points other than the class of the Euclidean ball when it acts on origin-symmetric star bodies modulo linear maps, $n\ge3$; that is, whether $I^mK=TK$ for some $m\ge1$ and $T\in\GL(n)$ forces $K$ to be an ellipsoid. We observe that the answer is yes, also without the symmetry assumption, and that this is a short consequence of known results: the affine invariant $\abs{IK}/\abs{K}^{n-1}$ does not decrease along orbits of $I$ and stays constant only if $I^2K$ is a dilate of $K$, and by a theorem of Milman, Shabelman and Yehudayoff this happens only for centred ellipsoids. We determine the matrices $T$ that occur, and we show, without using that theorem, that a twist by a rotation is trivial in every dimension $n\ge2$. The same invariant gives information on the dynamics of $I$ modulo linear maps when $n\ge3$: the iterates of every origin-symmetric convex body converge to the ball in the Banach--Mazur distance, and for every star body the Banach--Mazur distance from the iterates to the ball tends either to $1$ or to infinity. Whether the second alternative can occur remains open; we give numerical evidence that orbits can stay far from the ball for several steps before they converge.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}
+For a star body $K\subset\R^n$ (the definitions are recalled in \S\ref{ss:conv}) the \emph{intersection body} $IK$ is the star body whose radial function is
+\begin{equation}\label{eq:IKdef}
+\rho_{IK}(u)=\Ha^{n-1}(K\cap u^\perp),\qquad u\in\Sp ,
+\end{equation}
+the $(n-1)$-dimensional volume of the central section of $K$ orthogonal to $u$. Intersection bodies were introduced by Lutwak \cite{Lut88}; see \cite[Chapter~8]{Gar06} for background. Since $I(TK)=\abs{\det T}\,T^{-t}IK$ for every $T\in\GL(n)$ \cite[Theorem~8.1.6]{Gar06}, the operator $I$ acts on equivalence classes of star bodies modulo linear maps. Fish, Nazarov, Ryabogin and Zvavitch studied this action in \cite{FNRZ11}. On page~2630 of that paper (and on page~2 of the preprint version \cite{FNRZ10}) they wrote, with $d$ for the dimension and $\mathcal I$ for the operator $I$:
+\begin{quote}
+Let $\mathbb S_d$ be the set of all equivalence classes of star-shaped origin symmetric bodies in $\R^d$ (two bodies are equivalent if they can be obtained from each other by a linear transformation). We endow $\mathbb S_d$ with the Banach--Mazur distance $d_{BM}(K,L)=\inf\{b/a:\ \exists\, T\in GL(d)$ such that $aK\subseteq TL\subseteq bK\}$. [\dots] Let $B_d$ be the unit Euclidean ball. [\dots] Thus, $B_d$ is a fixed point of $\mathcal I$ in $\mathbb S_d$.
+
+\textbf{Question.} Do there exist any other fixed or periodic points of $\mathcal I$ in $\mathbb S_d$, $d\geqslant3$?
+\end{quote}
+In the abstract of \cite{FNRZ11} the question is attributed to Lutwak: ``E.~Lutwak asked if there is any other star-shaped body that satisfies this property.'' For $d=2$ every class is fixed \cite{FNRZ11}. The class of $B_d$ in $\mathbb S_d$ consists of the centred ellipsoids, and $\mathcal I^m[L]=[L]$ holds for a class $[L]\in\mathbb S_d$ exactly when $I^mL=TL$ for some $T\in\GL(d)$. So the question is the following.
+
+\begin{question}\label{q:main}
+Let $n\ge3$, $m\ge1$ and $T\in\GL(n)$, and let $L\subset\R^n$ be an origin-symmetric star body such that $I^mL=TL$. Must $L$ be an ellipsoid?
+\end{question}
+
+Near the ball the answer is yes. By \cite[Theorem~1]{FNRZ11}, ``$\mathcal I^mL\to B_d$ in $\mathbb S_d$ as $m\to\infty$, for all $L$ sufficiently close to $B_d$ in the Banach--Mazur distance'', and consequently \cite[Corollary, p.~2631]{FNRZ11}: ``If $\mathcal I^mL=L$ for some $m\geqslant1$ and $L$ is close to $B_d$ in Banach--Mazur distance, then $L$ is an ellipsoid.'' Globally, Milman, Shabelman and Yehudayoff \cite[Theorem~1.1]{MSY25} proved that for $n\ge3$ a star body $K$ satisfies $I^2K=cK$ for some $c>0$ if and only if $K$ is a centred ellipsoid. This settles Question~\ref{q:main} when $m\le2$ and $T$ is a multiple of the identity, and the authors of \cite{MSY25} point out that it gives a partial answer to the question on periodic points.
+
+\subsection{Results}
+Our first result answers Question~\ref{q:main}.
+
+\begin{theoremA}
+Let $n\ge3$ and let $K\subset\R^n$ be a star body. If $I^mK=TK$ for some integer $m\ge1$ and some $T\in\GL(n)$, then $K$ is a centred ellipsoid.
+\end{theoremA}
+
+No symmetry of $K$ is assumed; in particular every solution is origin-symmetric. Theorem~A also holds for bounded star-shaped Borel sets of positive volume, with the equation and the conclusion understood up to null sets (Remark~\ref{r:borel}).
+
+\begin{corollary}\label{c:answer}
+For every $d\ge3$ the class of $B_d$ is the only fixed point and the only periodic point of $\mathcal I$ in $\mathbb S_d$. Thus the answer to Question~\ref{q:main} is yes.
+\end{corollary}
+
+The proof rests on the quantity
+\begin{equation}\label{eq:beta}
+\beta(K)=\frac{\abs{IK}}{\abs{K}^{n-1}},
+\end{equation}
+where $\abs{\cdot}$ denotes volume. It satisfies $\beta(TK)=\beta(K)$ for $T\in\GL(n)$, and it does not decrease along orbits of $I$: $\beta(IK)\ge\beta(K)$, with equality if and only if $I^2K$ is a dilate of $K$ (Lemma~\ref{l:mono}; this is known, see \S\ref{ss:credit}). Along an orbit with $I^mK=TK$ the quantity $\beta$ returns to its initial value, so equality holds at the first step, and \cite[Theorem~1.1]{MSY25} applies. By Busemann's intersection inequality \cite{Bus53} (see \cite[Corollary~9.4.5]{Gar06}) and its extension to star bodies (see \cite[\S1]{MSY25} and the references there), $\beta(K)\le\beta(B_n)$, with equality for $n\ge3$ only for centred ellipsoids; we do not use this.
+
+Section~\ref{s:twist} describes the twists $T$. Without using \cite{MSY25} we show that $I^mK=TK$ forces $I^2K$ to be a dilate of $K$, and that $I^2K=cRK$ with $R$ orthogonal forces $RK=K$, in every dimension $n\ge2$ (Proposition~\ref{p:twistfree}). With \cite{MSY25} we determine, for every $m$, the matrices $T$ for which $I^mK=TK$ has a solution, and all solutions (Proposition~\ref{p:solutions} and Corollary~\ref{c:admissible}).
+
+The quantity $\beta$ also gives information on the dynamics of $I$ on the space $\Sc$ of classes of star bodies modulo $\GL(n)$, with the Banach--Mazur distance (Definition~\ref{d:bm}). We write $I^jK$ for the $j$-th iterate and $B_n$ for the Euclidean unit ball.
+
+\begin{theoremB}
+Let $n\ge3$ and let $K\subset\R^n$ be an origin-symmetric convex body. Then
+\[\dBM(I^jK,B_n)\to1\quad\text{and}\quad\beta(I^jK)\uparrow\beta(B_n)\qquad(j\to\infty).\]
+If $K$ is not an ellipsoid, then the sequence $\beta(I^jK)$ is strictly increasing. The two limits also hold for every star body $K$ such that some iterate $I^{j_0}K$ is an origin-symmetric convex body.
+\end{theoremB}
+
+\begin{theoremC}
+Let $n\ge3$ and let $K\subset\R^n$ be a star body. If the sequence of classes $[I^jK]$ has an accumulation point in $\Sc$, that is, if $\liminf_{j\to\infty}\dBM(I^jK,L)=1$ for some star body $L$, then $\dBM(I^jK,B_n)\to1$.
+\end{theoremC}
+
+\begin{theoremD}
+Let $n\ge3$ and let $K\subset\R^n$ be a star body. Then either $\dBM(I^jK,B_n)\to1$ or $\dBM(I^jK,B_n)\to\infty$ as $j\to\infty$.
+\end{theoremD}
+
+Theorems~C and~D use \cite[Theorem~1]{FNRZ11} once an orbit has come close to the ball; Theorem~B does not need it. The proof of Theorem~D shows that bounded orbits have accumulation points; this uses a smoothing property of $I^3$ (of $I^2$ when $n\ge4$), Lemma~\ref{l:smoothing}. Whether the second alternative in Theorem~D can occur is open (Problem~\ref{pr:noescape}). The quantity $\beta$ alone cannot exclude it: there are star bodies that are far from every ellipsoid in the Banach--Mazur distance and for which both $\beta(K)$ and $\beta(IK)$ are close to $\beta(B_n)$ (Proposition~\ref{p:nostab}). Numerically, the orbit of the union of $B_3$ and a long thin cylinder stays at Banach--Mazur distance between $7$ and $34$ from $B_3$ for nine steps before it converges (Section~\ref{s:numerics}).
+
+\subsection{What is known and what is new}\label{ss:credit}
+Lemma~\ref{l:mono}, the monotonicity of $\beta$, is known in substance. It is the case $i=0$ of \cite[Theorem~4.2]{WWL15}, applied to the radial Blaschke--Minkowski homomorphism $I$, once a misprint in the index of the dual quermassintegrals in that statement is corrected: as printed, the inequality is not invariant under dilations when $i=0$, while the proof given there establishes the corrected form. It also appears as inequality~(7.3) in the proof of \cite[Lemma~7.1]{Lin26}, in the case $m=n-1$, where by \cite[(1.6)]{Lin26} the operator of \cite{Lin26} is a multiple of $I^2$. The argument, Lutwak's identity $\Vt(K,IL)=\Vt(L,IK)$ \cite{Lut88} followed by the dual Minkowski inequality, is dual to Schneider's inequality $\abs{\Pi K}/\abs{K}^{n-1}\ge\abs{\Pi^2K}/\abs{\Pi K}^{n-1}$ for projection bodies \cite{Sch87}, \cite[p.~570]{Sch14} (see \cite[inequality~(1)]{SZ17}), and the same mechanism was used by Lutwak and Zhang for polar $L_p$-centroid bodies \cite{LZ97}. We include a complete proof.
+
+The case $T=c\,\Id$ of Theorem~A also follows at once from \cite{Lin26} and \cite{MSY25}. In \cite[Theorem~1.2]{Lin26}, Lin proves for a family of operators $I_m$ that a functional $\mathcal E_m$ does not decrease along orbits, with equality only at dilation-fixed points, and concludes that periodic points up to dilation are fixed points up to dilation. For $m=n-1$ the operator $I_{n-1}$ is a multiple of $I^2$ and $\mathcal E_{n-1}$ is a constant multiple of $\beta^{1/n}$, so $I^{2m}K=cK$ implies $I^2K=c'K$, and \cite[Theorem~1.1]{MSY25} then shows that $K$ is a centred ellipsoid. This consequence is not stated in \cite{Lin26}, and the general case of Theorem~A follows in the same way once one uses the $\GL(n)$-invariance of $\beta$. As far as we can tell, Theorem~A has not been stated before. Spektor wrote in 2026 that ``the global periodic problem $I^mK=cK$ for $m\ge3$ [\dots] remains open'' \cite[\S1.3]{Spe26}, and, discussing a global approach, ``we regard the identification of a workable functional as the central difficulty'' \cite[\S6.2]{Spe26}. Theorem~A should therefore be regarded as a short consequence of known results.
+
+Propositions~\ref{p:twistfree} and~\ref{p:solutions}, Corollary~\ref{c:admissible}, Theorems~B, C and~D, and Lemma~\ref{l:smoothing} are new as far as we can tell; their proofs are short given the results we cite. The proof of Theorem~B is an invariance argument of LaSalle type. Saroglou and Zvavitch \cite[Theorem~1.3]{SZ17} combined Schneider's inequality with a local convergence theorem for iterated projection bodies in a similar way, and Alfonseca and Kim \cite[Theorem~2]{AK15} showed that for origin-symmetric convex bodies of revolution in high dimension $\dBM(I^2K,B_n)$ is close to $1$. Lower-order intersection body operators are treated in \cite{LX25} and \cite{Lin26}; we do not consider them.
+
+\subsection{Organization}
+Section~\ref{s:prelim} collects definitions and standard facts. Section~\ref{s:periodic} contains Lemma~\ref{l:mono}, the proof of Theorem~A and its extension to Borel sets. Section~\ref{s:twist} treats the twists. Theorem~B is proved in Section~\ref{s:convex} and Theorems~C and~D in Section~\ref{s:star}. Section~\ref{s:limits} shows what the quantity $\beta$ cannot detect and contains a heuristic discussion, clearly separated from the proofs. Section~\ref{s:numerics} reports numerical experiments, which are evidence only, and Section~\ref{s:open} lists open problems.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Conventions}\label{ss:conv}
+Throughout, $n\ge2$; further restrictions are stated explicitly. We write $\langle\cdot,\cdot\rangle$ and $\abs{\cdot}$ for the Euclidean inner product and norm, $B_n$ for the closed unit ball, $\Sp$ for the unit sphere, $\sigma$ for the surface measure $\Ha^{n-1}$ on $\Sp$, and $\omega_k$ for the volume of $B_k$, so that $\Ha^{k-1}(S^{k-1})=k\omega_k$. Here $\Ha^k$ is the $k$-dimensional Hausdorff measure, and $\abs{\cdot}$ also denotes volume in $\R^n$. For $u\in\Sp$ let $u^\perp=\{x:\langle x,u\rangle=0\}$ and $S_u=\Sp\cap u^\perp$. For a matrix $A$, $A^t$ is its transpose and $A^{-t}=(A^{-1})^t$, $\norm A$ is its operator norm, and $\Or(n)$ is the orthogonal group. We write $x=(x',x_n)\in\R^{n-1}\times\R$ and $e_1,\dots,e_n$ for the standard basis.
+
+A \emph{star body} is a compact set $K\subset\R^n$ that is star-shaped with respect to the origin ($tx\in K$ whenever $x\in K$ and $0\le t\le1$) and whose \emph{radial function}
+\[\rho_K(x)=\max\{r\ge0:\ rx\in K\},\qquad x\in\R^n\setminus\{0\},\]
+is positive and continuous on $\Sp$. This is the definition used in \cite{MSY25}; origin symmetry ($K=-K$) is not assumed. A star body is determined by its radial function, and every compact convex set with the origin in its interior is a star body. The radial function is homogeneous of degree $-1$, and for star bodies $K,L$, $A\in\GL(n)$ and $\lambda>0$,
+\begin{equation}\label{eq:radial}
+\rho_{AK}(x)=\rho_K(A^{-1}x),\qquad\rho_{\lambda K}=\lambda\rho_K,\qquad K\subseteq L\iff\rho_K\le\rho_L\ \text{on }\Sp .
+\end{equation}
+In particular $AK$ is a star body. In polar coordinates
+\begin{equation}\label{eq:vol}
+\abs K=\frac1n\int_{\Sp}\rho_K^n\,d\sigma .
+\end{equation}
+The \emph{dual mixed volume} of two star bodies is \cite{Lut88}
+\begin{equation}\label{eq:V1}
+\Vt(K,L)=\frac1n\int_{\Sp}\rho_K^{n-1}\rho_L\,d\sigma ,
+\end{equation}
+so that $\Vt(K,K)=\abs K$. A \emph{centred ellipsoid} is a set $AB_n$ with $A\in\GL(n)$.
+
+\begin{definition}\label{d:bm}
+The \emph{Banach--Mazur distance} of two star bodies $K,L\subset\R^n$ is
+\[\dBM(K,L)=\inf\{b/a:\ a,b>0,\ T\in\GL(n),\ aK\subseteq TL\subseteq bK\},\]
+as in \cite{FNRZ11}. We write $[K]=\{TK:T\in\GL(n)\}$ and $\Sc$ for the set of these classes. A class $[L]$ is an \emph{accumulation point} of a sequence $(K_j)$ of star bodies if $\liminf_{j\to\infty}\dBM(K_j,L)=1$.
+\end{definition}
+
+The infimum is finite, because $(\min\rho_K)B_n\subseteq K\subseteq(\max\rho_K)B_n$ for every star body $K$.
+
+\subsection{Intersection bodies}
+For $g\in C(\Sp)$, and also for Borel functions $g\ge0$ on $\Sp$ (see Remark~\ref{r:borel}), put
+\begin{equation}\label{eq:radon}
+R_0g(u)=\int_{S_u}g\,d\Ha^{n-2},\qquad Rg=\frac{R_0g}{(n-1)\omega_{n-1}},\qquad u\in\Sp .
+\end{equation}
+Thus $R1=1$, and $R$ is the spherical Radon (Funk) transform normalized as in \cite{FNRZ11} and \cite{MSY25}. For $n=2$, $S_u$ consists of two points and $\Ha^0$ is counting measure.
+
+\begin{lemma}\label{l:basic}
+Let $K$ and $L$ be star bodies in $\R^n$.
+\begin{enumerate}
+\item[(a)] $\rho_{IK}=\frac1{n-1}R_0(\rho_K^{n-1})=\omega_{n-1}R(\rho_K^{n-1})$ on $\Sp$.
+\item[(b)] For $g\in C(\Sp)$ the function $R_0g$ is continuous and even. Consequently $IK$ is a well-defined origin-symmetric star body, and $\omega_{n-1}(\min\rho_K)^{n-1}\le\rho_{IK}\le\omega_{n-1}(\max\rho_K)^{n-1}$.
+\item[(c)] If $K\subseteq L$, then $IK\subseteq IL$. Moreover $I(\lambda K)=\lambda^{n-1}IK$ for $\lambda>0$, and $IB_n=\omega_{n-1}B_n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Polar coordinates in the hyperplane $u^\perp$ give
+\[\Ha^{n-1}(K\cap u^\perp)=\int_{S_u}\int_0^{\rho_K(\theta)}r^{n-2}\,dr\,d\Ha^{n-2}(\theta)=\frac1{n-1}R_0(\rho_K^{n-1})(u),\]
+and $\Ha^{n-2}(S_u)=(n-1)\omega_{n-1}$.
+
+(b) $R_0g$ is even because $S_{-u}=S_u$. For continuity, let $u_k\to u$ in $\Sp$; we may assume $u_k\ne-u$. Fix $U\in\Or(n)$ with $Ue_n=u$, and let $V_k\in\Or(n)$ be the rotation in the plane spanned by $u$ and $u_k$ that maps $u$ to $u_k$ and fixes the orthogonal complement of this plane ($V_k=\Id$ if $u_k=u$). Then $\norm{V_k-\Id}=\abs{u_k-u}$, and $V_kU$ maps $S_{e_n}$ isometrically onto $S_{u_k}$. Hence
+\[\abs{R_0g(u_k)-R_0g(u)}\le\int_{S_{e_n}}\abs{g(V_kUw)-g(Uw)}\,d\Ha^{n-2}(w)\to0\]
+by the uniform continuity of $g$. The bounds for $\rho_{IK}$ follow from (a) and $R1=1$. So $\rho_{IK}$ is positive, continuous and even, and the star-shaped set with radial function $\rho_{IK}$ is an origin-symmetric star body.
+
+(c) The first claim holds because $K\cap u^\perp\subseteq L\cap u^\perp$; the other two follow from (a).
+\end{proof}
+
+\subsection{Linear images}
+
+\begin{lemma}[{\cite[Theorem~8.1.6]{Gar06}}]\label{l:linear}
+Let $K\subset\R^n$ be a star body and $A\in\GL(n)$. Then $I(AK)=\abs{\det A}\,A^{-t}IK$.
+\end{lemma}
+
+\begin{proof}
+Fix $u\in\Sp$ and let $v=A^tu/\abs{A^tu}$. Since $\langle Ax,u\rangle=\langle x,A^tu\rangle$, the map $A$ sends $v^\perp$ onto $u^\perp$, so $AK\cap u^\perp=A(K\cap v^\perp)$. Let $F\subset v^\perp$ be a bounded Borel set. The prism $P=\{y+tv:\ y\in F,\ 0\le t\le1\}$ has volume $\Ha^{n-1}(F)$, and $AP=\{y+tAv:\ y\in AF,\ 0\le t\le1\}$ is a prism over $AF\subset u^\perp$ of height $\langle Av,u\rangle=\abs{A^tu}$. Hence $\abs{\det A}\,\Ha^{n-1}(F)=\abs{AP}=\abs{A^tu}\,\Ha^{n-1}(AF)$. With $F=K\cap v^\perp$ and the homogeneity of $\rho_{IK}$ we get
+\[\rho_{I(AK)}(u)=\Ha^{n-1}(A(K\cap v^\perp))=\frac{\abs{\det A}}{\abs{A^tu}}\,\rho_{IK}(v)=\abs{\det A}\,\rho_{IK}(A^tu)=\abs{\det A}\,\rho_{A^{-t}IK}(u),\]
+by \eqref{eq:radial}. This is the radial function of $\abs{\det A}\,A^{-t}IK$.
+\end{proof}
+
+\begin{corollary}\label{c:linear}
+Let $K$ be a star body and $A\in\GL(n)$.
+\begin{enumerate}
+\item[(a)] $I(UK)=U\,IK$ for every $U\in\Or(n)$.
+\item[(b)] For $m\ge0$ put $A^{(m)}=A$ if $m$ is even and $A^{(m)}=A^{-t}$ if $m$ is odd. Then $I^m(AK)=c\,A^{(m)}I^mK$ for a constant $c=c(A,m)>0$ that does not depend on $K$.
+\item[(c)] $\beta(AK)=\beta(K)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) is the case $A=U$ of Lemma~\ref{l:linear}. (b) The case $m=0$ is trivial. If $I^m(AK)=c\,A^{(m)}I^mK$, then Lemmas~\ref{l:basic}(c) and~\ref{l:linear} give $I^{m+1}(AK)=c^{n-1}\abs{\det A^{(m)}}\,(A^{(m)})^{-t}I^{m+1}K$, and $(A^{(m)})^{-t}=A^{(m+1)}$. (c) $\abs{AK}=\abs{\det A}\abs K$ and $\abs{I(AK)}=\abs{\det A}^n\abs{\det A}^{-1}\abs{IK}$.
+\end{proof}
+
+\subsection{Lutwak's identity}
+
+\begin{lemma}\label{l:selfadj}
+For all $f,g\in C(\Sp)$,
+\[\int_{\Sp}f\,R_0g\,d\sigma=\int_{\Sp}g\,R_0f\,d\sigma .\]
+\end{lemma}
+
+\begin{proof}
+For $0<\eps<1$ and $u\in\Sp$ let
+\[G_\eps(u)=\frac1{2\eps}\int_{\Sp}g(\theta)\,\one\{\abs{\langle\theta,u\rangle}<\eps\}\,d\sigma(\theta),\]
+and define $F_\eps$ in the same way with $f$ in place of $g$. By Fubini's theorem and the symmetry of the kernel $\one\{\abs{\langle\theta,u\rangle}<\eps\}$ in $(\theta,u)$, $\int fG_\eps\,d\sigma=\int gF_\eps\,d\sigma$. It therefore suffices to show that $G_\eps\to R_0g$ uniformly on $\Sp$ as $\eps\to0$ (and likewise $F_\eps\to R_0f$).
+
+Fix $u$ and write $\theta=tu+\sqrt{1-t^2}\,w$ with $t\in(-1,1)$ and $w\in S_u$. In these coordinates $d\sigma(\theta)=(1-t^2)^{(n-3)/2}\,dt\,d\Ha^{n-2}(w)$, so
+\[G_\eps(u)-R_0g(u)=\int_{S_u}\frac1{2\eps}\int_{-\eps}^{\eps}\Big[g\big(tu+\sqrt{1-t^2}\,w\big)(1-t^2)^{\frac{n-3}2}-g(w)\Big]\,dt\,d\Ha^{n-2}(w).\]
+Since $\abs{tu+\sqrt{1-t^2}\,w-w}\le\abs t+\big(1-\sqrt{1-t^2}\big)\le2\abs t$, the integrand is bounded by $\varpi(2\eps)+\norm g_\infty\max_{\abs t\le\eps}\abs{(1-t^2)^{(n-3)/2}-1}$, where $\varpi$ is the modulus of continuity of $g$. Hence $\sup_u\abs{G_\eps(u)-R_0g(u)}\to0$.
+\end{proof}
+
+\begin{corollary}[{\cite{Lut88}}]\label{c:lutwak}
+For star bodies $K$ and $L$, $\Vt(K,IL)=\Vt(L,IK)$. In particular $\Vt(K,I^2K)=\abs{IK}$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{l:basic}(a), $\Vt(K,IL)=\frac1{n(n-1)}\int\rho_K^{n-1}R_0(\rho_L^{n-1})\,d\sigma$, which is symmetric in $K$ and $L$ by Lemma~\ref{l:selfadj}. With $L=IK$ we get $\Vt(K,I^2K)=\Vt(IK,IK)=\abs{IK}$.
+\end{proof}
+
+\begin{lemma}[dual Minkowski inequality]\label{l:dualmink}
+For star bodies $K$ and $L$, $\Vt(K,L)^n\le\abs K^{n-1}\abs L$, with equality if and only if $L=\lambda K$ for some $\lambda>0$.
+\end{lemma}
+
+\begin{proof}
+H\"older's inequality with exponents $\frac n{n-1}$ and $n$ gives $\int\rho_K^{n-1}\rho_L\,d\sigma\le(\int\rho_K^n\,d\sigma)^{(n-1)/n}(\int\rho_L^n\,d\sigma)^{1/n}$, which is the inequality by \eqref{eq:vol} and \eqref{eq:V1}. Equality holds if and only if $\rho_L^n$ is a constant multiple of $\rho_K^n$ almost everywhere, hence everywhere, since both functions are continuous and positive.
+\end{proof}
+
+\subsection{The Banach--Mazur distance}
+
+\begin{lemma}\label{l:bm}
+Let $K$, $L$ and $M$ be star bodies in $\R^n$.
+\begin{enumerate}
+\item[(a)] $1\le\dBM(K,L)=\dBM(L,K)<\infty$; $\dBM(SK,TL)=\dBM(K,L)$ for $S,T\in\GL(n)$; and $\dBM(K,M)\le\dBM(K,L)\,\dBM(L,M)$.
+\item[(b)] $\dBM(IK,IL)\le\dBM(K,L)^{n-1}$.
+\item[(c)] $\abs{\log\beta(K)-\log\beta(L)}\le n(n-1)\log\dBM(K,L)$.
+\item[(d)] If $K_k$ are star bodies and $\rho_{K_k}\to\rho_K$ uniformly on $\Sp$, then $\dBM(K_k,K)\to1$.
+\item[(e)] $\dBM(K,B_n)=\inf\{s\ge1:\ E\subseteq K\subseteq sE$ for some centred ellipsoid $E\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $aK\subseteq TL\subseteq bK$, then $aK\subseteq bK$, so $a\le b$; moreover $b^{-1}L\subseteq T^{-1}K\subseteq a^{-1}L$, and $aSK\subseteq ST(T')^{-1}(T'L)\subseteq bSK$ for every $T'\in\GL(n)$. This gives the first two claims. If also $a'L\subseteq T'M\subseteq b'L$, then $aa'K\subseteq a'TL\subseteq TT'M\subseteq b'TL\subseteq bb'K$, which gives the third.
+
+(b) If $aK\subseteq TL\subseteq bK$, then $a^{n-1}IK\subseteq I(TL)\subseteq b^{n-1}IK$ by Lemma~\ref{l:basic}(c), and $I(TL)=\abs{\det T}\,T^{-t}IL$ is a linear image of $IL$ by Lemma~\ref{l:linear}.
+
+(c) If $aK\subseteq TL\subseteq bK$, then $a^n\abs K\le\abs{TL}\le b^n\abs K$ and, by Lemma~\ref{l:basic}(c), $a^{n(n-1)}\abs{IK}\le\abs{I(TL)}\le b^{n(n-1)}\abs{IK}$. Hence $(a/b)^{n(n-1)}\beta(K)\le\beta(TL)\le(b/a)^{n(n-1)}\beta(K)$, and $\beta(TL)=\beta(L)$ by Corollary~\ref{c:linear}(c).
+
+(d) Let $r=\min\rho_K>0$ and $\eps_k=r^{-1}\max_{\Sp}\abs{\rho_{K_k}-\rho_K}$. For $\eps_k<1$ we have $(1-\eps_k)\rho_K\le\rho_{K_k}\le(1+\eps_k)\rho_K$, so $\dBM(K_k,K)\le(1+\eps_k)/(1-\eps_k)\to1$.
+
+(e) If $aK\subseteq TB_n\subseteq bK$, then $E=b^{-1}TB_n$ is a centred ellipsoid with $E\subseteq K\subseteq(b/a)E$. Conversely, if $E=AB_n\subseteq K\subseteq sE$, then $s^{-1}K\subseteq AB_n\subseteq K$.
+\end{proof}
+
+\subsection{Spherical harmonics}\label{ss:harmonics}
+We use the following standard facts; see \cite[Chapter~IV, \S2]{SW71} and \cite[Chapter~3]{Gro96}. Let $\Y_k$ be the space of spherical harmonics of degree $k$ on $\Sp$, that is, of restrictions to $\Sp$ of homogeneous harmonic polynomials of degree $k$. All functions are real-valued, $\norm\cdot$ is the norm of $L^2(\Sp)=L^2(\Sp,\sigma)$, and $\langle\cdot,\cdot\rangle$ also denotes its inner product.
+\begin{enumerate}
+\item[(H1)] $L^2(\Sp)$ is the orthogonal direct sum of the spaces $\Y_k$, $k\ge0$; we write $g=\sum_kg_k$ with $g_k\in\Y_k$. Every $Y\in\Y_k$ satisfies $Y(-x)=(-1)^kY(x)$.
+\item[(H2)] $N_k=\dim\Y_k$ satisfies $N_k\le C_n(1+k)^{n-2}$ for a constant $C_n$.
+\item[(H3)] (Addition theorem.) If $Y_{k,1},\dots,Y_{k,N_k}$ is an orthonormal basis of $\Y_k$, then $\sum_iY_{k,i}(x)^2=N_k/\sigma(\Sp)$ for every $x\in\Sp$. Hence $\norm Y_\infty\le(N_k/\sigma(\Sp))^{1/2}\norm Y$ for $Y\in\Y_k$.
+\item[(H4)] $\Delta_SY=-k(k+n-2)Y$ for $Y\in\Y_k$, where $\Delta_S$ is the Laplace--Beltrami operator. Hence, by Green's formula on $\Sp$, $\int_{\Sp}\langle\nabla_Sf,\nabla_SY\rangle\,d\sigma=k(k+n-2)\langle f,Y\rangle$ for $f\in C^1(\Sp)$ and $Y\in\Y_k$, where $\nabla_S$ is the spherical gradient.
+\item[(H5)] $Y\circ U\in\Y_k$ for $Y\in\Y_k$ and $U\in\Or(n)$; the map $f\mapsto f\circ U$ is unitary on $L^2(\Sp)$, so $(f\circ U)_k=f_k\circ U$.
+\item[(H6)] (Funk--Hecke formula, \cite[Lemma~3.4.7]{Gro96}, \cite[(2.1)]{FNRZ11}.) $RY=\mu_{n,k}Y$ for $Y\in\Y_k$, where $\mu_{n,k}=0$ for odd $k$ and, for even $k$, $\mu_{n,k}=(-1)^{k/2}v_{n,k}$ with
+\[v_{n,0}=1,\qquad v_{n,k}=\frac{1\cdot3\cdots(k-1)}{(n-1)(n+1)\cdots(n+k-3)}\quad(k\ge2).\]
+\item[(H7)] For $g\in L^2(\Sp)$ the series $u(x)=\sum_k\abs x^kg_k(x/\abs x)$ converges, together with all its derivatives, locally uniformly in the open unit ball $B_n^\circ$, and $u$ is harmonic there; it is the Poisson integral of $g$.
+\end{enumerate}
+
+\begin{lemma}\label{l:multipliers}
+\begin{enumerate}
+\item[(a)] $0<v_{n,2l}\le\big(\frac{n-1}{1+2l}\big)^{(n-2)/2}$ for all $l\ge0$; hence $\abs{\mu_{n,k}}\le(n-1)^{(n-2)/2}(1+k)^{-(n-2)/2}$ for all $k\ge0$.
+\item[(b)] $\norm{Rg}\le\norm g$ for $g\in C(\Sp)$, so $R$ extends to a bounded operator on $L^2(\Sp)$, and $Rg=\sum_k\mu_{n,k}g_k$.
+\item[(c)] If $g\in L^2(\Sp)$ is even and $Rg=0$, then $g=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $v_{n,2l}=\prod_{i=1}^l\big(1-\frac{n-2}{n+2i-3}\big)$. Since $\log(1-x)\le-x$ and $x\mapsto(n+2x-3)^{-1}$ is decreasing,
+\[\log v_{n,2l}\le-(n-2)\sum_{i=1}^l\frac1{n+2i-3}\le-(n-2)\int_1^{l+1}\frac{dx}{n+2x-3}=-\frac{n-2}2\log\frac{n+2l-1}{n-1},\]
+and $n+2l-1\ge1+2l$. (b) Jensen's inequality for the probability measure $\Ha^{n-2}/((n-1)\omega_{n-1})$ on $S_u$ gives $(Rg)^2\le R(g^2)$, and $\int R(g^2)\,d\sigma=\int g^2\,R1\,d\sigma=\int g^2\,d\sigma$ by Lemma~\ref{l:selfadj}. The formula for $Rg$ follows from (H6) and the boundedness of $R$. (c) By (H1) the odd components of $g$ vanish, and by (b) and (H6), $v_{n,k}g_k=0$ for even $k$, so $g_k=0$ by (a).
+\end{proof}
+
+\section{The monotone quantity and periodic points}\label{s:periodic}
+
+\begin{lemma}\label{l:mono}
+For every star body $K\subset\R^n$, $n\ge2$,
+\begin{equation}\label{eq:mono}
+\abs{IK}^n\le\abs K^{n-1}\abs{I^2K},
+\end{equation}
+with equality if and only if $I^2K=cK$ for some $c>0$. Equivalently, $\beta(K)\le\beta(IK)$, with equality if and only if $I^2K=cK$ for some $c>0$.
+\end{lemma}
+
+\begin{proof}
+By Corollary~\ref{c:lutwak} and Lemma~\ref{l:dualmink},
+\[\abs{IK}=\Vt(K,I^2K)\le\abs K^{(n-1)/n}\abs{I^2K}^{1/n},\]
+with equality if and only if $I^2K=cK$ for some $c>0$. This is \eqref{eq:mono}, and $\beta(IK)/\beta(K)=\abs{K}^{n-1}\abs{I^2K}/\abs{IK}^n$.
+\end{proof}
+
+\begin{remark}\label{r:n2}
+For $n=2$, $\rho_{IK}(u)=\rho_K(v)+\rho_K(-v)$ for $v\perp u$, hence $\rho_{I^2K}(u)=2(\rho_K(u)+\rho_K(-u))$. If $I^2K=cK$, then $\rho_K(-u)=(c/2-1)\rho_K(u)$ for all $u$; applying this twice gives $c=4$ and $K=-K$. So for $n=2$ equality holds in \eqref{eq:mono} if and only if $K$ is origin-symmetric. For $n\ge3$ it holds if and only if $K$ is a centred ellipsoid, by \cite[Theorem~1.1]{MSY25}.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~A]
+Let $K_j=I^jK$; by Lemma~\ref{l:basic}(b) these are star bodies. By Lemma~\ref{l:mono} and Corollary~\ref{c:linear}(c),
+\[\beta(K)\le\beta(K_1)\le\dots\le\beta(K_m)=\beta(TK)=\beta(K).\]
+Hence $\beta(K)=\beta(IK)$, and Lemma~\ref{l:mono} gives $I^2K=cK$ for some $c>0$. By \cite[Theorem~1.1]{MSY25}, $K$ is a centred ellipsoid.
+\end{proof}
+
+The proof shows more: if $n\ge3$ and $\beta(I^mK)=\beta(K)$ for some $m\ge1$, then $K$ is a centred ellipsoid. Conversely, every centred ellipsoid solves $I^mK=TK$ for suitable $T$, by Lemma~\ref{l:ellipsoid} below.
+
+\begin{proof}[Proof of Corollary~\ref{c:answer}]
+If $[L]\in\mathbb S_d$ is a fixed or periodic point of $\mathcal I$, then $I^mL=TL$ for some $m\ge1$ and $T\in\GL(d)$, so $L$ is a centred ellipsoid by Theorem~A and $[L]=[B_d]$. Conversely $IB_d=\omega_{d-1}B_d$. If the bodies in $\mathbb S_d$ are allowed to be bounded star-shaped Borel sets of positive volume, with equality up to null sets, the same conclusion follows from Remark~\ref{r:borel}.
+\end{proof}
+
+\begin{remark}[Borel sets]\label{r:borel}
+For a bounded Borel function $\rho\ge0$ on $\Sp$ let $K_\rho=\{r\theta:\ \theta\in\Sp,\ 0\le r\le\rho(\theta)\}$. This is a bounded star-shaped Borel set with radial function $\rho$, and every star body is of this form. Define $IK_\rho$ as the set $K_{\rho'}$ with $\rho'(u)=\Ha^{n-1}(K_\rho\cap u^\perp)=\frac1{n-1}R_0(\rho^{n-1})(u)$ (polar coordinates in $u^\perp$). We claim: \emph{if $n\ge3$, $\abs{K_\rho}>0$, and $I^mK_\rho$ and $TK_\rho$ coincide up to a null set for some $m\ge1$ and $T\in\GL(n)$, then $K_\rho$ coincides up to a null set with a centred ellipsoid.} We write $K=K_\rho$ and $\rho_L$ for the radial function of a set $L$ of this form; two such sets coincide up to a null set if and only if their radial functions agree $\sigma$-almost everywhere, by polar coordinates.
+
+\emph{Measurability and Lemma~\ref{l:selfadj} for Borel functions.} For $u\in\Sp\setminus\{e_n\}$ let $E(u)$ be the reflection in the hyperplane orthogonal to $e_n-u$, and $E(e_n)=\Id$. Then $u\mapsto E(u)\in\Or(n)$ is Borel and $E(u)e_n=u$, so $E(u)$ maps $S_{e_n}$ onto $S_u$. For a Borel function $F\ge0$ on $\Sp\times\Sp$, Tonelli's theorem applied to $(u,w)\mapsto F(u,E(u)w)$ on $\Sp\times S_{e_n}$ shows that $u\mapsto\int_{S_u}F(u,\theta)\,d\Ha^{n-2}(\theta)$ is Borel. Let $\mu$ be the image of $\sigma\otimes\Ha^{n-2}|_{S_{e_n}}$ under $(u,w)\mapsto(u,E(u)w)$, a finite Borel measure on $\Sp\times\Sp$, and let $\mu'$ be its image under $(u,\theta)\mapsto(\theta,u)$. By Lemma~\ref{l:selfadj}, $\int f(u)g(\theta)\,d\mu=\int f(u)g(\theta)\,d\mu'$ for $f,g\in C(\Sp)$, hence, by the Stone--Weierstrass theorem, for all continuous functions on $\Sp\times\Sp$, and so $\mu=\mu'$. Consequently $\int fR_0g\,d\sigma=\int gR_0f\,d\sigma$ for all Borel functions $f,g\ge0$ on $\Sp$.
+
+\emph{Null sets.} If $N\subset\Sp$ is $\sigma$-null, then, taking $f\equiv1$ and $g=\one_N$, $\int_{\Sp}\Ha^{n-2}(N\cap S_u)\,d\sigma(u)=(n-1)\omega_{n-1}\sigma(N)=0$, so $\Ha^{n-2}(N\cap S_u)=0$ for almost every $u$. Hence $\rho'$ depends only on the almost-everywhere class of $\rho$: if $\rho_1=\rho_2$ almost everywhere, then $\rho_1'=\rho_2'$ almost everywhere.
+
+\emph{Positivity.} Each $I^jK$ has a bounded Borel radial function, and $\abs{I^jK}>0$. Indeed, if $\abs K>0$, then
+\[\int\rho_{IK}\,d\sigma=\frac1{n-1}\int\rho_K^{n-1}R_01\,d\sigma=\omega_{n-1}\int\rho_K^{n-1}\,d\sigma>0,\]
+and $(\int\rho_{IK}\,d\sigma)^n\le\sigma(\Sp)^{n-1}\int\rho_{IK}^n\,d\sigma$.
+
+\emph{The chain.} The proofs of Corollary~\ref{c:lutwak}, Lemma~\ref{l:dualmink} and Lemma~\ref{l:mono} apply verbatim, with the equality case $\rho_{I^2K}=c\rho_K$ almost everywhere, and the proof of Lemma~\ref{l:linear} applies to Borel sets, so $\beta(TK)=\beta(K)$. Since $\rho_{I^mK}=\rho_{TK}$ almost everywhere, the previous paragraph gives $\rho_{I^{m+1}K}=\rho_{I(TK)}$ almost everywhere, so $\beta(I^mK)=\beta(TK)=\beta(K)$. As in the proof of Theorem~A, $I^2K=cK$ up to a null set. By \cite[Remark~1.4]{MSY25}, $K$ can be modified on a null set so that it becomes a centred ellipsoid.
+\end{remark}
+
+\section{Twisted equations}\label{s:twist}
+
+The first result removes the twist without using \cite{MSY25}.
+
+\begin{proposition}\label{p:twistfree}
+Let $n\ge2$ and let $K\subset\R^n$ be a star body.
+\begin{enumerate}
+\item[(a)] If $I^mK=TK$ for some $m\ge1$ and $T\in\GL(n)$, then $I^2K=cK$ for some $c>0$.
+\item[(b)] If $I^2K=TK$ for some $T\in\GL(n)$, then $I^2K=\abs{\det T}^{1/n}K$.
+\item[(c)] If $I^2K=cRK$ for some $c>0$ and $R\in\Or(n)$, then $RK=K$ and $R(IK)=IK$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The chain of inequalities in the proof of Theorem~A does not use $n\ge3$; it gives $\beta(K)=\beta(IK)$, and Lemma~\ref{l:mono} gives $I^2K=cK$. (b) By (a), $TK=I^2K=c'K$ for some $c'>0$; comparing volumes, $\abs{\det T}\abs K=c'^n\abs K$. (c) By (b) with $T=cR$ we get $cRK=I^2K=cK$, so $RK=K$, and $R(IK)=I(RK)=IK$ by Corollary~\ref{c:linear}(a).
+\end{proof}
+
+For $n=2$ every origin-symmetric star body satisfies $I^2K=4K$ (Remark~\ref{r:n2}); part~(c) shows that a twist by a rotation produces no further solutions even in the plane. For $n\ge3$, part~(a) reduces Theorem~A to the case $I^2K=cK$ of \cite[Theorem~1.1]{MSY25} without any information on $T$. We now determine the twists that occur when $n\ge3$.
+
+\begin{lemma}\label{l:ellipsoid}
+Let $n\ge3$, $A\in\GL(n)$ and $m\ge0$, and let $A^{(m)}$ be as in Corollary~\ref{c:linear}(b). Then $I^m(AB_n)=c_m(A)\,A^{(m)}B_n$, where
+\[c_m(A)=\omega_{n-1}^{e_m}\abs{\det A}^{f_m},\qquad e_m=\frac{(n-1)^m-1}{n-2},\qquad f_m=\frac{(n-1)^m-(-1)^m}{n}.\]
+\end{lemma}
+
+\begin{proof}
+For $m=0$ both exponents vanish. If the formula holds for $m$, then by Lemmas~\ref{l:basic}(c) and~\ref{l:linear},
+\[I^{m+1}(AB_n)=c_m(A)^{n-1}\abs{\det A^{(m)}}\,(A^{(m)})^{-t}IB_n=c_m(A)^{n-1}\abs{\det A}^{(-1)^m}\omega_{n-1}\,A^{(m+1)}B_n .\]
+So it suffices that $e_{m+1}=(n-1)e_m+1$ and $f_{m+1}=(n-1)f_m+(-1)^m$, which is a direct computation.
+\end{proof}
+
+\begin{proposition}\label{p:solutions}
+Let $n\ge3$, $m\ge1$ and $T\in\GL(n)$, and put $N=(n-1)^m-1\ge1$.
+\begin{enumerate}
+\item[(a)] A star body $K$ satisfies $I^mK=TK$ if and only if $K=AB_n$ for some $A\in\GL(n)$ such that $T=c_m(A)\,A^{(m)}VA^{-1}$ for some $V\in\Or(n)$.
+\item[(b)] The equation $I^mK=TK$ has a solution if and only if $T=\lambda A^{(m)}VA^{-1}$ for some $\lambda>0$, $A\in\GL(n)$ and $V\in\Or(n)$. For such a representation, a dilate $sAB_n$ $(s>0)$ is a solution if and only if $s^N=\lambda/c_m(A)$; in particular $AB_n$ itself is a solution if and only if $\lambda=c_m(A)$.
+\item[(c)] Every solution $E$ has volume $\abs E=\omega_n\,\omega_{n-1}^{-n/(n-2)}\abs{\det T}^{1/N}$. If $m$ is even, then $\lambda=\abs{\det T}^{1/n}$ in every representation as in~(b).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) If $T=c_m(A)A^{(m)}VA^{-1}$, then by Lemma~\ref{l:ellipsoid} and $VB_n=B_n$,
+\[I^m(AB_n)=c_m(A)A^{(m)}VB_n=c_m(A)A^{(m)}VA^{-1}(AB_n)=T(AB_n).\]
+Conversely, if $I^mK=TK$, then $K=AB_n$ for some $A\in\GL(n)$ by Theorem~A, and Lemma~\ref{l:ellipsoid} gives $c_m(A)A^{(m)}B_n=TAB_n$. Thus $V=c_m(A)^{-1}(A^{(m)})^{-1}TA$ satisfies $VB_n=B_n$; since $B_n$ is the unit ball of the Euclidean norm, $V$ preserves the norm, so $V\in\Or(n)$, and $T=c_m(A)A^{(m)}VA^{-1}$.
+
+(b) The ``only if'' part follows from (a). For the rest, let $T=\lambda A^{(m)}VA^{-1}$ and $s>0$. Then $T=\lambda_s(sA)^{(m)}V(sA)^{-1}$ with $\lambda_s=\lambda$ if $m$ is even and $\lambda_s=\lambda s^2$ if $m$ is odd. If also $T=c\,(sA)^{(m)}V'(sA)^{-1}$ with $c>0$ and $V'\in\Or(n)$, then $\lambda_sV=cV'$, and taking absolute values of determinants gives $c=\lambda_s$. Hence, by (a), $sAB_n$ is a solution if and only if $c_m(sA)=\lambda_s$. Since $c_m(sA)=s^{nf_m}c_m(A)$, and $nf_m=N$ for even $m$ and $nf_m=N+2$ for odd $m$, this condition reads $s^Nc_m(A)=\lambda$ in both cases. As $N\ge1$, it determines $s$ uniquely.
+
+(c) Let $E=AB_n$ be a solution, with $T=c_m(A)A^{(m)}VA^{-1}$ as in (a). Then $\abs{\det T}=c_m(A)^n\abs{\det A}^{(-1)^m-1}=\omega_{n-1}^{ne_m}\abs{\det A}^{nf_m+(-1)^m-1}=\omega_{n-1}^{ne_m}\abs{\det A}^N$. Since $e_m/N=1/(n-2)$, this gives $\abs{\det A}=\omega_{n-1}^{-n/(n-2)}\abs{\det T}^{1/N}$ and $\abs E=\omega_n\abs{\det A}$. If $m$ is even, then $\abs{\det T}=\lambda^n\abs{\det V}=\lambda^n$ for every representation $T=\lambda AVA^{-1}$.
+\end{proof}
+
+So a matrix $T=\lambda A^{(m)}VA^{-1}$ always admits a solution, but $AB_n$ is a solution only for the value $\lambda=c_m(A)$; in general the solution among the dilates of $AB_n$ is the one with the volume given in~(c).
+
+\begin{corollary}\label{c:admissible}
+Let $n\ge3$ and $T\in\GL(n)$.
+\begin{enumerate}
+\item[(a)] If $m\ge2$ is even, then $I^mK=TK$ has a solution if and only if $T$ is diagonalizable over $\C$ and all its eigenvalues have modulus $\abs{\det T}^{1/n}$.
+\item[(b)] If $m$ is odd, then $I^mK=TK$ has a solution if and only if $T$ is congruent to an orthogonal matrix, that is, $A^tTA\in\Or(n)$ for some $A\in\GL(n)$. In this case the cosquare $T^{-t}T$ is similar to an orthogonal matrix; in particular it is diagonalizable over $\C$ and all its eigenvalues have modulus~$1$.
+\item[(c)] If the symmetric part $\frac12(T+T^t)$ is positive definite or negative definite, then $I^mK=TK$ has a solution for every odd $m$.
+\item[(d)] Let $n=3$ and $T=\begin{pmatrix}1&2&0\\0&-1&0\\0&0&1\end{pmatrix}$. Then $I^mK=TK$ has a solution for every even $m$ and for no odd $m$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) By Proposition~\ref{p:solutions}(b),(c), a solution exists if and only if $\abs{\det T}^{-1/n}T=AVA^{-1}$ for some $A\in\GL(n)$ and $V\in\Or(n)$. An orthogonal matrix is diagonalizable over $\C$ with eigenvalues of modulus $1$, so this condition implies the stated one. Conversely, if $T$ is diagonalizable over $\C$ with all eigenvalues of modulus $\mu=\abs{\det T}^{1/n}$, then the real Jordan form of $\mu^{-1}T$ is block diagonal with blocks $(\pm1)$ and $\begin{pmatrix}\cos\varphi&-\sin\varphi\\ \sin\varphi&\cos\varphi\end{pmatrix}$, which is an orthogonal matrix.
+
+(b) By Proposition~\ref{p:solutions}(b), a solution exists if and only if $T=\lambda A^{-t}VA^{-1}$, that is, $A^tTA=\lambda V$; replacing $A$ by $\lambda^{-1/2}A$, this means that $A^tTA\in\Or(n)$ for some $A$. If $A^tTA=W\in\Or(n)$, then $T=A^{-t}WA^{-1}$, $T^{-t}=AW^{-t}A^t=AWA^t$, and $T^{-t}T=AW^2A^{-1}$.
+
+(c) Replacing $T$ by $-T$ if necessary (note that $A^tTA\in\Or(n)$ if and only if $A^t(-T)A\in\Or(n)$), we may assume that $S=\frac12(T+T^t)$ is positive definite. Write $S=PP^t$ with $P\in\GL(n)$. Then $P^{-1}TP^{-t}=\Id+W$ with $W=P^{-1}\frac12(T-T^t)P^{-t}$ skew-symmetric. There is $Q\in\Or(n)$ such that $Q^tWQ$ is block diagonal with blocks $\begin{pmatrix}0&a_j\\-a_j&0\end{pmatrix}$ and zeros, so $Q^t(\Id+W)Q$ is block diagonal with blocks $\begin{pmatrix}1&a_j\\-a_j&1\end{pmatrix}=\sqrt{1+a_j^2}\,U_j$, $U_j\in\Or(2)$, and ones. Let $\Delta$ be the diagonal matrix with entries $(1+a_j^2)^{-1/4}$ in the positions of the $j$-th block and $1$ elsewhere. With $A=P^{-t}Q\Delta$ we get $A^tTA=\Delta Q^t(\Id+W)Q\Delta\in\Or(n)$, and (b) applies.
+
+(d) $T^2=\Id$, so $T$ is diagonalizable with eigenvalues $\pm1$, and $\abs{\det T}=1$; by (a) a solution exists for every even $m$. Since $(T^t)^2=\Id$, we have $T^{-t}T=T^tT=\begin{pmatrix}1&2&0\\2&5&0\\0&0&1\end{pmatrix}$, whose eigenvalues are $3\pm2\sqrt2$ and $1$. By (b) there is no solution for odd $m$.
+\end{proof}
+
+\section{Dynamics on origin-symmetric convex bodies}\label{s:convex}
+
+\section{Dynamics on star bodies}\label{s:star}
+
+\section{What the monotone quantity does not detect}\label{s:limits}
+
+\section{Numerical evidence}\label{s:numerics}
+
+\section{Open problems}\label{s:open}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{FNRZ11}
+
+\bibitem[AK15]{AK15}
+M.~A. Alfonseca and J.~Kim, \emph{On the local convexity of intersection bodies of revolution}, Canad. J. Math. \textbf{67} (2015), no.~1, 3--27.
+
+\bibitem[Bus49]{Bus49}
+H.~Busemann, \emph{A theorem on convex bodies of the Brunn--Minkowski type}, Proc. Nat. Acad. Sci. U.S.A. \textbf{35} (1949), 27--31.
+
+\bibitem[Bus53]{Bus53}
+H.~Busemann, \emph{Volume in terms of concurrent cross-sections}, Pacific J. Math. \textbf{3} (1953), 1--12.
+
+\bibitem[FNRZ10]{FNRZ10}
+A.~Fish, F.~Nazarov, D.~Ryabogin, and A.~Zvavitch, \emph{The unit ball is an attractor of the intersection body operator}, preprint, arXiv:1003.4056, 2010.
+
+\bibitem[FNRZ11]{FNRZ11}
+A.~Fish, F.~Nazarov, D.~Ryabogin, and A.~Zvavitch, \emph{The unit ball is an attractor of the intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642.
+
+\bibitem[Gar06]{Gar06}
+R.~J. Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia of Mathematics and its Applications, vol.~58, Cambridge University Press, Cambridge, 2006.
+
+\bibitem[Gro96]{Gro96}
+H.~Groemer, \emph{Geometric Applications of Fourier Series and Spherical Harmonics}, Encyclopedia of Mathematics and its Applications, vol.~61, Cambridge University Press, Cambridge, 1996.
+
+\bibitem[Joh48]{Joh48}
+F.~John, \emph{Extremum problems with inequalities as subsidiary conditions}, in: Studies and Essays Presented to R.~Courant on his 60th Birthday, Interscience, New York, 1948, pp.~187--204.
+
+\bibitem[Lin26]{Lin26}
+Y.~Lin, \emph{Fixed and periodic points of bi-dual intersection operators}, preprint, arXiv:2611.23812, 2026.
+
+\bibitem[LX25]{LX25}
+C.~Lin and G.~Xiong, \emph{Fixed and periodic points of the intersection body operators of lower orders}, preprint, arXiv:2510.26381, 2025.
+
+\bibitem[Lut88]{Lut88}
+E.~Lutwak, \emph{Intersection bodies and dual mixed volumes}, Adv. Math. \textbf{71} (1988), 232--261.
+
+\bibitem[LZ97]{LZ97}
+E.~Lutwak and G.~Zhang, \emph{Blaschke--Santal\'o inequalities}, J. Differential Geom. \textbf{47} (1997), no.~1, 1--16.
+
+\bibitem[MSY25]{MSY25}
+E.~Milman, S.~Shabelman, and A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558.
+
+\bibitem[Sch87]{Sch87}
+R.~Schneider, \emph{Geometric inequalities for Poisson processes of convex bodies and cylinders}, Results Math. \textbf{11} (1987), 165--185.
+
+\bibitem[Sch14]{Sch14}
+R.~Schneider, \emph{Convex Bodies: the Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia of Mathematics and its Applications, vol.~151, Cambridge University Press, Cambridge, 2014.
+
+\bibitem[Spe26]{Spe26}
+S.~Spektor, \emph{Quantitative stability of the intersection body operator near the ball, and the dynamical origin of the two-dimensional degeneracy}, preprint, arXiv:2607.09412, 2026.
+
+\bibitem[SW71]{SW71}
+E.~M. Stein and G.~Weiss, \emph{Introduction to Fourier Analysis on Euclidean Spaces}, Princeton University Press, Princeton, NJ, 1971.
+
+\bibitem[SZ17]{SZ17}
+C.~Saroglou and A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), no.~2, 613--630.
+
+\bibitem[WWL15]{WWL15}
+B.~Wei, W.~Wang, and F.~Lu, \emph{Inequalities for radial Blaschke--Minkowski homomorphisms}, Ann. Polon. Math. \textbf{113} (2015), no.~3, 243--253.
+
+\end{thebibliography}
+
+\end{document}

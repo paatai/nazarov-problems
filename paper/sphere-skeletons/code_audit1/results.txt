@@ -1,0 +1,38 @@
+# Audit 1 numerics output (evidence only). Single-threaded runs of 2026-12-07.
+## platonic.py
+tetrahedron: N=4 critical points=10 M=4 S=6 (5N-10=10, 2N-4=4); Fatou maxima=4; min ||R'|-1|=0.732
+   edge-midpoint Hessian eigenvalues [-2.732052  0.732049] expected [-2.732051  0.732051]
+   G_A edges = polytope edges: True; K_A simple (no loops, no multi-edges): True; K_A vertex degrees [np.int64(3)]; #K edges 6, failures 0
+octahedron: N=6 critical points=20 M=8 S=12 (5N-10=20, 2N-4=8); Fatou maxima=8; min ||R'|-1|=0.667
+   edge-midpoint Hessian eigenvalues [-3.999998  1.000002] expected [-4.  1.]
+   G_A edges = polytope edges: True; K_A simple (no loops, no multi-edges): True; K_A vertex degrees [np.int64(3)]; #K edges 12, failures 0
+icosahedron: N=12 critical points=50 M=20 S=30 (5N-10=50, 2N-4=20); Fatou maxima=20; min ||R'|-1|=0.640
+   edge-midpoint Hessian eigenvalues [-7.91935   1.919349] expected [-7.91935  1.91935]
+   G_A edges = polytope edges: True; K_A simple (no loops, no multi-edges): True; K_A vertex degrees [np.int64(3)]; #K edges 30, failures 0
+## sampling.py (N nsamples seed) and search.py 4 20 17
+N=3 samples=20000 seed=11 rejected=0 M-histogram={1: 19119, 2: 881} max M=2 (2N-4=2) Fatou mismatches (first 500)=0 N=3,M=2 types={'theta': 881}
+N=4 samples=6000 seed=12 rejected=0 M-histogram={1: 5478, 2: 515, 3: 4, 4: 3} max M=4 (2N-4=4) Fatou mismatches (first 500)=0
+N=5 samples=4000 seed=13 rejected=1 M-histogram={1: 3431, 2: 554, 3: 12, 4: 2} max M=4 (2N-4=6) Fatou mismatches (first 500)=0
+N=6 samples=3000 seed=14 rejected=0 M-histogram={1: 2431, 2: 539, 3: 28, 4: 2} max M=4 (2N-4=8) Fatou mismatches (first 500)=0
+N=7 samples=2000 seed=15 rejected=1 M-histogram={1: 1582, 2: 380, 3: 34, 4: 3} max M=4 (2N-4=10) Fatou mismatches (first 500)=0
+N=8 samples=1500 seed=16 rejected=3 M-histogram={1: 1090, 2: 371, 3: 34, 4: 2} max M=4 (2N-4=12) Fatou mismatches (first 500)=0
+N=4: best M=4 (2N-4=4), violations=0
+N=5: best M=4 (2N-4=6), violations=0
+N=6: best M=8 (2N-4=8), violations=0
+N=7: best M=7 (2N-4=10), violations=0
+N=8: best M=10 (2N-4=12), violations=0
+N=9: best M=11 (2N-4=14), violations=0
+N=10: best M=12 (2N-4=16), violations=0
+N=11: best M=11 (2N-4=18), violations=0
+N=12: best M=12 (2N-4=20), violations=0
+N=13: best M=16 (2N-4=22), violations=0
+N=14: best M=16 (2N-4=24), violations=0
+N=15: best M=17 (2N-4=26), violations=0
+N=16: best M=19 (2N-4=28), violations=0
+N=17: best M=19 (2N-4=30), violations=0
+N=18: best M=22 (2N-4=32), violations=0
+N=19: best M=20 (2N-4=34), violations=0
+N=20: best M=23 (2N-4=36), violations=0
+evaluations=1275, Poincare-Hopf failures (discarded)=0
+best M: {4: 4, 5: 4, 6: 8, 7: 7, 8: 10, 9: 11, 10: 12, 11: 11, 12: 12, 13: 16, 14: 16, 15: 17, 16: 19, 17: 19, 18: 22, 19: 20, 20: 23}
+N=7 samples=3000 seed=25 rejected=4 M-histogram={1: 2285, 2: 663, 3: 41, 4: 6, 5: 1} max M=5 (2N-4=10) Fatou mismatches (first 500)=0
