@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - dirichlet-convex (N137): paper written (19 pp.; 01:22 PT); paper audits 1, 2 running (bc-550fe7f1…, bc-aad91364…); 10 beyond-the-list items split for blind checks.
-- random-sparse-zygmund (N233): paper written (17 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (00:56, 00:52 PT; all 8 beyond-the-list items blind-checked, VALID or VALID WITH FIXES; wording/qualification fixes); reviser running (bc-e5cb67ab…; may add audit 1's extension of Thm 1.10 to ≈ n^{2(1−p)−ε} arcs only with a full proof, flagged).
+- random-sparse-zygmund (N233): paper (18 pp. after revision); paper audits 1, 2: PASS WITH MINOR REVISIONS; revisions applied (01:24 PT; main.tex md5 39af02b7…; flagged strengthenings: Thm 1.10 to ≈ n^{2(1−p)−ε} arcs via ‖Y‖ ≤ 2L/W, Prop. 1.5 rate m^{−p/(1−p)}, new Prop. 9.4(b), expectation bound in §9.3(1)); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with

@@ -60,23 +60,32 @@ Numbering as in the compiled paper. "VERIFIED" means verified by the hostile aud
 | §11 | Q open; summary (log(1/F(m)) ≥ (c_p − o(1))m^{−p/(1−p)}; worst sets up to factors depending only on p, and exponent of m, under j/(1−p) ∉ ℤ); on the event Ω′_n (probability ≥ 1 − η) the uncovered sets are unions of k arcs with κ′_η(m,n) < k ≤ n − 1; test family {(D₁x, D₂x) ∈ B} (no results); Corollary 9.5 sufficient, Proposition 9.2(b) necessary | — |
 
 ## Statements beyond the verified list
-Each of the following is **beyond the verified list, needs a blind check by the paper audits**:
-1. Theorem 1.10 with Lemma 8.3 (the optional A4.4; hostile audit only; modulo [Na1, Theorem 3.6] and Bourgain/Talagrand;
-   uses [Ho, Theorem 4]; the constants Γ, a_η, κ′_η of (8.1) were rewritten for the paper).
-2. Proposition 1.5 (the optional observation that no admissible F is polynomial; the bound log(1/F(m)) ≥ (2p − o(1))m^{−p}log(1/m)
-   and the converse for n ≤ K/m are new in the paper).
-3. Theorem 1.8(b) for unions of k ≥ 2 arcs and their periodizations.
-4. Theorem 1.9(b) uniformly over all dilates E^{(D)}, D ∈ ℕ (constant c_{s₂}(m₀/2)).
-5. Proposition 9.2 and Remark 9.3 (explicit form of A0.3 with fix F2).
-6. Proposition 9.4 and Corollary 9.5 (formulation of the missing step).
-7. Remark 9.6 (small-ball form).
-8. Items (1)–(3) of §9.3 and Remark 9.7 (proved); items (4)–(5) are heuristic and say so.
+Items 1–8 were beyond the verified list. Paper audit 1 blind-checked items 1, 3, 4 and paper audit 2 items 2, 5–8, all
+VALID (item 2 with fixes), in the audited version. The revision (`REVISIONS.md`) strengthens items 1, 2, 6, 8 and adds
+item 9; **the parts marked "new in the revision" await re-check by both referees**.
+1. Theorem 1.10 with Lemma 8.3 (the optional A4.4; modulo [Na1, Theorem 3.6] and Bourgain/Talagrand). Audited form
+   (κ′_η ≥ a_η n^{(3(1−p)−ε)/2}, using [Ho, Theorem 4]): VALID (audit 1). New in the revision: the count-free bound
+   |⟨Yc,c⟩| ≤ (2L/W)‖g‖² (audit 1's O1), the new (8.1) and κ′_η ≥ a_η(m)n^{2(1−p)−ε}; Lemma 8.3 now concerns only Ω^Z_n,
+   and [Ho] is no longer used.
+2. Proposition 1.5 (no admissible F is polynomial). Audited form (log(1/F(m)) ≥ (2p − o(1))m^{−p}log(1/m), converse for
+   n ≤ K/m): VALID WITH FIXES (audit 2). New in the revision: log(1/F(m)) ≥ (c_p − o(1))m^{−p/(1−p)} (audit 2's O1), the
+   converse log C(E,A) ≤ 2n^p log(28/m) for all n, and the remark that no choice of n gives more than a constant times
+   m^{−p/(1−p)}log(28/m).
+3. Theorem 1.8(b) for unions of k ≥ 2 arcs and their periodizations: VALID (audit 1).
+4. Theorem 1.9(b) uniformly over all dilates E^{(D)}, D ∈ ℕ (constant c_{s₂}(m₀/2)): VALID (audit 1).
+5. Proposition 9.2 and Remark 9.3 (explicit form of A0.3 with fix F2): VALID (audit 2).
+6. Proposition 9.4 and Corollary 9.5 (formulation of the missing step): VALID (audit 2). New in the revision:
+   Proposition 9.4(b), the extension to the sets of Theorem 1.10 (audit 1's R3).
+7. Remark 9.6 (small-ball form): VALID (audit 2).
+8. Items (1)–(3) of §9.3 and Remark 9.7 (proved): VALID (audit 2); items (4)–(5) are heuristic and say so. New in the
+   revision: the bound 𝔼‖Q_E‖²_HS ≥ (N²/(8n))Σ_{0<|r|≤n/2}|χ̂_E(r)|² in item (1) (audit 2's O2, expectation form only).
+9. New in the revision: the description in §11 of the sets not covered on the single event Ω′_n of the proof of
+   Theorem 1.10 (Theorem 1.10, Proposition 9.4(b), and Theorem 1.9(a) with η/2).
 
 ## References
-Nine items. Bibliographic data checked on Crossref unless stated otherwise; third-party sources kept in `/tmp` only.
+Eight items ([Ho] was removed in the revision, since the new proof of Theorem 1.10 does not use it). Bibliographic data
+checked on Crossref unless stated otherwise; third-party sources kept in `/tmp` only.
 - [Bo] Bourgain, Acta Math. 162 (1989), 227–245 (DOI 10.1007/BF02392838); used through Talagrand's form (2.7).
-- [Ho] Hoeffding, J. Amer. Statist. Assoc. 58 (1963), no. 301, 13–30; Theorem 4 (sampling without replacement is dominated in
-  the convex order), as used and checked in the audits of `paper/bernoulli-factory/`.
 - [IJM] Iosevich–Jaming–Mayeli, Acta Math. Hungar. 178 (2026), no. 1, 220–238 (DOI 10.1007/s10474-026-01589-9);
   arXiv:2502.13786, Theorem 3.7 ("Uncertainty principle in the presence of randomness") checked in the arXiv text; theorem
   numbers refer to the arXiv version.
@@ -96,13 +105,28 @@ Nine items. Bibliographic data checked on Crossref unless stated otherwise; thir
 ## Code (`code/`, evidence only; numpy, scipy and mpmath, fixed seeds, ≤ 2 threads; all files < 50 KB)
 - `random_min.py` → `random_min.txt` (search for small eigenvalues, p ∈ {0.55, 0.6, 0.75}, n ≤ 16000, three samples, m ∈ {¼, ½};
   about 20 min on 2 cores); `summarize.py` → `summary.txt` (Table 1 and the counts in §10.1).
-- `checks.py` → `checks.txt` (the elementary checks of §10.2; all passed).
+- `checks.py` → `checks.txt` (the elementary checks of §10.2; all passed). Check 9 (the bound ‖Y‖ ≤ 2L/W of the proof of
+  Theorem 1.10; 90 cases, largest ratio 0.0945) was added in the revision after check 8, so the outputs of checks 1–8 are
+  byte-identical to the audited version; rerun with 2 threads, about 10 s.
+- `code_audit1/ynorm_check.py`, `code_audit2/prop15_check.py`: the referees' checks of ‖Y‖ ≤ 2L/W and of the inequality
+  of Proposition 1.5 with its rate m^{−p/(1−p)} (best ratios 0.0197 for p = 0.6 and 3.94·10^{−4} for p = 0.75, equal to
+  c_p).
 - `small_m.py` → `small_m.txt` (Proposition 1.5: arc of length 1/n, 160 digits).
 - `progressions.py` → `progressions.txt` (Theorem 1.4(a),(b), p = 0.7).
 - `arcs.py` → `arcs_n1e5.txt`, `arcs_n1e4.txt` (Theorems 1.6 and 1.8: arcs, periodized arcs, clusters).
 
 ## Status
-**Paper audits 1 and 2 running.**
+**Revisions applied (`REVISIONS.md`); awaiting confirmation by both referees.** Both paper audits returned PASS WITH MINOR
+REVISIONS. All required changes are applied: audit 1 R1–R3 and audit 2 R1–R4, with audit 1 R1 = audit 2 R3 and
+audit 1 R2 = audit 2 R4 merged. Audit 1 R3 is applied in its preferred form, as Proposition 9.4(b). The optional
+suggestions are applied, except the deterministic half of audit 2's O2, which is false. Audit 1's O2 is subsumed by the
+rewritten lower-bound paragraph. Three statements are strengthened and flagged for re-check:
+- Theorem 1.10 now covers κ′_η ≥ a_η(m)n^{2(1−p)−ε} arcs, via ‖Y‖ ≤ 2L/W;
+- Proposition 1.5 now gives log(1/F(m)) ≥ (c_p − o(1))m^{−p/(1−p)};
+- Proposition 9.4(b) is new.
+
+The expectation bound in §9.3(1) is also new. Question 1.1 remains open. `main.tex` 39af02b7…, `main.pdf` bab0a8db…,
+18 pp.; the build is clean.
 
 ## Audits
 - 2026-12-07 00:24 PT: paper audit 1 (bc-8fa68ab2…) and paper audit 2 (bc-f528a4a5…) launched (time box ~3 h, incremental saving). Blind checks of the
@@ -121,4 +145,17 @@ Nine items. Bibliographic data checked on Crossref unless stated otherwise; thir
   add the integrality condition (= audit 2's R3); R2 (§11 l. 718) "worst sets up to factors depending only on p" (= audit 2's R4); R3 (l. 720)
   sets near periodizations of ≈ n^{{3(1−p)/2−ε}} arcs are covered only up to κ(m/2,n) by Prop. 9.4 — add the two-line extension (text in the report)
   or narrow. Optional O1–O5; O1: the count-free bound ‖Y‖ ≤ 2L/W would extend Theorem 1.10 to ≈ n^{{2(1−p)−ε}} arcs. Reviser launched.
+- 2026-12-07 01:23 PT: revisions applied (`REVISIONS.md`). Required changes:
+  - audit 1 R1 = audit 2 R3: integrality conditions in the abstract and at l.175;
+  - audit 1 R2 = audit 2 R4: §11, with "worst sets up to factors depending only on p" conditional on j/(1−p) ∉ ℤ;
+  - audit 1 R3: new Proposition 9.4(b), and §11 restated on the event Ω′_n with the threshold of Theorem 1.9(a);
+  - audit 2 R1: the remark after Proposition 1.5;
+  - audit 2 R2: the paragraph after Corollary 9.5.
+
+  Optional suggestions: all applied, except that audit 1 O2 is subsumed and the deterministic half of audit 2 O2 is
+  declined as false. Strengthenings flagged for re-check: Theorem 1.10 to a_η(m)n^{2(1−p)−ε} arcs via ‖Y‖ ≤ 2L/W
+  (audit 1 O1; Ω^b and [Ho] removed); Proposition 1.5 rate (c_p − o(1))m^{−p/(1−p)} (audit 2 O1); Proposition 9.4(b);
+  the §9.3(1) expectation bound. `code/checks.py` gained check 9; checks 1–8 are unchanged. main.tex md5
+  39af02b7940eac6b990fad7bfd08da46, main.pdf md5 bab0a8db58ef93043cc1c196604a436b (18 pp.). Awaiting confirmation by
+  both referees.
 

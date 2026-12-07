@@ -152,7 +152,8 @@ lower-bound paragraph uses.
      constant times m^{−p/(1−p)}log(28/m).
    - Downstream: the abstract (l.49) now says F(m) ≤ exp(−c m^{−p/(1−p)}) for small m, with c > 0 depending only on p,
      replacing "faster than every power of m"; §11 (new l.731).
-   - Referee 2's numerical check of c_p is `code_audit2/prop15_check.py`.
+   - Referee 2's numerical check is `code_audit2/prop15_check.py`. Its best ratios to m^{−p/(1−p)} are 0.0197 for p = 0.6
+     and 3.94·10^{−4} for p = 0.75, which equal c_p (0.01966 and 3.938·10^{−4}).
 3. **Proposition 9.4(b)** (new l.642 and l.649; A1-R3): the statement and its proof are given under A1-R3 above.
 4. **§9.3(1): E‖Q_E‖²_HS ≥ (N²/(8n))Σ_{0<|r|≤n/2}|χ̂_E(r)|²** (new l.671; A2-O2), as described under A2-O2 above.
 5. **§11, second paragraph** (new l.733): the description of the uncovered sets on the single event Ω'_n, with
