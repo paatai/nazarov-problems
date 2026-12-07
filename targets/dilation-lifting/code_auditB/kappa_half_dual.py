@@ -9,14 +9,24 @@ gives Phi^+ <= int f dmu.  f is piecewise constant on a graded mesh.  By [FG04, 
 If the true minimum slack of (D1) over all pieces is -v < 0, then f + v is feasible, so U = int f dmu + v.
 v is estimated by a fine grid in (s, t, a) plus Nelder-Mead refinement; this is not a rigorous certificate.
 
-Usage: python3 kappa_half_dual.py [n_left n_right]
+Usage: [KAPPA=1/3] python3 kappa_half_dual.py [n_left n_right]
+The environment variable KAPPA (default 0.5) selects the kappa-model on (0, 1/kappa), with b = 1/(2 kappa).
 """
+import os
 import sys
 import numpy as np
 from scipy.optimize import linprog, minimize
 
-B, C, DELTA = 1.0, 2.0, 0.5
-TARGET = (1.0 - DELTA * B / 2.0) ** 2  # phi_{1/2}(G(b)) = nu([delta b, 2)) = 0.5625
+KAPPA = float(eval(os.environ.get("KAPPA", "0.5"), {}))
+C = 1.0 / KAPPA
+B, DELTA = C / 2.0, 0.5
+
+
+def tail(x):
+    return (1.0 - KAPPA * np.asarray(x)) ** (1.0 / KAPPA)
+
+
+TARGET = float(tail(DELTA * B))  # phi_kappa(S(b)) = nu([delta b, c)); 0.5625 for kappa = 1/2
 
 
 def mesh(n_left, n_right):
@@ -56,7 +66,7 @@ def setup(n_left, n_right):
     edges = mesh(n_left, n_right)
     N = len(edges) - 1
     u, v = edges[:-1], edges[1:]
-    mu = (v - u) - (v ** 2 - u ** 2) / 4.0
+    mu = tail(u) - tail(v)
     w = v - u
     nJ = n_left
     # (D2) at every edge y_k < b: sum_{i >= k, i < nJ} f_i w_i >= (1 - delta)(b - y_k)
@@ -105,13 +115,13 @@ def slack_one(f, edges, x):
 ZMAX = np.arcsinh(1e5)
 
 
-def cellpair_search(f, edges, nJ, nz=49, n_refine=150, chunk=20000):
+def cellpair_search(f, edges, nJ, nz=49, n_refine=150, chunk=20000, nfr=3):
     """Exhaustive-style search of (D1) violations: for every pair (cell of s in [0,b), cell of t in (b,2]),
-    a 3 x 3 x nz grid in (s, t, z), a = sinh(z) (|a| up to 1e5), then Nelder-Mead inside the box from the
+    an nfr x nfr x nz grid in (s, t, z), a = sinh(z) (|a| up to 1e5), then Nelder-Mead inside the box from the
     best grid point of the n_refine worst pairs.  Returns rows (slack, s, t, a), most negative first."""
     N = len(edges) - 1
     z = np.linspace(-ZMAX, ZMAX, nz)
-    fr = np.array([0.0, 0.5, 1.0])
+    fr = np.linspace(0.0, 1.0, nfr)
     S, T, Z, P = [], [], [], []
     pid = 0
     for i in range(nJ):
@@ -184,7 +194,7 @@ def main():
         new = np.vstack([new, cp[cp[:, 0] < 0]])
         M, r = pieces_rows(new[:, 1], new[:, 2], new[:, 3], edges)
         rows = np.vstack([rows, M]); rhs = np.concatenate([rhs, r])
-    np.savez(f"/tmp/auditB_f_{n_left}_{n_right}.npz", f=f, edges=edges)
+    np.savez(f"/tmp/auditB_f_k{KAPPA:.4f}_{n_left}_{n_right}.npz", f=f, edges=edges)
     # final verification: a finer independent grid plus local refinement of the worst points
     s2, t2, a2 = price_grid(160, 160, 70, 3000.0)
     allv = slacks_over_grid(f, edges, s2, t2, a2)
@@ -206,7 +216,8 @@ def main():
     obj = float(mu @ f)
     U = obj + max(0.0, -vmin)
     print(f"cells {N}: int f dmu = {obj:.7f}; min (D1) slack after refinement = {vmin:.3e}; min (D2) slack = {d2.min():.3e}")
-    print(f"U = {U:.7f}   target = {TARGET:.7f}   U - target = {U - TARGET:.4e}   G^delta = 0.5")
+    print(f"kappa = {KAPPA:.6f}: U = {U:.7f}   target = {TARGET:.7f}   U - target = {U - TARGET:.4e}   "
+          f"G^delta = {float(tail(B)) ** DELTA:.7f}")
     i_spike = n_left - 1
     print(f"f on last J cell [{edges[i_spike]:.4f},{edges[i_spike+1]:.4f}] = {f[i_spike]:.4f}; f on (0, b) first cells:",
           np.round(f[:5], 4), " f on [b,2) last cells:", np.round(f[-4:], 4))

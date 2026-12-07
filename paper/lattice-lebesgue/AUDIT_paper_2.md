@@ -4,7 +4,7 @@
 duties done. Verdict: PASS WITH MINOR REVISIONS (R1–R3, O1–O9).**
 **Re-review (round 1), appended at the end (16:36–16:49 UTC): not yet PASS; one required change remains (RR1, the reproducibility
 sentence of §8).**
-**Version 2 audit, appended at the end (18:10–19:00 UTC): PASS WITH MINOR REVISIONS (R1 open-case wording in the abstract, §1.4 and
+**Version 2 audit, appended at the end (18:10–18:40 UTC): PASS WITH MINOR REVISIONS (R1 open-case wording in the abstract, §1.4 and
 Problem 12.1; R2 one digit in the proof of Lemma 9.3; R3 Remark 7.10(b)).**
 
 Audited version: `paper/lattice-lebesgue/main.tex` / `main.pdf` as committed at the start of this audit (main.tex 685 lines, 76271 bytes).
@@ -442,7 +442,7 @@ citation issues.
 
 ## Version 2 audit
 
-**Status: FINAL (started 18:10 UTC, finished 19:00 UTC; saved after duty 6, after duties 1 and 5, and at the end). All seven duties
+**Status: FINAL (started 18:10 UTC, finished 18:40 UTC; saved after duty 6, after duties 1 and 5, and at the end). All seven duties
 done. Verdict: PASS WITH MINOR REVISIONS (R1–R3).**
 
 Audited files: `main.tex` md5 3b58a010742559d56d0dedf921ae073e, `main.pdf` md5 b560789ec3dea1aceb927255ee82b9ac (29 pp.), `code/lemma_q.py`

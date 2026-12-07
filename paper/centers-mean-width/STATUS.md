@@ -173,9 +173,9 @@ Fourteen items.
 
 ## Reproducibility (`code/`)
 `code/numerics.py` (17 kB) runs single-threaded with `python3 -B code/numerics.py`, from `paper/centers-mean-width/`, in about 38 s
-(Python 3 with numpy, scipy and mpmath; seed 2026). It writes `code/numerics_output.txt`, and a rerun reproduced that file
-byte for byte. It computes:
-- D_d and D_d/γ_d for d = 2–6, 10, 20, 100 and 200, and the e^{ct}-weight maximum 0.2016193;
+(Python 3 with numpy, scipy and mpmath; seed 2026). It writes `code/numerics_output.txt`. The script is deterministic: two
+reruns gave identical values, the only change being one corrected output label. It computes:
+- D_d and D_d/γ_d for d = 2–6, 10, 20, 50, 100 and 200, and the e^{ct}-weight maximum 0.2016193;
 - the wedges W_n and V_n in ℝ³ with 30 digits, together with exact polytope checks of the closed forms (agreement within 10⁻¹⁵);
 - for 3000 random polygons: the check of Corollary 3.2, the margins in Prop. 3.4, Prop. 4.3 and Thm 1.2(i), and the largest values of
   s₁ − c₁ and s₁ − b₁;

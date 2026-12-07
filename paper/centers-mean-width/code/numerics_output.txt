@@ -18,7 +18,7 @@ n=1e3  s(W)=0.9992315325 c(W)=0.3333888704 s-c=0.66584266 | s(V)=0.9993633803 b(
 n=1e4  s(W)=0.9999231532 c(W)=0.3333388887 s-c=0.66658426 | s(V)=0.999936338 b(V)=0.2500125 s-b=0.74992384
 n=1e5  s(W)=0.9999923153 c(W)=0.3333338889 s-c=0.66665843 | s(V)=0.9999936338 b(V)=0.25000125 s-b=0.74999238
 n=1e6  s(W)=0.9999992315 c(W)=0.3333333889 s-c=0.66666584 | s(V)=0.9999993634 b(V)=0.250000125 s-b=0.74999924
-closed forms vs polytope code (vertex formula, Theorem 3.1, centroids), n=1..30: max error 8.88e-16
+closed forms vs polytope code (vertex formula, Theorem 3.1, centroids), n in {1,2,3,5,10,30}: max error 8.88e-16
 == 3. random polygons ==
 3000 polygons: max|Cor 3.2 - vertex formula|=8.0e-12  min((1+T)/2-s1)=0.0006  min(c1-T/2)=0.0251  min(b1-T/2)=0.0049  max(s1-c1)=0.2958  max(s1-b1)=0.2169
 == 4. random polytopes in R^3 ==

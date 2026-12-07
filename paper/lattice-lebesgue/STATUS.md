@@ -23,7 +23,8 @@
     lie on few lines, or form thin wedges or cusps at many scales; the structure of a counterexample to (Q*_2); quasi-periodic protrusions
     with a concave profile are removed by a coset (proved for frequencies (θ, θ²), θ cubic; conditional on Schmidt's theorem otherwise).
   - **Open:** (Q*_2), that is, the planar conjecture. The open case is now that of protrusions of positive weighted density near every
-    corner of Q_N at almost all dyadic scales that are not quasi-periodic. The missing lemma ML-B (Problem 10.6), which would imply (Q*_2),
+    corner of Q_N at almost all dyadic scales that are not of the quasi-periodic form of Proposition 10.3 (concave profile, frequency
+    satisfying (BA)); these include quasi-periodic protrusions with a non-concave profile. The missing lemma ML-B (Problem 10.6), which would imply (Q*_2),
     is open. W_O is no longer an open case; the heuristic that the fibre and coset methods give only ln N · ln ln N on W_O is kept as a
     remark about those methods (Heuristic 8.4).
   - The abstract, §1.4, §8, §10 and Problem 12.1 all say this.
@@ -136,7 +137,7 @@ below: v1-k is item k of the version-1 list (already checked by the paper audits
 | Rem. 10.8 | One-sided supersets: C₀ⁿH_Nⁿ and π⁻ⁿH_Nⁿ | old Remark 7.4; v1-15; the Kolomoitsev–Lomako and Corollary 7.9(ii) sentences v2-20 |
 | §11, Table 1 | L_N and fibre sums for the square, W_O and linear cusps, 16 ≤ N ≤ 384; single-point additions, N = 8, 12 | evidence only; `code/example_o.py`; v1-17 |
 | §11, quadrant model | I(L) = ∫_{S_L}\|g_L\| for L = 2³, …, 2¹²; T_{a,b} ∈ [0.049, 0.051] | evidence only; `code/lemma_q.py`; v2-23 |
-| Problems 12.1–12.5 | 12.1 positive-density, non-quasi-periodic protrusions (replaces the old problem on W_O); 12.2 (Q*_2); 12.3 closed sets; 12.4 weighted MPS; 12.5 n ≥ 3 | open; 12.1 v2-24; 12.4, 12.5 v1-16 |
+| Problems 12.1–12.5 | 12.1 positive-density protrusions not of the form of Proposition 10.3 (replaces the old problem on W_O); 12.2 (Q*_2); 12.3 closed sets; 12.4 weighted MPS; 12.5 n ≥ 3 | open; 12.1 v2-24; 12.4, 12.5 v1-16 |
 
 ## Statements beyond the verified list (version 1)
 Statuses from the paper audits of version 1 (`AUDIT_paper_1.md`: items 1–9; `AUDIT_paper_2.md`: items 10–17); the fixes they required are
@@ -311,9 +312,8 @@ Sixteen items.
   `REVISIONS.md`, "Version 2"). Blind checks needed: the 24 items of "Statements beyond the verified list (version 2)".
 
 ## Status
-- Current files: `main.tex` md5 3b58a010742559d56d0dedf921ae073e, `main.pdf` md5 b560789ec3dea1aceb927255ee82b9ac (29 pp.); `code/example_o.py`, `code/example_o.txt`
+- Current files: `main.tex` md5 a479075d0649d2d1f0b6be8298df9da3, `main.pdf` md5 1654a485d485c0b7067ddc0744d18597 (29 pp.); `code/example_o.py`, `code/example_o.txt`
   (unchanged output), `code/lemma_q.py`, `code/lemma_q.txt` (new).
 
-**Version 2 written. Version-2 audit 1: PASS WITH MINOR REVISIONS (R6: constant 0.93408 → 0.93407 in the proof of Lemma 9.3;
-R7: wording of the open case in the abstract, Problem 12.1 and this file); 23 of 24 new items VALID, the last VALID with R7. Version-2
-audit 2 (bc-37e3fb48…) running; revisions will be applied together after it.**
+**Version 2: both version-2 audits PASS WITH MINOR REVISIONS (audit 1: R6, R7; audit 2: R1–R3); all required changes applied in
+the version-2 revision round (see `REVISIONS.md`); confirmation of the inserted text by both auditors running.**

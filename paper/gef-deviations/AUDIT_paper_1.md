@@ -13,6 +13,28 @@ audit_hostile,blind_reconstruction,blind_statements}.md`, `paper/gef-deviations/
 (in progress)
 
 ## Duty 3 — citations and bibliographic data
+
+### 3a. Bibliographic data (all 18 items; sources: Crossref API, zbMATH Open API, arXiv API/e-prints, Seip's own bibliography)
+The six items the writer did not check:
+| Item | Paper | Independent check | Verdict |
+|---|---|---|---|
+| [GN18] | Constr. Approx. 48 (2018), 101–136; arXiv:1810.03268 | Crossref DOI 10.1007/s00365-018-9418-6: vol. 48, no. 1, pp. 101–136, 2018; zbMATH 1409.60079 idem; arXiv:1810.03268 e-print is this paper (file `const_approx_v2_2.tex`, same title) | correct |
+| [GN19] | Comm. Pure Appl. Math. 72 (2019), 3–62; arXiv:1609.00084 | Crossref DOI 10.1002/cpa.21800: vol. 72, no. 1, pp. 3–62; zbMATH 1417.30002: 72, No. 1, 3–62 (2019); arXiv title matches | correct |
+| [Se92b] | Bull. Amer. Math. Soc. (N.S.) 26 (1992), 322–328; arXiv:math/9204238 | header of the arXiv TeX ("publ: Bull. Amer. Math. Soc. (N.S.) 26(1992) no. 2, pp: 322-328"); Crossref DOI 10.1090/s0273-0979-1992-00290-2; zbMATH 0808.30019 | correct |
+| [KR60] | Theory Probab. Appl. 5 (1960), 204–208 | Crossref DOI 10.1137/1105018: vol. 5, no. 2, pp. 204–208, 1960; zbMATH 0106.12005 | correct |
+| [La67] | Acta Math. 117 (1967), 37–52 | Crossref DOI 10.1007/BF02395039: vol. 117, pp. 37–52, 1967; also Seip's bibliography [la] | correct |
+| [NS10] | Proc. ICM (Hyderabad, 2010), Vol. III, Hindustan Book Agency, New Delhi, 2010, 1450–1484; arXiv:1003.4237 | arXiv journal-ref: "Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010"; zbMATH 1296.30005 (Vol. III, 1450–1484; co-published by World Scientific, zbMATH year 2011) | correct |
+
+The other twelve items, rechecked in zbMATH/Crossref: [FH99] J. Phys. A 32 (1999), no. 16, 2961–2981; [HKPV09] Univ. Lecture Ser. 51,
+AMS 2009; [Kri06] J. Stat. Phys. 124 (2006), [no. 6,] 1399–1423 (arXiv:math/0510588, title matches); [NSV08] Comm. Math. Phys. 284
+(2008), [no. 3,] 833–865 (arXiv:0707.3863, title matches); [Nis10] IMRN 2010, no. 15, 2925–2946; [Se92a] J. Reine Angew. Math. 429
+(1992), 91–106; [SW92] ibid. 107–113 (zbMATH 0745.46033 gives 107–113; Crossref gives 107–114, evidently counting a trailing page; the
+paper's 107–113 is the printed range); [So00] Math. Res. Lett. 7 (2000), no. 4, 371–381 (arXiv:math/0007030); [ST04] Israel J. Math. 144
+(2004), 125–149; [ST05] ibid. 147 (2005), 371–379; [Ts08] arXiv:0801.1050 and [Ts19] arXiv:1909.03238 (titles match the e-prints).
+**All bibliographic data are correct.** (Optional: issue numbers could be added for [GN18] no. 1, [GN19] no. 1, [Se92b] no. 2,
+[KR60] no. 2, [Kri06] no. 6, [NSV08] no. 3; not required.)
+
+### 3b. Cited statements
 (in progress)
 
 ## Duty 4 — novelty

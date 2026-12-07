@@ -63,3 +63,24 @@ numbers below refer to version 2.
 
 Build: three pdflatex passes, no warnings, no undefined references, no over- or underfull boxes; Author "Curated by Paata Ivanisvili", Creator and
 Producer empty; acknowledgment line unchanged.
+
+## Version 2, revision round (2026-12-07 10:41 PT), after the version-2 audits (both PASS WITH MINOR REVISIONS)
+Source before the round saved as /tmp/ll_v2_before_rev.tex (md5 3b58a010742559d56d0dedf921ae073e); after: `main.tex` md5
+a479075d0649d2d1f0b6be8298df9da3, `main.pdf` md5 1654a485d485c0b7067ddc0744d18597 (29 pp.).
+
+| Request | Location | Change |
+|---|---|---|
+| Audit 1 R6 = audit 2 R2 (required) | proof of Lemma 9.3 | `0.93408` → `0.93407` (x₀ cot x₀ = 0.9340790…; 0.93407·0.28294 = 0.264286 ≥ 0.2642) |
+| Audit 2 R1(a) + audit 1 R7(a) (required; merged) | abstract, last two sentences | "The planar case that remains open is essentially that of protrusions of positive density near every corner at almost all scales that are not of the quasi-periodic kind just described. We isolate a missing lemma on dyadic frequency boxes that would settle the planar case." (audit 2's first sentence; audit 1's "settle the planar case") |
+| Audit 2 R1(b) (required) | §1.4 | "The planar lattice statement is open for protrusions of positive density near every corner at almost all scales that are not of the form treated in Proposition~\ref{prop:E}; these include quasi-periodic protrusions with a non-concave density profile (Problem~\ref{prob:density})." |
+| Audit 1 R7(b) + audit 2 R1(c) (required; merged) | Problem 12.1 | "and are not of the quasi-periodic form treated in Proposition~\ref{prop:E} (a concave profile and a frequency satisfying (BA)). Quasi-periodic test cases are the sets" |
+| Audit 1 R7(c), audit 2 R1 note | `STATUS.md` (Open line; Problems row) | aligned with §10.4 |
+| Audit 2 R3 (required) | Remark 7.10(b) | audit 2's replacement text verbatim (λ = σ(H)/H; where positive the bound increases with λ; trivial for narrow caps of bounded width) |
+| Audit 1 O12, O13, O15 (optional) | Remark 5.4(b); §1.5; Remark 7.10(c) | Travaglini's normalisations (origin interior point; "up to his normalisations"); "The case of Corollary~\ref{cor:tame}(c) with a curved arc" |
+| Audit 2 O2, O3 (optional) | Remark 7.10(d) | "for $R=Q_N$ the set $R\setminus Q_N$ is empty, while the right side tends to infinity with $r$."; "gives the bound $C_0^2H_N^2$, better than (ii)" |
+| Layout | after `\maketitle` | `\enlargethispage{\baselineskip}`: the longer abstract made page 1 overfull by 1.8pt; no text change |
+
+Not applied (optional): audit 1 O14 (superseded by audit 2 R3); audit 2 O1 (density threshold τ₀² wording), O4 (audit 1: not needed), O5 (Schmidt's
+theorem number not checked), O6 (print format in `code/example_o.py`; output unchanged). Build: three pdflatex passes, 0 warnings, no over/underfull
+boxes; 29 pp.; metadata unchanged.
+
