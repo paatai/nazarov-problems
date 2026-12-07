@@ -6,7 +6,8 @@ Sources read: `targets/ROLES.md`; `NOTE.md` §§1–3 only; `problems/N233-*/pro
 Not read: `constructor_A.md`, `code_A/`, `NOTE.md` §§4–6, any audit file. Hence the "compare with the written proof" step of the
 protocol is **not** done here; it is left to the coordinator (my reconstruction is self-contained).
 
-Status: proofs of R1–R4 written; R5 written; numerics in §7. (Last save: see end of file.)
+Status: FINAL. R1–R4 VALID; R5(ii) VALID; R5(i) VALID in fixed-confidence form, INCONCLUSIVE as "probability $\to1$ with a
+threshold depending on $p$ only". Numerics (evidence only) in §7; verdict table in §8; notes for the coordinator in §9.
 
 ## 0. Notation and tools
 
@@ -173,9 +174,14 @@ $\mathbb E\#S=n^{2/q}\gg n^p$). $\Lambda_q$ is monotone in the set, so $\mathbb 
 $\{\Lambda_q(A_n)\le M\}$, Hölder gives $\int_{\mathbb T\setminus E}|f|^2\le M^2\mu(\mathbb T\setminus E)^{1-2/q}\|f\|^2\le\frac12\|f\|^2$ when
 $\mu(\mathbb T\setminus E)\le c:=(2M^2)^{-q/(q-2)}$, i.e. $C(E,A_n)\le2$. With $M=K(q)/\eta$: **for every $\eta>0$, with probability
 $\ge1-\eta-o(1)$, $C(E,A_n)\le2$ whenever $\mu(\mathbb T\setminus E)\le c(p,\eta)$.** This is what Q needs (confidence $0.99$).
-The literal reading "probability $\to1$ with a threshold depending on $p$ only" needs a tail bound for $\Lambda_q(S)$ beyond Markov
-(not available from the cited expectation form; an intersection-of-independent-selector-sets trick improves the tail to
-$(K/M)^J$ only for bounded $J=J(q,p)$). **R5(i): VALID in the fixed-confidence form; INCONCLUSIVE in the "$\to1$, threshold $c(p)$" form.**
+The literal reading "probability $\to1$ with a threshold depending on $p$ only" needs a tail bound for $\Lambda_q(S)$ beyond a moment
+bound. I checked the form in which Bourgain's theorem is actually proved (an expository 2025 article, arXiv:2504.18533, §3.4,
+(3.16) and Theorem 3.9): the key estimate is $\mathbb E\,K(S_\omega)^q\le C(q)$ (real-valued systems; complex exponentials via real and
+imaginary parts), and the probability statement is obtained by Chebyshev, $\mathbb P(K\le1/\varepsilon)\ge1-2C(q)\varepsilon^q$; "generic"
+in [B89] means exactly this. So the published theorem gives fixed confidence only ($\mathbb P(\Lambda_q(A_n)>M)\le C'(q)M^{-q}+o(1)$).
+An intersection trick ($A_n\subset S_1\cap\dots\cap S_J$, independent selector sets) improves the tail to $(C'M^{-q})^J$, but only
+for $J\le J(q,p)$ bounded, so it does not give probability $\to1$ at a fixed threshold either.
+**R5(i): VALID in the fixed-confidence form; INCONCLUSIVE in the "$\to1$, threshold $c(p)$" form.**
 
 **(ii) Fixed sets / $L^1$-compact families.** Let $\mathcal E$ be compact in $L^1$ (via indicators) with all $\mu(E)>0$; then
 $m_0=\min_{\mathcal E}\mu>0$. Put $c=c^\sharp_{s_1}(m_0/2)$. Fix $\eta>0$, $M=M(\eta)$ as in (i), $\varepsilon=\min\{m_0/2,(c/(4M^2))^{q/(q-2)}\}$.
@@ -214,6 +220,10 @@ Reference values $C(I_m,\{0,1,2\})=20.06,\ 679.7,\ 2.244\cdot10^4$ for $m=\frac1
 - Periodized arcs, $n=10^4$ (all $D\le n-1$): $\sup_D C=866$ ($m=\frac12$, at $D=373$, a 7-point slice) and $6.8\cdot10^6$
   ($m=\frac14$, at $D=17$, a 40-point slice); compare $C(I_m,\{0..5\})=2195,\ 6.7\cdot10^6$. At $n=10^4$ the slices for small $D$
   are not yet sparse at the needed scale, so this is not a test of the exponent $2\ell_2-1$, only a consistency check.
+**Lemma C wiring check** (`lemmaC_check.py`): 300 random configurations (clusters of size $\le4$ separated by gaps $\ge G$,
+$G\in[5,200)$; random unions of $k\le5$ arcs of total measure $m\in[0.1,0.9]$): the inequality actually proved,
+$\lambda_{\min}(T_F)\ge\min_\alpha\lambda_{\min}(T_F|_{C_\alpha})-\frac k\pi\max_\lambda\Sigma(\lambda)$, held in all trials (smallest margin
+$3.9\cdot10^{-4}$), and $|\hat\chi_F(r)|\le k/(\pi|r|)$ held for $1\le r<2000$.
 Overall: numerics are consistent with R2(a) and with the cluster mechanism; they cannot test the asymptotic constants.
 
 ## 8. Verdicts
@@ -224,3 +234,30 @@ Overall: numerics are consistent with R2(a) and with the cluster mechanism; they
 | R3 | VALID | union bound: w.h.p. every AP of length $n^{1-p-\varepsilon}$ meets $A_n$ in $\le s$ points; periodization reduces to slices $\Lambda'_\rho$; clusters of size $\le s$ (Turán–Nazarov) + Schur test with $|\hat\chi_F(r)|\le k/\pi|r|$; Turán with $N_n$ terms for the finitely many bad $n$ |
 | R4 | VALID | same scheme with cluster size $\ell_1$ (runs) / $\ell_2$ (APs) at a fixed scale $G(m)$, far field via $q\log n\to0$; lower bound from R2 |
 | R5 | (i) VALID for fixed confidence / INCONCLUSIVE for prob.$\to1$ with $c(p)$; (ii) VALID | Bourgain $\Lambda(q)$, $q<2/p$, + Markov + coupling; for compact families: finite arc-net + §5 + $\Lambda(q)$ |
+
+All verdicts are level 1 (independent reconstruction from the statements only).
+
+## 9. Notes for the coordinator
+1. The comparison with `constructor_A.md` was not done (I was not allowed to read it). Points where a written proof could
+   plausibly differ from or fall short of mine, worth checking there:
+   - second moment in the hypergeometric model: needs negative correlation of disjoint sets (or a binomial comparison);
+   - the union bound over all differences $D$ costs a factor $n^2$, so the local-sparsity exponent must satisfy
+     $s\varepsilon>1+p$ (not just $s\varepsilon>1$);
+   - the $\log n$ in $\kappa(m,n)$ comes from the far field $\sum_i 1/(iW)$ when only local sparsity is used (it could be removed
+     using the density bound of §5, event 2, but that is not claimed);
+   - "fixed $k$ ⇒ positive answer" needs one event uniform in $m$; small $m$ (where $k>\kappa(m,n)$) must be handled by the
+     $n$-dependent Turán bound $1/c_{N_n}(m)$, which is harmless because for each $m$ only finitely many $n$ are affected;
+   - R4's upper bound needs $j/(1-p)\notin\mathbb Z$ (otherwise the expected number of $(\ell_j+1)$-configurations is of order
+     $1$; my bound then holds with $s_j=\ell_j+1$);
+   - R5(i): Bourgain's theorem is a moment bound, so only fixed confidence is available.
+2. Cited results and the hypotheses I checked: [ZU, Lemma 2.4] (Turán–Nazarov: any measurable set, distinct integer
+   frequencies); [ZU, Lemma 2.1(c)] and Step 0 of the proof of [ZU, Thm 1.5] (periodization; this step does not use
+   $\Lambda\in\mathcal U_R$); [ZU, Thm 1.7], last statement (finite $\Lambda\subset[a,a+N]$; does not use $\mathcal U_R$); Bourgain
+   (uniformly bounded orthonormal system, i.i.d. selectors of mean $n^{2/q-1}$, moment/expectation form).
+3. The claimed explicit constant in R3 is reproduced exactly: $4\cdot28^{2s-2}m^{-(2s-1)}=2/c^\sharp_s(m)$, $c^\sharp_s$ the
+   Turán–Nazarov constant for $s$ frequencies. It relies on the constant $14$ of [N93, Thm 1.4] as quoted in [ZU].
+4. Convergence in R2(a)/R4 is polynomially slow (for $p=0.7$, $\mathbb E\#6$-APs $\approx n^{0.2}/10$); R1–R5 are asymptotic
+   statements and none of them settles Q. R1 (reduction to $\le n-1$ arcs) and R3 (control up to $k\approx n^{1-p-\varepsilon}/\log n$
+   arcs, periodized) leave the range $n^{1-p-\varepsilon}\lesssim k\le n-1$ open.
+
+Last save: 2026-12-07 (blind reconstructor, level 1; final).

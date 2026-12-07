@@ -1,0 +1,16 @@
+(a) Boolean f, exhaustive
+  n=1: max ratio = 1.000000
+  n=2: max ratio = 1.000000
+  n=3: max ratio = 1.000000
+  n=4: max ratio = 1.000000
+(b) real f, multistart local search
+  n=1: best ratio found = 1.000000
+  n=2: best ratio found = 1.000000
+  n=3: best ratio found = 1.000000
+  n=4: best ratio found = 1.000000
+(c) max_x |grad L^{-1} g|, g sign function, exhaustive
+  n=1: max |grad L^-1 g|_inf = 1.000000
+  n=2: max |grad L^-1 g|_inf = 1.060660
+  n=3: max |grad L^-1 g|_inf = 1.060660
+  n=4: max |grad L^-1 g|_inf = 1.060660
+pi/2 = 1.570796;  sqrt(pi/2) = 1.253314

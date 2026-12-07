@@ -12,4 +12,10 @@ progressions, no trend in n.
 - Launched 2026-12-06 22:39 PT (bc-0c049617…, `audit_hostile.md`). Pending.
 
 ## Blind reconstruction (level 1)
-- Launched 2026-12-06 22:39 PT (bc-d127a49a…, `blind_reconstruction.md`): R1 (= A0.5), R2 (= A2), R3 (= A4.1–A4.2), R4 (= A4.3), R5 optional (= A1, A5). Pending.
+- Launched 2026-12-06 22:39 PT (bc-d127a49a…, `blind_reconstruction.md`): R1 (= A0.5), R2 (= A2), R3 (= A4.1–A4.2), R4 (= A4.3), R5 optional (= A1, A5).
+- Finished by 22:58 PT: **R1–R4 VALID (level 1)**; R5(ii) VALID; R5(i) VALID at a fixed confidence level (Bourgain's theorem is a moment bound, so it gives
+  probability ≥ 1 − η for fixed η, which is what the question's '≥ 0.99' needs) but INCONCLUSIVE as literally stated ('with high probability').
+  R1: the optimal set is a sublevel set of |f|², a trigonometric polynomial of degree ≤ n − 1, hence ≤ n − 1 arcs. R2: second-moment count of progressions;
+  the polynomial (e₁ − 1)^{ℓ−1} on a short periodized arc forces F(m) ≤ γ m^{2ℓ₂−1}. R3 (with the constant 4·28^{2s−2}m^{−(2s−1)}): w.h.p. every progression of
+  length n^{1−p−ε} holds at most s points of A_n; Turán's lemma for each cluster, a Schur test for the cross terms. R4: the same scheme with clusters of size
+  ℓ₁ or ℓ₂. Hostile audit pending.

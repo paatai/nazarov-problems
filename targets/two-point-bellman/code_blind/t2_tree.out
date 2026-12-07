@@ -1,0 +1,8 @@
+cross-check direct enumeration vs recursion (Lam = pi/2):
+  tau=0.5000 k=3 N=1: leaves=10 total prob=1.000000000000000 direct=-1.305976951101 recursion=-1.305976951101
+  tau=0.5000 k=3 N=3: leaves=64 total prob=1.000000000000000 direct=-0.678501423383 recursion=-0.678501423383
+  tau=0.3000 k=5 N=4: leaves=196 total prob=1.000000000000000 direct=-0.616166934723 recursion=-0.616166934723
+  tau=0.3183 k=2 N=5: leaves=218 total prob=1.000000000000000 direct=-0.592562154317 recursion=-0.592562154317
+Lam=1.5708: tau=0.3183, k=2, alpha/(rho-1)=5.0966 > Lam: True; T_N for N=0,10,100,1000,5000: -1.571, 0.6571, 467.1, 6.549e+21, 7.796e+106
+Lam=5.0000: tau=0.1000, k=4, alpha/(rho-1)=16.9006 > Lam: True; T_N for N=0,10,100,1000,5000: -5, -4.392, 2.681, 1714, 7.754e+11
+Lam=50.0000: tau=0.0100, k=7, alpha/(rho-1)=160.9391 > Lam: True; T_N for N=0,10,100,1000,5000: -50, -49.94, -49.44, -44.31, -18.49
