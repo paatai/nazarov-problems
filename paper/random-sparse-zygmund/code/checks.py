@@ -11,6 +11,8 @@
      (Theorem 1.6 with eps = (1-p)/2), and in AP segments of J terms, D = 1 and all D (Theorem 1.8)
   8. Lemma 2.4(b) in the form lambda(F, Lambda) >= min over clusters of lambda(F, cluster) - k sigma/pi,
      and |chi_F^(r)| <= k/(pi |r|) (Lemma 2.2), for synthetic clustered sets Lambda
+  9. the bound |<Yc, c>| <= (2L/W)||c||^2 for the matrix Y of the window identity, 2L <= W
+     (proof of Theorem 1.10): largest ratio ||Y|| / (2L/W)
 
 Usage: python3 checks.py > checks.txt
 """
@@ -248,6 +250,31 @@ def check8():
     return viol, worst
 
 
+def check9():
+    worst, rec = 0.0, None
+    for trial in range(90):
+        L = int(rng.integers(1, 40))
+        W = int(rng.integers(2 * L, 6 * L + 2))
+        n = int(rng.integers(W, 4 * W))
+        dens = (1.0, 0.5, 0.1)[trial % 3]
+        if dens == 1.0:
+            Lam = np.arange(1, n + 1)
+        else:
+            Lam = np.sort(rng.choice(np.arange(1, n + 1), max(2, int(dens * n)), replace=False))
+        k = int(rng.integers(1, 80))
+        F = random_arcs(k, float(rng.uniform(0.05, 0.95)))
+
+        def fphi(Dm):
+            return np.where(np.abs(Dm) <= L, 1 - np.abs(Dm) / (L + 1), 0.0) * arcs_fhat(F, Dm)
+        Dm = Lam[None, :] - Lam[:, None]
+        Y = gram(Lam, fphi) * np.abs(Dm) / W
+        nrm = float(np.abs(np.linalg.eigvalsh((Y + Y.conj().T) / 2)).max())
+        r = nrm / (2 * L / W)
+        if r > worst:
+            worst, rec = r, (dens, n, W, L, k)
+    return worst, rec
+
+
 if __name__ == "__main__":
     v, x = check1()
     print(f"1. min over the grid of (1 - sin x/x)/(min(x^2,1)/12) = {v:.4f} (at x = {x:.4f})")
@@ -265,3 +292,5 @@ if __name__ == "__main__":
     print(f"   max #(A cap AP segment of J terms), (D = 1, all D): {seg}; s_1 = {s1}, s_2 = {s2}")
     viol, worst8 = check8()
     print(f"8. cluster bound, 300 trials: violations = {viol}, min(lambda - bound) = {worst8:.3e}")
+    w9, rec9 = check9()
+    print(f"9. window matrix Y, 90 trials: max ||Y||/(2L/W) = {w9:.4f} at (density, n, W, L, k) = {rec9}")

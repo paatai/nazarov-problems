@@ -106,6 +106,7 @@ def check_S1():
 def check_S2(seed=1):
     rnd = random.Random(seed)
     worst = -1e9
+    worst_nc = -1e9
     trials = 0
 
     def gap(vals, n, eta):
@@ -146,10 +147,13 @@ def check_S2(seed=1):
                     else:
                         vals[i] = old
                 worst = max(worst, g)
+                if max(vals) - min(vals) > 1e-6:
+                    worst_nc = max(worst_nc, g)
                 trials += 1
     assert worst <= 1e-12, worst
     return [f"Remark 6.4: {trials} random+hill-climbed f (n<=5, eta in {{0.01,0.3,1,4}}): "
-            f"max of E[sqrt(f^2+eta^2)-(pi/2)|grad f|] - sqrt((Ef)^2+eta^2) = {worst:.3e} (<= 0)"]
+            f"max of E[sqrt(f^2+eta^2)-(pi/2)|grad f|] - sqrt((Ef)^2+eta^2) = {worst:.3e} (<= 0; "
+            f"0 is attained by constants); max over non-constant f = {worst_nc:.3e}"]
 
 
 if __name__ == "__main__":

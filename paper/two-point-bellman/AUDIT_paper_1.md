@@ -325,7 +325,8 @@ All verified items were re-checked line by line; no mathematical error found. De
 ## Re-review (round 1)
 
 - Re-reviewed files: `main.tex` md5 04dc9894d11d5ad07aee0f1585b45408, `main.pdf` md5 dea744187b57ba67cc71ebddcf84f37f (12 pp.),
-  `REVISIONS.md`, `STATUS.md`. Started 2026-12-07 09:03 UTC. Status of this section: **in progress**.
+  `REVISIONS.md`, `STATUS.md`. Started 2026-12-07 09:03 UTC, finished 09:12 UTC. Status of this section: **final**.
+  **Verdict: PASS** (details at the end of this section).
 
 ### A. Independent derivations of the two strengthened claims (written before reading the new text)
 
@@ -381,3 +382,128 @@ two-point supersolution above Õ_η; so Question 1.1 has a negative answer for t
   the committed `code/exact_checks.txt` (md5 9a974dae…). The code diff against the audited version only renames: the comment
   and printed label now say "E[G_j|F_j] = E[partial_j f|F_j]" (the function `partial` computes ½(f − f∘S_j)), the variable `dj`
   is now `pj`, and the local constant K is now R. So my O5 is applied correctly.
+- **Independent re-check** (`code_audit1/rr1_checks.py`, output `rr1_checks.txt`; one core, 1.7 s, "all assertions passed").
+  *(S1):* T_t(m,k) started at (x,y) was built move by move from rule (29), tracking (X, Y²) in exact rationals, for
+  (m,k) ∈ {(1,1),(2,1),(2,2),(3,2),(4,2),(5,2),(3,3),(6,2)} and four choices of (t,x,y), including y > 0 and x ≠ 0. In every
+  case Y_N² is 0 or 4^{k(m−1)}(mt² + y²), the latter with probability exactly 2^{−k(m−1)}, so E Y_N = (mt² + y²)^{1/2}. Also
+  E|X_N| = t((m−1)(1 − 2^{−k}) + 1) for x = 0, and the value is ≥ tV − |x| − Λy at Λ = π/2. For Theorem A(b), the Corollary 2.3
+  tree of g = p + R(2^k 1_{A_k} − 1) started at (p,y) has value exactly E[c g₊² − S(g)²] − y² (c ∈ {5/4, 4/3},
+  p ∈ {−1, 0, 1/2, 2}, y ∈ {0, 1/2, 3}, k = 2, …, 6). *(S2):* 6000 random f, each followed by a short hill climb (n ≤ 5,
+  η ∈ {0.01, 0.3, 1, 4}): the largest value of E Õ_η(f,|∇f|) − √((E f)² + η²) is 0, attained by constants; over non-constant f
+  it is −6·10⁻⁶. This is only a sanity check of a proved inequality.
+
+### C. Required changes of both reports (check (a))
+
+- **A1-R1, §7.1(2), l. 488: applied correctly and completely; the bounded-range statement is now exactly right.** The sentence
+  now fixes the setting (f takes values in J, M is defined on J × [0,∞), and (29) is required whenever x ± a ∈ J). It claims only
+  the negative answer for |x| − (π/2)y with F(x) = |x| when 0 is an interior point of J. Proof: every state of T_t(4,2) from
+  (0,0) has |X| ≤ 85t < dist(0, ℝ∖J), so all states lie in J × [0,∞) and every move has x ± a ∈ J (splits and stops have a = 0).
+  Lemma 2.2 gives M(0,0) ≥ t(13/4 − π) > 0 = F(0), and Theorem D(b) gives the cube bound for J-valued f. The parenthetical of my
+  text became the separate sentence "Part (a) of Theorem D itself does not persist if J is bounded, since then the constant
+  sup_{x∈J}|x| is a real-valued two-point supersolution above |x| − Λy". That is correct: a constant satisfies (29) with equality,
+  and on J × [0,∞) it is ≥ |x| ≥ |x| − Λy. (`REVISIONS.md` notes that part (a) also fails on half-lines, e.g. via x + 2|α| on
+  [α,∞). The paper does not claim the contrary, so nothing is required.)
+- **A1-R2 merged with A2-R4, novelty sentence, l. 170: applied correctly and completely.** The exception list now contains every
+  item of my R2:
+  - the sufficiency direction (Lemma 2.2, Corollary 2.3 and the estimate (30) of Remark 2.5, with [IV, INV]);
+  - Lemma 2.4(b) = [INV, Corollary 2.3];
+  - the standard Lemma 3.1;
+  - Theorem D(b);
+  - [Ha].
+
+  It also adds referee 2's sentence on Theorem C, and [INV] among the quoted sources. Excepting only "(30)" from Remark 2.5 is
+  right: the rest of that remark is Lemma 2.4(a), which is new, and (2.4), which is excepted as Lemma 2.4(b). "Once part (a) is
+  known" is accurate, because [INV] derives its Corollary 2.3 from (29) together with the monotonicity of its footnote 1. Both
+  choices only narrow the claim.
+- **A2-R1, Remark 5.1(3), l. 409: applied verbatim** (string comparison with the report's text). It is correct:
+  - For A and D, 𝐌 is a two-point supersolution above Õ by (i). So 𝐌 ≡ +∞ by the last sentence of Theorem A(b), and for D by
+    Theorem D(a) and Lemma 2.4(a).
+  - For B, x² − y² is a two-point supersolution above Õ_K. So 𝐌 ≤ x² − y² by (ii), and 𝐌 is real-valued. Theorem B(b),
+    applied to 𝐌 (a dyadic supersolution by (i)), gives 𝐌(1/4,0) ≥ 1/16.
+- **A2-R2, §7.1(1), l. 486: applied.** It is restructured, but it contains everything requested: the exception is named,
+  attributed to Lemma 2.4(a), and shown to persist by the (p,y) argument. It also adds the second exception (l. 442) with its
+  proof. Checked in B above.
+- **A2-R3, Remark 6.4, l. 476: applied** ("κ > 0, Λ > 0 and C ≥ 0"). Theorem D(a) is stated for Λ > 0, and Λ/κ > 0.
+
+### D. Applied optional changes (check (b))
+
+- **A1-O1, l. 494:** "if φ is continuous" was added. This only adds a hypothesis.
+- **A1-O2, l. 91:** the new wording is correct. Footnote 1 of [INV] (source TeX, line 511) does derive the monotonicity from C¹
+  smoothness ("But if M is C¹ smooth then M_y ≤ 0 is guaranteed by (29)"), so "the smoothness used there to derive it" is
+  accurate, and the conclusion is Lemma 2.4(a) for real-valued M.
+- **A1-O3, notation:** all renames are complete.
+  - K is now R in the proof of Theorem A (l. 303–313); no K is left there.
+  - f_± and f_ε are now f^{(±)} and f^{(ε)} in the proof of Theorem C(i) and in Remark 5.1(2); g_± is now g^{(±)} in Remark 6.3.
+  - `\phi` is now `\varphi`; no `\phi` is left.
+  - The remaining f_+ and f_- (l. 167, 277–299, 319) are positive and negative parts, as intended.
+  - `REVISIONS.md` places the other local R in "the proof of Lemma 6.1 (l. 445)"; l. 445 is in fact Remark 6.2. This does not
+    affect the paper.
+- **A1-O4, l. 488:** "Theorem A(b) fails if J is bounded" is correct. With C = c sup_J x₊²,
+  2(C − y²) − [(C − a² − (y+b)²) + (C − a² − (y−b)²)] = 2a² + 2b² ≥ 0, and C − y² ≥ Õ_c on J × [0,∞).
+- **A1-O5, code:** applied correctly (see B).
+- **A2-O1, Remark 6.4:** this is the strengthening (S2), VALID.
+- **A2-O3, l. 506:** "by (30) (Remark 2.5)" is correct. Through (30), an admissible M for Λ gives the cube inequality for Λ, so
+  Λ_2pt(p) ≥ Λ_cube(p) = 1/c_p.
+- **A2-O4, l. 472:** all four parts are correct.
+  - (a) "For Λ ≥ s₁ the obstruction … is caused by the moves with b ≠ 0" now follows the definition of s₁, and a colon joins it to
+    the iff statement that justifies it.
+  - (b) "[INV, (5) and the paragraph following it]" is accurate: source TeX l. 191, "It was explained in [Davis] that the same
+    sharp estimates (4) and (5) hold with B_T replaced by an integrable function g on [0,1] with mean zero, and T^{1/2} replaced
+    by the dyadic square function of g".
+  - (c) "(martingale convergence in L¹)" is right: E[g|𝒟_n] → g in L¹ for g ∈ L¹.
+  - (d) The padding to a common dimension is now stated.
+- **Optional part of A2-R2:** this is the strengthening (S1), VALID.
+- **No other new claim.** The word diff of the 21 changed lines contains no mathematical assertion beyond those that
+  `REVISIONS.md` lists as new; all are checked above.
+
+### E. Declined items (check (c))
+
+- **Rename of d(·) = dist(·,{0,1}) (part of my O3):** declined because d(·) (with an argument) and d_k (with a subscript) are
+  easy to tell apart, and the rename would change the statement of Theorem B. Sound reason; the suggestion was cosmetic.
+- **A2-O2** (weaken Õ(±1,0) > 0 to Õ(1,0) + Õ(−1,0) > 0): declined because nothing in the paper uses the generalization.
+  Sound reason: the claim is correct (M ↦ M − βx preserves (29) and the order), but keeping new claims to a minimum is reasonable.
+- **The reviser's own observation** that part (a) of Theorem D fails on every interval J ≠ ℝ was not added. That is fine: "if J
+  is bounded" is a true sufficient condition.
+
+### F. Build, PDF, metadata, writing rule (check (d))
+
+- **Build.** A copy of `main.tex` was built in `/tmp` with `pdflatex -interaction=nonstopmode -halt-on-error`, three passes, each
+  with exit 0.
+  - The third-pass log has no LaTeX, package or font warnings, no undefined references or citations, and no "Rerun".
+  - No pass has an overfull or underfull box.
+  - Passes 1–2 show only the usual first-pass undefined citations and "Label(s) may have changed".
+  - The build directory and all my `/tmp` files were removed afterwards.
+- **The committed PDF is current.** After stripping /CreationDate, /ModDate and /ID, the rebuilt PDF is byte-identical to the
+  committed `main.pdf` (403,483 bytes each), and the `pdftotext` outputs are identical. It has 12 pages, and all fonts are embedded
+  and subset.
+- **Metadata (pdfinfo).** The Title is correct, the Author is exactly "Curated by Paata Ivanisvili", and Creator, Producer, Subject
+  and Keywords are empty. `\hypersetup` (l. 5) sets pdfcreator={} and pdfproducer={}. The author line (l. 35) and the
+  acknowledgment line (l. 511) are unchanged character for character.
+- **Writing rule.** I ran a case-insensitive scan for company, lab, product and AI-tool names and related terms over `main.tex`,
+  the PDF text, `STATUS.md`, `REVISIONS.md`, `code/` and `code_audit1/`. The only real match is the required acknowledgment
+  sentence (l. 511). The other hits are the substring "mathematica" inside "mathematical" and the generic words "software agents"
+  in `STATUS.md` and "AI names" in this report.
+- **Hygiene.** All files are under 1 MB (`main.pdf` is 404 KB). I edited no file other than this report and my scratch files in
+  `code_audit1/`.
+
+### G. Code (check (e))
+
+`code/exact_checks.py` passes; see the last bullet of B (one core, 4.93 s, output byte-identical to the committed
+`exact_checks.txt`).
+
+### Verdict (round 1): **PASS**
+
+No required change remains.
+
+- **(S1), §7.1(1) under |b| ≤ y: VALID.** Trees started at (p,y), resp. (x,y), use only moves with b = 0 or |b| = y and give
+  M(p,y) ≥ E Õ_c(g,S(g)) − y² → +∞, resp. M(x,y) ≥ tV − |x| − Λy → +∞. So both conclusions M ≡ +∞ persist, also when monotonicity
+  in y is required.
+- **(S2), Remark 6.4: VALID.** √(f² + η²) ≤ √((E f)² + η²) + |f − E f| and E|f − E f| ≤ (π/2)E|∇f| give the bound
+  √((E f)² + η²), with equality for constants. So F = Õ_η(·,0) is the best bound, and Theorem D(a) still excludes every
+  real-valued two-point supersolution.
+- **All required changes of both reports are applied correctly**, including the exact bounded-range statement of my R1. The
+  optional changes are correct and add no unlisted claim, and the reasons given for the declined items are sound.
+- **Build, PDF, metadata, writing rule and code all pass.**
+
+Purely optional, no action needed: §7.1(2) could say "if J ≠ ℝ" instead of "if J is bounded", adding the affine example for
+half-lines. `REVISIONS.md` should say "Remark 6.2" instead of "proof of Lemma 6.1" for l. 445.

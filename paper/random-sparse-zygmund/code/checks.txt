@@ -25,3 +25,4 @@
 7. n = 8192, p = 0.6, N = 222: W = 6, s = 9; max #(A cap AP segment of W terms) over all D = 5
    max #(A cap AP segment of J terms), (D = 1, all D): {2: (2, 2), 3: (2, 3), 5: (3, 4), 9: (3, 5)}; s_1 = 2, s_2 = 5
 8. cluster bound, 300 trials: violations = 0, min(lambda - bound) = 2.455e-04
+9. window matrix Y, 90 trials: max ||Y||/(2L/W) = 0.0945 at (density, n, W, L, k) = (1.0, 685, 212, 39, 15)

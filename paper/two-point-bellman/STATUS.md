@@ -96,7 +96,8 @@ text; [ILvHV] arXiv:1811.05584 (2018), unrefereed preprint (still unpublished as
 semigroup proof.
 
 ## Status
-**Revisions applied; awaiting confirmation by both referees.** Paper audits 1 and 2 (`AUDIT_paper_1.md`,
+**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 04dc9894…, main.pdf md5 dea74418…, 12 pp.,
+including the two flagged strengthenings, each re-derived by both referees). Paper audits 1 and 2 (`AUDIT_paper_1.md`,
 `AUDIT_paper_2.md`) both returned PASS WITH MINOR REVISIONS with no mathematical error. The items beyond the verified list
 (Theorem B with Remark 4.2; Remark 3.3; the paragraph after Theorem C and Remark 5.1; Remarks 6.3, 6.4, 6.5; §7.1;
 Proposition 7.1; the bounds quoted in §7.3(2)) were checked blind by the audits: VALID, or VALID WITH FIXES, and those fixes
@@ -138,4 +139,9 @@ files: `main.tex` md5 04dc9894d11d5ad07aee0f1585b45408, `main.pdf` md5 dea744187
   M(x, y) ≥ tV − |x| − Λy for every t > 0; Lemma 2.4(a) not needed) and Remark 6.4 (√(x² + η²) is 1-Lipschitz, Theorem D(b) for f − Ef, equality for
   constants); required changes of both reports applied correctly and completely; other edits add no unverified claim; clean build, PDF current,
   metadata and writing rule fine, code reruns byte-identically. Paper audit 1 re-review pending.
+- 2026-12-07 01:13 PT: paper audit 1 re-review (round 1, main.tex md5 04dc9894…): **PASS** — §7.1(1) VALID (trees started at (p, y) and at (x, y) use only
+  moves with b = 0 or |b| = y; M(p, y) ≥ E Õ_c(g, S(g)) − y² and M(x, y) ≥ tV − |x| − Λy both → +∞; derived by a shorter route first, then the paper's
+  trees checked exactly in code); Remark 6.4 VALID (1-Lipschitz + Theorem D(b), equality for constants); required changes of both reports applied
+  correctly (its R1 bounded-range statement now exactly right); optional changes add no unlisted claim; clean build, PDF current, metadata fine;
+  `exact_checks.py` byte-identical. Status: **FINAL** (passed two independent paper audits).
 

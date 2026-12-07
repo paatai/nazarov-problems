@@ -1,0 +1,11 @@
+(m,k)=(1,1): from (x,y), law of Y_N and E Y_N = sqrt(m t^2+y^2) exact; value >= tV-|x|-Lambda*y (Lambda=pi/2): ok
+(m,k)=(2,1): from (x,y), law of Y_N and E Y_N = sqrt(m t^2+y^2) exact; value >= tV-|x|-Lambda*y (Lambda=pi/2): ok
+(m,k)=(2,2): from (x,y), law of Y_N and E Y_N = sqrt(m t^2+y^2) exact; value >= tV-|x|-Lambda*y (Lambda=pi/2): ok
+(m,k)=(3,2): from (x,y), law of Y_N and E Y_N = sqrt(m t^2+y^2) exact; value >= tV-|x|-Lambda*y (Lambda=pi/2): ok
+(m,k)=(4,2): from (x,y), law of Y_N and E Y_N = sqrt(m t^2+y^2) exact; value >= tV-|x|-Lambda*y (Lambda=pi/2): ok
+(m,k)=(5,2): from (x,y), law of Y_N and E Y_N = sqrt(m t^2+y^2) exact; value >= tV-|x|-Lambda*y (Lambda=pi/2): ok
+(m,k)=(3,3): from (x,y), law of Y_N and E Y_N = sqrt(m t^2+y^2) exact; value >= tV-|x|-Lambda*y (Lambda=pi/2): ok
+(m,k)=(6,2): from (x,y), law of Y_N and E Y_N = sqrt(m t^2+y^2) exact; value >= tV-|x|-Lambda*y (Lambda=pi/2): ok
+Theorem A(b) from (p,y): tree value = E[c g_+^2 - S(g)^2] - y^2 exactly (c in {5/4,4/3}, p in {-1,0,1/2,2}, y in {0,1/2,3}, k=2..6)
+Remark 6.4: 6000 random+hill-climbed f (n<=5, eta in {0.01,0.3,1,4}): max of E[sqrt(f^2+eta^2)-(pi/2)|grad f|] - sqrt((Ef)^2+eta^2) = 0.000e+00 (<= 0; 0 is attained by constants); max over non-constant f = -5.962e-06
+all assertions passed

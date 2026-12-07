@@ -3990,7 +3990,7 @@ problems:
   year: 2017
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: there are obstacles, including the source''s own L¹-Poincaré obstacle |x| − Λy, for which the cube inequality E Õ(f, |∇f|) ≤ F(E f) holds for all n and f but no real-valued two-point supersolution M ≥ Õ exists; the least supersolution is the value function of a relaxed cube problem (gradients perturbed by anything orthogonal to the past)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: there are obstacles, including the source''s own L¹-Poincaré obstacle |x| − Λy, for which the cube inequality E Õ(f, |∇f|) ≤ F(E f) holds for all n and f but no real-valued two-point supersolution M ≥ Õ exists; the least supersolution is the value function of a relaxed cube problem (gradients perturbed by anything orthogonal to the past); paper final'
   progress: full
   result: solved
   short_title: The two-point Bellman condition is not necessary for gradient inequalities on the cube

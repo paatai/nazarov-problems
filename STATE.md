@@ -13,16 +13,15 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 39
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 40
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13),
 cww-constant (17), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13), green-potential (19),
 jlm-constants (16), large-spaces (13), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), respectable-interior (16),
-skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), turan-small-sets (22), zygmund-union (16).
+skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), turan-small-sets (22), two-point-bellman (12), zygmund-union (16).
 
 ## Papers in progress
 - dirichlet-convex (N137): writer running (bc-b2ae2859…).
-- two-point-bellman (N209): paper (12 pp. after revision); paper audits 1, 2: PASS WITH MINOR REVISIONS; revisions applied (01:02 PT; main.tex md5 04dc9894…; flagged strengthenings: §7.1(1) M ≡ +∞ for Theorem D with (29) only for |b| ≤ y; Remark 6.4 sharp bound √((Ef)²+η²)); re-reviews running.
 - random-sparse-zygmund (N233): paper written (17 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (00:56, 00:52 PT; all 8 beyond-the-list items blind-checked, VALID or VALID WITH FIXES; wording/qualification fixes); reviser running (bc-e5cb67ab…; may add audit 1's extension of Thm 1.10 to ≈ n^{2(1−p)−ε} arcs only with a full proof, flagged).
 
 ## Fourth wave (launched 09:10 PT) — closed

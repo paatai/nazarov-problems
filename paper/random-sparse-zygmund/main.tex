@@ -147,7 +147,7 @@ Consequently, if $Q(\alpha)$ holds for some $\alpha\in(0,1)$ with a function $F$
 \[
 \log\frac1{F(m)}\ge(c_p-o(1))\,m^{-p/(1-p)}\quad(m\to0),\qquad c_p=\frac{2(1-p)}{ep}\,(e\pi)^{-p/(1-p)};
 \]
-in particular, $F(m)/m^K\to0$ for every $K>0$. Conversely, every $N$-element set $A\subset[n]$ satisfies $\log C(E,A)\le2n^p\log(28/m)$ for every measurable $E$ with $\mu(E)=m$; in particular, $\log C(E,A)\le2K^pm^{-p/(1-p)}\log(28/m)$ if $K>0$ and $n\le Km^{-1/(1-p)}$.
+in particular, $F(m)/m^K\to0$ for every $K>0$. Conversely, if $E$ is measurable with $\mu(E)=m$, then every $N$-element set $A\subset[n]$ satisfies $\log C(E,A)\le2n^p\log(28/m)$; in particular, if $K>0$ and $n\le Km^{-1/(1-p)}$, then $\log C(E,A)\le2K^pm^{-p/(1-p)}\log(28/m)$.
 \end{proposition}
 
 The third result gives the positive answer for periodizations of unions of many arcs, on one event.
@@ -393,14 +393,18 @@ By translation invariance we may assume $E=[-\frac m2,\frac m2]$. Let $\Lambda=\
 \]
 On the other hand $|t_1-t_i|\le m(n-1)$, so $\|f\|^2\ge|w_1|^2\ge(nm)^{-2(J-1)}$. This proves the inequality.
 
-Suppose that $Q(\alpha)$ holds with $F$ and $n_0$. For small $m$ let $n=\lceil1/m\rceil\ge n_0$; then $nm\le1+m\le2$ and $J=N_n\ge m^{-p}-1$. For a realization in the event of $Q(\alpha)$ the inequality gives
+Suppose that $Q(\alpha)$ holds with $F$ and $n_0$. Let $y=e^{-1}(e\pi m)^{-p/(1-p)}$, so that $y\to\infty$ as $m\to0$, and let $n=\lceil y^{1/p}\rceil$; for small $m$ we have $n\ge n_0$ and $J=N_n\ge2$. For a realization in the event of $Q(\alpha)$ the inequality gives, since $\log(1/m)\ge0$ and $(J-1)!\ge((J-1)/e)^{J-1}$,
 \[
-\log\frac1{F(m)}\ge\log C(E,A_n)\ge2\log\bigl((J-1)!\bigr)-2(J-1)\log(2\pi)\ge2(J-1)\log\frac{J-1}{2\pi e},
+\log\frac1{F(m)}\ge\log C(E,A_n)\ge2(J-1)\log\frac{J-1}{e\pi nm}.
 \]
-because $(J-1)!\ge((J-1)/e)^{J-1}$ and $\log(1/m)\ge0$. Since $J-1\ge m^{-p}-2$, the right-hand side is at least $(2p-o(1))m^{-p}\log(1/m)$. Conversely, if $n\le K/m$ and $A\subset[n]$ has $N\le n^p\le(K/m)^p$ elements, Lemma~\ref{lem:turan} gives $\log C(E,A)\le\log(2/m)+(2N-2)\log(28/m)\le2N\log(28/m)\le2(K/m)^p\log(28/m)$.
+Here $y\le n^p<(y^{1/p}+1)^p=(1+o(1))y$, so $J-1\ge n^p-2\ge(1-o(1))y$ and $nm<(1+o(1))y^{1/p}m$. Since $y^{1-1/p}=e^{(1-p)/p}e\pi m$ by the choice of $y$,
+\[
+\frac{J-1}{e\pi nm}\ge(1-o(1))\frac{y^{1-1/p}}{e\pi m}=(1-o(1))\,e^{(1-p)/p},
+\]
+and therefore $2(J-1)\log((J-1)/(e\pi nm))\ge2(1-o(1))\,y\,((1-p)/p-o(1))=(c_p-o(1))m^{-p/(1-p)}$. As $m^{-p/(1-p)}/\log(1/m)\to\infty$, it follows that $\log(m^K/F(m))\to\infty$ for every $K>0$. Conversely, if $A\subset[n]$ has $N\le n^p$ elements, Lemma~\ref{lem:turan} gives $\log C(E,A)\le\log(2/m)+(2N-2)\log(28/m)\le2N\log(28/m)\le2n^p\log(28/m)$, and $n^p\le K^pm^{-p/(1-p)}$ if $n\le Km^{-1/(1-p)}$.
 \end{proof}
 
-The obstruction in Proposition~\ref{prop:small} comes from $n\approx1/m$, where $E$ is an arc of length about $1/n$. It is invisible for fixed $m$ as $n\to\infty$: by Theorem~\ref{thm:sharp}(b), for fixed $k$ and $m$, w.h.p.\ $C(E,A_n)\le2/c_{s_1}(m)$ for all $E\in\cA_k$ with $\mu(E)\ge m$.
+In the proof we took $n$ of order $m^{-1/(1-p)}$, so that $E$ is an arc of length of order $n^{-(1-p)}$, and no choice of $n$ gives more than a constant times $m^{-p/(1-p)}\log(28/m)$: the inequality of Proposition~\ref{prop:small} improves on the trivial bound $C(E,\Lambda)\ge1/m$ only if $(J-1)!>(\pi nm)^{J-1}$, hence only if $J-1>\pi nm$, which for $J=N_n\le n^p$ forces $n<(\pi m)^{-1/(1-p)}$, and for such $n$ the last statement of Proposition~\ref{prop:small} gives $\log C(E,A)\le2(\pi m)^{-p/(1-p)}\log(28/m)$ for every $N$-element set $A\subset[n]$. The obstruction is invisible for fixed $m$ as $n\to\infty$: by Theorem~\ref{thm:sharp}(b), for fixed $k$ and $m$, w.h.p.\ $C(E,A_n)\le2/c_{s_1}(m)$ for all $E\in\cA_k$ with $\mu(E)\ge m$.
 
 \section{Local sparsity and many arcs}\label{sec:many}
 
@@ -533,39 +537,33 @@ Let $g=\sum_\lambda c_\lambda e_\lambda$. Then $|g|^2=\sum_rb_re_r$ with $b_0=\|
 \end{proof}
 
 \begin{lemma}\label{lem:windowevents}
-Let $0<\eps\le(1-p)/2$, $W=\lfloor n^{2(1-p)-\eps}\rfloor$ and $t=\lceil4/\eps\rceil$. Let $\Omega^Z_n$ be the event that $R(A_n\cap P(D,y,W))\le2t-1$ for all $D\in\N$ and $y\in\Z$, and let $\Omega^b_n$ be the event that
-\[
-\#\bigl(A_n\cap P(D,y,J)\bigr)\le6\delta J+5\log_2n\qquad\text{for all $D,J\in\N$ and $y\in\Z$.}
-\]
-Then $\PP((\Omega^Z_n)^c)\le n^{-1}$ and $\PP((\Omega^b_n)^c)\le n^{-2}$ for $n\ge2$.
+Let $0<\eps\le(1-p)/2$, $W=\lfloor n^{2(1-p)-\eps}\rfloor$ and $t=\lceil4/\eps\rceil$, and let $\Omega^Z_n$ be the event that $R(A_n\cap P(D,y,W))\le2t-1$ for all $D\in\N$ and $y\in\Z$. Then $\PP((\Omega^Z_n)^c)\le n^{-1}$ for $n\ge2$.
 \end{lemma}
 
 \begin{proof}
-If $A_n\cap P(D,y,J)\ne\emptyset$ and $y'$ is its smallest element, then $A_n\cap P(D,y,J)\subset P(D,y',J)$ and $y'\in[n]$; if $D\ge n$, the intersection has at most one point. Since $R$ and the counts are monotone, it suffices to consider $y\in[n]$ and $D\le n-1$.
+If $A_n\cap P(D,y,W)\ne\emptyset$ and $y'$ is its smallest element, then $A_n\cap P(D,y,W)\subset P(D,y',W)$ and $y'\in[n]$; if $D\ge n$, the intersection has at most one point. Since $R$ is monotone, it suffices to consider $y\in[n]$ and $D\le n-1$.
 
 Suppose that $R(A_n\cap P)\ge2t$ for $P=P(D,y,W)$. As in Section~\ref{sec:background}, there are $r\in\N$ and $t$ pairwise disjoint pairs $\{b_i,b_i+r\}\subset A_n\cap P$; here $r=r'D$ with $1\le r'\le W-1$. There are at most $n^2$ choices of $(y,D)$, $W$ of $r'$ and $\binom Wt\le W^t/t!$ of $\{b_1,\dots,b_t\}\subset P$, and each configuration of $2t$ points lies in $A_n$ with probability at most $\delta^{2t}$. Since $W\delta^2\le n^{-\eps}$ and $t\eps\ge4$, we get $\PP((\Omega^Z_n)^c)\le n^2W(W\delta^2)^t/t!\le n^{4-2p-\eps-t\eps}\le n^{-1}$.
-
-Now fix $D\le n-1$, $y\in[n]$ and $J\le n$; for $J>n$ the bound holds trivially, since $6\delta J>6N$. The number $X=\#(A_n\cap P(D,y,J))$ is the number of marked elements in a sample of $N$ elements drawn without replacement from $[n]$, where the $J'=\#(P(D,y,J)\cap[n])\le J$ elements of $P(D,y,J)\cap[n]$ are marked. By Hoeffding's comparison \cite[Theorem~4]{Ho}, $\EE e^{\theta X}\le\EE e^{\theta Y}$ for $\theta\in\R$, where $Y$ is binomial with parameters $N$ and $J'/n$; its mean is $\mu_Y=\delta J'\le\delta J$. Chernoff's argument gives $\PP(X\ge u)\le(e\mu_Y/u)^u$ for $u>\mu_Y$; for $u=6\delta J+5\log_2n$ this is at most $(e/6)^u\le2^{-u}\le n^{-5}$. Summing over the at most $n^3$ triples $(D,y,J)$ gives $\PP((\Omega^b_n)^c)\le n^{-2}$.
 \end{proof}
 
 Let $\eps$, $q$, $t$ and $c_*$ be as in Theorem~\ref{thm:windows}; we may and do assume that $B(1,\rho)\ge0$. Let $W$ be as in Lemma~\ref{lem:windowevents}, $R_0=2t-1$ and $r=q/(q-2)$. For $\eta\in(0,1)$ let $C=C_q(\eta/2)$ be as in Theorem~\ref{thm:bourgain}(a), and for $m\in(0,1]$ let
 \begin{equation}\label{eq:kappaprime}
 \begin{gathered}
-\Gamma(m)=\frac3\pi\max\Bigl\{\frac{4(1+R_0)}{c_*(m)^2},\Bigl(\frac{8C^2}{c_*(m)}\Bigr)^r\Bigr\},\qquad a_\eta(m)=\frac12\Bigl(\frac{\pi c_*(m)}{384\,\Gamma(m)}\Bigr)^{1/2},\\
-\kappa'_\eta(m,n)=\max\Bigl(\{0\}\cup\Bigl\{k\in\N:\lceil k\Gamma(m)\rceil<W,\ \frac{2k}{\pi W}\bigl(6\delta\lceil k\Gamma(m)\rceil+5\log_2n\bigr)\le\frac{c_*(m)}8\Bigr\}\Bigr).
+\Gamma(m)=\frac3\pi\max\Bigl\{\frac{4(1+R_0)}{c_*(m)^2},\Bigl(\frac{8C^2}{c_*(m)}\Bigr)^r\Bigr\},\qquad a_\eta(m)=\frac{c_*(m)}{128\,\Gamma(m)},\\
+\kappa'_\eta(m,n)=\max\bigl(\{0\}\cup\{k\in\N:16\lceil k\Gamma(m)\rceil\le c_*(m)W\}\bigr).
 \end{gathered}
 \end{equation}
+The condition defining $\kappa'_\eta(m,n)$ is monotone in $k$, so it holds for every $k\in\N$ with $k\le\kappa'_\eta(m,n)$. Since $c_*(m)\le m\le1$ and $R_0\ge1$, we have $\Gamma(m)\ge24/\pi>1$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:windows}]
-Let $n_0$ be such that for $n\ge n_0$ we have $\PP[\Lambda_q(A_n)>C]\le\eta/2$ (Lemma~\ref{lem:lambdaq}) and $n^{-1}+n^{-2}\le\eta/2$. Then the event $\Omega^Z_n\cap\Omega^b_n\cap\{\Lambda_q(A_n)\le C\}$ has probability at least $1-\eta$; fix a realization in it. Fix $m\in(0,1]$, $D\in\N$ and $F\in\cA_k$ with $\mu(F)\ge m$ and $1\le k\le\kappa'_\eta(m,n)$, and write $c_*=c_*(m)$, $\Gamma=\Gamma(m)$ and $L=\lceil k\Gamma\rceil$. By Lemma~\ref{lem:classes} it suffices to show that $\int_F|g|^2\ge\frac14c_*\|g\|^2$ for $g\in L^2_{\Lambda'}$, for every nonempty class $\Lambda'$ of $A_n$ modulo $D$. By Lemma~\ref{lem:classes}, since $R(\rho+DS)=R(S)$ for $S\subset\Z$, and by the remark before the proof of Theorem~\ref{thm:bourgain}:
+Let $n_0\ge2$ be such that for $n\ge n_0$ we have $\PP[\Lambda_q(A_n)>C]\le\eta/2$ (Lemma~\ref{lem:lambdaq}) and $n^{-1}\le\eta/2$. Then the event $\Omega'_n=\Omega^Z_n\cap\{\Lambda_q(A_n)\le C\}$ has probability at least $1-\eta$; fix a realization in it. Fix $m\in(0,1]$, $D\in\N$ and $F\in\cA_k$ with $\mu(F)\ge m$ and $1\le k\le\kappa'_\eta(m,n)$, and write $c_*=c_*(m)$, $\Gamma=\Gamma(m)$ and $L=\lceil k\Gamma\rceil$; then $16L\le c_*W\le W$. By Lemma~\ref{lem:classes} it suffices to show that $\int_F|g|^2\ge\frac14c_*\|g\|^2$ for $g\in L^2_{\Lambda'}$, for every nonempty class $\Lambda'$ of $A_n$ modulo $D$. By Lemma~\ref{lem:classes}, since $R(\rho+DS)=R(S)$ for $S\subset\Z$, and by the remark before the proof of Theorem~\ref{thm:bourgain}:
 \begin{itemize}
 \item[(i)] $R(\Lambda'\cap I)\le R_0$ for every window $I$ of length $W$;
-\item[(ii)] every window of length $J$ contains at most $6\delta J+5\log_2n$ points of $\Lambda'$;
-\item[(iii)] $\Lambda_q(\Lambda')\le C$.
+\item[(ii)] $\Lambda_q(\Lambda')\le C$.
 \end{itemize}
-Let $\varphi=\sigma_L\chi_F$ and $\psi=\chi_F-\varphi$. Then $\varphi$ is real with $\spec\varphi\subset[-L,L]$ and $|\hat\varphi(\nu)|\le|\hc_F(\nu)|$, $|\psi|\le1$, and $\|\psi\|^2\le3k/(\pi(L+1))<3/(\pi\Gamma)$ by Lemma~\ref{lem:fejer}.
+Let $\varphi=\sigma_L\chi_F$ and $\psi=\chi_F-\varphi$. Then $\varphi$ is real, $0\le\varphi\le1$ and $\spec\varphi\subset[-L,L]$; moreover $|\psi|\le1$, and $\|\psi\|^2\le3k/(\pi(L+1))<3/(\pi\Gamma)$ by Lemma~\ref{lem:fejer}.
 
-\emph{The error term.} By \eqref{eq:holder}, (iii), $\|\psi\|_r\le\|\psi\|^{2/r}$ (as $|\psi|\le1$ and $r\ge2$) and $3/(\pi\Gamma)\le(c_*/(8C^2))^r$,
+\emph{The error term.} By \eqref{eq:holder}, (ii), $\|\psi\|_r\le\|\psi\|^{2/r}$ (as $|\psi|\le1$ and $r\ge2$) and $3/(\pi\Gamma)\le(c_*/(8C^2))^r$,
 \[
 \Bigl|\int_\T\psi|g|^2\,d\mu\Bigr|\le C^2\|\psi\|^{2/r}\|g\|^2\le C^2\Bigl(\frac3{\pi\Gamma}\Bigr)^{1/r}\|g\|^2\le\frac{c_*}8\|g\|^2.
 \]
@@ -581,14 +579,23 @@ Let $\varphi=\sigma_L\chi_F$ and $\psi=\chi_F-\varphi$. Then $\varphi$ is real w
 \]
 because $\|\psi\|^2<3/(\pi\Gamma)\le c_*^2/(4(1+R_0))$. Hence $\int\varphi|g_b|^2\ge\frac12c_*\|g_b\|^2$. Every $\nu$ lies in exactly $W$ windows, so $\sum_b\|g_b\|^2=W\|g\|^2$, and the first term in \eqref{eq:windowid} is at least $\frac12c_*\|g\|^2$.
 
-\emph{The matrix $Y$.} By Lemma~\ref{lem:arcs}, $|\nu||\hat\varphi(\nu)|\le|\nu||\hc_F(\nu)|\le k/\pi$ for $\nu\ne0$, and $Y_{\nu'\nu}=0$ unless $0<|\nu'-\nu|\le L$. By (ii), each of the windows $[\nu-L,\nu-1]$ and $[\nu+1,\nu+L]$ contains at most $6\delta L+5\log_2n$ points of $\Lambda'$. Since $\varphi$ is real, $Y$ is Hermitian, and the Schur test and the definition of $\kappa'_\eta$ give
+\emph{The matrix $Y$.} For $u\in\{0,\dots,W-1\}$ the windows $I_{u+iW}$, $i\in\Z$, partition $\Z$, so that $g=\sum_ig_{u+iW}$ and
 \[
-\|Y\|\le\frac{2k}{\pi W}\bigl(6\delta L+5\log_2n\bigr)\le\frac{c_*}8.
+\int_\T\varphi|g|^2\,d\mu=\sum_{i\in\Z}\int_\T\varphi|g_{u+iW}|^2\,d\mu+X_u,\qquad X_u=\sum_{i\ne i'}\int_\T\varphi\,g_{u+iW}\overline{g_{u+i'W}}\,d\mu.
 \]
+Every $b\in\Z$ equals $u+iW$ for exactly one pair $(u,i)$ with $0\le u<W$ and $i\in\Z$, so averaging over $u$ and comparing with \eqref{eq:windowid} gives $\ip{Yc}{c}=W^{-1}\sum_{u=0}^{W-1}X_u$. Fix $u$, write $g_i=g_{u+iW}$, and let $h_i$ and $h'_i$ be the parts of $g_i$ with spectrum among the first $L$ and among the last $L$ elements of $I_{u+iW}$, respectively; these two sets of elements are disjoint because $2L\le W$. For $\nu,\nu'\in\Z$ we have $\int_\T\varphi\,e_\nu\overline{e_{\nu'}}\,d\mu=\hat\varphi(\nu'-\nu)$, which vanishes if $|\nu'-\nu|>L$. Elements of $I_{u+iW}$ and $I_{u+i'W}$ with $|i-i'|\ge2$ are at distance greater than $W\ge L$, and an element of $I_{u+iW}$ and an element of $I_{u+(i+1)W}$ are at distance at most $L$ only if the first is among the last $L$ elements of $I_{u+iW}$ and the second among the first $L$ elements of $I_{u+(i+1)W}$. Hence, since $\varphi$ is real and $0\le\varphi\le1$,
+\[
+|X_u|=\Bigl|2\operatorname{Re}\sum_{i\in\Z}\int_\T\varphi\,h'_i\overline{h_{i+1}}\,d\mu\Bigr|\le\sum_{i\in\Z}2\|h'_i\|\,\|h_{i+1}\|\le\sum_{i\in\Z}\bigl(\|h'_i\|^2+\|h_{i+1}\|^2\bigr)=\sum_{\nu\in Z_u}|c_\nu|^2,
+\]
+where $Z_u$ is the set of $\nu\in\Lambda'$ such that $\nu-u$ is congruent modulo $W$ to one of the $2L$ numbers $-L,\dots,L-1$, that is, such that $\nu$ is among the first $L$ or the last $L$ elements of the window $I_{u+iW}$ containing it. These $2L$ numbers are distinct modulo $W$, so every $\nu\in\Lambda'$ lies in $Z_u$ for exactly $2L$ values of $u$. Therefore
+\[
+|\ip{Yc}{c}|\le\frac1W\sum_{u=0}^{W-1}\sum_{\nu\in Z_u}|c_\nu|^2=\frac{2L}W\|g\|^2\le\frac{c_*}8\|g\|^2,
+\]
+because $16L\le c_*W$.
 
 Combining the four estimates, $\int_F|g|^2=\int\varphi|g|^2+\int\psi|g|^2\ge(\frac12-\frac18-\frac18)c_*\|g\|^2=\frac14c_*\|g\|^2$.
 
-\emph{The lower bound for $\kappa'_\eta$.} Let $a=2a_\eta(m)$, so that $a^2\Gamma=\pi c_*/384$, and let $1\le k\le an^{(3(1-p)-\eps)/2}$. Since $W\ge\frac12n^{2(1-p)-\eps}$ and $\delta\le n^{p-1}$, we have $\delta k^2\Gamma/W\le2a^2\Gamma=\pi c_*/192$, so that $12\delta k^2\Gamma/(\pi W)\le c_*/16$. Moreover $k/W\le2an^{-(1-p-\eps)/2}$, so $(2k/(\pi W))(6\delta+5\log_2n)\le c_*/16$ and $k\Gamma+1<W$ for $n\ge n_1(m,\eta)$. As $\lceil k\Gamma\rceil\le k\Gamma+1$, every such $k$ satisfies the two conditions in \eqref{eq:kappaprime}, and therefore $\kappa'_\eta(m,n)\ge\lfloor an^{(3(1-p)-\eps)/2}\rfloor\ge a_\eta(m)n^{(3(1-p)-\eps)/2}$ for $n\ge n_1(m,\eta)$.
+\emph{The lower bound for $\kappa'_\eta$.} Let $n_1(m,\eta)$ be such that $c_*n^{2(1-p)-\eps}\ge64\Gamma$ for $n\ge n_1(m,\eta)$, and let $n\ge n_1(m,\eta)$. Since $2(1-p)-\eps>0$, we have $W\ge\frac12n^{2(1-p)-\eps}$, so $c_*W\ge32\Gamma\ge32$. If $k\in\N$ and $k\le c_*W/(32\Gamma)$, then $16\lceil k\Gamma\rceil\le16k\Gamma+16\le\frac12c_*W+\frac12c_*W=c_*W$. Hence $\kappa'_\eta(m,n)\ge\lfloor c_*W/(32\Gamma)\rfloor\ge\lfloor x\rfloor$ with $x=c_*n^{2(1-p)-\eps}/(64\Gamma)\ge1$, and $\lfloor x\rfloor\ge x/2=a_\eta(m)n^{2(1-p)-\eps}$.
 \end{proof}
 
 \section{Nazarov's scheme and the missing step}\label{sec:scheme}
@@ -612,7 +619,7 @@ By the minimax principle, \eqref{eq:rank} holds if and only if there is a subspa
 \end{proposition}
 
 \begin{proof}
-(a) Let $\alpha<\beta$, fix $q\in(2,2/p)$, let $r=q/(q-2)$ and $C=C_q(\beta-\alpha)$ be as in Theorem~\ref{thm:bourgain}(a), and put $\mu_*=1-(2C^2)^{-r}$. For large $n$, the event in BS$(\beta)$ and the event $\{\Lambda_q(A_n)\le C\}$, which has probability at least $1-(\beta-\alpha)$, have a common part of probability at least $\alpha$; fix a realization in it. By Theorem~\ref{thm:bourgain}(a), hypothesis (N1) of \cite[Proposition~3.4]{ZU} holds for $\Lambda=A_n$ with $\mu_*$ and $K_*=2$. Let $N'(x)=N(x)$ and $K'(x)=K(x)$ for $m_n\le x<1$, and $N'(x)=N_n$ and $K'(x)=1$ for $0<x<m_n$. Then (N2) holds with $N'$ and $K'$: for $\mu(E')\ge m_n$ by \eqref{eq:rank}, and for $\mu(E')<m_n$ with $V=L^2_{A_n}$. By \cite[Proposition~3.4]{ZU}, every $E$ with $m=\mu(E)\in(0,\mu_*)$ satisfies
+(a) Let $\alpha<\beta$, fix $q\in(2,2/p)$, let $r=q/(q-2)$ and $C=C_q(\beta-\alpha)$ be as in Theorem~\ref{thm:bourgain}(a), and put $\mu_*=1-(2C^2)^{-r}$. For large $n$, the event in BS$(\beta)$ and the event $\{\Lambda_q(A_n)\le C\}$, which has probability at least $1-(\beta-\alpha)$, have a common part of probability at least $\alpha$; fix a realization in it. Since $\|f\|_q\ge\|f\|$, we have $1\le\Lambda_q(A_n)\le C$, so $\mu_*\in(0,1)$. By Theorem~\ref{thm:bourgain}(a), hypothesis (N1) of \cite[Proposition~3.4]{ZU} holds for $\Lambda=A_n$ with $\mu_*$ and $K_*=2$. Let $N'(x)=N(x)$ and $K'(x)=K(x)$ for $m_n\le x<1$, and $N'(x)=N_n$ and $K'(x)=1$ for $0<x<m_n$. Then (N2) holds with $N'$ and $K'$: for $\mu(E')\ge m_n$ by \eqref{eq:rank}, and for $\mu(E')<m_n$ with $V=L^2_{A_n}$. By \cite[Proposition~3.4]{ZU}, every $E$ with $m=\mu(E)\in(0,\mu_*)$ satisfies
 \[
 C(E,A_n)\le2\cW^{\lceil4\nu/m\rceil},\qquad\nu=\max\Bigl\{1,N'(m/2),\Bigl\lceil\frac1{2(1-\mu_*)}\Bigr\rceil\Bigr\},\qquad\cW=\Bigl(\frac{4A'''\nu^5}{m^2}\Bigr)^{2\nu}\bigl(1+(\nu+1)K'(m/2)\bigr),
 \]
@@ -626,39 +633,45 @@ Part (a) loses an arbitrarily small amount of probability, and we know no way to
 \end{remark}
 
 \subsection{Structured sets and the missing step}
-By Theorem~\ref{thm:many} and H\"older's inequality, \eqref{eq:rank} holds with $N=0$ for all sets that are close in measure to periodizations of unions of few arcs.
+By Theorems~\ref{thm:many} and~\ref{thm:windows} and H\"older's inequality, \eqref{eq:rank} holds with $N=0$ for all sets that are close in measure to periodizations of unions of few arcs.
 
 \begin{proposition}\label{prop:structured}
-Let $\eps$, $s$, $\kappa$ and $\Omega_n$ be as in Theorem~\ref{thm:many}, let $q\in(2,2/p)$, $r=q/(q-2)$ and $C\ge1$, and put $\theta_C(m)=\min\{m/2,(c_s(m/2)/(4C^2))^r\}$ for $m\in(0,1]$. On $\Omega_n\cap\{\Lambda_q(A_n)\le C\}$ the following holds. If $\mu(E)=m>0$ and $\mu(E\triangle F^{(D)})\le\theta_C(m)$ for some $D\in\N$ and some $F\in\cA_k$ with $k\le\kappa(m/2,n)$, then $C(E,A_n)\le4/c_s(m/2)$.
+Let $q\in(2,2/p)$ and $r=q/(q-2)$.
+\begin{itemize}
+\item[(a)] Let $\eps$, $s$, $\kappa$ and $\Omega_n$ be as in Theorem~\ref{thm:many}, let $C\ge1$, and put $\theta_C(m)=\min\{m/2,(c_s(m/2)/(4C^2))^r\}$ for $m\in(0,1]$. On $\Omega_n\cap\{\Lambda_q(A_n)\le C\}$ the following holds. If $\mu(E)=m>0$ and $\mu(E\triangle F^{(D)})\le\theta_C(m)$ for some $D\in\N$ and some $F\in\cA_k$ with $k\le\kappa(m/2,n)$, then $C(E,A_n)\le4/c_s(m/2)$.
+\item[(b)] Let $\eps$, $c_*$ and $\kappa'_\eta$ be as in Theorem~\ref{thm:windows}, with this $q$, let $\eta\in(0,1)$ and $C=C_q(\eta/2)$, and put $\theta'_C(m)=\min\{m/2,(c_*(m/2)/(8C^2))^r\}$ for $m\in(0,1]$. There is $n_0$ such that for $n\ge n_0$, with probability at least $1-\eta$, the following holds. If $\mu(E)=m>0$ and $\mu(E\triangle F^{(D)})\le\theta'_C(m)$ for some $D\in\N$ and some $F\in\cA_k$ with $k\le\kappa'_\eta(m/2,n)$, then $C(E,A_n)\le8/c_*(m/2)$.
+\end{itemize}
 \end{proposition}
 
 \begin{proof}
-We have $\mu(F^{(D)})\ge m-\theta_C(m)\ge m/2$, so Theorem~\ref{thm:many}, applied with $m/2$, gives $\int_{F^{(D)}}|f|^2\ge\frac12c_s(m/2)\|f\|^2$ for $f\in L^2_{A_n}$. By \eqref{eq:holder} with $\psi=\chi_{F^{(D)}\setminus E}$, $\int_{F^{(D)}\setminus E}|f|^2\le C^2\theta_C(m)^{1/r}\|f\|^2\le\frac14c_s(m/2)\|f\|^2$. Hence $\int_E|f|^2\ge\frac14c_s(m/2)\|f\|^2$.
+(a) We have $\mu(F^{(D)})\ge m-\theta_C(m)\ge m/2$, so Theorem~\ref{thm:many}, applied with $m/2$, gives $\int_{F^{(D)}}|f|^2\ge\frac12c_s(m/2)\|f\|^2$ for $f\in L^2_{A_n}$. By \eqref{eq:holder} with $\psi=\chi_{F^{(D)}\setminus E}$, $\int_{F^{(D)}\setminus E}|f|^2\le C^2\theta_C(m)^{1/r}\|f\|^2\le\frac14c_s(m/2)\|f\|^2$. Hence $\int_E|f|^2\ge\frac14c_s(m/2)\|f\|^2$.
+
+(b) Let $n_0$ and the event $\Omega'_n$ be as in the proof of Theorem~\ref{thm:windows}; for $n\ge n_0$ this event has probability at least $1-\eta$, and on it we have $\Lambda_q(A_n)\le C$ and the conclusion of Theorem~\ref{thm:windows}. As in (a), $\mu(F^{(D)})\ge m/2$, so Theorem~\ref{thm:windows}, applied with $m/2$, gives $\int_{F^{(D)}}|f|^2\ge\frac14c_*(m/2)\|f\|^2$ for $f\in L^2_{A_n}$, and \eqref{eq:holder} gives $\int_{F^{(D)}\setminus E}|f|^2\le C^2\theta'_C(m)^{1/r}\|f\|^2\le\frac18c_*(m/2)\|f\|^2$. Hence $\int_E|f|^2\ge\frac18c_*(m/2)\|f\|^2$.
 \end{proof}
 
 Consequently, the missing step concerns only sets that are far from such periodizations.
 
 \begin{corollary}\label{cor:ML}
-Let $\eps$, $s$, $\kappa$ and $\Omega_n$ be as in Theorem~\ref{thm:many}, let $q\in(2,2/p)$ and $0<\eta<\beta<1$, let $C=C_q(\eta)$ be as in Theorem~\ref{thm:bourgain}(a), and let $\theta_C$ be as in Proposition~\ref{prop:structured}. Call a measurable set $E'$ \emph{unstructured at level $n$} if $\mu(E'\triangle F^{(D)})>\theta_C(\mu(E'))$ for all $D\in\N$ and all $F\in\cA_k$ with $k\le\kappa(\mu(E')/2,n)$. Suppose that there are $N$, $K$, $(m_n)$ and $n_0$ as in Definition~\ref{def:BS} such that for every $n\ge n_0$, with probability at least $\beta$, \eqref{eq:rank} holds for every $E'$ that is unstructured at level $n$ and satisfies $m_n\le\mu(E')<1$. Then $Q(\alpha)$ holds for every $\alpha<\beta-\eta$.
+Let $\eps$, $s$, $\kappa$ and $\Omega_n$ be as in Theorem~\ref{thm:many}, let $q\in(2,2/p)$ and $0<\eta<\beta<1$, let $C=C_q(\eta)$ be as in Theorem~\ref{thm:bourgain}(a), and let $\theta_C$ be as in Proposition~\ref{prop:structured}(a). Call a measurable set $E'$ \emph{unstructured at level $n$} if $\mu(E'\triangle F^{(D)})>\theta_C(\mu(E'))$ for all $D\in\N$ and all $F\in\cA_k$ with $k\le\kappa(\mu(E')/2,n)$. Suppose that there are $N$, $K$, $(m_n)$ and $n_0$ as in Definition~\ref{def:BS} such that for every $n\ge n_0$, with probability at least $\beta$, \eqref{eq:rank} holds for every $E'$ that is unstructured at level $n$ and satisfies $m_n\le\mu(E')<1$. Then $Q(\alpha)$ holds for every $\alpha<\beta-\eta$.
 \end{corollary}
 
 \begin{proof}
-Let $\alpha<\beta'<\beta-\eta$. By Theorems~\ref{thm:many} and~\ref{thm:bourgain}(a), for large $n$ the intersection of the event in the hypothesis with $\Omega_n$ and $\{\Lambda_q(A_n)\le C\}$ has probability at least $\beta-\eta-n^{1+p-s\eps}\ge\beta'$. On this intersection, \eqref{eq:rank} holds with $N$ and $\tilde K(x)=\max\{K(x),4/c_s(x/2)\}$ for every $E'$ with $m_n\le\mu(E')<1$: for unstructured $E'$ because $1/\tilde K\le1/K$, and for the other sets because $T^{A_n}_{E'}\ge\frac14c_s(\mu(E')/2)I\ge\tilde K(\mu(E'))^{-1}I$ by Proposition~\ref{prop:structured}. Hence BS$(\beta')$ holds, and Proposition~\ref{prop:BS}(a) gives $Q(\alpha)$.
+Let $\alpha<\beta'<\beta-\eta$. By Theorems~\ref{thm:many} and~\ref{thm:bourgain}(a), for large $n$ the intersection of the event in the hypothesis with $\Omega_n$ and $\{\Lambda_q(A_n)\le C\}$ has probability at least $\beta-\eta-n^{1+p-s\eps}\ge\beta'$. On this intersection, \eqref{eq:rank} holds with $N$ and $\tilde K(x)=\max\{K(x),4/c_s(x/2)\}$ for every $E'$ with $m_n\le\mu(E')<1$: for unstructured $E'$ because $1/\tilde K\le1/K$, and for the other sets because $T^{A_n}_{E'}\ge\frac14c_s(\mu(E')/2)I\ge\tilde K(\mu(E'))^{-1}I$ by Proposition~\ref{prop:structured}(a). Hence BS$(\beta')$ holds, and Proposition~\ref{prop:BS}(a) gives $Q(\alpha)$.
 \end{proof}
 
-The hypothesis of Corollary~\ref{cor:ML} is the missing step. It concerns arbitrary measurable sets: in Nazarov's scheme, (N2) is applied to subsets of measure $m/2$ of intersections of translates of the set $E$ under consideration, so the reduction of Theorem~\ref{thm:reduction} to unions of arcs is not available for it. We have not been able to prove it for any family of unstructured sets of fixed measure with an unbounded number of arcs.
+The hypothesis of Corollary~\ref{cor:ML} is the missing step. It concerns arbitrary measurable sets: in Nazarov's scheme, (N2) is applied to subsets of measure $m/2$ of intersections of translates of the set $E$ under consideration, so the reduction of Theorem~\ref{thm:reduction} to unions of arcs is not available for it. Theorem~\ref{thm:windows} and Proposition~\ref{prop:structured}(b) give \eqref{eq:rank} with $N=0$, at the confidence level $1-\eta$, for the periodizations of unions of at most $\kappa'_\eta(\mu(E'),n)$ arcs and for the sets that are close in measure to periodizations of unions of at most $\kappa'_\eta(\mu(E')/2,n)$ arcs. Beyond these sets, we have not been able to prove it for any family of unstructured sets of fixed measure with an unbounded number of arcs.
 
 \begin{remark}[small-ball form]\label{rem:smallball}
-For a fixed realization, the inequality $C(E,A_n)\le1/F(\mu(E))$ for all $E$ with $\mu(E)>0$ implies that $\mu\{x:|f(x)|<\eta(m)\|f\|\}<m$ for all $0\ne f\in L^2_{A_n}$ and $m\in(0,1]$, with $\eta(m)=(F(m)/(2m))^{1/2}$: otherwise a subset $S$ of measure $m$ of this set would satisfy $F(m)\|f\|^2\le\int_S|f|^2\le\frac12F(m)\|f\|^2$. Conversely, the small-ball inequality with a function $\eta$ implies $\int_E|f|^2\ge\frac m2\eta(m/2)^2\|f\|^2$ whenever $\mu(E)=m$, because $|f|\ge\eta(m/2)\|f\|$ on a subset of $E$ of measure at least $m/2$. So $Q(\alpha)$ is equivalent to the corresponding small-ball statement at the same confidence level. For deterministic spectra, compare condition~(d) of \cite[Theorem~1.7]{ZU}.
+For a fixed realization, the inequality $C(E,A_n)\le1/F(\mu(E))$ for all $E$ with $\mu(E)>0$ implies that $\mu\{x:|f(x)|<\vartheta(m)\|f\|\}<m$ for all $0\ne f\in L^2_{A_n}$ and $m\in(0,1]$, with $\vartheta(m)=(F(m)/(2m))^{1/2}$: otherwise a subset $S$ of measure $m$ of this set would satisfy $F(m)\|f\|^2\le\int_S|f|^2\le\frac12F(m)\|f\|^2$. Conversely, the small-ball inequality with a function $\vartheta$ implies $\int_E|f|^2\ge\frac m2\vartheta(m/2)^2\|f\|^2$ whenever $\mu(E)=m$, because $|f|\ge\vartheta(m/2)\|f\|$ on a subset of $E$ of measure at least $m/2$. So $Q(\alpha)$ is equivalent to the corresponding small-ball statement at the same confidence level. For deterministic spectra, compare condition~(d) of \cite[Theorem~1.7]{ZU}.
 \end{remark}
 
 \subsection{Where the methods stop}\label{sec:stop}
 We list the obstacles that we have identified. Items~(1)--(3) and Remark~\ref{rem:union} are proved; items~(4) and~(5) are heuristic.
 \begin{itemize}
-\item[(1)] \emph{The Hilbert--Schmidt count.} Nazarov obtains (N2) for a set $\Lambda$ with $R(\Lambda)<\infty$ from $\|Q_E\|_{HS}^2=\sum_{r\ne0}N_\Lambda(r)|\hc_E(r)|^2\le R(\Lambda)\mu(E)(1-\mu(E))$, where $Q_E$ is $T_E$ with the diagonal removed; this gives a subspace of dimension at most $4R(\Lambda)/\mu(E)$ outside of which $\int_E|f|^2\ge\frac12\mu(E)\|f\|^2$ \cite[Remark~3.5]{ZU}. For every $N$-element set $A\subset[n]$ we have $R(A)\ge N(N-1)/(2n-2)$, which tends to infinity for $p>\frac12$; so this count is unbounded.
+\item[(1)] \emph{The Hilbert--Schmidt count.} Nazarov obtains (N2) for a set $\Lambda$ with $R(\Lambda)<\infty$ from $\|Q_E\|_{HS}^2=\sum_{r\ne0}N_\Lambda(r)|\hc_E(r)|^2\le R(\Lambda)\mu(E)(1-\mu(E))$, where $Q_E$ is $T_E$ with the diagonal removed; this gives a subspace of dimension at most $4R(\Lambda)/\mu(E)$ outside of which $\int_E|f|^2\ge\frac12\mu(E)\|f\|^2$ \cite[Remark~3.5]{ZU}. For every $N$-element set $A\subset[n]$ we have $R(A)\ge N(N-1)/(2n-2)$, which tends to infinity for $p>\frac12$; so this count is unbounded. The Hilbert--Schmidt norm itself is unbounded in expectation: if $N\ge4$, then $\EE N_{A_n}(r)=(n-|r|)\pi_2\ge N^2/(8n)$ for $0<|r|\le n/2$ by Lemma~\ref{lem:model}(iii), so for every fixed $E$ with $0<\mu(E)<1$ and $\Lambda=A_n$ we have $\EE\|Q_E\|_{HS}^2\ge(N^2/(8n))\sum_{0<|r|\le n/2}|\hc_E(r)|^2$, where the sum tends to $\mu(E)(1-\mu(E))>0$ as $n\to\infty$.
 \item[(2)] \emph{Clusters at large scales.} If every $G$-cluster of $\Lambda$ has at most $s<\#\Lambda$ points, then $\Lambda$ has two neighbouring $G$-clusters at some distance $d$, and the quantity $\sigma$ in Lemma~\ref{lem:clusters}(b) is at least $1/d$. For a window $I\subset[n]$ of length $J$ we have $\PP(A_n\cap I=\emptyset)\le(1-J/n)^N\le e^{-\delta J}$; summing over the at most $n$ windows of length $J=\lceil n^{1-p+\eps}\rceil$ contained in $[n]$ shows that w.h.p.\ consecutive elements of $A_n$ are at distance at most $J$. Then $k\sigma/\pi\ge k/(\pi J)$, so Lemma~\ref{lem:clusters}(b) gives nothing for $\Lambda=A_n$, with any $G$ and any $s<N$, as soon as $k\ge\pi c_s(m)J$. Thus the cluster method cannot reach more than about $n^{1-p+\eps}$ arcs.
-\item[(3)] \emph{The range of Bourgain's theorem.} For every $N$-element set $A\subset[n]$ the function $D_A=\sum_{a\in A}e_a$ satisfies $\operatorname{Re}D_A(x)\ge N\cos(\pi/5)$ for $|x|\le1/(10n)$, so $\|D_A\|_q\ge\cos(\pi/5)N(5n)^{-1/q}$, while $\|D_A\|=N^{1/2}$. Hence $\Lambda_q(A)\ge\cos(\pi/5)5^{-1/q}N^{1/2}n^{-1/q}\to\infty$ if $q>2/p$. So \eqref{eq:holder} is available only with $r>1/(1-p)$, and it controls only perturbations of $E$ that are small in measure.
-\item[(4)] \emph{Windows.} A window of length $n^b$ contains about $n^{b-(1-p)}$ points of $A_n$; as a random subset of the window it has exponent $p_b=1-(1-p)/b$, and $p_b<\frac12$ if and only if $b<2(1-p)$. So \eqref{eq:zygmund} applies, through bounded $R$, only to windows of length below $n^{2(1-p)}$, while the smoothing scale $L$ in Section~\ref{sec:windows} must exceed the number of arcs. Every argument of this kind seems to stop at about $n^{2(1-p)}$ arcs, and ours stops at about $n^{3(1-p)/2}$ because of the matrix $Y$.
+\item[(3)] \emph{The range of Bourgain's theorem.} For every $N$-element set $A\subset[n]$ the function $D_A=\sum_{a\in A}e_a$ satisfies $\operatorname{Re}D_A(x)\ge N\cos(\pi/5)$ for $|x|\le1/(10n)$, so $\|D_A\|_q\ge\cos(\pi/5)N(5n)^{-1/q}$, while $\|D_A\|=N^{1/2}$. Hence $\Lambda_q(A)\ge\cos(\pi/5)5^{-1/q}N^{1/2}n^{-1/q}\to\infty$ if $q>2/p$. So \eqref{eq:holder} is available only with $r\ge1/(1-p)$, and it controls only perturbations of $E$ that are small in measure.
+\item[(4)] \emph{Windows.} A window of length $n^b$ contains about $n^{b-(1-p)}$ points of $A_n$; as a random subset of the window it has exponent $p_b=1-(1-p)/b$, and $p_b<\frac12$ if and only if $b<2(1-p)$. So \eqref{eq:zygmund} applies, through bounded $R$, only to windows of length below $n^{2(1-p)}$, while the smoothing scale $L$ in Section~\ref{sec:windows} must exceed the number of arcs. Every argument of this kind seems to stop at about $n^{2(1-p)}$ arcs; Theorem~\ref{thm:windows} reaches $n^{2(1-p)-\eps}$ arcs.
 \item[(5)] \emph{Union bounds over $E$.} For a single structured set $E$, for instance a periodized arc, the probability that $A_n$ contains a pattern of bounded size aligned with $E$ is only polynomially small, while $\cA_{n-1}$ contains about $e^{cn\log n}$ essentially different sets. So an argument that fixes $E$ and then takes a union bound cannot work; a proof has to control the extremal pairs $(E,f)$ in another way.
 \end{itemize}
 
@@ -707,7 +720,7 @@ We make the following observations.
 \end{itemize}
 
 \subsection{Further checks}
-A second script tests on random examples the elementary statements used in the proofs: the inequality $1-\sinc x\ge\frac1{12}\min\{x^2,1\}$ (the smallest ratio on a grid is $1.90$); Lemma~\ref{lem:fejer} (the largest ratio of the two sides is $0.24$); Theorem~\ref{thm:progressions}(c) for the arc and $\ell\le7$; Lemma~\ref{lem:classes} ($30$ cases); the identity \eqref{eq:windowid} (relative error $2\cdot10^{-15}$); Lemmas~\ref{lem:turan} and~\ref{lem:clusters}(b) ($360$ cases); and, for one sample with $p=0.6$, $n=8192$ and $N=222$, the local sparsity of Lemma~\ref{lem:sparse} with $\eps=(1-p)/2$: every segment $P(D,y,6)$ contains at most $5$ points of $A_n$, while $s=9$. All tests passed.
+A second script tests on random examples the elementary statements used in the proofs: the inequality $1-\sinc x\ge\frac1{12}\min\{x^2,1\}$ (the smallest ratio on a grid is $1.90$); Lemma~\ref{lem:fejer} (the largest ratio of the two sides is $0.24$); Theorem~\ref{thm:progressions}(c) for the arc and $\ell\le7$; Lemma~\ref{lem:classes} ($30$ cases); the identity \eqref{eq:windowid} (relative error $2\cdot10^{-15}$); the bound $|\ip{Yc}{c}|\le(2L/W)\|g\|^2$ from the proof of Theorem~\ref{thm:windows} ($90$ cases with $2L\le W$; the largest ratio of $\|Y\|$ to $2L/W$ is below $0.1$); Lemmas~\ref{lem:turan} and~\ref{lem:clusters}(b) ($360$ cases); and, for one sample with $p=0.6$, $n=8192$ and $N=222$, the local sparsity of Lemma~\ref{lem:sparse} with $\eps=(1-p)/2$: every segment $P(D,y,6)$ contains at most $5$ points of $A_n$, while $s=9$. All tests passed.
 
 A third script computes, with $160$ decimal digits, $1/C(E,A_n)$ for the arc $E$ of length $m=1/n$, for one sample of $A_n$ with $p=0.6$ and $n=16,32,\dots,512$. The values lie between $c_N(m)$ and the bound of Proposition~\ref{prop:small}, and $\log(1/C(E,A_n))/\log m$ increases from $7.4$ to $53.8$, in accordance with the superpolynomial decay in Proposition~\ref{prop:small}.
 
@@ -715,9 +728,9 @@ For $p=0.7$ we have $\ell_1=3$ and $\ell_2=6$. In four samples each for $n=10^4$
 
 \section{Concluding remarks}\label{sec:concluding}
 
-Question~\ref{q:main} remains open; this paper settles it neither way. For $\frac12<p<1$ the results give the following picture. Every admissible $F$ satisfies $F(m)\le\gamma_{\ell_2}m^{2\ell_2-1}$ and decays faster than every power of $m$ (Theorem~\ref{thm:progressions} and Proposition~\ref{prop:small}). On the other hand, on one event of probability tending to one, the inequality holds with $F(m)=c_s(m)/2$, a power of $m$, for all periodizations of unions of at most $c(m)n^{1-p-\eps}/\log n$ arcs (Theorem~\ref{thm:many}). At a fixed confidence level it holds, with other functions $F$, for all periodizations of unions of at most $c(m)n^{3(1-p)/2-\eps}$ arcs (Theorem~\ref{thm:windows}), for all sets of measure close to one, and for all sets that are close in measure to the sets of Theorem~\ref{thm:many} (Theorem~\ref{thm:bourgain} and Proposition~\ref{prop:structured}). For fixed $m$ and a fixed number of arcs, the periodized arcs aligned with long progressions are the worst sets, and they determine the exponent of $m$ (Theorem~\ref{thm:sharp}). The numerical experiments are consistent with the possibility that periodized arcs and their perturbations are the worst sets in general, but they cover only $n\le16000$, they cannot distinguish a small positive constant from zero, and they prove nothing.
+Question~\ref{q:main} remains open; this paper settles it neither way. For $\frac12<p<1$ the results give the following picture. Every admissible $F$ satisfies $F(m)\le\gamma_{\ell_2}m^{2\ell_2-1}$, and even $\log(1/F(m))\ge(c_p-o(1))m^{-p/(1-p)}$ as $m\to0$ (Theorem~\ref{thm:progressions} and Proposition~\ref{prop:small}). On the other hand, on one event of probability tending to one, the inequality holds with $F(m)=c_s(m)/2$, a power of $m$, for all periodizations of unions of at most $c(m)n^{1-p-\eps}/\log n$ arcs (Theorem~\ref{thm:many}). At the confidence level $1-\eta$ it holds, with other functions $F$, for all periodizations of unions of at most $c_\eta(m)n^{2(1-p)-\eps}$ arcs (Theorem~\ref{thm:windows}), for all sets of measure close to one (Theorem~\ref{thm:bourgain}(a)), and for all sets that are close in measure to the sets of Theorems~\ref{thm:many} and~\ref{thm:windows} (Proposition~\ref{prop:structured}). For fixed $m$ and a fixed number of arcs, if $2/(1-p)\notin\Z$, the periodized arcs aligned with long progressions are the worst sets up to factors depending only on $p$, and they determine the exponent of $m$; if $1/(1-p)\notin\Z$, the same holds for unions of arcs, with single arcs as the worst sets (Theorem~\ref{thm:sharp}). The numerical experiments are consistent with the possibility that periodized arcs and their perturbations are the worst sets in general, but they cover only $n\le16000$, they cannot distinguish a small positive constant from zero, and they prove nothing.
 
-By Theorem~\ref{thm:reduction} only unions of at most $n-1$ arcs matter. At a fixed confidence level, the sets that our results do not cover are the unions of $k$ arcs with $n^{3(1-p)/2-\eps}\lesssim k\le n-1$ that are not close in measure to periodizations of unions of fewer arcs; this is the first family for which we cannot decide whether the constants are bounded. A concrete test family is that of the sets $\{x\in\T:(D_1x,D_2x)\in B\}$ with a box $B\subset\T^2$ and $D_1,D_2\le n$, whose Fourier coefficients are concentrated on the set of small combinations of $D_1$ and $D_2$; we have no results about them. Finally, by Corollary~\ref{cor:ML}, a positive answer would follow from the bad-subspace bound \eqref{eq:rank} for unstructured sets at a confidence level above $0.99$, and by Proposition~\ref{prop:BS}(b) a bound of this kind at level $0.99$ is necessary.
+By Theorem~\ref{thm:reduction} only unions of at most $n-1$ arcs matter. At the confidence level $1-\eta$, the sets that our results do not cover are the unions of $k$ arcs with $\kappa'_\eta(m,n)<k\le n-1$, where $m$ is their measure and $\kappa'_\eta(m,n)\ge a_\eta(m)n^{2(1-p)-\eps}$ for large $n$, that have measure below the threshold of Theorem~\ref{thm:bourgain}(a) and are not close in measure to periodizations of unions of at most $\kappa'_\eta(m/2,n)$ arcs (Proposition~\ref{prop:structured}(b)); this is the first family for which we cannot decide whether the constants are bounded. A concrete test family is that of the sets $\{x\in\T:(D_1x,D_2x)\in B\}$ with a box $B\subset\T^2$ and $D_1,D_2\le n$, whose Fourier coefficients are concentrated on the set of small combinations of $D_1$ and $D_2$; we have no results about them. Finally, by Corollary~\ref{cor:ML}, a positive answer would follow from the bad-subspace bound \eqref{eq:rank} for unstructured sets at a confidence level above $0.99$, and by Proposition~\ref{prop:BS}(b) a bound of this kind at level $0.99$ is necessary.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
@@ -726,9 +739,6 @@ This work was done with Grok Bot and Cursor agents.
 
 \bibitem[Bo]{Bo}
 J.~Bourgain, \emph{Bounded orthogonal systems and the $\Lambda(p)$-set problem}, Acta Math. \textbf{162} (1989), 227--245.
-
-\bibitem[Ho]{Ho}
-W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), no.~301, 13--30.
 
 \bibitem[IJM]{IJM}
 A.~Iosevich, P.~Jaming and A.~Mayeli, \emph{Uncertainty principle, annihilating pairs and Fourier restriction}, Acta Math. Hungar. \textbf{178} (2026), no.~1, 220--238; arXiv:2502.13786. Theorem numbers refer to the arXiv version.
