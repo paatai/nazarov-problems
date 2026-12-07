@@ -27,7 +27,10 @@
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} A.~Kulikov, F.~Nazarov, M.~Sodin, \emph{Fourier uniqueness and non-uniqueness pairs}, J.\ Math.\ Phys.\ Anal.\ Geom.\ \textbf{21} (2025), no.~1, 84--130; arXiv:2306.14013, DOI 10.15407/mag21.01.04 \cite{KNS}. Location: \S2.2 ``Interpolation formula'', remark after Corollary~2, p.~8 of arXiv v1. The question is also recorded as attributed to KNS by Cassese--Ramos \cite{CR}.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction; blind reconstruction at level~2); answer: yes,
+for every supercritical pair there are $s$-independent $a_\lambda,b_\mu\in\cS$ with an absolutely $\cS$-convergent interpolation formula,
+which proves the conjecture of Cassese and Ramos; the proof is non-constructive; paper in preparation --- see the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -62,7 +65,32 @@ For every supercritical pair $(\Lambda,M)$, are there $a_\lambda,b_\mu\in\cS$ (i
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction; the blind reconstruction succeeded at level~2, i.e.\ from the statements of the
+key lemmas without their proofs, after a level-1 attempt was inconclusive)
+
+\begin{quote}
+\textbf{Answer: yes.} For every supercritical pair $(\Lambda,M)$ there are $a_\lambda,b_\mu\in\cS$ ($\lambda\in\Lambda$, $\mu\in M$), independent of
+$s$, such that for every $f\in\cS$
+\[
+f=\sum_{\lambda\in\Lambda}f(\lambda)a_\lambda+\sum_{\mu\in M}\widehat f(\mu)b_\mu ,
+\]
+with absolute convergence in the Fr\'echet topology of $\cS$. Moreover the synthesis map $x\mapsto\sum_\lambda x_\lambda a_\lambda+\sum_\mu x_\mu b_\mu$ is
+continuous from the weighted sequence space $E=\bigcap_s\ell^2(\Lambda\sqcup M,w_s)$ into $\cS$, and $\|a_\lambda\|_{\cH_{s,p,q}}$, $\|b_\mu\|_{\cH_{s,p,q}}$
+grow at most polynomially. For separated pairs this is equivalent to the complementedness of the sampling image
+$T(\cS)=\{((f(\lambda))_\lambda,(\widehat f(\mu))_\mu)\}$ in $E$, which is the conjecture of \cite{CR}. As far as we can tell, this is new.
+
+\noindent\emph{Open:} a tame version (with control of the loss of Sobolev levels), and explicit or constructive dual functions.
+\end{quote}
+Mechanism: a supercritical pair contains a separated supercritical sub-pair \cite{KNS}. By the splitting theorem of Vogt and Wagner, the
+exact sequence $0\to T(\cS)\to E\to E/T(\cS)\to0$ splits as soon as the quotient has property (DN) (the subspace $T(\cS)\cong\cS$ has
+property ($\Omega$)), and (DN) of the quotient follows from a two-level estimate for the $K$-functionals of the couples
+$(\ell_{k_0},\ell_m)$ restricted to the sampling image. That estimate combines a weighted lower frame bound whose constants are uniform over all
+convex weights of bounded growth (the frame argument of \cite[\S6.1]{KNS}, made homogeneous) with a phase-space cutoff that computes the
+$K$-functional of the function scale $(\cH_{k_0},\cH_m)$. In the counterexample of \cite{CR} (Fourier coefficients on $\mathcal D([0,2\pi])$),
+where frame bounds at every level hold but the range is not complemented, the analogue of the phase-space step fails.
+
+Audit record: \texttt{targets/schwartz-interpolation/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/schwartz-interpolation/}).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

@@ -97,4 +97,6 @@ Tractability: all steps look tractable; the delicate points are the uniformity i
   Fréchet-frame route is never used. Novelty: NEW AS FAR AS WE CAN TELL. F2 applied above; F1, F3–F5 recorded as post-audit fixes in
   `constructor_A.md`. Ledger numbering (F1): this note's C7 = constructor's C8 (Thm 5.2), this note's C8 = constructor's C9 (main theorem).
   Pending: blind reconstruction (level 1).
+- 2026-12-07 03:09 PT: blind reconstruction level 1 INCONCLUSIVE, level 2 VALID (all statements reconstructed) ⇒ **main theorem VERIFIED** (C8 of this
+  ledger = C9 of the constructor's). C9/C10 (tame version) open.
 
