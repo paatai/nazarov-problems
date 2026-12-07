@@ -3,7 +3,7 @@ PASS  Lemma 3.1(a): max rel. error 6.7e-16
 PASS  Lemma 3.1(b): max rel. error 4.4e-16
 PASS  Lemma 3.1(c): max rel. error 2.2e-13
 PASS  Lemma 3.1(d): max rel. error 1.5e-12
-PASS  Lemma 3.1(b) pointwise bounds: |theta^mu| <= 2 and (3.2) on all cells
+PASS  Lemma 3.1(b) pointwise bounds: |theta^mu| <= 2 and (3.1) on all cells
 PASS  Lemma 3.2(i) four-term splitting: max rel. error 4.2e-16
 PASS  Lemma 3.2(ii) duality identity: max rel. error 2.2e-15
 PASS  Lemma 4.1: max ratio lhs/rhs 1.000

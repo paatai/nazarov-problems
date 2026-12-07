@@ -185,7 +185,7 @@ def check_identities():
     report("identity (1.1)", worst["haar"] < 1e-10, f"max rel. error {worst['haar']:.1e}")
     for key in "abcd":
         report(f"Lemma 3.1({key})", worst[key] < 1e-10, f"max rel. error {worst[key]:.1e}")
-    report("Lemma 3.1(b) pointwise bounds", pointwise_ok, "|theta^mu| <= 2 and (3.2) on all cells")
+    report("Lemma 3.1(b) pointwise bounds", pointwise_ok, "|theta^mu| <= 2 and (3.1) on all cells")
     report("Lemma 3.2(i) four-term splitting", worst["split"] < 1e-10, f"max rel. error {worst['split']:.1e}")
     report("Lemma 3.2(ii) duality identity", worst["dual"] < 1e-10, f"max rel. error {worst['dual']:.1e}")
 

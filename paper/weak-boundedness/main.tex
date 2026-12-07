@@ -1,0 +1,326 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The four weak boundedness conditions of Nazarov, Treil and Volberg are mutually independent},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,d}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\W}[1]{\textup{(W#1)}}
+\newcommand{\Wa}[1]{\textup{(W#1)}$_a$}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\frc}{frac}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\clip}{clip}
+\raggedbottom
+
+\begin{document}
+
+\title[Weak boundedness conditions]{The four weak boundedness conditions of Nazarov, Treil and Volberg are mutually independent}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 42B25, 60G42}
+\keywords{Calder\'on--Zygmund operators, non-doubling measures, weak boundedness property, $T1$ theorem, lacunary series, martingales}
+
+\begin{abstract}
+In their paper on the $Tb$ theorem on non-homogeneous spaces, Nazarov, Treil and Volberg list four definitions of weak boundedness for the truncations $T_\eps$ of a Calder\'on--Zygmund operator with respect to a measure $\mu$ of growth $\mu(B(x,r))\le r^d$: a bound $|\langle T_\eps\chi_Q,\chi_Q\rangle|\le C\mu(AQ)$ for all cubes $Q$, a bound for the pairs $(aQ,Q)$ with a fixed $a>1$, and the same two conditions for balls. They remark that none of the four definitions follows from any other, at least formally, and that they have not constructed counterexamples. We construct them. For $\mu$ on $\R^2$ with $\mu(B(x,r))\le r$, smooth kernels of dimension $1$ and every $a>1$, each of the twelve implications between the four conditions fails. Five examples suffice. In the first, the kernel is antisymmetric and the pairing of two parallel segments placed on the two sides of an edge of a square is a lacunary trigonometric sum; in the others, the kernel is symmetric and lives on pairs of parallel segments carrying complementary densities, and the decisive quantities are computed with martingales on binary digits. In the example where the condition on pairs $(aQ,Q)$ holds but the condition on single cubes fails, the violation grows like the fourth root of the number of scales, and we show that this is optimal for the underlying dyadic mechanism. We also observe that if $N-1<d\le N$, then on $\R^N$ the condition for single cubes is equivalent to the condition for pairs of cubes, and likewise for balls; in particular all four conditions are equivalent on the line.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:question}
+Let $\mu$ be a positive Borel measure on $\R^N$ with $\mu(B(x,r))\le r^d$ for all balls, and let $K$ be a Calder\'on--Zygmund kernel of dimension $d$. In \cite{NTV} Nazarov, Treil and Volberg develop the $T1$ and $Tb$ theorems for such non-homogeneous spaces. For kernels that are not antisymmetric, their $T1$ theorem \cite[Theorem~0.3]{NTV} assumes, besides $BMO$ conditions on $T1$ and $T^*1$, that $T$ is \emph{weakly bounded}, and they note on p.~155 that there are ``alternative definitions (not equivalent) that would also work''. The operator $T$ is interpreted through its truncations $T_\eps$, and in \S0.3.3 (``A priori boundedness'', last paragraphs, pp.~166--167 of the journal) they write:
+\begin{quote}
+There are several possible definitions of weak boundedness for the regularized operators $T_\eps$ (or $T_{r,\eps}$). The simplest is to call the operator $T$ weakly bounded if there exist $A\ge1$, $C<\infty$ such that
+\[
+|\langle T\chi_Q,\chi_Q\rangle|\le C\mu(AQ)
+\]
+for any cube $Q$. Another possibility is to consider the cube $Q':=aQ$ (for some fixed $a>1$) and require that
+\[
+|\langle T\chi_{Q'},\chi_Q\rangle|\le C\mu(AQ),\qquad|\langle T\chi_Q,\chi_{Q'}\rangle|\le C\mu(AQ').
+\]
+One can also replace cubes by balls, to obtain two more definitions.
+
+None of the four definitions above follows from any other (at least formally, we have not constructed any counterexamples), but any one of the definitions works if we assume a priori boundedness on compactly supported functions.
+\end{quote}
+In this paper we construct the missing counterexamples. We have not found a comparison of the four definitions in the literature: later works on the non-homogeneous $T1$ and $Tb$ theorems use one fixed variant, for instance cubes in Tolsa's $T(1)$ theorem \cite{To01} and balls in the work of Hyt\"onen and Martikainen \cite{HM}. As far as we can tell, the examples below are new.
+
+\subsection{Setting}\label{sec:setting}
+Throughout, $N\ge1$ and $0<d\le N$, and $\mu$ is a positive locally finite Borel measure on $\R^N$ with
+\begin{equation}\label{eq:growth}
+\mu(B(x,r))\le r^d\qquad\text{for all }x\in\R^N,\ r>0,
+\end{equation}
+where $B(x,r)$ is the open ball; by continuity from above \eqref{eq:growth} also holds for closed balls. A \emph{Calder\'on--Zygmund kernel of dimension $d$} is a function $K$ on $\{(x,y)\in\R^N\times\R^N:x\ne y\}$ such that, for some $C_K<\infty$ and $\alpha\in(0,1]$,
+\begin{equation}\label{eq:CZ}
+|K(x,y)|\le\frac{C_K}{|x-y|^{d}},\qquad|K(x,y)-K(x',y)|+|K(y,x)-K(y,x')|\le C_K\frac{|x-x'|^{\alpha}}{|x-y|^{d+\alpha}}\quad\text{if }|x-y|\ge2|x-x'|.
+\end{equation}
+This is the definition of \cite[\S0]{NTV}. The truncated operators are $T_\eps f(x)=\int_{|x-y|>\eps}K(x,y)f(y)\dd\mu(y)$, $\eps>0$. For bounded Borel sets $E,F\subset\R^N$ we write
+\begin{equation}\label{eq:pairing}
+P_\eps(E,F):=\langle T_\eps\chi_E,\chi_F\rangle=\int_F\int_E\one_{\{|x-y|>\eps\}}K(x,y)\dd\mu(y)\dd\mu(x),\qquad\Phi_\eps(E):=P_\eps(E,E).
+\end{equation}
+The integral converges absolutely, since the integrand is bounded by $C_K\eps^{-d}$ and $\mu(E),\mu(F)<\infty$.
+
+A \emph{cube} is a closed axis-parallel cube $Q=c+[-\ell/2,\ell/2]^N$ with $\ell>0$, and $\lambda Q=c+[-\lambda\ell/2,\lambda\ell/2]^N$ for $\lambda>0$. A \emph{ball} is a closed ball $B=\overline B(c,r)$, $r>0$, and $\lambda B=\overline B(c,\lambda r)$. Fix $a>1$. Each of the following conditions requires that there exist $A\ge1$ and $C<\infty$ such that the stated inequalities hold for every $\eps>0$ and every cube $Q$, respectively every ball $B$:
+\begin{itemize}
+\item[\W1] $|\Phi_\eps(Q)|\le C\mu(AQ)$;
+\item[\Wa2] $|P_\eps(aQ,Q)|\le C\mu(AQ)$ and $|P_\eps(Q,aQ)|\le C\mu(A\,aQ)$;
+\item[\W3] $|\Phi_\eps(B)|\le C\mu(AB)$;
+\item[\Wa4] $|P_\eps(aB,B)|\le C\mu(AB)$ and $|P_\eps(B,aB)|\le C\mu(A\,aB)$.
+\end{itemize}
+Here $a$ is the fixed dilation that defines the ``neighbouring'' set $aQ$ or $aB$, while $A$ is a free enlargement of the right-hand sides, needed because $\mu$ need not be doubling, and $C$ is free. As in \cite{NTV}, the constants must not depend on the truncation parameter~$\eps$. The two-sided truncations $T_{r,\eps}$ give the same four conditions (Lemma~\ref{lem:basic}).
+
+Cubes are axis-parallel, as in \cite{NTV}, where a cube is obtained from $[0,1)^N$ by dilations and translations. One of our examples (Example~S$'$) uses this; see Remark~\ref{rem:conventions} for this and for open or half-open cubes and open balls.
+
+\subsection{Results}\label{sec:results}
+Our main result says that in the plane, for measures of dimension~$1$, no implication between the four conditions holds.
+
+\begin{theorem}\label{thm:main}
+Let $N=2$, $d=1$ and $a>1$. For each ordered pair $(i,j)$ of distinct indices in $\{1,2,3,4\}$ there are a measure $\mu$ on $\R^2$ with $\mu(B(x,r))\le r$ for all $x$ and $r>0$, and a kernel $K$ that is $C^\infty$ off the diagonal and satisfies $|K(x,y)|\le C|x-y|^{-1}$ and $|\nabla_xK(x,y)|+|\nabla_yK(x,y)|\le C|x-y|^{-2}$ (so that \eqref{eq:CZ} holds with $d=1$, $\alpha=1$), such that \textup{(W$i$)} holds and \textup{(W$j$)} fails, where \textup{(W2)} and \textup{(W4)} are taken with the given $a$. The five examples of Table~\ref{tab:examples} cover all twelve pairs, as shown in Table~\ref{tab:pairs}.
+\end{theorem}
+
+\begin{table}[ht]
+\caption{The five examples ($N=2$, $d=1$). In the last column $n$ is the number of active scales in the block that violates the failing conditions.}\label{tab:examples}
+\begin{tabular}{lllll}
+\hline
+Example & kernel & holds & fails & size of the violation\\
+\hline
+E1 (\S\ref{sec:E1}) & antisymmetric & \W1, \W3 (with $C=0$) & \Wa2, \Wa4 & $\gtrsim n^{1/2}$\\
+S (\S\ref{sec:S}) & symmetric & \W3 ($A=3$), \Wa4 ($A=3a$) & \W1, \Wa2 & $\gtrsim n^{1/2}$\\
+S$'$ (\S\ref{sec:Sp}) & symmetric & \W1 ($A=3$), \Wa2 ($A=3a$) & \W3, \Wa4 & $\gtrsim n^{1/2}$\\
+R (\S\ref{sec:R}) & symmetric & \Wa2 ($A=a$) & \W1 & $\gtrsim n^{1/4}$\\
+R$'$ (\S\ref{sec:Rp}) & symmetric & \Wa4 ($A=3a$) & \W3 & $\gtrsim n^{1/4}$\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{The entry in row \textup{(W$i$)} and column \textup{(W$j$)} names the examples in which \textup{(W$i$)} holds and \textup{(W$j$)} fails.}\label{tab:pairs}
+\begin{tabular}{c|cccc}
+ & \W1 & \Wa2 & \W3 & \Wa4\\
+\hline
+\W1 & --- & E1 & S$'$ & E1, S$'$\\
+\Wa2 & R & --- & S$'$ & S$'$\\
+\W3 & S & E1, S & --- & E1\\
+\Wa4 & S & S & R$'$ & ---
+\end{tabular}
+\end{table}
+
+The measure of Example~E1 depends on $a$; the measures and kernels of Examples S, S$'$, R and R$'$ do not, and serve all $a>1$ at once. In every example the failing conditions fail for every choice of $A$ and $C$, and $T_\eps$ is not uniformly bounded on $L^2(\mu)$: if $\|T_\eps\|_{L^2(\mu)\to L^2(\mu)}\le C$ for all $\eps$, then $|P_\eps(E,F)|\le C\mu(E)^{1/2}\mu(F)^{1/2}$, and all four conditions hold with $A=a$. According to the remark quoted above, each of the four conditions can serve as the weak boundedness hypothesis of the $T1$ theorem of \cite{NTV}, which also assumes that $T1$ and $T^*1$ belong to $BMO$; so in examples of this kind the truncations cannot satisfy those $BMO$ conditions uniformly.
+
+For $N\ge2$ and $d>N-1$ the situation is different, and on the line all four conditions are equivalent.
+
+\begin{theorem}\label{thm:positive}
+Let $N\ge1$, $N-1<d\le N$ and $a>1$, and let $\mu$ and $K$ be as in \S\ref{sec:setting}. Then \W1$\Leftrightarrow$\Wa2 and \W3$\Leftrightarrow$\Wa4. In particular, if $N=1$, then \W1, \Wa2, \W3 and \Wa4 are equivalent.
+\end{theorem}
+
+The constants are explicit: if \W1 holds with $(A,C)$, then \Wa2 holds with $(\max(A,a),C+4NC_KC_0)$, and conversely; for balls the same holds with $2C_KC_0$ in place of $4NC_KC_0$; here $C_0=C_0(N,d)$ is the constant of Lemma~\ref{lem:separated}. Only the size condition on $K$ is used. The proof is elementary: for $d>N-1$ the interaction of a cube or ball $S$ with $aS\setminus S$ is bounded by a multiple of $\mu(aS)$, because the boundary layers of $S$ carry little mass.
+
+Theorem~\ref{thm:positive} does not relate cubes to balls, and for $N\ge2$ and $N-1<d\le N$ we do not know whether \W1 and \W3 are equivalent (Question~\ref{q:cubesballs}). By Theorem~\ref{thm:positive}, every counterexample to \W1$\Leftrightarrow$\Wa2 or to \W3$\Leftrightarrow$\Wa4 needs $N\ge2$ and $d\le N-1$, and every counterexample to any of the twelve implications needs $N\ge2$. Theorem~\ref{thm:main} shows that the hypothesis $d>N-1$ of Theorem~\ref{thm:positive} cannot be dropped: for $N=2$ and $d=1=N-1$, Example~E1 violates \W1$\Rightarrow$\Wa2 and \W3$\Rightarrow$\Wa4, and Examples R and R$'$ violate the converse implications. In \S\ref{sec:open} we show that Examples E1, S$'$ and R and part of Example S can be embedded in $\R^N$, $N\ge3$, with $d=1$, which gives nine of the twelve non-implications there (Proposition~\ref{prop:embedding}).
+
+\subsection{The examples}\label{sec:ideas}
+All examples consist of far-apart \emph{blocks}, each made of two parallel segments (``layers'') at a tiny distance $2\eta$ from each other, carrying arc-length measure with densities at most $1$, and a kernel built from scales $2^{-j}$ at which it oscillates along the layers. By antisymmetry, Example~E1 satisfies \W1 and \W3 trivially. Its inner layer lies just inside an edge of a square $Q$, and the outer layer just outside, inside $aQ$; then $P_\eps(aQ,Q)$ is the integral over the inner layer of a lacunary sine series with about $\log_2(1/\eta)$ terms, and placing the inner layer where this series is positive makes $P_\eps(aQ,Q)$ of order $(\log 1/\eta)^{1/2}$, while $\mu(AQ)$ stays bounded. Huge discs, of radius about $1/\eta$, cut the block in the same way, so \Wa4 fails as well.
+
+In the other examples the kernel is symmetric, and the two layers of a block carry complementary densities $w$ and $1-w$. A set that contains both layers over an interval $J$ then sees the density $\one_J$, on which the kernel is harmless, while a set whose boundary runs between the layers sees $w$ alone. The kernel is a sum over sparse scales $2^{-Mi}$, $i=1,\dots,n$, of oscillating bumps whose sign at scale $2^{-Mi}$ is essentially a fair random sign $s_i$ read off from two binary digits; a periodisation identity (Lemma~\ref{lem:period}) turns the pairings into martingale expressions in $s_1,\dots,s_n$ (Lemmas~\ref{lem:mainS} and~\ref{lem:R1}). In Example~S the layers are horizontal and $w=\one\{s_1+\dots+s_n>0\}$; squares can cut between the layers, discs essentially cannot (a disc that does so is huge, and it is penalised by an extra vertical segment, the ``spine''). In Example~S$'$ the layers are diagonal, so that the faces of axis-parallel squares cross them at $45^\circ$, while huge discs can still cut between them. Examples R and R$'$ are the analogues with $w=\theta$ given by a martingale construction (Lemma~\ref{lem:Q}) and with amplitudes $\Lambda_i$ inserted into the kernel: the pairing $P_\eps(aQ,Q)$ becomes a sum $\E\sum_{i>l}\lambda_id_i$ that is bounded on every dyadic node, while $\Phi_\eps(Q)$ becomes $\E\sum\lambda_i\theta_{i-1}d_i$, which grows like $n^{1/4}$. By Proposition~\ref{prop:upper}, $n^{1/4}$ is the largest possible order within this dyadic model.
+
+\subsection{Organisation}
+Section~\ref{sec:basic} collects basic facts. Section~\ref{sec:positive} proves Theorem~\ref{thm:positive}. Section~\ref{sec:E1} contains Example~E1. Section~\ref{sec:digit} develops the digit kernel and its one-dimensional calculus, used in Examples S (\S\ref{sec:S}) and S$'$ (\S\ref{sec:Sp}). Section~\ref{sec:Q} contains the martingale lemma and its optimality, used in Examples R (\S\ref{sec:R}) and R$'$ (\S\ref{sec:Rp}). Section~\ref{sec:open} discusses higher dimensions and open questions. Theorem~\ref{thm:main} follows from Propositions~\ref{prop:E1}, \ref{prop:S}, \ref{prop:Sp}, \ref{prop:R} and~\ref{prop:Rp}.
+
+\section{Basic facts}\label{sec:basic}
+
+\begin{lemma}\label{lem:basic}
+\textup{(a)} For $0<\eps<r$ let $T_{r,\eps}f(x)=\int_{\eps<|x-y|\le r}K(x,y)f(y)\dd\mu(y)$. Each of the four conditions holds for the family $\{T_\eps\}_{\eps>0}$ if and only if it holds for the family $\{T_{r,\eps}\}_{0<\eps<r}$, with the same $A$ and with $C$ changed by a factor at most~$2$.
+
+\textup{(b)} \Wa2 holds if and only if there are $A'\ge1$ and $C'<\infty$ with $\max(|P_\eps(aQ,Q)|,|P_\eps(Q,aQ)|)\le C'\mu(A'Q)$ for all $\eps$ and $Q$; the same holds for \Wa4 and balls.
+
+\textup{(c)} If $K(y,x)=-K(x,y)$ for all $x\ne y$, then $\Phi_\eps(E)=0$ for every bounded Borel set $E$ and every $\eps>0$, and $P_\eps(F,E)=-P_\eps(E,F)$. In particular \W1 and \W3 hold with $C=0$ and any $A$. If $K(y,x)=K(x,y)$, then $P_\eps(F,E)=P_\eps(E,F)$.
+
+\textup{(d)} If $\mu_0=c\mu$ with a constant $c>0$, then the pairings for $\mu_0$ are $c^2$ times those for $\mu$, so each condition holds for $\mu_0$ if and only if it holds for $\mu$, with the same $A$ and with $C$ multiplied by $c$.
+\end{lemma}
+
+\begin{proof}
+(a) Write $P^{r,\eps}$ for the pairing of $T_{r,\eps}$. Since $\one_{\{\eps<|x-y|\le r\}}=\one_{\{|x-y|>\eps\}}-\one_{\{|x-y|>r\}}$, we have $P^{r,\eps}=P_\eps-P_r$, so a bound $C\mu(\cdot)$ for all $T_\eps$ gives $2C\mu(\cdot)$ for all $T_{r,\eps}$. Conversely, for bounded $E,F$ and $r>\diam(E\cup F)$ we have $P^{r,\eps}(E,F)=P_\eps(E,F)$.
+
+(b) If \Wa2 holds with $(A,C)$, then both quantities are at most $C\mu(A\,aQ)$, since $\mu(AQ)\le\mu(A\,aQ)$; take $A'=Aa$. Conversely, the bound with $(A',C')$ gives \Wa2 with $A=A'$, since $\mu(A'Q)\le\mu(A'aQ)$.
+
+(c) The integrand of $\Phi_\eps(E)$ is bounded and $E\times E$ has finite $\mu\otimes\mu$-measure, so by Fubini's theorem the change of variables $(x,y)\mapsto(y,x)$ is allowed; it maps $\Phi_\eps(E)$ to $-\Phi_\eps(E)$ when $K$ is antisymmetric. The same change of variables gives the other identities.
+
+(d) This is immediate from \eqref{eq:pairing}.
+\end{proof}
+
+All kernels below are $C^\infty$ off the diagonal and satisfy
+\begin{equation}\label{eq:gradbound}
+|K(x,y)|\le\frac{C}{|x-y|},\qquad|\nabla_xK(x,y)|+|\nabla_yK(x,y)|\le\frac{C}{|x-y|^2}\qquad(x\ne y).
+\end{equation}
+Then \eqref{eq:CZ} holds with $d=1$, $\alpha=1$ and $C_K=4C$: if $|x-y|\ge2|x-x'|$, every point $z$ of the segment $[x,x']$ satisfies $|z-y|\ge|x-y|-|x-x'|\ge|x-y|/2$, and the mean value theorem gives $|K(x,y)-K(x',y)|\le4C|x-x'|/|x-y|^2$, and in the same way $|K(y,x)-K(y,x')|\le4C|x-x'|/|x-y|^2$.
+
+\begin{remark}[Conventions]\label{rem:conventions}
+In \cite{NTV} cubes are half-open, $B(x,r)$ denotes the open ball, and the balls of the weak boundedness conditions are not specified further. We use closed cubes and closed balls. The constructions below are insensitive to this choice. In the proofs of the failing conditions, the cubes and balls used contain or miss the relevant segments with room to spare, so their open or half-open versions differ from them by $\mu$-null sets. In the proofs of the conditions that hold, only the following facts are used: a cube or a ball meets each segment of the support of $\mu$ in a segment, cubes satisfy the crossing bound of Lemma~\ref{lem:crossing}, and for Example~E1 antisymmetry, which applies to all sets; these facts hold for open and half-open cubes and for open balls. In Theorem~\ref{thm:positive} hyperplanes and spheres are $\mu$-null when $d>N-1$ (step (i) of the proof of Lemma~\ref{lem:separated}), so open and closed versions agree up to null sets. On the other hand, axis-parallelism is used in Example~S$'$: a square rotated by $45^\circ$ can have a face between the two diagonal layers along a whole unit length, and then \W1 fails exactly as \W3 does. Examples E1 and S do not depend on the orientation of the cubes.
+\end{remark}
+
+\section{Equivalences for \texorpdfstring{$d>N-1$}{d>N-1}}\label{sec:positive}
+
+For a hyperplane or a sphere $\Sigma\subset\R^N$ put $\sigma(x):=\dist(x,\Sigma)$ and, for $s>0$, $\Sigma_s:=\{x:\sigma(x)\le s\}$. Let $v_N$ denote the volume of the unit ball of $\R^N$.
+
+\begin{lemma}[Separated interaction]\label{lem:separated}
+Let $N-1<d\le N$, let $\mu$ satisfy \eqref{eq:growth}, and let $\Sigma$ be a hyperplane or a sphere $\partial B(c,\rho)$. Let $E,F\subset\R^N$ be Borel sets such that $|x-y|\ge\sigma(x)+\sigma(y)$ for all $x\in E$, $y\in F$. Then
+\[
+\int_E\int_F\frac{\one_{\{x\ne y\}}}{|x-y|^d}\dd\mu(y)\dd\mu(x)\le C_0\bigl(\mu(E)+\mu(F)\bigr),\qquad C_0=C_0(N,d):=\frac{2^{N-1}C_2(N)}{1-2^{-(d-N+1)}},
+\]
+where $C_2(N):=6N\sqrt N\,2^{3N-2}/v_N$. The hypothesis holds if $E$ and $F$ lie in the two closed half-spaces bounded by a hyperplane $\Sigma$, and if $E\subset\overline B(c,\rho)$ and $F\subset\R^N\setminus B(c,\rho)$ for $\Sigma=\partial B(c,\rho)$.
+\end{lemma}
+
+\begin{proof}
+First the two cases of the hypothesis. If $E$ and $F$ lie in the two closed half-spaces bounded by $\Sigma$, the segment $[x,y]$ meets $\Sigma$ at a point $p$, and $|x-y|=|x-p|+|p-y|\ge\sigma(x)+\sigma(y)$. If $E\subset\overline B(c,\rho)$ and $F\subset\R^N\setminus B(c,\rho)$, then $\sigma(x)=\rho-|x-c|$, $\sigma(y)=|y-c|-\rho$ and $|x-y|\ge|y-c|-|x-c|=\sigma(x)+\sigma(y)$.
+
+(i) \emph{Area bound.} For every $u>0$ and every ball $B(y,r)$ we have $\mathcal H^{N-1}(\partial B(c,u)\cap B(y,r))\le2N\sqrt N(2r)^{N-1}$, and the same bound holds for a hyperplane in place of $\partial B(c,u)$. For a hyperplane this is clear, since its intersection with $B(y,r)$ is contained in an $(N-1)$-dimensional cube of side $2r$. For $N=1$ a sphere consists of two points. For $N\ge2$ split $\partial B(c,u)$ into the $2N$ closed pieces $\{c+uv:\pm v_m=\max_k|v_k|\}$, $m=1,\dots,N$. On such a piece $|v_m|\ge N^{-1/2}$, so the piece is a graph over the coordinate hyperplane $\{x_m=0\}$ with area element at most $\sqrt N$ times the Lebesgue measure there; the projection of its intersection with $B(y,r)$ lies in an $(N-1)$-dimensional cube of side $2r$. This gives the bound.
+
+(ii) \emph{Covering bound.} For $0<s\le R$ and $y\in\R^N$, $\mu(\Sigma_s\cap B(y,R))\le C_2(N)(R/s)^{N-1}s^d$. Indeed, let $\{z_i\}$ be a maximal $s$-separated subset of $\Sigma_s\cap B(y,R)$. The balls $B(z_i,s/2)$ are disjoint and contained in $\Sigma_{3s/2}\cap B(y,2R)$, since $\sigma$ is $1$-Lipschitz and $s\le R$. By (i) and Fubini's theorem (for a hyperplane) or polar coordinates about $c$ (for a sphere), $|\Sigma_{3s/2}\cap B(y,2R)|\le3s\cdot2N\sqrt N(4R)^{N-1}$. Hence the number of points is at most $3s\cdot2N\sqrt N(4R)^{N-1}/(v_N(s/2)^N)=C_2(N)(R/s)^{N-1}$. By maximality the closed balls $\overline B(z_i,s)$ cover $\Sigma_s\cap B(y,R)$, and each has measure at most $s^d$.
+
+(iii) \emph{$\Sigma$ is $\mu$-null.} By (ii), $\mu(\Sigma\cap B(y,R))\le C_2(N)R^{N-1}s^{d-N+1}$ for all $s\in(0,R]$, and this tends to $0$ as $s\to0$ because $d>N-1$. So we may assume that $\sigma>0$ on $E\cup F$; in particular $x\ne y$ for $x\in E$, $y\in F$.
+
+(iv) Split $E\times F$ into $\{\sigma(x)\le\sigma(y)\}$ and $\{\sigma(x)>\sigma(y)\}$. Fix $y\in F$ and put $s:=\sigma(y)>0$. Every $x\in E$ with $\sigma(x)\le s$ lies in $\Sigma_s$ and satisfies $|x-y|\ge s$. Splitting into the shells $2^ks\le|x-y|<2^{k+1}s$, $k\ge0$, and applying (ii) with $R=2^{k+1}s$, we get
+\[
+\int_{\{x\in E:\sigma(x)\le s\}}\frac{\dd\mu(x)}{|x-y|^d}\le\sum_{k\ge0}(2^ks)^{-d}C_2(N)2^{(k+1)(N-1)}s^d=2^{N-1}C_2(N)\sum_{k\ge0}2^{-k(d-N+1)}=C_0.
+\]
+Integrating over $y\in F$ bounds the first part by $C_0\mu(F)$. Exchanging the roles of $x$ and $y$ bounds the second part by $C_0\mu(E)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:positive}]
+\emph{Cubes.} Let $Q=c+[-\ell/2,\ell/2]^N$. For $y\in aQ\setminus Q$ let $m(y)$ be the least index $m$ with $|y_m-c_m|>\ell/2$, and for $1\le m\le N$ put $F_{m,\pm}:=\{y\in aQ\setminus Q:m(y)=m,\ \pm(y_m-c_m)>\ell/2\}$. These $2N$ sets partition $aQ\setminus Q$; the set $F_{m,\pm}$ lies in the closed half-space $\{\pm(y_m-c_m)\ge\ell/2\}$ and $Q$ in the complementary closed half-space. By Lemma~\ref{lem:separated} and $|K(x,y)|\le C_K|x-y|^{-d}$,
+\[
+|P_\eps(aQ\setminus Q,Q)|+|P_\eps(Q,aQ\setminus Q)|\le2C_KC_0\sum_{m,\pm}\bigl(\mu(Q)+\mu(F_{m,\pm})\bigr)\le4NC_KC_0\,\mu(aQ).
+\]
+Since $P_\eps(aQ,Q)=\Phi_\eps(Q)+P_\eps(aQ\setminus Q,Q)$ and $P_\eps(Q,aQ)=\Phi_\eps(Q)+P_\eps(Q,aQ\setminus Q)$, the condition \W1 with $(A,C)$ gives $|P_\eps(aQ,Q)|\le C\mu(AQ)+4NC_KC_0\mu(aQ)\le(C+4NC_KC_0)\mu(A'Q)$ and $|P_\eps(Q,aQ)|\le(C+4NC_KC_0)\mu(A'aQ)$, where $A'=\max(A,a)$; this is \Wa2. Conversely, the first half of \Wa2 with $(A,C)$ gives $|\Phi_\eps(Q)|\le C\mu(AQ)+4NC_KC_0\mu(aQ)\le(C+4NC_KC_0)\mu(A'Q)$, which is \W1.
+
+\emph{Balls.} Let $B=\overline B(c,r)$. Then $B\subset\overline B(c,r)$ and $aB\setminus B\subset\R^N\setminus B(c,r)$, so Lemma~\ref{lem:separated} with $\Sigma=\partial B(c,r)$ gives $|P_\eps(aB\setminus B,B)|+|P_\eps(B,aB\setminus B)|\le2C_KC_0\mu(aB)$, and the argument is the same.
+
+\emph{$N=1$.} Then $0<d\le1$, so $d>N-1$. In $\R$ the closed cube $[c-\ell/2,c+\ell/2]$ is the closed ball $\overline B(c,\ell/2)$, and its dilates are the dilates of the ball. So \W1 and \W3 are the same condition, and so are \Wa2 and \Wa4. Together with the first part, all four conditions are equivalent.
+\end{proof}
+
+\section{Example E1: an antisymmetric kernel}\label{sec:E1}
+
+In this section $a>1$ is fixed. We construct $\mu$ on $\R^2$ and an antisymmetric kernel for which \W1 and \W3 hold (by Lemma~\ref{lem:basic}(c)) while \Wa2 and \Wa4 fail.
+
+\subsection{The kernel}
+Fix $h\in C_c^\infty((1/2,2))$ with $h\ge0$ and $h\not\equiv0$, and put $\Psi(z):=z_1h(|z|)$ for $z\in\R^2$; then $\Psi$ is $C^\infty$, odd, and supported in $\{1/2\le|z|\le2\}$. Fix an integer $m\ge3$, put $\beta:=2\pi\cdot2^{-m}$ and $\varphi_j(x):=\cos(2^j\beta x_1)$ for $j\in\Z$, and define
+\begin{equation}\label{eq:KE1}
+K(x,y):=\sum_{j\in\Z}2^j\bigl[\varphi_j(x)+\varphi_j(y)\bigr]\Psi\bigl(2^j(x-y)\bigr),\qquad x\ne y.
+\end{equation}
+
+\begin{lemma}\label{lem:KE1}
+$K$ is $C^\infty$ off the diagonal, antisymmetric, and satisfies \eqref{eq:gradbound} with $C=8(\beta\|\Psi\|_\infty+2\|\nabla\Psi\|_\infty)+8\|\Psi\|_\infty$.
+\end{lemma}
+
+\begin{proof}
+The $j$-th term vanishes unless $1/2<2^j|x-y|<2$, which holds for at most two values of $j$, all with $2^j<2/|x-y|$; so the sum is locally finite off the diagonal and $K$ is $C^\infty$ there. Since $\Psi$ is odd, each term changes sign when $x$ and $y$ are exchanged. Each term is at most $2^j\cdot2\|\Psi\|_\infty<4\|\Psi\|_\infty/|x-y|$ in absolute value. Since $|\nabla\varphi_j|\le2^j\beta$, the gradient in $x$ of the $j$-th term is at most $2^{2j}(\beta\|\Psi\|_\infty+2\|\nabla\Psi\|_\infty)<4(\beta\|\Psi\|_\infty+2\|\nabla\Psi\|_\infty)/|x-y|^2$, and the same holds in $y$. Summing over the two active terms gives the claim.
+\end{proof}
+
+\subsection{The cross interaction of two parallel segments}
+For $\rho\ge0$ put $\gamma(\rho):=\int_\R s\sin(\beta s)\,h\bigl(\sqrt{s^2+\rho^2}\bigr)\dd s$, and let $j_0:=\min\{j\ge m:2^{1-j}\le(a-1)/2\}$.
+
+\begin{lemma}\label{lem:cross}
+Let $\eta>0$, $\tau\in\R$, $t\in[-1/2,1/2]$ and $j\ge j_0$, and put $x=(t,\tau-\eta)$ and $y(u)=(u,\tau+\eta)$. Then
+\[
+I_j(t):=\int_{-a/2}^{a/2}2^j\bigl[\varphi_j(x)+\varphi_j(y(u))\bigr]\Psi\bigl(2^j(x-y(u))\bigr)\dd u=\gamma(2^{j+1}\eta)\sin(2^j\beta t).
+\]
+Moreover $\gamma(\rho)=0$ for $\rho\ge2$, $|\gamma(\rho)|\le4\|h\|_\infty$ for all $\rho$, $\gamma(0)>0$, and $|\gamma(\rho)-\gamma(0)|\le4.2\|h'\|_\infty\rho^2$ for $0\le\rho\le1/8$.
+\end{lemma}
+
+\begin{proof}
+Put $\rho:=2^{j+1}\eta$. Since $2^j(x-y(u))=(2^j(t-u),-\rho)$, the integrand vanishes unless $2^j|t-u|<2$, that is, unless $u\in(t-2^{1-j},t+2^{1-j})$; this interval lies in $[-a/2,a/2]$ because $|t|\le1/2$ and $2^{1-j}\le(a-1)/2$. So we may integrate over $\R$. The substitution $u=t-2^{-j}s$ gives
+\[
+I_j(t)=\int_\R\bigl[\cos(2^j\beta t)+\cos(2^j\beta t-\beta s)\bigr]\,s\,h\bigl(\sqrt{s^2+\rho^2}\bigr)\dd s.
+\]
+The weight $s\,h(\sqrt{s^2+\rho^2})$ is odd in $s$. Expanding $\cos(2^j\beta t-\beta s)=\cos(2^j\beta t)\cos(\beta s)+\sin(2^j\beta t)\sin(\beta s)$, only the last term survives, and it gives $\gamma(\rho)\sin(2^j\beta t)$.
+
+If $\rho\ge2$, then $h(\sqrt{s^2+\rho^2})=0$ for all $s$. Always $|\gamma(\rho)|\le\|h\|_\infty\int_{|s|\le2}|s|\dd s=4\|h\|_\infty$. Next, $\gamma(0)=2\int_{1/2}^2s\sin(\beta s)h(s)\dd s>0$, because $0<\beta s\le2\beta\le\pi/2$ for $s\le2$ (as $m\ge3$) and $h\ge0$, $h\not\equiv0$ is continuous. Finally let $0\le\rho\le1/8$. If $h(\sqrt{s^2+\rho^2})\ne0$ or $h(|s|)\ne0$, then $|s|\ge(1/4-1/64)^{1/2}>0.48$ and $|s|<2$, so $0\le\sqrt{s^2+\rho^2}-|s|\le\rho^2/0.96$ and $|h(\sqrt{s^2+\rho^2})-h(|s|)|\le\|h'\|_\infty\rho^2/0.96$. Integrating against $|s|$ over $|s|<2$ gives $|\gamma(\rho)-\gamma(0)|\le(4/0.96)\|h'\|_\infty\rho^2\le4.2\|h'\|_\infty\rho^2$.
+\end{proof}
+
+\subsection{A lacunary sum}
+The following computation is a variant of the classical estimates for lacunary series \cite[Chapter~V]{Zy}.
+
+\begin{lemma}\label{lem:lacunary}
+Let $i_0\ge0$ and $k\ge1$ be integers and $F(t):=\sum_{i=i_0}^{i_0+k-1}\sin(2\pi2^it)$. Then $\int_0^1F=0$, $\int_0^1F^2=k/2$, $\int_0^1F^4\le3k^2/4$ and $\int_0^1|F|\ge(k/6)^{1/2}$.
+\end{lemma}
+
+\begin{proof}
+The first two identities follow from orthogonality. Write $\sin\vartheta=(e^{i\vartheta}-e^{-i\vartheta})/(2i)$. Then $\int_0^1F^4=16^{-1}\sum\epsilon_1\epsilon_2\epsilon_3\epsilon_4$, the sum running over the ordered quadruples $((i_r,\epsilon_r))_{r=1}^4$ with $i_r\in\{i_0,\dots,i_0+k-1\}$, $\epsilon_r\in\{\pm1\}$ and $\sum_r\epsilon_r2^{i_r}=0$. Call such a quadruple a \emph{pairing} if its four entries split into two pairs of the form $\{(p,+1),(p,-1)\}$; for a pairing $\prod_r\epsilon_r=1$. There are $3(2k)^2$ choices of a matching of the four positions together with an admissible pairing for it, and a quadruple is counted twice exactly when all four $i_r$ coincide and two of the signs are $+1$ (there are $6k$ such quadruples; no quadruple is counted three times). So there are $12k^2-6k$ pairings.
+
+Now consider a solution that is not a pairing, and let $p=\max_ri_r$. If the entries with $i_r=p$ have signs summing to $0$, they cancel among themselves and the remaining entries form a solution with at most two terms, which forces a pairing. So the signed count $c\ne0$, and $|c|2^p\le(4-n_p)2^{p-1}$, where $n_p$ is the number of entries with $i_r=p$; since $c\equiv n_p\pmod2$, this is possible only for $n_p=1$. Replacing all signs by their negatives if necessary, assume that the top entry is $(p,+1)$. Then the other three entries satisfy $\sum\epsilon_r2^{i_r}=-2^p$ with all $i_r\le p-1$. Their largest exponent must be $p-1$ with sign $-1$ (otherwise the sum has absolute value at most $3\cdot2^{p-2}$, or is at least $2^{p-1}-2\cdot2^{p-1}>-2^p$ in the case of sign $+1$), and then the remaining two entries sum to $-2^{p-1}$ with exponents at most $p-1$; this forces both exponents to equal $p-2$ and both signs to be $-1$ (an exponent $p-1$ is impossible, since $\pm2^{p-1}+\epsilon2^{i}\ne-2^{p-1}$ for $i\le p-1$). So the non-pairing solutions are the orderings of $\{(p,+1),(p-1,-1),(p-2,-1),(p-2,-1)\}$ and of its negative, with $p-2\ge i_0$ and $p\le i_0+k-1$: there are $24\max(k-2,0)$ of them, each with $\prod_r\epsilon_r=-1$. Hence
+\[
+\int_0^1F^4=\frac{12k^2-6k-24\max(k-2,0)}{16}\le\frac{3k^2}{4}.
+\]
+Finally, by H\"older's inequality with exponents $3/2$ and $3$, $\int F^2=\int|F|^{2/3}|F|^{4/3}\le(\int|F|)^{2/3}(\int F^4)^{1/3}$, so $\int_0^1|F|\ge(k/2)^{3/2}(3k^2/4)^{-1/2}=(k/6)^{1/2}$.
+\end{proof}
+
+\subsection{The measure}
+For $k\ge1$ put $J_k:=j_0+k-1$, $\eta_k:=2^{-J_k-4}$, $Y_1:=0$ and $Y_{k+1}:=Y_k+k/\eta_{k+1}$. Let
+\[
+F_k(t):=\sum_{j=j_0}^{J_k}\sin(2^j\beta t)=\sum_{i=j_0-m}^{j_0-m+k-1}\sin(2\pi2^it),\qquad G_k:=\{t\in[-1/2,1/2]:F_k(t)>0\}.
+\]
+The inner layer of block $k$ is $L_k^-:=G_k\times\{Y_k-\eta_k\}$ and the outer layer is $L_k^+:=[-a/2,a/2]\times\{Y_k+\eta_k\}$. Put $\mu_0:=\sum_{k\ge1}\mathcal H^1|_{L_k^-\cup L_k^+}$ and $\mu:=\mu_0/(2(1+a))$.
+
+\begin{lemma}\label{lem:growthE1}
+$\mu_0(B(x,r))\le2(1+a)r$ for all $x\in\R^2$ and $r>0$, so $\mu$ satisfies \eqref{eq:growth} with $d=1$.
+\end{lemma}
+
+\begin{proof}
+Consecutive heights differ by $Y_{k+1}-Y_k=k\,2^{j_0+k+4}\ge2^8$, and block $k$ has height $2\eta_k<1$. A disc of radius $r\le1$ therefore meets at most one block, hence at most two horizontal segments, each in a segment of length at most $2r$; so its measure is at most $4r\le2(1+a)r$. A disc of radius $r>1$ meets at most $1+(2r+2)/2^8\le2r$ blocks, each of mass at most $1+a$, so its measure is at most $2(1+a)r$.
+\end{proof}
+
+\subsection{Verification}
+
+\begin{proposition}\label{prop:E1}
+For $\mu$ and $K$ as above, \W1 and \W3 hold with $C=0$, and \Wa2 and \Wa4 fail for every choice of $A\ge1$ and $C<\infty$.
+\end{proposition}
+
+\begin{proof}
+\W1 and \W3 hold by Lemmas~\ref{lem:basic}(c) and~\ref{lem:KE1}. By Lemma~\ref{lem:basic}(d) we may work with $\mu_0$. By antisymmetry, $P_\eps(Q,aQ)=-P_\eps(aQ,Q)$ and $P_\eps(B,aB)=-P_\eps(aB,B)$, so it suffices to show that the first halves of \Wa2 and \Wa4 fail. Fix $A\ge1$.
+
+\emph{Squares.} Let $Q_k:=[-1/2,1/2]\times[Y_k-1,Y_k]$. Then $aQ_k=[-a/2,a/2]\times[Y_k-(1+a)/2,Y_k+(a-1)/2]$, and $Y_k+\eta_k$ lies in the vertical range of $aQ_k$ because $\eta_k\le2^{-j_0-4}<2^{1-j_0}\le(a-1)/2$. The other blocks are at vertical distance at least $\min(Y_{k+1}-Y_k,Y_k-Y_{k-1})-1\ge(k-1)/\eta_k-1$ from $Y_k$, which exceeds $A\,a$ for $k\ge k(A)$. For such $k$, $\mu_0|_{Q_k}=\mathcal H^1|_{L_k^-}$, $\mu_0|_{aQ_k\setminus Q_k}=\mathcal H^1|_{L_k^+}$, and $\mu_0(AQ_k)\le\mu_0(A\,aQ_k)\le1+a$. Let $0<\eps<2\eta_k$; then every pair $(x,y)\in L_k^-\times L_k^+$ has $|x-y|\ge2\eta_k>\eps$. By Lemma~\ref{lem:basic}(c), $\Phi_\eps(Q_k)=0$, and with $x=(t,Y_k-\eta_k)$ and $y=(u,Y_k+\eta_k)$,
+\[
+P_\eps(aQ_k,Q_k)=P_\eps(aQ_k\setminus Q_k,Q_k)=\int_{G_k}\mathcal I(t)\dd t,\qquad\mathcal I(t):=\sum_{j\in\Z}I_j(t),
+\]
+where $I_j(t)$ is defined by the integral of Lemma~\ref{lem:cross} with $\tau=Y_k$ and $\eta=\eta_k$, for every $j\in\Z$. For fixed $t$ only finitely many $I_j(t)$ are non-zero. Put $\rho_j:=2^{j+1}\eta_k=2^{j-J_k-3}$. We split the sum:
+\begin{itemize}
+\item $j\ge J_k+4$: then $\rho_j\ge2$, so $2^j|x-y|\ge2$ for all pairs and $I_j=0$.
+\item $J_k<j\le J_k+3$: then $j\ge j_0$, and Lemma~\ref{lem:cross} gives $|I_j|\le4\|h\|_\infty$.
+\item $j_0\le j\le J_k$: then $I_j(t)=\gamma(\rho_j)\sin(2^j\beta t)$ with $\rho_j\le1/8$, and $\sum_{j\le J_k}|\gamma(\rho_j)-\gamma(0)|\le4.2\|h'\|_\infty\sum_{i\ge3}4^{-i}\le0.1\|h'\|_\infty$.
+\item $j<j_0$: the $u$-support of the integrand has length at most $2^{2-j}$, so $|I_j|\le2^j\cdot2\|\Psi\|_\infty\cdot2^{2-j}=8\|\Psi\|_\infty$; and $I_j\ne0$ forces $2^j(a+1)>1/2$, since $|x-y|\le(a+1)/2+2\eta_k<a+1$. So at most $N_a:=j_0+\log_2(2(a+1))+1$ such $j$ contribute.
+\end{itemize}
+Hence $\mathcal I(t)=\gamma(0)F_k(t)+\mathcal E_k(t)$ with $|\mathcal E_k(t)|\le\mathcal E^*:=8\|\Psi\|_\infty N_a+12\|h\|_\infty+0.1\|h'\|_\infty$, a bound independent of $k$ and $t$. The frequencies $2^j\beta=2\pi2^{j-m}$, $j\ge j_0\ge m$, are integer multiples of $2\pi$, so $F_k$ is $1$-periodic and odd; thus $\int_{-1/2}^{1/2}F_k=0$ and $\int_{-1/2}^{1/2}F_k^+=\frac12\int_{-1/2}^{1/2}|F_k|\ge\frac12(k/6)^{1/2}$ by Lemma~\ref{lem:lacunary} (with $i_0=j_0-m$). Therefore
+\[
+P_\eps(aQ_k,Q_k)\ge\gamma(0)\int_{-1/2}^{1/2}F_k^+-\mathcal E^*\ge\tfrac12\gamma(0)(k/6)^{1/2}-\mathcal E^*,
+\]
+while $\mu_0(AQ_k)\le1+a$. Letting $k\to\infty$ shows that no $C$ works.
+
+\emph{Discs.} Let $R_k:=1/(4\eta_k)$ and $B_k:=\overline B((0,Y_k-R_k),R_k)$. A point $(t,Y_k-\eta_k)$ with $|t|\le1/2$ lies in $B_k$, because $t^2+(R_k-\eta_k)^2\le R_k^2$ is equivalent to $t^2\le2R_k\eta_k-\eta_k^2=1/2-\eta_k^2$. The highest point of $B_k$ has height $Y_k<Y_k+\eta_k$, so $B_k\cap L_k^+=\emptyset$. A point $(u,Y_k+\eta_k)$ with $|u|\le a/2$ lies in $aB_k$, because $u^2+(R_k+\eta_k)^2\le a^2/4+R_k^2+1/2+\eta_k^2\le a^2R_k^2$ as soon as $(a^2-1)R_k^2\ge a^2/4+1/2+\eta_k^2$, which holds for $k\ge k_1(a)$. Finally $AB_k$ and $A\,aB_k$ are contained in $\overline B((0,Y_k-R_k),AaR_k)$, which meets no other block for $k\ge k_2(A,a)$, since the neighbouring blocks are at heights below $Y_k-(k-1)/\eta_k+1$ and above $Y_k+2k/\eta_k-1$, while $AaR_k=Aa/(4\eta_k)$. For such $k$ and $0<\eps<2\eta_k$ we have $\mu_0|_{B_k}=\mathcal H^1|_{L_k^-}$ and $\mu_0|_{aB_k\setminus B_k}=\mathcal H^1|_{L_k^+}$, so $P_\eps(aB_k,B_k)=P_\eps(aQ_k,Q_k)$, while $\mu_0(AB_k)\le1+a$. Hence \Wa4 fails as well.
+\end{proof}
+
+The violation grows only like $k^{1/2}$, that is, like $(\log_2(1/\eta_k))^{1/2}$; any growth suffices. Huge discs, of radius $1/(4\eta_k)$, imitate the face of the square; this is why the same block violates \Wa4.
+
+%%CONTINUE%%
+
+\end{document}

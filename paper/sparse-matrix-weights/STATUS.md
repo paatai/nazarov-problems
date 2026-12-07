@@ -9,7 +9,7 @@
     operators, and all our A_2 and A_∞ conditions are the dyadic ones").
 - Answer, with the scope of `targets/sparse-matrix-weights/AUDIT.md` (coordinator's conclusions of 03:04 PT and 04:25 PT):
   - **d ≥ 3: negative (Theorem 1 = Theorem 4.6). VERIFIED.** For all d ≥ 3 and Q ≥ 1564 there are a d×d weight with dyadic
-    characteristic ≤ Q and a ½-sparse family with ‖L_S‖_W ≥ 0.0215 Q^{3/2}; hence N_d(Q) ≍ Q^{3/2}. This is constructor B's
+    characteristic ≤ Q and a ½-sparse family with ‖L_S‖_W ≥ 0.043 Q^{3/2} (0.0215 before the revision of round 1); hence N_d(Q) ≍ Q^{3/2}. This is constructor B's
     Theorem D: hostile audit B "VALID WITH FIXES (wording only)", blind reconstruction B "VALID".
   - **d = 2: N₂(Q) ≥ cQ(log Q)^{1/2} (Theorem 2 = Theorem 5.3). CONDITIONAL on DP26 Lemma 10**, which the paper states as
     Hypothesis (DP) and does not reprove. This is constructor B's Theorem E: hostile audit B "VALID, conditional". The upper bound
@@ -68,7 +68,8 @@
     Theorem 4 stays conditional; Problem 10.3 asks for it, and Table 3 reports it as numerical evidence only.
   - The upper bound ‖R‖ ≲ Q^{3/2} from constructor A's notes. It would need a dyadic version of NPTV Lemma 5.6 that was not verified.
   - Blind reconstruction B's constants (c = 1/11288 for Q ≥ 96, [W]^{dy} ≤ 48N). The paper uses constructor B's constants, which hostile
-    audit B re-derived (0.0215 for Q ≥ 1564, [W_N] ≤ τ_N ≤ 3.9N for N ≥ 400).
+    audit B re-derived (0.0215 for Q ≥ 1564, [W_N] ≤ τ_N ≤ 3.9N for N ≥ 400; doubled to 0.043 in revision round 1 by
+    paper audit 2's observation (N+1)(2N+7) ≥ 2N(N+2), i.e. Λ_N ≥ N^{3/2}/3).
   - Hostile audit B's numerics on adaptive biases for d = 2 (the feedback rule a = min(1/4, 16/z)).
   - The route to the classical characteristic via the weights of [BYY] ("plausible but unchecked" in hostile audit B). It appears
     only as a question after Problem 10.2.
@@ -86,7 +87,7 @@ the verified list: these items need a blind check by the paper audits. The items
 | Prop. 3.1 | Gram identity ‖L_S‖²_W = ρ(G_WG_V); invariance under W ↦ V and W ↦ A*WA | PARTLY KNOWN (elementary); hostile (1) VALID |
 | Remark 3.2 | General form ‖T‖²_W = ρ(G^b_W G^a_V) for T = Σ b_k∫a_k f; ‖E_I‖²_W = ρ(W_IV_I) ≤ [W] | elementary; general form BEYOND (item 7) |
 | Thm 3.3 | BCTW Thm 4.1 specialized to f ↦ L_S(U₁f) | cited; the specialization VERIFIED (blind A Claim 1, hostile (2)) |
-| Thm 3.4 | max{𝔗,𝔗*} − Q^{1/2} ≤ ‖L_S‖_W ≤ (C(d)^{1/2}+3/2)(𝔗+𝔗*) + (2C(d)^{1/2}+1)Q^{1/2} | upper bound VERIFIED in substance; PARTLY KNOWN (BCTW §4.3). BEYOND: lower bound, constants (item 4) |
+| Thm 3.4 | max{𝔗,𝔗*} − Q^{1/2} ≤ ‖L_S‖_W ≤ (C(d)^{1/2}+3/2)(𝔗+𝔗*) + (2C(d)^{1/2}+1)Q^{1/2} | upper bound VERIFIED in substance; PARTLY KNOWN (BCTW §§4.2–4.3). BEYOND: lower bound, constants (item 4) |
 | Lemma 3.5, Cor. 3.6 | ‖F_Je‖² = diagonal + 2X_J(e), diagonal ≤ 4η^{−1}Q²v_e(J); two-sided comparison of N_d and 𝒳_d | hostile (2) VALID; PARTLY KNOWN (DPTV §5). BEYOND: two-sided form, constants (item 5) |
 | Remark 3.7 | 𝒳_d(Q) ≤ 64Q³, recovering N_d(Q) ≲ Q^{3/2} | BEYOND (item 6) |
 | Lemma 4.1 | Unipotent weights W = E(−b)^T D(p) E(−b); f = Ve₁, g = We₃; ⟨f⟩_I·⟨g⟩_I = ⟨p⟩_I⟨pb²⟩_I − ⟨pb⟩_I² ≥ 0 | VERIFIED (hostile B (1), blind B) |
@@ -95,10 +96,10 @@ the verified list: these items need a blind check by the paper audits. The items
 | Lemma 4.4 | Closed forms of ⟨p⟩_I, ⟨p^{−1}⟩_I, ⟨pu²⟩_I, ⟨u²⟩_I; ∫_K pη_K = 0; ⟨pu⁴⟩_I ≤ 12·4^{−j}⟨p⟩_I | VERIFIED (hostile B); the written proof of (5) BEYOND (item 14) |
 | (4.2), (4.3) | Trace formula (from DP26 §4) and its centered average | VERIFIED (hostile B, blind B) |
 | Lemma 4.5 | ‖W_J^{1/2}V_J^{1/2}‖² ≤ τ_N for every dyadic J; τ_N ≤ 11N/3 + 10√N/3 + 24; [W_N] ≤ 3.9N for N ≥ 400 | VERIFIED (hostile B re-derived the four bounds and the numerical form); the written halves case BEYOND (item 15) |
-| Thm 4.6 | (1) I is ½-sparse; (2) = Lemma 4.5; (3) ‖L_I‖_{W_N} ≥ Λ_N ≥ N^{3/2}/6, Λ_N = ⅓N^{3/2}(1+O(1/N)); (4) N_d(Q) ≥ 0.0215Q^{3/2} for Q ≥ 1564 and d ≥ 3 | VERIFIED (hostile B (1): VALID WITH FIXES, wording only; blind B VALID); NEW as far as we can tell. BEYOND: the asymptotics of Λ_N and N_d(Q) ≥ 1.6·10⁻⁵Q^{3/2} for all Q ≥ 1 (item 16) |
+| Thm 4.6 | (1) I is ½-sparse; (2) = Lemma 4.5; (3) ‖L_I‖_{W_N} ≥ Λ_N ≥ N^{3/2}/3, Λ_N = ⅓N^{3/2}(1+O(1/N)); (4) N_d(Q) ≥ 0.043Q^{3/2} for Q ≥ 1564 and d ≥ 3 (revision round 1; was N^{3/2}/6 and 0.0215) | VERIFIED (hostile B (1): VALID WITH FIXES, wording only; blind B VALID); NEW as far as we can tell. BEYOND: the asymptotics of Λ_N and N_d(Q) ≥ 1.6·10⁻⁵Q^{3/2} for all Q ≥ 1 (item 16) |
 | Remark 4.7 | Numerical sizes: [W_N]/N decreases to 2.13 at N = 65536; ‖L_I‖ ≈ 0.14[W_N]^{3/2} for N ≤ 10 | numerical (§9.1, `code/dp3_checks.py`) |
 | Remark 4.8 | Classical characteristic: [W_N]_{A₂} ≥ 2^{N−2}, via J = [½ − 4^{−N}, ½ + 4^{−N}) | hostile B (formulation: "classical [W] ≥ 2^{N−2}"); the written proof BEYOND (item 17) |
-| Cor. 4.9 | 𝔗(I,W_N) ≥ Λ_N; 2X_{I⁰}(e₁) ≥ (Λ_N² − 8[W_N]²)v_{e₁}(I⁰); X ≥ (N³/72 − 61N²)v for N ≥ 400; 𝒳_d(Q) ≥ 10⁻⁴Q³ for Q ≥ 3.5·10⁴; 𝒳_d ≍ Q³ | hostile B (side claims of constructor B's Cor. 3.1 VALID); constants BEYOND (item 18) |
+| Cor. 4.9 | 𝔗(I,W_N) ≥ Λ_N; 2X_{I⁰}(e₁) ≥ (Λ_N² − 8[W_N]²)v_{e₁}(I⁰); X ≥ (N³/18 − 61N²)v for N ≥ 400; 𝒳_d(Q) ≥ 4·10⁻⁴Q³ for Q ≥ 10⁴ (revision round 1); 𝒳_d ≍ Q³ | hostile B (side claims of constructor B's Cor. 3.1 VALID); constants BEYOND (item 18) |
 | Remark 4.10 | For d ≥ 3 the sum form of NPTV Lemma 5.7 does not extend to all ½-sparse families, and the product form of NPTV Lemma 5.6 is sharp up to a constant depending on d | hostile B ("the sum form fails"); the product-form sentence and the dyadic A_∞ ≤ 4[W] BEYOND (item 19) |
 | Hypothesis (DP) | DP26 Lemma 10: random signs ω_k, a_k ∈ [0,¼] predictable, Z_{k+1} = (Z_k + a_k)(1 + ω_{k+1}a_k)^{1/2}, E Z_N² ≥ c_*N log N | input from DP26; not reproved; everything using it is marked conditional. The restatement is item 22 |
 | Def. 5.1, (5.1) | DP26 §3.1 weight (s = 1 − 1/N, masses, p_I = (2s)^j, q_I = (2s)^jΘ_I, X_I = Θ_I^{−1/2}) | from DP26 §3.1; written form BEYOND (item 22) |
@@ -107,7 +108,7 @@ the verified list: these items need a blind check by the paper audits. The items
 | Thm 3 = Thm 6.1 | Under (1.1) with γ: 𝔗, 𝔗* ≤ κQ with κ = 2η^{−1/2}(1+2γ(η^{−1}−1))^{1/2}, and ‖L_S‖_W ≤ K_d(η,γ)Q; ≤ 155(1+γ)^{1/2}Q for d = 2, η = ½; < 181Q for γ = 1 | VERIFIED (blind A: 155√(1+C)Q; hostile (3)); NEW as far as we can tell. BEYOND: general η and d, and the value 181 (item 3) |
 | Cor. 6.2, 6.3 | Commuting averages; balanced averages W_IV_I = λ_I Id; both give γ = 1 | VERIFIED (blind A, hostile (3)) |
 | Cor. 6.4 | Scalar weights: ‖L_S‖_{L²(w)} ≤ K₁(½,1)[w] < 55[w] | linear bound classical; the constant (< 54.7) BEYOND (item 3) |
-| Remark 6.5 | On (W_N, I), (1.1) fails for every γ < Λ_N²/(16[W_N]²) − ½; this threshold is ≥ N/8761 − ½ ≥ [W_N]/34168 − ½ for N ≥ 400 | hostile B ("the (H_C) constant is ≳ Q"); the constants BEYOND (item 19) |
+| Remark 6.5 | On (W_N, I), (1.1) fails for every γ < Λ_N²/(16[W_N]²) − ½; this threshold is ≥ N/2191 − ½ ≥ [W_N]/8545 − ½ for N ≥ 400 (revision round 1) | hostile B ("the (H_C) constant is ≳ Q"); the constants BEYOND (item 19) |
 | §7.1, Lemma 7.1 | DPTV construction (7.1)–(7.3) and martingale identities (7.4); α_nβ^#_n = Q, α̃_nβ̃^#_n = s_nQ, 1−q² ≤ s_n ≤ 1, 1 ≤ 2s_n − 1/r ≤ 2 | from DPTV §§4.3–4.5 (formulas cited); the written re-derivation BEYOND (item 2) |
 | Def. 7.2, (7.5) | Truncated weight W_{Q,δ₀,N}: leaf weights (1±μ)w, μ = (1−1/λ)^{1/2}; identification with the proof of DPTV Lemma 3.4 | from DPTV; written form BEYOND (item 2) |
 | Prop. 7.3, Cor. 7.4 | Balance on **every** dyadic J: λ_J ∈ {Q, s_nQ, 2s_n − 1/r, 1}; [W] = Q exactly; ‖L_F‖_W ≤ 181Q for every finite ½-sparse F | BEYOND (item 1; the first hostile audit's recommended strengthening); full proof; confirmed numerically (§9.2) |
@@ -177,13 +178,13 @@ Items 1–12 are those of the previous version, renumbered. Items 13–23 are ne
 17. Remark 4.8: [W_N]_{A₂} ≥ 2^{N−2}, with the explicit interval J = [½ − 4^{−N}, ½ + 4^{−N}) (⟨p⟩_J⟨p⁻¹⟩_J = ¼(2^N+1)(2^{−N}+1)) and
     ‖W_J^{1/2}V_J^{1/2}‖² ≥ ⟨p⟩_J⟨p⁻¹⟩_J from the proof of Lemma 2.2, since p = v_{e₁}.
 18. Corollary 4.9: 𝔗(I,W_N) ≥ ‖F_{I⁰}e₁‖_{L²(W_N)}/‖1_{I⁰}e₁‖_{L²(V_N)} ≥ Λ_N; 2X_{I⁰}(e₁; I, W_N) ≥ (Λ_N² − 8[W_N]²)v_{e₁}(I⁰);
-    X ≥ (N³/72 − 61N²)v_{e₁}(I⁰) for N ≥ 400; 𝒳_d(Q) ≥ 10⁻⁴Q³ for Q ≥ 3.5·10⁴; with Remark 3.7, 𝒳_d(Q) ≍ Q³ for large Q.
+    X ≥ (N³/18 − 61N²)v_{e₁}(I⁰) for N ≥ 400; 𝒳_d(Q) ≥ 4·10⁻⁴Q³ for Q ≥ 10⁴ (revision round 1); with Remark 3.7, 𝒳_d(Q) ≍ Q³ for large Q.
 19. Remark 4.10 and Remark 6.5:
     - Remark 4.10: in the one-weight case the A_∞ characteristics of W and W⁻¹ are at most 4[W] also in the dyadic setting
       (NPTV Remark 4.4), so for d ≥ 3 the sum form of NPTV Lemma 5.7 does not extend to all ½-sparse families, and the product form
       of NPTV Lemma 5.6 is sharp up to a constant depending on d;
     - Remark 6.5: (1.1) fails on (W_N, I) for every γ < Λ_N²/(16[W_N]²) − ½ (from 𝔗 ≤ (8(1+2γ))^{1/2}[W_N] in the proof of
-      Theorem 6.1), and the threshold is ≥ N/8761 − ½ ≥ [W_N]/34168 − ½ for N ≥ 400.
+      Theorem 6.1), and the threshold is ≥ N/2191 − ½ ≥ [W_N]/8545 − ½ for N ≥ 400 (revision round 1).
 20. Lemma 5.2: [W] ≤ 160N for the weights of Definition 5.1 and every choice of the a_k ∈ [0,¼]. The proof uses
     tr W(x)V(y) = p(y)/p(x) + q(x)/q(y) + q(x)p(y)(b(x) − b(y))², the growth factors 3/2, 9/8 and κ = 3√3/4 of (5.1),
     |u| ≤ 4.35√N/d_I, tr(W_IV_I) < 39.1N on active intervals and < 157N on their halves, and fact (c).
@@ -238,7 +239,9 @@ Ten items.
   - [BW] Theorem 1.4 (arXiv numbering) and [IKP] Proposition 4.7: checked in the arXiv versions.
 - [TV]: the article could not be downloaded (no arXiv version, and the publisher PDF could not be fetched). Its Theorem 2.4 (lower bound
   cQ^{3/2} for f ↦ Σ⟨W^{−1}⟩_I⟨Wf⟩_I 1_{E_I}) and the §4 example are cited from `NOTE.md` and `problem.tex`; the statement that
-  Theorem 2.4 concerns this weight-dependent operator, and not L_S, is also that of hostile audit B. **Not rechecked.**
+  Theorem 2.4 concerns this weight-dependent operator, and not L_S, is also that of hostile audit B. **Checked by paper audit 2**, which read
+  the full text: Theorem 2.4 gives cQ^{3/2} over 2×2 weights with dyadic characteristic ≤ Q for this operator (E_I ⊂ I, |E_I| = ½|I|), and
+  §4 is the self-similar chain construction; bibliographic data also confirmed by paper audit 1 (Crossref).
 
 ## Reproducibility (`code/`)
 Both scripts use numpy only and are single-threaded. All checks pass.
@@ -252,7 +255,7 @@ Both scripts use numpy only and are single-threaded. All checks pass.
   digits for N ≤ 7), τ_N and Λ_N (Table 1);
 - ‖L_I‖_{W_N} from the Gram formula (Proposition 3.1) for N = 2, 4, …, 10, and densely on cells for N ≤ 4;
 - the numerical inequalities of Lemma 4.5 (numerical form) and Theorem 4.6(4): max (τ_N − 11N/3 − 10√N/3) = 23.72 over
-  2 ≤ N ≤ 2·10⁶, max_{N≥400} τ_N/N = 3.870, min Λ_N/(N^{3/2}/6) = 2.003 over N ≤ 3000, and min (N^{3/2}/6)/Q^{3/2} = 0.02156 over a
+  2 ≤ N ≤ 2·10⁶, max_{N≥400} τ_N/N = 3.870, min Λ_N/(N^{3/2}/3) = 1.0013 over N ≤ 3000, and min (N^{3/2}/3)/Q^{3/2} = 0.04312 over a
   grid in [1564, 10⁹] with N = ⌊Q/3.9⌋. The proof of Theorem 4.6 does not use these computations.
 
 `code/dptv_checks.py` (`python3 dptv_checks.py Q N q E0` with E0 = α₀/β₀; about 5 s for N = 3 and 0.2 s for N = 2). Outputs are stored
@@ -272,7 +275,7 @@ The deferral is resolved: constructor B was verified (AUDIT.md, 04:25 PT), and t
 access to the paper (item 23 and References).
 
 ## Status
-**Paper audit 2: PASS WITH MINOR REVISIONS (1 required, 9 optional). Paper audit 1 running. Revisions after audit 1.**
+**Both paper audits PASS WITH MINOR REVISIONS; revised (round 1, see `REVISIONS.md`); re-reviews by both auditors running.**
 
 ## Audits
 - 2026-12-07 05:06 PT: paper audit 1 (bc-3729efd2…) and paper audit 2 (bc-d18b4f47…) launched (time box ~3 h). Blind checks of the statements beyond the
@@ -284,3 +287,11 @@ access to the paper (item 23 and References).
   acknowledgment; every locator and quotation checked, including TV (read in full — the "not rechecked" note on TV is now obsolete).
   Required R1 (line 114): "[W_N] ≤ 3.9N" needs "for N ≥ 400" (false for N = 2: [W_2] = 10.09). Optional O1–O9 (main one O1:
   Λ_N ≥ N^{3/2}/3, which doubles the constant 0.0215). To be applied together with audit 1's requests.
+- 2026-12-07 05:41 PT: paper audit 1 (bc-3729efd2…, `AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS.** Items 1–12 all VALID by independent derivation;
+  Theorem 1 (= Theorem 4.6 with Lemmas 4.1–4.5), Theorems 3, 4, conditional Theorem 2 and all other proofs correct as written; code reruns
+  byte-identical; clean build. Required R1 (BCTW §§4.2–4.3 instead of §4.3) and R2 (state the DPTV Lemma 5.1 input at l. 124 and l. 156);
+  optional O1–O4. TV content not checkable by audit 1 (publisher block); checked by audit 2.
+- 2026-12-07 05:41 PT: revision round 1 applied by the coordinator (all required and all optional changes of both audits; see
+  `REVISIONS.md`); constant of Theorem 1 doubled to 0.043 (audit 2, O1); `code/dp3_checks.py` updated (two checks) and rerun: output
+  differs from the previous one only in the three lines of those checks. Re-reviews by both auditors launched.
+

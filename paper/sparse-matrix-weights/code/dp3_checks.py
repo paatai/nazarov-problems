@@ -284,11 +284,11 @@ if __name__ == "__main__":
         print(f"max_N (tau_N - (11/3)N - (10/3)sqrt(N)) over 2 <= N <= 2e6: {np.max(t - 11 / 3 * Nr - 10 / 3 * np.sqrt(Nr)):.4f}"
               f" (<= 24); max over N >= 400 of tau_N/N: {np.max(t[Nr >= 400] / Nr[Nr >= 400]):.5f} (<= 3.9)")
         LamN = np.array([Lam(N) for N in range(2, 3001)])
-        print(f"min over 2 <= N <= 3000 of Lambda_N / (N^1.5/6): {np.min(LamN / (np.arange(2, 3001) ** 1.5 / 6)):.4f} (>= 1)")
+        print(f"min over 2 <= N <= 3000 of Lambda_N / (N^1.5/3): {np.min(LamN / (np.arange(2, 3001) ** 1.5 / 3)):.4f} (>= 1)")
         worst = np.inf
         for Q in np.concatenate([np.linspace(1564, 2000, 4361), np.geomspace(2000, 1e9, 20000)]):
             N = floor(Q / 3.9)
             assert N >= 400 and 3.9 * N <= Q
-            worst = min(worst, (N ** 1.5 / 6) / Q ** 1.5)
-        print(f"min over the Q-grid in [1564, 1e9] of (N^1.5/6)/Q^1.5 with N = floor(Q/3.9): {worst:.6f} (>= 0.0215)")
-        print(f"(0.9975/3.9)^1.5/6 = {(0.9975 / 3.9) ** 1.5 / 6:.6f};  1 - 3.9/1564 = {1 - 3.9 / 1564:.6f}")
+            worst = min(worst, (N ** 1.5 / 3) / Q ** 1.5)
+        print(f"min over the Q-grid in [1564, 1e9] of (N^1.5/3)/Q^1.5 with N = floor(Q/3.9): {worst:.6f} (>= 0.043)")
+        print(f"(0.9975/3.9)^1.5/3 = {(0.9975 / 3.9) ** 1.5 / 3:.6f};  1 - 3.9/1564 = {1 - 3.9 / 1564:.6f}")
