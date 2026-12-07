@@ -3423,7 +3423,7 @@ problems:
   year: 2008
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: HNP Conjecture 34 holds for every integer α = r + 1 (with the fair-coin condition; the literal integrality condition fails trivially at p = 0): functions with f^{(r)} in the Zygmund class can be simulated at the rate Δ_n^{r+1}'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: HNP Conjecture 34 holds for every integer α = r + 1 (with the fair-coin condition; the literal integrality condition fails trivially at p = 0): functions with f^{(r)} in the Zygmund class can be simulated at the rate Δ_n^{r+1}; paper final'
   progress: full
   result: solved
   short_title: Bernoulli factories at the rate Δ_n^α for integer α (Zygmund case)

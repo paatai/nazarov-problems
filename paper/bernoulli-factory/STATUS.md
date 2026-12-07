@@ -1,6 +1,6 @@
 # Paper status: bernoulli-factory (P047-Q1, problem N185)
 
-**Status: revisions applied, awaiting confirmation by both auditors.**
+**Status: FINAL** (passed two independent paper audits; both round-2 confirmations PASS on main.tex md5 9a815943…, main.pdf md5 62d6b9b7…).
 
 - Title: *New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres*
 - Author line: Curated by Paata Ivanisvili (amsart; PDF author set, empty Creator/Producer)
@@ -87,3 +87,4 @@
 - 2026-12-06 18:57 PT: paper audit 1 re-review (round 1, md5 7bb4bb3d…): **PASS WITH MINOR REVISIONS** — all required changes of both audits applied correctly (Λ₄ = 26779651/3; dyadic-defect values confirmed by rerunning `check_lemmas.py` and an independent exact scan); optional edits correct, no new claims; clean build. One remaining change RR1 (l. 620): the Lemma 4.1 formula was checked for n ∈ {1–64, 100, 127, 128, 255, 256}, not 'for n ≤ 256' (replacement text in `AUDIT_paper_1.md`). To be applied after paper audit 2's re-review returns.
 - 2026-12-06 18:58 PT: paper audit 2 re-review (round 1, md5 7bb4bb3d…): **PASS** — R1–R5 applied correctly (R1, R2 against arXiv:0808.1936v3; (4.4) used only for j ≥ 2; Λ₄ = 26779651/3; dyadic-defect values confirmed by its own scan); audit 1's items and the optional edits correct, no new claims; clean build. RR1 of audit 1 then applied (round 2, `REVISIONS.md`): main.tex md5 9a815943…, main.pdf md5 62d6b9b7…, 14 pp.; confirmations of the round-2 version requested from both auditors.
 - 2026-12-06 18:59 PT: paper audit 1 re-review (round 2, md5 9a815943…): **PASS** — RR1 is the only change and is exactly as specified; clean rebuild; PDF current; metadata unchanged. Paper audit 2's round-2 confirmation pending.
+- 2026-12-06 18:59 PT: paper audit 2 re-review (round 2, md5 9a815943…): **PASS** — line 620 is the only change and matches `check_lemmas.py` l. 63 and `check_lemmas.txt` (20804 cases recounted); clean rebuild; PDF current; metadata unchanged. Status: **FINAL** (passed two independent paper audits).
