@@ -139,7 +139,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Eleventh wave (launched 08:16 PT 2026-12-07; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
 - sphere-skeletons (P037-Q7 / N069, skeletons for N uniform points on the sphere): constructor A (09:21 PT; unaudited): structure
   theorem on the sphere; critical points = fixed points of an anti-holomorphic map, M ≤ 2N − 4 (Fatou/Khavinson–Neumann), sharp for N = 3,4,6,12;
-  𝒯₁, 𝒯₂ exact, figure-eight and theta in 𝒯₃; open: Lemma P, Conjecture C. Hostile (bc-797d7d24…), blind (bc-d11255dd…): running.
+  𝒯₁, 𝒯₂ exact, figure-eight and theta in 𝒯₃; open: Lemma P, Conjecture C. Blind (10:06 PT): S1, S2, S4 VALID, S3 VALID with
+  a correction ("max iff |R′| < 1" only for nondegenerate maxima); disclosed glimpse of NOTE §6 after the proofs, independence intact.
+  Hostile (bc-797d7d24…): running.
 - gef-deviations (P067-Q8 / N078, large/huge deviations of smooth linear statistics of GEF zeros): **N078 PARTIAL** (hostile + blind;
   09:55 PT): t ≍ r: −log P ≍ r² (bounds on the rate function, sharp as κ → ∞); r ≪ t ≪ r³: −log P ~ 4rt/A_± (Seip–Wallstén: cited theorem,
   hypotheses verified ⇒ unconditional); order r⁴ at t = cr³ (c small); exponential-moment threshold 4/A₊; Tsirelson's asymptotics fail at
