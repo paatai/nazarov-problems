@@ -145,4 +145,6 @@ Both scripts run single-threaded (thread counts of the linear-algebra backend se
   - Proposition 4.4 (E1–E3) and n_*(G), Corollary 4.5, Proposition 4.8, Corollary 4.9.
 
 ## Status
-**Awaiting two independent paper audits** (running: auditor 1 bc-5f7df1b8…, auditor 2 bc-b8b73613…).
+**Paper audit 2: PASS WITH MINOR REVISIONS** (R1: the unproved unconditional bound of [GN19, §8.5] must be mentioned in three places of
+§1.3; R2: compact square in Lemma 3.4(b); R3: Gershgorin threshold 3.1662866 in §6; optional O1–O8). Paper audit 1 (bc-5f7df1b8…)
+running; revisions will be applied together after it.

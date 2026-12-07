@@ -52,3 +52,11 @@ HKPV Ch. 7, surveys); exceptions: standard tools, the cited interpolation theore
   the rate function for fixed κ (and the log(1/κ) for small κ), and lower bounds for t = cr³ with large c and t ≫ r³ (only conditional, on
   Krishnapur's overcrowding theorem).
 
+## Literature correction (paper audit 2 of `paper/gef-deviations`, bc-b8b73613…; recorded 2026-12-07 10:55 PT)
+Ghosh–Nishry [GN19], §8.5 of the arXiv version ("The following bound can be derived from our proof of Theorem 8"), state without proof the
+unconditional bound P{|n̄(r,φ)| ≥ λ} ≤ exp(−Cλ²/‖∇φ‖₂² + O(r² log² r)) for φ ∈ C²_0, λ > 0. At λ = cr² (t = cr³) this is an upper bound of order
+e^{−c′r⁴} for the probabilities; for r ≪ t ≪ r³ it gives only −log P ≳ t²/r², weaker than the verified 4rt/A_±. The hostile audit's literature
+check (and the openness check) missed it. Consequences: the upper bound of order r⁴ at t = cr³ is stated (without proof) in the literature;
+our matching lower bound and the constants (4/A_± ± δ)c, and the results for t ≍ r and r ≪ t ≪ r³, remain new as far as we can tell. The N078
+sheet's "Previous results" is corrected accordingly.
+

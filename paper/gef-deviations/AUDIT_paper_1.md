@@ -176,7 +176,26 @@ paper's 107–113 is the printed range); [So00] Math. Res. Lett. 7 (2000), no. 4
 **All cited statements are correct, with correct theorem numbers and hypotheses.**
 
 ## Duty 4 — novelty
-(in progress)
+- Wording: the paper says "As far as we can tell, Theorems 1.1–1.3 and Corollary 1.4 are new", "appear to be new", "we found no
+  explicit statement for smooth h", "the only unconditional estimate ... that we found". No stronger claim appears in the abstract,
+  §1.3, §1.4 or §7. Consistent with `audit_hostile.md` §6.3 (Duty 2, item 6).
+- The exceptions are stated: Tsirelson's moderate deviations, Sodin's Offord-type bound, Ghosh–Nishry's conditional bounds, the
+  indicator results, the interpolation theorem and the standard tools.
+- My own searches (arXiv API, newest first, all dates): `abs:"Gaussian entire function" AND abs:deviation` (2 hits),
+  `abs:"linear statistics" AND abs:"Gaussian analytic"` (6), `abs:"smooth linear statistics" AND abs:zeros` (7),
+  `abs:"Gaussian entire" AND abs:"linear statistic"` (3), `abs:"random zeros" AND abs:"large deviation"` (3),
+  `abs:"Fock space" AND abs:"linear statistics"` (2). The hits since 2023 are central limit theorems and sum rules (including the
+  unrefereed 2026 preprints already screened in `audit_hostile.md`), and results on line bundles, Hardy–Szegő zeros and polyanalytic
+  Ginibre processes. None states large or huge deviations for smooth statistics of GEF zeros.
+- One related classical result is not mentioned: Shiffman, Zelditch and Zrebiec, *Overcrowding and hole probabilities for random
+  zeros on complex manifolds*, Indiana Univ. Math. J. 57 (2008), 1977–1997, arXiv:0805.2598 (journal reference from the arXiv record;
+  TeX read in /tmp). Their Theorem 1.5 (TeX l. 379–389; counter shared within §1: Thm 1.1, Cors 1.2, 1.3, Thm 1.4 = hole
+  probability, Thm 1.5) gives, for a smooth test form φ on a compact Kähler manifold of dimension m
+  and every δ > 0, P{|N⁻¹∫_{Z_{s_N}}φ − π⁻¹∫ω_h∧φ| > δ} ≤ e^{−C_{δ,φ}N^{m+1}}. That is, it is an upper bound for *macroscopic*
+  deviations of smooth linear statistics, for random polynomials and sections. It is not about the GEF, has no lower bound and no
+  constants, so the paper's sentence "we found no explicit statement for smooth h" stays correct for the GEF. Citing it next to
+  [ST05, GN19] would give a reader the closest analogue (optional O5).
+- **Verdict: novelty claims are correctly hedged and consistent with the literature check.**
 
 ## Duty 5 — numerics
 Reran both scripts on a copy in `/tmp/audit1_code` (all library thread counts = 1; Python 3, NumPy 2.5.5, SciPy 1.18.1, mpmath 1.3.0).

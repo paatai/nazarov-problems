@@ -1,6 +1,6 @@
 # Paper audit 2 (independent) — paper/gef-deviations
 
-STATUS: DONE (started 2026-12-07 18:30 UTC, finished 18:55 UTC). Verdict: PASS WITH MINOR REVISIONS (required R1–R3; optional O1–O8).
+STATUS: DONE (started 2026-12-07 18:30 UTC, finished 18:54 UTC). Verdict: PASS WITH MINOR REVISIONS (required R1–R3; optional O1–O8).
 
 Paper audited: `main.tex` (md5 55084d3c5b3480d07de07b2d683b2145) / `main.pdf` (md5 867caaaad9739cf68d9c5c3f144b6e00), 16 pp.,
 "Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function", with `STATUS.md` and `code/`.

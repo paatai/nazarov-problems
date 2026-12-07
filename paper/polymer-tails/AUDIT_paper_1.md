@@ -1,4 +1,4 @@
-STATUS (2026-12-07, written 18:5x UTC by the VM clock): COMPLETE. Verdict: PASS WITH MINOR REVISIONS (required changes R1, R2).
+STATUS (2026-12-07 18:53 UTC): COMPLETE. Verdict: PASS WITH MINOR REVISIONS (required changes R1, R2).
 
 # Paper audit 1 — `paper/polymer-tails/main.tex` ("The right tail of the free energy of directed polymers in weak disorder")
 
@@ -8,8 +8,8 @@ Audited version: `main.tex` 75707 bytes (md5 76e179850c66a64cc521dd50045157db), 
 2026-12-07 18:24 UTC), `STATUS.md` 15688 bytes (mtime 18:26 UTC; compared with an earlier read, only its last "Status" line had
 changed), `code/collisions.py` (md5 4279cf6b58576a926503b70552018ac4), `code/collisions_out.txt`.
 Verified sources compared: `targets/polymer-tails/{NOTE,AUDIT,constructor_A,audit_hostile,blind_reconstruction_A,blind_reconstruction_B}.md`.
-Scratch: `/tmp/ptpaper_aud1/` (third-party sources were downloaded there only). Nothing else was written in the repository, and
-no git write command was run.
+Scratch: `/tmp/ptpaper_aud1/`. Third-party sources were downloaded only there and were deleted after use; what remains is the
+numerics rerun, 16 KB. Nothing else was written in the repository, and no git write command was run.
 
 ## Summary
 - Mathematics: every proof in the paper was checked line by line, including all explicit constants. No mathematical error was
@@ -264,14 +264,15 @@ Notation is consistent apart from the letter κ (optional O1). The remaining rem
 ## Optional changes
 - **O1.** The letter κ has three meanings: the weight threshold in Prop. 4.2, the local exponent 2/(d+2) in the proof of
   Lemma 5.3(d), and the speed exponent d/(d+2) in Remark 5.9. In §5 the last two are different numbers. Consider renaming the
-  local exponent in Lemma 5.3(d), for example to `$\sigma=2/(d+2)$` (four occurrences).
+  local exponent in Lemma 5.3(d), for example to `$\sigma=2/(d+2)$`. There are eight occurrences in step (d), and σ is not used
+  elsewhere in §5.
 - **O2.** In §2.2, ⟨·⟩ denotes the environment expectation, but R is a random-walk quantity. Replace
   `$\la(Z^t)^2\ra\le(1+\lambda)\la(1+\lambda)^R\ra=$` by `$\la(Z^t)^2\ra\le(1+\lambda)E^{\otimes2}_{0,0}[(1+\lambda)^R]=$`.
 - **O3.** Lemma 5.5: replace `be a $\Z^d$-valued process with independent increments` by
   `be a $\Z^d$-valued process with deterministic initial value $\Delta_{t_0}$ and independent increments`. The factorisation
   uses that {Δ_{s₁} = 0} is independent of the later increments; in Cor. 5.6, Δ_n = y − y′ is fixed by the conditioning.
 - **O4.** Abstract: "only finitely many moments of $Z$ are finite" could read "$\la Z^l\ra=\infty$ for all large $l$". Moments
-  of real order l < C_C may be finite for a continuum of l.
+  of real order l < C_C may be finite for a continuum of l. The same phrase in §1.3 paraphrases [HKLN] and can stay.
 - **O5.** §1.6: "depends only on the environment after time $m$" should read "from time $m$ on", since M^t uses the weights at
   times j ≥ m.
 - **O6.** §1.4: "For a fixed finite horizon $T$," could read "For finite horizons $T\to\infty$," because the cited results are

@@ -96,14 +96,16 @@ as $r\to\infty$, (a) when $t\asymp r$ (large deviations) and (b) when $t/r\to\in
   where $\mu_{Z_0}=\frac1\pi\mathbf 1_{\{|w|\ge\sqrt e\}}\,dm+e\,m_{\{|w|=1\}}$ is the limiting conditional zero measure.
   \cite[Theorem~8]{GN19} gives the same bound (with constants $C_p$) conditionally on $\{n(r)\le pr^2\}$, $p\in[0,1)$, or on
   $\{n(r)\ge pr^2\}$, $p>1$, with the corresponding limit measures $\mu_{Z_p}$. These are conditional statements, non-trivial
-  only for $\lambda\gg r\log r$. The project's openness check reads their truncated-polynomial method as strongly suggesting
-  speed $r^4$ for macroscopic deviations ($\lambda\asymp r^2$), but no unconditional statement of this kind is in the
-  literature.
+  only for $\lambda\gg r\log r$. In their concluding discussion (\cite[\S8.5]{GN19}, arXiv version) they also state, without
+  proof, that their argument gives the unconditional bound
+  $\P\{|\bar n(r,\varphi)|\ge\lambda\}\le\exp(-C\lambda^2/\|\nabla\varphi\|_{L^2}^2+O(r^2\log^2r))$ for $\varphi\in C^2_0$, $\lambda>0$;
+  at $\lambda=cr^2$ (i.e.\ $t=cr^3$) this is an upper bound of order $e^{-c'r^4}$ for the probabilities. (This remark was found
+  by a paper audit on 2026-12-07; the openness check had missed it.)
 \item \emph{Indicator statistics.} For $n(r)$ (i.e.\ $h=\mathbf 1_{\mathbb D}$, not smooth) the exponents of large and huge
   deviations are known: the Jancovici--Lebowitz--Manificat law \cite{NSV08}, \cite[Theorem~1.3]{NS10}. They do not transfer to
   $h\in C^2_0$, whose fluctuations are of order $1/r$ rather than $\sqrt r$.
-\item \emph{What remains:} everything for $t\gtrsim r$: no unconditional lower bounds and no upper bounds beyond the
-  Offord-type estimate.
+\item \emph{What remains:} everything for $t\gtrsim r$: no unconditional lower bounds, and no upper bounds beyond the
+  Offord-type estimate and the remark of \cite[\S8.5]{GN19}, stated without proof.
 \item \emph{Most recent confirmation of openness:} the survey sentence quoted above. No later unconditional large or huge
   deviation result for smooth linear statistics of GEF zeros was found (GN 2019, the Ghosh--Nishry survey \cite{GN18}, OpenAlex,
   arXiv, zbMATH and web searches, 2026-12-06).
