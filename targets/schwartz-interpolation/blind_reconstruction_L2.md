@@ -118,7 +118,8 @@ four half-sequences. Zero coefficients for the discarded nodes turn a formula fo
   parameter attached to its set.
 - $\mathcal F$ and $J$ are simultaneously isometric at all levels. Hence they preserve K-functionals of the couples
   $(H_{k_0},H_m)$ and $(\ell_{k_0},\ell_m)$, map $X$ onto $X'$ and $E$ onto $E'$, and transport formulas:
-  $f=\mathcal F^{-1}\hat f=\sum f(\lambda)\mathcal F^{-1}b'_\lambda+\sum\hat f(\mu)\mathcal F^{-1}a'_\mu$.
+  $f=\mathcal F^{-1}\hat f=\sum_\lambda f(\lambda)\mathcal F^{-1}b'_{-\lambda}+\sum_\mu\hat f(\mu)\mathcal F^{-1}a'_\mu$, where
+  $a'_\mu$ and $b'_\nu$ ($\nu\in-\Lambda$) are the coefficient functions of the pair $(M,-\Lambda)$.
 
 **(F1) KNS Theorem 2, lines 474–489.** This is cited, and its hypotheses hold: a separated supercritical pair and $s\min(p,q)\ge1$.
 The conclusion holds for every $f\in\mathcal H$. If $f\in\mathcal H$ and $Tf\in\ell_s$, then $f\in H_s$.
