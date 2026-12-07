@@ -1,0 +1,61 @@
+# Status — paper/bellman-bump
+
+- Target: bellman-bump (P087-Q3; problem N022). The question of F. Nazarov, A. Reznikov and A. Volberg in *Bellman approach to
+  the one-sided bumping for weighted estimates of Calderón–Zygmund operators*, arXiv:1306.2653 (fourth version, 18 January 2014),
+  §9 "Why function ε was so needed?", pp. 14–15: the properties (27) and Remark 5. It is quoted verbatim in §1.2 of the paper from
+  `data/src/P087/main.tex`, lines 1051–1078, with `\eqref{intep}`, `\eqref{hypoB}`, `\eqref{glav}` and `\ref{mainineq}` rendered as
+  (9), (27), (8) and Theorem 6.1, as in the compiled arXiv PDF (`data/pdf/P087_arxiv.txt`, lines 795–819, page break 14/15).
+  **Answer: no such function exists** (Theorem 1.1), for all δ, P, c > 0 and 0 ≤ δ₁ < 2c, in the weakest reading of (27); this
+  covers the range δ₁ < c used in the authors' argument. The paper says in the abstract, §1.4 and §8 that it says nothing about the
+  one-sided bump conjecture itself. Status of the conjecture (per the literature section of `AUDIT.md`): open in the refereed
+  literature (Lerner, PAMS 2022, quoted); an unrefereed 2026 preprint (Zhou, arXiv:2610.35949) claims a proof in L². It is cited
+  neutrally ("we have not checked it, and nothing in this paper depends on it").
+- Paper: `main.tex` / `main.pdf`, **13 pp.**, "Nonexistence of a Bellman function for one-sided bumps", author line
+  "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`); PDF Author "Curated by Paata Ivanisvili", Creator and Producer empty
+  (checked with `pdfinfo`). Three pdflatex passes, with no warnings, no undefined references and no over- or underfull boxes;
+  auxiliary files removed. The only mention of companies or software agents is the required last line before the bibliography.
+  main.tex md5 f25ab31f…, main.pdf md5 f44b7dcb….
+- Written from `targets/bellman-bump/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`, `blind_reconstruction.md`).
+  Fix A1 (interior configuration for smooth B), Fix C1 (B₁ of NRTV with N/(A+1)) and Fix D1 (case F_s = 0) are applied.
+- Code: `code/check_cycles.py` (Python Fractions; sympy only for two symbolic identities), output `code/check_cycles.txt`
+  (66361 exact checks, "all exact checks passed", about 70 s). It checks every identity between points, every membership of a point or
+  segment in Ω°, the gain region, and the increments of the cycles of Theorems 1.1–1.3 for a range of parameters, the configuration of
+  Proposition 3.1, Lemma 2.4 on random segments, identity (7.1) and the limit of ρ(d, λ_d).
+
+## Contents and status of the results
+Numbering as in the compiled paper. Theorem A, Theorem B, Propositions C, D, E and Lemma 1.1 are the names in `AUDIT.md`.
+
+| Item | Statement | Status |
+|---|---|---|
+| Def. 2.1, Lemma 2.2 | the weak reading (W) of (27)_K: classes 𝒲_K, 𝒲_K^b on the interior Ω° ((a), (b), (c_K), (d) in integrated form, (e) concavity on closed segments in Ω°), closed classes on Ω̂; (i) smooth (27)_K at every point of Ω° ⟹ 𝒲_K; (ii) restriction from Ω̂ to Ω°; (iii) B(z + t(y − z)) ≥ tB(y) along half-open segments in Ω° | VERIFIED (the interpretation (W) and Lemma 1.1: smooth (27) ⟹ (W)). The classes are defined on Ω° itself, so the boundary segment behind Fix A1 cannot occur |
+| Thm. 1.1 | 𝒲₁(δ, P, c, δ₁) = ∅ for 0 ≤ δ₁ < 2c, without (b); in particular no B ∈ C²(Ω°) with (27) in Ω°, and (Lemma 2.2(ii)) no B on Ω̂ in the weak sense | VERIFIED (Theorem A with Fix A1: covers every B ∈ C²(int Ω̂)). The proof in the paper is the cycle of the blind reconstruction (T1), written with θ < 1 so that all points and the half-open segment (Z_w, Y_w] lie in Ω°; it replaces the constructor's dyadic chain and the interior chain of Fix A1. Exact checks in `code/` |
+| Thm. 1.3 | 𝒲_K^b = ∅ for K ≥ 1 and 0 ≤ δ₁ < 3Kc/(K+½)²; uses (b) once | VERIFIED (Theorem B). Same points and recursion as constructor_A §5, written for g = B/u with θ < 1 so that every point is interior; Lemma 5.1 (memberships) and the choice 2^d > max{t, 1/t} were written for the paper. Exact checks in `code/` |
+| Thm. 1.2 | 𝒲_K = ∅ for K > 0 and 0 ≤ δ₁ < 4c/K, without (b) | **beyond the verified list, needs checks by the paper audits** (Theorem S of the blind reconstruction; blind only, never hostile-checked). Full proof in §4; exact checks in `code/` |
+| Cor. 1.4 | 0 < K ≤ 4, 0 ≤ δ₁ < c: 𝒲_K = ∅ | **beyond the verified list, needs checks by the paper audits** (follows from Thm. 1.2). From Thms. 1.1 and 1.3 alone it holds for K ≤ 1 + √3/2 (with (b) when K > 1); the paper says so in §1.3 |
+| Remark 2.3, Lemma 2.4 | Ω̂ is not convex (explicit points); uv ≤ max{p₁p₂, q₁q₂, 2m₁m₂} on a segment | **beyond the verified list, needs checks by the paper audits** (elementary; written for the paper) |
+| Lemma 2.5, (2.5) | integrated form of the authors' inequality (B'_A + uv B'_L) ≥ (c − δ₁)uL at Bellman points | **beyond the verified list, needs checks by the paper audits** (written for the paper) |
+| Prop. 3.1, Remark 3.2 | dyadic example: joint A₂, charged Bellman points on L = uv, unbounded sum in (2.3), unbounded bump constant; it gives \ocW₁ = ∅ for δ₁ < c | **beyond the verified list, needs checks by the paper audits** (constructor_A §3, claim A3, not in the verdict). Exact checks in `code/` |
+| Remarks 3.3, 4.1, 5.2 | relations between the cycles; K = 1 values | remarks, no new claims beyond the theorems |
+| Prop. 6.1, Remark 6.2 | the argument of NRV, Theorems 6.1–6.2, works with B in \ocWb_K for every K > 0, with NRTV's B₁ (Fix C1); the normalizations (rescaling v, NRV Lemma 6.4, the map B(u, v/t, L/t, A)) | **beyond the verified list, needs checks by the paper audits** (Proposition C, hostile only). The proof is rewritten: derivative-free gain estimate for B₁ and convexity of the perspective T without derivatives |
+| Prop. 7.1, Remark 7.2 | a nonempty class contains a function uF(uv, L, A); Hessian criterion for such functions, with the case F_s = 0 (Fix D1); F = A shows that case (2) cannot be dropped | **beyond the verified list, needs checks by the paper audits** (Proposition D, hostile only). Identity (7.1) checked symbolically in `code/` |
+| Prop. 7.3 | no function Cu − h(L, A)/v (the form of NRV's B₂) satisfies (a), (c_K), (e), for any K > 0 | **beyond the verified list, needs checks by the paper audits** (Proposition E; hostile VALID, not blind-checked). The proof (bootstrap h(L,1) ≥ jcL²/K) was rewritten for the paper |
+| §8, Questions 8.1–8.3 | open: K > 4 with 4c/K ≤ δ₁ < c; the range δ₁ ≥ 4c/K (δ₁ ≥ 4c for K = 1); NRV Theorem 9.1 without hypothesis (31) | open; the paper settles none of them |
+
+If the paper audits reject Theorem 1.2, these statements depend on it and must be cut back: the abstract, §1.3 (Cor. 1.4 would hold
+only for K ≤ 1 + √3/2), §1.4, Remark 6.2 (last sentence) and Questions 8.1–8.2. The open ranges would then be δ₁ ≥ 2c for K = 1,
+and 3Kc/(K+½)² ≤ δ₁ < c for K > 1 + √3/2, as in `AUDIT.md`.
+
+Novelty: the paper says "the results are new as far as we can tell" (§1.6), following `AUDIT.md` (NRV was never published beyond
+arXiv; none of its citing works treats (27)).
+
+## References
+Ten items. DOIs, volumes, issues and pages were checked on Crossref for [CRV], [La], [LS], [Le13], [Ler22], [NRTV], [RS] and [TV]
+([LS] has no page range on Crossref and none is given). Sources read (kept in `/tmp`, not in the repository): NRTV arXiv source
+(the B₁ with T(M+1, N), §§ on Ψ and on the normalization ∫ ds/(sΨ) = 1); Lerner's arXiv source of [Ler22] (the sentence "This
+conjecture is still open." in the subsection "On the separated bump conjecture"); Zhou's arXiv abstract page (title, year,
+claim). [NRV] is cited from `data/src/P087/main.tex` and `data/pdf/P087_arxiv.txt` (fourth arXiv version), including Theorems 3.1,
+5.1, 5.2, 6.1, 6.2, Lemmas 2.1 and 6.4, (8), (9), (27), (31), §7 (the formula for B₂) and §8 (the formula for B₁). Neither the full
+text of [LS], [RS], [TV], [La] nor that of Zhou's preprint was read; they are cited only for what their titles and abstracts state.
+
+## Status
+**Awaiting two independent paper audits.**

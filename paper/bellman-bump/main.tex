@@ -293,7 +293,7 @@ g(X_w)\ge g(X_{\lambda w})+c\theta(\lambda-1)\ell-\frac{\delta_1(\lambda^2-1)\el
 Applying this with $w=\lambda^j$, $j=0,\dots,n-1$, we obtain $g(X_1)\ge g(X_{\lambda^n})+n(\lambda-1)\ell\eta'\ge n(\lambda-1)\ell\eta'$, which contradicts $g(X_1)\le1$ for large $n$. \qed
 
 \begin{remark}\label{rem:towerdyadic}
-For $\lambda=2$, $\theta=1$ and $\ell=s/2$, the points above are related to the example of Proposition~\ref{prop:dyadic}: $x_{I_k}=Y_{2^{k-1}}$, $x_{J_k}=Z_{2^k}$, and the midpoint of $x_{I_{k+1}}$ and $x_{J_k}$, which is $x_{I_k}-\frac12e(x_{I_k})$ by \eqref{eq:dyn}, equals $X_{2^k}$. Thus the example realizes the cycle of the proof with $\lambda=2$ by the dyadic dynamics, the two moves from $X_{2^k}$ to $Y_{2^{k-1}}$ being combined into one step in the direction $e$. With $\theta=1$ the points $Y_w$ lie on the boundary of $\Oh$, and with $\lambda=2$ the condition $\eta'>0$ means $\delta_1<4c/3$.
+For $\lambda=2$, $\theta=1$ and $\ell=s/2$, the points above are related to the example of Proposition~\ref{prop:dyadic}: $x_{I_k}=Y_{2^{k-1}}$, $x_{J_k}=Z_{2^k}$, and the midpoint of $x_{I_{k+1}}$ and $x_{J_k}$, which is $x_{I_k}-\frac12e(x_{I_k})$ by \eqref{eq:dyn}, equals $X_{2^k}$. Thus the example realizes the cycle of the proof with $\lambda=2$ by the dyadic dynamics, the two moves of the proof from $Y_{2^{k-1}}$ to $X_{2^k}$ being combined into one step in the direction $e$. With $\theta=1$ the points $Y_w$ lie on the boundary of $\Oh$, and with $\lambda=2$ the condition $\eta'>0$ means $\delta_1<4c/3$.
 \end{remark}
 
 \section{Thresholds \texorpdfstring{$L\ge K\,uv$}{L >= K uv}: proof of Theorem~\ref{thm:S}}\label{sec:S}
@@ -444,7 +444,7 @@ D(d,\lambda):=a\Bigl(K-\frac a2\Bigr)+\frac{2-\lambda}2\,a_E\Bigl(\frac{2^d(K-1)
 \]
 By \eqref{eq:Gamma}, $\delta_1\ge c\theta aK/D(d,\lambda)$ for every $\theta<1$, so $\delta_1\ge c\rho(d,\lambda)$ with $\rho(d,\lambda):=aK/D(d,\lambda)$, for every admissible pair. We show that $\rho(d,\lambda_d)\to3K/(K+\frac12)^2$ as $d\to\infty$ for suitable admissible pairs $(d,\lambda_d)$. This gives $\delta_1\ge3Kc/(K+\frac12)^2$ and proves Theorem~\ref{thm:B}.
 
-Fix $t>2(K-1)$ with $t>0$. For $d$ with $2^d>t$ let $q_d:=t2^{-d}\in(0,1)$, and let $\lambda_d\in(1,2)$ be the solution of $(2-\lambda)(2-1/\lambda)=q_d$; it exists and is unique, since the left-hand side decreases continuously from $1$ to $0$ as $\lambda$ increases from $1$ to $2$. Then $4^dq_d=2^dt>1$ and
+Fix $t>2(K-1)$ with $t>0$. For $d$ with $2^d>\max\{t,1/t\}$ let $q_d:=t2^{-d}\in(0,1)$, and let $\lambda_d\in(1,2)$ be the solution of $(2-\lambda)(2-1/\lambda)=q_d$; it exists and is unique, since the left-hand side decreases continuously from $1$ to $0$ as $\lambda$ increases from $1$ to $2$. Then $4^dq_d=2^dt>1$ and
 \[
 a_E=\frac{(K-1)(2^d-\frac12)}{2^dt-1}\to\frac{K-1}t<\frac12,
 \]
@@ -591,8 +591,6 @@ Does \cite[Theorem~9.1]{NRV} hold without the hypothesis (31)? That is, is there
 \end{question}
 
 The proofs above use points with $L<K\,uv$ and the condition (d), neither of which is available in the setting of Question~\ref{q:91}.
-
-%%END-OF-BODY%%
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.

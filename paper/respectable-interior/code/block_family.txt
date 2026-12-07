@@ -1,0 +1,36 @@
+p = 3, eps = 1:  h_asc(U) = 0.979244,  T = 1.246983 (all r),  lim_(r->1) LB(r) = 1.259921
+    1 - r = 1e-1     LB(r) = 1.088378   LB <= T: undecided
+    1 - r = 1e-2     LB(r) = 1.178930   LB <= T: undecided
+    1 - r = 1e-3     LB(r) = 1.227933   LB <= T: undecided
+    1 - r = 1e-3.5   LB(r) = 1.240616   LB <= T: undecided
+    1 - r = 1e-4     LB(r) = 1.248470   LB > T: weird
+    1 - r = 1e-5     LB(r) = 1.256028   LB > T: weird
+    1 - r = 1e-6     LB(r) = 1.258634   LB > T: weird
+    LB(r0) = T at 1 - r0 = 1.31e-04
+p = 3, eps = 0.5:  h_asc(U) = 0.979244,  T = 1.037688 (all r),  lim_(r->1) LB(r) = 1.040042
+    1 - r = 1e-1     LB(r) = 1.000000   LB <= T: undecided
+    1 - r = 1e-2     LB(r) = 1.006496   LB <= T: undecided
+    1 - r = 1e-3     LB(r) = 1.024644   LB <= T: undecided
+    1 - r = 1e-3.5   LB(r) = 1.030481   LB <= T: undecided
+    1 - r = 1e-4     LB(r) = 1.034276   LB <= T: undecided
+    1 - r = 1e-5     LB(r) = 1.038049   LB > T: weird
+    1 - r = 1e-6     LB(r) = 1.039379   LB > T: weird
+    LB(r0) = T at 1 - r0 = 1.43e-05
+p = 4, eps = 1:  h_asc(U) = 0.982536,  T = 1.178960 (all r),  lim_(r->1) LB(r) = 1.189207
+    1 - r = 1e-1     LB(r) = 1.071535   LB <= T: undecided
+    1 - r = 1e-2     LB(r) = 1.137840   LB <= T: undecided
+    1 - r = 1e-3     LB(r) = 1.170164   LB <= T: undecided
+    1 - r = 1e-3.5   LB(r) = 1.177996   LB <= T: undecided
+    1 - r = 1e-4     LB(r) = 1.182695   LB > T: weird
+    1 - r = 1e-5     LB(r) = 1.187065   LB > T: weird
+    1 - r = 1e-6     LB(r) = 1.188515   LB > T: weird
+    LB(r0) = T at 1 - r0 = 2.61e-04
+p = 4, eps = 0.5:  h_asc(U) = 0.982536,  T = 1.014254 (all r),  lim_(r->1) LB(r) = 1.015272
+    1 - r = 1e-1     LB(r) = 1.000000   LB <= T: undecided
+    1 - r = 1e-2     LB(r) = 1.001004   LB <= T: undecided
+    1 - r = 1e-3     LB(r) = 1.008452   LB <= T: undecided
+    1 - r = 1e-3.5   LB(r) = 1.011070   LB <= T: undecided
+    1 - r = 1e-4     LB(r) = 1.012767   LB <= T: undecided
+    1 - r = 1e-5     LB(r) = 1.014426   LB > T: weird
+    1 - r = 1e-6     LB(r) = 1.014996   LB > T: weird
+    LB(r0) = T at 1 - r0 = 1.47e-05

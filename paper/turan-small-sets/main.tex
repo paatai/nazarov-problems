@@ -83,7 +83,7 @@ Problem~Q can be restated in terms of an extremal function. For $0\le x<1$ let
 \[
 M_n(x)=\sup\Bigl\{\frac{\sup_I|P|}{\sup_{I\setminus E}|P|}:\ P\in\cE_n\setminus\{0\},\ E\subset I\text{ measurable},\ |E|\le x\Bigr\},\qquad \beta(x)=\limsup_{n\to\infty}\frac1n\log M_n(x).
 \]
-By Lemma~\ref{lem:NT} below, $M_n(x)\le(A/(1-x))^{n-1}<\infty$ with an absolute constant $A$, so $\beta(x)\le\log\frac{A}{1-x}$.
+By Lemma~\ref{lem:NT} below, $M_n(x)\le(A_N/(1-x))^{n-1}<\infty$ with an absolute constant $A_N$, so $\beta(x)\le\log\frac{A_N}{1-x}$.
 
 \begin{lemma}\label{lem:beta}
 Problem~Q has a positive answer if and only if $\beta(x)\to0$ as $x\to0$.
@@ -107,7 +107,7 @@ But the argumentation above uses the group structure on $\T$ very hard and I hav
 With $E$ replaced by its complement and the $L^q$ norms by suprema, Problem~Q asks for this ``good estimate'' on the interval. We did not check whether the published version \cite{Na00} contains this remark.
 
 \subsection{What is known}\label{sec:known}
-Nazarov's form of Tur\'an's lemma (Lemma~\ref{lem:NT}) gives $\sup_I|P|\le(A|I|/|F|)^{n-1}\sup_F|P|$ for every measurable $F\subset I$ of positive measure. With $F=I\setminus E$ this is~\eqref{eq:Q} with $B(x)=\log\frac A{1-x}$, which does not tend to $0$. On the other hand, any admissible $B$ in Problem~Q satisfies
+Nazarov's form of Tur\'an's lemma (Lemma~\ref{lem:NT}) gives $\sup_I|P|\le(A_N|I|/|F|)^{n-1}\sup_F|P|$ for every measurable $F\subset I$ of positive measure. With $F=I\setminus E$ this is~\eqref{eq:Q} with $B(x)=\log\frac{A_N}{1-x}$, which does not tend to $0$. On the other hand, any admissible $B$ in Problem~Q satisfies
 \begin{equation}\label{eq:lowerB}
 B(x)\ge L(x):=\log\frac{1+\sqrt x}{1-\sqrt x}=2\artanh\sqrt x\ \ge\ 2\sqrt x,
 \end{equation}
@@ -125,7 +125,7 @@ u:=\max\Bigl\{\sqrt x,\ \Bigl(\frac{\Lambda x}{n-1}\Bigr)^{1/3}\Bigr\}\le\frac12
 \]
 \end{theoremA}
 
-Consequently (Corollary~\ref{cor:A}), Problem~Q holds on every class $\{\Lambda(P)\le K(n-1)\}$, with $B(x)=7.2\max\{\sqrt x,(Kx)^{1/3}\}$ and $\eps_n=0$, and on the pairs with $\Lambda(P)|E|\le\varphi(n)$ for any fixed $\varphi(n)=o(n)$, with $B(x)=7.2\sqrt x$. A counterexample to Problem~Q must therefore have $\Lambda(P)|E|\ge c(n-1)$ for some $c>0$; Remark~\ref{rem:window} gives a local version of this. The constant $7.2$ can be lowered to $5.94$ (Remark~\ref{rem:594}). In the polynomial-like regime we find the optimal rate.
+Consequently (Corollary~\ref{cor:A}), Problem~Q holds on every class $\{\Lambda(P)\le K(n-1)\}$, with $B(x)=7.2\max\{\sqrt x,(Kx)^{1/3}\}$ and $\eps_n=0$, and on the pairs with $\Lambda(P)|E|\le\varphi(n)$ for any fixed $\varphi(n)=o(n)$, with $B(x)=7.2\sqrt x$. A counterexample to Problem~Q must therefore have $\Lambda(P)|E|\ge c(n-1)$ for some $c>0$; Remark~\ref{rem:window} gives a local version of this. The constant $7.2$ can be lowered to $5.94$ (Proposition~\ref{prop:594}). In the polynomial-like regime we find the optimal rate.
 
 \begin{theoremB}
 Let $0<x<1$, $0<\kappa\le\frac14$ and $n\ge2$, and let $\rho_x=e^{L(x)}=\frac{1+\sqrt x}{1-\sqrt x}$. Then
@@ -512,7 +512,7 @@ The set $Z_0$ of zeros of $AB$ in $I$ is finite. On $Y\setminus Z_0$ we have $A\
 \[
 \Sigma=\{t\in I\setminus Z_0:\ |\arg w(t)|\le\eta'\}=\{t\in I\setminus Z_0:\ g_+(t)\ge0,\ g_-(t)\le0\},\qquad g_\pm=\im(e^{\pm i\eta'}w),
 \]
-where the second description uses $\eta'<\frac\pi2$. Then $Y\setminus Z_0\subset\Sigma$. If $A=\sum a_ke^{i\alpha_kt}$ and $B_0=\sum b_le^{i\beta_lt}$, then $w=-\sum_{k,l}a_k\bar b_le^{i(\alpha_k-\Omega-\beta_l)t}$ has all frequencies in $[-\Omega-\sigma_B,\sigma_A-\Omega]\subset(-\infty,0)$, so $g_\pm=\frac1{2i}(e^{\pm i\eta'}w-e^{\mp i\eta'}\bar w)$ are exponential sums with at most $2n_An_B$ frequencies and spread at most $2(\Omega+\sigma_B)$, and $g_\pm\not\equiv0$, because the frequencies of $w$ are negative and those of $\bar w$ positive. By Lemma~\ref{lem:langer}(a) on the strip $|\re z-\frac12|\le\frac12$, each of $g_+,g_-$ has at most $2n_An_B-1+(\Omega+\sigma_B)/\pi$ zeros in $I$. Every endpoint of a component of $\Sigma$ that lies in the interior of $I$ is a zero of $g_+g_-$ (zeros of $AB$ are zeros of $w$), and each zero is an endpoint of at most two components; so $\Sigma$ has at most $r\le4n_An_B-1+2(\Omega+\sigma_B)/\pi$ components $(a_i,b_i)$ (up to endpoints).
+where the second description uses $\eta'<\frac\pi2$. Then $Y\setminus Z_0\subset\Sigma$. If $A=\sum a_ke^{i\alpha_kt}$ and $B_0=\sum b_le^{i\beta_lt}$, then $w=-\sum_{k,l}a_k\bar b_le^{i(\alpha_k-\Omega-\beta_l)t}$ has all frequencies in $[-\Omega-\sigma_B,\sigma_A-\Omega]\subset(-\infty,0)$, so $g_\pm=\frac1{2i}(e^{\pm i\eta'}w-e^{\mp i\eta'}\bar w)$ are exponential sums with at most $2n_An_B$ frequencies and spread at most $2(\Omega+\sigma_B)$, and $g_\pm\not\equiv0$, because the frequencies of $w$ are negative and those of $\bar w$ positive. By Lemma~\ref{lem:langer}(a) on the strip $|\re z-\frac12|\le\frac12$, each of $g_+,g_-$ has at most $2n_An_B-1+(\Omega+\sigma_B)/\pi$ zeros in $I$. Let $b<1$ be the right endpoint of a component of $\Sigma$. If $b\notin Z_0$, then $g_+(b)\ge0\ge g_-(b)$ by continuity, and $b$ is not an interior point of $\Sigma$, so $g_+(b)g_-(b)=0$; if $b\in Z_0$, then $w(b)=0$. Thus distinct components of $\Sigma$, except the rightmost one, have distinct right endpoints, and these are zeros of $g_+g_-$ in $I$. Hence $\Sigma$ has $r\le4n_An_B-1+2(\Omega+\sigma_B)/\pi$ components; we write them as intervals with endpoints $a_i\le b_i$.
 
 Let $\tilde B(t)=e^{i\sigma_Bt}\overline{B_0(t)}$; it has $n_B$ active frequencies in $[0,\sigma_B]$ and $|\tilde B|=|B|$, and $\arg B=(\Omega+\sigma_B)t-\arg\tilde B$ up to a constant. Hence on every compact $[a_i',b_i']\subset(a_i,b_i)$, where $A$ and $\tilde B$ have no zeros, the changes of continuous branches satisfy
 \[
@@ -564,11 +564,99 @@ Then $\sup_I|P|\le\dfrac{8\pi(n^2+4)}{\sqrt x}e^{14.4vn}\sup_{I\setminus E}|P|$ 
 \end{proposition}
 
 \begin{proof}
-Let $F_A,F_B$ be the clusters, labelled so that $\min F_A\le\min F_B$; multiplying $P$ by a unimodular exponential we may assume $\min F_A=0$. Let $A$ and $B$ be the parts of $P$ with frequencies in $F_A$ and $F_B$, $\Omega=\min F_B$, $B_0=e^{-i\Omega t}B$, $\sigma_A=\diam F_A\le\kappa(n_A-1)$ and $\sigma_B=\diam F_B\le\kappa(n_B-1)$; thus $\sigma_A,\sigma_B\le\kappa n$. If $\Omega\le(16.3n+4.4\sigma_A+4.6\sigma_B)/\sqrt x$, then $\Lambda(P)\le\Omega+\sigma_B\le(16.3+9\kappa)n/\sqrt x+\kappa n$, and since $n\le2(n-1)$, the parameter $u$ of Theorem~A is at most $v$; so the ratio is at most $e^{7.2v(n-1)}$. Otherwise Lemma~\ref{lem:S} applies. By Theorem~A, $r_A(x)\le e^{7.2u(x)(n_A-1)}\le e^{7.2vn}$ and $r_B(x+\sqrt x)\le e^{7.2u(x+\sqrt x)(n_B-1)}\le e^{7.2vn}$ (the spreads of $A$ and $B_0$ are at most $\kappa(n_A-1)$ and $\kappa(n_B-1)$). Hence the ratio is at most $(1+e^{7.2vn})(1+c_xe^{7.2vn})\le4c_xe^{14.4vn}$.
+Let $F_A,F_B$ be the clusters, labelled so that $\min F_A\le\min F_B$; multiplying $P$ by a unimodular exponential we may assume $\min F_A=0$. Let $A$ and $B$ be the parts of $P$ with frequencies in $F_A$ and $F_B$, $\Omega=\min F_B$, $B_0=e^{-i\Omega t}B$, $\sigma_A=\diam F_A\le\kappa(n_A-1)$ and $\sigma_B=\diam F_B\le\kappa(n_B-1)$; thus $\sigma_A,\sigma_B\le\kappa n$. If $\Omega\le(16.3n+4.4\sigma_A+4.6\sigma_B)/\sqrt x$, then $\Lambda(P)\le\max\{\sigma_A,\Omega+\sigma_B\}\le(16.3+9\kappa)n/\sqrt x+\kappa n$, and since $n\le2(n-1)$, the parameter $u$ of Theorem~A is at most $v$; so the ratio is at most $e^{7.2v(n-1)}$. Otherwise Lemma~\ref{lem:S} applies. By Theorem~A, $r_A(x)\le e^{7.2u(x)(n_A-1)}\le e^{7.2vn}$ and $r_B(x+\sqrt x)\le e^{7.2u(x+\sqrt x)(n_B-1)}\le e^{7.2vn}$ (the spreads of $A$ and $B_0$ are at most $\kappa(n_A-1)$ and $\kappa(n_B-1)$). Hence the ratio is at most $(1+e^{7.2vn})(1+c_xe^{7.2vn})\le4c_xe^{14.4vn}$.
 \end{proof}
 
 \begin{remark}\label{rem:P7}
-Problem~Q holds on the class of sums of two $\kappa$-clusters, $\kappa\le1$, with $B(x)=14.4v(x)=O(x^{1/6})$, where $v(x)$ is defined in Proposition~\ref{prop:P7}. Indeed, choose $x_0>0$ with $x_0+\sqrt{x_0}\le\frac14$ and $v(x_0)\le\frac12$; $v$ is increasing. Let $|E|=x<x_0$ and $x'=\max\{x,e^{-\sqrt n}\}$. If $x'<x_0$, Proposition~\ref{prop:P7} with $x'$ gives the ratio bound $8\pi(n^2+4)e^{\sqrt n/2}e^{14.4(v(x)+v(e^{-\sqrt n}))n}$, which is $e^{14.4v(x)n+\eps_n}$ with $\eps_n=\log(8\pi(n^2+4))+\frac{\sqrt n}2+14.4v(e^{-\sqrt n})n=o(n)$. If $x'\ge x_0$, then $e^{-\sqrt n}\ge x_0$, which happens only for finitely many $n$, and Lemma~\ref{lem:NT} bounds the ratio by $(A_N/(1-x_0))^{n-1}$.
+Problem~Q holds on the class of pairs $(P,E)$ such that the active frequencies of $P$ form a disjoint union of two $\kappa$-clusters, $\kappa\le1$, with $B(x)=14.4v(x)=O(x^{1/6})$, where $v(x)$ is defined in Proposition~\ref{prop:P7}. Indeed, $v$ is increasing; choose $x_0>0$ with $x_0+\sqrt{x_0}\le\frac14$ and $v(x_0)\le\frac12$. Let $|E|=x<x_0$, $n=n(P)\ge2$ and $x'=\max\{x,e^{-\sqrt n}\}$. If $x'<x_0$, Proposition~\ref{prop:P7} with $x'$ in place of $x$ bounds the ratio by $8\pi(n^2+4)e^{\sqrt n/2}e^{14.4(v(x)+v(e^{-\sqrt n}))n}=e^{14.4v(x)n+\eps'_n}$, where $\eps'_n=\log(8\pi(n^2+4))+\frac{\sqrt n}2+14.4v(e^{-\sqrt n})n$. If $x'\ge x_0$, then $e^{-\sqrt n}\ge x_0$, which happens only for finitely many $n$, and Lemma~\ref{lem:NT} bounds the ratio by $e^{\eps'_n}$ with $\eps'_n=(n-1)\log\frac{A_N}{1-x_0}$ for these $n$. Since $\eps'_n=o(n)$, so is $\eps_n=\max_{2\le n'\le n}\eps'_{n'}$, and~\eqref{eq:Q} holds with $B(x)=14.4v(x)$ and $\eps_n$ for every $P\in\cE_n$ in the class.
+\end{remark}
+
+\section{A bounded number of clusters: proof of Theorem C}\label{sec:C}
+
+The mechanism is \emph{relative freezing}. If the frequencies split into groups separated by gaps $\ge\gamma$, then on a window of length $4\pi/\gamma$ each slow factor changes by a factor $1+O(\eps_0)$ relative to its own value, except on windows that meet a set of measure $O((n+\sum_g\sigma_g)/(\eps_0\gamma))$. On the remaining windows the sum is close to a $k$-term exponential sum in the fast variable, whose coefficients are controlled by Lemmas~\ref{lem:ingham} and~\ref{lem:NT}. Since the freezing error is relative to the size of each group, it is not amplified by the Tur\'an factor.
+
+\begin{lemma}\label{lem:W}
+Let $Q\not\equiv0$ be a polynomial of degree $N$ with complex coefficients and $K>0$. Then $Z=\{s\in\R:|Q'(s)|\ge K|Q(s)|\}$ is a union of at most $N$ compact intervals (possibly degenerate), and $|Z|\le C_WN/K$, where $C_W=2\pi(1+C_H)$ and $C_H$ is the constant of Lemma~\ref{lem:kol}.
+\end{lemma}
+
+\begin{proof}
+If $N=0$, then $Z=\emptyset$. Let $N\ge1$ and let $z_j=a_j+ib_j$, $1\le j\le N$, be the zeros of $Q$. For real $s$ with $Q(s)\ne0$,
+\[
+\frac{Q'(s)}{Q(s)}=\sum_{j=1}^N\frac{s-a_j}{(s-a_j)^2+b_j^2}+i\sum_{j=1}^N\frac{b_j}{(s-a_j)^2+b_j^2}.
+\]
+The imaginary part has $L^1(\R)$ norm at most $\pi N$, so it has absolute value $\ge K/2$ only on a set of measure $\le2\pi N/K$. The real part equals $\pi H\mu(s)$, where $\mu$ is the sum of the Poisson measures $\frac{|b_j|\dd t}{\pi((t-a_j)^2+b_j^2)}$ (the point mass at $a_j$ if $b_j=0$); indeed, the Hilbert transform of the Poisson kernel is the conjugate Poisson kernel. Since $\mu\ge0$ and $\mu(\R)=N$, Lemma~\ref{lem:kol} shows that the real part has absolute value $\ge K/2$ only on a set of measure $\le2\pi C_HN/K$. As $|w|\ge K$ implies $\max\{|\re w|,|\im w|\}\ge K/2$, and the zeros of $Q$ are finitely many, $|Z|\le C_WN/K$. Finally, $Z=\{\Phi\ge0\}$ for the real polynomial $\Phi=|Q'|^2-K^2|Q|^2$, which has degree $2N$ and negative leading coefficient. Hence each component of $Z$ is a compact interval whose endpoints are zeros of $\Phi$, and it contains at least two zeros of $\Phi$ counted with multiplicity (a degenerate component is a zero of even multiplicity). So $Z$ has at most $N$ components.
+\end{proof}
+
+\begin{lemma}[relative freezing]\label{lem:RF}
+Let $k\ge1$ and $P(t)=\sum_{g=1}^ke^{i\omega_gt}h_g(t)$, where $h_g\not\equiv0$ is an exponential sum with $n_g$ active frequencies, the smallest of which is $0$, and spread $\sigma_g$, and where $\omega_{g+1}-\omega_g\ge\gamma$ for $1\le g<k$. Let $n=\sum_gn_g$,
+\[
+\Gamma_k=2\sqrt{kC_I}\,(2A_N)^{k-1},\qquad\eps_0=\frac1{2\Gamma_k},\qquad K_0=\max_g\bigl(13.6(n_g-1)+3.81\sigma_g\bigr),
+\]
+and assume $\gamma\ge\max\{4\pi,8\pi K_0/\eps_0\}$. Let $E\subset I$ be measurable with $|E|\le x$, $S=I\setminus E$ and $m_S=\sup_S|P|$. Then there is a measurable set $G\subset I$ with
+\[
+|I\setminus G|\le2x+\frac{4\pi}\gamma\Bigl[1+(4C_W\Gamma_k+1)\Bigl(n+\frac1\pi\sum_g\sigma_g\Bigr)\Bigr]
+\qquad\text{and}\qquad
+\sum_{g=1}^k|h_g(t)|\le\Gamma_k\,m_S\quad(t\in G).
+\]
+\end{lemma}
+
+\begin{proof}
+(a) \emph{Slow factors.} By Corollary~\ref{cor:K} with $m=n_g-1$ and centre $\frac12$, $h_g(\frac12+z)=G_g(z)Q_g(z)$, where $Q_g$ is a polynomial of degree $N_g\le n_g-1+\sigma_g/\pi$ and $|G_g'/G_g|\le K_0$ on $[-\frac12,\frac12]$.
+
+(b) \emph{Good windows.} Let $T_w=4\pi/\gamma\le1$ and $K'=\eps_0/T_w-K_0$; the assumption on $\gamma$ gives $K'\ge\eps_0/(2T_w)$. For $t\in[0,1-T_w]$ let $C_t=[t,t+T_w]$ and $e_t=|E\cap C_t|/T_w$, and let $Z_g=\{s\in\R:|Q_g'(s-\frac12)|\ge K'|Q_g(s-\frac12)|\}$. Let $G$ be the set of $t\in[0,1-T_w]$ with $e_t\le\frac12$ and $C_t\cap Z_g=\emptyset$ for all $g$; it is a Borel set, because $t\mapsto e_t$ is continuous and the $Z_g$ are closed. Since $\int_0^{1-T_w}e_t\dd t\le|E|\le x$, the set where $e_t>\frac12$ has measure $\le2x$. By Lemma~\ref{lem:W}, $Z_g$ is a union of at most $N_g$ compact intervals and $|Z_g|\le C_WN_g/K'\le2C_WT_wN_g/\eps_0$; the set of $t$ with $C_t\cap Z_g\ne\emptyset$ has measure at most $|Z_g|+N_gT_w$. Adding the end piece $(1-T_w,1]$ and using $\sum_gN_g\le n+\frac1\pi\sum_g\sigma_g$ and $2C_W/\eps_0=4C_W\Gamma_k$, we obtain the bound for $|I\setminus G|$.
+
+(c) \emph{Freezing.} Let $t\in G$. Then no $Q_g(\cdot-\frac12)$ vanishes on $C_t$, and $|(\log h_g)'|\le K_0+K'=\eps_0/T_w$ on $C_t$. Hence $|h_g(t+s)-h_g(t)|\le(e^{\eps_0}-1)|h_g(t)|\le\frac43\eps_0|h_g(t)|$ for $0\le s\le T_w$, since $\eps_0\le\frac14$. Let $f_t(s)=\sum_ga_ge^{i\omega_gs}$ with $a_g=e^{i\omega_gt}h_g(t)$, and $S_t=\sum_g|h_g(t)|$. Then $|P(t+s)-f_t(s)|\le\frac43\eps_0S_t$ for $0\le s\le T_w$.
+
+(d) \emph{Coefficients.} The set $F_t=\{s\in[0,T_w]:t+s\in S\}$ has $|F_t|\ge T_w/2$, and $|f_t|\le m_S+\frac43\eps_0S_t$ on $F_t$. By the Cauchy--Schwarz inequality, Lemma~\ref{lem:ingham} on $[0,T_w]$ and Lemma~\ref{lem:NT},
+\[
+S_t\le\sqrt k\Bigl(\sum_g|a_g|^2\Bigr)^{1/2}\le\sqrt{kC_I}\sup_{[0,T_w]}|f_t|\le\sqrt{kC_I}(2A_N)^{k-1}\Bigl(m_S+\frac43\eps_0S_t\Bigr)=\frac{\Gamma_k}2m_S+\frac13S_t .
+\]
+Hence $S_t\le\frac34\Gamma_km_S$.
+\end{proof}
+
+Lemma~\ref{lem:RF} uses no assumption on the structure of the groups. For two groups it should be compared with Lemma~\ref{lem:S}, which needs a larger gap, of order $(n+\sigma_A+\sigma_B)/\sqrt x$, but loses only a factor polynomial in $n/x$ besides the losses inside the groups.
+
+\begin{proof}[Proof of Theorem~C]
+We use induction on $m$; the statement for $m$ covers sums of at most $m$ clusters. For $m=1$, Theorem~A with $\Lambda(P)\le\kappa(n-1)$ gives the claim with $x_1=\frac18$, $C_1=1$ and $B_1(x)=7.2\max\{\sqrt x,(\kappa x)^{1/3}\}$; if $n=1$, then $|P|$ is constant.
+
+Let $m\ge2$, and assume the statement for $m-1$, with $x_{m-1}$, $C_{m-1}$ and $B_{m-1}$. Let the active frequencies of $P$ be the disjoint union of the $\kappa$-clusters $F_1,\dots,F_{m'}$, $m'\le m$, let $n_c=\#F_c$ and $\omega_c=\min F_c$, ordered so that $\omega_1<\dots<\omega_{m'}$; then $F_c$ lies in the band $[\omega_c,\omega_c+\kappa(n_c-1)]$. For $1\le c<m'$ let
+\[
+d_c=\max\Bigl\{0,\ \omega_{c+1}-\max_{c'\le c}\bigl(\omega_{c'}+\kappa(n_{c'}-1)\bigr)\Bigr\}.
+\]
+Every frequency in $F_{c+1}\cup\dots\cup F_{m'}$ exceeds every frequency in $F_1\cup\dots\cup F_c$ by at least $d_c$, and the frequencies of consecutive clusters $F_{c_1},\dots,F_{c_2}$ lie in an interval of length at most $\sum_{c=c_1}^{c_2}\kappa(n_c-1)+\sum_{c=c_1}^{c_2-1}d_c$.
+
+Let $s_i=x^{-i/(2m)}$ for $0\le i\le m$. There are at most $m-1$ numbers $d_c$ and $m$ intervals $[ns_i,ns_{i+1})$, $0\le i<m$, so one of these intervals, say with index $i_*$, contains no $d_c$. We join $F_c$ and $F_{c+1}$ into the same group whenever $d_c<ns_{i_*}$. Then every gap $d_c$ between consecutive groups satisfies $d_c\ge\gamma:=ns_{i_*+1}$, and each group $g$, with $n_g$ frequencies, has spread
+\[
+\sigma_g\le\kappa(n_g-1)+(m-1)ns_{i_*},\qquad\sum_g\sigma_g\le n\bigl(1+(m-1)s_{i_*}\bigr).
+\]
+Let $k$ be the number of groups.
+
+\emph{Case $k=1$.} Then $\Lambda(P)\le\kappa(n-1)+(m-1)ns_{m-1}$, and since $n\le2(n-1)$ and $x\,s_{m-1}=x^{(m+1)/(2m)}\le\sqrt x$, the parameter of Theorem~A satisfies
+\[
+u\le u_a(x):=\max\bigl\{\sqrt x,\ \bigl(\kappa x+2(m-1)\sqrt x\bigr)^{1/3}\bigr\}.
+\]
+If $u_a(x)\le\frac12$, Theorem~A bounds the ratio by $e^{7.2u_a(x)(n-1)}$.
+
+\emph{Case $k\ge2$.} Each group $q_g$ is a sum of at most $m-1$ of the clusters, it has its own active frequencies, and by construction every frequency of a later group exceeds every frequency of an earlier group by at least $\gamma$. Let $\omega_g'$ be the smallest frequency of $q_g$ and $h_g=e^{-i\omega_g't}q_g$. Then $\omega'_{g+1}-\omega'_g\ge\gamma$ and $K_0\le13.6n+3.81(n+(m-1)ns_{i_*})=n(17.41+3.81(m-1)s_{i_*})$. Since $\Gamma_k\le\Gamma_m$, $s_{i_*}\ge1$ and $\gamma=ns_{i_*}x^{-1/(2m)}\ge2x^{-1/(2m)}$, the hypothesis of Lemma~\ref{lem:RF} holds if
+\begin{equation}\label{eq:X2}
+x^{-1/(2m)}\ge\frac{8\pi(13.6+3.81m)}{\eps_0(m)},\qquad\eps_0(m)=\frac1{2\Gamma_m}.
+\end{equation}
+By Lemma~\ref{lem:RF}, using $n+\frac1\pi\sum_g\sigma_g\le ns_{i_*}(1+\frac m\pi)$ and $\frac{4\pi}\gamma\le2\pi x^{1/(2m)}$, there is $G$ with $\sum_g|q_g|\le\Gamma_mm_S$ on $G$ and
+\[
+|I\setminus G|\le\tilde x(x):=2x+\Bigl[2\pi+4\pi(4C_W\Gamma_m+1)\Bigl(1+\frac m\pi\Bigr)\Bigr]x^{1/(2m)} .
+\]
+If $\tilde x(x)\le x_{m-1}$, the induction hypothesis applied to each $q_g$ with the exceptional set $I\setminus G$ gives $\sup_I|q_g|\le C_{m-1}e^{B_{m-1}(\tilde x(x))n}\Gamma_mm_S$. Summing over the $k\le m$ groups, $\sup_I|P|\le m\Gamma_mC_{m-1}e^{B_{m-1}(\tilde x(x))n}m_S$.
+
+Let $x_m\le x_{m-1}$ be so small that $u_a(x)\le\frac12$, \eqref{eq:X2} and $\tilde x(x)\le x_{m-1}$ hold for $x\le x_m$, and let
+\[
+C_m=m\,\Gamma_m\,C_{m-1},\qquad B_m(x)=\max\bigl\{7.2\,u_a(x),\ B_{m-1}(\tilde x(x))\bigr\}.
+\]
+Both cases give $\sup_I|P|\le C_me^{B_m(x)n}\sup_{I\setminus E}|P|$, and $B_m(x)\to0$ as $x\to0$, because $u_a(x)\to0$ and $\tilde x(x)\to0$.
+\end{proof}
+
+\begin{remark}\label{rem:C}
+(a) If $B_{m-1}(y)=O(y^{a_{m-1}})$, then $B_m(x)=O(x^{a_{m-1}/(2m)})$, since $u_a(x)=O(x^{1/6})$ and $\tilde x(x)=O(x^{1/(2m)})$; with $a_1=\frac13$ this gives $a_m=1/(3\cdot2^{m-1}m!)$. Also $C_m=\prod_{j\le m}j\Gamma_j=e^{O(m^2)}$.
+(b) Single points are $0$-clusters, so Theorem~C with $m$ unrestricted would contain Problem~Q. The proof breaks down for unboundedly many groups because the constant $\Gamma_k\approx(2A_N)^k$ comes from Tur\'an's lemma for the frozen $k$-term sum $f_t$ on a window of Ingham length. What would be needed there is a complete Tur\'an lemma, with loss $e^{o(k)}$ when $E$ has small relative density in the window; for non-lattice $\omega_g$ this is a special case of Problem~Q itself.
 \end{remark}
 
 %%NEXT%%
