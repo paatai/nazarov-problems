@@ -1,5 +1,6 @@
 """Sanity check (evidence only) of the block inequality on Psi_r = diag(eps U, s_r) in M_3, s_r = V_{-r}(conj z):
 numerical lower estimates HL of ||H_{Psi_r}|| must stay <= T = (eps^p ||H_U||^p + 1)^{1/p} for every r."""
+import os
 import sys
 import time
 import numpy as np

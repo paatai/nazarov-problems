@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), zygmund-union (16).
 
 ## Papers in progress
+- bellman-bump (N022): writer running (bc-7e40d906…).
 - polygon-lebesgue (N135, N136): writer running (bc-4d6c1e6f…).
 - skeleton-topology (N068): writer running (bc-54c1ba1f…).
 - exp-sum-zeros (N125): paper written (15 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (20:37, 20:58 PT); reviser running (bc-5f5a867f…).
@@ -56,7 +57,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Seventh wave (launched 18:47 PT; note-writer + constructor A each, time-boxed ~3 h, incremental saving, ≤ 2 cores)
 - bellman-bump (P087-Q3 / N022, existence of the Bellman function (27) of Nazarov–Reznikov–Volberg): constructor A claims a FULL answer NO (19:26 PT):
   no B satisfies (27) (weak form) for any δ, P, c > 0 and δ₁ < 2c (the application needs δ₁ < c); also thresholds K·uv with δ₁ < 3Kc/(K+½)².
-  Hostile: no fatal error, answers P087-Q3 as posed, new AFAWCT (20:01 PT); blind VALID ⇒ **N022 SOLVED (answer no)** (21:15 PT). Paper writer launched.
+  Hostile: no fatal error, answers P087-Q3 as posed, new AFAWCT (20:01 PT); blind VALID ⇒ **N022 SOLVED (answer no)** (21:15 PT). Paper writer running (bc-7e40d906…).
 - respectable-interior (P045-Q1 / N152, interior of the respectable matrix functions in L^p; is diag(z̄, 0) interior?): constructor A claims a FULL
   answer NO (19:19 PT): weird functions are dense in L^p (Möbius concentration V_r of a weird W decouples from any fixed Φ), so the respectable set has
   empty interior and diag(z̄, 0) is not interior; BNP's relative claim holds with radius 1/2; L^∞-topology version open. Hostile: no fatal error,

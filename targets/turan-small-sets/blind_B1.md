@@ -43,9 +43,11 @@ Started 2026-12-07 04:42 UTC.
   "zero"); with explicit zeros of 2-term sums (3000 cases) the max ratio is 0.151. Finder fixed (contour moment
   (1/2πi)∮ z h'/h + Newton + residual check, else subdivide). Rerun: 694 certified sums (n ≤ 6, σ ≤ 30, four families incl.
   polynomial-like and two-clump): max ratio 0.154. Hill-climb rerunning. Next: hostile self-check of every step (§10).
-- 05:17 Hostile self-pass of §§4–8 done (no gap found); §§9–10 (issues, verdicts) written. More evidence for Lemma F: hill-climb
-  (σ ≤ ~25, n ≤ 5) max ratio 0.158; two-term sums with exact zeros, σ ∈ {10,…,2000}, log|c_2/c_1| ∈ [−40,40]
+- 05:15 Hostile self-pass of §§4–8 done (no gap found); §§9–10 (issues, verdicts) written. More evidence for Lemma F: hill-climb
+  (σ ≤ ~25, n ≤ 5, ~5 min) max ratio 0.158; two-term sums with exact zeros, σ ∈ {10,…,2000}, log|c_2/c_1| ∈ [−40,40]
   (`check_K0_twoterm.py`): max ratio 0.193 — there |β + R'/R| ≈ σ/2 (Im β ≈ midpoint frequency), so 3.81σ is generous.
+- 05:16 Final re-read; DONE. Code: `code_blindB1/{check_constants,check_lemmaW,check_K0,check_K0_twoterm,climb_K0}.py`
+  (outputs not stored; numbers quoted above). Time used ≈ 35 min of the 2.5 h box.
 
 ## 3. Conventions and inputs (normalizations matter for the constants)
 - H f(s) = (1/π) p.v.∫ f(t)/(s−t) dt; for a finite positive measure μ, Hμ(s) = lim_{ε→0} (1/π)∫_{|s−t|>ε} dμ(t)/(s−t).

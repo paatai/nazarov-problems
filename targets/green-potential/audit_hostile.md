@@ -65,7 +65,7 @@ reading R4 for all conditions, are not settled by audited claims.
 | A10 | Lemma 7: bounded weights satisfy (8.4) | VALID | NEW AS FAR AS WE CAN TELL (elementary) |
 | N1–N3 | numerics (§6.5) | REPRODUCED | evidence only |
 
-**Does the work answer N006 as posed?** Yes, negatively. This holds under R1 (the problem's own restatement, `NOTE.md` §2), under
+**Does the work answer N006 as posed?** Yes, negatively. This holds under R1 (the reading fixed in `NOTE.md` §2), under
 R2, and, after S1–S2, under R3 and R5 for (8.2), (8.3), (8.5), (8.6). Open: (8.4) with positive weights, and R4 for all conditions.
 
 ## Detailed checks
@@ -98,7 +98,8 @@ R2, and, after S1–S2, under R3 and R5 for (8.2), (8.3), (8.5), (8.6). Open: (8
   In this formulation $w$ may vanish, since $M_w^{1/2}$ simply kills that set. $L^2(w^{-1})$ is then the set of $f$ that vanish
   a.e. on $\{w=0\}$ with $\int|f|^2/w<\infty$, and $\{\varphi w:\varphi\in L^\infty\}$ is dense in it. This is reading **R1**. It is
   the reading of `NOTE.md` §2 and of the whole post-2010 literature ($H(\sigma\,\cdot):L^2(\sigma)\to L^2(\omega)$ with $\sigma=w$,
-  $\omega=v$). NTV's own 2005 preprint (arXiv:1003.1596, §3) also works with arbitrary finite measures. §8 itself imposes no
+  $\omega=v$). NTV's own 2005 preprint (arXiv:1003.1596, §3) also works with finite positive measures on $\mathbb T$ (there
+  without atoms). §8 itself imposes no
   hypothesis beyond $w,v\in L^1$, which Poisson extensions need (line 1980); it never requires $w,v>0$.
 
   However, §8 says $H$ is "defined first on trigonometric polynomials" (line 1972), and the proof takes $f,g$ continuous and assumes
@@ -300,8 +301,8 @@ I recomputed every constant:
 
 ### D13. Numerics
 * **Reruns, one thread each** (outputs in `/tmp`, not saved). All three reproduce the constructor's tables to the printed digits.
-  * n2: $\theta_0=0.2427$ (levels $<10$). Norms $4.3040, 4.5361, 4.6492, 4.7014$ for $N=4,6,8,10$. Increments of $27.66$ in
-    $\sum s_za_z^2$.
+  * n2: $\theta_0=0.2427$ (levels $<10$). Norms $4.3040, 4.5361, 4.6492, 4.7014$ for $N=4,6,8,10$. Increments of $27.66$ per
+    generation in the dual pivotal sum $S_N=\sum_zs_za_z^2$.
   * n3 at $N_A=10$ (150 intervals): at the zeros, dual ratio $15.7686$ at $[0.999252,1.00039]$, forward ratio $18.6011$, $A_2$
     ratio $29.66$, and dual ratio on $[0,1]$ equal to $1.8\cdot10^{-22}$. At the centres, dual ratio on $[0,1]$ equal to $3.0479$.
   * n3b: limit $\approx16.4$ along the self-similar family.

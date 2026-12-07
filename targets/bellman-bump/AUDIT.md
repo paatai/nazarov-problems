@@ -35,3 +35,5 @@ Open: thresholds K > 1.866; the authors' Theorem 9.1 without hypothesis (31). Ex
 - Hostile-only (need a blind check before use as results): Proposition C (the authors' scheme works with any threshold K ≥ 1; fix C1), Propositions D, E
   (fix D1); the blind reconstruction's stronger bound δ₁ < 4c/K is blind-only (needs a hostile check). Open: K > 1 + √3/2 in the range not covered,
   δ₁ ≥ 2c, the authors' Theorem 9.1 without hypothesis (31).
+- Disclosure reviewed by the coordinator (21:16 PT): the verdicts and checks for T0–T2 were complete before the accidental display of NOTE table lines (no proof
+  text); only Remark 2 (not a verified claim) was edited afterwards. The verdict stands.
