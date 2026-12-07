@@ -603,7 +603,7 @@ Let $\beta\in(0,1)$. We say that BS$(\beta)$ holds if there are functions $N:(0,
 \end{equation}
 \end{definition}
 
-By the minimax principle, \eqref{eq:rank} holds if and only if there is a subspace $V\subset L^2_{A_n}$ with $\dim V\le N(\mu(E'))$ and $\|g\|^2\le K(\mu(E'))\int_{E'}|g|^2\,d\mu$ for all $g\in L^2_{A_n}\ominus V$. This is hypothesis (N2) of \cite[Proposition~3.4]{ZU} for the set $E'$.
+By the minimax principle, \eqref{eq:rank} holds if and only if there is a subspace $V\subset L^2_{A_n}$ with $\dim V\le N(\mu(E'))$ and $\|g\|^2\le K(\mu(E'))\int_{E'}|g|^2\,d\mu$ for all $g\in L^2_{A_n}\ominus V$. This is hypothesis (N2) of \cite[Proposition~3.4]{ZU} for the set $E'$, and BS$(\beta)$ is a probabilistic analogue of condition~(b) of \cite[Theorem~1.7]{ZU}.
 
 \begin{proposition}\label{prop:BS}
 \textup{(a)} If BS$(\beta)$ holds, then $Q(\alpha)$ holds for every $\alpha\in(0,\beta)$.
@@ -649,7 +649,7 @@ Let $\alpha<\beta'<\beta-\eta$. By Theorems~\ref{thm:many} and~\ref{thm:bourgain
 The hypothesis of Corollary~\ref{cor:ML} is the missing step. It concerns arbitrary measurable sets: in Nazarov's scheme, (N2) is applied to subsets of measure $m/2$ of intersections of translates of the set $E$ under consideration, so the reduction of Theorem~\ref{thm:reduction} to unions of arcs is not available for it. We have not been able to prove it for any family of unstructured sets of fixed measure with an unbounded number of arcs.
 
 \begin{remark}[small-ball form]\label{rem:smallball}
-For a fixed realization, the inequality $C(E,A_n)\le1/F(\mu(E))$ for all $E$ with $\mu(E)>0$ implies that $\mu\{x:|f(x)|<\eta(m)\|f\|\}<m$ for all $0\ne f\in L^2_{A_n}$ and $m\in(0,1]$, with $\eta(m)=(F(m)/(2m))^{1/2}$: otherwise a subset $S$ of measure $m$ of this set would satisfy $F(m)\|f\|^2\le\int_S|f|^2\le\frac12F(m)\|f\|^2$. Conversely, the small-ball inequality with a function $\eta$ implies $\int_E|f|^2\ge\frac m2\eta(m/2)^2\|f\|^2$ whenever $\mu(E)=m$, because $|f|\ge\eta(m/2)\|f\|$ on a subset of $E$ of measure at least $m/2$. So $Q(\alpha)$ is equivalent to the corresponding small-ball statement at the same confidence level.
+For a fixed realization, the inequality $C(E,A_n)\le1/F(\mu(E))$ for all $E$ with $\mu(E)>0$ implies that $\mu\{x:|f(x)|<\eta(m)\|f\|\}<m$ for all $0\ne f\in L^2_{A_n}$ and $m\in(0,1]$, with $\eta(m)=(F(m)/(2m))^{1/2}$: otherwise a subset $S$ of measure $m$ of this set would satisfy $F(m)\|f\|^2\le\int_S|f|^2\le\frac12F(m)\|f\|^2$. Conversely, the small-ball inequality with a function $\eta$ implies $\int_E|f|^2\ge\frac m2\eta(m/2)^2\|f\|^2$ whenever $\mu(E)=m$, because $|f|\ge\eta(m/2)\|f\|$ on a subset of $E$ of measure at least $m/2$. So $Q(\alpha)$ is equivalent to the corresponding small-ball statement at the same confidence level. For deterministic spectra, compare condition~(d) of \cite[Theorem~1.7]{ZU}.
 \end{remark}
 
 \subsection{Where the methods stop}

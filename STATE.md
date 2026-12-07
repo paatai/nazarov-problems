@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), zygmund-union (16).
 
 ## Papers in progress
+- dirichlet-convex (N137): writer running (bc-b2ae2859…).
 - two-point-bellman (N209): paper written (11 pp.; 00:06 PT); paper audits 1, 2 running (bc-b835e27d…, bc-d6062eb2… — audit 2 relaunched after a service error); Theorem B and remarks beyond the verified list split for blind checks.
 - random-sparse-zygmund (N233): writer running (bc-1cbc0235…).
 - green-potential (N006): paper written (18 pp.; 23:55 PT); paper audits 1, 2 running (bc-897d2c78…, bc-db48d1c8…); 12 beyond-the-list items split between them for blind checks.
@@ -90,7 +91,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (P−) for general convex W open. Blind (bc-814fb154…): VALID in every part; hostile + literature (bc-c9e4c6c2…): no fatal error, Theorem B and Corollary C
   VALID ⇒ **N137 SOLVED (answer NO)** (00:17 PT). For the disc, Theorem B(ii) gives the existence of lim L_λ/√λ for circular partial sums (case m = 2,
   α = 0 of the Babenko–Shapiro problem, open per Liflyand 2006/2018; new as far as we can tell). Hostile-only: all orientations, Prop. D, Thms E, G.
-  (P−) open. Paper writer: to launch.
+  (P−) open. Paper writer running (bc-b2ae2859…).
 - random-sparse-zygmund (W001-Q5 / N233, uniform Zygmund-type inequality for random sparse spectra |A| = n^p): constructor A done (22:36 PT), Q not
   settled; partial claims (Q ⇔ Q for ≤ n−1 arcs; progressions force F(m) ≲ m^{2ℓ−1}; w.h.p. uniform bound for periodized k-arc sets, k ≲ n^{1−p−ε}; sharp
   exponents for arcs and periodized arcs; large sets and fixed sets modulo Bourgain). Hostile: no fatal error; blind VALID ⇒ VERIFIED partial (23:07 PT).
