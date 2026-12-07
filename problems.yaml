@@ -1315,6 +1315,8 @@ problems:
   - realisation with positive probability
   openness_file: catalog/openness/C1_random_zeros.md
   target: skeleton-topology
+  recorded: 2026-12-06 20:09 PT
+  recorded_commit: b97c4ec
 - id: N069
   slug: skeletons-realized-for-n-uniform-points-on-the-s
   title: Skeletons realized for $N$ uniform points on the sphere
