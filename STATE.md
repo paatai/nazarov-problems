@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16).
 
 ## Papers in progress
+- skeleton-topology (N068): writer running (bc-54c1ba1f…).
 - exp-sum-zeros (N125): paper written (15 pp.); paper audits 1, 2 running (bc-f1c6cf9a…, bc-6f60e92c…).
 - zygmund-union (N132): paper written (15 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (19:29 PT; §9 numerics to redo); reviser running (bc-f14d3d27…).
 
@@ -44,7 +45,7 @@ PAUSED).
   sup ⇔ L² (E). Hostile also VALID (with fixes) for Theorem M, P8–P10 and the cluster tools; blind B (bc-33e6a9d8…: M, P9, P10) running; paper after it.
 - skeleton-topology (P037-Q6 / N068): VERIFIED partial (20:09 PT; hostile + blind): K connected, locally finite, faces = basins; isthmus = loop saddle;
   degree-1 vertex ⇒ loop saddle with zero-free bulb; bridge vertices of degree ≥ 4 unless an isthmus; soft realisation; any degree, monogons, all finite
-  patches of the three regular tilings occur. Question open. Paper writer launched.
+  patches of the three regular tilings occur. Question open. Paper writer running (bc-54c1ba1f…).
 - bernoulli-factory (P047-Q1 / N185): SOLVED (16:49 PT): HNP Conjecture 34 VERIFIED (all r ≥ 0; fair-coin reading). Paper FINAL (18:59 PT; 14 pp.).
 - zygmund-union (P005-Q3 / N132): VERIFIED partial (17:45 PT; hostile + blind): weak ⇔ strong; shifted case uniform in r and J translates;
   anchored unions incl. two lacunary sequences; k-arc sets uniformly in the spectra; essential spectrum; (S) ⇔ Lemma S ⇔ k-uniformity. Question open.
