@@ -67,3 +67,4 @@ revisions applied, awaiting confirmation by both auditors.
 - 2026-12-06 17:12 PT: revisions applied (`REVISIONS.md`): audit 1 R1–R3 and audit 2 required change 1 (locator checked word by word against a fresh copy of
   the archived `coe.tex`); optional O1 (DOI, checked on Crossref), O3, O4, O5 and audit 2 optional 1–4 (including the exact flat-vector value, with proof)
   applied, O2 declined; `main.tex` 528 lines (md5 67e6abac…), `main.pdf` 13 pp. (md5 25ac8d82…), clean three-pass build.
+- 2026-12-06 17:14 PT: re-reviews requested from both paper auditors (audit 1 also re-derives the new flat-vector value blind before reading its proof).

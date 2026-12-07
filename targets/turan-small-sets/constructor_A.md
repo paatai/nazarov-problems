@@ -362,9 +362,10 @@ mean $1$, sup $2^{n-1}$; yet its Q6 loss is only $\approx(n-1)\pi^2x^2/8$.
   freezing errors (DFT over the shifts $t+k\tau/m$): see §5bis remark (d). (The three-cluster case is settled differently, by Theorem M, §5ter.)
 
 ### 6.4 The hard core and the smallest missing lemma [to prove]
-**What remains.** By C1 (pointwise form, see below), P3, P4/P5 (conditional), P6/P7, a counterexample $\sup_{I\setminus E}|P|\le e^{-cn}\sup_I|P|$ must have:
-$\Lambda(P)|E|\ge(c/7.2)^3(n-1)$; $E$ with unboundedly many components; $P$ not periodic of period $\le1$; frequencies not forming $\le2$
-polynomial-like clusters (nor two groups split by a gap $\gg(n+\text{spreads})/\sqrt{|E|}$, given Q6 for each group: lemma S); and — by C1 rescaled to any
+**What remains.** By C1 (pointwise form, see below), P3, P4/P5 (conditional) and Theorem M, a counterexample family ($\sup_{I\setminus E}|P|\le e^{-cn}\sup_I|P|$,
+$c$ fixed, $|E|\to0$) must have: $\Lambda(P)|E|\ge(c/7.2)^3(n-1)$; $E$ with unboundedly many components; $P$ not periodic of period $\le1$; frequencies
+not contained in any bounded number of polynomial-like clusters (and, by Lemma RF, not splitting into boundedly many groups across gaps
+$\gg n+\text{spreads}$ with Q6 for each group); and — by C1 rescaled to any
 window $K\ni t_*$, $K\subset I$ (spread $\Lambda|K|$, relative measure $x_K=|E\cap K|/|K|$; for $\Lambda|K|\le n-1$ one has $u\le x_K^{1/3}$) — $E$ must have
 relative density $x_K\ge\min\{\frac18,(c/7.2)^3\}$ in **every** window $K\ni t_*$ with $\Lambda|K|\le n-1$, where $t_*$ is a maximum point.
 (T1's proof bounds $\sup_K|P|/\sup_{K\setminus E}|P|$ for any window $K$; it uses $t_*$ only through $\sup_I|P|=\sup_K|P|$.)
