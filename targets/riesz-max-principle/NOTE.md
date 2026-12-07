@@ -1,12 +1,13 @@
-STATUS: locked note v1.0 (2026-12-07), first version by note-writer A; §6 ledger updated at the end of constructor A's first
-pass (2026-12-07 23:15 UTC). Nothing audited. Not refuted; new rigorous lower bound C*(d,s) ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1 (L14).
+STATUS: locked note v1.0 (2026-12-07), first version by note-writer A. The §6 ledger was updated at the end of constructor
+A's first pass (2026-12-07 23:21 UTC). Nothing audited. Not refuted. New rigorous lower bound: C*(d,s) ≥ ρ_m(s) → ∞ as s ↑ m
+for every integer m ≤ d−1, in particular as s ↑ d−1 (L14, L17).
 
 # NOTE — target `riesz-max-principle` (problem N047; catalogue P118-Q1 / P083-Q3 / P082-Q2; ATT-eiderman-nazarov-riesz-maximum-principle)
 
 ## 1. Source (verbatim, exact locations)
 
 **(1) [EN18]** V. Eiderman, F. Nazarov, *On the maximum principle for the Riesz transform*, in: 50 Years with Hardy Spaces
-(A Tribute to Victor Havin), Oper. Theory Adv. Appl. 261, Birkhäuser, Cham, 2018, 257–266, DOI 10.1007/978-3-319-59078-3_12;
+(A Tribute to Victor Havin), Oper. Theory Adv. Appl. 261, 2018, 257–266, DOI 10.1007/978-3-319-59078-3_12;
 arXiv:1701.04500. Text used: `data/src/P118/main.tex` (arXiv v1; arXiv PDF has 9 pp.).
 
 * Abstract, p. 1:
@@ -60,7 +61,8 @@ Oberwolfach Report 34/2017 (quoted from `problems/N047-*/problem.tex`):
 
 **(5) Most recent confirmation of openness.** X. Tolsa, ICM 2026, Proc. Vol. 2, 313–340 (arXiv:2607.16457): "The main obstacle to
 answer this question by the same techniques as in [NToV] is the absence of a suitable maximum principle for functions of the
-form ℛ^nη for n<d−1." OpenAlex: 0 works citing [EN18] (openness check `catalog/openness/B_riesz.md`, 2026-12-06).
+form ℛ^nη for n<d−1." Citation database search: 0 works citing [EN18] (openness check `catalog/openness/B_riesz.md`,
+2026-12-06).
 
 ## 2. Precise statement (interpretation fixed here)
 
@@ -141,7 +143,10 @@ form ℛ^nη for n<d−1." OpenAlex: 0 works citing [EN18] (openness check `cata
 * Constructions that are planar (any continuous profile on a 2-plane, fixed thin thickening), spherical for s = 1, or straight
   "line × cross-section" tubes (infinite model) cannot give counterexamples in d = 3 (constructor_A Thms 2.3, 4.1, Prop. 4.4).
 * Any argument giving a constant bounded uniformly as s ↑ d−1 (e.g. a perturbation of the s = d−1 harmonic case): impossible,
-  C*(d,s) ≥ ρ_{d−1}(s) → ∞ (constructor_A Thm 4.5).
+  C*(d,s) ≥ ρ_{d−1}(s) → ∞ (constructor_A Thm 4.5). The same holds as s ↑ m for every integer m ≤ d−1, including m = 1, so
+  the constant of [EN18, Thm 2.3] also blows up as s ↑ 1.
+* Looking for counterexamples among bent or conical sheets: the flat s-homogeneous plane is the sharp maximiser among
+  homogeneous double cones (constructor_A §3).
 * A singular-class positive result does not imply the absolutely continuous case at fixed thickness (thickening transfers
   counterexamples upward, not positive results downward).
 
@@ -158,11 +163,12 @@ form ℛ^nη for n<d−1." OpenAlex: 0 works citing [EN18] (openness check `cata
 | L7 | in d = 3 every measure with continuous density on a 2-plane satisfies the inequality for every s ∈ [1,2) | [proved] | constructor_A §2, Thm 2.3 |
 | L8 | line × cross-section model (s = 1, infinite): ratio ≤ 4; straight tubes and parallel bundles have |R| ≥ πλ/4 on the support | [proved] (model statement, infinite product) | constructor_A §4, Prop. 4.4 |
 | L9 | non-integer s: a counterexample sequence yields a nonzero reflectionless measure | [conditional on the compactness step (C_s) of EN18 Thm 2.3, not re-verified for s > 1] | NOTE §3 item 3; constructor_A §5.2 |
-| L10 | LP search, axisymmetric piecewise-constant surface densities in ℝ³ (spheres, caps, bands, discs, cylinders, cones, two spheres, nested spheres, disc stacks, annulus + disc), s ∈ {1, 1.5}, with post-check: largest ratios 1.77 (s = 1) and 2.31 (s = 1.5); stable under refinement, saturating as the test point approaches the support; no growth | [numerical] | constructor_A §3 |
+| L10 | LP search, axisymmetric piecewise-constant surface densities in ℝ³ (19 regions: spheres, caps, bands, discs, cylinders, cones, two spheres, nested spheres and hemispheres, disc stacks and towers, annulus + disc, thin tori and tubes) at s ∈ {1, 1.5}, plus disc scans at s ∈ {1.25, 1.75}, with post-check: largest ratios 1.77 (s = 1, hemisphere), 1.85 (s = 1.25), 2.31 (s = 1.5), 2.98 (s = 1.75); all below ρ_2(s) except at s = 1 (1.77 > π/2); stable under refinement, saturating as the test point approaches the support; no growth | [numerical] | constructor_A §3 |
 | L11 | missing lemma: (ML_s) = N052(a) in ℝ³ for non-integer s ∈ (1,2) (plus (C_s)); (ML_1) = instability of the line (no μ ∈ 𝒜_3 with θ ≤ 1, |R^1μ| ≤ ε_0 on supp μ, and μ ε_0-close to λH^1 on a line, λ ∈ [1/8,1/2]). MP(3,1) ⟹ (ML_1) [proved]; (ML_1) ⟹ MP(3,1) [conditional on compactness + flatness of 1-reflectionless measures] | open | constructor_A §5.3 |
 | L12 | s = 1, measures f dσ on a round sphere in ℝ³: normal component ≡ −M/2 on the sphere; sup over the sphere = sup over the support (Bochner); θ_μ ≤ 4A; sup_{ℝ³}|R^1μ| ≤ (1 + 4C_1(3,1))A = 2121·A; thin shells are not counterexamples | [proved] | constructor_A §4, Thm 4.1 |
 | L13 | two-point diametral bound robust to constant fields: sup_{supp ν}|R^sν + V| ≥ ν(ℝ^d)/(4 diam^s); isolated dense clusters cannot occur in counterexamples | [proved] | constructor_A §4, Lemma 4.2, Prop. 4.3 |
-| L14 | **explicit lower bound**: for d ≥ 3, 2 ≤ m ≤ d−1, 1 < s < m: C*(d,s) ≥ ρ_m(s) = Γ((m−s)/2)Γ((m+1)/2)/(Γ(m/2)Γ((m+1−s)/2)); C*(d,1) ≥ π/2; in ℝ³: C*(3,s) ≥ (√π/2)Γ(1−s/2)/Γ((3−s)/2) (= 2.62 at s = 1.5, 10.68 at s = 1.9); C*(d,s) ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1 although C*(d,d−1) = 1 | [proved] (closed form via the Riesz composition formula, Landkof (1.1.3), analytically continued; checked numerically to 8 digits) | constructor_A §4, Thm 4.5; §3 |
+| L14 | **explicit lower bound**: for d ≥ 3, 2 ≤ m ≤ d−1, 1 < s < m: C*(d,s) ≥ ρ_m(s) = Γ((m−s)/2)Γ((m+1)/2)/(Γ(m/2)Γ((m+1−s)/2)); C*(d,1) ≥ π/2; in ℝ³: C*(3,s) ≥ (√π/2)Γ(1−s/2)/Γ((3−s)/2) (= 2.62 at s = 1.5, 10.68 at s = 1.9); C*(d,s) ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1 although C*(d,s) = 1 on [d−1,d); for d ≥ 4 also blow-up as s ↑ m at interior integers m ∈ [2, d−2] | [proved] (closed form via the Riesz composition formula, Landkof (1.1.3), analytically continued; checked numerically to 8 digits) | constructor_A §4, Thm 4.5(a),(b); §3 |
 | L15 | s = 1, any d, μ ∈ 𝒢_d(1): ∫|R^1μ|²dμ = c²(μ)/6 exactly (untruncated Melnikov–Verdera); counterexamples for s = 1 have c²(μ_n) = o(μ_n(ℝ^d)) | [proved] | constructor_A §5, Prop. 5.1 |
 | L16 | uniform sphere, s = 1: sup_{ℝ³}|R^1σ| / sup_{S²}|R^1σ| = max_{ρ>1} g(ρ) = 1.1997, so C*(3,1) ≥ 1.1997 (superseded by L14) | [proved] (one-variable maximisation) | constructor_A §3 |
-| L17 | d = 2, lines, 0 < s < 1: C*(2,s) ≥ Γ((1−s)/2)/(√πΓ(1−s/2)) → ∞ as s ↑ 1 | [conditional on the closed form of the in-line constant c_1(s)] | constructor_A §4, Remark 4.6 |
+| L17 | lines, any d ≥ 2, 0 < s < 1: C*(d,s) ≥ ρ_1(s) = Γ((1−s)/2)/(√πΓ(1−s/2)) ~ 2/(π(1−s)) → ∞ as s ↑ 1; so the constant of [EN18, Thm 2.3] is unbounded near s = 1 | [proved] (in-line constant c_1(s) = π cot(πs/2) by Beta integrals; checked numerically to 12 digits) | constructor_A §4, Thm 4.5(c) |
+| L18 | homogeneous double cones in ℝ³, density |x|^{s−2}: ratio maximal at the flat plane (half-angle 90°): 2.62 vs ≤ 2.32 for half-angle ≤ 88° at s = 1.5; 10.68 vs ≤ 2.37 at s = 1.9 | [numerical] | constructor_A §3 |

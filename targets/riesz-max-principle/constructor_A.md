@@ -1,4 +1,4 @@
-STATUS: constructor A, first pass, COMPLETE draft (2026-12-07 23:25 UTC); not audited, self-checked once (§§1–4). §§1–5
+STATUS: constructor A, first pass, COMPLETE draft (2026-12-07 23:21 UTC); not audited, self-checked once (§§1–4). §§1–5
 written, and the §3 numerics are final for this pass. No counterexample found. New: Theorem 4.1 (s = 1 on spheres) and
 Theorem 4.5, which gives C*(d,s) ≥ ρ_m(s) → ∞ as s ↑ m for each integer m ≤ d−1, in particular as s ↑ d−1. Also
 Prop. 5.1 (untruncated Menger identity, s = 1). Missing lemmas (ML_s), (ML_1) in §5.3.
@@ -244,6 +244,14 @@ to the post-check discretisation) a lower bound for C*(3,s).
 | cone | 1.14 | 1.20 |
 | hemisphere + small central disc | 1.52 | 1.71 |
 | annulus 0.5 ≤ r ≤ 1.5 + small disc above the hole | 1.48 | 1.46 |
+| three concentric spheres (radii 1, 0.5, 0.25) | 1.52 | 1.74 |
+| three nested lower hemispheres (radii 1, 0.6, 0.36) | 1.52 | 1.71 |
+| five coaxial unit discs (spacing 0.2) | 1.34 | 1.45 |
+| truncated double cone (half-angle 45°, r ≤ 1) | 1.06 | 1.13 |
+| tower of discs of radius 2^{−k} at height 2^{−k}, k = 0, …, 3 | 1.18 | 1.29 |
+
+The multi-component regions do not help. Nested spheres and hemispheres reproduce, to 10^{−3}, the value of the outermost
+component alone, and stacks and towers of discs do worse than one disc.
 
 Refinement to 32 panels per unit length: hemisphere 1.517 → 1.532 (s = 1) and 1.705 → 1.729 (s = 1.5); two caps
 1.557 → 1.561 and 1.703 → 1.722. In every case the maximising off-support point is the grid point closest to the support,
@@ -281,10 +289,13 @@ scale-invariant, with the log-scale integrals converging absolutely. φ = 90° i
 
 | φ | 90° | 88° | 85° | 75° | 60° | 45° | 30° | 15° |
 |---|---|---|---|---|---|---|---|---|
+| s = 1 | 1.571 | 1.554 | — | 1.425 (80°), 1.269 (70°) | 1.136 | 1.146 | 1.325 | — |
+| s = 1.25 | 1.928 | — | 1.760 | 1.386 (70°) | — | 1.208 | — | — |
 | s = 1.5 | 2.622 | 2.324 | 2.069 | 1.665 | 1.325 | 1.299 | 1.413 | 1.366 |
 | s = 1.9 | 10.68 | 2.370 | — | 2.059 (80°) | 1.747 | — | — | — |
 
-The plane is a sharp maximum. Bending the sheet by 2° switches on a normal component on the support of size ≍ c′(s), which
+At s = 1 and 1.25 the plane again reproduces ρ_2(s) (π/2 and 1.928) and is the maximiser. So the s = 1 hemisphere value
+1.77 comes from curvature at one fixed scale, not from a scale-invariant shape. The plane is a sharp maximum. Bending the sheet by 2° switches on a normal component on the support of size ≍ c′(s), which
 drops the s = 1.9 ratio from 10.7 to 2.4. So the large ratios of Theorem 4.5 need exact flatness, and no cone is
 reflectionless: the radial component on the cone never vanishes.
 
@@ -465,9 +476,14 @@ have the following properties:
 * for s = 1: not spherical, and not a thin spherical shell (Thm 4.1);
 * for s = 1: not a straight tube or parallel bundle in the infinite model (Prop. 4.4);
 * not radial [EN18, Prop. 3.1].
-Any valid constant satisfies C*(3,s) ≥ ρ_2(s) ≍ (2−s)^{−1} (Thm 4.5). The numerical search (§3) found largest ratios 1.77
-for s = 1 (hemisphere; above ρ_2(1) = π/2) and 2.31 for s = 1.5 (below ρ_2(1.5) = 2.62, which the LP mesh cannot resolve).
-Neither grows under refinement or as the test point approaches the support.
+Any valid constant satisfies C*(3,s) ≥ ρ_2(s) ≍ (2−s)^{−1} (Thm 4.5). The numerical search (§3) found these largest
+ratios:
+* 1.77 for s = 1 (hemisphere), above ρ_2(1) = π/2;
+* 1.85 for s = 1.25 (disc), below ρ_2 = 1.93;
+* 2.31 for s = 1.5 (disc), below ρ_2 = 2.62;
+* 2.98 for s = 1.75 (disc), below ρ_2 = 4.65.
+The values of ρ_2 are approached only as slowly as the mesh resolves more decades of scales. None of the ratios grows under
+refinement or as the test point approaches the support.
 
 **Proposition 5.1 (Menger identity, s = 1) [proved].** Let d ≥ 2 and μ ∈ 𝒢_d(1), e.g. μ ∈ 𝒜_d. Then
   ∫|R^1μ|²dμ = c²(μ)/6,  c²(μ) := ∭c(x,y,z)²dμ(x)dμ(y)dμ(z),
@@ -522,6 +538,8 @@ This is the untruncated Melnikov–Verdera identity. No error term appears becau
 
 **5.4 Status of the question.** Not refuted. No counterexample exists in any of the classes searched or proved (planar,
 spherical for s = 1, radial, axisymmetric surfaces numerically). The answer to "is there C(d,s)" remains open for
-d = 3, s ∈ [1,2). New negative information: C(d,s) must be ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1 (Thm 4.5), so the ENV-type
-constant-1 principle has no bounded-constant continuation below codimension 1. For use in ENV/NToV schemes, the usable
-substitutes proved here are (V3) with explicit constants (Prop. 1.2) and the class results (Thms 2.3, 4.1).
+d = 3, s ∈ [1,2). New negative information (Thm 4.5): C(d,s) must be ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1, so the ENV-type
+constant-1 principle has no bounded-constant continuation below codimension 1. More generally C(d,s) ≥ ρ_m(s) → ∞ as s ↑ m
+for every integer m ≤ d−1. The extremal structures are flat m-planes with the s-homogeneous density, and bending them
+destroys the effect (§3, cones). For use in ENV/NToV schemes, the usable substitutes proved here are (V3) with explicit
+constants (Prop. 1.2) and the class results (Thms 2.3, 4.1).
