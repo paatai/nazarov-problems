@@ -21,7 +21,7 @@ Target: `NOTE.md` (precise statement in NOTE §2). Notation as there:
 | C5 | **Theorem B.** Under the relative-balance condition $(H_C)$, $\|L_{\mathcal S}\|\le c_{d,\eta}(1+C)^{1/2}Q$. This covers commuting $\mathcal S$-averages and $\langle W\rangle_I\langle V\rangle_I\in\mathbb R_+\mathrm{Id}$ | [proved] §3 |
 | C6 | **Theorem C.** On the DPTV weight: $\|L_{\mathcal S}\|,\|L_{\mathcal S_\pm}\|\lesssim Q$, but the positive operator $R_{-+}f=\sum\langle f\rangle_{I_-}\mathbf 1_{I_+}$, with $0\le R_{-+}f\le2L_{\mathcal S}f$ for $f\ge0$, has norm $\gtrsim Q^{3/2}$ | [proved] §4, conditional on DPTV Lemma 5.1 |
 | C7 | Numerics: every positive Lerner operator tested on the DPTV and TV weights grows linearly; on the DPTV weight, $\Pi$ and $R_{-+}$ show the coherent $Q^{3/2}$ mechanism | [numerical] §5 |
-| C8 | Failed routes: Cauchy–Schwarz on the cross terms; the DPTV test function for $L_{\mathcal S}$ | [failed] §6 |
+| C8 | Failed routes: Cauchy–Schwarz on the cross terms; the DPTV test function for $L_{\mathcal S}$; P114's splitting with two $\mathcal S$-children (the one-sided cousin remainder grows like $QN^2$ numerically) | [failed] §6 |
 | M1 | (LT)/(X) with constant $CQ^2$ for general $2\times2$ weights | **open** §6 |
 
 Main message:
@@ -264,6 +264,18 @@ This is consistent with Theorem C. Numerics are evidence only.
 - Bounding instead through $\|\langle V\rangle_{I'}^{-1/2}\langle V\rangle_I^{1/2}\|\le(Q|I|/|I'|)^{1/2}$ is worse.
 
 **[failed] DPTV test function for $L_{\mathcal S}$.** On $\mathcal S$-intervals, $\langle W\rangle_J\langle V\rangle_J=Q\,\mathrm{Id}$, so (2.1) with $f=W^{-1}\mathbf 1_{I^0}e$ only sees $Q\,\mathrm{Id}$ and gives $\|L_{\mathcal S}f\|^2\approx2.5QN\|f\|^2$. The off-diagonal DPTV gain $\asymp qQ\sqrt{E_J}$ lives in $\langle W\hat h_J\rangle_J\langle V\rangle_J$, and in $\langle W\rangle_{J_+}\langle V\rangle_{J_-}$, which belong to the sibling operators $R_{\mp\pm}$ (Lemma 4.1).
+
+**[failed] P114's splitting for two $\mathcal S$-children.** Let $\widehat Q_1,\widehat Q_2$ be the $\mathcal S$-children of $I$ (on the DPTV family, $I_{-+},I_{++}$, each of size $|I|/4$), $\widehat Q_I=\widehat Q_1\cup\widehat Q_2$ and $E_I=I\setminus\widehat Q_I$. Then
+$$L_{\mathcal S}f=\sum_I\big[\langle f\rangle_I\mathbf 1_{E_I}+\tfrac{|E_I|}{|I|}\langle f\rangle_{E_I}\mathbf 1_{\widehat Q_I}\big]+\tfrac14L_{\mathcal S_<}f+\tfrac14(R_c+R_c^{\rm rev})f,$$
+with $R_cf=\sum_I\langle f\rangle_{I_{++}}\mathbf 1_{I_{-+}}$ and $R^{\rm rev}_c$ the reverse transfer.
+- The bracket is P114's pair of "square-function" terms.
+  - The first term $\sum_I\langle f\rangle_I\mathbf 1_{E_I}$ has norm $\le(8C(d))^{1/2}Q$. Its square is $\le Q\sum_I|I||\langle V\rangle_I^{-1/2}\langle Vh\rangle_I|^2$ with $f=Vh$, and BCTW Thm 5.5 applies with Carleson constant $\sum_{I\in\mathcal S(J)}|I|\langle V\rangle_I\le8Q\,V(J)$ (Lemma 2.3).
+  - For the second term P114 use positivity of the scalar majorant. I did not check it for the matrix operator.
+- $\frac14L_{\mathcal S_<}$ is absorbed as in P114 Lemma 5.7. For the absorption, note that $\sum_Ic_I\mathbb E_I$ with $c_I\in[0,\frac12]$ is a convex combination of the operators $\frac12L_{\mathcal S'}$, $\mathcal S'\subset\mathcal S$, so its norm is at most $\frac12N_d(Q)$.
+- The remainder is a cousin transfer.
+  - [numerical] $R_c$ alone has the coherent growth on the DPTV weight: $\|R_c\|^2/(QN)$ = 4.12, 6.32, 8.23, 10.00, 11.71, 13.39, 15.06 for $N=2,4,\dots,14$, with slope increments $\approx1.62$ per generation, i.e. $\|R_c\|^2\approx0.8\,QN^2$.
+  - Only the symmetric sum enters: $R_c+R^{\rm rev}_c=2\sum_I\mathbb E_{\widehat Q_I}-L_{\mathcal S_<}$, a Lerner-type operator over the non-dyadic sets $\widehat Q_I$. If the second bracket term is $\lesssim Q$, this sum is $\lesssim Q$ on the DPTV weight, by Corollary 3.3 and the identity.
+- So the splitting reduces the question to the same kind of question for averages over unions of children. Estimating the remainder by the triangle inequality (one-sided transfers) cannot give $\alpha<3/2$. This is why P114 Lemma 5.7 stops at simple families.
 
 **Missing lemma (M1)** [open]. For every $\frac12$-sparse $\mathcal S$, every $2\times2$ weight with $[W]^{dy}_{\mathbf A_2}\le Q$, every $J\in\mathcal D$ and $e\in\mathbb C^2$:
 $$\mathrm{Re}\sum_{I'\subsetneq I\in\mathcal S(J)}|I'|\,\big\langle\langle W\rangle_{I'}\langle V\rangle_{I'}e,\ \langle V\rangle_Ie\big\rangle\ \le\ CQ^{2}\,|J|\,\langle\langle V\rangle_Je,e\rangle.\tag{X}$$

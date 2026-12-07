@@ -3,8 +3,11 @@
 Referee 1 of 2. Audited files: `main.tex` (md5 36407df22aa9c1a7f324f26256a20af2, 802 lines) and `main.pdf` (md5 a70506fb7003e310676a7630e3c5a90d,
 19 pages). Line numbers below refer to `main.tex`. Scratch code: `paper/dirichlet-convex/code_audit1/`.
 
-Status of this file: **in progress** (first save 2026-12-07 09:31 UTC: independent derivations only; second save 09:40 UTC: comparison for
-items 1, 2, 3, 6).
+Status of this file: **complete** (saves 2026-12-07 09:31 UTC: independent derivations only; 09:40 UTC: comparison for items 1, 2, 3, 6;
+09:59 UTC: §§3–7 and the verdict).
+
+**Verdict: PASS WITH MINOR REVISIONS** (required changes R1–R4 in §7). Independent derivations: item 1 VALID, item 2 VALID, item 3 VALID,
+item 6 VALID.
 
 ## 1. Independent derivations (STATUS items 6, 1, 2, 3), written before reading the paper's proofs
 
@@ -172,9 +175,252 @@ Difference from my derivation: none of substance (the paper proves the lattice c
   1/J ≤ 1/(2γJ) from γ ≤ ½). Every inequality checked; the strict inequality < 1/(γJ) holds.
 - (b) (lines 518–530): J = ⌊R|v₁|⌋ − 1 ≥ R|v₁|/2 under R|v₁| ≥ 4; ‖(j+ξ₁)β − ξ₂‖ < 1/(γJ) ≤ C_v/R; ζ = ξ + n − tv = (0, ξ₂ + m − (j+ξ₁)β),
   |t| ≤ (J − ½)/|v₁| < R; h(ξ+n) ≤ b|t| + a|ζ| ≤ (1 + C_v)(ab)^{1/2}; S ≥ (ab)^{1/4}/(π(1+C_v)^{3/2}); and with (6.2),
-  ρ ≥ (a/b)^{1/4}/(3.5745·√6·π·(1 + C_v)^{3/2}) with 3.5745√6π = 27.50685 < 27.51 ≤ 28. All checked. The paper takes J ≈ R|v₁|/1 with the
-  one-sided range j ∈ {0, …, J−1} and keeps the slack factor 3/2 in C_v; my centred choice of j gives H ≤ (ab)^{1/2}(¾ + 17/(16γ)), which also implies
-  the stated bound. The weakening relative to the hostile-checked (28(2C_v+2)^{3/2})^{−1} is in the right direction: (1 + C_v)^{3/2} < (2C_v + 2)^{3/2}.
+  ρ ≥ (a/b)^{1/4}/(3.5745·√6·π·(1 + C_v)^{3/2}) with 3.5745√6π = 27.50685 < 27.51 ≤ 28. All checked. The paper takes J = ⌊R|v₁|⌋ − 1 ≥ R|v₁|/2
+  with the one-sided range j ∈ {0, …, J−1}, and absorbs the resulting factor 2 (1/(γJ) ≤ 2/(γ|v₁|R)) with slack into C_v = 3/(γ|v₁|); my centred
+  choice of j gives H ≤ (ab)^{1/2}(¾ + 17/(16γ)), which also implies the stated bound. The weakening relative to the hostile-checked (28(2C_v+2)^{3/2})^{−1} is in the right direction: (1 + C_v)^{3/2} < (2C_v + 2)^{3/2}.
 - Example (line 532): |q√2 − p|(q√2 + p) = |2q² − p²| ≥ 1 and q√2 + p < (2√2 + ½)q (p < q√2 + ½ strictly, as q√2 + ½ is irrational); so
   γ = (2√2 + ½)^{−1} = 0.300442. v = (1, √2)/√3 is a unit vector with β = √2 and 4/|v₁| = 4√3, so the hypothesis is a/b ≥ 48. Checked
   numerically: min_{q≤2·10⁵} q‖q√2‖ = 0.343146 > γ.
+
+## 3. Line-by-line check of the other proofs
+
+### 3.1 §2, preliminaries (lines 194–259): VALID
+- (2.1), the normalisation D̃_λ(ξ) = λ²1̂_W(−λξ) and the translation invariance of L̃ (line 169): correct.
+- (F1)–(F5) (lines 206–233) are stated with exactly the hypotheses used later: Poisson summation for g ∈ C_c^∞(R²); |J₁(z)| ≤ C_J z^{−1/2} and
+  |J₁(z) − (2/(πz))^{1/2}cos(z − 3π/4)| ≤ C_J z^{−3/2} for z ≥ 1; (F3) 1̂_E(η) = |E|J₁(2πh(η))/(πh(η)) (re-derived from the disc by the linear change
+  of variables, |det| = ab, h(η) = |M^{−1/2}η|); van der Corput's second-derivative estimate; the Erdős–Turán inequality.
+- Lemma 2.2: see §2.1 above.
+
+### 3.2 §3, smoothing and equidistribution (lines 262–309): VALID
+- Lemma 3.1(a), (b): Parseval with 0 ≤ g ≤ 1 and g(k) = 1_{λW}(k) outside the ε-neighbourhood of ∂(λW); L¹ ≤ L² because |Q| = 1. (c): see §2.2.
+- Lemma 3.2(a), (b): density of trigonometric polynomials in θ with L¹(Q) coefficients, then integration by parts on a compact set where the
+  gradient is bounded below. The hypotheses (critical sets null; the compact set avoids the singular points −n) are verified at each use
+  (Lemma 4.2 for Theorem 1.2(ii); ∇h ≠ 0 off 0 for (i)).
+
+### 3.3 §4, Theorem 1.2 (lines 311–421): VALID
+- (4.1), (4.2), §4.1 (pointwise bounds for A and Σ_{n≠0}A(ξ+n)² on Q), Lemma 4.1 with C₁ = C_J/(π√(2π)) and C₂ = C_J/(2π³) (re-derived),
+  Lemma 4.2, Steps 1–8, (i), (iii): see §2.2.
+- Remark 4.3 (off-centre ellipses, where the evenness used in Lemma 4.2 is lost; Problem 10.4) and Remark 4.4: consistent with the proofs.
+
+### 3.4 §5, Theorem 1.3 and Corollaries 1.4, 1.5 (lines 423–477): VALID
+- Line 434: 4√2B₀/π² = 3.0057127 ≤ 3.0058. Line 438: 4√2/π = 1.8006326 ≥ 1.8006.
+- Lower bound (lines 440–452): re-derived; the final constant is (2/(π√6))/(4√2B₀/π²) = π/(4√3B₀) = 0.0864683 (line 452), and
+  2/(π√6) = 0.2598989 is the constant quoted in line 184.
+- Upper bound (lines 455–472): 16ζ(3)/π² = 1.9487013 ≤ 1.9488 (line 461); √(16/3) + 2√1.9488 = 2.3094011 + 2.7919878 = 5.1013889 ≤ 5.1014 and
+  2√3/π = 1.1026578 ≤ 1.1027 (lines 466–468); π/(2√2) = 1.1107207 ≤ 1.1108, 5.1014/(√2·1.8006) = 2.0033514 ≤ 2.0034,
+  1.1027/(√2·1.8006) = 0.4330371 ≤ 0.4331 (line 470); 1.1108 + 2.0034 = 3.1142 ≤ 3.12 and 0.4331 ≤ 0.434 (line 472). The statement (line 112) uses
+  log⁺(a/(2b)) throughout, consistently with the proof and the abstract (line 49).
+- Corollary 1.4 (lines 116–118, 475): a > 2e^{C/0.0864} gives ρ(a,1) ≥ 0.0864·log(a/2) > C, and ρ(a,1) is a limit, so L_λ > C·L̃_λ for large λ.
+- Corollary 1.5 (lines 124–130) and line 178: Theorem 1.2(ii) for the unit disc. The lattice points on the circle |k| = λ change the L¹(Q) norm by
+  at most their number, which is λ^{o(1)}; so the weight given to them and the open/closed distinction do not affect the limit. The
+  normalisation identity in line 178 is a change of variables.
+
+### 3.5 §7, Theorem 1.7 (lines 534–636): VALID
+(The independent derivations of items 7 and 8 belong to referee 2; I checked the proof as written.) (7.1); the signs and phases in the
+two-term asymptotics (F6), which for the disc reduce to 1̂_D(rω) ≈ cos(2πr − 3π/4)/(πr^{3/2}); the constants c±; parts (a)–(c) and the ratio
+bound 1 + (ρ_max/(πρ_min))^{1/2}.
+
+### 3.6 §8, Proposition 1.8 (lines 638–646): VALID.
+
+### 3.7 §9, numerics (lines 648–685)
+- Table 2 agrees with `code/direct.txt` to within 2·10⁻⁴ (rounding). The disc products 0.584, 0.583, 0.584 and the values of (2.0705 − ·)λ^{1/2}
+  lie in [0.543, 0.582] as stated. The ratios 1.6900 and 1.9114 are right. The increments 0.722, 0.710, 0.707, 0.705, 0.705 give
+  0.705/log 4 = 0.5086 per unit of log t. The ratio increments per unit of log t are 0.0438 (t = 1 → 4) and 0.1597 (t = 256 → 1024).
+  The heuristic constants are 2√2/π^{3/2} = 0.5079491 and √π/(2B₀) = Γ(¾)/(2Γ(¼)) = 0.1689946. The rotated-ellipse ratios 1.164 and 1.424 are right.
+- One sentence of line 681 is false as worded (R1): the increment 0.04 lies outside [0.0864, 0.434], and that window bounds
+  liminf/limsup of ρ(t,1)/log t as t → ∞ (as line 714 says correctly), not the increments at finite t.
+
+## 4. Wording, credits, novelty, open problems
+
+### 4.1 Wording and status
+Theorems 1.2, 1.3, 1.6, 1.7, Proposition 1.8 and Corollaries 1.4, 1.5 are stated unconditionally and are proved in full (§§2–3 of this report).
+The value 0.16899 appears only as a question (Problem 10.3) and as "A heuristic (not a proof)" (line 681). The numerics are presented as
+numerics, and Theorem 1.2(i), the moment bounds and Proposition 1.8 are called routine or elementary (line 186). Nothing is overstated apart
+from the sentence in R1.
+
+### 4.2 The reading of the question (lines 66–89; Remark 1.9, line 172)
+The quotation is verbatim (§5.1). The argument for the absolute-constants reading is faithful to the source:
+- the W-dependent comparison was known for polygons before [NP] (items 1) and 2) of §0), so "In particular …" adds the absoluteness, and
+  "the same" refers to it;
+- λ₀ may depend on W, as in [NP];
+- the reformulation through inf_W liminf and sup_W limsup is equivalent.
+
+Remark 1.9 lists the other readings and says correctly what is and is not decided under each.
+
+### 4.3 Credits
+All the required credits are present:
+
+| Credit | Where |
+|---|---|
+| Babenko 1971 preprint and 2018 translation | line 176 (quote from [Ba, §2, Remark 2]); [Ba] |
+| Shapiro 1975 | line 176; [Sh] |
+| Liflyand 2006 survey, 2018 preface | line 176; [Li06], [Li18] |
+| Il'in 1968; Il'in–Alimov 1971 | line 176 |
+| Podkorytov 1977; A. A. and V. A. Yudin 1977; Liflyand–Podkorytov–Skopina 2026 | line 184 |
+| Podkorytov 1984 | line 699 |
+| Yudin 1975; Liflyand–Ramm–Zaslavsky 1996 | lines 176, 184 |
+| Hlawka 1950, Herz 1962 (F6) | line 184 |
+| Erdős–Turán, van der Corput, Bessel asymptotics, Poisson summation | line 184 and (F1)–(F5) |
+
+Two credits need precision:
+- **R2:** the location of the remark in [LPS] is wrong.
+- **R3:** the hypothesis of Yudin's theorem is missing.
+
+One relevant known result is missing: the Gutierrez Gonzales 1993 lower bound (R4).
+
+### 4.4 Novelty (lines 178, 186)
+"As far as we can tell, the following are new …" is justified:
+- The existence of the limit for circular partial sums is called the main open problem in [Li06] (§0.6 and after Theorem 2.2) and in
+  [Li18] (2018); I checked these quotes.
+- [LPS] (2026) leave the sharp lower estimate for diagonal dilations open.
+- The literature search in `targets/dirichlet-convex/audit_hostile.md` §6 found nothing later, and nothing in the full texts I read
+  (`kkr.tex`, [Ba], [Li06], [Li18], [LPS]) contradicts the claim.
+- The Gutierrez Gonzales bound (R4) has order λ^{1/2}, with no factor log(a/b), so it does not affect the novelty of the lower bound in
+  Theorem 1.3.
+- For Theorem 1.7 the paper claims only the comparison constants as new, which is appropriately modest.
+
+### 4.5 Open problems (§10)
+- Problem 10.1 (the lower inequality) and Problem 10.5 (Babenko–Shapiro for m ≥ 3 or α > 0) are presented as open, and line 724 says "we
+  make no claim beyond Corollary 1.5". Line 714 states correctly what Theorem 1.3 gives for Problem 10.3.
+- The discussion after Problems 10.1 and 10.2 omits a known result. By [Li06, Theorem 1.4], Gutierrez Gonzales proved
+  L_N(W) ≥ C·N^{1/2}∫₀^{2π}ρ(φ)^{1/2}dφ for every planar convex set and all large N. Here ρ(φ) is the radius of curvature at the boundary
+  point with outer normal (cos φ, sin φ), and liminf N^{−1/2}L_N = 0 forces ρ = 0 a.e. ([Li06] normalises W ⊂ [−π, π]²; scaling removes
+  this for integer N.) Two consequences:
+  - For every convex W with ρ not a.e. zero and L̃_λ(W) = O_W(λ^{1/2}), [Gu] gives liminf_{N→∞} L_N(W)/L̃_N(W) > 0 along integers N.
+    That is the lower half of Problem 10.2 for such W, including domains outside the three classes named in line 708 and
+    Remark 1.9(1) (for example {x₁⁴ + x₂⁴ ≤ 1}, if L̃_λ = O(λ^{1/2}) there).
+  - For domains such as {x₁⁴ + x₂⁴ ≤ 1} (line 699) positivity of liminf L/L̃ is then not open; what is open is the constant 1 (and
+    uniformity). This is R4; see also O8.
+
+## 5. Citations and the source quotation
+
+### 5.1 The quotation of [NP] (lines 70–80)
+- The quotation is identical (up to whitespace) to `NOTE.md` §1 and to `kkr.tex` lines 1555–1567 (archived file, 1573 lines,
+  md5 cb6810181e5f0008c6c37b22b01bcee4).
+- The misprint ∬_{[−1/2,1/2]} is in line 1559 of the source and is flagged in line 80.
+- The locations are right: §0 starts at line 409, items 1) and 2) are at lines 443–460, the §6 title "What to do with an arbitrary polygon"
+  is at line 1206, and Proposition 2 is at line 1503 with parts I–III; the quoted paragraph follows part III.
+- The paraphrase in line 66 is faithful.
+
+### 5.2 Other quotations
+- [Ba, §2, Remark 2] (English translation): exact.
+- [Li06, §0.6]: exact, including "(see discussion after Theorem 2.2)" and "(see Section 1)". The quote after Theorem 2.2 is exact too, and
+  [Ba2] there is Babenko's preprint.
+- [Li18]: both quotations are exact, except that the second drops its final "?" (O4). [8] is Shapiro's paper and (3.1) is the two-sided
+  bound. [Li18] attributes the lower estimate to [3] (Il'in) and the upper one to [4] (Il'in–Alimov) and Babenko's preprint, as line 176 does.
+
+### 5.3 Theorem numbers and hypotheses
+- [Li06, Theorem 1.1] (two-sided bound for spherical sums, constants depending on n) and [Li06, Theorem 2.2] ([I, Ba2, IA]; Bochner–Riesz
+  means, 0 ≤ α < (n−1)/2): correct.
+- [Li06, Theorem 1.2] is Podkorytov's bound O(√(N₂⋯N_n)(1 + ln(N₁/N₂))) for sets with interval sections. [Li06] attributes it to [P0],
+  which is Podkorytov, Vestnik LGU 1977 no. 7, 79–84, i.e. [Po77]: correct. As printed it allows N₂ ≥ 0, but it needs N₂ ≥ 1, which is
+  the 1 ≤ R₁ of [LPS, Corollary 2] (O6).
+- [Li06, Theorem 6.1] ([P5] = [Po84]): convex domains with Lebesgue constants of order log^p for every p > 2. Correct.
+- [YY, Corollary 2]: [LPS] cite "[15, Cor.2]" ([15] = A. A. and V. A. Yudin 1977) for the same bound. Consistent.
+- [LPS, Corollary 2]: B ⊂ [0,R₁]×⋯×[0,R_d] with 1 ≤ R₁ ≤ ⋯ ≤ R_d and interval sections; in dimension two L_B ≤ C√R₁(1 + ln(R₂/R₁)); [LPS] say
+  it is proved in their [11] = Podkorytov 1977. Correct.
+- [LPS, Proposition 1]: the integral over |x_j| ≤ 2πR_j of |∫_{|u|≤1}e^{i⟨x,u⟩}du| is ≍ √(R₁⋯R_{d−1}) with absolute constants. Correct.
+- **"At the end of §2 of [LPS]" (line 184) is not a valid location.** The sections of [LPS] are not numbered: Introduction; Upper estimates
+  (with subsections Known results and Main result); Sharpness: analysis and discussion. The remark is the penultimate paragraph of the last
+  section: "On the other hand, the logarithmic factor in the latter may be necessary. … Hence, a sharp lower estimate is open even for the
+  case where B is the unit ball, and as R, we consider the family of diagonal matrices in Example 2." The paraphrase is faithful, the
+  location is not (R2). `STATUS.md` lines 34, 98 and 119 repeat "end of §2".
+- **Yudin [Yu75] (line 184).** [Li06, §1.2] and [LPS, Theorem 3] both record the theorem for balanced sets (δx ∈ B whenever x ∈ B and
+  |δ| ≤ 1) whose boundary has finite upper Minkowski measure. The domains of Theorem 1.7 need not be balanced (no central symmetry is
+  assumed). [Li06, Theorem 4.1] (Colzani and Soardi, Trans. Amer. Math. Soc. 266 (1981), 617–627) has no such restriction: it covers every
+  open bounded S with ∂S of finite upper Minkowski measure. For the indicator (m = 0, γ = ½, p = 1 < p_c = 4/3) it gives
+  ‖L_N‖₁ ≤ C·N^{1/2} (R3).
+- [LRZ]: the [LRZ] lower bound is [Li06, Theorem 4.2] in §4; §1 contains the earlier Theorem 1.3 ([L2,3]) with a pointer to Theorem 4.2.
+  "see [Li06, §1]" is acceptable; O7.
+- [CP, Corollary 7.8] and [CP, Lemma 6.5] (line 697), checked against `paper/polygon-lebesgue/main.pdf` (status FINAL):
+  - Corollary 7.8 holds for every polygon and every real λ ≥ 3, with remainder O_W(log λ log log λ).
+  - Lemma 6.5 gives (2s/π³)log²λ + O_W(log λ) for s sides, no two of them parallel.
+
+  Both correct; the title of [CP] matches.
+- Bibliographic data: [Il], [IA], [Sh], [Yu75], [YY], [Po77], [Po84] and [LRZ] agree with the reference list of [Li06], and [Po77], [Yu75], [YY]
+  also with that of [LPS]. [Li06] is "Online Journal of Analytic Combinatorics, Issue 1 (2006), # 5". The five DOIs ([Ba], [Li18], [LPS],
+  [Sh], [Li06]) resolve to the right articles (checked 2026-12-07).
+
+## 6. Build, metadata, code
+- **Build:** three pdflatex passes on a copy in `/tmp/audit1_build` exit with status 0. The final log has no warning, no undefined
+  reference or citation, and no overfull or underfull box. Auxiliary files exist only in `/tmp`; the paper directory has none.
+- **The committed PDF is current.** With SOURCE_DATE_EPOCH set to 2026-12-07 09:19:08 UTC and FORCE_SOURCE_DATE=1 the rebuild is
+  bit-identical to `main.pdf` (md5 a70506fb…). Without them the extracted text is identical.
+- **Metadata:** pdfinfo gives Title = the paper's title, Author = "Curated by Paata Ivanisvili", empty Creator and Producer, and 19 pages.
+  - Line 43 is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, with no address, e-mail or affiliation.
+  - The PDF shows the author line exactly so on page 1 and in the running heads: 11 occurrences, never upper-cased.
+- **Acknowledgment (line 727):** identical, character for character, to the closing line of all 41 other papers in `paper/`.
+  `main.tex` contains no other company or product names.
+- **Code:** `code/constants.py` and `code/direct.py` were rerun single-threaded (taskset -c 0; OMP/OPENBLAS/MKL threads = 1) from copies in
+  `/tmp`. Both outputs are identical to `constants.txt` and `direct.txt`; `direct.py` takes 18 s.
+- **My own checks:**
+  - Going from oversampling 8 to 16 changes L_λ by 1.4·10⁻⁴ and 1.7·10⁻⁵ (relative), consistent with "at most 1.5·10⁻⁴ in relative
+    terms" (line 652).
+  - The brute-force value differs from oversampling 8 by 9.4·10⁻⁵ relative but 4.4·10⁻⁴ absolute, so "agrees to 10⁻⁴" holds only in
+    relative terms (O3).
+  - Oversampling 4 vs 8 differs by up to 6·10⁻⁴.
+- **Hygiene:** `code/` contains only the four committed files; scratch files are in `/tmp` and `code_audit1/` (one file, 1.2 kB).
+
+## 7. Verdict
+
+**PASS WITH MINOR REVISIONS.**
+
+Independent derivations: item 1 (Theorem 1.2 for every orientation) **VALID**; item 2 (Theorem 1.6(a), (6.1), (6.2)) **VALID**; item 3
+(Theorem 1.6(b), Lemma 6.1, the √2 example) **VALID**; item 6 (Lemma 2.1) **VALID**. The verified core and §§5, 7, 8 are correct as written.
+
+### Required changes
+- **R1 (line 681).**
+  - Replace: "The increments of the ratio per unit of $\log t$ increase from $0.04$ (between $t=1$ and $t=4$) to $0.16$ (between $t=256$
+    and $t=1024$), well inside the window $[0.0864,0.434]$ of Theorem~\ref{thm:axis}."
+  - With: "The increments of the ratio per unit of $\log t$ increase from $0.04$ (between $t=1$ and $t=4$) to $0.16$ (between $t=256$ and
+    $t=1024$); the last value lies well inside the window $[0.0864,0.434]$ that Theorem~\ref{thm:axis} gives for the $\liminf$ and the
+    $\limsup$ of $\rho(t,1)/\log t$ as $t\to\infty$."
+- **R2 (line 184).**
+  - Replace: "At the end of \S2 of \cite{LPS} the authors remark"
+  - With: "At the end of the last section of \cite{LPS} (``Sharpness: analysis and discussion''; the sections of \cite{LPS} are not
+    numbered) the authors remark".
+  - Also update `STATUS.md` (lines 34, 98, 119) accordingly.
+- **R3 (line 184).**
+  - Replace: "(upper bounds: Yudin \cite{Yu75}; lower bounds:"
+  - With: "(upper bounds: Yudin \cite{Yu75} for balanced domains, that is, $\delta x\in W$ whenever $x\in W$ and $|\delta|\le1$, and
+    Colzani and Soardi \cite{CoS} for every bounded open set whose boundary has finite upper Minkowski content, see \cite[\S1.2 and
+    Theorem~4.1]{Li06}; lower bounds:"
+  - Add between [Ba] and [CP]:
+    `\bibitem[CoS]{CoS} L.~Colzani and P.~M.~Soardi, \emph{$L^p$ norms of certain kernels on the $N$-dimensional torus}, Trans. Amer.
+    Math. Soc. \textbf{266} (1981), no.~2, 617--627, \url{https://doi.org/10.1090/S0002-9947-1981-0617555-7}.`
+    (data from the DOI metadata record; scope as recorded in [Li06, Theorem 4.1]).
+  - Acceptable alternative without a new reference: "(upper bounds: Yudin \cite{Yu75} for balanced domains, see \cite[\S1.2]{Li06};
+    for the other domains of Theorem~\ref{thm:smooth} they follow from (F6) and Theorem~\ref{thm:smooth}(c); lower bounds:". In that
+    case also delete "In Theorem~\ref{thm:smooth} the orders are classical, as said above;" in line 186 or qualify it "for balanced
+    domains".
+- **R4 (lines 697, 699, 708, bibliography): cite the Gutierrez Gonzales lower bound.**
+  - (a) In line 697, after "In all our computations $L_\lambda>\tL_\lambda$ (Section~\ref{sec:numerics})." insert: "Gutierrez Gonzales
+    \cite{Gu} proved that $L_N(W)\ge CN^{1/2}\int_{S^1}\rho(\omega)^{1/2}\dd\omega$ for every convex body $W$ and all sufficiently large
+    $N$, with a constant $C>0$, where $\rho(\omega)$ is the radius of curvature of $\partial W$ at the point with outer normal $\omega$,
+    defined for almost every $\omega$ (see \cite[Theorem~1.4]{Li06}). This bounds $L_N(W)$ below by a multiple of $N^{1/2}$ unless
+    $\rho=0$ almost everywhere, but it does not compare $L_N(W)$ with $\tL_N(W)$."
+  - (b) In line 699, replace "The simplest open cases are" with "The simplest cases in which the inequality with $c=1$ is open are".
+  - (c) In line 708, after "with $C^\infty$ boundary of positive curvature." insert: "For the lower half see also the bound of \cite{Gu}
+    quoted after Problem~\ref{prob:lower}."
+  - (d) Add after [DLMF]:
+    `\bibitem[Gu]{Gu} E.~Gutierrez Gonzales, \emph{A lower bound for two-dimensional Lebesgue constants}, Vestnik S.-Peterburg. Univ.
+    Ser.~I Mat. Mekh. Astronom. 1993, no.~2, 119--121 (Russian); English transl. in Vestnik St. Petersburg Univ. Math. \textbf{26}
+    (1993), no.~2, 69--71.`
+    (data: zbMATH 0831.42004 and the reference list of [Li06]; the spelling "Gonzales" is as in both; I could not consult the paper itself.)
+
+### Optional suggestions
+- **O1 (Theorem 1.6(a), line 137; proof ending at line 502).** The exact angular integral ∫_{S¹}h^{−3} ≤ 2π/(ab²) (§1.3) gives the sharper
+  ρ ≤ 1.1108 + 0.4432(a/b)^{1/2}.
+- **O2 (Theorem 1.6(b), lines 518–530).** A centred range of j, with J = ⌈|v₁|(a/b)^{1/2}⌉, gives H ≤ (ab)^{1/2}(¾ + 17/(16γ)) (§1.4).
+  This removes the factor |v₁|^{−3/2} from the constant, under the same hypothesis.
+- **O3 (line 652).** "agrees to $10^{-4}$" → "agrees to $10^{-4}$ in relative terms"; the absolute difference is 4.4·10⁻⁴.
+- **O4 (line 176).** End the second [Li18] quotation with its "?": "…of $\Lambda(N,\alpha)/N^{\frac{m-1}2-\alpha}$?''".
+- **O5 (line 243).** Say why the set is closed: "(closed in $U$ because all derivatives of $F$ vanish at a limit point of such points,
+  so that $F$ vanishes near it by analyticity)".
+- **O6 (line 184).** Podkorytov's bound needs $\lambda b\ge1$ (as in [LPS, Corollary 2], 1 ≤ R₁). As stated it fails when λb → 0 with λa
+  fixed, although the consequence for ρ(a,b) is unaffected.
+- **O7 (line 184).** "see \cite[\S1]{Li06}" → "see \cite[Theorems~1.3 and 4.2]{Li06}".
+- **O8 (§10).** It may be worth checking whether [Gu] settles part of Problem 10.1 for some classes of domains. If its constant is
+  absolute and L̃_λ(W) ≤ C′λ^{1/2}∫ρ^{1/2}(1 + o(1)) with an absolute C′, the two together would give the lower inequality with the
+  absolute constant C/C′. For domains such as {x₁⁴ + x₂⁴ ≤ 1} the second bound should follow from (F6) away from the flat points.
+  Podkorytov's 1991 almost-everywhere asymptotics for convex curves ([P7] in [Li06]) may be relevant.

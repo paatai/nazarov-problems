@@ -124,4 +124,7 @@ into a single pair).
 ## Follow-up (2026-12-07 01:01 PT)
 Paper FINAL (`paper/green-potential/`, 19 pp.). Constructor B launched on Problem 8.3 of the paper ((8.4) for weights in (R4), via the graded
 perturbation U of sketch S3 in `audit_hostile.md`); output `constructor_B.md`.
+- 2026-12-07 02:13 PT: constructor B finished (`constructor_B.md`, unaudited): (R4) counterexample (H bounded, ‖H₀‖ = ∞, (8.2), (8.3), (8.5), (8.6) fail)
+  by an explicit graded perturbation of the pair of Theorem D; conditional only on the final paper's Prop. 7.3 and Lemma 7.4. Hostile audit
+  (`audit_hostile_B.md`) and blind reconstruction (`blind_reconstruction_B.md`) launched.
 

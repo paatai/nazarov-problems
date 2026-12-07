@@ -97,8 +97,33 @@ class DTree:
             out.append(y)
         return np.concatenate(out)
 
+    def _embed(self, y, odd):
+        """Vector indexed by parents (generations 0..N-1) -> S-vector supported on children 2p+odd."""
+        x = np.zeros((self.n, 2))
+        for k in range(self.N):
+            x[self.offs[k + 1] + odd:self.offs[k + 2]:2] = y[self.offs[k]:self.offs[k + 1]]
+        return x
+
+    def _restrict(self, x, odd):
+        y = np.zeros((int(self.offs[self.N]), 2))
+        for k in range(self.N):
+            y[self.offs[k]:self.offs[k + 1]] = x[self.offs[k + 1] + odd:self.offs[k + 2]:2]
+        return y
+
+    def cousin_op(self):
+        """R_c f = sum_{I in S_{<N}} <f>_{I_{++}} 1_{I_{-+}}: averages over S-child 2p+1, target S-child 2p."""
+        A = self.avg
+        D = np.concatenate(A['SVmh'])
+        Dodd = np.concatenate([D[self.offs[k + 1] + 1:self.offs[k + 2]:2] for k in range(self.N)])
+        Di = np.linalg.inv(Dodd)
+        GVa = lambda v: MV(Dodd, self._restrict(self.gram('S', A['SV'], self._embed(MV(Dodd, v), 1)), 1))
+        GWb = lambda v: MV(Di, self._restrict(self.gram('S', A['SW'], self._embed(MV(Di, v), 0)), 0))
+        return GWb, GVa
+
     def op(self, name):
         """Return (GW_B matvec, GV_A matvec, Dv blocks) in the scaled coordinates."""
+        if name == 'R_c':
+            return self.cousin_op()
         A = self.avg
         spec = {'L_S': ('S', 'S'), 'L_S+': ('P', 'P'), 'L_S-': ('M', 'M'),
                 'R_-+': ('P', 'M'), 'R_+-': ('M', 'P'), 'Pi': ('H', 'S')}[name]
@@ -115,7 +140,7 @@ class DTree:
     def lanczos(self, name, k=80, seed=0):
         GW, GV = self.op(name)
         rng = np.random.default_rng(seed)
-        v = rng.standard_normal((self.n, 2))
+        v = rng.standard_normal((int(self.offs[self.N]) if name == 'R_c' else self.n, 2))
         Gv = GV(v); nv = np.sqrt(np.sum(v * Gv)); v, Gv = v / nv, Gv / nv
         Vs, GVs, al, be = [v], [Gv], [], []
         for j in range(k):

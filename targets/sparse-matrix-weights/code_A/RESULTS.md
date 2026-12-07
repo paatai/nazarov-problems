@@ -57,5 +57,15 @@ N=12 | L_S:  3.4895 (slope  3.901) | L_S+:  1.1253 (slope  0.988) | R_-+:  4.839
 N=14 | L_S:  3.5556 (slope  3.952) | L_S+:  1.1044 (slope  0.979) | R_-+:  5.2512 (slope  7.720) | Pi:  4.0301 (slope  6.420)
 N=16 | L_S:  3.6098 (slope  3.990) | L_S+:  1.0880 (slope  0.973) | R_-+:  5.6618 (slope  8.536) | Pi:  4.4307 (slope  7.235)
 ```
+Cousin transfer R_c f = sum_{I in S_<N} <f>_{I++} 1_{I-+} (`python3 dptv_tree.py 1e6 2,4,...,14 0.45 R_c,L_S 80`; validated vs dense, rel. err. 5e-15):
+```
+N= 2 | R_c:  4.1190
+N= 4 | R_c:  6.3159 (slope  8.513)
+N= 6 | R_c:  8.2290 (slope 12.055)
+N= 8 | R_c: 10.0028 (slope 15.324)
+N=10 | R_c: 11.7138 (slope 18.558)
+N=12 | R_c: 13.3942 (slope 21.796)
+N=14 | R_c: 15.0580 (slope 25.041)
+```
 q = 0 (commuting averages), L_S only: N=4,8,12,16 -> 2.7812, 2.8760, 2.9167, 2.9375 (slopes 2.971, 2.998, 3.000).
 Validation: tree Lanczos vs dense eigenvalues agree to relative error < 1e-14 (Q=1e3, N=4, all six operators).
