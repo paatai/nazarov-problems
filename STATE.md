@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
+- leja-complex (N162): writer running (bc-e3767350…).
 - sphere-skeletons (N069): writer running (bc-4e482457…).
 - dilation-lifting (N104): paper written (21 pp.; 13 beyond-the-list items); paper audits running (bc-4440c5f2…, bc-48504563…).
 
@@ -164,10 +165,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   monotone Busemann ratio |IK|^n ≤ |K|^{n−1}|I²K| ⇒ every star body with I^m K = TK is a centred ellipsoid (modulo MSY) — full answer to
   Lutwak's question if verified; global attraction for convex bodies; dichotomy for star bodies; open: no escape (Lemma M).
   Hostile (bc-0dee2f76…), blind (bc-fcd39886…): running.
-- leja-complex (P129-Q1 / N162, polynomial growth of Lebesgue constants of Leja points in ℂ beyond the disk): constructor A (11:19 PT;
-  unaudited): Möbius transfer of the AN Key Lemma; polynomial Λ_n for all regular compact subsets of circles (incl. τ-Leja on 𝕋; arcs < π:
-  O(n^{13/4})), and for the disc with any interior x_0; AN-form Key Lemma fails in ℂ (identity proved, growth numerical); open: CKL_sep beyond
-  circles. Hostile (12:49 PT): no fatal error (6 minor fixes; F1 q ≥ 2 in Prop. 4.1); new AFAWCT. Blind (bc-f127e80c…): running.
+- leja-complex (P129-Q1 / N162, polynomial growth of Lebesgue constants of Leja points in ℂ): **N162 PARTIAL** (hostile + blind; 11:54 PT):
+  Möbius transfer of the AN Key Lemma; polynomial Λ_n for τ-Leja on every regular compact subset of a circle (τ-Leja on 𝕋, arcs, Cantor
+  subsets; O(n^{13/4}) for arcs < π) and for the disc with any interior x_0; AN-form Key Lemma fails in ℂ (Sudler identity; unbounded modulo
+  Hauke's computer-assisted bound). New AFAWCT. Open: general uniformly perfect K (CKL_sep). Paper writer running (bc-e3767350…).
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)

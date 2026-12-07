@@ -3226,6 +3226,8 @@ problems:
   - potential theory
   - Green function
   - Sudler products
+  recorded: 2026-12-07 11:52 PT
+  recorded_commit: 7228f26
 - id: N163
   slug: schwartz-convergent-interpolation-formula-for-su
   title: Schwartz-convergent interpolation formula for supercritical pairs

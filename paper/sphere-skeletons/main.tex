@@ -18,6 +18,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
+\raggedbottom
 
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\R}{\mathbb{R}}
@@ -170,39 +171,39 @@ For small $N$ and for several families we can identify realised types.
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[scale=0.9,every node/.style={font=\small}]
+\begin{tikzpicture}[scale=0.82,every node/.style={font=\footnotesize}]
 \begin{scope}[shift={(0,0)}]
 \draw[thick] (0.5,0) circle (0.5); \draw[thick] (-0.5,0) circle (0.5);
 \fill (0,0) circle (2pt);
 \node at (0,-1.3) {(1) figure-eight};
 \end{scope}
-\begin{scope}[shift={(3.2,0)}]
+\begin{scope}[shift={(2.95,0)}]
 \fill (0,0.8) circle (2pt); \fill (0,-0.8) circle (2pt);
 \draw[thick] (0,0.8)--(0,-0.8);
 \draw[thick] (0,0.8) .. controls (-1,0.6) and (-1,-0.6) .. (0,-0.8);
 \draw[thick] (0,0.8) .. controls (1,0.6) and (1,-0.6) .. (0,-0.8);
 \node at (0,-1.3) {(2) theta};
 \end{scope}
-\begin{scope}[shift={(6.4,0)}]
+\begin{scope}[shift={(5.9,0)}]
 \fill (0,0.8) circle (2pt); \fill (0,-0.8) circle (2pt);
 \draw[thick] (0,0.8) .. controls (-1,0.6) and (-1,-0.6) .. (0,-0.8);
 \draw[thick] (0,0.8) .. controls (1,0.6) and (1,-0.6) .. (0,-0.8);
 \draw[thick] (0,0.8) .. controls (-0.5,0.0) and (0.5,0.0) .. (0,0.8);
 \node at (0,-1.3) {(3) digon with a loop};
 \end{scope}
-\begin{scope}[shift={(9.6,0)}]
+\begin{scope}[shift={(8.85,0)}]
 \fill (-0.4,0) circle (2pt); \fill (0.4,0) circle (2pt);
 \draw[thick] (-0.4,0)--(0.4,0);
 \draw[thick] (-0.85,0) circle (0.45); \draw[thick] (0.85,0) circle (0.45);
 \node at (0,-1.3) {(4) dumbbell};
 \end{scope}
-\begin{scope}[shift={(12.8,0)}]
+\begin{scope}[shift={(11.8,0)}]
 \draw[thick] (0.5,0) circle (0.5); \draw[thick] (-0.5,0) circle (0.5);
 \fill (0,0) circle (2pt); \fill (0,0.8) circle (2pt);
 \draw[thick] (0,0)--(0,0.8);
 \node at (0,-1.3) {(5) pendant outside};
 \end{scope}
-\begin{scope}[shift={(16,0)}]
+\begin{scope}[shift={(14.75,0)}]
 \draw[thick] (0.5,0) circle (0.5); \draw[thick] (-0.5,0) circle (0.5);
 \fill (0,0) circle (2pt); \fill (0.55,0) circle (2pt);
 \draw[thick] (0,0)--(0.55,0);
@@ -528,7 +529,11 @@ at $z_0$, which gives the formula. At a critical point the Euclidean and the sph
 \end{proof}
 
 \begin{remark}\label{rem:degmax}
-The hypothesis of nondegeneracy in the last statement cannot be dropped. For $A=\{1/\sqrt3,-1/\sqrt3,i,-i\}$ we have $p(z)=z^4+\frac23z^2-\frac13$ and $R(z)=(3z^3+z)/(z^2-1)$, so $R(0)=0$ and $R'(0)=-1$. Expanding $\log|p|=\log\frac13+\Re\log(1-2z^2-3z^4)$ and $-2\log(1+|z|^2)$, one finds, with $z=x+iy$,
+The hypothesis of nondegeneracy in the last statement cannot be dropped. For the configuration $A=\{1/\sqrt3,-1/\sqrt3,i,-i\}$ we have
+\[
+p(z)=z^4+\tfrac23z^2-\tfrac13,\qquad R(z)=\frac{3z^3+z}{z^2-1},\qquad R(0)=0,\qquad R'(0)=-1 .
+\]
+Expanding $\log|p|=\log\frac13+\Re\log(1-2z^2-3z^4)$ and $-2\log(1+|z|^2)$, one finds, with $z=x+iy$,
 \[
 U_A(z)-U_A(0)=-4x^2+32x^2y^2-4x^4-4y^4+O(|z|^6),
 \]
@@ -688,7 +693,64 @@ Let $\Delta$ be a small closed disc centred at $m$ such that each $\gamma_k$ cro
 
 \section{Numerical evidence}\label{sec:numerics}
 
+The computations in this section were made with two independently written programs. They are evidence only and are not used in any proof.
+
+\emph{Method.} In the first program the critical points are the solutions of $\bar z=R(z)$, computed as roots of the polynomial equation $R^*(R(z))=z$ of degree $(N-1)^2+1$ in several random charts and polished by Newton's method; a configuration is accepted only if the numbers of maxima and saddles, classified by $|R'|\lessgtr1$ (Lemma~\ref{lem:hess}), satisfy $S-M=N-2$. Separatrices are integrated on $S^2\subset\R^3$ with an adaptive Runge--Kutta method until they enter small discs around the maxima or the points of $A$ on whose boundaries the flow was checked to point inward. The rotation system at each maximum is read off from the crossing points of the separatrices with these discs, and a sample is accepted only if the resulting map has exactly $N$ faces, each containing exactly one point of $A$, consistently with the endpoints of the descending separatrices. The second program finds critical points both by Newton's method on $S^2$ from a Fibonacci grid and by the polynomial method, integrates separatrices with a Dormand--Prince method of order $8$, and performs the same consistency checks. Samples are either uniform or \emph{clustered}, that is, a random subset of a uniform sample is shrunk towards one of its points; clustering produces more maxima.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$N$ & samples & rejected & $M$ histogram (uniform samples) & types seen & non-simple $G_A$\\
+\midrule
+3 & $20000+10000$ & 0 & $1{:}\,19167$, $2{:}\,833$ & 2 (of 2) & 0\\
+4 & $20000+10000$ & 0 & $1{:}\,18214$, $2{:}\,1766$, $3{:}\,16$, $4{:}\,4$ & 6 (of 6) & 0\\
+5 & $15000+10000$ & 1 & $1{:}\,12896$, $2{:}\,2026$, $3{:}\,73$, $4{:}\,5$ & 14 (of 25) & 0\\
+6 & $10000$ & 1 & $1{:}\,8107$, $2{:}\,1799$, $3{:}\,86$, $4{:}\,7$ & 31 & 0\\
+7 & $6000$ & 40 & $1{:}\,4583$, $2{:}\,1275$, $3{:}\,96$, $4{:}\,6$ & 70 & 0\\
+8 & $3000$ & 63 & $1{:}\,2099$, $2{:}\,761$, $3{:}\,71$, $4{:}\,6$ & 114 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Random samples, first program. ``Samples'' gives the numbers of uniform and clustered configurations; rejected configurations (failures of the critical-point stage) are excluded. In the column ``types seen'' the number in parentheses is the number of duals of connected simple maps on $N$ vertices.}
+\label{tab:mc}
+\end{table}
+
+\emph{Results.} Table~\ref{tab:mc} summarises the first program. In about $10^5$ accepted configurations with $3\le N\le8$ we found no loop saddle, no pair of saddles joining the same two points of $A$, and no local maximum of degree $1$ or $2$; that is, the zero graph was always simple. For $N=3$ only the figure-eight and the theta graph occurred. For $N=4$ exactly six types occurred, the duals of the six connected simple maps on four vertices: besides the four types of Theorem~\ref{thm:families}, the map with two vertices of degrees $3$ and $5$ (three parallel edges and a loop; its dual is a triangle with a pendant edge) and the map with three vertices of degrees $3,3,4$ (the dual of $K_4$ minus an edge). The second program, run on $3000$ configurations with $N=3$ and $2000$ with $N=4$ ($70\%$ uniform, $30\%$ clustered), confirmed this: all $80$ configurations with $N=3$ and $M=2$ gave the theta graph, and the $123$ configurations with $N=4$ and $M\ge2$ gave $D_4$ ($92$ times), the map with degrees $3,5$ ($29$ times) and the dual of $K_4$ minus an edge ($2$ times). The second program also searched for configurations with many maxima, starting from perturbations of minimisers of the logarithmic energy, for $4\le N\le20$. It found no violation of $M\le2N-4$, and the largest values of $M$ found were
+\[
+\begin{array}{c|ccccccccccccccccc}
+N&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18&19&20\\\hline
+M&4&5&8&7&10&11&12&11&20&15&16&16&20&19&22&20&26
+\end{array}
+\]
+so that $M=2N-4$ was attained only for the Platonic values $N=4,6,12$.
+
 \section{Open problems}\label{sec:open}
+
+The main open problem behind Question~12.6 is whether almost every configuration is Morse--Smale; by Corollary~\ref{cor:conditional} this would follow from Conjecture~\ref{conj:P}. The next problem is the exact list for $N=3$.
+
+\begin{conjecture}\label{conj:three}
+$\cT_3$ consists of the figure-eight and the theta graph.
+\end{conjecture}
+
+By Theorem~\ref{thm:small}(c), Conjecture~\ref{conj:three} is equivalent to the statement that for $N=3$ and $M=2$ the skeleton has no loop, since the four other maps of Figure~\ref{fig:six} have loops and theta is the only loopless map among the six. The following elementary fact may be useful.
+
+\begin{remark}\label{rem:jordan}
+Let $A$ be Morse--Smale and let $C\subset K_A$ be a Jordan curve formed by closed edges, for example a loop. Each basin is connected and disjoint from $C$, so it lies in the component of $S^2\setminus C$ that contains its point of $A$, and $K_A$ has zero area. By Theorem~\ref{thm:structure}(b),(c), each component of $S^2\setminus C$ has area $4\pi k/N$, where $k\ge1$ is the number of points of $A$ in it (Theorem~\ref{thm:structure}(f) gives $k\ge1$ for loops). For $N=3$ a loop therefore bounds a disc of area $4\pi/3$ containing exactly one point of $A$.
+\end{remark}
+
+The numerical evidence of Section~\ref{sec:numerics} suggests the following question.
+
+\begin{question}\label{q:simple}
+For which $N\ge3$ is the zero graph $G_A$ simple for every Morse--Smale configuration of $N$ points, that is, without loop saddles and without two saddles joining the same two points of $A$? For which $N$ is $\cT_N$ equal to the set of duals of connected simple maps on $N$ vertices?
+\end{question}
+
+By Theorem~\ref{thm:structure}(d), $G_A$ is simple if and only if $K_A$ has no isthmus and no edge cut of size two, that is, $K_A$ is $3$-edge-connected. This would imply that every vertex of $K_A$ has degree at least $3$ (a vertex of degree $2$ without a loop is cut off by its two edges, and a vertex of degree $2$ with a loop forces $N=2$ by Theorem~\ref{thm:structure}(f)), hence $M\le2N-4$ (Remark~\ref{rem:general}(c)), and it would give Conjecture~\ref{conj:three} and $|\cT_4|\le6$. For the planar flow of the Gaussian entire function, pairs of saddles joining the same two zeros occur with positive probability~\cite[Theorem~B]{Iva1}. Configurations of $N$ points on the sphere that imitate the planar example at a small scale might produce such pairs when $N$ is large, so we do not expect a positive answer for all $N$. For $N=4$, Theorem~\ref{thm:families} realises four of the six duals of connected simple maps, and the other two were observed numerically; a proof that they are realised, and that no other type occurs, would determine $\cT_4$.
+
+\begin{question}\label{q:max}
+For which $N\ge5$ is there a Morse--Smale configuration with $M=2N-4$, that is, with all vertices of $K_A$ of degree $3$? Equality holds for $N=3,4,6,12$ (Theorem~\ref{thm:crit}(d)), and the numerical search of Section~\ref{sec:numerics} found it for no other $N\le20$.
+\end{question}
+
+Finally, Holden, Peres and Zhai showed that the expected number of maxima is of order $N/\log N$~\cite[Theorem~4]{HPZ21}, so for large $N$ most vertices of the skeleton have large degree. It would be interesting to describe the typical local structure of the skeleton, for instance the distribution of the degree of a typical vertex, as $N\to\infty$.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
