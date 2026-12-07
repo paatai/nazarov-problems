@@ -208,3 +208,20 @@ lower bounds and their ranges, but it does not say "only": a range of validity i
 - `code/` is unchanged.
 - Kept in /tmp only: the PDFs and page images of [Ha] and [RS], the Crossref record and the publisher's page for [McS], the
   interval-arithmetic check of 0.0254/0.0359, and the build log.
+
+## Round 2 (after the re-reviews; 21:40 PT)
+Paper audit 1 re-review: PASS (md5 ecc1437b…). Paper audit 2 re-review: PASS WITH MINOR REVISIONS, one required change R4′.
+
+| | `main.tex` (md5, lines) | `main.pdf` (md5, pages) |
+|---|---|---|
+| round 1 | `ecc1437b8fcde7c068700461dcb888a8`, 778 | `15d16723649ff1c37d212d75e5812386`, 15 pp. |
+| round 2 | `2b9e69e521b93df3c9033f6daef94595`, 778 | `6596f0f401912ec412d92a49c2451482`, 15 pp. |
+
+**R4′ (audit 2; l. 53, 114, 129).** Rahman–Stankiewicz's Lemma A′ [RS, (1.5)] improves the coefficient bound of [Ha, Lemma 1] used on p. 129 of
+[Ha] to |b_k| ≤ (√(n/2))^k ρ₀^k (k > 1); with Theorem 6′ (e√10 in place of e√20), Hayman's deduction gives (√5−1)/(4e√5) = 0.050839… > 0.0508
+instead of (√5−1)/(4e√10) = 0.03594… (ratio to Hayman's (√5−1)/(8e√5) = 0.02541…: exactly 2). Changes: l. 53 'the value $0.0359$ that his proof gives
+with a refinement of' → 'the value $0.0508$ that his proof gives with the refinements of'; l. 114: the sentence on [RS] now cites Lemma A′ and Theorem 6′,
+[Ha, pp. 129–130], the value (√5−1)/(4e√5) > 0.0508 and δ = 0.0508; l. 129 'or $0.0359$ with the refinement of' → 'or $0.0508$ with the refinements of'.
+No other change. Improvement factors over the previous constants: 0.26/0.0508 ≈ 5.1, 0.3358/0.0508 ≈ 6.6. Three pdflatex passes: no warnings, no
+over/underfull boxes, no '??'; auxiliary files removed; metadata unchanged (Author 'Curated by Paata Ivanisvili', Creator/Producer empty).
+

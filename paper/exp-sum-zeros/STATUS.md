@@ -19,7 +19,7 @@ Numbering as in the compiled paper. Theorems A–E in §1.3 summarize the result
 
 | Item | Statement | Status |
 |---|---|---|
-| §1 | problem, verbatim quotes, known results (Tijdeman, Voorhoeve, Nazarov's Lemma 4.2, Khovanskii–Yakovenko Theorem 2, Langer, Hayman's Theorem 7 with 0.025, and 0.0359 from Hayman's deduction with Rahman–Stankiewicz's Theorem 6′), statements, novelty | — |
+| §1 | problem, verbatim quotes, known results (Tijdeman, Voorhoeve, Nazarov's Lemma 4.2, Khovanskii–Yakovenko Theorem 2, Langer, Hayman's Theorem 7 with 0.025, and 0.0508 from Hayman's deduction with Rahman–Stankiewicz's Lemma A′ and Theorem 6′), statements, novelty | — |
 | Lemma 2.1, Lemma 2.2 | zeros of order ≤ m−1 for m distinct frequencies; every p ∈ 𝓔_n uses n distinct frequencies of the closed unit disc; (P) ⟺ (P′) with the same δ | elementary |
 | Prop. 2.3 | n = 2: N_p(D) ≤ ⌈2r/π⌉, attained by sin z; (P) for n = 2 iff δ ≤ π/2 | KNOWN (elementary); verified list |
 | Cor. 2.4, Ex. 2.5 | collinear spectra: (P′) with δ = π/2 via Langer's lemma, sharp | KNOWN (Langer; Nazarov Lemma 1.3); verified list |
@@ -27,7 +27,7 @@ Numbering as in the compiled paper. Theorems A–E in §1.3 summarize the result
 | Lemmas 3.1–3.2, Thm. 3.3, Remark 3.5 | Turán's lemma and its interval version; N ≤ g(K)(n−1) + C_K r for all K > 1; K = 6 gives Nazarov's 4(n−1)+7r; two slips in Nazarov's proof of Lemma 4.2; Voorhoeve's 2(n−1)+(4/π)r is better at ε = 1 | KNOWN argument (Nazarov), re-optimised; verified list (F3) |
 | Cor. 3.4 = Thm. D | N ≤ (1+ε)(n−1) + C(ε)r; (P) for l ≥ εn with δ(ε) | routine, not found stated; verified list (credit to Nazarov's argument) |
 | Lemmas 4.1, 4.2, Thm. 4.3 = Thm. E, Remark 4.4, Lemmas 4.5, 4.6 | Newton–Hermite; HCIZ for complex arguments; zero criterion Φ_Λ(x) = 0; factorisation p = C∏(w−a_j)g(w); Weingarten second moments, Lipschitz constant 2√n s | HCIZ classical; criterion new as a stated tool as far as we can tell; verified list (F5) |
-| Lemmas 5.1–5.2, Thm. 5.3, Cor. 5.4 = Thm. A | RMS spread ≤ 0.26 ⟹ no p ∈ 𝓔_n vanishes on the n points; every open disc of radius 0.26 has ≤ n−1 zeros (Hayman: 0.025; 0.0359 with Rahman–Stankiewicz) | NEW as far as we can tell; verified list; constants in `code/concentration_constants.txt` |
+| Lemmas 5.1–5.2, Thm. 5.3, Cor. 5.4 = Thm. A | RMS spread ≤ 0.26 ⟹ no p ∈ 𝓔_n vanishes on the n points; every open disc of radius 0.26 has ≤ n−1 zeros (Hayman: 0.025; 0.0508 with the refinements of Rahman–Stankiewicz) | NEW as far as we can tell; verified list; constants in `code/concentration_constants.txt` |
 | Cor. 5.5 | further zero after n−1 zeros; 0.26 n/√(n−1) after an (n−1)-fold zero; N = n−1 in D(ā, 0.24√n) if s_a ≤ 0.1 | immediate from Thm. 5.3; **beyond the verified list**, checked by both paper audits |
 | Prop. 5.6 | Cor. 5.4 for Hayman's quasi-polynomials (divided-difference approximation + Hurwitz) | audit fix F4; **beyond the verified list**, blind-checked by paper audit 1 |
 | Prop. 5.7, Thm. 5.8 | SU(n) log-Sobolev constant 2/n ⟹ for s(x) ≤ 0.3358, \|e^{−in x̄ λ̄}Φ_Λ(x) − 1\| < 0.99978, so \|Φ_Λ(x)\| > 2.2·10⁻⁴\|e^{in x̄ λ̄}\|; radius 0.3358 in the second statement of Thm. 5.3, in Cor. 5.4 and in the displayed inequality of Cor. 5.5 (statement reworded after paper audit 2, R1) | NEW as far as we can tell; **beyond the verified list**, blind-checked by paper audit 1; `code/sun_constants.txt` |
@@ -72,9 +72,9 @@ The revisions requested by the two paper audits (`AUDIT_paper_1.md`, `AUDIT_pape
 ## References
 Twenty items. Checked against the sources (kept in `/tmp`, not in the repository): [Ha] Hayman 1973, Theorem 7 (max{0.025,
 0.15n^{-1/2}}), Theorem A (Tijdeman) and p. 118; [KY] Theorem 2, (1.10a)–(1.10c), §3.3 with Voorhoeve's bound (3.4), §3.4
-(Chebyshev excess question); [RS] title, volume, pages, and Theorem 6′ (pp. 166–167), which inserted into Hayman's
-deduction of Theorem 7 [Ha, p. 130] gives (√5−1)/(4e√10) > 0.0359 in place of 0.025 (RS do not discuss Theorem 7;
-checked during the revision, see `REVISIONS.md`); [McS] (1.2), (1.3), and the issue "no. 3–4" (the publisher lists
+(Chebyshev excess question); [RS] title, volume, pages, Lemma A′ (1.5) and Theorem 6′ (pp. 166–167), which inserted into Hayman's
+deduction of Theorem 7 [Ha, pp. 129–130] give (√5−1)/(4e√5) > 0.0508 in place of 0.025 (RS do not discuss Theorem 7;
+checked during the revisions, see `REVISIONS.md`); [McS] (1.2), (1.3), and the issue "no. 3–4" (the publisher lists
 Vol. 67, No. 3/4; Crossref lists issue 3); [MM] Lemma 16, Theorem 15 and its proof (constants 6/N on U(N), 2/N on SU(N),
 Hilbert–Schmidt metric), Corollary 17 (exp(−Nt²/(12L²))), appendix conventions; [Na1] Russian text against
 `catalog/papers/P004.md`, DOI from `NOTE.md`; [Na2] archived `paper.tex`: Lemma 1.3, (1.2), §4.1, Lemma 4.2 and its proof (lines 4642–4677), lines 4773–4792; [DLMF] 10.9.4,
@@ -112,3 +112,4 @@ the outputs. Rerun again after the revision, unchanged: exit code 0, outputs byt
   `code/` unchanged. Awaiting confirmation by both auditors.
 - 2026-12-06 21:25 PT: re-reviews requested from both paper auditors (revised main.tex md5 ecc1437b…, main.pdf md5 15d16723…).
 - 2026-12-06 21:35 PT: paper audit 1 re-review (round 1, md5 ecc1437b…): **PASS** — the diff against the audited version is exactly the 13 hunks of `REVISIONS.md`; its R1 applied (l. 693, 0.3358, both bounds named; β(0.267) > 0 and 1 − B(0.3358) = 2.207·10⁻⁴ rechecked); audit 2's R1 (B(0.3358) = 0.9997793 < 0.99978, rerun), R3 and R4 (0.02542 → 0.035949, ratio exactly √2; no overstated factor) correct; optional changes correct, no new unproven claim; fresh build byte-identical to the committed PDF; metadata and writing rule fine. Paper audit 2 re-review pending.
+- 2026-12-06 21:40 PT: paper audit 2 re-review (round 1, md5 ecc1437b…): **PASS WITH MINOR REVISIONS** — R1–R3, audit 1's R1 and all optional changes correct; no new claims; clean build. One remaining change R4′ (correcting its own R4): Rahman–Stankiewicz's Lemma A′ also improves the coefficient bound Hayman uses on p. 129, so with Theorem 6′ Hayman's argument gives (√5−1)/(4e√5) > 0.0508, not 0.0359. Applied by the coordinator (round 2, `REVISIONS.md`): 0.0359 → 0.0508 at l. 53, 114, 129 with the Lemma A′ wording; main.tex md5 2b9e69e5…, main.pdf md5 6596f0f4…, 15 pp., clean 3-pass build; confirmations of the round-2 version requested from both auditors.

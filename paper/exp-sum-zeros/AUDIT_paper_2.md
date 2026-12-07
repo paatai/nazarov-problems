@@ -525,3 +525,145 @@ The abstract's "This improves the constant $0.025$ in a theorem of Hayman (1973)
   0.0359 in the comparison with Hayman.
 - **O8 (line 168, novelty).** After R3, the novelty sentence could add that part (b) of Theorem B is also a
   consequence of Theorem 5.8.
+
+## Re-review (round 1)
+
+Version checked: `main.tex` md5 ecc1437b8fcde7c068700461dcb888a8 (778 lines) and `main.pdf` md5
+15d16723649ff1c37d212d75e5812386 (15 pp.), as committed. `code/` has not changed since the audited commit, and all 12
+md5 sums are as before. I compared the revised `main.tex` with the audited version (md5 b6dc0a4b…, 776 lines) by a
+line diff and read every changed passage in context. I also read `REVISIONS.md` and `AUDIT_paper_1.md`. Line numbers
+in this section refer to the revised `main.tex`; theorem numbers are those of the compiled PDF (Corollary 5.4 is the
+disc statement, Corollary 5.5 the displayed inequality). Scratch work is in `/tmp/aud2/rr1`.
+
+### Verdict: **PASS WITH MINOR REVISIONS**
+
+R1–R3 and audit 1's R1 are applied correctly. The optional changes are correct, and no new mathematical claim was
+added. The build, the PDF, the metadata and the writing rule are in order.
+
+One change remains required, R4′ below. It corrects the value 0.0359 that I supplied in R4. Hayman's proof with the
+refinements of Rahman and Stankiewicz gives 0.0508, not 0.0359, because their Lemma A′ also applies to the coefficient
+bound in Hayman's deduction.
+
+### R1–R4
+
+- **R1 (Theorem 5.8, l. 506; proof, l. 510): applied correctly.**
+  - The statement now claims three things for s(x) ≤ 0.3358: |e^{−in x̄ λ̄}Φ_Λ(x) − 1| < 0.99978 and
+    |Φ_Λ(x)| > 2.2·10⁻⁴|e^{in x̄ λ̄}|; the non-vanishing statement; and Corollary 5.4 and the displayed inequality of
+    Corollary 5.5 with 0.3358.
+  - The first claim is Proposition 5.7(c) with s = 0.3358, applied to the Y of (4.2). There Σ_j(x_j − x̄) = 0 and
+    ‖x − x̄‖² = n s(x)² ≤ n(0.3358)². The rest follows exactly as for Theorem 5.3 and Corollaries 5.4 and 5.5.
+  - The unproved bound 0.127 is no longer claimed.
+  - I reran `code/sun_constants.py` from a copy, and its output is byte-identical to `sun_constants.txt`. It gives
+    B(0.3358) ∈ [0.9997793067, 0.9997793067] < 0.99978, so 1 − B(0.3358) > 2.2069·10⁻⁴ > 2.2·10⁻⁴.
+  - The other places that cite Theorem 5.8 (l. 129, 140, 563, 693, 696) use only the radius 0.3358 or the bound
+    1 − B(0.3358).
+- **R2 (§8, l. 693): applied correctly.**
+  - The new text says that "what we lack for $s_a>0.3358$ is a lower bound for $|g(0)|$". It then gives
+    |g(0)| ≥ β(0.267) > 0 for s_a ≤ 0.267 (Lemma 5.2) and |g(0)| ≥ 1 − B(0.3358) > 2.2·10⁻⁴ for s_a ≤ 0.3358
+    (Proposition 5.7(c)).
+  - Both bounds hold. With ā = 0, g(0) = E e^{iY} for w = (a_1, …, a_{n−1}, 0), where Σ_j w_j = 0 and
+    ‖w‖² = (n−1)s_a² ≤ n s². This holds with s = 0.267 and with s = 0.3358, so no monotonicity in s is needed.
+  - `concentration_constants.txt` prints β(0.267) > 0.
+  - "What we lack" is accurate: B(s) < 1 holds slightly beyond 0.3358, and the text claims nothing there.
+- **R3 (Theorem B(b)): applied correctly at all four places.**
+  - The four places are the abstract (l. 53), the attribution (l. 131, "Theorem 6.1, Remark 6.2, Theorem 6.3"),
+    part (b) (l. 135), and the new paragraph after Theorem B (l. 140).
+  - "n ≥ 64" now occurs only together with the quantitative bound 0.0755 (l. 140 and l. 526), which needs it.
+  - The new paragraph is correct. φ is the function of Theorem 6.1(i), φ(u) = E e^{iu⟨t,λ⟩}, so φ(0) = 1, and λ̄ is
+    the mean of the frequencies, as at l. 362.
+  - For the larger radius, take s_a = 0 in the displayed inequality of Corollary 5.5 with 0.3358. A zero w ≠ a then
+    needs |w − a| > 0.3358 n/√(n−1) ≥ 0.3358√n > 0.29√n, as stated in Remark 6.2(2).
+- **R4 (l. 53, 114, 129): applied as I specified, but my value 0.0359 is too small; see R4′.**
+  - The statements in the revised text are literally true, and no improvement factor is overstated. The paper states
+    no factor for its own constants, and "by a factor of about √2" for the constants of [RS] is accurate.
+  - However, Hayman's deduction can use both refinements of [RS], not only Theorem 6′. I checked the steps below on
+    the page images of both papers.
+  - [Ha, p. 129]: Hayman bounds the coefficients of P(D) = ∏(D − ω′_ν) by his Lemma 1: |b_k| ≤ Δ′^k n^{k/2} for
+    k ≥ 2, where Δ′ ≤ 2Δ and b₁ = 0. On p. 130 he takes t₀ = α/(2Δn^{1/2}) with α = (√5−1)/2, so that
+    Σ t₀^k|b_k| < Σ_{k≥2} α^k = 1. Theorem 6 then gives the radius n^{1/2}t₀/(e√20) = α/(4e√5Δ).
+  - [RS, p. 166]: their Lemma A, (1.3)–(1.4), is Hayman's Lemma 1 word for word. Their Lemma A′, (1.5), improves the
+    conclusion to |b_k| ≤ (√(n/2))^k ρ₀^k for k > 1. It is proved in [RS] as Theorem 1 (the equivalent form (1.8),
+    p. 167), by induction on k with a separate argument for n = 2, 3, and it is sharp for k = 2.
+  - So on p. 129 one may use |b_k| ≤ (2Δ)^k(n/2)^{k/2} = (Δ√(2n))^k and take t₀ = α/(Δ√(2n)). Theorem 6′, with
+    radius t₀√n/(e√10), then gives at most n − 1 zeros in |z − z₀| ≤ α/(e√20Δ) = (√5−1)/(4e√5Δ).
+  - In interval arithmetic (mpmath.iv, 40 digits), (√5−1)/(4e√5) = 0.0508396883… > 0.0508. This is exactly twice
+    Hayman's (√5−1)/(8e√5) = 0.0254198…. Either refinement alone gives (√5−1)/(4e√10) = 0.0359490…, the value now
+    in the paper.
+  - Consequently "We did not find a further improvement of Theorem 7 of [Ha]" (l. 114) is inaccurate, because the
+    further factor √2 is in [RS] itself. The abstract and l. 129 present 0.0359 as the value obtained with the
+    refinement of [RS], while the same paper gives 0.0508.
+  - RS's Theorem 2 also has sharp bounds for k ≤ 4: |b₂| ≤ n/2, |b₃| ≤ n/3, |b₄| ≤ (n² ± 2n)/8. Inserting them as
+    well would improve the deduced value slightly; my numerical estimate is about 0.055 for n ≥ 37. That would be a
+    new optimization rather than one of RS's stated refinements. So the replacement text below names the two results
+    it inserts and claims no optimality.
+
+### Audit 1's R1
+
+Applied correctly (l. 693). It is the same point as my R2. The threshold is now 0.3358, Proposition 5.7(c) is cited,
+and the β-bound of Lemma 5.2 is named with its range. This also settles audit 1's O5.
+
+### Optional changes
+
+- **O1(a) (l. 691): correct.** (P′) gives N_p(D(ā,R)) ≤ (n−1) + R/δ ≤ (n−1) + (r+R)/δ for every a, so the
+  strengthened question follows from (P′) with K = 1/δ. Together with the direction already in the text, this makes
+  it a reformulation of (P). The added "to Question 8.2" removes an ambiguity that the new clause would otherwise
+  create.
+- **O2(i) (l. 693): correct.** For |w₀| ≤ 1, D(0,R) ⊂ D(w₀,R+1). Jensen's formula on |w − w₀| = e(R+1), where
+  |g| ≤ B₂(1)e^{1+e(R+1)}, gives the displayed bound unchanged.
+- **O4 (l. 561): correct.** F is decreasing for n ≥ 3, because n/(n−1), √n/(n−1) and e^{1/(12(n−1))} decrease and
+  1 − 2c√n/(n−1) > 0. Also F(3) ≤ 0.34286616 (`contour_constants.txt`).
+- **O5 (l. 419 and l. 703): correct, and matches the script.**
+  - The last grid point is T = t* + 8 + ⌊256(32 − t*)⌋/256 ∈ (40 − 1/256, 40], and the grid is dyadic.
+  - The tail bound ∫_T^∞ e^{−t}dt is used after the tail condition is rechecked at T.
+  - The script prints every check listed at l. 703: β(0.267) > 0, 3.06 at s = 0.26, 0.28 at s = 0.1, 0.13 at
+    s = 0.05, and δ > 0.1535.
+- **O6 (l. 291): correct.**
+- **O7, second half (abstract, l. 53):** the form is correct, but the value must become 0.0508 (R4′). The first half
+  was not applied, and the reason given is acceptable.
+- **Audit 1's O3 (l. 701): correct.** `concentration_constants.py` used 32.1 s of CPU time here (55 s of wall time on
+  a loaded machine). The other five scripts took 0.2–5.1 s each.
+- The suggestions not applied (my O1(b), O2(ii), O3 and O8; audit 1's O1, O2 and O4) are optional, and the reasons
+  given in `REVISIONS.md` are acceptable.
+- **No new mathematical claim.** Every changed statement restates, or follows immediately from, results already proved
+  in the paper:
+  - the explicit bound in Theorem 5.8;
+  - the paragraph after Theorem B;
+  - the two lower bounds for |g(0)| in §8;
+  - F(n) ≤ F(3) in Remark 6.2(1);
+  - the converse in §8.
+
+  The one exception is the literature consequence δ = 0.0359 (l. 114). It is true, but R4′ must update it.
+
+### Build, PDF, metadata, writing rule
+
+- **Build.** Three pdflatex passes on a copy in `/tmp/aud2/rr1/build` each exit with 0 and give 15 pages. There are
+  no warnings, no undefined references or citations, and no overfull or underfull boxes. The only "warning" string in
+  the log is the `infwarerr` banner, and the PDF text contains no "??".
+- **PDF currency.** The pdftotext outputs of the rebuilt PDF and of the committed PDF are identical. The two files are
+  byte-identical once /CreationDate, /ModDate and /ID are removed. So the committed PDF is current.
+- **Metadata.** The Title is unchanged. The Author is exactly "Curated by Paata Ivanisvili", and Creator and Producer
+  are empty.
+- **Writing rule.** A case-insensitive search of `main.tex` and of the PDF text finds only two hits: the prescribed
+  acknowledgment sentence, and the false positive "Mathematical" in the DLMF entry. The acknowledgment is at l. 712,
+  the last line before the bibliography (which starts at l. 714); this report does not reproduce it. `REVISIONS.md`
+  and `STATUS.md` contain only generic words.
+- **Code.** All six scripts were rerun from a copy. Each exits with 0, and every output is byte-identical to the
+  committed `.txt` file.
+
+### Required change R4′ (replaces the value 0.0359 from my R4)
+
+- **l. 114.** Replace the text from "They do not discuss Theorem~7 of \cite{Ha}, but" to the end of the item
+  ("…improvement of Theorem~7 of \cite{Ha}.") by:
+```latex
+They do not discuss Theorem~7 of \cite{Ha}. Hayman deduces the constant $0.025$ \cite[pp.~129--130]{Ha} from his Lemma~1 and his Theorem~6. Their Lemma~A$'$ is \cite[Lemma~1]{Ha} with $(n/2)^{k/2}$ in place of $n^{k/2}$, and their Theorem~6$'$ has the same hypotheses as \cite[Theorem~6]{Ha}, with $e\sqrt{10}$ in place of $e\sqrt{20}$. With these two results, Hayman's deduction gives $(\sqrt5-1)/(4e\sqrt5)>0.0508$ in place of $(\sqrt5-1)/(8e\sqrt5)\approx0.0254$. So the case $l=1$ holds with $\delta=0.0508$. We did not find a further improvement of Theorem~7 of \cite{Ha}.
+```
+- **l. 129.** Change "or $0.0359$ with the refinement of Rahman and Stankiewicz" to "or $0.0508$ with the
+  refinements of Rahman and Stankiewicz".
+- **l. 53 (abstract).** Change "and the value $0.0359$ that his proof gives with a refinement of Rahman and
+  Stankiewicz (1974)" to "and the value $0.0508$ that his proof gives with the refinements of Rahman and Stankiewicz
+  (1974)".
+- **Afterwards.**
+  - Recompile with three pdflatex passes and commit the new `main.pdf`.
+  - In `STATUS.md` (l. 22, 30 and 76), replace 0.0359 by 0.0508 and mention Lemma A′ next to Theorem 6′.
+  - Nothing else needs to change. The paper's 0.26 and 0.3358 still improve on 0.0508, and the paper states no
+    improvement factor and need not state one.

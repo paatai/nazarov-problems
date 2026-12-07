@@ -13,6 +13,11 @@ Status of this file: FINAL (proofs complete in §§0–3; §5 numerics are evide
 | R2 | **VALID** | conjugate by $V_{-r}$: $\Psi_r=V_{-r}\Phi'+\varepsilon W$ with $\Phi'$ p.b.a. concentrating at $-1$; $\liminf\operatorname{dist}\ge(d_\Phi^p+\varepsilon^pd_W^p)^{1/p}$ (dual test functions), $\limsup\|H\|\le(d_\Phi^p+\varepsilon^p\|H_W\|^p)^{1/p}$ (compactness of $H_W$ + weak limits + 3-term Hölder) |
 | R3 | **VALID** | p.b.a. + weird $\Rightarrow$ every dual extremal function has rank $\ge2$ a.e. $\Rightarrow s_1(\Phi(\zeta))=s_2(\Phi(\zeta))$ a.e. $\Rightarrow\|\Phi(\zeta)-\Phi_0(\zeta)\|\ge\frac12$ a.e. |
 
+Numerical evidence (§5, evidence only): R1 identities hold to $10^{-14}$; the R3 pointwise bound $\frac12$ is attained and never beaten. BNP's
+weird functions have $1-\|H_U\|\le0.024$. For R2, the $2\times2$ family $\Phi_0+V_rU$ is still respectable at $r=0.99$. In the $3\times3$
+block family of Remark 2.6 (exact finite-$r$ Hankel ceiling), the transition to weird is seen between $r=0.98$ and $0.985$
+($p=2.5$ and $p=4$), and is certified, up to the numerical $\|H_U\|$, for $1-r<7.3\cdot10^{-5}$.
+
 ---
 
 ## 0. Conventions and the BNP facts used (hypotheses checked in the TeX)
@@ -337,13 +342,14 @@ optimization is seeded with the rank-one function $fg^t$ built from the Hankel m
 | 2.5, (0.3,0.3) | 0.98 | 1.306166 | 1.370855 | 1.427519 | 1.370855 | $-2\cdot10^{-13}$ | 0.000 | 0.501 |
 | 2.5, (0.3,0.3) | 0.99 | 1.308649 | 1.353472 | 1.404530 | 1.353472 | $-3\cdot10^{-13}$ | 0.000 | 0.491 |
 | 4, (0.2,0.2) | 0.98 | 1.224390 | 1.282733 | 1.384163 | 1.282733 | $-2\cdot10^{-10}$ | 0.000 | 0.493 |
+| 4, (0.2,0.2) | 0.99 | 1.213861 | 1.255486 | 1.352331 | 1.255486 | $-5\cdot10^{-10}$ | 0.000 | 0.484 |
 
-*Reading.* Still numerically respectable at $r=0.99$: the optimal dual function has rank one (the mechanism (F6) of respectability), and
+*Reading.* Still numerically respectable at $r=0.99$ for both $p$: the optimal dual function has rank one (BNP Thm 4.4 (iv)), and
 the Hankel maximizer puts about half of its $q$-mass on the spike arc, close to the share $1/(1+\|H_U\|^p)\approx0.51$ dictated by the
 equality case of the three-term Hölder inequality in Prop. 2.5. The common value $d=\|H\|$ keeps approaching $1.319508$, with local exponent
 increasing from $0.42$ ($r\in[0.9,0.95]$) to $0.60$ ($r\in[0.98,0.99]$); at $r=0.99$ it is still $0.049$ above the asymptotic Hankel ceiling
-$1.304063$, so for this $2\times2$ family the splitting asserted by R2 occurs beyond $r=0.99$, out of reach of these grids. The block family
-below shows the crossing explicitly.
+$1.304063$ ($p=4$: $1.255486$ vs. $1.184031$), so for this $2\times2$ family the splitting asserted by R2 occurs beyond $r=0.99$, out of
+reach of these grids. (A run at $r=0.995$ was stopped: too slow on the shared machine.) The block family below shows the crossing explicitly.
 
 **5.6 Explicit crossing for the block family of Remark 2.6** ($m=n=3$; `check_R2_block.py`, `check_R2_block.out`). $\mathrm{LB}(r)$ by adaptive
 quadrature with the cancellation-free form $P_r(e^{it})=\delta(2-\delta)/(\delta^2+4(1-\delta)\sin^2\frac t2)$, $\delta=1-r$, and breakpoints
@@ -365,8 +371,41 @@ of length $\asymp(1-r)^{1/2}$, not through the $(1-r)^{1/p}|\zeta+1|^{-2/p}$ tai
 $\Phi+\varepsilon V_rW$ ($\Phi$ the $3\times3$ copy of $\Phi_0$) is weird. This is certified up to the numerical value of $\|H_U\|$, which is the
 only uncertified input (a lower estimate; all restarts agree to $10^{-15}$). $r_0$ is only a sufficient threshold: $\mathrm{LB}$ is not
 optimized over all dual functions. Sanity check of Remark 2.6 (`check_R2_block_hankel.py`, `check_R2_block_hankel.out`): Hankel estimates for
-$\Psi_r$ ($p=2.5$, $(0.3,0.3)$, $\varepsilon=1$) are $1.000000,\,1.051804,\,1.178540,\,1.212948$ at $r=0,0.5,0.9,0.95$, all $\le T=1.304063$
-($r=0$: $\Psi_0=\operatorname{diag}(U,\bar z)$ is respectable, $d=\|H\|=1$).
+$\Psi_r$ ($p=2.5$, $(0.3,0.3)$, $\varepsilon=1$) are $1.000000,\,1.051804,\,1.178540,\,1.212948,\,1.258379$ at $r=0,0.5,0.9,0.95,0.99$, all
+$\le T=1.304063$ ($r=0$: $\Psi_0=\operatorname{diag}(U,\bar z)$ is respectable, $d=\|H\|=1$).
+
+*Where the block family actually turns weird* (`check_R2_block_dual.py`, `check_R2_block_hankel.py`, `diag_block_dual.py`; outputs
+`check_R2_block_dual*.out`, `check_R2_block_hankel*.out`, `diag_block_dual.out`). For block-diagonal $\Psi$ the dual problem may be restricted to
+block-diagonal $G=\operatorname{diag}(G_1,g_2)$: the pinching $G\mapsto\frac12(G+J_1GJ_2)$, $J_i=\operatorname{diag}(I,-I)$, preserves $H^{p'}_0$ and
+$\langle\Psi,G\rangle$ and does not increase $\|G(\zeta)\|_{\mathbf S_1}$. So $\mathrm{LB}_{blk}$ below, the optimized block dual
+($G_1$, $g_2$ polynomials of degree $K=\lfloor16/(1-r)\rfloor$, $M\ge16K$), is a certified lower bound for $d$, and $d$ is the supremum of
+such bounds. Moreover,
+$\Psi_r$ is respectable iff some block-diagonal dual extremal has a $2\times2$ block of rank $\le1$. One direction pinches a rank-one dual
+extremal (BNP Thm 4.4 (iv)). For the other, write $G_1=zuv^t$, $g_2=z\gamma$ and put $f=(u,\alpha)$, $g=z(v,\beta)$ with $\alpha$ outer,
+$|\alpha|^2=|\gamma||u|/|v|$, $\beta=\gamma/\alpha$. Then $|f||g|=|u||v|+|\gamma|$ pointwise, the off-diagonal blocks pair to $0$ with $\Psi_r$, and
+the entries are in $N^+\cap L^{p'}=H^{p'}$ (Smirnov). Hankel estimates use $N=\lfloor16/(1-r)\rfloor$, $M=32768$, decoupled seeds plus 2–8
+random restarts, and up to 20000 L-BFGS iterations. "$\sigma_2$ share" $=\int s_2(G_1)/\int(s_1+s_2)(G_1)$ for the optimized $G_1$.
+
+| $p$, $(a,b)$ | $r$ | two-block LB | $\mathrm{LB}_{blk}$ | HL | $\mathrm{LB}_{blk}-\mathrm{HL}$ | $\sigma_2$ share | $\|\Psi_r\|_p$ |
+|---|---|---|---|---|---|---|---|
+| 2.5, (0.3,0.3) | 0.5 | 1.017294 | 1.051803 | 1.051804 | $0$ | – | 1.121955 |
+| 2.5, (0.3,0.3) | 0.9 | 1.098390 | 1.178539 | 1.178540 | $0$ | – | 1.240194 |
+| 2.5, (0.3,0.3) | 0.95 | 1.134880 | 1.212947 | 1.212948 | $0$ | $\approx0$ | 1.264445 |
+| 2.5, (0.3,0.3) | 0.98 | 1.178862 | 1.243494 | 1.243494 | $0$ | $3.8\cdot10^{-9}$ | 1.285184 |
+| 2.5, (0.3,0.3) | 0.985 | 1.191293 | 1.250780 | 1.250377 | $4.0\cdot10^{-4}$ | $4.7\cdot10^{-2}$ | 1.289875 |
+| 2.5, (0.3,0.3) | 0.99 | 1.207557 | 1.260437 | 1.258379 | $2.1\cdot10^{-3}$ | $8.5\cdot10^{-2}$ | 1.295399 |
+| 4, (0.3,0.3) | 0.98 | 1.121775 | 1.145915 | 1.145915 | $0$ | $3.3\cdot10^{-9}$ | 1.169778 |
+| 4, (0.3,0.3) | 0.985 | 1.128850 | 1.150107 | 1.149879 | $2.3\cdot10^{-4}$ | $4.6\cdot10^{-2}$ | 1.172444 |
+| 4, (0.3,0.3) | 0.99 | 1.137819 | 1.155648 | 1.154492 | $1.2\cdot10^{-3}$ | $8.3\cdot10^{-2}$ | 1.175580 |
+
+*Reading.* Up to $r=0.98$ the optimized dual meets the Hankel estimate, so $d=\|H\|$, and the $2\times2$ block of the optimal dual has rank
+one: respectable. Between $r=0.98$ and $r=0.985$ the picture changes for both $p$. The certified $\mathrm{LB}_{blk}$ exceeds every Hankel
+estimate found: $1.250377$ ($r=0.985$) and $1.258379$ ($r=0.99$) are reproduced with 8 random restarts, the latter also at two
+resolutions. The gap grows ($4\cdot10^{-4}\to2\cdot10^{-3}$ for $p=2.5$), and a genuine second singular value appears in the dual's $2\times2$
+block (largest $s_2$ $0.08$–$0.09$ at $r=0.985$ and $0.13$–$0.15$ at $r=0.99$, against $s_1\approx0.85$). (The singular-value *ratios* of the
+optimized $G_1$ come out the same for $p=2.5$ and $p=4$; this is unexplained but irrelevant to the bounds, since any admissible $G$
+certifies.) This is the predicted R2 transition, at an accessible $r$: these $\Psi_r$ are numerically **weird**. The only uncertified
+ingredient is that HL is the true Hankel norm: at these $r$, $\mathrm{LB}_{blk}$ is still below the rigorous ceiling $T$.
 
 ## 6. Comparison with the written proof
 Not performed: the task forbids reading `constructor_A.md`. The reconstruction above is independent (level 1). To be compared by the
