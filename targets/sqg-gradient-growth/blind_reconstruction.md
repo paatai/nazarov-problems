@@ -1,4 +1,4 @@
-STATUS (2026-12-07 21:50 UTC, v0.1, in progress): blind reconstruction, LEVEL 1, of claims S1–S4 of `blind_statements.md`.
+STATUS (2026-12-07 21:54 UTC, v1.0, complete): blind reconstruction, LEVEL 1, of claims S1–S4 of `blind_statements.md`.
 Read: `targets/ROLES.md`, `blind_statements.md`, `NOTE.md` §§1–3 only, the P039 sources, and Drivas–Elgindi–Jeong arXiv:2305.09582
 (v3 of 2 Dec 2026, downloaded to /tmp only). Not read: `NOTE.md` §4 and later, `constructor_A.md`, `code_A/`, any audit file.
 Verdicts: S1 VALID · S2 VALID (claimed value confirmed; a larger value is proved) · S3 VALID · S4 VALID WITH FIXES.
@@ -89,9 +89,10 @@ $G_{\mathbb T}(M)\ge\mathcal R(M\Theta_0)\ge\|\nabla\theta^M(S/M)\|_\infty/\|\na
 By Lemma 1, $\Theta^{1/M}(S)\to\Theta(S)$ in $L^2$ (rate $O(1/M)$); by Lemma 2, $\liminf_M\|\nabla\Theta^{1/M}(S)\|_\infty\ge\|\nabla\Theta(S)\|_\infty$.
 $G_{\mathbb T}$ is non-decreasing, so $\liminf=\lim$. $\square$
 
-*The sense of the vanishing-viscosity limit.* For one fixed smooth datum and one fixed $S$ inside the inviscid lifespan: $\sup_{[0,S]}\|\Theta^{1/M}-\Theta\|\le SPe^L/M$
-(in fact convergence holds in $C([0,S];H^k)$ for every $k$ by the standard $H^k$ energy estimate, but this is not needed). It is not uniform in the datum or in
-$S$, and in physical variables it concerns the short time interval $t\in[0,S/M]$ of the critical solution $\theta^M(x,t)=M\Theta^{1/M}(x,Mt)$.
+*The sense of the vanishing-viscosity limit.* For one fixed smooth datum and one fixed $S$ inside the inviscid lifespan: $\sup_{[0,S]}\|\Theta^{1/M}-\Theta\|\le SPe^L/M$.
+(Convergence also holds in $C([0,S];H^k)$, $k\ge3$: for $y=\|w\|_{H^k}$, Leibniz, $H^{k-1}$ being an algebra and $H^k\subset W^{1,\infty}$ give
+$y'\le C_k(A+y)y+\varepsilon A$ with $A=\max_{[0,S]}\|\Theta\|_{H^{k+1}}$, hence $y\le\varepsilon ASe^{C_k(A+1)S}$ on $[0,S]$ once this is $\le1$; this is not needed below.) It is not
+uniform in the datum or in $S$, and in physical variables it concerns the short time interval $t\in[0,S/M]$ of the critical solution $\theta^M(x,t)=M\Theta^{1/M}(x,Mt)$.
 
 **What Drivas–Elgindi–Jeong provide (checked in arXiv:2305.09582v3).** Main text, Theorem 3.10 (verbatim, $\alpha\ge\frac12$; the SQG case is $\alpha=\frac12$,
 $\omega_t+u\cdot\nabla\omega=0$, $u=\nabla^\perp(-\Delta)^{-\alpha}\omega$ on $\mathbb T^2$): *"Assume that $\omega_0$ is odd in $y$ on $\mathbb T^2$, sufficiently close in $L^2$
@@ -113,8 +114,9 @@ $\|\nabla\Theta(S)\|_\infty\ge K\|\nabla\Theta_0\|_\infty$, and Theorem S1 gives
 
 **Why no rate.** (DEJ\*) gives no upper bound on the time $S_K$ needed to reach ratio $K$, nor on $L_K,P_K,H_K$ (§4), nor even which alternative occurs. In
 the global alternative it gives only $\|\nabla\Theta\|_\infty\gtrsim s$, so $L_K\gtrsim S_K^2$ at least, and nothing about $H_K$. So the quantitative transfer of §4
-cannot be fed, and Theorem S1 is purely qualitative. The DEJ conclusion is an $L^1$ statement; the step to $L^\infty$ uses only $|\mathbb T^2|<\infty$ (so the
-argument is specific to $\mathbb T^2$ — no $\mathbb R^2$ analogue is obtained).
+cannot be fed, and Theorem S1 is purely qualitative. The DEJ conclusion is an $L^1$ statement; the step to $L^\infty$ uses $|\mathbb T^2|<\infty$. Lemmas 1–2
+and Theorem S1 have verbatim $\mathbb R^2$ analogues (Schwartz data, $L^2(\mathbb R^2)$), but DEJ provide no inviscid $\mathbb R^2$ datum with unbounded gradient, so
+Corollary S1 is a $\mathbb T^2$ statement only ($G_{\mathbb R}(M)\to\infty$ is not obtained).
 
 ---
 
@@ -158,10 +160,18 @@ applies on $X$; if $\varphi(t_0)=0$ then $\theta\equiv0$ hereafter. If $\|\theta
 **Check of the claimed value.** $m_0=(c_D/(8\alpha_1\sqrt{\alpha_2}))^{2/3}$ with $c_D=\frac{3(\ln2)^2}{14}$, $\alpha_1=\sqrt{2/3}$, $\alpha_2=\frac{5\ln2}\pi$ equals $0.06083$; since
 $m_0<m_*$ the claim as stated is true. The structure is reproduced exactly: if $D\ge c_D|g|^3/m$ and $|S|\le\alpha_1\sqrt{\rho D}+\alpha_2m/\rho$ for all $\rho$, the choice
 $\rho=4\alpha_2m|g|^2/D$ gives $|S||g|^2\le2\alpha_1\sqrt{\alpha_2m}|g|^3+D/4\le D/2$ as soon as $m^{3/2}\le c_D/(8\alpha_1\sqrt{\alpha_2})$. The three constants are valid,
-non-optimised instances of Lemmas 3–4 (normalisation of $D$ as in (F6)): with the weight $s=$ linear ramp $\mathbf 1$-to-$0$ on $[\ell,2\ell]$, the cruder inequality
+non-optimised instances of Lemmas 3–4 (normalisation of $D$ as in (F6)): with the weight $s(r)=0$ on $[0,\ell]$, $(r-\ell)/\ell$ on $[\ell,2\ell]$, $1$ on $[2\ell,\infty)$, the cruder inequality
 $(A-B)^2\ge A^2-2AB$ and $|\partial_e(s|z|^{-3})|\le|\nabla(s|z|^{-3})|$ one gets exactly $c_D=\frac18\frac{(\ln2)^2}{7/12}=\frac{3(\ln2)^2}{14}$; with the linear cut-off
 $\chi=1$ on $[0,\rho]$, $2-r/\rho$ on $[\rho,2\rho]$ in the near/far split of Lemma 4 and the triangle inequality one gets exactly $\alpha_1=\frac1{\sqrt2}(\int\chi^2)^{1/2}=\sqrt{2/3}$
 and $\alpha_2=\frac1{2\pi}\big(6(\ln2-\frac12)+3+4\ln2\big)=\frac{5\ln2}\pi$. (Optimising $\rho$ replaces $8$ by $3\sqrt6\approx7.35$.)
+
+**Remark (a better constant, same method).** Averaging the sharp formula of (F1) over $\rho'$ with the probability weight $-\chi'(\rho'/\rho)/\rho$ gives the smooth split
+$v^T\nabla u\,v=\frac1{2\pi}\big[\int\chi(\frac{|z|}\rho)(v\cdot K)\,v\cdot(g(x+z)-g(x))dz-\int\partial_v\big[(1-\chi(\frac{|z|}\rho))(v\cdot K)\big](\theta(x+z)-c)dz\big]$ for any
+non-increasing Lipschitz $\chi$ with $\chi=1$ near $0$ and $\chi=0$ near $\infty$. With the linear cut-off above and *without* the triangle inequality
+($\partial_v[(1-\chi)(v\cdot K)]=\cos\phi\sin\phi\,\big(3(1-\chi)r^{-3}+\chi'(r/\rho)\rho^{-1}r^{-2}\big)$ for $v=e_1$, and the two terms cancel partly) one gets
+$|S|\le\sqrt{2/3}\sqrt{\rho D}+\alpha_2'm/\rho$ with $\alpha_2'=\frac1\pi\big(\int_1^2\frac{|2t-3|}{t^2}dt+\frac32\big)=\frac{2(1+\ln(8/9))}\pi\approx0.5616$, and with $c_D=\frac{4\pi}{57}$ and the
+optimal $\rho$ the threshold becomes $\big(c_D/(3\sqrt6\,\alpha_1\sqrt{\alpha_2'})\big)^{2/3}\approx0.1340$. Theorem S2 therefore holds with $0.134$ in place of $0.112$
+(not needed for the verdict).
 
 ---
 
@@ -205,6 +215,10 @@ $F^R=|\nabla\theta^R|^2$: $\nabla F^R(\bar x,0)=0$ and $\frac{\partial_tF^R(\bar
 $\|\nabla\theta^R(t)\|_\infty^2\ge F^R(\bar x,t)$ and $F^R(\bar x,0)=\gamma^2=\|\nabla\theta^R_0\|_\infty^2$, we get $\|\nabla\theta^R(t)\|_\infty>\|\nabla\theta^R_0\|_\infty$ for small $t>0$. $\square$
 (For the cut-off datum the right derivative is $\ge\frac M8-\frac43-O(\frac{M+1}R)$; the exact value $\frac M8-\frac43$ is a $\mathbb T^2$ statement.)
 
+*Normalisation remark.* The value $\frac M8-\frac43$ refers to period $2\pi$ and $\Lambda$ with symbol $|k|$, $k\in\mathbb Z^2$. For period $2\pi/\lambda$ the datum
+$\theta_0(\lambda x)$ has right derivative $\lambda(\frac M8-\frac43)$ (scaling $\theta(\lambda x,\lambda t)$), so the threshold $M>\frac{32}3$ is period-independent. At $M=\frac{32}3$
+the first-order rate vanishes and the numerics (§5) show a slightly negative second-order term; S3 says nothing at $M=\frac{32}3$.
+
 ---
 
 ## §4. S4 — explicit transfer; conditional rates: VALID WITH FIXES
@@ -246,9 +260,25 @@ $\mathbb T^2$ is hypothetical; the corollary is conditional.
 
 ---
 
-## §5. Numerics (evidence only)
+## §5. Numerics (evidence only; code in `code_blind/`, single-threaded numpy/sympy/mpmath, runs in < 1 min in total)
 
-(to be filled: spectral check of the S3 rate; tests of Lemmas 3–4 on random trigonometric polynomials; a small-amplitude run for S2.)
+- `constants.py` (exact, sympy; angular integrals by mpmath): $I_1=\frac23$, $I_2=\frac{19}{48}$, $c_D=\frac{4\pi}{57}$; $\int_0^{2\pi}|\cos|=4$, $\int_0^{2\pi}|\sin\cos|=2$, $\int_0^{2\pi}\sin^2=\pi$;
+  $m_*=0.112235964916$; claimed $m_0=0.0608393629943$; the claimed $c_D=\frac{3(\ln2)^2}{14}$, $\alpha_1=\frac{\sqrt6}3$, $\alpha_2=\frac{5\ln2}\pi$ are reproduced *exactly* by the cruder
+  variants described in §2; the linear cut-off with cancellation gives $\alpha_2'=\frac{2(1+\ln(8/9))}\pi=0.5616$ and threshold $0.13396$ (Remark in §2);
+  $\Lambda$-kernel normalisation $\frac1{2\pi}\int\frac{1-\cos z_1}{|z|^3}dz=1$.
+- `s3_rate.py` (S3): at $N=96$ (grid contains $-\frac\pi6,-\frac{5\pi}6$) the maximisers of $|\nabla\theta_0|$ are exactly the four predicted points, $\|\theta_0\|_\infty=M$,
+  $\|\nabla\theta_0\|_\infty=\frac{3\sqrt6}8M$, and the instantaneous rates are $\frac M8-\frac43$ (diagonal) and $-\frac M8-\frac43$ (off-diagonal) to 12 digits for
+  $M=1,8,\frac{32}3,16$. RK4 runs (sup over a $384^2$ spectrally refined grid), Richardson-extrapolated slopes of $\log\|\nabla\theta\|_\infty$ at $0^+$:
+  $M=8$: $-0.333345$ (pred. $-0.333333$); $M=10$: $-0.083353$ ($-0.083333$); $M=\frac{32}3$: $-0.000023$ ($0$); $M=11.5$: $+0.104139$ ($+0.104167$); $M=16$: $+0.666607$ ($+0.666667$).
+- `s2_lemmas.py` (Lemmas 3–4, Prop. 5) on 300 random trigonometric polynomials ($64^2$, exact products) and 23 structured shapes (tanh fronts, products, bumps;
+  $256^2$): smallest observed $D(g)m/|g|^3=0.609$ (proved bound $0.2205$); largest observed $|S|/(3(2\pi)^{-1/3}(Dm)^{1/3})=0.545$ (proved bound $1$); smallest
+  observed critical half-oscillation for the pointwise condition $|S||g|^2\le\frac D2$ at *all* points $1.11$, and at the maximiser of $|g|$ only $2.28$ (proved $0.112$).
+  So the lemmas hold with room to spare, and the method itself (pointwise at all points) cannot certify more than about $1.1$.
+- `s2_run.py`: critical SQG from random data ($64^2$, $t\le2$) with $\frac12\mathrm{osc}\,\theta_0=0.11,1,4$: $\sup|\nabla\theta|$ decreased between all consecutive records
+  in all 12 runs (random data are not designed to grow; this says nothing about $G$ for $M>m_*$).
+- `s1_transfer.py` (S1/S4 mechanism), $\Theta_0=\frac12(f(x_1)-f(x_2))$, $128^2$, $s\le2$: inviscid ratio $\|\nabla\Theta(2)\|_\infty/\|\nabla\Theta_0\|_\infty=1.2252$; the viscous ratios at
+  $s=2$ are $0.9101$ ($M=10$), $1.1883$ ($M=100$), $1.2215$ ($M=1000$), increasing to the inviscid value; $\max_s\|w(s)\|/(\text{Lemma 1 bound})=0.974$–$0.977<1$ (the bound is
+  nearly sharp at small $s$, where $w\approx-\varepsilon s\Lambda\Theta_0$).
 
 ## §6. Flags and comparison
 

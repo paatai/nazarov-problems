@@ -1,0 +1,853 @@
+### KNV 2007 -> W2018766993 | 2006 | Global well-posedness for the critical 2D dissipative quasi-geostrophic equation | cited_by 532
+    all citing works: 529
+  -- search 'gradient growth': 78
+     2011 | Growth rate analysis of scalar gradients in generalized surface quasigeostrophic equations of ideal fluids | https://doi.org/10.1103/physreve.83.036317
+     2025 | Nonlinear nonlocal potential theory at the gradient level | https://doi.org/10.4171/jems/1706
+     2025 | Gradient estimates for parabolic nonlinear nonlocal equations | https://doi.org/10.1007/s00526-025-02957-z
+     2018 | Green function for gradient perturbation of unimodal Lévy processes | https://doi.org/10.19195/0208-4147.37.1.5
+     2018 | Transient growth in stochastic Burgers flows | https://doi.org/10.3934/dcdsb.2018052
+     2010 | Effective degrees of nonlinearity in a family of generalized models of two-dimensional turbulence | https://doi.org/10.1103/physreve.81.016301
+     2023 | 2D Surface Quasi Geostrophic Equations and its Regularity, A Numerical Study | https://doi.org/10.3126/nmsr.v40i1-2.61501
+     2024 | Trend to Equilibrium for Flows With Random Diffusion | https://doi.org/10.1093/imrn/rnae013
+     2021 | Strong solutions to a modified Michelson-Sivashinsky equation | https://doi.org/10.4310/cms.2021.v19.n4.a9
+     2022 | Global solutions of aggregation equations and other flows with random diffusion | https://doi.org/10.1007/s00440-022-01171-8
+     2026 | Characteristics of drift effects arising from nonlinear symmetry of the quasi-geostrophic equation | https://doi.org/10.48550/arxiv.2601.10185
+     2012 | Hölder continuity for a drift-diffusion equation with pressure | https://doi.org/10.1016/j.anihpc.2012.02.003
+     2019 | Modulus of Continuity Method for the Muskat Problem and Fractional Mean Curvature Flow | https://doi.org/10.6082/1b23r-gpm91
+     2013 | The Slightly Supercritical Euler Equations: Smooth Solutions and Vortex Patches | https://doi.org/10.48550/arxiv.1308.1155
+     2025 | 2D surface Quasi Geostrophic (SQG) Equations and its Regularity | https://doi.org/10.3126/jie.v18i1.99577
+     2012 | Lipschitz regularity of solutions for mixed integro-differential equations | https://doi.org/10.1016/j.jde.2012.02.013
+     2016 | Finite time singularity for the modified SQG patch equation | https://doi.org/10.4007/annals.2016.184.3.7
+     2017 | Surface Quasi-Geostrophy | https://doi.org/10.3390/fluids2010007
+     2007 | On the Euler equations of incompressible fluids | https://doi.org/10.1090/s0273-0979-07-01184-6
+     2010 | Regularity and Blow up for Active Scalars | https://doi.org/10.1051/mmnp/20105410
+     2017 | The Mathematical Theories of Diffusion: Nonlinear and Fractional Diffusion | https://doi.org/10.1007/978-3-319-61494-6_5
+     2014 | Regularity for degenerate two-phase free boundary problems | https://doi.org/10.1016/j.anihpc.2014.03.004
+     2025 | Calderón–Zygmund Estimates for the Fractional p-Laplacian | https://doi.org/10.1007/s40818-025-00196-1
+     2014 | Unique Ergodicity for Fractionally Dissipated, Stochastically Forced 2D Euler Equations | https://doi.org/10.1007/s00220-014-2003-3
+     2025 | Well-Posedness for Ohkitani Model and Long-Time Existence for Surface Quasi-geostrophic Equations | https://doi.org/10.1007/s00220-025-05257-x
+     2022 | Active vector models generalising 3D Euler and electron–MHD equations | https://doi.org/10.1088/1361-6544/aca73e
+     2011 | Number of degrees of freedom and energy spectrum of surface quasi-geostrophic turbulence | https://doi.org/10.1017/jfm.2011.310
+     2013 | An analytical, phenomenological and numerical study of geophysical and magnetohydrodynamic turbulence in two dimensions | None
+     2024 | Potential Theory for Nonlocal Drift-Diffusion Equations | https://doi.org/10.1007/s00205-024-02073-w
+     2010 | Quasigeostrophic Dynamics of a Finite-Thickness Tropopause | https://doi.org/10.1175/2010jas3502.1
+     2014 | Recent progress in the theory of nonlinear diffusion with fractional Laplacian operators | https://doi.org/10.3934/dcdss.2014.7.857
+     2024 | On the self-similar blowup for the generalized SQG equation | https://doi.org/10.47749/t/unicamp.2024.1395932
+     2010 | Proceedings of the 35th Sapporo Symposium on Partial Differential Equations | https://doi.org/10.14943/49035
+     2010 | Oscillatory damping in long-time evolution of the surface quasi-geostrophic equations with generalized viscosity: a numerical study | https://doi.org/10.1088/0951-7715/23/12/003
+     2019 | On Singularity Formation of Monotone Flows | None
+     2024 | A linearly implicit energy-stable scheme for critical dissipative surface quasi-geostrophic flows | https://doi.org/10.1063/5.0194869
+     2014 | Asymptotic Stability for some Stratified Stationary Solutions of the Inviscid Incompressible Porous Medium Equation | https://doi.org/10.48550/arxiv.1411.6958
+     2015 | A characterization at infinity of bounded vorticity, bounded velocity solutions to the 2D Euler equations | https://doi.org/10.1512/iumj.2015.64.5717
+     2022 | Lipschitz Continuity of Solutions to Drift-Diffusion Equations in the Presence of Nonlocal Terms | https://doi.org/10.1007/s00021-022-00658-7
+     2020 | Nonuniqueness of Weak Solutions to the 3 Dimensional Quasi-Geostrophic Equations | https://doi.org/10.1137/19m1281009
+     2014 | Self-similar solutions for active scalar equations in Fourier–Besov–Morrey spaces | https://doi.org/10.1007/s00605-014-0659-6
+     2013 | Regularity results for nonlocal parabolic equations | https://doi.org/10.48550/arxiv.1305.5418
+     2019 | Nonuniqueness of Weak Solutions to the SQG Equation | https://doi.org/10.1002/cpa.21851
+     2021 | Invariant Measures and Global Well Posedness for the SQG Equation | https://doi.org/10.1007/s00205-021-01650-7
+     2026 | Norm inflation for the critical SQG equation | https://doi.org/10.1093/imrn/rnag108
+     2011 | Inviscid Models Generalizing the Two-dimensional Euler and the Surface Quasi-geostrophic Equations | https://doi.org/10.1007/s00205-011-0411-5
+     2024 | Semiconvexity estimates for nonlinear integro‐differential equations | https://doi.org/10.1002/cpa.22237
+     2014 | Bounded mean oscillation and the uniqueness of active scalar equations | https://doi.org/10.1090/s0002-9947-2014-06040-6
+     2016 | Nonlocal Diffusion and Applications | https://doi.org/10.1007/978-3-319-28739-3
+     2015 | On a transport equation with nonlocal drift | https://doi.org/10.1090/tran6651
+  -- search 'lower bound': 213
+     2014 | Lower bounds on the mix norm of passive scalars advected by incompressible enstrophy-constrained flows | https://doi.org/10.1088/0951-7715/27/5/973
+     2014 | Heat kernel estimates for critical fractional diffusion operators | https://doi.org/10.4064/sm224-3-3
+     2016 | Critical SQG in Bounded Domains | https://doi.org/10.1007/s40818-016-0017-1
+     2014 | Long Time Dynamics of Forced Critical SQG | https://doi.org/10.1007/s00220-014-2129-3
+     2014 | Bounded mean oscillation and the uniqueness of active scalar equations | https://doi.org/10.1090/s0002-9947-2014-06040-6
+     2024 | Global regularity for critical SQG in bounded domains | https://doi.org/10.1002/cpa.22221
+     2017 | Global regularity for the supercritical active scalars | https://doi.org/10.1007/s00033-017-0810-z
+     2024 | Long time dynamics of electroconvection in bounded domains | https://doi.org/10.1090/tran/9344
+     2020 | Hölder Regularity up to the Boundary for Critical SQG on Bounded Domains | https://doi.org/10.1007/s00205-020-01498-3
+     2026 | The fractional Stefan problem: global regularity of the bounded selfsimilar solution | https://doi.org/10.1007/s13398-026-01924-3
+     2020 | Classical solutions for the 3D quasi-geostrophic system on a bounded domain | https://doi.org/10.1016/j.physd.2020.132362
+     2017 | Nonlocal nonlinear advection-diffusion equations | https://doi.org/10.1007/s11401-016-1071-4
+     2020 | Long time existence of classical solutions for the rotating Euler equations and related models in the optimal Sobolev space | https://doi.org/10.1088/1361-6544/ab86cf
+     2024 | On the Dirichlet Fractional Laplacian and Applications to the SQG Equation on Bounded Domains | https://doi.org/10.48550/arxiv.2409.05209
+     None | LONG TIME DYNAMICS OF FORCED CRITICAL SQG | None
+     2026 | Modulus of continuity]{Modulus of continuity for solutions of non-local heat equations | https://doi.org/10.2139/ssrn.7590342
+     2014 | Dissipation versus quadratic nonlinearity: from a priori energy bound to higher order regularizing effect | https://doi.org/10.1088/0951-7715/27/3/545
+     2018 | Green function for gradient perturbation of unimodal Lévy processes | https://doi.org/10.19195/0208-4147.37.1.5
+     2012 | A General Fractional Porous Medium Equation | https://doi.org/10.1002/cpa.21408
+     2023 | Bypassing Hölder super-critcality barriers in viscous, incompressible fluids | https://doi.org/10.48550/arxiv.2305.17882
+     2018 | Determining modes for the surface quasi-geostrophic equation | https://doi.org/10.1016/j.physd.2018.03.003
+     2020 | Estimates Near the Boundary for Critical SQG | https://doi.org/10.1007/s40818-020-00079-7
+     2018 | Integral representation for fractional Laplace–Beltrami operators | https://doi.org/10.1016/j.aim.2018.01.014
+     2015 | On a transport equation with nonlocal drift | https://doi.org/10.1090/tran6651
+     2016 | Uniformly attracting limit sets for the critically dissipative SQG equation | https://doi.org/10.1088/0951-7715/29/2/298
+     2017 | Eulerian dynamics with a commutator forcing Ⅱ: Flocking | https://doi.org/10.3934/dcds.2017239
+     2011 | Estimates of the Green Function for the Fractional Laplacian Perturbed by Gradient | https://doi.org/10.1007/s11118-011-9237-x
+     2014 | The Two-Dimensional Incompressible Boussinesq Equations with General Critical Dissipation | https://doi.org/10.1137/140958256
+     2016 | On the global regularity for the supercritical SQG equation | https://doi.org/10.1512/iumj.2016.65.5807
+     2012 | Gradient Estimates of q-Harmonic Functions of Fractional Schrödinger Operator | https://doi.org/10.1007/s11118-012-9322-9
+     2026 | On turbulent behavior of the generalized surface quasi-geostrophic equations | https://doi.org/10.3934/dcdss.2026110
+     2016 | A priori estimates for the 3D quasi-geostrophic system | https://doi.org/10.1016/j.jmaa.2016.06.056
+     2011 | Inviscid Models Generalizing the Two-dimensional Euler and the Surface Quasi-geostrophic Equations | https://doi.org/10.1007/s00205-011-0411-5
+     2017 | Spectral Approximation of Fractional PDEs in Image Processing and Phase Field Modeling | https://doi.org/10.1515/cmam-2017-0039
+     2012 | Nonlinear maximum principles for dissipative linear nonlocal operators and applications | https://doi.org/10.1007/s00039-012-0172-9
+     2019 | Continuous Data Assimilation with Blurred-in-Time Measurements of the Surface Quasi-Geostrophic Equation | https://doi.org/10.1007/s11401-019-0158-0
+     2021 | On 3D Hall-MHD Equations with Fractional Laplacians: Global Well-Posedness | https://doi.org/10.1007/s00021-021-00605-y
+     2026 | Failure of analyticity-radius growth in energy-canceling fluid models | https://doi.org/10.48550/arxiv.2609.05023
+     2017 | Global Regularity for the Fractional Euler Alignment System | https://doi.org/10.1007/s00205-017-1184-2
+     2013 | Two-dimensional magnetohydrodynamic turbulence in the limits of infinite and vanishing magnetic Prandtl number | https://doi.org/10.1017/jfm.2013.193
+     2017 | Long-Time Behavior and Critical Limit of Subcritical SQG Equations in Scale-Invariant Sobolev Spaces | https://doi.org/10.1007/s00332-017-9409-y
+     2023 | Stochastic Quasi-Geostrophic Equation with Jump Noise in Lp Spaces | https://doi.org/10.3390/math11224608
+     2015 | Regularity for a Local–Nonlocal Transmission Problem | https://doi.org/10.1007/s00205-015-0851-4
+     2008 | Blow up and regularity for fractal Burgers equation | https://doi.org/10.4310/dpde.2008.v5.n3.a2
+     2023 | Global well-posedness of slightly supercritical SQG equations and gradient estimate | https://doi.org/10.1088/1361-6544/acc2a6
+     2010 | Regularity and Blow up for Active Scalars | https://doi.org/10.1051/mmnp/20105410
+     2020 | Variation on a theme by Kiselev and Nazarov: H{ö}lder estimates for non-local transport-diffusion, along a non-divergence-free BMO field | https://doi.org/10.48550/arxiv.2002.11542
+     2020 | Variation on a theme by Kiselev and Nazarov: H{\"o}lder estimates for non-local transport-diffusion, along a non-divergence-free BMO field | None
+     2018 | Global Regularity for 1D Eulerian Dynamics with Singular Interaction Forces | https://doi.org/10.1137/17m1141515
+     2019 | A reaction coefficient identification problem for fractional diffusion | https://doi.org/10.1088/1361-6420/ab0127
+  -- search 'Lipschitz': 151
+     2012 | Lipschitz regularity of solutions for mixed integro-differential equations | https://doi.org/10.1016/j.jde.2012.02.013
+     2022 | Lipschitz Continuity of Solutions to Drift-Diffusion Equations in the Presence of Nonlocal Terms | https://doi.org/10.1007/s00021-022-00658-7
+     2016 | Critical SQG in Bounded Domains | https://doi.org/10.1007/s40818-016-0017-1
+     2019 | Construction of solutions of the critical SQG equation in bounded domains | https://doi.org/10.1016/j.aim.2019.05.034
+     2012 | ILL-POSEDNESS EXAMPLES FOR THE QUASI-GEOSTROPHIC AND THE EULER EQUATIONS | https://doi.org/10.14943/84143
+     2012 | Ill-posedness examples for the quasi-geostrophic and the Euler equations | https://doi.org/10.1090/conm/584/11589
+     2022 | Quasilinearization of the 3D Muskat equation, and applications to the critical Cauchy problem | https://doi.org/10.1016/j.aim.2022.108278
+     2011 | Global well-posedness for a modified critical dissipative quasi-geostrophic equation | https://doi.org/10.1016/j.jde.2011.08.018
+     2014 | Regularity for degenerate two-phase free boundary problems | https://doi.org/10.1016/j.anihpc.2014.03.004
+     2026 | Stationary solutions to the critical and super-critical quasi-geostrophic equation in the scaling critical Sobolev space | https://doi.org/10.1016/j.na.2026.114126
+     2016 | Fractional Laplacian on the torus | https://doi.org/10.1142/s0219199715500339
+     2019 | Modulus of Continuity Method for the Muskat Problem and Fractional Mean Curvature Flow | https://doi.org/10.6082/1b23r-gpm91
+     2018 | A Determining Form for the Subcritical Surface Quasi-Geostrophic Equation | https://doi.org/10.1007/s10884-018-9652-4
+     2023 | The Hele-Shaw semi-flow | https://doi.org/10.48550/arxiv.2312.13678
+     2016 | On the ill-posedness of active scalar equations with odd singular kernels | https://doi.org/10.1142/9789813142862_0014
+     2016 | Infinitely many solutions for non-local problems with broken symmetry | https://doi.org/10.1515/anona-2016-0106
+     2012 | On the supercritically diffusive magnetogeostrophic equations | https://doi.org/10.1088/0951-7715/25/11/3071
+     2014 | Bounded mean oscillation and the uniqueness of active scalar equations | https://doi.org/10.1090/s0002-9947-2014-06040-6
+     2012 | Fractional stochastic active scalar equations generalizing the multi-D-Quasi-Geostrophic & 2D-Navier-Stokes equations. -Short note- | https://doi.org/10.48550/arxiv.1208.2932
+     2021 | Global Solutions to Multi-dimensional Topological Euler Alignment Systems | https://doi.org/10.1007/s40818-021-00116-z
+     2012 | SDE and BSDE on Hilbert spaces: applications to quasi-linear evolution equations and the asymptotic properties of the stochastic quasi-geostrophic equation | None
+     None | On the supercritically diffusive magneto-geostrophic equations | None
+     2020 | Fractional Stochastic Active Scalar Equations Generalizing the Multi-Dimensional Quasi-Geostrophic & 2D-Navier–Stokes Equations: The General Case | https://doi.org/10.1007/s00021-020-00509-3
+     2008 | Global regularity for a modified critical dissipative quasi-geostrophic equation | https://doi.org/10.1512/iumj.2008.57.3629
+     2017 | Global Regularity for the Fractional Euler Alignment System | https://doi.org/10.1007/s00205-017-1184-2
+     2023 | Function Spaces of Logarithmic Smoothness: Embeddings and Characterizations | https://doi.org/10.1090/memo/1393
+     2011 | Eventual Regularity of the Solutions to the Supercritical Dissipative Quasi-Geostrophic Equation | https://doi.org/10.1007/s00039-011-0108-9
+     2019 | Some free boundary problems recast as nonlocal parabolic equations | https://doi.org/10.1016/j.na.2019.05.019
+     2011 | Regularity theory for parabolic nonlinear integral operators | https://doi.org/10.1090/s0894-0347-2011-00698-x
+     2017 | Spectral Approximation of Fractional PDEs in Image Processing and Phase Field Modeling | https://doi.org/10.1515/cmam-2017-0039
+     2011 | Estimates of the Green Function for the Fractional Laplacian Perturbed by Gradient | https://doi.org/10.1007/s11118-011-9237-x
+     2011 | On the ill/well-posedness and nonlinear instability of the magneto-geostrophic equations | https://doi.org/10.1088/0951-7715/24/11/001
+     2010 | Drift diffusion equations with fractional diffusion and the quasi-geostrophic equation | https://doi.org/10.4007/annals.2010.171.1903
+     2009 | On the global well-posedness of the Euler–Boussinesq system with fractional dissipation | https://doi.org/10.1016/j.physd.2009.12.009
+     2018 | Global Regularity for 1D Eulerian Dynamics with Singular Interaction Forces | https://doi.org/10.1137/17m1141515
+     2012 | Gradient Estimates of q-Harmonic Functions of Fractional Schrödinger Operator | https://doi.org/10.1007/s11118-012-9322-9
+     2020 | Hölder Regularity up to the Boundary for Critical SQG on Bounded Domains | https://doi.org/10.1007/s00205-020-01498-3
+     2014 | The magneto-geostrophic equations: a survey | https://doi.org/10.1090/trans2/232/04
+     2020 | Estimates Near the Boundary for Critical SQG | https://doi.org/10.1007/s40818-020-00079-7
+     2014 | Long Time Dynamics of Forced Critical SQG | https://doi.org/10.1007/s00220-014-2129-3
+     2015 | Regularity for a Local–Nonlocal Transmission Problem | https://doi.org/10.1007/s00205-015-0851-4
+     2022 | Endpoint Sobolev Theory for the Muskat Equation | https://doi.org/10.1007/s00220-022-04514-7
+     2017 | Local and global strong solutions for SQG in bounded domains | https://doi.org/10.1016/j.physd.2017.08.008
+     2025 | Nonlinear SPDEs and Maximal Regularity: An Extended Survey | https://doi.org/10.1007/s00030-025-01090-2
+     2015 | A characterization at infinity of bounded vorticity, bounded velocity solutions to the 2D Euler equations | https://doi.org/10.1512/iumj.2015.64.5717
+     2013 | The Slightly Supercritical Euler Equations: Smooth Solutions and Vortex Patches | https://doi.org/10.48550/arxiv.1308.1155
+     2012 | On the Loss of Continuity for Super-Critical Drift-Diffusion Equations | https://doi.org/10.1007/s00205-012-0579-3
+     2022 | On the dynamics of the roots of polynomials under differentiation | https://doi.org/10.1016/j.matpur.2022.04.001
+     2024 | Semiconvexity estimates for nonlinear integro‐differential equations | https://doi.org/10.1002/cpa.22237
+     2014 | Lower bounds on the mix norm of passive scalars advected by incompressible enstrophy-constrained flows | https://doi.org/10.1088/0951-7715/27/5/973
+  -- search 'double exponential': 33
+     2023 | Global well-posedness of slightly supercritical SQG equations and gradient estimate | https://doi.org/10.1088/1361-6544/acc2a6
+     2011 | Global well-posedness for a modified critical dissipative quasi-geostrophic equation | https://doi.org/10.1016/j.jde.2011.08.018
+     2016 | Finite time singularity for the modified SQG patch equation | https://doi.org/10.4007/annals.2016.184.3.7
+     2010 | Effective degrees of nonlinearity in a family of generalized models of two-dimensional turbulence | https://doi.org/10.1103/physreve.81.016301
+     2026 | Nonlinear parabolic problem with time fractional derivative | https://doi.org/10.48550/arxiv.2603.13534
+     2014 | Long Time Dynamics of Forced Critical SQG | https://doi.org/10.1007/s00220-014-2129-3
+     2011 | Number of degrees of freedom and energy spectrum of surface quasi-geostrophic turbulence | https://doi.org/10.1017/jfm.2011.310
+     2024 | Long time dynamics of electroconvection in bounded domains | https://doi.org/10.1090/tran/9344
+     2014 | On a multi-dimensional transport equation with nonlocal velocity | https://doi.org/10.1016/j.aim.2014.07.028
+     2018 | Global Regularity for 1D Eulerian Dynamics with Singular Interaction Forces | https://doi.org/10.1137/17m1141515
+     2019 | On Singularity Formation of Monotone Flows | None
+     2017 | Surface Quasi-Geostrophy | https://doi.org/10.3390/fluids2010007
+     2025 | Well-Posedness for Ohkitani Model and Long-Time Existence for Surface Quasi-geostrophic Equations | https://doi.org/10.1007/s00220-025-05257-x
+     2010 | Regularity and Blow up for Active Scalars | https://doi.org/10.1051/mmnp/20105410
+     2021 | Global regularity for a 1D Euler-alignment system with misalignment | https://doi.org/10.1142/s021820252150010x
+     2013 | An analytical, phenomenological and numerical study of geophysical and magnetohydrodynamic turbulence in two dimensions | None
+     2013 | The Slightly Supercritical Euler Equations: Smooth Solutions and Vortex Patches | https://doi.org/10.48550/arxiv.1308.1155
+     2022 | Lipschitz Continuity of Solutions to Drift-Diffusion Equations in the Presence of Nonlocal Terms | https://doi.org/10.1007/s00021-022-00658-7
+     2017 | Spectral Approximation of Fractional PDEs in Image Processing and Phase Field Modeling | https://doi.org/10.1515/cmam-2017-0039
+     2016 | Nonlocal Diffusion and Applications | https://doi.org/10.1007/978-3-319-28739-3
+     2024 | A linearly implicit energy-stable scheme for critical dissipative surface quasi-geostrophic flows | https://doi.org/10.1063/5.0194869
+     2010 | Drift diffusion equations with fractional diffusion and the quasi-geostrophic equation | https://doi.org/10.4007/annals.2010.171.1903
+     2021 | Numerical Simulations of Surface Quasi-Geostrophic Flows on Periodic Domains | https://doi.org/10.1137/20m1342616
+     2018 | An Integral Representation and Pointwise Inequality for the Fractional Laplace-Beltrami Operator | None
+     2026 | Self-similar blow-up profile for the one-dimensional reduction of generalized SQG with infinite energy | https://doi.org/10.3934/dcds.2026111
+     2011 | Global well-posedness for an advection–diffusion equation arising in magneto-geostrophic dynamics | https://doi.org/10.1016/j.anihpc.2011.01.002
+     2021 | Energy stability of the Charney-DeVore quasi-geostrophic equation for atmospheric blocking | https://doi.org/10.48550/arxiv.2102.11030
+     2025 | Nonlinear SPDEs and Maximal Regularity: An Extended Survey | https://doi.org/10.1007/s00030-025-01090-2
+     2010 | Quasigeostrophic Dynamics of a Finite-Thickness Tropopause | https://doi.org/10.1175/2010jas3502.1
+     2025 | On the local well-posedness of fractionally dissipated primitive equations with transport noise | https://doi.org/10.1016/j.jde.2025.113729
+     2019 | Nonuniqueness of Weak Solutions to the SQG Equation | https://doi.org/10.1002/cpa.21851
+     2021 | On the Existence, Uniqueness, and Smoothing of Solutions to the Generalized SQG Equations in Critical Sobolev Spaces | https://doi.org/10.1007/s00220-021-04124-9
+     2010 | Fractional powers of second order partial differential operators: extension problem and regularity theory | None
+  -- search 'norm inflation': 8
+     2026 | Norm inflation for the critical SQG equation | https://doi.org/10.1093/imrn/rnag108
+     2017 | Well/ill-posedness for the dissipative Navier–Stokes system in generalized Carleson measure spaces | https://doi.org/10.1515/anona-2016-0042
+     2026 | Ill-posedness and inviscid limit of the basic equations of fluid dynamics in Besov spaces | https://doi.org/10.1142/s0219530526500788
+     2024 | Global Unique Solutions with Instantaneous Loss of Regularity for SQG with Fractional Diffusion | https://doi.org/10.1007/s40818-024-00186-9
+     2014 | The magneto-geostrophic equations: a survey | https://doi.org/10.1090/trans2/232/04
+     2026 | On wellposedness and limiting behavior of generalized SQG equations | https://doi.org/10.48550/arxiv.2609.39580
+     2025 | On well-posedness of a mildly dissipative family of active scalar equations in borderline Sobolev spaces | https://doi.org/10.1016/j.jde.2025.113939
+     2010 | Proceedings of the 35th Sapporo Symposium on Partial Differential Equations | https://doi.org/10.14943/49035
+  -- search 'vanishing viscosity': 94
+     2026 | Global Existence, Hamiltonian Conservation and Vanishing Viscosity for the Surface Quasi-Geostrophic Equation | https://doi.org/10.1007/s00205-026-02231-2
+     2025 | Vanishing viscosity versus Rosenau approximation for scalar conservation laws: The fractional case | https://doi.org/10.1016/j.jde.2025.113376
+     2017 | Smooth attractors for weak solutions of the SQG equation with critical dissipation | https://doi.org/10.3934/dcdsb.2017110
+     2018 | On the differentiability issue of the drift-diffusion equation with nonlocal Lévy-type diffusion | https://doi.org/10.2140/pjm.2018.293.471
+     2016 | 2D Quasi-Geostrophic equation; sub-critical and critical cases | https://doi.org/10.1016/j.na.2016.11.005
+     2015 | On a transport equation with nonlocal drift | https://doi.org/10.1090/tran6651
+     2013 | Two-dimensional magnetohydrodynamic turbulence in the limits of infinite and vanishing magnetic Prandtl number | https://doi.org/10.1017/jfm.2013.193
+     2019 | Critical and super-critical abstract parabolic equations | https://doi.org/10.3934/dcdsb.2019238
+     2020 | On stationary solutions and inviscid limits for generalized Constantin–Lax–Majda equation with O(1) forcing | https://doi.org/10.1088/1361-6544/aba93e
+     2019 | Wellposedness and Convergence of Solutions to a Class of Forced Non-diffusive Equations with Applications | https://doi.org/10.1007/s00021-019-0454-1
+     2026 | Optimal error estimates of a low-regularity integrator for the SQG equations under endpoint regularity | https://doi.org/10.1093/imanum/drag107
+     2021 | Vanishing Diffusion Limits and Long Time Behaviour of a Class of Forced Active Scalar Equations | https://doi.org/10.1007/s00205-021-01638-3
+     2010 | Oscillatory damping in long-time evolution of the surface quasi-geostrophic equations with generalized viscosity: a numerical study | https://doi.org/10.1088/0951-7715/23/12/003
+     2018 | Solutions to a Class of Forced Drift-Diffusion Equations with Applications to the Magneto-Geostrophic Equations | https://doi.org/10.1007/s40818-018-0050-3
+     2020 | On a class of forced active scalar equations with small diffusive parameters | https://doi.org/10.48550/arxiv.2011.08454
+     2014 | Global Cauchy problem of 2D generalized magnetohydrodynamic equations | https://doi.org/10.1016/j.jmaa.2014.06.030
+     2007 | On the Euler equations of incompressible fluids | https://doi.org/10.1090/s0273-0979-07-01184-6
+     2020 | Justification of the Point Vortex Approximation for Modified Surface Quasi-Geostrophic Equations | https://doi.org/10.1137/19m1262620
+     2011 | Number of degrees of freedom and energy spectrum of surface quasi-geostrophic turbulence | https://doi.org/10.1017/jfm.2011.310
+     2013 | Absence of Anomalous Dissipation of Energy in Forced Two Dimensional Fluid Equations | https://doi.org/10.1007/s00205-013-0708-7
+     2017 | The Existence of a Global Attractor for the Forced Critical Surface Quasi-Geostrophic Equation in $$L^2$$ L 2 | https://doi.org/10.1007/s00021-017-0324-7
+     2015 | A characterization at infinity of bounded vorticity, bounded velocity solutions to the 2D Euler equations | https://doi.org/10.1512/iumj.2015.64.5717
+     2026 | Mixed Third-Order Flux Laws for Dual Cascade in the Stochastic SQG Equation | https://doi.org/10.48550/arxiv.2606.26788
+     2026 | Ill-posedness and inviscid limit of the basic equations of fluid dynamics in Besov spaces | https://doi.org/10.1142/s0219530526500788
+     2026 | Hamiltonian compactness and dissipation for the generalized SQG equation in the inviscid limit | https://doi.org/10.48550/arxiv.2604.19732
+     2012 | Generalized surface quasi‐geostrophic equations with singular velocities | https://doi.org/10.1002/cpa.21390
+     2021 | Numerical Simulations of Surface Quasi-Geostrophic Flows on Periodic Domains | https://doi.org/10.1137/20m1342616
+     2017 | Suppression of blow up by a logistic source in 2D Keller–Segel system with fractional dissipation | https://doi.org/10.1016/j.jde.2017.07.007
+     2013 | Long time dynamics of 2D quasi-geostrophic equations with damping in Lp | https://doi.org/10.1016/j.jmaa.2013.11.019
+     2014 | Global existence for some transport equations with nonlocal velocity | https://doi.org/10.1016/j.aim.2014.10.016
+     2009 | Incompressible flow in porous media with fractional diffusion | https://doi.org/10.1088/0951-7715/22/8/002
+     2013 | Well-Posedness of the Two-Dimensional Fractional Quasigeostrophic Equation | https://doi.org/10.1155/2013/348513
+     2019 | Some free boundary problems recast as nonlocal parabolic equations | https://doi.org/10.1016/j.na.2019.05.019
+     2017 | Long-Time Behavior and Critical Limit of Subcritical SQG Equations in Scale-Invariant Sobolev Spaces | https://doi.org/10.1007/s00332-017-9409-y
+     2025 | Well-posedness and ill-posedness of the primitive equations with fractional horizontal dissipation | https://doi.org/10.48550/arxiv.2508.12883
+     2020 | Growth in the Muskat problem | https://doi.org/10.1051/mmnp/2019021
+     2011 | On the flow map for 2D Euler equations with unbounded vorticity | https://doi.org/10.1088/0951-7715/24/9/013
+     2014 | Long Time Dynamics of Forced Critical SQG | https://doi.org/10.1007/s00220-014-2129-3
+     2026 | Sharp nonuniqueness for the forced 2D Navier-Stokes and dissipative SQG equations | https://doi.org/10.48550/arxiv.2601.00331
+     2016 | Navier–Stokes Equation and its Fractional Approximations | https://doi.org/10.1007/s00245-016-9368-y
+     2009 | Eventual regularization for the slightly supercritical quasi-geostrophic equation | https://doi.org/10.1016/j.anihpc.2009.11.006
+     2019 | On the Regularity Issues of a Class of Drift-Diffusion Equations with Nonlocal Diffusion | https://doi.org/10.1137/17m1158537
+     2024 | A linearly implicit energy-stable scheme for critical dissipative surface quasi-geostrophic flows | https://doi.org/10.1063/5.0194869
+     2022 | Long-time behavior of scalar conservation laws with critical dissipation | https://doi.org/10.4171/aihpc/7
+     2015 | New look at the Navier-Stokes equation | https://doi.org/10.13140/rg.2.1.2923.2487
+     2024 | A Pde Perspective on Approximating Nonlocal Periodic Operators with Applications on Neural Networks for Critical Sqg Equations | https://doi.org/10.1016/j.physd.2025.134652
+     2012 | Nonlinear maximum principles for dissipative linear nonlocal operators and applications | https://doi.org/10.1007/s00039-012-0172-9
+     2018 | Transient growth in stochastic Burgers flows | https://doi.org/10.3934/dcdsb.2018052
+     2016 | Nonlocal Diffusion and Applications | https://doi.org/10.1007/978-3-319-28739-3
+     2021 | Estimate on the Dimension of the Singular Set of the Supercritical Surface Quasigeostrophic Equation | https://doi.org/10.1007/s40818-021-00093-3
+  -- search 'small scale': 258
+     2025 | Regularity, Uniqueness and the Relative Size of Small and Large Scales in SQG Flows | https://doi.org/10.1007/s00021-025-00947-x
+     2010 | Effective degrees of nonlinearity in a family of generalized models of two-dimensional turbulence | https://doi.org/10.1103/physreve.81.016301
+     2009 | Local and nonlocal dispersive turbulence | https://doi.org/10.1063/1.3141499
+     2026 | Stationary solutions to the critical and super-critical quasi-geostrophic equation in the scaling critical Sobolev space | https://doi.org/10.1016/j.na.2026.114126
+     2020 | Variation on a theme by Kiselev and Nazarov: H{\"o}lder estimates for non-local transport-diffusion, along a non-divergence-free BMO field | None
+     2020 | Variation on a theme by Kiselev and Nazarov: H{ö}lder estimates for non-local transport-diffusion, along a non-divergence-free BMO field | https://doi.org/10.48550/arxiv.2002.11542
+     2021 | VARIATION ON A THEME BY KISELEV AND NAZAROV: HÖLDER ESTIMATES FOR NONLOCAL TRANSPORT-DIFFUSION, ALONG A NON-DIVERGENCE-FREE BMO FIELD | https://doi.org/10.1017/s1474748020000699
+     2026 | Mixed Third-Order Flux Laws for Dual Cascade in the Stochastic SQG Equation | https://doi.org/10.48550/arxiv.2606.26788
+     2017 | Long-Time Behavior and Critical Limit of Subcritical SQG Equations in Scale-Invariant Sobolev Spaces | https://doi.org/10.1007/s00332-017-9409-y
+     2020 | Scaling Limits for Stochastic SQG Equations and 2D Inviscid Critical Boussinesq Equations with Transport Noises | https://doi.org/10.48550/arxiv.2012.11848
+     2026 | Critical Well‐Posedness and Decay for an Active Scalar Equation With Mixed Dissipation and Hardy–Littlewood–Sobolev Drift | https://doi.org/10.1002/mana.70258
+     2010 | Global well-posedness for the critical dissipative quasi-geostrophic equations in | https://doi.org/10.1016/j.na.2010.11.006
+     2026 | Generalized quasi‐geostrophic equation in critical Lorentz–Besov spaces, based on maximal regularity | https://doi.org/10.1002/mana.70111
+     2016 | Critical Keller–Segel meets Burgers on S 1: large-time smooth solutions | https://doi.org/10.1088/0951-7715/29/12/3810
+     2010 | Quasigeostrophic Dynamics of a Finite-Thickness Tropopause | https://doi.org/10.1175/2010jas3502.1
+     2026 | Uniqueness of the dissipative SQG without time-continuity assumption | https://doi.org/10.48550/arxiv.2606.13065
+     2022 | Long-time asymptotic behavior of the generalized two-dimensional quasi-geostrophic equation | https://doi.org/10.1016/j.jfa.2022.109669
+     2026 | Nonlinear profiles on solutions to the surface quasi-geostrophic equation | https://doi.org/10.48550/arxiv.2609.05943
+     2012 | Hölder continuity for a drift-diffusion equation with pressure | https://doi.org/10.1016/j.anihpc.2012.02.003
+     2021 | On the Forced Surface Quasi-Geostrophic Equation: Existence of Steady States and Sharp Relaxation Rates | https://doi.org/10.1007/s00021-021-00559-1
+     2025 | Well-Posedness for Ohkitani Model and Long-Time Existence for Surface Quasi-geostrophic Equations | https://doi.org/10.1007/s00220-025-05257-x
+     2011 | Number of degrees of freedom and energy spectrum of surface quasi-geostrophic turbulence | https://doi.org/10.1017/jfm.2011.310
+     2008 | Global regularity for a modified critical dissipative quasi-geostrophic equation | https://doi.org/10.1512/iumj.2008.57.3629
+     2014 | Lower bounds on the mix norm of passive scalars advected by incompressible enstrophy-constrained flows | https://doi.org/10.1088/0951-7715/27/5/973
+     2013 | Large deviation principles for the stochastic quasi-geostrophic equations | https://doi.org/10.1016/j.spa.2013.03.020
+     2022 | Global solutions to the dissipative quasi-geostrophic equation with dispersive forcing | https://doi.org/10.2969/jmsj/87148714
+     2018 | Green function for gradient perturbation of unimodal Lévy processes | https://doi.org/10.19195/0208-4147.37.1.5
+     2015 | A local-nonlocal transmission problem | https://doi.org/10.15781/t2vp47
+     2015 | Regularity for a Local–Nonlocal Transmission Problem | https://doi.org/10.1007/s00205-015-0851-4
+     2016 | Finite time singularity for the modified SQG patch equation | https://doi.org/10.4007/annals.2016.184.3.7
+     2026 | Global regularity for the unidirectional Euler-alignment system with supercritical dissipation | https://doi.org/10.48550/arxiv.2609.25748
+     2019 | Continuous Data Assimilation with Blurred-in-Time Measurements of the Surface Quasi-Geostrophic Equation | https://doi.org/10.1007/s11401-019-0158-0
+     2024 | Global Well-Posedness and Refined Regularity Criterion for the Uni-Directional Euler-Alignment System | https://doi.org/10.1093/imrn/rnae246
+     2016 | Navier–Stokes Equation and its Fractional Approximations | https://doi.org/10.1007/s00245-016-9368-y
+     2014 | Self-similar solutions for active scalar equations in Fourier–Besov–Morrey spaces | https://doi.org/10.1007/s00605-014-0659-6
+     2013 | Two-dimensional magnetohydrodynamic turbulence in the limits of infinite and vanishing magnetic Prandtl number | https://doi.org/10.1017/jfm.2013.193
+     2006 | Global well-posedness for the 2 D quasi-geostrophic equation in a critical Besov space | https://doi.org/10.48550/arxiv.math/0607320
+     2017 | A Data Assimilation Algorithm for the Subcritical Surface Quasi-Geostrophic Equation | https://doi.org/10.1515/ans-2016-6019
+     2013 | Upper bounds for fundamental solutions to non-local diffusion equations with divergence free drift | https://doi.org/10.1016/j.jfa.2013.02.011
+     2016 | Uniformly attracting limit sets for the critically dissipative SQG equation | https://doi.org/10.1088/0951-7715/29/2/298
+     2014 | Regularity criteria of the porous media equation in terms of one partial derivative or pressure field | https://doi.org/10.4310/cms.2015.v13.n2.a10
+     2025 | On the local well-posedness of fractionally dissipated primitive equations with transport noise | https://doi.org/10.1016/j.jde.2025.113729
+     2013 | Well-Posedness of the Two-Dimensional Fractional Quasigeostrophic Equation | https://doi.org/10.1155/2013/348513
+     2026 | On turbulent behavior of the generalized surface quasi-geostrophic equations | https://doi.org/10.3934/dcdss.2026110
+     2022 | Endpoint Sobolev Theory for the Muskat Equation | https://doi.org/10.1007/s00220-022-04514-7
+     2025 | Sharp well-posedness and ill-posedness of the stationary quasi-geostrophic equation | https://doi.org/10.1007/s00208-025-03236-0
+     2013 | 2d boussinesq equations with logarithmically super-critical conditions | None
+     2017 | Global regularity for the critical 2-D dissipative quasi-geostrophic equation with force | https://doi.org/10.1016/j.jmaa.2017.07.015
+     2025 | Nonlinear SPDEs and Maximal Regularity: An Extended Survey | https://doi.org/10.1007/s00030-025-01090-2
+     2026 | Electroconvection in a magnetic field | https://doi.org/10.3934/dcds.2026023
+  -- search 'sharp': 165
+     2012 | Sharp and almost-sharp fronts for the SQG equation | https://doi.org/10.1017/cbo9781139235792.007
+     2015 | Sharp Decay Estimates for an Anisotropic Linear Semigroup and Applications to the Surface Quasi-Geostrophic and Inviscid Boussinesq Systems | https://doi.org/10.1137/14099036x
+     2026 | Sharp nonuniqueness for the forced 2D Navier-Stokes and dissipative SQG equations | https://doi.org/10.48550/arxiv.2601.00331
+     2021 | On the Forced Surface Quasi-Geostrophic Equation: Existence of Steady States and Sharp Relaxation Rates | https://doi.org/10.1007/s00021-021-00559-1
+     2025 | Sharp well-posedness and ill-posedness of the stationary quasi-geostrophic equation | https://doi.org/10.1007/s00208-025-03236-0
+     2025 | Calderón–Zygmund Estimates for the Fractional p-Laplacian | https://doi.org/10.1007/s40818-025-00196-1
+     2023 | Function Spaces of Logarithmic Smoothness: Embeddings and Characterizations | https://doi.org/10.1090/memo/1393
+     2025 | Nonlinear nonlocal potential theory at the gradient level | https://doi.org/10.4171/jems/1706
+     2014 | Regularity for degenerate two-phase free boundary problems | https://doi.org/10.1016/j.anihpc.2014.03.004
+     2017 | Spectral Approximation of Fractional PDEs in Image Processing and Phase Field Modeling | https://doi.org/10.1515/cmam-2017-0039
+     2014 | Heat kernel estimates for critical fractional diffusion operators | https://doi.org/10.4064/sm224-3-3
+     2022 | Long-time asymptotic behavior of the generalized two-dimensional quasi-geostrophic equation | https://doi.org/10.1016/j.jfa.2022.109669
+     2014 | Global well-posedness of slightly supercritical active scalar equations | https://doi.org/10.2140/apde.2014.7.43
+     2015 | Continuous averaging proof of the Nekhoroshev theorem | https://doi.org/10.3934/dcds.2015.35.3827
+     2022 | Large-time behaviour of solutions to the surface quasi-geostrophic equation | https://doi.org/10.1007/s42985-022-00197-w
+     2026 | An Onsager-type theorem for SQG equations | https://doi.org/10.4171/jems/1812
+     2017 | Long-Time Behavior and Critical Limit of Subcritical SQG Equations in Scale-Invariant Sobolev Spaces | https://doi.org/10.1007/s00332-017-9409-y
+     2026 | Entropy Analysis of some Active Scalar Equations | https://doi.org/10.48550/arxiv.2608.24312
+     2023 | Asymptotic Simplification of Aggregation-Diffusion Equations Towards the Heat kernel | https://doi.org/10.1007/s00205-022-01838-5
+     2021 | Numerical Simulations of Surface Quasi-Geostrophic Flows on Periodic Domains | https://doi.org/10.1137/20m1342616
+     2025 | Well-posedness and ill-posedness of the primitive equations with fractional horizontal dissipation | https://doi.org/10.48550/arxiv.2508.12883
+     2026 | Global well-posedness and analyticity for the subcritical quasi-geostrophic equation in Lei-Lin spaces | https://doi.org/10.1016/j.jmaa.2026.130500
+     2018 | Long time stability for the dispersive SQG equation and Boussinesq equations in Sobolev space Hs | https://doi.org/10.1142/s0219199718500633
+     2026 | On turbulent behavior of the generalized surface quasi-geostrophic equations | https://doi.org/10.3934/dcdss.2026110
+     2025 | Nonlinear SPDEs and Maximal Regularity: An Extended Survey | https://doi.org/10.1007/s00030-025-01090-2
+     2010 | Quasigeostrophic Dynamics of a Finite-Thickness Tropopause | https://doi.org/10.1175/2010jas3502.1
+     2022 | Active vector models generalising 3D Euler and electron–MHD equations | https://doi.org/10.1088/1361-6544/aca73e
+     2016 | Global Regularity for Several Incompressible Fluid Models with Partial Dissipation | https://doi.org/10.1007/s00021-016-0291-4
+     2025 | Existence and decay of mild solutions to fractional dissipative quasi-geostrophic type equations on R n * | https://doi.org/10.1088/1361-6544/ade191
+     2016 | On the lack of controllability of fractional in time ODE and PDE | https://doi.org/10.1007/s00498-016-0162-9
+     2025 | On well-posedness of a mildly dissipative family of active scalar equations in borderline Sobolev spaces | https://doi.org/10.1016/j.jde.2025.113939
+     2026 | Optimal error estimates of a low-regularity integrator for the SQG equations under endpoint regularity | https://doi.org/10.1093/imanum/drag107
+     2022 | On the dynamics of the roots of polynomials under differentiation | https://doi.org/10.1016/j.matpur.2022.04.001
+     2012 | Estimates on higher derivatives for the Navier-Stokes equations and Hölder continuity for integro-differential equations | None
+     2014 | Propagation in reaction-diffusion equations with fractional diffusion | https://doi.org/10.5821/dissertation-2117-95432
+     2017 | Surface Quasi-Geostrophy | https://doi.org/10.3390/fluids2010007
+     2016 | Finite time singularity for the modified SQG patch equation | https://doi.org/10.4007/annals.2016.184.3.7
+     2017 | The Mathematical Theories of Diffusion: Nonlinear and Fractional Diffusion | https://doi.org/10.1007/978-3-319-61494-6_5
+     2019 | Nonuniqueness of Weak Solutions to the SQG Equation | https://doi.org/10.1002/cpa.21851
+     2014 | Recent progress in the theory of nonlinear diffusion with fractional Laplacian operators | https://doi.org/10.3934/dcdss.2014.7.857
+     2012 | Generalized surface quasi‐geostrophic equations with singular velocities | https://doi.org/10.1002/cpa.21390
+     2012 | A General Fractional Porous Medium Equation | https://doi.org/10.1002/cpa.21408
+     2014 | Global existence for some transport equations with nonlocal velocity | https://doi.org/10.1016/j.aim.2014.10.016
+     2016 | Critical SQG in Bounded Domains | https://doi.org/10.1007/s40818-016-0017-1
+     2020 | Growth in the Muskat problem | https://doi.org/10.1051/mmnp/2019021
+     2022 | Drift diffusion equations with fractional diffusion on compact Lie groups | https://doi.org/10.1007/s00028-022-00825-3
+     2026 | Global Existence, Hamiltonian Conservation and Vanishing Viscosity for the Surface Quasi-Geostrophic Equation | https://doi.org/10.1007/s00205-026-02231-2
+     2011 | Number of degrees of freedom and energy spectrum of surface quasi-geostrophic turbulence | https://doi.org/10.1017/jfm.2011.310
+     2013 | On a one-dimensional 𝛼-patch model with nonlocal drift and fractional dissipation | https://doi.org/10.1090/s0002-9947-2013-06075-8
+     2018 | Transient growth in stochastic Burgers flows | https://doi.org/10.3934/dcdsb.2018052
+
+### Choi 2023 -> W4328119030 | 2023 | Global well-posedness of slightly supercritical SQG equations and gradient estimate | cited_by 2
+    all citing works: 2
+  -- search 'gradient growth': 0
+  -- search 'lower bound': 0
+  -- search 'Lipschitz': 0
+  -- search 'double exponential': 0
+  -- search 'norm inflation': 0
+  -- search 'vanishing viscosity': 0
+  -- search 'small scale': 1
+     2024 | Global Well-Posedness for Supercritical SQG With Perturbations of Radially Symmetric Data | https://doi.org/10.1093/imrn/rnae253
+  -- search 'sharp': 0
+
+### DEJ 2024 -> W4401947552 | 2024 | Twisting in Hamiltonian flows and perfect fluids | cited_by 39
+    all citing works: 38
+  -- search 'gradient growth': 24
+     2025 | Superlinear gradient growth for 2D Euler equation without boundary | https://doi.org/10.48550/arxiv.2507.15739
+     2026 | Gradient growth and relaxation to jump profiles for 3-fold symmetric scale-invariant Euler flows | https://doi.org/10.48550/arxiv.2608.16755
+     2026 | Growth of vorticity gradient for the Euler equation on the sphere | https://doi.org/10.48550/arxiv.2604.19358
+     2026 | Double exponential growth for the Euler equation on the whole plane | https://doi.org/10.48550/arxiv.2611.11705
+     2026 | Large diameter growth for vortex patches | https://doi.org/10.48550/arxiv.2611.23059
+     2024 | Twisting in One Dimensional Periodic Vlasov-Poisson System | https://doi.org/10.48550/arxiv.2412.16492
+     2026 | Generic small-scale creation in the two-dimensional Euler equation | https://doi.org/10.48550/arxiv.2603.13079
+     2026 | Stability and Decay for the 2D Anisotropic Navier-Stokes Equations with Fractional Horizontal Dissipation on $\mathbb{R}^2$ | https://doi.org/10.48550/arxiv.2601.16110
+     2023 | Singularity formation in the incompressible Euler equation in finite and infinite time | https://doi.org/10.4171/emss/66
+     2026 | Global dynamics of a single vortex ring | https://doi.org/10.48550/arxiv.2602.20131
+     2026 | Asymptotic stability of shear flows for 2D Euler equations at Yudovich regularity | https://doi.org/10.48550/arxiv.2603.20065
+     2026 | Illposedness via Degenerate Dispersion for Generalized Surface Quasi-Geostrophic Equations with Singular Velocities | https://doi.org/10.1090/memo/1649
+     2026 | Global Stability and Decay for the 2D Anisotropic Navier-Stokes Equations with Fractional Horizontal Dissipation | https://doi.org/10.48550/arxiv.2611.03224
+     2025 | Dynamics of Ideal Fluid Flows | https://doi.org/10.48550/arxiv.2511.16254
+     2025 | Stability for multiple Lamb dipoles | https://doi.org/10.48550/arxiv.2507.16474
+     2025 | A revisit of patch solutions for the 2D Loglog-Euler type equation | https://doi.org/10.48550/arxiv.2510.18759
+     2025 | On the loss and propagation of modulus of continuity for the two-dimensional incompressible Euler equations | https://doi.org/10.1016/j.jfa.2025.111066
+     2025 | Well-Posedness for Ohkitani Model and Long-Time Existence for Surface Quasi-geostrophic Equations | https://doi.org/10.1007/s00220-025-05257-x
+     2025 | Small scale creation in the long time behavior of 2d perfect fluids | https://doi.org/10.5802/slsedp.174
+     2024 | Small scale creation of the Lagrangian flow in 2d perfect fluids | https://doi.org/10.48550/arxiv.2401.06476
+     2026 | A Lagrangian Approach to Uniqueness for Active Scalars in Generalized Mean Oscillation Spaces | https://doi.org/10.48550/arxiv.2611.07834
+     2026 | Dynamics of Ideal Fluid Flows | https://doi.org/10.1137/25m1807137
+     2026 | A classification theorem for steady Euler flows | https://doi.org/10.1215/00127094-2025-0087
+     2025 | Existence and stability of Sadovskii vortices: from patch to smooth vortices | https://doi.org/10.48550/arxiv.2507.00910
+  -- search 'lower bound': 29
+     2026 | Double exponential growth for the Euler equation on the whole plane | https://doi.org/10.48550/arxiv.2611.11705
+     2025 | Stability of the Rankine Vortex and Perimeter Growth in Vortex Patches | https://doi.org/10.48550/arxiv.2511.09772
+     2026 | Large diameter growth for vortex patches | https://doi.org/10.48550/arxiv.2611.23059
+     2026 | Growth of vorticity gradient for the Euler equation on the sphere | https://doi.org/10.48550/arxiv.2604.19358
+     2026 | Asymptotic stability of shear flows for 2D Euler equations at Yudovich regularity | https://doi.org/10.48550/arxiv.2603.20065
+     2026 | A classification theorem for steady Euler flows | https://doi.org/10.1215/00127094-2025-0087
+     2025 | A revisit of patch solutions for the 2D Loglog-Euler type equation | https://doi.org/10.48550/arxiv.2510.18759
+     2026 | Global Stability and Decay for the 2D Anisotropic Navier-Stokes Equations with Fractional Horizontal Dissipation | https://doi.org/10.48550/arxiv.2611.03224
+     2026 | Illposedness via Degenerate Dispersion for Generalized Surface Quasi-Geostrophic Equations with Singular Velocities | https://doi.org/10.1090/memo/1649
+     2026 | Generic small-scale creation in the two-dimensional Euler equation | https://doi.org/10.48550/arxiv.2603.13079
+     2024 | Growth of curvature and perimeter of temperature patches in the 2D Boussinesq equations | https://doi.org/10.1088/1361-6544/ad3a51
+     2025 | On the loss and propagation of modulus of continuity for the two-dimensional incompressible Euler equations | https://doi.org/10.1016/j.jfa.2025.111066
+     2026 | Unstable Interface Dynamics for Gravity Stokes Flow | https://doi.org/10.48550/arxiv.2601.18460
+     2025 | Cusp Formation in Vortex Patches | https://doi.org/10.48550/arxiv.2504.02705
+     2025 | Wellposedness of inviscid SQG in the half-plane | https://doi.org/10.48550/arxiv.2506.06601
+     2023 | Singularity formation in the incompressible Euler equation in finite and infinite time | https://doi.org/10.4171/emss/66
+     2026 | Isolated yet highly unstable 2D Euler equilibria | https://doi.org/10.48550/arxiv.2611.09444
+     2025 | Existence and stability of Sadovskii vortices: from patch to smooth vortices | https://doi.org/10.48550/arxiv.2507.00910
+     2026 | Existence of periodic measure-valued solutions to the nonlocal continuity equation via optimal transport | https://doi.org/10.48550/arxiv.2602.19692
+     2025 | Stability for multiple Lamb dipoles | https://doi.org/10.48550/arxiv.2507.16474
+     2025 | Dynamics of Ideal Fluid Flows | https://doi.org/10.48550/arxiv.2511.16254
+     2024 | Traveling waves near Poiseuille flow for the 2D Euler equation | https://doi.org/10.48550/arxiv.2404.19034
+     2026 | Dynamics of Ideal Fluid Flows | https://doi.org/10.1137/25m1807137
+     2025 | Well-Posedness for Ohkitani Model and Long-Time Existence for Surface Quasi-geostrophic Equations | https://doi.org/10.1007/s00220-025-05257-x
+     2026 | Global dynamics of a single vortex ring | https://doi.org/10.48550/arxiv.2602.20131
+     2026 | Regularization for Multi-Phase 2D Euler Equations via Competing Transport Markers | https://doi.org/10.48550/arxiv.2602.01569
+     2026 | A Geometric Characterization of Steady Laminar Flow | https://doi.org/10.1002/cpa.70055
+     2025 | Superlinear gradient growth for 2D Euler equation without boundary | https://doi.org/10.48550/arxiv.2507.15739
+     2024 | The Euler non-mixing made easy | https://doi.org/10.1088/1361-6544/ad694c
+  -- search 'Lipschitz': 23
+     2024 | Traveling waves near Poiseuille flow for the 2D Euler equation | https://doi.org/10.48550/arxiv.2404.19034
+     2026 | Existence of periodic measure-valued solutions to the nonlocal continuity equation via optimal transport | https://doi.org/10.48550/arxiv.2602.19692
+     2026 | A Lagrangian Approach to Uniqueness for Active Scalars in Generalized Mean Oscillation Spaces | https://doi.org/10.48550/arxiv.2611.07834
+     2026 | Gradient growth and relaxation to jump profiles for 3-fold symmetric scale-invariant Euler flows | https://doi.org/10.48550/arxiv.2608.16755
+     2026 | Double exponential growth for the Euler equation on the whole plane | https://doi.org/10.48550/arxiv.2611.11705
+     2025 | A revisit of patch solutions for the 2D Loglog-Euler type equation | https://doi.org/10.48550/arxiv.2510.18759
+     2026 | A classification theorem for steady Euler flows | https://doi.org/10.1215/00127094-2025-0087
+     2026 | Asymptotic stability of shear flows for 2D Euler equations at Yudovich regularity | https://doi.org/10.48550/arxiv.2603.20065
+     2025 | Wellposedness of inviscid SQG in the half-plane | https://doi.org/10.48550/arxiv.2506.06601
+     2026 | Isolated yet highly unstable 2D Euler equilibria | https://doi.org/10.48550/arxiv.2611.09444
+     2026 | Regularization for Multi-Phase 2D Euler Equations via Competing Transport Markers | https://doi.org/10.48550/arxiv.2602.01569
+     2024 | Remark on the stability of energy maximizers for the 2D Euler equation on $ \mathbb{T}^2 $ | https://doi.org/10.3934/cpaa.2024019
+     2025 | Well-Posedness for Ohkitani Model and Long-Time Existence for Surface Quasi-geostrophic Equations | https://doi.org/10.1007/s00220-025-05257-x
+     2025 | Existence and stability of Sadovskii vortices: from patch to smooth vortices | https://doi.org/10.48550/arxiv.2507.00910
+     2024 | Growth of curvature and perimeter of temperature patches in the 2D Boussinesq equations | https://doi.org/10.1088/1361-6544/ad3a51
+     2026 | Generic small-scale creation in the two-dimensional Euler equation | https://doi.org/10.48550/arxiv.2603.13079
+     2026 | Dynamics of Ideal Fluid Flows | https://doi.org/10.1137/25m1807137
+     2023 | Singularity formation in the incompressible Euler equation in finite and infinite time | https://doi.org/10.4171/emss/66
+     2025 | Dynamics of Ideal Fluid Flows | https://doi.org/10.48550/arxiv.2511.16254
+     2025 | Cusp Formation in Vortex Patches | https://doi.org/10.48550/arxiv.2504.02705
+     2024 | Small scale creation of the Lagrangian flow in 2d perfect fluids | https://doi.org/10.48550/arxiv.2401.06476
+     2025 | Stability for multiple Lamb dipoles | https://doi.org/10.48550/arxiv.2507.16474
+     2026 | Illposedness via Degenerate Dispersion for Generalized Surface Quasi-Geostrophic Equations with Singular Velocities | https://doi.org/10.1090/memo/1649
+  -- search 'double exponential': 17
+     2026 | Double exponential growth for the Euler equation on the whole plane | https://doi.org/10.48550/arxiv.2611.11705
+     2026 | Growth of vorticity gradient for the Euler equation on the sphere | https://doi.org/10.48550/arxiv.2604.19358
+     2023 | Singularity formation in the incompressible Euler equation in finite and infinite time | https://doi.org/10.4171/emss/66
+     2025 | Superlinear gradient growth for 2D Euler equation without boundary | https://doi.org/10.48550/arxiv.2507.15739
+     2025 | On the loss and propagation of modulus of continuity for the two-dimensional incompressible Euler equations | https://doi.org/10.1016/j.jfa.2025.111066
+     2026 | Gradient growth and relaxation to jump profiles for 3-fold symmetric scale-invariant Euler flows | https://doi.org/10.48550/arxiv.2608.16755
+     2026 | Asymptotic stability of shear flows for 2D Euler equations at Yudovich regularity | https://doi.org/10.48550/arxiv.2603.20065
+     2026 | Global Stability and Decay for the 2D Anisotropic Navier-Stokes Equations with Fractional Horizontal Dissipation | https://doi.org/10.48550/arxiv.2611.03224
+     2025 | A revisit of patch solutions for the 2D Loglog-Euler type equation | https://doi.org/10.48550/arxiv.2510.18759
+     2026 | Generic small-scale creation in the two-dimensional Euler equation | https://doi.org/10.48550/arxiv.2603.13079
+     2026 | Large diameter growth for vortex patches | https://doi.org/10.48550/arxiv.2611.23059
+     2026 | Stability and Decay for the 2D Anisotropic Navier-Stokes Equations with Fractional Horizontal Dissipation on $\mathbb{R}^2$ | https://doi.org/10.48550/arxiv.2601.16110
+     2025 | Well-Posedness for Ohkitani Model and Long-Time Existence for Surface Quasi-geostrophic Equations | https://doi.org/10.1007/s00220-025-05257-x
+     2026 | Global dynamics of a single vortex ring | https://doi.org/10.48550/arxiv.2602.20131
+     2025 | Dynamics of Ideal Fluid Flows | https://doi.org/10.48550/arxiv.2511.16254
+     2026 | A Lagrangian Approach to Uniqueness for Active Scalars in Generalized Mean Oscillation Spaces | https://doi.org/10.48550/arxiv.2611.07834
+     2025 | Existence and stability of Sadovskii vortices: from patch to smooth vortices | https://doi.org/10.48550/arxiv.2507.00910
+  -- search 'norm inflation': 3
+     2026 | Generic small-scale creation in the two-dimensional Euler equation | https://doi.org/10.48550/arxiv.2603.13079
+     2024 | Traveling waves near Poiseuille flow for the 2D Euler equation | https://doi.org/10.48550/arxiv.2404.19034
+     2026 | Illposedness via Degenerate Dispersion for Generalized Surface Quasi-Geostrophic Equations with Singular Velocities | https://doi.org/10.1090/memo/1649
+  -- search 'vanishing viscosity': 9
+     2026 | Regularization for Multi-Phase 2D Euler Equations via Competing Transport Markers | https://doi.org/10.48550/arxiv.2602.01569
+     2024 | Remark on the stability of energy maximizers for the 2D Euler equation on $ \mathbb{T}^2 $ | https://doi.org/10.3934/cpaa.2024019
+     2025 | Stability for multiple Lamb dipoles | https://doi.org/10.48550/arxiv.2507.16474
+     2023 | Singularity formation in the incompressible Euler equation in finite and infinite time | https://doi.org/10.4171/emss/66
+     2025 | Two-Point Vortex Confinement in a simply connected domain | https://doi.org/10.3934/dcds.2026010
+     2025 | Dynamics of Ideal Fluid Flows | https://doi.org/10.48550/arxiv.2511.16254
+     2026 | Dynamics of Ideal Fluid Flows | https://doi.org/10.1137/25m1807137
+     2024 | Traveling waves near Poiseuille flow for the 2D Euler equation | https://doi.org/10.48550/arxiv.2404.19034
+     2026 | Stability and Decay for the 2D Anisotropic Navier-Stokes Equations with Fractional Horizontal Dissipation on $\mathbb{R}^2$ | https://doi.org/10.48550/arxiv.2601.16110
+  -- search 'small scale': 33
+     2025 | Small scale creation in the long time behavior of 2d perfect fluids | https://doi.org/10.5802/slsedp.174
+     2026 | Generic small-scale creation in the two-dimensional Euler equation | https://doi.org/10.48550/arxiv.2603.13079
+     2024 | Small scale creation of the Lagrangian flow in 2d perfect fluids | https://doi.org/10.48550/arxiv.2401.06476
+     2026 | Gradient growth and relaxation to jump profiles for 3-fold symmetric scale-invariant Euler flows | https://doi.org/10.48550/arxiv.2608.16755
+     2026 | A Lagrangian Approach to Uniqueness for Active Scalars in Generalized Mean Oscillation Spaces | https://doi.org/10.48550/arxiv.2611.07834
+     2025 | Well-Posedness for Ohkitani Model and Long-Time Existence for Surface Quasi-geostrophic Equations | https://doi.org/10.1007/s00220-025-05257-x
+     2023 | Singularity formation in the incompressible Euler equation in finite and infinite time | https://doi.org/10.4171/emss/66
+     2025 | Existence and stability of Sadovskii vortices: from patch to smooth vortices | https://doi.org/10.48550/arxiv.2507.00910
+     2026 | Asymptotic stability of shear flows for 2D Euler equations at Yudovich regularity | https://doi.org/10.48550/arxiv.2603.20065
+     2026 | Isolated yet highly unstable 2D Euler equilibria | https://doi.org/10.48550/arxiv.2611.09444
+     2024 | Traveling waves near Poiseuille flow for the 2D Euler equation | https://doi.org/10.48550/arxiv.2404.19034
+     2026 | Stability and Decay for the 2D Anisotropic Navier-Stokes Equations with Fractional Horizontal Dissipation on $\mathbb{R}^2$ | https://doi.org/10.48550/arxiv.2601.16110
+     2026 | A Geometric Characterization of Steady Laminar Flow | https://doi.org/10.1002/cpa.70055
+     2025 | Superlinear gradient growth for 2D Euler equation without boundary | https://doi.org/10.48550/arxiv.2507.15739
+     2026 | Growth of vorticity gradient for the Euler equation on the sphere | https://doi.org/10.48550/arxiv.2604.19358
+     2026 | Unstable Interface Dynamics for Gravity Stokes Flow | https://doi.org/10.48550/arxiv.2601.18460
+     2026 | Double exponential growth for the Euler equation on the whole plane | https://doi.org/10.48550/arxiv.2611.11705
+     2024 | Growth of curvature and perimeter of temperature patches in the 2D Boussinesq equations | https://doi.org/10.1088/1361-6544/ad3a51
+     2026 | Large diameter growth for vortex patches | https://doi.org/10.48550/arxiv.2611.23059
+     2026 | Global dynamics of a single vortex ring | https://doi.org/10.48550/arxiv.2602.20131
+     2025 | On the loss and propagation of modulus of continuity for the two-dimensional incompressible Euler equations | https://doi.org/10.1016/j.jfa.2025.111066
+     2026 | Illposedness via Degenerate Dispersion for Generalized Surface Quasi-Geostrophic Equations with Singular Velocities | https://doi.org/10.1090/memo/1649
+     2025 | Cusp Formation in Vortex Patches | https://doi.org/10.48550/arxiv.2504.02705
+     2026 | Dynamics of Ideal Fluid Flows | https://doi.org/10.1137/25m1807137
+     2025 | A revisit of patch solutions for the 2D Loglog-Euler type equation | https://doi.org/10.48550/arxiv.2510.18759
+     2024 | On the rigidity of uniformly rotating vortex patch near the Rankine vortex | https://doi.org/10.1088/1361-6544/ad918d
+     2025 | Dynamics of Ideal Fluid Flows | https://doi.org/10.48550/arxiv.2511.16254
+     2025 | Wellposedness of inviscid SQG in the half-plane | https://doi.org/10.48550/arxiv.2506.06601
+     2026 | Global Stability and Decay for the 2D Anisotropic Navier-Stokes Equations with Fractional Horizontal Dissipation | https://doi.org/10.48550/arxiv.2611.03224
+     2024 | Twisting in One Dimensional Periodic Vlasov-Poisson System | https://doi.org/10.48550/arxiv.2412.16492
+     2025 | Stability for multiple Lamb dipoles | https://doi.org/10.48550/arxiv.2507.16474
+     2026 | A classification theorem for steady Euler flows | https://doi.org/10.1215/00127094-2025-0087
+     2026 | Regularization for Multi-Phase 2D Euler Equations via Competing Transport Markers | https://doi.org/10.48550/arxiv.2602.01569
+  -- search 'sharp': 23
+     2026 | Regularization for Multi-Phase 2D Euler Equations via Competing Transport Markers | https://doi.org/10.48550/arxiv.2602.01569
+     2025 | Stability for multiple Lamb dipoles | https://doi.org/10.48550/arxiv.2507.16474
+     2026 | Growth of vorticity gradient for the Euler equation on the sphere | https://doi.org/10.48550/arxiv.2604.19358
+     2026 | A Lagrangian Approach to Uniqueness for Active Scalars in Generalized Mean Oscillation Spaces | https://doi.org/10.48550/arxiv.2611.07834
+     2026 | Global dynamics of a single vortex ring | https://doi.org/10.48550/arxiv.2602.20131
+     2026 | A Geometric Characterization of Steady Laminar Flow | https://doi.org/10.1002/cpa.70055
+     2026 | Illposedness via Degenerate Dispersion for Generalized Surface Quasi-Geostrophic Equations with Singular Velocities | https://doi.org/10.1090/memo/1649
+     2025 | Stability of the Rankine Vortex and Perimeter Growth in Vortex Patches | https://doi.org/10.48550/arxiv.2511.09772
+     2026 | Global Stability and Decay for the 2D Anisotropic Navier-Stokes Equations with Fractional Horizontal Dissipation | https://doi.org/10.48550/arxiv.2611.03224
+     2025 | A revisit of patch solutions for the 2D Loglog-Euler type equation | https://doi.org/10.48550/arxiv.2510.18759
+     2026 | Unstable Interface Dynamics for Gravity Stokes Flow | https://doi.org/10.48550/arxiv.2601.18460
+     2026 | Asymptotic stability of shear flows for 2D Euler equations at Yudovich regularity | https://doi.org/10.48550/arxiv.2603.20065
+     2024 | Remark on the stability of energy maximizers for the 2D Euler equation on $ \mathbb{T}^2 $ | https://doi.org/10.3934/cpaa.2024019
+     2025 | Superlinear gradient growth for 2D Euler equation without boundary | https://doi.org/10.48550/arxiv.2507.15739
+     2026 | Large diameter growth for vortex patches | https://doi.org/10.48550/arxiv.2611.23059
+     2025 | Wellposedness of inviscid SQG in the half-plane | https://doi.org/10.48550/arxiv.2506.06601
+     2026 | Gradient growth and relaxation to jump profiles for 3-fold symmetric scale-invariant Euler flows | https://doi.org/10.48550/arxiv.2608.16755
+     2026 | Double exponential growth for the Euler equation on the whole plane | https://doi.org/10.48550/arxiv.2611.11705
+     2025 | Cusp Formation in Vortex Patches | https://doi.org/10.48550/arxiv.2504.02705
+     2026 | Generic small-scale creation in the two-dimensional Euler equation | https://doi.org/10.48550/arxiv.2603.13079
+     2023 | Singularity formation in the incompressible Euler equation in finite and infinite time | https://doi.org/10.4171/emss/66
+     2025 | Well-Posedness for Ohkitani Model and Long-Time Existence for Surface Quasi-geostrophic Equations | https://doi.org/10.1007/s00220-025-05257-x
+     2026 | Stability and Decay for the 2D Anisotropic Navier-Stokes Equations with Fractional Horizontal Dissipation on $\mathbb{R}^2$ | https://doi.org/10.48550/arxiv.2601.16110
+
+### Constantin-Vicol 2012 -> W2002399926 | 2012 | Nonlinear maximum principles for dissipative linear nonlocal operators and applications | cited_by 301
+    all citing works: 298
+  -- search 'gradient growth': 34
+     2025 | Nonlocal Liouville theorems with gradient nonlinearity | https://doi.org/10.1016/j.jfa.2025.111008
+     2020 | On The Breakdown Of Stability For The Muskat Problem And The Epitaxial Growth Equation | None
+     2022 | A priori Lipschitz estimates for nonlinear equations with mixed local and nonlocal diffusion via the adjoint-Bernstein method | https://doi.org/10.1007/s40574-022-00340-w
+     2020 | Finite-Time Singularity Formation for Strong Solutions to the Boussinesq System | https://doi.org/10.1007/s40818-020-00080-0
+     2015 | Depletion of nonlinearity in the pressure force driving Navier–Stokes flows | https://doi.org/10.1088/0951-7715/28/5/1295
+     2025 | Strong ill-posedness in L∞ for the Riesz transform problem | https://doi.org/10.2140/apde.2025.18.715
+     2024 | Trend to Equilibrium for Flows With Random Diffusion | https://doi.org/10.1093/imrn/rnae013
+     2022 | Global solutions of aggregation equations and other flows with random diffusion | https://doi.org/10.1007/s00440-022-01171-8
+     2016 | Finite time singularity for the modified SQG patch equation | https://doi.org/10.4007/annals.2016.184.3.7
+     2014 | Unique Ergodicity for Fractionally Dissipated, Stochastically Forced 2D Euler Equations | https://doi.org/10.1007/s00220-014-2003-3
+     2025 | Well-Posedness for Ohkitani Model and Long-Time Existence for Surface Quasi-geostrophic Equations | https://doi.org/10.1007/s00220-025-05257-x
+     2022 | Active vector models generalising 3D Euler and electron–MHD equations | https://doi.org/10.1088/1361-6544/aca73e
+     2024 | On the self-similar blowup for the generalized SQG equation | https://doi.org/10.47749/t/unicamp.2024.1395932
+     2019 | On Singularity Formation of Monotone Flows | None
+     2014 | Asymptotic Stability for some Stratified Stationary Solutions of the Inviscid Incompressible Porous Medium Equation | https://doi.org/10.48550/arxiv.1411.6958
+     2022 | Lipschitz Continuity of Solutions to Drift-Diffusion Equations in the Presence of Nonlocal Terms | https://doi.org/10.1007/s00021-022-00658-7
+     2020 | Nonuniqueness of Weak Solutions to the 3 Dimensional Quasi-Geostrophic Equations | https://doi.org/10.1137/19m1281009
+     2019 | Nonuniqueness of Weak Solutions to the SQG Equation | https://doi.org/10.1002/cpa.21851
+     2021 | Invariant Measures and Global Well Posedness for the SQG Equation | https://doi.org/10.1007/s00205-021-01650-7
+     2015 | On a transport equation with nonlocal drift | https://doi.org/10.1090/tran6651
+     2019 | Regularity results for some models in geophysical fluid dynamics | None
+     2024 | Long time dynamics of electroconvection in bounded domains | https://doi.org/10.1090/tran/9344
+     2025 | On well-posedness of a mildly dissipative family of active scalar equations in borderline Sobolev spaces | https://doi.org/10.1016/j.jde.2025.113939
+     2026 | Lectures on Coulomb and Riesz Gases | https://doi.org/10.1090/coll/070
+     2013 | Absence of Anomalous Dissipation of Energy in Forced Two Dimensional Fluid Equations | https://doi.org/10.1007/s00205-013-0708-7
+     2023 | The Hele-Shaw semi-flow | https://doi.org/10.48550/arxiv.2312.13678
+     2014 | Multi-scale problems on collective dynamics and image processing | https://doi.org/10.13016/m2wg6t
+     2021 | Regularity for the Boltzmann equation conditional to macroscopic bounds | https://doi.org/10.4171/emss/37
+     2015 | A local-nonlocal transmission problem | https://doi.org/10.15781/t2vp47
+     2026 | Global regularity of the two-dimensional fractional Boussinesq equations with critical dissipation | https://doi.org/10.48550/arxiv.2611.08765
+     2020 | Existence and Uniqueness of Energy Solutions to the Stochastic Diffusive Surface Quasi-Geostrophic Equation with Additive Noise | https://doi.org/10.48550/arxiv.2007.00061
+     2025 | Well-posedness and ill-posedness of the primitive equations with fractional horizontal dissipation | https://doi.org/10.48550/arxiv.2508.12883
+     2026 | An Onsager-type theorem for SQG equations | https://doi.org/10.4171/jems/1812
+     2014 | Propagation in reaction-diffusion equations with fractional diffusion | https://doi.org/10.5821/dissertation-2117-95432
+  -- search 'lower bound': 152
+     2014 | Lower bounds on the mix norm of passive scalars advected by incompressible enstrophy-constrained flows | https://doi.org/10.1088/0951-7715/27/5/973
+     2016 | Critical SQG in Bounded Domains | https://doi.org/10.1007/s40818-016-0017-1
+     2014 | Long Time Dynamics of Forced Critical SQG | https://doi.org/10.1007/s00220-014-2129-3
+     2024 | Global regularity for critical SQG in bounded domains | https://doi.org/10.1002/cpa.22221
+     2017 | Global regularity for the supercritical active scalars | https://doi.org/10.1007/s00033-017-0810-z
+     2024 | Long time dynamics of electroconvection in bounded domains | https://doi.org/10.1090/tran/9344
+     2020 | Hölder Regularity up to the Boundary for Critical SQG on Bounded Domains | https://doi.org/10.1007/s00205-020-01498-3
+     2023 | Nonlocal degenerate parabolic hyperbolic equations on bounded domains | https://doi.org/10.48550/arxiv.2310.06453
+     2020 | Classical solutions for the 3D quasi-geostrophic system on a bounded domain | https://doi.org/10.1016/j.physd.2020.132362
+     2017 | Nonlocal nonlinear advection-diffusion equations | https://doi.org/10.1007/s11401-016-1071-4
+     2024 | On the Dirichlet Fractional Laplacian and Applications to the SQG Equation on Bounded Domains | https://doi.org/10.48550/arxiv.2409.05209
+     None | LONG TIME DYNAMICS OF FORCED CRITICAL SQG | None
+     2016 | Global regularity for 2D Muskat equations with finite slope | https://doi.org/10.1016/j.anihpc.2016.09.001
+     2016 | Remarks on the Fractional Laplacian with Dirichlet Boundary Conditions and Applications | https://doi.org/10.1093/imrn/rnw098
+     2026 | On Clogged and Fast Diffusions in Porous Media with Fractional Pressure | https://doi.org/10.1137/25m1745738
+     2016 | A New Regularization Mechanism for the Boltzmann Equation Without Cut-Off | https://doi.org/10.1007/s00220-016-2757-x
+     2017 | Eulerian dynamics with a commutator forcing | https://doi.org/10.1093/imatrm/tnx001
+     2020 | On the Euler-alignment system with weakly singular communication weights | https://doi.org/10.1088/1361-6544/ab6c39
+     2014 | Multi-scale problems on collective dynamics and image processing | https://doi.org/10.13016/m2wg6t
+     2018 | Determining modes for the surface quasi-geostrophic equation | https://doi.org/10.1016/j.physd.2018.03.003
+     2021 | Regularity for the Boltzmann equation conditional to macroscopic bounds | https://doi.org/10.4171/emss/37
+     2020 | Estimates Near the Boundary for Critical SQG | https://doi.org/10.1007/s40818-020-00079-7
+     2014 | Local and global existence of smooth solutions for the stochastic Euler equations with multiplicative noise | https://doi.org/10.1214/12-aop773
+     2018 | Integral representation for fractional Laplace–Beltrami operators | https://doi.org/10.1016/j.aim.2018.01.014
+     2015 | On a transport equation with nonlocal drift | https://doi.org/10.1090/tran6651
+     2016 | Uniformly attracting limit sets for the critically dissipative SQG equation | https://doi.org/10.1088/0951-7715/29/2/298
+     2017 | Eulerian dynamics with a commutator forcing Ⅱ: Flocking | https://doi.org/10.3934/dcds.2017239
+     2014 | The Two-Dimensional Incompressible Boussinesq Equations with General Critical Dissipation | https://doi.org/10.1137/140958256
+     2016 | On the global regularity for the supercritical SQG equation | https://doi.org/10.1512/iumj.2016.65.5807
+     2012 | The 2D Boussinesq equations with logarithmically supercritical velocities | https://doi.org/10.1016/j.aim.2012.04.004
+     2018 | Sharp L estimates for singular transport equations | https://doi.org/10.1016/j.aim.2018.01.002
+     2017 | A Survey of Useful Inequalities in Fractional Calculus | https://doi.org/10.1515/fca-2017-0031
+     2026 | On turbulent behavior of the generalized surface quasi-geostrophic equations | https://doi.org/10.3934/dcdss.2026110
+     2020 | Nonlocal dissipation measure and L1 kinetic theory for fractional conservation laws | https://doi.org/10.1080/03605302.2020.1768542
+     2016 | Global well-posedness of the 2D Boussinesq equations with fractional Laplacian dissipation | https://doi.org/10.1016/j.jde.2016.01.014
+     2016 | Global Well-Posedness of a Non-local Burgers Equation: the periodic case | https://doi.org/10.5802/afst.1509
+     2026 | Global regularity of the 2D fractional Boussinesq equations with subcritical dissipation | https://doi.org/10.48550/arxiv.2606.03680
+     2019 | Continuous Data Assimilation with Blurred-in-Time Measurements of the Surface Quasi-Geostrophic Equation | https://doi.org/10.1007/s11401-019-0158-0
+     2021 | On 3D Hall-MHD Equations with Fractional Laplacians: Global Well-Posedness | https://doi.org/10.1007/s00021-021-00605-y
+     2017 | Global Regularity for the Fractional Euler Alignment System | https://doi.org/10.1007/s00205-017-1184-2
+     2017 | Long-Time Behavior and Critical Limit of Subcritical SQG Equations in Scale-Invariant Sobolev Spaces | https://doi.org/10.1007/s00332-017-9409-y
+     2015 | Regularity for a Local–Nonlocal Transmission Problem | https://doi.org/10.1007/s00205-015-0851-4
+     2023 | Global well-posedness of slightly supercritical SQG equations and gradient estimate | https://doi.org/10.1088/1361-6544/acc2a6
+     2026 | Lectures on Coulomb and Riesz Gases | https://doi.org/10.1090/coll/070
+     2018 | Global Regularity for 1D Eulerian Dynamics with Singular Interaction Forces | https://doi.org/10.1137/17m1141515
+     2019 | Decay estimates for large velocities in the Boltzmann equation without cutoff | https://doi.org/10.5802/jep.113
+     2014 | Critical thresholds in flocking hydrodynamics with non-local alignment | https://doi.org/10.1098/rsta.2013.0401
+     2020 | Global well-posedness for the Euler alignment system with mildly singular interactions | https://doi.org/10.1088/1361-6544/ab8694
+     2021 | Global regularity for a 1D Euler-alignment system with misalignment | https://doi.org/10.1142/s021820252150010x
+     2014 | Unique Ergodicity for Fractionally Dissipated, Stochastically Forced 2D Euler Equations | https://doi.org/10.1007/s00220-014-2003-3
+  -- search 'Lipschitz': 98
+     2022 | Lipschitz Continuity of Solutions to Drift-Diffusion Equations in the Presence of Nonlocal Terms | https://doi.org/10.1007/s00021-022-00658-7
+     2022 | A priori Lipschitz estimates for nonlinear equations with mixed local and nonlocal diffusion via the adjoint-Bernstein method | https://doi.org/10.1007/s40574-022-00340-w
+     2016 | Critical SQG in Bounded Domains | https://doi.org/10.1007/s40818-016-0017-1
+     2019 | Construction of solutions of the critical SQG equation in bounded domains | https://doi.org/10.1016/j.aim.2019.05.034
+     2022 | Quasilinearization of the 3D Muskat equation, and applications to the critical Cauchy problem | https://doi.org/10.1016/j.aim.2022.108278
+     2019 | Uniqueness of entropy solutions to fractional conservation laws with “fully infinite” speed of propagation | https://doi.org/10.1016/j.jde.2019.10.008
+     2018 | A Determining Form for the Subcritical Surface Quasi-Geostrophic Equation | https://doi.org/10.1007/s10884-018-9652-4
+     2023 | The Hele-Shaw semi-flow | https://doi.org/10.48550/arxiv.2312.13678
+     2020 | Nonlocal dissipation measure and L1 kinetic theory for fractional conservation laws | https://doi.org/10.1080/03605302.2020.1768542
+     2020 | Finite-Time Singularity Formation for Strong Solutions to the Boussinesq System | https://doi.org/10.1007/s40818-020-00080-0
+     2023 | Large-time behaviour for anisotropic stable nonlocal diffusion problems with convection | https://doi.org/10.1016/j.matpur.2023.09.009
+     2017 | Global Regularity for the Fractional Euler Alignment System | https://doi.org/10.1007/s00205-017-1184-2
+     2016 | Global regularity for 2D Muskat equations with finite slope | https://doi.org/10.1016/j.anihpc.2016.09.001
+     2019 | Singular Cucker–Smale Dynamics | https://doi.org/10.1007/978-3-030-20297-2_7
+     2018 | Global Regularity for 1D Eulerian Dynamics with Singular Interaction Forces | https://doi.org/10.1137/17m1141515
+     2025 | Nonlocal Liouville theorems with gradient nonlinearity | https://doi.org/10.1016/j.jfa.2025.111008
+     2020 | Hölder Regularity up to the Boundary for Critical SQG on Bounded Domains | https://doi.org/10.1007/s00205-020-01498-3
+     2014 | Local and global existence of smooth solutions for the stochastic Euler equations with multiplicative noise | https://doi.org/10.1214/12-aop773
+     2014 | The magneto-geostrophic equations: a survey | https://doi.org/10.1090/trans2/232/04
+     2020 | Estimates Near the Boundary for Critical SQG | https://doi.org/10.1007/s40818-020-00079-7
+     2014 | Long Time Dynamics of Forced Critical SQG | https://doi.org/10.1007/s00220-014-2129-3
+     2015 | Regularity for a Local–Nonlocal Transmission Problem | https://doi.org/10.1007/s00205-015-0851-4
+     2016 | On Some Electroconvection Models | https://doi.org/10.1007/s00332-016-9329-2
+     2020 | Global well-posedness for the Euler alignment system with mildly singular interactions | https://doi.org/10.1088/1361-6544/ab8694
+     2022 | Endpoint Sobolev Theory for the Muskat Equation | https://doi.org/10.1007/s00220-022-04514-7
+     2017 | Local and global strong solutions for SQG in bounded domains | https://doi.org/10.1016/j.physd.2017.08.008
+     2012 | On the Loss of Continuity for Super-Critical Drift-Diffusion Equations | https://doi.org/10.1007/s00205-012-0579-3
+     2022 | On the dynamics of the roots of polynomials under differentiation | https://doi.org/10.1016/j.matpur.2022.04.001
+     2016 | Remarks on the Fractional Laplacian with Dirichlet Boundary Conditions and Applications | https://doi.org/10.1093/imrn/rnw098
+     2020 | On the Euler-alignment system with weakly singular communication weights | https://doi.org/10.1088/1361-6544/ab6c39
+     2014 | Critical thresholds in flocking hydrodynamics with non-local alignment | https://doi.org/10.1098/rsta.2013.0401
+     2014 | Lower bounds on the mix norm of passive scalars advected by incompressible enstrophy-constrained flows | https://doi.org/10.1088/0951-7715/27/5/973
+     2024 | Long time dynamics of electroconvection in bounded domains | https://doi.org/10.1090/tran/9344
+     2018 | Sharp L estimates for singular transport equations | https://doi.org/10.1016/j.aim.2018.01.002
+     2015 | A local-nonlocal transmission problem | https://doi.org/10.15781/t2vp47
+     2024 | Global Well-Posedness and Refined Regularity Criterion for the Uni-Directional Euler-Alignment System | https://doi.org/10.1093/imrn/rnae246
+     2019 | A global regularity result for the 2D Boussinesq equations with critical dissipation | https://doi.org/10.1007/s11854-018-0073-4
+     2020 | Justification of the Point Vortex Approximation for Modified Surface Quasi-Geostrophic Equations | https://doi.org/10.1137/19m1262620
+     2016 | Finite time singularity for the modified SQG patch equation | https://doi.org/10.4007/annals.2016.184.3.7
+     2026 | Global regularity for the unidirectional Euler-alignment system with supercritical dissipation | https://doi.org/10.48550/arxiv.2609.25748
+     2025 | Strong ill-posedness in L∞ for the Riesz transform problem | https://doi.org/10.2140/apde.2025.18.715
+     2026 | Entropy Analysis of some Active Scalar Equations | https://doi.org/10.48550/arxiv.2608.24312
+     2019 | The Inviscid Three Dimensional Quasi-Geostrophic System on Bounded Domains | https://doi.org/10.1007/s00205-019-01437-x
+     2023 | Global Existence and Limiting Behavior of Unidirectional Flocks for the Fractional Euler Alignment System | https://doi.org/10.1137/22m1514039
+     2017 | Global in Time Classical Solutions to the 3D Quasi-Geostrophic System for Large Initial Data | https://doi.org/10.1007/s00220-017-3049-9
+     2020 | Topologically Based Fractional Diffusion and Emergent Dynamics with Short-Range Interactions | https://doi.org/10.1137/19m1292412
+     2017 | The Existence of a Global Attractor for the Forced Critical Surface Quasi-Geostrophic Equation in $$L^2$$ L 2 | https://doi.org/10.1007/s00021-017-0324-7
+     2023 | Functional inequalities and strong Lyapunov functionals for free surface flows in fluid dynamics | https://doi.org/10.4171/ifb/504
+     2023 | Nonlocal degenerate parabolic hyperbolic equations on bounded domains | https://doi.org/10.48550/arxiv.2310.06453
+     2025 | Nonlocal degenerate parabolic-hyperbolic equations on bounded domains | https://doi.org/10.4171/aihpc/153
+  -- search 'double exponential': 17
+     2023 | Global well-posedness of slightly supercritical SQG equations and gradient estimate | https://doi.org/10.1088/1361-6544/acc2a6
+     2017 | Eulerian dynamics with a commutator forcing | https://doi.org/10.1093/imatrm/tnx001
+     2016 | Finite time singularity for the modified SQG patch equation | https://doi.org/10.4007/annals.2016.184.3.7
+     2014 | Long Time Dynamics of Forced Critical SQG | https://doi.org/10.1007/s00220-014-2129-3
+     2024 | Long time dynamics of electroconvection in bounded domains | https://doi.org/10.1090/tran/9344
+     2018 | Global Regularity for 1D Eulerian Dynamics with Singular Interaction Forces | https://doi.org/10.1137/17m1141515
+     2019 | On Singularity Formation of Monotone Flows | None
+     2016 | On Some Electroconvection Models | https://doi.org/10.1007/s00332-016-9329-2
+     2025 | Well-Posedness for Ohkitani Model and Long-Time Existence for Surface Quasi-geostrophic Equations | https://doi.org/10.1007/s00220-025-05257-x
+     2021 | Global regularity for a 1D Euler-alignment system with misalignment | https://doi.org/10.1142/s021820252150010x
+     2022 | Lipschitz Continuity of Solutions to Drift-Diffusion Equations in the Presence of Nonlocal Terms | https://doi.org/10.1007/s00021-022-00658-7
+     2025 | A new approach for the unitary Dyson Brownian motion through the theory of viscosity solutions | https://doi.org/10.48550/arxiv.2504.16551
+     2018 | An Integral Representation and Pointwise Inequality for the Fractional Laplace-Beltrami Operator | None
+     2025 | On the local well-posedness of fractionally dissipated primitive equations with transport noise | https://doi.org/10.1016/j.jde.2025.113729
+     2019 | Nonuniqueness of Weak Solutions to the SQG Equation | https://doi.org/10.1002/cpa.21851
+     2021 | On the Existence, Uniqueness, and Smoothing of Solutions to the Generalized SQG Equations in Critical Sobolev Spaces | https://doi.org/10.1007/s00220-021-04124-9
+     2013 | A study on the global regularity for two-dimensional magnetohydrodynamic and boussinesq equations | None
+  -- search 'norm inflation': 5
+     2020 | On The Breakdown Of Stability For The Muskat Problem And The Epitaxial Growth Equation | None
+     2024 | Global Unique Solutions with Instantaneous Loss of Regularity for SQG with Fractional Diffusion | https://doi.org/10.1007/s40818-024-00186-9
+     2014 | The magneto-geostrophic equations: a survey | https://doi.org/10.1090/trans2/232/04
+     2026 | On wellposedness and limiting behavior of generalized SQG equations | https://doi.org/10.48550/arxiv.2609.39580
+     2025 | On well-posedness of a mildly dissipative family of active scalar equations in borderline Sobolev spaces | https://doi.org/10.1016/j.jde.2025.113939
+  -- search 'vanishing viscosity': 72
+     2017 | Smooth attractors for weak solutions of the SQG equation with critical dissipation | https://doi.org/10.3934/dcdsb.2017110
+     2018 | On the differentiability issue of the drift-diffusion equation with nonlocal Lévy-type diffusion | https://doi.org/10.2140/pjm.2018.293.471
+     2015 | On a transport equation with nonlocal drift | https://doi.org/10.1090/tran6651
+     2020 | On stationary solutions and inviscid limits for generalized Constantin–Lax–Majda equation with O(1) forcing | https://doi.org/10.1088/1361-6544/aba93e
+     2025 | A new approach for the unitary Dyson Brownian motion through the theory of viscosity solutions | https://doi.org/10.48550/arxiv.2504.16551
+     2021 | Vanishing Diffusion Limits and Long Time Behaviour of a Class of Forced Active Scalar Equations | https://doi.org/10.1007/s00205-021-01638-3
+     2018 | Solutions to a Class of Forced Drift-Diffusion Equations with Applications to the Magneto-Geostrophic Equations | https://doi.org/10.1007/s40818-018-0050-3
+     2020 | On a class of forced active scalar equations with small diffusive parameters | https://doi.org/10.48550/arxiv.2011.08454
+     2014 | Global Cauchy problem of 2D generalized magnetohydrodynamic equations | https://doi.org/10.1016/j.jmaa.2014.06.030
+     2020 | Justification of the Point Vortex Approximation for Modified Surface Quasi-Geostrophic Equations | https://doi.org/10.1137/19m1262620
+     2013 | Absence of Anomalous Dissipation of Energy in Forced Two Dimensional Fluid Equations | https://doi.org/10.1007/s00205-013-0708-7
+     2017 | The Existence of a Global Attractor for the Forced Critical Surface Quasi-Geostrophic Equation in $$L^2$$ L 2 | https://doi.org/10.1007/s00021-017-0324-7
+     2026 | On Clogged and Fast Diffusions in Porous Media with Fractional Pressure | https://doi.org/10.1137/25m1745738
+     2017 | Suppression of blow up by a logistic source in 2D Keller–Segel system with fractional dissipation | https://doi.org/10.1016/j.jde.2017.07.007
+     2016 | A New Regularization Mechanism for the Boltzmann Equation Without Cut-Off | https://doi.org/10.1007/s00220-016-2757-x
+     2017 | Long-Time Behavior and Critical Limit of Subcritical SQG Equations in Scale-Invariant Sobolev Spaces | https://doi.org/10.1007/s00332-017-9409-y
+     2025 | Well-posedness and ill-posedness of the primitive equations with fractional horizontal dissipation | https://doi.org/10.48550/arxiv.2508.12883
+     2014 | Long Time Dynamics of Forced Critical SQG | https://doi.org/10.1007/s00220-014-2129-3
+     2020 | On a nonlocal differential equation describing roots of polynomials under differentiation | https://doi.org/10.4310/cms.2020.v18.n6.a6
+     2019 | On the Regularity Issues of a Class of Drift-Diffusion Equations with Nonlocal Diffusion | https://doi.org/10.1137/17m1158537
+     2022 | Long-time behavior of scalar conservation laws with critical dissipation | https://doi.org/10.4171/aihpc/7
+     2024 | A Pde Perspective on Approximating Nonlocal Periodic Operators with Applications on Neural Networks for Critical Sqg Equations | https://doi.org/10.1016/j.physd.2025.134652
+     2025 | Nonlocal degenerate parabolic-hyperbolic equations on bounded domains | https://doi.org/10.4171/aihpc/153
+     2023 | Nonlocal degenerate parabolic hyperbolic equations on bounded domains | https://doi.org/10.48550/arxiv.2310.06453
+     2016 | On the generalized Buckley-Leverett equation | https://doi.org/10.1063/1.4945786
+     2023 | Large-time behaviour for anisotropic stable nonlocal diffusion problems with convection | https://doi.org/10.1016/j.matpur.2023.09.009
+     2021 | Estimate on the Dimension of the Singular Set of the Supercritical Surface Quasigeostrophic Equation | https://doi.org/10.1007/s40818-021-00093-3
+     2014 | Critical thresholds in flocking hydrodynamics with non-local alignment | https://doi.org/10.1098/rsta.2013.0401
+     2015 | Regularity for a Local–Nonlocal Transmission Problem | https://doi.org/10.1007/s00205-015-0851-4
+     2020 | Finite-Time Singularity Formation for Strong Solutions to the Boussinesq System | https://doi.org/10.1007/s40818-020-00080-0
+     2019 | Singular Cucker–Smale Dynamics | https://doi.org/10.1007/978-3-030-20297-2_7
+     2020 | Hölder Regularity up to the Boundary for Critical SQG on Bounded Domains | https://doi.org/10.1007/s00205-020-01498-3
+     2016 | Global Well-Posedness of a Non-local Burgers Equation: the periodic case | https://doi.org/10.5802/afst.1509
+     2022 | Improved Hausdorff dimension estimate of the singular set of the supercritical surface quasigeostrophic equation | https://doi.org/10.48550/arxiv.2202.12190
+     2018 | Decaying turbulence for the fractional subcritical Burgers equation | https://doi.org/10.3934/dcds.2018092
+     2025 | Nonlocal Liouville theorems with gradient nonlinearity | https://doi.org/10.1016/j.jfa.2025.111008
+     2017 | Local and global strong solutions for SQG in bounded domains | https://doi.org/10.1016/j.physd.2017.08.008
+     2020 | On Current Developments in Partial Differential Equations | https://doi.org/10.4208/cmr.2020-0004
+     2015 | A local-nonlocal transmission problem | https://doi.org/10.15781/t2vp47
+     2020 | Applications of harmonic analysis techniques to regularity problems of dissipative equations | https://doi.org/10.1090/conm/748/15055
+     2016 | On the global regularity for the supercritical SQG equation | https://doi.org/10.1512/iumj.2016.65.5807
+     2026 | On a multi-dimensional transport equation with nonlocal velocity and fractional dissipation | https://doi.org/10.1016/j.jmaa.2026.130543
+     2018 | Regularity criterion for a critical fractional diffusion model of two-dimensional micropolar flows | https://doi.org/10.1016/j.jmaa.2018.10.017
+     2023 | Functional inequalities and strong Lyapunov functionals for free surface flows in fluid dynamics | https://doi.org/10.4171/ifb/504
+     2020 | Classical solutions for the 3D quasi-geostrophic system on a bounded domain | https://doi.org/10.1016/j.physd.2020.132362
+     2026 | Long time dynamics and anomalous dissipation of energy in viscous forced active scalar equations | https://doi.org/10.48550/arxiv.2603.16173
+     2024 | The 2D Boussinesq-Navier-Stokes Equations with Logarithmically Supercritical Dissipation | https://doi.org/10.4208/jms.v57n1.24.06
+     2022 | 流体力学における非線形発展方程式の適切性と漸近挙動 | None
+     2014 | Study on the global well-posedness for the two-dimensional Boussinesq and Lans-alpha magnetohydrodynamics equations | None
+     2019 | On Singularity Formation of Monotone Flows | None
+  -- search 'small scale': 148
+     2025 | Regularity, Uniqueness and the Relative Size of Small and Large Scales in SQG Flows | https://doi.org/10.1007/s00021-025-00947-x
+     2014 | Small global solutions to the damped two-dimensional Boussinesq equations | https://doi.org/10.1016/j.jde.2014.02.012
+     2014 | Multi-scale problems on collective dynamics and image processing | https://doi.org/10.13016/m2wg6t
+     2017 | Long-Time Behavior and Critical Limit of Subcritical SQG Equations in Scale-Invariant Sobolev Spaces | https://doi.org/10.1007/s00332-017-9409-y
+     2022 | Long-time asymptotic behavior of the generalized two-dimensional quasi-geostrophic equation | https://doi.org/10.1016/j.jfa.2022.109669
+     2021 | On the Forced Surface Quasi-Geostrophic Equation: Existence of Steady States and Sharp Relaxation Rates | https://doi.org/10.1007/s00021-021-00559-1
+     2026 | Global regularity of the two-dimensional fractional Boussinesq equations with critical dissipation | https://doi.org/10.48550/arxiv.2611.08765
+     2020 | On The Breakdown Of Stability For The Muskat Problem And The Epitaxial Growth Equation | None
+     2025 | Well-Posedness for Ohkitani Model and Long-Time Existence for Surface Quasi-geostrophic Equations | https://doi.org/10.1007/s00220-025-05257-x
+     2021 | Multiflocks: Emergent Dynamics in Systems with Multiscale Collective Behavior | https://doi.org/10.1137/20m1324454
+     2014 | Lower bounds on the mix norm of passive scalars advected by incompressible enstrophy-constrained flows | https://doi.org/10.1088/0951-7715/27/5/973
+     2022 | Global solutions to the dissipative quasi-geostrophic equation with dispersive forcing | https://doi.org/10.2969/jmsj/87148714
+     2015 | A local-nonlocal transmission problem | https://doi.org/10.15781/t2vp47
+     2015 | Regularity for a Local–Nonlocal Transmission Problem | https://doi.org/10.1007/s00205-015-0851-4
+     2016 | Finite time singularity for the modified SQG patch equation | https://doi.org/10.4007/annals.2016.184.3.7
+     2026 | Global regularity for the unidirectional Euler-alignment system with supercritical dissipation | https://doi.org/10.48550/arxiv.2609.25748
+     2019 | Continuous Data Assimilation with Blurred-in-Time Measurements of the Surface Quasi-Geostrophic Equation | https://doi.org/10.1007/s11401-019-0158-0
+     2024 | Global Well-Posedness and Refined Regularity Criterion for the Uni-Directional Euler-Alignment System | https://doi.org/10.1093/imrn/rnae246
+     2016 | Global regularity for 2D Muskat equations with finite slope | https://doi.org/10.1016/j.anihpc.2016.09.001
+     2020 | Finite-Time Singularity Formation for Strong Solutions to the Boussinesq System | https://doi.org/10.1007/s40818-020-00080-0
+     2019 | Sharp time asymptotics for the quasi-geostrophic equation, the Boussinesq system and near plane waves of reaction-diffusion models | None
+     2017 | A Data Assimilation Algorithm for the Subcritical Surface Quasi-Geostrophic Equation | https://doi.org/10.1515/ans-2016-6019
+     2016 | Uniformly attracting limit sets for the critically dissipative SQG equation | https://doi.org/10.1088/0951-7715/29/2/298
+     2014 | Regularity criteria of the porous media equation in terms of one partial derivative or pressure field | https://doi.org/10.4310/cms.2015.v13.n2.a10
+     2025 | On the local well-posedness of fractionally dissipated primitive equations with transport noise | https://doi.org/10.1016/j.jde.2025.113729
+     2026 | On turbulent behavior of the generalized surface quasi-geostrophic equations | https://doi.org/10.3934/dcdss.2026110
+     2025 | Strong ill-posedness in L∞ for the Riesz transform problem | https://doi.org/10.2140/apde.2025.18.715
+     2022 | Endpoint Sobolev Theory for the Muskat Equation | https://doi.org/10.1007/s00220-022-04514-7
+     2013 | 2d boussinesq equations with logarithmically super-critical conditions | None
+     2018 | Decaying turbulence for the fractional subcritical Burgers equation | https://doi.org/10.3934/dcds.2018092
+     2014 | Asymptotic Stability for some Stratified Stationary Solutions of the Inviscid Incompressible Porous Medium Equation | https://doi.org/10.48550/arxiv.1411.6958
+     2015 | On Gevrey regularity of the supercritical SQG equation in critical Besov spaces | https://doi.org/10.1016/j.jfa.2015.08.010
+     2012 | On the Second Iterate for Critically Diffusive Active Scalar Equations | https://doi.org/10.1007/s00021-012-0121-2
+     2021 | Non-decaying solutions to the critical surface quasi-geostrophic equations with symmetries | https://doi.org/10.1090/tran/8500
+     2019 | Regularity results for a class of generalized surface quasi-geostrophic equations | https://doi.org/10.1016/j.matpur.2019.01.009
+     2023 | Metastability for the Dissipative Quasi-Geostrophic Equation and the Non-local Enhancement | https://doi.org/10.1007/s00220-023-04671-3
+     2024 | New regularity criteria for Navier-Stokes and SQG equations in critical spaces | https://doi.org/10.3934/dcds.2024123
+     2021 | Nonlinear Instability for the Surface Quasi-Geostrophic Equation in the Supercritical Regime | https://doi.org/10.1007/s00220-021-04102-1
+     2016 | Existence of mild solutions for a Hamilton–Jacobi equation with critical fractional viscosity in the Besov spaces | https://doi.org/10.1016/j.matpur.2016.07.007
+     2026 | Asymptotic study of supercritical generalized SQG equations in critical Sobolev spaces | https://doi.org/10.48550/arxiv.2605.13176
+     2021 | On the Existence, Uniqueness, and Smoothing of Solutions to the Generalized SQG Equations in Critical Sobolev Spaces | https://doi.org/10.1007/s00220-021-04124-9
+     2023 | Global Existence and Limiting Behavior of Unidirectional Flocks for the Fractional Euler Alignment System | https://doi.org/10.1137/22m1514039
+     2025 | On well-posedness of a mildly dissipative family of active scalar equations in borderline Sobolev spaces | https://doi.org/10.1016/j.jde.2025.113939
+     2020 | Existence and Uniqueness of Energy Solutions to the Stochastic Diffusive Surface Quasi-Geostrophic Equation with Additive Noise | https://doi.org/10.48550/arxiv.2007.00061
+     2021 | Unidirectional flocks in hydrodynamic Euler alignment system II: singular models | https://doi.org/10.4310/cms.2021.v19.n3.a11
+     2022 | Active vector models generalising 3D Euler and electron–MHD equations | https://doi.org/10.1088/1361-6544/aca73e
+     2020 | Singularity formation and global Well-posedness for the generalized Constantin–Lax–Majda equation with dissipation | https://doi.org/10.1088/1361-6544/ab74b0
+     2026 | Lectures on Coulomb and Riesz Gases | https://doi.org/10.1090/coll/070
+     2017 | Eulerian dynamics with a commutator forcing Ⅱ: Flocking | https://doi.org/10.3934/dcds.2017239
+     2016 | Global Well-Posedness of a Non-local Burgers Equation: the periodic case | https://doi.org/10.5802/afst.1509
+  -- search 'sharp': 106
+     2018 | Sharp L estimates for singular transport equations | https://doi.org/10.1016/j.aim.2018.01.002
+     2015 | Sharp Decay Estimates for an Anisotropic Linear Semigroup and Applications to the Surface Quasi-Geostrophic and Inviscid Boussinesq Systems | https://doi.org/10.1137/14099036x
+     2021 | On the Forced Surface Quasi-Geostrophic Equation: Existence of Steady States and Sharp Relaxation Rates | https://doi.org/10.1007/s00021-021-00559-1
+     2019 | Sharp time asymptotics for the quasi-geostrophic equation, the Boussinesq system and near plane waves of reaction-diffusion models | None
+     2022 | Long-time asymptotic behavior of the generalized two-dimensional quasi-geostrophic equation | https://doi.org/10.1016/j.jfa.2022.109669
+     2014 | Global well-posedness of slightly supercritical active scalar equations | https://doi.org/10.2140/apde.2014.7.43
+     2022 | Large-time behaviour of solutions to the surface quasi-geostrophic equation | https://doi.org/10.1007/s42985-022-00197-w
+     2018 | Decaying turbulence for the fractional subcritical Burgers equation | https://doi.org/10.3934/dcds.2018092
+     2026 | An Onsager-type theorem for SQG equations | https://doi.org/10.4171/jems/1812
+     2017 | Long-Time Behavior and Critical Limit of Subcritical SQG Equations in Scale-Invariant Sobolev Spaces | https://doi.org/10.1007/s00332-017-9409-y
+     2016 | Regularity criteria for the 2D Boussinesq equations with supercritical dissipation | https://doi.org/10.4310/cms.2016.v14.n7.a10
+     2026 | Entropy Analysis of some Active Scalar Equations | https://doi.org/10.48550/arxiv.2608.24312
+     2018 | The 2D Boussinesq equations with fractional horizontal dissipation and thermal diffusion | https://doi.org/10.1016/j.matpur.2018.01.006
+     2025 | Well-posedness and ill-posedness of the primitive equations with fractional horizontal dissipation | https://doi.org/10.48550/arxiv.2508.12883
+     2025 | Strong ill-posedness in L∞ for the Riesz transform problem | https://doi.org/10.2140/apde.2025.18.715
+     2018 | Long time stability for the dispersive SQG equation and Boussinesq equations in Sobolev space Hs | https://doi.org/10.1142/s0219199718500633
+     2026 | On turbulent behavior of the generalized surface quasi-geostrophic equations | https://doi.org/10.3934/dcdss.2026110
+     2021 | Nonlinear Instability for the Surface Quasi-Geostrophic Equation in the Supercritical Regime | https://doi.org/10.1007/s00220-021-04102-1
+     2023 | Long-time behavior of subcritical 2D vorticity Boussinesq equations | https://doi.org/10.1016/j.bulsci.2023.103260
+     2022 | Active vector models generalising 3D Euler and electron–MHD equations | https://doi.org/10.1088/1361-6544/aca73e
+     2016 | Global Regularity for Several Incompressible Fluid Models with Partial Dissipation | https://doi.org/10.1007/s00021-016-0291-4
+     2025 | Existence and decay of mild solutions to fractional dissipative quasi-geostrophic type equations on R n * | https://doi.org/10.1088/1361-6544/ade191
+     2025 | On well-posedness of a mildly dissipative family of active scalar equations in borderline Sobolev spaces | https://doi.org/10.1016/j.jde.2025.113939
+     2017 | Eulerian dynamics with a commutator forcing | https://doi.org/10.1093/imatrm/tnx001
+     2022 | On the dynamics of the roots of polynomials under differentiation | https://doi.org/10.1016/j.matpur.2022.04.001
+     2026 | Global regularity of the two-dimensional fractional Boussinesq equations with critical dissipation | https://doi.org/10.48550/arxiv.2611.08765
+     2012 | Estimates on higher derivatives for the Navier-Stokes equations and Hölder continuity for integro-differential equations | None
+     2014 | Propagation in reaction-diffusion equations with fractional diffusion | https://doi.org/10.5821/dissertation-2117-95432
+     2016 | Finite time singularity for the modified SQG patch equation | https://doi.org/10.4007/annals.2016.184.3.7
+     2019 | Nonuniqueness of Weak Solutions to the SQG Equation | https://doi.org/10.1002/cpa.21851
+     2020 | On the Euler-alignment system with weakly singular communication weights | https://doi.org/10.1088/1361-6544/ab6c39
+     2012 | Embedding Estimates and Fractional Smoothness | https://doi.org/10.1093/imrn/rns224
+     2016 | Critical SQG in Bounded Domains | https://doi.org/10.1007/s40818-016-0017-1
+     2020 | Finite-Time Singularity Formation for Strong Solutions to the Boussinesq System | https://doi.org/10.1007/s40818-020-00080-0
+     2020 | Global well-posedness for the Euler alignment system with mildly singular interactions | https://doi.org/10.1088/1361-6544/ab8694
+     2013 | Absence of Anomalous Dissipation of Energy in Forced Two Dimensional Fluid Equations | https://doi.org/10.1007/s00205-013-0708-7
+     2019 | Singular Cucker–Smale Dynamics | https://doi.org/10.1007/978-3-030-20297-2_7
+     2014 | Asymptotic Stability for some Stratified Stationary Solutions of the Inviscid Incompressible Porous Medium Equation | https://doi.org/10.48550/arxiv.1411.6958
+     2014 | Long Time Dynamics of Forced Critical SQG | https://doi.org/10.1007/s00220-014-2129-3
+     2025 | Global regularity and time decay for the SQG equation with anisotropic fractional dissipation | https://doi.org/10.1016/j.jde.2025.02.022
+     2021 | Regularity for the Boltzmann equation conditional to macroscopic bounds | https://doi.org/10.4171/emss/37
+     2017 | Local and global strong solutions for SQG in bounded domains | https://doi.org/10.1016/j.physd.2017.08.008
+     2025 | Nonlocal degenerate parabolic-hyperbolic equations on bounded domains | https://doi.org/10.4171/aihpc/153
+     2012 | On the Second Iterate for Critically Diffusive Active Scalar Equations | https://doi.org/10.1007/s00021-012-0121-2
+     2022 | Global solutions to the dissipative quasi-geostrophic equation with dispersive forcing | https://doi.org/10.2969/jmsj/87148714
+     2012 | On the Loss of Continuity for Super-Critical Drift-Diffusion Equations | https://doi.org/10.1007/s00205-012-0579-3
+     2026 | Lectures on Coulomb and Riesz Gases | https://doi.org/10.1090/coll/070
+     2017 | Global Regularity for the Fractional Euler Alignment System | https://doi.org/10.1007/s00205-017-1184-2
+     2026 | On Clogged and Fast Diffusions in Porous Media with Fractional Pressure | https://doi.org/10.1137/25m1745738
+     2023 | Nonlocal degenerate parabolic hyperbolic equations on bounded domains | https://doi.org/10.48550/arxiv.2310.06453
+

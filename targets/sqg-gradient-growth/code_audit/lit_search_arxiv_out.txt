@@ -1,0 +1,33 @@
+=== abs:"quasi-geostrophic" AND abs:"critical" AND abs:"gradient" AND abs:"lower bound" : 0 entries
+
+=== abs:"quasi-geostrophic" AND abs:"Lipschitz" AND abs:"growth" : 0 entries
+
+=== abs:"SQG" AND abs:"critical" AND abs:"gradient growth" : 0 entries
+
+=== abs:"SQG" AND abs:"double exponential" : 1 entries
+   2010-11-24 | 1011.5514v1 | Dynamic Growth Estimates of Maximum Vorticity for 3D Incompressible Euler Equations and the SQG Model
+
+=== abs:"quasi-geostrophic" AND abs:"double exponential" : 4 entries
+   2021-12-13 | 2112.06416v3 | Global well-posedness of slightly supercritical SQG equations and gradient estimate
+   2010-11-24 | 1011.5514v1 | Dynamic Growth Estimates of Maximum Vorticity for 3D Incompressible Euler Equations and the SQG Model
+   2006-01-18 | math/0601427v2 | Level Set Dynamics and the Non-blowup of the 2D Quasi-geostrophic Equation
+   1998-11-01 | math/9811184v1 | Nonexistence of simple hyperbolic blow-up for the quasi-geostrophic equation
+
+=== abs:"SQG" AND abs:"vanishing viscosity" : 3 entries
+   2026-09-22 | 2609.25897v1 | Anomalous properties of 2D active scalars perturbed by rough transport noise
+   2024-05-20 | 2405.12181v3 | Regularization by rough Kraichnan noise for the generalised SQG equations
+   2022-10-22 | 2210.12366v1 | Anomalous dissipation and spontaneous stochasticity in deterministic surface quasi-geostrophic flow
+
+=== abs:"quasi-geostrophic" AND abs:"inviscid limit" : 4 entries
+   2026-04-21 | 2604.19732v1 | Hamiltonian compactness and dissipation for the generalized SQG equation in the inviscid limit
+   2025-07-03 | 2507.02247v4 | Ill-posedness and inviscid limit of the basic equations of fluid dynamics in Besov spaces
+   2022-06-19 | 2206.09467v1 | Fast rotation and inviscid limits for the SQG equation with general ill-prepared initial data
+   2016-05-16 | 1605.04960v2 | Interaction between mountain waves and shear flow in an inertial layer
+
+=== abs:"SQG" AND abs:"norm inflation" : 3 entries
+   2026-11-25 | 2611.34893v1 | Strong Ill-Posedness for the Surface Quasi-Geostrophic Equations in $W^{k,1}(\mathbb{R}^2)$
+   2025-12-09 | 2512.08816v2 | Norm Inflation For The Critical SQG Equation
+   2021-07-16 | 2107.07739v1 | Strong illposedness for SQG in critical Sobolev spaces
+
+=== abs:"SQG" AND abs:"Kiselev" AND abs:"Nazarov" AND abs:"Volberg" : 0 entries
+

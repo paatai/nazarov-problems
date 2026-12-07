@@ -13,3 +13,18 @@
 - Hostile audit (all claims + literature): bc-7c50c2b1… → `audit_hostile.md`.
 - Blind reconstruction, level 1 (`blind_statements.md`: S1 = Prop. 2.1 + Thm 1, S2 = Thm 2, S3 = Thm 3, S4 = Prop. 6.1 + Cor. 6.3): bc-00bd80a8… →
   `blind_reconstruction.md`.
+
+## Blind reconstruction, level 1 (bc-00bd80a8…, `blind_reconstruction.md`), finished 2026-12-07 13:54 PT — recorded by the coordinator
+From `blind_statements.md`, `NOTE.md` §§1–3 and the cited theorems only, own proofs. **S1, S2, S3 VALID; S4 VALID WITH FIXES**:
+- S1 (Prop. 2.1 + Theorem 1): large M is viscosity 1/M; the viscous solutions converge to the inviscid one (L² and stronger norms on [0, S]);
+  Drivas–Elgindi–Jeong Thm 3.10 (α = 1/2) gives only "singular in finite time, or L¹-gradient growth"; with the CMT blow-up criterion and the torus
+  this still yields G_𝕋(M) → ∞ (no rate). **Caveat:** arXiv:2305.09582v3 (2 Dec 2026), appendix "Correction": Theorem 1.1 of the published version
+  (stability of twisting under general non-autonomous perturbations) is false as stated (counterexample given); the authors state that the
+  applications are unchanged and that the proof of Thm 3.10 goes through (re-proved separately). Theorem 1 therefore rests on DEJ v3's re-proof.
+- S2 (Theorem 2): m_0 ≈ 0.0608 works and its constants are reproduced exactly; the blind proves the larger threshold 0.112 (0.134 with a smoother
+  cut-off).
+- S3 (Theorem 3): M/8 − 4/3 exact; the maximum of |∇θ_0| is at the four points x_1, x_2 ∈ {−π/6, −5π/6}; on ℝ² the cut-off must be adapted.
+- S4 (Prop. 6.1, Cor. 6.3): the threshold carries a factor ‖∇Θ_0‖_∞^{−3} (C = 64/√π); the Type-I corollary needs a Hessian bound and then gives
+  G ≳ M^{1/(2+c_2)}, c_2 the Type-I upper-bound constant.
+Status: S1–S4 blind-verified (S4 with fixes); hostile audit (bc-7c50c2b1…) running — must confirm the use of DEJ v3.
+
