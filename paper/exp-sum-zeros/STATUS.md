@@ -85,4 +85,9 @@ the outputs. Total size 60 KB.
 - 2026-12-06 20:03 PT: paper audit 1 (bc-f1c6cf9a…) and paper audit 2 (bc-6f60e92c…) launched. Blind checks of the statements beyond the verified list:
   audit 1 re-derives items 1 (radius 0.3358 via SU(n)) and 3 (quasi-polynomials) and checks item 5; audit 2 re-derives items 2 (cluster constant 0.0904),
   4 (0.29√n for all n ≥ 2) and 6 (§8 reduction).
+- 2026-12-06 20:38 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS** — mathematics correct throughout (HCIZ criterion,
+  Meckes–Meckes constants 6/n on U(n) and 2/n on SU(n), Hayman's Theorem 7, Khovanskii–Yakovenko Theorem 2, the saddle-point n/40 proof); its blind
+  derivations of item 1 (radius 0.3358) and item 3 (quasi-polynomial extension) agree with the paper; all six scripts reproduce byte-identically;
+  clean build (15 pp.); metadata, quotations and acknowledgment fine; Problem 1 stated as open. Required: R1 (l. 691) the claim that the |g(0)| lower
+  bound fails for s_a > 0.267 contradicts Theorem 5.8 (positive up to 0.3358) — replace 0.267 by 0.3358. Optional O1–O5. Revisions wait for audit 2.
 

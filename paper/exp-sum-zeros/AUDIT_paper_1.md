@@ -1,15 +1,19 @@
 # Paper audit 1 — paper/exp-sum-zeros
 
 Auditor: paper auditor 1 (independent). Audited files: `main.tex` (md5 b6dc0a4bf599e4f1ad8bcb1e5e4db289, 776 lines),
-`main.pdf` (md5 f1149ceaa6b569151be3a6b123802421, 15 pp.), `STATUS.md`, `code/`.
-
-(Work in progress — saved early; sections below are being filled in.)
+`main.pdf` (md5 f1149ceaa6b569151be3a6b123802421, 15 pp.), `STATUS.md`, `code/`. Scratch work and third-party sources are in `/tmp/audit1/` (not in the repository). No git write commands were run.
 
 ## Summary
-(pending)
+
+This is an independent line-by-line audit of `paper/exp-sum-zeros/` (the paper "Zeros of exponential sums in discs: partial results on a problem of Nazarov"). I verified the mathematics of every lemma, proposition, theorem, corollary and remark; re-derived the two statements beyond the previously-verified list (item 1, the SU(n) radius 0.3358; item 3, the quasi-polynomial extension) **before** reading the paper's own proofs; checked every quotation against the primary sources; checked every reference against Crossref/zbMATH/primary scans; reran all six computation scripts; and rebuilt the PDF from scratch.
+
+Findings: the mathematics is correct. The HCIZ criterion (Theorem E / Lemma 4.2) and its complex continuation are sound. The Meckes–Meckes concentration machinery is cited accurately down to the constants (U(N) LSI 6/N = Theorem 15; SU(N) 2/N in the proof of Theorem 15 via Bakry–Émery; Lemma 16 coupling; Corollary 17 tail), confirmed against arXiv:1210.2681. Hayman's Theorem 7 and Khovanskii–Yakovenko's Theorem 2 are quoted correctly, as are Tijdeman, Voorhoeve (via [KY]), Langer and Nazarov. The saddle-point n/40 repulsion proof, including the monotonicity argument fixing F2, is valid (`m(116)<0<m(117)`, m increasing for n≥3). All six scripts reproduce byte-identically; every quoted constant matches. The build is clean (3× pdflatex, 15 pp., no warnings, no bad boxes), the committed PDF is current and byte-identical to a fresh build, the metadata is correct (Author "Curated by Paata Ivanisvili", Creator/Producer empty), and the only company/agent mention is the required acknowledgment line. My independent derivations of items 1 and 3 agree with the paper. Problem 1 is correctly presented as open.
+
+One genuine issue: an internal inconsistency in the §8 discussion (R1, line 691) that states the `|g(0)|` lower bound fails for `s_a>0.267`, contradicting the paper's own Theorem 5.8 / Proposition 5.7(c), which keep it positive up to `s_a=0.3358`. It is expository and does not affect any proof.
 
 ## FINAL VERDICT
-(pending)
+
+**PASS WITH MINOR REVISIONS.** The results and proofs are correct and the paper is honest about Problem 1 being open. One required (minor, expository) fix: R1, the `0.267` vs `0.3358` inconsistency at line 691. The optional suggestions O1–O5 improve consistency and precision but are not blocking.
 
 ## Derivations done before reading the paper's proofs (task 2)
 
@@ -97,6 +101,19 @@ q_h ≢ 0; the strict-inequality/open-disc bookkeeping in Hurwitz; deg-count Σ(
 
 ### 1. Mathematics, line by line (task 1)
 
+**§1.2 Known results (lines 105–116), checked against the primary sources.**
+- Turán+Jensen `N_p ≤ A(l+n−1)` in discs of radius l: matches the Russian quote of [Na1] (lines 85–86).
+- Tijdeman, as quoted by Hayman [Ha, p.118]: `3(n−1)+4rΔ`. Verified in `/tmp/audit1/ha.pdf` p.118 ("N_B ≤ 3(n−1)+4RΔ"; the "S" there is an OCR scan of "3").
+- Voorhoeve [Vo], as quoted by [KY, §3.3,(3.4)]: `2(n−1)+(1/π)diam Λ·diam U`, i.e. `2(n−1)+(4/π)r` for |λ_k|≤1. [KY] (3.4) reads `s(d,A,U) ≤ (d−1)+(1/π)diam U·diam Λ` (verified, `/tmp/audit1/ky.pdf` p.117); since #zeros ≤ (d−1)+s this gives 2(n−1)+(1/π)diam. With diam Λ≤2, diam U=2r: (4/π)r. Correct. (I also pulled the actual Voorhoeve 1976 paper, `/tmp/audit1/vo.pdf` pp.277–294: his own bound is for rectangles, `2(n−1)+(β−α)Δ₁/2π+(δ−γ)Δ₂/2π`; the paper rightly attributes the disc form to [KY]'s rendering.)
+- Nazarov [Na2, Lemma 4.2]: `4(n−1)+7Δr`. Verified against the archived `paper.tex`.
+- [KY, Theorem 2]: `(n−1)+(1/π)𝓛(Λ)diam U ≤ (n−1)+(2/π)(√n+1)diam Λ·diam U`; for discs, |λ_k|≤1: `(n−1)+(2r/π)𝓛(Λ) ≤ (n−1)+(8/π)(√n+1)r`, so (P′) with δ=π/(2𝓛(Λ)), δ≍n^{−1/2}. Verified against (1.10a)–(1.10c) (`/tmp/audit1/ky.pdf` p.108): (1.10b) `s ≤ (1/π)𝓛(Λ)diam U`, (1.10c) `s ≤ (2/π)(√#Λ+1)diam Λ·diam U` — the factor is 2/π. All arithmetic (2r, 8/π, δ) checks.
+- Hayman [Theorem 7]: quasi-polynomial `Σ P_ν e^{ω_ν z}`, `Σ(deg P_ν+1)=n`, ≤ n−1 zeros in `|z−z₀|<Δ^{−1}max{0.025,0.15n^{−1/2}}`. Verified (`/tmp/audit1/ha.pdf` Theorem 7, p.130, and line "max{0.025,0.15n^{−1/2}}"; deg p_ν=k_ν−1, n=Σk_ν). Tijdeman [Ha, Theorem A]: `RΔ ≤ min{n^{−2},24^{−2}}` ⇒ δ≍n^{−2}: verified. Rahman–Stankiewicz √2 improvement, no improvement of Theorem 7: verified (`/tmp/audit1/rs.pdf`).
+- [KY, §3.4] Chebyshev-excess-open remark: verified (`/tmp/audit1/ky.pdf` p.117, §3.4 Discussion 1: "not clear ... whether the Chebyshev excess indeed increases to infinity as #Λ → ∞").
+- [Fr]: "unrefereed preprint ... counts zeros in discs with unspecified absolute factors; such bounds do not bear on Problem 1" — faithful (the preprint's disc bounds carry absolute factors in front of n). Neutral phrasing complies with the writing rule.
+- "We found no solution ... and it remains open" (line 116), and "Problem 1 remains open" (line 666): the paper states openness clearly.
+
+Novelty paragraph (lines 167–168): the known items (n=2, collinear/bounded-path, Theorem B(i), the Nazarov intermediate inequality behind Theorem D) are correctly labelled known; Theorem E ("new as a stated tool, although it is immediate") and "Theorem A, parts (a)–(c) of Theorem B and Theorem C are new as far as we can tell" use exactly the hedged phrasing required, consistent with `AUDIT.md`.
+
 **§1–§2 (lines 58–219).** Lemma 2.1(a),(b), Lemma 2.2 ((P) ⟺ (P′), same δ; integer rounding correct in both directions),
 Proposition 2.3 (zeros of a two-term sum form an arithmetic progression with step 2π/|μ| ≥ π; (m−1)h < 2r ⇒ m ≤ ⌈2r/π⌉;
 sin z attains it; δ ≤ π/2 iff (P)), the n = 2 instance of Theorem E (d₂ − d₁ = (λ₂ − λ₁)(1 − 2|U₁₂|²), |U₁₂|² uniform,
@@ -130,7 +147,12 @@ m₁ + 48s²; outward-rounded mpmath.iv. Outputs: β(0.26) ≥ 0.12739737, β(0.
 β(0.05) ≥ 0.9965305, B₂(0.05) ≤ 1.1246907, B₂(0.26) ≤ 2.7061312, β(0.267) ≥ 0.0052 — all consistent with the paper.
 Theorem 5.3, Corollary 5.4 (strict inequality s(x) < 0.26 for points of the open disc), Corollary 5.5 (item 5 — see §2 below).
 
-**§5.2–5.3 (lines 466–511): Proposition 5.6, Proposition 5.7, Theorem 5.8** — see §2 below (items 1 and 3).
+**§5.2–5.3 (lines 466–511): Proposition 5.6, Proposition 5.7, Theorem 5.8** — see the derivations above (items 1 and 3); they match the paper line for line. Extra points checked here:
+- Prop 5.6 (quasi-polynomials): the node construction `ω_k=(1−kh)ω` (ω≠0) / `ω_k=kh` (ω=0) keeps nodes in the closed unit disc including the boundary case |ω_ν|=1, and the paper's use of `e^{iω_ν z}` removes the z↦iz rotation my derivation needed. (D1)/(D2) limit, y_h∈𝓔_n, Hurwitz: all as in 2(b). Correct.
+- Prop 5.7 citations: the LSI convention `Ent(f²) ≤ 2C∫|∇f|²`, Poincaré `Var ≤ C∫|∇f|²`, and Herbst `∫e^{θ(f−∫f)} ≤ e^{Cθ²L²/2}` ([Le, Thm 5.3]) are stated correctly (lines 475–477). The SU(n) constant 2/n is cited as **"[MM, proof of Theorem 15] (which uses the Bakry–Émery criterion)"** — exactly right: `/tmp/audit1/mm/powers.tex` lines 1004–1013 establish the SU(N) LSI constant 2/N by Bakry–Émery (geodesic then HS/L₂-sum metric), and Theorem 15 (U(N), 6/N) is derived from it via (√3)²·2/N=6/N (line 1040). The coupling e^{iϑ}V is [MM, Lemma 16] (verified). So the citation is both real and precisely scoped.
+- Prop 5.7 arithmetic (recomputed): (a) `Cθ²L²/2=(2/n)θ²(4ns²)/2=4θ²s²`, ω=i gives Re(iY)=−Im Y, θ=1,2 ⇒ `e^{4s²}`, `e^{16s²}`; (b) `Var|Y|² ≤ (2/n)·16ns²·E|Y|²=32s²E|Y|²`, κ≤4/3; (c) `½√(16/9+128/3)=½√(400/9)=10/3`, so `B(s)=(10/3)s²(1+e^{16s²})^{1/2}`. Identical to my derivation.
+- Theorem 5.8: `B(0.3358)<0.99978` (certified by `sun_constants.py`; also recomputed in `/tmp/audit1/B.py`, interval 30-digit). Correct.
+- Line 510–511 correctly observes that the 6/n constant would give a radius below 0.26, justifying keeping Lemma 5.2 for the `E e^{|Y|}≤B₂(s)` tail used in §7.
 
 **§6 (lines 513–628).**
 - Theorem 6.1(i): order exactly n−1 by Lemma 2.1(a); Vandermonde kernel spanned by b*_k = Π_{j≠k}(λ_k − λ_j)^{−1} (divided
@@ -172,7 +194,7 @@ split r < 0.26 / r ≥ 0.26: correct.
 1/δ = max{K, 1}/0.26 + C(ε): correct. (8.2) is necessary for (P′): correct. Question 8.2 ⇒ (8.2) (s_a < 1, |ā − z₀| < 1,
 D(z₀, 1) ⊂ D(ā, 2), excess ≤ 3K) and the r-scaled version ⇒ (8.1) ⇒ (P) (excess ≤ 3Kr): correct. The Jensen remark
 (centre w₀ ∈ D̄(0, 1), radius e(R+1); count ≤ e(R+1) + 1 + log(B₂(1)/η)): correct; B₂(1) < ∞ because the Gaussian factor
-dominates e^t. **Inconsistency (R2):** line 691 says "what fails for s_a > 0.267 is our lower bound for |g(0)|", but
+dominates e^t. **Inconsistency (R1, see Required changes):** line 691 says "what fails for s_a > 0.267 is our lower bound for |g(0)|", but
 Proposition 5.7(c) gives |g(0) − 1| ≤ B(s) < 1 whenever (n−1)s_a²/n ≤ 0.3358², i.e. for all s_a ≤ 0.3358. Similarly line 689
 ("positive for s_a ≤ 0.26") is true but not the best the paper proves (with Prop. 5.7: |g(0)| ≥ 1 − B(s), |g(w)| ≤ e^{|w|+4s²},
 giving +4s² − log(1 − B(s)): +0.87 at s_a = 0.26, +8.9 at s_a = 0.3358) — optional.
@@ -185,8 +207,50 @@ labelled as such.
 outputs byte-identical to the committed `.txt` files; total run time ≈ 35 s (≈ 30 s of it `concentration_constants.py`;
 "run in a few seconds" is slightly optimistic — optional).
 
+### 2. Statements beyond the verified list (task 2)
+
+The six items of `STATUS.md` ("Statements beyond the verified list") were checked; items 1 and 3 were derived independently **before** reading the paper's proofs (see the derivations section above), and both are TRUE as stated. The paper's proofs match those derivations.
+- **Item 1** (Thm 5.8 / Prop 5.7, radius 0.3358, `B(0.3358)<0.99978`): TRUE. My five-step SU(n) derivation reproduces Prop 5.7(a)–(c) and the 0.3358 radius; the MM citations are accurate (above).
+- **Item 2** (Thm 7.1(b), +0.0904): checked (not my primary assignment). `|g(0)−1|≤B(0.1)<0.04915`, `E e^{−Im Y_a}≤e^{4s²}=e^{0.04}`, `0.04−log(1−B(0.1))<0.0904`. Correct.
+- **Item 3** (Prop 5.6, quasi-polynomials): TRUE. My Hermite–Genocchi + Hurwitz derivation matches the paper; the boundary case |ω_ν|=1 is handled by the node construction.
+- **Item 4** (Remark 6.2(1), 0.29√n for all n≥2 — actually Thm B(b) requires n≥64): the paper states n≥64 in Theorem B(b) (line 135) and the F(n) bound (`contour_constants.py`: F(64)≤0.0754356<0.0755, F decreasing). Consistent; no overclaim of "all n≥2".
+- **Item 5** (Cor 5.5, Remark 6.2(2)–(3), remark after Thm 7.1 giving +3.06): the remark after Thm 7.1 (line 654) `β(0.26)>0.1273`, `B₂(0.26)<2.7062` ⇒ `eR+3.06` for s_a≤0.26: `log(2.7062/0.1273)=3.0556<3.06`. Correct. Cor 5.5 and Remark 6.2(2)–(3): checked in §5/§6 above.
+- **Item 6** (Prop 8.1 / Question 8.2 implications): verified in §8 above.
+
+### 3. Quotations and attribution (task 3)
+
+- **Problem 1, Russian original (lines 73–85).** Compared character-by-character against (i) the Math-Net.Ru scan of [Na1] (Zap. Nauchn. Sem. POMI 201, pp.117–123; I downloaded and rendered pp.119–120, `/tmp/audit1/na1b.pdf`) and (ii) `catalog/papers/P004.md`. The блок (*)-obstacle sentence (p.119) and "ПРОБЛЕМА 1 … в круге радиуса δl … при каком l∈ℕ?" plus the follow-up "Насколько я понимаю … лишнему постоянному множителю …" (p.120) are verbatim. Location "p.120" is correct.
+- **Translation (lines 86–91).** Faithful and complete; "disc of radius δl", "for any l∈ℕ", and the Turán+Jensen A(l+n−1) remark are all rendered accurately.
+- **[Na2] quote (lines 93–94).** "I do not know whether … |z−z_j|≥γ(j−(n−1))/(n−1) … pass over this difficulty in another way." verified against the archived `paper.tex` (lines 4773–4792), and the reduction z↦z/(n−1), δ=γ is correct.
+- **Attribution.** Problem 1 is attributed to Nazarov [Na1] with the secondary [Na2] occurrence; the "as far as we can tell / new as a stated tool" hedging is consistent with `AUDIT.md`. Author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (line 48). No company/AI-lab names anywhere except the required acknowledgment.
+
+### 4. References (task 4)
+
+All 20 cited keys resolve to 20 defined `\bibitem`s; no undefined or unused entries. Bibliographic data spot-checked against Crossref/zbMATH/primary scans (`/tmp/audit1/xref*.py` and the downloaded PDFs):
+- [Ca] J. Approx. Theory 67 (1991) no.3, 311–325 ✓; [dB] Surv. Approx. Theory 1 (2005), 46–69 ✓; [DLMF] 10.9.4 (Poisson integral, Re ν>−1/2) and 10.21.40 (`j_{ν,1}∼ν+1.85575…ν^{1/3}+…`) ✓ (verified at dlmf.nist.gov this session); [Ha] Pacific J. Math. 44 (1973), 117–137 ✓ (DOI 10.2140/pjm.1973.44.117); [HC] Amer. J. Math. 79 (1957), 87–120 ✓; [IZ] J. Math. Phys. 21 (1980) no.3, 411–421 ✓; [KY] J. Dynam. Control Systems 2 (1996) no.1, 103–123 ✓ (full text pulled); [La] Bull. AMS 37 (1931) no.4, 213–239 ✓; [Le] Math. Surveys Monogr. 89, 2001 ✓; [MBN] J. Differential Equations 286 (2021), 84–118 ✓; [McS] L'Enseignement Math. 67 (2021), 229–299, DOI 10.4171/lem/1017 ✓ (Crossref lists "issue 3"; paper says "no.3–4", a combined fascicle — immaterial); [MM] Electron. Commun. Probab. 18 (2013) no.78, 1–13 ✓ (= arXiv:1210.2681v3; source checked); [Na1], [Na2] ✓ (scans/archive); [RS] Pacific J. Math. 54 (1974) no.2, 165–181 ✓ (DOI 10.2140/pjm.1974.54.165); [Ro] Amer. Math. Monthly 62 (1955), 26–29 ✓; [Ti] Indag. Math. 33 (1971), 1–7 ✓; [Tu] Turán, Budapest 1953 ✓ (label [Tu], key `Tu1`); [Vo] Math. Z. 151 (1976), 277–294 ✓ (GDZ scan).
+- Unrefereed preprint [Fr] is tagged "unrefereed preprint" and given by arXiv number only — compliant with the writing rule. No company names or product names appear in any entry.
+
+### 5. Build, metadata, writing rule (task 5)
+
+- **Compile.** Copied `main.tex` to `/tmp/audit1/vbuild`, ran `pdflatex -interaction=nonstopmode -halt-on-error` three times: all exit 0, **15 pages**, no `Warning`, no "undefined", no "multiply defined", no Overfull/Underfull box in the log (the only grep hit is the package filename `rerunfilecheck.sty`). No undefined references/citations.
+- **Committed PDF is current.** `pdftotext` of the committed `main.pdf` is byte-identical to a fresh build. Committed `CreationDate = 2026-12-07 03:56:03Z` matches the `main.tex` mtime (03:55); the committed PDF reflects the committed source.
+- **Metadata.** Committed PDF: `Author = Curated by Paata Ivanisvili` (UTF-16, from `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` + `hyperref` pdfauthor), `Creator` empty, `Producer` empty, `Subject`/`Keywords` empty, no XMP packet. Title is the paper title. Correct.
+- **Acknowledgment.** The last line before the bibliography (line 710, inside `\subsection*{Acknowledgments}`) is character-for-character identical to the single mandated acknowledgment string specified in the task, and matches the sibling papers' format. A full scan of `main.tex`, the PDF text layer and `code/` finds no other mention of any company, AI lab, product, agent or email domain anywhere in the paper. Compliant. (I do not reproduce the sanctioned string here, to keep this audit file within the no-company-names writing rule.)
+
 ## Required changes
-(pending)
+
+**R1 (internal inconsistency, line 691).** In the "Alternatively, normalise \bar a=0" paragraph of §8, the sentence
+> "There the upper bound `|g(w)|≤e^{|w|}E e^{|Y_a|}≤B₂(1)e^{|w|}` remains valid for s_a≤1; what fails for s_a>0.267 is our lower bound for |g(0)|."
+
+states the wrong threshold. The number **0.267** is where the Lemma 5.2 bound `|g(0)|≥β(s)` loses positivity (`β(0.267)≥0.0052`, `concentration_constants.py`). But the paper's **own** stronger lower bound, Proposition 5.7(c) / Theorem 5.8, gives `|g(0)|≥1−B(s_a)>0` for all `s_a≤0.3358` (since `B(0.3358)<0.99978<1`). So "our lower bound for |g(0)|" does not fail until `s_a≈0.3358`, not 0.267. As written this contradicts Theorem 5.8.
+- **Fix:** replace "0.267" by "0.3358" and point to the stronger bound, e.g.:
+  "…remains valid for s_a≤1; what fails for s_a>0.3358 is our lower bound for |g(0)|, since Proposition~\ref{prop:sun}(c) gives |g(0)|≥1−B(s_a)>0 only for s_a≤0.3358."
+- This is expository (nothing downstream uses the sentence), hence a minor revision, but it is a genuine inconsistency with the paper's headline refinement and should be corrected.
 
 ## Optional suggestions
-(pending)
+
+- **O1 (line 689).** "By the remark after Theorem~\ref{thm:cluster}, the answer is positive for s_a≤0.26." With Proposition 5.7(c) the same conclusion holds up to `s_a≤0.3358` (the remark after Theorem 7.1 uses only `β>0`; the B-bound does better). Consider stating the stronger 0.3358, for consistency with R1. [Same root cause as R1; optional because 0.26 is a true, if not best-possible, statement.]
+- **O2 (line 654, remark after Theorem 7.1).** The remark derives `eR+3.06` for `s_a≤0.26` from `β`. One could additionally note that Proposition 5.7 gives a positive `|g(0)|` (hence a finite excess) up to `s_a≤0.3358`, strengthening the reach of Theorem C's method. Purely optional.
+- **O3 (line 698).** "all of them run in a few seconds": the suite takes ≈ 35 s on this machine, almost all in `concentration_constants.py` (mpmath interval arithmetic, ≈ 30 s). Consider "in well under a minute" or "a few seconds each except `concentration_constants.py`".
+- **O4 (line 748, [McS]).** Crossref records L'Enseignement Math. 67 (2021) as issue "3"; the paper writes "no. 3–4". Immaterial (page range 229–299 is correct), but could be reconciled.
+- **O5 (lines 688–689, phrasing).** The sentence "By the remark after Theorem~\ref{thm:cluster}, the answer is positive for s_a≤0.26" and R1's sentence both hinge on which `|g(0)|` bound is meant; a one-line pointer distinguishing the `β`-bound (Lemma 5.2) from the `1−B`-bound (Proposition 5.7(c)) would make §8 self-consistent.

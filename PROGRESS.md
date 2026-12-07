@@ -273,3 +273,4 @@
 - 2026-12-06 20:24 PT — green-potential (N006): constructor A claims answer NO — only (8.1) is necessary; (8.2), (8.3), M ≤ Cw, N ≤ Cv fail for smeared atoms (also a.e.-positive weights); (8.4) fails for an a.c. Lacey–Sawyer–Uriarte-Tuero Cantor pair (arc-supported); (8.4) for a.e.-positive weights open. Hostile audit and blind reconstruction (level 1) launched.
 - 2026-12-06 20:29 PT — zygmund-union paper audit 2 re-review: PASS. Audit 1 re-review pending.
 - 2026-12-06 20:30 PT — THIRTY-SECOND FINAL PAPER: paper/zygmund-union (16 pp., "On Nazarov's question about unions of two Zygmund spectra") passed two independent paper audits (both re-reviews PASS). N132 updated (paper final).
+- 2026-12-06 20:38 PT — exp-sum-zeros paper audit 1: PASS WITH MINOR REVISIONS (mathematics correct; blind derivations of the 0.3358 radius and the quasi-polynomial extension agree; one expository fix at l. 691). Audit 2 running.

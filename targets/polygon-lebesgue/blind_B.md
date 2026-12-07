@@ -354,6 +354,11 @@ slopes $-1/\phi,\ 1+\sqrt2,\ -0.42416\ldots,\ \phi$; two lower and two upper sid
 | 256 | 17.8418 | 12.9611 | 0.417 | −1.469 | −3.304 | −3.836 | −0.692 |
 | 1024 | 26.3336 | 18.4726 | 0.398 | −1.711 | −4.131 | −4.652 | −0.671 |
 
+**Leading coefficient of $\iint_Q|\widetilde{\mathcal D}_\lambda|$** (Lemma A; `fit_dtilde.py`, $\lambda=16,32,\dots,4096$, least squares
+$a\log^2\lambda+b\log\lambda+c$): $W_\phi$: $a=0.19567$; two-irrational-side triangle: $a=0.19532$; theory $6/\pi^3=0.19351$. The normalised
+residual $(\iint|\widetilde{\mathcal D}_\lambda|-\frac6{\pi^3}\log^2\lambda)/\log\lambda$ decreases monotonically and flattens
+($W_\phi$: $1.044\to0.912$; other triangle: $0.856\to0.778$), as expected for an $O(\log\lambda)$ error with a positive constant term.
+
 In both polygons the interaction defect between different slopes is $\approx-0.25\log\lambda$ resp. $\approx-0.6\log\lambda$ (a vanishing fraction of
 $\log^2\lambda$; the proof gives $O(\log^{3/2}\lambda)$), and the total defect of Theorem 6.1(b) is $O(\log\lambda)$ in this range. The 2-D
 integrals $\iint_Q|B_\Gamma|$ agree with the 1-D norms $\|\beta_\Gamma\|_1$ to 3–4 digits (grid check). These runs do not test (T).

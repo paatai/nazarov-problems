@@ -1,0 +1,19 @@
+(T1) Boole identity, random positive weights
+  trial 0 s=  0.50: empirical 0.47294  formula 0.47294
+  trial 0 s=  3.00: empirical 0.34954  formula 0.34954
+  trial 0 s= 20.00: empirical 0.09082  formula 0.09082
+  trial 0 s= -2.00: empirical 0.60458  formula 0.60458
+  trial 1 s=  0.50: empirical 0.48155  formula 0.48155
+  trial 1 s=  3.00: empirical 0.39333  formula 0.39333
+  trial 1 s= 20.00: empirical 0.12946  formula 0.12946
+  trial 1 s= -2.00: empirical 0.57261  formula 0.57261
+  trial 2 s=  0.50: empirical 0.48061  formula 0.48061
+  trial 2 s=  3.00: empirical 0.38832  formula 0.38832
+  trial 2 s= 20.00: empirical 0.12381  formula 0.12381
+  trial 2 s= -2.00: empirical 0.57618  formula 0.57618
+(T2) weak type for S' (Fibonacci p/q), sup_y y|{|S'|>y}| / Lambda
+  q=987 lam=986: Lambda=2.235, sup_y y*|{|S'|>y}|/Lambda = 0.361 (bound 15)
+  q=10946 lam=30000: Lambda=3.001, sup_y y*|{|S'|>y}|/Lambda = 0.414 (bound 15)
+  q=75025 lam=5000: Lambda=3.613, sup_y y*|{|S'|>y}|/Lambda = 0.289 (bound 15)
+(T3) Diophantine constant of convergents p_n/q_n vs 1/(A_n+2)
+  min over samples of c(p_n/q_n)*(A_n+2) = 1.0169  (claim: >= 1)
