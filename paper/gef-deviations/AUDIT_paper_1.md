@@ -188,8 +188,8 @@ paper's 107–113 is the printed range); [So00] Math. Res. Lett. 7 (2000), no. 4
   unrefereed 2026 preprints already screened in `audit_hostile.md`), and results on line bundles, Hardy–Szegő zeros and polyanalytic
   Ginibre processes. None states large or huge deviations for smooth statistics of GEF zeros.
 - One related classical result is not mentioned: Shiffman, Zelditch and Zrebiec, *Overcrowding and hole probabilities for random
-  zeros on complex manifolds*, Indiana Univ. Math. J. 57 (2008), 1977–1997, arXiv:0805.2598 (journal reference from the arXiv record;
-  TeX read in /tmp). Their Theorem 1.5 (TeX l. 379–389; counter shared within §1: Thm 1.1, Cors 1.2, 1.3, Thm 1.4 = hole
+  zeros on complex manifolds*, Indiana Univ. Math. J. 57 (2008), no. 5, 1977–1997, arXiv:0805.2598 (arXiv journal reference and zbMATH
+  1169.32002 agree on 1977–1997; Crossref, DOI 10.1512/iumj.2008.57.3700, gives 1977–1998; TeX read in /tmp). Their Theorem 1.5 (TeX l. 379–389; counter shared within §1: Thm 1.1, Cors 1.2, 1.3, Thm 1.4 = hole
   probability, Thm 1.5) gives, for a smooth test form φ on a compact Kähler manifold of dimension m
   and every δ > 0, P{|N⁻¹∫_{Z_{s_N}}φ − π⁻¹∫ω_h∧φ| > δ} ≤ e^{−C_{δ,φ}N^{m+1}}. That is, it is an upper bound for *macroscopic*
   deviations of smooth linear statistics, for random polynomials and sections. It is not about the GEF, has no lower bound and no
@@ -234,7 +234,25 @@ Reran both scripts on a copy in `/tmp/audit1_code` (all library thread counts = 
   technical identifier used the same way across the repository; not a finding.)
 
 ## Duty 7 — writing
-(in progress)
+The paper reads well. The abstract and §1 state precisely what is proved, the quoted question and Theorem T are reproduced exactly,
+and every theorem says where its constants come from. The proofs are complete and the constants are explicit and checked. Remark 1.5
+says exactly where the interpolation theorem is used, and the conditional Remark 5.1 is labelled in its heading. Sentences are clear,
+and I found no typographical errors in the formulas, no undefined symbols, no dangling references, and no overclaiming. The defects
+are four local slips (R1–R4 below: two notation clashes, one wrong asymptotic in an open problem, and one overstated sentence in §6)
+and some optional polish.
+
+Checks on the slips:
+- R1: in the proof of Lemma 3.4(b), M is first the number of points (`$\{w_1,\dots,w_M\}$ and $b\in\C^M$`) and then the open-mapping
+  constant (`there is $M<\infty$`). The last sentence uses both meanings at once: "every finite subset $\{w_1,\dots,w_M\}$ ... at least
+  $c_L:=M^{-2}$".
+- R2: γ is Euler's constant (§2.1; used in (2.2), Lemma 2.4, Lemma 4.3, Prop 4.4), but §1.3 and Remark 5.1 also use γ for Krishnapur's
+  parameter, and Remark 5.1 even says "Krishnapur's theorem with γ = 1".
+- R3: Problem 7.2 says the cell side in Cor 3.7(b) is L ≈ √(2 log(1/κ)). With λ = κ, L(κ)² = max{9, 2log(144R₀⁴G²) + 4log(1/κ)}
+  ~ 4log(1/κ), so L(κ) ~ 2√(log(1/κ)). My script gives L²/log(1/κ) = 5.44, 4.43, 4.09 at κ = 10⁻³, 10⁻¹⁰, 10⁻⁵⁰.
+- R4: §6 says the computation "shows that Gershgorin's theorem alone cannot reach covolumes below 3.1663". The table does not show
+  this. It follows from ε_L > 1 for L² < 3.16629, and it is true only for square lattices: for the hexagonal lattice, Gershgorin's row
+  sum Σ_{v≠0}e^{−|v|²/2} equals 1 at covolume 3.15534 (`code_audit1/check_audit1.txt`; this agrees with the blind reconstruction).
+  Since the Jensen argument works over the cell of any lattice, the general statement is false as written.
 
 ## Verdict
 (pending)

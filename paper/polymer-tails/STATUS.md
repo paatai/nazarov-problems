@@ -133,6 +133,6 @@ initial offset is integrated out exactly (its law is computed by FFT), and only 
 no proof depends on it.
 
 ## Status
-**Paper audit 2: PASS WITH MINOR REVISIONS** (R1: hypotheses in Remark 4.3; R2: Remark 5.7 also used in the short-horizon case of
-Theorem 5.1; 13 of 15 beyond-the-list items VALID, 2 VALID WITH FIXES). Paper audit 1 (bc-f081147b…) running; revisions will be applied
-together after it.
+**Both paper audits PASS WITH MINOR REVISIONS** (audit 1: R1, R2; audit 2: R1, R2 — the same two changes); revised in round 1 (see
+`REVISIONS.md`): current `main.tex` md5 b0efa6cd8d493dcb0d84bb5a74190dd0, `main.pdf` md5 c53398fd180bec042ff5278feba535e1 (16 pp.).
+The seven citations marked "not re-read" above were checked by both paper audits. Confirmation of the inserted text by both auditors running.
