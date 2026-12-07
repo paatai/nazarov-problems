@@ -22,6 +22,7 @@ All sums over $I$ are first taken over an arbitrary finite family $\mathcal D_0\
 | C7 | $v\equiv$ const: (b_p) ⟺ (E_p) | [proved] §6 |
 | C8 | Vuorinen's quadratic-$A$ example fails (B3_p) | [proved] §6 |
 | C9 | Spine and one-scale Cantor models give no separation | heuristic only, §6 (not claimed) |
+| C10 | Saturated spines: (LT_p) and (B3_p) blow up together (both $\asymp N$ at the critical rate) | [proved computation in the model] + [numerical] §6 |
 | M1 | (b_p) ⇒ $[w,v]_{p,p}<\infty$ | **open** |
 | M2 | ($p>2$) (b_p) ⇒ (LT_p) | **open** |
 
@@ -292,6 +293,35 @@ This pair violates (B3_p):
 
 Hence $C_{B3}=\infty$, so this pair is not a counterexample to Q_p. ∎
 
+**C10 (saturated spines: (LT_p) and (B3_p) fail together) [proved computation in the model; numerically confirmed].**
+Let $p>2$, $1<\alpha\le2$, $\theta=\alpha^{-1/(p-1)}$, $\eta>0$, $N\ge1$.
+
+*Model.*
+- $J_k=[0,2^{-k})$ and rings $R_k=J_k\setminus J_{k+1}$ (dyadic intervals).
+- $v,w$ are constant on each $R_k$ ($k<N$) and on $J_N$, with $\langle v\rangle_{J_k}=\eta\alpha^k$ and $\langle w\rangle_{J_k}=\theta^k$ for $0\le k\le N$.
+- So $v|_{R_k}=\eta\alpha^k(2-\alpha)$ and $w|_{R_k}=\theta^k(2-\theta)$.
+- Then $\langle v\rangle_{J_k}\langle w\rangle_{J_k}^{p-1}=\eta$ for all $k$: (B1) is saturated along the chain.
+- Only the $J_k$ carry jumps: $|\Delta_{J_k}w|=2(1-\theta)\theta^k$ and $|\Delta_{J_k}v|=2(\alpha-1)\eta\alpha^k$.
+
+*Computation at $J=J_0$.* A point of $R_k$ lies in $J_0,\dots,J_k$, and $w(R_k)=(2-\theta)\theta^k2^{-k-1}$.
+- The (LT_p) integrand there is $(\sum_{j\le k}(1-\theta)^2\eta(\alpha\theta)^j)^{p/(p-2)}$.
+- Since $\alpha\theta^{p-1}=1$ we have $(\alpha\theta)^{p/(p-2)}\theta/2=\alpha/2$. So the $k$-th term of the (LT_p) integral is $\asymp\eta^{p/(p-2)}(\alpha/2)^k$.
+- Since $\alpha^{p'}\theta/2=\alpha/2$, the $k$-th term of the (B3_p) integral is $\asymp\eta^{p'}(\alpha/2)^k$.
+
+Hence:
+- for $\alpha<2$, both are $O(1)\cdot v(J_0)$;
+- for $\alpha=2$ (all $v$-mass at the bottom), **both** $C_{LT}\gtrsim_p\eta^{2/(p-2)}N$ and $C_{B3}\gtrsim_p\eta^{p'-1}N$, while $C_{B1}\approx\eta$ and $C_{B2}=O(\eta)$.
+
+`code_A/spine_check.py` computes the suprema over all $J_k$ for $p=3,4$ and $N\le128$ [numerical]:
+- for $\alpha=2$, B1 $=1$, B2 bounded ($\approx0.57$ at $p=3$), and B3 and LT both grow linearly in $N$;
+- for $\alpha=1.9,1.5$, all four stay bounded.
+
+*Reading.* In saturated spines the per-level contributions of (LT_p) and (B3_p) are proportional: both scale like $\langle w\rangle^{-p}$, since $(\langle v\rangle\langle w\rangle)^{p/(p-2)}$ and $\langle v\rangle^{p'}$ are both $\propto\langle w\rangle^{-p}$ when $\langle v\rangle\propto\langle w\rangle^{1-p}$. This suggests the mechanism below.
+
+*Heuristic mechanism (not claimed).* Where (B1) is nearly saturated at $I$, a jump of $w$ up into a child forces a jump of $v$ down there. Otherwise (B1) fails at the child, because $\langle v\rangle_{I_-}\langle w\rangle_{I_-}^{p-1}=\langle v\rangle_I\langle w\rangle_I^{p-1}(1+q_I/2)^{p-1}$ when $p_I=0$. Without saturation, the slack in (B1) is used up geometrically along $w$-typical paths, because $\log\langle w\rangle$ has positive drift there. So the $w$-jumps charged by (LT_p) should be paid for by $v$-jumps charged by (B3_p), or by the (B1) budget.
+
+**Conjecture M2′** (sharpened M2): for $p>2$, (B1_p)+(B3_p) ⇒ (LT_p) quantitatively. It is consistent with every model above, but unproved.
+
 **C9 (spines; one-scale Cantor) — heuristic, not claimed.**
 - For spine weights (constant on the rings $R_k$ of one chain), all conditions become discrete Hardy-type inequalities in the sequences $\langle v\rangle_{J_k}$, $\langle w\rangle_{J_k}$.
   - In the regimes "conserved mass" ($\langle w\rangle_{J_{k+1}}=2(1-\delta)\langle w\rangle_{J_k}$) and "uniform small jumps", the ratio (LT_p)/$v(J)$ is $\lesssim(\langle v\rangle_J\langle w\rangle_J^{p-1})^{2/(p-2)}$.
@@ -305,5 +335,6 @@ Hence $C_{B3}=\infty$, so this pair is not a counterexample to Q_p. ∎
   - Theorem B: (a_p) ⟺ (b_p) for all $p$.
   - Theorem A: (E_p) ⟺ $S$-bounds both ways + $T_0$.
   - Theorem C: (E_p) ⟺ (b_p) + $[w,v]_{p,p}<\infty$ + (LT_p) for $p>2$, and the dual statement for $p<2$.
-  - Corollary C.1, C7, C8.
+  - Corollary C.1, C7, C8, C10.
 - **Open (main gap).** Whether (b_p) implies the quadratic $A_p$ condition (M1) and the Lai–Treil adjoint testing (M2).
+  The evidence (C8, C10, §5) points towards (B1)+(B3) controlling both; this would be a *positive* answer, against the expectation in [NTV]. It is not proved.

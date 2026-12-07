@@ -1,10 +1,22 @@
 # Paper audit 2 — `paper/dirichlet-convex/`
 
 Referee: paper auditor 2 (independent of paper auditor 1). Audited version: `main.tex` md5 36407df22aa9c1a7f324f26256a20af2, `main.pdf` md5
-a70506fb7003e310676a7630e3c5a90d (19 pp.). Started 2026-12-07 09:22 UTC. Scratch work in `/tmp/aud2/` (nothing written in the repository
-except this file).
+a70506fb7003e310676a7630e3c5a90d (19 pp.). Started 2026-12-07 09:22 UTC. Scratch work in `/tmp/aud2/`. Nothing else was written in the
+repository, apart from a git-ignored `code/__pycache__/` created when my spot-check imported `direct.py`; I deleted it.
 
-Status of this file: **in progress** (saved incrementally).
+Status of this file: **complete** (saved incrementally; final version 2026-12-07 09:50 UTC).
+
+**Verdict: PASS WITH MINOR REVISIONS.** Required: R1 (location of the [LPS] remark, line 185) and R2 (missing hypothesis λb ≥ 1 in the
+paraphrase of Podkorytov's bound, line 185). Details and the optional list in §8.
+
+| Item of `STATUS.md` (blind check) | My verdict |
+|---|---|
+| 4 — Theorem 1.7, (7.1), (F6), (7.2), S_δ, ray argument, Hessian argument | VALID |
+| 5 — Proposition 1.8 and the remark after it | VALID |
+| 7 — boundary conventions (Lemma 3.1(c) second part, Remark 4.3, Corollary 1.5, Remark 1.9(4)) | VALID |
+| 8 — Remark 1.9 (1)–(3) | VALID |
+| 9 — Problem 10.1, polygons with no two sides parallel, via [CP, Cor. 7.8, Lemma 6.5] | VALID |
+| 10 — the [LPS] paraphrase in §1.6 | VALID WITH FIXES (R1: location) |
 
 ## 0. Sources opened
 
@@ -14,6 +26,8 @@ Status of this file: **in progress** (saved incrementally).
   doi 10.1007/s10958-026-08673-z, and the HTML version via the DOI. J. Math. Sci. (2026), pp. 1–8 in the
   online-first metadata; received 10 Nov 2025, revised 2 Oct 2026, accepted 9 Oct 2026, published online 22 Oct 2026. The published version has
   **unnumbered** sections: "Introduction", "Upper estimates" (subsections "Known results", "Main result"), "Sharpness: analysis and discussion".
+- [Li06]: the survey PDF and its text (`/tmp/dc_lit/liflyand_2006.pdf`, `l06.txt`).
+- [Ba] and [Li18]: the English texts in Eurasian Math. J. 9 (2018), no. 4 (`/tmp/emj_128.txt`, `/tmp/emj_131.txt`).
 
 ## 1. Independent derivations (items 4, 5, 7, 8, 9, 10 of `STATUS.md`)
 
@@ -207,8 +221,8 @@ in "Upper estimates". Required fix (see R-list). The citations [LPS, Corollary 2
 ### 2.2 Item 5 (§8)
 Same proof as mine (the paper multiplies D^{(τ)} by e(τ·ξ) instead of summing over k + τ; identical). The added remark ("there is τ with
 L(λW − τ) ≥ L̃_λ(W), that is, L_λ(W − τ/λ) ≥ L̃_λ(W − τ/λ); but τ depends on λ") is correct: a function with average ≥ L̃ is ≥ L̃ on a set of
-positive measure, λ(W − τ/λ) = λW − τ, and L̃ is translation invariant. **Item 5 verdict: VALID.** (Wording, optional: line 160 says "for every
-bounded set"; Proposition 1.8 and line 696 should both say "bounded measurable".)
+positive measure, λ(W − τ/λ) = λW − τ, and L̃ is translation invariant. **Item 5 verdict: VALID.** (Wording, optional: lines 160 and 697
+say "for every bounded set"; both should say "bounded measurable set", as Proposition 1.8 does.)
 
 ### 2.3 Item 7 (Lemma 3.1(c), Remark 4.3, Corollary 1.5, Remark 1.9(4))
 Line 289 ("Every lattice point on ∂(λW) is counted in N_ε(λ) for every ε; letting ε → 0 gives the second bound") is my argument; it is legitimate
@@ -269,5 +283,131 @@ say "for every C ≥ 1"). Corollary 1.5 ✓. **VALID.**
 (16√2/π²)^{1/2} = 1.514146 ≤ 1.5142, 0.594636 ≤ 0.5947; Lemma 6.1 (pigeonhole, reduction to coprime p/q, q > γJ, 1/J + 1/(2q) < 1/(γJ) using
 γ ≤ ½); (b): J ≥ R|v₁|/2, |t| ≤ (J − ½)/|v₁| < R, h(ξ+n) ≤ (1+C_v)√(ab), S ≥ (ab)^{1/4}/(π(1+C_v)^{3/2}), 3.5745√6π = 27.5068 < 27.51 ≤ 28;
 β = √2: |2q² − p²| ≥ 1 and q√2 + p ≤ (2√2 + ½)q, γ = 0.300442 (min_{q≤20000} q‖q√2‖ = 0.343146 ≥ γ); a/b ≥ 48 ⟺ (a/b)^{1/2} ≥ 4√3 ✓.
-I found no error.
+The statement's C_v = 3/(γ|v₁|) is larger than the 2/(γ|v₁|) the proof needs (line 520), which is harmless. I found no error.
+
+### 3.6 Sections 9 and 10
+- §9 is labelled "evidence only; no proof depends on them" (line 650) ✓. I rechecked the arithmetic of the prose: the products
+  (1.9049 − λ^{−1/2}L̃_λ)λ^{1/2} = 0.584, 0.583, 0.584 and (2.0705 − λ^{−1/2}L_λ)λ^{1/2} ∈ [0.54, 0.59] (from the quoted values at λ = 100.37,
+  200.37, 400.37, 800.37, 1600.37); the increments 0.722, 0.710, 0.707, 0.705, 0.705 and 0.509 per unit of log t; the ratio increments 0.04 and
+  0.16; the ratios in Table 1 (Λ/Λ̃) and of the rotated ellipse (1.164, 1.424); the Gaussian heuristic (E|X| = σ(2/π)^{1/2}, slope
+  2√2/π^{3/2} = 0.50795, divided by 4√2B₀/π² gives √π/(2B₀) = Γ(¾)/(2Γ(¼)) = 0.16899). All correct.
+- §10: Problems 10.1–10.5 are posed as questions; the slope Γ(¾)/(2Γ(¼)) is stated only as a question "suggested by the heuristic and the
+  numerics"; the last paragraph makes "no claim beyond Corollary 1.5" for m ≥ 3 or α > 0 ✓. Problem 10.2's "This holds for polygons [NP, §0]" ✓
+  (items 1), 2)). The Podkorytov example (line 698): [Li06, Theorem 6.1] is credited to [P5] there, which is exactly the paper's [Po84]
+  (Zap. LOMI 139 (1984), 148–155; English transl. J. Soviet Math. 36 (1987), 276–282), and states, for every p > 2, a compact convex set with
+  C₁ln^pN ≤ L ≤ C₂ln^pN ✓. (Li06 states it for N ≥ 2, the paper for λ; immaterial.)
+
+## 4. Code
+
+- `code/constants.py` rerun single-threaded (OMP/OPENBLAS/MKL threads = 1; numpy 2.5.5, scipy 1.18.1, mpmath 1.3.0) in `/tmp/aud2/`: the output
+  is **identical** to `code/constants.txt` (empty diff), 0.24 s.
+- Independent recomputation (my own mpmath script, 25 digits, different formulas where possible): B₀ = 5.2441151085842 (beta function and
+  direct quadrature); 3.0057126538, 1.8006326323, 0.0864683234, 1.9487012517, 3.5744148736, 1.5141455257, 0.5946357259, 27.5068462075; the
+  disc constant by a **two-dimensional** quadrature of |ξ|^{−3/2} over Q (constants.py uses a polar formula): ∫_Q|ξ|^{−3/2} = 9.4005175828,
+  (2/π²)·that = 1.9049431367 ✓; Γ(¾)/(2Γ(¼)) = √π/(2B₀) = 0.1689945600 ✓; Σ_{n≠0}|n|_∞^{−3} = 8ζ(2) ✓.
+- `code/direct.py`, spot-check (`/tmp/aud2/spot_direct.py`; importing the module only, single-threaded):
+  - my own brute force for L_λ (product of the one-dimensional column sums on a 1024² midpoint grid, no FFT) against `L_direct`:
+    t = 1, λ = 6.37: 4.646620 vs 4.646136 (rel. 1.0·10⁻⁴); t = 2, λ = 8.37: 6.481726 vs 6.481376 (5·10⁻⁵); t = 4, λ = 5.37: 5.926450 vs
+    5.926747 (5·10⁻⁵);
+  - my own brute force for L̃_λ (midpoint rule on a 4096² grid of |λ t J₁(2πλh)/h|, h = (t²ξ₁² + ξ₂²)^{1/2}) against `tL_direct`: agreement to
+    5·10⁻⁹, 2·10⁻⁷, 2·10⁻⁷;
+  - two rows of Table 2 recomputed with `direct.py`: (t, λ) = (16, 25.37): 1.3046 ✓; (1, 50.37): 1.0945 ✓.
+  - All 24 entries of `code/direct.txt` agree with Table 2 to within 2·10⁻⁴ (checked by eye, entry by entry) ✓, as the paper says.
+  (The import created a `__pycache__` directory in `code/`; it is git-ignored and I deleted it.)
+
+## 5. Statements, credits, novelty, interpretation
+
+- Interpretation (lines 80–89 and Remark 1.9): the verbatim quote ("In particular … with some absolute constants c and C. An interesting
+  unsolved problem is whether the same is true …") together with items 1), 2) of [NP, §0] supports "absolute constants" as the content of
+  "the same"; λ₀ = λ₀(W) as in [NP]; the equivalent inf/sup form is correct; varying shapes with λ are explicitly excluded; other readings are
+  discussed in Remark 1.9 and are answered or declared open correctly ✓.
+- Statement wording vs. status: the abstract, §1.3 and §1.6 claim exactly what is proved. The lower inequality with an absolute constant is
+  presented as open (line 120, Remark 1.9(3), Problem 10.1) ✓. Numerical values (≈ 2.07 for the disc, the slope 0.16899) are labelled as
+  evidence/heuristic ✓. Theorem 1.6(a) is stated with rounded-up constants 1.12, 0.60 (proof: 1.1108, 0.5947) ✓.
+- Credits (lines 183–185): Babenko, Shapiro, Liflyand (§1.4) with verbatim quotes, all checked against the sources (below) ✓;
+  Podkorytov 1977 ✓ (but see R2 for a missing hypothesis); Yudin–Yudin 1977, Cor. 2 ✓ (as in [LPS]: "a similar result was independently
+  obtained in [15, Cor. 2]"); [LPS, Corollary 2] ✓ ("proved in [11] for two dimensions"); [LPS, Proposition 1] ✓; [LPS] remark: content ✓,
+  location ✗ (R1). Classical orders in Theorem 1.7: Yudin [Yu75] (upper), Il'in [Il] (disc, lower) and [LRZ] (lower) — correct in substance;
+  see O7 for two precision points. Hlawka [Hl] and Herz [He] for (F6) ✓.
+- Novelty (line 186): "As far as we can tell" for Theorem 1.2(ii) with Corollary 1.5, the lower bound of Theorem 1.3, Corollary 1.4 and
+  Theorem 1.6; the orders in Theorem 1.7 declared classical and only the comparison constants "not found in the literature"; Proposition 1.8
+  "elementary and probably known"; Theorem 1.2(i) and the moment bounds "routine". Appropriately hedged ✓. The sentence "the factor is necessary
+  in this regime; we do not obtain a lower bound that is uniform in both dilation parameters" (line 185) is accurate and honest ✓.
+
+## 6. Citations
+
+- [NP] quote (lines 72–78) — compared character by character with `kkr.tex` lines 1555–1567 (md5 cb681018…, 1573 lines) and with `NOTE.md` §1:
+  **verbatim**, including the misprint [−1/2,1/2] in the last integral, which the paper points out (line 80) ✓. Location "§6, last paragraph,
+  … follows part III of Proposition 2" ✓; §6 title "What to do with an arbitrary polygon" (line 1206) ✓; items 1), 2) at lines 443–460 ✓ and
+  their paraphrase on line 67 ✓.
+- [Li06] (survey PDF and text in /tmp): §0.6 quote **verbatim** ✓; the quote after Theorem 2.2 **verbatim** ✓ ([Ba2] there = Babenko's preprint ✓);
+  Theorem 1.1 (spherical partial sums, two-sided order) ✓; Theorem 2.2 (Bochner–Riesz, 0 ≤ α < (n−1)/2, credited to [I, Ba2, IA]) ✓;
+  Theorem 1.2 (Podkorytov [P0] = [Po77]; B ⊂ [−N₁,N₁]×…, N₁ ≥ N₂ ≥ …, interval sections ⇒ O(√(N₂⋯N_n)(1 + ln(N₁/N₂)))) ✓ as a label;
+  Theorem 6.1 ([P5] = [Po84]) ✓; §1 for the classical orders ✓ (see O7). Bibliographic data of [Il], [IA], [Sh], [Yu75], [YY], [Po77], [Po84],
+  [LRZ] agree with Li06's reference list ✓.
+- [Ba] (English translation, Eurasian Math. J. 9:4): "Remark 2. It could be tempting to find an asymptotics of Λ∞(N, α), but this question seems
+  to be extremely difficult." — **verbatim**, and it closes §2 (it follows (2.39)–(2.42), and §3 starts right after) ✓.
+- [Li18]: "the main open problem posed in this work (see also [8]) yet remains unsolved" **verbatim** ✓; "Prove or disprove that there is an
+  asymptotics in (3.1), or, in other words, whether there is or not the limit as N → ∞ of Λ(N,α)/N^{(m−1)/2−α}" **verbatim** (the source ends
+  with "?") ✓; [8] = Shapiro ✓; (3.1) = the two-sided bound ✓.
+- [CP]: Corollary 7.8 and Lemma 6.5 — numbers, hypotheses and formulas exactly as cited ✓ (also Definition 6.1 of "polygon" covers convex
+  polygons). Title and author line of [CP] ✓.
+- [LPS]: Corollary 2 ✓, Proposition 1 ✓, "end of §2" ✗ → R1. Bibliographic entry (J. Math. Sci. (N.Y.), published online 22 October 2026,
+  doi 10.1007/s10958-026-08673-z) ✓ against the article's own metadata.
+- Textbook items ([SW], [Ti] Thm 5.9, [KN] Ch. 2 Thm 2.5, [St] Ch. VIII §1.3, [Hö] Thm 7.7.5, [Wa] §7.21, [DLMF] §§10.14, 10.17): not
+  re-checked against the books (not available); the statements used agree with the standard ones as I know them, and nothing depends on the
+  exact numbering (the paper proves (F1) itself).
+
+## 7. Build and hygiene
+
+- Fresh build in `/tmp/aud2/build/` (copy of `main.tex`, three `pdflatex` passes, aux files only there): exit 0, **no warnings, no undefined
+  references or citations, no overfull or underfull boxes** in the final log.
+- The rebuilt PDF has 19 pages; `pdftotext` of the rebuilt and of the committed `main.pdf` are **identical** — the committed PDF is current.
+- `pdfinfo main.pdf`: Title as in the paper, **Author "Curated by Paata Ivanisvili"**, **Creator and Producer empty** ✓.
+- Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (line 43), no affiliation, address or e-mail ✓; [CP] cited with the same
+  author line ✓.
+- Acknowledgments (lines 726–727): exactly the project's standard closing line (identical in all papers under `paper/`) ✓. No other company
+  or product name occurs in `main.tex` (searched) ✓.
+- No auxiliary files in `paper/dirichlet-convex/` ✓. `main.tex` and `main.pdf` hashes unchanged during the audit (36407df2…, a70506fb…).
+
+## 8. Verdict and changes
+
+**PASS WITH MINOR REVISIONS.**
+
+Required changes (both in the credits paragraph, `main.tex` line 185; neither affects any result):
+
+- **R1** (location of the [LPS] remark). Replace "At the end of \S2 of \cite{LPS} the authors remark that the logarithmic factor may be necessary
+  and that a sharp lower estimate is open, even for diagonal dilations of the unit disc." by
+  "At the end of \cite{LPS} (in its last section, ``Sharpness: analysis and discussion''; the sections are not numbered) the authors remark
+  that the logarithmic factor may be necessary and that a sharp lower estimate is open, even for diagonal dilations of the unit ball (the unit
+  disc in dimension two)." Reason: the published article (open access; I read it) has unnumbered sections "Introduction", "Upper estimates",
+  "Sharpness: analysis and discussion"; the remark is the end of the last one (quoted in §1.6 above). `STATUS.md` item 10 and its References
+  note ("the full text was not accessible to the writer") should be updated accordingly.
+- **R2** (hypothesis in Podkorytov's bound). In "Podkorytov \cite{Po77} proved that $L_\lambda(W)\le C\sqrt{\lambda b}\,(1+\log\frac ab)$ for
+  every set $W\subset[-a,a]\times[-b,b]$ whose horizontal and vertical sections are intervals", insert the hypotheses: "… proved that, for
+  $a\ge b$ and $\lambda b\ge1$, $L_\lambda(W)\le C\sqrt{\lambda b}\,(1+\log\frac ab)$ with an absolute constant $C$ for every set …". Reason: as
+  written (all λ > 0) the inequality is false: for W = [−a,a]×[−b,b] and λb < 1 the kernel is a one-dimensional Dirichlet kernel of degree
+  ⌊λa⌋, so L_λ ≈ (4/π²)log(λa), while C√(λb)(1 + log(λa) − log(λb)) is smaller when λb is small and λa large. [LPS, Corollary 2] assumes
+  1 ≤ R₁ ≤ R₂ (and [Li06, Theorem 1.2] orders N₁ ≥ N₂ and states an O-bound). The paper uses the bound only as λ → ∞, so nothing else changes.
+
+Optional:
+
+- **O1** Lines 160 and 697: "for every bounded set" → "for every bounded measurable set" (as in Proposition 1.8).
+- **O2** Line 476: "the numerical value 1.9049… of the last integral" → "of the last expression" (∫_Q|ξ|^{−3/2} itself is 9.4005…).
+- **O3** Line 160 ("Theorem 1.7 applies to ellipses that are not centred at 0") and Remark 4.4, line 420 ("Theorem 1.7 applies to E + x₀"):
+  add "if 0 ∈ int(E + x₀)" (a hypothesis of Theorem 1.7).
+- **O4** Corollary 1.4 (line 117) and its proof (line 474): "for every C < ∞" → "for every C ≥ 0"; for C < 0 the claim is trivial, but then
+  a > 2e^{C/0.0864} allows a < 1 = b, outside Theorem 1.3.
+- **O5** §7, proof of (c), lines 622–627: the Hessian argument is correct, but a shorter one is available: by (7.1) and the injectivity of x,
+  ∇Ψ(ξ) = 0 forces ω_{ξ+n} = ±ω_{ξ+m}, i.e. ξ ∈ ℓ, so every critical set lies in the null line ℓ. (Also, with ∫_{S¹}ρ = |∂W| the same
+  computation gives the sharper bound |∂W|^{1/2}/π ≤ (2ρ_max/π)^{1/2} in (c); not needed.)
+- **O6** §7, proof of (a): the same ingredients (Lemma 3.2(b) for F = |c₊e(θ) + c₋| on Q_η, the remainder in (7.2) and the bound on
+  {|ξ| < η}) give the matching upper estimate, so λ^{−1/2}L̃_λ(W) converges, to ∫_Q∫₀¹|c₊(ξ)e(θ) + c₋(ξ)|dθdξ; this could be stated.
+- **O7** Line 185, classical orders for Theorem 1.7: [Li06, §1] describes Yudin's upper bound [Yu75] for "balanced" sets (δx ∈ B for
+  |δ| ≤ 1); for non-symmetric W the upper order also follows from [Po77] ([Li06, Theorem 1.2]), since sections of convex sets are intervals.
+  The [LRZ] lower bound is [Li06, Theorem 4.2] in §4 (in §1 the general lower bound is Theorem 1.3, credited to Liflyand). Suggest
+  "see [Li06, §1 and Theorem 4.2]" and adding [Po77] to the upper bounds.
+
+Notes for the coordinator (not paper changes): `STATUS.md` item 10 and its [LPS] References entry can be updated (the full text of [LPS]
+is open access and agrees with the paper's labels Corollary 2 and Proposition 1). No proof gap was found anywhere in the paper.
 

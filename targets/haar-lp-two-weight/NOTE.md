@@ -85,8 +85,8 @@ The aim is a counterexample, a proof, or the smallest missing lemma.
 - [LT] J. Lai and S. Treil, *Two weight $L^p$ estimates for paraproducts in non-homogeneous settings*, arXiv:1507.05570 (verified in the TeX; published version not checked).
   - For $p\le2$, two-weight paraproducts and "generalized vector paraproducts" $f\mapsto(\sum_I|\langle f\rangle^\mu_I|^2|b_I|^2)^{1/2}$, $L^p(\mu)\to L^p(\nu)$, are characterized by one testing condition.
   - For $p>2$ an extra "adjoint" testing condition for an auxiliary positive operator $\widetilde\Pi$ (acting $L^{p/2}(\mu)\to L^{p/2}(\nu)$) is needed. They give a counterexample showing that it is not implied (§3, triadic Cantor construction).
-  - Their Proposition 4.1 (Rubio de Francia argument) shows $\|\Pi\|^2\le\|\widetilde\Pi\|\le4r'\|\Pi\|^2$, with $r=p/2$.
-- [LSUT] M. Lacey, E. Sawyer, I. Uriarte-Tuero, arXiv:0911.3437; [Tr12] S. Treil, *A remark on two weight estimates for positive dyadic operators*, arXiv:1201.1455 (Theorem 2.1 verified in the TeX). For $\alpha_I\ge0$ and Radon measures $\mu,\nu$:
+  - The Rubio de Francia proposition of their §4 shows $\|\Pi\|^2\le\|\widetilde\Pi\|\le4r'\|\Pi\|^2$, with $r=p/2$.
+- [LSUT] M. Lacey, E. Sawyer, I. Uriarte-Tuero, arXiv:0911.3437; [Tr12] S. Treil, *A remark on two weight estimates for positive dyadic operators*, arXiv:1201.1455 (main "bilinear embedding" theorem verified in the TeX). For $\alpha_I\ge0$ and Radon measures $\mu,\nu$:
   $\sum_I\alpha_I|\int_If\,d\mu||\int_Ig\,d\nu|\le C_1\|f\|_{L^p(\mu)}\|g\|_{L^{p'}(\nu)}$ iff both local testing conditions hold, with $C_2\le C_1\le C(p)C_2$.
 - [AST] M. Alexis, E. Sawyer, I. Uriarte-Tuero, J. Anal. Math. 156 (2025) 27–33, arXiv:2301.10046. The two-weight $T1$ theorem fails for the Hilbert transform when $p\neq2$. The mechanism is an $\ell^2$-versus-$\ell^p$ mismatch with point masses at the zeros of $H\omega$. Remark 2 points to Nazarov's unpublished Bellman note for Haar multipliers.
 - [HV18] T. Hytönen, E. Vuorinen, Mathematika 64 (2018) 284–302: two-weight $L^p(\ell^2)\to L^p$ inequalities.
@@ -115,16 +115,21 @@ The aim is a counterexample, a proof, or the smallest missing lemma.
 - **Spine (single-chain) weights, $v\equiv$ const, and homogeneous one-scale Cantor models** do not separate. Heuristics and computations are in constructor §6. Separation, if it exists, needs branching at many scales.
 - **Plain $A_p$-type reasoning cannot show sufficiency.** The quadratic $A_p$ is strictly stronger than $A_p$ [Vu17], and it is necessary for (E_p) (Theorem A). So any proof of sufficiency must extract $\ell^2$-valued information from the scalar conditions (B2)–(B5).
 
-## 6. Claims ledger (initial; updated statuses in `constructor_A.md`)
+## 6. Claims ledger
 
-| # | Claim | Status |
-|---|---|---|
-| C1 | Reformulation: $\sup_\sigma\|T_\sigma(\cdot w)\|_{L^p(w)\to L^p(v)}$ = best $C$ in $\sum_I|(fw,h_I)||(gv,h_I)|\le C\|f\|_{L^p(w)}\|g\|_{L^{p'}(v)}$ | [to prove] |
-| C2 | (A1_p) or (A2_p) ⇒ (B1_p) | [to prove] |
-| C3 | Theorem B: (a_p) ⟺ (b_p) for every $1<p<\infty$, constants depending only on $p$ | [to prove] |
-| C4 | Theorem A: (E_p) ⟺ $\|S(\cdot w)\|_{L^p(w)\to L^p(v)}+\|S(\cdot v)\|_{L^{p'}(v)\to L^{p'}(w)}+\|T_0(\cdot w)\|_{L^p(w)\to L^p(v)}<\infty$ | [to prove; uses Vu17, Burkholder, Stein] |
-| C5 | Theorem C: for $p>2$, (E_p) ⟺ (b_p) + $[w,v]_{p,p}<\infty$ + (LT_p); dual statement for $p<2$ | [to prove; uses Vu17, LSUT/Tr12, LT Prop. 4.1] |
-| C6 | Reduction: (b_p) suffices for (E_p) at exponent $p$ iff (M1) and (M2) hold quantitatively | [to prove] |
-| C7 | Model computations (spine, $v\equiv$ const, one-scale Cantor): no separation | [to prove / evidence] |
-| M1 | (b_p) ⇒ $[w,v]_{p,p}<\infty$ | open |
-| M2 | (b_p) + $[w,v]_{p,p}<\infty$ ⇒ (LT_p) ($p>2$) | open |
+Initial status = as planned at Step 1. Current status = after constructor A (pointers into `constructor_A.md`; audit pending).
+
+| # | Claim | Initial | Current (constructor A) |
+|---|---|---|---|
+| C1 | Reformulation: $\sup_\sigma\|T_\sigma(\cdot w)\|_{L^p(w)\to L^p(v)}$ = best $C$ in $\sum_I|(fw,h_I)||(gv,h_I)|\le C\|f\|_{L^p(w)}\|g\|_{L^{p'}(v)}$ | [to prove] | [proved] Lemma 1.1 |
+| C2 | (A1_p) or (A2_p) ⇒ (B1_p); localization | [to prove] | [proved] Lemma 1.3 |
+| C3 | Theorem B: (a_p) ⟺ (b_p) for every $1<p<\infty$, constants depending only on $p$ | [to prove] | [proved] §2 |
+| C4 | Theorem A: (E_p) ⟺ $\|S(\cdot w)\|_{L^p(w)\to L^p(v)}+\|S(\cdot v)\|_{L^{p'}(v)\to L^{p'}(w)}+\|T_0(\cdot w)\|_{L^p(w)\to L^p(v)}<\infty$ | [to prove] | [proved] §3 (cites Burkholder, Stein, [Vu17] §3–§4) |
+| C5 | Theorem C: for $p>2$, (E_p) ⟺ (b_p) + $[w,v]_{p,p}<\infty$ + (LT_p); dual statement for $p<2$ | [to prove] | [proved] §4 (also cites [Tr12], [LT] §1–§2, Doob; the Rubio de Francia step of [LT] §4 is reproved) |
+| C6 | Reduction: (b_p) suffices for (E_p) at exponent $p$ iff (M1) and (M2) hold quantitatively | [to prove] | [proved] Corollary C.1 |
+| C7 | $v\equiv$ const: no separation | [to prove] | [proved] §6 |
+| C8 | Vuorinen's quadratic-$A$ example fails (B3_p) | — | [proved] §6 |
+| C9 | Spine / one-scale Cantor models: no separation | [evidence] | heuristic only (§5–§6) |
+| C10 | Saturated spines: (LT_p) and (B3_p) blow up together | — | [proved computation in the model] + [numerical] §6 |
+| M1 | (b_p) ⇒ $[w,v]_{p,p}<\infty$ | open | open (§5) |
+| M2 | (b_p) + $[w,v]_{p,p}<\infty$ ⇒ (LT_p) ($p>2$) | open | open; sharpened Conjecture M2′: (B1)+(B3) ⇒ (LT_p) (§6) |

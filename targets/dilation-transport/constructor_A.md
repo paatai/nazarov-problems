@@ -138,8 +138,9 @@ to z (it is the map of the Bourgain–Bobkov scheme for the single-gap core). Th
 mass s, which is why the perspective function (y,x) ↦ yφ(x/y) — concave and 1-homogeneous, hence superadditive — adds up
 without loss; splitting at any other point loses (strict superadditivity). Equivalently, the proof uses one monotone map from the
 "two-sided model" (u/s)·(reflected ν_κ) + (v/s)·ν_κ (κ-affine on each side of 0) to μ, with 0 ↦ z.
-(2) Only (S_b) on (z,b) and (P_a) on (a,z) are used. Equality is not attained for interior gaps (the two half-extremizers
-(z−δ(z−a),z) and (z,z+δ(b−z)) together violate (S_b) just left of z); numerically the LP maximum of μ(B)/χ(μ(J)) stays < 1 (§11).
+(2) Only (S_b) on (z,b) and (P_a) on (a,z) are used. We do not expect equality for interior gaps (the natural half-extremizers
+(z−δ(z−a),z) and (z,z+δ(b−z)) together violate (S_b) just left of z), but we have not characterized the equality cases;
+numerically the LP maximum of μ(B)/χ(μ(J)) stays < 1 (§11).
 
 ## 6. Theorem T1 and its proof
 
@@ -236,20 +237,26 @@ information P7 shows to be indispensable.
 **N7 [numerical].** For the uniform measure on a cone in R^n (κ = 1/n; marginal density ∝ (1+κx)^{n−1} on (−1/κ,0)), the LP
 maximum of μ(B) over (relaxed) sets B in a boundary gap of mass ≈ 5% subject only to (H_T) exceeds χ(μ(J)) by the factors
 1.26/1.20/1.10 (κ = 1/2, δ = 0.2/0.5/0.8), 1.31/1.23/1.12 (κ = 1/3), 1.34/1.24/1.12 (κ = 1/4), while with the true constraints the
-LP never exceeds χ (ratios ≤ 1.0000). So the Knothe-plan scheme cannot reach (1.3) for convex bodies either (numerical evidence;
-an analytic version along the lines of P7 is expected to be routine but was not done).
+LP never exceeds χ (ratios ≤ 1.0000). For a cylindrical set A = P^{-1}(A_1), P(x) = x_1, and the Knothe map T of the cone (whose
+first component T_1 is the 1D monotone map of the marginals), the x_1-coordinate is affine along each segment [x,T(x)], so
+|A∩[x,T(x)]|/|x−T(x)| = |A_1∩[x_1,T_1(x_1)]|/|x_1−T_1(x_1)|: (H_T) in R^n is exactly the 1D (H_{T_1}). Hence the Knothe-plan
+scheme cannot reach (1.3) for convex bodies either — numerical evidence only (relaxed sets, grid constraints); an analytic
+version of P7 for these marginals was not attempted.
 
 ## 10. Why naive transfer of A ↦ A_δ fails
 
 **Proposition P8.** Let T: I → K be an increasing C² diffeomorphism of open intervals with T''(x0') ≠ 0 for some x0' ∈ I, and
 δ ∈ (0,1). Then there is A ⊂ K (complement of one interval) with T^{-1}(A_δ) ⊄ (T^{-1}A)_δ.
 
-*Proof.* Say T''(x0') < 0 (else reflect). For a set A = K∖(y1,y2) and x < y1 such that K ⊃ (x − R, y2) for a large R, one has
-x ∈ A_δ ⟺ (y1−x)/(y2−x) ≥ 1−δ (adding points of A to the left of x only increases densities, and intervals ending at w ≥ y2 have
-density increasing in w). Take x' = x0', small L > 0, η > 0, A' = I∖(x'+(1−δ−η)L, x'+L), A = T(A'). The interval [x',x'+L] has
-A'-density 1−δ−η, so x' ∉ A'_δ. In the image, by Taylor's formula,
-(T(x'+(1−δ−η)L) − T(x'))/(T(x'+L) − T(x')) = (1−δ−η)(1 + c L + o(L)),  c = |T''(x')|(δ+η)/(2T'(x')) > 0,
-which is ≥ 1−δ for η = (1−δ)cL/2 and L small; so x = T(x') ∈ A_δ while x' ∉ (T^{-1}A)_δ. ∎ [proved]
+*Proof.* Say T''(x0') < 0 (else reflect). For A = K∖(y1,y2) with y2 < sup K and x ∈ K, x ≤ y1, one has
+x ∈ A_δ ⟺ (y1−x)/(y2−x) ≥ 1−δ. Indeed, for Δ = [w,z] ∋ x: if z ≤ y1 the density of A is 1; if y1 < z ≤ y2 it is
+(y1−w)/(z−w), decreasing in w and in z, so ≥ (y1−x)/(y2−x); if z > y2 it is 1 − (y2−y1)/(z−w) ≥ 1 − (y2−y1)/(y2−x) =
+(y1−x)/(y2−x); the value (y1−x)/(y2−x) is attained in the limit Δ = [x,y2]. Take x' = x0', small L > 0, η > 0,
+A' = I∖(x'+(1−δ−η)L, x'+L), A = T(A'). By the criterion, x' ∉ A'_δ (ratio 1−δ−η). In the image, by Taylor's formula (T'' < 0
+near x'), with c0 := |T''(x')|δ/(2T'(x')) > 0,
+(T(x'+(1−δ−η)L) − T(x'))/(T(x'+L) − T(x')) = (1−δ−η)(1 + |T''(x')|(δ+η)L/(2T'(x')) + o(L)) ≥ (1−δ−η)(1 + c0L + o(L)).
+With η := (1−δ)c0L/2 the right side is (1−δ)(1 + c0L/2 + o(L)) ≥ 1−δ for small L; so x = T(x') ∈ A_δ while
+x' ∉ (T^{-1}A)_δ. ∎ [proved]
 
 So two-sided dilation structure is never preserved by non-affine maps; Lemma L2 shows that **one-sided** structure is preserved
 (in the right direction) by concave maps, and this is all the proof needs.
@@ -262,6 +269,11 @@ So two-sided dilation structure is never preserved by non-affine maps; Lemma L2 
   max 1.454 (boundary) and 1.429 (interior) — the obstruction of §9. Refinement N = 600/1200/2400 for the worst (H_T) case:
   1.337/1.320/1.312 (stable above 1).
 - `ht_explicit.py`: exact check of the P7 example and the cone LPs of N7.
+- `full_1d_test.py`, `full_1d_refine.py`: end-to-end test of T1 (400 configurations: A = K minus 1–5 random intervals, or
+  near-extremal sets for the model measure; κ ∈ {−1.5,−0.5,0,0.25,0.5,0.8,1}, δ ∈ {0.15,…,0.9}); the core Ã is computed exactly
+  from the one-sided conditions at the interval endpoints, masses on a grid. min(μ(A) − φ(μ(Ã))) = −3.7·10⁻⁵ (N = 20000) and
+  −4.5·10⁻⁶ (N = 160000): scales like the cell mass 1/N, attained in near-equality configurations, i.e. discretization; no
+  violation.
 - Precision: LP relaxation on a uniform grid; constraints imposed at grid points (or at 300–6000 transport points for (H_T));
   values are evidence only.
 

@@ -153,7 +153,8 @@ conclusion (ii). Nothing is lost in the reduction.
 
 **Class.** For $\theta\ge1$ let $\mathfrak C_\theta$ be the set of $\Phi:[0,\infty)\to[0,\infty)$ that are $C^1$, convex, non-decreasing,
 $\Phi(0)=0$, $\Phi\not\equiv0$, with $t\mapsto\Phi(t)t^{-\theta}$ non-increasing on $(0,\infty)$. (KNS use the truncated powers
-$\Phi_T(t)=t^\theta\wedge(T^\theta+\theta T^{\theta-1}(t-T))$, which lie in $\mathfrak C_\theta$.)
+$\Phi_T(t)=t^\theta$ for $0\le t\le T$, $\Phi_T(t)=T^\theta+\theta T^{\theta-1}(t-T)$ for $t>T$ (`main.tex` lines 1050–1051), which lie in
+$\mathfrak C_\theta$: on $[T,\infty)$ the derivative of $\Phi_T(t)t^{-\theta}$ is $\theta(1-\theta)T^{\theta-1}(t-T)t^{-\theta-1}\le0$.)
 
 **Elementary properties** [proved] for $\Phi\in\mathfrak C_\theta$, $c\ge1$, $t>0$:
 (P1) $\Phi(ct)\le c^\theta\Phi(t)$ (monotone ratio). (P2) $\Phi(ct)\ge c\Phi(t)$ (convexity, $\Phi(0)=0$). (P3) $t\Phi'(t)\le\theta\Phi(t)$

@@ -105,14 +105,15 @@ gap J and B = K∖A: μ(B∩J) ≤ χ(μ(J)), χ(u) := 1−φ(1−u) (convex, χ
 
 ## 6. Claims ledger
 
-| # | Claim | Status |
+| # | Claim | Status (planned → constructor A, pending audit) |
 |---|-------|--------|
-| C1 | Transfer lemma: one-sided (suffix) δ-sparsity is preserved by the inverse of a concave increasing map | [to prove] |
-| C2 | (S1) boundary gaps: μ(B∩J) ≤ 1−φ(μ(K∖J)) via the monotone map ν_κ → μ | [to prove] |
-| C3 | (S2) interior gaps: split J at the transport center z* and apply C2 on both sides | [to prove] |
-| C4 | Theorem (1.5) for n = 1, all κ ∈ (−∞,1], all Borel A, by (MT) (no localization, no rearrangement) | [to prove] |
-| C5 | n ≥ 2: (1.5) from C4 + localization ([BN Lemma 3.3]); cylindrical sets by Knothe's first coordinate alone | [to prove] |
-| C6 | Obstruction: (H_T) for the BB plan + κ-concavity does not imply (1.5) | [to test] |
-| C7 | Naive set transfer (§5, first item) forces T affine | [to prove] |
+| C1 | Transfer lemma: one-sided (suffix) δ-sparsity is preserved by the inverse of a concave increasing map | [to prove] → [proved] (constructor A, L2, §3) |
+| C2 | (S1) boundary gaps: μ(B∩J) ≤ 1−φ(μ(K∖J)) via the monotone map ν_κ → μ | [to prove] → [proved] (P3, §4) |
+| C3 | (S2) interior gaps: split J at the transport center z* and apply C2 on both sides | [to prove] → [proved] (P4, §5) |
+| C4 | Theorem (1.5) for n = 1, all κ ∈ (−∞,1], all Borel A, by (MT) (no localization, no rearrangement) | [to prove] → [proved] (T1, §6) |
+| C5 | n ≥ 2: (1.5) from C4 + localization ([BN Lemma 3.3]); cylindrical sets by Knothe's first coordinate alone | [to prove] → [proved] by citation of [BN Lemma 3.3] (localization, not transport); cylindrical sets [proved] (P6); variant with Klartag needles [conditional on the hypotheses of Klartag's theorem] (R5') (§8) |
+| C6 | Obstruction: (H_T) for the BB plan + κ-concavity does not imply (1.5) | [to test] → [proved] for κ = 0, every δ, also for Knothe/Brenier plans of product measures in R^n (P7, §9); [numerical] for cones, κ = 1/2, 1/3, 1/4 (N7) |
+| C7 | Naive set transfer (§5, first item) forces T affine | [to prove] → [proved] for C² increasing T (P8, §10); non-smooth T not treated |
+| C8 | One global transference plan (1D, or Knothe/Brenier in R^n) giving the sharp form | [open] (constructor A §12) |
 
-(Updated by constructor A in `constructor_A.md`; statuses there are authoritative until audit.)
+(Statuses after "→" are constructor A's claims in `constructor_A.md`; they become final only after audit.)
