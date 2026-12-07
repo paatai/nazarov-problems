@@ -196,4 +196,8 @@ family. All checked statements are local, so they are tested with their local co
 The quadratic A_p constant is not computed: it is a supremum over sequences.
 
 ## Status
-**Awaiting two independent paper audits.**
+**Paper audits 1 and 2 running.**
+
+## Audits
+- 2026-12-07 05:43 PT: paper audit 1 (bc-0911650e…) and paper audit 2 (bc-bccce590…) launched (time box ~3 h). Blind checks of the statements
+  beyond the verified list, derived before reading the paper's proofs: audit 1 items 1–6; audit 2 items 7–12.

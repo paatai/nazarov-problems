@@ -32,7 +32,7 @@
 - Status: UNCLEAR (claimed solved by Zhehui Wang, arXiv:2609.11444, an unrefereed 2026 preprint that discloses AI assistance; same status as P034-Q4 in `openness/C2_nodal.md`)
 - Evidence:
   - Zhehui Wang, "Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions", arXiv:2609.11444 (v1 10 Sep 2026, v2 22 Sep 2026; unrefereed; AI assistance disclosed).
-    - Claimed theorem: for $n\ge3$, $B=B(p,1)$, and nonzero harmonic $u$ on $4B$ with $u(p)=0$, $\mathcal H^n(\{u>0\}\cap\frac12B)\ge c(\log(1+\mathcal N))^{1-n}$, where $\mathcal N=\log_2(\sup_B|u|/\sup_{\frac12B}|u|)$; the order is claimed optimal.
+    - Claimed theorem (Theorem 1.6 of v2): for $n\ge3$, $B=B(p,1)$, and nonzero harmonic $u$ on $B$ with $u(p)=0$ (the abstract states the hypothesis as harmonic on $4B$), $\mathcal H^n(\{u>0\}\cap\frac12B)\ge c(\log(1+\mathcal N))^{1-n}$, where $\mathcal N=\log_2(\sup_B|u|/\sup_{\frac12B}|u|)$; the order is claimed optimal.
   - Reduction to W001-Q1 (my remark):
     - If $P>0$ on $B(0,\frac18)$ there is nothing to prove.
     - Otherwise take a zero $p$ with $|p|<\frac18$. On every line through $p$, Chebyshev's inequality bounds the growth from radius $\frac1{16}$ to radius $\frac18$ by $T_N(2)\le(2+\sqrt3)^N$, so the doubling index on $B(p,\frac18)$ is at most $N\log_2(2+\sqrt3)$.

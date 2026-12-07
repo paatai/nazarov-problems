@@ -176,6 +176,7 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
 - Status: STILL OPEN
 - Evidence:
   - Logunov–Malinnikova, Current Developments in Mathematics 2018, arXiv:1908.01639, §3.5, state both forms.
+  - Neither form is stated in NPS 2005 itself: its §7.3 (arXiv v2 TeX) contains only the reformulation of Yau's conjecture as "the expectation of the doubling exponent of $f_\lambda$ on a random metric disc of radius $\sim1/\sqrt\lambda$ is bounded". The attribution to Nazarov, Polterovich and Sodin is through Logunov–Malinnikova §3.5.
   - The strong form is equivalent to the upper bound in Yau's conjecture in dimension 2, which is STILL OPEN in `C2_nodal.md` (P034-Q6 / P067-Q13 / P132-Q3).
   - The weak form is known for real-analytic metrics (Donnelly–Fefferman).
   - For smooth metrics only the consequence, quasi-symmetry, is announced. Muirhead–Wigman, arXiv:2604.22567 (2026): "Recently, Logunov-Nazarov [LoNa] extended the quasi-symmetry to smooth closed surfaces", where [LoNa] is "to appear". No Logunov–Nazarov preprint was on arXiv on 2026-12-06. Quasi-symmetry alone does not give the weak doubling-index statement.
