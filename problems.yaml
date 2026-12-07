@@ -2550,6 +2550,8 @@ problems:
   - golden ratio
   openness_file: catalog/openness/E1_uncertainty.md
   target: polygon-lebesgue
+  recorded: 2026-12-06 20:46 PT
+  recorded_commit: c23d34e
 - id: N136
   slug: do-the-almost-sure-liminf-and-limsup-coincide
   title: Do the almost-sure liminf and limsup coincide (ω = Ω)?
@@ -2575,6 +2577,8 @@ problems:
   - L¹ norms
   openness_file: catalog/openness/E1_uncertainty.md
   target: polygon-lebesgue
+  recorded: 2026-12-06 20:46 PT
+  recorded_commit: c23d34e
 - id: N137
   slug: discrete-versus-continuous-dirichlet-kernels-for
   title: Discrete versus continuous Dirichlet kernels for convex domains
