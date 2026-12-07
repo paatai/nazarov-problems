@@ -2,18 +2,18 @@
 flagged, using a finer grid and two separatrix offsets."""
 import sys
 import numpy as np
-from crit import crit_newton, random_config
+from crit import crit_algebraic, random_config
 from skel import classify
 N = int(sys.argv[1]); trials = int(sys.argv[2]); seed = int(sys.argv[3])
 rng = np.random.default_rng(seed)
+rng2 = np.random.default_rng(999)
 for t in range(trials):
     a = random_config(N, rng)
     if rng.random() < 0.3:
         k = rng.integers(2, N + 1); c = a[0]
         for i in range(k):
             y = c + 0.25 * (a[i] - c); a[i] = y / np.linalg.norm(y)
-    C = crit_newton(a, 2500)
-    M = sum(1 for x, ev in C if ev[1] < 0)
+    M = sum(1 for x, r in crit_algebraic(a, rng2) if r < 1)
     if M < 2:
         continue
     info = classify(a, ngrid=2500)

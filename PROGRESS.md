@@ -440,3 +440,4 @@
 - 2026-12-07 10:46 PT — twelfth wave launched (note-writer + constructor A each, ~3 h): disc-capacity (N147), sqg-gradient-growth (N165), intersection-twisted (N107), leja-complex (N162).
 - 2026-12-07 10:47 PT — lattice-lebesgue paper v2: both version-2 re-reviews PASS ⇒ **Paper 50 FINAL** (29 pp.). STATUS.md, N223 sheet, STATE.md, README updated.
 - 2026-12-07 10:52 PT — dilation-lifting: hostile audit B — no fatal error; Theorem 3.3 (κ > 0 barrier for all gap-level linear certificates from (LC)) VALID and new AFAWCT; Remark 3.4(e) INVALID (withdrawn); Prop. 5.5 title overclaim fixed. With blind B: second-pass results VERIFIED; N104 remains partial (open: Conjecture H). Index, sheet, README updated; paper writer launched (both passes).
+- 2026-12-07 10:53 PT — polymer-tails paper: audit 2 PASS WITH MINOR REVISIONS (R1 Remark 4.3 hypotheses; R2 Remark 5.7 scope); proofs, D3 route, constants, citations, numerics checked. Waiting for audit 1.

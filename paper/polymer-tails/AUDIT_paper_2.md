@@ -1,7 +1,7 @@
 # Paper audit 2 (independent) — paper/polymer-tails
 
-**Status: DRAFT COMPLETE, final checks running (started 2026-12-07 about 18:20 UTC; last saved 18:50 UTC). All seven duties
-written up; verdict below.**
+**Status: COMPLETE (started 2026-12-07 about 18:20 UTC; finished 18:54 UTC). All seven duties done; verdict at the end: PASS WITH
+MINOR REVISIONS (R1, R2).**
 
 Paper audited: `paper/polymer-tails/main.tex` (md5 76e179850c66a64cc521dd50045157db) / `main.pdf` (md5
 bbe170b699968c7ce902aed115c58c0d, 16 pp.), "The right tail of the free energy of directed polymers in weak disorder", with
@@ -20,9 +20,10 @@ The mathematics is correct. Every theorem, proposition, lemma and corollary stay
 B, D, Proposition C, Lemmas D2, D3, T), and everything beyond it is flagged in `STATUS.md`. I checked all proofs of §§2–5 line by
 line, including every explicit constant of §5, and found no error. Two statements in remarks need a small correction: Remark 4.3
 omits the hypothesis that ξ is non-degenerate (R1), and the first sentence of Remark 5.7 says that the lower bound w ≥ e^{−D} is used
-"only" in Lemma 5.2, but it is also used in the short-horizon case of the proof of Theorem 5.1 (R2). All 14 references were checked;
-12 against the source itself and 2 (Carmona–Hu, Sinai) against independent restatements, because their texts could not be
-downloaded here. All cited statements, theorem numbers and bibliographic data are correct. Numerics, build and metadata pass.
+"only" in Lemma 5.2, but it is also used in the short-horizon case of the proof of Theorem 5.1 (R2). All 14 references were checked:
+10 against the source itself; Carmona–Hu and Sinai against independent restatements, because their texts could not be downloaded
+here; Bolthausen (martingale property) and Hoeffding (Theorem 2) against their standard statements and restatements. All cited
+statements, theorem numbers and bibliographic data are correct. Numerics, build and metadata pass.
 
 ## Duty 1 — statements against the verified list; proofs line by line
 
@@ -151,7 +152,7 @@ the title and authors given.
 | Quotation of HKLN, "Section 1, remark 3, p. 3 of the arXiv version" (§1.1) | HKLN TeX lines 386–391; arXiv PDF p. 3 | verbatim (identical after whitespace normalisation, 831 characters); location correct |
 | HKLN work for d ≥ 3, α_dλ < 1; starting site included | HKLN §2 and expansion of Z^t_{x,s} over s ≤ i₁ < … ≤ t | correct |
 | L² convergence for α_dλ < 1: [Si95, Thm 1], restated as [HKLN, Thm 2.1]; sup_t⟨(Z^t)²⟩ < ∞ from "Thm 2.1 and its proof" | HKLN Theorem 2.1 and its proof ("corresponds to Theorem 1 in [Sinai_95]") | correct. Sinai's paper itself could not be downloaded (publisher site behind a bot check); the attribution rests on HKLN's own statement |
-| Martingale property [Bo89], [HKLN, remarks after Thm 2.1] | HKLN remark after Theorem 2.1 (Bolthausen; filtration σ(ξ(y,u): s ≤ u ≤ t)); JL25 also attributes it to Bolthausen 1989 | correct |
+| Martingale property [Bo89], [HKLN, remarks after Thm 2.1] | HKLN remark after Theorem 2.1 (Bolthausen; filtration σ(ξ(y,u): s ≤ u ≤ t)); JL25 also attributes it to Bolthausen 1989. Bo89 itself not downloaded (standard result) | correct |
 | [JL25, Thm 2.1]: if ⟨e^{β′ξ}⟩ < ∞ for all β′ ≥ 0 and weak disorder, then Q(W > u) ≍ u^{−p*(β)}; definition of p*; "they state that p*(β) ∈ [1+2/d, ∞)"; W^β_n, W^β_∞ without the starting site | JL25 final TeX: assumption (expomoment), Theorem 2.1 (thm:tail), definition of ≍, abstract and introduction, H_n = Σ_{i=1}^n | correct |
 | [CH02, Thm 1.5]: Gaussian, L² region, Q(W_N ≤ e^{−u}) ≤ Cexp(−u²/C) uniformly in N; Remark 5.7 "compare" | not downloadable here (publisher page behind a bot check, no preprint found). Corroborated independently by Mo10 ("Carmona and Hu [CH], Theorem 1.5, … gaussian environments"), HKN26 ("[CarmonaHu, Theorem 1.5]", with the condition e^{β²}q < 1, i.e. the L² region), and BA09 (journal version, d ≥ 3, small variance, Gaussian lower tail) | consistent; theorem number confirmed by two sources |
 | [Mo10, Prop. 1]: bounded environments, L² region | Mo10 arXiv TeX: Proposition 1, Q(log Z_N ≤ Nλ − u) ≤ Cexp(−u²/(16Cβ²)) for all N ≥ 1, u > 0, environments in [−1, 1] | correct |
@@ -164,7 +165,7 @@ the title and authors given.
 | "the easy half of the finite-horizon estimates of [BA09, CGM09]" | BA09 p. 772: for weights bounded below "it is not hard to show" the order T^{1+d}; CGM09 §1, the analogous easy direction for first-passage percolation | fair description |
 | [Ta95, Thm 4.1.1] (Theorem 2.5) and the definition of U_A(x), f_c | Ta95 (free PDF): §4.1, U_A(x) = {s ∈ {0,1}^N : ∃y ∈ A, s_i = 0 ⇒ x_i = y_i}, (4.1.2) ∫exp(¼f_c²(A, x))dP ≤ 1/P(A) | correct |
 | [CTT17, Lemma 3.3 and Prop. 3.4] (Lemma 2.7, §1.5) | CTT17 arXiv TeX, §3 (shared counter): Lemma 3.3 = convex-set concentration ⇔ (D2); Proposition 3.4 = P(f ≤ a − t)P(f ≥ a, \|∇f\| ≤ c) ≤ C′₁exp(−(t/c)^γ/C′₂) for convex differentiable f | correct; Lemma 2.7 is the case γ = 2 with Talagrand's constants |
-| [Ho63, Thm 2] (Lemma 2.4(i)) | Hoeffding's Theorem 2 (sums of bounded independent variables) | correct |
+| [Ho63, Thm 2] (Lemma 2.4(i)) | standard statement of Hoeffding's Theorem 2: P(S − ES ≥ t) ≤ exp(−2t²/Σ(b_i − a_i)²) for independent a_i ≤ X_i ≤ b_i (source not downloaded) | correct |
 
 **Verdict: PASS.** No cited statement is misquoted, mis-numbered or attributed to the wrong source.
 

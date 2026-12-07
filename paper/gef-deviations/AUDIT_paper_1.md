@@ -1,16 +1,118 @@
 # Paper audit 1 — paper/gef-deviations (independent; started 2026-12-07 18:28 UTC)
 
-STATUS: IN PROGRESS (skeleton saved 18:40 UTC).
+STATUS: IN PROGRESS (Duties 1, 3, 5, 6 written; saved 19:05 UTC).
 
 Version audited: `main.tex` md5 55084d3c5b3480d07de07b2d683b2145 (75728 bytes), `main.pdf` md5 867caaaad9739cf68d9c5c3f144b6e00
 (as recorded in `STATUS.md`; to be rechecked). Sources read: `targets/ROLES.md`, `targets/gef-deviations/{AUDIT,NOTE,constructor_A,
 audit_hostile,blind_reconstruction,blind_statements}.md`, `paper/gef-deviations/STATUS.md`, `main.tex` (in full).
 
 ## Duty 1 — statements versus the verified list; proofs line by line
-(in progress)
 
-## Duty 2 — "Statements beyond the verified list"
-(in progress)
+### 1a. Every main statement is inside the verified list (or is a listed BEYOND item, see Duty 2)
+| Paper | Verified-list item | Where proved in the paper | Result |
+|---|---|---|---|
+| Thm 1.1(a),(c), (b) | t ≍ r, order r² | Cor 3.7 (positivity, (b)), Cor 4.5 (4κ/A_±), Cor 4.9 (C_hκ², BEYOND 4), Cor 3.6 (lower half of (c)) | correct |
+| Thm 1.1, last sentence; constants of §5.1 | BEYOND 1 | §5.1 | correct |
+| Thm 1.2(a) | r ≪ t ≪ r³, exact 4rt/A_± (and 4rt/‖Δh‖_∞ two-sided) | Cor 3.6 + Cor 4.6 | correct |
+| Thm 1.2(b) | order r⁴ at t = cr³, c ≤ c₀(h,δ) | Cor 3.6 + Cor 4.6 | correct |
+| Thm 1.3 | exponential-moment threshold 4/A₊, θ > 0; θ < 0 via −h | Thm 3.5 + Lemma 3.4(b); Cor 4.6 | correct |
+| Cor 1.4 | failure of Tsirelson's asymptotics at t = Kr | Cor 4.5 | correct |
+| Remark 1.5 | F3; BEYOND 3 | Cor 3.6 (Gershgorin version) | correct |
+| Remark 3.8 | F4; BEYOND 2 | Cor 3.7(b) | correct |
+| Remark 5.1 | BEYOND 5 (relies on [Kri06]) | §5.5 | correct, labelled |
+
+Nothing in the abstract, §1 or §7 claims more than this. In particular nothing is claimed for t ≫ r³ beyond Remark 5.1, the
+limits in Problem 7.1 are not claimed, and the range r/log²r ≲ t ≪ r is left open (Problem 7.4).
+
+**G3 (θ-range).** Theorem 1.3(a) is stated for 0 < θ < 4/A₊ and (b) for θ > 4/A₊; the sentence after it gives θ < 0 with |θ| and
+4/A₋ via Λ_r(θ; h) = Λ_r(−θ; −h). The proof (§5.3) uses θ/(2π) < 2/(L²A₊) with π < L² < 4π/(θA₊); this needs θ > 0, which is assumed.
+Correct.
+
+**F1–F4 are all applied.** F1: Theorem 3.3 is Seip's Theorem 1.2 verbatim (checked in the announcement, Duty 3b), with the
+definitions of F²_α, set of interpolation, uniform discreteness and D⁺; the hypothesis for y + LZ² is L² > π; the proof of Lemma
+3.4(b) proves boundedness of R : 𝓕 → ℓ²(Γ) from the Gershgorin upper bound (valid for every L) *before* the open mapping theorem;
+uniformity over translates is the phase identity at the end of the proof. F2: Lemma 3.1 has the countable exceptional set of y, S ∈
+L¹(Q), Jensen applied to the L¹ function θL²S, and Tonelli with joint measurability. F3: Remark 1.5 gives exactly
+4π/(3.17A_±) ≤ liminf c_±/κ ≤ limsup C_±/κ ≤ 4/A_± for the Gershgorin-only version. F4: Remark 3.8 states the t-version for 1 ≤ t ≤ r,
+r ≥ r₂(h), including the range λ_* r < t ≤ r by monotonicity, in the form t²/log(er/t) (so C′ = e).
+
+### 1b. Proofs, line by line (every step re-derived; the decimal constants also recomputed independently, Duty 5)
+- **§2.** Lemma 2.1: covariance of F_{z₀} is e^{zw̄} (expanded), modulus identity |F̂_{z₀}(z)| = |F̂(z+z₀)| from |z+z₀|² = |z|² +
+  2Re(z z̄₀) + |z₀|²; E|F̂|^θ and E u = −γ/2 correct. Lemma 2.2: Σφ(a) = (2π)⁻¹∫Δφ log|F| extended from C^∞₀ to C²₀ by mollification
+  (finitely many zeros in a fixed compact set, log|F| ∈ L¹_loc); ∫Δφ·½|z|² = 2∫φ; Δφ = r⁻²g_r; Fubini for E X_r = 0. Lemma 2.3:
+  maximum principle. Lemma 2.4: ζ(k)/k ≤ ζ(2)/2 for k ≥ 2 gives φ(x) ≤ ζ(2)x²/(2(1−|x|)) ≤ ζ(2)x². All correct.
+- **§3.** Lemma 3.1 correct (see F2). Lemma 3.2: v*Σ⁻¹v ≥ |v|²/ν₊, det Σ ≥ ν₋^N, and π⁻¹∫|v|^β e^{−|v|²/c} = c^{1+β/2}Γ(1+β/2);
+  correct. Lemma 3.4(a): factorization over coordinates; 1.41344² − 1 = 0.997813 < 0.9979; j² − 1 ≥ 3 + 5(j − 2) for j ≥ 2 (equivalent
+  to (j−2)(j−3) ≥ 0); bracket 4.04445 at a = 4.5 and decreasing; 4.05e^{−4.5} = 0.04499. Lemma 3.4(b): ⟨k_{w′}, k_w⟩ = K(w, w′) and
+  (3.1) checked with the conjugations; D⁺(LZ²) ≤ 1/L²; R bounded, onto, open mapping, ‖b‖² = ⟨f, Σ b_w k_w⟩ ≤ M‖b‖‖Σ b_w k_w‖;
+  K(z+y, w+y) = e^{i Im(zȳ)}K(z,w)e^{−i Im(wȳ)} re-derived. Correct (but see R1 for the letter M). Theorem 3.5: β_k ∈ (−2, θL²A₋],
+  e^{θL²S(y)} = Π|F̂|^{β_k}e^{γβ_k/2}, Lemma 3.2, (β_k/2)log ν₊ ≤ (θL²G/2)log ν₊, the cells Lk + Q lie in D(0, R₀r + √2L) ⊂
+  D(0, R₀r + 2√2L), Chernoff; B ≥ 0 because ν₋ ≤ 1 ≤ ν₊ and φ ≥ 0. Correct. Cor 3.6: 2πθ = (4/A₊)(1−δ′)/(1+δ′), N_r ≤
+  π(R₀+2√2L)²r²/L² for r ≥ 1, λ₁ = 2π(R₀+2√2L)²B/(δL²); Gershgorin variant likewise. Correct. Cor 3.7: B ≤ 2.6ε + 0.42θ²L⁴G²
+  (2.1ε + ε/2 + π²/24·θ²L⁴G²); (a) (4π/9)(2.6·0.045 + 0.42) = 0.7498 ≤ 0.75 and 6.75/π = 2.149 ≤ 2.2; (b) the bracket without ε_L
+  equals πλ²/(1.68R₀²L²G²), 4.05/144 ≤ 1/35.5, 10.4·3.36 = 34.944 ≤ 35.5. Correct. Remark 3.8: L(λ)² ≤ max{9, 2log(144R₀⁴G²r²)}
+  for t ≥ 1, L(λ)² ≤ 9 + 2log⁺(144R₀⁴G²) + 4log(r/t) ≤ C₁ log(er/t), L(λ_*)² = 9 since 2log(144/1.68²) = 7.86 < 9, and r ≥ r₂
+  also gives r ≥ 6√2/R₀ for the second range. Correct.
+- **§4.** Setting: recentring via Lemma 2.1(b), g̃ ≤ −A_η on D_ρ, g̃ ≤ 0 on D_{3ρ}, ‖g̃‖₁, ‖g̃‖₂. (4.2): n₀ ≤ 2ρ² + 1 ≤ 2.125ρ²,
+  2√n₀ ≤ 2.9155ρ. Lemma 4.1: Bennett bounds; (P1) 9ρ²s/(2(ρ² + ρ√s)) ≥ 27s/8; (P2) x ≥ 3μ/4 gives 9μ/32, and 9ρ² ≥ 8.5ρ² ≥ 4n₀.
+  Lemma 4.2: 1 − e^{−y} ≥ y − y²/2; conditional orthogonality by rotation invariance; Cauchy–Schwarz. Lemma 4.3: (a) Jensen's formula,
+  integration by parts, log x + E₁(x) = −γ + Ein(x); (b) both cases, density bound 4/(πe) on {|w| ≥ ½} ⊃ {|1+w| < ½},
+  (log 2)² + (4/e)(log 2 + ½)/4 = 0.9194 ≤ 0.92; (c) for circular pairs the real cross-covariance is (|c|/2)R_ω (re-derived from
+  E U′V̄′ = c and E U′V′ = 0). Prop 4.4: E₁ (Markov with 2e^{−2s}, Jensen, 1.5log 2 + γ/2 = 1.32833 and s ≥ 1.34 so the factor is
+  positive), E₂ (Markov with M₂, log 2 + γ/2 = 0.98176, 0.99·4π = 12.44), E₃ (conditional mean bound (1+n₀)p_<, ∫_{|z|²≥4n₀}e^{−9|z|²/32}
+  = (32π/9)e^{−9n₀/8}, |Cov(ũ(z), ũ(w) | P)| ≤ 2|ϱ_T|, |ϱ_T| ≤ 2(e^{−|z−w|²/2} + √(p_<p_<)) since p_≥ > ½ on Out, ∫_Out √p_< ≤
+  (64π/9)e^{−9n₀/16}, Chebyshev, 4√2 ≤ 6); P(𝒲 ∩ E₁ ∩ E₂ ∩ E₃) ≥ ¼P(𝒲). Correct. Cor 4.5: the threshold minus
+  πr²[A_ηη²(s − 1.34) − 7Gη²] is positive under the stated 0.01 condition, and A_ηη²(s − 1.34) − 7Gη² = 2λ; 2.68 + log 2 = 3.373.
+  Correct. Cor 4.6: order of choices (ε, η, then r₀, then λ₀ with log 4 ≤ εr₀²λ₀) is consistent; λ ≤ c₀r² gives 2λ/(A_ηη²) ≤
+  ε²ρ²/18, s ≤ ε²ρ²/9, 3ρ√s ≤ ερ², n₀ ≤ ρ²(1+2ε); 2s + log 2 ≤ (1+ε)²·4λ/(A_ηη²). Correct. Lemma 4.7: P(E) ≥ E_Q[e^{−ℓ}; E],
+  Jensen on Q(·|E), E_Q[ℓ_−] ≤ 1/e. Correct. Prop 4.8: (i) H(N_ℂ(0,v)|N_ℂ(0,1)) = v − 1 − log v; (ii) σ_Q² ≤ e^{−2a} + 2a³ on D_ρ,
+  −log σ_Q² ≥ 2a(1 − a²e^{2a}), the annulus D_{3ρ}∖D_ρ contributes ≥ 0, the outer part ≥ −(64π/9)Ga e^{−81ρ²/32} ≥ −23Ga e^{−81ρ²/32};
+  (iii) ∫|K_Q(z,w)|²dm(w) = πe^{−|z|²}Σσ_n⁴|z|^{2n}/n! ≤ π, Var log|ζ| = π²/24, π⁴e^{0.2}/24 = 4.957. Correct. Cor 4.9: f′ ≥ 0.9609,
+  f(0.1) = 0.098779 > 0.096, 1 − 0.01e^{0.2} = 0.98779, Chebyshev → Q(E) → 1, Q ~ P, 8/0.9877² = 8.2005 ≤ 8.21. Correct.
+- **§5.** Theorem 1.1: monotonicity of c_±, C_±; the three ranges for positivity (κ ≤ λ_*, κ ≥ 2.2R₀²G, in between by monotonicity
+  since 1.68 < 2.2); (b) in both sub-ranges; (c) from Cor 3.6 and Cor 4.5; last sentence (see Duty 2, item 1). Theorem 1.2: (a) the
+  lower bound needs only λ → ∞, the upper bound needs λ ≤ c₀r², and the two-sided version from max ≤ sum ≤ 2max; (b) as stated, with
+  r₁ depending on (h, δ, c). Theorem 1.3: θr²n̄ = (θ/2π)X_r; (b) with δ = ½(θ − 4/A₊) gives δc₀r⁴. Cor 1.4: 4λ/A₊ < K²/2 iff
+  K > 8σ‖Δh‖₂/A₊, and the Gaussian tail gives −(½ + o(1))K²r². All correct.
+- **Quantifiers.** c_h explicit and C_h through fixed admissible η_± (depend only on h); λ₁(h,δ) for all r ≥ 1; λ₀, c₀, r₀ depend
+  only on (h, δ); Theorem 1.3(a) for all r > 0; Cor 3.7 for the stated r-ranges. All as stated.
+
+**Duty 1 result: no mathematical error.** The only defect found in §§2–5 is the clash of the letter M in Lemma 3.4(b) (R1), which
+makes the last sentence of that proof read as if c_L depended on the number of points.
+
+## Duty 2 — "Statements beyond the verified list" (blind check of each item in `STATUS.md`)
+1. **Explicit c_h, C_h (§5.1) and the two-sided sentence of Theorem 1.1 — VALID.** Upper bound: C_± ≤ 8.21κ²/(A_{±,η±}²η±²) for
+   κ ≤ κ_{h,±} = 0.04A_{±,η±}η±² is Cor 4.9 for ±h (its hypothesis is exactly λ ≤ 0.04A_ηη²); for κ > κ_{h,±},
+   C_± ≤ 4κ/A_± ≤ (4/(A_±κ_{h,±}))κ² (Cor 4.5). Lower bound (b): for κ ≤ λ_* = 1.68R₀²G, Cor 3.7(b) with λ = κ holds for all large r
+   and L(κ)² ≤ C₁ log(e/κ) (because log(e/κ) ≥ 1 and 13 ≥ max(9, 4)); for λ_* < κ ≤ 1, monotonicity and L(λ_*)² = 9 give
+   c_± ≥ πλ_*²/(30.24R₀²G²) ≥ c_h ≥ c_hκ²/log(e/κ). Both constants depend only on h. Two-sided sentence: for t ∈ [κ₁r, κ₂r],
+   P{r|n̄| > t} ≤ P₊(r,κ₁) + P₋(r,κ₁) ≤ 2e^{−½min c_±(κ₁)r²} ≤ e^{−¼min c_±(κ₁)r²} for large r (c_± > 0), and
+   P{r|n̄| > t} ≥ P₊(r,κ₂) ≥ e^{−2C₊(κ₂)r²} for large r (C₊ ≥ c₊ > 0); r₀ does not depend on t; and a ≤ ¼c₊(κ₁) ≤ ¼C₊(κ₂) < b.
+2. **Remark 3.8 — VALID.** First range t ≤ λ_*r: shown in Duty 1 (L(λ) ≤ a t-free quantity of order √log r, so one r₂(h) works for all
+   t ∈ [1, r]); bound c′t²/log(er/t) with c′ = π/(3.36R₀²G²C₁). Second range λ_*r < t ≤ r: monotonicity and Cor 3.7(b) at λ_* give
+   (πλ_*²/(30.24R₀²G²))r² ≥ (same)·t²/log(er/t). So the remark holds with c′ equal to the smaller of the two constants, i.e. c′ = c_h
+   of §5.1; the text names only the first constant (optional O3). The closing comparison with Theorem T is correct
+   (log(er/t) ≤ 1 + 2log log r for t ≥ r/log²r).
+3. **Remark 1.5 — VALID (both sub-items).** (i) Gershgorin-only Theorem 1.2(b): the Gershgorin variant of Cor 3.6 gives
+   −log P_±(r,λ) ≥ (4π/(3.17A_±) − δ)r²λ for λ ≥ λ₁′(h,δ), r ≥ 1; with λ = cr² this is (4π/(3.17A_±) − δ)cr⁴ once cr² ≥ λ₁′ (in fact
+   for every c > 0). The upper bound of 1.2(b) (Cor 4.6) never uses Gram matrices. (ii) "Used only in the listed places": Theorem 3.3
+   enters only through Lemma 3.4(b), which is used only in Cor 3.6 (main version) and in §5.3 (Theorem 1.3(a)); Cor 3.6 is used only in
+   Theorem 1.1(c) (lower half), Theorem 1.2(a) and (b) (lower bounds). Every other ingredient — Cor 3.7 (Gershgorin with L ≥ 3), all of
+   §4, Cor 1.4 (Cor 4.5 only), Theorem 1.3(b) (Cor 4.6), Remarks 3.8 and 5.1 — is independent of Theorem 3.3. The list in Remark 1.5
+   is therefore exact.
+4. **Small-κ tilt, C_±(κ) ≤ C_hκ² (Prop 4.8, Cor 4.9) — VALID.** Re-derived line by line in Duty 1 (entropy inequality, the three
+   parts of Prop 4.8, the choice of a by the intermediate value theorem, Chebyshev with Var_Q X_r = O(r³) against (E_Q X_r − 2πr²λ)² of
+   order r⁴, n₀/r² → η², and 8/0.9877² ≤ 8.21).
+5. **Remark 5.1 — VALID, correctly labelled as relying on [Kri06, Theorem 3].** The quoted statement is Krishnapur's Theorem 3
+   verbatim (Duty 3b). {±n̄ > λ} ⊂ {n(R₀r) > (λ − r²‖h‖₁/π)/‖h‖_∞}; for λ = r^β, 2 < α < β, the right side exceeds (R₀r)² + (R₀r)^α for
+   large r, and Krishnapur with ρ = R₀r gives −log P_± ≥ r^{2β′} for every β′ < α, hence ≥ λ^{2−o(1)} ≫ r^{2+β} since 2β > 2 + β.
+   P₋(r,λ) = 0 for h ≥ 0 and λ ≥ (r²/π)∫h since −n̄ ≤ E n(r,h). (Notation: R2.)
+6. **Novelty paragraph and "the only unconditional estimate in the range t ≳ r that we found" — VALID.** It matches
+   `audit_hostile.md` §6.3 claim by claim (Theorems 1.1–1.3 and Cor 1.4 "new as far as we can tell"; order r⁴ at t = cr³ "in the spirit"
+   of [ST05, GN19], constants new; the part of Remark 3.8 in Tsirelson's range weaker than Theorem T; tools standard; interpolation
+   theorem cited). The [GN19] bounds are conditional, the [ST05]/[NSV08]/[Kri06]/[Nis10] results concern n(r), and Tsirelson's results
+   need t log²r/r → 0, so Sodin's bound is indeed the only unconditional one for smooth h at t ≳ r among the works cited and searched.
+   See Duty 4 for my own searches.
 
 ## Duty 3 — citations and bibliographic data
 
