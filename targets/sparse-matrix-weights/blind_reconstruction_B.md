@@ -19,3 +19,10 @@ For d = 3 (hence for every d ≥ 3), there are an absolute c > 0 and, for every 
 (started 2026-12-07 11:50 UTC)
 
 - Step 0: file created; reading sources.
+- Step 1 (11:58): read `problem.tex` and the source of arXiv:2611.29784 (an unrefereed 2026 preprint of Domelevo–Petermichl,
+  "DP" below; copy in /tmp only). DP §4 ("The alternating multiplier in matrix size three", proof of their Theorem 2) builds a
+  3×3 weight on the two-continuing-grandchildren tree with test vectors f = Ve₁ = p(1,b,b²/2)ᵗ, g = We₃ = p(b²/2,−b,1)ᵗ.
+  Plan: take S = the active intervals of that tree. Key identity (mine, elementary): for EVERY interval I,
+  ⟨f⟩_I·⟨g⟩_I = ⟨p⟩_I⟨pb²⟩_I − ⟨pb⟩_I² ≥ 0 (Cauchy–Schwarz), so every term of ⟨L_S f, g⟩ = Σ_{I∈S}|I|⟨f⟩_I·⟨g⟩_I is ≥ 0
+  and no cancellation can occur. Remaining work: re-verify DP's weight, A₂ bound over all dyadic intervals with explicit
+  constants, the size of the sum, and numerics.

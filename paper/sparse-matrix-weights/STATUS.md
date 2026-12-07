@@ -162,3 +162,10 @@ dyadic cells and checks:
 
 ## Status
 **Awaiting two independent paper audits.**
+
+## Coordinator's note (2026-12-07 03:53 PT)
+Paper audits deferred: constructor B (`targets/sparse-matrix-weights/constructor_B.md`, unaudited) claims that the exponent 3/2 is
+sharp for d ≥ 3 (dyadic characteristic) and a Q√log Q lower bound for d = 2 (conditional); its hostile audit and blind reconstruction are running.
+If it is verified, the paper will be revised (main results, §8) before the two paper audits; otherwise the audits start on this version.
+To check in the audits: the Treil–Volberg 2025 citation is taken from `NOTE.md` without access to the paper.
+

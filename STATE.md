@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - schwartz-interpolation (N163): writer running (bc-550f39b6…).
-- sparse-matrix-weights (N031): writer running (bc-0297e603…).
+- sparse-matrix-weights (N031): paper written (14 pp.; 03:53 PT); audits deferred until constructor B's verification (d ≥ 3) returns.
 - dilation-transport (N105): paper written (15 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (03:39, 03:34 PT; all 11 beyond-the-list items blind-checked VALID or VALID WITH FIXES; precision/wording fixes); reviser running (bc-dd90e259…).
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -79,7 +79,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   norm ≳ Q^{3/2} on the DPTV weight (pointwise domination does not transfer); numerics linear. Blind level 1: both claims VALID (linear
   bound ≤ 155√(1+C)Q; Claim 2 with R over the DPTV stopping family). Hostile: (1)–(3) VALID, Theorem C VALID WITH FIXES ⇒ **N031 VERIFIED
   partial** (03:05 PT; novelty: Theorems B, C new as far as we can tell). Literature: Domelevo–Petermichl arXiv:2611.29784 (Q√log Q for 2×2
-  multipliers, Q^{3/2} for 3×3) — dimension may matter. Paper writer (bc-0297e603…) running. Constructor B (d = 3; finished
+  multipliers, Q^{3/2} for 3×3) — dimension may matter. Paper written (14 pp.), audits deferred. Constructor B (d = 3; finished
   03:48 PT, unaudited): for d ≥ 3 the exponent 3/2 is sharp in the dyadic formulation (DP26 3×3 weight + its active family; ‖L_𝓘⊗I₃‖ ≥
   N^{3/2}/6, [W]^{dy} ≲ N ⇒ N_d(Q) ≥ 0.0215 Q^{3/2}) — the source's §5 uses dyadic characteristics, so this answers the question negatively
   for d ≥ 3 if verified; d = 2: N₂(Q) ≥ cQ√log Q conditional on DP26 Lemmas 10–11. Hostile + literature (bc-95e3725f…), blind level 1 for

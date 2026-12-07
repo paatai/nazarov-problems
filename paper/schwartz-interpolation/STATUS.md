@@ -6,8 +6,8 @@
   and convergent in the topology of 𝒮.
   - The paper quotes the authors' sentence verbatim from §2.2, the paragraph after Corollary 2.2: journal p. 90, p. 8 of the only
     arXiv version, `data/src/P138/main.tex` lines 539–540.
-  - It restates exactly KNS Definitions 1.2 and 1.6, Claim 1.7, Theorem 1.8 (with its regularity clause, quoted), Corollaries 2.1
-    and 2.2 and Lemma 3.1, using the journal numbering and giving the arXiv numbers.
+  - It states KNS Definitions 1.2 and 1.6, Claim 1.7, Theorem 1.8 (with its regularity clause, quoted) and Lemma 3.1 with
+    their hypotheses, and paraphrases Corollaries 2.1 and 2.2. It uses the journal numbering and gives the arXiv numbers.
   - It notes the misprint in the norm of KNS Definition 1.5 (Remark 3.1). The misprint is in both versions, and the intended norm
     is confirmed by the last display of KNS §6.1 and by §6.3.
 - Answer, with the scope of `targets/schwartz-interpolation/AUDIT.md` (coordinator's conclusion, 03:09 PT): **YES, for every
@@ -73,7 +73,7 @@ Numbering is as in the compiled paper.
 | Prop. 4.5, Cor. 4.6 | K-closedness ⟹ (DN) of E/X with dominating norm q_{k₀}, constant (1+4CC_{k₀}^{1/2})(1+4CC_m^{1/2}); hence X complemented | verified (C4, level-2 Prop. 2.5, Cor. 2.6) |
 | Remark 4.7 | (DN) of E/X is necessary | verified (level-2 necessity remark) |
 | Def. 5.1, Lemma 5.2 | Class 𝔠_θ (C¹, convex, non-decreasing, Φ(0) = 0, t^{−θ}Φ non-increasing); (P1)–(P5) | verified (constructor §3; AUDIT caveat (i)) |
-| Lemma 5.3 | Localized Poincaré–Wirtinger (localized KNS Lemma 3.4(i)) | verified (level-2 Lemma 3.1); written proof BEYOND only in detail |
+| Lemma 5.3 | Localized Poincaré–Wirtinger (localized KNS Lemma 3.4(i)) | verified (level-2 Lemma 3.1); the hypothesis on Γ made explicit, see item 10 below |
 | Thm 5.4, Remark 5.5 | Lower frame bound uniform over 𝔠_θ, with finite sets F_Λ, F_M ⊂ [−2K−1, 2K+1] | verified (Lemma A: hostile audit 2 VALID, level-2 blind VALID). BEYOND: this write-up (blind-L2 route, the parameters and (K1)–(K3), F_Λ = h_aℤ ∩ [−2K−1, 2K+1], C₁ = C_εθσ^{6θ−1}, C₂ = C_εaθσ^{6aθ−1}, C_A = C₂/(σ(σ−1))) and Remark 5.5 |
 | Lemma 6.1, Thm 6.2 | Moderate weights; K(τ, u; H_{k₀}, H_m) ≤ C_B N_τ(u) (phase-space cutoff) | verified (Lemma B: hostile audit 2 VALID, level-2 blind VALID). BEYOND: the explicit constants τ₀, D_χ, n, C₃, C₄, C₅, C_B |
 | Lemma 7.1 | Convex model Φ_τ ∈ 𝔠_{θ₁} with min ≤ Φ_τ ≤ (θ₁/θ₀) min | verified (Lemma 5.1) |
