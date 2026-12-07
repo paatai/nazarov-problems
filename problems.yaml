@@ -2586,7 +2586,17 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — partial: reduction of the Banach-space question to a finite-dimensional core plus N142 (a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and L^p-images; the normed-space reading is trivially false'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for Banach spaces the duality characterisation is equivalent to a finite-dimensional core plus N142 (so a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and L^p-images; the normed-space reading is false; open'
+  progress: partial
+  result: partial
+  short_title: Duality characterisation of large subspaces (Banach-space version)
+  keywords:
+  - large subspaces
+  - uniformly bounded systems
+  - Bessel systems
+  - duality
+  - finite-dimensional convex bodies
+  - Banach spaces
   openness_file: catalog/openness/E1_uncertainty.md
   target: large-spaces
 - id: N142
@@ -2600,7 +2610,17 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — partial: yes for lattice norms, L²-closed balls, ℓ²-sums of finite blocks, and whenever the interval sections of the closed coefficient body are uniformly large (e.g. uniformly bounded coordinate projections)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: yes for lattice norms, L²-closed unit balls, ℓ²-sums of finite blocks, and whenever all interval sections of the closed coefficient body are uniformly large (e.g. uniformly bounded coordinate projections); open in general'
+  progress: partial
+  result: partial
+  short_title: Is largeness determined by finite subsystems?
+  keywords:
+  - large subspaces
+  - finite subsystems
+  - uniform norm bounds
+  - coefficient body
+  - coordinate projections
+  - Banach spaces
   openness_file: catalog/openness/E1_uncertainty.md
   target: large-spaces
 - id: N143

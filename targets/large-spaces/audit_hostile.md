@@ -1,7 +1,9 @@
 # Hostile audit (with literature duty) — large spaces (P014-Q3 / N141, P014-Q4 / N142)
 
-Auditor role: hostile auditor + literature check. Audited version: `constructor_A.md` as of 2026-12-06 22:47 (22695 bytes,
-§1–§7). Statements checked against `NOTE.md` v1 and against the source itself: the archived AMS-TeX draft `coe.tex`
+Auditor role: hostile auditor + literature check (`targets/ROLES.md`). Date: 2026-12-06/07. Only this file was written;
+scratch code and fetched sources are in /tmp (not persisted). Audited version: `constructor_A.md` as of 2026-12-06 22:47
+(22695 bytes, 266 lines, sha256 prefix `e1b1c5f9acbef56d`, §1–§7), unchanged during the audit. Statements were checked
+against `NOTE.md` v1 (sha256 prefix `be369f51604cac72`) and against the source itself: the archived AMS-TeX draft `coe.tex`
 (989 lines, fetched to /tmp from the web-archive URL given in `catalog/papers/P014.md`; not stored in the repository).
 Line numbers "src L…" below refer to that file.
 
@@ -54,8 +56,10 @@ assessment in §6.4 of Nazarov's Remark-1 example.
 - F8 (NOTE, not constructor): (a) §4(c) — "(D_c) ⟺ domination of c·a by a convex combination of |v|'s" is exact
   only in finite dimensions (Lemma 4.2); for infinite I it holds up to ℓ²-closure. (b) Ledger C3(b) — "finitely
   φ(c)-large" should read "finitely C-large for every C > φ(c)" (φ nonincreasing). (c) The N141 problem sheet still
-  says "normed space"; it must say "Banach space". (d) Add the literature link of §8 item 2 (Ball 2001: the cotype-2
-  question is a special case of FD-Q3) and the reformulation (D_c) ⟺ sup_ε‖Σ_jε_jb_jψ_j‖_{X*} ≥ c for all b ∈ S_+.
+  says "normed space"; it must say "Banach space". (d) Add the literature link of §8 item 2: a positive FD-Q3 would
+  answer Ball's 2001 cotype-2 question, which is the weak*-closed special case of Q3. Add the reformulation
+  (D_c) ⟺ sup_ε‖Σ_jε_jb_jψ_j‖_{X*} ≥ c for all b ∈ S_+ (sup form). (e) Cite Kislyakov's Theorem on Massiveness
+  (§8 item 7) as the known primal sufficient condition for largeness; its single-scale form implies (D).
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -368,3 +372,19 @@ Novelty verdicts (summary).
 | Lemma 4.2 | KNOWN in substance (the source's own gloss, src L79–82; finite-dimensional separation) |
 | Prop 4.3 (Q3 ⟺ FD-Q3 ∧ Q4) | NEW AS FAR AS WE CAN TELL (elementary but useful) |
 | Thm 5.1, Cor 5.2 | NEW AS FAR AS WE CAN TELL (standard correction technique; section idea ≈ Kislyakov's massiveness) |
+
+Addendum to §8 (OpenAlex pass, 2026-12-07 00:01 UTC). The source is not indexed in OpenAlex. Its English title
+(search and title filter, 1996–1999), its Russian title, and the 1996–1999 works of the author's OpenAlex profile all
+return no match, so no citing-works list can be obtained there. zbMATH's citation data has one citing work, and its
+full-text search adds only Ball 2001, Lust-Piquard 1997 and Saucedo–Tikhonov 2026. As a proxy, I scanned by title the
+13 works OpenAlex lists as citing Lust-Piquard 1997, which builds directly on the source:
+- Ball's Handbook chapter (2001) and his complex plank paper (2001);
+- Verreault's plank survey (2025);
+- Schur multipliers and operator spaces: Davidson–Donsig 2007; Lust-Piquard–Xu 2006; Pełczyński–Sukochev 2006;
+  Christensen 2023; Marcoci–Marcoci–Persson–Popa 2015; Mukherjee 2019;
+- Müller–Tomilov 2021 (operators, bases and matrices);
+- Lee–Youn 2017 and Youn 2020 (random Fourier series and KKdL-type results on compact quantum groups), plus a
+  related thesis (2018).
+None of these titles suggests the duality conjecture or the finite-subsystem question. OpenAlex gives no abstract for
+Lust-Piquard 1997. The literature verdicts above are unchanged: Q3 and Q4 are open, and the novelty table stands.
+The search could not be exhaustive, because the source has essentially no machine-readable citation record.
