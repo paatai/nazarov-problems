@@ -1,4 +1,4 @@
-STATUS: v1 (2026-12-07 23:05 UTC) — Theorem A (answer YES to question (b)) written with full proof; audit pending. Numerics and Section 6 still being written.
+STATUS: v2 final for this round (2026-12-07 23:40 UTC). Complete: Theorem A (YES to question (b), every $c<j_{0,1}$) with full proof; Proposition B, Corollary B', Lemma 6.1; numerics; claim ledger. Not yet audited or blindly reconstructed. Open: question (a) for $c\ge j_{0,1}$ (missing lemma: §6).
 
 # Constructor A — N083 (P034-Q3): the $1/\log\lambda$ asymmetry at wavelength scale
 
@@ -13,11 +13,14 @@ be chosen to avoid the region where the Nazarov–Polterovich–Sodin (NPS) $\ex
   $$\frac{\mathrm{Area}(\{u_n>0\}\cap B(\mathbf n,c/n))}{\mathrm{Area}(B(\mathbf n,c/n))}\le\frac{17}{\log n}\le\frac{35}{\log\lambda_n}.$$
   The constant 17 does not depend on $c$. Since $(c/n)\sqrt{\lambda_n}\to c$, **the answer to question (b) is YES**, at every radius
   $c\lambda^{-1/2}(1+o(1))$ with $c<j_{0,1}$ (and, by the same proof, at every radius $r\le c/n$).
-- **Proposition B** [proved, elementary + Cheng's comparison theorem]. If $f\in\mathcal H_n$ then $f$ is not negative on any closed cap
-  of radius $\ge j_{0,1}\lambda_n^{-1/2}$. Hence the "background $+$ one thin vein" structure of Theorem A cannot work at radii
-  $\ge 2j_{0,1}\lambda_n^{-1/2}+o(\lambda_n^{-1/2})$, and the zonal background used in Theorem A is limited to $c<j_{0,1}$ (it is the
-  ground state of the nodal cap of $P_n(\cos\vartheta)$).
-- **Open (question (a))**: radii $c\lambda^{-1/2}$ with $c\ge j_{0,1}$, and $r_i\sqrt{\lambda_i}\to\infty$. Smallest missing lemma: §6.
+- **Proposition B** [proved, elementary + Cheng's comparison theorem]. If $0\not\equiv f\in\mathcal H_n$ then $f$ is not $\le0$ on any closed cap
+  of radius $>\vartheta_{n,1}$, where $\vartheta_{n,1}\le j_{0,1}\lambda_n^{-1/2}$ is the first zero of $P_n(\cos\vartheta)$. Hence a "one thin vein" sign
+  pattern is impossible at radii $>2\vartheta_{n,1}+\frac w2$ (vein width $w$), and the zonal background used in Theorem A is limited to
+  $c<j_{0,1}$.
+- **Lemma 6.1** [proved]: beyond $j_{0,1}\lambda^{-1/2}$ the requirement "centred at a zero" costs only a factor 2 in the radius and 4
+  in $C$.
+- **Open (question (a))**: radii $c\lambda^{-1/2}$ with $c\ge j_{0,1}$, and $r_i\sqrt{\lambda_i}\to\infty$. Smallest missing lemma: (L$_K$) and the
+  more concrete sub-lemma V of §6 (which would reach every $c<\pi$).
 
 ## 1. Coordinates and conventions
 $\mathbb S^2\subset\mathbb R^3$, $\mathbf n=(0,0,1)$, stereographic coordinate from the south pole $z=(x_1+ix_2)/(1+x_3)\in\mathbb C$. If
@@ -164,7 +167,8 @@ $u_n(z)\le\frac{3\mu}{16}+2\tau_n-\frac\mu2+\frac{3\mu}{16}\le-\frac{\mu}{16}<0$
 **Step 3 (area).** By Step 2, $\{u_n>0\}\cap B\subset(\varepsilon_n/\rho)\,(H\cap\overline{B(0,\rho)})$, and $H\cap\overline{B(0,\rho)}\subset[-ae^{-R},\rho]\times[-\frac\pi2,\frac\pi2]$ has
 Euclidean area $\le\pi(\rho+1)$ by (R2). Since $4(1+\varepsilon_n^2)^{-2}\le\frac{dA}{dx\,dy}\le4$ on $B$,
 $$\frac{\mathrm{Area}(\{u_n>0\}\cap B)}{\mathrm{Area}(B)}\le\frac{4(\varepsilon_n/\rho)^2\pi(\rho+1)}{4(1+\varepsilon_n^2)^{-2}\pi\varepsilon_n^2}=(1+\varepsilon_n^2)^2\frac{\rho+1}{\rho^2}\le1.03\cdot\frac2\rho=\frac{16.5}{\log n}.$$
-Finally $\log\lambda_n\le2\log n+1/n$, so $17/\log n\le35/\log\lambda_n$ for $n\ge3$. This proves Theorem A. $\blacksquare$
+Finally $\log\lambda_n\le2\log n+1/n$, so $17/\log n\le35/\log\lambda_n$ once $\log n\ge17/n$ (true for $n\ge9$, and automatic here since
+$\rho\ge1$ forces $n\ge e^8$). This proves Theorem A. $\blacksquare$
 
 **Remarks.** (1) *Where the $O(1)$ Bessel distortion went.* In (4.1) the constant mode of the NPS function becomes the zonal
 harmonic $-P_n(\cos\vartheta)\approx-J_0(n\vartheta)$; this is the only $O(1)$ distortion, and it is harmless while $n\vartheta<j_{0,1}$. All
@@ -215,21 +219,46 @@ which is why Theorem A stops at $c<j_{0,1}$; numerically this threshold is sharp
 **Status.** Admissible (with an absolute $C$): every radius $r\le c\lambda_n^{-1/2}(1+o(1))$, $c<j_{0,1}$ (Theorem A and Remark 2).
 Open: $c\ge j_{0,1}$ for fixed $c$ (with $C=C(c)$), and $r_i\sqrt{\lambda_i}\to\infty$.
 
-**Smallest missing lemma (L$_K$).** Fix $K\ge j_{0,1}$. Find polynomials $b_n$ of degree $\le n$ (a "background") and a set
-$S_n\subset B(\mathbf n,K/n)$ with $\mathrm{Area}(S_n)\le C(K)\,\mathrm{Area}(B(\mathbf n,K/n))/\log n$ such that $T_n[b_n]\le-1$ on
-$B(\mathbf n,K/n)\setminus S_n$ and $b_n$ is $O(1)$ along a family of paths from $0$ to the points of $\{|z|\le\tan\frac K{2n}\}$ that stay
-within $O(1/n)$ of the straight segments. Given (L$_K$) with $S_n$ a union of thin veins through $0$, the argument of §4 (with
-$-\frac12$ replaced by $b_n$, and NPS-type veins inserted along the components of $S_n$) would give $r=K/n$. In Theorem A,
-$b_n\equiv-\frac12$ and $T_n[b_n]=-\frac12P_n(\cos\vartheta)$, which is why $K<j_{0,1}$.
+**Lemma 6.1 (the centre condition is free beyond the wavelength)** [proved]. Let $f\in\mathcal H_n$, $f\not\equiv0$, $s>\vartheta_{n,1}$
+(e.g. $s\ge j_{0,1}/n$, by Proposition B(iii)), and $\mathrm{ratio}(f,B(x,2s))\le\delta<\frac14$. Then there is $y\in B(x,s)$ with $f(y)=0$ and
+$\mathrm{ratio}(f,B(y,s))\le4\delta$. *Proof.* $\mathrm{Area}\,B(r)=4\pi\sin^2\frac r2$, so $\mathrm{Area}\,B(x,2s)/\mathrm{Area}\,B(\cdot,s)=4\cos^2\frac s2\le4$. If $f>0$ on
+$B(x,s)$ the ratio on $B(x,2s)$ would be $\ge\frac1{4}$; $f\le0$ on $B(x,s)$ is excluded by Proposition B(ii). So $f$ changes sign on the
+connected set $B(x,s)$ and vanishes at some $y$ there; $B(y,s)\subset B(x,2s)$ gives
+$\mathrm{Area}(\{f>0\}\cap B(y,s))\le\delta\,\mathrm{Area}\,B(x,2s)\le4\delta\,\mathrm{Area}\,B(y,s)$. $\square$
+
+So for radii $\ge j_{0,1}\lambda^{-1/2}$, question (a) is equivalent, up to a factor 2 in the radius and 4 in $C$, to the
+**uncentred** question: find $f\in\mathcal H_n$ whose positive set has area fraction $\le C/\log\lambda$ in some disc of the given radius.
+
+**Smallest missing lemma (L$_K$).** Fix $K>j_{0,1}$. *There are $C(K)<\infty$ and, for infinitely many $n$, $f_n\in\mathcal H_n$ with
+$\mathrm{ratio}(f_n,B(\mathbf n,K/n))\le C(K)/\log n$.* By Lemma 6.1, (L$_{2K}$) gives the centred statement at radius $K/n$ with
+constant $4C(2K)$; and (L$_K$) with $C$ independent of $K$ would allow $r_i\sqrt{\lambda_i}\to\infty$. Constraints any proof must meet:
+(i) by Proposition B(ii), $\{f_n>0\}$ meets every cap of radius $>\vartheta_{n,1}$ in $B(\mathbf n,K/n)$, so it is a net of thin veins of mesh
+$\le2j_{0,1}/n$ and total area fraction $O(1/\log n)$, with $\gtrsim K^2$ meshes; (ii) a "smooth background $+$ thin NPS veins"
+ansatz fails: if $n^{-1}$-rescaled, normalized $f_n$ converge locally uniformly off the veins to a function $b$ that extends to a
+solution of $\Delta b+b=0$ on $B(0,K)$, then $b\le0$ off a null set, hence everywhere, and the Euclidean version of Proposition B
+forces $K\le j_{0,1}$ (or $b\equiv0$) [proved, for that ansatz]. Theorem A is exactly this ansatz with $b=-J_0(|y|)$. So for
+$K>j_{0,1}$ the limit off the veins must be **non-smooth across the veins** (kinks or jumps), i.e. the veins must carry part of the
+background.
+
+**Candidate route (sub-lemma V, open).** On the slit disc $\Omega_K=\{|t|<\tan\frac K{2n}\}\setminus[0,\tan\frac K{2n})$ the integral formula
+(2.1), with paths inside $\Omega_K$ (simply connected, so the path does not matter), defines $T_n[\sigma]$ for every bounded holomorphic
+$\sigma$ on $\Omega_K$; it solves the eigen-equation on $\Omega_K$ and may jump across the slit (Vekua). The Dirichlet ground state of the
+slit disc has $\lambda_1=(\pi n/K)^2(1+o(1))$, so a negative such function $T_n[\sigma]$ (generated by $\sigma\approx c\sqrt t$, the
+$J_{1/2}$-mode) is available for $K<\pi$. **Sub-lemma V:** *given such $\sigma$ (rescaled to $\zeta=\rho t/\varepsilon$), find entire $\Phi$ with
+$|\Phi-\sigma|\le\kappa$ on $\{|\zeta|\le\rho\}\setminus H'$ for a half-strip $H'$ of width $O(1)$ around the slit, Taylor coefficients
+$|\Phi_j|\le(C/\log j)^j$, and the path bounds of Step 2.* Then $u=T_n[\text{Taylor}_n\Phi]$ would be $\approx T_n[\sigma]<0$ off $H'$ (paths
+going around the inner end of the vein), giving (L$_K$), and even the centred statement, for $K<\pi$ (note $\pi>j_{0,1}$); with $m$ veins (a star),
+for $K<j_{m/2,1}$. Evidence that V is within reach: the $\bar\partial$-gluing of Lemma 3.1 applied to $\chi\,\mathrm{erf}(-ie^{w/2})+(1-\chi)s(w)$, where
+$s$ is bounded holomorphic on $\mathbb C\setminus\Pi_+$ and tends to $+1$ above and $-1$ below the strip, gives (sketch, unchecked) an entire
+function that is $\pm1+o(1)$ above/below the far part of $\Pi_+$ and of size $\exp(e^{\mathrm{Re}\,w})$ inside; the error is $O(1/|w|)$ there,
+not $O(\kappa)$ uniformly, and a $\sqrt\zeta$-type $\sigma$ near the inner end of the vein is not yet handled.
 
 **Evidence and heuristics** [heuristic, not proved].
-- *For larger fixed $K$:* by Proposition B the background must be negative off a set whose complement-components have
-  $\lambda_1\ge\lambda_n$. Off $m$ rays from the centre the components are sectors of angle $2\pi/m$, with
-  $\lambda_1=(j_{m/2,1}\,n/K)^2(1+o(1))$; so an $m$-ray star of NPS veins is not excluded by Proposition B as long as
-  $K<j_{m/2,1}\approx m/2+1.86(m/2)^{1/3}$. Each vein (length $K/n$, width $\approx\pi K/(n\rho)$) costs area fraction $\approx1/(\pi\rho)$-ish,
-  so a star would give ratio $\approx C\,K/\log\lambda$: fine for every fixed $K$ (with $C(K)\propto K$), useless for $K_i\to\infty$.
-  The obstacle is that the star's background is a sector ground state, which has kinks along the rays and is not of the form
-  $T_n[\text{polynomial}]$; the veins would have to absorb the kinks.
+- *For larger fixed $K$:* by Proposition B the off-vein limit must be negative on cells with $\lambda_1\ge\lambda_n$. Off $m$ rays from
+  the centre the cells are sectors of angle $2\pi/m$, with $\lambda_1=(j_{m/2,1}\,n/K)^2(1+o(1))$; so an $m$-ray star of veins is not
+  excluded as long as $K<j_{m/2,1}\approx m/2+1.86(m/2)^{1/3}$. Each vein costs area fraction $\approx1/\rho$, so a star would give ratio
+  $\approx C\,K/\log\lambda$: fine for every fixed $K$ (with $C(K)\propto K$), useless for $K_i\to\infty$. The sector ground states have
+  kinks along the rays; by constraint (ii) this is unavoidable, and it is what sub-lemma V would supply.
 - *For $K_i\to\infty$:* the NPS lower-bound mechanism (good discs of radius $\rho_0\lambda^{-1/2}$ centred on the nodal line, NPS §5)
   gives no $K$-dependence, and large doubling in all wavelength cells is possible (for $\mathrm{Re}(x_1+ix_2)^n$ the doubling exponent in
   cells at distance $K/n$ from $\mathbf n$ is $\approx n/K$). So no obstruction to "one short NPS cell per wavelength cell" is visible; but
@@ -270,5 +299,7 @@ beyond direct computation (it would need $N\approx e^{\rho}$ digits of cancellat
 | C2' | Same for all radii $r\le c/n$ simultaneously (Remark 2) | [proved] (same proof) |
 | C2'' | $u_n$ coincides with NPS's own example transplanted at $\delta\approx c/n$ (Remark 4) | [proved] |
 | C3 | Proposition B, Corollary B' | [proved] (Green + Hopf + Cheng) |
-| C4 | (L$_K$) for $K\ge j_{0,1}$; weak/strong conjectures of §6 | [open] (heuristics only) |
+| C3' | Lemma 6.1 (centring is free for radii $\ge j_{0,1}/n$, up to factors 2 and 4) | [proved] |
+| C3'' | Constraint (ii) of §6: smooth off-vein limits force $K\le j_{0,1}$ | [proved] for that ansatz |
+| C4 | (L$_K$) for $K>j_{0,1}$; sub-lemma V (would give every $K<\pi$, and $K<j_{m/2,1}$ with $m$ veins); weak/strong conjectures of §6 | [open] (heuristics and an unchecked sketch only) |
 | N1 | Numerical sign pattern, $n=480$, $c\in[0.5,3.2]$ | [numerical] |

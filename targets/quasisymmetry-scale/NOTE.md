@@ -1,4 +1,4 @@
-STATUS: v1 (2026-12-07 22:40 UTC) — note written; constructor A in progress. Claim tags: [proved], [conditional on X], [numerical], [failed], [open]. Nothing here has passed audit yet.
+STATUS: v2 (2026-12-07 23:40 UTC) — note final for this round; constructor A complete (Theorem A answers (b) YES for every $c<j_{0,1}$; (a) open beyond $j_{0,1}\lambda^{-1/2}$). Claim tags: [proved], [conditional on X], [numerical], [failed], [open]. Nothing here has passed audit or blind reconstruction yet.
 
 # Target quasisymmetry-scale — N083 (catalog P034-Q3): at which scale does local quasisymmetry break?
 
@@ -113,11 +113,18 @@ sequence the ratio is between $a/(\log\lambda\sqrt{\log\log\lambda})$ and $C/\lo
 - **(F5) Superposing rotated copies** of a one-cell example does not give multi-cell examples: a one-cell example of degree $n$
   is of size $\exp(n\log n)$-times larger at distance $\gg1/n$ from its centre.
 - **(F6) Numerics** at accessible $n$ cannot see $1/\log\lambda$ asymptotics; they can only test the sign mechanism.
+- **(F7) Smooth background $+$ thin veins is capped at $j_{0,1}$**: if the wavelength-rescaled harmonics converge off the veins to a
+  function extending to a solution of $\Delta b+b=0$ across them, then $b\le0$ on the whole disc and $c\le j_{0,1}$ (constructor_A §6,
+  constraint (ii)). Beyond $j_{0,1}$ the off-vein limit must jump or kink across the veins.
+- **(F8) The centre condition is not the difficulty** beyond $j_{0,1}\lambda^{-1/2}$: an uncentred example at radius $2r$ gives a centred
+  one at radius $r$ with $4C$ (constructor_A Lemma 6.1).
 
 ## 6. Claim ledger
 | id | claim | tag | where |
 |---|---|---|---|
-| C1 | Transmutation identity: for a complex polynomial $p$, $\deg p\le n$, $p(0)\in\mathbb R$, the function $T_n[p]=p(0)P_n(\cos\vartheta)+2\mathrm{Re}\sum_{j\ge1}p_jz^j{}_2F_1(-n,n+1;1+j;\frac{|z|^2}{1+|z|^2})$ ($z$ stereographic) is in $\mathcal H_n$ and $T_n[p](z)=2\mathrm{Re}\,p(z)-p(0)P_n(\cos\vartheta)-2\mathrm{Re}\int_\gamma\partial_tR_z(t)\,p(t)\,dt$ for every path $\gamma$ from $0$ to $z$, $R_z(t)=P_n\big(\frac{1-|z|^2+2t\bar z}{1+|z|^2}\big)$ | to be [proved] | constructor_A §2 |
-| C2 | **Answer to (b): YES.** For every $c\in(0,j_{0,1})$ and $n\ge n_0(c)$ there is $f_n\in\mathcal H_n$ vanishing at the north pole $\mathbf n$ with $\mathrm{ratio}(f_n,B(\mathbf n,c/n))\le C_0/\log\lambda_n$, $C_0$ absolute | to be [proved] | constructor_A §3–4 |
-| C3 | Single-vein obstruction (F4) | to be [proved] (elementary) | constructor_A §5 |
-| C4 | (S3)–(S5): is $c\ge j_{0,1}$, or $c_i\to\infty$, possible? | [open] | constructor_A §6 |
+| C1 | Transmutation identity: for a complex polynomial $p$, $\deg p\le n$, $p(0)\in\mathbb R$, the function $T_n[p]=p(0)P_n(\cos\vartheta)+2\mathrm{Re}\sum_{j\ge1}p_jz^j{}_2F_1(-n,n+1;1+j;\frac{|z|^2}{1+|z|^2})$ ($z$ stereographic) is in $\mathcal H_n$ and $T_n[p](z)=2\mathrm{Re}\,p(z)-p(0)P_n(\cos\vartheta)-2\mathrm{Re}\int_\gamma\partial_tR_z(t)\,p(t)\,dt$ for every path $\gamma$ from $0$ to $z$, $R_z(t)=P_n\big(\frac{1-|z|^2+2t\bar z}{1+|z|^2}\big)$ | [proved], audit pending; [numerical] check | constructor_A §2 |
+| C2 | **Answer to (b): YES.** For every $c\in(0,j_{0,1})$ and $n\ge n_0(c)$ there is $u_n\in\mathcal H_n$ vanishing at the north pole $\mathbf n$ with $\mathrm{ratio}(u_n,B(\mathbf n,r))\le17/\log n\le35/\log\lambda_n$ for every $r\le c/n$ ($u_n$ depending on $r$). $u_n$ is NPS's own transplanted example at $\delta\approx c/n$; the new content is the contour-deformation estimate | [proved], audit pending | constructor_A §3–4 |
+| C3 | Proposition B ($f\not\equiv0$ is not $\le0$ on a closed cap of radius $>\vartheta_{n,1}$, $\vartheta_{n,1}\le j_{0,1}\lambda_n^{-1/2}$) and the single-vein obstruction (F4) | [proved], audit pending | constructor_A §5 |
+| C3' | Lemma 6.1 (centring is free beyond $j_{0,1}\lambda^{-1/2}$), (F7) | [proved], audit pending | constructor_A §6 |
+| C4 | (S3)–(S5): is $c\ge j_{0,1}$, or $c_i\to\infty$, possible? Missing lemma (L$_K$); concrete sub-lemma V (NPS-type entire approximants of slit-disc data; would give every $c<\pi$, and $c<j_{m/2,1}$ with $m$ veins) | [open] | constructor_A §6 |
+| N1 | Sign mechanism of C2 at $n=480$: $u\approx-P_n(\cos\vartheta)$ off the vein despite $10^{21}$-fold cancellation; threshold at $c=j_{0,1}$ | [numerical] | constructor_A §7, `code_A/` |

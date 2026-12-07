@@ -1,4 +1,5 @@
-STATUS: constructor A, first pass, IN PROGRESS (2026-12-07 22:40 UTC). §§1–2 written (proofs); §3 numerics running; §§4–5 to come.
+STATUS: constructor A, first pass, IN PROGRESS (2026-12-07 23:20 UTC). §§1–4 written (proofs + numerics); §5 (missing lemma) to come.
+No counterexample found; new: Theorem 4.1 (s = 1 on spheres), Theorem 4.5 (C*(d,s) ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1).
 
 # Constructor A — maximum principle for s-Riesz transforms below codimension 1 (N047)
 
@@ -228,6 +229,33 @@ Refinement to 32 panels per unit length: hemisphere 1.517 → 1.532 (s = 1) and 
 1.557 → 1.561 and 1.703 → 1.722. In every case the maximising off-support point is the grid point closest to the support,
 just outside a pole or the centre of a disc, at distance 0.1 (see the targeted scans below).
 
+**Targeted scans** (`scan_pole.py`, 48 panels graded quadratically toward the axis; the LP maximises e_z·R at
+x_0 = p − h e_z, h from 0.4 down to 0.01; post-check includes axis points down to distance 0.003). The scans saturate as
+h → 0 and do not grow:
+
+| support | s = 1 | s = 1.5 |
+|---|---|---|
+| flat unit disc, p = centre | 1.547 (sup_supp = 1.000) | 2.304 |
+| lower unit hemisphere, p = south pole | 1.766 | 2.249 |
+
+The disc optimum is the scale-invariant profile w ∝ r^{s−2} near the centre, with the maximum just above the centre. This
+led to Theorem 4.5: the profile is exactly the planar s-homogeneous model, whose ratio ρ(s) = π/2 = 1.5708 (s = 1) and 2.622
+(s = 1.5) the LP approaches from below; its graded mesh resolves only about three decades of scales. The hemisphere value
+1.766 > π/2 for s = 1 shows that curvature helps a little; it is the largest ratio found for s = 1.
+
+**The homogeneous construction, directly** (`homog_planar.py`). For f = |x′|^{s−2}g(log|x′|) on a plane, with g a trapezoid
+(plateau |v| ≤ 1, linear ramps of length W), we compute sup_{supp}|R| and the normal field at height 1 above the centre by
+1D quadrature of the exact ring kernel. The constants c(s), c′(s) of Theorem 4.5, computed numerically from the
+absolutely convergent log-scale convolution, agree with the closed forms to 8 digits at s = 1, 1.25, 1.5, 1.75, 1.9. Ratios
+for the compactly supported construction:
+
+| W | 3 | 6 | 12 | 24 | limit ρ(s) |
+|---|---|---|---|---|---|
+| s = 1.5 | 1.876 | 2.193 | 2.396 | 2.505 | 2.622 |
+| s = 1.9 | 2.638 | 4.237 | 6.147 | 7.836 | 10.677 |
+
+The error is O(1/W), as the proof of Theorem 4.5 predicts (sup_{supp}|F| − c(s) ≈ 5/W for s = 1.9).
+
 A reference value that can be checked by hand: for the uniform sphere and s = 1, the radial field at radius ρ > 1 is
 (M/2)·g(ρ) with g(ρ) = 1/ρ + ((ρ²−1)/(2ρ²))·log((ρ+1)/(ρ−1)), while |R| = M/2 on S². Here max g = g(1.20…) = 1.1997. By the
 thickening argument of Prop. 2.1 this gives C*(3,1) ≥ 1.1997 [proved, modulo this one-variable maximisation]. g is the
@@ -305,3 +333,56 @@ in norm at ∞, and |F| ≤ ν(ℝ²)), while sup_{supp λ}|R^1λ| ≥ πν(ℝ�
 verbatim for s = 0, using |w−z_0| + |w−z_1| ≥ D.) So straight tubes and bundles of parallel lines, with any transversal
 profile, have ratio ≤ 4. The line measure H^1|_ℝ itself is reflectionless (R^1 = 0 on the line, = π·unit vector off it), but
 it cannot be approximated by straight tubes with small field on the support.
+
+**Theorem 4.5 (explicit lower bounds; the constant degenerates as s ↑ d−1) [proved].** Let d ≥ 3 and 2 ≤ m ≤ d−1.
+(a) For 1 < s < m: C*(d,s) ≥ ρ_m(s) := Γ((m−s)/2)Γ((m+1)/2) / (Γ(m/2)Γ((m+1−s)/2)).
+(b) For s = 1 and m = 2: C*(d,1) ≥ ρ_2(1) = π/2.
+For m = 2, ρ_2(s) = (√π/2)Γ(1−s/2)/Γ((3−s)/2). In ℝ³ this gives C*(3,s) ≥ 1.571, 1.928, 2.622, 4.654, 10.68 at
+s = 1, 1.25, 1.5, 1.75, 1.9, and C*(3,s) ≥ (1+o(1))/(2−s) as s → 2⁻. In general (m = d−1)
+C*(d,s) ≥ ρ_{d−1}(s) ~ 2Γ(d/2)/(√π Γ((d−1)/2)(d−1−s)) → ∞ as s ↑ d−1, although C*(d,d−1) = 1 [EN18].
+So no maximum principle with a constant uniform in s near d−1 exists. Any proof for s < d−1 must lose a factor
+≳ (d−1−s)^{−1}; in particular the ENV mechanism, which gives constant 1 at s = d−1, cannot be continued below d−1 with
+bounded constants. At s = m−1, ρ_m(m−1) = √πΓ((m+1)/2)/Γ(m/2) = c_N(m−1): the normal-part constant of Theorem 2.3 is
+sharp, and the planar-class constant for s = m−1 lies in [c_N, (1+c_N²)^{1/2}].
+
+*Proof.* Work on ℝ^m × {0} ⊂ ℝ^d. For g ∈ C_c(ℝ) with 0 ≤ g ≤ 1 and Lipschitz constant L_g put
+f_g(x′) := |x′|^{s−m}g(log|x′|). This is continuous, ≥ 0, supported in an annulus; let μ_g := f_g dx′ ⊗ δ_0.
+*In-plane field.* By symmetry R^sμ_g(x′,0) = (−F_g(|x′|)x̂′, 0). Here F_g(r) = ∫_0^∞k(r,t)t^{s−1}g(log t)dt, and k(r,t) is
+(−1)× the radial component at |x′| = r of the field of the sphere {|y′| = t} ⊂ ℝ^m carrying mass σ_{m−1}. Homogeneity gives
+k(r,t) = r^{−s}k(1,t/r), so with t = re^u,
+  F_g(r) = ∫_ℝ κ(u)g(log r + u)du,  κ(u) := e^{su}k(1,e^u).
+κ satisfies |κ(u)| ≤ σ_{m−1}2^s e^{su} for u ≤ −log 2 (a sphere of radius t ≤ 1/2 is at distance ≥ 1/2), and
+|κ(u)| ≤ σ_{m−1}C_K e^{−u} for u ≥ log 2. For the latter: the field of a centred sphere vanishes at 0, and Lemma 1.1(a)
+bounds its variation over B(0,1) by C_K t^{−s−1} per unit mass. Near u = 0 the singularity is |1−e^u|^{m−1−s} (or
+logarithmic when s = m−1), which is integrable because s < m. Hence κ ∈ L¹ and m_1 := ∫|u||κ(u)|du < ∞. Put c_m(s) := ∫κ.
+Then |F_g(r) − c_m(s)g(log r)| ≤ ∫|κ(u)||g(log r+u) − g(log r)|du ≤ L_g m_1, so
+  sup_{supp μ_g}|R^sμ_g| ≤ |c_m(s)| + L_g m_1.
+*Normal field.* At x = (0,e), e a unit normal vector, symmetry kills the in-plane part and
+|R^sμ_g(x)| = ∫(|y′|²+1)^{−(s+1)/2}f_g dy′ = ∫_ℝ λ(u)g(u)du with λ(u) := σ_{m−1}e^{su}(e^{2u}+1)^{−(s+1)/2} > 0 and
+∫λ = σ_{m−1}·½B(s/2,1/2) =: c′_m(s).
+*Choice of g.* Take g_n(v) := min{1, max{0, (2n − |v|)/n}}: L_{g_n} = 1/n, g_n = 1 on [−n,n], so ∫λg_n → c′_m(s). Thus
+sup_{ℝ^d}|R^sμ_{g_n}| / sup_{supp}|R^sμ_{g_n}| ≥ ∫λg_n/(|c_m(s)| + m_1/n) → c′_m(s)/|c_m(s)|.
+*Thickening.* The proof of Prop. 2.1 gives ‖R^sμ_δ − R^sμ_f‖_∞ ≤ ω(δ) on all of ℝ^d, not only on the plane. Hence
+C*(d,s) ≥ sup_{ℝ^d}|R^sμ_f|/sup_{supp μ_f}|R^sμ_f| for every planar f ∈ C_c(ℝ^m), and C*(d,s) ≥ c′_m(s)/|c_m(s)|.
+*The constants.* For s = 1, m = 2, Gauss's law (proof of Lemma 2.2(b)) gives F_g(r) = ν(B(0,r))/r, which is ≡ 2π for
+g ≡ 1, so c_2(1) = 2π. Also c′_2(1) = πB(1/2,1/2) = π², whence (b). For 1 < s < m, c_m(s) = lim_{ε↓0}∫κ(u)e^{−εu}du by
+dominated convergence; κ decays exponentially at both ends. The ε-integral is the radial field at |x′| = 1 of the density
+|y′|^{−β}, β = m−s+ε, and this field converges absolutely for β ∈ (m−s, m). For β ∈ (m−s+1, m) the potential
+P_β(x′) := ∫|x′−y′|^{1−s}|y′|^{−β}dy′ also converges absolutely. Here the Riesz composition formula applies (Landkof,
+*Foundations of modern potential theory*, (1.1.3); hypotheses: kernels |·|^{a−m}, |·|^{b−m} with a, b > 0, a+b < m;
+here a = m−s+1, b = m−β). It gives P_β = γ(β)|x′|^{m−s+1−β} with
+γ(β) = π^{m/2}Γ((m−s+1)/2)Γ((m−β)/2)Γ((β−m+s−1)/2)/(Γ((s−1)/2)Γ(β/2)Γ((2m−s+1−β)/2)).
+So the field (s−1)^{−1}∇P_β equals γ(β)(m−s+1−β)(s−1)^{−1}|x′|^{−s−β+m}·x̂′. Both sides are analytic in β on the strip of
+absolute convergence of the field, so the identity persists down to β ↓ m−s. Letting ε ↓ 0 (all Gamma factors stay finite;
+Γ(−1/2) = −2√π) gives
+  c_m(s) = π^{(m+1)/2}Γ((m−s+1)/2)Γ(s/2) / (Γ((s+1)/2)Γ((m−s)/2)Γ((m+1)/2)),
+and with c′_m(s) = π^{(m+1)/2}Γ(s/2)/(Γ(m/2)Γ((s+1)/2)) the ratio is ρ_m(s). Asymptotics: Γ((m−s)/2) ~ 2/(m−s). ∎
+
+*Checks [numerical].* For m = 2 the closed form of c_2(s) matches the numerical value of ∫κ to 8 digits at five values of s
+(§3). The compactly supported construction reaches 2.505 (s = 1.5) and 7.84 (s = 1.9) at W = 24 (§3). The LP of §3
+discovered this profile independently.
+
+*Remark 4.6.* For d = 2 the same construction on a line (m = 1, 0 < s < 1) formally gives
+ρ_1(s) = Γ((1−s)/2)/(√πΓ(1−s/2)) ~ 2/(π(1−s)). That would make the constant of the solved case 0 < s < 1 [EN18] blow up as
+s ↑ 1 = d−1 too. The composition-formula step needs a = 2−s < m = 1, which fails, so this is [conditional on c_1(s) having
+this closed form]; not checked numerically.
