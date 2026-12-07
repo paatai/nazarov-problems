@@ -777,9 +777,9 @@ problems:
   year: 2003
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: in ℝ² with d = 1, for every a > 1, ten of the twelve non-trivial implications fail, by explicit measures and smooth Calderón–Zygmund kernels: (W1)⇏(W2), (W1)⇏(W4), (W3)⇏(W2), (W3)⇏(W4) (antisymmetric kernel), (W3)⇏(W1), (W4)⇏(W1), (W4)⇏(W2), (W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4) (symmetric kernels); for d > N−1, (W1)⇔(W2) and (W3)⇔(W4), and for N = 1 all four are equivalent; hostile-checked only (blind check pending): (W2)⇏(W1) and (W4)⇏(W3), via a dyadic martingale lemma; open: cubes versus balls for N−1 < d ≤ N, and examples for general N ≥ 2, d ≤ N−1'
-  progress: partial
-  result: partial
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: none of the twelve non-trivial implications holds in general: in ℝ² with d = 1, for every a > 1, explicit measures and smooth Calderón–Zygmund kernels separate every ordered pair of the four conditions (an antisymmetric kernel with a lacunary cross interaction for (W1), (W3) ⇏ (W2), (W4); symmetric kernels on layers that squares or discs can or cannot split for the others; a dyadic martingale model with growth n^{1/4} for (W2) ⇏ (W1) and (W4) ⇏ (W3)); for d > N−1 the cube conditions (W1) ⇔ (W2) and the ball conditions (W3) ⇔ (W4) are equivalent, and for N = 1 all four are; open refinements: cubes versus balls for N−1 < d ≤ N, and examples for general N ≥ 2, d ≤ N−1'
+  progress: full
+  result: solved
   short_title: Mutual non-implications between four weak-boundedness conditions
   keywords:
   - weak boundedness property
@@ -791,7 +791,6 @@ problems:
   - martingales
   openness_file: catalog/openness/B_riesz.md
   target: weak-boundedness
-  recorded: 2026-12-07 04:33 PT
   recorded_commit: 6e53b5f
 - id: N037
   slug: multidimensional-curvature-type-criterion-for-l

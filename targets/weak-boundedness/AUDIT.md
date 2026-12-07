@@ -66,3 +66,17 @@ densities c, c·1_G, c·1_{G^c} and a far ballast line supplying mass for huge d
   non-implications.
 - Hostile-checked only (blind level 1 inconclusive; level 2 running): R [(W2)⇏(W1)], R′ [(W4)⇏(W3)].
 
+## Blind reconstruction, level 2, of R and R′ (bc-744b337c…, `blind_reconstruction_L2_R.md`), finished 2026-12-07 05:24 PT — recorded by the coordinator
+Given `level2_statements_R.md` (statements only). All statements reconstructed, **Example R VALID, Example R′ VALID**: §A calculus (Lemmas 4.1–4.4,
+(4.1), kernel bounds; Lemma 4.3(c) even with 12.2ℓ for any E disjoint from F and [0,1] weights); Lemma Q with an own construction, (b) with
+0.0055·n^{1/4} for all n ≥ 2^{10}; Lemma R1 (errors ≤ n·2^{10−M}|J|); Lemma R2 with constants 18.7 and 31.8 (correction R-4 not needed); ¬(W1) and
+(W2)_a with A = a for all squares and ε; ¬(W3) and (W4)_a with A = 3a for all discs and ε (with A = 3a the level-1 random-walk estimates are not
+needed). Numerics agree (evidence).
+
+## Coordinator's conclusion (2026-12-07 05:24 PT)
+- **N036 SOLVED (all claims VERIFIED — hostile audits 1, 2 and blind reconstructions 1a, 1b, 2 (level 1) and level 2 for R, R′):** in ℝ² with
+  d = 1, for every a > 1, none of the twelve non-trivial implications between (W1), (W2)_a, (W3), (W4)_a holds: E1 [(W1)⇏(W2), (W1)⇏(W4),
+  (W3)⇏(W2), (W3)⇏(W4)], S [(W3)⇏(W1), (W4)⇏(W1), (W4)⇏(W2)], S′ [(W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4)], R [(W2)⇏(W1)], R′ [(W4)⇏(W3)]; and for
+  d > N−1, (W1)⇔(W2)_a and (W3)⇔(W4)_a (P2), for N = 1 all four equivalent (P3).
+- Open refinements: cubes versus balls for N−1 < d ≤ N; examples for general N ≥ 2 and d ≤ N−1. Novelty: new as far as we can tell.
+

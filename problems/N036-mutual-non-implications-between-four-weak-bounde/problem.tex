@@ -32,10 +32,9 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} F.~Nazarov, S.~Treil, A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math.\ \textbf{190} (2003), no.~2, 151--239, DOI~10.1007/BF02392690 (no arXiv version), \S0.3.3 ``A priori boundedness'', last paragraphs (pp.~166--167 of the journal) \cite{NTV03}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: in $\R^2$ with $d=1$, ten of the
-twelve non-trivial implications fail for every $a>1$, by explicit examples with smooth Calder\'on--Zygmund kernels, and for $d>N-1$ the cube
-conditions and the ball conditions are each equivalent; the remaining two non-implications passed the hostile audit only --- see the
-section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: none of the twelve non-trivial implications
+holds --- in $\R^2$ with $d=1$ explicit examples with smooth Calder\'on--Zygmund kernels separate every ordered pair, for every $a>1$; for
+$d>N-1$ the cube conditions and the ball conditions are each equivalent; paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -72,10 +71,10 @@ Determine which of the implications between (W1), (W2), (W3), (W4) hold for all 
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+verified (passed hostile audit and blind reconstruction)
 
 \begin{quote}
-\textbf{Partial result.} All examples are in $\R^2$ with $d=1$ (so $\mu(B(x,r))\le r$), with smooth Calder\'on--Zygmund kernels, and work for
+\textbf{Answer: none of the twelve non-trivial implications holds.} All examples are in $\R^2$ with $d=1$ (so $\mu(B(x,r))\le r$), with smooth Calder\'on--Zygmund kernels, and work for
 every fixed $a>1$ and every choice of $A$, $C$ in the failing conditions.
 \begin{itemize}
 \item[(i)] \emph{Equivalences.} If $N-1<d\le N$, then (W1)$\Leftrightarrow$(W2)$_a$ and (W3)$\Leftrightarrow$(W4)$_a$ for every $\mu$, $K$ and $a>1$: the
@@ -89,14 +88,16 @@ contain, using a far ``ballast'' line for huge discs): (W3) and (W4)$_a$ hold, (
 (W4)$\not\Rightarrow$(W1), (W4)$\not\Rightarrow$(W2).
 \item[(iv)] \emph{A symmetric kernel} on layers that discs can split but squares cannot: (W1) and (W2)$_a$ hold, (W3) and (W4)$_a$ fail. Hence
 (W1)$\not\Rightarrow$(W3), (W2)$\not\Rightarrow$(W3), (W2)$\not\Rightarrow$(W4).
-\item[(v)] Checked by the hostile audit only (the blind reconstruction is pending): (W2)$_a\not\Rightarrow$(W1) and (W4)$_a\not\Rightarrow$(W3), by
-symmetric kernels whose amplitudes and layer densities come from a dyadic martingale model with growth of order $n^{1/4}$.
+\item[(v)] (W2)$_a\not\Rightarrow$(W1) and (W4)$_a\not\Rightarrow$(W3), by symmetric kernels whose amplitudes and layer densities come from a
+dyadic martingale model with growth of order $n^{1/4}$ (the blind reconstruction of these two examples was at level~2, i.e.\ from the statements of
+the key lemmas).
 \end{itemize}
 
-\noindent\emph{Open:} the blind check of (v); cubes versus balls when $N-1<d\le N$; explicit examples for general $N\ge2$ and $d\le N-1$.
+\noindent\emph{Open refinements:} cubes versus balls when $N-1<d\le N$; explicit examples for general $N\ge2$ and $d\le N-1$.
 \end{quote}
 
-Audit record: \texttt{targets/weak-boundedness/AUDIT.md}.
+Audit record: \texttt{targets/weak-boundedness/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/weak-boundedness/}).
 
 \begin{thebibliography}{99}
 \bibitem{NTV03} F.~Nazarov, S.~Treil, A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math.\ \textbf{190} (2003), no.~2, 151--239. DOI~10.1007/BF02392690.
