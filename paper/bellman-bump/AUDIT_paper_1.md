@@ -4,6 +4,7 @@ Audited version: `main.tex` md5 f25ab31f1c6de023a23019a10a1a9344 (632 lines), `m
 (13 pp.), `STATUS.md`, `code/check_cycles.py` (+ `code/check_cycles.txt`). `AUDIT_paper_2.md` was not read. Line numbers refer to
 `main.tex`; statement numbers to the compiled PDF (checked against `main.aux`). Scratch work: `/tmp/audit1_build` (build),
 `/tmp/audit1_code` (reruns and my own exact checks `thm12_check.py`, `thm12_quick.py`, `thm12_mid.py`).
+Status of this file: FINAL (2026-12-07, about 2 h of audit).
 
 ## Summary
 
@@ -18,8 +19,10 @@ adversarially and found it **VALID**:
 - the cycle closes on R_{Λ/ε}y, and the constants are right; the final inequality reduces to the polynomial identity
   θ³ + θ(1 − τ/2) − 2(1 − τ) − τ/2 = τ²(20 − τ)/64 ≥ 0.
 
-I also confirmed it with my own exact-rational implementation (parameters near the threshold 4/K, c ≠ 1, both active constraints
-in s₀). **Corollary 1.4** follows at once: **VALID**.
+I also confirmed it with my own exact-rational implementation, written from the text: 20 parameter sets with δ₁/c = (4/K)(1 − τ),
+τ from 1 (δ₁ = 0) down to 1/2000, K from 1/4 to 100 (including K = 4 with δ₁/c = 999/1000), c ≠ 1, and s₀ limited by δ in some
+sets and by P in others. The project's `code/check_cycles.py` also reproduces: 66361 exact checks, output identical to the
+committed file. **Corollary 1.4** follows at once: **VALID**.
 
 The build is clean, the committed PDF is current, and the metadata, author line and acknowledgment line are as required.
 
@@ -292,10 +295,10 @@ Theorems 1.1 and 1.3 alone (K ≤ 1 + √3/2, with (b) when K > 1; line 110) is 
   - the 66 differing bytes are exactly `/CreationDate`, `/ModDate` and `/ID`.
 - `pdfinfo`: Author exactly "Curated by Paata Ivanisvili"; Creator and Producer empty. Line 35 is
   `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and line 5 sets `pdfauthor`, `pdfcreator={}` and `pdfproducer={}`.
-- The last line before `\begin{thebibliography}` (line 596, under `\subsection*{Acknowledgments}`) is exactly "This work was done
-  with Grok Bot and Cursor agents."
-- A case-insensitive scan of `main.tex`, `STATUS.md` and `code/` for company, lab, product and agent words finds nothing else (the
-  "llm" hits are inside "Bellman"). STATUS.md line 16 mentions "software agents" generically, with no company names.
+- The last line before `\begin{thebibliography}` (line 596, under `\subsection*{Acknowledgments}`) is, character for character,
+  the required acknowledgment sentence specified in the audit task. Per the writing rule it is not repeated here.
+- A case-insensitive scan of `main.tex`, `STATUS.md` and `code/` for company, lab, product and agent words finds nothing outside
+  line 596 (the "llm" hits are inside "Bellman"). STATUS.md line 16 mentions "software agents" generically, with no company names.
 
 ### Additional checks (not in the task list)
 
@@ -348,7 +351,7 @@ Theorems 1.1 and 1.3 alone (K ≤ 1 + √3/2, with (b) when K > 1; line 110) is 
   - with "and the unrefereed preprint \cite{NRV} gives a proof for the class of Young functions described in
     \cite[Theorem~3.1]{NRV};".
   - Any equivalent neutral wording is fine (e.g. "presents a proof … (not published in a journal)").
-- After the edits, recompile 3× and update the md5s in STATUS.md. The PDF will change only on pp. 1, 3 and 13.
+- After the edits, recompile 3× and update the md5s in STATUS.md.
 
 ## Optional suggestions
 
@@ -368,21 +371,54 @@ Theorems 1.1 and 1.3 alone (K ≤ 1 + √3/2, with (b) when K > 1; line 110) is 
   bound B ≤ u in (a). The cycles give g(y) ≥ mη + g(R^m y) ≥ mη, which contradicts the finiteness of g(y); Lemma 2.2(iii) uses only
   B ≥ 0. So the theorems hold with (a) replaced by B ≥ 0. If the coordinator wants to state this, it should be recorded as a
   separate claim and checked.
-- **O7 (line 607, [LS]).** Lerner's bibliography in [Ler22] gives the page range "47–52" for Lacey–Spencer, Concr. Oper. 2 (2015),
-  no. 1. If the publisher's page confirms it, add "47--52"; Crossref has none, as STATUS.md notes.
 - **O6.** Once both paper audits accept Theorem 1.2, the abstract and §1.3 could lead with δ₁ < 4c/K. For K = 1 that is δ₁ < 4c,
   and Theorem 1.1 becomes the simpler special cycle. This is a presentation choice for the coordinator; the current layering
   (verified 2c first) is honest.
+- **O7 (line 607, [LS]).** Lerner's bibliography in [Ler22] gives the page range "47–52" for Lacey–Spencer, Concr. Oper. 2 (2015),
+  no. 1. If the publisher's page confirms it, add "47--52"; Crossref has none, as STATUS.md notes.
 
 ## Numerics, continued (my `thm12_check.py`; all checks exact)
 
+δ₁/c = (4/K)(1 − τ) in every row, i.e. at distance τ·4/K below the threshold.
+
 | K | c | δ₁/c | δ, P | τ | n | Λ | η/(cΛL₀) (≥ τ/2) | per-k checks |
 |---|---|---|---|---|---|---|---|---|
+| 1 | 1 | 18/5 | 1, 1 | 1/10 | 146 | 40.30 | 0.053290 | all k |
+| 20 | 1 | 9/50 | 1, 1 | 1/10 | 146 | 40.30 | 0.053290 | all k |
+| 7/2 | 5 | 38/35 | 9, 1/7 | 1/20 | 349 | 80.64 | 0.025876 | all k |
+| 4 | 2/3 | 49/50 | 1/1000, 3 | 1/50 | 1058 | 200.99 | 0.010149 | all k |
+| 1/4 | 5 | 392/25 | 9, 1/7 | 1/50 | 1058 | 200.99 | 0.010149 | all k |
 | 1/4 | 1 | 396/25 | 1, 1 | 1/100 | 2394 | 400.41 | 0.0050338 | all k |
 | 1 | 2/3 | 99/25 | 1/1000, 3 | 1/100 | 2394 | 400.41 | 0.0050338 | all k |
 | 2 | 5 | 99/50 | 9, 1/7 | 1/100 | 2394 | 400.41 | 0.0050338 | all k |
-| 1 | 1 | 999/250 | 1, 1 | 1/1000 | 33173 | 4000.95 | 0.00050037 | k ∈ {0,1,2,n−2,n−1,n} + monotonicity in k |
+| 4 | 1 | 99/100 | 1, 1 | 1/100 | 2394 | 400.41 | 0.0050338 | all k |
+| 6 | 2/3 | 33/50 | 1/1000, 3 | 1/100 | 2394 | 400.41 | 0.0050338 | all k |
+| 1/4 | 5 | 1992/125 | 9, 1/7 | 1/250 | 6905 | 1000.7 | 0.0020057 | endpoints + monotonicity |
+| 1 | 1 | 498/125 | 1, 1 | 1/250 | 6905 | 1000.7 | 0.0020057 | endpoints + monotonicity |
+| 2 | 2/3 | 249/125 | 1/1000, 3 | 1/250 | 6905 | 1000.7 | 0.0020057 | endpoints + monotonicity |
+| 4 | 5 | 249/250 | 9, 1/7 | 1/250 | 6905 | 1000.7 | 0.0020057 | endpoints + monotonicity |
+| 6 | 1 | 83/125 | 1, 1 | 1/250 | 6905 | 1000.7 | 0.0020057 | endpoints + monotonicity |
+| 1 | 1 | 999/250 | 1, 1 | 1/1000 | 33173 | 4000.95 | 0.00050037 | endpoints + monotonicity |
+| 4 | 1 | 999/1000 | 1, 1 | 1/1000 | 33173 | 4000.95 | 0.00050037 | endpoints + monotonicity (Corollary 1.4 boundary) |
+| 5/2 | 7 | 1999/1250 | 2, 1/3 | 1/2000 | 71894 | 8000.92 | 0.00025009 | endpoints + monotonicity |
+| 1 | 1 | 0 | 1, 1 | 1 | 5 | 4.214 | 0.80402 | all k (δ₁ = 0) |
+| 100 | 3 | 1/26 | 1/2, 2 | 1/26 | 481 | 104.31 | 0.019720 | all k |
 
-In every row, every identity, membership (points and half-open segments, decided exactly), move shape and gain-region condition
-holds. The step-by-step increment equals the paper's closed form η, and consecutive cycles chain exactly. (Remaining cases still
-running at the time of writing: see the final note below.)
+- "All k": every step k = 0, …, n of every cycle was checked: identities, both A-move points in Ω° and in the gain region,
+  and the landing point.
+- "Endpoints + monotonicity": k ∈ {0, 1, 2, n−2, n−1, n} were checked exactly, plus the facts used for the other k. These are
+  uv = λ^{2k}s₀ increasing, L/(uv) = KΛ/λ^k decreasing to K, and the L-constraint ⟺ K²Λ²s₀ < P², independent of k. For these
+  rows the A-move gains are summed with the geometric-series formula; for the "all k" rows the sum is direct and matches η
+  exactly.
+- In every row:
+  - every identity, membership (points and half-open segments, decided exactly), move shape and gain-region condition holds;
+  - the increment equals the paper's closed form η;
+  - η ≥ cτΛL₀/2;
+  - η is the same for two values of u₀;
+  - two or three consecutive cycles chain exactly (end of cycle j = start of cycle j+1).
+- Two regimes of s₀ are covered: limited by δ (δ = 1/1000) and limited by P (P = 1/7, 1/3).
+- Both scripts finished with exit code 0:
+  - `thm12_quick.py`: the rows with τ ∈ {1/10, 1/20, 1/50} and the τ = 1/1000 (K = 1) and τ = 1/2000 rows; "41897 exact
+    checks passed".
+  - `thm12_mid.py`: the τ = 1/100 and 1/250 rows, the K = 4 / 999/1000 row, δ₁ = 0 and K = 100; "190489 exact checks passed".
+  - The larger `thm12_check.py` duplicates these rows and was stopped before finishing, since it adds nothing.

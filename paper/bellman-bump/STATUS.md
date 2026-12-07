@@ -64,4 +64,9 @@ text of [LS], [RS], [TV], [La] nor that of Zhou's preprint was read; they are ci
 - 2026-12-06 22:13 PT: paper audit 1 (bc-b85dd173…) and paper audit 2 (bc-6ecec683…) launched (time box ~2.5 h). Theorem 1.2 / Corollary 1.4 (blind-derived, never
   hostile-checked) get a hostile line-by-line check from audit 1 (and a second reading from audit 2); audit 2 re-derives Proposition 3.1, Proposition 6.1 and
   Propositions 7.1, 7.3 before reading the proofs; audit 1 also checks Remark 2.3 and Lemmas 2.4, 2.5.
+- 2026-12-06 22:55 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS**. Hostile check of Theorem 1.2 and Corollary 1.4: **VALID, no fixes**
+  (B evaluated only in Ω°; every use of (a), (c_K), (d), (e) legitimate; the final constant check is the exact identity τ²(20−τ)/64 ≥ 0; its own exact check of
+  the chain on 20 parameter sets down to τ = 1/2000 below 4/K; `check_cycles.py` reproduced). Theorems 1.1, 1.3, Lemma 2.2, Remark 2.3, Lemmas 2.4–2.5, (2.5) and
+  the quotation correct; build clean, PDF current. Required (wording only): R1 (l. 113), R2 (l. 587) for K > 4, 'δ₁ ≥ 4c/K not useful' is false — use
+  δ₁ ≥ max{c, 4c/K}; R3 (l. 57) '[NRV] proves it' → 'the unrefereed preprint [NRV] gives a proof'. Paper audit 2 pending.
 

@@ -1,0 +1,21 @@
+p=0.7 n=10000 N=630 (l1=3, l2=6); one sample
+ m=0.5: C_arc=7.701  ref C(I_m,[0,3)=20.06  ref C(I_m,[0,6)=2195
+     G=  2: max cluster size=2, max_cluster C=5.504, ratio C_arc/max_cluster=1.399, Schur sum=0.671
+     G=  4: max cluster size=4, max_cluster C=6.08, ratio C_arc/max_cluster=1.267, Schur sum=0.474
+     G=  8: max cluster size=7, max_cluster C=7.677, ratio C_arc/max_cluster=1.003, Schur sum=0.359
+     G= 16: max cluster size=12, max_cluster C=7.677, ratio C_arc/max_cluster=1.003, Schur sum=0.283
+     G= 32: max cluster size=25, max_cluster C=7.685, ratio C_arc/max_cluster=1.002, Schur sum=0.242
+ m=0.25: C_arc=298.9  ref C(I_m,[0,3)=679.7  ref C(I_m,[0,6)=6.715e+06
+     G=  2: max cluster size=2, max_cluster C=40.13, ratio C_arc/max_cluster=7.449, Schur sum=0.671
+     G=  4: max cluster size=4, max_cluster C=176.4, ratio C_arc/max_cluster=1.694, Schur sum=0.474
+     G=  8: max cluster size=7, max_cluster C=261.6, ratio C_arc/max_cluster=1.142, Schur sum=0.359
+     G= 16: max cluster size=12, max_cluster C=287, ratio C_arc/max_cluster=1.041, Schur sum=0.283
+     G= 32: max cluster size=25, max_cluster C=287, ratio C_arc/max_cluster=1.041, Schur sum=0.242
+ m=0.125: C_arc=4.215e+06  ref C(I_m,[0,3)=2.244e+04  ref C(I_m,[0,6)=1.524e+10
+     G=  2: max cluster size=2, max_cluster C=313.7, ratio C_arc/max_cluster=13439.255, Schur sum=0.671
+     G=  4: max cluster size=4, max_cluster C=2.754e+04, ratio C_arc/max_cluster=153.079, Schur sum=0.474
+     G=  8: max cluster size=7, max_cluster C=6.052e+05, ratio C_arc/max_cluster=6.966, Schur sum=0.359
+     G= 16: max cluster size=12, max_cluster C=2.702e+06, ratio C_arc/max_cluster=1.560, Schur sum=0.283
+     G= 32: max cluster size=25, max_cluster C=2.702e+06, ratio C_arc/max_cluster=1.560, Schur sum=0.242
+ periodized m=0.5: sup_D C = 865.9 at (D, class size)=(373, 7);  ref C(I_m,[0,6)=2195, ref l=5: 428.9
+ periodized m=0.25: sup_D C = 6.822e+06 at (D, class size)=(17, 40);  ref C(I_m,[0,6)=6.715e+06, ref l=5: 2.987e+05

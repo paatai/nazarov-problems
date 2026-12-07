@@ -1,0 +1,1 @@
+trials=300, violations=0, min(lambda_min - bound)=3.906e-04

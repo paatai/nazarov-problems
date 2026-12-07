@@ -1,0 +1,16 @@
+p=0.7: l1=3 (runs), l2=6 (APs)
+n=10000 N=630  E#runs: l=3:2.49, l=4:0.156  E#APs: l=5:12.2, l=6:0.611, l=7:0.0318
+   rep 0: longest run=3, longest AP=5, #APs l=5:8 l=6:0 l=7:0
+   rep 1: longest run=3, longest AP=5, #APs l=5:9 l=6:0 l=7:0
+   rep 2: longest run=3, longest AP=5, #APs l=5:12 l=6:0 l=7:0
+   rep 3: longest run=3, longest AP=6, #APs l=5:13 l=6:2 l=7:0
+n=30000 N=1361  E#runs: l=3:2.8, l=4:0.127  E#APs: l=5:21.5, l=6:0.776, l=7:0.0292
+   rep 0: longest run=3, longest AP=6, #APs l=5:28 l=6:2 l=7:0
+   rep 1: longest run=3, longest AP=5, #APs l=5:18 l=6:0 l=7:0
+   rep 2: longest run=3, longest AP=6, #APs l=5:40 l=6:2 l=7:0
+   rep 3: longest run=3, longest AP=5, #APs l=5:20 l=6:0 l=7:0
+n=100000 N=3162  E#runs: l=3:3.16, l=4:0.0998  E#APs: l=5:39.4, l=6:0.995, l=7:0.0262
+   rep 0: longest run=3, longest AP=6, #APs l=5:45 l=6:1 l=7:0
+   rep 1: longest run=3, longest AP=5, #APs l=5:38 l=6:0 l=7:0
+   rep 2: longest run=3, longest AP=6, #APs l=5:45 l=6:1 l=7:0
+   rep 3: longest run=3, longest AP=6, #APs l=5:35 l=6:2 l=7:0

@@ -58,6 +58,17 @@ Prop. 8.2 holds, even with ½ replaced by 1. Sanity check: for G = tU, K ⊃ {Ψ
 ‖H_U − t^{-1}H_{Φ_0}‖_{H²→H²_-} ≥ 1, consistent with H_U attaining its norm 1 on a 2-dimensional subspace and H_{Φ_0} having
 rank one. **Statement VALID (constant improvable to 1)**; comparison with the paper's proof below.
 
+### Comparison with the paper's proofs (read after the derivations above)
+- Lemma 7.1 (l. 613–615): same proof (vec; I_k⊗Q; compression). Agrees. VALID.
+- Prop. 7.2 (l. 621–623): same proof (preimage of the open weird set under the isometry Φ ↦ I_k⊗Φ; Theorem A for I_k⊗W in
+  M_{nk}). Agrees. VALID.
+- Remark 7.3 (l. 626–627): uses BNP Thm 6.1 for the 2×2 function U plus zero rows — my alternative route; the upper bound
+  ‖H^{2}‖ ≤ d is implicit in the monotonicity sentence of l. 607. Agrees. VALID. (Optional: explicit maximizing vector Ψ.)
+- Prop. 8.2 (l. 647–664): steps 1–3 as mine (maximizing vector F of 𝐇_G, the space K_G, dim K_G ≥ 2, x ∈ K_G with x_1(0) = 0);
+  the last step differs: Yx ∈ H² and Gx ∈ H²_-, then a triangle inequality gives (c − δ)‖x‖_2 ≤ ‖Yx‖_2 ≤ δ‖x‖_2, i.e.
+  δ ≥ c/2. Correct. Since Yx ⊥ Gx in L²(C²), ‖Gx‖²_2 ≤ ‖Yx‖²_2 + ‖Gx‖²_2 = ‖(Y−G)x‖²_2 ≤ δ²‖x‖²_2 gives δ ≥ c directly —
+  the constant ½ can be replaced by 1 (agrees with my dual-test-function derivation). VALID (constant not sharp in the proof).
+
 ## Preliminary findings (to be completed)
 - Quotation of the BNP Remark: matches `data/src/P045/newestlpap.tex` lines 1392–1402 word for word (`\be` = `\infty`),
   equation number (5.5) and page 24 of arXiv:0805.4366v1 confirmed in the local PDF.

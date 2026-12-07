@@ -1,0 +1,26 @@
+1. min (1-sinc x)/(min(x^2,1)/12) on grid: (1.902348964059788, 0.9999959000005002)
+2. Fejer tail / (3k/(pi(L+1))): random max 0.2135 at (k,m,L)=(9, 0.9760430854468134, 2264); adversarial max 0.2363 at (k,L,h(L+1))=(5, 5, np.float64(0.6057638293142944))
+3. A2.2 lambda_min vs bound (l, m, lam, bound, ok):
+    2 0.1 1.637e-03 1.645e-03 True
+    2 0.25 2.492e-02 2.570e-02 True
+    2 0.5 1.817e-01 2.056e-01 True
+    3 0.1 1.454e-05 3.247e-05 True
+    3 0.25 1.471e-03 3.171e-03 True
+    3 0.5 4.984e-02 1.015e-01 True
+    4 0.1 1.113e-07 6.867e-07 True
+    4 0.25 7.263e-05 4.191e-04 True
+    4 0.5 1.134e-02 5.365e-02 True
+    5 0.1 8.008e-10 1.506e-08 True
+    5 0.25 3.348e-06 5.745e-05 True
+    5 0.5 2.331e-03 2.942e-02 True
+    6 0.1 5.568e-12 3.378e-10 True
+    6 0.25 1.489e-07 8.055e-06 True
+    6 0.5 4.556e-04 1.650e-02 True
+    7 0.1 3.792e-14 7.695e-12 True
+    7 0.25 6.479e-09 1.147e-06 True
+    7 0.5 8.653e-05 9.393e-03 True
+4. A0.1(b) residue-class identity: number of mismatches = 0
+5. A4.4 window identity: max relative error = 2.31e-15
+6. A4.0 chain lam >= B_min - ||X||, ||X|| <= Schur, B_min >= c_J: all ok = True
+7. n=8192, p=0.6: N=222, M=6, s=20; max #A in AP segments of 2M+1 terms (all D,rho) = 5
+   max #A in AP segments of J terms, (D=1, all D): {2: (2, 2), 3: (2, 3), 5: (3, 4), 9: (3, 5)}

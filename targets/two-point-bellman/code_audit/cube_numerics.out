@@ -1,0 +1,15 @@
+(a) n=1: sup over trials of (LHS - F_A(Ef))/E f^2 = -0.195752  (claimed <= 0)
+(a) n=2: sup over trials of (LHS - F_A(Ef))/E f^2 = -0.135852  (claimed <= 0)
+(a) n=3: sup over trials of (LHS - F_A(Ef))/E f^2 = -0.135852  (claimed <= 0)
+(a) n=4: sup over trials of (LHS - F_A(Ef))/E f^2 = -0.135852  (claimed <= 0)
+(a) n=5: sup over trials of (LHS - F_A(Ef))/E f^2 = -0.135852  (claimed <= 0)
+(a) n=6: sup over trials of (LHS - F_A(Ef))/E f^2 = -0.135852  (claimed <= 0)
+(a) n=7: sup over trials of (LHS - F_A(Ef))/E f^2 = -0.135852  (claimed <= 0)
+(a) overall sup = -0.135852
+(b) n=1: min E|grad f|/E|f-Ef| over trials ~ 1.00000; majority 1.00000  [2/pi = 0.63662, sqrt(2/pi) = 0.79788]
+(b) n=2: min E|grad f|/E|f-Ef| over trials ~ 1.00000  [2/pi = 0.63662, sqrt(2/pi) = 0.79788]
+(b) n=3: min E|grad f|/E|f-Ef| over trials ~ 1.00000; majority 1.06066  [2/pi = 0.63662, sqrt(2/pi) = 0.79788]
+(b) n=4: min E|grad f|/E|f-Ef| over trials ~ 1.00000  [2/pi = 0.63662, sqrt(2/pi) = 0.79788]
+(b) n=5: min E|grad f|/E|f-Ef| over trials ~ 1.00000; majority 1.08253  [2/pi = 0.63662, sqrt(2/pi) = 0.79788]
+(c) relaxed-pair constraint residual max = 6.66e-16; max of E M(f,|G|) - M(Ef,EG_0): M1 = -1.551e-05, M2 = Re(x+iy)^1.5: -1.929e-05  (Theorem C(ii) predicts <= 0)
+(c) concatenation: max residual over 200 random concatenations (constraints, means, |G| identity) = 8.88e-16

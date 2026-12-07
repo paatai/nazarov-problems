@@ -1,0 +1,10 @@
+D: m=4, k=2: tree value = 13/4 - 2*Lambda;  closed form - tree = 0
+D: m=3, k=3: tree value = -sqrt(3)*Lambda + 11/4;  closed form - tree = 0
+D: m=2, k=1: tree value = -sqrt(2)*Lambda + 3/2;  closed form - tree = 0
+D: m=5, k=2: tree value = -sqrt(5)*Lambda + 4;  closed form - tree = 0
+D: m=6, k=1: tree value = -sqrt(6)*Lambda + 7/2;  closed form - tree = 0
+D: (m,k)=(4,2), Lambda=pi/2: value = 13/4 - pi = 0.108407346410206761537356616720  (> 0 iff pi < 13/4)
+B(ii): E f = 1/4, E f^2 = 1/4, E|grad f|^2 = 1/4, E Otilde_K = 0
+B(iii): dyadic g=1_[0,1/4): int g = 1/4, int S^2 = 3/16, int Otilde_K(g,S(g)) = 1/16
+TP6: int g* = 0, S^2 per eighth = ['1/2', '1/2', '3/2', '3/2', '1/2', '1/2', '3/2', '3/2'], int S = sqrt(sqrt(3)/4 + 1/2) = 0.96592582628906828675; cos(15deg) = 0.96592582628906828675; diff = 0
+A(ii): int Otilde(g,S(g)) for N > |p|/(1-mu), p - N mu < 0: 21*N**2/2048 + 35*N*p/128 + 5*p**2/32; N^2 coefficient = 21/2048 (claimed 21/2048 = 21/2048)
