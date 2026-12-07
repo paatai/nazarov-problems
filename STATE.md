@@ -77,7 +77,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (Lemma A uniform frame bound over convex weights; Lemma B phase-space cutoff; Lemma 5.1) — would prove the Cassese–Ramos KNS-frame
   conjecture. Hostile 1 (architecture + literature; bc-f749c959…), hostile 2 (Lemmas A, B, 5.1, Thm 5.2; bc-d271095b…), blind level 1
   (bc-a9d725c9…): running.
-- haar-lp-two-weight (P011-Q1 / N004, two-weight L^p (p ≠ 2) bounds for the Haar multiplier family vs the copied list): bc-6843c337…
+- haar-lp-two-weight (P011-Q1 / N004, two-weight L^p (p ≠ 2) bounds for the Haar multiplier family vs the copied list): constructor A (01:53 PT;
+  unaudited): not settled; Theorem B (the two copied lists coincide, necessary), Theorem A (uniform norm ≈ square functions + T₀), Theorem C
+  (p > 2: characterization with quadratic A_p and the Lai–Treil adjoint testing (LT_p)); reduction to missing lemmas M1 ((b_p) ⇒ quadratic A_p)
+  and M2 ((b_p) ⇒ (LT_p)). Hostile + literature + killer on M1/M2 (bc-61f8d594…) and constructor B on M1/M2 (bc-032bf1b7…): running.
 - dilation-transport (P051-Q2 / N105, transport proof of the sharp dilation inequalities): constructor A (01:51 PT; unaudited): n = 1 sharp (1.5)
   by model transport (one monotone map ν_κ → μ per gap; transfer lemma L2; BN's reduction to single gaps); R^n via BN localization (not
   transport); cylindrical sets via Knothe; obstruction P7: the Bourgain–Bobkov information along the plan's own segments cannot give the sharp
