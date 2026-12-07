@@ -280,12 +280,13 @@ def check_scale(trials=150):
 
 
 def psi(arcs, s):
+    """mu(G minus (G+s)) for G a union of disjoint arcs [a,b] in [0,1) and s an array in [0,1)."""
     m = sum(b - a for a, b in arcs)
-    inter = 0.0
+    inter = np.zeros_like(s)
     for a, b in arcs:
         for c, d in arcs:
-            for w in (-1.0, 0.0, 1.0):
-                inter += max(0.0, min(b, d + s + w) - max(a, c + s + w))
+            for w in (-1.0, 0.0):
+                inter += np.maximum(0.0, np.minimum(b, d + s + w) - np.maximum(a, c + s + w))
     return m - inter
 
 
@@ -297,7 +298,7 @@ def check_arc_steps(trials=200):
         m = sum(b - a for a, b in arcs)
         s0 = m / (2 * k)
         grid = np.linspace(s0 / 4000, s0, 4000)
-        vals = np.array([psi(arcs, s) for s in grid])
+        vals = psi(arcs, grid)
         worst_a = max(worst_a, float(np.max(vals / (k * grid))))
         bound = min(math.pi ** 2 * m * m / k ** 2, 1) * m * (1 - m) / 12
         worst_b = min(worst_b, float(vals.max() / bound))
@@ -322,7 +323,7 @@ def check_sublevel(trials=100):
     x = np.arange(G) / G
     for _ in range(trials):
         N = int(rng.integers(1, 40))
-        lam = random_set(N + 1, int(rng.integers(1, N + 2)))
+        lam = random_set(N + 1, int(rng.integers(2, N + 2)))
         c = rng.normal(size=len(lam)) + 1j * rng.normal(size=len(lam))
         a = np.zeros(G, complex)
         a[lam] = c
@@ -333,7 +334,8 @@ def check_sublevel(trials=100):
         runs = int(np.sum(low & ~np.roll(low, 1)))
         worst = max(worst, runs / N)
     report("Theorem 1.7 (extremal sets)", worst <= 1,
-           f"{trials} random polynomials with spectrum in [0, N], N < 40, grid 2^16: the sublevel set"
+           f"{trials} random polynomials with at least two frequencies in [0, N], N < 40, grid 2^16:"
+           " the sublevel set"
            f" of |f|^2 of measure m has at most N components (max ratio {worst:.2f})")
 
 

@@ -54,6 +54,12 @@ PAUSED).
 For each completed constructor: hostile audit (+ literature) and blind reconstruction in parallel; then paper writer; then two paper audits;
 any statement a writer adds beyond the verified list gets its own blind check before the paper can be final.
 
+## Seventh wave (launched 18:47 PT; note-writer + constructor A each, time-boxed ~3 h, incremental saving, ≤ 2 cores)
+- bellman-bump (P087-Q3 / N022, existence of the Bellman function (27) of Nazarov–Reznikov–Volberg; the authors 'almost' prove nonexistence): bc-0435b31e…
+- respectable-interior (P045-Q1 / N152, interior of the respectable matrix functions in L^p; is diag(z̄, 0) interior?): bc-4cf51527…
+- green-potential (P011-Q3 / N006, necessity of the Green-potential conditions for the two-weight Hilbert transform): bc-1a8fedcc…
+- polygon-lebesgue (P006-Q1 / N135, can L_λ/log²λ converge for a polygon with an irrational slope?): bc-2eefa5af…
+
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
 (C(1) > 0?); basin-tails exact order; smooth backward uniqueness, general C^∞ case (ML∞); cww exact value; N087 optimal exponent (≤ 3 now);
@@ -61,7 +67,7 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
-2. More targets from the untargeted medium-tractability list as capacity allows (e.g. N004, N006, N022, N031, N032, N104, N105, N135, N152, N163).
+2. More targets from the untargeted medium-tractability list as capacity allows (remaining e.g. N004, N031, N032, N104, N105, N163; N006, N022, N135, N152 launched as the seventh wave).
 3. Cleanup pass of `problems/REVIEW_NOTES.md`; sync the problem sheets listed under Phases; rebuild all PDFs.
 4. Final (from ~Dec 8 morning): REPORT.md (problems checked, confirmed open, proved, failed), combined paper.pdf of all final papers
    (pdfunite), README refresh, final STATE.md.

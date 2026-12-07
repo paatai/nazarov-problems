@@ -5,7 +5,7 @@ Role: hostile auditor with literature duty (`targets/ROLES.md`). Date: 2026-12-0
 **Version audited.** `constructor_A.md` save 14 (31359 bytes, mtime 2026-12-07 02:02, sha256 prefix `e48e84856910952a`);
 `code_A/` and `NOTE.md` as of the same time. No git write command was run. Files written in the repository: this file and
 `code_audit/recheck_constants.py`, `code_audit/stress_tests.py` (both < 10 kB). Third-party sources were kept in /tmp only.
-Status of this file: COMPLETE (save 3).
+Status of this file: COMPLETE (save 4).
 
 ## Summary
 
@@ -51,7 +51,13 @@ related question (is the Chebyshev excess bounded as #Λ → ∞?) as unsettled.
 | A7 (tight cluster) | **VALID** | NEW AS FAR AS WE CAN TELL | rank/determinant reduction (incl. multisets), Jensen step, C_1 = 0.276 / 0.121, δ = 0.1535 recomputed |
 
 A8 (numerics) and A9 (open lemma) are not [proved] claims. Spot checks of A8 agree with my own values: R_3 = 1.84981,
-R_4 = π/√2, and the Bessel-zero location of the first zero (below). A9 is consistent with the literature (§L3).
+R_4 = π/√2, and the Bessel-zero location of the first zero (below). One caveat on A8(ii): its range "≈ 0.6n–1.4n" for
+the next zero after an (n−1)-fold zero is not universal (optional fix F9).
+- For the n-th roots of unity, h_m(λ) = 1 if n | m and 0 otherwise, so φ is a power series in (iu)^n. Its first zero is
+  ≈ ((2n−1)!/(n−1)!)^{1/n} → 4n/e ≈ 1.47n.
+- For equispaced real nodes the first zero is exactly π(n−1).
+
+Neither affects Conjecture A6″, which is a lower bound. A9 is consistent with the literature (§L3).
 
 ## Detailed checks
 
@@ -203,7 +209,9 @@ rerunning `code_A`. I also reran `code_A/constants.py` and `code_A/saddle_consta
   φ(u) = e^{iuλ_1}((e^{iuh} − 1)/(iuh))^{n−1} gives the first zero at π(n−1). `stress_tests.py` now sets the precision to
   0.4343(R_max + n) + 60 digits, and its `equisp` mode cross-checks the closed form.
 
-  A precision shortfall can only affect radii where e^{R} ≳ 10^{80}|φ|, i.e. R ≳ 150 for these spectra. So every count
+  At 80 digits a count can fail only where the largest Taylor term (≤ e^{R}) exceeds min|φ| on the circle by about
+  10^{75}. For these spectra that means R ≳ 140; for the equispaced spectrum, min|φ| is attained near the real axis,
+  where |φ| = |sin(u/(n−1))/(u/(n−1))|^{n−1}. So every count
   at the radii that matter (n/40 ≤ 5, 0.29√n ≤ 4.1) is reliable. **In all tested cases (n = 64, 120, 200; four spectra)
   the first zero after an (n−1)-fold zero lies far beyond the proved radii n/40 and 0.29√n,** consistent with the
   conjectured ≈ n/2 (A6″).
@@ -442,18 +450,26 @@ checked systematically)" by "(Hayman's Theorem 7 has 0.025; no later improvement
 **F8 (NOTE.md §3; recommendation to the note-writer, not a constructor fix).** Add the known disc bounds of §L3 (Voorhoeve
 1976; Nazarov 1993 Lemma 4.2; KY 1996 Theorem 2) and the Rahman–Stankiewicz 1974 refinements of Hayman's Theorems 3, 4, 6.
 
+**F9 (A8(ii); optional wording).** In the summary table entry A8, replace "(ii) after an (n−1)-fold zero the next zero is
+at distance ≈ 0.6n–1.4n (all tested spectra), exactly j_{(n−1)/2,1} ≈ n/2 for the two-point spectrum {±1}" by:
+
+"(ii) after an (n−1)-fold zero the next zero is at distance ≥ j_{(n−1)/2,1} ≈ n/2 in all tested spectra, with equality
+for the two-point spectrum {±1}. The distance depends strongly on the spectrum: ≈ 4n/e ≈ 1.47n for the n-th roots of
+unity, exactly π(n−1) for equispaced real nodes."
+
 No fix is required for A1, A2, A6u or A7.
 
 ## Reproducibility
 - `code_audit/recheck_constants.py` (mpmath, 30 digits) recomputes all constants quoted above for A4, A6, A6′, A6u, A6s
   (margin as a function of n for c = 1/40, 1/50, 1/100) and A7. It integrates T(t) exactly piecewise between its
   breakpoints.
-- `code_audit/stress_tests.py` has three parts:
+- `code_audit/stress_tests.py` has five modes (`python3 stress_tests.py <mode>`, fixed seed 2026):
   - `hciz`: Monte Carlo against the exact HCIZ determinant formula;
-  - `adversarial`: Nelder–Mead minimisation of |E e^{iY}| at s = 0.26, n ≤ 5;
+  - `a6`: Nelder–Mead minimisation of |E e^{iY}| at s = 0.26, n ≤ 5;
   - `first`: first zero of φ for n = 64, 120, 200, computed from the Taylor coefficients (iu)^m h_m(λ)(n−1)!/(m+n−1)!
     by the argument principle and bisection. The logged run used 80 digits; the code now sets 0.4343(R_max + n) + 60
     digits (see the A6′ table).
   - `equisp`: the equispaced real spectrum at n = 120, 200 at adaptive precision, against the closed-form first zero
-    π(n−1).
+    π(n−1);
+  - `disc`: the random-disc spectra of a fresh `first` run (same draws, same order) at adaptive precision.
   Logs are in /tmp (not persisted). Each part runs in minutes, except the n = 200 first-zero run (about 25 minutes).

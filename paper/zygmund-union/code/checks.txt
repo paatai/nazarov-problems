@@ -1,0 +1,13 @@
+ok   constants: 1-sinc(x) >= min(x^2,1)/12 on (0,1000]; beta increasing, beta(m) >= pi^2 m^3/12; (K0/(K0-1))^2 <= q0; 73728/pi^4 = 756.89 < 757 (Remark 5.2)
+ok   Lemma 2.2: 300 random polynomials; max of ||g||_4^4/((1+R)||g||^4) = 0.917, max of ||f||_4^2/(J(1+R)^(1/2)||f||^2) = 0.958
+ok   Lemma 2.3(a), Lemma 6.1(c), Remark 6.2: 300 random unions of k <= 8 arcs, |r| <= 4000; max s(E)/min(sin(pi m)/pi, m, 1-m) = 1.000; max |hat chi_E(r)| pi|r|/k = 1.000; max ||chi_E - sigma_L chi_E||^2/(4k^2/(pi^2 L)) = 0.498 (exact, Parseval); single arcs: |hat chi_E(r)| <= sin(pi m)/pi
+ok   Lemma 4.1: 200 random block sequences: R(union of D_j A_j) <= max(R(A_j), 1)
+ok   Example 5.4: 45 terms: R(Lambda_1) = 1, R(Lambda_2) = 1, K_phi = 1, R(Lambda_1 u Lambda_2) = 9 (grows with the number of terms)
+ok   Theorem 1.2 counts: 150 random examples: clusters have <= J elements and N'(r) <= J^2 R
+ok   Theorem 1.3 counts: 150 random anchored unions: R(C_lambda) <= R + 2 and N'(r) <= 2R + 2K_phi
+ok   Corollary 5.3: 150 random examples: K_phi <= K + RT for the anchoring of the proof
+ok   Corollary 1.4 and Remark 5.5: 40 random pairs per q0; close pairs form a matching; q0 = 1.05: max R = 20 <= R0 = 63, max N' = 44 <= R'(q0) = 436.43, max K_phi = 15 <= 78.09; q0 = 1.3: max R = 3 <= R0 = 6, max N' = 8 <= R'(q0) = 49.50, max K_phi = 4 <= 9.65; q0 = 2.0: max R = 1 <= R0 = 2, max N' = 3 <= R'(q0) = 16.00, max K_phi = 2 <= 3.32; q0 = 3.0: max R = 1 <= R0 = 1, max N' = 2 <= R'(q0) = 10.00, max K_phi = 1 <= 2.26
+ok   Lemma 6.1(a),(b): 150 random examples: #B <= 8LR, and the close pairs in Lambda^0 are cross pairs forming a matching
+ok   Theorem 1.5, Steps 2-3: 200 random unions of k <= 6 arcs (exact psi_G on a grid of 4000 points): max psi_G(s)/(ks) = 1.000; min over G of max_(0,s0] psi_G / bound of Step 2(b) = 8.910; mu(G minus W) <= gamma mu(E~)/(1-gamma) for random partitions
+ok   Theorem 1.7 (extremal sets): 100 random polynomials with at least two frequencies in [0, N], N < 40, grid 2^16: the sublevel set of |f|^2 of measure m has at most N components (max ratio 1.00)
+all checks passed

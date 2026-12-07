@@ -131,6 +131,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  target: green-potential
 - id: N007
   slug: sharp-dimensional-growth-of-the-vector-dyadic-ca
   title: sharp dimensional growth of the vector dyadic Carleson embedding
@@ -443,6 +444,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  target: bellman-bump
 - id: N023
   slug: lerner-s-inequality-for-the-centered-maximal-fun
   title: Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\))
@@ -2510,6 +2512,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E1_uncertainty.md
+  target: polygon-lebesgue
 - id: N136
   slug: do-the-almost-sure-liminf-and-limsup-coincide
   title: Do the almost-sure liminf and limsup coincide (ω = Ω)?
@@ -2803,6 +2806,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E2_approx_fourier.md
+  target: respectable-interior
 - id: N153
   slug: erd-s-herzog-piranian-lemniscate-conjecture
   title: Erdős–Herzog–Piranian lemniscate conjecture
