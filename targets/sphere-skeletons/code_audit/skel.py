@@ -37,8 +37,8 @@ def classify(a, ngrid=5000, eps=1e-6):
     if not info['PH']:
         return info
     allc = maxima + saddles
-    rmax = [trap_radius(m, [c for c in allc if c is not m] + list(a), a, +1) for m in maxima]
-    rzer = [trap_radius(z, allc + [b for b in a if b is not z], a, -1) for z in a]
+    rmax = [trap_radius(maxima[i], [c for j, c in enumerate(allc) if j != i] + list(a), a, +1) for i in range(M)]
+    rzer = [trap_radius(a[i], allc + [a[j] for j in range(N) if j != i], a, -1) for i in range(N)]
     def run(x0, sign, targets, radii, avoid):
         def f(t, x):
             g = sign * sgrad(x, a)

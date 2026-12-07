@@ -84,7 +84,8 @@ def check_D5b():
             return np.exp(-s) * (1 / (s * eps) + 1 / (s * a))
 
         def tail_s(s):
-            return np.exp(-s) * np.exp(-s * a * b) / (s * a) / Zs(s)
+            # rho_s([b,inf)) = (e^{-s} e^{-sab}/(sa)) / Z(s), with the common factor e^{-s}/s cancelled
+            return np.exp(-s * a * b) / a / (1 / eps + 1 / a)
 
         W = lambda s: s**m * Zs(s) / (Gam(m + 1) * N)
         val_q = integrate.quad(lambda s: tail_s(s) ** d * W(s), 0, np.inf, limit=200)[0]

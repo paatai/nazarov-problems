@@ -396,10 +396,10 @@ where $\vol_0$ is the counting measure. Next, for a nonempty compact convex set 
 \vol_n(M+[0,re])=\vol_n(M)+r\,\vol_{n-1}(P_{e^\perp}M),
 \]
 because a line $y+\R e$ that meets $M$ in a segment $y+[\alpha,\beta]e$ meets $M+[0,re]$ in $y+[\alpha,\beta+r]e$. Since $[p,q]\subset L$, we have $(1-\lambda)K+\lambda L\supseteq\lambda p+(1-\lambda)K+[0,\lambda|q-p|e]$. Applying the last formula with $M=(1-\lambda)K$, $r=\lambda|q-p|$, and then the bound for $\vol_n(K)$,
-\[
-\vol_n\bigl((1-\lambda)K+\lambda L\bigr)\ge(1-\lambda)^n\vol_n(K)+\lambda|q-p|(1-\lambda)^{n-1}\vol_{n-1}(P_{e^\perp}K)\ge(1-\lambda)^{n}\vol_n(K)+\lambda(1-\lambda)^{n-1}\vol_n(K),
-\]
-which is $(1-\lambda)^{n-1}\vol_n(K)$.
+\begin{align*}
+\vol_n\bigl((1-\lambda)K+\lambda L\bigr)&\ge(1-\lambda)^n\vol_n(K)+\lambda|q-p|(1-\lambda)^{n-1}\vol_{n-1}(P_{e^\perp}K)\\
+&\ge(1-\lambda)^{n}\vol_n(K)+\lambda(1-\lambda)^{n-1}\vol_n(K)=(1-\lambda)^{n-1}\vol_n(K).
+\end{align*}
 \end{proof}
 
 Equality holds for all $\lambda$ if $K=[0,1]^n$ and $L$ is the edge $[0,e_1]$, since then $(1-\lambda)K+\lambda L=[0,1]\times[0,1-\lambda]^{n-1}$.
@@ -425,18 +425,18 @@ If $\tau=0$ the claim is $c_1\ge0$. Let $\tau>0$ and $m(t)=A(t)(\tau-t)^{-(d-2)}
 \[
 \int_0^\tau\Bigl(t-\frac\tau d\Bigr)A(t)\dd t=\int_0^\tau\Bigl(t-\frac\tau d\Bigr)\Bigl(m(t)-m\bigl(\tfrac\tau d\bigr)\Bigr)(\tau-t)^{d-2}\dd t\ge0,
 \]
-because the integrand is nonnegative ($\frac\tau d<\tau$, and $m(t)-m(\frac\tau d)$ has the sign of $t-\frac\tau d$). Moreover $\int_\tau^1(t-\frac\tau d)A(t)\dd t\ge0$. Adding, $\int_0^1(t-\frac\tau d)A(t)\dd t\ge0$. By Fubini's theorem $c_1=\int_0^1tA(t)\dd t/\int_0^1A(t)\dd t$, and $\int_0^1A=|K|>0$, so $c_1\ge\frac\tau d$. The last statement follows by taking $\tau=\tau^+(\omega)$ and the supremum over $\omega$.
+because $\frac\tau d<\tau$ and $m$ is nondecreasing, so that $(t-\frac\tau d)(m(t)-m(\frac\tau d))\ge0$ for $t\in[0,\tau)$. Moreover $\int_\tau^1(t-\frac\tau d)A(t)\dd t\ge0$. Adding, $\int_0^1(t-\frac\tau d)A(t)\dd t\ge0$. By Fubini's theorem $c_1=\int_0^1tA(t)\dd t/\int_0^1A(t)\dd t$, and $\int_0^1A=|K|>0$, so $c_1\ge\frac\tau d$. The last statement follows by taking $\tau=\tau^+(\omega)$ and the supremum over $\omega$.
 \end{proof}
 
 \begin{remark}[widths, not support functions]\label{rem:widths}
-(a) Proposition~\ref{prop:centroid} becomes false if the peak times are defined with the support functions $h_{K_t}(\omega)$ instead of the widths $w_{K_t}(\omega)$. Let $B\subset e_1^\perp$ be a $(d-1)$-dimensional convex body, $p\in e_1^\perp\setminus B$, and $K=\conv\bigl((\{0\}+B)\cup\{e_1+p\}\bigr)$, an oblique cone. Its sections are $K_t=(1-t)B+tp$, so all widths $(1-t)w_B(\omega)$ decrease and $T=T^+=0$. But $h_{K_t}(\omega)=(1-t)h_B(\omega)+t\ip p\omega$ is increasing in $t$ for every $\omega$ with $\ip p\omega>h_B(\omega)$, and such $\omega$ exist because $p\notin B$; the corresponding peak time is $1$, while $c_1=\int_0^1t(1-t)^{d-1}\dd t/\int_0^1(1-t)^{d-1}\dd t=\frac1{d+1}<\frac1d$.
+(a) Proposition~\ref{prop:centroid} becomes false if the peak times are defined with the support functions $h_{K_t}(\omega)$ instead of the widths $w_{K_t}(\omega)$. Let $B\subset e_1^\perp$ be a $(d-1)$-dimensional convex body, $p\in e_1^\perp\setminus B$, and $K=\conv\bigl(B\cup\{e_1+p\}\bigr)$, an oblique cone. Its sections are $K_t=(1-t)B+tp$, so all widths $(1-t)w_B(\omega)$ decrease and $T=T^+=0$. But $h_{K_t}(\omega)=(1-t)h_B(\omega)+t\ip p\omega$ is increasing in $t$ for every $\omega$ with $\ip p\omega>h_B(\omega)$, and such $\omega$ exist because $p\notin B$; the corresponding peak time is $1$, while $c_1=\int_0^1t(1-t)^{d-1}\dd t/\int_0^1(1-t)^{d-1}\dd t=\frac1{d+1}<\frac1d$.
 
 (b) For $d=2$, Proposition~\ref{prop:centroid} gives $c_1\ge\frac T2$. For $d\ge3$ the bound $c_1\ge\frac T2$ is false: the wedges $W_n$ of Lemma~\ref{lem:wedge} have $T=1$ and $c_1\to\frac1d$. For these wedges $A(t)=2\kappa_{d-2}(1-t)^{d-2}(n^2+nt)$, so Corollary~\ref{cor:decay} is nearly an equality.
 
 (c) Together with Theorem~\ref{thm:MR}, Proposition~\ref{prop:centroid} gives $c_1\ge\max\{\frac{T^+}d,\frac1{d+1}\}$.
 \end{remark}
 
-\section{Proof of Theorems~\ref{thm:main} and~\ref{thm:revolution}}\label{sec:proofmain}
+\section{\texorpdfstring{Proof of Theorems~\ref{thm:main} and~\ref{thm:revolution}}{Proof of Theorems 1.1 and 1.3}}\label{sec:proofmain}
 
 \subsection{The upper bound}
 Let $K$ be normalized. By Propositions~\ref{prop:steiner} and~\ref{prop:centroid},
@@ -560,7 +560,7 @@ b_1(W_n)=\frac{2n^2+2n+\sqrt{1+n^2}}{4n^2+2n+2\sqrt{1+n^2}}\to\frac12.
 Hence $\ip{s(W_n)-c(\partial W_n)}{e_1}/w_{W_n}(e_1)\to\frac12$, and $B_2=\frac12$ is not attained.
 \end{proof}
 
-\subsection{Dimensions $d\ge3$}
+\subsection{\texorpdfstring{Dimensions $d\ge3$}{Dimensions d >= 3}}
 For $n\ge1$ and $d\ge3$ let
 \begin{equation}\label{eq:wedgeB}
 V_n=\bigl\{(t,y,z)\in\R\times\R^{d-2}\times\R:\ 0\le t\le1,\ |y|\le n(1-t),\ |z|\le n^3+n^2t\bigr\}.
@@ -730,9 +730,9 @@ For a convex body $K$ let $R(K)$ and $r(K)$ be its circumradius and inradius, $w
 \begin{proposition}[other sizes]\label{prop:sizes}
 Let $d\ge2$.
 \begin{enumerate}
-\item[(a)] (Lower bound unconditional; upper bound conditional on $(\mathrm H'_d)$ if $d\ge3$.) $\sup_K|c(K)-c(\partial K)|/R(K)=2D_d$.
-\item[(b)] (Lower bound unconditional; upper bound conditional on $(\mathrm H'_d)$ if $d\ge3$.) For every $p>-1$, $\sup_K|c(K)-c(\partial K)|/w_p(K)=D_d/\gamma_{d,p}$.
-\item[(c)] (Unconditional.) The quotient $|c(K)-c(\partial K)|/F(K)$ is unbounded on the convex bodies of $\R^d$ if $F$ is $w_{\min}$, $r$, $w_p$ with $p\le-1$, or $V_k^{1/k}$ with $2\le k\le d$. In particular there is no bound in terms of the volume, and, for $d\ge3$, none in terms of the surface area.
+\item[(a)] (Lower bound unconditional; upper bound conditional on $(\mathrm H'_d)$ if $d\ge3$.) The supremum of $|c(K)-c(\partial K)|/R(K)$ over all convex bodies $K\subset\R^d$ is $2D_d$.
+\item[(b)] (Lower bound unconditional; upper bound conditional on $(\mathrm H'_d)$ if $d\ge3$.) For every $p>-1$, the supremum of $|c(K)-c(\partial K)|/w_p(K)$ over all convex bodies $K\subset\R^d$ is $D_d/\gamma_{d,p}$.
+\item[(c)] (Unconditional.) The quotient $|c(K)-c(\partial K)|/F(K)$ is unbounded on the set of convex bodies in $\R^d$ if $F$ is $w_{\min}$, $r$, $w_p$ with $p\le-1$, or $V_k^{1/k}$ with $2\le k\le d$. In particular there is no bound in terms of the volume, and, for $d\ge3$, none in terms of the surface area.
 \end{enumerate}
 \end{proposition}
 
@@ -748,7 +748,7 @@ For $d=2$ the perimeter is $2V_1$, and the bound $|c(K)-c(\partial K)|\le\frac1{
 As in the proof of Theorem~\ref{thm:revolution}, both centroids lie on the axis $\R e_1$, so $|c(C_\eps)-c(\partial C_\eps)|\to\frac d{d+1}-\frac{d-1}d=\frac1{d(d+1)}>0$. On the other hand $w_{\min}(C_\eps)\le2\eps$, $r(C_\eps)\le\eps$, $V_k(C_\eps)\to V_k([0,e_1])=0$ for $k\ge2$ by the continuity of $V_k$ in the Hausdorff metric \cite[Section~4.2]{Sch}, and for $p\le-1$, $w_{C_\eps}(u)\le|u_1|+2\eps$, so by monotone convergence $\int w_{C_\eps}^p\dd\sigma\ge\int(|u_1|+2\eps)^p\dd\sigma\to\infty$, that is, $w_p(C_\eps)\to0$. Finally, the volume is $V_d$, and for $d\ge3$ the surface area is $2V_{d-1}$ with $2\le d-1\le d$.
 \end{proof}
 
-\subsection{Explicit families in $\R^3$}
+\subsection{\texorpdfstring{Explicit families in $\R^3$}{Explicit families in R3}}
 For a convex body $K\subset\R^3$ put $q(K)=|c(K)-c(\partial K)|/\wb(K)$. The next proposition lists the limits of $q$ along some natural families of bodies that converge to the segment $[0,e_1]$, so that $\wb\to\gamma_3=\frac12$.
 
 \begin{proposition}[families in $\R^3$]\label{prop:families}

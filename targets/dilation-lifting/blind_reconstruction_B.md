@@ -47,7 +47,8 @@ w(LC) = ∫1 dw. For B′ ∈ 𝓑_b, (F1), (F2) and λ_0(B′) ≤ λ_0(J) give
   μ(B′) ≤ ∫(1 − ρ([b, β))^δ) w(dρ) + δλ_inc(J) + λ_0(J) = 1 − val,
 
 because λ_0(K) − λ_0(J) = λ_0([b, β)). (For every Borel E, ρ ↦ ρ(E) is Borel on P(K): it is lower semicontinuous for open E,
-and the class of such E is a Dynkin system.) So a certificate with val ≥ φ_κ(G) proves (BG_κ) for (μ, b, δ).
+and the class of E for which it is Borel is a Dynkin system containing the π-system of open sets.) So a certificate with
+val ≥ φ_κ(G) proves (BG_κ) for (μ, b, δ).
 
 **0.3 The test set.** If α > −∞, then B′_* := (α, α + δ(b − α)] ∈ 𝓑_b: for y ∈ (α, b), |B′_* ∩ [y, b]| =
 (α + δ(b − α) − y)_+, and when this is positive, α + δ(b − α) − y − δ(b − y) = (1 − δ)(α − y) < 0. For the models (α = 0):
@@ -115,7 +116,8 @@ M_n := sup f_n is finite (U_n is bounded below: on a bounded interval a convex f
 unbounded below near an infinite end it would tend to −∞ linearly there, making e^{−U_n} non-integrable).
 
 (ii) Concentration. Let f = e^{−U} be a log-concave probability density on I, M = sup f, x* ∈ I with f(x*) ≥ M/2, k ≥ 2,
-r = 2k/M. Then ρ({|x − x*| > r}) ≤ 2/(e^{k−1} − 1). Right side: if x* + r ∈ I, put θ = U(x* + r) − U(x*). If θ ≤ 0, then
+r = 2k/M. Then ρ({|x − x*| > r}) ≤ 2/(e^{k−1} − 1). Right side: if x* + r ∉ I the right tail is 0; otherwise put
+θ = U(x* + r) − U(x*). If θ ≤ 0, then
 U ≤ U(x*) on [x*, x* + r] (convexity), so ρ([x*, x* + r]) ≥ rM/2 = k > 1, impossible; so θ > 0. Convexity gives
 U(x* + u) ≤ U(x*) + θu/r on [0, r] and ≥ on [r, ∞) ∩ (I − x*). Hence 1 ≥ ρ([x*, x* + r]) ≥ f(x*)r(1 − e^{−θ})/θ ≥
 k(1 − e^{−θ})/θ ≥ k/(1 + θ) (using e^θ ≥ 1 + θ), so θ ≥ k − 1; and ρ((x* + r, ∞)) ≤ f(x*)re^{−θ}/θ ≤ 1/(e^θ − 1) ≤
@@ -219,7 +221,9 @@ in LC(K)). Then w̃ has mass w(LC) + λ_0(K) = μ(K) = 1, ∫ρ w̃(dρ) = μ, a
 
 If κ > 0 and 0 < G(b) < 1, then G(b)^δ < φ_κ(G(b)) by (P3): no (Mix) certificate reaches the target. ∎
 (For κ = 0 the target equals G^δ, reachable only with equality in Jensen; for κ < 0 the bound G^δ lies above the target and
-gives no obstruction, consistent with (a). In the setting 0 < G(b) < 1 always holds.)
+gives no obstruction, consistent with (a). In the setting 0 < G(b) < 1 always holds. The bound does not depend on Dirac
+masses being admitted: without them, with W = w(LC), g = ∫ρ([b, β)) w(dρ) and h = λ_0([b, β)), Jensen gives
+∫ρ([b, β))^δ w(dρ) ≤ W^{1−δ}g^δ, and W ≤ 1 − h, so val ≤ (1 − h)^{1−δ}g^δ + h^{1−δ}h^δ ≤ (g + h)^δ = G(b)^δ by Hölder.)
 
 ## 3. D3 — VALID
 
@@ -350,4 +354,47 @@ So the conclusion of D6(c) is true for every R, every b < R and every δ, but "(
 
 ## 7. Numerical evidence (evidence only, not proof)
 
-(In progress.)
+Code in `code_blindB/` (28 KB, single-threaded: `OMP_NUM_THREADS=1 taskset -c 0`): `checks.py` (output `checks_output.txt`)
+and `d1_lp.py` (output `d1_lp_output.txt`).
+
+**Checks of the analytic steps** (`checks.py`):
+- (P4b), D6(a): concavity of φ_κ on (0, 1]. The largest second difference is 3.3·10^{−16} over κ ∈ {−5, −1, −0.3, 0, 0.3, 0.7, 1}
+  and δ ∈ {0.05, 0.3, 0.5, 0.8, 0.95}.
+- D3: the largest value of F(1) − F(r) − (1 − δ)(1 − r) on the same grid (G ≤ r ≤ 1) is 1.7·10^{−16}. For κ = 2 it reaches
+  +0.088, so κ ≤ 1 is really used.
+- Lemma L2: for truncated exponential laws on (0, 2), b = 1, δ = 1/2, the deficit ρ((δb, c)) − ρ([b, c))^δ is positive for
+  every rate s. Its ratio to ρ((δb, b)) tends to 0 (about 10^{−9} at s = 20). So no fixed linear test function yields a
+  uniform gap in D1, which is why Step 3 of D1 uses compactness.
+- D5(b): quadrature agrees with the closed forms for val, G(b) and the mixing mass (error 2.8·10^{−11}). Over 40 random
+  (m, ε, a, b ≥ 0, δ), the smallest value of val − φ_κ(G(b)) is 4.8·10^{−5} > 0.
+- D4: for Ψ = 1 + x + x²/2 on (0, ∞) (convex, Ψ′ log-concave), the mixture identity holds to 1.2·10^{−12}, and the margins of
+  (BG_κ) at B′ = (0, δb] are positive.
+- D4(ii): for μ_{1,1}, m = 1, the numerical (log Ψ′)″ at x = −10, −100, −1000 is 1.81·10^{−2}, 1.98·10^{−4}, 2.00·10^{−6},
+  against (m + 1)/x² = 2·10^{−2}, 2·10^{−4}, 2·10^{−6}. So log Ψ′ is convex far left.
+- D5(a): for V = λ√(1 + x²), m = 2, V_c is convex, the mixture identity holds, and the value formula for c = p(b) agrees with a
+  direct computation (6 digits). Side observation, not part of any claim: this certificate exceeds the target at b = 0.5
+  (0.7203 > 0.6194) but not at b = 2 (0.2150 < 0.2486).
+
+**D1, approximate Φ⁺** (`d1_lp.py`). The LP maximizes the certificate value over a finite dictionary of log-concave laws
+(truncated exponentials on grid subintervals, two-piece log-linear laws) plus all grid-monotone λ_inc, with the decomposition
+imposed cellwise. The restricted dictionary and the cellwise relaxation pull in opposite directions, so the LP value is an
+approximation of Φ⁺, not a bound. Sanity check: at κ = 1, b = 0.5, δ = 0.5 the LP returns the target 0.75 exactly. Results
+(finest grid, N = 400 cells):
+
+| κ | b | δ | G = S(b) | G^δ (bound for (Mix), D2(b)) | LP value | target φ_κ(S(b)) | gap |
+|---|---|---|---|---|---|---|---|
+| 0.5 | 1.0 | 0.5 | 0.2500 | 0.5000 | 0.5325 | 0.5625 | 0.030 |
+| 0.5 | 1.5 | 0.3 | 0.0625 | 0.4353 | 0.4634 | 0.6006 | 0.137 |
+| 0.9 | 0.5 | 0.5 | 0.5147 | 0.7174 | 0.7510 | 0.7534 | 0.0023 |
+| 0.2 | 2.0 | 0.5 | 0.0778 | 0.2789 | 0.2831 | 0.3277 | 0.045 |
+
+The gaps are stable under refinement (N = 100, 200, 400, see `d1_lp_output.txt`). This is consistent with D1. The LP values
+exceed G^δ only through the monotone part, which is consistent with D2(b).
+
+## 8. What was not done
+
+- No comparison with the written proofs: `constructor_B.md` and the audit files are forbidden reading for this task. Points
+  worth checking in such a comparison: (1) whether the written proof of D1 shows that the limit certificate is admissible,
+  i.e. that weak limits of log-concave laws are log-concave or Dirac (Lemma L3) and that no mass sits at the endpoints 0 and
+  1/κ; (2) the normalization in D5(b); (3) the case b < 0 in D6(c).
+- The strict gap in D1 is not quantified (compactness); the LP above only suggests its size.

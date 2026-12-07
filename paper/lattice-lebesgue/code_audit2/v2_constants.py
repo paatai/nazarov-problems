@@ -23,8 +23,9 @@ def m(xi):
 
 print("A = (8/pi)^4 = %.5f (< 42.05), 2A/3 = %.4f (< 28.04)" % (A, 2 * A / 3))
 x0 = 9 * pi / 64
-print("x0 cot x0 = %.6f (>= 0.93408); 8/(9 pi) = %.6f; product = %.6f (>= 0.2642)"
-      % (x0 / math.tan(x0), 8 / (9 * pi), x0 / math.tan(x0) * 8 / (9 * pi)))
+print("x0 cot x0 = %.9f (paper: >= 0.93408, which fails in the 7th decimal); 8/(9 pi) = %.9f; "
+      "product = %.6f (>= 0.2642 holds); 0.93407*0.28294 = %.6f"
+      % (x0 / math.tan(x0), 8 / (9 * pi), x0 / math.tan(x0) * 8 / (9 * pi), 0.93407 * 0.28294))
 
 # bhat^2 <= m on a fine grid
 worst = max(bhat(k / 100) ** 2 - m(k / 100) for k in range(1, 200000))
@@ -87,4 +88,5 @@ c = (96 * math.sqrt(2)) ** (1 / 3)
 print("(96 sqrt2)^(1/3) = %.5f (<5.14); N threshold 21(N-1) >= 4*5.14 N: N >= %.2f"
       % (c, 21 / (21 - 4 * 5.14)))
 # Corollary 8.2
-print("0.0318*0.13 = %.6f; N > %.2f for ln(0.004134 N) > ... see report" % (0.0318 * 0.13, 1 / (0.0318 * 0.13) * 1))
+print("0.0318*0.13 = %.6f (> 0.0041); ln^2(0.0041 N) > 2.41 iff N > %.2f; 0.0041*343 = %.4f (> 1)"
+      % (0.0318 * 0.13, math.exp(math.sqrt(2.41)) / 0.0041, 0.0041 * 343))
