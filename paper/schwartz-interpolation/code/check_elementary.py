@@ -301,27 +301,29 @@ report("Prop. 9.2: (1/4) min(1, 1/(4A)) + tau A >= (1/4) tau^{1/2}; x_A^{1/2} A 
 
 # Evidence only (not used in the paper): an explicit splitting shows K(tau, u; H^1_0, H^2_0) <= C tau^{1/2},
 # so the exponent 1/2 in Proposition 9.2 cannot be improved.
-def smoothstep(s):
-    s = np.clip(s, 0, 1)
-    return s**3 * (10 - 15 * s + 6 * s**2)
+from scipy.integrate import quad
 
+S = lambda s: s**3 * (10 - 15 * s + 6 * s**2)     # C^2 step: S = S' = S'' = 0 at 0, S = 1, S' = S'' = 0 at 1
+S1 = lambda s: 30 * s**2 * (1 - s) ** 2
+S2 = lambda s: 60 * s * (1 - s) * (1 - 2 * s)
 
-xs = np.linspace(0, 2 * np.pi, 400001)
-dx = xs[1] - xs[0]
 ratios = []
-for tau in 10.0 ** -np.arange(2, 7):
-    d = tau
-    cut = smoothstep(xs / d) * smoothstep((2 * np.pi - xs) / d)
-    u1 = np.sin(xs) * cut
-    u0 = np.sin(xs) - u1
-    du0 = np.gradient(u0, dx)
-    d2u1 = np.gradient(np.gradient(u1, dx), dx)
-    du1 = np.gradient(u1, dx)
-    h1 = math.sqrt(np.sum(u0**2 + du0**2) * dx)
-    h2 = math.sqrt(np.sum(u1**2 + du1**2 + d2u1**2) * dx)
+for tau in 10.0 ** -np.arange(2, 10):
+    d = tau  # width of the layer; u1 = sin(x) S(x/d) S((2pi-x)/d), u0 = sin x - u1 (symmetric layers at 0, 2pi)
+    def layer(fn):
+        return d * quad(lambda s: fn(d * s, s), 0, 1, epsabs=0, epsrel=1e-11, limit=200)[0]
+    u0sq = layer(lambda x, s: (math.sin(x) * (1 - S(s))) ** 2
+                 + (math.cos(x) * (1 - S(s)) - math.sin(x) * S1(s) / d) ** 2)
+    u1sq = layer(lambda x, s: (math.sin(x) * S(s)) ** 2
+                 + (math.cos(x) * S(s) + math.sin(x) * S1(s) / d) ** 2
+                 + (-math.sin(x) * S(s) + 2 * math.cos(x) * S1(s) / d + math.sin(x) * S2(s) / d**2) ** 2)
+    middle = (2 * math.pi - 2 * d) + quad(lambda x: math.sin(x) ** 2, d, 2 * math.pi - d)[0]
+    h1 = math.sqrt(2 * u0sq)
+    h2 = math.sqrt(2 * u1sq + middle)
     ratios.append((h1 + tau * h2) / math.sqrt(tau))
 report("Evidence: explicit splitting gives (|u0|_{H^1} + tau |u1|_{H^2}) / tau^{1/2} bounded",
-       max(ratios) < 10, "ratios " + ", ".join(f"{v:.3f}" for v in ratios) + " for tau = 1e-2..1e-6")
+       max(ratios) < 10 and min(ratios) >= 0.25,
+       "ratios " + ", ".join(f"{v:.3f}" for v in ratios) + " for tau = 1e-2..1e-9")
 
 print()
 print(f"{sum(RESULTS)} of {len(RESULTS)} checks passed.")

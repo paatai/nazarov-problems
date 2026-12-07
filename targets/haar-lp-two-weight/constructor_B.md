@@ -389,7 +389,7 @@ Reading:
 
 ## 7. The main remaining gap
 
-After Theorem 3, and conditional on constructor A's Theorem C (rated VALID in `AUDIT.md`), N004 at exponent $p>2$ is equivalent to M2, i.e. (b_p) ⇒ (LT_p). By Proposition 4.7 a sufficient statement, the smallest I could isolate, is:
+After Theorem 3, and conditional on constructor A's Theorem C (rated VALID in `AUDIT.md`), N004 at exponent $p>2$ is equivalent to M2, i.e. (b_p) ⇒ (LT_p). By Proposition 4.7 a sufficient statement is the following lemma. §7.2 reduces it further to the packing condition (P$_a$), the smallest statement I could isolate.
 
 **Missing Lemma (MT$\Sigma$).** $C_{MT\Sigma}\le\Phi(p,C_{B1},\dots,C_{B5})$, i.e. for every dyadic $R$
 $$\int_R\Big(\sum_{G\in\mathcal G(R)}\ \sup_{x\in I\in\mathrm{cor}(G)}\langle v\rangle_I\langle w\rangle_I\Big)^{\frac p{p-2}}w(x)\,dx\ \le\ \Phi\;v(R).$$
@@ -425,6 +425,8 @@ $$n^T_Q\le1+\sum_{a\in\mathbb A,\,a\ge1/(2T)}(U_a+D_a)\le3+2\log_2\tfrac T{Y_Q}+
   - $E\,U_a^t\le\gamma_t\min(1,M_0/a)$.
   - By Minkowski, $\|\sum_aU_a\|_{L^t(P_Q)}\le\gamma_t^{1/t}\sum_a\min(1,M_0/a)^{1/t}$.
   - The sum over $a\in\mathbb A$ is at most $\big(3+2\log_2\frac T{Y_Q}\big)+(1-2^{-1/(2t)})^{-1}$: the first term counts $1/(2T)\le a\le M_0$, the second is a geometric sum over $a>M_0$. $\square$
+
+*Numerical check* [numerical], `code_B/verify_sec7.py`: on 200 random cascades of depth 10 and on 65 saved extremizers, with $Q$ the root, $t\in\{1,3,5\}$ and $T/Y_Q\in\{1,2,8,64,10^3\}$, the left side is at most $0.053$ times the bound.
 
 ### 7.2 Reduction of (MT$\Sigma$) to a packing condition
 
@@ -467,7 +469,7 @@ $$\int_Q\mathcal M^{\varepsilon r'}n_i^{r'}w\le(C_{MT}v(Q))^{\varepsilon}\big(A_
 
 Finally use $(x+y+z)^{r'}\le3^{r'-1}(x^{r'}+y^{r'}+z^{r'})$. $\square$
 
-So the $(k+1)$-type losses of a pointwise count are traded for the small loss from $\eta^{2/(p-2)}$ to $\eta^a$. With Prop. 4.7 and Theorem 3, this gives the smallest missing statement I could isolate:
+So the loss from counting coronas level by level along a point, which need not be geometric in the level, is traded for the small loss from $\eta^{2/(p-2)}$ to $\eta^a$. With Prop. 4.7 and Theorem 3, this gives the smallest missing statement I could isolate:
 
 **Missing Lemma (P$_a$).** For some $a<\frac2{p-2}$: $K_a\le\Phi(p,C_{B1},\dots,C_{B5})$.
 
@@ -494,6 +496,8 @@ Evidence:
 - **Against / caution.**
   - (MT$\Sigma$) counts every corona with its full local maximum, whatever the size of the jumps inside it. For smooth $w$, $C_{LT}$ can be smaller than $C_{MT\Sigma}$ by the number of dyadic levels per corona. So (MT$\Sigma$) may be strictly stronger than M2.
   - The constant $(32r')^{r'}$ of Prop. 4.7 is far from sharp: on the extremizers $C_{LT}\le10^{-2}(32r')^{r'}C_{MT\Sigma}$.
+  - [heuristic] The scenario behind the heuristic for (P$_a$) suggests that (P$_a$) can fail for $a<\frac1{p-1}$, since (B3) allows about $\eta^{-1/(p-1)}$ chain steps at $\eta_Q\approx\eta$. Prop. 7.2 needs only some $a<\frac2{p-2}$, and $(\frac1{p-1},\frac2{p-2})$ is a nonempty window.
+  - With only (B1) and (MT), the same scenario allows about $C_{MT}\eta^{-2/(p-2)}$ steps. So a proof of (P$_a$) presumably has to use (B3) or (B5), not just (B1) and (MT).
   - Lai–Treil's example (Lebesgue vs. a Cantor measure with a free symbol) shows that dual testing can fail with all direct conditions intact. Here the symbol $|\Delta_Iw|^2$ is tied to the weight, and I could not reproduce such a failure.
 
 Dual remark for $p<2$: everything above applies to the swapped pair $(v,w)$ at exponent $p'$ (NOTE §2 self-duality).
@@ -506,3 +510,4 @@ Dual remark for $p<2$: everything above applies to the swapped pair $(v,w)$ at e
 - Constructor A's Theorem C / Corollary C.1 (this folder; rated VALID by the hostile audit, `AUDIT.md`), used only in Corollary 3.1, the last sentence of Corollary 4.5, and the remark on $\mathfrak N$ in Remark 4.6.
 - The hostile audit (`audit_hostile.md` §4.1) independently states and proves Theorem 1, as a routine duality-plus-Sawyer argument. I claim no novelty for Theorem 1.
 - Stein's $L\log L$ lemma for the dyadic maximal function: $\int_J w\log^+(w/\langle w\rangle_J)\lesssim\int_JM_J w$; used only in the remark after Corollary 4.5.
+- [Du] L. E. Dubins, Rises and upcrossings of nonnegative martingales, Illinois J. Math. 6 (1962). For a nonnegative supermartingale $(M_k)$ and $0<a<b$, the number $U$ of upcrossings of $[a,b]$ satisfies $P(U\ge k)\le(a/b)^k\min(1,M_0/a)$. Used in Prop. 7.1, with $M_0$ constant.

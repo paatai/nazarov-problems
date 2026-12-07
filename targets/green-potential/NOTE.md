@@ -130,4 +130,5 @@ perturbation U of sketch S3 in `audit_hostile.md`); output `constructor_B.md`.
 - 2026-12-07 02:48 PT: hostile audit of constructor B (`audit_hostile_B.md`): VALID WITH FIXES (one wording fix, applied) — (R4) membership, boundedness,
   ‖H₀‖ = ∞, failure of (8.2), (8.3), (8.5), (8.6), the S3 claim and the no-doubling claim all VALID; constants recomputed independently; novelty:
   NEW AS FAR AS WE CAN TELL (272 works citing NTV 1999 screened). Pending: blind reconstruction B.
+- 2026-12-07 03:49 PT: blind reconstruction B VALID ⇒ constructor B's (R4) counterexample VERIFIED. Paper v2 to be written and re-audited.
 

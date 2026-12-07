@@ -54,3 +54,19 @@ Open: necessity of (8.4) for w, v > 0 a.e. or for doubling weights. Numerics N1�
 - Novelty: **NEW AS FAR AS WE CAN TELL**. Searches covered all works citing NTV 1999 and the main two-weight Hilbert transform papers, plus arXiv
   and the web. No work studies the necessity question. The only known failure of the related pivotal condition (LSUT 2012) uses point masses,
   and for A∞ or doubling pairs the pivotal condition cannot fail.
+
+## Blind reconstruction B, level 1 (bc-d00ab18b…, `blind_reconstruction_B.md`), finished 2026-12-07 03:49 PT — recorded by the coordinator
+All four parts **VALID**, with an independent choice of u: on the line u∘Φ = U = min{1, κδ^{5/4}}, κ = 10^{−5}, δ the distance to the Cantor set
+and the atoms of the nearest copy in units of 8^{−N} (floored at the smearing scale ε_N). (R4): exponent 1/4 < log 2/log 9 keeps ∫u^{−1} finite;
+H bounded with ‖H‖ ≤ (8(𝔑+1)²/π² + 9.35)^{1/2} + 2.75 (local L² bounds, a Hilbert–Schmidt bound, duality for (u,v)); ‖H₀‖ ≥ (c⋆/9)√N for N ≥ 3
+(u negligible on the cones); each Green potential in (8.2), (8.3), (8.5), (8.6) ≥ cN above copy N while both weights ≤ 2 there. No missing lemma;
+the steps of its own proof most worth checking: separating the copies in the gluing estimate, the transpose −H − 2iP₀ in the duality step, Lemma
+2.6(ii) for weights not vanishing off the arc.
+
+## Coordinator's conclusion on constructor B (2026-12-07 03:49 PT)
+- **VERIFIED (passed hostile audit and blind reconstruction):** there are weights w̃, ṽ with w̃^{±1}, ṽ^{±1} ∈ L¹ (class (R4), hence (R2), (R3),
+  (R5)) such that H: L²(w̃^{−1}) → L²(ṽ) is bounded while ‖H₀‖ = ∞ and (8.2), (8.3), (8.5), (8.6) all fail. This answers Problems 8.3 (for the classes
+  (R2)–(R5)) and 8.4 of the final paper negatively; conditional, like Theorem D, on the paper's Prop. 7.3. Novelty: new as far as we can tell.
+- Open: doubling weights (no perturbation w + u of the pair of Theorem D can be doubling with H bounded — hostile-checked side claim).
+- Paper: a second version of `paper/green-potential/` (v2) will add this result and must be re-audited.
+

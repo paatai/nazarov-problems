@@ -143,7 +143,7 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: boundedness of H: L²(w^{-1}) → L²(v) forces only (8.1); (8.2), (8.3) and both conditions of Theorem 8.3 fail for explicit pairs with H bounded (also with weights positive a.e.), and (8.4) fails for an absolutely continuous version of the Lacey–Sawyer–Uriarte-Tuero Cantor pair (NTV''s measure formulation, weights supported in an arc); whether (8.4) alone is necessary for weights positive a.e. remains open; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: boundedness of H: L²(w^{-1}) → L²(v) forces only (8.1); (8.2), (8.3) and both conditions of Theorem 8.3 fail for explicit pairs with H bounded (also with weights positive a.e.), and (8.4) fails for an absolutely continuous version of the Lacey–Sawyer–Uriarte-Tuero Cantor pair (NTV''s measure formulation, weights supported in an arc); moreover (8.4), (8.2), (8.3), (8.5) and (8.6) all fail for one pair with w^{±1}, v^{±1} ∈ L¹ and H bounded (a graded positive perturbation of the Cantor pair; verified after the paper, to be added in a second version of the paper); open: doubling weights; paper final'
   progress: full
   result: solved
   short_title: The Green-potential conditions of NTV are not necessary for the two-weight Hilbert transform

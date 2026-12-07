@@ -1,0 +1,24 @@
+[PASS] (1.4) Peetre <x>^{2r} <= 2^r <x-y>^{2r} <y>^{2r}  (max ratio 0.999625)
+[PASS] (1.5) 1+|x|^{2r} <= 2<x>^{2r} <= 2^{r+1}(1+|x|^{2r})
+[PASS] Lemma 2.6 two-sided bound for the sequence K-functional  (K^2/sum in [1.0000, 1.5580])
+[PASS] Lemma 6.1(a) moderate weight min(<x>^{2r0}, c<x>^{2r1})
+[PASS] Lemma 7.1 (7.1): min(t^th0, tau^2 t^th1) <= Phi_tau <= (th1/th0) min(...)  (max of ratio/(th1/th0) = 1.000000)
+[PASS] Lemma 7.1: Phi_tau convex (derivative non-decreasing)
+[PASS] Lemma 7.1: t^{-th1} Phi_tau(t) non-increasing
+[PASS] Lemma 7.1: Phi_tau is C^1 at t_*
+[PASS] Lemma 5.2 (P1)-(P3) for Phi_tau in C_{th1}
+[PASS] Def. 5.1 example: the KNS weights Phi_T belong to C_theta ((P1), (P2), monotone ratio)
+[PASS] (5.3) 2*alpha*sigma^3 = 1 - eps, sigma > 1, 0 < eps < 1/2
+[PASS] Thm 5.4 Step 1(i): |x-y| <= 1 implies W(x) <= sigma W(y) under (K2)
+[PASS] Thm 5.4 Step 1(ii): grid points i h_a, (i+1) h_a lie in (-K-2, K+2)
+[PASS] Thm 6.2: (B1)-(B4) and R, rho > 1 for tau < tau_0
+[PASS] Thm 6.2: C_3 bookkeeping and non-positive exponents of R, rho
+[PASS] Thm 7.2 Steps 4-5 exponent identities; (3.3); min(1,tau^2) w_k0 <= min(w_k0, tau^2 w_m)
+[PASS] Sec. 1.1 example: |lambda_j|^{p-1}(lambda_{j+1}-lambda_j) -> a/2, same for M
+[PASS] Remark 8.1: (2A)^{1/p}(2B)^{1/q} < 1 gives t with A t^p < 1/2, B t^{-q} < 1/2
+[PASS] Prop. 9.2: coefficients of sin x are +-1/(2i) at n = +-1, ||Gu||^2_{l2(<n>^4)} = 2  (norm^2 = 2.000000000000)
+[PASS] Prop. 9.1: sin^{2N}(x/2) is a trigonometric polynomial of degree exactly N (N <= 6)
+[PASS] Prop. 9.2: (1/4) min(1, 1/(4A)) + tau A >= (1/4) tau^{1/2}; x_A^{1/2} A <= 1/4; cos 1 > 1/2
+[PASS] Evidence: explicit splitting gives (|u0|_{H^1} + tau |u1|_{H^2}) / tau^{1/2} bounded  (ratios 5.034, 5.024, 5.023, 5.023, 5.023, 5.023, 5.023, 5.023 for tau = 1e-2..1e-9)
+
+22 of 22 checks passed.
