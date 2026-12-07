@@ -274,3 +274,4 @@
 - 2026-12-06 20:29 PT — zygmund-union paper audit 2 re-review: PASS. Audit 1 re-review pending.
 - 2026-12-06 20:30 PT — THIRTY-SECOND FINAL PAPER: paper/zygmund-union (16 pp., "On Nazarov's question about unions of two Zygmund spectra") passed two independent paper audits (both re-reviews PASS). N132 updated (paper final).
 - 2026-12-06 20:38 PT — exp-sum-zeros paper audit 1: PASS WITH MINOR REVISIONS (mathematics correct; blind derivations of the 0.3358 radius and the quasi-polynomial extension agree; one expository fix at l. 691). Audit 2 running.
+- 2026-12-06 20:39 PT — polygon-lebesgue blind A (level 1): exact rational formula, rational model, the irrational asymptotics and Corollary 3 (limit 2/π³ iff μ(α) = 2; ω = Ω = 2/π³, answering N136) all VALID. Hostile audit and blind B (polygons) pending.
