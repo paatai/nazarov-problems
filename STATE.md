@@ -157,7 +157,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Thirteenth wave (launched 14:08 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h; plus one follow-up constructor B)
 - riesz-max-principle (P118-Q1 / N047, maximum principle for s-Riesz transforms, 1 ≤ s < d − 1): counterexample search in d = 3 / special classes
   (bc-e1e1e6bf…).
-- rademacher-exponent (P090-Q2 / N080, sharp exponent κ* ∈ [2, 6] for Rademacher Fourier series): improve 6 or 2 (bc-698291b7…).
+- rademacher-exponent (P090-Q2 / N080, sharp exponent κ* ∈ [2, 6] for Rademacher Fourier series): constructor A (14:40 PT; unaudited):
+  κ* ≤ 4 via a dimension lemma (bad subspace of dimension O(log 1/μ), Hanson–Wright; sharp); open: Lemma DL ⇒ κ* ≤ 3.
+  Hostile (bc-15efb54e…), blind (bc-8eb161f7…): running.
 - quasisymmetry-scale (P034-Q3 / N083, local asymmetry of spherical harmonics at the wavelength scale): construction or lower bound
   (bc-f4d88bc1…).
 - sphere-skeletons constructor B (N069 follow-up): Conjecture C (𝒯₃ = {figure-eight, theta}) (bc-2e664e62…).

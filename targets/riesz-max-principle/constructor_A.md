@@ -1,0 +1,188 @@
+STATUS: constructor A, first pass, IN PROGRESS (2026-12-07 22:40 UTC). §§1–2 written (proofs); §3 numerics running; §§4–5 to come.
+
+# Constructor A — maximum principle for s-Riesz transforms below codimension 1 (N047)
+
+Mechanism A: counterexample search first (d = 3, s ∈ [1,2)), then a special class / structural reduction, then the missing lemma.
+Notation as in `NOTE.md` §2: K(x) = K_s(x) = x|x|^{−s−1}, R^sμ(x) = ∫K(y−x)dμ(y), θ_μ = sup_{x,r} μ(B(x,r))/r^s,
+𝒜_d = measures with continuous compactly supported density ρ ≥ 0, ρ ≢ 0. Balls B(x,r) are open; all measures below give zero
+mass to spheres, so open/closed balls are interchangeable. ω_d = |B(0,1)|, σ_{d−1} = dω_d = |S^{d−1}|.
+
+---------------------------------------------------------------------------------------------------------------------------
+## 1. The density reformulation
+
+We work in a class slightly larger than 𝒜_d, so that singular "planar" measures (§2) are covered by the same proofs.
+
+**Definition.** 𝒢_d(s) is the set of finite positive compactly supported Borel measures μ ≠ 0 on ℝ^d such that
+* (G1) Λ_μ := sup_{w∈ℝ^d} ∫|y−w|^{−s}dμ(y) < ∞;
+* (G2) R^sμ is continuous on ℝ^d;
+* (G3) the set S_0(μ) := {z ∈ supp μ : lim_{t→0} μ(B(z,t))/μ(B(z,t/4)) exists and is < 2·4^d} is dense in supp μ.
+
+(G1) gives θ_μ ≤ Λ_μ < ∞ (since μ(B(w,r))r^{−s} ≤ ∫_{B(w,r)}|y−w|^{−s}dμ) and absolute convergence of every integral below.
+𝒜_d ⊂ 𝒢_d(s) for 0 < s < d: (G1) because ρ is bounded with compact support; (G2) standard (dominated convergence; |y−w|^{−s}
+is locally integrable); (G3) with S_0 ⊃ {ρ > 0}, which is dense in supp μ, because μ(B(z,t)) = ρ(z)ω_d t^d(1+o(1)) as t → 0,
+so the ratio tends to 4^d.
+
+**Lemma 1.1 (elementary kernel bounds).** Let 0 < s < d, μ positive with θ_μ ≤ θ.
+(a) If |a−b| ≤ |b|/2 then |K(a)−K(b)| ≤ C_K|a−b|/|b|^{s+1}, C_K := max(1,s)·2^{s+1}.
+(b) For z ∈ ℝ^d, t > 0: ∫_{|y−z|≥t}|y−z|^{−s−1}dμ(y) ≤ (s+1)θ/t.
+(c) For w ∈ ℝ^d, t > 0: ∫_{B(w,t)}|y−w|^{1−s}dμ(y) ≤ max(1,s)θt.
+
+*Proof.* (a) DK(x) = |x|^{−s−1}(I − (s+1)x̂x̂^T) has operator norm max(1,s)|x|^{−s−1}; on the segment [a,b] one has
+|x| ≥ |b|/2. (b) With G(u) = μ(B(z,u)) ≤ θu^s: ∫_{|y−z|≥t}|y−z|^{−s−1}dμ = ∫_{[t,∞)}u^{−s−1}dG(u) ≤ (s+1)∫_t^∞G(u)u^{−s−2}du
+≤ (s+1)θ/t (the boundary term −t^{−s−1}G(t) is ≤ 0; at ∞ it vanishes since μ is finite). (c) For s ≥ 1:
+∫_{[0,t)}u^{1−s}dG = t^{1−s}G(t) + (s−1)∫_0^t u^{−s}G(u)du ≤ θt + (s−1)θt = sθt (u^{1−s}G(u) ≤ θu → 0 at 0).
+For s < 1: u^{1−s} ≤ t^{1−s} and G(t) ≤ θt^s. ∎
+
+**Proposition 1.2 (Cotlar-type bound; the weak form (V3)) [proved].** Let 0 < s < d and μ ∈ 𝒢_d(s). Put
+A := sup_{supp μ}|R^sμ| and θ := θ_μ. Then for every x ∈ ℝ^d
+  |R^sμ(x)| ≤ A + C_1θ,  C_1 = C_1(d,s) := 2·4^s + 2^s + 8·4^d·max(1,s) + C_K(s+1).
+
+*Proof.* For z ∈ ℝ^d and τ > 0 write R_τμ(z) := ∫_{|y−z|>τ}K(y−z)dμ(y). The map z ↦ R_τμ(z) is continuous (the integrand is
+bounded by τ^{−s} on the domain, and the domains {|y−z| > τ} vary continuously in measure because μ(∂B(z,τ)) = 0 — for μ ∈ 𝒢_d(s)
+this follows from (G1): μ charges no sphere? — see Remark 1.2′).
+
+*Step 1: for z ∈ supp μ and τ > 0, |R_τμ(z)| ≤ A + C_0θ, C_0 := 2·4^s + 8·4^d·max(1,s) + C_K(s+1)/2.*
+By continuity of R_τμ and density of S_0(μ) it suffices to take z ∈ S_0(μ). Put b := 2·4^d, τ_k := 4^{−k}τ,
+a_k := μ(B(z,τ_k)) > 0 (z ∈ supp μ). Since a_k/a_{k+1} has a limit < b, the index k* := min{k ≥ 0 : a_k ≤ b·a_{k+1}} exists.
+For k < k*, a_{k+1} < a_k/b, hence a_k ≤ b^{−k}a_0 ≤ b^{−k}θτ^s, and
+  |R_τμ(z) − R_{τ_{k*}}μ(z)| ≤ Σ_{k<k*} ∫_{τ_{k+1}<|y−z|≤τ_k}|y−z|^{−s}dμ ≤ Σ_{k<k*} τ_{k+1}^{−s}a_k
+  ≤ 4^sθ Σ_{k≥0}(4^s/b)^k ≤ 2·4^sθ     (4^s/b ≤ 1/2).
+Let τ′ := τ_{k*}, B′ := B(z,τ′); then μ(B′) ≤ b·μ(B(z,τ′/4)). Let φ(w) := min{1, max{0, 2 − 4|w−z|/τ′}}: 0 ≤ φ ≤ 1, φ = 1 on
+B(z,τ′/4), φ = 0 off B(z,τ′/2), Lip φ = 4/τ′; Φ := ∫φdμ ≥ μ(B(z,τ′/4)) ≥ μ(B′)/b > 0.
+For w ∈ B̄(z,τ′/2) split R^sμ(w) = L(w) + ∫_{ℝ^d∖B′}K(y−w)dμ(y), L(w) := ∫_{B′}K(y−w)dμ(y). For y ∉ B′ we have
+|w−z| ≤ τ′/2 ≤ |y−z|/2, so by Lemma 1.1(a),(b)
+  |∫_{ℝ^d∖B′}K(y−w)dμ(y) − R_{τ′}μ(z)| ≤ C_K(τ′/2)(s+1)θ/τ′ = C_K(s+1)θ/2.
+Integrating against φ dμ and dividing by Φ:
+  |R_{τ′}μ(z)| ≤ Φ^{−1}|∫R^sμ φ dμ| + Φ^{−1}|∫Lφ dμ| + C_K(s+1)θ/2.
+First term: φμ is carried by supp μ, where |R^sμ| ≤ A; so it is ≤ A. Second term: ∫Lφdμ = ∬_{B′×B′}K(y−w)φ(w)dμ(y)dμ(w)
+(absolutely convergent by (G1)); exchanging the names y, w and using K(−x) = −K(x),
+  ∫Lφdμ = ½∬_{B′×B′}K(y−w)(φ(w)−φ(y))dμ(y)dμ(w),  so  |∫Lφdμ| ≤ ½·(4/τ′)∬_{B′×B′}|y−w|^{1−s}dμdμ.
+For w ∈ B′, B′ ⊂ B(w,2τ′) and Lemma 1.1(c) gives ∫_{B′}|y−w|^{1−s}dμ(y) ≤ 2max(1,s)θτ′. Hence
+|∫Lφdμ| ≤ 4max(1,s)θμ(B′) and Φ^{−1}|∫Lφdμ| ≤ 4max(1,s)bθ = 8·4^d max(1,s)θ. Collecting,
+|R_τμ(z)| ≤ A + [2·4^s + 8·4^d max(1,s) + C_K(s+1)/2]θ.
+
+*Step 2: x ∉ supp μ.* Let r := dist(x, supp μ) > 0 and x* ∈ supp μ with |x−x*| = r. Then
+  R^sμ(x) − R_{2r}μ(x*) = ∫_{|y−x*|≤2r}K(y−x)dμ(y) + ∫_{|y−x*|>2r}[K(y−x) − K(y−x*)]dμ(y).
+Every y ∈ supp μ has |y−x| ≥ r, so the first integral is ≤ r^{−s}μ(B̄(x*,2r)) ≤ 2^sθ. In the second, |x−x*| = r ≤ |y−x*|/2,
+so by Lemma 1.1(a),(b) it is ≤ C_K r(s+1)θ/(2r) = C_K(s+1)θ/2. With Step 1 at z = x*, τ = 2r:
+|R^sμ(x)| ≤ A + (C_0 + 2^s + C_K(s+1)/2)θ = A + C_1θ. For x ∈ supp μ the bound is trivial. ∎
+
+*Remark 1.2′.* The only place where "μ charges no sphere" is used is the continuity of z ↦ R_τμ(z) and the identity
+∫_{B′} = ∫_{B̄′}. For μ ∈ 𝒜_d it is obvious. For the planar measures of §2 (density f ∈ C_c on an m-plane, m ≥ 2... or m = 1)
+spheres meet the plane in (m−1)-spheres, which are null for H^m. In general, (G1) alone does not exclude mass on a sphere only
+when... we never need that generality: §§1–2 use Prop. 1.2 only for 𝒜_d and for planar measures.
+
+*Remark.* [EN18, p. 5] states this inequality (with an unspecified C in front of sup_{supp}) as a consequence of
+[NTV98, Thm 7.1]; the proof above is self-contained, has constant 1 in front of A, and needs no a priori growth hypothesis
+beyond θ_μ < ∞.
+
+**Lemma 1.3 (flux bound; one half of [EN18, Lemma 2.2]) [proved].** Let 0 < s < d−1 and μ ∈ 𝒜_d. For every ball B = B(x_0,r),
+  μ(B) ≤ c_2 r^s sup_{∂B}|R^sμ|,  c_2 = c_2(d,s) := d·2^{s+1}/(d−s−1).  In particular θ_μ ≤ c_2 sup_{ℝ^d}|R^sμ|.
+
+*Proof.* Since s+1 < d, ∇K is locally integrable and the distributional gradient of K has no singular part at 0 (the flux of K
+through ∂B(0,ε) is O(ε^{d−1−s}) → 0); hence R^sμ = K̃∗ρ with K̃(x) = K(−x) is C¹, and
+div R^sμ(x) = −(d−s−1)W(x), W(x) := ∫|x−y|^{−s−1}dμ(y), pointwise. By the divergence theorem,
+|∫_{∂B}R^sμ·n dσ| = (d−s−1)∫_B W dx ≥ (d−s−1)∫_B∫_B|x−y|^{−s−1}dx dμ(y) ≥ (d−s−1)μ(B)ω_d r^d(2r)^{−s−1},
+because |x−y| < 2r for x, y ∈ B. The left side is ≤ σ_{d−1}r^{d−1}sup_{∂B}|R^sμ| = dω_d r^{d−1}sup_{∂B}|R^sμ|. ∎
+
+**Corollary 1.4 (MP ⟺ density form (V4)) [proved].** Let 0 < s < d−1.
+(a) If θ_μ ≤ C′ sup_{supp μ}|R^sμ| for all μ ∈ 𝒜_d, then MP(d,s) holds with C* ≤ 1 + C_1C′.
+(b) If MP(d,s) holds with constant C, then θ_μ ≤ c_2 C sup_{supp μ}|R^sμ| for all μ ∈ 𝒜_d.
+Consequently a counterexample to MP(d,s) is exactly a sequence μ_n ∈ 𝒜_d with θ_{μ_n} = 1 and sup_{supp μ_n}|R^sμ_n| → 0;
+along it sup_{ℝ^d}|R^sμ_n| ∈ [1/c_2, C_1 + o(1)].
+
+*Proof.* (a) Prop. 1.2. (b) Lemma 1.3. The last sentence: rescale so that θ = 1, then Lemma 1.3 and Prop. 1.2. ∎
+
+**Lemma 1.5 (far-field bound) [proved].** Let s ≥ 1, μ finite positive with compact support, R^sμ defined (absolutely) on
+supp μ, D := diam supp μ, M := μ(ℝ^d). There is z_0 ∈ supp μ with |R^sμ(z_0)| ≥ M/(2D^s). Consequently, if
+dist(x, supp μ) ≥ λD then |R^sμ(x)| ≤ M(λD)^{−s} ≤ 2λ^{−s} sup_{supp μ}|R^sμ|.
+
+*Proof.* Take z_0, z_1 ∈ supp μ with |z_0 − z_1| = D, e := (z_0−z_1)/D. For w ∈ supp μ, |w−z_1| ≤ D expands to
+2(z_0−w)·(z_0−z_1) ≥ |z_0−w|², i.e. (z_0−w)·e ≥ |z_0−w|²/(2D). Hence
+−R^sμ(z_0)·e = ∫(z_0−w)·e |z_0−w|^{−s−1}dμ(w) ≥ (2D)^{−1}∫|z_0−w|^{1−s}dμ(w) ≥ (2D)^{−1}D^{1−s}M, using 1−s ≤ 0 and
+|z_0−w| ≤ D. The second claim: |R^sμ(x)| ≤ ∫|y−x|^{−s}dμ ≤ M dist(x,supp μ)^{−s}. ∎
+
+So a counterexample must live at points within o(diam supp μ) of the support, at scales where the measure is much more
+concentrated than at the top scale.
+
+---------------------------------------------------------------------------------------------------------------------------
+## 2. Lower-dimensional planes: heredity and the planar class
+
+Fix 1 ≤ m < d, write ℝ^d = ℝ^m × ℝ^{d−m}, x = (x′,x″). For f ≥ 0 continuous with compact support on ℝ^m, f ≢ 0, let
+μ_f := f(x′)dx′ ⊗ δ_0(x″) (planar measure) and R_m f := R^s(f dm_m) computed in ℝ^m. For s < m:
+* On the plane: R^sμ_f(x′,0) = (R_m f(x′), 0) (the kernel restricted to the plane is the kernel of ℝ^m).
+* Off the plane, at (x′,h), h ∈ ℝ^{d−m}∖{0}: R^sμ_f(x′,h) = (T_h f(x′), N(x′,h)), where
+  T_h f(x′) := ∫(y′−x′)(|y′−x′|²+|h|²)^{−(s+1)/2}f(y′)dy′ and N(x′,h) := −h∫(|y′−x′|²+|h|²)^{−(s+1)/2}f(y′)dy′.
+* μ_f ∈ 𝒢_d(s): (G1) since |y−w| ≥ |y′−w′| and |z′|^{−s} ∈ L¹_loc(ℝ^m); (G3) at points with f(z′) > 0 the ratio tends to 4^m;
+  spheres meet the plane in null sets. (G2): T_h f → R_m f uniformly as h → 0 (dominated convergence with the L¹_loc majorant
+  |y′−x′|^{−s}, uniformly in x′ because f is bounded with compact support), and |N(x′,h)| ≤ ‖f‖_∞|h|∫_{|z′|<D}(|z′|²+|h|²)^{−(s+1)/2}dz′
+  → 0 uniformly (it is O(|h|), O(|h| log(1/|h|)) or O(|h|^{m−s}) according as s+1 <, =, > m); continuity off the plane is clear.
+
+**Proposition 2.1 (heredity) [proved].** For s < m ≤ d: C*(m,s) ≤ C*(d,s). In words: a counterexample family in ℝ^m gives one
+in ℝ^d; MP(d,s) implies MP(m,s).
+
+*Proof.* (m = d trivial.) Let f be as above. Choose g_δ ≥ 0 continuous on ℝ^{d−m}, supp g_δ = B̄(0,δ), ∫g_δ = 1, and put
+μ_δ := f ⊗ g_δ ∈ 𝒜_d. By Fubini R^sμ_δ(x′,x″) = ∫g_δ(u)R^sμ_f(x′,x″−u)du. R^sμ_f is continuous and tends to 0 at ∞, hence
+uniformly continuous with a modulus ω; so ‖R^sμ_δ − R^sμ_f‖_∞ ≤ ω(δ). Also supp μ_δ = supp f × B̄(0,δ). Therefore
+sup_{supp μ_δ}|R^sμ_δ| ≤ sup_{supp f×{0}}|R^sμ_f| + 2ω(δ) = sup_{supp f}|R_m f| + 2ω(δ), and
+sup_{ℝ^d}|R^sμ_δ| ≥ sup_{ℝ^m×{0}}|R^sμ_f| − ω(δ) = sup_{ℝ^m}|R_m f| − ω(δ). Since sup_{supp f}|R_m f| > 0 (Lemma 1.5 for s ≥ 1;
+for s < 1 sum the two diametral inequalities, using a^{1−s}+b^{1−s} ≥ (a+b)^{1−s}), letting δ → 0 gives
+C*(d,s) ≥ sup_{ℝ^m}|R_m f| / sup_{supp f}|R_m f|. Take the supremum over f; the class of continuous f is the class 𝒜_m. ∎
+
+**Lemma 2.2 (in-plane principle and in-plane growth for m−1 ≤ s < m) [proved; the s ∈ (m−1,m) part is the ENV argument].**
+Let m ≥ 2, m−1 ≤ s < m, f ∈ C_c(ℝ^m), f ≥ 0, f ≢ 0, ν := f dm_m, A_m := sup_{supp f}|R_m f|. Then
+(a) sup_{ℝ^m}|R_m f| = A_m;
+(b) ν(B(x′,r)) ≤ c_g r^s A_m for all x′, r, with c_g = 1 if s = m−1 and c_g = c_g(m,s) < ∞ if m−1 < s < m.
+
+*Proof.* (a) s = m−1: each component of R_m f is harmonic off supp f and tends to 0 at ∞; for a unit vector e the function
+e·R_m f has its supremum over the closure of each component of ℝ^m∖supp f on the boundary or at ∞ (value 0); boundaries lie in
+supp f. Hence sup_{ℝ^m} e·R_m f ≤ max(0, sup_{supp f} e·R_m f) ≤ A_m, and sup|R_m f| = sup_e sup e·R_m f ≤ A_m.
+s ∈ (m−1,m), first for f ∈ C_c^∞: u := e·R_m f = (s−1)^{−1}∫|x−y|^{1−s}∂_e f(y)dy (integrate by parts in y; e·K(y−x) =
+∂_{e,y}|y−x|^{1−s}/(1−s)). With α := m−s+1 ∈ (1,2), |x|^{1−s} = |x|^{α−m} is a positive multiple of the kernel of the Riesz
+potential I_α, so u = c I_α(∂_e f), c > 0, u ∈ C^∞, u(x) = O(|x|^{−s}) at ∞, and (−Δ)^{α/2}u = c ∂_e f, where for such u
+(−Δ)^{α/2}u(x) = c_{m,α} P.V.∫(u(x)−u(y))|x−y|^{−m−α}dy with c_{m,α} > 0. If sup u > 0 it is attained at some x_0 (u → 0 at ∞);
+there the integrand is ≥ 0 and not a.e. 0, so ∂_e f(x_0) ≠ 0 and x_0 ∈ supp f. Thus sup_{ℝ^m}e·R_m f ≤ max(0, sup_{supp f}e·R_m f),
+and as before sup|R_m f| ≤ A_m. For continuous f: mollify, f_n := f∗η_{1/n} ∈ C_c^∞, supp f_n ⊂ (supp f)_{1/n},
+‖f_n − f‖_∞ → 0 with supports in a fixed compact set; then ‖R_m f_n − R_m f‖_∞ ≤ C‖f_n−f‖_∞ → 0 (|z|^{−s} ∈ L¹_loc), so
+sup_{ℝ^m}|R_m f| = lim sup_{ℝ^m}|R_m f_n| ≤ lim sup_{(supp f)_{1/n}}|R_m f_n| = sup_{supp f}|R_m f| by uniform convergence and
+continuity of R_m f.
+(b) s = m−1: the field of a unit point mass at y, (y−x)|y−x|^{−m}, has flux −σ_{m−1} through every sphere around y and 0 through
+spheres not enclosing y; integrating against ν (ν charges no sphere), ∫_{∂B}R_m f·n = −σ_{m−1}ν(B), whence
+σ_{m−1}ν(B(x′,r)) ≤ σ_{m−1}r^{m−1}sup_{∂B}|R_m f| ≤ σ_{m−1}r^sA_m by (a).
+s ∈ (m−1,m): put 2β := s+1−m ∈ (0,1). For g ∈ C_c^∞ let φ := I_{2β}g (Riesz potential, φ̂ = |ξ|^{−2β}ĝ). Fourier calculus
+(K̂ is a positive multiple of −iξ|ξ|^{−α}, α = m−s+1, α + 2β = 2) gives ∫_{ℝ^m}R_m f·∇φ dm = κ∫g dν with κ = κ(m,s) > 0;
+all integrals converge absolutely because |∇φ(x)| ≲ (1+|x|)^{2β−m−1} ∈ L¹ (as 2β < 1). Take g = g_1((·−x′)/r) with g_1 ∈ C_c^∞,
+0 ≤ g_1 ≤ 1, g_1 = 1 on B(0,1); by scaling ‖∇I_{2β}g‖_{L¹} = r^{m−1+2β}‖∇I_{2β}g_1‖_{L¹} = r^s C_g. Hence
+κν(B(x′,r)) ≤ κ∫g dν ≤ C_g r^s sup_{ℝ^m}|R_m f| = C_g r^s A_m by (a); c_g := C_g/κ. ∎
+
+**Theorem 2.3 (planar class) [proved].** Let 2 ≤ m < d, m−1 ≤ s < m, f ∈ C_c(ℝ^m), f ≥ 0, f ≢ 0, μ := μ_f. Then
+  sup_{ℝ^d}|R^sμ| ≤ (1 + C_1(d,s)c_g(m,s)) sup_{supp μ}|R^sμ|.
+For s = m−1 the constant can be taken (1 + c_N(s)²)^{1/2} with c_N(s) := √π Γ(s/2+1)/Γ((s+1)/2); for s = 1 (m = 2, any d ≥ 3)
+this is (1+π²/4)^{1/2} ≈ 1.862. In particular, **in ℝ³ every measure with continuous density on a plane satisfies the maximum
+principle for every s ∈ [1,2)**, and by thickening (proof of Prop. 2.1) no family of thin slabs around a plane, with a fixed
+continuous profile f, can be a counterexample in ℝ³.
+
+*Proof.* On supp μ = supp f × {0} we have |R^sμ| = |R_m f|, so sup_{supp μ}|R^sμ| = A_m. Also θ_μ = θ_ν (balls of ℝ^d meet the
+plane in balls of ℝ^m of no larger radius, and balls centred on the plane give equality), so θ_μ ≤ c_g A_m by Lemma 2.2(b).
+Proposition 1.2 applies to μ ∈ 𝒢_d(s) and gives sup_{ℝ^d}|R^sμ| ≤ A_m + C_1θ_μ ≤ (1 + C_1c_g)A_m.
+Better constant for s = m−1. (i) Poisson subordination: for h > 0, P_h(z′) := c h²(|z′|²+h²)^{−(m+2)/2} with c chosen so that
+∫P_h = 1. For s = m−1 ≥ 2 a direct computation gives Δ_{z′}(|z′|²+h²)^{(1−s)/2} = −(m−2)m h²(|z′|²+h²)^{−(m+2)/2} (and for
+m = 2, s = 1: Δ ½log(|z′|²+h²) = 2h²(|z′|²+h²)^{−2}), so (|z′|²+h²)^{(1−s)/2} is the Newtonian potential in ℝ^m of a positive
+multiple of P_h, the multiple being fixed by the behaviour at ∞; differentiating, T_h f = P_{|h|}∗(R_m f). Hence
+|T_h f| ≤ sup_{ℝ^m}|R_m f| = A_m by Lemma 2.2(a). (ii) Normal part: with G(t) := ν(B(x′,t)) ≤ θ_ν t^s and
+ψ(t) := |h|(t²+|h|²)^{−(s+1)/2} decreasing, |N(x′,h)| = ∫ψ(|y′−x′|)dν(y′) = ∫_0^∞(−ψ′)G dt ≤ θ_ν∫_0^∞ψ(t)s t^{s−1}dt
+= θ_ν s∫_0^∞u^{s−1}(1+u²)^{−(s+1)/2}du = θ_ν (s/2)B(s/2,1/2) = c_N(s)θ_ν ≤ c_N(s)A_m (c_g = 1 for s = m−1).
+The two parts are orthogonal: |R^sμ(x′,h)|² ≤ A_m²(1 + c_N²). ∎
+
+*Remark 2.4.* For s ∈ (m−1,m) the same subordination holds with the fractional Poisson kernel
+P_h = c h^{α}(|z′|²+h²)^{−(m+α)/2}, α = m−s+1 ∈ (1,2) (Caffarelli–Silvestre extension; (|z′|²+y²)^{(α−m)/2} is the fundamental
+solution of div(y^{1−α}∇·)), which gives the constant (1 + c_N(s)²c_g²)^{1/2}; not needed above.
+
+*Remark 2.5 (what the planar class does and does not say).* For m−1 ≤ s < m the in-plane problem is the solved range, so the
+planar class in ℝ³ is a genuinely "codimension > 1" class (s < d−1 = 2) on which the principle holds with an explicit constant.
+It cannot be pushed to measures with continuous density in a slab of fixed thickness: the proof uses that the normal component
+of R^sμ vanishes on the support, which fails in the interior of a slab at scales below the thickness. Heredity shows conversely
+that planar counterexamples for s < m−1 would be counterexamples in ℝ^m; so planar classes never give new counterexamples.
+
+---------------------------------------------------------------------------------------------------------------------------
+## 3. Numerical counterexample search (d = 3)  — IN PROGRESS
