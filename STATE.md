@@ -24,7 +24,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 - two-point-bellman (N209): writer running (bc-0409d1a0…).
 - random-sparse-zygmund (N233): writer running (bc-1cbc0235…).
 - green-potential (N006): writer running (bc-99db6c37…).
-- respectable-interior (N152): paper written (16 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (23:09, 22:59 PT); reviser running (bc-7e1eae7d…).
+- respectable-interior (N152): paper written (16 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (23:09, 22:59 PT); revisions applied (23:35 PT; main.tex md5 bc7af58d…); re-reviews running.
 - turan-small-sets (N234): paper written (22 pp.); paper audit 1: PASS WITH MINOR REVISIONS (23:18 PT; R1, R2 in the proof of Theorem C, results unaffected); paper audit 2 running (bc-d62651f3…).
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -84,7 +84,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   for axis-parallel centred ellipses E_{a,b}, lim L_λ/L̃_λ exists and is ≥ max{1, 0.0864 log(a/2b)} (Corollary C, from exact random-phase limit
   formulas for centred ellipses, Theorem B), so (P+) fails with every absolute constant; lower half with constant 1 − o(1) for C^∞ positively curved
   boundaries (Thm E), segments + curved arcs (Thm G), polygons (Thm A, conditional on polygon-lebesgue lemmas), on average over translates (Rem. F);
-  (P−) for general convex W open. Hostile audit + literature, and blind reconstruction (level 1) of Corollary C: launched.
+  (P−) for general convex W open. Hostile audit + literature (bc-c9e4c6c2…) and blind reconstruction, level 1, of Corollary C (bc-814fb154…): running.
 - random-sparse-zygmund (W001-Q5 / N233, uniform Zygmund-type inequality for random sparse spectra |A| = n^p): constructor A done (22:36 PT), Q not
   settled; partial claims (Q ⇔ Q for ≤ n−1 arcs; progressions force F(m) ≲ m^{2ℓ−1}; w.h.p. uniform bound for periodized k-arc sets, k ≲ n^{1−p−ε}; sharp
   exponents for arcs and periodized arcs; large sets and fixed sets modulo Bourgain). Hostile: no fatal error; blind VALID ⇒ VERIFIED partial (23:07 PT).

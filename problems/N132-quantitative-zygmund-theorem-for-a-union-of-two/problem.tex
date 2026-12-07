@@ -25,7 +25,13 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: lacunary spectra and quantitative uniqueness on the circle).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. Chapter~3, \S3.4 (``The Zygmund theorem on the unit circle''), remark after Theorem~3.6 and Corollary~3.7.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: the weak and strong forms are
+equivalent; a bound depending only on $R$ and $\mu(E)$ holds when $\Lambda$ lies in $J$ translates of one set $\Gamma$ with
+$R(\Gamma)\le R$, uniformly in the translations (in particular for $\Lambda_2\subset\Lambda_1+r$, uniformly in $r$), for anchored unions,
+including any two lacunary sequences, and, for every union, when $E$ is a union of at most $k$ arcs; the question is equivalent to a uniform
+bound on the number of large singular values of the cross compression, and to the boundedness in $k$ of the optimal constants for unions
+of $k$ arcs; the question itself remains open; paper final (passed two independent paper audits) --- see the section \emph{Our progress}
+below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -54,7 +60,54 @@ Let $R\ge1$ and $\Lambda=\Lambda_1\cup\Lambda_2\subset\Z$ with $R(\Lambda_1),R(\
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Partial result; the question remains open in both forms.} Let $L^2_\Lambda=\{f\in L^2(\mathbb T):\operatorname{spec}f\subset\Lambda\}$.
+For $R\in\N$ let $\mathcal Z_R=\{\Lambda\subset\Z:R(\Lambda)\le R\}$, $\mathcal U_R=\{\Lambda_1\cup\Lambda_2:\Lambda_1,\Lambda_2\in\mathcal Z_R\}$
+and $\Phi_R(m)=\sup\{C(E,\Lambda):\Lambda\in\mathcal U_R,\ \mu(E)\ge m\}$; the strong form asks whether $\Phi_R(m)<\infty$ for all $R$ and
+all $m\in(0,1]$.
+\begin{itemize}
+\item[(i)] \emph{The two forms are equivalent} (Theorem~1.1 of the paper). If $\Phi_R(m_0)=\infty$ for some $m_0\in(0,1)$, then there is a
+single pair $\Lambda_1,\Lambda_2\in\mathcal Z_R$ with $\sup\{C(E,\Lambda_1\cup\Lambda_2):\mu(E)=m_0\}=\infty$.
+\item[(ii)] \emph{Translates of one spectrum} (Theorem~1.2). If $\Gamma\in\mathcal Z_R$, $s_1,\dots,s_J\in\Z$ and
+$\Lambda\subset\bigcup_{j=1}^J(\Gamma+s_j)$, then $C(E,\Lambda)\le F_{R,J}(\mu(E))$, uniformly in the shifts. In particular
+$C(E,\Lambda_1\cup\Lambda_2)\le F_{R,2}(\mu(E))$ whenever $\Lambda_1\in\mathcal Z_R$ and $\Lambda_2\subset\Lambda_1+r$, uniformly in $r$. For each
+fixed $r$ this case was known, with a constant depending on $r$; the new point is the uniformity in the shifts.
+\item[(iii)] \emph{Anchored unions} (Theorem~1.3 and Corollary~1.4). A bound $G_{R,K}(\mu(E))$ holds for disjoint
+$\Lambda_1,\Lambda_2\in\mathcal Z_R$ that admit a map $\varphi\colon\Lambda_2\to\Lambda_1$ with
+$\sup_{r\in\Z}\#\{(\lambda,\lambda')\in\Lambda_1\times\Lambda_2:\lambda-\lambda'=r,\ \varphi(\lambda')\ne\lambda\}\le K$. In particular, for
+$q_0>1$ there is $H_{q_0}$ with $C(E,\Lambda_1\cup\Lambda_2)\le H_{q_0}(\mu(E))$ whenever $\Lambda_1,\Lambda_2\subset\N$ are lacunary with ratio at
+least $q_0$.
+\item[(iv)] \emph{Sets of bounded complexity} (Theorem~1.5). $C(E,\Lambda_1\cup\Lambda_2)\le F^{\mathrm{arc}}_{R,k}(\mu(E))$ for all
+$\Lambda_1,\Lambda_2\in\mathcal Z_R$, all $D\in\N$ and all sets $E=\{x\in\mathbb T:Dx\in F\}$, where $F$ is a union of at most $k$ closed arcs
+with $\mu(F)>0$.
+\item[(v)] \emph{A fixed set $E$} (Theorem~1.6). For $\Lambda=\Lambda_1\cup\Lambda_2$ with $\Lambda_1,\Lambda_2\in\mathcal Z_R$, the essential
+spectrum of the compression of multiplication by $\chi_E$ to $L^2_\Lambda$ lies in $[\mu(E)-s(E),\mu(E)+s(E)]$, where
+$s(E)=\sup_{r\ne0}|\widehat{\chi_E}(r)|$, and $\mu(E)-s(E)\ge\mu(E)-\sin(\pi\mu(E))/\pi>0$.
+\item[(vi)] \emph{Reformulations} (Theorem~1.7). For each $R$, $\Phi_R<\infty$ on $(0,1]$ if and only if there are $\delta_R(m)\in(0,m)$ and
+$N_R(m)$ such that, for all disjoint $\Lambda_1,\Lambda_2\in\mathcal Z_R$ and all $E$ with $\mu(E)=m\in(0,1)$, the cross compression
+$P_{\Lambda_2}\chi_E|_{L^2_{\Lambda_1}}$ has at most $N_R(m)$ singular values in $(m-\delta_R(m),\infty)$ (counted with multiplicity). It is
+also equivalent to the condition that, for every $m$, the optimal constants for sets $E$ that are unions of at most $k$ arcs with $\mu(E)\ge m$
+stay bounded as $k\to\infty$; for $\Lambda$ in an interval of length $N$ the extremal sets are unions of at most $N$ arcs.
+\end{itemize}
+
+\noindent\emph{Open:} the question itself, in both forms. The simplest undecided case (Section~9 of the paper) is $\Lambda_1=A$ a finite
+Sidon set and $\Lambda_2=\{a+i(a):a\in A\}$ a displaced copy with $R(\Lambda_2)\le2$, where the displacement $i$ takes unboundedly many values.
+Small numerical experiments in this family do not point to a counterexample; they are evidence only.
+\end{quote}
+Mechanism: Nazarov's proof of \cite[Theorem~3.6]{N93} has two parts. A Hilbert--Schmidt estimate, the only place where (3.1) is used, gives
+$\int_E|f|^2\,d\mu\ge\frac12\mu(E)\|f\|^2$ for $f$ outside a subspace of dimension at most $4R(\Lambda)/\mu(E)$, and a local estimate for
+functions whose translates are nearly linearly dependent \cite[Corollary~3.5$'$]{N93} then enlarges $E$ step by step. The results keep the
+second part and replace the first by an estimate of the same kind for unions. In (ii) and (iii) the spectrum is split into bounded clusters,
+each cluster is estimated by Nazarov's form of Tur\'an's lemma \cite[Theorem~1.4]{N93}, whose constant does not depend on the frequencies, and
+the interaction between clusters by a Hilbert--Schmidt norm; in (iv) the expansion is run inside the class of sets with at most $k$ arcs.
+Item (i) glues finite near-extremal configurations along a sparse sequence of dilations, and (v) is a quantitative form of Zygmund's argument
+for finite unions of lacunary sequences (smoothing of $\chi_E$ and removal of finitely many frequencies).
+
+Audit record: \texttt{targets/zygmund-union/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra} (\texttt{paper/zygmund-union/main.pdf};
+paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.

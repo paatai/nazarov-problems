@@ -10,7 +10,7 @@
   and Peller". Author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`); PDF Author "Curated by Paata
   Ivanisvili", Creator and Producer empty. Three pdflatex passes, with no warnings, no undefined references and no over- or
   underfull boxes; auxiliary files removed. The only mention of companies or software agents is the required last line
-  before the bibliography. `main.tex` 819 lines (md5 16aa988f…), `main.pdf` md5 d134a560….
+  before the bibliography. `main.tex` 819 lines (md5 bc7af58d…), `main.pdf` md5 afcd0153… (audited version: 16aa988f…, d134a560…; changes in `REVISIONS.md`).
 - Written from `targets/respectable-interior/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`,
   `blind_reconstruction.md`, `code_A/`, `code_audit/`). Fixes 1–3 of `audit_hostile.md` are applied: Fix 1 is Remark 3.4
   (general automorphisms reduced to φ_r by rotations; only φ_r is used); Fix 2 is the proof of Corollary B(ii)
@@ -43,8 +43,8 @@ Numbering as in the compiled paper.
 | Remark 6.4 | 0 is an almost best approximant of Φ₀ + εV_r(U ⊕ 0) but far from every best approximant | elementary; see beyond-verified list |
 | Lemma 7.1, **Prop. 7.2**, Remark 7.3 | order > k (via I_k ⊗ Φ): open, and dense if nonempty; U ⊕ 0 has order exactly 2 | target's Prop. 6.1; **beyond the verified list, needs a blind check by the paper audits** |
 | Question 8.1, **Prop. 8.2** | L^∞ question stated as open; for 2 × 2 p-badly approximable weird G: ‖G − (Φ₀ − Q)‖_∞ ≥ ½ ess inf ‖G(·)‖ for all Q ∈ H^p | target's Prop. 7.1; **beyond the verified list, needs a blind check by the paper audits** |
-| Lemma 9.1, **Prop. 9.2** | block inequality h_{diag(Ψ₁,Ψ₂)} ≤ (h₁^p + h₂^p)^{1/p}; block family diag(V_{−r}z̄, εU) ∈ M₃: h ≤ (1 + ε^p h_U^p)^{1/p}, d ≥ Λ(r) → (1 + ε^p)^{1/p} (a second proof of Corollary B(iii) for m, n ≥ 3, with threshold given by h_U and a 1-D integral) | new in the paper; **beyond the verified list, needs a blind check by the paper audits** |
-| §9 numerics, Tables 1–3 | 1 − h_U between 0.004 and 0.024 (three parameter pairs, p = 2.5…8); transition respectable → weird along Φ₀ + εV_sU, p = 4 (weird-looking for r ≥ 0.9, i.e. s ≥ 0.9945); block family crossing 1 − r₀ ≈ 1.5e-5 … 2.6e-4 | **evidence only**, stated as such; not used in any proof |
+| Lemma 9.1, **Prop. 9.2** | block inequality h_{diag(Ψ₁,Ψ₂)} ≤ (h₁^p + h₂^p)^{1/p}; block family diag(V_{−r}z̄, εU) ∈ M₃: h ≤ (1 + ε^p h_U^p)^{1/p}, d ≥ Λ(r) → (1 + ε^p)^{1/p} (a second proof of Corollary B(iii) for m, n ≥ 3; the sufficient condition Λ(r) > T, hence an admissible r₀, is given by h_U and one-dimensional integrals) | new in the paper; **beyond the verified list, needs a blind check by the paper audits** |
+| §9 numerics, Tables 1–3 | 1 − h_U ≤ 1 − h_asc, which is between 0.004 and 0.024 (three parameter pairs, p = 2.5…8); transition respectable → weird along Φ₀ + εV_sU, p = 4 (weird-looking for r ≥ 0.9, i.e. s ≥ 0.9945); block family crossing 1 − r₀ ≈ 1.5e-5 … 2.6e-4 | **evidence only**, stated as such; not used in any proof |
 | §10 | open questions: L^∞ topology; optimal radius ρ* ∈ [½, 1]; explicit r₀; order > 2 for n ≥ 3; p = 2 Hankel limit | — |
 
 ## Beyond the verified list (needs a blind check by the paper audits)
@@ -64,7 +64,9 @@ Complete proofs are in the paper, but these statements are not covered by `AUDIT
 - `family_2x2.py` → `family_2x2.txt` (≈ 13 min): Table 2.
 - `focus_r090.py` → `focus_r090.txt` (≈ 2 min): r = 0.9, ε = 1, 16 starts × K ∈ {600, 900}: all h_asc = 1.283547 < d_dual = 1.283742.
 - `block_family.py` → `block_family.txt` (< 1 min): Table 3.
-`weird_U.py` and `transport_check.py` were re-run after the final docstring edits; outputs identical.
+Revision (audit 1 R3): `weird_U.py`, `block_family.py`, `family_2x2.py` and `focus_r090.py` now set `OMP_NUM_THREADS` and
+`OPENBLAS_NUM_THREADS` before importing NumPy, as `transport_check.py` already did. All five programs were then re-run, each
+on one core. Every number of the committed outputs is reproduced (only wall-clock timings differ), so the outputs are unchanged.
 
 ## References
 Twelve items; bibliographic data (authors, title, journal, volume, issue, pages, year) re-checked against OpenAlex on
@@ -81,7 +83,10 @@ topics; "weird"/"respectable" only in BNP and CLY) follows `audit_hostile.md` §
 - Optimal radius ρ* ∈ [½, 1]; explicit r₀ in Theorem A; existence of order > 2 for n ≥ 3; the p = 2 limit of h.
 
 ## Status
-**DRAFT — awaiting two independent paper audits.**
+**Revisions applied, awaiting confirmation by both auditors.** Both paper audits returned PASS WITH MINOR REVISIONS with no
+mathematical error. All required changes are applied (audit 1 R1–R3, audit 2 R1–R2). Of the optional suggestions, audit 1
+S3–S7, S9, S10 and part of S8, and audit 2 O1 and O3–O7 are applied. Audit 1 S1, S2 and S8 for Q, and audit 2 O2, O8 and O9
+are declined. `REVISIONS.md` gives the details and the reasons.
 
 ## Audits
 - 2026-12-06 22:34 PT: paper audit 1 (bc-c7298059…) and paper audit 2 (bc-b9e02b9d…) launched (time box ~2.5 h). Blind checks of the statements beyond the
@@ -97,4 +102,10 @@ topics; "weird"/"respectable" only in BNP and CLY) follows `audit_hostile.md` §
   appears sharp numerically — a new claim, not to be added without checks). Required: R1 (abstract, l. 53) the Hankel norm is said to decouple as an ℓ^p sum,
   but for p = 2 only the upper bound is proved; R2 (Remark 5.2, l. 548) BNP Theorem 4.4 applies only to Φ ∉ H^p; R3 (§9, l. 671) 'runs on one core' is false
   (four programs import NumPy before setting the thread variables).
+- 2026-12-06 23:33 PT: revisions applied (`REVISIONS.md`), with all required items done. Audit 1: R1 (abstract: distance limit for every p, Hankel-norm limit
+  for p > 2, only the upper bound for p = 2); R2 (Remark 5.2: BNP Theorem 4.4 for Φ ∉ H^p); R3 (the four programs set the thread variables before importing
+  NumPy; all five re-run on one core; every number reproduced; outputs unchanged). Audit 2: R1 (l. 121, 717: an admissible value of r₀); R2 (l. 751, 771: Λ(r)
+  is built from one-dimensional integrals). Optional items applied: audit 1 S3–S7, S9, S10 and S8 for (a, b); audit 2 O1, O3–O7. Declined: audit 1 S1 (constant 1
+  in Prop. 8.2, a new claim), S2 and S8 for Q; audit 2 O2, O8, O9. `main.tex` 819 lines, md5 bc7af58d…; `main.pdf` md5 afcd0153…, 16 pp. Awaiting confirmation
+  by both auditors.
 

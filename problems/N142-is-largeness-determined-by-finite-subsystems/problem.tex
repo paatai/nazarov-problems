@@ -26,7 +26,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: coefficient problems and plank-type arguments).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419; no arXiv version \cite{N97}. Part~3, subsection ``From boundedness to continuity''.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: yes for lattice norms (solid coefficient body), unit balls closed in $L^2$, $\ell^2$-sums of finite blocks, and whenever all interval sections of the closed coefficient body are uniformly large (in particular when the coordinate projections onto initial segments are uniformly bounded); open in general; paper in preparation --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: yes for lattice norms (solid coefficient body), unit balls closed in $L^2$, $\ell^2$-sums of finite blocks, and whenever all interval sections of the closed coefficient body are uniformly large (in particular when the coordinate projections onto initial segments are uniformly bounded); open in general; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -67,7 +67,8 @@ Items (i)--(iii) are elementary; the sections principle (iv) is new as far as we
 Mechanism: in (i) solidity discards the coordinates off a finite set, so every finitely supported $x$ lies in $C\|x\|_2K$, and completeness passes to the limit; in (ii) coordinatewise lower bounds survive weak limits in $L^2$ of the finite solutions; in (iii) the problem splits into the finite blocks. For (iv) the index set is cut into consecutive blocks chosen one after another. On the current block one solves the shifted target $2a_j+|r_j|$, where $r$ collects the coefficients produced so far, by an element of the ball whose coefficient vector is $\ell^2$-close to an element of the section. Its spill-over off the block is small in $\ell^2$, and on the finitely many earlier coordinates it is small compared with $a$. The norms of the corrections are summable, so their sum converges in $X$ by completeness and solves the target. Completeness cannot be dropped: for the span in (v), $\overline K=B_{\ell^2}$ and every interval section is $1$-large.
 
 \noindent Audit record: \texttt{targets/large-spaces/AUDIT.md}.\\
-Paper in preparation: \texttt{paper/large-spaces/}.
+Paper: Curated by Paata Ivanisvili, \emph{On two questions of Nazarov about large spaces in the coefficient problem}
+(\texttt{paper/large-spaces/main.pdf}; paper final, passed two independent paper audits). The same paper treats N141.
 
 \begin{thebibliography}{99}
 \bibitem{N97} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419.

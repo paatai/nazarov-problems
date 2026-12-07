@@ -24,7 +24,10 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (Bernoulli factories; constrained polynomial approximation).\\
 \textbf{Source:} O.~Holtz, F.~Nazarov, Y.~Peres, \emph{New coins from old, smoothly}, Constr.\ Approx.\ \textbf{33} (2011), no.~3, 331--363; arXiv:0808.1936, DOI 10.1007/s00365-010-9108-5 \cite{HNP}. Section~7 ``Further questions and remarks'', Definition~31, Result~33, Conjecture~34 and the sentence after it (pp.~27--28 of arXiv v3).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes, Conjecture~34 holds for every integer
+$\alpha=r+1$ in its fair-coin form (with the literal integrality condition (ii) of Result~3 it fails trivially at $p=0$): every $f$ with
+values in $(0,1)$ and $f^{(r)}$ in the Zygmund class can be simulated at the rate $\Delta_n^{r+1}$; paper final (passed two independent
+paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -82,7 +85,45 @@ Consequently there is a Bernoulli factory for $f$ with $\P_p(N>n)\le C''\Delta_n
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: yes} (in the fair-coin form). Condition (ii) of Result~3 in \cite{HNP} asks that $\binom nk a(n,k)$ and $\binom nk b(n,k)$
+be integers. With it the last sentence of Conjecture~34 fails for every $f$ with $0<f<1$: at $p=0$, conditions (i)--(iii) force $a(n,0)=0$
+and $b(n,0)=1$, so $h_n(0)-g_n(0)=1$ for every $n$, while $\Delta_n(0)^\alpha=n^{-\alpha}\to0$. The conjecture concerns simulation with a fair
+coin, and, like Theorems~8 and~13 of \cite{HNP}, it is read with condition (ii$'$): $\binom nk a(n,k)$ and $\binom nk b(n,k)$ are integer
+multiples of $2^{-n}$. The precise restatement above already uses this reading.
+
+(Theorem~1.1 of the paper.) Let $r\ge0$ be an integer, $\alpha=r+1$, and let $f\in{C^\alpha}^*[0,1]$, with $\omega^*(f^{(r)},h)=O(h)$
+read as $h\to0$, satisfy $0<f<1$ on $[0,1]$. Then $f\in C^r[0,1]$, $M=\|f\|_{{C^\alpha}^*}<\infty$ and
+$\delta=\min_x\min\{f(x),1-f(x)\}>0$, and there are polynomials $g_n=\sum_ka(n,k)p_{n,k}$ and $h_n=\sum_kb(n,k)p_{n,k}$ satisfying (i),
+(ii$'$), (iii), (iv) and
+\[
+0\le h_n(x)-g_n(x)\le C\,\Delta_n(x)^{\alpha}\qquad(n\ge1,\ x\in[0,1]),
+\]
+where $C$ depends only on $r$, $\delta$ and $M$. Consequently there is an algorithm that tosses the $p$-coin once and a fair coin once in
+each round and, after $N$ rounds, outputs heads with probability $f(p)$, such that $\P_p(N>n)=h_n(p)-g_n(p)\le C\Delta_n(p)^\alpha$ for all
+$n\ge1$ and $p\in[0,1]$.
+
+(Corollary~1.2.) Together with \cite[Theorem~13]{HNP}: for $f\colon[0,1]\to(0,1)$ and integer $\alpha$, the conditions $f\in{C^\alpha}^*[0,1]$,
+the existence of such $g_n,h_n$ with $h_n-g_n=O(\Delta_n^\alpha)$ uniformly on $[0,1]$, and simulability at the rate $\Delta_n^\alpha$ with a
+$p$-coin and a fair coin are equivalent.
+
+\noindent\emph{Open:} nothing remains of Conjecture~34 in this reading. The constants of the proof are explicit but far from optimal
+(Remark~8.2 of the paper).
+\end{quote}
+Mechanism: at integer smoothness the classical obstruction is a logarithm. The $(r+1)$-st Taylor coefficient of $f$ at the scale $\Delta$ is
+a chord slope of the Zygmund function $f^{(r)}$ and can grow like $\log(1/\Delta)$; for $r=1$ the Bernstein polynomial $B_nf$ itself need not
+approximate $f$ to order $\Delta_n^2$ (Remark~8.1). The proof compares $f$ with a polynomial of degree $r+1$ whose top coefficient is a chord
+slope of $f^{(r)}$ at the scale $\Delta$ itself, which absorbs the logarithm into one extra power of the distance, and replaces the Bernstein
+operator by a quasi-interpolant $f_n$ whose $k$-th Bernstein coefficient depends only on the values of $f$ within $\Delta_n(k/n)/2$ of $k/n$ and
+is exact on polynomials of degree at most $r+1$. The families $g_n=f_n-D\,B_n\varphi_n$ and $h_n=f_n+D\,B_n\varphi_n$, with the barrier
+$\varphi_n$ of \cite{HNP}, are consistent along dyadic degrees; the filling lemma of \cite{HNP} (Lemma~9 there) and a rounding step to
+(ii$'$) give all degrees. Between consecutive degrees consistency fails with any fixed multiple $D$ of the barrier (Remark~7.4).
+
+Audit record: \texttt{targets/bernoulli-factory/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, \emph{New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres}
+(\texttt{paper/bernoulli-factory/main.pdf}; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{HNP} O.~Holtz, F.~Nazarov, Y.~Peres, \emph{New coins from old, smoothly}, Constr.\ Approx.\ \textbf{33} (2011), no.~3, 331--363; arXiv:0808.1936.

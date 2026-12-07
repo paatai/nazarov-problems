@@ -1,6 +1,8 @@
 # NOTE — target `weak-boundedness` (problem N036, catalogue P030-Q2)
 
-Status: locked note, version 1 (2026-12-07). Maintained by the coordinator; first version by note-writer A.
+Status: locked note, version 1.1 (2026-12-07). Maintained by the coordinator; first version by note-writer A. Version 1.1
+(note-writer A): two factual corrections (§4 item 3, §5 last bullet) and the ledger now records constructor A's claims,
+not yet checked by the checker.
 
 ## 1. Source (verbatim, exact location)
 F. Nazarov, S. Treil, A. Volberg, *The Tb-theorem on non-homogeneous spaces*, Acta Math. 190 (2003), no. 2, 151–239,
@@ -56,23 +58,35 @@ There are alternative definitions (not equivalent) that would also work."); §0.
 1. Trivial facts: reflexive implications; T_ε vs T_{r,ε}; normalisation of A.
 2. Structure: (W1), (W3) see only the symmetric part K_s of K; (W2), (W4) see K_s through Φ(E) := ⟨T_εχ_E,χ_E⟩ and the
    boundary cross terms S(aQ\Q, Q), and the antisymmetric part K_a through A(aQ\Q, Q) only.
-3. Low-dimensional / large-d positive results: N = 1 (cubes = balls; adjacent interactions bounded); d > N−1 (boundary layers carry
-   little interaction) — expected: all four equivalent.
+3. Low-dimensional / large-d positive results: N = 1 (cubes = balls; adjacent interactions bounded): all four equivalent;
+   d > N−1 (boundary layers carry little interaction): (W1)⇔(W2) and (W3)⇔(W4); cubes vs balls is a separate question there.
 4. Counterexamples needed for d ≤ N−1 (model case N = 2, d = 1). Four target examples cover all 12 non-trivial pairs:
-   (E1) W1∧W3∧¬W2∧¬W4; (E2) W2∧W4∧¬W1∧¬W3; (E3) W1∧W2∧¬W3∧¬W4; (E4) W3∧W4∧¬W1∧¬W2.
+   (E1) W1∧W3∧¬W2∧¬W4; (E2) W2∧W4∧¬W1∧¬W3; (E3) W1∧W2∧¬W3∧¬W4; (E4) W3∧W4∧¬W1∧¬W2. E2 is needed exactly for (W2)⇏(W1)
+   and (W4)⇏(W3) (and may be split into a cube example and a ball example).
 
 ## 5. Forbidden / false routes
 * Any example with T_ε uniformly bounded, or with T_ε1, T_ε*1 uniformly in BMO, satisfies all four conditions (NTV) — useless.
 * Doubling (or "small boundary") measures, and N = 1: boundary interactions are O(μ), conditions collapse.
 * Smoothness tie: for |x−y| ≫ |x−x'|+|y−y'|, K(x,y) ≈ K(x',y'); so interactions of two close parallel pieces at scales much
   larger than their distance equal self-interactions up to O(μ). Kernels "distinguishing" close parallel sheets are impossible.
-* Antisymmetric smooth kernels give bounded interactions between two close parallel segments (Poisson-type cancellation).
+* Antisymmetric smooth kernels give bounded interactions between two close parallel segments over the *same* interval
+  (smoothness tie plus antisymmetry on a line). They do not for fragmented segments: constructor A's E1 exploits exactly this.
+* With *symmetric* kernels and the multiplier heuristic B(f,f') ≈ ∫ff'L, a density on one layer can never make
+  B(f_in,f_in) large while B(f_in+f_out, f_in) stays bounded; separating (W1) from (W2) needs paraproduct structure
+  (constructor A §6).
 
 ## 6. Claims ledger
 | # | Claim | Tag | Where |
 |---|-------|-----|-------|
-| 1 | (W_i) for T_ε (all ε) ⇔ (W_i) for T_{r,ε} (all 0<ε<r); A may be taken equal in both halves of (W2),(W4) | [to prove] | constructor_A §1 |
-| 2 | Antisymmetric K ⇒ (W1),(W3) hold with C = 0 | [to prove] | constructor_A §1 |
-| 3 | N = 1: (W1)⇔(W2)⇔(W3)⇔(W4) for every μ, K | [to prove] | constructor_A §2 |
-| 4 | d > N−1: all four equivalent | [to prove] | constructor_A |
-| 5 | Counterexamples (E1)–(E4) in ℝ², d = 1 (or d ≤ N−1) | [to construct] | constructor_A |
+| 1 | (W_i) for T_ε (all ε) ⇔ (W_i) for T_{r,ε} (all 0<ε<r); A may be taken equal in both halves of (W2),(W4) | [proved] (constructor A, unchecked) | constructor_A §1 F1 |
+| 2 | Antisymmetric K ⇒ (W1),(W3) hold with C = 0 | [proved] (constructor A, unchecked) | constructor_A §1 F2 |
+| 3 | N = 1: (W1)⇔(W2)⇔(W3)⇔(W4) for every μ, K | [proved] (constructor A, unchecked) | constructor_A §2 P3 |
+| 4 | d > N−1: (W1)⇔(W2)_a and (W3)⇔(W4)_a for every a > 1 | [proved] (constructor A, unchecked) | constructor_A §2 P2 |
+| 4' | d > N−1: (W1) vs (W3) | open | constructor_A §8 |
+| 5a | (E1) in ℝ², d = 1, antisymmetric smooth K, every a > 1 | [proved] (constructor A, unchecked) | constructor_A §3 |
+| 5b | (E4) in ℝ², d = 1, symmetric smooth K, every a > 1 ("Example S") | [proved] (constructor A, unchecked) | constructor_A §4 |
+| 5c | (E3) in ℝ², d = 1 ("Example S°", concentric circles) | [conditional on the arc versions of constructor_A Lemmas 4.3–4.4 and cube/annulus crossing bounds] | constructor_A §5 |
+| 5d | (E2), cube half: (W2)_a ∧ ¬(W1) in ℝ², d = 1, symmetric smooth K ("Example R") | [proved] (constructor A, unchecked) | constructor_A §6.2 |
+| 5d' | (E2), ball half: (W4)_a ∧ ¬(W3) (circle version of R) | [conditional on X°, as 5c] | constructor_A §6.2 |
+| 5e | Lemma Q (dyadic martingale model), growth ≍ n^{1/4} (lower bound by construction, matching upper bound) | [proved] (constructor A, unchecked) | constructor_A §6 |
+| 6 | Examples for general N ≥ 2, d ≤ N−1 | open | constructor_A §8 |

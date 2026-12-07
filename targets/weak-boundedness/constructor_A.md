@@ -1,6 +1,6 @@
 # Constructor A — target `weak-boundedness` (N036 / P030-Q2)
 
-Version 2 (2026-12-07). Notation and the precise statement are those of `NOTE.md` §2. Throughout, for bounded Borel sets E, F,
+Version 3 (2026-12-07). Notation and the precise statement are those of `NOTE.md` §2. Throughout, for bounded Borel sets E, F,
 P_ε(E,F) := ⟨T_εχ_E, χ_F⟩ = ∫_F ∫_E 1_{|x−y|>ε} K(x,y) dμ(y) dμ(x), and Φ_ε(E) := P_ε(E,E).
 (Absolutely convergent: |K| ≤ C_Kε^{−d} on the domain and μ(E), μ(F) < ∞.)
 
@@ -15,11 +15,14 @@ P_ε(E,F) := ⟨T_εχ_E, χ_F⟩ = ∫_F ∫_E 1_{|x−y|>ε} K(x,y) dμ(y) dμ
 | P3 | N = 1 ⇒ all four conditions are equivalent | [proved] §2 |
 | E1 | N = 2, d = 1, every a > 1: explicit μ and smooth antisymmetric CZ kernel K with (W1),(W3) but not (W2)_a, not (W4)_a. Hence (W1)⇏(W2), (W1)⇏(W4), (W3)⇏(W2), (W3)⇏(W4) | [proved] §3 |
 | S | N = 2, d = 1, every a > 1: explicit μ and smooth symmetric CZ kernel with (W3),(W4)_a but not (W1), not (W2)_a. Hence (W3)⇏(W1), (W4)⇏(W1), (W4)⇏(W2) | [proved] §4 |
-| S° | circle version of S: (W1),(W2)_a but not (W3), not (W4)_a; would give (W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4) | [sketch] §5 |
-| Q | (W2)⇏(W1) and (W4)⇏(W3) follow from a dyadic martingale lemma (Lemma Q) via the digit calculus of §4 | [conditional on Lemma Q] §6; Lemma Q [heuristic, growth n^{1/4}] |
+| S° | circle version of S: (W1),(W2)_a but not (W3), not (W4)_a; gives (W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4) | [conditional on X°] §5, X° = arc versions of Lemmas 4.3–4.4 + cube/annulus crossing bounds |
+| Q | Lemma Q (dyadic martingale model of "(W2)-quantity bounded, (W1)-quantity large"), growth ≥ 7·10^{−4}n^{1/4}; and n^{1/4} is optimal | [proved] §6 |
+| R | N = 2, d = 1, every a > 1: symmetric smooth CZ kernel and μ with (W2)_a but not (W1) (built on Lemma Q). Hence (W2)⇏(W1) | [proved] §6.2 |
+| R° | circle version of R: (W4)_a ∧ ¬(W3), hence (W4)⇏(W3) | [conditional on X°] §6.2 |
 
-Diagram for N = 2, d = 1 (every a > 1). The four trivial pairs (Wi)⇒(Wi) hold. Of the 12 others: 7 non-implications are
-proved (E1, S), 3 more are sketched (S°), and (W2)⇒(W1), (W4)⇒(W3) are reduced to Lemma Q. We know no non-trivial
+Diagram for N = 2, d = 1 (every a > 1). The four trivial pairs (Wi)⇒(Wi) hold. Of the 12 others, 8 non-implications are
+proved (E1, S, R): (W1)⇏(W2), (W1)⇏(W4), (W3)⇏(W2), (W3)⇏(W4), (W3)⇏(W1), (W4)⇏(W1), (W4)⇏(W2), (W2)⇏(W1). The other 4,
+(W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4) (S°) and (W4)⇏(W3) (R°), depend only on X°, the circle versions of the same estimates. We know no non-trivial
 implication valid for d ≤ N−1; for d > N−1 the implications (W1)⇔(W2), (W3)⇔(W4) hold (P2), and cubes vs balls is open there.
 
 Main mechanism of E1: two parallel segments at distance 2η straddling a face of a cube (or the boundary of a huge ball), and a
@@ -297,7 +300,7 @@ depending on a.) [proved]
 Remark. The spine is what kills (W3)/(W4) for huge balls, which mimic the flat face (as in E1): such a ball contains
 L_k^− only, but 3B contains a spine of length ≈ k, while the self-interaction of one layer is at most 4k (Lemma 4.3(b)).
 
-## 5. Example S° (circles): (W1) ∧ (W2)_a ∧ ¬(W3) ∧ ¬(W4)_a — [sketch, not fully verified]
+## 5. Example S° (circles): (W1) ∧ (W2)_a ∧ ¬(W3) ∧ ¬(W4)_a — [conditional on X°, see the end of this section]
 
 Same as §4 with the two parallel layers replaced by two concentric circles of circumference 1 (radius ρ₀ = 1/(2π)) and radii
 ρ₀ ∓ η_k, carrying the complementary densities χ_{G_k}(τ) and χ_{G_k^c}(τ) in the arclength parameter τ ∈ [0,1), with
@@ -309,33 +312,107 @@ Same as §4 with the two parallel layers replaced by two concentric circles of c
   projected density is 1_D + f_O with D a union of ≤ 4 arcs and |O| ≤ 64(ρ₀η_k)^{1/2}; the analogue of the (W3) argument of §4.3
   (now with μ(AQ) ≳ min(side, 1) and the kernel inactive below scale 2^{−M_kk} ≫ k²(ρ₀η_k)^{1/2}) gives (W1) and (W2)_a.
 Missing for a full proof: the arc version of Lemma 4.3 and Lemma 4.4 with the curvature error terms, and the elementary
-cube/annulus crossing bounds. If completed this gives (W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4). [sketch]
+cube/annulus crossing bounds (together: X°). Given X°, this gives (W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4). [conditional on X°]
 
-## 6. The two diagonal pairs (W2)⇒(W1) and (W4)⇒(W3): reduction to a dyadic lemma — [conditional]
+## 6. The two diagonal pairs (W2)⇒(W1) and (W4)⇒(W3): a dyadic lemma and Example R
+
+### 6.1 Reduction and Lemma Q
 
 In §4 the failure of (W1) came together with the failure of (W2), because with complementary layers the (W2) quantity is
 B(1_I, θ) (θ := inner density) and the (W1) quantity is B(θ,θ). With the digit calculus of Lemma 4.2, a density θ that is a
 function of the block signs, and kernel amplitudes λ_i(x) (functions of the coarser block signs, smoothed at scale
-2^{−M(i−1)−5}, so |∇λ_i| ≲ 2^{Mi}) inserted into φ_{k,i}, one gets on every dyadic "node" interval J at level l (an atom of the
+2^{3−Mi}, so |∇λ_i| ≲ 2^{Mi}) inserted into φ_{k,i}, one gets on every dyadic "node" interval J at level l (an atom of the
 first l block signs), with θ_i := E[θ | s_1..s_i], θ_i − θ_{i−1} = d_is_i:
   B(1_J, θ1_J) = (4/π)|J|·E_J[Σ_{i>l} λ_i d_i] + small,  B(θ1_J, θ1_J) = (8/π)|J|·E_J[Σ_{i>l} λ_i θ_{i−1} d_i] + small.
 For cubes and flat complementary layers (no spine needed), (W2) reduces to the first quantity being O(|J|) uniformly over node
-intervals (general intervals split into node intervals plus adjacency terms, Lemma 4.3(c)), and ¬(W1) to the second being
-unbounded. Hence:
+intervals (general intervals: Lemma R2 below), and ¬(W1) to the second being unbounded. This leads to:
 
-**Lemma Q (smallest missing lemma, dyadic).** For every L there are n, a martingale θ_i = E[θ|F_i] on n fair signs with
-θ ∈ [0,1], θ_i − θ_{i−1} = d_is_i, and F_{i−1}-measurable λ_i ∈ [−1,1], such that
-  (a) |E[Σ_{i>l}λ_id_i | F_l]| ≤ 1 for all l and all atoms of F_l,  (b) E[Σ_{i=1}^n λ_iθ_{i−1}d_i] ≥ L.
-[open; heuristic construction below]. Lemma Q + the transference just described ⇒ (W2)⇏(W1) (flat layers) and, with the
-circles of §5, (W4)⇏(W3). [conditional on Lemma Q and on the transference estimates, which follow §4 line by line]
+**Lemma Q (dyadic model).** For every n ≥ 2^{10} there are a martingale θ_i = E[θ|F_i] (F_i := σ(s_1..s_i), s_l i.i.d. fair
+signs) with θ ∈ [0,1], θ_i − θ_{i−1} = d_is_i, and F_{i−1}-measurable λ_i ∈ [−1,1], such that
+  (a) |E[Σ_{i>l}λ_id_i | F_l]| ≤ 1 for all l and all atoms of F_l,  (b) E[Σ_{i=1}^n λ_iθ_{i−1}d_i] ≥ 7·10^{−4}·n^{1/4}.
 
-*Heuristic for Lemma Q (growth n^{1/4}).* Take θ := ½ + clip(d·Σ_{l≤n}s_l, [−¼,¼]) with d = 1/(16√n), r := ⌊1/d⌋,
-λ'_i := clip(r^{−1/2}Σ_{l=1}^{r}s_{i−l}, [−1,1]), b_i := E[λ'_id_i|F_{i−1−r}]/E[d_i|F_{i−1−r}], λ_i := (λ'_i − b_i)/2. Then
-E[λ_id_i|F_{i−1−r}] = 0 exactly, so in (a) only the r terms after l survive: |E_l Σ_{i>l}λ_id_i| ≤ rd ≤ 1 [proved for this
-choice]. Also E[θ_{i−1−r}λ_id_i] = 0, so (b) equals Σ_iE[(θ_{i−1}−θ_{i−1−r})λ_id_i] ≈ ½d²√r·E[X clip X]·n ≈ c·n^{1/4} (X ~ N(0,1)),
-up to the effect of the clipping, which has probability ≈ e^{−8} [error terms not estimated]. A Cauchy–Schwarz argument
-(E[θ_nA_n] = E⟨θ, M^A⟩ with A_m := Σ_{i≤m}λ_id_i, M^A_m := E_m A_n, and E⟨M^A⟩ ≲ E Σ|d_i| ≲ √n) shows n^{1/4} is the largest
-possible growth at fixed n, consistent with the heuristic. [heuristic]
+*Proof.* Let d := 1/(16√n), r := ⌊16√n⌋ (so rd ≤ 1 and r ≤ n/2), W_m := Σ_{l≤m}s_l, τ := min{m : |dW_m| ≥ ¼} (min ∅ := ∞),
+θ_m := ½ + dW_{m∧τ}. Then θ_m ∈ [¼−d, ¾+d] ⊂ [0,1] is a martingale with d_m = d·1{τ ≥ m}, and {τ ≥ m} ∈ F_{m−1}.
+For i > r put X_i := r^{−1/2}Σ_{l=1}^{r}s_{i−l}, λ'_i := clip(X_i, [−1,1]), b_i := E[λ'_id_i|F_{i−1−r}]/E[d_i|F_{i−1−r}]
+(b_i := 0 where the denominator vanishes; then d_i = 0 there), λ_i := (λ'_i − b_i)/2; for i ≤ r put λ_i := 0. Since b_i is a
+d_i-weighted average of λ'_i, |b_i| ≤ 1 and |λ_i| ≤ 1; and E[λ_id_i | F_{i−1−r}] = 0.
+(a) For i > l + r, E_l[λ_id_i] = E_l[E[λ_id_i|F_{i−1−r}]] = 0. So |E_lΣ_{i>l}λ_id_i| ≤ Σ_{i=l+1}^{l+r}d = rd ≤ 1.
+(b) Since E[θ_{i−1−r}λ_id_i] = 0, the sum equals Σ_{i>r}E[(θ_{i−1}−θ_{i−1−r})λ_id_i]. On {τ ≥ i} (where d_i ≠ 0),
+θ_{i−1}−θ_{i−1−r} = d√r X_i. So the sum is ½d²√r Σ_{i>r}(E[1{τ≥i}X_i clip X_i] − E[1{τ≥i}X_ib_i]). Now
+X clip X = min(X²,|X|) ≥ X² − X⁴/4 and E X_i² = 1, E X_i⁴ = 3 − 2/r, so E[X_i clip X_i] ≥ ¼, and
+E[1{τ<i}X_i clip X_i] ≤ E[1{τ<i}|X_i|] ≤ p^{1/2} with p := P(τ ≤ n). Also E[1{τ≥i}X_i | F_{i−1−r}] = −E[1{τ<i}X_i | F_{i−1−r}]
+(E[X_i|F_{i−1−r}] = 0), so |E[1{τ≥i}X_ib_i]| ≤ E[1{τ<i}|X_i|] ≤ p^{1/2}. By the maximal inequality for the simple random walk,
+p = P(max_{m≤n}|W_m| ≥ 1/(4d)) ≤ 2exp(−1/(32nd²)) = 2e^{−8}, so p^{1/2} ≤ 0.026. Hence the sum is
+≥ ½d²√r(n−r)(¼ − 0.052) ≥ 0.099·(256n)^{−1}·(16√n−1)^{1/2}·(n/2) ≥ 7·10^{−4}n^{1/4}. ∎ [proved]
+
+### 6.2 Example R (N = 2, d = 1, symmetric kernel): (W2)_a ∧ ¬(W1)
+
+*Data.* For each integer n ≥ 2^{10} take (θ, λ_i, d_i) from Lemma Q (on n signs). Let M_n be the least integer ≥ 12 with
+2^{M_n} ≥ 2^{14}n, η_n := 2^{−2M_nn}, Y_n := 10n². With M = M_n and the digit signs s_i(t) of §4.1 (i ≤ n), put
+θ(t) := θ(s_1(t),…,s_n(t)) ∈ [0,1] and λ_i(t) := λ_i(s_1(t),…,s_{i−1}(t)). A *level-l node* is a dyadic interval of length
+2^{−(Ml+2)} (l ≥ 1), or a unit interval (l = 0); λ_i is constant on level-(i−1) nodes. Let Λ_i := λ_i * ρ_{w_i}, w_i := 2^{3−Mi},
+ρ_w := w^{−1}ρ(·/w), ρ ∈ C_c^∞((−1,1)), ρ ≥ 0, ∫ρ = 1. Then |Λ_i| ≤ 1, |Λ_i'| ≤ 2‖ρ‖_∞/w_i ≤ ‖ρ‖_∞2^{Mi}, and Λ_i = λ_i outside
+the w_i-neighbourhood of the level-(i−1) node endpoints.
+*Kernel.* K(x,y) := Σ_nΣ_{i=1}^{n} 2^{M_ni}[φ_{n,i}(x)+φ_{n,i}(y)]Θ(2^{M_ni}(x−y)), φ_{n,i}(x) := ζ(x₂−Y_n)Λ_i(x₁)cos(2π2^{M_ni}x₁).
+The verification of §4.1 applies (|∇φ_{n,i}| ≤ (‖ζ'‖_∞+‖ρ‖_∞+2π)2^{M_ni}): K is a smooth symmetric CZ kernel, d = 1. [proved]
+*Measure.* μ₀ := Σ_n [θ(t)dt ⊗ δ_{Y_n−η_n} + (1−θ(t))dt ⊗ δ_{Y_n+η_n}], t ∈ I (no spine). Each layer has density ≤ 1 and each
+block mass 1, so μ₀(B(x,r)) ≤ 4r. [proved]
+*1D calculus.* B^ε(f,f') := Σ_i[∫Λ_ic_if'(θ_i^ε*f) + ∫Λ_ic_if(θ_i^ε*f')]. Lemma 4.3 holds verbatim, with f' = θ1_F allowed in
+(c), since its proof only uses |Λ_ic_i| ≤ 1 and 0 ≤ θ ≤ 1. Lemma 4.4 and (4.1) hold with f_E^− := θ·1{t : (t,Y_n−η_n) ∈ E},
+f_E^+ := (1−θ)·1{t : (t,Y_n+η_n) ∈ E}. [proved]
+
+**Lemma R1 (main terms).** Let J be a level-l node in I. For ε < 2^{−M n}/2,
+  B(1_J, θ1_J) = (4/π)|J|E_J[Σ_{i>l}λ_id_i] + e₁,  B(θ1_J, θ1_J) = (8/π)|J|E_J[Σ_{i>l}λ_iθ_{i−1}d_i] + e₂,  |e₁|,|e₂| ≤ n2^{12−M}|J|,
+where E_J is the average over J (on J the block signs of levels > l are i.i.d. fair). For general ε the first identity holds
+with Σ_{i>l} replaced by the sum over untruncated scales (2^{−Mi}/2 > ε) and an extra error ≤ 4|J| from the (at most one)
+partially truncated scale (Lemma 4.3(b)).
+*Proof.* Scales i ≤ l do not act inside J (|t−u| < |J| ≤ 2^{−Mi}/2). Fix i > l. Let Good be the set of t ∈ J such that
+[t−2^{1−Mi}, t+2^{1−Mi}] ⊂ J lies in one level-(i−1) node and dist(t, level-(i−1) endpoints) ≥ w_i. There are
+≤ 2|J|2^{M(i−1)+2} such endpoints in J̄, each excluding measure ≤ 20·2^{−Mi}, so |J\Good| ≤ 2^{8−M}|J|. On Good: Λ_i = λ_i,
+θ_i*1_J = 2, and θ_i*(θ1_J) = 2θ_{i−1} by Lemma 4.1 (on the window, θ(t−s) = P(t−s) with P 2^{−Mi}-periodic, and the mean of P
+over a period is E[θ|F_{i−1}] = θ_{i−1}). All integrands are ≤ 2, so up to errors ≤ 4·2^{8−M}|J| each,
+∫Λ_ic_iθ1_J(θ_i*1_J) ≈ 2∫_Jλ_ic_iθ, ∫Λ_ic_i1_J(θ_i*(θ1_J)) ≈ 2∫_Jλ_ic_iθ_{i−1}, ∫Λ_ic_iθ1_J(θ_i*(θ1_J)) ≈ 2∫_Jλ_ic_iθθ_{i−1}.
+By step (3) of Lemma 4.2, E[c_i | all block digits] = (2/π)s_i + O(2π2^{−M}); λ_i, θ, θ_{i−1} are functions of block digits, and
+E[s_iθ|F_{i−1}] = d_i, E[s_i|F_{i−1}] = 0. Hence the three integrals equal (2/π)|J|E_J[λ_id_i], 0, (2/π)|J|E_J[λ_iθ_{i−1}d_i],
+each up to 2π2^{−M}|J|. Per scale the total error is ≤ (8π + 2^{11})2^{−M}|J| ≤ 2^{12−M}|J|. ∎ [proved]
+
+**Lemma R2 (all intervals).** For every interval J ⊂ I and every ε > 0: |B^ε(1_J,θ1_J)| ≤ 33|J| and |B^ε(1_J,1_J)| ≤ 44|J|.
+*Proof.* (i) J a node: partial tail sums obey |E_J Σ_{l<i<m}λ_id_i| ≤ |E_JΣ_{i>l}λ_id_i| + |E_J E[Σ_{i≥m}λ_id_i | F_{m−1}]| ≤ 2 by
+Lemma Q(a); with Lemma R1 and n2^{12−M_n} ≤ 1/4, |B^ε(1_J,θ1_J)| ≤ (8/π + 1/4 + 4)|J| ≤ 8|J|.
+(ii) General J: let 𝒫 be the maximal nodes contained in J and l* their least level. A level-l piece (l > l*) has a parent that
+meets J without being contained in it, hence contains an endpoint of J; so level-l pieces have total length
+≤ 2·2^{−(M(l−1)+2)} ≤ 2^{1−M(l−1−l*)}|J| (J contains a level-l* node). Also |J| < 2^{−M(l*−1)} (J contains no level-(l*−1) node).
+By bilinearity B^ε(1_J,θ1_J) = Σ_P B^ε(1_P,θ1_P) + Σ_P B^ε(1_{J\P},θ1_P). The first sum is ≤ 8|J| by (i). In the second,
+for scales with |P|/4 ≤ 2^{−Mi} < 2|J| (at most l_P − l* + 1 of them) Lemma 4.3(b) gives ≤ 4|P| each, and for finer scales
+only the ≤ 2 endpoints of P matter, giving ≤ Σ_i 2^{5−Mi} ≤ 16|P|. Summing level by level (levels l*, l*+1 have total length
+≤ |J|), the second sum is ≤ 24|J| + |J|. So |B^ε(1_J,θ1_J)| ≤ 33|J|.
+(iii) B^ε(1_J,1_J) = Σ_i 2∫Λ_ic_i1_J(θ_i^ε*1_J). Away from the 2^{1−Mi}-neighbourhood of ∂J, θ_i^ε*1_J is a constant κ ∈ [0,2],
+and integration by parts gives |∫_{J'}Λ_ic_i| ≤ (π2^{Mi})^{−1}(2 + ∫_{J'}|Λ_i'|) ≤ (π2^{Mi})^{−1}(4 + 8|J|2^{M(i−1)}). So each scale
+contributes ≤ 21.1·2^{−Mi} + 10.2·2^{−M}|J|, and summing over 2^{−Mi} < 2|J| gives ≤ 44|J|. ∎ [proved]
+
+**Verification.** *¬(W1):* Q_n := I × [Y_n−1, Y_n] contains exactly the inner layer of block n, so for small ε
+Φ_ε(Q_n) = B(θ,θ) ≥ (8/π)·7·10^{−4}n^{1/4} − 1/4 (Lemmas R1, Q), while μ₀(AQ_n) ≤ 1 for fixed A and n large. [proved]
+*(W2)_a with A = 1:* fix a cube Q (side ℓ, horizontal projection J_Q) and a block n; put J := J_Q ∩ I, J_a := aJ_Q ∩ I.
+(α) Q contains neither layer of block n: contribution 0. (β) Q contains both layers: so does aQ, f_Q = 1_J, f_{aQ} = 1_{J_a},
+and by (4.1) and Lemmas R2, 4.3(c), |P_ε(aQ,Q)|_n| ≤ 44|J| + 66|J_a| + O(μ₀(aQ∩U_n)). (γ) Q contains exactly one layer: if
+ℓ < 4η_n/(a−1), all pairs of aQ × Q are closer than 2^{−M_nn}/2 for n ≥ n₀(a) and the contribution is 0; otherwise aQ extends
+≥ 2η_n beyond Q vertically, so it contains both layers over J_a, f_Q ∈ {θ1_J, (1−θ)1_J}, f_{aQ} = 1_{J_a}, and
+B^ε(1_{J_a}, θ1_J) = B^ε(1_J,θ1_J) + B^ε(1_{J_a\J},θ1_J) is ≤ 33|J| + 66|J_a| (also with 1−θ, adding Lemma R2's 44|J|).
+In (β), (γ), |J_a| ≤ μ₀(aQ∩U_n) (both layers over J_a lie in aQ, total density 1). Summing over n,
+|P_ε(aQ,Q)| = |P_ε(Q,aQ)| ≤ Cμ₀(aQ) with C depending only on a. [proved]
+
+**Conclusion R.** (W2)_a ⇏ (W1) for every a > 1 (N = 2, d = 1, symmetric smooth kernel). [proved]
+With the circles of §5 in place of the flat layers, the same construction gives (W4)_a ∧ ¬(W3). [conditional on X°]
+The growth is only ≈ (log(1/η))^{1/4}; by the upper bound below this is the best this mechanism can give.
+
+**Upper bound (n^{1/4} is optimal for this mechanism).** Under (a), |E Σ_{i=1}^nλ_iθ_{i−1}d_i| ≤ 1 + ½(1+2√n)^{1/2}.
+*Proof.* A_m := Σ_{i≤m}λ_id_i is predictable, A_0 = 0. Abel summation and E[A_m(θ_m−θ_{m−1})] = 0 give
+E Σθ_{m−1}(A_m−A_{m−1}) = E[θ_nA_n]. Let N_m := E_m[A_n] and R_m := N_m − A_m = E_m[A_n−A_m], so |R_m| ≤ 1 by (a). Then
+E[θ_nN_n] − θ_0N_0 = Σ_mE[Δθ_mΔN_m] ≤ (Var θ_n)^{1/2}(E(N_n−N_0)²)^{1/2} ≤ ½(E(N_n−N_0)²)^{1/2}, and |θ_0N_0| ≤ |E A_n| ≤ 1.
+Since ΔA_m is F_{m−1}-measurable, E[ΔN_mΔA_m] = 0, so E(N_n−N_0)² = ΣE[ΔN_mΔR_m] = ΣE[ΔA_mΔR_m] + ΣE[(ΔR_m)²]. Here
+|ΣE[ΔA_mΔR_m]| ≤ 2EΣ|d_m|, and from R_n² − R_0² = Σ[(ΔR_m)² + 2R_{m−1}ΔR_m] with E[R_{m−1}ΔR_m] = −E[R_{m−1}ΔA_m]:
+ΣE[(ΔR_m)²] ≤ 1 + 2EΣ|d_m|. Finally EΣ|d_m| ≤ (nΣE d_m²)^{1/2} ≤ (n/4)^{1/2}. ∎ [proved]
+So with n ≈ log₂(1/η)/M active scales, any example of this type has ratio O((log 1/η)^{1/4}); Lemma Q attains this order.
 
 ## 7. Numerics (evidence only)
 * `code_A/check_E1.py` (2 s): Lemma 3.1 identity I_j(t) = γ(2^{j+1}η)sin(2^jβt) matches quadrature to 3·10^{−12} (30 random

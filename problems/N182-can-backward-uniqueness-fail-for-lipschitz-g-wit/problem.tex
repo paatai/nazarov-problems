@@ -28,7 +28,11 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862, DOI 10.3934/krm.2022012 \cite{NZ}. Location: \S5 ``Discussion and open problems'', third paragraph, p.~18 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction)
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes, backward uniqueness can fail: for
+every $\gamma>0$ and $\varepsilon>0$ there are an injective, not boundedly invertible $A$ on $\ell^2$, a map $\mathcal G$ with
+$\mathcal G(0)=0$ and Lipschitz constant at most $\gamma$, and a solution $x$ with $\sup_t\|x(t)\|\le\varepsilon$ that coincides with
+the zero solution on some $[t',\infty)$ but not before; paper final (passed two independent paper audits) --- see the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -72,7 +76,7 @@ and if $A\ge0$ is injective and $\mathcal G$ is linear with small norm, or a $C^
 $C^1$ solutions).
 
 Audit record: \texttt{targets/backward-uniqueness/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Backward uniqueness and non-uniqueness for a
-degenerate evolution equation} (\texttt{paper/backward-uniqueness/main.pdf}; passed two independent paper audits).
+degenerate evolution equation} (\texttt{paper/backward-uniqueness/main.pdf}; paper final, passed two independent paper audits).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
