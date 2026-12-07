@@ -181,5 +181,6 @@ Both scripts run single-threaded. Their outputs are `code/check_numbers_output.t
   Evidence only.
 
 ## Status
-**Paper audit 1: PASS WITH MINOR REVISIONS** (R1 abstract equality case E = {u ≤ −δ}; R2 only the order η^{1−c} is sharp; R3 the one-atom
-bound needs 0 < m ≤ 1; all 16 beyond-the-list items VALID). Paper audit 2 (bc-ec3fab75…) running; revisions will be applied together after it.
+**Both paper audits PASS WITH MINOR REVISIONS** (audit 1: R1–R3; audit 2: R1–R3; all 16 beyond-the-list items VALID in both); revised in
+round 1 (see `REVISIONS.md`): `main.tex` md5 96191c6350debf3cba7814361d8c1290, `main.pdf` md5 ac44d2f3dc635eb4cbe85c6f58227730 (11 pp.).
+Confirmation of the inserted text by both auditors running.

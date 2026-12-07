@@ -1,4 +1,4 @@
-STATUS (2026-12-07 23:30 UTC): paper audit 2 COMPLETE. Verdict: PASS WITH MINOR REVISIONS (required changes R1–R3,
+STATUS (2026-12-07 23:15 UTC): paper audit 2 COMPLETE. Verdict: PASS WITH MINOR REVISIONS (required changes R1–R3,
 optional O1–O12).
 
 # Paper audit 2 (independent) — paper/disc-capacity
@@ -7,12 +7,13 @@ Author: Curated by Paata Ivanisvili. Role: paper auditor 2 of 2 (`targets/ROLES.
 
 Version audited: `paper/disc-capacity/main.tex` (md5 be9c19e6c1839627949bbcb626470a06), `main.pdf`, `STATUS.md`, `code/`.
 Sources: `targets/disc-capacity/` (`NOTE.md` with its closing fixes, `constructor_A.md`, `audit_hostile.md`, `blind_reconstruction.md`,
-`AUDIT.md`). I did not read `AUDIT_paper_1.md`. No git write command was run. Scratch files are only in `/tmp/audit2_build`,
-`/tmp/audit2_src` and `/tmp/audit2_num` (together well under 1 MB; all runs single-threaded).
+`AUDIT.md`). I did not read `AUDIT_paper_1.md`. No git write command was run. My scratch files are only in `/tmp/audit2_build`,
+`/tmp/audit2_num` and five files in `/tmp/audit2_src` (about 0.4 MB in total after removing PDFs and archives; all runs
+single-threaded).
 
 ## Summary
-- Mathematics: correct. I checked every proof line by line, §§6–8 in full detail. Nothing goes beyond the verified list except
-  the 16 items declared in `STATUS.md`, and all 16 are correct.
+- Mathematics: correct. I checked every proof line by line, §§6–8 in full detail. Besides the 16 items declared in `STATUS.md`
+  (all correct), only one phrase goes beyond the verified list: an overclaim of sharpness in §1.3 (R1).
 - Proposition C: fix 1 (the direction Λ ≤ L + ℓ), fix 2 (the corrected bound (b)) and fix 3 (the qualifier in (iii)) are applied
   correctly. The false form of C3(ii) appears nowhere. The constants 0.85 and 4^{1−c}/(1 − e^{−2c}) in (c) are correct.
 - Credit is as required: Theorem A known in substance, Theorem B routine, Proposition C and Lemma S new as far as we can tell.
@@ -37,7 +38,7 @@ Sources: `targets/disc-capacity/` (`NOTE.md` with its closing fixes, `constructo
 
 ### Section 6 (focus)
 - **Lemma C0.** P(a,ζ) ≤ (1+|a|)/(1−|a|) = q gives f ≥ 0. The mass is m + m(q − 1) = mq. For z ∈ 𝔻: ∫log|z−ζ| dσ = 0 (Jensen);
-  on 𝕋, |z−ζ| = |1 − z̄ζ|, which is harmonic in ζ near 𝔻̄, so the Poisson integral at a is log|1 − āz|. Continuity of U_ν
+  on 𝕋, |z−ζ| = |1 − z̄ζ|, and log|1 − z̄ζ| is harmonic in ζ near 𝔻̄, so the Poisson integral at a is log|1 − āz|. Continuity of U_ν
   (bounded density) extends the identity to 𝔻̄. Correct.
 - **Lemma 6.1 (new proof, STATUS item 6).** Comparing Riesz measures on 𝔻 gives μ|_𝔻 = mδ_a. Then U_{μ₁} = M − m log|1 − āz| on 𝔻
   (both harmonic; equality at a by continuity). Expanding log|z−ζ| for |ζ| ≥ 1 (dominated by Σ|z|^k/k) and comparing holomorphic
@@ -131,7 +132,7 @@ Sources: `targets/disc-capacity/` (`NOTE.md` with its closing fixes, `constructo
 3. Remark 3.2(b). VALID. (F1) with upper semicontinuity of u gives one direction; the other is non-thinness of the connected set
    𝔻 at points of 𝕋 ([Ra, Theorem 3.8.3]).
 4. Proofs of Lemma 3.3. VALID.
-   - (i) is a chain of trivial implications; for Q_log ⟹ Q_δ₀ use (δ₀/log(1/cap E))^{1−c} ≥ (cap E)^ε for small cap E.
+   - (i) is a chain of trivial implications; for Q_log ⟹ Q_δ₀ use κ(δ₀/log(1/cap E))^{1−c} ≥ (cap E)^ε for small cap E.
    - (ii) splits into the cases cap A_δ ≤ κ and cap A_δ > κ (then cap A_{cδ} ≥ cap A_δ > κ ≥ (cap E)^{c+ε}).
    - (iii) is the scaling of Remark 3.2(c) with λ = δ₀/δ.
 5. Lemmas 2.1–2.3 and the decay in (F2). VALID (see Duty 1).
@@ -139,7 +140,7 @@ Sources: `targets/disc-capacity/` (`NOTE.md` with its closing fixes, `constructo
 7. Proposition C(c) and the last sentence of (iii). VALID; the last "≍" should carry the subscript c (O3).
 8. Remark 4.3. VALID for the declared items.
    - Monotonicity of t/V_𝔻(A_t): apply Theorem A with δ = t₂, E = A_{t₂}, c = t₁/t₂.
-   - In dimension one Cap_𝔻 is the condenser capacity.
+   - In dimension one Cap_𝔻 is the condenser capacity, up to the normalization of dd^c.
    - The factors (1−c)/c versus 1/c are compared correctly (s = cδ, t = (1−c)δ).
    - "Not found in print" is stated as a search result.
 9. Remark 5.2(a), (b). VALID. For u = m log|z|, cap A_{cδ} = (cap A_δ)^c, so the constant 1 cannot be improved.
@@ -165,8 +166,7 @@ Sources: `targets/disc-capacity/` (`NOTE.md` with its closing fixes, `constructo
     (log(1/|E|))^{1−c}") support the paper's statements; the wording in §1.1 and Remark 6.3 is looser than the source (O7, O2).
 - **[Ra].**
   - Theorem 2.3.1 (the maximum principle in the form (F1)) and Theorem 3.8.3 (connected sets are non-thin at points of their
-    closure) agree with secondary sources that quote Ransford's numbering. I could not open the book itself, since the
-    publisher's pages were behind a client challenge.
+    closure) agree with secondary sources that quote Ransford's numbering. I did not have access to the book itself.
   - §3.7 (the generalized Laplacian; U_μ has Riesz measure μ) and Ch. 5 (capacity; a disc of radius R has capacity R) are cited
     by section and fit the book's structure.
   - The convention that the constant −∞ is subharmonic matches Ransford's definition (upper semicontinuous into [−∞, ∞) with
@@ -234,7 +234,7 @@ These do not use the paper's code. Capacities come from the radius of Δ(a,ρ), 
 - Name scan of `main.tex`, `STATUS.md` and `code/` (case-insensitive, company, lab and product names): the only hits are the
   required acknowledgment sentence and a false positive ("Mathematical Society" in [Ra]). The [Iv] entry uses "Curated by Paata
   Ivanisvili", as required for the project's own papers.
-- No repeated words or similar typos in the PDF text.
+- A scan of the PDF text found no repeated words.
 - Verdict: PASS.
 
 ## Duty 6 — writing quality
@@ -260,6 +260,8 @@ These do not use the paper's code. Capacities come from the radius of Δ(a,ρ), 
   - Replace: `S.~Benelkourchi, V.~Guedj and A.~Zeriahi, \emph{Plurisubharmonic functions with weak singularities}, arXiv:0802.3265, 2008.`
   - With: `S.~Benelkourchi, V.~Guedj and A.~Zeriahi, \emph{Plurisubharmonic functions with weak singularities}, in: Complex analysis and digital geometry, Acta Univ. Upsaliensis Skr. Uppsala Univ. C Organ. Hist. 86, Uppsala Universitet, Uppsala, 2009, pp.~57--74; arXiv:0802.3265.`
   - The citation "[BGZ, Corollary 2.5, inequality (2.1)]" needs no change; the numbering is the same in both versions.
+- Each text to be replaced in R1–R3 and O1–O10 occurs exactly once in `main.tex`. A scratch copy with all of R1–R3 and O1–O10
+  applied (`/tmp/audit2_build/patched`) builds in three passes with no warnings and no overfull boxes, still 11 pages.
 
 ## Optional changes
 - **O1** (abstract). `this factor is sharp.` → `this order is sharp.`
@@ -284,8 +286,9 @@ These do not use the paper's code. Capacities come from the radius of Δ(a,ρ), 
 - **O11** (code). In `code/check_numbers.py` (comment line 148, label line 161) replace "Remark 6.3" by "Remark 6.4" and
   regenerate `check_numbers_output.txt`.
 - **O12** (`STATUS.md`, not the paper).
-  - In lines 152–153 replace `(Ch. II "Weighted Potentials"; §5 contains the Green-potential results used in (F3))` by
-    `(Ch. II "Recovery of Measures, Green Functions and Balayage", §5 "Green Potentials"; Ch. I is "Weighted Potentials")`.
+  - In the parenthesis of lines 152–153 replace `(Ch. II "Weighted Potentials"; §5 contains the Green-potential results used
+    in (F3))` by `(Ch. II "Recovery of Measures, Green Functions and Balayage", §5 "Green Potentials"; Ch. I is "Weighted
+    Potentials")`.
   - Line 147 may add that the journal's article page gives pp. 44–58.
 
 VERDICT: PASS WITH MINOR REVISIONS — required changes R1, R2, R3 (exact replacement text above); optional O1–O12.
