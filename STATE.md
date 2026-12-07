@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - sqg-gradient-growth (N165): writer running (bc-c97fc14d…).
-- disc-capacity (N147): writer running (bc-a66def27…; short paper).
+- disc-capacity (N147): paper written (11 pp.; 16 beyond-the-list items); paper audits running (bc-a170a1cc…, bc-ec3fab75…).
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -168,7 +168,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Twelfth wave (launched 10:46 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - disc-capacity (P026-Q2 / N147, BNS disc version with capacity): **N147 PARTIAL (modest)** (hostile + blind; 14:15 PT): precise form Q-δ₀
   (faithful; open near 𝕋); Green capacity exact and sharp (known in substance, Kołodziej 2005); log capacity away from 𝕋 (routine); Möbius
-  obstruction to uniform and fixed-δ versions and the one-atom bound (new AFAWCT); ledger C3(ii) corrected. Paper writer running (bc-a66def27…).
+  obstruction to uniform and fixed-δ versions and the one-atom bound (new AFAWCT); ledger C3(ii) corrected. Paper written (11 pp.); paper audits running.
 - sqg-gradient-growth (P039-Q2 / N165, gradient growth in critical SQG): **N165 PARTIAL** (hostile + blind; 14:42 PT): Theorem 3 —
   G(M) > 1 for M > 32/3, exact initial rate M/8 − 4/3 (unconditional; first lower bound AFAWCT); G ≡ 1 for M ≤ 0.060839 (known in substance);
   G_𝕋 → ∞ conditional on Drivas–Elgindi–Jeong arXiv v3 (unrefereed correction; topological step sketched); Type-I ⇒ polynomial. Open: true
