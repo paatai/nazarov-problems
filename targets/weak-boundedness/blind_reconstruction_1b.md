@@ -86,3 +86,21 @@ n/h_n ≥ 2Aa(1/(8h_n)+2) + 4. Then ⟨T_εχ_{aB_n},χ_{B_n}⟩ = J_n exactly a
 **(f) Uniformity in a.** The same (μ, K) works for every a > 1 simultaneously (only n_0 depends on a).
 **Verdict for (E1): VALID (reconstructed).** Remaining caveat: none found; the proof uses only Fubini, the mean value
 theorem, an exact Fourier identity and the lacunary 4th-moment count.
+
+### 3. Construction for (S)  [reconstructed ~12:45 UTC; verification in §4]
+Heuristic: on a horizontal strip, a square of side ≫ h cuts a *contiguous block of lines over one common interval*,
+exactly like a half-plane; a disc can imitate this only with a mismatch m between the cut intervals costing radius
+R ≳ m²/h. So make the bad configuration a half-plane-type cut and make huge discs cheap by a "ballast" line.
+Same M = 4, χ as in §1; c := 1/12.
+**Pieces.** For n ≥ 2: h_n = M^{−n}/4, L_n ∈ ℤ large (L_n ≥ n), X_n ∈ ℤ; three horizontal lines over s ∈ [X_n, X_n+L_n]
+at heights L_n + η, η ∈ {−h_n, h_n, 3h_n}, called L_1, L_2, L_3, with densities (w.r.t. ds)
+  ρ_1 = c,  ρ_2 = f_n := c·1_{G_n}(s),  ρ_3 = c − f_n,
+  G_n = {s : S_n(s) > 0} (1-periodic),  S_n(s) = Σ_{k=1}^{n} β_k cos(2πM^k s),
+  β_k = β_k(2h_n),  β_k(d) := ∫_ℝ χ(√(v² + (M^k d)²)) (1 + cos 2πv) dv.
+**Ballast.** ℓ_0 = ℝ×{0} with density 1/4. Pieces are placed far apart horizontally (separation S_m between piece m
+and all pieces of smaller index with S_m ≥ 4m Σ_{j≤m} L_j + 100).
+**Kernel (symmetric).** K^{(n)}(x,y) = Σ_{k=1}^{n} M^k χ(M^k|x−y|) (cos 2πM^k x_1 + cos 2πM^k y_1);
+  K(x,y) = Σ_n φ_n(x) φ_n(y) K^{(n)}(x,y), with φ_n ∈ C^∞, 0 ≤ φ_n ≤ 1, φ_n = 1 on the 1-neighbourhood of piece n,
+  supp φ_n in its 2-neighbourhood, |∇φ_n| ≤ 2 (supports pairwise disjoint and disjoint from ℓ_0 since L_n ≥ 3).
+**Bad squares** (coordinates relative to the base point (X_n + ⌊L_n/2⌋, L_n), an integer shift in x_1):
+  Q_{12} = [0,1]×[2h−1, 2h] (cuts L_1 ∪ L_2 over I = [0,1]),  Q_3 = [0,1]×[2h, 1+2h] (cuts L_3 alone over I).

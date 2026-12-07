@@ -21,7 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), turan-small-sets (22), two-point-bellman (12), zygmund-union (16).
 
 ## Papers in progress
-- schwartz-interpolation (N163): paper audits 1, 2: PASS WITH MINOR REVISIONS; reviser running (bc-bcb52e95…); paper written (20 pp.; 03:54 PT); paper audits 1, 2 running (bc-7d69ed9a…, bc-9fdd38ff…); 14 beyond-the-list items split for blind checks.
+- schwartz-interpolation (N163): paper (20 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS; revisions applied (04:43 PT; main.tex md5 3fd4b061…; flagged strengthening: new Remark 8.2, closed-graph argument — clause (i) alone implies (iii) for separated pairs); re-reviews running.
 - sparse-matrix-weights (N031): paper being revised to add the d ≥ 3 theorem (bc-f502e09d…); then two paper audits.
 
 ## Fourth wave (launched 09:10 PT) — closed

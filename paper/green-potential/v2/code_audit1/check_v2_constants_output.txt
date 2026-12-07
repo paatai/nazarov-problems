@@ -1,0 +1,89 @@
+PASS Lemma 8.7 (i)-(iv) exact, N=1..300
+PASS right end of B_1 < 1  0.7578125
+PASS 2 ell_N/u_N = (128/c0)(3/8)^N exact
+PASS sum |A_N|/a_N <= 514.1  514.0418959
+PASS sum |B_N|/b_N <= 145  144.8686169
+PASS total <= 2.81e5  280909.0698
+PASS int u^{-1} dm <= 9e4  89416.13403
+   (dip sum exactly = 223948.8 )
+PASS C_V <= 722  721.987973
+PASS 9^(1-alpha) = 9/4
+PASS max_M C_V(9/4)^M a_M at M=2, <= 2.2845  2.284415071
+PASS sum (2b_M+8 kappa 4^-M) <= 0.0750  0.07495093791
+PASS B_uv^2 <= 4.585  4.584018377
+PASS sum N^2(3/8)^N = 264/125
+PASS sum lambda_N a_N/ell_N <= 61.59  61.58592
+PASS lambda_N a_N/ell_N = (4 kappa/c0) N^2 (3/8)^N
+PASS sum 2 b_N <= 0.0483  0.04828427125
+PASS u_N|D_N| <= (c0^3/512) 108^-N exact, N<=400
+PASS sum u_N|D_N| < 1e-13  4.7115e-14
+PASS sum_{M<N} 2^-M + 4^N sum_{M>N} 8^-M <= 8/7 (exact)
+PASS (9/5)*16*(8/7) = 1152/35
+PASS B_wu^2 <= 45.01  45.00386924
+PASS 4.585+45.01+kappa^2 <= 49.6
+PASS B_uv^2+B_wu^2+kappa^2 actual  49.58798762
+PASS Xi_13/8^13 < 0.0184 <= 1/25  0.018337299
+PASS Xi_12/8^12 > 1/25 (threshold 13 is sharp for this bound)  0.041545122
+PASS Xi_N/8^N decreasing for N>=2 (to 500)
+PASS N^2(3/8)^N decreasing for N>=2
+PASS gamma_1 <= 8.3e-10  8.21036e-10
+PASS gamma_2 <= 1e-21 (N>=13)  2.02106e-22
+PASS theta_a >= 1-1e-9  9.57876e-10
+PASS theta_b >= 0.5909  0.5909384566
+PASS theta_d >= 0.8677  0.8677473386
+PASS theta_a theta_b theta_d >= 0.5127  0.5127852724
+PASS theta_b = 1 - (625 pi/192)/25 identity
+PASS u_N (2 pi rho/3)(3/2)^N = gamma_2
+PASS 8^N/25 <= (pi rho^2/225) * 9*8^N/(pi rho^2)
+PASS eps_N/16 <= (25 pi/(512 sqrt2)) * (32 sqrt2/(25 pi)) eps_N
+PASS (1/25)*(25 pi/16)=pi/16 ok
+   c_star = 1.1709647e-8
+PASS W~(zeta_0) <= 0.583  0.5829577951
+PASS V~(zeta_0) <= 0.3284  0.3283098862
+PASS (9/5)*16*(8/7)=1152/35 and 16*(8/7)=128/7
+PASS X >= 3.1998 eta/lambda  3.199853679
+PASS X <= 2.3e-4  0.00022865
+PASS G_H >= 1.5995 eta/lambda >= 3/2  1.5995611
+PASS c_5 >= 2.29e-3  0.002299184
+PASS C_up <= 3.05e5  304029.88
+PASS 1/4 * 96 = 24
+PASS X >= 1130 in Delta  1130.718
+PASS 1/2 log(1+1130) >= 3.515  3.5154287
+PASS 3.515*pi/(400*1.1025) >= 1/40  0.025040132
+PASS arcsin(1/20) < pi/12
+PASS [0.95r,1.05r] in [4 lam eps, rho lam |G|] for r in [8 lam eps, rho lam|G|/2]
+PASS eps_N <= d/14: c0 3^-N <= 1
+PASS 3^(2-alpha) = 9/2
+PASS c82 >= 4.0e-13  4.0167977e-13
+PASS c83 >= 5.46e-3  0.0054652968
+PASS c85 >= 2.0e-12  2.0449312e-12
+PASS c86 >= 6.6e-17  6.657784e-17
+PASS (3/2)(16/25)(3/8)(1/9)=1/25
+PASS (81/4)^k (2/9)^k 9^-k = 2^-k
+PASS (3/2)(1/25)*2log3 = (3/25) log 3
+PASS (3 pi/4)(pi/3)(2 log3) = pi^2 log3/2
+PASS (pi/2)(pi/32)/9 = pi^2/576
+PASS int_{pi/4}^{3pi/4} sin^2 = pi/4+1/2
+PASS 32 eps_N <= rho 3^-N: 16 c0 3^-N <= 1
+PASS R/R0 = 9^N/(6 c0) >= 9^N (k=0)
+PASS R/(16 lam eps) = 9^N/(24 c0) >= 9^N (k=0)
+PASS R/R0 = 9^N 3^-k/(6c0) exact (N=13,k=0)
+PASS R/(16 lam eps)= 9^N 3^-k/(24 c0) exact
+PASS (3/8)R^2 lower bound: (1-(R0/R)^2)/2 >= 3/8
+PASS |S'| >= pi R^2/32: (pi/6)(R^2/4 - (8 lam eps)^2) >= pi R^2/32
+PASS ratio (8.2) from displayed: >= 1.2e-12  1.21803e-12
+PASS ratio (8.3) from displayed: >= 9.3e-3  0.00936535
+PASS ratio (8.5) from displayed: >= 3.4e-12  3.43053e-12
+INFO ratio (8.5) from displayed c85>=2.0e-12, W~<=0.583: 3.43053e-12 < 3.5e-12 (so the constructor's 3.5e-12 does not follow from the displayed numbers; 3.4e-12 does)
+PASS ratio (8.6) from displayed: >= 2.0e-16  2.00974e-16
+INFO ratio (8.3) if only c83>=5.4e-3 were displayed: 0.00926244 < 9.3e-3 (so displaying c83>=5.46e-3 is needed)
+   actual ratios: 1.22348e-12 0.00937512 3.50785e-12 2.0279e-16
+PASS lambda_N/(2 eps_N) = (8/c0^2)(9/8)^N exact
+PASS |A_N| = 25/8 lambda_N ; /(2pi) = 25/(16 pi) lambda
+PASS dip total length (2^N-1) 2 ell_N < (c0/2) 12^-N exact, N<=400
+PASS 5 lam eps_N <= ell_N (Phi^{-1}(I') in D_z), N<=400
+PASS other smeared atoms: 2 c0 lam 3^-N - lam eps > 5 lam eps
+PASS h <= 4 lam eps <= 1 and <= pi/2
+   S3 lower bound at N=1: 58208.8
+
+FAILED: none

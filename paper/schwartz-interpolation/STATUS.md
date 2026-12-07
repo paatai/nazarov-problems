@@ -17,7 +17,9 @@
   - The synthesis map 𝔯(Λ ⊔ M) → 𝒮 is continuous (iii), with polynomial bounds ‖a_λ‖_{H_s} ≤ C(1+|λ|)^N (ii).
   - The formula also holds on H_{s′}, converging unconditionally in H_s (iv).
   - For separated pairs this is equivalent to the range of the sampling map being complemented in 𝔯(Γ) (Theorem 1.2). This proves
-    the Cassese–Ramos conjecture [CR, Conjecture 4.5], "KNS-frame".
+    the Cassese–Ramos conjecture [CR, Conjecture 4.5], "KNS-frame". For separated pairs, (i) alone already implies (iii)
+    (Remark 8.2, added in the revision; flagged for both referees), so (i) alone is equivalent to complementedness, as the abstract
+    says.
   - The proof is not constructive.
   - **Open:** a tame version with controlled loss s′ − s (Question 10.1), explicit dual functions (Question 10.2), and critical
     pairs (Question 10.3).
@@ -38,7 +40,8 @@
     - It does not follow the constructor's route, which replaces the additive constant by D_δΦ(1).
     - Both routes were found valid: the constructor's by hostile audit 2, and the homogeneous replacement by the level-2 blind
       reconstruction (AUDIT caveat (ii)).
-    - Remark 5.5 lists the three changes from KNS §6.1.
+    - Remark 5.5 lists the three changes from KNS §6.1; only changes (1) and (2) are needed for uniformity, since KNS Claim 6.1
+      already holds uniformly over 𝔠_θ (audit 2, R1).
   - The class 𝔠_θ is defined with Φ(0) = 0 (AUDIT caveat (i)).
   - §9, on the Cassese–Ramos example, makes hostile audit 1's finding analytic. That audit found that the proof fails there at
     exactly two steps, the regularity clause and the analogue of Lemma B, the second with a numerical ratio of about 0.7 τ^{−1/2}.
@@ -57,11 +60,11 @@ Numbering is as in the compiled paper.
 | Item | Statement | Status |
 |---|---|---|
 | §1.1, Remark 3.1 | Verbatim KNS quote and location; norm misprint in KNS Def. 1.5 (both versions) | from the source; misprint and the §6.1 evidence noted in NOTE.md. BEYOND: the extra evidence from KNS §6.3, and the remark that both versions have it (checked by me in both PDFs) |
-| Thm 1.1 (i), (ii), (iv) | S-independent a_λ, b_μ ∈ 𝒮; absolute 𝒮-convergence; polynomial bounds; formula on H_{s′} converging in H_s | verified (Main Theorem; C1 = Prop. 2.2). BEYOND: the explicit exponent N = ⌈((2s′−1)max(p,q)+1)/2⌉ |
+| Thm 1.1 (i), (ii), (iv) | S-independent a_λ, b_μ ∈ 𝒮; absolute 𝒮-convergence; polynomial bounds; formula on H_{s′} converging in H_s | verified (Main Theorem; C1 = Prop. 2.2). BEYOND: the explicit exponent N = ((2s′−1)max(p,q)+1)/2 |
 | Thm 1.1 (iii) | Continuous synthesis map 𝔯(Λ ⊔ M) → 𝒮, also for non-separated pairs | verified for separated pairs; the restriction argument for non-separated pairs (R1 plus zero functions) is BEYOND, but routine |
 | Thm 1.2 | For separated pairs, T(𝒮) is complemented in 𝔯(Γ); this is [CR, Conj. 4.5] | verified (Main Theorem, equivalent form; C8) |
 | Def. 2.1, Lemmas 2.2–2.4 | (DN), (Ω); invariance under change of fundamental system and isomorphism; 𝔰 has (DN) (k₀ = 1) and (Ω) (Hölder); 𝒮 ≅ 𝔰 [ReSi, Thm V.13] | standard (level-2 fact S4); the written proofs of Lemmas 2.2 and 2.3 are BEYOND |
-| Thm 2.5 | Splitting theorem for Fréchet–Hilbert spaces [MV, Thm 30.1]; nuclear case after Vogt–Wagner | cited; wording checked by hostile audit 1 (fix F3); hypotheses verified (C3) |
+| Thm 2.5 | Splitting theorem for Fréchet–Hilbert spaces [MV, Thm 30.1]; nuclear case from the Vogt–Wagner lifting theorem [VW, Satz 1.4] with [V77] (audit 1, R2) | cited; wording checked by hostile audit 1 (fix F3); hypotheses verified (C3) |
 | Lemma 2.6 | Sequence K-functional: ½Σ min(ω₀, τ²ω₁)\|y\|² ≤ K² ≤ 2Σ min(…)\|y\|² | standard; used in the verified Thm 5.2. BEYOND: the two-sided form with constants ½ and 2 |
 | Lemmas 3.2–3.4 | 𝓗, H_s Hilbert; point evaluations ≤ √(2π)‖f‖_{H_s}; C_c^∞ dense in H_s; ∩H_s = 𝒮 with the same topology | standard (level-2 facts F2, S1, S2); written proofs BEYOND |
 | Def. 3.5, Lemma 3.6, Thm 3.7, Cor. 3.8, Lemma 3.9 | KNS Def. 1.6, Claim 1.7, Theorem 1.8 with regularity clause, Lemma 3.1 | cited; statements checked in the journal PDF, arXiv PDF and TeX |
@@ -80,6 +83,7 @@ Numbering is as in the compiled paper.
 | Thm 7.2 | (k₀, m)-K-closedness for all s₀ ≤ k₀ < m | verified (Thm 5.2). BEYOND: the explicit constant C₆ |
 | §8 | Proofs of Theorems 1.2 and 1.1 | verified (Main Theorem; R1) |
 | Remark 8.1 | Extension to the dilation-invariant condition A^{1/p}B^{1/q} < ½ of KNS Remark 1.4 | BEYOND |
+| Remark 8.2 | For separated pairs, (i) of Thm 1.1 implies (iii) (closed graph theorem, Gaussian test functions, σ_Γ < ∞) | NEW in the revision (audit 1, R4 option (b)); needs confirmation by both referees (item 15 below) |
 | §9 (a)–(c) | Analogues in the 𝒟([0,2π]) example: frame bounds at every level, range ≅ 𝔰 with (DN) and (Ω), analogue of Thm 5.4 | from [CR, §6.2] and hostile audit 1 |
 | Prop. 9.1 | u_N = sin^{2N}(x/2) ∈ H₀^{2N} \ 𝒟 with finitely supported Gu_N; so no q_s is a norm, the quotient lacks (DN), and X_CR is not complemented | non-complementedness is [CR, §6.2]; the failure of the regularity clause was found by hostile audit 1. BEYOND: this explicit proof |
 | Prop. 9.2 | u = sin x·1_{[0,2π]}: K(τ, Gu) ≤ √2 τ, while K(τ, u; H₀¹, H₀²) ≥ ¼τ^{1/2} for 0 < τ ≤ 1 | BEYOND (hostile audit 1 had the rate τ^{−1/2} numerically only) |
@@ -104,7 +108,7 @@ Numbering is as in the compiled paper.
    subspaces) and Lemma 2.3 (𝔰 has (DN) with k₀ = 1 and m = 2k − 1, and (Ω) by Hölder). Both are standard; the proofs are written
    out here.
 7. Theorem 1.1(iii) for non-separated pairs (restriction 𝔯(Λ ⊔ M) → 𝔯(Λ′ ⊔ M′)), and the explicit exponent
-   N = ⌈((2s′−1)max(p,q)+1)/2⌉ in Theorem 1.1(ii).
+   N = ((2s′−1)max(p,q)+1)/2 in Theorem 1.1(ii).
 8. Theorem 5.4 as written, via the blind level-2 route:
    - the parameters ε = (1−2α)/2 and σ = ((1+2α)/(4α))^{1/3};
    - the choice of K by (K1)–(K3);
@@ -126,9 +130,11 @@ Numbering is as in the compiled paper.
     auxiliary points at the single level k₀.
 14. Remark 3.1's additional evidence for the misprint: the weights in KNS §6.3 (the final display of §6.1 is already cited in
     NOTE.md). Both versions of KNS print the same norm.
+15. Remark 8.2 (added in the revision, from audit 1's R4 option (b)): for separated pairs, clause (i) of Theorem 1.1 implies
+    clause (iii). Hence (i) alone is equivalent to complementedness, as the abstract says. To be confirmed by both referees.
 
 ## References
-Fifteen items.
+Sixteen items ([Pi] added in the revision, audit 1's O2).
 - Checked against sources downloaded to /tmp (not in the repository):
   - [KNS]: the journal PDF (J. Math. Phys. Anal. Geom. 21 (2025), no. 1, 84–130, doi:10.15407/mag21.01.04; header of the PDF) and
     the arXiv PDF (arXiv:2306.14013, the only version, per the arXiv API).
@@ -146,7 +152,9 @@ Fifteen items.
     - the bibliography entry of [PST] (their [40]).
 - Bibliographic data checked on Crossref: [RV] Publ. IHÉS 129 (2019) 51–81; [RS1] JEMS 24 (2022), no. 12, 4327–4351; [RS2] Anal.
   PDE 16 (2023), no. 10, 2327–2384; [Ra] 9ECM, EMS Press 2026, 975–990; [VW] Studia Math. 67 (1980), no. 3, 225–240; [V77]
-  Math. Z. 155 (1977) 109–117; [PV] Math. Z. 219 (1995) 141–161.
+  Math. Z. 155 (1977) 109–117; [PV] Math. Z. 219 (1995) 141–161; [Pi] Pacific J. Math. 155 (1992), no. 2, 341–368. That [Pi]
+  defines "K-closed" by K_t(x; S₀, S₁) ≤ C K_t(x; A₀, A₁) was checked in the paper's text on the publisher's site; Janson,
+  Ark. Mat. 31 (1993) 307–338, Remark 2.1, credits the term to Pisier.
 - Checked with the arXiv API (authors, title, year): [BBRSS] arXiv:2512.18677; [Ly] arXiv:2509.17600.
 - [MV] Theorem 30.1 (Fréchet–Hilbert splitting theorem) and Chapters 28–29:
   - the wording follows hostile audit 1's check against Meise–Vogt 30.1 and Vogt's survey, Theorems 6.1–6.2 (`audit_hostile_1.md`),
@@ -170,10 +178,21 @@ checks pass. Evidence only; every checked statement is proved in the paper. It c
   (‖u₀‖_{H¹} + τ‖u₁‖_{H²})/τ^{1/2} → 5.02, so the rate τ^{1/2} in Proposition 9.2 is sharp.
 
 ## Status
-**Paper audits 1 and 2 running.**
-- Current files: `main.tex` md5 9390415e68e3c63ea84512611eef34ff and `main.pdf` md5 9ccda7cb32ce3cac9aecbebf48350344 (20 pp.),
-  plus `STATUS.md`, `code/check_elementary.py` and `code/check_elementary.txt`.
-- The writer ran no git write command.
+**Revisions applied (`REVISIONS.md`); awaiting confirmation by both referees.**
+- Current files: `main.tex` md5 3fd4b061f80db89b2baa4704ecdea1f5 and `main.pdf` md5 0b39d05307f189723c2973d69e16b929 (20 pp.),
+  plus `STATUS.md`, `REVISIONS.md`, `code/check_elementary.py` and `code/check_elementary.txt` (code unchanged).
+- Every required change of both audits is applied: audit 1 R1–R4 and audit 2 R1–R2.
+  - R4 was done by option (b), adding the closed-graph argument as the new Remark 8.2 with a pointer in §1.2; the abstract is
+    unchanged.
+  - Remark 8.2 is a strengthening, flagged for both referees: for separated pairs, (i) alone implies (iii).
+- Optional changes:
+  - Applied: audit 1's O1 and O2 (Pisier credit for "K-closed", new reference [Pi]), and audit 2's O2 and O3.
+  - Applied in part: audit 2's O1, wording only; its added reverse inequality would be a new statement.
+  - Audit 2's O4 is superseded by audit 1's R2.
+- Rebuilt in /tmp with three pdflatex passes: no warnings, no undefined references, no over- or underfull boxes.
+  - The metadata, the author line and the acknowledgment line are unchanged.
+  - The paper directory contains no auxiliary files.
+- Neither the writer nor the reviser ran a git write command.
 
 ## Audits
 - 2026-12-07 03:54 PT: paper audit 1 (bc-7d69ed9a…) and paper audit 2 (bc-9fdd38ff…) launched (time box ~3 h, incremental saving). Blind checks of the
@@ -192,4 +211,9 @@ checks pass. Evidence only; every checked statement is proved in the paper. It c
   the paraphrase of [CR, Cor. 4.2] must keep its second condition (absolute convergence of the synthesis series); R4 (abstract) clause (i) alone
   ⟺ complementedness is proved in the body only with (iii) — reword or add the closed-graph argument (texts in the report). Optional: O1 (= audit
   2's R2), O2 credit Pisier for "K-closed". Reviser launched.
+- 2026-12-07 04:41 PT: revisions applied (`REVISIONS.md`): audit 1 R1 (l. 196), R2 (l. 232), R3 (l. 117), R4 by option (b) — new Remark 8.2
+  (ll. 846–856, for separated pairs (i) ⟹ (iii)) with a pointer at l. 106, flagged as a strengthening for both referees, abstract unchanged; audit 2
+  R1 (l. 650) and R2 (STATUS.md ceiling removed). Optional: audit 1 O1, O2 (Pisier credit at l. 470, new [Pi]) and audit 2 O2 (l. 333), O3 (l. 64)
+  applied; audit 2 O1 applied in part (l. 896, wording only); audit 2 O4 superseded by audit 1 R2. main.tex md5 3fd4b061f80db89b2baa4704ecdea1f5,
+  main.pdf md5 0b39d05307f189723c2973d69e16b929 (20 pp.). Awaiting confirmation by both referees.
 
