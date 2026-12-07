@@ -19,4 +19,14 @@ Propositions 6.1 (higher orders), 7.1 (partial result for the L^∞ topology; th
 
 ## Blind reconstruction (level 1)
 - Launched 2026-12-06 19:21 PT (bc-bc0e7fbc…, `blind_reconstruction.md`): R1 (Möbius covariance), R2 (= Theorem A + Corollary B), R3 (= Proposition 5.1).
-  Pending.
+- Finished 21:40 PT: **all VALID (level 1)**, p = 2 included. R1 VALID (a Möbius change of variables makes V_r an isometry of L^p onto itself mapping H^p
+  onto H^p; H_{V_rΦ}S_r = T_rH_Φ with the exponents 1/q, 1/2 preserves ‖H_Φ‖). R2 VALID (conjugating by V_{−r} gives a spike at −1 plus εW; dual test
+  functions give dist → (d_Φ^p + ε^p d_W^p)^{1/p}; compactness of H_W and a three-term Hölder give limsup ‖H‖ ≤ (d_Φ^p + ε^p‖H_W‖^p)^{1/p}, strictly
+  smaller since ‖H_W‖ < d_W). R3 VALID (for a weird p.b.a. Φ every dual extremal function has rank ≥ 2, so s₁ = s₂ a.e. and ‖Φ(ζ) − Φ₀(ζ)‖ ≥ 1/2).
+  Numerics (evidence only): a 3×3 block case turns weird between r = 0.98 and 0.985.
+
+## Verdict (21:41 PT)
+- **VERIFIED (hostile + blind): Theorem A — for weird W and any Φ in L^p(M_{m,n}), Φ + εV_rW is weird for r close to 1; Corollary B — weird functions
+  are dense in L^p(M_{m,n}) for every 2 ≤ p < ∞ and m, n ≥ 2, so the respectable set has empty interior and diag(z̄, 0) is not an interior point
+  (both questions of BNP's closing Remark answered NO) — N152 SOLVED; Proposition 5.1 — a p-badly approximable weird function is at L^p-distance ≥ 1/2
+  from diag(z̄, 0) (BNP's relative statement with an explicit radius).** Fixes 1–3 apply. Open: the same question for the L^∞ topology.
