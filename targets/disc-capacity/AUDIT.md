@@ -25,5 +25,22 @@ From `blind_statements.md`, `NOTE.md` §§1–3 and the source only, own proofs.
   constraint against harmonic measures.
 - Formulation: Q-δ₀ is a faithful reading of the source; a constant harmonic part and the dependence on δ₀ are forced; P1–P4 do not settle it; the open
   case is E near 𝕋.
-Status: P1–P4 blind-verified (P1, P3 with fixes); hostile audit (bc-741af934…) running.
+Status: P1–P4 blind-verified (P1, P3 with fixes).
+
+## Hostile audit (all claims, faithfulness, literature; bc-741af934…, `audit_hostile.md`), finished 2026-12-07 14:13 PT — recorded by the coordinator
+**No fatal error in `constructor_A.md`.** Theorem A VALID; Theorem B / Corollary B1 VALID WITH FIXES (increasing compacts in the monotone-convergence
+step; scope argument for Remark B2); Lemma C0 VALID; Proposition C VALID WITH FIXES ((ii) uses an inequality in the wrong direction — the conclusion
+holds; (iii) needs a qualifier: the loss is ≍_c m^{1−c} for L ≥ 1, and of order (δ/log(1/cap E))^{1−c} exactly when δ/m ≳ log(1/m)); Lemma S and the
+proved part of §6 VALID; §§7–8 correctly tagged. **False statement in the ledger:** `NOTE.md` C3(ii) dropped a factor (1 + o(1)) (counterexample
+m = 0.01, δ = 0.1, c = ½: 0.1980 > 0.1738); corrected explicit bound in fix 2. All 14 fixes minor (§7 of the audit).
+Faithfulness: Q-δ₀ is a faithful reading (restricting to logarithmic potentials is forced; taken literally the question fails trivially even
+with zero Riesz mass). Theorem A settles the Green-capacity variant, not N147 as posed (it ignores the mass bound and says nothing near 𝕋).
+Literature: Theorem A known in substance (Kołodziej 2005 has a weaker inequality of the same type); Theorem B routine; the Möbius obstruction
+(Prop. C) and Lemma S new as far as we can tell; no published work addresses BNS §6.2.
+
+## Coordinator's conclusion (2026-12-07 14:13 PT)
+- **VERIFIED (hostile + blind):** Theorem A (Green capacity: cap_𝔻 A_{cδ} ≥ (cap_𝔻 E)^c, sharp; known in substance), Theorem B and Corollary B1 (with
+  fixes; routine), Lemma C0 and Proposition C (with fixes: the Möbius family refutes the uniform version for every exponent < 1 and every
+  constant-factor version for fixed δ; new AFAWCT), Lemma S (one-atom bound; new AFAWCT).
+- **N147: PARTIAL (modest)** — open in the precise form Q-δ₀ (and Q-log); the open case is E near 𝕋.
 

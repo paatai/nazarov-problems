@@ -115,3 +115,11 @@ whose capacity is comparable to their trace on $\mathbb T$, and the constraint $
   $\operatorname{cap}\bigl(A_{c\delta}\cap\overline D(z_0,m_r/C)\bigr)\ge C^{-1}m_r^{1-c}\bigl(\operatorname{cap}(A_\delta\cap\overline D(z_0,r))\bigr)^c$.
   ML combined with a stopping-time choice of $(z_0,r)$ would give Q-log, but that step is not written either. Q-δ₀ and Q-log remain
   **open**. Heuristically, (c) is the circle analogue of the open "$c+\varepsilon$" question of N146.
+
+## Fixes after the hostile audit and the blind reconstruction (2026-12-07 14:13 PT)
+- Ledger C3(ii) was false as stated (dropped (1 + o(1))). Correct explicit form: cap A_{cδ} ≤ (4δ/log(1/cap E))^{1−c}(1 + (m/δ)log((1+m)²/(4m)))^{1−c}
+  (cap E)^c/(1 − e^{−2cδ/m}).
+- Prop. C(iii): the loss is ≍_c m^{1−c} for L ≥ 1; it is of order (δ/log(1/cap E))^{1−c} exactly when δ/m ≳ log(1/m) (e.g. δ fixed, m → 0).
+- Theorem A: the equality case needs E = A_δ (blind). Theorem B: increasing compacts; Remark B2: scope argument. Other fixes: `audit_hostile.md` §7.
+- Literature: Theorem A known in substance (Kołodziej 2005); Theorem B routine; Prop. C and Lemma S new as far as we can tell.
+

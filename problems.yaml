@@ -2966,8 +2966,20 @@ problems:
   year: 2003
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): the question is made precise (open form: for logarithmic potentials of mass at most 1 that are nonpositive on the disc, and delta bounded below, is cap{u <= -c delta} >= (cap E)^(c+epsilon) once cap E is small?); relative to the disc (Green capacity) the ideal power bound holds exactly and is sharp (known in substance); for logarithmic capacity it holds with an explicit constant for sets away from the circle, with a sharp loss factor near the circle; explicit Moebius examples show that no power bound with exponent below 1 holds uniformly and that no constant-factor bound holds for fixed delta (new as far as we can tell); open: the precise form for sets near the circle'
   openness_file: catalog/openness/E1_uncertainty.md
+  target: disc-capacity
+  progress: partial
+  result: partial
+  short_title: Capacity of sublevel sets of logarithmic potentials in the disc
+  keywords:
+  - logarithmic capacity
+  - Green capacity
+  - subharmonic functions
+  - logarithmic potentials
+  - sublevel sets
+  - quasianalytic functions
+  - Moebius transformations
 - id: N148
   slug: constructive-proof-and-sharp-quantitative-form-o
   title: Constructive proof and sharp quantitative form of Beurling's theorem

@@ -1,4 +1,4 @@
-STATUS (2026-12-07 21:56 UTC, v1.0, audit complete): hostile audit with literature check of `constructor_A.md` v1.0 and `code_A/`.
+STATUS (2026-12-07 22:13 UTC, v1.1, audit complete; one confirmatory run pending): hostile audit with literature check of `constructor_A.md` v1.0 and `code_A/`.
 No fatal error found. 20 audited items: 17 VALID, 3 VALID WITH FIXES (F7, Theorem 1, Theorem 2), 0 INVALID. Theorem 1 ($G_{\mathbb T}\to\infty$) is
 valid, but its one non-classical input is the 2 Dec 2026 correction (arXiv v3, unrefereed) of Drivas–Elgindi–Jeong, which (F7) must cite.
 Literature: no lower bound $G>1$ found anywhere; T1, T3/T3$'$, P6.1/C6.3 new as far as we can tell (elementary given their inputs);
@@ -22,7 +22,8 @@ Córdoba–Martínez-Zoroa, Guo–Luo, He–Kiselev, Kiselev–Nazarov 2012.
    $\mathbb T^2$, sufficiently $L^2$-close to $\sin y$, with two distinct level sets in $[-\pi,\pi]\times[0,\pi]$ of different values enclosing areas
    close to $2\pi^2$, then the solution "either becomes singular in finite time or ... $\|\nabla\omega(t)\|_{L^1}\ge ct$ as $t\to\infty$". Its proof
    uses the global twisting theorem. arXiv **v3 (2 Dec 2026, 19:24 UTC)** adds an appendix "Correction": Theorem 1.1 (and Theorem 2.5) are
-   false as stated (explicit counterexample), and Theorem 2.2 is of unknown truth. For Theorem 3.10 it says that the original proof goes through near
+   false as stated (explicit counterexample), and Theorem 2.2 is of unknown truth. Its opening paragraph says the applications in the paper "are
+   unchanged". For Theorem 3.10 specifically it says that the original proof goes through near
    $\sin x\sin y$ for odd-odd perturbations centrally symmetric about $(\frac\pi2,\frac\pi2)$, and it gives a new proof, by winding around a fixed
    point, of an **existential** statement near $\sin x_2$: *there exist $\omega_0\in C^\infty(\mathbb T^2)$ arbitrarily close to $\sin x_2$ in $L^2$
    whose SQG solution either blows up in finite time, or satisfies $\|\nabla\omega(t)\|_{L^1(\mathbb T^2)}\ge c_0t$ for all $t\ge0$.*
@@ -224,7 +225,7 @@ The constructor's description of route (i) is accurate.
 ## 3. Independent numerics (evidence only)
 Code: `code_audit/audit_checks.py` (constants, exact spectral $t=0^+$ rates, $M_1(c)$, Theorem 2 inequalities) and `code_audit/sqg_audit_sim.py`
 (pseudo-spectral critical SQG, $2/3$ dealiasing, Lawson IF-RK4 with exact $e^{-|k|h}$, CFL $0.3$; written independently of `code_A/sqg_sim.py`).
-Outputs are in `code_audit/*.txt`. Everything runs single-threaded; the largest run took 3.3 minutes.
+Outputs are in `code_audit/*.txt`. Everything runs single-threaded; the largest finished run took 12 minutes.
 
 | check | result | constructor |
 |---|---|---|
@@ -234,11 +235,13 @@ Outputs are in `code_audit/*.txt`. Everything runs single-threaded; the largest 
 | Theorem 2 pointwise inequalities, 40 random trigonometric polynomials (degree $\le6$), at the grid maximiser of $\lvert\nabla\theta\rvert$; strain bound at the $\rho$ of Step 3 | $\min D[f]m/(c_DF^3)=8.65\ge1$; $\max$ strain/bound $=0.025\le1$ | $6.98$, $0.44$ (400 points each) |
 | growth ratio, Theorem 3 datum, $M=16$, $N=256$ | $\mathcal R_{\max}=1.02302$ at $s=1.203$ | $1.02302$ at $1.20$ |
 | growth ratio, Theorem 3 datum, $M=32$, $N=512$ | $\mathcal R_{\max}=1.17187$ at $s=4.958$ (tail $3\cdot10^{-12}$) | $1.1719$ at $4.96$ |
+| growth ratio, Theorem 3 datum, $M=64$, $N=768$ | $\mathcal R_{\max}=1.43452$ at $s=7.103$ (tail $8\cdot10^{-11}$) | $1.4345$ at $7.10$ |
 | growth ratio, CMT datum, $M=32$, $N=512$ | $\mathcal R_{\max}=1.34831$ at $s=8.813$ (tail $4\cdot10^{-9}$) | $1.3483$ at $8.81$ |
 | rerun of `code_A/check_rate.py`, `code_A/check_thm2.py` | outputs identical to the numbers quoted in §4 and §7(ii) | — |
 
-Reading: the $t=0^+$ formula and the three growth ratios are confirmed by independent code. As the constructor says, the numerics prove nothing
-about $G$: they cover a fixed pair of data and a factor 3 in $M$. The "$\mathcal R_{\max}\approx M/24$" law was not rechecked beyond $M=32$.
+Reading: the $t=0^+$ formula and the four growth ratios are confirmed by independent code. As the constructor says, the numerics prove nothing
+about $G$: they cover two fixed data, and the linear law $\mathcal R_{\max}\approx M/24$ (CMT datum) rests on a factor 3 in $M$ ($32\le M\le96$).
+That law was not rechecked beyond $M=32$.
 
 ## 4. Literature (searches done and verdicts)
 Searches:

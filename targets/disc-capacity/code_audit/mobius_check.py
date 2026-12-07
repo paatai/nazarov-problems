@@ -106,6 +106,37 @@ def check_propC():
         print(f"[PropC(ii)] delta={delta}: " + "; ".join(out))
 
 
+def check_note_C3ii():
+    """NOTE C3(ii) explicit form versus the corrected bound.  L is cancelled analytically in
+    log cap A_{c delta} - c log cap E (the naive difference loses ~L*1e-16 to round-off)."""
+
+    def logs(m, d, c):
+        om = 4 * m / (1 + m) ** 2
+        a2 = 1 - om
+        L = d / m
+        lr = (1 - c) * np.log(om) - np.log1p(-np.exp(-2 * c * L) * a2) + c * np.log1p(-np.exp(-2 * L) * a2)
+        mlcE = L - np.log(om) + np.log1p(-np.exp(-2 * L) * a2)
+        note = (1 - c) * (np.log(4 * d) - np.log(mlcE)) - np.log1p(-np.exp(-2 * c * d / m))
+        corr = note + (1 - c) * np.log1p((m / d) * np.log((1 + m) ** 2 / (4 * m)))
+        return lr, note, corr
+
+    for d in [0.1, 1.0, 5.0]:
+        out = []
+        for m in [1e-2, 1e-3, 1e-4, 1e-6]:
+            lr, note, _ = logs(m, d, 0.5)
+            out.append(f"m={m:.0e}: {lr:.5f} vs {note:.5f} {'VIOLATED' if lr > note else 'ok'}")
+        print(f"[NOTE C3(ii), exact, c=0.5] delta={d}: log ratio vs log NOTE bound: " + "; ".join(out))
+    viol, gap, n = 0, -np.inf, 0
+    for m in np.geomspace(1e-8, 0.9, 60):
+        for d in np.geomspace(1e-3, 50, 60):
+            for c in [0.1, 0.3, 0.5, 0.7, 0.9]:
+                lr, _, corr = logs(m, d, c)
+                n += 1
+                gap = max(gap, lr - corr)
+                viol += lr > corr + 1e-12
+    print(f"[corrected C3(ii) bound] {n} grid points, violations: {viol}, max(log ratio - log bound) = {gap:.2e}")
+
+
 def sup_one_minus_wbar_z(c0, Rr, n=721):
     th = np.linspace(0, 2 * np.pi, n, endpoint=False)
     z = c0 + Rr * np.exp(1j * th)
@@ -148,4 +179,5 @@ if __name__ == "__main__":
     check_C0()
     check_disc_formula()
     check_propC()
+    check_note_C3ii()
     check_thmB()

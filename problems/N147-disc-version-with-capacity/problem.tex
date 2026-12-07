@@ -27,7 +27,8 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Remez-type inequalities for logarithmic potentials).\\
 \textbf{Source:} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217 \cite{BNS}. \S6.2 ``Potential theory approach'', last paragraph, p.~15 of arXiv v2.\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial (modest): precise formulation; exact bound for
+Green capacity; obstructions for logarithmic capacity --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -51,7 +52,26 @@ For $0<c<1$, is $\cp\{z\in\D:u(z)\le-c\delta\}\ge(\cp E)^c$, or at least a simil
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial (modest)
+
+\begin{quote}
+\textbf{Precise form.} Let $u=U_\mu-M\le0$ on $\mathbb D$ with $\mu\ge0$, $\mu(\mathbb C)\le1$, let $u\le-\delta$ on $E\subset\mathbb D$ and
+$A_t=\{z\in\mathbb D:u(z)\le-t\}$. The question is read as: for $c\in(0,1)$ and all $\varepsilon,\delta_0>0$, does $\delta\ge\delta_0$ and small
+$\operatorname{cap}E$ imply $\operatorname{cap}A_{c\delta}\ge(\operatorname{cap}E)^{c+\varepsilon}$? This form is still open.
+
+\textbf{Green capacity.} For every subharmonic $u\le0$ on $\mathbb D$ (no mass bound), $\operatorname{cap}_{\mathbb D}A_{c\delta}\ge(\operatorname{cap}_{\mathbb D}E)^c$, where
+$\operatorname{cap}_{\mathbb D}=e^{-V_{\mathbb D}}$ is the Green capacity; equality for $u=m\log|\varphi_a|$, $E=A_\delta$. This is known in substance.
+
+\textbf{Logarithmic capacity.} If $E\subset\overline D(0,r)$, then $\operatorname{cap}A_{c\delta}\ge2^{-c}(1-r^{2c})(\operatorname{cap}E)^c$; for $E$ at distance $\eta$ from
+the circle the loss is a factor $\eta^{1-c}$, and this is sharp. Explicit M\"obius examples ($\mu=m\delta_a$ plus a balancing density on the circle)
+show that no bound $\operatorname{cap}A_{c\delta}\ge\kappa(\operatorname{cap}E)^\gamma$ with $\gamma<1$ holds uniformly in $\delta$, and that for every fixed $\delta$
+no bound $\operatorname{cap}A_{c\delta}\ge\kappa(c)(\operatorname{cap}E)^c$ holds; an isolated atom of mass $m$ has background at most
+$m\log\frac em$ at its position. As far as we can tell, these obstructions are new.
+
+\noindent\emph{Still open:} the precise form above (and a logarithmically corrected version) for sets $E$ near the circle.
+\end{quote}
+
+Audit record: \texttt{targets/disc-capacity/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{BNS} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217.
