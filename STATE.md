@@ -71,6 +71,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   **N136 SOLVED** (ω = Ω = 2/π³); blind B VALID ⇒ **N135 SOLVED** (20:53 PT): L_λ(W_α)/log²λ → 8/π³ for μ(α) = 2 (golden ratio). Corollary 5 (general
   polygons) conditional on Theorem 2′ — now blind-checked by paper audit 2 (§7). Paper (20 pp.): both audits PASS WITH MINOR REVISIONS; reviser running.
 
+## Ninth wave (launched 01:16 PT 2026-12-07; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
+- sparse-matrix-weights (P114-Q2 / N031, matrix-weighted bounds for positive sparse operators: α < 3/2?): bc-0e59312c…
+- schwartz-interpolation (P138-Q1 / N163, Schwartz-convergent interpolation formula for supercritical pairs): bc-9a1fb0ca…
+- haar-lp-two-weight (P011-Q1 / N004, two-weight L^p (p ≠ 2) bounds for the Haar multiplier family vs the copied list): bc-6843c337…
+- dilation-transport (P051-Q2 / N105, transport proof of the sharp dilation inequalities): bc-eddcfdcf…
+
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (01:01 PT; bc-d95fa130…): Problem 8.3 of the final paper — is (8.4) necessary for weights in (R4)
   (w^{±1}, v^{±1} ∈ L¹)? Route: perturb the glued Cantor pair of Theorem D by a graded positive U (sketch S3 of audit_hostile.md, the §8 splitting
@@ -108,7 +114,7 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
-2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; remaining e.g. N004, N031, N032, N104, N105, N140, N163).
+2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; remaining e.g. N032, N104, N140).
 3. Cleanup pass of `problems/REVIEW_NOTES.md`; sync the problem sheets listed under Phases; rebuild all PDFs.
 4. Final (from ~Dec 8 morning): REPORT.md (problems checked, confirmed open, proved, failed), combined paper.pdf of all final papers
    (pdfunite), README refresh, final STATE.md.

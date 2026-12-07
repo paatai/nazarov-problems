@@ -8,7 +8,7 @@ tL_lambda: tL = (2/pi) int_0^{pi/2} G(2 pi lam r(psi)) dpsi, where r(psi) is the
 from 0 to the boundary of [-t/2,t/2]x[-1/2,1/2] in the direction psi and
 G(X) = int_0^X |J_1|, computed exactly from the zeros of J_1 and int J_1 = -J_0.
 
-Single-threaded (set OMP_NUM_THREADS=1); a few minutes.  Usage: python3 direct.py > direct.txt
+Single-threaded (set OMP_NUM_THREADS=1); about 20 s.  Usage: python3 direct.py > direct.txt
 """
 import math
 import sys

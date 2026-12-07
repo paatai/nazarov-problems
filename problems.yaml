@@ -92,6 +92,7 @@ problems:
   - label: M. Alexis, J. L. Luna-Garcia, E. Sawyer, I. Uriarte-Tuero, J. Anal. Math. 156 (2025); scalar T1 fails for H when p ≠ 2
     url: https://doi.org/10.1007/s11854-025-0373-4
     locator: Remark 2
+  target: haar-lp-two-weight
 - id: N005
   slug: are-the-five-conditions-independent
   title: are the five conditions independent?
@@ -645,6 +646,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A2_weights.md
+  target: sparse-matrix-weights
 - id: N032
   slug: does-scalar-sparse-domination-imply-convex-body
   title: does scalar sparse domination imply convex body domination?
@@ -2029,6 +2031,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/D_convex.md
+  target: dilation-transport
 - id: N106
   slug: symmetric-mahler-conjecture
   title: symmetric Mahler conjecture
@@ -3101,6 +3104,7 @@ problems:
   - label: G. Cassese, J. P. G. Ramos, arXiv:2503.15733 (2025 preprint); Schwartz-convergent formulas for dense even supercritical pairs
     url: https://arxiv.org/abs/2503.15733
     locator: Thm 1.3; Thm 1.2; Cor. 4.2
+  target: schwartz-interpolation
 - id: N164
   slug: global-regularity-or-blow-up-for-supercritical-d
   title: Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$)
