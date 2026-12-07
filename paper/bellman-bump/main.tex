@@ -350,6 +350,9 @@ Since $1/\lambda=\theta$ and $1/\Lambda\le\tau/4=1-\theta$, we have $(1-\Lambda^
 \]
 because $\theta^3=(1-\tau/4)^3\ge1-3\tau/4$ and $\theta(1-\tau/2)=1-3\tau/4+\tau^2/8$. Finally, $y^*$ is the point $y$ constructed with $u_0\Lambda/\eps$ in place of $u_0$, while $s_0$, $L_0$ and $\eta$ do not depend on $u_0$. Since $u_0>0$ was arbitrary, we can iterate the cycle: after $m$ cycles we get $g(y)\ge m\eta$, which contradicts $g\le1$ for large $m$. \qed
 
+\smallskip
+Corollary~\ref{cor:usable} follows from Theorem~\ref{thm:S}, since $c\le4c/K$ for $K\le4$.
+
 \begin{remark}\label{rem:S}
 For $K=1$ Theorem~\ref{thm:S} gives $\delta_1<4c$. The cycle differs from that of Section~\ref{sec:proofA} as follows: the gain is collected at the points $x_0,\dots,x_n$, whose third coordinate decreases from $K\Lambda$ times to $K$ times the product of the first two, with a splitting towards $0$ after each step, and the loss in (d) is paid only once per cycle, at $x_n$. As $\tau\to0$ the gain and the loss per cycle, divided by $\Lambda L_0$, tend to $2c$ and $\delta_1K/2$, which explains the bound $4c/K$.
 \end{remark}
@@ -413,7 +416,7 @@ We now follow the moves, writing $g=B/u$ as in Section~\ref{sec:rescaling}.
 \[
 g(\bar X)\ge\frac\lambda2\,g(R_\lambda X)+\frac{2-\lambda}2\,g(Y_0).
 \]
-\item[(4)] By \eqref{eq:gsplit} with $z=0$ and \eqref{eq:Bids}, $g(Y_i)\ge g(Y_{i+1})$ for $0\le i<d$; the points $tY_{i+1}$, $0<t\le1$, lie in $\Oi$ as in Section~\ref{sec:S}(iv). Hence $g(Y_0)\ge g(E)$.
+\item[(4)] By \eqref{eq:gsplit} with $z=0$ and \eqref{eq:Bids}, $g(Y_i)\ge g(Y_{i+1})$ for $0\le i<d$; here $tY_{i+1}\in\Oi$ for $0<t\le1$, since multiplication by $t\in(0,1]$ maps $\Oi$ into itself. Hence $g(Y_0)\ge g(E)$.
 \item[(5)] By (b), $g(E)\ge g(E')$, since $A_E=\alpha\theta\ge\theta/2$. By \eqref{eq:gmoves} and \eqref{eq:LE},
 \[
 g(E')\ge g(\bar E)-\frac{\delta_1(L_E^2-K^2\sigma^2/4)}{2s_E}=g(\bar E)-\frac{\delta_1a_E}2\Bigl(L_E+\frac{K\sigma}2\Bigr)=g(\bar E)-\sigma\gamma_2,
@@ -457,6 +460,137 @@ D(d,\lambda_d)\to\frac12\Bigl(K-\frac14\Bigr)+\frac{(K-1)^2}6=\frac{(K+\frac12)^
 \begin{remark}\label{rem:B}
 For $K=1$ we have $a_E=0$ and $\rho(d,\lambda)=1/(1-a/2)\to\frac43$. The condition (b) is used only in step (5). Unlike the cycles of Sections~\ref{sec:A} and~\ref{sec:S}, the recursion \eqref{eq:recursion} keeps both endpoints of a splitting with two endpoints in $\Oi$.
 \end{remark}
+
+\section{The threshold in the argument of \texorpdfstring{\cite{NRV}}{[NRV]}}\label{sec:threshold}
+
+In this section we show that the argument of \cite[Theorems~6.1 and~6.2]{NRV}, with $B_2$ replaced by a function satisfying (27)$_K$ on $\Oh$, works for every threshold $K$. Let $\Phi$ be a Young function and let $\Psi\colon(0,1]\to(0,\infty)$ be a decreasing function such that $s\mapsto s\Psi(s)$ is increasing,
+\begin{equation}\label{eq:Psi}
+\int_0^1\frac{ds}{s\Psi(s)}=1,\qquad\text{and}\qquad\int_0^\infty N_J(t)\,\Psi\bigl(N_J(t)\bigr)\,dt\le C_\Phi\|u\|_{L^\Phi_J}
+\end{equation}
+for the weight $u$ and the intervals $J$ under consideration, where the integrand is $0$ where $N_J(t)=0$. Such functions are constructed in \cite{NRTV} (see also \cite[Lemma~2.1]{NRV}) from Young functions satisfying \eqref{eq:intPhi}, by setting $\Psi(s)=\Phi'(t)$ for $s=1/(\Phi(t)\Phi'(t))$; multiplying $\Psi$ by a constant normalizes the integral and changes only $C_\Phi$.
+
+\begin{proposition}\label{prop:threshold}
+Let $\Phi$ and $\Psi$ be as above, let $K>0$, $\delta,P,c>0$, $0\le\delta_1<c$ and $B\in\ocWb_K(\delta,P,c,\delta_1)$. Let $I_0$, $u$, $v$ and $(a_J)$ be as in Section~\ref{sec:dyadic}, and suppose that \eqref{eq:Psi} holds and
+\[
+u_Jv_J\le\frac\delta2,\qquad L_J\le P\sqrt{u_Jv_J},\qquad\|u\|_{L^\Phi_J}\,v_J\le\beta
+\]
+for all dyadic $J\subseteq I_0$. Then
+\[
+\sum_{J\subseteq I_0}a_J\,u_JL_J\,|J|\le\frac{1+8cKC_\Phi\beta}{c-\delta_1}\,u(I_0).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $G(x):=\int_0^x\frac{ds}{s\Psi(s)}$ and $h(x):=xG(x)$ for $0\le x\le1$, and, as in \cite{NRTV}, let $T(A,N):=A\,h(N/A)=N\,G(N/A)$ for $0\le N\le1\le A\le2$. The function $G$ is absolutely continuous and nondecreasing, with $G'(x)=1/(x\Psi(x))$ for almost every $x$, so $h$ is absolutely continuous with $h'=G+1/\Psi$ almost everywhere. Since $G$ and $1/\Psi$ are nondecreasing, $h$ is convex. Hence $T$ is convex: if $(A,N)=\vartheta(A_1,N_1)+(1-\vartheta)(A_2,N_2)$, then $N/A$ is the convex combination of $N_1/A_1$ and $N_2/A_2$ with weights $\vartheta A_1/A$ and $(1-\vartheta)A_2/A$, and the convexity of $h$ gives $T(A,N)\le\vartheta T(A_1,N_1)+(1-\vartheta)T(A_2,N_2)$. Let $M:=4cKC_\Phi\beta$ and
+\[
+B_1(N,A):=M\bigl(2N-T(A+1,N)\bigr),\qquad(N,A)\in[0,1]^2.
+\]
+Then $B_1$ is concave, and $MN\le B_1\le2MN$, because $0\le T(A+1,N)\le NG(1)=N$. For $0<N\le1$ and $0\le a\le A\le1$,
+\begin{equation}\label{eq:B1gain}
+B_1(N,A)-B_1(N,A-a)=MN\int_{N/(A+1)}^{N/(A+1-a)}\frac{ds}{s\Psi(s)}\ge MN\cdot\frac{Na/4}{N\Psi(N)}=\frac M4\cdot\frac{aN}{\Psi(N)},
+\end{equation}
+because $s\Psi(s)\le N\Psi(N)$ for $s\le N$, and the interval of integration lies in $(0,N]$ and has length $Na/((A+1)(A+1-a))\ge Na/4$.
+
+Let $\cB(J):=B(x_J)+\int_0^\infty B_1(N_J(t),A_J)\,dt$. Since $\int_0^\infty N_J(t)\,dt=u_J$ and $0\le B\le u$, we have $0\le\cB(J)\le(1+2M)u_J$. Fix $J$ and let $a=a_J$. Since $N_J=\frac12(N_{J_+}+N_{J_-})$ and $A_J-a=\frac12(A_{J_+}+A_{J_-})$, the concavity of $B_1$ and \eqref{eq:B1gain} give
+\[
+B_1\bigl(N_J(t),A_J\bigr)-\tfrac12\Bigl(B_1\bigl(N_{J_+}(t),A_{J_+}\bigr)+B_1\bigl(N_{J_-}(t),A_{J_-}\bigr)\Bigr)\ge\frac M4\cdot\frac{a\,N_J(t)}{\Psi(N_J(t))}
+\]
+whenever $N_J(t)>0$, while the left-hand side vanishes when $N_J(t)=0$. By the Cauchy--Schwarz inequality and \eqref{eq:Psi},
+\[
+u_J^2=\Bigl(\int_{\{N_J>0\}}N_J\,dt\Bigr)^2\le\int_{\{N_J>0\}}\frac{N_J}{\Psi(N_J)}\,dt\cdot\int_0^\infty N_J\Psi(N_J)\,dt\le\frac{C_\Phi\beta}{v_J}\int_{\{N_J>0\}}\frac{N_J}{\Psi(N_J)}\,dt.
+\]
+Hence the integral term of $\cB$ gains at least $\frac M4\,a\,u_J^2v_J/(C_\Phi\beta)=cKa\,u_J\cdot u_Jv_J$, which is at least $c\,a\,u_JL_J$ if $L_J\le Ku_Jv_J$. Combining this with Lemma~\ref{lem:mainB}, applied in the case $L_J\ge Ku_Jv_J$ and, using (b), in the general case, we obtain
+\[
+\cB(J)-\tfrac12\bigl(\cB(J_+)+\cB(J_-)\bigr)\ge(c-\delta_1)\,a\,u_JL_J
+\]
+for every $J$. The telescoping argument after \eqref{eq:induction} completes the proof.
+\end{proof}
+
+\begin{remark}\label{rem:threshold}
+(1) Proposition~\ref{prop:threshold} is the argument of \cite[Theorems~6.1 and~6.2]{NRV} with $B_2$ replaced by $B$ and with the function $B_1$ of \cite{NRTV}; the threshold $K$ enters only through the constant $M$. In \cite[\S8]{NRV} the function $B_1$ is written with the upper limit $N/A$ in the integral; for $0\le A\le1$ it has to be read with $A+1$ in place of $A$, as in \cite{NRTV}, since with the upper limit $N/A$ it is not bounded below near $A=0$.
+
+(2) The assumptions of Proposition~\ref{prop:threshold} can be reached by normalizations used in \cite{NRV}. Replacing $v$ by $\tau v$ with a small $\tau>0$ multiplies the left-hand side of \eqref{eq:glav} by $\tau$ and gives $u_Jv_J\le\delta/2$, since $u_J\le\Phi^{-1}(1)\|u\|_{L^\Phi_J}$ by Jensen's inequality, where $\Phi^{-1}(1)=\sup\{t\colon\Phi(t)\le1\}$. By \cite[Lemma~6.4]{NRV}, the Carleson condition \eqref{eq:carleson} and $u_Jv_J\le1$ imply $L_J\le P_0\sqrt{u_Jv_J}$ with an absolute constant $P_0$. Finally, if $B\in\ocWb_K(\delta,P,c,\delta_1)$ and $t>0$, then $(u,v,L,A)\mapsto B(u,v/t,L/t,A)$ belongs to $\ocWb_K(t\delta,P\sqrt t,c/t,\delta_1/t)$, so $P$ can be made as large as needed without changing $K$ or $\delta_1/c$. Hence, by the reduction in \cite[\S5]{NRV}, a function in $\ocWb_K(\delta,P,c,\delta_1)$ with $\delta_1<c$, for some $K>0$, would prove the one-sided bump conjecture; for $K=1$ this is the observation of the authors quoted in Section~\ref{sec:nrv}. By Corollary~\ref{cor:usable} and Lemma~\ref{lem:readings}(ii), no such function exists for $K\le4$.
+\end{remark}
+
+\section{Two remarks on possible constructions}\label{sec:constructions}
+
+\begin{proposition}\label{prop:scaling}
+Let $K>0$, $\delta,P,c>0$ and $\delta_1\ge0$.
+\begin{itemize}
+\item[(i)] If $\cW_K(\delta,P,c,\delta_1)$ is not empty, then it contains a function of the form $B(u,v,L,A)=uF(uv,L,A)$. The same holds for $\cWb_K$, and for $\ocW_K$ and $\ocWb_K$ with the formula required for $u>0$.
+\item[(ii)] Let $D:=\{(s,L,A)\colon0<s<\delta,\ 0<L<P\sqrt s,\ 0<A<1\}$, let $F\in C^2(D)$, and let $B(u,v,L,A):=uF(uv,L,A)$ for $(u,v,L,A)\in\Oi$. At a point $(u,v,L,A)\in\Oi$, with $F$ and its derivatives evaluated at $(s,L,A)=(uv,L,A)$, we have $d^2B\le0$ if and only if $F_s\ge0$ and one of the following holds:
+\begin{itemize}
+\item[(1)] $F_s>0$ and $-d^2F-(2sF_s)^{-1}\xi\xi^{\mathsf T}\succeq0$, where $\xi:=(2F_s,F_L,F_A)^{\mathsf T}$;
+\item[(2)] $F_s=F_L=F_A=0$ and $d^2F\preceq0$.
+\end{itemize}
+Moreover, $B'_A=uF_A$ and $B'_L=uF_L$, so that the other conditions in \textup{(27)}$_K$ read $0\le F\le1$, $F_A\ge0$, $F_A\ge cL$ where $L\ge Ks$, and $F_L\ge-\delta_1L/s$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(i) For $B\in\cW_K$ and $\lambda>0$ let $B_\lambda(x):=\lambda B(R_{1/\lambda}x)$. By Section~\ref{sec:rescaling}, $B_\lambda\in\cW_K$. Let $B^*(x):=\inf_{\lambda>0}B_\lambda(x)$. Then $0\le B^*\le u$ by (a). Each of the conditions (b), \cK\ and (d) has the form $B(x)-B(x')\ge r(x,x')$ with $r$ not depending on $B$, and such conditions pass to infima: given $x$, $x'$ and $\eps>0$, choose $\lambda$ with $B_\lambda(x)\le B^*(x)+\eps$; then $B^*(x)+\eps\ge B_\lambda(x')+r(x,x')\ge B^*(x')+r(x,x')$. An infimum of concave functions is concave, so (e) holds as well, and $B^*\in\cW_K$. Since $R_{1/\lambda}R_{1/\mu}=R_{1/(\lambda\mu)}$, we have $\mu B^*(R_{1/\mu}x)=\inf_\lambda\lambda\mu B(R_{1/(\lambda\mu)}x)=B^*(x)$ for every $\mu>0$; with $\mu=u$ this gives $B^*(u,v,L,A)=uB^*(1,uv,L,A)$. So $B^*=uF(uv,L,A)$ with $F(s,L,A):=B^*(1,s,L,A)$. The same argument applies to the other classes.
+
+(ii) Let $w=(du,dv,dL,dA)\in\R^4$, $\alpha:=du/u$ and $\hat w:=(u\,dv+v\,du,\ dL,\ dA)$. Expanding
+\[
+B(x+\eps w)=(u+\eps\,du)\,F\bigl(s+\eps(u\,dv+v\,du)+\eps^2du\,dv,\ L+\eps\,dL,\ A+\eps\,dA\bigr)
+\]
+to the second order in $\eps$, and substituting $du=\alpha u$ and $u\,dv=\hat w_1-\alpha s$, one finds
+\begin{equation}\label{eq:hessian}
+d^2B(x)[w,w]=u\bigl(d^2F[\hat w,\hat w]+2\alpha\,\xi\cdot\hat w-2s\alpha^2F_s\bigr).
+\end{equation}
+Since $w\mapsto(\alpha,\hat w)$ is a linear bijection of $\R^4$, we have $d^2B(x)\preceq0$ if and only if $Q(\alpha,\hat w):=d^2F[\hat w,\hat w]+2\alpha\,\xi\cdot\hat w-2s\alpha^2F_s\le0$ for all $\alpha\in\R$ and $\hat w\in\R^3$. Taking $\hat w=0$ shows that $F_s\ge0$ is necessary. If $F_s>0$, the maximum of $Q$ over $\alpha$ is attained at $\alpha=\xi\cdot\hat w/(2sF_s)$ and equals $d^2F[\hat w,\hat w]+(\xi\cdot\hat w)^2/(2sF_s)$, which gives (1). If $F_s=0$, then $Q$ is affine in $\alpha$, so $Q\le0$ if and only if $\xi\cdot\hat w=0$ for all $\hat w$ and $d^2F\preceq0$, which gives (2). The last statement follows from $B'_A=uF_A$, $B'_L=uF_L$ and $uv=s$.
+\end{proof}
+
+\begin{remark}\label{rem:scaling}
+The case (2) cannot be omitted: $F=A$ satisfies $F_s=0$ and $d^2F=0$, but $B=uA$ has $d^2B[w,w]=2\,du\,dA$, which is indefinite. By (i), the search for a function as in Question~\ref{q:large} below can be restricted to functions of the three variables $(uv,L,A)$.
+\end{remark}
+
+The function $B_2$ of \cite[\S7]{NRV} is of the form $Cu-h(L,A)/v$, with $h(L,A)=L^2\int_{(A+1)/L}^\infty\varphi^{-1}(1/x)\,dx$, where $\varphi(x)=x/\eps(1/x)$; in \cite{NRV} it is used with the threshold $L\ge\varphi(uv)$ instead of $L\ge uv$. The next proposition shows that no function of this form can be used with a threshold $L\ge K\,uv$, even without the conditions (b) and (d).
+
+\begin{proposition}\label{prop:ansatz}
+Let $K>0$, $\delta,P,c>0$ and $C\in\R$. There is no function $h(L,A)$ such that $B(u,v,L,A):=Cu-h(L,A)/v$ satisfies \textup{(a)}, \cK\ and \textup{(e)} for the points and segments of $\Oh\cap\{v>0\}$.
+\end{proposition}
+
+\begin{proof}
+Suppose that $h$ is such a function, and let $L_*:=\min\{P^2/K,\ K\delta,\ P\sqrt\delta\}$. All points below have $v>0$.
+\begin{itemize}
+\item[(1)] If $u=0$ then $L=0$, and (a) gives $h(0,A)=0$ for $0\le A\le1$.
+\item[(2)] For $0<L\le P\sqrt\delta$ and $0\le A\le1$, the points with $uv=L^2/P^2$ lie in $\Oh$, and (a) gives $h(L,A)\le Cuv=CL^2/P^2$.
+\item[(3)] For $0<L<P\sqrt\delta$, $u>0$ and $0\le A\le1$, the points $(u,v,L,A)$ with $L^2/(P^2u)\le v\le\delta/u$ form a segment of positive length in $\Oh$, on which $B=Cu-h(L,A)/v$ is concave by (e). Hence $h(L,A)\ge0$.
+\item[(4)] Let $0<L<L_*$ and $0<t<1$. Fix $u>0$, let $v_1:=\delta/u$ and $0<v_0<v_1$, and consider the segment from $(u,v_0,0,0)$ to $(u,v_1,L,1)$. Its points $(u,v(\tau),\tau L,\tau)$, $v(\tau)=(1-\tau)v_0+\tau v_1$, satisfy $uv(\tau)\le\delta$ and $\tau^2L^2\le\tau P^2\delta\le P^2uv(\tau)$, so the segment lies in $\Oh$. By (e), $\psi(\tau):=h(\tau L,\tau)/v(\tau)$ is convex on $[0,1]$, and $\psi(0)=0$ by (1). Hence $\psi(t)\le t\psi(1)$, that is, $h(tL,t)\le t\,v(t)\,h(L,1)/v_1$. Letting $v_0\to0$ we get $h(tL,t)\le t^2h(L,1)$.
+\item[(5)] Let $0<L'<L_*$ and $0\le A_1\le A_2\le1$. The points $(u,v,L',A_i)$ with $uv=L'/K$ lie in $\Oh$ and in the gain region, since $L'/K<\delta$ and $L'\le P\sqrt{L'/K}$. By \cK, $-(h(L',A_2)-h(L',A_1))/v\ge c\,uL'(A_2-A_1)$, that is,
+\[
+h(L',A_1)-h(L',A_2)\ge\frac cK\,L'^2(A_2-A_1).
+\]
+\item[(6)] Suppose that $h(L',1)\ge\kappa L'^2$ for all $0<L'<L_*$; by (3) this holds with $\kappa=0$. Let $0<L<L_*$ and $0<t<1$. By (4), (5) with $L'=tL$, $A_1=t$, $A_2=1$, and the assumption,
+\[
+t^2h(L,1)\ge h(tL,t)\ge h(tL,1)+\frac cK\,t^2L^2(1-t)\ge t^2L^2\Bigl(\kappa+\frac cK(1-t)\Bigr).
+\]
+Letting $t\to0$ gives $h(L,1)\ge(\kappa+c/K)L^2$. By induction, $h(L,1)\ge jcL^2/K$ for every integer $j\ge0$, which contradicts (2).\qedhere
+\end{itemize}
+\end{proof}
+
+\section{Open questions}\label{sec:open}
+
+This paper does not address the one-sided bump conjecture itself. Concerning the function \eqref{eq:27} and its variants, the following questions remain open.
+
+\begin{question}\label{q:large}
+Let $K>4$ and $4c/K\le\delta_1<c$. Is there, for some $\delta,P>0$, a function in $\ocWb_K(\delta,P,c,\delta_1)$, or at least in $\cWb_K(\delta,P,c,\delta_1)$?
+\end{question}
+
+By Proposition~\ref{prop:threshold} and Remark~\ref{rem:threshold}, a function in $\ocWb_K(\delta,P,c,\delta_1)$ with $\delta_1<c$, for any $K>0$, would prove the one-sided bump conjecture.
+
+\begin{question}\label{q:delta1}
+For which $\delta_1$ is $\cW_K(\delta,P,c,\delta_1)$ nonempty? By Theorem~\ref{thm:S}, this requires $\delta_1\ge4c/K$; for $K=1$ this means $\delta_1\ge4c$.
+\end{question}
+
+Such functions would not be useful for the argument of \cite{NRV}, but the answer would show how far the bounds in Theorems~\ref{thm:A} and~\ref{thm:S} are from being sharp.
+
+\begin{question}\label{q:91}
+Does \cite[Theorem~9.1]{NRV} hold without the hypothesis (31)? That is, is there no smooth function $B$ on $\{0\le A\le1;\ u,v,L\ge0;\ uv\le1;\ P\sqrt{uv}\ge L\ge uv\}$ with $0\le B\le u$, $B'_A\ge c\,uL$ and $-d^2B\ge0$?
+\end{question}
+
+The proofs above use points with $L<K\,uv$ and the condition (d), neither of which is available in the setting of Question~\ref{q:91}.
 
 %%END-OF-BODY%%
 

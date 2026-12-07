@@ -60,7 +60,7 @@ Let $E$ be a measurable subset of $I=[0,1]$. F.~Nazarov asked whether there is a
 \section{Introduction}\label{sec:intro}
 
 \subsection{The question}\label{sec:question}
-Around 2008, F.~Nazarov's web page of unsolved problems (``Here are some problems I tried but could not solve'') contained the following question \cite{NP}. We quote it verbatim, with spelling and spacing as in the original; the formulas, set in bold face there, are typeset in \TeX.
+F.~Nazarov's web page of unsolved problems (``Here are some problems I tried but could not solve'') contains the following question \cite{NP}. We quote it verbatim, with spelling and spacing as in the original; the formulas, set in bold face there, are typeset in \TeX.
 \begin{quote}
 \textbf{6) Variant of Turan's lemma}\\
 Let $I=[0,1]$. Let $E$ be a measurable subset of $I$ of very small measure. Does there exist a function $B(x)$ tending to $0$ as $x$ tends to $0$ such that for any exponential polynomial $P(t)=\sum_{1\le k\le n}\exp(i\rho_{k}t)$, which is a linear combination of $n$ arbitrary purely imaginary exponents ($\rho_{k}$belong to $\mathbf R$), the maximum of $|P|$ over the complement of $E$ in $I$ is at least $e^{-B(|E|)n+o(n)}$ times the maximum over the entire $I$?
@@ -180,6 +180,187 @@ Problem~Q remains open. By the results above, a family of counterexamples must h
 Tur\'an's lemma goes back to \cite{Tu}. Nazarov \cite{Na93} proved it for measurable sets and arbitrary real frequencies (Lemma~\ref{lem:NT}), and \cite{Na00} proved the complete version~\eqref{eq:star} on the circle. Our proof of Theorem~A refines Case~1 of Nazarov's proof of \cite[Theorem~1.5]{Na93}, which combines Langer's lemma, the Hadamard factorization and a bound for the argument increment along vertical segments. We localize the factorization to a window around the maximum point and keep the Remez rate; the same mechanism gives the sharp constant for intervals in \cite{Iv}. Proposition~E uses Erd\'elyi's Nikolskii inequality on the whole interval \cite[Theorem~2.1.3]{Er}, whose constant comes from Denisov \cite{De}. Remez- and Nikolskii-type inequalities for sums of real exponentials, a different class, were obtained by Borwein and Erd\'elyi \cite{BE00}. A recent preprint of Friedland \cite{Fr} gives a modular proof of the measurable Tur\'an--Nazarov inequality with the exponent $n-1$; it states that no sharpness is claimed for the absolute constant in the base, and it does not give $B(0+)=0$. A recent preprint of Zhang \cite{Zh} proves an extrapolation bound with exponent $O(n\sqrt\delta)$ at distance $\delta$ from an interval; we use it only in Section~\ref{sec:cond}.
 
 As far as we can tell, Theorems~A--D, Theorem~\ref{thm:T1}, Lemmas~\ref{lem:PV}, \ref{lem:CC}, \ref{lem:S} and~\ref{lem:RF}, and Propositions~\ref{prop:P6}, \ref{prop:P7}, \ref{prop:P8}, \ref{prop:P10} and~\ref{prop:P5} are new. The lower bound in Theorem~B is classical. Proposition~E combines known ingredients, but we did not find it stated. Lemma~\ref{lem:W} is standard, Remark~\ref{rem:L0} is elementary, Proposition~\ref{prop:P3} is a routine consequence of~\eqref{eq:star}, and Proposition~\ref{prop:P4} is a reformulation of \cite[Theorem~1.1]{Zh}. Our search covered the works citing \cite{Na00} and \cite{BE00} in a bibliographic index, works mentioning \cite{Na93} in their full text, and recent preprints on Remez-, Tur\'an- and Nikolskii-type inequalities for exponential sums.
+
+\section{Preliminaries}\label{sec:tools}
+
+\subsection{Notation and classical tools}
+For $0<\eps<1$ we use
+\begin{equation}\label{eq:L}
+L(\eps)=\log\frac{1+\sqrt\eps}{1-\sqrt\eps}=2\artanh\sqrt\eps=\arccosh\frac{1+\eps}{1-\eps},\qquad L(\eps)\le\frac{2\sqrt\eps}{1-\eps},
+\end{equation}
+where the inequality follows from $\artanh y=\sum_{k\ge0}\frac{y^{2k+1}}{2k+1}\le\frac y{1-y^2}$. The function $u\mapsto L(u^2)/u=2\sum_{k\ge0}\frac{u^{2k}}{2k+1}$ is increasing on $(0,1)$ and equals $2\log3<\frac83$ at $u=\frac12$, so
+\begin{equation}\label{eq:L83}
+L(u^2)\le\tfrac83u\qquad(0<u\le\tfrac12).
+\end{equation}
+For $y\ge1$ the Chebyshev polynomial satisfies $T_N(y)=\cosh(N\arccosh y)$, so $\frac12e^{N\arccosh y}\le T_N(y)\le e^{N\arccosh y}$, and in particular $T_N(\frac{1+\eps}{1-\eps})\le e^{NL(\eps)}$. We write $\osc_K\varphi=\sup_K\varphi-\inf_K\varphi$ for a real function $\varphi$ on a set $K$.
+
+\begin{lemma}[Remez]\label{lem:remez}
+Let $Q$ be a polynomial of degree at most $N$ with complex coefficients, $K\subset\R$ a compact interval, $0\le\eps<1$, and $F\subset K$ measurable with $|F|\ge(1-\eps)|K|$. Then
+\[
+\sup_K|Q|\le T_N\Bigl(\frac{1+\eps}{1-\eps}\Bigr)\sup_F|Q|\le e^{NL(\eps)}\sup_F|Q|.
+\]
+\end{lemma}
+
+\begin{proof}
+For real coefficients this is Remez's inequality \cite{Re}, in the form stated in \cite[Section~1]{BE00} (if $|\{t\in[-1,1]:|q(t)|\le1\}|\ge2-s$, then $\sup_{[-1,1]}|q|\le T_N(\frac{2+s}{2-s})$), after an affine change of variable; for $\eps=0$ the set $F$ is dense in $K$. For complex coefficients choose $t_0\in K$ and $|\xi|=1$ with $\xi Q(t_0)=\sup_K|Q|$ and apply the real case to $\re(\xi Q)$, which satisfies $|\re(\xi Q)|\le|Q|$ on $F$.
+\end{proof}
+
+\begin{lemma}[Tur\'an--Nazarov]\label{lem:NT}
+There is an absolute constant $A_N\ge1$ such that for every compact interval $J$, every measurable $F\subset J$ with $|F|>0$, every $n\ge1$ and every $P\in\cE_n$,
+\[
+\sup_J|P|\le\Bigl(\frac{A_N|J|}{|F|}\Bigr)^{n-1}\sup_F|P|.
+\]
+\end{lemma}
+
+This is \cite[Theorem~1.5]{Na93}, where $A_N=316$ is shown to be admissible. In particular $M_n(x)\le(A_N/(1-x))^{n-1}$.
+
+\begin{lemma}[polynomial limits, {\cite[Lemma~2.2]{Iv}}]\label{lem:poly}
+For $\eps>0$ let $u_\eps(t)=(e^{i\eps t}-1)/(i\eps)$. Then $u_\eps^k$ is a linear combination of $e^{ij\eps t}$, $0\le j\le k$, and $u_\eps(t)\to t$ uniformly on compact sets as $\eps\to0$. Hence for every polynomial $Q$ of degree at most $n-1$, $Q(u_\eps)\in\cE_n$, $\Lambda(Q(u_\eps))\le(n-1)\eps$, and $Q(u_\eps)\to Q$ uniformly on $I$.
+\end{lemma}
+
+Every $P\in\cE_n$ extends to an entire function $P(z)=\sum_kc_ke^{i\lambda_kz}$ of order at most $1$. An entire function $f\not\equiv0$ of order at most $1$ can be written as
+\begin{equation}\label{eq:hadamard}
+f(z)=z^{m_0}e^{\alpha+\beta_0z}\prod_jE_1(z/z_j),\qquad E_1(u)=(1-u)e^u,
+\end{equation}
+where the $z_j$ are its nonzero zeros, repeated according to multiplicity, $\sum_j|z_j|^{-2}<\infty$, and the product converges absolutely and locally uniformly \cite{Le}; see \cite[(2.4)]{Iv}.
+
+\begin{lemma}[Langer]\label{lem:langer}
+Let $p(z)=\sum_{k=1}^{n'}c_ke^{i\lambda_kz}$ with $n'\ge2$, all $c_k\ne0$, $\lambda_1<\dots<\lambda_{n'}$ and $\Lambda=\lambda_{n'}-\lambda_1$.
+\begin{enumerate}
+\item[(a)] For $a\in\R$ and $x>0$ the closed strip $\{|\re z-a|\le x\}$ contains at most $n'-1+\Lambda x/\pi$ zeros of $p$, counted with multiplicity.
+\item[(b)] If the vertical segment $\{x_*+is:\ s_1\le s\le s_2\}$ contains no zero of $p$, then a continuous branch of $\arg p(x_*+is)$ changes by at most $\pi(n'-1)$ in absolute value over $[s_1,s_2]$.
+\end{enumerate}
+\end{lemma}
+
+Part~(a) is Langer's lemma \cite{La} in the form of \cite[Lemma~1.3]{Na93}, and part~(b) is proved in \cite[proof of Lemma~1.3]{Na93}; both are stated in this form, with proofs, in \cite[Lemma~2.3]{Iv}.
+
+\subsection{Factorization}
+The following lemma collects what we need about the zeros. Parts (i)--(iv) are as in \cite[Section~4]{Iv} and \cite[proof of Theorem~1.5]{Na93}; part~(v), a bound for $\im\beta$, is new as far as we know.
+
+\begin{lemma}\label{lem:F}
+Let $p\not\equiv0$ be an exponential sum with $n'\ge1$ active frequencies and spread $\Lambda$, let $m\ge n'-1$ be an integer and $W>0$. Let $(z_j)$ be the zeros of $p$, repeated according to multiplicity, $\cN=\{j:|\re z_j|\le W\}$ and $\cF=\{j:|\re z_j|>W\}$. Then $\cN$ is finite, and
+\begin{equation}\label{eq:factor}
+p(z)=Ce^{\beta z}Q(z)R(z),\qquad Q(z)=\prod_{j\in\cN}(z-z_j),\qquad R(z)=\prod_{j\in\cF}E_1(z/z_j),
+\end{equation}
+with $C\ne0$ and $\beta\in\CC$, where the product $R$ converges absolutely and locally uniformly and has no zeros in the strip $|\re z|\le W$. Moreover:
+\begin{enumerate}
+\item[(i)] $N:=\deg Q=\#\cN\le m+\Lambda W/\pi$;
+\item[(ii)] $\Sigma_W:=\sum_{j\in\cF}|\re z_j|^{-2}\le\dfrac m{W^2}+\dfrac{2\Lambda}{\pi W}$;
+\item[(iii)] $\Bigl|\dfrac{R'(z)}{R(z)}\Bigr|\le\dfrac{|z|\,\Sigma_W}{1-W'/W}$ whenever $|\re z|\le W'<W$;
+\item[(iv)] $|\re\beta|\le\bigl(\pi(m+N)\Sigma_W\bigr)^{1/2}$;
+\item[(v)] if the smallest active frequency of $p$ is $0$, then for every $\eta\in(0,W)$
+\[
+|\im\beta|\le\Lambda+\frac{\pi(2m+N)}{2\eta}+\frac{\eta\,\Sigma_W}{2(1-\eta/W)}.
+\]
+\end{enumerate}
+\end{lemma}
+
+To factor $p$ at a centre $a\in\R$ we apply the lemma to $p(a+\cdot)$, which has the same frequencies.
+
+\begin{proof}
+If $n'=1$, then $p=ce^{i\lambda z}$ has no zeros, and~\eqref{eq:factor} holds with $Q=R=1$ and $\beta=i\lambda$; all claims are clear (in (v), $\lambda=0$ and $\beta=0$). Let $n'\ge2$. Part~(i) is Lemma~\ref{lem:langer}(a). Let $\cN(x)=\#\{j:|\re z_j|\le x\}$, so that $\cN(x)\le m+\Lambda x/\pi$. For $X>W$, integration by parts for Stieltjes integrals gives
+\[
+\int_{(W,X]}\frac{\dd\cN(x)}{x^2}=\frac{\cN(X)}{X^2}-\frac{\cN(W)}{W^2}+\int_W^X\frac{2\cN(x)}{x^3}\dd x
+\le\frac m{X^2}+\frac\Lambda{\pi X}+m\Bigl(\frac1{W^2}-\frac1{X^2}\Bigr)+\frac{2\Lambda}\pi\Bigl(\frac1W-\frac1X\Bigr),
+\]
+and $X\to\infty$ gives~(ii). In~\eqref{eq:hadamard} we group the factors with $j\in\cN$, using $E_1(z/z_j)=-z_j^{-1}(z-z_j)e^{z/z_j}$ for $z_j\ne0$; this gives~\eqref{eq:factor}. If $|\re z|\le W'<W$ and $j\in\cF$, then $|z_j|\ge|\re z_j|$ and $|z-z_j|\ge|\re z_j|-W'\ge(1-W'/W)|\re z_j|$. Differentiating the product termwise,
+\[
+\Bigl|\frac{R'(z)}{R(z)}\Bigr|=\Bigl|\sum_{j\in\cF}\frac{z}{z_j(z-z_j)}\Bigr|\le\frac{|z|\,\Sigma_W}{1-W'/W},
+\]
+which is~(iii).
+
+(iv) Let $0<\eta<W$, choose $x_*\in(-\eta,\eta)$ such that the line $\re z=x_*$ contains no zero of $p$ (the zeros are countable), and let $y>0$. Along the segment $\{x_*+is:|s|\le y\}$ the argument of $e^{\beta z}$ changes by $2y\re\beta$, that of each factor $z-z_j$ of $Q$ by less than $\pi$, that of $p$ by at most $\pi m$ (Lemma~\ref{lem:langer}(b)), and that of $R$ by at most
+\[
+\int_{-y}^y\Bigl|\frac{R'}{R}(x_*+is)\Bigr|\dd s\le\frac{\Sigma_W}{1-\eta/W}\int_{-y}^y(\eta+|s|)\dd s=\frac{\Sigma_W(2\eta y+y^2)}{1-\eta/W},
+\]
+by~(iii) with $W'=\eta$. Hence $2y|\re\beta|\le\pi m+\pi N+\Sigma_W(2\eta y+y^2)/(1-\eta/W)$. Since $\beta$ does not depend on $\eta$, letting $\eta\to0$ gives $2y|\re\beta|\le\pi(m+N)+\Sigma_Wy^2$ for every $y>0$, and the choice $y^2=\pi(m+N)/\Sigma_W$ (or $y\to\infty$ if $\Sigma_W=0$) gives~(iv).
+
+(v) Let $y_0\in\R$ be such that the horizontal segment $S=\{x+iy_0:|x|\le\eta\}$ contains no zero of $p$; this holds for all but countably many $y_0$. Along $S$, from $x=-\eta$ to $x=\eta$, the argument of $e^{\beta z}$ changes by $2\eta\im\beta$, that of each factor $z-z_j$ of $Q$ by less than $\pi$ in absolute value, and that of $R$, by~(iii) with $W'=\eta$, by at most
+\[
+\int_{-\eta}^{\eta}\frac{|x+iy_0|\,\Sigma_W}{1-\eta/W}\dd x\le\frac{\Sigma_W(\eta^2+2\eta|y_0|)}{1-\eta/W}.
+\]
+We claim that the argument of $p$ changes along $S$ by at most $2\pi m+2\Lambda\eta$ in absolute value. Let $\xi=p(-\eta+iy_0)/|p(-\eta+iy_0)|$ and $U(x)=\im(\bar\xi p(x+iy_0))$ for real $x$. Writing $p(z)=\sum_kc_ke^{i\lambda_kz}$ with $0=\lambda_1<\dots<\lambda_{n'}=\Lambda$,
+\[
+U(x)=\frac1{2i}\sum_{k=1}^{n'}\Bigl(\bar\xi c_ke^{-\lambda_ky_0}e^{i\lambda_kx}-\xi\bar c_ke^{-\lambda_ky_0}e^{-i\lambda_kx}\Bigr),
+\]
+an exponential sum with frequencies among the $2n'-1$ numbers $\pm\lambda_k$ and with spread at most $2\Lambda$; moreover $U(-\eta)=0$. If $U\equiv0$, the values $p(x+iy_0)$, $|x|\le\eta$, lie on the line $\xi\R$ and avoid $0$, so the argument is constant. Otherwise $U$ has at least two active frequencies, and by Lemma~\ref{lem:langer}(a), applied to the entire extension of $U$ in the strip $|\re z|\le\eta$, it has at most $2(n'-1)+2\Lambda\eta/\pi\le2m+2\Lambda\eta/\pi$ zeros in $[-\eta,\eta]$. These zeros, one of which is $-\eta$, divide $[-\eta,\eta]$ into at most $2m+2\Lambda\eta/\pi$ closed intervals; on each of them $p(x+iy_0)$ stays in one closed half-plane bounded by $\xi\R$ and avoids $0$, so its argument changes by at most $\pi$ there. This proves the claim. Therefore
+\[
+2\eta|\im\beta|\le2\pi m+2\Lambda\eta+\pi N+\frac{\Sigma_W(\eta^2+2\eta|y_0|)}{1-\eta/W}.
+\]
+Letting $y_0\to0$ along admissible values and dividing by $2\eta$ gives~(v).
+\end{proof}
+
+\begin{corollary}\label{cor:K}
+Let $p$ be an exponential sum with smallest active frequency $0$, $n'$ active frequencies and spread $\Lambda$, let $m\ge n'-1$, and factor $p$ as in Lemma~\ref{lem:F} with $W=1$ at a centre $a\in\R$, so that $p(a+z)=G(z)Q(z)$ with $G=Ce^{\beta z}R$. Then $\deg Q\le m+\Lambda/\pi$, and for real $z$ with $|z|\le\frac12$
+\[
+\Bigl|\frac{G'(z)}{G(z)}\Bigr|\le|\beta|+\Bigl|\frac{R'(z)}{R(z)}\Bigr|\le K(m,\Lambda):=13.6\,m+3.81\,\Lambda,
+\qquad
+\Bigl|\re\frac{G'(z)}{G(z)}\Bigr|\le3.66\,m+1.49\,\Lambda.
+\]
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:F}(i),(ii), $N\le m+\Lambda/\pi$ and $\Sigma_1\le m+2\Lambda/\pi$. By (iii) with $W'=\frac12$, $|R'/R(z)|\le\Sigma_1\le m+2\Lambda/\pi$. By (iv) and the inequality $\sqrt{ab}\le\frac12(ta+b/t)$ with $t=1/\sqrt\pi$,
+\[
+|\re\beta|\le\bigl((2\pi m+\Lambda)(m+2\Lambda/\pi)\bigr)^{1/2}\le\tfrac{3\sqrt\pi}2m+\tfrac3{2\sqrt\pi}\Lambda.
+\]
+By (v) with $\eta=\frac12$, $|\im\beta|\le\Lambda+\pi(2m+N)+\frac12\Sigma_1\le(3\pi+\frac12)m+(2+\frac1\pi)\Lambda$. Adding, the coefficient of $m$ is $\frac{3\sqrt\pi}2+3\pi+\frac32<13.584$ and that of $\Lambda$ is $\frac3{2\sqrt\pi}+2+\frac3\pi<3.802$. Similarly $|\re(G'/G)|\le|\re\beta|+|R'/R|$ has coefficients $\frac{3\sqrt\pi}2+1<3.659$ and $\frac3{2\sqrt\pi}+\frac2\pi<1.483$.
+\end{proof}
+
+\subsection{Further tools}
+
+\begin{lemma}[Ingham \cite{In}]\label{lem:ingham}
+There is an absolute constant $C_I\ge1$ with the following property. If $\omega_1<\dots<\omega_k$ are real with $\omega_{g+1}-\omega_g\ge\gamma>0$, then for every interval $J$ of length $4\pi/\gamma$ and all $a_g\in\CC$,
+\[
+\sum_{g=1}^k|a_g|^2\le\frac{C_I}{|J|}\int_J\Bigl|\sum_{g=1}^ka_ge^{i\omega_gs}\Bigr|^2\dd s.
+\]
+\end{lemma}
+
+Ingham's inequality is stated for intervals $[-T,T]$ with $T>\pi/\gamma$; here $T=2\pi/\gamma$, and a translation of $J$ multiplies each $a_g$ by a unimodular factor.
+
+\begin{lemma}[Kolmogorov, Loomis]\label{lem:kol}
+There is an absolute constant $C_H$ with the following property. For a finite positive Borel measure $\mu$ on $\R$, the Hilbert transform $H\mu(s)=\lim_{\eps\to0}\frac1\pi\int_{|s-t|>\eps}\frac{\dd\mu(t)}{s-t}$ exists for almost every $s$, and $|\{s:|H\mu(s)|\ge\lambda\}|\le C_H\mu(\R)/\lambda$ for every $\lambda>0$.
+\end{lemma}
+
+This is Kolmogorov's weak type inequality \cite{Ko}; for measures on the line see Loomis \cite{Lo}.
+
+\begin{lemma}\label{lem:hilbert}
+\begin{enumerate}
+\item[(a)] For finitely many complex numbers $u_j,v_j$ indexed by integers, $\bigl|\sum_{j\ne l}\frac{u_j\bar v_l}{j-l}\bigr|\le\pi\|u\|\,\|v\|$.
+\item[(b)] If $\omega_1<\dots<\omega_k$ are real with $\omega_{g+1}-\omega_g\ge\gamma>0$, then $\bigl|\sum_{g\ne l}\frac{u_g\bar v_l}{\omega_g-\omega_l}\bigr|\le\frac{3\pi}{2\gamma}\|u\|\,\|v\|$ for all $u,v\in\CC^k$.
+\item[(c)] Under the assumption of (b), for every $a\in\R$, $T>0$ and $b\in\CC^k$,
+\[
+\Bigl|\int_a^{a+T}\Bigl|\sum_gb_ge^{i\omega_gt}\Bigr|^2\dd t-T\|b\|^2\Bigr|\le\frac{3\pi}\gamma\|b\|^2.
+\]
+\end{enumerate}
+Here $\|u\|^2=\sum|u_j|^2$.
+\end{lemma}
+
+\begin{proof}
+(a) The function $\phi(\theta)=i(\pi-\theta)$ on $(0,2\pi)$ has Fourier coefficients $\hat\phi(\ell)=1/\ell$ for $\ell\ne0$ and $\hat\phi(0)=0$. With $U(\theta)=\sum_ju_je^{ij\theta}$ and $V(\theta)=\sum_lv_le^{il\theta}$,
+\[
+\frac1{2\pi}\int_0^{2\pi}\phi(\theta)\,U(\theta)\,\overline{V(\theta)}\dd\theta=\sum_{j,l}u_j\bar v_l\,\hat\phi(l-j)=-\sum_{j\ne l}\frac{u_j\bar v_l}{j-l},
+\]
+and $|\phi|\le\pi$ bounds the left-hand side by $\pi\|U\|_{L^2(\dd\theta/2\pi)}\|V\|_{L^2(\dd\theta/2\pi)}=\pi\|u\|\,\|v\|$.
+(b) For $u=v$ this is the inequality of Montgomery and Vaughan \cite{MV}, in its weighted form with the constant $\frac{3\pi}2$ divided by the distance to the nearest other frequency, which is at least $\gamma$ (their unweighted form even gives $\pi/\gamma$). The matrix $(1/(\omega_g-\omega_l))_{g\ne l}$, with zero diagonal, is real and antisymmetric, so $i$ times it is Hermitian, and its operator norm equals its numerical radius, which is at most $\frac{3\pi}{2\gamma}$.
+(c) Expanding the square, the diagonal terms give $T\|b\|^2$, and the off-diagonal terms give
+\[
+\sum_{g\ne l}b_g\bar b_l\Bigl[\frac{e^{i(\omega_g-\omega_l)t}}{i(\omega_g-\omega_l)}\Bigr]_{t=a}^{t=a+T}.
+\]
+For each of the two values of $t$ this is $-i\sum_{g\ne l}u_g\bar u_l/(\omega_g-\omega_l)$ with $u_g=b_ge^{i\omega_gt}$, which is at most $\frac{3\pi}{2\gamma}\|b\|^2$ in absolute value by~(b).
+\end{proof}
+
+\begin{lemma}[Markov]\label{lem:markov}
+If $Q$ is a polynomial of degree at most $N$ with complex coefficients and $J$ is a compact interval, then $\sup_J|Q'|\le\frac{2N^2}{|J|}\sup_J|Q|$.
+\end{lemma}
+
+For real coefficients this is Markov's inequality \cite[Chapter~5]{BE95}; for complex coefficients fix $t_0\in J$, choose $|\xi|=1$ with $\xi Q'(t_0)=|Q'(t_0)|$, and apply the real case to $\re(\xi Q)$.
+
+\begin{lemma}[Erd\'elyi]\label{lem:nik}
+For every $k\ge1$ and $f\in\cE_k$, $\sup_I|f|\le\frac{\pi k}2\|f\|_{L^2(I)}$.
+\end{lemma}
+
+This is \cite[Theorem~2.1.3]{Er} (Theorem~2.3 in the preprint version); its proof applies Denisov's endpoint inequality $|f(0)|\le\frac{\pi k}2\|f\|_{L^2[0,1]}$ \cite{De} to $f$ restricted to $[0,y]$ and to $[y,1]$. Interior Nikolskii inequalities, which hold only on subintervals at positive distance from the endpoints, would not suffice for Proposition~E.
 
 %%NEXT%%
 

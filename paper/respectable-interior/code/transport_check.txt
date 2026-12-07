@@ -1,0 +1,136 @@
+p = 2, r = +0.35
+  Lemma 3.1(a): zeta phi'/phi - P_r                          1.8e-15
+  Lemma 3.1(c): (phi_r')^s(phi_-r) (phi_-r')^s - 1, s = 1/p  6.7e-16
+  branch rule (phi')^(1/p) (phi')^(1/p') - phi'              1.6e-15
+  Lemma 3.1(b): mean G(phi_r) P_r - mean G                   3.3e-16
+  Lemma 3.2(ii): V^(1/p)_-r V^(1/p)_r F - F                  1.9e-14
+  Lemma 3.2(i): isometry of V^(1/t), t = 2.000 (relative)    0.0e+00
+  Lemma 3.2(i): isometry of V^(1/t), t = 2.000 (relative)    0.0e+00
+  Lemma 3.2(iii): negative coefficients of V^(1/q) f, f analytic 5.3e-16
+  Lemma 3.2(v): P_- V^(1/2) h - V^(1/2) P_- h                2.4e-14
+  Prop. 3.3(a): H_{V Phi} V^(1/q) g - V^(1/2) H_Phi g        7.5e-14
+  Prop. 3.3(d): coefficients k <= 0 of V#_r Theta            9.1e-16
+  Prop. 3.3(d): <V_r Phi, V#_r Theta> - <Phi, Theta>         9.9e-16
+  Prop. 3.3(d): isometry of V#_r on L^p'(S_1) (relative)     1.9e-16
+  (for comparison) naive transform without the factor z/phi_r: |<V Phi, V Theta> - <Phi, Theta>| = 1.18
+p = 2, r = -0.60
+  Lemma 3.1(a): zeta phi'/phi - P_r                          3.6e-15
+  Lemma 3.1(c): (phi_r')^s(phi_-r) (phi_-r')^s - 1, s = 1/p  8.9e-16
+  branch rule (phi')^(1/p) (phi')^(1/p') - phi'              2.8e-15
+  Lemma 3.1(b): mean G(phi_r) P_r - mean G                   1.1e-16
+  Lemma 3.2(ii): V^(1/p)_-r V^(1/p)_r F - F                  3.4e-14
+  Lemma 3.2(i): isometry of V^(1/t), t = 2.000 (relative)    2.0e-16
+  Lemma 3.2(i): isometry of V^(1/t), t = 2.000 (relative)    2.0e-16
+  Lemma 3.2(iii): negative coefficients of V^(1/q) f, f analytic 3.7e-16
+  Lemma 3.2(v): P_- V^(1/2) h - V^(1/2) P_- h                2.5e-14
+  Prop. 3.3(a): H_{V Phi} V^(1/q) g - V^(1/2) H_Phi g        1.1e-13
+  Prop. 3.3(d): coefficients k <= 0 of V#_r Theta            7.6e-16
+  Prop. 3.3(d): <V_r Phi, V#_r Theta> - <Phi, Theta>         1.8e-15
+  Prop. 3.3(d): isometry of V#_r on L^p'(S_1) (relative)     0.0e+00
+  (for comparison) naive transform without the factor z/phi_r: |<V Phi, V Theta> - <Phi, Theta>| = 2.13
+p = 2, r = +0.80
+  Lemma 3.1(a): zeta phi'/phi - P_r                          1.1e-14
+  Lemma 3.1(c): (phi_r')^s(phi_-r) (phi_-r')^s - 1, s = 1/p  2.0e-15
+  branch rule (phi')^(1/p) (phi')^(1/p') - phi'              6.9e-15
+  Lemma 3.1(b): mean G(phi_r) P_r - mean G                   2.5e-16
+  Lemma 3.2(ii): V^(1/p)_-r V^(1/p)_r F - F                  4.5e-14
+  Lemma 3.2(i): isometry of V^(1/t), t = 2.000 (relative)    7.4e-16
+  Lemma 3.2(i): isometry of V^(1/t), t = 2.000 (relative)    7.4e-16
+  Lemma 3.2(iii): negative coefficients of V^(1/q) f, f analytic 5.7e-16
+  Lemma 3.2(v): P_- V^(1/2) h - V^(1/2) P_- h                1.5e-13
+  Prop. 3.3(a): H_{V Phi} V^(1/q) g - V^(1/2) H_Phi g        3.9e-13
+  Prop. 3.3(d): coefficients k <= 0 of V#_r Theta            1.4e-15
+  Prop. 3.3(d): <V_r Phi, V#_r Theta> - <Phi, Theta>         9.7e-15
+  Prop. 3.3(d): isometry of V#_r on L^p'(S_1) (relative)     5.5e-16
+  (for comparison) naive transform without the factor z/phi_r: |<V Phi, V Theta> - <Phi, Theta>| = 5.84
+p = 3, r = +0.35
+  Lemma 3.1(a): zeta phi'/phi - P_r                          1.8e-15
+  Lemma 3.1(c): (phi_r')^s(phi_-r) (phi_-r')^s - 1, s = 1/p  6.7e-16
+  branch rule (phi')^(1/p) (phi')^(1/p') - phi'              1.3e-15
+  Lemma 3.1(b): mean G(phi_r) P_r - mean G                   5.6e-17
+  Lemma 3.2(ii): V^(1/p)_-r V^(1/p)_r F - F                  1.5e-14
+  Lemma 3.2(i): isometry of V^(1/t), t = 3.000 (relative)    2.2e-16
+  Lemma 3.2(i): isometry of V^(1/t), t = 1.500 (relative)    0.0e+00
+  Lemma 3.2(iii): negative coefficients of V^(1/q) f, f analytic 2.4e-16
+  Lemma 3.2(v): P_- V^(1/2) h - V^(1/2) P_- h                2.4e-14
+  Prop. 3.3(a): H_{V Phi} V^(1/q) g - V^(1/2) H_Phi g        7.0e-14
+  Prop. 3.3(d): coefficients k <= 0 of V#_r Theta            7.3e-16
+  Prop. 3.3(d): <V_r Phi, V#_r Theta> - <Phi, Theta>         1.8e-15
+  Prop. 3.3(d): isometry of V#_r on L^p'(S_1) (relative)     0.0e+00
+  (for comparison) naive transform without the factor z/phi_r: |<V Phi, V Theta> - <Phi, Theta>| = 5.48
+p = 3, r = -0.60
+  Lemma 3.1(a): zeta phi'/phi - P_r                          3.6e-15
+  Lemma 3.1(c): (phi_r')^s(phi_-r) (phi_-r')^s - 1, s = 1/p  8.9e-16
+  branch rule (phi')^(1/p) (phi')^(1/p') - phi'              3.0e-15
+  Lemma 3.1(b): mean G(phi_r) P_r - mean G                   2.2e-16
+  Lemma 3.2(ii): V^(1/p)_-r V^(1/p)_r F - F                  2.8e-14
+  Lemma 3.2(i): isometry of V^(1/t), t = 3.000 (relative)    1.4e-16
+  Lemma 3.2(i): isometry of V^(1/t), t = 1.500 (relative)    0.0e+00
+  Lemma 3.2(iii): negative coefficients of V^(1/q) f, f analytic 4.9e-16
+  Lemma 3.2(v): P_- V^(1/2) h - V^(1/2) P_- h                2.5e-14
+  Prop. 3.3(a): H_{V Phi} V^(1/q) g - V^(1/2) H_Phi g        1.1e-13
+  Prop. 3.3(d): coefficients k <= 0 of V#_r Theta            8.2e-16
+  Prop. 3.3(d): <V_r Phi, V#_r Theta> - <Phi, Theta>         2.0e-15
+  Prop. 3.3(d): isometry of V#_r on L^p'(S_1) (relative)     2.9e-16
+  (for comparison) naive transform without the factor z/phi_r: |<V Phi, V Theta> - <Phi, Theta>| = 3.69
+p = 3, r = +0.80
+  Lemma 3.1(a): zeta phi'/phi - P_r                          1.1e-14
+  Lemma 3.1(c): (phi_r')^s(phi_-r) (phi_-r')^s - 1, s = 1/p  1.1e-15
+  branch rule (phi')^(1/p) (phi')^(1/p') - phi'              6.9e-15
+  Lemma 3.1(b): mean G(phi_r) P_r - mean G                   1.3e-15
+  Lemma 3.2(ii): V^(1/p)_-r V^(1/p)_r F - F                  6.0e-14
+  Lemma 3.2(i): isometry of V^(1/t), t = 3.000 (relative)    5.5e-16
+  Lemma 3.2(i): isometry of V^(1/t), t = 1.500 (relative)    1.9e-16
+  Lemma 3.2(iii): negative coefficients of V^(1/q) f, f analytic 1.0e-15
+  Lemma 3.2(v): P_- V^(1/2) h - V^(1/2) P_- h                1.9e-13
+  Prop. 3.3(a): H_{V Phi} V^(1/q) g - V^(1/2) H_Phi g        6.3e-13
+  Prop. 3.3(d): coefficients k <= 0 of V#_r Theta            1.7e-15
+  Prop. 3.3(d): <V_r Phi, V#_r Theta> - <Phi, Theta>         1.1e-14
+  Prop. 3.3(d): isometry of V#_r on L^p'(S_1) (relative)     4.3e-16
+  (for comparison) naive transform without the factor z/phi_r: |<V Phi, V Theta> - <Phi, Theta>| = 6.11
+p = 4, r = +0.35
+  Lemma 3.1(a): zeta phi'/phi - P_r                          1.8e-15
+  Lemma 3.1(c): (phi_r')^s(phi_-r) (phi_-r')^s - 1, s = 1/p  5.6e-16
+  branch rule (phi')^(1/p) (phi')^(1/p') - phi'              1.3e-15
+  Lemma 3.1(b): mean G(phi_r) P_r - mean G                   5.2e-16
+  Lemma 3.2(ii): V^(1/p)_-r V^(1/p)_r F - F                  1.7e-14
+  Lemma 3.2(i): isometry of V^(1/t), t = 4.000 (relative)    3.0e-16
+  Lemma 3.2(i): isometry of V^(1/t), t = 1.333 (relative)    1.3e-16
+  Lemma 3.2(iii): negative coefficients of V^(1/q) f, f analytic 7.0e-16
+  Lemma 3.2(v): P_- V^(1/2) h - V^(1/2) P_- h                2.9e-14
+  Prop. 3.3(a): H_{V Phi} V^(1/q) g - V^(1/2) H_Phi g        6.9e-14
+  Prop. 3.3(d): coefficients k <= 0 of V#_r Theta            6.1e-16
+  Prop. 3.3(d): <V_r Phi, V#_r Theta> - <Phi, Theta>         0.0e+00
+  Prop. 3.3(d): isometry of V#_r on L^p'(S_1) (relative)     0.0e+00
+  (for comparison) naive transform without the factor z/phi_r: |<V Phi, V Theta> - <Phi, Theta>| = 4.91
+p = 4, r = -0.60
+  Lemma 3.1(a): zeta phi'/phi - P_r                          3.6e-15
+  Lemma 3.1(c): (phi_r')^s(phi_-r) (phi_-r')^s - 1, s = 1/p  6.7e-16
+  branch rule (phi')^(1/p) (phi')^(1/p') - phi'              2.2e-15
+  Lemma 3.1(b): mean G(phi_r) P_r - mean G                   0.0e+00
+  Lemma 3.2(ii): V^(1/p)_-r V^(1/p)_r F - F                  3.2e-14
+  Lemma 3.2(i): isometry of V^(1/t), t = 4.000 (relative)    0.0e+00
+  Lemma 3.2(i): isometry of V^(1/t), t = 1.333 (relative)    0.0e+00
+  Lemma 3.2(iii): negative coefficients of V^(1/q) f, f analytic 6.3e-16
+  Lemma 3.2(v): P_- V^(1/2) h - V^(1/2) P_- h                2.3e-14
+  Prop. 3.3(a): H_{V Phi} V^(1/q) g - V^(1/2) H_Phi g        2.2e-13
+  Prop. 3.3(d): coefficients k <= 0 of V#_r Theta            7.8e-16
+  Prop. 3.3(d): <V_r Phi, V#_r Theta> - <Phi, Theta>         1.3e-15
+  Prop. 3.3(d): isometry of V#_r on L^p'(S_1) (relative)     0.0e+00
+  (for comparison) naive transform without the factor z/phi_r: |<V Phi, V Theta> - <Phi, Theta>| = 5.93
+p = 4, r = +0.80
+  Lemma 3.1(a): zeta phi'/phi - P_r                          1.1e-14
+  Lemma 3.1(c): (phi_r')^s(phi_-r) (phi_-r')^s - 1, s = 1/p  1.1e-15
+  branch rule (phi')^(1/p) (phi')^(1/p') - phi'              7.2e-15
+  Lemma 3.1(b): mean G(phi_r) P_r - mean G                   1.4e-15
+  Lemma 3.2(ii): V^(1/p)_-r V^(1/p)_r F - F                  5.1e-14
+  Lemma 3.2(i): isometry of V^(1/t), t = 4.000 (relative)    4.1e-16
+  Lemma 3.2(i): isometry of V^(1/t), t = 1.333 (relative)    6.1e-16
+  Lemma 3.2(iii): negative coefficients of V^(1/q) f, f analytic 8.1e-16
+  Lemma 3.2(v): P_- V^(1/2) h - V^(1/2) P_- h                1.8e-13
+  Prop. 3.3(a): H_{V Phi} V^(1/q) g - V^(1/2) H_Phi g        5.4e-13
+  Prop. 3.3(d): coefficients k <= 0 of V#_r Theta            1.4e-15
+  Prop. 3.3(d): <V_r Phi, V#_r Theta> - <Phi, Theta>         4.0e-15
+  Prop. 3.3(d): isometry of V#_r on L^p'(S_1) (relative)     5.1e-16
+  (for comparison) naive transform without the factor z/phi_r: |<V Phi, V Theta> - <Phi, Theta>| = 5.20
+largest error over all exact identities: 6.3e-13
