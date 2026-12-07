@@ -1606,8 +1606,20 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for t ≍ r the log-probability of a deviation of r·n̄(r,h) beyond t is of order −r² (with two-sided bounds on the rate function, sharp as t/r → ∞); for r ≪ t ≪ r³ it equals −(1+o(1))·4rt/A, where A is the maximum of −Δh (upper deviations) or of Δh (lower deviations); at t = cr³ with small c it is of order r⁴; the exponential moments at speed r² have the threshold 4/max(−Δh), so the Gaussian asymptotics of Tsirelson fail at t = Kr for large K; the sharp constant uses the Seip–Wallstén interpolation theorem; open: the exact rate function for t ≍ r, and lower bounds for t ≫ r³'
   openness_file: catalog/openness/C1_random_zeros.md
+  target: gef-deviations
+  progress: partial
+  result: partial
+  short_title: Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function
+  keywords:
+  - Gaussian entire function
+  - random zeros
+  - linear statistics
+  - large deviations
+  - Fock space
+  - Seip–Wallstén interpolation
+  - change of measure
 - id: N079
   slug: range-of-gaussian-taylor-series-in-the-critical
   title: Range of Gaussian Taylor series in the critical regime (Question 1.4)

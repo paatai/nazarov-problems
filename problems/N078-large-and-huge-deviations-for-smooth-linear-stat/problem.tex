@@ -36,7 +36,8 @@
 DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~1.4.4 ``Moderate deviations for smooth linear statistics'', last sentence
 (p.~9 of the arXiv v1 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: order $r^2$ for $t\asymp r$; exact asymptotics
+$-(1+o(1))4rt/A_\pm$ for $r\ll t\ll r^3$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -109,7 +110,38 @@ as $r\to\infty$, (a) when $t\asymp r$ (large deviations) and (b) when $t/r\to\in
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial
+
+\begin{quote}
+Let $h\in C^2_0$ be real, $h\not\equiv0$, and put $A_+=\max(-\Delta h)$, $A_-=\max\Delta h$.
+
+\textbf{(a) Large deviations, $t\asymp r$.} $\log\P\{\pm r\,\bar n(r,h)>t\}\asymp-r^2$. More precisely, for $t=\kappa r$,
+\[
+c_\pm(\kappa)\le\liminf_{r\to\infty}\frac{-\log\P\{\pm r\bar n(r,h)>\kappa r\}}{r^2}\le\limsup_{r\to\infty}\frac{-\log\P\{\pm r\bar n(r,h)>\kappa r\}}{r^2}
+\le\min\Bigl(\frac{4\kappa}{A_\pm},C_h\kappa^2\Bigr),
+\]
+with $c_\pm(\kappa)\gtrsim\kappa^2/\log(e/\kappa)$ for small $\kappa$ and $c_\pm(\kappa)\sim4\kappa/A_\pm$ as $\kappa\to\infty$.
+
+\textbf{(b) Huge deviations, $r\ll t\ll r^3$.}
+\[
+\log\P\{\pm r\,\bar n(r,h)>t\}=-(1+o(1))\,\frac{4rt}{A_\pm},\qquad \log\P\{r|\bar n(r,h)|>t\}=-(1+o(1))\,\frac{4rt}{\|\Delta h\|_\infty},
+\]
+and at $t=cr^3$ with $c$ small the order is $r^4$, with the same constants up to $\pm\delta$. The exponential moments
+$\log\E e^{\theta r^2\bar n(r,h)}$ are $O(r^2)$ for $0<\theta<4/A_+$ and at least of order $r^4$ for $\theta>4/A_+$; in particular Tsirelson's
+Gaussian asymptotics (Theorem~1.4) fail at $t=Kr$ for large $K$.
+
+\emph{Methods.} Upper bounds on probabilities: Jensen's inequality over a cell of a lattice $y+L\Z^2$, which reduces the exponential moment to
+moments of $|F|$ at the lattice points, and Gaussian density bounds; the sharp constant needs lattices with $L^2\downarrow\pi$, i.e.\ the
+Seip--Wallst\'en interpolation theorem for the Fock space (with the elementary choice $L^2=3.17$ the constants are within the factor $0.991$).
+Lower bounds: a ``well'' --- suppressing the first Taylor coefficients of the recentred function near a maximum of $-\Delta h$ --- with a
+change of measure, and a Gaussian tilt for small deviations.
+
+\noindent\emph{Still open:} the exact rate function for $t\asymp r$ (and the factor $\log(1/\kappa)$ for small $\kappa$); lower bounds for
+$t=cr^3$ with large $c$ and for $t\gg r^3$.
+\end{quote}
+
+Audit record: \texttt{targets/gef-deviations/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/gef-deviations/}).
 
 \begin{thebibliography}{99}
 \bibitem{GN18} S.~Ghosh and A.~Nishry, \emph{Point processes, hole events, and large deviations: random complex zeros and Coulomb
