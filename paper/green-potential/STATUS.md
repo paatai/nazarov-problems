@@ -119,3 +119,10 @@ checks:
 - 2026-12-06 23:55 PT: paper audit 1 (bc-897d2c78…) and paper audit 2 (bc-db48d1c8…) launched (time box ~3 h, incremental saving). Blind checks of the statements
   beyond the verified list, derived before reading the paper's proofs: audit 1 items 1, 2, 3, 4, 6, 10, 11 (and that item 12 is only an idea); audit 2
   items 5, 7, 8 (the whole (8.4) route), 9.
+- 2026-12-07 00:24 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS**, no mathematical error. Blind checks, derived before reading
+  the proofs: items 1 (Remark 3.2), 2 (Prop. 4.2; 1 + 2/d can be sharpened to 2/d), 3 (Prop. 4.3), 4 (Prop. 4.4), 6 (Remark 5.5 memberships),
+  10 (Lemma 8.1, Cor. 8.2), 11 (Lemma 2.6) all VALID; item 12 is an idea only, no claim. Other proofs, `check_constants.py` (47 checks), citations,
+  quotation, misprints, labelling, build, metadata and acknowledgment fine. Required: R1 (l. 111) "(R3) and (R5) are contained in (R2)" is false for
+  (R3) — reword (no result changes); R2 (ll. 103, 231) NTV97's introduction states the M_v^{1/2}·M_w^{1/2} formulation for the Haar multipliers T_σ,
+  not for H — reword the attribution (text in the report). Paper audit 2 pending.
+

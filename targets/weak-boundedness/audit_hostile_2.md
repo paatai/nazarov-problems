@@ -316,5 +316,5 @@ its definition (M_k least ≥ 6 with 2^{M_k} ≥ 1200k, η_k = 2^{−2M_kk}; M_n
 objects (I = [−½,½), G_k, M_k ≥ 12; block mass 1, no spine). No new issue. Two refinements: (i) issue R-4 only bites for
 l* ≥ 2 (for l* = 1 there is no scale i = 0); (ii) the S′ (W1) inequality 48kη_k ≤ 192√2·k2^{−M_kk}·min(ℓ/2,½) is correct as
 written in §1 because η_k = 2^{−2M_kk}. The R-1 mechanism was confirmed numerically (`toy_A1.py`, §5). The 12 non-implications
-of §0 are covered as follows: E1 gives (W1)⇏(W2), (W1)⇏(W4), (W3)⇏(W2), (W3)⇏(W4); S gives (W3)⇏(W1), (W4)⇏(W1), (W4)⇏(W2);
+of §0 are covered as follows: E1 gives (W1)⇏(W2), (W1)⇏(W4), (W3)⇏(W2), (W3)⇏(W4); S gives (W3)⇏(W1), (W3)⇏(W2), (W4)⇏(W1), (W4)⇏(W2);
 S′ gives (W1)⇏(W3), (W1)⇏(W4), (W2)⇏(W3), (W2)⇏(W4); R gives (W2)⇏(W1); R′ gives (W4)⇏(W3). Every ordered pair is covered.
