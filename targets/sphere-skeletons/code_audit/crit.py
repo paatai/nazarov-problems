@@ -78,15 +78,54 @@ def dedup(pts, tol=1e-7):
             out.append(p)
     return out
 
+def newton_vec(X, a, maxit=80, maxstep=0.2):
+    """vectorised Riemannian Newton for grad_S U = 0 from all rows of X."""
+    X = X.copy()
+    alive = np.ones(len(X), bool)
+    for _ in range(maxit):
+        d = X[:, None, :] - a[None, :, :]
+        r2 = np.sum(d * d, 2)
+        g = np.sum(d / r2[:, :, None], 1)
+        xg = np.sum(X * g, 1)
+        sg = g - X * xg[:, None]
+        H = (np.sum(1 / r2, 1)[:, None, None] * np.eye(3)[None]
+             - 2 * np.einsum('kni,knj->kij', d / (r2 ** 2)[:, :, None], d))
+        t = np.where(np.abs(X[:, :1]) < 0.9, np.array([[1.0, 0, 0]]), np.array([[0, 1.0, 0]]))
+        E1 = t - X * np.sum(X * t, 1)[:, None]
+        E1 /= np.linalg.norm(E1, axis=1)[:, None]
+        E2 = np.cross(X, E1)
+        h11 = np.einsum('ki,kij,kj->k', E1, H, E1) - xg
+        h22 = np.einsum('ki,kij,kj->k', E2, H, E2) - xg
+        h12 = np.einsum('ki,kij,kj->k', E1, H, E2)
+        g1 = np.sum(E1 * sg, 1); g2 = np.sum(E2 * sg, 1)
+        det = h11 * h22 - h12 ** 2
+        det = np.where(np.abs(det) < 1e-300, 1e-300, det)
+        d1 = -(h22 * g1 - h12 * g2) / det
+        d2 = -(-h12 * g1 + h11 * g2) / det
+        st = np.hypot(d1, d2)
+        sc = np.where(st > maxstep, maxstep / np.maximum(st, 1e-300), 1.0)
+        d1 *= sc; d2 *= sc; st = st * sc
+        V = E1 * d1[:, None] + E2 * d2[:, None]
+        tt = np.maximum(st, 1e-300)[:, None]
+        Xn = X * np.cos(st)[:, None] + V / tt * np.sin(st)[:, None]
+        X = Xn / np.linalg.norm(Xn, axis=1)[:, None]
+        alive &= np.min(r2, 1) > 1e-12
+    d = X[:, None, :] - a[None, :, :]
+    r2 = np.sum(d * d, 2)
+    g = np.sum(d / r2[:, :, None], 1)
+    sg = g - X * np.sum(X * g, 1)[:, None]
+    ok = alive & (np.linalg.norm(sg, axis=1) < 1e-8) & (np.min(r2, 1) > 1e-10)
+    return X[ok]
+
 def crit_newton(a, ngrid=4000):
+    X0 = fib_sphere(ngrid)
+    X0 = X0[np.min(np.linalg.norm(X0[:, None, :] - a[None], axis=2), 1) > 1e-3]
+    Xs = newton_vec(X0, a)
     pts = []
-    for x0 in fib_sphere(ngrid):
-        if np.min(np.linalg.norm(x0 - a, axis=1)) < 1e-3:
-            continue
-        x = newton_crit(x0, a)
-        if x is not None:
+    for x in Xs:
+        x = newton_crit(x, a, maxit=5)
+        if x is not None and all(np.linalg.norm(x - q) > 1e-7 for q in pts):
             pts.append(x)
-    pts = dedup(pts)
     res = []
     for x in pts:
         H, _ = shess(x, a)

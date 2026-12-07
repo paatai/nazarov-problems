@@ -324,8 +324,8 @@ Counterexample 2 of `audit_hostile.md` at δ = 0.01 (cap mass < 5·10^{−7}, ma
 
 **Proposition 5.5 (the gamma mixture is valid for two-piece V on the line) [proved].** κ = −1/m, ε, a > 0,
 μ ∝ max(1 − εx, 1 + ax)^{−(m+1)} on K = R. For every b ∈ R and δ ∈ (0,1), (BG_κ) holds at (b, δ) through (Mix⁺): for b ≤ 0 by
-Fact 1.2, and for b ≥ 0 the gamma mixture (c = 0 in Prop. 5.3) has value θ^δ(1 + δab)^{−m} > φ_κ(G(b)), θ = ε/(ε + a), with
-strict inequality unless θ = 1 (the model).
+Fact 1.2, and for b ≥ 0 the gamma mixture (c = 0 in Prop. 5.3) has value θ^δ(1 + δab)^{−m} > φ_κ(G(b)), θ = ε/(ε + a) < 1
+(equality only in the limit θ → 1, which is the model).
 Proof. ρ_s ∝ e^{−sV} is a two-sided exponential law: mass ratio (1/(sε)) : (1/(sa)) on the two half-lines, so
 ρ_s([b,∞)) = θ e^{−sab} for b ≥ 0. Z(s) = e^{−s}(1/ε + 1/a)/s and ∫V^{−(m+1)} = (1/ε + 1/a)/m, so
 W(ds) = s^m Z(s) ds/(Γ(m+1)∫V^{−(m+1)}) = s^{m−1}e^{−s} ds/Γ(m) = Γ(m,1)(ds), independent of ε and a. With the Laplace
@@ -336,16 +336,19 @@ t > 1 by the weighted AM–GM inequality, and for X > 1, h′ > 0 on (1, ∞). �
 
 This is the near-model family of §6 without the truncation at ±1000, so the small positive margins seen there are explained
 (m = 1, ε = 100, a = 1, b = 1, δ = ½: val = θ^{1/2}/1.5 = 0.663358, φ_κ(G) = (1/θ + ½)^{−1} = 0.662252, margin +1.1e−3 on R,
-against +1.2e−3 for the truncated version). It does not help with right truncations, which the reduction of §1 needs
-(restrictions to subintervals) and which are exactly where the gamma mixture fails: Counterexamples 1–2 have a finite right
-end with p > 0 there, and so do all configurations of the scan below.
+against +1.2e−3 for the truncated version). By itself it does not cover right truncations, which the reduction of §1 needs
+(restrictions to subintervals), and the gamma mixture of a right-truncated measure can fail: Counterexamples 1–2 have a
+finite right end with p > 0 there, and so do all configurations of the scan below. §5.4 shows how to pass from Prop. 5.5 to
+all right truncations of two-piece V.
 
-**Conjecture H (sharpened smallest missing lemma).** κ = −1/m, μ κ-concave on R, b to the right of a mode, δ ∈ (0,1):
-max_{0 ≤ c ≤ p(b)} val(c) ≥ φ_κ(G(b)). With Fact 1.2 (b left of the mode) and §1 it would give (K_κ), n = 1, in (1D+).
+**Conjecture H (sharpened smallest missing lemma).** κ = −1/m, μ κ-concave on an interval K, b ∈ K to the right of a mode,
+δ ∈ (0,1): max_{0 ≤ c ≤ p(b)} val(c) ≥ φ_κ(G(b)). With Fact 1.2 (b left of the mode) and §1 it would give (K_κ), n = 1, in
+(1D+); by Cor. 5.7(i) it is enough to prove it for half-lines K = (α, ∞).
 
-[numerical, `code_B/hybrid.py`, `scan_hybrid.py`, `laplace_mix.py`] Evidence. (i) c = 0 alone (Lemma M′) reaches the target on
-V = 1+|x|, on the near-model family of §6 (all eleven rows), and on three random piecewise-linear V (§6), and fails only near
-the hostile configurations (it reproduces the hostile values, e.g. 0.9988380 at Counterexample 2, δ = 0.01). (ii) Scan of
+[numerical, `code_B/hybrid.py`, `scan_hybrid.py`, `laplace_mix.py`, `test_halfline.py`] Evidence. (i) c = 0 alone (Lemma M′)
+reaches the target on V = 1+|x|, on the near-model family of §6 (all eleven rows), on three random piecewise-linear V (§6) and
+on 180 random half-line V (§5.4); it fails on right-truncated configurations of the hostile type and on half-line measures
+close to them (§5.4, remark (a)); it reproduces the hostile values (e.g. 0.9988380 at Counterexample 2, δ = 0.01). (ii) Scan of
 360 configurations V = max(1 − εx, 1 + ax), m = 1, K = (−1000, hi), ε ∈ {1, 3}, a ∈ {0.003, 0.01, 0.03, 0.1, 0.3},
 b ∈ {0.003, 0.01, 0.03, 0.1, 0.3, 1}, δ ∈ {0.01, 0.05, 0.2}, hi ∈ {10, 1000}, c on a 9-point grid in [0, p(b)]: c = 0 fails in
 96 configurations, c = p(b) fails in 89, both fail in one (ε = 3, a = 0.03, b = 0.1, δ = 0.01, hi = 10: −5.4e−6 and −6.7e−6),
@@ -379,6 +382,15 @@ The transfer uses (LC) for log-concave pieces of μ̃_k, which are not pieces of
 convexity of χ_κ (it is not a covering certificate in the sense of Remark 3.4(d): the dominating measure is itself κ-concave
 and is bounded through (LC) only).
 
+Remark 5.8 [proved]. Extensions do not circumvent Theorem 3.3. Let 0 < κ < 1 and let μ̃ be any probability on (0, β̃),
+β̃ > c = 1/κ, whose normalized restriction to (0, c) is the κ-model ν_κ (μ̃ need not be κ-concave). In a (Mix⁺) certificate
+for μ̃, no log-concave piece has mass on both sides of c: its density is ≤ Zp near c−, where p(c−) = 0, while a log-concave
+density is continuous and positive inside its support interval. So the pieces split into pieces of Zν_κ and pieces on
+[c, β̃), and the latter earn exactly their mass, like the neutral part. Writing val = Z·val_0 + (1 − Z), where val_0 is the
+value of the induced certificate for ν_κ, the bound transferred by Lemma 5.6 is ν_κ(B′) ≤ (1 − val)/Z = 1 − val_0: no better
+than a certificate for ν_κ itself, which Theorem 3.3 bounds. (The monotone part of μ̃ lives on J ⊂ (0, c) and is a monotone
+part for Zν_κ.)
+
 [numerical, `laplace_mix.py`] Two remarks on what remains. (a) The gamma mixture alone is not enough on (α, ∞): for
 V = max(1 − x, 1 + 0.01x, 1.1 + A(x − 10)) on R (m = 1, b = 0.01, δ = 0.01) it misses the target by 3.5e−5 (A = 10) and
 5.2e−5 (A = 100); as A → ∞ this tends to Counterexample 2. The level splitting with c ∈ [0.5, 1]·p(b) gives +1.1e−4 there.
@@ -410,7 +422,8 @@ the other (finitely many columns, heuristic pricing), so it is neither an upper 
 
 (Margins vs target in parentheses.) Readings: [numerical] the hostile counterexamples to Lemma M′ are not obstructions for
 (Mix⁺): for CE1 the density is nondecreasing on J, so Fact 1.2 alone gives (BG_κ) [proved]; for CE2 it is nondecreasing on
-(−∞,0) and almost constant on (0, 0.01), and the LP value is ≈ 1 − δμ(J). [numerical] Without the monotone part, at small δ,
+(−∞,0) and almost constant on (0, 0.01), and the LP value is ≈ 1 − δμ(J) (now proved in two ways: Cor. 5.4, Cor. 5.7(ii)).
+[numerical] Without the monotone part, at small δ,
 the best decomposition found stays below the target on both counterexamples; the margins are tiny and not certified (the
 cutting-plane certification below did not converge for CE2: δ = 0.01 makes the (LC) constraints of pieces with minute right
 mass binding at many scales).
@@ -481,7 +494,8 @@ mixture's margins at δ = 0.5 / 0.1 / 0.01:
 - Task (b), negative for a broader class: Theorem 3.3 [proved]. It goes beyond NOTE C3 in four ways: the decomposition may
   depend on (μ, b, δ) (gap-level, data-dependent); the elementary monotone step is included; pieces may live on subintervals
   and use (LC) at their own δ′ with relative cores; limits of certificates are excluded (attainment). The mechanism
-  ("equality forces exponential configurations") is proved for the inequalities that occur.
+  ("equality forces exponential configurations") is proved for the inequalities that occur. Passing to an extension of the
+  measure beyond the right end (Lemma 5.6, which does help for κ < 0) gives nothing at the κ > 0 model (Remark 5.8).
 - Task (c), κ < 0: correct replacement lemmas on subclasses: Lemma T [proved]; the level-splitting certificates of Prop. 5.3
   with Cor. 5.4 (small cap) [proved]; Prop. 5.5 (two-piece V on the line, heavy left tail) [proved]; the right-truncation
   transfer, Lemma 5.6 and Cor. 5.7 [proved], which reduces everything to half-lines and settles both hostile counterexamples

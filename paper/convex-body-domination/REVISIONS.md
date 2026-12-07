@@ -20,3 +20,17 @@ Source before the round saved as /tmp/cbdp_main_before_rev.tex; after: `main.tex
 
 Not applied (optional): audit 1 O2 (covered by audit 2 O1), O3 (covered by audit 2 O3), O4 (covered by audit 2 O6), O5 (not needed after R3(b)),
 O6 (cosmetic), O8 (Cotlar positive part). Build: three pdflatex passes, 0 warnings, no over/underfull boxes; metadata unchanged.
+
+## Round 2 (2026-12-07 09:45 PT), after re-review round 1 (audit 1 RR1, audit 2 RR1)
+Source before the round saved as /tmp/cbdp_main_before_rr1.tex (md5 7399bcb54493054971371d3d35ab56a2); after: `main.tex` md5
+938d226945c3044f04b535c8f7ddae98, `main.pdf` md5 de5e44374794e3e5aaf6cf968269f818 (17 pp.).
+
+| Request | Location | Change |
+|---|---|---|
+| Audit 1 RR1, option (a) (required) | Remark 4.12, end | the "Third, …" paragraph proposed by audit 1, verbatim: the bound of [LL, Theorem A] holds for every real form (four real pairs, Lemma 2.4, [LoN, (2.1)], then the second part of the remark), giving $\gamma^{r,s}_n(\Lambda)\lesssim_{d,r,s}n^{1+1/r+1/s}\gamma^{r,s}_1(\Lambda)$ |
+| Audit 1 RR1(a) + audit 2 RR1 (required; merged) | §1.3 item 3, l. 121 | "In our notation this gives $\gamma^{r,s}_n(\Lambda)\lesssim_{d,r,s}n^{1+1/r+1/s}\gamma^{r,s}_1(\Lambda)$ for every real form $\Lambda$, and $\gamma^{r,s}_n(T)\lesssim_{r,s}n^{1+1/r+1/s}$ for $T\in\{\Sib,H\}$, the sibling Haar shift and the Hilbert transform of Theorem~\ref{t:intro-forms} below (Remark~\ref{r:complex})." (audit 1's general statement; audit 2's naming of 𝖲 and H before first use and its subscript $r,s$ for these operators on ℝ) |
+
+With RR1(a), the abstract (l. 51) and §6.2(3) (l. 788) are justified as written (audit 1). Correction to Round 1: the note "O5 (not needed
+after R3(b))" was wrong; the real-form issue is now settled by RR1(a). Build: three pdflatex passes, 0 warnings, no over/underfull boxes; 17 pp.;
+metadata unchanged (Author "Curated by Paata Ivanisvili", empty Creator/Producer).
+

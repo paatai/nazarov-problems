@@ -141,7 +141,7 @@ Eleven items.
 
 ## Status
 **Both paper audits PASS WITH MINOR REVISIONS; revised (round 1, see `REVISIONS.md`); re-reviews by both auditors running.**
-- Current files: `main.tex` md5 7399bcb54493054971371d3d35ab56a2, `main.pdf` md5 02aa9a1c64d0e201aea9bad835a2ab74 (17 pp.).
+- Current files: `main.tex` md5 938d226945c3044f04b535c8f7ddae98, `main.pdf` md5 de5e44374794e3e5aaf6cf968269f818 (17 pp.).
 
 ## Audits
 - 2026-12-07 08:53 PT: paper audit 1 (bc-6db8cf8c…) and paper audit 2 (bc-b1440265…) launched (time box ~3 h). Blind checks of the statements beyond

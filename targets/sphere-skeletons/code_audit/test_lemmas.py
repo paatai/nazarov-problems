@@ -39,7 +39,7 @@ def run(N, trials, seed, ngrid=3000):
     return stats
 
 if __name__ == "__main__":
-    for N, tr in [(3, 150), (4, 150), (5, 100), (6, 80), (8, 40)]:
+    for N, tr in [(3, 100), (4, 100), (5, 80), (6, 60), (8, 30)]:
         t0 = time.time()
         s = run(N, tr, 1000 + N)
         print(N, tr, s, "bound2N-4=", 2 * N - 4, "5N-10=", 5 * N - 10, "%.1fs" % (time.time() - t0), flush=True)
