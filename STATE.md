@@ -24,7 +24,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 - sphere-skeletons (N069): writer running (bc-4e482457…).
 - dilation-lifting (N104): writer running (bc-8ea82c0c…).
 - gef-deviations (N078): both paper audits PASS WITH MINOR REVISIONS (literature fix: GN19 §8.5); round 1 applied (17 pp.); confirmations running.
-- centers-mean-width (N121): paper written (18 pp.); paper audits running (bc-e85d5069…, bc-f53c4e7f…).
+- centers-mean-width (N121): both paper audits PASS WITH MINOR REVISIONS; round 1 applied; confirmations running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with

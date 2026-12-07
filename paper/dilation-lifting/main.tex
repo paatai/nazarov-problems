@@ -1,0 +1,213 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and gap certificates},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,d}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\LC}{\mathcal{L}}
+\DeclareMathOperator{\mes}{mes}
+\DeclareMathOperator{\val}{val}
+\newcommand{\Cyl}{\textup{(Cyl)}}
+\newcommand{\Lin}{\textup{(Lin)}}
+\newcommand{\Push}{\textup{(Push)}}
+\newcommand{\OneD}{\textup{(1D+)}}
+\newcommand{\Mixp}{\textup{(Mix$^{+}$)}}
+\newcommand{\Mix}{\textup{(Mix)}}
+\newcommand{\BG}{\textup{(BG$_\kappa$)}}
+\newcommand{\LCi}{\textup{(LC)}}
+\newcommand{\Kk}{\textup{(K$_\kappa$)}}
+\raggedbottom
+
+\begin{document}
+
+\title[Dimensional dilation inequalities from the log-concave one]{Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and gap certificates}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A40; Secondary 60E15, 28A75, 26D15}
+\keywords{Dilation inequalities, Remez-type inequalities, log-concave measures, $\kappa$-concave measures, convex bodies, mixtures, linear programming duality}
+
+\begin{abstract}
+For a convex set $K\subset\R^n$, a Borel set $A\subset K$ and $\delta\in(0,1)$, the core $A_\delta$ consists of the points $x\in A$ such that $A$ fills at least the proportion $1-\delta$ of every segment in $K$ through $x$. Nazarov, Sodin and Volberg proved $\mu(A)\ge\mu(A_\delta)^\delta$ for every log-concave probability measure $\mu$ on $K$. Bobkov and Nazarov proved the sharp dimensional form $|A|^{1/n}\ge\delta|A_\delta|^{1/n}+(1-\delta)|K|^{1/n}$ for convex bodies, together with its analogue for $\kappa$-concave measures, and remarked that it is not clear whether one can pass from the dimension-free inequality to the dimensional one. We make this question precise by fixing classes of derivations, and answer it within these classes. Cylinder liftings are exact and never change the convexity parameter. Every derivation that averages instances of the log-concave inequality for lifted sets gives at most $\mu(A_\delta)^\delta$. At one boundary gap of the one-dimensional proof we introduce linear gap certificates and prove a weak duality for them. For $0<\kappa<1$, in particular at the extremal cone of the dimensional inequality, no certificate reaches the sharp bound, and the best certificate exists and is strictly weaker. For $\kappa<0$ a gamma mixture of exponential laws is lossless at the extremal measure, the naive mixture lemma for general measures is false, and certificates exist in several cases. We conjecture that they always exist on half-lines, which would derive the one-dimensional case for $\kappa<0$ from the log-concave inequality. Derivations outside these classes are not excluded.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Dilation inequalities}\label{ssec:dilation}
+
+Let $K\subset\R^n$ be a convex set, $A\subset K$ a Borel set and $\delta\in[0,1]$. Following Nazarov, Sodin and Volberg \cite{NSV} and Bobkov and Nazarov \cite[p.~54]{BN}, put
+\[
+A_\delta=\bigl\{x\in A:\ \mes(A\cap\Delta)\ge(1-\delta)\mes(\Delta)\ \text{for every segment }\Delta\subset K\text{ with }x\in\Delta\bigr\}.
+\]
+Here a segment is a set $[a,b]=\{(1-t)a+tb:0\le t\le1\}$ with $a,b\in K$, $\mes$ is the one-dimensional Lebesgue measure on its affine hull, and for $a=b$ the condition means $x\in A$. We call $A_\delta$ the \emph{core} of $A$; when the ambient set matters we write $A_\delta^K$. It suffices to test segments having $x$ as an endpoint, and $A_\delta$ is universally measurable \cite[p.~57]{BN}. The cases $\delta\in\{0,1\}$ are trivial for all inequalities below \cite[pp.~57--58]{BN}, and \emph{we fix $\delta\in(0,1)$ throughout}.
+
+For $x,y\ge0$, $t\in(0,1)$ and $-\infty<\kappa\le1$ let $M_\kappa(x,y;t)=(tx^\kappa+(1-t)y^\kappa)^{1/\kappa}$ if $\kappa\ne0$ (with $M_\kappa(x,y;t)=0$ if $\kappa<0$ and $xy=0$), and $M_0(x,y;t)=x^ty^{1-t}$. A Borel probability measure $\mu$ on $\R^n$ is \emph{$\kappa$-concave} if
+\[
+\mu_*(tX+(1-t)Y)\ge M_\kappa(\mu(X),\mu(Y);t)
+\]
+for all Borel sets $X,Y\subset\R^n$ with $\mu(X)\mu(Y)>0$ and all $t\in(0,1)$, where $\mu_*$ is the inner measure \cite{Bor74,Bor75}, \cite[(1.4)]{BN}. For $\kappa=0$ these are the log-concave measures. The class shrinks as $\kappa$ increases, and by the Brunn--Minkowski inequality the normalized Lebesgue measure on a convex body in $\R^n$ is $1/n$-concave. A convex set $K$ with $\mu(K)=1$ is called a \emph{supporting convex set} of $\mu$; cores are then computed relative to $K$. Put
+\[
+\varphi_\kappa(u)=M_\kappa(u,1;\delta)=(\delta u^\kappa+1-\delta)^{1/\kappa}\quad(\kappa\ne0),\qquad\varphi_0(u)=u^\delta,\qquad 0<u\le1 .
+\]
+The two inequalities studied here are the following.
+
+\begin{theorem}[Nazarov--Sodin--Volberg {\cite[\S1]{NSV}}, {\cite[(1.2)]{BN}}]\label{thm:NSV}
+If $\mu$ is a log-concave probability measure with supporting convex set $K\subset\R^n$, then for every Borel set $A\subset K$
+\begin{equation}\tag{LC}\label{LC}
+\mu(A)\ge\mu(A_\delta)^\delta .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Bobkov--Nazarov {\cite[Theorem~1.1]{BN}}]\label{thm:BN}
+Let $-\infty<\kappa\le1$. If $\mu$ is a $\kappa$-concave probability measure with supporting convex set $K\subset\R^n$, then for every Borel set $A\subset K$ with $\mu(A_\delta)>0$
+\begin{equation}\tag{K$_\kappa$}\label{Kk}
+\mu(A)\ge\varphi_\kappa(\mu(A_\delta)) .
+\end{equation}
+\end{theorem}
+
+Fradelizi \cite[Theorem~1]{Fra} proved \eqref{Kk} independently. For $\kappa=0$, \eqref{Kk} is \eqref{LC}. For the normalized Lebesgue measure on a convex body in $\R^n$ and $\kappa=1/n$, \eqref{Kk} is the inequality (1.3) quoted below. The function $\varphi_\kappa$ is optimal: equality holds for explicit one-dimensional measures $\nu_\kappa$ and half-lines \cite[\S6]{BN} (Lemma~\ref{lem:model}). By Lemma~\ref{lem:means}(b), for $0<u<1$ we have $\varphi_\kappa(u)>u^\delta$ if $\kappa>0$ and $\varphi_\kappa(u)<u^\delta$ if $\kappa<0$. So for $\kappa>0$, \eqref{Kk} strengthens \eqref{LC} on the smaller class of $\kappa$-concave measures, and for $\kappa<0$ it is weaker than \eqref{LC} but holds on a larger class. The hypothesis $\mu(A_\delta)>0$ cannot be dropped for $\kappa>0$, since $\varphi_\kappa(0+)=(1-\delta)^{1/\kappa}>0$.
+
+\subsection{The question}\label{ssec:question}
+
+The following passage is from the introduction of \cite{BN} (\S1, pp.~54--55 of the Zapiski version). The reference [15] in it is \cite{NSV}, and ``opposit'' is the original spelling.
+
+\begin{quote}
+As a basic example, let us recall the following theorem, recently established in [15]: If $K$ is a convex body, then
+\[
+|A|\ge|A_\delta|^\delta\,|K|^{1-\delta},\qquad(1.1)
+\]
+where $|\cdot|$ denotes the $n$-dimensional volume. More generally, for any log-concave probability measure $\mu$, supported on $K$, it was shown that $\mu(A)\ge\mu(A_\delta)^\delta$. (1.2) While (1.1) is sharp to serve all dimensions $n$, it may still be sharpened for any fixed dimension. Namely, as we will see, the actual sharp relation is
+\[
+|A|^{1/n}\ge\delta|A_\delta|^{1/n}+(1-\delta)|K|^{1/n}\qquad(1.3)
+\]
+which becomes (1.1) in the limit as $n\to\infty$. Although it is not clear whether one can go in the opposit direction, the difference between (1.1) and (1.3) seems to be very similar to that between the Brunn--Minkowski inequality and its log-concave variant.
+\end{quote}
+
+Throughout, (1.1) and (1.3) refer to these two displays, and (1.3) is understood under the hypothesis $|A_\delta|>0$ of Theorem~\ref{thm:BN}. Inequality (1.3) implies (1.1) in every dimension by the inequality between the arithmetic and the geometric mean, and (1.1) is the limit of (1.3) as $n\to\infty$. The ``opposite direction'' is the deduction of (1.3) from (1.1), or more generally of \eqref{Kk} from \eqref{LC}. For the Brunn--Minkowski inequality the analogous deduction is classical: the multiplicative form $|tX+(1-t)Y|\ge|X|^t|Y|^{1-t}$ for all $t\in(0,1)$ gives the additive form $|X+Y|^{1/n}\ge|X|^{1/n}+|Y|^{1/n}$ when applied to $X/|X|^{1/n}$ and $Y/|Y|^{1/n}$ with $t=|X|^{1/n}/(|X|^{1/n}+|Y|^{1/n})$. For dilations there is no free parameter of this kind: $A_\delta$ is determined by $A$, $K$ and $\delta$, and a rescaling of $A$ rescales $K$.
+
+\begin{question}\label{q:main}
+Can (1.3), for all convex bodies $K\subset\R^n$ and all Borel sets $A\subset K$ with $|A_\delta|>0$, be derived from (1.1), or from \eqref{LC}, assumed in all dimensions? More generally, can \eqref{Kk} be derived from \eqref{LC}?
+\end{question}
+
+We found no later work that discusses such a derivation (Section~\ref{ssec:known}). Since both inequalities are theorems, the question only becomes precise once the admissible arguments are specified.
+
+\subsection{Classes of derivations}\label{ssec:classes-intro}
+
+We use five classes of arguments, defined precisely in Section~\ref{sec:classes}.
+\begin{itemize}
+\item \Cyl, \emph{cylinder liftings}: $\mu=P_\#\nu$ for a log-concave probability measure $\nu$ with supporting convex set $\widetilde K\subset\R^{N}$ and an affine map $P$ with $P(\widetilde K)=K$, and \eqref{LC} is applied to $\nu$ and the cylinder $\widetilde K\cap P^{-1}(A)$. The Borell lifting of a $1/N$-concave density is an example.
+\item \Lin, \emph{linear derivations}: $\mu$ is written as a mixture of affine images of log-concave probability measures, \eqref{LC} is applied to each of them and to the cylinder over $A$, the core of each cylinder is bounded below by the cylinder over $A_\delta$, and the resulting bounds are averaged.
+\item \Push, \emph{pushforward liftings}: $\mu=T_\#\nu$ for a log-concave $\nu$ and a Borel map $T$ that transfers cores, $T^{-1}(A_\delta)\subset(T^{-1}(A))_\delta$.
+\item \OneD, for $n=1$: the elementary interval steps of the one-dimensional proof of \eqref{Kk} \cite[\S4]{BN}, \cite{DT} (closed core, gaps, superadditivity, splitting of interior gaps, reflection), with the analytic input on each gap restricted to \eqref{LC} for log-concave probability measures on subintervals and an elementary bound for measures with nondecreasing density \cite[(4.6)--(4.7)]{BN}.
+\item \Mixp, \emph{linear certificates at one boundary gap}: once $\mu$, the gap and $\delta$ are given, $\mu$ is decomposed into a mixture of log-concave probability measures (each controlled by \eqref{LC}), a part with nondecreasing density on the gap (controlled by the elementary bound) and a remainder, and the bounds are added. The resulting bound holds for all admissible sets in the gap at once, as the reduction to gaps requires.
+\end{itemize}
+The class \Cyl\ is contained in \Lin. The class \Mixp\ is the linear part of \OneD\ at a boundary gap: by Proposition~\ref{prop:reduction}, the case $n=1$ of \eqref{Kk} follows from a boundary-gap inequality \BG, and \Mixp\ certificates reaching \BG\ for all $\kappa$-concave measures would derive the case $n=1$ of \eqref{Kk} from \eqref{LC} within \OneD.
+
+\subsection{Main results}\label{ssec:results}
+
+\begin{mainthm}[liftings]\label{thm:A}
+\textup{(a)} Let $\nu$ be a probability measure with supporting convex set $\widetilde K\subset\R^N$, let $P:\R^N\to\R^n$ be affine, $K=P(\widetilde K)$, $A\subset K$ Borel and $\widetilde A=\widetilde K\cap P^{-1}(A)$. Then $\widetilde A_\delta=\widetilde K\cap P^{-1}(A_\delta)$, the cores being taken relative to $\widetilde K$ and $K$. Hence \eqref{LC} and \eqref{Kk} for $(\nu,\widetilde A)$ are the same inequalities as for $(P_\#\nu,A)$.
+
+\textup{(b)} For every $N\ge1$, inequality \textup{(1.3)} for all convex bodies in $\R^N$ is equivalent to \textup{(K$_{1/N}$)} for all $1/N$-concave probability measures on Euclidean spaces of any dimension.
+\end{mainthm}
+
+Part (a) is known \cite[Lemma~A.3]{BM}, \cite[Proposition~8.1]{DT}; part (b) follows from (a) and Borell's description of $\kappa$-concave measures. Cylinder liftings move an inequality between dimensions without loss, but they cannot change $\kappa$.
+
+\begin{mainthm}[Jensen barrier]\label{thm:B}
+Every \Lin\ derivation and every \Push\ derivation gives a lower bound for $\mu(A)$ that is at most $\mu(A_\delta)^\delta$. Consequently, for $0<\kappa\le1$, no such derivation proves \eqref{Kk} for any $\kappa$-concave $\mu$ and any $A$ with $0<\mu(A_\delta)<1$. In particular none proves \textup{(1.3)} at a configuration with $0<|A_\delta|<|K|$.
+\end{mainthm}
+
+\begin{mainthm}[gap certificates for $\kappa>0$]\label{thm:C}
+Let $0<\kappa<1$, let $\nu_\kappa$ be the extremal probability measure on $(0,1/\kappa)$ of Lemma~\ref{lem:model}, and let $b\in(0,1/\kappa)$. The boundary-gap inequality \BG\ holds with equality for $\nu_\kappa$ at the gap $(0,b)$, but every \Mixp\ certificate gives a strictly weaker bound. The supremum of the certified values is attained, hence strictly below the sharp value. For $\kappa=1/n$, $n\ge2$, $\nu_\kappa$ is the marginal of the normalized volume on a cone, and the configuration is a cone minus a slab at its base, at which \textup{(1.3)} is an equality.
+\end{mainthm}
+
+Theorem~\ref{thm:C} is Theorem~\ref{thm:main-barrier} below. Compared with Theorem~\ref{thm:B}, the decomposition may depend on $\mu$, $b$ and $\delta$, the elementary monotone bound is included, and limits of certificates are covered. Remark~\ref{rem:extensions} adds pieces that use their own parameter $\delta'$, $n$-dimensional pieces for cylinder sets, and right extensions of the measure.
+
+\begin{mainthm}[$\kappa<0$]\label{thm:D}
+Let $\kappa=-1/m<0$.
+\begin{enumerate}
+\item[(a)] The extremal measure $\nu_\kappa$ on $(0,\infty)$ is a gamma mixture of exponential laws. The corresponding \Lin\ derivation is lossless at the extremal sets of \eqref{Kk}, and the corresponding \Mixp\ certificate gives \BG\ with equality at every boundary gap $(0,b)$.
+\item[(b)] For a $\kappa$-concave $\mu$ with density proportional to $V^{-(m+1)}$, the analogous gamma mixture of the log-concave measures proportional to $e^{-sV}$ does not reach \BG\ in general. For $m=1$, $V(x)=1+|x|$, $\delta=\frac12$ and the gap $(-\infty,-2)$ it gives $\sqrt2(\pi+2)/8<10/11$, where $10/11$ is the sharp value.
+\item[(c)] \Mixp\ certificates, or derivations from \eqref{LC} through right extensions of the measure, reach \BG\ in the following cases: nondecreasing density on the gap; a class of measures defined by a tail condition (Lemma~\ref{lem:T}); small caps (Corollary~\ref{cor:cap}); all $V=\max(1-\eps x,1+ax)$ on $\R$ and all their right truncations. This settles two counterexamples to a strengthened mixture lemma. Moreover, it suffices to treat measures on half-lines $(\alpha,\infty)$.
+\end{enumerate}
+\end{mainthm}
+
+Conjecture~\ref{conj:H} asserts that, for $\kappa$-concave measures on half-lines, the explicit one-parameter family of certificates of Proposition~\ref{prop:level} always reaches \BG. By Corollary~\ref{cor:halfline} and Proposition~\ref{prop:reduction}, this would derive the case $n=1$, $\kappa<0$, of \eqref{Kk} from \eqref{LC}. Section~\ref{sec:numerics} collects numerical evidence; nothing there is used in a proof.
+
+\subsection{What the results do not exclude}\label{ssec:not-excluded}
+
+The classes above do not contain the following mechanisms, and our results say nothing about them.
+\begin{enumerate}
+\item[(i)] Applications of \eqref{LC} to sets other than cylinders over $A$ (or over $K\setminus B'$ on subintervals of a gap): complements, enlargements, cores at other parameters, iterated cores, several gaps at once, and, for $n\ge2$, non-cylindrical subsets of a cone.
+\item[(ii)] Relative cores beyond the part guaranteed by the closed core uniformly in the set. With the relative cores of the specific set, the gap class becomes tautological (Remark~\ref{rem:fairness}).
+\item[(iii)] Nonlinear operations, either on the measure (such as the rescaling behind the homogeneity argument for the Brunn--Minkowski inequality) or on the premises. Arguments that use the premises at a gap together with the fact that the sparse part is a set amount to proving \BG\ directly (Remark~\ref{rem:fairness}).
+\item[(iv)] Tensorization, i.e.\ \eqref{LC} for product measures and product sets, a known way to improve non-sharp dilation inequalities \cite[remark after Theorem~4.1]{Bob07}.
+\item[(v)] Localization with the sharp one-dimensional inequality on the needles, which is how \eqref{Kk} is proved \cite{BN,Fra,BM,Tsu}.
+\end{enumerate}
+So Question~\ref{q:main}, which Bobkov and Nazarov pose informally, remains open; a positive answer would have to use one of these mechanisms.
+
+\subsection{Known results}\label{ssec:known}
+
+Inequality \eqref{LC} is due to Nazarov, Sodin and Volberg \cite{NSV}, who proved it by a bisection (localization) argument. Bobkov and Nazarov \cite{BN} proved \eqref{Kk}: \cite[Lemma~3.3]{BN} reduces it, by the localization lemma of Lov\'asz and Simonovits \cite{LS}, to $\kappa$-concave measures on an interval, and the one-dimensional case is proved in \cite[\S\S4--5]{BN}, including a rearrangement step. Fradelizi \cite{Fra} proved \eqref{Kk} independently, by the localization theorem of Fradelizi and Gu\'edon \cite{FGu}; he also identified the extremal measures. Bobkov and Melbourne \cite{BM} extended the inequality to hyperbolic measures on locally convex spaces, and Tsuji \cite{Tsu} proved dilation inequalities on weighted Riemannian manifolds through the needle decompositions of Klartag \cite{Kla}. A companion paper \cite{DT} gives a transport proof of the one-dimensional case. Bobkov \cite[Theorem~4.1]{Bob07} proved a non-sharp dilation-type inequality for $\kappa$-concave measures. The description of $\kappa$-concave measures and their stability under affine maps is due to Borell \cite{Bor74,Bor75}; see \cite[\S3]{BN}. Theorem~\ref{thm:A}(a) is \cite[Lemma~A.3]{BM} (Lemma~5.3 of the arXiv version, in the dual form for enlargements and continuous linear maps); the case of linear functionals is used in \cite{NSV}, and the one-dimensional case is \cite[Proposition~8.1]{DT}. Representations of $1/N$-concave measures as marginals of uniform measures on convex bodies go back to Borell. The representation of the extremal law for $\kappa<0$ (a Lomax, or Pareto type II, law) as a gamma mixture of exponential laws is classical.
+
+All proofs of \eqref{Kk} that we found treat the parameter $\kappa$ directly, by localization and a one-dimensional analysis of $\kappa$-concave measures \cite{BN,Fra,BM,Tsu,Kla,DT}. A search of the works that cite \cite{BN} or \cite{Fra} in an open bibliographic citation index found no derivation of a dilation inequality with $\kappa\ne0$ from the case $\kappa=0$, and no linear programming or certificate formulation of the one-dimensional gap step. Theorems~\ref{thm:B} and~\ref{thm:C}, Theorem~\ref{thm:D}(b) and~(c), and the duality of Section~\ref{sec:certificates} are new as far as we can tell; Theorem~\ref{thm:A}(b) and Theorem~\ref{thm:D}(a) are elementary consequences of known facts. The ingredients of Theorem~\ref{thm:C} are close to known facts: the extremal measures are $s$-affine on a segment \cite{Fra}, they have bounded support for $s>0$ \cite[remarks after Theorem~1]{Fra}, and the identity behind the equality case is in \cite[\S6]{BN}.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects preliminaries. Section~\ref{sec:classes} defines the classes of derivations and the gap setting. Section~\ref{sec:liftings} proves Theorem~\ref{thm:A}, Section~\ref{sec:jensen} proves Theorem~\ref{thm:B}, and Section~\ref{sec:gamma} treats mixtures for $\kappa<0$ at the level of measures. Section~\ref{sec:certificates} introduces gap certificates and proves Theorem~\ref{thm:C}; Section~\ref{sec:negative} proves the positive results for $\kappa<0$ and states Conjecture~\ref{conj:H}. Section~\ref{sec:numerics} reports numerical evidence and Section~\ref{sec:open} lists open problems. Appendix~\ref{app:closed} proves the closedness of the set of log-concave laws on a compact interval.
+
+%%CONTINUE%%
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{Bor75}
+
+\bibitem[BM]{BM} S.~G.~Bobkov and J.~Melbourne, \emph{Hyperbolic measures on infinite dimensional spaces}, Probab. Surv. \textbf{13} (2016), 57--88; arXiv:1405.2961.
+
+\bibitem[BN]{BN} S.~G.~Bobkov and F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. in J. Math. Sci. (N.Y.) \textbf{152} (2008), no.~6, 826--839. Page numbers refer to the Zapiski version.
+
+\bibitem[Bob07]{Bob07} S.~G.~Bobkov, \emph{Large deviations and isoperimetry over convex probability measures with heavy tails}, Electron. J. Probab. \textbf{12} (2007), paper no.~39, 1072--1100.
+
+\bibitem[Bor74]{Bor74} C.~Borell, \emph{Convex measures on locally convex spaces}, Ark. Mat. \textbf{12} (1974), 239--252.
+
+\bibitem[Bor75]{Bor75} C.~Borell, \emph{Convex set functions in $d$-space}, Period. Math. Hungar. \textbf{6} (1975), no.~2, 111--136.
+
+\bibitem[DT]{DT} Curated by Paata Ivanisvili, \emph{A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans}, companion preprint, 2026.
+
+\bibitem[FGu]{FGu} M.~Fradelizi and O.~Gu\'edon, \emph{The extreme points of subsets of $s$-concave probabilities and a geometric localization theorem}, Discrete Comput. Geom. \textbf{31} (2004), no.~2, 327--335.
+
+\bibitem[Fra]{Fra} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090.
+
+\bibitem[Kla]{Kla} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc. \textbf{249} (2017), no.~1180.
+
+\bibitem[LS]{LS} L.~Lov\'asz and M.~Simonovits, \emph{Random walks in a convex body and an improved volume algorithm}, Random Structures Algorithms \textbf{4} (1993), 359--412.
+
+\bibitem[NSV]{NSV} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma, dimension-free estimates for volumes of sublevel sets of polynomials, and distribution of zeroes of random analytic functions}, Algebra i Analiz \textbf{14} (2002), no.~2, 214--234; English transl. in St. Petersburg Math. J. \textbf{14} (2003), no.~2, 351--366; arXiv:math/0108212.
+
+\bibitem[Tsu]{Tsu} H.~Tsuji, \emph{Dilation type inequalities for strongly-convex sets in weighted Riemannian manifolds}, Anal. Geom. Metr. Spaces \textbf{9} (2021), no.~1, 219--253.
+
+\end{thebibliography}
+
+\end{document}
