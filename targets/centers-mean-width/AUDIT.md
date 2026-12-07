@@ -41,3 +41,23 @@ verified in the stronger form with T_L (Lemma 2a holds for every maximizer); the
 stronger s₁ ≤ (1+T_S)/2 (Lemma B1'' + (P1)) awaits the hostile verdict. The main claim S_d = (d−1)/d follows from either pair.
 Status: A1–A4 (= B2, B3/B7 unconditional, B4, B6) and B1–B4 of blind B (= A1, A2, A3, A5) blind-verified; hostile audit (bc-b286eed6…) running.
 
+## Hostile audit (all claims + literature; bc-b286eed6…, `audit_hostile.md`), finished 2026-12-07 09:48 PT — recorded by the coordinator
+**No fatal error.** VALID: A1, A2, A3, A5, B1 (cross-section formula confirmed to 7e-14 with closed-form arc integrals), B2, B3, B4 (the bound
+holds for every direction), B5, B6 (key argument and strictness checked; adversarial searches never broke the refined bounds — best gap found
+0.654 < 2/3), B8 (as a reduction; MLB open, a flat-limit search found nothing below 1/4). VALID WITH FIXES: A4 (F1: "surface area^{1/(d−1)}"
+only for d ≥ 3; for d = 2 the sharp perimeter/12 bound of NRY holds), B7 (F2: only B_d ≤ (d−1)/d + D_d for the supremum; B_3 ≤ 0.8501701 < 0.8502,
+not "< 0.85017"); F3 cosmetic numerics in B3. MRTY = arXiv:2611.11635 (v1 only, unrefereed); every use of its Thm 1.1 is correctly tagged
+conditional (A2(ii), A3 limit, A4(a),(b) upper bounds: diameter form; B7: width form); its localization step should be checked by a referee.
+Literature: A1 classical; A2–A4 immediate corollaries of known results; B1–B6 and B8 new as far as we can tell (B7 a new conditional
+corollary). Not read in full: Grünbaum 1963, Schneider's notes, Bose–Roy 1935.
+
+## Coordinator's conclusion (2026-12-07 09:48 PT)
+- **VERIFIED (hostile + blind):** B6 — sup ⟨s(K) − c(K), u⟩/w_K(u) = (d−1)/d for every d ≥ 2, not attained, wedges extremal (blind A, A2); B2 —
+  S_2 = B_2 = 1/2 (blind A, A1); B3 + unconditional B7 — (2d−3)/(2d−2) ≤ B_d ≤ 1 (blind A, A3); B4 — bodies of revolution 1/2 (blind A, A4);
+  mean width (blind B): A1 (|c − c_∂| < (D_d/γ_d)·mean width ⇐ diameter bound), A2 lower bound M_d ≥ D_d/γ_d unconditional, M_d = D_d/γ_d and
+  M_3 = 2 − (2/3)√6 conditional on MRTY Thm 1.1 for d ≥ 3 (d = 2: π/12, known), A3 M_d ≍ √d unconditional, A5 explicit families.
+- Hostile-only (immediate corollaries / conditional): A4 (with F1), B7 (with F2), B1, B5, B8 (reduction).
+- **N121: PARTIAL** — the question asks for sharp constants for all natural size functionals and pairs of centres; settled here: the pair
+  (Steiner point, centroid) with width normalization in every dimension, (Steiner point, boundary centroid) in the plane, and the mean-width
+  constant (conditional on an unrefereed preprint for d ≥ 3). Open: B_d for d ≥ 3 (reduced to MLB), unconditional M_d for d ≥ 3, other pairs.
+

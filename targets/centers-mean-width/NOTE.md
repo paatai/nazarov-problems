@@ -81,14 +81,15 @@ Sub-questions fixed for this target:
   M_d ~ D_∞ √(πd/2). The lower bound M_d ≥ D_d/γ_d is unconditional; the upper bound rests on MRTY (unrefereed).
   Unconditionally M_d ≍ √d: (1/6)/γ_d ≤ M_d ≤ (d/(d+1))/γ_d. Thin cones give only 1/6 in ℝ³, double cones less.
 - O2 (other sizes): circumradius, L^p-means of the width (p > −1) reduce in the same way; minimal width, inradius, V_k (k ≥ 2),
-  surface area^{1/(d−1)}, volume^{1/d}, L^p-means with p ≤ −1 admit no bound.
+  surface area^{1/(d−1)} (for d ≥ 3; for d = 2 the sharp perimeter bound |c − c_∂| ≤ perimeter/12 of NRY holds), volume^{1/d},
+  L^p-means with p ≤ −1 admit no bound.
 - **Q3 split.** (a) d = 2: S_2, B_2. (b) d ≥ 3: lower bounds by explicit families; upper bounds.
   (Outcome, see §6: S_d = (d−1)/d settled for all d (C8); B_2 = 1/2 (C6); B_d for d ≥ 3 open (C9).)
 
 ## 5. Forbidden / false routes
 - "Cones or double cones are extremal for the mean width in ℝ³": false (ratio 1/6 and ≤ 1/6, versus 2D_3 ≈ 0.367).
 - "Mean width needs a new localization": unnecessary; w̄ ≥ γ_d diam reduces Q1 to the diameter case.
-- Bounds of |c − c_∂| by w_min, inradius, V_k (k ≥ 2), area or volume: impossible (needles).
+- Bounds of |c − c_∂| by w_min, inradius, V_k (k ≥ 2), volume (area for d = 2) and, for d ≥ 3, surface area: impossible (needles).
 - Steiner point: it does not commute with orthogonal projections (s(P_E K) ≠ P_E s(K) in general: wide triangles) and is not
   affine equivariant; do not normalize by affine maps.
 - For d ≥ 3 in Q3, the planar centroid step c_x ≥ x_0/2 does not extend as c_x ≥ T/2 (T = largest peak time of the widths of
@@ -111,7 +112,15 @@ Sub-questions fixed for this target:
 - C7 d ≥ 3: S_d ≥ (d−1)/d and B_d ≥ (2d−3)/(2d−2) [proved] (Proposition B3, wedges).
 - C8 **S_d = (d−1)/d for every d ≥ 2** [proved] (Lemma B5 + Theorem B6): |⟨s(K) − c(K),u⟩| < ((d−1)/d) w_K(u), sharp, not attained;
   refined: s at relative position ≤ (1+T)/2 and c at relative position ≥ T/d, T = largest peak time of the section widths.
-- C9 B_d for d ≥ 3 [open]: (2d−3)/(2d−2) ≤ B_d ≤ 1 [proved]; B_d < (d−1)/d + D_d [conditional on MRTY Thm 1.1] (Proposition B7),
+- C9 B_d for d ≥ 3 [open]: (2d−3)/(2d−2) ≤ B_d ≤ 1 [proved]; B_d ≤ (d−1)/d + D_d [conditional on MRTY Thm 1.1] (Proposition B7; B_3 ≤ 5/3 − √(2/3) = 0.8501701),
   so 0.75 ≤ B_3 < 0.8502. Conjecture B_d = (2d−3)/(2d−2) reduces [proved] (Lemma B8) to the missing lemma MLB: T = 1 ⟹
   ⟨c(∂K), e_1⟩ ≥ 1/(2(d−1)); MLB [open], true for d = 2, tight on wedges, [numerical] support in ℝ³ (constructor_A.md §7).
 - C10 Q4 (diameter / mean-width normalizations of the Steiner pairs; centroid versus circumcenter in ℝ^d) [open], not attacked.
+
+## Fixes after the hostile audit (2026-12-07 09:48 PT)
+- F1: the "no bound by surface area^{1/(d−1)}" statement (O2, §5, Proposition A4(c)) holds only for d ≥ 3; for d = 2 the perimeter bound
+  |c − c_∂| ≤ perimeter/12 (NRY, refereed) is sharp.
+- F2: Proposition B7 gives B_d ≤ (d−1)/d + D_d for the supremum (strict only for each body); B_3 ≤ 5/3 − √(2/3) = 0.8501701 < 0.8502
+  (conditional on MRTY Thm 1.1, width form); "B_3 < 0.85017" is not proved.
+- F3 (cosmetic): B3 numerical line should read 0.5850, 0.6584, 0.66584, 0.666584, 0.6666584, 0.6666658 for k = 10,…,10^6; 0.749239 → 0.749238.
+

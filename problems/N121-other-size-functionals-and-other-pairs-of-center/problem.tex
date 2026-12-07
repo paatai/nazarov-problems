@@ -36,7 +36,9 @@ convex body and its boundary}, Discrete Comput. Geom. \textbf{73} (2025), no.~4,
 10.1007/s00454-024-00650-0, arXiv:2305.15646; \S1 (Introduction), p.~1, and ``Concluding remarks'', p.~18 of the arXiv
 version \cite{NRY25}. The question is Problem A25 of Croft--Falconer--Guy \cite[p.~36]{CFG91}.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} partial (passed hostile audit and blind reconstruction): Steiner point versus centroid, width normalization, sharp
+constant $(d-1)/d$ in every dimension; Steiner point versus boundary centroid $1/2$ in the plane; mean-width constant $D_d/\gamma_d$ (upper
+bound conditional for $d\ge3$) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -104,7 +106,35 @@ paper \cite{MRTY26} treats only the width and the diameter.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+partial (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+Let $s(K)$ be the Steiner point, $c(K)$ the centroid and $c(\partial K)$ the boundary centroid of a convex body $K\subset\R^d$, and $w_K(u)$ its
+width in the direction $u$.
+
+\textbf{Steiner point and centroid (every dimension).} For every $d\ge2$, every convex body $K$ and every unit vector $u$,
+\[
+|\langle s(K)-c(K),u\rangle|<\tfrac{d-1}{d}\,w_K(u),
+\]
+and the constant $\frac{d-1}{d}$ is sharp (thin wedges over an edge); it is not attained. If $K$ projects onto $[0,1]$ along $u$ and $T$ is the
+largest time at which a width of the cross-sections $K\cap\{\langle x,u\rangle=t\}$ peaks, then $\langle s(K),u\rangle\le\frac{1+T}2$ and
+$\langle c(K),u\rangle\ge\frac Td$. As far as we know this is new.
+
+\textbf{Steiner point and boundary centroid.} In the plane the sharp constant is $\frac12$; for $d\ge3$ it lies in $[\frac{2d-3}{2d-2},1]$
+(and, conditionally on the 2026 preprint of Myroshnychenko--Ryabogin--Tatarko--Yaskin, below $\frac{d-1}d+D_d$, e.g.\ $\le0.8501701$ for
+$d=3$). For bodies of revolution the sharp constant is $\frac12$ in every dimension.
+
+\textbf{Mean width.} $|c(\partial K)-c(K)|<\frac{D_d}{\gamma_d}\,\overline w(K)$, where $\gamma_d$ is the mean width of a unit segment;
+the constant $D_d/\gamma_d$ cannot be improved (explicit thin bodies, unconditional), and the upper bound holds whenever
+$|c(\partial K)-c(K)|\le D_d\,\mathrm{diam}\,K$, which is \cite[Theorem~1.1]{MRTY26} (unrefereed) for $d\ge3$ and \cite{NRY25} for $d=2$. For
+$d=3$ this gives $2-\frac23\sqrt6$. Unconditionally the sharp constant is of order $\sqrt d$.
+
+\noindent\emph{Still open:} the boundary-centroid constant for $d\ge3$ (reduced to an explicit lemma on cross-sections); an unconditional proof
+of the mean-width constant for $d\ge3$; other pairs of centres (incentre, circumcentre in higher dimensions, \ldots).
+\end{quote}
+
+Audit record: \texttt{targets/centers-mean-width/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/centers-mean-width/}).
 
 \begin{thebibliography}{MRTY26}
 \bibitem[CFG91]{CFG91} H.~T.~Croft, K.~J.~Falconer, R.~K.~Guy, \emph{Unsolved Problems in Geometry}, Problem Books in

@@ -1,7 +1,6 @@
-**Status (2026-12-07 17:45 UTC): RE-REVIEW (round 1) COMPLETE — not yet PASS: one remaining required change (RR1: the
-real-form use of [LL, Theorem A] in §1.3 item 3, §6.2(3) and the abstract); see the last section. Original audit
-(17:25 UTC): PASS WITH MINOR REVISIONS; items 1–7: six VALID, item 4 VALID WITH FIXES; R1, R2 required, O1–O8
-optional.**
+**Status (2026-12-07 17:50 UTC): RE-REVIEW (round 2) COMPLETE — PASS. RR1 applied correctly; no remaining required
+changes (see the last section). Round 1 (17:45 UTC): one required change, RR1. Original audit (17:25 UTC): PASS WITH
+MINOR REVISIONS; items 1–7: six VALID, item 4 VALID WITH FIXES; R1, R2 required, O1–O8 optional.**
 
 # Paper audit 1 — `paper/convex-body-domination/main.tex` (md5 9911f92f6b88ab04ee54203afcdc9e80), `main.pdf` (md5 39a9db92ba5c6c4783e2c431ae9208ff)
 
@@ -454,3 +453,35 @@ abstract. Either add the reduction to Remark 4.12 (option (a)) or qualify the th
 All other revisions are applied correctly and introduce no error, and the build and PDF are clean. Once RR1 is applied as
 written and the paper rebuilds cleanly, I would pass it; checking the inserted text is enough, and no further full review
 is needed.
+
+## Re-review (round 2)
+
+2026-12-07 17:47–17:50 UTC. This round checks only the RR1 insertion, the build, the PDF and the metadata. `main.tex` has
+md5 938d226945c3044f04b535c8f7ddae98 and `main.pdf` md5 de5e44374794e3e5aaf6cf968269f818 (17 pp.), both as stated in
+`REVISIONS.md`. The comparison is against `/tmp/cbdp_main_before_rr1.tex` (md5 7399bcb54493054971371d3d35ab56a2).
+Scratch: `/tmp/cbdp_audit1/rr2/`.
+
+- **Diff.** Exactly two lines change (121 and 560), and the line count is unchanged at 841.
+- **Remark 4.12 (l. 560).** The "Third, …" paragraph is appended at the end of the remark. It is character-for-character
+  identical to RR1(a) and to my round-1 test build.
+- **§1.3 item 3 (l. 121).** The merged sentence is correct.
+  - The general part is my RR1(a) text.
+  - "$\lesssim_{r,s}$" for $T\in\{\mathsf S,H\}$ is right: these operators act on $\mathbb R$, so $d=1$. The standing
+    assumption $1/r+1/s>1$ of the item applies.
+  - "the sibling Haar shift and the Hilbert transform of Theorem 1.6 below" is accurate. Both are defined in the sentence
+    just before Theorem 1.6 (l. 143) and used in it, so "below" is right.
+  - The PDF renders the sentence as intended.
+- **Build.** Three pdflatex passes on a copy each exit with status 0. The log has no warnings, no undefined references or
+  citations, and no overfull or underfull boxes.
+- **Committed PDF.** It matches the source.
+  - The rebuilt PDF has the same length (473237 bytes) and identical pdftotext output.
+  - All 17 pages rendered at 80 dpi are pixel-identical.
+  - All 64 differing bytes lie inside the CreationDate, ModDate and /ID strings.
+- **Metadata.** Unchanged: Title "On the dimension dependence of convex body domination", Author "Curated by Paata
+  Ivanisvili", and empty Creator and Producer.
+- **Unchanged parts of the source.** Lines 1–48 (hypersetup, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`) are
+  byte-identical to the original pre-revision source. So are the Acknowledgments subsection (l. 800–801, directly before
+  the bibliography) and the bibliography.
+- **Writing rule.** The only name-grep hit is the mandated acknowledgment line.
+
+**Verdict (round 2): PASS — the paper may be marked final.**

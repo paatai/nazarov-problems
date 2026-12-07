@@ -2368,12 +2368,24 @@ problems:
   year: 2023
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'partial (passed hostile audit and blind reconstruction) — for the Steiner point s and the centroid c, sup ⟨s(K) − c(K), u⟩/w_K(u) = (d−1)/d in every dimension d ≥ 2, not attained, with thin wedges extremal (new as far as we can tell); for the Steiner point and the boundary centroid the sharp constant is 1/2 in the plane and lies in [(2d−3)/(2d−2), 1] for d ≥ 3; for bodies of revolution it is 1/2; for the mean width the sharp constant for |c(∂K) − c(K)| is D_d/γ_d (the lower bound unconditional, the upper bound for d ≥ 3 conditional on an unrefereed 2026 preprint; e.g. 2 − (2/3)√6 for d = 3) and grows like √d; open: the boundary-centroid constant for d ≥ 3, an unconditional mean-width constant, other pairs'
   openness_file: catalog/openness/D_convex.md
+  target: centers-mean-width
   status_refs:
   - label: S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, arXiv preprint (2026) — sharp constant D_d for width and diameter in all dimensions
     url: https://arxiv.org/abs/2611.11635
     locator: Thm 1.1
+  progress: partial
+  result: partial
+  short_title: Sharp distances between centres of convex bodies (Steiner point, centroids, mean width)
+  keywords:
+  - convex bodies
+  - Steiner point
+  - centroid
+  - boundary centroid
+  - mean width
+  - sharp constants
+  - wedges
 - id: N122
   slug: the-blaschke-lebesgue-problem-in-dimensions-n-3
   title: the Blaschke–Lebesgue problem in dimensions n ≥ 3

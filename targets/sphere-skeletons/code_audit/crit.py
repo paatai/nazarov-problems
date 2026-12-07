@@ -192,7 +192,7 @@ def crit_algebraic(a, rng):
             Rp = (peval(dA, z) * Bz - Az * peval(dB, z)) / Bz ** 2
             F = R - np.conj(z)
             # F(z+h) ~ F + Rp h - conj(h): solve Rp h - conj(h) = -F
-            J = np.array([[Rp.real - 1, -Rp.imag], [Rp.imag, -Rp.real - 1]])
+            J = np.array([[Rp.real - 1, -Rp.imag], [Rp.imag, Rp.real + 1]])
             try:
                 h = np.linalg.solve(J, [-F.real, -F.imag])
             except np.linalg.LinAlgError:
