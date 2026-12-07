@@ -23,7 +23,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - leja-complex (N162): writer running (bc-e3767350…).
 - sphere-skeletons (N069): paper written (21 pp.; 13 beyond-the-list items); paper audits running (bc-d66ba332…, bc-e34bde9c…).
-- dilation-lifting (N104): paper written (21 pp.; 13 beyond-the-list items); paper audits running (bc-4440c5f2…, bc-48504563…).
+- dilation-lifting (N104): both paper audits PASS WITH MINOR REVISIONS; round 1 applied; confirmations running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
