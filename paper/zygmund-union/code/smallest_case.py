@@ -199,3 +199,11 @@ if __name__ == "__main__":
                   f" {lam_u:.2e} [{R_of(B)}, {RU}, {len(set((B - A).tolist()))}, {K_anchor(A, B)};"
                   f" {part_u:.1f}, {t_u}, {top_u:.2e}, {Rt_u}] | {lam_s:.2e} [{R_of(S1)};"
                   f" {part_s:.1f}, {t_s}, {top_s:.2e}, {Rt_s}]", flush=True)
+
+    print("\ncalibration: single arithmetic progressions {0, ..., l-1}, for which R = l - 1"
+          " (smallest value found; 10 starting sets, at most 60 steps each)")
+    rng2 = np.random.default_rng(1)
+    for m in (0.25, 0.5):
+        vals = [adversarial(np.arange(l), m, rng2, starts=10, iters=60)[0] for l in range(2, 9)]
+        print(f"m = {m}: " + ", ".join(f"l={l}: {v:.2e}" for l, v in zip(range(2, 9), vals)),
+              flush=True)

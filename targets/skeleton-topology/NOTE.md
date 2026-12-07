@@ -1,6 +1,6 @@
 # NOTE — skeleton-topology (P037-Q6 = N068; twin P067-Q12)
 
-Status line: locked note, first version (note-writer = constructor A); references and ledger updated 02:08 UTC (final for this session).
+Status line: locked note, first version (note-writer = constructor A); references and ledger updated 02:41 UTC (final for this session).
 Nothing below is audited.
 
 ## 1. Source (verbatim)
@@ -102,4 +102,4 @@ subgraph of an occurring patch occurs) and loses the information "each face is o
 | C3 | soft realisation principle (S2) | [proved modulo routine continuous dependence] (cA §4.1) |
 | C4 | loop saddles: reduced to a Neumann "hot-spot" lemma (zero-free case: exact equivalence up to a corner gap); excluded for radially monotone bulbs; never seen numerically | [reduction proved modulo routine points: extension near $a_0$, trapping disc, a Melnikov sign (cA §3.3, §3.5)] / [proved partial] / [numerical]; UNDECIDED |
 | C5 | every admissible isthmus-free configuration occurs with positive probability | [conjecture; in tension with the gef-basins open question "is $\deg(m)-M(m)$ a.s. the number of bridges at $m$?". A yes would add the restriction "cut vertices of $K$ only at loops", which excludes e.g. a digon or "theta" blob hanging at a vertex (cA §5 Caveat). Numerically 0 exceptions in 25,734 maxima (gef-basins + `code_A/cut_vertices.py`)]; realised: loop of $K$, double edge, monogons, $\ge N$-gons, vertices of degree $\ge N$ (cA §4.2), all finite patches of the three regular tilings: square, honeycomb, triangular (computer-assisted: ball-arithmetic certificates `code_A/cert_square.py`, `cert_hex.py`, `cert_tri.py`; unaudited) |
-| C6 | (R2) a.s. $\deg(m)-M(m)=\#$bridges at $m$ (cut vertices of $K$ only at loops); a yes refutes Conjecture A | [numerical: 0 exceptions in 25,734 maxima; not significant, since bigon faces avoid degree-3 maxima and only about 1 theta is expected (`code_A/deg3_faces.py`)]; OPEN (cA §5 Caveat) |
+| C6 | (R2) a.s. $\deg(m)-M(m)=\#$bridges at $m$ (cut vertices of $K$ only at loops); a yes refutes Conjecture A | [proved: (R2) implies that no degree-3 maximum has two bigon faces] / [numerical: 0 exceptions in 25,734 maxima; 0 thetas among 3018 fresh degree-3 maxima, where independence predicts 4.7, $P\approx0.01$ (`code_A/deg3_faces.py`, `deg3_search.txt`)]; OPEN (cA §5 Caveat) |

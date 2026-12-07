@@ -1,7 +1,7 @@
 # constructor_A — skeleton-topology (P037-Q6 / N068)
 
 Mechanism assigned (self): explicit robust configurations + support lemma; reduction of the key test case (isthmus = loop
-saddle) to a deterministic problem. Status: IN PROGRESS (thirteenth save, 02:22 UTC; theta search running). Nothing here is audited.
+saddle) to a deterministic problem. Status: STOPPED at 02:41 UTC (final save of this session; honest state as recorded below). Nothing here is audited.
 
 References to `paper/gef-basins/main.tex` are by label: `prop:global`, `lem:sink`, `lem:sides`, `lem:S0`, `lem:NS`,
 `lem:sectors`, `lem:bridge`, `lem:trap`, `lem:zerodisk`, `lem:support`, `thm:B`, `lem:maxmod` (section "Open problems"),
@@ -181,9 +181,16 @@ So the lollipop is far from occurring. Bridges sit at high-degree maxima, a marg
     (`deg3_faces.txt`). This is although 38.3% of all basins are bigons. Two bigon faces at a degree-3 maximum make a
     theta (§5 Caveat).
   - So bigons avoid degree-3 maxima: about 2% per face. With independent faces at that rate, about 0.6 thetas would be
-    expected in this sample (about 1.3 with the gef-basins sample). The absence of thetas is therefore **not
-    significant**. An earlier benchmark in this file ("about 25 expected", based on moats around $\ge2$ basins) was
-    wrong and is withdrawn.
+    expected in this sample (about 1.3 with the gef-basins sample), so this sample alone is not significant. An
+    earlier benchmark in this file ("about 25 expected", based on moats around $\ge2$ basins) was wrong and is
+    withdrawn.
+  - Theta search, 3000 further seeds (701000–703999, `deg3_search.txt`): 2509 degree-3 maxima; 2333 with no bigon
+    face, 176 with one, **0 with two or more**. In 182 of them two edges share their far end; 6 of these faces are
+    not bigons.
+  - Pooled over 3018 fresh degree-3 maxima: 207 have one bigon face, so $p\approx0.023$ per face. Independent faces
+    would give about $3Np^2\approx4.7$ thetas; 0 are seen (Poisson probability about $0.01$; about $0.004$ with the
+    gef-basins maxima). Thetas are therefore **suppressed relative to independence**. Whether they are impossible
+    or only rare is not decided: a geometric anticorrelation would also explain it.
 - CPU: from 01:28 every run was pinned to one BLAS thread per process (at most two processes). Earlier numpy runs did not
   pin threads and may have exceeded the two-core budget for short periods.
 
@@ -465,9 +472,9 @@ $\deg(m)-M(m)$ equals the number of bridges at $m$ a.s.; their data has no excep
 - [proved] A degree-3 maximum with two bigon faces is exactly a theta. All three of its edges then end at one vertex
   $m$, and the third face is pinched at $m$ (since $K$ is infinite, $\deg m\ge4$). So (R2) implies that **every
   degree-3 maximum has at most one bigon face**, a concrete and testable statement.
-- Bigon faces are rare at degree-3 maxima (31 of 509 such maxima have one, about 2% per face; §2), so only about one
-  theta is expected in all the data. The data is consistent with both answers. No mechanism and no construction is
-  known.
+- [numerical, §2] Bigon faces are rare at degree-3 maxima: about 2.3% per face, against 38% of all basins. Among
+  3018 fresh degree-3 maxima none has two, where independence predicts about 4.7 ($P\approx0.01$). This is moderate
+  evidence that thetas are suppressed, possibly excluded. No mechanism and no construction is known.
 - So the robust part of the conjecture is the inclusion $\mathcal R\subseteq\{$admissible, isthmus-free$\}$. Which of
   the two answers holds for the blobs is open.
 **Answer to Question 12.5 as far as established.** There are two candidate non-trivial a.s. restrictions.
@@ -499,7 +506,7 @@ vertex of degree 1 and no bridge at a vertex of degree 3 (§1.3 Corollary). The 
 | C4d | max–saddle births: double edge if $W^{uu}_\pm$ of the fold end at different zeros, degree-1 vertex otherwise (§3.5') | [proved, generic folds] |
 | C5 | every admissible isthmus-free configuration occurs with positive probability | [conjecture; realised families §4.2; in tension with gef-basins' open question on $\deg-M$ (cut vertices), §5 Caveat] |
 | C5b | vertices of degree $\ge N$ (any $N$) and monogon faces occur with positive probability (§4.2) | [proved modulo routine continuity] |
-| C6 | (R2): a.s. $\deg(m)-M(m)=\#$bridges at $m$, i.e. cut vertices of $K$ only at loops; a yes refutes Conjecture A (theta blob) | [numerical: 0 exceptions in 25,734 maxima, but only about 1 theta expected, so not significant]; OPEN, no mechanism, no construction (§5 Caveat) |
+| C6 | (R2): a.s. $\deg(m)-M(m)=\#$bridges at $m$, i.e. cut vertices of $K$ only at loops; a yes refutes Conjecture A (theta blob) | [proved: (R2) $\Rightarrow$ no degree-3 maximum has two bigon faces] / [numerical: 0 exceptions in 25,734 maxima; 0 thetas among 3018 degree-3 maxima where independence predicts 4.7]; OPEN, no mechanism, no construction (§5 Caveat) |
 | C5a | every finite patch of each regular tiling (square, honeycomb, triangular) occurs with positive probability | [proved, computer-assisted (`cert_square.py`, `cert_hex.py`, `cert_tri.py`), modulo the routine points of §4.1; unaudited] |
 
 ## 7. Points for audit and blind reconstruction

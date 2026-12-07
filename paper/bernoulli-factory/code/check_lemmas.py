@@ -2,14 +2,14 @@
 
   [1] Lemma 2.1: degree elevation is exact on polynomials, hypergeometric identity, dual formula for y^i.
   [2] Lemma 4.1: two formulas for mu_{n,j}(k) agree; mu_0 = 1, mu_1 = 0, closed forms of mu_2, mu_3;
-      the bound |mu_{n,j}(k)| <= 2^(j-1) j! Delta_n(k/n)^j for n >= 2(j-1), checked on squares.
+      the bound |mu_{n,j}(k)| <= 2^(j-1) j! Delta_n(k/n)^j for 2 <= j <= 8 and n >= 2(j-1), checked on squares.
   [3] Lemma 5.2(R): lambda_{n,k}(y^d) = C(k,d)/C(n,d) for d <= q; norms of the functionals versus Lambda_q.
   [4] Lemma 3.3 (log-free local approximation) for f = G_r, f^(r) = g, M = 32/5; and the logarithmic
       growth of the naive Taylor remainder at x = 0.
   [5] Lemma 6.1 (barrier): sum_j H_{2m,m}(k,j) phi_m(j/m) >= (1+gamma) phi_{2m}(k/2m), with directed
       rational rounding of the square roots (rigorous), alpha = 1..4, theta = 1 and theta = ceil(theta_0)+1.
   [6] Remark 7.4: consecutive-degree consistency fails for f = 1/2 + |y-1/2|/4 (r = 0, f_n = B_n f),
-      while the dyadic defect stays O(Delta).
+      while the dyadic defect stays O(Delta) (exact scan of all m <= 512).
   [7] Remark 8.1: for r = 1 the Bernstein operator loses a logarithm at x = 1/2 (f = G_1), the
       quasi-interpolant does not.
 usage: python3 check_lemmas.py > check_lemmas.txt
@@ -89,7 +89,7 @@ for n in ns:
                     at256[j] = max(at256[j], rat)
 print(f"formula (4.3) == dual formula, mu_0 = 1, mu_1 = 0, mu_2 = -x(1-x)/(n-1), mu_3 = 2x(1-x)(1-2x)/((n-1)(n-2)):"
       f" exact, n in 1..64,100,127,128,255,256, all k, j <= min(8,n)")
-print(f"bound mu^2 <= (2^(j-1) j!)^2 Delta^(2j) for n >= 2(j-1): {nchk} exact checks, all passed")
+print(f"bound mu^2 <= (2^(j-1) j!)^2 Delta^(2j) for 2 <= j <= 8 and n >= 2(j-1): {nchk} exact checks, all passed")
 print("  j : 2^(j-1) j! | max |mu|/Delta^j over these n | at n = 256")
 for j in range(2, JM + 1):
     print(f"  {j} : {2 ** (j - 1) * factorial(j):7d} | {worst[j]:9.3f} | {at256[j]:9.3f}")
@@ -110,8 +110,9 @@ for q in (1, 2, 3, 4):
                 val = sum(wi * zi ** d for wi, zi in zip(w, z))
                 assert val == Fr(comb(k, d), comb(n, d)), (q, n, k, d)
             mx = max(mx, float(sum(abs(wi) for wi in w)))
+    lam_str = str(Lam) if Fr(Lam).denominator == 1 else f"{Lam} = {float(Lam):.2f}"
     print(f"q = {q}: lambda_(n,k)(y^d) = C(k,d)/C(n,d) exactly for d <= q, n in {{2q,8,16,33,64,128}}, all k;"
-          f" max_k sum_i |w_(k,i)| = {mx:.2f} <= Lambda_q = {float(Lam):.0f}")
+          f" max_k sum_i |w_(k,i)| = {mx:.2f} <= Lambda_q = {lam_str}")
     assert mx <= Lam
 
 # ----------------------------------------------------------------------------------------------
@@ -259,13 +260,51 @@ for n in (15, 63, 255, 1023, 4095, 16383):
     print(f"  n = {n:6d}: {str(d):>12s} = -c/(2n) | <= {float(incr_hi):.3e} | {float(Dneed):9.2f}"
           f"  (= {float(Dneed) / (n + 1) ** 0.5:.3f} sqrt(n+1))")
 print("dyadic defect: max_k |f(k/2m) - sum_j H_(2m,m)(k,j) f(j/m)| / Delta_(2m)(k/2m), exact numerators")
+worst2 = {}
 for m in (8, 32, 128, 512):
     fv = [fabs(Fr(j, m)) for j in range(m + 1)]
     worst = 0.0
+    worst2[m] = Fr(0)
     for k in range(2 * m + 1):
         e = sum(comb(m, j) * comb(m, k - j) * fv[j] for j in range(max(0, k - m), min(k, m) + 1)) / comb(2 * m, k)
         worst = max(worst, float(abs(fabs(Fr(k, 2 * m)) - e)) / delta_float(2 * m, Fr(k, 2 * m)))
+        worst2[m] = max(worst2[m], (fabs(Fr(k, 2 * m)) - e) ** 2 / delta2(2 * m, Fr(k, 2 * m)))
     print(f"  m = {m:4d}: {worst:.4f}")
+
+
+def defect_ratio2(m):
+    """Exact max_k (d_(2m,k) / Delta_(2m)(k/2m))^2 and a maximizing k <= m (the defect is symmetric in k <-> 2m-k).
+    Here d_(2m,k) = c (|k-m| C(2m,k) - S_k) / (2m C(2m,k)) with S_k = sum_j C(m,j) C(m,k-j) |2j-m|."""
+    row = [comb(m, j) for j in range(m + 1)]
+    w = [row[j] * abs(2 * j - m) for j in range(m + 1)]
+    best, kbest = Fr(-1), None
+    for k in range(m + 1):
+        C = comb(2 * m, k)
+        S = sum(w[j] * row[k - j] for j in range(k + 1))
+        r2 = (c * Fr(abs(k - m) * C - S, 2 * m * C)) ** 2 / delta2(2 * m, Fr(k, 2 * m))
+        if r2 > best:
+            best, kbest = r2, k
+    return best, kbest
+
+
+MS = 512
+R2, KB = {}, {}
+for m in range(1, MS + 1):
+    R2[m], KB[m] = defect_ratio2(m)
+for m in worst2:
+    assert R2[m] == worst2[m], ("scan disagrees with the direct computation", m)
+mmin = min(R2, key=lambda m: R2[m])
+mmax = max(R2, key=lambda m: R2[m])
+assert (mmin, R2[mmin]) == (2, Fr(1, 36)) and (mmax, R2[mmax]) == (1, Fr(1, 16))
+big = [m for m in R2 if R2[m] >= Fr(1, 25)]
+print(f"exact scan of all m <= {MS} (the squared ratio is rational, so every comparison is exact):")
+print("  it reproduces the four values above exactly")
+print(f"  min = {float(R2[mmin]) ** 0.5:.4f} (= 1/6 exactly) at m = {mmin};"
+      f" max = {float(R2[mmax]) ** 0.5:.4f} (= 1/4 exactly) at m = {mmax}")
+print(f"  the maximum over k is attained at k = m for {sum(1 for m in KB if KB[m] == m)} of the {MS} values of m")
+print(f"  ratio >= 1/5 for {len(big)} values of m: "
+      + ("all odd m <= 235 and no other m" if big == list(range(1, 236, 2)) else str(big)))
+print("  m = 2^i: " + ", ".join(f"{2 ** i}: {float(R2[2 ** i]) ** 0.5:.4f}" for i in range(10)))
 
 # ----------------------------------------------------------------------------------------------
 section("7 Remark 8.1: B_n versus the quasi-interpolant for r = 1 at x = 1/2, f = G_1")

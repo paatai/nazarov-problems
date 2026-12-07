@@ -1,10 +1,10 @@
 # Paper status: bernoulli-factory (P047-Q1, problem N185)
 
-**Status: draft complete; awaiting two independent paper audits.**
+**Status: revisions applied, awaiting confirmation by both auditors.**
 
 - Title: *New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres*
 - Author line: Curated by Paata Ivanisvili (amsart; PDF author set, empty Creator/Producer)
-- `main.pdf`: 14 pages, compiled with pdflatex (two passes after the last edit); the log has no
+- `main.pdf`: 14 pages, compiled with pdflatex (three passes after the last edit); the log has no
   warnings, no undefined references or citations and no overfull boxes.
 - Problem: Holtz, Nazarov and Peres, *New coins from old, smoothly*, Constr. Approx. 33 (2011),
   Conjecture 34 (p. 28 of arXiv:0808.1936v3), quoted verbatim with Definition 31 in Section 1.
@@ -12,8 +12,8 @@
 ## Results
 
 - **Theorem 1.1.** For every integer r >= 0 and alpha = r + 1: if f is r times differentiable,
-  f^(r) satisfies the Zygmund condition (O(h) as h -> 0) and 0 < f < 1 on [0,1], then f is
-  continuous, M = ||f||_{C^alpha*} < infinity, and there are polynomials g_n, h_n satisfying
+  f^(r) satisfies the Zygmund condition (O(h) as h -> 0) and 0 < f < 1 on [0,1], then f is in
+  C^r[0,1], M = ||f||_{C^alpha*} < infinity, and there are polynomials g_n, h_n satisfying
   (i), (ii'), (iii), (iv) of Result 3 with 0 <= h_n - g_n <= C Delta_n^alpha on [0,1], where C
   depends only on r, delta = min(f, 1 - f) and M. Hence f can be simulated at the rate
   Delta_n(p)^alpha with a p-coin and a fair coin.
@@ -33,7 +33,7 @@
 3. Zygmund derivatives: boundedness and continuity from the literal hypothesis, via Baire
    (Lemma 3.1); chord slopes (Lemma 3.2); log-free local approximation with constant M/r!
    (Lemma 3.3); derivative bounds (Lemma 3.4).
-4. Bernstein coefficients of powers (Lemma 4.1: |mu_{n,j}| <= 2^(j-1) j! Delta^j).
+4. Bernstein coefficients of powers (Lemma 4.1: |mu_{n,j}| <= 2^(j-1) j! Delta^j for j >= 1).
 5. The local quasi-interpolant (Definition 5.1, Lemma 5.2) and the estimates (A), (B), (C)
    (Proposition 5.3), with explicit constants.
 6. The barrier of HNP with explicit constants (Lemma 6.1 = HNP (49), Lemma 6.2).
@@ -47,8 +47,8 @@
 ## Code (`code/`, exact rational arithmetic; evidence only, not used in the proofs)
 
 - `bfexact.py`: shared exact routines.
-- `check_lemmas.py` -> `check_lemmas.txt` (about 11 s): Lemmas 2.1, 4.1, 5.2, 3.3, 6.1,
-  Remarks 7.4 and 8.1.
+- `check_lemmas.py` -> `check_lemmas.txt` (about 17 s): Lemmas 2.1, 4.1, 5.2, 3.3, 6.1,
+  Remark 7.4 (including an exact scan of the dyadic defect for all m <= 512) and Remark 8.1.
 - `check_factory.py r` -> `check_factory_r{0,1,2}.txt` (about 90 s each): the full construction
   of Section 7 for test functions with r = 0, 1, 2 up to degree 1024, about 1.6 million exact
   inequalities per r, all passing. Rerunning the scripts reproduces the shipped outputs
@@ -63,9 +63,9 @@
   Newton's identities.
 - Constants are explicit but far from optimal (for instance theta_0(1) is about 1.5e4); the
   computations use theta = 1 and data-driven D, and are labelled as evidence only.
-- Novelty statement is based on a literature search up to December 2026 (cited: a 2026
-  preprint on debiased factories, online notes on open questions, an unrefereed 2026 preprint
-  on uniform query tails).
+- Novelty statement is based on a literature search up to December 2026 (cited: a 2025
+  preprint, revised in 2026, on debiased factories, online notes on open questions, an
+  unrefereed 2026 preprint on uniform query tails).
 
 ## Audits
 - 2026-12-06 17:47 PT: paper audit 1 (bc-bdffee1d…) and paper audit 2 (bc-a6678679…) launched. Statements beyond the verified list get blind checks:
@@ -80,4 +80,8 @@
   depending only on r, δ, M; Remarks 7.4 and 8.1 correct (blind check; the true order in 8.1 is Δ_n² log n); quotations, references, build, metadata and
   the `check_factory.py 1` rerun fine. Required: R1, R2, R4 = audit 1's R1, R2, R3; R3 (l. 333, 348) restrict the 2^{j−1} j! bound to j ≥ 1 (false at
   j = 0; only j ≥ 2 is used); R5 (l. 624) the dyadic defect exceeds 0.2 for every odd m ≤ 235 — state the computed values instead.
+- 2026-12-06 18:41 PT: revisions applied (`REVISIONS.md`): all required changes (audit 1 R1–R3, audit 2 R1–R5) after checks against arXiv:0808.1936v3 and
+  exact recomputation (Λ₄ = 26779651/3; dyadic defect 0.190, 0.197, 0.199, 0.199 at m = 8, 32, 128, 512, and in [1/6, 1/4] for all m ≤ 512, via a new exact
+  scan in `check_lemmas.py`, output regenerated); most optional suggestions applied, audit 2 O1 (new claim) and O6 (metadata) declined; main.tex md5
+  7bb4bb3d… (672 lines), main.pdf md5 3e910bc8… (14 pp.). Awaiting confirmation by both auditors.
 

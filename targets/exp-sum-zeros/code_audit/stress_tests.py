@@ -81,9 +81,10 @@ def a6_objective(v, n, s0):
 
 
 def first_zero_phi(lam, Rmax):
-    """Smallest zero of phi(u) = sum_m (iu)^m h_m(lam) (n-1)!/(m+n-1)! in |u| < Rmax (Taylor + polishing)."""
+    """Smallest zero of phi(u) = sum_m (iu)^m h_m(lam) (n-1)!/(m+n-1)! in |u| < Rmax (Taylor + polishing).
+    Terms reach ~e^{Rmax} while |phi| can be ~e^{-(n-1)} on the circle (real spectra), hence the working precision."""
     n = len(lam)
-    mp.mp.dps = 80
+    mp.mp.dps = max(80, int(0.4343 * (Rmax + n)) + 60)
     D = int(3 * Rmax + 80)
     lamm = [mp.mpc(complex(l)) for l in lam]
     h = [mp.mpc(1)] + [mp.mpc(0)] * D
@@ -145,4 +146,18 @@ if __name__ == "__main__":
                 fz = first_zero_phi(lam, Rmax=1.6 * n)
                 out.append((name, None if fz is None else round(fz, 3)))
             print("A6'/A6s n=%d: n/40=%.2f 0.29sqrt(n)=%.2f first zeros:" % (n, n / 40, 0.29 * math.sqrt(n)), out,
+                  flush=True)
+    if what == "equisp":
+        # closed form for equispaced real nodes: phi(u) = e^{iu lam_1} ((e^{iuh}-1)/(iuh))^{n-1}, first zero pi(n-1)
+        for n in (120, 200):
+            fz = first_zero_phi(np.linspace(-1, 1, n) + 0j, Rmax=1.6 * n)
+            print("equisp n=%d: first zero found in |u| < %.0f: %s; exact first zero pi(n-1) = %.3f"
+                  % (n, 1.6 * n, fz, math.pi * (n - 1)), flush=True)
+    if what == "disc":
+        # same draws, in the same order, as a fresh `first` run, so the random-disc spectra coincide
+        for n in (64, 120, 200):
+            rng.standard_normal(n)
+            z = rng.uniform(-1, 1, 8 * n) + 1j * rng.uniform(-1, 1, 8 * n)
+            fz = first_zero_phi(z[np.abs(z) <= 1][:n], Rmax=1.6 * n)
+            print("random disc n=%d (adaptive precision): first zero %s" % (n, None if fz is None else round(fz, 3)),
                   flush=True)

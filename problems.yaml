@@ -1299,7 +1299,7 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — partial: faces of the skeleton are the basins; isthmuses are exactly loop saddles and degree-1 vertices are loop saddles with zero-free bulbs; bridge vertices have degree ≥ 4 unless they carry an isthmus; vertices of any degree, monogon faces and every finite patch of the square, honeycomb and triangular tilings occur with positive probability; whether isthmuses can occur is reduced to a Neumann hot-spot problem; full question open'
   openness_file: catalog/openness/C1_random_zeros.md
   target: skeleton-topology
 - id: N069

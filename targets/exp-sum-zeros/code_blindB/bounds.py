@@ -122,6 +122,23 @@ if __name__ == "__main__":
         kap = I(n * n) / (n * n - 1)
         print(f"  n={n}: bound at s=0.26 with kappa_n: {float(b1_bound('0.26', kap).b):.6f}")
 
+    print("\n  variant with the U(n) log-Sobolev constant 6/n (Meckes-Meckes Thm 15) instead of the SU(n) reduction:")
+    kap = I(4) / 3
+
+    def b1_bound_U(s):
+        s = I(s)
+        return s ** 2 / 2 * iv.sqrt(kap ** 2 + 96 * kap) * iv.sqrt(1 + iv.exp(48 * s ** 2))
+    lo, hi = mpf('0.1'), mpf('0.3')
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if b1_bound_U(mid).b < 1:
+            lo = mid
+        else:
+            hi = mid
+    print(f"  B1 threshold with U(n) constants ~ {float(lo):.6f};  bound at s=0.26: {float(b1_bound_U('0.26').a):.4f}")
+    cU = 12 * I('0.01') - iv.log(1 - b1_bound_U('0.1'))
+    print(f"  B3 constant with U(n) constants: <= {float(cU.b):.6f}  (<= 0.28: {bool(cU < I('0.28'))})")
+
     print("\n== B3 ==")
     c = b3_const('0.1')
     print(f"  constant 4s^2 - log(1 - B1bound(s)) at s=0.1: [{float(c.a):.6f}, {float(c.b):.6f}]  (claim: 0.28) -> <=0.28: {bool(c < I('0.28'))}")
@@ -151,3 +168,12 @@ if __name__ == "__main__":
     for rho, Y0 in (('0.015', '0.4'), ('0.0135', '0.42'), ('0.014', '0.45')):
         ok, err = b2_error(120, I(1) / 10, rho, Y0, verbose=True)
         print(f"  rho={rho}, Y0={Y0}: conditions ok = {ok}; Err <= {float(err.b):.4f}; Err<1: {bool(err < 1)}")
+
+    print("\n  certified side results (interval arithmetic):")
+    for (n0, tm, rho, Y0) in ((10, I(1) / 40, '0.00075', '0.5'), (20, I(1) / 40, '0.00075', '0.5'),
+                              (120, I('0.15'), '0.04', '0.36'), (120, I('0.15'), '0.042', '0.35')):
+        ok, err = b2_error(n0, tm, rho, Y0)
+        print(f"  n>={n0}, t<={float(tm.a):.4f}, rho={rho}, Y0={Y0}: conditions ok = {ok}; "
+              f"Err <= {float(err.b):.4f}; Err<1: {bool(err < 1)}")
+    print("  (float) best (Err, rho, Y0) for n=120, t=0.15:", best_err(120, 0.15))
+    print("  (float) best (Err, rho, Y0) for n=10, t=1/40:", best_err(10, 1 / 40))

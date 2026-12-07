@@ -6,7 +6,7 @@ H_{n,m}(k,j) = C(m,j)C(n-m,k-j)/C(n,k) = C(k,j)C(n-k,m-j)/C(n,m): verified exact
 
 [2 Lemma 4.1: mu_{n,j}(k)]
 formula (4.3) == dual formula, mu_0 = 1, mu_1 = 0, mu_2 = -x(1-x)/(n-1), mu_3 = 2x(1-x)(1-2x)/((n-1)(n-2)): exact, n in 1..64,100,127,128,255,256, all k, j <= min(8,n)
-bound mu^2 <= (2^(j-1) j!)^2 Delta^(2j) for n >= 2(j-1): 20804 exact checks, all passed
+bound mu^2 <= (2^(j-1) j!)^2 Delta^(2j) for 2 <= j <= 8 and n >= 2(j-1): 20804 exact checks, all passed
   j : 2^(j-1) j! | max |mu|/Delta^j over these n | at n = 256
   2 :       4 |     1.333 |     1.004
   3 :      24 |     2.000 |     2.000
@@ -20,7 +20,7 @@ bound mu^2 <= (2^(j-1) j!)^2 Delta^(2j) for n >= 2(j-1): 20804 exact checks, all
 q = 1: lambda_(n,k)(y^d) = C(k,d)/C(n,d) exactly for d <= q, n in {2q,8,16,33,64,128}, all k; max_k sum_i |w_(k,i)| = 1.00 <= Lambda_q = 1
 q = 2: lambda_(n,k)(y^d) = C(k,d)/C(n,d) exactly for d <= q, n in {2q,8,16,33,64,128}, all k; max_k sum_i |w_(k,i)| = 133.40 <= Lambda_q = 513
 q = 3: lambda_(n,k)(y^d) = C(k,d)/C(n,d) exactly for d <= q, n in {2q,8,16,33,64,128}, all k; max_k sum_i |w_(k,i)| = 5013.09 <= Lambda_q = 58753
-q = 4: lambda_(n,k)(y^d) = C(k,d)/C(n,d) exactly for d <= q, n in {2q,8,16,33,64,128}, all k; max_k sum_i |w_(k,i)| = 158938.70 <= Lambda_q = 8926550
+q = 4: lambda_(n,k)(y^d) = C(k,d)/C(n,d) exactly for d <= q, n in {2q,8,16,33,64,128}, all k; max_k sum_i |w_(k,i)| = 158938.70 <= Lambda_q = 26779651/3 = 8926550.33
 
 [4 Lemma 3.3 (log-free local approximation), f = G_r, f^(r) = g, M = 32/5]
 r = 0: |f(y) - P_(x,Delta)(y)| <= (M/r!) Delta^(r+1) (1+|y-x|/Delta)^(r+2): 3035 exact checks passed; max ratio = 0.0434
@@ -55,6 +55,12 @@ dyadic defect: max_k |f(k/2m) - sum_j H_(2m,m)(k,j) f(j/m)| / Delta_(2m)(k/2m), 
   m =   32: 0.1971
   m =  128: 0.1989
   m =  512: 0.1993
+exact scan of all m <= 512 (the squared ratio is rational, so every comparison is exact):
+  it reproduces the four values above exactly
+  min = 0.1667 (= 1/6 exactly) at m = 2; max = 0.2500 (= 1/4 exactly) at m = 1
+  the maximum over k is attained at k = m for 512 of the 512 values of m
+  ratio >= 1/5 for 118 values of m: all odd m <= 235 and no other m
+  m = 2^i: 1: 0.2500, 2: 0.1667, 4: 0.1818, 8: 0.1904, 16: 0.1949, 32: 0.1971, 64: 0.1983, 128: 0.1989, 256: 0.1992, 512: 0.1993
 
 [7 Remark 8.1: B_n versus the quasi-interpolant for r = 1 at x = 1/2, f = G_1]
   n   | (B_n f - f)(1/2) / Delta_n(1/2)^2 | (f_n - f)(1/2) / Delta_n(1/2)^2   (exact rationals, printed as floats)
@@ -67,4 +73,4 @@ dyadic defect: max_k |f(k/2m) - sum_j H_(2m,m)(k,j) f(j/m)| / Delta_(2m)(k/2m), 
    1024 |     0.6077 |     0.0739
    2048 |     0.7254 |     0.0470
 
-total time 11.0 s
+total time 16.9 s
