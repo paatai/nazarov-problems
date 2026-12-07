@@ -80,9 +80,9 @@ problems:
   year: 1997
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the two natural copies of the p = 2 list (Sawyer-type testing; joint A_p, square-function testing and T₀ testing) are equivalent for every p and necessary; for p > 2 the uniform estimate is equivalent to the copied list plus a quadratic A_p condition and a Lai–Treil adjoint testing condition (dual statement for p < 2); the copied list implies the quadratic A_p condition, so it suffices iff it implies the Lai–Treil condition; no counterexample found; whether it does remains open'
-  progress: partial
-  result: partial
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: for every 1 < p < ∞ the uniform two-weight estimate for the Haar multiplier family is equivalent to the copied list (joint A_p, the two square-function testing conditions and the two T₀ testing conditions, equivalently the Sawyer-type testing conditions), with comparable constants; the proof combines a characterization by the copied list plus a quadratic A_p condition and a Lai–Treil adjoint testing condition with proofs that the copied list implies both; this contradicts the authors'' unproved 1999 remark (the published counterexamples concern a single multiplier, the Hilbert transform or paraproducts); an expert reading is recommended before any public claim'
+  progress: full
+  result: solved
   short_title: Two-weight L^p bounds for the Haar multiplier family
   keywords:
   - two-weight inequalities
@@ -104,7 +104,6 @@ problems:
     url: https://doi.org/10.1007/s11854-025-0373-4
     locator: Remark 2
   target: haar-lp-two-weight
-  recorded: 2026-12-07 03:07 PT
   recorded_commit: 539bb7b
 - id: N005
   slug: are-the-five-conditions-independent

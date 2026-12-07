@@ -32,11 +32,9 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman functions and two weight inequalities for Haar multipliers}, J. Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928; DOI 10.1090/S0894-0347-99-00310-0; arXiv:math/9711209. Location: \S10 ``Concluding remarks'', item~1), p.~35 of the arXiv PDF.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: the two natural copies of the
-$p=2$ list are equivalent and necessary for every $p$, and for $p>2$ the uniform estimate is characterized by the copied list plus a
-quadratic $A_p$ condition and a Lai--Treil adjoint testing condition; the copied list implies the first, and whether it implies the second
-remains open
---- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes --- for every $1<p<\infty$ the uniform
+two-weight $L^p$ estimate for the Haar multiplier family is equivalent to the copied list (contrary to the authors' unproved 1999 remark;
+an expert reading is recommended); paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -73,34 +71,33 @@ Fix $1<p<\infty$, $p\neq2$, and consider the uniform two-weight estimate
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+verified (passed hostile audit and blind reconstruction)
 
 \begin{quote}
-\textbf{Partial result; the question remains open.} Write $\Delta_If=\langle f\rangle_{I_-}-\langle f\rangle_{I_+}$ and fix $1<p<\infty$.
-\begin{itemize}
-\item[(i)] \emph{One copied list.} The two natural copies of the list of \cite{NTV} coincide: the Sawyer-type testing conditions
-$\sup_\sigma\int_J|T_\sigma(\chi_Jw)|^pv\le Cw(J)$ and $\sup_\sigma\int_J|T_\sigma(\chi_Jv)|^{p'}w\le Cv(J)$ are equivalent, with constants depending only on
-$p$, to the joint $A_p$ condition $\langle v\rangle_J\langle w\rangle_J^{p-1}\le C$ together with the square-function testing conditions
-$\int_J(\sum_{I\subseteq J}|\Delta_Iw|^2\chi_I)^{p/2}v\le Cw(J)$, $\int_J(\sum_{I\subseteq J}|\Delta_Iv|^2\chi_I)^{p'/2}w\le Cv(J)$ and the two testing
-conditions for the positive operator $T_0$. Both are necessary for the uniform estimate.
-\item[(ii)] \emph{Characterization for $p>2$.} The uniform estimate $\sup_\sigma\|T_\sigma(fw)\|_{L^p(v)}\le C\|f\|_{L^p(w)}$ holds if and only if
-the copied list holds and, in addition, (M1) a quadratic $A_p$ condition and (M2) a Lai--Treil adjoint testing condition hold, with
-equivalent constants; for $1<p<2$ the dual statement holds. The proof splits $T_\sigma(\cdot w)$ as in \cite{NTV} into four parts and uses
-Burkholder's inequalities, the two-weight square-function theory of \cite{Vu17}, the testing theorem for positive dyadic operators and a
-Rubio de Francia-type argument.
-\item[(iii)] \emph{Reduction.} Consequently the copied list characterizes the $L^p$ estimate at exponent $p>2$ if and only if it implies
-(M1) and (M2). \emph{(M1) holds:} the copied list implies the quadratic $A_p$ condition, with an explicit bound in terms of the joint $A_p$
-constant and the two dual testing constants (proved by duality, a Sawyer-type testing argument for a maximal operator, and a martingale
-decomposition of $v$). So the question is whether the copied list implies (M2). Model computations and numerical searches (spines, optimized dyadic trees for $p=3,4$, the separating example of
-\cite{Vu17}) found no weights satisfying the copied list but violating (M1) or (M2).
-\end{itemize}
-The structural identity behind (ii), comparing the uniform norm with two weighted square-function norms and the norm of $T_0$, was
-checked by the hostile audit; for $p=2$ it is the reduction of \cite{NTV}.
+\textbf{Answer: yes.} For every $1<p<\infty$ and all weights $v$, $w$,
+\[
+\sup_\sigma\|T_\sigma(\cdot\,w)\|_{L^p(w)\to L^p(v)}\ \approx_p\ C_{B1}^{1/p}+C_{B2}^{1/p}+C_{B3}^{1/p'}+C_{B4}^{1/p}+C_{B5}^{1/p'},
+\]
+where $C_{B1}$ is the joint $A_p$ constant $\sup_J\langle v\rangle_J\langle w\rangle_J^{p-1}$, $C_{B2}$, $C_{B3}$ are the best constants in the square-function
+testing conditions $\int_J(\sum_{I\subseteq J}|\Delta_Iw|^2\chi_I)^{p/2}v\le Cw(J)$ and $\int_J(\sum_{I\subseteq J}|\Delta_Iv|^2\chi_I)^{p'/2}w\le Cv(J)$, and $C_{B4}$,
+$C_{B5}$ those of the two testing conditions for the positive operator $T_0$. These conditions are also equivalent to the Sawyer-type testing
+conditions $\sup_\sigma\int_J|T_\sigma(\chi_Jw)|^pv\le Cw(J)$, $\sup_\sigma\int_J|T_\sigma(\chi_Jv)|^{p'}w\le Cv(J)$. So the list copied from the case $p=2$ of
+\cite{NTV} characterizes the uniform estimate for every $p$.
 
-\noindent\emph{Open:} whether the copied list implies (M2). By (iii), a counterexample to the question must violate it.
+The proof has three verified steps: (1) for $p>2$ the uniform estimate is equivalent to the copied list together with a quadratic $A_p$
+condition and a Lai--Treil adjoint testing condition (the dual statement for $p<2$); (2) the copied list implies the quadratic $A_p$ condition;
+(3) it implies the Lai--Treil condition. Steps (2) and (3) go through a maximal testing condition $\int_J(M_Jv)^{p'}w\lesssim v(J)$, obtained from the
+Doob decomposition of the martingale $\langle v\rangle_I$ under the measure $w$, and, for (3), a Carleson estimate and a packing (or bootstrap)
+argument.
+
+This contradicts the remark of \cite{NTV} (published version, p.~911) that the Sawyer-type theorem fails for every $p\ne2$, which is stated
+there without proof. The known counterexamples concern a single operator related to Haar multipliers (Nazarov, as reported in \cite{Vu16}), the
+Hilbert transform \cite{AST}, or paraproducts; none of them concerns the uniform family with uniform testing. As far as we can tell the result is
+new. Because it runs against the authors' expectation, an independent expert reading is recommended before any public claim.
 \end{quote}
 
-Audit record: \texttt{targets/haar-lp-two-weight/AUDIT.md}.
+Audit record: \texttt{targets/haar-lp-two-weight/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/haar-lp-two-weight/}).
 
 \begin{thebibliography}{99}
 \bibitem{NTV} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman functions and two weight inequalities for Haar multipliers}, J. Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928; DOI 10.1090/S0894-0347-99-00310-0; arXiv:math/9711209.

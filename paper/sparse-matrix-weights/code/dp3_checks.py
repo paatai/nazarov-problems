@@ -7,12 +7,12 @@ quarter exits; p = c 2^j on the exits of step j and p = c 2^N on the final inter
 
 Modes (python3 dp3_checks.py [brute|char|norm|constants|all]):
   brute      explicit weight on the 4^N cells of length 4^-N (N <= 7): the closed forms of Lemma 4.4 on every active
-             interval; the identity (4.4) and the bounds of the proof of Lemma 4.5 on every active interval and every half;
+             interval; the identity (4.3) and the bounds of the proof of Lemma 4.5 on every active interval and every half;
              [W_N] over ALL dyadic intervals against tau_N; the pairing <L_I f, g> (f = V e1, g = W e3) against the closed
              form Lambda_N p(I^0) and the sign of every term; the classical obstruction of Remark 4.8.
   char       [W_N] for large N from an O(N) moment recursion (validated against `brute`), with tau_N and Lambda_N.
   norm       ||L_I||_{L^2(W_N)} from the Gram formula (Proposition 3.1) for N <= 10, and densely on cells for N <= 4.
-  constants  the numerical inequalities used in Lemma 4.5(6) and Theorem 4.6(4).
+  constants  the numerical inequalities used in Lemma 4.5 (numerical form) and Theorem 4.6(4).
 Single-threaded numpy, double precision.
 """
 import os
@@ -84,7 +84,7 @@ def weights(p, b):
 
 
 def trace_centered(pp, uu):
-    """right side of (4.4) for a set where int u p = 0 (equal-length cells)."""
+    """right side of (4.3) for a set where int u p = 0 (equal-length cells)."""
     P, iP = pp.mean(), (1 / pp).mean()
     return (1 + 2 * P * iP + 2 * ((pp * uu ** 2).mean() + P * (uu ** 2).mean())
             + 0.5 * P * (pp * uu ** 4).mean() + 1.5 * (pp * uu ** 2).mean() ** 2)
@@ -117,7 +117,7 @@ def brute(N):
         upd('L4.4(5) <pu^4>_I/(12 4^-j <p>_I) [<=1]', (pp * uu ** 4).mean() / (12 * 4.0 ** -j * P))
         wI, vI = W[lo:lo + size].mean(0), V[lo:lo + size].mean(0)
         tr = np.trace(wI @ vI)
-        upd('(4.4) active, rel. error', abs(tr / trace_centered(pp, uu) - 1))
+        upd('(4.3) active, rel. error', abs(tr / trace_centered(pp, uu) - 1))
         bound = 1 + (2 + M) * (2 + 4.0 ** -M) / 3 + (14 + 10 * M) / (3 * np.sqrt(N)) + 3 * (2 + M) ** 2 / N
         upd('trace/bound, active [<=1]', tr / bound)
         for s, hlo in ((-1, lo), (1, lo + size // 2)):
@@ -126,7 +126,7 @@ def brute(N):
             upd('half: |int u p| / int p', abs((ph * uh).sum()) / ph.sum())
             wH, vH = W[hlo:hlo + size // 2].mean(0), V[hlo:hlo + size // 2].mean(0)
             trh = np.trace(wH @ vH)
-            upd('(4.4) half, rel. error', abs(trh / trace_centered(ph, uh) - 1))
+            upd('(4.3) half, rel. error', abs(trh / trace_centered(ph, uh) - 1))
             bh_ = 1 + 0.75 * (2 + M) + (2 + 4 * M) / (3 * np.sqrt(N)) + 3 * (2 + M) ** 2 / (4 * N)
             upd('trace/bound, half [<=1]', trh / bh_)
     # characteristic over all dyadic intervals (levels 0..2N), and whether J = I^0 attains it
@@ -187,8 +187,10 @@ def avg_matrices(mo, c):
 
 
 def char_recursion(N, mom=None):
-    """[W_N] = max(1, max over active intervals, max over halves); by Lemma 4.4(2) and the congruences of Remark 4.7
-    the active interval of step j has the characteristic of the root of the (N-j)-step profile with p = c P."""
+    """[W_N] = max(1, max over active intervals, max over halves) (fact (c) of Section 4.2).  On an active interval I of
+    step j the congruence z -> diag(1, t, t^2) E(-B_I) z, t = 2^(-j/2), and the rescaling of I to unit length turn W_N into
+    2^-j E(-beta)^T D(c P) E(-beta), where (P, beta) is the (N-j)-step profile; congruences and scalar factors do not change
+    ||W_J^(1/2) V_J^(1/2)||, so the averages of the profiles (computed by `moments`) suffice.  Validated against `brute`."""
     c = N ** -0.5
     if mom is None:
         mom = moments(N)
@@ -246,7 +248,7 @@ def norm_dense(N):
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else 'all'
     if mode in ('brute', 'all'):
-        print("== brute force on the 4^N cells: closed forms, (4.4), trace bounds, [W_N], pairing ==")
+        print("== brute force on the 4^N cells: closed forms, (4.3), trace bounds, [W_N], pairing ==")
         for N in range(2, 8):
             r = brute(N)
             Qr = char_recursion(N)[0]
@@ -276,7 +278,7 @@ if __name__ == "__main__":
             print(f"N={N:3d} [W_N]={Q:9.4f} ||L_I||={nr:.10f}{extra} ||L_I||/[W_N]={nr / Q:.4f} "
                   f"||L_I||/[W_N]^1.5={nr / Q ** 1.5:.4f} Lambda_N/||L_I||={Lam(N) / nr:.4f}", flush=True)
     if mode in ('constants', 'all'):
-        print("== numerical inequalities of Lemma 4.5(6) and Theorem 4.6(4) ==")
+        print("== numerical inequalities of Lemma 4.5 (numerical form) and Theorem 4.6(4) ==")
         Nr = np.arange(2, 2 * 10 ** 6 + 1)
         t = 1 + (Nr + 2) * (2 + 4.0 ** -np.minimum(Nr, 60)) / 3 + (14 + 10 * Nr) / (3 * np.sqrt(Nr)) + 3 * (Nr + 2) ** 2 / Nr
         print(f"max_N (tau_N - (11/3)N - (10/3)sqrt(N)) over 2 <= N <= 2e6: {np.max(t - 11 / 3 * Nr - 10 / 3 * np.sqrt(Nr)):.4f}"

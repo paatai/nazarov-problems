@@ -9,7 +9,7 @@ Q=50 N=2 q=0.3 E0=alpha0/beta0=1 (delta0=0.3) cells=2^7
     R-+_A  dense =    20.695726  Gram =    20.695726  rel.diff = 1.4e-15  norm/Q = 0.4139
     R+-_A  dense =    11.239775  Gram =    11.239775  rel.diff = 1.1e-15  norm/Q = 0.2248
     Pi_A   dense =    13.061038  Gram =    13.061038  rel.diff = 1.2e-15  norm/Q = 0.2612
-    Lemma 6.1: max|Pi - (L+ - L- + R-+ - R+-)/2| = 0.0e+00;  Lemma 6.2: min K_R = 0.0e+00, max(K_R - 2K_L) = 0.0e+00
+    Lemma 8.1: max|Pi - (L+ - L- + R-+ - R+-)/2| = 0.0e+00;  Lemma 8.2: min K_R = 0.0e+00, max(K_R - 2K_L) = 0.0e+00
   family S_<   = gen 1..N (6 intervals):
     L_A    dense =    12.317908  Gram =    12.317908  rel.diff = 1.4e-16  norm/Q = 0.2464
     L_A+   dense =     6.990685  Gram =     6.990685  rel.diff = 1.4e-15  norm/Q = 0.1398
@@ -17,7 +17,7 @@ Q=50 N=2 q=0.3 E0=alpha0/beta0=1 (delta0=0.3) cells=2^7
     R-+_A  dense =    18.155314  Gram =    18.155314  rel.diff = 9.8e-16  norm/Q = 0.3631
     R+-_A  dense =     8.688422  Gram =     8.688422  rel.diff = 1.0e-15  norm/Q = 0.1738
     Pi_A   dense =    10.610386  Gram =    10.610386  rel.diff = 3.3e-16  norm/Q = 0.2122
-    Lemma 6.1: max|Pi - (L+ - L- + R-+ - R+-)/2| = 0.0e+00;  Lemma 6.2: min K_R = 0.0e+00, max(K_R - 2K_L) = 0.0e+00
+    Lemma 8.1: max|Pi - (L+ - L- + R-+ - R+-)/2| = 0.0e+00;  Lemma 8.2: min K_R = 0.0e+00, max(K_R - 2K_L) = 0.0e+00
   family S'_<  = gen 1..N-1 (2 intervals):
     L_A    dense =     7.071068  Gram =     7.071068  rel.diff = 1.0e-15  norm/Q = 0.1414
     L_A+   dense =     6.883616  Gram =     6.883616  rel.diff = 1.3e-16  norm/Q = 0.1377
@@ -25,5 +25,5 @@ Q=50 N=2 q=0.3 E0=alpha0/beta0=1 (delta0=0.3) cells=2^7
     R-+_A  dense =     8.688420  Gram =     8.688420  rel.diff = 0.0e+00  norm/Q = 0.1738
     R+-_A  dense =     8.688420  Gram =     8.688420  rel.diff = 2.0e-16  norm/Q = 0.1738
     Pi_A   dense =     7.071068  Gram =     7.071068  rel.diff = 8.8e-16  norm/Q = 0.1414
-    Lemma 6.1: max|Pi - (L+ - L- + R-+ - R+-)/2| = 0.0e+00;  Lemma 6.2: min K_R = 0.0e+00, max(K_R - 2K_L) = 0.0e+00
-  Lemma 6.3: ||Pi over gen N|| = 7.071068 <= Q^(1/2) = 7.071068
+    Lemma 8.1: max|Pi - (L+ - L- + R-+ - R+-)/2| = 0.0e+00;  Lemma 8.2: min K_R = 0.0e+00, max(K_R - 2K_L) = 0.0e+00
+  Lemma 8.3: ||Pi over gen N|| = 7.071068 <= Q^(1/2) = 7.071068

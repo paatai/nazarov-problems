@@ -44,7 +44,7 @@ The summand of C_LT is β_I := ¼|Δ_I w|² V_I/W_I = b_I² V_I/W_I = ¼ q_I² V
     [discrete second difference of Φ(V,W) = V^{1+2/p}W^{2−2/p}; the cross term is handled by Hölder(p′,p) between (B5) and (a)].
 (c) (b)+(B1) ⇒ C_LT ≤ ((r/4)K)^r [expansion (Σu)^r ≤ rΣ u (tail)^{r−1}, Hölder, bootstrap on truncated trees].
 
-### Step 4 (12:45–12:55). Numerical check of every link (evidence only; code in `code_blindC/`)
+### Step 4 (12:43–12:50). Numerical check of every link (evidence only; code in `code_blindC/`)
 `constants.py` computes, for piecewise-constant v, w on the 2^N cells of [0,1), the exact values of C_B1, C_B3, C_B5, C_LT,
 the maximal testing constant C_M, the Carleson constant K of (b) and the cross-term constant KX of Lemma C below (suprema over
 all dyadic J ⊆ [0,1)), and the explicit right-hand sides of the proof. `check_random.py` (300 random pairs: log-normal,
@@ -54,12 +54,13 @@ max(C_M / bound) = 0.57, max(KX / bound) = 0.999998 (approached from below; equa
 everything and (B1) is attained there), max(K / bound) = 0.18, max(C_LT / ((r/4)K)^r) = 0.80 (random, p = 10) and 0.66
 (adversarial, p = 6). No violation of any inequality of the chain. These numbers are only a check of the algebra and constants.
 
-### Step 5 (12:55–13:00). Full proof written (below); `bruteforce_check.py` re-implements C_B1, C_B3, C_B5, C_LT with naive
+### Step 5 (12:50–12:55). Full proof written (below); `bruteforce_check.py` re-implements C_B1, C_B3, C_B5, C_LT with naive
 loops and agrees with `constants.py` to relative error 7·10^{−16} (40 random trees, N ≤ 4); chain example run (see check (3)).
 
-### Step 6 (13:00–13:10). Line-by-line re-check of the written proof (constants c1, c2, the exponent identities
-1/r′ = 2/p, 1/r = (p−2)/p, (p′−1)p = p′, 2/p − (p−2)/(p(p−1)) = p′−1, α+β = 3, and the simplification of (r/4)K in §6);
-scope/caveats and verdict added.
+### Step 6 (12:55–12:58). Line-by-line re-check of the written proof (constants c1, c2, the exponent identities
+1/r′ = 2/p, 1/r = (p−2)/p, (p′−1)p = p′, 2/p − (p−2)/(p(p−1)) = p′−1, α+β = 3, and the simplification of (r/4)K in §6;
+the closed form of §6 was also compared numerically with the composition of the bounds of Lemmas A, C, D for 10⁴ random
+(p, C1, C3, C5): agreement to relative error 5·10^{−13}); scope/caveats and verdict added.
 
 ---------------------------------------------------------------------------------------------------------------------------
 
@@ -78,10 +79,13 @@ Elementary consequence of (B1): for every I, (i) V_I^{p′} ≤ C1^{1/(p−1)} V
 ### 1. Cited theorems (exact hypotheses)
 - **Doob's maximal inequality.** If (M_n)_{n=0}^N is a martingale on a probability space and 1 < q < ∞, then
   ‖max_{n≤N}|M_n|‖_q ≤ q′ ‖M_N‖_q.
-- **Burkholder's square-function inequality** (D. L. Burkholder, Ann. Probab. 12 (1984) 647–702, Thm 3.2; any finite constant
-  c_q, as in Burkholder, Ann. Math. Statist. 37 (1966), would do). If (M_n)_{n=0}^N is a real martingale with M_0 = 0 and
-  differences D_k = M_{k+1} − M_k, and 1 < q < ∞, then ‖M_N‖_q ≤ (q*−1) ‖(Σ_{k<N} D_k²)^{1/2}‖_q, q* = max(q, q′).
-  With q = p′ ∈ (1,2): q′ = p, q* − 1 = p − 1, hence E max_{n≤N}|M_n|^{p′} ≤ (p(p−1))^{p′} E (Σ_{k<N} D_k²)^{p′/2}.
+- **Burkholder's square-function inequality.** If (M_n)_{n=0}^N is a real martingale (any filtration) with M_0 = 0 and
+  differences D_k = M_{k+1} − M_k, and 1 < q < ∞, then ‖M_N‖_q ≤ c_q ‖(Σ_{k<N} D_k²)^{1/2}‖_q with c_q depending only on q
+  (D. L. Burkholder, Martingale transforms, Ann. Math. Statist. 37 (1966) 1494–1504); the sharp value c_q = q*−1,
+  q* = max(q, q′), is due to Burkholder, Boundary value problems and sharp inequalities for martingale transforms, Ann. Probab.
+  12 (1984) 647–702. With q = p′ ∈ (1,2): q′ = p, q* − 1 = p − 1, hence (with Doob)
+  E max_{n≤N}|M_n|^{p′} ≤ (p(p−1))^{p′} E (Σ_{k<N} D_k²)^{p′/2}. (If one prefers not to use the sharp value, replace (p(p−1))^{p′}
+  by (p c_{p′})^{p′} everywhere below; the conclusion is unchanged.)
 Nothing else is cited (no Sawyer/NTV/Lai–Treil theorem is used).
 
 ### 2. Lemma A (maximal testing). For every J ∈ 𝒟,
@@ -193,4 +197,4 @@ C_LT ≤ Φ_p(C_B1, C_B3, C_B5) with the explicit Φ_p of §6, namely
  M_p = 3^{1/(p−1)}[ C_B1^{1/(p−1)} + (p(p−1))^{p/(p−1)} C_B3 + 4^{−p/(p−1)} C_B5 ]  (bound for the maximal testing constant).
 Cited theorems: Doob's maximal inequality and Burkholder's square-function inequality (any finite constant suffices; sharp
 constant q*−1 used for explicitness). The comparison with the project's written proof is still to be done (blindness rule).
-Finished 13:10 UTC.
+Finished 12:58 UTC (about 30 minutes of the 3.5-hour box used; the remaining time was not needed).

@@ -137,3 +137,20 @@ characterization of the uniform family for $p\ne2$ by the copied list was found.
 theorems). Theorem 4 is NEW AS FAR AS WE CAN TELL and runs against the 1999 expectation; an expert's independent reading is recommended
 before any public claim.
 
+## Blind reconstruction C (M2), level 1 (bc-19420486…, `blind_reconstruction_C.md`), finished 2026-12-07 04:58 PT — recorded by the coordinator
+**VALID**: C_LT ≤ Φ_p(C_B1, C_B3, C_B5) for every p > 2, with Φ_p explicit, by an independent route (r = p/(p−2)): (1) maximal testing
+∫_J (M_J v)^{p′} w ≲ v(J) from (B1), (B3), (B5) (under the w-measure, (B5) bounds the drift of ⟨v⟩_I and (B3) its martingale part, by Doob and
+Burkholder); (2) a Carleson estimate with the potential ⟨v⟩^{1+2/p}⟨w⟩^{2−2/p} ≤ C_B1^{2/p}⟨v⟩, bounding Σ_{I⊆J} q_I²⟨v⟩_I^{1+2/p}⟨w⟩_I^{2−2/p}|I| ≲ v(J)
+(the negative mixed term by Hölder between (B5) and step 1); (3) a bootstrap: expanding the r-th power and Hölder give C_LT ≤ ((r/4)K)^r.
+Numerics (evidence): no violation. Coordinator's comparison: a different route from constructor C (packing via Y-coronas and Dubins), sharing
+the maximal-testing step with constructor B and the blind reconstruction of M1.
+
+## Coordinator's conclusion (2026-12-07 04:58 PT)
+- **M2 VERIFIED** (hostile C VALID; blind C VALID). With Theorem C and M1 (VERIFIED): **N004 SOLVED — answer YES**: for every 1 < p < ∞ the uniform
+  two-weight estimate sup_σ ‖T_σ(·w)‖_{L^p(w)→L^p(v)} < ∞ for the Haar multiplier family is equivalent to the copied list — joint A_p, the two
+  square-function testing conditions and the two T₀ testing conditions (equivalently, the Sawyer-type testing conditions (a_p)), with
+  𝔑 ≈_p C_{B1}^{1/p} + C_{B2}^{1/p} + C_{B3}^{1/p′} + C_{B4}^{1/p} + C_{B5}^{1/p′} (p < 2 by duality).
+- This contradicts the unproved sentence of NTV (1999, p. 911), repeated without proof in AST (2025); the published counterexamples concern a
+  single multiplier (Nazarov, via Vuorinen 2016), the Hilbert transform (AST) or paraproducts (Lai–Treil), not the uniform family. Novelty: new as
+  far as we can tell. The hostile auditor recommends an expert reading before any public claim; the final report will say so.
+

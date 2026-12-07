@@ -1,13 +1,13 @@
-"""Numerical checks for the truncated DPTV weights (Sections 5-7 of main.tex).  Evidence only.
+"""Numerical checks for the truncated DPTV weights (Sections 7-9 of main.tex).  Evidence only.
 
-Builds W = W_{Q,delta_0,N} explicitly (Definition 5.2) on the dyadic cells of level D = 2N+3, on which W is constant,
+Builds W = W_{Q,delta_0,N} explicitly (Definition 7.2) on the dyadic cells of level D = 2N+3, on which W is constant,
 and checks:
-  * [W] over all dyadic intervals, and the balance <W>_J <V>_J = lambda_J Id on every dyadic J (Proposition 5.3);
-  * W(sigma(x)) = U W(x) U for the map sigma of Section 6.2 (Lemma 6.4(3));
+  * [W] over all dyadic intervals, and the balance <W>_J <V>_J = lambda_J Id on every dyadic J (Proposition 7.3);
+  * W(sigma(x)) = U W(x) U for the map sigma of Section 8.2 (Lemma 8.4(3));
   * dense norms ||T||_{L^2(W)} against the Gram formula (Proposition 3.1, Remark 3.2);
-  * the identity Pi = (L_{A+} - L_{A-} + R^{-+}_A - R^{+-}_A)/2 (Lemma 6.1) and the kernel bound K_R <= 2 K_L (Lemma 6.2);
-  * ||R^{-+}|| = ||R^{+-}|| over generations 1..N-1 (Lemma 6.5) and the asymmetry over generations 1..N (Remark 6.6);
-  * ||Pi over generation N|| <= Q^{1/2} (Lemma 6.3).
+  * the identity Pi = (L_{A+} - L_{A-} + R^{-+}_A - R^{+-}_A)/2 (Lemma 8.1) and the kernel bound K_R <= 2 K_L (Lemma 8.2);
+  * ||R^{-+}|| = ||R^{+-}|| over generations 1..N-1 (Lemma 8.5) and the asymmetry over generations 1..N (Remark 8.6);
+  * ||Pi over generation N|| <= Q^{1/2} (Lemma 8.3).
 Dense norms are exact for these weights: W is constant on level-D cells, and the conditional expectation onto level-D
 step functions does not increase ||f||_{L^2(W)} and does not change the averages over dyadic intervals of level <= D.
 
@@ -31,7 +31,7 @@ def mat(phi, x, y):
 
 
 def leaf_weight(w, v):
-    """Definition 5.2: (1+mu) w on the right half, (1-mu) w on the left half, for w v = lambda Id."""
+    """Definition 7.2: (1+mu) w on the right half, (1-mu) w on the left half, for w v = lambda Id."""
     P = w @ v
     lam = np.trace(P) / 2
     assert np.linalg.norm(P - lam * np.eye(2)) <= 1e-9 * lam and lam >= 1 - 1e-12
@@ -201,12 +201,12 @@ def main():
             nd, ng = dense_norm(G, T), gram_norm(G, pairs)
             print(f"    {op:6s} dense = {nd:12.6f}  Gram = {ng:12.6f}  rel.diff = {abs(nd - ng) / nd:.1e}  norm/Q = {nd / Q:.4f}")
         rhs = 0.5 * (mats['L_A+'] - mats['L_A-'] + mats['R-+_A'] - mats['R+-_A'])
-        print(f"    Lemma 6.1: max|Pi - (L+ - L- + R-+ - R+-)/2| = {np.abs(mats['Pi_A'] - rhs).max():.1e};  "
-              f"Lemma 6.2: min K_R = {min(mats['R-+_A'].min(), mats['R+-_A'].min()):.1e}, "
+        print(f"    Lemma 8.1: max|Pi - (L+ - L- + R-+ - R+-)/2| = {np.abs(mats['Pi_A'] - rhs).max():.1e};  "
+              f"Lemma 8.2: min K_R = {min(mats['R-+_A'].min(), mats['R+-_A'].min()):.1e}, "
               f"max(K_R - 2K_L) = {max((mats['R-+_A'] - 2 * mats['L_A']).max(), (mats['R+-_A'] - 2 * mats['L_A']).max()):.1e}")
     SN = [k for (n, k, _) in G.S if n == N]
     TN = op_matrix(G, [(I, ch(I, 1), 1.0) for I in SN] + [(I, ch(I, 0), -1.0) for I in SN])
-    print(f"  Lemma 6.3: ||Pi over gen N|| = {dense_norm(G, TN):.6f} <= Q^(1/2) = {np.sqrt(Q):.6f}")
+    print(f"  Lemma 8.3: ||Pi over gen N|| = {dense_norm(G, TN):.6f} <= Q^(1/2) = {np.sqrt(Q):.6f}")
 
 
 if __name__ == "__main__":
