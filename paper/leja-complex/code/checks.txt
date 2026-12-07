@@ -1,0 +1,56 @@
+
+== 1. constants
+lambda (root of e^{e^x}(e^x-1)=1) = 0.24565978189645553092
+kappa(1) = 9/8; 1 + 2*kappa(1) = 3.25; 1 + 4*kappa(1) = 5.5
+Prop 5.2(c): 16/t = 2/sqrt(4-t^2) at t = 16/sqrt(65) = 1.98455575343, common value 8.0622577483 = sqrt(65) = 8.0622577483
+max_t min(16/t, 2/sqrt(4-t^2)) on a grid = 8.0622404693
+golden alpha: P_1 = 1.86406484762646, P_2 = 2.51831542489151, P_1^2 = 3.47473775615664
+q = 3: I_1 = min(P_2, P_1^2) = 2.51831542489151 > 2
+2*65^(1/4)*e^2 = 41.96114194
+
+== 2. Lemma 3.1 identity and antipodal transfer (random circle configurations, brute force)
+checked 15900 (configuration, switching sequence) pairs; max log-error of identity / DP = 5.36e-13
+max over configurations of log I_tau(y) - log I_tau(phi y) = 2.22e-16 (should be <= 0)
+
+== 3. Sudler identity versus direct evaluation of I_1 (golden rotation)
+q <= 119: max |log I_1 (direct DP) - log f(q-1)| = 1.81e-12
+
+== 4. hypothesis (H): min P_N^(1/z(N))
+50 digits, N <= 21: min P_N^(1/z(N)) = 1.86406484763 at N = 1; min P_N = 1.86406484763
+double precision, N <= 100000: min P_N^(1/z(N)) = 1.864065 at N = 1; min P_N = 1.864065
+
+== 5. I_1 for y_0 = 0, y_j = exp(2 pi i (j-1) alpha), q - 1 = F_m - 1
+   q-1     log I_1   log I_1/log q   optimal composition = Zeckendorf digits?
+     2     0.9236     0.8407        True
+     4     1.4241     0.8849        True
+     7     1.8327     0.8813        True
+    12     2.2768     0.8876        True
+    20     2.7245     0.8949        True
+    33     3.1459     0.8921        True
+    54     3.6083     0.9004        True
+    88     4.0209     0.8958        True
+   143     4.4888     0.9032        True
+   232     4.8980     0.8985        True
+   376     5.3680     0.9049        True
+   609     5.7759     0.9006        True
+   986     6.2468     0.9060        True
+  1596     6.6542     0.9022        True
+  2583     7.1253     0.9069        True
+  4180     7.5325     0.9034        True
+  6764     8.0038     0.9075        True
+ 10945     8.4109     0.9043        True
+ 17710     8.8822     0.9080        True
+
+== 6. Theorem C: discrete Leja sequences for the closed disc started at a (grid on the unit circle)
+    a    n   |Q(a)|   ||Q||_T   Lambda'_{n-1}  Lambda_n   bound (1+L')^{1/tau_a}+L'/tau_a
+  0.3   16    1.137     8.417       9.624      15.177   9.841e+01
+  0.3   33    0.980     5.328       7.907      13.679   7.273e+01
+  0.3   64    1.029     9.292      17.468      23.525   2.573e+02
+  0.7   16    1.864     5.654       5.569       6.368   4.295e+04
+  0.7   33    1.051     4.605       9.284      10.712   5.441e+05
+  0.7   64    0.700     5.344       8.152      17.337   2.810e+05
+  0.9   16    7.549    14.760      13.771       3.607   1.655e+22
+  0.9   33    0.727     2.250       3.618       8.520   4.211e+12
+  0.9   64    4.256    23.862      23.742      11.329   2.986e+26
+
+DONE

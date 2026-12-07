@@ -324,8 +324,10 @@ dissipation (rate $\varepsilon/\ell$) only once $\ell\lesssim1/M$.
 Then $\{x_1=0\}$ is invariant, $\theta(0,x_2,s)=0$ and $u_1(0,x_2,s)=0$. Along $X(s)$ with $\dot X=u_2(0,X,s)$, $X(0)\in(0,\pi)$, as long as $u_2(0,X(s),s)\ne0$:
 $$\frac{d}{ds}\partial_1\theta(0,X,s)=\partial_2u_2(0,X,s)\,\partial_1\theta(0,X,s),\qquad
 \frac{\partial_1\theta}{u_2}(0,X(s),s)=\frac{\partial_1\theta_0}{u_2(\cdot,0)}(0,X(0))\cdot\exp\Bigl(-\!\int_0^s\frac{\partial_\sigma u_2}{u_2}(0,X(\sigma),\sigma)\,d\sigma\Bigr).$$
-For a *passive* scalar $\vartheta$ advected by a *steady* odd-odd field $u$ (the frozen-background picture of a perturbation riding on a saddle), the exponential
-factor is $1$: $\vartheta_1/u_2$ is transported along the axis and $\sup_y|\partial_1\vartheta(0,y,s)|\le\|u_2\|_\infty\sup_y|\partial_1\vartheta_0(0,y)/u_2(0,y)|$ for all $s$.
+For a *passive* scalar $\vartheta$, odd in $x_1$ and in $x_2$, advected by a *steady* odd-odd field $u$ with $u_2(0,y)\ne0$ for $0<|y|<\pi$ (the frozen-background
+picture of a perturbation riding on a saddle), the exponential factor is $1$: $\partial_1\vartheta/u_2$ is transported along the axis and
+$\sup_y|\partial_1\vartheta(0,y,s)|\le\|u_2\|_\infty\sup_{0<|y|<\pi}|\partial_1\vartheta_0(0,y)/u_2(0,y)|$ for all $s$ (the stagnation points $y\in\{0,\pi\}$ by continuity, since
+$\partial_1\vartheta(0,\cdot,s)$ is odd in $x_2$).
 (For SQG itself a steady $u$ means a steady $\theta$, so the exponential factor carries all the dynamics.) With dissipation $\varepsilon\Lambda$ the first identity
 acquires the term $-\varepsilon\Lambda\partial_1\theta(0,X,s)$.
 
@@ -334,11 +336,13 @@ $\theta(0,\cdot)=0$, $\partial_2\theta(0,\cdot)=0$, $u_1(0,\cdot)=0$. Differenti
 $\partial_s\partial_1\theta+u_2\partial_2\partial_1\theta+\partial_1u_1\partial_1\theta+\partial_1u_2\partial_2\theta=0$, with $\partial_2\theta=0$ and $\partial_1u_1=-\partial_2u_2$. Also
 $\frac d{ds}\log u_2(0,X(s),s)=\partial_2u_2+\partial_su_2/u_2$; subtract. The passive case is the same computation with $\partial_su_2=0$. $\square$
 
-*Consequence for Mechanism A [failed as stated].* For an odd-odd datum both $\partial_1\theta_0(0,y)$ and $u_2(0,y,0)$ vanish linearly at the stagnation point, so the
-prefactor is bounded and the separatrix compression amplifies the Lipschitz norm on the separatrix by at most
+*Consequence for Mechanism A [failed as stated].* For an odd-odd datum both $\partial_1\theta_0(0,y)$ and $u_2(0,y,0)$ vanish at the stagnation point, the latter
+linearly when $\Omega=\partial_2u_2(0,0)\ne0$, so the prefactor is bounded and the separatrix compression amplifies the Lipschitz norm on the separatrix by at most
 $\|u\|_\infty\sup|\partial_1\theta_0/u_2|\cdot\exp(-\int\partial_\sigma u_2/u_2)$: in the frozen-background picture a bounded factor
-$\approx\|u\|_\infty\|\nabla^2\theta_0\|_\infty/(\Omega\|\nabla\theta_0\|_\infty)$ ($\Omega=\partial_2u_2(0,0)$). This is the familiar reason why odd-odd saddles give exponential growth of
-$\nabla^2\theta$ (He–Kiselev; Zlatoš for Euler) but not of $\nabla\theta$. Large ratios need either a sustained decay of $u_2$ at the moving particle
+$\approx\|u\|_\infty\|\nabla^2\theta_0\|_\infty/(\Omega\|\nabla\theta_0\|_\infty)$ ($\Omega=\partial_2u_2(0,0)$). This is the elementary reason why, for smooth odd-odd data, a hyperbolic point by
+itself compresses $\nabla\theta$ only by a bounded factor; the unbounded growth results at hyperbolic points that we know of concern higher norms (He–Kiselev: $C^2$
+for SQG) or less regular data (Zlatoš: $C^{1,\alpha}$ vorticity for Euler), where the analogue of the prefactor is unbounded (recalled, not re-checked in this pass).
+Large ratios need either a sustained decay of $u_2$ at the moving particle
 ($-\int\partial_\sigma u_2/u_2\to\infty$; no mechanism for this is visible) or data with an extra small scale $\delta$ at the stagnation point, i.e. a perturbation
 whose gradient eventually dominates the background gradient; its self-induced strain (about its gradient times a logarithm) is then comparable to the
 background strain and the quasilinear control is lost (F2). The short-time version of the saddle mechanism is Theorem 3.
@@ -387,7 +391,7 @@ $\max|e\cdot\partial_eu|/(\text{strain bound})=0.44\le1$: both pointwise inequal
 | CMT ($\frac M{\sqrt2}(\sin x_1\sin x_2+\cos x_2)$) | 16 | 256 | 20 | 1.0000 (monotone decay) | 0 |
 | | 32 | 512 | 30 | 1.3483 | 8.81 |
 | | 48 | 768 | 26 | 1.9328 | 9.93 |
-| | 64 | 1024 / 768 | 24 | 2.7387 / CMT64_768 (first local max 2.60 at $s\approx10.8$) | 18.5 |
+| | 64 | 1024 / 768 | 24 | 2.7387 / 2.7386 (tail $1.2\cdot10^{-6}$; first local max 2.60 at $s\approx10.8$) | 18.5 |
 | | 96 | 1536 | 14 | CMT96 | |
 | | $10^6$ | 1024 | 12 | CMTINV | |
 

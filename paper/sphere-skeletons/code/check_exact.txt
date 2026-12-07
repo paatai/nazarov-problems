@@ -1,0 +1,26 @@
+--- tetrahedron: N = 4
+  edge midpoint: along edge -sqrt(3) - 1 = -2.7320508 ; across -1 + sqrt(3) = 0.73205081 ; mixed 0 ; trace -2
+  face centre: Hessian values -1 -1  (expected -N/4 = -1 )
+--- octahedron: N = 6
+  edge midpoint: along edge -4 = -4.0000000 ; across 1 = 1.0000000 ; mixed 0 ; trace -3
+  face centre: Hessian values -3/2 -3/2  (expected -N/4 = -3/2 )
+--- icosahedron: N = 12
+  edge midpoint: along edge -11*sqrt(5)/5 - 3 = -7.9193496 ; across -3 + 11*sqrt(5)/5 = 1.9193496 ; mixed 0 ; trace -6
+  face centre: Hessian values -3 -3  (expected -N/4 = -3 )
+  claimed icosahedron values: -3 -+ 11*sqrt(5)/5 = -7.9193496 1.9193496
+--- Remark 5.3
+  R = z*(3*z**2 + 1)/((z - 1)*(z + 1)) ; R(0) = 0 ; R'(0) = -1
+  U(z)-U(0) up to order 5 (t = scaling): t**4*(-4*x**4 + 32*x**2*y**2 - 4*y**4) - 4*t**2*x**2
+--- N = 3 family {t,-t,oo}
+  R = 2*z/(-3*t**2 + z**2) ; R' = -2*(3*t**2 + z**2)/(-3*t**2 + z**2)**2
+  0: R(z)-conj(z) = 0; |R'| = 2/(3*t**2)
+  x0: R(z)-conj(z) = 0; |R'| = 3*t**2 + 1
+  i*y0: R(z)-conj(z) = I*(-sqrt(2 - 3*t**2) + conjugate(sqrt(2 - 3*t**2))); |R'| = Abs(3*t**2 - 1)
+--- dipole
+  N = 5, r = 1/2: R = -32*z**4
+  s_0 fixed: 0.e-139 + 0.e-139*I |R'(s_0)| = 4.00000000000000
+--- petals
+  m = 2: rho0 = 2.209072203 > r = 0.979796; |R'(rho0)| = 3.88000000000000; rho0^2 - m + 1 = 3.88000000000000; |R'(0)| = 0.694444
+  m = 3: rho0 = 2.147015650 > r = 0.952441; |R'(rho0)| = 2.60967620304203; rho0^2 - m + 1 = 2.60967620304203; |R'(0)| = 0
+  m = 4: rho0 = 2.346558569 > r = 1.13489; |R'(rho0)| = 2.50633712012978; rho0^2 - m + 1 = 2.50633712012978; |R'(0)| = 0
+  m = 5: rho0 = 2.558229989 > r = 1.33935; |R'(rho0)| = 2.54454067848982; rho0^2 - m + 1 = 2.54454067848982; |R'(0)| = 0

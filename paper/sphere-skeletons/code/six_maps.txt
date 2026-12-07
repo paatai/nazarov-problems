@@ -1,0 +1,9 @@
+M = 1: 1 map(s)
+   vertex degrees [4], face lengths [1, 1, 2]
+M = 2: 5 map(s)
+   vertex degrees [1, 5], face lengths [1, 1, 4]
+   vertex degrees [1, 5], face lengths [1, 2, 3]
+   vertex degrees [2, 4], face lengths [1, 2, 3]
+   vertex degrees [3, 3], face lengths [1, 1, 4]
+   vertex degrees [3, 3], face lengths [2, 2, 2]
+total: 6
