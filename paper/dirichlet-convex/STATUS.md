@@ -156,4 +156,10 @@ Python 3 with numpy 2.5.5, scipy 1.18.1 and mpmath 1.3.0. Single-threaded. Each 
   fine; `constants.py` reproduces; `direct.py` and all 24 entries of Table 2 spot-checked. Required (both l. 185): R1 the remark is at the end of
   [LPS]'s last (unnumbered) section "Sharpness: analysis and discussion", not "§2" (replacement sentence in the report); R2 state Podkorytov's
   bound with a ≥ b and λb ≥ 1 (false for small λb without them; no result depends on it). Optional O1–O7. Paper audit 1 pending.
+- 2026-12-07 02:14 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS**. Blind checks, derived before reading the proofs:
+  items 1 (Theorem 1.2 for every orientation), 2 (Theorem 1.6(a), (6.1), (6.2)), 3 (Theorem 1.6(b), Lemma 6.1, the √2 example), 6 (Lemma 2.1) VALID.
+  Other proofs, constants, the [NP] quotation, metadata, acknowledgment fine; clean build, bit-identical rebuild; both scripts reproduce. Required:
+  R1 (l. 681) the window [0.0864, 0.434] bounds the limiting slope, not finite-t increments; R2 (l. 184) [LPS] location (= audit 2's R1; also in
+  STATUS.md); R3 (l. 184) Yudin's upper bound covers balanced sets only — add Colzani–Soardi 1981 or restrict the credit; R4 (ll. 697, 699, 708;
+  bibliography) cite Gutierrez Gonzales 1993 (L_N ≥ C N^{1/2}∫ρ^{1/2}, as quoted in Liflyand's survey). Optional O1–O8. Reviser launched.
 

@@ -21,7 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), turan-small-sets (22), two-point-bellman (12), zygmund-union (16).
 
 ## Papers in progress
-- dirichlet-convex (N137): paper written (19 pp.; 01:22 PT); paper audits 1, 2 running (bc-550fe7f1…, bc-aad91364…); 10 beyond-the-list items split for blind checks.
+- dirichlet-convex (N137): paper written (19 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (02:15, 01:50 PT; all 10 beyond-the-list items blind-checked VALID or VALID WITH FIXES; citation and wording fixes); reviser running (bc-aacea770…).
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -71,7 +71,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   polygons) conditional on Theorem 2′ — now blind-checked by paper audit 2 (§7). Paper (20 pp.): both audits PASS WITH MINOR REVISIONS; reviser running.
 
 ## Ninth wave (launched 01:16 PT 2026-12-07; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
-- sparse-matrix-weights (P114-Q2 / N031, matrix-weighted bounds for positive sparse operators: α < 3/2?): bc-0e59312c…
+- sparse-matrix-weights (P114-Q2 / N031, matrix-weighted bounds for positive sparse operators: α < 3/2?): constructor A (02:15 PT;
+  unaudited): open; ‖L_S‖² = ρ(G_W G_V); reduction (via Bickel–Culiuc–Treil–Wick) to one testing inequality with a single cross term (X);
+  linear bound under a nested-averages condition covering commuting averages and the DPTV families; the positive operator R ≤ 2L_S has
+  norm ≳ Q^{3/2} on the DPTV weight (pointwise domination does not transfer); numerics linear. Hostile + literature + killer on (X)
+  (bc-1fd883dd…), blind level 1 (bc-82a68797…): running.
 - schwartz-interpolation (P138-Q1 / N163, Schwartz-convergent interpolation formula for supercritical pairs): constructor A claims YES (01:50 PT; unaudited,
   non-constructive): X = T(𝒮) complemented in E via Vogt–Wagner splitting ((Ω) for X, (DN) for E/X), (DN) from two-level K-closedness
   (Lemma A uniform frame bound over convex weights; Lemma B phase-space cutoff; Lemma 5.1) — would prove the Cassese–Ramos KNS-frame
