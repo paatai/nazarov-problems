@@ -4,7 +4,7 @@
 
 Auditor: paper auditor 1 (independent; `AUDIT_paper_2.md` not read).
 Version audited: `main.tex` md5 1ca155a086b8b8ccdf7ae7f6fb57aa3c (1028 lines), `main.pdf` md5 82d1ed2414f1cb2ed4d29d997976fd1b (22 pp.);
-both hashes confirmed at the start. Started 2026-12-07 06:45 UTC; this final version saved about 07:30 UTC (progress save at 07:00).
+both hashes confirmed at the start. Started 2026-12-07 06:45 UTC; progress saved at 07:00; final version saved 07:20 UTC.
 Scratch work in `/tmp/pa1_tss/` (at most 2 cores). No git write command was run. Line numbers refer to `main.tex`.
 
 **Status: COMPLETE.**
@@ -381,6 +381,10 @@ group begins with $F_1$ or right after a gap $d_c\ge\gamma>0$, so both statement
 Reason: without these hypotheses both claims are false. Take κ = 1, F₁ = {0, 0.5, 2, 3, 4, 6, 7, 8, 9, 9.5, 10}, F₂ = {1} and
 F₃ = {5}. Then d₁ = d₂ = 0, yet 1 < 10, and the spread of F₂ ∪ F₃ is 4 > 0. The proof uses the claims only in the corrected cases, so
 the results are unchanged.
+
+Randomized check in `/tmp/pa1_tss/r1_test.py`: 20,000 random configurations, with κ ∈ {0.1, 0.5, 1}, 2–6 clusters and sizes 1–8.
+- The original first claim failed 7,539 times and the original second claim 3,174 times, so the failures are common, not contrived.
+- The corrected statements failed 0 times, over every c with d_c > 0 and over 185,839 runs (c₁, c₂) with c₁ = 1 or d_{c₁−1} > 0.
 
 **R2 (line 673, Remark 7.3(a)).** Replace "$C_m=\prod_{j\le m}j\Gamma_j=e^{O(m^2)}$" with "$C_m=\prod_{2\le j\le m}j\Gamma_j=e^{O(m^2)}$".
 Since C₁ = 1 and C_m = mΓ_mC_{m−1}, the current formula is off by the factor Γ₁ = 2√C_I.

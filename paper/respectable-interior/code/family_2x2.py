@@ -8,7 +8,11 @@ Reported:  d_dual <= dist(X, H^p) <= d_primal  and  h_asc <= ||H_X||, against th
 d -> (1 + eps^p)^{1/p},  h -> (1 + eps^p h_U^p)^{1/p}  (s -> 1).
 Run:  python3 family_2x2.py > family_2x2.txt      (single core, about 13 minutes)
 """
+import os
 import time
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
 
 import numpy as np
 

@@ -4,6 +4,7 @@ Auditor: paper auditor 2 (independent; `AUDIT_paper_1.md` not read).
 Audited version: `main.tex` md5 53a871c29da705fddd0ffb13862d63a1 (945 lines), `main.pdf` md5 5b7a63464e81863e5b5f6cfe1c710917 (20 pp.).
 Report created 2026-12-07 05:59 UTC, completed 06:40 UTC. Scratch work in `/tmp/pa2poly` only; at most 2 cores; no git write
 commands.
+Re-review (round 1) of the revised version (`main.tex` md5 ae06bf845126a6ab1e3795cef2f94808) is appended at the end: verdict PASS.
 Source of [NP]: `kkr.tex` fetched from the archive URL of the task; the 2022 URL redirects to the snapshot 20230322041041
 cited in the paper (md5 cb6810181e5f0008c6c37b22b01bcee4, 1573 lines). All "kkr.tex line" references below are to this file.
 Parts are numbered by the tasks of the assignment. The detailed checks (Parts 1, 3, 4, 5) come first, then my own derivations
@@ -476,3 +477,209 @@ None of these affects any theorem, corollary or proof of a stated result.
   Harmonize them, for example 1246–1279 for the separation and 1206–1245 for the decomposition.
 - **O6 (§8).** Theorem 1.6 has no numerical illustration. A short table like the one in Part 5 of this report (a triangle with
   three quadratic-irrational slopes and a rational control) would fit §8 and need one new script in `code/`.
+
+## Re-review (round 1)
+
+Written 2026-12-07, completed 07:25 UTC. Same rules as round 0: scratch work in `/tmp/pa2poly` only, no git write commands, and
+this file is the only file written. For this round `AUDIT_paper_1.md` was read, as the re-review request permits.
+
+**Version checked.**
+- `main.tex` md5 ae06bf845126a6ab1e3795cef2f94808 (945 lines) and `main.pdf` md5 2f104c7ef3a65bba199bdbfbb67e5f94 (20 pages).
+  Both md5s were recomputed and match the request.
+- Inputs: `REVISIONS.md`, `AUDIT_paper_1.md` (required and optional items) and `STATUS.md` (read only).
+- Method: a line diff and a read-only word diff (`git diff --no-index --word-diff`) of the version audited in round 0 (md5
+  53a871c2…, my copy in `/tmp/pa2poly/build`) against the revision.
+  - Exactly 14 lines differ, and each was replaced by one line: 70, 136, 141, 367, 476, 495, 644, 723, 737, 745, 791, 905, 913
+    and 915. This is the list in `REVISIONS.md`.
+  - Both versions have 945 lines, so the line numbers in the round-0 parts of this report still apply.
+  - Nothing else changed. The abstract (lines 41–47) and the statements of Theorems 1.3, 1.6, 7.3 and 7.9 are untouched.
+  - `code/` is byte-identical to my round-0 copy (`common.py`, `checks.py`, `norms.py`, `checks.txt`, `norms.txt`).
+- Every new quotation of a source was checked against `kkr.tex` (md5 cb6810181e5f0008c6c37b22b01bcee4) and the arXiv sources of
+  [KL18] and [KLi21].
+
+### 1. My required changes R1–R3
+
+**R1 (Lemma 7.5, hypothesis): applied correctly.**
+- Line 737 now reads "$\lambda\ge\max\bigl(3,5/(b_\Gamma-a_\Gamma)\bigr)$", exactly as specified. The conclusions (i)–(iii) are
+  unchanged.
+- The proof (line 745) now adds "in particular $J\ge3$ and $\log J=\log\lambda+O_W(1)$, where $\log\lambda>1$ since
+  $\lambda\ge3$". Both claims hold:
+  - The open interval (λa_Γ, λb_Γ) has length λ(b_Γ − a_Γ) ≥ 5, so it contains at least 4 integers and J ≥ 3.
+  - J ≥ λ(b_Γ − a_Γ) − 2 ≥ (3/5)λ(b_Γ − a_Γ), which gives log J = log λ + O_W(1).
+  - log 3 > 1, so log log λ and log^{3/2}λ in (i)–(iii) are defined and positive.
+- I checked every reference to the lemma (lines 644, 788, 791, 806, 810 and 818), and each is compatible with the new hypothesis:
+  - **Line 644**, which now reads "Lemma 7.5(i) and the proof of Corollary 7.8". The bound M_λ ≤ C_W log²λ for every λ ≥ 3 is
+    the lemma for large λ, plus boundedness for λ in a bounded range. The proof of Corollary 7.8 (line 788) says exactly this:
+    "for large λ, and for small λ the quantities are bounded". The reference is correct.
+  - **Line 788** (Corollary 7.8): large λ, and small λ is bounded. Correct.
+  - **Line 791** (new paragraph): it uses 7.5(ii) only in an asymptotic statement. Correct.
+  - **Lines 806 and 810** (proof of Theorem 7.9): line 802 says "We may assume that λ is large". Correct.
+    - The statement of Theorem 7.9 for λ ≥ 3 is unaffected. β_Γ is defined for every λ in §6, independently of the lemma, and
+      every quantity is bounded for λ in a bounded range.
+  - **Line 818** (Remark 7.10): only at λ_n, λ′_n → ∞. Correct.
+- `STATUS.md` (row for Lemma 7.5) carries the new hypothesis.
+
+**R2 (location of the proofs in [NP]): applied correctly.**
+- It was applied in the per-item form, which also settles audit 1's R1 on the same line.
+- Line 723 now reads: "these are proved in \cite[\S3]{NP}: item 1) in lines 739--781, the upper bound in item 2) in lines
+  785--807 and item 5) in lines 811--834."
+- In `kkr.tex`:
+  - The rational case begins at line 739 ("First of all consider the case α = p/q") and ends at line 781 ("proving (1).").
+  - The argument from Dirichlet's theorem runs from line 785 to line 807 ("proving a half of (2)"). That half is the upper bound,
+    which is what (i) uses.
+  - The concentration argument runs from line 811 to line 834 ("proving (5).").
+- The matching earlier in the same sentence is correct: (i) is the upper bound in item 2), (iii) is item 5) and (iv) is item 1).
+- "The upper bound in item 2)" is more precise than my wording.
+
+**R3 (credit for NP's formula at `kkr.tex` lines 1269–1279, and what Corollary 7.8 adds): applied correctly, and more fully than
+requested.**
+- Line 136 adds: "With $o(\log^2\lambda)$ in place of $O(\log^{3/2}\lambda)$, this formula is, in substance, what the formula of
+  \cite[\S6, lines 1269--1279]{NP} gives for polygons without parallel sides (see the discussion after
+  Corollary~\ref{cor:star-all})". This is my sentence, with a pointer added.
+- Line 791 is now a paragraph. I checked it sentence by sentence:
+  1. "Corollary 7.8 is the first step towards the formula of [NP, §6, lines 1269–1279]: it makes precise the separation of D̃_λ
+     from the boundary sums asserted in [NP, §6, lines 1256–1257]." Correct. `kkr.tex` 1256–1257: "Therefore we are able again
+     to separate the contribution of D̃_{W,λ} into L_λ from that of the sum Σ_Γ …".
+  2. "What it adds to [NP] is a complete proof of this step, for every polygon and every real λ ≥ 3, with the same remainder
+     O_W(log λ log log λ) as in (1.1); in [NP, §6] the remainder of the decomposition is described as 'small terms', and the
+     formula has the remainder o(log²λ)." Correct.
+     - "small terms" is at `kkr.tex` line 1243, and the formula at 1269–1279 ends with o(log²λ).
+     - What is claimed as added is exactly what Theorem 6.7 and Corollary 7.8 prove (re-derived in Part 2(b)).
+  3. "Corollary 7.8 does not separate the sides of different slopes, whereas the formula of [NP] does: up to O_W(log λ), its
+     second term is Σ_α ∬_Q |Σ_{Γ: α_Γ=α} ε_Γ B_Γ|, the sum over the slopes α of the non-vertical sides." The parenthesis adds:
+     "replacing {·} by ψ and the closed ranges of m by open ones costs Dirichlet kernels". Correct:
+     - NP's ε(Γ) (`kkr.tex` 1218–1219) is +1 iff W and the trapezoid T(Γ) below Γ lie on the same side of Γ, so it is the
+       paper's ε_Γ.
+     - NP's sum runs over the non-vertical sides (`kkr.tex` 1211), and e^{2πiν_Γλs} = e(λν_Γ s).
+     - Replacing {x} by ψ(x) = {x} − 1/2 changes each inner sum by −½ Σ_m e(m(t + α_Γ s)). After the measure-preserving shear,
+       its L¹(Q) norm is O_W(log λ).
+     - The closed and open ranges differ by at most two terms of modulus at most 1.
+  4. "the separation rests on the argument sketched in [NP, §6, lines 1257–1265], which uses property 5) and the shear
+     inequality". Correct: these are the lines where `kkr.tex` separates the slopes.
+  5. "If no two sides are parallel, this term is Σ_Γ ‖β_Γ‖₁ + O_W(log λ), and with Lemmas 6.5 and 7.5(ii) the formula of [NP]
+     becomes the first formula of Theorem 7.9 with o(log²λ) in place of O(log^{3/2}λ)." Correct:
+     - For one side, ∬_Q |B_Γ| = ‖β_Γ‖₁ exactly, by the shear.
+     - Lemma 6.5 evaluates ∬|D̃_λ|, and 7.5(ii) removes the rational slopes.
+  6. "The proof of Theorem 7.9 carries out the argument of [NP] in this case (Lemmas 7.4–7.7)." The credit is correct.
+- So the formula is now credited at both places I named, and no novelty is claimed for the separated formula. The novelty claims
+  that remain are unchanged and correct:
+  - Theorem 7.3;
+  - the remainder O(log^{3/2}λ);
+  - the evaluation of ‖β_Γ‖₁ that gives Theorem 1.6.
+
+### 2. Audit 1's items as applied
+
+- **Audit 1 R1 (citation ranges, line 723).** This is the same line as my R2, and it is correct (see above).
+- **Audit 1 R2 (Corollary 7.8 wording, line 791).** Audit 1 asked that the comment say:
+  - that Corollary 7.8 makes precise the separation asserted in `kkr.tex` 1256–1257;
+  - that NP's formula in addition splits the boundary terms by slope.
+
+  Sentences 1 and 3 of the new paragraph say both. One paragraph thus meets audit 1's R2 and my R3 without contradiction.
+- **Audit 1 R3 (the conditional remark after Question 9.3, line 905).** Correct and explicitly conditional:
+  - *What NP assert.* The paragraph reports that Part II of NP's Proposition 2 asserts that the quantities I′_λ(α_j) satisfy
+    items 1)–4) and a two-dimensional analogue of item 5). This is accurate: `kkr.tex` 1532 reads "satisfy (1)-(4) and
+    two-dimentional analog of (5)".
+  - *The evaluation of I′ without parallel sides.* With 𝓜_{α_Γ} = 4/π (line 911; the mean of |e(bt) − e(at)| = 2|sin π(b−a)t|
+    is 4/π), I′_λ(α_Γ) = (π/4)‖Σ_{λa_Γ≤m≤λb_Γ} {α_Γ m + λν_Γ} e(m·)‖₁ = (π/4)‖β_Γ‖₁ + O_W(log λ). This is correct, by the same
+    Dirichlet-kernel estimate as above.
+  - *The conditional answer to Question 9.3.* "Granting item 4) for I′_λ", the answer is yes when exactly one side has an
+    irrational slope α with μ(α) > 2 and the other irrational slopes have exponent 2. The argument is
+    L_λ/log²λ = (2/π³)(s + s′ − 1) + (4/π)I′_λ(α)/log²λ + o(1). This is right:
+    - the formula comes from Theorem 7.9 and its second assertion for slopes of exponent 2, as in Remark 7.10;
+    - μ(α) > 2 gives the hypothesis of NP's item 4) (`kkr.tex` 662–664: |α − p/q| ≤ q^{−M} with some M > 2, infinitely often).
+  - *The hedge.* "We state this only conditionally, since the proof in \cite[\S6]{NP} is an outline", followed by an accurate
+    account of what an unconditional proof would need. Nothing in the paper uses the conditional conclusion.
+- **Audit 1 O1 (line 70).** The [KL18] source (line 195) reads "it follows from the result of Skopina [Sk]". So "is stated in
+  [KL18, §1] as a consequence of a result of Skopina" is accurate.
+- **Audit 1 O2 (line 915).** The [KLi21] source (lines 337–338) has 2π∫_{−π}^{π}|Σ_{0≤k≤n₁}{n₂(1 − k/n₁)}e^{ikx}|dx. With
+  x = 2πt this is 4π²‖f_{α,θ,N}‖₁, so the statement is correct.
+  - "the factor 4π² comes from their normalization" agrees with line 93, which is in the cited §1.2: there, Lebesgue constants
+    are multiplied by 4π².
+- **Audit 1 O3 (Remark 5.2, line 476).** Correct; it replaces "is close to" and "at most" by a proved "equals":
+  - a_{n+1} ≥ q_n^ε gives q_n < q_n^{1+ε} ≤ a_{n+1}q_n < q_{n+1}.
+  - For large n we have q_n ≥ 2 and λ ≥ 8, so Theorem 1.3 applies with the same n at both points.
+  - At λ = q_n^{1+ε} the main term is (2/π³)((1+ε)² − ε²)log²q_n = (2/π³)(1 − (ε/(1+ε))²)log²λ.
+  - The error C log λ (log log λ + log(A_n + 2)) is o(log²λ) along the subsequence. This is because
+    A_n = max{a_1, …, a_n} (line 96) does not involve a_{n+1}.
+- **Audit 1 O4 (line 495).** The convention "the index Γ runs over the non-vertical sides" is consistent with the definition of
+  β_Γ and with NP (`kkr.tex` 1211, 1508). It covers M_λ, Theorem 6.7, Proposition 6.8, Corollary 7.8 and Theorem 7.9. In
+  Theorem 7.9 the count s in 2s/π³ still includes the vertical sides, through Lemma 6.5.
+- **Audit 1 O5 (a numerical companion for Proposition 6.4).** Not applied. The reason holds: numerics are evidence only, and new
+  material would be unaudited at the confirmation stage.
+
+### 3. My optional suggestions as applied
+
+- **O1 (line 644): applied**, in a better form than I suggested ("Lemma 7.5(i) and the proof of Corollary 7.8"). It also covers
+  the bounded range of λ that R1 excludes from the lemma. Correct.
+- **O2 (Lemma 7.2, P₊ and P₋): not applied.** The reason holds: the remark is correct, but it only improves an unused constant.
+- **O3 (line 367): applied.** "…$\le\frac{27.1}cJ_1^3$, and the factor $2$ from the symmetry gives
+  $\Sigma_2\le\frac{54.2}cJ_1^3\le\frac{55}cJ_1^3$." Correct, since 2 × 27.1 = 54.2.
+- **O4 (title of the printed translation of [NP]): not applied.** The reason holds: the title is known only from secondary
+  records, misspelt in one of them, and §1.4 already says the printed translation was not compared.
+- **O5 (two line ranges for NP's §6 outline): applied.**
+  - Line 141 now cites 1246–1279, the range already used at line 669. `kkr.tex` 1246 begins the extension to inhomogeneous
+    sums, and 1269–1279 is the formula.
+  - The decomposition keeps its own range, 1210–1245, at line 544.
+  - All NP line citations in `main.tex` are now consistent with `kkr.tex`.
+- **O6 (a numerical illustration of Theorem 1.6): not applied.** The reason holds, as for audit 1's O5. My experiment stays in
+  Part 5 of this report.
+- **Line 913** (new wording accompanying audit 1's R3) reads: "the contribution of each group of parallel sides is described by
+  the quantities I′_λ(α_j) recalled after Question 9.3, but their asymptotics is not determined there." Accurate: NP's items
+  1)–5) (`kkr.tex` 643–672) give bounds, a criterion for a positive lower limit, the nonexistence of the limit, and
+  concentration, but no limit value.
+
+### 4. No new unconditional claim
+
+Each new mathematical assertion is one of the following:
+- **A proved step:**
+  - the doubling at line 367;
+  - J ≥ 3 and log λ > 1 at line 745;
+  - the two values in Remark 5.2 (line 476), from Theorem 1.3 as checked above.
+- **A notational convention:** line 495.
+- **A statement about the literature, checked against the source:** lines 70, 136, 141, 723, 913 and 915, and the parts of 791
+  and 905 that report [NP].
+- **An elementary identity that no proof uses:**
+  - line 791: NP's second term is Σ_α ∬|Σ ε_Γ B_Γ| + O_W(log λ), and for a single side it is ‖β_Γ‖₁ + O_W(log λ);
+  - line 905: I′_λ(α_Γ) = (π/4)‖β_Γ‖₁ + O_W(log λ).
+
+The only answer to an open question in the new text (Question 9.3, line 905) is stated conditionally, in so many words. No
+statement of a theorem, proposition, lemma or corollary changed, except that the hypothesis of Lemma 7.5 was strengthened. No new
+novelty claim was made.
+
+### 5. Build, metadata, writing rule
+
+- **Fresh build.** I built in `/tmp/pa2poly/build_r1` from a copy of `main.tex` alone, with three runs of
+  `pdflatex -interaction=nonstopmode -halt-on-error`.
+  - All three runs exited with status 0.
+  - In `main.log` the only match of warning|overfull|underfull|undefined|error is the package line of `infwarerr`. So there is no
+    warning, no overfull or underfull box, and no undefined reference or citation.
+  - There is no "??" in the PDF text.
+- **The committed PDF is current.** pdftotext of the fresh build and of the committed `main.pdf` are byte-identical, and both have
+  20 pages. I rendered and inspected page 17 (the paragraph after Corollary 7.8) and page 19 (the paragraph after Question 9.3);
+  the layout is clean.
+- **Metadata.** pdfinfo of both the committed and the fresh PDF gives:
+  - Title "On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes";
+  - Author exactly "Curated by Paata Ivanisvili";
+  - Creator and Producer empty;
+  - no XMP packet, and all fonts embedded.
+
+  In the source, line 5 has `pdfcreator={},pdfproducer={}` and line 36 has `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`.
+- **Writing rule.** I searched `main.tex`, the PDF text, `code/`, `REVISIONS.md` and `STATUS.md`, case-insensitively, for names
+  of companies, labs, products and agents.
+  - The only match is the required acknowledgment sentence at line 918 and its rendering in the PDF.
+  - Line 918 is still the last line before `\begin{thebibliography}`.
+  - `REVISIONS.md` and `STATUS.md` use the word "agents" only generically.
+
+  This report names none of them.
+
+### Verdict (round 1)
+
+**PASS.**
+- All required changes of both audits are applied correctly.
+- The optional changes that were applied are correct and introduce no new error, and the declined ones have sound reasons.
+- No new unconditional claim was added.
+- The build, the committed PDF, the metadata and the writing rule all check out.
+
+No required change remains. One optional wording nit, not required: at line 913, only the form of I′_λ without parallel sides is
+displayed after Question 9.3, while the definition for a group of parallel sides is in `kkr.tex` 1521–1532. "recalled after
+Question 9.3" could read "mentioned after Question 9.3 and defined in \cite[\S6, lines 1521--1532]{NP}".

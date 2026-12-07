@@ -253,6 +253,90 @@ only on $\rho_{\max}/\rho_{\min}$, the lower constant can be taken $1-\varepsilo
 correlations between the $n=0$ term and one translate at a time, which is why the ray argument suffices; the exact limit (Theorem B) needs
 joint equidistribution of all translates, which we have only for real-analytic $h$ (Lemma B3).
 
+## 6A. Theorem G: boundaries made of segments and curved arcs [proved, using (F4) locally]
+
+**Class $\mathcal K$.** $W$ compact convex, $0\in\operatorname{int}W$, $\partial W$ is the union of finitely many closed segments $S$ (length $\ell_S$, outer normal
+$n_S$) and finitely many closed arcs, each $C^\infty$ up to its endpoints with curvature in $[\kappa_-,\kappa_+]\subset(0,\infty)$, at least one arc; corners are allowed.
+$\Theta\subset S^1$ is the finite set of *transition directions*: the $n_S$ and the one-sided normals at the endpoints of all pieces. For $\delta'>0$,
+$\Omega_{\delta'}=\{\omega\in S^1:\operatorname{dist}(\omega,\Theta\cup-\Theta)\ge\delta'\}$. For $\omega\in\Omega_{\delta'}$ the face $x(\omega)$ of $W$ in direction $\omega$ is a single point, either an interior point of an arc
+(then $\rho(\omega)$ = radius of curvature there) or a corner with $\omega$ interior to its normal cone (then put $\rho(\omega)=0$); $h$ is $C^\infty$ near the cone over $\Omega_{\delta'}$, with $\nabla h(\eta)=x(\eta/|\eta|)$.
+Examples: stadiums, circular segments, polygons with some corners rounded off by circular arcs.
+
+**Lemma G1 (chord bound) [proved].** $W\subset\mathbb R^2$ compact convex, $\omega\in S^1$, $\ell_\omega(t)=$ length of $\{x\in W:x\cdot\omega=t\}$, $w(\omega)=h(\omega)+h(-\omega)$. For $r\ge2/w(\omega)$:
+$|\widehat{\chi_W}(r\omega)|\le\frac3r\big[\ell_\omega(h(\omega)-\frac1r)+\ell_\omega(-h(-\omega)+\frac1r)\big]$.
+
+*Proof.* $\widehat{\chi_W}(r\omega)=\int_\alpha^\beta f(t)e(-rt)\,dt$ with $f=\ell_\omega\ge0$ concave on $[\alpha,\beta]=[-h(-\omega),h(\omega)]$ (Brunn). Put $a=\alpha+\frac1r\le b=\beta-\frac1r$. For $t\in[\alpha,a]$,
+concavity on $[t,\beta]$ gives $f(a)\ge\frac{\beta-a}{\beta-t}f(t)\ge(1-\frac1{r(\beta-\alpha)})f(t)\ge\frac12f(t)$; so $|\int_\alpha^a|\le\frac2rf(a)$, and likewise $|\int_b^\beta|\le\frac2rf(b)$. On $[a,b]$ integrate by parts:
+boundary terms $\le\frac{f(a)+f(b)}{2\pi r}$, and $f'$ is monotone, so by the second mean value theorem $|\int_a^bf'e(-rt)dt|\le\frac{f'(a+)^++f'(b-)^-}{\pi r}$, where
+$f'(a+)\le\frac{f(a)-f(\alpha)}{a-\alpha}\le rf(a)$ and $-f'(b-)\le rf(b)$. Total $\le(\frac2r+\frac1{2\pi r}+\frac1{2\pi^2r})(f(a)+f(b))$. $\square$ (Classical in this form; Podkorytov, Brandolini–Colzani–Travaglini.)
+
+**Lemma G2 (caps; average decay) [proved].** Let $W\in\mathcal K$, $\rho_{\max}=1/\kappa_-$. For $\omega\in S^1$ and $0<\delta\le1$, with $\alpha_S(\omega)=\angle(n_S,\omega)$,
+$$\ell_\omega(h(\omega)-\delta)\le2(\rho_{\max}+1)\delta^{1/2}+\sum_{S:\ \alpha_S(\omega)<\pi/2}\min\Big(\ell_S,\frac\delta{\sin\alpha_S(\omega)}\Big).$$
+Consequently, for $T\ge2$ and every Borel $B\subset S^1$ (angular measure $|B|$): $\int_{|\eta|\le T,\ \eta/|\eta|\in B}|\widehat{\chi_W}(\eta)|\,d\eta\le C_W(1+|B|T^{1/2}+\log^2T)$.
+
+*Proof.* Let $[p,q]$ be the chord at depth $\delta$ and $F=[f_1,f_2]$ the top face ($f_1=f_2$ allowed); orient $e\perp\omega$ so that $(q-p)\cdot e\ge0$. Then
+$|p-q|\le H(\gamma_1)+|F|+H(\gamma_2)$, where $\gamma_1$ ($p\to f_1$), $\gamma_2$ ($f_2\to q$) are the boundary arcs of the cap and $H$ is the forward motion in the direction $e$
+(resp. $-e$ on $\gamma_1$). On $\gamma_2$, with arc length $s$ and tangent $\cos\theta\,e-\sin\theta\,\omega$, $\theta(s)$ is non-decreasing from $\theta(0+)\ge0$, the drop is
+$\int\sin\theta\,ds=\delta$, and $H(\gamma_2)=\int_{\theta<\pi/2}\cos\theta\,ds$. Put $\theta^*=\delta^{1/2}$. Where $\theta\ge\theta^*$: $\cos\theta\le\sin\theta/\tan\theta^*$, total $\le\delta/\theta^*=\delta^{1/2}$.
+The part with $\theta<\theta^*$ is an initial piece of $\gamma_2$ with total turning $\le\theta^*$: its arc pieces have length $\le\rho_{\max}\theta^*$; a segment $S$ in it has tangent
+angle $\theta_S=\alpha_S(\omega)$ and drop $\ell_S\sin\theta_S\le\delta$, so contributes $\le\min(\ell_S,\delta/\sin\alpha_S(\omega))$. Same for $\gamma_1$; $F$, if a segment, is the term with $\alpha_S=0$.
+Each segment occurs at most once. For the consequence, use $|\widehat{\chi_W}|\le|W|$ for $|\eta|\le r_0=\max(1,2/\min w)$ and Lemma G1 (with $-\omega$ for the second chord) beyond:
+$\int_{r_0}^T\ell_{\pm\omega}(h(\pm\omega)-\frac1r)dr\le4(\rho_{\max}+1)T^{1/2}+\sum_SJ_S(\pm\omega)$, $J_S(\omega)=\int_1^T\min(\ell_S,\frac1{r\sin\alpha_S(\omega)})dr\le\min\big(\ell_ST,\frac{1+\log^+(\ell_ST)}{\sin\alpha_S(\omega)}\big)$,
+and $\int_{S^1}J_S\le C(1+\log^+(\ell_ST))^2$. $\square$
+
+In terms of $\widetilde{\mathcal D}_\lambda(\zeta)=\lambda^2\widehat{\chi_W}(-\lambda\zeta)$, i.e. $\int_E|\widetilde{\mathcal D}_\lambda|=\int_{-\lambda E}|\widehat{\chi_W}|$, Lemma G2 gives for $W\in\mathcal K$:
+(G2.i) $\widetilde L_\lambda\le C_W\lambda^{1/2}$; (G2.ii) $\int_{\{\xi\in Q:\ \omega_\xi\in B\}}|\widetilde{\mathcal D}_\lambda|\le C_W(1+|B|\lambda^{1/2}+\log^2\lambda)$; (G2.iii) $\int_{|\xi|\le\eta}|\widetilde{\mathcal D}_\lambda|\le C_W(1+(\lambda\eta)^{1/2}+\log^2\lambda)$;
+(G2.iv) $\int_{R\le|\zeta|\le2R}|\widetilde{\mathcal D}_\lambda|\le C_W(1+(\lambda R)^{1/2}+\log^2(\lambda R))$; (G2.v) $\int_{\{|\zeta|\le R,\ \omega_\zeta\in B\}}|\widetilde{\mathcal D}_\lambda|\le C_W(1+|B|(\lambda R)^{1/2}+\log^2(\lambda R))$.
+
+**Lemma G3 (smoothing for $\mathcal K$; this is (M1)) [proved].** Let $W\in\mathcal K$, $g,P_\lambda$ as in Lemma S. There are $\varepsilon_0(W)>0$ and $C_W$ such that for
+$0<\varepsilon\le\varepsilon_0$: $\|\mathcal D_\lambda-P_\lambda\|_{L^1(Q)}\le(C_W\varepsilon\lambda)^{1/2}+o_\varepsilon(\lambda^{1/2})$ as $\lambda\to\infty$.
+
+*Proof.* $\mathcal D_\lambda-P_\lambda=\sum_kb_ke(k\cdot\xi)$, $b_k=\chi_{\lambda W}(k)-g(k)\in[-1,1]$, supported on $\{\operatorname{dist}(k,\partial\lambda W)<\varepsilon\}$ (proof of Lemma S(b)). For a segment $S$ on the line
+$\{x\cdot n_S=h_S\}$ ($h_S=h(n_S)>0$) put $c_1=1+\max_S2\operatorname{diam}W/h_S$, and call $k$ *$S$-middle* if $|k\cdot n_S-\lambda h_S|<\varepsilon$ and the projection of $k$ on the line of $\lambda S$ is at distance
+$\ge(c_1+1)\varepsilon$ from the endpoints of $\lambda S$. For $S$-middle $k$, $B(k,\varepsilon)\cap\lambda W=B(k,\varepsilon)\cap H_S$, $H_S=\{x\cdot n_S\le\lambda h_S\}$: "$\subset$" is clear, and "$\supset$" because
+$\operatorname{conv}(\lambda S\cup\{0\})\subset\lambda W$ has, at depth $t\le2\varepsilon$ below the line, a cross-section whose endpoints have moved by at most $t\operatorname{diam}W/h_S\le c_1\varepsilon$ along the line.
+Hence $b_k=\chi_{H_S}(k)-G_S(k\cdot n_S-\lambda h_S)$ depends only on $k\cdot n_S$.
+*Rational $S$*, direction $v_S\in\mathbb Z^2$ primitive: the lattice lines parallel to $S$ are $|v_S|^{-1}$ apart, so for $\varepsilon<\frac12|v_S|^{-1}$ the $S$-middle points lie on one lattice line,
+form a progression $k_0+jv_S$ ($0\le j\le J\le C_W\lambda$) with constant $b_k=b^*$, and contribute $\le|b^*|\int_0^1|\sum_{j\le J}e(jt)|dt\le\frac4{\pi^2}\log\lambda+O_W(1)$ in $L^1(Q)$ ($\xi\mapsto v_S\cdot\xi$
+pushes Lebesgue measure on $\mathbb T^2$ to Lebesgue measure on $\mathbb T$).
+All remaining support points ($R$) are: within $\varepsilon$ of an arc, at most $C_W(\varepsilon\lambda+\lambda^{2/3})$ of them (the count in the proof of Lemma S(b) is local to each arc);
+within $\varepsilon$ of an *irrational* segment, written as a graph $y=\alpha x+\lambda\nu$ with $|\alpha|\le1$ (or with the axes exchanged): at most $\#\{m\in I:\|\alpha m-\lambda\nu\|<\sqrt2\varepsilon\}\le2\sqrt2\varepsilon|I|+o(\lambda)$
+($|I|\le C_W\lambda$; Weyl, with the discrepancy uniform in the shift); or in one of the boxes of size $O(\varepsilon)$ at the ends of segments, $O(1)$ points.
+So $\|\sum_Rb_ke(k\cdot\xi)\|_{L^1}\le(\#R)^{1/2}\le(C_W\varepsilon\lambda+o(\lambda))^{1/2}$. $\square$
+
+**Lemma G4 (kernel on good directions) [proved, using the local stationary phase of (F4)].** For $W\in\mathcal K$, $\delta'>0$, $\omega\in\Omega_{\delta'}$, $r\ge1$:
+$\widehat{\chi_W}(r\omega)=\frac{r^{-3/2}}{2\pi}\big[\rho(\omega)^{1/2}e(\frac38-rh(\omega))-\rho(-\omega)^{1/2}e(\frac18+rh(-\omega))\big]+O_{W,\delta'}(r^{-2})$.
+Hence for $\omega_\zeta\in\Omega_{\delta'}$, $|\zeta|\ge\eta$: $\widetilde{\mathcal D}_\lambda(\zeta)=\lambda^{1/2}M(\zeta;\lambda h(\zeta),\lambda h(-\zeta))+O_{W,\delta',\eta}(1)$, with $M$, $c_\pm$ as in §6 ($c_\pm=0$ on corner directions).
+
+*Proof.* $\widehat{\chi_W}(r\omega)=-\frac1{2\pi ir}\int_{\partial W}e(-rx\cdot\omega)\,\omega\cdot n\,d\sigma$. Take a partition of unity $\psi_++\psi_-+\psi_0=1$ on $\partial W$, $\psi_\pm$ smooth, supported in
+arc windows of length $c(W,\delta')$ around $x(\pm\omega)$ when these are arc points ($\psi_\pm=0$ otherwise). On $\operatorname{supp}\psi_\pm$: one non-degenerate stationary point, contribution as in (F4)
+with error $O(r^{-3/2})$ in the boundary integral (Stein, Ch. VIII §1.3, uniformly in $\omega$). On $\operatorname{supp}\psi_0$ every tangent satisfies $|\tau\cdot\omega|\ge c(W,\delta')>0$ (also at corners, since $\omega$ is
+$\delta'$-inside the normal cone, and on segments since $\omega$ is $\delta'$-away from $\pm n_S$); one integration by parts on each piece gives endpoint terms $O(r^{-1}/c)$ and an integral
+with piecewise bounded amplitude, $O(r^{-1})$. Divide by $r$. $\square$
+
+**Lemma U′.** Lemma U(a), (b) remain true if the hypothesis on $\nabla\Phi$ (resp. $\nabla\Phi_c$) is required only on $\{f\ne0\}$ (resp. $\{\xi\in K:\widehat F(\xi,c)\ne0\}$): in the proof
+replace $Z_t$ by $Z_t\cap\{f\ne0\}$.
+
+**Theorem G.** For $W\in\mathcal K$: (a) $0<\liminf_\lambda\lambda^{-1/2}\widetilde L_\lambda\le\limsup_\lambda\lambda^{-1/2}\widetilde L_\lambda<\infty$; (b) $\liminf_\lambda\lambda^{-1/2}(L_\lambda-\widetilde L_\lambda)\ge0$.
+Hence $\liminf_\lambda L_\lambda/\widetilde L_\lambda\ge1$. **[proved, using (F4) locally]**
+
+*Proof.* (a) Upper: (G2.i). Lower: on $K=\{\xi\in Q:|\xi|\ge\eta,\ \omega_\xi\in\Omega_{\delta'}\}$, Lemma G4 and Lemma U(b) with the single phase $w=h(\xi)+h(-\xi)$ ($\nabla w\cdot\xi=w>0$) give
+$\lambda^{-1/2}\int_K|\widetilde{\mathcal D}_\lambda|\to\int_K\int_0^1|c_+e(\theta)+c_-|\,d\theta\,d\xi\ge\int_K\max(|c_+|,|c_-|)$, which is $>0$ for small $\eta,\delta'$ because the normals of an arc fill an interval.
+(b) Repeat the proof of Theorem E(b) with $\sigma=\overline{\widetilde{\mathcal D}_\lambda}/\max(|\widetilde{\mathcal D}_\lambda|,\delta\lambda^{1/2})$ on $K$ and $\sigma=0$ elsewhere, with these changes. *Smoothing:* Lemma G3 instead of Lemma S.
+*Outside $K$:* $\int_{Q\setminus K}|\widetilde{\mathcal D}_\lambda|\le C_W((\eta^{1/2}+|S^1\setminus\Omega_{\delta'}|)\lambda^{1/2}+\log^2\lambda)$ by (G2.ii), (G2.iii), and $|S^1\setminus\Omega_{\delta'}|\le4\#\Theta\,\delta'$.
+*Tail:* $\int_Q\sum_{|n|>N_0}|T_n|\le\int_{|\zeta|\ge N_0-1}|\widetilde{\mathcal D}_\lambda(\zeta)\widehat\varphi(\varepsilon\zeta)|d\zeta\le\lambda^{1/2}\tau(N_0)+O_\varepsilon(\log^2\lambda)$ by (G2.iv) on dyadic shells, with
+$\tau(N_0)=C_W\sum_{j\ge0}(2^{j+1}N_0)^{1/2}\sup_{|y|\ge2^j(N_0-1)}|\widehat\varphi(\varepsilon y)|\to0$. *Cross terms* $0<|n|\le N_0$: on $K_n^{\rm bad}=\{\xi\in K:\omega_{\xi+n}\notin\Omega_{\delta'}\}$,
+$\int|T_n\sigma|\le C_W(|S^1\setminus\Omega_{\delta'}|(\lambda(N_0+1))^{1/2}+\log^2\lambda)$ by (G2.v). On the compact set $K_n^{\rm good}=K\setminus K_n^{\rm bad}$ all four phases $h(\pm\xi),h(\pm(\xi+n))$ are
+$C^\infty$, Lemma G4 gives the expansion of both $T_n$ and $\sigma$, and the frequencies are as in §6. The coefficient of $(k_1,k_2,1,0)$ contains $c_+(\xi+n)$, which vanishes
+when $x(\omega_{\xi+n})$ is a corner; where it does not vanish, $x(\omega_{\xi+n})$ is an arc point, and on each ray $\xi=r\omega$ the map $r\mapsto x(\omega_{r\omega+n})$ is injective on such $r$
+(injectivity of $x$ on arc directions), while $k_1x(\omega)-k_2x(-\omega)$ is constant. Same for $(k_1,k_2,0,-1)$ with $-\omega_{\xi+n}$. Lemma U′(b) gives $\lambda^{-1/2}\int_{K_n^{\rm good}}T_n\sigma\to0$.
+Collecting: $\liminf\lambda^{-1/2}(L_\lambda-\widetilde L_\lambda)\ge-\big[C\varepsilon^2\sup_\lambda\lambda^{-1/2}\widetilde L_\lambda+\delta+C_W(\eta^{1/2}+\delta')+\tau(N_0)+C_WN_0^{5/2}\delta'+(C_W\varepsilon)^{1/2}\big]$.
+Choose $\varepsilon$, then $N_0$, then $\delta'$, then $\eta,\delta$. With (a), the ratio statement follows. $\square$
+
+So (P−) holds with $c=1-o(1)$ for every convex $W$ whose boundary consists of finitely many segments and $C^\infty$ arcs of positive curvature:
+unconditionally if there is at least one arc (Theorem G), conditionally on the polygon-lebesgue lemmas for polygons (Theorem A). The constant $1$ cannot be
+improved in this class (polygons with rational slopes, Theorem A).
+
 ## 7. Averaging remark, what is not proved, smallest missing lemma
 
 **Remark F (average over translates) [proved].** For bounded measurable $W$, $\lambda>0$, $\tau\in\mathbb R^2$ let $\mathcal D^{(\tau)}(\xi)=\sum_{k\in\mathbb Z^2\cap(\lambda W-\tau)}e(k\cdot\xi)$ and

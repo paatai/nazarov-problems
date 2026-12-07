@@ -7,7 +7,11 @@ ascent over vector polynomials of degree < K (best value and spread over the sta
 the dual lower bound and the primal upper bound for d_U (exact value 1).
 Run:  python3 weird_U.py > weird_U.txt      (single core, about one minute)
 """
+import os
 import time
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
 
 import numpy as np
 

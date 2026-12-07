@@ -93,4 +93,9 @@ Books [BE95], [Le], [Tu] and Remez's note [Re]: standard data, not re-checked.
 - 2026-12-06 22:45 PT: paper audit 1 (bc-1120e03a…) and paper audit 2 (bc-d62651f3…) launched (time box ~3 h). Audit 1: hostile check of Prop. 3.4 (5.94); blind
   checks of Lemmas 6.1, 6.2, Prop. 6.3, Lemma 1.1, Remarks 3.3, 5.2; the rewritten Lemma 7.2 and Theorem C formulation. Audit 2: blind checks of Lemma 6.4,
   Prop. 6.5 / Remark 6.6, Prop. 8.1, Cor. 8.2, Example 8.3, Prop. 8.7; Lemma 2.5(v), Cor. 2.6, Lemmas 8.4, 8.5 and Theorem D.
+- 2026-12-06 23:18 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS** — Theorems A, B, C, Prop. E and Lemma 7.2 VALID; hostile check of
+  Prop. 3.4 VALID (2Ψ(½) = 5.93701 < 5.94; `constants.py` 33/33 PASS); blind derivations of Lemmas 6.1, 6.2 (6.2 by a different route), Prop. 6.3, Lemma 1.1,
+  Remarks 3.3, 5.2 all VALID; sources, conditional labels, novelty wording, Q6 stated as open; build clean, PDF bit-identical to a date-pinned rebuild.
+  Required: R1 (l. 641) a sentence in the proof of Theorem C is false in general (counterexample in the report) — restrict it to d_c > 0 and to cluster runs
+  starting after a positive gap (results unaffected); R2 (l. 673) ∏_{j≤m} → ∏_{2≤j≤m}. Paper audit 2 pending.
 

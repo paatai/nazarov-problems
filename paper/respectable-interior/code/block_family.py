@@ -2,12 +2,18 @@
 
 Psi_r = diag(V_{-r} conj(z), eps U) with U = BNP weird function (a, b) = (0.3, 0.38).  Proposition 9.2:
   ||H_{Psi_r}|| <= T := (1 + eps^p ||H_U||^p)^{1/p}   for every r,
-  dist(Psi_r, H^p) >= LB(r) := max_{a,b >= 0} (a eps + b) / || a + b P_r^{1/p'} ||_{L^{p'}}   (Lambda(r) in the paper),
-so Psi_r is weird as soon as LB(r) > T; LB(r) -> (1 + eps^p)^{1/p} > T as r -> 1.  LB(r) is a one-dimensional integral
-(Poisson kernel P_r), computed by adaptive quadrature; ||H_U|| is replaced by the numerical lower bound h_asc of
-weird_U.py (recomputed here), so the crossing radius r0 printed below is evidence, not a proof.
+  dist(Psi_r, H^p) >= LB(r) := max_{x,y >= 0} (x eps + y) / || x + y P_r^{1/p'} ||_{L^{p'}}   (Lambda(r) in the paper),
+so Psi_r is weird as soon as LB(r) > T; LB(r) -> (1 + eps^p)^{1/p} > T as r -> 1.  LB(r) is computed from the
+one-dimensional integrals int_T (x + y P_r^{1/p'})^{p'} dm (Poisson kernel P_r), by adaptive quadrature and a
+maximization over the direction of (x, y); ||H_U|| is replaced by the numerical lower bound h_asc of weird_U.py
+(recomputed here), so the crossing radius r0 printed below is evidence, not a proof.
 Run:  python3 block_family.py > block_family.txt      (single core, under a minute)
 """
+import os
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
 import numpy as np
 from scipy.integrate import quad
 from scipy.optimize import minimize_scalar, brentq
@@ -34,8 +40,8 @@ def LB(d, eps, p):
     pp = p / (p - 1)
 
     def neg(th):
-        a, b = np.cos(th), np.sin(th)
-        return -(a * eps + b) / integral(lambda P: (a + b * P ** (1 / pp)) ** pp, d) ** (1 / pp)
+        x, y = np.cos(th), np.sin(th)
+        return -(x * eps + y) / integral(lambda P: (x + y * P ** (1 / pp)) ** pp, d) ** (1 / pp)
     res = minimize_scalar(neg, bounds=(1e-6, np.pi / 2 - 1e-6), method="bounded", options={"xatol": 1e-12})
     return -res.fun
 

@@ -6,7 +6,11 @@ dual lower bound d_dual for dist(X, H^p).  If the ascent were trapped below ||H_
 would be expected to give different values.
 Run:  python3 focus_r090.py > focus_r090.txt      (single core, about two minutes)
 """
+import os
 import time
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
 
 import numpy as np
 
