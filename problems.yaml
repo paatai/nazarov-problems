@@ -455,6 +455,8 @@ problems:
   - dyadic martingales
   openness_file: catalog/openness/A1_bellman.md
   target: bellman-bump
+  recorded: 2026-12-06 21:15 PT
+  recorded_commit: f19ed87
 - id: N023
   slug: lerner-s-inequality-for-the-centered-maximal-fun
   title: Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\))
