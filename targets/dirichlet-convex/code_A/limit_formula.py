@@ -36,9 +36,9 @@ def tail_var(a, b, N1, N2):
 
 
 def E_abs(amps, extra_var, K=48):
-    amps = np.sort(amps)[::-1]
-    big = amps[:K]
-    var_small = (amps[K:] ** 2).sum() / 2 + extra_var
+    idx = np.argpartition(amps, -K)[-K:]
+    big = amps[idx]
+    var_small = ((amps ** 2).sum() - (big ** 2).sum()) / 2 + extra_var
     s = np.sqrt((amps ** 2).sum() / 2 + extra_var)
     # t grid in units of 1/s; integrand (1-phi)/t^2 ~ smooth; use u = t*s
     U = 400.0

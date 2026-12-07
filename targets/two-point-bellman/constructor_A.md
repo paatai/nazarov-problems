@@ -6,7 +6,10 @@ Status: first pass, written 2026-12-07. All [proved] items are self-checked only
 The answer to Q (NOTE.md §2) is **negative**, in the strongest form: there is a continuous (even real-analytic) obstacle
 $\widetilde O$ for which the cube inequality holds with a finite explicit $F$, but **no** real-valued function $M\ge\widetilde O$
 satisfies (29) at all (Theorem A). There is also a version where the cube bound is sharp and attained, and every two-point
-supersolution exceeds it at one point by $1/16$ (Theorem B). The obstruction is elementary: (29) at $b=0$ is the dyadic
+supersolution exceeds it at one point by $1/16$ (Theorem B). Most strikingly, the source's own motivating example fails: for the
+$L^1$-Poincaré obstacle $|x|-\Lambda y$ the cube bound $|\mathbb Ef|$ is attained by constants (for $\Lambda\ge\pi/2$, by
+Ben-Efraim–Lust-Piquard), yet no real-valued $M$ satisfies (29) above it, for any $\Lambda$ (Theorem D, §9). That proof is a 10-level
+explicit tree using the split move $a=0$, $b=y$. Theorems A and B use the following mechanism: (29) at $b=0$ is the dyadic
 condition (25), so a two-point supersolution also certifies the dyadic square-function inequality, while on the cube
 $\mathbb E|\nabla f|^2$ exceeds $\mathrm{Var} f$ by at least the squared norm of the part of $f$ of degree at least 2, and the
 degree-1 part of $f$ has a symmetric distribution. For the second half of the question ("the right Bellman function") we
@@ -248,3 +251,66 @@ The chains above have ratio $<r_m$, and longer chains whose top state $r_m$ appr
 (3a) and (3b) use only the dyadic condition (25). For (29) itself there is a much stronger obstruction (Theorem D, §9): no
 real-valued function satisfies (29) above $|x|-\Lambda y$, for any $\Lambda>0$. So (29) certifies no $L^1$-Poincaré inequality at
 all, not even Ben-Efraim–Lust-Piquard's $2/\pi$.
+
+## 9. Theorem D (the $L^1$-Poincaré obstacle: tight at constants, yet no supersolution)  [(i) proved; (ii) cited]
+Let $\Lambda>0$ and $\widetilde O(x,y)=|x|-\Lambda y$.
+(i) No function $M:\mathbb R\times[0,\infty)\to\mathbb R$ satisfies $M\ge\widetilde O$ and (29).
+(ii) For $\Lambda\ge\frac\pi2$: $\mathbb E\,\widetilde O(f,|\nabla f|)\le|\mathbb Ef|=\widetilde O(\mathbb Ef,0)$ for all $n$ and all $f$.
+This is Ben-Efraim–Lust-Piquard's inequality $\frac2\pi\mathbb E|f-\mathbb Ef|\le\mathbb E|\nabla f|$ (the source's (3), $p=1$),
+combined with $\mathbb E|f|-|\mathbb Ef|\le\mathbb E|f-\mathbb Ef|$. Any dimension-free $L^1$-Poincaré inequality would do, e.g.
+Talagrand's $T_1>0$, because (i) holds for every $\Lambda$.
+
+Hence **Q-tight has a negative answer** for the source's own motivating example. The cube bound is attained by constants
+($F=\widetilde O(\cdot,0)=|x|$), yet (28)–(29) have no real-valued solution, whatever the constant.
+
+*Proof of (i).* Two instances of (29) are used:
+- the *dyadic move* ($b=0$): $2M(x,y)\ge M(x+a,\sqrt{a^2+y^2})+M(x-a,\sqrt{a^2+y^2})$;
+- the *split* ($a=0$, $b=y$): $2M(x,y)\ge M(x,2y)+M(x,0)$. The source's footnote 1 uses $a=0$ in (29) in the same way.
+
+Fix integers $m,k\ge1$ and put $a_j=2^{k(j-1)}$. Build a finite binary tree from the root $(0,0)$ as follows.
+1. Make a dyadic move with $a_1$.
+2. For $j=1,\dots,m-1$: make $k$ splits, then a dyadic move with $a_{j+1}$. At each split, the child $(x,0)$ is a leaf and the
+   child $(x,2y)$ continues.
+3. After the $m$-th dyadic move, every node is a leaf.
+
+At each internal node, $M(\text{node})\ge\frac12(M(\text{child}_1)+M(\text{child}_2))$; at each leaf, $M\ge\widetilde O$. Backward
+induction gives $M(0,0)\ge\mathbb E\,\widetilde O(\text{leaf})$, where the leaf is reached by fair coin flips.
+
+Now compute this expectation.
+- After the $j$-th dyadic move, $x_j=\sum_{i\le j}\epsilon_ia_i$ with independent fair signs $\epsilon_i$.
+- At that moment $y=Y_j$ is deterministic, with $Y_1=1$ and $Y_{j+1}^2=4^kY_j^2+a_{j+1}^2$, so $Y_j=2^{k(j-1)}\sqrt j$.
+- The probability of reaching the $j$-th dyadic move is $\mu_j=2^{-k(j-1)}$.
+- $\sum_{i<j}a_i\le a_j$, and $\frac12(|z+a|+|z-a|)=a$ for $|z|\le a$. Hence $\mathbb E|x_j|=a_j$.
+- The split leaves of round $j$ have total probability $\mu_j(1-2^{-k})$ and payoff $|x_j|$. The final leaves have probability $\mu_m$
+  and payoff $|x_m|-\Lambda Y_m$.
+
+Therefore
+$$M(0,0)\ \ge\ \sum_{j=1}^{m-1}(1-2^{-k})\,\mu_ja_j+\mu_m\big(a_m-\Lambda Y_m\big)=(m-1)(1-2^{-k})+1-\Lambda\sqrt m .$$
+For $k=2$ the right-hand side is $\frac{3m+1}4-\Lambda\sqrt m$, which is positive once $m\ge\frac{16}9\Lambda^2$. For $\Lambda=\frac\pi2$
+and $m=4$ it equals $\frac{13}4-\pi>0$.
+
+Both moves are homogeneous: multiplying every $a_j$ by $t>0$ multiplies every node, and hence every leaf payoff, by $t$. So
+$M(0,0)\ge t\,(\frac{3m+1}4-\Lambda\sqrt m)$ for every $t>0$, which contradicts $M(0,0)<\infty$. $\square$
+
+[numerical check, `code_A/l1_split_tree.py` / `.out`: the tree, built and evaluated node by node, reproduces the closed form,
+e.g. $0.1084073464=\frac{13}4-\pi$ for $(m,k)=(4,2)$ and $\Lambda=\frac\pi2$.]
+
+Remarks.
+(1) *Why the split kills (29) but not (25).* A split leaves $\mathbb Ey$ unchanged. Because the obstacle is linear in $y$, the leaf
+$(x,0)$ pays $|x|$ at no $y$-cost, while the surviving branch has its ratio $x/y$ halved. After $k$ splits it is effectively back at
+$x=0$, and the next, larger dyadic move gains again. Each round gains about one unit (probability times scale), while the
+$y$-cost grows only like $\sqrt m$.
+
+With $b=0$ only, i.e. the dyadic condition (25), there are finite solutions above $|x|-\Lambda y$ once $\Lambda\ge C_D$, where $C_D$
+is the dyadic Davis constant in $\int|g-\int g|\le C_D\int S(g)$ (finite by Davis' inequality): take the dyadic Bellman function, and use
+$\int|g|-|\int g|\le\int|g-\int g|$. Numerically the threshold is $\approx1.303$ (§8(3)). So for this obstacle the full condition (29)
+(which implies (25)) is strictly too strong. The extra freedom $b\ne0$ that the source introduced for the cube is exactly what
+destroys all solutions.
+(2) *Corollary D1* [proved]. If $\widetilde O(x,y)\ge\kappa|x|-\Lambda y-C$ for some $\kappa>0$, $\Lambda,C\ge0$, then no real-valued
+$M\ge\widetilde O$ satisfies (29). Indeed, (29) is preserved by $M\mapsto(M+C)/\kappa$, which lies above $|x|-(\Lambda/\kappa)y$.
+(3) In Theorem C's language, the tree is a relaxed pair. Each split multiplies all earlier components of $G$ by $1\pm x_{j+1}$, which
+preserves $\mathbb E[G_i|\mathcal F_i]$ because those components depend only on $x_1,\dots,x_j$. Such pairs are neither cube
+gradients nor dyadic square functions.
+(4) For P120-Q1: no proof of $T_1\ge c$, for any $c>0$, can go through a function satisfying (28)–(29) with this obstacle. This is
+consistent with the degeneration $s_{p'}\to0$ as $p\to1^+$ noted in the source. For $p>1$ the obstacle $|x|^p-\Lambda y^p$ is
+strictly concave in $y$, a split costs a factor $2^{p-1}$, and the argument does not apply.

@@ -109,4 +109,9 @@ evidence; none is used in a proof.
 - 2026-12-06 21:59 PT: paper audit 1 (bc-4a063836…) and paper audit 2 (bc-feae83e6…) launched (time box ~3 h, incremental saving). Blind checks of the statements
   beyond the verified list: audit 1 re-derives item 2 (§6 for general polygons: Prop. 6.4, Lemmas 6.5, 6.6, Thm. 6.7) and Remark 5.2; audit 2 re-derives item 1
   (Prop. 4.1 for arbitrary phases and windows), item 3 (all of §7, Theorem 1.6) and Remark 7.10, before reading the paper's proofs.
+- 2026-12-06 22:40 PT: paper audit 2 finished (`AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS** — no mathematical error in the main line. Beyond-the-list
+  statements, derived before reading the proofs: Proposition 4.1 (arbitrary phases and windows), Lemmas 7.1–7.7, Corollary 7.8, Theorem 7.9 / 1.6 and Remark
+  7.10 all VALID (Lemma 7.5 after R1). Required: R1 (l. 737) require λ ≥ max(3, 5/(b_Γ − a_Γ)) in Lemma 7.5 (its bounds fail at λ = 1 for long sides; no use is
+  affected); R2 (l. 722) item 1) of [NP] is proved at kkr.tex lines 739–781, not 785–834; R3 (l. 791, 136) credit [NP]'s formula (lines 1269–1279), which already
+  separates the slopes. Its numerics (triangle with three irrational slopes, λ ≤ 6400) are consistent with Theorem 7.9. Paper audit 1 pending.
 

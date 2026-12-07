@@ -93,8 +93,12 @@ clearly implies (25). It will definitely give some estimate for the square funct
 - TP6 [proved, ca §8(2)] (P120-Q3) a rank-3 balanced $\pm1$ dyadic $g_\star$ has $\int S(g_\star)=\cos15^\circ\approx0.9659$, so no
   two-point supersolution with obstacle $M(\pm1,y)\ge-y$ can prove $\sigma(1)>\cos15^\circ$ (in particular not $\sigma(1)=1$).
 - TP7 [proved, ca §6 Rem. 2] two-point supersolutions cannot certify Harper's edge-isoperimetric bound at $\mu=\frac14$.
-- Open refinement Q-tight: counterexample with $F=\widetilde O(\cdot,0)$ (bound attained by constants, as in all of the source's
-  examples)? For $\widetilde O=\phi(x)-y^2$ the answer is positive (n=1 forces $\phi-t^2$ concave). For
-  $(\widetilde O,F)=(|x|-y/c,\,|x|)$, which is tight at constants, TP4 gives [proved, conditional on $T_1>0.78393$]: if the best cube
-  $L^1$-Poincaré constant $T_1$ exceeds $0.78393$ (in particular if the conjecture $T_1=\sqrt{2/\pi}$ of P120-Q1 holds), then Q-tight has a
-  negative answer, with $c\in(0.78393,T_1]$.
+- TP8 [proved, ca §9 Thm D; the cube half is cited (Ben-Efraim–Lust-Piquard)] **Q-tight also has a negative answer, for the source's own
+  $L^1$ example.** For every $\Lambda>0$ there is no real-valued $M\ge|x|-\Lambda y$ satisfying (29). The proof is an explicit finite tree
+  made of dyadic moves ($b=0$) and splits ($a=0$, $b=y$), worth $\frac{3m+1}4-\Lambda\sqrt m>0$, followed by scaling.
+  For $\Lambda=\frac\pi2$ the cube bound $\mathbb E[|f|-\frac\pi2|\nabla f|]\le|\mathbb Ef|$ holds and is attained by constants.
+  Corollary: no obstacle $\ge\kappa|x|-\Lambda y-C$ ($\kappa>0$) admits a two-point supersolution. The dyadic condition (25) alone
+  does have solutions for this obstacle once $\Lambda\ge C_D$ (Davis), numerically $C_D\approx1.303$. So it is the extra freedom $b\ne0$
+  that is fatal.
+- Q-tight background: for $\widetilde O=\phi(x)-y^2$ with $F=\widetilde O(\cdot,0)$ the answer is positive, since $n=1$ forces
+  $\phi-t^2$ to be concave and then (29) holds for $\phi(x)-y^2$. TP4 is now only a statement about (25).
