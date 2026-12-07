@@ -4432,6 +4432,8 @@ problems:
   - random Fourier spectra
   openness_file: catalog/openness/W001_unsolved_page.md
   target: random-sparse-zygmund
+  recorded: 2026-12-06 23:07 PT
+  recorded_commit: b05aa61
 - id: N234
   slug: tur-n-s-lemma-with-exponent-b-e-n-b-0-0-when-e-h
   title: Turán's lemma with exponent B(|E|)n, B(0+)=0, when E has small measure

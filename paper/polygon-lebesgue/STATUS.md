@@ -68,8 +68,8 @@ Each was derived by a paper auditor from the statement before reading the paper'
    (D2–D5; numerical check N1 on three non-convex polygons, λ ≤ 1602); paper audit 2 also checked them line by line (not blind).
 3. All of §7: Lemmas 7.1, 7.2, Theorem 7.3, Lemmas 7.4–7.7, Corollary 7.8, Theorem 7.9, and hence Theorem 1.6: **VALID**, paper
    audit 2 (Part 2(b)), Lemma 7.5 after its R1 (hypothesis λ ≥ max(3, 5/(b_Γ − a_Γ)), applied in the revision).
-4. Remarks 5.2 and 7.10 (new, written for the paper): **VALID**, Remark 5.2 by paper audit 1 (D6), Remark 7.10 by paper audit 2
-   (Part 2(c)).
+4. Remarks 5.2 and 7.10 (new, written for the paper): **VALID**, Remark 5.2 by paper audit 1 (D6; paper audit 2 also checked it,
+   not blind), Remark 7.10 by paper audit 2 (Part 2(c)).
 
 Not included from the target: Proposition 6 with Lemma 5′ (parallel sides; posed as Question 9.4), Lemma 7′ for polygons with parallel
 sides (= [NP §6, Proposition 2, I], quoted in §9 as a statement of [NP]), Proposition 12(b) for parallel sides, and the conditional
@@ -127,5 +127,5 @@ are applied and audit 1 O5 and audit 2 O2, O4, O6 are declined, with reasons, in
   with ∬|R_λ| = O(log λ); build clean; `checks.py`, `norms.py` reproduce exactly. Required: R1 (l. 723) NP citation lines 739–834; R2 (l. 791) Corollary 7.8 is
   not NP's formula at lines 1269–1279 (which also separates the slopes) — rephrase; R3 (l. 905) mention that NP's Proposition 2 II asserts items 1)–4) for the
   boundary quantities; granting it, Question 9.3 is settled for a single slope of exponent > 2 (conditional remark).
-- 2026-12-06 23:10 PT: revisions applied (`REVISIONS.md`): all required changes of both audits, merged where they coincide (Lemma 7.5 hypothesis λ ≥ max(3, 5/(b_Γ − a_Γ)); [NP] §3 proofs cited per item, lines 739–781, 785–807, 811–834; NP's formula at lines 1269–1279 credited at l. 136 and l. 791, with what Corollary 7.8 adds; a conditional remark on NP's Proposition 2 II after Question 9.3), audit 1 O1–O4 and audit 2 O1, O3, O5 applied, audit 1 O5 and audit 2 O2, O4, O6 declined. main.tex md5 ae06bf84… (945 lines), main.pdf md5 2f104c7e… (20 pp., unchanged); clean three-pass build. Awaiting confirmation by both auditors.
+- 2026-12-06 23:07 PT: revisions applied (`REVISIONS.md`): all required changes of both audits, merged where they coincide (Lemma 7.5 hypothesis λ ≥ max(3, 5/(b_Γ − a_Γ)); [NP] §3 proofs cited per item, lines 739–781, 785–807, 811–834; NP's formula at lines 1269–1279 credited at l. 136 and l. 791, with what Corollary 7.8 adds; a conditional remark on NP's Proposition 2 II after Question 9.3), audit 1 O1–O4 and audit 2 O1, O3, O5 applied, audit 1 O5 and audit 2 O2, O4, O6 declined. main.tex md5 ae06bf84… (945 lines), main.pdf md5 2f104c7e… (20 pp., unchanged); clean three-pass build. Awaiting confirmation by both auditors.
 

@@ -271,17 +271,154 @@ better than the stated sqrt(2.5 n C_2). The three terms of x_10 and the constant
 15pi(kappa'+1) all arise naturally in this argument. **Blind verdict: VALID** (my derivation relies on Lemma 2.9(b),
 i.e. on the Montgomery–Vaughan weighted Hilbert inequality, and on Lemma 8.4).
 
+### B7. Comparison with the paper's proofs (read after B1–B6 were saved)
+
+| Item | Paper's route vs mine | Verdict |
+|---|---|---|
+| Lemma 6.4 (565–571) | The paper uses a different, equally valid route. It works with the set G = {\|B\| >= sup\|B\|/(2r_B(y))}, shows \|G\| >= y and so \|G ∩ S\| >= sqrt x, and argues by contradiction with Lemma 6.2 on Y = G ∩ S. Checked: 4eta'/pi <= sqrt x/(4pi); 2eta'(4n_A n_B - 1) <= sqrt x <= 1/4; (4eta'/pi) sigma_B <= sigma_B/(16pi), which needs sqrt x <= 1/4; 1 - 1/(4pi) = 0.920423; 14.7393 <= 14.75, 3.9510 <= 3.96, 3.9726 <= 3.98; eta = sin eta' >= 2eta'/pi; 2/eta <= pi(8 n_A n_B + 8)/sqrt x <= 2pi(n^2+4)/sqrt x. | **VALID** |
+| Prop. 6.5 (581–583) | Same architecture as mine. Interleaved clusters are handled by Lambda(P) <= max{sigma_A, Omega + sigma_B} in the near case, which is correct. The far case uses Lemma 6.4 and Theorem A. The last step bounds r_A r_B by e^{14.4vn}, where e^{7.2v(n-2)} is available (O1). | **VALID** |
+| Remark 6.6 (585–588) | As in B2. | **VALID** |
+| Prop. 8.1 (691–697) | Identical idea. The paper uses grid windows W_i = [iT, (i+1)T]: at least \|J_*\|/T - 2 of them lie in J_*, which explains the 4pi/D in the hypothesis. | **VALID** |
+| Cor. 8.2 (710–712) | Identical case split at D = 16 pi L_0. One step, sqrt x <= (K sqrt x)^{1/3} in the case D < 16 pi L_0, is left implicit (O3). | **VALID** |
+| Example 8.3 | Self-contained; verified in B5. | **VALID** |
+| Prop. 8.7 (797–811) | A different, equally valid route. The paper freezes the coefficients at the left end of each window of length T = 15pi/gamma, writing P = F + Delta. Checked: 3pi/gamma = T/5 gives 0.8T\|\|h(a)\|\|^2 <= ∫\|F\|^2 <= 1.2T\|\|h(a)\|\|^2; ∫\|Delta\|^2 <= (1/3 + 1/5)T^3\|\|beta\|\|^2, since the boundary term at a vanishes, the one at a+T is <= (3pi/(2gamma))T^2\|\|beta\|\|^2, and the integral term is the same; 2 sqrt(1.2 · 8/15) = 1.6; \|T\|\|h(a)\|\|^2 - ∫_W\|\|h\|\|^2\| <= T^2 sup\|\|h\|\| \|\|beta\|\|; ∫_W\|P\|^2 >= 0.8∫_W\|\|h\|\|^2 - 2.4T^2 M_0 C_2 H; T <= 1/(8C_2) and 2.4 T M_0 C_2 <= 0.2; ∫_G\|P\|^2 >= 0.8 · 0.75 H - 0.2H = 0.4H; rescaled spread <= 15pi kappa'(n-1) + 7.5pi <= 15pi(kappa'+1)(n-1). The case gamma < gamma_0 is "as in Theorem D", and it is. | **VALID** |
+
+All six blind items: **VALID**, both by my independent derivation and on reading the paper's proofs.
+
 ## 3. Openness, novelty, credit, conditional labelling
-(pending)
+* **Openness.** The title says "partial results". Q6 is stated as open in the abstract ("The question remains open"),
+  in §1.5 and in §11. I found no overclaim. Each "Problem Q holds on …" statement I checked (Cor. 3.2, Remark 6.6,
+  after Cor. 8.2, Remark 8.6(a), after Prop. 8.7, Prop. 9.2/9.3) is supported by the corresponding result. The
+  description of the remaining gap in §1.5 and §11 is consistent with the results, with one point left unexplained (O6).
+* **Novelty phrasing.**
+  - Line 188 is hedged ("As far as we can tell … are new") and describes the search that was made.
+  - Lemma 2.5(v) is "new as far as we know".
+  - Known or routine items are flagged as such: the Theorem B lower bound is classical, Lemma 7.1 standard, Remark 5.2
+    elementary, Proposition 9.1 a routine consequence of (1.2), and Proposition 9.2 a reformulation of [Zh].
+  - Proposition E is described as combining known ingredients.
+* **Credit.**
+  - Nazarov 1993: Lemma 2.2 ([Na93, Thm 1.5], A_N = 316); Langer's lemma in the form of [Na93, Lemma 1.3]; and
+    "Our proof of Theorem A refines Case 1 of Nazarov's proof" (§1.6).
+  - Ingham: Lemma 2.7, with the normalization remark.
+  - Montgomery–Vaughan: Lemma 2.9(b). The exact statements are correct (Section 1.8). See O2 for a more precise
+    pointer, since (c) is MV's Corollary 2.
+  - Erdélyi and Denisov: Lemma 2.11 and Proposition E.
+  - The project's turan-constant paper [Iv]: Lemmas 2.3 and 2.4, Lemma 2.5(i)–(iv) "as in [Iv, Section 4]", the
+    Theorem B discussion and Remark 4.1(b) ([Iv, Theorem A′]), and after Prop. 6.3 ([Iv, Prop. 6.1]). It is cited as
+    "Curated by Paata Ivanisvili, … preprint, 2026", as the writing rule requires.
+  - Kolmogorov and Loomis (Lemma 7.1), Remez (in the Borwein–Erdélyi form) and Markov ([BE95]) are credited.
+  - Friedland and Zhang are described accurately. I checked against the arXiv texts: Friedland writes "No sharpness is
+    claimed for the absolute constant in the algebraic base", and Zhang's Theorem 1.1 is the bound with
+    k e^{4k arcosh x}.
+* **Conditional results.** Propositions 9.1–9.3 carry "[conditional on (1.2)]" or "[conditional on (9.1)]" in their
+  headers. The section opens with "The results of this section are conditional". The abstract, the §1.4 bullet,
+  Remark 9.4 and §11(4) also say so. Proposition 9.3 appears in the list of new results at line 188 without the
+  qualifier (O7).
 
 ## 4. References
-(pending)
+* 21 items. Checked against the sources:
+  - [MV]: J. London Math. Soc. (2) 8 (1974) 73–82. Theorem 2 has (1.6) π/δ and (1.7) (3π/2)δ_r^{-1}; Corollary 2 is
+    the mean value theorem.
+  - [Er]: Sb. Math. 208 (2017) no. 3, 433–464, arXiv:1602.02315. Theorem 2.1.3 in the published form (Theorem 2.3 on
+    arXiv) is exactly Lemma 2.11.
+  - [De]: Proc. AMS 144 (2016) 1029–1039. This is the paper Erdélyi credits for the constant π/2.
+  - [Zh]: arXiv:2607.10501v2, "Optimal Extrapolation Bounds for Sparse Fourier Sums", R. Zhang. Theorem 1.1 matches (9.1).
+  - [Fr]: arXiv:2606.24823, "A Disk-Growth Remez Principle and a Modular Proof of the Measurable Turán–Nazarov
+    Inequality", O. Friedland. The bibliography gives the title in sentence case, which is fine.
+* The remaining entries (BE95, BE00, dB, In, Ko, La, Le, Lo, Ma, Na93, Na95, Na00, NP, Re, Tu) have standard data that
+  look right. I did not re-verify them online; STATUS.md reports a Crossref check.
+* Unrefereed preprints are cited as such:
+  - [Zh] is "the unrefereed preprint" in the text (lines 178 and 834) and "preprint" in the bibliography.
+  - [Fr] is "A recent preprint" in the text and "preprint" in the bibliography.
+  - [Iv] is "preprint, 2026".
+* No company names: the bibliography names only publishers, a learned society and Internet Archive URLs, and no
+  affiliations are given.
 
 ## 5. Build and rules
-(pending)
+* **Build.** Three pdflatex passes in `/tmp/tss_audit2_6801/build`. The final log contains no Warning, Overfull,
+  Underfull, undefined or Rerun line; the output is 22 pages, 545163 bytes.
+* **Committed PDF is current.**
+  - A rebuild with SOURCE_DATE_EPOCH=1796625817 (the committed CreationDate, 2026-12-07 06:43:37 UTC) and
+    FORCE_SOURCE_DATE=1 has md5 82d1ed2414f1cb2ed4d29d997976fd1b. That is **bit-identical** to the committed `main.pdf`
+    (`cmp`: 0 differing bytes).
+  - An unpinned rebuild differs only in the timestamps; the pdftotext output is identical.
+* **Metadata.** Title correct; Author exactly "Curated by Paata Ivanisvili"; Creator empty; Producer empty. The only
+  other info entry is the standard PTEX.Fullbanner (pdfTeX/TeX Live). In the source, `\author{\NoCaseChange{Curated by
+  Paata Ivanisvili}}` is at line 49 and `pdfauthor={Curated by Paata Ivanisvili}` at line 6.
+* **Closing line.** Line 959, under `\subsection*{Acknowledgments}`, is exactly "This work was done with an AI assistant Bot and
+  an AI assistant agents.". It is the last line before `\begin{thebibliography}`, and in the PDF it appears immediately before
+  "References".
+* **No other mention.** A case-insensitive grep of `main.tex`, `STATUS.md`, `code/` and the PDF text for
+  company, lab, product and agent terms finds only line 959, plus STATUS.md's sentence describing it.
+* **Numerics.**
+  - `code/constants.py` was rerun; see Section 1.9.
+  - `code/worst_case.py` was rerun on 2 cores in `/tmp` and compared line by line with `worst_case.txt` (extent in the
+    status line at the end of this section).
+  - Table 1 against `worst_case.txt`: all 30 entries agree.
+  - The three-cluster paragraph agrees: 0.9542 for n = 6 and 0.9623 for n = 8, at w = 5 with comp = 1; for w >= 100
+    all R/T lie in [0.6464, 0.7520], inside [0.64, 0.76]; for w >= 200 the components number 3–8.
+  - "Reading" (1)–(2) agree: comp = 1 and start = end in every family line; positions 101.4, 171.8, 185.9 and 34,
+    with wx in [1.01, 1.86]; the family (v) configuration; and the 15.1% excess.
+  - "Λ(P)|E| <= 18" is true. The maximum is 17.10, in family (iii): it uses every other scan value (16 values), so the
+    largest is w = 185.9 and 2.3w · 0.04 = 17.1.
+  - The scan sizes agree: 32, 16, 24 and 15 configurations; N = 4000 for the families and N = 3000 for the sanity check.
+* Status of the `worst_case.py` rerun: see "Numerics rerun status" at the end of this report.
 
 ## Required changes
-(pending)
+**R1 (proof of Theorem C, lines 640–641).** Two sentences are false as worded.
+* The current text, after the display defining d_c, is:
+  "Every frequency in $F_{c+1}\cup\dots\cup F_{m'}$ exceeds every frequency in $F_1\cup\dots\cup F_c$ by at least $d_c$,
+  and the frequencies of consecutive clusters $F_{c_1},\dots,F_{c_2}$ lie in an interval of length at most
+  $\sum_{c=c_1}^{c_2}\kappa(n_c-1)+\sum_{c=c_1}^{c_2-1}d_c$."
+* Counterexamples, both with kappa = 1:
+  - F_1 = {0, 1}, F_2 = {1/2}. Here d_1 = 0, but 1/2 does not exceed 1.
+  - F_1 = {0, 1, …, 100}, F_2 = {50.5}, F_3 = {99.5}. Here d_1 = d_2 = 0, but F_2 ∪ F_3 spans 49, not 0.
+* Replace the sentence by:
+  "If $d_c>0$, every frequency in $F_{c+1}\cup\dots\cup F_{m'}$ exceeds every frequency in $F_1\cup\dots\cup F_c$ by at
+  least $d_c$. If $c_1=1$ or $d_{c_1-1}>0$, the frequencies of the consecutive clusters $F_{c_1},\dots,F_{c_2}$ lie in an
+  interval of length at most $\sum_{c=c_1}^{c_2}\kappa(n_c-1)+\sum_{c=c_1}^{c_2-1}d_c$; indeed, then for
+  $c_1\le c<c_2$ the maximum $\max_{c'\le c}(\omega_{c'}+\kappa(n_{c'}-1))$ is attained at some $c'\ge c_1$, and
+  $\omega_{c+1}$ exceeds it by at most $d_c$, so the claim follows by induction on $c_2$."
+* At line 644, after "We join $F_c$ and $F_{c+1}$ into the same group whenever $d_c<ns_{i_*}$.", add:
+  "Each group starts at $c_1=1$ or after a gap $d_{c_1-1}\ge ns_{i_*}>0$."
+* This is all the proof uses, so no other line changes.
+
+**R2 (Remark 7.3(a), line 673).** Replace "$C_m=\prod_{j\le m}j\Gamma_j=e^{O(m^2)}$" by
+"$C_m=\prod_{2\le j\le m}j\Gamma_j=e^{O(m^2)}$". The reason: C_1 = 1 and C_m = m Gamma_m C_{m-1}, so the factor
+1·Gamma_1 = 2 sqrt(C_I) does not occur.
 
 ## Optional suggestions
-(pending)
+* **O1 (Prop. 6.5, Remark 6.6; lines 578, 583, 586).** The rate can be halved.
+  - Change: replace 14.4 by 7.2 throughout, i.e. ratio <= (8pi(n^2+4)/sqrt x) e^{7.2vn} and B(x) = 7.2 v(x) in
+    Remark 6.6. "B(x) = O(x^{1/6})" in §1.4 is unchanged.
+  - Why it holds: the last line of the proof can read
+    (1 + r_A)(1 + c_x r_B) <= 4 c_x r_A r_B <= 4 c_x e^{7.2v(n_A-1+n_B-1)} <= 4 c_x e^{7.2 v n}, and the near case gives
+    e^{7.2v(n-1)}.
+* **O2 (Lemma 2.9, lines 337–341 and 352; line 812).**
+  - Cite "[MV, Theorem 2]" for (b). That theorem contains both the π/δ and the 3π/(2δ_r) forms.
+  - Add after (c): "(this is the mean value theorem [MV, Corollary 2])".
+  - At line 812, "replaces the mean value theorem" → "replaces the mean value theorem (Lemma 2.9(c))".
+* **O3 (Cor. 8.2, lines 711 and 714).**
+  - In the case D < 16 pi L_0, add "and $\sqrt x\le(K\sqrt x)^{1/3}$, since $x<1<K$".
+  - At line 714, "on every class of such sums with bounded slow Lipschitz ratio" → "on every class of sums as in
+    Corollary 8.2 with fixed $L_0$ and $\kappa$".
+* **O4 (Lemma 6.4, line 555).** "without the assumption $\Omega>\sigma_A$" → "(the assumption $\Omega>\sigma_A$ of
+  Lemma 6.2 follows from the hypothesis on $\Omega$)".
+* **O5 (Remark 8.6(b), line 781).** This sentence, "The proof also works with the larger constant
+  $c_4=5C_2\max\{M_0,M_0^2\}$", is a trace of the audit history and tells the reader nothing new. Consider deleting it.
+* **O6 (§11, "An open instance", lines 929–931).** The text gives no reason for the upper limit D ≪ e^{Cs}.
+  - The reason: for D >= e^{Cs} with s ≍ m ≍ sqrt n, Lemma 7.2 applies with k = m groups at a cost of only
+    Gamma_m = e^{O(sqrt n)} = e^{o(n)}. Theorem A applied to each cluster, with exceptional set I \ G, then gives an
+    e^{o(n)} + O(sqrt{x} s) loss.
+  - Suggested text: "for D >= e^{Cs}, Lemma 7.2 with k = m groups and Theorem A for each cluster give
+    Problem Q, since Gamma_m = e^{O(\sqrt n)}".
+* **O7 (line 188).** "and~\ref{prop:P5} are new" → "and the conditional Proposition~\ref{prop:P5} are new".
+* **O8 (line 813).** "for every value of the common gap" → "for every value of the minimal gap $\gamma$". The gaps are
+  not assumed equal.
+
+## What remains unchecked (time box)
+* Items assigned to audit 1 were read but not independently re-derived: Prop. 3.4 (5.94), Lemmas 6.1–6.3, Lemma 1.1,
+  Remarks 3.3 and 5.2, Proposition E. Exceptions: their constants appear in the certified `constants.txt`, and the uses
+  of Lemma 6.2 and Theorem A in my items were checked.
+* Bibliographic data of the standard references listed in Section 4 were not re-verified online.
+* The constant C_Z = 2 sqrt 2 attributed to [Zh, §3.3] was not checked. The results using it are conditional anyway.
