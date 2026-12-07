@@ -163,7 +163,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper writer running (bc-9dec2a55…).
 - quasisymmetry-scale (P034-Q3 / N083, local asymmetry of spherical harmonics at the wavelength scale): constructor A (15:07 PT;
   unaudited): question (b) YES for every c < j_{0,1} (ratio ≤ 35/log λ on caps of radius c/n at a zero); obstruction beyond j_{0,1} for sign-definite
-  backgrounds; open: (a) beyond j_{0,1}. Hostile (bc-4a01d76d…), blind (bc-b7b870e6…): running.
+  backgrounds; open: (a) beyond j_{0,1}. Blind (15:46 PT): (b) YES confirmed (u depending on r; ratio ≤ 3/log n); Q3 transcription
+  error only; Cor. B′ needs r ≤ π/2. Hostile (bc-4a01d76d…): running.
 - sphere-skeletons constructor B (N069 follow-up; 15:45 PT, unaudited): Conjecture C reduced to Statement B; proved: Lemma P for N = 3, dumbbell
   excluded (𝒯₃ within five maps), M = 1 ⇒ figure-eight, positions of critical points (Theorem A). Hostile B (bc-c8e63999…), blind B (bc-ca093614…): running.
 

@@ -197,10 +197,13 @@ the constructor says; it must not be cited as evidence beyond "plausible".
 
 ### 2.13 Problem outside the audited file: `blind_statements.md` Q3 is reversed
 Q3 reads: "If ratio(f, B(y, s)) ≤ ε for some disc B(y, s) …, then there is a zero x of f with ratio(f, B(x, 2s)) ≤ 4ε." Lemma 6.1 says the
-converse direction: small ratio on B(x, 2s) ⇒ a zero y ∈ B(x, s) with ratio ≤ 4δ on B(y, s). Q3 as written is false in general (B(x, 2s)
-contains area outside B(y, s) where the sign of f is not controlled; e.g. a function that is sign-balanced outside B(y, s)). A blind
-reconstructor would correctly rate Q3 INVALID, which would be a false alarm against constructor A. The coordinator should restate Q3
-as Lemma 6.1 before the blind reconstruction is run (or interpret a Q3 verdict accordingly).
+converse direction: small ratio on B(x, 2s) ⇒ a zero y ∈ B(x, s) with ratio ≤ 4δ on B(y, s). Q3 as written is **false**. Explicit
+counterexample: f = −P_n(cos ϑ), y = 𝐧, s = (1+δ)ϑ_{n,1}. Then ε := ratio(f, B(𝐧, s)) = 1 − (ϑ_{n,1}/s)²(1+o(1)) ≈ 2δ (only the thin
+annulus ϑ_{n,1} < ϑ ≤ s is positive), while the zeros of f are the nodal circles ϑ = ϑ_{n,k} and every disc B(x, 2s) centred on one of them
+straddles a positive annulus. Numerically (`audit_checks.py q3`, n ∈ {20, 50, 200}): δ = 0.01 gives ε = 0.0199, 4ε = 0.0796, but
+min over all zeros x of ratio(f, B(x, 2s)) = 0.492; δ = 0.05 gives 4ε = 0.371 against 0.498. A blind reconstructor would correctly rate
+Q3 INVALID, which would be a false alarm against constructor A (whose Lemma 6.1 is correct). The coordinator should restate Q3 as
+Lemma 6.1 (hypothesis on B(x, 2s), conclusion on B(y, s)) or read a Q3 verdict accordingly (fix F7).
 
 ## 3. Independent numerics (evidence only; `code_audit/audit_checks.py`)
 (Filled in below; see §3.1–3.3.)
