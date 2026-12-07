@@ -1,12 +1,14 @@
 # Constructor A — N006 / P011-Q3 (necessity of the NTV Green-potential conditions)
 
-Version 2. Notation and normalisations as in `NOTE.md` §2. Tags: [proved] (= written proof, audit pending), [conditional on X],
-[numerical], [failed].
+Version 3. Notation and normalisations as in `NOTE.md` §2. Tags: [proved] (= written proof, audit pending), [conditional on X],
+[numerical], [failed]. A [proved] claim may cite a published, refereed theorem; the cited hypotheses are then checked in the text.
 
 **Precise statement attacked.** For integrable $w,v\ge0$ on $\mathbb T$ (also: finite positive measures), does boundedness of
 $H=i(I-2P_+):L^2(w^{-1})\to L^2(v)$ imply each of (8.2), (8.3), (8.4), (8.5), (8.6) (with Poisson extensions, $u'=\partial_zu$,
-$G$ the Green function of $\mathbb D$, conditions holding with some finite constant)? **Answer obtained: no, for each of the five**
-— unconditionally for (8.2), (8.3), (8.5), (8.6); for (8.4) conditionally on a published theorem (LSUT). (8.1) *is* necessary.
+$G$ the Green function of $\mathbb D$, conditions holding with some finite constant)? **Answer obtained: no, for each of the five.**
+(8.2), (8.3), (8.5), (8.6) are handled by elementary means. For (8.4) the proof uses the published 2014 two-weight characterisation
+of the Hilbert transform (Lacey–Sawyer–Shen–Uriarte-Tuero and Lacey), whose hypotheses are verified for the Cantor pair in §6.6.
+(8.1) *is* necessary.
 
 ## 0. Summary of results
 
@@ -20,13 +22,18 @@ $G$ the Green function of $\mathbb D$, conditions holding with some finite const
   $\|H\|\le C$ while the constants in (8.2), (8.3), (8.5), (8.6) are $\gtrsim\log(1/\delta)$.
 * **Thm. 3+ [proved].** Same conclusion with $w,v>0$ a.e.: add $\kappa e^{-1/\mathrm{dist}(t,D)}$ ($D$ = atom centres and $0$) to both weights.
 * **Lemma 4 [proved].** For supports in disjoint closed arcs, (8.1) and (8.4) always hold. Hence (8.4) cannot be refuted this way.
-* **Thm. 5 [conditional on the theorem of Lacey–Sawyer–Uriarte-Tuero that their Cantor pair is bounded].** For that pair
-  ($v$ = Cantor measure, $w$ = point masses at the zeros of $\mathcal Hv$ in the gaps), $\|H_0\|=\infty$, i.e. (8.4) fails, and
+* **Thm. 5 [proved; cites the 2014 characterisation].** For the Cantor pair of Lacey–Sawyer–Uriarte-Tuero
+  ($v$ = Cantor measure, $w$ = point masses at the zeros of $\mathcal Hv$ in the gaps), $H$ is bounded, $\|H_0\|=\infty$, i.e. (8.4) fails, and
   $G(|v'|^2w)=\infty$ at a point. Mechanism: testing $H_0$ against $g=v$ forces $\sum_zw(\{z\})P(v,G_z)^2<\infty$, a global dual pivotal
   sum, which diverges (one unit per generation).
-* **Thm. 6 [conditional on the same theorem].** Absolutely continuous version: truncation to $N$ generations (oscillation argument),
+* **Thm. 6 [proved; cites the 2014 characterisation].** Absolutely continuous version: truncation to $N$ generations (oscillation argument),
   smearing of the atoms, and gluing of rescaled copies give $w,v\in L^1(\mathbb T)$ with $H$ bounded and $\|H_0\|=\infty$
   ($\|H_0\|\gtrsim\sqrt N$ on the $N$-th copy, $\|H\|$ uniformly bounded).
+* **§6.6 [proved].** The Cantor pair satisfies the full Poisson $A_2$ condition and both testing conditions, uniformly over all
+  intervals and all truncations. With the cited characterisation this gives boundedness, independently of the source's own proof.
+  The zeros of $\mathcal Hv$ enter only through one line, $\int_S\frac{d\omega}{x-z}=-\int_{E\setminus S}\frac{d\omega}{x-z}$.
+* **Lemma 7 [proved].** Bounded weights always satisfy (8.4): $\|H_0\|\le\pi\sqrt{\|w\|_\infty\|v\|_\infty}$ (via the subharmonic function
+  $\frac{h^2}{u}+h^2$). So any counterexample for (8.4) needs unbounded weights.
 
 ## 1. Preliminaries
 
@@ -214,7 +221,7 @@ so $\frac{|\tilde W'|}{\tilde W}\ge\frac1{40\eta}$ there; $\tilde K(\zeta')\ge c
 $\{2r'\le r''\le4r'\}$). All test points $x_n+iy$ lie in $\Gamma_n$. Each of the four ratios is then $\ge c\,a_n\log\frac{\rho_n}{32\delta_n}\gtrsim n$ with a
 new absolute $c>0$. $\square$
 
-## 6. (8.4) is not necessary: the Lacey–Sawyer–Uriarte-Tuero Cantor pair [conditional on a published theorem]
+## 6. (8.4) is not necessary: the Lacey–Sawyer–Uriarte-Tuero Cantor pair [proved; boundedness via the 2014 characterisation, §6.6]
 
 ### 6.1 The pair and what is used from the source
 Source (checked in the TeX, arXiv:1001.4043): M. Lacey, E. Sawyer, I. Uriarte-Tuero, *A two weight inequality for the Hilbert
@@ -227,7 +234,8 @@ $f\in L^2(\sigma)$ with smooth truncations $T_\varepsilon$, uniformly in $\varep
   $\omega$ = Cantor measure, $\omega(I^k_j)=2^{-k}$; $G^k_j$ = open middle third of $I^k_j$, $|G^k_j|=3^{-k-1}$.
 * $z^k_j$ = the unique zero of $\mathcal H\omega$ in $G^k_j$; $\sigma=\sum_{k\ge0}\sum_js_k\delta_{z^k_j}$, $s_k=(2/9)^k$. Write $Z_k=\{z^k_j\}_j$,
   $Z_{<N}=\bigcup_{k<N}Z_k$, $k(z)$ for the level, $s_z=s_{k(z)}$, $G_z$ for the gap containing $z$.
-* **Cited (LSUT, Thm `t.example`):** $(\omega,\sigma)$ satisfies (e.H<). **What we use:** for every finitely supported $f$ on $\bigcup_kZ_k$,
+* **Stated in the source (LSUT, Thm `t.example`); proved independently in §6.6 from the 2014 characterisation:** $(\omega,\sigma)$ satisfies
+  (e.H<). **What we use:** for every finitely supported $f$ on $\bigcup_kZ_k$,
   $$\textstyle\int\bigl|\sum_zf(z)s_z\frac{1}{x-z}\bigr|^2d\omega(x)\le\mathfrak N^2\sum_z|f(z)|^2s_z.\qquad(\mathrm{LSUT})$$
   (For such $f$ and $\varepsilon<\min_z\mathrm{dist}(z,E)$, $T_\varepsilon(f)=-\sum_zf(z)s_z(x-z)^{-1}$ on $E=\mathrm{supp}\,\omega$.) LSUT derive
   `t.example` from their main theorem (energy hypothesis) after checking $A_2$, the two testing conditions and the energy
@@ -237,8 +245,8 @@ $f\in L^2(\sigma)$ with smooth truncations $T_\varepsilon$, uniformly in $\varep
   property (e.W), which their Proposition `wbc` derives from $A_2$ + testing, but the proof there is given "assuming that $\omega$ and
   $\sigma$ have no point masses, as the general case is hard" (TeX line 776) — and the example's $\sigma$ is atomic. The route through
   the 2014 characterisation avoids (e.W): it needs only the full Poisson $A_2$ condition $\sup_IP(I,\omega)P(I,\sigma)<\infty$ (which is
-  LSUT's (A2)), both testing conditions, and no common point masses (true here: $\omega$ has no atoms). So (LSUT) rests on LSUT's
-  verification of $A_2$ and of the two testing conditions for this pair.
+  LSUT's (A2)), both testing conditions, and no common point masses (true here: $\omega$ has no atoms). These three conditions are
+  verified in §6.6 for all intervals and all truncations, so neither audit point affects the results below.
 
 **(F1) Zeros stay away from the gap ends [proved].** Let $\theta_0=3u_0$ where $u_0\in(0,\frac16)$ solves $h(-u_0)=3$ for
 $h(u)=\mathcal H\omega(\frac12+u)$, $|u|<\frac16$. Then $|z^k_j-\dot z^k_j|\le\theta_0|G^k_j|$ ($\dot z$ = centre) and, with $c_0:=\frac12-\theta_0>0$,
@@ -266,7 +274,7 @@ $I^{m+1}_{(m+1)}$, $m<k$ ($2^{N-m-1}$ intervals at distance $\ge3^{-m-1}$) give 
 (c) Atoms in the two children of $I^k_j$: mass $\le\frac45(2/9)^k$, distance $\ge c_03^{-k-1}$: $\le\frac{36}{5c_0^2}2^k$. For $m<k$, atoms in
 $I^m_{(m)}\setminus I^{m+1}_{(m+1)}$: mass $\le\frac75(2/9)^m$, distance $\ge c_03^{-m-1}$: $\le\frac{63}{5c_0^2}2^m$; sum $\le\frac{63}{5c_0^2}2^k$. $\square$
 
-### 6.2 Theorem 5 (measures) [conditional on (LSUT)]
+### 6.2 Theorem 5 (measures) [proved; uses (LSUT), proved in §6.6]
 **Theorem 5.** For the measure pair $(w,v)=(\sigma,\omega)$ (transported to $\mathbb T$ by (P5)): $H(\cdot\,w):L^2(w)\to L^2(v)$ is bounded,
 (i) $G(|v'|^2w)=+\infty$ at $\Phi(\frac12+i)$, so (8.2) fails; (ii) $\|H_0\|=\infty$, so (8.4) fails.
 *Proof.* Boundedness: (LSUT) and the transfer of §6.4. (i) Let $D^k_j=\{|\xi-z^k_j|<\frac{c_0}2|G^k_j|,\,0<\eta<\frac{c_0}4|G^k_j|\}$. There
@@ -277,7 +285,7 @@ $\ge c\,(81/4)^k(2/9)^k9^{-k}=c\,2^{-k}$ ($c>0$ absolute); the $D^k_j$ are disjo
 $v(\frac12+i)<\infty$. (ii) This is the case "$\epsilon=0$, $N=\infty$" of Step C below: with $\phi=(3/2)^{k}$ on $Z_k$, $k<N$, and $g=v$,
 $(H_0(\phi w),v)\ge c\,N$ while $\|\phi\|_{L^2(w)}=\sqrt N$, $\|v\|_{L^2(v^{-1})}=1$ (constants as in Step C; atoms need no smearing). $\square$
 
-### 6.3 Theorem 6 (absolutely continuous weights) [conditional on (LSUT)]
+### 6.3 Theorem 6 (absolutely continuous weights) [proved; uses (LSUT), proved in §6.6]
 **Theorem 6.** There are $w,v\in L^1(\mathbb T)$, $w,v\ge0$, supported in a closed arc, such that $H:L^2(w^{-1})\to L^2(v)$ is bounded and
 $\|H_0\|_{L^2(w^{-1})\to L^2(v)}=\infty$. Hence (8.4) is not necessary.
 
@@ -379,6 +387,94 @@ Code in `code_A/`, outputs `code_A/n1_output.txt`, `code_A/n2_output.txt` (1–2
   increases by $\approx0.35$ per generation), as the source predicts. The global dual pivotal sum grows by exactly $27.66$ per
   generation (it drives $\|H_0\|\gtrsim\sqrt N$). Observed $\max|z-\dot z|/|G|=0.245$ (levels $\le11$), so $c_0\approx0.25$ (the proof of (F1)
   gives $c_0\ge0.11$, using $u_0=0.1295$ computed numerically; the proof itself needs only $u_0<\frac16$).
+
+## 6.6 Proof of (LSUT) from the 2014 characterisation [proved, citing a published theorem]
+**Cited theorem** (Lacey–Sawyer–Shen–Uriarte-Tuero, Duke Math. J. 163 (2014) 2795–2820, Thm. 1.2 = `t:main` of arXiv:1201.4319, whose
+local part is Lacey, Duke Math. J. 163 (2014) 2821–2840). Let $\sigma,\mu$ be locally finite positive Borel measures on $\mathbb R$ with no
+common point masses, $H_{\epsilon,\delta}\nu(x)=\int_{\epsilon<|y-x|<\delta}\frac{d\nu(y)}{y-x}$. Then
+$\sup_{0<\epsilon<\delta}\|H_{\epsilon,\delta}(f\sigma)\|_{L^2(\mu)}\le\mathscr N\|f\|_{L^2(\sigma)}$ for all $f\in L^2(\sigma)$ iff, uniformly over intervals $I$,
+$P(\sigma,I)P(\mu,I)\le\mathscr A_2$, $\int_I|H(\mathbf 1_I\sigma)|^2d\mu\le\mathscr T^2\sigma(I)$ and $\int_I|H(\mathbf 1_I\mu)|^2d\sigma\le\mathscr T^2\mu(I)$, where
+$P(\nu,I)=\int\frac{|I|}{|I|^2+\mathrm{dist}(x,I)^2}d\nu$; and $\mathscr N\approx\mathscr A_2^{1/2}+\mathscr T$. The source suppresses the truncation parameters; we
+verify the testing conditions for every $H_{\epsilon,\delta}$ with constants independent of $\epsilon,\delta$, which covers any reading.
+
+We apply it with $\mu=\omega$ (no atoms) and $\sigma$ of §6.1. Notation: $\alpha=\log_32$, so $3^{\alpha}=2$, $9^\alpha=4$, $3^{-(1-\alpha)}=\frac23$,
+$3^{-(2-\alpha)}=\frac29$. For an atom $z\in Z_k$: $\delta_z:=\mathrm{dist}(z,E)\in[c_03^{-k-1},\frac12 3^{-k-1}]$ (by (F1)), $Q_z:=$ the generation-$k$ Cantor
+interval with middle gap $G_z$, so $\sigma(Q)=\frac95(2/9)^\ell$ for every generation-$\ell$ Cantor interval $Q$. Two facts about the Cantor
+intervals are used repeatedly: **(K1)** two Cantor intervals are nested or disjoint, and $\mathrm{dist}(Q,E\setminus Q)\ge|Q|$ (both gaps adjacent to $Q$
+have length $\ge|Q|$); **(K2)** if an interval $I$ contains no atom of generation $<k$, then $I\cap E$ lies in a single generation-$k$ interval (two
+distinct generation-$k$ intervals are separated by the middle gap of their lowest common ancestor, of generation $<k$, and an interval meeting
+both contains that gap and its atom).
+
+**(G1) Growth of $\omega$.** $\omega(B(y,t))\le4t^\alpha$ for all $y,t$. Hence, for $t>0$, $\int_{|x-y|\ge t}\frac{d\omega(x)}{|x-y|}\le C_Ft^{\alpha-1}$ with $C_F=\frac4{1-\alpha}$,
+and, with $d=\mathrm{dist}(\xi,E)$, $R=\max(\eta,d)$: $\int\frac{d\omega(x)}{(x-\xi)^2+\eta^2}\le\min\bigl(\frac8{2-\alpha}R^{\alpha-2},R^{-2}\bigr)$.
+*Proof.* For $3^{-j-1}<t\le3^{-j}$ the interval $B(y,t)$ (length $\le2\cdot3^{-j}$) meets at most two generation-$j$ intervals (meeting three would
+force it to contain one of them and its two adjacent gaps, total length $\ge3^{1-j}$), so $\omega(B(y,t))\le2\cdot2^{-j}<2(3t)^\alpha=4t^\alpha$; for $t>1$ use
+$\omega(\mathbb R)=1$. Layer cake: $\int_{|x-y|\ge t}\frac{d\omega}{|x-y|}=\int_0^{1/t}\omega\{t\le|x-y|<\lambda^{-1}\}d\lambda\le\int_0^{1/t}4\lambda^{-\alpha}d\lambda$. Likewise
+$\{x\in E:(x-\xi)^2+\eta^2<\lambda^{-1}\}$ is empty unless $\lambda<R^{-2}$ and lies in $B(\xi,\lambda^{-1/2})$, so the last integral is $\le\int_0^{R^{-2}}\min(1,4\lambda^{-\alpha/2})d\lambda$. $\square$
+
+**(G2) Growth of $\sigma$.** If $t\ge\mathrm{dist}(y,E)$ then $\sigma(B(y,t))\le C_\sigma t^{2-\alpha}$, $C_\sigma=\frac{18}5(6/c_0)^{2-\alpha}$.
+*Proof.* Pick $y'\in E$ with $|y-y'|\le t$, so $B(y,t)\subset B(y',2t)$. An atom $z\in Z_k$ in $B(y',2t)$ has $c_03^{-k-1}\le\delta_z<2t$, i.e. $3^{-k}<6t/c_0$. Let
+$m\ge0$ be least with $3^{-m}<6t/c_0$. If $m=0$, $\sigma(B)\le\frac95\le\frac95(6t/c_0)^{2-\alpha}$. If $m\ge1$, then $3^{-m}\ge2t/c_0>4t$, all atoms in the ball have
+generation $\ge m$, hence lie in generation-$m$ intervals, and an interval of length $4t<3^{-m}$ meets at most two of these. So
+$\sigma(B)\le2\cdot\frac95(2/9)^m=\frac{18}5(3^{-m})^{2-\alpha}<C_\sigma t^{2-\alpha}$. $\square$
+
+**(G3) Per-generation sum.** For $x\in E$ and $k\ge0$: $\sum_{z\in Z_k}\frac{s_z}{|x-z|}\le3(1+c_0^{-1})(2/3)^k$.
+*Proof.* The atom of $I^k(x)$ is at distance $\ge c_03^{-k-1}$. Any other $z\in Z_k$ lies, for some $m<k$, in the sibling of $I^{m+1}(x)$, which holds
+$2^{k-m-1}$ atoms of $Z_k$ at distance $\ge3^{-m-1}$ from $x$. So the sum is $\le(\frac29)^k\bigl[\frac{3^{k+1}}{c_0}+\sum_{m<k}2^{k-m-1}3^{m+1}\bigr]\le(\frac29)^k3^k(\frac3{c_0}+3)$. $\square$
+
+**(T0) Poisson $A_2$.** $\mathscr A_2\le\frac{128C'}{2-\alpha}$, $C'=\max(\frac95,(\frac2\alpha+8)C_\sigma)$.
+*Proof.* As $(x-c_I)^2+|I|^2\le4(|I|^2+\mathrm{dist}(x,I)^2)$, $P(\nu,I)\le4\pi P_{\mathbb H}[\nu](c_I+i|I|)$, so it suffices to bound $P_{\mathbb H}[\sigma]P_{\mathbb H}[\omega](\zeta)$,
+$\zeta=\xi+i\eta$. By (G1), $\pi P_{\mathbb H}[\omega](\zeta)\le\eta\min(\frac8{2-\alpha}R^{\alpha-2},R^{-2})$. We show $S:=\sum_z\frac{s_z}{|\zeta-z|^2}\le C'\eta^{-2}\max(R^{2-\alpha},R^2)$; then
+$\pi^2P_{\mathbb H}[\sigma]P_{\mathbb H}[\omega]\le\frac{8C'}{2-\alpha}$. If $R\ge1$: $S\le\sigma(\mathbb R)\eta^{-2}$. Let $R<1$. Far atoms ($|\xi-z|\ge2R$): by layer cake and (G2) (applicable since
+$\lambda^{-1/2}\ge2R\ge d$), their sum is $\le\int_0^{(2R)^{-2}}C_\sigma\lambda^{-1+\alpha/2}d\lambda\le\frac2\alpha C_\sigma R^{-\alpha}\le\frac2\alpha C_\sigma\eta^{-2}R^{2-\alpha}$. Near atoms ($|\xi-z|<2R$): if
+$d\le\eta$, their sum is $\le\eta^{-2}\sigma(B(\xi,2\eta))\le4C_\sigma\eta^{-2}R^{2-\alpha}$. If $d>\eta$: the component of $\mathbb R\setminus E$ containing $\xi$ holds at most one atom
+$z^\sharp$; every other atom is separated from $\xi$ by a point of $E$, so $|\zeta-z|\ge d$; hence the near sum is $\le\frac{\sigma(B(\xi,2d))}{d^2}+\frac{\sigma(B(\xi,2d))}{\eta^2}\le8C_\sigma\eta^{-2}R^{2-\alpha}$. $\square$
+
+**(T1) Forward testing.** For every interval $I$ and $0<\epsilon<\delta$: $\int_I|H_{\epsilon,\delta}(\mathbf 1_I\sigma)|^2d\omega\le81(1+c_0^{-1})^2\sigma(I)$.
+*Proof.* If $I$ holds no atom the left side is $0$. Otherwise let $k_0$ be the least generation of an atom in $I$; then $\sigma(I)\ge(2/9)^{k_0}$ and, by (K2),
+$\omega(I)\le2^{-k_0}$. For $x\in E$, by (G3), $|H_{\epsilon,\delta}(\mathbf 1_I\sigma)(x)|\le\sum_{k\ge k_0}\sum_{z\in Z_k}\frac{s_z}{|x-z|}\le9(1+c_0^{-1})(2/3)^{k_0}$. So the left side is
+$\le2^{-k_0}\cdot81(1+c_0^{-1})^2(4/9)^{k_0}\le81(1+c_0^{-1})^2\sigma(I)$. $\square$
+
+**(T2) Dual testing.** For every interval $I$ and $0<\epsilon<\delta$: $\int_I|H_{\epsilon,\delta}(\mathbf 1_I\omega)|^2d\sigma\le4C_\Sigma\,\omega(I)$,
+$C_\Sigma=\frac{81}{20}C_F^2c_0^{-2(1-\alpha)}+36C_Fc_0^{\alpha-2}$.
+*Pointwise lemma.* For an atom $z$ and a Borel set $S$, with $H(\mathbf 1_S\omega)(z)=\int_S\frac{d\omega(x)}{x-z}$ (absolutely convergent):
+(i) $|H(\mathbf 1_S\omega)(z)|\le C_F\delta_z^{\alpha-1}$; (ii) $|H(\mathbf 1_S\omega)(z)|\le\omega(S)/\delta_z$; (iii) if $\mathrm{dist}(z,E\setminus S)\ge t$ then $|H(\mathbf 1_S\omega)(z)|\le C_Ft^{\alpha-1}$.
+(i), (ii) are (G1) and $|x-z|\ge\delta_z$. (iii) is where the choice of $z$ enters: $\int\frac{d\omega(x)}{x-z}=0$ (definition of $z$), so
+$H(\mathbf 1_S\omega)(z)=-H(\mathbf 1_{E\setminus S}\omega)(z)$, and (G1) applies.
+*Proof of (T2).* $H_{\epsilon,\delta}(\mathbf 1_I\omega)(z)=H(\mathbf 1_{I\cap B_\delta(z)}\omega)(z)-H(\mathbf 1_{I\cap\bar B_\epsilon(z)}\omega)(z)$ with balls centred at $z$. So the left side is
+$\le2\Sigma_\delta+2\Sigma_\epsilon$, where $\Sigma_r:=\sup\sum_{z\in I}s_z|H(\mathbf 1_{I\cap B}\omega)(z)|^2$ over open or closed balls $B$ of radius $r$ about $z$. For such $S=I\cap B$:
+$S\cap E=\emptyset$ if $r<\delta_z$; and $E\setminus S$ is at distance $\ge\min(e_I(z),r)$ from $z$, where $e_I(z):=\mathrm{dist}(z,E\setminus I)$. Hence, with $\Omega=\omega(I)$,
+$$s_z|H(\mathbf 1_S\omega)(z)|^2\le s_z\min\bigl\{C_F^2\max(\min(e_I(z),r),\delta_z)^{2(\alpha-1)},\ \Omega^2\delta_z^{-2}\bigr\}\quad(r\ge\delta_z),\qquad =0\quad(r<\delta_z).$$
+*Boundary atoms* ($Q_z\not\subset I$): then $Q_z$ contains an endpoint of $I$, so there are at most two per generation. As $s_k(c_03^{-k-1})^{2(\alpha-1)}=\frac94c_0^{-2(1-\alpha)}2^{-k}$ and
+$s_k(c_03^{-k-1})^{-2}=9c_0^{-2}2^k$, they contribute $\le2\sum_k\min(A2^{-k},B\Omega^22^k)\le8\sqrt{AB}\,\Omega$ with $A=\frac94C_F^2c_0^{-2(1-\alpha)}$, $B=9c_0^{-2}$
+(split the sum at $2^{k}\approx\Omega^{-1}\sqrt{A/B}$). Here $8\sqrt{AB}=36C_Fc_0^{\alpha-2}$.
+*Bulk atoms* ($Q_z\subset I$): each lies in a unique maximal Cantor interval $Q\subset I$, and these $Q$ are pairwise disjoint by (K1). For $z\in Q$,
+$e_I(z)\ge\mathrm{dist}(z,E\setminus Q)\ge|Q|$ by (K1). Let $Q$ have generation $\ell$. If $r\ge|Q|$, each atom of $Q$ contributes $\le C_F^2s_z|Q|^{2(\alpha-1)}$, in total
+$\le C_F^2\cdot\frac95(\frac29)^\ell(\frac94)^\ell=\frac95C_F^2\omega(Q)$. If $r<|Q|$, only atoms with $\delta_z\le r$ contribute, each $\le C_F^2s_zr^{2(\alpha-1)}$. Let $k_r$ be the least $k$ with
+$c_03^{-k-1}\le r$ and $k_1=\max(k_r,\ell)$. These atoms have generation $\ge k_1$, of total mass $\le\sum_{k\ge k_1}2^{k-\ell}(\frac29)^k=\frac952^{-\ell}(\frac49)^{k_1}$, and
+$r^{2(\alpha-1)}\le c_0^{-2(1-\alpha)}(\frac94)^{k_r+1}$. So the total is $\le\frac{81}{20}C_F^2c_0^{-2(1-\alpha)}\omega(Q)$. Summing over $Q$: bulk $\le\frac{81}{20}C_F^2c_0^{-2(1-\alpha)}\Omega$. $\square$
+
+**Conclusion.** $(\sigma,\omega)$ satisfies the hypotheses of the cited theorem, so $\sup_{\epsilon<\delta}\|H_{\epsilon,\delta}(f\sigma)\|_{L^2(\omega)}\le\mathscr N\|f\|_{L^2(\sigma)}$. For finitely
+supported $f$ and $x\in E$, $H_{\epsilon,\delta}(f\sigma)(x)\to\sum_zf(z)s_z(z-x)^{-1}$ as $\epsilon\to0$, $\delta\to\infty$ (finite sum, $|x-z|\ge\delta_z>0$), so Fatou's lemma gives
+**(LSUT) with $\mathfrak N\le\mathscr N$** [proved, citing the 2014 characterisation]. Consequently Theorems 5 and 6 hold without relying on LSUT's own
+verification of the example. Both audit points of §6.1 are bypassed.
+
+*Where the zeros matter.* Only (iii) of the pointwise lemma uses the position of the atoms. With atoms at the gap centres, (T0), (T1), (G2)
+and the boundary-atom bound in (T2) still hold (with $c_0$ replaced by $\frac12$). The bulk bound fails: for $I=[0,1]$ (all atoms bulk, $Q=[0,1]$),
+the untruncated sum is $\sum_zs_z|\mathcal H\omega(\dot z)|^2$. By self-similarity, $\mathcal H\omega(\dot z)$ is of size $\approx(3/2)^{k}$ on a positive proportion
+of $Z_k$, so the sum is $\approx\sum_k2^k(\frac29)^k(\frac94)^k=\infty$. (This is a heuristic; N2 measures it as $\approx0.35$ per generation.)
+
+## 6.7 Lemma 7 — bounded weights satisfy (8.4) [proved]
+**Lemma 7.** If $w,v\ge0$ are bounded on $\mathbb T$ (not a.e. $0$), then $\|H_0\|_{L^2(w^{-1})\to L^2(v)}\le\pi\sqrt{\|w\|_\infty\|v\|_\infty}$.
+*Proof.* (E) For bounded $w$ and $\phi\ge0$: $\int_{\mathbb D}\frac{P[\phi w]^2}{P[w]^2}|\nabla P[w]|^2(1-|z|)\,dA\le4\pi\|w\|_\infty\int\phi^2w\,dm$. By homogeneity take $\|w\|_\infty=1$.
+Let $u=P[w]\in(0,1]$, $h=P[\phi w]$ and $\Phi=\frac{h^2}u+h^2$. Then $\Delta\Phi=\frac{2|u\nabla h-h\nabla u|^2}{u^3}+2|\nabla h|^2\ge2|a-b|^2+2|a|^2\ge|b|^2$ with $a=\nabla h$,
+$b=\frac hu\nabla u$ (as $u\le1$). Green's formula on $|z|<r$, $\int_{|z|<r}\Delta\Phi\log\frac r{|z|}dA=2\pi(\int\Phi(r\zeta)dm(\zeta)-\Phi(0))$, together with
+$\Phi\le2P[\phi^2w]$ (Cauchy–Schwarz: $h^2\le uP[\phi^2w]$) and $1-|z|\le\log\frac1{|z|}$, gives (E) after $r\to1$.
+Now let $f=\phi w$, $g=\psi v$ with $\phi\in L^2(w)$, $\psi\in L^2(v)$. Then $|P[f]|\le P[|\phi|w]$ and $|u'|=\frac12|\nabla u|$, so
+$|(H_0f,g)|\le\frac14\int\frac{P[|\phi|w]}{P[w]}|\nabla P[w]|\cdot\frac{P[|\psi|v]}{P[v]}|\nabla P[v]|\,(1-|z|)dA$. By Cauchy–Schwarz and (E) this is
+$\le\frac14\cdot4\pi\sqrt{\|w\|_\infty\|v\|_\infty}\,\|\phi\|_{L^2(w)}\|\psi\|_{L^2(v)}$, and $\|\phi\|_{L^2(w)}=\|f\|_{L^2(w^{-1})}$, $\|\psi\|_{L^2(v)}=\|g\|_{L^2(v^{-1})}$. $\square$
+So a counterexample to the necessity of (8.4) needs unbounded weights. (In Thm. 6 both $W$ and $V$ are unbounded. Note that $\|H\|\le\sqrt{\|w\|_\infty\|v\|_\infty}$ holds
+trivially for bounded weights, so Lemma 7 says nothing about the ratio $\|H_0\|/\|H\|$.)
 
 ## 7. Claim ledger (constructor A)
 | id | claim | tag |

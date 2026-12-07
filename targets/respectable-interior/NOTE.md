@@ -80,7 +80,7 @@ affect the interior question.
 ## 6. Claims ledger
 | id | claim | status |
 |---|---|---|
-| C1 | Möbius covariance: for a disc automorphism $\phi$, $V_\phi^{s}F=(F\circ\phi)(\phi')^{s}$; $V^{1/p}_\phi$ preserves $\operatorname{dist}_{L^p}(\cdot,H^p)$, $\|H_\cdot\|$, respectability and weirdness | [proved, unaudited] constructor_A §2 |
+| C1 | Möbius covariance: for $\phi_r(z)=\frac{z-r}{1-rz}$, $r\in(-1,1)$ (general disc automorphisms by composing with rotations, audit Fix 1), $V_{\phi_r}^{s}F=(F\circ\phi_r)(\phi_r')^{s}$; $V^{1/p}_{\phi_r}$ preserves $\operatorname{dist}_{L^p}(\cdot,H^p)$, $\|H_\cdot\|$, respectability and weirdness | [proved; hostile audit VALID] constructor_A §2 |
 | C2 | (Main) $2\le p<\infty$, $m,n\ge2$, any $\Phi\in L^p(\mathbb M_{m,n})$, any weird $W$, any $\epsilon>0$: $\Phi+\epsilon V^{1/p}_{\phi_r}W$ is weird for all $r\in(r_0,1)$, $\phi_r(z)=\frac{z-r}{1-rz}$. Hence weird functions are dense, $\mathcal R_p$ is nowhere dense, **(Q) and (Q0) have answer NO** | [proved, unaudited] constructor_A §3–§4 (uses BNP Thm 5.4 for existence of $W$) |
 | C3 | Asymptotics: $\liminf_{r\to1}\operatorname{dist}(\Phi+\epsilon V_{\phi_r}W)^p\ge d_\Phi^p+\epsilon^pd_W^p$ ($2\le p<\infty$) and $\limsup\|H_{\Phi+\epsilon V_{\phi_r}W}\|^p\le\|H_\Phi\|^p+\epsilon^p\|H_W\|^p$ ($p>2$; for $p=2$ the same with exponent 2, Prop. 3.6′); both are limits (equalities) for $2<p<\infty$ (Prop. 3.7) | [proved, unaudited] constructor_A §3 |
 | C4 | (S1) 2×2 and general: every p.b.a. weird $\Phi$ has $\|\Phi-\Phi_0\|_{L^p}\ge\frac12$; so BNP's relative-interior claim holds with radius $\frac12$ | [proved, unaudited] constructor_A §5 |

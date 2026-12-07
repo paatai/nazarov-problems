@@ -99,3 +99,90 @@ p = 11, dim = 22
   A u B random: search 1.8664e-02 [periodized arc d = 17; d = 17, 2 arcs]; progression (3; 0, 48), v_l = 4.9842e-02; periodized arc 4.7429e-02 (d = 12); reported 1.8664e-02; R(AuB) = 6
   (local search over the displacements: 1.6444e-02)
   A u B searched: search 1.6443e-02 [periodized arc d = 17; d = 17, 2 arcs]; progression (3; 0, 48), v_l = 4.9842e-02; periodized arc 3.7506e-02 (d = 34); reported 1.6443e-02; R(B) = 2, R(AuB) = 5, #i(A) = 10, K_phi = 2; participation 4.1, t = 5, lambda_min on the t main frequencies 1.9231e-02, R of these 3
+  (local search over single sets: 1.5707e-02)
+  single S searched, R(S) <= R(AuB): search 1.5707e-02 [sublevel set; d = 1, 36 arcs]; progression (3; 232, 154), v_l = 4.9842e-02; periodized arc 3.7506e-02 (d = 40); reported 1.5707e-02; R(S) = 4; participation 4.9, t = 7, lambda_min on the t main frequencies 1.6337e-02, R of these 4
+p = 13, dim = 26
+  Sidon: search 1.3365e-01 [sublevel set; d = 1, 604 arcs]; progression (2; 0, 59), v_l = 1.8169e-01; periodized arc 1.6447e-01 (d = 135); reported 1.3365e-01
+  A u (A+1): search 3.6210e-02 [periodized arc d = 55; d = 55, 2 arcs]; progression (3; 0, 28), v_l = 4.9842e-02; periodized arc 4.9653e-02 (d = 30); reported 3.6210e-02
+  A u B random: search 3.7506e-02 [periodized arc d = 25; d = 25, 1 arcs]; progression (3; 4, 52), v_l = 4.9842e-02; periodized arc 3.7506e-02 (d = 25); reported 3.7506e-02; R(AuB) = 5
+  (local search over the displacements: 1.4171e-02)
+  A u B searched: search 1.1336e-02 [periodized arc d = 50; d = 50, 1 arcs]; progression (4; 92, 50), v_l = 1.1336e-02; periodized arc 1.1336e-02 (d = 50); reported 1.1336e-02 (v_l smaller by the factor 1.000000000); R(B) = 2, R(AuB) = 6, #i(A) = 10, K_phi = 3; participation 3.1, t = 4, lambda_min on the t main frequencies 1.1336e-02, R of these 3
+  (local search over single sets: 6.8002e-02)
+  single S searched, R(S) <= R(AuB): search 4.9629e-02 [periodized arc d = 15; d = 15, 1 arcs]; progression (3; 685, 15), v_l = 4.9842e-02; periodized arc 4.9629e-02 (d = 15); reported 4.9629e-02; R(S) = 4; participation 2.7, t = 3, lambda_min on the t main frequencies 4.9842e-02, R of these 2
+p = 17, dim = 34
+  Sidon: search 1.3429e-01 [sublevel set; d = 1, 878 arcs]; progression (2; 0, 75), v_l = 1.8169e-01; periodized arc 1.6447e-01 (d = 94); reported 1.3429e-01
+  A u (A+1): search 1.1336e-02 [periodized arc d = 102; d = 102, 1 arcs]; progression (4; 36, 170), v_l = 1.1336e-02; periodized arc 1.1336e-02 (d = 102); reported 1.1336e-02 (v_l smaller by the factor 1.000000000)
+  A u B random: search 1.1336e-02 [periodized arc d = 66; d = 66, 1 arcs]; progression (4; 326, 66), v_l = 1.1336e-02; periodized arc 1.1336e-02 (d = 66); reported 1.1336e-02 (v_l smaller by the factor 1.000000000); R(AuB) = 5
+  (local search over the displacements: 1.7584e-02)
+  A u B searched: search 1.7584e-02 [sublevel set; d = 1, 157 arcs]; progression (3; 0, 36), v_l = 4.9842e-02; periodized arc 4.5363e-02 (d = 15); reported 1.7584e-02; R(B) = 2, R(AuB) = 7, #i(A) = 15, K_phi = 4; participation 4.8, t = 6, lambda_min on the t main frequencies 1.9951e-02, R of these 4
+  (local search over single sets: 4.9280e-02)
+  single S searched, R(S) <= R(AuB): search 4.8750e-02 [periodized arc d = 164; d = 164, 1 arcs]; progression (3; 145, 43), v_l = 4.9842e-02; periodized arc 4.8750e-02 (d = 164); reported 4.8750e-02; R(S) = 4; participation 2.7, t = 3, lambda_min on the t main frequencies 4.9842e-02, R of these 2
+p = 19, dim = 38
+  Sidon: search 1.3539e-01 [sublevel set; d = 1, 1031 arcs]; progression (2; 0, 83), v_l = 1.8169e-01; periodized arc 1.6447e-01 (d = 103); reported 1.3539e-01
+  A u (A+1): search 1.1336e-02 [periodized arc d = 114; d = 114, 1 arcs]; progression (4; 81, 115), v_l = 1.1336e-02; periodized arc 1.1336e-02 (d = 113); reported 1.1336e-02 (v_l smaller by the factor 1.000000000)
+  A u B random: search 4.1936e-02 [sublevel set; d = 1, 78 arcs]; progression (3; 16, 145), v_l = 4.9842e-02; periodized arc 4.7551e-02 (d = 57); reported 4.1936e-02; R(AuB) = 5
+  (local search over the displacements: 3.9730e-02)
+  A u B searched: search 3.6134e-02 [periodized arc d = 22; d = 22, 1 arcs]; progression (3; 0, 293), v_l = 4.9842e-02; periodized arc 3.6134e-02 (d = 22); reported 3.6134e-02; R(B) = 2, R(AuB) = 5, #i(A) = 15, K_phi = 3; participation 2.8, t = 4, lambda_min on the t main frequencies 3.7506e-02, R of these 2
+  (local search over single sets: 4.9853e-02)
+  single S searched, R(S) <= R(AuB): search 4.9842e-02 [periodized arc d = 47; d = 47, 1 arcs]; progression (3; 1876, 47), v_l = 4.9842e-02; periodized arc 4.9842e-02 (d = 47); reported 4.9842e-02 (v_l smaller by the factor 1.000000000); R(S) = 4; participation 2.7, t = 3, lambda_min on the t main frequencies 4.9842e-02, R of these 2
+p = 23, dim = 46
+  Sidon: search 1.3511e-01 [sublevel set; d = 1, 1310 arcs]; progression (2; 0, 95), v_l = 1.8169e-01; periodized arc 1.6291e-01 (d = 129); reported 1.3511e-01
+  A u (A+1): search 4.5935e-02 [periodized arc d = 51; d = 51, 1 arcs]; progression (3; 0, 48), v_l = 4.9842e-02; periodized arc 4.5935e-02 (d = 51); reported 4.5935e-02
+  A u B random: search 3.7506e-02 [periodized arc d = 142; d = 142, 1 arcs]; progression (3; 0, 468), v_l = 4.9842e-02; periodized arc 3.7506e-02 (d = 142); reported 3.7506e-02; R(AuB) = 6
+  (local search over the displacements: 3.7525e-02)
+  A u B searched: search 3.7506e-02 [periodized arc d = 142; d = 142, 1 arcs]; progression (3; 0, 386), v_l = 4.9842e-02; periodized arc 3.7506e-02 (d = 142); reported 3.7506e-02; R(B) = 2, R(AuB) = 5, #i(A) = 20, K_phi = 3; participation 2.8, t = 4, lambda_min on the t main frequencies 3.7506e-02, R of these 2
+  (local search over single sets: 4.3278e-02)
+  single S searched, R(S) <= R(AuB): search 4.3278e-02 [random set; d = 1, 972 arcs]; progression (3; 392, 793), v_l = 4.9842e-02; periodized arc 4.9842e-02 (d = 28); reported 4.3278e-02; R(S) = 3; participation 4.8, t = 6, lambda_min on the t main frequencies 4.6318e-02, R of these 3
+p = 29, dim = 58
+  Sidon: search 1.3416e-01 [arc; d = 1, 724 arcs]; progression (2; 0, 119), v_l = 1.8169e-01; periodized arc 1.6447e-01 (d = 157); reported 1.3416e-01
+  A u (A+1): search 4.8200e-02 [periodized arc d = 52; d = 52, 1 arcs]; progression (3; 0, 60), v_l = 4.9842e-02; periodized arc 4.8200e-02 (d = 52); reported 4.8200e-02
+  A u B random: search 3.7506e-02 [periodized arc d = 45; d = 45, 1 arcs]; progression (3; 59, 189), v_l = 4.9842e-02; periodized arc 3.7506e-02 (d = 45); reported 3.7506e-02; R(AuB) = 7
+  (local search over the displacements: 3.7461e-02)
+  A u B searched: search 3.7461e-02 [local search; d = 1, 45 arcs]; progression (3; 0, 257), v_l = 4.9842e-02; periodized arc 3.7506e-02 (d = 45); reported 3.7461e-02; R(B) = 2, R(AuB) = 6, #i(A) = 22, K_phi = 3; participation 2.8, t = 4, lambda_min on the t main frequencies 3.8011e-02, R of these 2
+  (local search over single sets: 5.8538e-02)
+  single S searched, R(S) <= R(AuB): search 4.9822e-02 [periodized arc d = 28; d = 28, 1 arcs]; progression (3; 732, 2859), v_l = 4.9842e-02; periodized arc 4.9822e-02 (d = 28); reported 4.9822e-02; R(S) = 5; participation 2.7, t = 3, lambda_min on the t main frequencies 4.9842e-02, R of these 2
+p = 31, dim = 62
+  Sidon: search 1.4066e-01 [grid periodized arc d = 863; d = 1, 1726 arcs]; progression (2; 0, 135), v_l = 1.8169e-01; periodized arc 1.6447e-01 (d = 863); reported 1.4066e-01
+  A u (A+1): search 1.1336e-02 [periodized arc d = 243; d = 243, 1 arcs]; progression (4; 128, 250), v_l = 1.1336e-02; periodized arc 1.1336e-02 (d = 243); reported 1.1336e-02 (v_l smaller by the factor 1.000000000)
+  A u B random: search 4.7519e-02 [periodized arc d = 84; d = 84, 1 arcs]; progression (3; 39, 260), v_l = 4.9842e-02; periodized arc 4.7519e-02 (d = 84); reported 4.7519e-02; R(AuB) = 6
+  (local search over the displacements: 4.3998e-02)
+  A u B searched: search 4.3998e-02 [local search; d = 1, 551 arcs]; progression (3; 63, 435), v_l = 4.9842e-02; periodized arc 4.9650e-02 (d = 45); reported 4.3998e-02; R(B) = 2, R(AuB) = 6, #i(A) = 26, K_phi = 4; participation 4.3, t = 6, lambda_min on the t main frequencies 4.4910e-02, R of these 3
+  (local search over single sets: 4.8144e-02)
+  single S searched, R(S) <= R(AuB): search 4.8144e-02 [local search; d = 1, 904 arcs]; progression (3; 191, 504), v_l = 4.9842e-02; periodized arc 4.9842e-02 (d = 136); reported 4.8144e-02; R(S) = 4; participation 4.3, t = 5, lambda_min on the t main frequencies 5.2341e-02, R of these 3
+
+Table 1 (m = 1/4; reported values, rounded from the doubles):
+$7$ & $\sci{2.0}{2}$ & $\sci{6.8}{4}$ & $\sci{2.3}{4}$ & $\sci{2.2}{6}$ & $4$ & $6$ & $2$ & $\sci{7.3}{5}$ & $4$\\
+$11$ & $\sci{1.3}{2}$ & $\sci{7.6}{4}$ & $\sci{7.3}{5}$ & $\sci{2.6}{6}$ & $7$ & $7$ & $3$ & $\sci{5.2}{4}$ & $5$\\
+$13$ & $\sci{1.3}{2}$ & $\sci{4.4}{4}$ & $\sci{2.3}{4}$ & $\sci{1.0}{3}$ & $5$ & $11$ & $2$ & $\sci{1.5}{3}$ & $3$\\
+$17$ & $\sci{5.9}{3}$ & $\sci{7.3}{5}$ & $\sci{7.3}{5}$ & $\sci{3.0}{7}$ & $6$ & $13$ & $3$ & $\sci{4.4}{4}$ & $3$\\
+$19$ & $\sci{5.9}{3}$ & $\sci{7.3}{5}$ & $\sci{1.5}{3}$ & $\sci{2.3}{4}$ & $6$ & $14$ & $3$ & $\sci{1.5}{3}$ & $4$\\
+$23$ & $\sci{5.7}{3}$ & $\sci{8.6}{4}$ & $\sci{4.0}{4}$ & $\sci{4.0}{4}$ & $6$ & $19$ & $4$ & $\sci{1.5}{3}$ & $4$\\
+$29$ & $\sci{5.9}{3}$ & $\sci{4.4}{4}$ & $\sci{4.8}{5}$ & $\sci{7.3}{5}$ & $6$ & $23$ & $3$ & $\sci{1.5}{3}$ & $5$\\
+$31$ & $\sci{5.9}{3}$ & $\sci{7.3}{5}$ & $\sci{7.3}{5}$ & $\sci{8.6}{4}$ & $6$ & $25$ & $4$ & $\sci{1.5}{3}$ & $4$\\
+
+m = 1/2: ranges of the reported values over p (rounded outward to three decimals)
+  Sidon: [0.124, 0.141] (min 1.2483e-01, max 1.4066e-01)
+  shift: [0.011, 0.049] (min 1.1336e-02, max 4.8200e-02)
+  random: [0.011, 0.048] (min 1.1336e-02, max 4.7519e-02)
+  searched: [0.011, 0.044] (min 1.1336e-02, max 4.3998e-02)
+  single: [0.015, 0.050] (min 1.5707e-02, max 4.9842e-02)
+progressions at m = 0.25, rounded: l=2: 2.5e-02, l=3: 1.5e-03, l=4: 7.3e-05, l=5: 3.3e-06, l=6: 1.5e-07, l=7: 6.5e-09, l=8: 2.8e-10
+progressions at m = 0.5, rounded: l=2: 1.8e-01, l=3: 5.0e-02, l=4: 1.1e-02, l=5: 2.3e-03, l=6: 4.6e-04, l=7: 8.7e-05, l=8: 1.6e-05
+
+configurations: displacements i(a) of the random and of the searched B (in increasing order of a in A_p), and the searched single set S
+m = 0.25, p = 7: random i = 11 11 4 12 7 1 5; searched i = 13 8 13 3 7 1 10; S = 19 385 189 281 447 279 249 253 221 319 223 451 359 285
+m = 0.25, p = 11: random i = 10 2 5 8 12 16 15 17 20 2 1; searched i = 1 16 5 8 12 16 18 10 10 1 12; S = 0 804 894 240 16 116 92 633 386 548 512 296 558 316 656 148 508 778 950 636 724 970
+m = 0.25, p = 13: random i = 4 22 17 8 23 25 3 17 10 13 11 22 6; searched i = 23 6 17 4 26 25 6 5 12 8 25 22 3; S = 0 460 917 147 1125 1191 953 426 1346 575 1268 945 724 778 775 74 1333 1188 1178 1452 564 1351 61 1341 1417 654
+m = 0.25, p = 17: random i = 5 26 17 1 18 7 14 12 11 17 11 2 29 13 5 34 15; searched i = 8 26 17 25 8 20 18 21 11 17 27 2 2 13 11 30 31; S = 1709 982 1483 231 2275 395 1230 530 1432 673 295 824 2210 2017 1047 1113 1052 523 1360 1434 788 320 1510 1713 2093 1883 1934 2024 618 2173 200 822 27 2458
+m = 0.25, p = 19: random i = 16 35 31 31 2 3 27 38 21 10 22 27 3 28 20 20 28 28 35; searched i = 18 35 7 19 29 25 23 35 35 10 22 27 3 5 20 20 2 25 25; S = 306 2330 1080 255 421 305 1390 2689 679 778 1197 957 1018 2846 1180 580 1667 570 1248 1668 1769 1757 2568 1568 1970 1482 2498 1078 912 2399 2969 2560 2664 2262 2884 84 2178 3050
+m = 0.25, p = 23: random i = 45 25 2 42 27 19 43 35 36 23 32 18 42 45 3 33 22 41 46 43 23 6 5; searched i = 45 20 2 37 45 19 8 46 4 23 32 12 42 22 3 41 22 41 10 44 23 35 5; S = 620 95 192 291 2770 495 1796 660 769 2289 946 1061 3703 1250 1324 1447 1525 1605 3517 1818 1904 1992 2278 2174 2268 3323 2462 2562 2664 3111 3397 4233 3045 3110 3224 3293 3411 1512 3606 3683 3781 3890 1054 4058 2261 3225
+m = 0.25, p = 29: random i = 21 44 58 35 15 46 18 46 32 16 37 30 38 19 50 53 55 23 11 38 34 17 21 52 48 1 14 9 53; searched i = 57 5 57 35 15 1 54 46 39 2 37 37 51 1 50 53 4 48 11 38 55 15 21 52 48 1 14 9 10; S = 1383 157 1580 1281 6080 4623 744 875 949 1084 5118 1301 1442 1585 4235 4987 1908 5270 2153 6102 1411 1564 2848 2771 2877 2985 1928 5921 3321 3437 3678 6266 3797 2922 4206 4556 2017 1868 6021 5414 6528 4791 3395 2027 898 2537 5479 2996 3430 1870 5981 6023 3700 5857 2080 6506 6065 5395
+m = 0.25, p = 31: random i = 53 47 33 29 20 3 8 13 42 49 52 56 18 28 51 56 13 59 62 49 17 60 52 3 21 23 23 58 53 41 16; searched i = 39 47 36 29 20 21 8 13 42 49 62 1 32 24 22 56 13 10 62 49 11 60 31 3 55 11 25 20 53 41 36; S = 6697 4931 7436 1380 4567 5566 3387 987 7833 1682 6585 1528 5616 4185 6685 2034 3807 3921 3147 4166 2745 2277 201 6263 6296 791 5098 3677 3799 5775 4513 1908 4307 4439 1429 68 2345 4532 3442 5273 664 1701 5414 5802 5956 1689 2801 6363 6458 6622 758 2284 6992 7164 3616 7380 7558 6140 7786 6952 6953 3696
+m = 0.5, p = 7: random i = 9 3 4 8 13 12 12; searched i = 10 7 4 6 2 12 3; S = 69 155 124 147 439 347 410 271 90 326 355 376 397 279
+m = 0.5, p = 11: random i = 14 21 4 21 4 13 12 5 13 2 10; searched i = 20 8 5 21 17 18 12 5 13 22 11; S = 466 546 116 670 738 232 388 224 386 426 468 624 74 650 519 358 534 910 52 792 428 540
+m = 0.5, p = 13: random i = 4 25 22 16 1 25 14 12 6 5 24 15 13; searched i = 2 25 26 5 19 25 11 23 2 5 13 12 21; S = 771 901 715 638 1035 315 355 1379 685 545 593 643 1311 700 1127 49 379 1049 1279 257 1421 1287 765 1341 391 1201
+m = 0.5, p = 17: random i = 23 29 25 2 17 15 25 14 30 7 25 16 27 33 34 10 18; searched i = 23 1 25 29 11 15 27 14 30 17 7 31 27 26 27 6 18; S = 0 1430 1487 231 535 395 1999 145 188 371 766 1635 2318 1930 2043 386 559 293 2363 1434 407 903 971 246 1797 1883 2121 2248 215 1051 1659 1508 1539 2287
+m = 0.5, p = 19: random i = 16 14 23 38 21 9 31 29 30 32 19 38 36 26 22 28 12 7 10; searched i = 6 8 27 38 6 27 22 16 30 32 19 38 36 4 5 15 36 21 10; S = 0 1020 2287 1876 2455 2344 159 2130 679 792 2533 2901 1131 1626 2685 492 1438 1302 1513 488 1671 3027 2189 1923 1970 2060 455 2246 2120 12 2499 1490 2664 2480 2796 1136 1027 2416
+m = 0.5, p = 23: random i = 1 19 46 16 36 46 42 36 26 26 5 20 1 9 27 29 30 43 18 36 7 17 19; searched i = 1 43 12 16 23 46 42 4 26 26 5 20 42 9 38 24 33 28 18 36 29 17 43; S = 0 1978 192 291 392 938 600 660 2052 2745 4173 1061 3095 1250 690 1185 1706 4117 1734 1818 2604 1992 2082 1731 2268 2364 2462 2562 640 3960 4116 2687 180 575 2898 2116 3411 1788 4100 1435 2819 1692 3450 456 4145 780
+m = 0.5, p = 29: random i = 56 41 33 29 9 19 50 11 30 37 21 19 45 14 9 53 11 9 38 45 36 31 20 45 34 10 52 22 12; searched i = 56 58 33 29 9 37 29 11 44 6 41 56 45 14 9 53 34 9 38 30 36 31 20 45 24 10 52 44 24; S = 0 4361 240 6408 5705 615 863 1234 949 1782 6130 1301 5517 5102 3653 398 2044 1916 2330 4005 2250 2505 2608 2771 2665 4620 3095 1511 4787 3437 3555 6100 4836 4676 5132 4175 3970 4225 2075 4648 4599 4867 5009 4384 5240 1162 5399 732 5667 980 6450 6529 1680 6290 5247 3692 2442 3591
+m = 0.5, p = 31: random i = 39 11 3 20 35 25 12 10 61 44 31 21 39 7 2 9 42 47 8 8 60 10 19 17 36 4 14 52 40 38 42; searched i = 50 11 17 24 35 9 12 4 61 44 31 17 39 11 55 6 26 47 8 8 45 53 19 17 42 16 26 33 40 38 60; S = 7638 5123 6865 411 199 695 2377 987 1136 7724 6687 365 1618 8107 5647 1750 2199 590 191 5659 4121 2853 3433 7311 1472 261 2353 1165 3799 3923 1558 1199 4307 7315 4573 4709 4847 3813 5129 5273 5419 1493 4845 6229 5956 6045 6203 727 1367 6622 6721 4603 6992 7329 7579 5177 8067 6127 6333 7993 3335 349

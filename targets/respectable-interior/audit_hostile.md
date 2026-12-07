@@ -6,7 +6,7 @@ Audited versions: `constructor_A.md` (first pass dated 2026-12-07, 34129 bytes),
 the closing Remark of BNP §5 was also compared with the CRM preprint version of BNP (identical text; the journal version
 could not be downloaded). Audit code: `code_audit/` (`bnp_weird.py`, `run_numerics.py`, `focus_r090.py`, outputs `*.out`).
 
-STATUS: line-by-line checks and literature complete; numerics section being finalized (§3.11).
+STATUS: complete (line-by-line checks, special cases, literature, numerics).
 
 ## 1. Summary
 
@@ -31,9 +31,10 @@ is not an interior point ($\Phi_0+\epsilon V_r\widetilde U$ is weird for $r$ nea
   interior of the respectable set; the phrases "weird/respectable matrix function(s)" occur only in BNP and (as a citation)
   in Chiotis–Lykova–Young. The question was open in the literature before this work.
 - Numerics (evidence only, §3.11): an explicit BNP weird $U$ was built by matrix spectral factorization; at $p=4$,
-  $d_U=1$ and $h_U\approx0.98254$. For the two-profile family the computed $d$ and $h$ decrease toward the limits predicted by
-  Prop 3.7, and the family is respectable ($d=h$ within $10^{-5}$) at moderate concentration, as expected from the slow
-  convergence rate.
+  $d_U=1$ and $h_U\approx0.98254$. For $\Phi_0+V_sU$ the computed $d$ and $h$ decrease toward the limits predicted by Prop 3.7;
+  the family is respectable ($d=h$ within $10^{-5}$) up to $s\approx0.976$ and then becomes weird numerically: the certified
+  lower bound for $d$ exceeds the best Hankel ascent by $1.9\cdot10^{-4}$ at $s=0.9945$ and by $3.0\cdot10^{-3}$ at $s=0.9987$
+  (predicted limit gap $0.0102$). No counterexample to any step was found.
 
 ## 2. FINAL VERDICT per claim
 
@@ -59,7 +60,7 @@ is not an interior point ($\Phi_0+\epsilon V_r\widetilde U$ is weird for $r$ nea
 | reduction (S2) ⇔ (S2-L); Prop 7.1 (NOTE C7) | VALID |
 | NOTE C3 (asymptotics) | VALID |
 | (S2), (S2-M), C8 | open; correctly tagged, nothing claimed |
-| NOTE C9 (transport identities, rates) | consistent with my own checks |
+| NOTE C9 (transport identities, rates) | reproduced (rerun of `code_A/check_transport.py` identical to the saved output; all exact identities hold) and consistent with my own code |
 | novelty of C2 (and of C3, C4, C5, C7) | NEW AS FAR AS WE CAN TELL |
 
 ## 3. Detailed checks
@@ -253,7 +254,51 @@ Re-derived from the TeX source (l.1176–1380), in the operator-norm convention:
    Prop 2.3(a): all checked above; no hidden uniformity is needed (everything is sequential).
 
 ### 3.11 Audit numerics (evidence only; `code_audit/`)
-NUMERICS_PLACEHOLDER
+Independent of `code_A/`. All runs at $p=4$ ($q=4$, $p'=\frac43$); single core; total about 25 minutes.
+- **Construction of $U$** (`bnp_weird.py`). BNP's $B$ with $\alpha=\frac12+0.3\cos2\theta$, $\beta=0.38z$
+  ($\alpha(1-\alpha)-|\beta|^2\ge0.0156$); $B=\Psi^*\Psi$ and $A^2=QQ^*$ by matrix spectral factorization (Cholesky factor of
+  the block Toeplitz matrix, Bauer's method); $U=\bar zQ^{-1}A$. Checks: $\|U^*U-I\|_\infty=5\cdot10^{-13}$,
+  $\|AU^*-zQ\|_\infty=5\cdot10^{-14}$, $\operatorname{tr}A\equiv1$, $\det\Psi$ and $\det Q$ zero-free in $\overline{\mathbb D}$
+  (all roots of modulus $\ge1.2245$).
+- **Three optimizers** on a uniform grid of $M$ points with polynomial truncation at degree $K$ (analytic gradients, checked
+  against finite differences to relative error $\le6\cdot10^{-10}$):
+  `h_asc` = multi-start L-BFGS ascent of $\|\mathbb P_-(Xf)\|_2/\|f\|_q$ over vector polynomials (a lower bound for $h$);
+  `d_dual` = ascent of $|\langle X,\Theta\rangle|/\|\Theta\|_{L^{p'}(\mathbf S_1)}$ over $\Theta=\sum_{k=1}^K\Theta_kz^k$ (a lower bound for
+  $d$ by (F1)); `d_primal` = $\|X-Q\|_{L^p}$ (operator norm) at a $Q$ obtained by minimizing smoothed Schatten-$k$ objectives,
+  $k=8,32,128$ (an upper bound for $d$, not tight to better than a few $10^{-4}$).
+- **Sanity.** $d_{\Phi_0}=h_{\Phi_0}=1$; $d_U=1$ (dual, attained at the exact dual extremal $\Theta_U=zQ$); $h_U\approx0.98254$
+  (8 starts). Scanning other BNP-type choices of $(\alpha,\beta)$ gave $h_U\in[0.980,0.999]$: these weird functions are only
+  mildly weird, so all gaps below are small.
+- **Two-profile family** (`run_numerics.py`, `focus_r090.py`): $X_r=V_{-r}\Phi_0+\epsilon V_rU$. Since $V_rV_r=V_s$ up to a
+  unimodular constant, with $s=\frac{2r}{1+r^2}$, Möbius invariance gives $d(X_r)=d(\Phi_0+\epsilon V_sU)$ and
+  $h(X_r)=h(\Phi_0+\epsilon V_sU)$; so this is Theorem A's family with concentration parameter $s$, sampled at degree
+  $K\approx60/(1-r)$ instead of $\sim1/(1-s)$. Predicted limits (Prop 3.7): $d\to(1+\epsilon^4)^{1/4}$,
+  $h\to(1+\epsilon^4h_U^4)^{1/4}$.
+
+| $\epsilon$ | $r$ | $s$ | $K$ | $M$ | `d_dual` | `d_primal` | `h_asc` | `d_dual`−`h_asc` |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0.50 | 0.80000 | 120 | 1024 | 1.687965 | 1.687976 | 1.687976 | −0.000011 |
+| 1 | 0.70 | 0.93960 | 200 | 2048 | 1.512164 | 1.512165 | 1.512165 | −0.000002 |
+| 1 | 0.80 | 0.97561 | 300 | 4096 | 1.398167 | 1.398173 | 1.398173 | −0.000005 |
+| 1 | 0.90 | 0.99448 | 600 | 8192 | 1.283742 | 1.284113 | 1.283547 | **+0.000194** |
+| 1 | 0.95 | 0.99869 | 1200 | 16384 | 1.232425 | 1.233125 | 1.229388 | **+0.003037** |
+| 1 | limit | 1 | | | 1.189207 | | 1.178960 | 0.010247 |
+| 2 | 0.90 | 0.99448 | 600 | 8192 | 2.107357 | 2.109664 | 2.092226 | **+0.015131** |
+| 2 | limit | 1 | | | 2.030543 | | 1.997220 | 0.033323 |
+
+- **Reading.** $d$ and $h$ decrease toward the predicted limits, slowly, as expected from the overlap of the two profiles
+  (heuristically of order $(1-s)^{1/4}$ for $p=4$). Up to $s\approx0.976$ the family is respectable within the solver tolerance ($d=h$
+  to $10^{-5}$; the dual sits $\sim10^{-5}$ below the ascent, which sets the tolerance scale). From $s\approx0.995$ on, the
+  certified lower bound `d_dual` exceeds the best ascent value of $h$, and the gap grows toward the predicted limit gap:
+  $1.9\cdot10^{-4}$ at $s=0.9945$, $3.0\cdot10^{-3}$ at $s=0.9987$ (limit $0.0102$); for $\epsilon=2$, $0.015$ (limit $0.033$).
+  At $s=0.9945$, `focus_r090.py` ran 16 starts (pure profiles, mixtures with relative phases $0,\frac\pi2,\pi,\frac{3\pi}2$,
+  random), up to 10000 iterations each, at degrees $K=600$ and $K=900$: every start returned $h=1.283547$, while
+  `d_dual`$=1.283742$ at both degrees. This is the respectable-to-weird transition that Theorem A predicts, with the limits
+  of Prop 3.7.
+- **What the numerics do not show.** `h_asc` is a lower bound from a non-convex ascent, so $h<d$ is supported by multi-start
+  agreement and stability in $K$, not certified; quadrature and truncation errors are not rigorously bounded; and nothing
+  at finite $s$ proves the asymptotic statements. The numerics are consistent with Theorem A and Props 3.5–3.7 and found no
+  counterexample to Prop 3.6 (no `h_asc` above `d_primal`, no sign that the ascent can beat the two-profile bound).
 
 ## 4. Literature
 Searches done on 2026-12-07 (raw outputs kept outside the repository):
@@ -266,7 +311,7 @@ Searches done on 2026-12-07 (raw outputs kept outside the repository):
      English records).
    - Chiotis–Lykova–Young 2021, "Exterior products of operators and superoptimal analytic approximation" (Trans. LMS;
      arXiv:2004.06415).
-2. Semantic Scholar, citations of arXiv:0805.4366: 6, the same works.
+2. A second, independent citation database (citations of arXiv:0805.4366): 6, the same works.
 3. Full texts of the citing works on arXiv (0810.3425, 1301.7209, 2004.06415) searched for "respectable", "weird",
    "interior", "dense": none addresses density of weird functions or the interior of the respectable set; Chiotis–Lykova–Young
    only recall BNP's dichotomy. The other citing works treat scalar problems or unrelated topics.

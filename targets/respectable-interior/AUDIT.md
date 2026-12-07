@@ -8,7 +8,14 @@ Proposition 5.1: a p-badly approximable weird function is at L^p-distance ≥ 1/
 Propositions 6.1 (higher orders), 7.1 (partial result for the L^∞ topology; that version stays open). Numerics: transport identities to ~1e−13.
 
 ## Hostile audit (+ literature)
-- Launched 2026-12-06 19:21 PT (bc-3730bb5a…, `audit_hostile.md`). Pending.
+- Launched 2026-12-06 19:21 PT (bc-3730bb5a…, `audit_hostile.md`).
+- Finished 20:05 PT (`audit_hostile.md`): **no fatal error.** VALID: Theorem A (= Theorem 4.1, as written), Lemmas 2.1–2.2, 3.1–3.4, 4.2, 5.0,
+  Propositions 2.3 (including q = ∞), 3.5, 3.6, 3.6′, 3.7, 5.1, 6.1, 7.1; BNP Theorem 5.4 holds for every p ∈ [2, ∞) (with the constructor's two patches
+  to BNP's proof). VALID WITH FIXES: Corollary B (= Corollary 4.3; Fix 2: nowhere density via R_p ∪ H^p = {Φ: ‖H_Φ‖ = d_Φ}, the complement of the open
+  dense weird set). Presentational fixes: Fix 1 (C1 for φ_r, general automorphisms via rotations — applied to NOTE.md 20:06 PT), Fix 3 (end of §4: any
+  best approximant Q, no uniqueness citation). Numerics (p = 4, evidence only): Φ₀ + V_sU is respectable up to s ≈ 0.976 and numerically weird beyond,
+  the gap growing toward the predicted limit.
+- Novelty: NEW AS FAR AS WE CAN TELL; the question was open in the literature (searches listed in the report).
 
 ## Blind reconstruction (level 1)
 - Launched 2026-12-06 19:21 PT (bc-bc0e7fbc…, `blind_reconstruction.md`): R1 (Möbius covariance), R2 (= Theorem A + Corollary B), R3 (= Proposition 5.1).
