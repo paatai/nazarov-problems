@@ -111,4 +111,60 @@ true); it does not affect validity. I compare with the paper's route in Part II.
 
 ## Part II. Comparison with the paper's proofs (items 1, 3, 4)
 
-(in progress)
+### II.3 Theorem 1.8(b), k ≥ 2 (lines 429–446): **VALID**
+Same mechanism as my I.3 (clusters of size ≤ s_j from a first-moment count over D-segments, tail sums from Lemma 5.1, Lemma 2.4(b),
+Lemma 2.1). Differences: the paper takes a *fixed* G = ⌈16s₀k/(πc)⌉ (so Lemma 6.1 only needs (s_jG)^{s_j}n^{j−(s_j+1)(1−p)} → 0 for
+fixed G), and ε = (1−p)/2 in Lemma 5.1. Checked line by line:
+* Lemma 6.1: smallest point (n), D (n^{j−1}; D ≥ n gives ≤ 1 point), other s_j points among s_j(G−1) positions,
+  C(s_j(G−1), s_j) ≤ (s_jG)^{s_j}; probability δ^{s_j+1} ≤ n^{−(s_j+1)(1−p)}; exponent < 0 since s_j + 1 > j/(1−p). Correct.
+* Lemma 2.4(a) applies with window length s_j(G−1)+1 and s = s_j (equality s_j(G−1) = W−1). Correct.
+* 2s₀k/(πG) ≤ c/8 by the choice of G; (2s₀k/(πW₀))(1+log n) ≤ c/4 for large n (W₀ ≥ n^{(1−p)/2}/2); so kσ/π ≤ 3c/8 and
+  Lemma 2.4(b) gives ≥ (5/8)c ≥ c/2. Correct. Nothing in the argument uses k = 1, so **the k ≥ 2 case is proved**.
+* The event does not depend on m (only through G on k and c = c_{s_j}(m)); statement "for fixed j, k, m, w.h.p." matches.
+* "In particular": s_j = ℓ_j iff j/(1−p) ∉ ℤ; lower bound from (a) since 𝒮_j(1) ⊂ 𝒮_j(k). Correct.
+
+### II.4 Theorem 1.9(b), all D ∈ ℕ (lines 502–507): **VALID**
+Identical to my I.4 (ε'-net of finite unions of arcs, Theorem 1.8(b) with j = 2 for all D, Hölder (7.1) with ψ = χ_H,
+H = (E''_i ∖ E)^{(D)}, μ(H) = μ(E''_i ∖ E) ≤ ε', then η → 0 because the final bound does not depend on η). Checked: ε' = min{m₀/2,
+(c/(4C²))^r} gives C²ε'^{1/r} ≤ c/4; "we may assume every E''_i is used" gives μ(E''_i) ≥ m₀/2 so Theorem 1.8(b) applies with
+m = m₀/2; ∫_{E^{(D)}} ≥ ∫_{E''^{(D)}_i} − ∫_H; probability ≥ 1 − 2η for n ≥ n(η). The uniformity in D is exactly that of
+Theorem 1.8(b) (j = 2), which is item 3. Correct.
+
+### II.1 Theorem 1.10 with Lemmas 8.1–8.3 and (8.1) (lines 512–592): **VALID**
+The paper's route differs from mine only in the treatment of the cross-window terms: it averages over **all** windows I_b
+(identity (8.3), which I verified: ν, ν' with |ν−ν'| < W lie in exactly W − |ν−ν'| windows) and bounds the remainder matrix
+Y = ((|ν'−ν|/W)φ̂(ν'−ν)) by a Schur test using the counts of Ω^b. Line-by-line:
+* Lemma 8.1: w(ν) = min{|ν|/(L+1),1}² is the squared multiplier of χ_F − σ_Lχ_F; averaging 2(1−cos2πνh)|χ̂_F|² ≤ 2k|h| over
+  [−H,H] gives Σ2(1−sinc(2πνH))|χ̂_F(ν)|² ≤ kH (mean of 2k|h| is kH); 1 − sinc x ≥ min{x²,1}/12 (three cases correct:
+  alternating series on |x| ≤ 1 gives ≥ 19x²/120; sin 1 = 0.841 < 11/12; |sinc| ≤ 1/π beyond π); 12·kH/2 = 6kH = 3k/(π(L+1)).
+  Correct (my own constant 0.6 is better but irrelevant).
+* Lemma 8.2: correct (= my (L⁴)).
+* Lemma 8.3, Ω^Z: reduction to y ∈ [n], D ≤ n−1 (smallest point; monotonicity of R and counts) correct; t disjoint pairs from
+  N(r) ≥ 2t (path-graph argument of §1.2); count n²·W·W^t/t!, probability δ^{2t}; Wδ² ≤ n^{−ε}; n^{4−2p−ε−tε} ≤ n^{−2p−ε} ≤ n^{−1}.
+  Correct. Ω^b: X hypergeometric (N draws without replacement, J' ≤ J marked); [Ho, Thm 4] (E f(sum without replacement) ≤
+  E f(sum with replacement) for continuous convex f, here f = e^{θx}, population values in {0,1}) gives E e^{θX} ≤ E e^{θY},
+  Y ~ Bin(N, J'/n); Chernoff P(X ≥ u) ≤ (eμ_Y/u)^u (μ_Y = 0 trivial); u = 6δJ + 5log₂n ≥ 6μ_Y gives (e/6)^u ≤ 2^{−u} ≤ n^{−5};
+  J > n trivial (6δJ > 6N ≥ N); ≤ n³ triples. Correct. Hypotheses of [Ho, Thm 4] hold (finite population, sample size N ≤ n).
+* (8.1): the two conditions defining κ'_η are monotone in k, so the defining set is an initial segment and every
+  k ≤ κ'_η satisfies both. Γ ≥ (3/π)·8^r > 1 so L = ⌈kΓ⌉ ≥ 1. C = C_q(η/2) = 4K(q)/η.
+* Proof: ‖ψ‖² ≤ 3k/(π(L+1)) < 3/(πΓ); error term C²(3/(πΓ))^{1/r} ≤ c_*/8 since Γ ≥ (3/π)(8C²/c_*)^r; window term: Nazarov
+  (ε = 1, R(spec g_b) = ρ ∈ [1,R₀], μ(F) ≥ m, B ≥ 0) or a single point (c_* ≤ m); (1+R₀)^{1/2}‖ψ‖ ≤ c_*/2 since
+  Γ ≥ (3/π)·4(1+R₀)/c_*²; Σ_b‖g_b‖² = W‖g‖²; Y Hermitian (φ real), |Y_{ν'ν}| ≤ k/(πW) for 0 < |ν'−ν| ≤ L, row count
+  ≤ 2(6δL + 5log₂n) by (ii); total ≥ (1/2 − 1/8 − 1/8)c_* = c_*/4. All correct.
+* Lower bound for κ'_η: a² Γ = πc_*/384; δk²Γ/W ≤ 2a²Γ (using W ≥ n^{2(1−p)−ε}/2, δ ≤ n^{p−1}, k ≤ an^{(3(1−p)−ε)/2});
+  k/W ≤ 2an^{−(1−p−ε)/2}; both conditions hold for n ≥ n₁. Correct. (Tiny implicit point: the last inequality
+  ⌊an^{…}⌋ ≥ a_η n^{…} = (a/2)n^{…} needs an^{…} ≥ 1, which is part of "n ≥ n₁(m,η)"; harmless.)
+* Use of cited results: [Na1, Thm 3.6] with ε = 1 applied to finite sets with R ≤ 2t−1 (hypothesis R < ∞ holds; B(1,ρ) is
+  used for each ρ separately, so no monotonicity in R is needed); Bourgain/Talagrand only through Lemma 7.3; [Ho, Thm 4] as
+  above. Probability: P ≥ 1 − η/2 − n^{−1} − n^{−2} ≥ 1 − η for n ≥ n₀. Statement and proof match.
+
+**Observation (optional, see O1).** The Schur bound for Y is what limits the range to n^{(3(1−p)−ε)/2} (the paper says so in §9.3
+(4)). It can be replaced by the count-free bound ‖Y‖ ≤ 2L/W (for 2L ≤ W): for a shift u ∈ {0,…,W−1} let cross_u be the
+off-diagonal part of ∫φ|g|² for the partition into the blocks u + iW + [0, W−1]; then ⟨Yc,c⟩ = W^{−1}Σ_u cross_u (this is (8.3)
+summed by residue of b mod W); only adjacent blocks interact (W > L), and only through the last L frequencies of one block and
+the first L of the next, so |cross_u| ≤ Σ_i 2‖b_i‖‖a_{i+1}‖ ≤ ‖g|_{Z_u}‖² (0 ≤ φ ≤ 1), where Z_u is the set of integers within L
+of a cut; each integer lies in Z_u for exactly 2L of the W shifts, so |⟨Yc,c⟩| ≤ (2L/W)‖c‖². Numerically
+(`code_audit1/ynorm_check.py`, evidence only) ‖Y‖/(2L/W) ≤ 0.093 in all cases tried, independent of k, while the paper's Schur
+bound grows linearly in k. With this bound, the condition 2⌈kΓ⌉/W ≤ c_*/8 replaces the second condition of (8.1); Ω^b and
+[Ho] are no longer needed, and κ'_η ≳ (c_*/(32Γ)) n^{2(1−p)−ε}, which is the n^{2(1−p)} barrier of §9.3(4). This is a possible
+strengthening only; the paper's statement is correct as written.

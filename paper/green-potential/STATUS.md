@@ -113,7 +113,17 @@ checks:
   guaranteed c₀ = 3⁻⁶.
 
 ## Status
-**Paper audits 1 and 2 running.**
+**Revisions applied (`REVISIONS.md`); awaiting confirmation by both paper auditors.**
+- Current files: `main.tex` md5 a4c64725207ee0f67f8387c6a9cbc71e and `main.pdf` md5 69db8f08bf549512e0018b2c69854ac8, 19 pp.
+  The sections above describe the audited version (18 pp.).
+- Two changes strengthen a statement. Both are flagged for re-check in `REVISIONS.md`:
+  - Prop. 4.2 now states ‖H‖ ≤ (2/d)‖w‖₁^{1/2}‖v‖₁^{1/2}; it was 1 + 2/d.
+  - The new Remark 7.6 shows that Theorem E also holds for weights that are, in addition, bounded below by positive constants, with
+    B + 1 in place of B. So in the class (R4) the constants in (8.2)–(8.4) are not controlled by ‖H‖. This does not settle Problem 8.4,
+    and the answer above is unchanged.
+- All other changes are wording, attributions and added detail.
+- `code/check_constants.py` is unaffected; a single-threaded rerun gives identical output. The new elementary facts (|cot α − i| =
+  1/|sin α|, ∫ log v dm = −2 log 2, (9/5)·64^{−N} < 1) were checked by hand and numerically in `/tmp`, not in the script.
 
 ## Audits
 - 2026-12-06 23:55 PT: paper audit 1 (bc-897d2c78…) and paper audit 2 (bc-db48d1c8…) launched (time box ~3 h, incremental saving). Blind checks of the statements
@@ -131,4 +141,10 @@ checks:
   Thm 10.1, NTV05 §3) and the verbatim quotation (p. 29) fine. Required (wording): R1 (ll. 103, 107, 231) the source never writes M_v^{1/2}HM_w^{1/2};
   its introduction uses that form only for the Haar multipliers T_σ, and its test functions are continuous (coincides with audit 1's R2); R2 (l. 100)
   "same paragraph" → "preceding paragraph". Optional O1–O7 (O7: Theorem E for weights bounded above and below). Reviser launched.
+- 2026-12-07 00:48 PT: revisions applied (`REVISIONS.md`): required audit 1 R1 (l. 111 reworded, (R3) unchanged, every use of the classes checked), audit 1
+  R2 merged with audit 2 R1 (ll. 103, 107, 231, plus the same phrase in Remark 5.5), audit 2 R2 (l. 100); optional applied: audit 1 O1, O3–O6 and audit 2 O1–O3,
+  O5–O7; declined: audit 1 O2 and audit 2 O4 (reasons given); flagged strengthenings: Prop. 4.2 with 2/d, and the new Remark 7.6 (Theorem E also for weights
+  bounded below, B + 1); clean build (three passes, no warnings, boxes or undefined references), metadata and acknowledgment unchanged, `check_constants.py`
+  unaffected (rerun identical); main.tex md5 a4c64725207ee0f67f8387c6a9cbc71e, main.pdf md5 69db8f08bf549512e0018b2c69854ac8 (19 pp.). Awaiting
+  confirmation by both auditors.
 

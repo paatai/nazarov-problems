@@ -24,7 +24,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 - dirichlet-convex (N137): writer running (bc-b2ae2859…).
 - two-point-bellman (N209): paper written (11 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (00:34, 00:36 PT; all beyond-the-list items blind-checked, VALID or VALID WITH FIXES; wording fixes); reviser running (bc-7329ed6f…).
 - random-sparse-zygmund (N233): paper written (17 pp.; 00:24 PT); paper audits 1, 2 running (bc-8fa68ab2…, bc-f528a4a5…); 8 beyond-the-list items split for blind checks.
-- green-potential (N006): paper written (18 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (00:24, 00:26 PT; all 12 beyond-the-list items blind-checked VALID; wording fixes only); reviser running (bc-059a66ef…).
+- green-potential (N006): paper (19 pp. after revision); paper audits 1, 2: PASS WITH MINOR REVISIONS; revisions applied (00:49 PT; main.tex md5 a4c64725…; flagged strengthenings: Prop. 4.2 constant 2/d, new Remark 7.6 (Theorem E for weights bounded below, B + 1)); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with

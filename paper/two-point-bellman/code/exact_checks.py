@@ -385,13 +385,13 @@ def section2():
     P = points(n)
     line(f"dimension n = {n}, number of points = {len(P)}")
     assert all(len(G[x]) == n + 1 for x in P)
-    # constraints E[G_j | F_j] = E[d_j f | F_j], j = 1..n
+    # constraints E[G_j | F_j] = E[partial_j f | F_j], j = 1..n
     for j in range(1, n + 1):
-        dj = partial(f, n, j - 1)
+        pj = partial(f, n, j - 1)
         lhs = cond_exp({x: G[x][j] for x in P}, n, j)
-        rhs = cond_exp(dj, n, j)
+        rhs = cond_exp(pj, n, j)
         assert all(lhs[x] == rhs[x] for x in P), j
-    line("constraints E[G_j|F_j] = E[d_j f|F_j] for j = 1..10: all hold exactly")
+    line("constraints E[G_j|F_j] = E[partial_j f|F_j] for j = 1..10: all hold exactly")
     Ef = avg([f[x] for x in P])
     line(f"E f = {Ef}")
     assert Ef.is_zero()
@@ -434,21 +434,21 @@ def section3():
     line(f"(5/4-3/2)U^2+UW-(3/2)W^2 = -(U/2-W)^2 - W^2/2 : {e1 == 0}")
     line(f"(4/3-3/2)U^2+UW-(3/2)W^2 = -(U-3W)^2/6       : {e2 == 0}")
     assert e1 == 0 and e2 == 0
-    # dyadic spikes g = p + K(2^k 1_{A_k} - 1), K = |p| + 1
+    # dyadic spikes g = p + R(2^k 1_{A_k} - 1), R = |p| + 1
     for c in (Fr(5, 4), Fr(4, 3)):
         for p in (Fr(-1), Fr(0), Fr(1, 2), Fr(2)):
-            K = abs(p) + 1
+            R = abs(p) + 1
             row = []
             for k in range(2, 9):
                 P = points(k)
-                g = {x: p + K * ((2 ** k if all(v == 1 for v in x) else 0) - 1) for x in P}
+                g = {x: p + R * ((2 ** k if all(v == 1 for v in x) else 0) - 1) for x in P}
                 S2 = square_fn_sq(g, k)
                 assert avg([g[x] for x in P]) == p
                 val = avg([c * max(g[x], 0) ** 2 - S2[x] for x in P])
                 gp = avg([max(g[x], 0) ** 2 for x in P])
                 gm = avg([max(-g[x], 0) ** 2 for x in P])
                 assert val == (c - 1) * gp - gm + p * p
-                assert val >= (c - 1) * K * K * 2 ** (k - 2) - (2 * abs(p) + 1) ** 2
+                assert val >= (c - 1) * R * R * 2 ** (k - 2) - (2 * abs(p) + 1) ** 2
                 row.append(str(val))
             line(f"c={c}, p={p}: E[c g_+^2 - S(g)^2] for k=2..8: " + ", ".join(row))
     # cube examples
