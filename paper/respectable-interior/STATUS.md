@@ -82,3 +82,9 @@ topics; "weird"/"respectable" only in BNP and CLY) follows `audit_hostile.md` §
 
 ## Status
 **DRAFT — awaiting two independent paper audits.**
+
+## Audits
+- 2026-12-06 22:34 PT: paper audit 1 (bc-c7298059…) and paper audit 2 (bc-b9e02b9d…) launched (time box ~2.5 h). Blind checks of the statements beyond the
+  verified list: audit 1 re-derives Lemma 7.1 / Prop. 7.2 / Remark 7.3 (order > k) and Prop. 8.2 (L^∞ partial result); audit 2 re-derives Lemma 9.1 / Prop. 9.2
+  (block family) and gives a second reading of Props. 7.2, 8.2.
+

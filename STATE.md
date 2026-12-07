@@ -21,7 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), zygmund-union (16).
 
 ## Papers in progress
-- respectable-interior (N152): writer running (bc-e1dcad73…).
+- respectable-interior (N152): paper written (16 pp.); paper audits 1, 2 running (bc-c7298059…, bc-b9e02b9d…).
 - turan-small-sets (N234): writer running (bc-62c87a13…).
 - bellman-bump (N022): paper written (13 pp.); paper audits 1, 2 running (bc-b85dd173…, bc-6ecec683…).
 - polygon-lebesgue (N135, N136): paper written (20 pp.); paper audits 1, 2 running (bc-4a063836…, bc-feae83e6…).
@@ -62,7 +62,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - respectable-interior (P045-Q1 / N152, interior of the respectable matrix functions in L^p; is diag(z̄, 0) interior?): constructor A claims a FULL
   answer NO (19:19 PT): weird functions are dense in L^p (Möbius concentration V_r of a weird W decouples from any fixed Φ), so the respectable set has
   empty interior and diag(z̄, 0) is not interior; BNP's relative claim holds with radius 1/2; L^∞-topology version open. Hostile: no fatal error,
-  new AFAWCT (20:05 PT); blind VALID ⇒ **N152 SOLVED (answer no)** (21:41 PT). Paper writer running (bc-e1dcad73…).
+  new AFAWCT (20:05 PT); blind VALID ⇒ **N152 SOLVED (answer no)** (21:41 PT). Paper written (16 pp.); paper audits running.
 - green-potential (P011-Q3 / N006, necessity of the Green-potential conditions for the two-weight Hilbert transform): constructor A claims answer NO
   (20:22 PT): only (8.1) is necessary; (8.2), (8.3), M ≤ Cw, N ≤ Cv fail for smeared atoms (also with w, v > 0 a.e.); (8.4) fails for an a.c. version
   of the Lacey–Sawyer–Uriarte-Tuero Cantor pair (arc-supported weights; via the 2014 characterisation); open: (8.4) for a.e.-positive or doubling
