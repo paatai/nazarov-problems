@@ -5,7 +5,7 @@ For B = [[alpha, beta], [conj(beta), 1 - alpha]], alpha = 1/2 + a cos(2 theta), 
 Reported: the residuals of the two factorizations; the LOWER bound h_asc for ||H_U : H^q -> H^2_-|| from multi-start
 ascent over vector polynomials of degree < K (best value and spread over the starts, for two values of K); for p = 4 also
 the dual lower bound and the primal upper bound for d_U (exact value 1).
-Run:  python3 weird_U.py > weird_U.txt      (single core, about one minute)
+Run:  python3 weird_U.py > weird_U.txt      (single core, a few seconds)
 """
 import os
 import time

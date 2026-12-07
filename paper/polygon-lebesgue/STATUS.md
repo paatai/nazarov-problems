@@ -108,7 +108,7 @@ experiments (A)–(D) = Tables 1–3 and the inhomogeneous runs quoted in §8. A
 evidence; none is used in a proof.
 
 ## Status
-**Revisions applied, awaiting confirmation by both auditors.** Both paper audits: PASS WITH MINOR REVISIONS, no mathematical error.
+**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 ae06bf84…, main.pdf md5 2f104c7e…; `REVISIONS.md`).
 All required changes (audit 1 R1–R3, audit 2 R1–R3) are applied; of the optional suggestions, audit 1 O1–O4 and audit 2 O1, O3, O5
 are applied and audit 1 O5 and audit 2 O2, O4, O6 are declined, with reasons, in `REVISIONS.md`.
 
@@ -129,3 +129,4 @@ are applied and audit 1 O5 and audit 2 O2, O4, O6 are declined, with reasons, in
   boundary quantities; granting it, Question 9.3 is settled for a single slope of exponent > 2 (conditional remark).
 - 2026-12-06 23:07 PT: revisions applied (`REVISIONS.md`): all required changes of both audits, merged where they coincide (Lemma 7.5 hypothesis λ ≥ max(3, 5/(b_Γ − a_Γ)); [NP] §3 proofs cited per item, lines 739–781, 785–807, 811–834; NP's formula at lines 1269–1279 credited at l. 136 and l. 791, with what Corollary 7.8 adds; a conditional remark on NP's Proposition 2 II after Question 9.3), audit 1 O1–O4 and audit 2 O1, O3, O5 applied, audit 1 O5 and audit 2 O2, O4, O6 declined. main.tex md5 ae06bf84… (945 lines), main.pdf md5 2f104c7e… (20 pp., unchanged); clean three-pass build. Awaiting confirmation by both auditors.
 - 2026-12-06 23:17 PT: paper audit 1 re-review (round 1, md5 ae06bf84…): **PASS** — its R1–R3 and audit 2's R1–R3 applied correctly (NP line ranges match the draft; the paper says exactly what Corollary 7.8 adds; the Proposition 2 II remark is clearly conditional; every use of Lemma 7.5 meets its new hypothesis); optional changes correct, no new unconditional claim; clean build, PDF current, metadata and writing rule fine. Paper audit 2 re-review pending.
+- 2026-12-06 23:21 PT: paper audit 2 re-review (round 1, md5 ae06bf84…): **PASS** — both audits' required changes applied correctly (the Lemma 7.5 hypothesis, every use checked; the [NP] line ranges; the credit for NP's formula; the wording after Corollary 7.8; the conditional remark after Question 9.3); applied optional changes correct, declined ones soundly reasoned, no new unconditional claim; clean three-pass build, PDF current, metadata and writing rule fine. Status: **FINAL** (passed two independent paper audits).

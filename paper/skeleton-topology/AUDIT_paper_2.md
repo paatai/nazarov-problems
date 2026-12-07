@@ -404,3 +404,109 @@ and also the vector field −∇U_g (§2 l. 239 writes X for the field). Both us
 - **O6 (`STATUS.md` l. 13).** "The only mention of companies or software agents …" names nothing, so it does not violate the
   writing rule. A neutral phrasing such as "The only acknowledgment line is the required last line before the
   bibliography" avoids the topic altogether.
+
+## Re-review (round 1)
+Version checked: `main.tex` md5 d61296e397c14a767cc92e4972ea05ec (971 lines), `main.pdf` md5 16e0ddf2c1b32644e2eeed12c7da96ab
+(25 pp.), compared with the audited `main.tex` md5 11120c19…. I read `REVISIONS.md`, `AUDIT_paper_1.md` (now allowed) and
+`STATUS.md`. Date: 2026-12-07, about 07:20 UTC. Scratch work: `/tmp/audit2_rr`; at most 2 cores; no git write command.
+
+Exactly 28 lines of `main.tex` changed, all inside existing lines: ll. 124, 128, 282, 351, 353, 377, 382, 385, 391, 408, 415,
+442, 456, 461, 465, 471, 473, 498, 500, 570, 588, 631, 642, 656, 694, 787, 830, 843. Each change is listed in `REVISIONS.md`.
+`code/` is unchanged since the audited version.
+
+### 1. My required changes R1–R6
+- **R1 (l. 694): applied correctly.** The remark now uses Ψ(z) = z − a₀ + o(|z − a₀|) and DΨ(z) = I + o(1). The added clause is
+  also correct. The argument of Ψ(a₀ + εe^{it}) is strictly increasing with total increase 2π, so the Jordan curve
+  Ψ(∂D(a₀,ε)) is a polar graph r(φ)e^{iφ}, r continuous and positive, and its interior is star-shaped with respect to 0. Ψ maps
+  D ∩ D(a₀,ε) onto the part of that interior in Σ(A), a union of radial segments over the interval A, which is connected. It
+  maps D ∩ ∂D(a₀,ε) onto an arc of t-length θ(1 + o(1)).
+- **R2 (l. 442): applied.** Only ν₁ remains; ν₂ occurs nowhere.
+- **R3 (ll. 415, 461), reconciled with audit 1's R5: applied correctly.** I checked the argument step by step.
+  - Step 1 now takes η ∈ (0, 1/4). If δ_j(s) does not end at a zero in F, it has a point at distance more than 4η from 𝓑_g,
+    so the first point y_{s,j} at distance exactly 4η is well defined. The arc from s to y_{s,j} lies in the closed
+    4η-neighbourhood of 𝓑_g ⊂ D(0,R₀), hence in D(0,R₀+1) because 4η < 1. It is a finite-time piece of a gradient curve, so
+    it contains no zero of g.
+  - In the proof of Lemma 5.2(b),(c), p_{s,j} comes before y_{s,j} on δ_j(s), because the arc from s to p_{s,j} lies in
+    Q_s ⊂ D(s,η). The arc A from p_{s,j} to y_{s,j} (in case (b), to z₁ ∈ int D_a ∖ {a}) is compact, zero-free and contained
+    in D(0,R₀+1). So it has a compact neighbourhood N″ ⊂ D(0,R₀+1) ∖ 𝒵_g on which X_f → X_g in C¹ (l. 408) and X_g is
+    Lipschitz.
+  - The Gronwall estimate (5.1) at l. 408 is stated for an arbitrary set, so it applies on N″. Let T be the time along A. For
+    κ and |p − p_{s,j}| small (the latter through ν in (S)), the f-orbit stays within dist(A, ∂N″) of A up to time T. So it
+    stays in N″ and ends within any prescribed distance of the endpoint of A.
+  - In case (b) the f-orbit then enters D_a and terminates at a(f) by (Z). In case (c) it passes within η of y_{s,j}, so at
+    distance more than 3η > 2η from 𝓑_g. That is the unchanged statement of Lemma 5.2(c), and its only use (l. 481, leaving
+    U_η) needs only distance more than η.
+  - The new symbols y_{s,j}, A and N″ occur only at ll. 415 and 461 and clash with nothing in §5.
+- **R4 (ll. 498, 500): applied with audit 1's construction instead of my cut-edge argument; correct.**
+  - λ₀ starts at a point of a circle ∂D_m on the boundary of the unbounded component W of the complement of
+    Γ′ ∪ λ₁ ∪ … ∪ λ_k. It runs in W to the first point R₁ω of {|z| = R₁}, a circle inside W because
+    Γ′ ∪ λ₁ ∪ … ∪ λ_k ⊂ D(0,R₁), and then radially to p_∞. Every point before R₁ω has modulus below R₁, and the modulus
+    increases along the radial part. So |z| < |p_∞| for every other point of Γ′ ∪ λ₀ ∪ … ∪ λ_k.
+  - The ray {tp_∞ : t > 1} misses Γ_g ⊂ 𝓑_g ⊂ D(0,R₀), Γ_f ⊂ closure(U_η) ⊂ D(0,R₀+η) (Lemma 5.3), the added arcs in the
+    disks D_m, and all λ_l. Together with ∞ it is a connected set in one face of Γ_g⁺, and also of Γ_f⁺, and p_∞ lies in its
+    closure. So the unique face at the degree-one vertex p_∞ is the face containing ∞, in both graphs.
+- **R5 (l. 282): applied correctly.** The text now says the face meets one of the two components of D(p,ρ) ∖ e for some p ∈ e
+  and small ρ, so it is one of the faces on the two sides of e.
+- **R6 (l. 124 and §5): applied correctly.** The set is now 𝓑_g at every occurrence I listed: ll. 124, 128, 382, 385, 391,
+  408, 415 (three), 456, 465, 471 and 473. The new text adds five more occurrences: two at l. 415, two at l. 461 and one at
+  l. 500. Every remaining X_g and X_f denotes a vector field (ll. 385, 408, 423–447, 461), and \mathcal B has no other use.
+
+### 2. Audit 1's required changes as applied
+- **R1 (l. 353, the edges at m_in): correct.** A separatrix that ascends from m ∈ Ω stays in Ω, because Ω is invariant. Its
+  saddle t is either s, in which case the separatrix is σ_in, or a saddle in Ω whose edge lies in Ω. So the darts at m in K
+  and in H correspond, and deg(m) = deg_H(m) = 1.
+- **R2 (l. 377, Remark 4.3): correct.** Γ₀ is now required to have no isolated vertices, and a finite subgraph of K is
+  defined as a finite union of closed edges with the vertices on it. The added hypothesis weakens the remark.
+- **R7 (l. 631, concavity): correct.** From φ(β) = tanh β − 4Σ d_n sinh(2nβ) − 2β/κ² (l. 629),
+  φ″(β) = −2 tanh β/cosh²β − 16Σ n² d_n sinh(2nβ), which is negative for β > 0 because d_n > 0. Since d_n ~ pⁿ with
+  p = e^{−π√3}, the series and its termwise derivatives converge locally uniformly exactly for |β| < π√3/2 ≈ 2.72. That range
+  contains [0, b₀], b₀ = π/(2√3) ≈ 0.907, and it is also the range of validity of (6.1).
+- **R8 (ll. 642, 656, Lemma 6.7): correct.**
+  - The lemma now requires p₁, …, p_k to be pairwise incongruent modulo Λ, which makes the zeros simple. The proof is
+    unchanged, and periodicity does not need the new hypothesis.
+  - The only application is at l. 656: g_△ with p = c(1+τ)/6, k = 2 and A = 2π. There the hypothesis is checked: 2p =
+    c(1+τ)/3 ∉ Λ, because 1 and τ are linearly independent over ℝ and 1/3 ∉ ℤ.
+  - `code/cert_tilings.py` cites Lemma 6.7 only for the quasi-period formula, which is unchanged.
+- Audit 1's R3, R4, R5 and R6 coincide with my R6, R2, R3 and R4 (part 1 above).
+
+### 3. Optional changes
+- Applied; all are correct, and none adds a mathematical claim:
+  - audit 1 O2 (l. 570): A* = {z̄ : z ∈ A}, used consistently.
+  - audit 1 O5 (l. 351): "as in the proof of Theorem 1.4(c)" is the right reference.
+  - my O1 (l. 843; I had cited it as l. 845): the new justification is correct. The two faces bounded by two edges are Jordan
+    domains. The third marked face has a connected complement in the sphere: the closed exterior of the triangle together with
+    the closed disk bounded by the two outer edges from m to v, two connected sets meeting at m. So the face is simply
+    connected, which is (T2). Every edge lies on a cycle, so there is no cut edge.
+  - my O2 (l. 830), O3 (l. 787), O4 (l. 588) and O6 (`STATUS.md` l. 13) are applied as I suggested.
+- Declined with reasons in `REVISIONS.md`: audit 1 O1, O3, O4 and O6, and my O5. All were optional, and the reasons are
+  acceptable.
+- No new mathematical claim was added. The only changed statements are Lemma 6.7 and Remark 4.3, each gaining a hypothesis,
+  which weakens them. The new sentences at ll. 353, 694 and 843 justify existing claims, and I checked each of them.
+- `STATUS.md` is accurate: the md5 line, the table rows, and the counts of seven optional suggestions applied and five
+  declined.
+
+### 4. Build, metadata and writing rule
+- Three pdflatex passes of the revised `main.tex` in `/tmp/audit2_rr/build` exit with code 0. The log has no warnings, no
+  undefined references or citations, and no over- or underfull boxes. The output has 25 pages and 507363 bytes.
+- The committed `main.pdf` is current. It has the same size and identical pdftotext output, and the binaries differ only in
+  CreationDate, ModDate and /ID.
+- pdfinfo shows Author "Curated by Paata Ivanisvili", empty Creator and Producer, and the correct title. The folder contains
+  no auxiliary files.
+- Writing rule: I scanned `main.tex`, the PDF text, `STATUS.md` and `REVISIONS.md` case-insensitively for names of companies,
+  labs, products and agents and for email domains. The only hit is the required acknowledgment line, which is unchanged
+  (l. 875) and is still the last line before the bibliography. `STATUS.md` (since its first version) and `REVISIONS.md` name
+  the DOI registration agency. It is a not-for-profit registry, not a technology company or AI lab, so I do not count this as
+  a violation.
+
+### Optional remarks (not required)
+- l. 408: the Gronwall estimate is stated for "a set N′", the letter later fixed for N_η ∖ ⋃ int D_a (l. 415). Writing "a set
+  N" there would make "applied on N″" at l. 461 read more naturally.
+- l. 588: DLMF §20.2(iv) gives the zero set of θ₁. Simplicity follows from (6.1), through the term cot u, together with
+  20.2.6, or from the product 20.5.1. This is not an error; the old locator did not give simplicity either.
+- `STATUS.md` l. 128 says that only Lemma 6.7 gains a hypothesis; Remark 4.3 gains one too, as `REVISIONS.md` ll. 20–22 says.
+  Writing "the DOI metadata" instead of the agency's name in `STATUS.md` and `REVISIONS.md` would remove any doubt about the
+  writing rule.
+
+### Verdict (round 1)
+**PASS.** All required changes of both audits (my R1–R6, audit 1's R1–R8) are applied correctly. The optional changes are
+correct, no new mathematical claim was added, and the build, metadata and writing rule check out. No required change remains.

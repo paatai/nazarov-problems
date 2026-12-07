@@ -25,7 +25,10 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Lebesgue constants of two-dimensional Fourier sums over polygons).\\
 \textbf{Source:} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian; zbMATH 0846.42009, where it is titled ``\ldots double Fourier sums over rectangles''; catalogued also as P008); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~4, 663--680; no arXiv version \cite{NP}. \S2 (``The formulation of the main proposition''), after the Proposition.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes, $\omega=\Omega=2/\pi^3$; indeed
+$I_\lambda(\alpha)/\log^2\lambda\to2/\pi^3$ for every irrational $\alpha$ of irrationality exponent~$2$, and for irrational $\alpha$ the
+limit exists if and only if the exponent is~$2$; paper final (passed two independent paper audits) --- see the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -57,7 +60,35 @@ Let $\omega$ and $\Omega$ be the almost-everywhere constant values of $\varlimin
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: yes, $\omega=\Omega=2/\pi^3$.} Let $\alpha$ be irrational with continued fraction convergents $p_n/q_n$, let $A_n$ be the largest of its first $n$ partial
+quotients, and let $\mu(\alpha)$ be its irrationality exponent ($\mu(\alpha)=2$ for almost every $\alpha$ and for every $\alpha$ with
+bounded partial quotients, such as the golden ratio). (Theorem~1.3 of the paper) There is an absolute constant $C$ such that for
+$\lambda\ge8$ and $2\le q_n\le\lambda<q_{n+1}$,
+\[
+\Bigl|I_\lambda(\alpha)-\frac2{\pi^3}\Bigl(\log^2\lambda-\log^2\frac{\lambda}{q_n}\Bigr)\Bigr|\le C\log\lambda\,\bigl(\log\log\lambda+\log(A_n+2)\bigr).
+\]
+(Corollary~1.4) Hence $I_\lambda(\alpha)/\log^2\lambda\to2/\pi^3$ whenever $\mu(\alpha)=2$; together with item~4) of \cite{NP}, the
+limit exists if and only if $\mu(\alpha)=2$; for bounded partial quotients $I_\lambda(\alpha)=\frac2{\pi^3}\log^2\lambda+O(\log\lambda\log\log\lambda)$. Since $\mu(\alpha)=2$ for almost every $\alpha$, $\omega=\Omega=2/\pi^3$ (in
+the normalization of \cite{KLi21} the common value is $4/\pi^2$). For the triangle this gives
+$L_\lambda(W_\alpha)/\log^2\lambda\to8/\pi^3$ for almost every $\alpha$; see N135.
+
+\noindent\emph{Open:} the values of $\omega(\alpha)$ and $\Omega(\alpha)$ for individual $\alpha$ with $\mu(\alpha)>2$. The paper
+asks (Question~9.2), with a heuristic but no proof, whether the main term acquires the extra term
+$-\frac2{\pi^3}\sum_{m<n}\log^2(q_{m+1}/q_m)$, which would determine $\omega(\alpha)$ and $\Omega(\alpha)$ for every $\alpha$.
+\end{quote}
+Mechanism: by \cite[\S3]{NP} the sawtooth sum for $\alpha$ is close in $L^1$, up to $O(\log\lambda)$, to the sum for a convergent
+$p_n/q_n$, which is an explicit combination of the Dirichlet kernel and its translates by the points $\{kp_n/q_n\}$, $0<|k|\le q_n/2$,
+with weights of modulus about $1/(2\pi|k|)$. The new ingredient is the asymptotics of the $L^1$ norm of every such combination, with
+arbitrary unimodular phases, under a separation condition that convergents satisfy: each kernel dominates on a small window around its
+centre, where it contributes about $\frac4{\pi^2}|w_k|\log(\lambda\rho_k)$, and a weak-type estimate, derived from a periodic form of
+Boole's identity, controls the rest.
+
+Audit record: \texttt{targets/polygon-lebesgue/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, \emph{On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with
+irrational slopes} (\texttt{paper/polygon-lebesgue/main.pdf}; paper final, passed two independent paper audits). The same paper answers N135.
 
 \begin{thebibliography}{99}
 \bibitem{NP} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~4, 663--680.

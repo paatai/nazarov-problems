@@ -425,3 +425,139 @@ All are local; none changes a statement of a theorem, proposition or corollary.
 - **O5 (l. 351).** "as in the proof of part~(c)" could read "as in the proof of Theorem~\ref{thm:structure}(c)".
 - **O6 ([Hat25]).** Add the DOI 10.4171/JST/569. I confirmed volume 15, year 2025, pages 1367–1382 and the title,
   but not the issue number "no. 3".
+
+## Re-review (round 1)
+
+Re-reviewer: PAPER AUDITOR 1. **Status: COMPLETE** (2026-12-07, 07:05–07:25 UTC).
+
+Version checked: `main.tex` md5 d61296e397c14a767cc92e4972ea05ec (971 lines), `main.pdf` md5
+16e0ddf2c1b32644e2eeed12c7da96ab (25 pp.), as committed in e6c7750. Both files were unchanged during the re-review
+(re-checked at 07:20 UTC). I compared them with the audited version (`main.tex` 11120c19…, `main.pdf` f76aa724…, commit
+704be79). I read `REVISIONS.md` in full and the required and optional changes of `AUDIT_paper_2.md`, which I may now open.
+
+Scope of the revision: a word-level diff of the two `main.tex` files changes exactly the lines 124, 128, 282, 351, 353,
+377, 382, 385, 391, 408, 415, 442, 456, 461, 465, 471, 473, 498, 500, 570, 588, 631, 642, 656, 694, 787, 830 and 843.
+Every one of them is listed in `REVISIONS.md`, and `REVISIONS.md` lists no change that the diff does not show. Since
+round 1 only `main.tex`, `main.pdf` and `STATUS.md` changed, and `REVISIONS.md` was added; `code/` is unchanged.
+
+**VERDICT: PASS.** All required changes of both audits are applied correctly, and the revision introduces no error and
+no new mathematical claim. Two optional notes (N1, N2) follow at the end.
+
+### 1. My required changes R1–R8
+
+- **R1 (l. 353): applied verbatim, correct.** The new sentence uses the paper's convention that ascending separatrices
+  start at local maxima (l. 81, and the definition of deg(m) at l. 84).
+- **R2 (l. 377): applied, correct.** "without isolated vertices" removes the degenerate case. The rest of the remark
+  is unchanged and correct.
+- **R3 (together with audit 2's R6): applied, correct.**
+  - The set is now $\mathcal B_g$ at l. 124, 128, 382, 385 (second occurrence), 391, 408 (first), 415 (five times,
+    counting the new text), 456, 461 (twice, new text), 465, 471, 473 and 500.
+  - Every remaining $X_g$ or $X_f$ (l. 385 first, 408, 410, 423, 426, 430, 433, 439, 445, 447, 461) is the vector field.
+    No macro conflicts, and \mathcal B is used for nothing else.
+  - Correction to my round-1 list: I counted the first $X_g$ at l. 408 ("Fix $R_0$ with $X_g\subset D(0,R_0)$") as a
+    field occurrence. It is the set, and the revision correctly renamed it.
+- **R4 (l. 442): applied, correct.** ν₂ is gone, and only ν₁ is announced.
+- **R5 (l. 415 and l. 461, reconciled with audit 2's R3): applied, correct. I checked the argument line by line.**
+  1. Step 1 now takes η ∈ (0, 1/4). It requires every δ_j(s) that does not terminate in F to contain a point at
+     distance more than 4η from $\mathcal B_g$. This is possible: δ_j(s) ∩ $\mathcal B_g$ = ∅ by Lemma 5.1(iii), and
+     there are finitely many pairs (s, j).
+  2. The point y_{s,j} (the first point of δ_j(s) at distance exactly 4η) exists by continuity of the distance along
+     δ_j(s), which starts at s ∈ $\mathcal B_g$.
+  3. The arc from s to y_{s,j} lies in the closed 4η-neighbourhood of the compact set $\mathcal B_g\subset D(0,R_0)$,
+     hence in D(0, R₀+1) because 4η < 1. It contains no zero of g, being a piece of a regular orbit of X_g.
+  4. In the proof of Lemma 5.2(c), y_{s,j} lies beyond p_{s,j}: the arc from s to p_{s,j} lies in
+     Q_s ⊂ Q̂_s ⊂ D(s, η) (Step 3, l. 426, 436), at distance less than η from $\mathcal B_g$. The new parenthesis
+     says exactly this. So the forward g-orbit of p_{s,j} reaches y_{s,j} in finite time in case (c), and reaches a
+     point z₁ ∈ int D_a ∖ {a} in finite time in case (b), since it terminates at a.
+  5. The arc A from p_{s,j} to z₁ or to y_{s,j} is compact and avoids 𝒵_g. So it has a compact neighbourhood
+     N″ ⊂ D(0, R₀+1) ∖ 𝒵_g, which depends only on g and on choices made before f. On N″, X_f → X_g in C¹ (l. 408), and
+     X_g is Lipschitz.
+  6. Apply (5.1) on N″ with the usual continuation argument: the f-orbit cannot leave N″ while the bound stays below
+     dist(A, ℂ ∖ N″). Hence, for f close to g and p close to p_{s,j}, the forward f-orbit of p passes within any
+     prescribed distance of the endpoint of A.
+  7. In case (b) the f-orbit enters int D_a and terminates at a(f) by (Z). In case (c) it passes within η of y_{s,j},
+     hence through a point at distance more than 4η − η = 3η > 2η from $\mathcal B_g$. This is what the unchanged
+     statement of Lemma 5.2(c) (l. 456) asserts.
+  8. Shrinking η to (0, 1/4) affects no other step: N_η and N′ ⊂ D(0, R₀+1/2), U_η, the disks of radius less than η,
+     and Q̂_s ⊂ D(s, η) are all used only through their defining properties.
+
+  The argument is complete, and ε still depends only on g and on the constants fixed before f.
+- **R6 (l. 498 and l. 500; this is audit 2's R4 in its alternative form): applied, correct.**
+  - l. 498 now chooses p_∞ with |z| < |p_∞| for every z ≠ p_∞ in Γ′ ∪ λ₀ ∪ … ∪ λ_k. The existence argument (run
+    inside the unbounded component to the first point of a circle {|z| = R₁}, then radially outward) is correct.
+  - At l. 500 the ray {t p_∞ : t > 1} has modulus greater than |p_∞| > R. It therefore misses
+    Γ_g ⊂ $\mathcal B_g$ ⊂ D(0, R), Γ_f ⊂ Ū_η ⊂ D(0, R), the added arcs in the disks D_m ⊂ D(0, R), and the connectors
+    λ₀, …, λ_k.
+  - Hence the unique face at p_∞ is unbounded in Γ_g⁺, and likewise in Γ_f⁺; it is the face that contains ∞.
+- **R7 (l. 631): applied, correct.** The formula uses tanh β / cosh²β, which equals my tanh β · sech²β.
+  - The series converges exactly for 0 ≤ β < π√3/2, since d_n ~ pⁿ = e^{−π√3 n} and sinh(2nβ) ~ e^{2nβ}/2.
+  - The interval contains [0, b₀] (b₀ ≈ 0.907 < 2.72).
+  - Both terms of φ″ are negative for β > 0, because d_n = pⁿ/(1 − (−p)ⁿ) > 0.
+- **R8 (l. 642 and l. 656): applied, correct, and every application satisfies the new hypothesis.**
+  - In the paper, Lemma 6.7 is invoked only at l. 656: the triangular model, with k = 2, zeros ±p, p = c(1+τ)/6 and
+    A = 2π = kπ. The new sentence there checks the hypothesis: 2p = c(1+τ)/3 ∉ Λ = c(ℤ+τℤ), because 1/3 ∉ ℤ.
+  - `code/cert_tilings.py` also relies on the lemma. Its square and hexagonal models have one zero per cell
+    (k = 1, A = π), where the hypothesis is empty. Its triangular model uses ±c(1+τ)/6, as in the paper.
+
+### 2. Audit 2's required changes as applied
+
+- **R1 (l. 694): correct.** Definition 7.1 (l. 687) makes Ψ a C¹ diffeomorphism with DΨ(a₀) = I, so
+  DΨ(z) = I + o(1) as z → a₀.
+  - The t-derivative of arg Ψ(a₀ + εe^{it}) is 1 + o(1), uniformly in t. The total increase is a multiple of 2π equal
+    to 2π + o(1), hence exactly 2π. So every ray from 0 is met exactly once, and Ψ(D(a₀, ε)) is star-shaped with
+    respect to 0.
+  - This yields the three claims of the remark:
+    - the parameters t with argument in A form one interval of length θ/(1 + o(1)), which gives the arc of length
+      (θ + o(1))ε;
+    - Ψ(D ∩ D(a₀, ε)) = Σ(A) ∩ Ψ(D(a₀, ε)) is a union of radial segments over the connected arc A, hence connected;
+    - the directions tend to Ā because Ψ(z) = z − a₀ + o(|z − a₀|).
+  - The applied text goes slightly beyond audit 2's wording ("meets every ray", "star-shaped"). Both additions are
+    correct, and the connectedness claim uses them.
+- **R2 (= my R4), R3 (= my R5), R4 (= my R6) and R6 (= my R3):** see §1. The renaming covers audit 2's line list
+  exactly, plus the new text at l. 415, 461 and 500.
+- **R5 (l. 282): correct.** "meets one of the two components" is true, because for small ρ each component lies in a
+  single face.
+
+### 3. Optional changes
+
+- **My O2 (l. 570): correct.** $A^*=\{\bar z:z\in A\}$ is defined and then used in $A\cup A^*\cup(0,t_3)$.
+- **My O5 (l. 351): correct.** The reference now points to Theorem 1.4(c).
+- **My O1, O3, O4 and O6: not applied.** `REVISIONS.md` gives a reason for each, and all four were optional. For O6,
+  `REVISIONS.md` reports that the DOI record confirms the issue number; I did not re-check this.
+- **Audit 2's O1 (l. 843): correct.** The third marked face of Θ is the interior of the triangle minus the closed
+  disk bounded by the two outer m–v edges. That disk meets the triangle only at m, so the complement of the face in
+  the sphere is connected and the face is simply connected. The two digons are Jordan domains.
+- **Audit 2's O2 (l. 830): correct.** "which gives deg(m) − M(m) ≥ 1 whenever ℓ(m) ≥ 1" states accurately what
+  [Iva1, Lemma 7.5(iii)] gives.
+- **Audit 2's O3 (l. 787): correct.** It makes explicit that the disk {|ζ| < r} avoids the shortened polygonal arc.
+- **Audit 2's O4 (l. 588): correct locator.** I checked DLMF §20.2 online. §20.2(iv), "z-Zeros", gives the zero set
+  (m+nτ)π of θ₁, and 20.2.6 is the quasi-periodicity formula exactly as quoted. See N1.
+- **Audit 2's O5: not applied.** This is harmless.
+- **Audit 2's O6 (`STATUS.md`, now l. 14): applied.** The wording is neutral.
+- **No new mathematical claim.** Only two statements changed in substance: Lemma 6.7 and Remark 4.3 each gained a
+  hypothesis, which makes them weaker. Theorem 1.5 changed only by the renaming of the set. Every other change lies
+  inside a proof or a remark and justifies a claim that was already made.
+
+### 4. Build, PDF, metadata and writing rule
+
+- **Fresh build.** I ran pdflatex three times in /tmp on one core. The log has no warnings, no overfull or underfull
+  boxes, and no undefined or multiply defined references or citations. The PDF has 25 pages.
+- **The committed PDF is current.** It has the same size (507363 bytes) and identical `pdftotext` output. The 66
+  differing bytes lie only in CreationDate/ModDate and the trailer /ID.
+- **Metadata.** Author is exactly "Curated by Paata Ivanisvili", Creator and Producer are empty, and Title is the
+  paper's title. There is no XMP metadata stream. `\author` and `pdfauthor` are as the rule requires.
+- **Writing rule.**
+  - `main.tex` and the PDF text contain no company or product name except the required acknowledgment line (l. 875,
+    unchanged, the last line before the bibliography).
+  - `STATUS.md` and `REVISIONS.md` name no company, lab or product. They do name a not-for-profit DOI registry
+    (`STATUS.md` l. 88 and 91, already present in round 1; `REVISIONS.md` l. 158 and 214); see N2.
+
+### Optional notes (not required)
+
+- **N1 (l. 588).** DLMF §20.2(iv) lists the zeros of θ₁ but does not say they are simple. Simplicity follows from the
+  product formula, DLMF 20.5.1. Consider citing "§20.2(iv) and 20.5.1".
+- **N2.** If the project reads the writing rule strictly, replace the DOI registry's name in `STATUS.md` (l. 88, 91)
+  and `REVISIONS.md` (l. 158, 214) with a neutral phrase such as "the DOI metadata record". The registry is not a
+  technology company, AI lab or product, so I do not count this as a violation.
+
+**Final verdict (re-review, round 1): PASS.** No required change remains.

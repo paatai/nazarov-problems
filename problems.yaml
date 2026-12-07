@@ -2562,7 +2562,7 @@ problems:
   year: 1995
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: for the triangle W_α with α of irrationality exponent 2 (e.g. the golden ratio), L_λ(W_α)/log²λ → 8/π³ (the irrational side counts twice); equivalently lim I_λ(α)/log²λ = 2/π³, and for irrational α this limit exists iff the exponent is 2; polygons without parallel sides whose irrational slopes have exponent 2 have limit (2/π³)(sides + irrational sides) (this extension rests on the inhomogeneous asymptotics, hostile-checked, blind check pending)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: for the triangle W_α with α of irrationality exponent 2 (e.g. the golden ratio), L_λ(W_α)/log²λ → 8/π³ (the irrational side counts twice); equivalently lim I_λ(α)/log²λ = 2/π³, and for irrational α this limit exists iff the exponent is 2; polygons without parallel sides whose irrational slopes have exponent 2 have limit (2/π³)(sides + irrational sides) (this extension rests on the inhomogeneous asymptotics; hostile-checked, and re-derived blind in the paper audits); paper final'
   progress: full
   result: solved
   short_title: Lebesgue constants of polygonal Fourier sums with an irrational slope
@@ -2589,7 +2589,7 @@ problems:
   year: 1995
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: ω = Ω = 2/π³; indeed for every irrational α of irrationality exponent 2 (almost every α, e.g. the golden ratio) lim I_λ(α)/log²λ = 2/π³, and for irrational α the limit exists iff the exponent is 2'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: ω = Ω = 2/π³; indeed for every irrational α of irrationality exponent 2 (almost every α, e.g. the golden ratio) lim I_λ(α)/log²λ = 2/π³, and for irrational α the limit exists iff the exponent is 2; paper final'
   progress: full
   result: solved
   short_title: Almost-sure liminf and limsup of I_λ(α)/log²λ coincide

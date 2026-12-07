@@ -11,7 +11,8 @@ $L_\lambda=\int_Q|\mathcal D_\lambda|$, $\widetilde L_\lambda=\int_Q|\widetilde{
 
 **Answer to (P): NO.** The upper inequality fails with every absolute $C$: for every $C$ there is an ellipse $E$ centred at $0$ (axis-parallel)
 with $\lim_{\lambda\to\infty}L_\lambda(E)/\widetilde L_\lambda(E)>C$ (Corollary C). **[proved, §3–4]** The lower inequality holds with $c=1-o(1)$
-for convex polygons (Theorem A) and for $C^\infty$ convex domains of positive curvature (Theorem E); for general convex $W$ it is open (§7).
+for $C^\infty$ convex domains of positive curvature (Theorem E), for every convex $W$ whose boundary is a finite union of segments and $C^\infty$
+arcs of positive curvature with at least one arc (Theorem G), and, conditionally, for convex polygons (Theorem A); for general convex $W$ it is open (§7).
 
 | | statement | tag |
 |---|---|---|
@@ -20,6 +21,7 @@ for convex polygons (Theorem A) and for $C^\infty$ convex domains of positive cu
 | C | $E_{a,b}=\{x_1^2/a^2+x_2^2/b^2\le1\}$, $a\ge b$: $\max\{1,\,0.0864\log\frac a{2b}\}\le\lim_\lambda L_\lambda/\widetilde L_\lambda\le3.12+0.434\log^+\frac a{2b}$ | [proved] §4 |
 | D | every centred ellipse, semi-axes $a\ge b$: $1<\lim L_\lambda/\widetilde L_\lambda\le1.12+0.60\sqrt{a/b}$; if the minor axis has badly approximable slope, $\lim L_\lambda/\widetilde L_\lambda\ge c_v(a/b)^{1/4}$ | [proved] §5 |
 | E | $W$ convex, $\partial W\in C^\infty$, curvature $>0$, radii of curvature in $[\rho_{\min},\rho_{\max}]$: $\liminf L_\lambda/\widetilde L_\lambda\ge1$, $\limsup L_\lambda/\widetilde L_\lambda\le1+(\rho_{\max}/(\pi\rho_{\min}))^{1/2}$ | [proved, using the classical asymptotics (F4)] §6 |
+| G | $W\in\mathcal K$: $\partial W$ = finitely many segments and $C^\infty$ arcs of curvature $>0$, at least one arc (corners allowed): $\widetilde L_\lambda\asymp_W\lambda^{1/2}$, $\liminf L_\lambda/\widetilde L_\lambda\ge1$ | [proved, using (F4) locally] §6A |
 | F | every bounded measurable $W$, every $\lambda$: $\widetilde L_\lambda(W)\le\int_{[0,1)^2}L(\lambda W-\tau)\,d\tau$ | [proved] §7 |
 
 So the ratio $L_\lambda/\widetilde L_\lambda$ is controlled by the shape (curvature pinching, eccentricity) and by the arithmetic of the
@@ -334,8 +336,8 @@ Collecting: $\liminf\lambda^{-1/2}(L_\lambda-\widetilde L_\lambda)\ge-\big[C\var
 Choose $\varepsilon$, then $N_0$, then $\delta'$, then $\eta,\delta$. With (a), the ratio statement follows. $\square$
 
 So (P−) holds with $c=1-o(1)$ for every convex $W$ whose boundary consists of finitely many segments and $C^\infty$ arcs of positive curvature:
-unconditionally if there is at least one arc (Theorem G), conditionally on the polygon-lebesgue lemmas for polygons (Theorem A). The constant $1$ cannot be
-improved in this class (polygons with rational slopes, Theorem A).
+unconditionally if there is at least one arc (Theorem G), conditionally on the polygon-lebesgue lemmas for polygons (Theorem A). Among polygons the
+constant $1$ is optimal (rational slopes, Theorem A); whether it is attained in the limit by some $W\in\mathcal K$ is open (all computed examples have ratio $\ge1.08$).
 
 ## 7. Averaging remark, what is not proved, smallest missing lemma
 
@@ -343,28 +345,20 @@ improved in this class (polygons with rational slopes, Theorem A).
 $L(\lambda W-\tau)=\int_Q|\mathcal D^{(\tau)}|$. Then $\int_{[0,1)^2}e(\tau\cdot\xi)\mathcal D^{(\tau)}(\xi)\,d\tau=\sum_k\int_{[0,1)^2}\chi_{\lambda W}(k+\tau)e((k+\tau)\cdot\xi)\,d\tau=\widetilde{\mathcal D}_\lambda(\xi)$, so
 $\widetilde L_\lambda(W)\le\int_{[0,1)^2}L(\lambda W-\tau)\,d\tau$: the lower inequality holds with $c=1$ on average over lattice translates, for every $W$. (Elementary; likely folklore.)
 
-**Not proved.** (P−) for a general convex $W$. The two proofs above use different mechanisms: *separation* for polygons (the lattice
-correction $g_\lambda$ lives near lines where $\widetilde{\mathcal D}_\lambda$ is small, Prop. 12(a)) and *decorrelation* for curved boundaries (Theorem E(b)). Neither covers
-(1) boundaries mixing segments and curved arcs: Lemma S(b) fails as soon as $\partial W$ contains a segment of rational slope ($N_\varepsilon(\lambda)\gtrsim\lambda$ for every
-$\varepsilon$), although that part of $\mathcal D_\lambda-P_\lambda$ is concentrated on lines and has $L^1$ norm $O(\log\lambda)$; (2) boundaries with neither flat pieces nor curvature
-bounds (curvature measure singular, infinitely many sides, e.g. Podkorytov's domains with $L_\lambda\asymp\log^p\lambda$), where $\widetilde L_\lambda$ may lie anywhere
-between $\log^2\lambda$ and $\lambda^{1/2}$ and no asymptotics of $\widehat{\chi_W}$ is available.
+**Not proved.** (P−) for convex $W$ outside $\mathcal K\cup\{\text{polygons}\}$. Two mechanisms are available: *separation* for polygons (the lattice
+correction $g_\lambda$ lives near lines where $\widetilde{\mathcal D}_\lambda$ is small, Prop. 12(a)) and *decorrelation* for boundaries with curved arcs (Theorems E, G). Not covered:
+(1) *degenerate curvature at finitely many points* (e.g. $x^4+y^4\le1$, or a $C^1$ boundary with curvature $\to\infty$ at a point). Here still $\widetilde L_\lambda\asymp\lambda^{1/2}$; the
+arc count in Lemma G3 (van der Corput with $|f''|\ge r$) and Lemma G4 (non-degenerate stationary phase) fail only near the degenerate points, whose normal
+directions can be cut out like $S^1\setminus\Omega_{\delta'}$ if an analogue of Lemma G2 holds there. We expect this to be routine (higher-derivative van der Corput, Lemma G1), but it is not written.
+(2) *infinitely many sides or arcs, or curvature measure with a singular continuous part* (e.g. Podkorytov's domains with $L_\lambda\asymp\log^p\lambda$). Here $\widetilde L_\lambda$ may
+lie anywhere between $\log^2\lambda$ and $\lambda^{1/2}$, so the smoothing error $(\varepsilon\lambda)^{1/2}$ of Lemmas S, G3 is not negligible, and $\widehat{\chi_W}$ has no usable asymptotics.
 
-**Smallest missing lemmas (for (P−) on the class $\mathcal K$: $\partial W$ = finitely many segments and finitely many $C^\infty$ arcs of positive curvature).**
-For $W\in\mathcal K$ with at least one arc, $\widetilde L_\lambda\gtrsim\lambda^{1/2}$ is expected, while segments and corners should contribute $O(\log^2\lambda)$ to $\widetilde L_\lambda$ and to $L_\lambda$.
-The proof of Theorem E(b) then needs two inputs that are not available:
-- *(M1) smoothing with mixed boundary:* $\|\mathcal D_\lambda-P_\lambda\|_{L^1(Q)}=O(\varepsilon^{1/2}\lambda^{1/2})+o(\lambda^{1/2})$. Split $\mathcal D_\lambda-P_\lambda=\sum_k(\chi_{\lambda W}-g)(k)e(k\cdot\xi)$ into
-  the points within $\varepsilon$ of the arcs (count $\le C_W(\varepsilon\lambda+\lambda^{2/3})$ by the proof of Lemma S, then $L^2$) and those within $\varepsilon$ of the segments.
-  For a segment of rational slope the latter lie on $O(1)$ lattice lines with constant coefficients except $O(1)$ points near the ends, so the
-  $L^1$ norm is $O(\log\lambda)$. For an irrational slope the coefficients are $\psi(\operatorname{dist}/\varepsilon)$, a smooth function of $\{\alpha m+\theta\}$; an $O_\varepsilon(\log^2\lambda)$
-  bound should follow from Lemma 1-type expansions. Not written.
-- *(M2) transition directions:* uniform control of $\widehat{\chi_W}(r\omega)$ for $\omega$ whose stationary point $x(\pm\omega)$ is within $\delta$ of an endpoint of an arc
-  (Fresnel-type transition to a corner or a segment), in the form $\int_{\{\zeta:\ \omega_\zeta\ \delta\text{-close to a transition},\ |\zeta|\le\lambda\}}|\widehat{\chi_W}(\zeta)|\,d\zeta\le\omega(\delta)\lambda^{1/2}+o(\lambda^{1/2})$ with $\omega(\delta)\to0$.
-  Given (M1), (M2) and the ray argument (which uses only injectivity of $x$ on the arcs), the decorrelation proof of Theorem E(b) is expected to give
-  $\liminf L_\lambda/\widetilde L_\lambda\ge1$ on $\mathcal K$.
+**Smallest missing lemma (case (2)).** A smoothing estimate measured against $\widetilde L_\lambda$ rather than $\lambda^{1/2}$: for every convex $W$ and $\delta>0$ there are
+$\varepsilon>0$ and $\lambda_0$ with $\|\mathcal D_\lambda-P_\lambda\|_{L^1(Q)}\le\delta\widetilde L_\lambda$ for $\lambda\ge\lambda_0$, $P_\lambda$ as in Lemma S, possibly with an anisotropic, $\lambda$-dependent mollifier.
+Together with the decorrelation of the translates $n\ne0$ against $\operatorname{sign}\widetilde{\mathcal D}_\lambda$ (which in Theorems E, G comes from the ray argument) this would give (P−) with
+$c=1-o(1)$. The smallest concrete open case: a convex polygon with infinitely many vertices accumulating at one point.
 
-Evidence: Theorem A, Theorem E, Remark F, and every computed example has $L_\lambda>\widetilde L_\lambda$, including stadiums with long flat sides (§8).
-Outside $\mathcal K$ (no flat pieces and no curvature bounds) we have no mechanism.
+Evidence: Theorems A, E, G, Remark F, and every computed example has $L_\lambda>\widetilde L_\lambda$, including stadiums with long flat sides (§8).
 **Conjecture** (not claimed): $\liminf_\lambda L_\lambda/\widetilde L_\lambda\ge1$ for every convex $W$ with $0\in\operatorname{int}W$.
 
 ## 8. Numerical evidence [numerical]
@@ -399,7 +393,7 @@ at angle $0$ it reproduces the table above to $0.1\%$), output `limit_rot_out.tx
 linearly in $Y^{-1/2}$ from $Y=60,120$. $a/b=4$: formula $\widetilde\Lambda=2.5074$, $\Lambda=2.9199$ (ratio $1.1645$), extrapolated $2.5077$, $2.9206$;
 $a/b=16$: formula $2.9076$, $4.1421$ (ratio $1.4246$), extrapolated $2.9079$, $4.1518$ (ratio $1.428$). Same angle, axis-parallel comparison: $1.1485$, $1.2896$.
 
-Mixed boundary (not covered by Theorems A, E): stadium $\{|y|\le r,\ |x|\le\ell+\sqrt{r^2-y^2}\}$, $r=\lambda+0.37$, $\ell=\ell_0\lambda$ (two horizontal segments
+Mixed boundary (Theorem G applies to the dilations $\lambda W$; the computed family below differs from them by the bounded shift $0.37$ of the radius): stadium $\{|y|\le r,\ |x|\le\ell+\sqrt{r^2-y^2}\}$, $r=\lambda+0.37$, $\ell=\ell_0\lambda$ (two horizontal segments
 of length $2\ell$, two half-disc caps), code `code_A/stadium.py`, output `stadium_out.txt` ($\widetilde L$ by Gauss–Legendre in the angle; checked against the
 disc formula to $10^{-5}$ relative, oversampling $4$ vs $8$: $0.06\%$). $L/\widetilde L$ at $\lambda=20,40,80,160$: $\ell_0=0$ (disc): $1.096,1.092,1.091,1.090$;
 $\ell_0=0.3$: $1.101,1.094,1.095,1.093$; $\ell_0=1$: $1.103,1.096,1.095,1.092$; $\ell_0=3$: $1.100,1.091,1.090,1.088$. In every computed case $L_\lambda>\widetilde L_\lambda$.

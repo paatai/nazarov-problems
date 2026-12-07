@@ -25,7 +25,11 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Lebesgue constants of two-dimensional Fourier sums over polygons).\\
 \textbf{Source:} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian; zbMATH 0846.42009, where it is titled ``\ldots double Fourier sums over rectangles''; catalogued also as P008); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~4, 663--680; no arXiv version \cite{NP}. \S0 (Introduction), end of item~3).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes, for the triangle $W_\alpha$ with
+irrationality exponent $\mu(\alpha)=2$ (the golden ratio, almost every $\alpha$) $L_\lambda(W_\alpha)/\log^2\lambda\to8/\pi^3$, and
+every polygon with $s$ sides, no two of them parallel, whose $s'$ irrational slopes have exponent~$2$ has
+$L_\lambda/\log^2\lambda\to\frac2{\pi^3}(s+s')$; paper final (passed two independent paper audits) --- see the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -55,7 +59,44 @@ Is there a polygon $W$ with at least one side of irrational slope for which $\li
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: yes.} Let $\alpha$ be irrational with continued fraction convergents $p_n/q_n$, let $A_n$ be the largest of its first $n$ partial
+quotients, and let $\mu(\alpha)$ be its irrationality exponent ($\mu(\alpha)=2$ for almost every $\alpha$ and for every $\alpha$ with
+bounded partial quotients, such as the golden ratio). (Theorem~1.3 of the paper) There is an absolute constant $C$ such that for
+$\lambda\ge8$ and $2\le q_n\le\lambda<q_{n+1}$,
+\[
+\Bigl|I_\lambda(\alpha)-\frac2{\pi^3}\Bigl(\log^2\lambda-\log^2\frac{\lambda}{q_n}\Bigr)\Bigr|\le C\log\lambda\,\bigl(\log\log\lambda+\log(A_n+2)\bigr).
+\]
+(Corollary~1.4) Hence $I_\lambda(\alpha)/\log^2\lambda\to2/\pi^3$ whenever $\mu(\alpha)=2$; together with item~4) of \cite{NP}, the
+limit exists if and only if $\mu(\alpha)=2$; for bounded partial quotients $I_\lambda(\alpha)=\frac2{\pi^3}\log^2\lambda+O(\log\lambda\log\log\lambda)$.
+
+(Corollary~1.5) For $\alpha>0$ the limit $\lim_{\lambda\to\infty}L_\lambda(W_\alpha)/\log^2\lambda$ exists if and only if $\alpha$ is
+rational or $\mu(\alpha)=2$; it equals $6/\pi^3$ if $\alpha$ is rational and $8/\pi^3$ if $\mu(\alpha)=2$ (the rational-slope value
+$\frac2{\pi^3}\cdot3$ plus $\frac2{\pi^3}$ for the side of irrational slope). (Theorem~1.6) If $W$ is a polygon with $s$ sides, no two of
+them parallel, and its $s'$ sides of irrational slope all have slopes of irrationality exponent~$2$, then
+$L_\lambda(W)/\log^2\lambda\to\frac2{\pi^3}(s+s')$. This extension rests on an asymptotic formula for inhomogeneous sawtooth sums; it
+was hostile-checked and re-derived blind in the paper audits.
+
+\noindent\emph{Open} (Section~9 of the paper): whether the limit fails for every polygon without parallel sides that has a side of
+slope $\alpha$ with $\mu(\alpha)>2$ (yes for the triangle $W_\alpha$; when exactly one side has such a slope and the other irrational slopes have exponent~$2$,
+it would follow from part~II of \cite[\S6, Proposition~2]{NP}, whose proof there is an outline); polygons with parallel sides of irrational slope, e.g.\ a
+parallelogram two of whose sides have slope $\frac{1+\sqrt5}2$; and whether the error term is $O(\log\lambda)$ for bounded partial
+quotients.
+\end{quote}
+Mechanism: by \cite[\S3]{NP} the sawtooth sum for $\alpha$ is close in $L^1$, up to $O(\log\lambda)$, to the sum for a convergent
+$p_n/q_n$, which is an explicit combination of the Dirichlet kernel and its translates by the points $\{kp_n/q_n\}$, $0<|k|\le q_n/2$,
+with weights of modulus about $1/(2\pi|k|)$. The new ingredient is the asymptotics of the $L^1$ norm of every such combination, with
+arbitrary unimodular phases, under a separation condition that convergents satisfy: each kernel dominates on a small window around its
+centre, where it contributes about $\frac4{\pi^2}|w_k|\log(\lambda\rho_k)$, and a weak-type estimate, derived from a periodic form of
+Boole's identity, controls the rest. For polygons, an Euler--Maclaurin formula along the columns of $\lambda W$ splits the Dirichlet kernel into its
+continuous analogue, sawtooth sums attached to the sides and a remainder; the contributions of sides with different slopes are
+separated by the concentration property 5) of \cite{NP} and a shear inequality stated there.
+
+Audit record: \texttt{targets/polygon-lebesgue/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, \emph{On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with
+irrational slopes} (\texttt{paper/polygon-lebesgue/main.pdf}; paper final, passed two independent paper audits). The same paper answers N136.
 
 \begin{thebibliography}{99}
 \bibitem{NP} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~4, 663--680.
