@@ -179,8 +179,10 @@ n ≥ 117 (0.13 at n = 120, increasing like 0.37√n). Hence J ≠ 0, I ≠ 0, �
 Remark. This is a strong form of Hayman's theorem in the extremal (fully clustered) configuration: Hayman excludes the
 n-th zero only from a disc of radius 0.025 (Theorem 7), A6′/A6u from radius ~√n, A6s from radius n/40.
 
-Relevance for (P′): for p with an (n−1)-fold zero at a, (ii) gives (P′) with δ = 1/(2e) for every disc D(z_0,r) with
-|z_0 − a| ≤ r, and for discs with |z_0 − a| ≤ (n−1)/e; discs far from a are not covered (only A3/A4 there).
+Relevance for (P′): for p with an (n−1)-fold zero at a, A6′(ii) gives (P′) with δ = 1/(2e) for every disc D(z_0,r)
+with |z_0 − a| ≤ r (then N ≤ (n−1) + e(|z_0 − a| + r)), and with δ = 1/e for discs with a ∉ D(z_0,r) and
+|z_0 − a| ≤ (n−1)/e (then N ≤ e(|z_0 − a| + r)); by A6s every disc inside D(a, n/40) has ≤ n−1 zeros (n ≥ 120).
+Discs far from a are not covered (only A3/A4 there).
 
 ## A6u. ℓ¹-Hayman criterion and cluster repulsion [proved, unconditional]
 
@@ -262,8 +264,9 @@ Its unit-scale case (L_1): sup_{n,p} [N_p(D(0,1)) − (n−1)] < ∞ is already 
 (1+ε)(n−1) + C(ε) by A4). Both known routes have a structural loss: Jensen-type arguments lose a factor
 log(2eK)/log(K/2) > 1 on the (n−1) term (the centre value is compared with a maximum), and Voorhoeve-type arguments
 lose the path length ℓ(Λ) ≍ √n.
-HCIZ form of the gap: by A5, N zeros z_1..z_N of one p force Φ_Λ(z_S) = 0 for every n-subset S. A6/A7 show that this is
-impossible for subsets of RMS spread ≤ ε_*, and give (P′) near a tight cluster. Missing: a lower bound of the form
+HCIZ form of the gap: by A5, N zeros z_1..z_N of one p force Φ_Λ(z_S) = 0 for every n-subset S. This is impossible for
+subsets with ℓ¹ deviation ≤ 0.29√n (A6u, unconditional), for subsets of RMS spread ≤ ε_* (A6, conditional), and for
+S = (a,…,a,w) with |w − a| < n/40 (A6s); A6u/A7 give (P′) near a tight cluster. Missing: a lower bound of the form
 |Φ_Λ(x_S)| ≥ e^{−C(1 + r²)} for SOME n-subset S of any N ≥ (n−1) + Cr points of D(0,r) (spread configurations), which
 would give (L) with an extra r² (i.e. (n−1) + C(r + r²), uniformly in n) via the Jensen step of A7 (the upper bound
 E e^{|Y_a|} ≤ e^{C(r + r²)} for a pivot set of RMS spread ≤ r follows from (C_κ)).

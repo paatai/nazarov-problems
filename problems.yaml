@@ -2455,7 +2455,7 @@ problems:
   year: 1993
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — partial: the weak and strong forms are equivalent; bound depending only on μ(E) for Λ2 ⊂ Λ1 + r (uniformly in r), for J translates of one Zygmund set, for anchored unions including any two lacunary sequences, and for sets E made of at most k arcs (uniformly in the spectra); the question reduces to a uniform count of large singular values of the cross compression; full question open'
   openness_file: catalog/openness/E1_uncertainty.md
   target: zygmund-union
 - id: N133

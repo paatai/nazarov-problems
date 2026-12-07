@@ -323,16 +323,16 @@ Sanity: the pure polynomial cluster reproduces $R/T=1.0000$–$1.0002$ ($x=0.02$
 Results ($N=4000$; gap $w$ over 32 values in $[2,200]$, outliers at $w,2.3w$ over 16 of them, AP spacing over 24 values in $[0.5,12]$,
 15 random configurations; 20 alternating iterations from each start; best over the scan; $R/T$ shown):
 
-| family | $x=0.01$: $n=4$ | $n=6$ | $n=8$ | $x=0.04$: $n=4$ | $n=6$ |
-|---|---|---|---|---|---|
-| cluster ($n-1$) + one outlier at distance $w$ | 1.095 ($w\approx101$) | 1.151 ($w\approx172$) | 1.118 ($w\approx186$) | 1.028 ($w\approx34$) | 0.996 |
-| two equal clusters | 0.997 | 0.997 | 0.990 | 0.991 | 0.993 |
-| cluster ($n-2$) + two outliers | 1.068 | 1.133 | 1.075 | 0.969 | 0.979 |
-| arithmetic progression $w\cdot\{0,\dots,n-1\}$ (best at $w\le1.5$) | 0.999 | 0.998 | 0.971 | 0.997 | 0.995 |
-| random frequencies (spreads 5–80) | 1.041 | 0.994 | 0.979 | 0.992 | 0.984 |
+| family | $x=0.01$: $n=4$ | $n=6$ | $n=8$ | $x=0.04$: $n=4$ | $n=6$ | $n=8$ |
+|---|---|---|---|---|---|---|
+| cluster ($n-1$) + one outlier at distance $w$ | 1.095 ($w\approx101$) | 1.151 ($w\approx172$) | 1.118 ($w\approx186$) | 1.028 ($w\approx34$) | 0.996 | 0.998 |
+| two equal clusters | 0.997 | 0.997 | 0.990 | 0.991 | 0.993 | 0.978 |
+| cluster ($n-2$) + two outliers | 1.068 | 1.133 | 1.075 | 0.969 | 0.979 | 0.986 |
+| arithmetic progression $w\cdot\{0,\dots,n-1\}$ (best at $w\le1.5$) | 0.999 | 0.998 | 0.971 | 0.997 | 0.995 | 0.970 |
+| random frequencies (spreads 5–80) | 1.041 | 0.994 | 0.979 | 0.992 | 0.984 | (running) |
 
-In every row the best $E$ found has **one component**. ($T=1.187,1.547,2.160$ at $x=0.01$; $1.836,3.863$ at $x=0.04$.) The $n=8$, $x=0.04$ rows
-were still running at the time of writing; `code_A/explore_out.txt` has the complete log.
+In every row the best $E$ found has **one component**. ($T=1.187,1.547,2.160$ at $x=0.01$; $1.836,3.863,8.572$ at $x=0.04$.)
+`code_A/explore_out.txt` has the complete log.
 
 Reading. (i) Every optimum found is a **single interval** (at the end of $I$): the measurable freedom gave nothing beyond intervals.
 (ii) Ratios above $T$ (at most $15.1\%$) come only from far outliers (the best random $n=4$ configuration is also three close frequencies

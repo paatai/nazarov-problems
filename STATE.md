@@ -33,14 +33,16 @@ PAUSED).
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
 - large-spaces (P014-Q3, P014-Q4 / N141, N142): VERIFIED partial (16:04 PT): reduction Q3 ⟺ FD-Q3 + Q4, positive cases, sections principle
-  (all interval sections). Paper written (13 pp.); paper audits 1, 2 running (bc-bd907f0f…, bc-a43cc06f…).
+  (all interval sections). Paper written (13 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (16:58 PT); reviser running (bc-a00bf235…).
 
 ## Sixth wave (launched 15:47 PT; constructors time-boxed ~3 h, incremental saving)
 - exp-sum-zeros (P004-Q1 / N125, zeros of exponential sums in discs of radius δl): bc-940708a2…
 - turan-small-sets (W001-Q6 / N234, Turán with exponent B(|E|)n, B(0+) = 0): bc-a7e7e10b…
 - skeleton-topology (P037-Q6 / N068, finite configurations of the GEF skeleton): bc-3baa8bf9…
 - bernoulli-factory (P047-Q1 / N185): SOLVED (16:49 PT): HNP Conjecture 34 VERIFIED (all r ≥ 0; fair-coin reading). Paper writer running (bc-f6f60ebf…).
-- zygmund-union (P005-Q3 / N132, quantitative Zygmund theorem for a union of two spectra): bc-6dd1c747…
+- zygmund-union (P005-Q3 / N132, quantitative Zygmund theorem for a union of two spectra): constructor A done (17:01 PT), question not settled;
+  partial claims (weak ⇔ strong; shifted case uniform in r and J translates; anchored unions incl. two lacunary sequences; sets of k arcs uniformly
+  in the spectra; reduction to a uniform singular-value count). Hostile (bc-3c7db059…) and blind level 1 (bc-62f7a6d1…) running.
 For each completed constructor: hostile audit (+ literature) and blind reconstruction in parallel; then paper writer; then two paper audits;
 any statement a writer adds beyond the verified list gets its own blind check before the paper can be final.
 
