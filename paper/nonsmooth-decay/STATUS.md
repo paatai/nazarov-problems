@@ -113,7 +113,7 @@
   4. [PZ2] cited as published (J. Math. Anal. Appl. 475 (2019), no. 1, 190–202; arXiv:1701.04443).
   5. Smaller changes: abstract attribution; MSC 42A45; Remark 3.4(a) ranges of h and t; Lemma 2.2 remark (g → 0 automatic); comment on
      [NZ, Remark 1.2] after Lemma 2.9; constant of Theorem 8.1 renamed N_0; check_thmB.py label (re-run, numbers unchanged).
-- Status: **revisions applied, awaiting confirmation by both auditors**.
+- Status: **FINAL** (passed two independent paper audits; both confirmed the revised version, see the Audits list).
 
 ## Audits
 - 2026-12-06 12:36 PT: paper audit 1 (bc-a7a9f7e9…) and paper audit 2 (bc-bf630e22…) launched on the revised version (19 pp.).

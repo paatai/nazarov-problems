@@ -1,0 +1,224 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On Nazarov's question about polynomials with random sparse spectrum},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\hc}{\widehat{\chi}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\rank}{rank}
+\raggedbottom
+
+\begin{document}
+
+\title[Random sparse spectra]{On Nazarov's question about polynomials with random sparse spectrum}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A05; Secondary 42A55, 42A61, 60C05}
+\keywords{Random sets of integers, uncertainty principle, Tur\'an's lemma, Zygmund's theorem, $\Lambda(q)$ sets, arithmetic progressions}
+
+\begin{abstract}
+Let $\frac12<p<1$ and let $A_n$ be a uniformly random subset of $\{1,\dots,n\}$ with $\lfloor n^p\rfloor$ elements. Nazarov asked whether there is a positive function $F$, independent of $n$, such that with probability $0.99$ every trigonometric polynomial $P$ with spectrum in $A_n$ satisfies $\int_E|P|^2\ge F(|E|)\int|P|^2$ for every measurable set $E$ of positive measure. The question remains open, and we do not settle it. We show that it suffices to consider unions of at most $n-1$ arcs. On the circle of length one, every admissible $F$ satisfies $F(m)\le\gamma m^{2\ell-1}$ with $\ell=\lceil2/(1-p)\rceil-1\ge4$, because $A_n$ contains arithmetic progressions of length $\ell$ with probability tending to one; moreover, $F(m)$ must decay faster than every power of $m$. On one event of probability tending to one, the inequality holds with $F(m)=m^{2s-1}/(4\cdot28^{2s-2})$, where $s$ depends only on $p$ and a parameter $\eps>0$, for all sets $\{x:Dx\in E\}$ with $D\in\N$ and $E$ a union of at most $c(m)n^{1-p-\eps}/\log n$ arcs with $|E|\ge m$; hence the answer is positive for such sets with a fixed number of arcs. For arcs and for sets $\{x:Dx\in E\}$ with $E$ an arc we determine the exponent of $m$ in the optimal constant. Bourgain's theorem on random $\Lambda(q)$ sets gives, at every fixed confidence level, a positive answer for sets of measure close to one, and, combined with the bounds for arcs, a positive answer with probability tending to one for every fixed set and every compact family of sets. Using Nazarov's quantitative form of Zygmund's theorem on short blocks of frequencies, we extend the bound for unions of arcs to $c(m)n^{3(1-p)/2-\eps}$ arcs at a fixed confidence level. Finally, we reduce the question to a bound for the number of small eigenvalues of the compressions of the multiplication by $\chi_E$ to the span of $\{e^{iat}\}_{a\in A_n}$, needed only for sets $E$ that are far from the sets above, and we explain where our methods stop.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:question}
+The following question is problem~5 of F.~Nazarov's web page \emph{Unsolved problems} at the Department of Mathematics of the University of Wisconsin--Madison \cite{Na0}; it is the item with anchor \texttt{pr5} of the page \texttt{http://www.math.wisc.edu/\~{}nazarov/unsolvedbody.html}. We quote it from the capture of 28~August 2008 in the Internet Archive; the captures of 2~September 2006 and 16~June 2010 have the same text. In the original the mathematical expressions are set in bold face; we set them as formulas and keep the original spelling.
+\begin{quote}
+\textbf{5) Polynomials with random sparce spectrum}
+
+Let $1/2<p<1$. Let $I=[0,2\pi]$. Let $A$ be a random subset of the set $1,2,...,n$ with $n^p$ elements. Is it true that there exists a positive function $F$ independent of $n$ such that, with probability $0.99$, for any trigonometric polynomial $P$ with spectrum $A$ and for any measurable subset $E$ of $I$ of positive measure, the integral of $|P|^2$ over $E$ is at least $F(|E|)$ times the integral of $|P|^2$ over $I$?
+\end{quote}
+
+We work on $\T=\R/\Z$ with Lebesgue measure $\mu$, so that $\mu(\T)=1$, and write $e_r(x)=e^{2\pi irx}$ for $r\in\Z$. The substitution $t=2\pi x$ turns a polynomial $P(t)=\sum_{a\in A}c_ae^{iat}$ into $f=\sum_{a\in A}c_ae_a$ and a set $E\subset I$ into a set $E'\subset\T$ with $\mu(E')=|E|/(2\pi)$, and the requested inequality becomes $\int_{E'}|f|^2\,d\mu\ge F(2\pi\mu(E'))\int_\T|f|^2\,d\mu$. We therefore replace $F$ by $m\mapsto F(2\pi m)$, $m\in(0,1]$; all statements below refer to this normalization.
+
+For $\Lambda\subset\Z$ let $L^2_\Lambda$ be the space of $f\in L^2(\T)$ with $\spec f=\{r:\hat f(r)\ne0\}\subset\Lambda$, write $\|\cdot\|$ for the norm of $L^2(\T)$, and for a measurable set $E\subset\T$ with $\mu(E)>0$ let
+\[
+C(E,\Lambda)=\sup\Bigl\{\|f\|^2\Big/\int_E|f|^2\,d\mu:\ 0\ne f\in L^2_\Lambda\Bigr\}\in[1,\infty]
+\]
+be the best constant in $\|f\|^2\le C\int_E|f|^2\,d\mu$ (a quotient with vanishing denominator is $+\infty$). Let $N=N_n=\lfloor n^p\rfloor$ and $[n]=\{1,\dots,n\}$, and let $A_n$ be a random subset of $[n]$, uniformly distributed among the $\binom nN$ subsets with $N$ elements. We read Nazarov's question as follows.
+
+\begin{question}\label{q:main}
+Let $\frac12<p<1$. Are there a function $F:(0,1]\to(0,\infty)$ and $n_0\in\N$ such that for every $n\ge n_0$
+\begin{equation}\label{eq:Q}
+\PP\bigl[\,C(E,A_n)\le1/F(\mu(E))\ \text{for every measurable $E\subset\T$ with $\mu(E)>0$}\,\bigr]\ge0.99\,?
+\end{equation}
+\end{question}
+
+For $\alpha\in(0,1)$ let $Q(\alpha)$ be the statement obtained by replacing $0.99$ with $\alpha$; Question~\ref{q:main} asks whether $Q(0.99)$ holds. Since $A_n$ takes finitely many values, all events below are measurable.
+
+\begin{remark}[on the reading]\label{rem:reading}
+(a) The function $F$ is chosen before $n$, and the event in \eqref{eq:Q} concerns all sets $E$ and all polynomials at once; in particular, $E$ may depend on $A_n$.
+
+(b) We read ``with $n^p$ elements'' as ``with $\lfloor n^p\rfloor$ elements'' and ``spectrum $A$'' as $\spec P\subset A$. For finite $A$ and $\mu(E)>0$ the quotient in the definition of $C(E,A)$ is continuous on $L^2_A\setminus\{0\}$, because a nonzero trigonometric polynomial has finitely many zeros; since the polynomials with spectrum exactly $A$ are dense in $L^2_A$, admitting only them does not change $C(E,A)$.
+
+(c) The threshold $n_0$ is immaterial: if \eqref{eq:Q} holds for $n\ge n_0$ with $F$, then it holds for all $n$ with $\min\{F,c_{N_{n_0}}\}$ in place of $F$, by Lemma~\ref{lem:turan} below.
+
+(d) Let $\Phi_n(m)=\sup\{C(E,A_n):\mu(E)=m\}$. If $Q(\alpha)$ holds with $F$ and $n_0$, then for $n\ge n_0$ and $m\in(0,1]$ the $\alpha$-quantile of $\Phi_n(m)$ is at most $1/F(m)$. The converse implication is not automatic, because $Q(\alpha)$ requires one event on which all $m$ are controlled at once; by Lemma~\ref{lem:unif} it is enough to control all $m\ge m_n$ on one event of probability at least $\alpha$, for some sequence $m_n\to0$.
+\end{remark}
+
+\subsection{Background}\label{sec:background}
+For $\Lambda\subset\Z$ and $r\in\Z$ let $N_\Lambda(r)$ be the number of pairs $(\lambda,\lambda')\in\Lambda^2$ with $\lambda-\lambda'=r$, and let $R(\Lambda)=\sup_{r\ne0}N_\Lambda(r)$. Nazarov's quantitative form \cite[Theorem~3.6]{Na1} of a theorem of Zygmund states that if $R(\Lambda)<\infty$, then for every $\eps>0$ and every measurable $E$ with $\mu(E)>0$
+\begin{equation}\label{eq:zygmund}
+C(E,\Lambda)\le\exp\bigl\{B(\eps,R(\Lambda))\,\mu(E)^{-2-\eps}\bigr\},
+\end{equation}
+where $B(\eps,R)$ depends only on $\eps$ and $R$. The size of $R(A_n)$ explains the threshold $p=\frac12$.
+\begin{itemize}
+\item If $0<p<\frac12$, then $R(A_n)$ is bounded with probability tending to one, and \eqref{eq:zygmund} gives a positive answer. Indeed, let $t\in\N$ and suppose that $N_\Lambda(r)\ge2t$ for some $r\ge1$. The pairs $\{\lambda-r,\lambda\}\subset\Lambda$ are the edges of a graph on $\Lambda$ in which every vertex has degree at most $2$ and every component is a path; a path with $e$ edges contains $\lceil e/2\rceil$ pairwise disjoint edges, so there are $t$ pairwise disjoint pairs $\{b_i,b_i+r\}\subset\Lambda$. By Lemma~\ref{lem:model} below, the probability that this happens for $\Lambda=A_n$ and some $r$ is at most $n\binom nt\delta^{2t}\le n^{1-t(1-2p)}/t!$, where $\delta=N/n\le n^{p-1}$; this tends to zero if $t>1/(1-2p)$.
+\item For every $N$-element set $A\subset[n]$ we have $R(A)\ge N(N-1)/(2n-2)$, because the $N(N-1)$ ordered pairs of distinct elements of $A$ have only $2n-2$ possible differences. For $p>\frac12$ this tends to infinity, and \eqref{eq:zygmund} does not apply.
+\item For $p=1$ the answer is negative: then $A_n=[n]$, and the Dirichlet kernel $D_n=\sum_{a=1}^ne_a$ satisfies $|D_n(x)|\le1/(2|x|)$ for $|x|\le\frac12$; for $E=\T\setminus(-h,h)$ this gives $\int_E|D_n|^2\,d\mu\le1/(2h)$, while $\|D_n\|^2=n$, so $C(E,[n])\ge2nh$.
+\end{itemize}
+Thus the question asks whether randomness can replace the arithmetic condition $R(\Lambda)<\infty$ in a range where $R(A_n)\to\infty$.
+
+Bourgain's theorem on random $\Lambda(q)$ sets \cite[Theorem~1]{Bo}, in the form proved by Talagrand \cite[(2.7)]{Ta}, shows that for $2<q<2/p$ the norms $\|f\|_q$ and $\|f\|$ are equivalent on $L^2_{A_n}$, with a constant that is bounded in probability; with H\"older's inequality this gives a positive answer for sets of measure close to one (Theorem~\ref{thm:bourgain}(a)). This combination is known in substance: Iosevich and Mayeli \cite{IM} and Iosevich, Jaming and Mayeli \cite[Theorem~3.7]{IJM} combine Bourgain's theorem with H\"older's inequality to obtain uncertainty principles for random sets of frequencies in finite abelian groups.
+
+With probability tending to one, $A_n$ is a union of about $n^{p-1/2+\eps}$ sets with bounded $R$ (Remark~\ref{rem:union}). Question~\ref{q:main} is therefore related to the question, raised by Nazarov right after \cite[Theorem~3.6]{Na1}, whether \eqref{eq:zygmund} survives for the union of two spectra with $R<\infty$; that question is open as well, see \cite{ZU}. From \cite{ZU} we use Nazarov's expansion scheme in an abstract form \cite[Proposition~3.4]{ZU} and the Tur\'an-type bound \cite[Lemma~2.4]{ZU}, which controls clusters of frequencies.
+
+\subsection{Results}\label{sec:results}
+An \emph{arc} is a set $[a,b]+\Z\subset\T$ with $a\le b<a+1$. For $k\in\N$ let $\cA_k$ be the family of unions of at most $k$ arcs; note that $\T\in\cA_2$. For $D\in\N$ and $F\subset\T$ we write
+\[
+F^{(D)}=\{x\in\T:\ Dx\in F\},
+\]
+and call it the \emph{periodization} of $F$ of order $D$; the map $x\mapsto Dx$ preserves $\mu$, so $\mu(F^{(D)})=\mu(F)$. A periodized arc $F^{(D)}$, $F\in\cA_1$, is the union of $D$ equally spaced arcs of length $\mu(F)/D$. We use the constants
+\[
+c_J(m)=\frac m2\Bigl(\frac m{28}\Bigr)^{2J-2},\qquad\gamma_\ell=\frac{\pi^{2\ell-2}}{(2\ell-1)\binom{2\ell-2}{\ell-1}}\qquad(J,\ell\in\N,\ m\in(0,1]),
+\]
+and, for $j\in\{1,2\}$,
+\[
+\ell_j=\Bigl\lceil\frac j{1-p}\Bigr\rceil-1,\qquad s_j=\Bigl\lfloor\frac j{1-p}\Bigr\rfloor.
+\]
+Since $1/(1-p)>2$, we have $\ell_1\ge2$ and $\ell_2\ge4$; moreover $s_j=\ell_j$ if $j/(1-p)\notin\Z$, and $s_j=\ell_j+1$ otherwise. ``With high probability'' (w.h.p.) means ``with probability tending to one as $n\to\infty$''.
+
+The first result reduces the question to unions of at most $n-1$ arcs.
+
+\begin{theorem}[reduction]\label{thm:reduction}
+Let $a\in\Z$, $n\ge2$ and $\Lambda\subset\{a+1,\dots,a+n\}$. For every $m\in(0,1)$ the supremum of $C(E,\Lambda)$ over all measurable $E$ with $\mu(E)\ge m$ is attained at a set $E\in\cA_{n-1}$ with $\mu(E)=m$. Consequently, if $n\ge3$, then for every function $F:(0,1]\to(0,\infty)$ the event in \eqref{eq:Q} coincides with the event that $C(E,A_n)\le1/F(\mu(E))$ for every $E\in\cA_{n-1}$ with $\mu(E)>0$.
+\end{theorem}
+
+The second result shows that every admissible $F$ decays at least like a fixed power of $m$, and in fact faster than every power.
+
+\begin{theorem}[progressions]\label{thm:progressions}
+Let $\ell\ge2$.
+\begin{itemize}
+\item[(a)] If $\ell(1-p)<2$, then w.h.p.\ $A_n$ contains an arithmetic progression of length $\ell$. If $\ell(1-p)<1$, then w.h.p.\ $A_n$ contains $\ell$ consecutive integers.
+\item[(b)] If $\ell(1-p)>2$, then w.h.p.\ $A_n$ contains no arithmetic progression of length $\ell$. If $\ell(1-p)>1$, then w.h.p.\ $A_n$ contains no $\ell$ consecutive integers.
+\item[(c)] If $\Lambda\subset\Z$ contains $\{a+id:0\le i<\ell\}$ with $d\in\N$, then for every $m\in(0,1]$ the periodized arc $E=[-\frac m2,\frac m2]^{(d)}$ satisfies $\mu(E)=m$ and $C(E,\Lambda)\ge\gamma_\ell^{-1}m^{-(2\ell-1)}$.
+\item[(d)] If $Q(\alpha)$ holds for some $\alpha\in(0,1)$ with a function $F$, then $F(m)\le\gamma_{\ell_2}m^{2\ell_2-1}$ for every $m\in(0,1]$.
+\end{itemize}
+\end{theorem}
+
+\begin{proposition}[short arcs]\label{prop:small}
+Let $\Lambda\subset[n]$ have $J$ elements, and let $E$ be an arc of length $m\in(0,1]$. Then
+\[
+C(E,\Lambda)\ge\frac1m\Bigl(\frac{(J-1)!}{(\pi nm)^{J-1}}\Bigr)^2.
+\]
+Consequently, if $Q(\alpha)$ holds for some $\alpha\in(0,1)$ with a function $F$, then $\log(1/F(m))\ge(2p-o(1))\,m^{-p}\log(1/m)$ as $m\to0$; in particular, $F(m)/m^K\to0$ for every $K>0$. Conversely, if $K\ge1$ and $n\le K/m$, then every $N$-element set $A\subset[n]$ satisfies $\log C(E,A)\le2(K/m)^p\log(28/m)$ for every measurable $E$ with $\mu(E)=m$.
+\end{proposition}
+
+The third result gives the positive answer for periodizations of unions of many arcs, on one event.
+
+\begin{theorem}[many arcs]\label{thm:many}
+Let $0<\eps<1-p$, $W=\lfloor n^{1-p-\eps}\rfloor$, $s=\lfloor(1+p)/\eps\rfloor+1$, and
+\[
+\kappa(m,n)=\frac{\pi c_s(m)\,W}{4s(s+1+\log n)}\qquad(m\in(0,1]).
+\]
+There are events $\Omega_n$ with $\PP(\Omega_n)\ge1-n^{1+p-s\eps}$ such that on $\Omega_n$ the following holds: for every $m\in(0,1]$, every $D\in\N$ and every $F\in\cA_k$ with $\mu(F)\ge m$ and $k\le\kappa(m,n)$,
+\[
+C(F^{(D)},A_n)\le\frac2{c_s(m)}=4\cdot28^{2s-2}m^{-(2s-1)}.
+\]
+Here $s\ge4$, $1+p-s\eps<0$, and $\kappa(m,n)\ge\pi c_s(m)n^{1-p-\eps}/(8s(s+2)\log n)$ for $n\ge3$.
+\end{theorem}
+
+\begin{corollary}[a fixed number of arcs]\label{cor:fixedk}
+Let $\eps$, $s$, $\kappa$ and $\Omega_n$ be as in Theorem~\ref{thm:many}. For $k\in\N$ and $m\in(0,1]$ let $N^\natural_k(m)=\max(\{1\}\cup\{N_{n'}:n'\in\N,\ \kappa(m,n')<k\})$ and $F_k(m)=\min\{c_s(m)/2,\,c_{N^\natural_k(m)}(m)\}$. On $\Omega_n$, for every $k\in\N$, every $D\in\N$ and every $F\in\cA_k$ with $\mu(F)>0$,
+\[
+C(F^{(D)},A_n)\le1/F_k(\mu(F)).
+\]
+In particular, the answer to Question~\ref{q:main} restricted to the sets $F^{(D)}$ with $F\in\cA_k$ is positive for every fixed $k$, at every confidence level below one.
+\end{corollary}
+
+For a fixed number of arcs and a fixed measure, the exponent of $m$ can be determined.
+
+\begin{theorem}[sharp exponents]\label{thm:sharp}
+For $k\in\N$ let $\cS_1(k)=\cA_k$ and $\cS_2(k)=\{F^{(D)}:D\in\N,\ F\in\cA_k\}$.
+\begin{itemize}
+\item[(a)] W.h.p., for every $m\in(0,1]$ there are $E_1\in\cS_1(1)$ and $E_2\in\cS_2(1)$ with $\mu(E_j)=m$ and $C(E_j,A_n)\ge\gamma_{\ell_j}^{-1}m^{-(2\ell_j-1)}$ for $j=1,2$.
+\item[(b)] Let $j\in\{1,2\}$, $k\in\N$ and $m\in(0,1]$. W.h.p., $C(E,A_n)\le2/c_{s_j}(m)$ for every $E\in\cS_j(k)$ with $\mu(E)\ge m$.
+\end{itemize}
+In particular, if $j/(1-p)\notin\Z$, then for fixed $k$ and $m$, w.h.p.
+\[
+\gamma_{\ell_j}^{-1}m^{-(2\ell_j-1)}\le\sup\{C(E,A_n):E\in\cS_j(k),\ \mu(E)=m\}\le4\cdot28^{2\ell_j-2}m^{-(2\ell_j-1)}.
+\]
+\end{theorem}
+
+If $j/(1-p)\in\Z$, the expected number of runs ($j=1$) or progressions ($j=2$) of length $\ell_j+1$ in $A_n$ is of order one, and we make no claim about the exponent.
+
+The fourth group of results uses Bourgain's theorem. For a finite set $\Lambda\subset\Z$ and $q>2$ let $\Lambda_q(\Lambda)=\sup\{\|f\|_q:f\in L^2_\Lambda,\ \|f\|=1\}$.
+
+\begin{theorem}[Bourgain's theorem and fixed sets]\label{thm:bourgain}
+Let $2<q<2/p$ and $r=q/(q-2)$; then $r>2$. There is a constant $K(q)$, depending only on $q$, with the following properties.
+\begin{itemize}
+\item[(a)] For every $\eta\in(0,1)$ there is $n_0$ such that for $n\ge n_0$, with probability at least $1-\eta$, we have $\Lambda_q(A_n)\le C_q(\eta):=2K(q)/\eta$. On this event, $\int_E|f|^2\,d\mu\ge(1-C_q(\eta)^2\mu(\T\setminus E)^{1/r})\|f\|^2$ for all $f\in L^2_{A_n}$ and all measurable $E$; in particular, $C(E,A_n)\le2$ whenever $\mu(\T\setminus E)\le(2C_q(\eta)^2)^{-r}$.
+\item[(b)] Let $\cE$ be a family of measurable sets that is totally bounded for the pseudometric $\mu(E\triangle E')$, with $m_0=\inf_{E\in\cE}\mu(E)>0$. Then w.h.p.\ $C(E^{(D)},A_n)\le4/c_{s_2}(m_0/2)$ for all $E\in\cE$ and $D\in\N$. In particular, for every fixed measurable set $E$ with $\mu(E)>0$, w.h.p.\ $C(E^{(D)},A_n)\le4/c_{s_2}(\mu(E)/2)$ for all $D\in\N$.
+\end{itemize}
+\end{theorem}
+
+Part (a) holds at a fixed confidence level $1-\eta$, with a range of sets depending on $\eta$: Bourgain's theorem is a bound in expectation, and this is all we use. This is what $Q(0.99)$ requires. In part (b) the final bound does not depend on $\eta$, and the probability tends to one.
+
+The last result extends Theorem~\ref{thm:many} to more arcs, at a fixed confidence level, by applying \eqref{eq:zygmund} to short blocks of frequencies.
+
+\begin{theorem}[short blocks]\label{thm:windows}
+Let $0<\eps\le(1-p)/2$, $2<q<2/p$, $t=\lceil4/\eps\rceil$, and for $m\in(0,1]$ let
+\[
+c_*(m)=\min\bigl(\{m\}\cup\{\exp(-B(1,\rho)\,m^{-3}):1\le\rho\le2t-1\}\bigr),
+\]
+with $B$ as in \eqref{eq:zygmund}. For every $\eta\in(0,1)$ there are $n_0\in\N$ and functions $\kappa'_\eta(m,n)$ and $a_\eta(m)>0$ such that for $n\ge n_0$, with probability at least $1-\eta$, the following holds: for every $m\in(0,1]$, every $D\in\N$ and every $F\in\cA_k$ with $\mu(F)\ge m$ and $k\le\kappa'_\eta(m,n)$,
+\[
+C(F^{(D)},A_n)\le4/c_*(m).
+\]
+Moreover, $\kappa'_\eta(m,n)\ge a_\eta(m)\,n^{(3(1-p)-\eps)/2}$ for $n\ge n_1(m,\eta)$.
+\end{theorem}
+
+Since $\eps\le(1-p)/2$, the exponent $(3(1-p)-\eps)/2$ is at least $\frac54(1-p)$, larger than the exponent $1-p-\eps$ of Theorem~\ref{thm:many}; the price is a fixed confidence level and a bound that is exponential in $m^{-3}$. The functions $\kappa'_\eta$ and $a_\eta$ are given in \eqref{eq:kappaprime}.
+
+\subsection{What remains open}\label{sec:open}
+Question~\ref{q:main} remains open. By Theorems~\ref{thm:reduction} and~\ref{thm:many}, a negative answer would have to come from sets $E\in\cA_{n-1}$, depending on $A_n$, that are not periodizations of unions of at most $\kappa(m,n)$ arcs, and by Proposition~\ref{prop:structured} they must even be at a distance bounded below, in measure, from all such periodizations. In Section~\ref{sec:scheme} we formulate the missing step as a statement about bad subspaces: for some $\beta>0.99$ there should be functions $N(m)$ and $K(m)$ such that, with probability at least $\beta$, for every $E$ with $m_n\le\mu(E)<1$ the compression of the multiplication by $\chi_E$ to $L^2_{A_n}$ has at most $N(\mu(E))$ eigenvalues below $1/K(\mu(E))$. By Nazarov's scheme this implies $Q(\alpha)$ for every $\alpha<\beta$, and conversely $Q(\beta)$ implies it with $N=0$ (Proposition~\ref{prop:BS}). Section~\ref{sec:scheme} also explains why the methods of this paper stop short of it.
+
+\subsection{Relation to earlier work}\label{sec:earlier}
+The first statement of Theorem~\ref{thm:reduction} is \cite[Theorem~1.7]{ZU}. Theorem~\ref{thm:progressions}(a),(b) are standard first and second moment estimates, and part~(c) uses the polynomial $e_a(1-e_d)^{\ell-1}$. Theorem~\ref{thm:bourgain}(a) is the combination of Bourgain's theorem with H\"older's inequality, known in substance from \cite{IM,IJM}; we give the details for the circle, including the passage from Talagrand's formulation for real functions to complex exponentials (compare \cite{JLOV}). The other results, namely Proposition~\ref{prop:small}, Theorems~\ref{thm:many}, \ref{thm:sharp}, \ref{thm:bourgain}(b) and~\ref{thm:windows}, Corollary~\ref{cor:fixedk} and the statements of Section~\ref{sec:scheme}, are new as far as we can tell; we have not found earlier work on the constants $C(E,A_n)$ for random sets $A_n$ of size $n^p$, $\frac12<p<1$, and sets $E$ of fixed measure.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects preliminaries. Theorem~\ref{thm:reduction} is proved in Section~\ref{sec:reduction}, Theorem~\ref{thm:progressions} and Proposition~\ref{prop:small} in Section~\ref{sec:progressions}, Theorem~\ref{thm:many} and Corollary~\ref{cor:fixedk} in Section~\ref{sec:many}, Theorem~\ref{thm:sharp} in Section~\ref{sec:sharp}, Theorem~\ref{thm:bourgain} in Section~\ref{sec:bourgain} and Theorem~\ref{thm:windows} in Section~\ref{sec:windows}. Section~\ref{sec:scheme} discusses Nazarov's scheme, the missing step and the obstacles, Section~\ref{sec:numerics} reports numerical experiments, which are evidence only, and Section~\ref{sec:concluding} contains concluding remarks.
+
+%%SECTIONS%%
+
+\end{document}

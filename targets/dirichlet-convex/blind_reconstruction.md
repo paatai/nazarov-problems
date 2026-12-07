@@ -353,14 +353,51 @@ The integrand of \(K\) is at most \(\min(\sqrt2,1/u)\), because \((1+x)^{-1/2}\g
 
 ---
 
-## 4. Remarks
+## 4. Supplement: the exact logarithmic rate, and remarks
 
-* **Sharp logarithmic rate (not needed for Claim C; proof only sketched, so tag [sketch]).** For \(|\xi_1|\ge\omega/t\) with
-  \(\omega\to\infty\), the largest coefficient satisfies \(\max_mc_m^2/s^2\lesssim1/(t|\xi_1|)\to0\). A CLT for \(X_\xi\), with uniform
-  integrability from the fourth moment, gives \(\mathbb E|X_\xi|=(1+o(1))s/\sqrt\pi\) there. Lemmas 9–11 give
-  \(A(t)=\frac{2\sqrt2}t\log t+O(1/t)\) and \(tJ(t)\to2\sqrt2c_0\). This suggests
-  \(\rho(t)/\log t\to\sqrt\pi/(2c_0)=\Gamma(\frac34)/(2\Gamma(\frac14))=0.168995\ldots\).
-  The numerical slopes (§5) are \(\approx0.162\) at \(t\approx2\cdot10^3\) and are rising.
+This section is not needed for Claim C. It identifies the sharp slope.
+
+> **Proposition C** [proved, modulo the standard (F7)].
+> \(\displaystyle\lim_{t\to\infty}\frac{\rho(t)}{\log t}=\frac{\sqrt\pi}{2c_0}=\frac{\Gamma(3/4)}{2\,\Gamma(1/4)}=0.1689945\ldots\)
+
+**(F7) Lindeberg replacement.** Let \(U_1,\dots,U_n\) be independent, mean zero, with finite third moments, and let \(G_1,\dots,G_n\) be
+independent centred Gaussians with \(\mathbb EG_i^2=\mathbb EU_i^2\). For \(f\in C^3(\mathbb R)\) with \(\|f'''\|_\infty<\infty\),
+\[\big|\mathbb Ef(\textstyle\sum U_i)-\mathbb Ef(\sum G_i)\big|\le\frac{\|f'''\|_\infty}6\sum_i\big(\mathbb E|U_i|^3+\mathbb E|G_i|^3\big).\]
+This is the classical replacement argument: swap one variable at a time and Taylor-expand to third order.
+
+**Lemma 12 (quantitative Gaussian approximation of \(\mathbb E|X|\)).** In the setting of Lemma 7, let \(s>0\) and
+\(\delta:=\sup_m|c_m|/s\). Then \(|\mathbb E|X|-s/\sqrt\pi|\le2.15\,\delta^{1/3}s\).
+
+*Proof.* First take finitely many terms. Let \(U_m=c_m\cos\vartheta_m\), so \(\mathbb E|U_m|^3=\frac4{3\pi}|c_m|^3\), and let
+\(G_m\sim N(0,c_m^2/2)\), so \(\mathbb E|G_m|^3=|c_m|^3/\sqrt\pi\). Then \(G=\sum G_m\sim N(0,s^2/2)\) and \(\mathbb E|G|=s/\sqrt\pi\).
+Take \(f_\eta(x)=\sqrt{x^2+\eta^2}\): it satisfies \(||x|-f_\eta(x)|\le\eta\), and \(\|f_\eta'''\|_\infty=3(4/5)^{5/2}\eta^{-2}/2\le0.8587\eta^{-2}\)
+(maximum at \(x=\eta/2\)). By (F7) and \(\sum|c_m|^3\le\delta s^3\),
+\(|\mathbb E|X|-s/\sqrt\pi|\le2\eta+\frac{0.8587}{6}(\frac4{3\pi}+\frac1{\sqrt\pi})\eta^{-2}\delta s^3\le2\eta+0.1415\,\eta^{-2}\delta s^3\).
+Put \(\eta=\delta^{1/3}s\). For infinitely many terms, apply this to the partial sums and let them increase: \(\mathbb E|X_n|\to\mathbb E|X|\)
+by \(L^2\) convergence, \(s_n\to s\), and \(\sup|c_m|/s_n\le\delta s/s_n\to\delta\). \(\square\)
+
+*Proof of Proposition C.* Fix \(\omega\ge1\), let \(t\ge2\omega\), and put \(R:=\{\xi\in Q:\omega/t\le|\xi_1|\le\frac12\}\).
+
+* *Coefficients on \(R\).* For \(\xi\in R\), let \(u=t|\xi_1|\in[\omega,t/2]\). Every coefficient satisfies \(c_m^2=g_t(\xi+m)^{-3}\le u^{-3}\): for
+  \(m_1=0\), \(g_t\ge t|\xi_1|=u\); for \(m_1\ne0\), \(g_t\ge t|\xi_1+m_1|\ge t/2\ge u\). From the proof of Lemma 10,
+  \(s^2\ge2u^{-2}-u^{-3}\ge u^{-2}\). So \(\delta\le u^{-1/2}\le\omega^{-1/2}\), and Lemma 12 gives
+  \(|\mathbb E|X_\xi|-s/\sqrt\pi|\le2.15\,\omega^{-1/6}s\) on \(R\).
+* *Comparison of \(N\) and \(A\).* Using \(0\le\mathbb E|X_\xi|\le s/\sqrt2\) off \(R\),
+  \[|N(t)-A(t)/\sqrt\pi|\le2.15\,\omega^{-1/6}A(t)+(\tfrac1{\sqrt2}+\tfrac1{\sqrt\pi})\int_{Q\setminus R}s .\]
+* *The region off \(R\).* The proof of Lemma 11, restricted to \(|\xi_1|<\omega/t\), gives
+  \(t\int_{Q\setminus R}s\le tJ+2(2F(2\omega)+\sqrt2K(\omega))+tT_3\le2\sqrt2c_0+2c_0+2\sqrt2(1+\log(\sqrt2\omega))+4.54\).
+  This is \(O(1+\log\omega)\), uniformly in \(t\).
+* *Size of \(A\).* Lemmas 10 and 11 give \(2(\sqrt2\log\frac t2-I_*)\le tA(t)\le2\sqrt2\log\frac t2+O(1)\), so \(tA(t)/\log t\to2\sqrt2\).
+
+Hence \(\limsup_t|tN(t)/\log t-2\sqrt2/\sqrt\pi|\le2.15\,\omega^{-1/6}\cdot2\sqrt2\) for every \(\omega\), so \(tN(t)/\log t\to2\sqrt2/\sqrt\pi\).
+With \(tJ(t)\to2\sqrt2c_0\) (Lemma 9),
+\(\rho(t)/\log t=\frac\pi2\cdot\frac{tN/\log t}{tJ}\to\frac\pi2\cdot\frac{2\sqrt2/\sqrt\pi}{2\sqrt2c_0}=\frac{\sqrt\pi}{2c_0}\). \(\square\)
+
+The numerical slopes of the model (§5) are \(\approx0.162\) per unit of \(\log t\) at \(t\approx2\cdot10^3\), and they increase towards
+\(0.169\), consistent with Proposition C. The true slope \(0.169\) lies inside the window \([0.0865, 0.434]\) of Claim C.
+
+**Remarks.**
+
 * **Where the constant \(0.0864\) comes from.** \(0.0864683=\pi/(4\sqrt3B(\frac12,\frac14))\) is exactly what one gets from the fourth-moment
   Khintchine constant \(1/\sqrt6\), keeping only the alias column \(m_1=0\), the crude bound \(\Sigma\ge u^{-2}\) for \(u\ge1\), and
   \(J\le2\sqrt2c_0/t\). The stated lower constant is therefore consistent with this route. A sharp Khintchine constant would improve it
@@ -383,6 +420,8 @@ integral. Both direct routines were checked against brute force for a small case
 | \(t\) | \(tJ\) | \(tA\) | \(A/(\sqrt6\cdot\frac2\pi J)\) | \(\rho_{\rm model}\) | \(A/(\sqrt2\cdot\frac2\pi J)\) |
 |---:|---:|---:|---:|---:|---:|
 | 1 | 9.4005 | 10.5907 | 0.7225 | 1.0919 | 1.2513 |
+| 2 | 10.8793 | 12.4742 | 0.7353 | 1.1098 | 1.2735 |
+| 4 | 12.0129 | 14.4125 | 0.7694 | 1.1554 | 1.3326 |
 | 8 | 12.8342 | 16.3673 | 0.8178 | 1.2198 | 1.4165 |
 | 32 | 13.8326 | 20.2866 | 0.9405 | 1.3847 | 1.6290 |
 | 128 | 14.3326 | 24.2075 | 1.0831 | 1.5818 | 1.8760 |
@@ -397,8 +436,14 @@ integral. Both direct routines were checked against brute force for a small case
 | 8 | 25.37, 50.37, 100.37, 200.37, 400.37, 800.37 | 1.2241, 1.2196, 1.2170, 1.2149, 1.2137, 1.2129 | 1.2198 |
 | 32 | 25.37, 50.37, 100.37, 200.37 | 1.3963, 1.3896, 1.3853, 1.3824 | 1.3847 |
 | 128 | 12.37, 25.37, 50.37, 100.37 | 1.6155, 1.5996, 1.5899, 1.5840 | 1.5818 |
-| 512 | 12.37, 25.37, 50.37 | 1.8407, 1.8203, 1.8075 | (≈1.80) |
+| 512 | 12.37, 25.37, 50.37 | 1.8407, 1.8203, 1.8075 | 1.7954 |
 | 1024 | 6.37, 12.37, 25.37 | 1.9927, 1.9577, 1.9348 | 1.9055 |
+
+Non-generic \(\lambda\) (lattice points on \(\partial(\lambda E)\)) changes nothing visible:
+
+* \(t=1\): \(\lambda=100\) gives \(1.0910\) (against \(1.0917\) at \(100.37\)); \(\lambda=325\), where \(325^2=5^4\cdot13^2\) has many
+  representations, gives \(1.0894\) (against \(1.0889\)).
+* \(t=2\): \(\lambda=400\) gives \(1.1049\) (against \(1.1051\) at \(400.37\)); the model value is \(1.1098\).
 
 At the largest \(\lambda\) tested, the direct ratios are within about 0.6% of the model. The residual drift fits the slow convergence of
 both normalised quantities: \(\tilde L_\lambda/\sqrt\lambda\) converges at rate \(\lambda^{-1/2}\), and \(L_\lambda/\sqrt\lambda\) roughly at rate

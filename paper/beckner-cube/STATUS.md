@@ -6,7 +6,7 @@
 label data in both runs, no warnings, no undefined references, no overfull or underfull boxes), `code/` (library
 `bc_lib.py`, nine scripts with outputs `.txt`; every file < 8 KB, about 67 KB in total), `REVISIONS.md` (record of the
 revision round).
-**Status.** Both paper audits: PASS WITH MINOR REVISIONS. **Revisions applied, awaiting confirmation by both auditors.**
+**Status.** **FINAL** (passed two independent paper audits; both confirmed the revised version, see the Audits list).
 
 ## Problem addressed
 Ivanisvili, Nazarov, Volberg, *Hamming cube and martingales*, C. R. Math. Acad. Sci. Paris 355 (2017), 1072–1076,
@@ -109,7 +109,7 @@ extended `compare_constants`.
   journal data of [BIM27] checked on the journal's page (all downloads kept in `/tmp`).
 
 ## Unresolved
-- Revisions applied (see `REVISIONS.md`): **awaiting confirmation by both auditors**.
+- Revisions applied (see `REVISIONS.md`) and confirmed by both auditors: **FINAL**.
 - The proof section of [NR23] (pp. 292–296) could not be accessed; the novelty claim for Theorem 1.3 is therefore
   phrased cautiously ("as far as we can tell, new as a general criterion for b ≠ 0").
 - Remark 6.3 (a possible second proof for 3/2 < p < 2 through the duality theorem of [INV17]) is not verified and carries
