@@ -72,3 +72,14 @@ Comm. Math. Phys. 402 (2023), no. 2, 1513–1549 (zbMATH 1528.42012; Theorem 4.3
 - 2026-12-06 18:52 PT: paper audit 1 (bc-75a25a7a…) and paper audit 2 (bc-451ea748…) launched. Statements beyond the verified list get blind checks:
   audit 1 re-derives the sharpness claims of Remarks 6.2–6.3 (and checks the explicit constants of Remark 5.2); audit 2 re-derives the direct proof
   of Corollary 1.4 and the anchoring bound of Remark 5.5 (and checks Example 5.4, Corollary 5.3) before reading the paper's arguments.
+- 2026-12-06 19:29 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS** — no mathematical error; Nazarov citations, quotation,
+  attribution, references, build, metadata and both code reruns fine; blind check of Remarks 6.2–6.3 and the constants of Remark 5.2 done. Required:
+  R1 (§9, l. 566–590, `code/smallest_case.py`): the numerical search never starts from sets {x : dx mod 1 ∈ I}; by Lemma 2.1 and Remark 6.2 any two
+  frequencies give ≤ β(m) and an l-term progression gives ≤ its progression value, and several Table 1 entries exceed these bounds (e.g. A₁₇ ∪ (A₁₇+1)
+  contains 36, 206, 376, 546, so its value is ≤ 7.3·10⁻⁵, not 4.4·10⁻³) — rerun with these starts, regenerate Table 1, the m = 1/2 ranges and l. 588,
+  delete 'increase slowly with p', reword 'check of the method'; R2 (l. 594): 'explicit' contradicts l. 371 (B_ρ unknown) — reword.
+- 2026-12-06 19:29 PT: paper audit 2 finished (`AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS** — every proof re-derived; Nazarov's hypotheses met;
+  its own derivations of Corollary 1.4 and Remark 5.5 (blind) agree; quotation verbatim; openness stated clearly; references, build, metadata, code fine.
+  Required: R1 (l. 586) \sci{3.4}{6} → \sci{3.3}{6} (computed 3.348·10⁻⁶). Optional O1–O10 (e.g. round the l. 588 intervals outward; restrict
+  Remark 5.2(1) to J ≥ 3 with an example).
+
