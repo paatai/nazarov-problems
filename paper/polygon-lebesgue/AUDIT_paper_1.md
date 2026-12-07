@@ -5,12 +5,13 @@ Version audited: `main.tex` md5 53a871c29da705fddd0ffb13862d63a1 (945 lines), `m
 NP draft: `kkr.tex` fetched into `/tmp/pa1/` from the web archive (the `web/2022` link redirects to the snapshot of
 2023-03-22 04:10:41 GMT; 1573 lines; md5 cb6810181e5f0008c6c37b22b01bcee4; all four CDX snapshots have the same digest).
 
-Status: IN PROGRESS. 06:06 UTC: derivations of task 2 written, before reading the paper's proofs of §6 and Remark 5.2 (only the
+Status: COMPLETE (06:48 UTC). 06:06 UTC: derivations of task 2 written, before reading the paper's proofs of §6 and Remark 5.2 (only the
 statements of Definition 6.1, Lemmas 6.2, 6.3(a), Proposition 6.4, Lemmas 6.5, 6.6 and Theorem 6.7 had been read).
 06:14 UTC: §§2–5, §6 and the NP checks done (see Detailed checks); §7–§9, references, build and numerics pending.
 06:29 UTC: quotations/attribution (T3), references (T4), build and reruns of `checks.py`, `norms.py` (T5) done; numerical
 cross-check N1 of Proposition 6.4 running.
 06:44 UTC: N1 done except (C2) at λ = 1602.31; Summary, verdict, required changes and optional suggestions written.
+06:48 UTC: (C2) at λ = 1602.31 added; audit complete.
 
 ## Summary
 - **Mathematics (task 1).** Every inequality, constant and quantifier of the verified results was checked line by line: the exact
@@ -294,12 +295,13 @@ through the origin and a vertical side (A_W = 2 − √2, so s₀ = 0.427).
 | 200.21 | 4.598 | 0.868 | 5.779 | 1.091 | 3.760 | 0.710 | 6.275 |
 | 400.93 | 5.489 | 0.916 | 7.219 | 1.205 | 4.255 | 0.710 | 7.603 |
 | 801.17 | 5.827 | 0.871 | 8.466 | 1.266 | 4.800 | 0.718 | 9.151 |
-| 1602.31 | 5.994 | 0.812 | 10.101 | 1.369 | (running) | | |
+| 1602.31 | 5.994 | 0.812 | 10.101 | 1.369 | 5.339 | 0.724 | 10.868 |
 
 N_g = 1024 and 2048 agree to 10⁻⁴ at λ = 100.73. For (C2), where the crude range s₀ ≤ |s| ≤ 1/2 of the proof is almost empty, the
-increments of ∬|R_λ| per doubling of λ are 0.50, 0.55, 0.49, 0.55 and ∬|R_λ|/log λ stays in [0.69, 0.72], while
-∬|D_λ − D̃_λ| − ∬|R_λ| = 1.28, 1.81, 2.51, 3.35, 4.35 grows faster than log λ, as the three irrational boundary sums should: a clean
-confirmation of ∬|R_λ| = O(log λ) with the boundary sums of Proposition 6.4 removed. For (P) the increments are 0.67, 0.73, 0.89,
+increments of ∬|R_λ| per doubling of λ are 0.50, 0.55, 0.49, 0.55, 0.54 and ∬|R_λ|/log λ stays in [0.69, 0.73], while
+∬|D_λ − D̃_λ| − ∬|R_λ| = 1.28, 1.81, 2.51, 3.35, 4.35, 5.53 has second differences 0.17, 0.14, 0.16, 0.18 per doubling, i.e. a
+log²λ coefficient ≈ 0.17, comparable to 3·(2/π³) ≈ 0.19 for the three irrational sides: a clean confirmation of ∬|R_λ| = O(log λ)
+once the boundary sums of Proposition 6.4 are removed. For (P) the increments are 0.67, 0.73, 0.89,
 0.34, 0.17 and the ratio levels off. For (C) the ratio still rises slowly (increments 1.20, 1.25, 1.44, 1.25, 1.64); there more than
 97% of ∬|R_λ| sits in |s| ≥ s₀ = 1/80, the range where the proof bounds S₁ and D̃_λ separately by Dirichlet-kernel norms of length
 λ(b_Γ − a_Γ), and the short steep sides (lengths 0.02–0.05 in x) are still pre-asymptotic at λ ≤ 1600 (λ·0.02 ≤ 32); the values stay

@@ -114,4 +114,9 @@ evidence; none is used in a proof.
   7.10 all VALID (Lemma 7.5 after R1). Required: R1 (l. 737) require λ ≥ max(3, 5/(b_Γ − a_Γ)) in Lemma 7.5 (its bounds fail at λ = 1 for long sides; no use is
   affected); R2 (l. 722) item 1) of [NP] is proved at kkr.tex lines 739–781, not 785–834; R3 (l. 791, 136) credit [NP]'s formula (lines 1269–1279), which already
   separates the slopes. Its numerics (triangle with three irrational slopes, λ ≤ 6400) are consistent with Theorem 7.9. Paper audit 1 pending.
+- 2026-12-06 22:48 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS**. Beyond-the-list statements, derived before reading the proofs:
+  Proposition 6.4, Lemmas 6.5, 6.6 and Theorem 6.7 for general polygons, and Remark 5.2 all VALID; numerics on three non-convex polygons up to λ ≈ 1600 agree
+  with ∬|R_λ| = O(log λ); build clean; `checks.py`, `norms.py` reproduce exactly. Required: R1 (l. 723) NP citation lines 739–834; R2 (l. 791) Corollary 7.8 is
+  not NP's formula at lines 1269–1279 (which also separates the slopes) — rephrase; R3 (l. 905) mention that NP's Proposition 2 II asserts items 1)–4) for the
+  boundary quantities; granting it, Question 9.3 is settled for a single slope of exponent > 2 (conditional remark).
 
