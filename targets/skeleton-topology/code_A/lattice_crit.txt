@@ -1,0 +1,4 @@
+lattice sqrt(pi)(Z+iZ): distinct critical points per cell (mod lattice), Newton from 70x70 seeds:
+  z/sqrt(pi) = (0.5+0.5j)   w = (-0+0j)   |w| = 0.000000  type = max
+  z/sqrt(pi) = (0.5+0j)   w = (-2.18844+0j)   |w| = 2.188440  type = saddle
+  z/sqrt(pi) = 0.5j   w = (2.18844+0j)   |w| = 2.188440  type = saddle

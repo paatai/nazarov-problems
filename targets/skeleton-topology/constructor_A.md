@@ -1,7 +1,7 @@
 # constructor_A — skeleton-topology (P037-Q6 / N068)
 
 Mechanism assigned (self): explicit robust configurations + support lemma; reduction of the key test case (isthmus = loop
-saddle) to a deterministic problem. Status: IN PROGRESS (fifth save, 01:05 UTC). Nothing here is audited.
+saddle) to a deterministic problem. Status: IN PROGRESS (sixth save, 01:27 UTC). Nothing here is audited.
 
 References to `paper/gef-basins/main.tex` are by label: `prop:global`, `lem:sink`, `lem:sides`, `lem:S0`, `lem:NS`,
 `lem:sectors`, `lem:bridge`, `lem:trap`, `lem:zerodisk`, `lem:support`, `thm:B`, `lem:maxmod` (section "Open problems"),
@@ -107,6 +107,20 @@ $K_{in}$ not a tree.
 - `neumann_interior.py`: Neumann potential reconstructed inside $\mathbb D$ (Fourier series; boundary match $\sim10^{-5}$), 407
   random univalent shapes (degrees 6 and 12): **no interior local maximum; interior max $<$ boundary max in every case**
   (`nint_6.txt`, `nint_12.txt`). Supports the missing lemma of §3.6.
+- `neumann_bie.py`: single-layer Nyström solver for arbitrary smooth Jordan curves (Fourier curves; smoothed polygons
+  "mushroom", "heart", "C", "comb", "dent", "L"). Validated: exact on the disc ($10^{-15}$); agrees with `neumann.py` up to
+  a constant ($10^{-8}$). Results:
+  - 96 (designed shape, outlet) pairs (16 outlets each) and 616 random pairs: **no interior local maximum**
+    (`nbie_designed.txt`, `nbie_random.txt`). The 58 "flags" in the random file have 0 interior maxima: the grid max sits
+    at the edge of the masked boundary layer.
+  - `nbie_inward0.py`, 488 zero-free cases, sign of $U_{nn}$ at the boundary maximum: 1 flag (`nbie_inward0.txt`). Resolved
+    by `check_rnd20*.py` at $N=4096$: the flagged point is not a boundary maximum but a point of an inward bump
+    ($\kappa\approx-9$) where $b''<-2$. At both true boundary maxima $U$ decreases inward, and there is no interior
+    maximum. Not a counterexample.
+  - `neumann_bie_sink.py` (Q-b: 1 or 2 interior sinks, $|D|=\pi/2+k\pi$, 448 cases): **the boundary maximum is never
+    saddle-type**; max inward increment $-2.2\cdot10^{-3}$ (`nbie_sink.txt`).
+  Caveat: grid tests cannot see hot spots within $\sim0.03$ of the boundary. The $U_{\tau\tau}$ optimisation of
+  `neumann_opt.py` is the sharp test there.
 
 ## 3. Results on loop saddles (C4)
 
@@ -135,7 +149,9 @@ $a_0$); unique up to constants. **The structure inside $D$ depends only on the s
 $U_{\tau\tau}+U_{nn}=-2$, so $s$ is a saddle iff $U_{\tau\tau}(s)<-2$, otherwise a local maximum of $U$.
 (iii) Converse: let $D$ be a Jordan domain with real-analytic boundary, smooth at $a_0$ ($\theta=\pi$), $|D|=\pi/2$, and
 suppose $U_D$ has unimodal boundary values with maximum $s$, $U_{\tau\tau}(s)<-2$. Then $h=U_D+\tfrac12|z|^2-\log|z-a_0|$
-extends harmonically to a simply connected neighbourhood of $\overline D$ (analytic Neumann data; near $a_0$ even reflection).
+extends harmonically to a simply connected neighbourhood of $\overline D$. Both traces of $h$ are real-analytic along
+$\partial D$, including at $a_0$, where $\partial_n\log|z-a_0|\to\kappa(a_0)/2$ analytically. So the Cauchy problem
+extends $h$ across $\partial D$.
 Runge gives polynomials $p_n$ with $\mathrm{Re}\,p_n\to h$ in $C^2$ near $\overline D$. For large $n$, $g_n=(z-a_0)e^{p_n}$
 has a loop saddle: $s$ persists, its separatrices stay $C^0$-close to $\partial D$ until a trapping disc of $a_0$
 (`lem:zerodisk`). By openness (§4.1) and `lem:support`, $\mathbb P(\text{loop saddle})>0$. [Routine points: the extension
@@ -204,6 +220,19 @@ proved. The generic loop of an entire function has $\theta\ne\pi$, since traject
 directions. For the conjecture the needed direction is "hot-spot lemma for all (C$_{\rm wide}$) domains $\Rightarrow$ no
 degree-1 vertices", which holds.
 
+### 3.5' Births of max–saddle pairs [proved for generic folds; elementary]
+In a generic one-parameter family $g_t$, max–saddle pairs are born at fold points $p$ (§3.1), where $W^{uu}_\pm(p)$
+terminate at zeros $a_\pm$ (assume this happens transversally).
+- If $a_+\ne a_-$: for $t<0$ the points just above and below the slow centre trajectory through $p$ go to $a_+$ and $a_-$.
+  So that trajectory is an edge $e_{s'}$ of $K$ (from $m_{old}$ to a saddle $s'$ joining $a_\pm$). For $t>0$ the new
+  saddle joins $a_+,a_-$, and the new maximum takes over the downstream part of $e_{s'}$. The result is **a double edge of
+  $G$ with a degree-2 middle vertex** (the pattern of $g_D$ in gef-basins).
+- If $a_+=a_-$: the unstable parabolic sector of $p$ is a zero-free region flowing to $a_\pm$. For $t>0$ the new saddle
+  is a loop saddle and **the new maximum has degree 1**.
+Hence the conjecture (no degree-1 vertices) $\iff$ "max–saddle pairs are born only on edges of $K$". At the fold, the
+sector is a Neumann domain with $U_{\tau\tau}(p)=-2$ exactly, so this is the borderline case of §3.3(ii). It is not an
+independent route to existence. Consistent with gef-basins: double edges are rare and nearly degenerate.
+
 ### 3.6 The smallest missing lemma
 **Neumann hot-spot lemma (conjectural).** For every Jordan domain $D$ and $a_0\in\partial D$ (any angle $\theta$, $|D|=\theta/2$),
 the Neumann potential $U_D$ ($\Delta U=-2$, $\partial_nU=0$, logarithmic outlet at $a_0$) has no critical point in $D$.
@@ -214,8 +243,9 @@ Status:
 - [proved] for the disc (explicit).
 - [proved] for every domain on which $U_D$ and $|z-c|^2$ are co-monotone along $\partial D$, for some admissible $c$ (§3.4).
   For a bulb this is the geometric condition "radially monotone about $a_0$ or about a point behind it".
-- [numerical] for 407 random and optimised polynomial shapes (§2). Observed margin: $U_{\tau\tau}\ge-0.68$ against the
-  threshold $-2$.
+- [numerical] for 407 random and optimised polynomial shapes, plus about 1200 boundary-integral cases with arbitrary
+  smooth shapes (designed non-convex ones included), with and without interior sinks (§2). Observed margin:
+  $U_{\tau\tau}\ge-0.68$ against the threshold $-2$.
 Interpretations: $U_D$ is the regular part of the Neumann Green function with a boundary pole, i.e. the "narrow escape"
 mean first-passage time. The lemma is a hot-spots statement of the same flavour as Rauch's, for a different functional.
 Attempted proofs that did not close [failed]:
@@ -251,18 +281,37 @@ of $F_f$. $\square$
 (Positivity means: the occurrence event contains $\{\sup_{|z|\le R}|f-g|\le\varepsilon\}\cap\mathcal P_0$.)
 
 ### 4.2 Configurations realised with positive probability
-- Loop of $K$ ("bridge" of gef-basins; a monogon face $S(a)=1$ when the loop bounds one basin) and double edge of $G$
-  (two edges of $K$ separating the same two basins, meeting at a degree-2 vertex): `thm:B` (computer-assisted) [proved,
-  cited].
+- Loop of $K$ ("bridge" of gef-basins) and double edge of $G$ (two edges of $K$ separating the same two basins, meeting
+  at a degree-2 vertex): `thm:B` (computer-assisted) [proved, cited]. Monogon faces ($S(a)=1$): 2.5% of zeros in the
+  gef-basins numerics [numerical].
 - Faces with $\ge N$ neighbours, any $N$: `paper/basin-tails` flower [proved, cited].
 - Finite patches of the square tiling (all faces 4-gons, all interior degrees 4). Take $g=\sigma$, the Weierstrass sigma
   function of $\sqrt\pi(\mathbb Z+i\mathbb Z)$. It is entire, and $U_\sigma$ is periodic (`lattice_model.py`).
-  - The cell centres are critical and are nondegenerate maxima, because 90° symmetry forces Hess $=-\mathrm{Id}$ ($w=0$).
-  - The edge midpoints are critical by 180° symmetry.
-  - [numerical] (`lattice_model.py`): the edge midpoints are nondegenerate saddles, and there are no other critical
-    points.
-  Granted the numerical part, the basins are the squares around the zeros, (S1)–(S4) hold for every finite set of zeros,
-  and §4.1 applies directly to $g=\sigma$. Tag: [conditional on the numerical check].
+  - [proved] The cell centres are critical and are nondegenerate maxima, because 90° symmetry forces Hess
+    $=-\mathrm{Id}$ ($w=0$).
+  - [proved] The edge midpoints are nondegenerate saddles. They are critical by 180° symmetry, and with
+    $q=e^{-\pi}$, $\theta_1'(\pi/2)=0$ gives
+    $w=1+\pi\theta_1''(\pi/2)/\theta_1(\pi/2)=1-\pi\sum(2n+1)^2q^{(n+1/2)^2}/\sum q^{(n+1/2)^2}\le1-\pi<-1$
+    (numerically $-2.18844$).
+  - [proved] Their ascending (descending) separatrices run along the invariant symmetry lines to the adjacent centres
+    (zeros), so there are no saddle connections.
+  - [numerical] There are no other critical points: Newton from 4900 seeds per cell finds exactly the three above
+    (`lattice_crit.txt`). This is consistent with the torus index count $1+1-2=0$.
+  So the basins are the squares around the zeros, (S1)–(S4) hold for every finite set of zeros, and §4.1 applies to
+  $g=\sigma$: **every finite patch of the square tiling occurs with positive probability** [proved modulo the numerical
+  absence of extra critical points].
+- Finite patches of the honeycomb (hexagonal faces, all interior degrees 3). Take the hexagonal lattice
+  $\Lambda=\omega_1(\mathbb Z+\tau\mathbb Z)$, $\tau=e^{i\pi/3}$, covolume $\pi$, $a=\pi/\omega_1$, and
+  $U=\log|\theta_1(az|\tau)|-(\mathrm{Im}\,az)^2/(\pi\,\mathrm{Im}\,\tau)$. It is $\Lambda$-periodic with $\Delta U=-2$, equals
+  $\log|g|-\frac12|z|^2$ with $g=\theta_1(az)e^{a^2z^2/(2\pi\mathrm{Im}\tau)}$ entire, and has zeros at $\Lambda$
+  (`hex_lattice.py`).
+  - [proved] Triangle centres: $w=0$ by 3-fold symmetry, so nondegenerate maxima.
+  - [proved] Edge midpoints: $v=\pi/2$, $q^2=-e^{-\pi\sqrt3}$ is real, and
+    $w=1-\frac{\pi\sqrt3}{2}\cdot\frac{1-9\epsilon+O(\epsilon^3)}{1-\epsilon+O(\epsilon^3)}$ with $\epsilon=e^{-\pi\sqrt3}$,
+    so $w\in[-1.72,-1.61]$: nondegenerate saddles. Separatrices run along the reflection lines.
+  - [numerical] No other critical points: Newton from 4900 seeds finds 2 maxima and 3 saddles per cell, $|w|=1.625964$
+    (`hex_crit.txt`); index count $1+2-3=0$.
+  So **every finite patch of the honeycomb occurs with positive probability** [same tag as the square tiling].
 Degree-2 vertices: by C1 and §1.3, a degree-2 vertex is either the middle of a double edge of $G$, or lies on a path of
 isthmuses. A loop at a degree-2 vertex is excluded by (T1)–(T2).
 
@@ -275,10 +324,13 @@ a.s. no loop saddles (so in particular no vertex of degree 1, and every edge of 
 every admissible isthmus-free configuration is realised stably by some entire function.
 **Alternative.** If the hot-spot lemma fails, degree-1 vertices occur, and then (by §4.1 + §1.3) $\mathcal R$ contains
 configurations with isthmuses. The answer to NSV's question would then be "no non-trivial restriction" provided C5 holds.
-**Answer to Question 12.5 as far as established:** the only candidate non-trivial a.s. restriction is "no isthmus /
-no loop saddle". It holds a.s. iff the Neumann hot-spot lemma and its interior-sink version hold
-[(A)$\iff$ hot-spot proved modulo §3.5 gap]. It holds for radially monotone bulbs [proved], and in all experiments
-[numerical].
+**Answer to Question 12.5 as far as established:** the only candidate non-trivial a.s. restriction found is "no isthmus /
+no loop saddle"; for degree-1 vertices, "no max–saddle births inside basins".
+- [proved, modulo routine points] It holds a.s. for degree-1 vertices if the hot-spot lemma holds for all corner domains,
+  and it fails if the lemma fails for some smooth domain.
+- For general isthmuses one also needs the interior-sink version.
+- [proved] It holds for radially monotone bulbs.
+- [numerical] It holds in every experiment.
 
 ## 6. Claims ledger (constructor A)
 | id | claim | tag |
@@ -290,4 +342,6 @@ no loop saddle". It holds a.s. iff the Neumann hot-spot lemma and its interior-s
 | C4a | zero-free loop $\iff$ interior critical point of a Neumann potential (§3.3, §3.5) | [proved modulo §3.3(iii) routine + §3.5 corner gap] |
 | C4b | no zero-free loop with radially monotone bulb (§3.4) | [proved] |
 | C4c | loop saddles a.s. absent | [conjecture; numerical support §2 and gef-basins numerics] |
+| C4d | max–saddle births: double edge if $W^{uu}_\pm$ of the fold end at different zeros, degree-1 vertex otherwise (§3.5') | [proved, generic folds] |
 | C5 | every admissible isthmus-free configuration occurs with positive probability | [conjecture; realised families §4.2] |
+| C5a | every finite patch of the square tiling, and of the honeycomb, occurs with positive probability | [proved modulo numerical absence of extra critical points] |

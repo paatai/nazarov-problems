@@ -1,0 +1,6 @@
+start 0: U_nn at global boundary max = -0.9784 (start -1.4412)
+start 1: U_nn at global boundary max = -1.1464 (start -1.4132)
+start 2: U_nn at global boundary max = -0.7951 (start -1.3975)
+start 3: U_nn at global boundary max = -1.3588 (start -1.5392)
+best U_nn = -0.7951 (loop/hot spot needs > 0; disc: -1.5); x = [-0.0289 -0.1182  0.0003  0.0213  0.0656 -0.0019 -0.0074  0.003   0.0047
+ -0.0534 -0.01   -0.0426  0.0413  0.0992  0.0151  0.0045]

@@ -100,4 +100,4 @@ subgraph of an occurring patch occurs) and loses the information "each face is o
 | C2 | patches satisfy (T1),(T2); `lem:bridge`(ii) is a consequence of (T1)–(T2) | [proved] / definitional |
 | C3 | soft realisation principle (S2) | [proved modulo routine continuous dependence] (cA §4.1) |
 | C4 | loop saddles: reduced to a Neumann "hot-spot" lemma (zero-free case: exact equivalence up to a corner gap); excluded for radially monotone bulbs; never seen numerically | [proved reduction] / [proved partial] / [numerical]; UNDECIDED |
-| C5 | every admissible isthmus-free configuration occurs with positive probability | [conjecture]; realised: loop of $K$, double edge, $\ge N$-gons, square-tiling patches (last one conditional on a numerical check) |
+| C5 | every admissible isthmus-free configuration occurs with positive probability | [conjecture]; realised: loop of $K$, double edge, $\ge N$-gons, all finite patches of the square tiling and of the honeycomb (the last two modulo a numerical "no extra critical points" check) |

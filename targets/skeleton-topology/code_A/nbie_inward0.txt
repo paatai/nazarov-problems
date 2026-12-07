@@ -1,1 +1,2 @@
 rnd20 0 inward increase at boundary max 0.004086649529694404
+done 488 zero-free cases; max inward increment at boundary max = 4.087e-03; flagged 1

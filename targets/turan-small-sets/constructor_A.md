@@ -1,6 +1,8 @@
 # Constructor A — W001-Q6 (N234): Turán's lemma with exponent B(|E|)n, B(0+)=0
 
-Version 3 (§5bis new: Lemma PV, Lemma CC, P6, P7, splitting lemma S; §5ter new: Lemmas W, RF, Theorem M; §6 reformulations and gap; §7 numerics). Notation as in `NOTE.md` §2: $\mathcal E_n$, active frequencies, spread $\Lambda=\Lambda(P)$, $I=[0,1]$,
+Author: Curated by Paata Ivanisvili.
+
+Version 3 (§5bis new: Lemma PV, Lemma CC, P6, P7, splitting lemma S; §5ter new: Lemmas W, RF, Theorem M; §5quater new: Proposition P8; §6 reformulations and gap; §7 numerics). Notation as in `NOTE.md` §2: $\mathcal E_n$, active frequencies, spread $\Lambda=\Lambda(P)$, $I=[0,1]$,
 $x=|E|$, and
 $$L(\varepsilon):=\log\frac{1+\sqrt\varepsilon}{1-\sqrt\varepsilon}=2\,\mathrm{artanh}\sqrt\varepsilon=\mathrm{arcosh}\frac{1+\varepsilon}{1-\varepsilon},\qquad\rho_x=e^{L(x)} .$$
 Mechanism assigned to A: reduction to the polynomial-like regime (Hadamard factorization in a *local window* around the maximum
@@ -20,13 +22,15 @@ point + the sharp measurable Remez inequality for algebraic polynomials), plus a
 | P7 | Two polynomial-like clusters at any distance, measurable $E$: Q6 with $B(x)=O(x^{1/6})$, $\epsilon_n=o(n)$ | [proved] (§5bis) |
 | RF | Relative freezing: $k$ groups of frequencies across gaps $\gamma\ge C_k(n+\max\sigma_g)$; off a set of measure $2|E|+O_k((n+\sum\sigma_g)/\gamma)$ every group is $\le\Gamma_k\sup_{I\setminus E}|P|$ | [proved] (§5ter) |
 | M | **Any fixed number $m$ of polynomial-like clusters at arbitrary positions**, measurable $E$: Q6 with some $B_m(0+)=0$, $\epsilon_n=O_m(1)$ | [proved] (§5ter) |
+| P8 | Lattice-centred clusters, **any number**: $P(t)=\Phi(Dt,t)$, $\Phi(\theta,s)=\sum_{j<m}e^{ij\theta}h_j(s)$, $m-1\le\kappa(n-1)$, with bounded slow Lipschitz ratio $\sup|\partial_s\Phi|\le L_0\max|\Phi|$: Q6 for all $D$ with $B=O(x^{1/6})$, $\epsilon_n=\log2$; covers $A(e^{iDt})+tB(e^{iDt})$ and $A(e^{iDt})+B(e^{iD't})$, $|D'-D|\le\frac1{m-1}$ | [proved] (§5quater; instance (c) modulo a standard multiplier bound) |
 | E | Q6 $\Leftrightarrow$ $L^2$ concentration bound $\int_{I\setminus F}|P|^2\ge e^{-\varphi(|F|)n-o(n)}\int_I|P|^2$, $\varphi(0+)=0$ (Nazarov's remark (i) on an interval) | [proved, given Erdélyi's Nikolskii inequality] (§6.1) |
 | L0 | $\|P\|_{L^0(I)}\le e^{6.76(n-1)x/(1-x)}\|P\|_{L^0(I\setminus E)}$ (geometric means) — does not imply Q6 | [proved] (§6.2) |
-| G | Remaining gap: measurable $E$ with many components and $\Lambda|E|\gtrsim n$, frequencies in unboundedly many groups (non-periodic); see §6.4 | [to prove] |
+| G | Remaining gap: measurable $E$ with many components and $\Lambda|E|\gtrsim n$, frequencies in unboundedly many groups (non-periodic; on a lattice, an unbounded slow Lipschitz ratio); see §6.4 | [to prove] |
 
 What T1/C1/T2 say about a counterexample: it must have $\Lambda(P)|E|\ge c\,n$ (spread at least of order $n/|E|$); with P4/P5
 (conditional) also $E$ must have unboundedly many components as $|E|\to0$; with P3, $P$ must not be periodic of period $\le1$; with Theorem M,
 its frequencies must not fit into any bounded number of polynomial-like clusters: the number of clusters must tend to infinity as $|E|\to0$.
+With P8, if the clusters are centred on a lattice $D\mathbb Z$ (densely, $m-1\le\kappa(n-1)$), then the slow Lipschitz ratio must be unbounded.
 
 ## 1. Tools (exact statements)
 **(R) Remez inequality** (E. J. Remez, 1936; see Borwein–Erdélyi, *Polynomials and Polynomial Inequalities*, GTM 161, Springer
@@ -302,8 +306,54 @@ quickly. So Theorem M says nothing uniform when the number of clusters grows wit
 (b) What fails for $m\to\infty$: the fast-scale constant $\Gamma_k\sim(2A_N)^{k}$ comes from the Turán lemma for the frozen $k$-term sum $f_t$ on a window of
 Ingham length; one needs a *complete* Turán lemma there ($e^{o(k)}$ loss when $E$ has small relative density in the window). For lattice
 $\omega_g\in\gamma\mathbb Z$ this is Nazarov's theorem on $\mathbb T$ (as in P3), but then $\epsilon_0=1/(2\Gamma_k)$ is exponentially small in $k|E|^{1/2}$ and Lemma RF
-needs $\gamma$ exponentially large; for non-lattice $\omega_g$ it is a special case of Q6 itself.
+needs $\gamma$ exponentially large; for non-lattice $\omega_g$ it is a special case of Q6 itself. (For lattice $\omega_g$ with a bounded slow
+Lipschitz ratio, P8 in §5quater avoids freezing: it uses the exact period of the fast phase instead.)
 (c) Combined with C1, a counterexample to Q6 must have frequencies that do not fit into any bounded number of polynomial-like clusters as $|E|\to0$.
+
+## 5quater. Unboundedly many clusters on a lattice: the envelope argument (Proposition P8) [proved — new in v3, needs audit]
+
+Here the number of clusters is unrestricted, but the fast frequencies lie on a lattice $D\mathbb Z$. Write $P(t)=\Phi(Dt,t)$ with
+$$\Phi(\theta,s)=\sum_{j=0}^{m-1}e^{ij\theta}h_j(s),\qquad h_j(s)=\sum_{\lambda\in\Sigma_j}c_{j\lambda}e^{i\lambda s},\quad\Sigma_j\subset[0,\sigma]\ \text{finite},$$
+so $P$ has frequencies $jD+\lambda$; let $n\ge2$ be its number of active frequencies. Put $M'=\max_{\theta\in\mathbb R,\,s\in I}|\Phi(\theta,s)|$ and call
+$L\ge1$ a *slow Lipschitz ratio* if $|\partial_s\Phi(\theta,s)|\le LM'$ on $\mathbb R\times I$.
+
+**Proposition P8.** Assume $m-1\le\kappa(n-1)$ and $\sigma\le D$; put $K=2\pi(\kappa+1)$. Let $\eta\in(0,1)$ with $u:=\max\{\sqrt\eta,(K\eta)^{1/3}\}\le\frac12$ and
+$\frac{4\pi}D+\frac x\eta<\frac1{2L}$. Then for every measurable $E\subset I$ with $|E|\le x$: $\ \sup_I|P|\le2e^{7.2u(n-1)}\sup_{I\setminus E}|P|$.
+
+*Proof.* (1) $|P(t)|=|\Phi(Dt,t)|\le M'$. Fix $(\theta_*,s_*)$ with $|\Phi(\theta_*,s_*)|=M'$ (compactness; $\Phi$ is $2\pi$-periodic in $\theta$). On
+$J_*:=I\cap[s_*-\frac1{2L},s_*+\frac1{2L}]$ we have $|\Phi(\theta_*,s)|\ge M'-\frac1{2L}LM'=\frac{M'}2$, and $|J_*|\ge\frac1{2L}$ since $\frac1{2L}\le\frac12$.
+(2) Let $T=2\pi/D$ and $W_i=[iT,(i+1)T)$. At least $|J_*|/T-2$ of the $W_i$ lie in $J_*$, and at most $x/(\eta T)$ of them have $|E\cap W_i|>\eta T$.
+Since $|J_*|>2T+x/\eta$, some $W=W_i\subset J_*$ has $|E\cap W|\le\eta T$. On $W$ the phase $Dt$ runs over a full period, so there is $t_1\in W$ with
+$Dt_1\in\theta_*+2\pi\mathbb Z$; then $P(t_1)=\Phi(\theta_*,t_1)$ and $\sup_W|P|\ge|P(t_1)|\ge\frac{M'}2\ge\frac12\sup_I|P|$.
+(3) The function $v\mapsto P(iT+vT)$ on $[0,1]$ has the same $n$ active frequencies multiplied by $T$, so its spread is at most
+$2\pi(m-1)+2\pi\sigma/D\le K(n-1)$, and the rescaled exceptional set has measure $\le\eta$. C1 gives $\sup_W|P|\le e^{7.2u(n-1)}\sup_{W\setminus E}|P|$. $\square$
+
+**Corollary P8'.** If in addition $L\le L_0$, then for **all** $D>0$, with $\epsilon_n=\log2$ and
+$$B(x)=7.2\max\bigl\{(K\sqrt x)^{1/3},\ (16\pi L_0(\kappa+1)x)^{1/3}\bigr\}=O_{\kappa,L_0}(x^{1/6}),$$
+Q6 holds for this class whenever $\sqrt x<\frac1{4L_0}$ and $B(x)\le3.6$. (For $D\ge16\pi L_0$ take $\eta=\sqrt x$ in P8. For $D<16\pi L_0$ the spread of
+$P$ is $\le(m-1)D+\sigma\le16\pi L_0(\kappa+1)(n-1)$ and C1 applies directly.)
+
+**Instances with bounded $L$** (with $m-1\le\kappa(n-1)$, e.g. $A$ with all $m$ coefficients nonzero, $\kappa=1$):
+- (a) Two-term clusters with a common inner gap $\eta_0\in(0,1]$: $P(t)=A(e^{iDt})+e^{i\eta_0t}B(e^{iDt})$, $\deg A,B<m$. Then
+  $\partial_s\Phi=i\eta_0e^{i\eta_0s}B(e^{i\theta})$ and $\Phi(\theta,1)-\Phi(\theta,0)=(e^{i\eta_0}-1)B(e^{i\theta})$, so $L=2\eta_0/|e^{i\eta_0}-1|\le2.1$.
+  Letting $\eta_0\to0$ (replace $e^{i\eta_0t}B$ by $\frac{e^{i\eta_0t}-1}{i\eta_0}B$; the same computation gives $L\le2.1$) covers the coalesced limit
+  $A(e^{iDt})+tB(e^{iDt})$ for every $D$. This was listed as the concrete open instance in an earlier draft of §6.4; it is not open.
+- (b) Polynomial slow parts: $h_j(s)=\sum_{k<r}c_{jk}s^k$, i.e. limits of the frequency sets $\{jD+k\eta_0\}$ as $\eta_0\to0$. For fixed $\theta$,
+  $s\mapsto\Phi(\theta,s)$ is a polynomial of degree $<r$, and Markov's inequality gives $L=\max\{1,2(r-1)^2\}$. [proved for the limit objects;
+  for a fixed $r$-point pattern $\eta_0\cdot\{\mu_k\}$ with $\eta_0$ small the Markov constant of the span is close to $2(r-1)^2$ by finite-dimensional
+  continuity, not quantified]
+- (c) Two lattices with nearby steps: $P(t)=A(e^{iDt})+B(e^{iD't})$, $0<\tau:=D'-D\le\frac1{m-1}$. Here $h_j(s)=a_j+b_je^{ij\tau s}$ ($\sigma\le1$), and
+  $\Phi(\theta,s)=A(e^{i\theta})+B(e^{i(\theta+\tau s)})$, so $|\partial_s\Phi|\le\|\tau zB'(z)\|_{L^\infty(\mathbb T)}$. Moreover $\tau zB'=T_\mu(\Delta_\tau B)$ with
+  $\Delta_\tau B(z)=B(e^{i\tau}z)-B(z)=\Phi(\cdot,1)-\Phi(\cdot,0)$ and $T_\mu$ the multiplier $b_j\mapsto\mu(j\tau)b_j$, $\mu(v)=\frac{iv}{e^{iv}-1}$, which is real-analytic on
+  $[0,1]$. Extending $\mu$ to $\psi\in C_c^\infty(\mathbb R)$, the kernel $\sum_j\psi(j\tau)e^{ij\theta}$ has $L^1(\mathbb T,\frac{d\theta}{2\pi})$-norm $\le\frac1{2\pi}\|\hat\psi\|_{L^1(\mathbb R)}$
+  by Poisson summation, uniformly in $\tau$. Hence $L\le\max\{1,\frac1\pi\|\hat\psi\|_{L^1}\}$, an absolute constant (not computed).
+  [proved, modulo this standard multiplier bound]
+
+*What P8 does not cover.* (i) An unbounded slow Lipschitz ratio, e.g. $h_j=a_j+b_je^{i\lambda_js}$ with $\lambda_j\in[0,1]$ irregular in $j$. Then
+$\partial_s\Phi$ is a rough Fourier multiplier of $\Phi$, and $L$ may grow with $m$ (I have not decided how fast). Such $P$ are open when $Dx\gtrsim1$
+and $L\sqrt x\gtrsim1$. (ii) Sparse lattices ($m\gg n$), where the window step (3) would need Nazarov's theorem on $\mathbb T$ (conditional, as in P3).
+(iii) Non-lattice fast frequencies. With no exact period, step (2) fails: the fast phase vector $(e^{i\omega_gt})_g$ does not sweep its orbit
+closure within a short window.
 
 ## 6. Reformulations, the $L^0$ remark, failed routes, and the remaining gap
 
@@ -368,7 +418,8 @@ mean $1$, sup $2^{n-1}$; yet its Q6 loss is only $\approx(n-1)\pi^2x^2/8$.
 **What remains.** By C1 (pointwise form, see below), P3, P4/P5 (conditional) and Theorem M, a counterexample family ($\sup_{I\setminus E}|P|\le e^{-cn}\sup_I|P|$,
 $c$ fixed, $|E|\to0$) must have: $\Lambda(P)|E|\ge(c/7.2)^3(n-1)$; $E$ with unboundedly many components; $P$ not periodic of period $\le1$; frequencies
 not contained in any bounded number of polynomial-like clusters (and, by Lemma RF, not splitting into boundedly many groups across gaps
-$\gg n+\text{spreads}$ with Q6 for each group); and — by C1 rescaled to any
+$\gg n+\text{spreads}$ with Q6 for each group); if its clusters are centred densely on a lattice, an unbounded slow Lipschitz ratio (P8);
+and — by C1 rescaled to any
 window $K\ni t_*$, $K\subset I$ (spread $\Lambda|K|$, relative measure $x_K=|E\cap K|/|K|$; for $\Lambda|K|\le n-1$ one has $u\le x_K^{1/3}$) — $E$ must have
 relative density $x_K\ge\min\{\frac18,(c/7.2)^3\}$ in **every** window $K\ni t_*$ with $\Lambda|K|\le n-1$, where $t_*$ is a maximum point.
 (T1's proof bounds $\sup_K|P|/\sup_{K\setminus E}|P|$ for any window $K$; it uses $t_*$ only through $\sup_I|P|=\sup_K|P|$.)
@@ -379,10 +430,14 @@ $$P(t)=\sum_{c=1}^m e^{i\omega_ct}q_c(t),\qquad q_c\in\mathcal E_{n_c}\text{ wit
 *Status:* [proved for every fixed $m$ (Theorem M, §5ter), with $x_\eta$ depending on $m$]. With $m$ unrestricted it contains Q6 itself (take
 $n_c=1$), so the open part is exactly: **unboundedly many clusters at mutually comparable separations** (no gap dominating the spreads of the groups
 it separates, so Lemma RF cannot split off a bounded number of groups).
-*A concrete open instance* (two-term clusters on a lattice, in the coalesced limit): $P(t)=A(e^{iDt})+t\,B(e^{iDt})$ with polynomials $A,B$ of degree
-$<m$, $n=2m$ ($\Lambda\approx mD$). Here C1 covers $D\le x^{-1/2}$ (then $u\le x^{1/6}$); Lemma RF with Nazarov's theorem on $\mathbb T$ at the fast scale
-should cover $D\ge e^{Cm\sqrt x}$ ([sketch only, conditional on Nazarov 𝕋]; §5ter remark (b)); in between, nothing is known to me. For $B\equiv0$ this
-is the periodic case P3.
+*Lattice-centred clusters* are settled by P8 (§5quater) when they are dense on the lattice ($m-1\le\kappa(n-1)$) and the slow Lipschitz ratio $L$
+is bounded. Examples are
+$A(e^{iDt})+tB(e^{iDt})$, which an earlier draft wrongly listed here as open, and $A(e^{iDt})+B(e^{iD't})$ with $|D'-D|\le\frac1{m-1}$.
+*A concrete open instance:*
+$$P(t)=\sum_{j<m}e^{ijDt}\bigl(a_j+b_je^{i\lambda_jt}\bigr),\qquad\lambda_j\in[0,1]\ \text{irregular in }j,\quad n=2m,$$
+in the range $Dx\gtrsim1$ (C1 fails) and $L\sqrt x\gtrsim1$ (P8 fails). P8's argument needs the envelope $\max_\theta|\Phi(\theta,s)|$ to stay
+near its maximum on an $s$-interval of length $\gg\sqrt x$. Here the multiplier $\lambda_j$ is rough, and $\Phi$ may peak on a much shorter $s$-interval.
+For non-lattice fast frequencies with unboundedly many clusters, nothing beyond C1 and Theorem M is known to me.
 - For $D\to\infty$ with $E$ *fixed*, Lemma M holds with the polynomial-like rate: the phases $(\omega_ct)_c$ wind fast, so on every
   neighbourhood of a density point of $I\setminus E$ the sup of $|P|$ tends to $\sup_\phi|\sum_ce^{i\phi_c}q_c(t)|$ over the closure of the phase
   orbit, and for each fixed phase vector $t\mapsto\sum_ce^{i\phi_c}q_c(t)$ is polynomial-like (frequencies in $[0,\kappa(n-1)]$), so T2 applies.
@@ -392,8 +447,9 @@ is the periodic case P3.
   each slow factor (F6 shows that some use of continuity across fibres $t_0+\frac{2\pi}D\mathbb Z$ is unavoidable).
 - For unboundedly many groups the missing ingredient is a *complete* Turán lemma ($e^{o(k)}$ loss) at the fast scale, for $k$-term sums with
   $\gamma$-separated frequencies on windows of Ingham length $\asymp1/\gamma$, combined with relative freezing at a cost polynomial (not
-  exponential) in $1/\epsilon_0$. Configurations with many comparable clusters are also where a counterexample, if any, should be sought
-  (numerics §7, including three lattice clusters, found none).
+  exponential) in $1/\epsilon_0$. For lattice-centred clusters an alternative is to replace P8's Lipschitz step (1) by a Remez inequality for the
+  envelope $s\mapsto\max_\theta|\Phi(\theta,s)|$ that is uniform in the roughness of the slow spectra. Configurations with many comparable clusters
+  are also where a counterexample, if any, should be sought (numerics §7, including three lattice clusters, found none).
 
 ## 7. Numerics [numerical] (evidence only; `code_A/search.py`, `code_A/explore.py`, `code_A/explore3.py`; outputs `code_A/explore_out.txt`, `code_A/explore3_out.txt`)
 Method. Grid $t_i=(i+\frac12)/N$ on $I$ ($N=3000$–$4000$); fixed frequency configuration (coalesced clusters are represented exactly by the

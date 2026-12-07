@@ -1,0 +1,8 @@
+periodicity: 4.440892098500626e-16 1.1102230246251565e-16
+gradient check: 1.1535792207975993e-10
+hexagonal lattice: distinct critical points mod Lambda (Newton from 70x70 seeds):
+  z/w1 = (-0.25-0.433013j)  |w| = 1.625964  w = (0.812982+1.408126j)  type = saddle
+  z/w1 = (0.5+0.288675j)  |w| = 0.000000  w = (-0+0j)  type = max
+  z/w1 = (-0.5+0j)  |w| = 1.625964  w = (-1.625964+0j)  type = saddle
+  z/w1 = (-0.5-0.288675j)  |w| = 0.000000  w = (-0+0j)  type = max
+  z/w1 = (0.25-0.433013j)  |w| = 1.625964  w = (0.812982-1.408126j)  type = saddle

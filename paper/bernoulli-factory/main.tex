@@ -15,37 +15,428 @@
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
 
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Bp}{\mathcal{B}^+}
+\newcommand{\Cs}{{C^\alpha}^*}
+\newcommand{\dd}{\,\mathrm{d}}
+\raggedbottom
+
 \begin{document}
 
 \title[New coins from old at integer smoothness]{New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
+\subjclass[2020]{Primary 41A10; Secondary 41A25, 65C10, 68W20}
+\keywords{Bernoulli factory, simulation rate, Bernstein polynomials, consistent approximation, Zygmund class, quasi-interpolant}
+
 \begin{abstract}
-Draft in progress.
+Holtz, Nazarov and Peres showed that for non-integer $\alpha>0$ a function $f\colon[0,1]\to(0,1)$ can be simulated from a coin of unknown bias $p$ and a fair coin at the rate $\Delta_n(p)^\alpha$, where $\Delta_n(p)=\max\{\sqrt{p(1-p)/n},1/n\}$, if and only if $f\in C^\alpha[0,1]$. For integer $\alpha$ they proved that a Zygmund condition on $f^{(\alpha-1)}$ is necessary and conjectured that it is sufficient (their Conjecture~34). We prove this conjecture for every integer $\alpha\ge1$, in the fair-coin form used in their theorems: if $f$ is bounded strictly between $0$ and $1$ and $f^{(\alpha-1)}$ satisfies the Zygmund condition, then there are Bernstein-positive consistent polynomial approximations of $f$ from below and from above, with dyadic coefficients, whose gap is $O(\Delta_n^\alpha)$ uniformly on $[0,1]$. Together with their necessity theorem this characterizes the functions that can be simulated at the rate $\Delta_n^\alpha$ for integer $\alpha$. The new ingredient is a quasi-interpolant whose Bernstein coefficients are local functionals at the scale $\Delta_n(k/n)$ that reproduce polynomials of degree $\alpha$; it avoids the logarithmic loss of the Bernstein operator and of Taylor expansions. Consistency is imposed along dyadic degrees, where it is matched by the barrier function of Holtz, Nazarov and Peres; for consecutive degrees it fails with any fixed constant. Exact rational computations for $\alpha=1,2,3$ illustrate the construction.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction}
+\section{Introduction}\label{sec:intro}
 
-\section{Preliminaries}
+Let $f\colon[0,1]\to[0,1]$. A \emph{Bernoulli factory} for $f$ turns independent tosses of a coin with unknown probability $p$ of heads (a \emph{$p$-coin}) into one toss of an $f(p)$-coin \cite{KO,NP}. Holtz, Nazarov and Peres \cite{HNP} allow the algorithm to toss a fair coin together with each toss of the $p$-coin, and they measure its efficiency by the tail $\Pb_p(N>n)$ of the number $N$ of rounds. Following \cite[Definition~1]{HNP}, we say that $f$ \emph{can be simulated at the rate} $\psi_n(p)$ on $[0,1]$ if there is such an algorithm with $\Pb_p(N>n)\le C\psi_n(p)$ for all $n\ge1$ and $p\in[0,1]$, with $C$ independent of $n$ and $p$. Throughout,
+\[
+\Delta_n(x):=\max\Bigl\{\sqrt{x(1-x)/n},\ 1/n\Bigr\},\qquad x\in[0,1],\ n\ge1 .
+\]
 
-\section{Functions with a Zygmund derivative}
+The main theorem of \cite{HNP} (Theorem~8 there) states that for $\alpha>0$ with $\alpha\notin\N$, a function $f\colon[0,1]\to(0,1)$ can be simulated at the rate $\Delta_n(p)^\alpha$ if and only if $f\in C^\alpha[0,1]$, that is, $f^{(\lfloor\alpha\rfloor)}$ is H\"older continuous of order $\alpha-\lfloor\alpha\rfloor$. For integer $\alpha$ the H\"older class has to be replaced by a Zygmund class. Holtz, Nazarov and Peres proved that this class is necessary \cite[Theorem~13]{HNP} and conjectured that it is sufficient. We quote the definition and the conjecture verbatim from \cite[Section~7, p.~28]{HNP}. Page numbers of \cite{HNP} refer to arXiv:0808.1936v3, whose numbering of results and equations we use; the published version is \cite{HNP}.
 
-\section{Bernstein coefficients of powers}
+\begin{quote}
+\textbf{Definition 31.} Let $\alpha\in\N$. A function $f$ is said to be in the \emph{smoothness class} ${C^\alpha}^*[0,1]$ if $f$ is $r:=\alpha-1$ times differentiable and the following condition holds:
 
-\section{A local quasi-interpolant}
+The \emph{symmetric modulus of continuity} of $f^{(r)}$
+\[
+\omega^*(f^{(r)},h):=\sup_{t<h,\;x\in[t,1-t]}|f^{(r)}(x+t)-2f^{(r)}(x)+f^{(r)}(x-t)|
+\]
+is of order $O(h)$. In that case, we use the notation
+\[
+\|f\|_{{C^\alpha}^*}:=\sup_h\frac{\omega^*(f^{(r)},h)}{h}.
+\]
 
-\section{The barrier}
+\textbf{Conjecture 34.} Let $\alpha\in\N$. Let $f\in{C^\alpha}^*[0,1]$ be a function bounded strictly between $0$ and $1$. Then $f$ can be simulated at the rate $(\Delta_n(x))^\alpha$ on $[0,1]$. Precisely, there exist polynomials $g_n$ and $f_n$ satisfying conditions (i)~--~(iv) of Result~3 and bound~(7).
+\end{quote}
 
-\section{Proof of the main results}
+\noindent In the last sentence $f_n$ stands for the upper approximants, called $h_n$ in Result~3, and bound (7) of \cite[Lemma~9]{HNP} reads $h_n(x)-g_n(x)=O((\Delta_n(x))^\alpha)$ uniformly in $[0,1]$. Result~3 of \cite{HNP} is the reduction of Nacu and Peres \cite{NP}. Its conditions concern polynomials
+\begin{equation}\label{eq:gh}
+g_n(x)=\sum_{k=0}^n\binom nk a(n,k)\,x^k(1-x)^{n-k},\qquad h_n(x)=\sum_{k=0}^n\binom nk b(n,k)\,x^k(1-x)^{n-k},
+\end{equation}
+and read \cite[p.~3]{HNP}:
+\begin{itemize}
+\item[(i)] $0\le a(n,k)\le b(n,k)\le1$;
+\item[(ii)] $\binom nk a(n,k)$ and $\binom nk b(n,k)$ are integers;
+\item[(iii)] $g_n(p)\le f(p)\le h_n(p)$;
+\item[(iv)] for all $m<n$ we have $g_m\preceq_n g_n$ and $h_m\succeq_n h_n$.
+\end{itemize}
+Here $q\preceq_n r$ means that $r-q$ has nonnegative Bernstein coefficients of degree $n$ (Section~\ref{sec:prelim}). For simulation with a fair coin, \cite[p.~4]{HNP} replaces (ii) by
+\begin{itemize}
+\item[(ii$'$)] $\binom nk a(n,k)$ and $\binom nk b(n,k)$ are integer multiples of $2^{-n}$,
+\end{itemize}
+and Theorems~8 and~13 of \cite{HNP} are stated with (i), (ii$'$), (iii) and (iv).
 
-\section{Remarks and computations}
+\subsection*{The literal statement}
+With condition (ii), the second sentence of Conjecture~34 fails for every $f$ with $0<f<1$. Indeed, at $p=0$ condition (iii) gives $a(n,0)\le f(0)\le b(n,0)$, while (i) and (ii) force $a(n,0),b(n,0)\in\{0,1\}$. Hence $a(n,0)=0$, $b(n,0)=1$ and $h_n(0)-g_n(0)=1$ for every $n$, whereas $\Delta_n(0)^\alpha=n^{-\alpha}\to0$. The conjecture is about simulation with a fair coin, and we read it, like Theorems~8 and~13 of \cite{HNP}, with (ii$'$) in place of (ii). We also read ``of order $O(h)$'' in Definition~31 as $h\to0$; Lemma~\ref{lem:zyg} shows that $\|f\|_{\Cs}$ is then finite.
+
+\subsection*{Results}
+
+\begin{theorem}\label{thm:main}
+Let $r\ge0$ be an integer and $\alpha=r+1$. Let $f\in\Cs[0,1]$ satisfy $0<f(x)<1$ for all $x\in[0,1]$. Then $f$ is continuous, $M:=\|f\|_{\Cs}<\infty$ and $\delta:=\min_{x\in[0,1]}\min\{f(x),1-f(x)\}>0$. There exist polynomials $g_n,h_n$ of the form \eqref{eq:gh} satisfying {\rm(i)}, {\rm(ii$'$)}, {\rm(iii)}, {\rm(iv)} and
+\begin{equation}\label{eq:rate}
+0\le h_n(x)-g_n(x)\le C\,\Delta_n(x)^\alpha\qquad\text{for all }n\ge1\text{ and }x\in[0,1],
+\end{equation}
+where $C$ depends only on $r$, $\delta$ and $M$. Consequently there is an algorithm that tosses the $p$-coin once and a fair coin once in each round, stops after $N$ rounds and outputs heads with probability $f(p)$, such that $\Pb_p(N>n)=h_n(p)-g_n(p)\le C\Delta_n(p)^\alpha$ for all $n\ge1$ and $p\in[0,1]$.
+\end{theorem}
+
+Theorem~\ref{thm:main} proves Conjecture~34 for every $\alpha\in\N$ in the fair-coin form. For $r=0$ the hypothesis is only that $f$ satisfies the Zygmund condition and $0<f<1$; continuity is part of the conclusion. Combined with \cite[Theorem~13]{HNP} it gives a characterization.
+
+\begin{corollary}\label{cor:char}
+Let $r\ge0$ be an integer, $\alpha=r+1$ and $f\colon[0,1]\to(0,1)$. The following are equivalent.
+\begin{itemize}
+\item[(a)] $f\in\Cs[0,1]$.
+\item[(b)] There exist polynomials $g_n,h_n$ of the form \eqref{eq:gh} satisfying {\rm(i)}, {\rm(ii$'$)}, {\rm(iii)}, {\rm(iv)} and $h_n(x)-g_n(x)=O(\Delta_n(x)^\alpha)$ uniformly in $[0,1]$.
+\item[(c)] $f$ can be simulated at the rate $\Delta_n(p)^\alpha$ on $[0,1]$, by an algorithm that tosses the $p$-coin once and a fair coin once in each round.
+\end{itemize}
+\end{corollary}
+
+\subsection*{Method}
+The sufficiency part of \cite[Theorem~8]{HNP} is proved in Sections~4--6 there, where ``we restrict attention to $\alpha\notin\N$'' \cite[p.~10]{HNP}. At $\alpha=r+1$ the classical obstruction is a logarithm. The $(r+1)$-st Taylor coefficient of $f$ at the scale $\Delta$ is a chord slope of the Zygmund function $f^{(r)}$, and such slopes can grow like $M\log(1/\Delta)$. Correspondingly, for $r=1$ the Bernstein polynomial $B_nf$ need not approximate $f$ to order $\Delta_n^2$ (Remark~\ref{rem:bn}). We avoid the logarithm in two steps.
+\begin{itemize}
+\item We compare $f$ with a polynomial $P_{x,\Delta}$ of degree $r+1$ whose top coefficient is a chord slope of $f^{(r)}$ at the scale $\Delta$ itself. The error is at most $\frac M{r!}\Delta^{r+1}(1+|y-x|/\Delta)^{r+2}$ (Lemma~\ref{lem:K1}): the logarithm is absorbed by one extra power of the distance.
+\item We replace the Bernstein operator by a quasi-interpolant $f_n=\sum_k\lambda_{n,k}(f)p_{n,k}$. The functional $\lambda_{n,k}$ uses only values of $f$ within $\Delta_n(k/n)/2$ of $k/n$ and returns the exact $k$-th Bernstein coefficient of every polynomial of degree at most $r+1$ (Section~\ref{sec:qi}). Its norm is bounded, by an elementary estimate of the Bernstein coefficients of $(y-k/n)^j$ (Lemma~\ref{lem:mu}).
+\end{itemize}
+The families $g_n=f_n-DB_n\varphi_n$ and $h_n=f_n+DB_n\varphi_n$, with the barrier $\varphi_n$ of \cite{HNP}, are then consistent along the dyadic degrees $n=n_02^\ell$. There the defect of $(f_n)$ and the increment of the barrier are both of order $\Delta_n^\alpha$ (Proposition~\ref{prop:ABC}(B) and Lemma~\ref{lem:barrier}). The filling lemma of \cite{HNP} and a rounding step complete the proof. Between consecutive degrees this argument cannot work with a fixed $D$ (Remark~\ref{rem:consecutive}).
+
+\subsection*{Novelty}
+As far as we can tell, Theorem~\ref{thm:main} and Corollary~\ref{cor:char} are new. None of the works citing \cite{HNP} that we found proves Conjecture~34. A 2026 preprint \cite{KKLS} still refers to the integer case only through \cite[Section~7]{HNP}, as the natural extension that ``should involve generalised Lipschitz spaces''. The online notes \cite{Oc} (version of 5 December 2026) record no resolution. An unrefereed 2026 preprint \cite{Ta} characterizes tails of the form $\sup_p\Pb_p(N>n)=O(n^{-q})$ by best polynomial approximation, with a different convention for counting fair coin tosses. For $f$ with Zygmund $f^{(r)}$ this gives $\sup_p\Pb_p(N>n)=O(n^{-(r+1)/2})$, and the preprint separates this explicitly from the envelope $\Delta_n(p)^\alpha$. That bound is weaker than \eqref{eq:rate} because $\Delta_n\le n^{-1/2}$.
+
+\subsection*{Organization}
+Section~\ref{sec:prelim} collects facts about Bernstein polynomials, moments and the fair-coin form of Result~3. Section~\ref{sec:zyg} treats functions with a Zygmund derivative, Section~\ref{sec:mu} the Bernstein coefficients of powers, Section~\ref{sec:qi} the quasi-interpolant and Section~\ref{sec:barrier} the barrier of \cite{HNP}. Section~\ref{sec:proof} proves Theorem~\ref{thm:main} and Corollary~\ref{cor:char}. Section~\ref{sec:remarks} contains remarks and exact computations; the computations are evidence only and are not used in the proofs.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Bernstein form}
+Let $p_{n,k}(x)=\binom nk x^k(1-x)^{n-k}$ and let $\Pi_n$ be the space of real polynomials of degree at most $n$. Every $P\in\Pi_n$ has a unique expansion $P=\sum_{k=0}^nc^{(n)}_k(P)\,p_{n,k}$; the numbers $c^{(n)}_k(P)$ are its \emph{degree-$n$ Bernstein coefficients}. Let $\Bp_n$ be the set of $P\in\Pi_n$ with $c^{(n)}_k(P)\ge0$ for all $k$, and write $P\preceq_nQ$ if $Q-P\in\Bp_n$ \cite[Definition~2]{HNP}. For $F\colon[0,1]\to\R$ let $B_nF=\sum_kF(k/n)p_{n,k}$ be its Bernstein polynomial.
+
+\begin{lemma}\label{lem:elev}
+Let $1\le m\le n$.
+\begin{itemize}
+\item[(a)] For $P\in\Pi_m$ and $0\le k\le n$,
+\[
+c^{(n)}_k(P)=\sum_{j=0}^mH_{n,m}(k,j)\,c^{(m)}_j(P),\qquad H_{n,m}(k,j):=\frac{\binom mj\binom{n-m}{k-j}}{\binom nk}=\frac{\binom kj\binom{n-k}{m-j}}{\binom nm},
+\]
+where binomial coefficients with a negative lower entry or a lower entry exceeding the upper one vanish. For fixed $k$, $H_{n,m}(k,\cdot)$ is the hypergeometric law of the number of marked items among $m$ items drawn without replacement from $n$ items, $k$ of which are marked; in particular $H_{n,m}(k,j)\ge0$, $\sum_jH_{n,m}(k,j)=1$ and $\sum_jH_{n,m}(k,j)\,j/m=k/n$. We write $E_{m\to n}$ for the map $(c_j)_{j\le m}\mapsto(\sum_jH_{n,m}(k,j)c_j)_{k\le n}$.
+\item[(b)] $\Bp_m\subset\Bp_n$; $P\preceq_mQ$ implies $P\preceq_nQ$; and $P\preceq_nQ$ implies $P\le Q$ on $[0,1]$.
+\item[(c)] $c^{(n)}_k(y^i)=\binom ki/\binom ni$ for $0\le i\le n$.
+\item[(d)] If $P(x)=\sum_{k=0}^nA_kx^k(1-x)^{n-k}$, then $P(x)=\sum_{k=0}^{n+1}(A_k+A_{k-1})x^k(1-x)^{n+1-k}$ with $A_{-1}=A_{n+1}:=0$. In particular, for $g_n$ as in \eqref{eq:gh} and $A(n,k):=\binom nka(n,k)$, we have $g_n\preceq_{n+1}g_{n+1}$ if and only if $A(n+1,k)\ge A(n,k)+A(n,k-1)$ for all $k$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Multiplying $p_{m,j}(x)$ by $(x+(1-x))^{n-m}$ and expanding gives $p_{m,j}=\sum_k\binom mj\binom{n-m}{k-j}x^k(1-x)^{n-k}=\sum_kH_{n,m}(k,j)p_{n,k}$. The second expression for $H_{n,m}(k,j)$ is a rearrangement of factorials, and the probabilistic description, total mass and mean are those of the hypergeometric law. (b) follows from (a) and $H_{n,m}\ge0$, and from $p_{n,k}\ge0$ on $[0,1]$. (c) If $X$ is binomial with parameters $n$ and $x$, then $\sum_k\binom ki p_{n,k}(x)=\E\binom Xi=\binom ni x^i$. (d) Multiply by $x+(1-x)$.
+\end{proof}
+
+\subsection{The function \texorpdfstring{$\Delta_n$}{Delta n}}
+
+\begin{lemma}\label{lem:delta}
+Let $n\ge1$ and $x,y\in[0,1]$.
+\begin{itemize}
+\item[(a)] $1/n\le\Delta_n(x)\le n^{-1/2}$.
+\item[(b)] $\Delta_n(y)\le\Delta_n(x)+|y-x|$.
+\item[(c)] If $m\le n\le2m$, then $\Delta_n(x)\le\Delta_m(x)\le2\Delta_n(x)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) holds because $x(1-x)\le1/4$. (b) Since $y(1-y)-x(1-x)=(y-x)(1-x-y)\le|y-x|$ and $1/n\le\Delta_n(x)$,
+\[
+\Delta_n(y)^2\le\max\Bigl\{\frac{x(1-x)+|y-x|}n,\frac1{n^2}\Bigr\}\le\Delta_n(x)^2+|y-x|\,\Delta_n(x)\le(\Delta_n(x)+|y-x|)^2.
+\]
+(c) The first inequality is clear, and $\Delta_m(x)^2=\max\{x(1-x)/m,1/m^2\}\le\max\{2x(1-x)/n,4/n^2\}\le4\Delta_n(x)^2$.
+\end{proof}
+
+Part (b) is a one-sided form of \cite[Lemma~12]{HNP}.
+
+\subsection{Moments}
+
+\begin{lemma}\label{lem:moments}
+For every $\beta\ge1$ there is a constant $C_\beta\ge1$, depending only on $\beta$, such that for all $n\ge1$ and $x\in[0,1]$
+\begin{equation}\label{eq:binmom}
+\sum_{k=0}^n\Bigl|\frac kn-x\Bigr|^\beta p_{n,k}(x)\le C_\beta\,\Delta_n(x)^\beta,
+\end{equation}
+and for all $1\le m\le n$ and $0\le k\le n$, with $x=k/n$,
+\begin{equation}\label{eq:hypmom}
+\sum_{j=0}^mH_{n,m}(k,j)\Bigl|\frac jm-x\Bigr|^\beta\le C_\beta\,\Delta_m(x)^\beta.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Inequality \eqref{eq:binmom} is the case $\ell=0$ of \cite[Lemma~17]{HNP}, which is due to Lorentz \cite[Lemma~1]{Lo}. For completeness, here is a short argument. Let $X$ be binomial with parameters $n$ and $x$. The cumulants of $X-nx$ of order $j\ge2$ are $n$ times those of a Bernoulli$(x)$ variable, and the latter are $x(1-x)$ times polynomials in $x$. Writing $\E(X-nx)^{2s}$ in terms of cumulants of order at least $2$ gives $\E(X-nx)^{2s}\le c_s\max\{nx(1-x),(nx(1-x))^s\}$. Considering the cases $nx(1-x)\ge1$ and $nx(1-x)<1$ separately, the right-hand side is at most $c_sn^{2s}\Delta_n(x)^{2s}$. Thus \eqref{eq:binmom} holds for even integers $\beta$, and by H\"older's inequality for all $\beta\ge1$.
+
+For \eqref{eq:hypmom}, the left-hand side is $\E\phi(S)$, where $S$ has the hypergeometric law $H_{n,m}(k,\cdot)$ and $\phi(s)=|s/m-x|^\beta$ is convex. By a theorem of Hoeffding \cite[Theorem~4]{Ho}, $\E\phi(S)\le\E\phi(Y)$, where $Y$ is binomial with parameters $m$ and $k/n=x$. By \eqref{eq:binmom}, $\E\phi(Y)\le C_\beta\Delta_m(x)^\beta$.
+\end{proof}
+
+\subsection{Simulation with a fair coin}\label{sec:result3}
+In round $i$ an algorithm observes a pair $\omega_i=(X_i,U_i)\in\{0,1\}^2$, where $X_i$ is a toss of the $p$-coin and $U_i$ a toss of a fair coin, all tosses being independent. We identify $(\omega_1,\dots,\omega_n)$ with a pair $(x,u)\in\{0,1\}^n\times\{0,1\}^n$; it has probability $p^{|x|}(1-p)^{n-|x|}2^{-n}$, where $|x|$ is the number of ones in $x$. An algorithm is described by the sets $T^1_n,T^0_n\subset\{0,1\}^n\times\{0,1\}^n$ ($n\ge0$) of observations after which it has stopped, with output $1$ or $0$ respectively. Thus $T^1_n\cap T^0_n=\emptyset$ and $T^\epsilon_n\times\{0,1\}^2\subset T^\epsilon_{n+1}$ for $\epsilon\in\{0,1\}$. Conversely, every family of sets with these two properties defines an algorithm: stop at the first $n$ with $(\omega_1,\dots,\omega_n)\in T^1_n\cup T^0_n$, and output $1$ on $T^1_n$ and $0$ on $T^0_n$. The number of rounds is denoted by $N$. The following is the fair-coin form of \cite[Result~3]{HNP} (due to \cite{NP} for the coin alone); \cite[p.~4]{HNP} indicates the change from (ii) to (ii$'$). We include a proof.
+
+\begin{proposition}\label{prop:result3}
+Let $D\subset[0,1]$ and $f\colon D\to[0,1]$.
+\begin{itemize}
+\item[(a)] If an algorithm as above outputs $1$ with probability $f(p)$ for every $p\in D$, then $g_n(p):=\Pb_p(N\le n,\ \text{output }1)$ and $h_n(p):=1-\Pb_p(N\le n,\ \text{output }0)$ are polynomials of the form \eqref{eq:gh} satisfying {\rm(i)}, {\rm(ii$'$)}, {\rm(iv)}, and {\rm(iii)} for $p\in D$, and $h_n(p)-g_n(p)=\Pb_p(N>n)$.
+\item[(b)] Conversely, let $g_n,h_n$ $(n\ge1)$ be of the form \eqref{eq:gh} and satisfy {\rm(i)}, {\rm(ii$'$)}, {\rm(iv)}, and suppose that $g_n(p)\le f(p)\le h_n(p)$ and $h_n(p)-g_n(p)\to0$ for all $p\in D$. Then there is an algorithm as above that outputs $1$ with probability $f(p)$ and satisfies $\Pb_p(N>n)=h_n(p)-g_n(p)$ for all $n\ge1$ and $p\in D$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+For $T\subset\{0,1\}^n\times\{0,1\}^n$ and $x\in\{0,1\}^n$ let $T(x)=\{u:(x,u)\in T\}$. Then
+\begin{equation}\label{eq:probT}
+\Pb_p\bigl((x,u)\in T\bigr)=\sum_{k=0}^nA_k\,p^k(1-p)^{n-k},\qquad A_k:=2^{-n}\sum_{|x|=k}\#T(x)\in2^{-n}\Z\cap\Bigl[0,\binom nk\Bigr].
+\end{equation}
+
+(a) By \eqref{eq:probT} applied to $T^1_n$ and $T^0_n$, the polynomial $g_n$ has the form \eqref{eq:gh} with $\binom nka(n,k)=2^{-n}\sum_{|x|=k}\#T^1_n(x)$, and, since $1=\sum_k\binom nkp^k(1-p)^{n-k}$, also $h_n$ has this form with $\binom nk(1-b(n,k))=2^{-n}\sum_{|x|=k}\#T^0_n(x)$. This gives (ii$'$), and (i) holds because $T^1_n(x)$ and $T^0_n(x)$ are disjoint subsets of $\{0,1\}^n$. Next, $g_n(p)\le\Pb_p(\text{output }1)=f(p)\le h_n(p)$, and $h_n(p)-g_n(p)=\Pb_p(N>n)$. For (iv), write $A(n,k)=\binom nka(n,k)$. Since $T^1_n\times\{0,1\}^2\subset T^1_{n+1}$, every $x'=(x,b)\in\{0,1\}^{n+1}$ satisfies $\#T^1_{n+1}(x')\ge2\,\#T^1_n(x)$. Summing over $|x'|=k$, that is, over $x'=(x,0)$ with $|x|=k$ and $x'=(x,1)$ with $|x|=k-1$, gives $A(n+1,k)\ge A(n,k)+A(n,k-1)$. By Lemma~\ref{lem:elev}(d) this means $g_n\preceq_{n+1}g_{n+1}$. In the same way $1-h_n\preceq_{n+1}1-h_{n+1}$, that is, $h_{n+1}\preceq_{n+1}h_n$. For $m<n$, chain these relations using Lemma~\ref{lem:elev}(b).
+
+(b) Let $A(n,k)=\binom nka(n,k)$ and $A'(n,k)=\binom nk(1-b(n,k))$ be the coefficients of $g_n$ and of $1-h_n$ in the basis $x^k(1-x)^{n-k}$, and put $A(0,0)=A'(0,0)=0$. By (i) and (ii$'$), $2^nA(n,k)$ and $2^nA'(n,k)$ are nonnegative integers with $A(n,k)+A'(n,k)\le\binom nk$. By (iv) and Lemma~\ref{lem:elev}(d) (and trivially for $n=0$),
+\[
+A(n+1,k)\ge A(n,k)+A(n,k-1),\qquad A'(n+1,k)\ge A'(n,k)+A'(n,k-1).
+\]
+We construct disjoint sets $T^1_n,T^0_n$ with $T^\epsilon_n\times\{0,1\}^2\subset T^\epsilon_{n+1}$, $\sum_{|x|=k}\#T^1_n(x)=2^nA(n,k)$ and $\sum_{|x|=k}\#T^0_n(x)=2^nA'(n,k)$, by induction on $n$, starting with $T^1_0=T^0_0=\emptyset$. Given $T^1_n,T^0_n$ and $x'=(x,b)\in\{0,1\}^{n+1}$, the sets $T^\epsilon_n(x)\times\{0,1\}$ ($\epsilon=0,1$) must be contained in $T^\epsilon_{n+1}(x')$; they are disjoint and have $2\#T^\epsilon_n(x)$ elements. Summed over $|x'|=k$, the number of remaining free elements of $\{0,1\}^{n+1}$ is
+\[
+F_k=2^{n+1}\Bigl[\binom{n+1}k-A(n,k)-A(n,k-1)-A'(n,k)-A'(n,k-1)\Bigr],
+\]
+and we must add $e^1_k=2^{n+1}[A(n+1,k)-A(n,k)-A(n,k-1)]\ge0$ of them to the sets $T^1_{n+1}(x')$ and $e^0_k=2^{n+1}[A'(n+1,k)-A'(n,k)-A'(n,k-1)]\ge0$ to the sets $T^0_{n+1}(x')$, $|x'|=k$. This can be done greedily, because $e^1_k+e^0_k\le F_k$ is equivalent to $A(n+1,k)+A'(n+1,k)\le\binom{n+1}k$. By \eqref{eq:probT}, $\Pb_p(T^1_n)=g_n(p)$ and $\Pb_p(T^0_n)=1-h_n(p)$.
+
+For the algorithm defined by these sets, $\{N\le n,\ \text{output }1\}=\{(\omega_1,\dots,\omega_n)\in T^1_n\}$. Indeed, if it stopped at $m\le n$ with output $1$, then the observations lie in $T^1_n$ by nestedness. If they lie in $T^1_n$, then it stopped at some $m\le n$, and not with output $0$, since otherwise they would lie in $T^0_n$. The same holds with $0$ in place of $1$. Hence $\Pb_p(N>n)=1-g_n(p)-(1-h_n(p))=h_n(p)-g_n(p)\to0$ for $p\in D$, so $N<\infty$ almost surely, and $\Pb_p(\text{output }1)=\lim_ng_n(p)=f(p)$ because $g_n(p)\le f(p)\le h_n(p)$.
+\end{proof}
+
+\section{Functions with a Zygmund derivative}\label{sec:zyg}
+
+We say that $g\colon[0,1]\to\R$ is \emph{$M$-Zygmund} if
+\begin{equation}\label{eq:zyg}
+|g(x+t)-2g(x)+g(x-t)|\le Mt\qquad\text{whenever }0\le x-t<x+t\le1 .
+\end{equation}
+If $f\in\Cs[0,1]$ and $\|f\|_{\Cs}<\infty$, then $f^{(r)}$ is $\|f\|_{\Cs}$-Zygmund: for given $x$ and $t$, the left side of \eqref{eq:zyg} with $g=f^{(r)}$ is at most $\omega^*(f^{(r)},h)\le\|f\|_{\Cs}\,h$ for every $h>t$.
+
+The following lemma lets Theorem~\ref{thm:main} cover the literal hypothesis ``$r$ times differentiable'' of Definition~31: no continuity or boundedness of $f^{(r)}$ has to be assumed.
+
+\begin{lemma}\label{lem:zyg}
+Let $g\colon[0,1]\to\R$, $M_0\ge0$ and $h_0\in(0,1]$, and suppose that $|g(x+t)-2g(x)+g(x-t)|\le M_0t$ whenever $0\le x-t<x+t\le1$ and $t<h_0$. Suppose that $g$ is bounded on some interval of positive length; this holds if $g$ is bounded, and also if $g=F'$ for a differentiable $F\colon[0,1]\to\R$ (with one-sided derivatives at the endpoints). Then:
+\begin{itemize}
+\item[(a)] $g$ is bounded; let $B:=\sup|g|$;
+\item[(b)] $g$ is $M$-Zygmund with $M:=\max\{M_0,4B/h_0\}$;
+\item[(c)] if $g$ is $M$-Zygmund and $|g|\le B$, then $|g(y)-g(x)|\le\max\{16B|y-x|,\,(8BM|y-x|)^{1/2}\}$ for all $x,y\in[0,1]$ with $|y-x|\le1/4$; in particular $g$ is continuous.
+\end{itemize}
+Consequently, if $f\in\Cs[0,1]$ and either $r\ge1$ or $f$ is bounded, then $f^{(r)}$ is bounded and continuous and $\|f\|_{\Cs}<\infty$.
+\end{lemma}
+
+\begin{proof}
+\emph{An interval of boundedness when $g=F'$.} For $x\in[0,1/2]$ and integers $N\ge2$ the functions $\Phi_N(x)=N(F(x+1/N)-F(x))$ are continuous and $\Phi_N(x)\to g(x)$. The sets $E_K=\{x\in[0,1/2]:|\Phi_N(x)|\le K\text{ for all }N\ge2\}$, $K\in\N$, are closed, and they cover $[0,1/2]$ because convergent sequences are bounded. By Baire's theorem one of them contains an interval of positive length, and $|g|\le K$ there.
+
+(a) Suppose $|g|\le B_1$ on $[a,b]\subset[0,1]$ with $a<b$, and let $\tau=\min\{b-a,h_0/2\}$. For $y\in(b,\min\{1,b+\tau\}]$ put $t=y-b$. Then $0<t\le\tau<h_0$ and $b-t\ge a$, so $g(y)=2g(b)-g(b-t)+e$ with $|e|\le M_0t$, and $|g(y)|\le3B_1+M_0$. The same works to the left of $a$. Each such step lengthens the interval by $\min\{b-a,h_0/2\}$ on each side that has not yet reached $0$ or $1$, so finitely many steps cover $[0,1]$.
+
+(b) For $t<h_0$ this is the hypothesis, and for $t\ge h_0$ the left side of \eqref{eq:zyg} is at most $4B\le(4B/h_0)t$.
+
+(c) A $0$-Zygmund function is $M$-Zygmund for every $M>0$, so we may assume $M>0$. Let $0<t\le1/4$ and $x,x+t\in[0,1]$. Replacing $g$ by $y\mapsto g(1-y)$ and by $-g$ if necessary, we may assume $x<1/2$ and $d_1:=g(x+t)-g(x)\ge0$. Let $J_0=\lfloor1/(2t)\rfloor\ge2$ and $d_j=g(x+jt)-g(x+(j-1)t)$ for $1\le j\le J_0$; all points involved lie in $[0,1]$ because $x+J_0t<1$. For $1\le j<J_0$, $d_{j+1}-d_j$ is a second difference of $g$ at $x+jt$ with step $t$, so $d_j\ge d_1-(j-1)Mt$. Hence, for $1\le J\le J_0$,
+\begin{equation}\label{eq:sumd}
+2B\ge g(x+Jt)-g(x)=\sum_{j=1}^Jd_j\ge Jd_1-J^2Mt/2 .
+\end{equation}
+If $d_1<Mt$, then $d_1\le\min\{Mt,2B\}\le(2BMt)^{1/2}$. If $d_1\ge Mt$, let $J_1=\lfloor d_1/(Mt)\rfloor\ge1$. If $J_1\le J_0$, then \eqref{eq:sumd} with $J=J_1$, together with $J_1Mt\le d_1$ and $J_1\ge d_1/(2Mt)$, gives $2B\ge J_1d_1/2\ge d_1^2/(4Mt)$, so $d_1\le(8BMt)^{1/2}$. If $J_1>J_0$, then \eqref{eq:sumd} with $J=J_0$, together with $J_0Mt\le d_1$ and $J_0\ge1/(4t)$, gives $2B\ge J_0d_1/2\ge d_1/(8t)$, so $d_1\le16Bt$.
+
+For the last statement apply (a)--(c) to $g=f^{(r)}$: if $r\ge1$, then $f^{(r)}$ is the derivative of the differentiable function $f^{(r-1)}$, and if $r=0$, then $g=f$ is bounded. Then $\omega^*(f^{(r)},h)\le Mh$ for all $h>0$ by (b).
+\end{proof}
+
+For a continuous $g$ and an interval $I=[c,d]\subset[0,1]$ with $c<d$, let $\sigma(I)=(g(d)-g(c))/(d-c)$ be the chord slope of $g$ over $I$, and let $\ell_I(y)=g(c)+\sigma(I)(y-c)$ be the chord.
+
+\begin{lemma}\label{lem:chord}
+Let $g$ be continuous and $M$-Zygmund on $[0,1]$.
+\begin{itemize}
+\item[(a)] For every interval $I\subset[0,1]$ of positive length, $|g(y)-\ell_I(y)|\le M|I|/2$ for $y\in I$.
+\item[(b)] If $I\subset J\subset[0,1]$ are intervals of positive length, then $|\sigma(I)-\sigma(J)|\le M|J|/|I|$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The function $u=g-\ell_I$ is continuous, vanishes at the endpoints of $I=[c,d]$, and satisfies \eqref{eq:zyg} for triples in $I$, since $\ell_I$ is affine. Let $u$ attain its maximum $m$ over $I$ at $y_0$. If $m>0$, then $y_0\in(c,d)$; with $t=\min\{y_0-c,d-y_0\}\le|I|/2$, one of the points $y_0\pm t$ is an endpoint, so $2m=2u(y_0)\le u(y_0-t)+u(y_0+t)+Mt\le m+Mt$. Thus $m\le M|I|/2$. The same argument applies to $-u$.
+
+(b) Let $I=[c,d]$. Since $\ell_J$ has slope $\sigma(J)$, $\sigma(I)-\sigma(J)=[(g-\ell_J)(d)-(g-\ell_J)(c)]/|I|$, and (a) for $J$ bounds the absolute value by $2(M|J|/2)/|I|$.
+\end{proof}
+
+The next lemma is the log-free local approximation. Its point is that the top coefficient of $P_{x,\Delta}$ is a chord slope of $f^{(r)}$ at the scale $\Delta$; the logarithmic growth of chord slopes then only appears at distances $|y-x|\gg\Delta$, where it is dominated by one extra power of $1+|y-x|/\Delta$.
+
+\begin{lemma}\label{lem:K1}
+Let $r\ge0$ and let $f\in C^r[0,1]$ be such that $g:=f^{(r)}$ is $M$-Zygmund. For $x\in[0,1]$ and $0<\Delta\le1/2$ let $I_{x,\Delta}=[x,x+\Delta]$ if $x+\Delta\le1$ and $I_{x,\Delta}=[x-\Delta,x]$ otherwise, let $s=\sigma(I_{x,\Delta})$ be the chord slope of $g$ over $I_{x,\Delta}$, and
+\[
+P_{x,\Delta}(y)=\sum_{i=0}^r\frac{f^{(i)}(x)}{i!}(y-x)^i+\frac{s}{(r+1)!}(y-x)^{r+1}.
+\]
+Then, for all $y\in[0,1]$,
+\begin{equation}\label{eq:K1}
+|f(y)-P_{x,\Delta}(y)|\le\frac M{r!}\,\Delta^{r+1}\Bigl(1+\frac{|y-x|}\Delta\Bigr)^{r+2}.
+\end{equation}
+Moreover $P_{x,\Delta}\in\Pi_{r+1}$, $P_{x,\Delta}^{(i)}(x)=f^{(i)}(x)$ for $i\le r$, $P_{x,\Delta}^{(r+1)}\equiv s$ and $|s|\le2\|f^{(r)}\|_\infty/\Delta$.
+\end{lemma}
+
+\begin{proof}
+Note that $I:=I_{x,\Delta}\subset[0,1]$ and that $x$ is an endpoint of $I$. We first show that for $u\in[0,1]$
+\begin{equation}\label{eq:K1r0}
+|g(u)-g(x)-s(u-x)|\le M\Delta\Bigl(1+\frac{|u-x|}\Delta\Bigr)^2 .
+\end{equation}
+If $u\in I$, the left side equals $|(g-\ell_I)(u)|$, because $(g-\ell_I)(x)=0$, and Lemma~\ref{lem:chord}(a) bounds it by $M\Delta/2$. Otherwise let $J$ be the interval with endpoints $x$ and $u$, $R=|u-x|>0$, and let $K$ be the smallest interval containing $I$ and $J$; then $K\subset[0,1]$ and $|K|\le\Delta+R$. Since $g(u)-g(x)=\sigma(J)(u-x)$, Lemma~\ref{lem:chord}(b) applied to $I\subset K$ and $J\subset K$ gives
+\[
+|g(u)-g(x)-s(u-x)|=R\,|\sigma(J)-\sigma(I)|\le R\Bigl(\frac{M|K|}R+\frac{M|K|}\Delta\Bigr)\le M(\Delta+R)\Bigl(1+\frac R\Delta\Bigr)=M\Delta\Bigl(1+\frac R\Delta\Bigr)^2.
+\]
+This is \eqref{eq:K1} for $r=0$. For $r\ge1$, Taylor's formula with integral remainder and the identities $\int_x^y\frac{(y-u)^{r-1}}{(r-1)!}\dd u=\frac{(y-x)^r}{r!}$ and $\int_x^y(u-x)\frac{(y-u)^{r-1}}{(r-1)!}\dd u=\frac{(y-x)^{r+1}}{(r+1)!}$ give
+\[
+f(y)-P_{x,\Delta}(y)=\int_x^y\bigl[g(u)-g(x)-s(u-x)\bigr]\frac{(y-u)^{r-1}}{(r-1)!}\dd u .
+\]
+With $R=|y-x|$, \eqref{eq:K1r0} bounds the integrand by $M\Delta(1+R/\Delta)^2|y-u|^{r-1}/(r-1)!$, so $|f(y)-P_{x,\Delta}(y)|\le M\Delta(1+R/\Delta)^2R^r/r!$, and $R^r\le\Delta^r(1+R/\Delta)^r$. The remaining statements are clear.
+\end{proof}
+
+\begin{lemma}\label{lem:derivs}
+Let $f$ be as in Lemma~\ref{lem:K1} and $|f|\le1$. Then for $0\le i\le r$
+\[
+\|f^{(i)}\|_\infty\le(2(r+1)^2)^i\,K_r(M),\qquad K_r(M):=1+\frac{3^{r+2}}{2^{r+1}}\cdot\frac M{r!} .
+\]
+\end{lemma}
+
+\begin{proof}
+For $x\in[0,1]$, Lemma~\ref{lem:K1} with $\Delta=1/2$ gives $|f(y)-P_{x,1/2}(y)|\le\frac M{r!}2^{-r-1}3^{r+2}$ for $y\in[0,1]$, so $|P_{x,1/2}|\le K_r(M)$ on $[0,1]$. By Markov's inequality for polynomials of degree at most $r+1$ on an interval of length $1$ (see, e.g., \cite[Chapter~4]{DL}), $|P^{(i)}_{x,1/2}|\le(2(r+1)^2)^iK_r(M)$ on $[0,1]$, and $f^{(i)}(x)=P^{(i)}_{x,1/2}(x)$.
+\end{proof}
+
+Lemma~\ref{lem:derivs} is used only to make the constants depend on $r$, $\delta$ and $M$ alone.
+
+\section{Bernstein coefficients of powers}\label{sec:mu}
+
+For $0\le j\le n$ and $0\le k\le n$ let
+\begin{equation}\label{eq:mudef}
+\mu_{n,j}(k):=c^{(n)}_k\bigl((y-k/n)^j\bigr).
+\end{equation}
+By Taylor's formula at $k/n$, for $P\in\Pi_q$ with $q\le n$,
+\begin{equation}\label{eq:ctaylor}
+c^{(n)}_k(P)=\sum_{j=0}^q\frac{P^{(j)}(k/n)}{j!}\,\mu_{n,j}(k).
+\end{equation}
+
+\begin{lemma}\label{lem:mu}
+Let $0\le j\le n$, $0\le k\le n$ and $x=k/n$. Then
+\begin{equation}\label{eq:muformula}
+\mu_{n,j}(k)=\binom nj^{-1}\sum_{i=0}^j\binom ki\binom{n-k}{j-i}(1-x)^i(-x)^{j-i}.
+\end{equation}
+In particular $\mu_{n,0}(k)=1$, $\mu_{n,1}(k)=0$, $\mu_{n,2}(k)=-\frac{x(1-x)}{n-1}$ for $n\ge2$, and $\mu_{n,3}(k)=\frac{2x(1-x)(1-2x)}{(n-1)(n-2)}$ for $n\ge3$. Moreover
+\begin{equation}\label{eq:mubound}
+|\mu_{n,j}(k)|\le\frac{j!\,n^j}{n(n-1)\cdots(n-j+1)}\,\Delta_n(x)^j\le2^{j-1}j!\,\Delta_n(x)^j\qquad\text{if }n\ge2(j-1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:elev}(c), the binomial formula and $\binom nj\binom jl/\binom nl=\binom{n-l}{j-l}$,
+\[
+\binom nj\mu_{n,j}(k)=\sum_{l=0}^j\binom kl\binom{n-l}{j-l}(-x)^{j-l}.
+\]
+Expanding $(1-x)^i=\sum_l\binom il(-x)^{i-l}$ in \eqref{eq:muformula}, and using $\binom ki\binom il=\binom kl\binom{k-l}{i-l}$ and Vandermonde's identity $\sum_i\binom{k-l}{i-l}\binom{n-k}{j-i}=\binom{n-l}{j-l}$, one obtains the same sum. This proves \eqref{eq:muformula}.
+
+The sum in \eqref{eq:muformula} is the elementary symmetric function $e_j(v)$ of the $n$ numbers $v_1,\dots,v_n$ of which $k$ equal $1-x$ and $n-k$ equal $-x$. Their power sums $p_m=\sum_lv_l^m$ satisfy $p_1=k(1-x)-(n-k)x=0$ and, for $m\ge2$,
+\[
+|p_m|=n\,|x(1-x)^m+(1-x)(-x)^m|\le nx(1-x)\bigl((1-x)^{m-1}+x^{m-1}\bigr)\le nx(1-x)=:s .
+\]
+Newton's identities can be written as $e_j=\sum_{\lambda\vdash j}\epsilon_\lambda z_\lambda^{-1}p_{\lambda_1}p_{\lambda_2}\cdots$, where $\epsilon_\lambda=\pm1$ and $j!/z_\lambda$ is the number of permutations of $j$ letters with cycle type $\lambda$, so that $\sum_{\lambda\vdash j}z_\lambda^{-1}=1$ (see, e.g., \cite[Chapter~I, Section~2]{Mac}). Since $p_1=0$, only partitions with all parts at least $2$ contribute, and these have $\ell\le j/2$ parts. Hence, for $j\ge2$, $|e_j(v)|\le\max_{1\le\ell\le j/2}s^\ell$. If $s\ge1$, then $s^\ell\le s^{j/2}=n^j(x(1-x)/n)^{j/2}\le n^j\Delta_n(x)^j$. If $s<1$, then $s^\ell\le1\le(n\Delta_n(x))^j$ by Lemma~\ref{lem:delta}(a). Dividing by $\binom nj=n(n-1)\cdots(n-j+1)/j!$ gives the first inequality in \eqref{eq:mubound}; for $j\le1$ it is trivial. The second follows from $n/(n-i)\le2$ for $0\le i\le j-1\le n/2$. Finally, since $p_1=0$, Newton's identities give $e_2=-p_2/2$ and $e_3=p_3/3$, and $p_2=nx(1-x)$, $p_3=nx(1-x)(1-2x)$; this gives $\mu_{n,2}$ and $\mu_{n,3}$.
+\end{proof}
+
+\section{A local quasi-interpolant}\label{sec:qi}
+
+Fix an integer $q\ge1$. Let $\hat\ell_0,\dots,\hat\ell_q\in\Pi_q$ be the Lagrange basis for the nodes $0,1,\dots,q$, so that $\hat\ell_i(l)=\delta_{il}$, and put
+\[
+A_{q,j}:=\sum_{i=0}^q|\hat\ell_i^{(j)}(0)|,\qquad\Lambda_q:=1+\sum_{j=2}^q2^{j-1}(4q)^jA_{q,j}.
+\]
+
+\begin{definition}\label{def:qi}
+Let $n\ge q$. For $0\le k\le n$ let $x_k=k/n$, let $\sigma_k=1$ if $x_k\le1/2$ and $\sigma_k=-1$ otherwise, and choose $h_{n,k}\in[\Delta_n(x_k)/4,\Delta_n(x_k)/2]$. The nodes $z_{k,i}=x_k+\sigma_k\,i\,h_{n,k}/q$, $0\le i\le q$, lie in $[0,1]$ because $\Delta_n\le1$. For $g\colon[0,1]\to\R$ let $L_{n,k}g\in\Pi_q$ interpolate $g$ at these nodes, and set
+\[
+\lambda_{n,k}(g):=c^{(n)}_k(L_{n,k}g),\qquad f_n:=\sum_{k=0}^n\lambda_{n,k}(f)\,p_{n,k}\quad\text{for }f\colon[0,1]\to\R .
+\]
+\end{definition}
+
+Since $L_{n,k}g(y)=\sum_ig(z_{k,i})\hat\ell_i(\sigma_kq(y-x_k)/h_{n,k})$, formula \eqref{eq:ctaylor} gives
+\begin{equation}\label{eq:weights}
+\lambda_{n,k}(g)=\sum_{i=0}^qw_{k,i}\,g(z_{k,i}),\qquad w_{k,i}=\sum_{j=0}^q\hat\ell_i^{(j)}(0)\Bigl(\frac{\sigma_kq}{h_{n,k}}\Bigr)^j\frac{\mu_{n,j}(k)}{j!}.
+\end{equation}
+
+\begin{lemma}\label{lem:qi}
+Let $n\ge\max\{q,2q-2\}$ and $0\le k\le n$.
+\begin{itemize}
+\item[(R)] $\lambda_{n,k}(P)=c^{(n)}_k(P)$ for every $P\in\Pi_q$.
+\item[(Loc)] $\lambda_{n,k}(g)$ depends only on the values of $g$ at the nodes $z_{k,i}$, and $|z_{k,i}-k/n|\le\Delta_n(k/n)/2$.
+\item[($\Lambda$)] $\sum_i|w_{k,i}|\le\Lambda_q$; hence $|\lambda_{n,k}(g)|\le\Lambda_q\max_i|g(z_{k,i})|$.
+\end{itemize}
+For $q=1$ one has $\lambda_{n,k}(g)=g(k/n)$, so that $f_n=B_nf$.
+\end{lemma}
+
+\begin{proof}
+(R) holds because $L_{n,k}P=P$ for $P\in\Pi_q$, and (Loc) is clear. In \eqref{eq:weights} the terms with $j=0$ contribute $1$ in total, because $\hat\ell_i(0)=\delta_{i0}$ and $\mu_{n,0}=1$, and the terms with $j=1$ vanish because $\mu_{n,1}=0$. For $2\le j\le q$ we have $n\ge2(j-1)$, so \eqref{eq:mubound} and $h_{n,k}\ge\Delta_n(x_k)/4$ give $(q/h_{n,k})^j|\mu_{n,j}(k)|/j!\le(4q)^j2^{j-1}$. Summing over $i$ and $j$ proves ($\Lambda$). For $q=1$, \eqref{eq:weights} gives $w_{k,0}=1$ and $w_{k,1}=0$.
+\end{proof}
+
+The positivity of $\lambda_{n,k}$ is neither available nor needed: positivity of the final coefficients comes from the barrier in Section~\ref{sec:barrier}.
+
+\begin{proposition}\label{prop:ABC}
+Let $r\ge0$, $q=r+1$, and let $f\in C^r[0,1]$ satisfy $|f|\le1$, with $f^{(r)}$ $M$-Zygmund. Let $C_{q+1}$ be as in Lemma~\ref{lem:moments}, $K_r(M)$ as in Lemma~\ref{lem:derivs}, $\nu_q:=\max\{4,2q-2\}$, and
+\[
+C_A:=\frac{2^q(3/2)^{q+1}\Lambda_q(1+C_{q+1})}{r!},\qquad C_B:=\frac{2^q(3/2)^{q+1}\Lambda_q\bigl(1+2^q(1+C_{q+1})\bigr)}{r!}.
+\]
+\begin{itemize}
+\item[(A)] For $n\ge\nu_q$ and $x\in[0,1]$: $|f_n(x)-f(x)|\le C_AM\,\Delta_n(x)^q$.
+\item[(B)] For $m\ge\nu_q$, $n=2m$ and $0\le k\le n$, the $k$-th degree-$n$ Bernstein coefficient of $f_n-f_m$,
+\[
+d_{n,k}:=\lambda_{n,k}(f)-\sum_{j=0}^mH_{n,m}(k,j)\,\lambda_{m,j}(f),
+\]
+satisfies $|d_{n,k}|\le C_BM\,\Delta_n(k/n)^q$.
+\item[(C)] For $n\ge\nu_q$ and $0\le k\le n$: $|\lambda_{n,k}(f)-f(k/n)|\le C_C\,n^{-1/2}$, where $C_C=0$ if $r=0$ and, for $r\ge1$,
+\[
+C_C:=\frac{(3/2)^{q+1}\Lambda_qM}{r!}+K_r(M)\Bigl[\sum_{j=2}^r2^{j-1}(2q^2)^j+2^q(2q^2)^r\Bigr].
+\]
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+Note that $\nu_q\ge\max\{q,2q-2\}$, so Lemma~\ref{lem:qi} applies, and $\Delta_n,\Delta_m\le1/2$ by Lemma~\ref{lem:delta}(a).
+
+(A) Fix $x$, let $\Delta=\Delta_n(x)$, $P=P_{x,\Delta}$ and $R=f-P$. By (R), $\sum_k\lambda_{n,k}(P)p_{n,k}=P$, and $P(x)=f(x)$; hence $f_n(x)-f(x)=\sum_k\lambda_{n,k}(R)\,p_{n,k}(x)$. Let $u_k=|k/n-x|/\Delta$. By Lemma~\ref{lem:delta}(b), $\Delta_n(k/n)\le(1+u_k)\Delta$, so by (Loc) every node $z$ of $\lambda_{n,k}$ satisfies $|z-x|\le|k/n-x|+\Delta_n(k/n)/2\le\Delta(3u_k+1)/2$, that is, $1+|z-x|/\Delta\le\frac32(1+u_k)$. By ($\Lambda$) and Lemma~\ref{lem:K1},
+\[
+|\lambda_{n,k}(R)|\le\Lambda_q\frac M{r!}\Delta^q\Bigl(\frac32\Bigr)^{q+1}(1+u_k)^{q+1}\le\Lambda_q\frac M{r!}\Delta^q\Bigl(\frac32\Bigr)^{q+1}2^q\bigl(1+u_k^{q+1}\bigr).
+\]
+Summing against $p_{n,k}(x)$ and using \eqref{eq:binmom} with $\beta=q+1$ gives (A).
+
+(B) Fix $k$, let $x=k/n$, $\Delta=\Delta_m(x)$, $P=P_{x,\Delta}$ and $R=f-P$. By (R) in degrees $n$ and $m$ and by Lemma~\ref{lem:elev}(a) (note $P\in\Pi_q\subset\Pi_m$),
+\[
+\lambda_{n,k}(P)=c^{(n)}_k(P)=\sum_jH_{n,m}(k,j)\,c^{(m)}_j(P)=\sum_jH_{n,m}(k,j)\,\lambda_{m,j}(P).
+\]
+Hence $d_{n,k}=\lambda_{n,k}(R)-\sum_jH_{n,m}(k,j)\lambda_{m,j}(R)$. The nodes of $\lambda_{n,k}$ lie within $\Delta_n(x)/2\le\Delta/2$ of $x$, so $|\lambda_{n,k}(R)|\le\Lambda_q\frac M{r!}(\frac32)^{q+1}\Delta^q$. For $\lambda_{m,j}$ let $v_j=|j/m-x|/\Delta$. As in (A), its nodes satisfy $1+|z-x|/\Delta\le\frac32(1+v_j)$, so $|\lambda_{m,j}(R)|\le\Lambda_q\frac M{r!}\Delta^q(\frac32)^{q+1}2^q(1+v_j^{q+1})$. By \eqref{eq:hypmom},
+\[
+\sum_jH_{n,m}(k,j)\,|\lambda_{m,j}(R)|\le\Lambda_q\frac M{r!}\Delta^q\Bigl(\frac32\Bigr)^{q+1}2^q(1+C_{q+1}).
+\]
+Finally $\Delta=\Delta_m(x)\le2\Delta_n(x)$ by Lemma~\ref{lem:delta}(c).
+
+(C) For $r=0$ this is Lemma~\ref{lem:qi}. Let $r\ge1$, $x=k/n$, $\Delta=\Delta_n(x)$, $P=P_{x,\Delta}$ and $R=f-P$. By (R), \eqref{eq:ctaylor}, $P(x)=f(x)$, $\mu_{n,0}=1$ and $\mu_{n,1}=0$,
+\[
+\lambda_{n,k}(f)-f(x)=\lambda_{n,k}(R)+\sum_{j=2}^q\frac{P^{(j)}(x)}{j!}\,\mu_{n,j}(k).
+\]
+As in (B), $|\lambda_{n,k}(R)|\le\Lambda_q\frac M{r!}(\frac32)^{q+1}\Delta^q$. For $2\le j\le r$ we have $P^{(j)}(x)=f^{(j)}(x)$, and $|P^{(q)}|=|s|\le2\|f^{(r)}\|_\infty/\Delta$. By Lemma~\ref{lem:derivs} and \eqref{eq:mubound},
+\[
+\Bigl|\sum_{j=2}^q\frac{P^{(j)}(x)}{j!}\mu_{n,j}(k)\Bigr|\le K_r(M)\Bigl[\sum_{j=2}^r(2q^2)^j2^{j-1}\Delta^j+2^q(2q^2)^r\Delta^{q-1}\Bigr].
+\]
+Since $r\ge1$ and $\Delta\le n^{-1/2}\le1$, every power of $\Delta$ that occurs is at most $\Delta\le n^{-1/2}$.
+\end{proof}
+
+%%CONTINUE%%
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
 
-\begin{thebibliography}{HNP}
+\begin{thebibliography}{KKLS}
+
+\bibitem[HNP]{HNP} O.~Holtz, F.~Nazarov and Y.~Peres, \emph{New coins from old, smoothly}, Constr. Approx. \textbf{33} (2011), no.~3, 331--363; arXiv:0808.1936v3.
+
 \end{thebibliography}
 
 \end{document}

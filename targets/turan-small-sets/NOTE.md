@@ -1,5 +1,7 @@
 # Target turan-small-sets — Turán's lemma with exponent B(|E|)n, B(0+)=0, for small exceptional sets (W001-Q6, problem N234)
 
+Author: Curated by Paata Ivanisvili.
+
 Status (literature): STILL OPEN (`catalog/openness/W001_unsolved_page.md`, block W001-Q6). Launched 2026-12-06 (note-writer +
 constructor A). Claim tags: [proved] (with pointer), [conditional on X], [numerical] (evidence only), [failed], [to prove].
 
@@ -93,7 +95,8 @@ Regime-restricted versions: $\mathcal M_n(x;\kappa)$, $\beta(x;\kappa)$ = same w
 - Q6-5 [numerical] convex-optimisation search for frequency sets beating $\log\rho_x$ at small $x$.
 
 ## 7. Ledger update (constructor A, v3; details and proofs in `constructor_A.md`; nothing here has been audited)
-(This ledger refines §4(d): inside the hard core, any bounded number of polynomial-like clusters is now settled by Theorem M.)
+(This ledger refines §4(d). Inside the hard core, Theorem M settles any bounded number of polynomial-like clusters, and P8 settles dense
+lattice-centred clusters with a bounded slow Lipschitz ratio.)
 - Q6-1 → **T1/C1 [proved]**: local-window bound; on $\{\Lambda\le K(n-1)\}$, $B_K(x)=7.2\max\{\sqrt x,(Kx)^{1/3}\}$, $\epsilon_n=0$. Every
   counterexample needs $\Lambda(P)|E|\ge(c/7.2)^3(n-1)$, and $E$ of relative density $\ge\min\{\frac18,(c/7.2)^3\}$ in every window $K\ni t_*$ with $\Lambda|K|\le n-1$.
 - Q6-2 → **T2 [proved]**: $\lim_{\kappa\to0}\limsup_n\frac1{n-1}\log\mathcal M_n(x;\kappa)=\log\rho_x$ (measurable $E$, polynomial-like regime).
@@ -106,6 +109,10 @@ Regime-restricted versions: $\mathcal M_n(x;\kappa)$, $\beta(x;\kappa)$ = same w
   measure $2|E|+O_k((n+\sum\sigma_g)/\gamma)$ every group is $\le\Gamma_k\sup_{I\setminus E}|P|$ (weak type (1,1) for $Q'/Q$ + Nazarov's Turán lemma + Ingham).
   By induction on $m$: **Q6 holds for every fixed number $m$ of polynomial-like clusters at arbitrary positions**, measurable $E$, with some
   $B_m(0+)=0$ and $\epsilon_n=O_m(1)$ (constants $e^{O(m^2)}$; not uniform in $m$).
+- **P8 [proved]** (`constructor_A.md` §5quater; *envelope argument*): lattice-centred clusters in **any number**, $P(t)=\Phi(Dt,t)$ with
+  $\Phi(\theta,s)=\sum_{j<m}e^{ij\theta}h_j(s)$, $m-1\le\kappa(n-1)$. If $\sup|\partial_s\Phi|\le L_0\max|\Phi|$, then Q6 holds for all $D$ with $B=O_{\kappa,L_0}(x^{1/6})$ and $\epsilon_n=\log2$
+  (one full period inside the region where the envelope is near its maximum, plus C1 on that period). This covers $A(e^{iDt})+tB(e^{iDt})$ ($L_0=2$),
+  common inner gaps, polynomial slow parts, and $A(e^{iDt})+B(e^{iD't})$ with $|D'-D|\le\frac1{m-1}$ (the last modulo a standard multiplier bound).
 - **P4/P5 [conditional on Zhang's preprint]**: $E$ an interval: $B=8\sqrt{2x/(1-x)}$ ($4L(x)$ at an end); $E$ a union of $\le m$ intervals: $B_m=8\sqrt3(4x)^{1/(2m)}$.
 - **E [proved, given Erdélyi's Nikolskii inequality]**: Q6 $\Leftrightarrow$ the $L^2$ concentration bound on an interval (Nazarov's remark (i)).
 - **L0 [proved, elementary]**: geometric-mean version with $B=6.76\,x/(1-x)$; does not imply Q6.
@@ -113,5 +120,8 @@ Regime-restricted versions: $\mathcal M_n(x;\kappa)$, $\beta(x;\kappa)$ = same w
   (end) intervals; ratios exceed $T_{n-1}(\frac{1+x}{1-x})$ only through far outliers, by $\le15.1\%$ (at $n=6$, $x=0.01$). Three lattice clusters
   ($n=6,8$, $x=0.01$): ratios $\le0.962\,T$; at large gaps the optimiser uses fast-scale combs, still $25$–$35\%$ below $T$.
 - **Open (remaining gap):** unboundedly many clusters at mutually comparable separations (no gap dominating the spreads it separates), measurable $E$
-  with $\Lambda|E|\gtrsim n$, non-periodic $P$; e.g. $P(t)=A(e^{iDt})+tB(e^{iDt})$, $\deg A,B<m$, $x^{-1/2}\ll D\ll e^{Cm\sqrt x}$. Equivalently (Prop. E) the
-  $L^2$ concentration bound in that regime. Missing ingredient: a complete Turán lemma at the fast (Ingham) scale compatible with relative freezing.
+  with $\Lambda|E|\gtrsim n$, non-periodic $P$, and (for lattice fast frequencies) an unbounded slow Lipschitz ratio. A concrete instance is
+  $P(t)=\sum_{j<m}e^{ijDt}(a_j+b_je^{i\lambda_jt})$ with $\lambda_j\in[0,1]$ irregular in $j$, $Dx\gtrsim1$, $L\sqrt x\gtrsim1$.
+  ($A(e^{iDt})+tB(e^{iDt})$, proposed earlier as open, is settled by P8.) Equivalently (Prop. E), the gap is the $L^2$ concentration bound in that regime.
+  Missing ingredient: a complete Turán lemma at the fast (Ingham) scale compatible with relative freezing, or, on lattices, a Remez inequality
+  for the envelope $\max_\theta|\Phi(\theta,s)|$ that is uniform in the roughness of the slow spectra.
