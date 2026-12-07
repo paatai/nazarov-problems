@@ -3976,7 +3976,18 @@ problems:
   year: 2017
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — answer NO: there are obstacles (including the source''s own L¹-Poincaré obstacle |x| − Λy) for which the cube inequality holds for all n but no real-valued two-point supersolution exists; the least supersolution is identified as the value function of a relaxed cube problem'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: there are obstacles, including the source''s own L¹-Poincaré obstacle |x| − Λy, for which the cube inequality E Õ(f, |∇f|) ≤ F(E f) holds for all n and f but no real-valued two-point supersolution M ≥ Õ exists; the least supersolution is the value function of a relaxed cube problem (gradients perturbed by anything orthogonal to the past)'
+  progress: full
+  result: solved
+  short_title: The two-point Bellman condition is not necessary for gradient inequalities on the cube
+  keywords:
+  - Hamming cube
+  - Bellman function
+  - two-point inequality
+  - Poincaré inequality
+  - dyadic square function
+  - martingales
+  - supersolutions
   openness_file: catalog/openness/G_prob_comb.md
   target: two-point-bellman
 - id: N210

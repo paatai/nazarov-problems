@@ -263,7 +263,7 @@ Let $W,V\ge0$ be integrable functions on $\R$ that vanish outside $[0,1]$ and ar
 \begin{enumerate}
 \item[(i)] If $\|\Hl(\varphi W)\|_{L^2(V)}\le B\|\varphi\|_{L^2(W)}$ for all $\varphi\in L^2(W)$, then
 \[
-\|H\|_{L^2(w^{-1})\to L^2(v)}\le2\bigl(B^2/\pi^2+\|W\|_1\|V\|_1\bigr)^{1/2}.
+\|H\|_{L^2(w^{-1})\to L^2(v)}\le\frac2\pi\bigl(B^2+\|W\|_1\|V\|_1\bigr)^{1/2}.
 \]
 \item[(ii)] $w\circ\Phi=\cW$ and $v\circ\Phi=\cV$ on $\HH$. If $F,G\ge0$ are integrable on $\R$ and vanish outside $[0,1]$, and $f,g$ are defined on $\T$ by $f\circ\Phi=F$, $g\circ\Phi=G$, then
 \[
@@ -280,13 +280,13 @@ Write $e^{i\tau}=\Phi(t)$ and $e^{i\theta}=\Phi(x)$. Then $d\tau=\frac{2\,dt}{1+
 \]
 Let $f\in L^1(\T)$ vanish outside $\Phi([0,1])$ and let $F=f\circ\Phi$. Since $\tilde f(e^{i\theta})=\mathrm{p.v.}\frac1{2\pi}\int f(e^{i\tau})\cot\frac{\theta-\tau}2\,d\tau$, we get
 \begin{equation}\label{eq:transferH}
-Hf\circ\Phi=\frac1\pi\Hl F+c_F,\qquad c_F=\frac1\pi\int_\R F(t)\frac{t-i}{1+t^2}\,dt,\qquad|c_F|\le\|F\|_1,
+Hf\circ\Phi=\frac1\pi\Hl F+c_F,\qquad c_F=\frac1\pi\int_\R F(t)\frac{t-i}{1+t^2}\,dt,\qquad|c_F|\le\frac{\|F\|_1}\pi,
 \end{equation}
-almost everywhere on $\R$. For smooth $F$ with compact support this holds everywhere: the angular truncation $\{|\tau-\theta|>\delta\}$ corresponds to the complement of an interval $(x-\delta_-,x+\delta_+)$ with $\delta_+/\delta_-\to1$ as $\delta\to0$, and $|\int_{x+\delta_-}^{x+\delta_+}F(t)\frac{dt}{x-t}|\le\|F\|_\infty\log(\delta_+/\delta_-)$. The general case follows by density, because both sides of~\eqref{eq:transferH} depend continuously on $F\in L^1$ with values in the space of measurable functions with convergence in measure. The bound on $c_F$ holds because $(|t|+1)/(1+t^2)\le\pi$.
+almost everywhere on $\R$. For smooth $F$ with compact support this holds everywhere: the angular truncation $\{|\tau-\theta|>\delta\}$ corresponds to the complement of an interval $(x-\delta_-,x+\delta_+)$ with $\delta_+/\delta_-\to1$ as $\delta\to0$, and $|\int_{x+\delta_-}^{x+\delta_+}F(t)\frac{dt}{x-t}|\le\|F\|_\infty\log(\delta_+/\delta_-)$. The general case follows by density, because both sides of~\eqref{eq:transferH} depend continuously on $F\in L^1$ with values in the space of measurable functions with convergence in measure. The bound on $c_F$ holds because $|t-i|/(1+t^2)=(1+t^2)^{-1/2}\le1$.
 
-(i) Let $f\in L^2(w^{-1})$. Then $f=\varphi w$ with $\varphi\in L^2(w)$, $f$ vanishes outside $\Phi([0,1])$, and $F=f\circ\Phi=\tilde\varphi W$ with $\tilde\varphi=\varphi\circ\Phi$. Since $1+t^2\le2$ on $[0,1]$, $\|f\|_{L^2(w^{-1})}^2=\int_0^1|\tilde\varphi|^2W\frac{dt}{\pi(1+t^2)}\ge\frac1{2\pi}\|\tilde\varphi\|_{L^2(W)}^2$. By~\eqref{eq:transferH}, the hypothesis and~\eqref{eq:L1} on $\R$,
+(i) Let $f\in L^2(w^{-1})$. Then $f=\varphi w$ with $\varphi\in L^2(w)$, $f$ vanishes outside $\Phi([0,1])$, and $F=f\circ\Phi=\tilde\varphi W$ with $\tilde\varphi=\varphi\circ\Phi$. Since $1+t^2\le2$ on $[0,1]$, $\|f\|_{L^2(w^{-1})}^2=\int_0^1|\tilde\varphi|^2W\frac{dt}{\pi(1+t^2)}\ge\frac1{2\pi}\|\tilde\varphi\|_{L^2(W)}^2$. By~\eqref{eq:transferH}, the hypothesis, and~\eqref{eq:L1} on $\R$, which gives $|c_F|^2\le\pi^{-2}\|W\|_1\|\tilde\varphi\|_{L^2(W)}^2$,
 \[
-\|Hf\|_{L^2(v)}^2\le\frac1\pi\int_\R\Bigl|\frac1\pi\Hl F+c_F\Bigr|^2V\,dt\le\frac2\pi\Bigl(\frac{B^2}{\pi^2}+\|W\|_1\|V\|_1\Bigr)\|\tilde\varphi\|_{L^2(W)}^2,
+\|Hf\|_{L^2(v)}^2\le\frac1\pi\int_\R\Bigl|\frac1\pi\Hl F+c_F\Bigr|^2V\,dt\le\frac2{\pi^3}\bigl(B^2+\|W\|_1\|V\|_1\bigr)\|\tilde\varphi\|_{L^2(W)}^2,
 \]
 and (i) follows.
 

@@ -382,9 +382,11 @@ All six blind items: **VALID**, both by my independent derivation and on reading
   interval of length at most $\sum_{c=c_1}^{c_2}\kappa(n_c-1)+\sum_{c=c_1}^{c_2-1}d_c$; indeed, then for
   $c_1\le c<c_2$ the maximum $\max_{c'\le c}(\omega_{c'}+\kappa(n_{c'}-1))$ is attained at some $c'\ge c_1$, and
   $\omega_{c+1}$ exceeds it by at most $d_c$, so the claim follows by induction on $c_2$."
-* At line 644, after "We join $F_c$ and $F_{c+1}$ into the same group whenever $d_c<ns_{i_*}$.", add:
-  "Each group starts at $c_1=1$ or after a gap $d_{c_1-1}\ge ns_{i_*}>0$."
-* This is all the proof uses, so no other line changes.
+* At line 644, after "Then every gap $d_c$ between consecutive groups satisfies $d_c\ge\gamma:=ns_{i_*+1}$,", insert:
+  "so every group $F_{c_1},\dots,F_{c_2}$ has $c_1=1$ or $d_{c_1-1}\ge\gamma>0$,". Then the spread bound
+  $\sigma_g\le\kappa(n_g-1)+(m-1)ns_{i_*}$ follows from the corrected sentence, because within a group all internal
+  $d_c<ns_{i_*}$.
+* This is all the proof uses, so no other line changes, and no result is affected.
 
 **R2 (Remark 7.3(a), line 673).** Replace "$C_m=\prod_{j\le m}j\Gamma_j=e^{O(m^2)}$" by
 "$C_m=\prod_{2\le j\le m}j\Gamma_j=e^{O(m^2)}$". The reason: C_1 = 1 and C_m = m Gamma_m C_{m-1}, so the factor
