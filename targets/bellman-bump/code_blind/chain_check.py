@@ -185,7 +185,42 @@ def report_slide():
         assert net > 0
 
 
+def recipe(delta, P, c, K, delta1, u0=F(1)):
+    """Parameter recipe of the write-up: tau = 1 - delta1 K/(4c), eps = tau/2, Lam = 4/tau,
+    lam = Lam^(1/n) with 1/lam >= 1 - tau/4 (here: a rational lam slightly below that bound and
+    Lam := lam^n >= 4/tau), s_n = min(eps(1-eps) delta, P^2/(2K^2)), s0 = s_n / Lam^2.
+    Guaranteed: net >= c*tau*K*s_n."""
+    tau = 1 - F(delta1) * K / (4 * c)
+    assert 0 < tau <= 1
+    eps = tau / 2
+    lam = 1 / (1 - tau / 4)
+    n = 1
+    while lam ** n < 4 / tau:
+        n += 1
+    Lam = lam ** n
+    sn = min(eps * (1 - eps) * delta, P * P / (2 * K * K))
+    s0 = sn / (Lam * Lam)
+    net, br = slide_cycle(delta, P, c, K, delta1, lam, n, eps, s0, u0=u0)
+    # with Lam >= 4/tau and 1/lam = 1 - tau/4 the bracket is >= c*tau
+    assert br >= c * tau, (float(br), float(c * tau))
+    assert net >= c * tau * K * sn
+    return tau, n, net
+
+
+def report_recipe():
+    print("== general recipe (any delta1 < 4c/K), exact ==")
+    cases = [(F(1), F(1), F(1), F(1), F(399, 100)), (F(1, 100), F(1, 3), F(2), F(1), F(7)),
+             (F(1), F(5), F(1), F(7), F(1, 2)), (F(1, 10), F(1), F(1), F(20), F(19, 100)),
+             (F(1), F(1), F(1), F(1), F(0))]
+    for delta, P, c, K, d1 in cases:
+        for u0 in (F(1), F(7, 3)):
+            tau, n, net = recipe(delta, P, c, K, d1, u0=u0)
+            print(f"  delta={delta}, P={P}, c={c}, K={K}, delta1={d1}, u0={u0}: tau={float(tau):.4f}, "
+                  f"n={n}, net={float(net):.3e} >= c tau K s_n")
+
+
 if __name__ == "__main__":
     report_t1()
     report_slide()
+    report_recipe()
     print("all exact checks passed")

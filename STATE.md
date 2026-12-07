@@ -23,7 +23,7 @@ small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16),
 ## Papers in progress
 - polygon-lebesgue (N135, N136): writer running (bc-4d6c1e6f…).
 - skeleton-topology (N068): writer running (bc-54c1ba1f…).
-- exp-sum-zeros (N125): paper written (15 pp.); paper audits 1, 2 running (bc-f1c6cf9a…, bc-6f60e92c…).
+- exp-sum-zeros (N125): paper written (15 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (20:37, 20:58 PT); reviser running (bc-5f5a867f…).
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -40,7 +40,7 @@ PAUSED).
 ## Sixth wave (launched 15:47 PT; constructors time-boxed ~3 h, incremental saving)
 - exp-sum-zeros (P004-Q1 / N125): VERIFIED partial (18:53 PT; hostile + blind B): every disc of radius 0.26 has ≤ n−1 zeros (Hayman: 0.025);
   an (n−1)-fold zero repels other zeros to distance n/40 (n ≥ 120); cluster repulsion (δ ≈ 0.15); and (19:05 PT, blind A) n = 2 sharp, (1+ε)(n−1) + C(ε)r,
-  HCIZ criterion, (n−1)-fold-zero bounds. Problem 1 open. Paper written (15 pp.); paper audits running.
+  HCIZ criterion, (n−1)-fold-zero bounds. Problem 1 open. Paper (15 pp.): both audits PASS WITH MINOR REVISIONS; reviser running.
 - turan-small-sets (W001-Q6 / N234): VERIFIED partial (18:33 PT; hostile + blind A): window bound C1 (Q6 when spread·|E| = o(n)), sharp rate T2,
   sup ⇔ L² (E). Hostile also VALID (with fixes) for Theorem M, P8–P10 and the cluster tools; blind B timed out (no file); relaunched at level 2 as B1 (bc-af6d946d…: M) and B2 (bc-b0477403…: P9); paper after them.
 - skeleton-topology (P037-Q6 / N068): VERIFIED partial (20:09 PT; hostile + blind): K connected, locally finite, faces = basins; isthmus = loop saddle;
