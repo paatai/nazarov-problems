@@ -160,8 +160,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   μ, truncation to 𝔻, non-atomic μ, or a counterexample (bc-a572b84a…).
 - sqg-gradient-growth (P039-Q2 / N165, lower bound for the gradient growth G(M) in critical SQG; only G(M) ≥ 1 known): hyperbolic-saddle
   construction (bc-c28e259b…).
-- intersection-twisted (P068-Q1 / N107, twisted fixed points I²K = cRK, IK = TK of the intersection body operator): MSY symmetrization /
-  FNRZ perturbative route (bc-98f1a8f6…).
+- intersection-twisted (P068-Q1 / N107, fixed and periodic points of the intersection body operator): constructor A (11:38 PT; unaudited):
+  monotone Busemann ratio |IK|^n ≤ |K|^{n−1}|I²K| ⇒ every star body with I^m K = TK is a centred ellipsoid (modulo MSY) — full answer to
+  Lutwak's question if verified; global attraction for convex bodies; dichotomy for star bodies; open: no escape (Lemma M).
+  Hostile (bc-0dee2f76…), blind (bc-fcd39886…): running.
 - leja-complex (P129-Q1 / N162, polynomial growth of Lebesgue constants of Leja points in ℂ beyond the disk): constructor A (11:19 PT;
   unaudited): Möbius transfer of the AN Key Lemma; polynomial Λ_n for all regular compact subsets of circles (incl. τ-Leja on 𝕋; arcs < π:
   O(n^{13/4})), and for the disc with any interior x_0; AN-form Key Lemma fails in ℂ (identity proved, growth numerical); open: CKL_sep beyond

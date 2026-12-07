@@ -1,4 +1,4 @@
-STATUS (2026-12-07 19:17 UTC): NOTE v1 written (note-writer). Main claim C2 (all twisted / periodic points are ellipsoids, given MSY) is [proved] in `constructor_A.md` §3; AUDIT PENDING. Literature check of the one-step inequality and of Theorem A/B novelty PENDING.
+STATUS (2026-12-07 19:36 UTC): NOTE v2 (note-writer), complete for this pass. Main claim C2 (all twisted / periodic points are ellipsoids, given MSY) is [proved] in `constructor_A.md` §3; global dynamics: C5 (convex), C6/C6' (star bodies: converge or escape to infinity) [proved]; missing lemma C7 = no escape. AUDIT PENDING. Literature check of the one-step inequality and of Theorems A–D novelty PENDING.
 
 # N107 / P068-Q1 / P076-Q1 / ATT-fnrz-intersection-body-fixed-periodic — twisted fixed and periodic points of the intersection body operator
 
@@ -107,7 +107,7 @@ $IK=2UK$ ($U$ = rotation by $\pi/2$) for origin-symmetric $K$, so every point of
   (compact orbit closure by John + Busemann) vs star bodies (no a priori compactness).
 - Tractability after this pass: (a)–(c) are reduced to MSY Thm 1.1 by the one-step monotonicity of the $GL$-invariant
   Busemann ratio $\beta(K)=|IK|/|K|^{n-1}$ (C1, C2). Global attraction: convex case done (C5); star-body case reduced to a
-  compactness lemma (C7).
+  no-escape lemma (C6', C7).
 
 ## 5. Forbidden / false routes
 - $n=2$: everything fails (every origin-symmetric body is fixed in $\mathcal S_2$); any proof must use $n\ge3$ (here only
@@ -120,7 +120,11 @@ $IK=2UK$ ($U$ = rotation by $\pi/2$) for origin-symmetric $K$, so every point of
   unless $R^2=I$ and $\rho\circ R=\rho$). Not needed (C3 gives $RK=K$ directly). [failed as stated]
 - Linearization at the ball cannot see global orbits; the $H_2$ multiplier is exactly $\pm1$ (neutral, $GL$ directions).
 - A lower bound on $\beta$ does not control $d_{BM}(\cdot,B_n)$, even after one step (thin-spike example,
-  `constructor_A.md` §6.3), so the star-body global-attractor question needs a genuine compactness input.
+  `constructor_A.md` §6.4, [proved]), so the star-body global-attractor question needs a genuine compactness input.
+- Stability of the equality case of Lemma 1 ("small increment of $\beta$ $\Rightarrow$ near an ellipsoid") fails far from the
+  ball. The ball ∪ thin cylinder / ball ∪ thin disc shapes form approximate 2-cycles of $I$ at Banach–Mazur distance $\to\infty$
+  (`constructor_A.md` §6.5) [conditional on a leading-order model; numerically confirmed in §7.2(c)]. So no-escape cannot come from
+  $\beta$ plus local information.
 - Busemann's convexity theorem is for origin-symmetric convex bodies; do not apply it to non-symmetric $K$.
 
 ## 6. Claim ledger
@@ -132,11 +136,20 @@ $IK=2UK$ ($U$ = rotation by $\pi/2$) for origin-symmetric $K$, so every point of
 | C3 | (T2) with $R\in O(n)$ $\Rightarrow RK=K$ and $R\,IK=IK$, without MSY, any $n\ge2$ | [proved]; audit pending | constructor_A §4.1 |
 | C4 | admissible $T$: $I^mK=TK$ has a star-body solution iff $T=\lambda AVA^{-1}$ ($m$ even) / $\lambda A^{-t}VA^{-1}$ ($m$ odd), $V\in O(n)$; e.g. no solution if the cosquare $T^{-t}T$ has an eigenvalue off the unit circle ($m$ odd) | [proved] modulo MSY; audit pending | constructor_A §4.2 |
 | C5 | Theorem B: $n\ge3$, $K$ origin-symmetric convex body $\Rightarrow d_{BM}(I^jK,B_n)\to1$ (global version of FNRZ Thm 1 for convex bodies) | [proved] modulo MSY + Busemann + John + Blaschke; audit pending | constructor_A §5 |
-| C6 | Theorem C: for every star body $K$ ($n\ge3$), either $d_{BM}(I^jK,B_n)\to1$ or $([I^jK])_j$ has no accumulation point in $(\mathcal S_n,d_{BM})$ | [proved] modulo MSY + FNRZ Thm 1; audit pending | constructor_A §6 |
-| C7 | missing lemma for a global attractor among star bodies: the $GL$-normalized orbit of every star body has an accumulation point in $\mathcal S_n$ | open; [numerical] evidence in constructor_A §7 | constructor_A §6–7 |
+| C6 | Theorem C: for every star body $K$ ($n\ge3$), either $d_{BM}(I^jK,B_n)\to1$ or $([I^jK])_j$ has no accumulation point in $(\mathcal S_n,d_{BM})$ | [proved] modulo MSY + FNRZ Thm 1; audit pending | constructor_A §6.1 |
+| C6' | Theorem D: for every star body ($n\ge3$), either $d_{BM}(I^jK,B_n)\to1$ or $d_{BM}(I^jK,B_n)\to\infty$; key step Lemma 6.1: $I^3$ maps $\{B_n\subseteq L\subseteq MB_n\}$ into a uniformly Hölder family (Funk–Hecke decay $k^{-(n-2)/2}$, Sobolev) | [proved] modulo MSY + FNRZ Thm 1 + standard Sobolev facts; audit pending | constructor_A §6.2 |
+| C7 | missing lemma (no escape): $\liminf_jd_{BM}(I^jK,B_n)<\infty$ for every star body; equivalent to $B_n$ being a global attractor in $\mathcal S_n$ | open; [numerical] evidence in constructor_A §7.2 | constructor_A §6.3 |
 | C8 | MSY's first-variation argument rerun verbatim for (T2) | [failed] (not an E–L equation; superseded by C2/C3) | constructor_A §4.3 |
-| C9 | numerics: $\beta(K)<\beta(IK)<\beta(I^2K)<3\pi^2/4$ for 6 non-ellipsoidal bodies in $\mathbb R^3$; Lutwak identity to $10^{-9}$–$10^{-13}$ | [numerical] | code_A/beta_check.py, beta_check_out.txt |
+| C9 | numerics: $\beta(K)<\beta(IK)<\beta(I^2K)<3\pi^2/4$ for 6 non-ellipsoidal bodies in $\mathbb R^3$; Lutwak identity to $10^{-9}$–$10^{-13}$; orbits of non-convex (spiky, random, non-symmetric) bodies all converge in $\mathcal S_3$ | [numerical] | constructor_A §7; code_A/ |
+| C10 | ball ∪ thin cylinder $\leftrightarrow$ ball ∪ thin disc: exact sections and $d_{BM}$ bounds [proved]; approximate 2-cycles with $V\mapsto\kappa^{n(n-1)}V^{(n-1)^2}$, unstable fixed point $V^*$, $d_{BM}\to\infty$ | [conditional on leading-order error bounds]; [numerical] lingering confirmed for $n=3$ | constructor_A §6.5, §7.2(c) |
 
 Novelty (to be checked by the literature role): the scalar periodic case is implicit in Lin (2026, Thm 1.2 at $m=n-1$) +
-MSY but not stated for $I$; the $GL$-twisted case (C2 in full), C4, C5, C6 were not found in MSY, FNRZ, Spektor, Lin,
-Lin–Xiong.
+MSY but not stated for $I$; the $GL$-twisted case (C2 in full), C4, C5, C6, C6', C10 were not found in MSY, FNRZ, Spektor,
+Lin, Lin–Xiong. Side remark: for $f=\rho_K^{n-1}\ge0$, $\beta(K)$ is, up to a constant, $(\|\mathcal Rf\|_n/\|f\|_{n/(n-1)})^n$, so the Busemann
+intersection inequality for star bodies is the sharp $L^{n/(n-1)}\to L^n$ bound for the spherical Radon transform on non-negative
+functions. Under central projection ($d=n-1$; the weight $(1+|x|^2)^{-d/2}$ corresponds to the constant function on the sphere)
+this should match the endpoint inequality $L^{(d+1)/d}(\mathbb R^d)\to L^{d+1}$ whose extremizers M. Christ identified
+(*Extremizers of a Radon transform inequality*, arXiv:1106.0719, Thm 1.2: $c(1+|\phi(x)|^2)^{-d/2}$, $\phi$ affine, matching the
+centred ellipsoids). The transfer of measures was not checked here. Compactness of
+extremizing sequences modulo symmetries, if available in the literature, would concern only orbits with $\beta_j\to\beta(B_n)$; it
+is not used here.

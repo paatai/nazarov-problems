@@ -1,0 +1,313 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Skeletons of gravitational allocation for random points on the sphere},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Chat}{\widehat{\mathbb{C}}}
+\newcommand{\Rhat}{\widehat{\mathbb{R}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\Conf}{\mathrm{Conf}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\intr}{int}
+\renewcommand{\Re}{\re}
+\renewcommand{\Im}{\im}
+
+\begin{document}
+
+\title[Skeletons of gravitational allocation on the sphere]{Skeletons of gravitational allocation for random points on the sphere}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{}
+
+\begin{abstract}
+Let $a_1,\dots,a_N$ be distinct points of the unit sphere $S^2$ and $U(x)=\sum_i\log|x-a_i|$. The basins of the points $a_i$ under the gradient flow of $U$ form the gravitational allocation of Holden, Peres and Zhai. Nazarov, Sodin and Volberg asked for a description of all skeletons of this flow that are realised with positive probability when the points are independent and uniform; the skeleton is the graph whose vertices are the local maxima of $U$ and whose edges are the boundary curves of the basins. We give a partial answer. For every Morse--Smale configuration the skeleton is a connected multigraph embedded in $S^2$ whose faces are the $N$ basins, which are open discs of area $4\pi/N$ (the area statement is due to Holden, Peres and Zhai); the numbers $M$ of maxima and $S$ of saddles satisfy $S=N+M-2$; an edge is an isthmus exactly when both descending separatrices of its saddle end at the same point $a_i$; and a vertex of degree two carrying a loop occurs only for $N=2$. In a stereographic chart the critical points of $U$ are the fixed points of the anti-holomorphic map $z\mapsto\overline{R(z)}$ with $R=p'/(Np-zp')$, $p(z)=\prod_i(z-a_i)$, and a nondegenerate critical point is a maximum exactly when it is attracting. An argument of Khavinson--Neumann type gives $M\le2N-4$, $S\le3N-6$ and at most $5N-10$ critical points for $N\ge3$; these bounds are attained for $N=3$ and by the vertices of the regular tetrahedron, octahedron and icosahedron. The realised skeletons are determined for $N\le2$; for $N=3$ the figure-eight and the theta graph are realised, and every realised skeleton is one of six explicit maps. We also realise dipole graphs, the $1$-skeletons of the tetrahedron, cube and dodecahedron, and bouquets of loops of two kinds. Whether almost every configuration is Morse--Smale, and the complete answer for $N\ge3$, remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $a_1,\dots,a_N$ be distinct points on a surface, and let $U$ be the logarithmic potential they generate. Following the gradient flow of $U$ downhill, almost every point of the surface reaches one of the $a_i$, and the sets of points that reach the same $a_i$ (the \emph{basins}) partition the surface up to a null set. Nazarov, Sodin and Volberg studied this partition for the zeros of the Gaussian entire function in the plane~\cite{NSV07}, and Holden, Peres and Zhai studied it, under the name \emph{gravitational allocation}, for independent uniform points on the sphere~\cite{HPZ21}. In Section~12.4 of~\cite{NSV07} (printed pages 50--51 of arXiv:math/0510654v3), where $U$ denotes the planar potential, one reads:
+
+\begin{quote}
+By the \emph{skeleton} of the gradient flow we mean the connected planar graph with vertices at local maxima of $U$ and edges corresponding to the boundary curves of the basins. The graph may have multiple edges and loops. Our question is
+
+\textsc{Question 12.5.} \emph{Are there any non-trivial topological restrictions on finite parts of the skeleton that hold almost surely?}
+
+There is an interesting finite counterpart of this question. Choose $N$ independent points $a_1,\dots,a_N$ uniformly distributed on the Riemann sphere $\Chat$ and consider the gradient flow of the random spherical potential
+\[
+V(z)=\sum_i\log|z-a_i|-\frac N2\log(1+|z|^2)\,.
+\]
+
+\textsc{Question 12.6.} \emph{Describe all possible skeletons of the gradient flow on $\Chat$ of the potential $V$ that are realized with positive probability.}
+\end{quote}
+
+Holden, Peres and Zhai note that their bound on the number of local maxima ``addresses a question of Nazarov, Sodin, and Volberg [NSV07, Question 12.6], who, in the context of gravitational allocation to the zero set of a Gaussian analytic function, ask about properties of the graph whose vertices are maxima for the potential $U$ and whose edges formed by allocation cell boundaries''~\cite[Section~1.1]{HPZ21}. This paper is about Question~12.6. We prove a structure theorem for the skeleton, a sharp linear bound on the number of its vertices and edges, and realisation results for small $N$ and for several infinite families. We do not obtain a complete description.
+
+\subsection{Setting}\label{sec:setting}
+Let $S^2\subset\R^3$ be the unit sphere with its round metric, area measure $\Area$, gradient $\nabla_S$ and Laplacian $\Delta_S$. We identify $S^2$ with $\Chat$ by the stereographic projection $x\mapsto(x_1+ix_2)/(1-x_3)$, which maps the north pole $e_3$ to $\infty$. Rotations of $S^2$ act on $\Chat$ by M\"obius maps, and the chordal distance satisfies
+\begin{equation}\label{eq:chordal}
+|x-y|=\frac{2|z-w|}{\sqrt{(1+|z|^2)(1+|w|^2)}},\qquad |x-e_3|=\frac{2}{\sqrt{1+|z|^2}},
+\end{equation}
+where $z,w\in\C$ are the images of $x,y\in S^2\setminus\{e_3\}$.
+
+\begin{definition}\label{def:flow}
+Let $N\ge1$. A \emph{configuration} is an $N$-tuple $A=(a_1,\dots,a_N)$ of distinct points of $S^2$; the configurations form an open subset $\Conf_N$ of $(S^2)^N$ of full measure. The potential of $A$ is
+\[
+U_A(x)=\sum_{i=1}^N\log|x-a_i|,\qquad x\in S^2 .
+\]
+We write $X_A=-\nabla_SU_A$, a real-analytic vector field on $S^2\setminus A$, and call its trajectories \emph{gradient curves}. The \emph{basin} of $a_i$ is the set $B(a_i)$ consisting of $a_i$ and of all points whose gradient curve reaches $a_i$ (in finite time, see Lemma~\ref{lem:trap}). A critical point of $U_A$ is \emph{nondegenerate} if its Hessian is invertible; a nondegenerate critical point is either a local maximum or a saddle, because $U_A$ has no local minima (Section~\ref{sec:formulas}). For a nondegenerate saddle $s$, the gradient curves that converge to $s$ as $t\to-\infty$ are the two \emph{descending separatrices} $\delta_1(s),\delta_2(s)$ of $s$, and those that converge to $s$ as $t\to+\infty$ are its two \emph{ascending separatrices} $\sigma_1(s),\sigma_2(s)$. A \emph{saddle connection} is a gradient curve that converges to saddles as $t\to-\infty$ and as $t\to+\infty$.
+\end{definition}
+
+By~\eqref{eq:chordal}, if no $a_i$ equals $e_3$, then $U_A(z)=V(z)+C(A)$ in the chart, with $V$ as in the quotation and a constant $C(A)$. The gradients of $V$ for the spherical and for the Euclidean metric of the chart differ by a positive factor, so they have the same trajectories; hence the gradient flow in Question~12.6 is the flow of $X_A$ up to the direction of time, and the basins and the skeleton do not depend on the choice of metric.
+
+\begin{definition}\label{def:skeleton}
+A configuration $A$ is \emph{Morse--Smale} if all critical points of $U_A$ are nondegenerate and there is no saddle connection. For a Morse--Smale configuration we show in Section~\ref{sec:structure} that each ascending separatrix $\sigma_k(s)$ starts at a local maximum $m_k(s)$, that is, converges to it as $t\to-\infty$, and that each descending separatrix $\delta_k(s)$ ends at a point $a_{j_k(s)}$ of $A$. We put
+\[
+e_s=\sigma_1(s)\cup\{s\}\cup\sigma_2(s),\qquad \delta(s)=\delta_1(s)\cup\{s\}\cup\delta_2(s).
+\]
+\begin{enumerate}
+\item[(i)] The \emph{skeleton} $K_A$ is the multigraph whose vertices are the local maxima of $U_A$ and whose edges are the curves $e_s$, one for each saddle $s$, the edge $e_s$ joining $m_1(s)$ and $m_2(s)$. We also write $K_A$ for the subset of $S^2$ formed by the vertices and the edges.
+\item[(ii)] The \emph{zero graph} $G_A$ is the multigraph with vertex set $A$ and one edge $\delta(s)$ for each saddle $s$, joining $a_{j_1(s)}$ and $a_{j_2(s)}$.
+\item[(iii)] Two Morse--Smale configurations $A,A'$ have the same \emph{type} if there is a homeomorphism $h$ of $S^2$ with $h(K_A)=K_{A'}$ that maps the vertices of $K_A$ onto those of $K_{A'}$ (and hence the edges onto the edges). For $N\ge1$ we let $\cT_N$ be the set of types $T$ such that, for $N$ independent uniform points, the probability that the configuration is Morse--Smale of type $T$ is positive.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}\label{rem:def}
+(a) Theorem~\ref{thm:structure} below shows that, for Morse--Smale configurations, $K_A$ is the graph described in the quotation: a connected graph embedded in the sphere whose vertices are the local maxima and whose edges are the boundary curves of the basins. We read ``all possible skeletons'' as ``all types''. Allowing orientation-reversing homeomorphisms loses nothing: the uniform law on $(S^2)^N$ is invariant under reflections, and a reflection maps $K_A$ onto $K_{A'}$ for the reflected configuration $A'$, so the set of types up to orientation-preserving homeomorphisms that are realised with positive probability is closed under mirror images.
+
+(b) We restrict to Morse--Smale configurations because the skeleton is defined above only for them. If almost every configuration is Morse--Smale, which we can only prove conditionally (Corollary~\ref{cor:conditional}), the restriction is immaterial. By Proposition~\ref{prop:realise}, $\cT_N$ is exactly the set of types of Morse--Smale configurations of $N$ points.
+\end{remark}
+
+We use the language of embedded graphs from~\cite{Die17,MT01}. A multigraph embedded in $S^2$ is a finite set of points (vertices) together with finitely many arcs and Jordan curves (edges) such that each arc joins two vertices, each Jordan curve passes through exactly one vertex (a \emph{loop}), and the interiors of the edges are disjoint from each other and from the vertices. Its \emph{faces} are the connected components of the complement. An \emph{isthmus} (or cut edge) is an edge whose removal increases the number of connected components. A \emph{map} is a connected multigraph embedded in $S^2$, considered up to homeomorphisms of $S^2$; the type of $A$ is the map represented by $K_A$.
+
+\subsection{Main results}
+Our first theorem collects the structural properties of the skeleton.
+
+\begin{theorem}[Structure of the skeleton]\label{thm:structure}
+Let $N\ge2$, let $A$ be a Morse--Smale configuration, and let $M$ and $S$ be the numbers of local maxima and of saddles of $U_A$.
+\begin{enumerate}
+\item[(a)] $S=N+M-2$. This holds whenever all critical points of $U_A$ are nondegenerate.
+\item[(b)] $K_A$ is a connected multigraph embedded in $S^2$ with $M$ vertices and $S$ edges. Its faces are exactly the basins $B(a_1),\dots,B(a_N)$, and each basin is homeomorphic to an open disc. The zero graph $G_A$ is the geometric dual of $K_A$: each face $B(a_i)$ of $K_A$ contains exactly one vertex of $G_A$, namely $a_i$; for each saddle $s$ the edge $\delta(s)$ of $G_A$ meets $K_A$ only at the point $s$, where it crosses $e_s$; and the faces of $K_A$ on the two sides of $e_s$ are $B(a_{j_1(s)})$ and $B(a_{j_2(s)})$.
+\item[(c)] Each basin has area $4\pi/N$. This holds for every configuration~\cite[Proposition~1]{HPZ21}.
+\item[(d)] For a saddle $s$ the following are equivalent: $e_s$ is an isthmus of $K_A$; the same face of $K_A$ lies on both sides of $e_s$; $j_1(s)=j_2(s)$. In this case we call $s$ a \emph{loop saddle}, since $\delta(s)$ is then a loop of $G_A$. If $s\ne t$ are saddles that are not loop saddles, then removing the edges $e_s$ and $e_t$ disconnects $K_A$ if and only if $\{j_1(s),j_2(s)\}=\{j_1(t),j_2(t)\}$, that is, if and only if $\delta(s)$ and $\delta(t)$ are parallel edges of $G_A$.
+\item[(e)] Let $m$ be a vertex of degree $1$ and let $e_s$ be the edge at $m$. Then $s$ is a loop saddle, and $J=\delta(s)\cup\{a_i\}$ is a Jordan curve, where $a_i$ is the common endpoint of $\delta_1(s)$ and $\delta_2(s)$. The component $D$ of $S^2\setminus J$ that contains $m$ contains no point of $A$, and
+\[
+\Area(D)=\frac{2\theta}{N},
+\]
+where $\theta\in(0,2\pi)$ is the angle at $a_i$, measured inside $D$, between the directions in which $\delta_1(s)$ and $\delta_2(s)$ arrive at $a_i$.
+\item[(f)] Let $e_s$ be a loop at a vertex $m$. Then each of the two components of $S^2\setminus\overline{e_s}$ contains a point of $A$. If $\deg m=2$, then $N=2$ and $K_A=\overline{e_s}$. If $\deg m=3$, then the edge at $m$ other than $e_s$ is an isthmus.
+\end{enumerate}
+\end{theorem}
+
+By (f), for $N\ge3$ a vertex that carries a loop has degree at least $4$ or is incident with an isthmus. This parallels a statement for the planar flow of the Gaussian entire function~\cite[Theorem~1.4]{Iva3}. By (e) and (d), a vertex of degree $1$ hangs, through a loop saddle, inside a region without points of $A$ whose area is controlled by an angle.
+
+The next two propositions concern genericity and realisation.
+
+\begin{proposition}[Nondegeneracy]\label{prop:generic}
+For almost every configuration $A\in\Conf_N$, all critical points of $U_A$ are nondegenerate.
+\end{proposition}
+
+This is a special case of a theorem of Sun~\cite[Theorem~1.4]{Sun15} on critical points of holomorphic sections; see Section~\ref{sec:generic}, where we also give a short direct proof.
+
+\begin{proposition}[Realisation principle]\label{prop:realise}
+The set of Morse--Smale configurations is open in $\Conf_N$, and the type is locally constant on it. Consequently a type belongs to $\cT_N$ if and only if it is the type of at least one Morse--Smale configuration, and then it is the type of every configuration in a nonempty open set.
+\end{proposition}
+
+To count critical points we use a fixed-point formulation. Let $A$ be a configuration, written in a stereographic chart, and put
+\begin{equation}\label{eq:pR}
+p(z)=\prod_{a_i\ne\infty}(z-a_i),\qquad R(z)=\frac{p'(z)}{Np(z)-zp'(z)}.
+\end{equation}
+Thus $\deg p=N$ if $\infty\notin A$ and $\deg p=N-1$ if $\infty\in A$.
+
+\begin{theorem}[Critical points]\label{thm:crit}
+Let $N\ge2$ and let $A$ be a configuration.
+\begin{enumerate}
+\item[(a)] $R$ is a rational map of degree $N-1$, and the critical points of $U_A$ are exactly the fixed points in $\Chat$ of the anti-holomorphic map $f(z)=\overline{R(z)}$.
+\item[(b)] A critical point $z_0\in\C$ of $U_A$ is nondegenerate if and only if $|R'(z_0)|\ne1$. A nondegenerate critical point $z_0\in\C$ is a local maximum if $|R'(z_0)|<1$ and a saddle if $|R'(z_0)|>1$.
+\item[(c)] Let $N\ge3$. Then $U_A$ has at most $2N-4$ nondegenerate local maxima. If all critical points of $U_A$ are nondegenerate, then
+\[
+M\le2N-4,\qquad S\le3N-6,\qquad M+S\le5N-10 .
+\]
+\item[(d)] All three bounds in (c) are attained: for $N=3$ by every configuration $\{t,-t,\infty\}$ with $0<t<\sqrt{2/3}$, and for $N=4,6,12$ by the vertices of the regular tetrahedron, octahedron and icosahedron.
+\end{enumerate}
+\end{theorem}
+
+The word ``nondegenerate'' cannot be dropped from the second sentence of (b): for the configuration $\{\pm1/\sqrt3,\pm i\}$ the point $0$ is a degenerate local maximum with $|R'(0)|=1$ (Remark~\ref{rem:degmax}). Since $2S=\sum_v\deg v$ and $S=N+M-2$, the bound $M\le2N-4$ says that the average degree of a vertex of $K_A$ is at least $3$.
+
+For small $N$ and for several families we can identify realised types.
+
+\begin{theorem}[Small $N$]\label{thm:small}
+\begin{enumerate}
+\item[(a)] For $N=1$ every configuration is Morse--Smale and its skeleton is a single vertex. Thus $\cT_1$ consists of this single type.
+\item[(b)] For $N=2$ a configuration is Morse--Smale if and only if its two points are not antipodal, and then its skeleton is one vertex with one loop. Thus $\cT_2$ consists of this single type.
+\item[(c)] For $N=3$ the figure-eight (one vertex with two loops) and the theta graph (two vertices joined by three edges) belong to $\cT_3$, and every element of $\cT_3$ is one of the six maps of Figure~\ref{fig:six}.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,every node/.style={font=\small}]
+\begin{scope}[shift={(0,0)}]
+\draw[thick] (0.5,0) circle (0.5); \draw[thick] (-0.5,0) circle (0.5);
+\fill (0,0) circle (2pt);
+\node at (0,-1.3) {(1) figure-eight};
+\end{scope}
+\begin{scope}[shift={(3.2,0)}]
+\fill (0,0.8) circle (2pt); \fill (0,-0.8) circle (2pt);
+\draw[thick] (0,0.8)--(0,-0.8);
+\draw[thick] (0,0.8) .. controls (-1,0.6) and (-1,-0.6) .. (0,-0.8);
+\draw[thick] (0,0.8) .. controls (1,0.6) and (1,-0.6) .. (0,-0.8);
+\node at (0,-1.3) {(2) theta};
+\end{scope}
+\begin{scope}[shift={(6.4,0)}]
+\fill (0,0.8) circle (2pt); \fill (0,-0.8) circle (2pt);
+\draw[thick] (0,0.8) .. controls (-1,0.6) and (-1,-0.6) .. (0,-0.8);
+\draw[thick] (0,0.8) .. controls (1,0.6) and (1,-0.6) .. (0,-0.8);
+\draw[thick] (0,0.8) .. controls (-0.5,0.0) and (0.5,0.0) .. (0,0.8);
+\node at (0,-1.3) {(3) digon with a loop};
+\end{scope}
+\begin{scope}[shift={(9.6,0)}]
+\fill (-0.4,0) circle (2pt); \fill (0.4,0) circle (2pt);
+\draw[thick] (-0.4,0)--(0.4,0);
+\draw[thick] (-0.85,0) circle (0.45); \draw[thick] (0.85,0) circle (0.45);
+\node at (0,-1.3) {(4) dumbbell};
+\end{scope}
+\begin{scope}[shift={(12.8,0)}]
+\draw[thick] (0.5,0) circle (0.5); \draw[thick] (-0.5,0) circle (0.5);
+\fill (0,0) circle (2pt); \fill (0,0.8) circle (2pt);
+\draw[thick] (0,0)--(0,0.8);
+\node at (0,-1.3) {(5) pendant outside};
+\end{scope}
+\begin{scope}[shift={(16,0)}]
+\draw[thick] (0.5,0) circle (0.5); \draw[thick] (-0.5,0) circle (0.5);
+\fill (0,0) circle (2pt); \fill (0.55,0) circle (2pt);
+\draw[thick] (0,0)--(0.55,0);
+\node at (0,-1.3) {(6) pendant inside};
+\end{scope}
+\end{tikzpicture}
+\caption{The six maps with three faces and at most two vertices. In (5) the pendant edge lies in the face bounded by both loops, in (6) in a face bounded by one loop. Theorem~\ref{thm:small} shows that (1) and (2) are realised for $N=3$; maps (3)--(6) have a zero graph with a loop or a pair of parallel edges, and Conjecture~\ref{conj:three} asserts that they are not realised.}
+\label{fig:six}
+\end{figure}
+
+\begin{theorem}[Families]\label{thm:families}
+The following types belong to $\cT_N$.
+\begin{enumerate}
+\item[(a)] For $N\ge3$, the dipole $D_N$: two vertices joined by $N$ edges. Here $G_A$ is a cycle of length $N$.
+\item[(b)] For $N=4,6,12$, the $1$-skeleton of the regular tetrahedron, cube and dodecahedron, respectively, realised by the vertices of the regular tetrahedron, octahedron and icosahedron. Here $G_A$ is the $1$-skeleton of the tetrahedron, octahedron and icosahedron.
+\item[(c)] For $N\ge3$, the bouquet of $N-1$ petals: one vertex with $N-1$ loops whose two ends are adjacent at the vertex, so that each loop bounds a disc disjoint from the other loops. Here $G_A$ is a star with $N-1$ edges.
+\item[(d)] For $N\ge3$, the nested bouquet: one vertex with $N-1$ loops $C_1,\dots,C_{N-1}$ such that the two ends of $C_k$ are separated at the vertex exactly by the ends of $C_1,\dots,C_{k-1}$. Here $G_A$ is a path with $N$ vertices.
+\end{enumerate}
+\end{theorem}
+
+For $N=3$ the dipole is the theta graph and both bouquets are the figure-eight. For $N=4$, Theorem~\ref{thm:families} gives four types: the nested bouquet, the bouquet of three petals, $D_4$ and $K_4$.
+
+\subsection{Relation to known results}\label{sec:known}
+Holden, Peres and Zhai~\cite{HPZ21} proved that every basin has area $4\pi/N$ (their Proposition~1, which is Theorem~\ref{thm:structure}(c); we include their short Liouville argument for completeness), that the expected number of local maxima lies between $N/(C\log N)$ and $CN/\log N$~\cite[Theorem~4]{HPZ21}, and bounds on the cost of the allocation. Nazarov, Sodin and Volberg~\cite{NSV07} studied the planar flow for the Gaussian entire function; a planar analogue of Theorem~\ref{thm:structure} for that flow is proved in~\cite{Iva3}, and in the plane pairs of saddles joining the same two zeros and loops of the skeleton occur with positive probability~\cite[Theorem~B]{Iva1}. The proofs in the plane use the infinitude of the skeleton in an essential way, while on the sphere the finiteness gives Euler-type constraints such as Theorem~\ref{thm:structure}(a) and~(f).
+
+Proposition~\ref{prop:generic} is a special case of~\cite[Theorem~1.4]{Sun15}. Proposition~\ref{prop:realise} is the standard consequence of Peixoto's structural stability theorem~\cite{Pei62}. The fixed-point formulation of Theorem~\ref{thm:crit}(a) and the criterion~(b) are elementary; the same local criterion appears, for the Majorana representation of spin states, in~\cite{CGS18}. For a rational function $r$ of degree $n\ge2$, Khavinson and Neumann~\cite{KhN06} proved that $r(z)-\bar z$ has at most $5n-5$ zeros, by applying Fatou's theorem to the attracting fixed points of $\bar r$; Luce, S\`ete and Liesen~\cite{LSL15} gave a proof that treats singular zeros carefully, together with the refined statement that there are at most $2n-2$ zeros with $|r'|\le1$ and at most $3n-3$ zeros with $|r'|>1$. Applied with $r=R$ and $n=N-1$, these results imply Theorem~\ref{thm:crit}(c) (and the remark after it); we include a self-contained proof in the nondegenerate case. For $N=3$ and $N=4$ the bound $M+S\le5N-10$ also follows from the bound $(N-1)^2+1$ for the number of critical points, which is immediate from Theorem~\ref{thm:crit}(a) and appears in Kidambi's thesis on vortex motion on the sphere~\cite[Proposition~4.1]{Kid99} (the critical points of $U_A$ are the stagnation points of $N$ point vortices of equal strength at the points of $A$; see also~\cite{KiN00}). As far as we can tell, Theorem~\ref{thm:crit}(c) is new for this potential when $N\ge5$, and Theorems~\ref{thm:small} and~\ref{thm:families} and part~(f) of Theorem~\ref{thm:structure} are new.
+
+\subsection{Open problems and numerical evidence}
+Three questions are left open (Section~\ref{sec:open}). First, we do not know whether almost every configuration is Morse--Smale; this would follow from the statement that no saddle connection persists on an open set of configurations (Conjecture~\ref{conj:P} and Corollary~\ref{cor:conditional}). Second, for $N=3$ we conjecture that $\cT_3$ consists of the figure-eight and the theta graph (Conjecture~\ref{conj:three}). Third, for $N\ge4$ we ask whether the realised types are exactly the duals of the connected simple maps on $N$ vertices, that is, whether the zero graph is almost surely simple (Question~\ref{q:simple}). In random samples with $3\le N\le8$ we never observed a zero graph with a loop or a pair of parallel edges (Section~\ref{sec:numerics}); these computations are evidence only and are not used in any proof.
+
+\subsection{Organisation}
+Section~\ref{sec:prelim} collects formulas for $U_A$, a polynomial vector field with the same trajectories as $X_A$, the local behaviour of gradient curves at the points of $A$, and facts from plane topology. Section~\ref{sec:generic} proves Propositions~\ref{prop:generic} and~\ref{prop:realise} and discusses saddle connections. Section~\ref{sec:structure} proves Theorem~\ref{thm:structure}, Section~\ref{sec:crit} proves Theorem~\ref{thm:crit}(a)--(c), Section~\ref{sec:small} proves Theorem~\ref{thm:small}, and Section~\ref{sec:families} proves Theorem~\ref{thm:families} and Theorem~\ref{thm:crit}(d). Section~\ref{sec:numerics} reports numerical experiments and Section~\ref{sec:open} lists open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\section{Genericity and realisation}\label{sec:generic}
+
+\section{Proof of the structure theorem}\label{sec:structure}
+
+\section{Critical points}\label{sec:crit}
+
+\section{Small numbers of points}\label{sec:small}
+
+\section{Families}\label{sec:families}
+
+\section{Numerical evidence}\label{sec:numerics}
+
+\section{Open problems}\label{sec:open}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{PdM82}
+
+\bibitem[CFL03]{CFL03}
+X. Cabr\'e, E. Fontich and R. de la Llave, \emph{The parameterization method for invariant manifolds II: regularity with respect to parameters}, Indiana Univ. Math. J. \textbf{52} (2003), no.~2, 329--360.
+
+\bibitem[CGS18]{CGS18}
+C. Chryssomalakos, E. Guzm\'an-Gonz\'alez and E. Serrano-Ens\'astiga, \emph{Geometry of spin coherent states}, J. Phys. A \textbf{51} (2018), no.~16, 165202, arXiv:1710.11326.
+
+\bibitem[Die17]{Die17}
+R. Diestel, \emph{Graph theory}, 5th ed., Grad. Texts in Math., vol.~173, Springer, Berlin, 2017.
+
+\bibitem[Hat02]{Hat02}
+A. Hatcher, \emph{Algebraic topology}, Cambridge University Press, Cambridge, 2002.
+
+\bibitem[HPZ21]{HPZ21}
+N. Holden, Y. Peres and A. Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann. Probab. \textbf{49} (2021), no.~1, 287--321, arXiv:1704.08238.
+
+\bibitem[Iva1]{Iva1}
+Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential}, preprint, 2026.
+
+\bibitem[Iva3]{Iva3}
+Curated by Paata Ivanisvili, \emph{On the topology of the skeleton of the gradient flow of the Gaussian entire function potential}, preprint, 2026.
+
+\bibitem[KhN06]{KhN06}
+D. Khavinson and G. Neumann, \emph{On the number of zeros of certain rational harmonic functions}, Proc. Amer. Math. Soc. \textbf{134} (2006), no.~4, 1077--1085.
+
+\bibitem[Kid99]{Kid99}
+R. Kidambi, \emph{Integrable point vortex motion on a sphere}, Ph.D. dissertation, University of Southern California, 1999.
+
+\bibitem[KiN00]{KiN00}
+R. Kidambi and P.~K. Newton, \emph{Streamline topologies for integrable vortex motion on a sphere}, Phys. D \textbf{140} (2000), no.~1--2, 95--125.
+
+\bibitem[LSL15]{LSL15}
+R. Luce, O. S\`ete and J. Liesen, \emph{A note on the maximum number of zeros of $r(z)-\bar z$}, Comput. Methods Funct. Theory \textbf{15} (2015), no.~3, 439--448.
+
+\bibitem[Mil06]{Mil06}
+J. Milnor, \emph{Dynamics in one complex variable}, 3rd ed., Ann. of Math. Stud., vol.~160, Princeton University Press, Princeton, NJ, 2006.
+
+\bibitem[MT01]{MT01}
+B. Mohar and C. Thomassen, \emph{Graphs on surfaces}, Johns Hopkins University Press, Baltimore, MD, 2001.
+
+\bibitem[NSV07]{NSV07}
+F. Nazarov, M. Sodin and A. Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom. Funct. Anal. \textbf{17} (2007), no.~3, 887--935, arXiv:math/0510654.
+
+\bibitem[PdM82]{PdM82}
+J. Palis and W. de Melo, \emph{Geometric theory of dynamical systems. An introduction}, Springer, New York, 1982.
+
+\bibitem[Pei62]{Pei62}
+M.~M. Peixoto, \emph{Structural stability on two-dimensional manifolds}, Topology \textbf{1} (1962), no.~2, 101--120.
+
+\bibitem[Sun15]{Sun15}
+J. Sun, \emph{Critical points of holomorphic sections of line bundles and a spherical Gauss--Lucas theorem}, J. Geom. Anal. \textbf{25} (2015), no.~1, 269--280, arXiv:1303.5349.
+
+\end{thebibliography}
+
+\end{document}

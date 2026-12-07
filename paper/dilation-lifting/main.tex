@@ -14,7 +14,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{question}[theorem]{Question}
 \newtheorem{conjecture}[theorem]{Conjecture}
-\newtheorem{problem}[theorem]{Problem}
+\newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
@@ -48,7 +48,7 @@
 \keywords{Dilation inequalities, Remez-type inequalities, log-concave measures, $\kappa$-concave measures, convex bodies, mixtures, linear programming duality}
 
 \begin{abstract}
-For a convex set $K\subset\R^n$, a Borel set $A\subset K$ and $\delta\in(0,1)$, the core $A_\delta$ consists of the points $x\in A$ such that $A$ fills at least the proportion $1-\delta$ of every segment in $K$ through $x$. Nazarov, Sodin and Volberg proved $\mu(A)\ge\mu(A_\delta)^\delta$ for every log-concave probability measure $\mu$ on $K$. Bobkov and Nazarov proved the sharp dimensional form $|A|^{1/n}\ge\delta|A_\delta|^{1/n}+(1-\delta)|K|^{1/n}$ for convex bodies, together with its analogue for $\kappa$-concave measures, and remarked that it is not clear whether one can pass from the dimension-free inequality to the dimensional one. We make this question precise by fixing classes of derivations, and answer it within these classes. Cylinder liftings are exact and never change the convexity parameter. Every derivation that averages instances of the log-concave inequality for lifted sets gives at most $\mu(A_\delta)^\delta$. At one boundary gap of the one-dimensional proof we introduce linear gap certificates and prove a weak duality for them. For $0<\kappa<1$, in particular at the extremal cone of the dimensional inequality, no certificate reaches the sharp bound, and the best certificate exists and is strictly weaker. For $\kappa<0$ a gamma mixture of exponential laws is lossless at the extremal measure, the naive mixture lemma for general measures is false, and certificates exist in several cases. We conjecture that they always exist on half-lines, which would derive the one-dimensional case for $\kappa<0$ from the log-concave inequality. Derivations outside these classes are not excluded.
+For a convex set $K\subset\R^n$, a Borel set $A\subset K$ and $\delta\in(0,1)$, the core $A_\delta$ consists of the points $x\in A$ such that $A$ fills at least the proportion $1-\delta$ of every segment in $K$ through $x$. Nazarov, Sodin and Volberg proved $\mu(A)\ge\mu(A_\delta)^\delta$ for every log-concave probability measure $\mu$ on $K$. Bobkov and Nazarov proved the sharp dimensional form $|A|^{1/n}\ge\delta|A_\delta|^{1/n}+(1-\delta)|K|^{1/n}$ for convex bodies, together with its analogue for $\kappa$-concave measures, and remarked that it is not clear whether one can pass from the dimension-free inequality to the dimensional one. We make this question precise by fixing classes of derivations, and answer it within these classes. Cylinder liftings are exact and never change the convexity parameter. Every derivation that averages instances of the log-concave inequality for lifted sets gives at most $\mu(A_\delta)^\delta$. At one boundary gap of the one-dimensional proof we introduce linear gap certificates and prove a weak duality for them. For $0<\kappa<1$, in particular at the extremal cone of the dimensional inequality, no certificate reaches the sharp bound, and the best certificate exists and is strictly weaker. For $\kappa<0$ a gamma mixture of exponential laws is lossless at the extremal measure, the naive mixture lemma for general measures is false, and certificates exist in several cases. We conjecture that an explicit one-parameter family of certificates always suffices on half-lines; this would derive the one-dimensional case for $\kappa<0$ from the log-concave inequality and elementary steps. Derivations outside these classes are not excluded.
 \end{abstract}
 
 \maketitle
@@ -139,18 +139,20 @@ Part (a) is known \cite[Lemma~A.3]{BM}, \cite[Proposition~8.1]{DT}; part (b) fol
 Every \Lin\ derivation and every \Push\ derivation gives a lower bound for $\mu(A)$ that is at most $\mu(A_\delta)^\delta$. Consequently, for $0<\kappa\le1$, no such derivation proves \eqref{Kk} for any $\kappa$-concave $\mu$ and any $A$ with $0<\mu(A_\delta)<1$. In particular none proves \textup{(1.3)} at a configuration with $0<|A_\delta|<|K|$.
 \end{mainthm}
 
+The proof is one application of Jensen's inequality. The content of Theorem~\ref{thm:B} is the formalization: the loss is in \eqref{LC} itself, and averaging cannot repair it.
+
 \begin{mainthm}[gap certificates for $\kappa>0$]\label{thm:C}
 Let $0<\kappa<1$, let $\nu_\kappa$ be the extremal probability measure on $(0,1/\kappa)$ of Lemma~\ref{lem:model}, and let $b\in(0,1/\kappa)$. The boundary-gap inequality \BG\ holds with equality for $\nu_\kappa$ at the gap $(0,b)$, but every \Mixp\ certificate gives a strictly weaker bound. The supremum of the certified values is attained, hence strictly below the sharp value. For $\kappa=1/n$, $n\ge2$, $\nu_\kappa$ is the marginal of the normalized volume on a cone, and the configuration is a cone minus a slab at its base, at which \textup{(1.3)} is an equality.
 \end{mainthm}
 
-Theorem~\ref{thm:C} is Theorem~\ref{thm:main-barrier} below. Compared with Theorem~\ref{thm:B}, the decomposition may depend on $\mu$, $b$ and $\delta$, the elementary monotone bound is included, and limits of certificates are covered. Remark~\ref{rem:extensions} adds pieces that use their own parameter $\delta'$, $n$-dimensional pieces for cylinder sets, and right extensions of the measure.
+Theorem~\ref{thm:C} is Theorem~\ref{thm:main-barrier} below. Compared with Theorem~\ref{thm:B}, the decomposition may depend on $\mu$, $b$ and $\delta$, the elementary monotone bound is included, and limits of certificates are covered. Remark~\ref{rem:extensions} adds pieces that use their own parameter $\delta'$ (without the attainment statement) and $n$-dimensional pieces for cylinder sets, and Remark~\ref{rem:extension-positive} shows that right extensions of the measure do not help.
 
 \begin{mainthm}[$\kappa<0$]\label{thm:D}
 Let $\kappa=-1/m<0$.
 \begin{enumerate}
 \item[(a)] The extremal measure $\nu_\kappa$ on $(0,\infty)$ is a gamma mixture of exponential laws. The corresponding \Lin\ derivation is lossless at the extremal sets of \eqref{Kk}, and the corresponding \Mixp\ certificate gives \BG\ with equality at every boundary gap $(0,b)$.
 \item[(b)] For a $\kappa$-concave $\mu$ with density proportional to $V^{-(m+1)}$, the analogous gamma mixture of the log-concave measures proportional to $e^{-sV}$ does not reach \BG\ in general. For $m=1$, $V(x)=1+|x|$, $\delta=\frac12$ and the gap $(-\infty,-2)$ it gives $\sqrt2(\pi+2)/8<10/11$, where $10/11$ is the sharp value.
-\item[(c)] \Mixp\ certificates, or derivations from \eqref{LC} through right extensions of the measure, reach \BG\ in the following cases: nondecreasing density on the gap; a class of measures defined by a tail condition (Lemma~\ref{lem:T}); small caps (Corollary~\ref{cor:cap}); all $V=\max(1-\eps x,1+ax)$ on $\R$ and all their right truncations. This settles two counterexamples to a strengthened mixture lemma. Moreover, it suffices to treat measures on half-lines $(\alpha,\infty)$.
+\item[(c)] \Mixp\ certificates, or derivations from \eqref{LC} through right extensions of the measure, reach \BG\ in the following cases: nondecreasing density on the gap; a class of measures defined by a tail condition (Lemma~\ref{lem:T}); small caps (Corollary~\ref{cor:cap}); all $V=\max(1-\eps x,1+ax)$ on $\R$ and all their right truncations. In particular \BG\ is reached at both counterexamples to a strengthened mixture lemma (Remark~\ref{rem:Mprime}). Moreover, it suffices to treat measures on half-lines $(\alpha,\infty)$.
 \end{enumerate}
 \end{mainthm}
 
@@ -170,9 +172,9 @@ So Question~\ref{q:main}, which Bobkov and Nazarov pose informally, remains open
 
 \subsection{Known results}\label{ssec:known}
 
-Inequality \eqref{LC} is due to Nazarov, Sodin and Volberg \cite{NSV}, who proved it by a bisection (localization) argument. Bobkov and Nazarov \cite{BN} proved \eqref{Kk}: \cite[Lemma~3.3]{BN} reduces it, by the localization lemma of Lov\'asz and Simonovits \cite{LS}, to $\kappa$-concave measures on an interval, and the one-dimensional case is proved in \cite[\S\S4--5]{BN}, including a rearrangement step. Fradelizi \cite{Fra} proved \eqref{Kk} independently, by the localization theorem of Fradelizi and Gu\'edon \cite{FGu}; he also identified the extremal measures. Bobkov and Melbourne \cite{BM} extended the inequality to hyperbolic measures on locally convex spaces, and Tsuji \cite{Tsu} proved dilation inequalities on weighted Riemannian manifolds through the needle decompositions of Klartag \cite{Kla}. A companion paper \cite{DT} gives a transport proof of the one-dimensional case. Bobkov \cite[Theorem~4.1]{Bob07} proved a non-sharp dilation-type inequality for $\kappa$-concave measures. The description of $\kappa$-concave measures and their stability under affine maps is due to Borell \cite{Bor74,Bor75}; see \cite[\S3]{BN}. Theorem~\ref{thm:A}(a) is \cite[Lemma~A.3]{BM} (Lemma~5.3 of the arXiv version, in the dual form for enlargements and continuous linear maps); the case of linear functionals is used in \cite{NSV}, and the one-dimensional case is \cite[Proposition~8.1]{DT}. Representations of $1/N$-concave measures as marginals of uniform measures on convex bodies go back to Borell. The representation of the extremal law for $\kappa<0$ (a Lomax, or Pareto type II, law) as a gamma mixture of exponential laws is classical.
+Inequality \eqref{LC} is due to Nazarov, Sodin and Volberg \cite{NSV}, who proved it by a bisection (localization) argument. Bobkov and Nazarov \cite{BN} proved \eqref{Kk}: \cite[Lemma~3.3]{BN} reduces it, by the localization lemma of Lov\'asz and Simonovits \cite{LS}, to $\kappa$-concave measures on an interval, and the one-dimensional case is proved in \cite[\S\S4--5]{BN}, including a rearrangement step. Fradelizi \cite{Fra} proved \eqref{Kk} independently, by the localization theorem of Fradelizi and Gu\'edon \cite{FGu}; he also identified the extremal measures. Bobkov and Melbourne \cite{BM} extended the inequality to hyperbolic measures on locally convex spaces, and Tsuji \cite{Tsu} proved dilation inequalities on weighted Riemannian manifolds through the needle decompositions of Klartag \cite{Kla}. A companion paper \cite{DT} gives a transport proof of the one-dimensional case. Bobkov \cite[Theorem~4.1]{Bob07} proved a non-sharp dilation-type inequality for $\kappa$-concave measures. The description of $\kappa$-concave measures and their stability under affine maps is due to Borell \cite{Bor74,Bor75}; see \cite[\S3]{BN}. Theorem~\ref{thm:A}(a) is \cite[Lemma~A.3]{BM} (Lemma~5.3 of the arXiv version, in the dual form for enlargements and continuous linear maps); the case of orthogonal projections onto a line is the Claim in \cite[\S1]{NSV}, where the inclusion of the core of the cylinder in the cylinder over the core is proved, and it is also \cite[Proposition~8.1, Step~1]{DT}. Representations of $1/N$-concave measures as marginals of uniform measures on convex bodies go back to Borell, and Nazarov, Sodin and Volberg remark that every log-concave measure is a limit of such marginals as $N\to\infty$ \cite[Remark at the end of \S1]{NSV}. The representation of the extremal law for $\kappa<0$ (a Lomax, or Pareto type II, law) as a gamma mixture of exponential laws is classical.
 
-All proofs of \eqref{Kk} that we found treat the parameter $\kappa$ directly, by localization and a one-dimensional analysis of $\kappa$-concave measures \cite{BN,Fra,BM,Tsu,Kla,DT}. A search of the works that cite \cite{BN} or \cite{Fra} in an open bibliographic citation index found no derivation of a dilation inequality with $\kappa\ne0$ from the case $\kappa=0$, and no linear programming or certificate formulation of the one-dimensional gap step. Theorems~\ref{thm:B} and~\ref{thm:C}, Theorem~\ref{thm:D}(b) and~(c), and the duality of Section~\ref{sec:certificates} are new as far as we can tell; Theorem~\ref{thm:A}(b) and Theorem~\ref{thm:D}(a) are elementary consequences of known facts. The ingredients of Theorem~\ref{thm:C} are close to known facts: the extremal measures are $s$-affine on a segment \cite{Fra}, they have bounded support for $s>0$ \cite[remarks after Theorem~1]{Fra}, and the identity behind the equality case is in \cite[\S6]{BN}.
+All proofs of \eqref{Kk} that we found treat the parameter $\kappa$ directly, by localization and a one-dimensional analysis of $\kappa$-concave measures \cite{BN,Fra,BM,Tsu,Kla,DT}. A search of the works that cite \cite{BN} or \cite{Fra} in an open bibliographic citation index found no derivation of a dilation inequality with $\kappa\ne0$ from the case $\kappa=0$, and no linear programming or certificate formulation of the one-dimensional gap step. Theorem~\ref{thm:B} (which is elementary), Theorem~\ref{thm:C}, Theorem~\ref{thm:D}(b) and~(c), and the duality of Section~\ref{sec:certificates} are new as far as we can tell; Theorem~\ref{thm:A}(b) and Theorem~\ref{thm:D}(a) are elementary consequences of known facts. The ingredients of Theorem~\ref{thm:C} are close to known facts: the extremal measures are $s$-affine on a segment \cite{Fra}, they have bounded support for $s>0$ \cite[remarks after Theorem~1]{Fra}, and the identity behind the equality case is in \cite[\S6]{BN}.
 
 \subsection{Organization}
 Section~\ref{sec:prelim} collects preliminaries. Section~\ref{sec:classes} defines the classes of derivations and the gap setting. Section~\ref{sec:liftings} proves Theorem~\ref{thm:A}, Section~\ref{sec:jensen} proves Theorem~\ref{thm:B}, and Section~\ref{sec:gamma} treats mixtures for $\kappa<0$ at the level of measures. Section~\ref{sec:certificates} introduces gap certificates and proves Theorem~\ref{thm:C}; Section~\ref{sec:negative} proves the positive results for $\kappa<0$ and states Conjecture~\ref{conj:H}. Section~\ref{sec:numerics} reports numerical evidence and Section~\ref{sec:open} lists open problems. Appendix~\ref{app:closed} proves the closedness of the set of log-concave laws on a compact interval.
@@ -281,13 +283,13 @@ A \emph{cylinder lifting} of $\mu$ is a pair $(\nu,P)$, where $\nu$ is a log-con
 \end{definition}
 
 \begin{definition}[\Lin]\label{def:lin}
-A \emph{linear derivation} consists of a probability space $(\Theta,\pi)$ and, for each $\theta\in\Theta$, a log-concave probability measure $\nu_\theta$ with supporting convex set $K_\theta\subset\R^{N_\theta}$ and an affine map $P_\theta:\R^{N_\theta}\to\R^n$ with $P_\theta(K_\theta)\subset K$, such that $\theta\mapsto\mu_\theta(E)$ is measurable for every Borel set $E\subset\R^n$, where $\mu_\theta=(P_\theta)_\#\nu_\theta$, and $\mu=\int\mu_\theta\,\pi(d\theta)$. With $\widetilde A^\theta=K_\theta\cap P_\theta^{-1}(A)$, the derivation uses \eqref{LC} for $(\nu_\theta,\widetilde A^\theta)$, the inclusion $(\widetilde A^\theta)_\delta\supset K_\theta\cap P_\theta^{-1}(A_\delta)$ of Lemma~\ref{lem:cylinder}(b), and the identity $\mu(A)=\int\nu_\theta(\widetilde A^\theta)\,\pi(d\theta)$, and outputs
+A \emph{linear derivation} consists of a probability space $(\Theta,\varpi)$ and, for each $\theta\in\Theta$, a log-concave probability measure $\nu_\theta$ with supporting convex set $K_\theta\subset\R^{N_\theta}$ and an affine map $P_\theta:\R^{N_\theta}\to\R^n$ with $P_\theta(K_\theta)\subset K$, such that $\theta\mapsto\mu_\theta(E)$ is measurable for every Borel set $E\subset\R^n$, where $\mu_\theta=(P_\theta)_\#\nu_\theta$, and $\mu=\int\mu_\theta\,\varpi(d\theta)$. With $\widetilde A^\theta=K_\theta\cap P_\theta^{-1}(A)$, the derivation uses \eqref{LC} for $(\nu_\theta,\widetilde A^\theta)$, the inclusion $(\widetilde A^\theta)_\delta\supset K_\theta\cap P_\theta^{-1}(A_\delta)$ of Lemma~\ref{lem:cylinder}(b), and the identity $\mu(A)=\int\nu_\theta(\widetilde A^\theta)\,\varpi(d\theta)$, and outputs
 \begin{equation}\label{eq:lin-output}
-\mu(A)\ \ge\ \int\mu_\theta(A_\delta)^\delta\,\pi(d\theta).
+\mu(A)\ \ge\ \int\mu_\theta(A_\delta)^\delta\,\varpi(d\theta).
 \end{equation}
 \end{definition}
 
-The integrand in \eqref{eq:lin-output} is $\pi$-measurable: $A_\delta$ is universally measurable, so there are Borel sets $E_1\subset A_\delta\subset E_2$ with $\mu(E_2\setminus E_1)=0$, and then $\mu_\theta(E_1)=\mu_\theta(A_\delta)$ for $\pi$-almost every $\theta$. Taking $\Theta$ a point and $P$ with $P(K_\theta)=K$ gives \Cyl, by Lemma~\ref{lem:cylinder}(a).
+The integrand in \eqref{eq:lin-output} is $\varpi$-measurable: $A_\delta$ is universally measurable, so there are Borel sets $E_1\subset A_\delta\subset E_2$ with $\mu(E_2\setminus E_1)=0$, and then $\mu_\theta(E_1)=\mu_\theta(A_\delta)$ for $\varpi$-almost every $\theta$. Taking $\Theta$ a point and $P$ with $P(K_\theta)=K$ gives \Cyl, by Lemma~\ref{lem:cylinder}(a).
 
 \begin{definition}[\Push]\label{def:push}
 A \emph{pushforward lifting} of $\mu$ is a pair $(\nu,T)$, where $\nu$ is a log-concave probability measure with supporting convex set $U\subset\R^N$ and $T:U\to K$ is a Borel map with $T_\#\nu=\mu$ and the \emph{core transfer property} $T^{-1}(A_\delta)\subset(T^{-1}(A))^U_\delta$ for every Borel set $A\subset K$. The derivation outputs $\mu(A)=\nu(T^{-1}(A))\ge\nu((T^{-1}(A))_\delta)^\delta\ge\mu(A_\delta)^\delta$.
@@ -413,7 +415,422 @@ If $y_i\in f(x_i)Q$, then $ty_1+(1-t)y_2\in(tf(x_1)+(1-t)f(x_2))Q\subset f(tx_1+
 A \Push\ derivation outputs $\mu(A_\delta)^\delta$, the same bound as \eqref{LC} for $\mu$ itself, and mixtures of pushforward liftings are covered by the proof of Theorem~\ref{thm:jensen}. In dimension one the core transfer property essentially forces $T$ to be affine: if $T:U\to V$ is an increasing $C^2$ diffeomorphism between open intervals with $T''\ne0$ somewhere, then there is a set $A\subset V$, the complement of an open interval, with $T^{-1}(A_\delta)\not\subset(T^{-1}(A))_\delta$ \cite[Proposition~8.2]{DT}. Composing with the reflection $x\mapsto-x$ gives the same for decreasing diffeomorphisms. So among monotone $C^2$ diffeomorphisms between intervals only affine maps have the core transfer property, and then \Push\ is contained in \Cyl.
 \end{remark}
 
-%%CONTINUE%%
+\section{The Jensen barrier for linear derivations}\label{sec:jensen}
+
+\begin{theorem}\label{thm:jensen}
+\textup{(a)} The output \eqref{eq:lin-output} of every \Lin\ derivation satisfies $\int\mu_\theta(A_\delta)^\delta\,\varpi(d\theta)\le\mu(A_\delta)^\delta$. The same holds for a mixture $\mu=\int(T_\theta)_\#\nu_\theta\,\varpi(d\theta)$ of pushforward liftings with output $\int((T_\theta)_\#\nu_\theta)(A_\delta)^\delta\,\varpi(d\theta)$, and a single \Push\ derivation outputs $\mu(A_\delta)^\delta$.
+
+\textup{(b)} Let $0<\kappa\le1$, let $\mu$ be $\kappa$-concave, and let $0<\mu(A_\delta)<1$. Then every output in \textup{(a)} is strictly smaller than $\varphi_\kappa(\mu(A_\delta))$. In particular, if $\mu(A)=\varphi_\kappa(\mu(A_\delta))$, every output is strictly smaller than $\mu(A)$.
+\end{theorem}
+
+\begin{proof}
+(a) By Jensen's inequality for the concave function $t\mapsto t^\delta$ and the probability $\varpi$, $\int\mu_\theta(A_\delta)^\delta\,\varpi(d\theta)\le(\int\mu_\theta(A_\delta)\,\varpi(d\theta))^\delta=\mu(A_\delta)^\delta$. (b) Lemma~\ref{lem:means}(b).
+\end{proof}
+
+This proves Theorem~\ref{thm:B}. For (1.3), configurations with $0<|A_\delta|<|K|$ exist in every dimension $N$: for $K=[0,1]^N$ and $A=\{x\in K:x_1\le a\}$ with $1-\delta<a<1$, Lemma~\ref{lem:cylinder}(a) and the endpoint form give $A_\delta=\{x\in K:x_1\le(a-1+\delta)/\delta\}$; the cone minus a slab of Lemma~\ref{lem:model}(c) is an equality case. The restriction $0<\mu(A_\delta)<1$ is needed: if $\mu(A_\delta)=1$, then $\mu(A)=1$ and the trivial derivation with $\Theta$ a point is sharp.
+
+\begin{remark}[what Theorem~\ref{thm:jensen} says and does not say]\label{rem:lin-excludes}
+By Lemma~\ref{lem:cores}(b), each instance $\mu_\theta(A)\ge\mu_\theta(A_\delta)^\delta$ used in \eqref{eq:lin-output} is \eqref{LC} for the log-concave measure $\mu_\theta$ with supporting convex set $K$. So for $\kappa\ge0$ a \Lin\ derivation amounts to decomposing $\mu$ into log-concave probability measures on $K$, applying \eqref{LC} with the global core $A_\delta$, and averaging; Jensen's inequality shows that no decomposition beats the trivial one. The loss is in \eqref{LC} itself, and mixing cannot repair it. Theorem~\ref{thm:jensen} does not cover:
+\begin{enumerate}
+\item[(i)] relative cores: for pieces on sub-bodies the core relative to the sub-body can be much larger than the lift of $A_\delta$. For $K=[0,1]$ with Lebesgue measure ($\kappa=1$), $A=[0,a]$ and $1-\delta<a<1$, we have $A_\delta=[0,u]$ with $u=(a-1+\delta)/\delta$ and $\mu(A)=a=\varphi_1(u)$. With the decomposition into the uniform measures on $[0,a]$ and $[a,1]$, the relative cores are $[0,a]$ and $\emptyset$, and averaging \eqref{LC} gives $a$, which is sharp; with the global core one gets $a^{1-\delta}u^\delta<a$;
+\item[(ii)] applications of \eqref{LC} to other sets (complements, enlargements, gaps of the core, iterated cores, products) or at other parameters;
+\item[(iii)] nonlinear aggregation, such as the superadditivity step \cite[Lemma~4.2]{BN};
+\item[(iv)] maps without the core transfer property;
+\item[(v)] analytic inputs other than \eqref{LC}, such as Borell's characterization or the monotonicity of densities used in \cite[(4.6)--(4.7)]{BN}.
+\end{enumerate}
+The class \OneD\ admits (iii) and parts of (i) and (v); its linear part at a gap is studied in Section~\ref{sec:certificates}. For $\kappa<0$ the class \Lin\ is not trivial, because $\mu$ need not be log-concave; see Section~\ref{sec:gamma}.
+\end{remark}
+
+\section{Gamma mixtures for negative \texorpdfstring{$\kappa$}{kappa}}\label{sec:gamma}
+
+In this section $\kappa=-1/m$ with $m>0$, and $\gamma_m(ds)=\Gamma(m)^{-1}s^{m-1}e^{-s}\dd s$ is the gamma law with shape $m$ and rate $1$ on $(0,\infty)$. We use the two classical identities
+\begin{equation}\label{eq:laplace}
+v^{-(m+1)}=\frac1{\Gamma(m+1)}\int_0^\infty s^me^{-sv}\dd s\quad(v>0),\qquad\int_0^\infty e^{-s\theta}\,\gamma_m(ds)=(1+\theta)^{-m}\quad(\theta>-1).
+\end{equation}
+For $\lambda>0$ let $E_\lambda$ denote the exponential law with rate $\lambda$ on $(0,\infty)$.
+
+\begin{proposition}[the extremal measure is a gamma mixture]\label{prop:gamma-model}
+We have $\nu_\kappa=\int E_{s/m}\,\gamma_m(ds)$. Consequently:
+\begin{enumerate}
+\item[(a)] for $a>0$ and $A=(a,\infty)$, the \Lin\ derivation with $\Theta=(0,\infty)$, $\varpi=\gamma_m$, $\nu_s=E_{s/m}$ and $P_s=\mathrm{id}$ outputs exactly $\nu_\kappa(A)=\varphi_\kappa(\nu_\kappa(A_\delta))$, and each instance of \eqref{LC} used in it is an equality;
+\item[(b)] for $b>0$, the \Mix\ certificate $w=$ the image of $\gamma_m$ under $s\mapsto E_{s/m}$ has value $S(\delta b)=\varphi_\kappa(S(b))$; it reaches \eqref{BG} with equality.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:laplace}, $\int E_{s/m}((\xi,\infty))\,\gamma_m(ds)=\int e^{-s\xi/m}\gamma_m(ds)=(1+\xi/m)^{-m}=S(\xi)$. (a) By Lemma~\ref{lem:model}(b), $A_\delta=[a/\delta,\infty)$, and $E_{s/m}(A_\delta)^\delta=e^{-sa/m}=E_{s/m}(A)$; integrating gives $S(a)=\nu_\kappa(A)$, and $\nu_\kappa(A)=\varphi_\kappa(\nu_\kappa(A_\delta))$ by Lemma~\ref{lem:model}(b). (b) $E_{s/m}([b,\infty))^\delta=e^{-s\delta b/m}$, whose $\gamma_m$-average is $S(\delta b)=\varphi_\kappa(S(b))$ by Lemma~\ref{lem:model}(a).
+\end{proof}
+
+So the Jensen barrier is no obstruction for $\kappa<0$: the map $s\mapsto E_{s/m}(A_\delta)$ is not constant, but now $\varphi_\kappa(u)<u^\delta$ leaves room, and the extremal measure uses exactly all of it.
+
+For a general $\kappa$-concave measure $\mu$ on $\R$ that is not a Dirac mass, Lemma~\ref{lem:borell} gives a density $V^{-(m+1)}/Z_\mu$ on an open interval $K$, with $V>0$ convex and $Z_\mu=\int_KV^{-(m+1)}<\infty$. For $s>0$ put $Z(s)=\int_Ke^{-sV}$ and let $\nu_s$ be the log-concave probability measure with density $e^{-sV}/Z(s)$ on $K$. Here $Z(s)<\infty$: at an infinite end of $K$ the convex function $V$ tends to $\infty$ (as $V^{-(m+1)}$ is integrable), hence grows at least linearly. By \eqref{eq:laplace} and Fubini's theorem,
+\begin{equation}\label{eq:gamma-mixture}
+\mu=\int_0^\infty\nu_s\,W(ds),\qquad W(ds)=\frac{s^mZ(s)}{\Gamma(m+1)Z_\mu}\dd s,
+\end{equation}
+and $W$ is a probability measure. For the extremal measure, $W=\gamma_m$ and $\nu_s=E_{s/m}$ (with $V(\xi)=1+\xi/m$), which is Proposition~\ref{prop:gamma-model}. The map $s\mapsto\nu_s$ is weakly continuous (the densities converge pointwise, and Scheff\'e's lemma applies), so the image of $W$ under it is a \Mix\ certificate at every gap $(\alpha,b)$, with value $\int\nu_s([b,\beta))^\delta\,W(ds)$; the same remark applies to the certificates of Lemma~\ref{lem:T} and Proposition~\ref{prop:level}. The natural guess that this value is always at least $\varphi_\kappa(G(b))$ is false.
+
+\begin{proposition}[the naive mixture lemma is false]\label{prop:naive-mixture}
+Let $m=1$ \textup{(}$\kappa=-1$\textup{)}, $V(x)=1+|x|$ on $K=\R$, $\delta=\frac12$ and $b=-2$. Then $G(b)=5/6$, $\varphi_\kappa(G(b))=10/11$, and
+\[
+\int_0^\infty\nu_s([b,\infty))^{1/2}\,W(ds)=\frac{\sqrt2\,(\pi+2)}8<\frac{10}{11}.
+\]
+\end{proposition}
+
+\begin{proof}
+Here $Z_\mu=2\int_0^\infty(1+x)^{-2}\dd x=2$ and $G(-2)=1-\frac12\int_2^\infty(1+x)^{-2}\dd x=\frac56$, so $\varphi_{-1}(\frac56)=(\frac12\cdot\frac65+\frac12)^{-1}=\frac{10}{11}$. Next $Z(s)=2e^{-s}/s$, so $W(ds)=e^{-s}\dd s$, and $\nu_s$ is the Laplace law with density $\frac s2e^{-s|x|}$, so $\nu_s([-2,\infty))=1-\frac12e^{-2s}$. With $y=e^{-s}$ and then $y=\sqrt2\sin\vartheta$,
+\[
+\int_0^\infty\Bigl(1-\frac{e^{-2s}}2\Bigr)^{1/2}e^{-s}\dd s=\int_0^1\Bigl(1-\frac{y^2}2\Bigr)^{1/2}\dd y=\sqrt2\int_0^{\pi/4}\cos^2\vartheta\dd\vartheta=\sqrt2\Bigl(\frac\pi8+\frac14\Bigr)=\frac{\sqrt2(\pi+2)}8 .
+\]
+Finally $\sqrt2(\pi+2)<1.41422\times5.14160<7.2714<80/11$.
+\end{proof}
+
+In this example $p$ is increasing on the gap $J=(-\infty,-2)$, and the certificate $\lambda_{\rm inc}=\mu|_J$ of Proposition~\ref{prop:gap-jensen}(a) gives the better bound $\mu(B')\le\delta\mu(J)=1/12<1/11$. So \eqref{BG} holds here and is reached within \Mixp; only the plain gamma mixture fails.
+
+\begin{remark}[a strengthened mixture lemma also fails; numerical finding]\label{rem:Mprime}
+One may ask whether the gamma certificate reaches \eqref{BG}, that is,
+\[
+\int\nu_s([b,\beta))^\delta\,W(ds)\ge\varphi_\kappa(G(b)),
+\]
+at least when $V$ is nondecreasing on $(b,\beta)$. It does not.
+\begin{enumerate}
+\item[(i)] Let $m=1$, $K=(-\infty,R)$, $V=\max(1,1-x)$, $b=0$ and $\delta=\frac12$. Then $G(0)=R/(1+R)$, $Z(s)=e^{-s}(1/s+R)$, $\nu_s([0,R))=Rs/(1+Rs)$ and $W(ds)=e^{-s}(1+Rs)\dd s/(1+R)$, so the value of the gamma certificate is
+\[
+\frac1{1+R}\int_0^\infty\sqrt{Rs(1+Rs)}\,e^{-s}\dd s=\frac{e^{1/(2R)}K_1(1/(2R))}{2(1+R)},
+\]
+where $K_1$ is the modified Bessel function of the second kind. For $R=5$ this equals $0.9075152\ldots<10/11=\varphi_\kappa(5/6)$, and numerically the inequality fails for every $R\ge3$ that we tested.
+\item[(ii)] Let $m=1$, $K=(-\infty,10)$, $V=\max(1-x,1+x/100)$ and $b=\delta=1/100$. Numerical integration gives the value $0.99883251\ldots$ against $\varphi_\kappa(G(b))=0.99888901\ldots$, a difference of $-5.65\cdot10^{-5}$.
+\end{enumerate}
+In both examples \eqref{BG} is nevertheless reached within \Mixp: in (i) the density is increasing on $J$ (Proposition~\ref{prop:gap-jensen}(a)), and for (ii) see Example~\ref{ex:cap} and Corollary~\ref{cor:halfline}(ii).
+\end{remark}
+
+\section{Gap certificates: duality, and the barrier for positive \texorpdfstring{$\kappa$}{kappa}}\label{sec:certificates}
+
+We keep the setting of Section~\ref{ssec:gap}: $\mu$ is a probability measure on $K=(\alpha,\beta)$, $b\in K$, $J=(\alpha,b)$ and $G(b)=\mu([b,\beta))$.
+
+\subsection{Weak duality}
+
+\begin{proposition}[weak duality]\label{prop:duality}
+Let $f:K\to\R$ be bounded and Borel, with
+\begin{enumerate}
+\item[(D1)] $\int f\dd\rho\ge\rho([b,\beta))^\delta$ for every $\rho\in\LC(K)$;
+\item[(D2)] $\int_y^bf(x)\dd x\ge(1-\delta)(b-y)$ for every $y\in(\alpha,b)$;
+\item[(D3)] $f\ge\one_{[b,\beta)}$ on $K$.
+\end{enumerate}
+Then $\Phi^+(\mu,b)\le\int f\dd\mu$. If $f$ satisfies \textup{(D1)} and \textup{(D3)}, then $\Phi(\mu,b)\le\int f\dd\mu$.
+\end{proposition}
+
+\begin{proof}
+Let $g\ge0$ be nondecreasing and integrable on $J$. For $t>0$ the set $\{g>t\}$ is an interval with right endpoint $b$ and finite length $\ell_t$, and (D2) at its left endpoint (or, if that endpoint is $\alpha$, at points $y\downarrow\alpha$, using that $f$ is bounded) gives $\int_{\{g>t\}}f\ge(1-\delta)\ell_t$. By Fubini's theorem, $\int_Jfg\dd x=\int_0^\infty\int_{\{g>t\}}f\dd x\dd t\ge(1-\delta)\int_Jg\dd x$. Now let $(w,\lambda_{\rm inc},\lambda_0)$ be a certificate. Since $\rho\mapsto\int f\dd\rho$ is Borel and bounded,
+\[
+\int f\dd\mu=\int\Bigl(\int f\dd\rho\Bigr)w(d\rho)+\int f\dd\lambda_{\rm inc}+\int f\dd\lambda_0\ge\int\rho([b,\beta))^\delta\,w(d\rho)+(1-\delta)\lambda_{\rm inc}(J)+\lambda_0([b,\beta)),
+\]
+by (D1), by the previous step, and by (D3) (which gives $f\ge0$ and $f\ge1$ on $[b,\beta)$). Without $\lambda_{\rm inc}$, (D2) is not needed.
+\end{proof}
+
+\begin{corollary}[set duals]\label{cor:setduals}
+For $B'\in\cB_b$ the function $f_{B'}=1-\one_{B'}$ satisfies \textup{(D1)--(D3)}, and Proposition~\ref{prop:duality} with $f=f_{B'}$ is Lemma~\ref{lem:certificate}. Let $\mathcal F$ be the closure, under bounded pointwise convergence, of the set of functions $f_1+h$ with $f_1$ in the convex hull of $\{f_{B'}:B'\in\cB_b\}$ and $h\ge0$ bounded and Borel. If $\mu$ is $\kappa$-concave with a positive density on $K$, then $\int f\dd\mu\ge\varphi_\kappa(G(b))$ for every $f\in\mathcal F$. Hence a proof through Proposition~\ref{prop:duality} that no certificate reaches \eqref{BG} at $(\mu,b)$ needs a dual function outside $\mathcal F$.
+\end{corollary}
+
+\begin{proof}
+(D1) is Lemma~\ref{lem:facts}(a), (D2) holds because $\int_y^bf_{B'}=(b-y)-|B'\cap[y,b]|$, and (D3) holds because $B'\subset J$. For $\kappa$-concave $\mu$ with a positive density, \eqref{BG} holds: the core of $K\setminus B'$ contains $[b,\beta)$ (proof of Lemma~\ref{lem:facts}(a)), $G(b)>0$, and Theorem~\ref{thm:BN} applies. So $\int f_{B'}\dd\mu=1-\mu(B')\ge\varphi_\kappa(G(b))$. This persists under convex combinations, under adding $h\ge0$, and under bounded pointwise limits, by dominated convergence.
+\end{proof}
+
+\begin{proposition}[reduction of (D1) to log-affine pieces]\label{prop:FG}
+Let $\alpha,\beta$ be finite, and let $f:[\alpha,\beta]\to[0,\infty)$ be bounded and lower semicontinuous with $f\ge1$ on $[b,\beta]$. Then $f|_K$ satisfies \textup{(D1)} if and only if $\int f\dd\rho\ge\rho([b,\beta])^\delta$ for every probability measure $\rho$ with density proportional to $e^{ax}$ \textup{(}$a\in\R$\textup{)} on a segment $[s,t]\subset[\alpha,\beta]$ with $s<b<t$.
+\end{proposition}
+
+We use the following case ($n=1$, $s=0$ in their notation) of a theorem of Fradelizi and Gu\'edon \cite[Theorem~2]{FGu}: \emph{let $C\subset\R$ be a compact interval, $h:C\to\R$ upper semicontinuous, $P_h$ the set of log-concave probability measures $\rho$ with $\rho(C)=1$ and $\int h\dd\rho\ge0$, and $\Psi$ a convex upper semicontinuous function on $P_h$ \textup{(}weak topology\textup{)}. If $P_h\ne\emptyset$, then $\sup_{P_h}\Psi$ is achieved at a Dirac mass $\delta_x$ with $h(x)\ge0$, or at a probability measure with density proportional to $e^{ax}$ on a segment $[s,t]\subset C$, $s<t$, with $\int h\dd\rho=0$.}
+
+\begin{proof}[Proof of Proposition~\ref{prop:FG}]
+The measures in the statement belong to $\LC(K)$, which gives necessity. For sufficiency fix $u\in(0,1]$ and apply the theorem with $C=[\alpha,\beta]$, $h=\one_{[b,\beta]}-u$ (upper semicontinuous) and $\Psi(\rho)=-\int f\dd\rho$, which is affine and upper semicontinuous because $f$ is lower semicontinuous and bounded below. Since $\delta_b\in P_h$, a minimizer $\rho^*$ of $\int f\dd\rho$ over $P_h$ exists and is either $\delta_x$ with $x\ge b$, where $\int f\dd\rho^*=f(x)\ge1\ge u^\delta$, or a log-affine probability on $[s,t]$ with $\rho^*([b,\beta])=u>0$. In the second case $t>b$; if $s\ge b$ then $\int f\dd\rho^*\ge1$, and if $s<b<t$ the hypothesis gives $\int f\dd\rho^*\ge u^\delta$. So $\int f\dd\rho\ge u^\delta$ whenever $\rho$ is log-concave on $[\alpha,\beta]$ with $\rho([b,\beta])\ge u$. For $\rho\in\LC(K)$ take $u=\rho([b,\beta))$; the case $u=0$ is trivial since $f\ge0$.
+\end{proof}
+
+So (D1) reduces to a three-parameter family of pieces $(s,t,a)$, for which $\int f\dd\rho$ is explicit when $f$ is piecewise constant (after replacing $f$ by its lower semicontinuous regularization). This is how the numerical upper bounds of Section~\ref{sec:numerics} are computed; since $a$ ranges over $\R$, a finite search does not certify (D1).
+
+\subsection{The extremal measures}
+
+\begin{proposition}[$\kappa<0$: the gamma certificate is optimal]\label{prop:gamma-opt}
+Let $\kappa=-1/m<0$, $\mu=\nu_\kappa$ on $K=(0,\infty)$ and $b>0$. Then $\Phi(\nu_\kappa,b)=\Phi^+(\nu_\kappa,b)=\varphi_\kappa(S(b))=S(\delta b)$, attained by the certificate of Proposition~\ref{prop:gamma-model}(b).
+\end{proposition}
+
+\begin{proof}
+The set $B'_0=(0,\delta b]$ belongs to $\cB_b$, since $|B'_0\cap[y,b]|=(\delta b-y)_+\le\delta(b-y)$. By Lemma~\ref{lem:certificate}, every certificate has value at most $1-\nu_\kappa(B'_0)=S(\delta b)$, and Proposition~\ref{prop:gamma-model}(b) attains it.
+\end{proof}
+
+\begin{proposition}[gap-level Jensen barrier]\label{prop:gap-jensen}
+For every probability measure $\mu$ on $K$, every $b\in K$ and every \Mix\ certificate, $\val\le G(b)^\delta$. Hence $\Phi(\mu,b)\le G(b)^\delta<\varphi_\kappa(G(b))$ if $\kappa>0$ and $0<G(b)<1$. Moreover, let $\mu$ have a density $p$.
+\begin{enumerate}
+\item[(a)] If $p$ is nondecreasing on $J$, the certificate $\lambda_{\rm inc}=\mu|_J$, $\lambda_0=\mu|_{[b,\beta)}$, $w=0$ has value $1-\delta\mu(J)=\varphi_1(G(b))\ge\varphi_\kappa(G(b))$ for every $\kappa\le1$.
+\item[(b)] If $p$ is nonincreasing on $J$, every \Mixp\ certificate satisfies $\val\le(1-\delta)\ell_{\max}+(1-\ell_{\max})^{1-\delta}G(b)^\delta$, where $\ell_{\max}=\min(p(b-)|J|,\mu(J))$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $(w,\lambda_{\rm inc},\lambda_0)$ be a certificate, $\ell=\lambda_{\rm inc}(J)$, $W_0=w(\LC(K))$, $L=\lambda_0(K)$, $X=\int\rho([b,\beta))\,w(d\rho)$ and $Y=\lambda_0([b,\beta))$, so that $W_0+L=1-\ell$ and $X+Y=G(b)$. By Jensen's inequality, $\int\rho([b,\beta))^\delta w(d\rho)\le W_0^{1-\delta}X^\delta$, and $Y=Y^{1-\delta}Y^\delta\le L^{1-\delta}Y^\delta$. By H\"older's inequality for two terms, $W_0^{1-\delta}X^\delta+L^{1-\delta}Y^\delta\le(W_0+L)^{1-\delta}(X+Y)^\delta$. Hence
+\begin{equation}\label{eq:holder-bound}
+\val\le(1-\delta)\ell+(1-\ell)^{1-\delta}G(b)^\delta .
+\end{equation}
+For \Mix\ certificates $\ell=0$, which gives the first claim, and the strict inequality is Lemma~\ref{lem:means}(b). (a) The value is $(1-\delta)\mu(J)+G(b)=1-\delta(1-G(b))$, and Lemma~\ref{lem:means}(b) applies. (b) The derivative of the right side of \eqref{eq:holder-bound} in $\ell$ is $(1-\delta)(1-(G(b)/(1-\ell))^\delta)\ge0$, because $G(b)\le1-\ell$. If $g$ is the nondecreasing density of $\lambda_{\rm inc}$, then $g\le p$ almost everywhere, so for $x<y<b$ we get $g(x)\le g(y)\le p(y)$ for almost every such $y$, hence $g\le p(b-)$ on $J$. Therefore $\ell\le\ell_{\max}$.
+\end{proof}
+
+For the extremal measure with $\kappa=\frac12$ on $(0,2)$ (density $1-x/2$), $b=1$ and $\delta=\frac12$, we have $G(b)=\frac14$, $\varphi_{1/2}(\frac14)=\frac9{16}=0.5625$, $G(b)^\delta=0.5$ and $\ell_{\max}=\frac12$, and the bound in (b) is $0.25+0.5^{1/2}\cdot0.5=0.6036\ldots>0.5625$. So Proposition~\ref{prop:gap-jensen} does not decide this case; Theorem~\ref{thm:main-barrier} does.
+
+\subsection{The barrier for positive \texorpdfstring{$\kappa$}{kappa}}
+
+\begin{theorem}\label{thm:main-barrier}
+Let $0<\kappa<1$, $c=1/\kappa$, $K=(0,c)$, $\mu=\nu_\kappa$, $b\in(0,c)$ and $B'_0=(0,\delta b]$.
+\begin{enumerate}
+\item[(a)] $B'_0\in\cB_b$ and $\nu_\kappa(B'_0)=\chi_\kappa(\nu_\kappa(J))$: \eqref{BG} holds with equality at $B'_0$.
+\item[(b)] Every \Mixp\ certificate for $(\nu_\kappa,b)$ has value strictly smaller than $\varphi_\kappa(S(b))$.
+\item[(c)] The supremum $\Phi^+(\nu_\kappa,b)$ is attained. Hence $\Phi^+(\nu_\kappa,b)<\varphi_\kappa(S(b))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) $B'_0\in\cB_b$ as in the proof of Proposition~\ref{prop:gamma-opt}, and $\nu_\kappa(B'_0)=1-S(\delta b)=1-\varphi_\kappa(S(b))$ by Lemma~\ref{lem:model}(a).
+
+(b) Let $(w,\lambda_{\rm inc},\lambda_0)$ be a certificate. Evaluating $\nu_\kappa=\int\rho\,w(d\rho)+\lambda_{\rm inc}+\lambda_0$ on $(\delta b,c)$ and subtracting the value,
+\begin{equation}\label{eq:deficit}
+S(\delta b)-\val=\int\bigl[\rho((\delta b,c))-\rho([b,c))^\delta\bigr]w(d\rho)+\bigl[\delta\lambda_{\rm inc}(J)-\lambda_{\rm inc}((0,\delta b])\bigr]+\lambda_0((\delta b,b)).
+\end{equation}
+The first bracket is nonnegative by Lemma~\ref{lem:equality}, the second by Lemma~\ref{lem:facts}(b) applied to $B'_0$, and the third term trivially. So $\val\le S(\delta b)=\varphi_\kappa(S(b))$. Suppose that $\val=\varphi_\kappa(S(b))$. Then all three terms vanish. By Lemma~\ref{lem:equality}, $w$-almost every $\rho$ satisfies $\rho((0,\delta b])=1$ or $\rho([b,c))=1$, hence $\rho((\delta b,b))=0$; and $\lambda_0((\delta b,b))=0$. Therefore $\nu_\kappa$ and $\lambda_{\rm inc}$ coincide on $(\delta b,b)$, so the nondecreasing density $g$ of $\lambda_{\rm inc}$ equals $p_\kappa$ almost everywhere on $(\delta b,b)$. Choosing $\delta b<x_1<x_2<b$ with $g(x_i)=p_\kappa(x_i)$ gives $p_\kappa(x_1)\le p_\kappa(x_2)$, which contradicts the strict decrease of $p_\kappa$ (Lemma~\ref{lem:model}).
+
+(c) Let $\cP$ be the space of Borel probability measures on $[0,c]$ with the weak topology (compact and metrizable), and $\overline{\LC}\subset\cP$ the set of log-concave probability measures supported in $[0,c]$, Dirac masses included; $\overline{\LC}$ is closed by Lemma~\ref{lem:closed}. The inclusion $\LC(K)\to\cP$ is a homeomorphism onto its image: if $\rho_k,\rho\in\LC(K)$ and $\rho_k\to\rho$ in $\cP$, then by the portmanteau theorem the sequence $(\rho_k)$ is tight in $K$ (for a compact interval $C\subset K$ with $\rho(C)>1-\eps$ and an open interval $O\supset C$ with $\operatorname{cl}O\subset K$, $\liminf\rho_k(O)\ge\rho(O)>1-\eps$), so every subsequence has a further subsequence converging in the weak topology of measures on $K$, necessarily to $\rho$. We may therefore regard the measures $w$ of certificates as finite Borel measures on $\overline{\LC}$ that are concentrated on $\LC(K)$.
+
+Let $(w_k,\lambda_{{\rm inc},k},\lambda_{0,k})$ be certificates whose values tend to $\Phi^+=\Phi^+(\nu_\kappa,b)$. All masses are at most $1$. By Prokhorov's theorem we may assume that $w_k\to w$ weakly, as finite measures on the compact metrizable space $\overline{\LC}$. The densities $g_k$ of $\lambda_{{\rm inc},k}$ are nondecreasing and, after modification on null sets, satisfy $0\le g_k\le\sup p_\kappa=1$ on $J$; by Helly's selection theorem we may assume $g_k\to g$ pointwise on $J$, with $g$ nondecreasing, and then $\lambda_{{\rm inc},k}\to\lambda_{\rm inc}=g\dd x$ in total variation, by dominated convergence on the bounded interval $J$. For $\phi\in C([0,c])$ the map $\rho\mapsto\int\phi\dd\rho$ is continuous on $\overline{\LC}$, so $\int\rho\,w_k(d\rho)\to\int\rho\,w(d\rho)$ weakly as measures on $[0,c]$. Hence $\lambda_{0,k}=\nu_\kappa-\int\rho\,w_k(d\rho)-\lambda_{{\rm inc},k}$ converges weakly to $\lambda_0:=\nu_\kappa-\int\rho\,w(d\rho)-\lambda_{\rm inc}$, which is therefore a nonnegative measure; moreover $\lambda_0\le\nu_\kappa$ and $\int\rho\,w(d\rho)\le\nu_\kappa$. In particular $\int\rho(\{0,c\})\,w(d\rho)\le\nu_\kappa(\{0,c\})=0$, so $w$-almost every $\rho$ gives no mass to $\{0,c\}$, i.e.\ lies in $\LC(K)$. Thus $(w,\lambda_{\rm inc},\lambda_0)$ is a certificate.
+
+The function $\Lambda(\rho)=\rho([b,c])^\delta$ is bounded and upper semicontinuous on $\overline{\LC}$ (portmanteau theorem for the closed set $[b,c]$), and equals $\rho([b,c))^\delta$ on $\LC(K)$. For weakly convergent finite measures and a bounded upper semicontinuous function, $\limsup_k\int\Lambda\dd w_k\le\int\Lambda\dd w$ (write $\Lambda$ as the decreasing limit of bounded continuous functions). Further $\lambda_{{\rm inc},k}(J)\to\lambda_{\rm inc}(J)$, and $\lambda_{0,k}([b,c])\to\lambda_0([b,c])$ because $\lambda_0(\{b\})\le\nu_\kappa(\{b\})=0$. Since $\lambda_{0,k}$ and $\lambda_0$ have no atom at $c$, we obtain $\Phi^+=\lim_k\val(w_k,\lambda_{{\rm inc},k},\lambda_{0,k})\le\val(w,\lambda_{\rm inc},\lambda_0)\le\Phi^+$. So the supremum is attained, and it is smaller than $\varphi_\kappa(S(b))$ by (b).
+\end{proof}
+
+\begin{corollary}[the cone]\label{cor:cone}
+Let $n\ge2$, $\kappa=1/n$, and let $C_n$ and $A=C_n\cap\{x>\delta b\}$, $0<b<n$, be as in Lemma~\ref{lem:model}(c). Then \textup{(1.3)} holds with equality for $A$. The marginal set $E=(\delta b,n)$ has core $[b,n)$ and left gap $J=(0,b)$ with $J\setminus E=B'_0$, and no \Mixp\ certificate for the marginal $\nu_{1/n}$ at this gap reaches \textup{(BG$_{1/n}$)}; the best certificate exists and is strictly weaker. By Remark~\ref{rem:extensions}(c), the same holds for certificates whose pieces are $n$-dimensional log-concave measures on convex subsets of $C_n$, applied to the cylinder set $A$.
+\end{corollary}
+
+\begin{proof}
+The equality is the discussion after Lemma~\ref{lem:model}. By Lemma~\ref{lem:model}(b), $E_\delta=[b,n)$, which is relatively closed in $K=(0,n)$, so the closed core is $[b,n)$, its only gap is $J$, and $J\setminus E=(0,\delta b]$. Theorem~\ref{thm:main-barrier} applies.
+\end{proof}
+
+\begin{remark}[extensions of Theorem~\ref{thm:main-barrier}]\label{rem:extensions}
+(a) \emph{The boundary case $\kappa=1$.} The extremal measure is uniform on $(0,1)$, and the certificate $\lambda_{\rm inc}=\mu|_J$, $\lambda_0=\mu|_{[b,1)}$ reaches \eqref{BG} with equality; this is consistent with the proof of (b), where the contradiction came from the strict decrease of $p_\kappa$. For $\kappa\le0$ the extremal measure lives on a half-line and exponential pieces are tight (Proposition~\ref{prop:gamma-opt}); the obstruction in Lemma~\ref{lem:equality} is exactly $c<\infty$.
+
+(b) \emph{Pieces with their own parameter.} Suppose that each piece $\rho\in\LC(K)$ with support interval $(s,t)$ may use \eqref{LC} at its own parameter $\delta'\in(0,1)$ (chosen measurably), together with the part of the $\delta'$-core of $(K\setminus B')\cap(s,t)$ relative to $(s,t)$ that is guaranteed for all $B'\in\cB_b$. For $s<b$ and $\delta'\le\delta$ this part is $[b',t)$ with $b'=s+(\delta/\delta')(b-s)\ge b$ (the set $(s,s+\delta(b-s))\in\cB_b$ shows that nothing more is guaranteed), so the piece contributes the bound $\rho(B')\le1-\rho([b',c))^{\delta'}$; for $\delta'\ge\delta$ the guaranteed part is $[b,t)$ and the bound $1-\rho([b,c))^{\delta'}$ is weaker than for $\delta'=\delta$. Then part (b) of Theorem~\ref{thm:main-barrier} still holds. Indeed, the identity \eqref{eq:deficit} holds with the first bracket replaced by $\rho((\delta b,c))-\rho([b',c))^{\delta'}$, which is nonnegative because the bound is valid at $B'_0$. If it vanishes and $s<\delta b$, let $T(x)=\rho((x,\infty))$ and $x^*=\delta b+(1-\delta)s=\delta'b'+(1-\delta')s\ge\delta b$; by Lemma~\ref{lem:tails}, $T(\delta b)\ge T(x^*)\ge T(b')^{\delta'}T(s)^{1-\delta'}=T(b')^{\delta'}$, so equality forces $T(b')=0$ (then $\rho((0,\delta b])=1$) or $\log T$ affine on $[s,b']$, and the argument of Lemma~\ref{lem:equality} leaves only $\rho([b',c))=1$. If $\delta b\le s<b$, then $\rho(B'_0)=0$ and equality forces $\rho([b',c))=1$. For $\delta'\ge\delta$ equality forces equality in Lemma~\ref{lem:equality} and $\rho([b,c))\in\{0,1\}$. Pieces with $s\ge b$ and Dirac masses are as before. So again $w$-almost every piece gives no mass to $(\delta b,b)$, and the proof concludes as before. We do not claim attainment (part (c)) for this extended class.
+
+(c) \emph{$n$-dimensional pieces for cylinder sets.} Let $\widetilde K\subset\R^N$ be convex, $P$ affine with $P(\widetilde K)=K$, and $K_\theta\subset\widetilde K$ convex. By Lemma~\ref{lem:cylinder}(a) applied to $K_\theta$ and the interval $P(K_\theta)$, the core of $(\widetilde K\cap P^{-1}(E))\cap K_\theta$ relative to $K_\theta$ is the cylinder over the core of $E\cap P(K_\theta)$ relative to $P(K_\theta)$. So \eqref{LC} for a log-concave piece on $K_\theta$, applied to a cylinder set, is \eqref{LC} for its marginal, a measure in $\LC(K)$ supported on a subinterval, with the relative core: this is covered by (b).
+
+(d) \emph{Coverings are degenerate.} If one allowed $\mu|_J\le\int\rho\,w(d\rho)+\lambda_{\rm inc}+\lambda_0$ instead of a decomposition of $\mu$, then at the extremal measure the choice $\lambda_{\rm inc}=p_\kappa(\delta b)\one_J\dd x$ and $\lambda_0=(p_\kappa-p_\kappa(\delta b))_+\one_J\dd x$ would give, for every $B'\in\cB_b$, $\nu_\kappa(B')\le\lambda_0(J)+\delta\lambda_{\rm inc}(J)=\nu_\kappa((0,\delta b])-\delta bp_\kappa(\delta b)+\delta bp_\kappa(\delta b)=\chi_\kappa(\nu_\kappa(J))$, the sharp bound, without any use of \eqref{LC}. This is the reason for requiring decompositions of $\mu$.
+\end{remark}
+
+\begin{remark}[fairness of the class \Mixp]\label{rem:fairness}
+(1) \Mixp\ formalizes ``the analytic input at a gap is \eqref{LC}'' in its linear, $B'$-uniform form: the decomposition may depend on $(\mu,b,\delta)$, pieces may live on subintervals, use their own $\delta'$ (Remark~\ref{rem:extensions}(b)) and be $n$-dimensional for cylinder sets (Remark~\ref{rem:extensions}(c)), the elementary monotone bound is included, and limits of \Mixp\ certificates are covered (Theorem~\ref{thm:main-barrier}(c)).
+
+(2) Three natural enlargements contain trivially complete arguments, so no negative result of this kind can hold for them.
+\begin{enumerate}
+\item[(i)] Coverings, Remark~\ref{rem:extensions}(d).
+\item[(ii)] \emph{The premises used together with the fact that $B'$ is a set.} The premises at the gap are $\rho(B')\le1-\rho([b,\beta))^\delta$ for log-concave probability measures $\rho$ with $t\rho\le\mu$ for some $t>0$, and $\lambda(B')\le\delta\lambda(J)$ for measures $\lambda\le\mu|_J$ with nondecreasing density. If $\mu$ has a continuous positive density $p$, the choice $\lambda=\gamma\one_{(y,b)}\dd x$ with $0<\gamma\le\inf_{(y,b)}p$ shows that a Borel set $B'\subset J$ satisfies the second family of premises if and only if $B'\in\cB_b$, and every $B'\in\cB_b$ satisfies the first family by Lemma~\ref{lem:facts}(a). So the best bound derivable from the premises for sets is $\sup_{B'\in\cB_b}\mu(B')$, which is \eqref{BG} itself; at the extremal measure it equals $1-\varphi_\kappa(S(b))$, which by Theorem~\ref{thm:main-barrier} is strictly smaller than $1-\Phi^+$. In contrast, a \Mixp\ certificate uses the premises linearly with nonnegative multipliers. Its bound $\int h\dd\mu\le1-\val$ holds for every bounded Borel function $h\le1$ with $h\le0$ on $[b,\beta)$, $\int h\dd\rho\le1-\rho([b,\beta))^\delta$ for $\rho\in\LC(K)$ and $\int_y^bh\le\delta(b-y)$ for $y\in(\alpha,b)$; with $f=1-h$ these are (D1)--(D3), and Proposition~\ref{prop:duality} is the corresponding weak duality. We do not claim that Theorem~\ref{thm:main-barrier} covers nonlinear combinations of the premises.
+\item[(iii)] \emph{Decompositions adapted to the specific set, with relative cores of that set.} For $0<\kappa\le1$ these are tautological. Let $A=K\setminus B'$ be a finite union of intervals and decompose $\nu_\kappa$ into its normalized restrictions to the components of $A$ and of $B'$; they are log-concave because $\log p_\kappa=(1/\kappa-1)\log(1-\kappa\xi)$ is concave. A piece on a component $I$ of $A$ has relative core $I$, so \eqref{LC} gives $\rho(A)\ge1$, and the pieces on components of $B'$ get the trivial bound. The resulting bound is exactly $\nu_\kappa(A)$. So excluding such decompositions is not a weakness of Theorem~\ref{thm:main-barrier}: they are not derivations at all.
+\end{enumerate}
+
+(3) Theorem~\ref{thm:main-barrier} does not exclude the mechanisms listed in Section~\ref{ssec:not-excluded}: \eqref{LC} applied to sets other than $K\setminus B'$ cut to subintervals (other parameters $\delta''$ at the same gap, iterated cores, several gaps at once), tensorization, nonlinear operations on the measure, and for $n\ge2$ non-cylindrical subsets of the cone, such as homothetic copies of $A$ with respect to the apex.
+\end{remark}
+
+\section{Gap certificates for negative \texorpdfstring{$\kappa$}{kappa}}\label{sec:negative}
+
+Throughout this section $\kappa=-1/m<0$, and, unless said otherwise, $\mu$ is a $\kappa$-concave probability measure with density $p=V^{-(m+1)}$ on $K=(\alpha,\beta)$, where $V>0$ is convex (the normalization is absorbed into $V$); $b\in K$, $J=(\alpha,b)$ and $G(b)=\mu([b,\beta))$. Since $V$ is convex, there is $x_m\in[\alpha,\beta]$ such that $p$ is nondecreasing on $(\alpha,x_m)\cap K$ and nonincreasing on $(x_m,\beta)\cap K$. If $b\le x_m$, then $p$ is nondecreasing on $J$ and Proposition~\ref{prop:gap-jensen}(a) gives a certificate that reaches \eqref{BG}. The case $b>x_m$ is the interesting one.
+
+\subsection{Combining the monotone part with a remainder}
+
+\begin{lemma}[combination]\label{lem:combination}
+Let $-\infty<\kappa\le1$ and let $\mu$ be any probability measure on $K$. Suppose that $\mu=\lambda_{\rm inc}+\nu$, where $\lambda_{\rm inc}$ is a measure on $J$ with a nondecreasing density and $\nu\ge0$ satisfies $\nu([b,\beta))=G(b)$ and $r:=\nu(K)>0$, and suppose that
+\begin{equation}\label{eq:remainder}
+\nu(B')\le r-M_\kappa(G(b),r;\delta)=r\,\chi_\kappa(\nu(J)/r)\qquad\text{for every }B'\in\cB_b,
+\end{equation}
+that is, $\nu/r$ satisfies \eqref{BG}. Then $\mu$ satisfies \eqref{BG}.
+\end{lemma}
+
+\begin{proof}
+Put $\ell=\lambda_{\rm inc}(J)=1-r$ and $G=G(b)\le r$. By Lemma~\ref{lem:facts}(b) and \eqref{eq:remainder}, $\mu(B')\le\delta\ell+r-M_\kappa(G,r;\delta)$, and it suffices to show $M_\kappa(G,1;\delta)-M_\kappa(G,r;\delta)\le(1-\delta)(1-r)$. If $G=0$, the left side is $0$ for $\kappa\le0$ and $(1-\delta)^{1/\kappa}(1-r)\le(1-\delta)(1-r)$ for $\kappa>0$. If $G>0$, then by Lemma~\ref{lem:means}(a) the function $t\mapsto M_\kappa(G,t;\delta)$ is concave with derivative $(1-\delta)(M_\kappa(G,t;\delta)/t)^{1-\kappa}$, so the left side is at most $(1-\delta)(M_\kappa(G,r;\delta)/r)^{1-\kappa}(1-r)\le(1-\delta)(1-r)$, because $M_\kappa(G,r;\delta)\le\max(G,r)=r$.
+\end{proof}
+
+The monotone part and the remainder share the whole gap; only the measure is split, and the comparison with $\chi_\kappa$ is made once. Bounds of the form \eqref{eq:remainder} for several parts of $\mu$ cannot simply be added: the perspective $(r,v)\mapsto r\chi_\kappa(v/r)$ is convex and positively homogeneous, hence subadditive, so the sum of the individual bounds is weaker than \eqref{BG} for the sum. Lemma~\ref{lem:combination} uses that the bound $\delta\ell$ of the monotone part is linear.
+
+\subsection{A transport decomposition}
+
+\begin{lemma}[transport decomposition]\label{lem:T}
+Let $\nu$ be a probability measure on $K=(\alpha,\beta)$ with a continuous positive density $q$, and let $G_\nu(x)=\nu((x,\beta))$ and $\Psi=G_\nu^{-1/m}:K\to(1,\infty)$. Assume that $\Psi$ is convex and that $\Psi'$ is log-concave on $K$. For $s>0$ let $\rho_s$ be the probability measure on $K$ with tail $\rho_s((x,\beta))=\exp(-s(\Psi(x)-1))$. Then each $\rho_s$ is log-concave, $\nu=\int\rho_s\,\gamma_m(ds)$, and for every $b\in K$ and $B'\in\cB_b$
+\[
+\nu(B')\le\int\bigl(1-\rho_s([b,\beta))^\delta\bigr)\gamma_m(ds)=1-\varphi_\kappa(G_\nu(b))=\chi_\kappa(\nu((\alpha,b))).
+\]
+So the image of $\gamma_m$ under $s\mapsto\rho_s$ is a \Mix\ certificate that reaches \eqref{BG} for $\nu$ at every $b$, with equality.
+\end{lemma}
+
+\begin{proof}
+The function $\Psi$ is $C^1$ and increases from $1$ (as $x\to\alpha$) to $\infty$ (as $x\to\beta$), with $\Psi'=\frac1m qG_\nu^{-1/m-1}>0$. So $\rho_s$ is a probability measure on $K$ with density $s\Psi'e^{-s(\Psi-1)}$, which is log-concave because $\Psi'$ is log-concave and $\Psi$ is convex. By \eqref{eq:laplace} with $\theta=\Psi(x)-1$, $\int\rho_s((x,\beta))\,\gamma_m(ds)=\Psi(x)^{-m}=G_\nu(x)$ for every $x\in K$, so the mixture equals $\nu$. Lemma~\ref{lem:facts}(a) for each $\rho_s$, integration and \eqref{eq:laplace} give $\nu(B')\le1-\int e^{-s\delta(\Psi(b)-1)}\gamma_m(ds)=1-(\delta G_\nu(b)^{-1/m}+1-\delta)^{-m}=1-\varphi_\kappa(G_\nu(b))$.
+\end{proof}
+
+\begin{remark}[on Lemma~\ref{lem:T}]\label{rem:T}
+(a) If $\nu$ is $\kappa$-concave, $\Psi=G_\nu^\kappa$ is automatically convex: $t(x,\beta)+(1-t)(y,\beta)=(tx+(1-t)y,\beta)$, so $G_\nu(tx+(1-t)y)\ge M_\kappa(G_\nu(x),G_\nu(y);t)$, which for $\kappa<0$ says that $G_\nu^\kappa$ is convex. Only the log-concavity of $\Psi'$ is an extra hypothesis.
+
+(b) \emph{Tail-variable form.} Let $q$ be $C^2$, and write $I(u)=q(G_\nu^{-1}(u))$ and $j(u)=I(u)/u^{1-\kappa}$ for $u\in(0,1)$. Since $d/dx=-I(u)\,d/du$ at $u=G_\nu(x)$, one finds $\Psi'(x)=j(u)/m$ and $(\log\Psi')''(x)=I(u)\,(u^{1-\kappa}j'(u))'$. So $\Psi'$ is log-concave if and only if $u\mapsto u^{1-\kappa}j'(u)$ is nonincreasing on $(0,1)$. By the same computation applied to Borell's criterion of Lemma~\ref{lem:borell}, $\nu$ is $\kappa$-concave if and only if $I^{1/(1-\kappa)}$ is concave on $(0,1)$. For the extremal measure $I(u)=u^{1-\kappa}$ and $j\equiv1$.
+
+(c) \emph{Lemma~\ref{lem:T} goes beyond monotone densities.} Let $M>1-\kappa$ and $I(u)=u^{1-\kappa}(1+M(1-u))$, and define $\nu$ on $(0,\infty)$ by $G_\nu^{-1}(u)=\int_u^1dv/I(v)$ (the integral diverges as $u\to0$ because $1-\kappa>1$). With $g(u)=(1+M(1-u))^{1/(1-\kappa)}$ we have $I^{1/(1-\kappa)}=ug$ and $(ug)''=2g'+ug''<0$, since $g'<0$ and $g''<0$; so $\nu$ is $\kappa$-concave. Moreover $u^{1-\kappa}j'(u)=-Mu^{1-\kappa}$ is decreasing, so Lemma~\ref{lem:T} applies, while the density increases near $0$ because $q'(0)=-I'(1)I(1)=M-(1-\kappa)>0$.
+
+(d) \emph{Limits of Lemma~\ref{lem:T}.} If $\alpha=-\infty$ and the left tail is of power type, $I(u)=c(1-u)^\gamma(1+o(1))$ and $I'(u)=-c\gamma(1-u)^{\gamma-1}(1+o(1))$ as $u\to1$ with $\gamma=1-\kappa>1$ (as for $V$ affine near $-\infty$), then $u^{1-\kappa}j'(u)=-c\gamma(1-u)^{\gamma-1}(1+o(1))$ increases to $0$ near $u=1$, and $\Psi'$ is not log-concave. If $\beta<\infty$ and $q$ extends to a $C^2$ function near $\beta$ with $q(\beta)>0$ (a truncated measure), then $(\log\Psi')''=(\log q)''+(1+1/m)(q'/G_\nu+q^2/G_\nu^2)\to+\infty$ as $x\to\beta$, and again $\Psi'$ is not log-concave. Both examples of Remark~\ref{rem:Mprime} have both features.
+
+(e) Lemma~\ref{lem:T} and the monotone part do not combine directly through Lemma~\ref{lem:combination}: if $\lambda_{\rm inc}\ne0$, the density of the remainder jumps up at $b$, and then $\Psi'$ of the remainder is not log-concave.
+
+(f) The measures $\rho_s$ are the images of the exponential laws $E_{s/m}$ of Proposition~\ref{prop:gamma-model} under the increasing map $G_\nu^{-1}\circ S$, which pushes $\nu_\kappa$ to $\nu$. The hypothesis of Lemma~\ref{lem:T} says exactly that these images are log-concave. The gamma mixture \eqref{eq:gamma-mixture} uses the measures proportional to $e^{-sV}$ instead, which are log-concave for free but do not transfer the tails exactly.
+\end{remark}
+
+\subsection{Level splitting}
+
+For $c>0$ let $\psi_c(v)=(v^{-(m+1)}-c)^{-1/(m+1)}$ for $0<v<c^{-1/(m+1)}$, and let $\psi_0(v)=v$.
+
+\begin{proposition}[level splitting]\label{prop:level}
+Assume $x_m<b$, let $0\le c\le p(b)$, and let $K_c=\{x\in K:p(x)>c\}$, an open interval \textup{(}possibly empty\textup{)}. Then
+\[
+\mu=\lambda_{\rm inc}+\lambda_0+\nu_c,\qquad\lambda_{\rm inc}=\min(p,c)\one_J\dd x,\quad\lambda_0=\min(p,c)\one_{[b,\beta)}\dd x,\quad\nu_c=(p-c)_+\dd x,
+\]
+where $\lambda_{\rm inc}$ has a nondecreasing density on $J$, and $\nu_c=V_c^{-(m+1)}\dd x$ on $K_c$ with $V_c=\psi_c\circ V$ positive and convex on $K_c$. Hence $\nu_c=\int\rho_{c,s}\,W_c(ds)$, where $\rho_{c,s}$ is the log-concave probability measure with density proportional to $e^{-sV_c}$ on $K_c$, $Z_c(s)=\int_{K_c}e^{-sV_c}$ and $W_c(ds)=\Gamma(m+1)^{-1}s^mZ_c(s)\dd s$. This is a \Mixp\ certificate with value
+\[
+\val(c)=(1-\delta)\lambda_{\rm inc}(J)+\lambda_0([b,\beta))+\int\rho_{c,s}([b,\beta))^\delta\,W_c(ds).
+\]
+For $c=0$ it is the gamma mixture \eqref{eq:gamma-mixture}. For $c=p(b)$, $\nu_c$ lives in $J$ and
+\[
+\val(p(b))=1-\delta\mu(J)-(1-\delta)\int_J(p-p(b))_+\dd x .
+\]
+\end{proposition}
+
+\begin{proof}
+On $(\alpha,x_m)$ the density $p$ is nondecreasing, so $\min(p,c)$ is nondecreasing and at most $c$ there; on $[x_m,b)$ we have $p\ge p(b)\ge c$, so $\min(p,c)=c$. Hence $\min(p,c)$ is nondecreasing on $J$. The set $K_c$ is an open interval because $p$ is continuous and unimodal. For $c>0$, $\psi_c'(v)=(1-cv^{m+1})^{-(m+2)/(m+1)}$ is positive and increasing on $(0,c^{-1/(m+1)})$, so $\psi_c$ is convex and increasing there, and $V_c=\psi_c\circ V$ is convex on $K_c=\{V<c^{-1/(m+1)}\}$; moreover $\psi_c(V)^{-(m+1)}=V^{-(m+1)}-c=p-c$. The mixture identity follows from \eqref{eq:laplace} and Fubini's theorem as for \eqref{eq:gamma-mixture}; here $Z_c(s)<\infty$ for $s>0$ because $K_c$ is bounded if $c>0$ (as $c|K_c|\le\mu(K_c)\le1$) and $V$ grows at least linearly at an infinite end of $K$ if $c=0$. Lemma~\ref{lem:certificate} applies since $\lambda_0(J)=0$. For $c=p(b)$: $p\le p(b)$ on $[b,\beta)$ because $p$ is nonincreasing on $(x_m,\beta)$, so $\nu_c([b,\beta))=0$, $\lambda_0([b,\beta))=G(b)$ and $\lambda_{\rm inc}(J)=\mu(J)-\int_J(p-p(b))_+$; and $G(b)=1-\mu(J)$.
+\end{proof}
+
+The layer of height $c$ to the right of $b$ goes to the neutral part $\lambda_0$, and this removes the jump of Remark~\ref{rem:T}(e): $\nu_c$ is again $\kappa$-concave, so the gamma mixture applies to it.
+
+\begin{corollary}[small cap]\label{cor:cap}
+Assume $x_m<b$. If $(1-\delta)\int_J(p-p(b))_+\dd x\le1-\delta\mu(J)-\varphi_\kappa(G(b))$, then the certificate of Proposition~\ref{prop:level} with $c=p(b)$ reaches \eqref{BG}.
+\end{corollary}
+
+\begin{example}\label{ex:cap}
+Let $m=1$, $K=(-\infty,10)$, $p=V^{-2}/Z$ with $V=\max(1-x,1+x/100)$ and $Z=111/11$, and $b=\delta=1/100$ (the second example of Remark~\ref{rem:Mprime}). All quantities in Corollary~\ref{cor:cap} are rational:
+\[
+G(b)=\frac{9000}{10001},\qquad\mu(J)=\frac{1001}{10001},\qquad\int_J(p-p(b))_+\dd x=\frac{1111}{11102220111},\qquad\varphi_{-1}(G(b))=\frac{900000}{901001}.
+\]
+Indeed, $\{p>p(b)\}\cap J=(-10^{-4},b)$, $\int_{-10^{-4}}^b V^{-2}\dd x=\frac{101}{10001}$ and $p(b)=\frac{11}{111}\bigl(\frac{10000}{10001}\bigr)^2$. Exact rational arithmetic gives
+\[
+1-\delta\mu(J)-(1-\delta)\int_J(p-p(b))_+\dd x-\varphi_{-1}(G(b))=\frac{366739335600}{3334370474077037}=1.0998757\ldots\cdot10^{-4}>0 .
+\] So \eqref{BG} is reached at this configuration by a \Mixp\ certificate, although the gamma mixture fails there.
+\end{example}
+
+\begin{proposition}[\BG\ for two-piece $V$ on the line]\label{prop:twopiece}
+Let $\eps,a>0$ and let $\mu$ have density proportional to $V^{-(m+1)}$ on $K=\R$, with $V(x)=\max(1-\eps x,1+ax)$. For every $b\in\R$, \eqref{BG} is reached by a \Mixp\ certificate: for $b\le0$ by Proposition~\ref{prop:gap-jensen}(a), and for $b\ge0$ by the gamma mixture \eqref{eq:gamma-mixture}, whose value is $\theta^\delta(1+\delta ab)^{-m}>\varphi_\kappa(G(b))$, where $\theta=\eps/(\eps+a)$.
+\end{proposition}
+
+\begin{proof}
+For $b\le0$ the density is nondecreasing on $J=(-\infty,b)$. Let $b\ge0$. The measure $\nu_s$ has density proportional to $e^{-sV}$; its masses on $(-\infty,0)$ and $(0,\infty)$ are in the ratio $\frac1{s\eps}:\frac1{sa}$, so $\nu_s([b,\infty))=\theta e^{-sab}$. Further $Z(s)=e^{-s}(\frac1\eps+\frac1a)/s$ and $Z_\mu=\int V^{-(m+1)}=(\frac1\eps+\frac1a)/m$, so $W(ds)=s^{m-1}e^{-s}\dd s/\Gamma(m)=\gamma_m(ds)$, independently of $\eps$ and $a$. By \eqref{eq:laplace}, the value is $\theta^\delta\int e^{-s\delta ab}\gamma_m(ds)=\theta^\delta(1+\delta ab)^{-m}$, and $G(b)=\theta(1+ab)^{-m}$. Put $t=\theta^{-1/m}>1$ and $X=1+ab\ge1$. Then the value is $(t^\delta(1-\delta+\delta X))^{-m}$ and $\varphi_\kappa(G(b))=(\delta tX+1-\delta)^{-m}$, so we must show $h(t)=\delta tX+1-\delta-t^\delta(1-\delta+\delta X)>0$. We have $h(1)=0$ and, for $t\ge1$, $h'(t)=\delta X-\delta t^{\delta-1}(1-\delta+\delta X)\ge\delta(1-\delta)(X-1)$. If $X>1$, then $h'>0$ on $(1,\infty)$; if $X=1$, then $h(t)=\delta t+1-\delta-t^\delta>0$ for $t>1$ by the inequality between the weighted arithmetic and geometric means.
+\end{proof}
+
+For instance, for $m=1$, $\eps=100$, $a=1$, $b=1$ and $\delta=\frac12$, the value is $\theta^{1/2}/1.5=0.663358\ldots$ and $\varphi_\kappa(G(b))=(1/\theta+\frac12)^{-1}=0.662251\ldots$. For $b<0$ the gamma mixture alone can fail: the measure of Proposition~\ref{prop:naive-mixture} is the case $\eps=a=1$.
+
+\subsection{Right truncations}
+
+\begin{lemma}[right truncation]\label{lem:truncation}
+Let $-\infty<\kappa\le1$. Let $\widetilde\mu$ be a probability measure on $(\alpha,\widetilde\beta)$, let $\alpha<b<\beta<\widetilde\beta\le\infty$, let $Z=\widetilde\mu((\alpha,\beta))>0$ and $\mu=\widetilde\mu(\cdot\cap(\alpha,\beta))/Z$. If $\widetilde\mu(B')\le\chi_\kappa(\widetilde\mu(J))$ for every $B'\in\cB_b$, then $\mu(B')\le\chi_\kappa(\mu(J))$ for every $B'\in\cB_b$.
+\end{lemma}
+
+\begin{proof}
+The gap $J=(\alpha,b)$ and the family $\cB_b$ are the same for $\mu$ and $\widetilde\mu$. Let $t=\widetilde\mu(J)$ and $v=\mu(J)=t/Z\ge t$. If $t=0$, then $\mu(B')=0$. Otherwise, by Lemma~\ref{lem:means}(c), $\mu(B')=\widetilde\mu(B')/Z\le\chi_\kappa(t)/Z=v\,\chi_\kappa(t)/t\le\chi_\kappa(v)$.
+\end{proof}
+
+\begin{corollary}[half-lines suffice]\label{cor:halfline}
+Let $\kappa=-1/m<0$.
+\begin{enumerate}
+\item[(i)] Suppose that \eqref{BG} holds for every $\kappa$-concave probability measure with a positive density on an interval $(\alpha,\infty)$, $-\infty\le\alpha<\infty$, and every $b$. Then it holds for every $\kappa$-concave probability measure with a positive density on an open interval and every $b$. The proof uses only Lemma~\ref{lem:truncation} and a limit, so a derivation of the hypothesis from \eqref{LC} yields a derivation of the conclusion from \eqref{LC}, the convexity of $\chi_\kappa$ and a limit.
+\item[(ii)] Let $\eps,a>0$, $R\in\R$ and $b<R$, and let $\mu$ be the normalized restriction to $(-\infty,R)$ of the measure of Proposition~\ref{prop:twopiece}. Then \eqref{BG} for $(\mu,b)$ follows from the certificate of Proposition~\ref{prop:twopiece} for the unrestricted measure and Lemma~\ref{lem:truncation}. This covers the second example of Remark~\ref{rem:Mprime} \textup{(}$\eps=1$, $a=1/100$, $R=10$\textup{)}, where the gamma mixture of $\mu$ itself fails.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) Let $\mu$ have density $V^{-(m+1)}$ on $(\alpha,\beta)$ with $\beta<\infty$, and let $b<\beta_k\uparrow\beta$. Let $V_k=V$ on $(\alpha,\beta_k]$ and $V_k(x)=V(\beta_k)+a_k(x-\beta_k)$ for $x>\beta_k$, with $a_k=\max(V'_+(\beta_k),1)$. Then $V_k$ is positive and convex, and $V_k^{-(m+1)}$ is integrable on $(\alpha,\infty)$; so the normalized measure $\widetilde\mu_k$ with density proportional to $V_k^{-(m+1)}$ is $\kappa$-concave on $(\alpha,\infty)$ by Lemma~\ref{lem:borell}, and its normalized restriction to $(\alpha,\beta_k)$ is the normalized restriction $\mu_k$ of $\mu$. The hypothesis and Lemma~\ref{lem:truncation} give \eqref{BG} for $\mu_k$. For fixed $B'\in\cB_b$, $\mu_k(B')=\mu(B')/\mu((\alpha,\beta_k))\to\mu(B')$ and $\mu_k(J)\to\mu(J)$, and $\chi_\kappa$ is continuous. (ii) is immediate.
+\end{proof}
+
+The derivation in Corollary~\ref{cor:halfline} uses \eqref{LC} for log-concave pieces of an extension $\widetilde\mu$ of $\mu$, not of $\mu$ itself; so it lies outside \Mixp\ for $\mu$. It is not a covering in the sense of Remark~\ref{rem:extensions}(d): the dominating measure is itself $\kappa$-concave and is controlled through \eqref{LC} only. For $\kappa>0$ this device gives nothing at the extremal measure.
+
+\begin{remark}[right extensions do not help for $\kappa>0$]\label{rem:extension-positive}
+Let $0<\kappa<1$, $c=1/\kappa$, $b\in(0,c)$, and let $\widetilde\mu$ be any probability measure on $(0,\widetilde\beta)$, $\widetilde\beta>c$, with $Z=\widetilde\mu((0,c))\in(0,1)$ and $\widetilde\mu(\cdot\cap(0,c))=Z\nu_\kappa$. Let $(w,\lambda_{\rm inc},\lambda_0)$ be a \Mixp\ certificate for $(\widetilde\mu,b)$. For $x<c$ we have $\int\rho((x,c))\,w(d\rho)\le Z\nu_\kappa((x,c))=Z\kappa^{1/\kappa}(c-x)^{1/\kappa}$. Dividing by $c-x$ and applying Fatou's lemma along $x_k\uparrow c$ gives $\int\liminf_k\rho((x_k,c))/(c-x_k)\,w(d\rho)\le0$, since $1/\kappa-1>0$. If $c$ lies in the interior of the support interval of $\rho$, the $\liminf$ is the (positive) density of $\rho$ at $c$. So $w$-almost every piece is supported in $(0,c)$ or in $[c,\widetilde\beta)$. Pieces of the second kind and the part of $\lambda_0$ on $[c,\widetilde\beta)$ contribute exactly their mass $\widetilde\mu([c,\widetilde\beta))=1-Z$ to the value, and the rest, divided by $Z$, is a \Mixp\ certificate for $(\nu_\kappa,b)$ with some value $\val_0$. Hence $\val=Z\val_0+1-Z$, and the bound transferred by Lemma~\ref{lem:truncation} is $\nu_\kappa(B')\le(1-\val)/Z=1-\val_0$, no better than a certificate for $\nu_\kappa$ itself. In particular, if the certificate reached \eqref{BG} for $\widetilde\mu$, then $1-\val_0=(1-\val)/Z\le\chi_\kappa(Z(1-S(b)))/Z\le\chi_\kappa(1-S(b))$ by Lemma~\ref{lem:means}(c), i.e.\ $\val_0\ge\varphi_\kappa(S(b))$, contradicting Theorem~\ref{thm:main-barrier}.
+\end{remark}
+
+\subsection{The missing lemma}
+
+\begin{conjecture}\label{conj:H}
+Let $\kappa=-1/m<0$, let $\mu$ be a $\kappa$-concave probability measure with a positive density $p$ on a half-line $K=(\alpha,\infty)$, $-\infty\le\alpha<\infty$, and let $b\in K$ with $x_m<b$. Then
+\[
+\sup_{0\le c\le p(b)}\val(c)\ge\varphi_\kappa(G(b)),
+\]
+with $\val(c)$ as in Proposition~\ref{prop:level}.
+\end{conjecture}
+
+By Proposition~\ref{prop:gap-jensen}(a) (for $b\le x_m$), Corollary~\ref{cor:halfline}(i) and Proposition~\ref{prop:reduction}, Conjecture~\ref{conj:H} would give a derivation of \eqref{Kk} for $n=1$ and $\kappa<0$ whose only analytic input on the gaps is \eqref{LC} (for pieces of $\mu$ or of right extensions of normalized restrictions of $\mu$), together with the elementary steps of \OneD. In higher dimensions localization \cite[Lemma~3.3]{BN} would then reduce \eqref{Kk} for $\kappa<0$ to this case, but localization is not one of our classes.
+
+Conjecture~\ref{conj:H} is known for the extremal measure ($c=0$, Proposition~\ref{prop:gamma-opt}), for small caps ($c=p(b)$, Corollary~\ref{cor:cap}) and for $V=\max(1-\eps x,1+ax)$ on $\R$ with $b>0$ ($c=0$, Proposition~\ref{prop:twopiece}). Certificates of other forms reach \eqref{BG} when the density is nondecreasing on the gap (Proposition~\ref{prop:gap-jensen}(a)), when $\mu$ is log-concave (Remark~\ref{rem:class}(c)), and for the class of Lemma~\ref{lem:T}; through Lemma~\ref{lem:truncation}, also for all right truncations of these measures. The first open cases are three-piece $V$ on $\R$ with a long flat stretch after the minimum, where the gamma mixture fails and a positive level $c$ is needed, and two-piece $V$ on a half-line $(\alpha,\infty)$ with $\alpha>-\infty$. In both, the computation in the proof of Proposition~\ref{prop:twopiece} breaks down: $\nu_s([b,\infty))$ is no longer of the form $\theta e^{-sab}$ with $\theta$ independent of $s$, and the mixing law is no longer $\gamma_m$. Section~\ref{sec:numerics} reports numerical evidence. The scans there were run on bounded intervals, that is, for the statement of Conjecture~\ref{conj:H} on general intervals, which also suffices.
+
+\section{Numerical evidence}\label{sec:numerics}
+
+Nothing in this section is used in a proof. All computations are in floating point or with arbitrary-precision quadrature, and none is certified.
+
+\subsection{Values quoted in the text}
+The script \texttt{code/check\_values.py} recomputes the numbers used in Sections~\ref{sec:gamma}--\ref{sec:negative}: the constant $\sqrt2(\pi+2)/8=0.908914\ldots$ of Proposition~\ref{prop:naive-mixture}; in Remark~\ref{rem:Mprime}(i), the Bessel form against direct quadrature for $R=5$ (both give $0.9075152235\ldots$), and the value $0.80188\ldots>0.8=\varphi_{-1}(2/3)$ for $R=2$, where the inequality holds; in Remark~\ref{rem:Mprime}(ii), the value $0.9988325094\ldots$ of the gamma certificate and the target $0.9988890134\ldots$; the rational numbers of Example~\ref{ex:cap}, in exact arithmetic; the example after Proposition~\ref{prop:twopiece}; and the bound $0.6036$ after Proposition~\ref{prop:gap-jensen}.
+
+\subsection{The size of the barrier for positive \texorpdfstring{$\kappa$}{kappa}}
+Theorem~\ref{thm:main-barrier} proves that $\Phi^+(\nu_\kappa,b)<\varphi_\kappa(S(b))$ but gives no size. We estimated $\Phi^+$ through Proposition~\ref{prop:duality}. The dual function $f$ was taken piecewise constant on a mesh of cells in $(0,c)$ (a graded mesh, with $70$ or $105$ cells in the second implementation); (D2) was imposed at the cell edges and (D3) by bounds; (D1) was imposed for finitely many log-affine pieces (Proposition~\ref{prop:FG}), generated after each linear programming solve by a grid search over $(s,t,a)$ followed by local optimization. If $v\ge0$ is the largest violation of (D1) by $f$ over all log-affine pieces, then $f+v$ satisfies (D1)--(D3), so $\Phi^+\le\int f\dd\mu+v$. We report $U=\int f\dd\mu+v$ with $v$ the largest violation found by a final dense search. Two independent implementations gave the following.
+
+\begin{center}
+\begin{tabular}{cccccc}
+model & $(b,\delta)$ & $\varphi_\kappa(S(b))$ & $S(b)^\delta$ & $U$, first & $U$, second\\
+\hline
+$\kappa=1/2$ on $(0,2)$ & $(1,1/2)$ & $0.5625$ & $0.5$ & $0.53526$ & $0.53548$\\
+$\kappa=1/3$ on $(0,3)$ & $(3/2,1/2)$ & $0.421875$ & $0.35355$ & $0.37745$ & $0.37705$
+\end{tabular}
+\end{center}
+
+The corresponding primal values of the first implementation (finitely many columns, cell masses instead of densities, so neither an upper nor a lower bound) are $0.53454$ and $0.37619$. If these numbers are accurate, the best \Mixp\ certificate at the cone configurations of Corollary~\ref{cor:cone} for $n=2$ and $n=3$ misses the sharp value by about $5\%$ and $10\%$, respectively. The searches are not exhaustive: in the second implementation the final dense search still found violations of about $2\cdot10^{-3}$ after the pricing inside the loop had converged, and this violation determines $U$. The computed dual functions have a large spike in the last cell before $b$, a slowly varying profile on $(0,b)$, and larger values in the cells near $c$.
+
+\subsection{Negative \texorpdfstring{$\kappa$}{kappa}}
+(i) \emph{Discretized primal problems.} The measure was replaced by its masses on $60$--$120$ cells, log-concave pieces by the vectors of their cell masses (exponential pieces on unions of cells, and pieces with two slopes), and monotone parts by indicators of intervals $(e_i,b)$; the value was maximized by linear programming. On the family $V=\max(1-\eps x,1+x/m)$ on $(-1000,1000)$, $m\in\{1,2\}$, $\eps\in[0.3,1000]$ (twelve configurations), and on three piecewise affine $V$ with two or four pieces, the computed value exceeded the target in every case. The margins on the first family decrease roughly like $\eps^{-0.8}$ as the measure approaches the extremal measure, where the certificate is exactly tight; the gamma mixture alone also reaches the target on all these configurations where it was evaluated.
+
+(ii) \emph{Conjecture~\ref{conj:H}, two pieces.} For $V=\max(1-\eps x,1+ax)$, $m=1$, on $K=(-1000,h)$ with $\eps\in\{1,3\}$, $a\in\{0.003,0.01,0.03,0.1,0.3\}$, $b\in\{0.003,0.01,0.03,0.1,0.3,1\}$, $\delta\in\{0.01,0.05,0.2\}$ and $h\in\{10,1000\}$ (360 configurations), with $c$ on a grid of nine points in $[0,p(b)]$: the level $c=0$ fails in 96 configurations, $c=p(b)$ fails in 89, and both fail in exactly one, $(\eps,a,b,\delta,h)=(3,0.03,0.1,0.01,10)$, with margins $-5.44\cdot10^{-6}$ and $-6.72\cdot10^{-6}$; there interior levels give up to $+2.95\cdot10^{-5}$. The best level reaches the target in all 360 configurations, and the smallest relative margin $(\val-\varphi_\kappa(G(b)))/(1-\varphi_\kappa(G(b)))$ is $0.107\%$, at $(3,0.003,0.003,0.2,1000)$. An independent implementation reproduced these counts and margins.
+
+(iii) \emph{Conjecture~\ref{conj:H}, three pieces.} For $V=\max(1-\eps x,1+ax,1+aR+A(x-R))$, $m=1$, on $(-10^7,10^7)$, with $\eps\in\{0.3,1,3\}$, $a\in\{0.003,0.03,0.3\}$, $R\in\{0.3,3,30\}$, $A\in\{3,30,300\}$ and $\delta\in\{0.01,0.1\}$: for $b\in\{0.1,0.5,0.9,2\}\cdot R$ (648 configurations) the levels $c=0$ and the best $c$ reach the target in all cases and $c=p(b)$ fails in 205; for $b\in\{0.001,0.003,0.01,0.03\}\cdot R$ (648 configurations, $b$ close to the minimum of $V$ and followed by a long flat stretch) $c=0$ fails in 119, $c=p(b)$ in 66, both in 3 (for example $\eps=3$, $a=0.03$, $R=30$, $A=30$, $b=0.09$, $\delta=0.01$, with margins $-3.5\cdot10^{-7}$ and $-8.0\cdot10^{-6}$), and the best $c$ reaches the target in all cases (there with margin $+6.6\cdot10^{-6}$), the smallest relative margin being $1.2\%$. This scan was not repeated independently.
+
+(iv) \emph{The gamma mixture alone fails on the line.} For $m=1$, $V=\max(1-x,1+x/100,\frac{11}{10}+A(x-10))$ on $\R$ and $b=\delta=1/100$, the gamma mixture misses the target by $3.5\cdot10^{-5}$ ($A=10$) and $5.2\cdot10^{-5}$ ($A=100$), while the levels $c\in[\frac12p(b),p(b)]$ give margins of about $+1.1\cdot10^{-4}$. So Corollary~\ref{cor:halfline}(i) does not make the gamma mixture a universal certificate. On 180 random piecewise affine $V$ on half-lines (one to three affine pieces on each side of the minimum, $\kappa\in\{-1,-\frac12,-\frac13\}$, 70 of them with $\alpha>-\infty$ and $p(\alpha)>0$), the gamma mixture reached the target in all cases.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Conjecture~\ref{conj:H}.} Prove or disprove it. By Corollary~\ref{cor:halfline}(i) half-lines suffice, and a proof would derive the case $n=1$, $\kappa<0$, of \eqref{Kk} from \eqref{LC} with the elementary steps of \OneD. In the scans of Section~\ref{sec:numerics} one of the two endpoint levels $c\in\{0,p(b)\}$ sufficed except in one two-piece and three three-piece configurations. The first open cases are listed after Conjecture~\ref{conj:H}.
+\item \emph{Certificates for negative $\kappa$.} For $\kappa<0$, is \eqref{BG} reached by a \Mixp\ certificate for every $\kappa$-concave $\mu$ with a positive density on an open interval and every $b$? Conjecture~\ref{conj:H} proposes an explicit one-parameter family, and the problem only asks for some decomposition.
+\item \emph{The size of the barrier.} Determine $\Phi^+(\nu_\kappa,b)$ for $0<\kappa<1$, at least for $\kappa=\frac12$, $b=1$, $\delta=\frac12$, where the computations of Section~\ref{sec:numerics} give about $0.535$ against the sharp value $0.5625$. Does strong duality hold, i.e.\ is $\Phi^+(\mu,b)$ the infimum of $\int f\dd\mu$ over the functions $f$ of Proposition~\ref{prop:duality}? We have proved only weak duality.
+\item \emph{Other mechanisms.} Is there a derivation of \textup{(1.3)}, for some $n\ge2$, from \eqref{LC} that uses one of the mechanisms of Section~\ref{ssec:not-excluded}? A concrete test is the cone minus a slab of Corollary~\ref{cor:cone} for $n=2$: can \textup{(1.3)} be derived there by applying \eqref{LC} to non-cylindrical sets, such as homothetic copies of $A$ with respect to the apex, or to products?
+\item \emph{Nonlinear aggregation.} Theorem~\ref{thm:main-barrier} concerns nonnegative linear combinations of instances of \eqref{LC} and of the monotone bound, and Remark~\ref{rem:fairness}(2) shows that the obvious nonlinear enlargements are tautological. Find a natural class of nonlinear derivations from \eqref{LC} that is not tautological, and decide whether it reaches \eqref{BG} for $\kappa>0$.
+\end{enumerate}
+
+\appendix
+
+\section{Weak limits of log-concave laws}\label{app:closed}
+
+\begin{lemma}\label{lem:closed}
+Let $c>0$, and let $\cP$ be the space of Borel probability measures on $[0,c]$ with the weak topology. The set $\overline{\LC}$ of log-concave probability measures $\rho$ on $\R$ with $\rho([0,c])=1$, regarded as a subset of $\cP$, is closed. Consequently it is compact.
+\end{lemma}
+
+Compare \cite[Theorem~2.2]{Bor74}; we include a short proof.
+
+\begin{proof}
+Let $\rho_k\in\overline{\LC}$ converge weakly to $\rho\in\cP$, and regard $\rho$ as a measure on $\R$ with $\rho(\R\setminus[0,c])=0$. Let $X,Y\subset\R$ be compact and $t\in(0,1)$. For $\eps>0$ let $X^\eps$ and $Y^\eps$ be the open $\eps$-neighbourhoods of $X$ and $Y$, and let $F_\eps$ be the closed $\eps$-neighbourhood of the compact set $Z=tX+(1-t)Y$. Since $|tx'+(1-t)y'-(tx+(1-t)y)|\le t|x'-x|+(1-t)|y'-y|$, we have $tX^\eps+(1-t)Y^\eps\subset F_\eps$; the left side is open, hence Borel. By the log-concavity of $\rho_k$ and the portmanteau theorem (for the closed set $F_\eps\cap[0,c]$ and the relatively open sets $X^\eps\cap[0,c]$ and $Y^\eps\cap[0,c]$),
+\begin{align*}
+\rho(F_\eps)&\ge\limsup_k\rho_k(F_\eps)\ge\limsup_k\rho_k(X^\eps)^t\rho_k(Y^\eps)^{1-t}\\
+&\ge\Bigl(\liminf_k\rho_k(X^\eps)\Bigr)^t\Bigl(\liminf_k\rho_k(Y^\eps)\Bigr)^{1-t}\ge\rho(X)^t\rho(Y)^{1-t}.
+\end{align*}
+As $\eps\downarrow0$, $F_\eps$ decreases to $Z$, so $\rho(tX+(1-t)Y)\ge\rho(X)^t\rho(Y)^{1-t}$. For Borel sets $X,Y$ and compact sets $X'\subset X$, $Y'\subset Y$, the compact set $tX'+(1-t)Y'$ is contained in $tX+(1-t)Y$, so $\rho_*(tX+(1-t)Y)\ge\rho(X')^t\rho(Y')^{1-t}$, and inner regularity gives $\rho_*(tX+(1-t)Y)\ge\rho(X)^t\rho(Y)^{1-t}$. So $\rho$ is log-concave, and $\rho\in\overline{\LC}$. Compactness follows because $\cP$ is compact.
+\end{proof}
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.

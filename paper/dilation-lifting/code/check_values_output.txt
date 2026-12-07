@@ -1,0 +1,33 @@
+== Proposition 6.2: V = 1+|x|, m = 1, delta = 1/2, b = -2
+G(b) = 5/6  phi_{-1}(G(b)) = 10/11
+closed form sqrt2(pi+2)/8 = 0.90891375786306954308
+quadrature                = 0.90891375786306954308
+10/11                     = 0.90909090909090909091  closed < 10/11: True
+
+== Remark 6.4(i): V = max(1, 1-x) on (-oo, R), m = 1, b = 0, delta = 1/2
+R =     2  gamma value (Bessel) = 0.801879431361838  (quadrature) = 0.801879431361838  target = 0.8  value - target = 0.0018794
+R =     3  gamma value (Bessel) = 0.856256554713771  (quadrature) = 0.856256554713771  target = 0.857142857142857  value - target = -0.0008863
+R =     4  gamma value (Bessel) = 0.887381958642633  (quadrature) = 0.887381958642633  target = 0.888888888888889  value - target = -0.0015069
+R =     5  gamma value (Bessel) = 0.907515223587475  (quadrature) = 0.907515223587475  target = 0.909090909090909  value - target = -0.0015757
+R =    10  gamma value (Bessel) = 0.951384779866367  (quadrature) = 0.951384779866367  target = 0.952380952380952  value - target = -0.00099617
+R =    30  gamma value (Bessel) = 0.983362358530315  (quadrature) = 0.983362358530315  target = 0.983606557377049  value - target = -0.0002442
+R =   100  gamma value (Bessel) = 0.994988338535196  (quadrature) = 0.994988338535196  target = 0.995024875621891  value - target = -3.6537e-5
+R =  1000  gamma value (Bessel) = 0.999499597805068  (quadrature) = 0.999499597805068  target = 0.999500249875062  value - target = -6.5207e-7
+
+== Remark 6.4(ii): V = max(1-x, 1+x/100) on (-oo, 10), m = 1, b = delta = 1/100
+gamma certificate value = 0.99883250946715175146
+target phi_{-1}(G(b))   = 0.99888901344171649088 = 900000/901001
+difference              = -5.6504e-5
+
+== Example 8.6 (exact rational arithmetic)
+Z = 111/11  G(b) = 9000/10001  mu(J) = 1001/10001
+int_J (p - p(b))_+ = 1111/11102220111
+phi_{-1}(G(b)) = 900000/901001
+margin 1 - delta mu(J) - (1-delta) cap - phi = 366739335600/3334370474077037 = 0.0001099875789
+
+== Example after Proposition 8.7: m = 1, eps = 100, a = 1, b = 1, delta = 1/2
+value theta^delta (1+delta a b)^-m = 0.663358126806659  by quadrature: 0.663358126806659
+target phi_{-1}(G(b))             = 0.662251655629139
+
+== Bound after Proposition 7.5: kappa = 1/2, density 1 - x/2 on (0,2), b = 1, delta = 1/2
+phi_{1/2}(1/4) = 0.5625  G^delta = 0.5  l_max = 0.5  bound = 0.6035533906

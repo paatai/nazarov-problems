@@ -1,5 +1,5 @@
-STATUS (2026-12-07, v1 by note-writer): locked note written; constructor A in progress (`constructor_A.md`). No claim is [proved]
-(nothing audited yet). Literature verdict on entry: PARTIALLY SOLVED (upper bound improved by Choi on R^2; no lower bound known).
+STATUS (2026-12-07 19:40 UTC, v1.1): locked note; claim ledger (§6) updated by constructor A (`constructor_A.md`, pass in progress).
+No claim is [proved] (nothing audited yet). Literature verdict on entry: PARTIALLY SOLVED (upper bound improved by Choi on R^2; no lower bound known).
 
 # Target sqg-gradient-growth — true growth of the KNV gradient bound for critical SQG (P039-Q2, problem N165)
 
@@ -119,12 +119,16 @@ near $0$, and where is the threshold $M_c=\inf\{M:G(M)>1\}$? (Q5) $\mathbb T^2$ 
 - F7 Odd-odd symmetry pins a stagnation point at $0$ but forces $\nabla\theta(0,t)=0$; growth has to be measured off the stagnation point.
 
 ## 6. Claim ledger (updated by the constructor at the end of the pass; pointers to `constructor_A.md`)
-| id | claim | tag |
-|---|---|---|
-| C1 | $G_{\mathbb T}(M)=G_{\mathbb R}(M)=1$ for $M\le m_0$ (explicit $m_0$) | [to prove] |
-| C2 | $G_{\mathbb T}(M)>1$ for $M>M_1$ (explicit datum, explicit $M_1$) | [to prove] |
-| C3 | $\lim_{M\to\infty}G_{\mathbb T}(M)\ge\sup$ of inviscid Lipschitz ratios (vanishing viscosity) | [to prove] |
-| C4 | $\lim_{M\to\infty}G_{\mathbb T}(M)=\infty$ (C3 + Drivas–Elgindi–Jeong Thm 3.10) | [to prove] |
-| C5 | $G_{\mathbb R}(M)\to\infty$ | [conditional on an $\mathbb R^2$ inviscid Lipschitz-growth example] |
-| C6 | a quantitative rate ($\log M$, $M^a$) | [open] |
-| C7 | numerical growth rate of $\mathcal R(M\varphi)$ for saddle data | [to compute; numerical] |
+| id | claim | tag | where |
+|---|---|---|---|
+| C1 | $G_{\mathbb T}(M)=G_{\mathbb R}(M)=1$ for $M\le m_0=(c_D/(8\alpha_1\sqrt{\alpha_2}))^{2/3}\approx0.0608$ (Lipschitz norm non-increasing) | [claimed] (probably folklore; literature check pending) | constructor_A §3, Thm 2 |
+| C2 | $G_{\mathbb T}(M)>1$ and $G_{\mathbb R}(M)>1$ for $M>\frac{32}3$; for $\theta_0=\frac M2(f(x_1)-f(x_2))$, $f=\sin x+\frac14\cos2x$: $\frac{d^+}{dt}\log\|\nabla\theta\|_\infty(0)=\frac M8-\frac43$ | [claimed] | §4, Thm 3, Thm 3$'$ |
+| C3 | $\lim_{M\to\infty}G(M)\ge\|\nabla\Theta(S)\|_\infty/\|\nabla\Theta_0\|_\infty$ for every smooth inviscid solution on $[0,S]$ ($\mathbb T^2$ and $\mathbb R^2$) | [claimed] (two proofs) | §2, Prop 2.1, Lemmas 2.2–2.4 |
+| C4 | $\lim_{M\to\infty}G_{\mathbb T}(M)=\infty$ (C3 + Drivas–Elgindi–Jeong Thm 3.10 + Constantin–Majda–Tabak criterion) | [claimed] | §2, Thm 1 |
+| C5 | $G_{\mathbb R}(M)\to\infty$ | [conditional on (E$_{\mathbb R}$): an $\mathbb R^2$ inviscid Lipschitz-growth example] | §5 |
+| C6 | a quantitative rate ($\log M$, $M^a$) | [open]; missing Lemma Q (inviscid growth with explicit Lipschitz history $\int\|\nabla\Theta\|_\infty$ and final Hessian) | §6 |
+| C6a | explicit conditional rate: $G_{\mathbb T}(M)\ge K$ for $M\ge\frac{27\kappa_0}4S_KP_Ke^{L_K}H_K^2/(Ka_K)^3$ | [claimed] | §6, Prop 6.1 |
+| C6b | two-sided Type-I inviscid blow-up with polynomial Hessian control $\Rightarrow G_{\mathbb T}(M)\gtrsim M^a$ | [claimed] | §6, Cor 6.3 |
+| C6c | odd-odd saddle: $\partial_1\theta/u_2$ changes along the separatrix only by $\exp(-\int\partial_su_2/u_2)$ (transported for a passive scalar on a frozen saddle), so bounded Lipschitz amplification; Mechanism A as stated | [claimed] (identity); [failed] (mechanism) | §6, Lemma 6.2 |
+| C7 | growth ratios $\mathcal R(M)$ for the C2 datum and the Constantin–Majda–Tabak saddle datum; check of the C2 rate formula; check of the C1 inequalities | [numerical] | §7, `code_A/` |
+| C8 | threshold $M_c\le4.4$ (optimised separable profiles, first-order criterion) | [numerical] | §4 |

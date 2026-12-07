@@ -1,7 +1,8 @@
-STATUS (2026-12-07 19:17 UTC): v1 (constructor A); orbit numerics for non-convex bodies (§7.2) running. Theorem A (every periodic point of $I$ in $\mathcal S_n$, $n\ge3$, in
+STATUS (2026-12-07 19:36 UTC): v2 (constructor A), complete for this pass. Theorem A (every periodic point of $I$ in $\mathcal S_n$, $n\ge3$, in
 particular every solution of $IK=TK$ and of $I^2K=cRK$, is a centred ellipsoid) is [proved] modulo MSY Thm 1.1. Theorems B
-(global attraction for origin-symmetric convex bodies) and C (dichotomy for star bodies) are [proved] modulo MSY (+ FNRZ for C).
-Missing lemma for star bodies: §6.2. AUDIT PENDING for everything.
+(global attraction for origin-symmetric convex bodies), C and D (for star bodies: converge to $B_n$ or $d_{BM}\to\infty$) are
+[proved] modulo MSY (+ FNRZ, standard Sobolev facts). Missing lemma (no escape to infinity): §6.3. §6.5 gives approximate
+2-cycles far from the ball [conditional]; §7.2 has orbit numerics [numerical]. AUDIT PENDING for everything.
 
 # Constructor A — twisted fixed and periodic points of the intersection body operator (N107)
 
@@ -29,12 +30,18 @@ be unnecessary: the twist can be removed *before* any symmetrization, by an elem
   bodies.)
 * **Theorem C** [proved modulo MSY + FNRZ Thm 1, §6]. $n\ge3$, $K$ a star body: either $d_{BM}(I^jK,B_n)\to1$, or the sequence
   $([I^jK])_{j\ge0}$ has no accumulation point in $(\mathcal S_n,d_{BM})$.
-* **Missing lemma** (§6.2): every $I$-orbit of a star body has an accumulation point in $(\mathcal S_n,d_{BM})$ (would give
-  global attraction for all star bodies). Lemma 1 alone cannot give it (§6.3).
+* **Theorem D** [proved modulo MSY + FNRZ Thm 1 + standard Sobolev facts, §6.2]. $n\ge3$, $K$ a star body: either
+  $d_{BM}(I^jK,B_n)\to1$ or $d_{BM}(I^jK,B_n)\to\infty$. The key input is Lemma 6.1: $I^3$ maps $\{B_n\subseteq L\subseteq MB_n\}$
+  into a uniformly Hölder family.
+* **Missing lemma** (§6.3, Lemma M): no orbit escapes, i.e. $\liminf_jd_{BM}(I^jK,B_n)<\infty$ for every star body. This would
+  give global attraction for all star bodies. Lemma 1 alone cannot give it (§6.4). Near the cylinder/disc 2-cycles of §6.5,
+  orbits linger arbitrarily far from $B_n$ for arbitrarily long [conditional on a leading-order model]. Lingering is seen
+  numerically in $\mathbb R^3$: about 8 steps at Banach–Mazur distance about 8–33. All orbits computed in $\mathbb R^3$ converge
+  (§7.2) [numerical].
 
 The scalar periodic case $I^{2r}K=cK$ is implicit in Lin, arXiv:2611.23812, Thm 1.2 at the endpoint $m=n-1$ (see `NOTE.md`
-§3.4), combined with MSY; Lin does not state it for $I$. The $GL$-twisted statements and Theorems B, C were not found in the
-literature read (MSY, FNRZ, Spektor, Lin, Lin–Xiong); novelty check pending.
+§3.4), combined with MSY; Lin does not state it for $I$. The $GL$-twisted statements, Theorems B, C, D and §6.5 were not
+found in the literature read (MSY, FNRZ, Spektor, Lin, Lin–Xiong); novelty check pending.
 
 ## 1. Cited results (with hypotheses)
 
@@ -241,8 +248,9 @@ contradiction. Hence $d_{BM}(K_j,B_n)=d_{BM}(L_j,B_n)\to1$, and $\beta_\infty=\b
 (2) Only MSY's theorem for convex bodies is used (the limit $L$ is convex).
 (3) This is a global version, for origin-symmetric convex bodies, of FNRZ's Theorem 1 (local in $S_d$).
 
-## 6. Star bodies: Theorem C and the missing lemma
+## 6. Star bodies: Theorems C, D and the missing lemma
 
+### 6.1 Theorem C
 **Theorem C.** Let $n\ge3$ and $K$ a star body in $\mathbb R^n$. Then exactly one of the following holds:
 (i) $d_{BM}(I^jK,B_n)\to1$; (ii) the sequence $([I^jK])_{j\ge0}$ has no accumulation point in $(\mathcal S_n,d_{BM})$, i.e. there
 is no star body $L$ with $\liminf_j d_{BM}(I^jK,L)=1$. [proved modulo MSY + FNRZ Thm 1]
@@ -252,32 +260,114 @@ is no star body $L$ with $\liminf_j d_{BM}(I^jK,L)=1$. [proved modulo MSY + FNRZ
 $d_{BM}(I^{j_k}K,B_n)\to1$. Take $k$ with $j_k\ge1$ and $d_{BM}(I^{j_k}K,B_n)<1+\delta_n$; $I^{j_k}K$ is origin-symmetric, so
 [FNRZ, Thm 1] gives $d_{BM}(I^{j_k+i}K,B_n)\to1$ as $i\to\infty$, i.e. (i). (i) and (ii) are exclusive since $B_n$ is a star body. $\square$
 
-### 6.2 The missing lemma
-**Missing Lemma M.** For every star body $K\subset\mathbb R^n$, $n\ge3$, the orbit $([I^jK])_j$ has an accumulation point in
-$(\mathcal S_n,d_{BM})$.
-By Theorem C, Lemma M is equivalent to "$B_n$ attracts every star body in $\mathcal S_n$". Sufficient conditions:
-(a) some iterate $I^{j_0}K$, $j_0\ge1$, is convex (then Theorem B applies);
-(b) $\sup_jd_{BM}(I^jK,B_n)<\infty$ together with equicontinuity of the normalized radial functions $\rho_{T_jI^jK}$ (Arzelà–Ascoli +
-Lemma 2). Under $\sup_jd_{BM}(I^jK,B_n)=:M<\infty$, equicontinuity should follow from the smoothing of $\mathcal R$ (gain of $\frac{n-2}2$
-Sobolev derivatives per step, $L^\infty$ bounds from $M$, Moser/Kato–Ponce for the power $\rho^{n-1}$, bounded linear
-normalizations), as in MSY's Appendix A; not written out here [conditional on that bootstrap].
-So the essential missing input is an a priori bound $\sup_jd_{BM}(I^jK,B_n)<\infty$.
+### 6.2 Three-step smoothing and Theorem D (converge or escape)
+Write $\mathcal R_0g(u)=\int_{S^{n-1}\cap u^\perp}g\,d\mathcal H^{n-2}$ (unnormalized), so $\rho_{IL}=\frac1{n-1}\mathcal R_0(\rho_L^{n-1})$.
+Let $H^s=H^s(S^{n-1})$, $\|g\|_{H^s}^2=\sum_k(1+k(k+n-2))^s\|g_k\|_2^2$ ($g_k$ = degree-$k$ component). Standard facts used:
+* (S1) Funk–Hecke (Groemer, *Geometric Applications of Fourier Series and Spherical Harmonics*, §3.4; Gardner GT App. C):
+  $\mathcal R_0g=\sum_k\lambda_kg_k$, $\lambda_k=|S^{n-2}|P^{(n)}_k(0)$ ($P^{(n)}_k$ the Legendre polynomial of dimension $n$, $P^{(n)}_k(1)=1$);
+  $\lambda_k=0$ for odd $k$ and $|\lambda_{2m}|=|S^{n-2}|\prod_{i=1}^m\frac{2i-1}{n+2i-3}\le C_n(1+2m)^{-(n-2)/2}$. Hence
+  $\|\mathcal R_0g\|_{H^{s+(n-2)/2}}\le C_n\|g\|_{H^s}$ for $s\ge0$.
+* (S2) For $0<s<1$, $\|g\|_{H^s}^2\asymp\|g\|_2^2+\iint|g(x)-g(y)|^2|x-y|^{-(n-1)-2s}\,dx\,dy$; so if $F$ is $\Lambda$-Lipschitz on the
+  range of $g$, then $\|F\circ g\|_{H^s}\le C(\|F\circ g\|_2+\Lambda\|g\|_{H^s})$.
+* (S3) For $g\in H^1\cap L^\infty$ and $F\in C^1$ near the range of $g$: $F\circ g\in H^1$, $\nabla(F\circ g)=F'(g)\nabla g$.
+* (S4) Sobolev embedding $H^s(S^{n-1})\subset C^{0,\alpha}(S^{n-1})$ for $s>\frac{n-1}2+\alpha$, $0<\alpha<1$.
 
-### 6.3 Lemma 1 alone cannot give compactness
-[proved, sketch] There are star bodies $K_\varepsilon$ with $\beta(K_\varepsilon)\ge\beta_0>0$ and
-$d_{BM}(K_\varepsilon,B_n)\to\infty$, $d_{BM}(IK_\varepsilon,B_n)\to\infty$ ($\varepsilon\to0$): $K_\varepsilon=B_n\cup C_\varepsilon$, $C_\varepsilon$ the
-double cone of half-angle $\varepsilon$ around $\pm e_n$ truncated at height $h=\varepsilon^{-(n-1)/n}$ (smoothed to a star body).
-Then $|K_\varepsilon|\le C$ and $|IK_\varepsilon|\ge|IB_n|$ (monotonicity), so $\beta(K_\varepsilon)\ge\beta_0$. An ellipsoid $E\subseteq K_\varepsilon$
-with $K_\varepsilon\subseteq sE$ either has $r:=\rho_E(e_n)\le2$ (then $s\ge h/2$) or $r>2$; in the latter case, for $q\in E$ at distance
-$d$ from $\mathbb Re_n$ the points $(1-\lambda)re_n+\lambda q\in E$ with $\lambda=\frac{r-1}{2(r+h)}$ lie outside $B_n$, hence in the cone, so
-$\lambda d\le\tan\varepsilon\,(r+\lambda h)$, i.e. $d=O(\varepsilon h)$: $E$ lies in a cylinder of radius $O(\varepsilon h)$ around $\mathbb Re_n$, and
-$B_n\subseteq sE$ forces $s\gtrsim1/(\varepsilon h)=\varepsilon^{-1/n}$. Similarly $IK_\varepsilon$ is $\omega_{n-1}B_n$ plus a "plate"
-of radius $\asymp\varepsilon^{-1/n}$ and thickness $\asymp\varepsilon^{1-1/n}$ around $e_n^\perp$, and the same ellipsoid argument gives
-$d_{BM}(IK_\varepsilon,B_n)\to\infty$. So the monotone quantity $\beta$ does not control Banach–Mazur distance, even on intersection
-bodies; Lemma M needs a different input.
+**Lemma 6.1 (smoothing)** [proved modulo (S1)–(S4)]. Let $n\ge3$, $M\ge1$, $0<\alpha<\frac12$. There are $c=c(n)>0$ and
+$C=C(n,M,\alpha)$ such that for every star body $L$ with $B_n\subseteq L\subseteq MB_n$: $c\le\rho_{I^3L}\le C$ and
+$\|\rho_{I^3L}\|_{C^{0,\alpha}}\le C$.
+
+*Proof.* $\rho_0=\rho_L\in[1,M]$, $f_0=\rho_0^{n-1}$, $\|f_0\|_2\le C$. $\rho_1=\rho_{IL}=\frac{\mathcal R_0f_0}{n-1}$ takes values in
+$[c_1,M^{n-1}c_1]$, $c_1=\frac{|S^{n-2}|}{n-1}$, and $\|\rho_1\|_{H^{1/2}}\le\|\rho_1\|_{H^{(n-2)/2}}\le C$ by (S1). $f_1=\rho_1^{n-1}$ is
+bounded in $H^{1/2}$ by (S2) ($x\mapsto x^{n-1}$ is Lipschitz on the bounded range). $\rho_2=\frac{\mathcal R_0f_1}{n-1}$ is bounded in
+$H^{\frac12+\frac{n-2}2}\subseteq H^1$ (as $n\ge3$), with values in a compact subinterval of $(0,\infty)$; $f_2=\rho_2^{n-1}$ is bounded in $H^1$
+by (S3); $\rho_3=\rho_{I^3L}=\frac{\mathcal R_0f_2}{n-1}$ is bounded in $H^{1+\frac{n-2}2}=H^{n/2}$, and $\frac n2>\frac{n-1}2+\alpha$, so (S4)
+applies. Lower bounds: $\rho_{k+1}\ge c_1(\min\rho_k)^{n-1}$. $\square$
+
+**Theorem D** [proved modulo MSY, FNRZ Thm 1, (S1)–(S4)]. Let $n\ge3$ and $K$ a star body. If
+$\liminf_{j\to\infty}d_{BM}(I^jK,B_n)<\infty$, then $d_{BM}(I^jK,B_n)\to1$. Equivalently: for every star body, either
+$d_{BM}(I^jK,B_n)\to1$ or $d_{BM}(I^jK,B_n)\to\infty$.
+
+*Proof.* Take $M$ and $j_k\to\infty$ with $d_{BM}(K_{j_k},B_n)<M$, $K_j=I^jK$; choose $T_k\in GL(n)$ with
+$B_n\subseteq T_kK_{j_k}\subseteq MB_n$. By §2.1, $I^3(T_kK_{j_k})=c_kT_k^{-t}K_{j_k+3}$ with $c_k>0$. By Lemma 6.1 and Arzelà–Ascoli a
+subsequence of $\rho_{I^3(T_kK_{j_k})}$ converges uniformly to a continuous $\rho\ge c>0$, the radial function of a star body
+$L$; uniform convergence with a positive lower bound gives $d_{BM}(K_{j_k+3},L)\to1$. So the orbit has an accumulation point
+in $(\mathcal S_n,d_{BM})$, and Theorem C gives $d_{BM}(K_j,B_n)\to1$. $\square$
+
+(This replaces the earlier conditional "bootstrap" remark: bounded Banach–Mazur distance along a subsequence already suffices.)
+
+### 6.3 The missing lemma
+**Missing Lemma M (no escape to infinity).** For every star body $K\subset\mathbb R^n$, $n\ge3$:
+$\liminf_{j\to\infty}d_{BM}(I^jK,B_n)<\infty$.
+By Theorems C and D, Lemma M is equivalent to each of: (i) every orbit has an accumulation point in $(\mathcal S_n,d_{BM})$;
+(ii) $B_n$ attracts every star body in $\mathcal S_n$. It holds when some iterate $I^{j_0}K$ ($j_0\ge1$) is convex (Theorem B).
+§6.4–§6.5 show that it cannot follow from the Lyapunov function $\beta$ plus local information, and §7.2 gives numerical
+evidence for it.
+
+### 6.4 Lemma 1 alone cannot give compactness
+[proved] There are origin-symmetric star bodies $K_\varepsilon$ ($\varepsilon\to0$) with $\beta(K_\varepsilon)\ge\beta_0>0$,
+$d_{BM}(K_\varepsilon,B_n)\to\infty$ and $d_{BM}(IK_\varepsilon,B_n)\to\infty$.
+*Construction.* Let $h=\varepsilon^{-(n-1)/n}$, let $\varphi(\theta)$ be the angle between $\theta$ and the line $\mathbb Re_n$, and let
+$\rho_{K_\varepsilon}=\max(1,h\chi(\varphi/\varepsilon))$, where $\chi$ is continuous, $\chi=1$ on $[0,\frac12]$, $\chi=0$ on $[1,\infty)$, $0\le\chi\le1$.
+* $K_\varepsilon\subseteq B_n\cup Z(h\sin\varepsilon,h)$ and $he_n\in K_\varepsilon$, so §6.5(b1) gives
+  $d_{BM}(K_\varepsilon,B_n)\ge\min(\frac h2,\frac1{3h\sin\varepsilon})\ge c\,\varepsilon^{-1/n}$.
+* $|K_\varepsilon|\le|B_n|+2\omega_{n-1}h^n\sin^{n-1}\varepsilon\le C$ (as $h^n\varepsilon^{n-1}=1$), and $|IK_\varepsilon|\ge|IB_n|$ (monotonicity of $I$), so
+  $\beta(K_\varepsilon)\ge|IB_n|/C^{n-1}=:\beta_0$.
+* $u^\perp$ contains a direction with $\varphi<\varepsilon$ only if $|u_n|<\sin\varepsilon$; hence $\rho_{IK_\varepsilon}(u)=\omega_{n-1}$ for $|u_n|\ge\sin\varepsilon$,
+  and $IK_\varepsilon\subseteq\omega_{n-1}B_n\cup D(R,R\sin\varepsilon)$ with $R=\max\rho_{IK_\varepsilon}$. For $u\perp e_n$, $K_\varepsilon\cap u^\perp$ contains the
+  $(n-1)$-dimensional sector $\{\varphi\le\varepsilon/2,\ |x|\le h\}$, of volume $\ge c_n\varepsilon^{n-2}h^{n-1}=c_n\varepsilon^{-1/n}$. So
+  $c_n\varepsilon^{-1/n}\le R\le\omega_{n-1}+C_n\varepsilon^{n-2}h^{n-1}\le C_n'\varepsilon^{-1/n}$, $t:=R\sin\varepsilon\le C_n'\varepsilon^{1-1/n}$, and §6.5(b2) gives
+  $d_{BM}(IK_\varepsilon,B_n)\ge\min(\frac{c_n\varepsilon^{-1/n}}{2\omega_{n-1}},\frac{\omega_{n-1}}{3t})\to\infty$. $\square$
+
+So the monotone quantity $\beta$ does not control Banach–Mazur distance, even on intersection bodies; Lemma M needs a
+different input.
+
+### 6.5 Approximate 2-cycles far from the ball (cylinder $\leftrightarrow$ disc)
+Write $x=(x',x_n)$, $Z(r,\ell)=\{|x'|\le r,\ |x_n|\le\ell\}$ (cylinder), $D(R,t)=\{|x_n|\le t,\ |x|\le R\}$ (disc), $r,t<\frac13$, $\ell,R>2$.
+
+(a) *Sections* [proved]. If $u_n\ne0$ and $r|u'|\le\ell|u_n|$, then $Z\cap u^\perp$ is the graph over the ball $\{|x'|\le r\}\subset e_n^\perp$ of
+$x'\mapsto-\langle u',x'\rangle/u_n$, so $|Z\cap u^\perp|=\omega_{n-1}r^{n-1}/|u_n|$; if $u_n=0$, $|Z\cap u^\perp|=2\ell\,\omega_{n-2}r^{n-2}$. For
+$v'\ne0$, $D\cap v^\perp$ is the $(n-1)$-ball of radius $R$ in $v^\perp$ cut by a slab of half-width $t/|v'|$, so
+$|D\cap v^\perp|\le2\omega_{n-2}R^{n-2}t/|v'|$, with ratio $\to1$ when $t/|v'|=o(R)$; and $|D\cap v^\perp|=\omega_{n-1}R^{n-1}$ when $t/|v'|\ge R$.
+
+(b) *Distances* [proved]. Let $K$ be a star body. (b1) If $B_n\subseteq K\subseteq B_n\cup Z(r,\ell)$ and $K$ contains a point $y$ with
+$|y_n|\ge\ell_0$, then $d_{BM}(K,B_n)\ge\min(\frac{\ell_0}2,\frac1{3r})$. (b2) If $\omega B_n\subseteq K\subseteq\omega B_n\cup D(R,t)$ ($\omega>0$) and $K$
+contains a point $y$ with $|y'|\ge R_0$, then $d_{BM}(K,B_n)\ge\min(\frac{R_0}{2\omega},\frac\omega{3t})$. In particular
+$d_{BM}(B_n\cup Z(r,\ell),B_n)\ge\min(\frac\ell2,\frac1{3r})$ and $d_{BM}(B_n\cup D(R,t),B_n)\ge\min(\frac R2,\frac1{3t})$.
+Proof of (b1). Recall $d_{BM}(K,B_n)=\inf\{s:E\subseteq K\subseteq sE,\ E\text{ a centred ellipsoid}\}$. Let $E\subseteq K\subseteq sE$. If
+$E\subseteq\{|x_n|\le2\}$, then $y\in sE$ gives $s\ge\ell_0/2$. Otherwise pick $p\in E$ with $|p_n|>2$; then $p\notin B_n$, so $p\in Z$ and
+$|p'|\le r$. For $q\in E$ (replaced by $-q$ if needed so that $p_nq_n\ge0$), $x=\frac{p+q}2\in E\subseteq K$ has $|x_n|>1$, so $x\in Z$ and
+$|q'|\le2r+|p'|\le3r$. Thus $E\subseteq\{|x'|\le3r\}$, and $B_n\subseteq sE$ gives $s\ge\frac1{3r}$. (b2) is the same with the roles of $x'$
+and $x_n$ exchanged. If $E\subseteq\{|x'|\le2\omega\}$, then $s\ge R_0/(2\omega)$. Otherwise some $p\in E$ has $|p'|>2\omega$, so $p\in D$ and
+$|p_n|\le t$; for $q\in E$ with $\langle p',q'\rangle\ge0$ the midpoint has $|x'|\ge|p'|/2>\omega$, so $x\in D$ and $|q_n|\le3t$. Hence
+$E\subseteq\{|x_n|\le3t\}$ and $\omega B_n\subseteq sE$ gives $s\ge\omega/(3t)$. $\square$
+
+(c) *Leading-order model* [conditional on: as $r\to0$ with $V:=r^{n-1}\ell$ fixed, the overlap, truncation and union corrections
+in (a) change the radial functions by at most a factor $C_n$ everywhere and by a factor $1+o(1)$ outside a set of directions
+carrying volume $o(1)$; this is what (a) suggests, since $\rho_{I(B\cup Z)}=|B\cap u^\perp|+|Z\cap u^\perp|-|B\cap Z\cap u^\perp|$ lies
+between the maximum and the sum of the two section volumes]. "$\approx$" below is in this sense. From (a), with
+$\kappa=2\omega_{n-2}/\omega_{n-1}$,
+$$\omega_{n-1}^{-1}I(B_n\cup Z(r,\ell))\approx B_n\cup D(\kappa r^{n-2}\ell,\ r^{n-1}),\qquad
+\omega_{n-1}^{-1}I(B_n\cup D(R,t))\approx B_n\cup Z(\kappa tR^{n-2},\ R^{n-1}).$$
+The composite $(r,\ell)\mapsto(r',\ell')$ satisfies $r'/\ell'=r/\ell$ exactly and $V'=\kappa^{n(n-1)}V^{(n-1)^2}$. So
+$V^*=\kappa^{-(n-1)/(n-2)}$ ($=\pi^2/16$ for $n=3$) is a fixed point, unstable with multiplier $(n-1)^2$ for $\log V$. Hence, in the
+model, $K_r:=B_n\cup Z(r,V^*r^{1-n})$ satisfies $I^2K_r\approx cK_r$, while by (b) $d_{BM}(K_r,B_n)\ge\min(\frac{V^*}{2r^{n-1}},\frac1{3r})\to\infty$.
+Exact 2-cycles do not exist (Theorem A), so the corrections decide the fate of each orbit. The model predicts that orbits
+started near $V^*$ stay far from $B_n$ for about $\log_{(n-1)^2}(1/|\log(V/V^*)|)$ double steps. They then escape either toward
+the ball ($V\to0$) or toward a fat cylinder-like body in which the ball becomes negligible ($V\to\infty$), and in both cases
+toward a region where the orbit is observed to converge (§7.2). For $n=3$, the excess volume fraction
+$E=|K\setminus B|/|B|$ obeys $E\mapsto\frac{32}{3\pi^2}E^2$ per step, so $E^*=\frac{3\pi^2}{32}\approx0.925$. Volumes are modelled
+to relative error $o(1)$, so the model gives $\beta(K_r)\to\beta(B_n)(1+E^*)^{-(n-2)}$, where $E^*$ is the excess volume fraction at
+$V^*$ (for $n=3$: $7.40/1.925\approx3.85$).
+
+(d) *Consequences.* [conditional on (c); supported by §7.2] (i) There is no stability version of "Lemma 1 equality $\Rightarrow$
+ellipsoid" in $(\mathcal S_n,d_{BM})$: along $K_r$ the increment $\beta(IK_r)-\beta(K_r)$ tends to $0$ (as $\beta(I^2K_r)/\beta(K_r)\to1$
+and $\beta$ is monotone), while $d_{BM}(K_r,B_n)\to\infty$ and $\beta(K_r)$ stays well below $\beta(B_n)$. (ii) Lemma M is a genuinely global statement: orbits can spend arbitrarily many steps
+arbitrarily far from $B_n$. A multi-scale arrangement of such near-cycles (a thin cylinder carrying a much thinner one, and so
+on) is the natural candidate for an orbit with $d_{BM}\to\infty$; it was not analysed.
 
 ## 7. Numerical evidence
 
+### 7.1 One-step inequality and Lutwak's identity [numerical]
 `code_A/beta_check.py` (output `code_A/beta_check_out.txt`), $n=3$, spectral quadrature (Gauss–Legendre $48\times96$ on $S^2$,
 96-point trapezoid on great circles; $\beta(I^2K)$ on a $24\times48$ grid). [numerical]
 
@@ -292,7 +382,50 @@ bodies; Lemma M needs a different input.
 | non-symmetric, $\varepsilon=1.5$ | 7.2684637685 | 7.3659458273 | 7.3842897407 | $1\cdot10^{-11}$ |
 
 $\beta(B_3)=3\pi^2/4=7.4022033008$. The monotonicity and the Lutwak identity hold to quadrature accuracy; the ratio approaches
-the ball value along the orbit (consistent with Theorems B, C). Orbit experiments for non-convex bodies: §7.2 (to be added).
+the ball value along the orbit (consistent with Theorems B, C).
+
+### 7.2 Orbits of non-convex star bodies in $\mathbb R^3$ [numerical]
+$D_j$ denotes $\max/\min$ of the radial function of $M_j^{-1/2}I^jK$, $M_j$ the inertia matrix; $D_j\ge d_{BM}(I^jK,B_3)$.
+"Axis ratio" is the square root of the eigenvalue ratio of $M_j$ at the last step (the axis ratio of the limiting ellipsoid).
+
+(a) `code_A/orbit_sh.py` (output `orbit_sh_out.txt`, about 4 min). Spherical harmonics up to degree $L=96$ on a $146\times290$
+Gauss–Legendre × uniform grid, with $\rho_{IK}=\pi\sum_kP_k(0)(\rho_K^2)_k$ (Funk–Hecke). Checks: the ball is reproduced exactly
+($\rho_{IB}=\pi$, $\beta=3\pi^2/4$ to $10^{-14}$); for the ellipsoid $(1,2,\frac12)$ at $L=24$, $D=1.001$.
+
+| initial body | $\beta_0$ | $\beta(B_3)-\beta_{25}$ | $D_0$ | $D_{25}$ | axis ratio |
+|---|---|---|---|---|---|
+| 2 Gaussian spikes ($\pm e_1,\pm e_2$; amplitude 4, width 0.15) | 5.842 | $2.4\cdot10^{-6}$ | 5.67 | 1.002 | 3.31 |
+| 3 spikes (axes; amplitude 6, width 0.1) | 4.453 | $5.9\cdot10^{-6}$ | 6.98 | 1.003 | 1.00 |
+| 1 spike ($\pm e_3$; amplitude 8, width 0.08) | 6.405 | $4.8\cdot10^{-5}$ (resolution floor) | 3.70 | 1.003–1.007 | 17.6 |
+| random non-symmetric $\exp(\text{quartic})$ | 4.737 | $6.2\cdot10^{-8}$ | 18.3 | 1.0004 | 4.05 |
+
+$\beta_j$ is strictly increasing in every run.
+
+(b) `code_A/orbit_scan.py` (outputs `orbit_scan_out.txt`, `orbit_scan_L160_out.txt`, `orbit_scan_thin_out.txt`). Single spike
+$\rho_0=1+A\exp(-(1-|\theta_3|)/s^2)$, 30 steps.
+* $s=0.1$, $L=96$, $A\in\{1,2,3,4,5,6,8,12\}$: all orbits converge, with $D_{30}\le1.0005$ except at $A=8,12$, which floor at
+  1.003–1.015 because of resolution. The limiting axis ratio is $1.11,1.36,2.04,4.01,7.82,11.7,16.6,20.4$: it grows continuously
+  with $A$, and there is no threshold at this width.
+* At $L=160$ the $A=8$ floor disappears ($\beta$-deficit $1.1\cdot10^{-8}$, $D_{30}=1.000$).
+* $s=0.05$, $L=160$: $A=3,10$ converge ($D_{30}\le1.001$). $A=30$ (axis ratio about 44) is still resolution-limited
+  ($\beta$-deficit $1.9\cdot10^{-3}$, $D_{30}\approx1.04$).
+
+(c) `code_A/orbit_axi.py` (output `orbit_axi_out.txt`, about 30 s). Axisymmetric bodies, computed with 1D quadrature on
+6000-point Chebyshev-type grids in the colatitude and on great circles. Checks: the ball is exact, $\beta(B_3)$ is reproduced to
+$10^{-8}$, and a spheroid gives $D=1+10^{-7}$. The initial body is $B_3\cup Z(r,\ell)$ with $\ell=E_0/(1.5r^2)$, where $E_0$ is the
+excess volume fraction; the model of §6.5(c) has $E^*=0.925$.
+* $r=0.1$. $E_0=0.6$: the ball wins, $D_{15}=1.03$. $E_0=0.925,1.0,1.3$: the cylinder wins. The excess grows, $\max\rho$ reaches
+  60–420 times the ball radius, and the body tends to a long spheroid ($D_{15}=1.14,1.08,1.02$).
+* $r=0.03$ (angular width $4\cdot10^{-5}$). $E_0=0.925$: $D_j\ge7.7$ for $j\le8$ (first values $33,26,25,20,28$), and $\beta$ moves
+  only from 3.98 to 4.34 during $j\le4$ (the model gives 3.85); then the ball wins, with $D_{15}=1.02$. $E_0=0.95$: $D_j\ge13$ for
+  $j\le8$, and $\beta$ moves from 3.98 to 4.24 during $j\le5$; then the ball wins, with $D_{15}=1.06$.
+* Accuracy of the single-step model $E_{j+1}=\frac{32}{3\pi^2}E_j^2$: at $r=0.03$, $E_1=0.991$ against a predicted 0.923; at $r=0.1$,
+  $1.32$ against 0.90. The model is qualitatively right and improves as $r\to0$; its constant has an $O(1)$ error at moderate $r$.
+* For $r=0.1$, $E_0=1.3$, the late steps ($\max\rho/\text{ball}\approx400$) show $\beta$ fluctuations of order $10^{-3}$, including one
+  negative deficit. These are quadrature errors for extremely elongated bodies, not a violation of Lemma 1.
+
+Summary: every orbit tested converges in $\mathcal S_3$ (evidence for Lemma M). Thin cylinders near $E^*$ show the lingering far
+from $B_3$ predicted in §6.5: about 8 steps with $D_j\ge7.7$ and an almost stalled $\beta$.
 
 ## 8. Claim ledger (constructor A)
 | claim | tag |
@@ -307,6 +440,10 @@ the ball value along the orbit (consistent with Theorems B, C). Orbit experiment
 | §4.4 linearization with twist | [proved]; not needed |
 | Theorem B (convex global attraction) | [proved] modulo MSY, Busemann, John, Blaschke; audit pending |
 | Theorem C (dichotomy) | [proved] modulo MSY, FNRZ Thm 1; audit pending |
-| Lemma M (orbit compactness for star bodies) | open (missing lemma); §6.2(b) bootstrap [conditional] |
-| §6.3 spike example | [proved, sketch] |
-| §7 numerics | [numerical] |
+| Lemma 6.1 (three-step smoothing) | [proved] modulo (S1)–(S4) (standard); audit pending |
+| Theorem D (converge or $d_{BM}\to\infty$) | [proved] modulo MSY, FNRZ Thm 1, (S1)–(S4); audit pending |
+| Lemma M (no escape: $\liminf_jd_{BM}(I^jK,B_n)<\infty$) | open (missing lemma) |
+| §6.4 spike example | [proved] |
+| §6.5(a),(b) cylinder/disc sections and $d_{BM}$ bounds | [proved] |
+| §6.5(c),(d) approximate 2-cycles $K_r$, $V^*$, no stability of Lemma 1 far from $B_n$ | [conditional on the leading-order error bounds stated in (c)] |
+| §7.1 identity and monotonicity checks; §7.2 orbit experiments | [numerical] |
