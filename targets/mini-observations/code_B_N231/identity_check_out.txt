@@ -1,0 +1,22 @@
+(1) product-mean identity, K = 200000
+  n=  0  lhs=-10.909279-6.718496j  sum alpha^2 e^(in lam)=-10.909316-6.718675j  |lhs-rhs|=1.83e-04  (vs sum |alpha|^2 e^(in lam): diff 2.99e+01)
+  n=  1  lhs=-0.791900+9.637863j  sum alpha^2 e^(in lam)=-0.791969+9.638013j  |lhs-rhs|=1.66e-04  (vs sum |alpha|^2 e^(in lam): diff 1.30e+01)
+  n= -3  lhs=3.161748-3.012285j  sum alpha^2 e^(in lam)=3.161942-3.012196j  |lhs-rhs|=2.13e-04  (vs sum |alpha|^2 e^(in lam): diff 1.36e+01)
+  n=  7  lhs=-10.825720-9.661738j  sum alpha^2 e^(in lam)=-10.825872-9.661841j  |lhs-rhs|=1.83e-04  (vs sum |alpha|^2 e^(in lam): diff 2.73e+01)
+(2) harmonic family zeta^k: Fourier coefficients of c_{-1}(zeta) = M_k(zeta^{k-1} zeta^{-k})
+  hat c_{-1}(-1) = 1.000000+0.000000j  (nonzero => not in H^infty, consistent with harmonic counterexample)
+  hat c_{-1}(+1) = -2.01e-17+9.58e-19j
+(3) Theorem B, Phi(t)=t/log(e+t): l, mu_l, mu_l*Phi(2l/mu_l) (must be <= 2^-l)
+  l= 1  mu_l=0.03855  term=0.5  2^-l=5.000e-01
+  l= 2  mu_l=4.501e-7  term=0.25  2^-l=2.500e-01
+  l= 3  mu_l=8.551e-21  term=0.125  2^-l=1.250e-01
+  l= 4  mu_l=2.058e-55  term=0.0625  2^-l=6.250e-02
+  l= 5  mu_l=1.061e-138  term=0.03125  2^-l=3.125e-02
+  l= 6  mu_l=3.476e-333  term=0.01563  2^-l=1.562e-02
+  l= 7  mu_l=7.77e-778  term=0.007812  2^-l=7.812e-03
+  l= 8  mu_l=2.157e-1778  term=0.003906  2^-l=3.906e-03
+  l= 9  mu_l=6.271e-4002  term=0.001953  2^-l=1.953e-03
+  l=10  mu_l=8.913e-8894  term=0.0009766  2^-l=9.766e-04
+  l=11  mu_l=5.892e-19567  term=0.0004883  2^-l=4.883e-04
+  l=12  mu_l=3.129e-42692  term=0.0002441  2^-l=2.441e-04
+  sum over l<=12 of terms = 0.999756 (<= 1)
