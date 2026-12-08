@@ -1,0 +1,14 @@
+Part 1: exact constants of Lemma 4.1 (eta = 1/e)
+  heavy15        Ew= 0.188762 Delta=0.496717 tau=0.020697 K_1=1  K(eta)=6210.0
+  heavy11        Ew=-0.608445 Delta= 1.29104 tau=0.053793 K_1=80  K(eta)=6.41e+21
+  heavy102       Ew= -4.60787 Delta= 5.28928 tau= 0.22039 K_1=67636767067625  K(eta)=2.291e+113
+  rare1_heavy12  Ew=-0.509158 Delta=0.592825 tau=0.024701 K_1=14  K(eta)=1.226e+11
+Part 2: explicit chain of constants for heavy15 (beta = 1/2, d = 2)
+  K(eta)=6210, c_K(tau) ~ 4.168e-06 (w~: 4.168e-06, max: 5.559e-05), m_2 = 406200
+  c_+(tau) ~ 1.092e-05, eps=0.125, m_1=114664485, m=114664486, c_*=3.411e-07, kappa ~ 2.180e-09
+Part 3: Monte Carlo eta(L) = P(Y <= (Ew+tau)(L-1)), B = 20000 per entry
+  heavy15        L=8:0.1663  L=32:0.0804  L=128:0.0391  L=512:0.0203  L=2048:0.0110
+  heavy11        L=8:0.0478  L=32:0.0375  L=128:0.0341  L=512:0.0298  L=2048:0.0290
+  heavy102       L=8:0.0118  L=32:0.0102  L=128:0.0089  L=512:0.0086  L=2048:0.0102
+  rare1_heavy12  L=8:0.0772  L=32:0.0653  L=128:0.0556  L=512:0.0493  L=2048:0.0416
+L41_DONE

@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:36 PT (= 21:36 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 13:38 PT (= 21:38 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -510,7 +510,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   56aec431…): Thm 5.1 = Lemma (M), Thm 6.1 = (M′) under (H) (E e^{t₀ω⁺} < ∞, E ω⁻ < ∞, non-degenerate; atomicity not needed) via zigzag detour
   families over chords of the step profile (disjoint mod 3, ≥ c(β)n long chords, each family loses with probability ≤ e⁻¹ given the weights on π);
   Cor 7.1: Question q:lower answered POSITIVELY (via the paper's Remark rem:reduction, re-checked); Cor 7.2 dichotomy without lower exponential
-  moment. Hostile B (bc-ff49fd5f…) and blind B level 1, H1–H3 (bc-75dc9b60…) running.
+  moment. Hostile B (13:38 PT): overall VALID (five cosmetic wording fixes; chord lemmas machine-checked, mod-3 needed; per-path rate fixed before κ;
+  Remark rem:reduction checked line by line); NEW AFAWCT; for integrable purely atomic laws (T1) ⇔ (T2) ⇔ E e^{tω⁺} < ∞; open: E ω⁻ = ∞ and mixed
+  laws. Blind B level 1 (bc-75dc9b60…) running. At verdict: decide whether N211 ("countable value sets and unbounded weights") becomes full.
 - Tier B launched 13:10 PT (~3 h, all STILL OPEN): N231 natural uniformly bounded version (constructor_B_N231.md; bc-fe5374ab…); N123 Problem local
   (flotation-homothety constructor_B.md; bc-69661e7b…); N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…); N210 (NM)
   (saw-maximal-paths constructor_C.md; bc-3bc2e83c…). Still queued: N069 Statement B on a subregion; N080 Problem DL.

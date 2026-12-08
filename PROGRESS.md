@@ -700,3 +700,4 @@
 - 2026-12-08 13:34 PT — gradient-curve-tail (N064) second pass: blind B valid, hostile B valid with minor fixes → VERIFIED: Λ(R) ≤ 26R^{3/2}(log R)^{1/4}, the length tail of gradient curves is heavier than the distance tail (N064 stays partial, stronger). Paper version 2 next.
 - 2026-12-08 13:35 PT — barker-larman-planar hostile audit: no fatal error; the near-counterexample confirmed at 40 digits (and improved). Problem sheets N078, N082, N089, N099, N146, N187 synced.
 - 2026-12-08 13:36 PT — barker-larman-planar (N116): interim verdict VERIFIED → N116 partial (modest): rigidity results near odd-denominator discs; numerical near-counterexamples near the disc of radius √2 (exact solution open, phase 2 running).
+- 2026-12-08 13:38 PT — lpp-weights hostile audit B: all valid; Lemma (M) and (M′) under a heavy lower tail, Question q:lower answered positively (new as far as we can tell). Blind reconstruction B pending.

@@ -1,0 +1,12 @@
+d=3, x=(n/3,n/3,n/3); MT = min #turns over maximal paths, C = #maximal paths
+heavy15  n=  30 B= 2000  MT/n: mean=0.4281 q01=0.2667 min=0.2000 | log2C/n: mean=0.3333 q01=0.0862 min=0.0000 P(log2C<=0.02n)=0.0005
+heavy15  n=  60 B= 2000  MT/n: mean=0.4279 q01=0.3000 min=0.2500 | log2C/n: mean=0.3256 q01=0.1431 min=0.0764 P(log2C<=0.02n)=0.0000
+heavy15  n=  90 B= 1000  MT/n: mean=0.4281 q01=0.3333 min=0.3000 | log2C/n: mean=0.3251 q01=0.1579 min=0.1130 P(log2C<=0.02n)=0.0000
+heavy15  n= 120 B=  600  MT/n: mean=0.4245 q01=0.3416 min=0.3083 | log2C/n: mean=0.3277 q01=0.1823 min=0.1571 P(log2C<=0.02n)=0.0000
+heavy15  n= 150 B=  400  MT/n: mean=0.4237 q01=0.3467 min=0.3333 | log2C/n: mean=0.3278 q01=0.2155 min=0.1613 P(log2C<=0.02n)=0.0000
+bern     n=  30 B= 2000  MT/n: mean=0.3931 q01=0.2333 min=0.1667 | log2C/n: mean=0.4024 q01=0.1333 min=0.0528 P(log2C<=0.02n)=0.0000
+bern     n=  60 B= 2000  MT/n: mean=0.3732 q01=0.2667 min=0.2333 | log2C/n: mean=0.4331 q01=0.2333 min=0.1015 P(log2C<=0.02n)=0.0000
+bern     n=  90 B= 1000  MT/n: mean=0.3547 q01=0.2778 min=0.2444 | log2C/n: mean=0.4617 q01=0.3267 min=0.2416 P(log2C<=0.02n)=0.0000
+bern     n= 120 B=  600  MT/n: mean=0.3437 q01=0.2833 min=0.2500 | log2C/n: mean=0.4779 q01=0.3631 min=0.2772 P(log2C<=0.02n)=0.0000
+bern     n= 150 B=  400  MT/n: mean=0.3361 q01=0.2800 min=0.2800 | log2C/n: mean=0.4914 q01=0.3857 min=0.3494 P(log2C<=0.02n)=0.0000
+D3_DONE
