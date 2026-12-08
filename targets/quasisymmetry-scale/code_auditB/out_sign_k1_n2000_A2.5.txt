@@ -1,0 +1,8 @@
+k=1 n=2000 A=2.5 rho=3.0: DFT on |z|=3.900, prec=455 bits; aliasing bound (relative to R^j) inf; max_j |Im p_j| rho^j = 0.0e+00 (real coefficients expected); N=1242, largest term 5.52e+46
+  c= 3.500: max u off strips = -0.2523 | max |u - bg| off strips = 0.0307 | frac(u>0) (interior grid) = 0.1925 | off-strip points 894, uncertified 0
+  c= 3.750: max u off strips = -0.0547 | max |u - bg| off strips = 0.0328 | frac(u>0) (interior grid) = 0.1942 | off-strip points 894, uncertified 0
+  c= 3.820: max u off strips = -0.0051 | max |u - bg| off strips = 0.0333 | frac(u>0) (interior grid) = 0.1942 | off-strip points 894, uncertified 0
+
+real	0m25.915s
+user	0m25.901s
+sys	0m0.012s

@@ -1,0 +1,26 @@
+== Lemma 1.1 (Mehler-Heine for F_{n,j}) ==
+  j=0 c=2.3948  n=  100: max |F - Lambda| on [0,c] = 6.23e-03
+  j=0 c=2.3948  n= 1000: max |F - Lambda| on [0,c] = 6.24e-04
+  j=0 c=2.3948  n= 5000: max |F - Lambda| on [0,c] = 1.25e-04
+  j=0: Lambda_j strictly decreasing on grid of [0, j_(j,1)-0.01]: True; Lambda_j(c) = 5.2022e-03
+  j=1 c=3.8217  n=  100: max |F - Lambda| on [0,c] = 4.84e-03
+  j=1 c=3.8217  n= 1000: max |F - Lambda| on [0,c] = 4.86e-04
+  j=1 c=3.8217  n= 5000: max |F - Lambda| on [0,c] = 9.73e-05
+  j=1: Lambda_j strictly decreasing on grid of [0, j_(j,1)-0.01]: True; Lambda_j(c) = 2.1105e-03
+  j=2 c=5.1256  n=  100: max |F - Lambda| on [0,c] = 4.39e-03
+  j=2 c=5.1256  n= 1000: max |F - Lambda| on [0,c] = 4.43e-04
+  j=2 c=5.1256  n= 5000: max |F - Lambda| on [0,c] = 8.86e-05
+  j=2: Lambda_j strictly decreasing on grid of [0, j_(j,1)-0.01]: True; Lambda_j(c) = 1.0353e-03
+  j=3 c=6.3702  n=  100: max |F - Lambda| on [0,c] = 4.17e-03
+  j=3 c=6.3702  n= 1000: max |F - Lambda| on [0,c] = 4.22e-04
+  j=3 c=6.3702  n= 5000: max |F - Lambda| on [0,c] = 8.44e-05
+  j=3: Lambda_j strictly decreasing on grid of [0, j_(j,1)-0.01]: True; Lambda_j(c) = 5.5429e-04
+  j=4 c=7.5783  n=  100: max |F - Lambda| on [0,c] = 4.04e-03
+  j=4 c=7.5783  n= 1000: max |F - Lambda| on [0,c] = 4.10e-04
+  j=4 c=7.5783  n= 5000: max |F - Lambda| on [0,c] = 8.21e-05
+  j=4: Lambda_j strictly decreasing on grid of [0, j_(j,1)-0.01]: True; Lambda_j(c) = 3.1264e-04
+== (S1)/(S2) for the erf part s (no dbar correction) ==
+  A=1.0: max_(pi/2<=y<=4pi/3,|x|<=20) |zeta||s - 1| * A e^(2A^2) = 0.5420 (claimed <= 2.2); max |s(iy)-1|/erfc(2Ay/pi) = 0.9968 (<= 1)
+  A=1.5: max_(pi/2<=y<=4pi/3,|x|<=20) |zeta||s - 1| * A e^(2A^2) = 0.5743 (claimed <= 2.2); max |s(iy)-1|/erfc(2Ay/pi) = 0.9951 (<= 1)
+  A=2.0: max_(pi/2<=y<=4pi/3,|x|<=20) |zeta||s - 1| * A e^(2A^2) = 0.5932 (claimed <= 2.2); max |s(iy)-1|/erfc(2Ay/pi) = 0.9935 (<= 1)
+  A=3.0: max_(pi/2<=y<=4pi/3,|x|<=20) |zeta||s - 1| * A e^(2A^2) = 0.6105 (claimed <= 2.2); max |s(iy)-1|/erfc(2Ay/pi) = 0.9902 (<= 1)

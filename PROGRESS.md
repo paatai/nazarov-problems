@@ -593,3 +593,4 @@
 - 2026-12-08 03:28 PT — semi-one-sided v2 paper audit 2: PASS WITH FIXES (no error; scope: arcs only with constants depending on the length). Version 2 revision 1 applies all required fixes of both v2 audits (21 pp.). Sent to both auditors for confirmation.
 - 2026-12-08 03:32 PT — hinf-large paper version 2 drafted (22 pp.; Theorem 1.8 27.09β^{−2} in the disc algebra; Theorem 1.9 π√6β^{−2}; Proposition 1.10 real-part sharpness). Two independent v2 paper audits launched (v1 = 87ee307).
 - 2026-12-08 03:32 PT — semi-one-sided paper version 2 FINAL (both v2 paper auditors PASS on revision 1; 21 pp.; supersedes version 1). README and REPORT updated.
+- 2026-12-08 03:52 PT — hinf-large v2 paper audit 1: PASS WITH FIXES (no mathematical, scope or citation error; Theorem 1.9 with π√6 checks out; three presentation fixes). Waiting for v2 audit 2.

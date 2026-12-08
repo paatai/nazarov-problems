@@ -1,0 +1,42 @@
+== Section 9.3: high-precision values (mpmath; p by direct quadrature and binomial series) ==
+alpha=0.75: m=2.62205755429 p(1)=0.830896216181 q(1)=0.452481986175 A=1.1050163659 int=11.9437368654 sigma=13.3375433167 2m(2sigma)^1/2=27.0847689536 m(2sigma)^1/2=13.5423844768
+alpha=0.8407: m=2.06926983878 p(1)=0.81384590364 q(1)=0.447414144483 A=1.11753284103 int=15.3875104172 sigma=17.0700963722 2m(2sigma)^1/2=24.1813257547 m(2sigma)^1/2=12.0906628774
+
+== Section 9.3: upper bounds by left Riemann sums in y = log x (float64, margins), Y = 40, N = 4e6 ==
+alpha=0.75: g decreasing on grid: True; p(X)+tail-m = 7.02e-14; tail = 1.24e-08
+   sigma_up = 13.337637531 (trapezoid estimate 13.337543323);  C_up = 27.0848646, C_up/2 = 13.5424323  (trapezoid C = 27.0847690)
+alpha=0.8407: g decreasing on grid: True; p(X)+tail-m = 9.24e-12; tail = 3.08e-05
+   sigma_up = 17.070188020 (trapezoid estimate 17.070106191);  C_up = 24.1813907, C_up/2 = 12.0906953  (trapezoid C = 24.1813327)
+   targets: alpha=3/4: sigma < 13.3377, C < 27.085, C/2 < 13.543;  alpha=0.8407: C < 24.1815 (< 24.19), C/2 < 12.091
+
+== Optimal alpha (golden section on the mpmath value, 12 digits) ==
+   alpha_opt ~ 0.84066807, C_min ~ 24.1813254
+
+== Theorem 1.9 / Lemma 9.10 / Corollary 9.11 ==
+   pi sqrt6 = 7.69529898097 (< 7.70);  pi sqrt6/2 = 3.84764949049 (< 3.848)
+   min_c (pi/2)(c + 6/c) at c = sqrt6: 7.69529898097
+   sqrt(1+1.43^2) = 1.744964183 <= 1.745 < 1/(pi/2-1) = 1.751938394
+   G(1/1.43) = 0.02579845608;  G'(d) = -1 - (4/pi) d/(1+d^2)^2 < 0
+   min gamma(r)/min(r^3,1) on 2801 log-spaced r in [1e-6, 1e8] = 0.19455311
+   min E(r)/min(r^4,r^2) on the same grid = 1.8683527e-8  (E(r) ~ (4/pi^2 - 1/6) r^4 = 0.238618 r^4 as r -> 0)
+   case (i) factor (4/pi^2)(1+1/1.745)^2 - 1 = 0.0028918012 > 0
+   case (ii) algebra at delta=0.1: difference 4.93e-31
+   case (ii) algebra at delta=0.5: difference 9.86e-32
+   case (ii) algebra at delta=0.699301: difference -1.97e-31
+
+== Remark 10.2 (new sentences) ==
+   ell=1/25: arctan^2(1/(pi ell))/(pi^2 ell) = 5.2947984 (> 5.29 > pi^2/2 = 4.9348); exact ell(H arctan H)^2 = 8.7782054, H = 10.065434 >= 1/(pi ell) = 7.9577472
+   eps=0.008: ell = eps log(1/eps) = 0.03862651 (<= 1/25 = 0.04)
+   eps=0.0001: ell = eps log(1/eps) = 0.00092103404 (<= 1/25 = 0.04)
+   lower bound decreasing in ell on [0.001, 0.04]: True
+
+== Remark 10.3 ==
+   c2 = 1.139407478; 8 + c2 = 9.139407478; S = 16 + 2c2 = 18.27881496; (pi/2)(17 + 2c2) = 30.28309172 (< 30.3); 7pi/2 = 10.99557429 (< 11)
+
+== Proposition 1.10 and Remark 10.6 ==
+   3/(sqrt2 pi) = 0.6752372371 (> 0.675);  sqrt2/pi = 0.4501581581 (< 0.451);  2/sqrt5 = 0.89442719 > sqrt3/2 = 0.8660254
+   min over beta-grid of sqrt2 n/pi - (0.675 beta^-2 - 0.451) = 0.00187858 (>= 0)
+   frame operator: max |U U^T - (n/2) I| over n in {2,...,100} = 7.1e-15
+   min over n, j of (dual norm of psi_j) - (3/(2n))^(1/2) = 1.96e-05 (>= 0 up to grid error)
+   min over beta-grid of 4 beta^2/(3 - 2 beta^2) - 2/n = 3.00927e-36 (> 0)
+   Moebius check: h(0) = -0.37 (sigma1 xi = -0.37), h'(0) = 0.8631 (sigma2(1-xi^2) = 0.8631)

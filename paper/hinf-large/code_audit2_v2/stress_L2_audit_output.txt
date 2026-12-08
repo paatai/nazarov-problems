@@ -1,0 +1,34 @@
+spike w=4      c=  1.0 lam=1e-02: nit=   21 resid=4.3e-10 max|g|=   20.10 ||g||^2/(3||f||^2)=0.420  Lemma9.4(a) ratio=0.124  Lemma9.4(b) ratio=0.595
+spike w=4      c=  1.0 lam=1e-04: nit=   22 resid=1.7e-10 max|g|=   20.66 ||g||^2/(3||f||^2)=0.435  Lemma9.4(a) ratio=0.131  Lemma9.4(b) ratio=0.602
+spike w=4      c=  3.0 lam=1e-02: nit=   29 resid=4.3e-10 max|g|=   60.92 ||g||^2/(3||f||^2)=0.444  Lemma9.4(a) ratio=0.149  Lemma9.4(b) ratio=0.718
+spike w=4      c=  3.0 lam=1e-04: nit=   31 resid=9.5e-11 max|g|=   65.83 ||g||^2/(3||f||^2)=0.499  Lemma9.4(a) ratio=0.172  Lemma9.4(b) ratio=0.735
+spike w=4      c= 10.0 lam=1e-02: nit=   44 resid=4.1e-09 max|g|=  191.48 ||g||^2/(3||f||^2)=0.421  Lemma9.4(a) ratio=0.141  Lemma9.4(b) ratio=0.787
+spike w=4      c= 10.0 lam=1e-04: nit=   41 resid=7.8e-09 max|g|=  227.40 ||g||^2/(3||f||^2)=0.556  Lemma9.4(a) ratio=0.202  Lemma9.4(b) ratio=0.838
+spike w=4      c= 30.0 lam=1e-02: nit=   84 resid=2.1e-08 max|g|=  525.44 ||g||^2/(3||f||^2)=0.382  Lemma9.4(a) ratio=0.127  Lemma9.4(b) ratio=0.775
+spike w=4      c= 30.0 lam=1e-04: nit=   69 resid=1.6e-08 max|g|=  688.94 ||g||^2/(3||f||^2)=0.587  Lemma9.4(a) ratio=0.187  Lemma9.4(b) ratio=0.903
+spike w=16     c=  1.0 lam=1e-02: nit=   26 resid=4.4e-09 max|g|=   12.46 ||g||^2/(3||f||^2)=0.390  Lemma9.4(a) ratio=0.095  Lemma9.4(b) ratio=0.500
+spike w=16     c=  1.0 lam=1e-04: nit=   28 resid=2.9e-09 max|g|=   12.70 ||g||^2/(3||f||^2)=0.395  Lemma9.4(a) ratio=0.097  Lemma9.4(b) ratio=0.503
+spike w=16     c=  3.0 lam=1e-02: nit=   43 resid=1.7e-09 max|g|=   37.49 ||g||^2/(3||f||^2)=0.433  Lemma9.4(a) ratio=0.136  Lemma9.4(b) ratio=0.656
+spike w=16     c=  3.0 lam=1e-04: nit=   45 resid=2.6e-09 max|g|=   39.12 ||g||^2/(3||f||^2)=0.455  Lemma9.4(a) ratio=0.145  Lemma9.4(b) ratio=0.661
+spike w=16     c= 10.0 lam=1e-02: nit=   67 resid=6.1e-09 max|g|=  118.62 ||g||^2/(3||f||^2)=0.440  Lemma9.4(a) ratio=0.151  Lemma9.4(b) ratio=0.769
+spike w=16     c= 10.0 lam=1e-04: nit=   65 resid=1.8e-08 max|g|=  129.02 ||g||^2/(3||f||^2)=0.514  Lemma9.4(a) ratio=0.182  Lemma9.4(b) ratio=0.777
+spike w=16     c= 30.0 lam=1e-02: nit=   79 resid=7.2e-08 max|g|=  329.08 ||g||^2/(3||f||^2)=0.406  Lemma9.4(a) ratio=0.140  Lemma9.4(b) ratio=0.808
+spike w=16     c= 30.0 lam=1e-04: nit=  116 resid=1.3e-08 max|g|=  378.02 ||g||^2/(3||f||^2)=0.554  Lemma9.4(a) ratio=0.202  Lemma9.4(b) ratio=0.850
+kernel r=0.99  c=  1.0 lam=1e-02: nit=   26 resid=2.3e-09 max|g|=   21.35 ||g||^2/(3||f||^2)=0.433  Lemma9.4(a) ratio=0.109  Lemma9.4(b) ratio=0.600
+kernel r=0.99  c=  1.0 lam=1e-04: nit=   27 resid=4.1e-10 max|g|=   22.41 ||g||^2/(3||f||^2)=0.451  Lemma9.4(a) ratio=0.114  Lemma9.4(b) ratio=0.609
+kernel r=0.99  c=  3.0 lam=1e-02: nit=   41 resid=2.6e-09 max|g|=   64.59 ||g||^2/(3||f||^2)=0.460  Lemma9.4(a) ratio=0.133  Lemma9.4(b) ratio=0.744
+kernel r=0.99  c=  3.0 lam=1e-04: nit=   40 resid=3.4e-09 max|g|=   73.74 ||g||^2/(3||f||^2)=0.522  Lemma9.4(a) ratio=0.151  Lemma9.4(b) ratio=0.765
+kernel r=0.99  c= 10.0 lam=1e-02: nit=   71 resid=5.7e-09 max|g|=  196.39 ||g||^2/(3||f||^2)=0.436  Lemma9.4(a) ratio=0.129  Lemma9.4(b) ratio=0.819
+kernel r=0.99  c= 10.0 lam=1e-04: nit=   71 resid=5.4e-09 max|g|=  259.25 ||g||^2/(3||f||^2)=0.577  Lemma9.4(a) ratio=0.174  Lemma9.4(b) ratio=0.871
+kernel r=0.99  c= 30.0 lam=1e-02: nit=   89 resid=1.7e-08 max|g|=  523.76 ||g||^2/(3||f||^2)=0.395  Lemma9.4(a) ratio=0.116  Lemma9.4(b) ratio=0.815
+kernel r=0.99  c= 30.0 lam=1e-04: nit=  149 resid=3.2e-08 max|g|=  789.53 ||g||^2/(3||f||^2)=0.601  Lemma9.4(a) ratio=0.175  Lemma9.4(b) ratio=0.928
+kernel r=0.9   c=  1.0 lam=1e-02: nit=   23 resid=4.0e-09 max|g|=    5.82 ||g||^2/(3||f||^2)=0.371  Lemma9.4(a) ratio=0.057  Lemma9.4(b) ratio=0.401
+kernel r=0.9   c=  1.0 lam=1e-04: nit=   26 resid=5.3e-10 max|g|=    5.89 ||g||^2/(3||f||^2)=0.373  Lemma9.4(a) ratio=0.057  Lemma9.4(b) ratio=0.403
+kernel r=0.9   c=  3.0 lam=1e-02: nit=   40 resid=2.2e-08 max|g|=   19.69 ||g||^2/(3||f||^2)=0.427  Lemma9.4(a) ratio=0.105  Lemma9.4(b) ratio=0.643
+kernel r=0.9   c=  3.0 lam=1e-04: nit=   46 resid=6.9e-09 max|g|=   20.63 ||g||^2/(3||f||^2)=0.444  Lemma9.4(a) ratio=0.110  Lemma9.4(b) ratio=0.648
+kernel r=0.9   c= 10.0 lam=1e-02: nit=   59 resid=8.0e-09 max|g|=   66.04 ||g||^2/(3||f||^2)=0.454  Lemma9.4(a) ratio=0.130  Lemma9.4(b) ratio=0.817
+kernel r=0.9   c= 10.0 lam=1e-04: nit=   82 resid=9.9e-09 max|g|=   75.90 ||g||^2/(3||f||^2)=0.517  Lemma9.4(a) ratio=0.150  Lemma9.4(b) ratio=0.830
+kernel r=0.9   c= 30.0 lam=1e-02: nit=   55 resid=8.1e-09 max|g|=  181.06 ||g||^2/(3||f||^2)=0.428  Lemma9.4(a) ratio=0.126  Lemma9.4(b) ratio=0.892
+kernel r=0.9   c= 30.0 lam=1e-04: nit=  115 resid=2.5e-08 max|g|=  237.70 ||g||^2/(3||f||^2)=0.559  Lemma9.4(a) ratio=0.169  Lemma9.4(b) ratio=0.923
+worst ratios (all should be <= 1): {'L2': np.float64(0.6007), 'apriori_a': np.float64(0.2024), 'apriori_b': np.float64(0.9276)}
+Lemma 9.10 on a grid: min E(r) = 0.0  min E(r)/min(r^4, r) for r > 0: 0.12764914623495116

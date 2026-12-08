@@ -1,0 +1,12 @@
+A=1.5 h=0.01: ||g||_inf = 1.182e-05 (bound 1.272e-04), ||g||_1 = 3.573e-05 (bound 8.899e-04); eta_A = 2.0118e-02
+  quadrature: max |v_h - v_(h/2)| at 5 points = 4.34e-11 (|v| there up to 5.00e-06)
+  (1) max |v| = 6.774e-06 (claimed <= 6.869e-04);  max |z v| = 2.282e-05 (claimed <= 3.825e-03)
+  (2) circle z0=(0.3+2.4j), R=0.9: |mean(S) - S(z0)| = 7.05e-10;  |mean(H) - H(z0)| = 2.36e-06
+  (2) circle z0=(-1+3.6j), R=1.2: |mean(S) - S(z0)| = 5.55e-11;  |mean(H) - H(z0)| = 3.07e-06
+  (2) circle z0=-2.9j, R=1.0: |mean(S) - S(z0)| = 1.43e-10;  |mean(H) - H(z0)| = 5.11e-07
+  (2) circle z0=(2.5+2j), R=0.8: |mean(S) - S(z0)| = 5.78e-15;  |mean(H) - H(z0)| = 9.38e-12
+  (3) max |S(-z) + S(z)| = 3.22e-20;  max |S(conj z) + conj S(z)| = 8.47e-22
+  (4) (S1): max |z||S - sgn Im z| on |Im z| in [pi/2, 3pi], |x|<=15 = 4.255e-03 at (-0.5+1.5707963267948966j)  (eta_A = 2.012e-02); ratio 0.211
+  (5) (S2): max |S(iy) - 1| / (erfc(2Ay/pi) + 0.9 e^(-3A^2)/A) on [0, pi/2] = 0.9993 (<= 1)
+  (6) max |S - s| on |z| <= 3.0 = 8.119e-06
+  (6) max |S - s| on |z| <= 3.8 = 5.429e-05

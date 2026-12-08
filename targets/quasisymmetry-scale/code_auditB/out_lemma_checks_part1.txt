@@ -1,0 +1,43 @@
+== Lemma 2.1 constants ==
+  ||g||_inf  coefficient 1/(2 sqrt(3pi))                 = 0.16287   (claimed <= 0.163)
+  ||g||_1    coefficient (4pi/3) sqrt(2pi)/(2sqrt(3pi))   = 1.71007   (claimed 1.710)
+  ||wg||_inf coefficient (1/sqrt e + 4pi/3)/(2sqrt(3pi))  = 0.78100   (claimed 0.782 <= 0.79)
+  ||wg||_1   coefficient (4pi/3) k0 (2 + (4pi/3)sqrt(2pi)) = 8.52755   (claimed 8.53 <= 8.6)
+  ||v||_inf  2*0.163 + 1.71/pi                            = 0.87031   (claimed <= 0.88)
+  ||zeta v|| (1.71+8.6)/pi + 2*0.79                       = 4.86177   (claimed <= 4.9)
+  max u/cosh u = 0.662743 at u = 1.199679;  2*max = 1.32549 (claimed 1.3255)
+  (S1) coefficient (2max + 4pi/3)/sqrt(2pi)               = 2.199878   (claimed <= 2.2)
+  explicit chi (exp(-1/t) gluing over [2pi/3, 4pi/3]): max |chi'| ~ 0.9549  (need <= 1)
+  on L: max cos y = -0.500000 (<= -1/2), min sin(y/2) = 0.866025 (>= 0.866025)
+  on [pi/2,4pi/3]: max cos y = 2.07e-43 (<= 0), min sin(y/2) = 0.707107 (>= 0.707107)
+== Lemma 1.2 ==
+  (i)  max |erfc Z| / (e^(-Re Z^2) min(1, 1/(sqrt(pi) Re Z))) over 4000 random Z, Re Z > 0: 0.998866  (must be <= 1)
+  (ii) max |erf Z| / ((2/sqrt(pi))|Z| e^|Z|^2) over 4000 random Z: 0.997639  (must be <= 1)
+  (iii) int_0^inf u erfc(u) du = 0.25  (claimed 1/4)
+== Lemma 4.1 and the sign/symmetry identities ==
+  k=2: s0=2.2214; 22165 random points of O: not covered by any T_j: 0; |Im z^k| < k r^(k-1): 0 (min ratio 1.1249); wrong sign: 0; r < s0: 0
+  k=3: s0=3.1416; 22227 random points of O: not covered by any T_j: 0; |Im z^k| < k r^(k-1): 0 (min ratio 1.0754); wrong sign: 0; r < s0: 0
+  k=4: s0=4.1047; 22357 random points of O: not covered by any T_j: 0; |Im z^k| < k r^(k-1): 0 (min ratio 1.0462); wrong sign: 0; r < s0: 0
+  k=5: s0=5.0832; 22410 random points of O: not covered by any T_j: 0; |Im z^k| < k r^(k-1): 0 (min ratio 1.0270); wrong sign: 0; r < s0: 0
+  k=6: s0=6.0691; 22512 random points of O: not covered by any T_j: 0; |Im z^k| < k r^(k-1): 0 (min ratio 1.0168); wrong sign: 0; r < s0: 0
+  k=7: s0=7.0591; 22488 random points of O: not covered by any T_j: 0; |Im z^k| < k r^(k-1): 0 (min ratio 1.0200); wrong sign: 0; r < s0: 0
+  k=8: s0=8.0516; 22356 random points of O: not covered by any T_j: 0; |Im z^k| < k r^(k-1): 0 (min ratio 1.0319); wrong sign: 0; r < s0: 0
+  prod_l sin(th - pi l/k) = (-1)^(k-1) 2^(1-k) sin(k th): max error 5.6e-16 (k<=8)
+  S_k(conj z) = -conj S_k(z) (surrogate, k<=5): max rel. error 2.4e-39
+== Lemma 5.2 / Proposition 5.3 with only n > c/pi ==
+  d=0.05: lambda_1^D(U_n) >= 1.724e+04  >  n^2 lambda^flat(U) (1-c^2/6n^2)^-2 <= 4417  -> Lemma 5.2 as stated FAILS: True
+  d=0.02: lambda_1^D(U_n) >= 1.078e+05  >  n^2 lambda^flat(U) (1-c^2/6n^2)^-2 <= 6882  -> Lemma 5.2 as stated FAILS: True
+  d=0.01: lambda_1^D(U_n) >= 4.311e+05  >  n^2 lambda^flat(U) (1-c^2/6n^2)^-2 <= 1.568e+04  -> Lemma 5.2 as stated FAILS: True
+  Prop 5.3 at n=2, c=6, alpha=pi, w=6.06: conclusion 'c <= -1.603' is false for c = 6 (hypothesis holds for every f).
+  With n > c/sqrt(6) (i.e. 1 - c^2/(6n^2) > 0) both statements are correct.
+== (S4) for the surrogate s and the threshold j_1 ==
+  A=1.0, k=1: the two sufficient conditions in the proof of (S4) first hold near j ~ 9.84e+04 (log j = 11.5)
+  A=1.0, k=2: the two sufficient conditions in the proof of (S4) first hold near j ~ 1.51e+06 (log j = 14.2)
+  A=1.0, k=4: the two sufficient conditions in the proof of (S4) first hold near j ~ 2.01e+07 (log j = 16.8)
+  A=1.5, k=1: the two sufficient conditions in the proof of (S4) first hold near j ~ 2.35e+06 (log j = 14.7)
+  A=1.5, k=2: the two sufficient conditions in the proof of (S4) first hold near j ~ 3.12e+07 (log j = 17.3)
+  A=1.5, k=4: the two sufficient conditions in the proof of (S4) first hold near j ~ 3.57e+08 (log j = 19.7)
+  A=3.0, k=1: the two sufficient conditions in the proof of (S4) first hold near j ~ 3.57e+08 (log j = 19.7)
+  A=3.0, k=2: the two sufficient conditions in the proof of (S4) first hold near j ~ 4.1e+09 (log j = 22.1)
+  A=3.0, k=4: the two sufficient conditions in the proof of (S4) first hold near j ~ 4.47e+10 (log j = 24.5)
+  (so n_0 >= j_1 is astronomically large; the 27/(16 log j) bound itself is not testable at accessible j, see s4 in the report)

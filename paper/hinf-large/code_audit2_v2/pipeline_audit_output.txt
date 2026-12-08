@@ -1,0 +1,7 @@
+Prop1.10 system n=4                lam=1e-02: min ratio Thm1.9 =   1.844; ||g||^2/(3||f||^2) = 0.333; Lemma9.4(b) identity lhs/rhs = 1.0000; int v^2/bound = 0.032; ||P_-G|| = 2.1e-05; max|G| = 0.460
+Prop1.10 system n=4                lam=1e-03: min ratio Thm1.9 =   1.844; ||g||^2/(3||f||^2) = 0.333; Lemma9.4(b) identity lhs/rhs = 1.0000; int v^2/bound = 0.032; ||P_-G|| = 2.1e-06; max|G| = 0.460
+Prop1.10 system n=6                lam=1e-02: min ratio Thm1.9 =   1.842; ||g||^2/(3||f||^2) = 0.333; Lemma9.4(b) identity lhs/rhs = 1.0000; int v^2/bound = 0.028; ||P_-G|| = 9.5e-06; max|G| = 0.428
+Prop1.10 system n=6                lam=1e-03: min ratio Thm1.9 =   1.842; ||g||^2/(3||f||^2) = 0.333; Lemma9.4(b) identity lhs/rhs = 1.0000; int v^2/bound = 0.028; ||P_-G|| = 9.6e-07; max|G| = 0.428
+random degree-7 system seed 0      lam=1e-03: min ratio Thm1.9 =   5.153; ||g||^2/(3||f||^2) = 0.333; Lemma9.4(b) identity lhs/rhs = 1.0000; int v^2/bound = 0.053; ||P_-G|| = 6.6e-06; max|G| = 0.617
+random degree-7 system seed 1      lam=1e-03: min ratio Thm1.9 =   8.332; ||g||^2/(3||f||^2) = 0.334; Lemma9.4(b) identity lhs/rhs = 1.0000; int v^2/bound = 0.054; ||P_-G|| = 1.2e-05; max|G| = 0.689
+Szego kernels r=0.95               lam=1e-03: min ratio Thm1.9 =  19.410; ||g||^2/(3||f||^2) = 0.336; Lemma9.4(b) identity lhs/rhs = 1.0000; int v^2/bound = 0.111; ||P_-G|| = 3.9e-05; max|G| = 0.950

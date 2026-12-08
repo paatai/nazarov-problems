@@ -1,0 +1,11 @@
+min cosh(x/2)-(1+x)/2 on [0,60] = 0.032839975362650264
+e^{-a}(2+sqrt(2pi/a)) at a=sqrt2: 0.9986785029425502  decreasing: True
+2 e^{-a} sqrt(2pi/a) at a=sqrt2: 1.0248900681482436
+sup_s (1+s)|v|/beta bound = 11.1177009494115  at s = 10.1177009494115
+value of s(1+s)exp(-sqrt2 cosh(s/2-5pi/4)) at s=11: 3.7700082542958175
+max |erfc W| / bound over 195464 samples: 0.9866408648479901
+max |erf W| / growth bound: 0.9999974568097452
+product formula max error k<=11: 9.645062526431047e-15
+1.05*0.5/0.81 = 0.6481481481481481 ; log(2^9)/log(2^10) = 0.9
+4.04/log n <= 8.1/log lam fails exactly for n in [2,50]
+ALL CHECKS PASSED

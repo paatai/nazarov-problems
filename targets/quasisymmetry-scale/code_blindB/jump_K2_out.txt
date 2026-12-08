@@ -1,0 +1,10 @@
+K=2.0  beta_K=2.6995e-02  32*beta=8.6386e-01
+max (1+|w|)|S-sgn|/beta over 67 pts = 4.292   (claimed <= 32)
+max |v|/beta = 0.0461 (claimed <= 1);  max (1+|w|)|v|/beta = 0.211 (claimed <= 12)
+w=0.30+2.60j: |dbar S|=3.19e-08  |dS|=8.28e-03   |dbar G|=|g|=1.47e-03
+w=-1.10+3.30j: |dbar S|=1.06e-08  |dS|=1.33e-03   |dbar G|=|g|=5.20e-04
+w=2.00-2.90j: |dbar S|=2.53e-08  |dS|=5.09e-04   |dbar G|=|g|=6.88e-06
+w=0.00+3.90j: |dbar S|=1.36e-08  |dS|=8.85e-04   |dbar G|=|g|=2.77e-04
+w=4.00+2.40j: |dbar S|=3.97e-06  |dS|=6.25e-05   |dbar G|=|g|=7.82e-22
+w=-0.70+1.00j: |dbar S|=6.29e-07  |dS|=5.62e-01   |dbar G|=|g|=0.00e+00
+max |dbar S| = 3.967682387752937e-06
