@@ -164,7 +164,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   counterexample (φ(0) ≠ 0, m{|φ| = 1} > 0) (bc-f660713c…).
 - tsirelson-moderate (P067-Q7 / N077, moderate deviations of smooth linear statistics of GEF zeros under t/r → 0): constructor A (16:40 PT;
   unaudited) claims the full answer YES (Theorem 1: linear response uniform in r, no logs; Theorem 2: MDP under t/r → 0; Corollary 3: t = κr,
-  κ → 0). Hostile (bc-5b3dff41…), blind (bc-0b08037a…): running.
+  κ → 0). Blind (17:09 PT): T1–T4 all VALID (independent proofs; T1 with error |λ|^{1/16}log^{3/2}). Hostile (bc-5b3dff41…): running.
 - hinf-large (P014-Q2 / N140, is H^∞ large in H²?): constructor A (16:55 PT; unaudited) claims the full answer YES (‖F‖_∞ < 143β^{−4};
   disc algebra large too; via anti-analytic partial minimization of Nazarov's functional). Hostile (bc-386102df…), blind (bc-21a79c42…): running.
 

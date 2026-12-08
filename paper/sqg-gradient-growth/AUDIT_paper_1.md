@@ -1,4 +1,4 @@
-STATUS (2026-12-08 01:03 UTC): paper audit 1 COMPLETE. Verdict: PASS WITH MINOR REVISIONS (R1–R4 required, O1–O16 optional). Audited: `main.tex` (md5 c5b944eee0203f953c19267737d83d73), `main.pdf`, `STATUS.md`, `code/`.
+STATUS (2026-12-08 01:09 UTC): paper audit 1 COMPLETE. Verdict: PASS WITH MINOR REVISIONS (R1–R4 required, O1–O16 optional). Re-review of revision 1 (last section): PASS. Audited: `main.tex` (md5 c5b944eee0203f953c19267737d83d73), `main.pdf`, `STATUS.md`, `code/`.
 
 # Paper audit 1 — "Lower bounds for gradient growth in the critical surface quasi-geostrophic equation"
 
@@ -224,3 +224,37 @@ The reason: the hypothesis $\Gamma\ge2Ka$ of Theorem C gives only $\lim G_\T\ge\
 ## Verdict
 
 PASS WITH MINOR REVISIONS — required changes R1–R4 as above (a misprinted identity in the proof of Lemma 4.1; a false sentence about fixed data in §7; the missing "divergence-free" in Remark 8.5; "in the proof of" Theorem C in §1.3); optional changes O1–O16. Theorems A, B, C, Corollary E and all 11 BEYOND items are correct (item 11 after R3); Theorem D is correctly and clearly conditional on the exactly quoted DEJ v3 statement; citations, build, metadata and hygiene pass; every number in §7 is reproduced.
+
+## Re-review of revision 1
+
+STATUS (2026-12-08 01:09 UTC): re-review COMPLETE. Verdict: **PASS**.
+
+Checked: `REVISIONS.md`; `main.tex` (md5 789568179059fe732748b9a504e182c2) and `main.pdf` (md5 bfac5afdbcd44bb65dc91663e45a762c). Both values are the ones recorded in `STATUS.md` and `REVISIONS.md`. I did not read `AUDIT_paper_2.md`. A word-level diff against the audited source (md5 c5b944eee0203f953c19267737d83d73) shows exactly nine changed passages, all listed in `REVISIONS.md`; nothing else changed.
+
+**This audit's required changes.**
+- R1 (proof of Lemma 4.1) is applied verbatim. The identity $|\omega'(r)|\,r\,dr=\ell^{-2}|4-3t|\,t^{-4}\,dt$ is correct, since $\omega'(\ell t)=\ell^{-4}t^{-5}(4-3t)$ and $r\,dr=\ell^2t\,dt$.
+- R2 (§7) was merged with the other audit's replacement of the same sentence. The new text is "By the proof of Corollary 5.5, $\cR(M\Theta_0)\to\infty$ as $M\to\infty$ whenever the inviscid solution from $\Theta_0$ has unbounded Lipschitz norm; computations with two data and $M\le96$ cannot decide this and say nothing about the limit of $G$. The numbers show …". It is correct:
+  - The first clause is exactly what the proof of Corollary 5.5 gives. That proof uses the data $M\Theta_0$ and gives $\liminf_M\cR(M\Theta_0)\ge\|\nabla\Theta(S)\|_\infty/\|\nabla\Theta_0\|_\infty$ for every $S$ below the inviscid lifespan.
+  - The second clause is accurate and appropriately modest.
+  - The false sentence "A fixed datum cannot give $G\to\infty$" is gone.
+- R3 (Remark 8.5) is applied verbatim: "steady divergence-free velocity field".
+- R4 (§1.3) is applied verbatim: "Letting $M\to\infty$ in the proof of Theorem C".
+
+**The other changes.** None of them introduces an error.
+- **Theorem 2.2** is now attributed to [CMT94] alone. The added sentence reads "Local existence and uniqueness for $H^k$ data, $k\ge3$, are also stated in [Wu97, Prop. 2.1]; [Wu97, §2] attributes the continuation criterion to [CMT94]." I checked it against the journal text, and both claims are accurate.
+  - Prop. 2.1 gives a unique smooth solution for a short time, for $H^k$ data with $k\ge3$, on $\R^2$ or $\T^2$. It adds integrability on the existence interval but states no continuation criterion.
+  - Wu's §2 opens with "As shown by Constantin, Majda and Tabak [3], … local (in time) smooth solutions and the Beale-Kato-Majda type blowup conditions have been obtained."
+- **§1.5** now says that "$\lim_{M\to\infty}G_\T(M)=\infty$ is proved only conditionally (Theorem D)". This is correct; $G_\T$ is non-decreasing, so the limit exists. It now agrees with the abstract, Theorem D and §6.
+- **§1.4** now says DEJ Theorem 3.10 was "stated", and adds "its published proof uses [DEJ, Theorem 2.5], to which the revision [DEJ, v3] gives a counterexample". This agrees with the arXiv v2 and v3 sources checked in duty 3: the proof of Theorem 3.10 invokes Theorem 2.5, and Appendix A of v3 gives the counterexample. The sentences that follow (on the gradient norm, and the pointer to §6.1) still read correctly.
+- **After Corollary E**, "In particular" is right, and the former "Equivalently" was not. Corollary E gives $G_\T(M)\ge(M/C_*)^{1/(2+c_2)}$ for large $M$, and $G_\T(M)=M^{o(1)}$ excludes every positive power. So the statement follows from the corollary but is not equivalent to it.
+
+**Build and hygiene.**
+- **Build.** Three `pdflatex` passes on a copy in `/tmp/audit1_rev1_build/` give no warnings, no undefined references or citations, and no overfull or underfull boxes. The output has 15 pages.
+- **PDF match.** The rebuilt PDF has the same size as the committed `main.pdf` and identical `pdftotext` output. The 70 differing bytes are the creation and modification dates and the document ID.
+- **Metadata.** Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty.
+- **Names.** The prescribed acknowledgment line is unchanged and is still the last line before `\begin{thebibliography}`. No other names occur.
+- **`STATUS.md`.** Its md5 values match the files, and it records this audit's verdict and R1–R4 accurately.
+
+**Optional (no action needed).** The merged §7 sentence speaks of "computations with two data and $M\le96$". This leaves out the inviscid runs reported in the same paragraph. Those runs cover only finite time windows and cannot decide the question either, so the sentence is true as it stands.
+
+**Verdict on revision 1: PASS.** No required change remains.
