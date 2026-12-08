@@ -652,3 +652,4 @@
 - 2026-12-08 10:54 PT — nodal-concentration-bf paper audits 2 and 1: PASS WITH FIXES (4 wording/citation fixes each, two of them shared; no mathematical error). Revision 1 launched.
 - 2026-12-08 10:55 PT — The owner extended the project: new hard deadline Fri 2026-12-11 11:00 PT (PST). Continue from the current state; do not finalize on Dec 8. Only problems verified STILL OPEN are attacked. The repository is being made public, and its README intro becomes "A public collection of open problems found in Fedor Nazarov's papers, assembled by Grok Bot" with smaller status disks.
 - 2026-12-08 11:08 PT — twenty-first wave launched (~3 h): bilipschitz-factorization (N082), spherical-harmonic-components (N089), barker-larman-planar (N116), bm-energy-real-variable (N151); all STILL OPEN.
+- 2026-12-08 11:02 PT — nodal-concentration-bf (N095): revision 1 applied (15 pp.); confirmations by both paper auditors launched.
