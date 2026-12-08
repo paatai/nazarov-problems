@@ -1,0 +1,50 @@
+[An1] 10.1080/17476930108815367
+  title: A remez-type inequality in terms of capacity
+  in: Complex Variables, Theory and Application: An International Journal
+  vol 45 issue 1 pages 35-46 year 2001 type journal-article
+  names: V.V. Andrievskii
+[BNS] 10.7146/math.scand.a-14448
+  title: Lower bounds for quasianalytic functions, II The Bernstein quasianalytic functions.
+  in: MATHEMATICA SCANDINAVICA
+  vol 95 issue 1 pages 44 year 2004 type journal-article
+  names: A. Borichev; F. Nazarov; M. Sodin
+[Br] 10.2307/120973
+  title: Local Inequalities for Plurisubharmonic Functions
+  in: The Annals of Mathematics
+  vol 149 issue 2 pages 511 year 1999 type journal-article
+  names: Alexander Brudnyi
+[ELS] 10.1137/S0036141092234888
+  title: Remez- and Nikolskii-Type Inequalities for Logarithmic Potentials
+  in: SIAM Journal on Mathematical Analysis
+  vol 25 issue 2 pages 365-383 year 1994 type journal-article
+  names: Tamás Erdélyi; Xin Li; E. B. Saff
+[KL] 10.1016/S1385-7258(79)80004-9
+  title: Bounds for polynomials with applications
+  in: Indagationes Mathematicae (Proceedings)
+  vol 82 issue 1 pages 13-26 year 1979 type journal-article
+  names: J.H.B. Kemperman; G.G. Lorentz
+[Lo] 10.1016/B978-0-12-614150-4.50031-9
+  title: APPROXIMATION BY INCOMPLETE POLYNOMIALS (PROBLEMS AND RESULTS)
+  in: Pade and Rational Approximation
+  vol - issue - pages 289-302 year 1977 type book-chapter
+  names: G.G. Lorentz
+[MS] 10.1007/BF01890023
+  title: Where does the sup norm of a weighted polynomial live?
+  in: Constructive Approximation
+  vol 1 issue 1 pages 71-91 year 1985 type journal-article
+  names: H. N. Mhaskar; E. B. Saff
+[Ra] 10.1017/CBO9780511623776
+  title: Potential Theory in the Complex Plane
+  in: 
+  vol - issue - pages - year 1995 type monograph
+  names: Thomas Ransford
+[ST] 10.1007/978-3-662-03329-6
+  title: Logarithmic Potentials with External Fields
+  in: Grundlehren der mathematischen Wissenschaften
+  vol - issue - pages - year 1997 type book
+  names: Edward B. Saff; Vilmos Totik
+[SV] 10.1090/S0002-9947-1979-0526316-X
+  title: The sharpness of Lorentz’s theorem on incomplete polynomials
+  in: Transactions of the American Mathematical Society
+  vol 249 issue 1 pages 163-186 year 1979 type journal-article
+  names: E. B. Saff; R. S. Varga

@@ -12,6 +12,7 @@
 \hypersetup{pdfauthor={Curated by Paata Ivanisvili}}
 \usepackage{xcolor}
 \emergencystretch=2em
+\Urlmuskip=0mu plus 1mu
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
@@ -34,7 +35,13 @@
 \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~3
 (anchor \texttt{\#pr3}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q3.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- read literally, the answer is no (first pass:
+$f_k(z)=z^k$ for the index set $k\ge0$, and a limit-periodic construction for $k\in\Z$ without a uniform bound); the natural bounded version holds
+(second pass): if $f_k\in A(\mathbb D)$, $k\in\Z$, $\sup_k\max_{\overline{\mathbb D}}|f_k|<\infty$ and $(f_k(z))_k$ is Bohr almost periodic for every
+$z\in\mathbb T$, then $(f_k(0))_k$ is Bohr almost periodic, because analyticity forces the boundary Bohr spectra into one countable set; the uniform
+bound can be weakened to $\int_0^{2\pi}\log^+\sup_k|f_k(e^{it})|\,dt<\infty$, which is sharp on the Orlicz scale, and the bounded Weyl and Besicovitch
+versions hold for $k\in\Z$ and for $k\ge0$, without analyticity (new as far as we can tell); first pass: paper final; second pass: standalone paper in
+preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -61,7 +68,7 @@ $z\in\mathbb T$ the sequence $(f_k(z))_{k\in\Z}$ is almost periodic. Must the se
 periodic?
 \end{problem*}
 \noindent The page specifies neither the index set nor a uniform bound. Read literally, the answer is negative for the
-index set $k\ge0$ (Section~\ref{sec:prev}, item (a)) and, by a construction still pending audit (item (b)), for a
+index set $k\ge0$ (Section~\ref{sec:prev}, item (a)) and, by a construction verified in this project (item (b)), for a
 two-sided index without a uniform bound; the problem above is the natural (two-sided, uniformly bounded) version recorded
 in the catalog.
 
@@ -69,7 +76,7 @@ in the catalog.
 \begin{itemize}
 \item \emph{Literature.} Nothing was found (searches of 6~Dec 2026 in MathOverflow, OpenAlex full text and
 arXiv). Items (a)--(c) below are remarks of this project's openness check; they are not in the literature, and the
-construction (b) is recorded as project observation O5 (claim pending audit).
+construction (b) is recorded as project observation O5 (verified; see Section~\ref{sec:ours}).
 \item[(a)] \emph{One-sided index: no.} $f_k(z)=z^k$, $k\ge0$: for $|z|=1$ the sequence $(z^k)_{k\ge0}$ is almost periodic,
 while $f_k(0)=\delta_{k0}$ is not.
 \item[(b)] \emph{Two-sided index without a uniform bound: no.} Take pairwise disjoint closed arcs $J_m\subset\mathbb T$
@@ -96,26 +103,107 @@ A bounded counterexample therefore needs boundary frequencies that depend on $z$
 occurring only for a null set of $z$.
 \item \emph{Most recent confirmation of openness:} none available (no literature at all; the question appears only on the
 page, 2006--2010).
-\item \emph{Best known results now:} the literal statement is false for a one-sided index (item (a)), and claimed false
-for a two-sided index without a uniform bound (item (b), pending audit); the bounded two-sided version is true when the
-boundary Bohr spectra lie a.e.\ in one countable set (item (c)), and open in general.
+\item \emph{Best known results now:} the literal statement is false for a one-sided index (item (a)) and for a
+two-sided index without a uniform bound (item (b), verified in this project); the bounded two-sided version is true when the
+boundary Bohr spectra lie a.e.\ in one countable set (item (c)), and this project's second pass shows that they always do,
+so that it is true in general (Section~\ref{sec:ours}; not in the literature).
 \end{itemize}
 
-\section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- answer to the literal question.
+\section{Our progress}\label{sec:ours}
+verified (passed hostile audit and blind reconstruction) --- solved (two passes).
 
-The literal question has a negative answer: with one-sided index, $f_k(z)=z^k$; with two-sided index, a limit-periodic construction
-$f_k=\varphi_{\nu_2(k)+1}$ from outer functions $\varphi_m$ with $|\varphi_m|=e^{-m}$ off disjoint arcs and $\varphi_m(0)=1$ makes $(f_k(z))_k$ almost
-periodic for every $|z|=1$ while $(f_k(0))_k$ is not (the construction also works for Besicovitch/Weyl almost periodicity). The natural
-version with a uniform bound $\sup_k\|f_k\|_\infty<\infty$ and $k\in\mathbb Z$ remains open.
+\begin{quote}
+\textbf{Answer: read literally, no; in the natural bounded version stated above, yes.} Write $f^*$ for the boundary values of a bounded analytic or
+harmonic function $f$ on $\mathbb D$ and $\sigma$ for normalized Lebesgue measure on $\mathbb T$; frequencies are taken in $\R/2\pi\Z$. The Bohr
+coefficients of an almost periodic sequence $a$ are $a_\lambda=\lim_{K\to\infty}(2K+1)^{-1}\sum_{|k|\le K}a_ke^{-ik\lambda}$, and its Bohr spectrum is
+the countable set $\{\lambda:a_\lambda\ne0\}$. Every item below is verified (passed hostile audit and blind reconstruction): item (1) in the first
+pass, items (2)--(5) in the second.
+\begin{itemize}
+\item[(1)] \emph{The literal question is false} (first pass; Section~\ref{sec:prev}, items (a) and (b)). For the index set $k\ge0$, $f_k(z)=z^k$. For
+$k\in\Z$ without a uniform bound, the limit-periodic construction $f_k=\varphi_{\nu_2(k)+1}$ from outer functions $\varphi_m$ with $|\varphi_m|=e^{-m}$
+off disjoint arcs and $\varphi_m(0)=1$ makes $(f_k(\zeta))_k$ almost periodic for every $\zeta\in\mathbb T$, while $(f_k(0))_k$ is not; with
+$\varphi_m(0)=2^m$ instead, $(f_k(0))_k$ is not even Weyl or Besicovitch almost periodic.
+\item[(2)] \emph{Spectral rigidity} (second pass). For $\zeta\in\mathbb T$ let $\rho_\zeta$ be a purely atomic complex measure on $\R/2\pi\Z$ with
+$\|\rho_\zeta\|\le1$, such that for every $n\in\Z$ the function $\zeta\mapsto\hat\rho_\zeta(n)$ is Borel and has vanishing negative Fourier
+coefficients. Then the points $\lambda$ with $\rho_\zeta(\{\lambda\})\ne0$ for a set of $\zeta$ of positive measure form a countable set $\Lambda_0$, and
+$\rho_\zeta$ is concentrated on $\Lambda_0$ for almost every $\zeta$: analytic families of discrete measures have no moving atoms. Consequently, if
+$g_k\in H^\infty$, $k\in\Z$, $\|g_k\|_\infty\le1$, and $(g_k^*(\zeta))_{k\in\Z}$ is Bohr almost periodic for almost every $\zeta\in\mathbb T$, then
+there is a countable set $\Lambda_0$ that contains the Bohr spectrum of $(g_k^*(\zeta))_{k\in\Z}$ for almost every $\zeta$.
+\item[(3)] \emph{The natural version holds} (second pass). Let $f_k\in H^\infty$, $k\in\Z$, with $\sup_k\|f_k\|_\infty<\infty$, and suppose that
+$(f_k^*(\zeta))_{k\in\Z}$ is Bohr almost periodic for almost every $\zeta\in\mathbb T$. Then $(f_k(z))_{k\in\Z}$ is Bohr almost periodic for every
+$z\in\mathbb D$, with Bohr spectrum in the set $\Lambda_0$ of (2); moreover, $k\mapsto f_k^*$ is almost periodic as an $L^p(\mathbb T)$-valued sequence
+for $1\le p<\infty$, and $k\mapsto f_k$ is almost periodic uniformly on every disc $|z|\le r<1$. In particular, the Problem above has a positive
+answer.
+\item[(4)] \emph{The sharp size condition} (second pass). If $f_k\in H^\infty$, $k\in\Z$, or even $f_k$ in the Smirnov class $N^+$, have Bohr
+almost periodic boundary sequences as in (3) but are not uniformly bounded, then $(f_k(z))_{k\in\Z}$ is still Bohr almost periodic for every
+$z\in\mathbb D$, provided $\int_{\mathbb T}\log^+\sup_k|f_k^*|\,d\sigma<\infty$. This is sharp on the Orlicz scale: for every nondecreasing $\Phi\colon[0,\infty)\to[0,\infty)$ with $\Phi(t)/t\to0$ as $t\to\infty$ there are $f_k\in A(\mathbb D)$, $k\in\Z$, such
+that $(f_k(\zeta))_k$ is limit-periodic for every $\zeta\in\mathbb T$ and $\int_{\mathbb T}\Phi(\log^+\sup_k|f_k|)\,d\sigma<\infty$, while
+$(f_k(0))_k=(1-\delta_{k0})_k$ is not almost periodic; in a variant, $(f_k(0))_k$ is not even Besicovitch almost periodic.
+\item[(5)] \emph{The bounded Weyl and Besicovitch versions hold, without analyticity} (second pass). Let
+\[
+\|a\|_B=\limsup_{K\to\infty}\frac1{2K+1}\sum_{|k|\le K}|a_k|,\qquad\|a\|_W=\limsup_{L\to\infty}\,\sup_{j\in\Z}\,\frac1L\sum_{k=j}^{j+L-1}|a_k| .
+\]
+A sequence on $\Z$ is Besicovitch
+(resp.\ Weyl) almost periodic if it can be approximated by trigonometric polynomials in $\|\cdot\|_B$ (resp.\ $\|\cdot\|_W$), and a sequence on
+$\{k\ge0\}$ is if it is the restriction of such a sequence on $\Z$; for bounded sequences this agrees with the definition by one-sided means. Let
+$I=\Z$ or $I=\{k\ge0\}$, and let $f_k$, $k\in I$, be uniformly bounded harmonic functions on $\mathbb D$, for instance uniformly bounded functions in
+$H^\infty$, such that $(f_k^*(\zeta))_{k\in I}$ is Weyl (resp.\ Besicovitch) almost periodic for almost every $\zeta\in\mathbb T$. Then
+$(f_k(0))_{k\in I}$ is Weyl (resp.\ Besicovitch) almost periodic. This follows from an averaging theorem: over any probability space, the average of a
+uniformly bounded measurable family of Weyl (resp.\ Besicovitch) almost periodic sequences is Weyl (resp.\ Besicovitch) almost periodic. For Bohr
+almost periodicity averaging fails: the bounded harmonic functions $z^k$ ($k\ge0$) and $\bar z^{|k|}$ ($k<0$) have the almost periodic boundary
+sequences $(\zeta^k)_{k\in\Z}$, but their values at $0$ are $\delta_{k0}$; so (3) needs analyticity.
+\end{itemize}
 
-Audit record: \texttt{targets/mini-observations/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and
-coauthors} (\texttt{paper/mini-observations/main.pdf}; passed two independent paper audits).
+\emph{Proof in brief.} (1): Section~\ref{sec:prev}, items (a) and (b); with $\varphi_m(0)=2^m$ the averages of $|f_k(0)|$ are unbounded. (2): the
+measures $\rho_\zeta$ define a complex measure $R$ on $\mathbb T\times(\R/2\pi\Z)$ whose Fourier coefficients vanish on a half-plane, and a fibrewise
+F.~and M.~Riesz theorem (a case of a theorem of de Leeuw and Glicksberg on analytic measures \cite{dLG}) shows that $|R|$ does not charge Borel sets
+whose horizontal sections are null; this rules out moving atoms. For the sequences $a^\zeta=(g_k^*(\zeta))_k$ take
+$\rho_\zeta=\sum_\lambda(a^\zeta_\lambda)^2\delta_\lambda$. By Bohr's convolution theorem the Fourier coefficients of $\rho_\zeta$ are the reflected
+correlations $\lim_K(2K+1)^{-1}\sum_{|k|\le K}a^\zeta_{k+n}a^\zeta_{-k}$, and these are boundary values of bounded analytic functions, being bounded
+pointwise limits of the boundary values of $(2K+1)^{-1}\sum_{|k|\le K}g_{k+n}g_{-k}\in H^\infty$. This is the only place where analyticity and the
+two-sided index are used; the squares of the coefficients, rather than their squared moduli, keep the correlations analytic. (3): by (2), each
+boundary sequence is $A^\zeta\circ\iota$, where $\iota$ is the canonical dense homomorphism of $\Z$ into the compact metrizable dual group $\mathcal K$
+of the group generated by $\Lambda_0$, and $A^\zeta$ is continuous on $\mathcal K$ with $|A^\zeta|\le\sup_k\|f_k\|_\infty$. Then
+$f_k(z)=G_z(\iota(k))$ with $G_z(x)=\int_{\mathbb T}A^\zeta(x)P_z(\zeta)\,d\sigma(\zeta)$, where $P_z$ is the Poisson kernel, and $G_z$ is continuous on
+$\mathcal K$ by dominated convergence; so $(f_k(z))_k$ is almost periodic. This completes the reduction of item (c) of Section~\ref{sec:prev}. (4):
+multiplication by the outer function $w$ with $|w^*|=\min\{1,1/\sup_k|f_k^*|\}$ gives a uniformly bounded family with the same boundary spectra, and
+Jensen's inequality with Fatou's lemma replaces dominated convergence; the examples are the construction of item (b) with arcs so short that
+$\int_{\mathbb T}\Phi(\log^+\sup_k|f_k|)\,d\sigma<\infty$. (5): the squared Weyl (resp.\ Besicovitch) distance from the average to a trigonometric
+polynomial with frequencies in a finite part of the countable set $\Lambda_0$ of frequencies charged with positive probability is a double integral
+over two independent sample points; by Parseval's identity for means of products the frequencies outside $\Lambda_0$ drop out for almost every pair,
+and what remains is the tail of a convergent series. For $k\ge0$ an extension lemma identifies the two one-sided definitions. The blind
+reconstruction proved (2) and (3) by a different route, without the theorem of de Leeuw and Glicksberg: the correlation of the boundary sequences at
+two independent points sees only a fixed countable set of frequencies for almost every pair, and analyticity transfers this to the diagonal.
 
-\begin{thebibliography}{99}
+\emph{Credit.} (1) is elementary. Among the ingredients of (2)--(5), the following are known: Parseval's identity and the uniqueness theorem for almost
+periodic sequences, Bohr's convolution theorem, the description of almost periodic sequences with spectrum in a countable group as continuous
+functions on its dual group, standard facts on $H^\infty$ and outer functions, and the fibrewise F.~and M.~Riesz theorem, which is a case of
+Theorem~3.1 of de Leeuw and Glicksberg \cite{dLG} and of Forelli's theorem on analytic and quasi-invariant measures \cite{For}. The absence of moving
+atoms in (2) (a short corollary of \cite{dLG}), the spectral rigidity in (2), and (3), (4) and (5) are new as far as we can tell; the averaging theorem
+behind (5) is probably folklore, but we did not find it stated. No literature on the question itself was found (searches of 6 and 8 December 2026),
+so its literature status remains STILL OPEN.
+
+\noindent\emph{Still open:} nothing in the question as recorded. Open refinements: (i) the spectral rigidity (2) for $f_k\in H^\infty$ under the
+uniform Nevanlinna bound $\sup_k\int_{\mathbb T}\log^+|f_k^*|\,d\sigma<\infty$, without a majorant; (ii) for the index set $k\ge0$ and uniformly
+bounded $f_k\in A(\mathbb D)$ with Bohr almost periodic boundary sequences, whether $(f_k(0))_{k\ge0}$ is always the sum of a Bohr almost periodic
+sequence and a sequence tending to $0$ (by (5) it is always Weyl almost periodic, and $f_k(z)=z^k$ gives $\delta_{k0}$); (iii) the spectral rigidity
+(2) without any bound.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/mini-observations/AUDIT.md} (first pass, and ``Second pass on N231'').\\
+Paper: for the first pass (item (1)), Curated by Paata Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and coauthors}
+(\texttt{paper/mini-observations/main.pdf}, 9~pp.; final, passed two independent paper audits; its statements that the natural version and the
+uniformly bounded Weyl and Besicovitch versions with $k\ge0$ are open are superseded by items (3) and (5)); for the second pass (items (2)--(5)): a
+standalone paper, \texttt{paper/almost-periodic-centre/}, in preparation.\par}
+
+\begin{thebibliography}{99}\raggedright
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
 Wisconsin--Madison (undated; archived 2006--2010),
 \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}.
 \bibitem{Bes} A.~S.~Besicovitch, \emph{Almost Periodic Functions}, Cambridge University Press, 1932.
+\bibitem{dLG} K.~de~Leeuw, I.~Glicksberg, \emph{Quasi-invariance and analyticity of measures on compact groups}, Acta Math.\ \textbf{109}
+(1963), 179--205.
+\bibitem{For} F.~Forelli, \emph{Analytic and quasi-invariant measures}, Acta Math.\ \textbf{118} (1967), 33--59.
 \end{thebibliography}
 \end{document}

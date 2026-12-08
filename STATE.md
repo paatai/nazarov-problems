@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:11 PT (= 23:11 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:12 PT (= 23:12 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -501,6 +501,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - bm-energy-real-variable (P038-Q2 / N151): real-variable proof of the Beurling–Malliavin energy theorem. Note-writer + constructor A (bc-ae712ec8…)
   hit its time limit at 14:00 PT without writing any file (only literature in /tmp/bmA); resumed the same agent at 14:02 PT with a checkpointed brief
   (NOTE.md within 20 min; constructor_A.md incrementally; full theorem or a clean new class beyond V_β, or a precise missing lemma; timeouts on commands).
+  Done 15:12 PT: Theorem A (one-sided class V_β^→ ⊋ V_β gives full admissibility), Proposition B (the two-step method cannot prove the energy theorem),
+  Theorem D (quantized test handles log-spike finite-energy weights), missing lemma (QN), Proposition F (a naive local (QN) is false); AUDIT.md created;
+  hostile and blind launched.
 - Remaining never-attempted STILL OPEN problems (37, all rated low or unassessed): N010 N027 N029 N038 N041 N045 N050 N051 N053 N054 N062 N073
   N081 N086 N088 N091 N108 N109 N110 N112 N113 N114 N115 N118 N122 N155 N156 N160 N164 N169 N174 N183 N189 N190 N205 N213 N219. Candidates for
   later waves (precise, plausible partial results): N205, N139 (attempted? check), N189, N190, N109, N110, N174; plus constructor B passes on
@@ -522,7 +525,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (13:43 PT): sharp order |E|^c(log 1/|E|)^{−2(1−c)}.** Paper drafted (14:43 PT; standalone, paper/sublevel-logarithmic-potentials; 12 pp.; md5
   1707fb6e… / bfc007c3…; flagged: Lemma 2.4 (writer's replacement for the capacity bound), the Thm 1.1(b) constant, Remarks 6.1–6.2 sketches,
   Ransford theorem numbers); problems.yaml gets an optional `paper` field (N146 → sublevel-logarithmic-potentials; build_index/report/combined honour
-  it); commit 44485466; paper audits 1 (bc-c7bbeec0…) and 2 (bc-0e7d7fb4…) running.
+  it); commit 44485466; paper audit 1 (bc-c7bbeec0…) running; paper audit 2 (15:12 PT): PASS WITH FIXES, 2 wording (Remark 6.2 a
+  sketch; "for ε < 1−c" in the abstract's δ₀ claim); Lemma 2.4 and the Thm 1.1(b) constant re-derived independently.
 - gradient-curve-tail / N064: Lemma RS (robust spiral) ⇒ Λ(R) ≤ CR^{3/2}(log R)^{1/4}; constructor B done (12:48 PT; unaudited; commit 290a911,
   md5 4a2c83a4…): A's Lemma RS is FALSE as stated (cut-off end gives a fixed tangential error while v → 0); corrected Theorem RS′ proved (s_a = 2g,
   no taper, η = L^{−2}, L ≥ 10¹²); Cor 5.3′: Λ(R) ≤ 26R^{3/2}(log R)^{1/4} for R ≥ 5·10¹¹ (chain uses A's Lemma 5.1 + Prop 5.2, hostile-audited

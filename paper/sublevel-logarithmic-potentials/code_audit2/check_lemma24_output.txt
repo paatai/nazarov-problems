@@ -1,0 +1,10 @@
+Lemma 2.4: min over sample points of U^nu(z) - log(|K|/4)  (must be >= 0 up to quadrature error)
+  one interval [0.2,0.5]               |K| =        0.3  points  34  min = -7.506e-28   max on K = 8.717e-29
+  2 random intervals                   |K| =  0.0268414  points  46  min =     0.3371   max on K = 2.222
+  3 random intervals                   |K| =    0.19146  points  58  min =     0.4735   max on K = 0.8909
+  10 random intervals                  |K| =   0.338045  points 142  min =     0.6509   max on K = 1.009
+  40 random intervals                  |K| =   0.511076  points 502  min =     0.4888   max on K = 0.7615
+  two tiny far-apart intervals         |K| =     0.0002  points  46  min =      4.316   max on K = 4.899
+  fat Cantor stage 5 (32 intervals)    |K| =   0.515625  points 406  min =     0.4699   max on K = 0.8139
+  pointwise |x - tau(t)| - |sigma(x) - t| over 20000 samples (40 intervals): min = -4.93e-32 (>= 0 up to rounding)
+all Lemma 2.4 checks passed: True

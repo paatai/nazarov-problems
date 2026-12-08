@@ -1,0 +1,47 @@
+(1) Green-function form vs direct quadrature of U^{mu_m} + C_m
+    max |quadrature - Green form| (real points in (0,m^2) and complex points) = 3.99e-40
+    max |nu_m(C) - (1-m)| = 5.84e-62;  max |u_m| on sample points of [m^2,1] = 2.3e-41
+    u_m strictly increasing and negative on a log-grid of (0,m^2): True
+(2) Proposition 4.10 and Theorem 1.1(b) on u_m (B = (e^4/4)^c (delta+3)^{2(1-c)}, lim = (2 delta/e)^{2(1-c)})
+    Proposition 4.10 two-sided bounds hold at all 296 computed x_t: True
+    over 280 triples (c, delta, m): max r/B = 0.5138 (must be <= 1); max (m L_m - delta) = 0.9548 (paper: < 3)
+    Theorem 1.1(a) (delta_0 = delta) holds on all triples with s_m <= e^-2: True
+    convergence of r to the limit as m -> 0 (selected rows):
+       c   delta         m              r              lim          B
+     0.25   0.01       0.5     0.62550593   0.0006311074     10.038
+     0.25   0.01      0.01    0.029463332   0.0006311074     10.038
+     0.25   0.01    1.0e-6   0.0006337831   0.0006311074     10.038
+     0.25    1.0       0.5      2.1643627      0.6311074     15.377
+     0.25    1.0      0.01     0.72637366      0.6311074     15.377
+     0.25    1.0    1.0e-6     0.63113414      0.6311074     15.377
+     0.25  100.0       0.5      685.10547       631.1074     2009.3
+     0.25  100.0      0.01      632.05343       631.1074     2009.3
+     0.25  100.0    1.0e-6      631.10766       631.1074     2009.3
+     0.75   0.01       0.5     0.85327182    0.085776388      12.32
+     0.75   0.01      0.01     0.30083782    0.085776388      12.32
+     0.75   0.01    1.0e-6     0.08589744    0.085776388      12.32
+     0.75    1.0       0.5      1.2593129     0.85776388     14.203
+     0.75    1.0      0.01      0.8989179     0.85776388     14.203
+     0.75    1.0    1.0e-6       0.857776     0.85776388     14.203
+     0.75  100.0       0.5      8.8156122      8.5776388      72.07
+     0.75  100.0      0.01      8.5819227      8.5776388      72.07
+     0.75  100.0    1.0e-6      8.5776401      8.5776388      72.07
+    max |r/lim - 1| at m = 1e-6, delta <= 5: 0.0543
+    s_(1/2) >= (4/27) e^(-2 delta) for all delta in ['0.001', '0.01', '0.1', '1', '5', '30', '100']: True
+(3) Step 2: solving s_m = s in m (bisection), and Theorem 1.4(a)
+    c=0.5 delta=1.0 log s=-3.90954: m=0.4962981, |log s_m - log s|=7.5e-37, r=1.6151 <= B=14.778: True
+    c=0.5 delta=1.0 log s=-8.90954: m=0.19740711, |log s_m - log s|=3.2e-36, r=1.3298 <= B=14.778: True
+    c=0.5 delta=1.0 log s=-50.0: m=0.023857701, |log s_m - log s|=2.4e-34, r=0.87776 <= B=14.778: True
+    c=0.5 delta=1.0 log s=-2000.0: m=0.00050398136, |log s_m - log s|=3.0e-31, r=0.74162 <= B=14.778: True
+    c=0.1 delta=0.05 log s=-2.00954: m=0.4266576, |log s_m - log s|=6.5e-37, r=0.73333 <= B=9.6661: True
+    c=0.1 delta=0.05 log s=-7.00954: m=0.058473724, |log s_m - log s|=2.4e-36, r=0.17676 <= B=9.6661: True
+    c=0.1 delta=0.05 log s=-50.0: m=0.0013806115, |log s_m - log s|=4.2e-34, r=0.004716 <= B=9.6661: True
+    c=0.1 delta=0.05 log s=-2000.0: m=2.5275312e-5, |log s_m - log s|=1.5e-29, r=0.002672 <= B=9.6661: True
+    c=0.9 delta=20.0 log s=-41.9095: m=0.5, |log s_m - log s|=1.3e-36, r=1.7439 <= B=19.677: True
+    c=0.9 delta=20.0 log s=-46.9095: m=0.44686906, |log s_m - log s|=1.1e-35, r=1.7407 <= B=19.677: True
+    c=0.9 delta=20.0 log s=-50.0: m=0.41920413, |log s_m - log s|=2.6e-31, r=1.7391 <= B=19.677: True
+    c=0.9 delta=20.0 log s=-2000.0: m=0.010049313, |log s_m - log s|=2.0e-33, r=1.7139 <= B=19.677: True
+    Theorem 1.4(a): F_delta = [0,a] and |F_(c delta)| <= 2a for c in {0.01,0.3,0.99}, a in {0.4,...,1e-5}; max |F_(c delta)|/a = 1.9989
+(4) Lemma 3.1 on random discrete admissible potentials (grid of 200001 points on [0,1])
+    168 cases: max over I of u - (M - (M+delta) theta) = -0.4979 (must be <= 0)
+all audit-2 example checks passed: True
