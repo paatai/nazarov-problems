@@ -63,12 +63,79 @@ Let $0<a,b<1/2$ with $s:=d_a+d_b\le1$ and $\log b/\log a\notin\mathbb Q$. Is $\m
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Answer (partial): yes for almost every pair, no on the critical line $d_a+d_b=1$; open for every given pair with $d_a+d_b<1$.} Write
+$s=d_a+d_b$ and $\nu=\mu_a*\mu_b$ for the natural measure on $C_a+C_b$, let $C_\nu(r)=(\nu\times\nu)(\{(z,z'):|z-z'|\le r\})$ be its correlation
+integral and $E(r)=r^{-s}C_\nu(r)$, and put $\alpha=\log a/\log b$.
+\begin{itemize}
+\item[(1)] \emph{Almost every pair.} For every $a\in(0,\frac12)$ and Lebesgue-almost every $b\in(0,\frac12)$ with $d_a+d_b<1$,
+$\mathcal P^{d_a+d_b}(C_a+C_b)>0$; consequently the same holds for Lebesgue-almost every pair $(a,b)$ with $d_a+d_b<1$. Quantitatively: if
+$[b_1,b_2]\subset(0,\frac12)$, $d_a+d_{b_2}<1$ and $m\ge4/(1-2b_2)$ is an integer, then $\int_{b_1}^{b_2}r^{-s(b)}C_{\nu_b}(r)\,db\le C(a,b_1,b_2,m)$
+for all $r\in(0,\frac12]$, where $s(b)=d_a+d_b$ and $\nu_b$ is the image of $\mu_a\times\mu_b$ under $(x,y)\mapsto x+b^my$, the natural measure on the
+subcopy $C_a+b^mC_b\subset C_a+C_b$.
+\item[(2)] \emph{The critical line.} If $d_a+d_b=1$, then $\mathcal P^1(C_a+C_b)=0$ for every pair, whether $\log b/\log a$ is rational or not: for
+compact $F\subset\R$, $\mathcal P^1(F)\le\mathcal P^1_0(F)$ is at most the Lebesgue measure of $F$, which equals $\mathcal H^1(F)$, and
+$\mathcal H^1(C_a+C_b)=0$ by Ero\v{g}lu's theorem \cite{Ero}, which needs no irrationality hypothesis. So the question as printed has a negative
+answer for $s=1$, and its content is the range $s<1$.
+\item[(3)] \emph{Finiteness.} $\mathcal P^s(C_a+C_b)\le\mathcal P^s_0(C_a+C_b)\le4\cdot8^s$ for all $0<a,b<\frac12$.
+\item[(4)] \emph{Density criterion.} If $\liminf_{r\to0}E(r)<\infty$, then $\mathcal P^s(C_a+C_b)>0$. Equivalently, $\mathcal P^s(C_a+C_b)=0$ forces
+$E(r)\to\infty$ as $r\to0$.
+\item[(5)] \emph{A given pair: reduction to a shrinking-target problem.} Let $\lambda_{jk}=b^k/a^j$, so that $\log\lambda_{jk}=\log\frac1b\,(j\alpha-k)$
+follows the orbit of the circle rotation by $\alpha$. Let $x,x',y,y'$ be independent, with $x$ and $x'$ distributed according to the normalized
+restrictions of $\mu_a$ to the right and to the left first-level interval of $C_a$, and $y$, $y'$ likewise for $\mu_b$ and $C_b$; put $\tilde X=x-x'$,
+$\tilde Y=y-y'$ and $g(\lambda,\rho)=\rho^{-s}\,\P(|\tilde X-\lambda\tilde Y|\le\rho)$. Then for $0<r\le\frac12$
+\[
+E(r)=R(r)+\frac18\sum_{j\ge0:\ a^j\ge2r}\ \sum_{k\ge0}\lambda_{jk}^{d_b}\,g\bigl(\lambda_{jk},r/a^j\bigr),\qquad
+0\le R(r)\le\frac2{(1-2a)(1-2b)}+\frac3{1-2b}.
+\]
+On average $g(\cdot,\rho)$ is small, $\int_0^\infty g(\lambda,\rho)\,d\lambda\le2\rho^{1-s}/(1-2b)$, but it has a spike at
+$\lambda_*=(1-a)/(1-b)$: $g(\lambda,\rho)\ge\frac1{36}$ whenever $\rho\le\min(4a,b,\frac14)$ and $|\lambda-\lambda_*|\le\rho/(2(1-b))$, and its
+height is again a correlation ratio, $g(\lambda_*,\rho)=a^{-s}E_{\lambda'}(\rho/a)$, where $\lambda'=\lambda_*b/a$ and $E_{\lambda'}$ is the analogue
+of $E$ for $C_a+\lambda'C_b$.
+Consequently $E(r)\ge N(r)/1152$, where $N(r)$ is the number of indices $j$ with $a^j\ge2r$ and $r/a^j\le\min(4a,b,\frac14)$ for which
+$|\lambda_{jk}-\lambda_*|\le r/(2(1-b)a^j)$ for some $k\ge0$. By (4), positivity for the given pair follows from $\liminf_{n\to\infty}E(a^n)<\infty$,
+which by the identity is a weighted shrinking-target statement for the rotation by $\alpha$, with targets the spikes of $g$.
+\item[(6)] \emph{Very Liouville ratios.} If $\alpha$ is irrational and $\limsup_{q\to\infty}q^{-1}\log(1/\|q\alpha\|)=\infty$, then
+$\sup_nE(a^n)=\infty$. For such pairs the correlation ratio is unbounded, so a proof for every irrational ratio has to use the $\liminf$ in (4) and
+cannot rest on a uniform bound.
+\end{itemize}
+
+\emph{Proof in brief.} For (1), one passes to the subcopy $C_a+b^mC_b$ because the family $b\mapsto C_a+b^mC_b$ is transversal for every pair of
+digit sequences once $m(1-2b_2)\ge4$; for $m=0$ transversality fails. Integrating over $b$ gives the bound, Fatou's lemma gives
+$\liminf_{r\to0}r^{-s(b)}C_{\nu_b}(r)<\infty$ for almost every $b$, and the argument of (4), applied to $\nu_b$, gives
+$\mathcal P^{s(b)}(C_a+b^mC_b)>0$; the statement for almost every pair follows by Fubini. (4) is Fatou's lemma plus the density theorem for packing
+measures, and (3) holds because every ball $B(x,r)$ with $x\in C_a+C_b$ and $r\le1$ has $\nu$-measure at least $\frac14(r/4)^s$. The identity in (5)
+is exact: two independent $\nu$-distributed points are split according to the first digits at which their $C_a$-components and their
+$C_b$-components differ; equal signs of these two digit differences contribute $O(r^s)$, and opposite signs give the cross-correlation
+$\P(|\tilde X-\lambda\tilde Y|\le\rho)$ of the two off-diagonal first-level pieces of $C_a\times C_b$ at the relative scale $\lambda=\lambda_{jk}$. (6)
+uses one denominator $q$ with very small $\|q\alpha\|$ and an arithmetic progression of indices $j$ of step $q$ that keeps hitting the spike.
+
+\emph{Credit.} (1) is new as far as we can tell, but routine: it combines the transversality method of Peres--Solomyak \cite{PSol} with the
+packing-measure argument of Peres--Simon--Solomyak \cite{PSS} (self-similar sets of zero Hausdorff and positive packing measure); the new point is
+the sum $C_a+C_b$ itself, that is, the dilation $\lambda=1$ in $C_a+\lambda C_b$, reached by varying the contraction ratio $b$ instead of $\lambda$.
+(2) is immediate from \cite{Ero}, (3) is the easy finiteness noted in \cite{NPS}, and (4) is standard. (5) and (6) are new as far as we can
+tell, and elementary; (6) is the analogue for $C_a+C_b$, in a weaker form (for $\sup$ rather than $\liminf$), of the Liouville obstruction behind
+Orponen's self-similar set of dimension $s<1$ with zero $s$-dimensional packing measure \cite{Orp}.
+
+\noindent\emph{Still open:} positivity of $\mathcal P^s(C_a+C_b)$ for any given pair with $s<1$ and $\log b/\log a\notin\mathbb Q$, that is, the
+bound $\liminf_{n\to\infty}E(a^n)<\infty$ along the orbit of a single rotation; the natural first case is $\alpha$ badly approximable. Numerically,
+$E$ stays bounded over the computed range of scales for several sampled pairs (evidence only), while (6) and \cite{Orp} leave room for a negative
+answer for suitably Liouville ratios.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/packing-cantor-sums/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/packing-cantor-sums/}).\par}
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850.
 \bibitem{Ero} K.~I.~Ero\v{g}lu, \emph{On the arithmetic sums of Cantor sets}, Nonlinearity \textbf{20} (2007), 1145--1161.
 \bibitem{PS} Y.~Peres, P.~Shmerkin, \emph{Resonance between Cantor sets}, Ergodic Theory Dynam.\ Systems \textbf{29} (2009), no.~1, 201--221.
 \bibitem{Far} \'A.~Farkas, \emph{Projections of self-similar sets with no separation condition}, arXiv:1307.2841 (2013).
+\bibitem{PSol} Y.~Peres, B.~Solomyak, \emph{Self-similar measures and intersections of Cantor sets}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{350} (1998), 4065--4087.
+\bibitem{PSS} Y.~Peres, K.~Simon, B.~Solomyak, \emph{Self-similar sets of zero Hausdorff measure and positive packing measure}, Israel J.\ Math.\ \textbf{117} (2000), 353--379.
+\bibitem{Orp} T.~Orponen, \emph{On the packing measure of self-similar sets}, Nonlinearity \textbf{26} (2013), 2929--2934; arXiv:1212.4813.
 \end{thebibliography}
 \end{document}
