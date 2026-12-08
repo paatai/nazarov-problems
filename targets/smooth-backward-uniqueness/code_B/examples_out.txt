@@ -1,0 +1,14 @@
+(a) p=1: min second difference of log m_k over sampled k in [1, 2e5] = 3.77277e-7 (>= 0 expected)
+(a) p=2: min second difference of log m_k over sampled k in [1, 2e5] = 5.22706e-7 (>= 0 expected)
+(a) p=3: min second difference of log m_k over sampled k in [1, 2e5] = 5.344e-7 (>= 0 expected)
+(b) k=      16: sum_(i<=k) M_(i-1)/M_i =    1.7500   sum_(i<=k) 1/(i g_i) = 0.845182   g_k = 4.000
+(b) k=2k_n=32: m_k^(1/k) = 4.2077 >= sqrt(k_n/(4e)) = 1.2131
+(b) k=     256: sum_(i<=k) M_(i-1)/M_i =    2.6875   sum_(i<=k) 1/(i g_i) = 1.444405   g_k = 4.848
+(b) k=2k_n=512: m_k^(1/k) = 19.5716 >= sqrt(k_n/(4e)) = 4.8522
+(b) k=     512: sum_(i<=k) M_(i-1)/M_i =    2.6914   sum_(i<=k) 1/(i g_i) = 1.534519   g_k = 19.572
+(b) k=   65536: sum_(i<=k) M_(i-1)/M_i =    3.6836   sum_(i<=k) 1/(i g_i) = 1.651221   g_k = 44.460
+(b) k=2k_n=131072: m_k^(1/k) = 344.0432 >= sqrt(k_n/(4e)) = 77.6359
+(b) k=  131072: sum_(i<=k) M_(i-1)/M_i =    3.6836   sum_(i<=k) 1/(i g_i) = 1.661938   g_k = 344.043
+(b) k= 1000000: sum_(i<=k) M_(i-1)/M_i =    3.6838   sum_(i<=k) 1/(i g_i) = 1.662944   g_k = 5897.294
+(b) k= 3000000: sum_(i<=k) M_(i-1)/M_i =    3.6843   sum_(i<=k) 1/(i g_i) = 1.663130   g_k = 5897.294
+(b) sum_(k<8) 1/(k g_k) = 0.648214;  analytic bound for sum_(k>=8) 1/(k g_k): <= 8.5501

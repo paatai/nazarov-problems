@@ -1,0 +1,18 @@
+zeta(3/2) = 2.612375
+sum_(l>=2) l^3 16^-(l-2) = 9.971674 (closed form 9.971674) <= 10
+step-k constant e^2[2 eta^2 + 32((1+gamma)^2+eta^2)/Q^2] = 0.46413 < (1-gamma)^2 = 0.5625
+8 sqrt2 K = 18.856 <= 40
+12800 zeta^2 = 87353.7 >= 256*16/9 = 455.1
+max_k (k/(k-1))^(2k-1) = 8.0000 <= 2e^2 = 14.7781;  sup (k/(k-1))^(2k-3) ~ 7.38891 < e^2 = 7.38906
+(log(k+e))^k                 eps=1.0   rho=1.0   C=1.0   Lambda=  1.3956 Q=   1.891e+06 eta_M=0.0625  max_j<= 17 T_j/eta_M = 0.0916 (<= 1 required)
+(log(k+e))^k                 eps=0.1   rho=1.0   C=5.0   Lambda=  1.3956 Q=   1.702e+05 eta_M=0.1042  max_j<= 17 T_j/eta_M = 0.0916 (<= 1 required)
+(log(k+e))^k                 eps=3.0   rho=0.5   C=0.2   Lambda=  1.3956 Q=   3.335e+07 eta_M=0.0357  max_j<= 17 T_j/eta_M = 0.0916 (<= 1 required)
+Gevrey s=2                   eps=1.0   rho=1.0   C=1.0   Lambda=  2.0000 Q=   3.882e+06 eta_M=0.0625  max_j<= 17 T_j/eta_M = 0.0766 (<= 1 required)
+Gevrey s=2                   eps=0.1   rho=1.0   C=5.0   Lambda=  2.0000 Q=   3.495e+05 eta_M=0.1042  max_j<= 17 T_j/eta_M = 0.0766 (<= 1 required)
+Gevrey s=2                   eps=3.0   rho=0.5   C=0.2   Lambda=  2.0000 Q=   6.849e+07 eta_M=0.0357  max_j<= 17 T_j/eta_M = 0.0766 (<= 1 required)
+analytic (m=1)               eps=1.0   rho=1.0   C=1.0   Lambda=  1.0000 Q=   9.706e+05 eta_M=0.0625  max_j<= 17 T_j/eta_M = 0.1708 (<= 1 required)
+analytic (m=1)               eps=0.1   rho=1.0   C=5.0   Lambda=  1.0000 Q=   8.739e+04 eta_M=0.1041  max_j<= 17 T_j/eta_M = 0.1700 (<= 1 required)
+analytic (m=1)               eps=3.0   rho=0.5   C=0.2   Lambda=  1.0000 Q=   1.712e+07 eta_M=0.0357  max_j<= 17 T_j/eta_M = 0.1713 (<= 1 required)
+kink d1=3                    eps=1.0   rho=1.0   C=1.0   Lambda= 20.0855 Q=   3.916e+08 eta_M=0.0625  max_j<= 17 T_j/eta_M = 0.0379 (<= 1 required)
+kink d1=3                    eps=0.1   rho=1.0   C=5.0   Lambda= 20.0855 Q=   3.524e+07 eta_M=0.1042  max_j<= 17 T_j/eta_M = 0.0379 (<= 1 required)
+kink d1=3                    eps=3.0   rho=0.5   C=0.2   Lambda= 20.0855 Q=   6.907e+09 eta_M=0.0357  max_j<= 17 T_j/eta_M = 0.0379 (<= 1 required)
