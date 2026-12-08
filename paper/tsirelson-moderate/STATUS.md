@@ -15,13 +15,13 @@
     ~ 8πκ²/(ζ(3)‖Δh‖₂²) for the events {±r n̄(r,h) > κr}. This answers Problems 7.2 and 7.4 of the companion `paper/gef-deviations`,
     cited as "Curated by Paata Ivanisvili, *Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire
     function*, preprint (2026)".
-  - The constants are effective but astronomically large. The abstract, §1.2 and Remark 8.1 say so: for h = (1 − |z|²)³₊/12 the
-    written proof certifies 3% accuracy in Theorem 1 only for |λ| ≤ 5.6·10⁻²⁵.
+  - The constant C is very large and λ₀ small; the bound is informative only for λ astronomically close to 0. The abstract, §1.2 and
+    Remark 8.1 say so: for h = (1 − |z|²)³₊/12 the written proof certifies 3% accuracy in Theorem 1 for |λ| ≤ 7·10⁻²⁵ (but not for
+    |λ| ≥ 7.1·10⁻²⁵).
   - **Open** (Section 9): cumulant bounds and analyticity of Λ_r in a complex disc; the optimal error O(|λ|); the rate function for
     fixed κ (companion Problem 7.1); general splittable fields; other ensembles. Companion Problems 7.1 and 7.3 remain open (§1.3).
 - Paper: `main.tex` / `main.pdf`, **15 pp.**, titled "Moderate deviations of smooth linear statistics of zeros of the Gaussian
-  entire function in the full range t = o(r)". md5: `main.tex` 95df8691764b3d7009eb172f78ea3391, `main.pdf`
-  dc55966ac9000f17dbb60816587a8fa0.
+  entire function in the full range t = o(r)". md5 (revision 1): `main.tex` 94f51e1b4918b052832beadaa7f03975, `main.pdf` c94f4001f50685b806638e0fef3f5413 (first draft: `main.tex` 95df8691764b3d7009eb172f78ea3391)
   - Author line "Curated by Paata Ivanisvili" (amsart, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`), with no affiliation,
     address or e-mail. PDF Author is "Curated by Paata Ivanisvili", with Creator and Producer empty (checked with pdfinfo).
     hyperref is loaded as `\usepackage[hidelinks,hypertexnames=false]{hyperref}`.
@@ -46,8 +46,8 @@
     reduction to G = 1 in Remark 8.1; (3) Remark 8.1 (effective but huge constants, recomputed for the paper's version);
     (4) the rates after (V1)–(V4) are stated as bounds for each condition; (5) concerns the constructor's file only.
   - Literature tags follow `audit_hostile.md` §5: Theorems 1, 2 and Corollary 3 are "new as far as we can tell". Gaussian
-    interpolation is credited as classical (Kahane [Ka86]; Talagrand [Ta11, Lemma 1.3.1]) and its use for nodal sets ([BG17],
-    [RV19]); Jensen over a lattice cell, the Gaussian density bound and the Gershgorin bound are credited to the companion [Iva26].
+    interpolation is credited as classical (Kahane [Ka86]; Talagrand [Ta11, Lemma 1.3.1]) and its use for nodal sets ([RV19];
+    [BG17] obtained a related quasi-independence estimate by a total-variation argument, not by interpolation); Jensen over a lattice cell, the Gaussian density bound and the Gershgorin bound are credited to the companion [Iva26].
 - Not claimed: cumulant bounds or analyticity of Λ_r; asymptotics of the ratios P{±Z_r > t}/Φ̄(t) themselves (only of their
   logarithms); anything for general splittable fields or other ensembles.
 - Omitted: the blind reconstruction's quantitative form of Theorem 1 (relative error C|λ|^{1/16} log^{3/2}(e/|λ|) for r ≥ r_*),
@@ -111,7 +111,7 @@ reconstruction). "BEYOND" means beyond the verified list: these items need a bli
    r₁(h) = r₁(h/G), so that c₄ becomes an absolute constant and c₅ depends only on R₀ (suggested in `audit_hostile.md` §6,
    remark 2).
 7. Remark 8.1, numbers for h = (1 − |z|²)³₊/12: λ₀ = 5.6·10⁻⁵, r₀′ = 38, η_I(10⁻²⁰) ≈ 0.88, η_I(10⁻²⁵) ≈ 0.015,
-   η_II(10⁻²⁵) ≈ 1.3·10⁻⁴, C ≈ 3.9·10⁶, and 3% accuracy for |λ| ≤ 5.6·10⁻²⁵ and all r ≥ 38. They are recomputed with the paper's
+   η_II(10⁻²⁵) ≈ 1.3·10⁻⁴, C ≈ 3.9·10⁶, and 3% accuracy for |λ| ≤ 7·10⁻²⁵ and all r ≥ 38 (revision 1; the earlier 5.6·10⁻²⁵ was a grid point). They are recomputed with the paper's
    constants (1/16, 4/s_h², the uniform form of item 1). The hostile audit's "λ ≤ 10⁻²⁵ and r ≥ 10¹⁰" refers to the constructor's
    r-dependent rate.
 8. Remark 8.2: δ = λ^α works for every 0 < α < ½, and α = ¼ gives the rate O(λ^{1/4} log^{3/2}(1/λ)). This is the hostile
@@ -167,4 +167,8 @@ numbers in the scripts are the paper's.
   sample variance, third cumulant and the ratio at λ = 0.1, with batch standard errors.
 
 ## Status
-**Awaiting paper audits.** Draft complete (15 pp.); compiled cleanly; md5 as above.
+- Paper audit 1 (`AUDIT_paper_1.md`): PASS WITH FIXES (M1 3% threshold ≈ 7·10⁻²⁵; C1 [BG17] credit; C2 pages 8–9; P1 λ₀ small).
+  Paper audit 2 (`AUDIT_paper_2.md`): PASS WITH FIXES (C1 pages 8–9; C2 [BG17] credit; P1–P2 "very large" only for C; P3 the 3% range).
+  Both confirm every proof, including the uniform Theorem 1 and the decoupling constant 1/16.
+- Revision 1 applies every required fix (`REVISIONS.md`); 15 pp., clean build.
+- **Awaiting confirmation of revision 1 by both paper auditors.**
