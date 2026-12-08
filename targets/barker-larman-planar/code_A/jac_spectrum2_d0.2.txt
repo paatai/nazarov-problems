@@ -1,0 +1,13 @@
+# file coeffs_p1_q4_s4_M32_R3_d0.2.npy: max|w| = 0.2734, crossing x0 = 3.1415926536, w(x0) = -2.3e-17, v(x0) = -2.878e-15, w'(x0) = 0.6139, v'(x0) = -1.734e-01, weight k = 0.0
+Nt=   40  DF: s1=7.821e-02 s2=3.807e-01 s3=6.571e-01  |DF^* sign(w)|/|sign(w)| = 1.122e-01   augmented: s1=3.806e-01 s2=5.564e-01  largest 6.65
+Nt=   80  DF: s1=5.413e-02 s2=3.668e-01 s3=5.521e-01  |DF^* sign(w)|/|sign(w)| = 7.882e-02   augmented: s1=3.667e-01 s2=5.038e-01  largest 9.35
+Nt=  160  DF: s1=3.774e-02 s2=3.562e-01 s3=4.784e-01  |DF^* sign(w)|/|sign(w)| = 5.589e-02   augmented: s1=3.562e-01 s2=4.603e-01  largest 13.18
+Nt=  320  DF: s1=2.648e-02 s2=3.482e-01 s3=4.395e-01  |DF^* sign(w)|/|sign(w)| = 3.962e-02   augmented: s1=3.481e-01 s2=4.317e-01  largest 18.62
+Nt=  640  DF: s1=1.864e-02 s2=3.418e-01 s3=4.068e-01  |DF^* sign(w)|/|sign(w)| = 2.841e-02   augmented: s1=3.417e-01 s2=4.054e-01  largest 26.31
+Nt= 1280  DF: s1=1.314e-02 s2=3.365e-01 s3=3.886e-01  |DF^* sign(w)|/|sign(w)| = 2.119e-02   augmented: s1=3.365e-01 s2=3.871e-01  largest 37.19
+# file coeffs_p1_q4_s4_M32_R3_d0.2.npy: max|w| = 0.2734, crossing x0 = 3.1415926536, w(x0) = -2.3e-17, v(x0) = -2.878e-15, w'(x0) = 0.6139, v'(x0) = -1.734e-01, weight k = 1.0
+Nt=   40  DF: s1=9.399e-03 s2=6.331e-01 s3=6.331e-01  |DF^* sign(w)|/|sign(w)| = 1.053e-02   augmented: s1=1.518e-01 s2=6.331e-01  largest 2.22
+Nt=   80  DF: s1=3.462e-03 s2=5.050e-01 s3=5.050e-01  |DF^* sign(w)|/|sign(w)| = 3.970e-03   augmented: s1=1.093e-01 s2=5.050e-01  largest 2.39
+Nt=  160  DF: s1=1.248e-03 s2=4.861e-01 s3=4.861e-01  |DF^* sign(w)|/|sign(w)| = 1.745e-03   augmented: s1=7.800e-02 s2=4.861e-01  largest 2.48
+Nt=  320  DF: s1=4.467e-04 s2=4.059e-01 s3=4.059e-01  |DF^* sign(w)|/|sign(w)| = 1.177e-03   augmented: s1=5.544e-02 s2=4.059e-01  largest 2.52
+Nt=  640  DF: s1=1.588e-04 s2=3.935e-01 s3=3.935e-01  |DF^* sign(w)|/|sign(w)| = 1.083e-03   augmented: s1=3.930e-02 s2=3.935e-01  largest 2.55

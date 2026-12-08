@@ -44,3 +44,15 @@ Propositions 3–6 (the exact reduction near √2·B and the formal solutions). 
 chord defects down to 10⁻¹⁴–10⁻¹⁵, confirmed independently at 40 digits.
 **N116 PARTIAL (modest).** Open: Lemma L* — an exact counterexample (phase 2 running); a positive answer would be a counterexample to (BL), i.e. the
 answer to Problem 5 would be negative.
+
+## Phase 2 (constructor A, Lemma L*; finished 2026-12-08 14:54 PT; `constructor_A_phase2.md`, md5 53b93d99176e955640b95812deec20ec)
+Outcome: **Lemma L* not proved.** Claims: **Theorem 3** [computer-assisted, rigorous; 512-bit ball arithmetic] — at δ = 0.08 an explicit centrally
+symmetric strictly convex body K with 129 cosine coefficients (`code_A/hp_gn_coeffs_…`) satisfies 1.3379B ⊂ K ⊂ 1.498B, radial gap to R_{π/2}K ≥ 0.1599,
+and sup_θ|ℓ_K − ℓ_{R_{π/2}K}| ≤ 2.44·10⁻⁹⁰ (interval Newton at 1201 nodes, a contraction lemma giving holomorphy on |Im θ| ≤ 0.2, an interpolation bound
+with Lebesgue factor < 9 and aliasing tail ≤ 2.2·10⁻¹⁰³); five further δ (up to 0.35) certified similarly (§1, §1b). **Proposition 11** [proved] —
+compactness reduction: an exact counterexample exists iff the infimum of the defect over a compact class C(r_0, R_0, c) is zero. §2 exact structure of
+the linearisation; §3 [proved] a standard radii-polynomial / Newton–Kantorovich proof is impossible (composition operators make DF norm-discontinuous;
+analyticity width is lost at every step). Remaining gap L*₁: a tame right inverse for the desingularised map G = Q(wg, w)/w² and an explicit Nash–Moser
+theorem; the linear tail behaves like a Fourier integral operator, numerically with smallest singular value ≈ 2.5δ in H¹–H². Evidence: geometric decay
+of the coefficients up to M = 256.
+Launched: hostile audit of phase 2 (`audit_hostile_phase2.md`) and an independent re-certification of Theorem 3 with own code (`blind_reconstruction_phase2.md`).

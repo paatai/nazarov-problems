@@ -1,0 +1,14 @@
+# file coeffs_p1_q4_s4_M24_R3_d0.08.npy: max|w| = 0.1119, crossing x0 = 3.1415926536, w(x0) = 4.0e-17, v(x0) = -4.720e-16, w'(x0) = 0.2330, v'(x0) = -2.678e-02, weight k = 0.0
+Nt=   40  DF: s1=3.344e-02 s2=1.515e-01 s3=2.777e-01  |DF^* sign(w)|/|sign(w)| = 7.165e-02   augmented: s1=1.515e-01 s2=2.595e-01  largest 6.44
+Nt=   80  DF: s1=2.288e-02 s2=1.452e-01 s3=2.385e-01  |DF^* sign(w)|/|sign(w)| = 4.893e-02   augmented: s1=1.452e-01 s2=2.217e-01  largest 9.06
+Nt=  160  DF: s1=1.595e-02 s2=1.406e-01 s3=2.125e-01  |DF^* sign(w)|/|sign(w)| = 3.447e-02   augmented: s1=1.406e-01 s2=1.976e-01  largest 12.77
+Nt=  320  DF: s1=1.117e-02 s2=1.371e-01 s3=1.936e-01  |DF^* sign(w)|/|sign(w)| = 2.441e-02   augmented: s1=1.371e-01 s2=1.808e-01  largest 18.03
+Nt=  640  DF: s1=7.859e-03 s2=1.344e-01 s3=1.794e-01  |DF^* sign(w)|/|sign(w)| = 1.742e-02   augmented: s1=1.344e-01 s2=1.687e-01  largest 25.48
+Nt= 1280  DF: s1=5.539e-03 s2=1.322e-01 s3=1.686e-01  |DF^* sign(w)|/|sign(w)| = 1.284e-02   augmented: s1=1.322e-01 s2=1.596e-01  largest 36.03
+# file coeffs_p1_q4_s4_M24_R3_d0.02.npy: max|w| = 0.0283, crossing x0 = 0.0000000000, w(x0) = 6.2e-33, v(x0) = -2.611e-15, w'(x0) = 0.0567, v'(x0) = -1.607e-03, weight k = 0.0
+Nt=   40  DF: s1=8.397e-03 s2=3.755e-02 s3=6.936e-02  |DF^* sign(w)|/|sign(w)| = 2.507e-02   augmented: s1=3.755e-02 s2=6.546e-02  largest 6.41
+Nt=   80  DF: s1=5.842e-03 s2=3.595e-02 s3=5.967e-02  |DF^* sign(w)|/|sign(w)| = 2.309e-02   augmented: s1=3.595e-02 s2=5.592e-02  largest 9.00
+Nt=  160  DF: s1=4.076e-03 s2=3.475e-02 s3=5.290e-02  |DF^* sign(w)|/|sign(w)| = 1.760e-02   augmented: s1=3.475e-02 s2=4.953e-02  largest 12.69
+Nt=  320  DF: s1=2.850e-03 s2=3.382e-02 s3=4.799e-02  |DF^* sign(w)|/|sign(w)| = 1.208e-02   augmented: s1=3.382e-02 s2=4.506e-02  largest 17.92
+Nt=  640  DF: s1=2.004e-03 s2=3.310e-02 s3=4.437e-02  |DF^* sign(w)|/|sign(w)| = 8.576e-03   augmented: s1=3.310e-02 s2=4.187e-02  largest 25.33
+Nt= 1280  DF: s1=1.412e-03 s2=3.252e-02 s3=4.161e-02  |DF^* sign(w)|/|sign(w)| = 6.275e-03   augmented: s1=3.252e-02 s2=3.950e-02  largest 35.81

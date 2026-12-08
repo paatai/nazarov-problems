@@ -1,0 +1,30 @@
+# rigorous_defect.py  file=coeffs_p1_q4_s4_M32_R3_d0.2.npy  N=300 (n=601 nodes)  s=0.1  t=0.25  prec=128 bits
+# coefficients (exact binary64 values, repr round-trips): k c_k
+#     0 1.4260847721769663
+#     2 0.2
+#     4 0.011579814009306607
+#     6 0.00010792153151640962
+#     8 -0.0002983464308425745
+#    10 1.988529094990153e-06
+#    12 -9.405110333836169e-06
+#    14 -6.720941762632884e-06
+#    16 -2.5038961581526244e-06
+#    18 -7.104264693689081e-07
+#    20 -2.6295753884099404e-08
+#    22 6.570780055089216e-08
+#    24 2.2471010073423472e-08
+#    26 2.5776963109437186e-09
+#    28 -6.971220567001233e-10
+#    30 -3.1610187882066815e-10
+#    32 -4.178563395822971e-11
+(i)   rigorous lower bound of rho on [0,pi/2] (hence everywhere): [1.237251765 +/- 8.04e-11]  -> min rho > 1: True
+(ii)  rigorous lower bound of rho^2+2rho'^2-rho rho'': [0.7409535939 +/- 4.46e-11]  -> strictly convex: True
+(iii) rho(0) - rho(pi/2) = [0.40020509332354878420 +/- 4.67e-21]  (so sup|rho_K - rho_RK| >= this; K != RK: True)
+(iv-a) nodes: max_j |D(theta_j)| <= [5.58972e-15 +/- 8.44e-22]   (max of float midpoints 5.590e-15; time 0s)
+(iv-b) on U = {|Im phi| <= 0.25} (300x48 boxes): |rho| >= [1.21642 +/- 1.86e-6], Re(1-rho^-2) >= [0.324159 +/- 4.56e-7], sup|alpha'| <= [0.353018 +/- 1.01e-8], sup|Im alpha| <= [0.0972417 +/- 3.06e-8], sup|E| <= [1.33560 +/- 4.94e-6]
+       contraction conditions for |Im theta| <= 0.1: True
+       so sup|ell| <= [2.67119 +/- 1.40e-7] and M = sup|D| <= [5.34238 +/- 2.78e-7] on |Im theta| <= 0.1  (time 1s)
+(iv-c) Lebesgue constant <= 2 + H_N = [8.2826639 +/- 1.98e-8];  aliasing tail <= [8.452e-25 +/- 3.25e-29]
+RESULT: sup_theta |ell_K - ell_RK| <= [4.62978e-14 +/- 3.51e-20]   [rigorous]
+        relative to ell ~ 2:  2.31e-14;  K vs RK radial distance >= [0.400205 +/- 9.34e-8]
+total time 1s

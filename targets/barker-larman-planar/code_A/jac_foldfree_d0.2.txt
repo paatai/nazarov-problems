@@ -1,0 +1,24 @@
+# coeffs_p1_q4_s4_M32_R3_d0.2.npy  k=0.0  x0=3.141593  v'(x0)/w'(x0)=-0.28246
+Nt=   40  DF all unknowns -> all targets: smallest 7.821e-02 3.807e-01 6.571e-01  | ker Dc -> H_2: smallest 5.475e-01 6.565e-01 7.247e-01  largest 1.94
+Nt=   80  DF all unknowns -> all targets: smallest 5.413e-02 3.668e-01 5.521e-01  | ker Dc -> H_2: smallest 4.857e-01 5.521e-01 5.524e-01  largest 1.98
+Nt=  160  DF all unknowns -> all targets: smallest 3.774e-02 3.562e-01 4.784e-01  | ker Dc -> H_2: smallest 4.427e-01 4.784e-01 4.831e-01  largest 2.01
+Nt=  320  DF all unknowns -> all targets: smallest 2.648e-02 3.482e-01 4.395e-01  | ker Dc -> H_2: smallest 4.149e-01 4.395e-01 4.401e-01  largest 2.02
+Nt=  640  DF all unknowns -> all targets: smallest 1.864e-02 3.418e-01 4.068e-01  | ker Dc -> H_2: smallest 3.937e-01 4.068e-01 4.079e-01  largest 2.03
+# coeffs_p1_q4_s4_M32_R3_d0.2.npy  k=1.0  x0=3.141593  v'(x0)/w'(x0)=-0.28246
+Nt=   40  DF all unknowns -> all targets: smallest 9.399e-03 6.331e-01 6.331e-01  | ker Dc -> H_2: smallest 6.331e-01 6.336e-01 1.076e+00  largest 2.22
+Nt=   80  DF all unknowns -> all targets: smallest 3.462e-03 5.050e-01 5.050e-01  | ker Dc -> H_2: smallest 5.050e-01 5.050e-01 9.500e-01  largest 2.39
+Nt=  160  DF all unknowns -> all targets: smallest 1.248e-03 4.861e-01 4.861e-01  | ker Dc -> H_2: smallest 4.861e-01 4.861e-01 6.347e-01  largest 2.48
+Nt=  320  DF all unknowns -> all targets: smallest 4.467e-04 4.059e-01 4.059e-01  | ker Dc -> H_2: smallest 4.059e-01 4.059e-01 4.826e-01  largest 2.52
+Nt=  640  DF all unknowns -> all targets: smallest 1.588e-04 3.935e-01 3.935e-01  | ker Dc -> H_2: smallest 3.935e-01 3.935e-01 4.819e-01  largest 2.55
+# coeffs_p1_q4_s4_M32_R3_d0.2.npy  k=2.0  x0=3.141593  v'(x0)/w'(x0)=-0.28246
+Nt=   40  DF all unknowns -> all targets: smallest 9.420e-04 5.810e-01 5.810e-01  | ker Dc -> H_2: smallest 5.810e-01 5.810e-01 1.218e+00  largest 3.11
+Nt=   80  DF all unknowns -> all targets: smallest 1.840e-04 4.923e-01 4.923e-01  | ker Dc -> H_2: smallest 4.923e-01 4.923e-01 9.352e-01  largest 3.47
+Nt=  160  DF all unknowns -> all targets: smallest 3.421e-05 4.891e-01 4.891e-01  | ker Dc -> H_2: smallest 4.891e-01 4.891e-01 5.508e-01  largest 3.65
+Nt=  320  DF all unknowns -> all targets: smallest 6.232e-06 2.931e-01 2.931e-01  | ker Dc -> H_2: smallest 2.931e-01 2.931e-01 4.889e-01  largest 3.73
+Nt=  640  DF all unknowns -> all targets: smallest 1.119e-06 2.777e-01 2.777e-01  | ker Dc -> H_2: smallest 2.777e-01 2.777e-01 4.181e-01  largest 3.77
+# coeffs_p1_q4_s4_M32_R3_d0.2.npy  k=3.0  x0=3.141593  v'(x0)/w'(x0)=-0.28246
+Nt=   40  DF all unknowns -> all targets: smallest 9.331e-05 5.454e-01 5.454e-01  | ker Dc -> H_2: smallest 5.454e-01 5.454e-01 1.292e+00  largest 5.18
+Nt=   80  DF all unknowns -> all targets: smallest 9.713e-06 4.882e-01 4.882e-01  | ker Dc -> H_2: smallest 4.882e-01 4.883e-01 8.711e-01  largest 5.64
+Nt=  160  DF all unknowns -> all targets: smallest 9.404e-07 4.835e-01 4.835e-01  | ker Dc -> H_2: smallest 4.835e-01 4.835e-01 4.877e-01  largest 5.93
+Nt=  320  DF all unknowns -> all targets: smallest 8.784e-08 2.243e-01 2.243e-01  | ker Dc -> H_2: smallest 2.243e-01 2.243e-01 4.123e-01  largest 6.05
+Nt=  640  DF all unknowns -> all targets: smallest 8.000e-09 2.141e-01 2.141e-01  | ker Dc -> H_2: smallest 2.141e-01 2.141e-01 3.417e-01  largest 6.11

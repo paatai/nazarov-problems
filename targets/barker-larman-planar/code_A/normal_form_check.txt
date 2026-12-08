@@ -1,0 +1,5 @@
+hp_gn_coeffs_d0.08_M128.txt: delta=0.08  sup|w|=0.1125  sup|lambda|=4.285e-03  sup|lambda - w^2/3|=6.761e-05  sup|v|=7.512e-03  sup|v - w^2/6 + (w^2)'/4|=1.151e-04  sup|lambda(theta+pi/2)-lambda|=3.6e-15
+hp_gn_coeffs_d0.12_M128.txt: delta=0.12  sup|w|=0.1675  sup|lambda|=9.695e-03  sup|lambda - w^2/3|=3.389e-04  sup|v|=1.679e-02  sup|v - w^2/6 + (w^2)'/4|=5.651e-04  sup|lambda(theta+pi/2)-lambda|=3.6e-15
+hp_gn_coeffs_d0.2_M128.txt: delta=0.2  sup|w|=0.2734  sup|lambda|=2.749e-02  sup|lambda - w^2/3|=2.569e-03  sup|v|=4.574e-02  sup|v - w^2/6 + (w^2)'/4|=4.011e-03  sup|lambda(theta+pi/2)-lambda|=3.1e-15
+hp_gn_coeffs_d0.3_M128.txt: delta=0.3  sup|w|=0.3918  sup|lambda|=6.114e-02  sup|lambda - w^2/3|=9.970e-03  sup|v|=9.526e-02  sup|v - w^2/6 + (w^2)'/4|=1.326e-02  sup|lambda(theta+pi/2)-lambda|=3.6e-15
+hp_gn_fixedw_coeffs_d0.2_M96.txt: delta=0.2  sup|w|=0.2733  sup|lambda|=2.746e-02  sup|lambda - w^2/3|=2.557e-03  sup|v|=4.567e-02  sup|v - w^2/6 + (w^2)'/4|=3.976e-03  sup|lambda(theta+pi/2)-lambda|=6.0e-07

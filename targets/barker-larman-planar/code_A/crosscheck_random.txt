@@ -1,0 +1,6 @@
+delta=0.08, M=256: max over 400 random theta of |ell_K - ell_RK| = 2.710e-91
+delta=0.12, M=256: max over 400 random theta of |ell_K - ell_RK| = 3.148e-87
+delta=0.2, M=256: max over 400 random theta of |ell_K - ell_RK| = 1.960e-73
+delta=0.25, M=256: max over 400 random theta of |ell_K - ell_RK| = 1.990e-60
+delta=0.3, M=256: max over 400 random theta of |ell_K - ell_RK| = 2.832e-57
+delta=0.35, M=256: max over 400 random theta of |ell_K - ell_RK| = 9.189e-49

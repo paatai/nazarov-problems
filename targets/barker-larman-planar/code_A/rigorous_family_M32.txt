@@ -1,0 +1,59 @@
+== delta 0.08
+(i)   rho on [0,pi/2] (hence everywhere): [1.337978064 +/- 3.85e-10]  -> min rho > 1: True
+(ii)  rho^2+2rho'^2-rho rho'': [1.401782646 +/- 1.48e-10]  -> strictly convex: True
+(iii) rho(0) - rho(pi/2) = [0.15998959721485999307 +/- 1.56e-23]  (so sup|rho_K - rho_RK| >= this; K != RK: True)
+(iv-a) nodes: max_j |D(theta_j)| <= [1.07172e-14 +/- 5.58e-21]   (max of float midpoints 1.072e-14; time 0s)
+       contraction conditions for |Im theta| <= 0.1: True
+RESULT: sup_theta |ell_K - ell_RK| <= [8.87669e-14 +/- 1.93e-20]   [rigorous]
+== delta 0.12
+(i)   rho on [0,pi/2] (hence everywhere): [1.302642932 +/- 1.76e-10]  -> min rho > 1: True
+(ii)  rho^2+2rho'^2-rho rho'': [1.156060787 +/- 8.16e-11]  -> strictly convex: True
+(iii) rho(0) - rho(pi/2) = [0.23999525024711056315 +/- 1.79e-22]  (so sup|rho_K - rho_RK| >= this; K != RK: True)
+(iv-a) nodes: max_j |D(theta_j)| <= [7.28081e-16 +/- 2.24e-22]   (max of float midpoints 7.281e-16; time 0s)
+       contraction conditions for |Im theta| <= 0.1: True
+RESULT: sup_theta |ell_K - ell_RK| <= [6.03045e-15 +/- 2.06e-21]   [rigorous]
+== delta 0.16
+(i)   rho on [0,pi/2] (hence everywhere): [1.269084916 +/- 3.07e-10]  -> min rho > 1: True
+(ii)  rho^2+2rho'^2-rho rho'': [0.9375506325 +/- 6.18e-12]  -> strictly convex: True
+(iii) rho(0) - rho(pi/2) = [0.32007270759412410412 +/- 3.53e-21]  (so sup|rho_K - rho_RK| >= this; K != RK: True)
+(iv-a) nodes: max_j |D(theta_j)| <= [2.63587e-15 +/- 4.84e-21]   (max of float midpoints 2.636e-15; time 0s)
+       contraction conditions for |Im theta| <= 0.1: True
+RESULT: sup_theta |ell_K - ell_RK| <= [2.18320e-14 +/- 1.49e-20]   [rigorous]
+== delta 0.2
+(i)   rho on [0,pi/2] (hence everywhere): [1.237251765 +/- 8.04e-11]  -> min rho > 1: True
+(ii)  rho^2+2rho'^2-rho rho'': [0.7409535939 +/- 4.46e-11]  -> strictly convex: True
+(iii) rho(0) - rho(pi/2) = [0.40020509332354878420 +/- 4.67e-21]  (so sup|rho_K - rho_RK| >= this; K != RK: True)
+(iv-a) nodes: max_j |D(theta_j)| <= [5.58972e-15 +/- 8.44e-22]   (max of float midpoints 5.590e-15; time 0s)
+       contraction conditions for |Im theta| <= 0.1: True
+RESULT: sup_theta |ell_K - ell_RK| <= [4.62978e-14 +/- 3.51e-20]   [rigorous]
+== delta 0.25
+(i)   rho on [0,pi/2] (hence everywhere): [1.200128313 +/- 2.46e-10]  -> min rho > 1: True
+(ii)  rho^2+2rho'^2-rho rho'': [0.5241643822 +/- 3.44e-11]  -> strictly convex: True
+(iii) rho(0) - rho(pi/2) = [0.49943116365723859091 +/- 3.02e-21]  (so sup|rho_K - rho_RK| >= this; K != RK: True)
+(iv-a) nodes: max_j |D(theta_j)| <= [2.15251e-13 +/- 1.43e-19]   (max of float midpoints 2.153e-13; time 0s)
+       contraction conditions for |Im theta| <= 0.1: True
+RESULT: sup_theta |ell_K - ell_RK| <= [1.78285e-12 +/- 5.00e-19]   [rigorous]
+== delta 0.3
+(i)   rho on [0,pi/2] (hence everywhere): [1.169357328 +/- 4.50e-10]  -> min rho > 1: True
+(ii)  rho^2+2rho'^2-rho rho'': [0.5166823341 +/- 1.81e-11]  -> strictly convex: True
+(iii) rho(0) - rho(pi/2) = [0.58817362171082169544 +/- 4.51e-21]  (so sup|rho_K - rho_RK| >= this; K != RK: True)
+(iv-a) nodes: max_j |D(theta_j)| <= [5.60952e-7 +/- 2.52e-13]   (max of float midpoints 5.610e-07; time 1s)
+       contraction conditions for |Im theta| <= 0.1: False
+    assert cond
+AssertionError
+== delta 0.35
+(i)   rho on [0,pi/2] (hence everywhere): [1.136344585 +/- 4.13e-10]  -> min rho > 1: True
+(ii)  rho^2+2rho'^2-rho rho'': [0.3059453904 +/- 1.43e-11]  -> strictly convex: True
+(iii) rho(0) - rho(pi/2) = [0.68846483052861845039 +/- 4.77e-21]  (so sup|rho_K - rho_RK| >= this; K != RK: True)
+(iv-a) nodes: max_j |D(theta_j)| <= [5.04977e-11 +/- 2.92e-17]   (max of float midpoints 5.050e-11; time 1s)
+       contraction conditions for |Im theta| <= 0.1: False
+    assert cond
+AssertionError
+== delta 0.3 (s=0.04, t=0.12, N=900)
+(iv-b) on U = {|Im phi| <= 0.12} (300x23 boxes): |rho| >= [1.16322 +/- 1.81e-6], Re(1-rho^-2) >= [0.260923 +/- 3.60e-7], sup|alpha'| <= [0.512116 +/- 3.78e-7], sup|Im alpha| <= [0.0905224 +/- 3.56e-8], sup|E| <= [1.45704 +/- 3.66e-6]
+       contraction conditions for |Im theta| <= 0.04: False
+AssertionError
+== delta 0.35 (s=0.04, t=0.12, N=900)
+(iv-b) on U = {|Im phi| <= 0.12} (300x23 boxes): |rho| >= [1.12888 +/- 2.11e-6], Re(1-rho^-2) >= [0.215258 +/- 3.06e-7], sup|alpha'| <= [0.600961 +/- 4.24e-7], sup|Im alpha| <= [0.106824 +/- 2.87e-7], sup|E| <= [1.53997 +/- 4.46e-6]
+       contraction conditions for |Im theta| <= 0.04: False
+AssertionError

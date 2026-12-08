@@ -1,0 +1,78 @@
+# delta=0.08
+M= 32-> 48: max_k |c_k^(M') - c_k^(M)| =  1.56e-11   with weight e^(k/4):   1.04e-8
+M= 48-> 64: max_k |c_k^(M') - c_k^(M)| =   1.0e-15   with weight e^(k/4):  1.34e-11
+M= 64-> 80: max_k |c_k^(M') - c_k^(M)| =  4.98e-22   with weight e^(k/4):  5.97e-16
+M= 80-> 96: max_k |c_k^(M') - c_k^(M)| =  6.92e-25   with weight e^(k/4):  3.73e-18
+M= 96->112: max_k |c_k^(M') - c_k^(M)| =  4.58e-33   with weight e^(k/4):  3.13e-24
+M=112->128: max_k |c_k^(M') - c_k^(M)| =  2.53e-30   with weight e^(k/4):  2.02e-21
+M=128->160: max_k |c_k^(M') - c_k^(M)| =  3.09e-45   with weight e^(k/4):  4.02e-31
+M=160->192: max_k |c_k^(M') - c_k^(M)| =   2.1e-52   with weight e^(k/4):  1.69e-35
+M=192->224: max_k |c_k^(M') - c_k^(M)| =  1.06e-63   with weight e^(k/4):   2.1e-42
+M=224->256: max_k |c_k^(M') - c_k^(M)| =  1.89e-67   with weight e^(k/4):   1.9e-44
+M=256: sum_k |c_k| = 1.4979951  (so max rho < this)
+# delta=0.12
+M= 32-> 48: max_k |c_k^(M') - c_k^(M)| =  2.24e-12   with weight e^(k/4):   1.13e-9
+M= 48-> 64: max_k |c_k^(M') - c_k^(M)| =  5.23e-16   with weight e^(k/4):  4.49e-12
+M= 64-> 80: max_k |c_k^(M') - c_k^(M)| =   5.9e-23   with weight e^(k/4):   4.3e-17
+M= 80-> 96: max_k |c_k^(M') - c_k^(M)| =  4.03e-27   with weight e^(k/4):  2.72e-20
+M= 96->112: max_k |c_k^(M') - c_k^(M)| =  6.72e-32   with weight e^(k/4):  1.98e-23
+M=112->128: max_k |c_k^(M') - c_k^(M)| =  5.73e-38   with weight e^(k/4):  1.01e-27
+M=128->160: max_k |c_k^(M') - c_k^(M)| =  8.91e-45   with weight e^(k/4):  2.12e-32
+M=160->192: max_k |c_k^(M') - c_k^(M)| =  2.75e-56   with weight e^(k/4):  7.78e-39
+M=192->224: max_k |c_k^(M') - c_k^(M)| =  1.95e-63   with weight e^(k/4):  6.28e-43
+M=224->256: max_k |c_k^(M') - c_k^(M)| =  1.43e-71   with weight e^(k/4):  6.69e-48
+M=256: sum_k |c_k| = 1.5427255  (so max rho < this)
+# delta=0.2
+M= 32-> 40: max_k |c_k^(M') - c_k^(M)| =   2.93e-8   with weight e^(k/4):   1.15e-6
+M= 40-> 48: max_k |c_k^(M') - c_k^(M)| =  1.08e-10   with weight e^(k/4):   5.68e-8
+M= 48-> 56: max_k |c_k^(M') - c_k^(M)| =  2.53e-12   with weight e^(k/4):    1.0e-8
+M= 56-> 64: max_k |c_k^(M') - c_k^(M)| =  2.31e-12   with weight e^(k/4):   5.34e-9
+M= 64-> 80: max_k |c_k^(M') - c_k^(M)| =  1.71e-16   with weight e^(k/4):  1.58e-11
+M= 80-> 96: max_k |c_k^(M') - c_k^(M)| =  1.38e-18   with weight e^(k/4):   2.0e-12
+M= 96->112: max_k |c_k^(M') - c_k^(M)| =  7.23e-22   with weight e^(k/4):  7.97e-15
+M=112->128: max_k |c_k^(M') - c_k^(M)| =  2.25e-25   with weight e^(k/4):  2.28e-16
+M=128->144: max_k |c_k^(M') - c_k^(M)| =  2.07e-26   with weight e^(k/4):  5.67e-17
+M=144->160: max_k |c_k^(M') - c_k^(M)| =   5.7e-35   with weight e^(k/4):  8.18e-23
+M=160->176: max_k |c_k^(M') - c_k^(M)| =   2.5e-37   with weight e^(k/4):  6.51e-24
+M=176->192: max_k |c_k^(M') - c_k^(M)| =  4.54e-43   with weight e^(k/4):  4.77e-27
+M=192->224: max_k |c_k^(M') - c_k^(M)| =  7.76e-50   with weight e^(k/4):  2.03e-30
+M=224->256: max_k |c_k^(M') - c_k^(M)| =  2.78e-53   with weight e^(k/4):  2.54e-31
+M=256: sum_k |c_k| = 1.6380923  (so max rho < this)
+# delta=0.25
+M= 32-> 48: max_k |c_k^(M') - c_k^(M)| =   1.74e-8   with weight e^(k/4):   4.26e-6
+M= 48-> 64: max_k |c_k^(M') - c_k^(M)| =   3.78e-9   with weight e^(k/4):   4.26e-6
+M= 64-> 80: max_k |c_k^(M') - c_k^(M)| =  6.86e-12   with weight e^(k/4):   2.49e-7
+M= 80-> 96: max_k |c_k^(M') - c_k^(M)| =  5.14e-14   with weight e^(k/4):   4.35e-8
+M= 96->112: max_k |c_k^(M') - c_k^(M)| =   7.9e-17   with weight e^(k/4):   1.97e-9
+M=112->128: max_k |c_k^(M') - c_k^(M)| =  1.92e-19   with weight e^(k/4):  1.19e-10
+M=128->160: max_k |c_k^(M') - c_k^(M)| =  2.64e-25   with weight e^(k/4):  3.92e-13
+M=160->192: max_k |c_k^(M') - c_k^(M)| =  2.12e-29   with weight e^(k/4):  1.15e-14
+M=192->224: max_k |c_k^(M') - c_k^(M)| =  6.68e-36   with weight e^(k/4):  2.38e-17
+M=224->256: max_k |c_k^(M') - c_k^(M)| =  1.14e-39   with weight e^(k/4):  1.57e-18
+M=256: sum_k |c_k| = 1.7021142  (so max rho < this)
+# delta=0.3
+M= 32-> 48: max_k |c_k^(M') - c_k^(M)| =   2.11e-8   with weight e^(k/4):   2.28e-6
+M= 48-> 64: max_k |c_k^(M') - c_k^(M)| =  2.08e-11   with weight e^(k/4):   5.09e-8
+M= 64-> 80: max_k |c_k^(M') - c_k^(M)| =   4.6e-12   with weight e^(k/4):   7.75e-8
+M= 80-> 96: max_k |c_k^(M') - c_k^(M)| =  1.75e-14   with weight e^(k/4):   2.85e-9
+M= 96->112: max_k |c_k^(M') - c_k^(M)| =  1.87e-17   with weight e^(k/4):   1.8e-10
+M=112->128: max_k |c_k^(M') - c_k^(M)| =  2.38e-20   with weight e^(k/4):  3.27e-12
+M=128->144: max_k |c_k^(M') - c_k^(M)| =  1.49e-21   with weight e^(k/4):  2.23e-12
+M=144->160: max_k |c_k^(M') - c_k^(M)| =   1.7e-26   with weight e^(k/4):  3.73e-15
+M=160->176: max_k |c_k^(M') - c_k^(M)| =  6.11e-25   with weight e^(k/4):  8.51e-14
+M=176->192: max_k |c_k^(M') - c_k^(M)| =   2.3e-32   with weight e^(k/4):  1.57e-17
+M=192->224: max_k |c_k^(M') - c_k^(M)| =  3.49e-35   with weight e^(k/4):  6.67e-18
+M=224->256: max_k |c_k^(M') - c_k^(M)| =  4.55e-42   with weight e^(k/4):  2.83e-20
+M=256: sum_k |c_k| = 1.7740988  (so max rho < this)
+# delta=0.35
+M= 32-> 48: max_k |c_k^(M') - c_k^(M)| =   1.13e-7   with weight e^(k/4):   6.77e-5
+M= 48-> 64: max_k |c_k^(M') - c_k^(M)| =    1.7e-8   with weight e^(k/4):   6.24e-5
+M= 64-> 80: max_k |c_k^(M') - c_k^(M)| =  8.93e-10   with weight e^(k/4):   5.07e-6
+M= 80-> 96: max_k |c_k^(M') - c_k^(M)| =   6.6e-11   with weight e^(k/4):   6.23e-6
+M= 96->112: max_k |c_k^(M') - c_k^(M)| =  8.97e-14   with weight e^(k/4):   4.81e-7
+M=112->128: max_k |c_k^(M') - c_k^(M)| =  1.42e-14   with weight e^(k/4):   6.66e-7
+M=128->160: max_k |c_k^(M') - c_k^(M)| =  9.71e-20   with weight e^(k/4):   8.21e-9
+M=160->192: max_k |c_k^(M') - c_k^(M)| =  7.27e-22   with weight e^(k/4):   3.69e-9
+M=192->224: max_k |c_k^(M') - c_k^(M)| =  4.12e-29   with weight e^(k/4):  8.43e-12
+M=224->256: max_k |c_k^(M') - c_k^(M)| =  1.82e-33   with weight e^(k/4):   2.3e-12
+M=256: sum_k |c_k| = 1.8443317  (so max rho < this)
