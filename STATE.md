@@ -336,12 +336,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   3-periodic family of hyperplanes are reflectionless; (N+1)-dim families of N-periodic configurations (no finite list); finite measures rigid. (JNRT only
   list examples; the completeness 'conjecture' was the catalogue's inference.) Blind (07:55 PT): H1–H7 VALID (rigidity even without the moment
   condition). Hostile (08:09 PT): nothing invalid (wording fixes; attribute Props 4.1, 5.1 to JN II). **VERIFIED → N060 PARTIAL (modest).** Catalogue
-  wording corrected. Paper writer (bc-a9f3581d…) running.
+  wording corrected. Paper drafted (09:33 PT; 20 pp.; md5 690cad7f… / dfa7fc12…); paper audits next.
 - flotation-homothety (P144-Q1 / N123): constructor A done (07:18 PT; unaudited): no counterexample; Theorem 9 — C² limits (C²_+) of symmetric solutions
   with D → 1/2 are ellipses, so the continuation route fails (obstruction k(x) = k(x*), k(x)k(x*) = c^{−4}); gap: Lemma L* (local rigidity uniform in D).
   Hostile (07:47 PT): no gap; Theorem 9 valid (Lemma 8 unnecessary); fixes F1–F3; Thm 9 / Cor. 10 new AFAWCT (Prop. 2 = Zawalski 2025; cite Meyer–Reisner,
-  Balestro–Martini–Teixeira). Blind (07:48 PT): G1–G6 VALID. **VERIFIED → N123 PARTIAL.** Paper drafted (09:05 PT; 13 pp.; md5 4e5ed65a… / 487fa726…); paper audits 1 (bc-4c31741e…)
-  and 2 (bc-00bd7137…) running.
+  Balestro–Martini–Teixeira). Blind (07:48 PT): G1–G6 VALID. **VERIFIED → N123 PARTIAL.** Paper drafted (09:05 PT; 13 pp.; md5 4e5ed65a… / 487fa726…); paper audit 2 (09:33 PT): PASS WITH
+  FIXES (3: code file name, §1.2 wording, §6.5 'Problem 6.3 with m = 2'); audit 1 (bc-4c31741e…) running.
 - factory-moments (P047-Q2 / N186): constructor A done (07:37 PT; unaudited): (B_α) ⇒ (U_α) (Thm A, modest); separated bumps in (U_α) with E_k ≍ k^{−2α}
   (Thm B: (B_α) not necessary); cusp ∉ (U_α) for 0 < α < 1 (Prop. C) ⇒ no characterisation by (E_k) alone. Hostile (08:18 PT): all valid (8 minor
   fixes); Thm A routine (Taylor), Thm B, Prop. C, Cor. C1 new AFAWCT. Blind (08:24 PT): I1–I4 VALID. **VERIFIED → N186 PARTIAL.** Paper writer (bc-d5df1b5e…) running.

@@ -168,8 +168,8 @@ $$c=\min\Big(\frac{\eta^2s^2}{p^2M^2},\ \frac{\mu^2\eta}{16M\sigma_W^2}\Big),\qq
 With a quantitative LLN and Kac–Rice bounds one would get explicit (polynomial in ε) $c$; not attempted. (2) Nothing planar is used except
 (F7) and the counting of tiles: for stationary $F=q*W$ on $\mathbb R^m$ with (W1) (derivatives up to order $\lfloor m/2\rfloor+3$ in $L^2$, Sobolev in
 dimension $m$), (W2) with $\beta>m$, the same proof gives speed $R^m$ [claimed, not written out; Lemma 2 holds verbatim with tubes
-around compact hypersurfaces]. (3) Levels: the proof is unchanged for components of $\{F=\ell\}$ (NS LLN at level ℓ holds, McAuley 2026
-§1) and for components of excursion sets (replace Lemma 2 by its excursion analogue) [not checked in detail].
+around compact hypersurfaces]. (3) Levels: given an NS-type LLN at level ℓ (not verified here), the proof is unchanged for components of $\{F=\ell\}$, and
+for components of excursion sets (replace Lemma 2 by its excursion analogue) [not checked in detail].
 (4) Why speed $R^2$ and not $R$: the only dependence between tiles is through $G_r$, and $G_r$ is controlled in sup-norm on all but a
 δ-fraction of tiles at Gaussian-concentration cost; RV19/BMR20 instead pay additive decorrelation errors $\asymp(\#\text{tiles})^2\sup_{|x|\ge r}|K|$.
 

@@ -98,3 +98,27 @@ for ia in range(1, len(avals)):
     diff = base - F[ia]
     m, se = diff.mean(), diff.std(ddof=1) / np.sqrt(npaths)
     print(f"    a={avals[ia]:.2f}: E[e^(bI_0)-e^(bI_a)] = {m:.5f} +- {se:.5f};  ratio to a: {m / avals[ia]:.4f}")
+
+# (5) explicit constants of constructor_A.md section 8 for d=3, phi=1_{B(0,1/2)} (rho=1), beta^2=1, Khasminskii case
+from math import gamma, sqrt, pi, exp
+
+rho, R0 = 1.0, pi / 6
+K = integrate.quad(lambda s: s * R_rad(s), 0, 1)[0]  # = int g R (sup attained at 0, R radially decreasing)
+beta2 = 1.0
+M, rr = 1.0, beta2 * K
+mm = M / (1 - rr)
+c1 = 2 * normR1 * (4 * pi) ** (-d / 2) / (d - 2)
+c2 = d * 2 ** (d / 2 + 1)
+ks = np.arange(1, 4000)
+CA = beta2 * c1 * M**2 * np.sum(ks ** (d / 2) * rr ** (ks - 1))
+CG = 2 * beta2 * c1 * M**3 * np.sum((ks + 1) ** (d / 2 + 1) * ks ** (d / 2) * rr ** (ks - 1))
+CE = mm**2 * (2 * c2**2 + 64 * d * (d + 2) + 16 * rho**4)
+CF = sqrt(CG + CE) + 2 * sqrt(mm * CA)
+p0 = (1 + rr) / (2 * rr)
+p0c = (1 + rr) / (1 - rr)
+mu = lambda q: 2 ** (q / 2) * gamma((q + 1) / 2) / sqrt(pi)
+cm = (mu(2 * p0c) ** (1 / (2 * p0c)) + 0.5) * (1 + exp((2 * p0c - 1) / 2))
+CD = 2 * sqrt(CA) + 2**0.25 * sqrt((2 * M / (1 - rr)) ** (1 / p0) * cm)
+print(f"(5) d=3, rho=1, R(0)={R0:.4f}, ||R||_1={normR1:.4f}, K={K:.4f} (bound R(0)rho^2/2={R0 / 2:.4f}), beta^2={beta2}")
+print(f"    t0={4 ** ((d + 2) / (d - 2)):.0f}, varrho={rr:.4f}, m={mm:.4f}, c1={c1:.4e}, c2={c2:.3f}")
+print(f"    C_A={CA:.4e}, C_G={CG:.4e}, C_E={CE:.4e}, C_F={CF:.4e}, p0={p0:.3f}, p0'={p0c:.3f}, c_p0'={cm:.3f}, C_D={CD:.4e}")

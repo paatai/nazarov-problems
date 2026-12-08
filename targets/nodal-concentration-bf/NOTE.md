@@ -63,7 +63,7 @@ Attacked here: (L) and (U) for (BF) and for the class (WN), $m=2$. Not attacked:
 - Speed: for BF, $\mathbb P\{N_S(R;F)=0\}\ge e^{-CR^2}$ (Pitt's association, see constructor A, Prop. 5), so speed $R^2$ is optimal for (L).
 
 Search record (2026-12-08): TeX sources of 1711.05009, 1811.08169, 2601.04002, 1806.11545, 1908.10708, 2205.09085, 2303.07823 searched for
-"concentration"; WebSearch "lower concentration number of nodal components Bargmann-Fock exp(-cR^2) white noise finite range" (5 hits:
+"concentration"; web search "lower concentration number of nodal components Bargmann-Fock exp(-cR^2) white noise finite range" (5 hits:
 RV19, Rivera's thesis = same $e^{-c_0R}$, DRRV, a reading-group survey), "large deviations number of connected components excursion sets
 Gaussian field speed volume" (5), "sprinkled decoupling inequality ... concentration" (Muirhead EJP 2023: percolation only). No speed-$R^2$
 result found for any $m\ge2$ non-eigenfunction field. Literature agent should re-check citing works of RV19 and BMR20.
@@ -99,6 +99,10 @@ result found for any $m\ge2$ non-eigenfunction field. Literature agent should re
   $|x|^{-\beta}$ decay) to the optimal speed. c(ε) is not explicit (it depends on the unquantified NS convergence).
 - A5 [proved, audit pending — A §6, Prop. 5] speed optimality for BF: $\mathbb P\{N_S(R;F)=0\}\ge e^{-C R^2}$.
 - A6 [conditional on Lemma U — A §7, Theorem 2] (U) at speed $R^2$ for BF. Lemma U (missing): $\exists\theta_0>0,C_U$: for all finite
-  $I\subset\mathbb Z^2$, $\mathbb E\exp(\theta_0\sum_{i\in I}T_i)\le C_U^{|I|}$, $T_i$ = #critical points of $F$ in the unit box $U_i$ + #$(Z(F)\cap\partial U_i)$.
-- A7 [heuristic — A §8] Lemma U is necessary up to decoupling; the edge-zero half is provable by Jensen + bounded joint densities
-  (sketched); the critical-point half needs a 2D "local Bezout" bound for analytic functions (smallest missing lemma, A §8).
+  $I\subset\mathbb Z^2$, $\mathbb E\exp(\theta_0\sum_{i\in I}T_i)\le C_U^{|I|}$, $T_i:=N(F;U_i)+\#(Z(F)\cap\partial U_i)$ ($U_i=i+[0,1]^2$; $N(F;U_i)$ = number of
+  components of $Z(F)$ contained in $U_i$).
+- A7 [sketch / open — A §8] Edge-zero half of Lemma U: Jensen on edges + Borell–TIS for the complexified field + bounded joint densities
+  (sketched, not audited). Components-inside-unit-boxes half: open; smallest missing lemma = two-variable "local Bezout" bound (LB2)
+  $N(u;U)\le C(1+\log(\sup_{U^{\mathbb C}_2}|u|/\sup_U|u|))^\kappa$ for analytic $u$, plus a joint small-ball bound for $\sup_{U_i}|F|$ over separated boxes.
+- A8 [proved, audit pending — A §8, Prop. 6] for finite-range (WN) fields, (U) at speed $R^2$ implies $\mathbb P\{N(F;\Lambda(0,1))\ge k\}\le C'e^{-c'k}$:
+  exponential single-box tails (the content of Lemma U) are necessary.
