@@ -371,7 +371,7 @@ What was reviewed:
 
 Method:
 - I diffed the revised source, line by line and word by word, against my saved copy of the audited version (md5 27a3b64e…, re-verified).
-- 32 lines differ. Every change is listed in `REVISIONS.md`, except the one regression noted below.
+- There are 32 changed regions, covering 35 lines of the audited version and 34 of revision 1. Every change is listed in `REVISIONS.md`, except the one regression noted below.
 - `AUDIT_paper_2.md` was not opened.
 - Work files are in `/tmp/hinf_paper1_rereview_RNRYjf`. That is a fresh directory, because another process reused the name `/tmp/audit1_rev1`.
 
@@ -417,7 +417,7 @@ Method:
 
 - No theorem, lemma or proposition statement changed outside M1 and M4.
 - No constant changed.
-- The theorem and section numbering is unchanged.
+- The theorem and section numbering is unchanged: all 51 labels have the same numbers in the two builds, and only some page positions shift.
 - The author line, `\hypersetup` (PDF metadata) and the acknowledgment line are byte-identical to the audited version, and no names were introduced.
 
 ### Build and md5

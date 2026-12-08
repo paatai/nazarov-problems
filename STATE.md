@@ -26,7 +26,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
   gap; local fixes); revision 1 done (18:37 PT; 15 pp.; REVISIONS.md); confirmation by both auditors: running.
 - sphere-skeletons version 2 (N069 second pass: Lemma P for N = 3, dumbbell excluded): v2 drafted (18:00 PT; 33 pp.; new §8; v1 = commit
   ceb7129); v2 paper audits 1 (18:29 PT) and 2 (18:34 PT): both PASS WITH FIXES (audit 1: M1 proof of Thm 1.10(c), S1, C1, P1, P2;
-  audit 2: Prop. 8.1 case ∞ ∈ A); v2 revision 1 by the writer (bc-21706606…): running.
+  audit 2: Prop. 8.1 case ∞ ∈ A); v2 revision 1 done (18:41 PT; 34 pp.; REVISIONS.md); confirmation by both v2 auditors: running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
