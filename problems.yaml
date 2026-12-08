@@ -4046,6 +4046,8 @@ problems:
   - orthogonal polynomials on the unit circle
   - Verblunsky coefficients
   - Nikolskii inequality
+  recorded: 2026-12-08 12:14 PT
+  recorded_commit: '9506559'
 - id: N188
   slug: dimension-of-convolutions-of-arbitrary-self-simi
   title: Dimension of convolutions of arbitrary self-similar measures (correlation dimension)
