@@ -7,7 +7,15 @@ Status: first pass, written incrementally. Nothing here is audited.
 open SAWs of n steps from 0 (all n+1 sites open). Claim: ∃δ > 0 with P(1 ≤ N_n ≤ 2^{δn}) ≤ e^{−δn} for all large n.
 By constructor A's S14, (ML-Sat) is equivalent to Q1 for every finite law with ν({max Θ}) ≥ 0.99.
 
-Summary: see §8.
+Summary (details in §7):
+- [proved] (ML-Sat) with an exponential rate on {0 ↔ ∂B_{⌊n/136⌋}} (Theorem B1).
+- [proved] (ML-Sat) with rate e^{−2√n} (Corollary B2).
+- [proved] For every law with ν({max Θ}) ≥ 0.99 in d = 2, there are at least 2^{c√n/ln n} maximal SAWs except with
+  probability e^{−3c√n/ln n} (Theorem B10, a weak form of Q1).
+- [proved] Reduction of (ML-Sat) to the confined case (Proposition B8).
+- [proved] Local-move lemmas B9 and B11.
+- Open: (ML-NM), the near-maximal fat confined case.
+- [numerical] Evidence from exact enumeration in §4.
 
 ## 1. Notation, conventions, cited results
 - Sites z ∈ ℤ². nn-adjacent: ‖z − z'‖_1 = 1; *-adjacent: ‖z − z'‖_∞ = 1. B_r := {z : ‖z‖_∞ ≤ r}. f(z) := z_1 + z_2.
