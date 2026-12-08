@@ -5,7 +5,78 @@ Version audited: `main.tex` md5 27a3b64ef478e2bf1ef8c52288ccc326 (680 lines), `m
 Numbering below is that of the compiled paper (Question 1.1, Thm 1.2 = main, Thm 1.3 = disc algebra, Thm 1.4 = non-uniform,
 Cor 1.5, Prop 1.6 = BMOA/H^p, Prop 1.7 = lower bounds, ...).
 
-**Status: IN PROGRESS** (verdict to be filled in at the end).
+**Status: PASS WITH FIXES.** No mathematical gap. Everything is proved: Theorems 1.2, 1.3 (= 5.1) and 1.4 (= 4.1 + Lemma 4.9),
+Corollary 1.5, Propositions 1.6, 1.7 and 7.1, and Remarks 6.2, 9.2, 9.3 (as conditional) and 9.5. I re-derived every step from
+the paper plus the cited sources. All of these proofs establish the real-part form |Re⟨F,ψ_j⟩| ≥ …. The scope is right:
+N140 is SOLVED with a uniform constant below 143β⁻⁴, and the sharp exponent is open. The required fixes are wording or
+bibliographic. One overclaim must go: the unproved constants 77.47 / 121.7β⁻⁴ of Remark 4.11 are stated as a result.
+The rest: one conjugation slip, two λ = 0 wordings, four missing identifiers, and one sentence on the real-part form.
+
+## Required fixes
+
+Line numbers refer to `main.tex` (md5 27a3b64e…). LaTeX is given exactly as it should appear. I applied all required fixes
+(M1, S1–S4, C1–C4, P1) to a copy in `/tmp/audit2_fixbuild`, not to the paper. Each search string occurs exactly once, and the
+patched copy builds cleanly: 3 pdflatex passes, no warnings, still 15 pages.
+
+### Mathematical
+
+| # | Location | Problem | Exact replacement text |
+|---|---|---|---|
+| M1 | Remark 6.2, l. 513: `since $\nst\psi=0$ would force $\hat\psi(n)=\ip{z^n}\psi=0$ for all $n$.` | Conjugation slip: with ⟨u,v⟩ = ∫u v̄ dm one has ⟨z^n,ψ⟩ = \overline{ψ̂(n)}, and only n ≥ 0 makes sense (z^n ∈ H^∞). Harmless for the argument. | `since $\nst\psi=0$ would force $\overline{\hat\psi(n)}=\ip{z^n}\psi=0$ for all $n\ge0$, that is, $\psi=0$.` |
+
+No other mathematical error was found (see Details).
+
+### Scope
+
+| # | Location | Problem | Exact replacement text |
+|---|---|---|---|
+| S1 | Remark 4.11, l. 440, the two sentences `This variant gives the constant $K=\ldots\approx77.47$ … We do not include the details, and we do not use these constants.` | States as a result ("This variant gives") constants that are not proved in the paper. They come from the blind reconstruction, which was not audited. Must be worded as unproved, or removed. | Replace the two sentences by: `An argument along these lines, which we have not verified in full and do not include, would give the constant $K=16(1+8c_2^2/e)/(1-\tan^2(e/(32c_2^2)))\approx77.47$ in place of $K_0$ in Theorem~\ref{thm:nonuniform}, and hence the bound $\frac\pi2K\beta^{-4}\approx121.7\,\beta^{-4}$ in Theorems~\ref{thm:main} and~\ref{thm:disc}. These constants are not claimed in this paper and are not used.` (Alternative: delete the two sentences and the Appendix paragraph of S2.) |
+| S2 | Appendix A, l. 635: `\emph{The variant of Remark~\ref{rem:constant}.} An implementation of the variant gave` | Consistency with S1. | `\emph{The variant of Remark~\ref{rem:constant}.} An implementation of the variant, which is not proved in this paper, gave` |
+| S3 | Abstract, l. 44: `but to their best anti-analytic corrections, so that the gradient becomes analytic in the limit and stays bounded,` | "Best anti-analytic corrections" presupposes minimizers at λ = 0. Remark 4.10 says their existence is unknown, so the phrase contradicts the λ = 0 fix. | `but to their corrections by anti-analytic functions obtained from a regularized partial minimization, so that the gradient stays bounded and becomes analytic in the limit as the regularization is removed,` |
+| S4 | Appendix A, l. 627: `\emph{Pipeline at $\lambda=0$.} In finite dimensions the infimum over the anti-analytic part is attained, so the gradient at the maximizing signs is analytic.` | Reads like a λ = 0 analyticity claim. It is true only in the discrete model. | `\emph{Pipeline at $\lambda=0$ (discrete model only).} In the discrete model the infimum over the discrete anti-analytic part is attained, so the discrete gradient at the maximizing signs has no negative discrete frequencies; this says nothing about the case $\lambda=0$ of the paper (Remark~\ref{rem:lambda0}).` |
+
+### Citation
+
+| # | Location | Problem | Exact replacement text |
+|---|---|---|---|
+| C1 | [dLKK], l. 658 | No identifier. | `K.~de~Leeuw, Y.~Katznelson and J.-P.~Kahane, \emph{Sur les coefficients de Fourier des fonctions continues}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{285} (1977), no.~16, A1001--A1003; Zbl 0372.42004.` |
+| C2 | [Ki2], l. 670 | No identifier (DOI exists; Crossref and the journal page checked). | `S.~V.~Kislyakov, \emph{Fourier coefficients of continuous functions and a class of multipliers}, Ann. Inst. Fourier (Grenoble) \textbf{38} (1988), no.~2, 147--183, \href{https://doi.org/10.5802/aif.1138}{doi:10.5802/aif.1138}.` |
+| C3 | [Na], l. 673 | No identifier. | Replace `407--419. Quoted from` by `407--419; Zbl 0908.42002. Quoted from` |
+| C4 | [Ba2], l. 646 | No identifier (DOI exists; Crossref: pp. 161–194). | Replace `Amsterdam, 2001, 161--194.` by `Amsterdam, 2001, 161--194, \href{https://doi.org/10.1016/S1874-5849(01)80006-1}{doi:10.1016/S1874-5849(01)80006-1}.` |
+
+All other bibliographic data are correct: Ba1, Bg, Bo, Ga, HV and Ve against Crossref; Ki1 against zbMATH (Zbl 0506.42006);
+CP against the companion file. Every cited statement was found in its source (see Details).
+
+### Presentation
+
+| # | Location | Problem | Exact replacement text |
+|---|---|---|---|
+| P1 | §1.3, after l. 125 (`Theorem~\ref{thm:main} follows from Theorem~\ref{thm:nonuniform} by multiplying $F$ by $K_0\beta^{-4}$.`) | Theorems 1.2–1.4 are stated with \|⟨F,ψ_j⟩\|, but the proofs give \|Re⟨F,ψ_j⟩\|. Only Thms 4.1, 5.1 and Lemma 4.9 state that form. Remark 9.5 uses "Theorem 1.2 … in the form with \|Re⟨F,ψ_j⟩\|", which so far appears only inside a proof (l. 432). | Insert after that sentence: `The proofs give Theorems~\ref{thm:main}--\ref{thm:nonuniform} in a stronger real-part form, with $|\Re\ip F{\psi_j}|$ in place of $|\ip F{\psi_j}|$ (Theorems~\ref{thm:finite} and~\ref{thm:disc2}); this form is used in Remark~\ref{rem:ball}.` |
+
+### `STATUS.md` (after the fixes)
+- Table row "Thm. 1.4": the paper states \|⟨F,ψ_j⟩\|, not \|Re⟨F,ψ_j⟩\|. Write "\|⟨F,ψ_j⟩\| ≥ a_j‖ψ_j‖_*⁴/K₀ (real-part form proved; see the
+  sentence after Thm 1.4)".
+- Row "Remark 4.11": "worded as unproved (fix S1)" instead of "mentioned without proof … as permitted".
+- Recompute the md5 values after the edits.
+
+## Recommended (optional) improvements
+- O1. (A3), l. 93: append `The condition $\int_\T|\psi_j|\,dm\ge\beta$ that Nazarov writes for $U(\T)$ in the quoted passage is weaker than $(N_\beta)$ for $H^\infty$; it also implies largeness, with a logarithmic loss (Remark~\ref{rem:L1}).` This points to the second reading of the question right where the interpretations are fixed.
+- O2. "What does not work" (3), l. 167: the claims "neither the metric projection … nor the gradient of a convex functional
+  (its derivative is not self-adjoint)" are asserted without proof. They are true numerically: my
+  `code_audit2/analytic_truncation.py` finds 30–50% asymmetry of Re⟨T′h,k⟩ against discretization leakage 1e−4. Since this is
+  a heuristic section, either add "in general" plus a one-line example, or say "we checked numerically that its derivative is not
+  self-adjoint".
+- O3. Remark 2.3: the necessity of inf_j‖ψ_j‖_* > 0 has a two-line direct proof, so it need not rely on (A4) and the
+  unpublished [CP]. Choose ‖ψ_{j_m}‖_* ≤ 4^{−m} and a_{j_m} ∝ 2^{−m}; then ‖F‖_∞ ≥ a_{j_m}/‖ψ_{j_m}‖_* → ∞.
+- O4. Prop 1.7(a) proof, l. 561: delete "The value $1.14412\ldots$ is computed in \texttt{code/constants.py}." The value
+  (1+√5)/(2√2) is elementary, and a paper should not point to a local script.
+- O5. Remark 6.2, l. 513: after "Kolmogorov's weak-type estimate for the conjugate function \cite[Ch.~III]{Ga}" add "(the
+  projection equals $\frac12(u-i\tilde u+\hat u(0))$)".
+- O6. Appendix A, l. 631: "the classical formula for the weighted infimum gives Q = (1+2H²)^{−ω}". Note that the argument of
+  Remark 9.2 gives equality here: 1+V² is bounded above and below, so τ = (normalized kernel at r)/h is admissible.
+- O7. §1.6, l. 170: "applied to the real and imaginary parts" → "applied to the real system $(\sqrt2\,\Re\psi_j,\sqrt2\,\Im\psi_j)$
+  on $\T\times\{1,2\}$". This is what yields 3π.
+- O8. [Bo]: add "Zbl 0574.46039"; [Bg]: add "no.~6".
 
 ## Work log (incremental)
 
@@ -80,3 +151,111 @@ Script `code_audit2/spot2.py` (single-threaded, ~13 s), output `code_audit2/spot
 - Prop 1.7: Schwarz–Pick on random self-maps; the 2-function example is sharp (F = M(a+z)/(1+az), a = (√5−1)/2);
   (b) exact min|x| over |x·u_j| ≥ 2^{−1/2} versus √2n/π for n ≤ 50 (always above, asymptotically equal).
 - Remark 6.2: ∫₀^∞min(1,κ/s,s⁻²)ds = 2κ(1+log(1/κ)); inversion κ ≥ 0.05β/log(e/β) on β ∈ [10⁻¹²,1].
+- "What does not work" (3): `code_audit2/analytic_truncation.py` (output `analytic_truncation_output.txt`). The derivative of
+  f ↦ fO_f is clearly not symmetric for Re⟨·,·⟩ on H² (see O2).
+- Appendix A numbers re-traced to their sources: constructor §6.1 table (9.4e−12, 1.7e−8, 0.85–1.06, 2.67); hostile audit
+  §5.1–5.2 (1.6e−8, 2.6e−4, 0.98–1.40, 1.0e−9, 153–11,220, 1.22, max|g| ≤ 5.9, 1.25–1.27, agreement < 5e−3);
+  `code/constants_output.txt` (ratio 0.0115–0.0483); constructor §6.3 (‖g‖₂ ≤ 0.83, max|g| 7.8–26); blind §5 (1.44, 92).
+  All match.
+
+## Details
+
+### Real-part form (what is proved versus what is stated)
+- Stated with |Re⟨F,ψ_j⟩|: Thm 4.1, Lemma 4.9 and Thm 5.1. Their proofs give exactly this. The sign inequality
+  ε̄_j Re⟨F_λ,ψ_j⟩ ≥ a_jb_j⁴/K₀ passes to |Re⟨·,·⟩| in the weak limit (signs may change with λ_i). In Thm 5.1 the bound
+  is ε̄_j Re⟨H_λ,ψ_j⟩ ≥ (1−2θ)^{1/2}(1−η)⁴β⁴a_j/K₀.
+- Stated with |⟨F,ψ_j⟩|: Thms 1.2, 1.3 and 1.4. They follow from the real-part forms since |Re w| ≤ |w|. For 1.2 and 1.4 the
+  proof paragraph (l. 432) says "even with |Re⟨F,ψ_j⟩|", and 1.3 follows from Thm 5.1.
+- Hence the real-part form is proved for all three theorems. Fix P1 states it where Remark 9.5 needs it.
+- The definition of C_*(β) uses the conclusion of Thm 1.2 (modulus form). Prop 1.7(a) bounds the modulus form from below,
+  so it also bounds the real-part form. Consistent either way.
+
+### Faithfulness to Nazarov's question
+- The quotations (definition, a priori assumption with real c_j, trivial necessary condition ‖ψ_j‖_{X*} ≥ β, Part 5 question)
+  are verbatim. The locators are exact (see Work log). They match `NOTE.md` §1.
+- Question 1.1 is Nazarov's question with X = H^∞, H = H², under the "same a priori assumption" (real Bessel) and the trivial
+  necessary condition (N_β).
+- (A1)–(A7) coincide with `NOTE.md` §2 (A1)–(A7), and each is justified in the paper:
+  - (A1): the complex Bessel inequality ⟹ (B_ℝ) ⟹ complex with √2.
+  - (A2): the bilinear pairing is F(0)ψ_j(0).
+  - (A3): Lemma 2.1.
+  - (A4): Nazarov l. 58–68 (his series from k = 0 gives Σa_j² ≤ 4, not ≤ 1, a harmless slip that [CP] Lemma 2.1 corrects).
+  - (A5)–(A7): elementary.
+- The L¹ reading ∫|ψ_j| ≥ β, which Nazarov writes for U(𝕋) in the same sentence, is also answered YES (Remark 6.2, log loss).
+  Optional O1 points to it from (A3).
+- The paper's answer covers both readings, finite and infinite J, and orthonormal systems as a special case. Nazarov's U(𝕋)
+  question is explicitly not addressed.
+
+### Items beyond the verified list (flagged in `STATUS.md`)
+| Item | Verdict |
+|---|---|
+| Remark 9.2 (Szegő-kernel limitation) | Fully proved; I re-derived every inequality. It is correctly presented as a limitation of the test-function estimate with only I(g), I(g′) ≤ ½. The paper says it does not know whether such V occur for minimizers. The numerical 1.25b⁴log²(1/b) is labelled numerical. |
+| Remark 9.5 (Ball / Bourgain) | Fully proved for unit vectors whose upper 2-estimate comes from (B_ℝ). Bourgain's cotype 2 is background only, correctly attributed (Pisier's abstract credits it to Bourgain). Ball's §3.4 question is quoted correctly via [CP]. The general case of Ball's question for Z is stated as unknown. It uses the real-part form; see P1. |
+| Remark 6.2 (L¹ reading) | Fully proved modulo Kolmogorov's theorem [Ga, Ch. III] (cited correctly; Garnett Ch. III = "Conjugate Functions"). Constants are absolute but not explicit, as stated. M1 fixes a conjugation slip. |
+| Corollary 1.5 | Fully proved. "If" by Thms 1.2–1.3; "only if" by Remark 2.3 via C-largeness (Nazarov; [CP] Lemma 2.1). O3 offers a self-contained alternative. |
+| Remark 6.1(a) (bounded / inner systems) | Correct and elementary (test with ψ/‖ψ‖_∞; for inner ψ, ‖ψ‖_* = 1). |
+| Real-part strengthening | Proved (see above). |
+| Remark 4.11 (77.47, 121.7β⁻⁴) | Not proved in the paper, yet worded as a result. **Fix S1 (required).** The formula Φ*(w) = −log cos\|w\| for \|w\| < π/2 is correct (φ*′ = tan), and the arithmetic K ≈ 77.465, (π/2)K ≈ 121.68 is right. |
+| "What does not work" (2) | Heuristic, worded as "we did not find…". Acceptable. |
+| "What does not work" (3) | Two unproved assertions in a heuristic section, true numerically. Optional O2. |
+
+### λ = 0
+- No statement of the paper's mathematics claims a minimizer or analyticity at λ = 0. Lemma 4.2, the paragraph after it,
+  Thm 4.1, Step 3 of Thm 5.1, Remark 9.3 ("every λ ∈ (0,1]") and Remark 9.4 ("in the limit") all work with λ > 0.
+  Remark 4.10 says explicitly "We neither claim nor use this".
+- Two wordings still suggest otherwise: the abstract's "best anti-analytic corrections" and the Appendix "Pipeline at λ = 0"
+  sentence. Fixes S3 and S4.
+
+### Exponent 2, H^p, scope
+- The exponent-2 reading is withdrawn. The stress test is not reported. Remark 9.2 proves the b⁴log² limitation. Problem 9.1
+  asks the question. Remark 9.3 is explicitly conditional ("We do not know whether such an S exists").
+- H^p: ‖F‖_{H^p} ≤ πβ⁻²/sin(π/p) ≤ (p/2)πβ⁻². The p-dependence is explicit. Remark 7.2 proves that a p-uniform bound would
+  give an H^∞ bound and disclaims 3πβ⁻². The threshold p ≤ 9.24 is correct.
+- Scope: the abstract, §1.3 "Scope" and §9 say SOLVED (YES, uniform constant (π/2)K₀β⁻⁴ < 143β⁻⁴) and that the order of
+  C_*(β) is open between β⁻¹ and β⁻⁴ (1.144β⁻¹ < C_*(β) < 143β⁻⁴). This is correct and not overclaimed.
+
+### Citations (cited statements)
+| Ref. | Statement used | Check |
+|---|---|---|
+| Na | quotations, theorem (3π/2)^{1−2/p}β⁻², Remark 1, C(T) argument, Bang functional property | verbatim in `arch_coe.tex` at the stated lines |
+| Ki1 | the disc-algebra version for ψ_j = z^j (credited) | Kislyakov 1988 introduction: "It was proved in [7] … if a_n = 0 for n < 0 then the function f … can be chosen in such a way that its Fourier coefficients corresponding to the negative integers vanish"; [7] = Trudy MIAN 155 (1981) 77–94; Zbl 0506.42006 |
+| Ki2 | "see also" | abstract: massive sets for C(T) with spectrum in E |
+| dLKK | continuous majorant theorem | Kislyakov 1988 intro; zbMATH Zbl 0372.42004 |
+| Ga | Ch. II outer functions, Ch. III Kolmogorov, Ch. IV duality, Ch. VI Garsia norm/BMO | chapter titles via Crossref chapter DOIs (II "H^p Spaces", III "Conjugate Functions", IV "Some Extremal Problems", VI "Bounded Mean Oscillation") |
+| HV | ‖P₊‖_{L^p→L^p} = 1/sin(π/p) | zbMATH review Zbl 0963.42006: "This implies ‖P₊‖ = c_p (1 < p < ∞)", c_p = 1/sin(π/p); data via Crossref |
+| Ba1 | complex plank theorem (finitely many unit vectors, Σt_j² = 1) | identical statement in Verreault Thm 4.1 attributed to Ba1 |
+| Ba2 | §3.4 question, "Spaces of cotype 2" | archived handall.pdf §3.4 |
+| Bo | L¹/H¹₀ has cotype 2 | Pisier arXiv:math/9201228 abstract ("Bourgain's result that L_1/H^1 is of cotype 2"); the zbMATH review of Bo mentions cotype |
+| Ve | §5.3 presents Nazarov's theorem, no Hardy spaces | arXiv v2: §5.3 "Applications in harmonic analysis", Theorem 5.8 = Nazarov; "Hardy" absent from the whole survey |
+| Bg | plank problem | Crossref |
+| CP | Lemma 2.1, Section 6 | companion file |
+
+### Comparison with the verified scope (read after the above)
+- The coordinator's verdict in `targets/hinf-large/AUDIT.md` covers the following, all verified by the hostile audit and the
+  blind reconstruction:
+  - H^∞ large with C(β) < 143β⁻⁴;
+  - the disc algebra, for any C > 142.1β⁻⁴;
+  - the non-uniform version;
+  - BMOA with πβ⁻² and H^p with p-dependent constants;
+  - C(β) ≥ 1.144/β.
+- Each of these is in the paper with the same constants. Prop 1.7(b),(c) correspond to blind H5.
+- Hostile fixes F1–F6 are all applied:
+  - F1 (λ = 0): Remark 4.10, up to S3/S4;
+  - F2: Remark 9.2, stress test omitted;
+  - F3: [Ki1] with Zbl 0506.42006;
+  - F4: BMOA presented as weaker;
+  - F5: Cor 1.5, Remark 6.2;
+  - F6: §1.6 novelty wording.
+- Nothing in the paper goes beyond the verified scope except the items in the table above. Each of those is proved, or
+  labelled, or (Remark 4.11) needs fix S1.
+- The coordinator's verdict quotes "(blind: 121.7β⁻⁴)". That constant comes from a reconstruction that was not
+  hostile-audited, and the paper contains no proof of it. Hence S1.
+
+### Hygiene
+- Author line exactly "Curated by Paata Ivanisvili" (`\NoCaseChange`; running heads too); PDF Author identical; Creator and
+  Producer empty.
+- Acknowledgment exactly "This work was done with Grok Bot and Cursor agents." Apart from this mandated line there are no
+  company or AI-lab names in `main.tex`, `STATUS.md` or `code/`.
+- Clean build in a `/tmp` copy: 3 passes, 0 warnings, 15 pages.
+- `STATUS.md` md5 values match the audited files. They must be recomputed after the fixes.
+- Third-party downloads are only in `/tmp/audit2_cites`. `code_audit2/` is 4 small files, under 40 KB.

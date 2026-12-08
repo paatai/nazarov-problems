@@ -43,3 +43,21 @@ Auditor: paper auditor 2 (independent; `AUDIT_paper_1.md` not read). Audited fil
   10.1137/1105018; [FH99] J. Phys. A 32 (1999) no. 16, 2961–2981, doi 10.1088/0305-4470/32/16/006; [NS11] doi
   10.1093/imrn/rnr007; [ST04] doi 10.1007/BF02984409. All agree with the bibliography. (The bibliography gives no DOIs; this is
   consistent with the amsart style of the companion and is not required.)
+- Numerics (evidence only). The three scripts of `code/`, re-run from a /tmp copy (single-threaded), reproduce
+  `code/*.out` exactly; run times 2.9 s, 50.7 s, 48.7 s (paper: about 3, 50, 50 s). Table 1 = `gef_sim.out`.
+  Independent scripts in `code_audit2/` (coded from the paper's formulas, not from `code/`):
+  - `recheck_constants.py` (4 s): Lemma 3.1(a)–(c) worst ratios 0.962/0.658/0.905 on a slightly wider grid (the paper's
+    0.959/0.658/0.914 are grid-dependent; (a) tends to 1 as ε → 0, which the analytic proof covers); the intermediate step of
+    3.1(c) holds (ratio 0.996); E₁(1) = 0.21938; ε₃ = 0.044930, max ε_ℓe^{ℓ²/2} = 4.0444 on [3,10] (direct 2D lattice sum);
+    Lemma 2.6 max ratio 0.690; Lemma 3.5: 8(4/e)³ = 25.491; Lemma 6.1: the three algebraic identities hold exactly (rational
+    arithmetic) and the worst coefficients on the parameter region are −0.433, −1.424 and 2.536 (claimed ≤ −0.4, ≤ −1.4, ≤ 3);
+    Lemma 4.2(a): exact double sums over 5×5 block arrays are 0.05–0.07 of the bound; V_r/r² for h = (1−|z|²)³₊/12 by an
+    independent Fourier–Bessel formula: 0.1388, 0.2005, 0.2324, 0.3190, 0.3613, 0.3726, 0.3926 at r = 2, 2.6, 3, 5, 8, 10, 30
+    (= paper); budget of Remark 8.1: (V1)–(V4) hold on a fine grid for all λ ≤ 6.5·10⁻⁵ (so λ₀ = 5.6·10⁻⁵ is a valid,
+    slightly conservative choice), η_I(10⁻²⁰) = 0.876, η_I(10⁻²⁵) = 0.0154, η_II(10⁻²⁵) = 1.28·10⁻⁴, C = 3.84·10⁶ with
+    λ₀ = 5.6·10⁻⁵, Regime II conditions hold for r ≥ 37.3 (r₀′ = 38 valid), η_I increasing, η_I/λ^{1/8} → 1 and
+    η_II/λ^{1/8} → 0. The 3% threshold is **7.0·10⁻²⁵** (η_I(5.6·10⁻²⁵) = 0.0277, first violation at 7.04·10⁻²⁵): the paper's
+    "only for |λ| ≤ 5.6·10⁻²⁵" comes from a coarse grid (10^{−k/8}); harmless but "only" is inaccurate (minor fix P3).
+  - `decoupling_mc.py` (2 s, 2·10⁶ samples per case): discretized Proposition 4.1 for two blocks of 2 or 3 points with complex
+    K (phases matter), positive, negative and mixed exponents, ε ∈ {0.1, 0.3, 0.5, 1}: |D|/bound = 0.203, 0.087, 0.335, 0.062,
+    0.002; the paper's worst two-point case gives D = 0.943 ± 0.002 (exact 0.942), ratio 0.476. No violation.

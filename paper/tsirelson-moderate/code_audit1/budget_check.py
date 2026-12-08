@@ -25,7 +25,7 @@ c5 = 2 * mp.exp(z2 * C1 * G**2 / 8 + mp.mpf(1) / 2)
 
 def eps_lat(l):
     S = mp.fsum(mp.exp(-l * l * j * j / 2) for j in range(1, 13))
-    return (1 + 2 * S) ** 2 - 1
+    return 4 * S + 4 * S * S
 
 
 def params(lam):

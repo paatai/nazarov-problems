@@ -21,23 +21,21 @@ Z2, Z3, EG = math.pi ** 2 / 6, 1.2020569031595942, 0.5772156649015329
 
 def lemma31():
     wa = wb = wc = 0.0
-    for k in range(4, 70):
-        e = 10.0 ** (-k / 8)
+    for e in [10.0 ** (-k / 8) for k in range(3, 70)] + [0.5, 0.45, 0.4]:
         if e > 0.5:
             continue
         b = e * e
         f = lambda x: math.log1p(b / x) * math.exp(-x)
         g = lambda x: math.log1p(b / x) ** 2 * math.exp(-x)
-        ca = sum(integrate.quad(f, lo, hi, limit=200)[0] for lo, hi in [(0, b), (b, 1), (1, 60)])
-        cb = sum(integrate.quad(g, lo, hi, limit=200)[0] for lo, hi in [(0, b), (b, 1), (1, 60)])
+        ca = sum(integrate.quad(f, lo, hi, limit=400, epsabs=0, epsrel=1e-11)[0] for lo, hi in [(0, b), (b, 1), (1, 60)])
+        cb = sum(integrate.quad(g, lo, hi, limit=400, epsabs=0, epsrel=1e-11)[0] for lo, hi in [(0, b), (b, 1), (1, 60)])
         wa = max(wa, ca / (b * (2 * math.log(1 / e) + 2)))
         wb = max(wb, cb / (5 * b))
-    for k in range(5, 90):
-        a = 10.0 ** (-k / 8)
+    for a in [10.0 ** (-k / 8) for k in range(4, 90)] + [0.25, 0.24, 0.22]:
         if a > 0.25:
             continue
         h = lambda x: math.sqrt(1 + a / x) * math.exp(-x)
-        m = sum(integrate.quad(h, lo, hi, limit=200)[0] for lo, hi in [(0, a), (a, 1), (1, 60)])
+        m = sum(integrate.quad(h, lo, hi, limit=400, epsabs=0, epsrel=1e-11)[0] for lo, hi in [(0, a), (a, 1), (1, 60)])
         wc = max(wc, math.log(m) / (a * (0.5 * math.log(1 / a) + 2.07)))
     # the intermediate claim in (c): e^{-a} + (a/2)(log(1/a)+0.22) + 2 sqrt2 a <= 1 + a(log(1/a)/2 + 2.064)
     wi = max((math.exp(-a) + a / 2 * (math.log(1 / a) + 0.22) + 2 * math.sqrt(2) * a - 1) / (a * (0.5 * math.log(1 / a) + 2.064))
@@ -175,6 +173,14 @@ def budget():
     print("  C = sup max(eta_I, eta_II)/lambda^{1/8} = %.3e; max(eta_I, eta_II) <= 0.03 for lambda <= %.2e" % (Cval, lam3))
     print("  eta_I/lambda^{1/8} at 1e-60, 1e-100: %.4f %.4f (-> 1); eta_II/lambda^{1/8} at 1e-60: %.1e (-> 0)"
           % (eta(1e-60)[0] / 1e-60 ** 0.125, eta(1e-100)[0] / 1e-100 ** 0.125, etaII(1e-60) / 1e-60 ** 0.125))
+    sub2 = grid[grid <= 5.6e-5]
+    C56 = max(max(eta(x)[0], etaII(x)) / x ** 0.125 for x in sub2)
+    print("  with the paper's lambda_0 = 5.6e-5: C = %.3e (paper: 3.9e6)" % C56)
+    fine = np.geomspace(4e-25, 1e-24, 2001)
+    bad = [x for x in fine if max(eta(x)[0], etaII(x)) > 0.03]
+    print("  first lambda in [4e-25, 1e-24] with max(eta_I, eta_II) > 0.03: %.3e; eta_I(5.6e-25) = %.4f, eta_I(6.9e-25) = %.4f"
+          % (bad[0], eta(5.6e-25)[0], eta(6.9e-25)[0]))
+    print("  monotonicity of eta_I on the grid below lambda_0:", all(np.diff([eta(x)[0] for x in sub]) > 0))
 
     def r0p(r):
         lp = math.sqrt(6 * math.log(r))

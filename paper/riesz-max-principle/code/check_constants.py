@@ -6,7 +6,8 @@ Single-threaded; needs numpy, scipy, mpmath.  Run:  python3 check_constants.py >
    c_F also by direct quadrature of the in-plane field of |w|^{s-m}.
 2. Kernel identities (I0)-(I2) for m = 2 by direct quadrature in polar coordinates about the singularity.
 3. Moments of P_1 (Lemma on moments) by radial quadrature.
-4. Sharpness curve Q(eps) at m = 2, s = 1 for f_eps(y) = |y|^{-1} g(eps log|y|), g(tau) = (1-|tau|)_+.
+4. Sharpness curve Q(eps) at m = 2, s = 1 for f_eps(y) = |y|^{-1} g(eps log|y|), g(tau) = (1-|tau|)_+;
+   printed rounded DOWN to 4 decimals (the table of Appendix A.2), with 7 decimals in brackets.
 5. Constants of the sphere theorem and of the density form; the uniform sphere at s = 1.
 """
 import math
@@ -124,8 +125,15 @@ for m, s in [(2, 1.0), (2, 1.5), (3, 1.0), (3, 2.5), (1, 0.5)]:
         line += f", int P_1|v|^-1 = {mom(-1):.12f} (pred {float(rho(m, mp.mpf(s))) * (m - s) / (m - 1):.12f})"
     print(line)
 
-print("\n== 4. sharpness curve Q(eps), m = 2, s = 1 (limit pi/2 = 1.5707963) ==")
+print("\n== 4. sharpness curve Q(eps), m = 2, s = 1 (limit pi/2 = 1.5707963); rounded down, 7 decimals in brackets ==")
 g = lambda tau: max(0.0, 1.0 - abs(tau))
+
+
+def trunc(x, k=4):
+    return f"{math.floor(x * 10 ** k) / 10 ** k:.{k}f}"
+
+
+
 for eps in [1, 0.5, 0.25, 0.1, 0.05, 0.02]:
     U = 1.0 / eps
 
@@ -153,7 +161,8 @@ for eps in [1, 0.5, 0.25, 0.1, 0.05, 0.02]:
 
     Fm = maximize(F_abs, -U, U + 3)
     Nm = maximize(N_axis, -U - 3, U + 3)
-    print(f"eps={eps:<5} max|F_eps| = {Fm:.4f} (-> 2pi)  max_t N_eps(0,t) = {Nm:.4f} (-> pi^2)  Q = {Nm / Fm:.4f}")
+    print(f"eps={eps:<5} max|F_eps| = {trunc(Fm)} [{Fm:.7f}] (-> 2pi)  max_t N_eps(0,t) = {trunc(Nm)} [{Nm:.7f}] (-> pi^2)"
+          f"  Q = {trunc(Nm / Fm)} [{Nm / Fm:.7f}]")
 
 print("\n== 5. constants ==")
 far = mp.sqrt(2) * (5 + 4 / mp.e)

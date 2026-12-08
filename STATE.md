@@ -21,8 +21,9 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), sqg-gradient-growth (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
-- hinf-large (N140): paper drafted (18:01 PT; 15 pp.; real-part form and remarks 6.2, 9.2, 9.5 beyond-list); paper audits 1 (bc-728a05de…),
-  2 (bc-b01561b0…) running.
+- hinf-large (N140): paper drafted (18:01 PT; 15 pp.); paper audit 2 (18:24 PT): PASS WITH FIXES (no mathematical gap; the real-part form
+  is what is proved; fixes: Remark 6.2 conjugation slip, unproved constants 77.47 / 121.7β^{−4} reworded, λ = 0 wording, four bibliographic ids,
+  one sentence after Thm 1.4); audit 1 (bc-728a05de…) running.
 - tsirelson-moderate (N077): paper drafted (18:05 PT; 15 pp.; strengthened uniform Theorem 1 and other items beyond-list); paper audits
   1 (bc-bcef1ec4…), 2 (bc-49bcbd1e…) running.
 - riesz-max-principle (N047): paper drafted (17:43 PT; 16 pp.); paper audit 1 (18:10 PT): PASS WITH FIXES (all proofs correct incl. the 19.2

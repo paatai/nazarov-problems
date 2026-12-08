@@ -523,3 +523,4 @@
 - 2026-12-07 18:11 PT — riesz-max-principle paper audit 1: PASS WITH FIXES (every proof correct, including the 19.2 sphere proof and the new Cauchy–Schwarz proof; fixes: one hypothesis, scope wording, appendix decimals rounded down, citation). Waiting for audit 2.
 - 2026-12-07 18:12 PT — wat-conjecture blind reconstruction: all four claims valid with independent proofs (W4 wording fix) — absolute continuity of ψ_*(m|_E) for every non-rotation, hence WAT and Shapiro's question. Hostile audit pending.
 - 2026-12-07 18:20 PT — riesz-max-principle paper audit 2: PASS WITH FIXES (no mathematical error; the 19.2 sphere theorem confirmed; local fixes). Revision 1 delegated to the paper writer (both audits' fixes merged).
+- 2026-12-07 18:24 PT — hinf-large paper audit 2: PASS WITH FIXES (no mathematical gap; the real-part form is proved; fixes: a conjugation slip, unproved constants reworded, λ = 0 wording, bibliographic ids). Waiting for audit 1.
