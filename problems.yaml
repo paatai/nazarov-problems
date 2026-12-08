@@ -1218,7 +1218,8 @@ problems:
   year: 2016
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO in every dimension d ≥ 2 and YES on the line. The expected structure (sums of flat pieces over a discrete set that is symmetric about each of its points) fails for every admissible cut-off: the vertex set of the honeycomb, and the triangular lattice with unequal weights on the three cosets of an index-3 sublattice, are phi-symmetric for every cut-off (threefold rotational symmetry about each support point) but are not of that form; products give counterexamples in all higher dimensions, non-discrete ones for d ≥ 3 (in odd dimensions d ≥ 3 discrete counterexamples such as the diamond packing also follow from Coulangeon–Schürmann 2021, where the connection to this question is not made). On the line the phi-symmetric measures are exactly point masses, multiples of Lebesgue measure and lattices with two alternating weights, for every cut-off and with no growth assumption (for the indicator cut-off this is an exercise in the book of Mattila). Also verified: for discrete measures phi-symmetry is the same as Mattila symmetry, and a measure with bounded support is a point mass. New as far as we can tell (the planar examples are elementary)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO in every dimension d ≥ 2 and YES on the line. The expected structure (sums of flat pieces over a discrete set that is symmetric about each of its points) fails for every admissible cut-off: the vertex set of the honeycomb, and the triangular lattice with unequal weights on the three cosets of an index-3 sublattice, are phi-symmetric for every cut-off (threefold rotational symmetry about each support point) but are not of that form; products give counterexamples in all higher dimensions, non-discrete ones for d ≥ 3 (in odd dimensions d ≥ 3 discrete counterexamples such as the diamond packing also follow from Coulangeon–Schürmann 2021, where the connection to this question is not made). On the line the phi-symmetric measures are exactly point masses, multiples of Lebesgue measure and lattices with two alternating weights, for every cut-off and with no growth assumption (for the indicator cut-off this is an
+    exercise in the book of Mattila). Also verified: for discrete measures phi-symmetry is the same as Mattila symmetry, and a measure with bounded support is a point mass. New as far as we can tell (the planar examples are elementary)'
   openness_file: catalog/openness/B_riesz.md
   target: phi-symmetric-measures
   progress: full
@@ -1232,6 +1233,8 @@ problems:
   - discrete measures
   - rotational symmetry
   - Jaye-Nazarov-Tolsa
+  recorded: 2026-12-08 05:35 PT
+  recorded_commit: 94a3ad7
 - id: N060
   slug: full-description-of-reflectionless-measures-for
   title: Full description of reflectionless measures for \(R^s\), \(s\in(d-1,d)\), without the growth condition
