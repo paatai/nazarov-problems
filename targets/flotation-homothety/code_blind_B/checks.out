@@ -1,0 +1,7 @@
+identity max|q q(psi)(1+e1) - F^4| = 2.0879742379520394e-11   osc F = 0.010385067572177276  max|e1| = 0.12812334570040163
+max|Q Q(psi) - F^3(1+e1(psi))/F(psi)| = 2.0935253530751652e-11
+theta=0.3: finite diff 0.0063948478  formula 0.0063948478  diff 1.50e-11
+theta=1.1: finite diff -0.0065937643  formula -0.0065937642  diff -2.52e-11
+theta=2.0: finite diff -0.0014794690  formula -0.0014794690  diff -2.10e-11
+min_{b<=0.5} min_{k>=4 even} |m_k|/lam^2 = 2.9596077411488246  (claimed >= 1.4)
+min over k = 0 mod 4 of m_k = 0.6802624270704591  (claimed >= 0.4)

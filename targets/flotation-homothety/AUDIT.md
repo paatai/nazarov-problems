@@ -52,4 +52,18 @@ D → ½) and (C2) (with ANRSY Thm 1.1: a neighbourhood uniform on [D_0, ½)). M
   (recommended; then ε = 1/25 is right); F2 "Theorem thm:main is not used" is false for (C1) (used via cor:compact); F3 in B5 ‖S‖ < 3η → ≤; F4 ledger
   row 10: 1359, not 1358; optional: state the sum-norm convention in §3. Novelty: Theorem B(a), B(b), (C1), (C2) NEW AS FAR AS WE CAN TELL (works
   citing ANRSY, arXiv, web; the 2026 flotation survey not read). `code_B/` reruns byte-identically; independent numerics agree.
-- Pending: blind reconstruction B, level 1 (bc-9d68efbc…, `blind_reconstruction_B.md`).
+- Blind reconstruction B, level 1 (bc-9d68efbc…, `blind_reconstruction_B.md`, md5 6f9bf950…), finished 14:51 PT: H1 (Problem prob:local, positive
+  answer) **VALID** with m = 5 (so m = 9 a fortiori) and ε = 1/25 (the direct argument covers every ε ≤ 1/9; with ANRSY any ε < ½), γ absolute (not
+  explicit only because some smoothness/interpolation constants were not evaluated), by a different route: exact identities before linearising —
+  0 ≤ F − F∘ψ ≤ C(F′)² and a new identity q·(q∘ψ) = F⁴/(1 + e₁) (checked numerically) — force rh³ ≈ const and d₂ ≲ λ²(d₄ + d₃²); interpolation with
+  the C⁵ bound gives d₂ ≲ γλ³; only then linearise at the disc, with a derivative-free remainder and |m_k| ≥ 1.4λ². H2 (uniform neighbourhood on
+  [D_0, ½)) **VALID**: γ(D_0) = min{γ_H1, γ_ANRSY([D_0, ½ − 1/9])}, ANRSY Thm 1.1 used exactly as stated (sup-norm closeness, compact D-interval).
+
+## Coordinator's verdict, second pass (14:52 PT)
+**VERIFIED (hostile audit + blind reconstruction):** **Theorem B** — Problem `prob:local` of the published paper has a positive answer: there is an
+absolute γ > 0 such that every origin-symmetric planar convex body K with K^D = λK for some D ∈ (23/50, ½) and ‖h_{AK} − 1‖_{C⁹} < γ for some
+A ∈ GL(2) is an ellipse (normalised form, Theorem B(a): ‖f‖_{C⁹} ≤ 2·10⁻⁶ with f̂_0 = f̂_{±2} = 0 forces K = B); **(C1)** rigidity in every
+C^{9,α}-bounded class as D → ½; **(C2)** with ANRSY Thm 1.1, for every D_0 ∈ (0, ½) a C⁹-neighbourhood of the ellipses, uniform for D ∈ [D_0, ½), in
+which every solution is an ellipse. Fixes F1 (range (23/50, ½), matching ε = 1/25), F2–F4. NEW AS FAR AS WE CAN TELL. The blind reconstruction's
+m = 5 has one proof only (not used in the recorded statement). **N123 stays PARTIAL (stronger):** the symmetric global case for a single D, smaller m
+(m = 2) and non-smooth Radon limits such as the affine-regular hexagon remain open. Paper: version 2 of `paper/flotation-homothety/`.

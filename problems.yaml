@@ -2632,12 +2632,12 @@ problems:
   year: 2026
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: rigidity near D = 1/2. If origin-symmetric planar convex bodies K_n satisfy K_n^(D_n) = lambda_n K_n with D_n tending to 1/2 and, after linear normalisation, converge in C^2, then the limit is an ellipse (new as far as we can tell). Hence the natural route to a counterexample, continuing a smooth non-elliptic solution of the limiting equation (a Radon body, such as those of N124) to symmetric solutions with D near 1/2, fails in the C^2 topology: at second order the centro-affine curvature would have to agree at conjugate points, while on a Radon body its product at conjugate points is constant. Open: the symmetric global case for a single D, local rigidity near ellipses uniform as D tends to 1/2, and non-smooth Radon limits such as the affine-regular hexagon'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: rigidity near D = 1/2. (1) If origin-symmetric planar convex bodies K_n satisfy K_n^(D_n) = lambda_n K_n with D_n tending to 1/2 and, after linear normalisation, converge in C^2, then the limit is an ellipse. (2) Local rigidity uniform as D tends to 1/2: there is an absolute gamma > 0 such that every origin-symmetric K with K^D = lambda K for some D in (23/50, 1/2) and |h_(AK) - 1|_(C^9) < gamma for some linear map A is an ellipse; with the local rigidity of Alfonseca-Nazarov-Ryabogin-Slomka-Yaskin away from 1/2, for every D_0 > 0 there is a C^9-neighbourhood of the ellipses, uniform for D in [D_0, 1/2), containing no other solutions (both new as far as we can tell). Hence the natural route to a counterexample, continuing a smooth non-elliptic solution of the limiting equation (a Radon body, such as those of N124) to symmetric solutions with D near 1/2, fails. Open: the symmetric global case for a single D, local rigidity in C^2 (m = 2), and non-smooth Radon limits such as the affine-regular hexagon'
   openness_file: catalog/openness/D_convex.md
   target: flotation-homothety
   progress: partial
   result: partial
-  short_title: Rigidity of symmetric flotation homotheties near D = 1/2
+  short_title: Rigidity of symmetric flotation homotheties near D = 1/2 - C^2 limits and uniform local rigidity
   keywords:
   - convex bodies of flotation
   - homothety conjecture
@@ -2646,6 +2646,7 @@ problems:
   - floating bodies
   - ellipse characterization
   - planar convex geometry
+  - local rigidity
   recorded: 2026-12-08 07:48 PT
   recorded_commit: e7c7828
 - id: N124
@@ -5015,10 +5016,10 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: verified (passed hostile audit and blind reconstruction) — the literal question is false (limit-periodic construction); the natural bounded version remains open
-  progress: partial
-  result: partial
-  short_title: Almost periodicity at the centre from almost periodicity on the circle
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the literal question is false (limit-periodic construction), and the natural bounded version holds: if f_k are in the disc algebra (k in Z), sup_k |f_k|_inf < inf, and (f_k(zeta))_k is Bohr almost periodic for every zeta on the circle, then (f_k(0))_k is Bohr almost periodic (new as far as we can tell); boundedness can be weakened to the integrability of log+ sup_k |f_k*| on the circle, which is sharp; the bounded Weyl and Besicovitch versions also hold, for k in Z and for k >= 0, without analyticity'
+  progress: full
+  result: solved
+  short_title: Almost periodicity at the centre - the natural bounded version holds
   keywords:
   - almost periodic sequences
   - bounded analytic functions
@@ -5026,9 +5027,11 @@ problems:
   - limit-periodic construction
   - unit disc
   - Hardy spaces
+  - Bohr almost periodicity
+  - F. and M. Riesz theorem
   openness_file: catalog/openness/W001_unsolved_page.md
   target: mini-observations
-  recorded: 2026-12-06 01:48 PT
+  paper: almost-periodic-centre
   recorded_commit: 1a36a78
 - id: N232
   slug: the-salem-ingham-inequality-in-l-p-0-p-2-for-spe

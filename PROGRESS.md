@@ -720,3 +720,5 @@
 - 2026-12-08 14:43 PT — sublevel-logarithmic-potentials (N146): standalone paper drafted (12 pp., "Sublevel sets of logarithmic potentials on an interval: the sharp order"); two independent paper audits launched. problems.yaml: optional `paper` field (paper directory when it differs from the target).
 - 2026-12-08 14:47 PT — gradient-curve-tail (N064): paper version 2 (23 pp.; Theorem D, Λ(R) ≤ 26R^{3/2}(log R)^{1/4} via a robust spiral); two independent paper audits launched.
 - 2026-12-08 14:49 PT — boundary-doubling-cones (N099): both confirmations of revision 1 PASS → paper FINAL (13 pp.). 80 final papers.
+- 2026-12-08 14:52 PT — **N123 second pass VERIFIED** (hostile B + blind B): Problem local of the flotation-homothety paper answered positively (C⁹-close symmetric solutions with D ∈ (23/50, ½) are ellipses; uniform neighbourhood on [D_0, ½) with ANRSY). N123 partial (stronger); paper v2.
+- 2026-12-08 14:52 PT — **N231 SOLVED** (hostile + blind): the natural bounded (Bohr) version of almost periodicity at the centre holds; sharp log⁺ size condition; bounded Weyl/Besicovitch versions. Standalone paper writer launched.

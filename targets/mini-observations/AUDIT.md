@@ -83,4 +83,19 @@ Lemma 7.2 and Corollary C (bounded Weyl and Besicovitch versions, k ∈ ℤ and 
   Proposition 3.3, Theorems 1, A, A′, B, C (C probably folklore), Lemma 7.2, Corollary C. Numerics reproduce byte-identically. Recommendation:
   after the blind reconstruction, N231 → progress full, result solved (literature status STILL OPEN); the mini-observations paper's abstract item (4)
   and "Scope and novelty" need correcting (its claim that the bounded Weyl/Besicovitch versions are open is contradicted by Corollary C).
-- Pending: blind reconstruction, level 1 (bc-2e8d7228…, `blind_reconstruction_N231.md`).
+- Blind reconstruction, level 1 (bc-2e8d7228…, `blind_reconstruction_N231.md`, md5 332eecd8…), finished 14:51 PT: H1, H2, H3 all **VALID** with
+  complete independent proofs. H1 (natural bounded Bohr version): correlate the boundary sequences at two independent points ζ, ξ,
+  M_k(a^ζ_k a^ξ_{h−k}) = Σ_λ a(ζ,λ)a(ξ,λ)e^{ihλ}; for almost every pair only a fixed countable Λ₀ survives; analyticity (f_k f_{h−k} ∈ H^∞) restricts to
+  the diagonal, giving Σ_{λ∉Λ₀} a(ζ,λ)² e^{ihλ} = 0, so almost every boundary spectrum lies in Λ₀; averaging in a separable space finishes. H2 (size
+  condition): divide by the outer function with modulus max(1, sup_k|f_k*|) — needs f_k ∈ H^∞ or N⁺ (fails in the Nevanlinna class); sharpness by the
+  2-adic construction with very short arcs. H3 (bounded Weyl/Besicovitch versions): bounded averages stay almost periodic (a double-integral distance
+  computation); k ∈ ℕ₀ needs an extension lemma; no analyticity.
+
+## Coordinator's verdict on N231, second pass (14:52 PT)
+**VERIFIED (hostile audit + blind reconstruction):** Theorem A (if f_k ∈ A(𝔻), k ∈ ℤ, sup_k‖f_k‖_∞ < ∞ and (f_k(ζ))_k is Bohr almost periodic for every
+ζ ∈ 𝕋, then (f_k(0))_k is Bohr almost periodic), Theorem A′ with Remark 6.1 (the bound can be weakened to ∫ log⁺ sup_k|f_k*| dm < ∞, which is sharp on
+the Orlicz scale), Theorem B, Theorem C with Corollary C (bounded Weyl and Besicovitch versions, k ∈ ℤ and k ≥ 0, without analyticity),
+Proposition 3.3, Theorem 1, with the hostile audit's fixes (τ-measurable conditional measures in Lemma 3.2; a self-contained replacement for part (c)
+of Theorem A on ℤ; wording). NEW AS FAR AS WE CAN TELL (Corollary 2.2, Lemmas 2.1, 2.3, 2.4, 3.1, 3.2, 7.1 known). With the first pass (the literal
+question is false), **N231 SOLVED** in the repository (literature status STILL OPEN). The mini-observations paper (final) calls the natural version and
+the bounded Weyl/Besicovitch versions open (abstract item (4), "Scope and novelty"); it needs a correction pointing to the new standalone paper.
