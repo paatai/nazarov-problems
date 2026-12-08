@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:40 PT (= 21:40 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 13:42 PT (= 21:42 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -514,7 +514,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Remark rem:reduction checked line by line); NEW AFAWCT; for integrable purely atomic laws (T1) ⇔ (T2) ⇔ E e^{tω⁺} < ∞; open: E ω⁻ = ∞ and mixed
   laws. Blind B level 1 (13:39 PT): H1–H3 VALID (independent route: excursions at heights in 4ℤ, max-of-two detours, weak law, laminar bound).
   **VERIFIED (second pass; 13:40 PT) → N211 SOLVED** (for purely atomic integrable laws: (T1) ⇔ (T2) ⇔ E e^{tω⁺} < ∞; not covered: E ω⁻ = ∞, mixed
-  laws). Paper v2 next (v1 = 724d6d11).
+  laws). Recorded 13:40 PT (29a7028); README: 40 solved in repo. Paper v2 writer (v1 = 724d6d11; bc-96f6b004…) running.
 - Tier B launched 13:10 PT (~3 h, all STILL OPEN): N231 natural uniformly bounded version (constructor_B_N231.md; bc-fe5374ab…); N123 Problem local
   (flotation-homothety constructor_B.md; bc-69661e7b…); N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…); N210 (NM)
   (saw-maximal-paths constructor_C.md; bc-3bc2e83c…). Still queued: N069 Statement B on a subregion; N080 Problem DL.
