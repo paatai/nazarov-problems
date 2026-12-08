@@ -92,7 +92,7 @@ $\liminf_{t\to0}E_\lambda(t)\le\lambda^{-d_b}\big(C_R+\frac{M}{8s\ell_a}\big)<\i
 $P^s(C_a+C_b)>0$.**
 
 *Proof.* Integrate Lemma 1.1 against $dt/t$ over $[a^N/2,\frac12]$. The $R_\lambda$ part gives at most
-$\lambda^{-d_b}C_R\log(2/a^N)\cdot$(length in $\log t$ of the interval, which is $\log(1/a^N)\le\log(2/a^N)$). The $(j,k)$ term
+$\lambda^{-d_b}C_R\int_{a^N/2}^{1/2}\frac{dt}t=\lambda^{-d_b}C_R\log(1/a^N)\le\lambda^{-d_b}C_R\log(2/a^N)$. The $(j,k)$ term
 is present only for $a^j\ge2t\ge a^N$, i.e. $j\le N$, and contributes
 $\frac{\lambda^{-d_b}}8(\lambda\lambda_{jk})^{d_b}\int_{a^N/2}^{\min(1/2,a^j/2)}g(\lambda\lambda_{jk},t/a^j)\frac{dt}t$.
 With $\rho=t/a^j$ the integral is $\le\int_{a^{N-j}/2}^{1/2}g(\lambda\lambda_{jk},\rho)\frac{d\rho}\rho\le\frac1s
@@ -186,12 +186,10 @@ $\phi=\infty$ there.
 (b) The finite sums are dense in the supports of the laws of $A_1$, $B_1$, and $(A_1,B_1)\mapsto\Omega$ is continuous.
 (c) For $u=v=0$: $\log W-\log\frac{1-a}{1-b}=\log(1+\frac a{1-a}A_1)-\log(1-\frac b{1-b}B_1)$, and $|\log(1+z)|\le2|z|$ for
 $|z|\le\frac12$; so $|A_1|,|B_1|\le t\le\frac12$ implies $|\log W-\log\lambda_*|\le4t$, whence
-$\kappa(B(\omega_*,r))\ge\frac14(\ell_br/4)^s$ for $r\le\frac2{\ell_b}$. If $\delta:=\|x-\omega_*\|\le r_*$ then
-$B(x,\rho)\supseteq B(\omega_*,\rho/2)$ for $\rho\ge2\delta$, and
-$U_s\kappa(x)\ge s\int_{2\delta}^{1/2}\rho^{-s-1}\frac14(\ell_b\rho/8)^sd\rho=\frac s4(\frac{\ell_b}8)^s\log\frac1{4\delta}$
-(we used $\rho/2\le\frac14\le\frac2{\ell_b}$ when $\ell_b\le8$; for $\ell_b>8$ restrict to $\rho\le\frac4{\ell_b}$, which is
-why $r_*\le\frac1{2\ell_b}$, at the cost of replacing $\frac12$ by $\frac4{\ell_b}$ in the upper limit, harmless for the
-stated bound when $\delta\le r_*$). Then use Proposition 3.1.
+$\kappa(B(\omega_*,r))\ge\frac14(\ell_br/4)^s$ for $0<r\le\frac2{\ell_b}$. If $\delta:=\|x-\omega_*\|<\rho_1/2$ then for
+$\rho\in[2\delta,\rho_1]$ we have $B(x,\rho)\supseteq B(\omega_*,\rho/2)$ and $\rho/2\le\frac2{\ell_b}$, so
+$U_s\kappa(x)=s\int_0^\infty\rho^{-s-1}\kappa(B(x,\rho))d\rho\ge s\int_{2\delta}^{\rho_1}\rho^{-s-1}\frac14(\ell_b\rho/8)^s
+d\rho=\frac s4(\frac{\ell_b}8)^s\log\frac{\rho_1}{2\delta}$. Then use Proposition 3.1.
 (d) $\Omega=G(A_1,B_1)$ with $G$ Lipschitz on $[-1,1]^2$; the support of the law of $A_1$ is the attractor of the three maps
 $t\mapsto at+(1-a)e$, $e\in\{-1,0,1\}$, of upper box dimension $\le\log3/\ell_a$; similarly for $B_1$; products and Lipschitz
 images do not increase upper box dimension beyond the sum. Off $\operatorname{supp}\kappa$, $|D_\mu|$ is bounded below

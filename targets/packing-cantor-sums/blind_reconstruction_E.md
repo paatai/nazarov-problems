@@ -243,3 +243,41 @@ r = a^n requires the drift (M−1)‖qα‖ to stay below the smallest tolerance
 q^{−1}log(1/‖qα‖) ≳ Mℓ_a. Quantitative by-product (my remark, not one of the claims): if
 limsup_q q^{−1}log(1/‖qα‖) = κ ∈ (0, ∞], replace T by any κ' ∈ (Mℓ_a, κ). The same proof then gives sup_n E(a^n) ≥ M/32
 for every integer M < κ/ℓ_a.
+
+---
+
+## 5. Numerics (evidence only; code and outputs in `code_blindE/`)
+
+1. **Exact check of the master formula (0.2)–(0.3)** (`check_E1_exact_truncated.py`, `out_exact_truncated.txt`).
+   Truncate the digit sequences at depth D. The same first-non-zero-digit decomposition then holds exactly, with X̃, Ỹ
+   truncated at depth D−j−1 and D−k−1, plus the atoms J = ∞ and K = ∞. Both sides were computed by exact enumeration
+   (D = 9) for (a,b) ∈ {(0.3,0.1), (0.25,0.2), (0.2,0.15), (0.4,0.05), (0.45,0.35)} and r ∈ {0.3, 0.03, 0.003, 0.0007}.
+   They agree to machine precision (difference 0) in 19 of 20 cases. The 20th case (a = 0.3, b = 0.1, r = 0.3) differs
+   by 2.7·10^{−7}; this is a boundary tie (an atom exactly at distance r), since r = 0.3 ± 10^{−12} gives difference 0.
+2. **Monte Carlo check of E1 for the untruncated laws** (`check_E1_E2_E3.py`, `out_*.txt`; product-sample estimators,
+   2·10^6 × 2·10^5 samples). C_ν(r) computed directly and via (0.3) agree within 0.65% for 6 parameter pairs and
+   r ∈ [0.003, 0.3]. With 10× the samples and 3 seeds (`check_E1_bigsample.py`) the gap is 0.03–0.4%, consistent with
+   noise. The remainder R(r) was observed in [0.45, 0.94], against my bound 2.66–4.44 and the stated bound 6.9–14.4.
+3. **E2.** On a grid ρ ∈ {ρ_*, ρ_*/3, …, ρ_*/100} × five λ across the window, the minimum of g is 2.50–4.29, against the
+   claim 1/36 and my bound 1/9. The minimum of λ^{d_b}g is ≥ 2.45, against 4^{−s} ≤ 0.44. The integral bound holds with
+   room (e.g. 0.357 ≤ 0.429).
+4. **E3.** Resonant pairs a = b ∈ {0.1, 0.2} (λ_{jj} = λ_* = 1): N(a^n) grows to 7 by n = 8, and E(a^n) grows from 1.25
+   to 21.3, far above N/32. Pair (0.3, 0.06756), where λ_{21} = λ_* exactly: N = 1 for n ≥ 5 and E ≈ 1.4–1.5 ≥ 1/32.
+5. **E4 construction trace** (`check_E4_construction.py`, `out_E4.txt`; 60-digit arithmetic). Take a = 0.2,
+   α = 1 + √2·10^{−6}, b = a^{1/α}, M = 3, q = 1. Then (4.1) holds, and Step 3 gives j_b = 707107, k_b = 707108 with
+   |error| = 4.4·10^{−8} ≤ τ = 3.1·10^{−4}. Step 4 gives n = 707110, and all three indices j_b, j_b+1, j_b+2 satisfy the
+   N(a^n) conditions; N(a^n) = 6 ≥ 3 (counting n−j ≤ L+40).
+
+None of this is proof; the proofs are §§0–4.
+
+## 6. Summary of changes relative to the statements as given
+
+- **E1:** read the support statement "Γ(λ,ρ) = 0 unless λ ∈ [1−2a−ρ, (1+ρ)/(1−2b)]" for λ ≥ 0. For λ < 0 it is true when
+  ρ < 1−2a and can fail when ρ ≥ 1−2a (§1.4). Not used anywhere. The remainder bound holds in the sharper form
+  R(r) < 3/(2(1−2b)) + 1/(2(1−2a)(1−2b)), for every r > 0.
+- **E2:** as stated. Sharper: λ^{d_b}g(λ,ρ) ≥ 4^{−s}, g > 1/9; only ρ ≤ 1/4 is needed.
+- **E3:** as stated. Sharper constant 1/32; the condition a^j ≥ 2r is implied by r/a^j ≤ ρ_*.
+- **E4:** as stated. The proof needs α irrational only to have ‖qα‖ > 0, so that the progression in Step 3 has a nonzero
+  step.
+
+**Final verdicts (level 2): E1 VALID, E2 VALID, E3 VALID, E4 VALID.**
