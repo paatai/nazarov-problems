@@ -51,3 +51,57 @@ Audit 2 O1 is covered by audit 1 C4, audit 1 O1 by audit 2 M4, and audit 1 O6 by
 
 Build: three pdflatex passes; no warnings, no undefined references, no over- or underfull boxes; 14 pp.; the PDF Author
 metadata and the author line are unchanged, and the acknowledgment line is unchanged; auxiliary files removed.
+
+## Version 2
+
+- **Base:** version 1 after revision 1 (FINAL): `main.tex` md5 027c8ed299e0a01dd2da715c4b7311a7, 642 lines; `main.pdf` md5
+  07bde101451d1d5464130e435bb4b66d, 14 pp.
+- **Version 2:** `main.tex` md5 8980155f1b81fc4c17b6fa508e216ef5, 1190 lines; `main.pdf` md5 62a9038816bc6bf38d777a3aa66d0d2a,
+  28 pp. Written 2026-12-08, finished 13:34 UTC; no git operations.
+- **Build:** four pdflatex passes, with no warnings, no undefined references and no over- or underfull boxes. Auxiliary files
+  removed. The title, the author line, the PDF Author field and the acknowledgment line are unchanged.
+- **Content:** Theorems B and B_k and Corollaries C and D (kinked backgrounds; Question (b_c) for every c > 0), the
+  obstructions Proposition E, Corollary 10.6 and Proposition 10.9, and the consistency updates they require. The statements and
+  proofs of version 1 are kept. Sources, credits, the items beyond the double-verified list and the fixes F1–F8 of hostile
+  audit B are recorded in `STATUS.md`, part "Version 2".
+
+### Numbering
+The table is in `STATUS.md`, "Version 2: numbering". In short: §§1.4–1.6 of version 1 are now §§1.6–1.8; §§6, 7, 8 are now
+§§9, 10, 11; Proposition B, Corollary B′, Lemma C and Remark 6.1 are now Proposition 9.1, Corollary 9.2, Lemma 9.3 and
+Remark 9.4; Propositions 7.1 and 7.2 are now Propositions 10.1 and 10.8; Problem 1 is removed and Problems 2, 3 are now
+Problems 1, 2. The other 43 labels of version 1 keep their numbers (checked on the .aux files of both builds).
+
+### Changes to version-1 passages (version 2 numbering)
+| Location | Change |
+|---|---|
+| Preamble | macros \erf, \erfc, \erfi, \sgn added |
+| MSC, keywords | 35P15 and "Barta's inequality" added |
+| Abstract | "We show that it can." → "We show that it can, on caps of radius c/n for every c > 0, where n is the degree and λ_n = n(n+1)."; the result for c < j_{0,1} is described as the transplanted examples of [NPS]; the sentence "for each fixed radius r ≤ c/n the constant 17 can be replaced by 3" is dropped; new sentences on the kinked constructions (every k ≥ 1 and c < j_{k,1}, 8.1k/log λ_n, every c > 0 with a constant linear in c, caps c_n/n with c_n → ∞, sharpness of j_{k,1} by Barta's inequality); the last sentence now says that a fixed C on caps of radius much larger than λ^{−1/2}, and the slowest rate of decay, are unknown |
+| §1.2 | new sentence: "We refer to this refined form, for a given c, as Question (b_c)." |
+| §1.3 | title "Results" → "Results below j_{0,1}"; "Our main result answers Question (b) affirmatively." → "Our first result answers Question (b) affirmatively, and Question (b_c) for every c ∈ (0, j_{0,1}), with a constant that does not depend on c."; "the refined version" → "Question (b_c)"; the paragraph on why the method stops at j_{0,1} now explains it by the zonal harmonic and by Proposition 9.1, and refers to Proposition 10.1; the statements of Proposition B and Lemma C are moved to §9, and the sentence on Corollary B′ is dropped (§1.6 mentions Corollary 9.2) |
+| §1.4, §1.5 (new) | Theorems B, B_k, Corollaries C, D with the paragraphs between them; the map Ψ_{x,n}, the numbers a_n, Proposition E and the paragraph after it |
+| §1.6 | "enters." → "enters the proof of Theorem A."; new paragraph on the method of Theorems B and B_k; the novelty sentence now covers Theorems A, A′, B, B_k and Corollaries C, D, with the sharpness statement; new sentences on the ∂̄-gluing and the transplantation of [NPS], the jump function, Barta's inequality [Bar, Al, Pi, MP], Proposition E and Corollary 10.6 (routine), and Proposition 10.9 (standard ingredients) |
+| §1.7 (Scope) | Question (b_c) for every c > 0 with C = 8.1k(c); Question (a) with a fixed C open; Corollary D; "the range c ≥ j_{0,1}" → "obstructions" |
+| §1.8 | updated for §§2.3, 6–11 |
+| §2.3 (new) | Bessel functions of higher order and the error function: display (2.7), Lemmas 2.8, 2.9 |
+| §4.2, Step 3 of Proposition 4.8, Proposition 10.1 | the constant I₀(2c) is renamed A → I (A is now the parameter of the jump function); no value changes |
+| Remark 4.12 | new last sentence: the constructions of Sections 7 and 8 avoid the zonal term |
+| §§6–8 (new) | the jump function; proof of Theorem B; proofs of Theorem B_k and Corollaries C and D |
+| §9 (was §6) | first sentence recalls ϑ_{n,1}; Proposition B, Corollary B′ and Lemma C are stated here, unlettered and with unchanged statements; the proofs are unchanged |
+| §10 (was §7) | title "What happens beyond j_{0,1}" → "Obstructions and heuristics"; new introduction; §10.1 title "The construction fails for c > j_{0,1}" → "The constructions fail beyond their thresholds"; new Remark 10.2; the introductory paragraph of the old §7.2 (recalling Proposition B and Corollary B′) is replaced by the new §10.2 (Barta's inequality: Lemmas 10.3–10.5, proof of Proposition E, Corollary 10.6, Remark 10.7); §10.3 "Limits of rescaled harmonics" starts with the old sentence on a "smooth background plus thin exceptional set" structure, keeps Proposition 10.8 and the paragraph after it (new last sentence: "Limits that are singular across V do occur (Remark 10.10 below).") and adds Proposition 10.9, the paragraph after it and Remark 10.10 |
+| §10.4 (was §7.3) | rewritten in four labelled paragraphs (Veins, Why our constants grow with c, Networks of veins, Superpositions); still begins "Nothing in this subsection is proved."; the old sentence on stars of m veins is replaced by references to Theorem B_k and Corollary 10.6(ii), (iv); "each copy is very large" → "each copy is expected to be very large" (Remarks 4.13 and 7.5); "We have no candidate construction in that regime." dropped |
+| §11 (was §8) | introduction: "with caps of radius c/n for every c ∈ (0, j_{0,1})" → "and Question (b_c) for every c > 0"; old Problem 1 and the paragraph after it removed; new paragraph after Problem 1; after Problem 2, "For c < j_{0,1}, Theorem A′ shows … subject of Problem 1." → "By Corollary C, such a bound would be sharp up to the value of the constant, for every c > 0."; new Problem 3 with a paragraph |
+| Appendix A | subsection title "The sign pattern" → "The sign pattern of Theorem A"; new subsection "The kinked constructions" ((g), (h), Table 2 and the paragraph after it) |
+| Bibliography | new items [Al], [Bar], [MP], [Pi] |
+
+### Code
+New: `code/jump_S.py`, `code/sign_check.py`, `code/kinked_sign.py` and their ten output files (Appendix A(g), (h), Table 2).
+They are the scripts of `targets/quasisymmetry-scale/code_auditB/` and `code_B/` with changed docstrings only (for
+`kinked_sign.py` this is fix F5). Details and the comparison of outputs are in `STATUS.md`, "Version 2: code". The scripts of
+version 1 and their outputs are unchanged.
+
+### Hostile audit B, fixes F1–F8
+F1 Lemma 10.4, Proposition E (a_n = (n/c) sin(c/n)); F2 Corollary D; F3 Lemma 6.7 (S odd) and the cut-off remark in §6; F4
+Proposition E (α_* = min{α, π}), Corollary 10.6(ii)–(iv), Remark 10.7 (heuristic); F5 docstring of `code/kinked_sign.py`;
+F6 Remark 7.5; F7 Proposition 10.9 and the paragraph after it, Remark 10.10; F8 Remark 8.8, Appendix A(h). Cosmetic: n log n ≥
+202 in (B1) and (B1_k). Details in `STATUS.md`.

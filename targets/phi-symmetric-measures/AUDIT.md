@@ -27,5 +27,22 @@ All four claims **VALID** with complete own proofs (numerics agree, unused in pr
 - A3 (Proposition H + higher dimensions) VALID (120° rotation invariance about every lattice point); even slightly stronger: part (2) holds for every
   translate and needs neither uniform discreteness nor E ∩ V = {0}.
 - A4 (Lemma 2.2, bounded support ⇒ point mass) VALID.
-Status: blind A passed; blind B and hostile audit running.
+Status: blind A passed.
+
+## Hostile audit (bc-943fcc10…, `audit_hostile.md`), finished 2026-12-08 05:34 PT — recorded by the coordinator
+No mathematical error; **overall VALID WITH FIXES**. VALID: Facts 0.1–0.4, Theorem 1 with Lemmas 1.1–1.4 and 1.8, Lemma 1.5 (R1: one-line localisation), §1.6(a)–(d),
+Lemma T and Corollaries T.1–T.2, Proposition H and the products with ℤ^{d−2} and ℋ^{d−2} (X3 wording), Lemma 2.2 (R2), Proposition D (JNT Lemma 4.4 needs no growth),
+Corollary D′ (R3), Lemma 2.5, Lemmas 2.6–2.7, the "without Mattila" statement and the extension to ℝ^d with s < 3; Theorem P VALID WITH FIXES (X1 cross-reference,
+X2 one omitted domination line); Corollary P VALID as an implication from K9–K10; NOTE: X4 (K12 unverified), X5 (credit). **N059 answered: yes for d = 1, no for
+every d ≥ 2** — the JNT expectation is genuinely refuted (the examples work for every φ). Novelty (§4): Theorem 1 for φ = χ_{[0,1)} KNOWN (Mattila's book, Ch. 20,
+Exercise 2; Mattila 1995 Lemma 3.6); general φ new AFAWCT but routine; discrete Mattila-symmetric configurations outside 𝒥_d for odd d ≥ 3 KNOWN (Coulangeon–
+Schürmann, Commun. Number Theory Phys. 15 (2021), Prop. 6.1 with Thm 4.3: D_n^+, e.g. the diamond; verified exactly), not connected there to Mattila or JNT; the
+planar honeycomb and three-coset family, the non-discrete examples, and the refutation of the JNT expectation NEW AFAWCT (elementary); Lemma T new AFAWCT (short);
+Theorem P NEW AFAWCT (the main new technical result); supporting lemmas routine.
+
+## Coordinator's verdict (2026-12-08 05:34 PT)
+**VERIFIED (hostile audit + blind reconstruction A): N059 SOLVED — answer NO for every d ≥ 2 (Proposition H: honeycomb / three-coset lattices, for every admissible
+φ; non-discrete for d ≥ 3), YES for d = 1 (Theorem 1, every φ ∈ 𝔉, no growth; 𝒥_1 wording fix).** Also verified: Lemma T, Corollaries T.1–T.2 (discrete measures:
+φ-symmetry = Mattila symmetry), Lemma 2.2. Credit per X5 (Mattila's exercise for χ; Coulangeon–Schürmann 2021 for odd d ≥ 3). Pending blind reconstruction B:
+Lemma 1.5, Lemmas 2.6–2.7, Proposition D (growth s < 2 ⇒ 𝒥_d, sharp), Theorem P (planar Gaussian growth ⇒ Mattila-symmetric); hostile: valid (X1, X2 for P).
 

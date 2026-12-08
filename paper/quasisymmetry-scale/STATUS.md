@@ -231,3 +231,219 @@ statements. Weakened or restricted relative to the constructor (unchanged from r
 r ≤ π/2; constraint (ii) only in the precise form of Proposition 7.2, which allows b ≡ 0; the size and doubling remark is
 labelled heuristic; "one function for all radii at once" is not claimed (it is false by Lemma 5.3), and Theorem A′ and
 Remark 5.2 are stated instead.
+
+# Version 2 (kinked backgrounds)
+
+Written 2026-12-08, finished 13:34 UTC by the system clock; the writer performed no git operations. The version-1 record above
+(FINAL; `main.tex` 027c8ed2…, `main.pdf` 07bde101…, 14 pp.) is kept as it was. Version 2 edits `main.tex` in place.
+
+- Paper: `main.tex` / `main.pdf`, **28 pp.**, same title. Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, PDF
+  Author "Curated by Paata Ivanisvili", no affiliation, address or e-mail; Creator and Producer empty. The acknowledgment line is
+  byte-identical to version 1 and is still the only mention of companies or software agents in the paper, this file,
+  `REVISIONS.md` and `code/`.
+- Build: four pdflatex passes (in /tmp, then in place); no warnings, no undefined references, no over- or underfull boxes.
+  Auxiliary files removed.
+- **md5 (version 2; current files): `main.tex` 8980155f1b81fc4c17b6fa508e216ef5 (1190 lines); `main.pdf`
+  62a9038816bc6bf38d777a3aa66d0d2a; 28 pp.**
+- Answer and scope: N083 stays **PARTIAL** (coordinator's verdict on the second pass, `AUDIT.md`, 2026-12-08 04:13 PT). New:
+  Question (b_c) (caps of radius c/n centred at a zero, in particular r√λ_n = c, ratio ≤ C/log λ) has a positive answer for
+  every c > 0, with C = 8.1k(c) ≍ c (Corollary C); on caps of radius c_n/n with c_n → ∞ the ratio is at most
+  4.04 max{1, log log n}/log n → 0 (Corollary D), which is not of the form C/log λ with a fixed C. Open: Question (a) with a
+  fixed C on caps of radius much larger than λ^{−1/2}, and the slowest admissible rate of decay. The abstract, §1.7 (Scope)
+  and §11 say this.
+- Sources: `targets/quasisymmetry-scale/constructor_B.md` (Lemmas 1.1, 1.2, 2.1, Proposition 3.1 and the Remarks after it,
+  Lemma 4.1, Theorem B_k, Corollaries C and D, Lemmas 5.1, 5.2, Proposition 5.3, Corollary 5.4, Proposition 5.5, §6),
+  `audit_hostile_B.md` (checks of §2, literature of §4, fixes F1–F8 and the cosmetic item of §5), `blind_reconstruction_B.md`
+  (W1–W5; statements in `blind_statements_B.md`), and the coordinator's verdict on the second pass in `AUDIT.md`. Scripts from
+  `code_B/` and `code_auditB/`.
+
+## Version 2: numbering
+| Version 1 | Version 2 |
+|---|---|
+| Theorems A, A′ (§1.3 "Results") | Theorems A, A′ (§1.3, now "Results below j_{0,1}") |
+| — | Theorems B, B_k and Corollaries C, D (new §1.4); Proposition E (new §1.5) |
+| Proposition B and Lemma C (stated in §1.3, proved in §6); Corollary B′ (§6) | Proposition 9.1, Corollary 9.2, Lemma 9.3 (stated and proved in §9 only) |
+| §1.4 Method, §1.5 Scope, §1.6 Organization | §1.6, §1.7, §1.8 |
+| §§2.1–2.2, displays (2.1)–(2.6) | unchanged; new §2.3 with display (2.7) and Lemmas 2.8, 2.9 |
+| §§3–5 (Definition 3.1 to Lemma 5.3), Table 1 | unchanged |
+| — | §6 The jump function ((6.1)–(6.6), Lemma 6.7, (6.8), (6.9)); §7 Proof of Theorem B ((7.1), (7.2), Proposition 7.3, (7.4), Remark 7.5); §8 Proofs of Theorem B_k and Corollaries C and D (Lemmas 8.1, 8.2, (8.3)–(8.5), Proposition 8.6, Remarks 8.7, 8.8) |
+| Remark 6.1 | Remark 9.4 |
+| §7 What happens beyond j_{0,1}: Proposition 7.1 (§7.1), Proposition 7.2 (§7.2), Heuristics (§7.3) | §10 Obstructions and heuristics: Proposition 10.1 and new Remark 10.2 (§10.1); new §10.2 (Lemmas 10.3–10.5, proof of Proposition E, Corollary 10.6, Remark 10.7); Proposition 10.8, new Proposition 10.9 and Remark 10.10 (§10.3); Heuristics (§10.4) |
+| §8 Open questions, Problems 1, 2, 3 | §11: version-1 Problem 1 (radii K/n with K ≥ j_{0,1}) removed, since Corollary C answers it; Problems 2, 3 are now Problems 1, 2; new Problem 3 |
+| Appendix A, (a)–(f) | unchanged; new subsection "The kinked constructions" with (g), (h) and Table 2 |
+
+The letters changed meaning: version-1 Proposition B and Lemma C are now Proposition 9.1 and Lemma 9.3, and in version 2 the
+letters B and C denote Theorem B and Corollary C. The version-1 record above and the version-1 audit files use the old numbers.
+
+## Version 2: new results and their sources
+"VERIFIED" means in the coordinator's verified list for the second pass (`AUDIT.md`, after hostile audit B and blind
+reconstruction B). "Item n" refers to the next list.
+
+| Item (v2 numbering) | Statement | Source | Status |
+|---|---|---|---|
+| Thm. B | 0 < c < j_{1,1}, n ≥ n₀(c), every r ∈ (0, c/n]: u ∈ H_n, u ≢ 0, u(𝐧) = 0, ratio(u, B(𝐧, r)) ≤ 4.04/log n ≤ 8.1/log λ_n | constructor B §3 | VERIFIED (hostile B; blind B W1). Cosmetic item applied: n log n ≥ 202 is part of (B1) |
+| Thm. B_k | k ≥ 1, 0 < c < j_{k,1}, n ≥ n₀(k, c), every r ∈ (0, c/n]: ratio ≤ 4.04k/log n ≤ 8.1k/log λ_n | constructor B §4 | VERIFIED (hostile B; blind B W2); n log n ≥ 202 is part of (B1_k) |
+| Cor. C | k(c) = min{k ≥ 1 : j_{k,1} > c} ≤ max{1, ⌈c⌉}; ratio ≤ 4.04k(c)/log n ≤ 8.1k(c)/log λ_n for every c > 0 and large n | constructor B Cor. C | VERIFIED (hostile B; blind B W2) |
+| Cor. D | k_n → ∞, c_n = j_{k_n,1} − 1: ratio(u_n, B(𝐧, c_n/n)) ≤ 4.04k_n/log n ≤ 4.04 max{1, log log n}/log n | constructor B Cor. D | VERIFIED with F2 (hostile B; blind B W3) |
+| Prop. E (proof in §10.2) | rays R_1, …, R_m, largest gap α, α_* = min{α, π}, n > c/π, f ≤ 0 on Ψ_{x,n}(D(0,c) \ N_w) ⇒ c < w/sin(α_*/2) + j_{π/α_*,1}/a_n, a_n = (n/c) sin(c/n) | constructor B Prop. 5.3 | VERIFIED with F1 and F4; this form and the written proof are item 2 |
+| Lemma 2.8 | uniform Mehler–Heine for F_{n,j} on [0, c]; Λ_j decreasing on [0, j_{j,1}] | constructor B Lemma 1.1 | correct as written (hostile B) |
+| Lemma 2.9 | erfc as ∫_0^∞ e^{−(Z+t)²}dt; bounds (i)–(iii) | constructor B Lemma 1.2 | correct as written (hostile B) |
+| Lemma 6.7, (6.8), (6.9) | S entire, odd, S(ζ̄) = −conj S(ζ); (S1)–(S4); bounds for g and v | constructor B Lemma 2.1 | verified with F3 (hostile B; blind B W1) |
+| Prop. 7.3 | off the strip: \|u + 2\|Im ζ_1\|F_{n,1}(ξ)\| ≤ 5πμ_1/16 and u ≤ −3πμ_1/16 | constructor B Prop. 3.1 | sign: correct as written (hostile B); the two-sided bound is item 1 |
+| Remark 7.5 | size of u | constructor B §3, Remark (2) | F6; item 6 |
+| Lemmas 8.1, 8.2 | geometry of the strips (O = ∪T_j, \|Im ζ^k\| ≥ kr^{k−1} on T_j); S_k entire, (8.3) | constructor B Lemma 4.1 and §4 | Lemma 8.1: correct as written (hostile B); Lemma 8.2: part of the verified proof of Theorem B_k |
+| Prop. 8.6 | off the strips: \|u + 2\|Im ζ_1^k\|F_{n,k}(ξ)\| ≤ (k/2)μ_k r_1^{k−1} and u ≤ −(k/2)μ_k r_1^{k−1} | constructor B §4 | sign: verified (hostile B); the two-sided bound is item 1, M_k is item 3 |
+| Remark 8.7 | k(c) = c − (1.8557… + o(1))c^{1/3} | — | item 4 |
+| Remark 8.8 | size of n₀(k, c); M_1 ≤ 1.05, M_2 < 4.3; expectation for k ≥ 3 | constructor B §4; hostile B F8 | item 3 |
+| Remark 10.2 | the construction of §7 fails beyond j_{1,1} | constructor B §3, Remark (1) | item 5 |
+| Lemma 10.3 | Barta's inequality | constructor B Lemma 5.1 | correct as written (hostile B); KNOWN (Barta 1937), cited with Allegretto, Piepenbrink, Moss–Piepenbrink |
+| Lemma 10.4 | λ₁^D(Ψ_{x,n}(U)) ≤ n²λ₁^D(U)/a_n² for open U ⊂ D(0, c), n > c/π (λ₁^D(U) Euclidean) | constructor B Lemma 5.2 | verified with F1 (the a_n form); written proof item 2 |
+| Lemma 10.5 | open sector V of radius R and opening α ∈ (0, 2π]: λ₁^D(V) ≤ (j_{π/α,1}/R)² | classical | written proof item 2 |
+| Cor. 10.6 | (i) k lines; (ii) m ≥ 2 rays; (iii) one ray; (iv) one ray with widths → 0: c ≤ π; (v) Theorem B_k satisfies (i) with w_n = πc/ρ_n | constructor B Cor. 5.4 | (i), (ii), (v) verified with F1, F4; the forms of (ii)–(v) and their proofs are item 2 |
+| Remark 10.7 | vein width | constructor B Cor. 5.4(ii), last sentence | heuristic (F4), "The following is not a statement." |
+| Prop. 10.9 | L¹ limits of rescaled harmonics are real analytic solutions of Δb + b = 0; positive part forces a positive ratio; ratio → 0 forces b ≤ 0, and b = 0 if c > j_{0,1} | constructor B Prop. 5.5 | verified with F7; written proof item 7 |
+| Remark 10.10 | kinked limits b_1 = −(4/c)J_1(\|Y\|)\|sin φ\|; no L¹-convergent subsequence; the C² hypothesis of Prop. 10.8 cannot be dropped | hostile B F7 (reading) | item 7 |
+| §10.4 | veins, why our constants grow with c, networks of veins, superpositions | constructor B §6 | heuristic; begins "Nothing in this subsection is proved." |
+| Problem 3 | is m_n(K) comparable to min{1, K/log n}? | constructor B Conjecture B.1 | open; posed as a question (item 8) |
+| Appendix A (g), (h), Table 2 | the jump function for A = 1.5; certified signs of T_n of the surrogate for k = 1, 2, 3 | `code_auditB/`, `code_B/` | evidence only, for k = 1, 2 only (F8) |
+
+## Version 2: credits (as printed in the paper)
+- §1.6: "As far as we know, Theorems A, A′, B and B_k and Corollaries C and D are new: we found in the literature no
+  construction of eigenfunctions whose positivity set occupies a fraction o(1) of a cap centred at a zero and of radius
+  comparable to λ^{−1/2} or larger." Hostile audit B screened 54 works citing [NPS] and made targeted searches.
+- The theorems are sharp up to the factor √(log log λ) and the value of the constant, by [NPS, Theorem 1.4] (§1.6).
+- The ∂̄-gluing of §6 is the technique of [NPS, §6.1], and the transplantation is that of [NPS, §6.2] in the quantitative form
+  of §3; the jump function erf(−2iA sinh(ζ/2)) and the product S_k were not found in the literature (§1.6).
+- Lemma 10.3 is Barta's inequality [Bar], in the form for positive supersolutions due to Allegretto [Al], Piepenbrink [Pi], and
+  Moss and Piepenbrink [MP] (§1.6, §10.2).
+- Proposition E and Corollary 10.6 are new as far as we know, but routine consequences of Barta's inequality, domain
+  monotonicity and the Dirichlet eigenvalues of circular sectors (§1.6).
+- Proposition 10.9 combines standard ingredients by the mechanism of Proposition 10.8 (§1.6).
+- The paper does not cite internal documents. Recorded here: the a_n form of Lemma 10.4 and Proposition E (F1), the
+  sub-sector of opening π and the slit-disc limit (F4), and the regularity argument of Proposition 10.9(i) and the reading of
+  the kinked limits (F7) are from hostile audit B.
+
+## Version 2: items beyond the double-verified list (flagged for the paper audits)
+1. **Two-sided error bounds.** Propositions 7.3 and 8.6 state |u − b| ≤ 5πμ_1/16, resp. ≤ (k/2)μ_k r_1^{k−1}, off the strips,
+   with b = −2|Im ζ_1^k|F_{n,k}(ξ). The constructor states only the sign conclusion; the bound is the inequality that its proof
+   establishes before the sign of F_{n,k} is used. Uses: §1.4 ("off these strips u differs from b by at most ⅝|b|", from
+   F_{n,k} ≥ μ_k/2 by (B3), (B3_k), |Im ζ_1| ≥ π/2 for k = 1, and |Im ζ_1^k| ≥ kr_1^{k−1} by Lemma 8.1(iii)), Remark 10.2,
+   Remark 10.10, and the comparison of u with b in Appendix A(h).
+2. **Barta part (§10.2).** (a) Proposition E with α_* = min{α, π} for every m ≥ 1 (for α > π a sub-sector of opening π, as
+   suggested in F4) and with strict inequality; the proof (sector W, vertex Q = (w/sin(α_*/2))e^{iβ}, convex set Q + W, then
+   Lemmas 10.3–10.5). (b) Lemma 10.4: proof in geodesic polar coordinates; since a_n ≤ sin t/t ≤ 1 for 0 < t < c/n, the round
+   Dirichlet integrand is at most 1/a_n times the Euclidean one and the round area element at least a_n times the Euclidean
+   one, so Rayleigh quotients grow at most by the factor a_n^{−2}. (c) Lemma 10.5: the test function J_ν(j_{ν,1}t/R) cos νθ,
+   ν = π/α, truncated as (φ − δ)_+ and mollified; α = 2π (slit disc) included. (d) Corollary 10.6: (ii) and (iii) via α_*
+   (for (ii): sin(α_*/2) ≥ sin(π/m) and π/α_* ≤ m/2); (iv), one ray with widths w_n → 0 forces c ≤ π, via a compactly
+   supported test function on the slit disc (j_{1/2,1} = π, DLMF 10.16.1); (v), the harmonics of Theorem B_k satisfy the
+   hypothesis of (i) with w_n = πc/ρ_n, via the radial map Y = h(|z|)z, h(τ) = 2n arctan(τ)/τ ≤ 2n, and nε_n ≤ c. (e) The
+   paragraph after Corollary 10.6 (star thresholds, about 2c veins needed, one thin vein reaches at most (π + o(1))/n).
+3. **M_k over the crossing segments.** (B5_k) uses M_k = max|S_k| on the union of the segments [0, P_j]. Remark 8.8 proves
+   M_1 ≤ 1.05 and M_2 ≤ 2.05² < 4.3 independently of A (for k = 2: Re Z ≥ 0 and Re(Z²) = 2A²(1 − cosh x cos x) ≥ 0 on the
+   segment, then Lemma 2.9(i)), and for k ≥ 3 says "We expect, but have not proved," that M_k is exponentially large in A²,
+   which would make n₀(k, c) at least doubly exponential (F8; the value 1.15 for k = 3 is a computed maximum).
+4. **Remark 8.7.** k(c) = c − ac^{1/3} + O(1), a = 1.8557571…, from DLMF 10.21.40 and j_{k−1,1} ≤ c < j_{k,1}. New; used only
+   in the sentence after Corollary C.
+5. **Remark 10.2.** For c > j_{1,1}, j_{1,1} < y_1 < y_2 < min{c, j_{1,2}}, m_1 = min_{[y_1,y_2]}(−Λ_1) and A chosen with
+   (A1), (A2) for m_1, the construction of §7 has u_n ≥ 3πm_1/16 on the annulus off the strip, and the lim inf of the ratio is
+   at least (y_2² − y_1²)/c². The constructor's Remark (1) asserts this; the argument is written here, parallel to
+   Proposition 10.1.
+6. **Remark 7.5 (F6).** |f(ε)| = ρ|S(ρ)| = exp((1+o(1))A²√n) (from s(x) = −i erfi(2A sinh(x/2)) and log erfi y ~ y²);
+   |u| ≤ exp((4+o(1))A²√n) on B(𝐧, r) (by (S3) and Cauchy's inequality); |u| ≤ 2ρI + 1 off the strip. The audit's
+   replacement text says "in fact ≈ exp((1+o(1))A²√n)"; the paper proves this for |f(ε)| only and states it for max|u| as
+   expected, not proved.
+7. **Proposition 10.9 and Remark 10.10 (F7).** (i) is proved in exponential coordinates: the metrics G_n → δ in C^∞, the weak
+   form passes to the L¹ limit, and Weyl's lemma is applied to b(Y)e^{y_3} on D(0,c) × ℝ. (ii) has the explicit bound
+   liminf ratio ≥ β/(2πc²), β = |{b > δ}|, using the area factor n^{−2} sin(|Y|/n)/(|Y|/n) ∈ [n^{−2}a_n, n^{−2}]. The
+   paragraph after it is the audit's replacement sentence in substance. Remark 10.10: for Theorem B with r = c/n,
+   ρ_n^{−1}u_n ∘ Ψ_{𝐧,n} → b_1 = −(4/c)J_1(|Y|)|sin φ| uniformly on |Im Y| ≥ δ, the normal derivative of b_1 jumps across the
+   diameter, so no subsequence converges in L¹; for j_{0,1} < c < j_{1,1} this shows that the hypothesis b ∈ C²(B_K) cannot be
+   dropped from Proposition 10.8; for Theorem B_k the limit is −2^{k+1}k! c^{−k}J_k(|Y|)|sin kφ|. Also new: the sentence
+   "Limits that are singular across V do occur (Remark 10.10 below)." after Proposition 10.8.
+8. **Text.** The abstract, §1.2 (the name Question (b_c)) and §§1.3–1.8 rewritten for the new results; the commentary after
+   Problems 1–3 (Problem 3: "for all K and n ≥ 2" for
+   [NPS, Theorem 1.4]; a positive answer to Problem 3 would give a negative answer to the first part of Problem 1); §10.4
+   (veins, the Phragmén–Lindelöf heuristic for the growth of S along a vein, networks of veins with modulus at most e^{o(n)},
+   superpositions), all labelled heuristic; §1.6's informal description ("erf(−2iA sinh(ζ/2)) has these properties in the
+   strip |Im ζ| ≤ 3π/2"), made precise by Lemmas 2.9 and 6.7.
+9. **Appendix A (g), (h), Table 2.** Numbers taken from the outputs in `code/` (see "Version 2: code"); the sentences "off the
+   strips u differs from the background b by at most 0.18" (k = 1, 2), "sign changes between c = 3.82 and 3.83 (k = 1) and
+   between 5.12 and 5.16 (k = 2)", "rim background about −0.002 at c = 3.83", and "deviation about 0.10 and 0.033, roughly in
+   the ratio (2.5/1.5)²". The entry +0.0072 at c = 3.82 (A = 1.5) is declared unresolved.
+10. **Renaming and moves.** The constant I₀(2c) of §4 and §10.1, called A in version 1, is now I (A is the parameter of the
+    jump function); no value changes. Proposition B, Corollary B′ and Lemma C of version 1 are now unlettered in §9
+    (Proposition 9.1, Corollary 9.2, Lemma 9.3), with unchanged statements and proofs.
+
+## Version 2: fixes of hostile audit B
+- F1: Lemma 10.4 and Proposition E use a_n = (n/c) sin(c/n) (the audit's alternative) and keep n > c/π; Corollary 10.6 and the
+  paragraph after Proposition E inherit it.
+- F2: Corollary D reads ≤ 4.04k_n/log n ≤ 4.04 max{1, log log n}/log n (statement and proof in §8.3).
+- F3: Lemma 6.7 states that S is odd, with the proof (s odd and χ even give g(−w) = g(w), hence v odd); Lemma 8.2 uses it. The
+  gluing-length remark of §6: the transition interval [2π/3, 4π/3] has length 2π/3 > 1, so a cut-off with |χ′| ≤ 1 exists;
+  Appendix A(g) reports max|χ′| = 0.955 for the cut-off of `jump_S.py`.
+- F4: Proposition E uses α_* = min{α, π}; Corollary 10.6(ii), (iii) cover gaps larger than π; for one ray with widths → 0,
+  Corollary 10.6(iv) gives c ≤ π (slit disc). The vein-width sentence is Remark 10.7, titled "vein width; heuristic".
+- F5: done in version 2's copy of `kinked_sign.py` (docstring only): the code uses the surrogate s; |S − s| ≈ 8·10⁻⁶ on |ζ| ≤ 3
+  and 5·10⁻⁵ on |ζ| ≤ 3.8 for A = 1.5; u is an exact element of H_n but not the harmonic of the theorems. Appendix A(h) says
+  the same.
+- F6: Remark 7.5 (item 6).
+- F7: Proposition 10.9(i) (regularity automatic) and the paragraph after it ("every L¹ limit of every normalization … is 0";
+  the rescaled harmonics of Theorems B and B_k converge to the kinked backgrounds only locally uniformly off the diameters); the
+  kinked-limit alternative is gone; Remark 10.10.
+- F8: Appendix A(h) ends "So these experiments are evidence for k = 1 and k = 2 only"; Remark 8.8 explains why k ≥ 3 differs;
+  the k = 3 rows of Table 2 show that the pattern is absent at n = 2000.
+- Cosmetic: n log n ≥ 202 is listed in (B1) and (B1_k).
+
+## Version 2: weakened or not included
+- Nothing from version 1 is weakened. The statements and proofs of Theorems A, A′, Proposition 9.1, Corollary 9.2, Lemma 9.3
+  and Propositions 10.1, 10.8 are those of version 1 (only the name I of I₀(2c) changed).
+- Version-1 Problem 1 (radii K/n with K ≥ j_{0,1}) is removed: Corollary C answers it for every K, with C(K) = 8.1k(K). The
+  version-1 heuristic that m veins should give ratios of order m/log n is now a theorem for stars of 2k veins (Theorem B_k).
+- Corollary C's constant grows linearly in c, and Corollary D has no fixed C (F2); neither answers Question (a).
+- Not included: the constructor's missing lemma (L_grid) and its claimed consequence (only the heuristic paragraph "Networks of
+  veins", ending "We do not know whether such functions exist."); Conjecture B.1 as a conjecture (it is Problem 3, followed by
+  "Apart from the heuristics of §10.4, we have no evidence for the lower bound."); the constructor's Remark (3) after
+  Proposition 3.1 (the variants (2+o(1))/((1−η) log n) and one u for all radii in [r/K, r] for Theorem B); a one-vein
+  construction for c < π (heuristic only); any bound for M_k with k ≥ 3; the numerics of blind reconstruction B.
+- Corollary 10.6(iv) is only the necessary condition c ≤ π for one thin vein; whether it is attained is open (§10.4).
+
+## Version 2: code
+New in `code/` (version 2): `jump_S.py`, `sign_check.py`, `kinked_sign.py` and ten output files. The folder `code/` is now
+140 KB on disk (75 KB of data). The new scripts are single-threaded (python-flint for `sign_check.py` and `kinked_sign.py`;
+numpy and scipy, elementwise only, for `jump_S.py`). Each script differs from its source only in the docstring.
+- `jump_S.py` (from `code_auditB/jump_S.py`; output `jump_S_A1.5_output.txt`, byte-identical to `code_auditB/out_jump_S_A1.5.txt`):
+  Appendix A(g). It prints the reference bound 1.71e^{−3A²}/A² for ‖g‖₁, while (6.8) has 1.72e^{−3A²}/A²; the measured value
+  3.6·10⁻⁵ is far below both, and the paper does not quote it.
+- `sign_check.py` (from `code_auditB/sign_check.py`; outputs `sign_check_k1_n600`, `_k2_n600`, `_k1_n2000`, `_k1_n2000_A2.5`,
+  `_k2_n2000_A2.5`, `_k3_n2000` `_output.txt`): Table 2. Regenerated; every printed value agrees with the auditor's outputs in
+  `code_auditB/`, which in addition contain shell timing lines. One field differs: for k = 1, n = 600 the maximal ball radius
+  of the coefficients is printed as 3.2·10⁻²⁷⁵ instead of 0. The auditor's A = 2.5, k = 1 output was produced by an earlier
+  version of the script (coefficients by a discrete Fourier transform); the regenerated file combines its c values with those
+  of the auditor's threshold run (`out_sign_k1_n2000_A2.5_thr.txt`), and all values agree with both.
+- `kinked_sign.py` (from `code_B/kinked_sign.py`, docstring corrected per F5; outputs `kinked_sign_k1_n600`, `_k1_n2000`,
+  `_k2_n600` `_output.txt`): the cross-check in Appendix A(h). The k = 1, n = 2000 and k = 2, n = 600 outputs are
+  byte-identical to `code_B/`; the k = 1, n = 600 output was regenerated because `code_B/out_k1_n600.txt` came from an earlier
+  version of the script: all values of u, |u − b| and the fractions agree, and only the ball radii (now about 7·10⁻⁶¹) and an
+  added count of off-strip points differ.
+- md5: `jump_S.py` 1e946ef0…, `sign_check.py` 7f683a24…, `kinked_sign.py` 3fe02f9a…. The version-1 scripts and outputs are
+  unchanged.
+
+## Version 2: references
+Sixteen items (twelve in version 1). New, each checked against zbMATH and, where noted, the publisher's page:
+- [Al]: W. Allegretto, Pacific J. Math. 55 (1974), no. 2, 319–328, doi:10.2140/pjm.1974.55.319 (Zbl 0279.35036; MSP page).
+- [Bar]: J. Barta, C. R. Acad. Sci. Paris 204 (1937), 472–473 (JFM 63.0762.02; the note itself was not read).
+- [MP]: W. F. Moss and J. Piepenbrink, Pacific J. Math. 75 (1978), no. 1, 219–226, doi:10.2140/pjm.1978.75.219
+  (Zbl 0381.35026; MSP page).
+- [Pi]: J. Piepenbrink, J. Differential Equations 15 (1974), 541–550, doi:10.1016/0022-0396(74)90072-2 (Zbl 0289.35026).
+- [DLMF]: the newly cited 10.2.2, 10.6.6, 10.21.2, 10.21.3 (which gives j_{ν,1} > ν), §10.21(iv), 10.21.40, 10.16.1, 7.2.1
+  and 7.2.2 were checked on saved pages (Version 1.2.8, release date 2026-09-15), kept in /tmp only.
+
+## Version 2: audit record
+| Version | Files | Paper audit 1 | Paper audit 2 | Status |
+|---|---|---|---|---|
+| Version 2 | `main.tex` 8980155f…, `main.pdf` 62a90388…, 28 pp. | pending | pending | awaiting audits |
+
+## Version 2: status
+**Version 2: awaiting two independent paper audits** (version 2 finished 13:34 UTC). Items 1–10 above are flagged for the
+auditors.
