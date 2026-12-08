@@ -603,7 +603,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (saw-maximal-paths constructor_C.md; bc-3bc2e83c…; done 15:18 PT: (NM) open; proved counting reductions, Theorem 5.3 (staircase obstruction),
   (NM) for tight regions conditional on AvgFlex; hostile C (bc-5a42c90d…) and blind C (bc-fe400eb4…) running). Launched 14:35 PT (checkpoint): N069 Statement B on a subregion of Ω / certified barrier
   (sphere-skeletons constructor_C.md; bc-6e5ace54…); N080 Problem DL (rademacher-exponent constructor_B.md; bc-51bfe3e7…; done 15:26 PT: Theorem B
-  κ* ≤ 3 (DL up to a log log factor; Lemma B1: losses ∝ μ(E)); exponent 2 for coarse sets and for (sign event) × G; hostile B and blind B launched).
+  κ* ≤ 3 (DL up to a log log factor; Lemma B1: losses ∝ μ(E)); exponent 2 for coarse sets and for (sign event) × G; hostile B (bc-3808fd3b…) and
+  blind B (bc-74157796…) running).
 - Problem-sheet sync for N078 (second pass), N082, N089, N099, N146 (solved), N187: bc-f3de021a… done (15ba3de0); N089 re-synced for Theorem 4 by the coordinator (13:58 PT).
 
 - Checkpoint 14:32 PT: no external commits; README intro and disks already ours; a runaway sed (13 GB, a paper auditor's word-diff of a PDF) killed

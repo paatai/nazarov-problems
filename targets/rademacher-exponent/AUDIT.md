@@ -47,4 +47,5 @@ doubles the measure at the old cost; **Proposition B3** (the recursion); §5 cor
 are unions of arcs of length ≥ μ^C); exponent 2 for sets of the form (fixed-sign event) × G, including the paper's Cantor sets (§7: hard for the method,
 not extremal). Remaining gap: (DI₃) and DL exactly need cheaper steps or larger gains; κ* < 3 needs multi-scale steps beating the union bound
 (conjectured). Openness re-check: nothing newer.
-Launched: hostile audit B (`audit_hostile_B.md`) and blind reconstruction B, level 1 (`blind_reconstruction_B.md`).
+Launched 15:28 PT: hostile audit B (bc-3808fd3b…, `audit_hostile_B.md`) and blind reconstruction B, level 1 (bc-74157796…, `blind_reconstruction_B.md`;
+H1 = κ* ≤ 3, H2 = exponent 2 for coarse sets).
