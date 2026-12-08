@@ -512,7 +512,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Theorem D (quantized test handles log-spike finite-energy weights), missing lemma (QN), Proposition F (a naive local (QN) is false); AUDIT.md created;
   hostile (15:52 PT): nothing invalid; Theorem A known in substance, Prop B NEW AFAWCT, Theorem 1′ known (Baranov–Havin 2006), Theorem D new (modest),
   §8 example wrong (fixed); blind level 1 (15:53 PT): H1 as posed INVALID (block-endpoint spikes), VALID with the endpoint condition = constructor's (A1);
-  H2 VALID. **VERIFIED (15:55 PT): Proposition B (new), Theorem A (known in substance) → N151 PARTIAL (modest, negative)**; sheet sync launched.
+  H2 VALID. **VERIFIED (15:55 PT): Proposition B (new), Theorem A (known in substance) → N151 PARTIAL (modest, negative)** (996efcd9; README 53
+  repo partials); sheet sync (bc-6cbb371e…) running.
 - Remaining never-attempted STILL OPEN problems (37, all rated low or unassessed): N010 N027 N029 N038 N041 N045 N050 N051 N053 N054 N062 N073
   N081 N086 N088 N091 N108 N109 N110 N112 N113 N114 N115 N118 N122 N155 N156 N160 N164 N169 N174 N183 N189 N190 N205 N213 N219. Candidates for
   later waves (precise, plausible partial results): N205, N139 (attempted? check), N189, N190, N109, N110, N174; plus constructor B passes on
