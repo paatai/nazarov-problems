@@ -487,3 +487,141 @@ The paper is PARTIAL, and the question remains open.
 
 If the sketch is right, Theorem 1 gives information beyond the known exclusions listed in the paper, for some skeletons of
 uniform density zero. That would strengthen §1.4. The Riesz case of Problem 2 is not affected.
+
+## Re-review of revision 1
+
+**Verdict: PASS.** No required fix remains.
+
+**What was audited.**
+
+- Revision 1: `main.tex` md5 `12770e67d3cca47fa024aede222df18d`; `main.pdf` md5 `da3d1bc7ec8ff2dc6be91e27c85900c1`; 15 pages.
+- Also read: `REVISIONS.md` and `STATUS.md`. `AUDIT_paper_1.md` was not opened.
+- Method:
+  - a word-level diff of revision 1 against my copy of revision 0;
+  - every changed passage read in the source and in the rendered PDF;
+  - label numbers compared through the `.aux` files of both builds.
+
+### R1. My required fixes
+
+- **S1 (abstract).** Applied and merged with the other audit's scope items. The added clauses are correct:
+  - Nazarov's theorem excludes every spectrum in a set satisfying his partition condition.
+  - Theorem 1 "needs no growth or arithmetic hypotheses beyond the separation condition": its only hypothesis is the
+    4W-separation of Λ ∪ (Λ+Λ).
+  - "Riesz skeletons satisfying our growth conditions violate it, but we do not know whether any of them has the first
+    property." The violation is Remark 3.7(2), checked in R2.
+  - The new-information condition is exactly the complement of the two exclusions. Condition (3.4) passes to subsets:
+    restrict the partition, and both bounds can only decrease. So if Λ+[−W,W] violates (3.4), no superset satisfies it.
+- **S2(a) (end of the proof of Corollary 5.3).** Applied verbatim. The new paragraph after the proof is also correct:
+  - (3.4) fails for Riesz skeletons with (S1), so Nazarov's theorem does not apply to them.
+  - Periodization gives (ii) unless every periodization has full measure.
+  - No such Riesz skeleton is known.
+- **S2(b) (§1.3).** Applied verbatim, with a pointer to §1.4. §1.4 now names the Corollary 5.3(iii) skeletons among the
+  lattice skeletons excluded by Corollary 3.4(a). That is correct: they lie in 4Wℤ and 4W > 2W.
+- **S3 (Problem 2).** Applied verbatim, restricted to Riesz skeletons. The comment "neither the periodization argument of
+  Section 3 nor Nazarov's theorem gives information (Remark 3.7(2))" is correct for Riesz skeletons with full
+  periodizations.
+- **C1 (Amit and Olevskii's lemma, quoted in the paragraph before Proposition 7.1).** Applied: "every sufficiently
+  large integer N = N(n)". The word "integer" is the only change in that paragraph.
+- **P1 (remark after Proposition 7.5).** Applied verbatim.
+- **Optional items.**
+  - O1 ([Ka] Russian pages 397–411), O2 ([Ki] Russian original, Zap. POMI 467 (2018) 108–115) and O4 (Lemma 2.1 "up
+    to one point") were taken correctly.
+  - O3 was declined. That is acceptable, since O3 was cosmetic.
+
+### R2. Other changes: checked, no error found
+
+**§1.2(5), Nazarov's partition condition (3.4).**
+
+- The statement matches the hostile audit's reading of Nazarov's §3.5 (Russian original). I did not have access to the
+  original and rely on that reading for the exact form of (3.4). The statement has four parts:
+  - Σ is a disjoint union of measurable Σ_j with sup_j |Σ_j| < ∞;
+  - H(Σ) = sup_t |⋃_{j′≠j″} Σ_{j′} ∩ (Σ_{j″}+t)| < ∞;
+  - the constant depends only on |E| and the two bounds;
+  - the dyadic condition sup_k |Σ ∩ I_k| < ∞ implies (3.4), and every dyadic Σ has D*(Σ) = 0.
+- The sufficient condition for Σ = Λ+[−W,W] with H(Σ) ≤ 2W is correct:
+  - The hypothesis forces Λ to be more than 2W-separated. Take λ ≠ λ′. The differences λ−λ′ and λ′−λ of the pairs
+    (λ, λ′) and (λ′, λ) are 2|λ−λ′| apart, so |λ−λ′| > 2W and the pieces λ+[−W,W] are disjoint.
+  - Fix t. The piece λ+[−W,W] meets (λ′+[−W,W])+t only if |λ−λ′−t| ≤ 2W. Two such ordered pairs would have
+    differences within 4W of each other, so at most one pair qualifies.
+  - That one intersection has measure at most 2W.
+
+**Remark 3.7(2), proof that (3.4) fails.** I re-derived it.
+
+- Fix a partition into pieces Σ_ν with |Σ_ν| ≤ M. For 1 ≤ i < J put L_{J,0} = k_J+[−W,W] and L_{J,i} = k_J+k_i+[−W,W].
+  Let t = k_i+ε with |ε| < 2W.
+- The set in the definition of H(Σ) contains every y ∈ L_{J,i}, J > i, with y−t ∈ L_{J,0} in a different piece.
+- Integrate over ε and substitute z = y−t. As ε runs over (−2W, 2W), z covers L_{J,0} up to its endpoints, for each
+  y ∈ L_{J,i}.
+  So the integral is at least Σ_{J>i} (4W² − Σ_ν |Σ_ν ∩ L_{J,0}| |Σ_ν ∩ L_{J,i}|), and it is at most 4W·H(Σ).
+- Sum over i ≤ m. Use Σ_{i≤m} Σ_ν |Σ_ν ∩ L_{J,0}| |Σ_ν ∩ L_{J,i}| ≤ Σ_ν |Σ_ν ∩ L_{J,0}| · M = 2W·M, which holds
+  because the L_{J,i} are disjoint.
+- Each J > m then contributes at least 4W²m − 2WM. For m > M/(2W) there are infinitely many such J, so H(Σ) = ∞.
+- The hypotheses used are satisfied in both cases the remark covers. Λ must be 2W-separated and contain k_J and the
+  k_J+k_i as distinct points:
+  - for Riesz skeletons with (S1), by Lemma 4.1(a) (unique representation, 4W-separation);
+  - for Λ^{[d]} with d ≥ 2 under (a), by the growth assumption.
+
+**Remark 5.9, norm balls.** Correct.
+
+- If ‖μ−μ′‖ > 4W, the triangle inequality makes μ+B_{2W} and μ′+B_{2W} disjoint.
+- Products of amplitudes have spectra in B_W+B_W = B_{2W}.
+- The Lipschitz bound along a line holds with a constant depending on n, W and the norm.
+
+**Quote description (§1.1).** I checked it against the source of Nazarov–Olevskii's remark. The remark says that the
+measure of Q in (−R, R) "can not be bounded". It then says that this measure "may increase arbitrarily slowly", and
+then comes the quoted question. The phrase "an earlier sentence of the same remark" is therefore accurate.
+
+**§1.2(3), normalization.** Accurate. The source defines G_n = F_{n−1}(1−F_{n−1}) cos k_n t, with spectrum in
+(±k_n + 2Q_{n−1}).
+
+**Other passages, all correct and consistent with the statements they refer to:**
+
+- the "density zero" definition (§1.1);
+- the §1.3 sentence on finitely-valued functions (Corollaries 5.5–5.6 do need stronger separation);
+- the merged §1.4 and the §1.5 sentence;
+- the first item of §8;
+- [HJ] vol. 28.
+
+### R3. No other change
+
+- The diff touches only the passages listed in `REVISIONS.md`:
+  - the abstract;
+  - §1.1–§1.5;
+  - the proof of Lemma 2.1 ("up to one point");
+  - Remark 3.7(2);
+  - the end of the proof of Corollary 5.3, and the paragraph after it;
+  - Remark 5.9;
+  - the paragraph before Proposition 7.1 (fix C1 only);
+  - the remark after Proposition 7.5;
+  - §8;
+  - [HJ], [Ka], [Ki].
+- No statement of a theorem, proposition, lemma or corollary of the paper changed. Amit and Olevskii's quoted lemma
+  changed only by fix C1. No proof step or constant changed outside these passages.
+- All 52 labels have the same numbers in both revisions. Both have 18 bibliography entries.
+
+### R4. Build, checksums, hygiene
+
+- **Build.** In a /tmp copy, three pdflatex passes exit with 0.
+  - The log has no warnings (the only match is a package name), no undefined references or citations, and no
+    overfull or underfull boxes.
+  - The output has 15 pages. Its pdftotext output is identical to that of the shipped `main.pdf`.
+- **Checksums.** The revision 1 md5 values in `STATUS.md` (lines 42 and 242–243) match the files. The revision 0 values
+  are labelled as such.
+- **Hygiene.**
+  - The author line and the PDF Author are "Curated by Paata Ivanisvili".
+  - The acknowledgment is the prescribed sentence, unchanged.
+  - No other company or AI-lab names appear in `main.tex` or in the PDF text.
+
+### R5. Correction to Section 10 of this report
+
+The "Consequence" paragraph of Section 10 is wrong.
+
+- In the random construction, sums from distinct multisets are more than 4W apart:
+  - the forbidden sets keep each new sum away from the old ones;
+  - two new sums sharing λ_j differ by a difference of 4W-separated points.
+- Hence differences of distinct ordered pairs are more than 4W apart, since |(λ₁−λ₁′) − (λ₂−λ₂′)| is the distance
+  between the sums of the distinct multisets {λ₁, λ₂′} and {λ₂, λ₁′}.
+- By the sufficient condition now in §1.2(5), Λ+[−W,W] satisfies (3.4) with H ≤ 2W. Nazarov's theorem therefore
+  excludes every example on these sets, and Theorem 1 adds nothing for them.
+- Revision 1 drops the general question from Problem 2 and keeps the Riesz case. That is the right resolution of S3.
+- Fixes S1–S3 and the verdict above are not affected.

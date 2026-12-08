@@ -355,3 +355,93 @@ No invented reference; every DOI resolves to the cited work.
 - Two papers citing [Du, Theorem 2.2] for the boundary-uniqueness statement.
 - Kahane's survey "Sets of uniqueness and sets of multiplicity" (2002), for the Zygmund locator.
 - The Folland–Sitaram survey and two other reference lists, for the pages of [KV] and [LS].
+
+## Re-review of revision 1
+
+STATUS (2026-12-08, paper auditor 1, re-review): COMPLETE. Verdict on revision 1: **PASS.** All seven required fixes of
+this audit (S1–S5, M1, C1) are applied verbatim, S2 with a consistent renaming. The merged scope statement is accurate and
+introduces no error. No theorem, constant, equation or number changed apart from the required new Problem 2. The build is
+clean and the md5 values match. No required fix remains; three optional wording points are in R.5.
+
+Audited files: `main.tex` md5 12770e67d3cca47fa024aede222df18d, `main.pdf` md5 da3d1bc7ec8ff2dc6be91e27c85900c1, 15 pp.
+Both values equal those in `STATUS.md` and `REVISIONS.md` and were rechecked at the end. I compared revision 1 word by word
+with my saved copy of revision 0 (md5 d0f6e5b7af80fca38d7d7f438a80eac6) and read `REVISIONS.md` and `STATUS.md`.
+`AUDIT_paper_2.md` was not read. Line numbers below refer to revision 1.
+
+### R.1 Required fixes of this audit
+
+| ID | Location | Applied? |
+|---|---|---|
+| S1 | §1.2(5), l. 87–91 | Yes, verbatim. Rechecked: the difference condition implies 2W-separation, since the ordered pairs (λ,λ') and (λ',λ) give 2\|λ−λ'\| > 4W. So the pieces λ+[−W,W] are disjoint with measure 2W. For each t at most one ordered pair has \|λ−λ'−t\| ≤ 2W, so H ≤ 2W. |
+| S2 | Remark 3.7(2), l. 255–259 | Yes, verbatim, with my interval C_J = k_J+[−W,W] renamed L_{J,0} in all four places. C_J now keeps its paper-wide meaning ∏(2A_j+1), as in item (4) of the same remark. Argument rechecked under the new name (below). |
+| S3 | §1.4, l. 132 | Yes, verbatim, followed by the merged sentences (R.2). |
+| S4 | §8, first item, l. 579 | Yes, verbatim, followed by one merged sentence (R.2). |
+| S5 | Problem 2 and the paragraph after it, l. 590–594 | Yes, verbatim. The general (non-Riesz) question is dropped, and the paper makes no claim about it. |
+| M1 | Remark 5.9, l. 400 | Yes, verbatim: norm balls μ+B_{2W}, and a constant depending on n, W and the norm. |
+| C1 | §1.1, l. 64 | Yes, verbatim ("an earlier sentence of the same remark"). |
+
+Recheck of S2. For fixed ε, the sets counted for different J are disjoint, because the L_{J,i} are. The ε-integral equals
+|L_{J,0}||L_{J,i}| − Σ_ν|Σ_ν∩L_{J,0}||Σ_ν∩L_{J,i}|. Summing over i ≤ m < J uses Σ_{i≤m}|Σ_ν∩L_{J,i}| ≤ M and
+Σ_ν|Σ_ν∩L_{J,0}| = 2W. The hypotheses hold for both families:
+- For Riesz skeletons, (S1) makes Λ ∪ (Λ+Λ) 4W-separated, and all A_j ≥ 1.
+- For Λ^{[d]} under (a), a nonzero element of Λ^{[2d]} with top index J ≥ 2 has modulus at least k_J − (2d−1)k_{J−1} > k_J/2,
+  and one with J = 1 has modulus at least k_1 ≥ 9W. So Λ^{[d]} is 2W-separated.
+
+Optional items of this audit: P1 and P4–P7 were taken verbatim. P2 was superseded by the other audit's rewrite of the same
+sentence, which I checked (R.3). P3 was declined, which is acceptable for an optional item.
+
+### R.2 The merged scope statement
+I checked it in all five places (the abstract; §1.3 after Corollary 1.1; §1.4; the paragraph after the proof of Corollary
+5.3; §8, first item) and in the new clause of §1.5.
+- **Lattice skeletons.** The skeletons constructed for Corollary 5.3(iii) have k_j = 4Wk'_j with integers k'_j, so
+  Λ ⊂ 4Wℤ. Corollary 3.4(a) applies with c = 4W and b = W < c/2 and excludes every nonzero function vanishing off a set of
+  finite measure. The statement is correct in the abstract, §1.3, §1.4 and the proof of Corollary 5.3.
+- **"Information not available from (3.4) or periodization only if Λ+[−W,W]+cℤ has full measure for every c > 0 and
+  Λ+[−W,W] violates (3.4)."** Correct. Both known exclusions pass to subsets: a periodization gap of Λ+[−W,W] is a gap of
+  every subset, and (3.4) passes to subsets by intersecting the pieces. So if Λ+[−W,W] has a gap modulo some c or satisfies
+  (3.4), every function vanishing off a set of finite measure with spectrum in it is already excluded, by Proposition
+  3.3(A1) or [Na, §3.5]. The statement is a necessary condition, so it stays true if further known exclusions exist.
+- **"Riesz skeletons satisfying (S1) violate (3.4)."** This is Remark 3.7(2), rechecked in R.1. In the abstract, "our growth
+  conditions" includes (S1).
+- **"No such Riesz skeleton is known" and "we do not know whether any of them has the first property."** This is Problem 2
+  (Riesz skeletons with (S1) and (S2)), and the expectation after it is labelled. The paper makes no claim about non-Riesz
+  skeletons, so my optional observation in §3.5(e), which the writer did not take, creates no conflict.
+- **"Theorem 1 is new in its generality."** Accurate, and qualified at once by the sentence on known exclusions; the new
+  clause of §1.5 refers to it.
+- **"Theorem 2 is not affected."** Correct: the exclusions concern functions vanishing off sets of finite measure, while
+  Theorem 2 concerns every pair F, G in H_{Λ,W} with FG = 0, which they do not imply.
+- **Unchanged text.** No unchanged sentence conflicts with the merged statement. I searched for "dyadic", "new", "no
+  information", "periodization argument" and "Nazarov's theorem".
+
+### R.3 Nothing else changed in substance
+- The word diff between the revisions has 21 hunks, each listed in `REVISIONS.md`. Of the 32 theorem-like and problem
+  environments, only Problem 2 changed, as required. The two numbered equations, (5.2) and (7.6), are unchanged, and all 52
+  labels keep their revision 0 numbers.
+- Proofs changed only in four places: the wording "up to one point" in Lemma 2.1, the addition to Remark 3.7(2), the last
+  sentence of the proof of Corollary 5.3 (correct, see R.2), and Remark 5.9 (M1).
+- Other changes from the other audit, which I checked for correctness without reading that audit:
+  - "Every sufficiently large integer N" before Proposition 7.1 is correct and matches the source. Its construction places
+    the support intervals at the points jN and needs them to avoid [k+0.4, k+0.6] for every integer k.
+  - The rewritten remark after Proposition 7.5 is correct. The threshold (7.6) involves F only through C and |S|, since C_0
+    and C_N are absolute and C_J and W_J come from the skeleton. The identity M_J/σ_J⁴ = (35/18)^{|L|} forces C ≥ (35/18)^{|L|}.
+  - The Russian original of [Ki], Zap. Nauchn. Sem. POMI 467 (2018), 108–115, is confirmed in zbMATH (Zbl 1440.43014,
+    "translation from Zap. Nauchn. Semin. POMI 467, 108-115 (2018)").
+  - I also reconfirmed vol. 28 of [HJ] (Zbl 0827.42001) and pages 397–411 of the Russian original of [Ka] (Zbl 0523.42005).
+
+### R.4 Hygiene
+- **Build.** I compiled a copy in `/tmp/dzs_rereview1/build` with three `pdflatex` passes. Each exited 0, and `main.log` has
+  no warnings, no undefined references or citations, and no overfull or underfull boxes. The PDF has 15 pages, and its text
+  (`pdftotext`) is identical to that of the shipped `main.pdf`.
+- **Metadata.** `pdfinfo` gives the paper title as Title, "Curated by Paata Ivanisvili" as Author, and empty Creator and
+  Producer.
+- **Names.** The author line, the PDF author and the acknowledgment line are unchanged from revision 0. No company or product
+  name occurs in `main.tex` outside the acknowledgment line.
+- **md5.** Both values match `STATUS.md`.
+
+### R.5 Optional wording points (not required)
+
+| ID | Location | Point | Suggested text |
+|---|---|---|---|
+| Q1 | §1.3, l. 119 | The last statement of Corollary 1.1 is existential. Lying in 4Wℤ is a property of the constructed skeletons, as §1.4 and the proof of Corollary 5.3 say. | Replace "The skeletons in its last statement lie" by "The skeletons constructed for its last statement lie". |
+| Q2 | Remark 3.7(2), l. 255 (from my block S2) | The disjointness of the intervals L_{J,0} and L_{J,i} also uses that the points k_J and k_J+k_i are pairwise distinct. This holds for both families, because k_{j+1} > 4k_j. | Replace "contains $k_J$ and $k_J+k_i$ for $1\le i<J$" by "contains the pairwise distinct points $k_J$ and $k_J+k_i$, $1\le i<J$". |
+| Q3 | §1.2(5) and the later uses of "(3.4)" | Theorem-like environments share the equation counter, so 3.4 is also the number of Corollary 3.4, which is cited in the same sentences of §1.4. Every use of "(3.4)" is tied to [Na] or §1.2(5), so the context is unambiguous. | Optionally write "condition [Na, (3.4)]" at the first use in each section. |

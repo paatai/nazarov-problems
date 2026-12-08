@@ -25,7 +25,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
   also excludes fast Riesz/lattice skeletons, so Theorem 1 is new only where every periodization has full measure — none known; the density-zero
   skeletons of Cor. 1.1 lie in 4Wℤ and are excluded for all functions by Cor. 3.4(a); Problem 2 restricted; two wording fixes); audit 1 (00:31 PT):
   PASS WITH FIXES (same scope point via Nazarov's partition condition (3.4); norm balls; citation). problems.yaml N161 wording toned down (00:32 PT).
-  Revision 1 done (00:48 PT; 15 pp.; one scope statement; C_J renamed L_{J,0}); confirmation by both auditors: running.
+  Revision 1 done (00:48 PT; 15 pp.; one scope statement; C_J renamed L_{J,0}); re-review: audit 2 PASS (00:56 PT); audit 1 running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
