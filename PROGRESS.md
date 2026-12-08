@@ -616,3 +616,4 @@
 - 2026-12-08 05:50 PT — packing-cantor-sums (N191): blind reconstruction — Theorem A, finiteness, the critical case and the density criterion valid; the Liouville obstruction inconclusive (level-2 check next). VERIFIED → N191 partial: positive packing measure for almost every pair; zero on the critical line for every pair.
 - 2026-12-08 05:52 PT — saw-maximal-paths hostile audit B: constructor B's results valid (cosmetic fixes); the weak form of the question (≥ 2^{c√n/ln n} maximal walks) new as far as we can tell. Blind D pending.
 - 2026-12-08 06:06 PT — packing-cantor-sums blind reconstruction E (level 2): the fixed-pair section (exact decomposition, corner spike, shrinking-target bound, Liouville obstruction) valid; all N191 claims now verified.
+- 2026-12-08 06:16 PT — quasisymmetry-scale (N083): both confirmations of v2 revision 1 PASS → paper version 2 FINAL (28 pp.).

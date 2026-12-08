@@ -253,8 +253,8 @@ $C_1\delta_{N+1}(\Omega)^{-s}$; every other one is at distance $\ge c_\alpha/(2(
 $2\kappa_0(N+1)/(Nc_\alpha)\le4\kappa_0/c_\alpha$ of them. Take expectations. (For the bound $|z|<\kappa_0/N$: if
 $|z|\ge\frac12$ then $|D|\ge(1-2a)(1-\sqrt b)\ge\frac{1}{2\kappa_0}>1/N$; if $|z|\le\frac12$ then $|D|\ge|z|/\kappa_0$.) ∎
 
-**Reading of LL\*.** It concerns only the fixed measure $\kappa$ and the orbit: the $\kappa$-mass in the disjoint
-$\kappa_0/N$-neighbourhoods of the first $N$ orbit points, weighted by $\delta^{-s}$, must be $O(N)$ along a subsequence.
+**Reading of LL\*.** It concerns only the fixed measure $\kappa$ and the orbit: the $\kappa$-mass in the
+$\kappa_0/N$-neighbourhood of the first $N$ orbit points, weighted by $\delta_N^{-s}$, must be $O(N)$ along a subsequence.
 If $\kappa$ had a bounded density the left side would be $O(N^s)$; if $\kappa$ had dimension $\gamma>s$ at every orbit point,
 uniformly at scales $<1/N$, it would be $O(N^{1+s-\gamma})$. The only way LL\* can fail is through orbit points that are very
 close to points where $\kappa$ has local dimension $s$: a single orbit point at distance $\delta$ from a heavy point

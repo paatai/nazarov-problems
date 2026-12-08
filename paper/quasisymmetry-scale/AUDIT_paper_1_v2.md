@@ -281,3 +281,48 @@ No result is stated as proved without verification or a complete proof in the pa
 - O2 (bibliography consistency). [Pi] could carry its issue number like [Al], [MP], [DF], [Na], [NPS]: in `main.tex` line 1177
   replace "J. Differential Equations \textbf{15} (1974), 541--550" by "J. Differential Equations \textbf{15} (1974), no.~3,
   541--550".
+
+## Re-review of version 2, revision 1
+
+Date: 2026-12-08. Revision: `main.tex` md5 ba78288bd008a1f1d3719bb80039b0c3 (1190 lines), `main.pdf` md5
+8592ac02a074bf792f73fe5448fa506b (28 pp.), against the audited draft of commit d746bf2 (`main.tex` 8980155f…). Read:
+`REVISIONS.md` ("Version 2, revision 1") and `STATUS.md`; not read: `AUDIT_paper_2_v2.md`. Scratch:
+`code_audit1_v2/rereview_r1_check.py` and its output.
+
+**Verdict: PASS.**
+
+- **Scope of the changes.** `git diff d746bf2 -- paper/quasisymmetry-scale/main.tex paper/quasisymmetry-scale/code/` changes
+  exactly five lines. In `main.tex` they are lines 1006 (Remark 10.10), 1133 (Appendix A(h), the paragraph after Table 2) and
+  1177 (the [Pi] entry). In `code/` they are line 114 of `jump_S.py` and line 1 of `jump_S_A1.5_output.txt`. Nothing else
+  changed: Table 2 and all statements, proofs, labels and constants are untouched. The extracted PDF text differs only in these
+  passages and in the resulting reflow of running heads, and the numbering of every statement is identical.
+- **My optional notes.** O1 is applied as worded: `1.71*e3/A` became `1.72*e3/A`, and the only output change is "(bound
+  8.899e-04)" → "(bound 8.951e-04)", which equals 1.72e^{−6.75}/2.25 = 8.95072·10⁻⁴. All other output lines are identical to my
+  own rerun. O2 is applied as worded ("\textbf{15} (1974), no.~3, 541--550").
+- **The other auditor's fix 1 (Appendix A(h)).** Correct. The new first sentence ("negative at the tabulated values
+  c ≤ j_{k,1} − 0.03 and positive at those with c ≥ j_{k,1} + 0.03") agrees with all 22 rows for k = 1, 2 of Table 2. The
+  boundaries are 3.80171/3.86171 and 5.10562/5.16562, and the rows inside them (3.82 for A = 1.5; 3.82, 3.83, 5.12 and 5.16 for
+  A = 2.5) carry no claim. The k = 1 sign change in (3.82, 3.83) is indeed "just below j_{1,1} ≈ 3.8317", and j_{2,1} = 5.13562
+  lies in (5.12, 5.16). On the rim at c = 3.83 and n = 2000, F_{2000,1}(sin²(3.83/4000)) = 1.5742·10⁻⁴, so with |Im ζ₁| ≤ ρ = 3
+  the background has |b| ≤ 9.45·10⁻⁴ < 10⁻³. The entries +0.0072 (c = 3.82, A = 1.5) and +0.0018 (c = 3.83, A = 2.5) are below
+  j_{1,1} and within max|u − b| (0.1036, resp. 0.0334) of 0, so calling them unresolved is right. The paragraph remains
+  evidence only and no constant changed.
+- **The other auditor's fix 2 (Remark 10.10).** Correct. With K = c ∈ (j_{0,1}, j_{1,1}), V = D(0, c) ∩ ℝ (relatively closed,
+  null) and M_n = ρ_n, the example satisfies every other hypothesis of Proposition 10.8. The measure of {F_n > 0} tends to 0,
+  F_n → b₁ locally uniformly on B_K∖V, and b₁ = −(4/c)(J₁(|Y|)/|Y|)|Im Y| lies in C(B_K) ∩ C²(B_K∖V) (it is real analytic on
+  each half-disc) with Δb₁ + b₁ = 0 on B_K∖V. Yet b₁ ≢ 0. So the hypothesis "b ∈ C²(B_K) with Δb + b = 0 on B_K" indeed cannot
+  be weakened in the stated way. The new sentence is more precise than the old one, and the statement of Proposition 10.8 is
+  unchanged.
+- **Correction to my first-round report (§2, item 9).** Three of my checks there were wrong, all on evidence-only sentences of
+  Appendix A(h) that fix 1 now corrects. First, I wrote "[3.82, 3.83] ∋ j_{1,1} = 3.8317", but j_{1,1} = 3.83171 > 3.83. Second,
+  I did not notice that the positive entry +0.0018 at c = 3.83 < j_{1,1} contradicted the old "negative below the Bessel zero".
+  Third, I accepted "about −0.002" for the rim background, but my estimate used the limit Λ₁(3.83) = 3.59·10⁻⁴ instead of
+  F_{2000,1} = 1.57·10⁻⁴. My first-round findings on the mathematics are unaffected.
+- **Compilation.** In a /tmp copy, four pdflatex passes exit 0. Passes 3 and 4 have no warnings and the log has no over- or
+  underfull boxes. The result has 28 pages and 590848 bytes. With SOURCE_DATE_EPOCH = 1796738813 (the shipped CreationDate,
+  2026-12-08 14:06:53 UTC) and FORCE_SOURCE_DATE=1 the rebuild is byte-identical to `main.pdf` (md5 8592ac02…).
+- **md5 values in STATUS.md.** All match the files: `main.tex` ba78288b…, `main.pdf` 8592ac02…, `jump_S.py` d4c37c4b…
+  (1e946ef0… before), `jump_S_A1.5_output.txt` f6428187… (15c20cae… before), and `sign_check.py` 7f683a24… and `kinked_sign.py`
+  3fe02f9a… (unchanged). The md5 recorded for my first-round report (95d8071c…) is also correct.
+- **Author line, metadata, acknowledgment, writing rule.** None changed. The PDF Author is "Curated by Paata Ivanisvili" and
+  Creator and Producer are empty. The required acknowledgment line is still the only such mention in `main.tex`.

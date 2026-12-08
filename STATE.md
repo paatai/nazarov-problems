@@ -17,7 +17,7 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), density-zero-spectrum (15), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2), intersection-twisted (17),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
-nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (14), rademacher-exponent (16), random-sparse-zygmund (18), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), schwartz-interpolation (20), semi-one-sided (21, version 2),
+nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2), rademacher-exponent (16), random-sparse-zygmund (18), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), schwartz-interpolation (20), semi-one-sided (21, version 2),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 
 ## Papers in progress
@@ -161,8 +161,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   error, VALID WITH FIXES (F1: n > c/√6 in Lemma 5.2 / Prop. 5.3; F2: one step of Cor. D; F3: S odd; F4: Cor. 5.4(ii) gaps > π; F5–F8 wording,
   code comment); main results new AFAWCT, Lemma 5.1 = Barta (known). **VERIFIED (second pass).** Paper version 2 drafted (05:37 PT;
   28 pp.; md5 8980155f… / 62a90388…; v1 = commit 44ccab1); v2 paper audit 2 (05:59 PT): PASS WITH FIXES (appendix A(h) wording about j_{1,1}; Remark 10.10 wording); audit 1 (06:03 PT): PASS
-  (two optional notes). Revision 1 done (06:11 PT; md5 ba78288b… / 8592ac02…; audited draft = commit d746bf2); confirmations by both v2
-  auditors running. Sheet sync for the second passes of N069, N083, N134, N140: DONE (04:33 PT; PDFs rebuilt).
+  (two optional notes). Revision 1 done (06:11 PT; md5 ba78288b… / 8592ac02…; audited draft = commit d746bf2); both confirmations PASS →
+  **paper version 2 FINAL** (06:16 PT; 28 pp.). Sheet sync for the second passes of N069, N083, N134, N140: DONE (04:33 PT; PDFs rebuilt).
 - hinf-large (N140): constructor B done (02:10 PT; unaudited): exponent 2, C_*(β) ≤ 27.1β^{−2}; real-part form exactly of order β^{−2}
   (lower bound 0.675β^{−2} − 0.451). Blind B (02:38 PT): E1–E4 VALID, even K = π√6 ≈ 7.7 (Euler–Lagrange L² identity; constructor's
   27.09 not reproduced). Hostile B (02:45 PT): Thm B.3 VALID (27.0848 recomputed; credits to Nazarov's L^p functional); exponent 2 new

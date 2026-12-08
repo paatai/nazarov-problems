@@ -239,3 +239,34 @@ locally uniformly on B_K∖V.
 - `bg_zero.py`: the finite-n zeros of the k = 1, 2 backgrounds and the rim background values used in fix 1.
 
 Status: COMPLETE.
+
+## Re-review of version 2, revision 1
+
+**Verdict: PASS.**
+
+Audited draft: commit d746bf2 (main.tex md5 8980155f…). Revision: main.tex md5 ba78288bd008a1f1d3719bb80039b0c3
+(1190 lines) and main.pdf md5 8592ac02a074bf792f73fe5448fa506b (28 pp.). `AUDIT_paper_1_v2.md` was not read.
+
+- **Scope of the changes.** `git diff d746bf2 -- paper/quasisymmetry-scale/main.tex paper/quasisymmetry-scale/code/`
+  touches three lines of main.tex (1006, 1133, 1177), one line of `code/jump_S.py` and one line of
+  `code/jump_S_A1.5_output.txt`. No statement, proof, constant, table entry, author line or acknowledgment line changed.
+- **Fix 1 (Appendix A(h), line 1133).** Applied exactly. The replacement text of §12 occurs verbatim once, the old text
+  is gone, and the paragraph continues unchanged with "For $k=1$, $\rho=3$ and $c$ near $j_{1,1}$, …".
+- **Fix 2 (Remark 10.10, line 1006).** Applied exactly. The replacement text of §12 occurs verbatim once, the old text is
+  gone, and the surrounding sentences are unchanged.
+- **[Pi] (line 1177).** "J. Differential Equations 15 (1974), no. 3, 541–550" is correct: Crossref metadata for
+  doi:10.1016/0022-0396(74)90072-2 gives volume 15, issue 3, pages 541–550, 1974.
+- **`code/jump_S.py` and its output.** The printed reference bound for ‖g‖₁ is now `1.72*e3/A` = 1.72e^{−3A²}/A², the
+  constant of (6.8). At A = 1.5 this is 8.951×10⁻⁴, as printed; the measured 3.573×10⁻⁵ is far below it, and main.tex
+  does not quote the number.
+  - I re-ran `python3 jump_S.py 1.5 0.01` in a /tmp copy. Its stdout is byte-identical to the committed
+    `jump_S_A1.5_output.txt`.
+  - The run also writes NumPy divide-by-zero warnings to stderr. They come from the scalar branch of the cut-off `chi`
+    at the layer boundary, where the affected values are discarded; that code is unchanged since d746bf2, and the
+    warnings do not affect any printed value.
+- **Build.** A fresh /tmp copy of main.tex compiled with four pdflatex passes:
+  - exit 0, with no warnings, undefined references, or over- or underfull boxes;
+  - 28 pages and 590848 bytes, with Author "Curated by Paata Ivanisvili" and empty Creator and Producer;
+  - `pdftotext -layout` output byte-identical to that of the committed main.pdf.
+- **STATUS.md.** The recorded md5 values match the files: main.tex ba78288b…, main.pdf 8592ac02…, `jump_S.py`
+  d4c37c4b…, and `jump_S_A1.5_output.txt` f6428187….

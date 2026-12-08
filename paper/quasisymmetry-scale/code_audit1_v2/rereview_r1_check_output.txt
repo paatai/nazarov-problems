@@ -1,0 +1,29 @@
+j11 = 3.83170597  j11-0.03 = 3.801706  j11+0.03 = 3.861706
+j21 = 5.135622302  j21-0.03 = 5.1056223  j21+0.03 = 5.1656223
+k=1 n=600 c=2.00 max u=-1.8717: claim negative: OK
+k=1 n=600 c=3.00 max u=-0.7376: claim negative: OK
+k=1 n=600 c=3.50 max u=-0.2496: claim negative: OK
+k=1 n=600 c=3.75 max u=-0.0455: claim negative: OK
+k=1 n=600 c=3.82 max u=+0.0072: no claim (within 0.03 of j_k1)
+k=1 n=600 c=4.00 max u=+0.1849: claim positive: OK
+k=1 n=600 c=4.30 max u=+0.4847: claim positive: OK
+k=1 n=2000 c=3.50 max u=-0.2523: claim negative: OK
+k=1 n=2000 c=3.80 max u=-0.0190: claim negative: OK
+k=1 n=2000 c=3.82 max u=-0.0051: no claim (within 0.03 of j_k1)
+k=1 n=2000 c=3.83 max u=+0.0018: no claim (within 0.03 of j_k1)
+k=1 n=2000 c=3.90 max u=+0.0817: claim positive: OK
+k=2 n=600 c=4.00 max u=-2.9082: claim negative: OK
+k=2 n=600 c=5.00 max u=-0.3004: claim negative: OK
+k=2 n=600 c=5.10 max u=-0.1252: claim negative: OK
+k=2 n=600 c=5.20 max u=+0.0450: claim positive: OK
+k=2 n=600 c=5.40 max u=+0.3330: claim positive: OK
+k=2 n=600 c=5.80 max u=+0.7136: claim positive: OK
+k=2 n=2000 c=4.80 max u=-0.6676: claim negative: OK
+k=2 n=2000 c=5.12 max u=-0.0472: no claim (within 0.03 of j_k1)
+k=2 n=2000 c=5.16 max u=+0.0235: no claim (within 0.03 of j_k1)
+k=2 n=2000 c=5.25 max u=+0.1769: claim positive: OK
+first sentence consistent with Table 2: True
+3.82 < 3.83 < j11: True ; j21 in (5.12, 5.16): True
+n=2000, c=3.83: F_(n,1)(sin^2(c/2n)) = 0.000157418;  rim |b| <= 2*rho*F = 0.000944509 (rho = 3);  limit Lambda_1(c) = 0.000358876
+n=600, c=3.82: F_(n,1)(sin^2(c/2n)) = 0.00179792;  rim |b| <= 2*rho*F = 0.0107875 (rho = 3);  limit Lambda_1(c) = 0.00247215
+1.72*exp(-6.75)/1.5^2 = 0.000895072

@@ -461,13 +461,18 @@ Sixteen items (twelve in version 1). New, each checked against zbMATH and, where
 | Version | Files | Paper audit 1 | Paper audit 2 | Status |
 |---|---|---|---|---|
 | Version 2 | `main.tex` 8980155f…, `main.pdf` 62a90388…, 28 pp. | PASS (`AUDIT_paper_1_v2.md`): no required fixes; optional notes O1 (reference constant printed by `jump_S.py`) and O2 (issue number of [Pi]) | PASS WITH FIXES (`AUDIT_paper_2_v2.md`): the mathematics of version 2 is correct; two required wording fixes (Appendix A(h), paragraph after Table 2; Remark 10.10) | required fixes and notes O1, O2 applied in revision 1 |
-| Version 2, revision 1 (`REVISIONS.md`) | `main.tex` ba78288b…, `main.pdf` 8592ac02…, 28 pp. | pending | pending | awaiting confirmation |
+| Version 2, revision 1 (`REVISIONS.md`) | `main.tex` ba78288b…, `main.pdf` 8592ac02…, 28 pp. | PASS (re-review in `AUDIT_paper_1_v2.md`: only the five listed lines changed; byte-identical pinned rebuild; md5 match) | PASS (re-review in `AUDIT_paper_2_v2.md`: both fixes verbatim; `jump_S.py` output reproduced; clean build) | **FINAL** |
 
 The optional suggestions of audit 2 (§13: the wording of the abstract; the word "roughly" in Appendix A(h), which the auditor
 says needs no change) are not applied; see `REVISIONS.md`.
 
 ## Version 2: status
-**Version 2: awaiting confirmation of revision 1 by both paper auditors** (revision 1 finished 2026-12-08 14:10 UTC by the
+**Version 2 FINAL** (passed two independent paper audits; both confirmations of revision 1 PASS on `main.tex` md5 ba78288b…, `main.pdf`
+md5 8592ac02…, 28 pp.). Credit as recorded in `targets/quasisymmetry-scale/AUDIT.md` (second pass): Theorems B, B_k, Corollaries C, D new as far as we can
+tell; question (b) and its refined form (b_c) answered for every c > 0; question (a) with a fixed constant beyond the wavelength scale open (N083 PARTIAL).
+Marked final 2026-12-08 06:16 PT. Version 2 replaces version 1 as the paper of N083.
+
+(History) **Version 2: awaiting confirmation of revision 1 by both paper auditors** (revision 1 finished 2026-12-08 14:10 UTC by the
 system clock; the writer performed no git operations).
 
 (History) Version 2: awaiting two independent paper audits (version 2 finished 13:34 UTC); audit 1 returned PASS, audit 2 PASS

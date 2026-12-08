@@ -152,7 +152,7 @@ So, for planar measures with Gaussian growth, the failure of the expectation is 
 \subsection{Relation to earlier work}
 For $\varphi=\one_{[0,1)}$, that is, for symmetric measures, Theorem~\ref{thm:A} is due to Mattila: it is Exercise~2 of Chapter~20 of \cite{Ma1}, and it is obtained in the proof of \cite[Lemma~3.6]{Ma2}. For general $\varphi\in\fF$ we did not find it in the literature, but the proof is routine; we give an elementary one, without Fourier analysis or growth conditions. Mattila \cite{Ma2} described the non-atomic symmetric measures in the plane, and Mattila and Preiss \cite{MP} showed that symmetric measures in $\R^n$ with comparable lower and upper density bounds are flat; see \cite[Theorem~20.9]{Ma1}. Villa \cite{Vi} studied measures in the plane that are symmetric with respect to more general kernels. Jaye and Nazarov \cite[Proposition~9.1 and the remark after it]{JN} showed that the measures in $\cJ_d$, written without the condition $E\cap V=\{0\}$, are exactly the measures $\mu$ for which $\int\psi(x-y)\dd\mu(y)$ is constant on $\supp\mu$ for every odd Lipschitz function $\psi$ with compact support. The kernels $(x-y)\varphi(|x-y|/t)$ are odd, which makes the expectation of \cite{JNT} natural; Theorem~\ref{thm:B} shows that the radial ones do not suffice.
 
-Theorem~\ref{thm:C} is, as far as we know, new; it is a short consequence of Titchmarsh's convolution theorem \cite{Ti}, in the form of the theorem of supports \cite[Theorem~4.3.3]{Ho}. The planar examples behind Theorem~\ref{thm:B} are elementary and, as far as we can tell, new: we found no statement connecting the honeycomb or the three-coset lattices with symmetric measures. That every vertex of the honeycomb is in equilibrium under every radial pair interaction is folklore. In odd dimensions $n\ge3$, discrete symmetric measures outside $\cJ_n$ also follow from the work of Coulangeon and Schürmann \cite{CS} on energy-critical periodic sets: by \cite[Proposition~6.1 and Theorem~4.3]{CS}, the periodic set $\mathsf D_n^+$ (the diamond packing for $n=3$) has a balanced shell about each of its points at every radius, and its counting measure is not in $\cJ_n$ when $n$ is odd (Remark~\ref{rem:CS}). This connection is not made in \cite{CS}. The examples without atoms for $d\ge3$ are products of the planar ones with Lebesgue measure.
+Theorem~\ref{thm:C} is, as far as we know, new; it is a short consequence of Titchmarsh's convolution theorem \cite{Ti}, in the form of the theorem of supports \cite[Theorem~4.3.3]{Ho}. The planar examples behind Theorem~\ref{thm:B} are elementary and, as far as we can tell, new: we found no statement connecting the honeycomb or the three-coset lattices with symmetric measures. That every vertex of the honeycomb is in equilibrium under every radial pair interaction is folklore. In odd dimensions $n\ge3$, the periodic set $\mathsf D_n^+$ studied by Coulangeon and Schürmann \cite{CS} in connection with energy-critical periodic sets (the diamond structure for $n=3$) gives further discrete examples outside $\cJ_n$: its shells about each of its points are balanced, indeed spherical $3$-designs \cite[Proposition~6.1]{CS}, and its counting measure is not in $\cJ_n$ (Remark~\ref{rem:CS}). Symmetric measures are not discussed in \cite{CS}. The examples without atoms for $d\ge3$ are products of the planar ones with Lebesgue measure.
 
 Lemma~\ref{lem:open} (open pieces of the support carry a multiple of Lebesgue measure) is, as far as we know, new but routine. For symmetric measures the global case $R=\infty$ of Lemma~\ref{lem:halfspace} is \cite[Chapter~20, Exercise~3]{Ma1}, and Lemma~\ref{lem:bounded} follows from it; for $\varphi\in\fF$ these lemmas are routine, as are Lemma~\ref{lem:segment} (compare \cite[Chapter~20, Exercise~4]{Ma1}) and Lemma~\ref{lem:product}. Theorem~\ref{thm:D} is a routine consequence of \cite[Lemma~4.4]{JNT}, and Corollary~\ref{cor:AD} is known in substance for symmetric measures \cite{MP}, \cite[Theorem~20.9]{Ma1}. Theorem~\ref{thm:E} is, as far as we know, new; it is our main new technical result.
 
@@ -381,6 +381,357 @@ By Lemma~\ref{lem:product}, $\nu$ is $\tilde\varphi$-symmetric on $V^\perp$ with
 \end{proof}
 
 \begin{remark}[which scales are used]\label{rem:scales}
-The proof of Theorem~\ref{thm:A} uses all $t>0$ in Corollary~\ref{cor:contact}(i), the scales with $bt<r_+(x)$ in Corollary~\ref{cor:contact}(ii), the scales with $\ell<bt<2\ell$ in Proposition~\ref{prop:gap}, and $t\to0$ in Proposition~\ref{prop:full}. Small scales alone do not suffice: if $T>0$ and the points of a set $S\subset\R$ have mutual distances larger than $bT$, then every measure $\sum_{s\in S}w_s\delta_s$ satisfies $H_\mu(x,t)=0$ for all $x\in S$ and $t\in(0,T]$, because $\bar B(x,bt)\cap S=\{x\}$; an example is $\delta_0+2\delta_{2bT}$, which is not in the list of Theorem~\ref{thm:A}. Whether large scales alone suffice is Problem~\ref{prob:large}. Corollary~\ref{cor:contact}(i) holds under the large-scale hypothesis, since its proof uses arbitrarily large $t$.
+The proof of Theorem~\ref{thm:A} uses all $t>0$ in Corollary~\ref{cor:contact}(i), the scales with $bt<r_+(x)$ in Corollary~\ref{cor:contact}(ii), the scales with $\ell<bt<2\ell$ in Proposition~\ref{prop:gap}, and $t\to0$ in Proposition~\ref{prop:full}. Small scales alone do not suffice: if $T>0$ and the points of a set $S\subset\R$ have mutual distances larger than $bT$, then every measure $\sum_{s\in S}w_s\delta_s$ satisfies $H_\mu(x,t)=0$ for all $x\in S$ and $t\in(0,T]$, because $\bar B(x,bt)\cap S=\{x\}$; an example is $\delta_0+2\delta_{2bT}$, which is not in the list of Theorem~\ref{thm:A}. Whether large scales alone suffice is Problem~\ref{prob:large}; the conclusion of Corollary~\ref{cor:contact}(i) survives if $H_\mu(x,t)=0$ is assumed only for $x\in S$ and $t\ge T$, since its proof uses only arbitrarily large $t$.
 \end{remark}
+
+\section{Isolated points and discrete measures}\label{sec:discrete}
+
+We use Titchmarsh's convolution theorem \cite{Ti} in the following form, where $\mathcal E'(\R^n)$ is the space of distributions with compact support and $\ch$ denotes the convex hull.
+
+\begin{theorem}[{\cite[Theorem~4.3.3]{Ho}}]\label{thm:supports}
+If $u,v\in\mathcal E'(\R^n)$, then $\ch\supp(u*v)=\ch\supp u+\ch\supp v$.
+\end{theorem}
+
+For $n=1$ and $u,v\ne0$ this says that $u*v\ne0$ and $\min\supp(u*v)=\min\supp u+\min\supp v$.
+
+\begin{lemma}[one-sided Titchmarsh lemma]\label{lem:titchmarsh}
+Let $f\colon\R\to\R$ be a bounded Borel function with $f=0$ on $(-\infty,0)$ such that, for every $\delta>0$, $f\ne0$ on a subset of $(0,\delta)$ of positive Lebesgue measure. Let $g$ be a real-valued function on the bounded Borel subsets of $[0,\infty)$ whose restriction to the Borel subsets of $[0,T]$ is a finite signed measure for every $T>0$. If $\int_{[0,\tau]}f(\tau-s)\dd g(s)=0$ for every $\tau\ge0$, then $g=0$.
+\end{lemma}
+
+\begin{proof}
+Suppose $g\ne0$, and let $s_0\ge0$ be the infimum of the numbers $s$ such that $g$ does not vanish on the Borel subsets of $[0,s]$. Fix $T>s_0$, let $u=f\one_{[0,T]}$, regarded as a distribution, and let $v$ be the restriction of $g$ to $[0,T]$. Then $u,v\in\mathcal E'(\R)$, $\min\supp u=0$ by the hypothesis on $f$, and $\min\supp v=s_0$. For $0\le\tau\le T$,
+\[
+(u*v)(\tau)=\int_{[0,\tau]}f(\tau-s)\dd g(s)=0,
+\]
+and $(u*v)(\tau)=0$ for $\tau<0$. So $u*v$ vanishes on $(-\infty,T]$, while Theorem~\ref{thm:supports} gives $u*v\ne0$ and $\min\supp(u*v)=s_0<T$. This contradiction proves $g=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:T}
+Let $\varphi\in\fF$, let $\mu$ be a measure on $\R^d$, and let $x\in\R^d$ satisfy $H_\mu(x,t)=0$ for all $t>0$. If $\eps>0$ and $\int_{B(x,r)}(x-y)\dd\mu(y)=0$ for all $r\in(0,\eps]$, then $x\in\Sym(\mu)$.
+\end{proposition}
+
+\begin{proof}
+Let $b=b_\varphi$. By Lemma~\ref{lem:shell}(c), $\rho_x$ vanishes on the Borel subsets of $(0,\eps)$. Fix a coordinate $i$, let $g$ be the image of the restriction of $\rho_x^{(i)}$ to $[\eps,\infty)$ under $r\mapsto\log(r/\eps)$, and put $f(\sigma)=\varphi(be^{-\sigma})$ for $\sigma\in\R$. Then $g$ is as in Lemma~\ref{lem:titchmarsh} by Lemma~\ref{lem:shell}(a), $f$ is bounded and Borel, $f=0$ on $(-\infty,0)$ because $\varphi=0$ on $(b,\infty)$, and $f>0$ on $(0,\infty)$ because $\varphi>0$ on $[0,b)$. For $\tau\ge0$ let $t=(\eps/b)e^\tau$. If $r=\eps e^s$, then $\varphi(r/t)=\varphi(be^{s-\tau})=f(\tau-s)$, so Lemma~\ref{lem:shell}(b) gives
+\[
+0=H_\mu(x,t)_i=\int_{[\eps,\infty)}\varphi(r/t)\dd\rho_x^{(i)}(r)=\int_{[0,\tau]}f(\tau-s)\dd g(s).
+\]
+By Lemma~\ref{lem:titchmarsh}, $g=0$. Hence $\rho_x=0$, and $x\in\Sym(\mu)$ by Lemma~\ref{lem:shell}(d).
+\end{proof}
+
+\begin{corollary}\label{cor:isolated}
+Let $\varphi\in\fF$ and let $\mu$ be $\varphi$-symmetric. Every isolated point of $\supp\mu$ is a symmetric point of $\mu$.
+\end{corollary}
+
+\begin{proof}
+If $B(x,\eps)\cap\supp\mu=\{x\}$, then $\mu(B(x,\eps)\setminus\{x\})=0$, so $\int_{B(x,r)}(x-y)\dd\mu(y)=0$ for $r\le\eps$, and Proposition~\ref{prop:T} applies.
+\end{proof}
+
+\begin{corollary}\label{cor:discrete}
+Let $S\subset\R^d$ be a set with only finitely many points in each bounded set, let $w_s>0$ for $s\in S$, and let $\mu=\sum_{s\in S}w_s\delta_s$. Then $\mu$ is a measure with $\supp\mu=S$, and the following are equivalent:
+\begin{enumerate}
+\item[(a)] $\mu$ is $\varphi$-symmetric for some $\varphi\in\fF$;
+\item[(b)] $\mu$ is $\varphi$-symmetric for every bounded Borel function $\varphi\colon[0,\infty)\to\R$ with bounded support;
+\item[(c)] $\mu$ is symmetric;
+\item[(d)] $\sum_{s\in S,\,|s-x|=r}w_s(x-s)=0$ for every $x\in S$ and $r>0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The first assertion is clear, and every point of $S$ is isolated in $S$. For $x\in S$, $\rho_x=\sum_{s\in S\setminus\{x\}}w_s(x-s)\delta_{|x-s|}$, with finitely many terms in each interval $(0,R]$, so (c) and (d) are equivalent by Lemma~\ref{lem:shell}(d). Further, (c) implies (b) by Lemma~\ref{lem:shell}, (b) implies (a) trivially, and (a) implies (c) by Corollary~\ref{cor:isolated}. For such $\mu$ the implication from (a) to (d) also has an elementary proof: if $0<r_1<r_2<\cdots$ are the values of $|s-x|$, $s\in S\setminus\{x\}$, and $v_j=\rho_x(\{r_j\})$, then $H_\mu(x,t)=\sum_j\varphi(r_j/t)v_j$; if $v_1=\dots=v_{j-1}=0$, then choosing $t$ with $r_j<bt<r_{j+1}$ leaves only the term $\varphi(r_j/t)v_j$ with $\varphi(r_j/t)>0$, so $v_j=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:C}}]
+The first assertion is Proposition~\ref{prop:T}; for the parenthetical case note that $\int_{B(x,r)}(x-y)\dd\mu(y)=0$ for $r\le\eps$ if $\mu(B(x,\eps)\setminus\{x\})=0$. Part (a) is Corollary~\ref{cor:isolated}, and part (b) is contained in Corollary~\ref{cor:discrete}.
+\end{proof}
+
+\begin{remark}[the hypothesis on $(0,\eps{]}$]\label{rem:eps}
+For general $\varphi\in\fF$, the hypothesis on $(0,\eps]$ in Proposition~\ref{prop:T} cannot be dropped. Let $\varphi_*=\one_{[0,1)}+\frac14\one_{[0,2)}\in\fF$ (with $b=2$), $\gamma=\pi/\log2$, and let $\mu$ be the measure on $\R$ with density $1$ on $(0,\infty)$ and $1+\cos(\gamma\log|y|)$ on $(-\infty,0)$. Then $0\in\supp\mu$, and for $t>0$
+\[
+H_\mu(0,t)=\int_0^{2t}r\,\varphi_*(r/t)\cos(\gamma\log r)\dd r=\Re\Bigl(t^{2+i\gamma}\int_0^2u^{1+i\gamma}\varphi_*(u)\dd u\Bigr)=\Re\Bigl(t^{2+i\gamma}\,\frac{1+2^{i\gamma}}{2+i\gamma}\Bigr)=0,
+\]
+because $2^{i\gamma}=e^{i\pi}=-1$. But $\int_{B(0,r)}(0-y)\dd\mu(y)=\int_0^rs\cos(\gamma\log s)\dd s=\Re\bigl(r^{2+i\gamma}/(2+i\gamma)\bigr)$, which is not identically zero; so $0$ is not a symmetric point. (Of course this $\mu$ is not $\varphi_*$-symmetric.) For $\varphi=\one_{[0,1)}$ the hypothesis on $(0,\eps]$ is superfluous, by definition.
+\end{remark}
+
+\section{The honeycomb and the three-coset lattices}\label{sec:honeycomb}
+
+Let $\omega_1=(1,0)$, $\omega_2=(\frac12,\frac{\sqrt3}2)$, $A=\Z\omega_1+\Z\omega_2$, $v=(\omega_1+\omega_2)/3$, and let $R$ be the rotation of $\R^2$ about $0$ by the angle $2\pi/3$. For $j\in\Z$ put $C_j=A+jv$; since $3v\in A$, $C_j$ depends only on $j$ modulo $3$. Let $A^\sharp=C_0\cup C_1\cup C_2$.
+
+\begin{lemma}\label{lem:rot}
+\begin{enumerate}
+\item[(a)] $RA=A$ and $Rv=v-\omega_1$. The set $A^\sharp=\Z v+\Z Rv$ is a triangular lattice with minimal distance $3^{-1/2}$, and $C_0$, $C_1$, $C_2$ are the three cosets of its sublattice $A$.
+\item[(b)] For $p\in A^\sharp$, the rotation $\Theta_p(y)=p+R(y-p)$ maps $C_j$ onto $C_j$ for each $j$.
+\item[(c)] $C_0\cup C_1$ is the vertex set of the regular hexagonal tiling of the plane with edge length $3^{-1/2}$, whose hexagons have their centres at the points of $C_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We have $R\omega_1=\omega_2-\omega_1$ and $R\omega_2=-\omega_1$, so $RA=A$ and $Rv=(\omega_2-2\omega_1)/3=v-\omega_1$. Hence $\Z v+\Z Rv=\Z v+\Z\omega_1$, which contains $\omega_2=3v-\omega_1$ and therefore equals $A+\Z v=A^\sharp$. Since $|v|=|Rv|=3^{-1/2}$ and the angle between $v$ and $Rv$ is $2\pi/3$, $A^\sharp$ is a triangular lattice with minimal distance $3^{-1/2}$. Its covolume is one third of that of $A$, so $A$ has index $3$ in $A^\sharp$, and $0,v,2v$ represent the three cosets.
+
+(b) Let $p\in C_i$ and $y\in C_j$. Then $y-p=a+(j-i)v$ with $a\in A$, and $R(y-p)=Ra-(j-i)\omega_1+(j-i)v\in C_{j-i}$, so $\Theta_p(y)\in C_i+C_{j-i}=C_j$. The same applies to $\Theta_p^{-1}=\Theta_p^2$, so $\Theta_p(C_j)=C_j$.
+
+(c) Each point $a\in C_0$ has the three points $a+v$, $a+Rv$, $a+R^2v$ of $C_1$ at distance $3^{-1/2}$, in directions $2\pi/3$ apart, and similarly each point of $C_1$ has three points of $C_0$ at distance $3^{-1/2}$. This is the standard description of the honeycomb as the union of two translates of a triangular lattice; the six points of $C_0\cup C_1$ nearest to a point of $C_2$ form a regular hexagon.
+\end{proof}
+
+For $w=(w_0,w_1,w_2)\in[0,\infty)^3\setminus\{0\}$ let
+\[
+\mu_w=\sum_{j=0}^2w_j\sum_{y\in C_j}\delta_y,\qquad S_w=\supp\mu_w=\bigcup\{C_j:w_j>0\}.
+\]
+We call $w$ \emph{exceptional} if $w_0=w_1=w_2$ or if exactly two of $w_0,w_1,w_2$ vanish. The counting measure $\mu_H$ on the vertex set of the honeycomb is $\mu_{(1,1,0)}$, and $(1,1,0)$ is not exceptional.
+
+\begin{proposition}\label{prop:Hsym}
+For every $w$, the measure $\mu_w$ is symmetric and $\varphi$-symmetric for every bounded Borel function $\varphi\colon[0,\infty)\to\R$ with bounded support, and $\mu_w(B(x,R))\le48\,(w_0+w_1+w_2)R^2$ for $x\in\R^2$ and $R\ge1$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:rot}(b), $(\Theta_p)_\#\mu_w=\mu_w$ for every $p\in A^\sharp$. Every point of $S_w\subset A^\sharp$ is fixed by the corresponding $\Theta_p$, whose linear part $R$ has no non-zero fixed vector. Lemma~\ref{lem:group}, applied to the group generated by the maps $\Theta_p$, $p\in A^\sharp$, gives the first assertion. The discs of radius $r_0=1/(2\sqrt3)$ about the points of $A^\sharp$ are disjoint, so $B(x,R)$ contains at most $(R+r_0)^2/r_0^2\le48R^2$ points of $A^\sharp$ when $R\ge1$.
+\end{proof}
+
+For $\mu_H$, Proposition~\ref{prop:Hsym} says that every vertex of the honeycomb is a symmetric point although the vertex set is not symmetric about any vertex: the reflection of a neighbour of a vertex in that vertex is the centre of a hexagon. The members of $\cJ_d$ are invariant under the point reflection in each point of their support (Lemma~\ref{lem:JNTform}(c)); the following lemmas make precise that $\mu_w$ is not of this kind unless $w$ is exceptional.
+
+\begin{lemma}\label{lem:atoms}
+Let $E\subset\R^d$ satisfy $2y-x\in E$ for $x,y\in E$, let $f\colon E\to[0,\infty)$ satisfy $f(2y-x)=f(x)$ for $x,y\in E$, and suppose that $\nu=\sum_{e\in E}f(e)\delta_e$ is locally finite. Then the set $P=\{e\in E:f(e)>0\}$ of atoms of $\nu$ satisfies $2y-x\in P$ and $\nu(\{2y-x\})=\nu(\{x\})$ for all $x,y\in P$.
+\end{lemma}
+
+\begin{proof}
+We have $\nu(\{e\})=f(e)$ for $e\in E$. For $x,y\in P$ we have $2y-x\in E$ and $f(2y-x)=f(x)>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:cosets}
+Let $w\in[0,\infty)^3\setminus\{0\}$, let $p\in\R^2$, and let $\nu=\mu_w(\cdot-p)$ be the translate of $\mu_w$ with atom set $P=S_w+p$. Then $2y-x\in P$ and $\nu(\{2y-x\})=\nu(\{x\})$ for all $x,y\in P$ if and only if $w$ is exceptional.
+\end{lemma}
+
+\begin{proof}
+The property is invariant under translations, so we may assume $p=0$. If $w_0=w_1=w_2$, then $S_w=A^\sharp$ is a group and all weights are equal. If only $w_j$ is positive, then $S_w=C_j$, and $2y-x\in C_{2j-j}=C_j$ for $x,y\in C_j$. Conversely, suppose the property holds and let $J=\{j:w_j>0\}$. If $J=\{i,j\}$ with $i\ne j$, let $k$ be the third index. Then $i+j+k\equiv0\pmod 3$, so for $y\in C_j$ and $x\in C_i$ we get $2y-x\in C_{2j-i}=C_k$, which is disjoint from $S_w$; this is impossible. If $J=\{0,1,2\}$, then $y\in C_0$ and $x\in C_1$ give $2y-x\in C_2$, so $w_2=w_1$, and $y\in C_1$ and $x\in C_0$ give $2y-x\in C_2$, so $w_2=w_0$. Hence $w$ is exceptional.
+\end{proof}
+
+\begin{lemma}\label{lem:countable}
+Let $\nu\ne0$ be a measure on $\R^d$ with countable support. If $\nu=\sum_{e\in E}f(e)\cH^k|_{V+e}$ for a $k$-dimensional linear subspace $V$, a set $E$ and a function $f\ge0$, then $k=0$.
+\end{lemma}
+
+\begin{proof}
+Since $\nu\ne0$, there is $e$ with $f(e)>0$. Then $\nu\ge f(e)\cH^k|_{V+e}$, so $V+e\subset\supp\nu$. As $\supp\nu$ is countable, $k=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:Hnot}
+Let $w\in[0,\infty)^3\setminus\{0\}$ be non-exceptional. Then no translate of $\mu_w$ can be written as $\sum_{e\in E}f(e)\cH^k|_{V+e}$ with $V$ a $k$-dimensional linear subspace, $E$ symmetric about each of its points and $f\colon E\to[0,\infty)$ symmetric. In particular, no translate of $\mu_w$ belongs to $\cJ_2$; this applies to $\mu_H$. If $w$ is exceptional, then $\mu_w$ is a translate of a member of $\cJ_2$.
+\end{proposition}
+
+\begin{proof}
+Suppose a translate $\nu$ of $\mu_w$ has such a representation. By Lemma~\ref{lem:countable}, $k=0$, so $\nu=\sum_{e\in E}f(e)\delta_e$. Lemma~\ref{lem:atoms} shows that the atom set $P$ of $\nu$ has the property of Lemma~\ref{lem:cosets}, so $w$ is exceptional. Conversely, if $w_0=w_1=w_2$, then $\mu_w\in\cJ_2$ with $k=0$, $E=A^\sharp$ and $f\equiv w_0$; if only $w_j$ is positive, then $\mu_w$ is the translate by $jv$ of $w_j\sum_{a\in A}\delta_a\in\cJ_2$.
+\end{proof}
+
+\begin{proposition}\label{prop:Hhigher}
+Let $d\ge3$, $n=d-2$, and write $\R^d=\R^2\times\R^n$. For $w\in[0,\infty)^3\setminus\{0\}$ let $\nu_1=\mu_w\otimes\sum_{z\in\Z^n}\delta_z$ and $\nu_2=\mu_w\otimes m_n$.
+\begin{enumerate}
+\item[(a)] $\nu_1$ and $\nu_2$ are symmetric and $\varphi$-symmetric for every bounded Borel function $\varphi\colon[0,\infty)\to\R$ with bounded support, and $\nu_i(B(x,R))\le C_wR^d$ for $x\in\R^d$ and $R\ge1$.
+\item[(b)] If $w$ is not exceptional, then no translate of $\nu_1$ can be written as in Proposition~\textup{\ref{prop:Hnot}}, and no translate of $\nu_2$ belongs to $\cJ_d$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $x=(x',x'')\in\supp\nu_i$, so $x'\in S_w$, and $x''\in\Z^n$ if $i=1$. The isometry $(y',y'')\mapsto(\Theta_{x'}(y'),2x''-y'')$ fixes $x$, preserves $\nu_i$ by Lemma~\ref{lem:rot}(b), and has linear part $R\oplus(-I_n)$, which has no non-zero fixed vector. Lemma~\ref{lem:group}, applied to the group generated by these isometries, gives the first assertion. The growth bound follows from Proposition~\ref{prop:Hsym}.
+
+(b) Let $\nu$ be the translate of $\nu_1$ by $p=(p',p'')$, and suppose it has a representation as in Proposition~\ref{prop:Hnot}. By Lemma~\ref{lem:countable}, $k=0$, and by Lemma~\ref{lem:atoms} the atom set $P=(S_w+p')\times(\Z^n+p'')$ satisfies $2y-x\in P$ and $\nu(\{2y-x\})=\nu(\{x\})$ for $x,y\in P$. Applying this to $x=(x'+p',p'')$ and $y=(y'+p',p'')$ with $x',y'\in S_w$, and noting that $\nu(\{(s+p',p'')\})=\mu_w(\{s\})$, we obtain the property of Lemma~\ref{lem:cosets} for $\mu_w$, so $w$ is exceptional.
+
+Now let $\nu$ be the translate of $\nu_2$ by $p=(p',p'')$, and suppose $\nu=\sum_{e\in E}f(e)\cH^k|_{V+e}\in\cJ_d$. Let $\pi\colon\R^d\to\R^2$ be the projection onto the first factor and $W=\{0\}\times\R^n=\ker\pi$. Then $\supp\nu=(S_w+p')\times\R^n$. Choose $e$ with $f(e)>0$. By Lemma~\ref{lem:JNTform}(b), $V+e\subset\supp\nu$, so the connected set $\pi(V+e)$ lies in the discrete set $S_w+p'$ and is a single point; hence $V\subset W$. If $k<n$, then $V+e$ would be an $\cH^n$-null subset of a single $n$-plane $\{s\}\times\R^n$, $s\in S_w+p'$, on which $\nu$ is a multiple of $\cH^n$, so $\nu(V+e)=0$; but $\nu(V+e)\ge f(e)\cH^k(V+e)>0$. So $V=W$. Next, $\pi$ is injective on $E$: if $\pi(e)=\pi(e')$, then $e-e'\in V$, so $2(e-e')\in E\cap V=\{0\}$ by Lemma~\ref{lem:JNTform}(a). For a Borel set $B\subset\R^2$, evaluating $\nu$ on $(B+p')\times(p''+[0,1]^n)$ gives
+\[
+\mu_w(B)=\sum_{e\in E,\ \pi(e)\in B+p'}f(e).
+\]
+Thus $\mu_w=\sum_{e'\in E'}f'(e')\delta_{e'}$ with $E'=\pi(E)-p'$ and $f'(\pi(e)-p')=f(e)$, which is well defined because $\pi$ is injective on $E$. Since $\pi$ is linear, $E'$ is symmetric about each of its points and $f'$ is symmetric. By Lemma~\ref{lem:atoms}, the atom set $S_w$ of $\mu_w$ has the property of Lemma~\ref{lem:cosets}, so $w$ is exceptional.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:B}}]
+For $d=2$ take $\mu=\mu_H=\mu_{(1,1,0)}$; then $0\in A=C_0\subset\supp\mu$, and Propositions~\ref{prop:Hsym} and~\ref{prop:Hnot} give the assertions. For $d\ge3$ take $\nu_1$ (purely atomic, with uniformly discrete support) or $\nu_2$ (without atoms) of Proposition~\ref{prop:Hhigher} with $w=(1,1,0)$; their supports contain $0$, and Proposition~\ref{prop:Hhigher} gives the assertions.
+\end{proof}
+
+\begin{remark}[the periodic set $\mathsf D_n^+$]\label{rem:CS}
+For $n\ge3$ let $\mathsf D_n=\{x\in\Z^n:x_1+\dots+x_n\text{ even}\}$, let $\mathbb 1=(1,\dots,1)$, and let $\mathsf D_n^+=\mathsf D_n\cup(\mathsf D_n+\frac12\mathbb 1)$, as in \cite[\S6]{CS}. For $n=3$ this is the vertex set of the diamond structure: $\mathsf D_3$ is the face-centred cubic lattice with cubic cell $[0,2]^3$, and $\frac12\mathbb 1$ is a quarter of the cell diagonal. Let $W$ be the group of linear maps that permute the coordinates and change an even number of signs (the Weyl group $W(\mathsf D_n)$ of \cite[\S6]{CS}). For $g\in W$ we have $g(\mathsf D_n)=\mathsf D_n$ and $g(\frac12\mathbb 1)-\frac12\mathbb 1\in\mathsf D_n$. Hence, for every $x\in\mathsf D_n^+$, the isometry $y\mapsto x+g(y-x)$ maps $\mathsf D_n^+$ onto itself: if $x\in\mathsf D_n$, then $\mathsf D_n^+-x=\mathsf D_n^+$, and if $x\in\mathsf D_n+\frac12\mathbb 1$, then $\mathsf D_n^+-x=\mathsf D_n\cup(\mathsf D_n-\frac12\mathbb 1)$, and both sets are $g$-invariant. Since $W$ has no non-zero fixed vector, Lemma~\ref{lem:group} shows that the counting measure on $\mathsf D_n^+$ is symmetric and $\varphi$-symmetric for every bounded Borel function $\varphi$ with bounded support. Equivalently (Corollary~\ref{cor:discrete}), all shells $\{y-x:y\in\mathsf D_n^+,\,|y-x|=r\}$, $x\in\mathsf D_n^+$, are balanced; Coulangeon and Schürmann show that they are even spherical $3$-designs \cite[Proposition~6.1]{CS}, and balanced shells are one of the two conditions in their characterization of periodic sets that are critical for all Gaussian energies \cite[Theorem~4.3]{CS}. If $n$ is odd, then $0,\frac12\mathbb 1\in\mathsf D_n^+$ but $\mathbb 1\notin\mathsf D_n^+$, and the same holds for every translate; so, by Lemmas~\ref{lem:atoms} and~\ref{lem:countable}, no translate of the counting measure on $\mathsf D_n^+$ can be written as in Proposition~\textup{\ref{prop:Hnot}}, and none belongs to $\cJ_n$. If $n$ is even, $\mathsf D_n^+$ is a lattice \cite[\S6]{CS}, and its counting measure belongs to $\cJ_n$.
+\end{remark}
+
+\section{Growth and the plane}\label{sec:growth}
+
+\subsection{Open pieces of the support}
+
+\begin{lemma}\label{lem:open}
+Let $\varphi\in\fF$, let $\mu$ be a measure on $\R^d$, let $x_0\in\R^d$, $r>0$ and $t_0>0$, and suppose that $H_\mu(x,t)=0$ for all $x\in B(x_0,r)$ and $t\in(0,t_0)$. Then $\mu|_{B(x_0,r)}=c\,m_d|_{B(x_0,r)}$ for a constant $c\ge0$. Consequently, if $\mu$ is $\varphi$-symmetric, then:
+\begin{enumerate}
+\item[(a)] if $U\subset\supp\mu$ is open and connected, then $\mu|_U=c\,m_d|_U$ with $c>0$; in particular, $\supp\mu=\R^d$ implies $\mu=c\,m_d$;
+\item[(b)] if $\supp\mu=P$ for an affine $k$-plane $P$, then $\mu=c\,\cH^k|_P$ with $c>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $b=b_\varphi$. Put $G(\rho)=\int_\rho^\infty s\varphi(s)\dd s$ for $\rho\ge0$. Then $G$ is non-increasing and Lipschitz, $G=0$ on $[b,\infty)$, and $G>0$ on $[0,b)$. Let $\Psi(z)=G(|z|)$ and
+\[
+\Psi_t(z)=t^2\Psi(z/t)=\int_{|z|}^\infty s\varphi(s/t)\dd s,\qquad F_t(x)=\int\Psi_t(x-y)\dd\mu(y).
+\]
+
+\emph{Step 1: $F_t$ is constant on $B(x_0,r)$ for $t<t_0$.} Let $x_1,x_2\in B(x_0,r)$, $e=x_2-x_1$ and $\gamma(s)=x_1+se$. Fix $y$, put $h(s)=|\gamma(s)-y|$ and $G_t(\rho)=\int_\rho^\infty\sigma\varphi(\sigma/t)\dd\sigma$, so that $\Psi_t(\gamma(s)-y)=G_t(h(s))$. The function $G_t$ is Lipschitz, and $G_t'(\rho)=-\rho\varphi(\rho/t)$ for $\rho$ outside a Lebesgue null set $N$. We claim that
+\begin{equation}\label{eq:chain}
+\frac{d}{ds}G_t(h(s))=-\varphi\bigl(h(s)/t\bigr)\langle\gamma(s)-y,e\rangle\qquad\text{for almost every }s\in(0,1).
+\end{equation}
+The function $h$ is smooth where it does not vanish, and it vanishes for at most one $s$; where $h\ne0$ we have $hh'=\langle\gamma-y,e\rangle$. On each open interval where $h'\ne0$, $h$ is a $C^1$ diffeomorphism, so $\{s:h'(s)\ne0,\ h(s)\in N\}$ is null, and at the other points with $h'(s)\ne0$ the chain rule gives \eqref{eq:chain}. If $h'(s)=0\ne h(s)$, then $|G_t(h(s+\eta))-G_t(h(s))|\le\mathrm{Lip}(G_t)\,|h(s+\eta)-h(s)|=o(\eta)$, so both sides of \eqref{eq:chain} vanish. Since $s\mapsto G_t(h(s))$ is Lipschitz, hence absolutely continuous,
+\[
+\Psi_t(x_2-y)-\Psi_t(x_1-y)=-\int_0^1\varphi\bigl(|\gamma(s)-y|/t\bigr)\langle\gamma(s)-y,e\rangle\dd s .
+\]
+The integrand is bounded by $\|\varphi\|_\infty bt|e|$ and vanishes unless $|\gamma(s)-y|\le bt$. By Fubini's theorem, $F_t(x_2)-F_t(x_1)=-\int_0^1\langle H_\mu(\gamma(s),t),e\rangle\dd s=0$, because $\gamma(s)\in B(x_0,r)$.
+
+\emph{Step 2: scaling.} With $\Psi_{(t)}(z)=t^{-d}\Psi(z/t)$ we have $F_t=t^{d+2}\,\Psi_{(t)}*\mu$. So there are constants $c(t)$ with $(\Psi_{(t)}*\mu)(x)=c(t)$ for $x\in B(x_0,r)$ and $t<t_0$.
+
+\emph{Step 3: differentiation.} Let $\mu=f\,m_d+\mu_s$ be the Lebesgue decomposition, and let $D(x)=\lim_{\rho\to0}\mu(B(x,\rho))/(\omega_d\rho^d)$ where the limit exists. By \cite[Theorem~2.12 and Lemma~2.13]{Ma1} (stated there for closed balls; the limits for open balls are the same), $D(x)=f(x)$ for $m_d$-almost every $x$, and $D(x)=\infty$ for $\mu_s$-almost every $x$.
+
+(a$'$) If $D(x)=\infty$, then $(\Psi_{(t)}*\mu)(x)\ge G(b/2)\,t^{-d}\mu(B(x,bt/2))\to\infty$ as $t\to0$, since $G$ is non-increasing and $G(b/2)>0$.
+
+(b$'$) If $D(x)=f(x)<\infty$, then $(\Psi_{(t)}*\mu)(x)\to f(x)\|\Psi\|_{L^1}$. Indeed, for $0<\lambda<G(0)$ the set $\{\Psi>\lambda\}$ is a ball $B(0,\varrho(\lambda))$ with $\varrho(\lambda)\le b$, because $G$ is continuous and non-increasing. By the layer cake formula,
+\[
+(\Psi_{(t)}*\mu)(x)=\int_0^{G(0)}t^{-d}\mu\bigl(B(x,t\varrho(\lambda))\bigr)\dd\lambda .
+\]
+For each $\lambda$ the integrand tends to $f(x)\omega_d\varrho(\lambda)^d$. Choose $s_0>0$ with $M_x=\sup_{0<s\le s_0}\mu(B(x,s))/s^d<\infty$; for $t\le s_0/b$ the integrand is at most $M_xb^d$. By dominated convergence the integral tends to $f(x)\int_0^{G(0)}m_d(\{\Psi>\lambda\})\dd\lambda=f(x)\|\Psi\|_{L^1}$.
+
+(c$'$) Since $m_d(B(x_0,r))>0$, some $x\in B(x_0,r)$ has $D(x)=f(x)<\infty$, so $c(t)\to L=f(x)\|\Psi\|_{L^1}<\infty$. If $\mu_s(B(x_0,r))>0$, some $x'\in B(x_0,r)$ has $D(x')=\infty$, and then $c(t)\to\infty$ by (a$'$), which is impossible. So $\mu_s(B(x_0,r))=0$, and by (b$'$) $f=L/\|\Psi\|_{L^1}$ almost everywhere on $B(x_0,r)$; note $\|\Psi\|_{L^1}>0$ because $\Psi>0$ on $B(0,b)$.
+
+For the consequences, let $\mu$ be $\varphi$-symmetric. (a) Each $x_0\in U$ has a ball $B(x_0,r)\subset U\subset\supp\mu$ on which $H_\mu(\cdot,t)=0$ for all $t$, so $\mu=c(x_0)m_d$ on $B(x_0,r)$. Overlapping balls give equal constants, so $c$ is locally constant, hence constant on $U$; it is positive because $\mu(U)>0$. (b) The case $k=0$ is trivial. For $k\ge1$ let $\iota\colon\R^k\to P$ be an affine isometry with linear part $\Lambda$, and $\nu=(\iota^{-1})_\#\mu$, which makes sense because $\mu$ is carried by $P$. Then $H_\mu(\iota(s),t)=\Lambda H_\nu(s,t)$, so $\nu$ is $\varphi$-symmetric with $\supp\nu=\R^k$, and $\nu=c\,m_k$ by (a). Hence $\mu=c\,\cH^k|_P$.
+\end{proof}
+
+\subsection{Half-spaces and segments}
+
+\begin{lemma}\label{lem:halfspace}
+Let $\varphi\in\fF$, let $\mu$ be $\varphi$-symmetric, $x\in S=\supp\mu$, let $n$ be a unit vector and $0<R\le\infty$. If $S\cap B(x,R)\subset\{y:\langle y-x,n\rangle\ge0\}$, then $S\cap B(x,R)\subset\{y:\langle y-x,n\rangle=0\}$.
+\end{lemma}
+
+\begin{proof}
+Let $b=b_\varphi$. For $bt<R$, $\mu$-almost every $y\in\bar B(x,bt)$ satisfies $\langle y-x,n\rangle\ge0$, because $\mu$ is carried by $S$. Lemma~\ref{lem:sign} gives $\mu(\{y\in B(x,bt):\langle y-x,n\rangle>0\})=0$. Letting $bt\uparrow R$, the open set $B(x,R)\cap\{\langle y-x,n\rangle>0\}$ is $\mu$-null, so it does not meet $S$.
+\end{proof}
+
+\begin{lemma}\label{lem:segment}
+Let $\varphi\in\fF$ and let $\mu$ be $\varphi$-symmetric on $\R^d$. Let $y\in S=\supp\mu$ be an accumulation point of $S$, let $\delta>0$, and suppose $S\cap B(y,\delta)\subset L$ for a line $L$ through $y$. Then $\mu|_{B(y,\delta/2)}=c\,\cH^1|_{L\cap B(y,\delta/2)}$ with $c>0$; in particular $L\cap B(y,\delta/2)\subset S$. Moreover $y\in\Sym(\mu)$.
+\end{lemma}
+
+\begin{proof}
+Let $b=b_\varphi$, write $L=\{y+se:s\in\R\}$ with $|e|=1$, let $S'=\{s\in(-\delta,\delta):y+se\in S\}$, which is relatively closed in $(-\delta,\delta)$ and has $0$ as an accumulation point, and let $\mu'$ be the measure on $(-\delta,\delta)$ with $\mu|_{B(y,\delta)}=(s\mapsto y+se)_\#\mu'$. If $s\in S'$, $|s|<\delta/2$ and $0<bt<\delta/2$, then $\bar B(y+se,bt)\subset B(y,\delta)$, so
+\begin{equation}\label{eq:seg}
+0=\langle H_\mu(y+se,t),e\rangle=\int(s-s')\varphi\bigl(|s-s'|/t\bigr)\dd\mu'(s').
+\end{equation}
+
+\emph{Step 1: local gaps.} Let $(\alpha,\beta)$ be a connected component of $(-\delta,\delta)\setminus S'$ with $\alpha\in S'$ and $|\alpha|<\delta/2$, and let $\ell=\beta-\alpha$. Then $S'\cap(\alpha-\min\{\ell,\delta/2\},\alpha)=\emptyset$, and the mirror statement holds at $\beta$ if $\beta\in S'$ and $|\beta|<\delta/2$. Indeed, for $0<bt<\min\{\ell,\delta/2\}$ we have $\mu'((\alpha,\alpha+bt])=0$, and \eqref{eq:seg} at $s=\alpha$ gives $\mu'((\alpha-bt,\alpha))=0$ as in the proof of Lemma~\ref{lem:contact}.
+
+\emph{Step 2: $(-\delta/2,\delta/2)\subset S'$.} Suppose $z\in(0,\delta/2)\setminus S'$, and let $(\alpha_0,\beta_0)$ be the component of $(-\delta,\delta)\setminus S'$ containing $z$, of length $\ell_0$. Since $0\in S'$, we have $0\le\alpha_0<\delta/2$ and $\alpha_0\in S'$. If $\alpha_0=0$, then Step~1 and $(0,\beta_0)\cap S'=\emptyset$ make $0$ isolated in $S'$, which is impossible; so $\alpha_0>0$. Inductively, let $(\alpha_j,\beta_j)$ be a component with $\alpha_j\in S'\cap(0,\delta/2)$ and length $\ell_j\ge\ell_0$. By Step~1, $(\alpha_j-\min\{\ell_j,\delta/2\},\alpha_j)$ does not meet $S'$; since it does not contain $0\in S'$, we get $\min\{\ell_j,\delta/2\}\le\alpha_j<\delta/2$, hence $\ell_j\le\alpha_j$. Let $(\alpha_{j+1},\alpha_j)$ be the component containing $(\alpha_j-\ell_j,\alpha_j)$. Then $\alpha_{j+1}\in S'$, $0\le\alpha_{j+1}\le\alpha_j-\ell_j$, its length is at least $\ell_j\ge\ell_0$, and $\alpha_{j+1}\ne0$ as before. We obtain $\alpha_0>\alpha_1>\dots>0$ with $\alpha_j-\alpha_{j+1}\ge\ell_0$ for all $j$, which is impossible. Hence $(0,\delta/2)\subset S'$, and symmetrically $(-\delta/2,0)\subset S'$.
+
+\emph{Step 3: density.} Let $\tilde\mu$ be $\mu'$ extended by $0$ to $\R$. If $|s_0|<\delta/2$ and $0<t<\delta/(2b)$, then $s_0\in S'$ by Step~2, $[s_0-bt,s_0+bt]\subset(-\delta,\delta)$, and \eqref{eq:seg} gives $H_{\tilde\mu}(s_0,t)=0$. Lemma~\ref{lem:open} with $d=1$, $x_0=0$, $r=\delta/2$ and $t_0=\delta/(2b)$ gives $\tilde\mu=c\,m_1$ on $(-\delta/2,\delta/2)$, and $c>0$ because $0\in\supp\tilde\mu$. Hence $\mu|_{B(y,\delta/2)}=c\,\cH^1|_{L\cap B(y,\delta/2)}$.
+
+\emph{Step 4: symmetry.} For Borel sets $A\subset(0,\delta/2)$ we get $\rho_y(A)=c\int_{\{|s|\in A\}}(-s)e\dd s=0$. Since $H_\mu(y,t)=0$ for all $t>0$, Proposition~\ref{prop:T} gives $y\in\Sym(\mu)$.
+\end{proof}
+
+The last step needs the global Proposition~\ref{prop:T}: the local picture only shows that $\rho_y$ vanishes on $(0,\delta/2)$.
+
+\subsection{Proof of Theorem~\ref{thm:D}}
+
+For $x\in\R^d$ and $r>0$ let $\cI_\mu(B(x,r))=\int\varphi(|x-y|/r)\dd\mu(y)$, as in \cite[\S2]{JNT}. We use the maximal growth lemma \cite[Lemma~4.4]{JNT}: \emph{if $\varphi$ is admissible and $\mu$ is a $\varphi$-symmetric measure with $0\in\supp\mu$ whose support spans a linear subspace of dimension $k$, then $\liminf_{R\to\infty}\cI_\mu(B(0,R))/R^{k-\eps}=\infty$ for every $\eps>0$.} Its statement contains no growth hypothesis, and neither does its proof, which uses \cite[Lemmas~4.2 and~4.3]{JNT} only for radii at which a doubling inequality holds and never needs the existence of such radii; only \cite[Lemma~4.1]{JNT}, which is not used, assumes power growth.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:D}}]
+Translating, we may assume $x_0=0$; let $k$ be the dimension of the linear span of $S=\supp\mu$, which is also the dimension of its affine span since $0\in S$. Since $0\le\varphi\le1$ and $\varphi=0$ on $[2,\infty)$, $\cI_\mu(B(0,R))\le\mu(B(0,2R))$. If $k>s$, put $\eps=(k-s)/2$; then
+\[
+\frac{\mu(B(0,2R))}{(2R)^s}\ge2^{-s}R^{(k-s)/2}\,\frac{\cI_\mu(B(0,R))}{R^{k-\eps}}\to\infty,
+\]
+which contradicts the hypothesis. So $k\le s$. If $s<2$, then $k\le1$. If $k=0$, then $\mu=c\,\delta_0$. If $k=1$, then $S$ lies in a line $L$ through $0$, $H_\mu(x,t)$ involves only the restriction of $\mu$ to $L$ for $x\in L$, and, identifying $L$ with $\R$ as in the proof of Lemma~\ref{lem:open}(b), Theorem~\ref{thm:A} applies. If $0\in S$, Lemma~\ref{lem:J1} shows that $\mu$ belongs to $\cJ_1$ on $L$, hence to $\cJ_d$.
+\end{proof}
+
+\begin{corollary}\label{cor:AD}
+Let $\varphi$ be admissible and let $\mu\ne0$ be a $\varphi$-symmetric measure on $\R^d$ with $C^{-1}r^s\le\mu(B(x,r))\le Cr^s$ for $x\in\supp\mu$ and $r>0$. Then $s=k$ is an integer and $\mu=c\,\cH^k|_P$ for an affine $k$-plane $P$.
+\end{corollary}
+
+\begin{proof}
+Let $P$ be the affine span of $S=\supp\mu$ and $k=\dim P$; Theorem~\ref{thm:D} gives $k\le s$. If $k=0$, then $\mu=c\,\delta_p$, and the lower bound for large $r$ forces $s=0$. Let $k\ge1$. The measure $\mu$ has power growth, so \cite[Lemma~4.6]{JNT} applies in $P$, and its proof shows that either $\mu=c\,\cH^k|_P$, or $S$ is contained in the zero set of a non-zero real-analytic function on $P$ and hence, by the implicit function theorem, in a countable union of $(k-1)$-dimensional $C^1$ submanifolds of $P$. In the second case $\cH^s(S)=0$, because $s\ge k>k-1$. On the other hand, the upper bound gives $\mu(\bar B(x,r))\le Cr^s$, hence an upper $s$-density at most $2^{-s}C$ at every point of $S$, and \cite[Theorem~6.9]{Ma1} gives $\mu(S)\le C\,\cH^s(S)=0$, a contradiction. So $\mu=c\,\cH^k|_P$, and $\mu(B(x,r))=c\,\omega_kr^k$ forces $s=k$.
+\end{proof}
+
+For symmetric measures this is known in substance \cite{MP}, \cite[Theorem~20.9]{Ma1}.
+
+\subsection{Proof of Theorem~\ref{thm:E}}\label{subsec:E}
+Let $\varphi$ and $\mu$ be as in Theorem~\ref{thm:E}; we may assume $\mu\ne0$, and we write $S=\supp\mu$.
+
+\emph{The analytic functions.} Put $\psi(t)=\varphi(1/t)-\varphi(2/t)$ for $t>0$. Since $\varphi$ is non-increasing, $\psi\ge0$; $\psi$ is continuous; $\psi=0$ outside $[\frac12,2]$, because for $t\le\frac12$ both terms vanish and for $t\ge2$ both are equal to $1$; and $\psi\not\equiv0$, since otherwise $\varphi(u)=\varphi(2^nu)$ for all $u>0$ and $n\ge1$, so $\varphi$ would vanish on $(0,\infty)$. For $z\in\C^2$ let $z\cdot z=z_1^2+z_2^2$ and
+\[
+w(z)=\int_{1/2}^2e^{-\pi(z\cdot z)t^2}\psi(t)\frac{dt}t .
+\]
+Then $w$ is entire on $\C^2$, and on $\R^2$ it is radial and positive. For $z=\xi+i\eta$ with $\xi,\eta\in\R^2$ and $t\in[\frac12,2]$ we have $|e^{-\pi(z\cdot z)t^2}|=e^{-\pi(|\xi|^2-|\eta|^2)t^2}\le e^{-\pi|\xi|^2/4+4\pi|\eta|^2}$, so
+\begin{equation}\label{eq:wbound}
+|w(\xi+i\eta)|\le C_\psi\,e^{-\pi|\xi|^2/4+4\pi|\eta|^2},\qquad C_\psi=\int_{1/2}^2\psi(t)\frac{dt}t .
+\end{equation}
+For $\lambda>0$ let $v_\lambda(z)=z\,w(\sqrt\lambda z)$, a $\C^2$-valued entire function, and $u_\lambda(\zeta)=\int v_\lambda(\zeta-y)\dd\mu(y)$. Fix $\lambda_0>\max\{1,8A/\pi\}$, where $A$ is the constant of Theorem~\ref{thm:E}. For $\lambda\ge\lambda_0$ and $\zeta=\xi+i\eta$ with $|\eta|<1$, \eqref{eq:wbound} gives
+\[
+|v_\lambda(\zeta-y)|\le C_\psi e^{4\pi\lambda}(1+|\xi-y|)e^{-\pi\lambda|\xi-y|^2/4}.
+\]
+Since $\pi\lambda/4>2A$ and $\mu(B(0,R))\le Ce^{AR^2}$, the integral defining $u_\lambda$ converges absolutely and locally uniformly on the tube $\{\zeta\in\C^2:|\Im\zeta|<1\}$. Hence $u_\lambda$ is holomorphic there, and its restriction to $\R^2$ is a real-analytic $\R^2$-valued function.
+
+\emph{$u_\lambda$ vanishes on $S$.} For $x\in\R^2$ and $y\ne x$, with $r=|x-y|$, the substitution $\tau=rt$ gives $w(\sqrt\lambda(x-y))=\int_0^\infty e^{-\pi\lambda\tau^2}[\varphi(r/\tau)-\varphi(2r/\tau)]\frac{d\tau}\tau$. Hence, by Fubini's theorem,
+\begin{equation}\label{eq:uH}
+u_\lambda(x)=\int_0^\infty e^{-\pi\lambda\tau^2}\bigl(H_\mu(x,\tau)-H_\mu(x,\tau/2)\bigr)\frac{d\tau}\tau\qquad(x\in\R^2).
+\end{equation}
+Fubini's theorem applies because $0\le\varphi(r/\tau)-\varphi(2r/\tau)\le\one_{[r/2,2r]}(\tau)$, so the double integral of the absolute value is at most $\log4\int|x-y|e^{-\pi\lambda|x-y|^2/4}\dd\mu(y)<\infty$. In particular $u_\lambda=0$ on $S$.
+
+We now distinguish two cases: either $u_\lambda\equiv0$ on $\R^2$ for every $\lambda\ge\lambda_0$, or some coordinate $U$ of some $u_\lambda$ with $\lambda\ge\lambda_0$ is a real-analytic function on $\R^2$ with $U\not\equiv0$ and $S\subset Z(U)=U^{-1}(0)$. The first case replaces the Fourier argument of \cite[Lemma~4.6]{JNT}, which needs $\mu$ to be a tempered distribution.
+
+\begin{lemma}\label{lem:caseB}
+If $u_\lambda\equiv0$ on $\R^2$ for every $\lambda\ge\lambda_0$, then $\mu=c\,m_2$ with $c>0$.
+\end{lemma}
+
+\begin{proof}
+For $z\in\R^2$ put $W(z)=\int_{|z|}^\infty\rho\,w(\rho e_1)\dd\rho$, where $e_1=(1,0)$. Then $W$ is radial, $C^1$, positive and strictly decreasing in $|z|$, $\nabla W(z)=-z\,w(z)$, and $W(z)\le(2C_\psi/\pi)e^{-\pi|z|^2/4}$ by \eqref{eq:wbound}; in particular $\|W\|_{L^1}<\infty$. For $\kappa\ge\kappa_0=\sqrt{\lambda_0}$ let $F_\kappa(x)=\int W(\kappa(x-y))\dd\mu(y)$. Differentiation under the integral sign, justified by the Gaussian bounds as for $u_\lambda$, gives $\nabla F_\kappa(x)=-\kappa^2\int(x-y)w(\kappa(x-y))\dd\mu(y)=-\kappa^2u_{\kappa^2}(x)=0$. So $F_\kappa$ is equal to a constant $C(\kappa)$ on $\R^2$. We let $\kappa\to\infty$ in $\kappa^2F_\kappa(x)$ and split the integral at $|x-y|=1$.
+
+\emph{Far part.} For $r=|x-y|\ge1$ and $\kappa\ge\kappa_0\ge1$ we have $\kappa^2W(\kappa r)\le(2C_\psi/\pi)\kappa^2e^{-\pi\kappa^2r^2/8}e^{-\pi\kappa^2r^2/8}\le C'e^{-\pi\lambda_0r^2/8}$, because $\kappa^2e^{-\pi\kappa^2r^2/8}$ is bounded for $\kappa,r\ge1$. Since $\pi\lambda_0/8>A$, this bound is $\mu$-integrable, and the integrand tends to $0$ pointwise; so the far part tends to $0$.
+
+\emph{Near part.} Let $N_\kappa(x)=\kappa^2\int_{B(x,1)}W(\kappa(x-y))\dd\mu(y)$. For $0<\eta<W(0)$ the set $\{W>\eta\}$ is a disc $B(0,\varrho(\eta))$, and by the layer cake formula
+\[
+N_\kappa(x)=\int_0^{W(0)}\kappa^2\mu\bigl(B(x,\min\{1,\varrho(\eta)/\kappa\})\bigr)\dd\eta .
+\]
+Let $D$, $f$ and $\mu_s$ be as in the proof of Lemma~\ref{lem:open}. Suppose $D(x)=f(x)<\infty$, and choose $s_0\in(0,1]$ with $M_x=\sup_{0<s\le s_0}\mu(B(x,s))/s^2<\infty$. If $\varrho(\eta)/\kappa\le s_0$, the integrand is at most $M_x\varrho(\eta)^2$; otherwise $\kappa<\varrho(\eta)/s_0$, and the integrand is at most $\kappa^2\mu(B(x,1))\le s_0^{-2}\mu(B(x,1))\varrho(\eta)^2$. So the integrand is dominated by $\max\{M_x,s_0^{-2}\mu(B(x,1))\}\varrho(\eta)^2$, and
+\[
+\int_0^{W(0)}\varrho(\eta)^2\dd\eta=\frac1\pi\int_0^{W(0)}m_2(\{W>\eta\})\dd\eta=\frac{\|W\|_{L^1}}\pi<\infty .
+\]
+For each $\eta$ the integrand tends to $\pi f(x)\varrho(\eta)^2$, so by dominated convergence $N_\kappa(x)\to f(x)\|W\|_{L^1}$. If $D(x)=\infty$, then $N_\kappa(x)\ge\kappa^2W(1)\mu(B(x,1/\kappa))\to\infty$.
+
+Hence $\kappa^2C(\kappa)$ tends to $f(x)\|W\|_{L^1}$ at every $x$ with $D(x)=f(x)<\infty$, and to $\infty$ at every $x$ with $D(x)=\infty$. As in step (c$'$) of the proof of Lemma~\ref{lem:open}, $\mu_s=0$ and $f$ is almost everywhere constant, so $\mu=c\,m_2$, and $c>0$ because $\mu\ne0$.
+\end{proof}
+
+\begin{lemma}\label{lem:symclosed}
+For every measure $\mu$ on $\R^d$, the set $\Sym(\mu)$ is closed.
+\end{lemma}
+
+\begin{proof}
+Let $x_j\in\Sym(\mu)$ converge to $x$, and let $r>0$ with $\mu(\partial B(x,r))=0$. For $y\notin\partial B(x,r)$ we have $\one_{B(x_j,r)}(y)\to\one_{B(x,r)}(y)$, and $|(x_j-y)\one_{B(x_j,r)}(y)|\le r\one_{B(x,r+1)}(y)$ for large $j$; by dominated convergence, $\int_{B(x,r)}(x-y)\dd\mu(y)=\lim_j\int_{B(x_j,r)}(x_j-y)\dd\mu(y)=0$. All but countably many $r>0$ satisfy $\mu(\partial B(x,r))=0$, and $r\mapsto\int_{B(x,r)}(x-y)\dd\mu(y)$ is left-continuous, so it vanishes for every $r>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:E}}]
+If $u_\lambda\equiv0$ on $\R^2$ for every $\lambda\ge\lambda_0$, then $\mu=c\,m_2$ by Lemma~\ref{lem:caseB}, and $\mu$ is symmetric. Otherwise let $U$ be as above.
+
+\emph{Stratification.} For multi-indices $\alpha,\beta\in\mathbb N_0^2$ write $\beta<\alpha$ if $\beta\le\alpha$ componentwise and $\beta\ne\alpha$. For $\alpha\ne0$ let
+\[
+M_\alpha=\{x\in\R^2:D^\beta U(x)=0\text{ for all }\beta<\alpha,\ D^\alpha U(x)\ne0\}.
+\]
+Since $U\not\equiv0$ is real-analytic on the connected set $\R^2$, at each point some derivative of $U$ is non-zero; choosing $\alpha$ minimal among the multi-indices with $D^\alpha U(x)\ne0$ shows that $Z(U)\subset\bigcup_{\alpha\ne0}M_\alpha$. Write $\alpha=\alpha'+e_i$ with $\alpha_i\ge1$. Then $M_\alpha\subset N_\alpha=\{D^{\alpha'}U=0,\ \partial_iD^{\alpha'}U\ne0\}$, and by the real-analytic implicit function theorem \cite[Theorem~2.3.5]{KP}, near each of its points $N_\alpha$ is contained in the graph, over the other coordinate axis, of a real-analytic function of one variable. For $m\ge1$ the set $M_{\alpha,m}=\{x:|x|\le m,\ D^\beta U(x)=0\text{ for all }\beta<\alpha,\ |D^\alpha U(x)|\ge1/m\}$ is closed, and $\bigcup_mM_{\alpha,m}=M_\alpha$.
+
+\emph{Baire category.} By Lemma~\ref{lem:symclosed}, $G=S\setminus\Sym(\mu)$ is relatively open in $S$. Suppose $G\ne\emptyset$. As an open subset of the closed set $S$, $G$ is locally compact and Hausdorff, hence a Baire space, and $G=\bigcup_{\alpha,m}(G\cap M_{\alpha,m})$ is a countable union of relatively closed subsets. So some $G\cap M_{\alpha,m}$ has non-empty interior in $G$, and since $G$ is relatively open in $S$, there are $y\in G$ and $\delta>0$ with $S\cap B(y,\delta)\subset G\cap M_{\alpha,m}\subset N_\alpha$. Shrinking $\delta$, we find orthonormal coordinates, an open interval $J$ and a real-analytic function $g$ on $J$ with $S\cap B(y,\delta)\subset\Gamma=\{(s,g(s)):s\in J\}$.
+
+\emph{Conclusion.} Since $y\notin\Sym(\mu)$, Corollary~\ref{cor:isolated} shows that $y$ is not isolated in $S$. If $g''\equiv0$ on $J$, then $\Gamma$ lies in a line through $y$, and Lemma~\ref{lem:segment} gives $y\in\Sym(\mu)$, a contradiction. Otherwise the zeros of $g''$ in $J$ are isolated. Suppose there is $q=(s_1,g(s_1))\in S\cap B(y,\delta)$ with $g''(s_1)\ne0$, and let $n_q=\pm(-g'(s_1),1)/(1+g'(s_1)^2)^{1/2}$, with the sign of $g''(s_1)$. For $z=(s,g(s))\in\Gamma$, Taylor's formula gives
+\[
+\langle z-q,n_q\rangle=\pm\frac{g''(\xi_s)\,(s-s_1)^2}{2(1+g'(s_1)^2)^{1/2}}
+\]
+for some $\xi_s$ between $s_1$ and $s$, and this is positive for $0<|s-s_1|$ small, because $g''$ has the sign of $g''(s_1)$ near $s_1$. Since $|s-s_1|\le|z-q|$, there is $\delta_q>0$ with $B(q,\delta_q)\subset B(y,\delta)$ such that $S\cap B(q,\delta_q)\subset\{z:\langle z-q,n_q\rangle\ge0\}$, with equality only at $z=q$. By Lemma~\ref{lem:halfspace}, $S\cap B(q,\delta_q)=\{q\}$. So $q$ is isolated in $S$, hence $q\in\Sym(\mu)$ by Corollary~\ref{cor:isolated}, which contradicts $q\in S\cap B(y,\delta)\subset G$. Therefore $S\cap B(y,\delta)\subset\{(s,g(s)):s\in J,\ g''(s)=0\}$, a set without accumulation points in $\Gamma$; as $|s-s'|\le|(s,g(s))-(s',g(s'))|$, the point $y$ is isolated in $S$, a contradiction. Hence $G=\emptyset$, that is, $\mu$ is symmetric.
+\end{proof}
+
+\subsection{Consequences}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:F}}]
+By Theorem~\ref{thm:E}, $\mu$ is symmetric. Mattila's book states, as a result of \cite{Ma2}, that the only symmetric measures in $\R^2$ without atoms are $c\,m_2$, $c\,\cH^1|_L$ for a line $L$, and $\sum_{m\in\Z}(a\,\cH^1|_{L+2mv}+b\,\cH^1|_{L+(2m+1)v})$ with $v\perp L$ and $a,b>0$ \cite[p.~283]{Ma1}; Villa states, also as a result of \cite{Ma2}, that every symmetric measure in the plane is either discrete or continuous \cite[\S1]{Vi}. If $\mu$ has no atoms, the first statement applies. If, moreover, $0\in\supp\mu$, then $\mu\in\cJ_2$: for $c\,m_2$ take $k=2$ and $E=\{0\}$; for $c\,\cH^1|_L$, where now $0\in L$, take $V=L$ and $E=\{0\}$; in the third case $0\in L+jv$ for some $j$, and after replacing $L$ by $L+jv$ and exchanging $a$ and $b$ if $j$ is odd we may assume $0\in L$, and we take $V=L$, $E=\Z v$, $f(mv)=a$ for even $m$ and $f(mv)=b$ for odd $m$. If $\mu$ has an atom, it is not continuous, hence discrete, and in particular purely atomic: $\mu=\sum_{s\in P}\mu(\{s\})\delta_s$ for the countable set $P$ of its atoms. For $x\in S$ and $r>0$, symmetry gives $0=\rho_x(\{r\})=\sum_{s\in P,\,|s-x|=r}\mu(\{s\})(x-s)$, which is the stated identity because $\mu(\{s\})=0$ for $s\in S\setminus P$.
+\end{proof}
+
+Conversely, every purely atomic measure with $\sum_{s\in S,\,|s-x|=r}\mu(\{s\})(x-s)=0$ for all $x\in S$ and $r>0$ has $\rho_x=0$ for $x\in S$ (because $\rho_x$ is then purely atomic as well), so it is symmetric and $\varphi$-symmetric for every $\varphi$. This class contains the measures $\mu_w$ of Section~\ref{sec:honeycomb}, so it is strictly larger than the purely atomic part of $\cJ_2$.
+
+\begin{corollary}\label{cor:s3}
+Let $\varphi$ be admissible, and let $\mu$ be a $\varphi$-symmetric measure on $\R^d$ with $\mu(B(0,R))\le CR^s$ for all sufficiently large $R$, where $s<3$. Then $\mu$ is symmetric.
+\end{corollary}
+
+\begin{proof}
+We may assume $\mu\ne0$. Since $\mu(B(x_0,R))\le\mu(B(0,R+|x_0|))$, Theorem~\ref{thm:D} puts $\supp\mu$ in an affine subspace $P$ of dimension $k\le2$. If $k\le1$, then $\mu$ is a single atom or one of the measures of Theorem~\ref{thm:A} on a line, and these are symmetric. If $k=2$, identify $P$ with $\R^2$ by an affine isometry as in the proof of Lemma~\ref{lem:open}(b); the resulting measure on $\R^2$ is $\varphi$-symmetric and has power growth, hence Gaussian growth, so it is symmetric by Theorem~\ref{thm:E}, and so is $\mu$.
+\end{proof}
 

@@ -1,0 +1,24 @@
+/workspace/paper/reflectionless-growth/code_audit2/flat_identity_semianalytic.py:49: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  return sum(quad(f, edges[i], edges[i + 1], epsabs=1e-14, epsrel=1e-13, limit=400)[0]
+/workspace/paper/reflectionless-growth/code_audit2/flat_identity_semianalytic.py:49: IntegrationWarning: The maximum number of subdivisions (400) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  return sum(quad(f, edges[i], edges[i + 1], epsabs=1e-14, epsrel=1e-13, limit=400)[0]
+/workspace/paper/reflectionless-growth/code_audit2/flat_identity_semianalytic.py:49: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  return sum(quad(f, edges[i], edges[i + 1], epsabs=1e-14, epsrel=1e-13, limit=400)[0]
+line  (s=1): LHS1 = 14.0310051354  LHS2 = -13.1532743330  LHS = 0.8777308024  RHS = 0.8777308024  diff = 8.88e-16
+plane (s=2): LHS1 = 101.0112544489  LHS2 = -95.8087530613  LHS = 5.2025013876  RHS = 5.2025013877  diff = 7.60e-11
+plane, p on plane, rho = 1: left side of (7.3) = pi^2/4 = 2.467401
+  rho2 =  8: X =   460.4479  X/rho2 = 57.5560   Remark 7.4 lower bound pi^2*rho2 = n/a (needs rho2 >= 16)
+  rho2 = 16: X =  1102.5647  X/rho2 = 68.9103   Remark 7.4 lower bound pi^2*rho2 = 157.9137
+  rho2 = 32: X =  2370.8778  X/rho2 = 74.0899   Remark 7.4 lower bound pi^2*rho2 = 315.8273
+  rho2 = 64: X =  4899.9724  X/rho2 = 76.5621   Remark 7.4 lower bound pi^2*rho2 = 631.6547
+  limit of X/rho2 as rho2 -> infinity: 8 pi^2 = 78.9568
