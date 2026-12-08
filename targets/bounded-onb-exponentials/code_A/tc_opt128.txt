@@ -1,0 +1,1 @@
+n=64 N=128 two clusters D=n: GS=1.3179 optimised(coarse)=0.4934 same U on fine grid=0.4939 lower bound=0.4876

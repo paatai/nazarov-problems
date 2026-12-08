@@ -1,0 +1,10 @@
+/workspace/targets/bounded-onb-exponentials/code_A/tc_block.py:46: RuntimeWarning: invalid value encountered in power
+  Gm = Q @ np.diag(ev ** -0.5) @ Q.conj().T
+n= 16 D=0.5n: block-Lowdin=nan (sigma_max(X)=1.000000, cluster ONBs 0.6667)  GS interleaved=0.8599  GS reversed=0.6940
+n= 16 D=1.0n: block-Lowdin=1.0571 (sigma_max(X)=1.000000, cluster ONBs 0.6667)  GS interleaved=1.0452  GS reversed=0.9757
+n= 16 D=2.0n: block-Lowdin=0.9167 (sigma_max(X)=0.999632, cluster ONBs 0.6667)  GS interleaved=1.0116  GS reversed=1.0116
+n= 32 D=0.5n: block-Lowdin=nan (sigma_max(X)=1.000000, cluster ONBs 0.6707)  GS interleaved=1.0452  GS reversed=0.7025
+n= 32 D=1.0n: block-Lowdin=nan (sigma_max(X)=1.000000, cluster ONBs 0.6707)  GS interleaved=1.1603  GS reversed=1.1601
+n= 32 D=2.0n: block-Lowdin=0.9816 (sigma_max(X)=1.000000, cluster ONBs 0.6707)  GS interleaved=1.1206  GS reversed=1.1206
+n= 64 D=0.5n: block-Lowdin=nan (sigma_max(X)=1.000000, cluster ONBs 0.6707)  GS interleaved=1.1603  GS reversed=0.7088
+n= 64 D=1.0n: block-Lowdin=nan (sigma_max(X)=1.000000, cluster ONBs 0.6707)  GS interleaved=1.3307  GS reversed=1.3179

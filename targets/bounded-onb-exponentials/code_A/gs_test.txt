@@ -1,0 +1,35 @@
+dps=120
+AP N=10 step=0.05 | leb: GS=0.664 Loewdin=0.826 cond=1.5e+31 | semi: GS=1.057 Loewdin=1.310 cond=2.2e+31
+AP N=10 step=0.3 | leb: GS=0.662 Loewdin=0.790 cond=8.6e+16 | semi: GS=1.056 Loewdin=1.262 cond=1.5e+17
+AP N=10 step=1.0 | leb: GS=0.652 Loewdin=0.666 cond=4.8e+06 | semi: GS=1.027 Loewdin=1.061 cond=1.0e+07
+AP N=10 step=2.0 | leb: GS=0.584 Loewdin=0.584 cond=1.7e+00 | semi: GS=1.000 Loewdin=0.975 cond=5.6e+00
+AP N=10 step=3.0 | leb: GS=0.721 Loewdin=0.713 cond=2.0e+00 | semi: GS=1.109 Loewdin=1.097 cond=1.5e+00
+AP N=20 step=0.05 | leb: GS=0.671 Loewdin=0.991 cond=6.6e+65 | semi: GS=1.059 Loewdin=1.551 cond=1.0e+66
+AP N=20 step=0.3 | leb: GS=0.669 Loewdin=0.867 cond=5.6e+35 | semi: GS=1.056 Loewdin=1.379 cond=1.1e+36
+AP N=20 step=1.0 | leb: GS=0.652 Loewdin=0.760 cond=4.1e+14 | semi: GS=1.032 Loewdin=1.160 cond=9.0e+14
+AP N=20 step=2.0 | leb: GS=0.585 Loewdin=0.587 cond=3.8e+00 | semi: GS=1.000 Loewdin=0.967 cond=1.7e+01
+AP N=20 step=3.0 | leb: GS=0.721 Loewdin=0.711 cond=2.0e+00 | semi: GS=1.109 Loewdin=1.102 cond=1.5e+00
+AP N=30 step=0.05 | leb: GS=0.671 Loewdin=1.094 cond=2.6e+100 | semi: GS=1.059 Loewdin=1.706 cond=4.1e+100
+AP N=30 step=0.3 | leb: GS=0.669 Loewdin=0.906 cond=3.9e+54 | semi: GS=1.056 Loewdin=1.439 cond=7.7e+54
+AP N=30 step=1.0 | leb: GS=0.652 Loewdin=0.791 cond=4.1e+22 | semi: GS=1.032 Loewdin=1.205 cond=9.2e+22
+AP N=30 step=2.0 | leb: GS=0.586 Loewdin=0.592 cond=1.0e+01 | semi: GS=1.000 Loewdin=0.969 cond=5.4e+01
+AP N=30 step=3.0 | leb: GS=0.721 Loewdin=0.711 cond=2.0e+00 | semi: GS=1.109 Loewdin=1.097 cond=1.5e+00
+two clusters N=20 eps=0.05 gap=5 | leb: GS=0.690 Loewdin=0.993 cond=1.2e+43 | semi: GS=1.081 Loewdin=1.515 cond=1.8e+43
+two clusters N=20 eps=0.05 gap=N | leb: GS=0.995 Loewdin=0.886 cond=9.1e+31 | semi: GS=1.470 Loewdin=1.350 cond=1.3e+32
+cluster+separated N=20 | leb: GS=0.802 Loewdin=0.999 cond=1.5e+33 | semi: GS=1.233 Loewdin=1.340 cond=2.5e+33
+geometric 1.3^j N=20 | leb: GS=0.756 Loewdin=0.820 cond=1.7e+09 | semi: GS=1.227 Loewdin=1.301 cond=3.0e+09
+squares j^2/10 N=20 | leb: GS=0.757 Loewdin=0.949 cond=1.4e+11 | semi: GS=1.165 Loewdin=1.491 cond=2.6e+11
+random uniform N=20 width=0.2N | leb: GS=0.669 Loewdin=1.044 cond=1.1e+45 | semi: GS=1.058 Loewdin=1.648 cond=1.9e+45
+random uniform N=20 width=1.0N | leb: GS=0.690 Loewdin=0.765 cond=2.3e+27 | semi: GS=1.114 Loewdin=1.298 cond=4.0e+27
+random uniform N=20 width=5.0N | leb: GS=0.813 Loewdin=0.771 cond=2.8e+02 | semi: GS=1.196 Loewdin=1.082 cond=3.6e+02
+Cantor-like N=32 | leb: GS=1.044 Loewdin=1.072 cond=7.4e+29 | semi: GS=1.571 Loewdin=1.654 cond=1.3e+30
+two clusters N=30 eps=0.05 gap=5 | leb: GS=0.677 Loewdin=1.127 cond=4.9e+71 | semi: GS=1.062 Loewdin=1.715 cond=7.1e+71
+two clusters N=30 eps=0.05 gap=N | leb: GS=0.965 Loewdin=0.937 cond=2.3e+49 | semi: GS=1.604 Loewdin=1.468 cond=3.3e+49
+cluster+separated N=30 | leb: GS=0.809 Loewdin=1.208 cond=9.3e+51 | semi: GS=1.246 Loewdin=1.472 cond=1.5e+52
+geometric 1.3^j N=30 | leb: GS=0.756 Loewdin=0.820 cond=1.7e+09 | semi: GS=1.227 Loewdin=1.301 cond=3.1e+09
+squares j^2/10 N=30 | leb: GS=0.757 Loewdin=0.944 cond=1.4e+11 | semi: GS=1.181 Loewdin=1.492 cond=2.6e+11
+random uniform N=30 width=0.2N | leb: GS=0.669 Loewdin=1.150 cond=2.6e+80 | semi: GS=1.056 Loewdin=1.800 cond=4.5e+80
+random uniform N=30 width=1.0N | leb: GS=0.745 Loewdin=0.994 cond=4.0e+31 | semi: GS=1.122 Loewdin=1.545 cond=7.0e+31
+random uniform N=30 width=5.0N | leb: GS=0.781 Loewdin=0.744 cond=6.5e+02 | semi: GS=1.141 Loewdin=1.137 cond=7.9e+02
+Cantor-like N=32 | leb: GS=0.988 Loewdin=0.967 cond=3.9e+18 | semi: GS=1.592 Loewdin=1.522 cond=3.9e+18
+DONE

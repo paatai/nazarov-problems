@@ -1,0 +1,12 @@
+n=  8 N= 16 two clusters D=n    : GS=0.8243  optimised(coarse grid)=0.4996  same U on fine grid=0.4996  lower bound=0.4902
+n=  8 N= 16 two clusters D=n/2  : GS=0.6819  optimised(coarse grid)=0.4877  same U on fine grid=0.4877  lower bound=0.4818
+n=  8 N= 16 AP step 0.05        : GS=0.6667  optimised(coarse grid)=0.4863  same U on fine grid=0.4863  lower bound=0.4791
+n=  8 N= 16 geometric           : GS=0.7692  optimised(coarse grid)=0.5542  same U on fine grid=0.5545  lower bound=0.5401
+n= 16 N= 32 two clusters D=n    : GS=0.9757  optimised(coarse grid)=0.4970  same U on fine grid=0.4971  lower bound=0.4895
+n= 16 N= 32 two clusters D=n/2  : GS=0.6940  optimised(coarse grid)=0.4889  same U on fine grid=0.4889  lower bound=0.4814
+n= 16 N= 32 AP step 0.05        : GS=0.6707  optimised(coarse grid)=0.4843  same U on fine grid=0.4843  lower bound=0.4783
+n= 16 N= 32 geometric           : GS=0.7692  optimised(coarse grid)=0.5831  same U on fine grid=0.8009  lower bound=0.5600
+n= 32 N= 64 two clusters D=n    : GS=1.1601  optimised(coarse grid)=0.4937  same U on fine grid=0.4937  lower bound=0.4882
+n= 32 N= 64 two clusters D=n/2  : GS=0.7025  optimised(coarse grid)=0.4825  same U on fine grid=0.4826  lower bound=0.4777
+n= 32 N= 64 AP step 0.05        : GS=0.6707  optimised(coarse grid)=0.4844  same U on fine grid=0.4856  lower bound=0.4748
+n= 32 N= 64 geometric           : GS=0.7692  optimised(coarse grid)=0.5825  same U on fine grid=1.0621  lower bound=0.5687

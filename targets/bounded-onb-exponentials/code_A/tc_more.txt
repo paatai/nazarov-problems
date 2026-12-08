@@ -1,0 +1,5 @@
+N=48 three clusters n=16, gaps n           : GS=0.9757 optimised(coarse)=0.4976 same U on fine grid=0.4977 lower bound=0.4919
+N=40 clusters 32+8, gap 8                  : GS=0.6739 optimised(coarse)=0.4850 same U on fine grid=0.4851 lower bound=0.4775
+N=48 clusters 24+24, gap 12, spacing 0.3   : GS=0.7668 optimised(coarse)=0.4918 same U on fine grid=0.4918 lower bound=0.4848
+N=48 random 48 in [0,24]                   : GS=0.6667 optimised(coarse)=0.4855 same U on fine grid=0.4855 lower bound=0.4791
+N=48 random 48 in [0,96]                   : GS=0.9017 optimised(coarse)=0.5507 same U on fine grid=0.5510 lower bound=0.5440

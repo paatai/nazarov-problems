@@ -1,0 +1,29 @@
+N= 16 two clusters gap=0.5n        GS=0.682 Loewdin=0.870 cond=5.5e+33
+N= 16 two clusters gap=n           GS=0.824 Loewdin=0.849 cond=8.4e+28
+N= 16 two clusters gap=2n          GS=0.942 Loewdin=0.847 cond=9.0e+24
+N= 16 cluster + AP step 4          GS=0.795 Loewdin=0.937 cond=4.8e+25
+N= 16 cluster + AP step 1          GS=0.671 Loewdin=0.932 cond=4.8e+30
+N= 16 Cantor ratio 1/4 top N       GS=0.938 Loewdin=0.782 cond=5.5e+07
+N= 16 Cantor ratio 1/3 top N/2     GS=0.730 Loewdin=0.795 cond=1.2e+14
+N= 32 two clusters gap=0.5n        GS=0.694 Loewdin=1.002 cond=1.0e+71
+N= 32 two clusters gap=n           GS=0.976 Loewdin=1.016 cond=2.3e+61
+N= 32 two clusters gap=2n          GS=1.012 Loewdin=0.951 cond=9.7e+52
+N= 32 cluster + AP step 4          GS=0.809 Loewdin=1.201 cond=5.4e+55
+N= 32 cluster + AP step 1          GS=0.674 Loewdin=1.247 cond=1.2e+69
+N= 32 Cantor ratio 1/4 top N       GS=0.956 Loewdin=0.944 cond=2.2e+17
+N= 32 Cantor ratio 1/3 top N/2     GS=0.792 Loewdin=0.985 cond=2.5e+30
+N= 48 two clusters gap=0.5n        GS=0.699 Loewdin=1.097 cond=1.6e+108
+N= 48 two clusters gap=n           GS=1.038 Loewdin=1.112 cond=5.4e+93
+N= 48 two clusters gap=2n          GS=1.000 Loewdin=1.089 cond=1.7e+81
+N= 48 cluster + AP step 4          GS=0.811 Loewdin=1.479 cond=6.8e+85
+N= 48 cluster + AP step 1          GS=0.675 Loewdin=1.477 cond=1.2e+108
+N= 64 Cantor ratio 1/4 top N       GS=1.141 Loewdin=1.203 cond=6.8e+52
+N= 64 Cantor ratio 1/3 top N/2     GS=0.720 Loewdin=1.191 cond=9.4e+79
+N= 64 two clusters gap=0.5n        GS=0.703 Loewdin=1.170 cond=2.4e+145
+N= 64 two clusters gap=n           GS=1.160 Loewdin=1.163 cond=1.2e+126
+N= 64 two clusters gap=2n          GS=1.118 Loewdin=1.150 cond=3.3e+109
+N= 64 cluster + AP step 4          GS=0.817 Loewdin=1.614 cond=8.9e+115
+N= 64 cluster + AP step 1          GS=0.674 Loewdin=1.597 cond=2.3e+147
+N= 64 Cantor ratio 1/4 top N       GS=1.001 Loewdin=1.138 cond=9.2e+37
+N= 64 Cantor ratio 1/3 top N/2     GS=0.889 Loewdin=1.126 cond=4.2e+63
+DONE

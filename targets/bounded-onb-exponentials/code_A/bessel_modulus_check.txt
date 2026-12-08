@@ -1,0 +1,1 @@
+max over tested nu of (pi/2) sqrt(x^2-nu^2) (J^2+Y^2) = 0.9999999988106029

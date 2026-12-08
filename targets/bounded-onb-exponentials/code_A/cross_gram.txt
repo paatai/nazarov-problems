@@ -1,0 +1,19 @@
+delta=0.05 n=  4: smallest D with eta<=1/2 (stable) ~ 16.0
+delta=0.05 n=  8: smallest D with eta<=1/2 (stable) ~ 53.81737057623773
+delta=0.05 n= 16: smallest D with eta<=1/2 (stable) ~ 181.01933598375618
+delta=0.05 n= 32: smallest D with eta<=1/2 (stable) ~ 724.0773439350247
+delta=0.05 n= 64: smallest D with eta<=1/2 (stable) ~ 2896.309375740099
+delta=0.05: fitted exponent D* ~ n^1.92
+delta=0.5 n=  4: smallest D with eta<=1/2 (stable) ~ 16.0
+delta=0.5 n=  8: smallest D with eta<=1/2 (stable) ~ 45.254833995939045
+delta=0.5 n= 16: smallest D with eta<=1/2 (stable) ~ 181.01933598375618
+delta=0.5 n= 32: smallest D with eta<=1/2 (stable) ~ 724.0773439350247
+delta=0.5 n= 64: smallest D with eta<=1/2 (stable) ~ 2896.309375740099
+delta=0.5: fitted exponent D* ~ n^2.00
+delta=1.5 n=  4: smallest D with eta<=1/2 (stable) ~ 13.454342644059432
+delta=1.5 n=  8: smallest D with eta<=1/2 (stable) ~ 38.05462768008707
+delta=1.5 n= 16: smallest D with eta<=1/2 (stable) ~ 128.0
+delta=1.5 n= 32: smallest D with eta<=1/2 (stable) ~ 430.5389646099018
+delta=1.5 n= 64: smallest D with eta<=1/2 (stable) ~ 1722.1558584396073
+delta=1.5: fitted exponent D* ~ n^1.82
+DONE

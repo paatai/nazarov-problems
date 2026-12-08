@@ -1,0 +1,17 @@
+gap=1n N= 32 leb: GS sup=0.9757 at m=18 x=0.500
+gap=1n N= 32 semi: GS sup=1.3682 at m=18 x=0.500
+gap=1n N= 64 leb: GS sup=1.1601 at m=36 x=0.467
+gap=1n N= 64 semi: GS sup=1.8192 at m=36 x=0.500
+gap=1n N= 96 leb: GS sup=1.1721 at m=55 x=0.650
+gap=1n N= 96 semi: GS sup=1.8305 at m=55 x=0.675
+gap=1n N=128 leb: GS sup=1.3165 at m=74 x=0.483
+gap=1n N=128 semi: GS sup=2.0842 at m=74 x=0.500
+gap=2n N= 32 leb: GS sup=1.0114 at m=31 x=0.092
+gap=2n N= 32 semi: GS sup=1.4409 at m=30 x=0.825
+gap=2n N= 64 leb: GS sup=1.1178 at m=63 x=0.042
+gap=2n N= 64 semi: GS sup=1.8255 at m=63 x=0.042
+gap=2n N= 96 leb: GS sup=1.0198 at m=94 x=0.500
+gap=2n N= 96 semi: GS sup=1.6315 at m=93 x=0.000
+gap=2n N=128 leb: GS sup=1.0318 at m=118 x=0.975
+gap=2n N=128 semi: GS sup=1.5924 at m=126 x=0.775
+DONE
