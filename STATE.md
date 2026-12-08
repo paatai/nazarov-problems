@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 10:50 PT (= 18:50 UTC; hour ~63 of 72; deadline Tue 2026-12-08 20:00 PT = 2026-12-09 04:00 UTC).
+Last updated: 2026-12-08 10:54 PT (= 18:54 UTC; hour ~63 of 72; deadline Tue 2026-12-08 20:00 PT = 2026-12-09 04:00 UTC).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
 (This file was reconstructed at 15:52 PT: an automated edit at 14:55 PT had cut its later sections; content restored from commit b14f10d and updated.)
 
@@ -359,8 +359,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Nineteenth wave (launched 2026-12-08 09:08 PT; constructors time-boxed ~2.5 h because of the deadline)
 - nodal-concentration-bf (P100-Q3 / N095): constructor A done (09:34 PT; unaudited): **lower tail at the optimal speed R²** for Bargmann–Fock and white-noise
   fields q∗W (decay β > 2); optimality; upper tail conditional on Lemma U. Blind (09:54 PT): L1–L3 VALID. Hostile (09:56 PT): valid with minor fixes (Morrey repair; credit Basu–Dembo–Feldheim–Zeitouni).
-  **VERIFIED → N095 PARTIAL.** Paper drafted (10:20 PT; 15 pp.; md5 2386e815… / 691c5282…; commit 66f34a7); paper audits 1 (bc-5d0b99f8…) and
-  2 (bc-8a29b99d…) running.
+  **VERIFIED → N095 PARTIAL.** Paper drafted (10:20 PT; 15 pp.; md5 2386e815… / 691c5282…; commit 66f34a7); paper audit 2 (10:53 PT): PASS
+  WITH FIXES (no mathematical error; 4 wording/credit fixes: Lemma U reduction is Bargmann–Fock only and includes edge zeros (abstract); the
+  RV19 remark is about Kostlan polynomials (§1.4); optimality only for Bargmann–Fock (§1.5); §8(2) open only at the natural rate, crediting
+  BMR20 Cor. 2.18); paper audit 1 (bc-5d0b99f8…) running.
 - continuous-factorization (P131-Q2 / N215): constructor A done (09:38 PT; unaudited): factorization for white-in-time mollified noise, d ≥ 3, open L²
   region, every σ < 1 with polynomial rate; sharp (ballistic rays); time-correlated fields open. Blind (09:59 PT): M1–M3 VALID (M2 even with exponent
   (d−2)/d; M3 needs β > 0). Hostile (10:03 PT): valid (β ≠ 0 fix); scope faithful; INCREMENTAL — σ < 3/4 known (Cosco–
