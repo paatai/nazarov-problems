@@ -2887,8 +2887,20 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: H^infinity of the disc is large in H^2, with a uniform constant. If psi_j in H^2 satisfy the Bessel inequality with constant 1 (for real coefficients, which is weaker than the complex condition) and each psi_j has norm at least beta as a functional on H^infinity, then for every positive sequence a_j with sum of squares 1 there is F in H^infinity with |(F, psi_j)| >= a_j for all j and sup norm of F less than 143 beta^(-4) (an independent proof gives 121.7 beta^(-4)). The disc algebra is large as well, with any constant above 142.1 beta^(-4). Method: minimize the smooth functional of Nazarov over the anti-analytic part, so that its gradient is analytic and bounded by pi/2, and bound the second-order term from below with a bounded analytic test function (a norming function times an outer cutoff); a weak-limit argument handles infinite systems. Also: a non-uniform version without the lower bound on the functional norms, BMOA solutions with norm at most pi beta^(-2), and the lower bound C(beta) >= 1.144/beta. New as far as we can tell (the case psi_j = z^j is due to Kislyakov). Open: the sharp power of 1/beta, which lies between 1 and 4.'
   openness_file: catalog/openness/E1_uncertainty.md
+  target: hinf-large
+  progress: full
+  result: solved
+  short_title: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems)
+  keywords:
+  - Hardy spaces
+  - coefficient problem
+  - Bessel systems
+  - Bang functional
+  - outer functions
+  - disc algebra
+  - convex minimization
 - id: N141
   slug: duality-characterization-of-large-spaces-believe
   title: Duality characterization of large spaces (believed false by the author)

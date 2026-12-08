@@ -1,6 +1,7 @@
 STATUS (2026-12-08, blind reconstruction level 1, COMPLETE): H1 VALID, H2 VALID, H3 VALID (independent proof, with the
-constant K = 77.47 < K_0 = 90.45), H4 VALID (better constant π β^{−2}; the H^p constant is necessarily p-dependent), H5 VALID as
-stated (no lower bound of better order than 1/β found; only a constant-factor improvement 1.144/β). Not compared with
+constant K = 77.47 < K_0 = 90.45), H4 VALID (better constant π β^{−2}; the H^p constant must depend on p, because a p-uniform
+bound is equivalent to an H^∞ bound), H5 VALID as stated (no lower bound of better order than 1/β found; only a constant-factor
+improvement 1.144/β, and systems of polynomials of degree < k always admit solutions of norm ≤ √k/β). Not compared with
 `constructor_A.md` (reading it is forbidden by the task file); notes for the coordinator's comparison are in §7.
 
 # Blind reconstruction — target hinf-large (problem N140), level 1
@@ -17,8 +18,8 @@ continuity", src L621–709). Not read: `constructor_A.md`, `code_A/`, NOTE §6,
 | H3 | **VALID** | Maximize over sign vertices x = (ε_j a_j) the functional Ψ_N(x) = min over anti-analytic polynomials h of degree ≤ N of ∫Φ(Σx_jψ_j + h), Φ(w) = φ(\|w\|), φ' = arctan. At the minimizer u, F = ∇Φ(u) has \|F\| < π/2 and F̂(−m) = 0 for 1 ≤ m ≤ N. The Bang gap is bounded below by weak duality with the test function F − τ ε_k f O, where f is extremal for ψ_k and O is outer with \|O\| = min(1, λ/\|u\|), λ = 8c_2/(e‖ψ_k‖_*²). This gives ε_k Re⟨F, ψ_k⟩ ≥ a_k‖ψ_k‖_*⁴/K with K = 77.47 ≤ K_0. Then N → ∞ (weak* limit, which is analytic). |
 | H1 | **VALID** | H3 together with (N_β); rescale by K/β⁴: ‖F‖_∞ ≤ (π/2)K β^{−4} ≈ 121.7 β^{−4} < 142.09 β^{−4}. |
 | H2 | **VALID** | Finite systems: dilation F(rz). Infinite systems: Nazarov's averaging trick (his Part 3), with the dual problem over the H^∞ ball replaced by maximization over convex hulls of finitely many dilated near-maximizers (compact subsets of A). These are compared with the truncated problem through Dini's theorem and 1-strong concavity. Any C > (π/2)Kβ^{−4} works, hence any C > (π/2)K_0β^{−4}. |
-| H4 | **VALID** (reading: the H^p constant depends on p) | Complex L^∞ by Nazarov's sign maximization with Φ on ℂ: ‖G‖_∞ ≤ π β^{−2}. Then F = P_+G gives ‖F‖_{(H¹)*} ≤ π β^{−2} (a BMOA norm) and ‖F‖_{H^p} ≤ π β^{−2}/sin(π/p) ≤ (p/2)π β^{−2} for 2 ≤ p < ∞. A p-uniform bound 3πβ^{−2} would mean ‖F‖_∞ ≤ 3πβ^{−2}, which is not proved. |
-| H5 | **VALID** (as stated) | C(β) ≥ 1/β from the one-function system ψ = β·1. The H² transfer of Nazarov's example, ψ_j = (2/m)^{1/2}(cos θ_j + sin θ_j z), is solved by (1+iz)/√2, of norm √2, although β ≍ m^{−1/2}. A better order than 1/β: **not found** (only 1.144/β, from Schur's inequality); open as far as I can tell. |
+| H4 | **VALID** (reading: the H^p constant depends on p) | Complex L^∞ by Nazarov's sign maximization with Φ on ℂ: ‖G‖_∞ ≤ π β^{−2}. Then F = P_+G gives ‖F‖_{(H¹)*} ≤ π β^{−2}, Garsia norm sup_z(∫\|F − F(z)\|²P_z)^{1/2} ≤ πβ^{−2} and \|F(0)\| ≤ πβ^{−2} (BMOA), and ‖F‖_{H^p} ≤ π β^{−2}/sin(π/p) ≤ (p/2)π β^{−2} for 2 ≤ p < ∞. A p-uniform bound 3πβ^{−2}, even with F depending on p, would imply C(β) ≤ 3πβ^{−2} (weak limit as p → ∞), which is not proved. |
+| H5 | **VALID** (as stated) | C(β) ≥ 1/β from the one-function system ψ = β·1. The H² transfer of Nazarov's example, ψ_j = (2/m)^{1/2}(cos θ_j + sin θ_j z), is solved by (1+iz)/√2, of norm √2, although β ≍ m^{−1/2}. More generally, any system of polynomials of degree < k has solutions of norm ≤ √k/β (Ball's complex plank theorem), so no two-dimensional mechanism transfers. A better order than 1/β: **not found** (only 1.144/β, from Schur's inequality); open as far as I can tell. |
 
 Constants (computed with 20-digit arithmetic, `mpmath`): c_1 = π/4 − ½log 2 = 0.438825, c_2 = 1/(2c_1) = 1.139407,
 8c_2²/e = 3.820794, τ_max := e/(32c_2²) = 0.065431, ϑ := tan²τ_max = 0.0042935,
@@ -315,15 +316,23 @@ Proposition 4) satisfies ⟨F, ψ_j⟩ = ⟨G, ψ_j⟩ (as ψ_j ∈ H² and G �
 - **BMOA:** ‖F‖_{(H¹)*} := sup{|⟨h, F⟩| : h an analytic polynomial, ‖h‖_1 ≤ 1} ≤ ‖G‖_∞ ≤ πβ^{−2}, because ⟨h, F⟩ = ⟨h, G⟩. By
   Fefferman's duality (H¹)* = BMOA this norm is equivalent, with absolute constants, to the BMO norm. So F ∈ BMOA, with
   (H¹)*-norm ≤ πβ^{−2} ≤ 3πβ^{−2}.
+  The conformally invariant (Garsia) norm satisfies the same bound with constant 1:
+  ‖F‖_G := sup_{z∈𝔻}(∫|F − F(z)|²P_z dm)^{1/2} ≤ ‖G‖_∞ ≤ πβ^{−2}, and |F(0)| = |Ĝ(0)| ≤ πβ^{−2}. *Proof.* Let τ be the disc
+  automorphism with τ(0) = z. The image of dm under τ|_𝕋 is P_z dm. Write G = G_+ + G_− with G_+ = P_+G = F, and note that
+  \overline{G_−} ∈ H²_0. Then \overline{G_−∘τ} = \overline{G_−}∘τ ∈ H², so G_−∘τ is a constant plus a function with only negative
+  frequencies, and hence (F∘τ)^(n) = (G∘τ)^(n) for n ≥ 1. Therefore ∫|F − F(z)|²P_z dm = ‖F∘τ − (F∘τ)(0)‖_2² =
+  Σ_{n≥1}|(G∘τ)^(n)|² ≤ ‖G∘τ‖_2² ≤ ‖G‖_∞².
 - **H^p:** for 2 ≤ p < ∞, ‖F‖_p ≤ ‖G‖_p/sin(π/p) ≤ πβ^{−2}/sin(π/p) ≤ (p/2)·πβ^{−2}. This uses the norm of the Riesz projection on
   L^p, 1/sin(π/p) (B. Hollenbeck and I. E. Verbitsky, J. Funct. Anal. 175 (2000) 370–392), and sin(π/p) ≥ 2/p. For p ≤ 2,
   ‖F‖_p ≤ ‖F‖_2 ≤ ‖G‖_2 ≤ πβ^{−2}. One F serves all p at once.
 - p-uniform bounds: Corollary 2 gives ‖F‖_p ≤ ‖F‖_∞ ≤ 121.7β^{−4} for all p.
 
 *Verdict detail.* With the reading "‖F‖_{BMOA} ≤ 3πβ^{−2} and ‖F‖_{H^p} ≤ c_p·3πβ^{−2}" (the NOTE's §3 item 3 states
-c_p = p/2), H4 is VALID, with π in place of 3π. With the literal reading "‖F‖_{H^p} ≤ 3πβ^{−2} for every p < ∞ for one F", the
-claim would imply ‖F‖_∞ ≤ 3πβ^{−2} (let p → ∞). That is stronger than H1 and is not proved here. The P_+G bound is ≤ 3πβ^{−2}
-exactly for 1/sin(π/p) ≤ 3, i.e. p ≤ 9.24.
+c_p = p/2), H4 is VALID, with π in place of 3π. A p-uniform reading is equivalent to an H^∞ bound, even if F may depend on p.
+Suppose F_p ∈ H^p with ‖F_p‖_p ≤ B and |⟨F_p, ψ_j⟩| ≥ a_j for a sequence p → ∞. For each q ≥ 2, ‖F_p‖_q ≤ B once p ≥ q, so a
+diagonal subsequence converges weakly in every H^q (q = 2, 3, …) to one F. Then ‖F‖_q ≤ B for all q, so ‖F‖_∞ ≤ B, and
+⟨F_p, ψ_j⟩ → ⟨F, ψ_j⟩ since ψ_j ∈ L² ⊂ L^{q'}. So that reading with B = 3πβ^{−2} would give C(β) ≤ 3πβ^{−2}. That is much
+stronger than H1 and is not proved here. The P_+G bound is ≤ 3πβ^{−2} exactly for 1/sin(π/p) ≤ 3, i.e. p ≤ 9.24.
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -354,6 +363,15 @@ sin θ·F̂(1)| is constant in θ when F̂(1) = iF̂(0).
   plank theorem (K. Ball, Bull. London Math. Soc. 33 (2001) 433–442; quoted in NOTE §3 item 4, not re-derived): for unit vectors
   v_j in a complex Hilbert space and t_j ≥ 0 with Σt_j² = 1 there is a unit z with |⟨v_j, z⟩| ≥ t_j. With v_j = ψ_j/‖ψ_j‖_2 this
   gives an H²-solution of norm ≤ 1/min_j‖ψ_j‖_2 ≤ 1/β. So complexification removes the β^{−2} obstruction in Hilbert space.
+- *Fixed-degree systems cannot beat 1/β by more than √k (a proof, given Ball's theorem).* Let 𝒫_k := span{1, z, …, z^{k−1}}, and
+  let ψ_j ∈ 𝒫_k satisfy ‖ψ_j‖_* ≥ β (no Bessel condition is needed). For Σa_j² = 1, apply Ball's theorem in the k-dimensional
+  complex Hilbert space 𝒫_k ⊂ H² to v_j := ψ_j/‖ψ_j‖_2 and t_j := a_j. This gives y ∈ 𝒫_k with ‖y‖_2 = 1 and |⟨y, v_j⟩| ≥ a_j. Then
+  F := y/β ∈ 𝒫_k satisfies |⟨F, ψ_j⟩| = ‖ψ_j‖_2|⟨y, v_j⟩|/β ≥ a_j, because ‖ψ_j‖_2 ≥ ‖ψ_j‖_* ≥ β, and
+  ‖F‖_∞ ≤ Σ_{i<k}|F̂(i)| ≤ √k‖F‖_2 = √k/β.
+  For k = 2, every system in span{1, z}, with any complex structure and any number of functions, has a solution of norm ≤ √2/β.
+  Together with the Schur example in (a), the best constant over such systems lies in [1.144/β, 1.415/β]. Nazarov's real mechanism
+  is two-dimensional, so it cannot give more than a constant factor in the complex problem. An example of better order would need
+  systems that do not lie in any fixed 𝒫_k.
 - Heuristic, not a proof: the low-rank mechanism behind Nazarov's example gives only order 1/β in the complex case. For v ∈ ℂ^k
   the real quadratic form c ↦ |⟨c, v⟩|² on ℝ^k has rank ≤ 2 (rank 1 in the real case). For m well-spread real directions in ℝ^k,
   the nearest direction to its (k − 2)-dimensional kernel lies at angle ≍ m^{−1/2}, not ≍ m^{−1/(k−1)}. This leads to lower
@@ -375,6 +393,15 @@ Results:
 - min R/(a_k²b_k⁴) = 2.58 (the proof gives ≥ 1/K_R = 0.0258).
 So the signs and the direction of every inequality are consistent; the proved constant is pessimistic by a factor ≈ 100 on these
 easy examples. Small examples cannot probe the regime of large |u|, which is where the constant comes from (NOTE F6).
+
+`code_blind/check_h3_kernels.py` (single-threaded, ~12 s) probes that regime with spiky systems. It uses n = 5 rotated
+normalized reproducing kernels ψ_j = s e^{iα_j}(1 − |λ_j|²)^{1/2}/(1 − λ̄_j z), with |λ_j| ∈ [0.95, 0.985] and clustered
+arguments, made real Bessel by s = λ_max(Re Gram)^{−1/2}. Here b_j = s(1 − |λ_j|²)^{1/2} exactly. The grid is M = 8192 and the
+truncation N = 96. Results over 4 seeds:
+- max|u| up to 7.6, max|F| ≤ 1.44 < π/2, max_{m≤N}|F̂(−m)| ≤ 4·10^{−9}, and ∫min(|u|, |u|²) ≤ 0.32 (Lemma 1.1(e): ≤ c_2 = 1.14).
+- ε_k Re⟨F, ψ_k⟩ ≥ 0.076 > 0 in all 20 cases, with min ε_k Re⟨F, ψ_k⟩/(a_k b_k⁴) = 92 and min R/(a_k²b_k⁴) = 125.
+- min ε_k Re⟨F, ψ_k⟩/(a_k b_k²) = 3.87. Nothing is claimed here, but on these examples the gain scales like b², not b⁴. This
+  suggests that the β⁴ of H1–H3 is an artifact of the proof (Remark (2) in §1.4) and not the true behaviour.
 
 ---------------------------------------------------------------------------------------------------------------------
 

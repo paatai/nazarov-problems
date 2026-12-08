@@ -235,3 +235,73 @@ outside Π₊.
   (single-threaded, about 10 s). It covers Lemma 3.3, Lemma 3.5 on bent paths, the Riemann function of Remark 3.9
   (symbolic), Prop. B(ii) for n ≤ 400, the Remark 6.1 formula (0.0197 at s = 1.01ϑ_{n,1}), the constants
   1.9687, 1.392, 16.16 and 2.525 with the log λ_n conversions, and the limit ½ in Lemma 5.3. All agree with the paper.
+
+## Re-review of revision 1
+
+VERDICT: **PASS** (paper auditor 1, 2026-12-08). All ten of my required fixes are applied correctly. The merged passages
+and the other changes introduce no error. No required fix remains. `AUDIT_paper_2.md` was not read.
+
+Files checked: revision 1, `main.tex` md5 027c8ed299e0a01dd2da715c4b7311a7 and `main.pdf` md5
+07bde101451d1d5464130e435bb4b66d, together with `REVISIONS.md` and `STATUS.md`. The comparison base was my saved copy of
+revision 0 (md5 dca18737d18801b4c9b54360b8f1b478).
+
+### What changed
+
+A word diff of revision 0 against revision 1 has 21 hunks. Each one is a change listed in `REVISIONS.md`; there are no
+unlisted edits. No statement of a theorem, proposition, lemma or corollary changed; the only edit inside one is the
+citation in the header of Lemma 4.1. No constant changed (17, 35, 3, 7, 1.97, 1.4, 5, 16.16, 2.53).
+
+### My required fixes
+
+| Fix | Status |
+|---|---|
+| S1 (§8, after Problem 3) | Applied, merged with the other audit's text: "For c < j_{0,1}, Theorem A′ shows that such a bound would be sharp up to the constant; for c ≥ j_{0,1} a matching upper bound is the subject of Problem 1." Correct. |
+| C1 (Lemma 4.1 header) | Applied: [NPS, (6.3), (6.4)]. Correct for arXiv v2. |
+| C2 (Remark 3.10) | Applied: [NPS, Lemma 6.6]. |
+| C3 ([NPS] bibliography entry) | Applied in a broader form ("theorem, section, lemma, equation and page numbers ... refer to this version"). I rechecked every pinpoint against v2: Theorems 1.4, 1.5, 6.1; Lemma 6.6; (6.3)–(6.4); §§6, 6.1, 6.2, 7.1, 7.2; p. 31; footnote on p. 3. All correct. |
+| C4 (§1.1) | Applied verbatim. The consequential edit in §1.2 ("for λ ≥ 3 and every radius less than π, the injectivity radius of S²") is correct. |
+| P1 (Remark 6.1) | Applied (my block plus two additions from the other audit). "Even with a larger constant" is correct, since m_n > K·ratio(f, B(𝐧, s)) for s close to ϑ_{n,1}, for any K. "Because circles have measure zero" is a correct reason for continuity (dominated convergence; the cap areas are continuous and positive). The numerical example is kept as an illustration. |
+| P2 (§7.2, after Prop. 7.2) | Applied, merged: "It does not say that the limit off V is nonzero, so it does not force that limit to be singular across V: the alternative b ≡ 0 is allowed ...". Logically correct and consistent with the preceding sentence. |
+| P3(a) (§7.2) and P3(b) (§6) | Applied verbatim; both now carry 4j_{0,1}/(n+½) ≤ r ≤ π/2. |
+| P4 (§7.3) | Applied ("radius larger than ϑ_{n,1}"). |
+| P5 (§8, after Problem 1) | Applied, merged: "for K > j_{0,1} the construction of Section 4 with c = K and the parameters of that proposition (a ≥ a₁, R ≥ R₁(a) and ρ_n → ∞) does not give this". Correct. The remaining condition 1 < ρ_n ≤ ½ log n is part of the construction in §4.3. |
+
+### Other changes, checked for errors (none found)
+
+- Remark 3.10, the proof added in revision 1. I checked it against the NPS source.
+  - NPS §6.2 defines M_N = max_{1≤j≤N} max_{r∈[0,1]} |B_j(r)/A_j| · Σ|α_j|, with L_N^{(j)}(√(1−r²)) = A_{jN} + rB_{jN}(r),
+    so the choice s = 1 is allowed.
+  - With j = 1 and s = 1: B₁(1) = P_N′(0) − N(N+1)/2, and P_N′(0) = N·P_{N−1}(0) (from (1−x²)P_N′ = N(P_{N−1} − xP_N)).
+    This gives M_N ≥ (1 − 2/(N+1))·Σ|α_j| ≥ ½·max over |w| = 1 of |𝒫_N(w)| for N ≥ 3.
+  - From NPS §6.1: 𝒫_N(w) = Q_N(r_N w), R > 2c₄ + 1, r_N = ½c₆^{−1} log N (so e^{r_N} = N^{1/(2c₆)}), and
+    |G − Q_N| ≤ ½ on D̄(0, r_N) for large N.
+  - Lemma 4.1 gives |E(R + r_N)| ≥ exp(e^R N^{1/(2c₆)}) − c₄ and |E(R)| ≤ e^{e^R} + c₄, hence the stated lower bound
+    for |𝒫_N(1)| and exp(N^{c′}) with c′ = 1/(2c₆).
+  - Renaming the NPS polynomial 𝒫_N removes the clash with the Legendre polynomial P_N. "Parameters R and r_N replaced
+    by our R and ρ" is correct.
+- Remark 3.9 (optional item O2). The added justification is correct: the left side is holomorphic off
+  (1+zw)(1+z₀w₀) = 0 and restricts on w = z̄, w₀ = z̄₀ to the zonal-harmonic equation.
+- Remark 5.1 (the other audit's optional addition). Replacing j₀(R) by j₀(R,θ) in (N1) and τ_n by (3/η)(1−η/2)^n in
+  (N4) is exactly what the modified tail estimate needs. ρ ≤ ½ log n is used only in the tail estimate, so the rest of
+  the argument is indeed unchanged.
+- Remaining content-neutral items, all accurate:
+  - O3 (abstract) and O7 (§4.1, matches the NPS wording).
+  - O4 (§1.3). Any n₀(c) satisfying (N3) or (N4) must tend to ∞, since μ → 0.
+  - O5 (§7.1), and the qualifiers "in the parameter range of Proposition 7.1" (§1.3) and "considered there"
+    (Remark 4.12).
+  - "mentioned" for the footnote (§8), and the quotation location reduced to "p. 31 of arXiv:math/0402412v2".
+- Problem 1 still includes K = j_{0,1}. That is consistent with Proposition 7.1 now being cited only for K > j_{0,1};
+  my optional O9 remains an unchecked suggestion.
+
+### Build and hygiene
+
+- A clean `/tmp` copy of revision-1 `main.tex` builds in three pdflatex passes with exit code 0. The log has no warnings,
+  no undefined references or citations, no over- or underfull boxes, and no rerun requests (only package-info lines).
+  The result is 14 pages.
+- pdftotext of my build and of the shipped `main.pdf` are identical.
+- PDF metadata: Author "Curated by Paata Ivanisvili"; Creator and Producer empty.
+- The author line and the acknowledgment line are unchanged. No other company names appear in `main.tex`,
+  `REVISIONS.md` or `STATUS.md`.
+- The md5 values in `STATUS.md` (main.tex 027c8ed2…, main.pdf 07bde101…, and this file before this section,
+  0603600f…) match. This appended section changes the md5 of `AUDIT_paper_1.md`, so the line in `STATUS.md` that
+  records it needs updating.

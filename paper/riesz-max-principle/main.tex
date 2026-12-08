@@ -469,6 +469,290 @@ $m$ & $s$ & $\rho_m(s)\ \ge$ & $(1+\rho_m(s)^2)^{1/2}\ \ge$\\ \hline
 \label{tab:values}
 \end{table}
 
-%%SECTION6%%
+\section{Round spheres at \texorpdfstring{$s=1$}{s=1}}\label{sec:sphere}
+
+In this section $s=1$, $K(z)=z/|z|^2$, $S\subset\R^3$ is a round sphere of radius $a$, $\sigma$ is its surface measure, $\mu=f\,d\sigma$ with $f$ continuous on $S$, and $M=\int f\dd\sigma$. By Lemma~\ref{lem:cont} with $\beta=2$, $R^1\mu$ is continuous on $\R^3$. If $\mu'$ is the image of $\mu$ under $x\mapsto\lambda x$, then $R^1\mu'(\lambda x)=\lambda^{-1}R^1\mu(x)$ and $\theta_{\mu'}=\lambda^{-1}\theta_\mu$; so all statements of Theorem~\ref{thm:D} are invariant under dilations, and after Step~1 we take $a=1$ and $S$ centred at $0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+\emph{Step 1: the normal component.} Let $S$ be centred at $0$ and let $n(x)=x/a$ be the outward unit normal. For $x,y\in S$, $(y-x)\cdot x=x\cdot y-a^2=-|x-y|^2/2$. Hence, for every $x\in S$,
+\[
+n(x)\cdot R^1\mu(x)=\int\frac{(y-x)\cdot x}{a\,|y-x|^2}\dd\mu(y)=-\frac{M}{2a}.
+\]
+This holds for every real continuous $f$.
+
+\emph{Step 2: $\sup_S|R^1\mu|=\sup_{\supp\mu}|R^1\mu|$.} Let $a=1$ and $U(x)=-\int\log|x-y|\dd\mu(y)$. Differentiation under the integral sign shows $U\in C^1(\R^3)$ with $\nabla U=R^1\mu$. The tangential component $T(x)=R^1\mu(x)-(x\cdot R^1\mu(x))x$ is the gradient of $U|_S$ on $S$. On the unit sphere, $\Delta_S(-\log|x-y|)=\frac12$ for $x\ne y$: with $\vartheta$ the angle between $x$ and $y$, $-\log|x-y|=-\log(2\sin\frac\vartheta2)$ and $\frac1{\sin\vartheta}\partial_\vartheta\big(\sin\vartheta\cdot(-\frac12\cot\frac\vartheta2)\big)=\frac1{\sin\vartheta}\partial_\vartheta(-\cos^2\tfrac\vartheta2)=\frac12$. So $U|_S$ is smooth on $\Omega=S\setminus\supp f$ with $\Delta_SU=M/2$ there. Bochner's formula on the unit sphere, $\frac12\Delta_S|\nabla u|^2=|\nabla^2u|^2+\langle\nabla u,\nabla\Delta_Su\rangle+|\nabla u|^2$, gives $\frac12\Delta_S|T|^2=|\nabla^2U|^2+|T|^2\ge0$ on $\Omega$. So $|T|^2$ is continuous on $S$ and subharmonic on $\Omega$. If $\sup_\Omega|T|^2>\sup_{\supp f}|T|^2$, the maximum of $|T|^2$ over $S$ is attained in a component $\Omega_0$ of $\Omega$, on which $|T|^2$ is then constant; but $\emptyset\ne\partial\Omega_0\subset\supp f$ because $S$ is connected and $\supp f\ne\emptyset$, a contradiction. Hence $\tau:=\sup_S|T|=\sup_{\supp f}|T|$. By Step~1, $|R^1\mu|^2=|T|^2+M^2/4$ on $S$, so
+\[
+\sup_S|R^1\mu|=\sup_{\supp\mu}|R^1\mu|=:A=(\tau^2+M^2/4)^{1/2}.
+\]
+This also holds for every real continuous $f$. From now on $f\ge0$; then $A\ge M/2$ and $\tau\le A$.
+
+\emph{Step 3: density bound.} Let $x_0\in S$ and let $D_\vartheta\subset S$ be the open geodesic cap of angular radius $\vartheta\in(0,\pi)$ about $x_0$, so that $|D_\vartheta|=2\pi(1-\cos\vartheta)$ and $|\partial D_\vartheta|=2\pi\sin\vartheta$. Let $n_\partial$ be the outward unit conormal on $\partial D_\vartheta$. For $y\in S\setminus\partial D_\vartheta$, Green's formula applied to $-\log|\cdot-y|$ on $D_\vartheta$ gives
+\[
+\oint_{\partial D_\vartheta}\nabla_S(-\log|\cdot-y|)\cdot n_\partial\dd\ell=\tfrac12|D_\vartheta|-2\pi\,\mathbf 1_{D_\vartheta}(y);
+\]
+if $y\in D_\vartheta$ one removes a small geodesic disc about $y$, whose boundary contributes $-2\pi$ in the limit. Integrating in $\dd\mu(y)$ (Fubini applies since $\int|x-y|^{-1}\dd\mu(y)$ is bounded, and $\mu(\partial D_\vartheta)=0$) gives $\oint_{\partial D_\vartheta}T\cdot n_\partial\dd\ell=\frac M2|D_\vartheta|-2\pi\mu(D_\vartheta)$. Hence $\mu(D_\vartheta)\le\frac M2(1-\cos\vartheta)+\tau\sin\vartheta$. For $0<r<2$ the set $B(x_0,r)\cap S$ is $D_\vartheta$ with $r=2\sin\frac\vartheta2$, so $1-\cos\vartheta=r^2/2$, $\sin\vartheta\le r$, and
+\begin{equation}\label{eq:capbound}
+\mu(B(x_0,r))\le\tau r+\tfrac14Mr^2\qquad(x_0\in S,\ 0<r<2).
+\end{equation}
+Now let $x\in\R^3$ and $r>0$ with $B(x,r)\cap S\ne\emptyset$, and pick $x_0\in B(x,r)\cap S$, so that $B(x,r)\subset B(x_0,2r)$. If $r<1$, \eqref{eq:capbound} gives $\mu(B(x,r))/r\le2\tau+Mr\le2A+2A$. If $r\ge1$, $\mu(B(x,r))/r\le M\le2A$. So $\theta_\mu\le4A$.
+
+\emph{Step 4: the bound off $S$.} Let $x\notin S$ and $\delta=\dist(x,S)=||x|-1|$. If $\delta\ge\frac12$, then $|R^1\mu(x)|\le M/\delta\le2M\le4A$. Let $0<\delta<\frac12$, $x^*=x/|x|$, $D=S\cap B(x^*,\delta)$ (a cap of area $\pi\delta^2$), and let $\langle\cdot\rangle$ denote the $\sigma$-average over $D$. By Step~2, $|R^1\mu|\le A$ on $S$, so
+\[
+|R^1\mu(x)|\le|\langle R^1\mu\rangle|+\int\big\langle|K(y-x)-K(y-\cdot)|\big\rangle\dd\mu(y)\le A+\int\big\langle|K(y-x)-K(y-\cdot)|\big\rangle\dd\mu(y).
+\]
+For $y\in S$ we have $|y-x|^2=\delta^2+|x|\,|y-x^*|^2\ge\max(\delta^2,|y-x^*|^2/2)$, and $|x-z|<2\delta$ for $z\in D$.
+
+\emph{Near part, $|y-x^*|<2\delta$.} Here $|K(y-x)|\le\delta^{-1}$. Also $\langle|y-\cdot|^{-1}\rangle\le2/\delta$: among subsets of $S$ of area $\pi\delta^2$, the cap about $y$ maximizes the integral of $|y-z|^{-1}$, and since $\sigma\{z:|z-y|<r\}=\pi r^2$ that integral is $\int_0^\delta r^{-1}\cdot2\pi r\dd r=2\pi\delta$. By \eqref{eq:capbound} with $r=2\delta$, the near part is at most $\frac3\delta\mu(B(x^*,2\delta))\le\frac3\delta(2\delta\tau+\delta^2M)\le6\tau+3\delta M\le9A$.
+
+\emph{Far part, $|y-x^*|\ge2\delta$.} The identity $|K(b)-K(c)|=|b-c|/(|b||c|)$ and $|y-z|\ge|y-x^*|/2$ for $z\in D$ give $|K(y-x)-K(y-z)|\le4\sqrt2\,\delta|y-x^*|^{-2}$. By the layer-cake formula and \eqref{eq:capbound},
+\[
+\int_{|y-x^*|\ge2\delta}\frac{\dd\mu(y)}{|y-x^*|^2}\le\int_{2\delta}^2\frac2{r^3}\Big(\tau r+\frac{Mr^2}4\Big)\dd r+\int_2^\infty\frac{2M}{r^3}\dd r\le\frac\tau\delta+\frac M2\log\frac1\delta+\frac M4.
+\]
+Using $\delta\log\frac1\delta\le\frac1e$ and $\delta<\frac12$, the far part is at most $4\sqrt2\tau+2\sqrt2M\delta\log\frac1\delta+\sqrt2M\delta\le\sqrt2(5+4/e)A<9.16A$.
+
+In total $|R^1\mu(x)|\le(1+9+9.16)A<19.2A$.
+
+\emph{Thin shells.} Let $g_\delta\ge0$ be continuous on $\R$ with $\supp g_\delta\subset[1,1+\delta]$ and $\int g_\delta=1$, and let $\mu_\delta=\int g_\delta(t)(D_t)_\#\mu\dd t$, where $D_t(x)=tx$. Then $\mu_\delta\in\cA_3$, with density $g_\delta(|x|)f(x/|x|)|x|^{-2}$, which is continuous because $g_\delta(1)=g_\delta(1+\delta)=0$. Moreover $R^1\mu_\delta(x)=\int g_\delta(t)t^{-1}R^1\mu(x/t)\dd t$. Since $R^1\mu$ is bounded, uniformly continuous and tends to $0$ at infinity, $R^1\mu_\delta\to R^1\mu$ uniformly on $\R^3$ as $\delta\to0$. Every point of $\supp\mu_\delta$ is of the form $t\omega$ with $t\in[1,1+\delta]$, $\omega\in\supp f$, and every $\omega\in\supp f$ is within $\delta$ of $\supp\mu_\delta$. So the ratio of $\mu_\delta$ tends to the ratio of $\mu$, which is less than $19.2$.
+\end{proof}
+
+The thin-shell statement concerns a fixed angular profile and thickness $\delta\to0$; nothing is proved at a fixed positive thickness. Steps~1 and~2 do not use the sign of $f$; positivity enters only through Step~3.
+
+\begin{remark}[the uniform sphere]\label{rem:unifsphere}
+For $f\equiv1$ on the unit sphere, $|R^1\mu|=M/2$ on $S$, and at distance $R>1$ from the centre the field points to the centre and has length $\frac M2g(R)$, where $g(R)=\frac12\int_{-1}^1\frac{2(R-t)}{R^2+1-2Rt}\dd t=\frac1R+\frac{R^2-1}{2R^2}\log\frac{R+1}{R-1}$. At $R=\frac65$ this is $g(\frac65)=\frac56+\frac{11}{72}\log11=1.199678\ldots$. So the best constant for the class of Theorem~\ref{thm:D} lies in $[1.19967,19.2]$, and Lemma~\ref{lem:thick} gives $\Cst(3,1)\ge1.19967$, which is weaker than Theorem~\ref{thm:B}. The maximum of $g$ over $R>1$ is $1.1996786\ldots$ (Appendix~\ref{app:num}).
+\end{remark}
+
+\section{The density form}\label{sec:density}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}\textup{(a)}]
+Let $A=\sup_{\supp\mu}|R^s\mu|$ and $\theta=\theta_\mu<\infty$. For $x\in\supp\mu$ there is nothing to prove. Let $x\notin\supp\mu$, $\delta=\dist(x,\supp\mu)>0$, and choose $x^*\in\supp\mu$ with $|x-x^*|=\delta$.
+
+\emph{A doubling scale.} Let $r_j=2\cdot4^j\delta$ for $j\ge0$, so that $\mu(B(x,r_0))\ge\mu(B(x^*,\delta))>0$. Let $D=4^{d+1}$ and let $k\ge0$ be the least $j$ with $\mu(B(x,r_{j+1}))\le D\mu(B(x,r_j))$; it exists because $\mu$ is finite. Then $\mu(B(x,r_j))\le D^{-(k-j)}\mu(B(x,r_k))\le D^{-(k-j)}\theta r_k^s$ for $j\le k$. Put $R_0=r_k$. Since $B(x,\delta)$ carries no mass and $|y-x|\ge r_j/4$ on $B(x,r_j)\setminus B(x,r_{j-1})$,
+\[
+\int_{B(x,4R_0)}|y-x|^{-s}\dd\mu(y)\le4^s\sum_{j\le k+1}\mu(B(x,r_j))r_j^{-s}\le4^s\theta\Big(\sum_{i\ge0}(4^s/D)^i+1\Big)\le\tfrac73\,4^s\theta,
+\]
+because $4^s/D<1/4$.
+
+\emph{A good radius.} For $r\in[R_0,2R_0]$ let $\Psi(r)=\iint_{|z-x|<r\le|y-x|<4R_0}|y-z|^{-s}\dd\mu(y)\dd\mu(z)$. For fixed $y,z$ the set of $r$ with $|z-x|<r\le|y-x|$ has length at most $|y-z|$. By Lemma~\ref{lem:kernel}(c), $\int_{B(x,4R_0)}|y-z|^{1-s}\dd\mu(y)\le8\max(1,s)\theta R_0$ for $z\in B(x,4R_0)$. Hence $\int_{R_0}^{2R_0}\Psi(r)\dd r\le8\max(1,s)\theta R_0\,\mu(B(x,4R_0))$, and we fix $r\in[R_0,2R_0]$ with $\Psi(r)\le8\max(1,s)\theta\mu(B(x,4R_0))$.
+
+\emph{Averaging.} Let $B=B(x,r)$. Then $\mu(B)\ge\mu(B(x,R_0))\ge D^{-1}\mu(B(x,4R_0))>0$ by the choice of $k$. Since $\mu$-almost every point of $B$ lies in $\supp\mu$, the $\mu$-average $\langle R^s\mu\rangle_B$ over $B$ satisfies $|\langle R^s\mu\rangle_B|\le A$. Decompose $\mu=\mu_1+\mu_2+\mu_3$ with $\mu_1=\mu|_B$, $\mu_2=\mu|_{B(x,4R_0)\setminus B}$, $\mu_3=\mu|_{\R^d\setminus B(x,4R_0)}$.
+\begin{itemize}
+\item $\langle R^s\mu_1\rangle_B=\mu(B)^{-1}\iint_{B\times B}K(y-z)\dd\mu(y)\dd\mu(z)=0$, by antisymmetry and absolute convergence.
+\item $|\langle R^s\mu_2\rangle_B|\le\Psi(r)/\mu(B)\le8\max(1,s)D\theta$.
+\item For $z\in B\subset B(x,2R_0)$ and $|y-x|\ge4R_0$, Lemma~\ref{lem:kernel}(a) gives $|K(y-z)-K(y-x)|\le\max(1,s)2^{s+2}R_0|y-x|^{-s-1}$, and Lemma~\ref{lem:kernel}(b) gives $\int_{|y-x|\ge4R_0}|y-x|^{-s-1}\dd\mu\le(s+1)\theta/(4R_0)$. Hence $|R^s\mu_3(x)-\langle R^s\mu_3\rangle_B|\le(s+1)\max(1,s)2^s\theta$.
+\end{itemize}
+Now $|R^s(\mu_1+\mu_2)(x)|\le\int_{B(x,4R_0)}|y-x|^{-s}\dd\mu\le\frac73 4^s\theta$, and $\langle R^s\mu_3\rangle_B=\langle R^s\mu\rangle_B-\langle R^s\mu_1\rangle_B-\langle R^s\mu_2\rangle_B$, so $|R^s\mu_3(x)|\le A+8\max(1,s)4^{d+1}\theta+(s+1)\max(1,s)2^s\theta$. Adding up, $|R^s\mu(x)|\le A+C_1\theta$.
+\end{proof}
+
+\begin{lemma}[flux bound]\label{lem:flux}
+Let $0<s<d-1$ and $\mu\in\cA_d$. For every ball $B=B(x_0,r)$, $\mu(B)\le c_2\,r^s\sup_{\R^d}|R^s\mu|$ with $c_2=d\,2^{s+1}/(d-s-1)$. In particular Theorem~\ref{thm:E}\textup{(b)} holds.
+\end{lemma}
+
+\begin{proof}
+Since $s+1<d$, $K$ and $\nabla K$ are locally integrable, and the distributional gradient of $K$ has no singular part at $0$, because the flux of $K$ through $\{|w|=\eps\}$ is $O(\eps^{d-1-s})$. As $\operatorname{div}K(w)=(d-s-1)|w|^{-s-1}$ and $R^s\mu=-K*\varrho$, the field $R^s\mu$ is $C^1$ with $\operatorname{div}R^s\mu(x)=-(d-s-1)\int|x-y|^{-s-1}\dd\mu(y)$. By the divergence theorem,
+\[
+(d-s-1)(2r)^{-s-1}\omega_dr^d\mu(B)\le\Big|\int_B\operatorname{div}R^s\mu\Big|=\Big|\int_{\partial B}R^s\mu\cdot\mathbf n\dd\sigma\Big|\le d\,\omega_dr^{d-1}\sup_{\R^d}|R^s\mu|,
+\]
+where $\omega_d=|B(0,1)|$.
+\end{proof}
+
+This is the easy half of \cite[Lemma~2.2]{EN18} (see (K7)), with an explicit constant.
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}\textup{(c)}]
+If $\MP(d,s)$ holds, Lemma~\ref{lem:flux} gives $\theta_\mu\le c_2\sup_{\R^d}|R^s\mu|\le c_2\Cst(d,s)\sup_{\supp\mu}|R^s\mu|$. Conversely, if $\theta_\mu\le C'\sup_{\supp\mu}|R^s\mu|$ for all $\mu\in\cA_d$, part (a) gives $\sup_{\R^d}|R^s\mu|\le(1+C_1C')\sup_{\supp\mu}|R^s\mu|$.
+\end{proof}
+
+For example, $C_1(3,1)=2061.33\ldots$ and $c_2(3,1)=12$. The constants are not optimized.
+
+\subsection{Constraints on counterexamples}
+Multiplying a measure by a constant multiplies $\theta_\mu$ and $R^s\mu$ by the same constant. So if $\MP(d,s)$ fails for some $0<s<d-1$, Theorem~\ref{thm:E} gives $\mu_n\in\cA_d$ with
+\begin{equation}\label{eq:cexseq}
+\theta_{\mu_n}=1,\qquad A_n:=\sup_{\supp\mu_n}|R^s\mu_n|\to0,\qquad c_2^{-1}\le\sup_{\R^d}|R^s\mu_n|\le C_1+A_n.
+\end{equation}
+Indeed, if $\sup_{\R^d}|R^s\mu_n|>n\,A_n$, part (a) gives $(n-1)A_n<C_1\theta_{\mu_n}$. We call such a sequence a counterexample sequence. The next three statements constrain it.
+
+\begin{lemma}[two-point diametral bound]\label{lem:twopoint}
+Let $s>0$ and let $\nu$ be a finite positive Borel measure with compact support, $D=\diam\supp\nu>0$, such that $R^s\nu$ is given by an absolutely convergent integral at every point of $\supp\nu$. Then for every constant vector $V\in\R^d$,
+\[
+\sup_{\supp\nu}|R^s\nu+V|\ge\frac{\nu(\R^d)}{4D^s}.
+\]
+In particular $\sup_{\supp\mu}|R^s\mu|>0$ for every $\mu\in\cA_d$.
+\end{lemma}
+
+\begin{proof}
+Take $z_0,z_1\in\supp\nu$ with $|z_1-z_0|=D$ and let $e=(z_1-z_0)/D$. For $w\in\supp\nu$, $|w-z_1|\le D$ gives $(w-z_0)\cdot e\ge|w-z_0|^2/(2D)$, and symmetrically $(z_1-w)\cdot e\ge|z_1-w|^2/(2D)$. Hence
+\[
+e\cdot(R^s\nu(z_0)-R^s\nu(z_1))\ge\frac1{2D}\int\big(|w-z_0|^{1-s}+|w-z_1|^{1-s}\big)\dd\nu(w)\ge\frac{D^{1-s}\nu(\R^d)}{2D}.
+\]
+For $s\ge1$ this holds because both distances are at most $D$; for $s<1$ because $a^{1-s}+b^{1-s}\ge(a+b)^{1-s}\ge D^{1-s}$. The left side is at most $|R^s\nu(z_0)+V|+|R^s\nu(z_1)+V|$.
+\end{proof}
+
+\begin{lemma}[far-field bound]\label{lem:farfield}
+Let $s\ge1$ and $\mu\in\cA_d$ with $D=\diam\supp\mu$. Then $\sup_{\supp\mu}|R^s\mu|\ge\mu(\R^d)/(2D^s)$. Consequently, every counterexample sequence for $1\le s<d-1$ satisfies $\mu_n(\R^d)\le2A_n(\diam\supp\mu_n)^s$, so $\diam\supp\mu_n/r\to\infty$ uniformly over all balls $B(x,r)$ with $\mu_n(B(x,r))\ge\frac12r^s$.
+\end{lemma}
+
+\begin{proof}
+With $z_0,z_1,e$ as in the proof of Lemma~\ref{lem:twopoint}, $e\cdot R^s\mu(z_0)\ge(2D)^{-1}\int|w-z_0|^{1-s}\dd\mu(w)\ge(2D)^{-1}D^{1-s}\mu(\R^d)$, since $|w-z_0|\le D$ and $1-s\le0$. For the consequence, $\frac12r^s\le\mu_n(\R^d)\le2A_n(\diam\supp\mu_n)^s$.
+\end{proof}
+
+\begin{proposition}[isolated clusters]\label{prop:cluster}
+Let $0<s<d$, $\mu\in\cA_d$ with $\theta_\mu\le\theta$, $x\in\R^d$, $\rho>0$ and $\Lambda\ge2$. If $\supp\mu\cap\{y:\rho\le|y-x|<\Lambda\rho\}=\emptyset$, then
+\[
+\sup_{\supp\mu}|R^s\mu|\ge2^{-s-2}\mu(B(x,\rho))\rho^{-s}-C_K(s+1)\theta/\Lambda.
+\]
+Consequently, in a counterexample sequence, if $\mu_n(B(x_n,\rho_n))\ge c\rho_n^s$ with $c>0$, then for all $n$ with $A_n<2^{-s-3}c$ the annulus $\{\rho_n\le|y-x_n|<\Lambda\rho_n\}$ meets $\supp\mu_n$ whenever $\Lambda\ge\Lambda_0:=2^{s+3}C_K(s+1)/c$.
+\end{proposition}
+
+\begin{proof}
+Let $\mu_{\mathrm{in}}=\mu|_{B(x,\rho)}$ and $\mu_{\mathrm{far}}=\mu-\mu_{\mathrm{in}}$, which is carried by $\{|y-x|\ge\Lambda\rho\}$; we may assume $\mu_{\mathrm{in}}\ne0$. For $z\in\overline{B(x,\rho)}$ and $|y-x|\ge\Lambda\rho\ge2|z-x|$, Lemma~\ref{lem:kernel}(a),(b) give $|R^s\mu_{\mathrm{far}}(z)-R^s\mu_{\mathrm{far}}(x)|\le C_K\rho(s+1)\theta/(\Lambda\rho)$. Apply Lemma~\ref{lem:twopoint} to $\nu=\mu_{\mathrm{in}}$, whose support has diameter at most $2\rho$, with $V=R^s\mu_{\mathrm{far}}(x)$: some $z\in\supp\mu_{\mathrm{in}}\subset\supp\mu$ has $|R^s\mu_{\mathrm{in}}(z)+V|\ge\mu(B(x,\rho))/(4(2\rho)^s)$. Then $|R^s\mu(z)|\ge2^{-s-2}\mu(B(x,\rho))\rho^{-s}-C_K(s+1)\theta/\Lambda$. For the consequence, an empty annulus with $\Lambda\ge\Lambda_0$ would give $A_n\ge2^{-s-2}c-2^{-s-3}c=2^{-s-3}c$.
+\end{proof}
+
+So a counterexample sequence must carry its mass at scales much smaller than its diameter (Lemma~\ref{lem:farfield}), and it cannot contain a dense cluster separated from the rest of the support by an empty annulus of large ratio (Proposition~\ref{prop:cluster}). In $\R^3$ the maximum principle holds, with constants independent of the measure, for measures with continuous density on a plane (Theorem~\ref{thm:A}), on a round sphere when $s=1$ (Theorem~\ref{thm:D}), and for radial densities (K4); counterexamples must be sought outside these classes.
+
+\section{Open problems and missing lemmas}\label{sec:open}
+
+Problem~\ref{prob:main} remains open, and the results of this paper are partial. For $d=3$ and $1\le s<2$ we know: the maximum principle holds on the classes listed at the end of Section~\ref{sec:density}; any admissible constant is at least $(1+\rho_2(s)^2)^{1/2}$; and $\MP(3,s)$ is equivalent to the density bound $\theta_\mu\le C'\sup_{\supp\mu}|R^s\mu|$ on $\cA_3$. We do not know whether $\Cst(3,s)<\infty$ for a single $s\in[1,2)$. Below we isolate what is missing.
+
+\subsection{Non-integer \texorpdfstring{$s$}{s}: reflectionless measures}
+Following \cite[proof of Theorem~2.3]{EN18}, which follows \cite{JN18}, a positive measure $\nu$ without point masses is called \emph{$s$-reflectionless} if $R^s_\nu$ is bounded on $L^2(\nu)$ and $\langle R^s(\psi\nu),1\rangle_\nu=0$ for every Lipschitz compactly supported $\psi$ with $\int\psi\dd\nu=0$, where the pairing is defined as in \cite[\S2]{EN18}. Consider the following compactness statement.
+
+\begin{enumerate}
+\item[$(\mathrm C_s)$] If $\MP(d,s)$ fails, there is a nonzero $s$-reflectionless measure $\nu$ in $\R^d$ with $\nu(B(x,r))\le Cr^s$ for all $x$ and $r$.
+\end{enumerate}
+For $0<s<1$ this is what the proof of \cite[Theorem~2.3]{EN18} establishes. Its ingredients are the flux estimate (K7), a Cotlar-type inequality \cite[Theorem~7.1]{NTV98} (compare Theorem~\ref{thm:E}(a)), the weak-limit lemma \cite[Lemma~8.4]{JN18}, a bound for maximal truncated Riesz transforms \cite[Lemma~2]{Vih96}, and the non-homogeneous $T1$ theorem \cite{NTV03}. The contradiction then comes from \cite[Theorem~1.1]{PT15}, which excludes nonzero reflectionless measures with growth $Cr^s$ for $0<s<1$. Eiderman and Nazarov remark that the proof of \cite{PT15} ``contains estimates of an analog of the Melnikov's curvature of a measure. This is the obstacle to extent the result to $s\ge1$.'' Our reading of the outline of \cite{EN18} is that $s<1$ is used only through \cite{PT15}. This is an inference: we have not re-verified the hypotheses of \cite[Lemma~8.4]{JN18} and of \cite[Lemma~2]{Vih96} for $s\ge1$. So $(\mathrm C_s)$ for $s\ge1$ is conditional.
+
+\begin{problem}[missing lemma $(\mathrm{ML}_s)$]\label{prob:MLs}
+Let $d\ge3$ and let $s\in(1,d-1)$ be non-integer; the main case is $d=3$, $1<s<2$. Is every $s$-reflectionless measure $\nu$ in $\R^d$ with $\nu(B(x,r))\le Cr^s$ equal to zero?
+\end{problem}
+
+If $(\mathrm C_s)$ holds, a positive answer to Problem~\ref{prob:MLs} implies $\MP(d,s)$. Such a proof would give no value of the constant, and by Theorem~\ref{thm:B} any value must tend to infinity as $s$ approaches an integer $m\le d-1$.
+
+\subsection{\texorpdfstring{$s=1$}{s=1}: curvature and the stability of lines}
+For integer $s$ the answer to the question in Problem~\ref{prob:MLs} is negative: multiples of $H^s$ on an $s$-plane are reflectionless (see \cite[\S4]{Tol26}), so the route above is blocked. At $s=1$ there is an extra tool. Eiderman and Nazarov \cite[\S1]{EN18}: ``For $0<s\le1$, the proofs essentially use the Melnikov curvature techniques and do not require the maximum principle. But this tool is absent for $s>1$.'' The tool is the following known identity. For $\mu\in\cA_d$, $d\ge2$,
+\begin{equation}\label{eq:menger}
+\int|R^1\mu|^2\dd\mu=\tfrac16\,c^2(\mu),\qquad c^2(\mu)=\iiint c(x,y,z)^2\dd\mu(x)\dd\mu(y)\dd\mu(z),
+\end{equation}
+where $c(x,y,z)$ is the reciprocal of the circumradius of $x,y,z$ ($0$ for collinear points). It is the untruncated form of the identity of Melnikov \cite{Mel95} and Melnikov--Verdera \cite{MV95}; in $\R^d$ see \cite{Far00}. It follows by symmetrizing $\iiint K(y-x)\cdot K(z-x)\dd\mu^3$ over the six permutations of $(x,y,z)$, since three points span a plane; for $\mu\in\cA_d$ all integrals converge absolutely, so no truncation is needed. Consequently $c^2(\mu)\le6A^2\mu(\R^d)$ with $A=\sup_{\supp\mu}|R^1\mu|$, and every counterexample sequence \eqref{eq:cexseq} for $s=1$ satisfies $c^2(\mu_n)=o(\mu_n(\R^d))$.
+
+\begin{problem}[missing lemma $(\mathrm{ML}_1)$: stability of lines]\label{prob:ML1}
+Is there $\eps_0>0$ such that no $\mu\in\cA_3$ with $\theta_\mu\le1$ satisfies both
+\begin{enumerate}
+\item[(i)] $|R^1\mu|\le\eps_0$ on $\supp\mu$, and
+\item[(ii)] $|\int\varphi\dd\mu-\lambda\int_L\varphi\dd H^1|\le\eps_0$ for every $1$-Lipschitz function $\varphi$ supported in $B(0,1/\eps_0)$, for some line $L$ through $0$ and some $\lambda\in[\frac18,\frac12]$?
+\end{enumerate}
+\end{problem}
+
+\begin{proposition}\label{prop:MPimpliesML1}
+If $\MP(3,1)$ holds, then Problem~\ref{prob:ML1} has a positive answer.
+\end{proposition}
+
+\begin{proof}
+Let $\eps_0\le\frac1{40}$ and suppose $\mu$ satisfies (ii). The function $\varphi(x)=(1-|x|)_+$ is $1$-Lipschitz, supported in $\overline{B(0,1)}\subset B(0,1/\eps_0)$, and $\int_L\varphi\dd H^1=1$. Hence $\mu(B(0,1))\ge\int\varphi\dd\mu\ge\lambda-\eps_0\ge\frac1{10}$, so $\theta_\mu\ge\frac1{10}$. By Lemma~\ref{lem:flux} and $\MP(3,1)$, $\frac1{10}\le c_2\Cst(3,1)\sup_{\supp\mu}|R^1\mu|$ with $c_2=c_2(3,1)=12$. So (i) fails if also $\eps_0<(120\,\Cst(3,1))^{-1}$.
+\end{proof}
+
+Conversely, a positive answer to Problem~\ref{prob:ML1} would imply $\MP(3,1)$ if $(\mathrm C_1)$ holds and if every $1$-reflectionless measure in $\R^3$ with linear growth is a multiple of $H^1$ on a line: blow-up limits of a counterexample sequence at its dense balls would then be lines, and the rescaled measures would violate Problem~\ref{prob:ML1} for large $n$. We have verified neither input. For the Cauchy transform in the plane the flatness of reflectionless measures is a theorem of Jaye and Nazarov (see \cite[\S4]{Tol26}); we do not know a reference in $\R^3$. Modulo these inputs, $\MP(3,1)$ says that a line is not a limit of measures with continuous density whose field is small on their support.
+
+\subsection{Questions about the constant}
+By Theorems~\ref{thm:B} and~\ref{thm:C}, $\liminf_{s\uparrow2}(2-s)\Cst(3,s)\ge1$.
+
+\begin{question}\label{q:rate}
+Is $(2-s)\Cst(3,s)$ bounded as $s\uparrow2$? A positive answer requires, in particular, $\MP(3,s)$ for $s$ close to $2$.
+\end{question}
+
+\begin{question}\label{q:boost}
+Is $\Cst(3,1)>(1+\pi^2/4)^{1/2}$? Does the construction of Theorem~\ref{thm:C} work with the round sphere replaced by an arbitrary compact $C^2$ surface carrying a positive measure whose field at the point $p$ is normal to the surface and of maximal length on the support?
+\end{question}
+
+\begin{question}\label{q:sphere}
+For $1<s<2$, does the maximum principle hold with a constant independent of the measure for measures with continuous density on a round sphere in $\R^3$? For $s\ne1$ the normal component is no longer constant on the sphere: on the unit sphere $x\cdot R^s\mu(x)=-\frac12\int|y-x|^{1-s}\dd\mu(y)$.
+\end{question}
+
+\emph{Summary.} The question of Eiderman and Nazarov for $1\le s<d-1$, and in particular for $d=3$, $1\le s<2$, is open; this paper does not settle it. What we prove is partial: the exact constant $\rho_m(s)$ on planes, the lower bounds $\Cst(d,s)\ge(1+\rho_m(s)^2)^{1/2}$ with blow-up at the integers, the maximum principle on round spheres at $s=1$ with constant $19.2$, and the equivalence with the density bound.
+
+\appendix
+\section{Numerical evidence}\label{app:num}
+
+The computations below are evidence only; no statement of the paper depends on them. Claims marked [numerical] are not proved. Items A.1 and A.2 are reproduced by \texttt{code/check\_constants.py}; the other items come from computations made during the preparation of the paper, with single-threaded quadrature in double precision.
+
+\emph{A.1. Constants.} The closed forms of $\rho_m(s)$, $N_0$ and $c_F=N_0/\rho_m(s)$ agree with independent numerical evaluations of the in-plane constant $c_F$ to $12$ digits for $(m,s)$ with $m=1,2,3$ and several values of $s$ in each range. The identities \eqref{I0}--\eqref{I2} agree with direct two-dimensional quadrature ($m=2$; $s=0.6,1,1.5,1.9$) to $10$ digits, and the moments of Lemma~\ref{lem:moments} agree to $10$ digits. The decimals of Table~\ref{tab:values} are computed with $30$-digit arithmetic and rounded down.
+
+\emph{A.2. The sharpness curve at $(m,s)=(2,1)$.} For $f_\eps$ of Lemma~\ref{lem:trunc}, Gauss's law gives $|F_\eps(y)|=2\pi|y|^{-1}\int_0^{|y|}g(\eps\log r)\dd r$, and the normal field on the axis is $N_\eps(t)=2\pi t\int_0^\infty g(\eps\log r)(r^2+t^2)^{-1}\dd r$. The ratio $Q(\eps)=\max_tN_\eps(t)/\max|F_\eps|$ is a lower bound for the ratio of $\mu_\eps$:
+
+\begin{center}
+\begin{tabular}{ccccccc}
+$\eps$ & 1 & 0.5 & 0.25 & 0.1 & 0.05 & 0.02\\ \hline
+$\max|F_\eps|$ ($\to2\pi=6.2831\ldots$) & 3.2052 & 4.3257 & 5.2088 & 5.8477 & 6.0654 & 6.1961\\
+$\max_tN_\eps(t)$ ($\to\pi^2=9.8696\ldots$) & 2.9158 & 4.9630 & 7.0496 & 8.7186 & 9.2941 & 9.6394\\
+$Q(\eps)$ ($\to\pi/2=1.5707\ldots$) & 0.9097 & 1.1473 & 1.3534 & 1.4910 & 1.5323 & 1.5557
+\end{tabular}
+\end{center}
+
+\noindent The ratio increases towards $\pi/2$ and stays below it, as Theorem~\ref{thm:A} requires.
+
+\emph{A.3. The curvature construction at $s=1$ in $\R^3$.} A direct computation was made for a variant of the construction of Theorem~\ref{thm:C} in which the profile is carried by the sphere itself: the uniform measure of density $2/\pi$ on $S^2$ (the optimal $\lambda$ at $s=1$), plus the image on $S^2$, as a graph over the tangent plane at a pole, of a scaled copy of $|y|^{-1}g_n(\log|y|)\dd y$ with the trapezoid $g_n(v)=\min\{1,\max\{0,(2n-|v|)/n\}\}$. With the outer radius of the profile equal to $0.01$, the ratios are
+\[
+1.572471,\ 1.774230,\ 1.836654,\ 1.854643,\ 1.861402,\ 1.862025\qquad(n=1,2,3,4,6,8),
+\]
+increasing towards $(1+\pi^2/4)^{1/2}=1.8620958\ldots$ [numerical]. This suggests that measures on a round sphere also approach the bound of Theorem~\ref{thm:C} at $s=1$; we do not prove it.
+
+\emph{A.4. A search over axisymmetric surface measures in $\R^3$.} Measures with piecewise constant density on surfaces of revolution (spheres, caps, hemispheres, discs, cylinders, cones, tori and unions of these) were optimized by linear programming, maximizing a component of the field at an off-support point subject to bounds on the field at test points of the support, and then re-checked on finer grids [numerical]. The largest ratios found were $1.547$, $1.845$, $2.304$ and $2.984$ for a flat disc at $s=1$, $1.25$, $1.5$ and $1.75$, all below $\rho_2(s)$, and $1.8137$, $1.8358$, $1.8417$, $1.8438$ for a $60^\circ$ spherical cap at $s=1$ with $48$, $96$, $144$, $192$ panels, above $\pi/2$ and below $1.8620$. The optimal disc density at $s=1$ follows $r^{-1}=r^{s-2}$, the profile of Lemma~\ref{lem:trunc}, and the optimal cap density concentrates at the pole on top of a curved background, as in Theorem~\ref{thm:C}. No ratio grew beyond these values under refinement. For homogeneous double cones $|x|^{s-2}\dd A$ the flat plane gave the largest ratio among the half-angles tested [numerical], and on every cone tested the radial component of the field on the cone did not vanish [numerical].
+
+\emph{A.5. Generic planar densities.} For a sum of three bumps of different sizes on a plane in $\R^3$, the ratios were $1.036$, $1.113$ and $1.383$ at $s=1$, $1.5$, $1.8$, far below $\rho_2(s)=1.5707\ldots$, $2.6220\ldots$, $5.6615\ldots$; the in-plane maximum was attained on the support, as Proposition~\ref{prop:inplane} requires [numerical].
+
+\emph{A.6. Spheres at $s=1$.} For the cap density $f=(1-(\vartheta/0.5)^2)_+^2$ on the unit sphere, $\vartheta$ the angle to a pole, the normal component equals $-M/2$ to six digits inside and outside the support, as in Step~1 of Theorem~\ref{thm:D}, and the ratio is $1.051$ [numerical]. For the uniform sphere (Remark~\ref{rem:unifsphere}) the maximum of $g$ over $R>1$ is $1.1996786\ldots$, attained at $R=1.1996786\ldots$.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{NToV14}
+
+\bibitem[CS07]{CS07}
+L.~Caffarelli and L.~Silvestre, \emph{An extension problem related to the fractional Laplacian}, Comm. Partial Differential Equations \textbf{32} (2007), no.~8, 1245--1260, \href{https://doi.org/10.1080/03605300600987306}{doi:10.1080/03605300600987306}.
+
+\bibitem[EN18]{EN18}
+V.~Eiderman and F.~Nazarov, \emph{On the maximum principle for the Riesz transform}, in: 50 Years with Hardy Spaces, Oper. Theory Adv. Appl. \textbf{261}, Birkh\"auser, Cham, 2018, pp.~257--266, \href{https://doi.org/10.1007/978-3-319-59078-3_12}{doi:10.1007/978-3-319-59078-3\_12}; arXiv:1701.04500.
+
+\bibitem[ENV14]{ENV14}
+V.~Eiderman, F.~Nazarov and A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\mathbb R^2$ is unbounded for $1<s<2$}, J. Anal. Math. \textbf{122} (2014), 1--23, \href{https://doi.org/10.1007/s11854-014-0001-1}{doi:10.1007/s11854-014-0001-1}; arXiv:1109.2260.
+
+\bibitem[Far00]{Far00}
+H.~M.~Farag, \emph{Curvatures of the Melnikov type, Hausdorff dimension, rectifiability, and singular integrals on $\mathbb R^n$}, Pacific J. Math. \textbf{196} (2000), no.~2, 317--339, \href{https://doi.org/10.2140/pjm.2000.196.317}{doi:10.2140/pjm.2000.196.317}.
+
+\bibitem[Jay17]{Jay17}
+B.~Jaye (joint work with F.~Nazarov), \emph{Reflectionless measures for Calder\'on--Zygmund operators}, in: Real Analysis, Harmonic Analysis and Applications, Oberwolfach Rep. \textbf{14} (2017), no.~3, Report 34/2017, pp.~2123--2124, \href{https://doi.org/10.4171/OWR/2017/34}{doi:10.4171/OWR/2017/34}.
+
+\bibitem[JN18]{JN18}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638, \href{https://doi.org/10.1007/s11854-018-0047-6}{doi:10.1007/s11854-018-0047-6}; arXiv:1409.8556.
+
+\bibitem[JNV13]{JNV13}
+B.~Jaye, F.~Nazarov and A.~Volberg, \emph{The fractional Riesz transform and an exponential potential}, St. Petersburg Math. J. \textbf{24} (2013), no.~6, 903--938, \href{https://doi.org/10.1090/S1061-0022-2013-01272-6}{doi:10.1090/S1061-0022-2013-01272-6}; Russian original: Algebra i Analiz \textbf{24} (2012), no.~6, 77--123; arXiv:1204.2135.
+
+\bibitem[Mel95]{Mel95}
+M.~S.~Mel'nikov, \emph{Analytic capacity: discrete approach and curvature of measure}, Sb. Math. \textbf{186} (1995), no.~6, 827--846, \href{https://doi.org/10.1070/SM1995v186n06ABEH000045}{doi:10.1070/SM1995v186n06ABEH000045}.
+
+\bibitem[MV95]{MV95}
+M.~Melnikov and J.~Verdera, \emph{A geometric proof of the $L^2$ boundedness of the Cauchy integral on Lipschitz graphs}, Internat. Math. Res. Notices 1995, no.~7, 325--331, \href{https://doi.org/10.1155/S1073792895000249}{doi:10.1155/S1073792895000249}.
+
+\bibitem[NToV14]{NToV14}
+F.~Nazarov, X.~Tolsa and A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension~1}, Acta Math. \textbf{213} (2014), no.~2, 237--321, \href{https://doi.org/10.1007/s11511-014-0120-7}{doi:10.1007/s11511-014-0120-7}; arXiv:1212.5229.
+
+\bibitem[NTV98]{NTV98}
+F.~Nazarov, S.~Treil and A.~Volberg, \emph{Weak type estimates and Cotlar inequalities for Calder\'on--Zygmund operators on nonhomogeneous spaces}, Internat. Math. Res. Notices 1998, no.~9, 463--487, \href{https://doi.org/10.1155/S1073792898000312}{doi:10.1155/S1073792898000312}.
+
+\bibitem[NTV03]{NTV03}
+F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math. \textbf{190} (2003), no.~2, 151--239, \href{https://doi.org/10.1007/BF02392690}{doi:10.1007/BF02392690}.
+
+\bibitem[PT15]{PT15}
+L.~Prat and X.~Tolsa, \emph{Non-existence of reflectionless measures for the $s$-Riesz transform when $0<s<1$}, Ann. Acad. Sci. Fenn. Math. \textbf{40} (2015), no.~2, 957--968, \href{https://doi.org/10.5186/aasfm.2015.4055}{doi:10.5186/aasfm.2015.4055}.
+
+\bibitem[Tol26]{Tol26}
+X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, in: Proceedings of the International Congress of Mathematicians 2026, Vol.~2: Plenary Lectures, 2026, pp.~313--340, \href{https://doi.org/10.1137/25M1804054}{doi:10.1137/25M1804054}; arXiv:2607.16457.
+
+\bibitem[VE13]{VE13}
+A.~L.~Volberg and V.~Ya.~Eiderman, \emph{Non-homogeneous harmonic analysis: 16 years of development}, Russian Math. Surveys \textbf{68} (2013), no.~6, 973--1026, \href{https://doi.org/10.1070/RM2013v068n06ABEH004868}{doi:10.1070/RM2013v068n06ABEH004868}.
+
+\bibitem[Vih96]{Vih96}
+M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\mathbb R^n$}, Proc. Amer. Math. Soc. \textbf{124} (1996), no.~12, 3797--3804, \href{https://doi.org/10.1090/S0002-9939-96-03522-8}{doi:10.1090/S0002-9939-96-03522-8}.
+
+\end{thebibliography}
 
 \end{document}

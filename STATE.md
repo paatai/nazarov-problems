@@ -170,7 +170,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - hinf-large (P014-Q2 / N140, is H^∞ large in H²?): constructor A (16:55 PT; unaudited) claims the full answer YES (‖F‖_∞ < 143β^{−4};
   disc algebra large too; via anti-analytic partial minimization of Nazarov's functional). Hostile (17:24 PT): no fatal error; main
   theorems VALID (fixes expository; the conditional exponent-2 reading of §6.2 is wrong); new AFAWCT (ψ_j = z^j: Kislyakov 1981). Blind
-  (bc-21a79c42…): running.
+  (17:29 PT): all five VALID (H1 with 121.7β^{−4}). **VERIFIED → N140 SOLVED in repo.** Paper writer: launching (paper/hinf-large/).
 
 ## Thirteenth wave (launched 14:08 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h; plus one follow-up constructor B)
 - riesz-max-principle (P118-Q1 / N047, maximum principle for s-Riesz transforms, 1 ≤ s < d − 1): constructor A (15:58 PT; unaudited): not refuted;

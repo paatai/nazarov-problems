@@ -215,4 +215,116 @@ m-a.e. ζ_0 ∈ K there are c, r > 0 with |f(ζ) − f(ζ_0)| ≥ c|ζ−ζ_0| f
     zeros accumulate everywhere.
 - After §3 these corollaries are superseded by the Main Theorem, so they are not written out.
 
+---------------------------------------------------------------------------------------------------------------------------
+
+## §3. The part of E with infinite angular derivative: a local Löwner lemma
+
+The idea: β(ζ_1) > 1 is a statement about the **unrestricted** liminf of the Julia quotient. So it forces |φ(z)| < |z| on a
+full box at ζ_1, not just in Stolz angles. On that box ψ = φ/z is a holomorphic map into 𝔻, and Löwner's subordination
+argument applies, even though ψ has a pole at 0 when φ(0) ≠ 0.
+
+**Lemma 3.1 (boxes) [proved].** Let ζ_1 ∈ 𝕋 with β(ζ_1) > 1. Then there are ρ ∈ (0, 1/2) and the open arc
+I := {e^{iθ}ζ_1 : |θ| < ρ/4} such that the box
+
+  R := {rη : η ∈ I, 1 − ρ/4 < r < 1}
+
+satisfies |φ(z)| < |z| for every z ∈ R̄ ∩ 𝔻.
+
+*Proof.*
+- Since liminf_{z→ζ_1} J(z) > 1, there is ρ ∈ (0, 1/2) with J(z) > 1 for all z ∈ 𝔻 with |z−ζ_1| < ρ.
+- For z = rη ∈ R̄ ∩ 𝔻 we have |z−ζ_1| ≤ |rη−η| + |η−ζ_1| ≤ ρ/4 + ρ/4 < ρ, since chord ≤ arc.
+- J(z) > 1 means 1−|φ(z)| > 1−|z|, i.e. |φ(z)| < |z|. ∎
+
+**Lemma 3.2 (local Löwner lemma) [proved].** Let R, I be as in Lemma 3.1, fix z_0 ∈ R, and let I' ⊂ I be a compact
+subarc. Then there is C = C(φ, R, z_0, I') < ∞ such that ψ_*(m|_{E∩I'}) ≤ C·m. Equivalently,
+
+  ∫_{E∩I'} f(ψ(ζ)) dm(ζ) ≤ C ∫_𝕋 f dm   for every Borel f: 𝕋 → [0, ∞].
+
+*Proof.*
+- **Setup.**
+  - R is a Jordan domain (a polar rectangle) and I ⊂ ∂R is an open arc of 𝕋. Let F: 𝔻 → R be a Riemann map with
+    F(0) = z_0, and let γ := F^{−1}(I). By (F5)(a),(b), F|_γ: γ → I is a real-analytic diffeomorphism and F' ≠ 0 on γ.
+  - 0 ∉ R̄ because R̄ ⊂ {|z| ≥ 1/2}. So ψ(z) := φ(z)/z is holomorphic on a neighbourhood of R̄ ∩ 𝔻, and |ψ| < 1 on R by
+    Lemma 3.1.
+- **The harmonic function.**
+  - Let f ∈ C(𝕋), f ≥ 0, and u := P[f]. Then u is harmonic in 𝔻, continuous on 𝔻̄, u = f on 𝕋, and 0 ≤ u ≤ ‖f‖_∞.
+  - U := u∘ψ is harmonic on R (u is harmonic, ψ holomorphic into 𝔻), and 0 ≤ U ≤ ‖f‖_∞.
+  - V := U∘F is bounded harmonic on 𝔻. By (F5)(c), U(z_0) = V(0) = ∫_𝕋 V* dm ≥ ∫_γ V* dm, because V* ≥ 0.
+- **Boundary values on γ.**
+  - Let N_0 ⊂ I be the m-null set of points where φ has no nontangential limit (F1).
+  - Let η ∈ γ with ζ := F(η) ∉ N_0. Since F is holomorphic near η with F' ≠ 0 and maps 𝕋 to 𝕋 near η,
+    F(rη) = ζ − κ(1−r)ζ + O((1−r)²) with κ = |F'(η)| > 0. (The tangent iη goes to a tangent of 𝕋 at ζ, and the inside goes
+    to the inside.) So F(rη) → ζ inside Γ_2(ζ) for r near 1.
+  - Hence ψ(F(rη)) → φ(ζ)/ζ, and by continuity of u on 𝔻̄, V(rη) = u(ψ(F(rη))) → u(φ(ζ)/ζ).
+  - If moreover ζ ∈ E, then |φ(ζ)/ζ| = 1 and u(φ(ζ)/ζ) = f(ψ(ζ)). (The nontangential limit equals the radial limit.)
+  - F^{−1}(N_0) is null, because F|_γ is a diffeomorphism. So V*(η) = f(ψ(F(η))) for a.e. η ∈ F^{−1}(E∩I).
+- **Lower bound.** With the change of variables ζ = F(η) on γ, and c := min_{I'} |(F^{−1})'| > 0 (continuous and nonzero on
+  the compact I'):
+
+    U(z_0) ≥ ∫_{F^{−1}(E∩I')} f(ψ(F(η))) dm(η) = ∫_{E∩I'} f(ψ(ζ)) |(F^{−1})'(ζ)| dm(ζ) ≥ c ∫_{E∩I'} f∘ψ dm.
+
+- **Upper bound.** U(z_0) = u(ψ(z_0)) = ∫ f(ξ)P(ψ(z_0), ξ) dm(ξ) ≤ ((1+|ψ(z_0)|)/(1−|ψ(z_0)|)) ∫ f dm, with |ψ(z_0)| < 1.
+- **Conclusion.**
+  - Put C := (1+|ψ(z_0)|)/(c(1−|ψ(z_0)|)). Then μ_1(f) ≤ μ_2(f) for all continuous f ≥ 0, where μ_1 := ψ_*(m|_{E∩I'})
+    and μ_2 := Cm are finite positive Borel measures.
+  - Approximating 1_O from below by continuous functions gives μ_1(O) ≤ μ_2(O) for open O. Outer regularity then gives
+    μ_1(A) ≤ μ_2(A) for Borel A. ∎
+
+**Theorem 3 [proved].** For every holomorphic φ: 𝔻 → 𝔻, ψ_*(m|_{E∩O_>}) ≪ m, and the density is locally bounded on each
+box. In particular ψ_*(m|_{E_∞}) ≪ m, because E_∞ ⊂ O_>.
+
+*Proof.*
+- For each ζ_1 ∈ O_>, Lemma 3.1 gives an open arc I(ζ_1) ∋ ζ_1.
+- 𝕋 is second countable, so countably many arcs I_1, I_2, … cover O_>. Each I_i is a countable union of compact subarcs
+  I'_{i,l}.
+- If m(A) = 0, Lemma 3.2 gives m(E ∩ O_> ∩ ψ^{−1}A) ≤ Σ_{i,l} m(E ∩ I'_{i,l} ∩ ψ^{−1}A) ≤ Σ_{i,l} C_{i,l}·m(A) = 0. ∎
+
+*Remark 3.3.*
+- Theorem 3 does not use φ(0) ≠ 0 or Lemma 2.2.
+- For rotations J ≡ 1, so O_> = ∅. For φ(0) = 0 (not a rotation), |φ(z)| < |z| on all of 𝔻∖{0} by Schwarz, so
+  O_> = 𝕋 and Theorem 3 recovers λ_0 ≪ m (compare Remark 5.3).
+- Only the part of E where the Julia quotient takes values ≤ 1 arbitrarily close to ζ needs Theorem 2. On that part β ≤ 1,
+  so β < ∞ and the Julia–Carathéodory machinery is available.
+
+---------------------------------------------------------------------------------------------------------------------------
+
+## §4. Main Theorem
+
+**Main Theorem [proved].** Let φ: 𝔻 → 𝔻 be holomorphic and not a rotation. Then:
+- (i) λ_0 = ψ_*(m|_E) is absolutely continuous with respect to m;
+- (ii) λ_k = ψ_*(ζ^k 1_E dm) ≪ m for every k ∈ ℤ;
+- (iii) \widehat{φ^n}(n−k) → 0 as n → ∞ for every k ∈ ℤ. That is, C_φ is weakly asymptotically Toeplitz with asymptotic
+  symbol 0: the **WAT conjecture** (N166) holds;
+- (iv) [z^n]φ(z)^n = ∫_𝕋 φ^n ζ^{−n} dm → 0: **Shapiro's question** (N228) has a positive answer for every analytic
+  f: 𝔻 → 𝔻̄ that is not a rotation.
+
+*Proof.*
+- (i) E = E_fin ∪ E_∞ (Lemma 2.1: E_fin ⊂ E) and E_∞ ⊂ E ∩ O_>. For m(A) = 0,
+
+    λ_0(A) = m(E ∩ ψ^{−1}A) ≤ m(E_fin ∩ ψ^{−1}A) + m(E ∩ O_> ∩ ψ^{−1}A) = 0
+
+  by Theorems 2 and 3.
+- (ii) |λ_k| ≤ λ_0.
+- (iii) Use §1.1 and (F6) applied to λ_k.
+- (iv) This is (iii) with k = 0.
+  - An analytic f: 𝔻 → 𝔻̄ either maps 𝔻 into 𝔻, or is a unimodular constant by the maximum principle.
+  - A unimodular constant c gives ∫ c^n ζ^{−n} dm = 0 for n ≥ 1. ∎
+
+*Remark 4.1 (what was used).* Only classical tools:
+- Fatou's theorem;
+- the Julia–Carathéodory theorem;
+- the Lusin–Privalov uniqueness theorem;
+- Lusin's and Egorov's theorems;
+- Carathéodory extension and Schwarz reflection for a Riemann map of a polar rectangle;
+- the Poisson representation of bounded harmonic functions;
+- the Riemann–Lebesgue lemma.
+
+No Aleksandrov–Clark theory is needed.
+
+The mechanism by regions of E:
+- Away from the critical set {β = 1}, and where β < ∞, the boundary map ψ is locally bi-Lipschitz on Lusin pieces.
+- Where the Julia quotient is > 1 on a full neighbourhood, Löwner's lemma for the holomorphic self-map φ/z of a box gives
+  a bounded density.
+- The critical set is null by Lusin–Privalov applied to zφ'/φ − 1.
+
 <!-- APPEND-MARKER -->
