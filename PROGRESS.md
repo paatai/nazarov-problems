@@ -549,3 +549,4 @@
 - 2026-12-07 20:36 PT — sixteenth wave launched (note-writer + constructor A each): semi-one-sided (N134) and density-zero-spectrum (N161).
 - 2026-12-07 20:53 PT — zygmund-exponent constructor B: (N93-P) proved, so exponent 1 (up to logs) for unions of K arcs and for spectra of bounded span is unconditional; exponent 1 on periodic Swiss-cheese sets (Theorem B9); β* < 2 in general open. Hostile audit and blind reconstruction (Z1–Z6) launched.
 - 2026-12-07 21:00 PT — sat-composition paper audit 1: PASS WITH FIXES (all proofs correct; missing hypotheses in the abstract and §1.3, one citation to add, wording). Waiting for audit 2.
+- 2026-12-07 21:03 PT — sat-composition paper audit 2: PASS WITH FIXES (no mathematical error or gap; wording and credit fixes). Revision 1 delegated to the paper writer (both audits merged).
