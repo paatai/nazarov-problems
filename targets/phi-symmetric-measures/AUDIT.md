@@ -16,3 +16,16 @@
 - Blind reconstruction A, level 1 (A1 = Theorem 1 + 𝒥_1, A2 = Lemma T + Cor. T.2, A3 = Proposition H + higher dimensions, A4 = Lemma 2.2): bc-b222d590… →
   `blind_reconstruction_A.md`.
 - Blind reconstruction B, level 1 (B1 = Lemma 1.5, B2 = Lemmas 2.6–2.7, B3 = Proposition D, B4 = Theorem P): bc-6049c6e9… → `blind_reconstruction_B.md`.
+
+## Blind reconstruction A, level 1 (bc-b222d590…, `blind_reconstruction_A.md`), finished 2026-12-08 05:27 PT — recorded by the coordinator
+All four claims **VALID** with complete own proofs (numerics agree, unused in proofs):
+- A1 (Theorem 1, d = 1) VALID by an elementary route (no Titchmarsh, no growth bound): a sign argument at the nearest point for one-sided supports; any gap forces
+  S = a + ℓℤ with 2-periodic weights; S = ℝ ⇒ c·m_1 by smoothing and expanding for small t. Wording fix: the 𝒥_1 sentence must read "members of 𝒥_1 with
+  0 ∈ supp µ" (f may vanish, so 𝒥_1 also contains 0 and Σ_{n odd}δ_n).
+- A2 (Lemma T, Cor. T.2) VALID via the theorem of supports (Hörmander Thm 4.3.3), reading "locally finite" as finitely many points in each bounded set; the
+  ε-hypothesis of Lemma T is genuinely needed for some φ ∈ 𝔉 (explicit one-point counterexample in the file).
+- A3 (Proposition H + higher dimensions) VALID (120° rotation invariance about every lattice point); even slightly stronger: part (2) holds for every
+  translate and needs neither uniform discreteness nor E ∩ V = {0}.
+- A4 (Lemma 2.2, bounded support ⇒ point mass) VALID.
+Status: blind A passed; blind B and hostile audit running.
+

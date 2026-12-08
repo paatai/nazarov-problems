@@ -7,7 +7,8 @@ hypotheses and the claimed conclusions A1–A4 (task message), plus `NOTE.md` §
 PROGRESS/STATE/REPORT, or problems entries. Consequently I could not "compare with the written proof"; the verdicts rest
 on the independent proofs written below.
 
-Status: work in progress (saved incrementally).
+**Summary of verdicts:** A1 VALID (one wording fix in the sentence about $\mathcal J_1$), A2 VALID, A3 VALID,
+A4 VALID. Complete independent proofs are in §§1–4; the issue list is in §6.
 
 ## 0. Conventions and elementary facts
 
@@ -29,9 +30,9 @@ $\int(x-y)\psi(|x-y|)d\mu(y)=0$ for every such $\psi$.
 
 **F0.3 (Mattila symmetry = vanishing shell measure).** $\int_{B(x,r)}(x-y)d\mu(y)=\rho_x((0,r))$ (open ball; the closed
 ball gives $\rho_x((0,r])$). If $\rho_x((0,r))=0$ for all $r>0$, then each coordinate $\rho^{(i)}_x=\alpha-\beta$ (Jordan
-decomposition on $(0,R]$, $\alpha,\beta$ finite) has $\alpha=\beta$ on the $\pi$-system $\{(0,r):0<r<R\}$, which generates
-the Borel sets of $(0,R)$, so $\alpha=\beta$ there by Dynkin's $\pi$–$\lambda$ theorem; hence $\rho_x=0$. The converse is
-trivial. Thus $x\in\operatorname{Sym}(\mu)\iff\rho_x=0$, and $\mu$ is Mattila-symmetric iff $\rho_x=0$ for all $x\in S$.
+decomposition on $(0,R]$, $\alpha,\beta$ finite) has $\alpha=\beta$ on the $\pi$-system $\{(0,r):0<r\le R\}$ (for $r=R$
+by continuity from below), which contains the whole space $(0,R)$ and generates its Borel sets, so $\alpha=\beta$ there by
+Dynkin's $\pi$–$\lambda$ theorem; hence $\rho_x=0$. The converse is trivial. Thus $x\in\operatorname{Sym}(\mu)\iff\rho_x=0$, and $\mu$ is Mattila-symmetric iff $\rho_x=0$ for all $x\in S$.
 
 **F0.4 (strict positivity on the first shell).** If $0<|x-y|<bt$ then $\varphi(|x-y|/t)>0$. This, and $\varphi=0$ beyond
 $b$, are the only properties of $\varphi$ used in A1 and A4.
@@ -249,3 +250,160 @@ symmetric point (for Mattila's $\varphi=\mathbf 1_{[0,1)}$ it does, since then $
 confirmation: `code_blindA/mellin_single_point.py` ($|H_\mu(0,t)|\le10^{-29}$ at 30 digits, versus
 $\rho_0((0,t))\in\{0.022,0.081,-1.47,-23.6\}$ for $t\in\{0.37,1,2.9,11.3\}$). This is why the case $S=\mathbb R$ of A1
 (Prop. 2.4) uses the equations at all points rather than a single-point argument.
+
+---
+
+## 4. A3 — the honeycomb family. Verdict: **VALID**
+
+Setup. $A=\mathbb Z\omega_1+\mathbb Z\omega_2$, $v=(\omega_1+\omega_2)/3=(\tfrac12,\tfrac{\sqrt3}6)$, $|v|=1/\sqrt3$. Since
+$3v\in A$, the cosets $C_j:=A+jv$ depend on $j\in\mathbb Z/3$; they are pairwise distinct ($jv\in A$ iff $3\mid j$, since the
+$\omega_2$-coordinate of $jv$ is $j/3$). $A^\sharp:=A+\mathbb Zv=C_0\cup C_1\cup C_2$ is a lattice (a subgroup of
+$\tfrac13A$). For $x\in C_j$, $y\in C_i$: $2y-x\in C_{2i-j}$ and $x-y\in A+(j-i)v$ ($A$ is a group). Put
+$S_w:=\operatorname{supp}\mu_w=\bigcup_{w_j>0}C_j$ (locally finite) and note $\mu_w(\{z\})=w_j$ for $z\in C_j$. Let $R$ be
+the rotation by $2\pi/3$ about $0$.
+
+### 4.1 Lemma (rotation invariance about every point of $A^\sharp$)
+$R(A)=A$ and $R(C_j)=C_j$ for every $j$. Hence for $z\in A^\sharp$ the rotation $\Theta_z(y):=z+R(y-z)$ maps every coset
+$C_i$ onto itself, and $(\Theta_z)_\#\mu_w=\mu_w$ for every $w$.
+
+*Proof.* $R\omega_1=(-\tfrac12,\tfrac{\sqrt3}2)=\omega_2-\omega_1$ and $R\omega_2=(-1,0)=-\omega_1$, so $R(A)\subset A$, and
+$R^{-1}=R^2$ gives $R(A)=A$. $Rv=(R\omega_1+R\omega_2)/3=(\omega_2-2\omega_1)/3=v-\omega_1$, so
+$R(C_j)=A+jRv=A+jv-j\omega_1=C_j$. For $z\in C_j$: $\Theta_z(C_i)=z+R(C_i-z)=z+R(C_{i-j})=z+C_{i-j}=C_i$. A bijection
+preserving each coset preserves $\mu_w$, which gives the same mass $w_i$ to every point of $C_i$. $\square$
+
+### 4.2 Part (1)
+Let $\psi$ be bounded Borel with bounded support (real or complex valued), $x\in A^\sharp\supset S_w$, and
+$J:=\int(x-y)\psi(|x-y|)\,d\mu_w(y)$ (a finite sum). Since $\Theta_x$ fixes $x$, $x-\Theta_x(y)=R(x-y)$ and
+$|x-\Theta_x(y)|=|x-y|$; using $(\Theta_x)_\#\mu_w=\mu_w$,
+$$J=\int(x-\Theta_xy)\psi(|x-\Theta_xy|)\,d\mu_w(y)=R\,J .$$
+$R-I$ is invertible (eigenvalues $e^{\pm2\pi i/3}\ne1$), so $J=0$. With $\psi=\varphi(\cdot/t)$: $\mu_w$ is $\varphi$-symmetric
+for every bounded Borel $\varphi$ with bounded support; with $\psi=\mathbf 1_{[0,r)}$: Mattila-symmetric. $\square$
+(A2 is not needed here; numerically, all $330$ coset shell sums with $9r^2\le630$ vanish exactly, see §5.)
+
+### 4.3 Three lemmas
+**Lemma 4.3a (core lemma; no discreteness).** Let $\nu=\sum_{e\in E}f(e)\delta_e$ on $\mathbb R^n$ (a sum of non-negative
+measures over an arbitrary index set, i.e. $\nu(B)=\sup$ of finite partial sums, a measure by Tonelli for counting
+measure), where $2y-x\in E$ and $f(2y-x)=f(x)$ for all $x,y\in E$. Let $P:=\{z:\nu(\{z\})>0\}$. Then for all $x,y\in P$:
+$2y-x\in P$ and $\nu(\{2y-x\})=\nu(\{x\})$.
+
+*Proof.* $\nu(\{z\})=f(z)$ if $z\in E$ and $0$ otherwise, so $P=\{e\in E:f(e)>0\}$. For $x,y\in P$: $2y-x\in E$ and
+$f(2y-x)=f(x)>0$. $\square$
+
+**Lemma 4.3b.** The atom set $S_w$ of $\mu_w$ (equivalently, of any translate of $\mu_w$) is symmetric about each of its
+points with weights preserved [for all $x,y\in S_w$: $2y-x\in S_w$ and $\mu_w(\{2y-x\})=\mu_w(\{x\})$] iff
+$w_0=w_1=w_2$ or exactly two $w_j$ vanish.
+
+*Proof.* ($\Leftarrow$) All equal: $S_w=A^\sharp$ is a group and all weights coincide. Only $w_j>0$: $S_w=C_j$ and
+$2j-j=j$. ($\Rightarrow$) Let $J_+=\{j:w_j>0\}\neq\emptyset$. If $J_+=\{j,i\}$ with $j\ne i$ and $k$ the third index, then
+$j+i+k\equiv0$, so $2j-i\equiv-j-i\equiv k$ (mod 3): for $y\in C_j$, $x\in C_i$, $2y-x\in C_k\not\subset S_w$. If
+$|J_+|=3$: $y\in C_0,x\in C_1$ gives $2y-x\in C_2$, so $w_1=w_2$; $y\in C_1,x\in C_0$ gives $2y-x\in C_2$, so $w_0=w_2$.
+The property is invariant under translation. $\square$
+
+**Lemma 4.3c.** Let $\nu\ne0$ be a purely atomic measure whose atom set $P$ is locally finite. If
+$\nu=\sum_{e\in E}f(e)\mathcal H^k|_{V+e}$ with $V$ a $k$-dimensional linear subspace and $f\ge0$, then $k=0$.
+
+*Proof.* If $k\ge1$ and $f(e)>0$, pick $z\in(V+e)\setminus P$ ($V+e$ is uncountable) and $r>0$ with $B(z,r)\cap P=\emptyset$
+($P$ closed). Then $0=\nu(B(z,r))\ge f(e)\mathcal H^k(B(z,r)\cap(V+e))=f(e)\omega_kr^k>0$, a contradiction. So $k\ge1$
+forces $f\equiv0$, i.e. $\nu=0$. $\square$
+
+### 4.4 Part (2)
+*Exceptional $w$.* If $w_0=w_1=w_2=c>0$: $\mu_w=\sum_{e\in A^\sharp}c\,\delta_e\in\mathcal J_2$ ($k=0$, $V=\{0\}$, $E=A^\sharp$
+uniformly discrete with minimal distance $1/\sqrt3$, $E\cap V=\{0\}$, $E$ a group hence point-symmetric, $f\equiv c$,
+$f(0)>0$). If only $w_j>0$: $\mu_w$ is the translate by $jv$ of $w_j\sum_{a\in A}\delta_a\in\mathcal J_2$ ($E=A$).
+
+*Otherwise.* Let $\nu$ be any translate of $\mu_w$ (with or without $0\in\operatorname{supp}\nu$) and suppose
+$\nu=\sum_{e\in E}f(e)\mathcal H^k|_{V+e}$ with $E$ point-symmetric and $f$ symmetric (uniform discreteness and $E\cap V=\{0\}$
+not assumed). Lemma 4.3c gives $k=0$, Lemma 4.3a then says that the atom set of $\nu$ is symmetric about each of its points
+with weights preserved, and Lemma 4.3b says $w$ is exceptional — a contradiction. $\square$
+
+*Consequence.* For every admissible $\varphi$ (indeed every bounded Borel $\varphi$ with bounded support) the honeycomb
+$\mu_{(1,1,0)}$ is $\varphi$-symmetric by (1), has $0\in A\subset\operatorname{supp}$, and is not in $\mathcal J_2$. So
+$Q(2,\varphi)$ fails for every admissible $\varphi$; since $\mu_{(1,1,0)}(B(0,R))\asymp R^2$, it fails even under JNT's power
+growth. (Geometrically: each honeycomb vertex has its three nearest neighbours at mutual angles $2\pi/3$, so their sum
+is $0$, but the honeycomb is not centrally symmetric about its vertices.)
+
+### 4.5 Part (3)
+Let $d\ge3$, $n:=d-2\ge1$, $\mathbb R^d=\mathbb R^2\times\mathbb R^n$, $\pi$ the projection to $\mathbb R^2$, $W:=\ker\pi$,
+$\lambda_1:=\sum_{z\in\mathbb Z^n}\delta_z$, $\lambda_2:=\mathcal H^n|_{\mathbb R^n}=m_n$, $\nu_i:=\mu_w\otimes\lambda_i$ (locally finite),
+$\operatorname{supp}\nu_i=S_w\times\operatorname{supp}\lambda_i$.
+
+*$\varphi$-symmetry (every $w$, every bounded Borel $\varphi$ with bounded support).* For $x=(x',x'')\in\operatorname{supp}\nu_i$
+let $\Theta(y',y''):=(\Theta_{x'}(y'),\,2x''-y'')$. It fixes $x$, has linear part $L=R\oplus(-I_n)$, and
+$\Theta_\#\nu_i=(\Theta_{x'})_\#\mu_w\otimes(\sigma_{x''})_\#\lambda_i=\nu_i$ (checked on rectangles; Lemma 4.1, and
+$\sigma_{x''}(y'')=2x''-y''$ preserves $\lambda_1$ because $x''\in\mathbb Z^n$, and preserves $m_n$). As in 4.2, $J=LJ$, and
+$L-I=(R-I)\oplus(-2I_n)$ is invertible, so $J=0$.
+
+*Discrete case, $w$ non-exceptional.* $\nu_1$ is purely atomic with locally finite atom set $S_w\times\mathbb Z^n$ and
+$\nu_1(\{(s,z)\})=\mu_w(\{s\})$. If $\nu_1=\sum f(e)\mathcal H^k|_{V+e}$ with $E$ point-symmetric and $f$ symmetric, Lemma 4.3c
+gives $k=0$ and Lemma 4.3a gives the point-symmetry with weights of the atom set; for $x=(x',0)$, $y=(y',0)$ with
+$x',y'\in S_w$ this says $2y'-x'\in S_w$ and $\mu_w(\{2y'-x'\})=\mu_w(\{x'\})$, contradicting Lemma 4.3b. (Again neither
+uniform discreteness nor $E\cap V=\{0\}$ is used.)
+
+*Non-discrete case, $w$ non-exceptional.* Suppose $\nu_2=\sum_{e\in E}f(e)\mathcal H^k|_{V+e}\in\mathcal J_d$; write
+$P_s:=\{s\}\times\mathbb R^n$, so $\operatorname{supp}\nu_2=\bigsqcup_{s\in S_w}P_s$.
+1. *$k=n$ and $V=W$.* Some $f(e)>0$ (else $\nu_2=0$). For $z\in V+e$, $\nu_2(B(z,r))\ge f(e)\mathcal H^k(B(z,r)\cap(V+e))>0$,
+   so $V+e\subset\operatorname{supp}\nu_2$. $\pi(V+e)$ is a connected subset of the locally finite set $S_w$, hence one
+   point $s$; as $0\in V$, $\pi(V)=\{0\}$, so $V\subset W$ and $k\le n$. If $k<n$, then $\nu_2(V+e)=\mu_w(\{s\})\,m_n(V+e)=0$
+   ($V+e$ is a proper affine subspace of $P_s\cong\mathbb R^n$), whereas $\nu_2(V+e)\ge f(e)\mathcal H^k(V+e)>0$. So $k=n$, $V=W$,
+   and $V+e=P_{\pi(e)}$.
+2. *$\pi|_E$ is injective.* $0\in E$ since $E\cap V=\{0\}$. For $y\in E$, $\sigma_y\sigma_0(x)=x+2y$ and
+   $\sigma_0\sigma_y(x)=x-2y$ map $E$ into $E$, so $E+2\Lambda\subset E$, where $\Lambda$ is the group generated by $E$. If
+   $e,e'\in E$ and $\pi(e)=\pi(e')$, then $2(e-e')\in(0+2\Lambda)\cap W\subset E\cap V=\{0\}$, so $e=e'$.
+3. *Reduction to the plane.* For Borel $B\subset\mathbb R^2$: $\nu_2(B\times[0,1]^n)=\mu_w(B)$, and by 1–2 also
+   $=\sum_{e\in E:\,\pi(e)\in B}f(e)$. With $E':=\pi(E)$ and $f'(\pi(e)):=f(e)$ (well defined by 2) this says
+   $\mu_w=\sum_{e'\in E'}f'(e')\delta_{e'}$; $E'$ is point-symmetric ($\pi$ is linear) and
+   $f'(2\pi(y)-\pi(x))=f(2y-x)=f(x)=f'(\pi(x))$. Lemmas 4.3a–b give a contradiction.
+
+Hence for non-exceptional $w$ both $\nu_1,\nu_2\notin\mathcal J_d$; taking $w_0>0$ (e.g. the honeycomb) gives
+$0\in\operatorname{supp}\nu_i$, so $Q(d,\varphi)$ fails for every $d\ge2$ and every admissible $\varphi$. $\square$
+
+---
+
+## 5. Numerics (evidence only; scripts in `code_blindA/`)
+
+- `honeycomb_exact.py` (integer arithmetic, coordinates $3\times$ the $(\omega_1,\omega_2)$-coordinates, $9|\cdot|^2=X^2+XY+Y^2$).
+  For centres in $C_0,C_1,C_2$ and each coset $C_i$ separately, all $330$ shell sums $\sum_{s\in C_i,|s-x|=r}(s-x)$ with
+  $9r^2\le630$ vanish exactly (the box is large enough that these shells are complete: $X^2+XY+Y^2\ge\frac34\max(|X|,|Y|)^2$).
+  For $d=3$ and $\mu_w\otimes\sum_{z\in\mathbb Z}\delta_z$ with $w\in\{(1,1,0),(2,5,0),(1,2,3),(1,1,1)\}$, all $136$–$204$
+  weighted shell sums with $9r^2\le324$ vanish exactly. The test "atom set symmetric about each of its points with weights
+  preserved" (Lemma 4.3b) returns True exactly for $w\in\{(1,1,1),(1,0,0),(0,0,4)\}$ among the eight $w$ tried. A
+  floating-point evaluation of $H$ for a smooth admissible $\varphi$ ($\varphi\equiv1$ on $[0,1)$, smooth step to $0$ on
+  $[1,1.6)$) on the honeycomb gives $\max|H|=3.9\cdot10^{-13}$ over $x\in\{0,v\}$ and six values of $t$; the negative control
+  (coset $C_1$ shifted by $0.03$) gives $0.14$.
+- `mellin_single_point.py` (30-digit quadrature): Remark 3.5.
+
+These numerics test only the statements whose proofs are already complete; they are not used in any proof.
+
+---
+
+## 6. Verdicts
+
+| Claim | Verdict | What the proof uses |
+|---|---|---|
+| A1 | **VALID**, with a wording fix to the $\mathcal J_1$ sentence | first-contact Lemma 2.1, propagation along gaps, mollification plus small-$t$ asymptotics when $S=\mathbb R$; no Titchmarsh, no Fourier, no growth |
+| A2 | **VALID** | Titchmarsh / theorem of supports (Hörmander Thm 4.3.3, or the classical $L^1$ form via $G(s)=g([0,s])$) for the first statement; elementary for the equivalences |
+| A3 | **VALID** | rotation by $2\pi/3$ about every point of $A^\sharp$; core point-symmetry Lemma 4.3a; for $d\ge3$ the reduction in §4.5 |
+| A4 | **VALID** | one farthest point and one large $t$ |
+
+Issues found (none affects the mathematics of A1–A4):
+1. **A1, last sentence (wording fix needed).** Since $f$ may vanish, $\mathcal J_1$ contains $0$ and measures such as
+   $\sum_{n\ \mathrm{odd}}\delta_n$ ($E=\mathbb Z$, $f=\mathbf 1_{\mathrm{odd}}$) whose support misses $0$. The correct statement
+   is $\{\mu\in\mathcal J_1:0\in\operatorname{supp}\mu\}=\{\text{list measures with }0\in S\}$ (proved in §2.6). (Every
+   nonzero member of $\mathcal J_1$ is a list measure, but not every list measure is in $\mathcal J_1$: e.g. $\delta_1\notin\mathcal J_1$.)
+2. **A2, reading of "locally finite".** The proof uses "every bounded set meets $S$ in finitely many points". Then $S$ is
+   closed and equals $\operatorname{supp}\mu$. If "locally finite" were weakened to "discrete" (each point of $S$ isolated
+   in $S$), $\operatorname{supp}\mu$ could contain accumulation points outside $S$, and the equivalences would need
+   re-examination; I did not pursue this.
+3. **Not an error, but a recorded constraint.** In the first statement of A2 the hypothesis "$\rho_x$ vanishes on
+   $(0,\varepsilon)$" cannot be dropped for general $\varphi\in\mathfrak F$ (Remark 3.5: $\varphi=\mathbf 1_{[0,1)}+\frac14\mathbf 1_{[0,2)}$
+   and an explicit $\mu$ with $H_\mu(0,\cdot)\equiv0$ but $\rho_0\ne0$). It can be dropped for $\varphi=\mathbf 1_{[0,1)}$.
+4. **A3, slightly stronger than claimed.** In (2) no translate of a non-exceptional $\mu_w$ is of the stated form, whether
+   or not $0$ is in its support, and neither uniform discreteness nor $E\cap V=\{0\}$ is needed. In (3) the
+   $\varphi$-symmetry holds for every $w$ and every bounded Borel $\varphi$ with bounded support. For the non-discrete product
+   the proof that it is not in $\mathcal J_d$ uses $E\cap V=\{0\}$ (to make $\pi|_E$ injective); for the discrete product it
+   does not.
+
+Comparison with the written proof: not performed, because the task forbade reading `constructor_A.md`. The coordinator
+should compare §§1–4 with it; in particular, A1 here needs no Titchmarsh-type theorem. If the written A1 proof relies on
+§3.3 or on a single-point Mellin argument at non-isolated points, Remark 3.5 shows that the latter would be insufficient
+for general $\varphi\in\mathfrak F$.

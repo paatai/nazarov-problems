@@ -297,7 +297,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   running. If B10 is verified → N210 PARTIAL + paper.
 - phi-symmetric-measures (P110-Q4 / N059): constructor A done (05:04 PT; unaudited): Q YES for d = 1 (complete list, every φ ∈ 𝔉, no growth);
   Q NO for every d ≥ 2 (honeycomb / three-coset lattices are φ-symmetric for every φ, not in 𝒥_2; non-discrete for d ≥ 3); growth s < 2 ⇒ 𝒥_d (sharp);
-  Theorem P (planar Gaussian growth ⇒ Mattila-symmetric). Hostile (bc-943fcc10…), blind A (bc-b222d590…), blind B (bc-6049c6e9…): running.
+  Theorem P (planar Gaussian growth ⇒ Mattila-symmetric). Blind A (05:27 PT): Theorem 1, Lemma T/Cor. T.2, Prop. H (+ higher d), Lemma 2.2 all
+  VALID (elementary proof of Theorem 1; 𝒥_1 wording fix). Hostile (bc-943fcc10…), blind B (bc-6049c6e9…): running.
 - reflectionless-growth (P104-Q3 / N055): constructor A done (04:57 PT; unaudited): no power bound; isolated clusters light (Thm 4.1) and nearly
   (⌊s⌋+1)-flat (Thm 5.1); lacunary thin shells rigid (Cor 6.2); LAL ⇒ power growth along a sequence [conditional]. Blind (05:16 PT): W1–W8 all
   VALID (better constants in 5.1, 7.1). Hostile (05:19 PT): no fatal error, fixes F1–F5, S1 (LAL with threshold ≍ D/Λ); 3.2, 4.1, 5.1, 6.1–6.2
