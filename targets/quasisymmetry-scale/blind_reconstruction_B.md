@@ -1,4 +1,4 @@
-STATUS (2026-12-08, blind reconstructor B, level 1, draft v1 — proofs complete, numerics pending): W1 VALID · W2 VALID · W3 VALID (diagonal consequence of W2) · W4 VALID (explicit form: $c\,\mathrm{sinc}(c/n)<w/\sin(\alpha/2)+j_{\pi/\alpha,1}$ when $c/n\le\pi/2$) · W5 VALID. All five were reconstructed from the statements with my own proofs (below). The comparison with the constructor's written proof was NOT made: that file is forbidden to me by the task file.
+STATUS (2026-12-08, blind reconstructor B, level 1, v2 — proofs complete, numerics done): W1 VALID · W2 VALID · W3 VALID (diagonal consequence of W2) · W4 VALID (explicit form: $c\,\mathrm{sinc}(c/n)<w/\sin(\alpha/2)+j_{\pi/\alpha,1}$ when $c/n\le\pi/2$) · W5 VALID. All five were reconstructed from the statements with my own proofs (below); surrogate numerics with actual degree-600/1000 harmonics show the sign change exactly at $j_{1,1}$ ($k=1$) and $j_{2,1}$ ($k=2$). The comparison with the constructor's written proof was NOT made: that file is forbidden to me by the task file.
 
 # Blind reconstruction B — target quasisymmetry-scale, claims W1–W5
 
@@ -57,7 +57,7 @@ $\int\lvert\nabla_{g_n}\phi\rvert^2dA_{g_n}=\int W^2\lvert\nabla\psi\rvert^2+\La
 
 *Step 7 (sector).* With polar coordinates $(r',\theta')$ at $v$, $\theta'$ measured from the bisector, and $\nu=\pi/\alpha\ge1$, the function $u_1=J_\nu(j_{\nu,1}r'/c')\cos(\nu\theta')$ is smooth in $V$, Lipschitz on $\overline V$ ($u_1=O(r'^\nu)$, $\nabla u_1=O(r'^{\nu-1})$ at the vertex), vanishes on $\partial V$, hence lies in $H^1_0(V)$, and $-\Delta u_1=(j_{\nu,1}/c')^2u_1$; Green's formula on $V\setminus D(v,\delta)$, $\delta\to0$, gives $R_E(u_1)=(j_{\nu,1}/c')^2$. Taking $\phi_m\in C_c^\infty(V)$ with $\phi_m\to u_1$ in $H^1$, Steps 5–6 give $1<\mathrm{sinc}(c/n)^{-2}(j_{\nu,1}/c')^2$, i.e. $c'<j_{\nu,1}/\mathrm{sinc}(c/n)$, i.e. $c\,\mathrm{sinc}(c/n)<w/\sin(\alpha/2)+j_{\pi/\alpha,1}$. $\square$
 
-*Remarks.* (i) Only the largest gap is used, and it gives the strongest bound ($w/\sin(\alpha/2)$ and $j_{\pi/\alpha,1}$ both decrease as $\alpha$ grows). (ii) The hypothesis $n>c/\pi$ of W4 is enough for the coordinates; I use $c/n\le\pi/2$ only in Step 1 ($\cos\vartheta\ge0$), which holds for all large $n$, as W4 is asymptotic. (iii) For $\alpha=\pi$ and $w=0$ this is the classical statement that a nonzero eigenfunction cannot be $\le0$ on both half-discs of a disc of rescaled radius $>j_{1,1}$, sharpening Corollary `cor:Bp` of the paper.
+*Remarks.* (i) Only the largest gap is used, and it gives the strongest bound ($w/\sin(\alpha/2)$ and $j_{\pi/\alpha,1}$ both decrease as $\alpha$ grows). (ii) The hypothesis $n>c/\pi$ of W4 is enough for the coordinates; I use $c/n\le\pi/2$ only in Step 1 ($\cos\vartheta\ge0$), which holds for all large $n$, as W4 is asymptotic. (iii) The content of W4 is for small $w>0$: for $\alpha=\pi$ and $w=w_n\to0$ it says that a positive set confined to an $o(1)$-neighbourhood of a diameter forces $c\le j_{1,1}+o(1)$ (this sharpens Corollary `cor:Bp` of the paper, whose threshold is $4j_{0,1}$). For $w=0$ the positive set would be null, $f\le0$ on the cap, and Proposition `prop:B` already gives the stronger bound $c\le j_{0,1}(1+o(1))$. (iv) Barta's inequality: J. Barta, C. R. Acad. Sci. Paris 204 (1937), 472–473; the proof in Step 5 is self-contained.
 
 ---
 
@@ -71,7 +71,7 @@ $\int\lvert\nabla_{g_n}\phi\rvert^2dA_{g_n}=\int W^2\lvert\nabla\psi\rvert^2+\La
 
 *(c) Conclusion.* Suppose $b\not\equiv0$ and $c>j_{0,1}$. Since $\Delta b=-b\ge0$, $b$ is subharmonic and $\le0$, so $b<0$ on $D$ by the strong maximum principle. Let $\Omega=D(0,j_{0,1})$, $\overline\Omega\subset D$, $Z(y)=J_0(\lvert y\rvert)$: $\Delta Z+Z=0$, $Z=0$ and $\partial_\nu Z=-J_1(j_{0,1})<0$ on $\partial\Omega$. Green: $0=\int_\Omega(Z\Delta b-b\Delta Z)=\int_{\partial\Omega}(Z\partial_\nu b-b\partial_\nu Z)=J_1(j_{0,1})\int_{\partial\Omega}b<0$. Contradiction. $\square$
 
-*Remark.* The examples of W1/W2 for $c>j_{0,1}$ are consistent with W5: off the strips $u/(2\varepsilon/\rho)$ converges to a multiple of $-J_k(\lvert Y\rvert)\lvert\sin k\varphi\rvert$, but inside the strips $u$ is huge (Remark `rem:size`-type cancellation), so the rescalings do not converge in $L^1$.
+*Remark (consistency, heuristic).* W5 does not contradict Theorem W below for $j_{0,1}<c<j_{k,1}$: it says that the rescalings $U_n$ of those examples cannot converge in $L^1(D(0,c))$ to a nonzero limit, for any normalisation $m_n$. This is expected, since off the strips $u$ is comparable to the background $-2F_{n,k}(\xi)\lvert\Im z^k\rvert\approx-2k!\,n^{-k}J_k(\lvert Y\rvert)\lvert\sin k\varphi\rvert$, which is $\le0$ but NOT a solution of $\Delta b+b=0$ across the diameters (it has a kink there), while inside the strips $u$ is presumably huge (as in Remark `rem:size` of the paper; numerically confirmed in §5, not proved).
 
 ---
 
@@ -114,7 +114,7 @@ Also $\operatorname{erf}W=\frac2{\sqrt\pi}\int_0^1We^{-\tau^2W^2}d\tau$ gives $\
 $$\lvert\Phi(w)-1\rvert=\lvert\operatorname{erfc}W\rvert\le\frac{2\beta_K}{\cosh(x/2)}\,e^{-\frac{K^2}2\cosh x\lvert\cos y\rvert}.$$
 By oddness the same bound holds for $\lvert\Phi(w)+1\rvert$ when $y\in[-\frac{3\pi}2,-\frac\pi2]$. So on $\frac\pi2\le\lvert y\rvert\le\frac{3\pi}2$: $\lvert\Phi-\operatorname{sgn}y\rvert\le2\beta_K/\cosh(x/2)$, and on $\frac{3\pi}4\le\lvert y\rvert\le\frac{5\pi}4$ (where $\lvert\cos y\rvert\ge2^{-1/2}$): $\lvert\Phi-\operatorname{sgn}y\rvert\le2\beta_Ke^{-a\cosh x}$, $a:=K^2/(2\sqrt2)\ge\sqrt2$. Growth: $\lvert W\rvert\le K\cosh\frac x2\le Ke^{\lvert w\rvert/2}$ and $-\Re W^2\le\frac{K^2}2(\cosh\lvert w\rvert-1)\le\frac{K^2}4e^{\lvert w\rvert}$, so $\lvert\Phi(w)\rvert\le\frac2{\sqrt\pi}Ke^{\lvert w\rvert/2}e^{K^2e^{\lvert w\rvert}/4}$.
 
-(c) *Gluing.* Let $\chi\in C^\infty(\mathbb R)$ be even, $0\le\chi\le1$, $\chi=1$ on $[-\frac{3\pi}4,\frac{3\pi}4]$, $\chi=0$ off $(-\frac{5\pi}4,\frac{5\pi}4)$, $\lvert\chi'\rvert\le1$ (possible: the transition intervals have length $\pi/2>1$). Put $G(w)=\chi(y)\Phi(w)+(1-\chi(y))\operatorname{sgn}y$ (smooth: $1-\chi=0$ near $y=0$) and $g=\bar\partial G=\frac i2\chi'(y)\,(\Phi(w)-\operatorname{sgn}y)$, supported in $T=\{\frac{3\pi}4\le\lvert y\rvert\le\frac{5\pi}4\}$, with $\lvert g\rvert\le\beta_Ke^{-a\cosh x}\mathbf 1_T$ by (b). Hence $\lVert g\rVert_\infty\le\beta_Ke^{-a}$ and $\lVert g\rVert_1\le\beta_K\pi\int_{\mathbb R}e^{-a\cosh x}dx\le\beta_K\pi e^{-a}\sqrt{2\pi/a}$ (use $\cosh x\ge1+x^2/2$). Let $v(w)=\frac1\pi\int g(\omega)\,\frac{dm(\omega)}{w-\omega}$. Truncating $g$ by smooth cut-offs in $\Re\omega$ and using the classical result for $C^1_c$ data (Hörmander, *An introduction to complex analysis in several variables*, Thm 1.2.2) together with the uniform bound in (d) below, $v$ is continuous and $\bar\partial v=g$ in $\mathcal D'$. Then $S:=G-v$ is continuous with $\bar\partial S=0$ in $\mathcal D'$, hence entire.
+(c) *Gluing.* Let $\chi\in C^\infty(\mathbb R)$ be even, $0\le\chi\le1$, $\chi=1$ on $[-\frac{3\pi}4,\frac{3\pi}4]$, $\chi=0$ off $(-\frac{5\pi}4,\frac{5\pi}4)$, $\lvert\chi'\rvert\le1$ (possible: the transition intervals have length $\pi/2>1$; mollify a linear ramp of slope $1/(\pi/2-0.5)<1$; $\chi\in C^1$ would also suffice for everything below, e.g. the cubic smoothstep, $\lvert\chi'\rvert\le\frac32\cdot\frac2\pi<1$, used in §5). Put $G(w)=\chi(y)\Phi(w)+(1-\chi(y))\operatorname{sgn}y$ (smooth: $1-\chi=0$ near $y=0$) and $g=\bar\partial G=\frac i2\chi'(y)\,(\Phi(w)-\operatorname{sgn}y)$, supported in $T=\{\frac{3\pi}4\le\lvert y\rvert\le\frac{5\pi}4\}$, with $\lvert g\rvert\le\beta_Ke^{-a\cosh x}\mathbf 1_T$ by (b). Hence $\lVert g\rVert_\infty\le\beta_Ke^{-a}$ and $\lVert g\rVert_1\le\beta_K\pi\int_{\mathbb R}e^{-a\cosh x}dx\le\beta_K\pi e^{-a}\sqrt{2\pi/a}$ (use $\cosh x\ge1+x^2/2$). Let $v(w)=\frac1\pi\int g(\omega)\,\frac{dm(\omega)}{w-\omega}$. Truncating $g$ by smooth cut-offs in $\Re\omega$ and using the classical result for $C^1_c$ data (Hörmander, *An introduction to complex analysis in several variables*, Thm 1.2.2) together with the uniform bound in (d) below, $v$ is continuous and $\bar\partial v=g$ in $\mathcal D'$. Then $S:=G-v$ is continuous with $\bar\partial S=0$ in $\mathcal D'$, hence entire.
 
 (d) *Bounds on $v$.* Globally, $\lvert v(w)\rvert\le\frac1\pi(2\pi\lVert g\rVert_\infty+\lVert g\rVert_1)\le\beta_Ke^{-a}(2+\sqrt{2\pi/a})\le\beta_K$ (the middle expression decreases in $a$ and equals $0.9986\,\beta_K$ at $a=\sqrt2$). For $s=\lvert w\rvert\ge5\pi/2$: points $\omega\in T$ with $\lvert\omega-w\rvert<s/2$ have $\lvert\Re\omega\rvert>s/2-5\pi/4=:R_s\ge0$, so
 $\lvert v(w)\rvert\le\frac2{\pi s}\lVert g\rVert_1+\beta_Ke^{-a\cosh R_s}\cdot s\le\beta_K\big(\tfrac{1.025}s+s\,e^{-\sqrt2\cosh(s/2-5\pi/4)}\big)$.
@@ -196,7 +196,33 @@ The growth of $c_n$ is not explicit (it is governed by $n_0(c,k)$, which in my p
 
 ## 5. Numerics (evidence only)
 
-(pending)
+Scripts and outputs in `code_blindB/` (single-threaded; numpy/scipy/mpmath; total runtime about 1 minute). No proof depends on them.
+
+**(a) Elementary inequalities** (`checks.py`, `checks_out.txt`): $\min(\cosh\frac x2-\frac{1+x}2)=0.0328>0$; $e^{-a}(2+\sqrt{2\pi/a})=0.9987$ at $a=\sqrt2$ and decreasing; $\sup_s$ of the bound for $(1+s)\lvert v\rvert/\beta_K$ is $11.12\le12$ (at $s\approx10.1$); the erfc bound of Lemma J(a) holds on $2\cdot10^5$ random points (max ratio $0.987$); the erf growth bound (max ratio $0.99999$); the product formula for $k\le11$ (error $10^{-14}$). **One side claim of my v1 draft was wrong and is corrected above:** $4.04/\log n\le8.1/\log\lambda_n$ fails for $n\le50$ and holds for $n\ge51$; the proof uses $n\ge2^{10}$ anyway.
+
+**(b) The jump function of Lemma J** (`jump.py`, `jump_K2_out.txt`, `jump_K3_out.txt`): $v$ computed by the singularity-free polar quadrature $v(w)=\frac1\pi\int_0^{2\pi}\!\int_0^\infty g(w-re^{i\theta})e^{-i\theta}dr\,d\theta$, cubic smoothstep $\chi$. At 67 points with $\lvert\Im w\rvert\ge\pi/2$, $\lvert\Re w\rvert\le14$, $\lvert\Im w\rvert\le7$: $\max(1+\lvert w\rvert)\lvert S-\operatorname{sgn}\Im w\rvert/\beta_K=4.29$ ($K=2$), $4.70$ ($K=3$), against the proved $32$; $\max\lvert v\rvert/\beta_K=0.046$ (proved $\le1$); $\max(1+\lvert w\rvert)\lvert v\rvert/\beta_K=0.21$ (proved $\le12$). Holomorphy of $S=G-v$ inside the gluing bands, where $\lvert\bar\partial G\rvert=\lvert g\rvert$ reaches $1.5\cdot10^{-3}$: $\lvert\bar\partial S\rvert\le4\cdot10^{-6}$ (finite differences, $h=10^{-3}$, at the level of the quadrature error). This confirms the sign convention $v=g*\frac1{\pi z}$.
+
+**(c) Evaluator cross-checks** (`crosscheck.py`): the series for $F_{n,j}$ agrees with `hyp2f1` to $9\cdot10^{-48}$ and $z^jF_{n,j}(\xi)$ with the closed form of `lem:closed` (via Ferrers functions) to $5\cdot10^{-48}$; direct high-precision summation of $u$ at single points agrees with the FFT evaluation of (d) and shows the expected picture: $u\approx$ background off the strip, $\lvert u\rvert\rho/\varepsilon$ up to $\sim10^4$ inside it.
+
+**(d) Sign pattern of actual degree-$n$ harmonics** (`sign_surrogate.py`, `sign_k1_out.txt`, `sign_k2_out.txt`). $u=T_n[f_N]$ with $f(t)=it^k\prod_{m<k}\Phi(e^{im\pi/k}\rho t/\varepsilon)$, i.e. the construction of §3 with the bare entire function $\Phi=\operatorname{erf}(-iK\sinh\frac w2)$ in place of $S$ (legitimate for this test because $\rho<3\pi/2$: on $\overline D(0,\rho)$ the correction $v$ is not needed). Taylor coefficients by a 2048-point DFT at 60 digits, truncation where $\lvert\sigma_j\rvert\rho^j<10^{-30}\max$, polar grid $36\times720$ of $B(\mathbf n,c/n)$, sums by FFT with a hi/lo split of 60-digit coefficients. "max off" = maximum of $u\rho/\varepsilon$ over grid points off the closed strips.
+
+$k=1$, $K=3$, $\rho=2.5$, $N=343$, strips occupy $74.5\%$ of the cap ($n=600$; the $n=1000$ values agree to 3 digits):
+
+| $c$ | 1.0 | 2.0 | 2.4 | 2.8 | 3.2 | 3.5 | 3.7 | 3.8 | **3.9** | 4.1 | 4.5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| max off | $-2.80$ | $-1.89$ | $-1.45$ | $-1.00$ | $-0.578$ | $-0.294$ | $-0.125$ | $-0.047$ | $\mathbf{+0.027}$ | $+0.177$ | $+0.480$ |
+| fraction $\{u>0\}$ | .200 | .204 | .205 | .207 | .211 | .213 | .215 | .216 | .231 | .293 | .381 |
+
+$k=2$, $K=2$, $\rho=3.5$, $N=496$, $n=1000$, strips occupy $84.6\%$ of the cap:
+
+| $c$ | 4.0 | 4.5 | 4.8 | 5.0 | 5.1 | 5.2$^*$ | **5.4** | 5.8 |
+|---|---|---|---|---|---|---|---|---|
+| max off | $-2.0\mathrm e{-3}$ | $-1.1\mathrm e{-3}$ | $-6.3\mathrm e{-4}$ | $-3.2\mathrm e{-4}$ | $-1.7\mathrm e{-4}$ | $-1.3\mathrm e{-5}$ | $\mathbf{+2.7e{-4}}$ | $+6.8\mathrm e{-4}$ |
+| fraction $\{u>0\}$ | .315 | .322 | .327 | .332 | .335 | .339 | .383 | .433 |
+
+$^*$For $c=5.2$ the outermost grid radius is $n\vartheta=5.128<j_{2,1}=5.1356$, so the grid does not sample the thin annulus beyond $j_{2,1}$; the sign change is between $5.1$ and $5.4$.
+
+What this shows: the sign mechanism of Proposition M works for actual spherical harmonics well beyond $j_{0,1}\approx2.405$ (one diameter, up to $c=3.8$) and beyond $j_{1,1}\approx3.832$ (two diameters, up to $c=5.1$), and it breaks exactly where the background $-F_{n,k}$ changes sign ($j_{1,1}$, resp. $j_{2,1}$), as W4 predicts for vein patterns. What it does not show: the $1/\log n$ asymptotics (here $\rho$ is fixed and the strips occupy most of the cap), or anything in the regime of the proof's constants ($K$ from (K), $\rho=\frac12\log n$).
 
 ---
 
@@ -205,3 +231,15 @@ The growth of $c_n$ is not explicit (it is governed by $n_0(c,k)$, which in my p
 1. My construction of the jump function is a single erf composed with $\sinh(w/2)$ plus one $\bar\partial$-correction, not "glued erf-type functions"; the claims do not depend on the gluing method.
 2. The two points I would check first in any written proof of W1/W2: (a) whether the error of the jump function is shown to be $o(\text{margin})$ next to the diameters, where the margin is only $\asymp1/\lvert\zeta\rvert$ relative (a uniform error $\kappa$ forces $\kappa=o(1/\log n)$, see the remark after Lemma J); (b) for $k\ge2$, the near-origin overlap of the strips: the path from $0$ necessarily crosses a region where the product $S_k$ is of size $C(K,k)$, and it must be paid for by the factor $\lambda_n\varepsilon^2/\rho^2$ of the kernel integral (here (n3)).
 3. W4 is stronger than stated: the $o(1)$ is $O(c^3/n^2)$, uniformly in $w$ and $\alpha$.
+4. The constant $4.04$ (resp. $4.04k$) corresponds exactly to closed strips of width $\pi$ (in $\zeta=\rho z/\varepsilon$) along $k$ full diameters, $\rho=\frac12\log n$, and $1+\varepsilon_n^2\le1.01$. Any written proof that needs wider strips (e.g. width $\pi+O(\sqrt{\log\log n})$ because of a uniform jump error) gives $4.04(1+o(1))$, not $4.04$, unless it also adjusts $\rho$.
+
+## 7. Checklist of the points of attention in the task
+
+| Point | Where handled |
+|---|---|
+| Uniformity in $r\in(0,c/n]$ | §3.7: all constants depend on $(c,k)$ only; $\varepsilon\le\varepsilon_n$ enters only via (n2); (B) holds on the whole cap $B(\mathbf n,c/n)$. |
+| Background sign on the whole cap | §3.1, (B): exact identity (3.1) $T_n[\pm it^k]=-2F_{n,k}(\xi)\lvert\Im z^k\rvert$ and the uniform limit $F_{n,k}\to\Lambda_k>0$ on $[0,c]$, $c<j_{k,1}$. |
+| Entire approximation of sign functions, error bounds | Lemma J (explicit erfc tail bound, explicit Cauchy-transform bounds with constants $1$ and $12$, final constant $32\beta_K$, decay $1/(1+\lvert w\rvert)$), Lemma P (products), §5(b) numerics. |
+| Area of the positive set | §3.7: positive set inside the closed strips, no widening; ratio $\le2k(1+\varepsilon^2)/\rho$. |
+| Barta-type comparison | §1 Steps 5–7 (self-contained ground-state substitution, metric comparison with explicit $\mathrm{sinc}(c/n)$, sector test function). |
+| Constants | $4.04=4\cdot1.01$; $8.1$ needs $n\ge51$ (true for $n\ge n_0$); (K), (n1)–(n5) explicit up to the qualitative thresholds $n_1$ (Lemma B1) and $J(k,K)$. |

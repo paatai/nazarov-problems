@@ -126,3 +126,48 @@ Proposition 1.10), and `code/check_v2.py` with `code/check_v2_output.txt` (evide
 F1 Lemma 9.1(ii); F2 and F3 §1.7 (and §1.5, §9.1 for F3); F4 Theorem 1.8(a) (13.543); F5 Remark 10.6; F6 orders written out, no
 undefined exponent symbol; F7 §9.3; F8 not applicable (the constructor's Remark B.6 is not used); F9 Lemma 9.4(b), Corollary 9.5
 and Remark 10.3. Details in `STATUS.md`.
+
+## Version 2, revision 1
+
+- **Audited version:** `main.tex` md5 de8f32928bd39f44741b6f163efc6544, 974 lines; `main.pdf` md5
+  cd0c7e0de3134eb4cd6f42dfa189a020, 22 pp. Both version-2 paper audits (`AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md`): PASS WITH
+  FIXES, presentation only.
+- **Revision 1:** `main.tex` md5 e86566b1d24d79d03f6ebcb61f5829cc, 974 lines; `main.pdf` md5
+  0f1474f1a8e23fddfb81a784bb72ea80, 22 pp.
+- **Build:** four pdflatex passes, with no warnings, no undefined references and no over- or underfull boxes. Auxiliary files
+  removed. The author line, the PDF metadata and the acknowledgment line are unchanged.
+
+Every required fix of both audits is applied with the auditors' exact replacement texts. No statement, proof or constant changes.
+The two P2 fixes address the same sentence of §1.5; they are applied in sequence, audit 2's text up to "with the functionals" and
+then audit 1's text from "the functionals" on, and this row is marked "merged". A word-level diff against the audited version
+shows changes on lines 208, 726, 728, 730, 732, 737, 748, 750, 752, 756, 771 and 894 only.
+
+### Required fixes
+
+| Audit, item | Location (line in the audited version) | New text, in brief |
+|---|---|---|
+| 1-P1 | §9.3, display (730) | "m_{3/4} = 2.622057…, q_{3/4}(1) = 0.452481…, σ_{3/4} = 13.33754…, 2m_{3/4}(2σ_{3/4})^{1/2} = 27.08476…": truncated, which is what "…" means elsewhere in the paper (were 2.622058…, 0.452482…, 27.08477…). The same values are now in `STATUS.md`. |
+| 1-P2 + 2-P2 (merged) | §1.5, second paragraph (208) | "With these bounds the norming function ν_ψ itself serves as test function for the Bregman term, and no cutoff is needed: for Theorem 1.9 we combine the L² bound with the functional Φ, and for Theorem 1.8 the weak-L² bound with the functionals Φ_{α,s}(z) = φ_{α,s}(\|z\|), where φ_{α,s}(0) = φ_{α,s}'(0) = 0 and φ_{α,s}''(r) = (1+r²/s²)^{−α}, ½ < α < 1; this profile is …". This is audit 2's text followed by audit 1's text; the rest of the sentence is unchanged. |
+| 1-P3 | Remark 10.2 (894) | "… for such r no minimizer g = f + k_λ(f) with ‖f‖₂ ≤ 1 has \|g\| = u." (was "the function u is not a minimizer") |
+| 2-P1 | §9.3 and the proof of Lemma 9.7 (726–771) | Ψ_α is renamed Υ_α, including Υ_α' and Υ_α'': all 27 occurrences, on lines 726, 728, 732, 737, 748, 750, 752, 756 and 771; no other change. Υ is not used elsewhere in the paper. The rename is also made in `STATUS.md` and in the comments of the two version-2 scripts. |
+| 2-P3 | §9.3, numerical paragraph (732) | "… left Riemann sums on a geometric grid in [1,X], X = 10¹⁶, bound the integral over [1,X] from above; since Υ_α''(x) ≤ 2αx^{2α−2} and b_α(x) ≤ 2m_α²/(p_α(X)²x) for x ≥ X, the integral over [X,∞) is at most 2αm_α²X^{2α−2}/((1−α)p_α(X)²); and right Riemann sums of the decreasing function (1−t)(1+t²)^{−α} bound q_α(1) = ∫₀¹(1−t)(1+t²)^{−α}dt from below. Such a computation in floating-point arithmetic, with p_α evaluated through the regularized incomplete beta function and decreased by the relative margin 10⁻⁹, gives …", with Υ_α'' as 2-P1 requires. The text was checked against `sigma_upper` in `code/constants_v2.py`: a geometric grid up to 10¹⁶, left sums, the same tail bound, right sums for q(1), and `betainc` with the factor 1 − 10⁻⁹. |
+
+### Other files
+
+| File | Change |
+|---|---|
+| `STATUS.md` | Version 2 part: md5 values and page count of revision 1, the truncated constants of 1-P1, Υ_α (2-P1), the version-2 audit record, the code md5 values, and the status line "Version 2: awaiting confirmation of revision 1 by both paper auditors". |
+| `code/constants_v2.py`, `code/check_v2.py` | The comments, and the local variable `Psi2` (now `Ups2`), follow the rename Ψ_α → Υ_α. Both scripts were rerun and reproduce their output files byte for byte. md5: `constants_v2.py` 0d38ea220201be2d0cbeae712c17141b, `check_v2.py` 2f84f5f9d37f68796c5a4a59e925ba1a; the output files are unchanged (31e2e6c0…, b2cd7ac1…). |
+
+### Optional suggestions declined
+Revision 1 applies the required fixes only, and no statement or constant may change.
+
+| Audit, item | Reason |
+|---|---|
+| 2-O1 | It would sharpen the statement of Proposition 1.10 and the proof of Proposition 1.7(b). |
+| 2-O2 | It would change the hypothesis and the reference in Remark 4.10. |
+| 2-O3 | It would add a statement to Lemma 9.4(a). |
+| 2-O4 | It would add a sentence of content to §1.4. |
+| 2-O5 | It concerns how the code is distributed (for example as an ancillary file), which is decided outside the paper. |
+| 2-O6 | It would reorder Remark 6.2; not required. |
+| 2-O7 | The auditor calls the overlaps harmless in context; no change. |

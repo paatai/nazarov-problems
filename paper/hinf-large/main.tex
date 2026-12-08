@@ -205,7 +205,7 @@ For Theorems~\ref{thm:exp2} and~\ref{thm:pisix} we test the first-order conditio
 \[
 \int_\T v\,\bar w\,dm+\lambda\int_\T|k|^2\,\bar w\,dm=\ip f{Gw},\qquad v=g\bar G\ge0,\quad g=f+k
 \]
-(Lemma~\ref{lem:EL}). With $w=O-1$, where $O$ is the outer function with $|O|=\min(1,R/|g|)$, it gives a weak-$L^2$ bound for the minimizers, and with $w=z^n$ it gives $\int_\T v^2\,dm\le2(\sup|G|)^2\|f\|_2^2$ and hence an $L^2$ bound (Lemma~\ref{lem:apriori} and Corollaries~\ref{cor:L2crude} and~\ref{cor:L2}). With the $L^2$ bound, the norming function $\nu_\psi$ itself serves as test function for the Bregman term, and no cutoff is needed (Theorem~\ref{thm:pisix}). For Theorem~\ref{thm:exp2} we combine the weak-$L^2$ bound with the functionals $\Phi_{\alpha,s}(z)=\varphi(|z|)$, $\varphi''(r)=(1+r^2/s^2)^{-\alpha}$, $\frac12<\alpha<1$; this profile is that of Nazarov's functional for $L^p$ \cite[Part~2, lines 410--442]{Na}.
+(Lemma~\ref{lem:EL}). With $w=O-1$, where $O$ is the outer function with $|O|=\min(1,R/|g|)$, it gives a weak-$L^2$ bound for the minimizers, and with $w=z^n$ it gives $\int_\T v^2\,dm\le2(\sup|G|)^2\|f\|_2^2$ and hence an $L^2$ bound (Lemma~\ref{lem:apriori} and Corollaries~\ref{cor:L2crude} and~\ref{cor:L2}). With these bounds the norming function $\nu_\psi$ itself serves as test function for the Bregman term, and no cutoff is needed: for Theorem~\ref{thm:pisix} we combine the $L^2$ bound with the functional $\Phi$, and for Theorem~\ref{thm:exp2} the weak-$L^2$ bound with the functionals $\Phi_{\alpha,s}(z)=\varphi_{\alpha,s}(|z|)$, where $\varphi_{\alpha,s}(0)=\varphi_{\alpha,s}'(0)=0$ and $\varphi_{\alpha,s}''(r)=(1+r^2/s^2)^{-\alpha}$, $\frac12<\alpha<1$; this profile is that of Nazarov's functional for $L^p$ \cite[Part~2, lines 410--442]{Na}.
 
 \subsection{What does not work}
 (1) \emph{Projection.} Applying the Riesz projection to a bounded solution of the coefficient problem in $L^\infty(\T)$ keeps the coefficients but leads only to BMOA (Proposition~\ref{prop:weak}).
@@ -723,18 +723,18 @@ By Lemma~\ref{lem:partial}(b), $I(g)\le\frac12$, so $\int_{\{|g|<1\}}|g|^2\,dm\l
 \subsection{The moment bound}
 For $\frac12<\alpha<1$ and $x>0$ let
 \[
-\Psi_\alpha(x)=(1+x^2)^\alpha-1,\qquad b_\alpha(x)=\frac{2m_\alpha^2}{p_\alpha(x)^2\,x},\qquad A_\alpha=\frac1{2q_\alpha(1)},\qquad \sigma_\alpha=\alpha2^\alpha A_\alpha+\int_1^\infty\Psi_\alpha''(x)\,b_\alpha(x)\,dx.
+\Upsilon_\alpha(x)=(1+x^2)^\alpha-1,\qquad b_\alpha(x)=\frac{2m_\alpha^2}{p_\alpha(x)^2\,x},\qquad A_\alpha=\frac1{2q_\alpha(1)},\qquad \sigma_\alpha=\alpha2^\alpha A_\alpha+\int_1^\infty\Upsilon_\alpha''(x)\,b_\alpha(x)\,dx.
 \]
-Then $1/\omega_{\alpha,s}=1+\Psi_\alpha(\cdot/s)$ is the weight in Lemma~\ref{lem:test} for $\Phi_{\alpha,s}$. The integral is finite: for $x\ge1$ we have $\Psi_\alpha''(x)=2\alpha(1+x^2)^{\alpha-2}(1+(2\alpha-1)x^2)\le2\alpha(1+x^2)^{\alpha-1}\le2\alpha x^{2\alpha-2}$ and $b_\alpha(x)\le2m_\alpha^2/(p_\alpha(1)^2x)$, and $2\alpha-3<-1$. For $\alpha=\frac34$, numerical quadrature of these explicit one-dimensional integrals gives
+Then $1/\omega_{\alpha,s}=1+\Upsilon_\alpha(\cdot/s)$ is the weight in Lemma~\ref{lem:test} for $\Phi_{\alpha,s}$. The integral is finite: for $x\ge1$ we have $\Upsilon_\alpha''(x)=2\alpha(1+x^2)^{\alpha-2}(1+(2\alpha-1)x^2)\le2\alpha(1+x^2)^{\alpha-1}\le2\alpha x^{2\alpha-2}$ and $b_\alpha(x)\le2m_\alpha^2/(p_\alpha(1)^2x)$, and $2\alpha-3<-1$. For $\alpha=\frac34$, numerical quadrature of these explicit one-dimensional integrals gives
 \[
-m_{3/4}=2.622058\ldots,\quad q_{3/4}(1)=0.452482\ldots,\quad\sigma_{3/4}=13.33754\ldots,\quad 2m_{3/4}(2\sigma_{3/4})^{1/2}=27.08477\ldots,
+m_{3/4}=2.622057\ldots,\quad q_{3/4}(1)=0.452481\ldots,\quad\sigma_{3/4}=13.33754\ldots,\quad 2m_{3/4}(2\sigma_{3/4})^{1/2}=27.08476\ldots,
 \]
-and $m_{3/4}(2\sigma_{3/4})^{1/2}=13.54238\ldots$. Since $\Psi_\alpha''$ is decreasing on $(0,\infty)$, because $(\log\Psi_\alpha'')'(x)=2(\alpha-1)x(3+(2\alpha-1)x^2)/((1+x^2)(1+(2\alpha-1)x^2))<0$, and $b_\alpha$ is decreasing, left Riemann sums bound the integral from above; such a computation in floating-point arithmetic with explicit margins, with an explicit bound for the tail, gives $\sigma_{3/4}<13.3377$ and $2m_{3/4}(2\sigma_{3/4})^{1/2}<27.085$. For $\alpha=0.8407$, quadrature gives $2m_\alpha(2\sigma_\alpha)^{1/2}=24.1813\ldots$, which is close to the minimum over $\alpha$, and the Riemann sums give $2m_\alpha(2\sigma_\alpha)^{1/2}<24.1815$. The script \texttt{code/constants\_v2.py} carries out these computations. The numerical constants in Theorem~\ref{thm:exp2} rest on them; the order $\beta^{-2}$, with some absolute constant, needs only the finiteness of $\sigma_\alpha$.
+and $m_{3/4}(2\sigma_{3/4})^{1/2}=13.54238\ldots$. Since $\Upsilon_\alpha''$ is decreasing on $(0,\infty)$, because $(\log\Upsilon_\alpha'')'(x)=2(\alpha-1)x(3+(2\alpha-1)x^2)/((1+x^2)(1+(2\alpha-1)x^2))<0$, and $b_\alpha$ is decreasing, left Riemann sums on a geometric grid in $[1,X]$, $X=10^{16}$, bound the integral over $[1,X]$ from above; since $\Upsilon_\alpha''(x)\le2\alpha x^{2\alpha-2}$ and $b_\alpha(x)\le2m_\alpha^2/(p_\alpha(X)^2x)$ for $x\ge X$, the integral over $[X,\infty)$ is at most $2\alpha m_\alpha^2X^{2\alpha-2}/((1-\alpha)p_\alpha(X)^2)$; and right Riemann sums of the decreasing function $(1-t)(1+t^2)^{-\alpha}$ bound $q_\alpha(1)=\int_0^1(1-t)(1+t^2)^{-\alpha}\,dt$ from below. Such a computation in floating-point arithmetic, with $p_\alpha$ evaluated through the regularized incomplete beta function and decreased by the relative margin $10^{-9}$, gives $\sigma_{3/4}<13.3377$ and $2m_{3/4}(2\sigma_{3/4})^{1/2}<27.085$. For $\alpha=0.8407$, quadrature gives $2m_\alpha(2\sigma_\alpha)^{1/2}=24.1813\ldots$, which is close to the minimum over $\alpha$, and the Riemann sums give $2m_\alpha(2\sigma_\alpha)^{1/2}<24.1815$. The script \texttt{code/constants\_v2.py} carries out these computations. The numerical constants in Theorem~\ref{thm:exp2} rest on them; the order $\beta^{-2}$, with some absolute constant, needs only the finiteness of $\sigma_\alpha$.
 
 \begin{lemma}\label{lem:moment}
 Let $\frac12<\alpha<1$, $s>0$, $\Phi=\Phi_{\alpha,s}$ and $\lambda>0$, let $f\in L^2$ with $\|f\|_2\le1$, and let $g=f+k_\lambda(f)$. Then
 \[
-\int_\T\Psi_\alpha(|g|/s)\,dm\le\frac{\sigma_\alpha}{s^2}.
+\int_\T\Upsilon_\alpha(|g|/s)\,dm\le\frac{\sigma_\alpha}{s^2}.
 \]
 \end{lemma}
 
@@ -745,15 +745,15 @@ Let $y=|g|/s$, and for $x>0$ let $N(x)=m\{y>x\}$ and $Y_x=\int_\T(y-x)_+\,dm=\in
 \int_{\{y\le1\}}y^2\,dm+N(1)+Y_1=\int_\T\min(y,y^2)\,dm\le s^{-2}A_\alpha.
 \end{equation}
 (ii) We have $Y_x=s^{-1}X_{sx}$, where $X_R$ is the quantity of Lemma~\ref{lem:apriori}(a). Since $M=s\,m_\alpha$ and $\varphi_{\alpha,s}'(sx)=s\,p_\alpha(x)$, Lemma~\ref{lem:apriori}(a) with $R=sx$ gives $Y_x\le s^{-2}b_\alpha(x)$ for $x>0$.
-(iii) The function $\Psi_\alpha(x)/x^2$ is nonincreasing, because $y\mapsto(1+y)^\alpha-1$ is concave and vanishes at $0$; hence $\Psi_\alpha(y)\le(2^\alpha-1)y^2$ on $\{y\le1\}$. On $\{y>1\}$, $\Psi_\alpha(y)=\Psi_\alpha(1)+\int_1^\infty\Psi_\alpha'(x)\mathbf 1_{\{x<y\}}\,dx$. By Tonelli's theorem, and by an integration by parts on $[1,X]$, in which $x\mapsto Y_x$ is Lipschitz with derivative $-N$ a.e., $\Psi_\alpha'\ge0$ and $\Psi_\alpha''>0$, followed by $X\to\infty$,
+(iii) The function $\Upsilon_\alpha(x)/x^2$ is nonincreasing, because $y\mapsto(1+y)^\alpha-1$ is concave and vanishes at $0$; hence $\Upsilon_\alpha(y)\le(2^\alpha-1)y^2$ on $\{y\le1\}$. On $\{y>1\}$, $\Upsilon_\alpha(y)=\Upsilon_\alpha(1)+\int_1^\infty\Upsilon_\alpha'(x)\mathbf 1_{\{x<y\}}\,dx$. By Tonelli's theorem, and by an integration by parts on $[1,X]$, in which $x\mapsto Y_x$ is Lipschitz with derivative $-N$ a.e., $\Upsilon_\alpha'\ge0$ and $\Upsilon_\alpha''>0$, followed by $X\to\infty$,
 \[
-\int_{\{y>1\}}\Psi_\alpha(y)\,dm=\Psi_\alpha(1)N(1)+\int_1^\infty\Psi_\alpha'(x)N(x)\,dx\le\Psi_\alpha(1)N(1)+\Psi_\alpha'(1)Y_1+\int_1^\infty\Psi_\alpha''(x)Y_x\,dx.
+\int_{\{y>1\}}\Upsilon_\alpha(y)\,dm=\Upsilon_\alpha(1)N(1)+\int_1^\infty\Upsilon_\alpha'(x)N(x)\,dx\le\Upsilon_\alpha(1)N(1)+\Upsilon_\alpha'(1)Y_1+\int_1^\infty\Upsilon_\alpha''(x)Y_x\,dx.
 \]
-Since $\Psi_\alpha(1)=2^\alpha-1$ and $\Psi_\alpha'(1)=\alpha2^\alpha$, \eqref{eq:moment1} gives
+Since $\Upsilon_\alpha(1)=2^\alpha-1$ and $\Upsilon_\alpha'(1)=\alpha2^\alpha$, \eqref{eq:moment1} gives
 \[
 (2^\alpha-1)\Bigl(\int_{\{y\le1\}}y^2\,dm+N(1)\Bigr)+\alpha2^\alpha Y_1\le(2^\alpha-1)s^{-2}A_\alpha+\bigl(1-(1-\alpha)2^\alpha\bigr)Y_1\le\alpha2^\alpha s^{-2}A_\alpha,
 \]
-where we used $0<1-(1-\alpha)2^\alpha\le1$ and $Y_1\le s^{-2}A_\alpha$. Together with (ii) this gives $\int_\T\Psi_\alpha(y)\,dm\le s^{-2}\bigl(\alpha2^\alpha A_\alpha+\int_1^\infty\Psi_\alpha''b_\alpha\,dx\bigr)=s^{-2}\sigma_\alpha$.
+where we used $0<1-(1-\alpha)2^\alpha\le1$ and $Y_1\le s^{-2}A_\alpha$. Together with (ii) this gives $\int_\T\Upsilon_\alpha(y)\,dm\le s^{-2}\bigl(\alpha2^\alpha A_\alpha+\int_1^\infty\Upsilon_\alpha''b_\alpha\,dx\bigr)=s^{-2}\sigma_\alpha$.
 \end{proof}
 
 \subsection{\texorpdfstring{Proof of Theorem~\ref{thm:exp2}}{Proof of Theorem 1.8}}
@@ -768,7 +768,7 @@ Let $\frac12<\alpha<1$, $s>0$, $\Phi=\Phi_{\alpha,s}$ and $\lambda>0$. Let $f,\p
 \begin{proof}
 We have $g'-g=-t\psi+h$ with $h=k_\lambda(f')-k_\lambda(f)\in\Kb$. Let $V=(|g|^2+|g'|^2)^{1/2}$ and $\tau=\nu_\psi$ (Lemma~\ref{lem:dual}(b)), so that $|\tau|\le1$ and $\ip\tau\psi=b$. The function $y\mapsto(1+y)^\alpha-1$ is concave on $[0,\infty)$ and vanishes at $0$, hence subadditive; therefore
 \[
-\frac1{\omega_{\alpha,s}(V)}=1+\Psi_\alpha(V/s)\le1+\Psi_\alpha(|g|/s)+\Psi_\alpha(|g'|/s).
+\frac1{\omega_{\alpha,s}(V)}=1+\Upsilon_\alpha(V/s)\le1+\Upsilon_\alpha(|g|/s)+\Upsilon_\alpha(|g'|/s).
 \]
 By Lemma~\ref{lem:moment}, applied to $f$ and to $f'$, $\int_\T|\tau|^2/\omega_{\alpha,s}(V)\,dm\le1+2\sigma_\alpha/s^2$, and Lemma~\ref{lem:test}, in the form of Lemma~\ref{lem:transfer}, gives the claim.
 \end{proof}
@@ -891,7 +891,7 @@ Now $\ell\le\frac1{10}\log10<0.24$, so $\pi^2\ell^2/2<1$, and therefore
 \[
 (1+2H^2)^{-\omega}\le\Bigl(\frac{\pi^2\ell^2}2\Bigr)^\omega\le\Bigl(\frac{\pi^2\ell^2}2\Bigr)^{1-1/L}\le\frac{\pi^2\ell^2}2\,\ell^{-2/L}\le\frac{e^2\pi^2}2\,\ell^2,
 \]
-because $\log(1/\ell)=L-\log L\le L$. This is the first inequality in \eqref{eq:Qupper}. The second follows from $\eps\le b^2=\eps(2-\eps)\le2\eps$, which gives $\eps\le b^2$ and $L\le2\log(\sqrt2/b)$. Since $2e^2\pi^2<146$, for such data the lower bound for $\Br(g',g)$ that Lemma~\ref{lem:test} gives, with any test function, is at most $73\,t^2b^4\log^2(\sqrt2/b)$. So an improvement of the exponent $4$ requires more information about the minimizers than $I(g),I(g')\le\frac12$. Section~\ref{sec:exp2} supplies such information. For instance, by Lemma~\ref{lem:apriori}(b) with $M=\pi/2$, every minimizer $g=f+k_\lambda(f)$ with $\|f\|_2\le1$ satisfies $\int_\T(|g|\arctan|g|)^2\,dm\le\pi^2/2$. For the function $u$ this integral equals $\ell(H\arctan H)^2\ge\arctan^2(1/(\pi\ell))/(\pi^2\ell)$, which is larger than $5.29>\pi^2/2$ if $\ell\le\frac1{25}$, in particular if $\eps\le0.008$; for such $r$ the function $u$ is not a minimizer. Numerically, the smallest value of $(1+2H^2)^{-\omega}$ over the length of $E$ is about $1.25\,b^4\log^2(1/b)$ (Appendix~\ref{app:numerics}).
+because $\log(1/\ell)=L-\log L\le L$. This is the first inequality in \eqref{eq:Qupper}. The second follows from $\eps\le b^2=\eps(2-\eps)\le2\eps$, which gives $\eps\le b^2$ and $L\le2\log(\sqrt2/b)$. Since $2e^2\pi^2<146$, for such data the lower bound for $\Br(g',g)$ that Lemma~\ref{lem:test} gives, with any test function, is at most $73\,t^2b^4\log^2(\sqrt2/b)$. So an improvement of the exponent $4$ requires more information about the minimizers than $I(g),I(g')\le\frac12$. Section~\ref{sec:exp2} supplies such information. For instance, by Lemma~\ref{lem:apriori}(b) with $M=\pi/2$, every minimizer $g=f+k_\lambda(f)$ with $\|f\|_2\le1$ satisfies $\int_\T(|g|\arctan|g|)^2\,dm\le\pi^2/2$. For the function $u$ this integral equals $\ell(H\arctan H)^2\ge\arctan^2(1/(\pi\ell))/(\pi^2\ell)$, which is larger than $5.29>\pi^2/2$ if $\ell\le\frac1{25}$, in particular if $\eps\le0.008$; for such $r$ no minimizer $g=f+k_\lambda(f)$ with $\|f\|_2\le1$ has $|g|=u$. Numerically, the smallest value of $(1+2H^2)^{-\omega}$ over the length of $E$ is about $1.25\,b^4\log^2(1/b)$ (Appendix~\ref{app:numerics}).
 \end{remark}
 
 \begin{remark}[Bounds of order $\beta^{-2}$ from $L^2$ bounds]\label{rem:conditional}

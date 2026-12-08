@@ -4,8 +4,8 @@ Single-threaded; runs in a few seconds:  python3 constants_v2.py
 
 Notation of Section 9: for 1/2 < alpha <= 1,
   p(x) = int_0^x (1+t^2)^(-alpha) dt,  q(x) = int_0^x p,  m = p(oo) = (sqrt(pi)/2) Gamma(alpha-1/2)/Gamma(alpha),
-  Psi(x) = (1+x^2)^alpha - 1,  b(x) = 2 m^2/(p(x)^2 x),  A1 = 1/(2 q(1)),
-  sigma = alpha 2^alpha A1 + int_1^oo Psi''(x) b(x) dx   (finite for alpha < 1),
+  Upsilon(x) = (1+x^2)^alpha - 1,  b(x) = 2 m^2/(p(x)^2 x),  A1 = 1/(2 q(1)),
+  sigma = alpha 2^alpha A1 + int_1^oo Upsilon''(x) b(x) dx   (finite for alpha < 1),
   C(alpha) = 2 m sqrt(2 sigma)  (uniform constant),  C(alpha)/2 = m sqrt(2 sigma)  (non-uniform constant).
 """
 import mpmath as mp
@@ -24,9 +24,9 @@ def consts(a, check=False):
     q1 = mp.quad(lambda t: (1 - t) * (1 + t * t) ** (-a), [0, 1])      # q(1) = int_0^1 (1-t) p'(t) dt
     A1 = 1 / (2 * q1)
     b = lambda x: 2 * m ** 2 / (p(x) ** 2 * x)
-    Psi2 = lambda x: 2 * a * (1 + x * x) ** (a - 2) * (1 + (2 * a - 1) * x * x)
-    integral = mp.quad(lambda y: Psi2(mp.e ** y) * b(mp.e ** y) * mp.e ** y, [0, 1, 3, 10, 30, 100, 300])
-    # tail beyond X = e^300: Psi'' <= 2a x^(2a-2), b <= 2 m^2/(p(X)^2 x) -> int_X^oo <= 2a (2m^2/p(X)^2) X^(2a-2)/(2-2a)
+    Ups2 = lambda x: 2 * a * (1 + x * x) ** (a - 2) * (1 + (2 * a - 1) * x * x)
+    integral = mp.quad(lambda y: Ups2(mp.e ** y) * b(mp.e ** y) * mp.e ** y, [0, 1, 3, 10, 30, 100, 300])
+    # tail beyond X = e^300: Upsilon'' <= 2a x^(2a-2), b <= 2 m^2/(p(X)^2 x) -> int_X^oo <= 2a (2m^2/p(X)^2) X^(2a-2)/(2-2a)
     X = mp.e ** 300
     tail = 2 * a * (2 * m ** 2 / p(X) ** 2) * X ** (2 * a - 2) / (2 - 2 * a)
     sigma = a * 2 ** a * A1 + integral
@@ -51,7 +51,7 @@ def sigma_upper(a=0.75):
     X, K = 1e16, 4_000_000
     x = np.geomspace(1.0, X, K + 1)
     h = 2 * a * (1 + x * x) ** (a - 2) * (1 + (2 * a - 1) * x * x) * 2 * m * m / ((p(x) * (1 - 1e-9)) ** 2 * x)
-    assert np.all(np.diff(h) <= 1e-15 * h[:-1])                         # Psi'' b decreasing: left sum is an upper bound
+    assert np.all(np.diff(h) <= 1e-15 * h[:-1])                         # Upsilon'' b decreasing: left sum is an upper bound
     I_up = np.sum(h[:-1] * np.diff(x))
     tail = (2 * m * m / (p(X) * (1 - 1e-9)) ** 2) * 2 * a * X ** (2 * a - 2) / (2 - 2 * a)
     s_up = a * 2 ** a * A1_up + I_up + tail

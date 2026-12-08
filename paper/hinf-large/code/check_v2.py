@@ -11,7 +11,7 @@ with energy near the Nyquist frequency.
 Checked, for each input f (normalized, ||f||_2 = 1) and lam in {1e-2, 1e-5}:
   (a) max_R X_R(|g|) / (2 M^2 ||f||^2/(phi'(R)^2 R))                          <= 1   (Lemma 9.4(a), no lam-term)
   (b) ||W||^2 + (mean W)^2  versus  2 ||P_+(f conj G)||^2,  W = |g| phi'(|g|) + lam |k|^2;  and the ratio to 2 M^2 ||f||^2
-  (c) mean Psi_alpha(|g|/s) / (sigma_alpha/s^2)                                <= 1   (Lemma 9.6, alpha = 3/4)
+  (c) mean Upsilon_alpha(|g|/s) / (sigma_alpha/s^2)                            <= 1   (Lemma 9.6, alpha = 3/4)
   (d) ||g||^2 / (3 ||f||^2)                                                     <= 1   (Corollary 9.11, alpha = 1, s = 1)
 """
 import os

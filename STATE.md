@@ -23,7 +23,8 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - hinf-large version 2 (N140 second pass): v2 drafted (03:31 PT; 22 pp.; v1 = commit 87ee307); v2 audit 1 (03:52 PT): PASS WITH FIXES (no
   mathematical error; Theorem 1.9 checks out; three presentation fixes: truncated decimals, φ_{α,s}, Remark 10.2 wording); v2 audit 2 (03:54 PT):
-  PASS WITH FIXES (presentation only: Ψ_α → Υ_α; plain norming function in §1.5; the numerical bound behind 27.09). v2 revision 1 by the writer: running.
+  PASS WITH FIXES (presentation only: Ψ_α → Υ_α; plain norming function in §1.5; the numerical bound behind 27.09). v2 revision 1 done (03:59 PT;
+  22 pp.); confirmation by both v2 auditors: running.
 - Problem-sheet sync: DONE (01:26 PT) for N047, N077, N083, N133, N134, N140, N161, N166, N167, N228; all 80 verified problems' sheets current.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.

@@ -4,3 +4,16 @@
 (3) n*theta=1.0, phi=1.2: zeta=0.259+0.666j, |Im zeta|>pi/2: False;  u*rho/eps = -1.019699e+00, background*rho/eps = -1.171583e+00
 (3) n*theta=3.0, phi=0.3: zeta=2.047+0.633j, |Im zeta|>pi/2: False;  u*rho/eps = -9.062757e+03, background*rho/eps = -2.852567e-01
 (3) n*theta=2.0, phi=0.05: zeta=1.427+0.071j, |Im zeta|>pi/2: False;  u*rho/eps = +1.276767e+02, background*rho/eps = -8.227083e-02
+(4) n*theta=3.2569, phi=0.0000: FFT u*rho/eps = +8.3188987231e+07, direct = +8.3188987231e+07
+(4) n*theta=3.2569, phi=0.3229: FFT u*rho/eps = +1.8560079990e+04, direct = +1.8560079990e+04
+(4) n*theta=3.2569, phi=1.5708: FFT u*rho/eps = -7.5240338261e-01, direct = -7.5240338071e-01
+(4) n*theta=3.2569, phi=2.1904: FFT u*rho/eps = -5.9093475599e-01, direct = -5.9093475589e-01
+(4) n*theta=3.2569, phi=3.4907: FFT u*rho/eps = +1.2104002206e+03, direct = +1.2104002206e+03
+(4) n*theta=3.2569, phi=5.3494: FFT u*rho/eps = -5.8244713898e-01, direct = -5.8244713410e-01
+(4) max |FFT - direct| * rho/eps on the circle: 1.25e-08
+(5) k=2 n*theta=5.0292, phi=0.8029: FFT u*rho/eps = -1.7354615461e-04, direct = -1.7409017865e-04
+(5) k=2 n*theta=5.0292, phi=1.5708: FFT u*rho/eps = +1.2006635008e+10, direct = +1.2006635008e+10
+(5) k=2 n*theta=5.0292, phi=2.3562: FFT u*rho/eps = -1.7379117465e-04, direct = -1.7388703102e-04
+(5) k=2 n*theta=5.0292, phi=3.9270: FFT u*rho/eps = -1.7430891676e-04, direct = -1.7388703102e-04
+(5) k=2 n*theta=5.0292, phi=5.5065: FFT u*rho/eps = -1.7359940650e-04, direct = -1.7393786713e-04
+(5) max |FFT - direct| * rho/eps: 5.44e-07

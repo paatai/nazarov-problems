@@ -175,9 +175,13 @@ df07c301…, `main.pdf` 7eb603f0…, 15 pp.) is kept as it was. Version 2 edits 
 - Paper: `main.tex` / `main.pdf`, **22 pp.**, same title. Author line and PDF Author "Curated by Paata Ivanisvili"; Creator and
   Producer empty. The acknowledgment line is byte-identical to v1 and is still the only mention of companies or software agents in
   the paper and the code.
-- Build: four pdflatex passes (final build 11:28 UTC); no warnings, no undefined references, no over- or underfull boxes.
-  Auxiliary files removed.
-- **md5 (version 2): `main.tex` de8f32928bd39f44741b6f163efc6544 (974 lines); `main.pdf` cd0c7e0de3134eb4cd6f42dfa189a020.**
+- Build: four pdflatex passes (version 2 at 11:28 UTC, revision 1 at 11:57 UTC); no warnings, no undefined references, no over-
+  or underfull boxes. Auxiliary files removed.
+- md5 (version 2, audited): `main.tex` de8f32928bd39f44741b6f163efc6544 (974 lines); `main.pdf` cd0c7e0de3134eb4cd6f42dfa189a020;
+  22 pp.
+- **md5 (version 2, revision 1; current files): `main.tex` e86566b1d24d79d03f6ebcb61f5829cc (974 lines); `main.pdf`
+  0f1474f1a8e23fddfb81a784bb72ea80; 22 pp.** Revision 1 applies the presentation fixes P1–P3 of both version-2 paper audits
+  (`REVISIONS.md`, "Version 2, revision 1"); no statement, proof or constant changes.
 - Numbering: new §1.4 "Exponent 2" (Theorems 1.8, 1.9, Proposition 1.10) and new §9 "Exponent 2" (Lemmas 9.1–9.4, Corollary 9.5,
   Lemmas 9.6, 9.7, Theorems 9.8, 9.9, Lemma 9.10, Corollary 9.11, Lemma 9.12). The old §1.4–§1.7 are now §1.5–§1.8; the old §9 is now §10 (Problem 10.1, Remarks
   10.2–10.5, new Remark 10.6). The proof of Proposition 1.10 is at the end of §8.
@@ -198,11 +202,11 @@ df07c301…, `main.pdf` 7eb603f0…, 15 pp.) is kept as it was. Version 2 edits 
 | Lemma 9.3 | identity (9.1): ∫v w̄ dm + λ∫\|k\|² w̄ dm = ⟨f, Gw⟩ for w ∈ H^∞, v = gḠ | constructor (proof of Lemma B.1); blind B (Remark 2.1, Lemma L2) | stated here as a separate lemma (item 2) |
 | Lemma 9.4(a) | weak L²: X_R ≤ 2M²‖f‖₂²/(φ'(R)²R), with no λ-term | constructor Lemma B.1 (which has an extra 8√λ‖f‖²/φ'(R)) | streamlined (item 2) |
 | Lemma 9.4(b), Cor. 9.5 | ‖W‖₂² + (∫W)² = 2‖P₊(fḠ)‖₂² ≤ 2M²‖f‖₂²; ‖g‖₂² ≤ 8 + c₂ for ‖f‖₂ ≤ 1 | blind B Lemma L2; hostile B Remark B.9 and F9 (re-derived) | item 3 |
-| Lemma 9.6 | moment bound ∫Ψ_α(\|g\|/s) dm ≤ σ_α/s² | constructor Cor. B.2 | VERIFIED. σ_α is defined directly as α2^αA_α + ∫₁^∞Ψ_α''b_α; this equals the constructor's σ, since min(A₁, B₁) = A₁ |
+| Lemma 9.6 | moment bound ∫Υ_α(\|g\|/s) dm ≤ σ_α/s², Υ_α(x) = (1+x²)^α − 1 (called Ψ_α before revision 1) | constructor Cor. B.2 | VERIFIED. σ_α is defined directly as α2^αA_α + ∫₁^∞Υ_α''b_α; this equals the constructor's σ, since min(A₁, B₁) = A₁ |
 | Lemma 9.7 | Br(g',g) ≥ t²b²/(2(1+2σ_α/s²)) | constructor Lemma B.4 | statement VERIFIED; proof streamlined (item 2) |
 | Lemma 9.10, Cor. 9.11, Lemma 9.12, Thm. 1.9 | r² ≤ 2φ(r) + (4/π²)(r arctan r)²; ‖g‖₂² ≤ 3‖f‖₂²; Br ≥ t²b²/(2(1+6ρ²)); π√6/2 (non-uniform), π√6β⁻² (H^∞), 7.70β⁻² (A) | blind B (Lemma P, Cor. J′, Lemma K2, E1–E3) | **beyond the double-verified list** (item 1) |
 | Prop. 1.10 (proof in §8) | C_*^{Re}(β) ≥ (3/(√2π))β⁻² − √2/π > 0.675β⁻² − 0.451 for 0 < β ≤ √3/2 | constructor Prop. B.10; blind B E4 | VERIFIED; known in substance (credits below). The proof of ‖ψ_j‖_* ≥ (3/(2n))^{1/2} uses the Möbius map of the constructor and the arithmetic–geometric mean inequality |
-| Constants (§9.3) | m_{3/4} = 2.622058…, q_{3/4}(1) = 0.452482…, σ_{3/4} = 13.33754…, 27.08477…, 13.54238…; Riemann-sum upper bounds σ_{3/4} < 13.3377 and 27.085; α = 0.8407: 24.1813…, upper bound < 24.1815 | constructor; hostile B (F7) | recomputed in `code/constants_v2.py`. The Riemann-sum bound at α = 0.8407 is new here (C ≤ 24.181449, C/2 ≤ 12.090725) |
+| Constants (§9.3) | m_{3/4} = 2.622057…, q_{3/4}(1) = 0.452481…, σ_{3/4} = 13.33754…, 27.08476…, 13.54238… (all truncated); Riemann-sum upper bounds σ_{3/4} < 13.3377 and 27.085; α = 0.8407: 24.1813…, upper bound < 24.1815 | constructor; hostile B (F7) | recomputed in `code/constants_v2.py`. The Riemann-sum bound at α = 0.8407 is new here (C ≤ 24.181449, C/2 ≤ 12.090725) |
 
 ## Version 2: credits (as printed in the paper)
 - The profile φ'' = (1 + r²/s²)^{−α}, ½ < α < 1, is Nazarov's L^p functional (coe.tex Part 2, lines 410–442, with s = 1 and
@@ -272,9 +276,21 @@ there as κ = C₁δ. F7: §9.3 (quadrature, Riemann-sum upper bounds, the order
 ternary search for the optimal α, monotone Riemann sums at α = ¾ and α = 0.8407) and checks the numbers in Lemma 9.10, Remarks 10.2
 and 10.3 and Proposition 1.10. `code/check_v2.py` (about a second on one core; output `code/check_v2_output.txt`) tests Lemma 9.4(a)
 and (b), Lemma 9.6 and Corollary 9.11 on 1024 grid points; every predicted ratio is below 1 (worst values 0.149, 0.642, 0.054 and
-0.453). `code/constants.py` is unchanged. The code folder is 40 KB. Both v2 scripts were rerun at 11:25 UTC and reproduce their
-output files. md5: `constants_v2.py` dd9a6d21…, `constants_v2_output.txt` 31e2e6c0…, `check_v2.py` 861a5b13…,
-`check_v2_output.txt` b2cd7ac1….
+0.453). `code/constants.py` is unchanged. The code folder is 40 KB. In revision 1 the comments of both scripts and one local
+variable name in `constants_v2.py` follow the rename Ψ_α → Υ_α; both scripts were rerun at 11:56 UTC and reproduce their output
+files byte for byte. md5: `constants_v2.py` 0d38ea22… (version 2: dd9a6d21…), `constants_v2_output.txt` 31e2e6c0… (unchanged),
+`check_v2.py` 2f84f5f9… (version 2: 861a5b13…), `check_v2_output.txt` b2cd7ac1… (unchanged).
+
+## Version 2: audit record
+| Version | Files | Paper audit 1 | Paper audit 2 | Status |
+|---|---|---|---|---|
+| Version 2 | `main.tex` de8f3292…, `main.pdf` cd0c7e0d…, 22 pp. | PASS WITH FIXES (`AUDIT_paper_1_v2.md`): presentation fixes P1–P3; no mathematical, scope or citation fix; items 1–9 above checked completely, no error | PASS WITH FIXES (`AUDIT_paper_2_v2.md`): presentation fixes P1–P3; no mathematical, scope or citation fix; all new mathematics re-derived; items 1–9 above confirmed | required fixes applied in revision 1 |
+| Version 2, revision 1 (`REVISIONS.md`) | `main.tex` e86566b1…, `main.pdf` 0f1474f1…, 22 pp. | — | — | awaiting confirmation |
+
+The optional suggestions O1–O7 of audit 2 are not applied; revision 1 applies the required fixes only (see `REVISIONS.md`).
 
 ## Version 2: status
-**Version 2: awaiting two independent paper audits**
+**Version 2: awaiting confirmation of revision 1 by both paper auditors**
+
+(History) Version 2: awaiting two independent paper audits (version 2 finished 11:32 UTC); both audits returned PASS WITH FIXES.
+Revision 1 written 2026-12-08, finished 11:59 UTC by the system clock; the writer performed no git operations.
