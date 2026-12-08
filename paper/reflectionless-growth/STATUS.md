@@ -1,5 +1,8 @@
 # Status — paper/reflectionless-growth
 
+**Current: version 2 (2026-12-08), see "# Version 2" at the end of this file. Version 2: awaiting two independent paper
+audits.** Everything between this paragraph and "# Version 2" is the version-1 record, unchanged.
+
 - Target: reflectionless-growth (P104-Q3; problem N055).
   - The question is Question 10.4 of B. Jaye and F. Nazarov, *Reflectionless measures for Calderón–Zygmund operators II:
     Wolff potentials and rectifiability*, J. Eur. Math. Soc. 21 (2019), no. 2, 549–583 (doi:10.4171/JEMS/844),
