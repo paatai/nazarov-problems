@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 10:18 PT (= 18:18 UTC; hour ~62 of 72; deadline Tue 2026-12-08 20:00 PT = 2026-12-09 04:00 UTC).
+Last updated: 2026-12-08 10:27 PT (= 18:27 UTC; hour ~62 of 72; deadline Tue 2026-12-08 20:00 PT = 2026-12-09 04:00 UTC).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
 (This file was reconstructed at 15:52 PT: an automated edit at 14:55 PT had cut its later sections; content restored from commit b14f10d and updated.)
 
@@ -10,14 +10,14 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
 - Problem collection: `problems.yaml` (237 entries N001–N237), 195 problem PDFs, README index (`scripts/build.sh [ids]` rebuilds PDFs + index).
   Every problem with verified results has a filled header + "Our progress" section (paper final / in preparation). Cleanup pass from
   `problems/REVIEW_NOTES.md` DONE (2026-12-07). Problem sheets synced at 16:00 PT for N005, N061, N087, N096, N129, N171, N230; N141/N142 synced at 16:15 PT
-  (N141 restated for Banach spaces).
+  (N141 restated for Banach spaces). Sheets of N055, N060, N123, N186, N210 synced at 10:22 PT (Dec 8); N060, N186, N210 marked paper final at 10:26 PT.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 74
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 76
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
-cww-constant (17), density-zero-spectrum (15), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), flotation-homothety (13), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2), intersection-twisted (17),
+cww-constant (17), density-zero-spectrum (15), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), factory-moments (18), five-conditions (15), flotation-continuum (12), flotation-homothety (13), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2), intersection-twisted (17),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10), phi-symmetric-measures (19),
-nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), packing-cantor-sums (15), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2), rademacher-exponent (16), random-sparse-zygmund (18), reflectionless-growth (25, version 2), reflectionless-products (20), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), schwartz-interpolation (20), semi-one-sided (21, version 2),
+nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), packing-cantor-sums (15), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2), rademacher-exponent (16), random-sparse-zygmund (18), reflectionless-growth (25, version 2), reflectionless-products (20), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20), semi-one-sided (21, version 2),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 
 ## Papers in progress
@@ -298,7 +298,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   maximal SAWs except with probability e^{−3c√n/ln n}, every law with ν({max}) ≥ 0.99, d = 2**; gap (ML-NM). Hostile B (05:52 PT): no fatal error
   (cosmetic F1–F3), B1, B2, B10 new AFAWCT (modest). Blind D (07:53 PT): C1–C4 VALID. **VERIFIED → N210 PARTIAL** (weak Q1). Paper drafted (09:31 PT; 19 pp.; md5 5c31c733… / 618825c7…); paper audits 1
   audit 1 (10:05 PT): PASS WITH FIXES (§1.1 wording; Table remark); audit 2 (09:58 PT): PASS WITH FIXES (rounding 0.94536;
-  Table remark); revision 1 done (10:15 PT; md5 1dbbd779… / 2098c6ab…; audited draft = commit ce28f89); confirmations running. If B10 is verified → N210 PARTIAL + paper.
+  Table remark); revision 1 done (10:15 PT; md5 1dbbd779… / 2098c6ab…; audited draft = commit ce28f89); both confirmations PASS → **paper FINAL** (10:26 PT; 19 pp.). If B10 is verified → N210 PARTIAL + paper.
 - phi-symmetric-measures (P110-Q4 / N059): constructor A done (05:04 PT; unaudited): Q YES for d = 1 (complete list, every φ ∈ 𝔉, no growth);
   Q NO for every d ≥ 2 (honeycomb / three-coset lattices are φ-symmetric for every φ, not in 𝒥_2; non-discrete for d ≥ 3); growth s < 2 ⇒ 𝒥_d (sharp);
   Theorem P (planar Gaussian growth ⇒ Mattila-symmetric). Blind A (05:27 PT): Theorem 1, Lemma T/Cor. T.2, Prop. H (+ higher d), Lemma 2.2 all
@@ -354,12 +354,13 @@ any statement a writer adds beyond the verified list gets its own blind check be
   fixes); Thm A routine (Taylor), Thm B, Prop. C, Cor. C1 new AFAWCT. Blind (08:24 PT): I1–I4 VALID. **VERIFIED → N186 PARTIAL.** Paper drafted (09:43 PT; 18 pp.; md5 d7664c69… / 486e39e7…); paper audit 1
   (10:06 PT): PASS WITH FIXES (Remark 3.1 labelled a sketch; §6 numerics wording); audit 2 (10:11 PT): PASS WITH FIXES (Taylor
   wording; 2α ∉ 2ℕ for the α ≥ 1 cusp); revision 1 done (10:16 PT; md5 9ea6c89d… / 6412808d…; audited draft = commit
-  ed90c9b); confirmations running.
+  ed90c9b); both confirmations PASS → **paper FINAL** (10:26 PT; 18 pp.).
 
 ## Nineteenth wave (launched 2026-12-08 09:08 PT; constructors time-boxed ~2.5 h because of the deadline)
 - nodal-concentration-bf (P100-Q3 / N095): constructor A done (09:34 PT; unaudited): **lower tail at the optimal speed R²** for Bargmann–Fock and white-noise
   fields q∗W (decay β > 2); optimality; upper tail conditional on Lemma U. Blind (09:54 PT): L1–L3 VALID. Hostile (09:56 PT): valid with minor fixes (Morrey repair; credit Basu–Dembo–Feldheim–Zeitouni).
-  **VERIFIED → N095 PARTIAL.** Paper writer (bc-edc0d15c…) running.
+  **VERIFIED → N095 PARTIAL.** Paper drafted (10:20 PT; 15 pp.; md5 2386e815… / 691c5282…; commit 66f34a7); paper audits 1 (bc-5d0b99f8…) and
+  2 (bc-8a29b99d…) running.
 - continuous-factorization (P131-Q2 / N215): constructor A done (09:38 PT; unaudited): factorization for white-in-time mollified noise, d ≥ 3, open L²
   region, every σ < 1 with polynomial rate; sharp (ballistic rays); time-correlated fields open. Blind (09:59 PT): M1–M3 VALID (M2 even with exponent
   (d−2)/d; M3 needs β > 0). Hostile (10:03 PT): valid (β ≠ 0 fix); scope faithful; INCREMENTAL — σ < 3/4 known (Cosco–
