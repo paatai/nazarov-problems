@@ -1,4 +1,4 @@
-STATUS (2026-12-08 05:25 UTC, constructor A): §0–§3 written; §4–§9 in progress. Main question still [open].
+STATUS (2026-12-08 05:40 UTC, constructor A): §0–§5 written (Theorem B with full proof); §6–§9 in progress. Main question still [open].
 
 # density-zero-spectrum — Constructor A
 
@@ -164,5 +164,162 @@ or Prop E below).
 $|I|/n$; this is immaterial. (2) So the *approximate* form of Q is true, even with periodic gaps, and no inequality of the form
 $\|F\|_2\le C(S,Q)\|\widehat F\|_{L^2(Q^c)}$ can hold for all pairs $|S|<\infty$, $D^*(Q)=0$. A negative answer to Q must be a
 qualitative (exact-zero) uniqueness theorem, like Lemma 2.2, Theorem B, or Amit–Olevskii Theorem 1.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §4. Riesz skeletons; the measure version (L4)
+
+**Riesz skeletons.** Let $W>0$, $A_j\in\mathbb N$ and $k_j>0$ ($j\ge1$). Put $r_J=\sum_{j<J}A_jk_j$ ($r_1=0$),
+$C_J=\prod_{j<J}(2A_j+1)$ ($C_1=1$),
+$$\Lambda=\Big\{\sum_jm_jk_j:\ m\in\mathbb Z^{(\mathbb N)},\ |m_j|\le A_j\Big\},\qquad
+\Lambda^{(2)}=\Big\{\sum_jm_jk_j:\ |m_j|\le2A_j\Big\}\supset\Lambda\cup(\Lambda+\Lambda),$$
+($\mathbb Z^{(\mathbb N)}$ = finitely supported sequences) and assume
+- (S1) $k_J>4(r_J+W)$ for every $J\ge1$;
+- (S2) $C_J/k_J\to0$.
+
+(S1) implies $k_{J+1}>4A_Jk_J\ge4k_J$. Example: $A_j=A$, $k_j=b^j$ with $b\ge10(2A+1)(1+W)$ (then $4r_J<0.2\,b^J$ and
+$4W<0.4\,b^J$, and $C_J/k_J=(2A+1)^{J-1}/b^J\to0$).
+
+**Lemma S [proved].** Under (S1): (a) $\Lambda^{(2)}$, hence $\Lambda\cup(\Lambda+\Lambda)$, is $4W$-separated, and the
+representation $\sum m_jk_j$ of each element of $\Lambda^{(2)}$ is unique. Under (S1)+(S2): (b) $D^*(\Lambda+[-W,W])=0$;
+precisely, for every interval $I$ of length $\ell\ge k_1$, $|(\Lambda+[-W,W])\cap I|\le8W\,(C_J/k_J)\,\ell$ with
+$J=\max\{j:k_j\le\ell\}$.
+
+*Proof.*
+1. (a) Let $m\ne m'$ with $|m_j|,|m'_j|\le2A_j$, $d=m-m'$, $j_0=\max\{j:d_j\ne0\}$. Since $|d_j|\le4A_j$,
+   $|\sum_jd_jk_j|\ge k_{j_0}-\sum_{j<j_0}4A_jk_j=k_{j_0}-4r_{j_0}>4W$ by (S1).
+2. (b) Fix $J$. Then $\Lambda=H_J+\Lambda_{<J}$ with $\Lambda_{<J}=\{\sum_{j<J}m_jk_j:|m_j|\le A_j\}\subset[-r_J,r_J]$,
+   $\#\Lambda_{<J}\le C_J$, and $H_J=\{\sum_{j\ge J}m_jk_j:|m_j|\le A_j\}$.
+3. $H_J$ is $(k_J/2)$-separated: for $h\ne h'$ in $H_J$, with $d$ and $j_0\ge J$ as in step 1 (now $|d_j|\le2A_j$),
+   $|h-h'|\ge k_{j_0}-2r_{j_0}>k_{j_0}/2\ge k_J/2$.
+4. Let $|I|=\ell\ge k_1$ and $J=\max\{j:k_j\le\ell\}$. Each point of $(\Lambda+[-W,W])\cap I$ lies in
+   $h+\Lambda_{<J}+[-W,W]$ for some $h\in H_J\cap(I+[-r_J-W,r_J+W])$. That interval has length
+   $\ell+2r_J+2W<\ell+k_J/2\le3\ell/2$, so it contains at most $3\ell/k_J+1\le4\ell/k_J$ points of $H_J$. Each $h$ contributes
+   measure $\le2WC_J$. Hence $|(\Lambda+[-W,W])\cap I|\le8WC_J\ell/k_J$.
+5. As $\ell\to\infty$, $J\to\infty$ and $C_J/k_J\to0$ by (S2). ∎
+
+**Proposition C (measure version) [proved, citing (C5); folklore level].** Let $0<W<1/2$ and let $k_j\in\mathbb N$ satisfy
+(S1)–(S2) with all $A_j=1$ (e.g. $k_j=45^j$). Let $\mu$ be the Riesz product $\prod_j(1+\cos2\pi k_jt)$ on $\mathbb T$,
+$\mu_{\rm per}$ its $1$-periodic extension to $\mathbb R$, and $F_0=|\psi|^2$ with $\psi=\check\varphi$,
+$\varphi\in C_c^\infty(-W/2,W/2)\setminus\{0\}$. Then $\nu=F_0\,\mu_{\rm per}$ is a nonzero finite positive measure,
+concentrated on a Lebesgue-null Borel set, with $\widehat\nu(\xi)=\sum_{n\in\mathbb Z}\widehat\mu(n)\widehat F_0(\xi-n)$ and
+$$\operatorname{supp}\widehat\nu\subset\Lambda+[-W,W],\qquad D^*(\operatorname{supp}\widehat\nu)=0,$$
+where $\Lambda=\{\sum_j m_jk_j:m_j\in\{-1,0,1\}\}=\{n:\widehat\mu(n)\neq0\}$.
+
+*Proof.*
+1. $\widehat F_0=\varphi*\widetilde\varphi$ ($\widetilde\varphi(x)=\overline{\varphi(-x)}$) is supported in $[-W,W]$, and $F_0\ge0$ is
+   Schwartz and $\not\equiv0$.
+2. Expanding $\prod_{j\le J}(1+\cos2\pi k_jt)$ gives $\sum_m2^{-\#\{j:m_j\ne0\}}e_{m\cdot k}$ over $m\in\{-1,0,1\}^J$. By
+   Lemma S(a) the frequencies $m\cdot k$ are distinct, and $m\cdot k=0$ only for $m=0$. Hence the partial products are
+   probability densities, their coefficients stabilise, and $\widehat\mu(n)=2^{-\#\{j:m_j\neq0\}}$ if $n=m\cdot k$ and $0$
+   otherwise. (S1) gives $k_{j+1}\ge4k_j$, so (C5) applies with $a_j=1$: $\mu\perp$ Lebesgue, i.e. $\mu$ is concentrated on
+   a Borel null set $Z\subset[0,1)$, and $\nu$ is concentrated on the null set $Z+\mathbb Z$.
+3. Mass: $\nu(\mathbb R)=\int_0^1\Phi\,d\mu$ with $\Phi(t)=\sum_nF_0(t+n)=\sum_k\widehat F_0(k)e_k(t)=\widehat F_0(0)$ (Poisson
+   summation; $\widehat F_0(k)=0$ for $k\ne0$ since $W<1$). So $\nu(\mathbb R)=\int F_0\in(0,\infty)$.
+4. Transform: $\widehat\nu(\xi)=\int_0^1\Phi_\xi\,d\mu$ with $\Phi_\xi(t)=\sum_nF_0(t+n)e^{-2\pi i\xi(t+n)}=\sum_k\widehat F_0(\xi+k)e_k(t)$
+   (Poisson summation; at most one nonzero term since $W<1/2$). So $\widehat\nu(\xi)=\sum_k\widehat F_0(\xi+k)\widehat\mu(-k)
+   =\sum_n\widehat\mu(n)\widehat F_0(\xi-n)$, which vanishes off $\Lambda+[-W,W]$.
+5. $D^*(\Lambda+[-W,W])=0$ by Lemma S(b). ∎
+
+*Remarks.* (1) With $a_j\to0$, $\sum a_j^2=\infty$ one gets the same with $\widehat\nu(\xi)\to0$ (a Rajchman measure).
+(2) The $L^2$ analogues $F_0\prod_j(1+a_j\cos2\pi k_jt)$ with $\sum a_j^2<\infty$ are nonzero a.e. (standard lacunary-series
+argument; not needed). So Q$_{\rm meas}$ is easy, and the difficulty of Q is exactly absolute continuity. Theorem B makes this
+precise for indicators: the skeleton of Prop C supports a singular measure with uniform-density-zero spectrum, but no indicator.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §5. Theorem B: indicators cannot live on separated skeletons (L5)
+
+**Theorem B [proved; new as far as I know].** Let $W>0$ and let $\Lambda\subset\mathbb R$ be such that $\Lambda\cup(\Lambda+\Lambda)$
+is $4W$-separated. If $S\subset\mathbb R$ is measurable, $|S|<\infty$, and $\operatorname{spec}1_S\subset\Lambda+[-W,W]$, then
+$|S|=0$.
+
+There are no density, arithmetic or growth hypotheses on $\Lambda$, and no multiplicity bounds. With Lemma S:
+
+**Corollary B.1 [proved].** For every $W>0$ there are closed sets $Q_\Lambda=\Lambda+[-W,W]$ with $D^*(Q_\Lambda)=0$ (Riesz
+skeletons under (S1)–(S2), with arbitrary multiplicity bounds $A_j$) that contain the spectrum of a nonzero singular measure
+(Prop C, for $W<1/2$) but not the spectrum of any indicator of a set of finite positive measure.
+
+*Proof of Theorem B.*
+
+*Step 0 (setup).* $\Lambda$ is countable (it is separated). Put $F=1_S\in L^1\cap L^\infty$, so $\|F\|_2^2=|S|$ and
+$\widehat F\in C_0\cap L^2$. The intervals $\lambda+[-W,W]$, $\lambda\in\Lambda$, are pairwise disjoint, and
+$Q_\Lambda=\Lambda+[-W,W]$ is closed (locally finite union).
+
+*Step 1 (pieces).* For $\lambda\in\Lambda$ let $\widehat a_\lambda(\xi)=\widehat F(\xi+\lambda)1_{[-W,W]}(\xi)$ and $a_\lambda\in PW_W$
+its inverse transform (continuous, $|a_\lambda(t)|\le(2W)^{1/2}\|a_\lambda\|_2$). Since $\widehat F=0$ off $Q_\Lambda$,
+$\widehat F=\sum_\lambda\widehat a_\lambda(\cdot-\lambda)$ a.e. with disjointly supported terms, so
+$\sum_\lambda\|a_\lambda\|_2^2=\|F\|_2^2=|S|$.
+
+*Step 2 (convolution identity).* For every $\delta\in\mathbb R$ and $t\in\mathbb R$:
+$$b_\delta(t):=\sum_{\lambda\in\Lambda:\ \delta-\lambda\in\Lambda}a_\lambda(t)\,a_{\delta-\lambda}(t)=1_\Lambda(\delta)\,a_\delta(t),$$
+the series converging absolutely and uniformly in $t$, and in $L^1(\mathbb R)$.
+1. Convergence: $\sum_\lambda\|a_\lambda\|_\infty\|a_{\delta-\lambda}\|_\infty\le2W\sum_\lambda\|a_\lambda\|_2\|a_{\delta-\lambda}\|_2\le2W|S|$
+   and $\sum_\lambda\|a_\lambda a_{\delta-\lambda}\|_1\le|S|$ (Cauchy–Schwarz; $\lambda\mapsto\delta-\lambda$ is injective).
+   Hence $b_\delta\in L^1\cap C_b$ and $\widehat b_\delta=\sum_\lambda\widehat a_\lambda*\widehat a_{\delta-\lambda}$ (uniformly
+   convergent, supported in $[-2W,2W]$).
+2. Since $F^2=F\in L^2$: $\widehat F=\widehat{F^2}=\widehat F*\widehat F$ everywhere. Let $\Lambda_N\uparrow\Lambda$ be finite
+   and $\widehat F_N=\sum_{\lambda\in\Lambda_N}\widehat a_\lambda(\cdot-\lambda)$. Then $\widehat F_N\to\widehat F$ in $L^2$
+   (dominated convergence), so $\widehat F_N*\widehat F_N\to\widehat F*\widehat F=\widehat F$ uniformly. Now
+   $\widehat F_N*\widehat F_N=\sum_{\lambda,\lambda'\in\Lambda_N}(\widehat a_\lambda*\widehat a_{\lambda'})(\cdot-\lambda-\lambda')$,
+   and the $(\lambda,\lambda')$ term is supported in $J_{\lambda+\lambda'}$, where $J_\delta=\delta+[-2W,2W]$.
+3. For distinct $\delta,\delta'\in\Lambda+\Lambda$ the intervals $J_\delta,J_{\delta'}$ are disjoint (centres $>4W$ apart). So on
+   $J_\delta$, $\delta\in\Lambda+\Lambda$: $\widehat F_N*\widehat F_N(\xi)=\sum_{\lambda\in\Lambda_N,\,\delta-\lambda\in\Lambda_N}
+   (\widehat a_\lambda*\widehat a_{\delta-\lambda})(\xi-\delta)\to\widehat b_\delta(\xi-\delta)$ uniformly (tails of an absolutely
+   convergent series, $\|\widehat a_\lambda*\widehat a_{\lambda'}\|_\infty\le\|a_\lambda\|_2\|a_{\lambda'}\|_2$). Hence
+   $\widehat F(\xi)=\widehat b_\delta(\xi-\delta)$ on $J_\delta$.
+4. For $\lambda\in\Lambda\setminus\{\delta\}$ we have $|\lambda-\delta|>4W$ (both lie in $\Lambda\cup(\Lambda+\Lambda)$), so
+   $(\lambda+[-W,W])\cap J_\delta=\emptyset$. Hence on $J_\delta$, $\widehat F=1_\Lambda(\delta)\widehat a_\delta(\cdot-\delta)$.
+   With step 3: $\widehat b_\delta=1_\Lambda(\delta)\widehat a_\delta$ on $[-2W,2W]$, and both vanish outside. By uniqueness
+   in $L^1$ and continuity, $b_\delta=1_\Lambda(\delta)a_\delta$ everywhere. This is the claim for $\delta\in\Lambda+\Lambda$.
+5. For $\delta\in\Lambda\setminus(\Lambda+\Lambda)$: the left side is an empty sum. Each $\widehat F_N*\widehat F_N$ vanishes off
+   the closed set $\bigcup_{\delta'\in\Lambda+\Lambda}J_{\delta'}$, hence so does the uniform limit $\widehat F$. Since
+   $\delta+[-W,W]$ is disjoint from that set, $\widehat a_\delta=0$ and $a_\delta=0$. For $\delta\notin\Lambda\cup(\Lambda+\Lambda)$
+   both sides are $0$.
+
+*Step 3 (lift to the dual group).* Let $G\subset\mathbb R$ be the (countable) group generated by $\Lambda$ and $K=\widehat G$
+with Haar probability $m$ (C4). For $t\in\mathbb R$, $(a_\lambda(t))_\lambda\in\ell^2(\Lambda)$ ($\sum_\lambda|a_\lambda(t)|^2\le2W|S|$), so
+$\Phi_t=\sum_{\lambda\in\Lambda}a_\lambda(t)\chi_\lambda\in L^2(K)$. By (C4) and Step 2, for every $\gamma\in G$:
+$\widehat{\Phi_t^2}(\gamma)=\sum_{\lambda\in\Lambda,\ \gamma-\lambda\in\Lambda}a_\lambda(t)a_{\gamma-\lambda}(t)=1_\Lambda(\gamma)a_\gamma(t)=\widehat{\Phi_t}(\gamma)$.
+Hence $\Phi_t^2=\Phi_t$, i.e. $\Phi_t\in\{0,1\}$ $m$-a.e., for every $t$.
+
+*Step 4 (joint function and slices).* Enumerate $\Lambda=\{\lambda_1,\lambda_2,\dots\}$ and let
+$\Psi_N(t,\theta)=\sum_{n\le N}a_{\lambda_n}(t)\chi_{\lambda_n}(\theta)$ (continuous on $\mathbb R\times K$). By Tonelli and
+orthonormality, $\|\Psi_N-\Psi_M\|^2_{L^2(dt\,dm)}=\sum_{M<n\le N}\|a_{\lambda_n}\|_2^2$, so $\Psi_N\to\Psi$ in $L^2(\mathbb R\times K)$
+and $\|\Psi\|^2=|S|$.
+1. For a.e. $t$, $\Psi(t,\cdot)=\Phi_t$ in $L^2(K)$: $\int\|\Psi_N(t,\cdot)-\Phi_t\|^2dt=\sum_{n>N}\|a_{\lambda_n}\|^2\to0$ and
+   $\int\|\Psi_N(t,\cdot)-\Psi(t,\cdot)\|^2dt\to0$. With Step 3 and Tonelli: $\Psi\in\{0,1\}$ a.e. on $\mathbb R\times K$.
+2. For a.e. $\theta$, $\Psi(\cdot,\theta)\in PW_W$: along a subsequence, $\Psi_{N_i}(\cdot,\theta)\to\Psi(\cdot,\theta)$ in
+   $L^2(\mathbb R)$ for a.e. $\theta$; each $\Psi_N(\cdot,\theta)=\sum_{n\le N}\chi_{\lambda_n}(\theta)a_{\lambda_n}\in PW_W$, a closed
+   subspace.
+3. Fix $\theta$ as in 2 with $\Psi(t,\theta)\in\{0,1\}$ for a.e. $t$ (a.e. $\theta$ qualifies, by 1 and Tonelli). The continuous
+   representative $\psi$ of $\Psi(\cdot,\theta)\in PW_W$ takes values in $\{0,1\}$ off a null set; that set is open, hence
+   empty. So $\psi:\mathbb R\to\{0,1\}$ is continuous, hence constant, and $\psi\in L^2$ forces $\psi\equiv0$.
+4. Therefore $\Psi=0$ a.e. and $|S|=\|\Psi\|^2_{L^2(\mathbb R\times K)}=0$. ∎
+
+**Corollary B.2 (bounded perturbations) [proved].** If $\operatorname{spec}1_S\subset\Lambda'+[-W',W']$ with
+$\Lambda'\subset\Lambda+[-W'',W'']$, and $\Lambda\cup(\Lambda+\Lambda)$ is $4(W'+W'')$-separated, then $|S|=0$. (Apply Theorem
+B with $W=W'+W''$.)
+
+**Remark B.3 (what the proof uses; scope).**
+- $F^2=F$ is used only in Step 2. Separation of $\Lambda\cup(\Lambda+\Lambda)$ decouples the convolution identity frequency by
+  frequency. The band-limited, square-integrable slices $t\mapsto\Psi(t,\theta)$ give the contradiction, so this is a
+  genuinely "line" phenomenon: on $\mathbb T$ the slices are constants and nothing follows.
+- Prop A does not cover Theorem B: for $\mathbb Q$-independent generators $k_j$ the projections of $\Lambda+[-W,W]$ modulo
+  every $c$ should have full measure ($\Lambda$ is infinite and generically equidistributed modulo $c$) [heuristic].
+  Theorem B also covers lattice skeletons $\Lambda\subset c\mathbb Z$ with $c>4W$, but only for indicators; Corollary A.3
+  covers those for all $F$ when $c>2W$.
+- Every closed $Q$ lies in $\Lambda+[-W,W]$ for a maximal $W$-separated $\Lambda\subset Q$, so the content of Theorem B is the
+  additive condition. Contrapositive: if $1_S$ is an example, then for every $W>0$ and every $\Lambda$ with
+  $\operatorname{spec}1_S\subset\Lambda+[-W,W]$, the set $\Lambda\cup(\Lambda+\Lambda)$ has two distinct points within $4W$.
+  So near-coincidences $\lambda_1+\lambda_2\approx\lambda_3$ or $\lambda_1+\lambda_2\approx\lambda_3+\lambda_4$ are
+  unavoidable at every scale $W$. The proof is global. A version that needs separation only outside a bounded set is not
+  available: the defect $\Phi_t^2-\Phi_t$ is then a trigonometric polynomial on $K$ with finitely many frequencies, and the
+  slice argument does not close.
+
+**Remark B.4 (why general $F$ is not covered).** For general $F$ (spectrum in a separated skeleton) the lift $\Psi$ still exists,
+with slices in $PW_W$ and $\int\|\Psi(t,\cdot)\|^2_{L^2(K)}dt=\|F\|^2$, and $F(t)=\sum_\lambda a_\lambda(t)\theta_t(\lambda)$ with
+$\theta_t=(\lambda\mapsto e_\lambda(t))\in K$. But $F=0$ on $S^c$ is a condition on the curve $t\mapsto(t,\theta_t)$, which is
+$dt\,dm$-null, and it does not transfer to $\Psi$. This is the open sub-question **Q$_{\rm sep}$** (§9).
 
 ---------------------------------------------------------------------------------------------------------------------------------

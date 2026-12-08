@@ -283,3 +283,93 @@ through the DOI handle system to the journal's article page.
     (8.7) holds at every n.
   - The counterexample in fix M1, φ = (z − 1/2)/(1 − z/2): max over V of the modulus of φ′ is 0.99999, yet the tail sums
     tend to 1/3 (0.33341 at n = 4096). So C_φ is not SAT, while the abstract's criterion as worded would predict SAT.
+
+## Re-review of revision 1
+
+**Verdict: PASS.** All my required fixes (M1–M3, C1–C2, P1–P2) are correctly applied. The other changes introduce no
+error, and no theorem, proof, constant or numbering changed otherwise. No required fix remains.
+
+Re-reviewed object:
+- `main.tex` md5 b915598a2a34448d87d7437b828d565f and `main.pdf` md5 ae3de05d31f734c07575ce03a264667a, 13 pp. These match
+  the revision 1 values in `STATUS.md` (lines 21 and 258–259) and in `REVISIONS.md`.
+- I read `REVISIONS.md`, `STATUS.md` and the revised paper. I did not read `AUDIT_paper_2.md`.
+
+Method: a word-level diff of the revised `main.tex` against my /tmp copy of revision 0 (md5 65669d12a39c74b719f36a23dee34baa).
+It shows 16 changed places, every one listed in `REVISIONS.md`. Nothing else in the file changed; in particular the author
+line and the required sentence in the acknowledgments are untouched.
+
+### My required fixes
+| Fix | Location in revision 1 | Result |
+|---|---|---|
+| M1 | Abstract (line 48) | Block M1 verbatim; the rest of the sentence is unchanged and reads correctly. |
+| M2 | §1.3, after Theorem B (line 112) | Block M2 verbatim. |
+| M3 | §1.3, first bullet (line 116) | Block M3 verbatim. |
+| C1(i) | §1.2, last sentence (line 74) | Verbatim. |
+| C1(ii) | Remark 7.2 (line 369) | Merged with the other audit's sentence. Correct (see below). |
+| C1(iii) | Bibliography, [Sa] between [Ru] and [Sh1] | Verbatim, and the data are correct (see below). Cited at lines 74 and 369; `STATUS.md` now says nineteen items. |
+| C2 | §1.2, fourth bullet (line 72) | Verbatim. |
+| P1 | §1.2 (line 74) | Verbatim, and still accurate: every other citation of [WAT] is unchanged. Apart from the sentence in §1.2 that reports what [WAT] proves, each refers to a lemma, an equation, a remark, an example or §2.2 of [WAT]. The main theorem is used only at line 467, after Corollary 8.10. |
+| P2 | §9, Problem 1 (line 497) | Merged with the other audit's text. Correct (see below). |
+
+### The two merged texts
+- **Remark 7.2.** I checked the new sentence against the full text of [Sa] (/tmp only):
+  - [Sa, Proposition 3.1]: the weighted operator is SAT with symbol 0 when φ has modulus less than 1 a.e. on 𝕋.
+  - [Sa, Proposition 3.2]: if φ ≠ z, φ(0) = 0, the weight is not identically 0 and the operator is SAT, then φ has modulus
+    less than 1 a.e.
+  - In the remark's setting (u not identically 0, φ not the identity), these two propositions give exactly the two cases
+    credited.
+  - The closing clause is true. For non-rotations, Corollary 8.2 gives that C_φ is SAT if and only if m(E) = 0. For
+    rotations ωz with ω ≠ 1, neither W nor C_φ is SAT.
+  - Replacing my repeated citation by "these propositions" is fine.
+- **Problem 1.** The example is φ = zG with G outer, G of modulus e^{−h} on 𝕋, and 0 < h ≤ 1 a.e.
+  - φ maps 𝔻 into 𝔻 with φ(0) = 0 and has modulus less than 1 a.e. on 𝕋. So φ is not a rotation and m(E) = 0, and
+    Corollary 8.2 gives the limit 0.
+  - Since ψ = G on 𝕋, T_n1 = Gⁿ, and the squared norm of T_n1 is the integral of e^{−2nh}, which is at least
+    e^{−2} m{h < 1/n}.
+  - By choosing the distribution of h, one can make the measure of {h < 1/n} tend to 0 as slowly as desired.
+  - Every step is correct, and with the lower bound the claim is now proved, which is what P2 asked for. My u is the
+    other audit's G, so the closing clause fits.
+
+### Other changes
+- **"Introduction" locator (line 58).** The preprint (`data/pdf/P044.txt`) has an unnumbered heading "Introduction" on
+  p. 1, and the quoted outline paragraph is on p. 2. Its Section 1 is on uniform asymptotic Toeplitzness. So the new
+  locator is correct and the old "§1" was wrong; my audit of revision 0 had not caught this.
+- **Lemma 8.5 as Littlewood's inequality (line 408).** This matches the proof of Theorem 3.3 in the preprint (p. 13): "A
+  corollary of Littlewood's Subordination Theorem [11, Theorem 215, page 168] now asserts that …". There [11] is
+  Littlewood's *Lectures on the Theory of Functions* (1944).
+  - The preprint prints the inequality with both sums running up to the exponent n.
+  - Lemma 8.5 holds for every N. The proof of Corollary 8.6(c) (line 432) applies it with F = τⁿ and N = n − 1, which
+    gives (8.7) exactly.
+  - The lemma's statement and proof are unchanged. No error.
+- **The [Sa] bibitem.**
+  - The DOI 10.30495/MACA.2020.679850 is registered with mEDRA, not with Crossref (doi.org agency lookup).
+  - Its record gives the author Massoud Salehi Sarvestani, the title "Toeplitzness of weighted composition operators", the
+    journal *Mathematical Analysis and its Contemporary Applications*, volume 2, issue 1, April 2020.
+  - The article's own header gives pp. 1–8 and the same DOI.
+  - The bibitem "M. Salehi Sarvestani, …, Math. Anal. Contemp. Appl. 2 (2020), no. 1, 1–8" is correct, and its alphabetical
+    place is right.
+- **Wording-level optional items.**
+  - My O2 (line 486) is correct: there 0 < x ≤ π/2, so cos x ≥ 0 and (π/2)(1 + cos x) ≥ π/2.
+  - My O3 (line 501) describes the proof correctly: Lemma 3.3 rests on [NS, Theorem 2.2].
+  - My O4 (line 56) matches the definition of WAT in [NS].
+  - My O5 (line 141) is correct: [ABR, Theorem 6.13(b)] says that the Poisson integral maps L^p onto h^p for
+    1 < p ≤ ∞, so bounded harmonic functions are Poisson integrals of L^∞ functions, and Theorem 6.39 then gives the
+    nontangential limits.
+  - The other audit's O2 (proof of Corollary 8.3, line 397) is correct: φ is continuous on 𝔻 ∪ V and unimodular on V, so
+    its radial limit exists and is unimodular there, and V ⊂ E.
+  - The other audit's O3 (Remark 8.4(c), line 405) labels the sketch accurately.
+  - Not taking my O1 is acceptable, now that Remark 8.4(c) is labelled as a sketch.
+- **No other change.**
+  - No theorem, lemma or corollary statement, constant or numerical value changed.
+  - Inside proofs, only wording changed (Corollary 8.3 and the sketch in Remark 8.4(c)), and one inequality chain was
+    extended by a true step (Example 8.11, my O2).
+  - In the `.aux` files of both builds all 53 labels keep their numbers. Only the pages of §3 (4 to 5) and Appendix A (11
+    to 12) moved, because of the added text.
+
+### Build
+- I compiled `main.tex` in /tmp with three pdflatex passes: no errors, no LaTeX or package warnings, no undefined
+  references or citations, no overfull or underfull boxes, and `main.out` unchanged on the last pass.
+- The result has 13 letter-size pages and 19 bibliography items. The PDF Title is "Strongly asymptotically Toeplitz
+  composition operators", the Author is "Curated by Paata Ivanisvili", and Creator and Producer are empty.
+- The md5 of the /tmp PDF differs from that of `main.pdf` because the PDF embeds its build time. The extracted text of the
+  two files is identical, so `main.pdf` is built from this `main.tex`.

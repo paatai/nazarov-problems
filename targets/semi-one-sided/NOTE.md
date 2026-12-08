@@ -104,7 +104,8 @@ G-form **(L\*_G)**: if $\|h\|_2\le1$ and $G(h)\le G\le1$ then $|H(0)|\le C^nG^\t
 - **Morgan (1934)** (source lines 2142–2155, $f\in S$, $p\in[2,\infty)$, $p'=p/(p-1)$): (A) $f=O(e^{-B|x|^p})$,
   $\hat f=O(e^{-B'|x|^{p'}})$ as $x\to\pm\infty$ and $B^{1/p}B'^{1/p'}>b_1(p)=\frac{2\pi}{p^{1/p}p'^{1/p'}}|\cos\frac{\pi p'}2|^{1/p'}$
   ⇒ $f\equiv0$; (B) the same as $x\to-\infty$ only, with $b_2(p)=\frac{2\pi}{p^{1/p}p'^{1/p'}}\sin\frac\pi{p'}$. Both constants are
-  best possible; (A) stays valid if $f$ decays only on one half-line (source, lines 2159–2161). For $p=p'=2$: $b_1=b_2=\pi$.
+  best possible; "the conclusion of (A) remains valid if $f$ rapidly decreases only on the left semiaxis" (source, lines
+  2159–2161; $\hat f$ still on both). For $p=p'=2$: $b_1=b_2=\pi$.
   Pointwise one-sided theory is by analytic continuation (Phragmén–Lindelöf); it does not apply to distribution majorants.
 - **Beurling** (Hörmander 1991): $\iint|f(x)||\hat f(y)|e^{2\pi|xy|}dxdy<\infty$ ⇒ $f=0$. Hedenmalm, J. Anal. Math. 118 (2012)
   691–702, arXiv:1203.5222: Theorem 1.1 assumes only that $F(\lambda)=\int\bar f(x)f(\lambda x)dx$ extends holomorphically to a
@@ -123,7 +124,8 @@ G-form **(L\*_G)**: if $\|h\|_2\le1$ and $G(h)\le G\le1$ then $|H(0)|\le C^nG^\t
   $\int_x^\infty|f|=O(e^{-c\sqrt x})$ then $\sigma(f)=\{|\hat f|>0\}$ is a.e. an open set on which $\log|\hat f|$ is locally
   integrable (spectral clumping), nearly sharp. Fernández-Bertolin–Malinnikova (survey, dynamical Hardy). No paper states or
   improves the logarithm in Theorem 2.4 (openness check 2026-12-06; quick re-check 2026-12-08: Hedenmalm 2012, Malman 2023,
-  lecture notes arXiv:2604.24900 §5.4 — nothing on distribution majorants).
+  A. Limani, lecture notes arXiv:2604.24900 (2026), §5.4 "On measures exhibiting one-sided rapid Fourier decay" — nothing on
+  distribution majorants).
 - **Project results** (Turán lemmas for exponential sums, not for $H^2$ tails): `paper/turan-constant/` (sharp-constant
   questions in Turán's lemma), `paper/turan-small-sets/` (Turán with small exceptional sets), `paper/zygmund-union/` (Zygmund
   theorem for unions of spectra). None handles an $H^2$ tail; they are not used below except for orientation.

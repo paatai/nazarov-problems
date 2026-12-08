@@ -13,18 +13,14 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 65
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 66
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (15), intersection-twisted (17),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
-nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (14), rademacher-exponent (16), random-sparse-zygmund (18), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), schwartz-interpolation (20),
+nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (14), rademacher-exponent (16), random-sparse-zygmund (18), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), schwartz-interpolation (20),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
-- sat-composition (N167): paper drafted (20:34 PT; 13 pp.); paper audit 1 (21:00 PT): PASS WITH FIXES (all proofs and the nine beyond-list items
-  correct; M1–M3 missing hypotheses in the abstract/§1.3, C1 cite Salehi Sarvestani 2020, C2, P1–P2; LMMN 2023 closed access — hedge stays);
-  audit 2 (21:03 PT): PASS WITH FIXES (no error; C1–C4, P1 wording/credits). Revision 1 done (21:12 PT; 13 pp.); re-review: audit 2 PASS
-  (21:16 PT); audit 1 running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
@@ -160,7 +156,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - sat-composition (P044-Q2 / N167, SAT composition operators when φ(0) ≠ 0): constructor A (19:21 PT; unaudited) claims the
   characterization SAT ⟺ β < 1 a.e. on E, with the limit formula lim‖S^{*n}C_φS^n f‖² = ∫_{E∩O_>}|f∘φ|². Blind (19:54 PT): S1–S3 VALID,
   S4 VALID WITH FIXES (exclude rotations). Hostile (19:55 PT): no fatal error, Theorems A, B VALID (4 wording fixes); new AFAWCT.
-  **VERIFIED → N167 SOLVED in repo.** Paper drafted (20:34 PT; 13 pp.); paper audits running.
+  **VERIFIED → N167 SOLVED in repo.** Paper FINAL (21:19 PT; 13 pp.; both paper audits pass revision 1).
 - zygmund-exponent (P005-Q4 / N133, optimal exponent β* in the quantitative Zygmund theorem, 1 ≤ β* ≤ 2): constructor A (19:26 PT;
   unaudited): no β* < 2 in general; exponent 2 = 1 + 1 explained; the dimension route fails; exponent 1 (up to logs) for unions of K arcs and
   bounded-span spectra, conditional on (N93-P) inside Nazarov's proof. Constructor B (20:53 PT; unaudited): (N93-P) proved ⇒ Theorem A and
