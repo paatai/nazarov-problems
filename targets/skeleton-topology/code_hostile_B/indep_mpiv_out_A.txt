@@ -1,0 +1,25 @@
+[1] Krawczyk (mpmath iv, prec 160)
+  m  K(B) in int B: True; |K - p| <= 5.13e-16
+  v  K(B) in int B: True; |K - p| <= 1.16e-15
+  s2 K(B) in int B: True; |K - p| <= 8.62e-16; Re w(B) = [2.050690, 2.050690] > 1: True
+  t2 K(B) in int B: True; |K - p| <= 1.97e-16; Re w(B) = [-4.317652, -4.317651] < -1: True
+  s1 K(B) in int B: True; |K - p| <= 8.23e-16
+  t1 K(B) in int B: True; |K - p| <= 1.04e-15
+  u  K(B) in int B: True; |K - p| <= 2.71e-15
+  a (zero) K(B) in int B: True
+  b (zero) K(B) in int B: True
+[3] tightest tube walls, second-order centred form (mpmath iv)
+  ('s1', 'v') piece 100 R: length 0.0050, sup|w'| <= 182, 76 sub-segments, Re(G n)/|n| >= 2.828e-03: True (1s)
+  ('s1', 'm') piece 51 L: length 0.0077, sup|w'| <= 314, 153 sub-segments, Re(G n)/|n| >= 4.929e-04: True (1s)
+  ('s1', 'm') piece 69 L: length 0.0019, sup|w'| <= 82, 20 sub-segments, Re(G n)/|n| >= 1.098e-03: True (0s)
+  ('s1', 'v') piece 52 R: length 0.0075, sup|w'| <= 223, 126 sub-segments, Re(G n)/|n| >= 4.865e-04: True (1s)
+  ('s1', 'v') piece 75 L: length 0.0025, sup|w'| <= 93, 27 sub-segments, Re(G n)/|n| >= 1.368e-03: True (0s)
+  ('s1', 'v') piece 57 L: length 0.0025, sup|w'| <= 75, 25 sub-segments, Re(G n)/|n| >= 6.951e-04: True (0s)
+  ('t1', 'm') piece 89 R: length 0.0059, sup|w'| <= 238, 102 sub-segments, Re(G n)/|n| >= 4.628e-03: True (1s)
+  ('s1', 'v') piece 101 R: length 0.0050, sup|w'| <= 180, 76 sub-segments, Re(G n)/|n| >= 2.912e-03: True (1s)
+  ('t1', 'u') piece 0 X: length 0.0198, sup|w'| <= 995, 689 sub-segments, Re(G n)/|n| >= 1.741e-01: True (4s)
+  ('t2', 'u') piece 0 E: length 0.0200, sup|w'| <= 1210, 773 sub-segments, Re(G n)/|n| >= 2.286e-01: True (4s)
+  ('s1', 'm') piece 528 X: length 0.0140, sup|w'| <= 19, 68 sub-segments, Re(G n)/|n| >= 8.595e-02: True (1s)
+  ('t1', 'm') piece 655 L: length 0.0101, sup|w'| <= 14, 42 sub-segments, Re(G n)/|n| >= 4.268e-03: True (1s)
+FAILURES: []
+RESULT: VERIFIED (mpmath)

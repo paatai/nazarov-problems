@@ -1,0 +1,21 @@
+approximate min Re(G n)/|n| over each segment (float, 129 samples); 7404 segments; 20 smallest:
+9.2504e-05 s1 m 0 R
+9.3048e-05 s1 v 0 L
+1.3855e-04 t1 m 110 L
+1.9072e-04 t1 m 109 L
+1.9292e-04 t1 m 108 L
+2.0682e-04 t1 m 111 L
+2.1593e-04 t1 m 112 L
+2.8046e-04 s1 v 1 R
+2.8182e-04 s1 m 1 L
+2.8226e-04 s1 v 2 R
+2.8350e-04 s1 m 2 L
+2.8370e-04 s1 v 3 R
+2.8545e-04 s1 m 3 L
+2.8661e-04 s1 v 4 R
+2.8791e-04 s1 v 5 R
+2.8802e-04 s1 m 4 L
+2.8934e-04 s1 m 5 L
+2.9053e-04 s1 v 6 R
+2.9178e-04 s1 v 7 R
+2.9223e-04 s1 m 6 L

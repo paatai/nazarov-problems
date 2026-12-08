@@ -1,0 +1,24 @@
+[C1] critical points: existence (Brouwer, D(p,1e-10); the cone checks assume |p* - p| <= 2e-10), type, injectivity of G on D(p, r_u)
+  m  p=2.786870057810+0.000000000000i |G(p)|<=4.7e-16 |w(p)|=0.079160 (max certified: True) exists: True; injective on D(p,0.1): True (|w - w(p)| <= 0.1843)
+  v  p=5.055160334278+0.000000000000i |G(p)|<=1.0e-15 |w(p)|=0.097413 (max certified: True) exists: True; injective on D(p,0.08): True (|w - w(p)| <= 0.4900)
+  s2 p=4.763095680944+0.000000000000i |G(p)|<=8.8e-16 |w(p)|=2.050690 (saddle certified: True) exists: True; injective on D(p,0.02): True (|w - w(p)| <= 0.1582)
+  t2 p=6.972121046666+0.000000000000i |G(p)|<=9.7e-16 |w(p)|=4.317652 (saddle certified: True) exists: True; injective on D(p,0.02): True (|w - w(p)| <= 0.0411)
+  s1 p=5.294019406799+0.659764171179i |G(p)|<=1.9e-15 |w(p)|=1.286678 (saddle certified: True) exists: True; injective on D(p,0.02): True (|w - w(p)| <= 0.0868)
+  t1 p=6.158094364167+0.785686496221i |G(p)|<=2.5e-15 |w(p)|=3.464856 (saddle certified: True) exists: True; injective on D(p,0.02): True (|w - w(p)| <= 0.0653)
+  u  p=8.092892591512+1.983233324583i |G(p)|<=1.5e-15 |w(p)|=0.386811 (max certified: True) exists: True; injective on D(p,0.1): True (|w - w(p)| <= 0.0133)
+[C1] zeros: exactly one zero of g in D(z0, rz) (Rouche vs g'(z0)(z-z0)); no critical point there (H = g' - conj(z) g != 0)
+  a z0=4.465769114750+0.731925527373i: Rouche True; H != 0 on D(z0,0.02): True
+  b z0=6.273704867036+0.000000000000i: Rouche True; H != 0 on D(z0,0.02): True
+[C2] trapping disks: sup|w| < 1 on the disk (from [C1]) and Re(G(z)(z - m)) < 0 on the circle
+  D(v, 0.08): inflow on the circle True (max upper bound of Re(G (z-m)) = -4.340e-03)
+  D(m, 0.1): inflow on the circle True (max upper bound of Re(G (z-m)) = -8.286e-03)
+  D(u, 0.1): inflow on the circle True (max upper bound of Re(G (z-m)) = -6.039e-03)
+[W] own marking (1-box safety layer) + BFS; symmetric: True; |W_mine| = 42676 boxes; constructor |W| = 41024; W_mine contains W: True; boxes of W_mine not in W: 1652
+    e1 enclosure (1-box safety layer): 3218 boxes, outside W_mine: 4
+[C5] exclusion on the upper half of W_mine u (e1 enclosure): 21340 boxes, 21219 L-series and 92 Taylor evaluations, 0 failures, 19s
+     boxes accepted through critical-point uniqueness disks of ['m', 's1', 's2', 't1', 't2', 'u', 'v'] and zero disks of ['a', 'b']
+     known points lying in W_mine: {'m': True, 'v': True, 's2': True, 't2': True, 's1': True, 't1': True, 'u': True} {'a': True, 'b': True}
+     (a disk not inside W does not matter: each disk contains exactly one zero/critical point, counted once)
+[C6] exact: segment x = Re a, 0 <= y <= Im a + 1e-8 disjoint from the e1 enclosure, and m < Re a < v: True
+FAILURES: []
+RESULT: INDEPENDENTLY VERIFIED

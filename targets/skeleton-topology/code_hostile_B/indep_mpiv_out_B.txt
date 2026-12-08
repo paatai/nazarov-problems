@@ -1,0 +1,26 @@
+[1] Krawczyk (mpmath iv, prec 160)
+  m  K(B) in int B: True; |K - p| <= 5.13e-16
+  v  K(B) in int B: True; |K - p| <= 1.16e-15
+  s2 K(B) in int B: True; |K - p| <= 8.62e-16; Re w(B) = [2.050690, 2.050690] > 1: True
+  t2 K(B) in int B: True; |K - p| <= 1.97e-16; Re w(B) = [-4.317652, -4.317651] < -1: True
+  s1 K(B) in int B: True; |K - p| <= 8.23e-16
+  t1 K(B) in int B: True; |K - p| <= 1.04e-15
+  u  K(B) in int B: True; |K - p| <= 2.71e-15
+  a (zero) K(B) in int B: True
+  b (zero) K(B) in int B: True
+[3] tightest tube walls, second-order centred form (mpmath iv)
+    (segments: the 12 smallest approximate minima from /tmp/hb_run/float_scan_out.txt)
+  ('s1', 'm') piece 0 R: length 0.0005, sup|w'| <= 22, 3 sub-segments, Re(G n)/|n| >= 9.243e-05: True (0s)
+  ('s1', 'v') piece 0 L: length 0.0005, sup|w'| <= 19, 3 sub-segments, Re(G n)/|n| >= 9.298e-05: True (0s)
+  ('t1', 'm') piece 110 L: length 0.0012, sup|w'| <= 52, 10 sub-segments, Re(G n)/|n| >= 1.384e-04: True (0s)
+  ('t1', 'm') piece 109 L: length 0.0012, sup|w'| <= 50, 10 sub-segments, Re(G n)/|n| >= 1.906e-04: True (0s)
+  ('t1', 'm') piece 108 L: length 0.0013, sup|w'| <= 54, 11 sub-segments, Re(G n)/|n| >= 1.928e-04: True (0s)
+  ('t1', 'm') piece 111 L: length 0.0011, sup|w'| <= 49, 9 sub-segments, Re(G n)/|n| >= 2.067e-04: True (0s)
+  ('t1', 'm') piece 112 L: length 0.0012, sup|w'| <= 50, 10 sub-segments, Re(G n)/|n| >= 2.158e-04: True (0s)
+  ('s1', 'v') piece 1 R: length 0.0001, sup|w'| <= 7, 2 sub-segments, Re(G n)/|n| >= 2.805e-04: True (0s)
+  ('s1', 'm') piece 1 L: length 0.0001, sup|w'| <= 8, 2 sub-segments, Re(G n)/|n| >= 2.818e-04: True (0s)
+  ('s1', 'v') piece 2 R: length 0.0001, sup|w'| <= 7, 2 sub-segments, Re(G n)/|n| >= 2.823e-04: True (0s)
+  ('s1', 'm') piece 2 L: length 0.0001, sup|w'| <= 8, 2 sub-segments, Re(G n)/|n| >= 2.835e-04: True (0s)
+  ('s1', 'v') piece 3 R: length 0.0001, sup|w'| <= 7, 2 sub-segments, Re(G n)/|n| >= 2.837e-04: True (0s)
+FAILURES: []
+RESULT: VERIFIED (mpmath)

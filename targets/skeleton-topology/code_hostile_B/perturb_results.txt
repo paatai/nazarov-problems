@@ -1,0 +1,11 @@
+Negative controls (perturb.py): each test makes one deliberate defect in a scratch copy of code_B and reruns cert_theta.py.
+Format: test, return code, RESULT lines of the log.
+shift_gate 0 ["ALL FAILURES: ['tube s1->v']", 'RESULT: NOT CERTIFIED'] 
+wrong_saddle 0 ["ALL FAILURES: ['Krawczyk crit s1']", 'RESULT: NOT CERTIFIED'] 
+flip_wall 0 ["ALL FAILURES: ['tube s1->v', 'tube s1->m', 'tube t1->u', 'tube t1->m', 'tube t2->u']", 'RESULT: NOT CERTIFIED'] 
+drop_unidisk_s2 0 ["ALL FAILURES: ['exclusion on W and on the e1 enclosure']", 'RESULT: NOT CERTIFIED'] 
+long_cone 0 ["ALL FAILURES: ['cone s1->v', 'initial box s1->v', 'tube s1->v', 'cone s1->m', 'initial box s1->m', 'tube s1->m']", 'RESULT: NOT CERTIFIED'] 
+coef_1e-24 0 ["ALL FAILURES: ['Krawczyk crit v', 'Krawczyk crit s2', 'Krawczyk crit s1', 'Krawczyk crit t1', 'Krawczyk crit t2', 'Krawczyk zero a', 'Krawczyk zero b']", 'RESULT: NOT CERTIFIED'] 
+big_trap_v 0 ["ALL FAILURES: ['trap disk v']", 'RESULT: NOT CERTIFIED'] 
+
+Rerun of the unmodified code_B: log md5 dc6db712659e202be1f3bf220ce24e4f, identical to code_B/cert_theta_log.txt (also for the run used by dump_state.py).

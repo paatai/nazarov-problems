@@ -61,3 +61,11 @@ a local maximum m with deg(m) − M(m) > ℓ(m), so [Iva1, Question 12.4] (the p
 and Conjecture A remain open. Paper `paper/skeleton-topology/` says Θ is undecided at l. 222, 846, 860 and §10(2); Figure 1(d) needs `bend left=20`.
 Launched 14:24 PT: hostile audit B (bc-33e62bb2…, `audit_hostile_B.md`) and an independent re-certification with own code, level 1, blind to the
 constructor's scripts (bc-836236c1…, `blind_reconstruction_B.md`).
+- Hostile audit B (bc-33e62bb2…, `audit_hostile_B.md`), finished 15:06 PT: overall **VALID WITH FIXES**; the certification is trustworthy. Logic VALID WITH
+  FIXES (wording: a short argument that the exact unstable direction lies in the saddle cone — supplied by the auditor; state w(s₂) > 1 as certified,
+  it is essential; say the P₁ boxes come within 0.0128 of s₁). Code VALID WITH FIXES: rerun prints "RESULT: CERTIFIED", log byte-identical; all 7
+  deliberate defects make it fail; fixes: certify w(s₂) from the Arb enclosure (now a float check), add P₁ to the critical-point distance check, make
+  `box_in_disk` exact. Independent checks with own code (different enclosures, own W and exclusion) reproduce (C1)–(C6) with 0 failures; mpmath confirms
+  the Krawczyk tests, the signs of w(s₂) and w(t₂), and the 12 tightest tube walls (smallest margin 9.2·10⁻⁵). Novelty: nothing newer; Q12.5 and
+  Conjecture A open. Paper changes listed in its §5 (abstract, l. 222, 846, 858–860, §10(2), Figure 1(d) bend 40 → 20).
+- Pending: independent re-certification (bc-836236c1…).
