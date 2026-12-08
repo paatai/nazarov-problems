@@ -1,0 +1,112 @@
+
+==============================================================================
+1. Convolution identity M_k(a_k b_{h-k}) = sum_l c_l(a) c_l(b) e^{ihl}
+==============================================================================
+trigonometric polynomials with 6 frequencies, K = 200000
+ h   |M_K(a_k b_{h-k}) - sum c(a)c(b)e^{ihl}|   |M_K(a_k a_{h-k}) - sum c(a)^2 e^{ihl}|
+  0   8.771e-05                              4.623e-05
+  1   5.540e-05                              4.890e-05
+  5   2.553e-05                              3.388e-05
+ -3   5.282e-05                              5.217e-05
+squares versus moduli (h = 1): the conjugate-free product sees c^2, the
+correlation M_k(a_{k+h} conj(a_k)) sees |c|^2:
+  M_K(a_(k+1) conj a_k)      = 0.714638+4.010531j
+  sum |c|^2 e^(i l)          = 0.714633+4.010529j
+  M_K(a_k a_(1-k))           = -1.763455+1.116558j
+  sum c^2 e^(i l)            = -1.763501+1.116575j
+
+==============================================================================
+2. Squares identity for a limit-periodic sequence a_k = e^{ik t0} u_k
+==============================================================================
+q = 0.3, truncation level 14 (sup-norm tail <= 2.05e-08), window K = 1048576
+h = 0:  M_K(a_k a_(h-k)) = 0.04712040+0.00000000j   sum c^2 e^(ihl) = 0.04712042+0.00000000j   diff = 2.25e-08
+h = 1:  M_K(a_k a_(h-k)) = 0.01181709+0.01061156j   sum c^2 e^(ihl) = 0.01181710+0.01061156j   diff = 7.57e-09
+h = 2:  M_K(a_k a_(h-k)) = 0.00490016+0.04545130j   sum c^2 e^(ihl) = 0.00490016+0.04545132j   diff = 2.18e-08
+h = 7:  M_K(a_k a_(h-k)) = 0.00632373-0.01456912j   sum c^2 e^(ihl) = 0.00632373-0.01456913j   diff = 7.57e-09
+
+==============================================================================
+3. Harmonic family g_k = z^k (k >= 0), conj(z)^|k| (k < 0)  [Remark 4.1]
+==============================================================================
+c_(-1)(zeta) = M_k(zeta^k zeta^(-1-k)): Fourier coefficient at -1 = 1.000000+0.000000j (should be 1)
+K =    10, h = 1:  G_(K,h)(z) = 0.067069+0.026828j   diagonal value z^h = 0.500000+0.200000j
+K =    10, h = 2:  G_(K,h)(z) = 0.038169+0.036351j   diagonal value z^h = 0.210000+0.200000j
+K =   100, h = 1:  G_(K,h)(z) = 0.007007+0.002803j   diagonal value z^h = 0.500000+0.200000j
+K =   100, h = 2:  G_(K,h)(z) = 0.003988+0.003798j   diagonal value z^h = 0.210000+0.200000j
+K =  1000, h = 1:  G_(K,h)(z) = 0.000704+0.000282j   diagonal value z^h = 0.500000+0.200000j
+K =  1000, h = 2:  G_(K,h)(z) = 0.000401+0.000381j   diagonal value z^h = 0.210000+0.200000j
+
+==============================================================================
+4a. Theorem B: mu_l for Phi(t) = t/log(e+t)  (inequality (6.1))
+==============================================================================
+s = 0
+  l =  1: mu_l = 0.0385506,  mu_l*Phi(2 beta l/mu_l) = 0.5,  2^-l = 0.5
+  l =  2: mu_l = 4.50141e-7,  mu_l*Phi(2 beta l/mu_l) = 0.25,  2^-l = 0.25
+  l =  3: mu_l = 8.55098e-21,  mu_l*Phi(2 beta l/mu_l) = 0.125,  2^-l = 0.125
+  l =  4: mu_l = 2.05777e-55,  mu_l*Phi(2 beta l/mu_l) = 0.0625,  2^-l = 0.0625
+  l = 12: mu_l = 3.12941e-42692,  mu_l*Phi(2 beta l/mu_l) = 0.00024414063,  2^-l = 0.00024414063
+  sum over l <= 12 = 0.9997558594  (<= 1)
+s = log 2
+  l =  1: mu_l = 0.00388848,  mu_l*Phi(2 beta l/mu_l) = 0.5,  2^-l = 0.5
+  l =  2: mu_l = 1.16296e-11,  mu_l*Phi(2 beta l/mu_l) = 0.25,  2^-l = 0.25
+  l =  3: mu_l = 5.14365e-35,  mu_l*Phi(2 beta l/mu_l) = 0.125,  2^-l = 0.125
+  l =  4: mu_l = 1.02389e-93,  mu_l*Phi(2 beta l/mu_l) = 0.0625,  2^-l = 0.0625
+  l = 12: mu_l = 1.86837e-72284,  mu_l*Phi(2 beta l/mu_l) = 0.00024414063,  2^-l = 0.00024414063
+  sum over l <= 12 = 0.9997558594  (<= 1)
+
+==============================================================================
+4b. Theorem B construction for Phi(t) = sqrt(t), l <= 3, grid 2^20
+==============================================================================
+s = 0
+  l = 1: mu_l = 0.125000, int psi_l dm / mu_l = 0.7500, phi_l(0) = 1.000000 (expected e^(ls) = 1.000000), max h_l = 9.7 <= 2 beta l/mu_l = 16.0
+  l = 2: mu_l = 0.015625, int psi_l dm / mu_l = 0.7500, phi_l(0) = 1.000000 (expected e^(ls) = 1.000000), max h_l = 168.7 <= 2 beta l/mu_l = 256.0
+  l = 3: mu_l = 0.002604, int psi_l dm / mu_l = 0.7500, phi_l(0) = 1.000000 (expected e^(ls) = 1.000000), max h_l = 1533.0 <= 2 beta l/mu_l = 2304.0
+  max over l and off J_l of ||phi_l| - e^-l| = 1.70e-14
+  int Phi(log+ max_(l<=3) |phi_l|) dm = 0.545362 <= Phi(0) + sum mu_l Phi(2 beta l/mu_l) = 0.875000
+s = log 2
+  l = 1: mu_l = 0.073827, int psi_l dm / mu_l = 0.7500, phi_l(0) = 2.000000 (expected e^(ls) = 2.000000), max h_l = 29.6 <= 2 beta l/mu_l = 45.9
+  l = 2: mu_l = 0.009228, int psi_l dm / mu_l = 0.7500, phi_l(0) = 4.000000 (expected e^(ls) = 4.000000), max h_l = 487.3 <= 2 beta l/mu_l = 733.9
+  l = 3: mu_l = 0.001538, int psi_l dm / mu_l = 0.7500, phi_l(0) = 8.000000 (expected e^(ls) = 8.000000), max h_l = 4400.3 <= 2 beta l/mu_l = 6605.0
+  max over l and off J_l of ||phi_l| - e^-l| = 4.53e-14
+  int Phi(log+ max_(l<=3) |phi_l|) dm = 0.562162 <= Phi(0) + sum mu_l Phi(2 beta l/mu_l) = 0.875000
+
+==============================================================================
+5. Counting bound  sum_{k=1}^K 2^(nu(k)+1) >= (log2 K - 3) K
+==============================================================================
+K = 2..262144: violations = 0; min over K >= 16 of sum/((log2 K - 3)K) = 1.2000
+  K =     16: sum = 96,  (log2 K - 3) K = 16
+  K =   1024: sum = 12288,  (log2 K - 3) K = 7168
+  K = 262144: sum = 5242880,  (log2 K - 3) K = 3932160
+
+==============================================================================
+6. Nevanlinna example phi_l(z) = exp(2 l z/(1-z))  [Prop. 6.2]
+==============================================================================
+l = 1: phi_l(0) = 1.0, max over zeta != 1 of ||phi_l(zeta)| - e^-l| = 1.10e-07
+      r = 0.9: int log+|phi_l(r zeta)| dm = 0.712867 (<= l), int log|phi_l(r zeta)| dm = -0.000000 (= log|phi_l(0)| = 0)
+      r = 0.99: int log+|phi_l(r zeta)| dm = 0.909893 (<= l), int log|phi_l(r zeta)| dm = -0.000000 (= log|phi_l(0)| = 0)
+      r = 0.999: int log+|phi_l(r zeta)| dm = 0.971527 (<= l), int log|phi_l(r zeta)| dm = -0.000000 (= log|phi_l(0)| = 0)
+      boundary: int log|phi_l^*| dm = -1 < 0 = log|phi_l(0)|, so Jensen fails in N
+l = 2: phi_l(0) = 1.0, max over zeta != 1 of ||phi_l(zeta)| - e^-l| = 8.10e-08
+      r = 0.9: int log+|phi_l(r zeta)| dm = 1.425735 (<= l), int log|phi_l(r zeta)| dm = -0.000000 (= log|phi_l(0)| = 0)
+      r = 0.99: int log+|phi_l(r zeta)| dm = 1.819786 (<= l), int log|phi_l(r zeta)| dm = -0.000000 (= log|phi_l(0)| = 0)
+      r = 0.999: int log+|phi_l(r zeta)| dm = 1.943054 (<= l), int log|phi_l(r zeta)| dm = -0.000000 (= log|phi_l(0)| = 0)
+      boundary: int log|phi_l^*| dm = -2 < 0 = log|phi_l(0)|, so Jensen fails in N
+l = 3: phi_l(0) = 1.0, max over zeta != 1 of ||phi_l(zeta)| - e^-l| = 4.47e-08
+      r = 0.9: int log+|phi_l(r zeta)| dm = 2.138602 (<= l), int log|phi_l(r zeta)| dm = -0.000000 (= log|phi_l(0)| = 0)
+      r = 0.99: int log+|phi_l(r zeta)| dm = 2.729680 (<= l), int log|phi_l(r zeta)| dm = -0.000000 (= log|phi_l(0)| = 0)
+      r = 0.999: int log+|phi_l(r zeta)| dm = 2.914581 (<= l), int log|phi_l(r zeta)| dm = -0.000000 (= log|phi_l(0)| = 0)
+      boundary: int log|phi_l^*| dm = -3 < 0 = log|phi_l(0)|, so Jensen fails in N
+
+==============================================================================
+7. psi_l(z) = ((1 + conj(w_l) z)/2)^(l^4), w_l = e^(i/l)  [Remark 5.1]
+==============================================================================
+l = 1: |psi(zeta=1)| = 8.776e-01, |psi(zeta=e^(0.5i))| = 9.689e-01, |psi(zeta=e^(2i))| = 8.776e-01, |psi(zeta=w_l)| = 1.000e+00, psi(0) = 2^-1
+l = 2: |psi(zeta=1)| = 6.033e-01, |psi(zeta=e^(0.5i))| = 1.000e+00, |psi(zeta=e^(2i))| = 6.749e-03, |psi(zeta=w_l)| = 1.000e+00, psi(0) = 2^-16
+l = 3: |psi(zeta=1)| = 3.230e-01, |psi(zeta=e^(0.5i))| = 7.546e-01, |psi(zeta=e^(2i))| = 1.093e-14, |psi(zeta=w_l)| = 1.000e+00, psi(0) = 2^-81
+l = 4: |psi(zeta=1)| = 1.346e-01, |psi(zeta=e^(0.5i))| = 1.346e-01, |psi(zeta=e^(2i))| = 3.590e-50, |psi(zeta=w_l)| = 1.000e+00, psi(0) = 2^-256
+l = 6: |psi(zeta=1)| = 1.105e-02, |psi(zeta=e^(0.5i))| = 1.400e-08, |psi(zeta=e^(2i))| = 2.360e-280, |psi(zeta=w_l)| = 1.000e+00, psi(0) = 2^-1296
+l = 8: |psi(zeta=1)| = 3.337e-04, |psi(zeta=e^(0.5i))| = 3.514e-32, |psi(zeta=e^(2i))| = 0.000e+00, |psi(zeta=w_l)| = 1.000e+00, psi(0) = 2^-4096
+bound at zeta = 1: |psi_l(1)| = cos(1/(2l))^(l^4) <= exp(-l^2/8):
+  l =  2: 6.033e-01 <= 6.065e-01
+  l =  4: 1.346e-01 <= 1.353e-01
+  l =  8: 3.337e-04 <= 3.355e-04
+  l = 16: 1.260e-14 <= 1.266e-14

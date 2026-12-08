@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:39 PT (= 23:39 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:40 PT (= 23:40 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -590,8 +590,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   80a14858: ANSWER YES — Thm 1 boundary spectra a.e. in one countable set (squares + fibrewise F. and M. Riesz), Thm A (AP at every z ∈ 𝔻), Thm A′/B
   (log⁺ majorant suffices and is sharp on the Orlicz scale), Cor C (bounded Weyl/Besicovitch versions); hostile (audit_hostile_N231.md; bc-61f8c386…)
   and blind level 1 (blind_reconstruction_N231.md; bc-2e8d7228…; 14:51 PT: H1–H3 VALID); hostile 14:20 PT: VALID WITH FIXES. **VERIFIED (14:52 PT):
-  Theorems A, A′, B, C, Cor C → N231 SOLVED** (standalone paper writer paper/almost-periodic-centre bc-3719051c…; mini-observations paper needs a
-  correction after it));
+  Theorems A, A′, B, C, Cor C → N231 SOLVED** (standalone paper drafted 15:39 PT: paper/almost-periodic-centre, 15 pp., md5 a2ca6507… / 27c3f094…;
+  Theorem A stated for H^∞ and a.e. ζ (more general than the constructor's — auditors to check coverage); flagged: second proof of R, the A′ proof,
+  the Nevanlinna example blind-only; paper audits 1 and 2 launched; mini-observations paper needs a correction after it));
   N123 Problem local
   (flotation-homothety constructor_B.md; bc-69661e7b…; done 13:50 PT: Theorem B — Problem local answered POSITIVELY with m = 9, ε = 1/25, absolute γ
   (normalised threshold 2·10⁻⁶); corollaries C1 (C^{9,α} classes) and C2 (uniform neighbourhood on [D_0, ½)); m = 2 open; commit 9e47c29f; hostile B

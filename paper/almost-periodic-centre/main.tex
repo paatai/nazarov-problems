@@ -1,0 +1,632 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Almost periodicity at the centre from almost periodicity on the circle},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{question}{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innercor}{Corollary}
+\newenvironment{corL}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}_0}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Sf}{\mathbb{S}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\AP}{\mathrm{AP}(\Z)}
+\newcommand{\Mk}[1]{\mathfrak{M}_{#1}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cA}{\mathcal{A}}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+
+\title[Almost periodicity at the centre]{Almost periodicity at the centre from almost periodicity on the circle}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 42A75, 30H05; Secondary 30H15, 43A60, 28A50}
+\keywords{Almost periodic sequences, bounded analytic functions, disc algebra, analytic measures, F.~and M.~Riesz theorem, outer functions, Smirnov class, Weyl and Besicovitch almost periodicity}
+
+\begin{abstract}
+F.~Nazarov asked whether, for functions $f_k$ analytic in the unit disc and continuous up to the boundary, almost periodicity of the sequence $(f_k(z))_k$ at every point $z$ of the unit circle forces almost periodicity of $(f_k(0))_k$. As literally posed, the question has a negative answer, by examples recorded in an earlier preprint of this project: $f_k(z)=z^k$ for $k\ge0$, and, for $k\in\mathbb Z$, a limit-periodic construction with outer functions that are not uniformly bounded. We prove that the natural version has a positive answer: if $k\in\mathbb Z$, $\sup_k\|f_k\|_\infty<\infty$ and $(f_k(\zeta))_k$ is Bohr almost periodic for almost every $\zeta$ on the circle, then $(f_k(z))_k$ is Bohr almost periodic for every $z$ in the disc. The key step is a rigidity theorem: the Bohr spectra of the boundary sequences lie, for almost every $\zeta$, in one countable set. We give two proofs. The first observes that the discrete measures $\sum_\lambda a(\zeta,\lambda)^2\delta_\lambda$, built from the squares of the Bohr coefficients $a(\zeta,\lambda)$ of the boundary sequence at $\zeta$, depend analytically on $\zeta$, and that a fibrewise F.~and M.~Riesz theorem on the torus, a case of the de~Leeuw--Glicksberg theorem, forbids moving atoms. The second correlates the boundary sequences at two independent points and returns to the diagonal by analyticity. The uniform bound can be weakened to $\int\log^+\sup_k|f_k|\dd m<\infty$ for $f_k$ in the Smirnov class; this condition is sharp on the Orlicz scale, and it does not suffice in the Nevanlinna class. Finally, the uniformly bounded Weyl and Besicovitch versions hold for $k\in\mathbb Z$ and for $k\ge0$, without analyticity.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+F.~Nazarov's web page ``Unsolved problems'' \cite{Naz} begins with ``Here are some problems I tried but could not solve.'' Its problem~3, ``Almost periodic sequence of analytic functions'', reads as follows (in the original the formulas are written in HTML):
+\begin{quote}
+Suppose that the functions $f_k$ are analytic in the unit disk and continuous up to the boundary. Suppose also that, for each $z$ on the unit circumference, the sequence $f_k(z)$ is almost periodic. Does it follow that the sequence $f_k(0)$ is almost periodic?
+\end{quote}
+The page was located at \url{http://www.math.wisc.edu/~nazarov/unsolved.html}. Its list of problems is preserved in identical archived captures of 2~September 2006, 28~August 2008 and 16~June 2010; we quote the last one \cite{Naz}. The question specifies neither the index set ($k\ge0$ or $k\in\Z$), nor whether the $f_k$ are uniformly bounded, nor the notion of almost periodicity.
+
+\subsection{The literal question}\label{subsec:literal}
+As literally posed, the question has a negative answer, for two reasons recorded in Section~4 of the earlier preprint \cite{Pre} of this project, where the examples were found while checking whether the problem was still open. First, for $k\ge0$ the functions $f_k(z)=z^k$ give almost periodic sequences $(\zeta^k)_{k\ge0}$ for $\zeta\in\T$, while $(f_k(0))_{k\ge0}=(\delta_{k0})_{k\ge0}$ is not almost periodic \cite[Proposition~4.2]{Pre}. Second, for $k\in\Z$ there are functions $f_k$ in the disc algebra, \emph{not uniformly bounded}, such that every boundary sequence $(f_k(\zeta))_{k\in\Z}$ is limit-periodic while $f_k(0)=1-\delta_{k0}$ \cite[Theorem~4.4]{Pre}. One takes $f_0=0$ and $f_k=\varphi_{\nu(k)+1}$ for $k\neq0$, where $\nu(k)$ is the $2$-adic valuation of $k$ and the $\varphi_l$ are outer functions with $\varphi_l(0)=1$ and $|\varphi_l|=e^{-l}$ on the circle outside an arc $J_l$, the arcs $J_l$ being pairwise disjoint. With $\varphi_l(0)=2^l$ instead, the centre sequence is not even Besicovitch almost periodic \cite[Proposition~4.5]{Pre}. The preprint \cite{Pre} states that the natural version of the question (Theorem~\ref{thm:A} below) and the uniformly bounded Weyl and Besicovitch versions with $k\ge0$ remain open. The present paper settles them (Theorem~\ref{thm:A} and Corollary~\ref{cor:C}).
+
+\subsection{Main results}\label{subsec:results}
+Let $\D$ be the open unit disc, $\T$ the unit circle, $m$ the normalized Lebesgue measure on $\T$, $A(\D)$ the disc algebra and $H^\infty$ the algebra of bounded analytic functions in $\D$, with $\|f\|_\infty=\sup_\D|f|$. For $f\in H^\infty$ let $f^*$ be its radial boundary function (\S\ref{subsec:boundary}); for $f\in A(\D)$, $f^*=f|_\T$. Frequencies are elements of the circle $\Sf=\R/2\pi\Z$, and $e_\lambda(k)=e^{ik\lambda}$ for $\lambda\in\Sf$, $k\in\Z$. A trigonometric polynomial is a finite linear combination of the $e_\lambda$. A sequence $a=(a_k)_{k\in\Z}$ is \emph{(Bohr) almost periodic} if it is a uniform limit on $\Z$ of trigonometric polynomials; we write $\AP$ for the space of these sequences. Every $a\in\AP$ has Bohr coefficients
+\[
+c_\lambda(a)=\lim_{K\to\infty}\frac1{2K+1}\sum_{|k|\le K}a_ke^{-ik\lambda}\qquad(\lambda\in\Sf),
+\]
+which vanish outside a countable set; the \emph{spectrum} of $a$ is $\sigma(a)=\{\lambda:c_\lambda(a)\neq0\}$ (\S\ref{sec:ap}). The natural version of Nazarov's question asks for $k\in\Z$ and $\sup_k\|f_k\|_\infty<\infty$. Our main result answers it positively, under weaker hypotheses and with stronger conclusions.
+
+\begin{thmL}{A}\label{thm:A}
+Let $f_k\in H^\infty$ $(k\in\Z)$ with $\sup_k\|f_k\|_\infty<\infty$, and suppose that for almost every $\zeta\in\T$ the sequence $(f_k^*(\zeta))_{k\in\Z}$ is Bohr almost periodic. Then there is a countable set $\Lambda_0\subset\Sf$ with the following properties.
+\begin{enumerate}
+\item[(a)] For every $z\in\D$ the sequence $(f_k(z))_{k\in\Z}$ is Bohr almost periodic, and its spectrum lies in $\Lambda_0$.
+\item[(b)] The sequence $k\mapsto f_k^*$ is almost periodic with values in $L^p(\T)$ for every $1\le p<\infty$, and the sequence $k\mapsto f_k|_{r\overline\D}$ is almost periodic with values in $C(r\overline\D)$ for every $0<r<1$, in the sense of Definition~\ref{def:vector}.
+\end{enumerate}
+In particular, if $f_k\in A(\D)$ $(k\in\Z)$, $\sup_k\max_{\overline\D}|f_k|<\infty$, and $(f_k(\zeta))_{k\in\Z}$ is Bohr almost periodic for every $\zeta\in\T$, then $(f_k(0))_{k\in\Z}$ is Bohr almost periodic.
+\end{thmL}
+
+In (b) the space $C(r\overline\D)$ cannot be replaced by $A(\D)$ with the supremum norm (Remark~\ref{rem:norm}). The key step is the following rigidity theorem.
+
+\begin{thmL}{R}[spectral rigidity]\label{thm:R}
+Let $g_k\in H^\infty$ $(k\in\Z)$ with $\|g_k\|_\infty\le1$, and suppose that for almost every $\zeta\in\T$ the sequence $a^\zeta=(g_k^*(\zeta))_{k\in\Z}$ is Bohr almost periodic; write $a(\zeta,\lambda)=c_\lambda(a^\zeta)$. Then the set
+\[
+\Lambda_0=\{\lambda\in\Sf:\ m\{\zeta\in\T:a(\zeta,\lambda)\neq0\}>0\}
+\]
+is countable, and $\sigma(a^\zeta)\subset\Lambda_0$ for almost every $\zeta\in\T$.
+\end{thmL}
+
+The uniform bound can be weakened to a logarithmic integrability condition on the boundary majorant, and this is sharp on the Orlicz scale. We write $N$ for the Nevanlinna class and $N^+\subset N$ for the Smirnov class (\S\ref{subsec:Aprime}).
+
+\begin{thmL}{A$'$}\label{thm:Aprime}
+Let $f_k\in N^+$ $(k\in\Z)$, for instance $f_k\in H^\infty$; no uniform bound is assumed. Suppose that $(f_k^*(\zeta))_{k\in\Z}$ is Bohr almost periodic for almost every $\zeta\in\T$, and that
+\[
+\int_\T\log^+\sup_{k\in\Z}|f_k^*|\dd m<\infty .
+\]
+Then $(f_k(z))_{k\in\Z}$ is Bohr almost periodic for every $z\in\D$.
+\end{thmL}
+
+\begin{thmL}{B}\label{thm:B}
+Let $\Phi\colon[0,\infty)\to[0,\infty)$ be nondecreasing with $\Phi(t)/t\to0$ as $t\to\infty$. There are $f_k\in A(\D)$ $(k\in\Z)$ such that $(f_k(\zeta))_{k\in\Z}$ is limit-periodic for every $\zeta\in\T$, $\int_\T\Phi(\log^+\sup_k|f_k|)\dd m<\infty$, and $(f_k(0))_{k\in\Z}=(1-\delta_{k0})_{k\in\Z}$ is not Bohr almost periodic. There are also such $f_k$ for which no sequence on $\Z$ that agrees with $(f_k(0))_k$ for $k\ge1$ is Besicovitch almost periodic.
+\end{thmL}
+
+Thus, on the scale of conditions $\int_\T\Phi(\log^+\sup_k|f_k^*|)\dd m<\infty$, the condition $\Phi(t)=t$ of Theorem~\ref{thm:Aprime} cannot be weakened to any nondecreasing $\Phi$ with $\Phi(t)=o(t)$. The class $N^+$ in Theorem~\ref{thm:Aprime} cannot be replaced by $N$, even under the bound $\sup_k|f_k^*|\le e^{-1}$ almost everywhere (Proposition~\ref{prop:nevanlinna}).
+
+For the mean notions of almost periodicity of Weyl and Besicovitch (Section~\ref{sec:weyl}) the answer is positive for both index sets, and analyticity plays no role. On $\N=\{0,1,2,\dots\}$ we use the intrinsic one-sided notions, defined by one-sided windows and averages; for bounded sequences they agree with the definitions of \cite{Pre} by restriction of two-sided sequences (Lemma~\ref{lem:onesided}).
+
+\begin{thmL}{C}\label{thm:C}
+Let $(\Omega,\cF,\mathbb P)$ be a probability space and $I\in\{\Z,\N\}$. For $\omega\in\Omega$ let $a^\omega=(a^\omega_k)_{k\in I}$ be a sequence with $|a^\omega_k|\le1$, such that $\omega\mapsto a^\omega_k$ is measurable for every $k$. If $a^\omega$ is Weyl (resp.\ Besicovitch) almost periodic for $\mathbb P$-almost every $\omega$, then so is $b=(\int_\Omega a^\omega_k\dd\mathbb P(\omega))_{k\in I}$.
+\end{thmL}
+
+\begin{corL}{C}\label{cor:C}
+Let $I\in\{\Z,\N\}$ and let $f_k$ $(k\in I)$ be harmonic functions in $\D$ with $\sup_k\sup_\D|f_k|<\infty$, for instance $f_k\in H^\infty$ with $\sup_k\|f_k\|_\infty<\infty$. If $(f_k^*(\zeta))_{k\in I}$ is Weyl (resp.\ Besicovitch) almost periodic for almost every $\zeta\in\T$, then $(f_k(z))_{k\in I}$ is Weyl (resp.\ Besicovitch) almost periodic for every $z\in\D$. For $I=\N$ this holds with the intrinsic one-sided notions and with the notions of \cite{Pre}.
+\end{corL}
+
+The following table lists the readings of the question and the answers; ``B, W, Bes'' stands for the notions of Bohr, Weyl and Besicovitch.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{llll}
+index set & size condition & notion & answer\\ \hline
+$k\ge0$ & bounded & Bohr & no, \cite[Proposition~4.2]{Pre}\\
+$k\in\Z$ & none & B, W, Bes & no, \cite[Theorem~4.4, Proposition~4.5]{Pre}\\
+$k\in\Z$ & bounded & Bohr & yes, Theorem~\ref{thm:A}\\
+$k\in\Z$ & $f_k\in N^+$, $\int\log^+\sup_k|f_k^*|\dd m<\infty$ & Bohr & yes, Theorem~\ref{thm:Aprime}\\
+$k\in\Z$ & $\int\Phi(\log^+\sup_k|f_k|)\dd m<\infty$, $\Phi(t)=o(t)$ & B, W, Bes & no, Theorem~\ref{thm:B}\\
+$k\in\Z$ & $f_k\in N$, $\sup_k|f_k^*|\le e^{-1}$ a.e. & Bohr & no, Proposition~\ref{prop:nevanlinna}\\
+$k\in\Z$ or $k\ge0$ & bounded & W, Bes & yes, Corollary~\ref{cor:C}
+\end{tabular}
+\end{center}
+Questions that remain open are stated in Section~\ref{sec:open}; among them is the uniformly bounded Bohr version with $k\ge0$ in the corrected form ``Is the centre sequence almost periodic up to a sequence tending to zero?'' (Question~\ref{q:onesided}).
+
+\subsection{Method and credits}\label{subsec:method}
+Assume that $\|f_k\|_\infty\le1$ for all $k\in\Z$, and write $a(\zeta,\lambda)$ for the Bohr coefficients of the boundary sequence at $\zeta$. For each $\lambda$ the averages $(2K+1)^{-1}\sum_{|k|\le K}e^{-ik\lambda}f_k$ are analytic functions bounded by $1$, so $\zeta\mapsto a(\zeta,\lambda)$ is the boundary function of a bounded analytic function, and Bessel's inequality shows that $a(\cdot,\lambda)\not\equiv0$ for only countably many $\lambda$. If all boundary spectra lie in this countable set $\Lambda_0$, then $\zeta\mapsto(f_k^*(\zeta))_k$ takes values in a separable space of almost periodic sequences, and its Poisson average $(f_k(z))_k$ is almost periodic. This reduction was noted when the openness of the problem was checked in this project. A counterexample with a uniform bound would therefore need boundary frequencies that move with $\zeta$, each frequency outside $\Lambda_0$ occurring only for a null set of $\zeta$, as for the sequences $(\zeta^k)_{k\in\Z}$. Theorem~\ref{thm:R} rules this out.
+
+For the first proof of Theorem~\ref{thm:R} we use products. For $a\in\AP$ and $h\in\Z$,
+\[
+\lim_{K\to\infty}\frac1{2K+1}\sum_{|k|\le K}a_ka_{h-k}=\sum_\lambda c_\lambda(a)^2e^{ih\lambda}
+\]
+(Corollary~\ref{cor:conv}, a discrete form of Bohr's convolution theorem; compare \cite{Boh1,Bes}). For the boundary sequences $a=a^\zeta=(f_k^*(\zeta))_k$ the left side is the boundary function of a bounded analytic function of $\zeta$, the limit of the analytic functions $(2K+1)^{-1}\sum_{|k|\le K}f_kf_{h-k}$. Hence the Fourier--Stieltjes coefficients of the discrete complex measures $\rho_\zeta=\sum_\lambda a(\zeta,\lambda)^2\delta_\lambda$ are boundary functions of bounded analytic functions of $\zeta$, for every index $n\in\Z$. Proposition~\ref{prop:atoms} shows that such a family has no moving atoms. It rests on a fibrewise F.~and M.~Riesz theorem on $\T\times\Sf$ (Lemma~\ref{lem:fibre}), a special case of the theorem of de~Leeuw and Glicksberg on analytic measures on compact abelian groups \cite[Theorem~3.1]{dLG} and of Forelli's theorem \cite{For} (see also \cite{AMS}); we include a short proof by disintegration. The squares $a(\zeta,\lambda)^2$ are essential: the Fourier--Stieltjes coefficients of the measures $\mu_\zeta=\sum_\lambda|a(\zeta,\lambda)|^2\delta_\lambda$ are the correlations $\hat\mu_\zeta(n)=M_k\big(a^\zeta_k\overline{a^\zeta_{k+n}}\big)$, which involve conjugates and are in general not analytic in $\zeta$.
+
+The second proof (\S\ref{subsec:second}) avoids disintegration. For two independent boundary points $\zeta,\xi$, the mean $M_k(a^\zeta_ka^\xi_{h-k})=\sum_\lambda a(\zeta,\lambda)a(\xi,\lambda)e^{ih\lambda}$ only sees frequencies common to $\zeta$ and $\xi$, so for almost every pair only $\Lambda_0$ contributes. On the other hand, $G_{K,h}=(2K+1)^{-1}\sum_{|k|\le K}f_kf_{h-k}$ is analytic, so $G_{K,h}(z)$ can be computed in two ways: from the values $f_k^*(\zeta)f_{h-k}^*(\xi)$ at two independent points, integrated against $P_z(\zeta)P_z(\xi)$, where $P_z$ is the Poisson kernel, and from the diagonal values $f_k^*(\zeta)f_{h-k}^*(\zeta)$, integrated against $P_z(\zeta)$. Comparing the two limits as $K\to\infty$ gives $\sum_{\lambda\notin\Lambda_0}a(\zeta,\lambda)^2e^{ih\lambda}=0$ for almost every $\zeta$. Both proofs rest on the analyticity of $G_{K,h}$, which uses both the two-sided index set (the factor $f_{h-k}$ for all $|k|\le K$) and analyticity (the products are analytic). The functions $z^k$ ($k\ge0$), and the harmonic functions $z^k$ ($k\ge0$), $\bar z^{|k|}$ ($k<0$), show that both hypotheses are needed (Remark~\ref{rem:hyp}).
+
+Theorem~\ref{thm:A} follows from Theorem~\ref{thm:R} because an almost periodic sequence with spectrum in a countable group $\Gamma\subset\Sf$ is a continuous function on the compact metrizable dual group of $\Gamma$, composed with the natural homomorphism from $\Z$ into this group (Lemma~\ref{lem:compact}). Theorem~\ref{thm:Aprime} follows from Theorem~\ref{thm:A} by division by an outer function. Theorem~\ref{thm:B} re-tunes the construction of \cite[Theorem~4.4]{Pre}. Theorem~\ref{thm:C} is a Hilbert-space argument in which the frequencies that depend on $\omega$ cancel in a double integral.
+
+Lemmas~\ref{lem:parseval}, \ref{lem:unique} and \ref{lem:compact} and Corollary~\ref{cor:conv} are classical facts on almost periodic functions (Bohr \cite{Boh1}, Bochner \cite{Boc27}, Besicovitch \cite{Bes}); we include proofs because the classical sources treat functions on $\R$, while we need sequences. Lemma~\ref{lem:limits} consists of standard facts on $H^\infty$ \cite{Gar,Dur}, Lemma~\ref{lem:fibre} is due to de~Leeuw and Glicksberg \cite{dLG} and Forelli \cite{For}, and Lemma~\ref{lem:weylbasic} is standard. As far as we can tell, Proposition~\ref{prop:atoms}, Theorems~\ref{thm:R}, \ref{thm:A}, \ref{thm:Aprime}, \ref{thm:B} and \ref{thm:C}, Lemma~\ref{lem:onesided} and Corollary~\ref{cor:C} are new; Theorem~\ref{thm:C} and Lemma~\ref{lem:onesided} are elementary and may be folklore, and Theorem~\ref{thm:B} is a modification of \cite[Theorem~4.4]{Pre}. We found no literature on Nazarov's question. The closest classical fact we know is Bohr's theorem that the exponents of an analytic function almost periodic in a vertical strip do not depend on the line \cite{Boh3}; there almost periodicity is assumed on every line, whereas here it is known only on the boundary.
+
+\subsection{Organization}
+Section~\ref{sec:ap} collects facts on almost periodic sequences, and Section~\ref{sec:measures} the facts on bounded analytic functions and analytic measures, including Proposition~\ref{prop:atoms}. Section~\ref{sec:rigidity} contains the two proofs of Theorem~\ref{thm:R}, Section~\ref{sec:A} the proof of Theorem~\ref{thm:A}, and Section~\ref{sec:size} the proofs of Theorems~\ref{thm:Aprime} and \ref{thm:B} and Proposition~\ref{prop:nevanlinna}. Section~\ref{sec:weyl} treats the Weyl and Besicovitch versions, and Section~\ref{sec:open} states open questions.
+
+\section{Almost periodic sequences}\label{sec:ap}
+
+For a sequence $x$ on $I\in\{\Z,\N\}$ and $K\ge1$ put
+\[
+\Mk K(x)=\frac1{2K+1}\sum_{|k|\le K}x_k\quad(I=\Z),\qquad \Mk K(x)=\frac1K\sum_{0\le k<K}x_k\quad(I=\N),
+\]
+and
+\[
+M(x)=\lim_{K\to\infty}\Mk K(x),\qquad\|x\|_2=\Big(\limsup_{K\to\infty}\Mk K(|x|^2)\Big)^{1/2}\in[0,\infty],
+\]
+the mean $M(x)$ being defined whenever the limit exists; we also write $M_k(x_k)$ for $M(x)$. The Cauchy--Schwarz inequality $|\Mk K(x\bar y)|^2\le\Mk K(|x|^2)\,\Mk K(|y|^2)$ and the Minkowski inequality hold for each $\Mk K$, so $\|\cdot\|_2$ is a seminorm on the sequences with $\|x\|_2<\infty$. Bohr coefficients are $c_\lambda(x)=M(xe_{-\lambda})$ whenever the mean exists, and $\sigma(x)=\{\lambda:c_\lambda(x)\neq0\}$. Throughout, $\lambda$ ranges over $\Sf$.
+
+\smallskip\noindent\textbf{(T)} For $\lambda\in\Sf\setminus\{0\}$, $j\in\Z$ and $L\ge1$ we have $|\sum_{k=j}^{j+L-1}e^{ik\lambda}|=|e^{iL\lambda}-1|/|e^{i\lambda}-1|\le2/|1-e^{i\lambda}|$. Hence, for a trigonometric polynomial $P=\sum_\lambda p_\lambda e_\lambda$, the window means $L^{-1}\sum_{k=j}^{j+L-1}P(k)$ converge to $p_0$ as $L\to\infty$, uniformly in $j\in\Z$. Both kinds of averages $\Mk K$ are window means, so $c_\lambda(P)=p_\lambda$ and $M(P\bar Q)=\sum_\lambda p_\lambda\bar q_\lambda$ for trigonometric polynomials $P=\sum p_\lambda e_\lambda$, $Q=\sum q_\lambda e_\lambda$.
+
+\begin{lemma}[Parseval]\label{lem:parseval}
+Let $x,y$ be sequences on $I$ for which there are trigonometric polynomials $P_N,Q_N$ with $\|x-P_N\|_2\to0$ and $\|y-Q_N\|_2\to0$. Then:
+\begin{enumerate}
+\item[(i)] $M(x\bar y)$ exists;
+\item[(ii)] $c_\lambda(x)$ exists for every $\lambda$, $\sigma(x)$ is countable, and $\sum_\lambda|c_\lambda(x)|^2=M(|x|^2)$;
+\item[(iii)] $M(x\bar y)=\sum_\lambda c_\lambda(x)\overline{c_\lambda(y)}$, the series converging absolutely.
+\end{enumerate}
+The hypothesis holds for every $x,y\in\AP$, since $\|\cdot\|_2\le\sup|\cdot|$.
+\end{lemma}
+
+\begin{proof}
+Since $x\bar y-P_N\overline{Q_N}=(x-P_N)\bar y+P_N\overline{(y-Q_N)}$, Cauchy--Schwarz gives
+\[
+\limsup_{K}\big|\Mk K(x\bar y)-\Mk K(P_N\overline{Q_N})\big|\le\|x-P_N\|_2\|y\|_2+\|P_N\|_2\|y-Q_N\|_2=:\eps_N,
+\]
+and $\eps_N\to0$ because $\|y\|_2<\infty$ and $\sup_N\|P_N\|_2<\infty$. By (T), $\Mk K(P_N\overline{Q_N})\to M(P_N\overline{Q_N})$. The sequence $(\Mk K(x\bar y))_K$ is bounded for large $K$, and each of its limit points lies within $\eps_N$ of $M(P_N\overline{Q_N})$, for every $N$. Hence it has exactly one limit point, which is (i), and $M(P_N\overline{Q_N})\to M(x\bar y)$.
+
+(ii) Taking $y=Q_N=e_\lambda$ in (i) shows that $c_\lambda(x)$ exists, and Cauchy--Schwarz gives $|c_\lambda(x)-c_\lambda(P_N)|\le\|x-P_N\|_2$. By (T), $\sum_\lambda|c_\lambda(P_N)-c_\lambda(P_{N'})|^2=\|P_N-P_{N'}\|_2^2\to0$ as $N,N'\to\infty$, so $(c_\lambda(P_N))_\lambda$ is a Cauchy sequence in $\ell^2(\Sf)$. Its limit in $\ell^2(\Sf)$ is the pointwise limit $(c_\lambda(x))_\lambda$, which therefore has countable support, and $\sum_\lambda|c_\lambda(x)|^2=\lim_N\sum_\lambda|c_\lambda(P_N)|^2=\lim_NM(|P_N|^2)=M(|x|^2)$ by (T) and by (i) with $y=x$.
+
+(iii) $M(x\bar y)=\lim_NM(P_N\overline{Q_N})=\lim_N\sum_\lambda c_\lambda(P_N)\overline{c_\lambda(Q_N)}=\sum_\lambda c_\lambda(x)\overline{c_\lambda(y)}$, by the convergence of both coefficient families in $\ell^2(\Sf)$.
+\end{proof}
+
+The space $\AP$ is a closed subalgebra of $\ell^\infty(\Z)$, stable under conjugation, translations $k\mapsto a_{k+n}$, the reflection $k\mapsto a_{-k}$ and multiplication by $e_\lambda$: these operations preserve trigonometric polynomials and uniform limits. A translation by $n$ changes the symmetric average $\Mk K$ of a bounded sequence $a$ by at most $2|n|\sup|a|/(2K+1)$; in particular $c_\lambda(a(\cdot+n))=e^{in\lambda}c_\lambda(a)$ for $a\in\AP$.
+
+\begin{corollary}[Bohr's convolution theorem for sequences]\label{cor:conv}
+Let $a,b\in\AP$ and $h\in\Z$. Then the mean $M_k(a_kb_{h-k})=\lim_K(2K+1)^{-1}\sum_{|k|\le K}a_kb_{h-k}$ exists, and
+\begin{equation}\label{eq:conv}
+M_k(a_kb_{h-k})=\sum_\lambda c_\lambda(a)c_\lambda(b)e^{ih\lambda},\qquad\sum_\lambda|c_\lambda(a)c_\lambda(b)|\le\sup|a|\,\sup|b| .
+\end{equation}
+In particular $M_k(a_ka_{h-k})=\sum_\lambda c_\lambda(a)^2e^{ih\lambda}$.
+\end{corollary}
+
+\begin{proof}
+Put $y_k=\overline{b_{h-k}}$. Then $y\in\AP$ and $a_kb_{h-k}=a_k\overline{y_k}$, so by Lemma~\ref{lem:parseval}(iii) the mean $M_k(a_kb_{h-k})$ exists and equals $\sum_\lambda c_\lambda(a)\overline{c_\lambda(y)}$. Now $\overline{c_\lambda(y)}=\lim_K(2K+1)^{-1}\sum_{|k|\le K}b_{h-k}e^{ik\lambda}$, and the substitution $j=h-k$ turns this average into $e^{ih\lambda}(2K+1)^{-1}\sum_{|j-h|\le K}b_je^{-ij\lambda}$, which differs from $e^{ih\lambda}\Mk K(be_{-\lambda})$ by at most $2|h|\sup|b|/(2K+1)$. Hence $\overline{c_\lambda(y)}=e^{ih\lambda}c_\lambda(b)$, which is \eqref{eq:conv}. The bound follows from Cauchy--Schwarz and Lemma~\ref{lem:parseval}(ii).
+\end{proof}
+
+\begin{lemma}\label{lem:unique}
+\begin{enumerate}
+\item[(a)] Let $\lambda_1,\dots,\lambda_J\in\Sf$ and $\delta>0$. There is $\ell\ge1$ such that every set of $\ell$ consecutive integers contains some $\tau$ with $\max_j|e^{i\tau\lambda_j}-1|<\delta$. In particular such $\tau$ exist in $[T,\infty)$ for every $T$.
+\item[(b)] If $u\in\AP$ and $c_\lambda(u)=0$ for every $\lambda$, then $u=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $B$ be the set of such $\tau$. Partition $\T^J$ into finitely many Borel cells of diameter less than $\delta$ for the metric $\max_j|s_j-t_j|$. For each cell met by the orbit $\{(e^{in\lambda_j})_j:n\in\Z\}$ fix one $n_r$ with $(e^{in_r\lambda_j})_j$ in that cell. For $t\in\Z$ the point $(e^{it\lambda_j})_j$ lies in some cell $r$, so $|e^{i(t-n_r)\lambda_j}-1|=|e^{it\lambda_j}-e^{in_r\lambda_j}|<\delta$ for all $j$, that is, $t-n_r\in B$. Hence every interval $[t-\max_rn_r,\,t-\min_rn_r]$ meets $B$, and $\ell=\max_rn_r-\min_rn_r+1$ works.
+
+(b) By Lemma~\ref{lem:parseval}(ii), $M(|u|^2)=\sum_\lambda|c_\lambda(u)|^2=0$. The sequence $v=|u|^2$ is almost periodic and nonnegative. Suppose that $v_{k_0}=\eta>0$. Take a trigonometric polynomial $P=\sum_{j=1}^Jp_je_{\lambda_j}$ with $\sup|v-P|<\eta/6$, put $\delta=\eta/(6(1+\sum_j|p_j|))$, and let $\ell$ be as in (a). If $\max_j|e^{i\tau\lambda_j}-1|<\delta$, then $\sup_k|P(k+\tau)-P(k)|<\eta/6$, so $\sup_k|v_{k+\tau}-v_k|<\eta/2$ and $v_{k_0+\tau}>\eta/2$. By (a), every set of $\ell$ consecutive integers contains such a point $k_0+\tau$, so $\liminf_K\Mk K(v)\ge\eta/(2\ell)>0$, a contradiction.
+\end{proof}
+
+Let $\Gamma\subset\Sf$ be a countable subgroup, and let $X_\Gamma$ be the group of all homomorphisms $x\colon\Gamma\to\T$, with pointwise multiplication and the topology of pointwise convergence. It is a closed subgroup of the countable product $\T^\Gamma$, hence a compact metrizable abelian group; we fix a metric $d$ on it. Let $\iota\colon\Z\to X_\Gamma$ be the homomorphism $\iota(k)(\gamma)=e^{ik\gamma}$.
+
+\begin{lemma}\label{lem:compact}
+\begin{enumerate}
+\item[(i)] $\iota(\Z)$ is dense in $X_\Gamma$.
+\item[(ii)] If $A\in C(X_\Gamma)$, then $A\circ\iota\in\AP$.
+\item[(iii)] If $a\in\AP$ and $c_\lambda(a)=0$ for every $\lambda\notin\Gamma$, there is a unique $\tilde a\in C(X_\Gamma)$ with $a=\tilde a\circ\iota$. Moreover $\sup|\tilde a|=\sup|a|$, and $a_{k_j}\to\tilde a(x)$ whenever $\iota(k_j)\to x$ in $X_\Gamma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By Pontryagin duality $X_\Gamma$ is the dual group of the discrete group $\Gamma$, and its continuous characters are the evaluations $x\mapsto x(\gamma)$, $\gamma\in\Gamma$ (see \cite[Chapters~1 and 2]{Rud62}). If the closed subgroup $H=\overline{\iota(\Z)}$ were proper, the compact group $X_\Gamma/H$ would have a nontrivial continuous character, that is, there would be $\gamma\in\Gamma\setminus\{0\}$ with $e^{ik\gamma}=1$ for all $k\in\Z$, which is impossible.
+
+(ii) The linear span of the evaluations $x\mapsto x(\gamma)$ contains the constants, is closed under multiplication and conjugation ($x(\gamma)x(\gamma')=x(\gamma+\gamma')$, $\overline{x(\gamma)}=x(-\gamma)$) and separates the points of $X_\Gamma$. By the Stone--Weierstrass theorem it is dense in $C(X_\Gamma)$, and a uniform approximation of $A$ by $\sum_\gamma c_\gamma x(\gamma)$ on $X_\Gamma$ gives a uniform approximation of $A\circ\iota$ by $\sum_\gamma c_\gamma e_\gamma$ on $\Z$.
+
+(iii) The translates $a(\cdot+k)$, $k\in\Z$, form a totally bounded subset of $\ell^\infty(\Z)$: for a trigonometric polynomial $P=\sum_jp_je_{\lambda_j}$ they lie in the compact set $\{\sum_jp_jw_je_{\lambda_j}:|w_j|=1\}$, and total boundedness passes to uniform limits. Let $\iota(k_j)\to x$, and let $u$ be the uniform limit of a subsequence $a(\cdot+k_{j_s})$. Then $u\in\AP$, and since $|M(v)-M(w)|\le\sup|v-w|$,
+\[
+c_\lambda(u)=\lim_sc_\lambda(a(\cdot+k_{j_s}))=\lim_se^{ik_{j_s}\lambda}c_\lambda(a),
+\]
+which equals $x(\lambda)c_\lambda(a)$ for $\lambda\in\Gamma$ and $0$ for $\lambda\notin\Gamma$. These coefficients do not depend on the subsequence, so by Lemma~\ref{lem:unique}(b) all subsequential limits coincide, and $a(\cdot+k_j)\to u$ uniformly; in particular $a_{k_j}\to u(0)=:\tilde a(x)$. Interleaving two sequences that converge to $x$ shows that $\tilde a(x)$ does not depend on the sequence; constant sequences give $\tilde a\circ\iota=a$; and $|\tilde a|\le\sup|a|$. If $x_n\to x$, choose $k_n$ with $d(\iota(k_n),x_n)<1/n$ and $|a_{k_n}-\tilde a(x_n)|<1/n$ (possible by (i) and the definition of $\tilde a(x_n)$); then $\iota(k_n)\to x$, so $a_{k_n}\to\tilde a(x)$ and $\tilde a(x_n)\to\tilde a(x)$. Thus $\tilde a$ is continuous; it is unique by (i), and $\sup|\tilde a|=\sup|a|$ by (i).
+\end{proof}
+
+\begin{definition}[Bochner \cite{Boc27,Boc33}]\label{def:vector}
+Let $X$ be a Banach space. A sequence $u\colon\Z\to X$ is \emph{almost periodic} if the set of its translates $\{u(\cdot+n):n\in\Z\}$ is relatively compact in $\ell^\infty(\Z;X)$.
+\end{definition}
+If $T\colon X\to Y$ is a bounded linear operator and $u$ is almost periodic with values in $X$, then $(Tu_k)_k$ is almost periodic with values in $Y$. For $X=\C$, every Bohr almost periodic sequence is almost periodic in this sense (proof of Lemma~\ref{lem:compact}(iii)); we do not need the converse.
+
+\section{Bounded analytic functions and analytic measures}\label{sec:measures}
+
+\subsection{Boundary functions}\label{subsec:boundary}
+For $u\in L^1(\T)$ let $\hat u(j)=\int_\T u\bar\zeta^{\,j}\dd m(\zeta)$, and let $P[u](z)=\int_\T u\,P_z\dd m$, $P_z(\zeta)=(1-|z|^2)/|\zeta-z|^2$, be its Poisson integral. For $g\in H^\infty$ we fix the Borel function $g^*(\zeta)=\lim_{N\to\infty}g((1-1/N)\zeta)$ where the limit exists and $g^*(\zeta)=0$ elsewhere. By Fatou's theorem the limit exists almost everywhere and agrees with the nontangential limit; moreover $g=P[g^*]$ and $\|g\|_\infty=\|g^*\|_{L^\infty}$ \cite[Chapters~I--II]{Gar}, and $(g_1g_2)^*=g_1^*g_2^*$ wherever both limits exist. For $g\in A(\D)$, $g^*=g|_\T$ everywhere. A function $u\in L^\infty(\T)$ with $P[u]\equiv0$ vanishes almost everywhere, since $P[u](z)=\sum_{j\ge0}\hat u(j)z^j+\sum_{j\ge1}\hat u(-j)\bar z^j$.
+
+\begin{lemma}\label{lem:limits}
+Let $G_K\in H^\infty$ with $\|G_K\|_\infty\le C$, and suppose that $G_K^*\to g$ almost everywhere on $\T$. Then $\hat g(-p)=0$ for all $p\ge1$; the function $G=P[g]$ belongs to $H^\infty$, $\|G\|_\infty\le C$, $G^*=g$ almost everywhere, and $G_K(z)\to G(z)$ for every $z\in\D$.
+\end{lemma}
+
+\begin{proof}
+For $p\ge1$, $\int_\T G_K^*\zeta^p\dd m=(z^pG_K)|_{z=0}=0$, because $z^pG_K=P[(z^pG_K)^*]$. Dominated convergence gives $\int g\zeta^p\dd m=0$. A bounded function with vanishing negative Fourier coefficients has Poisson integral $P[g](z)=\sum_{j\ge0}\hat g(j)z^j$, which is analytic, bounded by $\|g\|_{L^\infty}\le C$, and has boundary function $g$ almost everywhere (Fatou). Finally $G_K(z)=\int G_K^*P_z\dd m\to\int gP_z\dd m=G(z)$ by dominated convergence.
+\end{proof}
+
+\subsection{A fibrewise F.~and M.~Riesz theorem}
+For complex Borel measures $\mu$ on $\Sf$ and $R$ on $\T\times\Sf$ (variables $(\zeta,\lambda)$) we write
+\[
+\hat\mu(n)=\int_\Sf e^{-in\lambda}\dd\mu(\lambda),\qquad\hat R(j,n)=\int_{\T\times\Sf}\bar\zeta^{\,j}e^{-in\lambda}\dd R(\zeta,\lambda)\qquad(j,n\in\Z).
+\]
+For $A\subset\T\times\Sf$ and $\lambda\in\Sf$ let $A^\lambda=\{\zeta\in\T:(\zeta,\lambda)\in A\}$.
+
+\begin{lemma}\label{lem:fibre}
+Let $R$ be a complex Borel measure on $\T\times\Sf$ with $\hat R(j,n)=0$ for all $j\le-1$ and all $n\in\Z$. Let $A\subset\T\times\Sf$ be a Borel set such that $m(A^\lambda)=0$ for every $\lambda\in\Sf$. Then $|R|(A)=0$.
+\end{lemma}
+
+\begin{proof}
+Let $\nu=|R|$ and let $\tau$ be the image of $\nu$ under $(\zeta,\lambda)\mapsto\lambda$. By the disintegration theorem \cite[Theorem~2.28]{AFP} there are Borel probability measures $\sigma_\lambda$ on $\T$ $(\lambda\in\Sf)$ such that, for every bounded Borel function $F$ on $\T\times\Sf$, the function $\lambda\mapsto\int_\T F(\zeta,\lambda)\dd\sigma_\lambda(\zeta)$ is $\tau$-measurable (measurable for the $\tau$-completion of the Borel $\sigma$-algebra) and
+\[
+\int F\dd\nu=\int_\Sf\int_\T F(\zeta,\lambda)\dd\sigma_\lambda(\zeta)\dd\tau(\lambda).
+\]
+(A Borel choice of $\lambda\mapsto\sigma_\lambda$ is also possible \cite[Chapter~10]{Bog}, but is not needed.) Let $w$ be a Borel version of $\dd R/\dd\nu$ with $|w|=1$ everywhere. For $p\ge1$ put $g_p(\lambda)=\int_\T\zeta^pw(\zeta,\lambda)\dd\sigma_\lambda(\zeta)$, a $\tau$-measurable function with $|g_p|\le1$. For every $n\in\Z$,
+\[
+\int_\Sf e^{-in\lambda}g_p(\lambda)\dd\tau(\lambda)=\int\zeta^pe^{-in\lambda}w\dd\nu=\int\zeta^pe^{-in\lambda}\dd R=\hat R(-p,n)=0 .
+\]
+So all Fourier--Stieltjes coefficients of the complex measure $g_p\dd\tau$ on $\Sf$ vanish; hence $g_p\dd\tau=0$ \cite[Chapter~I]{Kat}, that is, $g_p=0$ $\tau$-almost everywhere. Let $Y_0=\{\lambda:g_p(\lambda)=0\text{ for all }p\ge1\}$; then $\tau(\Sf\setminus Y_0)=0$. For $\lambda\in Y_0$ the complex measure $\kappa_\lambda=w(\cdot,\lambda)\sigma_\lambda$ on $\T$ satisfies $\int\zeta^p\dd\kappa_\lambda=0$ for all $p\ge1$, and the F.~and M.~Riesz theorem \cite[Theorem~17.13]{Rud87} gives $\kappa_\lambda\ll m$; hence $\sigma_\lambda=|\kappa_\lambda|\ll m$. Therefore
+\[
+\nu(A)=\int_\Sf\sigma_\lambda(A^\lambda)\dd\tau(\lambda)=\int_{Y_0}\sigma_\lambda(A^\lambda)\dd\tau(\lambda)=0,
+\]
+because $m(A^\lambda)=0$ for every $\lambda$.
+\end{proof}
+
+Lemma~\ref{lem:fibre} is a special case of the theorem of de~Leeuw and Glicksberg \cite[Theorem~3.1]{dLG}, applied to the compact group $\T\times\Sf$, the homomorphism $\psi(j,n)=j$ from the dual group $\Z^2$ to $\R$, and the one-parameter subgroup $t\mapsto(e^{it},0)$ (we write $\Sf$ additively): measures whose Fourier--Stieltjes coefficients vanish where $\psi<0$ annihilate every Borel set that meets each coset of the subgroup in a set of linear measure zero. It is also contained in Forelli's theorem \cite{For}, and \cite{AMS} gives another proof; the disintegration argument above is standard. Since $\kappa_\lambda=u_\lambda\dd m$ with $0\not\equiv u_\lambda\in H^1$, the conditional measures $\sigma_\lambda$ ($\lambda\in Y_0$) are even equivalent to $m$; we do not need this.
+
+\subsection{Analytic families of discrete measures}
+
+\begin{proposition}[no moving atoms]\label{prop:atoms}
+For each $\zeta\in\T$ let $\rho_\zeta$ be a purely atomic complex Borel measure on $\Sf$ with $\|\rho_\zeta\|\le1$. Assume that for every $n\in\Z$ the function $\zeta\mapsto\hat\rho_\zeta(n)$ is Borel and has vanishing negative Fourier coefficients. Let $b(\zeta,\lambda)=\rho_\zeta(\{\lambda\})$ and
+\[
+\Lambda_0=\{\lambda\in\Sf:\ m\{\zeta:b(\zeta,\lambda)\neq0\}>0\}.
+\]
+Then $\Lambda_0$ is countable, and for almost every $\zeta\in\T$ the measure $\rho_\zeta$ is concentrated on $\Lambda_0$.
+\end{proposition}
+
+\begin{proof}
+(a) \emph{$b$ is Borel on $\T\times\Sf$.} Let $D_N(s)=\sum_{|n|\le N}e^{ins}$. For a complex Borel measure $\mu$ on $\Sf$,
+\[
+\frac1{2N+1}\sum_{|n|\le N}\hat\mu(n)e^{in\lambda}=\int_\Sf\frac{D_N(\lambda-t)}{2N+1}\dd\mu(t)\longrightarrow\mu(\{\lambda\})\qquad(N\to\infty)
+\]
+by dominated convergence, since $|D_N|\le2N+1$, $D_N(0)=2N+1$ and $|D_N(s)|\le1/|\sin(s/2)|$ for $s\neq0$. Hence $b(\zeta,\lambda)=\lim_N(2N+1)^{-1}\sum_{|n|\le N}\hat\rho_\zeta(n)e^{in\lambda}$ at every point, a pointwise limit of Borel functions.
+
+(b) \emph{$\Lambda_0$ is countable.} Since $\sum_\lambda|b(\zeta,\lambda)|=\|\rho_\zeta\|\le1$ for every $\zeta$, we have $\sum_{\lambda\in\Lambda'}\int|b(\cdot,\lambda)|\dd m\le1$ for every finite set $\Lambda'\subset\Sf$. Hence for each $q\ge1$ at most $q$ points $\lambda$ satisfy $\int|b(\cdot,\lambda)|\dd m>1/q$, and $\Lambda_0=\{\lambda:\int|b(\cdot,\lambda)|\dd m>0\}$ is countable.
+
+(c) \emph{The measure $R$.} For $F\in C(\T\times\Sf)$ the function $\zeta\mapsto\int F(\zeta,\lambda)\dd\rho_\zeta(\lambda)$ is Borel and bounded by $\|F\|_\infty$: for $F=\zeta^pe^{-in\lambda}$ it equals $\zeta^p\hat\rho_\zeta(n)$, trigonometric polynomials are dense in $C(\T\times\Sf)$, and uniform limits of Borel functions are Borel. By the Riesz representation theorem there is a complex Borel measure $R$ on $\T\times\Sf$ with
+\begin{equation}\label{eq:R}
+\int F\dd R=\int_\T\int_\Sf F(\zeta,\lambda)\dd\rho_\zeta(\lambda)\dd m(\zeta)
+\end{equation}
+for all $F\in C(\T\times\Sf)$. The bounded Borel functions $F$ for which $\zeta\mapsto\int F(\zeta,\cdot)\dd\rho_\zeta$ is Borel and \eqref{eq:R} holds form a vector space that contains $C(\T\times\Sf)$ and is closed under bounded pointwise convergence (dominated convergence with respect to each $|\rho_\zeta|$, then with respect to $m$ and $|R|$). By the functional monotone class theorem, \eqref{eq:R} holds for all bounded Borel $F$. Since $\rho_\zeta$ is purely atomic, $\int F(\zeta,\cdot)\dd\rho_\zeta=\sum_\lambda F(\zeta,\lambda)b(\zeta,\lambda)$. By \eqref{eq:R} and the hypothesis, $\hat R(j,n)=\int_\T\bar\zeta^{\,j}\hat\rho_\zeta(n)\dd m(\zeta)=0$ for $j\le-1$ and $n\in\Z$.
+
+(d) \emph{Conclusion.} The set $A_0=\{(\zeta,\lambda):\lambda\notin\Lambda_0,\ b(\zeta,\lambda)\neq0\}$ is Borel by (a) and (b). Its sections are $A_0^\lambda=\emptyset$ for $\lambda\in\Lambda_0$ and $A_0^\lambda=\{\zeta:b(\zeta,\lambda)\neq0\}$, an $m$-null set, for $\lambda\notin\Lambda_0$. By Lemma~\ref{lem:fibre}, $|R|(A_0)=0$. Applying \eqref{eq:R} to the bounded Borel function $F=\one_{A_0}\,\bar b/|b|$ (with $F=0$ off $A_0$) gives
+\[
+0=\int F\dd R=\int_\T\sum_{\lambda\notin\Lambda_0}|b(\zeta,\lambda)|\dd m(\zeta).
+\]
+Hence for almost every $\zeta$ we have $b(\zeta,\lambda)=0$ for all $\lambda\notin\Lambda_0$, that is, $\rho_\zeta$ is concentrated on $\Lambda_0$.
+\end{proof}
+
+\begin{remark}\label{rem:clark}
+The hypothesis must hold for every $n\in\Z$, of both signs. The single moving atom $\rho_\zeta=\delta_{\arg\zeta}$ has $\hat\rho_\zeta(n)=\bar\zeta^{\,n}$, which is analytic in $\zeta$ for $n\le0$ only. More generally, for $N\ge1$ the measures $\mu_\zeta=N^{-1}\sum_{\xi^N=\zeta}\delta_{\arg\xi}$ have moving atoms, and $\hat\mu_\zeta(n)$ equals $\bar\zeta^{\,n/N}$ if $N\mid n$ and $0$ otherwise. It is analytic in $\zeta$ for every $n<N$, but not for $n=N$; so no finite set of positive indices $n$ suffices.
+\end{remark}
+
+\section{Spectral rigidity}\label{sec:rigidity}
+
+In this section $g_k$, $a^\zeta$, $a(\zeta,\lambda)$ and $\Lambda_0$ are as in Theorem~\ref{thm:R}. Let $E\subset\T$ be a Borel set with $m(E)=1$ such that for $\zeta\in E$ all the limits defining $g_k^*(\zeta)$, $k\in\Z$, exist and $a^\zeta\in\AP$; it exists because the set where the hypothesis fails is contained in a Borel null set. For $\zeta\notin E$ put $a(\zeta,\cdot)=0$. Note that $|a^\zeta_k|\le1$ for $\zeta\in E$, so $\sum_\lambda|a(\zeta,\lambda)|^2\le1$ by Lemma~\ref{lem:parseval}(ii).
+
+\smallskip\noindent\textbf{Step 1 (coefficient functions).} The functions $F_K(\zeta,\lambda)=\one_E(\zeta)(2K+1)^{-1}\sum_{|k|\le K}g_k^*(\zeta)e^{-ik\lambda}$ are Borel on $\T\times\Sf$ and converge to $a(\zeta,\lambda)$ at every point; so $a$ is Borel on $\T\times\Sf$. For fixed $\lambda$, apply Lemma~\ref{lem:limits} to $G_K=(2K+1)^{-1}\sum_{|k|\le K}e^{-ik\lambda}g_k$: the function
+\begin{equation}\label{eq:Alambda}
+A_\lambda=P[a(\cdot,\lambda)]
+\end{equation}
+belongs to $H^\infty$, $\|A_\lambda\|_\infty\le1$, $A_\lambda^*=a(\cdot,\lambda)$ almost everywhere, and $G_K(z)\to A_\lambda(z)$ for every $z\in\D$. In particular $\Lambda_0=\{\lambda:A_\lambda\not\equiv0\}$.
+
+\smallskip\noindent\textbf{Step 2 ($\Lambda_0$ is countable).} For every finite set $\Lambda'\subset\Lambda_0$, $\sum_{\lambda\in\Lambda'}\int|a(\cdot,\lambda)|^2\dd m\le1$; so for each $q\ge1$ at most $q$ points of $\Lambda_0$ have $\int|a(\cdot,\lambda)|^2\dd m>1/q$, and $\Lambda_0$ is countable.
+
+\subsection{First proof of Theorem~\ref{thm:R}}\label{subsec:first}
+For $\zeta\in E$ and $h\in\Z$ put $c_h(\zeta)=M_k(a^\zeta_ka^\zeta_{h-k})$, and $c_h(\zeta)=0$ for $\zeta\notin E$. By Corollary~\ref{cor:conv},
+\begin{equation}\label{eq:ch}
+c_h(\zeta)=\sum_\lambda a(\zeta,\lambda)^2e^{ih\lambda}\qquad(\zeta\in E).
+\end{equation}
+On the other hand, the functions
+\[
+G_{K,h}=\frac1{2K+1}\sum_{|k|\le K}g_kg_{h-k}
+\]
+belong to $H^\infty$, $\|G_{K,h}\|_\infty\le1$, and $G_{K,h}^*=(2K+1)^{-1}\sum_{|k|\le K}g_k^*g_{h-k}^*$ on $E$; hence $G_{K,h}^*\to c_h$ on $E$. By Lemma~\ref{lem:limits}, \emph{$c_h$ is a bounded Borel function with vanishing negative Fourier coefficients, for every $h\in\Z$.} This is the only use of analyticity in the first proof (Step~1 is used only for the Borel measurability of $a$), and it uses that the index set is $\Z$: the factor $g_{h-k}$ is needed for all $|k|\le K$.
+
+For $\zeta\in E$ let $\rho_\zeta=\sum_\lambda a(\zeta,\lambda)^2\delta_\lambda$, and let $\rho_\zeta=0$ for $\zeta\notin E$. Each $\rho_\zeta$ is a purely atomic complex measure with $\|\rho_\zeta\|=\sum_\lambda|a(\zeta,\lambda)|^2\le1$, and by \eqref{eq:ch}, $\hat\rho_\zeta(n)=c_{-n}(\zeta)$ for all $\zeta$, which is Borel and has vanishing negative Fourier coefficients. The atoms of $\rho_\zeta$ are $b(\zeta,\lambda)=a(\zeta,\lambda)^2$, and $b(\zeta,\lambda)\neq0$ if and only if $a(\zeta,\lambda)\neq0$; so the set $\Lambda_0$ of Proposition~\ref{prop:atoms} is the set $\Lambda_0$ of Theorem~\ref{thm:R}. Proposition~\ref{prop:atoms} shows that for almost every $\zeta$ the measure $\rho_\zeta$ is concentrated on $\Lambda_0$, that is, $a(\zeta,\lambda)=0$ for every $\lambda\notin\Lambda_0$. \qed
+
+\subsection{Second proof of Theorem~\ref{thm:R}}\label{subsec:second}
+Fix $h\in\Z$. For $(\zeta,\xi)\in E\times E$ put
+\[
+\rho_K(\zeta,\xi)=\frac1{2K+1}\sum_{|k|\le K}a^\zeta_ka^\xi_{h-k},
+\]
+and $\rho_K=0$ off $E\times E$. These are Borel functions on $\T\times\T$ with $|\rho_K|\le1$, and by Corollary~\ref{cor:conv} they converge at every point to
+\[
+\rho(\zeta,\xi)=\sum_\lambda a(\zeta,\lambda)a(\xi,\lambda)e^{ih\lambda}\qquad((\zeta,\xi)\in E\times E),
+\]
+with $\rho=0$ off $E\times E$ and $|\rho|\le1$. Let $\rho'(\zeta,\xi)=\sum_{\lambda\in\Lambda_0}a(\zeta,\lambda)a(\xi,\lambda)e^{ih\lambda}$, a countable sum of Borel functions whose partial sums are bounded by $1$ (Cauchy--Schwarz).
+
+\emph{Claim: $\rho=\rho'$ almost everywhere on $\T\times\T$.} Fix $\zeta\in E$. For $\xi\in E$,
+\[
+\rho(\zeta,\xi)-\rho'(\zeta,\xi)=\sum_{\lambda\in\sigma(a^\zeta)\setminus\Lambda_0}a(\zeta,\lambda)a(\xi,\lambda)e^{ih\lambda},
+\]
+which vanishes unless $\xi$ lies in the countable union $\bigcup_{\lambda\in\sigma(a^\zeta)\setminus\Lambda_0}\{\xi:a(\xi,\lambda)\neq0\}$ of $m$-null sets. By Tonelli's theorem, $\iint|\rho-\rho'|\dd m\dd m=0$.
+
+Now fix $z\in\D$ and consider $G_{K,h}=(2K+1)^{-1}\sum_{|k|\le K}g_kg_{h-k}\in H^\infty$ at the point $z$. Since $g_k(z)=\int g_k^*P_z\dd m$ for each $k$, Fubini's theorem gives the representation through two independent boundary points,
+\[
+G_{K,h}(z)=\frac1{2K+1}\sum_{|k|\le K}g_k(z)g_{h-k}(z)=\iint P_z(\zeta)P_z(\xi)\rho_K(\zeta,\xi)\dd m(\zeta)\dd m(\xi).
+\]
+By dominated convergence, the claim, dominated convergence in the sum over $\Lambda_0$, and Fubini's theorem for each term,
+\[
+\lim_{K\to\infty}G_{K,h}(z)=\iint P_z(\zeta)P_z(\xi)\rho'(\zeta,\xi)\dd m(\zeta)\dd m(\xi)=\sum_{\lambda\in\Lambda_0}e^{ih\lambda}A_\lambda(z)^2,
+\]
+with $A_\lambda$ as in \eqref{eq:Alambda}. On the other hand $G_{K,h}$ is analytic, so $G_{K,h}=P[G_{K,h}^*]$ with $G_{K,h}^*=(2K+1)^{-1}\sum_{|k|\le K}g_k^*g_{h-k}^*$ on $E$; by Corollary~\ref{cor:conv} with $a=b=a^\zeta$ and dominated convergence,
+\[
+\lim_{K\to\infty}G_{K,h}(z)=\int_\T P_z(\zeta)\sum_\lambda a(\zeta,\lambda)^2e^{ih\lambda}\dd m(\zeta).
+\]
+Finally $A_\lambda^2\in H^\infty$ has boundary function $a(\cdot,\lambda)^2$ almost everywhere, so $A_\lambda(z)^2=\int P_za(\cdot,\lambda)^2\dd m$, and the partial sums of $\sum_{\lambda\in\Lambda_0}|a(\zeta,\lambda)|^2$ are bounded by $1$. Comparing the two limits we obtain $P[d_h]\equiv0$ for the bounded Borel function
+\[
+d_h(\zeta)=\sum_{\lambda\notin\Lambda_0}a(\zeta,\lambda)^2e^{ih\lambda},
+\]
+hence $d_h=0$ almost everywhere. Let $E_1\subset E$ be a set of full measure on which $d_h=0$ for every $h\in\Z$. For $\zeta\in E_1$ the numbers $x_\lambda=a(\zeta,\lambda)^2$, $\lambda\in\sigma(a^\zeta)\setminus\Lambda_0$, form an absolutely summable family over a countable set with $\sum_\lambda x_\lambda e^{ih\lambda}=0$ for all $h\in\Z$. The series converges uniformly in $h$, and the mean of $(e^{ih(\lambda-\mu)})_{h\in\Z}$ is $\one[\lambda=\mu]$, so taking the mean of $(e^{-ih\mu}\sum_\lambda x_\lambda e^{ih\lambda})_h$ gives $x_\mu=0$ for every $\mu$. Thus $a(\zeta,\lambda)=0$ for all $\lambda\notin\Lambda_0$ and $\zeta\in E_1$. \qed
+
+\begin{remark}[where the hypotheses enter]\label{rem:hyp}
+In both proofs the decisive input is that the functions $G_{K,h}=(2K+1)^{-1}\sum_{|k|\le K}g_kg_{h-k}$ are analytic; this needs analytic products and the factors $g_{h-k}$ for all $|k|\le K$. (The second proof also uses that $A_\lambda^2=P[a(\cdot,\lambda)^2]$, which again holds by analyticity.) Neither hypothesis can be dropped. For $k\ge0$, the functions $z^k$ have boundary sequences $(\zeta^k)_{k\ge0}$ (restrictions of $(\zeta^k)_{k\in\Z}$) with spectra $\{\arg\zeta\}$ that move with $\zeta$; for one-sided families the available products, such as $M_k(a_ka_{k+h})=\sum_\lambda c_\lambda(a)c_{-\lambda}(a)e^{ih\lambda}$, vanish for $a=(\zeta^k)$ unless $\zeta=\pm1$. For the bounded harmonic functions $g_k=z^k$ ($k\ge0$), $g_k=\bar z^{|k|}$ ($k<0$), whose boundary sequences are $(\zeta^k)_{k\in\Z}$, we have $a(\zeta,\lambda)=\one[\lambda=\arg\zeta]$ and $\Lambda_0=\emptyset$. Here $c_h(\zeta)=\zeta^h$, and $c_{-1}=\bar\zeta$ has a nonzero negative Fourier coefficient. Correspondingly $\rho_\zeta=\delta_{\arg\zeta}$, and the measure $R$ of Proposition~\ref{prop:atoms} is the normalized arc length on the diagonal $\{(\zeta,\lambda):e^{i\lambda}=\zeta\}$, with $\hat R(j,n)=\delta_{j+n,0}$. In the second proof the representation through two independent points remains valid and gives $\lim_KG_{K,h}(z)=0$, while the products $z^k\bar z^{|h-k|}$ are not harmonic and the diagonal representation fails. These harmonic functions, noted in \cite[Section~4]{Pre}, also show that analyticity is needed in Theorem~\ref{thm:A}: $g_k(0)=\delta_{k0}$ is not almost periodic.
+\end{remark}
+
+\section{Proof of Theorem~A}\label{sec:A}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Dividing by $\sup_k\|f_k\|_\infty$ (the case $f_k\equiv0$ being trivial) we may assume $\|f_k\|_\infty\le1$, and we apply Theorem~\ref{thm:R} and the notation of Section~\ref{sec:rigidity} to $g_k=f_k$. There is a Borel set $E'\subset E$ of full measure such that for $\zeta\in E'$ the sequence $a^\zeta=(f_k^*(\zeta))_k$ is almost periodic, $|a^\zeta|\le1$, and $a(\zeta,\lambda)=0$ for all $\lambda\notin\Lambda_0$. Let $\Gamma$ be the countable subgroup of $\Sf$ generated by $\Lambda_0$, and let $X_\Gamma$ and $\iota$ be as in Lemma~\ref{lem:compact}. For $\zeta\in E'$ let $\tilde a^\zeta\in C(X_\Gamma)$ be the function with $a^\zeta=\tilde a^\zeta\circ\iota$ given by Lemma~\ref{lem:compact}(iii); then $|\tilde a^\zeta|\le1$. For $\zeta\notin E'$ put $\tilde a^\zeta=0$.
+
+\emph{Measurability.} Fix $x\in X_\Gamma$ and choose $k_j$ with $\iota(k_j)\to x$ (Lemma~\ref{lem:compact}(i)). By Lemma~\ref{lem:compact}(iii), $\tilde a^\zeta(x)=\lim_jf_{k_j}^*(\zeta)$ for $\zeta\in E'$, so $\zeta\mapsto\tilde a^\zeta(x)$ is Borel.
+
+(a) Fix $z\in\D$ and put $G_z(x)=\int_\T\tilde a^\zeta(x)P_z(\zeta)\dd m(\zeta)$ for $x\in X_\Gamma$. If $x_n\to x$, then $\tilde a^\zeta(x_n)\to\tilde a^\zeta(x)$ for every $\zeta$, so $G_z(x_n)\to G_z(x)$ by dominated convergence; since $X_\Gamma$ is metrizable, $G_z$ is continuous. Moreover $G_z(\iota(k))=\int f_k^*P_z\dd m=f_k(z)$. By Lemma~\ref{lem:compact}(ii), $(f_k(z))_k=G_z\circ\iota$ is Bohr almost periodic. Its coefficients are
+\[
+\lim_{K\to\infty}\frac1{2K+1}\sum_{|k|\le K}f_k(z)e^{-ik\lambda}=\lim_{K\to\infty}\int_\T F_K(\zeta,\lambda)P_z(\zeta)\dd m(\zeta)=\int_\T a(\zeta,\lambda)P_z(\zeta)\dd m(\zeta)=A_\lambda(z),
+\]
+by dominated convergence, with $F_K$ and $A_\lambda$ as in Step~1 of Section~\ref{sec:rigidity}. For $\lambda\notin\Lambda_0$ we have $a(\cdot,\lambda)=0$ almost everywhere, so $A_\lambda(z)=0$; thus the spectrum lies in $\Lambda_0$.
+
+(b) Fix $1\le p<\infty$ and define $\cA\colon X_\Gamma\to L^p(\T)$ by $\cA(x)=[\zeta\mapsto\tilde a^\zeta(x)]$. If $x_n\to x$, then $\cA(x_n)\to\cA(x)$ in $L^p$ by dominated convergence, so $\cA$ is continuous; as $X_\Gamma$ is a compact group, $\cA$ is uniformly continuous: for every $\eps>0$ there is a neighbourhood $U$ of the identity with $\|\cA(xy)-\cA(x)\|_p<\eps$ for all $x\in X_\Gamma$ and $y\in U$. Moreover $\cA(\iota(k))=f_k^*$ in $L^p$. The map $Y\colon X_\Gamma\to\ell^\infty(\Z;L^p(\T))$, $Y(y)=(\cA(\iota(k)y))_{k\in\Z}$, is therefore continuous, and $Y(X_\Gamma)$ is compact. The $n$-th translate of $(f_k^*)_k$ is $(\cA(\iota(k+n)))_k=Y(\iota(n))\in Y(X_\Gamma)$. Hence the translates are relatively compact, and $k\mapsto f_k^*$ is almost periodic in $L^p(\T)$. The map $L^1(\T)\to C(r\overline\D)$, $\phi\mapsto P[\phi]|_{r\overline\D}$, is bounded (with norm at most $(1+r)/(1-r)$) and sends $f_k^*$ to $f_k|_{r\overline\D}$, which gives the second statement of (b).
+
+The final statement of the theorem is the case $z=0$ of (a), since $f_k^*=f_k|_\T$ for $f_k\in A(\D)$.
+\end{proof}
+
+\begin{remark}\label{rem:norm}
+Almost periodicity in the norm of $H^\infty$ fails in general, even for $f_k\in A(\D)$. Let $w_l=e^{i/l}$, $N_l=l^4$, $\psi_l(z)=((1+\bar w_lz)/2)^{N_l}$, $f_0=0$ and $f_k=\psi_{\nu(k)+1}$ for $k\neq0$, where $\nu(k)$ is the $2$-adic valuation; then $\|f_k\|_\infty\le1$. For $\zeta=e^{i\theta}$ with $\theta\in(-\pi,\pi]$ let $d_l(\zeta)\in[0,\pi]$ be the angular distance from $\zeta$ to $w_l$; then $|\psi_l(\zeta)|=\cos(d_l(\zeta)/2)^{N_l}$. If $\theta\neq0$, then $d_l(\zeta)\ge|\theta|-1/l\ge|\theta|/2$ for $l\ge2/|\theta|$, so $|\psi_l(\zeta)|\le\cos(|\theta|/4)^{N_l}\to0$; and $|\psi_l(1)|=\cos(1/(2l))^{l^4}\le e^{-l^2/8}\to0$, since $\cos t\le e^{-t^2/2}$ for $|t|\le\pi/2$. For fixed $\zeta$ and $M\ge1$, the $2^M$-periodic sequence $S_M$ equal to $f_k(\zeta)$ if $2^M\nmid k$ and to $0$ if $2^M\mid k$ satisfies $\sup_k|f_k(\zeta)-S_M(k)|\le\sup_{l>M}|\psi_l(\zeta)|\to0$; so every boundary sequence is limit-periodic, hence almost periodic. But $\|f_q-f_0\|_\infty=\|\psi_{\nu(q)+1}\|_\infty=1$ for every $q\ge1$ (attained at $w_{\nu(q)+1}$). If $k\mapsto f_k$ were almost periodic in $A(\D)$, a finite $\frac12$-net of its translates would give $n<n'$ with $\sup_k\|f_{k+n'}-f_{k+n}\|_\infty<1$, and $k=-n$ would give $\|f_{n'-n}-f_0\|_\infty<1$, a contradiction. The centre values $f_k(0)=2^{-N_{\nu(k)+1}}$ $(k\neq0)$, $f_0(0)=0$, form a limit-periodic sequence, as Theorem~\ref{thm:A} predicts.
+\end{remark}
+
+\section{The size of the functions}\label{sec:size}
+
+\subsection{\texorpdfstring{Proof of Theorem~A$'$}{Proof of Theorem A'}}\label{subsec:Aprime}
+The Nevanlinna class $N$ consists of the analytic functions $f$ in $\D$ with $\sup_{r<1}\int_\T\log^+|f(r\zeta)|\dd m(\zeta)<\infty$, and the Smirnov class $N^+\subset N$ of those $f\in N$ for which in addition $\int_\T\log^+|f(r\zeta)|\dd m(\zeta)\to\int_\T\log^+|f^*|\dd m$ as $r\to1$. We use the following standard facts \cite[Chapter~2]{Dur}, \cite[Chapter~II]{Gar}: functions in $N$ have radial limits almost everywhere; $N^+$ is an algebra containing $H^\infty$; if $f\in N^+$ and $f^*\in L^\infty(\T)$, then $f\in H^\infty$ (Smirnov's theorem); and if $w\ge0$ is a measurable function on $\T$ with $\log w\in L^1(\T)$, then the outer function
+\[
+O(z)=\exp\int_\T\frac{\zeta+z}{\zeta-z}\log w(\zeta)\dd m(\zeta)
+\]
+satisfies $|O(z)|=\exp P[\log w](z)$ and $|O^*|=w$ almost everywhere.
+
+\begin{proof}[Proof of Theorem~\ref{thm:Aprime}]
+The function $f^\sharp=\sup_k|f_k^*|$ is measurable, and it is finite almost everywhere because almost periodic sequences are bounded. Let $w=\max(1,f^\sharp)$; then $\log w=\log^+f^\sharp\in L^1(\T)$, and the outer function $O$ of $w$ satisfies $|O|=\exp P[\log w]\ge1$ in $\D$ and $|O^*|=w$ almost everywhere. Hence $1/O\in H^\infty$, and $g_k=f_k/O\in N^+$ with $|g_k^*|=|f_k^*|/w\le1$ almost everywhere. By Smirnov's theorem $g_k\in H^\infty$, and $\|g_k\|_\infty\le1$. For almost every $\zeta$ the radial limits $O^*(\zeta)\neq0$ and $f_k^*(\zeta)$ $(k\in\Z)$ exist and $(f_k^*(\zeta))_k$ is almost periodic, so $(g_k^*(\zeta))_k=O^*(\zeta)^{-1}(f_k^*(\zeta))_k$ is almost periodic. By Theorem~\ref{thm:A}, $(g_k(z))_k$ is almost periodic for every $z\in\D$, and so is $(f_k(z))_k=O(z)\,(g_k(z))_k$.
+\end{proof}
+
+\subsection{The Nevanlinna class}
+\begin{proposition}\label{prop:nevanlinna}
+There are functions $f_k\in N$ $(k\in\Z)$, continuous on $\overline\D\setminus\{1\}$, such that $|f_k|\le e^{-1}$ on $\T\setminus\{1\}$, the sequence $(f_k(\zeta))_{k\in\Z}$ is limit-periodic for every $\zeta\in\T\setminus\{1\}$, and $(f_k(0))_{k\in\Z}=(1-\delta_{k0})_{k\in\Z}$ is not Bohr almost periodic.
+\end{proposition}
+
+\begin{proof}
+For $l\ge1$ let $\varphi_l(z)=\exp(2lz/(1-z))$; this is $e^{-l}/S_l$ for the singular inner function $S_l(z)=\exp(-l(1+z)/(1-z))$. Then $\varphi_l(0)=1$ and $\varphi_l$ is continuous on $\overline\D\setminus\{1\}$. Since $\re(2z/(1-z))=\re((1+z)/(1-z))-1$, we have $|\varphi_l(\zeta)|=e^{-l}$ for $\zeta\in\T\setminus\{1\}$, and $\log^+|\varphi_l(r\zeta)|\le l\,\re((1+r\zeta)/(1-r\zeta))$, whose integral over $\zeta\in\T$ equals $l$; so $\varphi_l\in N$. Put $f_0=0$ and $f_k=\varphi_{\nu(k)+1}$ for $k\neq0$. For $k\in\Z$ we have $f_k=\sum_{l\ge1}\one[k\equiv2^{l-1}\ (\mathrm{mod}\ 2^l)]\,\varphi_l$, since $k\equiv2^{l-1}\pmod{2^l}$ holds exactly when $k\neq0$ and $\nu(k)=l-1$. For $\zeta\in\T\setminus\{1\}$ this is a series of $2^l$-periodic sequences in $k$ whose terms are bounded by $e^{-l}$; it converges uniformly in $k$, so $(f_k(\zeta))_k$ is limit-periodic, and $|f_k(\zeta)|\le e^{-1}$. But $f_k(0)=1-\delta_{k0}$, and $\delta_{k0}$ is not almost periodic by Lemma~\ref{lem:unique}(b) (all its Bohr coefficients vanish).
+\end{proof}
+
+The functions $\varphi_l$ are not in $N^+$: a function in $N^+$ with $|f^*|\le e^{-l}$ almost everywhere is bounded by $e^{-l}$ by Smirnov's theorem, whereas $\varphi_l(0)=1$. Thus Proposition~\ref{prop:nevanlinna} shows that the hypothesis $f_k\in N^+$ in Theorem~\ref{thm:Aprime} cannot be replaced by $f_k\in N$, even when $\sup_k|f_k^*|\le e^{-1}$ almost everywhere: the boundary data alone do not determine the centre.
+
+\subsection{Proof of Theorem~B}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Let $s\in\{0,\log2\}$ (the first statement uses $s=0$, the second $s=\log2$) and $\beta=1+s$. For $l\ge1$ choose $\mu_l\in(0,4^{-l}]$ with
+\begin{equation}\label{eq:mul}
+\mu_l\,\Phi(2\beta l/\mu_l)\le2^{-l};
+\end{equation}
+this is possible because $\mu\,\Phi(2\beta l/\mu)=2\beta l\,\Phi(t)/t$ with $t=2\beta l/\mu\to\infty$ as $\mu\to0$. Let $J_l=\{e^{i\theta}:2\pi2^{-l}\le\theta\le2\pi(2^{-l}+\mu_l)\}$. These closed arcs are pairwise disjoint, since $2^{-l}+\mu_l\le2^{-l}+4^{-l}<2^{-l+1}$, and $m(J_l)=\mu_l$. Let $\psi_l\in C^\infty(\T)$ with $0\le\psi_l\le1$, $\operatorname{supp}\psi_l\subset J_l$ and $\psi_l=1$ on the middle half of $J_l$, so that $\int\psi_l\dd m\ge\mu_l/2$. Put $h_l=-l+c_l\psi_l$ with $c_l=\beta l/\int\psi_l\dd m\le2\beta l/\mu_l$. Then $h_l$ is smooth and real, $h_l=-l$ on $\T\setminus J_l$, $\int h_l\dd m=ls$, and $h_l\le2\beta l/\mu_l$. Since $\sum_n|\hat h_l(n)|<\infty$, the function $F_l(z)=\hat h_l(0)+2\sum_{n\ge1}\hat h_l(n)z^n$ belongs to $A(\D)$, and $\re F_l=h_l$ on $\T$ because $\hat h_l(-n)=\overline{\hat h_l(n)}$. So $\varphi_l=e^{F_l}\in A(\D)$ satisfies $|\varphi_l|=e^{h_l}$ on $\T$ and $\varphi_l(0)=e^{\hat h_l(0)}=e^{ls}$ (this is \cite[Lemma~4.3]{Pre} with a quantitative choice of $h_l$). Put $f_0=0$ and $f_k=\varphi_{\nu(k)+1}$ for $k\neq0$.
+
+\emph{Boundary.} Fix $\zeta\in\T$. It lies in at most one arc $J_{l_0}$; put $l_0=0$ if it lies in none. For $M\ge1$ let $S_M(k)=f_k(\zeta)$ if $2^M\nmid k$ and $S_M(k)=0$ if $2^M\mid k$. If $2^M\nmid k$, then $\nu(k)<M$ and $\nu(k+2^Mj)=\nu(k)$ for all $j\in\Z$; so $S_M$ is $2^M$-periodic. If $2^M\mid k$, $k\neq0$ and $M\ge l_0$, then $\nu(k)+1>M\ge l_0$, so $\zeta\notin J_{\nu(k)+1}$ and $|f_k(\zeta)-S_M(k)|=e^{-\nu(k)-1}\le e^{-M-1}$; also $f_0(\zeta)=0=S_M(0)$. Hence $\sup_k|f_k(\zeta)-S_M(k)|\le e^{-M-1}$ for $M\ge l_0$, and $(f_k(\zeta))_k$ is limit-periodic. Periodic sequences are trigonometric polynomials, so it is Bohr almost periodic.
+
+\emph{Majorant.} The function $\sup_k|f_k|$ on $\T$ is a countable supremum of continuous functions, hence Borel, and $\{f_k(\zeta):k\neq0\}=\{\varphi_l(\zeta):l\ge1\}$. If $\zeta$ lies in no arc, all $|\varphi_l(\zeta)|=e^{-l}$ are less than $1$ and $\log^+\sup_k|f_k(\zeta)|=0$. If $\zeta\in J_{l_0}$, then $\log^+\sup_k|f_k(\zeta)|=h_{l_0}(\zeta)^+\le2\beta l_0/\mu_{l_0}$. Since $\Phi$ is nondecreasing, \eqref{eq:mul} gives
+\[
+\int_\T\Phi\big(\log^+\sup_k|f_k|\big)\dd m\le\Phi(0)+\sum_{l\ge1}\mu_l\,\Phi(2\beta l/\mu_l)\le\Phi(0)+1 .
+\]
+
+\emph{Centre.} For $s=0$, $f_k(0)=1-\delta_{k0}$, which is not almost periodic because $\delta_{k0}$ is not (Lemma~\ref{lem:unique}(b)). For $s=\log2$, $f_k(0)=2^{\nu(k)+1}$ for $k\neq0$. For $K\ge2$ and $0\le j\le J=\lfloor\log_2K\rfloor-1$, the number of $k\in[1,K]$ with $\nu(k)=j$ is $\lfloor K/2^j\rfloor-\lfloor K/2^{j+1}\rfloor\ge K/2^{j+1}-1$. Hence, using $2^{J+1}\le K$ and $J\ge\log_2K-2$,
+\[
+\sum_{k=1}^K2^{\nu(k)+1}\ge\sum_{j=0}^J\big(K-2^{j+1}\big)\ge(J+1)K-2^{J+2}\ge(J-1)K\ge(\log_2K-3)K .
+\]
+Let $b$ be a sequence on $\Z$ with $b_k=f_k(0)$ for $k\ge1$, and let $\|b\|_B=\limsup_K(2K+1)^{-1}\sum_{|k|\le K}|b_k|$ be the Besicovitch seminorm (Section~\ref{sec:weyl}). Then $\|b\|_B\ge\limsup_K(\log_2K-3)K/(2K+1)=\infty$, so $\|b-P\|_B\ge\|b\|_B-\sup|P|=\infty$ for every trigonometric polynomial $P$, and $b$ is not Besicovitch almost periodic. The same bound shows that the one-sided averages $K^{-1}\sum_{0\le k<K}|f_k(0)|$ tend to infinity, so the conclusion also holds for the intrinsic one-sided notion of Section~\ref{sec:weyl}.
+\end{proof}
+
+\begin{remark}\label{rem:consistency}
+By Theorem~\ref{thm:Aprime}, every example as in Theorem~\ref{thm:B} must satisfy $\int_\T\log^+\sup_k|f_k|\dd m=\infty$. Here indeed $\int_{J_l}h_l\dd m=ls+l(1-\mu_l)$, because $\int_\T h_l\dd m=ls$ and $h_l=-l$ off $J_l$; since the arcs are disjoint and $\log^+\sup_k|f_k|\ge h_l$ on $J_l$, the integral is at least $\sum_ll(1-\mu_l)=\infty$. Monotonicity of $\Phi$ is not essential: if $\Phi\ge0$ is Borel and locally bounded with $\Phi(t)/t\to0$, then $\Phi^\sharp(t)=\sup_{0\le u\le t}\Phi(u)$ is nondecreasing, $\Phi\le\Phi^\sharp$ and $\Phi^\sharp(t)/t\to0$, and Theorem~\ref{thm:B} for $\Phi^\sharp$ gives the conclusion for $\Phi$.
+\end{remark}
+
+\section{Weyl and Besicovitch almost periodicity}\label{sec:weyl}
+
+\subsection{Seminorms}
+For sequences on $\Z$ and on $\N$, respectively, put
+\begin{gather*}
+\|a\|_B=\limsup_{K\to\infty}\frac1{2K+1}\sum_{|k|\le K}|a_k|,\qquad \|a\|_W=\limsup_{L\to\infty}\sup_{j\in\Z}\frac1L\sum_{k=j}^{j+L-1}|a_k|,\\
+\|a\|_{B,+}=\limsup_{K\to\infty}\frac1K\sum_{0\le k<K}|a_k|,\qquad \|a\|_{W,+}=\limsup_{L\to\infty}\sup_{j\ge0}\frac1L\sum_{k=j}^{j+L-1}|a_k|.
+\end{gather*}
+The quadratic seminorms $\|a\|_{B^2}$, $\|a\|_{W^2}$, $\|a\|_{B^2,+}$, $\|a\|_{W^2,+}$ are defined in the same way with $|a_k|^2$ in place of $|a_k|$, followed by a square root. A sequence on $\Z$ is \emph{Besicovitch} (resp.\ \emph{Weyl}) \emph{almost periodic} if for every $\eps>0$ there is a trigonometric polynomial $P$ with $\|a-P\|_B<\eps$ (resp.\ $\|a-P\|_W<\eps$); compare \cite{Bes}. A sequence on $\N$ is \emph{intrinsically} Besicovitch (resp.\ Weyl) almost periodic if the same holds with $\|\cdot\|_{B,+}$ (resp.\ $\|\cdot\|_{W,+}$). In \cite{Pre} a sequence on $\N$ is called Besicovitch (resp.\ Weyl) almost periodic if it is the restriction of such a sequence on $\Z$; for bounded sequences the two definitions agree (Lemma~\ref{lem:onesided}). By Cauchy--Schwarz, $\|\cdot\|_B\le\|\cdot\|_{B^2}$ and $\|\cdot\|_W\le\|\cdot\|_{W^2}$; since a symmetric or initial average is one window average, $\|\cdot\|_B\le\|\cdot\|_W\le\sup|\cdot|$ and the same holds for the one-sided and quadratic seminorms. Hence Bohr almost periodicity implies Weyl almost periodicity, which implies Besicovitch almost periodicity. The means $\Mk K$ of Section~\ref{sec:ap} are the symmetric averages on $\Z$ and the initial averages on $\N$, and in this section ``admissible windows'' are $[j,j+L)$ with $j\in\Z$ for $I=\Z$ and with $j\ge0$ for $I=\N$. Statements made for $\Z$ with $\|\cdot\|_B,\|\cdot\|_W$ hold verbatim for $\N$ with the one-sided seminorms.
+
+\begin{lemma}\label{lem:weylbasic}
+Let $I\in\{\Z,\N\}$.
+\begin{enumerate}
+\item[(a)] If $\sup|a|\le C$, then $a$ is Besicovitch (resp.\ Weyl) almost periodic if and only if for every $\eps>0$ there is a trigonometric polynomial $Q$ with $\sup|Q|\le C+\eps$ and $\|a-Q\|_{B^2}<\eps$ (resp.\ $\|a-Q\|_{W^2}<\eps$).
+\item[(b)] If $a$ is Weyl almost periodic, the window means $L^{-1}\sum_{k=j}^{j+L-1}a_k$ converge as $L\to\infty$, uniformly in the admissible $j$, to a limit $M(a)$. If $a$ is Besicovitch almost periodic, $M(a)=\lim_K\Mk K(a)$ exists.
+\item[(c)] The bounded Weyl (resp.\ Besicovitch) almost periodic sequences form an algebra, closed under conjugation and multiplication by $e_\lambda$.
+\item[(d)] Lemma~\ref{lem:parseval} applies to bounded Weyl and Besicovitch almost periodic sequences.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) ``If'' follows from $\|\cdot\|_B\le\|\cdot\|_{B^2}$. ``Only if'': given $\eta>0$, take $P$ with $\|a-P\|_B<\eta$ and write $P(k)=q(k\lambda_1,\dots,k\lambda_J)$ with a trigonometric polynomial $q$ on $\T^J$. Let $r\colon\C\to\{|w|\le C\}$ be the nearest-point retraction, which is $1$-Lipschitz and the identity on $\{|w|\le C\}$. By Fej\'er's theorem on $\T^J$ there is a trigonometric polynomial $\tilde q$ with $\sup|r\circ q-\tilde q|\le\eta$, and $Q(k)=\tilde q(k\lambda_1,\dots,k\lambda_J)$ is a trigonometric polynomial on $\Z$ with $\sup|Q|\le C+\eta$ and $\sup|r\circ P-Q|\le\eta$. Since $a=r\circ a$, we have $|a-r\circ P|\le|a-P|$ and $|a-r\circ P|\le2C$, so $|a-r\circ P|^2\le2C|a-P|$ and $\|a-r\circ P\|_{B^2}^2\le2C\eta$. Hence $\|a-Q\|_{B^2}\le(2C\eta)^{1/2}+\eta$, which is small with $\eta$. The Weyl case is identical.
+
+(b) For trigonometric polynomials this is (T). If $\|a-P\|_W<\eps$, then for all large $L$ every admissible window mean of $a$ is within $\eps$ of the corresponding window mean of $P$, and the latter converge to $p_0$ uniformly. So all admissible window means of $a$ of sufficiently large lengths lie within $4\eps$ of each other, which gives the uniform convergence to a limit independent of $j$. The Besicovitch case is the same with $\Mk K$ in place of window means.
+
+(c) Let $|x|\le C_x$ and $|y|\le C_y$. Given $\eps>0$, take $Q$ as in (a) for $y$ and $P$ with $\|x-P\|<\eps$. Then $|xy-PQ|\le C_x|y-Q|+(C_y+\eps)|x-P|$, so $\|xy-PQ\|\le C_x\eps+(C_y+\eps)\eps$. Conjugation and multiplication by $e_\lambda$ do not change the distance to the set of trigonometric polynomials.
+
+(d) Lemma~\ref{lem:parseval} requires $\|x-P_N\|_2\to0$; here $\|\cdot\|_2=\|\cdot\|_{B^2}\le\|\cdot\|_{W^2}$, and (a) applies.
+\end{proof}
+
+\subsection{Proof of Theorem~C}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+We give the Weyl case; for the Besicovitch case replace the windows by the averages $\Mk K$ and drop the supremum over $j$. Let $\mathcal N\in\cF$ be a $\mathbb P$-null set such that $a^\omega$ is Weyl almost periodic for $\omega\in\Omega'=\Omega\setminus\mathcal N$. For $\omega\in\Omega'$ the coefficients $a(\omega,\lambda)=c_\lambda(a^\omega)$ exist by Lemma~\ref{lem:weylbasic}(b),(c), and $\omega\mapsto a(\omega,\lambda)$ is measurable, as a limit of measurable functions; put $a(\omega,\cdot)=0$ for $\omega\in\mathcal N$. We also show that $c_\lambda(b)=\int a(\omega,\lambda)\dd\mathbb P(\omega)$ and that $\sigma(b)$ is contained in the countable set $\Lambda_0=\{\lambda:\mathbb P\{a(\cdot,\lambda)\neq0\}>0\}$.
+
+\emph{Step 1.} By Lemma~\ref{lem:parseval}(ii) and Lemma~\ref{lem:weylbasic}(d), $\sum_\lambda|a(\omega,\lambda)|^2\le1$ for every $\omega$. Hence $\sum_{\lambda\in\Lambda'}\int|a(\cdot,\lambda)|^2\dd\mathbb P\le1$ for every finite set $\Lambda'\subset\Sf$, and $\Lambda_0=\{\lambda:\int|a(\cdot,\lambda)|^2\dd\mathbb P>0\}$ is countable. Enumerate $\Lambda_0=\{\lambda_1,\lambda_2,\dots\}$ and let $F_n=\{\lambda_1,\dots,\lambda_n\}$ (with $F_n=\Lambda_0$ if $\Lambda_0$ has fewer than $n$ elements).
+
+\emph{Step 2 (frequencies outside $\Lambda_0$ do not interact).} For $\omega,\omega'\in\Omega'$ let
+\[
+S(\omega,\omega')=M(a^\omega\overline{a^{\omega'}})=\sum_\lambda a(\omega,\lambda)\overline{a(\omega',\lambda)},\qquad D(\omega,\omega')=S(\omega,\omega')-\sum_{\lambda\in\Lambda_0}a(\omega,\lambda)\overline{a(\omega',\lambda)}
+\]
+(Lemma~\ref{lem:parseval}(iii)), and put $S=D=0$ off $\Omega'\times\Omega'$. Both are $\cF\otimes\cF$-measurable: $S$ is a pointwise limit of finite sums of products of measurable functions of $\omega$ and of $\omega'$, and the second term is a countable, absolutely convergent sum. For fixed $\omega\in\Omega'$ we have $D(\omega,\omega')=\sum_{\lambda\in\sigma(a^\omega)\setminus\Lambda_0}a(\omega,\lambda)\overline{a(\omega',\lambda)}$, so $\{\omega':D(\omega,\omega')\neq0\}\subset\bigcup_{\lambda\in\sigma(a^\omega)\setminus\Lambda_0}\{\omega':a(\omega',\lambda)\neq0\}$, a countable union of $\mathbb P$-null sets. By Tonelli's theorem, $D=0$ $\mathbb P\otimes\mathbb P$-almost everywhere.
+
+\emph{Step 3 (approximation).} Fix $n$, let $\beta_\lambda=\int a(\omega,\lambda)\dd\mathbb P(\omega)$ and $Q_n=\sum_{\lambda\in F_n}\beta_\lambda e_\lambda$. For $\omega\in\Omega'$ let $x^\omega=a^\omega-\sum_{\lambda\in F_n}a(\omega,\lambda)e_\lambda$; it is Weyl almost periodic, bounded by $1+n$, and $c_\lambda(x^\omega)=a(\omega,\lambda)\one[\lambda\notin F_n]$. Put $x^\omega=0$ for $\omega\in\mathcal N$. Then $b_k-Q_n(k)=\int x^\omega_k\dd\mathbb P(\omega)$, so for every admissible window $[j,j+L)$, by Fubini's theorem (finite sums of bounded functions),
+\[
+\frac1L\sum_{k=j}^{j+L-1}|b_k-Q_n(k)|^2=\iint W_{j,L}(\omega,\omega')\dd\mathbb P(\omega)\dd\mathbb P(\omega'),\qquad W_{j,L}(\omega,\omega')=\frac1L\sum_{k=j}^{j+L-1}x^\omega_k\overline{x^{\omega'}_k}.
+\]
+For $\omega,\omega'\in\Omega'$ the sequence $x^\omega\overline{x^{\omega'}}$ is bounded and Weyl almost periodic (Lemma~\ref{lem:weylbasic}(c)), with mean $S_n(\omega,\omega')=\sum_{\lambda\notin F_n}a(\omega,\lambda)\overline{a(\omega',\lambda)}$ (Lemma~\ref{lem:parseval}(iii)). By Lemma~\ref{lem:weylbasic}(b), $\delta_L(\omega,\omega')=\sup_j|W_{j,L}(\omega,\omega')-S_n(\omega,\omega')|\to0$ as $L\to\infty$; $\delta_L$ is measurable (a supremum over countably many $j$) and bounded by $2(1+n)^2$, and we put $S_n=\delta_L=0$ off $\Omega'\times\Omega'$. Hence
+\[
+\sup_j\frac1L\sum_{k=j}^{j+L-1}|b_k-Q_n(k)|^2\le\iint|S_n|\dd\mathbb P\dd\mathbb P+\iint\delta_L\dd\mathbb P\dd\mathbb P,
+\]
+and the last integral tends to $0$ by dominated convergence. By Step~2, $S_n(\omega,\omega')=\sum_{\lambda\in\Lambda_0\setminus F_n}a(\omega,\lambda)\overline{a(\omega',\lambda)}$ for $\mathbb P\otimes\mathbb P$-almost every $(\omega,\omega')$, so $|S_n(\omega,\omega')|\le r_n(\omega)r_n(\omega')$ with $r_n(\omega)=(\sum_{\lambda\in\Lambda_0\setminus F_n}|a(\omega,\lambda)|^2)^{1/2}\le1$. Therefore $\|b-Q_n\|_{W^2}^2\le(\int r_n\dd\mathbb P)^2$. For each $\omega$, $r_n(\omega)\to0$ as the tail of a convergent series, so $\int r_n\dd\mathbb P\to0$ and $\|b-Q_n\|_W\le\|b-Q_n\|_{W^2}\to0$.
+
+\emph{Coefficients.} $\Mk K(be_{-\lambda})=\int\Mk K(a^\omega e_{-\lambda})\dd\mathbb P(\omega)\to\int a(\omega,\lambda)\dd\mathbb P(\omega)$ by dominated convergence, and this vanishes for $\lambda\notin\Lambda_0$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:C} fails for Bohr almost periodicity: for $\Omega=\T$ with the measure $m$ and $a^\zeta=(\zeta^k)_{k\in\Z}$ one gets $b=(\delta_{k0})_{k\in\Z}$, which is not Bohr almost periodic but is Weyl almost periodic, since $\|(\delta_{k0})_k\|_W=0$. The proof uses only the Hilbert-space structure of the mean $M(x\bar y)$; for Bohr almost periodicity Theorem~\ref{thm:A} uses analyticity instead.
+\end{remark}
+
+\subsection{One-sided sequences}
+
+\begin{lemma}\label{lem:onesided}
+Let $a$ be a sequence on $\N$ with $|a_k|\le C$.
+\begin{enumerate}
+\item[(i)] If $a$ is the restriction of a Weyl (resp.\ Besicovitch) almost periodic sequence on $\Z$, then $a$ is intrinsically Weyl (resp.\ Besicovitch) almost periodic.
+\item[(ii)] If $a$ is intrinsically Weyl (resp.\ Besicovitch) almost periodic, then $a$ is the restriction of a Weyl (resp.\ Besicovitch) almost periodic sequence $a^\sharp$ on $\Z$ with $|a^\sharp|\le C+1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $a^\sharp$ extend $a$ and let $P$ be a trigonometric polynomial. Then $\|a-P\|_{W,+}\le\|a^\sharp-P\|_W$ (fewer windows), and the inequality $K^{-1}\sum_{0\le k<K}|x_k|\le\frac{2K+1}K\cdot\frac1{2K+1}\sum_{|k|\le K}|x_k|$ for $x=a^\sharp-P$ gives $\|a-P\|_{B,+}\le2\|a^\sharp-P\|_B$.
+
+(ii), Weyl case. Take trigonometric polynomials $P_i$ with $\|a-P_i\|_{W,+}<2^{-i}$ $(i\ge1)$. By Lemma~\ref{lem:unique}(a), applied to the frequencies of $P_1,\dots,P_i$, we can choose integers $0=T_0<T_1<\cdots$ with $T_i\ge2T_{i-1}+1$ and $\sup_{k\in\Z}|P_r(k+T_i)-P_r(k)|\le2^{-i}$ for all $r\le i$. Define $a^\sharp_k=a_k$ for $k\ge0$ and $a^\sharp_k=a_{k+T_i}$ for $-T_i\le k<-T_{i-1}$ (block $i$); then $0\le k+T_i<T_i-T_{i-1}$, so $a^\sharp$ is well defined and $|a^\sharp|\le C$, and block $i$ has length $T_i-T_{i-1}\ge T_{i-1}+1$. Fix $r$, let $y=|a-P_r|$ on $\N$, $x=|a^\sharp-P_r|$ on $\Z$, and $D=C+\sup|P_r|$. Given $\eps>0$ take $L_0$ such that $L'^{-1}\sum_{k=j}^{j+L'-1}y_k\le\|a-P_r\|_{W,+}+\eps$ for all $L'\ge L_0$ and $j\ge0$, and $i_0\ge r$ such that $T_i-T_{i-1}\ge L_0$ for $i>i_0$. For $k$ in block $i>i_0$, $x_k\le y_{k+T_i}+|P_r(k+T_i)-P_r(k)|\le y_{k+T_i}+2^{-r}$. A window $Q=[j,j+L)$ splits into the intervals $Q\cap[-T_{i_0},0)$, $Q\cap[0,\infty)$ and $Q\cap(\text{block }i)$, $i>i_0$; all block pieces except possibly the first and the last are whole blocks, of length at least $L_0$. A piece $\Pi\subset[0,\infty)$ of length at least $L_0$ has $\sum_\Pi x\le|\Pi|(\|a-P_r\|_{W,+}+\eps)$. A piece $\Pi$ in block $i>i_0$ of length at least $L_0$ has $\sum_\Pi x\le|\Pi|(\|a-P_r\|_{W,+}+\eps+2^{-r})$, because $\Pi+T_i$ is a window in $[0,\infty)$ of the same length. At most three pieces outside $[-T_{i_0},0)$ are shorter than $L_0$, contributing at most $3DL_0$, and $Q\cap[-T_{i_0},0)$ contributes at most $DT_{i_0}$. Hence
+\[
+\frac1L\sum_{k\in Q}x_k\le\|a-P_r\|_{W,+}+\eps+2^{-r}+\frac{D(3L_0+T_{i_0})}L
+\]
+uniformly in $j$, so $\|a^\sharp-P_r\|_W\le2^{1-r}+\eps$. As $\eps$ and $r$ are arbitrary, $a^\sharp$ is Weyl almost periodic.
+
+(ii), Besicovitch case. By Lemma~\ref{lem:weylbasic}(a) on $\N$ choose trigonometric polynomials $P_i$ with $\sup|P_i|\le C+1$ and $\|a-P_i\|_{B,+}<2^{-i}$ $(i\ge1)$. For $r\le i$ the sequence $|P_i-P_r|$ is Bohr almost periodic, so its window means converge uniformly to $M(|P_i-P_r|)\le\|P_i-a\|_{B,+}+\|a-P_r\|_{B,+}<2^{1-r}$ (Lemma~\ref{lem:weylbasic}(b)). Choose $L_i$ such that every window of length at least $L_i$ has mean of $|P_i-P_r|$ at most $3\cdot2^{-r}$, for all $r\le i$. Choose integers $0=T_0<T_1<\cdots$ with $T_i-T_{i-1}\ge L_i$ for $i\ge1$ and $T_{i-1}\ge2^{i+2}(C+1)L_i$ for $i\ge2$, and put $a^\sharp_k=a_k$ for $k\ge0$ and $a^\sharp_k=P_i(k)$ for $-T_i\le k<-T_{i-1}$. Then $|a^\sharp|\le C+1$. Fix $r$, let $x=|a^\sharp-P_r|\le2C+2$, and for large $K$ let $i_K$ be the index with $T_{i_K-1}<K\le T_{i_K}$; then $i_K\to\infty$, and we take $K$ so large that $i_K>r$. In $\sum_{-K\le k<0}x_k$, the blocks $i<r$ contribute at most $D_r=(2C+2)T_{r-1}$; each whole block $i$ with $r\le i<i_K$ contributes at most $3\cdot2^{-r}(T_i-T_{i-1})$, since its length is at least $L_i$; and the piece $[-K,-T_{i_K-1})$ of block $i_K$ contributes at most $3\cdot2^{-r}(K-T_{i_K-1})$ if its length $K-T_{i_K-1}$ is at least $L_{i_K}$, and otherwise at most $(2C+2)L_{i_K}\le2^{-i_K-1}T_{i_K-1}\le2^{-i_K}K$. Hence $\sum_{-K\le k<0}x_k\le D_r+3\cdot2^{-r}K+2^{-i_K}K$, while $\sum_{0\le k\le K}x_k\le(K+1)(2^{-r}+o(1))$. Dividing by $2K+1$ gives $\|a^\sharp-P_r\|_B\le\frac12(3\cdot2^{-r}+2^{-r})=2^{1-r}$, so $a^\sharp$ is Besicovitch almost periodic.
+\end{proof}
+
+\subsection{Proof of Corollary~C}
+
+\begin{proof}[Proof of Corollary~\ref{cor:C}]
+Let $C'=\max(1,\sup_k\sup_\D|f_k|)$. A bounded harmonic function $f$ in $\D$ has radial limits $f^*$ almost everywhere and satisfies $f=P[f^*]$ \cite[Chapter~I]{Gar}; we use the Borel representatives defined as in \S\ref{subsec:boundary}. Fix $z\in\D$. Since $P_z>0$, the probability measure $P_z\dd m$ has the same null sets as $m$. Apply Theorem~\ref{thm:C} with $\Omega=\T$, $\mathbb P=P_z\dd m$ and $a^\zeta_k=f_k^*(\zeta)/C'$: the sequence $b_k=\int f_k^*P_z\dd m/C'=f_k(z)/C'$ is Weyl (resp.\ Besicovitch) almost periodic. For $I=\N$ with the notions of \cite{Pre}, the hypothesis implies the intrinsic one by Lemma~\ref{lem:onesided}(i), and the intrinsic conclusion implies the one of \cite{Pre} by Lemma~\ref{lem:onesided}(ii), since $b$ is bounded.
+\end{proof}
+
+Corollary~\ref{cor:C} settles the uniformly bounded Weyl and Besicovitch versions of the question, which \cite{Pre} lists as open for $k\ge0$. Without a uniform bound both fail, by \cite[Proposition~4.5]{Pre} and by the second statement of Theorem~\ref{thm:B}.
+
+\section{Open questions}\label{sec:open}
+
+For the integrability condition, the gap between Theorem~\ref{thm:Aprime} and Proposition~\ref{prop:nevanlinna} concerns a uniform bound on $\int_\T\log^+|f_k^*|\dd m$, which is weaker than a bound on $\int_\T\log^+\sup_k|f_k^*|\dd m$. The following remark reduces this case to spectral rigidity.
+
+\begin{remark}\label{rem:jensen}
+Let $f_k\in H^\infty$ $(k\in\Z)$ with $\kappa=\sup_k\int_\T\log^+|f_k^*|\dd m<\infty$, and suppose that for almost every $\zeta$ the sequence $a^\zeta=(f_k^*(\zeta))_k$ is Bohr almost periodic with spectrum in a fixed countable set $\Lambda_0$. Then $(f_k(0))_k$ is Bohr almost periodic. Indeed, let $\Gamma$, $X_\Gamma$ and $\iota$ be as in Lemma~\ref{lem:compact}, with $\Gamma$ generated by $\Lambda_0$, and let $a^\zeta=\tilde a^\zeta\circ\iota$ for $\zeta$ in a set $E'$ of full measure. If $\iota(k_j)\to x$ and $\iota(k_j')\to x$, then $\psi_j=f_{k_j}-f_{k_j'}\in H^\infty$ satisfies $\psi_j^*(\zeta)=\tilde a^\zeta(\iota(k_j))-\tilde a^\zeta(\iota(k_j'))\to0$ for $\zeta\in E'$, and $\int\log^+|\psi_j^*|\dd m\le\log2+2\kappa$. If $|\psi_j(0)|\ge\delta>0$ along a subsequence, Jensen's inequality $\log|\psi_j(0)|\le\int\log|\psi_j^*|\dd m$ \cite[Chapter~II]{Gar} gives $\log\delta\le\log2+2\kappa-\int\log^-|\psi_j^*|\dd m$ along it, while $\int\log^-|\psi_j^*|\dd m\to\infty$ by Fatou's lemma, a contradiction. Hence $f_{k_j}(0)-f_{k_j'}(0)\to0$. Applying this to subsequences shows that $(f_{k_j}(0))_j$ is a Cauchy sequence whenever $\iota(k_j)$ converges; the limit $B(x)$ does not depend on the sequence, $B(\iota(k))=f_k(0)$, and $B$ is continuous by the argument at the end of the proof of Lemma~\ref{lem:compact}(iii). By Lemma~\ref{lem:compact}(ii), $(f_k(0))_k=B\circ\iota$ is almost periodic.
+\end{remark}
+
+\begin{question}\label{q:nevanlinna}
+Let $f_k\in H^\infty$ $(k\in\Z)$ with $\sup_k\int_\T\log^+|f_k^*|\dd m<\infty$, and suppose that $(f_k^*(\zeta))_{k\in\Z}$ is Bohr almost periodic for almost every $\zeta\in\T$. Is $(f_k(0))_{k\in\Z}$ Bohr almost periodic?
+\end{question}
+
+By Remark~\ref{rem:jensen}, a positive answer would follow from the analogue of Theorem~\ref{thm:R} under this weaker bound. The examples of \cite[Theorem~4.4]{Pre} and Theorem~\ref{thm:B} violate the bound, as any example of the form $f_k=\varphi_{\nu(k)+1}$ with $\varphi_l^*\to0$ almost everywhere and $|\varphi_l(0)|\ge1$ must: by Jensen's inequality and Fatou's lemma, $\int\log^+|\varphi_l^*|\dd m\ge\int\log^-|\varphi_l^*|\dd m\to\infty$. For functions in the Nevanlinna class the answer is negative (Proposition~\ref{prop:nevanlinna}). We also do not know whether Theorem~\ref{thm:R} holds without any bound; in the examples of \cite{Pre} the boundary spectra lie in the set of dyadic rational multiples of $2\pi$.
+
+\begin{question}\label{q:onesided}
+Let $f_k\in A(\D)$ $(k\ge0)$ with $\sup_k\max_{\overline\D}|f_k|<\infty$, and suppose that for every $\zeta\in\T$ the sequence $(f_k(\zeta))_{k\ge0}$ is the restriction of a Bohr almost periodic sequence on $\Z$. Is $(f_k(0))_{k\ge0}$ asymptotically almost periodic, that is, the sum of the restriction of a Bohr almost periodic sequence and a sequence tending to $0$?
+\end{question}
+
+The functions $z^k$ show that the sequence tending to $0$ cannot be omitted, and by Corollary~\ref{cor:C} the centre sequence is always Weyl almost periodic.
+
+\begin{question}\label{q:singular}
+Under the hypotheses of Theorem~\ref{thm:A}, with $f_k\in A(\D)$ and almost periodicity at every $\zeta\in\T$, is $(\int_\T f_k\dd\mu)_{k\in\Z}$ Bohr almost periodic for every complex Borel measure $\mu$ on $\T$?
+\end{question}
+
+For $\mu\ll m$ the answer is positive by Theorem~\ref{thm:A}(b) (approximate the density in $L^1$ by functions in $L^2$), and for discrete $\mu$ it is positive trivially. If $k\mapsto f_k$ were almost periodic in the norm of $A(\D)$, the answer would be positive for every $\mu$; Remark~\ref{rem:norm} shows that this need not be the case. The proofs of Section~\ref{sec:rigidity} give no information on $m$-null sets of boundary points.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{dLG}
+
+\bibitem[AFP]{AFP}
+L.~Ambrosio, N.~Fusco, and D.~Pallara, \emph{Functions of bounded variation and free discontinuity problems}, Oxford University Press, New York, 2000, \href{https://doi.org/10.1093/oso/9780198502456.001.0001}{doi:10.1093/\allowbreak oso/\allowbreak 9780198502456.001.0001}.
+
+\bibitem[AMS]{AMS}
+N.~H. Asmar and S.~J. Montgomery-Smith, \emph{Analytic measures and Bochner measurability}, Bull. Sci. Math. \textbf{122} (1998), no.~1, 39--66, \href{https://doi.org/10.1016/S0007-4497(98)80076-6}{doi:10.1016/\allowbreak S0007-4497(98)80076-6}.
+
+\bibitem[Bes]{Bes}
+A.~S. Besicovitch, \emph{Almost periodic functions}, Cambridge University Press, Cambridge, 1932; reprinted by Dover, New York, 1955.
+
+\bibitem[Boc27]{Boc27}
+S.~Bochner, \emph{Beitr\"age zur {T}heorie der fastperiodischen {F}unktionen}, Math. Ann. \textbf{96} (1927), 119--147, \href{https://doi.org/10.1007/BF01209156}{doi:10.1007/\allowbreak BF01209156}.
+
+\bibitem[Boc33]{Boc33}
+S.~Bochner, \emph{Abstrakte fastperiodische {F}unktionen}, Acta Math. \textbf{61} (1933), 149--184, \href{https://doi.org/10.1007/BF02547790}{doi:10.1007/\allowbreak BF02547790}.
+
+\bibitem[Boh1]{Boh1}
+H.~Bohr, \emph{Zur {T}heorie der fast periodischen {F}unktionen. {I}. {E}ine {V}erallgemeinerung der {T}heorie der {F}ourierreihen}, Acta Math. \textbf{45} (1925), 29--127, \href{https://doi.org/10.1007/BF02395468}{doi:10.1007/\allowbreak BF02395468}.
+
+\bibitem[Boh3]{Boh3}
+H.~Bohr, \emph{Zur {T}heorie der fastperiodischen {F}unktionen. {III}. {D}irichletentwicklung analytischer {F}unktionen}, Acta Math. \textbf{47} (1926), 237--281, \href{https://doi.org/10.1007/BF02543846}{doi:10.1007/\allowbreak BF02543846}.
+
+\bibitem[Bog]{Bog}
+V.~I. Bogachev, \emph{Measure theory}, vol.~II, Springer, Berlin, 2007, \href{https://doi.org/10.1007/978-3-540-34514-5}{doi:10.1007/\allowbreak 978-3-540-34514-5}.
+
+\bibitem[dLG]{dLG}
+K.~de~Leeuw and I.~Glicksberg, \emph{Quasi-invariance and analyticity of measures on compact groups}, Acta Math. \textbf{109} (1963), 179--205, \href{https://doi.org/10.1007/BF02391812}{doi:10.1007/\allowbreak BF02391812}.
+
+\bibitem[Dur]{Dur}
+P.~L. Duren, \emph{Theory of {$H^p$} spaces}, Academic Press, New York, 1970; reprinted by Dover, Mineola, NY, 2000.
+
+\bibitem[For]{For}
+F.~Forelli, \emph{Analytic and quasi-invariant measures}, Acta Math. \textbf{118} (1967), 33--59, \href{https://doi.org/10.1007/BF02392475}{doi:10.1007/\allowbreak BF02392475}.
+
+\bibitem[Gar]{Gar}
+J.~B. Garnett, \emph{Bounded analytic functions}, revised first edition, Graduate Texts in Mathematics, vol.~236, Springer, New York, 2007, \href{https://doi.org/10.1007/0-387-49763-3}{doi:10.1007/\allowbreak 0-387-49763-3}.
+
+\bibitem[Kat]{Kat}
+Y.~Katznelson, \emph{An introduction to harmonic analysis}, third edition, Cambridge University Press, Cambridge, 2004, \href{https://doi.org/10.1017/CBO9781139165372}{doi:10.1017/\allowbreak CBO9781139165372}.
+
+\bibitem[Naz]{Naz}
+F.~Nazarov, \emph{Unsolved problems}, web page, formerly at \url{http://www.math.wisc.edu/~nazarov/unsolved.html}; archived copy of the list of problems, 16~June 2010: \url{https://web.archive.org/web/20100616231409/http://www.math.wisc.edu/~nazarov/unsolvedbody.html}.
+
+\bibitem[Pre]{Pre}
+Curated by Paata Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and coauthors}, preprint, 2026.
+
+\bibitem[Rud62]{Rud62}
+W.~Rudin, \emph{Fourier analysis on groups}, Interscience, New York, 1962; Wiley Classics Library edition, Wiley, New York, 1990, \href{https://doi.org/10.1002/9781118165621}{doi:10.1002/\allowbreak 9781118165621}.
+
+\bibitem[Rud87]{Rud87}
+W.~Rudin, \emph{Real and complex analysis}, third edition, McGraw--Hill, New York, 1987.
+
+\end{thebibliography}
+
+\end{document}

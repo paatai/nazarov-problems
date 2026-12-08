@@ -730,3 +730,4 @@
 - 2026-12-08 15:27 PT — lpp-weights (N211): both confirmations of version 2, revision 1 PASS → paper version 2 FINAL (29 pp.; DKNPS properties iff exponential upper tail for integrable atomic laws). N068 problem sheet synced (Θ result).
 - 2026-12-08 15:28 PT — flotation-homothety (N123): paper version 2 (22 pp.; answer to Problem local); two independent paper audits launched.
 - 2026-12-08 15:33 PT — barker-larman-planar (N116) phase 2 VERIFIED (hostile + independent re-certification): rigorous ε-counterexamples to the planar Barker–Larman problem (a body at distance ≥ 0.16 from its quarter rotation with tangent-chord defect ≤ 2.4·10⁻⁹⁰); an exact counterexample remains unproved.
+- 2026-12-08 15:39 PT — almost-periodic-centre (N231): standalone paper drafted (15 pp.); two independent paper audits launched.
