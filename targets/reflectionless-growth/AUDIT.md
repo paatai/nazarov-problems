@@ -61,3 +61,9 @@ Theorem 7.5 should be explicit. Numerics: the cut lemma never failed on adversar
 behave as claimed. Novelty: the power lower bound is NEW AS FAR AS WE CAN TELL; the question as stated (exponent s/2 + ε) remains open.
 Status: hostile B passed; blind B1 (bc-bc39f16d…) and B2 (bc-a8a119e7…) running.
 
+## Blind reconstruction B1, level 1 (bc-bc39f16d…, `blind_reconstruction_B1.md`), finished 2026-12-08 08:24 PT — recorded by the coordinator
+J1 (cut lemma, s ∈ (0,2)), J2 (LAL for 1 < s < 2, constants independent of Λ and d; λ ≥ 8 suffices), J3 (growth for all large R, 1 < s < 2; exponent
+a₁ = log(1+η₀)/log K ≈ 10⁻⁷ by its own route via first-passage radii and a summed far-field quantity) all **VALID**; nothing changed; µ(ℝ^d) = ∞ follows from J2.
+**Coordinator: for 1 < s < 2, Lemma 2.1, Theorem 4.1 and Theorem 6.2 / Corollary 6.3 VERIFIED (hostile B + blind B1)** — the first power lower bound,
+µ(B(0,R)) ≥ cR^{a₁} for all large R, for 1 < s < 2. Pending blind B2: §7, §8 (all s > 1, better exponents).
+

@@ -18,5 +18,17 @@ tail bound only near ½, is given in the report), **Corollary C1**. VALID WITH F
 used for two families of constants); remarks on Theorems A and B (Theorem A's novelty statement and a missing citation); §6 (wording); §7 (the weight exponent
 in (L_α) and Conjecture D fixed at 2q+2). Novelty: Theorem A follows routinely from Taylor's mixture construction (in his counting and in HNP's); Theorem B,
 Proposition C(b)/(c) and Corollary C1 appear NEW (nothing on α-th moments found in works citing HNP or Nacu–Peres, arXiv, web).
-Status: hostile passed; blind reconstruction (bc-f48238bb…) running.
+Status: hostile passed.
+
+## Blind reconstruction, level 1 (bc-f48238bb…, `blind_reconstruction.md`), finished 2026-12-08 08:24 PT — recorded by the coordinator
+All four claims **VALID** with complete own proofs; no statement changed: I1 (Theorem A; via a new bound on Bernstein coefficients at degree n ≥ 4m² and
+constant gaps at dyadic degrees), I2 (Theorem B; explicit sum of separated polynomial bumps of height ≍ w^{2α} at degree ≍ w^{−2}, "dilated-max" majorants,
+inverse estimate E_k ≳ k^{−2α}), I3 (Proposition C; the obstruction h_n″ ≲ n^{1−α} at the cusp forces P_{1/2}(N > n) ≳ n^{−α}; two proofs of the key lemma, one via
+Lorentz's inequality, one elementary), I4 (Corollary C1; even at k = 0).
+
+## Coordinator's verdict (2026-12-08 08:24 PT)
+**VERIFIED (hostile audit + blind reconstruction): Theorem A** ((B_α) ⇒ (U_α); routine from Taylor's construction), **Theorem B** (a sum of separated bumps is in
+(U_α) with E_k ≍ k^{−2α}: (B_α) is not necessary), **Proposition C** (0 < α < 1: the cusp ½ + c|x−½|^{2α} has E_k ≍ k^{−2α} but is not in (U_α)), **Corollary C1**
+((U_α) is not characterised by any monotone or ≍-invariant condition on (E_k(f))). Fixes: the eight minor fixes of the hostile audit. **N186 PARTIAL**: Conjecture D
+(a local characterisation) and the cusp for α ≥ 1 open.
 

@@ -631,3 +631,4 @@
 - 2026-12-08 08:09 PT — reflectionless-products (N060): hostile audit — nothing invalid. VERIFIED → N060 partial (modest): reflectionless measures for R^s, s ∈ (d−1,d), include two-weight and non-equally-spaced periodic hyperplane families, with no finite list; catalogue wording ("conjectural list") corrected.
 - 2026-12-08 08:18 PT — factory-moments hostile audit: all results valid (minor fixes); the bump and cusp examples (no characterisation of finite moments by approximation numbers alone) new as far as we can tell.
 - 2026-12-08 08:23 PT — reflectionless-growth hostile audit B: no gap in the power lower bound (cosmetic fixes); new as far as we can tell. Two blind reconstructions pending.
+- 2026-12-08 08:24 PT — factory-moments (N186): blind reconstruction — all valid. VERIFIED → N186 partial. reflectionless-growth blind B1: the power lower bound for 1 < s < 2 verified (blind B2 for all s > 1 pending).

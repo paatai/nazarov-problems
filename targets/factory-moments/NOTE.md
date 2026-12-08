@@ -1,3 +1,5 @@
+STATUS (2026-12-08 08:24 PT): VERIFIED (hostile + blind): (B_α) ⇒ (U_α) (routine); separated bumps in (U_α) with E_k ≍ k^{−2α}; cusp not in (U_α) for 0 < α < 1; no characterisation by (E_k) alone. N186 PARTIAL; Conjecture D (local characterisation) and α ≥ 1 cusp open.
+
 # Target factory-moments — Bernoulli factories with a finite α-th moment of the number of tosses (P047-Q2, problem N186)
 
 Author: Curated by Paata Ivanisvili. Locked note (note-writer, first version 2026-12-08).
