@@ -1,0 +1,261 @@
+STATUS (2026-12-08 03:58 UTC, constructor B): Task 1 written (§§0–3: (N93-P) proved with explicit constant, Theorem A and
+Corollaries A1–A5 unconditional). In progress: §4 (Task 2), ledger. Not audited.
+
+# Constructor B — zygmund-exponent (N133 / P005-Q4): making Theorem A unconditional; gain per step on multi-scale sets
+
+Curated by Paata Ivanisvili
+
+Tags: **[proved]** = complete proof written here (nothing is final before `AUDIT.md`), **[conditional on X]**, **[numerical]**,
+**[failed]**, **[open]**, **[heuristic]**. N93 = Nazarov's draft `data/pdf/arch_paper.tex` (there is no `data/src/P005/`; this
+is the source named in NOTE §1), cited by line numbers "l.". Notation as in NOTE §2 and constructor_A §0.
+
+---------------------------------------------------------------------------------------------------------------------------
+
+## 0. What is cited, verbatim, with hypotheses
+
+Only three numbered results of N93 are used. Everything else below is proved from scratch.
+
+**N93 Theorem 1.4** (l. 1114–1125, "the Turan lemma for polynomials on the unit circumference"). *Let
+$p(z)=\sum_{k=1}^n c_kz^{m_k}$ ($c_k\in\mathbb C$, $m_1<\dots<m_n\in\mathbb Z$) be a trigonometric polynomial on the unit
+circumference $\mathbb T$, and let $E$ be a measurable subset of $\mathbb T$. Then*
+$$\|p\|_W:=\sum_{k=1}^n|c_k|\le\Bigl\{\frac{16e}{\pi}\frac1{\mu(E)}\Bigr\}^{n-1}\sup_{z\in E}|p(z)|.$$
+
+**N93 Theorem 1.5** (l. 1237–1245, "the Turan lemma"). *Let $p(t)=\sum_{k=1}^nc_ke^{i\lambda_kt}$, where $c_k\in\mathbb C$ and
+$\lambda_1<\dots<\lambda_n\in\mathbb R$. If $E$ is a measurable subset of the segment $I=[-\frac12,\frac12]$, then*
+$$\sup_{t\in I}|p(t)|\le\Bigl\{\frac{316}{\mu(E)}\Bigr\}^{n-1}\sup_{t\in E}|p(t)|.$$
+(N93 l. 1247–1251: the restriction $I=[-\frac12,\frac12]$ is removed by a linear substitution; we only need $I=[0,1]$, i.e. a
+translation.)
+
+**N93 Lemma 2.1** (l. 1703–1713, "the lattice averaging lemma"), second inequality. *Let $\varphi:\mathbb R\to\mathbb R_+$ be a
+positive summable function, and let $\varepsilon>0$ be fixed. Then*
+$$\int_1^2\sum_{k\in\mathbb Z\setminus\{0\}}\varphi\Bigl(\frac k{\varepsilon v}\Bigr)dv\le4\varepsilon\int_{\mathbb R}\varphi(t)\,dt .$$
+(The proof, l. 1740–1756, uses only $\varphi\ge0$ measurable; we apply it to indicators of finite unions of intervals.)
+
+Elementary facts used: $|\sin\pi y|\ge2\operatorname{dist}(y,\mathbb Z)$; Chebyshev's inequality; Parseval on $\mathbb T$; a nonzero
+real trigonometric polynomial of degree $\le d$ has at most $2d$ zeros in a period, counted with multiplicity.
+
+## 1. The statement (N93-P) and its proof: Theorem B
+
+Conventions. $\mathbb T=\mathbb R/\mathbb Z$, identified with $[0,1)$; $f\in L^2(\mathbb T)$ is also viewed as a 1-periodic function on
+$\mathbb R$; $\hat f(m)=\int_0^1f(x)e^{-2\pi imx}dx$; $\|\cdot\|=\|\cdot\|_{L^2(\mathbb T)}$. For $a=(a_0,\dots,a_n)\in\mathbb C^{n+1}$ put
+$q_a(z)=\sum_{k=0}^na_kz^k$. Since $\sum_ka_kf(\cdot+kt)$ has Fourier coefficients $\hat f(m)q_a(e^{2\pi imt})$,
+$$\Bigl\|\sum_{k=0}^na_kf(\cdot+kt)\Bigr\|^2=\sum_{m\in\mathbb Z}|\hat f(m)|^2\,|q_a(e^{2\pi imt})|^2 .\tag{1.1}$$
+$\theta_\tau(x)=\min(1,\tau|x|)$ (N93 l. 2946).
+
+**Definition (periodic class, N93 l. 2916–2926 with $\|\cdot\|_{L^2_{\rm per}}$, l. 3795–3804).** For $n\in\mathbb N$, $\tau,\kappa>0$:
+$f\in EP^n_{\rm per}(\tau,\kappa)$ iff $f\in L^2(\mathbb T)$ and for every $t\in(0,\tau)$ there is $a(t)\in\mathbb C^{n+1}$ with
+$|a(t)|=(\sum_k|a_k(t)|^2)^{1/2}=1$ and $\|\sum_{k=0}^na_k(t)f(\cdot+kt)\|\le\kappa$.
+
+**Theorem B (= (N93-P), the case $M\tau>1$ of N93's periodic Corollary 3.5, l. 3854–3876) [proved].** Let $n\ge1$,
+$0<\tau\le1$, $\kappa,\tilde\kappa\ge0$, $f\in EP^n_{\rm per}(\tau,\kappa)$, and let $G\subset\mathbb T$ be measurable with
+$\gamma:=\mu(G)>0$ and $\int_G|f|^2\le\tilde\kappa^2$. Then
+$$\int_{\mathbb T}|f|^2\le 8(n+1)^2\Bigl(\frac{632}{\gamma}\Bigr)^{2n-1}\Bigl(\frac{6\pi}{\tau}\Bigr)^{2n}K_1(n)^2\,(\tilde\kappa^2+\kappa^2)
+\le\Bigl(\frac{A''n^2}{\tau\gamma}\Bigr)^{2n}(\tilde\kappa^2+\kappa^2),$$
+with $K_1(n)^2=(8n(n+1))^{2n}\bigl(4(n+1)(16e/\pi)^{2n}+1\bigr)$, $K_1(n)\le(333\,n(n+1))^n$, and $A''=5.3\cdot10^6$.
+
+This is exactly what constructor_A §3 calls (N93-P), with $\tilde E=\mathbb T\setminus G$, $\gamma'=\gamma$, $M'=1/\tau$. N93 writes the
+first inequality of l. 3863–3866 with an unspecified constant; we prove it with the constant above. The proof below does not use
+the white/black decomposition, Lemma 3.4, or the maximal function: the single interval $J=[0,1]$ is treated directly.
+
+### 1.1 Concentration of $\hat f$ (periodic version of N93 Lemma 3.1, l. 3084–3219)
+
+Fix $n\ge1$ and put
+$$\delta=\frac1{8n(n+1)},\qquad \eta=\frac{\pi\delta}{16e}.$$
+
+**Lemma B1 [proved].** Let $\tau>0$, $f\in EP^n_{\rm per}(\tau,\kappa)$ and $\kappa_1>\kappa$. There are closed intervals
+$I_1,\dots,I_n\subset\mathbb R$, each of length $2\delta/\tau$, such that
+$$\sum_{m\in\mathbb Z\setminus\bigcup_kI_k}|\hat f(m)|^2\le4(n+1)\,\eta^{-2n}\kappa_1^2 .$$
+
+*Proof.* *Step 0 (measurable choice; N93 l. 3094–3097 asserts this without detail).* For $s\in(0,\tau)$ the map
+$t\mapsto\|\sum_ka_k(s)f(\cdot+kt)\|$ is continuous (translation is continuous in $L^2(\mathbb T)$), so there is an open interval
+$U_s\ni s$ on which it is $<\kappa_1$. Countably many $U_{s_i}$ cover $(0,\tau)$ (Lindelöf). Put $b(t)=a(s_i)$ for the least $i$ with
+$t\in U_{s_i}$. Then $b:(0,\tau)\to\{|a|=1\}$ is Borel (countably many values, Borel level sets) and
+$\|\sum_kb_k(t)f(\cdot+kt)\|\le\kappa_1$ for all $t\in(0,\tau)$. Define
+$\rho^2(\lambda)=\frac1\tau\int_0^\tau|q_{b(t)}(e^{2\pi it\lambda})|^2dt$ ($\lambda\in\mathbb R$). By (1.1) and Tonelli,
+$$\sum_m|\hat f(m)|^2\rho^2(m)\le\kappa_1^2 .\tag{1.2}$$
+
+*Step 1 (small values of one polynomial).* Let $|a|=1$, $t>0$, $U=\{z\in\mathbb T:|q_a(z)|<\eta^n\}$ and
+$S(a,t)=\{\xi\in\mathbb R:e^{2\pi it\xi}\in U\}$. Claim: $S(a,t)\subset\bigcup_{i\le n}(J_i+\frac1t\mathbb Z)$ with intervals $J_i$ of length
+$\le\delta/t$. Indeed, $\sup_{\mathbb T}|q_a|\ge\|q_a\|_{L^2(\mathbb T)}=|a|=1>\eta^n$, so $U\ne\mathbb T$ is open and each component is an
+open arc $F$ with $|q_a|\le\eta^n$ on $F$. Let $n'\le n+1$ be the number of nonzero $a_k$. If $n'=1$, $|q_a|\equiv1$ and $U=\emptyset$.
+Otherwise Theorem 1.4 (applied to $q_a$ and $F$) gives $1\le\|q_a\|_W\le(\frac{16e}{\pi\mu(F)})^{n'-1}\eta^n\le(\frac{16e\eta}{\pi\mu(F)})^n$
+(as $n'-1\le n$ and $\frac{16e}{\pi\mu(F)}\ge1$), i.e. $\mu(F)\le\frac{16e\eta}\pi=\delta$. *Number of arcs:* $h(\theta)=|q_a(e^{2\pi i\theta})|^2-\eta^{2n}$
+is a real trigonometric polynomial of degree $\le n$, $h\not\equiv0$, so it has $\le2n$ zeros per period with multiplicity. Every
+component of $\{h<0\}$ has two endpoint slots, which are zeros of $h$; an endpoint shared by two components (or the single
+endpoint of $\mathbb T$ minus a point) is a local maximum of $h$ with value 0, hence a zero of multiplicity $\ge2$. So $2\cdot\#\{\text{components}\}\le2n$.
+Pulling back an arc $\{e^{2\pi i\theta}:\theta_1<\theta<\theta_2\}$ by $\xi\mapsto e^{2\pi it\xi}$ gives $J+\frac1t\mathbb Z$ with
+$J=(\theta_1/t,\theta_2/t)$, $|J|\le\delta/t$.
+
+*Step 2 (no $n+1$ separated points are simultaneously bad).* Let $\xi_1<\dots<\xi_{n+1}$ with $\xi_{j+1}-\xi_j\ge2\delta/\tau$, and let
+$G$ be the union of the $\frac{n(n+1)}2$ open intervals of length $4\delta/\tau$ centred at $\xi_{j''}-\xi_{j'}$, $j'<j''$; so
+$\mu(G)\le\frac{2\delta n(n+1)}\tau=\frac1{4\tau}$. If $t\in(\tau/2,\tau)$ and $\sum_j|q_{b(t)}(e^{2\pi it\xi_j})|^2<\eta^{2n}$, then all $\xi_j\in S(b(t),t)$;
+by Step 1 and pigeonhole two of them, $\xi_{j'}<\xi_{j''}$, lie in one $J_i+\frac1t\mathbb Z$: $|\xi_{j''}-\xi_{j'}-\frac kt|<\frac\delta t<\frac{2\delta}\tau$
+for some $k\in\mathbb Z$. As $\xi_{j''}-\xi_{j'}\ge\frac{2\delta}\tau$, $k\ge1$ and $\frac kt\in G$. By Lemma 2.1 with $\varepsilon=\tau/2$ ($t=\frac\tau2v$),
+$$\int_{\tau/2}^\tau\sum_{k\ge1}\chi_G(k/t)\,dt\le\frac\tau2\cdot4\cdot\frac\tau2\,\mu(G)\le\frac\tau4 ,$$
+so (Chebyshev) the set of such $t$ has measure $\le\tau/4$, and
+$$\sum_{j=1}^{n+1}\rho^2(\xi_j)\ge\frac1\tau\Bigl(\frac\tau2-\frac\tau4\Bigr)\eta^{2n}=\frac{\eta^{2n}}4 .\tag{1.3}$$
+
+*Step 3 (covering).* Let $S=\{\lambda\in\mathbb R:\rho^2(\lambda)<\frac{\eta^{2n}}{4(n+1)}\}$. By (1.3), $S$ contains no $n+1$ points with consecutive
+gaps $\ge h:=2\delta/\tau$. *Covering lemma:* such a set is covered by $n$ closed intervals of length $h$. (Induction on $n$; $n=0$: $S=\emptyset$.
+If $S\ne\emptyset$ it is bounded below, else it contains $n+1$ points with gaps $\ge h$. Let $s=\inf S$ and $S'=S\cap(s+h,\infty)$. If $S'$
+contained $n$ points $\zeta_1<\dots<\zeta_n$ with gaps $\ge h$, then $\zeta_1-h>s$ gives $\xi\in S$ with $\xi<\zeta_1-h$, and
+$\xi,\zeta_1,\dots,\zeta_n$ contradict the hypothesis. So $S'$ is covered by $n-1$ intervals, and $S\subset[s,s+h]\cup S'$.) Finally
+$\sum_{m\notin\bigcup I_k}|\hat f(m)|^2\le\sum_{m\notin S}|\hat f(m)|^2\le\frac{4(n+1)}{\eta^{2n}}\sum_m|\hat f(m)|^2\rho^2(m)\le4(n+1)\eta^{-2n}\kappa_1^2$ by (1.2). ∎
+
+### 1.2 Essential spectrum (periodic version of N93 l. 3221–3335)
+
+**Lemma B2 [proved].** Under the hypotheses of Lemma B1 there are $\lambda_1,\dots,\lambda_n\in\mathbb R$ with
+$$\sum_{m\in\mathbb Z}|\hat f(m)|^2\prod_{j=1}^n\theta_\tau(m-\lambda_j)^2\le K_1(n)^2\kappa_1^2,\qquad
+K_1(n)^2=\delta^{-2n}\bigl(4(n+1)(16e/\pi)^{2n}+1\bigr)\le(333\,n(n+1))^{2n}.$$
+
+*Proof.* Take $I_1,\dots,I_n$ from Lemma B1, let $\tilde I_k$ be the closed $\frac\delta\tau$-neighbourhood of $I_k$ (length $4\delta/\tau$),
+$\tilde S=\bigcup_k\tilde I_k$, $\tilde G=\tilde S-\tilde S$: $n^2$ intervals of length $8\delta/\tau$, so $\mu(\tilde G)\le8\delta n^2/\tau$, and
+$\tilde G=-\tilde G$. *Choice of $t_0$.* By Lemma 2.1 ($\varepsilon=\tau/2$), $\int_{\tau/2}^\tau\sum_{k\ne0}\chi_{\tilde G}(k/t)\,dt\le\tau^2\mu(\tilde G)\le8\delta n^2\tau$,
+so $\{t\in(\tau/2,\tau):\sum_{k\ne0}\chi_{\tilde G}(k/t)\ge2\}$ has measure $\le4\delta n^2\tau=\frac n{2(n+1)}\tau<\frac\tau2$. Pick $t_0\in(\tau/2,\tau)$
+outside it. By symmetry of $\tilde G$ the count $\sum_{k\ne0}\chi_{\tilde G}(k/t_0)$ is even, hence $0$. So **every progression
+$\xi+\frac1{t_0}\mathbb Z$ meets $\tilde S$ in at most one point.**
+
+*Factorization.* Let $a=a(t_0)$ (the hypothesis at $t_0$: $\sum_m|\hat f(m)|^2|q_a(e^{2\pi it_0m})|^2\le\kappa^2$), $q=q_a=\alpha\prod_{j=1}^d(z-z_j)$,
+$d=\deg q\le n$, $\alpha\ne0$. Put $\zeta_j=z_j/|z_j|$ ($\zeta_j=1$ if $z_j=0$), $P(z)=\prod_{j=1}^d(z-\zeta_j)$. For $z\in\mathbb T$ and $r=|z_j|$,
+$|z-\zeta_j|\le\frac2{1+r}|z-z_j|$ (with $c=\operatorname{Re}z\bar\zeta_j$, $\frac{2-2c}{1+r^2-2rc}$ has $c$-derivative $\frac{-2(1-r)^2}{(\cdot)^2}\le0$,
+so it is maximal at $c=-1$; for $z_j=0$ trivially). Since $1\le\sup_{\mathbb T}|q|\le|\alpha|\prod(1+|z_j|)$, we get $|P|\le2^d|q|$ on $\mathbb T$, hence
+$$\sum_m|\hat f(m)|^2|P(e^{2\pi it_0m})|^2\le4^d\kappa^2 .\tag{1.4}$$
+*Choice of $\lambda_j$.* Write $\zeta_j=e^{2\pi i\vartheta_j}$, $\Pi_j=\vartheta_j/t_0+\frac1{t_0}\mathbb Z$ (the real zeros of $P(e^{2\pi it_0\cdot})$ coming from
+$\zeta_j$). Let $\lambda_j$ be the point of $\Pi_j\cap\tilde S$ if it exists, else $\vartheta_j/t_0$; for $d<j\le n$ let $\lambda_j=0$. Then
+$|P(e^{2\pi it_0\lambda})|=\prod_{j\le d}2|\sin\pi t_0(\lambda-\lambda_j)|$. Let $\lambda\in\bigcup_kI_k$. Points of $\Pi_j$ within distance $\le\delta/\tau$ of
+$\lambda$ lie in $\tilde S$, and $\Pi_j\cap\tilde S\subset\{\lambda_j\}$; so $\operatorname{dist}(\lambda,\Pi_j)\ge\min(|\lambda-\lambda_j|,\delta/\tau)\ge\frac\delta\tau\theta_\tau(\lambda-\lambda_j)$
+(as $\delta<1$). With $\operatorname{dist}(t_0(\lambda-\lambda_j),\mathbb Z)=t_0\operatorname{dist}(\lambda,\Pi_j)$ and $t_0>\tau/2$:
+$|\sin\pi t_0(\lambda-\lambda_j)|\ge2t_0\frac\delta\tau\theta_\tau(\lambda-\lambda_j)\ge\delta\,\theta_\tau(\lambda-\lambda_j)$. As $\theta_\tau\le1$, $\delta<1$:
+$|P(e^{2\pi it_0\lambda})|\ge2^d\delta^n\prod_{j=1}^n\theta_\tau(\lambda-\lambda_j)$ on $\bigcup I_k$. By (1.4),
+$\sum_{m\in\bigcup I_k}|\hat f(m)|^2\prod_j\theta_\tau(m-\lambda_j)^2\le4^{-d}\delta^{-2n}4^d\kappa^2=\delta^{-2n}\kappa^2$. Off $\bigcup I_k$ use $\theta_\tau\le1$ and
+Lemma B1. Sum: $\le(4(n+1)\eta^{-2n}+\delta^{-2n})\kappa_1^2=K_1^2\kappa_1^2$. Bound: $4(n+1)(16e/\pi)^{2n}+1\le(4n+5)(16e/\pi)^{2n}$ and
+$(4n+5)^{1/2}\le3^n$, so $K_1\le(8\cdot3\cdot\frac{16e}\pi\,n(n+1))^n$, and $\frac{384e}\pi=332.3$. ∎
+
+(N93's bound $\{20(n+1)\}^{2n}$, l. 2940–2943 and l. 3332–3335, still holds: $333n(n+1)\le400(n+1)^2$.)
+
+### 1.3 Local approximation on the period (N93 Lemma 3.2 and §3.2, l. 3346–3480, for one interval)
+
+**Lemma B3 (N93 Lemma 3.2, re-proved) [proved].** Let $\lambda_1,\dots,\lambda_r\in\mathbb R$ (repetitions allowed), $r\ge1$,
+$D=\prod_{j=1}^r(\frac d{dx}-2\pi i\lambda_j)$, $J=[a,b]$, $\phi\in C^r(J)$, $D\phi=g$ on $J$. Then there is $u\in\ker D$ with
+$\sup_J|\phi-u|\le|J|^{r-1}\int_J|g|$.
+*Proof.* $R_\lambda h(x)=e^{2\pi i\lambda x}\int_a^xe^{-2\pi i\lambda s}h(s)ds$ satisfies $(\frac d{dx}-2\pi i\lambda)R_\lambda h=h$ and
+$\sup_J|R_\lambda h|\le\int_J|h|\le|J|\sup_J|h|$. The factors of $D$ commute, so $\varphi=R_{\lambda_1}\cdots R_{\lambda_r}g$ has $D\varphi=g$
+and $\sup_J|\varphi|\le|J|^{r-1}\int_J|g|$; put $u=\phi-\varphi\in\ker D$. ∎
+
+Here $\ker D$ = the quasi-polynomials $\sum_\nu P_\nu(x)e^{2\pi i\nu x}$, $\nu$ over the distinct $\lambda_j$, $\deg P_\nu<$ multiplicity of $\nu$
+($\dim=r$). N93 calls them exponential polynomials with spectrum $\lambda_1,\dots,\lambda_r$.
+
+**Lemma B4 [proved].** Let $0<\tau\le1$, $f\in L^2(\mathbb T)$, and $\lambda_1,\dots,\lambda_n$ as in Lemma B2, i.e.
+$\sum_m|\hat f(m)|^2\prod_j\theta_\tau(m-\lambda_j)^2\le K^2$. Let $D=\prod_{j=1}^n(\frac d{dx}-2\pi i\lambda_j)$. There is $u\in\ker D$ with
+$$\|f-u\|_{L^2(0,1)}\le(n+1)\Bigl(\frac{6\pi}\tau\Bigr)^nK .$$
+*Proof.* $W_k=(\lambda_k-\frac1\tau,\lambda_k+\frac1\tau)$, $\tilde W_k=(\lambda_k-\frac2\tau,\lambda_k+\frac2\tau)$, $E_0=\mathbb R\setminus\bigcup_kW_k$,
+$E_k=W_k\setminus\bigcup_{j<k}W_j$ ($k=1..n$): a partition of $\mathbb R$. $f_k=\sum_{m\in E_k\cap\mathbb Z}\hat f(m)e_m$, so $f=\sum_{k=0}^nf_k$,
+$\sum_k\|\hat f_k\prod_j\theta_\tau(\cdot-\lambda_j)\|_{\ell^2}^2\le K^2$. On $E_0$ every $|m-\lambda_j|\ge1/\tau$, so $\prod_j\theta_\tau=1$ and $\|f_0\|\le K$. For
+$k\ge1$, $f_k$ is a trigonometric polynomial ($E_k$ bounded). Let $D_k=\prod_{j:\lambda_j\in\tilde W_k}(\frac d{dx}-2\pi i\lambda_j)$ (the $\lambda_j$ in
+$\tilde W_k$ with their multiplicities in the list; order $n_k\ge1$ since $\lambda_k\in\tilde W_k$), $g_k=D_kf_k$,
+$\hat g_k(m)=\hat f_k(m)\prod_{\lambda_j\in\tilde W_k}2\pi i(m-\lambda_j)$. For $m\in W_k$: if $\lambda_j\in\tilde W_k$ then $|m-\lambda_j|<3/\tau$, hence
+$|m-\lambda_j|\le\frac3\tau\theta_\tau(m-\lambda_j)$; if $\lambda_j\notin\tilde W_k$ then $|m-\lambda_j|\ge1/\tau$, so $\theta_\tau(m-\lambda_j)=1$. Hence
+$\|g_k\|\le(\frac{6\pi}\tau)^{n_k}\|\hat f_k\prod_j\theta_\tau(\cdot-\lambda_j)\|\le(\frac{6\pi}\tau)^nK$ (as $\frac{6\pi}\tau\ge1$). Lemma B3 on $J=[0,1]$:
+$u_k\in\ker D_k$ with $\sup_{[0,1]}|f_k-u_k|\le\int_0^1|g_k|\le\|g_k\|$. $D_k$ divides $D$, so $\ker D_k\subset\ker D$ and $u=\sum_{k\ge1}u_k\in\ker D$.
+Then $\|f-u\|_{L^2(0,1)}\le\|f_0\|+\sum_{k\ge1}\sup_{[0,1]}|f_k-u_k|\le K+n(\frac{6\pi}\tau)^nK$. ∎
+
+(For one interval the maximal function of N93 l. 3441–3453 is unnecessary; this is the only change from N93 §3.2.)
+
+### 1.4 $L^2$ Turán lemma for quasi-polynomials (N93 Lemma 3.3, l. 3491–3519)
+
+**Lemma B5 [proved].** Let $\lambda_1,\dots,\lambda_n\in\mathbb R$ (repetitions allowed), $u\in\ker D$, $e\subset[0,1]$ measurable, $|e|>0$. Then
+(a) $\sup_{[0,1]}|u|\le(316/|e|)^{n-1}\sup_e|u|$, and (b) $\int_0^1|u|^2\le(632/|e|)^{2n-1}\int_e|u|^2$.
+
+*Proof.* (a) If the $\lambda_j$ are distinct this is Theorem 1.5 after the translation $t\mapsto t+\frac12$ (frequencies $2\pi\lambda_j$; fewer
+than $n$ nonzero terms only lower the exponent, and $316/|e|\ge1$). In general let $\nu_1,\dots,\nu_s$ be the distinct values,
+with multiplicities $m_i$, and $u=\sum_i\sum_{r<m_i}c_{i,r}x^re^{2\pi i\nu_ix}$. For $h>0$ let $\Delta_h$ be the forward difference
+quotient in $\nu$ and
+$e_{\nu,r,h}(x)=(2\pi i)^{-r}\Delta_h^r[e^{2\pi i\nu x}]=(2\pi i)^{-r}h^{-r}\sum_{l=0}^r(-1)^{r-l}\binom rle^{2\pi i(\nu+lh)x}
+=(2\pi i)^{-r}h^{-r}\int_{[0,h]^r}\partial_\nu^re^{2\pi i(\nu+s_1+\dots+s_r)x}ds$. Since $\partial_\nu^re^{2\pi i\nu x}=(2\pi ix)^re^{2\pi i\nu x}$ and
+$|\partial_\nu^{r+1}e^{2\pi i\nu x}|\le(2\pi)^{r+1}$ for $x\in[0,1]$, $|e_{\nu,r,h}(x)-x^re^{2\pi i\nu x}|\le rh\,2\pi$ on $[0,1]$. So
+$u_h=\sum_{i,r}c_{i,r}e_{\nu_i,r,h}\to u$ uniformly on $[0,1]$, and $u_h$ is an exponential polynomial with frequencies in
+$\{\nu_i+lh:0\le l<m_i\}$, which are $\le n$ distinct reals once $nh<\min_{i\ne i'}|\nu_i-\nu_{i'}|$. Apply the distinct case to $u_h$ and let $h\to0$
+($\sup_{[0,1]}$ and $\sup_e$ pass to the limit under uniform convergence).
+(b) (N93's proof, with constants.) $e'=\{x\in e:|u(x)|^2\le\frac2{|e|}\int_e|u|^2\}$ has $|e'|\ge|e|/2$ (Chebyshev). By (a) for $e'$:
+$\int_0^1|u|^2\le\sup_{[0,1]}|u|^2\le(\frac{632}{|e|})^{2n-2}\frac2{|e|}\int_e|u|^2\le(\frac{632}{|e|})^{2n-1}\int_e|u|^2$. ∎
+
+### 1.5 Proof of Theorem B
+
+Fix $\kappa_1>\kappa$. Lemma B2 gives $\lambda_1,\dots,\lambda_n$ with $K=K_1\kappa_1$; Lemma B4 gives $u\in\ker D$ with
+$\|f-u\|_{L^2(0,1)}\le\varepsilon_1:=(n+1)(6\pi/\tau)^nK_1\kappa_1$. Let $e=G\subset[0,1)$, $|e|=\gamma$. Since $\|u\|_{L^2(e)}\le\tilde\kappa+\varepsilon_1$,
+Lemma B5(b) and $(632/\gamma)^{n-1/2}\ge1$ give
+$$\|f\|\le\|u\|_{L^2(0,1)}+\varepsilon_1\le\Bigl(\frac{632}\gamma\Bigr)^{n-\frac12}(\tilde\kappa+2\varepsilon_1),\qquad
+\|f\|^2\le2\Bigl(\frac{632}\gamma\Bigr)^{2n-1}(\tilde\kappa^2+4\varepsilon_1^2).$$
+Let $\kappa_1\downarrow\kappa$. As $4(n+1)^2(6\pi/\tau)^{2n}K_1^2\ge1$, this is the first bound of Theorem B. *Constant.* With
+$K_1^2\le(8n(n+1))^{2n}(16e/\pi)^{2n}(4n+5)$ and $(632/\gamma)^{2n-1}\le\frac\gamma{632}(632/\gamma)^{2n}$:
+$$\|f\|^2\le\frac{8(n+1)^2(4n+5)\gamma}{632}\Bigl(\frac{632\cdot6\pi\cdot8\cdot\frac{16e}\pi\,n(n+1)}{\tau\gamma}\Bigr)^{2n}(\tilde\kappa^2+\kappa^2)
+\le\Bigl(\frac{2\cdot485376\,e\cdot2n^2}{\tau\gamma}\Bigr)^{2n}(\tilde\kappa^2+\kappa^2),$$
+using $\gamma\le1$, $8(n+1)^2(4n+5)/632\le4^n$ (true for $n=1$, and the left side grows by a factor $\le3.25$ per step) and
+$n(n+1)\le2n^2$. $1941504\,e=5.28\cdot10^6\le A''$. ∎
+
+**Remarks.** (1) Where N93's text needs repair (none affects the statement): l. 3138–3140 claims arcs of length $\le2\pi\delta$ from
+"the Turan lemma" with threshold $(\delta/4e)^n$; Theorem 1.4 as stated gives only normalized length $\le4\delta/\pi$, so we lowered the
+threshold to $\eta^n$, $\eta=\pi\delta/(16e)$ (the final constant $\{20(n+1)\}^{2n}$ survives). Typos: l. 3313 "$2t_0q(\frac\delta\tau)$" means
+$2t_0\frac\delta\tau$; l. 3322 "$\delta^{-2n}\kappa$" should be $\delta^{-2n}\kappa^2$; l. 3401 "$\|f_0\|^2\le\kappa'$" should be $\|f_0\|\le\kappa'$; l. 3474
+"$(4\pi)^{n_k}$" should be $(6\pi)^{n_k}$; l. 3595 "proved in §2" means §3.2. The measurable choice of $a_k(t)$ (l. 3094–3097) is made
+precise in Step 0. (2) The role of $\tau\le1$: only $6\pi/\tau\ge1$ is used. (3) Lemma B4 has an obvious many-interval version without the
+maximal function: for disjoint intervals $J$ of length $\ell\ge\tau$, $\sup_J|f_k-u_k^{(J)}|\le\ell^{n_k-1/2}\|g_k\|_{L^2(J)}$, and the squares sum over $J$.
+(4) N93's own route to l. 3863–3866 is the same chain (Lemma 3.1 → §3.2 → Lemma 3.3 on each white interval → (**)), so Theorem B
+is a faithful, complete version of what N93 asserts there.
+
+## 2. Theorem A, unconditional
+
+**Lemma B0 (shift step; N93 l. 3911–4073, re-proved) [proved].** Let $\Lambda\in\mathcal Z_R$, $E\subset\mathbb T$, $\mu=\mu(E)\in(0,1]$,
+$n=[8R/\mu]$, and let $\tau>0$ satisfy $(C_\tau)$: $\mu(E_t)\ge\mu/2$ for all $t\in(0,\tau)$, $E_t=\bigcap_{k=0}^n(E-kt)$. Then every
+$f\in L^2_\Lambda$ lies in $EP^n_{\rm per}(\tau,\kappa)$ with $\kappa^2=\frac{4(n+1)}\mu\int_E|f|^2$.
+
+*Proof.* (i) *Bad subspace.* For measurable $F$, $\mu(F)>0$: on $L^2_\Lambda$, $\int_F|g|^2=\mu(F)\|g\|^2+\langle Q_Fg,g\rangle$, where $Q_F$ has
+matrix $(\hat\chi_F(\lambda-\lambda'))_{\lambda\ne\lambda'}$ (zero diagonal), is self-adjoint ($\hat\chi_F(-r)=\overline{\hat\chi_F(r)}$) and Hilbert–Schmidt with
+$\|Q_F\|_{HS}^2=\sum_{r\ne0}N_\Lambda(r)|\hat\chi_F(r)|^2\le R(\mu(F)-\mu(F)^2)$ (Parseval). With eigenvalues $|\sigma_1|\ge|\sigma_2|\ge\dots$ and
+$n(F)=[4R(1-\mu(F))/\mu(F)]$: $(n(F)+1)\sigma_{n(F)+1}^2\le\|Q_F\|_{HS}^2$ gives $|\sigma_{n(F)+1}|\le\mu(F)/2$, so with $V_F$ the span of the first
+$n(F)$ eigenvectors, $\|g\|^2\le\frac2{\mu(F)}\int_F|g|^2$ for $g\in L^2_\Lambda\ominus V_F$ (N93 ($*$), l. 3970–4011). (ii) Fix $t\in(0,\tau)$. Then
+$n(E_t)\le[4R/\mu(E_t)]\le[8R/\mu]=n$; the linear map $a\mapsto(\langle\sum_ka_kf(\cdot+kt),v_i\rangle)_i$ from $\mathbb C^{n+1}$ to $\mathbb C^{\dim V_{E_t}}$ has a
+unit kernel vector $a$; $g=\sum_ka_kf(\cdot+kt)\in L^2_\Lambda\ominus V_{E_t}$. Since $E_t+kt\subset E$, $\int_{E_t}|f(\cdot+kt)|^2\le\int_E|f|^2$, and by
+Cauchy–Schwarz $\int_{E_t}|g|^2\le(n+1)\int_E|f|^2$. So $\|g\|^2\le\frac2{\mu(E_t)}(n+1)\int_E|f|^2\le\kappa^2$. ∎
+
+**Theorem A [proved, via Theorem B and Lemma B0].** Let $\Lambda\in\mathcal Z_R$, $E\subset\mathbb T$, $0<\mu=\mu(E)\le1$, $n=[8R/\mu]$, and let
+$\tau\in(0,1]$ satisfy $(C_\tau)$. Then for every $f\in L^2_\Lambda$, with $A''=5.3\cdot10^6$,
+$$\|f\|^2\le\Bigl(\frac{A''n^2}{\tau\mu}\Bigr)^{2n}\Bigl(1+\frac{4(n+1)}\mu\Bigr)\int_E|f|^2,\qquad
+\log C(E,\Lambda)\le2n\log\frac{A''n^2}{\tau_E\mu}+\log\Bigl(1+\frac{4(n+1)}\mu\Bigr).$$
+*Proof.* Lemma B0, then Theorem B with $G=E$, $\gamma=\mu$, $\tilde\kappa^2=\int_E|f|^2$. For the second form use $\tau=\tau_E$ ($(C_{\tau_E})$ holds,
+constructor_A §0). ∎
+
+(The restriction $\mu\le\frac{4R}{4R+1}$ of constructor_A's statement is not needed; for $\mu>\frac{4R}{4R+1}$ the bound $C\le2/\mu$ is better anyway.)
+
+### 2.1 Corollaries A1–A5, final status [all proved, via Theorem A]
+
+Constants: $A''=5.3\cdot10^6$, $A_1=32768A''\le1.8\cdot10^{11}$. In A1–A3, $\mu=\mu(E)$; if $\mu>\frac{4R}{4R+1}$ then $C(E,\Lambda)\le2/\mu$ by Lemma B0(i)
+with $V_E=0$, so assume $\mu\le\frac{4R}{4R+1}$, whence $n=[8R/\mu]\ge10$ and $1+\frac{4(n+1)}\mu\le1+\frac{36R}{\mu^2}$.
+
+**A1 (arcs) [proved].** If $E$ is an arc, $E_t\supset[a,a+\mu-nt]$, so $\tau_E\ge\frac\mu{2n}$ and
+$\log C(E,\Lambda)\le\frac{16R}\mu\log\frac{1024A''R^3}{\mu^5}+\log(1+\frac{36R}{\mu^2})$. (With constructor_A §2 and Mandelbrojt: $\beta^*_{\rm arc}=1$.)
+
+**A2 (arcs of length $\ge\ell$) [proved].** If $E$ is a disjoint union of arcs $[a_i,b_i]$ of lengths $\ge\ell$ (at most $\mu/\ell$ of them), then for
+$nt\le\ell/2$, $E\setminus E_t\subset\bigcup_i(b_i-nt,b_i]$ has measure $\le\frac\mu\ell nt\le\frac\mu2$; so $\tau_E\ge\frac\ell{2n}$ and
+$C(E,\Lambda)\le(\frac{2A''n^3}{\ell\mu})^{2n}(1+\frac{4(n+1)}\mu)$, $\log C\le\frac{16R}\mu\log\frac{1024A''R^3}{\mu^4\ell}+\log(1+\frac{36R}{\mu^2})$.
+
+**A3 ($K$ arcs) [proved].** If $E$ is a union of at most $K$ arcs:
+$\log C(E,\Lambda)\le\frac{32R}\mu\log\frac{A_1R^3K}{\mu^5}+\log\frac{A_1R}{\mu^2}$.
+*Proof.* Merge into $\le K$ disjoint arcs; $E'$ = those of length $\ge\frac\mu{2K}$; $\mu':=\mu(E')>\mu/2$; $C(E)\le C(E')$. If $\mu'>\frac{4R}{4R+1}$,
+$C(E')\le2/\mu'<4/\mu$. Else A2 with $\ell=\frac\mu{2K}$, $n'=[8R/\mu']\le\frac{16R}\mu$: $\frac{2A''n'^3}{\ell\mu'}\le\frac{32768A''R^3K}{\mu^5}$, $2n'\le\frac{32R}\mu$,
+$1+\frac{4(n'+1)}{\mu'}\le\frac{137R}{\mu^2}$. ∎
+
+**A4 (spectra of span $N$, every $E$) [proved].** If $\Lambda\in\mathcal Z_R$, $\Lambda\subset[a,a+N]$, $N\ge1$, then for every measurable $E$ with
+$\mu(E)=\mu>0$: $\log C(E,\Lambda)\le\frac{32R}\mu\log\frac{A_1R^3N}{\mu^5}+\log\frac{A_1R}{\mu^2}$.
+*Proof* (constructor_A's, checked). For $0\ne f\in L^2_\Lambda$, $P=|f|^2$ is a real trigonometric polynomial of degree $\le N$. If $P\equiv s$,
+$\|f\|^2/\int_E|f|^2=1/\mu$. Otherwise $s\mapsto\mu\{P\le s\}$ is continuous (level sets finite), so $F=\{P\le s\}$ with $\mu(F)=\mu$ exists, and
+$\int_E P\ge\int_FP$ (bathtub: $P>s$ on $E\setminus F$, $P\le s$ on $F\setminus E$, $\mu(E\setminus F)=\mu(F\setminus E)$). $\{P<s\}$ is open with at most $N$
+components (as in Step 1 of Lemma B1, $P-s$ having $\le2N$ zeros with multiplicity), so up to a finite set $F$ is a union of $\le N$ arcs, and
+$\|f\|^2/\int_E|f|^2\le C(F,\Lambda)\le$ the A3 bound with $K=N$. ∎
+
+**A5 (near-extremizers) [proved].** As in constructor_A Cor. A5 with $c=1/(64R)$: if $\|f\|^2\ge e^{\mu^{-\beta}}\int_E|f|^2$, $\beta>1$, $\mu\le\mu_0(R,\beta)$,
+then (i) $\operatorname{spec}f$ lies in no interval of length $N$ with $\log N\le c\mu^{1-\beta}$; (ii) $E$ has no subset of measure $\ge\mu/2$ that is a
+union of arcs of length $\ge\ell$ with $\log\frac1\ell\le c\mu^{1-\beta}$, in particular $E$ is not a union of $\le e^{c\mu^{1-\beta}}$ arcs; (iii)
+$\tau_E<e^{-c\mu^{1-\beta}}$. (Each bound above is $\le\frac12\mu^{-\beta}+O(\frac R\mu\log\frac R\mu)$ under the respective hypothesis.)
+
+So the ledger entries A3, A3a–A3d of NOTE §6 lose the condition (N93-P); they now rest on N93 Theorems 1.4, 1.5 and Lemma 2.1 only.

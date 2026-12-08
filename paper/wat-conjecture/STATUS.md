@@ -14,12 +14,14 @@
     only the identity) has a negative answer for the rotations ωz with ω ≠ 1. The paper says this in §1.1, and that rotations are
     the only exceptions.
   - No rate of decay is claimed in general. Rates are listed as open (§9).
-- Paper: `main.tex` / `main.pdf`, **12 pp.**, titled "The WAT conjecture for composition operators" (`main.tex` md5
-  c045b9bd289e06dec322ae5cc7604024, `main.pdf` md5 d29c7ab1d52c2e3bf102b13ecca8d554).
+- Paper: `main.tex` / `main.pdf`, **revision 1, 12 pp.**, titled "The WAT conjecture for composition operators".
+  - `main.tex` md5 6513adb26ac2bb355ad99d88e55bae03, `main.pdf` md5 24e420ded2d86535b487fb813b14fa59.
+  - The audited original was `main.tex` md5 c045b9bd289e06dec322ae5cc7604024 and `main.pdf` md5
+    d29c7ab1d52c2e3bf102b13ecca8d554. The changes are listed fix by fix in `REVISIONS.md`.
   - The author line is "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`). The PDF Author is "Curated by Paata Ivanisvili",
     and Creator and Producer are empty. hyperref is loaded with `hidelinks,hypertexnames=false`.
-  - Built with three pdflatex passes: no errors, no undefined references, no overfull boxes. There are three underfull boxes
-    (badness 1117, 2035, 1242). Auxiliary files removed.
+  - Built with three pdflatex passes: no errors, no warnings, no undefined references, no overfull boxes. There are three
+    underfull boxes in bibliography entries (badness 1117, 2035, 1242). Auxiliary files removed.
   - The only mention of companies or software agents is the required last line before the bibliography (unnumbered
     Acknowledgments subsection).
   - Structure:
@@ -37,7 +39,8 @@
 - Written from `targets/wat-conjecture/`: `NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`,
   `blind_reconstruction.md` (W1–W4), and the outputs in `code_A/`, `code_audit/`, `code_blind/`.
   - Required fixes:
-    - R4 (wording of Theorem 3): Theorem 5.4(a) states only the per-arc bound ψ_*(m|_{E∩K}) ≤ C_K m for compact K ⊂ O_>.
+    - R4 (wording of Theorem 3): Theorem 5.4(a) states only the bound ψ_*(m|_{E∩K}) ≤ C_K m for each compact K ⊂ O_>
+      (the "per-arc" bound of the task).
       Remark 5.5(i) says explicitly that local boundedness of the density on the target circle is false, with the automorphism
       example of the blind reconstruction (Remark 6.4 there): the density has an inverse square-root singularity at
       ψ(e^{iθ₊}), θ₊ = arccos a.
@@ -70,7 +73,7 @@ reconstruction W1–W4. "BEYOND" means beyond the verified list: these items nee
 |---|---|---|
 | §1.1 | Verbatim quotes of the WAT Conjecture [NS, §2], the sufficient condition [NS, p. 10 of the preprint], Shapiro's question [Na, problem 10] | from the sources (`data/pdf/P044.txt`; `data/pdf/W001/unsolvedbody_20080828.html`) |
 | §1.1 | Shapiro's question read literally fails for ωz, ω ≠ 1 | elementary (c_n = ωⁿ) |
-| §1.2 | Known results: [NS] Remark (c), Prop. 2.1, Prop. 3.1, Prop. 2.3, Cor. 2.4, Thm. 2.2; [Sh2] via [AK2, (1.2)]; [Shy], [AK1], [AK2] averaged rates; open-problem statements [Sh3, p. 137], [Sh4], [AK2, p. 2] | checked against `P044.txt`, the arXiv PDF of [AK2] and the web PDF of [Sh4]; [Sh3, p. 137] from the hostile audit (§6), not checked here |
+| §1.2 | Known results: [NS] Remark (c) (nontrivial rotations only), Prop. 2.1, Prop. 3.1, Prop. 2.3 (open set V), Cor. 2.4, Thm. 2.2; \widehat{φⁿ}(n) = φ′(0)ⁿ as a direct observation; [Sh2] ((C, α) means, see [Shy, §1]); mean squares from the proof of [NS, Thm. 2.2] (see [Shy, (2)], [AK2, (1.2)]); [Shy], [AK1], [AK2] averaged rates; open-problem statements [Sh3, p. 137], [Sh4], [AK2, p. 2] | checked against `P044.txt`, the arXiv PDF of [AK2], the web PDF of [Sh4] and the author-hosted offprint of [Sh3] (p. 137); wording corrected in revision 1 (audit 1 C-1 to C-4, C-6; audit 2 C1 to C4) |
 | Thm A | λ₀ ≪ m for every non-rotation; (b) WAT with symbol 0 | NEW as far as we can tell; verified (Main Theorem of the constructor; AUDIT.md) |
 | Thm A(a) | ∫ φⁿ ζ̄ⁿ g dm → 0 for every g ∈ L¹(m) | BEYOND (two lines from λ_g ≪ λ₀ ≪ m) |
 | Cor B | Shapiro's question: positive exactly for non-rotations | verified (N228 SOLVED); the treatment of unimodular constants is elementary |
@@ -83,11 +86,11 @@ reconstruction W1–W4. "BEYOND" means beyond the verified list: these items nee
 | Lemma 4.2 | Relative differentiability on Lusin–Egorov compacta | verified (constructor Lemma 2.2) |
 | Lemma 4.4 | Lower-Lipschitz criterion for f_*(m\|_K) ≪ m | verified (constructor Lemma 2.3; blind Lemma 5.3); the written covering argument (constant d/4) is BEYOND |
 | Thm 4.5 | ψ_*(m\|_{E_fin}) ≪ m for non-rotations | verified (constructor Thm 2) |
-| Remark 4.6 | (a) the setting of [NS, Prop. 2.3, Cor. 2.4]; (b) φ′ in the Nevanlinna class; (c) Blaschke products with Σ(1 − \|z_n\|)^a < ∞, a < 1/2: β < ∞ a.e. on E | statements from constructor Remark 2.5 (hostile R2); the written proofs, in particular β ≤ 8Σ_n(1 − \|z_n\|²)/\|ζ − z_n\|² in (c), are BEYOND |
+| Remark 4.6 | (a) the setting of [NS, Prop. 2.3, Cor. 2.4] (analytic continuation across an open set V); (b) φ′ in the Nevanlinna class; (c) Blaschke products with Σ(1 − \|z_n\|)^a < ∞, a < 1/2: β < ∞ a.e. on E | statements from constructor Remark 2.5 (hostile R2); the written proofs, in particular β ≤ 8Σ_n(1 − \|z_n\|²)/\|ζ − z_n\|² in (c), are BEYOND |
 | Lemma 5.1 | Near ζ₀ ∈ O_>, J > c > 1 on a lens G, so ψ = φ/z maps G into 𝔻 | verified (constructor Lemma 3.1) |
 | Lemma 5.2 | Explicit conformal map of 𝔻 onto the lens, extending across the arc; change of variables; nontangential approach | verified (blind Lemma 6.2); the written proof is BEYOND as worded |
 | Lemma 5.3 | Local Löwner lemma: m(E ∩ L′ ∩ ψ⁻¹(B)) ≤ M(L′)(1 + \|g(0)\|)/(1 − \|g(0)\|) m(B) | NEW as far as we can tell (local form of a classical argument); verified (constructor Lemma 3.2; blind §1.1) |
-| Thm 5.4 | (a) per-arc bound for compact K ⊂ O_>; (b) ψ_*(m\|_{E∩O_>}) ≪ m | verified with the R4 wording (constructor Thm 3; blind W4) |
+| Thm 5.4 | (a) bound ψ_*(m\|_{E∩K}) ≤ C_K m for each compact K ⊂ O_>; (b) ψ_*(m\|_{E∩O_>}) ≪ m | verified with the R4 wording (constructor Thm 3; blind W4) |
 | Remark 5.5 | (i) target-side local boundedness is false (automorphism, inverse square-root singularity); (ii) constants may be large | (i) from the blind reconstruction (Remark 6.4 there, with its numerics); the explicit formulas for β and dβ/dθ are BEYOND as written |
 | Remark 5.6 | φ(0) = 0: β ≥ 1 + (1 − \|φ′(0)\|)/(1 + \|φ′(0)\|), λ₀ ≤ (1 + \|φ′(0)\|)/(1 − \|φ′(0)\|) m | R1 (hostile); known in substance |
 | Remark 6.1 | Non-rotation hypothesis used only in Lemma 4.1 | verified (constructor Remark 4.1) |
@@ -96,13 +99,16 @@ reconstruction W1–W4. "BEYOND" means beyond the verified list: these items nee
 | Example 7.2 | (a) φ(0) = 0; (b) S_w: β = 2w/\|1 − ζ\|² off 1, β(1) = ∞, so exponential decay for w > 2, and {β ≤ 1} ≠ ∅ for w ≤ 2; [Sh4] proves O(n^{−1/2}) for w = 1 | (b) BEYOND; the [Sh4] statement checked against the web PDF |
 | Prop 7.3 | Lacunary products: exact formula c_n = (∏_{k>K} a_k)ⁿ[zⁿ]P_Kⁿ and \|c_n\| ≤ e^{−N_K τ_K}; β ≥ sup_k N_k(1 − a_k)/(1 + a_k) | coefficient bound verified (constructor Prop 5.1: new, elementary); the convergence argument and the β bound are BEYOND |
 | Remark 7.4 | The bounds of Prop 7.3 tend to 0 only if sup_k N_k(1 − a_k) = ∞, and then β ≡ ∞ and Prop 7.1 gives exponential decay | BEYOND (new observation; it limits the interest of Prop 7.3) |
-| Example 7.5 | B = ∏ M_{s_k}(z^{2^k}), s_k = 1 − 1/k²: inner, zeros dense on 𝕋, \|c_n\| ≤ exp(−n/(2 log₂(2n))) | verified (constructor Example 5.1′); the facts β ≡ ∞, E_fin = ∅, λ₀ ≤ Cm and exponential decay are BEYOND |
+| Example 7.5 | B = ∏ M_{s_k}(z^{2^k}), s_k = 1 − 1/k²: a Blaschke product (inner by Jensen's inequality, with no singular inner factor), zeros dense on 𝕋, \|c_n\| ≤ exp(−n/(2 log₂(2n))) | verified (constructor Example 5.1′); the facts β ≡ ∞, E_fin = ∅, λ₀ ≤ Cm and exponential decay are BEYOND; the sentence proving that the singular inner factor is trivial was added in revision 1 (audit 2 M1, its text) |
 | Remark 7.6 | Expected rates near critical points (n^{−1/2}; n^{−1/3} for S₂) | heuristic, tagged "We do not prove these rates"; numerics in Appendix A |
 | Prop 8.1 | (a) \|Θ\| < 1; (b) Σc_n wⁿ = 1/(1 − Θ); (c) Clark measure σ = λ̄₀ + ρ, ρ ≪ m, σ̂(n) = c_n; (d) σ Rajchman ⟺ c_n → 0, σ ≪ m ⟺ λ₀ ≪ m; Θ never inner for non-rotations | (b) KNOWN (Lagrange inversion); (a), (c), (d) verified (constructor Prop 5.2); the proof of (a) via the Schwarz lemma and the written proof that Θ is not inner are BEYOND as written |
-| §9 | Open questions (1)–(3); φ_t(z) = z(z + t)/(1 + tz) has c_n = tⁿ; Shayya's torus conjecture for d = 1 follows from Prop 6.2 | the example is elementary ([NS, Prop. 2.1]); the d = 1 reduction is BEYOND (the formulation of Shayya's conjecture is taken from the abstract of [AK2], not from [Shy]) |
+| §9 | Open questions (1)–(3); φ_t(z) = z(z + t)/(1 + tz) has c_n = tⁿ; Shayya's torus conjecture for d = 1 follows from Prop 6.2 | the example is elementary ([NS, Prop. 2.1]); the d = 1 reduction is BEYOND; both paper audits checked the formulation of Shayya's conjecture against [Shy] itself (p. 3638) |
 | Appendix A | Table 1, the S_w values (Laguerre closed form, DLMF 18.12.13), exact and histogram densities, automorphism blow-up, Clark identity | evidence only; numbers copied from the outputs in `code/` |
 
 ## Statements beyond the verified list (each needs a check by the paper audits)
+Both paper audits checked all 13 items line by line and found them correct (audit 1 §B, audit 2 §3). The one exception is the
+claim in Example 7.5 that B is a Blaschke product: its proof was incomplete and is completed in revision 1 (audit 2 M1). The
+wording of items 4 and 12 was made more precise by the optional fixes 19 and 18 of `REVISIONS.md`.
 1. Theorem A(a) and Lemma 3.1 and Proposition 3.3(iii)–(iv) in the weighted form, with arbitrary g ∈ L¹(m).
 2. Proposition 6.2: for an integer ν ≥ 1 and φ not of the form cz^ν, (ψ_ν)_*(m|_E) ≪ m and [z^{νn−k}]φⁿ → 0. The proof lists the
    changes: the critical set {β = ν} (Lusin–Privalov applied to zφ′ − νφ = z^{ν+1}(φ/z^ν)′), and the lens on {β > ν}, where
@@ -114,7 +120,9 @@ reconstruction W1–W4. "BEYOND" means beyond the verified list: these items nee
    β ≥ sup_k N_k(1 − a_k)/(1 + a_k).
 6. Remark 7.4: n τ_K ≤ 2 sup_k N_k(1 − a_k) for n < N_{K+1}, so the bounds of Proposition 7.3 tend to 0 only when β ≡ ∞, in which
    case Proposition 7.1 gives a better rate.
-7. Example 7.5: β ≥ 2^{k−1}/k², hence β ≡ ∞ and E_fin = ∅; λ₀ ≤ Cm by Theorem 5.4(a) with K = 𝕋; exponential decay.
+7. Example 7.5: β ≥ 2^{k−1}/k², hence β ≡ ∞ and E_fin = ∅; λ₀ ≤ Cm by Theorem 5.4(a) with K = 𝕋; exponential decay. Since
+   revision 1 the example also proves that the singular inner factor of B is trivial: it is that of R_K = B/P_K, so its modulus
+   at 0 is at least R_K(0) → 1 (audit 2 M1).
 8. Remark 4.6, the written proofs: (a) 1 − |φ(rζ)| ≤ (1 − r) max|φ′|; (b) radial limits of φ′ in the Nevanlinna class via (F1),
    (F3); (c) β ≤ 8Σ_n(1 − |z_n|²)/|ζ − z_n|² (from 1 − ∏x_n ≤ Σ(1 − x_n) and |1 − z̄_n rζ| ≥ ½|ζ − z_n|), and the integrability
    of Σ^a for a < 1/2.
@@ -142,8 +150,15 @@ Twenty-four items. Bibliographic data was checked on Crossref (DOIs as printed),
   621–630 of [BH] are from the reference list of [NS] (Crossref gives only the first page).
 - [Sh4]: checked against the PDF on the author's web page (dated February 9, 2012): "Open Problem [2, page 8]: If φ is not a
   rotation, do the diagonals of [Cφ] converge to zero?" and "Conclusion: d_n(φ) = O(1/√n)" for the unit singular function.
-- [Sh3, p. 137]: the restatement of the conjecture as open is taken from the hostile audit (§6); the publisher's site blocked
-  access, so it was not checked here.
+- [Sh3, p. 137]: checked for revision 1 against the publisher's free offprint on the author's web page, which carries the
+  published pagination 117–139 (PDF kept in /tmp only). P. 137 reads: "I conjecture that in this result the requirement that ϕ
+  fix the origin can be dropped, i.e., that every composition operator not induced by a (non-identity) rotation is weakly
+  asymptotically Toeplitz, with "weak asymptotic symbol" equal to zero. This proble[m], too, appears to be open." Paper audit 2
+  (§4) made the same check.
+- [Sh2] and [Shy]: the descriptions in §1.2 follow the two paper audits. Audit 2 checked [Sh2] against the author-hosted PDF
+  (Theorem 4: strong convergence of (C, α) means; nothing on mean squares). Both audits checked [Shy] against the full text:
+  §1 describes [Sh2], (2) is the mean-square statement credited to [NS], (3) is the block-average bound, and the torus
+  conjecture is on p. 3638.
 - [ABR]: 1.17, Theorem 6.13(b), Corollary 6.15, Theorem 6.39 and Theorem 6.42 were checked against the authors' freely
   available PDF of the second edition (version of 17 July 2020).
 - [Ge]: formula (2.1.4) checked against arXiv:1609.05988 (PDF kept in /tmp only).
@@ -151,7 +166,11 @@ Twenty-four items. Bibliographic data was checked on Crossref (DOIs as printed),
 - [Sa]: zbMATH 1148.47001 (Univ. Málaga, 2007, pp. 85–136). [Pr]: zbMATH 0073.06501 (2nd ed., Deutscher Verlag der
   Wissenschaften, 1956). [Fo]: zbMATH 0924.28001 (2nd ed., Wiley, 1999). [CL]: Cambridge Tracts 56, 1966 (zbMATH).
   [CM]: CRC Press, 1995 (zbMATH). [Ka]: 3rd ed., Cambridge, 2004 (zbMATH).
-- Theorem numbers **not checked against the books** (taken from citing works, course notes or tables of contents):
+- Theorem numbers **not checked against the books** by the writer. Both paper audits found each of them corroborated by
+  independent sources (audit 1 §D, audit 2 §4); audit 2 checked the chapters of [Sh1] against the publisher's table of contents,
+  and audit 1 against the review MR 94k:47049. Neither audit asks for neutral wording. Since revision 1, the (F5) parenthesis says
+  that [Fo, Theorem 2.33] holds on any finite measure space. The writer's original sources were citing works, course notes and
+  tables of contents:
   [CM, Theorem 2.44] (Julia–Carathéodory); [Sh1, Ch. 4] (Julia–Carathéodory) and [Sh1, Ch. 1] (Littlewood; the chapter title
   was checked on Crossref); [Po, Proposition 4.15] (Löwner's lemma; the paper says "see", and proves the local version it uses);
   [Fo, Theorem 2.33] (Egorov) and [Fo, Exercise 2.44] (Lusin); [CL, p. 146] (Lusin–Privalov; from a citing paper and the
@@ -172,7 +191,28 @@ are single-threaded (`OMP_NUM_THREADS=1`) and write only to standard output. The
 - `prop51_check.py` → `prop51_check_out.txt`: rerun for this paper (0.6 s); output identical.
 - `genfun_decay.py` → `genfun_decay_out.txt`: the identity of Proposition 8.1(b) for φ = M_{0.6}(z²M_{0.3}(z)).
 
+## Audit record
+- Paper audit 1 (`AUDIT_paper_1.md`, 2026-12-08), on `main.tex` c045b9bd289e06dec322ae5cc7604024: **PASS WITH FIXES**.
+  - No mathematical or scope problem.
+  - Twelve required fixes: six citation fixes (C-1 to C-6) and six presentation fixes (P-1 to P-6).
+  - Six optional suggestions (O-1 to O-6).
+- Paper audit 2 (`AUDIT_paper_2.md`, 2026-12-08), on the same files: **PASS WITH FIXES**.
+  - Five required fixes: M1 (Example 7.5: "Blaschke product" claimed, only "inner" proved; a side claim) and C1 to C4
+    (citations).
+  - Three optional suggestions (P1 to P3).
+- Revision 1 (`REVISIONS.md`, 2026-12-08):
+  - Every required fix of both audits is applied, with the auditors' replacement texts, merged where both audits address the
+    same passage: C-1/C2, C-2/C1, C-3/C3 and C-4/C4.
+  - C-6 is settled by verifying [Sh3, p. 137] (no change of text).
+  - M1 keeps "Blaschke product" and adds audit 2's proof that there is no singular inner factor; this also settles P-3.
+  - Optional suggestions taken, all wording only: audit 1 O-1 and O-3, audit 2 P2 and P3 (audit 2 P1 is audit 1 P-1). Audit 1
+    O-6 is done in this file.
+  - Optional suggestions not taken: audit 1 O-2 (new statement), O-4 (citation change, not needed after audit 2's check of
+    [AK1]) and O-5 (cosmetic).
+  - The theorem statements, numbering and page count are unchanged.
+
 ## Status
-**Awaiting paper audits.** Written 2026-12-08 against `AUDIT.md` (N166 and N228 SOLVED). All required fixes (R1–R4) are applied.
-Nothing in the verified list was weakened except by the required rewording of Theorem 3 (now Theorem 5.4(a), per arc). The items
-beyond the verified list are numbered above.
+**Awaiting confirmation of revision 1 by both paper auditors.** Revision 1 was written on 2026-12-08 against `AUDIT_paper_1.md`
+and `AUDIT_paper_2.md`; the original was written against `AUDIT.md` (N166 and N228 SOLVED), with all verified fixes (R1–R4).
+Nothing in the verified list was weakened except by the required rewording of Theorem 3 (now Theorem 5.4(a), per compact set).
+The paper is not final.

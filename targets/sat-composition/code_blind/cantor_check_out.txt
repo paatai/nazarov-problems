@@ -1,0 +1,19 @@
+depth 5: 32 arcs, m(E) = 0.25781, smallest gap 3.07e-03 rad
+
+cA = 0.02: beta on E has min 0.190; m(E cap {beta<1}) = 0.21124; predicted lim ||T_n 1||^2 = m(E cap {beta>1}) = 0.04658
+  n=   256  ||T_n 1||^2 = 0.05675   (off-E mass 2.7e-05)
+  n=  1024  ||T_n 1||^2 = 0.04613   (off-E mass 1.2e-18)
+  n=  4096  ||T_n 1||^2 = 0.04649   (off-E mass 5.2e-72)
+  n= 16384  ||T_n 1||^2 = 0.04663   (off-E mass 1.8e-285)
+
+cA = 0.1: beta on E has min 0.948; m(E cap {beta<1}) = 0.01093; predicted lim ||T_n 1||^2 = m(E cap {beta>1}) = 0.24688
+  n=   256  ||T_n 1||^2 = 0.23682   (off-E mass 4.3e-23)
+  n=  1024  ||T_n 1||^2 = 0.24584   (off-E mass 8.5e-90)
+  n=  4096  ||T_n 1||^2 = 0.24721   (off-E mass 0.0e+00)
+  n= 16384  ||T_n 1||^2 = 0.24622   (off-E mass 0.0e+00)
+
+cA = 0.5: beta on E has min 4.741; m(E cap {beta<1}) = 0.00000; predicted lim ||T_n 1||^2 = m(E cap {beta>1}) = 0.25781
+  n=   256  ||T_n 1||^2 = 0.25781   (off-E mass 4.9e-112)
+  n=  1024  ||T_n 1||^2 = 0.25781   (off-E mass 0.0e+00)
+  n=  4096  ||T_n 1||^2 = 0.25781   (off-E mass 0.0e+00)
+  n= 16384  ||T_n 1||^2 = 0.25781   (off-E mass 0.0e+00)
