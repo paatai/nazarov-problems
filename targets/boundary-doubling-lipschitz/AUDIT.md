@@ -60,4 +60,5 @@ domains (with a compactness Lemma K uniform over L-Lipschitz epigraphs); example
 G.3 (curved perturbations of polyhedral cones, any d, L; modulo Hoffman's classical error bound), G.4 (cones in ℝ³ over curvilinear polygons with
 C^{1,Dini} sides), G.5 [sketch]. Constructor A's star-shapedness heuristic [failed]: paper audit 1 is right. Novelty claimed: F, F.2 and G (m ≥ 1) new as
 far as we can tell (modest); F′ and G (m = 0) known in substance. Open: general Lipschitz/C¹ domains in d ≥ 3; ML2 (log-spirals); quantitative version.
-Launched: hostile audit B (`audit_hostile_B.md`) and blind reconstruction B, level 1 (`blind_reconstruction_B.md`).
+Launched 15:13 PT: hostile audit B (bc-408dbafc…, `audit_hostile_B.md`) and blind reconstruction B, level 1 (bc-b239ae13…, `blind_reconstruction_B.md`;
+blind to constructor B and to paper audit 1's fix R3).

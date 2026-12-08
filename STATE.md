@@ -438,7 +438,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   constructor B on ML1 = Problem 2 in full
   (targets/boundary-doubling-lipschitz/constructor_B.md; bc-0566d05d…; done 15:10 PT: Theorem F = ML1 positive, N(ρ) ≤ (1 + 34(1+L²)β)N(2ρ) for
   β ≤ 1/(68(1+L²)), constants depending only on L; Theorem G: S(h) < ∞ for stratified uniformly Dini-conical domains (twisting cones, curved
-  polyhedral cones, ℝ³ cones over curvilinear polygons); hostile B and blind B launched); if verified, paper v2.
+  polyhedral cones, ℝ³ cones over curvilinear polygons); hostile B (bc-408dbafc…) and blind B (bc-b239ae13…) running); if verified, paper v2.
 - The remaining untargeted open problems are rated low tractability or are verification tasks of claimed 2026 preprints (UNCLEAR: N084,
   N097, N098, N143, N145, N153), which are not targets. (Written before the deadline extension; the 12:45 PT time box stands, and promising
   results can get a constructor B.)
