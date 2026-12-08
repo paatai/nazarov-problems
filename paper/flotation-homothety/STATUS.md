@@ -153,7 +153,8 @@ Lemma 4.2(iv)–(v) with Remark 4.3, and "Lemma 4" is Lemma 3.3.
 - **Blind G1 note** ("the parenthetical needs λ ∈ (0, 1)"): Proposition 2.4 states "K^D = λK if and only if λ < 1 and …".
 - **Hostile note on constructor §7** (the ℓ_p/ℓ_q curves have neither corners nor segments; suggested wording):
   - §1.6 and §6.5 say that the results say nothing about solutions whose normalised support functions are not precompact
-    in C², nor about non-elliptic solutions that converge in C² to an ellipse.
+    in C², nor about non-elliptic solutions that converge in C² to an ellipse. Since revision 1 (audit 1, Fix D, and
+    audit 2, Fix 3), §6.5 says that the last case would be excluded by a positive answer to Problem 6.3 with m = 2.
   - The constructor's "corner ↔ flat piece" degeneration and "only remaining room" are not used.
   - See flagged item 12 for the description of the ℓ_p/ℓ_q curves.
 
@@ -211,8 +212,9 @@ beyond that list; these items are flagged in the next section.
      ‖h_K − h_E‖_{C^m} < η.
    - Proof: Arzelà–Ascoli and Theorem 1.1. C²_+ limits are not needed, by R2.
    - The John-position remark after it (r = 1, R = √2) uses John's theorem without a citation.
-   - The paragraph after Problem 6.3 (a positive answer would give rigidity in these classes after a linear change of
-     variables) is an unproved implication, worded as "would show".
+   - The paragraph after Problem 6.3 says that a positive answer would give rigidity in these classes after a linear
+     change of variables. In version 1 this was an unproved implication, worded as "would show". Revision 1 (audit 1,
+     Fix E) adds the auditor's proof after it; the writer checked it (`REVISIONS.md`, change 4).
 6. **Example 4.5 (written verification).**
    - With g supported in [π/8, 3π/8], h_1 = 1 + εg, the completed radial function ρ is C^∞.
    - u = 1/ρ satisfies (u + u'')(φ_1(s)) = ρ_1³/(𝗋_1h_1³) > 0 on [0, π/2] and u + u'' = 𝗋_1(· − π/2) on [π/2, π]. So
@@ -232,8 +234,10 @@ beyond that list; these items are flagged in the next section.
 9. **§6.4 (numerics).**
    - The body of `code/test_radon.py` has h_1 = 1 + 0.05 sin⁴(2s)(1 + 0.7 cos 2s). This h_1 − 1 is not compactly supported
      in (0, π/2) as in Example 4.5.
-   - The paper says only that h_1 − 1 vanishes to fourth order at 0 and π/2 instead of near them. By the writer's count the
-     completed body then has a C³ support function, enough for Lemma 4.2; the paper does not state this.
+   - Version 1 said only that h_1 − 1 vanishes to fourth order at 0 and π/2 instead of near them. Revision 1 (audit 1,
+     Fix B) adds the expansions of the two expressions for h_K at the junctions, up to O(t⁶): 1 + 1.36t⁴ and 1 − 0.24t⁴
+     near 0, and 1 + 0.24t⁴ and 1 − 1.36t⁴ near π/2. It also says that h_K is C³ but not C⁴, which suffices for
+     Lemmas 3.3 and 4.2. Both audits confirmed the C³ count, and the writer checked the expansions with sympy.
    - Every number quoted is copied from `code/test_radon_output.txt`: min 𝗋_1 ≈ 0.0817; 23 grid angles; 2.2·10⁻¹⁶, 2.2·10⁻¹⁵,
      1.0·10⁻¹⁰; k ∈ [0.157, 10.49] at 200 points; max|Ψ_2 − Ψ_2∘ψ| = 1.11; the values at θ = 0.3.
    - The methods are read from `code/geom.py`: Brent's method, 48-point Gauss–Legendre quadrature, and central
@@ -260,6 +264,9 @@ beyond that list; these items are flagged in the next section.
       meet" is the writer's computation, not taken from [MS]. Near (1, 0) the ℓ_p arc is
       ξ_1 = (1 − |ξ_2|^p)^{1/p} ≈ 1 − |ξ_2|^p/p, whose curvature tends to 0 if p > 2 and to ∞ if p < 2.
     - The hostile's parenthetical ("curvature 0 at one point and ∞ at its conjugate") is imprecise and was not used.
+    - Revision 1 (audit 1, Fix C) rewrote the sentence that introduces these examples. It no longer suggests that
+      non-C² limits of solutions are known to exist; the examples are now offered as Radon bodies without C² support
+      functions.
 13. **Zawalski citations** (numbering of arXiv:2507.11850v1).
     - §3.3: the rescaled floating bodies converge to (IK)*; the paper says "showed", since the text says "It is not
       difficult to see" and gives a short argument.
@@ -271,6 +278,8 @@ beyond that list; these items are flagged in the next section.
       Leipz. Ber. 68, 123–128 (1916). That record's review (by Blaschke) describes the curves invariant under polarity in
       a circle composed with a right-angle rotation.
     - [MS] cites the paper as "… ebener Kurven", 68 (1916), 23–28, and Zawalski as "… ebener Kurven", 68 (1916), 131–134.
+    - Audit 1 resolved the conflict in favour of the paper's entry. JFM 46.1111.01 places Blaschke's paper in the same
+      volume at pp. 129–136, and the record of the Saxon Academy archive gives pp. 123–128.
     - The paper itself was not read. Remark 2.8(iii) and Example 4.5 rely on the JFM review and on [MS].
     - [MS] (arXiv source, line 359) states that Radon constructed the norms for which normality is symmetric and proved
       that his construction gives all of them. It adds that Birkhoff and Day (the cited [Day]) gave later constructions,
