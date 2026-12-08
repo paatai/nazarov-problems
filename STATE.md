@@ -328,7 +328,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Eighteenth wave (launched 2026-12-08 06:45 PT; constructors time-boxed ~3 h)
 - reflectionless-products (P111-Q2 / N060): constructor A done (07:29 PT; unaudited): reduction to 1D; two-weight lattices and an explicit non-equally-spaced
   3-periodic family of hyperplanes are reflectionless; (N+1)-dim families of N-periodic configurations (no finite list); finite measures rigid. (JNRT only
-  list examples; the completeness 'conjecture' was the catalogue's inference.) Hostile (bc-bedde563…), blind (bc-9067f3a7…): running.
+  list examples; the completeness 'conjecture' was the catalogue's inference.) Blind (07:55 PT): H1–H7 VALID (rigidity even without the moment
+  condition). Hostile (bc-bedde563…): running.
 - flotation-homothety (P144-Q1 / N123): constructor A done (07:18 PT; unaudited): no counterexample; Theorem 9 — C² limits (C²_+) of symmetric solutions
   with D → 1/2 are ellipses, so the continuation route fails (obstruction k(x) = k(x*), k(x)k(x*) = c^{−4}); gap: Lemma L* (local rigidity uniform in D).
   Hostile (07:47 PT): no gap; Theorem 9 valid (Lemma 8 unnecessary); fixes F1–F3; Thm 9 / Cor. 10 new AFAWCT (Prop. 2 = Zawalski 2025; cite Meyer–Reisner,

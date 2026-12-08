@@ -612,35 +612,3 @@ minimum, not the average, of the cut energy.
 which is polynomial in t_i along the sequence; this suffices (Theorem 6.2), at the price of the
 exponent a₁ = a₀/(1+s−a₀) instead of a₀.
 
-## 11. Strongest proved statement and the remaining gap
-
-**Strongest proved statement (audit pending).** Let d ≥ 3, 1 < s < 2, Λ > 0. There are
-a₁ = a₁(s) > 0 and λ = λ(s) < ∞ (explicit, §§4–6) such that every Λ-nice reflectionless measure µ for
-the s-Riesz transform in R^d satisfies, for all p ∈ R^d, ρ₀ > 0 and R ≥ ρ₀,
-
-  µ(B̄(p,R)) ≥ (D(p,ρ₀)/(λΛ))^{a₁} (R/ρ₀)^{a₁} µ(B̄(p,ρ₀)).
-
-Hence (P_{a₁}) and (U) hold for s ∈ (1,2); for d = 3 this covers the whole range s ∈ (1,d−1) of
-Question 10.4, with a tiny exponent instead of s/2 + ε. The core new ingredient is the cut lemma
-(Lemma 2.1), which proves constructor_A.md's Light Annulus Lemma for s ∈ (1,2) with η₀, C_* depending
-only on s. For s = 2: growth ≥ exp(c√log R) for all large R (Theorem 7.3). For s > 2: only a
-D-dependent LAL (Theorem 7.5), which gives no growth.
-
-**Smallest missing lemma for s ≥ 2 (Uniform Cut Energy Lemma, UCE).** There are η, c, C > 0
-depending on (d, s, Λ) such that for every Λ-nice reflectionless µ for R^s, p ∈ R^d, ρ > 0, λ ≥ 16
-with µ(A) ≤ ηµ(B̄(p,ρ)), A := B̄(p,λρ/2)∖B̄(p,ρ), the set
-  {t ∈ [2ρ,4ρ] : Y_{µ|A}(t) ≤ C ρ^{−s} µ(B̄(p,ρ))²}
-has measure ≥ cρ. UCE + Proposition 3.1 (with (7.1) for s ≥ 2; the set G is then taken inside the
-good set, as in §4) gives LAL with η₀ = η₀(η, c, C, s), and then §§5–6 apply verbatim: (P_a) and (U)
-for all s ∈ (1, d−1). (For s = 2 Lemma 7.1 gives UCE with C ≍ log(Λ/D), which is what produces
-Theorem 7.3; a power needs C uniform.)
- Evidence for: UCE holds for every finite measure when s < 2 (Lemma 2.1), and for s ≥ 2 the only
- counterexamples among general Λ-nice measures are radially filamentary (sharpness examples of
- Lemmas 7.1, 7.4; §7.4). A finite filament cannot be in equilibrium on its own (its two halves
- repel with force ≍ σ²w^{2−s}, so its outer end must be capped by mass further out), and an infinite
- radial filament already gives linear growth µ(B(p,R)) ≳ σR. Flat measures satisfy UCE vacuously.
- Evidence against / difficulty: the filament cost is intrinsic to every test field equal to x − m on
- the core (§7.4), so UCE needs input from the reflectionless condition at the filament scale (a
- statement that dense 1-dimensional structures of a reflectionless measure must spread out); weak
- porosity [JN2, Prop. 9.2] and the isolated-cluster results (constructor_A.md §§4–5) do not give this,
- since filaments are heavy around their own points.
