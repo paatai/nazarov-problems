@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 14:29 PT (= 22:29 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 14:32 PT (= 22:32 UTC; hour ~67 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -559,8 +559,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…; done 14:20 PT: Θ certified to occur with positive probability, computer-assisted
   (Arb, degree-199 real polynomial; answers [Iva1, Q12.4] negatively; NSV Q12.5 open); hostile B (bc-33e62bb2…) and independent re-certification
   (bc-836236c1…) running); N210 (NM)
-  (saw-maximal-paths constructor_C.md; bc-3bc2e83c…). Still queued: N069 Statement B on a subregion; N080 Problem DL.
+  (saw-maximal-paths constructor_C.md; bc-3bc2e83c…). Launched 14:35 PT (checkpoint): N069 Statement B on a subregion of Ω / certified barrier
+  (sphere-skeletons constructor_C.md; bc-6e5ace54…); N080 Problem DL (rademacher-exponent constructor_B.md; bc-51bfe3e7…).
 - Problem-sheet sync for N078 (second pass), N082, N089, N099, N146 (solved), N187: bc-f3de021a… done (15ba3de0); N089 re-synced for Theorem 4 by the coordinator (13:58 PT).
+
+- Checkpoint 14:32 PT: no external commits; README intro and disks already ours; a runaway sed (13 GB, a paper auditor's word-diff of a PDF) killed
+  to protect memory; tier-B queue launched (N069, N080).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
