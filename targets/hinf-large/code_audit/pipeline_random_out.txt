@@ -1,0 +1,48 @@
+[random seed=0 n=6 lam=0.1] max|G|=0.9945  EL-res=1.7e-09  ||P_K G||=3.89e-03 (sqrt lam=3.16e-01)  I(g)=0.280  A(|g|)=0.590  max|g|=1.54
+     identity err=6.3e-13  min 2a|<F,psi>|/D_I=1.245  min D_I/(Lemma3.5 rhs)=1.708  min |<G,psi>|/(a b^4/K0)=367.3
+      j=0 a=0.625 beta=0.578 |<G,psi>|=0.2829  /(a b^4)=4.06  /(a b^2)=1.355  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=1 a=0.334 beta=0.623 |<G,psi>|=0.2478  /(a b^4)=4.92  /(a b^2)=1.910  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=2 a=0.630 beta=0.539 |<G,psi>|=0.2683  /(a b^4)=5.03  /(a b^2)=1.463  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=3 a=0.045 beta=0.682 |<G,psi>|=0.1082  /(a b^4)=11.20  /(a b^2)=5.208  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=4 a=0.298 beta=0.608 |<G,psi>|=0.2219  /(a b^4)=5.44  /(a b^2)=2.012  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=5 a=0.094 beta=0.738 |<G,psi>|=0.3064  /(a b^4)=11.00  /(a b^2)=5.994  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+[random seed=0 n=6 lam=0.01] max|G|=0.9987  EL-res=5.9e-09  ||P_K G||=4.40e-04 (sqrt lam=1.00e-01)  I(g)=0.280  A(|g|)=0.589  max|g|=1.55
+     identity err=4.0e-12  min 2a|<F,psi>|/D_I=1.244  min D_I/(Lemma3.5 rhs)=1.708  min |<G,psi>|/(a b^4/K0)=367.1
+      j=0 a=0.625 beta=0.578 |<G,psi>|=0.2827  /(a b^4)=4.06  /(a b^2)=1.355  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=1 a=0.334 beta=0.623 |<G,psi>|=0.2477  /(a b^4)=4.92  /(a b^2)=1.908  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=2 a=0.630 beta=0.539 |<G,psi>|=0.2682  /(a b^4)=5.03  /(a b^2)=1.463  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=3 a=0.045 beta=0.682 |<G,psi>|=0.1080  /(a b^4)=11.18  /(a b^2)=5.197  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=4 a=0.298 beta=0.608 |<G,psi>|=0.2217  /(a b^4)=5.44  /(a b^2)=2.010  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=5 a=0.094 beta=0.738 |<G,psi>|=0.3062  /(a b^4)=10.99  /(a b^2)=5.991  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+[random seed=0 n=6 lam=0.001] max|G|=0.9992  EL-res=5.7e-10  ||P_K G||=4.46e-05 (sqrt lam=3.16e-02)  I(g)=0.280  A(|g|)=0.589  max|g|=1.55
+     identity err=1.8e-13  min 2a|<F,psi>|/D_I=1.244  min D_I/(Lemma3.5 rhs)=1.708  min |<G,psi>|/(a b^4/K0)=367.0
+      j=0 a=0.625 beta=0.578 |<G,psi>|=0.2827  /(a b^4)=4.06  /(a b^2)=1.354  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=1 a=0.334 beta=0.623 |<G,psi>|=0.2476  /(a b^4)=4.92  /(a b^2)=1.908  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=2 a=0.630 beta=0.539 |<G,psi>|=0.2682  /(a b^4)=5.03  /(a b^2)=1.462  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=3 a=0.045 beta=0.682 |<G,psi>|=0.1080  /(a b^4)=11.18  /(a b^2)=5.195  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=4 a=0.298 beta=0.608 |<G,psi>|=0.2217  /(a b^4)=5.44  /(a b^2)=2.010  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=5 a=0.094 beta=0.738 |<G,psi>|=0.3062  /(a b^4)=10.99  /(a b^2)=5.991  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+[random seed=1 n=6 lam=0.1] max|G|=0.9839  EL-res=2.2e-09  ||P_K G||=4.49e-03 (sqrt lam=3.16e-01)  I(g)=0.326  A(|g|)=0.654  max|g|=1.50
+     identity err=1.7e-12  min 2a|<F,psi>|/D_I=1.264  min D_I/(Lemma3.5 rhs)=1.975  min |<G,psi>|/(a b^4/K0)=153.3
+      j=0 a=0.491 beta=0.555 |<G,psi>|=0.2323  /(a b^4)=4.99  /(a b^2)=1.536  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=1 a=0.204 beta=0.589 |<G,psi>|=0.1357  /(a b^4)=5.55  /(a b^2)=1.922  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=2 a=0.482 beta=0.849 |<G,psi>|=0.4236  /(a b^4)=1.69  /(a b^2)=1.221  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=3 a=0.339 beta=0.539 |<G,psi>|=0.2539  /(a b^4)=8.89  /(a b^2)=2.580  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=4 a=0.118 beta=0.759 |<G,psi>|=0.1465  /(a b^4)=3.73  /(a b^2)=2.150  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=5 a=0.597 beta=0.557 |<G,psi>|=0.2449  /(a b^4)=4.26  /(a b^2)=1.323  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+[random seed=1 n=6 lam=0.01] max|G|=0.9875  EL-res=4.1e-10  ||P_K G||=5.08e-04 (sqrt lam=1.00e-01)  I(g)=0.326  A(|g|)=0.653  max|g|=1.52
+     identity err=2.2e-13  min 2a|<F,psi>|/D_I=1.264  min D_I/(Lemma3.5 rhs)=1.976  min |<G,psi>|/(a b^4/K0)=153.2
+      j=0 a=0.491 beta=0.555 |<G,psi>|=0.2320  /(a b^4)=4.98  /(a b^2)=1.534  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=1 a=0.204 beta=0.589 |<G,psi>|=0.1355  /(a b^4)=5.54  /(a b^2)=1.919  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=2 a=0.482 beta=0.849 |<G,psi>|=0.4233  /(a b^4)=1.69  /(a b^2)=1.220  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=3 a=0.339 beta=0.539 |<G,psi>|=0.2537  /(a b^4)=8.88  /(a b^2)=2.578  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=4 a=0.118 beta=0.759 |<G,psi>|=0.1464  /(a b^4)=3.73  /(a b^2)=2.149  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=5 a=0.597 beta=0.557 |<G,psi>|=0.2449  /(a b^4)=4.26  /(a b^2)=1.323  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+[random seed=1 n=6 lam=0.001] max|G|=0.9879  EL-res=1.5e-10  ||P_K G||=5.14e-05 (sqrt lam=3.16e-02)  I(g)=0.326  A(|g|)=0.653  max|g|=1.52
+     identity err=1.4e-13  min 2a|<F,psi>|/D_I=1.263  min D_I/(Lemma3.5 rhs)=1.976  min |<G,psi>|/(a b^4/K0)=153.2
+      j=0 a=0.491 beta=0.555 |<G,psi>|=0.2320  /(a b^4)=4.98  /(a b^2)=1.534  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=1 a=0.204 beta=0.589 |<G,psi>|=0.1355  /(a b^4)=5.54  /(a b^2)=1.919  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=2 a=0.482 beta=0.849 |<G,psi>|=0.4232  /(a b^4)=1.69  /(a b^2)=1.220  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=3 a=0.339 beta=0.539 |<G,psi>|=0.2537  /(a b^4)=8.88  /(a b^2)=2.577  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=4 a=0.118 beta=0.759 |<G,psi>|=0.1464  /(a b^4)=3.73  /(a b^2)=2.149  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00
+      j=5 a=0.597 beta=0.557 |<G,psi>|=0.2449  /(a b^4)=4.26  /(a b^2)=1.323  |<tau,psi>|/beta=1.000  mean|O-1|=0.0e+00

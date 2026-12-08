@@ -1622,8 +1622,20 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: the assumption t log^2 r / r -> 0 in the moderate deviation theorem of Tsirelson (Theorem 1.4 of the ICM survey) can be replaced by the natural condition t/r -> 0. For every real h in C^2_0, h not identically 0, and every t = t(r) > 0 with t/r -> 0, both tails of the standardized smooth linear statistic of the zeros of the Gaussian entire function satisfy log P = (1+o(1)) log of the Gaussian tail at t. The key step is a linear-response estimate, log E exp(lambda X_r) = (1+o(1)) lambda^2 Var(X_r)/2 as r -> infinity and lambda -> 0 with no relation between them, proved by blocks of side about lambda^(-1/2) (or lambda^(-1/8)) separated by corridors of logarithmic width, a regularization of log|F| at scale lambda, decoupling of the blocks by complex Gaussian interpolation, and a-priori bounds quadratic in lambda via Jensen over lattice cells. Consequence: at t = kappa r the large-deviation rate constants are asymptotic to kappa^2/2 (standardized units) as kappa -> 0. New as far as we can tell (Gaussian interpolation itself is classical).'
   openness_file: catalog/openness/C1_random_zeros.md
+  target: tsirelson-moderate
+  progress: full
+  result: solved
+  short_title: Moderate deviations for smooth linear statistics of Gaussian entire zeros under t/r -> 0
+  keywords:
+  - Gaussian entire function
+  - random zeros
+  - moderate deviations
+  - linear statistics
+  - Gaussian interpolation
+  - cumulant generating function
+  - linear response
 - id: N078
   slug: large-and-huge-deviations-for-smooth-linear-stat
   title: Large and huge deviations for smooth linear statistics ($t\gtrsim r$)
@@ -1635,7 +1647,7 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for t ≍ r the log-probability of a deviation of r·n̄(r,h) beyond t is of order −r² (with two-sided bounds on the rate function, sharp as t/r → ∞); for r ≪ t ≪ r³ it equals −(1+o(1))·4rt/A, where A is the maximum of −Δh (upper deviations) or of Δh (lower deviations); at t = cr³ with small c it is of order r⁴; the exponential moments at speed r² have the threshold 4/max(−Δh), so the Gaussian asymptotics of Tsirelson fail at t = Kr for large K; the sharp constant uses the Seip–Wallstén interpolation theorem; open: the exact rate function for t ≍ r, and lower bounds for t ≫ r³'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for t ≍ r the log-probability of a deviation of r·n̄(r,h) beyond t is of order −r² (with two-sided bounds on the rate function, sharp as t/r → ∞); for r ≪ t ≪ r³ it equals −(1+o(1))·4rt/A, where A is the maximum of −Δh (upper deviations) or of Δh (lower deviations); at t = cr³ with small c it is of order r⁴; the exponential moments at speed r² have the threshold 4/max(−Δh), so the Gaussian asymptotics of Tsirelson fail at t = Kr for large K; the sharp constant uses the Seip–Wallstén interpolation theorem; follow-up (problem N077, verified): as t/r → κ → 0 the rate constants are asymptotic to κ²/(2σ²‖Δh‖²), and the Gaussian moderate deviations hold for all t with t/r → 0; open: the exact rate function for t ≍ r, and lower bounds for t ≫ r³'
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-deviations
   progress: partial

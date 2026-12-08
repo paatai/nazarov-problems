@@ -1,0 +1,152 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{problem}{Problem}
+\newtheorem{question}[problem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\MP}{\textup{MP}}
+\newcommand{\Cst}{C^{*}}
+\raggedbottom
+
+\begin{document}
+
+\title[Maximum principle for Riesz transforms below codimension one]{The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 31B15, 28A75}
+\keywords{Riesz transform, maximum principle, Riesz potentials, extension identity, reflectionless measures}
+
+\begin{abstract}
+For a positive measure $\mu$ on $\R^d$ with compact support and continuous density, and $0<s<d$, let $R^s\mu(x)=\int(y-x)|y-x|^{-s-1}\dd\mu(y)$. Eiderman and Nazarov considered the conjecture that $\sup_{\R^d}|R^s\mu|\le C\sup_{\supp\mu}|R^s\mu|$ with $C=C(d,s)$. It is known for $0<s<1$ and for $d-1\le s<d$, and it is open for $1\le s<d-1$; the first open case is $d=3$, $1\le s<2$. We do not settle the open range. Our results are partial and concern the size of the best constant $C^*(d,s)$ and special classes of measures. (1) For measures with continuous density on an $m$-plane and $m-1\le s<m$, the best constant is $\rho_m(s)=\Gamma(\frac{m-s}2)\Gamma(\frac{m+1}2)/(\Gamma(\frac m2)\Gamma(\frac{m+1-s}2))$; it is a supremum that is not attained, and the upper bound also holds for signed densities. In $\R^3$ at $s=1$ it equals $\pi/2$. The proof represents the field off the plane as an average of the field in the plane against an explicit positive kernel. (2) For every integer $1\le m\le d-1$ and every $0<s<m$, $C^*(d,s)\ge(1+\rho_m(s)^2)^{1/2}>\rho_m(s)$. Hence $C^*(d,s)\to\infty$ as $s$ increases to any integer $m\le d-1$; in particular any admissible constant in the theorem of Eiderman and Nazarov for $0<s<1$ is at least of order $(1-s)^{-1}$, and $C^*(d,s)\to\infty$ as $s\uparrow d-1$, although $C^*(d,s)=1$ for $d-1\le s<d$. In $\R^3$, $C^*(3,1)\ge(1+\pi^2/4)^{1/2}>1.8620$. (3) For $s=1$ and measures with continuous density on a round sphere in $\R^3$ the inequality holds with $C=19.2$. (4) For $0<s<d-1$ the conjecture is equivalent to the density bound $\sup_{x,r}\mu(B(x,r))r^{-s}\le C'\sup_{\supp\mu}|R^s\mu|$, with explicit constants in both directions. We state the missing lemmas that would settle the case $d=3$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $\mu$ be a finite positive Borel measure on $\R^d$ with compact support and let $0<s<d$. The $s$-Riesz transform of $\mu$ is
+\[
+R^s\mu(x)=\int\frac{y-x}{|y-x|^{s+1}}\dd\mu(y).
+\]
+Eiderman and Nazarov \cite[\S1, Conjecture~1.1]{EN18} write:
+\begin{quote}
+We consider the following well-known conjecture.
+
+\textbf{Conjecture 1.1.} \emph{Let $\mu$ be a nonnegative finite Borel measure with compact support and continuous density with respect to the Lebesgue measure in $\mathbb R^d$. There is a constant $C$ such that}
+\[
+\sup_{x\in\mathbb R^d}|R^s\mu(x)|\le C\sup_{x\in\supp\mu}|R^s\mu(x)|. \qquad\textup{(f2)}
+\]
+\end{quote}
+Earlier in the same section: ``By $C,c$, possibly with indexes, we denote various constants which may depend only on $d$ and $s$.'' The abstract of \cite{EN18} adds: ``This relation was known for $d-1\le s<d$, and is still an open problem in the general case. We prove the maximum principle for $0<s<1$, and also for $0<s<d$ in the case of radial measure. Moreover, we show that this conjecture is incorrect for non-positive measures.'' Jaye \cite[p.~2124]{Jay17}, in a report on joint work with Nazarov, states the question as follows:
+\begin{quote}
+\textbf{Question.} Fix $s\in(1,d-1)$, and set $K(x)=\frac{x}{|x|^{s+1}}$ to be the $s$-Riesz kernel. Is there a constant $C>0$ such that whenever $f$ is a non-negative smooth function with compact support,
+$\max_{\R^d}|K*f|\le C\max_{\text{Support of }f}|K*f|$.
+The answer to this question is `yes' in the range $s\in(0,1)\cup[d-1,d)$. The answer is `no' in general if one drops the assumption that the function $f$ is non-negative.
+\end{quote}
+
+The motivation comes from the geometry of measures with bounded Riesz transforms. Eiderman and Nazarov \cite[\S1]{EN18}: ``The obstacle for extension of this result to all noninteger $s$ between 1 and $d-1$ is the lack of the maximum principle.'' Jaye, Nazarov and Volberg \cite[\S1]{JNV13}: ``However, in another part of the argument we will make use of a certain maximum principle for the Riesz transform with $s\geq d-1$ (see Proposition 6.8), and we do not know if some analogue of this result is available for $s<d-1$.'' Nazarov, Tolsa and Volberg \cite[\S1]{NToV14}: ``The main limitation of our approach, which doesn't allow us to extend our result to codimensions greater than $1$, comes from the reliance of the [ENV] scheme on a certain maximum principle, of which no analogue is known in codimensions higher than $1$.'' Tolsa \cite[\S4]{Tol26}, after the David--Semmes question for integers $1<n<d-1$: ``The main obstacle to answer this question by the same techniques as in [NToV] is the absence of a suitable maximum principle for functions of the form $\mathcal R^n\eta$ for $n<d-1$.''
+
+\subsection{The precise question}\label{sec:precise}
+Throughout, $d\ge2$, $0<s<d$, $K(x)=K_s(x)=x|x|^{-s-1}$, and $R^s\mu(x)=\int K(y-x)\dd\mu(y)$. (The convention $K*f=-R^s(f\,dm_d)$ of \cite{Jay17} is irrelevant for $|\cdot|$.) Let
+\[
+\cA_d=\{\mu=\varrho\,dm_d:\ \varrho\ge0\text{ continuous with compact support},\ \varrho\not\equiv0\},
+\]
+where $m_d$ is Lebesgue measure; $\supp\mu$ is the closure of $\{\varrho>0\}$. For $\mu\in\cA_d$ the integral defining $R^s\mu(x)$ converges absolutely at every $x$, $R^s\mu$ is continuous and tends to $0$ at infinity (Lemma~\ref{lem:cont}), and $\sup_{\supp\mu}|R^s\mu|>0$ (Lemma~\ref{lem:twopoint}). Put
+\[
+\Cst(d,s)=\sup_{\mu\in\cA_d}\frac{\sup_{\R^d}|R^s\mu|}{\sup_{\supp\mu}|R^s\mu|}\in[1,\infty],
+\qquad
+\theta_\mu=\sup_{x\in\R^d,\,r>0}\frac{\mu(B(x,r))}{r^s}.
+\]
+We say that $\MP(d,s)$ holds if $\Cst(d,s)<\infty$. Balls $B(x,r)$ are open.
+
+\begin{problem}\label{prob:main}
+Let $d\ge3$ and $1\le s<d-1$. Is $\Cst(d,s)<\infty$?
+\end{problem}
+
+Problem~\ref{prob:main} is Conjecture~1.1 of \cite{EN18} in the range where it is open. Jaye's formulation uses $s\in(1,d-1)$ and smooth densities; replacing continuous by smooth densities does not change $\Cst(d,s)$ (Remark~\ref{rem:smooth}). By Corollary~\ref{cor:hered}, $\Cst(m,s)\le\Cst(d,s)$ for $s<m\le d$, so a negative answer in $\R^3$ for some $s\in[1,2)$ gives a negative answer in every $\R^d$, $d\ge3$, for the same $s$. The first open case is $d=3$, $1\le s<2$.
+
+\subsection{Results}
+Let
+\begin{equation}\label{eq:rho}
+\rho_m(s)=\frac{\Gamma(\frac{m-s}2)\,\Gamma(\frac{m+1}2)}{\Gamma(\frac m2)\,\Gamma(\frac{m+1-s}2)}\qquad(m\ge1,\ 0<s<m).
+\end{equation}
+Then $\rho_m$ increases from $\rho_m(0+)=1$ to $+\infty$ as $s\uparrow m$; $\rho_2(1)=\pi/2$, $\rho_2(s)=\frac{\sqrt\pi}2\Gamma(1-\frac s2)/\Gamma(\frac{3-s}2)\sim(2-s)^{-1}$ as $s\uparrow2$, and $\rho_1(s)=\Gamma(\frac{1-s}2)/(\sqrt\pi\,\Gamma(1-\frac s2))\sim\frac2{\pi(1-s)}$ as $s\uparrow1$ (Lemma~\ref{lem:rho}). A \emph{planar measure} is $\mu=f\,dH^m|_L$, where $L\subset\R^d$ is an affine $m$-plane, $m<d$, and $f\in C_c(L)$; unless said otherwise $f\ge0$ and $f\not\equiv0$.
+
+\begin{thmL}{A}[sharp planar constant]\label{thm:A}
+Let $2\le m<d$ and $m-1\le s<m$. For every planar measure $\mu=f\,dH^m|_L$ on an $m$-plane, with $f\in C_c(L)$ real-valued (no sign condition),
+\[
+\sup_{\R^d}|R^s\mu|\le\rho_m(s)\sup_{\supp\mu}|R^s\mu|,
+\]
+and the inequality is strict whenever its right-hand side is positive. The supremum of $\sup_{\R^d}|R^s\mu|/\sup_{\supp\mu}|R^s\mu|$ over planar measures on $m$-planes with $f\ge0$ equals $\rho_m(s)$. It is approached by truncations of the profile $|y|^{s-m}$ and is not attained. In $\R^3$ the best constant for measures with continuous density on a plane is $\rho_2(s)$ for every $s\in[1,2)$, and $\pi/2$ at $s=1$.
+\end{thmL}
+
+\begin{thmL}{B}[lower bounds and blow-up]\label{thm:B}
+Let $d\ge2$, let $1\le m\le d-1$ be an integer and $0<s<m$. Then $\Cst(d,s)\ge\rho_m(s)$. Consequently $\Cst(d,s)\to\infty$ as $s\uparrow m$, for every integer $1\le m\le d-1$. In particular:
+\begin{enumerate}
+\item for $0<s<1$ every admissible constant $C(d,s)$ in \cite[Theorem~2.3]{EN18} satisfies $C(d,s)\ge\rho_1(s)\sim\frac2{\pi(1-s)}$ as $s\uparrow1$;
+\item $\Cst(d,s)\ge\rho_{d-1}(s)\to\infty$ as $s\uparrow d-1$, whereas $\Cst(d,s)=1$ for $d-1\le s<d$.
+\end{enumerate}
+\end{thmL}
+
+\begin{thmL}{C}[curvature boost]\label{thm:C}
+Let $d\ge2$, let $1\le m\le d-1$ be an integer and $0<s<m$. Then $\Cst(d,s)\ge(1+\rho_m(s)^2)^{1/2}$. In particular $\Cst(3,1)\ge(1+\pi^2/4)^{1/2}=1.86209\ldots$, and for $m-1\le s<m$, $m\ge2$, no planar measure on an $m$-plane comes within the factor $(1+\rho_m(s)^{-2})^{1/2}$ of $\Cst(d,s)$.
+\end{thmL}
+
+The construction for Theorem~\ref{thm:C} places the extremal planar profile of Theorem~\ref{thm:A}, scaled down, at the pole of a round $m$-sphere carrying its uniform measure. The field of the uniform measure is normal to the sphere. On the support the two fields are orthogonal, while just above the pole they are parallel.
+
+\begin{thmL}{D}[round spheres, $s=1$]\label{thm:D}
+Let $S\subset\R^3$ be a round sphere, $f\ge0$ continuous on $S$, $f\not\equiv0$, and $\mu=f\,d\sigma$, where $\sigma$ is surface measure. Then
+\[
+\sup_{\R^3}|R^1\mu|\le19.2\,\sup_{\supp\mu}|R^1\mu|.
+\]
+Moreover the normal component of $R^1\mu$ on $S$ is constant, $\sup_S|R^1\mu|=\sup_{\supp\mu}|R^1\mu|$, and $\theta_\mu\le4\sup_{\supp\mu}|R^1\mu|$. Thin spherical shells with a continuous angular profile and a continuous radial profile have ratio at most $19.2+o(1)$ as the thickness tends to $0$.
+\end{thmL}
+
+\begin{thmL}{E}[the density form]\label{thm:E}
+\textup{(a)} Let $0<s<d$ and $\mu\in\cA_d$. Then
+\[
+\sup_{\R^d}|R^s\mu|\le\sup_{\supp\mu}|R^s\mu|+C_1\theta_\mu,\qquad C_1=C_1(d,s)=\tfrac73\,4^s+8\max(1,s)\,4^{d+1}+(s+1)\max(1,s)\,2^s.
+\]
+\textup{(b)} Let $0<s<d-1$ and $\mu\in\cA_d$. Then $\theta_\mu\le c_2\sup_{\R^d}|R^s\mu|$ with $c_2=d\,2^{s+1}/(d-s-1)$.
+
+\noindent\textup{(c)} Consequently, for $0<s<d-1$, $\MP(d,s)$ holds if and only if there is $C'<\infty$ with $\theta_\mu\le C'\sup_{\supp\mu}|R^s\mu|$ for all $\mu\in\cA_d$; the best such $C'$ is at most $c_2\Cst(d,s)$, and $\Cst(d,s)\le1+C_1C'$.
+\end{thmL}
+
+Theorem~\ref{thm:B} and the planar class interact as follows. By Theorem~\ref{thm:A}, in $\R^3$ every measure with continuous density on a plane satisfies the maximum principle for every $s\in[1,2)$, with the exact constant $\rho_2(s)$; by Theorem~\ref{thm:B} the same profiles force $\Cst(3,s)\ge\rho_2(s)\gtrsim(2-s)^{-1}$. So no argument can give a constant that stays bounded as $s\uparrow d-1$, for instance a perturbation of the harmonic case $s=d-1$. By Theorem~\ref{thm:C} the planar profiles are not extremal. In Section~\ref{sec:density} we also record two elementary constraints on counterexample sequences (Lemma~\ref{lem:farfield} and Proposition~\ref{prop:cluster}).
+
+\subsection{Scope and credit}
+Problem~\ref{prob:main} remains open; this paper gives partial results only. We do not know whether $\Cst(3,s)<\infty$ for any $s\in[1,2)$. Section~\ref{sec:open} states two missing lemmas: for non-integer $s$, the non-existence of nonzero reflectionless measures with growth (together with a compactness step that we have not verified for $s>1$), and for $s=1$ a stability statement for lines.
+
+As far as we can tell, Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:C} are new. Their ingredients are classical: the in-plane maximum principle for $m-1<s<m$ is the result of Eiderman, Nazarov and Volberg \cite{ENV14} (see \cite[\S1]{EN18}), for which Proposition~\ref{prop:inplane} gives a short proof, and the kernel $P_t$ of Section~\ref{sec:planar} is the Poisson kernel of the Caffarelli--Silvestre extension \cite{CS07}. We found no discussion of the size of $C(d,s)$ in \cite{EN18}, \cite{JNV13}, \cite{NToV14}, \cite{JN18} or \cite{Jay17}. In Theorem~\ref{thm:D} the constancy of the normal component is elementary and classical; we did not find the maximum principle on spheres in the literature. Theorem~\ref{thm:E} is known in essence: (a) is a Cotlar-type inequality, which \cite[proof of Theorem~2.3]{EN18} states with an unspecified constant in front of $\sup_{\supp\mu}|R^s\mu|$, referring to \cite[Theorem~7.1]{NTV98} for a more general result, and (b) is one half of the two-sided flux estimate \cite[Lemma~2.2]{EN18}. The coefficient $1$ in (a) and the explicit constants are a routine variant. The identity $\int|R^1\mu|^2\dd\mu=c^2(\mu)/6$ used in Section~\ref{sec:open} is known \cite{Mel95,MV95,Far00}.
+
+\emph{Numerical checks.} Appendix~\ref{app:num} reports numerical computations. They are evidence only; no proof depends on them. The script \texttt{code/check\_constants.py}, which accompanies the source of this paper, recomputes the closed-form constants and the decimal values quoted in the text (decimal lower bounds are rounded down).
+
+\emph{Organization.} Section~\ref{sec:known} lists the known results and the preliminaries. Section~\ref{sec:planar} proves the representation formula for planar measures and Theorem~\ref{thm:A} except sharpness. Section~\ref{sec:lower} proves sharpness and Theorem~\ref{thm:B}, Section~\ref{sec:curv} Theorem~\ref{thm:C}, Section~\ref{sec:sphere} Theorem~\ref{thm:D}, and Section~\ref{sec:density} Theorem~\ref{thm:E}. Section~\ref{sec:open} contains the open problems.
+
+%%SECTION2%%
+
+\end{document}

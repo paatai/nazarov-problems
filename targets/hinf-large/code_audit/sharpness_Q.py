@@ -68,6 +68,33 @@ def part2(M=2048, r=0.97, ell_list=(0.02, 0.05, 0.1)):
               f"exp(-sum log W P_r)={q_formula_disc:.5e}  Q_exact(cont.)={Q_exact(r, ell):.5e}  beta^4/K0={(1-r*r)**2/K0:.3e}")
 
 
+def Phi0(x):
+    return x * np.arctan(x) - 0.5 * np.log1p(x * x)
+
+
+def part3():
+    """Same test, but with the constraint actually available in the proof: I(u) = int Phi0(u) = 1/2 (stronger than A(u) <= c2)."""
+    from scipy.optimize import brentq
+    print("\nPart 3: as Part 1 but H fixed by ell*Phi0(H) = 1/2, i.e. I(|g|) = I(|g'|) = 1/2 exactly")
+    print("   1-r      beta     min_ell Q/beta^4   argmin ell/(1-r)   H at argmin   Q/beta^2 there   Q/(beta^4 log^2(1/beta))")
+    for d in [1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-8]:
+        r = 1 - d
+        beta = np.sqrt(1 - r * r)
+
+        def Qi(ell):
+            H = brentq(lambda h: ell * Phi0(h) - 0.5, 0.0, 1e12)
+            omega = (2 / np.pi) * np.arctan((1 + r) / (1 - r) * np.tan(np.pi * ell / 2))
+            return (1 + 2 * H ** 2) ** (-omega), H
+
+        f = lambda le: np.log(Qi(np.exp(le))[0]) - 4 * np.log(beta)
+        res = minimize_scalar(f, bounds=(np.log(d * 1e-3), np.log(0.9)), method="bounded", options={"xatol": 1e-10})
+        ell = np.exp(res.x)
+        q, H = Qi(ell)
+        print(f"  {d:8.1e}  {beta:8.2e}   {q / beta ** 4:12.4f}      {ell / d:12.3f}   {H:11.3e}   {q / beta ** 2:10.3e}"
+              f"        {q / (beta ** 4 * np.log(1 / beta) ** 2):10.4f}")
+
+
 if __name__ == "__main__":
     part1()
     part2()
+    part3()

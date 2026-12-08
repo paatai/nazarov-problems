@@ -8,7 +8,7 @@ T_n[p](z) = p_0 P_n(cos theta) + 2 Re sum_{j>=1} p_j z^j F_{n,j}(x).
 
 lemma21 : Lemma 3.3. (a) sympy: H_{n,j} = r^{n-j} P_n^{(j)}(x3/r) (x1+i x2)^j is a homogeneous harmonic polynomial of degree n;
           (b) mpmath: T_n[a t^j] = 2 j!(n-j)!/(n+j)! Re(a P_n^{(j)}(cos th) sin^j th e^{ij phi}) on the whole sphere
-              (the NPS Lemma 6.1 basis; no Ferrers/DLMF sign conventions involved).
+              (the basis of NPS Lemma 6.6 in arXiv v2; no Ferrers/DLMF sign conventions involved).
 lemma22 : integral formula (3.7) of Lemma 3.5 for random polynomials of FULL degree n with large coefficients, straight and
           deformed paths (mpmath quad), and independently via an exact polynomial antiderivative (flint).
 lemma23 : Lemma 3.8. Adversarial maximisation of |P_n'(1-w)| / ((lam/2) I_0(2 sqrt(lam |w|/2))) over complex w, P_n' computed by
