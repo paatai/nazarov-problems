@@ -1,7 +1,8 @@
 # Status — paper/flotation-homothety
 
-Written 2026-12-08, finished 17:07 UTC by the system clock; the writer performed no git write operations (read-only
-`status`, `log`, `show`, `ls-files`, `check-ignore` only).
+Written 2026-12-08. Version 1 was finished at 17:07 UTC and revision 1 at 17:50 UTC, by the system clock (see
+`REVISIONS.md`). The writer performed no git write operations; only the read-only `status`, `log`, `show`, `diff`,
+`ls-files` and `check-ignore` were used.
 
 - Target: flotation-homothety (P144-Q1; problem N123, `problems/N123-restricted-versions-of-the-homothety-conjecture/`).
   - Source: M. A. Alfonseca, F. Nazarov, D. Ryabogin, A. Stancu and V. Yaskin, *Two results on the homothety conjecture for
@@ -28,7 +29,10 @@ Written 2026-12-08, finished 17:07 UTC by the system clock; the writer performed
 - Paper: `main.tex` / `main.pdf`, **13 pp.**
   - Title: "Symmetric planar bodies homothetic to their convex bodies of flotation: C² limits as the density tends to one
     half are ellipses". Running head: "Symmetric flotation homotheties near density one half".
-  - **md5: `main.tex` 4e5ed65a249a6401f3552b3717a6ce6a (607 lines); `main.pdf` 487fa72627ae46d7a65dc917c5d7dd69.**
+  - **md5 (revision 1): `main.tex` fc13e059a9ea1c62dd4c1ab99892e919 (607 lines); `main.pdf`
+    0e79ef47eaa0e0cfceb559ba99c8df5d.**
+  - The audited version 1 had `main.tex` 4e5ed65a249a6401f3552b3717a6ce6a and `main.pdf` 487fa72627ae46d7a65dc917c5d7dd69,
+    also 13 pp.
   - Author line: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (amsart), with no affiliation, address or e-mail.
     `\NoCaseChange` is the LaTeX kernel command (defined in `latex.ltx`), as in the companion, so no local definition is
     needed.
@@ -39,14 +43,16 @@ Written 2026-12-08, finished 17:07 UTC by the system clock; the writer performed
     - `\pdfsuppressptexinfo=-1`.
   - The preamble is that of `paper/flotation-continuum/main.tex` (hyperref with `hidelinks`), plus this paper's macros.
   - Build (pdfTeX 1.40.25, TeX Live 2023):
-    - four pdflatex passes in /tmp with `SOURCE_DATE_EPOCH=1796748884` (2026-12-08 16:54:44 UTC, the PDF's CreationDate)
-      and `FORCE_SOURCE_DATE=1`;
+    - revision 1: four pdflatex passes in /tmp with `SOURCE_DATE_EPOCH=1796751699` (2026-12-08 17:41:39 UTC, the PDF's
+      CreationDate) and `FORCE_SOURCE_DATE=1`; version 1 used `SOURCE_DATE_EPOCH=1796748884`;
     - no warnings, no undefined references, no over- or underfull boxes;
     - two independent pinned builds give the same md5;
-    - no auxiliary files: the directory contains only `main.tex`, `main.pdf`, `STATUS.md` and `code/`.
+    - no auxiliary files in the directory.
+  - The directory contains the writer's `main.tex`, `main.pdf`, `STATUS.md`, `REVISIONS.md` and `code/`. It also contains
+    the auditors' `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `code_audit1/` and `code_audit2/`.
   - The only mention of companies or software agents is the required last line before the bibliography (unnumbered
-    Acknowledgments subsection), in the required wording. A case-insensitive search of `main.tex`, the PDF text, `code/`
-    and this file for company, lab and product names finds nothing else; this file does not repeat the line.
+    Acknowledgments subsection), in the required wording. A case-insensitive search of `main.tex`, the PDF text, `code/`,
+    `REVISIONS.md` and this file for company, lab and product names finds nothing else; this file does not repeat the line.
 - Companion: `paper/flotation-continuum/main.tex` (N124) is cited as [Iv]: "Curated by Paata Ivanisvili, *A continuous
   family of pairwise affinely non-equivalent planar bodies homothetic to their convex bodies of flotation*, companion
   preprint, 2026".

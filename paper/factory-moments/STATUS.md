@@ -58,7 +58,7 @@ The numerics of Section 6 are evidence only.
 | Result (paper) | Statement | Source | Verification status |
 |---|---|---|---|
 | Theorem A (Sec. 3; (1.3), (1.4)) | (B_alpha) implies (U_alpha), with the explicit uniform tail sup_p P_p(N > n) <= 8 T_j + 2^(1-n) for K 4^j <= n < K 4^(j+1), and an explicit moment bound | constructor_A §2; proof by blind_reconstruction I1 (Lemma 2.9, constant gaps at levels K 4^j) | VERIFIED (hostile audit + blind reconstruction). Credited in the abstract, in Sec. 1 and in Remark 3.1 as a routine consequence of Taylor's mixture construction, in his counting and in HNP's |
-| Lemma 2.9 | Bernstein coefficients at degree n >= 4m^2: max_k \|c_k^(n)(P)\| <= 2 \|\|P\|\| and max_k \|c_k^(n)(P) - P(k/n)\| <= \|\|P\|\| | blind_reconstruction I1; the one-coin case of [Ta, Lemma 3.1] | VALID (blind); proof re-derived by the writer; numerical check in Sec. 6 |
+| Lemma 2.9 | for P of degree m and n >= 4m^2, the degree-n Bernstein coefficients satisfy \|c_k^(n)(P)\| <= 2 \|\|P\|\| and \|c_k^(n)(P) - P(k/n)\| <= (4m^2/n) \|\|P\|\| | blind_reconstruction I1; the one-coin case of [Ta, Lemma 3.1] | VALID (blind); proof re-derived by the writer; numerical check in Sec. 6 |
 | Theorem B (Sec. 4.3) | for every alpha > 0, a sum f_eps of separated bumps satisfies (U_alpha) when eps <= eps_0, and E_k(f_eps) is of exact order k^(-2 alpha), so (B_alpha) fails. Main new result | constructor_A §4 (Lemma B1, Theorem B) | VERIFIED (hostile audit, fixes F1 and F4; blind I2). Some constants re-derived by the writer, see the points for the auditors |
 | Lemma 4.1 (Sec. 4.2) | one-bump consistent sandwich (S1)-(S5) with per-bump moment K_5 eps min{1, (w/delta)^alpha} | constructor_A §4 (Lemma B1) | VALID WITH FIXES (hostile audit, F1); every step re-derived by the writer |
 | Proposition C (Sec. 5) | for 0 < alpha < 1, the cusp f_0 = 1/2 + c\|x - 1/2\|^(2 alpha) has E_k of exact order k^(-2 alpha); a tail bound M n^(-alpha) on [1/8, 7/8] forces E_(1/2) N^alpha = infinity; f_0 fails (U_alpha) | constructor_A §5, with Lemma C0 of audit_hostile §6 in place of HNP Result 11 (F5) | VERIFIED (hostile audit, fixes F5 and F6; blind I3, elementary route) |
@@ -92,8 +92,8 @@ The numerics of Section 6 are evidence only.
 - F7. Sec. 7.1: "the sufficient Hoelder thresholds from [HNP, Theorem 8] for the endpoints and for
   the whole interval differ by a factor 2".
 - F8. Sec. 7.2: weight exponent fixed at 2q+2 in e_n(f;p), in (L_alpha) and in Conjecture D; the
-  shift inequality (7.1) holds with exponent 2q+2 exactly, by [BF, Lemma 2.2(b)]; (D1) uses
-  M = 2q+2 exactly.
+  shift inequality (7.1) holds with exponent 2q+2 exactly, by Lemma 2.1(b) (the audit cites the
+  same inequality as [BF, Lemma 2.2(b)]); (D1) uses M = 2q+2 exactly.
 - The audit's recommended note. For alpha >= 1, nothing proved here excludes that (U_alpha) is
   equivalent to E_k(f) = O(k^(-2 alpha)): stated after Corollary C1 in Sec. 1. Conjecture D
   predicts that this equivalence fails: stated in Sec. 7.3.
@@ -117,10 +117,14 @@ Section numbering differs from the notes: the numerics are Section 6 and the con
 
 ## Code (`code/`; evidence only, not used in the proofs)
 
-Scripts were copied from the target directory and renamed after the paper's numbering; each output
-file was regenerated from the copy. The first script uses exact rational arithmetic; the others use
-Python 3 with the numerical and linear-programming libraries imported at the top of each script.
-Total run time is about 3.6 minutes.
+The scripts were copied from `targets/factory-moments/` and renamed after the paper's numbering:
+`check_lemma_2_9.py` from `code_blind/check_lemmaK_hyp.py`, `check_lemma_4_1_barriers.py` from
+`code_A/check_B1.py`, `sandwich_lemma_4_1.py` from `code_hostile/sandwich_B1.py`, `lp_lemma_5_1.py`
+from `code_hostile/lp_lemmaC0.py` and `lp_prop_C.py` from `code_hostile/lp_propC.py`. Only docstrings,
+comments and printed labels were changed. The first script uses exact rational arithmetic; the others
+use Python 3 with the numerical and linear-programming libraries imported at the top of each script.
+Rerunning all seven commands below (217 s in total) reproduces every shipped output exactly, apart
+from timing lines.
 - `check_lemma_2_9.py` -> `check_lemma_2_9_out.txt` (about 24 s): Lemma 2.9 for Chebyshev and random
   integer polynomials.
 - `check_lemma_4_1_barriers.py` -> `check_lemma_4_1_barriers_out.txt`: the two barrier inequalities
@@ -139,14 +143,15 @@ Total run time is about 3.6 minutes.
 - Reading of the question (Sec. 1): HNP's parenthetical identity, and counting by rounds.
 - Theorem A is credited plainly to Taylor's construction. Remark 3.1, the transfer to HNP's
   counting, is a sketch. Theorem A itself is proved independently in Sec. 3.
-- Constants re-derived by the writer that differ from `constructor_A.md`:
+- Constants and steps re-derived by the writer (differences from `constructor_A.md` noted):
   - K_3 = 2^(2 beta) D (theta+1)(1 + C_(2 beta)) in Lemma 4.1 (S4); the constructor has
     2^(beta+1) D (theta+1)(1 + C_(2 beta)^(1/2)).
   - c_0 includes the term 1/c_*.
   - In Theorem B(a) the centres are separated by more than 2^(-j/2)/14 ((4.6)), and "close" means
     delta_j < 2^(-j/2)/28. This gives the bound K_5 eps (1 + (1 - 2^(-alpha/2))^(-1)); the constructor
     has a threshold 2^(-j/2)/64 and a factor 64^alpha.
-  - The lower bound in Theorem B(b) uses the shift m = j - sigma >= 0, as in the constructor's notes.
+  - The lower bound in Theorem B(b) was re-derived; it uses the shift m = j - sigma >= 0, as in the
+    constructor's notes.
 - Remark 5.3 on [NP, Question 3] for k = 1: the cusp result "bears on the 'if' direction". On [0,1]
   this also follows from Taylor's necessity theorem.
 - Citations to check against the books and papers:
