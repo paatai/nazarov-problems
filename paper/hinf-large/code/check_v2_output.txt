@@ -41,4 +41,3 @@ alpha=0.75 s=5.16479299 M_phi=13.5424 grid=1024 lam=1e-05
   8 kernels r=0.99  EL=3e-08 max|g|=   5.48 ||g||^2=1.002 | (a) 0.003 | (b) rel.diff 2.7e-04, ratio 0.031 | (c) 0.053
   kernel+spike      EL=7e-09 max|g|=  23.81 ||g||^2=1.063 | (a) 0.024 | (b) rel.diff 1.5e-02, ratio 0.177 | (c) 0.040
 worst: (a) 0.149; (b) relative identity defect 5.0e-02, ratio to 2M^2||f||^2 0.642; (c) 0.054; (d) 0.453  (each ratio <= 1 predicted)
-DONE

@@ -1,6 +1,6 @@
 """Numerical checks of Lemma 9.4, Lemma 9.6 and Corollary 9.11 in a discrete model (evidence only).
 
-Single-threaded:  OMP_NUM_THREADS=1 python3 check_v2.py      (a few minutes on one core; output in check_v2_output.txt)
+Single-threaded:  OMP_NUM_THREADS=1 python3 check_v2.py      (about a second on one core; output in check_v2_output.txt)
 
 Discrete model: M-point grid on T with normalized counting measure; analytic part = discrete frequencies 0..M/2-1,
 anti-analytic part = -M/2..-1.  The partial minimizer k of  mean Phi(f+k) + (lam/2)||k||^2  over anti-analytic k is

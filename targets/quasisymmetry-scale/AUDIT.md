@@ -47,3 +47,15 @@ Corollary B′ for r ≤ π/2) and Lemma 6.1 (in the constructor's form). Apply 
 Open: question (a) (slowest admissible decay; radii c/n with c ≥ j_{0,1}; radii ≫ λ^{−1/2}). **N083 = PARTIAL in repo** (the wavelength-scale yes/no question is
 settled; the optimal-scale question is open).
 
+## Constructor B (bc-44cf173a…, `constructor_B.md`, finished 2026-12-08 03:26 PT) — claims under audit
+Theorem B (k = 1): every c < j_{1,1} ≈ 3.832 — for each r ≤ c/n a nonzero u ∈ 𝓗_n with u(𝐧) = 0 and ratio ≤ 4.04/log n ≤ 8.1/log λ_n (background ∝ −|J_1(|Y|) sin φ|
+from an entire jump function S ≈ sgn Im ζ glued from erf); Theorem B_k: k diameters reach every c < j_{k,1}, ratio ≤ 4.04k/log n; Corollary C: (b_c) for EVERY c > 0
+with C = 8.1k(c) ≍ c; Corollary D: radii c_n/n, c_n → ∞, ratio ≤ 4.04 log log n/log n → 0 (not a fixed C); obstructions: Corollary 5.4 (star patterns: each
+j_{k,1} sharp for its pattern; Barta-type) and Proposition 5.5 (fixed backgrounds cannot pass j_{0,1} unless b ≡ 0). Open: question (a) with a fixed C (needs a
+dense vein network of width O(1/log n)); no lower bound growing with K at radius K/n.
+
+## Launched (2026-12-08 03:26 PT)
+- Hostile audit B (every claim + literature): bc-60badcb4… → `audit_hostile_B.md`.
+- Blind reconstruction B, level 1 (`blind_statements_B.md`: W1 = Thm B, W2 = Cor C (Thm B_k), W3 = Cor D, W4 = Cor 5.4, W5 = Prop 5.5): bc-3d75b47c… →
+  `blind_reconstruction_B.md`.
+

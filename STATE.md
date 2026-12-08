@@ -155,7 +155,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   for interval concentration sets / radially decreasing majorants of |f|; general F open. Blind B (02:25 PT): S1–S5 VALID with much better
   constants (S4 also classical: Paley–Wiener + two-constants). Hostile B (02:27 PT): no fatal error; Thm 1, Cor 4.3, Thm 2 valid; q = 1 and
   Cor 5.2 partly known (Kovrijkine). **VERIFIED (second pass).** Paper v2 drafted (03:01 PT; 21 pp.); v2 paper audits running.
-- quasisymmetry-scale (N083): question (a) beyond j_{0,1} (non-sign-definite backgrounds; growing scales; obstructions) (bc-44cf173a…).
+- quasisymmetry-scale (N083): constructor B done (03:26 PT; unaudited): (b_c) for EVERY c > 0 (c < j_{1,1} with C = 8.1; k(c) diameters with C = 8.1k(c));
+  ratio → 0 at radii c_n/n → ∞ (not fixed C); star obstructions sharp. Hostile B (bc-60badcb4…), blind B (bc-3d75b47c…): running.
 - hinf-large (N140): constructor B done (02:10 PT; unaudited): exponent 2, C_*(β) ≤ 27.1β^{−2}; real-part form exactly of order β^{−2}
   (lower bound 0.675β^{−2} − 0.451). Blind B (02:38 PT): E1–E4 VALID, even K = π√6 ≈ 7.7 (Euler–Lagrange L² identity; constructor's
   27.09 not reproduced). Hostile B (02:45 PT): Thm B.3 VALID (27.0848 recomputed; credits to Nazarov's L^p functional); exponent 2 new

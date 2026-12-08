@@ -175,7 +175,8 @@ df07c301…, `main.pdf` 7eb603f0…, 15 pp.) is kept as it was. Version 2 edits 
 - Paper: `main.tex` / `main.pdf`, **22 pp.**, same title. Author line and PDF Author "Curated by Paata Ivanisvili"; Creator and
   Producer empty. The acknowledgment line is byte-identical to v1 and is still the only mention of companies or software agents in
   the paper and the code.
-- Build: four pdflatex passes; no warnings, no undefined references, no over- or underfull boxes. Auxiliary files removed.
+- Build: pdflatex until the cross-references are stable; no warnings, no undefined references, no over- or underfull boxes
+  (rechecked at 11:26 UTC on a copy of the final `main.tex` in a scratch directory, four passes, 22 pp.). Auxiliary files removed.
 - **md5 (version 2): `main.tex` 6437bee44e4b9ad93ccd9a1daa7781a0 (974 lines); `main.pdf` cffb9b3fddfb8a4ee11b08cef7dc6a43.**
 - Numbering: new §1.4 "Exponent 2" (Theorems 1.8, 1.9, Proposition 1.10) and new §9 "Exponent 2" (Lemmas 9.1–9.7, Theorems 9.8–9.9,
   Lemma 9.10, Corollary 9.11, Lemma 9.12). The old §1.4–§1.7 are now §1.5–§1.8; the old §9 is now §10 (Problem 10.1, Remarks
@@ -250,7 +251,8 @@ df07c301…, `main.pdf` 7eb603f0…, 15 pp.) is kept as it was. Version 2 edits 
 ## Version 2: fixes of hostile audit B
 F1: Lemma 9.1(ii), Hessian ω(0)I = I at 0. F2: §1.7, credit for Proposition 1.10. F3: §1.5, §1.7 and §9.1, credit for the L^p
 profile. F4: 13.543 in Theorem 1.8(a). F5: Remark 10.6, conclusion labelled as not proved. F6: no undefined exponent symbol; the
-orders are written out ("between β⁻¹ and β⁻²", "exact order β⁻²"). F7: §9.3 (quadrature, Riemann-sum upper bounds, the order needs
+orders are written out ("between β⁻¹ and β⁻²", "exact order β⁻²"). The κ in Remark 6.2 is v1 text and a local quantity, defined
+there as κ = C₁δ. F7: §9.3 (quadrature, Riemann-sum upper bounds, the order needs
 only σ_α < ∞). F8: optional and not applicable (it concerns the constructor's Remark B.6, which the paper does not use). F9:
 Lemma 9.4(b), Corollary 9.5 and Remark 10.3.
 
@@ -265,9 +267,11 @@ Lemma 9.4(b), Corollary 9.5 and Remark 10.3.
 ## Version 2: code
 `code/constants_v2.py` (about 5 s on one core; output `code/constants_v2_output.txt`) computes the constants of §9.3 (quadrature, a
 ternary search for the optimal α, monotone Riemann sums at α = ¾ and α = 0.8407) and checks the numbers in Lemma 9.10, Remarks 10.2
-and 10.3 and Proposition 1.10. `code/check_v2.py` (a few minutes on one core; output `code/check_v2_output.txt`) tests Lemma 9.4(a)
+and 10.3 and Proposition 1.10. `code/check_v2.py` (about a second on one core; output `code/check_v2_output.txt`) tests Lemma 9.4(a)
 and (b), Lemma 9.6 and Corollary 9.11 on 1024 grid points; every predicted ratio is below 1 (worst values 0.149, 0.642, 0.054 and
-0.453). `code/constants.py` is unchanged. The code folder is 40 KB.
+0.453). `code/constants.py` is unchanged. The code folder is 40 KB. Both v2 scripts were rerun at 11:25 UTC and reproduce their
+output files. md5: `constants_v2.py` dd9a6d21…, `constants_v2_output.txt` 31e2e6c0…, `check_v2.py` 861a5b13…,
+`check_v2_output.txt` b2cd7ac1….
 
 ## Version 2: status
 **Version 2: awaiting two independent paper audits**
