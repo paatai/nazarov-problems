@@ -708,3 +708,4 @@
 - 2026-12-08 13:46 PT — gef-deviations (N078): paper version 2 (25 pp., new section on huge deviations); two version-2 paper audits launched.
 - 2026-12-08 13:50 PT — N089 Theorem 4: blind reconstruction level 2 VALID (Lemma T, count, c_N ≥ 0.25108207); hostile audit of Lemma T pending.
 - 2026-12-08 13:50 PT — flotation-homothety (N123) constructor B: Problem local of the paper answered positively (C⁹-close symmetric solutions with D near ½ are ellipses), unaudited. Hostile audit B and blind reconstruction B launched.
+- 2026-12-08 13:52 PT — bilipschitz-factorization (N082): paper drafted (14 pp.); two independent paper audits launched.
