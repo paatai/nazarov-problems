@@ -66,6 +66,13 @@ def P_annulus(z0, t, r0, nmax=None):
     return out
 
 
+def P_annulus_fast(z0, t, r0, ngrid=1 << 16):
+    """Same as P_annulus, by periodic linear interpolation from a fine grid in t - arg z0."""
+    ug = np.arange(ngrid + 1) * (TWO_PI / ngrid)
+    Pg = P_annulus(abs(z0) + 0j, ug, r0)
+    return np.interp(np.mod(t - np.angle(z0), TWO_PI), ug, Pg)
+
+
 def P_disc(c, theta):
     return (1 - abs(c) ** 2) / np.abs(np.exp(1j * theta) - c) ** 2
 
@@ -115,22 +122,26 @@ def part_B(r0):
         t, dF, res, deg = monotone_preimages(Ffun, thetas, M=1 << 20 if K <= 10 else 1 << 22)
         rho = np.sum(1.0 / dF, axis=1)
         mass = rho.mean()
-        worst_ratio, worst_C = 0.0, np.inf
-        for s in (0.5 * (1 + r0), 0.25 * (1 + 3 * r0) if r0 < 0.99 else r0 + 0.3 * (1 - r0)):
+        worst_ratio, worst_local = 0.0, 0.0
+        for s in (0.5 * (1 + r0), 0.25 * (1 + 3 * r0)):
             for alpha in (0.0, 0.7, 2.1, 4.0):
                 z0 = s * np.exp(1j * alpha)
                 c = B_lac(np.array([z0]), K)[0] / z0
-                PA = P_annulus(z0, t.ravel(), r0).reshape(t.shape)
+                PA = P_annulus_fast(z0, t.ravel(), r0).reshape(t.shape)
                 rho_w = np.sum(PA / dF, axis=1)
                 ratio = np.max(rho_w / P_disc(c, thetas))
                 worst_ratio = max(worst_ratio, ratio)
-                tt = np.linspace(0, TWO_PI, 4096, endpoint=False)
-                cmin = P_annulus(z0, tt, r0).min()
+                # constructor's bound localized to the arc I' = {|t - alpha| <= pi/8}:
+                # density of psi_*(m|_{I'}) <= C(I') = (1+|c|)/((1-|c|) min_{I'} P_A(z0,.))
+                tt = alpha + np.linspace(-np.pi / 8, np.pi / 8, 2049)
+                cmin = P_annulus_fast(z0, tt, r0).min()
                 C = (1 + abs(c)) / ((1 - abs(c)) * cmin)
-                worst_C = min(worst_C, C)
+                inarc = np.abs(np.angle(np.exp(1j * (t - alpha)))) <= np.pi / 8
+                rho_arc = np.sum(np.where(inarc, 1.0 / dF, 0.0), axis=1)
+                worst_local = max(worst_local, rho_arc.max() / C)
         print(f"  K={K:2d} deg psi={deg:5d} Newton residual={res:.1e} mass={mass:.6f} "
               f"density max={rho.max():.4f} min={rho.min():.4f} | max_theta rho_z0/P_D(psi(z0)) = {worst_ratio:.4f} "
-              f"(<=1 predicted) | best constructor C = {worst_C:.2f} (>= max density predicted)")
+              f"(<=1 predicted) | max [density of psi_*(m|I')]/C(I') = {worst_local:.4f} (<=1 predicted)")
 
 
 def part_C():
@@ -146,7 +157,7 @@ def part_C():
     bins = 720
     for z0 in (0.95, 0.95 * np.exp(0.5j), 0.95 * np.exp(1.0j)):
         c = (a - z0) / (1 - a * z0) / z0
-        PA = P_annulus(z0, t, r0)
+        PA = P_annulus_fast(z0, t, r0)
         h, edges = np.histogram(np.mod(F, TWO_PI), bins=bins, range=(0, TWO_PI), weights=PA)
         dens = h / (len(t) / bins)
         mid = 0.5 * (edges[1:] + edges[:-1])

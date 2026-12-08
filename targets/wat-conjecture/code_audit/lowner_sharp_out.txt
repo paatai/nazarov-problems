@@ -1,0 +1,14 @@
+== (A) annulus where |G(z)| < |z|, G = M_{3/4}(z^4) M_{8/9}(z^8) M_{15/16}(z^16) ==
+  smallest grid r0 with max_|z|=r0 |G| < r0: 0.8000 (max|G| there = 0.73600)
+== (B) lacunary B_K on annulus r0 = 0.8000: exact density and sharp Loewner inequality ==
+  K= 4 deg psi=   27 Newton residual=2.8e-13 mass=1.000000 density max=1.9391 min=0.4701 | max_theta rho_z0/P_D(psi(z0)) = 0.8228 (<=1 predicted) | max [density of psi_*(m|I')]/C(I') = 0.0372 (<=1 predicted)
+  K= 5 deg psi=   59 Newton residual=1.0e-12 mass=1.000000 density max=1.6888 min=0.5299 | max_theta rho_z0/P_D(psi(z0)) = 0.8074 (<=1 predicted) | max [density of psi_*(m|I')]/C(I') = 0.0321 (<=1 predicted)
+  K= 6 deg psi=  123 Newton residual=3.1e-12 mass=1.000000 density max=1.5881 min=0.5687 | max_theta rho_z0/P_D(psi(z0)) = 0.8009 (<=1 predicted) | max [density of psi_*(m|I')]/C(I') = 0.0296 (<=1 predicted)
+  K= 8 deg psi=  507 Newton residual=2.3e-11 mass=1.000000 density max=1.5022 min=0.6155 | max_theta rho_z0/P_D(psi(z0)) = 0.7928 (<=1 predicted) | max [density of psi_*(m|I')]/C(I') = 0.0272 (<=1 predicted)
+  K=10 deg psi= 2043 Newton residual=1.5e-10 mass=1.000000 density max=1.4629 min=0.6425 | max_theta rho_z0/P_D(psi(z0)) = 0.7878 (<=1 predicted) | max [density of psi_*(m|I')]/C(I') = 0.0260 (<=1 predicted)
+  K=12 deg psi= 8187 Newton residual=8.9e-10 mass=1.000000 density max=1.4370 min=0.6601 | max_theta rho_z0/P_D(psi(z0)) = 0.7845 (<=1 predicted) | max [density of psi_*(m|I')]/C(I') = 0.0252 (<=1 predicted)
+== (C) negative control: automorphism phi=(a-z)/(1-az), annulus where |phi|<|z| fails near z=-1 ==
+  max over |z|=r0 of |phi(z)|/|z| = 1.0728 (> 1 means the hypothesis of Lemma 3.2 fails on A)
+  z0=0.950: |psi(z0)|=0.9023, max_theta [psi_*(omega_A) density]/P_D(psi(z0)) = 0.798
+  z0=0.834+0.455j: |psi(z0)|=0.9494, max_theta [psi_*(omega_A) density]/P_D(psi(z0)) = 0.797
+  z0=0.513+0.799j: |psi(z0)|=0.9971, max_theta [psi_*(omega_A) density]/P_D(psi(z0)) = 1.798

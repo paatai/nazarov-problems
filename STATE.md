@@ -23,7 +23,8 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - hinf-large (N140): paper drafted (18:01 PT; 15 pp.; real-part form and remarks 6.2, 9.2, 9.5 beyond-list); paper audits 1 (bc-728a05de…),
   2 (bc-b01561b0…) running.
-- tsirelson-moderate (N077): writer running (bc-009384e7…).
+- tsirelson-moderate (N077): paper drafted (18:05 PT; 15 pp.; strengthened uniform Theorem 1 and other items beyond-list); paper audits
+  1 (bc-bcef1ec4…), 2 (bc-49bcbd1e…) running.
 - riesz-max-principle (N047): paper drafted (17:43 PT; 16 pp.; the 19.2 sphere constant from the blind reconstruction flagged beyond-list);
   paper audits 1 (bc-aa60cb6f…), 2 (bc-2b6b9da9…) running.
 - sphere-skeletons version 2 (N069 second pass: Lemma P for N = 3, dumbbell excluded): v2 drafted (18:00 PT; 33 pp.; new §8; v1 = commit
@@ -160,7 +161,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - tsirelson-moderate (P067-Q7 / N077, moderate deviations of smooth linear statistics of GEF zeros under t/r → 0): constructor A (16:40 PT;
   unaudited) claims the full answer YES (Theorem 1: linear response uniform in r, no logs; Theorem 2: MDP under t/r → 0; Corollary 3: t = κr,
   κ → 0). Blind (17:09 PT): T1–T4 all VALID (independent proofs; T1 with error |λ|^{1/16}log^{3/2}). Hostile (17:17 PT): VALID, no fixes;
-  new AFAWCT. **VERIFIED → N077 SOLVED in repo.** Paper writer (paper/tsirelson-moderate/): bc-009384e7… running.
+  new AFAWCT. **VERIFIED → N077 SOLVED in repo.** Paper drafted (18:05 PT; 15 pp.); paper audits running.
 - hinf-large (P014-Q2 / N140, is H^∞ large in H²?): constructor A (16:55 PT; unaudited) claims the full answer YES (‖F‖_∞ < 143β^{−4};
   disc algebra large too; via anti-analytic partial minimization of Nazarov's functional). Hostile (17:24 PT): no fatal error; main
   theorems VALID (fixes expository; the conditional exponent-2 reading of §6.2 is wrong); new AFAWCT (ψ_j = z^j: Kislyakov 1981). Blind
