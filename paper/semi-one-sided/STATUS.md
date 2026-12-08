@@ -367,7 +367,10 @@ Fourteen items; [EV], [Ko] and [PW] are new.
   C1; P1). Both found no mathematical error.
 - Version 2, revision 1 applies all required fixes (`REVISIONS.md`): `main.tex` md5 5082bc3013f94738230855b9a402ee97, `main.pdf` md5
   c3139111112bf76b69a04c44754cb357, 21 pp.; clean build.
-- **Version 2: awaiting confirmation of revision 1 by both paper auditors.**
+- **Version 2: FINAL** (passed two independent version-2 paper audits; both re-reviews of version 2, revision 1 PASS on main.tex md5 5082bc30…,
+  main.pdf md5 c3139111…, 21 pp.). Version 2 supersedes version 1 (commit e1a545c). Credits as recorded in `targets/semi-one-sided/AUDIT.md` (second pass):
+  q = 1 and the radial-majorant case partly known (Paley–Wiener + Kovrijkine); the arc/comb theorem and q ≥ 2 new as far as we can tell; Q5 open in general
+  (N134 PARTIAL). Marked final 2026-12-08 03:32 PT.
 - (First v2 draft: `main.tex` md5 1d83ab3d4714d534e0fc1d85f93cc9db, `main.pdf` md5 74098e9a249de70b89de21c2c4fddfc6.)
 - Version 1 (FINAL): `main.tex` md5 df86c0547260a22048075401f5919e22, `main.pdf` md5 7057deef818de5d876541f81bdec5947, 16 pp.
 - Weakened relative to the sources: the auditor's C > 432 for q = 1 is replaced by an absolute constant 24π(1 + κ) (item 4 above);

@@ -131,7 +131,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-69 final papers (each passed two independent paper audits), 1150 pages in total.
+69 final papers (each passed two independent paper audits), 1162 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -161,7 +161,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Tails of the length of the gradient curve to the sink for the Gaussian entire function potential](paper/gradient-curve-tail/main.pdf) | N064 | 13 | final |
 | [On the necessity of the Green-potential conditions of Nazarov, Treil and Volberg for the two-weight Hilbert transform](paper/green-potential/main.pdf) | N006 | 27 | final |
 | [Two-weight L^p inequalities for the Haar multiplier family: the copied list suffices](paper/haar-lp-two-weight/main.pdf) | N004 | 16 | final |
-| [On the largeness of H^∞ in H^2: an answer to a question of Nazarov](paper/hinf-large/main.pdf) | N140 | 15 | final |
+| [On the largeness of H^∞ in H^2: an answer to a question of Nazarov](paper/hinf-large/main.pdf) | N140 | 22 | final |
 | [Periodic and twisted fixed points of the intersection body operator, and its dynamics on convex bodies](paper/intersection-twisted/main.pdf) | N107 | 17 | final |
 | [Gaussian moderate deviations for the number of zeros of the Gaussian entire function](paper/jlm-constants/main.pdf) | N076 | 16 | final |
 | [On two questions of Nazarov about large spaces in the coefficient problem](paper/large-spaces/main.pdf) | N141, N142 | 13 | final |
@@ -189,7 +189,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Non-uniqueness of rough-data solutions of the critical fractal Burgers equation](paper/rough-burgers/main.pdf) | N170 | 18 | final |
 | [Strongly asymptotically Toeplitz composition operators](paper/sat-composition/main.pdf) | N167 | 13 | final |
 | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) | N163 | 20 | final |
-| [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) | N134 | 16 | final |
+| [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) | N134 | 21 | final |
 | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) | N068 | 25 | final |
 | [On the coarse equidistribution of the argument of entire functions of small order](paper/small-order-argument/main.pdf) | N061 | 13 | final |
 | [Analyticity in time and backward uniqueness for a degenerate evolution equation](paper/smooth-backward-uniqueness/main.pdf) | N181 | 16 | final |
