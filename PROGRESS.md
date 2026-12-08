@@ -572,3 +572,4 @@
 - 2026-12-07 23:50 PT — semi-one-sided constructor B launched on the missing lemma (L*) (which would settle Q5).
 - 2026-12-08 00:02 PT — semi-one-sided paper audit 1: PASS WITH FIXES (no error affecting any result; the beyond-list Propositions 4.3 and 5.4 check out; four local fixes). Waiting for audit 2.
 - 2026-12-08 00:13 PT — semi-one-sided paper audit 2: PASS WITH FIXES (no mathematical error or gap; citation and naming fixes). Revision 1 delegated to the paper writer (both audits merged).
+- 2026-12-08 00:22 PT — semi-one-sided paper revision 1 (all required fixes of both audits; 16 pp.). Sent to both auditors for confirmation.

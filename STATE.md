@@ -25,7 +25,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
   running.
 - semi-one-sided (N134): paper drafted (23:34 PT; 16 pp.); paper audit 1 (00:02 PT): PASS WITH FIXES (Props 4.3, 5.4 check out; δ > 0 in
   Prop. 5.3; one scope sentence; two source locators); audit 2 (00:12 PT): PASS WITH FIXES (no error; Ch. 3 locator; "Nazarov's Lemma 2.5";
-  STATUS labels). Revision 1 by the writer (bc-ab04a407…): running.
+  STATUS labels). Revision 1 done (00:21 PT; 16 pp.); confirmation by both auditors: running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
