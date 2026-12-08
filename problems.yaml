@@ -2137,6 +2137,8 @@ problems:
   - conical points
   - frequency function
   - Dini condition
+  recorded: 2026-12-08 12:10 PT
+  recorded_commit: e2cc818
 - id: N100
   slug: boundary-uniqueness-conjecture-lin-for-harmonic
   title: Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains
