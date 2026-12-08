@@ -18,3 +18,13 @@ The first run of constructor A (bc-ae712ec8…) hit its time limit at 14:00 PT w
   false; a corrected form is conjectured.
 Launched 15:15 PT: hostile audit (bc-0b0ce3cc…, `audit_hostile.md`) and blind reconstruction, level 1 (bc-0f276f63…, `blind_reconstruction.md`;
 H1 = Theorem A, H2 = Proposition B).
+- Hostile audit (bc-0b0ce3cc…, `audit_hostile.md`), finished 15:52 PT: nothing invalid; overall PASS WITH FIXES. **Theorem A** valid (V_β ⊊ V_β^→ confirmed
+  by examples E1, E2) but KNOWN IN SUBSTANCE (E1, E2 lie under L¹(P) Lipschitz tents; a one-sided envelope reduces the theorem to the classical BM1
+  (β = 1) or to Vasilyev (β < 1)); **Proposition B** valid, NEW AS FAR AS WE CAN TELL (the closest known obstruction, Belov–Havin / MNH §1.18, is
+  different); **Theorem 1′** valid, KNOWN (a corollary of Baranov–Havin, Funct. Anal. Appl. 2006, Theorems 1.2 and 1.4); **Theorem D** and Example C VALID
+  WITH FIXES (minor), new, modest; **Proposition F** valid, new (internal interest); Theorem R (i) valid, (ii) valid via Baranov–Havin Thm 1.2 (a restatement
+  of that criterion); Lemmas 1, N valid, Lemma 2 VALID WITH FIXES (minor). Fixes: present Theorem A as a known-in-substance variant; the §8 example
+  (h_j = 1, L_j = j²) is wrong (the smoothed peak is ≈ 2^j ln2/j = o(2^j); confirmed numerically) → h_j = 1, L_j = j/2 at j = 2^m only; credit
+  Baranov–Havin for Theorem 1′ and R(ii); minor wording (#N(a) ≤ 11; the cell system in Lemma 1 is finite). Not checked against source: the
+  Havin–Mashreghi papers themselves.
+- Pending: blind reconstruction (bc-0f276f63…).
