@@ -166,3 +166,46 @@ The bibliography (12 items) is byte-identical to version 1, which was audited fo
 6. **The Riemann-sum bound at α = 0.8407**: confirmed independently (§4).
 
 Read-only git commands only; the paper was not edited.
+
+## Re-review of version 2, revision 1
+
+**Verdict: PASS.**
+
+Re-reviewed: `main.tex` md5 e86566b1d24d79d03f6ebcb61f5829cc (974 lines) and `main.pdf` md5 0f1474f1a8e23fddfb81a784bb72ea80 (22 pages). The comparison is against the audited draft in commit 41b2fce (`main.tex` md5 de8f32928bd39f44741b6f163efc6544). I read `REVISIONS.md` ("Version 2, revision 1") and the revised paper, but not the other version-2 audit report.
+
+1. **Only the listed passages changed.**
+   - `git diff 41b2fce -- paper/hinf-large/main.tex` changes 12 lines: 208, 726, 728, 730, 732, 737, 748, 750, 752, 756, 771 and 894. These are exactly the lines listed in `REVISIONS.md`.
+   - Applying the rename Ψ_α → Υ_α to the audited draft leaves only lines 208, 730, 732 and 894 different from revision 1. So lines 726, 728, 737, 748, 750, 752, 756 and 771 are pure renames.
+   - The draft has 27 occurrences of Ψ_α on 9 lines. Revision 1 has 28 occurrences of Υ_α: the 27 renamed ones and one in the new text of line 732.
+   - Υ occurs nowhere else, and every remaining Ψ is Ψ_λ. The rename therefore removes the clash with Ψ_λ and creates no new one.
+   - The preamble, the author lines, the acknowledgment and the bibliography are byte-identical to the audited draft.
+2. **My fixes are correctly applied.**
+   - P1 (line 730) is exactly my replacement text. Its values 2.622057…, 0.452481…, 13.33754… and 27.08476… are correct truncations of 2.6220575543, 0.4524819862, 13.3375433167 and 27.0847689536.
+   - P2 (line 208): my replacement text appears verbatim from "the functionals" on.
+   - P3 (line 894) is exactly my replacement text.
+3. **The other auditor's fixes introduce no error.** I checked them against the revised text and `REVISIONS.md` only.
+   - *The rename (2-P1)* is mechanical (item 1).
+   - *The §1.5 sentence (2-P2, line 208)* now reads: "With these bounds the norming function ν_ψ itself serves as test function for the Bregman term, and no cutoff is needed: for Theorem 1.9 we combine the L² bound with the functional Φ, and for Theorem 1.8 the weak-L² bound with the functionals Φ_{α,s} …". This is correct. Lemma 9.12 (for Theorem 1.9) uses τ = ν_ψ with Corollary 9.11 for Φ = Φ_{1,1}. Lemma 9.7 (for Theorem 1.8) uses τ = ν_ψ with Lemma 9.6, which rests on the weak-L² bound of Lemma 9.4(a). Neither uses a cutoff. The old sentence suggested that only Theorem 1.9 avoids the cutoff, so the new one is more accurate, and the merged sentence (audit 2's text, then mine) reads correctly.
+   - *The §9.3 numerical description (2-P3, line 732)*: each claim holds.
+     - Υ_α''b_α is decreasing, so left sums on a geometric grid in [1, X] bound the integral over [1, X] from above.
+     - For the tail I recomputed ∫_X^∞ 2αx^{2α−2}·2m_α²/(p_α(X)²x) dx = 2αm_α²X^{2α−2}/((1−α)p_α(X)²). This agrees with the text; the two bounds used are those on line 728, together with the monotonicity of p_α.
+     - (1−t)(1+t²)^{−α} is decreasing on [0, 1], so right sums bound q_α(1) from below, and hence A_α from above.
+     - The description matches `sigma_upper` in `code/constants_v2.py`. The script uses X = 10¹⁶ and a geometric grid with 4·10⁶ cells. It evaluates p_α through the complementary regularized incomplete beta function, multiplied by 1 − 10⁻⁹. It takes right sums for q_α(1), with an extra margin of 10⁻¹² that the text need not mention. The bounds σ_{3/4} < 13.3377, 27.085, 24.1813… and 24.1815 are unchanged.
+4. **No statement or constant changed.**
+   - No theorem, lemma, proposition or corollary statement is in the diff.
+   - The only numbers on changed lines are the four values of line 730, which are the same values now truncated, and the unchanged bounds of line 732.
+   - All 72 labels have the same numbers and pages as in the build of the audited draft.
+5. **The PDF compiles cleanly.**
+   - Four pdflatex passes of a /tmp copy all exit with code 0. There are no warnings, no undefined references and no overfull or underfull boxes, and the PDF has 22 pages.
+   - The PDF Author is "Curated by Paata Ivanisvili", and the Creator and Producer fields are empty.
+   - `pdftotext` of the fresh PDF is identical to that of `main.pdf`, and no auxiliary files are left in the paper directory.
+6. **Code.**
+   - `constants_v2.py` and `check_v2.py` changed only in comments, one docstring line and the local variable `Psi2` → `Ups2`.
+   - Rerun in /tmp, both reproduce their output files byte for byte.
+   - The md5 values are `constants_v2.py` 0d38ea22…, `check_v2.py` 2f84f5f9…, and the unchanged outputs 31e2e6c0… and b2cd7ac1…, as in `REVISIONS.md` and `STATUS.md`.
+7. **`STATUS.md`.**
+   - Its revision-1 md5 values (`main.tex` e86566b1d24d79d03f6ebcb61f5829cc, 974 lines; `main.pdf` 0f1474f1a8e23fddfb81a784bb72ea80; 22 pp.) match the files.
+   - Its constants row has the truncated values, and it uses Υ_α.
+8. **Names.** The changed lines contain no company, lab or product names. The only such occurrence in `main.tex` is still the required acknowledgment line.
+
+Read-only git commands only; the paper was not edited.

@@ -256,3 +256,62 @@ This is exactly the required scope.
 - `paper/hinf-large/code_audit2_v2/`: `constants_audit.py`, `pipeline_audit.py` and `stress_L2_audit.py`, with their
   `*_output.txt` files. They are single-threaded and total about 36 kB.
 - Nothing else was edited, and no git write command was run.
+
+## Re-review of version 2, revision 1
+
+**Status: PASS.** Revision 1 applies P1–P3 of this audit exactly. The other auditor's fixes introduce no error, no
+statement or constant changed, the PDF builds cleanly from `main.tex`, and the md5 values in `STATUS.md` match.
+
+Re-reviewed files:
+- `main.tex`: md5 `e86566b1d24d79d03f6ebcb61f5829cc`, 974 lines.
+- `main.pdf`: md5 `0f1474f1a8e23fddfb81a784bb72ea80`, 22 pp.
+
+I compared them with the audited draft in commit `41b2fce` (`main.tex` md5 `de8f3292…`). I read `REVISIONS.md`
+("Version 2, revision 1") and the revised paper. I did not read `AUDIT_paper_1_v2.md`.
+
+1. **Only the listed passages changed.** `git diff 41b2fce -- paper/hinf-large/main.tex` changes lines 208, 726, 728, 730,
+   732, 737, 748, 750, 752, 756, 771 and 894. That is exactly the list in `REVISIONS.md`, and the line count is unchanged.
+2. **P1–P3 are applied exactly.** I applied my replacement texts to the audited draft and compared the result with
+   revision 1. The only remaining differences are the other auditor's three fixes, covered in item 3.
+   - **P1.** No `\Psi_\alpha` remains. `\Upsilon` occurs 28 times: the 27 renamed occurrences plus one in the text of P3.
+     All of them are in §9.3 and in the proof of Lemma 9.7 in §9.4. All 20 occurrences of `\Psi_\lambda` are unchanged.
+     The PDF text has 28 Υ glyphs.
+   - **P2.** Line 208 contains my replacement text verbatim.
+   - **P3.** Line 732 contains my replacement text verbatim, with `\Upsilon_\alpha''`.
+3. **The other auditor's fixes introduce no error.**
+   - **Truncated constants (line 730).** To high precision, m_{3/4} = 2.6220575543…, q_{3/4}(1) = 0.4524819862…,
+     σ_{3/4} = 13.3375433167… and 2m_{3/4}(2σ_{3/4})^{1/2} = 27.0847689536…. So 2.622057…, 0.452481…, 13.33754… and 27.08476…
+     are correct truncations. Every other `\ldots` constant in the paper is also a correct truncation: 13.54238…, 24.1813…,
+     142.08…, 9.244…, 1.7519… and 0.0257…. The display now follows the paper's convention. The audited draft had rounded
+     the three values in line 730, and my version-2 audit did not flag it.
+   - **φ_{α,s} (line 208).** The new text reads "Φ_{α,s}(z) = φ_{α,s}(|z|), where φ_{α,s}(0) = φ′_{α,s}(0) = 0 and
+     φ″_{α,s}(r) = (1+r²/s²)^{−α}". This agrees with the definition in §9.1, φ_{α,s}(r) = ∫₀^r (r−t)ω_{α,s}(t) dt. It also
+     removes a bare φ: in §1.5 that symbol denotes the plain functional, with φ′ = arctan.
+   - **Remark 10.2 (line 894).** The new text says that no minimizer g = f + k_λ(f) with ‖f‖₂ ≤ 1 has |g| = u. That is
+     exactly what the argument proves. Here u = H·1_E ≥ 0. If |g| = u, then ∫(|g| arctan|g|)² = ℓ(H arctan H)² > 5.29 > π²/2,
+     which contradicts Lemma 9.4(b) with M = π/2. The old wording, "u is not a minimizer", said the same thing less precisely.
+4. **No statement or constant changed.**
+   - All 37 theorem, lemma, proposition, corollary and problem environments are identical, except Lemma 9.6. That one
+     differs only by the rename.
+   - I compared every number in the two files. The only numbers removed are the three rounded values. The only numbers
+     added are their truncations and small integers in the new texts of P2 and P3, such as 10¹⁶, 10⁻⁹ and exponents.
+   - All the bounds are unchanged: 13.3377, 27.085, 24.1815, 27.09, 13.543, 24.19, 12.091, π√6 and 7.70.
+5. **Build and hygiene.**
+   - A `/tmp` copy of `main.tex` compiles in four pdflatex passes to 22 pp., with no warnings, no undefined references and
+     no over- or underfull boxes.
+   - Its `pdftotext` output is identical to that of the committed PDF.
+   - The PDF Author is "Curated by Paata Ivanisvili", and Creator and Producer are empty.
+   - The author line and the acknowledgment line are unchanged; I checked them by string comparison with the audited
+     draft. The changed lines contain no names.
+6. **STATUS.md and code.**
+   - The revision-1 md5 values in `STATUS.md` match the files: `main.tex` e86566b1… and `main.pdf` 0f1474f1…, 22 pp.
+   - The code md5 values also match: `constants_v2.py` 0d38ea22… and `check_v2.py` 2f84f5f9…. The output files 31e2e6c0…
+     and b2cd7ac1… are unchanged since `41b2fce`.
+   - The code changes are limited to comments and one renamed local variable, `Psi2` → `Ups2`.
+   - I reran `constants_v2.py` in `/tmp`. It reproduces `constants_v2_output.txt` byte for byte and reports "all checks
+     passed".
+   - `STATUS.md` records this audit's version-2 verdict correctly.
+7. **Optional suggestions.** O1–O7 are not applied; `REVISIONS.md` gives the reasons. None of them was required, so this
+   does not affect the verdict.
+
+This re-review wrote only this section. Scratch copies are in `/tmp` only, and no git write command was run.
