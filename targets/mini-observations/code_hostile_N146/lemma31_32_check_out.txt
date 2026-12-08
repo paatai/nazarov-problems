@@ -1,0 +1,7 @@
+Lemma 3.1 (i): Chebyshev extremal, worst ratio log(||p||_I/||p||_E) / log((A|I|/|E|)^k)
+  max over k,|E|: 0.9616  (<= 1 required)
+Lemma 3.1 (ii): random complex polynomials, E = union of random intervals
+  max ratio of logs over 400 trials: 0.3551  (<= 1 required)
+Lemma 3.2: T_n^{(j)}(1) vs (B n^2/j)^j, and random complex p
+  Chebyshev: max log ratio = 0.7738 (<= 1 required)
+  random complex: max log ratio = 0.6582 (<= 1 required)

@@ -1,0 +1,50 @@
+(A) mass of rho (should be 1-m) and u_quad vs closed form / zero on K
+  m=0.5: mass(rho)=0.49999999999999999663  1-m=0.5
+    y=      2.5e-7 u_quad=      -6.6461313945999 closed=      -6.6461313945999 diff=1.06e-24
+    y=       0.005 u_quad=     -1.69815395139782 closed=     -1.69815395139782 diff=2.13e-20
+    y=   0.0833333 u_quad=    -0.355360767552876 closed=    -0.355360767552876 diff=3.69e-19
+    y=       0.225 u_quad=   -0.0128296540188722 closed=   -0.0128296540188722 diff=8.59e-19
+    y=     0.24975 u_quad=  -1.21777027630578e-5 closed=  -1.21777027630588e-5 diff=9.69e-19
+    y=     0.25025 u_quad=  9.70173112374047e-19 closed=                   0.0 diff=9.7e-19
+    y=       0.625 u_quad=  2.33728508054886e-18 closed=                   0.0 diff=2.34e-18
+    y=        0.97 u_quad=   2.3667799292633e-18 closed=                   0.0 diff=2.37e-18
+  m=0.2: mass(rho)=0.79999999999999999569  1-m=0.8
+    y=      4.0e-8 u_quad=     -2.64306037061273 closed=     -2.64306037061273 diff=1.39e-25
+    y=      0.0008 u_quad=    -0.664288175248319 closed=    -0.664288175248319 diff=3.45e-21
+    y=   0.0133333 u_quad=     -0.13336595993652 closed=     -0.13336595993652 diff=5.79e-20
+    y=       0.036 u_quad=  -0.00457573623825047 closed=  -0.00457573623825047 diff=1.58e-19
+    y=     0.03996 u_quad=  -4.30584483504392e-6 closed=   -4.3058448350441e-6 diff=1.76e-19
+    y=     0.04004 u_quad=   1.7629617791331e-19 closed=                   0.0 diff=1.76e-19
+    y=        0.52 u_quad=  2.23952731682817e-18 closed=                   0.0 diff=2.24e-18
+    y=        0.97 u_quad=  2.67770582009358e-18 closed=                   0.0 diff=2.68e-18
+  m=0.05: mass(rho)=0.94999999999999999552  1-m=0.95
+    y=      2.5e-9 u_quad=    -0.660131968845635 closed=    -0.660131968845635 diff=9.06e-27
+    y=      5.0e-5 u_quad=     -0.16545758094138 closed=     -0.16545758094138 diff=1.81e-22
+    y= 0.000833333 u_quad=   -0.0329946313960331 closed=   -0.0329946313960331 diff=3.02e-21
+    y=     0.00225 u_quad=   -0.0011235583645922 closed=   -0.0011235583645922 diff=8.17e-21
+    y=   0.0024975 u_quad=  -1.05604555091795e-6 closed=  -1.05604555091796e-6 diff=1.12e-20
+    y=   0.0025025 u_quad=  1.12297190360948e-20 closed=                   0.0 diff=1.12e-20
+    y=     0.50125 u_quad=  2.20463326894855e-18 closed=                   0.0 diff=2.2e-18
+    y=        0.97 u_quad=  2.72950376820419e-18 closed=                   0.0 diff=2.73e-18
+  worst |u_quad - closed| = 2.73e-18
+(B) incomplete-polynomial density check: rho/(1-m) vs (1/(pi(1-m)x))sqrt((x-m^2)/(1-x)) is the same formula; max of u on fine grid of (0,m^2) (must be < 0):
+  m=0.5: max of u over 2079 points of (0,m^2) (m^2-x down to 1e-20 m^2): -3.849e-31 at 1-x/m^2=1.0e-20; u/(m^2-x)^1.5 at 1-x/m^2=1e-20: -3.0792
+  m=0.1: max of u over 2079 points of (0,m^2) (m^2-x down to 1e-20 m^2): -6.70025e-32 at 1-x/m^2=1.0e-20; u/(m^2-x)^1.5 at 1-x/m^2=1e-20: -67.0025
+  m=0.003: max of u over 2079 points of (0,m^2) (m^2-x down to 1e-20 m^2): -2.00001e-33 at 1-x/m^2=1.0e-20; u/(m^2-x)^1.5 at 1-x/m^2=1e-20: -74074.4
+(C) inclusions (7.1) and bounds (a), (b) on a grid
+  (7.1): 42 (m,t) pairs, violations: 0
+  (a): max of LHS/RHS = 0.124427 (must be <= 1)
+  (b): max of LHS/RHS = 0.00114823 (must be <= 1)
+(D) atomic discretisation: n atoms, m n at 0, (1-m)n at mid-quantiles of rho/(1-m); compare level points
+  m=0.1, n=4000: max on (0,m^2) minus max on K = -4.048e-03 (should be < 0)
+    un-renormalised: max |discrete potential + C_m - u_m| on (0, 0.9 m^2) = 1.602e-06; discrete max on [0,1] + C_m = 1.733e-04 (continuous max = 0)
+    t=0.05: discrete level point 0.0040179, continuous x_t 0.0040825, ratio 0.9842
+    t=0.2: discrete level point 0.00075509, continuous x_t 0.00076369, ratio 0.9887
+    t=0.5: discrete level point 3.6141e-05, continuous x_t 3.6664e-05, ratio 0.9857
+    t=1.0: discrete level point 2.3988e-07, continuous x_t 2.4659e-07, ratio 0.9728
+  m=0.05, n=20000: max on (0,m^2) minus max on K = -1.958e-03 (should be < 0)
+    un-renormalised: max |discrete potential + C_m - u_m| on (0, 0.9 m^2) = 1.760e-07; discrete max on [0,1] + C_m = 3.466e-05 (continuous max = 0)
+    t=0.05: discrete level point 0.00054947, continuous x_t 0.00055897, ratio 0.9830
+    t=0.2: discrete level point 2.2812e-05, continuous x_t 2.4932e-05, ratio 0.9150
+    t=0.5: discrete level point 5.3234e-08, continuous x_t 6.1494e-08, ratio 0.8657
+    t=1.0: discrete level point 2.4179e-12, continuous x_t 2.7918e-12, ratio 0.8661
