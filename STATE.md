@@ -10,8 +10,8 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
 - Continue from the current state and the pending audits, blind reconstructions and revisions; do not restart.
 - Attack only problems verified STILL OPEN (literature_status STILL OPEN after the openness check).
 - Green (or half) disks only after a hostile audit AND a blind reconstruction.
-- Author line exactly 'Curated by Paata Ivanisvili'. Commits by Paata Ivanishvili <ivanishvili.paata@gmail.com>, no Co-authored-by; never any
-  teachx address anywhere (nzsanitize.py redacts teachx addresses since 2026-12-08 11:00 PT).
+- Author line exactly 'Curated by Paata Ivanisvili'. Commits by Paata Ivanishvili <ivanishvili.paata@gmail.com>, no Co-authored-by. Never
+  include any company or work e-mail address in any file, commit message or PR (nzsanitize.py redacts such addresses).
 - The repository is being made PUBLIC. Another agent changes the README intro to 'A public collection of open problems found in Fedor
   Nazarov's papers, assembled by Grok Bot' with smaller status disks so rows fit. DONE in commit 2121ef03 (11:11 PT), which changed README.md AND
   scripts/build_index.py, so README rebuilds keep the public intro and the new table format (checked: a rebuild changes only data rows).
