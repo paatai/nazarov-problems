@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 14:41 PT (= 22:41 UTC; hour ~67 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 14:43 PT (= 22:43 UTC; hour ~67 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -433,7 +433,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   proof cannot extend to Problem 2 (= ML1) is FALSE — exact Lipschitz graph cones are star-shaped about εe_d for every ε > 0, and by Euler's identity
   |F − y′·∇F| ≤ C_Lβ|y′| for Θ(T), so star-shapedness about aρe_d with a = O(β) survives; the auditor sketches N(ρ) ≤ (1 + 16C_Lβ)N(2ρ) for
   β < 1/(33C_L), with numerics). Revision 1 done (14:37 PT; md5 9800061b… / c0be8608…; 13 pp.; R1 as a full proof via audit 2 O3, R2 merged,
-  R3 at l. 514, 520, 144; optional items except audit 1 O1–O2 and audit 2 O6; REVISIONS.md); confirmations by both paper auditors running. In parallel,
+  R3 at l. 514, 520, 144; optional items except audit 1 O1–O2 and audit 2 O6; REVISIONS.md); confirmation by auditor 1: PASS (14:43 PT; the new
+  Remark 4.9 proof airtight); confirmation by auditor 2 running. In parallel,
   constructor B on ML1 = Problem 2 in full
   (targets/boundary-doubling-lipschitz/constructor_B.md; bc-0566d05d…) running; if ML1 is verified, paper v2.
 - The remaining untargeted open problems are rated low tractability or are verification tasks of claimed 2026 preprints (UNCLEAR: N084,

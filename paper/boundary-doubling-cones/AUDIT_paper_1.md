@@ -277,3 +277,57 @@ Theorem numbers in the cited versions:
   - Part A independently confirms every constant listed in §1.
   - Part B is the star-shapedness test supporting R3. For two nonconvex cones, \(\{y_3>-|y'|\}\) and \(\{y_3>\frac12|y'|\cos3\theta\}\), under \(\Theta=\mathrm{id}+\phi\) with \(\operatorname{Lip}\phi<\beta\) and \(\beta\in\{0,0.01,0.03,0.06\}\) at \(\rho\in\{1,10^{-2}\}\), the smallest admissible \(a\) is between about \(0.2\beta\) and \(0.85\beta\), and is 0 up to the resolution for \(\beta=0\). It always lies below \(\sup(F-w'\cdot\nabla F)/\rho\), and \(\sup|F-w'\cdot\nabla F|/(\beta|w'|)\) lies in \([0.57,1.00]\).
   - These are numerics only.
+
+## Confirmation round (revision 1)
+
+- **Revision checked:** commit 0982f6da. `main.tex` md5 9800061bec7e0d5c7fbe40650ff6d6fa and `main.pdf` md5 c0be8608f4726804882aa667bca79605 (both checked; they match `REVISIONS.md`), 13 pp.
+  - Base: revision 0, commit 29dad358 (`main.tex` 306c8c68d86b2753c0f0ac86295a2d9d).
+  - `code/` is unchanged (`constants_check.py` 35e6280ae780de647a356df71af5eafc, output 7f9aff7989f2554a7d965c3684b2569b).
+- **What I read:** `REVISIONS.md` and `git diff 29dad358 0982f6da -- main.tex`. The diff edits 12 lines and adds one bibliography entry. I compared every edited line word by word: each change is listed in `REVISIONS.md`, and there are no other changes. I did not read the other audit beyond the passages quoted in `REVISIONS.md`.
+
+### Verdict: PASS
+
+All three required fixes are resolved correctly. The other changes, including the reviser's deviations, are correct and introduce no error or overclaim. The fresh build, the metadata, the author line, the acknowledgment and the `code/` rerun are all clean.
+
+### Required fixes
+
+**R1, Remark 4.9 (l.358).** The reviser resolved this with a complete argument instead of a sketch label. I checked it line by line, and it is airtight, so no label is needed.
+
+- **Secants.** Write \(\Omega\cap B(x_0,17t)=\Theta(\{y_d>\varphi(y')\})\), with \(\varphi\) \(\tau'\)-Lipschitz and \(e\) the image of \(e_d\) under the linear part of \(\Theta\). For \(P,Q\in\partial\Omega\cap B(x_0,17t)\), \(|(P-Q)\cdot e|\le\tau'|(P-Q)-((P-Q)\cdot e)e|\). The double cone \(\Gamma\) is closed and invariant under all real scalings.
+- **Tangent planes.** Let \(x_i=(z',f(z'))\) with \(f\) differentiable at \(z'\). Then \((w',\nabla f(z')\cdot w')=\lim_{s\downarrow0}s^{-1}[(z'+sw',f(z'+sw'))-x_i]\). For small \(s\) these points lie on \(\partial\Omega\cap B(x_0,17t)\), because \(x_1\in B(x_0,17t)\). Hence \(\nu(x_i)^\perp\subset\Gamma\).
+- **Angle and sign.** Let \(\theta\) be the angle between \(\nu\) and \(e\). Testing \(v=e-(e\cdot\nu)\nu\in\nu^\perp\) gives \(|\tan\theta|\le\tau'\). If \(\theta>\pi/2\), then \(x_i+s\nu\) would lie below the graph over \(e^\perp\) for small \(s>0\), since points \(x_i+v\) with \(v\cdot e<-\tau'|v-(v\cdot e)e|\) are outside \(\Omega\). That contradicts \(\nu\) pointing into the epigraph of \(f\). So \(\theta\le\arctan\tau'\), and \(|\nu-e|=2\sin(\theta/2)\le\tan\theta\le\tau'\).
+- **The new \(\tau'\) clause.** \(\tau_\Omega(x_0,t)\le\tau^*(t)<1\), and \(Lip(\tau)\subset Lip(\tau'')\) for \(\tau\le\tau''\). So \(\partial\Omega\cap B(x_0,17t)\in Lip(\tau')\) for every \(\tau'\in(\tau^*(t),1)\), and letting \(\tau'\downarrow\tau^*(t)\) gives \(|\nu(x_0)-\nu(x_1)|\le2\tau^*(t)\).
+- **Remaining steps.** These are unchanged and were verified in the first round: the cap estimate \(2(1+L^2)\) on the convex hull, \(|x_0-x_1|\le16t<17t\) with \(t=|y'-z'|/(16\mu)\le\rho_0\), and the Dini modulus. The final step "so \(f\in C^1\)" uses a standard fact: a Lipschitz function whose a.e. gradient is uniformly continuous on a set of full measure is \(C^1\). The modulus may have to be replaced by \(\omega(2s)\), which is still Dini.
+- **Use.** The remark is still used only in credit statements.
+
+**R2, Theorem C, "Quasiconformality" (l.462).** The merged paragraph is correct.
+
+- The area bound comes first and uses only a.e. differentiability off \(\mathbb R\) and the area formula, so the argument is not circular.
+- \(\tilde F\) is continuous and locally Lipschitz off \(\mathbb R\), so it is absolutely continuous on compact segments of every horizontal line other than \(\mathbb R\).
+- \(|\partial_2\tilde F|\le|D\tilde F|\in L^2(Q)\). By Tonelli's theorem, \(\partial_2\tilde F\) is integrable on almost every vertical segment, and there it is the a.e. derivative along the segment.
+- On such a segment, \(\tilde F\) is locally absolutely continuous on each open half, has an integrable derivative, and is continuous up to \(\mathbb R\). It is therefore absolutely continuous on each closed half, and hence on the whole segment.
+- The ACL property with \(L^2_{\rm loc}\) partial derivatives gives \(W^{1,2}_{\rm loc}\). Together with \(|D\tilde F|^2\le K_LJ_{\tilde F}\) a.e., this makes \(\tilde F\) \(K_L\)-quasiconformal.
+
+**R3, §9 and §1.5.**
+- l.514 and the end of l.520 are my texts verbatim, and l.144 now reads "states open problems".
+- Problem 2 itself is unchanged and is now described neutrally. The star-shapedness criterion is stated correctly; the base point \(a\rho e_d\) lies in the domain since \(F(0)=0\). The Euler identity is stated correctly, and the sentence "We have not written out the details." is present.
+- The abstract (l.46), l.132 and l.147 remain consistent with this.
+
+### Other changes
+- **l.132 (reviser's deviation).** The text now says \(T\) is invariant only under the dilations for which \(\beta\log s\) is a period of \(\psi\). This is correct: \(sT=\{y_3>|y'|\psi(\theta-\beta\log|y'|+\beta\log s)\}\), so \(sT=T\) exactly when \(\beta\log s\) is a period of \(\psi\). For nonconstant continuous \(\psi\) the periods form a discrete group \((2\pi/n)\mathbb Z\), so "not invariant under all dilations" holds. The correction of the \(2\pi\mathbb Z\) wording is right; \(\psi=\cos3\theta\) is a counterexample to the old wording. Proposition 3.1 is still unavailable at the vertex, as the text says.
+- **l.139 and the new entry [KZ2].** l.139 adds a one-sentence pointer to the survey, which I checked against its DOI record: "Interior and Boundary Unique Continuation", C. E. Kenig and Z. Zhao, La Matematica 5 (2026), no. 2, article 34, online 2026-04-30. The entry matches. The old [KZ] entry is relabelled [KZ1] with its key unchanged. The PDF prints [KZ1, §3], [KZ1, Theorem 1.6] and [KZ2], and the bibliography stays in alphabetical order.
+- **l.215 (my O4).** On \(B(z,8)\subset B(0,32)\) with \(|z|<24\), the sub-mean-value inequality gives \(g(z)^2\le H_g(0,32)/|B(0,8)|\le e^{5A}/|B(0,8)|\). Correct.
+- **l.408 (my O3).** \(\omega_0=0\) on \([0,2)\) and \(\omega_0(2)=2|a|=|\nabla g(1)-\nabla g(-1)|\) is nondecreasing, with Dini integral 0. Correct.
+- **l.536 (my O7).** [CZ, Lemma 2.3] is applied to the convex, hence Lipschitz, domain \(\Omega\cap B(p,\rho)\), with \(x=x_0\) and \(2R=3\rho/4\). Since \(B(x_0,3\rho/4)\subset B(p,\rho)\), the doubling indices for \(r<3\rho/8\) are the same as those computed in \(\Omega\). Correct.
+- **[Po] (my O5).** "Grundlehren der mathematischen Wissenschaften \textbf{299}", formatted like the [AIM] entry. Correct.
+- **[GT, (2.34)].** The text is unchanged. `REVISIONS.md` reports a scan check: (2.34) is the exterior-sphere barrier at the end of §2.8. This is consistent with my O6; I have not seen the book myself.
+- No statement of a theorem, lemma, proposition, corollary or problem changed.
+
+### Build, metadata, author line, acknowledgment and code
+- **Build.** A fresh /tmp build of four passes (`timeout 600 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error`) gave exit status 0 on each pass.
+  - The log has no warnings, no undefined references and no over- or underfull boxes; the only matches are package information lines, and rerunfilecheck reports `main.out` unchanged.
+  - The PDF has 13 pages, letter size. After masking /CreationDate, /ModDate and /ID, it is byte-identical to the committed `main.pdf` (443922 bytes).
+- **Metadata.** `pdfinfo` shows the paper title as Title and "Curated by Paata Ivanisvili" as Author; Subject, Keywords, Creator and Producer are empty.
+- **Author line.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (l.41) and `pdfauthor` (l.5) are unchanged. There is no address, e-mail or `\thanks`.
+- **Acknowledgment.** Line l.539 is identical to revision 0 and is still the only mention of software agents. A search of `main.tex`, the PDF text and `code/` for company, lab and product names and for e-mail addresses finds nothing else.
+- **Code.** `code/constants_check.py` was rerun at nice 10 with one thread and output in /tmp. The output is identical to `code/constants_check_output.txt` (md5 7f9aff7989f2554a7d965c3684b2569b).
