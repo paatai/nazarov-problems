@@ -1,0 +1,10 @@
+detours: 57246
+families: 2386
+growth_min_slack: 0
+h2_min_K_over_n: 0.145
+h2_paths: 200
+lemma5_min_slack: 4.0
+max_m_over_n: 0.19375
+min_long_over_betap_n: 0.19999999999999996
+paths: 1193
+ALL CHECKS PASSED

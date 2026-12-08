@@ -94,3 +94,6 @@ All [proved] entries below are constructor A's first pass: written proofs exist,
 - Hostile audit (Theorem A VALID WITH FIXES; Prop B VALID; novelty NEW) + blind reconstruction (both VALID) ⇒ Theorem A and Prop B (with
   E|ω_0| < ∞) **verified (passed hostile audit and blind reconstruction)**. The blind's integrability-free version of B is not audited. Paper
   launched (paper/lpp-weights/). N211 updated.
+
+## Second pass (2026-12-08): verdict
+Constructor B: Lemma (M), (M′), Corollaries 7.1, 7.2 VERIFIED (hostile B + blind B). Sub-question (C) answered: the lower exponential moment is not needed. N211 SOLVED as recorded (refinements E ω⁻ = ∞ and mixed laws not covered). See AUDIT.md.

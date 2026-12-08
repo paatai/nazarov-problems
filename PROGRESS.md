@@ -701,3 +701,4 @@
 - 2026-12-08 13:35 PT — barker-larman-planar hostile audit: no fatal error; the near-counterexample confirmed at 40 digits (and improved). Problem sheets N078, N082, N089, N099, N146, N187 synced.
 - 2026-12-08 13:36 PT — barker-larman-planar (N116): interim verdict VERIFIED → N116 partial (modest): rigidity results near odd-denominator discs; numerical near-counterexamples near the disc of radius √2 (exact solution open, phase 2 running).
 - 2026-12-08 13:38 PT — lpp-weights hostile audit B: all valid; Lemma (M) and (M′) under a heavy lower tail, Question q:lower answered positively (new as far as we can tell). Blind reconstruction B pending.
+- 2026-12-08 13:40 PT — lpp-weights (N211) second pass: blind B valid, hostile B valid → VERIFIED → N211 SOLVED: the DKNPS theorems hold for countable value sets and unbounded integrable weights exactly under an exponential upper tail.

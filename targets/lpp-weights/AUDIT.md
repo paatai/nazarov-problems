@@ -27,3 +27,29 @@ Theorem A (with the cosmetic fixes) and Prop B (as stated, with E|ω_0| < ∞): 
 reconstruction)**: the DKNPS theorems extend to countable atomic weights with exponential moments, and an exponential upper tail is necessary for
 the rate e^{−δn}. The integrability-free form of B is not verified. Open: whether the lower exponential moment is needed (missing lemma: many
 turns under an exponential upper tail and E ω^− < ∞).
+
+## Second pass (constructor B, finished 2026-12-08 13:09 PT; `constructor_B.md`, md5 56aec431211536e5203c424ac7978060, commit c45cae75)
+Claims under (H) (d ≥ 2, i.i.d. non-degenerate, E e^{t₀ω⁺} < ∞, E ω⁻ < ∞; atomicity not used): Theorem 5.1 = Lemma (M) (for every β ∈ (0,1) there
+is κ > 0 with P(some π ∈ Π^{(x)}_max has fewer than κ‖x‖ turns) ≤ e^{−κ‖x‖} for x ∈ C_β, ‖x‖ large); Theorem 6.1 = (M′) (maximal paths of length n
+end in C_β except with probability e^{−βn}); Corollary 7.1 (purely atomic laws: (T1) and (T2) hold, via Remark rem:reduction of the paper; so
+Question q:lower has a positive answer); Corollary 7.2 (for purely atomic integrable laws, each of (T1), (T2) holds iff E e^{tω⁺} < ∞ for some t > 0).
+Mechanism: zigzag detour families over chords of the step profile, disjoint for heights ≡ mod 3, at least c(β)n long chords regardless of the number of
+turns, each family losing with probability ≤ e⁻¹ given the weights on π (Markov on the truncated deficit); a per-path rate e^{−c(β)n} independent of κ.
+- Hostile audit B (bc-ff49fd5f…, `audit_hostile_B.md`, md5 969fbf1b…), finished 13:38 PT: overall **VALID** (five cosmetic wording fixes). Lemmas 2.1,
+  2.2, 2.4, 2.6 VALID (exhaustive machine check; the mod-3 restriction is needed); Lemmas 3.1, 3.2, 4.1 VALID; Theorems 5.1, 6.1 VALID (the per-path
+  rate is fixed before κ, so the union bound closes); Corollaries 7.1, 7.2 VALID (Remark rem:reduction checked line by line: moments enter the paper's
+  proof of Theorem A only through cor:turns, and for (T1) through prop:mu). Constants astronomically small (κ ≈ 2·10⁻⁹) but positive. Novelty: (M),
+  (M′) and the answer to q:lower NEW AS FAR AS WE CAN TELL (closest: Nakajima's first-passage theorem, almost sure only, different model and method).
+  Still open: E ω⁻ = ∞; laws mixing atoms with a continuous part.
+- Blind reconstruction B, level 1 (bc-75dc9b60…, `blind_reconstruction_B.md`, md5 ff77526d…), finished 13:39 PT: H1 (= (M)), H2 (= (M′)), H3 (the
+  consequence (T1), (T2) via Remark rem:reduction) all **VALID**, by an independent route (excursions of the ±1 walk at heights in 4ℤ, max-of-two zigzag
+  detours that beat the replaced portion with probability ≥ ½ unless it is upper-heavy, using only the weak law; a laminar-family bound).
+
+## Coordinator's verdict, second pass (2026-12-08 13:40 PT)
+**VERIFIED (hostile audit B + blind reconstruction B):** Lemma (M), (M′), Corollaries 7.1 and 7.2. Hence, for purely atomic non-degenerate laws with
+E|ω₀| < ∞, the DKNPS conclusions (T1) (point-to-anywhere) and (T2) (point-to-point) hold if and only if E e^{tω₀⁺} < ∞ for some t > 0; the lower tail
+needs only integrability (sub-question (C) of NOTE answered: the lower exponential moment is not needed).
+**N211 SOLVED** as recorded ("countable value sets and unbounded weights": the DKNPS argument extends to countable value sets and unbounded weights
+exactly under an exponential upper tail, for integrable weights; necessity from the first pass's Proposition B). Refinements not covered: a
+non-integrable lower tail (E ω⁻ = ∞) and laws with a continuous part (for which ties, hence bifurcations, may have probability zero). Next: version 2
+of `paper/lpp-weights/` (v1 = commit 724d6d11).

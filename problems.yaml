@@ -4582,9 +4582,9 @@ problems:
   year: 2018
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: verified (passed hostile audit and blind reconstruction) — DKNPS theorems (exponentially many maximal paths with probability ≥ 1 − e^{−δn}) extended to countable atomic weights with E e^{t|ω|} < ∞; an exponential upper tail is necessary for this rate (for integrable weights); lower-tail condition open; paper final
-  progress: partial
-  result: partial
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the DKNPS theorems (exponentially many maximal paths, point-to-anywhere and point-to-point, with probability at least 1 − e^{−δn}) extend to countable value sets and unbounded weights exactly under an exponential upper tail: for purely atomic non-degenerate laws with E|ω| < ∞ they hold if and only if E e^{tω⁺} < ∞ for some t > 0 (the lower tail needs only integrability; second pass, by zigzag detour families, new as far as we can tell). Not covered: a non-integrable lower tail and laws with a continuous part; paper final (version 2 in preparation)'
+  progress: full
+  result: solved
   short_title: Many maximal paths in last-passage percolation with countable or unbounded weights
   keywords:
   - last-passage percolation
@@ -4595,8 +4595,6 @@ problems:
   - random environment
   openness_file: catalog/openness/G_prob_comb.md
   target: lpp-weights
-  recorded: 2026-12-06 08:39 PT
-  recorded_commit: 46235b5
 - id: N212
   slug: weissler-s-conjecture-on-the-hamming-cube-comple
   title: Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q)
