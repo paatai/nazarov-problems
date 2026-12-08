@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 10:54 PT (= 18:54 UTC; hour ~63 of 72; deadline Tue 2026-12-08 20:00 PT = 2026-12-09 04:00 UTC).
+Last updated: 2026-12-08 10:57 PT (= 18:57 UTC; hour ~63 of 72; deadline Tue 2026-12-08 20:00 PT = 2026-12-09 04:00 UTC).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
 (This file was reconstructed at 15:52 PT: an automated edit at 14:55 PT had cut its later sections; content restored from commit b14f10d and updated.)
 
@@ -362,7 +362,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   **VERIFIED → N095 PARTIAL.** Paper drafted (10:20 PT; 15 pp.; md5 2386e815… / 691c5282…; commit 66f34a7); paper audit 2 (10:53 PT): PASS
   WITH FIXES (no mathematical error; 4 wording/credit fixes: Lemma U reduction is Bargmann–Fock only and includes edge zeros (abstract); the
   RV19 remark is about Kostlan polynomials (§1.4); optimality only for Bargmann–Fock (§1.5); §8(2) open only at the natural rate, crediting
-  BMR20 Cor. 2.18); paper audit 1 (bc-5d0b99f8…) running.
+  BMR20 Cor. 2.18); paper audit 1 (10:54 PT): PASS WITH FIXES (all results correct, no gap, incl. conditional Theorem 1.5; 4 fixes: the
+  RV19 quote (= audit 2's fix), §8(2) BMR20 bound (same sentence as audit 2's fix 4), 'conditional on Lemma U' in §1.6 and the §7.2 heading,
+  Kolmogorov–Chentsov in place of NS16 App. A.9 in Lemma 2.1); revision 1 (writer bc-edc0d15c…) running.
 - continuous-factorization (P131-Q2 / N215): constructor A done (09:38 PT; unaudited): factorization for white-in-time mollified noise, d ≥ 3, open L²
   region, every σ < 1 with polynomial rate; sharp (ballistic rays); time-correlated fields open. Blind (09:59 PT): M1–M3 VALID (M2 even with exponent
   (d−2)/d; M3 needs β > 0). Hostile (10:03 PT): valid (β ≠ 0 fix); scope faithful; INCREMENTAL — σ < 3/4 known (Cosco–
