@@ -1,4 +1,5 @@
-"""Independent rerun of entries of Table 1 (datum A, M = 12, 24; saddle datum, M = 32); evidence only.
+"""Independent rerun of entries of Table 1 (datum A, M = 12, 24; saddle datum, M = 32) and of the inviscid proxy
+M = 1e6 for datum A (Section 7 of the paper); evidence only.
 
 Pseudo-spectral critical SQG on [0, 2pi)^2, 2/3 dealiasing, integrating-factor RK4 (Lambda exact),
 dt = 0.4 dx / max|u|.  Records max over the grid of |grad theta| divided by its value at t = 0,

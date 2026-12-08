@@ -1,4 +1,4 @@
-STATUS: constructor A, first pass, COMPLETE draft (2026-12-07 23:54 UTC); not audited, self-checked once (§§1–4 and
+STATUS: constructor A, first pass, COMPLETE draft (2026-12-07 23:57 UTC); not audited, self-checked once (§§1–4 and
 Thm 4.7). §§1–5 written; §3 numerics final for this pass, plus the s = 1 cap scans. No counterexample found. New results:
 * Theorem 2.6: the sharp planar constant is exactly ρ_m(s) for m−1 ≤ s < m.
 * Theorem 4.1: s = 1 on spheres.
@@ -358,7 +358,11 @@ and 192: increasing, with differences 0.022, 0.006, 0.002. This is the mechanism
 profile at the pole on top of a curved background, with limit (1+π²/4)^{1/2} = 1.8621 on the full sphere. The LP uses the
 square |R_r|, |R_z| ≤ 1 as its constraint, which penalises the full sphere: there the optimiser uses the corners
 (sup_supp = √2), and the post-check ratio is only 1.795 (N = 192) and 1.798 (N = 288). With a regular 16-gon constraint
-(K = 8) and test points down to distance 10^{−5}: K8_RESULTS.
+(K = 8) and test points down to distance 10^{−5}, the true support maximum is sec(π/16) = 1.0196 times the LP
+bound. The ratios are then: full sphere 1.8343, 1.8349, 1.8360 at N = 192, 288, 384, with the off-support maximum on the
+axis 0.0095–0.011 below the pole, inside the test grid; 60° cap 1.8355 at N = 192. All of these are below 1.8621. The
+shortfall (1.4%) is the same as for the disc LP against π/2 (1.547 vs 1.5708): the graded mesh resolves only a few decades
+of the homogeneous profile.
 
 **Line-like structures** (LP with test points hugging the tube; ratio = LP value at x_0 / refined sup on the support):
 
@@ -618,7 +622,8 @@ the support; (ii) S is C² near p. Any C² sheet with such a bulk measure gives 
 support. That is untested, except for the homogeneous double cones of §3, which are bulk-free.
 *Check [numerical].* The s = 1 cap LP of §3 finds this mechanism by itself. It puts 74–79% of the mass in the innermost
 tenth of the arc, and the maximum sits just below the pole. On a 60° cap its ratio is 1.814, 1.836, 1.842, 1.844 at
-N = 48, 96, 144, 192 panels, increasing towards (but below) 1.8621.
+N = 48, 96, 144, 192 panels. On the full sphere with a 16-gon constraint it is 1.834, 1.835, 1.836 at N = 192, 288, 384.
+Both increase under refinement and stay below 1.8621, with the same 1.4% resolution shortfall as the disc LP against π/2.
 
 ---------------------------------------------------------------------------------------------------------------------------
 ## 5. Where the argument stops; the smallest missing lemma

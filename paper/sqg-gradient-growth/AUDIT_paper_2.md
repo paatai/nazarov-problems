@@ -11,7 +11,7 @@ Read: `targets/ROLES.md`; `main.tex` (complete, twice); `STATUS.md`; in `targets
 Third-party sources were downloaded to `/tmp/sqgaud2/` only (arXiv TeX of 2305.09582v3, 1110.0179, 2112.06416, 2512.08816,
 2107.07739, 2107.07463, 1903.07485, 1106.4591, math/0103040; the journal PDF of Wu 1997 from the Indiana Univ. Math. J. site;
 DOI metadata of all journal references). The KNV source and PDF text were read in the git-ignored `data/` folder.
-Scratch code and outputs: `code_audit2/` (one script, three small text outputs).
+Scratch code and outputs: `code_audit2/` (one script and six text outputs of one line each, < 4 KB in total).
 
 ## Duty 1. Statements and proofs (line by line)
 
@@ -66,12 +66,12 @@ what is proved; O1.)
 sin(x₂)" (TeX lines 1716–1722 of the v3 source), and that exact statement suffices: Lemma 6.3 needs only (a) ω_0 ∈ C^∞(𝕋²) with
 ‖ω_0 − sin x₂‖ < π√2 (allowed by "arbitrarily close in L²"), hence non-constant, since ‖c − sin x₂‖² = 4π²c² + 2π²; (b) the
 dichotomy "blows up in finite time" (read as T* < ∞; the v3 proof begins by assuming a global smooth solution) or
-‖∇ω(t)‖_{L¹} ≥ c_0t for all t; (c) the convention: v3 fixes ∇^⊥ := (−∂₂, ∂₁) at the start of its §3 ("Applications to two-dimensional perfect fluids"), so
-u = −∇^⊥Λ^{-1}ω and Θ = −ω
-solves the paper's equation with the same velocity (the alternative in the paper's parenthesis is not needed; O3). Then T* < ∞ gives
-sup‖∇Θ‖_∞ = ∞ by the criterion of Thm 2.2, and T* = ∞ gives ‖∇Θ(s)‖_∞ ≥ c_0s/(4π²). The proof of Theorem D from Hypothesis 6.2 and
-Corollary 5.5 is correct. Conditional label: clear in the abstract, in §1.3 ("We therefore state the consequence as a conditional
-result"), in the title and statement of Theorem D, in §6.1 and in §8. Not clear in two places of the introduction: §1.5 lists only
+‖∇ω(t)‖_{L¹} ≥ c_0t for all t; (c) the convention: v3 fixes ∇^⊥ := (−∂₂, ∂₁) at the start of its §3 ("Applications to
+two-dimensional perfect fluids"), so u = −∇^⊥Λ^{-1}ω and Θ = −ω solves the paper's equation with the same velocity (the alternative
+in the paper's parenthesis is not needed; O3). Then T* < ∞ gives sup‖∇Θ‖_∞ = ∞ by the criterion of Thm 2.2, and T* = ∞ gives
+‖∇Θ(s)‖_∞ ≥ c_0s/(4π²). The proof of Theorem D from Hypothesis 6.2 and Corollary 5.5 is correct. Conditional label: clear in the
+abstract, in §1.3 ("We therefore state the consequence as a conditional result"), in the title and statement of Theorem D and in
+§6.1; §8 makes no unconditional claim. Not clear in two places of the introduction: §1.5 lists only
 G_ℝ → ∞ as not proved (R3; `STATUS.md` says §1.5 states the conditional status, which it does not), and §1.4 says that growth of
 the L¹ norm of the gradient "has been proved" by [DEJ, Theorem 3.10], although the published proof uses [DEJ, Theorem 2.5], to
 which v3 gives a counterexample (R4).
@@ -152,13 +152,16 @@ G_𝕋(M) ≥ K. a > 0 because a solution with constant datum is global. VALID. 
 - Independent solver `code_audit2/ratio_check.py` (written for this audit; same scheme as §7: 2/3 dealiasing, integrating-factor RK4,
   CFL 0.4), datum A: M = 12, N = 256: R_max = 1.00213 at s = 0.29 (Table 1: 1.0021); M = 24, N = 512: R_max = 1.08961 at s = 3.20
   (Table 1: 1.0896); relative size of the Fourier coefficients near the cut-off: at most 6·10⁻¹⁴ over the run (M = 12), 5·10⁻¹⁵ at
-  s = 20 (M = 24). Grid maximum of |∇θ_0| / exact (3√6/8)M = 0.99993 (N = 256) and
-  0.99998 (N = 512), so grid-normalised and exactly normalised ratios agree to 10⁻⁴. These two entries are not among those the paper
-  says were reproduced, so they add independent evidence. Saddle datum (M/√2)(sin x₁ sin x₂ + cos x₂), M = 32, N = 512, s ≤ 30:
+  s = 20 (M = 24). Grid maximum of |∇θ_0| / exact (3√6/8)M = 0.99993 (N = 256) and 0.99998 (N = 512), so grid-normalised and exactly
+  normalised ratios agree to 10⁻⁴. These two entries are not among those the paper says were reproduced, so they add independent
+  evidence. Saddle datum (M/√2)(sin x₁ sin x₂ + cos x₂), M = 32, N = 512, s ≤ 30:
   R_max = 1.34831 at s = 8.81 (Table 1: 1.3483); Fourier tail at most 4·10⁻⁸ over the run; the grid maximum of |∇θ_0| equals the
   maximum on a 2001² grid of the analytic gradient to 10⁻⁶.
 - The ratios R_max/M = 0.042, 0.040, 0.043, 0.043 follow from Table 1 (1.3483/32 = 0.0421, 1.9328/48 = 0.0403, 2.7387/64 = 0.0428,
   4.0908/96 = 0.0426).
+- Inviscid proxy, datum A, "M = 10⁶", s ≤ 16 (paper: "still increasing at s = 16, where it is about 3.6"; the constructor's record:
+  3.626 at N = 1024, Fourier tail 1.6·10⁻⁵): N = 512 gives 3.770 at s = 16.00 (maximum at the final time, so still increasing),
+  Fourier tail up to 6.7·10⁻⁵, i.e. marginally resolved; resolution study (N = 384, 768) pending.
 
 ## Duty 5. Build, PDF, metadata, names
 
@@ -168,9 +171,9 @@ G_𝕋(M) ≥ K. a > 0 because a solution with constant datum is global. VALID. 
 - `pdfinfo`: Author "Curated by Paata Ivanisvili"; Creator and Producer empty. Title correct.
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; rendered without capitalisation.
 - The required acknowledgment line (line 636) is present verbatim, in an unnumbered Acknowledgments subsection directly before
-  `\begin{thebibliography}` (line 638; line 637 is blank). No other company, lab, product or agent name occurs in `main.tex`, the PDF text, `STATUS.md` or `code/`.
-  The bibliography names a scientific publisher in [KN12] (standard bibliographic form; not a technology company, so not covered by
-  the writing rule of `ROLES.md`; O10).
+  `\begin{thebibliography}` (line 638; line 637 is blank). No other company, lab, product or agent name occurs in `main.tex`, the
+  PDF text, `STATUS.md` or `code/`. The bibliography names a scientific publisher in [KN12] (standard bibliographic form; not a
+  technology company, so not covered by the writing rule of `ROLES.md`; O10).
 
 ## Duty 6. Writing
 

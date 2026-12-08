@@ -156,8 +156,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (10:59 PT; 16 pp.; both re-reviews PASS).
 
 ## Thirteenth wave (launched 14:08 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h; plus one follow-up constructor B)
-- riesz-max-principle (P118-Q1 / N047, maximum principle for s-Riesz transforms, 1 ≤ s < d − 1): counterexample search in d = 3 / special classes
-  (bc-e1e1e6bf…).
+- riesz-max-principle (P118-Q1 / N047, maximum principle for s-Riesz transforms, 1 ≤ s < d − 1): constructor A (15:58 PT; unaudited): not refuted;
+  sharp planar constant ρ_m(s); C*(d,s) ≥ ρ_m(s) → ∞ as s ↑ m (every integer m ≤ d−1; EN18 constant unbounded near s = 1); C*(d,s) ≥ (1+ρ_m²)^{1/2}
+  (C*(3,1) ≥ 1.862); s = 1 on spheres; open: MP(3,s), s ∈ [1,2). Hostile (bc-12c0dcc5…), blind (bc-f3961d04…): running.
 - rademacher-exponent (P090-Q2 / N080, sharp exponent for Rademacher Fourier series): **N080 PARTIAL** (hostile + blind; 15:10 PT):
   κ* ≤ 4 (from 6; new AFAWCT) via the dimension lemma (bad subspace O(log 1/μ), Hanson–Wright; sharp); 2 ≤ κ* ≤ 4; open: sharp value (DL ⇒ 3).
   Paper drafted (15:53 PT; paper/rademacher-exponent/, 16 pp.; 14 items beyond the verified list, numbered in STATUS.md).

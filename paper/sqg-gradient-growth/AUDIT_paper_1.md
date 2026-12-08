@@ -1,4 +1,4 @@
-STATUS (2026-12-07 23:53 UTC): paper audit 1 IN PROGRESS (draft). Duties 1, 2, 3, 5 and 6 done; duty 4 partly done (the saddle reruns at $M=64,96$ and the inviscid saddle run are still running). Audited: `main.tex` (md5 c5b944eee0203f953c19267737d83d73), `main.pdf`, `STATUS.md`, `code/`.
+STATUS (2026-12-08 00:01 UTC): paper audit 1 IN PROGRESS (draft). Duties 1, 2, 3, 5 and 6 done; duty 4 nearly done (still running: saddle at $M=96$, saddle at $M=64$ with $N=1024$, and the inviscid saddle run). Audited: `main.tex` (md5 c5b944eee0203f953c19267737d83d73), `main.pdf`, `STATUS.md`, `code/`.
 
 # Paper audit 1 — "Lower bounds for gradient growth in the critical surface quasi-geostrophic equation"
 
@@ -137,15 +137,16 @@ The docstring says it runs in "about 10 seconds"; this is harmless (O11).
 | saddle, 16, 256, 20 | 1.00000 (0) | 1.0000 |
 | saddle, 32, 512, 30 | 1.34831 (8.81) | 1.3483 |
 | saddle, 48, 768, 26 | 1.93284 (9.93) | 1.9328 |
+| saddle, 64, 768, 24 | 2.73856 (18.49) | 2.7387 (constructor: 2.73865 at $N=1024$, 2.73856 at $N=768$) |
 
-So all eight datum-A entries and the inviscid datum-A claim are reproduced. Pending runs: saddle at $M=64,96$, and the inviscid saddle run.
+So all eight datum-A entries and the inviscid datum-A claim are reproduced, and so are the saddle entries at $M=16,32,48$. At $M=64$ and $N=768$ three independently written solvers (the constructor's, the hostile audit's and this one) all give $2.73856$ at $s=18.49$. The table shows the constructor's $N=1024$ value. Pending runs: saddle at $M=64$ with $N=1024$, saddle at $M=96$, and the inviscid saddle run.
 
 The §7 text checks out:
 - $\cR_{\max}/M=0.042,0.040,0.043,0.043$ follows from the table entries.
 - "about 3.6 at $s=16$" and "about 31 at $s=11$" agree with the stored constructor runs: 3.62623, and 31.26 at $N=1536$.
 - The slope "from 0.17 to about 0.8" is the constructor's slope on $4\le s\le10.4$; I recomputed it from the stored history. The paper omits the interval (O12).
 
-The claim that the entries "were reproduced to the digits shown by an independently written solver" is not accurate for the saddle datum at $M=64$. The independent run (hostile audit, $N=768$) gave $2.73856$, which rounds to $2.7386$; Table 1 shows $2.7387$, the constructor's $N=1024$ value $2.73865$ (R4).
+The claim that the entries "were reproduced to the digits shown by an independently written solver" is not accurate for the saddle datum at $M=64$. The independent run (hostile audit, $N=768$) gave $2.73856$, which rounds to $2.7386$; Table 1 shows $2.7387$, the constructor's $N=1024$ value $2.73865$ (R4). This is a resolution effect of $9\cdot10^{-5}$ and harmless in substance, but the sentence should say what was done.
 
 ## Duty 5 — build, PDF and hygiene
 
@@ -183,7 +184,7 @@ by
 by
 "By the proof of Corollary~\ref{cor:qual}, $\cR(M\Theta_0)\to\infty$ as $M\to\infty$ whenever the inviscid solution from $\Theta_0$ has unbounded Lipschitz norm, and computations at moderate $M$ cannot decide this. The numbers show growth factors of order one to order $M/24$ at moderate amplitudes, far below anything like $\exp\exp(CM)$."
 
-The reason: the sentence contradicts the paper's own argument. For a fixed profile with unbounded inviscid Lipschitz norm (Hypothesis 6.2), the proof of Corollary 5.5 gives $\liminf_M\cR(M\Theta_0)\ge\sup_s\|\nabla\Theta(s)\|_\infty/\|\nabla\Theta_0\|_\infty=\infty$. This is exactly how Theorem D works.
+The reason: in context ("for each datum $\cR_{\max}$ increases with $M$ …") a "fixed datum" is a fixed profile $\Theta_0$ at increasing $M$, and then the sentence contradicts the paper's own argument. The proof of Corollary 5.5 uses exactly the data $M\Theta_0$ and gives $\liminf_M\cR(M\Theta_0)\ge\|\nabla\Theta(S)\|_\infty/\|\nabla\Theta_0\|_\infty$ for every $S$ below the inviscid lifespan. So a single profile whose inviscid Lipschitz norm is unbounded gives $G_\T\to\infty$; Theorem D rests on the same argument. Whether datum A or the saddle datum is such a profile is open.
 
 **R3 (Remark 8.5).** Replace
 "transported by a steady velocity field $u$ with the same symmetries"
@@ -193,9 +194,9 @@ by
 **R4 (§7, last sentence of the "Growth ratios" paragraph).** Replace
 "The entries for datum A at $M=16,32,64$ and for the saddle datum at $M=32,64$ were reproduced to the digits shown by an independently written solver."
 by
-"The entries for datum A at $M=16,32,64$ and for the saddle datum at $M=32$ were reproduced to the digits shown by an independently written solver; for the saddle datum at $M=64$ it gave $2.73856$ ($N=768$), against $2.73865$ ($N=1024$) for the entry shown."
+"The entries for datum A at $M=16,32,64$ and for the saddle datum at $M=32$ were reproduced to the digits shown by an independently written solver; for the saddle datum at $M=64$ it gave $2.73856$ at $N=768$, against $2.73865$ at $N=1024$ for the entry shown."
 
-(Wording to be finalized after this audit's own $M=64$ runs.)
+The reason: the independent run was at $N=768$ and gave $2.73856$, which rounds to $2.7386$, not $2.7387$. This audit's solver gives the same $2.73856$ at $N=768$, so the difference is one of resolution, not an error in either solver.
 
 **R5 (§1.3, after Theorem C).** Replace
 "Letting $M\to\infty$ in Theorem~\ref{thm:C} we obtain (Corollary~\ref{cor:qual})"
@@ -221,9 +222,9 @@ The reason: the hypothesis $\Gamma\ge2Ka$ of Theorem C gives only $\lim G_\T\ge\
 - **O11 (`code/check_constants.py` docstring).** Replace "about 10 seconds" by "under a second".
 - **O12 (§7).** Replace "with $d\log\cR/ds$ increasing from $0.17$ to about $0.8$" by "with $d\log\cR/ds$ increasing from $0.17$ to about $0.8$ on $4\le s\le10.4$".
 - **O13 (build).** `\pdfsuppressptexinfo=-1` would remove the pdfTeX banner from the PDF.
-- **O15 (§1.4, "The inviscid equation").** "Small-scale creation … has been proved for several norms" lists \cite[Theorem~3.10]{DEJ}, whose published proof relies on the false Theorem 2.5. The same paragraph does end by pointing to §6.1. Consider "(stated in \cite[Theorem~3.10]{DEJ} in the form ``blow-up or linear growth''; see \S\ref{sec:DEJ} for its status)".
 - **O14 (§6.1).** In the compiled v3 the quoted result is Theorem A.9, in §A.4.2. Citing it as "\cite[v3, Theorem~A.9]{DEJ}" in the theorem label and in the sentence before it would pin it down. The paper currently identifies it only by the subsection title, which is accurate.
+- **O15 (§1.4, "The inviscid equation").** "Small-scale creation … has been proved for several norms" lists \cite[Theorem~3.10]{DEJ}, whose published proof relies on the false Theorem 2.5. The same paragraph does end by pointing to §6.1. Consider "(stated in \cite[Theorem~3.10]{DEJ} in the form ``blow-up or linear growth''; see \S\ref{sec:DEJ} for its status)".
 
 ## Verdict
 
-(draft) PASS WITH MINOR REVISIONS — required changes R1–R5 as above; optional changes O1–O14.
+(draft) PASS WITH MINOR REVISIONS — required changes R1–R5 as above; optional changes O1–O15.
