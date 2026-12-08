@@ -59,4 +59,5 @@ region W ⊇ the closed triangle free of zeros and critical points; conjugation 
 Lemma 1) and a Jordan-curve argument identify the faces. **Corollary B** (with Proposition prop:theta-intro of the paper): with positive probability K has
 a local maximum m with deg(m) − M(m) > ℓ(m), so [Iva1, Question 12.4] (the project's own earlier question) has a negative answer. NSV Question 12.5
 and Conjecture A remain open. Paper `paper/skeleton-topology/` says Θ is undecided at l. 222, 846, 860 and §10(2); Figure 1(d) needs `bend left=20`.
-Launched: hostile audit B (`audit_hostile_B.md`) and an independent re-certification with own code (`blind_reconstruction_B.md`).
+Launched 14:24 PT: hostile audit B (bc-33e62bb2…, `audit_hostile_B.md`) and an independent re-certification with own code, level 1, blind to the
+constructor's scripts (bc-836236c1…, `blind_reconstruction_B.md`).
