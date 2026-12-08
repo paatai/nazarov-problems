@@ -565,7 +565,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   laws). Recorded 13:40 PT (29a7028); README: 40 solved in repo. Paper v2 drafted (14:27 PT; 29 pp., v1 21 pp.; md5 3161a089… / d6f6046e…;
   commit 195c487c; Theorem 1.1 = iff exponential upper tail; Theorem C; Section 9 = (M), (M′); flagged: Remark 7.2(a) without moment assumption,
   7.2(b), Section 9 write-up, Remark 9.14 sketch, Nakajima/novelty wording, Table 4); v2 paper audit 2 (15:00 PT; AUDIT_paper_2_v2.md): PASS WITH
-  FIXES, 2 required (abstract's "Conversely" sentence must restore "E|ω₀| < ∞ and"; Remark 9.14 labelled a sketch); v2 revision 1 launched; v2 paper audit 1
+  FIXES, 2 required (abstract's "Conversely" sentence must restore "E|ω₀| < ∞ and"; Remark 9.14 labelled a sketch); v2 revision 1 (bc-3f346061…)
+  running, then confirmations by both v2 auditors; v2 paper audit 1
   (14:56 PT; AUDIT_paper_1_v2.md): PASS, 0 required fixes (4 optional; Table 4's 60 entries reproduced).
 - Tier B launched 13:10 PT (~3 h, all STILL OPEN): N231 natural uniformly bounded version (constructor_B_N231.md; bc-fe5374ab…; done 13:44 PT, commit
   80a14858: ANSWER YES — Thm 1 boundary spectra a.e. in one countable set (squares + fibrewise F. and M. Riesz), Thm A (AP at every z ∈ 𝔻), Thm A′/B
