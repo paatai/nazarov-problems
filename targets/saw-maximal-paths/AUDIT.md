@@ -113,4 +113,5 @@ any size, so no argument can assume every longest path has many local moves); Le
 [conditional on AvgFlex]: (NM) and (Fat) when |I(Γ)| ≤ (1+a)n and |Γ| ≤ ηn, including lattice squares (Theorem 4.2). [failed]/[numerical]: a fixed K×K
 window is not always re-linkable (92%, 61%, 19% rigid for K = 2, 3, 4); annealing (14×14, 18×18) found no paths with few flexible windows.
 Missing lemma: AvgFlex (except with probability e^{−δn}, typical longest-path prefixes are locally flexible).
-Launched: hostile audit C (`audit_hostile_C.md`) and blind reconstruction C, level 1 (`blind_reconstruction_C.md`).
+Launched 15:21 PT: hostile audit C (bc-5a42c90d…, `audit_hostile_C.md`) and blind reconstruction C, level 1 (bc-fe400eb4…, `blind_reconstruction_C.md`;
+H1 = Lemma 2.1 and its averaged form, H2 = Theorem 5.3).
