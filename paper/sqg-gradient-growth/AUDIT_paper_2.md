@@ -1,7 +1,6 @@
 # AUDIT_paper_2 — paper/sqg-gradient-growth (independent paper audit 2 of 2)
 
-STATUS: DRAFT OF FINAL REPORT (started 2026-12-07 23:23 UTC; interim save 5 at 00:04 UTC on 2026-12-08; one numerical rerun
-pending).
+STATUS: COMPLETE (started 2026-12-07 23:23 UTC; finished 2026-12-08 00:21 UTC).
 Audited version: `main.tex` md5 c5b944eee0203f953c19267737d83d73 (699 lines), `main.pdf` md5 10444337a0450e98798eaaa8461a8941
 (15 pp.); both unchanged during the audit.
 
@@ -12,7 +11,7 @@ Read: `targets/ROLES.md`; `main.tex` (complete, twice); `STATUS.md`; in `targets
 Third-party sources were downloaded to `/tmp/sqgaud2/` only (arXiv TeX of 2305.09582v3, 1110.0179, 2112.06416, 2512.08816,
 2107.07739, 2107.07463, 1903.07485, 1106.4591, math/0103040; the journal PDF of Wu 1997 from the Indiana Univ. Math. J. site;
 DOI metadata of all journal references). The KNV source and PDF text were read in the git-ignored `data/` folder.
-Scratch code and outputs: `code_audit2/` (one script and six text outputs of one line each, < 4 KB in total).
+Scratch code and outputs: `code_audit2/` (one script and six short text outputs, about 4 KB in total).
 
 ## Duty 1. Statements and proofs (line by line)
 
@@ -162,8 +161,10 @@ G_𝕋(M) ≥ K. a > 0 because a solution with constant datum is global. VALID. 
 - The ratios R_max/M = 0.042, 0.040, 0.043, 0.043 follow from Table 1 (1.3483/32 = 0.0421, 1.9328/48 = 0.0403, 2.7387/64 = 0.0428,
   4.0908/96 = 0.0426).
 - Inviscid proxy, datum A, "M = 10⁶", s ≤ 16 (paper: "still increasing at s = 16, where it is about 3.6"; the constructor's record:
-  3.626 at N = 1024, Fourier tail 1.6·10⁻⁵): N = 512 gives 3.770 at s = 16.00 (maximum at the final time, so still increasing),
-  Fourier tail up to 6.7·10⁻⁵, i.e. marginally resolved; resolution study (N = 384, 768) pending.
+  3.626 at N = 1024, Fourier tail 1.6·10⁻⁵): N = 384, 512, 768 give 3.719, 3.770, 3.636, each attained at the final time
+  s = 16 (so still increasing), with Fourier tails up to 1.2·10⁻⁴, 6.7·10⁻⁵, 3.0·10⁻⁵. The two finest grids (N = 768 here,
+  N = 1024 in the constructor's record) agree to 0.3%; the coarser grids are off by up to 4%. CONFIRMED: "about 3.6". The saddle
+  inviscid value (about 31 at s = 11, N = 1536) was not rerun (cost); it is a reported observation, not used in any proof.
 
 ## Duty 5. Build, PDF, metadata, names
 

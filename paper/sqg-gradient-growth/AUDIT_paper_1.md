@@ -1,4 +1,4 @@
-STATUS (2026-12-08 00:01 UTC): paper audit 1 IN PROGRESS (draft). Duties 1, 2, 3, 5 and 6 done; duty 4 nearly done (still running: saddle at $M=96$, saddle at $M=64$ with $N=1024$, and the inviscid saddle run). Audited: `main.tex` (md5 c5b944eee0203f953c19267737d83d73), `main.pdf`, `STATUS.md`, `code/`.
+STATUS (2026-12-08 00:21 UTC): paper audit 1 IN PROGRESS (draft). Duties 1, 2, 3, 5 and 6 done; duty 4 nearly done (still running: saddle at $M=96$, saddle at $M=64$ with $N=1024$, and the inviscid saddle run). Audited: `main.tex` (md5 c5b944eee0203f953c19267737d83d73), `main.pdf`, `STATUS.md`, `code/`.
 
 # Paper audit 1 — "Lower bounds for gradient growth in the critical surface quasi-geostrophic equation"
 

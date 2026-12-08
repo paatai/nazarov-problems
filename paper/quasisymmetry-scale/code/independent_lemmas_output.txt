@@ -1,0 +1,34 @@
+(a) sympy: H_{n,j} = r^{n-j} P_n^{(j)}(x3/r) (x1+i x2)^j harmonic homogeneous polynomial?
+  n=3 j=1: Laplacian == 0: True;  homogeneous of degree n: True
+  n=4 j=2: Laplacian == 0: True;  homogeneous of degree n: True
+  n=5 j=5: Laplacian == 0: True;  homogeneous of degree n: True
+  n=6 j=3: Laplacian == 0: True;  homogeneous of degree n: True
+  n=7 j=4: Laplacian == 0: True;  homogeneous of degree n: True
+  n=8 j=1: Laplacian == 0: True;  homogeneous of degree n: True
+(b) mpmath: T_n[a t^j] vs 2 j!(n-j)!/(n+j)! Re(a P_n^{(j)}(cos th) sin^j th e^{ij phi}), whole sphere
+  max relative discrepancy over 96 samples (n<=40, theta up to pi-0.05): 9.19e-59
+(2.1) with random p of full degree n, coefficients up to 10^6, straight and deformed paths
+  n= 3 z=(0.07 + 0.03j): T=       40915.920571058  straight=       40915.920571058  deformed=       40915.920571058
+  n= 3 z=(-0.2 + 0.35j): T=       196999.02510298  straight=       196999.02510298  deformed=       196999.02510298
+  n= 3 z=  (0.9 - 1.3j): T=       16069.391980892  straight=       16069.391980892  deformed=       16069.391980892
+  n=10 z=(0.07 + 0.03j): T=      -157.76559314608  straight=      -157.76559314608  deformed=      -157.76559314608
+  n=10 z=(-0.2 + 0.35j): T=       -354.4744271699  straight=       -354.4744271699  deformed=       -354.4744271699
+  n=10 z=  (0.9 - 1.3j): T=       253.30834506071  straight=       253.30834506071  deformed=       253.30834506071
+  n=25 z=(0.07 + 0.03j): T=       3.0615967325773  straight=       3.0615967325773  deformed=       3.0615967325773
+  n=25 z=(-0.2 + 0.35j): T=      0.44654205961464  straight=      0.44654205961464  deformed=      0.44654205961464
+  n=25 z=  (0.9 - 1.3j): T=     -0.24203529908599  straight=     -0.24203529908599  deformed=     -0.24203529908599
+  n=40 z=(0.07 + 0.03j): T=       5.8694086209667  straight=       5.8694086209667  deformed=       5.8694086209667
+  n=40 z=(-0.2 + 0.35j): T=       33.456222056177  straight=       33.456222056177  deformed=       33.456222056177
+  n=40 z=  (0.9 - 1.3j): T=      -26.674363758495  straight=      -26.674363758495  deformed=      -26.674363758495
+  max |difference| / (sum|p_j| (1+|z|)^n) = 4.17e-43
+Kernel bound |P_n'(1-w)| <= (lam/2) I_0(2 sqrt(lam|w|/2)): adversarial grid over w
+  n=   1: max ratio = 1.0 at lam|w| = 1.0e-10, arg w = 0 deg
+  n=   2: max ratio = 1.0 at lam|w| = 1.0e-10, arg w = 180 deg
+  n=   5: max ratio = 1.0 at lam|w| = 1.0e-10, arg w = 180 deg
+  n=  20: max ratio = 1.0 at lam|w| = 1.0e-10, arg w = 180 deg
+  n=  80: max ratio = 1.0 at lam|w| = 1.0e-10, arg w = 180 deg
+  n= 300: max ratio = 1.0 at lam|w| = 1.0e-10, arg w = 180 deg
+Corollary |R_z'(t)| <= lam eps I_0(2 sqrt(2 lam) eps), |t|<=|z|<=eps, eps = tan(c/2n)
+  n=   10: max |R_z'(t)|/bound over 800 samples = 0.846385
+  n=  100: max |R_z'(t)|/bound over 800 samples = 0.867873
+  n= 1000: max |R_z'(t)|/bound over 800 samples = 0.872776

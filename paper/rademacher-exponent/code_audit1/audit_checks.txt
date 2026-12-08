@@ -1,0 +1,38 @@
+PASS  (N3) B=2000  min slack 3.52e+03
+PASS  (N3) B=2500  min slack 4.78e+03
+PASS  (N3) B=10000  min slack 2.4e+04
+PASS  (N3) B=1e+06  min slack 2.59e+06
+PASS  (N3) constant at B=2000  856.9697
+PASS  (N1) c0=1  
+PASS  (N1) c0=0.5  
+PASS  (N1) c0=0.001  
+PASS  (N1) c0=1e-05  
+PASS  Lemma 5.3 log L1 <= C_L L^2 (B=2000, C_S=1)  max ratio 0.120
+PASS  Lemma 5.3 log L1 <= C_L L^2 (B=2000, C_S=1000)  max ratio 0.121
+PASS  Lemma 5.3 log L1 <= C_L L^2 (B=2000, C_S=1e+08)  max ratio 0.122
+PASS  Lemma 5.3 log L1 <= C_L L^2 (B=100000, C_S=1)  max ratio 0.123
+PASS  Lemma 5.3 log L1 <= C_L L^2 (B=100000, C_S=1000)  max ratio 0.123
+PASS  Lemma 5.3 log L1 <= C_L L^2 (B=100000, C_S=1e+08)  max ratio 0.124
+PASS  Lemma 7.1 C9 bound (C_S=1)  max ratio 0.283
+PASS  Lemma 7.1 C9 bound (C_S=1e+06)  max ratio 0.295
+PASS  Prop 5.5(b) sum (nu=0.5)  ratio 0.028
+PASS  Prop 5.5(b) sum (nu=0.01)  ratio 0.049
+PASS  Prop 5.5(b) sum (nu=0.0001)  ratio 0.050
+PASS  Thm 1.1: 3.6 and (log 2)^{-3} <= 4  
+PASS  Prop 3.3 d=1  ratio 0.3633802276
+PASS  Prop 3.3 d=2  ratio 0.3633802276
+PASS  Prop 3.3 d=3  ratio 0.3633802276
+PASS  Prop 3.3 d=4  ratio 0.3633802276
+PASS  Remark 3.4 factor  max 0.363380
+PASS  Remark 3.5 K_H formula  
+PASS  Remark 7.6(iii) doubling  
+PASS  Remark 7.6(iv) integral  
+PASS  Cor 1.2(c) Gamma bound  
+PASS  Cor 1.2(c) log bound  
+PASS  Example 7.2(b)  
+PASS  Prop 7.5(b) sum  
+PASS  Lemma 2.8(b) integral  
+PASS  Lemma 5.4 0.45-0.002-0.1 >= 1/3; (19/20)^2 >= 9/10; 2*(2/n)/400 <= 1/500 at n=5  
+PASS  Lemma 2.4: sqrt(0.9*0.1) <= 0.3  
+
+36/36 checks passed

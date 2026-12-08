@@ -1,0 +1,4 @@
+Q3 test: f = -P_n(cos theta), s = (1+delta) theta_{n,1}; eps = ratio(f, B(north, s)); min over zeros x of ratio(f, B(x, 2s)) vs 4 eps
+  n=  20 delta=0.01: s*sqrt(lam) = 2.428, eps = 0.0199, 4 eps = 0.0795, min_x ratio(f, B(x, 2s)) = 0.4924  ->  Q3 FAILS
+  n=  20 delta=0.05: s*sqrt(lam) = 2.524, eps = 0.0926, 4 eps = 0.3705, min_x ratio(f, B(x, 2s)) = 0.4986  ->  Q3 FAILS
+  n=  50 delta=0.01: s*sqrt(lam) = 2.429, eps = 0.0199, 4 eps = 0.0796, min_x ratio(f, B(x, 2s)) = 0.4923  ->  Q3 FAILS

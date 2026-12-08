@@ -1,0 +1,14 @@
+(1),(2) Ferrers identity and eigen-equation
+  n=  5 j=  2  T=     0.0492156861115  Ferrers=     0.0492156861115  |LB u + lam u|/|lam u| = 6.55e-16
+  n=  9 j=  4  T=   0.000883391028659  Ferrers=   0.000883391028659  |LB u + lam u|/|lam u| = 1.85e-15
+  n= 12 j= 12  T=     2.6936927027e-8  Ferrers=     2.6936927027e-8  |LB u + lam u|/|lam u| = 9.5e-14
+  n= 30 j=  7  T=    1.10640010134e-8  Ferrers=    1.10640010134e-8  |LB u + lam u|/|lam u| = 1.49e-15
+(3) integral identity, straight vs deformed path
+  n=  6 z=(0.3 + 0.2j): T=0.218829880256277  straight=0.218829880256277  deformed=0.218829880256277
+  n=  6 z=(-0.15 + 0.4j): T=0.177996012107154  straight=0.177996012107154  deformed=0.177996012107154
+  n= 15 z=(0.3 + 0.2j): T=0.223389016189681  straight=0.223389016189681  deformed=0.223389016189681
+  n= 15 z=(-0.15 + 0.4j): T=-0.152215032124983  straight=-0.152215032124983  deformed=-0.152215032124983
+  n= 40 z=(0.3 + 0.2j): T=0.0420576273581743  straight=0.0420576273581743  deformed=0.0420576273581743
+  n= 40 z=(-0.15 + 0.4j): T=-0.066547980998438  straight=-0.066547980998438  deformed=-0.066547980998438
+(4) kernel bound |P_n'(1-w)| <= n(n+1)/2 I_0(2 sqrt(n(n+1)|w|/2))
+  max ratio lhs/rhs over 300 random samples = 0.986127 (must be <= 1)

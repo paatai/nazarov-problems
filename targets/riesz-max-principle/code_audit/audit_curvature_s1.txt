@@ -1,0 +1,41 @@
+target (n->inf, eps->0): sqrt(1+pi^2/4) = 1.862096;  planar pi/2 = 1.570796
+n=1: N_n=7.010275 (c'=pi^2=9.869604), a_n=5.767429 (c=2pi=6.283185), predicted eps->0 ratio=1.568689
+   eps=1.353e-02 (outer radius 0.1): off=11.314161 (pred 11.010275)  sup_supp=7.124955 (pred 7.018777) at gamma=3.994e-02  ratio=1.587962
+   eps=4.060e-03 (outer radius 0.03): off=11.122180 (pred 11.010275)  sup_supp=7.050907 (pred 7.018777) at gamma=1.200e-02  ratio=1.577411
+   eps=1.353e-03 (outer radius 0.01): off=11.053665 (pred 11.010275)  sup_supp=7.029488 (pred 7.018777) at gamma=4.007e-03  ratio=1.572471
+n=2: N_n=9.136063 (c'=pi^2=9.869604), a_n=6.233806 (c=2pi=6.283185), predicted eps->0 ratio=1.773520
+   eps=1.832e-03 (outer radius 0.1): off=13.298294 (pred 13.136063)  sup_supp=7.479988 (pred 7.406776) at gamma=1.365e-02  ratio=1.777850
+/workspace/targets/riesz-max-principle/code_audit/audit_curvature_s1.py:59: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  val, err = quad(comp, -2 * n, 2 * n, args=(k,), points=pts, limit=400, epsabs=1e-11, epsrel=1e-11)
+   eps=5.495e-04 (outer radius 0.03): off=13.187470 (pred 13.136063)  sup_supp=7.428616 (pred 7.406776) at gamma=4.083e-03  ratio=1.775226
+   eps=1.832e-04 (outer radius 0.01): off=13.154013 (pred 13.136063)  sup_supp=7.413926 (pred 7.406776) at gamma=1.359e-03  ratio=1.774230
+n=3: N_n=9.671497 (c'=pi^2=9.869604), a_n=6.278228 (c=2pi=6.283185), predicted eps->0 ratio=1.836530
+   eps=2.479e-04 (outer radius 0.1): off=13.776482 (pred 13.671497)  sup_supp=7.497950 (pred 7.444202) at gamma=4.987e-03  ratio=1.837367
+/workspace/targets/riesz-max-principle/code_audit/audit_curvature_s1.py:59: IntegrationWarning: The maximum number of subdivisions (400) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  val, err = quad(comp, -2 * n, 2 * n, args=(k,), points=pts, limit=400, epsabs=1e-11, epsrel=1e-11)
+   eps=7.436e-05 (outer radius 0.03): off=13.703359 (pred 13.671497)  sup_supp=7.460248 (pred 7.444202) at gamma=1.507e-03  ratio=1.836850
+   eps=2.479e-05 (outer radius 0.01): off=13.682227 (pred 13.671497)  sup_supp=7.449540 (pred 7.444202) at gamma=4.941e-04  ratio=1.836654
+n=4: N_n=9.813120 (c'=pi^2=9.869604), a_n=6.282664 (c=2pi=6.283185), predicted eps->0 ratio=1.854622
+   eps=3.355e-05 (outer radius 0.1): off=13.891229 (pred 13.813120)  sup_supp=7.489578 (pred 7.447944) at gamma=1.831e-03  ratio=1.854741
+   eps=1.006e-05 (outer radius 0.03): off=13.836602 (pred 13.813120)  sup_supp=7.460389 (pred 7.447944) at gamma=5.482e-04  ratio=1.854676
+   eps=3.355e-06 (outer radius 0.01): off=13.820962 (pred 13.813120)  sup_supp=7.452086 (pred 7.447944) at gamma=1.814e-04  ratio=1.854643
+n=6: N_n=9.864426 (c'=pi^2=9.869604), a_n=6.283179 (c=2pi=6.283185), predicted eps->0 ratio=1.861402
+   eps=6.144e-07 (outer radius 0.1): off=13.916684 (pred 13.864426)  sup_supp=7.476552 (pred 7.448378) at gamma=2.430e-04  ratio=1.861377
+   eps=1.843e-07 (outer radius 0.03): off=13.880104 (pred 13.864426)  sup_supp=7.456804 (pred 7.448378) at gamma=7.203e-05  ratio=1.861401
+/workspace/targets/riesz-max-principle/code_audit/audit_curvature_s1.py:59: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  val, err = quad(comp, -2 * n, 2 * n, args=(k,), points=pts, limit=400, epsabs=1e-11, epsrel=1e-11)
+   eps=6.144e-08 (outer radius 0.01): off=13.869652 (pred 13.864426)  sup_supp=7.451184 (pred 7.448378) at gamma=2.437e-05  ratio=1.861402
+n=8: N_n=9.869078 (c'=pi^2=9.869604), a_n=6.283185 (c=2pi=6.283185), predicted eps->0 ratio=1.862025
+   eps=1.125e-08 (outer radius 0.1): off=13.908335 (pred 13.869078)  sup_supp=7.469539 (pred 7.448383) at gamma=1.250e-05  ratio=1.862007
+   eps=3.376e-09 (outer radius 0.03): off=13.880855 (pred 13.869078)  sup_supp=7.454715 (pred 7.448383) at gamma=9.470e-06  ratio=1.862024
+   eps=1.125e-09 (outer radius 0.01): off=13.873003 (pred 13.869078)  sup_supp=7.450492 (pred 7.448383) at gamma=3.285e-06  ratio=1.862025

@@ -1,0 +1,5 @@
+n=600 R=1.5 rho=2.5 N=504 max|F| on |zeta|<=rho ~ 1e21.8, working precision 367 bits
+  c=1.00 J0(c)=+0.7652  max u off H = -0.75766   area frac(u>0) = 0.1259   area frac(H) = 0.4811   [max interval radius 7.7e-48, sign-uncertified points 0/3600]
+  c=2.30 J0(c)=+0.0555  max u off H = -0.02908   area frac(u>0) = 0.1325   area frac(H) = 0.4811   [max interval radius 7.6e-48, sign-uncertified points 0/3600]
+  c=2.50 J0(c)=-0.0484  max u off H = +0.07649   area frac(u>0) = 0.1778   area frac(H) = 0.4811   [max interval radius 7.9e-48, sign-uncertified points 0/3600]
+  c=2.70 J0(c)=-0.1424  max u off H = +0.17139   area frac(u>0) = 0.2743   area frac(H) = 0.4811   [max interval radius 7.9e-48, sign-uncertified points 0/3600]

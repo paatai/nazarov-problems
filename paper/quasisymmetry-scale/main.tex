@@ -1,0 +1,271 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Logarithmic sign asymmetry of spherical harmonics at the wavelength scale},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{problem}{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innercor}{Corollary}
+\newenvironment{corL}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
+\newtheorem{innerlem}{Lemma}
+\newenvironment{lemL}[1]{\renewcommand\theinnerlem{#1}\innerlem}{\endinnerlem}
+\newtheorem{innerprop}{Proposition}
+\newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sph}{\mathbb{S}^2}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\npole}{\mathbf{n}}
+\newcommand{\spole}{\mathbf{s}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\ratio}{\operatorname{ratio}}
+\newcommand{\jo}{j_{0,1}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\raggedbottom
+
+\begin{document}
+
+\title[Sign asymmetry at the wavelength scale]{Logarithmic sign asymmetry of spherical harmonics at the wavelength scale}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 58J50; Secondary 35P05, 33C55, 30E10}
+\keywords{Laplace eigenfunctions, spherical harmonics, nodal sets, positivity set, quasisymmetry, wavelength scale}
+
+\begin{abstract}
+Nazarov, Polterovich and Sodin proved that the positivity set of a Laplace eigenfunction with eigenvalue $\lambda$ on a surface occupies at least a fraction $a/(\log\lambda\sqrt{\log\log\lambda})$ of every disc whose concentric half-disc meets it, and they constructed spherical harmonics for which this fraction is at most $C/\log\lambda$ on discs centred at zeros. In their examples the radii of the discs decay very rapidly as $\lambda\to\infty$, and they asked for the slowest possible rate of decay, in particular whether the bound $C/\log\lambda$ can hold on the wavelength scale $r\sim\lambda^{-1/2}$. We show that it can. Let $\jo\approx2.4048$ be the first positive zero of the Bessel function $J_0$. For every $c\in(0,\jo)$ and every sufficiently large $n$ there is a spherical harmonic $u_n$ of degree $n$, vanishing at the north pole, whose positivity set occupies at most a fraction $17/\log n\le35/\log\lambda_n$ of the cap of radius $c/n$ about the north pole, where $\lambda_n=n(n+1)$; for each fixed radius $r\le c/n$ the constant $17$ can be replaced by $3$. The harmonics are the examples of Nazarov, Polterovich and Sodin, transplanted to the sphere at scale $c/n$. The new ingredient is an exact integral formula for the transplantation whose kernel is a polynomial in the integration variable, so that the error can be estimated along a contour that avoids the half-strip where their entire function is large. Our answer is partial. The optimal rate of decay remains unknown; in particular we do not know whether radii $c\lambda^{-1/2}$ with $c\ge\jo$, or radii much larger than $\lambda^{-1/2}$, are possible. We record two elementary facts that show where the method stops: no nonzero spherical harmonic of degree $n$ is $\le0$ on a closed cap of radius larger than the first zero $\vartheta_{n,1}<\jo/(n+\frac12)$ of $P_n(\cos\vartheta)$, and for caps of radius larger than $2\vartheta_{n,1}$ the requirement that the cap be centred at a zero costs only a factor $2$ in the radius and a factor $4$ in the constant.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $f$ be an eigenfunction of the Laplace--Beltrami operator on a compact connected surface with a smooth Riemannian metric, $\Delta f+\lambda f=0$. Nazarov, Polterovich and Sodin \cite[Theorem~1.4]{NPS} proved that if the positivity set $S_+(\lambda)=\{f>0\}$ meets the concentric half-disc $\frac12D$ of a metric disc $D$, then
+\[
+\frac{\Area(S_+(\lambda)\cap D)}{\Area(D)}\ge\frac{a}{\log\lambda\cdot\sqrt{\log\log\lambda}},
+\]
+where $a>0$ depends only on the metric, and they showed \cite[Theorem~1.5]{NPS} that on the round sphere this cannot be improved beyond the double logarithm. In the last section of \cite{NPS} (\S7.2 ``At which scale does quasisymmetry break?''; p.~31 of arXiv:math/0402412v2, lines 1602--1624 of the source file) they write:
+\begin{quote}
+Recall that Theorem 1.5 establishes the existence of a sequence of spherical harmonics $\{f_i\}$ on the 2-sphere corresponding to eigenvalues $\lambda_i \to \infty$ and a sequence of discs $D_i \subset \mathbb{S}^2$ such that each $f_i$ vanishes at the center of $D_i$ and
+\[ \frac{\Area(S_+(\lambda_i) \cap D_i)}{\Area(D_i)} \leq \frac{C}{\log \lambda_i}\,. \]
+In our proof, the radii $r_i$ of the discs $D_i$ decay very rapidly as the eigenvalues $\lambda_i$ tend to infinity. It would be interesting to explore what is the optimal (that is, the slowest) possible rate of decay of the $r_i$'s for which the inequality above is still valid. For instance, can this happen on the wave-length scale $r_i \sim 1/\sqrt{\lambda_i}\;$? Let us emphasize that the sequence $r_i$ must converge to zero in view of the fact that spherical harmonics enjoy quasisymmetry
+\[ \frac{\Area(S_+(\lambda_i) \cap D)}{\Area(D)} \geq \text{const}(r) \]
+for any disc $D$ of radius $\geq r$ (this follows from \cite{DF} and \cite{Na} since the spherical metric is real analytic).
+\end{quote}
+Here Theorem 1.5 is \cite[Theorem~1.5]{NPS}, and the citation labels have been adapted to our bibliography.
+
+\subsection{Precise form}
+Throughout, $\Sph\subset\R^3$ is the unit sphere with the round metric, $d$ is the geodesic distance, $\Area$ is the spherical area, $B(x,r)=\{y\in\Sph:d(x,y)\le r\}$ is the closed cap (geodesic disc) of radius $r$ about $x$, and $\npole=(0,0,1)$ is the north pole. The eigenvalues of $-\Delta$ on $\Sph$ are $\lambda_n=n(n+1)$, $n\ge0$, and the eigenfunctions with eigenvalue $\lambda_n$ are the nonzero elements of the space $\cH_n$ of real spherical harmonics of degree $n$, that is, of restrictions to $\Sph$ of real harmonic polynomials on $\R^3$ that are homogeneous of degree $n$. The wavelength is $\lambda_n^{-1/2}\sim1/n$. For a continuous function $f$ on $\Sph$ and a cap $D$ we write
+\[
+\ratio(f,D)=\frac{\Area(\{f>0\}\cap D)}{\Area(D)}.
+\]
+The quoted passage contains a yes/no question and an open-ended one. We state both precisely.
+
+\smallskip\noindent\textbf{Question (b).} Are there constants $K\ge1$ and $C<\infty$, degrees $n_i\to\infty$, harmonics $f_i\in\cH_{n_i}$ with $f_i\not\equiv0$, and points $x_i$ with $f_i(x_i)=0$, such that the caps $D_i=B(x_i,r_i)$ satisfy $K^{-1}\le r_i\sqrt{\lambda_{n_i}}\le K$ and $\ratio(f_i,D_i)\le C/\log\lambda_{n_i}$? More precisely, for which $c>0$ can one have, in addition, $r_i\sqrt{\lambda_{n_i}}\to c$?
+
+\smallskip\noindent\textbf{Question (a).} For which sequences $r_i\to0$ do such $f_i$ and $D_i$ exist, with a fixed constant $C$? In particular, is $r_i\sqrt{\lambda_{n_i}}\to\infty$ possible, and is $r_i=\lambda_{n_i}^{-\gamma}$ possible for some $\gamma<\frac12$?
+
+\smallskip
+The condition $f_i\not\equiv0$ is part of the word ``eigenfunction''; without it the question is empty. A nonzero eigenfunction takes positive values in every neighbourhood of each of its zeros (otherwise it would be subharmonic and nonpositive near the zero, hence identically zero there by the maximum principle and everywhere by unique continuation). So the hypothesis of \cite[Theorem~1.4]{NPS} holds for caps centred at zeros, and at every scale the ratio in question lies between $a/(\log\lambda\sqrt{\log\log\lambda})$ and $1$. In a footnote on p.~3 of arXiv:math/0402412v2 the authors remark that for discs of radius less than $(\lambda\log\log\lambda)^{-1/2}$ their method gives the lower bound $a/\log\lambda$.
+
+\subsection{Results}
+Our main result answers Question~(b) affirmatively.
+
+\begin{thmL}{A}\label{thm:A}
+Let $0<c<\jo$, where $\jo\approx2.4048$ is the first positive zero of $J_0$. There is $n_0(c)$ such that for every $n\ge n_0(c)$ there is $u_n\in\cH_n$ with $u_n\not\equiv0$, $u_n(\npole)=0$ and
+\[
+\ratio\bigl(u_n,B(\npole,c/n)\bigr)\le\frac{17}{\log n}\le\frac{35}{\log\lambda_n}.
+\]
+\end{thmL}
+
+Since $(c/n)\sqrt{\lambda_n}=c\sqrt{1+1/n}\to c$, Theorem~\ref{thm:A} gives Question~(b) with $C=35$ and $K=\max\{1/c,\sqrt2\,c\}$, and it gives the refined version for every $c\in(0,\jo)$. The constants $17$ and $35$ do not depend on $c$; only $n_0(c)$ does, and $n_0(c)\to\infty$ as $c\to\jo$. The same construction, with a different choice of a scaling parameter, gives a better constant and every smaller radius.
+
+\begin{thmL}{A$'$}\label{thm:Ap}
+Let $0<c<\jo$. There is $n_0(c)$ such that for every $n\ge n_0(c)$ and every $r\in(0,c/n]$ there is $u\in\cH_n$, depending on $n$ and $r$, with $u\not\equiv0$, $u(\npole)=0$ and
+\[
+\ratio\bigl(u,B(\npole,r)\bigr)\le\frac{3}{\log n}\le\frac{7}{\log\lambda_n}.
+\]
+\end{thmL}
+
+In particular, the lower bound $a/\log\lambda$ of the footnote mentioned above is sharp, up to the value of the constant, at every radius below $(\lambda\log\log\lambda)^{-1/2}$. The dependence of $u$ on $r$ cannot be removed entirely: for a fixed nonzero $u\in\cH_n$ with $u(\npole)=0$ the ratio tends to $\frac12$ as $r\to0$ (Lemma~\ref{lem:half}). One function does serve for all radii in a range $[r/K,r]$, with constant $2K+o(1)$ (Remark~\ref{rem:range}).
+
+The method stops at $c=\jo$, and the following elementary facts show why. Let $\vartheta_{n,1}$ denote the smallest positive zero of $\vartheta\mapsto P_n(\cos\vartheta)$, where $P_n$ is the Legendre polynomial of degree $n\ge1$.
+
+\begin{propL}{B}\label{prop:B}
+Let $n\ge1$.
+\begin{enumerate}
+\item[(i)] If $f\in\cH_n$, $f\not\equiv0$, $x\in\Sph$ and $s>\vartheta_{n,1}$, then $f$ is not $\le0$ on $B(x,s)$. The radius $\vartheta_{n,1}$ is optimal: $-P_n(\langle x,\cdot\rangle)\le0$ on $B(x,\vartheta_{n,1})$.
+\item[(ii)] $\vartheta_{n,1}<\jo/(n+\frac12)<\jo\lambda_n^{-1/2}$.
+\end{enumerate}
+\end{propL}
+
+\begin{lemL}{C}\label{lem:C}
+Let $f\in\cH_n$, $f\not\equiv0$, $x\in\Sph$, $\vartheta_{n,1}<s\le\pi$ and $\delta\ge0$. If $\ratio(f,B(x,2s))\le\delta$, then there is $y\in B(x,s)$ with $f(y)=0$ and $\ratio(f,B(y,s))\le4\delta$.
+\end{lemL}
+
+The harmonics of Theorem~\ref{thm:A} are, off a thin half-strip, close to the zonal harmonic $-P_n(\cos\vartheta)\approx-J_0(n\vartheta)$, which is negative on $B(\npole,c/n)$ exactly when $c<\jo$, asymptotically. Proposition~\ref{prop:B} shows that no nonzero spherical harmonic at all can play the role of this negative background on a cap of radius larger than $\vartheta_{n,1}$, and Section~\ref{sec:beyond} shows that the construction indeed fails for every $c>\jo$. Lemma~\ref{lem:C} shows that for caps of radius larger than $2\vartheta_{n,1}$ the condition that the cap be centred at a zero is not a serious restriction. Proposition~\ref{prop:B} also yields an obstruction to sign patterns in which the positivity set is confined to a strip around one diameter (Corollary~\ref{cor:Bp}).
+
+\subsection{Method and relation to earlier work}
+Nazarov, Polterovich and Sodin \cite[\S6]{NPS} first construct harmonic polynomials of degree $N$ in the plane whose positivity set occupies a fraction $O(1/\log N)$ of the unit disc. They use an entire function $E$ that is bounded outside the half-strip $\Pi_+=\{\Re w\ge0,\ |\Im w|\le\pi/2\}$ and close to $\exp(e^w)$ inside it, and take rescaled Taylor polynomials of $E(w+R)-E(R)$. Then they transplant these polynomials to $\Sph$ by replacing each monomial $z^j$ by a spherical harmonic that behaves like $z^j$ near the north pole. For this they need a cap so small that every one of these harmonics is uniformly close to its leading term. Since the coefficients of their polynomials are of size up to $\exp(N^{c'})$, this forces radii of order $\exp(-N^{c'})$ or smaller (Remark~\ref{rem:NPS}). On caps of radius comparable to $1/n$, the harmonics differ from their leading terms by factors of order one, and a termwise comparison is hopeless.
+
+We use the same harmonics but estimate them differently. The basis of the argument is an exact formula (Lemma~\ref{lem:integral}): for every polynomial $p$ with $p(0)\in\R$, the transplanted harmonic $T_n[p]$ satisfies
+\[
+T_n[p](z)=2\Re p(z)-p(0)P_n(\cos\vartheta)-2\Re\int_\gamma R_z'(t)\,p(t)\dd t
+\]
+in a stereographic coordinate $z$, where $R_z(t)$ is a polynomial in $t$ (a complexified zonal harmonic) and $\gamma$ is any path from $0$ to $z$. Because the integrand is a polynomial in $t$, the path may be chosen freely. We choose it so that, after rescaling, it avoids the half-strip where the function of Nazarov, Polterovich and Sodin is huge. The only distortion of order one that survives is the term $-p(0)P_n(\cos\vartheta)$: the constant mode becomes the zonal harmonic $P_n(\cos\vartheta)\approx J_0(n\vartheta)$. This is harmless as long as $n\vartheta<\jo$, and it is the only place where the condition $c<\jo$ enters.
+
+As far as we know, Theorems~\ref{thm:A} and~\ref{thm:Ap} are new. The harmonics themselves are those of \cite[\S6.2]{NPS}, with a different scale (Remark~\ref{rem:NPS}); the new part is the estimate. The integral formula is classical in substance. In stereographic coordinates the eigenvalue equation is $(1+z\bar z)^2w_{z\bar z}+n(n+1)w=0$, an equation whose solutions were represented through holomorphic functions by Bauer and Peschl \cite{Ba1,Ba2,BP} (see also the monograph \cite{BR}), and Lemma~\ref{lem:integral} is an instance of Vekua's representation of solutions of elliptic equations with analytic coefficients through the Riemann function \cite{Ve}; see Remark~\ref{rem:classical}. We give a short direct proof. The idea of estimating an integral transform of the function of Nazarov, Polterovich and Sodin by moving the contour away from the half-strip also appears in a recent preprint of Wang \cite{Wa}, which concerns harmonic functions in $\R^n$, $n\ge3$, and which we have not refereed; we found no combination of this idea with the transplantation to the sphere in the literature. Proposition~\ref{prop:B} is folklore, and Lemma~\ref{lem:C} and Corollary~\ref{cor:Bp} are elementary consequences of it.
+
+The closest result we found is a deterministic statement in the recent work of Muirhead and Wigman \cite[Proposition~5.4(b)]{MW} on random waves, whose statement we read but whose proof we did not check. Read for degree-$\ell$ spherical harmonics, it gives constants $\eps_1>0$ and $C$ such that for every large $\ell$, every point $x$ and every radius $r$ with $C/\ell<r<1/(C\sqrt\ell)$ there is $h\in\cH_\ell$ whose sublevel set $\{h<0\}$ occupies less than a fraction $(1-\eps_1)/2$ of $B(x,r)$. This is a fixed sign imbalance, at radii from $C\lambda^{-1/2}$ up to $\lambda^{-1/4}/C$, for caps that need not be centred at a zero; it neither implies Theorem~\ref{thm:A} nor follows from it.
+
+\subsection{Scope}
+Our answer to the question of \cite[\S7.2]{NPS} is partial. Question~(b) is answered affirmatively, for every $c\in(0,\jo)$. Question~(a) remains open: we do not know whether a bound $C/\log\lambda$ is possible on caps of radius $c\lambda^{-1/2}$ with $c\ge\jo$ centred at zeros (by Lemma~\ref{lem:C} it makes little difference whether one requires the centre to be a zero), nor whether it is possible with $r_i\sqrt{\lambda_{n_i}}\to\infty$. Section~\ref{sec:beyond} separates what we can prove about the range $c\ge\jo$ from heuristics, and Section~\ref{sec:open} lists open problems.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} fixes notation and recalls classical facts. Section~\ref{sec:transplant} proves the integral formula. Section~\ref{sec:proofA} proves Theorem~\ref{thm:A}, with all constants, and Section~\ref{sec:perradius} proves Theorem~\ref{thm:Ap}. Section~\ref{sec:propB} proves Proposition~\ref{prop:B}, Corollary~\ref{cor:Bp} and Lemma~\ref{lem:C}. Section~\ref{sec:beyond} discusses the range $c\ge\jo$ and Section~\ref{sec:open} the open questions. Appendix~\ref{app:numerics} reports numerical checks; they are evidence only, and no proof depends on them.
+
+\section{Notation and classical facts}\label{sec:prelim}
+
+\subsection{A stereographic coordinate}
+Let $\spole=(0,0,-1)$ be the south pole. For $x\in\Sph\setminus\{\spole\}$ put
+\begin{equation}\label{eq:stereo}
+z=\frac{x_1+ix_2}{1+x_3}\in\C .
+\end{equation}
+If $\vartheta=d(\npole,x)\in[0,\pi)$ and $\varphi$ is the longitude of $x$, then $z=\tan(\vartheta/2)e^{i\varphi}$ and
+\begin{equation}\label{eq:stereo2}
+x_3=\cos\vartheta=\frac{1-|z|^2}{1+|z|^2},\qquad x_1+ix_2=\frac{2z}{1+|z|^2},\qquad \sin^2\frac{\vartheta}{2}=\frac{1-x_3}{2}=\frac{|z|^2}{1+|z|^2}.
+\end{equation}
+We identify functions on $\Sph\setminus\{\spole\}$ with functions of $z$, and we always write $\vartheta=2\arctan|z|$. The round metric is $4|dz|^2/(1+|z|^2)^2$, so the area element is $4(1+|z|^2)^{-2}\dd m(z)$, where $m$ is Lebesgue measure on $\C$, and $\Delta=(1+|z|^2)^2\partial_z\partial_{\bar z}$. For $0<r<\pi$ the cap $B(\npole,r)$ is the disc $\{|z|\le\tan(r/2)\}$, and
+\begin{equation}\label{eq:caparea}
+\Area B(x,r)=2\pi(1-\cos r)=4\pi\sin^2\frac r2=\frac{4\pi\eps^2}{1+\eps^2},\qquad \eps=\tan\frac r2 .
+\end{equation}
+Closed discs in $\C$ are denoted $\overline D(a,\rho)=\{|w-a|\le\rho\}$.
+
+\subsection{Legendre polynomials and Bessel functions}
+We use the Pochhammer symbol $(q)_k=q(q+1)\cdots(q+k-1)$ and the hypergeometric polynomials of \cite[\S15.2]{DLMF}. For $n\ge1$,
+\begin{equation}\label{eq:Pn}
+P_n(1-2y)=F(-n,n+1;1;y)=\sum_{k=0}^n\frac{(-n)_k(n+1)_k}{(k!)^2}\,y^k
+\end{equation}
+\cite[15.9.7]{DLMF}. Differentiating \eqref{eq:Pn} at $y=0$ gives, for $0\le m\le n$,
+\begin{equation}\label{eq:Pnderiv}
+P_n^{(m)}(1)=\frac{(n+m)!}{2^m\,m!\,(n-m)!}\le\frac{\lambda_n^m}{2^m\,m!},
+\end{equation}
+where the inequality follows from $(n+m)!/(n-m)!=\prod_{i=1}^m(n+i)(n+1-i)$ and $(n+i)(n+1-i)=\lambda_n-i(i-1)\le\lambda_n$.
+
+The zeros of $P_n$ are simple and lie in $(-1,1)$ \cite[\S3.3]{Sz}. We write $\cos\vartheta_{n,1}$ for the largest of them; then $\vartheta_{n,1}\in(0,\pi/2]$ (because $P_n$ is even or odd, and $P_n(0)=0$ if $n$ is odd), $P_n(\cos\vartheta)>0$ for $0\le\vartheta<\vartheta_{n,1}$, and $P_n'(\cos\vartheta_{n,1})>0$.
+
+Let $J_0(y)=\sum_{k\ge0}(-1)^k(y/2)^{2k}/(k!)^2$ and $I_0(y)=\sum_{k\ge0}(y/2)^{2k}/(k!)^2$. We write $\jo\approx2.4048$ and $j_{0,2}\approx5.5201$ for the first two positive zeros of $J_0$. Since $J_0'=-J_1$ and $J_1>0$ on $(0,j_{1,1})$, where $j_{1,1}\approx3.8317$, the function $J_0$ is decreasing on $[0,\jo]$, and $J_1(\jo)>0$. The function $I_0$ is increasing on $[0,\infty)$. Finally, the Mehler--Heine formula \cite[Theorem~8.1.1]{Sz} states that
+\begin{equation}\label{eq:MH}
+\lim_{n\to\infty}P_n\Bigl(\cos\frac yn\Bigr)=J_0(y)\qquad\text{uniformly for $y$ in bounded subsets of $\C$.}
+\end{equation}
+
+\section{The transplantation formula and the contour deformation}\label{sec:transplant}
+
+\begin{definition}\label{def:T}
+For integers $n\ge1$ and $j\ge0$ let
+\[
+F_{n,j}(x)=F(-n,n+1;1+j;x)=\sum_{k=0}^n\frac{(-n)_k(n+1)_k}{k!\,(1+j)_k}\,x^k ,
+\]
+a polynomial of degree $n$. For a complex polynomial $p(t)=\sum_{j=0}^mp_jt^j$ with $p_0=p(0)\in\R$ define the real function
+\begin{equation}\label{eq:T}
+T_n[p](z)=p_0\,P_n(\cos\vartheta)+2\Re\sum_{j=1}^mp_j\,z^j\,F_{n,j}\Bigl(\frac{|z|^2}{1+|z|^2}\Bigr),\qquad z\in\C .
+\end{equation}
+\end{definition}
+
+By \eqref{eq:stereo2} and \eqref{eq:Pn}, $F_{n,0}(|z|^2/(1+|z|^2))=P_n(\cos\vartheta)$. So $T_n[p]$ is obtained from the harmonic function $2\Re p(z)-p(0)$ by multiplying its $j$-th Fourier mode by $F_{n,j}(|z|^2/(1+|z|^2))$, for every $j\ge0$. The map $T_n$ is $\R$-linear and $T_n[p](0)=p(0)$.
+
+\begin{lemma}\label{lem:closed}
+Let $n\ge1$ and $0\le j\le n$. For $x\in\Sph\setminus\{\spole\}$ with stereographic coordinate $z$,
+\begin{equation}\label{eq:closed}
+z^jF_{n,j}\Bigl(\frac{|z|^2}{1+|z|^2}\Bigr)=\frac{j!\,(n-j)!}{(n+j)!}\,P_n^{(j)}(x_3)\,(x_1+ix_2)^j .
+\end{equation}
+The right side is a smooth function $g$ on $\Sph$ with $\Delta g+\lambda_ng=0$, so its real and imaginary parts belong to $\cH_n$. Consequently, if $p$ is a complex polynomial of degree at most $n$ with $p(0)\in\R$, then $T_n[p]$ extends to an element of $\cH_n$, and $T_n[p](\npole)=p(0)$.
+\end{lemma}
+
+\begin{proof}
+Put $x=|z|^2/(1+|z|^2)=(1-x_3)/2$; by \eqref{eq:stereo2}, $((1-x_3)/(1+x_3))^{1/2}e^{i\varphi}=z$ and $(1-x_3^2)^{1/2}e^{i\varphi}=x_1+ix_2$. For the Ferrers functions $\mathsf P^{\pm j}_n$, the formulas \cite[14.6.1, 14.9.3, 14.3.1]{DLMF} give
+\[
+(1-x_3^2)^{j/2}P_n^{(j)}(x_3)=(-1)^j\mathsf P^{j}_n(x_3)=\frac{(n+j)!}{(n-j)!}\,\mathsf P^{-j}_n(x_3)=\frac{(n+j)!}{j!\,(n-j)!}\Bigl(\frac{1-x_3}{1+x_3}\Bigr)^{j/2}F\Bigl(n+1,-n;1+j;\frac{1-x_3}2\Bigr).
+\]
+Multiplying by $e^{ij\varphi}$ and using $F(n+1,-n;1+j;x)=F_{n,j}(x)$ gives \eqref{eq:closed}. The right side of \eqref{eq:closed} is the restriction of a polynomial on $\R^3$, hence smooth on $\Sph$. To verify the eigenvalue equation it suffices to do so on $\Sph\setminus\{\spole\}$ for the left side $U=z^jh(|z|^2)$, $h(s)=F_{n,j}(s/(1+s))$. With $s=|z|^2$ we have $\partial_z\partial_{\bar z}U=z^j\bigl((j+1)h'(s)+sh''(s)\bigr)$. Writing $x=s/(1+s)$ and $F=F_{n,j}$, so that $h'=(1-x)^2F'$, $h''=(1-x)^4F''-2(1-x)^3F'$, $1+s=(1-x)^{-1}$ and $s=x(1-x)^{-1}$, we get
+\[
+\Delta U+\lambda_nU=z^j\bigl[x(1-x)F''(x)+(j+1-2x)F'(x)+n(n+1)F(x)\bigr]=0,
+\]
+which is the hypergeometric equation with parameters $(-n,n+1;1+j)$ \cite[15.10.1]{DLMF}. A smooth function $g$ on $\Sph$ with $\Delta g+\lambda_ng=0$ has real and imaginary parts in $\cH_n$, because the eigenspace of $\Delta$ for the eigenvalue $-\lambda_n$ consists of spherical harmonics of degree $n$. The last statement follows from \eqref{eq:T}, \eqref{eq:closed} and the case $j=0$, in which the right side of \eqref{eq:closed} is $P_n(x_3)=P_n(\cos\vartheta)$.
+\end{proof}
+
+\begin{lemma}[integral formula]\label{lem:integral}
+Let $n\ge1$. For $z\in\C$ define the polynomial
+\begin{equation}\label{eq:Rz}
+R_z(t)=P_n\Bigl(\frac{1-|z|^2+2t\bar z}{1+|z|^2}\Bigr),\qquad t\in\C .
+\end{equation}
+Then $R_z(0)=P_n(\cos\vartheta)$ and $R_z(z)=1$. For every complex polynomial $p$ with $p(0)\in\R$ and every piecewise $C^1$ path $\gamma$ from $0$ to $z$,
+\begin{equation}\label{eq:integral}
+T_n[p](z)=2\Re p(z)-p(0)\,P_n(\cos\vartheta)-2\Re\int_\gamma R_z'(t)\,p(t)\dd t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The values of $R_z$ at $0$ and $z$ follow from \eqref{eq:stereo2} and $P_n(1)=1$. The integrand is a polynomial in $t$, so by Cauchy's theorem the integral does not depend on $\gamma$, and we may take $\gamma(s)=sz$, $0\le s\le1$. Put $x=|z|^2/(1+|z|^2)$. Since $(1-|z|^2+2s|z|^2)/(1+|z|^2)=1-2x(1-s)$, we have $R_z(sz)=P_n(1-2x(1-s))$, and for every $j\ge0$
+\[
+\int_\gamma R_z'(t)\,t^j\dd t=z^j\int_0^1\frac{d}{ds}\bigl[P_n(1-2x(1-s))\bigr]s^j\dd s .
+\]
+For $j=0$ this equals $1-P_n(1-2x)=1-P_n(\cos\vartheta)$. For $j\ge1$ we integrate by parts and use \eqref{eq:Pn} and $j\int_0^1(1-s)^ks^{j-1}\dd s=j!\,k!/(j+k)!=k!/(1+j)_k$:
+\[
+\int_0^1\frac{d}{ds}\bigl[P_n(1-2x(1-s))\bigr]s^j\dd s=1-j\int_0^1P_n(1-2x(1-s))\,s^{j-1}\dd s=1-\sum_{k=0}^n\frac{(-n)_k(n+1)_k}{k!\,(1+j)_k}x^k=1-F_{n,j}(x).
+\]
+Hence, for $p(t)=\sum_jp_jt^j$,
+\[
+2\Re\int_\gamma R_z'(t)p(t)\dd t=2p_0\bigl(1-P_n(\cos\vartheta)\bigr)+2\Re\sum_{j\ge1}p_jz^j-2\Re\sum_{j\ge1}p_jz^jF_{n,j}(x)
+=2\Re p(z)-p_0P_n(\cos\vartheta)-T_n[p](z),
+\]
+which is \eqref{eq:integral}.
+\end{proof}
+
+\begin{lemma}[kernel bound]\label{lem:kernel}
+For all $z,t\in\C$,
+\[
+|R_z'(t)|\le\lambda_n|z|\,I_0\Bigl(2\sqrt{\lambda_n|z|\,|t-z|}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+We have $R_z(t)=P_n(1+w)$ with $w=2\bar z(t-z)/(1+|z|^2)$, so $R_z'(t)=2\bar z(1+|z|^2)^{-1}P_n'(1+w)$ and $|w|\le2|z|\,|t-z|$. By Taylor's formula at $1$ and \eqref{eq:Pnderiv},
+\[
+|P_n'(1+w)|\le\sum_{m=1}^n\frac{P_n^{(m)}(1)\,|w|^{m-1}}{(m-1)!}\le\sum_{m\ge1}\frac{\lambda_n^m|w|^{m-1}}{2^m\,m!\,(m-1)!}\le\frac{\lambda_n}2\sum_{k\ge0}\frac{(\lambda_n|w|/2)^k}{(k!)^2}=\frac{\lambda_n}2\,I_0\Bigl(2\sqrt{\lambda_n|w|/2}\Bigr).
+\]
+Since $2|z|/(1+|z|^2)\le2|z|$ and $\lambda_n|w|/2\le\lambda_n|z|\,|t-z|$, the claim follows.
+\end{proof}
+
+\begin{remark}[classical context]\label{rem:classical}
+In the coordinate $z$, the equation $\Delta g+\lambda_ng=0$ reads $(1+z\bar z)^2g_{z\bar z}+n(n+1)g=0$. Its complexification $(1+zw)^2G_{zw}+n(n+1)G=0$ has the Riemann function
+\[
+\mathcal R(z,w;z_0,w_0)=P_n\Bigl(1-\frac{2(z-z_0)(w-w_0)}{(1+zw)(1+z_0w_0)}\Bigr),
+\]
+which equals $1$ on the characteristics $z=z_0$ and $w=w_0$ and solves the equation because for $w=\bar z$, $w_0=\bar z_0$ it is the zonal harmonic $P_n(\cos d)$ centred at the point with coordinate $z_0$. The kernel \eqref{eq:Rz} is $R_z(t)=\mathcal R(t,0;z,\bar z)$, and \eqref{eq:integral} is a representation of the type introduced by Vekua \cite{Ve} for equations with analytic coefficients. Representations of the solutions of $(1+\epsilon z\bar z)^2w_{z\bar z}+\epsilon n(n+1)w=0$, $\epsilon=\pm1$, by holomorphic functions and differential operators were developed by Bauer and Peschl \cite{Ba1,Ba2,BP}; see \cite{BR}. We do not use these interpretations.
+\end{remark}
+
+\begin{remark}[the examples of Nazarov, Polterovich and Sodin]\label{rem:NPS}
+Let $A_j=P_n^{(j)}(1)$ and $e_j=P_n^{(j)}(x_3)(x_1+ix_2)^j$; up to notation these are the numbers $A_{jN}$ and the basis functions of \cite[Lemma~6.1]{NPS} (with $N=n$). By \eqref{eq:closed} and \eqref{eq:Pnderiv}, $e_j=2^jA_j\,z^jF_{n,j}$. The harmonic used in \cite[\S6.2]{NPS} is $f_N=\sum_{j=1}^N\alpha_j(A_j\delta^j)^{-1}e_j$, where $P_N(w)=\sum_j\alpha_jw^j$ is the polynomial of \cite[Theorem~6.1]{NPS} and $\delta=\delta_N$ is a small radius; hence $\Re f_N=\frac12T_N[P_N(2\,\cdot/\delta)]$. In \cite{NPS}, $\delta_N$ must satisfy $\delta_NM_N<\kappa_N$, where $\kappa_N$ is small and $M_N$ is at least a constant multiple of $\sum_j|\alpha_j|\ge\max_{|w|=1}|P_N(w)|$. The last maximum is at least $\exp(N^{c'})$ for some $c'>0$ and all large $N$, so in that proof the radii decay at least like $\exp(-N^{c'})$. The harmonics $u$ of Section~\ref{sec:proofA} below are, up to the positive factor $e^{-e^R}$, the functions $\Re f_N$ with $N=n$, with their scaling parameter $r_N$ replaced by our $\rho$, and with $\delta_N=2\tan(r/2)$, which is comparable to $1/n$.
+\end{remark}
+
+%%% CONTINUE-HERE %%%
+
+\end{document}
