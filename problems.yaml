@@ -2155,13 +2155,13 @@ problems:
   year: 2021
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): the boundary doubling index is bounded at every boundary point of a Lipschitz graph cone whose lateral boundary is Dini-flat, in every dimension and for every Lipschitz constant (for example circular cones of every aperture and their complements, and their products with Euclidean factors), and for every Lipschitz domain in the plane (conformal method, folklore-level). Recovered with explicit constants: vertex monotonicity for exact cones (classical), polytopes of any Lipschitz constant (known: Cai and Zhuge 2024) and C^{1,Dini} domains (known: Adolfsson and Escauriaza, Kukavica and Nystrom), with explicit growth bounds for C^1 moduli. Open: general Lipschitz, even C^1, domains in dimension d at least 3'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the boundary doubling index is bounded at every boundary point of a Lipschitz graph cone whose lateral boundary is Dini-flat, in every dimension and for every Lipschitz constant, and for every Lipschitz domain in the plane (conformal method, folklore-level); moreover conical almost monotonicity holds: for small bi-Lipschitz perturbations of arbitrary (possibly nonconvex) Lipschitz graph cones the doubling index at the vertex is almost monotone with constants depending only on the Lipschitz constant, hence it stays bounded at points that are Dini-conical at all scales, and it is uniformly bounded for stratified uniformly Dini-conical domains, e.g. C^{1,Dini} perturbations of polyhedral cones in any dimension, cones twisting at a Dini rate, and cones in R^3 over curvilinear polygons (new as far as we can tell, modest). Recovered with explicit constants: vertex monotonicity for exact cones (classical), polytopes (known: Cai and Zhuge 2024) and C^{1,Dini} domains (known). Open: general Lipschitz, even C^1, domains in dimension d at least 3, and log-spiral (self-similar) vertices'
   openness_file: catalog/openness/C2_nodal.md
   target: boundary-doubling-lipschitz
   paper: boundary-doubling-cones
   progress: partial
   result: partial
-  short_title: Boundary doubling index at conical points - cones with Dini-flat sides
+  short_title: Boundary doubling index at conical points - Dini-flat cones and stratified Dini-conical domains
   keywords:
   - doubling index
   - boundary unique continuation

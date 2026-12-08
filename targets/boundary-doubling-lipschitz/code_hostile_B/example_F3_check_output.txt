@@ -1,0 +1,3 @@
+dini twist 1/log(1/r)   : max |E_num - r^2 th' psi'|/r = 4.3e-41;  max scaled error of (F_rr, F_rt, F_tt) formulas = 4.98e-40;  max r*|Hess F| = 2.0976
+log-spiral c=0.7        : max |E_num - r^2 th' psi'|/r = 2.28e-40;  max scaled error of (F_rr, F_rt, F_tt) formulas = 6.46e-40;  max r*|Hess F| = 3.2446
+log-spiral: E_F/r = -c psi'(theta - vartheta) has sup |.| = 0.7*max|psi'| = 0.60326 for all r

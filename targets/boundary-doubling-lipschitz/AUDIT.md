@@ -69,4 +69,22 @@ blind to constructor B and to paper audit 1's fix R3).
   images of polyhedral Lipschitz graph cones (including g + ψ), and exact cones with curved-polyhedral links (including ℝ³ cones over curvilinear
   polygons); uniformity from H1 at images of spine points, change of centre, compactness over the family of maps, and induction on the number of
   hyperplanes.
-- Pending: hostile audit B (bc-408dbafc…).
+- Hostile audit B (bc-408dbafc…, `audit_hostile_B.md`, md5 2815dd4a…), finished 15:48 PT: overall **VALID WITH FIXES**, nothing INVALID; independent
+  checks 0 failures. VALID: §1, Lemmas B.1–B.4, Theorem F′, **Theorem F** (constants 2.1(1+L²), 34, 68 confirmed; 68 is the smallest integer this proof
+  allows; an adversarial perturbation reaches 98–99.96% of Lemma B.2's constant, so the (1+L²) factor is sharp for this route), Cor F.1 (49), Example F.3,
+  Lemma K, **Theorem G** (strata transitions and uniformity in the point), G.1–G.3 and G0 (Hoffman's bound used correctly, constants uniform). VALID WITH
+  FIXES: Cor F.2 (the fixed-frame "in particular" does not follow since 1/8 > 4/33; "F.2 implies F.1" needs β ≤ 1/(69.2(1+L²)); "strictly more general"
+  rests on the sketch Remark F.4), G.4 (c₁ never specified), scope claims (need d ≥ 3 — the paper's Theorem C covers d = 2 — φ not linear, nonconvex
+  profiles). G.5 and Remark F.4 remain sketches. Novelty: F′ and G with m = 0 known in substance; F new as far as we can tell (elementary); G with m ≥ 1
+  (G.2–G.4) new as far as we can tell but modest (Cai–Zhuge anticipated this kind of extension); Cor F.2 KNOWN IN SUBSTANCE (the pointwise reading of
+  Zhu–Zhuge Lemmas 3.3–3.4 with their Remark 3.6), against the constructor's claim.
+
+## Coordinator's verdict, second pass (15:48 PT)
+**VERIFIED (hostile audit + blind reconstruction):** **Theorem F** — Problem 2 (conical almost monotonicity) of the paper has a positive answer:
+N_u(0,ρ) ≤ (1 + 34(1+L²)β)N_u(0,2ρ) for Lip(Θ − id) ≤ β ≤ 1/(68(1+L²)), constants depending only on L (the blind reconstruction obtained
+β_0 = 1/(100√(1+L²)), C = 41√(1+L²) independently); **Corollary F.1** (pointwise iteration: a Dini sequence of conical approximations gives bounded
+N_h(p,·)); **Theorem G** (S(h) < ∞ for stratified uniformly Dini-conical Lipschitz domains) with examples G.2 (twisting cones with Dini rate), G.3
+(C^{1,Dini} perturbations of polyhedral cones, any d, L), G.4 (cones in ℝ³ over curvilinear polygons with C^{1,Dini} sides; c₁ to be specified).
+Fixes: the seven of the hostile audit. Credit: Theorem F′ (the shifted-centre monotonicity) and Cor F.2 known in substance (LMNN Lemma 4; Zhu–Zhuge);
+F new (elementary); G with m ≥ 1 new but modest. Constructor A's star-shapedness heuristic was wrong. **N099 stays PARTIAL (stronger):** general
+Lipschitz and C¹ domains in d ≥ 3, ML2 (log-spiral cones) and the quantitative version remain open. Paper: version 2 of `paper/boundary-doubling-cones/`.

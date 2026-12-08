@@ -1,0 +1,33 @@
+[OK] 2*(65/63)*(64/63) == 8320/3969  = 8320/3969 = 2.096246
+[OK] 8320/3969 < 2.1  
+[OK] discriminant of 129L^2-128L+255 < 0  disc = -115196
+[OK] expansion identity 65^2(1+L^2)-63^2-(64L+1)^2 = 129L^2-128L+255 (spot check)  
+[OK] (L+1/64)/(1-1/64) == (64L+1)/63 (L=7/3)  
+[OK] theta = 8320/(3969*68) < 1/32  = 0.030827 vs 0.03125
+[OK] minimal integer N with 8320/(3969 N) <= 1/32 is 68  N = 68; exact threshold = 67.0799
+[OK] 1/68 < 1/64  
+[OK] 64*sqrt2/(63*68) < 1  = 0.02113
+[OK] max_L (1+L)/(1+L^2) <= sqrt2 (grid)  max = 1.207107 (exact (1+sqrt2)/2 = 1.207107)
+[OK] c_F = 15.96*8320/3969 < 33.46  = 33.45608
+[OK] 95/58 == 1/2 + 33/29  
+[OK] 97/128 == 33/128 + 1/2  
+[OK] log2 - (97/128)(4/33) >= 0.6012  = 0.60129112
+[OK] (95/58+97/128)/0.6012 < 3.99  = 3.984936
+[OK] log((2+a)/(1-a)) <= log2 + (95/58)a on grid  
+[OK] log((4-a)/(2+a)) >= log2 - (97/128)a on grid  
+[OK] sup (kappa(a)-1)/a on (0,4/33] < 3.99 (grid)  sup ~ 3.79552 at a = 0.121212
+[OK] kappa'(0+) = (9/4)/log2 (limit of the ratio at 0)  = 3.2460638 vs 3.2460638
+[OK] 4*theta/(1+theta) <= 4/33 iff theta <= 1/32 (at theta=1/32 equality)  
+[OK] 3.99*4 = 15.96  
+[OK] c_F/log2 < 48.3 < 49  = 48.2669
+[OK] 3.99*2/log2 < 11.6 < 12  = 11.5127
+[OK] 15.96/log2 < 23.1  = 23.0254
+[OK] 4*8320/3969 <= 8.4  (eq. (4))  = 8.38498
+[OK] F.2=>F.1 threshold: beta <= 1/(33*8320/3969 (1+L^2)) = 1/(69.17(1+L^2)) is STRICTLY below beta_0 = 1/(68(1+L^2))  1/thr = 69.1761
+[OK] e_F(4 rho0) <= 1/32 gives eps <= 4/32 = 1/8, which EXCEEDS 4/33 (so 'in particular this holds' is not justified)  
+[OK] 12*8.4 = 100.8 > 49 (F.2 gives F.1 with a worse constant)  = 100.8
+[OK] Lemma K: rho_1 >= 5L+21 >= max(K_1,21), |U_0| within B(0,K_1), K > 20 (L in [0,100])  
+[OK] 17/34 == 1/2  
+[OK] Prop 4.3 constant 4*7.98 = 31.92  
+
+FAILS: 0

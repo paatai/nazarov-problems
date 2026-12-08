@@ -731,3 +731,4 @@
 - 2026-12-08 15:28 PT — flotation-homothety (N123): paper version 2 (22 pp.; answer to Problem local); two independent paper audits launched.
 - 2026-12-08 15:33 PT — barker-larman-planar (N116) phase 2 VERIFIED (hostile + independent re-certification): rigorous ε-counterexamples to the planar Barker–Larman problem (a body at distance ≥ 0.16 from its quarter rotation with tangent-chord defect ≤ 2.4·10⁻⁹⁰); an exact counterexample remains unproved.
 - 2026-12-08 15:39 PT — almost-periodic-centre (N231): standalone paper drafted (15 pp.); two independent paper audits launched.
+- 2026-12-08 15:49 PT — **N099 second pass VERIFIED** (hostile + blind): conical almost monotonicity (the paper's Problem 2) and uniform boundedness of the doubling index for stratified uniformly Dini-conical domains. N099 partial (stronger). Paper v2 and sheet sync launched.

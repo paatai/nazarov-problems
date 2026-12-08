@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:47 PT (= 23:47 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:48 PT (= 23:48 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -439,7 +439,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (targets/boundary-doubling-lipschitz/constructor_B.md; bc-0566d05d…; done 15:10 PT: Theorem F = ML1 positive, N(ρ) ≤ (1 + 34(1+L²)β)N(2ρ) for
   β ≤ 1/(68(1+L²)), constants depending only on L; Theorem G: S(h) < ∞ for stratified uniformly Dini-conical domains (twisting cones, curved
   polyhedral cones, ℝ³ cones over curvilinear polygons); blind B (15:42 PT): H1–H3 VALID (β_0 = 1/(100√(1+L²)), C = 41√(1+L²), d-independent);
-  hostile B (bc-408dbafc…) running); if verified, paper v2.
+  hostile B (15:47 PT): VALID WITH FIXES (7 fixes; Cor F.2 known in substance). **VERIFIED (15:49 PT): Theorem F, Cor F.1, Theorem G → N099 PARTIAL
+  (stronger)**; paper v2 and sheet sync launched).
 - The remaining untargeted open problems are rated low tractability or are verification tasks of claimed 2026 preprints (UNCLEAR: N084,
   N097, N098, N143, N145, N153), which are not targets. (Written before the deadline extension; the 12:45 PT time box stands, and promising
   results can get a constructor B.)
