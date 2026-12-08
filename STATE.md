@@ -29,7 +29,8 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 - riesz-max-principle (N047): paper drafted (17:43 PT; 16 pp.); paper audit 1 (18:10 PT): PASS WITH FIXES (all proofs correct incl. the 19.2
   sphere proof and the Cauchy–Schwarz proof; fixes: converse of Prop. 8.2 hypothesis, abstract 2 ≤ m < d, conditional scope of the missing
   lemmas, 13 appendix decimals rounded down, one remark, one citation comma); audit 2 (18:19 PT): PASS WITH FIXES (no mathematical error;
-  §8.2 converse as a sketch, (a,b) ≠ 0 in Thm 3.8, scope sentences, two quote tags, thin-shell wording). Revision 1 by the writer: running.
+  §8.2 converse as a sketch, (a,b) ≠ 0 in Thm 3.8, scope sentences, two quote tags, thin-shell wording). Revision 1 done (18:27 PT; 15 fixes;
+  16 pp.); confirmation by both auditors: running.
 - sphere-skeletons version 2 (N069 second pass: Lemma P for N = 3, dumbbell excluded): v2 drafted (18:00 PT; 33 pp.; new §8; v1 = commit
   ceb7129); v2 paper audits 1 (bc-134b41a0…), 2 (bc-1515860f…) running.
 - small-order-argument (N061): SOLVED; paper FINAL.

@@ -43,6 +43,15 @@ Auditor: paper auditor 2 (independent; `AUDIT_paper_1.md` not read). Audited fil
   10.1137/1105018; [FH99] J. Phys. A 32 (1999) no. 16, 2961–2981, doi 10.1088/0305-4470/32/16/006; [NS11] doi
   10.1093/imrn/rnr007; [ST04] doi 10.1007/BF02984409. All agree with the bibliography. (The bibliography gives no DOIs; this is
   consistent with the amsart style of the companion and is not required.)
+- **[BG17]/[RV19] content (citation fix C2).** §1.3 says Gaussian interpolation "has been used to compare nodal sets of
+  Gaussian fields with nodal sets of fields with independent parts, for example by Beffara and Gayet [BG17] and by Rivera and
+  Vanneuville [RV19]". arXiv sources downloaded to /tmp: in arXiv:1605.08605v2 the quasi-independence theorem (Theorem
+  `Bakounine`, §4 "Discretized percolation"; = "Theorem 4.3 of [BG]" in RV's account) compares the sign vectors of X and of the
+  block-independent Y by spectral truncation, Pinsker's inequality and Gershgorin's theorem (d_TV ≤ C(m+n)^{8/5}η^{1/5}); the
+  source contains no interpolation, Slepian, Kahane or Piterbarg (grep). Rivera–Vanneuville (arXiv:1711.05009v3, Proposition
+  `p.general_formula`) do use X_t = √t X + √(1−t) Y with block-independent Y ("is an interpolation argument", Piterbarg's
+  formula) and call their quasi-independence approach new compared with [BG]. So the sentence is right for [RV19] and wrong
+  for [BG17].
 - Numerics (evidence only). The three scripts of `code/`, re-run from a /tmp copy (single-threaded), reproduce
   `code/*.out` exactly; run times 2.9 s, 50.7 s, 48.7 s (paper: about 3, 50, 50 s). Table 1 = `gef_sim.out`.
   Independent scripts in `code_audit2/` (coded from the paper's formulas, not from `code/`):

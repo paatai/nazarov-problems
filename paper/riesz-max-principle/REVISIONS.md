@@ -1,0 +1,29 @@
+# Revisions — paper/riesz-max-principle
+
+## Revision 1 (2026-12-08, about 02:25 UTC), after paper audits 1 and 2 (both PASS WITH FIXES)
+- Before: `main.tex` md5 2e8b4739a99a7aaa50421ce0750112ed, `main.pdf` md5 dd28b36a0971e0d237389baede185a2f. A copy of that source
+  is kept at /tmp/main_rev0.tex.
+- After: `main.tex` md5 807c0c3001c0b8861150e3a6298f39e8, `main.pdf` md5 50c9254de1c53559aa8ea8d6282094e8 (16 pp.).
+- Every required fix of both audits is applied. The auditors' exact texts are used. Where both audits address the same passage,
+  their texts are merged into one.
+
+| Audit and item | Location | New text (in brief) |
+|---|---|---|
+| Audit 1 M1 + audit 2 M1 (merged) | §8.2, paragraph after the proof of Prop. 8.2 | The text is auditor 1's two-input version, with auditor 2's λ-range, translation step and closing sentence. It reads: "Conversely, a positive answer to Problem 3 would imply MP(3,1) under two further inputs." The first input is the compactness step behind (C_1) in the form in which [EN18, proof of Theorem 2.3] proves it for 0<s<1: if (μ_n) is a counterexample sequence (7.2) with s = 1 and μ_n(B(x_n,r_n)) ≥ ½r_n, then every weak limit of ν_n = r_n^{−1}μ_n(x_n+r_n·) is 1-reflectionless. "This is stronger than (C_1) as stated, which only asserts that some nonzero reflectionless measure exists." The second input is that every 1-reflectionless measure in ℝ³ with linear growth is a multiple of H¹ on a line. "Then each such limit is λH¹\|_L with ¼ ≤ λ ≤ ½ and L ∩ B̄(0,1) ≠ ∅, and after a translation the measures ν_n violate Problem 3 for large n. This is a sketch, not a proof, and we have verified neither input." |
+| Audit 2 M2 (= audit 1 O3) | Proof of Thm 3.8, second paragraph | "… and (a,b) ≠ 0 because e·R^sμ(x) = \|R^sμ(x)\| > 0, so \|a+bv/t\| > 0 for almost every v." The preceding sentence now reads "At a point x ∉ L with R^sμ(x) ≠ 0", so that the direction e is defined and the new clause applies. |
+| Audit 1 S1 + audit 2 S1 (merged; audit 2's text, which contains audit 1's) | Abstract, item (1) | "(1) For measures with continuous density on an m-plane in ℝ^d, where 2 ≤ m < d, and m−1 ≤ s < m, the best constant is …" |
+| Audit 1 S2 + audit 2 S2 (merged) | Abstract, last sentence | "We formulate two missing lemmas. Together with a compactness step that we have not verified for s ≥ 1 and, for s = 1, the flatness of 1-reflectionless measures in ℝ³, which we do not know, positive answers to them would settle the case d = 3." |
+| Audit 1 S3 | §1.4, first paragraph | Auditor's text: "Section 8 states two missing lemmas: for non-integer s, the non-existence of nonzero reflectionless measures with growth, and for s = 1 a stability statement for lines. Either would give MP(3,s) only together with a compactness step that we have not verified for s ≥ 1, and for s = 1 also with the flatness of 1-reflectionless measures in ℝ³, which we do not know." |
+| Audit 1 M2 + audit 2 P2 (merged; audit 1's text) | Paragraph after the proof of Thm D | "Steps 1 and 2 do not use the sign of f; Steps 3 and 4 use f ≥ 0." |
+| Audit 2 P1 | Theorem D, last sentence | "For a fixed continuous angular profile f, the ratio of a thin spherical shell with angular profile f and a continuous radial profile tends to the ratio of μ as the thickness tends to 0; in particular it is less than 19.2 once the thickness is small enough, depending on f." |
+| Audit 2 C1 | §1.1, quotation of [EN18, Conjecture 1.1] | The display tag is now "(1.1)", as printed in the source. After the quotation: "We refer to this inequality as (f2)." |
+| Audit 2 C2 | §1.1, quotation of [Tol26, §4] | "… by the same techniques as in [NToV14] is the absence …" (auditor's text), followed by the explicit note "(In this quotation the label [NToV14] replaces the label [90] printed in [Tol26].)" Item 90 of the bibliography of the arXiv source of [Tol26] is the Acta Math. 213 (2014) paper, i.e. [NToV14]. |
+| Audit 1 C1 | Bibliography, [Jay17] | "in: Real Analysis, Harmonic Analysis, and Applications, Oberwolfach Rep. …" |
+| Audit 1 P1 | Appendix A.2–A.6; `code/check_constants.py` §4 | The 13 values are now truncated, as given by the auditor. A.2: 3.2051, 5.8476, 6.1960 (maximum of the in-plane field); 7.0495, 9.2940, 9.6393 (maximum of the normal field); 1.3533, 1.4909 (Q); the other entries are unchanged. A.4: 1.546 and 2.303 (disc), 1.8357 (cap, 96 panels). A.5: 1.035. A.6: 1.050. A.3: "(rounded to six decimals)" follows the list of ratios. The script now prints the A.2 values rounded down, with 7 decimals in brackets; its output reproduces the new table. `code/check_constants.txt` was regenerated, and all other lines are unchanged. |
+
+- Not applied (optional suggestions): audit 1 O1, O2, O4, O5, O6, O8; audit 2 O1, O2, O3. Audit 1 O3 is covered by audit 2 M2. Audit 1
+  O7 (md5 values in `STATUS.md`, regenerated script output) is done.
+- Build: three pdflatex passes; no warnings, no undefined references, no over- or underfull boxes; 16 pp.; auxiliary files
+  removed.
+- Unchanged: the author line, the PDF metadata (Author "Curated by Paata Ivanisvili", empty Creator and Producer) and the
+  acknowledgment.
