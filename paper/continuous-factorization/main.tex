@@ -1,0 +1,474 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The factorization formula for continuum Brownian polymers in the sub-ballistic range},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\bL}{\beta_{L^2}}
+\raggedbottom
+
+\begin{document}
+
+\title[Factorization for continuum Brownian polymers]{The factorization formula for continuum Brownian polymers in the sub-ballistic range}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60K37; Secondary 82D60, 60H15, 60G15}
+\keywords{directed polymers, Brownian polymer, stochastic heat equation, factorization formula, local limit theorem, weak disorder, shear invariance, Wiener chaos}
+
+\begin{abstract}
+Hurth, Khanin, Navarro Lameda and Nazarov proved that for the directed polymer on $\Z^d\times\Z$, $d\ge3$, in the $L^2$ part of the weak-disorder region, the point-to-point partition function factorizes as $Z^{y,t}_{x,s}=q^{y-x}_{t-s}(Z^\infty_{x,s}Z^{y,t}_{-\infty}+\delta^{y,t}_{x,s})$, where the $L^1$ norm of the error tends to zero at a polynomial rate uniformly for $\|x-y\|<(t-s)^\sigma$, for every $\sigma<1$. They believed that a similar formula holds in the fully continuous case. We consider the Brownian polymer in a Gaussian field that is white in time and compactly correlated in space, which is the continuous setting of Kifer, for $d\ge3$ and in the whole open $L^2$ region. We prove three statements. First, for all endpoints, $Z^{y,t}_{x,s}/p_{t-s}(y-x)$ is the product of the forward and backward point-to-line limits tilted by the velocity $(y-x)/(t-s)$, up to an error of $L^1$ norm at most $C(t-s)^{-(d-2)/(d+2)}$. Second, the formula with untilted limits holds with the rate $(t-s)^{-\theta(\sigma)}$, $\theta(\sigma)=\min\{\frac{d-2}{d+2},(1-\sigma)\frac{d-2}{d}\}$, for every $\sigma<1$, and also in the full sub-ballistic range $|y-x|=o(t-s)$. Third, along every ballistic ray $y-x=v(t-s)$ with $v\ne0$ and $\beta>0$, the $L^1$ norm of the untilted error converges to a positive constant, so the sub-ballistic range is optimal for the untilted formula. For $\sigma<3/4$ the formula with a polynomial rate is due to Cosco, Nakajima and Nakashima. Our contributions are the rates for $3/4\le\sigma<1$, the full sub-ballistic statement, the exponent $(d-2)/(d+2)$ at zero displacement and the sharpness statement. The proofs combine the known shear invariance of white-in-time noise with second-moment computations and a Cameron--Martin estimate. Fields correlated in time, for which shear invariance fails and the annealed point-to-point kernel must replace the heat kernel, non-Gaussian fields, and weak disorder beyond the $L^2$ region remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:question}
+For the directed polymer on $\Z^d\times\Z$, $d\ge3$, in an i.i.d.\ environment at inverse temperature $\beta$, let $q^{z}_{t}$ be the transition probability of the simple random walk, let $Z^{y,t}_{x,s}$ be the point-to-point partition function, normalized so that its mean is $q^{y-x}_{t-s}$, and let $Z^\infty_{x,s}$ and $Z^{y,t}_{-\infty}$ be the limits of the forward and backward point-to-line partition functions. Hurth, Khanin, Navarro Lameda and Nazarov \cite[Theorem~2.3]{HKLN} proved that if $\beta$ is so small that $\alpha_d\lambda<1$ (the $L^2$ condition of Sinai \cite{Si95}), then for every $\sigma\in(0,1)$ there is $\theta=\theta(\sigma)>0$ such that
+\begin{equation}\label{eq:hkln}
+Z^{y,t}_{x,s}=q^{y-x}_{t-s}\bigl(Z^\infty_{x,s}Z^{y,t}_{-\infty}+\delta^{y,t}_{x,s}\bigr),\qquad \lim_{t-s\to\infty}(t-s)^\theta\sup_{\|x-y\|<(t-s)^\sigma}\la|\delta^{y,t}_{x,s}|\ra=0,
+\end{equation}
+where $\la\cdot\ra$ is the expectation over the environment. Sinai \cite[Theorem~2]{Si95} had proved such a formula at the diffusive scale $\|x-y\|=O((t-s)^{1/2})$, and Kifer \cite[Theorem~6.1]{Ki97} extended it to a continuous setting, also at the diffusive scale. In the concluding remarks of the introduction of \cite{HKLN} (Section~1, remarks~1 and~2, p.~3 of the arXiv version) the authors write:
+\begin{quote}
+1. The factorization formula can be extended to the full sub-ballistic regime $\|y-x\|=o(t-s)$. We are considering a smaller region $\|x-y\|<(t-s)^\sigma$ which allows for effective estimates of the smallness of the error term $\delta_{x,s}^{y,t}$.
+
+2. We believe that a similar factorization formula can be proved in the fully continuous case. For this, one would need to assume that the correlations of the disorder field $\{\xi(x,t): x\in \R^d, t \in \R\}$ are decaying sufficiently fast.
+\end{quote}
+Remark~2 is the question addressed in this paper, and remark~1 describes the range of endpoints that we aim at. In the continuous setting the random-walk kernel $q^{y-x}_{t-s}$ is replaced by the heat kernel $p_{t-s}(y-x)$. A different question raised in the same concluding remarks (remark~3, on the tails of $-\ln Z^\infty_{x,s}$) is treated, in the discrete setting, in the project's paper \cite{PT26}.
+
+\subsection{The model}\label{sec:model-intro}
+Let $d\ge3$ and let $W$ be a Gaussian white noise on $\R\times\R^d$ (time $\times$ space), defined on a probability space with probability $Q$ and expectation $\la\cdot\ra$. Fix a bounded measurable function $\phi\ge0$, not almost everywhere zero, supported in the closed ball $\bar B(0,\rho/2)$, and let
+\[
+\xi(r,x)=\int_{\R^d}\phi(x-w)\,W(r,dw),\qquad R=\phi*\check\phi,\quad \check\phi(x)=\phi(-x).
+\]
+The field $\xi$ is centred, Gaussian and white in time, with covariance $\la\xi(r,x)\xi(r',x')\ra=\delta(r-r')R(x-x')$. The function $R$ is even, $0\le R\le R(0)=\|\phi\|_2^2$, $R$ vanishes outside $\bar B(0,\rho)$, and $\|R\|_1=(\int\phi)^2$. Let $p_r(z)=(2\pi r)^{-d/2}e^{-|z|^2/(2r)}$ be the heat kernel and $p^{(a)}_r(z)=p_r(z-ra)$ its drifted version, $a\in\R^d$. For $s<t$ and $x,y\in\R^d$ the point-to-point partition function is, formally,
+\[
+Z^{y,t}_{x,s}=p_{t-s}(y-x)\,E^{x,s\to y,t}\Bigl[\exp\Bigl(\beta\int_s^t\!\!\int_{\R^d}\phi(B_r-w)\,W(dr,dw)-\frac{\beta^2}{2}(t-s)R(0)\Bigr)\Bigr],
+\]
+where $E^{x,s\to y,t}$ is the expectation over the Brownian bridge $B$ from $(x,s)$ to $(y,t)$. It is defined rigorously by its Wiener chaos expansion (Section~\ref{sec:chaos}); its mean is $\la Z^{y,t}_{x,s}\ra=p_{t-s}(y-x)$, because the noise is white in time. We write $\cZ^{y,t}_{x,s}=Z^{y,t}_{x,s}/p_{t-s}(y-x)$. The forward point-to-line partition functions $Z^{T}_{x,s}=\int Z^{y,T}_{x,s}\,dy$ and the backward ones $Z^{y,t}_{S}=\int Z^{y,t}_{x,S}\,dx$ have mean one. More generally, $Z^{T,(a)}_{x,s}$ and $Z^{y,t,(a)}_{S}$ denote the partition functions of Brownian motion with drift $a$, started at $(x,s)$ and run forward, respectively ending at $(y,t)$ and run backward (so that its position at time $r\le t$ is $y-(t-r)a$ plus a Brownian motion run backward from time $t$); $Z^{\infty,(a)}_{x,s}$ and $Z^{y,t,(a)}_{-\infty}$ are their limits as $T\to\infty$ and $S\to-\infty$. We call these the \emph{tilted} point-to-line limits, and drop $(a)$ when $a=0$. The error term $\delta^{y,t}_{x,s}$ is defined by
+\begin{equation}\label{eq:delta}
+Z^{y,t}_{x,s}=p_{t-s}(y-x)\bigl(Z^\infty_{x,s}Z^{y,t}_{-\infty}+\delta^{y,t}_{x,s}\bigr).
+\end{equation}
+
+Let $X$ be a Brownian motion in $\R^d$ with covariance matrix $2I$ (the difference of two independent standard Brownian motions), with law $P_x$ when $X_0=x$, and let $I_\infty=\int_0^\infty R(X_r)\,dr$. The \emph{$L^2$ region} is $\beta^2<\bL^2$, where
+\[
+\bL^2=\sup\{\gamma\ge0:E_0e^{\gamma I_\infty}<\infty\}.
+\]
+Since $d\ge3$, $\bL^2\ge2(d-2)/(R(0)\rho^2)>0$ (Lemma~\ref{lem:A}). For $\beta^2<\bL^2$ we have $\sup_T\la(Z^T_{0,0})^2\ra=E_0e^{\beta^2I_\infty}<\infty$ (Lemma~\ref{lem:replica}), the limits $Z^{\infty,(a)}_{x,s}$, $Z^{y,t,(a)}_{-\infty}$ exist in $L^2(Q)$, and $\la Z^\infty_{x,s}\ra=1$. All constants below depend only on $d$, $\beta$ and $\phi$, unless stated otherwise.
+
+\subsection{Scope}\label{sec:scope}
+The question asks for a factorization formula for continuum polymers in fields whose correlations decay sufficiently fast. We treat Gaussian fields that are white in time and smooth out white noise in space by a non-negative, bounded, compactly supported kernel, in dimension $d\ge3$ and in the whole open $L^2$ region. This is the continuous setting of Kifer \cite{Ki97} (Gaussian, white in time, fast-decaying spatial covariance), to which \cite{HKLN} compare their formula, and the standard continuum Brownian polymer of \cite{MSZ16,CCM20,CNN22}; in the semi-discrete setting, Hurth, Khanin and Navarro Lameda \cite{HKN26b} describe white-in-time behaviour of the potential as a technical condition. For these fields the question is answered completely, for every $\sigma<1$ and in the sub-ballistic form of remark~1. White noise is the extreme case of fast decay in time, but our proofs use the exact $\delta$-correlation in time in three places: the annealed point-to-point function equals $p_{t-s}(y-x)$; second moments are exact functionals of two independent Brownian motions; and the law of the noise is invariant under shears $(r,w)\mapsto(r,w+ru)$. None of these survives correlations in time: then the annealed path measure is a Brownian motion with a self-interaction, whose effective diffusivity in general differs from the identity \cite{GRZ18,Mu22}, so the formula must be stated with the annealed kernel $\la Z^{y,t}_{x,s}\ra$ in place of $p_{t-s}(y-x)$, and shear invariance fails. \emph{Fields correlated in time, non-Gaussian fields, and the part of the weak-disorder region outside the $L^2$ region are not treated here and remain open} (Section~\ref{sec:open}).
+
+\subsection{Results}\label{sec:results}
+Let $t_0=4^{(d+2)/(d-2)}$.
+
+\begin{theorem}[Tilted factorization]\label{thm:tilted}
+Let $d\ge3$ and $\beta\ge0$ with $\beta^2<\bL^2$. There is a constant $C_F$ such that for all $s<t$ with $t-s\ge t_0$ and all $x,y\in\R^d$, with $v=(y-x)/(t-s)$,
+\[
+\Bigl\la\Bigl|\frac{Z^{y,t}_{x,s}}{p_{t-s}(y-x)}-Z^{\infty,(v)}_{x,s}\,Z^{y,t,(v)}_{-\infty}\Bigr|\Bigr\ra\le C_F\,(t-s)^{-\frac{d-2}{d+2}}.
+\]
+\end{theorem}
+
+\begin{theorem}[The formula of Hurth, Khanin, Navarro Lameda and Nazarov]\label{thm:hkln}
+Let $d\ge3$ and $\beta\ge0$ with $\beta^2<\bL^2$. There are constants $C_F,C'$ such that for all $s<t$ with $t-s\ge t_0$ and all $x,y$ with $|y-x|\le t-s$,
+\begin{equation}\label{eq:main}
+\la|\delta^{y,t}_{x,s}|\ra\le C_F\,(t-s)^{-\frac{d-2}{d+2}}+C'\Bigl(\frac{|y-x|}{t-s}\Bigr)^{\frac{d-2}{d}}.
+\end{equation}
+Consequently:
+\begin{enumerate}
+\item[(a)] for every $\sigma\in(0,1)$ and $t-s\ge t_0$,
+\[
+\sup_{|x-y|\le(t-s)^\sigma}\la|\delta^{y,t}_{x,s}|\ra\le(C_F+C')(t-s)^{-\theta(\sigma)},\qquad \theta(\sigma)=\min\Bigl\{\frac{d-2}{d+2},\,(1-\sigma)\frac{d-2}{d}\Bigr\},
+\]
+so that \eqref{eq:hkln}, with $p_{t-s}(y-x)$ in place of $q^{y-x}_{t-s}$, holds for every $\theta\in(0,\theta(\sigma))$; for $d=3$, $\theta(\sigma)=\min\{\frac15,\frac{1-\sigma}3\}$;
+\item[(b)] for every function $\eps(T)\to0$ as $T\to\infty$, $\sup_{|x-y|\le\eps(t-s)\,(t-s)}\la|\delta^{y,t}_{x,s}|\ra\to0$ as $t-s\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+Part (b) is the full sub-ballistic regime of remark~1. It is optimal for the untilted formula:
+
+\begin{proposition}[Ballistic rays]\label{prop:ray}
+Let $d\ge3$, $0<\beta^2<\bL^2$ and $v\in\R^d\setminus\{0\}$. Let $(F_1,F_2)$ and $(G_1,G_2)$ be independent random vectors with the laws of $(Z^{\infty,(v)}_{0,0},Z^\infty_{0,0})$ and $(Z^{0,0,(v)}_{-\infty},Z^{0,0}_{-\infty})$, and let $c_\infty(v)=\la|F_1G_1-F_2G_2|\ra$. Then $c_\infty(v)>0$, and there is a constant $C_3$, not depending on $v$, such that for all $s<t$ with $t-s\ge t_0$ and all $x$, with $y=x+v(t-s)$,
+\[
+\bigl|\la|\delta^{y,t}_{x,s}|\ra-c_\infty(v)\bigr|\le C_3\,(t-s)^{-\frac{d-2}{d+2}}.
+\]
+\end{proposition}
+
+At $\beta=0$ all partition functions equal one and $\delta\equiv0$, so the hypothesis $\beta>0$ cannot be dropped. By \eqref{eq:main}, $c_\infty(v)\le C'|v|^{(d-2)/d}$ for $0<|v|\le1$. The constants are explicit: $C_F$ is given in Proposition~\ref{prop:zero}, $C'=2\fm^{1/2}C_D$ with $\fm$ and $C_D$ given in \eqref{eq:A} and Proposition~\ref{prop:drift}, and $C_3$ in Section~\ref{sec:ray}. The error is controlled in $L^1$, as in \eqref{eq:hkln}: the product $Z^\infty_{x,s}Z^{y,t}_{-\infty}$ is a product of two dependent $L^2$ variables. For the truncated products the error is controlled in $L^2$ (Corollary~\ref{cor:L2}).
+
+\subsection{Known results and what is new}\label{sec:known}
+\emph{Discrete and semi-discrete settings.} Besides \cite{Si95,HKLN}, local limit theorems for discrete directed polymers beyond the $L^2$ region were proved by Junk \cite{Ju25} and, in the whole weak-disorder region, by Junk and Lacoin \cite{JL26}. For the semi-discrete parabolic Anderson model ($\Z^d$, continuous time, white-in-time potentials) at high temperature, Hurth, Khanin and Navarro Lameda \cite{HKN26a} proved a factorization formula up to any sub-ballistic scale, and in \cite{HKN26b} they remark that in continuous space the extension of their results to non-zero slopes would be a simple consequence of shear invariance.
+
+\emph{Continuous setting.} Kifer \cite[Theorem~6.1]{Ki97} proved the factorization at the diffusive scale, without a rate. Vargas \cite[Theorem~2.9]{Va06} proved a local limit theorem at the diffusive scale, without a rate, in the whole $L^2$ region, for the Brownian polymer in a Poisson environment. For our model, Comets, Cosco and Mukherjee \cite[Lemma~2.3]{CCM20} proved the factorization at the diffusive scale, without a rate. Cosco, Nakajima and Nakashima \cite[Theorem~B.1]{CNN22} proved, in the whole $L^2$ region, an $L^2$ bound for the difference between the point-to-point partition function and a product of point-to-line partition functions with a finite horizon, which yields \eqref{eq:hkln} in our model, with a polynomial rate, \emph{for every $\sigma<3/4$}; in \cite[Remark~B.2]{CNN22} they state that the range extends to $|y-x|=o(t-s)$. Shear invariance of white-in-time models is known: see \cite[(4.1.5)]{CC18} for the Poisson environment and \cite[(4.16)]{CNN22} for our model. In an unrefereed preprint, Shmalo \cite{Sh26} uses shear invariance and a Cameron--Martin estimate, as we do, for the Brownian polymer in a Poisson environment, and obtains the tilted factorization for all endpoints and the untilted one for $|y-x|=o(t-s)$, without rates.
+
+\emph{What is new.} As far as we can tell, the following are new: the polynomial rates of Theorem~\ref{thm:hkln}(a) for $3/4\le\sigma<1$; the full sub-ballistic statement of Theorem~\ref{thm:hkln}(b), with the explicit bound \eqref{eq:main}; the exponent $(d-2)/(d+2)$ at zero displacement (Proposition~\ref{prop:zero}; at $x=y$ the bound of \cite[Theorem~B.1]{CNN22} gives, as far as we can see, the exponent $(d-2)/(4(d-1))$); and Proposition~\ref{prop:ray}. Theorem~\ref{thm:tilted} is a direct consequence of shear invariance and Proposition~\ref{prop:zero}; its analogue for the Poisson environment, without a rate, is in \cite{Sh26}. All mechanisms are elementary.
+
+\subsection{Ideas of the proofs}\label{sec:ideas}
+The shear $(r,w)\mapsto(r,w-rv)$ preserves the law of the noise and maps the Brownian bridge from $(0,0)$ to $(vt,t)$ to the bridge from $(0,0)$ to $(0,t)$, the Brownian motion with drift $v$ to the Brownian motion, and the backward Brownian motion with drift $v$ ending at $(vt,t)$ to the backward Brownian motion ending at $(0,t)$ (Lemma~\ref{lem:shear}). Hence the tilted error at an arbitrary endpoint has the law of the error at zero displacement, and Theorem~\ref{thm:tilted} reduces to the case $x=y=0$. There (Proposition~\ref{prop:zero}) we compare the chaos kernels of $\cZ^{0,t}_{0,0}$ with those of the product $Z^\tau_{0,0}Z^{0,t}_{t-\tau}$ of point-to-line partition functions over disjoint windows of length $\tau$. Second moments are integrals over the difference of two independent Brownian motions (Lemma~\ref{lem:replica}). The mass of the kernels with a time in the middle window is $O(\tau^{1-d/2})$, because the expected overlap $\int_\tau^\infty R(X_r)\,dr$ of two independent Brownian motions after time $\tau$ is $O(\tau^{1-d/2})$ (Lemma~\ref{lem:gap}); so discarding these kernels costs $O(\tau^{-(d-2)/4})$ in $L^2$, and replacing the truncated product by the product of the limits costs $O(\tau^{-(d-2)/4})$ in $L^1$. The heat-kernel mismatch on the long middle gap costs $O(\tau/t)$ in $L^2$, and the choice $\tau=t^{4/(d+2)}$ balances the two errors. For Theorem~\ref{thm:hkln} it remains to remove the tilt: $\|Z^{\infty,(v)}_{0,0}-Z^\infty_{0,0}\|_{L^2}=O(|v|^{(d-2)/d})$ (Proposition~\ref{prop:drift}), by a Cameron--Martin estimate at the horizon $|v|^{-4/d}$, in which the evenness of $R$ cancels the first-order term. Proposition~\ref{prop:ray} follows from the tilted factorization, the independence of the two truncated factors, and a first-chaos computation showing that the tilted and untilted limits differ.
+
+\subsection{Organization}
+Section~\ref{sec:setting} defines the partition functions by their chaos expansions and studies the exponential moments of the replica overlap. Section~\ref{sec:moments} contains the second-moment formulas, the tail bounds and shear invariance. Section~\ref{sec:zero} treats zero displacement and proves Theorem~\ref{thm:tilted}, Section~\ref{sec:drift} the dependence on the drift and Theorem~\ref{thm:hkln}, and Section~\ref{sec:ray} proves Proposition~\ref{prop:ray}. Section~\ref{sec:open} lists the open problems.
+
+\section{Setting}\label{sec:setting}
+
+\subsection{Multiple Wiener--It\^o integrals}\label{sec:wiener}
+Let $H=L^2(\R\times\R^d)$, with points $(r,w)$ (time, space), and let $W$ be an isonormal Gaussian process on $H$ under $Q$. For $f\in L^2((\R\times\R^d)^n)$ we write $I_n(f)$ for the multiple Wiener--It\^o integral of order $n$ of the symmetrization $\tilde f$ of $f$ \cite[Section~1.1.2]{Nu06}, and $I_0(c)=c$. For $a<b$ let $\Delta_n(a,b)=\{(r_1,\dots,r_n):a<r_1<\dots<r_n<b\}$. All kernels below vanish unless $r_1<\dots<r_n$; for such $f,g$ the $n!$ permuted copies of $f$ have disjoint supports, so
+\begin{equation}\label{eq:isometry}
+\la I_n(f)I_m(g)\ra=\one_{n=m}\la f,g\ra_{L^2((\R\times\R^d)^n)}.
+\end{equation}
+\emph{Disjoint time windows.} Let $g$ vanish unless all its time variables lie in $(a,b)$, and $h$ unless all its time variables lie in $(a',b')$, where $b\le a'$. In the product formula for multiple integrals \cite[Section~1.1.2]{Nu06} every contraction of $\tilde g$ and $\tilde h$ integrates over a common variable whose time must lie in both windows, hence vanishes; thus $I_k(g)I_m(h)=I_{k+m}(g\otimes h)$. Consequently, if $F=\sum_kI_k(g_k)$ and $G=\sum_mI_m(h_m)$ converge in $L^2(Q)$, with $g_k$ and $h_m$ as above, then $F$ and $G$ are independent (they are measurable with respect to the restrictions of $W$ to the orthogonal subspaces $L^2((a,b)\times\R^d)$ and $L^2((a',b')\times\R^d)$), and $FG=\sum_nI_n(\sum_{k+m=n}g_k\otimes h_m)$ in $L^2(Q)$.
+
+\subsection{Partition functions}\label{sec:chaos}
+For $z=(z_1,\dots,z_n)$ and $w=(w_1,\dots,w_n)$ in $(\R^d)^n$ put $\Phi(z;w)=\prod_{j=1}^n\phi(z_j-w_j)$. By Fubini's theorem,
+\begin{equation}\label{eq:PhiPhi}
+\int\Phi(z;w)\,\Phi(z';w)\,dw=\prod_{j=1}^nR(z_j-z'_j).
+\end{equation}
+\emph{Point-to-point.} For $s<t$ and $x,y\in\R^d$ let
+\[
+f^{x,s;y,t}_n(r,w)=\one_{\Delta_n(s,t)}(r)\int\pi^{x,s;y,t}_r(z)\,\Phi(z;w)\,dz,\qquad \pi^{x,s;y,t}_r(z)=\frac{\prod_{j=1}^{n+1}p_{r_j-r_{j-1}}(z_j-z_{j-1})}{p_{t-s}(y-x)},
+\]
+with $z_0=x$, $z_{n+1}=y$, $r_0=s$, $r_{n+1}=t$; $\pi_r^{x,s;y,t}$ is the density of the Brownian bridge from $(x,s)$ to $(y,t)$ at the times $r_1<\dots<r_n$. We set $f_0=1$ and
+\[
+\cZ^{y,t}_{x,s}=\sum_{n\ge0}\beta^nI_n\bigl(f^{x,s;y,t}_n\bigr),\qquad Z^{y,t}_{x,s}=p_{t-s}(y-x)\,\cZ^{y,t}_{x,s}.
+\]
+\emph{Forward, with drift $a\in\R^d$.} For $s<T\le\infty$ let $g^{x,s;T,(a)}_n(r,w)=\one_{\Delta_n(s,T)}(r)\int\prod_{j=1}^np^{(a)}_{r_j-r_{j-1}}(z_j-z_{j-1})\,\Phi(z;w)\,dz$, with $z_0=x$, $r_0=s$, and $Z^{T,(a)}_{x,s}=\sum_n\beta^nI_n(g^{x,s;T,(a)}_n)$.
+
+\emph{Backward, with drift $a$.} For $-\infty\le S<t$ let $h^{S;y,t,(a)}_n(r,w)=\one_{\Delta_n(S,t)}(r)\int\prod_{j=1}^np^{(a)}_{r_{j+1}-r_j}(z_{j+1}-z_j)\,\Phi(z;w)\,dz$, with $z_{n+1}=y$, $r_{n+1}=t$, and $Z^{y,t,(a)}_S=\sum_n\beta^nI_n(h^{S;y,t,(a)}_n)$. The product in the integrand is the density, at the times $r_1<\dots<r_n$, of the process $r\mapsto y-(t-r)a+\hat B_{t-r}$, $\hat B$ a standard Brownian motion.
+
+The series converge in $L^2(Q)$ when the sums of $\beta^{2n}$ times the squared norms of the kernels are finite. By Lemma~\ref{lem:replica}, this holds for the point-to-point functions and for finite $T$, $S$ for every $\beta$, and for $T=\infty$, $S=-\infty$ under assumption (A) below. By \eqref{eq:isometry}, $\la\cZ^{y,t}_{x,s}\ra=\la Z^{T,(a)}_{x,s}\ra=\la Z^{y,t,(a)}_S\ra=1$. The error term $\delta^{y,t}_{x,s}$ is defined by \eqref{eq:delta}, that is, $\delta^{y,t}_{x,s}=\cZ^{y,t}_{x,s}-Z^\infty_{x,s}Z^{y,t}_{-\infty}$.
+
+\begin{remark}[Feynman--Kac]\label{rem:FK}
+For a fixed path $B$ let $\eta_B(r,w)=\one_{(s,t)}(r)\phi(B_r-w)$, so $\|\eta_B\|_H^2=(t-s)R(0)$. The Wick exponential $\exp(\beta W(\eta_B)-\frac{\beta^2}2\|\eta_B\|^2_H)$ has the chaos expansion $\sum_n\beta^nI_n(\eta_B^{\otimes n}\one_{\Delta_n(s,t)})$, and averaging the kernels over the Brownian bridge from $(x,s)$ to $(y,t)$ gives $f_n^{x,s;y,t}$. So $\cZ^{y,t}_{x,s}$ is the usual normalized point-to-point partition function of the Brownian polymer. Integrating the last heat kernel shows that $\int Z^{y,T}_{x,s}\,dy=Z^T_{x,s}$, and since $p_{\tau}(z)e^{a\cdot z-|a|^2\tau/2}=p^{(a)}_\tau(z)$, also $\int Z^{y,T}_{x,s}e^{a\cdot(y-x)-|a|^2(T-s)/2}\,dy=Z^{T,(a)}_{x,s}$: the tilted point-to-line functions are exponentially tilted point-to-line partition functions. This remark is not used below.
+\end{remark}
+
+\subsection{The replica overlap and assumption (A)}\label{sec:A}
+Recall that $X$ is a Brownian motion with covariance $2I$, with transition density $p_{2r}$. For an interval $J\subset[0,\infty)$ let $I(J)=\int_JR(X_r)\,dr$, so $I_\infty=I(0,\infty)$. Since $R\ge0$, Tonelli's theorem gives $E_x\int_{\Delta_k(0,\infty)}\prod_{j=1}^kR(X_{r_j})\,dr=E_x[I_\infty^k/k!]$. Put
+\[
+a_k=\sup_{x\in\R^d}E_x\bigl[I_\infty^k/k!\bigr]\ (a_0=1),\qquad K=a_1=\sup_x\int g(x-z)R(z)\,dz,
+\]
+where $g(z)=\int_0^\infty p_{2r}(z)\,dr=\Gamma(\frac d2-1)\,|z|^{2-d}/(4\pi^{d/2})$.
+\textbf{Assumption (A).} There are $M\ge1$ and $\varrho\in(0,1)$ such that $\beta^{2k}a_k\le M\varrho^k$ for all $k\ge0$. We put
+\begin{equation}\label{eq:A}
+\fm=\frac M{1-\varrho},\qquad c_1=\frac{2\|R\|_1}{(4\pi)^{d/2}(d-2)},\qquad C_A=\beta^2c_1M^2\sum_{k\ge1}k^{d/2}\varrho^{k-1}.
+\end{equation}
+
+\begin{lemma}\label{lem:A}
+\begin{enumerate}
+\item[(i)] $K\le R(0)\rho^2/(2(d-2))$. If $\beta^2K<1$, then \textup{(A)} holds with $M=1$ and $\varrho=\beta^2K$. In particular $E_0e^{\gamma I_\infty}<\infty$ for $\gamma<1/K$, so $\bL^2\ge1/K$.
+\item[(ii)] If $\beta^2<\bL^2$, then \textup{(A)} holds: for every $\gamma\in(\beta^2,\bL^2)$ one can take $\varrho=\beta^2/\gamma$ and $M=\sup_xE_xe^{\gamma I_\infty}$, which is finite by Lemma~\ref{lem:unif}.
+\item[(iii)] Under \textup{(A)}, $\sup_xE_xe^{\kappa\beta^2I_\infty}\le M/(1-\kappa\varrho)$ for $1\le\kappa<1/\varrho$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By the Markov property at time $r_1$, $E_x\int_{\Delta_k(0,\infty)}\prod_jR(X_{r_j})\,dr\le a_{k-1}E_x\int_0^\infty R(X_{r_1})\,dr_1\le a_{k-1}K$, so $a_k\le K^k$. Since $R\le R(0)\one_{\bar B(0,\rho)}$ and $g$ is radially decreasing, $\int g(x-z)R(z)\,dz\le R(0)\int_{\bar B(0,\rho)}g=R(0)\frac{\Gamma(d/2-1)}{4\pi^{d/2}}\cdot\frac{2\pi^{d/2}}{\Gamma(d/2)}\cdot\frac{\rho^2}2=\frac{R(0)\rho^2}{2(d-2)}$. If $\gamma K<1$ then $E_0e^{\gamma I_\infty}=\sum_k\gamma^kE_0[I_\infty^k/k!]\le\sum_k(\gamma K)^k<\infty$. (ii) From $e^{\gamma I}\ge\gamma^kI^k/k!$ we get $a_k\le M\gamma^{-k}$. (iii) $E_xe^{\kappa\beta^2I_\infty}=\sum_k\kappa^k\beta^{2k}E_x[I_\infty^k/k!]\le M\sum_k(\kappa\varrho)^k$.
+\end{proof}
+
+\begin{lemma}[Uniform exponential moments]\label{lem:unif}
+Let $\gamma>0$ with $\Phi_0:=E_0e^{\gamma I_\infty}<\infty$, and choose $\eta>0$ with $e^{\gamma R(0)\eta}P_0(|X_\eta|>2\rho)\le\frac12$. Then $\sup_xE_xe^{\gamma I_\infty}\le2e^{\gamma R(0)\eta+3\rho^2/(2\eta)}\Phi_0$.
+\end{lemma}
+
+\begin{proof}
+For $N>0$ let $\Phi_N(x)=E_xe^{\gamma I(0,N)}\in[1,e^{\gamma R(0)N}]$ and $S_N=\sup_x\Phi_N(x)<\infty$. (a) If $|x|>\rho$, let $\tau_\rho$ be the hitting time of $\bar B(0,\rho)$. Since $R(X_r)=0$ for $r<\tau_\rho$, the strong Markov property gives $\Phi_N(x)=E_x[\one_{\tau_\rho<N}\Phi_{N-\tau_\rho}(X_{\tau_\rho})]+P_x(\tau_\rho\ge N)\le\sup_{|y|\le\rho}\Phi_N(y)$, because $1\le\Phi_{N'}\le\Phi_N$ for $N'\le N$. Hence $S_N=\sup_{|y|\le\rho}\Phi_N(y)$. (b) Let $|y|\le\rho$. Since $I(0,N)\le R(0)\eta+I(\eta,N+\eta)$, the Markov property at time $\eta$ gives $\Phi_N(y)\le e^{\gamma R(0)\eta}E_y[\Phi_N(X_\eta)]$. For $|z|\le3\rho$, $p_{2\eta}(z-y)=p_{2\eta}(z)e^{(2z\cdot y-|y|^2)/(4\eta)}\le e^{3\rho^2/(2\eta)}p_{2\eta}(z)$, and $\int p_{2\eta}(z)\Phi_N(z)\,dz=E_0e^{\gamma I(\eta,N+\eta)}\le\Phi_0$. For $|z|>3\rho$ we use $\Phi_N\le S_N$ and $P_y(|X_\eta|>3\rho)\le P_0(|X_\eta|>2\rho)$. Hence $S_N\le e^{\gamma R(0)\eta+3\rho^2/(2\eta)}\Phi_0+S_N/2$, so $S_N\le2e^{\gamma R(0)\eta+3\rho^2/(2\eta)}\Phi_0$. Let $N\to\infty$ and use monotone convergence.
+\end{proof}
+
+\section{Second moments, tails and shear invariance}\label{sec:moments}
+
+\begin{lemma}[Second moments]\label{lem:replica}
+Let $a,b\in\R^d$, $0<T\le\infty$ and $n\ge1$.
+\begin{enumerate}
+\item[(i)] For every measurable $G\subset\Delta_n(0,T)$, $\la g^{0,0;T,(a)}_n\one_G,g^{0,0;T,(b)}_n\one_G\ra=E_0\int_G\prod_{j=1}^nR(X_{r_j}+r_j(a-b))\,dr$. In particular $\|g^{0,0;T,(a)}_n\|^2=E_0\int_{\Delta_n(0,T)}\prod_jR(X_{r_j})\,dr\le a_n$. The backward kernels satisfy the same identities with $X_{r_j}+r_j(a-b)$ replaced by $X_{u_j}-u_j(a-b)$ in the backward time $u=t-r$.
+\item[(ii)] For every measurable $G\subset\Delta_n(0,t)$ and every $y\in\R^d$, with $v_0=v_{n+1}=0$,
+\[
+\bigl\|f^{0,0;y,t}_n\one_G\bigr\|^2=(4\pi t)^{d/2}\int_Gdr\int_{(\R^d)^n}dv\prod_{j=1}^{n+1}p_{2(r_j-r_{j-1})}(v_j-v_{j-1})\prod_{j=1}^nR(v_j),
+\]
+which does not depend on $y$. In particular $\|f^{0,0;y,t}_n\|^2\le(tR(0))^n/n!$.
+\end{enumerate}
+Consequently $\la(Z^{T,(a)}_{0,0})^2\ra=E_0e^{\beta^2I(0,T)}$ for every $a$, and $\la Z^{T,(a)}_{0,0}Z^{T,(b)}_{0,0}\ra=E_0\exp(\beta^2\int_0^TR(X_r+r(a-b))\,dr)$; under \textup{(A)} all these second moments are at most $\fm$.
+\end{lemma}
+
+\begin{proof}
+(i) By \eqref{eq:PhiPhi} and Tonelli's theorem ($\phi\ge0$),
+\[
+\la g^{(a)}_n\one_G,g^{(b)}_n\one_G\ra=\int_Gdr\iint dz\,dz'\prod_{j=1}^np^{(a)}_{r_j-r_{j-1}}(z_j-z_{j-1})\,p^{(b)}_{r_j-r_{j-1}}(z'_j-z'_{j-1})\prod_{j=1}^nR(z_j-z'_j),
+\]
+which equals $E\int_G\prod_jR(B_{r_j}+r_ja-B'_{r_j}-r_jb)\,dr$ for independent standard Brownian motions $B,B'$ started at $0$; and $B-B'$ has the law of $X$ under $P_0$. The norm bound follows from Tonelli and $R\ge0$. For the backward kernels the positions are those of Brownian motions run backward from the endpoint with drifts $a$ and $b$, and the same computation applies. (ii) By \eqref{eq:PhiPhi}, with $\Delta r_j=r_j-r_{j-1}$ and $\Delta z_j=z_j-z_{j-1}$,
+\[
+\|f_n\one_G\|^2=p_t(y)^{-2}\int_Gdr\iint dz\,dz'\prod_{j=1}^{n+1}p_{\Delta r_j}(\Delta z_j)\,p_{\Delta r_j}(\Delta z'_j)\prod_{j=1}^nR(z_j-z'_j).
+\] We use the identity $p_r(e)p_r(e')=p_{r/2}(\frac{e+e'}2)\,p_{2r}(e-e')$, which follows from $|e|^2+|e'|^2=2|\frac{e+e'}2|^2+\frac12|e-e'|^2$ and $(2\pi r)^{-d}=(\pi r)^{-d/2}(4\pi r)^{-d/2}$, and the change of variables $u_j=(z_j+z'_j)/2$, $v_j=z_j-z'_j$, which has Jacobian one ($u_0=0$, $u_{n+1}=y$, $v_0=v_{n+1}=0$). By the Chapman--Kolmogorov equation the $u$-integral equals $p_{t/2}(y)$, and $p_{t/2}(y)/p_t(y)^2=(4\pi t)^{d/2}$. The last bound follows from $R\le R(0)$, $|\Delta_n(0,t)|=t^n/n!$ and $\int\prod p_{2\Delta r_j}(\Delta v_j)\,dv=p_{2t}(0)=(4\pi t)^{-d/2}$. The consequences follow from \eqref{eq:isometry}, summation over $n$, and the identity $\sum_n\beta^{2n}\int_{\Delta_n(0,T)}\prod_jF(r_j)\,dr=\exp(\beta^2\int_0^TF)$ for $F\ge0$; under (A), $\sum_n\beta^{2n}a_n\le\fm$.
+\end{proof}
+
+\begin{lemma}[One long gap]\label{lem:gap}
+For $k\ge1$ and $T>0$ let $L_k(T)=\sup_xE_x\int_{\Delta_k(0,\infty)}\one\{r_k\ge T\}\prod_{j=1}^kR(X_{r_j})\,dr$. Then $L_k(T)\le c_1k^{d/2}T^{1-d/2}\max_{1\le l\le k}a_{l-1}a_{k-l}$, and under \textup{(A)}, $\beta^{2k}L_k(T)\le\beta^2c_1M^2k^{d/2}\varrho^{k-1}T^{1-d/2}$.
+\end{lemma}
+
+\begin{proof}
+With $r_0=0$, $\{r_k\ge T\}\subset\bigcup_{l=1}^k\{r_l-r_{l-1}\ge T/k\}$. Fix $l$ and integrate from the inside. By the Markov property the variables $r_{l+1},\dots,r_k$ contribute at most $a_{k-l}$; then $r_l$ contributes at most
+\[
+\sup_y\int_{T/k}^\infty E_yR(X_u)\,du\le\|R\|_1\int_{T/k}^\infty(4\pi u)^{-d/2}\,du=c_1(T/k)^{1-d/2};
+\]
+then $r_1,\dots,r_{l-1}$ contribute at most $a_{l-1}$. Summing over $l$ gives the first bound. Under (A), $\beta^{2k}a_{l-1}a_{k-l}=\beta^2(\beta^{2(l-1)}a_{l-1})(\beta^{2(k-l)}a_{k-l})\le\beta^2M^2\varrho^{k-1}$.
+\end{proof}
+
+\begin{corollary}[Rates for the point-to-line functions]\label{cor:tail}
+Under \textup{(A)}, for all $a$, $(x,s)$, $(y,t)$ and $T>0$,
+\[
+\bigl\la\bigl(Z^{s+T,(a)}_{x,s}-Z^{\infty,(a)}_{x,s}\bigr)^2\bigr\ra\le C_AT^{1-d/2},\qquad \bigl\la\bigl(Z^{y,t,(a)}_{t-T}-Z^{y,t,(a)}_{-\infty}\bigr)^2\bigr\ra\le C_AT^{1-d/2},
+\]
+and all these functions have second moments at most $\fm$.
+\end{corollary}
+
+\begin{proof}
+By translation of the kernels we may take $(x,s)=(0,0)$. The difference has the kernels $g_n\one\{r_n>s+T\}$ (respectively $h_n\one\{r_1<t-T\}$), whose squared norms are at most $L_n(T)$ by Lemma~\ref{lem:replica}(i) with $a=b$ (and time reversal). Sum $\beta^{2n}L_n(T)$ using Lemma~\ref{lem:gap}.
+\end{proof}
+
+For $u\in\R^d$ let $S_u(r,w)=(r,w+ru)$, a bijection of $\R\times\R^d$ that preserves Lebesgue measure, and let $W^u(f)=W(f\circ S_u)$ for $f\in H$. Since $f\mapsto f\circ S_u$ is unitary on $H$, $W^u$ is again an isonormal Gaussian process on $H$, so $W^u$ and $W$ have the same law. Moreover
+\begin{equation}\label{eq:shearI}
+I^{W^u}_n(f)=I^W_n\bigl(f\circ S_u^{\times n}\bigr),
+\end{equation}
+where $S_u^{\times n}$ acts coordinatewise. Indeed, for $f=e^{\otimes n}$ with $\|e\|_H=1$ both sides equal $\mathrm{He}_n(W(e\circ S_u))$, where $\mathrm{He}_n$ is the monic Hermite polynomial of degree $n$; the general case follows by polarization, linearity and the isometry property, since $f\mapsto f\circ S_u^{\times n}$ is unitary and commutes with symmetrization. We write $\cZ[W]$, $Z[W]$ when we want to stress the dependence on the noise.
+
+\begin{lemma}[Shear invariance]\label{lem:shear}
+Let $t>0$, $y\in\R^d$ and $v=y/t$. Then, as functionals of the noise,
+\begin{enumerate}
+\item[(a)] $\cZ^{y,t}_{0,0}[W]=\cZ^{0,t}_{0,0}[W^{-v}]$;
+\item[(b)] $Z^{T,(v)}_{0,0}[W]=Z^{T}_{0,0}[W^{-v}]$ for $0<T\le\infty$;
+\item[(c)] $Z^{y,t,(v)}_{S}[W]=Z^{0,t}_{S}[W^{-v}]$ for $-\infty\le S<t$.
+\end{enumerate}
+Consequently the family $(\cZ^{y,t}_{0,0},Z^{T,(v)}_{0,0},Z^{y,t,(v)}_S)_{T,S}$ has the same joint law as $(\cZ^{0,t}_{0,0},Z^{T}_{0,0},Z^{0,t}_S)_{T,S}$. Moreover, for $c\in\R$ and $x_0\in\R^d$ the map $(r,w)\mapsto(r+c,w+x_0)$ also preserves the law of the noise, so for all $a$ the family $(\cZ^{y,t}_{x,s},Z^{T,(a)}_{x,s},Z^{y,t,(a)}_S)_{T,S}$ has the joint law of $(\cZ^{y-x,t-s}_{0,0},Z^{T-s,(a)}_{0,0},Z^{y-x,t-s,(a)}_{S-s})_{T,S}$.
+\end{lemma}
+
+The shear invariance itself is known \cite[(4.1.5)]{CC18}, \cite[(4.16)]{CNN22}; we include the short proof.
+
+\begin{proof}
+(a) Write $z_j=\tilde z_j+r_jv$ for $0\le j\le n+1$, so that $\tilde z_0=\tilde z_{n+1}=0$. Then $|z_j-z_{j-1}|^2/\Delta r_j=|\tilde z_j-\tilde z_{j-1}|^2/\Delta r_j+2(\tilde z_j-\tilde z_{j-1})\cdot v+\Delta r_j|v|^2$; summing over $j$, the middle terms telescope to $0$ and the last ones give $t|v|^2=|y|^2/t$. Since $p_t(y)=p_t(0)e^{-|y|^2/(2t)}$, we get $\pi^{0,0;y,t}_r(z)=\pi^{0,0;0,t}_r(\tilde z)$, and the substitution gives $f^{0,0;y,t}_n(r,w)=f^{0,0;0,t}_n(r,w-rv)$, where $w-rv=(w_j-r_jv)_j$. That is, $f^{0,0;y,t}_n=f^{0,0;0,t}_n\circ S_{-v}^{\times n}$, and \eqref{eq:shearI} gives (a). (b) By \eqref{eq:shearI}, $I^{W^{-v}}_n(g_n)=I^W_n(g_n\circ S_{-v}^{\times n})$, and $g_n(r,w-rv)=\int\prod p_{\Delta r_j}(\Delta z_j)\prod\phi(z_j-w_j+r_jv)\,dz$. The substitution $z_j=\tilde z_j-r_jv$ ($\tilde z_0=0$) turns $p_{\Delta r_j}(\Delta z_j)$ into $p_{\Delta r_j}(\Delta\tilde z_j-\Delta r_jv)=p^{(v)}_{\Delta r_j}(\Delta\tilde z_j)$, so $g_n\circ S_{-v}^{\times n}=g^{(v)}_n$. (c) The same substitution for $1\le j\le n+1$, with $\tilde z_{n+1}=0+tv=y$, turns $h^{S;0,t}_n\circ S_{-v}^{\times n}$ into $h^{S;y,t,(v)}_n$. Since all identities hold for the same noise $W^{-v}$, which has the law of $W$, the joint laws agree. The translation statement is proved in the same way.
+\end{proof}
+
+\section{Zero displacement and the tilted factorization}\label{sec:zero}
+
+\begin{proposition}\label{prop:zero}
+Assume \textup{(A)}. Let $t\ge4$ and $1\le\tau\le t/4$, and put $A=\cZ^{0,t}_{0,0}$ and $P_\tau=Z^{\tau}_{0,0}Z^{0,t}_{t-\tau}$. Then
+\[
+\la(A-P_\tau)^2\ra\le C_G\tau^{1-d/2}+C_E(\tau/t)^2,
+\]
+with $C_G=2\beta^2c_1M^3\sum_{n\ge1}(n+1)^{d/2+1}n^{d/2}\varrho^{n-1}$, $C_E=\fm^2(2c_2^2+64d(d+2)+16\rho^4)$ and $c_2=d\,2^{d/2+1}$. Consequently, for $t\ge t_0=4^{(d+2)/(d-2)}$,
+\[
+\la|A-Z^\infty_{0,0}Z^{0,t}_{-\infty}|\ra\le C_F\,t^{-\frac{d-2}{d+2}},\qquad C_F=(C_G+C_E)^{1/2}+2(\fm C_A)^{1/2}.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Kernels.} We have $A=\sum_n\beta^nI_n(f_n)$ with $f_n=f^{0,0;0,t}_n$. The windows $(0,\tau)$ and $(t-\tau,t)$ are disjoint, so by Section~\ref{sec:wiener}, $P_\tau=\sum_n\beta^nI_n(F_n)$ with $F_n=\sum_{k=0}^ng^\tau_k\otimes h^\tau_{n-k}$, where $g^\tau_k=g^{0,0;\tau}_k$ and $h^\tau_m=h^{t-\tau;0,t}_m$. With $r_0=0$ and $r_{n+1}=t$ let
+\[
+E_k=\{r\in\Delta_n(0,t):r_k<\tau,\ r_{k+1}>t-\tau\}\quad(0\le k\le n),\qquad G_n=\Delta_n(0,t)\setminus\textstyle\bigcup_kE_k .
+\]
+The sets $E_k$ are disjoint, and $G_n$ is the set of $r$ with $\tau\le r_j\le t-\tau$ for some $j$. The kernel $F_n$ vanishes on $G_n$, and on $E_k$
+\[
+f_n=\int\Lambda_kD_k\,\Phi(z;w)\,dz,\qquad F_n=\int\Lambda_k\,\Phi(z;w)\,dz,
+\]
+where $z_0=z_{n+1}=0$, $\Lambda_k=\prod_{j=1}^kp_{\Delta r_j}(\Delta z_j)\prod_{j=k+2}^{n+1}p_{\Delta r_j}(\Delta z_j)$ and $D_k=p_{r_{k+1}-r_k}(z_{k+1}-z_k)/p_t(0)$. By \eqref{eq:isometry}, $\la(A-P_\tau)^2\ra=\Sigma_1+\Sigma_2$ with
+\[
+\Sigma_1=\sum_n\beta^{2n}\|f_n\one_{G_n}\|^2,\qquad \Sigma_2=\sum_n\beta^{2n}\sum_{k=0}^n\|(f_n-F_n)\one_{E_k}\|^2 .
+\]
+
+\emph{The middle window.} By Lemma~\ref{lem:replica}(ii), $\|f_n\one_{G_n}\|^2=(4\pi t)^{d/2}\int_{G_n}dr\int dv\prod_{l=1}^{n+1}p_{2\Delta r_l}(\Delta v_l)\prod_{l=1}^nR(v_l)$. For $r\in\Delta_n(0,t)$ let $i=i(r)$ be the smallest index of a longest gap. Then $\Delta r_i\ge t/(n+1)$, so $(4\pi t)^{d/2}p_{2\Delta r_i}(\Delta v_i)\le(n+1)^{d/2}$. If $r\in G_n$ and $\tau\le r_j\le t-\tau$, then either $j\le i-1$, so $r_{i-1}\ge\tau$, or $j\ge i$, so $t-r_i\ge\tau$. After the factor $p_{2\Delta r_i}(\Delta v_i)$ is bounded, the $v$-integral factorizes into a chain from $v_0=0$ through $v_1,\dots,v_{i-1}$ and a chain through $v_i,\dots,v_n$ to $v_{n+1}=0$, which we read backward in the time $t-r$ ($p$ is even). We enlarge the time domain to a product of two simplices, which is allowed because the integrand is non-negative and the map $r\mapsto((r_1,\dots,r_{i-1}),(t-r_n,\dots,t-r_i))$ is injective and preserves Lebesgue measure. By Lemma~\ref{lem:replica}(i) and the definitions of $a_k$ and $L_k$,
+\[
+\|f_n\one_{G_n}\|^2\le(n+1)^{d/2}\sum_{i=1}^{n+1}\bigl[L_{i-1}(\tau)\,a_{n-i+1}+a_{i-1}\,L_{n-i+1}(\tau)\bigr]\qquad(L_0:=0).
+\]
+Under (A) and by Lemma~\ref{lem:gap}, for $1\le k\le n$, $\beta^{2n}L_k(\tau)a_{n-k}\le\beta^2c_1M^2k^{d/2}\varrho^{k-1}\tau^{1-d/2}\cdot M\varrho^{n-k}\le\beta^2c_1M^3n^{d/2}\varrho^{n-1}\tau^{1-d/2}$. There are $2(n+1)$ terms in the sum over $i$, so $\Sigma_1\le C_G\tau^{1-d/2}$.
+
+\emph{The long gap.} By \eqref{eq:PhiPhi},
+\[
+\|(f_n-F_n)\one_{E_k}\|^2=\int_{E_k}dr\iint dz\,dz'\,\Lambda_k\Lambda'_k(D_k-1)(D'_k-1)\prod_{j=1}^nR(z_j-z'_j),
+\]
+where primes denote evaluation at $z'$. Since the weight $\Lambda_k\Lambda'_k\prod_jR(z_j-z'_j)$ is non-negative and symmetric in $z\leftrightarrow z'$ ($R$ is even), and $(D-1)(D'-1)\le\frac12(D-1)^2+\frac12(D'-1)^2$, this is at most the same integral with $(D_k-1)^2$ in place of $(D_k-1)(D'_k-1)$. On $E_k$, $\Delta:=r_{k+1}-r_k\in(t-2\tau,t]\subset[t/2,t]$ and $D_k=(t/\Delta)^{d/2}e^{-|\zeta|^2/(2\Delta)}$ with $\zeta=z_{k+1}-z_k$, so $|D_k-1|\le((t/\Delta)^{d/2}-1)+|\zeta|^2/(2\Delta)$ (treat $D_k\ge1$ and $D_k<1$ separately and use $(t/\Delta)^{d/2}\ge1$). With $h=2\tau/t\le\frac12$ we have $(1-h)^{-d/2}-1\le\frac d2h(1-h)^{-d/2-1}\le d\,2^{d/2}h$. Hence $|D_k-1|\le c_2\tau/t+|\zeta|^2/t$ and $(D_k-1)^2\le2c_2^2(\tau/t)^2+16(|z_k|^4+|z_{k+1}|^4)/t^2$.
+
+The term without weight: since $E_k$ is the product of $\Delta_k(0,\tau)$ and $\Delta_{n-k}(t-\tau,t)$, and $\Lambda_k$ is the product of a forward chain and a backward chain,
+\[
+\sum_n\beta^{2n}\sum_{k=0}^n\int_{E_k}dr\iint dz\,dz'\,\Lambda_k\Lambda'_k\prod_jR(z_j-z'_j)=\sum_{k,m\ge0}\beta^{2k+2m}\|g^\tau_k\|^2\|h^\tau_m\|^2\le\fm^2 .
+\]
+The weight $|z_k|^4$ ($k\ge1$) involves only the forward chain, with times in $\Delta_k(0,\tau)$. In the variables $u_l=(z_l+z'_l)/2$, $v_l=z_l-z'_l$ the forward chain density is $\prod_{l\le k}p_{\Delta r_l/2}(\Delta u_l)\,p_{2\Delta r_l}(\Delta v_l)$. On $\{R(v_k)>0\}$ we have $|v_k|\le\rho$, so $|z_k|^4=|u_k+v_k/2|^4\le8|u_k|^4+\rho^4/2$, and $\int\prod_{l\le k}p_{\Delta r_l/2}(\Delta u_l)|u_k|^4\,du=E|N(0,\frac{r_k}2I_d)|^4=\frac{d(d+2)r_k^2}4\le\frac{d(d+2)\tau^2}4$. So the sum with the weight $|z_k|^4$ is at most $(2d(d+2)\tau^2+\rho^4/2)\fm^2$. The same holds for $|z_{k+1}|^4$ (backward chain, whose $u$-variable has covariance $\frac{t-r_{k+1}}2I_d$ with $t-r_{k+1}\le\tau$); for $k=0$, respectively $k=n$, the weight $|z_k|^4$, respectively $|z_{k+1}|^4$, vanishes. Since $\tau\ge1$,
+\[
+\Sigma_2\le\fm^2t^{-2}\bigl[2c_2^2\tau^2+32\bigl(2d(d+2)\tau^2+\rho^4/2\bigr)\bigr]\le C_E(\tau/t)^2 .
+\]
+
+\emph{Limits.} $P_\tau-Z^\infty_{0,0}Z^{0,t}_{-\infty}=(Z^\tau_{0,0}-Z^\infty_{0,0})Z^{0,t}_{t-\tau}+Z^\infty_{0,0}(Z^{0,t}_{t-\tau}-Z^{0,t}_{-\infty})$, so by the Cauchy--Schwarz inequality and Corollary~\ref{cor:tail}, $\la|P_\tau-Z^\infty_{0,0}Z^{0,t}_{-\infty}|\ra\le2(\fm C_A)^{1/2}\tau^{(2-d)/4}$. Finally take $\tau=t^{4/(d+2)}$. Then $\tau^{1-d/2}=(\tau/t)^2=t^{-2(d-2)/(d+2)}$ and $\tau^{(2-d)/4}=t^{-(d-2)/(d+2)}$; moreover $\tau\ge1$, and $\tau\le t/4$ if and only if $t\ge t_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tilted}]
+By Lemma~\ref{lem:A}(ii), (A) holds. Let $T=t-s$. By Lemma~\ref{lem:shear} (translation, then shear with $v=(y-x)/T$), $\cZ^{y,t}_{x,s}-Z^{\infty,(v)}_{x,s}Z^{y,t,(v)}_{-\infty}$ has the law of $\cZ^{0,T}_{0,0}-Z^\infty_{0,0}Z^{0,T}_{-\infty}$. Apply Proposition~\ref{prop:zero}.
+\end{proof}
+
+\begin{corollary}[An $L^2$ form with truncations]\label{cor:L2}
+Assume \textup{(A)}, let $t-s\ge t_0$, $\tau=(t-s)^{4/(d+2)}$ and $v=(y-x)/(t-s)$. Then the two factors in the product below are independent, and
+\[
+\bigl\la\bigl(\cZ^{y,t}_{x,s}-Z^{s+\tau,(v)}_{x,s}Z^{y,t,(v)}_{t-\tau}\bigr)^2\bigr\ra\le(C_G+C_E)(t-s)^{-\frac{2(d-2)}{d+2}}.
+\]
+\end{corollary}
+
+\begin{proof}
+The factors depend on the noise in the disjoint windows $(s,s+\tau)$ and $(t-\tau,t)$, so they are independent (Section~\ref{sec:wiener}). By Lemma~\ref{lem:shear} with finite $T$ and $S$, the difference has the law of $A-P_\tau$ in Proposition~\ref{prop:zero}, with $t-s$ in place of $t$.
+\end{proof}
+
+\section{Dependence on the drift and the formula of HKLN}\label{sec:drift}
+
+Let $m=E_0e^{\beta^2I_\infty}$ and, for $a\in\R^d$, $c_a=E_0\exp(\beta^2\int_0^\infty R(X_u+ua)\,du)$. By Lemma~\ref{lem:replica} (with $T\to\infty$, using Corollary~\ref{cor:tail} and monotone convergence), $\la(Z^{\infty,(a)}_{x,s})^2\ra=\la(Z^{y,t,(a)}_{-\infty})^2\ra=m$, $\la Z^{\infty,(a)}_{x,s}Z^\infty_{x,s}\ra=c_a$ and $\la Z^{y,t,(a)}_{-\infty}Z^{y,t}_{-\infty}\ra=c_{-a}$. Since $R$ is even and $-X$ has the law of $X$ under $P_0$, $c_{-a}=c_a$. Hence
+\begin{equation}\label{eq:mc}
+\|Z^{\infty,(a)}_{x,s}-Z^\infty_{x,s}\|_{L^2}^2=\|Z^{y,t,(a)}_{-\infty}-Z^{y,t}_{-\infty}\|_{L^2}^2=2(m-c_a).
+\end{equation}
+
+\begin{proposition}[Drift continuity]\label{prop:drift}
+Assume \textup{(A)}, let $p_0=(1+\varrho^{-1})/2$, $q_0=p_0/(p_0-1)$, $M_0=2M/(1-\varrho)$, and let $N_1$ be a standard normal variable. Then for $0<|a|\le1$
+\[
+0\le m-c_a\le K_5|a|^{\frac{2(d-2)}d},\qquad\text{hence}\qquad \|Z^{\infty,(a)}_{x,s}-Z^\infty_{x,s}\|_{L^2}=\|Z^{y,t,(a)}_{-\infty}-Z^{y,t}_{-\infty}\|_{L^2}\le C_D|a|^{\frac{d-2}d},
+\]
+where $K_5=\frac12M_0^{1/p_0}c_0+C_A$, $c_0=\frac12\,2^{1/(2q_0)}e^{q_0}\bigl(1+\|N_1^2\|_{L^{2q_0}}\bigr)$ and $C_D=(2K_5)^{1/2}$.
+\end{proposition}
+
+\begin{proof}
+$m-c_a\ge0$ by \eqref{eq:mc}. Fix $L\ge1$ and write $I^a(0,L)=\int_0^LR(X_u+ua)\,du$. Since $E_0[e^{\beta^2\int_0^\infty R(X_u+ua)du}-e^{\beta^2I^a(0,L)}]\ge0$ and $E_0[e^{\beta^2I_\infty}-e^{\beta^2I(0,L)}]=\|Z^{\infty}_{0,0}-Z^{L}_{0,0}\|^2_{L^2}\le C_AL^{1-d/2}$ (Lemma~\ref{lem:replica} and Corollary~\ref{cor:tail}),
+\[
+m-c_a\le|\Delta_L|+C_AL^{1-d/2},\qquad \Delta_L=E_0e^{\beta^2I(0,L)}-E_0e^{\beta^2I^a(0,L)}.
+\]
+By the Cameron--Martin theorem applied to $X=\sqrt2\,\hat B$, the law of $(X_u+ua)_{u\le L}$ under $P_0$ has the density $D_L=\exp(\frac12a\cdot X_L-\frac14|a|^2L)=e^{Y-\sigma^2/2}$ with respect to the law of $(X_u)_{u\le L}$, where $Y=\frac12a\cdot X_L$ is a centred Gaussian variable with variance $\sigma^2=|a|^2L/2$. So $\Delta_L=E_0[e^{\beta^2I(0,L)}(1-D_L)]$. Since $R$ is even and $-X$ has the law of $X$, the pair $(I(0,L),Y)$ has the same law as $(I(0,L),-Y)$; hence $E_0[e^{\beta^2I(0,L)}Y]=0$ (the expectation is finite by H\"older's inequality) and
+\[
+|\Delta_L|=\bigl|E_0\bigl[e^{\beta^2I(0,L)}(1+Y-e^{Y-\sigma^2/2})\bigr]\bigr|\le M_0^{1/p_0}\,\|1+Y-e^{Y-\sigma^2/2}\|_{L^{q_0}},
+\]
+by H\"older's inequality and Lemma~\ref{lem:A}(iii) with $\kappa=p_0$, since $p_0\varrho=(1+\varrho)/2$ and $1-p_0\varrho=(1-\varrho)/2$. Pointwise, $|e^{Y-\sigma^2/2}-1-Y|\le e^Y(1-e^{-\sigma^2/2})+|e^Y-1-Y|\le\frac12e^{|Y|}(\sigma^2+Y^2)$. If $\sigma\le1$, then $\|e^{|Y|}\|_{L^{2q_0}}\le(2e^{2q_0^2\sigma^2})^{1/(2q_0)}\le2^{1/(2q_0)}e^{q_0}$ and $\|\sigma^2+Y^2\|_{L^{2q_0}}\le\sigma^2(1+\|N_1^2\|_{L^{2q_0}})$, so by the Cauchy--Schwarz inequality $\|1+Y-e^{Y-\sigma^2/2}\|_{L^{q_0}}\le c_0\sigma^2$. Hence $|\Delta_L|\le\frac12M_0^{1/p_0}c_0|a|^2L$ whenever $|a|^2L\le2$. Choose $L=|a|^{-4/d}\ge1$. Then $|a|^2L=|a|^{2(d-2)/d}\le1$ and $L^{1-d/2}=|a|^{2(d-2)/d}$, which gives the bound on $m-c_a$; the bounds on the norms follow from \eqref{eq:mc}.
+\end{proof}
+
+\begin{remark}\label{rem:plainCM}
+Without the symmetry step one only gets $|\Delta_L|\le M_0^{1/p_0}\|1-D_L\|_{L^{q_0}}\le C|a|L^{1/2}$, and the choice $L=|a|^{-2/(d-1)}$ gives the exponent $\frac{d-2}{2(d-1)}$ in place of $\frac{d-2}d$ (for $d=3$: $\frac14$ instead of $\frac13$). With this weaker exponent, Theorem~\ref{thm:hkln} holds with $\theta(\sigma)=\min\{\frac{d-2}{d+2},\frac{(1-\sigma)(d-2)}{2(d-1)}\}$.
+\end{remark}
+
+\begin{remark}[The exponent is not sharp in $d=3$]\label{rem:lower}
+Let $e_k=E_0[I_\infty^k/k!]$ and $e^a_k=E_0[(I^a_\infty)^k/k!]$, $I^a_\infty=\int_0^\infty R(X_u+ua)\,du$. By Lemma~\ref{lem:replica}(i) and the Cauchy--Schwarz inequality, $e^a_k=\la g^{0,0;\infty,(a)}_k,g^{0,0;\infty}_k\ra\le\|g^{0,0;\infty,(a)}_k\|\,\|g^{0,0;\infty}_k\|=e_k$, so $m-c_a=\sum_k\beta^{2k}(e_k-e^a_k)\ge\beta^2(e_1-e^a_1)$. For $d=3$, $\int_0^\infty p_{2u}(z-ua)\,du=e^{(a\cdot z-|a||z|)/2}/(4\pi|z|)$, and since $R$ is even,
+\[
+e_1-e^a_1=\int R(z)\,\frac{1-\cosh(a\cdot z/2)\,e^{-|a||z|/2}}{4\pi|z|}\,dz=\frac{\|R\|_1}{8\pi}|a|+O(|a|^2)\qquad(a\to0).
+\]
+Hence, by \eqref{eq:mc}, $\|Z^{\infty,(a)}_{0,0}-Z^\infty_{0,0}\|_{L^2}\ge\beta(\|R\|_1|a|/(4\pi))^{1/2}(1+O(|a|))$ for $d=3$: the $L^2$ exponent is at most $\frac12$ there, while Proposition~\ref{prop:drift} gives $\frac13$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hkln}]
+Let $v=(y-x)/(t-s)$, so $|v|\le1$. We have $\delta^{y,t}_{x,s}=\tilde\delta+(Z^{\infty,(v)}_{x,s}Z^{y,t,(v)}_{-\infty}-Z^\infty_{x,s}Z^{y,t}_{-\infty})$, where $\tilde\delta$ is the tilted error of Theorem~\ref{thm:tilted}. By the Cauchy--Schwarz inequality, Lemma~\ref{lem:replica} and Proposition~\ref{prop:drift}, the bracket has $L^1$ norm at most
+\[
+\|Z^{\infty,(v)}_{x,s}-Z^\infty_{x,s}\|_{L^2}\|Z^{y,t,(v)}_{-\infty}\|_{L^2}+\|Z^\infty_{x,s}\|_{L^2}\|Z^{y,t,(v)}_{-\infty}-Z^{y,t}_{-\infty}\|_{L^2}\le2\fm^{1/2}C_D|v|^{\frac{d-2}d}
+\]
+(for $v=0$ the bracket vanishes). Together with Theorem~\ref{thm:tilted} this gives \eqref{eq:main} with $C'=2\fm^{1/2}C_D$. For (a), $|x-y|\le(t-s)^\sigma$ implies $|v|\le(t-s)^{\sigma-1}\le1$, so $|v|^{(d-2)/d}\le(t-s)^{-(1-\sigma)(d-2)/d}$; and $(t-s)^\theta(t-s)^{-\theta(\sigma)}\to0$ for $\theta<\theta(\sigma)$. For (b) we may assume $\eps\le1$; then \eqref{eq:main} gives $\sup_{|x-y|\le\eps(t-s)(t-s)}\la|\delta^{y,t}_{x,s}|\ra\le C_F(t-s)^{-(d-2)/(d+2)}+C'\eps(t-s)^{(d-2)/d}\to0$.
+\end{proof}
+
+\section{Ballistic rays}\label{sec:ray}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ray}]
+By Lemma~\ref{lem:A}(ii), (A) holds. Let $T=t-s\ge t_0$, $y=x+vT$, and put $A=Z^{\infty,(v)}_{x,s}$, $A'=Z^\infty_{x,s}$, $B=Z^{y,t,(v)}_{-\infty}$, $B'=Z^{y,t}_{-\infty}$. Then $\delta^{y,t}_{x,s}=\tilde\delta+(AB-A'B')$ with $\la|\tilde\delta|\ra\le C_FT^{-(d-2)/(d+2)}$ by Theorem~\ref{thm:tilted}, so $|\la|\delta^{y,t}_{x,s}|\ra-\la|AB-A'B'|\ra|\le C_FT^{-(d-2)/(d+2)}$.
+
+Let $\ell=T/3$, and let $A_\ell$, $A'_\ell$ be the truncations of $A$, $A'$ at time $s+\ell$ (that is, $Z^{s+\ell,(v)}_{x,s}$ and $Z^{s+\ell}_{x,s}$), and $B_\ell$, $B'_\ell$ those of $B$, $B'$ at time $t-\ell$. By Corollary~\ref{cor:tail}, each truncation changes the corresponding variable by at most $(C_A\ell^{1-d/2})^{1/2}$ in $L^2$, and all eight variables have $L^2$ norm at most $\fm^{1/2}$. Hence, by the Cauchy--Schwarz inequality,
+\[
+\bigl|\la|AB-A'B'|\ra-\la|A_\ell B_\ell-A'_\ell B'_\ell|\ra\bigr|\le4(\fm C_A)^{1/2}\ell^{(2-d)/4}.
+\]
+The pair $(A_\ell,A'_\ell)$ depends only on the noise in $(s,s+\ell)$ and the pair $(B_\ell,B'_\ell)$ only on the noise in $(t-\ell,t)$; these windows are disjoint, so the pairs are independent. By Lemma~\ref{lem:shear} (translation) their laws are those of $(Z^{\ell,(v)}_{0,0},Z^{\ell}_{0,0})$ and $(Z^{0,0,(v)}_{-\ell},Z^{0,0}_{-\ell})$, which do not depend on $x$, $s$, $t$. Realize $(F_1,F_2)$ as functionals of a noise $W_1$, and $(G_1,G_2)$ of an independent noise $W_2$, together with their truncations $F_{i,\ell}$ (at time $\ell$) and $G_{i,\ell}$ (at time $-\ell$). Then $\la|A_\ell B_\ell-A'_\ell B'_\ell|\ra=\la|F_{1,\ell}G_{1,\ell}-F_{2,\ell}G_{2,\ell}|\ra$, and the same estimate as above gives $|\la|F_{1,\ell}G_{1,\ell}-F_{2,\ell}G_{2,\ell}|\ra-c_\infty(v)|\le4(\fm C_A)^{1/2}\ell^{(2-d)/4}$. Since $(d-2)/4\ge(d-2)/(d+2)$ and $T\ge1$,
+\[
+\bigl|\la|\delta^{y,t}_{x,s}|\ra-c_\infty(v)\bigr|\le C_FT^{-\frac{d-2}{d+2}}+8(\fm C_A)^{1/2}(T/3)^{-\frac{d-2}4}\le C_3T^{-\frac{d-2}{d+2}},\qquad C_3=C_F+8\cdot3^{\frac{d-2}4}(\fm C_A)^{1/2}.
+\]
+
+\emph{Positivity.} By independence and Section~\ref{sec:drift}, $\la(F_1G_1-F_2G_2)^2\ra=m^2+m^2-2c_vc_{-v}=2(m-c_v)(m+c_v)$. By \eqref{eq:mc} and \eqref{eq:isometry}, $m-c_v=\frac12\sum_n\beta^{2n}\|g^{0,0;\infty,(v)}_n-g^{0,0;\infty}_n\|^2\ge\frac{\beta^2}2\|g^{0,0;\infty,(v)}_1-g^{0,0;\infty}_1\|^2$. Let $\gamma_r=\phi*p_r$ for $r>0$; then $\gamma_r\in L^1\cap L^2(\R^d)$, and since $p_r$ is even, $g^{0,0;\infty,(v)}_1(r,w)=\gamma_r(rv-w)$ and $g^{0,0;\infty}_1(r,w)=\gamma_r(-w)$. By Plancherel's theorem, $\int|\gamma_r(rv-w)-\gamma_r(-w)|^2dw=(2\pi)^{-d}\int|\hat\phi(k)|^2e^{-r|k|^2}|e^{\mathrm ik\cdot rv}-1|^2\,dk$, which is positive for every $r>0$, because $\hat\phi$ is continuous with $\hat\phi(0)=\int\phi>0$ and $e^{\mathrm ik\cdot rv}\ne1$ for almost every $k$. Hence $\|g^{(v)}_1-g_1\|^2>0$, and since $\beta>0$, $m>c_v$. As $m+c_v>0$, the variable $|F_1G_1-F_2G_2|$ has a positive second moment, so it is not almost surely zero and $c_\infty(v)>0$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+The results above answer the question of \cite{HKLN} for Gaussian fields that are white in time, smooth in space with a compactly supported covariance, in the whole open $L^2$ region and for $d\ge3$. The following cases are open.
+
+\begin{problem}[Fields correlated in time]\label{prob:time}
+Let $\xi$ be a centred stationary Gaussian field on $\R\times\R^d$ whose covariance $C(r-r',x-x')$ decays fast in both variables, $d\ge3$, and $\beta$ small. Is it true that $Z^{y,t}_{x,s}=\la Z^{y,t}_{x,s}\ra(\hat Z^\infty_{x,s}\hat Z^{y,t}_{-\infty}+\delta^{y,t}_{x,s})$, with suitably normalized point-to-line limits $\hat Z$, and $\sup_{|x-y|\le(t-s)^\sigma}\la|\delta^{y,t}_{x,s}|\ra\to0$ at a polynomial rate for every $\sigma<1$? Here the annealed kernel $\la Z^{y,t}_{x,s}\ra$ is not $p_{t-s}(y-x)$: the annealed path measure is a Brownian bridge with a self-interaction that is non-local in time, and its effective diffusivity in general differs from the identity \cite{GRZ18,Mu22}. Shear invariance fails, since the sheared covariance is $C(r,x+ru)$. Through the shear every endpoint becomes zero displacement for the field with covariance $C(r,x+rv)$, so a natural first step is a zero-displacement factorization, uniform over the family of covariances $C(r,x+rv)$, $|v|\le v_0$, together with the continuity in $v$ of the normalized limits.
+\end{problem}
+
+\begin{problem}[Non-Gaussian fields]\label{prob:nonG}
+Do Theorems~\ref{thm:tilted} and~\ref{thm:hkln} hold, with rates, for non-Gaussian white-in-time environments, for example the Poisson environment studied in \cite{Va06,CC18}? The Poisson environment is shear invariant, and second moments are again functionals of the difference of two independent Brownian motions, so we expect the same route to apply with Poisson chaos; the unrefereed preprint \cite{Sh26} gives the factorization in this model without rates. We have not written this out.
+\end{problem}
+
+\begin{problem}[Beyond the $L^2$ region]\label{prob:wd}
+Does Theorem~\ref{thm:hkln} hold in the whole weak-disorder region of our model, where $Z^\infty_{0,0}>0$ almost surely \cite{MSZ16}? Lemma~\ref{lem:shear} still reduces the tilted statement to zero displacement in every phase. What is missing is a zero-displacement factorization with a rate and a continuity estimate in the drift, in $L^1$ or $L^p$ with $1<p<2$, in the spirit of the discrete results \cite{Ju25,JL26}.
+\end{problem}
+
+\begin{problem}[Sharp exponents]\label{prob:sharp}
+What are the optimal exponents in Theorem~\ref{thm:tilted} and Proposition~\ref{prop:drift}? For $d=3$, Remark~\ref{rem:lower} shows that the $L^2$ exponent of the drift continuity is at most $\frac12$, while we prove $\frac13$. A numerical computation of the terms of order $\beta^2$ in the second moments of the errors, for $d=3$ and $\phi=\one_{B(0,1/2)}$, gives $\la\tilde\delta^2\ra\approx0.035\,\beta^2t^{-1/2}$ for the tilted error and $\la\delta^2\ra\approx\beta^2(\frac{\|R\|_1}{2\pi}t^{\sigma-1}+0.035\,t^{-1/2})$ at $|y|=t^\sigma$, up to terms of higher order in $\beta$. This suggests, for $d=3$, the exponents $\frac14$ at zero displacement and $\frac{1-\sigma}2$ for $\frac12<\sigma<1$, instead of $\frac15$ and $\frac{1-\sigma}3$. The script \texttt{code/first\_order.py} (about three seconds) and its output \texttt{code/first\_order\_out.txt} accompany this paper; this is evidence only, and no proof depends on it. The hypotheses $\phi\ge0$ and compact support are used, for instance, in Lemma~\ref{lem:unif} and in the estimate of $\Sigma_2$; extending the results to sign-changing or non-compactly supported covariances $R$ with enough decay should be technical.
+\end{problem}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{HKLN23}
+
+\bibitem[CC18]{CC18}
+F.~Comets and C.~Cosco, \emph{Brownian polymers in Poissonian environment: a survey}, preprint, 2018, arXiv:1805.10899.
+
+\bibitem[CCM20]{CCM20}
+F.~Comets, C.~Cosco and C.~Mukherjee, \emph{Renormalizing the Kardar--Parisi--Zhang equation in $d\ge3$ in weak disorder}, J. Stat. Phys. \textbf{179} (2020), no.~3, 713--728, \href{https://doi.org/10.1007/s10955-020-02539-7}{doi:10.1007/s10955-020-02539-7}; arXiv:1902.04104.
+
+\bibitem[CNN22]{CNN22}
+C.~Cosco, S.~Nakajima and M.~Nakashima, \emph{Law of large numbers and fluctuations in the sub-critical and $L^2$ regions for SHE and KPZ equation in dimension $d\ge3$}, Stochastic Process. Appl. \textbf{151} (2022), 127--173, \href{https://doi.org/10.1016/j.spa.2022.05.010}{doi:10.1016/j.spa.2022.05.010}; arXiv:2005.12689.
+
+\bibitem[GRZ18]{GRZ18}
+Y.~Gu, L.~Ryzhik and O.~Zeitouni, \emph{The Edwards--Wilkinson limit of the random heat equation in dimensions three and higher}, Comm. Math. Phys. \textbf{363} (2018), no.~2, 351--388, \href{https://doi.org/10.1007/s00220-018-3202-0}{doi:10.1007/s00220-018-3202-0}; arXiv:1710.00344.
+
+\bibitem[HKLN23]{HKLN}
+T.~Hurth, K.~Khanin, B.~Navarro Lameda and F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J. Stat. Phys. \textbf{190} (2023), no.~10, Paper No.~165, \href{https://doi.org/10.1007/s10955-023-03172-w}{doi:10.1007/s10955-023-03172-w}; arXiv:2107.12738.
+
+\bibitem[HKN26a]{HKN26a}
+T.~Hurth, K.~Khanin and B.~Navarro Lameda, \emph{A factorization formula for the partition function in the semi-discrete parabolic Anderson model}, preprint (2026), arXiv:2605.09377.
+
+\bibitem[HKN26b]{HKN26b}
+T.~Hurth, K.~Khanin and B.~Navarro Lameda, \emph{On global solutions to the semidiscrete stochastic heat equation}, preprint (2026), arXiv:2605.23222.
+
+\bibitem[Ju25]{Ju25}
+S.~Junk, \emph{Local limit theorem for directed polymers beyond the $L^2$-phase}, J. Eur. Math. Soc. (2025), published online, \href{https://doi.org/10.4171/jems/1650}{doi:10.4171/jems/1650}; arXiv:2307.05097.
+
+\bibitem[JL26]{JL26}
+S.~Junk and H.~Lacoin, \emph{Local limit theorem for directed polymers in a random environment in the full weak disorder regime}, preprint (2026), arXiv:2611.02998.
+
+\bibitem[Ki97]{Ki97}
+Y.~Kifer, \emph{The Burgers equation with a random force and a general model for directed polymers in random environments}, Probab. Theory Related Fields \textbf{108} (1997), no.~1, 29--65, \href{https://doi.org/10.1007/s004400050100}{doi:10.1007/s004400050100}.
+
+\bibitem[MSZ16]{MSZ16}
+C.~Mukherjee, A.~Shamov and O.~Zeitouni, \emph{Weak and strong disorder for the stochastic heat equation and continuous directed polymers in $d\ge3$}, Electron. Commun. Probab. \textbf{21} (2016), 12 pp., \href{https://doi.org/10.1214/16-ECP18}{doi:10.1214/16-ECP18}.
+
+\bibitem[Mu22]{Mu22}
+C.~Mukherjee, \emph{Central limit theorem for Gibbs measures on path spaces including long range and singular interactions and homogenization of the stochastic heat equation}, Ann. Appl. Probab. \textbf{32} (2022), no.~3, 2028--2062, \href{https://doi.org/10.1214/21-AAP1727}{doi:10.1214/21-AAP1727}; arXiv:1706.09345.
+
+\bibitem[Nu06]{Nu06}
+D.~Nualart, \emph{The Malliavin calculus and related topics}, 2nd ed., Probability and its Applications, 2006, \href{https://doi.org/10.1007/3-540-28329-3}{doi:10.1007/3-540-28329-3}.
+
+\bibitem[PT26]{PT26}
+Curated by Paata Ivanisvili, \emph{The right tail of the free energy of directed polymers in weak disorder}, companion preprint, 2026.
+
+\bibitem[Sh26]{Sh26}
+Y.~Shmalo, \emph{Directional half moments for the Brownian polymer in a Poisson environment}, unrefereed preprint, 4 December 2026 (open-access repository record no.~24847035).
+
+\bibitem[Si95]{Si95}
+Ya.~G.~Sinai, \emph{A remark concerning random walks with random potentials}, Fund. Math. \textbf{147} (1995), no.~2, 173--180, \href{https://doi.org/10.4064/fm-147-2-173-180}{doi:10.4064/fm-147-2-173-180}.
+
+\bibitem[Va06]{Va06}
+V.~Vargas, \emph{A local limit theorem for directed polymers in random media: the continuous and the discrete case}, Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{42} (2006), no.~5, 521--534, \href{https://doi.org/10.1016/j.anihpb.2005.08.002}{doi:10.1016/j.anihpb.2005.08.002}.
+
+\end{thebibliography}
+
+\end{document}
