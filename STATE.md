@@ -310,7 +310,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   [conditional]; missing lemma ML and base case BC. No claim worth auditing (nothing answers Q2 or a sub-case); **target paused**.
 - packing-cantor-sums (P058-Q4 / N191): constructor A done (05:13 PT; unaudited): Theorem A — P^s(C_a + C_b) > 0 for a.e. pair (d_a + d_b < 1);
   s = 1 ⇒ P^1 = 0 for every pair (Eroğlu); finiteness; fixed pair ⇔ shrinking-target statement ML (very Liouville ⇒ sup = ∞). Hostile (bc-d4c42855…),
-  blind (bc-4d4edaef…), constructor B on badly approximable α (bc-d994035a…): running.
+  Hostile (05:48 PT): no fatal error; Theorem A, Cor. A valid (new AFAWCT, routine: Peres–Solomyak 1998 + Peres–Simon–Solomyak 2000; cite also
+  Orponen 2013); fixes in Props 6.3, 6.4. Blind (bc-4d4edaef…), constructor B on badly approximable α (bc-d994035a…): running.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

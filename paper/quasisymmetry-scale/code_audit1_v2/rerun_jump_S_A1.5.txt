@@ -1,0 +1,4 @@
+/workspace/paper/quasisymmetry-scale/code_audit1_v2/jump_S_copy.py:31: RuntimeWarning: divide by zero encountered in scalar divide
+  b = np.exp(-1 / (1 - tm))
+/workspace/paper/quasisymmetry-scale/code_audit1_v2/jump_S_copy.py:30: RuntimeWarning: divide by zero encountered in scalar divide
+  a = np.exp(-1 / tm)

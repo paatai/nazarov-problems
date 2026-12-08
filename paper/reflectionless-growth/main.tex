@@ -1,0 +1,601 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Isolated clusters and gaps in reflectionless measures for Riesz transforms},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{problem}{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\newtheorem{example}[equation]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innercor}{Corollary}
+\newenvironment{corL}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
+\newtheorem{innerprop}{Proposition}
+\newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Lipo}{\mathrm{Lip}_0(\mathbb{R}^d)}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\bB}{\overline{B}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\tp}{\mathsf{T}}
+\newcommand{\far}{\mathrm{far}}
+\newcommand{\mE}{\mathbf{E}}
+\newcommand{\mN}{\mathbf{N}}
+\newcommand{\mM}{\mathbf{M}}
+\newcommand{\mA}{\mathbf{A}}
+\newcommand{\mQ}{\mathbf{Q}}
+\newcommand{\mY}{\mathbf{Y}}
+\newcommand{\mP}{\mathbf{P}}
+\newcommand{\LAL}{\textup{(LAL)}}
+
+\begin{document}
+
+\title[Isolated clusters in reflectionless measures]{Isolated clusters and gaps in reflectionless measures for Riesz transforms}
+
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 28A75, 31B15}
+
+\keywords{Reflectionless measures, Riesz transform, Calder\'on--Zygmund operators, virial identity, growth at infinity}
+
+\begin{abstract}
+Jaye and Nazarov asked whether every nonzero $\Lambda$-nice reflectionless measure $\mu$ for the $s$-Riesz transform in $\R^d$, $1<s<d-1$, satisfies $\mu(B(0,R))\ge R^{s/2+\eps}$ for some $\eps>0$ and all large $R$. We do not answer this question, which remains open: no power lower bound for $\mu(B(0,R))$ is proved here, neither for all large $R$ nor along a sequence of radii. We study the configurations that slow growth would require, namely clusters of mass surrounded by empty or light annuli. Testing the reflectionless property against the coordinate functions of a cluster gives a matrix virial identity: if $\mu$ has no mass in the annulus $\rho_1<|x-p|<\rho_2$, $\rho_2\ge2\rho_1$, then the energy tensor of $\mu$ restricted to $\bB(p,\rho_1)$ equals $-2$ times the first moment, about the barycentre, of the tidal field of the remaining mass. Consequently such a cluster is light, $\mu(\bB(p,\rho_1))\le s(s+1)2^{2s+1}\Lambda\rho_1^{s+1}/\rho_2$, and, up to a relative error $O(\rho_1/\rho_2)$, it lies near an affine plane of dimension $\lfloor s\rfloor+1$. Hence, if $\mu$ has no mass in $\rho<|x-p|<\Gamma\rho$, then the supremum of the density $t^{-s}\mu(\bB(p,t))$ over $t\ge\Gamma\rho$ is at least $\Gamma/(s(s+1)2^{2s+1})$ times its value at $t=\rho$; and no nonzero reflectionless measure is supported in sufficiently lacunary thin spherical shells. If the annulus is light rather than empty, the same conclusion holds as long as the annulus carries at most a fraction of order $D/\Lambda$ of the mass of the inner ball, where $D$ is the density of the inner ball. If this fraction could be replaced by a constant, a lower bound $\mu(B(0,R))\ge cR^{a}$ with $a\le\frac12$ would follow along a sequence of radii.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+For $0<s<d$ the $s$-Riesz transform in $\R^d$ is the Calder\'on--Zygmund operator with the kernel
+\[
+K(x)=\frac{x}{|x|^{s+1}},\qquad x\in\R^d\setminus\{0\}.
+\]
+Jaye and Nazarov \cite{JN1,JN2} developed a theory of reflectionless measures for Calder\'on--Zygmund operators; roughly speaking, a measure $\mu$ is reflectionless if the potential of $\mu$ is constant on $\supp\mu$ in a weak sense (the definition is recalled in \S\ref{subsec:defs}). In \S10 of \cite{JN2}, ``Behaviour at Infinity'', they write that ``The growth of a reflectionless measure at infinity is something we do not yet understand particularly well'' (p.~25 of arXiv:1507.08329v1), and that there is a hope that studying the behaviour of reflectionless measures at infinity could help shed some light on their rigidity question \cite[Question~1.2]{JN2}. They prove that a reflectionless measure for the $s$-Riesz transform with finite energy $\iint|x-y|^{1-s}\dd\mu(x)\dd\mu(y)$ is zero \cite[Proposition~10.2]{JN2}, and then ask the following question \cite[Question~10.4]{JN2}, p.~28 of arXiv:1507.08329v1:
+\begin{quote}
+\textbf{Question 10.4.} Suppose that $\mu$ is a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform with $s\in(1,d-1)$. If $\mu\neq0$, does there exist $\eps>0$ such that
+\[
+\mu(B(0,R))\geq R^{\tfrac{s}{2}+\eps}\text{ for all sufficiently large } R>0?
+\]
+We would be especially interested if one could answer this question with $\eps=\tfrac{s}{2}$.
+\end{quote}
+This paper does not answer Question~10.4. It studies the configurations that a slowly growing reflectionless measure would have to contain, and proves that some of them are impossible; see \S\ref{subsec:scope} for a precise statement of what is and what is not proved.
+
+\subsection{Definitions and notation}\label{subsec:defs}
+We use the definitions of \cite[\S\S2.1 and 2.3, pp.~5 and 7--8]{JN2} (see also \cite[\S\S3--4]{JN1}), specialized to the kernel $K$. Throughout, $d\ge2$ is an integer and $1\le s<d$ is real; Question~10.4 concerns $d\ge3$ and $1<s<d-1$, but most of our statements hold for all $s\in[1,d)$. A \emph{measure} is a non-negative locally finite Borel measure on $\R^d$. We write $B(x,r)$ and $\bB(x,r)$ for the open and the closed ball. A measure $\mu$ is \emph{$\Lambda$-nice} if $\mu(B(x,r))\le\Lambda r^s$ for every ball $B(x,r)$. We denote by $\Lipo$ the space of compactly supported Lipschitz functions on $\R^d$, and for $f\in\Lipo$ we put
+\[
+\cR(f\mu)(x)=\int K(x-y)f(y)\dd\mu(y)\in\R^d,\qquad x\notin\supp f.
+\]
+A $\Lambda$-nice measure is diffuse, that is, $|x-y|^{1-s}\in L^1_{\rm loc}(\mu\times\mu)$, and it has restricted growth at infinity, $\int_{\{|x|\ge1\}}|x|^{-s-1}\dd\mu(x)<\infty$; see (M1) and (M2) in \S\ref{sec:prelim}. For $f,\varphi\in\Lipo$ the pairing
+\[
+\langle\cR(f\mu),\varphi\rangle_\mu=\iint K(x-y)H_{f,\varphi}(x,y)\dd\mu(x)\dd\mu(y),\qquad H_{f,\varphi}(x,y)=\tfrac12\bigl[f(y)\varphi(x)-\varphi(y)f(x)\bigr],
+\]
+converges absolutely, because $|H_{f,\varphi}(x,y)|\le C|x-y|$ and $H_{f,\varphi}$ vanishes outside a compact set. If moreover $\int f\dd\mu=0$, one sets
+\begin{equation}\label{eq:pairing}
+\langle\cR(f\mu),1\rangle_\mu=\langle\cR(f\mu),\psi\rangle_\mu+\int\cR(f\mu)(x)\bigl(1-\psi(x)\bigr)\dd\mu(x),
+\end{equation}
+where $\psi\in\Lipo$ equals $1$ on a neighbourhood of $\supp f$; the last integral converges absolutely (see the proof of Lemma~\ref{lem:split}). The value does not depend on $\psi$: if $\psi'$ is another such function, then $\chi=\psi-\psi'$ vanishes on a neighbourhood $V$ of $\supp f$, the two halves of $K(x-y)H_{f,\chi}(x,y)$ are separately integrable (on their supports $|x-y|\ge\dist(\supp f,\R^d\setminus V)>0$, and the supports are compact), and exchanging $x$ and $y$ in the second half shows that $\langle\cR(f\mu),\chi\rangle_\mu=\int\cR(f\mu)\chi\dd\mu$. The measure $\mu$ is \emph{reflectionless} for the $s$-Riesz transform if
+\[
+\langle\cR(f\mu),1\rangle_\mu=0\quad\text{for every }f\in\Lipo\text{ with }\int f\dd\mu=0 .
+\]
+No $L^2(\mu)$-boundedness is assumed.
+
+For $p\in\R^d$ and $t>0$ we write
+\[
+D(p,t)=\frac{\mu(\bB(p,t))}{t^s},\qquad S(p,t)=\sup_{\tau\ge t}D(p,\tau),\qquad I(p,t)=\int_{\{|x-p|\ge t\}}\frac{\dd\mu(x)}{|x-p|^{s+1}},
+\]
+and for a measure $\nu$ we write $\cE(\nu)=\iint|x-y|^{1-s}\dd\nu(x)\dd\nu(y)$ for its energy. If $\mu$ is $\Lambda$-nice, then $D(p,t)\le S(p,t)\le\Lambda$ and $I(p,t)\le(s+1)S(p,t)/t$ (see \S\ref{sec:prelim}). For $u,v\in\R^d$, $uv^\tp$ is the $d\times d$ matrix with entries $u_jv_k$; $\tr$ is the trace, $\|\cdot\|$ the operator norm and $\Id$ the identity matrix; for a symmetric matrix $\mY$, $\mY\succeq0$ means that $\mY$ is positive semidefinite.
+
+\subsection{Precise form of the question}\label{subsec:precise}
+Let $d\ge3$, $1<s<d-1$, and let $\mu\neq0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform. Consider the following statements, in which the constants may depend on $\mu$:
+\begin{itemize}
+\item[(Q$_s$)] $\liminf_{R\to\infty}R^{-s}\mu(B(0,R))>0$;
+\item[(Q$_{\rm JN}$)] there are $a>s/2$ and $c>0$ such that $\mu(B(0,R))\ge cR^a$ for all large $R$;
+\item[(P)] there are $a>0$ and $c>0$ such that $\mu(B(0,R))\ge cR^a$ for all large $R$;
+\item[(P$'$)] there is $a>0$ such that $\limsup_{R\to\infty}R^{-a}\mu(B(0,R))>0$.
+\end{itemize}
+Question~10.4 asks whether (Q$_{\rm JN}$) holds for every such $\mu$; indeed (Q$_{\rm JN}$) is equivalent to the existence of $\eps>0$ with $\mu(B(0,R))\ge R^{s/2+\eps}$ for all large $R$. The case $\eps=\frac s2$ reads $\mu(B(0,R))\ge R^s$; since $c\mu$ is a $c\Lambda$-nice reflectionless measure whenever $\mu$ is a $\Lambda$-nice one, we read it in the scale-invariant form (Q$_s$). Clearly (Q$_s$)$\Rightarrow$(Q$_{\rm JN}$)$\Rightarrow$(P)$\Rightarrow$(P$'$), and the centre $0$ may be replaced by any point, since $B(p,R)\subset B(0,R+|p|)$. For integer $s$ the measures $c\mathcal H^s|_L$, $L$ an $s$-plane, are nice and reflectionless \cite[\S1.1, p.~2]{JN2}, and they satisfy $\mu(B(0,R))\asymp R^s$; so the exponent $s$ in (Q$_s$) cannot be increased. As far as we know, none of the statements (P$'$), (P), (Q$_{\rm JN}$), (Q$_s$) has been proved for any $s\in(1,d-1)$; what is known is that $\mu(\R^d)=\infty$ (Lemma~\ref{lem:infinite}).
+
+\subsection{Results}\label{subsec:results}
+Throughout this subsection $1\le s<d$ and $\mu$ is a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform. If $\mu(B(0,R))$ grew slower than every power of $R$, then for many scales the annuli $\bB(p,\lambda\rho)\setminus\bB(p,\rho)$ would carry only a small fraction of the mass of the balls $\bB(p,\rho)$ that they surround. We therefore study balls surrounded by empty or light annuli. We say that $\mu$ has a \emph{gap} around $p\in\R^d$ between the radii $\rho_1<\rho_2$ if
+\begin{equation}\label{eq:gap}
+\supp\mu\cap\{x\in\R^d:\rho_1<|x-p|<\rho_2\}=\emptyset .
+\end{equation}
+
+\begin{propL}{A}[matrix virial identity]\label{prop:A}
+Let $1\le s<d$, let $\mu$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform, and let $p\in\R^d$ and $\rho_2\ge2\rho_1>0$ satisfy \eqref{eq:gap}. Put $C=\bB(p,\rho_1)$, $\mu_C=\mu|_C$ and $\mu_\far=\mu|_{\{|x-p|\ge\rho_2\}}$, assume that $\mu(C)>0$, and let $m=\mu(C)^{-1}\int_Cy\dd\mu(y)$ be the barycentre of $\mu_C$. Then for $y\in C$ the integral
+\[
+G(y)=\int\bigl[K(y-x)-K(m-x)\bigr]\dd\mu_\far(x)
+\]
+converges absolutely, and
+\begin{equation}\label{eq:virial}
+\mE=-2\mN,\qquad\text{where}\quad\mE=\iint_{C\times C}\frac{(x-y)(x-y)^\tp}{|x-y|^{s+1}}\dd\mu(x)\dd\mu(y),\quad \mN=\int_CG(y)(y-m)^\tp\dd\mu(y).
+\end{equation}
+In particular $\mN$ is symmetric and $\cE(\mu_C)=\tr\mE=-2\int_CG(y)\cdot(y-m)\dd\mu(y)$.
+\end{propL}
+
+The matrix $\mE$ is the energy tensor of $\mu_C$, and $\tr\mE=\cE(\mu_C)$. The far mass enters only through the differences $G(y)$, that is, through its tidal field. Taking traces and estimating $G$ gives:
+
+\begin{thmL}{B}[isolated clusters are light]\label{thm:B}
+Let $1\le s<d$, let $\mu$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform, and let $p\in\R^d$ and $\rho_2\ge2\rho_1>0$ satisfy \eqref{eq:gap}. Then
+\[
+\mu(\bB(p,\rho_1))\le s2^{2s+1}\rho_1^{s+1}I(p,\rho_2)\le c_4\,\frac{\rho_1^{s+1}}{\rho_2}\,S(p,\rho_2)\le c_4\Lambda\,\frac{\rho_1^{s+1}}{\rho_2},\qquad c_4=c_4(s):=s(s+1)2^{2s+1}.
+\]
+Equivalently, $D(p,\rho_1)\le c_4(\rho_1/\rho_2)S(p,\rho_2)$.
+\end{thmL}
+
+Thus the density of an isolated cluster is smaller, by the factor $c_4\rho_1/\rho_2$, than the largest density of $\mu$ around $p$ at scales $t\ge\rho_2$. Linearizing $G$ at $m$ and testing \eqref{eq:virial} against suitable positive semidefinite matrices, one finds that an isolated cluster is also nearly flat:
+
+\begin{thmL}{C}[isolated clusters are nearly flat]\label{thm:C}
+Under the hypotheses of Proposition~\ref{prop:A}, let $\lambda_1\ge\lambda_2\ge\dots\ge\lambda_d\ge0$ be the eigenvalues of $\mM=\int_C(y-m)(y-m)^\tp\dd\mu(y)$. For every integer $k$ with $s+1<k\le d$,
+\[
+\lambda_k\le c_5(s,k)\,\frac{\rho_1}{\rho_2}\,\rho_1^2\,\mu(C),\qquad c_5(s,k):=\frac{s(s+1)2^{s+2}(3/2)^{s+1}}{k-s-1}.
+\]
+Consequently, if $s<d-1$ and $W$ is the span of orthonormal eigenvectors of $\mM$ belonging to $\lambda_1,\dots,\lambda_{\lfloor s\rfloor+1}$, then
+\[
+\int_C\dist(y,m+W)^2\dd\mu(y)\le(d-\lfloor s\rfloor-1)\,c_5(s,\lfloor s\rfloor+2)\,\frac{\rho_1}{\rho_2}\,\rho_1^2\,\mu(C),
+\]
+whereas $\int_C|y-m|^2\dd\mu(y)\le\rho_1^2\mu(C)$.
+\end{thmL}
+
+The proof rests on the inequality $\tr(\mP\,DK(w))\ge(k-s-1)|w|^{-s-1}$ for orthogonal projections $\mP$ of rank $k$: on average, the far mass pushes a cluster apart in every direction, and it can hold it together in at most $\lfloor s\rfloor+1$ directions. Theorem~\ref{thm:B} has two immediate consequences.
+
+\begin{corL}{D}[empty annuli and lacunary shells]\label{cor:D}
+Let $1\le s<d$, let $\mu$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform, and let $c_4$ be as in Theorem~\ref{thm:B}.
+\begin{enumerate}
+\item[(i)] Let $p\in\R^d$, $\rho>0$ and $\Gamma\ge2$, and suppose that $\mu(\bB(p,\rho))>0$ and that $t\mapsto\mu(\bB(p,t))$ is constant on $[\rho,\Gamma\rho)$. Then $S(p,\Gamma\rho)\ge(\Gamma/c_4)D(p,\rho)$; in particular $\Gamma\le c_4\Lambda/D(p,\rho)$.
+\item[(ii)] Let $\beta\ge1$ and $\Theta>c_4\beta^s$. Suppose that there are $p\in\R^d$ and radii $0\le a_1\le b_1<a_2\le b_2<a_3\le\cdots$ with $b_k\to\infty$, such that $b_k\le\beta a_k$ for $k\ge2$, $a_{k+1}\ge\Theta b_k$ for $k\ge1$, and
+\[
+\supp\mu\subset\bigcup_{k\ge1}\{x\in\R^d:a_k\le|x-p|\le b_k\}.
+\]
+Then $\mu=0$.
+\end{enumerate}
+\end{corL}
+
+Part (ii) is not a consequence of growth considerations alone: for $s\le d-1$ and $\Theta\ge3$, sums of surface measures on the spheres $\partial B(p,\Theta^k)$ are nice and can have any growth rate (Example~\ref{ex:shells}); by Corollary~\ref{cor:D}(ii) none of them is reflectionless when $\Theta>c_4$.
+
+\emph{Light annuli.} If the annulus is not empty, the coordinate functions must be cut off, and the cross energy between the inner ball and the annulus enters as an error term (Proposition~\ref{prop:cutoff}). The most useful consequence is Corollary~\ref{cor:S1}: if $\rho_2\ge8\rho$, $D=D(p,\rho)>0$ and
+\begin{equation}\label{eq:intro-light}
+\mu\bigl(\bB(p,\rho_2/2)\setminus\bB(p,\rho)\bigr)\le\eta_0\,\mu(\bB(p,\rho)),\qquad\eta_0=\frac{2^{-s}}{9(s\Lambda/D+3)}\ \Bigl(\ge\frac{2^{-s}D}{9(s+3)\Lambda}\Bigr),
+\end{equation}
+then $D(p,\rho)\le c_7(\rho/\rho_2)S(p,\rho_2/2)$ with $c_7=s(s+1)2^{2s+6}$. Thus the conclusion of Theorem~\ref{thm:B} survives a light annulus, but the admissible fraction $\eta_0$ is proportional to the relative density $D/\Lambda$ of the inner ball, which is small exactly when the growth is slow. We do not know whether it can be replaced by a constant, that is, whether the following \emph{light annulus lemma} holds:
+\begin{itemize}
+\item[\LAL] There are $\eta\in(0,1]$ and $C_*<\infty$, depending only on $d$, $s$ and $\Lambda$, such that for every $\Lambda$-nice reflectionless measure $\mu$ for the $s$-Riesz transform, every $p\in\R^d$, every $\rho>0$ and every $\lambda\ge8$,
+\[
+\mu\bigl(\bB(p,\lambda\rho/2)\setminus\bB(p,\rho)\bigr)\le\eta\,\mu(\bB(p,\rho))\quad\Longrightarrow\quad D(p,\rho)\le\frac{C_*}{\lambda}\,S(p,\lambda\rho/2).
+\]
+\end{itemize}
+The implication holds for empty annuli (with $\eta=0$ and $C_*=2c_4$, by Theorem~\ref{thm:B}), and with $\eta$ replaced by $\eta_0$ (with $C_*=c_7$, by Corollary~\ref{cor:S1}); see Remark~\ref{rem:LALknown}. Whether \LAL\ holds is Problem~\ref{prob:LAL}. It would give power growth along a sequence of radii, with a small exponent:
+
+\begin{thmL}{E}[conditional growth along a sequence]\label{thm:E}
+Let $1\le s<d$. Assume that \LAL\ holds with constants $\eta$ and $C_*$, fix $\lambda\ge8$ with $\lambda>C_*$, and put $a_0=\log(1+\eta)/\log(\lambda/2)\in(0,\frac12]$. Let $\mu\neq0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform, and let $p\in\R^d$ and $\rho_0>0$ be such that $\mu(\bB(p,\rho_0))>0$. Then there are radii $t_i\to\infty$ such that
+\[
+\mu(\bB(p,t_i))\ge(t_i/\rho_0)^{a_0}\,\mu(\bB(p,\rho_0))\qquad\text{for all }i.
+\]
+In particular $\limsup_{R\to\infty}R^{-a_0}\mu(B(0,R))>0$.
+\end{thmL}
+
+Even under \LAL, Theorem~\ref{thm:E} gives only (P$'$), with an exponent $a_0\le\frac12<\frac s2$; it gives neither the exponent of Question~10.4 nor a bound for all large $R$.
+
+\subsection{Method and relation to earlier work}\label{subsec:method}
+All proofs use one mechanism, that of \cite[Proposition~10.2]{JN2}: the reflectionless property is tested against coordinate functions, and the identity $(x-y)\cdot K(x-y)=|x-y|^{1-s}$ turns the result into an energy identity. For a reflectionless measure with finite energy, Jaye and Nazarov use the test function $x_j$ (justified through \cite[Lemma~10.1]{JN2} and an approximation) and obtain, for every $j$, the vector identity $\iint(x_j-y_j)(x-y)|x-y|^{-s-1}\dd\mu(x)\dd\mu(y)=0$; its $j$-th component, summed over $j$, gives $\cE(\mu)=0$, hence $\mu=0$ \cite[p.~28]{JN2}. These vector identities are the columns of the matrix identity $\mE=0$. A nice measure has infinite energy unless it is zero, and the coordinate functions cannot be used globally. A gap \eqref{eq:gap} allows us to localize them: the functions $(x-m)_k\theta(x)$, with $\theta$ a cut-off equal to $1$ on $C$ and vanishing near $\{|x-p|\ge\rho_2\}$, are admissible test functions which coincide with $(x-m)_k\mathbf 1_C$ on $\supp\mu$. Proposition~\ref{prop:A} is the outcome. The tidal field $G$ is of order $\rho_1I(p,\rho_2)\lesssim\rho_1\Lambda/\rho_2$ on $C$, while the self-energy of $\mu_C$ is at least $(2\rho_1)^{1-s}\mu(C)^2$; this gives Theorem~\ref{thm:B}. For Theorem~\ref{thm:C} we linearize $G$ at $m$; the inequality for $\tr(\mP\,DK(w))$ quoted above is a rank-$k$ version of the positivity of $\operatorname{div}K(w)=(d-s-1)|w|^{-s-1}$ for $s<d-1$, which is also used in \cite[Lemma~9.3]{JN2}.
+
+Concerning credits: Lemma~\ref{lem:infinite} ($\mu(\R^d)=\infty$ for $\mu\neq0$) is known; it follows at once from \cite[Proposition~10.2]{JN2}, and Jaye and Nazarov state in \cite[\S1.3, p.~5]{JN2} that such measures have infinite energy. The trace identity $\cE(\mu)=0$ for reflectionless measures with finite energy is \cite[Proposition~10.2]{JN2} (more precisely, its proof), and the full matrix version follows from the same argument. Proposition~\ref{prop:A}, which concerns nice measures with a gap and a far field and needs no energy assumption, Theorems~\ref{thm:B} and~\ref{thm:C} and Corollary~\ref{cor:D} are new as far as we can tell; they are short derivations from the virial mechanism of \cite[\S10]{JN2}. Lemmas~\ref{lem:diffuse} and~\ref{lem:split}, Proposition~\ref{prop:cutoff} and its corollaries, and Theorem~\ref{thm:E} are routine. The closest related work we found is the recent preprint \cite{CLL}. Its Theorem~1.1 states that, for an integer $n$, a reflectionless measure for the $n$-dimensional Riesz transform that satisfies $\mu(B(x,r))\le A_0r^n$, a lower bound $\mu(B(O,r))\ge a_0r^n$ for large $r$, and a finiteness condition on the energy in the directions orthogonal to an $n$-plane $P$, is supported in a translate of $P$; according to \cite{CLL}, its proof uses the coordinate tests and cut-off functions of \cite[\S10]{JN2}. That theorem assumes a lower bound of the kind asked for in Question~10.4 rather than proving one; we have not checked its proof and do not use it. We found no work on Question~10.4 itself or on lower bounds for the growth of reflectionless measures.
+
+\subsection{Scope}\label{subsec:scope}
+This paper does not answer Question~10.4, which remains open. It proves no lower bound for $\mu(B(0,R))$ beyond $\mu(B(0,R))\to\infty$ (Lemma~\ref{lem:infinite}): neither for all large $R$ nor along a sequence of radii, and for no exponent $a>0$; that is, none of the statements of \S\ref{subsec:precise} is proved. What is proved unconditionally concerns configurations with empty annuli (Proposition~\ref{prop:A}, Theorems~\ref{thm:B} and~\ref{thm:C}, Corollary~\ref{cor:D}) or light annuli (Proposition~\ref{prop:cutoff} and Corollaries~\ref{cor:weak}, \ref{cor:diffuse} and~\ref{cor:S1}). Theorem~\ref{thm:E} is conditional on \LAL, which we do not prove; even under \LAL\ it gives growth only along a sequence of radii and only with an exponent $a_0\le\frac12<\frac s2$. Section~\ref{sec:open} describes what is missing. The numerical computations mentioned in \S\ref{subsec:numerics} are evidence only; no proof uses them.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects kernel and measure estimates and two elementary lemmas. Section~\ref{sec:virial} proves a splitting formula for the pairing and Proposition~\ref{prop:A}. Theorems~\ref{thm:B} and~\ref{thm:C} are proved in Sections~\ref{sec:light} and~\ref{sec:flat}, and Corollary~\ref{cor:D} in Section~\ref{sec:lacunary}. Light annuli are treated in Section~\ref{sec:annuli} and Theorem~\ref{thm:E} in Section~\ref{sec:conditional}. Section~\ref{sec:open} lists open problems and describes the numerical checks.
+
+\section{Preliminaries}\label{sec:prelim}
+
+In \S\S\ref{sec:prelim}--\ref{sec:conditional}, $d\ge2$, $1\le s<d$, and $\mu$ is a $\Lambda$-nice measure; the reflectionless property is assumed only where stated. For $w\neq0$ we write $\hat w=w/|w|$, and $[a,b]$ denotes the segment between $a,b\in\R^d$. Since $\mu(\bB(x,r))=\lim_{r'\downarrow r}\mu(B(x,r'))\le\Lambda r^s$, closed balls satisfy the same bound; in particular $\mu$ has no atoms, $\mu\times\mu$ vanishes on the diagonal, and $D(p,t)\le S(p,t)\le\Lambda$. Moreover $\mu(\R^d\setminus\supp\mu)=0$, so an open set is $\mu$-null if and only if it does not meet $\supp\mu$.
+
+\subsection{Measure estimates}
+\begin{itemize}
+\item[(M1)] For $x\in\R^d$ and $r>0$, $\int_{B(x,r)}|x-y|^{1-s}\dd\mu(y)\le s\Lambda r$, and the same bound holds for $\bB(x,r)$.
+\item[(M2)] For $p\in\R^d$ and $t>0$, $I(p,t)\le(s+1)S(p,t)/t$ and $\int_{\{|x-p|\ge t\}}|x-p|^{-s-2}\dd\mu(x)\le I(p,t)/t$.
+\item[(M3)] If $y,m\in\bB(p,r)$ and $|x-p|\ge2r$, then $\frac12|x-p|\le|x-w|\le\frac32|x-p|$ for every $w\in[y,m]$, and $|K(x-y)-K(x-m)|\le s2^{s+1}|x-p|^{-s-1}|y-m|$.
+\end{itemize}
+
+\begin{proof}
+(M1) For $s=1$ the integral is $\mu(B(x,r))\le\Lambda r$. For $s>1$, by the layer cake formula,
+\[
+\int_{B(x,r)}\frac{\dd\mu(y)}{|x-y|^{s-1}}\le r^{1-s}\mu(B(x,r))+\int_{r^{1-s}}^\infty\mu\bigl(B(x,u^{-1/(s-1)})\bigr)\dd u\le\Lambda r+\Lambda\int_{r^{1-s}}^\infty u^{-\frac{s}{s-1}}\dd u=s\Lambda r .
+\]
+The bound for $\bB(x,r)$ follows by letting $r'\downarrow r$ in the bound for $B(x,r')$.
+
+(M2) For $|x-p|\ge t$ we have $|x-p|^{-s-1}=(s+1)\int_t^\infty\mathbf 1_{\{\tau>|x-p|\}}\tau^{-s-2}\dd\tau$. By Tonelli's theorem,
+\[
+I(p,t)\le(s+1)\int_t^\infty\tau^{-s-2}\mu(\bB(p,\tau))\dd\tau=(s+1)\int_t^\infty\frac{D(p,\tau)}{\tau^2}\dd\tau\le\frac{(s+1)S(p,t)}{t}.
+\]
+The second bound follows from $|x-p|^{-s-2}\le t^{-1}|x-p|^{-s-1}$ for $|x-p|\ge t$.
+
+(M3) For $w\in[y,m]\subset\bB(p,r)$ we have $|x-w|\ge|x-p|-r\ge\frac12|x-p|$ and $|x-w|\le|x-p|+r\le\frac32|x-p|$. By (K1) below, $\|DK(x-w)\|=s|x-w|^{-s-1}\le s2^{s+1}|x-p|^{-s-1}$ on the segment, and the mean value inequality gives the last claim.
+\end{proof}
+
+\subsection{Kernel estimates}
+\begin{itemize}
+\item[(K1)] $DK(w)=|w|^{-s-1}\bigl(\Id-(s+1)\hat w\hat w^\tp\bigr)$. Its eigenvalues are $|w|^{-s-1}$ on $\hat w^\perp$ and $-s|w|^{-s-1}$ on $\R\hat w$; hence $\|DK(w)\|=s|w|^{-s-1}$.
+\item[(K2)] $|D^2K(w)[h,h]|\le s(s+1)|w|^{-s-2}|h|^2$. Consequently, if $|w|\ge r_0>0$ for every $w\in[a,b]$, then $|K(a)-K(b)-DK(b)(a-b)|\le\frac12s(s+1)r_0^{-s-2}|a-b|^2$.
+\item[(K3)] If $\mP$ is the orthogonal projection onto a $k$-dimensional subspace of $\R^d$, then $\tr(\mP\,DK(w))=|w|^{-s-1}\bigl(k-(s+1)|\mP\hat w|^2\bigr)\ge(k-s-1)|w|^{-s-1}$.
+\item[(K4)] $(x-y)\cdot K(x-y)=|x-y|^{1-s}$.
+\end{itemize}
+
+\begin{proof}
+(K1) follows from $\partial_jK_i(w)=\delta_{ij}|w|^{-s-1}-(s+1)w_iw_j|w|^{-s-3}$, and $\|DK(w)\|=s|w|^{-s-1}$ because $s\ge1$. (K3) follows from (K1), $\tr\mP=k$ and $\tr(\mP\hat w\hat w^\tp)=|\mP\hat w|^2\le1$, and (K4) is immediate. For (K2), differentiating (K1) gives
+\[
+D^2K(w)[h,h]=-(s+1)|w|^{-s-3}\Bigl(2(w\cdot h)h+|h|^2w-(s+3)\frac{(w\cdot h)^2}{|w|^2}w\Bigr).
+\]
+By homogeneity we may assume $|h|=1$ and write $h=c\hat w+\sqrt{1-c^2}\,v$ with $v\perp\hat w$, $|v|=1$, $c\in[-1,1]$. The vector in parentheses equals $|w|\bigl[(1-(s+1)c^2)\hat w+2c\sqrt{1-c^2}\,v\bigr]$, whose squared length is $|w|^2\phi(c^2)$ with
+\[
+\phi(t)=(1-(s+1)t)^2+4t(1-t)=1+2(1-s)t+(s+3)(s-1)t^2 .
+\]
+Since $\phi$ is convex on $[0,1]$, $\phi\le\max\{\phi(0),\phi(1)\}=\max\{1,s^2\}=s^2$. Hence $|D^2K(w)[h,h]|\le s(s+1)|w|^{-s-2}$. The second statement follows from Taylor's formula $K(a)-K(b)-DK(b)(a-b)=\int_0^1(1-t)D^2K(b+t(a-b))[a-b,a-b]\dd t$.
+\end{proof}
+
+\subsection{Two lemmas}
+
+\begin{lemma}[uniform diffuseness]\label{lem:diffuse}
+Let $\mu$ be $\Lambda$-nice. For every $R>0$ with $\mu(B(0,R))>0$ and every $\delta>0$,
+\[
+\frac{1}{\mu(B(0,R))}\iint_{\substack{x,y\in B(0,R):\\|x-y|<\delta R}}\frac{\dd\mu(y)\dd\mu(x)}{R\,|x-y|^{s-1}}\le s\Lambda\delta .
+\]
+In particular, for every $\eps>0$ the left side is less than $\eps$ for $\delta=\eps/(2s\Lambda)$ and every such $R$.
+\end{lemma}
+
+\begin{proof}
+By (M1), $\int_{B(x,\delta R)}|x-y|^{1-s}\dd\mu(y)\le s\Lambda\delta R$ for every $x$; integrate over $x\in B(0,R)$.
+\end{proof}
+
+\begin{remark}\label{rem:JNlemma}
+Lemma~\ref{lem:diffuse} is the uniform diffuseness at infinity assumed in \cite[Lemma~10.1]{JN2}; it is stated in \cite[p.~25]{JN2} that $\Lambda$-reasonable measures have this property. Consequently, if $\mu$ is $\Lambda$-nice and reflectionless and satisfies
+\begin{equation}\label{eq:JN101}
+\int_{\R^d}\frac{\dd\mu(x)}{(1+|x|)^s}<\infty,
+\end{equation}
+which is \cite[(10.1)]{JN2}, then \cite[Lemma~10.1]{JN2} gives $\langle\cR(\varphi\mu),1\rangle_\mu=0$ for every $\varphi\in\Lipo$, without a mean-zero condition. Here, following \cite[p.~25]{JN2},
+\[
+\langle\cR(\varphi\mu),1\rangle_\mu=\langle\cR(\varphi\mu),\psi\rangle_\mu+\int\varphi(y)\int K(x-y)\bigl(1-\psi(x)\bigr)\dd\mu(x)\dd\mu(y)
+\]
+for any $\psi\in\Lipo$ that is identically one on $\supp\varphi$. Condition \eqref{eq:JN101} holds, for example, if $\mu(B(0,R))=O(R^a)$ for some $a<s$. We use this only in Remark~\ref{rem:firstmoment}.
+\end{remark}
+
+\begin{lemma}[infinite mass]\label{lem:infinite}
+If $\mu$ is a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform and $\mu\neq0$, then $\mu(\R^d)=\infty$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $\mu(\R^d)<\infty$. By (M1) with $r=1$, and since $|x-y|^{1-s}\le1$ for $|x-y|\ge1$,
+\[
+\cE(\mu)\le\int\Bigl(s\Lambda+\mu(\R^d)\Bigr)\dd\mu(x)=\bigl(s\Lambda+\mu(\R^d)\bigr)\mu(\R^d)<\infty .
+\]
+By \cite[Proposition~10.2]{JN2}, $\mu=0$.
+\end{proof}
+
+\section{The splitting formula and the virial identity}\label{sec:virial}
+
+\begin{lemma}[splitting formula]\label{lem:split}
+Let $\mu$ be $\Lambda$-nice, let $f\in\Lipo$ with $\int f\dd\mu=0$, and let $\theta\in\Lipo$ satisfy $0\le\theta\le1$ and $\theta=1$ on an open set $U\supset\supp f$. Put $\Omega=\{\theta=1\}$. Then
+\begin{equation}\label{eq:split}
+\langle\cR(f\mu),1\rangle_\mu=\frac12\iint_{\Omega\times\Omega}K(x-y)\bigl(f(y)-f(x)\bigr)\dd\mu(x)\dd\mu(y)+\int_{\R^d\setminus\Omega}\cR(f\mu)(x)\dd\mu(x),
+\end{equation}
+and both integrals converge absolutely.
+\end{lemma}
+
+\begin{proof}
+Let $\eta_1=\dist(\supp f,\R^d\setminus U)>0$, let $L$ be a Lipschitz constant of $f$, and write $\Omega^c=\R^d\setminus\Omega$. The set $\Omega$ is compact, contains $U$, and $f=0$ on $\Omega^c$. We compute $\langle\cR(f\mu),\theta\rangle_\mu=\iint K(x-y)H_{f,\theta}(x,y)\dd\mu(x)\dd\mu(y)$ separately on the four regions $\Omega\times\Omega$, $\Omega^c\times\Omega$, $\Omega\times\Omega^c$ and $\Omega^c\times\Omega^c$ (the first coordinate is $x$). On $\Omega\times\Omega$ we have $H_{f,\theta}(x,y)=\frac12(f(y)-f(x))$, and this part converges absolutely by (M1), since $|K(x-y)(f(y)-f(x))|\le L|x-y|^{1-s}$. On $\Omega^c\times\Omega^c$ the function $H_{f,\theta}$ vanishes. On $\Omega^c\times\Omega$ we have $H_{f,\theta}(x,y)=\frac12f(y)\theta(x)$, which vanishes unless $y\in\supp f$ and $x\in\supp\theta\setminus U$; then $|x-y|\ge\eta_1$, so the integrand is bounded by $\frac12\|f\|_\infty\eta_1^{-s}$ and supported in the compact set $\supp\theta\times\supp\theta$. The same holds on $\Omega\times\Omega^c$, where $H_{f,\theta}(x,y)=-\frac12\theta(y)f(x)$. Exchanging the names of $x$ and $y$ and using $K(y-x)=-K(x-y)$, one sees that the integrals over $\Omega\times\Omega^c$ and over $\Omega^c\times\Omega$ are equal; since $f=0$ on $\Omega^c$, their sum is
+\[
+\int_{\Omega^c}\theta(x)\int_\Omega K(x-y)f(y)\dd\mu(y)\dd\mu(x)=\int_{\Omega^c}\theta\,\cR(f\mu)\dd\mu .
+\]
+Hence $\langle\cR(f\mu),\theta\rangle_\mu=\frac12\iint_{\Omega\times\Omega}K(x-y)(f(y)-f(x))\dd\mu(x)\dd\mu(y)+\int_{\Omega^c}\theta\,\cR(f\mu)\dd\mu$. As $\theta=1$ on the neighbourhood $U$ of $\supp f$, we may take $\psi=\theta$ in \eqref{eq:pairing}, and as $1-\theta=0$ on $\Omega$, adding $\int(1-\theta)\cR(f\mu)\dd\mu$ gives \eqref{eq:split}, provided that $\cR(f\mu)\in L^1(\mu|_{\Omega^c})$.
+
+To prove the latter, let $r_f=\max\{|y|:y\in\supp f\}$. For $x\in\Omega^c$ we have $|\cR(f\mu)(x)|\le\eta_1^{-s}\|f\|_{L^1(\mu)}$, which takes care of the bounded set $\Omega^c\cap B(0,2r_f+\eta_1)$. If $|x|\ge2r_f+\eta_1$, then $\int f\dd\mu=0$ gives $\cR(f\mu)(x)=\int[K(x-y)-K(x)]f(y)\dd\mu(y)$. For $y\in\supp f$ the segment $[x-y,x]$ stays at distance at least $|x|-r_f\ge|x|/2$ from the origin, so (K1) and the mean value inequality give $|\cR(f\mu)(x)|\le s2^{s+1}|x|^{-s-1}\int|y||f(y)|\dd\mu(y)$, which is $\mu$-integrable on $\{|x|\ge2r_f+\eta_1\}$ by (M2).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:A}]
+Since $C$ is convex, $m\in C$. For $y\in C$ and $|x-p|\ge\rho_2\ge2\rho_1$, (M3) with $r=\rho_1$ gives $|K(y-x)-K(m-x)|\le s2^{s+1}|x-p|^{-s-1}|y-m|$, and $I(p,\rho_2)<\infty$ by (M2); so $G(y)$ converges absolutely.
+
+Let $\eps=(\rho_2-\rho_1)/3$ and
+\[
+\theta_1(x)=\min\Bigl\{1,\max\Bigl\{0,\frac{\rho_1+\eps-|x-p|}{\eps}\Bigr\}\Bigr\},\qquad\theta_2(x)=\min\Bigl\{1,\max\Bigl\{0,\frac{\rho_2-|x-p|}{\eps}\Bigr\}\Bigr\}.
+\]
+Then $\theta_1,\theta_2\in\Lipo$, $\theta_1=1$ on $C$, $\supp\theta_1\subset\bB(p,\rho_1+\eps)$, $\{\theta_2=1\}=\bB(p,\rho_1+2\eps)$, and $\theta_2=0$ outside $B(p,\rho_2)$. By \eqref{eq:gap}, $\mu$-almost every point lies in $C$ or in $\{|x-p|\ge\rho_2\}$, so $\theta_1=\theta_2=\mathbf 1_C$ $\mu$-almost everywhere. For $k=1,\dots,d$ let $f_k(x)=(x_k-m_k)\theta_1(x)$. Then $f_k\in\Lipo$ and $\int f_k\dd\mu=\int_C(x-m)_k\dd\mu(x)=0$. We apply Lemma~\ref{lem:split} with $f=f_k$, $\theta=\theta_2$ and $U=B(p,\rho_1+2\eps)$; then $\Omega=\bB(p,\rho_1+2\eps)$, $\mu|_\Omega=\mu_C$ and $\mu|_{\R^d\setminus\Omega}=\mu_\far$. The $j$-th component of the first term in \eqref{eq:split} is
+\[
+\frac12\iint_{C\times C}K_j(x-y)(y_k-x_k)\dd\mu(x)\dd\mu(y)=-\frac12\mE_{jk}.
+\]
+In the second term, $\cR(f_k\mu)(x)=\int_CK(x-y)(y-m)_k\dd\mu(y)$ for $|x-p|\ge\rho_2$, and since $\int_C(y-m)_k\dd\mu(y)=0$ we may replace $K(x-y)$ by $K(x-y)-K(x-m)=-[K(y-x)-K(m-x)]$. The resulting integrand is bounded by $s2^{s+1}|x-p|^{-s-1}|y-m|^2\le s2^{s+3}\rho_1^2|x-p|^{-s-1}$, which is integrable with respect to $\mu_\far\times\mu_C$ by (M2). By Fubini's theorem the $j$-th component of the second term equals $-\int_CG_j(y)(y-m)_k\dd\mu(y)=-\mN_{jk}$. Since $\mu$ is reflectionless, $0=-\frac12\mE_{jk}-\mN_{jk}$ for all $j,k$. Finally $\tr\mE=\cE(\mu_C)$, because $|x-y|^2|x-y|^{-s-1}=|x-y|^{1-s}$.
+\end{proof}
+
+\begin{remark}\label{rem:virial}
+(a) Only the conditions $\langle\cR(f_k\mu),1\rangle_\mu=0$, $k=1,\dots,d$, were used. For a $\Lambda$-nice measure $\mu$ satisfying \eqref{eq:gap} that is not assumed to be reflectionless, the proof shows that the $j$-th component of $\langle\cR(f_k\mu),1\rangle_\mu$ equals $-\frac12\mE_{jk}-\mN_{jk}$; this is the form that is checked numerically in \S\ref{subsec:numerics}.
+
+(b) If $\supp\mu$ is bounded, choose $\rho_1$ with $\supp\mu\subset\bB(p,\rho_1)$ and any $\rho_2\ge2\rho_1$. Then $\mu_\far=0$, so $\mN=0$, $\cE(\mu)=\tr\mE=0$ and $\mu=0$. This is the case of compactly supported measures in Lemma~\ref{lem:infinite}, and it is the matrix form of the argument of \cite[Proposition~10.2]{JN2}.
+\end{remark}
+
+\begin{remark}[first moments]\label{rem:firstmoment}
+Under the hypotheses of Proposition~\ref{prop:A}, assume in addition \eqref{eq:JN101}. Then the far field $\cR(\mu_\far)(y)=\int K(y-x)\dd\mu_\far(x)$ converges absolutely for $y\in C$, and
+\[
+\int_C\cR(\mu_\far)(y)\dd\mu(y)=0 ,
+\]
+that is, the far mass exerts no net force on the cluster. Indeed, by Remark~\ref{rem:JNlemma}, $\langle\cR(\theta_1\mu),1\rangle_\mu=0$, where we take $\psi=\theta_2$ (with $\theta_1,\theta_2$ as in the proof of Proposition~\ref{prop:A}); since $\theta_1=\theta_2=\mathbf 1_C$ $\mu$-almost everywhere, $\langle\cR(\theta_1\mu),\theta_2\rangle_\mu=0$, and the remaining term equals $\int_C\int K(x-y)\dd\mu_\far(x)\dd\mu(y)=-\int_C\cR(\mu_\far)\dd\mu$. Identities of this kind, which are of first order in the positions, do not involve the scale $\rho_1$, and we do not see how to extract from them information on $\mu(C)$; the virial identity \eqref{eq:virial} is of second order.
+\end{remark}
+
+\section{Isolated clusters are light}\label{sec:light}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Put $C=\bB(p,\rho_1)$ and $I=I(p,\rho_2)$, and assume, as we may, that $\mu(C)>0$. By Proposition~\ref{prop:A}, $\cE(\mu_C)=-2\tr\mN\le2|\tr\mN|$. For $y\in C$, (M3) gives $|G(y)|\le s2^{s+1}I|y-m|$, hence
+\[
+|\tr\mN|\le s2^{s+1}I\int_C|y-m|^2\dd\mu(y)\le s2^{s+1}I\rho_1^2\mu(C),
+\]
+because $\int_C|y-m|^2\dd\mu(y)=\int_C|y-p|^2\dd\mu(y)-\mu(C)|m-p|^2\le\rho_1^2\mu(C)$. On the other hand $|x-y|\le2\rho_1$ for $x,y\in C$ and $s\ge1$, so $\cE(\mu_C)\ge(2\rho_1)^{1-s}\mu(C)^2$. Therefore $(2\rho_1)^{1-s}\mu(C)^2\le s2^{s+2}I\rho_1^2\mu(C)$, that is, $\mu(C)\le s2^{2s+1}\rho_1^{s+1}I$. The remaining inequalities follow from (M2) and $S\le\Lambda$.
+\end{proof}
+
+\begin{remark}\label{rem:B}
+(a) Theorem~\ref{thm:B} improves on the trivial bound $D(p,\rho_1)\le\Lambda$ only when $\rho_2/\rho_1>c_4$; note that $c_4(s)\ge c_4(1)=16$.
+
+(b) If $\mu(C)>0$, the proof shows that $I(p,\rho_2)>0$: a nonzero isolated cluster needs mass beyond the gap. This is Remark~\ref{rem:virial}(b) again.
+\end{remark}
+
+\section{Isolated clusters are nearly flat}\label{sec:flat}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Put $I=I(p,\rho_2)$. By Theorem~\ref{thm:B}, $0<\mu(C)\le s2^{2s+1}\rho_1^{s+1}I$, so $I>0$. For $|x-p|\ge\rho_2$ and $z\in C$ we have $|z-x|\ge\frac12|x-p|$ and $|m-x|\le\frac32|x-p|$ by (M3). Hence $\|DK(m-x)\|\le s2^{s+1}|x-p|^{-s-1}$ by (K1), and the matrix $\mA=\int DK(m-x)\dd\mu_\far(x)$ is given by an absolutely convergent integral. By (K2), applied to the segment $\{z-x:z\in[m,y]\}$, and by (M2), the function
+\[
+q(y)=G(y)-\mA(y-m)=\int\bigl[K(y-x)-K(m-x)-DK(m-x)(y-m)\bigr]\dd\mu_\far(x)
+\]
+satisfies, for $y\in C$,
+\[
+|q(y)|\le\frac12s(s+1)2^{s+2}|y-m|^2\int\frac{\dd\mu_\far(x)}{|x-p|^{s+2}}\le s(s+1)2^{s+1}\frac{I}{\rho_2}|y-m|^2 .
+\]
+Thus $\mN=\mA\mM+\mQ$ with $\mQ=\int_Cq(y)(y-m)^\tp\dd\mu(y)$.
+
+Let $e_1,\dots,e_d$ be an orthonormal basis with $\mM e_i=\lambda_ie_i$, fix an integer $k$ with $s+1<k\le d$, and assume that $\lambda_k>0$ (otherwise there is nothing to prove). Put
+\[
+\mY=\sum_{i\le k}\lambda_i^{-1}e_ie_i^\tp,\qquad\mP=\sum_{i\le k}e_ie_i^\tp .
+\]
+Then $\mY\succeq0$, $\|\mY\|=\lambda_k^{-1}$ and $\mM\mY=\mP$. Since $v^\tp\mE v=\iint_{C\times C}(v\cdot(x-y))^2|x-y|^{-s-1}\dd\mu(x)\dd\mu(y)\ge0$, we have $\mE\succeq0$ and hence $\tr(\mY\mE)=\tr(\mY^{1/2}\mE\mY^{1/2})\ge0$. By Proposition~\ref{prop:A}, $\tr(\mY\mN)=-\frac12\tr(\mY\mE)\le0$. As $\tr(\mY\mA\mM)=\tr(\mA\mM\mY)=\tr(\mA\mP)$, we obtain
+\[
+\tr(\mA\mP)=\tr(\mY\mN)-\tr(\mY\mQ)\le|\tr(\mY\mQ)| .
+\]
+By (K3) and $|m-x|\le\frac32|x-p|$,
+\[
+\tr(\mA\mP)=\int\tr\bigl(\mP\,DK(m-x)\bigr)\dd\mu_\far(x)\ge(k-s-1)\int\frac{\dd\mu_\far(x)}{|m-x|^{s+1}}\ge(k-s-1)\Bigl(\frac23\Bigr)^{s+1}I .
+\]
+On the other hand, using $|y-m|\le2\rho_1$ and $\int_C|y-m|^2\dd\mu(y)\le\rho_1^2\mu(C)$,
+\[
+|\tr(\mY\mQ)|=\Bigl|\int_C(y-m)^\tp\mY q(y)\dd\mu(y)\Bigr|\le\frac{1}{\lambda_k}\int_C|y-m||q(y)|\dd\mu(y)\le\frac{s(s+1)2^{s+2}}{\lambda_k}\,\frac{I}{\rho_2}\,\rho_1^3\mu(C).
+\]
+Combining the last three displays and dividing by $I>0$ gives $\lambda_k\le c_5(s,k)(\rho_1/\rho_2)\rho_1^2\mu(C)$. For the second statement, let $r=\lfloor s\rfloor+1$; then $\dist(y,m+W)^2=\sum_{i>r}((y-m)\cdot e_i)^2$, so $\int_C\dist(y,m+W)^2\dd\mu=\sum_{i>r}\lambda_i\le(d-r)\lambda_{r+1}$, and $k=r+1$ satisfies $s+1<k\le d$ because $s<d-1$.
+\end{proof}
+
+\begin{remark}[a quadratic variant]\label{rem:quadratic}
+Estimating $\tr(\mY\mQ)$ by the Cauchy--Schwarz inequality instead, first in the inner product defined by $\mY\succeq0$ and then in $L^2(\mu_C)$, and using $\tr(\mY\mM)=\tr\mP=k$ and $\int_C|y-m|^4\dd\mu\le4\rho_1^4\mu(C)$, one gets
+\[
+|\tr(\mY\mQ)|\le\Bigl(\int_C(y-m)^\tp\mY(y-m)\dd\mu\Bigr)^{1/2}\Bigl(\int_Cq^\tp\mY q\dd\mu\Bigr)^{1/2}\le\sqrt k\,\lambda_k^{-1/2}s(s+1)2^{s+2}\frac{I}{\rho_2}\rho_1^2\mu(C)^{1/2},
+\]
+and therefore $\lambda_k\le k\,c_5(s,k)^2(\rho_1/\rho_2)^2\rho_1^2\mu(C)$. This is better than Theorem~\ref{thm:C} when $\rho_2/\rho_1>k\,c_5(s,k)$.
+\end{remark}
+
+\begin{remark}\label{rem:flatdim}
+(a) For $k=d$, (K3) is the identity $\operatorname{div}K(w)=(d-s-1)|w|^{-s-1}$, and the proof of Theorem~\ref{thm:C} with $k=d$ gives $\lambda_d\le c_5(s,d)(\rho_1/\rho_2)\rho_1^2\mu(C)$ for every $s<d-1$.
+
+(b) A $\Lambda$-nice measure gives no mass to affine planes of dimension less than $s$. For non-integer $s$ the dimension $\lfloor s\rfloor+1=\lceil s\rceil$ in Theorem~\ref{thm:C} is therefore the smallest dimension of a plane that can carry mass. We do not know whether $\lfloor s\rfloor+1$ can be replaced by $s$ when $s$ is an integer.
+\end{remark}
+
+\section{Empty annuli and lacunary shells}\label{sec:lacunary}
+
+\begin{proof}[Proof of Corollary~\ref{cor:D}]
+(i) The function $t\mapsto\mu(\bB(p,t))$ is constant on $[\rho,\Gamma\rho)$ if and only if the open annulus $\{\rho<|x-p|<\Gamma\rho\}$ is $\mu$-null, that is, if and only if \eqref{eq:gap} holds with $\rho_1=\rho$ and $\rho_2=\Gamma\rho\ge2\rho$. Theorem~\ref{thm:B} gives $D(p,\rho)\le c_4\Gamma^{-1}S(p,\Gamma\rho)$, and $S\le\Lambda$.
+
+(ii) Note that $\Theta>c_4\ge16$, and that $b_k\ge a_k>b_{k-1}\ge0$ for $k\ge2$. For $k\ge2$ put $D_k=D(p,b_k)$. The annulus $\{b_k<|x-p|<a_{k+1}\}$ does not meet $\supp\mu$, and $a_{k+1}\ge\Theta b_k\ge2b_k$, so Theorem~\ref{thm:B} gives
+\[
+D_k\le c_4\frac{b_k}{a_{k+1}}S(p,a_{k+1})\le\frac{c_4}{\Theta}S(p,a_{k+1}).
+\]
+Let $t\ge a_{k+1}$. If $t\in[a_j,b_j]$ for some $j\ge k+1$, then $D(p,t)\le\mu(\bB(p,b_j))/a_j^s\le\beta^sD_j$. If $t\in(b_j,a_{j+1})$ for some $j\ge k+1$, then $\mu(\bB(p,t))=\mu(\bB(p,b_j))$ and $D(p,t)<D_j$. Hence $S(p,a_{k+1})\le\beta^s\sup_{j>k}D_j$, and
+\[
+D_k\le q\sup_{j>k}D_j\quad(k\ge2),\qquad q=\frac{c_4\beta^s}{\Theta}<1 .
+\]
+For $k\ge2$ let $\sigma_k=\sup_{j\ge k}D_j\le\Lambda$. For every $j\ge k$ we have $D_j\le q\sigma_{j+1}\le q\sigma_k$, so $\sigma_k\le q\sigma_k$ and $\sigma_k=0$. Thus $\mu(\bB(p,b_k))=0$ for all $k\ge2$, and $\mu=0$ because $b_k\to\infty$.
+\end{proof}
+
+\begin{example}[lacunary spheres]\label{ex:shells}
+Let $1\le s\le d-1$, $\Theta\ge3$ and $p\in\R^d$, let $\sigma_k$ be the normalized surface measure on the sphere $\partial B(p,\Theta^k)$, and let $\mu=\sum_{k\ge1}m_k\sigma_k$ with $0<m_k\le\Theta^{ks}$. Then $\mu$ is $\Lambda$-nice with $\Lambda=c_d+(1-\Theta^{-s})^{-1}$, where $c_d$ is such that $\sigma(B(x,r))\le c_d(r/\varrho)^{d-1}$ for the normalized surface measure $\sigma$ on any sphere of radius $\varrho\ge r$. Indeed, let $B=B(x,r)$. The spheres of radius $\Theta^k\le r$ contribute at most $\sum_{\Theta^k\le r}\Theta^{ks}\le r^s/(1-\Theta^{-s})$. Two spheres of radii $\Theta^l>\Theta^k>r$ are at distance $\Theta^l-\Theta^k\ge\frac23\Theta^l>2r$, so at most one sphere of radius $\Theta^k>r$ meets $B$, and it contributes at most $\Theta^{ks}c_d(r/\Theta^k)^{d-1}\le c_dr^s$ because $s\le d-1$. Choosing $m_k=\Theta^{ka}$ with $0<a\le s$, or $m_k=k$, one obtains nice measures with $\mu(B(p,R))\asymp R^a$, or with logarithmic growth. By Corollary~\ref{cor:D}(ii) with $a_k=b_k=\Theta^k$ and $\beta=1$, none of them is reflectionless for the $s$-Riesz transform if $\Theta>c_4$.
+\end{example}
+
+\section{Light annuli}\label{sec:annuli}
+
+\begin{proposition}[virial inequality with a cut-off]\label{prop:cutoff}
+Let $\mu$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform, and let $p\in\R^d$, $\rho>0$ and $\rho_2\ge8\rho$ be such that $\mu(\bB(p,\rho))>0$. Let
+\[
+\psi(x)=\min\Bigl\{1,\max\Bigl\{0,2-\frac{|x-p|}{\rho}\Bigr\}\Bigr\},\qquad m=\frac{\int x\psi(x)\dd\mu(x)}{\int\psi\dd\mu},\qquad F(y)=(y-m)\psi(y),
+\]
+and $\Omega=\bB(p,\rho_2/2)$. Then
+\begin{multline}\label{eq:cutoff-id}
+\frac14\iint_{\Omega\times\Omega}\frac{\psi(x)+\psi(y)}{|x-y|^{s-1}}\dd\mu(x)\dd\mu(y)+\frac14\iint_{\Omega\times\Omega}\frac{\bigl(|x-m|^2-|y-m|^2\bigr)\bigl(\psi(x)-\psi(y)\bigr)}{|x-y|^{s+1}}\dd\mu(x)\dd\mu(y)\\
+=\int_{\{|x-p|>\rho_2/2\}}\cR(F\mu)(x)\dd\mu(x),
+\end{multline}
+where $\cR(F\mu)(x)=\int K(x-y)\cdot F(y)\dd\mu(y)$, and
+\begin{equation}\label{eq:cutoff-ineq}
+\frac12(2\rho)^{1-s}\mu(\bB(p,\rho))^2\le\frac12\cE\bigl(\mu|_{\bB(p,\rho)}\bigr)\le\frac94X+s(s+1)2^{s+4}\rho^2\mu(\bB(p,2\rho))\frac{S(p,\rho_2/2)}{\rho_2},
+\end{equation}
+where $X=\iint_{\{(x,y)\in\Omega\times\Omega:\,\psi(x)\neq\psi(y)\}}|x-y|^{1-s}\dd\mu(x)\dd\mu(y)$ is the cross energy at the cut-off.
+\end{proposition}
+
+\begin{proof}
+Since $\psi>0$ only on $B(p,2\rho)$ and $\int\psi\dd\mu\ge\mu(\bB(p,\rho))>0$, the point $m$ is well defined and $|m-p|\le2\rho$. The components $F_k$ of $F$ belong to $\Lipo$, are supported in $\bB(p,2\rho)$, and $\int F_k\dd\mu=0$ by the choice of $m$. Let $\theta(x)=\min\{1,\max\{0,(\rho_2/2+\rho-|x-p|)/\rho\}\}$. Then $\theta\in\Lipo$, $0\le\theta\le1$, $\{\theta=1\}=\Omega$, and $\theta=1$ on the open ball $B(p,\rho_2/2)$, which contains $\bB(p,2\rho)$ because $\rho_2/2\ge4\rho$. By Lemma~\ref{lem:split} and the reflectionless property, applied to $f=F_k$, taking the $k$-th component and summing over $k$, we get
+\[
+0=\frac12\iint_{\Omega\times\Omega}K(x-y)\cdot\bigl(F(y)-F(x)\bigr)\dd\mu(x)\dd\mu(y)+\int_{\R^d\setminus\Omega}\cR(F\mu)\dd\mu .
+\]
+Put $a=x-m$ and $b=y-m$, so that $x-y=a-b$, $F(x)=\psi(x)a$ and $F(y)=\psi(y)b$. Expanding both sides one checks that
+\[
+(a-b)\cdot\bigl(\psi(x)a-\psi(y)b\bigr)=\tfrac12|a-b|^2\bigl(\psi(x)+\psi(y)\bigr)+\tfrac12\bigl(|a|^2-|b|^2\bigr)\bigl(\psi(x)-\psi(y)\bigr).
+\]
+Since $K(x-y)\cdot(F(y)-F(x))=-|x-y|^{-s-1}(a-b)\cdot(\psi(x)a-\psi(y)b)$, the first term of the previous display is minus the left side of \eqref{eq:cutoff-id}; both integrals there converge absolutely, because their integrands are $O(|x-y|^{1-s})$ on $\Omega\times\Omega$. This proves \eqref{eq:cutoff-id}.
+
+For \eqref{eq:cutoff-ineq}, note first that $\psi=1$ on $\bB(p,\rho)$ and that the first integrand in \eqref{eq:cutoff-id} is non-negative, so the first term there is at least $\frac12\cE(\mu|_{\bB(p,\rho)})\ge\frac12(2\rho)^{1-s}\mu(\bB(p,\rho))^2$. The second integrand vanishes unless $\psi(x)\neq\psi(y)$, and it is symmetric in $x$ and $y$. If $\psi(y)>\psi(x)$, then $|y-p|<2\rho$ and $|b|<4\rho$, hence $\bigl||a|^2-|b|^2\bigr|=|(a-b)\cdot(a+b)|\le|x-y|(|x-y|+2|b|)\le|x-y|^2+8\rho|x-y|$; moreover $|\psi(x)-\psi(y)|\le\min\{1,|x-y|/\rho\}$. Therefore $\bigl|(|a|^2-|b|^2)(\psi(x)-\psi(y))\bigr|\le9|x-y|^2$, and the second term in \eqref{eq:cutoff-id} is at most $\frac94X$ in absolute value. Finally, let $|x-p|>\rho_2/2$, so that $|x-p|\ge4\rho$. Since $\int F\dd\mu=0$,
+\[
+\cR(F\mu)(x)=\int\bigl[K(x-y)-K(x-m)\bigr]\cdot(y-m)\,\psi(y)\dd\mu(y),
+\]
+and (M3) with $r=2\rho$ gives $|K(x-y)-K(x-m)|\le s2^{s+1}|x-p|^{-s-1}|y-m|$ for $y\in\bB(p,2\rho)$. As $m$ minimizes $z\mapsto\int|y-z|^2\psi(y)\dd\mu(y)$, we have $\int|y-m|^2\psi\dd\mu\le\int|y-p|^2\psi\dd\mu\le4\rho^2\mu(\bB(p,2\rho))$. Hence $|\cR(F\mu)(x)|\le s2^{s+3}\rho^2\mu(\bB(p,2\rho))|x-p|^{-s-1}$, and by (M2)
+\[
+\int_{\{|x-p|>\rho_2/2\}}|\cR(F\mu)|\dd\mu\le s2^{s+3}\rho^2\mu(\bB(p,2\rho))\,I(p,\rho_2/2)\le s(s+1)2^{s+4}\rho^2\mu(\bB(p,2\rho))\frac{S(p,\rho_2/2)}{\rho_2}.
+\]
+Combining the three bounds with \eqref{eq:cutoff-id} gives \eqref{eq:cutoff-ineq}.
+\end{proof}
+
+\begin{remark}[the cross energy for flat measures]\label{rem:flatX}
+The inequality \eqref{eq:cutoff-ineq} is far from sharp for flat measures. Let $s$ be an integer, let $\mu$ be the $s$-dimensional Lebesgue measure on an $s$-plane $V$, let $p\in V$ and $\rho_2\ge16\rho$, and let $\omega_s$ be the volume of the unit ball of $\R^s$. All pairs $(x,y)\in V\times V$ with $\rho<|x-p|<2\rho$ and $4\rho\le|y-p|\le\rho_2/2$ contribute to $X$, and for them $|x-y|\le\frac32|y-p|$. Integrating in polar coordinates on $V$,
+\[
+X\ge\Bigl(\frac32\Bigr)^{1-s}\omega_s(2^s-1)\rho^s\cdot s\omega_s\Bigl(\frac{\rho_2}2-4\rho\Bigr)\ge\Bigl(\frac32\Bigr)^{1-s}s\,\omega_s^2(2^s-1)\,\frac{\rho^s\rho_2}{4},
+\]
+whereas $\frac12\cE(\mu|_{\bB(p,\rho)})\le s\omega_s^2\rho^{s+1}$ by (M1) with $\Lambda=\omega_s$. So for flat measures the term $\frac94X$ exceeds the left side of \eqref{eq:cutoff-ineq} by a factor of order $\rho_2/\rho$; in this case the two terms on the left of \eqref{eq:cutoff-id} are each of order $\rho^s\rho_2$ and nearly cancel (see \S\ref{subsec:numerics}). The inequality \eqref{eq:cutoff-ineq} is informative only when the annulus $\Omega\setminus\bB(p,\rho)$ is light, and this is how it is used below.
+\end{remark}
+
+In the rest of this section the hypotheses of Proposition~\ref{prop:cutoff} are in force, and we write
+\[
+\mu_1=\mu(\bB(p,\rho)),\quad D=D(p,\rho)=\frac{\mu_1}{\rho^s},\quad S'=S(p,\rho_2/2),\quad\cA=\Omega\setminus\bB(p,\rho),\quad c_7=c_7(s):=s(s+1)2^{2s+6}.
+\]
+Since $\psi=1$ on $\bB(p,\rho)$, every pair counted in $X$ has at least one point in $\cA$, and by symmetry
+\begin{equation}\label{eq:Xbound}
+X\le2\int_\cA\int_\Omega|x-y|^{1-s}\dd\mu(y)\dd\mu(x).
+\end{equation}
+Also $\bB(p,2\rho)\setminus\bB(p,\rho)\subset\cA$, so $\mu(\bB(p,2\rho))\le\mu_1+\mu(\cA)$, and $\frac12(2\rho)^{1-s}\mu_1^2=2^{-s}\rho D\mu_1$.
+
+\begin{corollary}[a weak threshold]\label{cor:weak}
+If $\mu(\cA)\le\dfrac{2^{1-s}}{36s}\,\dfrac{\rho}{\rho_2}\,\dfrac{D}{\Lambda}\,\mu_1$, then $D\le\dfrac{289}{108}\,s(s+1)2^{2s+3}\,\dfrac{\rho}{\rho_2}\,S'\le c_7\,\dfrac{\rho}{\rho_2}\,S'$.
+\end{corollary}
+
+\begin{proof}
+For $x\in\Omega$ we have $\Omega\subset\bB(x,\rho_2)$, so (M1) and \eqref{eq:Xbound} give $X\le2s\Lambda\rho_2\mu(\cA)\le\frac{2^{1-s}}{18}\rho D\mu_1$. Hence $\frac94X\le\frac14\cdot2^{-s}\rho D\mu_1$, and \eqref{eq:cutoff-ineq} gives $\frac34\cdot2^{-s}\rho D\mu_1\le s(s+1)2^{s+4}\rho^2\mu(\bB(p,2\rho))S'/\rho_2$. Since $s\ge1$, $\rho/\rho_2\le\frac18$ and $D\le\Lambda$, we have $\mu(\cA)\le\frac1{288}\mu_1$ and $\mu(\bB(p,2\rho))\le\frac{289}{288}\mu_1$. Dividing by $\frac34\cdot2^{-s}\rho\mu_1$ gives the claim.
+\end{proof}
+
+\begin{corollary}[diffuse annuli]\label{cor:diffuse}
+Let $\kappa\ge0$, and suppose that $\int_\Omega|x-y|^{1-s}\dd\mu(y)\le\kappa\rho D$ for every $x\in\cA$ and that $\mu(\cA)\le\dfrac{2^{1-s}}{18(\kappa+1)}\,\mu_1$. Then $D\le\dfrac{19}{18}\,s(s+1)2^{2s+5}\,\dfrac{\rho}{\rho_2}\,S'\le c_7\,\dfrac{\rho}{\rho_2}\,S'$.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:Xbound}, $X\le2\kappa\rho D\mu(\cA)\le\frac{\kappa}{\kappa+1}\cdot\frac{2^{1-s}}{9}\rho D\mu_1$, so $\frac94X\le\frac12\cdot2^{-s}\rho D\mu_1$. By \eqref{eq:cutoff-ineq}, $\frac12\cdot2^{-s}\rho D\mu_1\le s(s+1)2^{s+4}\rho^2\mu(\bB(p,2\rho))S'/\rho_2$, and $\mu(\bB(p,2\rho))\le\frac{19}{18}\mu_1$. Dividing by $2^{-s-1}\rho\mu_1$ gives the claim.
+\end{proof}
+
+\begin{remark}\label{rem:kappa}
+For $x$ with $\rho<|x-p|<2\rho$ the inner ball alone gives $\int_\Omega|x-y|^{1-s}\dd\mu(y)\ge(3\rho)^{1-s}\mu_1=3^{1-s}\rho D$. So the hypothesis of Corollary~\ref{cor:diffuse} forces $\kappa\ge3^{1-s}$; it says that the annulus raises the potential $\int_\Omega|x-y|^{1-s}\dd\mu(y)$ at its points by at most a bounded factor over the value $\rho D$ that the inner ball produces near its boundary.
+\end{remark}
+
+\begin{corollary}[threshold proportional to the density]\label{cor:S1}
+Let
+\[
+\eta_0=\frac{2^{-s}}{9(s\Lambda/D+3)}\qquad\Bigl(\text{so that }\eta_0\ge\frac{2^{-s}}{9(s+3)}\cdot\frac{D}{\Lambda}\Bigr).
+\]
+If $\mu(\cA)\le\eta_0\mu_1$, then $D\le c_7(\rho/\rho_2)S'$.
+\end{corollary}
+
+\begin{proof}
+For $x\in\cA$, by (M1) with $r=\rho$ and since $|x-y|^{1-s}\le\rho^{1-s}$ for $|x-y|\ge\rho$,
+\[
+\int_\Omega|x-y|^{1-s}\dd\mu(y)\le s\Lambda\rho+\rho^{1-s}\mu(\Omega)=\rho D\Bigl(\frac{s\Lambda}{D}+1+\frac{\mu(\cA)}{\mu_1}\Bigr).
+\]
+As $\eta_0\le1$, the assumption gives $\mu(\cA)\le\mu_1$, so the hypothesis of Corollary~\ref{cor:diffuse} holds with $\kappa=s\Lambda/D+2$, and its threshold is $2^{1-s}/(18(\kappa+1))=\eta_0$. The lower bound for $\eta_0$ follows from $3\le3\Lambda/D$.
+\end{proof}
+
+\begin{remark}\label{rem:S1}
+(a) Since $\rho/\rho_2\le\frac18$ and $144s\ge9(s+3)$, the hypothesis of Corollary~\ref{cor:weak} implies that of Corollary~\ref{cor:S1}; so Corollary~\ref{cor:S1} contains Corollary~\ref{cor:weak} (with the constant $c_7$).
+
+(b) Corollary~\ref{cor:S1} does not lead to growth through the argument of \S\ref{sec:conditional}. There, if the annulus is heavy, the mass of the ball grows by the factor $1+\eta_0$ from $\rho$ to $\lambda\rho/2$, while the density may drop by the factor $(1+\eta_0)(2/\lambda)^s$. As the thresholds $\eta_0\asymp D/\Lambda$ may then be summable along the sequence of radii, the product of the factors $1+\eta_0$ may stay bounded.
+\end{remark}
+
+\section{Conditional growth along a sequence}\label{sec:conditional}
+
+\begin{remark}[known cases of \LAL]\label{rem:LALknown}
+Let $\mu$ be $\Lambda$-nice and reflectionless, $p\in\R^d$, $\rho>0$ with $D(p,\rho)>0$, and $\lambda\ge8$.
+
+(a) If $\mu(\bB(p,\lambda\rho/2)\setminus\bB(p,\rho))=0$, then \eqref{eq:gap} holds with $\rho_1=\rho$ and $\rho_2=\lambda\rho/2\ge4\rho$, and Theorem~\ref{thm:B} gives $D(p,\rho)\le(2c_4/\lambda)S(p,\lambda\rho/2)$.
+
+(b) Corollary~\ref{cor:S1} with $\rho_2=\lambda\rho$ gives $D(p,\rho)\le(c_7/\lambda)S(p,\lambda\rho/2)$ whenever $\mu(\bB(p,\lambda\rho/2)\setminus\bB(p,\rho))\le\eta_0\mu(\bB(p,\rho))$, with $\eta_0$ as in Corollary~\ref{cor:S1}. This is \LAL\ with the constant $\eta$ replaced by a threshold proportional to $D(p,\rho)/\Lambda$.
+
+(c) Corollary~\ref{cor:diffuse} with $\rho_2=\lambda\rho$ gives \LAL\ with $\eta=2^{1-s}/(18(\kappa+1))$ and $C_*=c_7$ for annuli satisfying its diffuseness hypothesis, and Corollary~\ref{cor:weak} gives it with a threshold proportional to $\lambda^{-1}D(p,\rho)/\Lambda$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+Since $0<\eta\le1$ and $\lambda/2\ge4$, we have $0<a_0\le\log2/\log4=\frac12$. Let $\rho>0$ with $\mu(\bB(p,\rho))>0$. We claim that there is $t\ge\lambda\rho/2$ with $\mu(\bB(p,t))\ge(t/\rho)^{a_0}\mu(\bB(p,\rho))$. If $\mu(\bB(p,\lambda\rho/2)\setminus\bB(p,\rho))>\eta\mu(\bB(p,\rho))$, we take $t=\lambda\rho/2$; then $\mu(\bB(p,t))>(1+\eta)\mu(\bB(p,\rho))=(t/\rho)^{a_0}\mu(\bB(p,\rho))$. Otherwise \LAL\ gives $S(p,\lambda\rho/2)\ge(\lambda/C_*)D(p,\rho)>D(p,\rho)$, because $D(p,\rho)>0$ and $\lambda>C_*$. Hence there is $t\ge\lambda\rho/2$ with $D(p,t)>D(p,\rho)$, that is, $\mu(\bB(p,t))>(t/\rho)^s\mu(\bB(p,\rho))\ge(t/\rho)^{a_0}\mu(\bB(p,\rho))$, since $t/\rho\ge4$ and $a_0<s$. This proves the claim.
+
+Now let $t_0=\rho_0$, and, given $t_i$, let $t_{i+1}$ be the radius provided by the claim for $\rho=t_i$; this is possible since $\mu(\bB(p,t_i))\ge\mu(\bB(p,\rho_0))>0$. Then $t_{i+1}\ge\lambda t_i/2\ge4t_i$, so $t_i\to\infty$, and multiplying the inequalities $\mu(\bB(p,t_{j+1}))\ge(t_{j+1}/t_j)^{a_0}\mu(\bB(p,t_j))$, $j<i$, gives the first statement. The second follows from $\bB(p,t_i)\subset B(0,t_i+|p|+1)$ and $(t_i+|p|+1)/t_i\to1$.
+\end{proof}
+
+\begin{remark}\label{rem:exponent}
+(a) The exponent $a_0=\log(1+\eta)/\log(\lambda/2)$ is at most $\frac12<\frac s2$. To obtain an exponent $a>\frac s2$ along a sequence by the same argument, \LAL\ would have to hold with $\eta$ as large as $(\lambda/2)^a-1$, which is a much stronger statement.
+
+(b) \LAL\ is consistent with the flat measures $\mu=c\mathcal H^s|_V$ of integer dimension $s$. If $h=\dist(p,V)<\rho$, then $\mu(\bB(p,t))=c'(t^2-h^2)^{s/2}$ for $t\ge h$, so $\mu(\bB(p,\lambda\rho/2))\ge(\lambda/2)^s\mu(\bB(p,\rho))$ and the annulus carries at least $(\lambda/2)^s-1\ge3$ times the mass of the inner ball; the hypothesis of \LAL\ is never satisfied when $\mu(\bB(p,\rho))>0$.
+
+(c) Theorem~\ref{thm:E} gives growth only along a sequence: in the second alternative of the proof we have no upper bound for the radius $t$, and the masses $\mu(\bB(p,t))$ for radii between $t_i$ and $t_{i+1}$ are not controlled.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+Question~10.4 of \cite{JN2} remains open. We cannot even exclude that a nonzero nice reflectionless measure for the $s$-Riesz transform, $1<s<d-1$, grows slower than every power of $R$ at all large scales. The following problems isolate the steps that are missing.
+
+\begin{problem}[light annulus lemma]\label{prob:LAL}
+Prove or disprove \LAL. In view of Corollary~\ref{cor:S1}, the question is whether the threshold $\eta_0\asymp D(p,\rho)/\Lambda$ there can be replaced by a positive constant depending only on $d$, $s$ and $\Lambda$.
+\end{problem}
+
+In the proofs of Corollaries~\ref{cor:weak}--\ref{cor:S1} the only obstruction is the cross energy $X$. By \eqref{eq:Xbound}, $X$ can be large compared with $2^{-s}\rho D\mu_1$ only if the annulus contains points $x$ at which the potential $\int_\Omega|x-y|^{1-s}\dd\mu(y)$ is much larger than $\rho D$, that is, pieces that carry little mass but are dense at scales below $\rho$. Heuristically, such pieces are themselves clusters, to which Theorems~\ref{thm:B} and~\ref{thm:C} apply at their own scales; we have not been able to turn this into a proof.
+
+\begin{problem}[growth along a sequence]\label{prob:sequence}
+Let $1<s<d-1$, and let $\mu\neq0$ be a nice reflectionless measure for the $s$-Riesz transform. Is $\limsup_{R\to\infty}R^{-a}\mu(B(0,R))>0$ for some $a>0$?
+\end{problem}
+
+By Theorem~\ref{thm:E}, a positive answer to Problem~\ref{prob:LAL} gives a positive answer to Problem~\ref{prob:sequence}, with $a\le\frac12$. Question~10.4 asks for more: an exponent $a>\frac s2$ and a lower bound for all large $R$. A bound for all large $R$ would require, in addition, control of the ranges of radii on which $t\mapsto\mu(\bB(p,t))$ grows slowly. Corollary~\ref{cor:D}(i) controls the ranges on which it is constant, but only up to the ratio $c_4\Lambda/D(p,\rho)$, which is large precisely when the growth is slow.
+
+\subsection{Remarks on other approaches}
+None of the following is used elsewhere in the paper.
+
+(a) First moments. Identities obtained from test functions of first order, such as the zero net force identity of Remark~\ref{rem:firstmoment}, do not involve the scale of the cluster.
+
+(b) Energy. Lower bounds for $\cE(\mu|_{B(0,R)})$ lose a factor $R$ when converted into lower bounds for the mass, since $\cE(\mu|_{B(0,R)})\le2s\Lambda R\,\mu(B(0,R))$ by (M1).
+
+(c) Blow-downs. The measures $\mu_R=R^{-s}\mu(R\,\cdot\,)$ are $\Lambda$-nice and reflectionless (by the homogeneity of $K$), but $\mu_R(B(0,1))\to0$ if $\mu(B(0,R))=o(R^s)$. The normalized measures $\mu(R\,\cdot\,)/\mu(B(0,R))$ have mass one in $B(0,1)$ but are only $\Lambda R^s/\mu(B(0,R))$-nice, so the weak limit results of \cite[\S8]{JN1}, which concern sequences of uniformly nice measures, do not apply to them directly when $\mu(B(0,R))=o(R^s)$.
+
+\subsection{Numerical checks}\label{subsec:numerics}
+The following computations were carried out as checks of signs, factors and constants; they are evidence only, and no proof uses them. The scripts and their outputs are in the directory \texttt{code/} accompanying this paper.
+\begin{enumerate}
+\item[(a)] \texttt{check\_virial\_discrete.py}: for finite atomic measures with a gap in dimensions $d=3,\dots,6$ and $s\in\{1.3,1.7,2.5,3.9\}$, the pairing $\langle\cR(f_k\mu),1\rangle_\mu$ computed from its definition agrees with $-\frac12\mE-\mN$ (Remark~\ref{rem:virial}(a)) up to a relative error below $2\cdot10^{-14}$. (Atomic measures are not nice; this checks only the algebra of Lemma~\ref{lem:split} and Proposition~\ref{prop:A}.) For the Lebesgue measure on a $2$-plane in $\R^3$, with $\rho=1$, the cross energy satisfies $X/\rho_2\approx57,69,74,76$ for $\rho_2=8,16,32,64$, while the left side of \eqref{eq:cutoff-ineq} is $\pi^2/4\approx2.47$; compare Remark~\ref{rem:flatX}.
+\item[(b)] \texttt{check\_identity\_flat.py}: the identity \eqref{eq:cutoff-id} for the length measure on a line ($s=1$) and for the area measure on a $2$-plane ($s=2$), with $p$ at distance $\frac12$ from the flat set, $\rho=1$ and $\rho_2=10$, both sides computed by independent quadratures. The two sides agree up to $2\cdot10^{-15}$ and $9\cdot10^{-12}$, respectively, and the two terms on the left are $14.031$ and $-13.153$ for $s=1$, and $101.011$ and $-95.809$ for $s=2$.
+\item[(c)] \texttt{check\_kernel\_facts.py}: (K1)--(K3) and the bound $9|x-y|^2$ in the proof of Proposition~\ref{prop:cutoff} on random samples, and the identity of Remark~\ref{rem:virial}(a) for an atomic measure with a gap.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{JN2}
+
+\bibitem[CLL]{CLL}
+L.~Chen, H.~Liu and H.~Liu, \emph{Rigidity of reflectionless {R}iesz measures and {S}obolev estimates for {R}iesz transforms on {L}ipschitz graphs}, preprint, 2026, arXiv:2609.32179v1.
+
+\bibitem[JN1]{JN1}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for {C}alder\'on--{Z}ygmund operators {I}: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638, \href{https://doi.org/10.1007/s11854-018-0047-6}{doi:10.1007/s11854-018-0047-6}; arXiv:1409.8556v1 (section numbers cited refer to this version).
+
+\bibitem[JN2]{JN2}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for {C}alder\'on--{Z}ygmund operators {II}: {W}olff potentials and rectifiability}, J. Eur. Math. Soc. (JEMS) \textbf{21} (2019), no.~2, 549--583, \href{https://doi.org/10.4171/JEMS/844}{doi:10.4171/JEMS/844}; arXiv:1507.08329v1 (section, result, equation and page numbers cited refer to this version).
+
+\end{thebibliography}
+
+\end{document}
