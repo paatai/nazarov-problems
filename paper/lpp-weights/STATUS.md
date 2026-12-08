@@ -57,7 +57,7 @@ hypothesis of the map principle stated explicitly), F-4 (§6, V defined with R :
 
 # Version 2
 
-**Version 2, revision 1 — awaiting confirmation by both paper auditors.**
+**Version 2: FINAL** (2026-12-08 15:27 PT; both version-2 paper audits passed — audit 1 PASS, audit 2 PASS WITH FIXES — and both confirmed version 2, revision 1 with PASS: `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`, sections "Confirmation round (version 2, revision 1)"; `main.tex` md5 39ba4b9f73f7f3e5a964c354cc27fd31, `main.pdf` md5 8fff42deae9971d8d78b3a49327c06d4, 29 pp., commit 16c542bf). (History: version 2, revision 1 was awaiting confirmation by both paper auditors.)
 
 - Files (version 2, revision 1): `main.tex` md5 39ba4b9f73f7f3e5a964c354cc27fd31 (1068 lines); `main.pdf` md5
   8fff42deae9971d8d78b3a49327c06d4; **29 pp.** Version 2 as audited (commit 195c487c): `main.tex` md5
@@ -256,7 +256,7 @@ Eleven items, as in version 1; none is new.
   address in `main.tex`, the text of `main.pdf`, this file, `REVISIONS.md` or `code/`.
 
 ## Version 2: status
-- **Version 2, revision 1 — awaiting confirmation by both paper auditors.**
+- **Version 2: FINAL** (2026-12-08 15:27 PT; both version-2 paper audits passed — audit 1 PASS, audit 2 PASS WITH FIXES — and both confirmed version 2, revision 1 with PASS: `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`, sections "Confirmation round (version 2, revision 1)"; `main.tex` md5 39ba4b9f73f7f3e5a964c354cc27fd31, `main.pdf` md5 8fff42deae9971d8d78b3a49327c06d4, 29 pp., commit 16c542bf). (History: version 2, revision 1 was awaiting confirmation by both paper auditors.)
 - Version 2, revision 1: `main.tex` md5 39ba4b9f73f7f3e5a964c354cc27fd31, `main.pdf` md5 8fff42deae9971d8d78b3a49327c06d4, 29 pp.;
   clean build.
 - Version 2 as audited (commit 195c487c): `main.tex` md5 3161a08918954b1e80164f5a5629a9fb, `main.pdf` md5

@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:26 PT (= 23:26 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:28 PT (= 23:28 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -581,7 +581,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   commit 195c487c; Theorem 1.1 = iff exponential upper tail; Theorem C; Section 9 = (M), (M′); flagged: Remark 7.2(a) without moment assumption,
   7.2(b), Section 9 write-up, Remark 9.14 sketch, Nakajima/novelty wording, Table 4); v2 paper audit 2 (15:00 PT; AUDIT_paper_2_v2.md): PASS WITH
   FIXES, 2 required (abstract's "Conversely" sentence must restore "E|ω₀| < ∞ and"; Remark 9.14 labelled a sketch); v2 revision 1 done (15:14 PT;
-  md5 39ba4b9f… / 8fff42de…; 29 pp.; R1, R2 verbatim; code reproduced); confirmation by v2 auditor 2: PASS (15:23 PT); by v2 auditor 1 running; v2 paper audit 1
+  md5 39ba4b9f… / 8fff42de…; 29 pp.; R1, R2 verbatim; code reproduced); confirmations: v2 auditor 2 PASS (15:23 PT), v2 auditor 1 PASS (15:27 PT)
+  → **paper v2 FINAL** (29 pp.); v2 paper audit 1
   (14:56 PT; AUDIT_paper_1_v2.md): PASS, 0 required fixes (4 optional; Table 4's 60 entries reproduced).
 - Tier B launched 13:10 PT (~3 h, all STILL OPEN): N231 natural uniformly bounded version (constructor_B_N231.md; bc-fe5374ab…; done 13:44 PT, commit
   80a14858: ANSWER YES — Thm 1 boundary spectra a.e. in one countable set (squares + fibrewise F. and M. Riesz), Thm A (AP at every z ∈ 𝔻), Thm A′/B

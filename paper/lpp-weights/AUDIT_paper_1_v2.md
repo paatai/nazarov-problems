@@ -377,3 +377,87 @@ None.
 - *Housekeeping.* An earlier import of `lower_tail` for the independent check created a byte-code cache in `code/`, which is
   git-ignored. I deleted it, and the check script now disables byte-code writing. `code/` is in its committed state, and `git status`
   shows only this report and `code_audit1_v2/` as new files from this audit.
+
+## Confirmation round (version 2, revision 1)
+
+- Revised paper: **version 2, revision 1**, commit 16c542bf, 29 pp.
+- md5 checked at the start and again at the end: `main.tex` 39ba4b9f73f7f3e5a964c354cc27fd31 (matches), `main.pdf`
+  8fff42deae9971d8d78b3a49327c06d4 (matches).
+- Read: `REVISIONS.md`, section "Version 2, revision 1", and the diff of `main.tex` between 195c487c and 16c542bf (seven places, 7
+  lines inserted and 6 deleted). The PDF was not diffed, and the other auditor's report was not read beyond what `REVISIONS.md` quotes.
+- Status: **COMPLETE**
+
+### Verdict: PASS
+
+Every change is correct and introduces no error or overclaim. My suggestions 1, 2 and 4 are applied as proposed. A fresh build is
+clean, has 29 pages and correct metadata, and is identical to the committed PDF up to dates and /ID. Every command of `code/RUNS.txt`,
+including both runs of `lower_tail.py`, reproduces its stored output byte for byte. No problem remains.
+
+### C1. The changes in `main.tex`
+
+Line numbers are those of revision 1; every line after the old l. 9 moved down by one.
+
+1. *Preamble, l. 10 (my suggestion 4).* The line proposed in suggestion 4 is inserted verbatim. The engine banner key is gone from the
+   PDF, and nothing else in the PDF information dictionary changed.
+2. *Abstract, l. 59 (other auditor, required fix R1).* "Conversely, if $\E|\omega_0|<\infty$ and $\E e^{t\omega_0^+}=\infty$ for every
+   $t>0$, …". These are exactly the hypotheses of Proposition B, which does not need an atomic law, so the abstract no longer states
+   the converse more generally than it is proved. Correct.
+3. *§1.2, l. 93 (other auditor, O3 reworded).* "Theorem 1.1 follows from the second and the third of the three results below,
+   Proposition B and Theorem C. The first one assumes two-sided exponential moments." Correct. The proof of Theorem 1.1 (l. 124–126)
+   uses only Theorem C (sufficiency) and Proposition B (necessity). The three results appear in the order Theorem A (l. 95),
+   Proposition B (l. 107), Theorem C (l. 120), and the later sentences "The second result …" (l. 105) and "The third result …"
+   (l. 118) still refer to the right statements.
+4. *§1.3, "The lower tail", l. 130 (my suggestion 2).* Inserted verbatim: "and, beyond the finiteness of $\E\omega_0$ and $\Delta$,
+   this uses the lower tail only through Markov's inequality …". Correct, and now consistent with Remark 9.10.
+5. *Remark 9.14, title, l. 857 (other auditor, R2).* `[a variant; sketch]`. This is the title change of my suggestion 1 in slightly
+   different words (I proposed "a variant, sketched"); both say that the remark is a sketch.
+6. *Remark 9.14, text, l. 858 (my suggestion 1, and R2).* "using only chords of one type whose heights are multiples of $4$" is
+   verbatim from suggestion 1, and the remark now ends "This is only a sketch; we do not give the details, and nothing else in the
+   paper depends on this remark." Correct. Chords of one type are what the next sentence ("Two chords of the same type …") and the
+   laminar-family step need. The label `rem:variant` is referenced nowhere, and no proof uses the remark.
+7. *§11, after Question 11.1, l. 992 (other auditor, O4).* "Our proofs of them use $\E\omega_0^-<\infty$ in Lemma 9.9, in Lemma 9.8
+   (through the last statement of Lemma 2.3), and through the finiteness of $\E\omega_0$ and $\Delta$ (Remark 9.10)." Correct. The
+   last statement of Lemma 2.3 assumes $\E e^{t_0\omega_0^+}<\infty$ and $\E|\omega_0|<\infty$, the proof of Lemma 9.8 uses it, and
+   the list now coincides with Remark 9.10.
+
+No other line changed, so no statement, proof, constant, rate, reference or table is affected. Changes 2, 3, 4 and 7 make claims more
+precise and changes 5 and 6 make a claim weaker, so none of them overclaims. All 74 labels keep the numbers and pages they had in my
+build of version 2.
+
+### C2. My suggestions
+
+- *Adopted:* 1 (with the title wording of R2; see C1, item 5), 2 and 4. All three are correctly applied.
+- *Not adopted:* 3 (a pointer to two recent preprints on corner paths, with two new references). It was optional, and the reason given
+  in `REVISIONS.md` is acceptable: it is new related-work content rather than a correction, and the novelty claim stands without it.
+  This does not affect the verdict.
+
+### C3. Build, metadata, author line, acknowledgment
+
+- *Build.* `main.tex` of commit 16c542bf was built in a fresh directory in /tmp with four passes. Every pass exited normally, and the
+  auxiliary file was identical after passes 2, 3 and 4. The log has no warnings, no undefined references, no overfull or underfull
+  boxes and no rerun requests.
+- *PDF.* It has **29 pages**. After normalizing the creation and modification dates and the trailer /ID, it is byte-identical to the
+  committed `main.pdf` (525980 bytes each). The title metadata is the paper's title and the Author metadata is exactly "Curated by
+  Paata Ivanisvili". Creator and Producer are empty, there is no custom metadata and no metadata stream, and the engine banner key is
+  absent.
+- *Text.* The new passages appear in the text of the PDF on pp. 1, 2, 3, 25 and 28.
+- *Author line.* Unchanged: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (l. 52), rendered exactly "Curated by Paata
+  Ivanisvili".
+- *Acknowledgment.* Unchanged (l. 1006, p. 28). It is still the only mention of software tools in `main.tex` and in the text of the
+  PDF, and neither contains an e-mail address or a URL.
+
+### C4. Code
+
+`code/` did not change between 195c487c and 16c542bf. I reran every command of `code/RUNS.txt` on a copy in /tmp, pinned to 2 cores
+at nice 10, with `timeout 600` per command and byte-code writing disabled. All nine commands exited with status 0, and all six stored
+output files were reproduced **byte for byte**:
+
+- `lower_tail_validate.txt` (900 boxes, 0 mismatches): 0.5 s
+- `lower_tail_output.txt` (Table 4): 46 s
+- `validate_output.txt` (2100 boxes, 0 mismatches): 0.7 s
+- `propB_output.txt` (Table 3): 4.9 s
+- `counts_output.txt` (Table 1): 1 min 24 s
+- `surgery_output.txt` (Table 2, four runs): 3 min 19 s
+
+`code/` is still in its committed state, with no byte-code cache. Apart from this section, `git status` shows no change under
+`paper/lpp-weights/`; no other file was edited in this round.
