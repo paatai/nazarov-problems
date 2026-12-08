@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:34 PT (= 21:34 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 13:35 PT (= 21:35 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -487,7 +487,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Cor 5.3′ valid (one rounding step fixed; constants 25.44 and 26 stand); A's Lemma 5.1 and Prop 5.2 re-derived VALID; Remark 6.1 'A's RS is false'
   proved only for the untapered amplitude (for A's taper heuristic) — reword. Novelty: RS′ and Cor 5.3′ NEW AFAWCT (71 NSV citers screened).
   Blind B level 1 (13:33 PT): H1–H4 all VALID (incl. A's Lemma 5.1, Prop 5.2; own cost bound giving 25.435 < 26). **VERIFIED (second pass;
-  13:34 PT): RS′ and Λ(R) ≤ 26R^{3/2}(log R)^{1/4}. N064 stays PARTIAL (stronger).** Paper v2 next (v1 = 36e3c214).
+  13:34 PT): RS′ and Λ(R) ≤ 26R^{3/2}(log R)^{1/4}. N064 stays PARTIAL (stronger).** Paper v2 writer (v1 = 36e3c214; bc-fba94ad9…) running.
 - gef-deviations / N078: sharp log-asymptotics of huge deviations at polynomial scales t = r^β, β > 2 (lower bound by re-centred overcrowding);
   constructor B done (12:25 PT; unaudited; commit ab95bb4, md5 090cfd3f…): Thm B1 (uniform in r ≥ 1 as λ/r² → ∞, continuous h), Thm B4 (rate
   log log Q/log Q), Cor B2 (the target), Cor B3 (t = cr³: (c²/2M²) log c as c → ∞); Lemma U (overcrowding upper bound proved from scratch;
