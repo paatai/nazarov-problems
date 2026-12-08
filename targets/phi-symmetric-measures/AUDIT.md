@@ -46,3 +46,16 @@ Theorem P NEW AFAWCT (the main new technical result); supporting lemmas routine.
 φ-symmetry = Mattila symmetry), Lemma 2.2. Credit per X5 (Mattila's exercise for χ; Coulangeon–Schürmann 2021 for odd d ≥ 3). Pending blind reconstruction B:
 Lemma 1.5, Lemmas 2.6–2.7, Proposition D (growth s < 2 ⇒ 𝒥_d, sharp), Theorem P (planar Gaussian growth ⇒ Mattila-symmetric); hostile: valid (X1, X2 for P).
 
+## Blind reconstruction B, level 1 (bc-6049c6e9…, `blind_reconstruction_B.md`), finished 2026-12-08 05:48 PT — recorded by the coordinator
+All four claims **VALID** with complete own proofs (numerics agree; evidence only):
+- B1 (Lemma 1.5, open pieces) VALID by mollifying µ and a Taylor expansion forcing ∇g = 0; no growth, smoothness or monotonicity of φ needed (the two
+  consequences tacitly assume µ φ-symmetric — state it).
+- B2 (Lemmas 2.6–2.7) VALID: (a) sign argument; (b) the density statement holds on B(y, δ/2); "y is a symmetric point" needs the Titchmarsh-type Lemma T
+  (vanishing of the shell measure near 0 spreads to all radii), not only the local picture.
+- B3 (Proposition D) VALID: K4 (JNT Lemma 4.4) is growth-free in the TeX (only JNT Lemma 4.1 uses growth); K6 needs power growth and is not used.
+- B4 (Theorem P) VALID: an independent moment argument replaces JNT's Fourier step (which fails because µ need not be tempered); the rest uses the local
+  structure of planar analytic curves and B2.
+(T1 and L1, offered as givens, were reproved.)
+**Coordinator: Lemma 1.5, Lemmas 2.6–2.7, Proposition D (growth exponent s < 2 ⇒ JNT form; sharp) and Theorem P (planar Gaussian growth ⇒ Mattila-symmetric;
+fixes X1, X2) VERIFIED (hostile audit + blind B).** Paper: keep these sections.
+

@@ -61,10 +61,11 @@ if __name__ == "__main__":
     print(f"a={a} I=[{b1},{b2}] m={m}  s2={np.log(2)/np.log(1/a)+np.log(2)/np.log(1/b2):.4f}")
     print(f"Lemma T: min over trials of sign*bracket / ((m+l)(1-2b2)/2) = {lemma_T_check(b1, b2, m):.3f} (must be >= 1)")
     print(f"explicit bound of V4.2: {explicit_bound(a, b1, b2, m):.1f}")
-    L, Lp = 15, 9
-    nb = 40
+    print("", flush=True)
+    L, Lp = 13, 7
+    nb = 16
     bgrid = b1 + (np.arange(nb) + 0.5) * (b2 - b1) / nb
-    rs = [10.0 ** (-k) for k in range(1, 10)]
+    rs = [10.0 ** (-k) for k in range(1, 9)]
     F_lo = np.zeros(len(rs))
     F_hi = np.zeros(len(rs))
     XA = atoms(a, L)

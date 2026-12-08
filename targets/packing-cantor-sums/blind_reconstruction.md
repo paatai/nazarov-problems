@@ -8,7 +8,7 @@ re-proved here or is a standard covering theorem whose hypotheses are listed).
 Not read: `constructor_A.md`, `constructor_B.md`, `audit_hostile.md`, `AUDIT.md`, `code_*` (other than my own `code_blind/`),
 NOTE.md §4 onwards, PROGRESS/STATE/REPORT, problem entries.
 
-Status: written incrementally; the verdict table below is final only when this line says FINAL.
+Status: FINAL (2026-12-08).
 
 ## Verdicts
 
@@ -16,9 +16,13 @@ Status: written incrementally; the verdict table below is final only when this l
 |---|---|---|
 | V1 | VALID | none (in fact $P^s_0(C_a+C_b)\le 4^{1+s}\le 4\cdot 8^s$) |
 | V2 | VALID | none |
-| V3 | VALID WITH A TRIVIAL FIX | $\nu\neq0$ must be assumed (for $\nu=0$ both (a) and (b) are false) |
-| V4 | (in progress) | |
-| V5 | (in progress) | |
+| V3 | VALID for $\nu\neq0$ | $\nu\neq0$ must be added: as literally stated the zero measure is a (trivial) counterexample to both (a) and (b) |
+| V4 | VALID | none (the bound holds for every $r>0$; explicit constant in V4.2) |
+| V5 | INCONCLUSIVE | proved only under the stronger, doubly-exponential condition $\limsup_q \log(1/\Vert q\alpha\Vert)/(q\,2^{(1+\alpha)q})=\infty$ (V5′ below); under the stated condition the coincidence mechanism gives only a bounded excess |
+
+Comparison with the written proofs is left to the coordinator (blindness: I did not read them). Pointer for that comparison: if the
+written proof of V5 uses a gain factor per block level that does not depend on $q$ (e.g. $3/2$, which is correct only for $q=p=1$),
+that is the gap; the correct factor is $1+2^{1-q-p}$ (see V5.2).
 
 ---
 
@@ -73,7 +77,7 @@ What I checked in the proof of Thm 2.13 (it reduces to the "if" half of his Thm 
   $\log a/\log b\notin\mathbb Q$, exact equality $a^n=b^m$ otherwise). The words $1^n\times0^m$ and $0^n\times1^m$ give
   $L(1^n\bar1,0^m\bar1)-L(0^n\bar1,1^m\bar1)=b^m-a^n$ (since $f_{a,1}^n(x)=a^nx+1-a^n$), and $|b^m-a^n|<\varepsilon\min(a^n,b^m)$
   for $\varepsilon'$ small; ratios are equal, orientations $+1$, so they are distinct $\varepsilon$-relatively close $\varepsilon$-squares
-  (his Def. 2.2 with $D=1$). ✔
+  (his Definition 2, with $D=1$; definitions are numbered separately). ✔
 (Numbering of arXiv v1: theorem/lemma/proposition/corollary share one counter per section.)
 * Lemmas 2.2–2.4 (composition on the left/right and triangle inequality for relative closeness): re-derived; constants agree up to
   harmless factors (in the proof of Lemma 2.3, $|\lambda_{u_1}-\lambda_{u_2}|$ is bounded by $\lambda_{u_2}|e^\varepsilon-1|$, not
@@ -232,6 +236,12 @@ $(a,b)\mapsto P^{s}(C_a+C_b)$, which is not needed). ✔
 **Verdict V4: VALID** as stated (hypotheses used exactly: $b_2<1/2$, $d_a+d_{b_2}<1$, $m(1-2b_2)\ge4$; the bound holds for all $r>0$).
 Note the constant grows like $2^m$, which is harmless here; it reflects that at scales $r\approx b^m$ the measure $\nu_b$ looks like $\mu_a$.
 
+*Numerics (evidence only; `code_blind/v4_check.py`).* $a=0.2$, $I=[0.15,0.2]$, $m=7$ ($s_2=0.861$). Lemma T on 2000 random digit strings,
+$l\le29$, 400 values of $b$: $\min\ \operatorname{sign}(\varepsilon'_l)\,[(m+l)\varphi+b\varphi']\big/\big(\tfrac12(m+l)(1-2b_2)\big)=1.82\ (\ge1)$.
+$F(r)$ (16-point midpoint rule in $b$, bracketed discretisation): $0.084,\ 0.285,\ 0.512,\ 1.63,\ 3.94,\ 5.16,\ 6.7\text{–}6.8,\ 6.2\text{–}7.0$
+for $r=10^{-1},\dots,10^{-8}$; explicit constant of V4.2: $5.6\cdot10^3$. (The rise up to $r\approx b^m\approx10^{-5}$ is the $\mu_a$-like regime;
+smaller $r$ was not reachable at this resolution.)
+
 ---
 
 ## V5 (Liouville obstruction) — **INCONCLUSIVE as stated**; proved under a doubly-exponential Liouville condition
@@ -250,6 +260,7 @@ $$\limsup_{q\to\infty}\frac{\log(1/\|q\alpha\|)}{q\,2^{(1+\alpha)q}}=\infty\qqua
 and also if $\alpha\in\mathbb Q$ (then $J(q)=\infty$ for some $q$). No hypothesis on $s$ is needed.
 
 *Proof.* Fix $q$, $p=p(q)$, $\eta=\eta_q$, $N=N(q)$, and $J$ as above; then $J|\eta|\le Ja^{qJ}\le J2^{-J}\le\frac12$.
+Also $p\ge1$ (if $p=0$ then $|\eta|=q\log(1/a)>\log2>a^q$, so $J(q)=0$); hence $b^{pj}\le b^j$ and $N\ge4$.
 Let $W=\{0,1\}^{qJ}\times\{0,1\}^{pJ}$ and, for $w=(\omega,\tau)\in W$,
 $T(w)=(1-a)\sum_{i<qJ}\omega_ia^i+(1-b)\sum_{i<pJ}\tau_ib^i$. If $Z\sim\nu$ is built from bits as in V4.1 and $w$ is its vector of first
 $qJ$ resp. $pJ$ bits, then $Z=T(w)+a^{qJ}\tilde X+b^{pJ}\tilde Y$ with $\tilde X,\tilde Y\in[0,1]$, and $w$ is uniform on $W$.
@@ -273,18 +284,19 @@ $E(a^n)\ge a^{-ns}C_\nu(r_*)\ge a^sr_*^{-s}C_\nu(r_*)=a^sE(r_*)$. Finally $\log(
 ### V5.2 Where the stated version fails to follow
 The hypothesis of V5 is $M_q:=q^{-1}\log(1/\|q\alpha\|)$ unbounded. Then $J(q)\approx M_q/\log(1/a)$ and the lower bound of V5′ is
 $\approx\exp\big(M_q/(\log(1/a)\,2^{(1+\alpha)q})\big)$, which stays **bounded** unless $M_q$ is at least of order $2^{(1+\alpha)q}$ along a
-subsequence. Concretely: take $\alpha$ with continued fraction partial quotients $a_{k+1}=\lceil e^{kq_k}\rceil$ (initial quotients chosen so
+subsequence. Concretely: take $\alpha$ with continued fraction partial quotients $a_{k+1}=\lceil e^{kq_k}\rceil$ for $k\ge k_0$ (initial quotients chosen so
 that $\alpha$ lies in any prescribed subinterval of $(0,1/d_a-1)$, i.e. $b=a^{1/\alpha}<1/2$ and $s<1$). Then $\|q_k\alpha\|\le1/q_{k+1}\le e^{-kq_k}$,
 so $M_{q_k}\ge k\to\infty$ (V5's hypothesis holds), while for $q_k\le q<q_{k+1}$ the best-approximation property gives
 $\|q\alpha\|\ge\|q_k\alpha\|\ge1/(2q_{k+1})$, hence $M_q\le\log q+2$ for large $q$, and $J(q)/N(q)\to0$: V5′ gives nothing.
 
 The step that cannot be supplied is the **persistence step**: from "$a^q$ and $b^p$ agree to relative precision $|\eta_q|$" one gets the
 exact-overlap (rational) picture only on the $J(q)\approx\log(1/|\eta_q|)/(q\log(1/a))$ block levels below the coincidence, and in that picture each
-block level multiplies $E$ by only $1+2/N(q)$ (the corner pair is the only coincidence among the $N(q)$ blocks: for $b=a^{q/p}$ with $a^{1/p}$
-transcendental, $T(w)=T(w')$ as polynomials in $t=a^{1/p}$ forces $w\sim w'$, because the only common monomials of
-$\{t^{pi}\}_{i\le qJ}$ and $\{t^{qi'}\}_{i'\le pJ}$ are the $t^{pqk}$). A swap at block $i$ moves points by $|\Delta_i|\approx q$-block scale
-$\times\,i|\eta_q|$, so at scale $a^{n}$ only the $\approx J(q)$ block levels just above $n$ can contribute; the excess does not accumulate over
-scales. Unboundedness via this mechanism therefore needs $J(q)\gg N(q)$, i.e. the doubly-exponential condition of V5′. I found no other
+block level multiplies $E$ by only $1+2/N(q)$ (the corner pair is the only coincidence among the $N(q)$ blocks: if $\gcd(p,q)=1$,
+$b=a^{q/p}$ and $t=a^{1/p}$ is transcendental, then $T(w)=T(w')$ forces $w\sim w'$. Indeed $x_\omega=\sum_i(\omega_i-\omega_{i-1})t^{pi}$,
+$y_\tau=\sum_{i'}(\tau_{i'}-\tau_{i'-1})t^{qi'}$, the only common monomials are the $t^{pqk}$, so equality of coefficients makes $\omega'-\omega$
+constant ($=c_k$) on each $\omega$-block and $\tau'-\tau$ constant ($=d_k$) on each $\tau$-block, with $c_k+d_k=0$ for all $k$; $c_k=\pm1$ is only
+possible for a corner swap). A swap at block $i$ moves points by $|\Delta_i|\approx a^{q(i-1)}\,i\,|\eta_q|$ (block-$i$ scale times $i|\eta_q|$), so at
+scale $a^{n}$ only the $\approx J(q)$ blocks immediately above level $n$ can contribute; the excess does not accumulate over scales. Unboundedness via this mechanism therefore needs $J(q)\gg N(q)$, i.e. the doubly-exponential condition of V5′. I found no other
 mechanism; I also could not prove that $\sup_nE(a^n)<\infty$ for some $\alpha$ satisfying V5's hypothesis (that would be an upper bound
 of the hard type). Hence: **INCONCLUSIVE** — reconstruction succeeds only for V5′.
 

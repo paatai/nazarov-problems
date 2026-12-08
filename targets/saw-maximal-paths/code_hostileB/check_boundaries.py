@@ -58,16 +58,17 @@ def connected(S, nbrs):
 def random_animal(k, nbrs, rng, holes=0.0):
     """Eden-type growth; with 'holes' > 0, random sites are forbidden so that the set gets holes."""
     A = {(0, 0)}; forbidden = set()
-    frontier = [(0, 0)]
-    while len(A) < k:
-        x, y = rng.choice(list(A))
-        dx, dy = rng.choice(nbrs)
-        q = (x + dx, y + dy)
-        if q in A or q in forbidden:
-            continue
+    cand = {(dx, dy) for dx, dy in nbrs}
+    while len(A) < k and cand:
+        q = rng.choice(sorted(cand))
+        cand.discard(q)
         if holes and rng.random() < holes:
             forbidden.add(q); continue
         A.add(q)
+        for dx, dy in nbrs:
+            r = (q[0] + dx, q[1] + dy)
+            if r not in A and r not in forbidden:
+                cand.add(r)
     return A
 
 

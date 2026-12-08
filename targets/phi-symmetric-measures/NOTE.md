@@ -1,4 +1,4 @@
-STATUS (2026-12-08 05:34 PT): VERIFIED (hostile audit + blind A) — N059 answered: NO for every d ≥ 2 (honeycomb / three-coset lattices, every admissible φ), YES for d = 1 (complete list, every φ ∈ 𝔉, no growth). Lemma T / Cor. T.2 verified. Pending blind B: Lemma 1.5, Lemmas 2.6–2.7, Prop. D, Theorem P.
+STATUS (2026-12-08 05:34 PT): VERIFIED (hostile audit + blind A) — N059 answered: NO for every d ≥ 2 (honeycomb / three-coset lattices, every admissible φ), YES for d = 1 (complete list, every φ ∈ 𝔉, no growth). Lemma T / Cor. T.2 verified. Blind B (05:48 PT): Lemma 1.5, Lemmas 2.6–2.7, Prop. D, Theorem P VERIFIED.
 
 # Target phi-symmetric-measures — the structure of φ-symmetric measures (catalogue P110-Q4 / problem N059)
 
