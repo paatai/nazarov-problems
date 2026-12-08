@@ -45,13 +45,18 @@ Scope: every claim in §1–§7 and in the claim list §11, plus the Remarks whe
 | §8.2 torus concentration, $\kappa$ | VALID | none |
 | §9 M1 (Q$_{\rm sep}$) as formulated; §9 "integer $k_j$ are already excluded by Cor A.3" | VALID WITH FIXES | M1 includes fast-growing skeletons for which the answer "no" follows from Cor A.3 and §2.2. Add the hypothesis "$Q+c\mathbb Z$ has full measure for every $c$" (necessary by (A1)) or an upper growth bound. The integer clause needs $2W<\gcd$ (fixes 3, 14) |
 
-**Fatal errors: none.** Every proof was checked line by line; every limiting argument closes; every cited theorem is used
-within its hypotheses. The serious problem is a literature omission that makes Theorem L known and makes the stated frontier
-wrong for Hadamard skeletons. Theorems B and H and Cor L$_d$ ($d\ge2$) are not affected.
+**Fatal errors: none.** Every proof was checked line by line, every limiting argument closes, and every cited theorem is used
+within its hypotheses. The serious problems are in what is claimed to be new or open:
+- Theorem L and Cor L$_d$ are immediate from the constructor's own Cor A.3 (§2.2), and Theorem L is also in Nazarov 1993 (§2.1).
+- The frontier stated in Remark L.1, Remark B.3 and §9 is wrong in the fast-growth regime.
+
+Theorems B and H keep their content in the regime where $\Lambda+[-W,W]$ has no periodic gaps.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
-## 2. The main finding: Nazarov 1993, §3.5 ("Zygmund's theorem on the line")
+## 2. The main findings
+
+### 2.1 Nazarov 1993, §3.5 ("Zygmund's theorem on the line")
 
 Source: F. L. Nazarov, *Local estimates for exponential polynomials and their applications to inequalities of the
 uncertainty principle type*, Algebra i Analiz 5:4 (1993) 3–66, §3.5, pp. 53–57; English translation St. Petersburg Math. J. 5
@@ -93,7 +98,8 @@ $|E|$ is handled with his propagation lemma (Cor. 3.5). This is a different meth
      There are infinitely many such $J$, so $H(\Sigma)=\infty$.
 
    The same argument applies to Riesz skeletons, which contain the same stars. Hence Cor L$_d$ ($d\ge2$), Theorem B, Theorem H and
-   Q$_{\rm sep}$ all lie outside §3.5.
+   Q$_{\rm sep}$ all lie outside §3.5. Cor L$_d$ and fast-growing Riesz skeletons are nevertheless excluded, by the periodic-gap
+   route of §2.2.
 
 **Related recent work (checked, not needed).** Kovrijkine's Conjecture 1 (JMAA 2004) is the Logvinenko–Sereda-type version:
 relatively dense $E$ instead of complements of finite-measure sets. It is proved only for $\Lambda\subset\mathbb R_+$ in an unrefereed
@@ -102,11 +108,60 @@ two-sided case is not covered there. For one-sided
 spectra the qualitative uniqueness relevant to Q is trivial anyway: the Hardy-space / Privalov argument gives it. Neither
 result goes beyond Nazarov §3.5 for Q.
 
-**An auditor's remark (a second proof of a special case).** For two-sided Hadamard $\Lambda$ and $2W|S|<1$, the Zak reduction of §2
-gives an elementary proof. Take $p\in(|S|,1/(2W))$. Each fibre $K_p(\alpha)$ is a Hadamard-type set in $\mathbb Z$ with a bounded
-number of representations of differences. So $g_\alpha\in L^1$ is in $L^2$, it vanishes on a set of measure $\ge p-|S|$, and
-Zygmund's theorem (Nazarov's Thm 3.6) gives $g_\alpha=0$ for every $\alpha$. Lemma 2.2 then gives $F=0$. This is
-Kovrijkine's periodization method. It is weaker than §3.5 and is recorded only as a cross-check.
+### 2.2 Periodic gaps: Theorem L and Cor L$_d$ follow from the constructor's own Cor A.3
+
+This point was raised in `blind_reconstruction.md` (claims D2–D3). I read that file only after §§1–6 of the first version were
+complete, and I verified the argument independently; see §7. Write $\|x\|=\operatorname{dist}(x,\mathbb Z)$.
+
+**Nested-interval lemma.** Let $0<k_1<k_2<\cdots$ be real, $W>0$, $\eta\in(0,\frac12)$ and $\varepsilon_j\in(0,\frac12)$, with
+$k_1\ge(1+\varepsilon_1)W/\eta$ and $k_{j+1}\ge\frac{1+2\varepsilon_{j+1}}{2\varepsilon_j}k_j$ for all $j$. Then some $P\in(0,\eta/W]$ has
+$\|Pk_j\|\le\varepsilon_j$ for every $j$.
+
+*Proof.* Let $I_1=[(1-\varepsilon_1)/k_1,(1+\varepsilon_1)/k_1]$; it lies in $(0,\eta/W]$. The set $\{\theta:\|\theta k_{j+1}\|\le\varepsilon_{j+1}\}$ is a
+union of closed intervals of length $2\varepsilon_{j+1}/k_{j+1}$ with period $1/k_{j+1}$. An interval $I_j$ of length $2\varepsilon_j/k_j\ge(1+2\varepsilon_{j+1})/k_{j+1}$
+contains one of them; call it $I_{j+1}$. Take $P\in\bigcap_jI_j$. ∎
+
+**Consequences.** In each case below, $\|Pq\|\le\frac14$ for every $q\in Q=\Lambda+[-W,W]$, i.e.
+$Q\subset c\mathbb Z+[-\frac c4,\frac c4]$ with $c=1/P$. Cor A.3 (from (A1), checked in §3.3) then shows that no nonzero
+$F\in L^2$ vanishing off a set of finite measure has spectrum in $Q$. This holds for every $|S|<\infty$, with no growth
+condition and no restriction on $W$ beyond the stated $k_1$ bound. The sequence $k_j$ need not be integer, and ℚ-independence
+does not help.
+
+| Skeleton | Choice | Requirement | Then |
+|---|---|---|---|
+| (a) $\{0,\pm k_j\}$ | $\varepsilon_j=\eta=\frac18$ | $k_1\ge9W$, $k_{j+1}\ge5k_j$ | Theorem L(ii) without (L2) ((L1) gives ratio $\ge32$ and $k_1\ge32W$) |
+| (b) $\Lambda^{[d]}$ | $\varepsilon_j=\frac1{8d}$, $\eta=\frac18$ | $k_1\ge9W$, $k_{j+1}\ge(4d+1)k_j$; then $\|P\lambda\|\le d\cdot\frac1{8d}$ | Cor L$_d$ without its growth condition (its hypotheses give ratio $\ge32d$) |
+| (c) box (Riesz) skeleton | $\varepsilon_j=2^{-j-3}/A_j$, $\eta=\frac18$ | $k_1\ge9W$, $k_{j+1}\ge(2^{j+2}+1)A_jk_j$; then $\|P\lambda\|\le\sum_jA_j\varepsilon_j\le\frac18$ | no examples at all on such skeletons, including $\mathbb Q$-independent ones |
+
+It suffices that the ratio condition holds for $j\ge j_0$ and $k_{j_0}\ge9(r_{j_0}+W)$, where $r_{j_0}=\sum_{j<j_0}A_jk_j$. To see this,
+start the nesting inside $(0,1/(8(r_{j_0}+W))]$. Then the terms with $j<j_0$ contribute at most $Pr_{j_0}$, and $P(r_{j_0}+W)\le\frac18$.
+
+**Effect on constructor_A.**
+1. Theorem L(ii) and Cor L$_d$ are immediate corollaries of Cor A.3. The fourth-moment proofs are correct but unnecessary for
+   these statements.
+2. Remark L.1's example ($k_j=64^j$, $W\le1$, "[open]") is excluded by Cor A.3 directly, because $\Lambda\subset64\mathbb Z$ and $1<32$.
+   Cor A.3 itself states that "a spectrum organised on a lattice skeleton $\Lambda\subset c\mathbb Z$ with smear $<c/2$ is impossible".
+   Remark L.1 therefore contradicts §2 of the same file.
+3. Remark B.3, bullet 2, is false as stated. It says that for $\mathbb Q$-independent generators the projections modulo every $c$
+   "should have full measure" and that Prop A does not cover Theorem B. Case (c) gives $\mathbb Q$-independent Riesz skeletons
+   satisfying (S1)–(S2) whose projection modulo $1/P$ has measure at most half the period. On them Cor A.3 excludes every $F$,
+   not only indicators.
+4. Cor L.2, "consequently" clause: the hypotheses $k_J\ge32(r_J+W)$ and $(k_J/W_J)e^{-TC_J^2}\to\infty$ give
+   $k_J/k_{J-1}\ge e^{TC_J^2}\ge(2^{J+1}+1)A_{J-1}$ for large $J$, so case (c), started at a late $j_0$, applies. Under these
+   hypotheses there are no examples, and the clause is vacuously true.
+5. §9 M1 (Q$_{\rm sep}$) is stated for all $\mathbb Q$-independent skeletons with (S1)–(S2). Case (c) settles the fast-growing part
+   trivially, so the open core is the part where $\Lambda+[-W,W]+c\mathbb Z$ has full measure for every $c$. That condition is
+   necessary for an example by (A1). (S1) forces only $k_J\gtrsim4r_J$, so bounded ratios such as $k_{j+1}\approx6k_j$ with
+   $A_j=1$ are allowed. There, sums $\sum\varepsilon_jPk_j$ with many terms need not stay near $\mathbb Z$, and the
+   constructor's heuristic may well hold, but this is not proved.
+6. Not affected: Theorem B and Theorem H. Theorem B is new content exactly in the regime without periodic gaps. Theorem H does
+   not involve finite-measure support. Prop E, Prop F and Lemma 7.4 are also unaffected.
+
+The numerics (check 10) confirm the lemma in exact rational arithmetic for (a) with ratio 5 and $J=40$, for (b) with $d=2$, ratio 9
+and $J=20$, and for (c) with $A_j=1$, $J=9$ and all $3^9$ points.
+
+This also supersedes a remark in the first version of this audit: Zygmund's theorem applied fibrewise proves the Hadamard case
+for $2W|S|<1$, but the periodic-gap route needs no restriction on $|S|$.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
