@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 12:22 PT (= 20:22 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled.
+Last updated: 2026-12-08 12:24 PT (= 20:24 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -434,7 +434,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   nonsingular g of D − 1), Prop 2 (resolution formula), Thm 3 (g near Y_{n,m} has N ≤ m(n−m+1): the EJN count is exactly optimal near separable
   harmonics), Thm 4 (c_N ≥ 1/4 + 1.08·10⁻³ by a two-scale construction; CONDITIONAL on Lemma T, outlined). Constructor A resumed for Lemma T in
   full (new file constructor_A_lemmaT.md; bc-c2fcd874…); hostile audit of the frozen file (bc-9dcb8432…); blind level 1 on Prop 1 and Thm 3
-  (bc-902a6f36…). After Lemma T: its own audit plus a blind check of Thm 4.
+  (bc-902a6f36…). After Lemma T: its own audit plus a blind check of Thm 4. Blind level 1 (12:19 PT): Prop 1 and Thm 3 VALID (independent
+  proofs; the bound m(n−m+1) attained exactly for (4,1), (4,2), (4,3), (6,3), (6,4), (8,2), (8,4)).
 - barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Note-writer + constructor A (bc-ca9da313…).
 - bm-energy-real-variable (P038-Q2 / N151): real-variable proof of the Beurling–Malliavin energy theorem. Note-writer + constructor A (bc-ae712ec8…).
 - Remaining never-attempted STILL OPEN problems (37, all rated low or unassessed): N010 N027 N029 N038 N041 N045 N050 N051 N053 N054 N062 N073
