@@ -46,7 +46,7 @@ equal-mass atomisation and the principle of descent; Corollary 5.2; Theorem 2 (s
   (log(1/|E|))^{−2(1−c)} for δ ≥ δ_0, 0 < |E| ≤ e^{−2}, κ_2 = 4^{−c}e^{−2/δ_0}/32; with the H3 example this gives the sharp order
   |E|^c(log(e/|E|))^{−2(1−c)} at fixed δ. Theorem S has one proof only.
 
-## Coordinator's verdict on N146, second pass (2026-12-08 13:16 PT)
+## Coordinator's verdict on N146, second pass (2026-12-08 13:04 PT)
 **VERIFIED (hostile audit + blind reconstruction):** Theorem 1 (the |E|^{c+ε} bound; new as far as we can tell), Theorem 2 (s_0 must depend on δ_0),
 Theorem 3 (the log-corrected bound κ(c)|E|^c(log(e/|E|))^{c−1} fails), with the fixes above. **N146 SOLVED** in the form recorded (the exponent c + ε
 version, left open by the first pass, is proved; with the first pass, the exponent c is optimal and the ideal bound κ(c)|E|^c fails).

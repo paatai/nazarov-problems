@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:12 PT (= 21:12 UTC; hour ~65 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 13:09 PT (= 21:09 UTC; hour ~65 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -471,7 +471,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   conjectured it); Thm 2 new, elementary; Thm 3's measure is the classical incomplete-polynomial extremal measure (Mhaskar–Saff 1985; Saff–Varga
   1979), its use new; cite Erdélyi–Li–Saff 1994, Brudnyi 1999. Blind level 1 (13:03 PT): H1–H3 VALID (H1 by a different route, no atomisation),
   and the blind proved the stronger Theorem S: |F| ≥ κ_2|E|^c(log(1/|E|))^{−2(1−c)}, κ_2 = 4^{−c}e^{−2/δ_0}/32 — with Thm 3 this would be the sharp
-  order. **VERIFIED Thm 1–3 → N146 SOLVED (progress full)** (13:16 PT; mini-observations AUDIT.md). Theorem S (one proof): hostile
+  order. **VERIFIED Thm 1–3 → N146 SOLVED (progress full)** (13:04 PT; mini-observations AUDIT.md). Theorem S (one proof): hostile
   (audit_hostile_N146_S.md; bc-0d15d540…) and independent blind level 1 (blind_reconstruction_N146_S.md; bc-b90e80c8…) running. Paper (standalone, or
   v2 of mini-observations) after Theorem S is settled.
 - gradient-curve-tail / N064: Lemma RS (robust spiral) ⇒ Λ(R) ≤ CR^{3/2}(log R)^{1/4}; constructor B done (12:48 PT; unaudited; commit 290a911,
