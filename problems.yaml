@@ -3449,8 +3449,20 @@ problems:
   year: 2007
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: complete characterization. For a holomorphic self-map phi of the disc other than the identity, the composition operator C_phi on H^2 is strongly asymptotically Toeplitz if and only if beta < 1 at almost every point of E = {|phi| = 1}, i.e. at almost every point of E the angular derivative exists and has modulus less than 1 (beta is the unrestricted lim inf of the Julia quotient). More precisely, for every non-rotation phi the limit of the squared norm of S^(*n) C_phi S^n f equals the integral of |f(phi)|^2 over the part of E where beta > 1. Where beta > 1 the map phi/z sends a region at the boundary into the disc and the mass stays in H^2; where beta < 1 the map z/phi does and the mass leaves; one Cauchy-theorem lemma with a Carleson bound handles both, and {beta = 1} is null by the verified WAT lemma. Consequences: for phi(0) = 0 this recovers SAT iff |phi| < 1 a.e. (Nazarov–Shapiro); for inner non-rotations the limit is the measure of {beta > 1}, at least arccos|phi(0)|/pi, with equality for automorphisms. New as far as we can tell. Open: rates of convergence.'
   openness_file: catalog/openness/F_operators_pde.md
+  target: sat-composition
+  progress: full
+  result: solved
+  short_title: Characterization of strongly asymptotically Toeplitz composition operators
+  keywords:
+  - composition operators
+  - asymptotically Toeplitz operators
+  - angular derivative
+  - Julia–Carathéodory theorem
+  - Hardy space
+  - Carleson measures
+  - inner functions
 - id: N168
   slug: is-the-adjoint-c-strongly-asymptotically-toeplit
   title: Is the adjoint $C_\varphi^*$ strongly asymptotically Toeplitz for every non-rotation $\varphi$?
