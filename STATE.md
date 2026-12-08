@@ -157,7 +157,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - density-zero-spectrum (P113-Q1 / N161, Nazarov–Olevskii: spectrum of uniform density zero for a function supported on a set of finite
   measure): constructor A (21:59 PT; unaudited): open; negative partial results (Theorem B: no indicator on separated skeletons; Theorem L: no
   function on fast lacunary spectra; Theorem H: no zero divisors). Blind (22:41 PT): D1–D4 all VALID, D2–D4 even without the growth /
-  independence hypotheses (Benedicks periodization). Hostile (bc-2ac12872…): running.
+  independence hypotheses (Benedicks periodization). Hostile (22:57 PT): no fatal error; Theorems B, H new AFAWCT; Theorem L / L_d known
+  (Nazarov 1993 §3.5). **VERIFIED → N161 PARTIAL in repo.** Paper writer: launching (paper/density-zero-spectrum/).
 
 ## Fifteenth wave (launched 18:45 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - sat-composition (P044-Q2 / N167, SAT composition operators when φ(0) ≠ 0): constructor A (19:21 PT; unaudited) claims the
