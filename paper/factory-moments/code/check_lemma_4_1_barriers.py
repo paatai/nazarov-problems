@@ -1,4 +1,4 @@
-"""Numerical checks of the two barrier inequalities behind Lemma 4.1 of main.tex (Steps 2(a) and 4 of its proof).
+"""Numerical checks (evidence only, Section 6 of main.tex) of the two barrier inequalities behind Lemma 4.1 (Steps 2(a) and 4 of its proof).
 Here L denotes the exponent of the kernel (1+u^2)^(-L/2); main.tex takes L = beta = q+1.
 
 (U) unresolved regime: for J ~ Hyp(2n, k, n), x = k/2n, K(u) = (1+u^2)^(-L/2),

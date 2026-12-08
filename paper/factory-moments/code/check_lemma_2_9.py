@@ -1,4 +1,4 @@
-# Evidence only (Section 8 of main.tex). (1) Lemma 2.10: for P in Pi_m the degree-n Bernstein coefficients at
+# Evidence only (Section 6 of main.tex). (1) Lemma 2.9: for P in Pi_m the degree-n Bernstein coefficients at
 # n = 4m^2 satisfy |c_k| <= 2||P|| and |c_k - P(k/n)| <= (4m^2/n)||P||; exact rational arithmetic.
 # (2) An auxiliary hypergeometric tail bound, P(|2I-k|>R_n) <= 2 n^-2 with R_n = ceil(2 sqrt(n ln n)) and
 # I ~ H_{2n,n}(k,.); it is not used in main.tex.
@@ -38,7 +38,7 @@ def supnorm(a, grid=4000):
         best = max(best, abs(v))
     return best
 
-print("Lemma K check (Chebyshev T_m(2x-1), ||P||=1):")
+print("Lemma 2.9 check (Chebyshev T_m(2x-1), ||P||=1):")
 for m in range(1, 13):
     a = cheb_monomial(m); n = 4*m*m
     c = bern_coeffs(a, n)
@@ -47,7 +47,7 @@ for m in range(1, 13):
     print(f"m={m:2d} n={n:4d} max|c_k|={mx:.4f} (bound 2)  max|c_k-P(k/n)|={dev:.4f} (bound {4*m*m/n:.2f})")
 
 random.seed(1)
-print("Lemma K check (random integer polynomials):")
+print("Lemma 2.9 check (random integer polynomials):")
 worst = 0
 for trial in range(40):
     m = random.randint(2, 9); a = [random.randint(-50, 50) for _ in range(m+1)]

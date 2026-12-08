@@ -1,0 +1,7 @@
+tail self-test, beta=0.4, P=3, M=50 (brute-force sum up to 4e6 vs tail formula):
+   upper tail: brute=-4.471785779520e-02  formula=-4.471826583021e-02  difference=4.1e-07
+   lower tail: brute=-4.476510762756e-02  formula=-4.476551825667e-02  difference=4.1e-07
+tail self-test, beta=0.4, P=3, M=500 (brute-force sum up to 4e6 vs tail formula):
+   upper tail: brute=-1.787497475245e-02  formula=-1.787497641585e-02  difference=1.7e-09
+   lower tail: brute=-1.787687961189e-02  formula=-1.787688127685e-02  difference=1.7e-09
+   (the differences scale like M^(-2-beta); delta_B uses M = 20000 or M = 6000)

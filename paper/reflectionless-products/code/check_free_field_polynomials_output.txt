@@ -1,0 +1,8 @@
+beta=0.3 j=0: max deviation from the odd polynomial of degree 1 = 3.9e-31;  leading coefficient = +2.075986
+beta=0.3 j=1: max deviation from the odd polynomial of degree 3 = 4.9e-32;  leading coefficient = +1.034533
+beta=0.3 j=2: max deviation from the odd polynomial of degree 5 = 1.5e-31;  leading coefficient = +0.734001
+beta=0.3 j=3: max deviation from the odd polynomial of degree 7 = 4.7e-31;  leading coefficient = +0.583531
+beta=0.7 j=0: max deviation from the odd polynomial of degree 1 = 1.2e-30;  leading coefficient = +2.468124
+beta=0.7 j=1: max deviation from the odd polynomial of degree 3 = 3.9e-31;  leading coefficient = +1.888115
+beta=0.7 j=2: max deviation from the odd polynomial of degree 5 = 3.9e-31;  leading coefficient = +1.641716
+beta=0.7 j=3: max deviation from the odd polynomial of degree 7 = 3.9e-31;  leading coefficient = +1.492789

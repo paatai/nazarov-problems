@@ -1,4 +1,4 @@
-"""Numerical check (evidence only, Section 8 of main.tex): the mechanism of Proposition C(b).
+"""Numerical check (evidence only, Section 6 of main.tex): the mechanism of Proposition C(b).
 
 Relaxed LP. Unknowns: degree-2^i Bernstein coefficients of h_{2^i}, i = 0..J. Constraints (all used by the proof of
 Prop. C(b), nothing else): coefficients in [0,1]; dyadic consistency h_{2^{i+1}} <=_{2^{i+1}} h_{2^i};

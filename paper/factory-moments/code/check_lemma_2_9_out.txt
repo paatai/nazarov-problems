@@ -1,4 +1,4 @@
-Lemma K check (Chebyshev T_m(2x-1), ||P||=1):
+Lemma 2.9 check (Chebyshev T_m(2x-1), ||P||=1):
 m= 1 n=   4 max|c_k|=1.0000 (bound 2)  max|c_k-P(k/n)|=0.0000 (bound 1.00)
 m= 2 n=  16 max|c_k|=1.1333 (bound 2)  max|c_k-P(k/n)|=0.1333 (bound 1.00)
 m= 3 n=  36 max|c_k|=1.1336 (bound 2)  max|c_k-P(k/n)|=0.1369 (bound 1.00)
@@ -11,7 +11,7 @@ m= 9 n= 324 max|c_k|=1.1332 (bound 2)  max|c_k-P(k/n)|=0.1415 (bound 1.00)
 m=10 n= 400 max|c_k|=1.1335 (bound 2)  max|c_k-P(k/n)|=0.1416 (bound 1.00)
 m=11 n= 484 max|c_k|=1.1333 (bound 2)  max|c_k-P(k/n)|=0.1417 (bound 1.00)
 m=12 n= 576 max|c_k|=1.1332 (bound 2)  max|c_k-P(k/n)|=0.1418 (bound 1.00)
-Lemma K check (random integer polynomials):
+Lemma 2.9 check (random integer polynomials):
 worst ratio max|c_k|/||P|| at n=4m^2: 1.018
 Hypergeometric tail check:
 n=    4 R=   5 max_k P(|2I-k|>R)=0.000e+00  bound 2n^-2=1.250e-01

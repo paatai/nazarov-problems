@@ -1,0 +1,9 @@
+beta=0.5 l=0.2 n=6: coeffs=[1.221362e+00 1.020242e-01 1.544431e-02 2.442927e-03 3.970664e-04
+ 5.197676e-05 1.735742e-05]
+   max|residual|/max|atom field| = 5.32e-11;  min of p on the grid = 1.221362 (at u=0.000); slab mass = 0.438131, atom weight b = 1.0
+t= 0.000  field =  1.821e-18
+t= 0.020  field =  4.902e-11
+t= 0.100  field =  4.299e-11
+t= 0.180  field = -6.327e-11
+t= 0.199  field = -2.107e-11
+scale: |field of the atoms alone| at t=0.18 is about 0.906879003218261

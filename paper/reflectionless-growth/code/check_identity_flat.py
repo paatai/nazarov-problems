@@ -1,5 +1,5 @@
 """Numerical check (evidence only, not proof) for the paper
-"Isolated clusters and gaps in reflectionless measures for Riesz transforms":
+"Power growth of reflectionless measures for Riesz transforms":
 identity (7.2) of Proposition 7.1 on flat reflectionless measures, where both sides can be
 computed independently.
 

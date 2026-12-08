@@ -1,0 +1,27 @@
+(1) Jacobian D_xG(0,0) vs the circulant matrix J
+   beta=0.3 N=2: max|D_xG - (J_j - J_0)|=6.52e-08; singular values of D_xG=[3.962765]; eig(J)=[-2.802098  0.      ] vs -A(theta_m)=[-2.802098 -0.      ]
+   beta=0.3 N=3: max|D_xG - (J_j - J_0)|=3.12e-08; singular values of D_xG=[4.659857 2.69037 ]; eig(J)=[-2.69037 -2.69037 -0.     ] vs -A(theta_m)=[-2.69037 -2.69037 -0.     ]
+   beta=0.3 N=4: max|D_xG - (J_j - J_0)|=7.19e-08; singular values of D_xG=[5.267507 2.701346 2.539054]; eig(J)=[-2.802098 -2.539054 -2.539054  0.      ] vs -A(theta_m)=[-2.802098 -2.539054 -2.539054 -0.      ]
+   beta=0.3 N=5: max|D_xG - (J_j - J_0)|=5.88e-08; singular values of D_xG=[5.807424 2.762708 2.560824 2.407372]; eig(J)=[-2.762708 -2.762708 -2.407372 -2.407372 -0.      ] vs -A(theta_m)=[-2.762708 -2.762708 -2.407372 -2.407372 -0.      ]
+   beta=0.7 N=2: max|D_xG - (J_j - J_0)|=1.87e-09; singular values of D_xG=[5.630861]; eig(J)=[-3.98162  0.     ] vs -A(theta_m)=[-3.98162 -0.     ]
+   beta=0.7 N=3: max|D_xG - (J_j - J_0)|=2.23e-10; singular values of D_xG=[6.317734 3.647546]; eig(J)=[-3.647546 -3.647546  0.      ] vs -A(theta_m)=[-3.647546 -3.647546 -0.      ]
+   beta=0.7 N=4: max|D_xG - (J_j - J_0)|=8.94e-10; singular values of D_xG=[7.034473 3.640948 3.216297]; eig(J)=[-3.98162  -3.216297 -3.216297  0.      ] vs -A(theta_m)=[-3.98162  -3.216297 -3.216297 -0.      ]
+   beta=0.7 N=5: max|D_xG - (J_j - J_0)|=1.48e-09; singular values of D_xG=[7.678523 3.862355 3.218559 2.861554]; eig(J)=[-3.862355 -3.862355 -2.861554 -2.861554 -0.      ] vs -A(theta_m)=[-3.862355 -3.862355 -2.861554 -2.861554 -0.      ]
+(2) Newton's method for configurations whose support is not an arithmetic progression
+   beta=0.3 N=3 w=[1.   1.1  0.95]: x=[0.       0.031067 0.038688]  |G|=3.7e-13  Hurwitz-kernel field spread=6.2e-12  gaps=[1.031067 1.007622 0.961312]
+   beta=0.3 N=4 w=[1.08 0.96 1.03 1.  ]: x=[ 0.        0.002255 -0.018874 -0.021158]  |G|=3.1e-13  Hurwitz-kernel field spread=8.7e-12  gaps=[1.002255 0.978871 0.997716 1.021158]
+   beta=0.3 N=5 w=[1.05 0.9  1.07 1.02 0.97]: x=[ 0.       -0.025994 -0.042283 -0.00129  -0.00739 ]  |G|=3.5e-13  Hurwitz-kernel field spread=1.0e-11  gaps=[0.974006 0.983711 1.040993 0.993899 1.00739 ]
+   beta=0.7 N=3 w=[1.   1.1  0.95]: x=[0.       0.028817 0.035727]  |G|=7.8e-15  Hurwitz-kernel field spread=2.3e-13  gaps=[1.028817 1.00691  0.964273]
+   beta=0.7 N=4 w=[1.08 0.96 1.03 1.  ]: x=[ 0.        0.001999 -0.017761 -0.019816]  |G|=9.9e-15  Hurwitz-kernel field spread=2.7e-13  gaps=[1.001999 0.98024  0.997945 1.019816]
+   beta=0.7 N=5 w=[1.05 0.9  1.07 1.02 0.97]: x=[ 0.       -0.024598 -0.03997  -0.001598 -0.006717]  |G|=1.0e-14  Hurwitz-kernel field spread=3.2e-13  gaps=[0.975402 0.984628 1.038372 0.994881 1.006717]
+(3) N=2: G_1 on the line x0=x1, and the transversal derivative
+   beta=0.3 w=[1.2 0.9]: G1(0.05,0.05)=-3.5e-12, dG1/dx1 at (0,0)=-2.9422
+   beta=0.3 w=[0.7 1.4]: G1(0.05,0.05)=-3.5e-12, dG1/dx1 at (0,0)=-2.9422
+   beta=0.7 w=[1.2 0.9]: G1(0.05,0.05)=-1.5e-13, dG1/dx1 at (0,0)=-4.1807
+   beta=0.7 w=[0.7 1.4]: G1(0.05,0.05)=-1.5e-13, dG1/dx1 at (0,0)=-4.1807
+(4) Lemma 4.2
+   beta=0.05: min of S on the grid = 2.6325e-04;  S(1): polylog=0.93488369265268  integral=0.93488369265268  difference=8.5e-22
+   beta=0.3: min of S on the grid = 3.2889e-04;  S(1): polylog=1.00878077646303  integral=1.00878077646303  difference=-1.7e-21
+   beta=0.5: min of S on the grid = 3.8010e-04;  S(1): polylog=1.04398210284916  integral=1.04398210284916  difference=-1.7e-21
+   beta=0.8: min of S on the grid = 4.5366e-04;  S(1): polylog=1.06815676627606  integral=1.06815676627606  difference=1.7e-21
+   beta=0.99: min of S on the grid = 4.9774e-04;  S(1): polylog=1.07085834743629  integral=1.07085834743629  difference=0.0e+00

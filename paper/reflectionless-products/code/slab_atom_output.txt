@@ -1,0 +1,60 @@
+beta=0.3: free field of (1-v^2)^(beta/2) divided by x: [2.0759857235 2.0759857235 2.0759857235 2.0759857235]  C_beta = 2.0759857235
+beta=0.5: free field of (1-v^2)^(beta/2) divided by x: [2.2214414691 2.2214414691 2.2214414691 2.2214414691]  C_beta = 2.2214414691
+beta=0.8: free field of (1-v^2)^(beta/2) divided by x: [2.6426127994 2.6426127994 2.6426127994 2.6426127994]  C_beta = 2.6426127994
+beta=0.3 l=0.05 n=3: coeffs=[7.070390e-01 3.024948e-03 2.915424e-05 2.954866e-07]
+   max|residual|/max|atom field| = 4.06e-12;  min of p on the grid = 0.707039 (at u=0.000); slab mass = 0.065036, atom weight b = 1.0
+beta=0.3 l=0.05 n=6: coeffs=[7.070390e-01 3.024948e-03 2.915699e-05 2.903568e-07 2.916814e-09
+ 1.423761e-11 5.717650e-12]
+   max|residual|/max|atom field| = 2.03e-15;  min of p on the grid = 0.707039 (at u=0.000); slab mass = 0.065036, atom weight b = 1.0
+beta=0.3 l=0.2 n=3: coeffs=[1.410292 0.079374 0.011401 0.002496]
+   max|residual|/max|atom field| = 3.72e-07;  min of p on the grid = 1.410292 (at u=0.000); slab mass = 0.527887, atom weight b = 1.0
+beta=0.3 l=0.2 n=6: coeffs=[1.410294e+00 7.931125e-02 1.176701e-02 1.854014e-03 3.010443e-04
+ 3.939225e-05 1.315627e-05]
+   max|residual|/max|atom field| = 2.23e-11;  min of p on the grid = 1.410294 (at u=0.000); slab mass = 0.527887, atom weight b = 1.0
+beta=0.3 l=0.35 n=3: coeffs=[2.98697  0.387467 0.063339 0.201997]
+   max|residual|/max|atom field| = 8.28e-05;  min of p on the grid = 2.986970 (at u=0.000); slab mass = 2.018522, atom weight b = 1.0
+beta=0.3 l=0.35 n=6: coeffs=[ 2.98751   0.370816  0.155318  0.046925  0.09985  -0.073383  0.058964]
+   max|residual|/max|atom field| = 3.04e-07;  min of p on the grid = 2.987510 (at u=0.000); slab mass = 2.018616, atom weight b = 1.0
+beta=0.3 l=0.45 n=3: coeffs=[ 8.998912  1.952881 -2.254656  4.237783]
+   max|residual|/max|atom field| = 2.70e-03;  min of p on the grid = 8.998912 (at u=0.000); slab mass = 8.021268, atom weight b = 1.0
+beta=0.3 l=0.45 n=6: coeffs=[  9.035423   1.230734   2.483422  -9.659618  26.996306 -31.916652
+  15.183495]
+   max|residual|/max|atom field| = 1.38e-04;  min of p on the grid = 9.035423 (at u=0.000); slab mass = 8.039017, atom weight b = 1.0
+beta=0.5 l=0.05 n=3: coeffs=[4.928916e-01 2.943816e-03 2.864026e-05 2.906037e-07]
+   max|residual|/max|atom field| = 8.80e-12;  min of p on the grid = 0.492892 (at u=0.000); slab mass = 0.043154, atom weight b = 1.0
+beta=0.5 l=0.05 n=6: coeffs=[4.928916e-01 2.943816e-03 2.864296e-05 2.855632e-07 2.864882e-09
+ 1.852479e-11 3.886330e-12]
+   max|residual|/max|atom field| = 2.11e-15;  min of p on the grid = 0.492892 (at u=0.000); slab mass = 0.043154, atom weight b = 1.0
+beta=0.5 l=0.2 n=3: coeffs=[1.221359 0.102107 0.014962 0.003289]
+   max|residual|/max|atom field| = 7.98e-07;  min of p on the grid = 1.221359 (at u=0.000); slab mass = 0.438131, atom weight b = 1.0
+beta=0.5 l=0.2 n=6: coeffs=[1.221362e+00 1.020242e-01 1.544431e-02 2.442927e-03 3.970664e-04
+ 5.197676e-05 1.735742e-05]
+   max|residual|/max|atom field| = 5.32e-11;  min of p on the grid = 1.221362 (at u=0.000); slab mass = 0.438131, atom weight b = 1.0
+beta=0.5 l=0.35 n=3: coeffs=[2.728198 0.564661 0.0937   0.311524]
+   max|residual|/max|atom field| = 1.71e-04;  min of p on the grid = 2.728198 (at u=0.000); slab mass = 1.796589, atom weight b = 1.0
+beta=0.5 l=0.35 n=6: coeffs=[ 2.72898   0.538958  0.235772  0.07185   0.154544 -0.113735  0.09139 ]
+   max|residual|/max|atom field| = 7.02e-07;  min of p on the grid = 2.728980 (at u=0.000); slab mass = 1.796685, atom weight b = 1.0
+beta=0.5 l=0.45 n=3: coeffs=[ 8.286075  3.129998 -4.072597  7.437851]
+   max|residual|/max|atom field| = 5.22e-03;  min of p on the grid = 8.286075 (at u=0.000); slab mass = 7.330041, atom weight b = 1.0
+beta=0.5 l=0.45 n=6: coeffs=[  8.337515   1.851503   4.337226 -17.34692   48.330566 -57.176774
+  27.185407]
+   max|residual|/max|atom field| = 2.96e-04;  min of p on the grid = 8.337515 (at u=0.000); slab mass = 7.348292, atom weight b = 1.0
+beta=0.8 l=0.05 n=3: coeffs=[2.605018e-01 1.966097e-03 1.930975e-05 1.961525e-07]
+   max|residual|/max|atom field| = 2.04e-11;  min of p on the grid = 0.260502 (at u=0.000); slab mass = 0.021341, atom weight b = 1.0
+beta=0.8 l=0.05 n=6: coeffs=[2.605018e-01 1.966096e-03 1.931158e-05 1.927463e-07 1.929370e-09
+ 1.709561e-11 9.463618e-13]
+   max|residual|/max|atom field| = 2.24e-15;  min of p on the grid = 0.260502 (at u=0.000); slab mass = 0.021341, atom weight b = 1.0
+beta=0.8 l=0.2 n=3: coeffs=[0.924062 0.104208 0.015597 0.003447]
+   max|residual|/max|atom field| = 1.82e-06;  min of p on the grid = 0.924062 (at u=0.000); slab mass = 0.311957, atom weight b = 1.0
+beta=0.8 l=0.2 n=6: coeffs=[9.240641e-01 1.041203e-01 1.610450e-02 2.558184e-03 4.162711e-04
+ 5.449131e-05 1.820939e-05]
+   max|residual|/max|atom field| = 1.42e-10;  min of p on the grid = 0.924064 (at u=0.000); slab mass = 0.311957, atom weight b = 1.0
+beta=0.8 l=0.35 n=3: coeffs=[2.290109 0.702265 0.116967 0.415037]
+   max|residual|/max|atom field| = 3.68e-04;  min of p on the grid = 2.290109 (at u=0.000); slab mass = 1.446240, atom weight b = 1.0
+beta=0.8 l=0.35 n=6: coeffs=[ 2.291075  0.667758  0.307321  0.094377  0.206604 -0.152479  0.122292]
+   max|residual|/max|atom field| = 1.77e-06;  min of p on the grid = 2.291075 (at u=0.000); slab mass = 1.446285, atom weight b = 1.0
+beta=0.8 l=0.45 n=3: coeffs=[ 7.11776   4.579054 -6.943783 12.178517]
+   max|residual|/max|atom field| = 1.01e-02;  min of p on the grid = 7.117760 (at u=0.000); slab mass = 6.210485, atom weight b = 1.0
+beta=0.8 l=0.45 n=6: coeffs=[  7.181963   2.449621   7.041318 -29.169881  80.875518 -95.69489
+  45.420114]
+   max|residual|/max|atom field| = 6.59e-04;  min of p on the grid = 7.181963 (at u=0.000); slab mass = 6.219473, atom weight b = 1.0

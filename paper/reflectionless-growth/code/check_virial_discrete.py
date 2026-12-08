@@ -1,5 +1,5 @@
 """Numerical check (evidence only, not proof) for the paper
-"Isolated clusters and gaps in reflectionless measures for Riesz transforms".
+"Power growth of reflectionless measures for Riesz transforms".
 
 (A) Lemma 3.1 and Proposition A on finite atomic measures with a gap (diagonal terms set to 0,
     consistent with H(x,x) = 0): the pairing <R(f_k mu),1>_mu computed from definition (1.1)

@@ -1,4 +1,4 @@
-"""Numerical check (evidence only, Section 8 of main.tex): end-to-end test of the one-bump sandwich of Lemma 4.1.
+"""Numerical check (evidence only, Section 6 of main.tex): end-to-end test of the one-bump sandwich of Lemma 4.1.
 
 The proven constants (c_* ~ 1e-7 for beta = 2) make N_b astronomically large, so the structure is tested with
 practical constants: q = 1 (QI_n = B_n), beta = L = 2, theta = 1, c_* = 1, D = 1.25 x (numerically needed D),

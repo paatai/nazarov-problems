@@ -85,11 +85,11 @@ For $k\ge0$ let $\Pi_k$ be the space of real polynomials of degree at most $k$, 
 \item[\Pcond] some factory for $f$ satisfies $\E_pN^\alpha<\infty$ for every $p\in[0,1]$;
 \item[\Bcond] $\sum_{k\ge1}k^{2\alpha-1}E_k(f)<\infty$.
 \end{itemize}
-Since $E_k(f)$ is nonincreasing in $k$, grouping the terms with $2^j\le k<2^{j+1}$ shows that \Bcond is equivalent to
+Since $E_k(f)$ is nonincreasing in $k$, grouping the terms with $2^j\le k<2^{j+1}$ shows that \Bcond{} is equivalent to
 \begin{equation}\label{eq:Bdyadic}
 \sum_{j\ge0}4^{j\alpha}E_{2^j}(f)<\infty .
 \end{equation}
-Condition \Bcond is our formalization of ``Besov smoothness of $f$, with proper attention to boundary effects''. Let $\omega^r_\varphi(f,t)$ be the modulus of smoothness of Ditzian and Totik \cite{DT} of order $r$ with the step weight $\varphi(x)=\sqrt{x(1-x)}$. For $r>2\alpha$, the Jackson-type theorem \cite[Theorem~7.2.1]{DT}, its weak converse \cite[Theorem~7.2.4]{DT} and a summation by parts show that \Bcond holds if and only if $\sum_{j\ge0}4^{j\alpha}\omega^r_\varphi(f,2^{-j})<\infty$, that is, if and only if $f$ belongs to the Besov space $B^{2\alpha}_{\infty,1}$ defined by this modulus. The step weight accounts for the boundary: polynomials of degree $k$ resolve the scale $\varphi(x)/k+1/k^2$ near $x$, which is comparable to $\Delta_{k^2}(x)$. We do not use this equivalence.
+Condition \Bcond{} is our formalization of ``Besov smoothness of $f$, with proper attention to boundary effects''. Let $\omega^r_\varphi(f,t)$ be the modulus of smoothness of Ditzian and Totik \cite{DT} of order $r$ with the step weight $\varphi(x)=\sqrt{x(1-x)}$. For $r>2\alpha$, the Jackson-type theorem \cite[Theorem~7.2.1]{DT}, its weak converse \cite[Theorem~7.2.4]{DT} and a summation by parts show that \Bcond{} holds if and only if $\sum_{j\ge0}4^{j\alpha}\omega^r_\varphi(f,2^{-j})<\infty$, that is, if and only if $f$ belongs to the Besov space $B^{2\alpha}_{\infty,1}$ defined by this modulus. The step weight accounts for the boundary: polynomials of degree $k$ resolve the scale $\varphi(x)/k+1/k^2$ near $x$, which is comparable to $\Delta_{k^2}(x)$. We do not use this equivalence.
 
 \subsection*{Results}
 The first result is the expected sufficiency of \Bcond, with an explicit uniform tail.
@@ -103,12 +103,12 @@ and
 \begin{equation}\label{eq:A-moment}
 \sup_{p\in[0,1]}\E_pN^\alpha\le(K4^{j_0})^\alpha+\varkappa_\alpha+8(4K)^\alpha\sum_{j\ge0}4^{j\alpha}E_{2^j}(f)<\infty,
 \end{equation}
-where $\varkappa_\alpha:=\sum_{n\ge1}((n+1)^\alpha-n^\alpha)\,2^{1-n}$. In particular \Bcond implies \Ucond.
+where $\varkappa_\alpha:=\sum_{n\ge1}((n+1)^\alpha-n^\alpha)\,2^{1-n}$. In particular \Bcond{} implies \Ucond.
 \end{thmL}
 
 Theorem~\ref{thm:A} is a routine consequence of the mixture construction of Taylor \cite[Lemmas~3.1 and~3.2 and Proposition~3.3]{Ta}, both in Taylor's counting, in which fair tosses are free, and in the counting of \cite{HNP}, in which every round contains one fair toss (Remark~\ref{rem:taylor}). We give a direct proof in the model of \cite{HNP} by consistent polynomial sandwiches (Section~\ref{sec:A}). It yields the explicit bound \eqref{eq:A-tail} and sets up the formalism used for Theorem~\ref{thm:B}.
 
-The main new result is that \Bcond is not necessary for \Ucond. Fix $\psi\in C^\infty(\R)$ with support in $(-1,1)$, $0\le\psi\le1$ and $\psi(0)=1$.
+The main new result is that \Bcond{} is not necessary for \Ucond. Fix $\psi\in C^\infty(\R)$ with support in $(-1,1)$, $0\le\psi\le1$ and $\psi(0)=1$.
 
 \begin{thmL}{B}\label{thm:B}
 Let $\alpha>0$. There are an integer $j_0\ge10$, depending only on $\alpha$, and a number $\eps_0\in(0,1/4]$, depending only on $\alpha$ and $\psi$, such that for $0<\eps\le1/4$ the function
@@ -118,11 +118,11 @@ f_\eps(x):=\frac12+\eps\sum_{j\ge j_0}2^{-2\alpha j}\,\psi\bigl(2^j(x-\xi_j)\big
 is continuous with values in $[1/2,3/4]$ and has the following properties.
 \begin{itemize}
 \item[(a)] If $\eps\le\eps_0$, then $f_\eps$ has a factory with $\sup_{p\in[0,1]}\E_pN^\alpha<\infty$; that is, $f_\eps$ satisfies \Ucond.
-\item[(b)] There are $0<c\le C$ such that $ck^{-2\alpha}\le E_k(f_\eps)\le Ck^{-2\alpha}$ for all $k\ge1$. In particular $\sum_kk^{2\alpha-1}E_k(f_\eps)=\infty$, so $f_\eps$ does not satisfy \Bcond.
+\item[(b)] There are numbers $0<c\le C$ with $ck^{-2\alpha}\le E_k(f_\eps)\le Ck^{-2\alpha}$ for all $k\ge1$. Hence the series $\sum_kk^{2\alpha-1}E_k(f_\eps)$ diverges, and $f_\eps$ does not satisfy \Bcond.
 \end{itemize}
 \end{thmL}
 
-The mechanism is the position of the supremum. By \eqref{eq:moment}, \Ucond asks for a bound on $\sup_p\sum_nn^{\alpha-1}\Pb_p(N>n)$, whereas a bound in terms of best approximation, as in Theorem~\ref{thm:A}, controls $\sum_nn^{\alpha-1}\sup_p\Pb_p(N>n)$. In $f_\eps$ the bump of width $2^{-j}$ is at distance about $2^{-j/2}$ from its neighbours, so that every $p$ sees essentially one scale. The key step is a consistent sandwich for a single bump of width $w$ and height $\eps w^{2\alpha}$ whose contribution to $\sum_nn^\alpha(h_n-g_n)(p)$ along dyadic $n$ is $O(\eps\min\{1,(w/|p-\xi|)^\alpha\})$, where $\xi$ is the centre of the bump (Lemma~\ref{lem:B1}).
+The mechanism is the position of the supremum. By \eqref{eq:moment}, \Ucond{} asks for a bound on $\sup_p\sum_nn^{\alpha-1}\Pb_p(N>n)$, whereas a bound in terms of best approximation, as in Theorem~\ref{thm:A}, controls $\sum_nn^{\alpha-1}\sup_p\Pb_p(N>n)$. In $f_\eps$ the bump of width $2^{-j}$ is at distance about $2^{-j/2}$ from its neighbours, so that every $p$ sees essentially one scale. The key step is a consistent sandwich for a single bump of width $w$ and height $\eps w^{2\alpha}$ whose contribution to $\sum_nn^\alpha(h_n-g_n)(p)$ along dyadic $n$ is $O(\eps\min\{1,(w/|p-\xi|)^\alpha\})$, where $\xi$ is the centre of the bump (Lemma~\ref{lem:B1}).
 
 For $0<\alpha<1$ the order of best approximation does not determine \Ucond.
 
@@ -138,30 +138,30 @@ Let $0<\alpha<1$, $0<c<2^{2\alpha-1}$ and $f_0(x):=\frac12+c|x-\frac12|^{2\alpha
 Here and below $a_k\asymp b_k$ means that $c'\le a_k/b_k\le C'$ for all $k$ in question, with positive constants $c',C'$. The hypothesis of (b) can be met: by \cite[Theorem~8]{HNP} and \cite[Theorem~1.1]{BF}, $f_0$ has factories with $\Pb_p(N>n)\le C\Delta_n(p)^{2\alpha}\le Cn^{-\alpha}$ (Remark~\ref{rem:satisfiable}).
 
 \begin{corL}{C1}\label{cor:C1}
-Let $0<\alpha<1$. There are continuous functions $f_0,f_1\colon[0,1]\to(0,1)$ with $E_k(f_0)\le E_k(f_1)$ for all $k\ge0$ and $E_k(f_0)\asymp E_k(f_1)\asymp k^{-2\alpha}$ for $k\ge1$, such that $f_1$ satisfies \Ucond and $f_0$ does not. Consequently there is no property $\Phi$ of sequences of nonnegative numbers such that, for every continuous $f\colon[0,1]\to(0,1)$, $f$ satisfies \Ucond if and only if $(E_k(f))_{k\ge0}$ has $\Phi$, and such that $\Phi$ is monotone (if $b$ has $\Phi$ and $0\le a_k\le b_k$ for all $k$, then $a$ has $\Phi$) or invariant under $\asymp$ (if $b$ has $\Phi$ and $a_k\asymp b_k$ for $k\ge0$, then $a$ has $\Phi$).
+Let $0<\alpha<1$. There are continuous functions $f_0,f_1\colon[0,1]\to(0,1)$ with $E_k(f_0)\le E_k(f_1)$ for all $k\ge0$ and $E_k(f_0)\asymp E_k(f_1)\asymp k^{-2\alpha}$ for $k\ge1$, such that $f_1$ satisfies \Ucond{} and $f_0$ does not. Consequently there is no property $\Phi$ of sequences of nonnegative numbers such that, for every continuous $f\colon[0,1]\to(0,1)$, $f$ satisfies \Ucond{} if and only if $(E_k(f))_{k\ge0}$ has $\Phi$, and such that $\Phi$ is monotone (if $b$ has $\Phi$ and $0\le a_k\le b_k$ for all $k$, then $a$ has $\Phi$) or invariant under $\asymp$ (if $b$ has $\Phi$ and $a_k\asymp b_k$ for $k\ge0$, then $a$ has $\Phi$).
 \end{corL}
 
-Proposition~\ref{prop:C}(b) uses its hypotheses only for $p$ in a neighbourhood of $1/2$, and it applies to algorithms that ignore the fair coin; see Remark~\ref{rem:local} for a consequence related to a question of Nacu and Peres \cite[Question~3]{NP}. For $\alpha\ge1$ we do not know whether the cusp satisfies \Ucond, and nothing proved here excludes that, for $\alpha\ge1$, \Ucond is equivalent to $E_k(f)=O(k^{-2\alpha})$.
+Proposition~\ref{prop:C}(b) uses its hypotheses only for $p$ in a neighbourhood of $1/2$, and it applies to algorithms that ignore the fair coin; see Remark~\ref{rem:local} for a consequence related to a question of Nacu and Peres \cite[Question~3]{NP}. For $\alpha\ge1$ we do not know whether the cusp satisfies \Ucond, and nothing proved here excludes that, for $\alpha\ge1$, \Ucond{} is equivalent to $E_k(f)=O(k^{-2\alpha})$.
 
 In Section~\ref{sec:D} we propose a characterization, Conjecture~\ref{conj:D}, in terms of local approximation numbers $e_n(f;p)$, the error of approximation of $f$ near $p$ by polynomials of a fixed degree $q$, with weight $(1+|y-p|/\Delta_n(p))^{-(2q+2)}$. The conjecture asks for a bound on $\sup_p\sum_\ell2^{\ell\alpha}e_{2^\ell}(f;p)$, with the supremum outside the sum. We prove that it is consistent with Theorems~\ref{thm:A} and~\ref{thm:B} and Proposition~\ref{prop:C} (Proposition~\ref{prop:D}).
 
 \subsection*{Context}
-Nacu and Peres \cite[Propositions~22 and~23]{NP} proved, for algorithms that toss only the $p$-coin, that a finite $k$-th moment of $N$ on an open set $S\subset(0,1)$, with tails of the moments that decrease uniformly on $S$, forces $f\in C^k(S)$, and that $\sup_{p\in I}\E_pN<\infty$ on a closed interval $I\subset(0,1)$ forces $f$ to be Lipschitz on $I$. They asked whether, possibly subject to some technical conditions, a simulation with uniformly bounded $k$-th moment exists if and only if $f$ has $k$ continuous derivatives \cite[Question~3]{NP}. On the sufficient side, \cite[Theorem~8]{HNP} and \cite[Theorem~1.1]{BF} give \Ucond whenever $f\in C^\beta[0,1]$ for some $\beta>2\alpha$, because $\Delta_n\le n^{-1/2}$.
+Nacu and Peres \cite[Propositions~22 and~23]{NP} proved, for algorithms that toss only the $p$-coin, that a finite $k$-th moment of $N$ on an open set $S\subset(0,1)$, with tails of the moments that decrease uniformly on $S$, forces $f\in C^k(S)$, and that $\sup_{p\in I}\E_pN<\infty$ on a closed interval $I\subset(0,1)$ forces $f$ to be Lipschitz on $I$. They asked whether, possibly subject to some technical conditions, a simulation with uniformly bounded $k$-th moment exists if and only if $f$ has $k$ continuous derivatives \cite[Question~3]{NP}. On the sufficient side, \cite[Theorem~8]{HNP} and \cite[Theorem~1.1]{BF} give \Ucond{} whenever $f\in C^\beta[0,1]$ for some $\beta>2\alpha$, because $\Delta_n\le n^{-1/2}$.
 
-Taylor \cite[Theorem~1.1]{Ta} proved that for continuous $f\colon[0,1]\to(0,1)$ and $q>0$ some algorithm has $\sup_p\Pb_p(N>n)=O((1+n)^{-q})$ if and only if $E_k(f)=O(k^{-2q})$. In his counting only the tosses of the $p$-coin count. His necessity part \cite[Proposition~4.3]{Ta} applies to arbitrary adaptive algorithms, and a factory in the model of \cite{HNP} is such an algorithm, whose number of $p$-tosses is $N$. By Markov's inequality, \Ucond implies $\sup_p\Pb_p(N>n)\le Cn^{-\alpha}$. Hence
+Taylor \cite[Theorem~1.1]{Ta} proved that for continuous $f\colon[0,1]\to(0,1)$ and $q>0$ some algorithm has $\sup_p\Pb_p(N>n)=O((1+n)^{-q})$ if and only if $E_k(f)=O(k^{-2q})$. In his counting only the tosses of the $p$-coin count. His necessity part \cite[Proposition~4.3]{Ta} applies to arbitrary adaptive algorithms, and a factory in the model of \cite{HNP} is such an algorithm, whose number of $p$-tosses is $N$. By Markov's inequality, \Ucond{} implies $\sup_p\Pb_p(N>n)\le Cn^{-\alpha}$. Hence
 \begin{equation}\label{eq:landscape}
 \Bcond\ \Longrightarrow\ \Ucond\ \Longrightarrow\ E_k(f)=O(k^{-2\alpha}),
 \end{equation}
-and Theorem~\ref{thm:B} and Proposition~\ref{prop:C} show that neither implication can be reversed, the second one for $0<\alpha<1$. In the terminology above, \Bcond is the Besov space $B^{2\alpha}_{\infty,1}$ of the Ditzian--Totik modulus and $E_k(f)=O(k^{-2\alpha})$ is the corresponding space $B^{2\alpha}_{\infty,\infty}$ (Remark~\ref{rem:DT}). We use the tools of the companion paper \cite{BF}: the fair-coin form of Result~3 of \cite{HNP}, the filling and rounding lemmas, the barrier of \cite{HNP} and a local quasi-interpolant.
+and Theorem~\ref{thm:B} and Proposition~\ref{prop:C} show that neither implication can be reversed, the second one for $0<\alpha<1$. In the terminology above, \Bcond{} is the Besov space $B^{2\alpha}_{\infty,1}$ of the Ditzian--Totik modulus and $E_k(f)=O(k^{-2\alpha})$ is the corresponding space $B^{2\alpha}_{\infty,\infty}$ (Remark~\ref{rem:DT}). We use the tools of the companion paper \cite{BF}: the fair-coin form of Result~3 of \cite{HNP}, the filling and rounding lemmas, the barrier of \cite{HNP} and a local quasi-interpolant.
 
 \subsection*{Scope}
-This paper does not answer the question of Holtz, Nazarov and Peres: we do not characterize \Ucond or \Pcond. We prove that the Besov-type condition \Bcond is sufficient for \Ucond (Theorem~\ref{thm:A}, not new in substance) but not necessary (Theorem~\ref{thm:B}), and that for $0<\alpha<1$ no monotone or $\asymp$-invariant condition on the best approximation numbers characterizes \Ucond (Proposition~\ref{prop:C} and Corollary~\ref{cor:C1}). Theorem~\ref{thm:B} refutes the formalization ``\Ucond if and only if \Bcond'' of their suggestion. It does not refute a Besov-type criterion that is local, at the scale $\Delta_n(p)$, and uniform in $p$. Conjecture~\ref{conj:D} is such a criterion, and we prove only that it is consistent with our examples. Open are: Conjecture~\ref{conj:D}; whether the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails \Ucond when $\alpha\ge1$ and $2\alpha\notin2\N$; and the pointwise condition \Pcond, about which we prove nothing beyond the remarks of Section~\ref{sec:pointwise}, not even for the cusp with $0<\alpha<1$. The computations of Section~\ref{sec:num} are evidence only and are not used in the proofs.
+This paper does not answer the question of Holtz, Nazarov and Peres: we do not characterize \Ucond{} or \Pcond. We prove that the Besov-type condition \Bcond{} is sufficient for \Ucond{} (Theorem~\ref{thm:A}, not new in substance) but not necessary (Theorem~\ref{thm:B}), and that for $0<\alpha<1$ no monotone or $\asymp$-invariant condition on the best approximation numbers characterizes \Ucond{} (Proposition~\ref{prop:C} and Corollary~\ref{cor:C1}). Theorem~\ref{thm:B} refutes the formalization ``\Ucond{} if and only if \Bcond'' of their suggestion. It does not refute a Besov-type criterion that is local, at the scale $\Delta_n(p)$, and uniform in $p$. Conjecture~\ref{conj:D} is such a criterion, and we prove only that it is consistent with our examples. Open are: Conjecture~\ref{conj:D}; whether the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails \Ucond{} when $\alpha\ge1$ and $2\alpha\notin2\N$; and the pointwise condition \Pcond, about which we prove nothing beyond the remarks of Section~\ref{sec:pointwise}, not even for the cusp with $0<\alpha<1$. The computations of Section~\ref{sec:num} are evidence only and are not used in the proofs.
 
 \subsection*{Novelty}
 As far as we can tell, Theorem~\ref{thm:B}, Proposition~\ref{prop:C}(b) and~(c), and Corollary~\ref{cor:C1} are new; Theorem~\ref{thm:A} is not new in substance, and Proposition~\ref{prop:C}(a) is classical. Among the works citing \cite{HNP} or \cite{NP} that we found (search up to December 2026), none contains results on finite moments of $N$ beyond \cite[Propositions~22 and~23]{NP}, the consequences of \cite[Theorem~8]{HNP} and \cite[Theorem~1.1]{BF} mentioned above, and the bound $\sup_p\E_pN<\infty$ for $q>1$ in \cite[Theorem~1.1]{Ta}. The online notes \cite{Oc} (version of 5 December 2026) list the following as open: ``For each $r>0$, characterize the functions $f(\lambda)$ that admit a Bernoulli factory where the expected number of coin flips, raised to the power of $r$, is finite.'' The unrefereed preprint \cite{Ta} treats uniform power tails; such tails do not determine the finiteness of moments at the critical exponent, as Proposition~\ref{prop:C}(b) shows.
 
 \subsection*{Organization}
-Section~\ref{sec:prelim} collects facts about Bernstein polynomials, factories and polynomial inequalities. Section~\ref{sec:A} proves Theorem~\ref{thm:A}, Section~\ref{sec:B} Theorem~\ref{thm:B}, and Section~\ref{sec:C} Proposition~\ref{prop:C} and Corollary~\ref{cor:C1}. Section~\ref{sec:pointwise} discusses \Pcond, Section~\ref{sec:D} states Conjecture~\ref{conj:D} with what we can prove towards it and lists open problems, and Section~\ref{sec:num} describes numerical checks.
+Section~\ref{sec:prelim} collects facts about Bernstein polynomials, factories and polynomial inequalities. Section~\ref{sec:A} proves Theorem~\ref{thm:A}, Section~\ref{sec:B} Theorem~\ref{thm:B}, and Section~\ref{sec:C} Proposition~\ref{prop:C} and Corollary~\ref{cor:C1}. Section~\ref{sec:num} describes numerical checks. Section~\ref{sec:D} discusses \Pcond, states Conjecture~\ref{conj:D} with what we can prove towards it, and lists open problems.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -252,8 +252,8 @@ Thus $g_n,h_n$ satisfy (i), (iii), (iv), with $h_n-g_n=1$ for $n<\lambda_0$ and 
 \begin{proposition}\label{prop:reform}
 Let $\alpha>0$ and let $f\colon[0,1]\to(0,1)$ be continuous.
 \begin{itemize}
-\item[(a)] $f$ satisfies \Ucond if and only if there are polynomials $g_n,h_n$ $(n\ge1)$ of the form \eqref{eq:gh} satisfying {\rm(i)}, {\rm(iii)}, {\rm(iv)} and $\sup_{p\in[0,1]}\sum_{n\ge1}n^{\alpha-1}(h_n-g_n)(p)<\infty$.
-\item[(b)] $f$ satisfies \Pcond if and only if there are such polynomials with $\sum_{n\ge1}n^{\alpha-1}(h_n-g_n)(p)<\infty$ for every $p\in[0,1]$.
+\item[(a)] $f$ satisfies \Ucond{} if and only if there are polynomials $g_n,h_n$ $(n\ge1)$ of the form \eqref{eq:gh} satisfying {\rm(i)}, {\rm(iii)}, {\rm(iv)} and $\sup_{p\in[0,1]}\sum_{n\ge1}n^{\alpha-1}(h_n-g_n)(p)<\infty$.
+\item[(b)] $f$ satisfies \Pcond{} if and only if there are such polynomials with $\sum_{n\ge1}n^{\alpha-1}(h_n-g_n)(p)<\infty$ for every $p\in[0,1]$.
 \end{itemize}
 \end{proposition}
 
@@ -265,7 +265,7 @@ If $f$ has a factory, Proposition~\ref{prop:result3}(a) gives polynomials satisf
 Together with $T_1\le1$ this gives $\E_pN^\alpha\le1+\varkappa_\alpha+(2^\alpha-1)\bigl(1+2^{1+|\alpha-1|}\sum_{n\ge1}n^{\alpha-1}T_n(p)\bigr)$, which is finite for every $p$, and bounded uniformly in $p$ under the hypothesis of (a).
 \end{proof}
 
-Proposition~\ref{prop:reform} reduces \Ucond and \Pcond to the existence of consistent Bernstein-positive sandwiches; the integrality condition (ii$'$) costs nothing. The monotonicity of $T_n$, which comes from (iv), is what allows the restriction to dyadic degrees.
+Proposition~\ref{prop:reform} reduces \Ucond{} and \Pcond{} to the existence of consistent Bernstein-positive sandwiches; the integrality condition (ii$'$) costs nothing. The monotonicity of $T_n$, which comes from (iv), is what allows the restriction to dyadic degrees.
 
 \subsection{Polynomial inequalities}\label{sec:polyineq}
 Best approximations exist because $\Pi_k$ is finite-dimensional. The functional $E_k$ is subadditive, and $E_k(\sum_jF_j)\le\sum_jE_k(F_j)$ whenever $\sum_j\|F_j\|<\infty$: if $P_j\in\Pi_k$ is a best approximation of $F_j$, then $\|P_j\|\le2\|F_j\|$, so $\sum_jP_j$ converges in $\Pi_k$.
@@ -353,7 +353,400 @@ Summing against $p_{n,j}(x)$ and using (M) gives $|\QI_nR(x)|\le\Lambda_q(3/2)^\
 (b) By (E) and (R), $c^{(2n)}_k(\QI_{2n}P-\QI_nP)=0$, so $c^{(2n)}_k(\QI_{2n}F-\QI_nF)=\lambda_{2n,k}(R)-\sum_jH_{2n,n}(k,j)\lambda_{n,j}(R)$. The nodes of $\lambda_{2n,k}$ lie within $\Delta_{2n}(x)/2\le D/2$ of $x$, so $|\lambda_{2n,k}(R)|\le\Lambda_q(3/2)^\mu\eta$. For the second term use \eqref{eq:lambdaR} and the hypergeometric bound in (M), $\sum_jH_{2n,n}(k,j)|j/n-x|^\mu\le C_\mu D^\mu$. Adding gives $C_Q(\mu)\eta$.
 \end{proof}
 
-% -- sections continue --
+\section{Proof of Theorem~\ref{thm:A}}\label{sec:A}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+By \eqref{eq:Bdyadic}, $\sum_j4^{j\alpha}e_j<\infty$. In particular $T_j<\infty$, $e_j\le T_j\to0$, and
+\begin{equation}\label{eq:Tsum}
+\sum_{j\ge0}4^{j\alpha}T_j=\sum_{i\ge0}e_i\sum_{j=0}^i4^{j\alpha}\le\frac1{1-4^{-\alpha}}\sum_{i\ge0}4^{i\alpha}e_i .
+\end{equation}
+Since $e_j+4T_j\le5T_j\to0$, the index $j_0$ exists. Let $Q_j\in\Pi_{2^j}$ with $\|f-Q_j\|=e_j$, put $n_j:=K4^j$, and for $j\ge j_0$ let
+\[
+G_j:=Q_j-4T_j,\qquad H_j:=Q_j+4T_j,
+\]
+regarded as elements of $\Pi_{n_j}$. We check the hypotheses of Lemma~\ref{lem:fill} for the levels $\lambda_t:=n_{j_0+t}$ and the polynomials $G_{j_0+t}$, $H_{j_0+t}$.
+
+(b) $G_j\le f+e_j-4T_j\le f\le f-e_j+4T_j\le H_j$, because $e_j\le T_j$.
+
+(a) We have $e_j\le E_0(f)\le1/2$, so $\|Q_j\|\le\|f\|+e_j\le2$. Since $n_j=K(2^j)^2\ge4(2^j)^2$, Lemma~\ref{lem:K} gives $|c^{(n_j)}_k(Q_j)-Q_j(k/n_j)|\le(4\cdot4^j/n_j)\cdot2=8/K\le\delta/4$. As $Q_j(k/n_j)\in[\delta-e_j,1-\delta+e_j]$ and $e_j+4T_j\le\delta/2$ for $j\ge j_0$, we get $c^{(n_j)}_k(G_j)=c^{(n_j)}_k(Q_j)-4T_j\ge\delta-\delta/4-(e_j+4T_j)\ge\delta/4$, and similarly $c^{(n_j)}_k(H_j)\le1-\delta/4$. Finally $c^{(n_j)}_k(H_j)-c^{(n_j)}_k(G_j)=8T_j\ge0$.
+
+(c) $G_{j+1}-G_j=(Q_{j+1}-Q_j)+4e_j$, where $Q_{j+1}-Q_j\in\Pi_{2^{j+1}}$ has norm at most $e_j+e_{j+1}\le2e_j$. Since $n_{j+1}\ge4(2^{j+1})^2$, Lemma~\ref{lem:K} gives $c^{(n_{j+1})}_k(Q_{j+1}-Q_j)\ge-4e_j$, so $G_j\preceq_{n_{j+1}}G_{j+1}$. Similarly $H_j-H_{j+1}=(Q_j-Q_{j+1})+4e_j\in\Bp_{n_{j+1}}$.
+
+(d) $H_j-G_j=8T_j\to0$.
+
+Lemma~\ref{lem:fill} gives a factory with $\Pb_p(N>n)\le8T_j+2^{1-n}$ for $n_j\le n<n_{j+1}$ and $j\ge j_0$, which is \eqref{eq:A-tail}. By \eqref{eq:fill-moment} and \eqref{eq:Tsum},
+\[
+\E_pN^\alpha\le n_{j_0}^\alpha+\varkappa_\alpha+\sum_{j\ge j_0}\bigl(n_{j+1}^\alpha-n_j^\alpha\bigr)8T_j\le n_{j_0}^\alpha+\varkappa_\alpha+8(4^\alpha-1)K^\alpha\,\frac{\sum_i4^{i\alpha}e_i}{1-4^{-\alpha}},
+\]
+and $(4^\alpha-1)/(1-4^{-\alpha})=4^\alpha$. This is \eqref{eq:A-moment}.
+\end{proof}
+
+\begin{remark}[Taylor's construction]\label{rem:taylor}
+Theorem~\ref{thm:A} is a routine consequence of Taylor's construction \cite[Section~3]{Ta}. In Taylor's counting, where $N$ counts only the tosses of the $p$-coin, put $\alpha_j:=E_{2^j}(f)$ instead of $\alpha_j:=C4^{-qj}$ in the proof of \cite[Proposition~3.3]{Ta}. The mixture of \cite[Lemma~3.2]{Ta} then chooses either a baseline branch with a fixed budget $n_{\rm base}$ or a correction branch $j$, with probability $4(E_{2^j}(f)+E_{2^{j-1}}(f))$ and budget $L4^j$, where $L$ depends only on the constant of \cite[Lemma~3.1]{Ta}. The law of $N$ does not depend on $p$, and
+\[
+\E_pN^\alpha\le n_{\rm base}^\alpha+4L^\alpha\sum_j4^{j\alpha}\bigl(E_{2^j}(f)+E_{2^{j-1}}(f)\bigr)<\infty
+\]
+under \Bcond. In the counting of \cite{HNP} one must add the fair tosses. The branch is read off from the binary digits of a uniform random number. The total probability of the branches beyond $j$ is $O(T_j)=o(4^{-j\alpha})$, by \eqref{eq:Tsum}, so more than $t$ digits are needed with probability $O((1+t)2^{-t})$. In the selected branch, after the tosses of the $p$-coin, a geometric number of further fair tosses produces an output with a prescribed probability. All moments of these numbers of fair tosses are finite, uniformly in $p$, and the fair tosses can be made in the same rounds as the tosses of the $p$-coin, so \Ucond{} follows in the model of \cite{HNP} as well. The proof above is a sandwich version of the same mechanism: Lemma~\ref{lem:K} is the case of one coin of \cite[Lemma~3.1]{Ta}, and the levels $K4^j$, at which the best approximations of degree $2^j$ are expanded, correspond to the budgets $L4^j$.
+\end{remark}
+
+\begin{remark}[power tails]\label{rem:powertail}
+The construction uses only $\sum_jE_{2^j}(f)<\infty$, and \eqref{eq:A-tail} holds whenever this sum is finite. If $E_k(f)=O(k^{-2s})$ for some $s>0$, then $T_j=O(4^{-js})$, and \eqref{eq:A-tail} gives $\sup_p\Pb_p(N>n)=O(n^{-s})$. This is the sufficiency part of \cite[Theorem~1.1]{Ta} for one coin, with the fair tosses counted.
+\end{remark}
+
+\begin{remark}[the supremum inside the sum]\label{rem:supinside}
+Up to the rounding term $2^{1-n}$, the gaps $h_n-g_n$ in the proof are constant at each degree. Hence, by \eqref{eq:A-tail} and \eqref{eq:Tsum}, the factory of Theorem~\ref{thm:A} satisfies the stronger condition
+\[
+\sum_{n\ge1}n^{\alpha-1}\sup_p\Pb_p(N>n)<\infty .
+\] Condition \Ucond{} only asks for $\sup_p\sum_nn^{\alpha-1}\Pb_p(N>n)<\infty$, and by Theorem~\ref{thm:B} it is strictly weaker than \Bcond. We do not know whether the stronger condition, for some factory, implies \Bcond{} (Section~\ref{sec:open}).
+\end{remark}
+
+\section{Separated bumps: proof of Theorem~\ref{thm:B}}\label{sec:B}
+
+\subsection{Parameters}\label{sec:params}
+Fix $\alpha>0$ and $\psi$ as in Theorem~\ref{thm:B}. Let $q:=\max\{1,\lfloor2\alpha\rfloor\}$, the least integer $q\ge1$ with $\beta:=q+1>2\alpha$; then $\beta\ge2$. Let $\theta:=\theta_0(\beta)\ge1$ and $\gamma:=(2^{\beta/2}-1)/2$ be the constants of \cite[Lemma~6.1]{BF} for the exponent $\beta$, and let
+\[
+\varphi_n(x):=\theta n^{-\beta}+\bigl(x(1-x)/n\bigr)^{\beta/2},\qquad x\in[0,1],\ n\ge1,
+\]
+be the barrier of \cite[(47)]{HNP}, as in \cite[(6.1)]{BF} with $\beta$ in place of $\alpha$. Then
+\begin{equation}\label{eq:phibounds}
+\Delta_n^\beta\le\varphi_n\le(\theta+1)\Delta_n^\beta,
+\end{equation}
+and by \cite[Lemma~6.1]{BF}, for $m\ge1$ and $0\le k\le2m$,
+\begin{equation}\label{eq:barrier}
+\sum_jH_{2m,m}(k,j)\,\varphi_m(j/m)\ge(1+\gamma)\,\varphi_{2m}\bigl(k/(2m)\bigr).
+\end{equation}
+Let $C_Q:=C_Q(\beta)$ be the constant of Lemma~\ref{lem:QI} for this $q$ and $\mu=\beta$, let $\|\psi^{(\beta)}\|_\infty$ be the supremum of $|\psi^{(\beta)}|$ over $\R$, and let
+\begin{gather*}
+c_*:=\frac{\gamma}{\beta(\theta+1)2^{2\beta}(C_1+C_{\beta+1})},\qquad K_\psi:=3^\beta\max\Bigl\{1,\frac{\|\psi^{(\beta)}\|_\infty}{\beta!}\Bigr\},\qquad D:=\frac{2^{\beta+1}C_QK_\psi}{\gamma},\\
+c_0:=\max\Bigl\{\frac\beta2,\ \frac\beta{4(1-2^{-\alpha/2})},\ \frac1{c_*}\Bigr\},\qquad A:=2\bigl(3^\beta\Lambda_q+D(\theta+1)\bigr).
+\end{gather*}
+Let $n_0$ be the least power of $2$ with $n_0\ge\max\{2,q,2q-2\}$, let $\cL:=\{n_02^\ell:\ell\ge0\}$, and let $\cK(u):=(1+u^2)^{-\beta/2}$. Since $\theta\ge1$ and $C_s\ge1$, we have $\beta c_*\le\gamma2^{-2\beta-2}<1$, so $c_*\le1/2$. The function $\cK$ is even and decreasing in $|u|$, $0<\cK\le1$, and $|(\log\cK)'(u)|=\beta|u|/(1+u^2)\le\beta/2$.
+
+\subsection{One bump}
+
+\begin{lemma}\label{lem:B1}
+Let $0<w\le1/16$, $\xi\in[1/4,3/4]$, $0<\eps\le1$, $a:=\eps w^{2\alpha}$ and $b(y):=a\,\psi((y-\xi)/w)$. Let $N_b:=\min\{n\in\cL:n\ge(c_*w)^{-2}\}$,
+\[
+W(y):=a\,w^{-\beta}\Bigl(1+\frac{|y-\xi|}w\Bigr)^{-\beta},\qquad\rho_n:=\Bigl(\frac{N_b}{2n}\Bigr)^{\alpha/2},\qquad\Phi_n(y):=A\,a\,\rho_n\,\cK\Bigl(\frac{(y-\xi)\sqrt n}{c_0}\Bigr),
+\]
+and for $n\in\cL$ define $G_n,H_n\in\Pi_n$ by
+\begin{align*}
+G_n&:=-B_n\Phi_n,&H_n&:=B_n\Phi_n&&\text{if }n<N_b,\\
+G_n&:=\QI_nb-D\,B_n[W\varphi_n],&H_n&:=\QI_nb+D\,B_n[W\varphi_n]&&\text{if }n\ge N_b.
+\end{align*}
+Let $\tau_n:=H_n-G_n$, and for $p\in[0,1]$ let $\delta:=|p-\xi|$. Then for all $n\in\cL$ and $p\in[0,1]$:
+\begin{itemize}
+\item[(S1)] $G_n\le b\le H_n$ on $[0,1]$;
+\item[(S2)] $G_n\preceq_{2n}G_{2n}$ and $H_{2n}\preceq_{2n}H_n$;
+\item[(S3)] $\tau_n\in\Bp_n$, and $|c^{(n)}_k(G_n)|,|c^{(n)}_k(H_n)|\le K_4\eps w^\alpha$ for all $k$, where $K_4:=Ac_*^{-\alpha}$;
+\item[(S4)] $\tau_n(p)\le K_2\,a\,\rho_n\,\cK(\delta\sqrt n/c_0)$ if $n<N_b$, and $\tau_n(p)\le K_3\,a\,(\Delta_n(p)/w)^\beta(1+\delta/w)^{-\beta}$ if $n\ge N_b$, where $K_2:=5A$ and $K_3:=2^{2\beta}D(\theta+1)(1+C_{2\beta})$;
+\item[(S5)] $\sum_{n\in\cL}n^\alpha\tau_n(p)\le K_5\,\eps\min\{1,(w/\delta)^\alpha\}$, where $\min\{1,(w/\delta)^\alpha\}:=1$ if $\delta=0$ and
+\[
+K_5:=\frac{K_3c_*^{\beta-2\alpha}}{1-2^{\alpha-\beta/2}}+\frac{2K_2c_0^\alpha c_*^{-\alpha}}{1-2^{-\alpha/2}}.
+\]
+\end{itemize}
+\end{lemma}
+
+The barrier $D\,B_n[W\varphi_n]$ for $n\ge N_b$ is that of \cite{HNP,BF}, weighted by the profile $W$ of the bump. For $n<N_b$ the polynomials of degree $n$ cannot resolve the bump, and $\pm B_n\Phi_n$ are profiles of width $c_0/\sqrt n$ whose heights decrease by the factor $2^{-\alpha/2}$ per doubling of $n$.
+
+\begin{proof}
+\emph{Step 0.} For $n\ge N_b$ and $x\in[0,1]$ we have $\Delta_n(x)\le n^{-1/2}\le c_*w\le w$. If $N_b>n_0$, then $N_b/2\in\cL$ and $N_b/2<(c_*w)^{-2}$, by the minimality of $N_b$. Hence, for $n\in\cL$ with $n<N_b$, we have $\rho_n\ge1$, $\sqrt n\,w<1/c_*\le c_0$, and $\rho_n\le(N_b/2)^{\alpha/2}<(c_*w)^{-\alpha}$. Since $|\log(1+|y-\xi|/w)-\log(1+|x-\xi|/w)|\le|y-x|/w$ and $|(\log\cK)'|\le\beta/2$, for $x,y\in[0,1]$,
+\begin{equation}\label{eq:loglip}
+e^{-\beta|y-x|/w}\le\frac{W(y)}{W(x)}\le e^{\beta|y-x|/w},\qquad e^{-\beta\sqrt n|y-x|/(2c_0)}\le\frac{\Phi_n(y)}{\Phi_n(x)}\le e^{\beta\sqrt n|y-x|/(2c_0)}.
+\end{equation}
+
+\emph{Step 1: local error.} We claim that for every $x\in[0,1]$ and $\Delta>0$ there is $P_x\in\Pi_q$ with $P_x(x)=b(x)$ and
+\begin{equation}\label{eq:localerr}
+|b(y)-P_x(y)|\le K_\psi W(x)\,\Delta^\beta\Bigl(1+\frac{|y-x|}\Delta\Bigr)^\beta\qquad\text{for all }y\in[0,1].
+\end{equation}
+If $|x-\xi|\le2w$, let $P_x$ be the Taylor polynomial of degree $q$ of $b$ at $x$. Since $\|b^{(\beta)}\|\le aw^{-\beta}\|\psi^{(\beta)}\|_\infty$ and $W(x)\ge3^{-\beta}aw^{-\beta}$, Taylor's formula gives $|b(y)-P_x(y)|\le K_\psi W(x)|y-x|^\beta$, which implies \eqref{eq:localerr}. If $|x-\xi|>2w$, let $P_x:=0$, so that $P_x(x)=0=b(x)$. If $b(y)\ne0$, then $|y-\xi|<w$, so $|y-x|\ge w$ and $|y-x|\ge|x-\xi|-w\ge|x-\xi|/2$. Hence $1+|x-\xi|/w\le3|y-x|/w$ and $K_\psi W(x)|y-x|^\beta\ge K_\psi3^{-\beta}a\ge a\ge|b(y)|$, which again implies \eqref{eq:localerr}.
+
+\emph{Step 2: the barrier with a margin.} Let $n\ge N_b$. We claim:
+\begin{itemize}
+\item[(a)] for $0\le k\le2n$ and $x=k/(2n)$, $\sum_jH_{2n,n}(k,j)(W\varphi_n)(j/n)\ge(1+\gamma/2)\,W(x)\varphi_{2n}(x)$;
+\item[(b)] $B_n[W\varphi_n](p)\ge\frac34\,2^{-\beta/2}\,W(p)\Delta_n(p)^\beta$ for $p\in[0,1]$.
+\end{itemize}
+For (a) let $J$ have the law $H_{2n,n}(k,\cdot)$ and $Y=J/n$. By \eqref{eq:loglip}, $W(Y)\ge W(x)(1-\beta|Y-x|/w)$, so
+\[
+\E[(W\varphi_n)(Y)]\ge W(x)\Bigl(\E\varphi_n(Y)-\frac\beta w\,\E\bigl[|Y-x|\varphi_n(Y)\bigr]\Bigr).
+\]
+By \eqref{eq:barrier}, $\E\varphi_n(Y)\ge(1+\gamma)\varphi_{2n}(x)$. By \eqref{eq:phibounds}, ($\Delta$), convexity and (M),
+\[
+\E\bigl[|Y-x|\varphi_n(Y)\bigr]\le(\theta+1)\,\E\bigl[|Y-x|(\Delta_n(x)+|Y-x|)^\beta\bigr]\le(\theta+1)2^{\beta-1}(C_1+C_{\beta+1})\Delta_n(x)^{\beta+1}.
+\]
+Since $\Delta_n(x)\le c_*w$ and $\Delta_n(x)\le2\Delta_{2n}(x)$, the definition of $c_*$ gives $\frac\beta w\E[|Y-x|\varphi_n(Y)]\le\frac\gamma2\Delta_{2n}(x)^\beta\le\frac\gamma2\varphi_{2n}(x)$, and (a) follows. For (b) let $K$ be binomial with parameters $n$ and $p$, and $Y=K/n$. Since $\beta/2\ge1$, Jensen's inequality and $\E[Y(1-Y)]=(1-1/n)p(1-p)\ge p(1-p)/2$ give $\E\varphi_n(Y)\ge2^{-\beta/2}\varphi_n(p)\ge2^{-\beta/2}\Delta_n(p)^\beta$. As in (a), $\frac\beta w\E[|Y-p|\varphi_n(Y)]\le\beta(\theta+1)2^{\beta-1}(C_1+C_{\beta+1})c_*\Delta_n(p)^\beta=\gamma2^{-\beta-1}\Delta_n(p)^\beta$, and $\gamma2^{-\beta-1}<\frac14\,2^{-\beta/2}$. Hence $B_n[W\varphi_n](p)=\E[(W\varphi_n)(Y)]\ge W(p)\Delta_n(p)^\beta(2^{-\beta/2}-\gamma2^{-\beta-1})$, which gives (b).
+
+\emph{Step 3: resolved degrees.} Let $n\ge N_b$. For (S1) let $p\in[0,1]$. By \eqref{eq:localerr} with $x=p$ and $\Delta=\Delta_n(p)$, the hypothesis \eqref{eq:QIhyp} of Lemma~\ref{lem:QI} holds with $F=b$, $P=P_p$, $\mu=\beta$ and $\eta=K_\psi W(p)\Delta_n(p)^\beta$, so $|\QI_nb(p)-b(p)|\le C_QK_\psi W(p)\Delta_n(p)^\beta$. Since $\gamma<2^{\beta/2}/2$, we have $D\cdot\frac34\,2^{-\beta/2}\ge C_QK_\psi$, so by Step~2(b) this is at most $D\,B_n[W\varphi_n](p)$. This proves (S1). For (S2) let $0\le k\le2n$ and $x=k/(2n)$. By (E),
+\[
+c^{(2n)}_k(G_{2n}-G_n)=c^{(2n)}_k(\QI_{2n}b-\QI_nb)+D\Bigl(\sum_jH_{2n,n}(k,j)(W\varphi_n)(j/n)-(W\varphi_{2n})(x)\Bigr).
+\]
+By Step~2(a), \eqref{eq:phibounds} and ($\Delta$), the bracket is at least $\frac\gamma2W(x)\Delta_{2n}(x)^\beta\ge\gamma2^{-\beta-1}W(x)\Delta_n(x)^\beta$. By \eqref{eq:localerr} with $\Delta=\Delta_n(x)$ and Lemma~\ref{lem:QI}(b), $|c^{(2n)}_k(\QI_{2n}b-\QI_nb)|\le C_QK_\psi W(x)\Delta_n(x)^\beta=D\gamma2^{-\beta-1}W(x)\Delta_n(x)^\beta$. Hence $c^{(2n)}_k(G_{2n}-G_n)\ge0$, and the same computation gives $c^{(2n)}_k(H_n-H_{2n})\ge0$.
+
+\emph{Step 4: unresolved degrees.} Let $n\in\cL$ with $n<N_b$; then $N_b>n_0$, and Step~0 applies. For (S1) recall that $b=0$ outside $(\xi-w,\xi+w)$ and $0\le b\le a$. If $|y-\xi|<w$, then $|y-\xi|\sqrt n/c_0<1$, so $\Phi_n(y)\ge Aa\rho_n2^{-\beta/2}\ge Aa2^{-\beta/2}$. Let $K$ be binomial with parameters $n$ and $y$. By \eqref{eq:loglip}, $e^{-s}\ge1-s$ and Lemma~\ref{lem:elem}(d), $B_n\Phi_n(y)\ge\Phi_n(y)\bigl(1-\frac{\beta\sqrt n}{2c_0}\E|K/n-y|\bigr)\ge\Phi_n(y)(1-\frac\beta{4c_0})\ge\frac12\Phi_n(y)$, because $c_0\ge\beta/2$. Hence $H_n(y)\ge Aa2^{-\beta/2-1}\ge a\ge b(y)$, because $A\ge2\cdot3^\beta\ge2^{\beta/2+1}$. Since $H_n\ge0$ everywhere and $G_n=-H_n$, (S1) follows. For (S2) let $2n<N_b$, $0\le k\le2n$ and $x=k/(2n)$, let $J$ have the law $H_{2n,n}(k,\cdot)$ and $Y=J/n$. By (E), \eqref{eq:loglip} and Lemma~\ref{lem:elem}(c),
+\begin{equation}\label{eq:unres}
+c^{(2n)}_k(H_n)=\E\Phi_n(Y)\ge\Phi_n(x)\Bigl(1-\frac{\beta\sqrt n}{2c_0}\E|Y-x|\Bigr)\ge\Bigl(1-\frac\beta{4c_0}\Bigr)\Phi_n(x).
+\end{equation}
+Since $\cK$ decreases in $|u|$ and $\rho_{2n}=2^{-\alpha/2}\rho_n$, we have $\Phi_n(x)\ge2^{\alpha/2}\Phi_{2n}(x)=2^{\alpha/2}c^{(2n)}_k(H_{2n})$, and $1-\beta/(4c_0)\ge2^{-\alpha/2}$ by the choice of $c_0$. Hence $c^{(2n)}_k(H_n-H_{2n})\ge0$, and $G=-H$ gives $c^{(2n)}_k(G_{2n}-G_n)\ge0$.
+
+\emph{Step 5: the transition.} Let $N_b>n_0$ and $n=N_b/2$. Let $0\le k\le2n$, $x=k/(2n)$ and $s=|x-\xi|/w$. By \eqref{eq:unres} and $c_0\ge\beta/2$, $c^{(2n)}_k(H_n)\ge\frac12\Phi_n(x)$. Here $\rho_n=1$ and $|x-\xi|\sqrt n/c_0\le|x-\xi|/(c_*c_0w)\le s$, so $\Phi_n(x)\ge Aa\cK(s)\ge Aa(1+s)^{-\beta}$. On the other hand $c^{(2n)}_k(H_{2n})=\lambda_{2n,k}(b)+D(W\varphi_{2n})(x)$. The nodes of $\lambda_{2n,k}$ lie within $\Delta_{2n}(x)/2\le w/2$ of $x$, so $\lambda_{2n,k}(b)=0$ if $s\ge3/2$, and $|\lambda_{2n,k}(b)|\le\Lambda_qa\le3^\beta\Lambda_qa(1+s)^{-\beta}$ if $s<3/2$. Moreover $(W\varphi_{2n})(x)\le aw^{-\beta}(1+s)^{-\beta}(\theta+1)\Delta_{2n}(x)^\beta\le(\theta+1)c_*^\beta a(1+s)^{-\beta}$. Hence
+\[
+|\lambda_{2n,k}(b)|+D(W\varphi_{2n})(x)\le\bigl(3^\beta\Lambda_q+D(\theta+1)\bigr)a(1+s)^{-\beta}=\frac A2a(1+s)^{-\beta}\le\frac12\Phi_n(x)\le c^{(2n)}_k(H_n).
+\]
+This gives $c^{(2n)}_k(H_n-H_{2n})\ge0$ and $c^{(2n)}_k(G_{2n}-G_n)=\lambda_{2n,k}(b)-D(W\varphi_{2n})(x)+c^{(2n)}_k(H_n)\ge0$. Since $n,N_b\in\cL$, Steps~3--5 cover all pairs $(n,2n)$, which proves (S2).
+
+\emph{Step 6: (S3) and (S4).} For $n<N_b$, $\tau_n=2B_n\Phi_n$ has the positive coefficients $2\Phi_n(k/n)$, and $|c^{(n)}_k(G_n)|=|c^{(n)}_k(H_n)|=\Phi_n(k/n)\le Aa\rho_n\le Aa(c_*w)^{-\alpha}=K_4\eps w^\alpha$ by Step~0. For $n\ge N_b$, $\tau_n=2D\,B_n[W\varphi_n]\in\Bp_n$, and by ($\Lambda$), \eqref{eq:phibounds} and Step~0, $|c^{(n)}_k(G_n)|,|c^{(n)}_k(H_n)|\le\Lambda_qa+D(\theta+1)c_*^\beta a\le Aa\le K_4\eps w^\alpha$. This proves (S3). For (S4) let $K$ be binomial with parameters $n$ and $p$, and $Y=K/n$. If $n<N_b$, then by \eqref{eq:loglip} and Lemma~\ref{lem:elem}(d) with $t=\beta/(2c_0\sqrt n)$,
+\[
+\tau_n(p)=2\E\Phi_n(Y)\le2\Phi_n(p)\,\E e^{t|K-np|}\le4e^{\beta^2/(32c_0^2)}\Phi_n(p)\le4e^{1/8}\Phi_n(p)\le K_2\,a\,\rho_n\,\cK(\delta\sqrt n/c_0).
+\]
+If $n\ge N_b$, let $t=|Y-p|/\Delta_n(p)$. Since $1+\delta/w\le(1+|Y-\xi|/w)(1+|Y-p|/w)$ and $\Delta_n(p)\le w$, we have $W(Y)\le aw^{-\beta}(1+\delta/w)^{-\beta}(1+t)^\beta$, and $\varphi_n(Y)\le(\theta+1)(\Delta_n(p)+|Y-p|)^\beta=(\theta+1)\Delta_n(p)^\beta(1+t)^\beta$. By (M), $\E(1+t)^{2\beta}\le2^{2\beta-1}(1+C_{2\beta})$, so
+\[
+\tau_n(p)=2D\,\E[(W\varphi_n)(Y)]\le2^{2\beta}D(\theta+1)(1+C_{2\beta})\,a\Bigl(\frac{\Delta_n(p)}w\Bigr)^\beta\Bigl(1+\frac\delta w\Bigr)^{-\beta}.
+\]
+
+\emph{Step 7: (S5).} For $n\ge N_b$, (S4) and $\Delta_n(p)\le n^{-1/2}$ give $n^\alpha\tau_n(p)\le K_3aw^{-\beta}(1+\delta/w)^{-\beta}n^{\alpha-\beta/2}$. Since $\beta>2\alpha$ and $N_b\ge(c_*w)^{-2}$, we have $\sum_{n\in\cL,\,n\ge N_b}n^{\alpha-\beta/2}\le N_b^{\alpha-\beta/2}/(1-2^{\alpha-\beta/2})\le(c_*w)^{\beta-2\alpha}/(1-2^{\alpha-\beta/2})$. So these degrees contribute at most $K_3c_*^{\beta-2\alpha}\eps(1+\delta/w)^{-\beta}/(1-2^{\alpha-\beta/2})$, and $(1+\delta/w)^{-\beta}\le\min\{1,(w/\delta)^\alpha\}$. For $n<N_b$ (so that $N_b>n_0$), (S4) gives $n^\alpha\tau_n(p)\le K_2a(N_b/2)^{\alpha/2}n^{\alpha/2}\cK(\delta\sqrt n/c_0)$, and $a(N_b/2)^{\alpha/2}\le\eps w^{2\alpha}(c_*w)^{-\alpha}=\eps c_*^{-\alpha}w^\alpha$. Using $\cK\le1$,
+\[
+\sum_{n\in\cL,\,n<N_b}n^{\alpha/2}\le\frac{(N_b/2)^{\alpha/2}}{1-2^{-\alpha/2}}\le\frac{(c_*w)^{-\alpha}}{1-2^{-\alpha/2}};
+\]
+using $\cK(u)\le\min\{1,|u|^{-\beta}\}$ and splitting the sum at $\sqrt n=c_0/\delta$ (for $\delta>0$),
+\[
+\sum_{n\in\cL}n^{\alpha/2}\cK(\delta\sqrt n/c_0)\le\Bigl(\frac{c_0}\delta\Bigr)^\alpha\Bigl(\frac1{1-2^{-\alpha/2}}+\frac1{1-2^{(\alpha-\beta)/2}}\Bigr)\le\frac2{1-2^{-\alpha/2}}\Bigl(\frac{c_0}\delta\Bigr)^\alpha,
+\]
+because $\beta-\alpha>\alpha$. The first bound shows that the degrees $n<N_b$ contribute at most $K_2\eps c_*^{-2\alpha}/(1-2^{-\alpha/2})\le K_2\eps c_0^\alpha c_*^{-\alpha}/(1-2^{-\alpha/2})$, since $c_0\ge1/c_*$; the second shows that they contribute at most $2K_2\eps c_0^\alpha c_*^{-\alpha}(w/\delta)^\alpha/(1-2^{-\alpha/2})$. Adding the two ranges of degrees proves (S5).
+\end{proof}
+
+\subsection{The function and the proof of Theorem~\ref{thm:B}}\label{sec:Bproof}
+Let $r:=2\lfloor\alpha\rfloor+2$, an even integer with $r>2\alpha$, and let $j_0$ be the least integer $j_0\ge10$ with $2^{j_0/2}>14(1+r/2)$. For $j\ge j_0$ and $0<\eps\le1/4$ let
+\[
+w_j:=2^{-j},\qquad\xi_j:=\frac12+\frac{2^{-j/2}}4,\qquad a_j:=\eps w_j^{2\alpha},\qquad b_j(y):=a_j\,\psi\Bigl(\frac{y-\xi_j}{w_j}\Bigr),
+\]
+so that $f_\eps=\frac12+\sum_{j\ge j_0}b_j$. For $j<j'$,
+\begin{equation}\label{eq:sep}
+\xi_j-\xi_{j'}\ge\xi_j-\xi_{j+1}=\frac{(1-2^{-1/2})\,2^{-j/2}}4>\frac{2^{-j/2}}{14}.
+\end{equation}
+Since $2^{-j/2}/14>2\cdot2^{-j}$ for $j\ge10$, the supports $(\xi_j-w_j,\xi_j+w_j)$ are pairwise disjoint. Moreover $\xi_j\in[1/4,3/4]$ and $w_j\le1/16$. Hence $f_\eps$ is continuous (the series converges uniformly), and $1/2\le f_\eps\le1/2+a_{j_0}\le3/4$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}(a)]
+Let $\eps_0:=(1-2^{-\alpha})/(4K_4)\le1/4$ and $0<\eps\le\eps_0$. For $j\ge j_0$ let $G^{(j)}_n$, $H^{(j)}_n$ $(n\in\cL)$ be the polynomials of Lemma~\ref{lem:B1} for $w=w_j$, $\xi=\xi_j$ and this $\eps$, and let $\tau^{(j)}_n$ be their gaps. For $n\in\cL$ put
+\[
+g_n:=\frac12+\sum_{j\ge j_0}G^{(j)}_n,\qquad h_n:=\frac12+\sum_{j\ge j_0}H^{(j)}_n,\qquad\tau_n:=h_n-g_n=\sum_{j\ge j_0}\tau^{(j)}_n .
+\]
+By (S3), the degree-$n$ coefficients of the $j$-th summands are at most $K_4\eps2^{-j\alpha}$ in absolute value, and
+\[
+\sum_{j\ge j_0}K_4\eps2^{-j\alpha}\le\frac{K_4\eps}{1-2^{-\alpha}}\le\frac14 .
+\] So the series converge in $\Pi_n$, the coefficients of $g_n$ and $h_n$ lie in $[1/4,3/4]$, and $\tau_n\in\Bp_n$ by (S3). By (S1), $g_n\le f_\eps\le h_n$, and by (S2), applied termwise, $g_n\preceq_{2n}g_{2n}$ and $h_{2n}\preceq_{2n}h_n$. By (S5),
+\[
+\sum_{n\in\cL}n^\alpha\tau_n(p)\le K_5\eps\sum_{j\ge j_0}\min\{1,(w_j/\delta_j)^\alpha\},\qquad\delta_j:=|p-\xi_j|.
+\]
+Fix $p$. By \eqref{eq:sep}, at most one $j$ has $\delta_j<2^{-j/2}/28$. For every other $j$, $(w_j/\delta_j)^\alpha\le28^\alpha2^{-j\alpha/2}$, and $\sum_{j\ge j_0}28^\alpha2^{-j\alpha/2}\le(28/32)^\alpha/(1-2^{-\alpha/2})$ because $j_0\ge10$. Hence $\sum_{n\in\cL}n^\alpha\tau_n(p)\le K_5\eps(1+(1-2^{-\alpha/2})^{-1})$ for every $p$; in particular $\tau_n(p)\to0$. Lemma~\ref{lem:fill} with $\lambda_t=n_02^t$, $G_t=g_{n_02^t}$, $H_t=h_{n_02^t}$ gives a factory for $f_\eps$ with
+\[
+\sup_p\E_pN^\alpha\le n_0^\alpha+\varkappa_\alpha+(2^\alpha-1)\sup_p\sum_{n\in\cL}n^\alpha\tau_n(p)\le n_0^\alpha+\varkappa_\alpha+(2^\alpha-1)K_5\eps\Bigl(1+\frac1{1-2^{-\alpha/2}}\Bigr).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}(b)]
+\emph{Upper bound.} Let $k\ge r$. By the subadditivity of $E_k$ (Section~\ref{sec:polyineq}) and Lemma~\ref{lem:jackson}, with $\|b_j^{(r)}\|\le a_jw_j^{-r}\|\psi^{(r)}\|_\infty$,
+\[
+E_k(f_\eps)\le\sum_{j\ge j_0}\min\bigl\{a_j,\,J_rk^{-r}a_jw_j^{-r}\|\psi^{(r)}\|_\infty\bigr\}\le\eps\sum_{2^j\ge k}4^{-j\alpha}+J_r\|\psi^{(r)}\|_\infty\eps k^{-r}\sum_{2^j<k}2^{j(r-2\alpha)}.
+\]
+The first sum is at most $k^{-2\alpha}/(1-4^{-\alpha})$, and the second at most $k^{r-2\alpha}/(1-2^{2\alpha-r})$. For $1\le k<r$ we have $E_k(f_\eps)\le\|f_\eps-\frac12\|\le\eps\le\eps r^{2\alpha}k^{-2\alpha}$. Hence $E_k(f_\eps)\le C_U\eps k^{-2\alpha}$ for all $k\ge1$, with
+\[
+C_U:=\max\Bigl\{r^{2\alpha},\ \frac1{1-4^{-\alpha}}+\frac{J_r\|\psi^{(r)}\|_\infty}{1-2^{2\alpha-r}}\Bigr\}.
+\]
+
+\emph{Lower bound.} Let $j\ge j_0$, $h:=w_j$ and $t_j:=\xi_j-\frac r2w_j$. The points $t_j+ih$, $0\le i\le r$, lie in $[\xi_j-\frac r2w_j,\xi_j+\frac r2w_j]\subset[1/4,3/4]$. This interval is disjoint from the support of $b_{j'}$ for $j'\ne j$: by \eqref{eq:sep}, $|\xi_j-\xi_{j'}|>2^{-\min\{j,j'\}/2}/14\ge(1+\frac r2)2^{-\min\{j,j'\}}\ge\frac r2w_j+w_{j'}$, by the choice of $j_0$. Since $r$ is even, $\psi(0)=1$ and $\psi$ vanishes at the nonzero integers, we get
+\[
+\Delta^r_{w_j}f_\eps(t_j)=\Delta^r_{w_j}b_j(t_j)=a_j\sum_{i=0}^r(-1)^{r-i}\binom ri\psi\Bigl(i-\frac r2\Bigr)=(-1)^{r/2}\binom r{r/2}a_j .
+\]
+Let $\sigma\ge0$ be the least integer with $C_IC_U2^{-\sigma(r-2\alpha)}\le\frac12\binom r{r/2}$, where $C_I$ is the constant of Lemma~\ref{lem:inverse} for $\lambda=2\alpha$, and let $j\ge j_0+\sigma$. Lemma~\ref{lem:inverse} with $V=C_U\eps$, $\lambda=2\alpha$ and $m=j-\sigma$ gives
+\[
+\binom r{r/2}\eps2^{-2\alpha j}\le2^rE_{2^{j-\sigma}}(f_\eps)+C_IC_U\eps2^{-rj}2^{(j-\sigma)(r-2\alpha)}\le2^rE_{2^{j-\sigma}}(f_\eps)+\frac12\binom r{r/2}\eps2^{-2\alpha j}.
+\]
+Hence $E_{2^i}(f_\eps)\ge c_7\eps4^{-\alpha i}$ for all $i\ge j_0$, where $c_7:=2^{-r-1}\binom r{r/2}4^{-\alpha\sigma}$. If $k\ge2^{j_0}$ and $2^i\le k<2^{i+1}$, then $E_k(f_\eps)\ge E_{2^{i+1}}(f_\eps)\ge c_7\eps4^{-\alpha}k^{-2\alpha}$; if $1\le k<2^{j_0}$, then $E_k(f_\eps)\ge E_{2^{j_0}}(f_\eps)\ge c_7\eps4^{-\alpha j_0}\ge c_7\eps4^{-\alpha j_0}k^{-2\alpha}$. So $E_k(f_\eps)\ge c_7\eps4^{-\alpha j_0}k^{-2\alpha}$ for all $k\ge1$, and $\sum_kk^{2\alpha-1}E_k(f_\eps)=\infty$.
+\end{proof}
+
+\begin{remark}\label{rem:DT}
+By \cite[Theorems~7.2.1 and~7.2.4]{DT}, for $r>2\alpha$ the condition $E_k(f)=O(k^{-2\alpha})$ is equivalent to $\omega^r_\varphi(f,t)=O(t^{2\alpha})$. Thus $f_\eps$ lies in the space $B^{2\alpha}_{\infty,\infty}$ of the Ditzian--Totik modulus, but, since $E_k(f_\eps)\asymp k^{-2\alpha}$, in none of the spaces $B^{2\alpha}_{\infty,s}$, $1\le s<\infty$, defined by $\sum_j(4^{j\alpha}E_{2^j}(f))^s<\infty$. By \eqref{eq:landscape}, every function satisfying \Ucond{} satisfies $E_k(f)=O(k^{-2\alpha})$. Theorem~\ref{thm:B} shows that no condition of this Besov scale stronger than $E_k(f)=O(k^{-2\alpha})$ is necessary for \Ucond.
+\end{remark}
+
+\begin{remark}[decreasing heights]\label{rem:heights}
+In the unresolved regime the heights $Aa\rho_n$ of the profiles decrease by the factor $2^{-\alpha/2}$ per doubling of the degree. Some decrease is forced. If $\Phi$ is a nonconstant profile with its maximum at a point $x=k/(2n)$, then $c^{(2n)}_k(B_n\Phi)=\sum_jH_{2n,n}(k,j)\Phi(j/n)<\Phi(x)=c^{(2n)}_k(B_{2n}\Phi)$ unless $H_{2n,n}(k,\cdot)$ is concentrated on maximizers, so profiles of constant height are not consistent. The price of the decrease is the factor $(w/\delta)^\alpha$ in (S5), where the local condition of Section~\ref{sec:D} charges only $(w/\delta)^{2\alpha}$ (Remark~\ref{rem:caution}).
+\end{remark}
+
+\section{The cusp: proof of Proposition~\ref{prop:C} and Corollary~\ref{cor:C1}}\label{sec:C}
+
+The proof of Proposition~\ref{prop:C}(b) needs a bound for the second derivative of a polynomial with nonnegative Bernstein coefficients in terms of its values on a subinterval. Lorentz's inequality \cite[Theorem~3]{Lo}, which is Result~11 of \cite{HNP}, gives such a bound under a global hypothesis; the following elementary lemma needs the hypothesis only on $[1/8,7/8]$.
+
+\begin{lemma}\label{lem:C0}
+Let $m\ge1$, $P=\sum_{k=0}^mc_kp_{m,k}$ with $c_k\ge0$ for all $k$, and $\Omega\ge0$ with $P\le\Omega$ on $[1/8,7/8]$. Then $|P''(x)|\le K_0\,m\,\Omega$ for $x\in[1/4,3/4]$, where $K_0:=2(16/3)^2\cdot8e^{1/4}<600$.
+\end{lemma}
+
+\begin{proof}
+Fix $x\in[1/4,3/4]$ and put $d_k:=k-mx$. Since $(\log p_{m,k})'=d_k/(x(1-x))$ and $(\log p_{m,k})''=-k/x^2-(m-k)/(1-x)^2$, a short computation gives
+\[
+p_{m,k}''(x)=p_{m,k}(x)\,\frac{d_k^2-d_k(1-2x)-mx(1-x)}{x^2(1-x)^2}.
+\]
+As $x(1-x)\ge3/16$, $|1-2x|\le1$ and $x(1-x)\le1/4$, we get $|P''(x)|\le(16/3)^2\sum_kc_kp_{m,k}(x)(d_k^2+|d_k|+m/4)$. Let $u:=1/(8\sqrt m)$, so that $x\pm u\in[1/8,7/8]$ and $u/x,u/(1-x)\le4u\le1/2$. Using $\log(1+t)\ge t-t^2$ for $|t|\le1/2$ and $k/x^2+(m-k)/(1-x)^2\le16m$,
+\[
+\log\frac{p_{m,k}(x\pm u)}{p_{m,k}(x)}=k\log\Bigl(1\pm\frac ux\Bigr)+(m-k)\log\Bigl(1\mp\frac u{1-x}\Bigr)\ge\pm z_k-16mu^2=\pm z_k-\frac14,
+\]
+where $z_k:=ud_k/(x(1-x))$. Hence $p_{m,k}(x+u)+p_{m,k}(x-u)\ge2e^{-1/4}p_{m,k}(x)\cosh z_k$. Since $|z_k|\ge4u|d_k|=|d_k|/(2\sqrt m)$, we have $\cosh z_k\ge\max\{1,d_k^2/(8m)\}$, and therefore $d_k^2+|d_k|+m/4\le(8m+\sqrt{8m}+m/4)\cosh z_k\le16m\cosh z_k$. Consequently
+\[
+|P''(x)|\le(16/3)^2\cdot16m\sum_kc_kp_{m,k}(x)\cosh z_k\le(16/3)^2\cdot8e^{1/4}m\bigl(P(x+u)+P(x-u)\bigr)\le K_0\,m\,\Omega.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:C}]
+Write $u(x):=|x-\frac12|^{2\alpha}$, so that $f_0=\frac12+cu$; then $0<f_0<1$ because $c<2^{2\alpha-1}$.
+
+(a) If $2\alpha\le1$, then $\omega(u,t)\le t^{2\alpha}$, and Lemma~\ref{lem:jackson} gives $E_k(u)\le Jk^{-2\alpha}$. If $1<2\alpha<2$, then $u\in C^1[0,1]$ with $u'(x)=2\alpha\,{\rm sgn}(x-\frac12)|x-\frac12|^{2\alpha-1}$ and $\omega(u',t)\le2\alpha2^{2-2\alpha}t^{2\alpha-1}$, and Lemma~\ref{lem:jackson} gives $E_k(u)\le J2\alpha2^{2-2\alpha}k^{-2\alpha}$. So $E_k(f_0)\le C_0ck^{-2\alpha}$ for $k\ge1$, with $C_0$ depending only on $\alpha$. For the lower bound let $h\in(0,1/4]$; then $\Delta^2_hf_0(\frac12-h)=2ch^{2\alpha}$. Lemma~\ref{lem:inverse} with $r=2$, $\lambda=2\alpha<2$ and $V=C_0c$ gives, exactly as in the proof of Theorem~\ref{thm:B}(b), $E_k(f_0)\ge c'k^{-2\alpha}$ for all $k\ge1$, with $c'>0$.
+
+(b) Let $S=[1/8,7/8]$. Proposition~\ref{prop:result3}(a) gives polynomials $g_n,h_n$ satisfying (i), (iv), and (iii) on $S$, with $h_n-g_n=\Pb_\cdot(N>n)$. On $S$ we have $0\le h_n-f_0\le h_n-g_n\le Mn^{-\alpha}$. For $i\ge0$ let $P_i:=h_{2^i}-h_{2^{i+1}}$. By (iv), $P_i\in\Bp_{2^{i+1}}$, and on $S$, $P_i\le h_{2^i}-f_0\le M2^{-i\alpha}$. Lemma~\ref{lem:C0} with $m=2^{i+1}$ and $\Omega=M2^{-i\alpha}$ gives $|P_i''|\le2K_0M2^{i(1-\alpha)}$ on $[1/4,3/4]$. Since $h_1\in\Pi_1$, we have $h_{2^J}''=-\sum_{i<J}P_i''$, so for $J\ge0$
+\[
+|h_{2^J}''|\le2K_0M\sum_{i<J}2^{i(1-\alpha)}\le K_9\,2^{J(1-\alpha)}\quad\text{on }[1/4,3/4],\qquad K_9:=\frac{2K_0M}{2^{1-\alpha}-1};
+\]
+here $\alpha<1$ is used. Let $e:=h_{2^J}-f_0$, which is nonnegative on $S$, let $\eta:=\min\{1/4,(c/K_9)^{1/(2-2\alpha)}\}$ and $s:=\eta2^{-J/2}\le1/4$. Then
+\[
+2e(\tfrac12)=e(\tfrac12+s)+e(\tfrac12-s)-\Delta^2_sh_{2^J}(\tfrac12-s)+\Delta^2_sf_0(\tfrac12-s)\ge-K_9\,2^{J(1-\alpha)}s^2+2cs^{2\alpha}.
+\]
+Since $K_9\eta^2\le c\,\eta^{2\alpha}$, the right side is at least $c\,\eta^{2\alpha}2^{-J\alpha}$. Hence, with $c_8:=\frac c2\eta^{2\alpha}$,
+\[
+\Pb_{1/2}(N>2^J)=h_{2^J}(\tfrac12)-g_{2^J}(\tfrac12)\ge e(\tfrac12)\ge c_8\,2^{-J\alpha}\qquad(J\ge0).
+\]
+By \eqref{eq:moment}, $\E_{1/2}N^\alpha\ge\sum_{J\ge1}\sum_{2^{J-1}\le n<2^J}((n+1)^\alpha-n^\alpha)\Pb_{1/2}(N>2^J)=\sum_{J\ge1}2^{J\alpha}(1-2^{-\alpha})\Pb_{1/2}(N>2^J)\ge\sum_{J\ge1}(1-2^{-\alpha})c_8=\infty$.
+
+(c) If a factory for $f_0$ had $S_\alpha:=\sup_p\E_pN^\alpha<\infty$, Markov's inequality would give $\Pb_p(N>n)\le S_\alpha n^{-\alpha}$ for all $n$ and $p$, and (b) would give $\E_{1/2}N^\alpha=\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:C1}]
+Let $f_1:=f_{\eps_0}$ be the function of Theorem~\ref{thm:B} with $\eps=\eps_0$. It satisfies \Ucond, and by Theorem~\ref{thm:B}(b) there is $c_1>0$ with $E_k(f_1)\ge c_1k^{-2\alpha}$ for $k\ge1$; moreover $E_0(f_1)=\frac12(\max f_1-\min f_1)=\frac12\eps_02^{-2\alpha j_0}$. Let $C_0$ be the constant in the proof of Proposition~\ref{prop:C}(a), let $c:=\min\{c_1/C_0,\ \eps_02^{2\alpha(1-j_0)}\}$, which is smaller than $2^{2\alpha-1}$, and let $f_0$ be the cusp of Proposition~\ref{prop:C} with this $c$. Then $E_k(f_0)\le cC_0k^{-2\alpha}\le E_k(f_1)$ for $k\ge1$, and $E_0(f_0)=\frac12c\,2^{-2\alpha}\le E_0(f_1)$. Both sequences are $\asymp k^{-2\alpha}$ for $k\ge1$ by Theorem~\ref{thm:B}(b) and Proposition~\ref{prop:C}(a), and $E_0(f_0),E_0(f_1)>0$, so $E_k(f_0)\asymp E_k(f_1)$ for $k\ge0$. By Proposition~\ref{prop:C}(c), $f_0$ does not satisfy \Ucond. If $\Phi$ characterized \Ucond{} and were monotone or $\asymp$-invariant, then $(E_k(f_1))$ would have $\Phi$, hence so would $(E_k(f_0))$, and $f_0$ would satisfy \Ucond.
+\end{proof}
+
+\begin{remark}[the hypothesis of Proposition~\ref{prop:C}(b) can be met]\label{rem:satisfiable}
+If $2\alpha\ne1$, then $f_0\in C^{2\alpha}[0,1]$ in the sense of \cite{HNP}, that is, $f_0^{(\lfloor2\alpha\rfloor)}$ is H\"older continuous of order $2\alpha-\lfloor2\alpha\rfloor$, and \cite[Theorem~8]{HNP} gives a factory with $\Pb_p(N>n)\le C\Delta_n(p)^{2\alpha}\le Cn^{-\alpha}$. If $2\alpha=1$, then $f_0$ is Lipschitz, hence satisfies the Zygmund condition, and \cite[Theorem~1.1]{BF} with $r=0$ gives the same bound. Each of these factories has $\E_{1/2}N^\alpha=\infty$ by Proposition~\ref{prop:C}(b), although its uniform tail $O(n^{-\alpha})$ is of the largest order permitted for $f_0$ by \cite[Theorem~1.1]{Ta}.
+\end{remark}
+
+\begin{remark}[algorithms on a subinterval]\label{rem:local}
+The proof of Proposition~\ref{prop:C}(b) uses the algorithm only through Proposition~\ref{prop:result3}(a) with $S=[1/8,7/8]$, and the tail hypothesis only for $p\in[1/8,7/8]$; this is a uniform hypothesis on a neighbourhood of $1/2$. It applies in particular to algorithms that ignore the fair coin, as in \cite{NP}. For $1/2<\alpha<1$ the function $f_0$ is continuously differentiable, and $N^\alpha\le1+N$. Hence no algorithm that outputs $1$ with probability $f_0(p)$ for every $p\in[1/8,7/8]$ has $\sup_{p\in[1/8,7/8]}\E_pN<\infty$: Markov's inequality would give $\Pb_p(N>n)\le Cn^{-1}\le Cn^{-\alpha}$ on $[1/8,7/8]$, so Proposition~\ref{prop:C}(b) would give $\E_{1/2}N^\alpha=\infty$, whereas $\E_{1/2}N^\alpha\le1+\E_{1/2}N$. This bears on the ``if'' direction of \cite[Question~3]{NP} for $k=1$: without further conditions, continuous differentiability does not give a simulation with uniformly bounded first moment, even on a closed subinterval of $(0,1)$. (On all of $[0,1]$ this also follows from \cite[Theorem~1.1]{Ta} and Markov's inequality, since $E_k(f_0)\asymp k^{-2\alpha}$ is not $O(k^{-2})$.)
+\end{remark}
+
+\begin{remark}[the cusp for $\alpha\ge1$]\label{rem:alpha1}
+For $\alpha\ge1$ the proof of Proposition~\ref{prop:C}(b) breaks down: the second difference of the cusp at the step $s\asymp n^{-1/2}$ is of order $s^{2\alpha}\lesssim s^2$, which no longer dominates the term $s^2|h_n''|$. Higher differences would be needed, and for $r\ge4$ the coefficients of $\Delta^r_s$ at the points other than the centre have both signs, so the nonnegative terms $e(\frac12\pm is)$ can no longer be discarded. Whether the cusp fails \Ucond{} for $\alpha\ge1$, $2\alpha\notin2\N$, is open; Conjecture~\ref{conj:D} predicts that it does (Proposition~\ref{prop:D}(c)).
+\end{remark}
+
+\section{Numerical evidence}\label{sec:num}
+The five scripts named below and their outputs accompany this paper in the directory \texttt{code}. The first uses exact rational arithmetic; the others use floating-point arithmetic and linear programming, in Python with NumPy and SciPy. They are evidence only and are not used in the proofs.
+
+\emph{Lemma~\ref{lem:K}} (\texttt{check\_lemma\_2\_9.py}). Let $P(x)=T_m(2x-1)$, where $T_m$ is the Chebyshev polynomial of degree $m$, so that $\|P\|=1$. For $1\le m\le12$ and $n=4m^2$ the exact Bernstein coefficients satisfy $\max_k|c^{(n)}_k(P)|\le1.134$ and $\max_k|c^{(n)}_k(P)-P(k/n)|\le0.142$, against the bounds $2$ and $1$ of the lemma. For $40$ random polynomials of degrees $2$ to $9$ with integer coefficients, the largest ratio $\max_k|c^{(n)}_k(P)|/\|P\|$ at $n=4m^2$ is $1.018$.
+
+\emph{The two barrier inequalities of Lemma~\ref{lem:B1}} (\texttt{check\_lemma\_4\_1\_barriers.py}). We used the exact laws $H_{2n,n}(k,\cdot)$ for $n\in\{4,16,64,256,1024\}$ and all $k$, and the centres $\xi\in\{0.5,0.3,0.05\}$. The consistency $\E\cK((Y-\xi)\sqrt n/c_0)\ge2^{-\alpha/2}\cK((x-\xi)\sqrt{2n}/c_0)$ behind Step~4, with $c_0=\max\{\beta/2,\beta/(4(1-2^{-\alpha/2}))\}$, holds with minimal relative margins $0.079$, $0.145$, $0.231$, $0.363$ and $0.608$ for $\alpha=0.25$, $0.5$, $0.9$, $1.5$ and $3$. It holds already for $c_0\approx1.17$, $0.75$, $0.47$, $0.47$ and $0.32$, respectively. The inequality of Step~2(a) holds whenever $n^{-1/2}\le c\,w$, with $c=4$, $4$, $2$ for $\beta=2$, $3$, $4$ and $\theta=\theta_0(\beta)$, and with $c=1$ for $\theta=1$; the proof uses the much smaller $c_*$.
+
+\emph{Lemma~\ref{lem:B1} with practical constants} (\texttt{sandwich\_lemma\_4\_1.py}). With the constants of the proof, $N_b$ is astronomically large. We therefore tested the whole construction for $\alpha=1/2$ with $q=1$ (so that $\QI_n=B_n$), $\beta=2$, $\theta=1$, $c_*=1$, $D$ equal to $1.25$ times the smallest value for which (S1) and (S2) hold numerically, and $A$ and $c_0$ given by the formulas of Section~\ref{sec:params}. We took $w\in\{1/16,1/32,1/64\}$ with $\xi=1/2$, and $w=1/32$ with $\xi=0.3$, and all degrees $n\in\{2,4,\dots,16N_b\}$. Then (S1) and (S2) hold at all tested points and coefficients, the coefficients are at most $79\,\eps w^\alpha$ in absolute value, and the truncated sums $\sum_nn^\alpha\tau_n(p)$ lie between $640$ and $1430$ times $\eps\min\{1,(w/\delta)^\alpha\}$ for $0\le\delta/w\le32$. Since $\theta=1$ is outside the hypothesis of \cite[Lemma~6.1]{BF}, this tests the structure of the construction, not its constants.
+
+\emph{Lemma~\ref{lem:C0}} (\texttt{lp\_lemma\_5\_1.py}). The linear program that maximizes $|P''(x_0)|$ over $P=\sum_kc_kp_{m,k}$ with $c_k\ge0$ and $P\le1$ at $1500$ equally spaced points of $[1/8,7/8]$ gives $\max|P''(x_0)|/m=5.333$, $4.267$ and $4.000$ for $x_0=1/4$, $3/8$ and $1/2$ and $16\le m\le512$, and $5.392$ for $x_0=1/4$ and $m=8$. These are the values $1/(x_0(1-x_0))$, far below the constant $K_0<600$ of the lemma.
+
+\emph{Proposition~\ref{prop:C}(b)} (\texttt{lp\_prop\_C.py}). The linear program minimizes $h_{2^J}(\frac12)-f_0(\frac12)$ over polynomials $h_{2^i}$, $0\le i\le J$, whose degree-$2^i$ Bernstein coefficients lie in $[0,1]$, with $h_{2^{i+1}}\preceq_{2^{i+1}}h_{2^i}$ and $f_0\le h_{2^i}\le f_0+M2^{-i\alpha}$ on a grid of $[0,1]$ refined near $\frac12$; we took $c=2^{2\alpha-2}$. These are properties of the polynomials $h_n$ of every factory for $f_0$ with $\Pb_p(N>n)\le Mn^{-\alpha}$, and the proof of Proposition~\ref{prop:C}(b) shows that the minimum is at least $c_82^{-J\alpha}$. For $\alpha=1/2$ the minimum times $2^{J\alpha}$ is $0.0173$ at $J=8$ for $M=1$, $0.0050$ at $J=10$ for $M=4$, and $0.0023$ at $J=10$ for $M=16$, where it is still decreasing. For $\alpha=1/4$ it is $0.087$ for $M=1$ and $0.075$ for $M=4$, at $J=9$. For the smooth function $\frac12+\frac14(x-\frac12)^2+\frac1{10}\sin3x$ in place of $f_0$ the minimum is $0$ up to the tolerance of the solver. These values are consistent with the proposition, and much larger than the constant $c_8$ of its proof; for $M=16$ the computed range does not show the limit.
+
+\section{Towards a characterization}\label{sec:D}
+
+\subsection{The pointwise version}\label{sec:pointwise}
+By Lemma~\ref{lem:moment} and Proposition~\ref{prop:reform}(b), \Pcond{} asks for consistent sandwiches with $\sum_nn^{\alpha-1}(h_n-g_n)(p)<\infty$ at every $p$, without uniformity in $p$. Clearly \Ucond{} implies \Pcond, so Theorems~\ref{thm:A} and~\ref{thm:B} give examples. By \cite[Theorem~8]{HNP} for $\beta\notin\N$, and by \cite[Theorem~1.1]{BF} for $\beta\in\N$, every $f$ in the corresponding H\"older or Zygmund class of order $\beta$ has a factory with $\Pb_p(N>n)\le C\Delta_n(p)^\beta$ for all $n$ and $p$. Since $\Delta_n(0)=\Delta_n(1)=1/n$ and $\Delta_n\le n^{-1/2}$, this factory has $\E_pN^\alpha<\infty$ at $p\in\{0,1\}$ when $\beta>\alpha$, and $\sup_p\E_pN^\alpha<\infty$ when $\beta>2\alpha$. Thus the sufficient H\"older thresholds from \cite[Theorem~8]{HNP} for the endpoints and for the whole interval differ by a factor $2$. We know no necessary condition for \Pcond{} beyond continuity. The proof of Proposition~\ref{prop:C}(b) needs a tail bound on a neighbourhood of $\frac12$: without it, Lemma~\ref{lem:C0} with $\Omega=1$ (the coefficients of $h_n$ lie in $[0,1]$) gives only $|h_n''|\le K_0n$ on $[1/4,3/4]$, and the second-difference argument gives nothing. In particular, we do not know whether the cusp of Proposition~\ref{prop:C} satisfies \Pcond.
+
+\subsection{Local approximation numbers}
+Fix $\alpha>0$ and an integer $q\ge1$ with $q+1>2\alpha$. For continuous $f\colon[0,1]\to\R$, $n\ge1$ and $p\in[0,1]$ let
+\[
+e_n(f;p):=\min_{P\in\Pi_q}\ \sup_{y\in[0,1]}|f(y)-P(y)|\Bigl(1+\frac{|y-p|}{\Delta_n(p)}\Bigr)^{-(2q+2)},
+\]
+the error of approximation of $f$ near $p$, at the scale $\Delta_n(p)$, by polynomials of degree at most $q$; the minimum exists because $\Pi_q$ is finite-dimensional. The weight exponent is fixed at $2q+2$, the exponent for which Proposition~\ref{prop:A1} below holds. Consider the condition
+\[
+\Lcond\qquad\sup_{p\in[0,1]}\ \sum_{\ell\ge0}2^{\ell\alpha}e_{2^\ell}(f;p)<\infty .
+\]
+In \eqref{eq:Bdyadic} the supremum over $p$, which is implicit in $E_{2^j}(f)$, stands inside the sum; in \Lcond{} it stands outside, and the approximation is local at the scale $\Delta_n(p)$. If $P$ attains $e_n(f;x)$, then Lemma~\ref{lem:elem}(b) gives $|f(z)-P(z)|\le e_n(f;x)(1+|y-x|/\Delta_n(x))^{2q+2}(1+|z-y|/\Delta_n(y))^{2q+2}$, so that for $x,y\in[0,1]$
+\begin{equation}\label{eq:enshift}
+e_n(f;y)\le\Bigl(1+\frac{|y-x|}{\Delta_n(x)}\Bigr)^{2q+2}e_n(f;x).
+\end{equation}
+Since $\Pi_q$ is finite-dimensional, $e_n(\cdot\,;p)$ is countably subadditive, by the argument given for $E_k$ in Section~\ref{sec:polyineq}.
+
+\begin{proposition}\label{prop:A1}
+Let $n\ge1$, $J:=\lfloor\log_2\sqrt n\rfloor$ and $C'':=2^{q+1}\Gamma'_{q+1}/(q+1)!$. For every continuous $f$ and every $p\in[0,1]$,
+\[
+e_n(f;p)\le E_{2^J}(f)+2C''\sum_{i=1}^JE_{2^{i-1}}(f)\Bigl(\frac{2^i}{\sqrt n}\Bigr)^{q+1}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $P_i\in\Pi_{2^i}$ be best approximations of $f$ and $Q_i:=P_i-P_{i-1}$, so that $\|Q_i\|\le2E_{2^{i-1}}(f)$. Let $D:=\Delta_n(p)$, and let $P\in\Pi_q$ be the Taylor polynomial of degree $q$ of $P_J$ at $p$. Since $P_0\in\Pi_1\subset\Pi_q$, $P_J-P$ is the sum over $1\le i\le J$ of $Q_i$ minus its Taylor polynomial of degree $q$ at $p$. Let $y\in[0,1]$, $t:=|y-p|/D$, and let $u$ lie between $p$ and $y$. Since $4^i\le n$, Lemma~\ref{lem:elem}(a) and~(b) give $\Delta_{4^i}(u)\ge(\sqrt n/2^i)\Delta_n(u)\ge(\sqrt n/2^i)D/(2(1+t))$, and Lemma~\ref{lem:wB} with $d=2^i$ gives $|Q_i^{(q+1)}(u)|\le\Gamma'_{q+1}\|Q_i\|(2^{i+1}(1+t)/(\sqrt nD))^{q+1}$. By Taylor's formula, the contribution of $Q_i$ to $|P_J(y)-P(y)|$ is at most
+\[
+\frac{\Gamma'_{q+1}\|Q_i\|}{(q+1)!}\Bigl(\frac{2^{i+1}(1+t)}{\sqrt n\,D}\Bigr)^{q+1}(tD)^{q+1}\le C''\|Q_i\|\Bigl(\frac{2^i}{\sqrt n}\Bigr)^{q+1}(1+t)^{2q+2}.
+\]
+Hence $|f(y)-P(y)|(1+t)^{-(2q+2)}\le E_{2^J}(f)+2C''\sum_{i=1}^JE_{2^{i-1}}(f)(2^i/\sqrt n)^{q+1}$.
+\end{proof}
+
+\begin{proposition}\label{prop:D}
+Let $\alpha>0$ and let $q\ge1$ be an integer with $q+1>2\alpha$.
+\begin{itemize}
+\item[(a)] For every continuous $f$,
+\[
+\sup_p\sum_{\ell\ge0}2^{\ell\alpha}e_{2^\ell}(f;p)\le C_3\sum_{j\ge0}4^{j\alpha}E_{2^j}(f),\qquad C_3:=1+2^\alpha+\frac{2C''4^\alpha}{1-2^{\alpha-(q+1)/2}}.
+\]
+In particular \Bcond{} implies \Lcond.
+\item[(b)] The functions $f_\eps$ of Theorem~\ref{thm:B} satisfy \Lcond.
+\item[(c)] Let $2\alpha\notin2\N$, $0<c<2^{2\alpha-1}$ and $f_0(x)=\frac12+c|x-\frac12|^{2\alpha}$. Then $e_n(f_0;\frac12)\ge2^{-(2q+2)}c\,\kappa\,\Delta_n(\frac12)^{2\alpha}$ for $n\ge2$, where $\kappa:=\min_{P\in\Pi_q}\max_{|t|\le1}\bigl||t|^{2\alpha}-P(t)\bigr|>0$. In particular $f_0$ does not satisfy \Lcond.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(a) Let $n=2^\ell$, so that $J=\lfloor\ell/2\rfloor$ in Proposition~\ref{prop:A1}. The first term contributes $\sum_\ell2^{\ell\alpha}E_{2^{\lfloor\ell/2\rfloor}}(f)=(1+2^\alpha)\sum_j4^{j\alpha}E_{2^j}(f)$. Since $(q+1)/2>\alpha$, the second term contributes
+\[
+2C''\sum_{i\ge1}E_{2^{i-1}}(f)\,2^{i(q+1)}\sum_{\ell\ge2i}2^{\ell(\alpha-(q+1)/2)}=\frac{2C''}{1-2^{\alpha-(q+1)/2}}\sum_{i\ge1}4^{i\alpha}E_{2^{i-1}}(f),
+\]
+and $4^{i\alpha}=4^\alpha4^{(i-1)\alpha}$.
+
+(b) Let $b$ be one bump as in Lemma~\ref{lem:B1}, with $w\le1/16$ and height $a=\eps w^{2\alpha}$, and let $\delta=|p-\xi|$. Step~1 of the proof of Lemma~\ref{lem:B1} holds for every integer $q\ge1$, with $\beta=q+1$ and $K_\psi$ defined with this $\beta$. With $\Delta=\Delta_n(p)$ and since $\beta\le2q+2$, it gives $e_n(b;p)\le K_\psi W(p)\Delta_n(p)^\beta=K_\psi a(\Delta_n(p)/w)^\beta(1+\delta/w)^{-\beta}$. Moreover $e_n(b;p)\le a$, and if $\delta\ge2w$, the choice $P=0$ gives $e_n(b;p)\le a\,(2\Delta_n(p)/\delta)^{2q+2}$, because $|y-p|\ge\delta/2$ where $b(y)\ne0$. Let $\Delta_\ell:=\Delta_{2^\ell}(p)$; then $2^{\ell\alpha}\le\Delta_\ell^{-2\alpha}$ and $\Delta_{\ell+1}\le2^{-1/2}\Delta_\ell$ by Lemma~\ref{lem:elem}(a). Hence the indices with $\Delta_\ell\le w$ contribute at most $K_\psi aw^{-\beta}(1+\delta/w)^{-\beta}\sum_{\Delta_\ell\le w}\Delta_\ell^{\beta-2\alpha}\le K_\psi\eps(1+\delta/w)^{-\beta}/(1-2^{-(\beta-2\alpha)/2})$. The indices with $\Delta_\ell>w$ satisfy $2^\ell<w^{-2}$, and $\Delta_\ell\le2^{-\ell/2}$. If $\delta<2w$, they contribute at most $a\sum_{2^\ell<w^{-2}}2^{\ell\alpha}\le\eps/(1-2^{-\alpha})$. If $\delta\ge2w$, we split the sum at $2^{\ell/2}=2/\delta$; they contribute at most
+\[
+a\sum_\ell2^{\ell\alpha}\min\Bigl\{1,\Bigl(\frac{2^{1-\ell/2}}\delta\Bigr)^{2q+2}\Bigr\}\le a\Bigl(\frac2\delta\Bigr)^{2\alpha}\Bigl(\frac1{1-2^{-\alpha}}+\frac{2^\alpha}{1-2^{\alpha-q-1}}\Bigr).
+\]
+Since $(1+\delta/w)^{-\beta}\le\min\{1,(w/\delta)^{2\alpha}\}$, in all cases $\sum_\ell2^{\ell\alpha}e_{2^\ell}(b;p)\le C_6\,\eps\min\{1,(w/\delta)^{2\alpha}\}$, where $C_6$ depends only on $\alpha$, $q$ and $\psi$. By subadditivity, and since constants lie in $\Pi_q$, it follows that $\sum_\ell2^{\ell\alpha}e_{2^\ell}(f_\eps;p)\le C_6\eps\sum_{j\ge j_0}\min\{1,(w_j/\delta_j)^{2\alpha}\}$ with $\delta_j=|p-\xi_j|$. As in the proof of Theorem~\ref{thm:B}(a), at most one $j$ has $\delta_j<2^{-j/2}/28$, so the last sum is at most $1+28^{2\alpha}2^{-j_0\alpha}/(1-2^{-\alpha})$ for every $p$.
+
+(c) The number $\kappa$ is positive because $|t|^{2\alpha}$ is not a polynomial on $[-1,1]$ when $2\alpha\notin2\N$. Let $n\ge2$ and $D:=\Delta_n(\frac12)$; then $D\le\frac12$. For $P\in\Pi_q$ the weight is at least $2^{-(2q+2)}$ on $[\frac12-D,\frac12+D]$, and the substitution $y=\frac12+Dt$ gives
+\[
+\sup_{|y-\frac12|\le D}|f_0(y)-P(y)|=\sup_{|t|\le1}\bigl|cD^{2\alpha}|t|^{2\alpha}-\tilde P(t)\bigr|\ge c\,\kappa\,D^{2\alpha}
+\]
+with $\tilde P(t):=P(\frac12+Dt)-\frac12\in\Pi_q$. For $\ell\ge2$ we have $\Delta_{2^\ell}(\frac12)=2^{-1-\ell/2}$, so every term $2^{\ell\alpha}e_{2^\ell}(f_0;\frac12)$ with $\ell\ge2$ is at least $2^{-(2q+2)}c\kappa4^{-\alpha}$, and the series in \Lcond{} diverges at $p=\frac12$.
+\end{proof}
+
+\subsection{The conjecture}
+
+\begin{conjL}{D}\label{conj:D}
+Let $\alpha>0$ and let $q\ge1$ be an integer with $q+1>2\alpha$. A continuous function $f\colon[0,1]\to(0,1)$ satisfies \Ucond{} if and only if it satisfies \Lcond.
+\end{conjL}
+
+The conjecture is consistent with everything proved here. By Theorem~\ref{thm:A} and Proposition~\ref{prop:D}(a), functions satisfying \Bcond{} satisfy both conditions. By Theorem~\ref{thm:B} and Proposition~\ref{prop:D}(b), the functions $f_\eps$ with $\eps\le\eps_0$ satisfy both. By Propositions~\ref{prop:C} and~\ref{prop:D}(c), for $0<\alpha<1$ the cusp satisfies neither. For $\alpha\ge1$ with $2\alpha\notin2\N$ the conjecture predicts that the cusp fails \Ucond, although $E_k(f_0)=O(k^{-2\alpha})$ by Jackson's theorem \cite[Chapter~7]{DL}. In particular it predicts that, for no $\alpha>0$ with $2\alpha\notin2\N$, \Ucond{} is equivalent to $E_k(f)=O(k^{-2\alpha})$; for $0<\alpha<1$ this is Proposition~\ref{prop:C}.
+
+\begin{remark}[a caution]\label{rem:caution}
+The evidence for the ``if'' direction of Conjecture~\ref{conj:D} is limited. For a bump of width $w$ and height $\eps w^{2\alpha}$ at distance $\delta\gg w$ from $p$, Lemma~\ref{lem:B1} pays $\eps(w/\delta)^\alpha$ in the moment at $p$, whereas, by the proof of Proposition~\ref{prop:D}(b), \Lcond{} charges only $\eps(w/\delta)^{2\alpha}$. The loss comes from the decrease of the heights needed for consistency (Remark~\ref{rem:heights}). For bumps of widths $w_j$ and heights $\eps w_j^{2\alpha}$ at well separated centres $\xi_j$, the proof of Theorem~\ref{thm:B}(a) needs $\sup_p\sum_j\min\{1,(w_j/|p-\xi_j|)^\alpha\}<\infty$, whereas \Lcond{} needs only $\sup_p\sum_j\min\{1,(w_j/|p-\xi_j|)^{2\alpha}\}<\infty$. For configurations between these two conditions Conjecture~\ref{conj:D} is untested, and a logarithmic correction to \Lcond{} may be needed.
+\end{remark}
+
+We isolate two statements that would give the two directions of Conjecture~\ref{conj:D}. Neither is proved here.
+
+\emph{(D1) A localized consistent barrier.} Let $M\ge1$ and let $u_n\ge0$, $n\in\cL$, be functions on $[0,1]$ with $u_n(y)\le u_n(x)(1+|y-x|/\Delta_n(x))^M$ for all $x,y$. Find functions $\Phi_n\ge u_n$ with
+\begin{gather*}
+\sum_jH_{2n,n}(k,j)\,\Phi_n(j/n)-\Phi_{2n}\bigl(k/(2n)\bigr)\ge u_n\bigl(k/(2n)\bigr)\qquad(n\in\cL,\ 0\le k\le2n),\\
+\sup_p\sum_{n\in\cL}n^\alpha B_n\Phi_n(p)\le C\sup_p\sum_{n\in\cL}n^\alpha u_n(p),
+\end{gather*}
+with $C$ depending only on $\alpha$ and $M$. By \eqref{eq:enshift}, $u_n:=C'e_n(f;\cdot)$ satisfies the hypothesis with $M=2q+2$ exactly. For a suitable constant $C'$, the polynomials $\QI_nf\mp B_n\Phi_n$ would then be consistent sandwiches, by Lemma~\ref{lem:QI} with $\mu=2q+2$ as in Step~3 of the proof of Lemma~\ref{lem:B1}, and \Lcond{} would imply \Ucond, up to the treatment of small degrees. The naive choice $\Phi_n:=\sum_{m\in\cL,\,m\ge n}u_m$ fails, because one averaging step at the scale $\Delta_n$ flattens peaks of width $\Delta_m\ll\Delta_n$. Lemma~\ref{lem:B1} is (D1) for one bump, with the loss described in Remark~\ref{rem:caution}.
+
+\emph{(D2) A localized inverse inequality.} Given polynomials $g_n,h_n$ as in Proposition~\ref{prop:reform}(a), bound $e_n(f;p)$ by a rapidly decaying average of the gaps $(h_m-g_m)(y)$, $m\ge n$, over $y$ in a neighbourhood of $p$ of size comparable to $\Delta_n(p)$, with constants independent of $n$ and $p$. Such a bound, with enough decay, would show that \Ucond{} implies \Lcond. The proof of Proposition~\ref{prop:C}(b) is an inequality of this kind for the second difference of $f$ at the cusp, for $0<\alpha<1$; there Lemma~\ref{lem:C0} controls $h_n''$.
+
+\subsection{Open problems}\label{sec:open}
+The question of Holtz, Nazarov and Peres remains open, both in the uniform form \Ucond{} and in the pointwise form \Pcond. The following problems are left open here.
+\begin{itemize}
+\item[1.] Conjecture~\ref{conj:D}, in either direction; in particular (D1) and (D2).
+\item[2.] For $\alpha\ge1$ with $2\alpha\notin2\N$: does the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fail \Ucond? Does Corollary~\ref{cor:C1} hold for such $\alpha$?
+\item[3.] Characterize \Pcond. Does the cusp of Proposition~\ref{prop:C} satisfy \Pcond{} for $0<\alpha<1$? Is there a necessary condition for \Pcond{} beyond continuity?
+\item[4.] If some factory for $f$ satisfies $\sum_{n\ge1}n^{\alpha-1}\sup_p\Pb_p(N>n)<\infty$, does $f$ satisfy \Bcond? By Theorem~\ref{thm:A} and Remark~\ref{rem:supinside}, the converse holds. This would be a summable form of the necessity part of \cite[Theorem~1.1]{Ta}.
+\end{itemize}
+In particular, the characterization asked for in \cite{HNP}, of the functions that admit a factory with a finite $\alpha$-th moment of the number of tosses, remains open.
+
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.

@@ -6,8 +6,8 @@ product measures", Section 8.3(h).  Two independent evaluations are provided.
 (B) The absolutely convergent sum of Lemma 3.1(b),
         W(p) - W(q) = sum_r w_r [k(p - r) - k(q - r)],
     grouped by classes of atoms r = r0 + nP, summed directly for |n| <= M, with midpoint-rule
-    integral tails for |n| > M (the leading errors of the two tails cancel; total error
-    O(M^(-3-beta))).  No Hurwitz zeta function and no symmetric windows are used.
+    integral tails for |n| > M (error O(M^(-2-beta)) per class of atoms; the self-test below shows
+    the size of this error).  No Hurwitz zeta function and no symmetric windows are used.
 (A) The periodic kernel of Lemma 3.6(i),
         Phi_P(x) = P^(-beta) [zeta(beta, x/P) - zeta(beta, 1 - x/P)]  for x in (0, P),
     Phi_P = 0 on PZ, and the field E(q_j) = sum_i w_i Phi_P(q_j - q_i) of Corollary 3.7.
@@ -71,8 +71,9 @@ def field_A(j, atoms, weights, P, beta):
 
 
 if __name__ == "__main__":
-    bh, fh, bl, fl = tail_selftest()
-    print("tail self-test, beta=0.4, P=3, M=50 (brute-force sum to 4e6 vs tail formula):")
-    print(f"   upper tail: brute={bh:.12e}  formula={fh:.12e}  difference={bh - fh:.1e}")
-    print(f"   lower tail: brute={bl:.12e}  formula={fl:.12e}  difference={bl - fl:.1e}")
-    print(f"   sum of both tails: difference={(bh + bl) - (fh + fl):.1e}")
+    for M in (50, 500):
+        bh, fh, bl, fl = tail_selftest(M=M)
+        print(f"tail self-test, beta=0.4, P=3, M={M} (brute-force sum up to 4e6 vs tail formula):")
+        print(f"   upper tail: brute={bh:.12e}  formula={fh:.12e}  difference={bh - fh:.1e}")
+        print(f"   lower tail: brute={bl:.12e}  formula={fl:.12e}  difference={bl - fl:.1e}")
+    print("   (the differences scale like M^(-2-beta); delta_B uses M = 20000 or M = 6000)")

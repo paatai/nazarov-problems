@@ -1,0 +1,15 @@
+(a) Remark 6.1 remainders, normalised by k^4 beta^5 (k=2 mod 4) and k^2 beta^3 (k=0 mod 4), k*beta <= 1
+   sup |remainder|/(k^4 beta^5), k=2 mod 4: 0.00833108
+   sup |remainder|/(k^2 beta^3), k=0 mod 4: 0.166653
+   beta=0.1: mu_6^2/((256/9)beta^6) = 0.970409862621 ; (1/2-D) - (beta+sin b cos b)/pi = 1.43e-42 ; mu_2 = 0.0
+   beta=0.01: mu_6^2/((256/9)beta^6) = 0.99970004133 ; (1/2-D) - (beta+sin b cos b)/pi = 8.07e-42 ; mu_2 = 0.0
+   beta=0.001: mu_6^2/((256/9)beta^6) = 0.999997000004 ; (1/2-D) - (beta+sin b cos b)/pi = -9.42e-43 ; mu_2 = 0.0
+   beta=0.01: min over even 4<=k<400 of mu_k^2 = 2.8435912e-11  mu_6^2 = 2.8435912e-11
+
+(b) one-sided derivatives of h_K at the junctions of the Section 6.4 body
+   nu = pi/2   left  h^(0..4) = ['1.0', '0.0', '0.0', '-1.1906105e-42', '5.76']
+               right h^(0..4) = ['1.0', '0.0', '0.0', '6.7467928e-42', '-32.64']
+   nu = pi = 0 left  h^(0..4) = ['1.0', '0.0', '0.0', '2.5489471e-57', '-5.76']
+               right h^(0..4) = ['1.0', '0.0', '0.0', '0.0', '32.64']
+   expected 4th derivatives: 24*0.24 = 5.76 (h_1 at pi/2), -24*1.36 = -32.64 (1/rho_1 at 0), -24*0.24 = -5.76 (1/rho_1 at pi/2), 24*1.36 = 32.64 (h_1 at 0)
+   min r_1 on [0, pi/2] (801 points): 0.08166282

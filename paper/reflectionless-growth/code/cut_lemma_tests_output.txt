@@ -1,0 +1,69 @@
+=== s = 0.5:  A_s = 1.066e+03,  Remark 9.7(a) constant = 3.160e+02,  uniform-[T1,T2] exact median = 0.3006
+   uniform [T1,T2] n=1500             med =    0.3006   bad|A_s| = 0
+   uniform [T1-L/2,T2+L/2] n=1500     med =    0.2604   bad|A_s| = 0
+   uniform [T1-L,T2+L] n=1500         med =    0.2198   bad|A_s| = 0
+   uniform [T1+L/4,T2-L/4] n=1500     med =    0.0000   bad|A_s| = 0
+   power gamma=0.9 at 3, n=1500       med =    0.0926   bad|A_s| = 0
+   Cantor level 10                    med =    0.3142   bad|A_s| = 0
+   Cantor ratio .45 level 10          med =    0.2942   bad|A_s| = 0
+   clusters 16x40 spread .01          med =    0.2981   bad|A_s| = 0
+   clusters 64x16 spread .005         med =    0.3003   bad|A_s| = 0
+   single atom pair                   med =    0.0000   bad|A_s| = 0
+   hill-climb (20 atoms, 4 restarts) best med = 0.3952
+   300 random measures: max med = 0.2881
+=== s = 1.2:  A_s = 9.060e+03,  Remark 9.7(a) constant = 7.782e+02,  uniform-[T1,T2] exact median = 0.7768
+   uniform [T1,T2] n=1500             med =    0.7747   bad|A_s| = 0
+   uniform [T1-L/2,T2+L/2] n=1500     med =    0.3877   bad|A_s| = 0
+   uniform [T1-L,T2+L] n=1500         med =    0.2438   bad|A_s| = 0
+   uniform [T1+L/4,T2-L/4] n=1500     med =    0.0000   bad|A_s| = 0
+   power gamma=0.9 at 3, n=1500       med =    0.2160   bad|A_s| = 0
+   Cantor level 10                    med =    0.5922   bad|A_s| = 0
+   Cantor ratio .45 level 10          med =    0.7099   bad|A_s| = 0
+   clusters 16x40 spread .01          med =    0.6990   bad|A_s| = 0
+   clusters 64x16 spread .005         med =    0.7705   bad|A_s| = 0
+   single atom pair                   med =    0.0000   bad|A_s| = 0
+   hill-climb (20 atoms, 4 restarts) best med = 1.1080
+   300 random measures: max med = 0.3594
+   pointwise maximal-function bound: max Y/bound = 0.0475 (must be <= 1)
+=== s = 1.5:  A_s = 4.129e+04,  Remark 9.7(a) constant = 1.392e+03,  uniform-[T1,T2] exact median = 1.4641
+   uniform [T1,T2] n=1500             med =    1.4264   bad|A_s| = 0
+   uniform [T1-L/2,T2+L/2] n=1500     med =    0.5564   bad|A_s| = 0
+   uniform [T1-L,T2+L] n=1500         med =    0.3078   bad|A_s| = 0
+   uniform [T1+L/4,T2-L/4] n=1500     med =    0.0000   bad|A_s| = 0
+   power gamma=0.9 at 3, n=1500       med =    0.3395   bad|A_s| = 0
+   Cantor level 10                    med =    0.8738   bad|A_s| = 0
+   Cantor ratio .45 level 10          med =    1.3823   bad|A_s| = 0
+   clusters 16x40 spread .01          med =    1.1025   bad|A_s| = 0
+   clusters 64x16 spread .005         med =    1.3527   bad|A_s| = 0
+   single atom pair                   med =    0.0000   bad|A_s| = 0
+   hill-climb (20 atoms, 4 restarts) best med = 1.7876
+   300 random measures: max med = 0.6956
+   pointwise maximal-function bound: max Y/bound = 0.0302 (must be <= 1)
+=== s = 1.8:  A_s = 7.170e+05,  Remark 9.7(a) constant = 3.875e+03,  uniform-[T1,T2] exact median = 4.3872
+   uniform [T1,T2] n=1500             med =    3.3593   bad|A_s| = 0
+   uniform [T1-L/2,T2+L/2] n=1500     med =    1.0189   bad|A_s| = 0
+   uniform [T1-L,T2+L] n=1500         med =    0.4955   bad|A_s| = 0
+   uniform [T1+L/4,T2-L/4] n=1500     med =    0.0000   bad|A_s| = 0
+   power gamma=0.9 at 3, n=1500       med =    0.6205   bad|A_s| = 0
+   Cantor level 10                    med =    1.3339   bad|A_s| = 0
+   Cantor ratio .45 level 10          med =    3.7322   bad|A_s| = 0
+   clusters 16x40 spread .01          med =    1.8446   bad|A_s| = 0
+   clusters 64x16 spread .005         med =    2.5525   bad|A_s| = 0
+   single atom pair                   med =    0.0000   bad|A_s| = 0
+   hill-climb (20 atoms, 4 restarts) best med = 3.2433
+   300 random measures: max med = 0.6446
+   pointwise maximal-function bound: max Y/bound = 0.0147 (must be <= 1)
+=== s = 1.95:  A_s = 4.835e+07,  Remark 9.7(a) constant = 1.633e+04,  uniform-[T1,T2] exact median = 19.3421
+   uniform [T1,T2] n=1500             med =    5.8653   bad|A_s| = 0
+   uniform [T1-L/2,T2+L/2] n=1500     med =    1.5733   bad|A_s| = 0
+   uniform [T1-L,T2+L] n=1500         med =    0.7177   bad|A_s| = 0
+   uniform [T1+L/4,T2-L/4] n=1500     med =    0.0000   bad|A_s| = 0
+   power gamma=0.9 at 3, n=1500       med =    0.9337   bad|A_s| = 0
+   Cantor level 10                    med =    1.6664   bad|A_s| = 0
+   Cantor ratio .45 level 10          med =    6.8829   bad|A_s| = 0
+   clusters 16x40 spread .01          med =    2.4389   bad|A_s| = 0
+   clusters 64x16 spread .005         med =    3.6798   bad|A_s| = 0
+   single atom pair                   med =    0.0000   bad|A_s| = 0
+   hill-climb (20 atoms, 4 restarts) best med = 4.3498
+   300 random measures: max med = 0.9956
+   pointwise maximal-function bound: max Y/bound = 0.0060 (must be <= 1)

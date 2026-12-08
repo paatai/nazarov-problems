@@ -63,7 +63,7 @@
 \keywords{Reflectionless measures, Riesz transform, Calder\'on--Zygmund operators, virial identity, growth at infinity}
 
 \begin{abstract}
-Jaye and Nazarov asked whether every nonzero $\Lambda$-nice reflectionless measure $\mu$ for the $s$-Riesz transform in $\R^d$, $1<s<d-1$, satisfies $\mu(B(0,R))\ge R^{s/2+\eps}$ for some $\eps>0$ and all large $R$. We prove a power lower bound, the first one as far as we know, for every $s>1$: for every $b<b_*(s)$ there is $c>0$ with $\mu(B(0,R))\ge cR^b$ for all large $R$, where $b_*(s)=(s-1)/(s+3)$ for $1<s\le2$ and $b_*(s)>0$ is explicit for $s>2$ (for example $b_*(3)\approx0.0105$); if $\mu(B(0,1))\ge1$, the bound holds for all $R\ge1$ with $c$ depending only on $s$, $b$ and $\Lambda$. Along a sequence of radii we obtain every exponent below $\min\{(s-1)/2,1/s\}$. These exponents are smaller than $s/2$, so Question~10.4 remains open, and so does the question whether $\liminf_{R\to\infty}R^{-s}\mu(B(0,R))>0$; the constants are astronomically large but finite. The test functions are the cut-off coordinate functions $(x-m)\psi(x)$, where $\psi$ is a radial profile whose transition set is chosen by a cut lemma: for $0<s<2$, every finite measure $\nu$ satisfies $\iint_{\{|x-p|\le t<|y-p|\}}|x-y|^{-s}\dd\nu(x)\dd\nu(y)\le A_s\nu(\R^d)^2L^{-s}$ for at least half of the radii $t$ in any interval of length $L$, and for $s\ge2$ sharp analogues hold for measures with $\nu(B(x,r))\le\Lambda r^s$. For $1<s<2$ this gives a light annulus lemma with constants depending only on $s$: if $\bB(p,\lambda\rho/2)\setminus\bB(p,\rho)$ carries at most a fixed fraction of the mass of $\bB(p,\rho)$, then the density $t^{-s}\mu(\bB(p,t))$ at some $t\ge\lambda\rho/2$ is at least $\lambda/C_*(s)$ times its value at $t=\rho$. For every $s>1$, placing the transition far out shows that $\mu(\bB(p,t))$ cannot stay below $(t/\rho)^a\mu(\bB(p,\rho))$ on a long range of radii unless the density soon exceeds its value at $t=\rho$. We also prove that clusters isolated by empty annuli are light and nearly flat, and that no nonzero reflectionless measure is supported in sufficiently lacunary thin spherical shells.
+Jaye and Nazarov asked whether every nonzero $\Lambda$-nice reflectionless measure $\mu$ for the $s$-Riesz transform in $\R^d$, $1<s<d-1$, satisfies $\mu(B(0,R))\ge R^{s/2+\eps}$ for some $\eps>0$ and all large $R$. We prove a power lower bound, the first one as far as we know, for every $s>1$: for every $b<b_*(s)$ there is $c>0$ with $\mu(B(0,R))\ge cR^b$ for all large $R$, where $b_*(s)=(s-1)/(s+3)$ for $1<s\le2$ and $b_*(s)>0$ is explicit for $s>2$ (for example $b_*(3)\approx0.0105$); if $\mu(B(0,1))\ge1$, the bound holds for all $R\ge1$ with $c$ depending only on $s$, $b$ and $\Lambda$. Along a sequence of radii we obtain every exponent below $\min\{(s-1)/2,1/s\}$. These exponents are smaller than $s/2$, so Question~10.4 remains open, and so does the question whether $\liminf_{R\to\infty}R^{-s}\mu(B(0,R))>0$; the constants are astronomically large but finite. The test functions are the cut-off coordinate functions $(x-m)\psi(x)$, where $\psi$ is a radial profile whose transition set is chosen by a cut lemma: for $0<s<2$, every finite measure $\nu$ satisfies $\iint_{\{|x-p|\le t<|y-p|\}}|x-y|^{-s}\dd\nu(x)\dd\nu(y)\le A_s\nu(\R^d)^2L^{-s}$ for at least half of the radii $t$ in any interval of length $L$, and for $s\ge2$ sharp analogues hold for measures with $\nu(B(x,r))\le\Lambda r^s$. For $1<s<2$ this gives a light annulus lemma with constants depending only on $s$: if $\bB(p,\lambda\rho/2)\setminus\bB(p,\rho)$ carries at most a fixed fraction of the mass of $\bB(p,\rho)$, then the supremum of the density $t^{-s}\mu(\bB(p,t))$ over $t\ge\lambda\rho/2$ is at least $\lambda/C_*(s)$ times its value at $t=\rho$. For every $s>1$, placing the transition far out shows that $\mu(\bB(p,t))$ cannot stay below $(t/\rho)^a\mu(\bB(p,\rho))$ on a long range of radii unless the density soon exceeds its value at $t=\rho$. We also prove that clusters isolated by empty annuli are light and nearly flat, and that no nonzero reflectionless measure is supported in sufficiently lacunary thin spherical shells.
 \end{abstract}
 
 \maketitle
@@ -617,21 +617,490 @@ Now let $t_0=\rho_0$, and, given $t_i$, let $t_{i+1}$ be the radius provided by 
 (c) Theorem~\ref{thm:E} gives growth only along a sequence: in the second alternative of the proof we have no upper bound for the radius $t$, and the masses $\mu(\bB(p,t))$ for radii between $t_i$ and $t_{i+1}$ are not controlled. For $1<s<2$, the second statement of Theorem~\ref{thm:2} and Lemma~\ref{lem:stall} provide such an upper bound; see Corollary~\ref{cor:allR}.
 \end{remark}
 
+\section{Cut lemmas}\label{sec:cut}
+
+In this section $s>0$, and $\nu$ is a finite measure on $\R^d$ with total mass $\|\nu\|=\nu(\R^d)$; it need not be nice, and it may have atoms. A point $p\in\R^d$ is fixed, and $r_z=|z-p|$ for $z\in\R^d$. The \emph{radial cut energy} of $\nu$ at the radius $t\in\R$ is
+\begin{equation}\label{eq:Ydef}
+Y_\nu(t)=\iint\mathbf 1_{\{r_x\le t<r_y\}}\,\frac{\dd\nu(x)\dd\nu(y)}{|x-y|^{s}}\in[0,\infty].
+\end{equation}
+Pairs with $x=y$ do not occur, since $r_x\le t<r_y$ forces $x\neq y$. The integrand is a non-negative Borel function of $(x,y,t)$, so $Y_\nu$ is a Borel function of $t$ by Tonelli's theorem. We write $|E|$ for the Lebesgue measure of a set $E\subset\R$.
+
+\begin{lemma}[cut lemma]\label{lem:cut}
+Let $0<s<2$, $\gamma=1-\frac s2$ and
+\[
+A_s=1+\frac{2^{4+s}}{(1-2^{-\gamma})(1-2^{-\gamma/2})^2}.
+\]
+Then for every finite measure $\nu$ on $\R^d$, every $p\in\R^d$ and every $L>0$,
+\[
+\bigl|\{t\in\R:Y_\nu(t)>A_s\|\nu\|^2L^{-s}\}\bigr|\le\frac L2 .
+\]
+In particular, every interval of length $L$ contains a Borel set of measure at least $L/2$ on which $Y_\nu\le A_s\|\nu\|^2L^{-s}$.
+\end{lemma}
+
+No density bound on $\nu$ is needed. For $s\ge2$ the lemma fails (Remark~\ref{rem:cut}(b)), and Lemmas~\ref{lem:cut2} and~\ref{lem:cut3} below are substitutes for measures with a density bound. The proofs use a dyadic decomposition. Given $L>0$, we put, for integers $k\ge0$ and $t\in\R$,
+\[
+\delta_k=2^{-k}L,\qquad n_k(t)=\nu\bigl(\{z:|r_z-t|<\delta_k\}\bigr).
+\]
+By Fatou's lemma $n_k$ is lower semicontinuous, and by Tonelli's theorem
+\begin{equation}\label{eq:nk}
+\int_\R n_k(t)\dd t=\int\bigl|\{t:|r_z-t|<\delta_k\}\bigr|\dd\nu(z)=2\delta_k\|\nu\| .
+\end{equation}
+
+\begin{lemma}[dyadic decomposition]\label{lem:dyadic}
+Let $L>0$ and $t\in\R$. Then
+\begin{equation}\label{eq:dyadic}
+Y_\nu(t)\le\|\nu\|^2L^{-s}+2^s\sum_{k\ge0}\delta_k^{-s}n_k(t)^2 .
+\end{equation}
+If moreover $\nu(B(x,r))\le\Lambda r^s$ for every ball, then for every integer $k_0\ge0$
+\begin{equation}\label{eq:dyadic2}
+Y_\nu(t)\le\|\nu\|^2L^{-s}+2^s\sum_{0\le k<k_0}\delta_k^{-s}n_k(t)^2+2^s\Lambda\sum_{k\ge k_0}n_k(t).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The pairs counted in $Y_\nu(t)$ with $|x-y|\ge L$ contribute at most $\|\nu\|^2L^{-s}$. Each of the other pairs satisfies $\delta_{k+1}\le|x-y|<\delta_k$ for exactly one $k\ge0$, and then $0\le t-r_x\le r_y-r_x\le|x-y|<\delta_k$ and $0<r_y-t\le r_y-r_x<\delta_k$. So $x$ and $y$ lie in the shell $\{z:|r_z-t|<\delta_k\}$, whose $\nu$-measure is $n_k(t)$, and $|x-y|^{-s}\le\delta_{k+1}^{-s}=2^s\delta_k^{-s}$. Hence the pairs with $\delta_{k+1}\le|x-y|<\delta_k$ contribute at most $2^s\delta_k^{-s}n_k(t)^2$. Under the density bound they also contribute at most $2^s\delta_k^{-s}$ times the integral of $\nu(B(x,\delta_k))\le\Lambda\delta_k^s$ over $x$ in the shell, that is, at most $2^s\Lambda n_k(t)$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cut}]
+We may assume $\|\nu\|>0$. Put $c_k=(1-2^{-\gamma})2^{-\gamma k}$, so that $\sum_{k\ge0}c_k=1$, and
+\[
+\alpha_k=\bigl(2^{-s}c_k(A_s-1)\bigr)^{1/2}\|\nu\|L^{-s/2}\delta_k^{s/2},\qquad E_k=\{t\in\R:n_k(t)>\alpha_k\}.
+\]
+If $Y_\nu(t)>A_s\|\nu\|^2L^{-s}$, then by \eqref{eq:dyadic}
+\[
+\sum_{k\ge0}2^s\delta_k^{-s}n_k(t)^2>(A_s-1)\|\nu\|^2L^{-s}=\sum_{k\ge0}c_k(A_s-1)\|\nu\|^2L^{-s},
+\]
+so $2^s\delta_k^{-s}n_k(t)^2>c_k(A_s-1)\|\nu\|^2L^{-s}$ for some $k$, that is, $t\in E_k$. By Chebyshev's inequality and \eqref{eq:nk}, and since $\delta_k^{1-s/2}=2^{-\gamma k}L^\gamma$,
+\[
+|E_k|\le\frac{2\delta_k\|\nu\|}{\alpha_k}=\frac{2^{1+s/2}\,2^{-\gamma k/2}}{(A_s-1)^{1/2}(1-2^{-\gamma})^{1/2}}\,L .
+\]
+Summing over $k\ge0$, we find that $\{Y_\nu>A_s\|\nu\|^2L^{-s}\}$ has measure at most $2^{1+s/2}(A_s-1)^{-1/2}(1-2^{-\gamma})^{-1/2}(1-2^{-\gamma/2})^{-1}L$, which equals $L/2$ by the choice of $A_s$.
+\end{proof}
+
+\begin{remark}\label{rem:cut}
+(a) For example $A_{1.5}\approx4.1\cdot10^4$, and $A_s\asymp(2-s)^{-3}$ as $s\to2$. The order can be improved to $(2-s)^{-1}$. Let $\sigma$ be the image of $\nu$ under $z\mapsto r_z$, and $\sigma^*(t)=\sup_{h>0}\sigma((t-h,t+h))/(2h)$. Then $n_k(t)\le2\delta_k\sigma^*(t)$, so \eqref{eq:dyadic} gives
+\[
+Y_\nu(t)\le\|\nu\|^2L^{-s}+\frac{2^{s+2}}{1-2^{s-2}}\,L^{2-s}\sigma^*(t)^2,
+\]
+and the weak type $(1,1)$ inequality $|\{\sigma^*>\alpha\}|\le3\|\nu\|/\alpha$, $\alpha>0$, which follows from the Vitali covering lemma, shows that Lemma~\ref{lem:cut} holds with $A_s$ replaced by $1+9\cdot2^{s+4}/(1-2^{s-2})$. This order is optimal. Let $e$ be a unit vector, $u_0\ge0$, and let $\nu$ be $\|\nu\|/L$ times the length measure on the segment $\{p+ue:u_0\le u\le u_0+L\}$. For $1<s<2$ and $t=u_0+v_1$ with $v_1\ge L/8$ and $v_2=L-v_1\ge L/8$,
+\[
+Y_\nu(t)=\frac{\|\nu\|^2}{L^2}\int_0^{v_1}\!\!\int_0^{v_2}\frac{\dd v\dd u}{(u+v)^s}=\frac{\|\nu\|^2}{L^2}\cdot\frac{v_1^{2-s}+v_2^{2-s}-L^{2-s}}{(s-1)(2-s)}\ge\frac{2\cdot8^{s-2}-1}{(s-1)(2-s)}\cdot\frac{\|\nu\|^2}{L^s},
+\]
+and $2\cdot8^{s-2}-1\ge\frac12$ for $s\ge\frac{15}8$. These $t$ form an interval of length $\frac34L$, so for $\frac{15}8\le s<2$ the constant in Lemma~\ref{lem:cut} cannot be smaller than $1/(2(2-s))$. In \S\S\ref{sec:lal}--\ref{sec:farcut} we use $A_s$ as stated in Lemma~\ref{lem:cut}.
+
+(b) The form $\|\nu\|^2L^{-s}$ of the bound cannot be improved for $s<2$, and no bound of this form holds for $s\ge2$. Let $N\ge3$, and let $\nu$ consist of $N$ atoms of mass $\|\nu\|/N$ at the points $p+(u_0+(j+\frac12)L/N)e$, $0\le j<N$. If $t$ lies between two consecutive atoms, the pair formed by these two atoms is counted in $Y_\nu(t)$; so $Y_\nu(t)\ge N^{s-2}\|\nu\|^2L^{-s}$ on an interval of length $(N-1)L/N>\frac L2$. For $s<2$ and $N=3$ this gives the lower bound $3^{s-2}$ for the constant; for $s>2$ it shows that no bound $C\|\nu\|^2L^{-s}$ holds for all $\nu$. The same is true for $s=2$: let $N\ge8$; if $t$ lies between the atoms $j_0$ and $j_0+1$, where $N/8\le j_0\le7N/8-1$, then for every integer $h\le N/8$ there are $h$ counted pairs at distance $hL/N$, so $Y_\nu(t)\ge\|\nu\|^2L^{-2}\sum_{1\le h\le N/8}h^{-1}\ge\log(N/8)\|\nu\|^2L^{-2}$, and these $t$ form a set of measure larger than $\frac L2$.
+\end{remark}
+
+\begin{lemma}[cut lemma for $s=2$]\label{lem:cut2}
+Let $s=2$, let $\nu$ be a finite measure on $\R^d$ with $\nu(B(x,r))\le\Lambda r^2$ for every ball and $\|\nu\|>0$, let $L>0$, and put $k_*=\max\{1,\lceil\log_2(\Lambda L^2/\|\nu\|)\rceil\}$. Then
+\[
+\bigl|\{t\in\R:Y_\nu(t)>(256+12800k_*)\|\nu\|^2L^{-2}\}\bigr|\le\frac L2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $Y_0=(256+12800k_*)\|\nu\|^2L^{-2}$. By \eqref{eq:dyadic2} with $k_0=k_*$, we have $Y_\nu\le\|\nu\|^2L^{-2}+H+H'$, where
+\[
+H(t)=4\sum_{k<k_*}\delta_k^{-2}n_k(t)^2,\qquad H'(t)=4\Lambda\sum_{k\ge k_*}n_k(t).
+\]
+By \eqref{eq:nk}, $\int H'\dd t=8\Lambda\|\nu\|\sum_{k\ge k_*}\delta_k=16\Lambda\|\nu\|\delta_{k_*}\le16\|\nu\|^2/L$, because $2^{k_*}\ge\Lambda L^2/\|\nu\|$; hence $|\{H'>Y_0/4\}|\le64\|\nu\|^2/(LY_0)\le L/4$. Let $E$ be the set of $t$ with $Y_\nu(t)>Y_0$ and $H'(t)\le Y_0/4$. For $t\in E$ we have $H(t)>\frac34Y_0-\|\nu\|^2L^{-2}\ge\frac12Y_0$, so there is $k(t)<k_*$ with $4\delta_{k(t)}^{-2}n_{k(t)}(t)^2>Y_0/(2k_*)$, and therefore
+\[
+n_{k(t)}(t)>\Bigl(\frac{256+12800k_*}{8k_*}\Bigr)^{1/2}\frac{\|\nu\|}L\,\delta_{k(t)}\ge40\,\frac{\|\nu\|}L\,\delta_{k(t)} .
+\]
+The open intervals $J_t=(t-\delta_{k(t)},t+\delta_{k(t)})$, $t\in E$, have length at most $2L$. By the Vitali covering lemma there are $t_1,t_2,\ldots\in E$ such that the intervals $J_{t_j}$ are pairwise disjoint and $E\subset\bigcup_j5J_{t_j}$, where $5J$ denotes the interval with the same centre as $J$ and five times its length. The sets $\{z:r_z\in J_{t_j}\}$ are pairwise disjoint and have $\nu$-measure $n_{k(t_j)}(t_j)$, so $\|\nu\|\ge\sum_jn_{k(t_j)}(t_j)>40\|\nu\|L^{-1}\sum_j\delta_{k(t_j)}$, and the outer measure of $E$ is at most $10\sum_j\delta_{k(t_j)}<L/4$. Hence $|\{Y_\nu>Y_0\}|\le L/4+L/4$.
+\end{proof}
+
+\begin{lemma}[cut lemma for $s>2$]\label{lem:cut3}
+Let $s>2$, $\gamma=\frac s2-1$ and
+\[
+A'_s=\max\Bigl\{2^{s+6},\frac{2^{2s+5}}{(1-2^{-\gamma})(1-2^{-\gamma/2})^2}\Bigr\}.
+\]
+Let $\Lambda,L>0$, and let $\nu$ be a finite measure on $\R^d$ with $\nu(B(x,r))\le\Lambda r^s$ for every ball and $0<\|\nu\|\le\Lambda L^s$. Then
+\[
+\bigl|\{t\in\R:Y_\nu(t)>A'_s\|\nu\|^{s/(s-1)}\Lambda^{(s-2)/(s-1)}L^{-s/(s-1)}\}\bigr|\le\frac L2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\delta_*=(\|\nu\|/(\Lambda L))^{1/(s-1)}\le L$ and $Y_0=A'_s\|\nu\|^{s/(s-1)}\Lambda^{(s-2)/(s-1)}L^{-s/(s-1)}$. Since $\Lambda\delta_*^{s-1}=\|\nu\|/L$,
+\[
+Y_0=A'_s\|\nu\|^2\delta_*^{2-s}L^{-2}=A'_s\Lambda\delta_*\|\nu\|/L,\qquad\|\nu\|^2L^{-s}=\Bigl(\frac{\delta_*}L\Bigr)^{s-2}\frac{\|\nu\|^2\delta_*^{2-s}}{L^2}\le\frac{Y_0}{A'_s}.
+\]
+Let $k_*\ge0$ be the integer with $\delta_*/2<\delta_{k_*}\le\delta_*$. By \eqref{eq:dyadic2} with $k_0=k_*$, $Y_\nu\le\|\nu\|^2L^{-s}+H+H'$ with
+\[
+H(t)=2^s\sum_{k<k_*}\delta_k^{-s}n_k(t)^2,\qquad H'(t)=2^s\Lambda\sum_{k\ge k_*}n_k(t).
+\]
+By \eqref{eq:nk}, $\int H'\dd t=2^{s+2}\Lambda\|\nu\|\delta_{k_*}\le2^{s+2}LY_0/A'_s$, so $|\{H'>Y_0/4\}|\le2^{s+4}L/A'_s\le L/4$. If $Y_\nu(t)>Y_0$ and $H'(t)\le Y_0/4$, then $H(t)>Y_0/2$, because $A'_s\ge4$. Hence $k_*\ge1$, and since the numbers $c_k=(1-2^{-\gamma})2^{-\gamma(k_*-1-k)}$, $0\le k<k_*$, have sum at most $1$, there is $k<k_*$ with $2^s\delta_k^{-s}n_k(t)^2>c_kY_0/2$. By Chebyshev's inequality and \eqref{eq:nk}, for each $k<k_*$ the set of these $t$ has measure at most
+\[
+\frac{2\delta_k\|\nu\|}{(2^{-s-1}c_kY_0)^{1/2}\delta_k^{s/2}}=\frac{2^{(s+3)/2}\|\nu\|}{c_k^{1/2}Y_0^{1/2}\delta_k^{\gamma}}\le\frac{2^{s+1/2}\,2^{-\gamma(k_*-k)/2}}{(1-2^{-\gamma})^{1/2}(A'_s)^{1/2}}\,L ;
+\]
+here we used $\delta_k=2^{k_*-k}\delta_{k_*}$, $\delta_{k_*}>\delta_*/2$, $2^{-\gamma/2}\le1$ and $\|\nu\|Y_0^{-1/2}\delta_*^{-\gamma}=(A'_s)^{-1/2}L$. Summing over $k<k_*$, the set of $t$ with $Y_\nu(t)>Y_0$ and $H'(t)\le Y_0/4$ has measure at most $2^{s+1/2}(1-2^{-\gamma})^{-1/2}(1-2^{-\gamma/2})^{-1}(A'_s)^{-1/2}L\le L/4$.
+\end{proof}
+
+\begin{remark}[sharpness under a density bound]\label{rem:sharpnice}
+Lemmas~\ref{lem:cut2} and~\ref{lem:cut3} are sharp up to constants depending on $s$.
+
+(a) Let $s=2$, $L>0$ and $0<w\le L/32$. Let $V$ be a $2$-plane through $p$, with polar coordinates $(r,\varphi)$ centred at $p$, let $V_w=\{x\in V:L\le r\le2L,\ 0\le\varphi\le w/L\}$, and let $\nu=(\Lambda/\pi)\mathcal H^2|_{V_w}$. Then $\nu(B(x,r))\le\Lambda r^2$ for every ball, since $V\cap B(x,r)$ is a disc of radius at most $r$, and $\|\nu\|=\frac3{2\pi}\Lambda Lw\le\Lambda L^2$. For $x=(r_1,\varphi_1)$ and $y=(r_2,\varphi_2)$ in $V_w$ we have $|x-y|^2\le(r_2-r_1)^2+r_1r_2(\varphi_1-\varphi_2)^2\le(r_2-r_1)^2+4w^2$, so that $|x-y|^{-2}\ge(2(r_2-r_1)^2)^{-1}$ if $r_2-r_1\ge2w$. Let $t\in[\frac98L,\frac{15}8L]$. For $u\in[2w,L/8]$, the set of $r_1\ge L$ with $r_1+u\le2L$ and $r_1\le t<r_1+u$ is an interval of length $u$. As $\dd\mathcal H^2=r\dd r\dd\varphi\ge L\dd r\dd\varphi$ on $V_w$, we obtain
+\[
+Y_\nu(t)\ge\frac{\Lambda^2w^2}{\pi^2}\int_{2w}^{L/8}\frac{u\dd u}{2u^2}=\frac29\log\Bigl(\frac L{16w}\Bigr)\frac{\|\nu\|^2}{L^2}=\frac29\log\Bigl(\frac{3\Lambda L^2}{32\pi\|\nu\|}\Bigr)\frac{\|\nu\|^2}{L^2}.
+\]
+So the logarithm in Lemma~\ref{lem:cut2} cannot be removed.
+
+(b) Let $s>2$, $k=\lceil s\rceil\le d$, $L>0$ and $0<w\le L/16$. Let $e$ be a unit vector, $V$ a $k$-dimensional affine subspace containing the line $p+\R e$, $N=\lfloor L/(4w)\rfloor+1$, and, for $0\le j<N$, $R_j=L+4jw$, $c_j=p+R_je$ and $\Delta_j=V\cap\bB(c_j,w)$. Let $\nu=\frac\Lambda2w^{s-k}\omega_k^{-1}\sum_j\mathcal H^k|_{\Delta_j}$, where $\omega_k$ is the volume of the unit ball of $\R^k$, so that each $\Delta_j$ carries the mass $\frac\Lambda2w^s$. Distinct discs $\Delta_j$ are at distance at least $2w$. Hence a ball $B(x,r)$ with $r\le w$ meets at most one of them and has measure at most $\frac\Lambda2w^{s-k}r^k\le\Lambda r^s$. A ball with $r>w$ meets at most $(r+w)/(2w)+1<2r/w$ of them, because their centres lie on a line, at mutual distances at least $4w$ and within distance $r+w$ of $x$; so it has measure less than $\Lambda rw^{s-1}\le\Lambda r^s$. Moreover $\|\nu\|=N\frac\Lambda2w^s\le\frac5{32}\Lambda Lw^{s-1}$. The sets $\Delta_j^\pm=V\cap\bB(c_j\pm\frac w2e,\frac w4)$ have mass $4^{-k}\frac\Lambda2w^s$, and $r_x\le R_j-\frac w4$ for $x\in\Delta_j^-$, $r_y\ge R_j+\frac w4$ for $y\in\Delta_j^+$. Let $t\in[R_0,R_{N-1}]$, an interval that contains $[L,\frac74L]$, and choose $j$ with $R_j\le t<R_{j+1}$, or $j=N-1$ if $t=R_{N-1}$. If $t<R_j+\frac w4$, all pairs in $\Delta_j^-\times\Delta_j^+$ are counted in $Y_\nu(t)$; otherwise $j\le N-2$, and all pairs in $\Delta_j^-\times\Delta_{j+1}^+$ are counted. In both cases $|x-y|\le\frac{11}2w$ for these pairs, and since $w^{s-1}\ge\frac{32}5\|\nu\|/(\Lambda L)$,
+\[
+Y_\nu(t)\ge\Bigl(4^{-k}\frac\Lambda2w^s\Bigr)^2\Bigl(\frac{11w}2\Bigr)^{-s}\ge\frac{(2/11)^s}{4^{2k+1}}\,\Lambda^{\frac{s-2}{s-1}}\|\nu\|^{\frac s{s-1}}L^{-\frac s{s-1}} .
+\]
+The bound of Lemma~\ref{lem:cut3} equals $A'_s(\Lambda L^s/\|\nu\|)^{(s-2)/(s-1)}\|\nu\|^2L^{-s}$, and here $\Lambda L^s/\|\nu\|\ge\frac{32}5(L/w)^{s-1}$ is arbitrarily large; so the power of $\Lambda L^s/\|\nu\|$ in Lemma~\ref{lem:cut3} cannot be decreased, even for nice measures.
+\end{remark}
+
+For $s>1$, $\Lambda>0$, $L>0$ and $0<m\le\Lambda L^s$ we put
+\begin{equation}\label{eq:Ups}
+\Ups_s(m,L)=\begin{cases}A_sm^2L^{-s},&1<s<2,\\(13056+12800\log_2(\Lambda L^2/m))\,m^2L^{-2},&s=2,\\A'_sm^{s/(s-1)}\Lambda^{(s-2)/(s-1)}L^{-s/(s-1)},&s>2;\end{cases}
+\end{equation}
+the dependence on $\Lambda$ is not displayed.
+
+\begin{corollary}\label{cor:cutall}
+Let $s>1$ and $\Lambda,L>0$. Then $m\mapsto\Ups_s(m,L)$ is non-decreasing on $(0,\Lambda L^s]$, and every finite measure $\nu$ on $\R^d$ with $\nu(B(x,r))\le\Lambda r^s$ for every ball and $0<\|\nu\|\le\Lambda L^s$ satisfies
+\[
+\bigl|\{t\in\R:Y_\nu(t)>\Ups_s(\|\nu\|,L)\}\bigr|\le\frac L2 .
+\]
+\end{corollary}
+
+\begin{proof}
+For $s\neq2$ the monotonicity is clear. For $s=2$ and $X=\Lambda L^2$, the derivative of $m^2(13056+12800\log_2(X/m))$ is $m(26112+25600\log_2(X/m)-12800/\ln2)>0$ for $0<m\le X$. The second statement is Lemma~\ref{lem:cut} for $1<s<2$ and Lemma~\ref{lem:cut3} for $s>2$; for $s=2$ it follows from Lemma~\ref{lem:cut2}, because $k_*\le1+\log_2(\Lambda L^2/\|\nu\|)$ when $\|\nu\|\le\Lambda L^2$.
+\end{proof}
+
+\section{The light annulus lemma}\label{sec:lal}
+
+In \S\S\ref{sec:lal}--\ref{sec:farcut}, $d\ge2$, $1<s<d$, and $\mu$ is a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform; $p\in\R^d$ is fixed, $r_z=|z-p|$, and the radial cut energy $Y_\nu$ of \eqref{eq:Ydef} is taken with the centre $p$.
+
+\begin{lemma}[radial virial identity]\label{lem:radial}
+Let $0<R_0<R_\Omega$, and let $\psi\in\Lipo$ satisfy $0\le\psi\le1$, $\supp\psi\subset B(p,R_0)$ and $\int\psi\dd\mu>0$. Put $m=\int y\psi(y)\dd\mu(y)/\int\psi\dd\mu$ and $\Omega=\bB(p,R_\Omega)$. Then
+\begin{equation}\label{eq:radial}
+\Main(\psi)+\Cross(\psi)=\Far(\psi),
+\end{equation}
+where
+\begin{align*}
+\Main(\psi)&=\frac14\iint_{\Omega\times\Omega}\frac{\psi(x)+\psi(y)}{|x-y|^{s-1}}\dd\mu(x)\dd\mu(y),\\
+\Cross(\psi)&=\frac14\iint_{\Omega\times\Omega}\frac{\bigl(|x-m|^2-|y-m|^2\bigr)\bigl(\psi(x)-\psi(y)\bigr)}{|x-y|^{s+1}}\dd\mu(x)\dd\mu(y),\\
+\Far(\psi)&=\int_{\R^d\setminus\Omega}\int K(x-y)\cdot(y-m)\psi(y)\dd\mu(y)\dd\mu(x),
+\end{align*}
+and these integrals converge absolutely. The point $m$ lies in every closed ball centred at $p$ that contains $\supp\psi$, and the integrand $c(x,y)$ of $\Cross(\psi)$, including the factor $\frac14$, satisfies
+\begin{equation}\label{eq:cxy}
+|c(x,y)|\le\Bigl(\frac{|x-y|^{1-s}}4+\frac{\min\{|x-m|,|y-m|\}}{2|x-y|^{s}}\Bigr)|\psi(x)-\psi(y)|\qquad(x\neq y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $k=1,\dots,d$ let $F_k(y)=(y_k-m_k)\psi(y)$, and $F=(F_1,\dots,F_d)$. Then $F_k\in\Lipo$, $\supp F_k\subset B(p,R_0)$ and $\int F_k\dd\mu=0$. Let $\theta(x)=\min\{1,\max\{0,2-|x-p|/R_\Omega\}\}$. Then $\theta\in\Lipo$, $0\le\theta\le1$, $\{\theta=1\}=\Omega$, and $\theta=1$ on the open ball $B(p,R_\Omega)$, which contains $\supp F_k$. By Lemma~\ref{lem:split} and the reflectionless property, applied to $f=F_k$, taking the $k$-th component and summing over $k$, we get
+\[
+0=\frac12\iint_{\Omega\times\Omega}K(x-y)\cdot\bigl(F(y)-F(x)\bigr)\dd\mu(x)\dd\mu(y)+\int_{\R^d\setminus\Omega}\int K(x-y)\cdot F(y)\dd\mu(y)\dd\mu(x),
+\]
+with absolutely convergent integrals. With $a=x-m$ and $b=y-m$ we have $x-y=a-b$, $F(x)=\psi(x)a$, $F(y)=\psi(y)b$, and
+\[
+(a-b)\cdot\bigl(\psi(x)a-\psi(y)b\bigr)=\tfrac12|a-b|^2\bigl(\psi(x)+\psi(y)\bigr)+\tfrac12\bigl(|a|^2-|b|^2\bigr)\bigl(\psi(x)-\psi(y)\bigr).
+\]
+Since $K(x-y)\cdot(F(y)-F(x))=-|x-y|^{-s-1}(a-b)\cdot(\psi(x)a-\psi(y)b)$, the first term of the previous display is $-\Main(\psi)-\Cross(\psi)$. Both integrands are $O(|x-y|^{1-s})$ on $\Omega\times\Omega$, because $\psi$ is Lipschitz and $||a|^2-|b|^2|\le|x-y|(|a|+|b|)$, so they are integrable by (M1). This proves \eqref{eq:radial}. The point $m$ is the barycentre of a probability measure carried by $\supp\psi$, which gives the claim about $m$. Finally, $\bigl||a|^2-|b|^2\bigr|=\bigl||a|-|b|\bigr|(|a|+|b|)\le|x-y|\bigl(|x-y|+2\min\{|a|,|b|\}\bigr)$, which gives \eqref{eq:cxy}.
+\end{proof}
+
+\begin{remark}\label{rem:radial}
+For the profile $\psi$ of Proposition~\ref{prop:cutoff}, with $R_0=3\rho$ and $R_\Omega=\rho_2/2$, \eqref{eq:radial} is \eqref{eq:cutoff-id}. In \S\ref{sec:annuli} the cross term was bounded by $\frac94X$; below it is bounded, through \eqref{eq:cxy}, by cut energies.
+\end{remark}
+
+Let $\cG\subset(0,\infty)$ be a bounded Borel set with $|\cG|>0$. We put
+\begin{equation}\label{eq:psiG}
+\psi_\cG(x)=\frac{|\cG\cap[r_x,\infty)|}{|\cG|},\qquad x\in\R^d.
+\end{equation}
+Then $0\le\psi_\cG\le1$, $\psi_\cG=1$ on $\bB(p,\inf\cG)$, $\psi_\cG=0$ outside $B(p,\sup\cG)$, and
+\begin{equation}\label{eq:psidiff}
+\psi_\cG(x)-\psi_\cG(y)=\frac1{|\cG|}\int_\cG\mathbf 1_{\{r_x\le t<r_y\}}\dd t\qquad\text{if }r_x\le r_y .
+\end{equation}
+In particular $|\psi_\cG(x)-\psi_\cG(y)|\le\min\{1,|x-y|/|\cG|\}$, so $\psi_\cG\in\Lipo$, and $\supp\psi_\cG\subset\bB(p,\sup\cG)$.
+
+\begin{proposition}[cut-off adapted to a set of radii]\label{prop:select}
+Let $\rho>0$ and $\lambda\ge16$, let $M=\mu(\bB(p,\rho))>0$, $\cA=\bB(p,\lambda\rho/2)\setminus\bB(p,\rho)$ and $\eta=\mu(\cA)/M$, and assume that $\eta\le\frac1{16}$. Let $\cG\subset[2\rho,4\rho]$ be a Borel set with $|\cG|\ge\rho$, let $\nu=\mu|_\cA$, and put $Y^*=\sup_{t\in\cG}Y_\nu(t)$. Let $\psi=\psi_\cG$, and let $\Main$, $\Cross$ and $\Far$ be as in Lemma~\ref{lem:radial} with $R_0=5\rho$ and $R_\Omega=\lambda\rho/2$. Then:
+\begin{enumerate}
+\item[(i)] $\Main(\psi)\ge2^{-s}\rho^{1-s}M^2$;
+\item[(ii)] $|\Cross(\psi)|\le\rho^{1-s}M^2\bigl(\frac72\eta+\frac14\eta^2\bigr)+6\rho Y^*$ if $s\le2$, and $|\Cross(\psi)|\le\rho^{1-s}M^2\bigl(\frac72\eta+2^{-1-s}\eta^2\bigr)+7\rho Y^*$ for all $s$;
+\item[(iii)] $|\Far(\psi)|\le s2^{s+1}(1+16\eta)\rho^2M\,I_>(p,\lambda\rho/2)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The function $\psi$ satisfies the hypotheses of Lemma~\ref{lem:radial}: $\supp\psi\subset\bB(p,4\rho)\subset B(p,5\rho)$, $5\rho<8\rho\le\lambda\rho/2$, and $\int\psi\dd\mu\ge M>0$ because $\psi=1$ on $\bB(p,2\rho)$. Moreover $\Omega=\bB(p,\rho)\cup\cA$, $m\in\bB(p,4\rho)$, and, as $0\le\psi\le1$ vanishes outside $\bB(p,4\rho)$,
+\[
+|m-p|\le\frac{\int r_y\psi(y)\dd\mu(y)}{\int\psi\dd\mu}\le\frac{\rho M+4\rho\mu(\cA)}{M}=(1+4\eta)\rho\le2\rho .
+\]
+
+(i) The integrand of $\Main(\psi)$ is non-negative, $\psi=1$ on $\bB(p,\rho)$, and $|x-y|\le2\rho$ on $\bB(p,\rho)^2$; hence $\Main(\psi)\ge\frac12(2\rho)^{1-s}M^2$.
+
+(ii) We split $\Omega\times\Omega$ into $\bB(p,\rho)^2$, where the integrand $c(x,y)$ vanishes, the mixed pairs, and $\cA^2$. Let $x\in\bB(p,\rho)$ and $y\in\cA$ with $\psi(y)\neq\psi(x)=1$. Then $|\cG\cap[0,r_y)|>0$, so $r_y>2\rho$ and $|x-y|>\rho$; also $|x-m|\le3\rho$. By \eqref{eq:cxy}, $|c(x,y)|\le\frac14\rho^{1-s}+\frac32\rho^{1-s}$, and the mixed pairs, in both orders, contribute at most $2\cdot\frac74\rho^{1-s}M\mu(\cA)=\frac72\eta\rho^{1-s}M^2$.
+
+For pairs in $\cA^2$ we use \eqref{eq:psidiff}: $|\psi(x)-\psi(y)|=|\cG|^{-1}\int_\cG(\mathbf 1_{\{r_x\le t<r_y\}}+\mathbf 1_{\{r_y\le t<r_x\}})\dd t$. If $t\in\cG$ and $\min\{r_x,r_y\}\le t$, then $\min\{|x-m|,|y-m|\}\le t+|m-p|\le6\rho$. So, by Tonelli's theorem, the second term in \eqref{eq:cxy} contributes at most
+\[
+\frac{6\rho}{2|\cG|}\int_\cG\iint_{\cA\times\cA}\frac{\mathbf 1_{\{r_x\le t<r_y\}}+\mathbf 1_{\{r_y\le t<r_x\}}}{|x-y|^s}\dd\mu(x)\dd\mu(y)\dd t=\frac{6\rho}{|\cG|}\int_\cG Y_\nu(t)\dd t\le6\rho Y^* .
+\]
+For the first term in \eqref{eq:cxy} with $s\le2$ we use $|\psi(x)-\psi(y)|\le\min\{1,|x-y|/|\cG|\}$ and $|x-y|^{1-s}\min\{1,|x-y|/|\cG|\}\le|\cG|^{1-s}$, which holds for $1\le s\le2$; this part contributes at most $\frac14|\cG|^{1-s}\mu(\cA)^2\le\frac14\eta^2\rho^{1-s}M^2$. For any $s$, we split $\cA^2$ at $|x-y|=2\rho$. If $|x-y|<2\rho$, then $|x-y|^{1-s}<2\rho|x-y|^{-s}$, and as above these pairs contribute at most $\frac{2\rho}{4|\cG|}\int_\cG2Y_\nu(t)\dd t\le\rho Y^*$. If $|x-y|\ge2\rho$, then $|x-y|^{1-s}|\psi(x)-\psi(y)|\le(2\rho)^{1-s}$, and these pairs contribute at most $\frac14(2\rho)^{1-s}\mu(\cA)^2=2^{-1-s}\eta^2\rho^{1-s}M^2$. Adding up gives (ii).
+
+(iii) Let $|x-p|>\lambda\rho/2$, so that $|x-p|\ge8\rho$. Since $\int(y-m)\psi(y)\dd\mu(y)=0$, the inner integral in $\Far(\psi)$ equals $\int[K(x-y)-K(x-m)]\cdot(y-m)\psi(y)\dd\mu(y)$, and (M3) with $r=4\rho$ gives $|K(x-y)-K(x-m)|\le s2^{s+1}|x-p|^{-s-1}|y-m|$ for $y\in\supp\psi$. As $m$ minimizes $z\mapsto\int|y-z|^2\psi(y)\dd\mu(y)$,
+\[
+\int|y-m|^2\psi(y)\dd\mu(y)\le\int|y-p|^2\psi(y)\dd\mu(y)\le\rho^2M+16\rho^2\mu(\cA)=(1+16\eta)\rho^2M .
+\]
+Integrating over $\{|x-p|>\lambda\rho/2\}$ gives (iii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2}]
+Let $M=\mu(\bB(p,\rho))$. If $M=0$ there is nothing to prove, so let $M>0$, and let $\cA$, $\eta=\mu(\cA)/M\le\eta_*$ and $\nu=\mu|_\cA$ be as in Proposition~\ref{prop:select}; note that $\eta_*\le2^{-s}/14<\frac1{16}$.
+
+First let $\lambda\ge16$. By Lemma~\ref{lem:cut} with $L=2\rho$, the Borel set $\cG=\{t\in[2\rho,4\rho]:Y_\nu(t)\le A_s\mu(\cA)^2(2\rho)^{-s}\}$ has measure at least $\rho$, and $Y^*\le2^{-s}A_s\eta^2\rho^{-s}M^2$. By Proposition~\ref{prop:select}(ii) and the definition of $\eta_*$,
+\[
+|\Cross(\psi)|\le\rho^{1-s}M^2\Bigl(\frac72\eta+\Bigl(\frac14+6\cdot2^{-s}A_s\Bigr)\eta^2\Bigr)\le\rho^{1-s}M^2\bigl(2^{-2-s}+2^{-2-s}\bigr)=2^{-1-s}\rho^{1-s}M^2 .
+\]
+By Lemma~\ref{lem:radial} and Proposition~\ref{prop:select}(i) and~(iii), and as $1+16\eta\le2$,
+\[
+2^{-1-s}\rho^{1-s}M^2\le\Main(\psi)-|\Cross(\psi)|\le|\Far(\psi)|\le s2^{s+2}\rho^2M\,I_>(p,\lambda\rho/2),
+\]
+that is, $I_>(p,\lambda\rho/2)\ge M\rho^{-s-1}/(s2^{2s+3})=c_1D(p,\rho)/\rho$. By (M2), $I_>(p,\lambda\rho/2)\le I(p,\lambda\rho/2)\le2(s+1)S(p,\lambda\rho/2)/(\lambda\rho)$, and therefore $D(p,\rho)\le2(s+1)S(p,\lambda\rho/2)/(c_1\lambda)=(C_*/\lambda)S(p,\lambda\rho/2)$.
+
+Now let $8\le\lambda<16$. Since $\mu(\bB(p,\lambda\rho/2))\ge M$, we have $S(p,\lambda\rho/2)\ge D(p,\lambda\rho/2)\ge(2/\lambda)^sD(p,\rho)$, so $D(p,\rho)\le8^sS(p,\lambda\rho/2)\le(2^{3s+4}/\lambda)S(p,\lambda\rho/2)$, and $2^{3s+4}\le C_*$ because $2^s\le s(s+1)$ for $1\le s\le2$.
+\end{proof}
+
+\begin{proposition}[light annuli for $s\ge2$]\label{prop:LALlarge}
+Let $s\ge2$, $p\in\R^d$, $\rho>0$ and $\lambda\ge16$, let $M=\mu(\bB(p,\rho))>0$, $D=D(p,\rho)$ and $\ell=\log_2(\Lambda/D)\ge0$, and put $\eta_2=10^{-4}(1+\ell)^{-1/2}$ and, for $s>2$, $\eta_s=c_2(D/\Lambda)^{(s-2)/s}$, where $A'_s$ is as in Lemma~\ref{lem:cut3} and
+\[
+c_2=c_2(s)=\min\Bigl\{\frac{2^{1-s}}{42},\Bigl(\frac{2^{1-s+s/(s-1)}}{84A'_s}\Bigr)^{(s-1)/s}\Bigr\}.
+\]
+If $\mu(\bB(p,\lambda\rho/2)\setminus\bB(p,\rho))\le\eta_sM$, then $I_>(p,\lambda\rho/2)\ge c_1D/\rho$ and $D\le(C_*/\lambda)S(p,\lambda\rho/2)$, where $c_1=1/(s2^{2s+3})$ and $C_*=s(s+1)2^{2s+4}$ as in Theorem~\ref{thm:2}; for $s=2$, $c_1=1/256$ and $C_*=1536$.
+\end{proposition}
+
+\begin{proof}
+Let $\cA$, $\eta=\mu(\cA)/M\le\eta_s$ and $\nu=\mu|_\cA$ be as in Proposition~\ref{prop:select}; note that $\eta_s<\frac1{16}$. If $\mu(\cA)=0$, put $\cG=[2\rho,4\rho]$, so that $Y^*=0$. Otherwise $\mu(\cA)\le M\le\Lambda\rho^s$, and Lemma~\ref{lem:cut2} or Lemma~\ref{lem:cut3} with $L=2\rho$ gives a Borel set $\cG\subset[2\rho,4\rho]$ with $|\cG|\ge\rho$ on which $Y_\nu$ is bounded by the respective threshold. We show that
+\begin{equation}\label{eq:crossLAL}
+|\Cross(\psi)|\le2^{-1-s}\rho^{1-s}M^2 ;
+\end{equation}
+then the proof of Theorem~\ref{thm:2} for $\lambda\ge16$ applies verbatim from the bound for $|\Cross(\psi)|$ on.
+
+(a) Let $s=2$ and $\mu(\cA)>0$. Here $k_*=\max\{1,\lceil\log_2(4\Lambda\rho^2/\mu(\cA))\rceil\}$, and since $4\Lambda\rho^2/\mu(\cA)=4\Lambda/(\eta D)\ge4$, we have $k_*\le1+\log_2(4\Lambda/(\eta D))=3+\ell+\log_2(1/\eta)$. So $Y^*\le(256+12800(3+\ell+\log_2(1/\eta)))\eta^2M^2/(4\rho^2)$, and Proposition~\ref{prop:select}(ii) for $s\le2$ gives
+\[
+|\Cross(\psi)|\le\frac{M^2}\rho\Bigl(\frac72\eta+\frac14\eta^2+\frac32\eta^2\bigl(256+12800(3+\ell+\log_2(1/\eta))\bigr)\Bigr).
+\]
+For $\alpha,\beta\ge0$ the function $\eta\mapsto\eta^2(\alpha+\beta\log_2(1/\eta))$ is increasing on $(0,0.6)$, since its derivative is $\eta(2\alpha+2\beta\log_2(1/\eta)-\beta/\ln2)$ and $2\log_2(1/0.6)>1/\ln2$. As $\eta\le\eta_2\le10^{-4}$, we may replace $\eta$ by $\eta_2$ in the last term. Since $\log_2(1/\eta_2)=\log_2(10^4)+\frac12\log_2(1+\ell)\le13.3+\frac12(1+\ell)$, we have $3+\ell+\log_2(1/\eta_2)\le16.8(1+\ell)$, and
+\[
+\frac32\eta_2^2\bigl(256+12800(3+\ell+\log_2(1/\eta_2))\bigr)\le\frac32\cdot10^{-8}\Bigl(\frac{256}{1+\ell}+215040\Bigr)\le3.3\cdot10^{-3}.
+\]
+Together with $\frac72\eta+\frac14\eta^2\le4\cdot10^{-4}$ this gives $|\Cross(\psi)|\le M^2/(8\rho)$, which is \eqref{eq:crossLAL} for $s=2$.
+
+(b) Let $s>2$ and $\mu(\cA)>0$. Then $Y^*\le A'_s(\eta M)^{s/(s-1)}\Lambda^{(s-2)/(s-1)}(2\rho)^{-s/(s-1)}$, and using $M=D\rho^s$ and the hypothesis, which gives $\eta^{s/(s-1)}(\Lambda/D)^{(s-2)/(s-1)}\le c_2^{s/(s-1)}$, one checks that
+\[
+7\rho Y^*\le7A'_s2^{-s/(s-1)}\eta^{s/(s-1)}\Bigl(\frac\Lambda D\Bigr)^{(s-2)/(s-1)}\rho^{1-s}M^2\le7A'_s2^{-s/(s-1)}c_2^{s/(s-1)}\rho^{1-s}M^2 .
+\]
+By the choice of $c_2$, each of the three terms $\frac72\eta\rho^{1-s}M^2$, $2^{-1-s}\eta^2\rho^{1-s}M^2$ and $7\rho Y^*$ in the second bound of Proposition~\ref{prop:select}(ii) is at most $\frac1{12}2^{1-s}\rho^{1-s}M^2$, and their sum is at most $2^{-1-s}\rho^{1-s}M^2$.
+\end{proof}
+
+\begin{remark}\label{rem:lal}
+(a) In the proof of Theorem~\ref{thm:2}, the restriction $s<2$ enters only through Lemma~\ref{lem:cut}; the first bound of Proposition~\ref{prop:select}(ii) is a convenience. Niceness is used only qualitatively, to give a meaning to the pairing and in Lemma~\ref{lem:split}, so the constants do not depend on $\Lambda$ or $d$; the condition $s<d-1$ is not used.
+
+(b) By Theorem~\ref{thm:2}, Theorem~\ref{thm:E} applies for $1<s<2$ with $\eta=\eta_*(s)$, $C_*=C_*(s)$ and, for example, $\lambda=\lambda_0(s)=s(s+2)2^{2s+5}>C_*(s)$. It gives $\limsup_{R\to\infty}R^{-a_0}\mu(B(0,R))>0$ with $a_0=\log(1+\eta_*)/\log(\lambda_0/2)$; for example $a_0\approx1.5\cdot10^{-4}$ for $s=1.5$. Theorem~\ref{thm:1}(i) gives every exponent $a<\frac{s-1}2$.
+\end{remark}
+
+\section{Growth for all large radii from the light annulus lemma}\label{sec:allR}
+
+\begin{lemma}[stall lemma]\label{lem:stall}
+Let $\mu$ be a $\Lambda$-nice measure, $p\in\R^d$, $R>0$ and $0<D\le\Lambda$. If $D(p,r)\le D$ for every $r\in[R,2\Lambda R/D]$, then $I_>(p,R)\le(3s+4)D/(2R)$.
+\end{lemma}
+
+\begin{proof}
+Put $N=2\Lambda/D\ge2$. By (M2), $\int_{\{r_x>NR\}}r_x^{-s-1}\dd\mu(x)\le I(p,NR)\le(s+1)\Lambda/(NR)=(s+1)D/(2R)$. For $R<r\le NR$ we have $r^{-s-1}=(NR)^{-s-1}+(s+1)\int_r^{NR}u^{-s-2}\dd u$, so by Tonelli's theorem and the hypothesis, which gives $\mu(\bB(p,u))\le Du^s$ for $u\in[R,NR]$,
+\[
+\int_{\{R<r_x\le NR\}}\frac{\dd\mu(x)}{r_x^{s+1}}\le\frac{\mu(\bB(p,NR))}{(NR)^{s+1}}+(s+1)\int_R^{NR}\frac{\mu(\bB(p,u))}{u^{s+2}}\dd u\le\frac D{NR}+\frac{(s+1)D}R .
+\]
+Since $D/(NR)=D^2/(2\Lambda R)\le D/(2R)$, the sum of the two bounds is at most $(\frac12+(s+1)+\frac{s+1}2)D/R=(3s+4)D/(2R)$.
+\end{proof}
+
+\begin{corollary}[growth for all large radii, $1<s<2$]\label{cor:allR}
+Let $1<s<2$, let $\eta_*$ be as in Theorem~\ref{thm:2}, and put
+\[
+\lambda_0=s(s+2)2^{2s+5},\qquad a_0=\frac{\log(1+\eta_*)}{\log(\lambda_0/2)},\qquad b_0=\frac{a_0}{1+s-a_0}.
+\]
+Let $p\in\R^d$ and $\rho_0>0$ with $M_0=\mu(\bB(p,\rho_0))>0$, and put $D_0=D(p,\rho_0)$. Then for every $R\ge\rho_0$
+\[
+\mu(\bB(p,R))\ge\Bigl(\frac{D_0}{\lambda_0\Lambda}\Bigr)^{b_0}\Bigl(\frac R{\rho_0}\Bigr)^{b_0}M_0 .
+\]
+\end{corollary}
+
+\begin{proof}
+We first show: for every $\rho>0$ with $M=\mu(\bB(p,\rho))>0$ there is $t\in[\lambda_0\rho/2,\lambda_0\rho\Lambda/D(p,\rho)]$ with $\mu(\bB(p,t))\ge(t/\rho)^{a_0}M$. Put $D=D(p,\rho)\le\Lambda$. If $\mu(\bB(p,\lambda_0\rho/2)\setminus\bB(p,\rho))>\eta_*M$, take $t=\lambda_0\rho/2$; then $\mu(\bB(p,t))>(1+\eta_*)M=(t/\rho)^{a_0}M$. Otherwise Theorem~\ref{thm:2}, with $\lambda=\lambda_0\ge16$, gives $I_>(p,\lambda_0\rho/2)\ge c_1D/\rho$. If we had $D(p,r)\le D$ for all $r\in[\lambda_0\rho/2,\lambda_0\rho\Lambda/D]$, then Lemma~\ref{lem:stall} with $R=\lambda_0\rho/2$ would give $I_>(p,\lambda_0\rho/2)\le(3s+4)D/(\lambda_0\rho)$, hence $\lambda_0\le(3s+4)/c_1=(3s+4)s2^{2s+3}$, which is false because $\lambda_0=(4s+8)s2^{2s+3}$. So $D(p,t)>D$ for some $t$ in this range, and then $\mu(\bB(p,t))>(t/\rho)^sM\ge(t/\rho)^{a_0}M$, as $a_0<1<s$.
+
+Now let $t_0=\rho_0$; given $t_i$, let $t_{i+1}$ be the radius provided by the claim for $\rho=t_i$, and put $M_i=\mu(\bB(p,t_i))$. Then $M_i\ge(t_i/\rho_0)^{a_0}M_0>0$ and $t_{i+1}\ge\lambda_0t_i/2$, so that $t_i\to\infty$; and since $D(p,t_i)=M_it_i^{-s}\ge M_0\rho_0^{-a_0}t_i^{a_0-s}$,
+\[
+t_{i+1}\le\frac{\lambda_0\Lambda t_i}{D(p,t_i)}\le\frac{\lambda_0\Lambda\rho_0^{a_0}}{M_0}\,t_i^{1+s-a_0}.
+\]
+Let $R\ge\rho_0$, and let $i$ be such that $t_i\le R<t_{i+1}$. Then $t_i^{1+s-a_0}>RM_0/(\lambda_0\Lambda\rho_0^{a_0})$, and as $b_0(1+s-a_0)=a_0$,
+\[
+\mu(\bB(p,R))\ge M_i\ge M_0\rho_0^{-a_0}t_i^{a_0}\ge M_0\rho_0^{-a_0}\Bigl(\frac{RM_0}{\lambda_0\Lambda\rho_0^{a_0}}\Bigr)^{b_0}=\Bigl(\frac{D_0}{\lambda_0\Lambda}\Bigr)^{b_0}\Bigl(\frac R{\rho_0}\Bigr)^{b_0}M_0,
+\]
+where in the last step we used $M_0=D_0\rho_0^s$ and $-a_0+b_0(s-a_0)=-b_0$.
+\end{proof}
+
+\begin{remark}\label{rem:allR}
+For $s=1.5$ one has $\lambda_0=1344$, $a_0\approx1.5\cdot10^{-4}$ and $b_0\approx6.2\cdot10^{-5}$. Theorem~\ref{thm:1} gives every exponent $b<b_*(1.5)=\frac19$, with much larger constants; its proof has the same structure, with the far cut of \S\ref{sec:farcut} in place of Theorem~\ref{thm:2}.
+\end{remark}
+
+\section{A far cut: proof of Theorem~\ref{thm:1}}\label{sec:farcut}
+
+Throughout this section $0<a<a_*(s)$; thus $2a<s-1$, $a<\frac12$, and $as<1$ if $s\ge2$. Put
+\[
+Z_s=2^{2+s}\bigl(13\cdot2^{s-1}+26\bigr),
+\]
+and let $\Ups_s$ be as in \eqref{eq:Ups}.
+
+\begin{proposition}[far-cut virial inequality]\label{prop:farcut}
+Let $\rho>0$, $M=\mu(\bB(p,\rho))>0$, $\tau\ge2$, $T=\tau\rho$ and $\lambda\ge8\tau$, let $\cA=\bB(p,\lambda\rho/2)\setminus\bB(p,\rho)$, and assume that
+\begin{equation}\label{eq:Ha}
+\mu(\bB(p,r))<(r/\rho)^aM\qquad\text{for every }r\in[2\rho,\lambda\rho/2].
+\end{equation}
+Then $(3\tau)^aM\le\Lambda T^s$, and there is a Borel set $\cG\subset[T,2T]$ with $|\cG|\ge T/2$ such that, for $\psi=\psi_\cG$ and with $\Main$, $\Cross$ and $\Far$ as in Lemma~\ref{lem:radial} for $R_0=3T$ and $R_\Omega=\lambda\rho/2$,
+\begin{enumerate}
+\item[(i)] $\Main(\psi)\ge2^{-s}\rho^{1-s}M^2$;
+\item[(ii)] $|\Cross(\psi)|\le\frac92T\,\Ups_s\bigl((3\tau)^aM,T\bigr)+\bigl(13\cdot2^{s-1}+26\bigr)\tau^{2a}T^{1-s}M^2$;
+\item[(iii)] $|\Far(\psi)|\le s2^{s+1}\bigl(1+6\tau^{2+a}\bigr)\rho^2M\,I_>(p,\lambda\rho/2)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $h(r)=\mu(\cA\cap\bB(p,r))$ for $r>0$. Then $h=0$ on $(0,\rho]$; for $\rho<r<2\rho$, $h(r)\le h(2\rho)=\mu(\bB(p,2\rho))-M<(2^a-1)M\le(r/\rho)^aM$; for $2\rho\le r\le\lambda\rho/2$, $h(r)=\mu(\bB(p,r))-M<(r/\rho)^aM$; and $h(r)=h(\lambda\rho/2)$ for $r>\lambda\rho/2$. Hence
+\begin{equation}\label{eq:hbound}
+h(r)\le(r/\rho)^aM\qquad\text{for all }r>0 .
+\end{equation}
+For $u>0$, writing $r^{1-s}=(s-1)\int_r^\infty v^{-s}\dd v$ and using Tonelli's theorem, \eqref{eq:hbound} and $2a<s-1$, we get
+\begin{equation}\label{eq:htail}
+\int_{\cA\cap\{r_y>u\}}\frac{\dd\mu(y)}{r_y^{s-1}}=(s-1)\int_u^\infty\frac{h(v)-h(u)}{v^s}\dd v\le\frac{(s-1)\rho^{-a}u^{a+1-s}M}{s-1-a}\le2\rho^{-a}u^{a+1-s}M .
+\end{equation}
+
+\emph{Choice of $\cG$.} Since $M\le\Lambda\rho^s$, $s-a>1$ and $a<\frac12$, we have $(3\tau)^aM\le3^a\tau^{a-s}\Lambda T^s\le\Lambda T^s$, because $\tau^{s-a}\ge2>3^a$. Let $\nu'=\mu|_{\cA\cap\bB(p,3T)}$, so that $\|\nu'\|=h(3T)\le(3\tau)^aM$. If $\|\nu'\|=0$, put $\cG=[T,2T]$. Otherwise, by Corollary~\ref{cor:cutall} with $L=T$ and the monotonicity of $\Ups_s$, there is a Borel set $\cG\subset[T,2T]$ with $|\cG|\ge T/2$ such that $Y_{\nu'}(t)\le\Ups:=\Ups_s((3\tau)^aM,T)$ for all $t\in\cG$.
+
+Then $\psi=1$ on $\bB(p,T)\supset\bB(p,\rho)$, $\supp\psi\subset\bB(p,2T)\subset B(p,3T)$, $3T<4T\le\lambda\rho/2$, and $m\in\bB(p,2T)$; so Lemma~\ref{lem:radial} applies, and (i) is proved as Proposition~\ref{prop:select}(i).
+
+(ii) The integrand $c(x,y)$ of $\Cross(\psi)$ is symmetric in $x$ and $y$ and vanishes unless $\psi(x)\neq\psi(y)$; we use \eqref{eq:cxy}.
+
+\emph{Mixed pairs}, $x\in\bB(p,\rho)$ and $y\in\cA$. If $\psi(y)\neq\psi(x)=1$, then $r_y>T\ge2\rho$, so $|x-y|\ge r_y-\rho\ge r_y/2$ and $|x-m|\le\rho+2T<3r_y$, and \eqref{eq:cxy} gives $|c(x,y)|\le\frac14(r_y/2)^{1-s}+\frac32r_y(r_y/2)^{-s}=\frac{13}4\,2^{s-1}r_y^{1-s}$. By \eqref{eq:htail} with $u=T$, the mixed pairs, in both orders, contribute at most $\frac{13}2\,2^{s-1}M\cdot2\rho^{-a}T^{a+1-s}M=13\cdot2^{s-1}\tau^aT^{1-s}M^2$.
+
+\emph{Pairs in $\cA^2$ with $r_x<r_y$}; the pairs with $r_x>r_y$ contribute the same, and $c(x,y)=0$ if $r_x=r_y$. If $c(x,y)\neq0$, then $|\cG\cap[r_x,r_y)|>0$, so $r_x<2T$ and $r_y>T$, and $|x-m|\le r_x+2T<4T$. Let first $|x-y|<T$. Then $r_y<3T$, so $x$ and $y$ lie in $\cA\cap\bB(p,3T)$, and $|x-y|^{1-s}<T|x-y|^{-s}$; by \eqref{eq:cxy} and \eqref{eq:psidiff}, $|c(x,y)|\le\frac94T|x-y|^{-s}|\cG|^{-1}\int_\cG\mathbf 1_{\{r_x\le t<r_y\}}\dd t$, and by Tonelli's theorem these pairs contribute at most $\frac94T|\cG|^{-1}\int_\cG Y_{\nu'}(t)\dd t\le\frac94T\Ups$. Let now $|x-y|\ge T$. Then $|x-m|<4|x-y|$, so $|c(x,y)|\le\frac94|x-y|^{1-s}$. Moreover $|x-y|^{1-s}\le T^{1-s}$, and if $r_y>4T$, then $|x-y|\ge r_y-2T\ge r_y/2$ and $|x-y|^{1-s}\le2^{s-1}r_y^{1-s}$. Since $x\in\cA\cap\bB(p,2T)$, \eqref{eq:hbound} and \eqref{eq:htail} with $u=4T$ show that these pairs contribute at most
+\[
+\frac94h(2T)\Bigl(T^{1-s}h(4T)+2^{s-1}\cdot2\rho^{-a}(4T)^{a+1-s}M\Bigr)\le\frac94(2\tau)^aM\cdot\tau^aT^{1-s}M\bigl(4^a+2^{2a+2-s}\bigr)\le13\tau^{2a}T^{1-s}M^2,
+\]
+because $4^a\le2$, $2^{2a+2-s}\le2$ and $9\cdot2^a\le13$.
+
+Doubling the contributions of $\cA^2$ and using $\tau^a\le\tau^{2a}$ gives (ii).
+
+(iii) Let $|x-p|>\lambda\rho/2$, so that $|x-p|\ge4T$. As in the proof of Proposition~\ref{prop:select}(iii), (M3) with $r=2T$ gives $|\Far(\psi)|\le s2^{s+1}I_>(p,\lambda\rho/2)\int|y-m|^2\psi\dd\mu$, and
+\[
+\int|y-m|^2\psi\dd\mu\le\int|y-p|^2\psi\dd\mu\le\rho^2M+4T^2h(2T)\le\bigl(1+4\cdot2^a\tau^{2+a}\bigr)\rho^2M\le\bigl(1+6\tau^{2+a}\bigr)\rho^2M .\qedhere
+\]
+\end{proof}
+
+\begin{theorem}[dichotomy]\label{thm:dichotomy}
+Let $0<a<a_*(s)$, $p\in\R^d$ and $\rho>0$, let $M=\mu(\bB(p,\rho))>0$ and $D=D(p,\rho)$, and let $\tau\ge2$ satisfy
+\begin{equation}\label{eq:taucond}
+\tau^{s-1-2a}\ge Z_s\qquad\text{and}\qquad\frac92\tau\rho\,\Ups_s\bigl((3\tau)^aM,\tau\rho\bigr)\le2^{-2-s}\rho^{1-s}M^2 ;
+\end{equation}
+here $(3\tau)^aM\le\Lambda(\tau\rho)^s$ by Proposition~\ref{prop:farcut}. Put $\lambda=(3s+4)s2^{2s+3}(1+6\tau^{2+a})$. Then there is $t\in[2\rho,\lambda\rho\Lambda/D]$ with $\mu(\bB(p,t))\ge(t/\rho)^aM$. With $\ell=\log_2(\Lambda/D)$, the following values of $\tau$ satisfy \eqref{eq:taucond}:
+\begin{enumerate}
+\item[(a)] for $1<s<2$, $\tau=\tau_{s,a}=\max\{2,(Z_s+27\cdot2^{s+1}A_s)^{1/(s-1-2a)}\}$;
+\item[(b)] for $s=2$, $\tau=C_a(1+\ell)^{1/(1-2a)}$, where $C_a\ge2$ depends only on $a$ and satisfies $C_a^{1-2a}\ge\xi_0+\xi_1\log_2C_a$, with $\xi_0=Z_2+216(25856+25600/(1-2a))$ and $\xi_1=216\cdot25600$;
+\item[(c)] for $s>2$, $\tau=\max\bigl\{2,Z_s^{1/(s-1-2a)},(27\cdot2^{s+1}A'_s)^{(s-1)/(1-as)}(\Lambda/D)^{(s-2)/(1-as)}\bigr\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We have $\lambda\ge8\tau$. If \eqref{eq:Ha} fails, there is $t\in[2\rho,\lambda\rho/2]$ with $\mu(\bB(p,t))\ge(t/\rho)^aM$, and $\lambda\rho/2\le\lambda\rho\Lambda/D$. So let \eqref{eq:Ha} hold, and let $\psi$ be as in Proposition~\ref{prop:farcut}. By Proposition~\ref{prop:farcut}(ii), \eqref{eq:taucond} and $T^{1-s}=\tau^{1-s}\rho^{1-s}$,
+\[
+|\Cross(\psi)|\le2^{-2-s}\rho^{1-s}M^2+\bigl(13\cdot2^{s-1}+26\bigr)\tau^{2a+1-s}\rho^{1-s}M^2\le2^{-1-s}\rho^{1-s}M^2 .
+\]
+By Lemma~\ref{lem:radial} and Proposition~\ref{prop:farcut}(i) and~(iii),
+\[
+2^{-1-s}\rho^{1-s}M^2\le\Main(\psi)-|\Cross(\psi)|\le|\Far(\psi)|\le s2^{s+1}\bigl(1+6\tau^{2+a}\bigr)\rho^2M\,I_>(p,\lambda\rho/2),
+\]
+so $I_>(p,\lambda\rho/2)\ge D/(s2^{2s+2}(1+6\tau^{2+a})\rho)=2(3s+4)D/(\lambda\rho)$. If we had $D(p,r)\le D$ for all $r\in[\lambda\rho/2,\lambda\rho\Lambda/D]$, Lemma~\ref{lem:stall} with $R=\lambda\rho/2$ would give $I_>(p,\lambda\rho/2)\le(3s+4)D/(\lambda\rho)$, which is impossible. Hence $D(p,t)>D$ for some $t$ in this interval, and then $\mu(\bB(p,t))>(t/\rho)^sM\ge(t/\rho)^aM$.
+
+It remains to check \eqref{eq:taucond}. The first condition holds in all three cases; in (b) because $\tau^{1-2a}\ge C_a^{1-2a}\ge\xi_0\ge Z_2$. For the second, put $T=\tau\rho$; we use $3^{2a}\le3$.
+
+(a) Here
+\[
+\frac92T\,\Ups_s\bigl((3\tau)^aM,T\bigr)=\frac92\cdot3^{2a}A_s\tau^{2a}T^{1-s}M^2\le\frac{27}2A_s\tau^{2a+1-s}\rho^{1-s}M^2,
+\]
+which is at most $2^{-2-s}\rho^{1-s}M^2$ because $\tau^{s-1-2a}\ge27\cdot2^{s+1}A_s$.
+
+(b) Here $(3\tau)^a\ge1$ gives $\log_2(\Lambda T^2/((3\tau)^aM))\le\log_2(\Lambda\tau^2\rho^2/M)=\ell+2\log_2\tau$, so
+\[
+\frac92T\,\Ups_2\bigl((3\tau)^aM,T\bigr)\le\frac{27}2\bigl(13056+12800\ell+25600\log_2\tau\bigr)\tau^{2a-1}\frac{M^2}\rho ,
+\]
+and it suffices that $\tau^{1-2a}\ge216(13056+12800\ell+25600\log_2\tau)$. Since $\log_2\tau=\log_2C_a+\log_2(1+\ell)/(1-2a)\le\log_2C_a+(1+\ell)/(1-2a)$, the right side is at most $(1+\ell)(\xi_0-Z_2+\xi_1\log_2C_a)\le(1+\ell)C_a^{1-2a}=\tau^{1-2a}$.
+
+(c) Here, using $M^{s/(s-1)}=M^2(D\rho^s)^{-(s-2)/(s-1)}$ and $3^{as/(s-1)}\le3$,
+\[
+\frac92T\,\Ups_s\bigl((3\tau)^aM,T\bigr)\le\frac{27}2A'_s\,\tau^{-(1-as)/(s-1)}\Bigl(\frac\Lambda D\Bigr)^{(s-2)/(s-1)}\rho^{1-s}M^2,
+\]
+which is at most $2^{-2-s}\rho^{1-s}M^2$ because $\tau^{(1-as)/(s-1)}\ge27\cdot2^{s+1}A'_s(\Lambda/D)^{(s-2)/(s-1)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}]
+Let $0<a<a_*(s)$, $p\in\R^d$ and $\rho_0>0$ with $M_0=\mu(\bB(p,\rho_0))>0$, and put $D_0=D(p,\rho_0)$ and $C_0=\Lambda\rho_0^a/M_0$. Let $t_0=\rho_0$. Given $t_i$ with $M_i=\mu(\bB(p,t_i))\ge(t_i/\rho_0)^aM_0$, apply Theorem~\ref{thm:dichotomy} with $\rho=t_i$ and the value $\tau_i$ of $\tau$ listed there for $D=D(p,t_i)$; let $\lambda_i$ be the corresponding $\lambda$, and $t_{i+1}$ the radius it provides. Then
+\begin{equation}\label{eq:iter}
+2t_i\le t_{i+1}\le\frac{\lambda_i\Lambda t_i}{D(p,t_i)},\qquad M_{i+1}\ge\Bigl(\frac{t_{i+1}}{t_i}\Bigr)^aM_i\ge\Bigl(\frac{t_{i+1}}{\rho_0}\Bigr)^aM_0 .
+\end{equation}
+In particular $t_i\ge2^i\rho_0\to\infty$, and $D(p,t_i)=M_it_i^{-s}\ge M_0\rho_0^{-a}t_i^{a-s}$, that is,
+\begin{equation}\label{eq:LamD}
+\frac\Lambda{D(p,t_i)}\le C_0t_i^{s-a}.
+\end{equation}
+Moreover, if $R\ge\rho_0$ and $t_i\le R<t_{i+1}$, then $\mu(\bB(p,R))\ge M_i\ge M_0\rho_0^{-a}t_i^a$.
+
+(i) Take $p=0$ and $\rho_0$ with $M_0>0$, which exists because $\mu\neq0$. Then $\mu(B(0,2t_i))\ge M_i\ge(t_i/\rho_0)^aM_0$, so $\limsup_{R\to\infty}R^{-a}\mu(B(0,R))\ge(2\rho_0)^{-a}M_0>0$.
+
+\emph{The case $1<s<2$.} Here $\lambda_i=\lambda(s,a)$, the value of $\lambda$ for $\tau=\tau_{s,a}$, does not depend on $i$, and \eqref{eq:iter} and \eqref{eq:LamD} give $t_{i+1}\le\lambda(s,a)C_0t_i^{1+s-a}$. Let $b=a/(1+s-a)$. If $R\ge\rho_0$ and $t_i\le R<t_{i+1}$, then $t_i^{1+s-a}>R/(\lambda(s,a)C_0)$, and as at the end of the proof of Corollary~\ref{cor:allR},
+\[
+\mu(\bB(p,R))\ge M_0\rho_0^{-a}\Bigl(\frac{RM_0}{\lambda(s,a)\Lambda\rho_0^a}\Bigr)^b=\Bigl(\frac{D_0}{\lambda(s,a)\Lambda}\Bigr)^b\Bigl(\frac R{\rho_0}\Bigr)^bM_0 .
+\]
+Given $b\in(0,b_*(s))$, the choice $a=b(1+s)/(1+b)$ gives $a/(1+s-a)=b$, and $a<\frac{s-1}2$ because $b(s+3)<s-1$. This proves the last statement of Theorem~\ref{thm:1}, with $\lambda(s,b)=\lambda(s,a)$.
+
+\emph{The case $s=2$.} Here $\tau_i=C_a(1+\ell_i)^{1/(1-2a)}$ with $\ell_i=\log_2(\Lambda/D(p,t_i))$, and $\lambda_i=2560(1+6\tau_i^{2+a})\le7\cdot2560\,C_a^{2+a}(1+\ell_i)^{(2+a)/(1-2a)}$. By \eqref{eq:LamD}, $1+\ell_i\le1+\log_2(C_0t_i^{2-a})$; note that $C_0t^{2-a}\ge\Lambda/D_0\ge1$ for $t\ge\rho_0$. Given $\eps>0$, put
+\[
+C_\eps=\sup_{t\ge\rho_0}7\cdot2560\,C_a^{2+a}\bigl(1+\log_2(C_0t^{2-a})\bigr)^{(2+a)/(1-2a)}C_0t^{-\eps}<\infty .
+\]
+Then $t_{i+1}\le\lambda_iC_0t_i^{3-a}\le C_\eps t_i^{3-a+\eps}$, and for $R\ge\rho_0$ and $t_i\le R<t_{i+1}$ we get
+\[
+\mu(\bB(p,R))\ge M_0\rho_0^{-a}\Bigl(\frac R{C_\eps}\Bigr)^{a/(3-a+\eps)}.
+\]
+Given $b\in(0,\frac15)$, choose $a\in(3b/(1+b),\frac12)$; then $a/(3-a)>b$, and $\eps=a/b-3+a>0$ gives $a/(3-a+\eps)=b$.
+
+\emph{The case $s>2$.} Put $\vartheta=\vartheta_{s,a}$ and $\bar\tau=\max\{2,Z_s^{1/(s-1-2a)},(27\cdot2^{s+1}A'_s)^{(s-1)/(1-as)}\}$. Since $\Lambda/D(p,t_i)\ge1$, we have $\tau_i\le\bar\tau(\Lambda/D(p,t_i))^\vartheta$, hence $\lambda_i\le7(3s+4)s2^{2s+3}\bar\tau^{2+a}(\Lambda/D(p,t_i))^{(2+a)\vartheta}$, and by \eqref{eq:iter} and \eqref{eq:LamD}
+\[
+t_{i+1}\le7(3s+4)s2^{2s+3}\,\bar\tau^{2+a}\bigl(C_0t_i^{s-a}\bigr)^{1+(2+a)\vartheta}t_i=C't_i^{1+(s-a)(1+(2+a)\vartheta)},
+\]
+with $C'$ depending only on $s$, $a$ and $C_0$. For $R\ge\rho_0$ and $t_i\le R<t_{i+1}$ we get $\mu(\bB(p,R))\ge M_0\rho_0^{-a}(R/C')^{b'}$ with $b'=a/(1+(s-a)(1+(2+a)\vartheta))$. Given $b\in(0,b_*(s))$, we choose $a\in(0,1/s)$ with $b'=b_*(s)>b$.
+
+(ii) and (iii). Let $b\in(0,b_*(s))$, and choose $a$ (and $\eps$ if $s=2$) as above. In each case we have shown that $\mu(\bB(p,R))\ge c'R^{b'}$ for all $R\ge\rho_0$, where $b'=b$ if $s\le2$, $b'>b$ if $s>2$, and $c'>0$ depends only on $s$, $b$, $\Lambda$, $\rho_0$, $M_0$ and $D_0$. Let $p=0$. For (ii) choose $\rho_0$ with $M_0>0$; then for $R>\max\{\rho_0,1\}$ we get $\mu(B(0,R))\ge\sup_{\rho_0\le R'<R}\mu(\bB(0,R'))\ge c'R^{b'}\ge c'R^b$. For (iii) take $\rho_0=1$; then $D_0=M_0\ge1$ and $C_0=\Lambda/M_0\le\Lambda$. The lower bounds obtained above are non-decreasing in $M_0$ and $D_0$ and non-increasing in $C_0$, so they hold with $M_0=D_0=1$ and $C_0=\Lambda$, and $c'$ can be chosen depending only on $s$, $b$ and $\Lambda$. Replacing $c'$ by $\min\{c',1\}$, we get $\mu(B(0,R))\ge c'R^b$ for $R>1$ as before, and for $R=1$ because $\mu(B(0,1))\ge1$.
+\end{proof}
+
+\begin{remark}[on the exponents]\label{rem:exponents}
+The following heuristic remarks explain the restriction $a<a_*(s)$; they are not used. Under \eqref{eq:Ha}, the mass of $\bB(p,3T)\setminus\bB(p,\rho)$ may be of order $\tau^aM$, and if it is spread at the scale $T$, both the cut term and the far pairs in Proposition~\ref{prop:farcut}(ii) are of order $(\tau^aM)^2T^{1-s}=\tau^{2a+1-s}\rho^{1-s}M^2$; they are small compared with the main term $2^{-s}\rho^{1-s}M^2$ for large $\tau$ only if $2a<s-1$. For $s>2$, Lemma~\ref{lem:cut3} is sharp (Remark~\ref{rem:sharpnice}(b)), and the cut term may then be of order $\tau^{-(1-as)/(s-1)}(\Lambda/D)^{(s-2)/(s-1)}\rho^{1-s}M^2$, which is small for large $\tau$ only if $as<1$. For all large $R$ the iteration loses a further factor, because the radius at which the density exceeds $D(p,\rho)$ is controlled only up to the factor $\lambda\Lambda/D(p,\rho)$ (Lemma~\ref{lem:stall}); this gives $b=a/(1+s-a)$ for $s<2$. We do not claim that other test functions cannot give larger exponents.
+\end{remark}
+
 \section{Open problems}\label{sec:open}
 
-Question~10.4 of \cite{JN2} remains open. We cannot even exclude that a nonzero nice reflectionless measure for the $s$-Riesz transform, $1<s<d-1$, grows slower than every power of $R$ at all large scales. The following problems isolate the steps that are missing.
+Question~10.4 of \cite{JN2} remains open. By Theorem~\ref{thm:1}, a nonzero nice reflectionless measure $\mu$ for the $s$-Riesz transform, $1<s<d-1$, satisfies $\mu(B(0,R))\ge cR^b$ for all large $R$ and every $b<b_*(s)$, and $\limsup_{R\to\infty}R^{-a}\mu(B(0,R))>0$ for every $a<a_*(s)=\min\{\frac{s-1}2,\frac1s\}$. Question~10.4 asks for an exponent larger than $\frac s2$ for all large $R$, and (Q$_s$) for a positive lower density of order $s$. The following problems isolate the steps that are missing.
 
-\begin{problem}[light annulus lemma]\label{prob:LAL}
-Prove or disprove \LAL. In view of Corollary~\ref{cor:S1}, the question is whether the threshold $\eta_0\asymp D(p,\rho)/\Lambda$ there can be replaced by a positive constant depending only on $d$, $s$ and $\Lambda$.
+\begin{problem}[light annulus lemma for $s\ge2$]\label{prob:LAL}
+Let $s\ge2$. Prove or disprove \LAL. In view of Proposition~\ref{prop:LALlarge}, the question is whether its thresholds, $10^{-4}(1+\log_2(\Lambda/D))^{-1/2}$ for $s=2$ and $c_2(s)(D/\Lambda)^{(s-2)/s}$ for $s>2$, where $D=D(p,\rho)$, can be replaced by a positive constant depending only on $d$, $s$ and $\Lambda$.
 \end{problem}
 
-In the proofs of Corollaries~\ref{cor:weak}--\ref{cor:S1} the only obstruction is the cross energy $X$. By \eqref{eq:Xbound}, $X$ can be large compared with $2^{-s}\rho D\mu_1$ only if the annulus contains points $x$ at which the potential $\int_\Omega|x-y|^{1-s}\dd\mu(y)$ is much larger than $\rho D$, that is, pieces that carry little mass but are dense at scales below $\rho$. Heuristically, such pieces are themselves clusters, to which Theorems~\ref{thm:B} and~\ref{thm:C} apply at their own scales; we have not been able to turn this into a proof.
+In the proofs of Corollaries~\ref{cor:weak}--\ref{cor:S1} the only obstruction is the cross energy $X$, which can be large compared with $2^{-s}\rho D\mu_1$ only if the annulus contains pieces that carry little mass but are dense at scales below $\rho$ (see \eqref{eq:Xbound}). In the proofs of Theorem~\ref{thm:2} and Proposition~\ref{prop:LALlarge} the only obstruction is the cut energy of the annulus at the radii of the transition set $\cG$. For $s<2$, Lemma~\ref{lem:cut} bounds it in terms of the mass of the annulus alone. For $s\ge2$ it is controlled only through the density bound (Lemmas~\ref{lem:cut2} and~\ref{lem:cut3}), and these bounds are attained by nice measures, namely thin sectors and chains of small dense discs along a ray (Remark~\ref{rem:sharpnice}). We do not know whether a light annulus of a reflectionless measure can contain such configurations at most radii between $2\rho$ and $4\rho$. Heuristically, such pieces are themselves clusters, to which Theorems~\ref{thm:B} and~\ref{thm:C} and Proposition~\ref{prop:LALlarge} apply at their own scales; we have not been able to turn this into a proof.
 
-\begin{problem}[growth along a sequence]\label{prob:sequence}
-Let $1<s<d-1$, and let $\mu\neq0$ be a nice reflectionless measure for the $s$-Riesz transform. Is $\limsup_{R\to\infty}R^{-a}\mu(B(0,R))>0$ for some $a>0$?
+\begin{problem}[larger exponents]\label{prob:exponents}
+Let $1<s<d-1$, and let $\mu\neq0$ be a nice reflectionless measure for the $s$-Riesz transform. Is $\limsup_{R\to\infty}R^{-a}\mu(B(0,R))>0$ for some $a\ge a_*(s)$? For some $a>\frac s2$?
 \end{problem}
 
-By Theorem~\ref{thm:E}, a positive answer to Problem~\ref{prob:LAL} gives a positive answer to Problem~\ref{prob:sequence}, with $a\le\frac12$. Question~10.4 asks for more: an exponent $a>\frac s2$ and a lower bound for all large $R$. A bound for all large $R$ would require, in addition, control of the ranges of radii on which $t\mapsto\mu(\bB(p,t))$ grows slowly. Corollary~\ref{cor:D}(i) controls the ranges on which it is constant, but only up to the ratio $c_4\Lambda/D(p,\rho)$, which is large precisely when the growth is slow.
+By the iteration in the proof of Theorem~\ref{thm:1}, a positive answer to Problem~\ref{prob:exponents} for an exponent $a$ would follow from the conclusion of Theorem~\ref{thm:dichotomy} for that $a$, with any finite $\lambda$ depending on $d$, $s$, $\Lambda$, $a$ and $D(p,\rho)$. For $a\ge\frac{s-1}2$, and for $s>2$ already for $a\ge\frac1s$, the energies near the transition radius need not be small compared with the energy of the inner ball (Remark~\ref{rem:exponents}), so this seems to require test functions other than those of Lemma~\ref{lem:radial}, or several of them. Question~10.4 asks for more, a bound for all large $R$ with an exponent larger than $\frac s2$. The iteration gives, for all large $R$, the exponent $a/(1+s-a)$ when $\lambda$ does not depend on $D(p,\rho)$, and a smaller one otherwise; and $a/(1+s-a)>\frac s2$ only if $a>s(s+1)/(s+2)$. So a positive answer by this route would also require a better control of the radius at which the density jumps than that of Lemma~\ref{lem:stall}. Corollary~\ref{cor:D}(i) controls the ranges of radii on which $t\mapsto\mu(\bB(p,t))$ is constant, but only up to the ratio $c_4\Lambda/D(p,\rho)$, which is large precisely when the growth is slow.
 
 \subsection{Remarks on other approaches}
 None of the following is used elsewhere in the paper.
@@ -642,12 +1111,19 @@ None of the following is used elsewhere in the paper.
 
 (c) Blow-downs. The measures $\mu_R=R^{-s}\mu(R\,\cdot\,)$ are $\Lambda$-nice and reflectionless (by the homogeneity of $K$), but $\mu_R(B(0,1))\to0$ if $\mu(B(0,R))=o(R^s)$. The normalized measures $\mu(R\,\cdot\,)/\mu(B(0,R))$ have mass one in $B(0,1)$ but are only $\Lambda R^s/\mu(B(0,R))$-nice. The weak convergence results of \cite[\S8]{JN1} require sequences that are uniformly diffuse and have uniformly restricted growth at infinity, as sequences of $\Lambda$-nice measures do; when $\mu(B(0,R))=o(R^s)$ they cannot be applied to these normalized measures without further information.
 
+(d) Averaged cuts. By Tonelli's theorem, $\int_\R Y_\nu(t)\dd t=\iint(r_y-r_x)_+|x-y|^{-s}\dd\nu(x)\dd\nu(y)$, with $r_z=|z-p|$. If $\nu$ is a multiple of the Lebesgue measure on a ball of radius $\eps$ whose centre has distance at least $2\eps$ from $p$, this integral is of order $\|\nu\|^2\eps^{1-s}$, while $Y_\nu$ vanishes outside an interval of length $2\eps$. So the average of $Y_\nu$ over an interval of length $L>2\eps$ that contains this interval exceeds the bound of Lemma~\ref{lem:cut} by a factor of order $(L/\eps)^{s-1}$. Profiles whose transition is spread evenly over an interval of radii, such as the linear profile of Proposition~\ref{prop:cutoff}, see this average; choosing the transition set as in Lemma~\ref{lem:cut} avoids the loss.
+
 \subsection{Numerical checks}\label{subsec:numerics}
 The following computations were carried out as checks of signs, factors and constants; they are evidence only, and no proof uses them. The scripts and their outputs are in the directory \texttt{code/} accompanying this paper.
 \begin{enumerate}
 \item[(a)] \texttt{check\_virial\_discrete.py}: for random finite atomic measures with a gap and $(d,s)=(3,1.3)$, $(4,1.7)$, $(5,2.5)$, $(6,3.9)$, the pairing $\langle\cR(f_k\mu),1\rangle_\mu$, computed from definition \eqref{eq:pairing} with two different admissible cut-offs $\psi$, agrees with $-\frac12\mE-\mN$ (Remark~\ref{rem:virial}(a)) up to a relative error below $2\cdot10^{-14}$. (Atomic measures are not nice; this checks only the algebra of Lemma~\ref{lem:split} and Proposition~\ref{prop:A}.) For the Lebesgue measure on a $2$-plane, with $p$ on the plane and $\rho=1$, a Monte Carlo computation gives $X/\rho_2\approx57,69,74,76$ for $\rho_2=8,16,32,64$, while the left side of \eqref{eq:cutoff-ineq} is $\pi^2/4\approx2.47$; compare Remark~\ref{rem:flatX}.
 \item[(b)] \texttt{check\_identity\_flat.py}: the identity \eqref{eq:cutoff-id} for the length measure on a line ($s=1$) and for the area measure on a $2$-plane ($s=2$), with $p$ at distance $\frac12$ from the flat set, $\rho=1$ and $\rho_2=10$, both sides computed by independent quadratures. The two sides agree up to $2\cdot10^{-15}$ and $9\cdot10^{-12}$, respectively, and the two terms on the left are $14.031$ and $-13.153$ for $s=1$, and $101.011$ and $-95.809$ for $s=2$.
 \item[(c)] \texttt{check\_kernel\_facts.py}: (K1)--(K3) on random samples; the bound $|\psi(y)-\psi(x)|\,|x+y-2m|\le9|x-y|$ behind the estimate by $9|x-y|^2$ in the proof of Proposition~\ref{prop:cutoff} (largest ratio found $7.95$); the identity $\tr(\mY\mA\mM)=\tr(\mA\mP)$ from the proof of Theorem~\ref{thm:C}; and the identity of Remark~\ref{rem:virial}(a) for an atomic measure with a gap.
+\item[(d)] \texttt{cut\_lemma\_tests.py}: Lemma~\ref{lem:cut} for $s=0.5$, $1.2$, $1.5$, $1.8$, $1.95$. Since $|r_x-r_y|\le|x-y|$, replacing $\nu$ by its image on a ray from $p$ can only increase $Y_\nu$, so the tests use atomic measures on a ray, for which $Y_\nu$ is piecewise constant and is computed exactly: uniform, power-law, Cantor-type and clustered measures, $300$ random measures, and a local search over measures with $20$ atoms. For an interval of length $L$, the ratio of the Lebesgue median of $Y_\nu$ over the interval to $\|\nu\|^2L^{-s}$ was at most $6.9$ for all these measures, far below $A_s$ and below the constant $1+9\cdot2^{s+4}/(1-2^{s-2})$ of Remark~\ref{rem:cut}(a). For the uniform measure on the interval the ratio equals $((1/4)^{2-s}+(3/4)^{2-s}-1)/((s-1)(2-s))$, which is $19.3$ for $s=1.95$ and grows like $(2-s)^{-1}$ (Remark~\ref{rem:cut}(a)). The pointwise bound for $Y_\nu$ in terms of the maximal function in Remark~\ref{rem:cut}(a) held with ratio at most $0.048$.
+\item[(e)] \texttt{virial\_bounds\_tests.py}: the estimates in the proofs of Propositions~\ref{prop:select}(ii), (iii) and~\ref{prop:farcut}(ii), (iii), with $\sup_\cG Y_{\nu'}$ in place of its upper bound $\Ups_s$ in the latter. These estimates do not use the reflectionless property, and they were tested on atomic measures in $\R^3$ with adversarial annuli (dense blobs, radial filaments, radial chains of blobs, thin shells), for $s=1.2$, $1.5$, $1.8$, $2$ in Proposition~\ref{prop:select} and $(s,a)=(1.5,0.2)$, $(1.8,0.35)$, $(2.5,0.3)$, $(3,0.25)$, $\tau=2,6$ in Proposition~\ref{prop:farcut}. Each contribution in the proofs (mixed pairs, pairs in $\cA\times\cA$, the far term) was compared with its own bound; all ratios were below $0.41$.
+\item[(f)] \texttt{identity\_G\_profile\_plane.py}: the identity \eqref{eq:radial} for the area measure on a $2$-plane in $\R^3$ ($s=2$), with $p$ on the plane, $R_\Omega=8$ and $\psi=\psi_\cG$ for $\cG=[2,2.4]\cup[3.1,3.5]\cup[3.8,4]$. The angular integrals are expressed by complete elliptic integrals and the radial integrals are computed by Gauss--Legendre quadrature. The quadrature for $\Cross(\psi)$ converges slowly because of the kinks of $\psi_\cG$; after Richardson extrapolation in the number of nodes, the two sides of \eqref{eq:radial}, both about $67.35$, differ by $1.3\cdot10^{-4}$, while $\Main(\psi)\approx721.48$ and $\Cross(\psi)\approx-654.13$.
+\item[(g)] \texttt{sharpness\_tubes.py}: the cut energy $Y_\nu$, at three radii, of a discretized straight radial tube in $\R^3$ of radius $w$ and unit linear density, which is $\Lambda$-nice at scales above the lattice spacing with $\Lambda$ of order $w^{1-s}$. For $w=0.08$, $0.04$, $0.02$, $0.01$ and $L=2$, the quantities $Y_\nu$ for $s=1.5$, $Y_\nu/\log(L/w)$ for $s=2$ and $w^{s-2}Y_\nu$ for $s=2.5$ lie between $1.08$ and $3.1$, in accordance with Lemmas~\ref{lem:cut}, \ref{lem:cut2} and~\ref{lem:cut3} and Remark~\ref{rem:sharpnice}.
+\item[(h)] \texttt{constants.py} and \texttt{farcut\_constants.py}: the constants $A_s$, $\eta_*$, $C_*$, $\lambda_0$, $a_0$ and $b_0$ of Theorem~\ref{thm:2}, Remark~\ref{rem:lal} and Corollary~\ref{cor:allR}, and the ratios $\tau$ and $\lambda$ of Theorem~\ref{thm:dichotomy}, in logarithmic form. The values of $b_*(s)$ for $s>2$ quoted in \S\ref{subsec:main} were obtained by a grid search over $a$; they are lower bounds for the maxima.
 \end{enumerate}
 
 \subsection*{Acknowledgments}

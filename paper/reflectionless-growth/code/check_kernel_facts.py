@@ -1,5 +1,5 @@
 """Numerical sanity checks (evidence only, not proof) for the paper
-"Isolated clusters and gaps in reflectionless measures for Riesz transforms".
+"Power growth of reflectionless measures for Riesz transforms".
 
 C1  (K1): DK(z) = |z|^{-s-1}(I-(s+1) zz^T/|z|^2): finite-difference check, ||DK|| = s|z|^{-s-1} (s>=1).
 C2  (K2): D^2K(z)[h,h] formula (finite differences) and sup_{|h|=1}|D^2K[h,h]| = s(s+1)|z|^{-s-2} (s>=1).

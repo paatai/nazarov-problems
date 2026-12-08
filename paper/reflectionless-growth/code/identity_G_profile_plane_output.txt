@@ -1,0 +1,5 @@
+angular/disc formulas, relative errors: J3 -2.22e-16, K.y kernel -2.55e-15, disc potential -4.37e-12
+n= 120: main=721.4825793746 cross=-653.9275915489 main+cross=67.5549878258 rhs=67.3537357211  rel.diff=2.79e-04
+n= 240: main=721.4825793746 cross=-654.0280089607 main+cross=67.4545704139 rhs=67.3537357229  rel.diff=1.40e-04
+n= 400: main=721.4825793746 cross=-654.0682924422 main+cross=67.4142869324 rhs=67.3537357250  rel.diff=8.39e-05
+Richardson: cross_inf=-654.12871766 (c=24.170); main+cross_inf-rhs = 1.260e-04 (relative to main 1.75e-07)

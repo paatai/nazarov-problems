@@ -4,6 +4,7 @@
 \usepackage{enumitem}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
 \hypersetup{pdftitle={Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
 
 \numberwithin{equation}{section}
 \newtheorem{theorem}[equation]{Theorem}
@@ -55,7 +56,7 @@
 \keywords{last-passage percolation, self-avoiding paths, maximal paths, site percolation, multi-valued map principle, van den Berg--Kesten inequality}
 
 \begin{abstract}
-Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius proved that in directed last-passage percolation on $\Z^d$ with i.i.d.\ weights taking finitely many values, there are more than $2^{\delta n}$ maximal paths of length $n$ outside an event of probability at most $e^{-\delta n}$, and they wrote that the theorem very likely generalizes to self-avoiding paths. We do not prove this for any law of the weights; we prove a reduction and a weak form of it. Normalise the weights so that their smallest value is $0$ and their largest value is $1$, let $q$ be the probability of the value $1$, and let $\theta_d(q)$ be the probability that the origin lies in an infinite cluster of Bernoulli site percolation with parameter $q$. We show that the maximal weight $M_n$ of a self-avoiding path of $n$ steps from the origin satisfies $\Prob(M_n\le n+1-m)\le(1-\theta_d(q))^m$ for all $m$ and $n$; the proof applies the van den Berg--Kesten inequality to disjoint closed cutsets. Consequently, whenever $\theta_d(q)>0$, the exponential count for self-avoiding paths is equivalent to the corresponding statement for open self-avoiding paths in site percolation, and so depends on the law only through $q$. In dimension two and for every law with $q\ge0.99$ we show that there are more than $2^{t_n}$ maximal self-avoiding paths, with $t_n=c\sqrt n/\ln n$, outside an event of probability at most $e^{-3t_n}$, where $c$ is the gap between the two largest values. The main input is that, if the origin lies in the infinite cluster, there are at least $2^{n/100}$ open self-avoiding paths of $n$ steps from the origin, except with probability at most $e^{-n/400}$. We also record which steps of the directed proof transfer, explicit configurations in which its local surgery fails for self-avoiding paths, and a reduction of the remaining gap to counting near-longest open paths in large finite clusters. The exponential count remains open for every law of the weights.
+Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius proved that in directed last-passage percolation on $\Z^d$ with i.i.d.\ weights taking finitely many values, there are more than $2^{\delta n}$ maximal paths of length $n$ outside an event of probability at most $e^{-\delta n}$, and they wrote that the theorem very likely generalizes to self-avoiding paths. We do not prove this for any law of the weights; we prove a reduction and a weak form of it. Normalise the weights so that their smallest value is $0$ and their largest value is $1$, let $q$ be the probability of the value $1$, and let $\theta_d(q)$ be the probability that the origin lies in an infinite cluster of Bernoulli site percolation with parameter $q$. We show that the maximal weight $M_n$ of a self-avoiding path of $n$ steps from the origin satisfies $\Prob(M_n\le n+1-m)\le(1-\theta_d(q))^m$ for all $m$ and $n$; the proof applies the van den Berg--Kesten inequality to disjoint closed cutsets. Consequently, whenever $\theta_d(q)>0$, the exponential count for self-avoiding paths is equivalent to the corresponding statement for open self-avoiding paths in site percolation, and so depends on the law only through $q$. In dimension two and for every law with $q\ge0.99$ we show that there are more than $2^{t_n}$ maximal self-avoiding paths, with $t_n=c\sqrt n/\ln n$, outside an event of probability at most $e^{-3t_n}$, where $c$ is the gap between the two largest values. The main input is that, if the origin lies in the infinite cluster, there are at least $2^{n/100}$ open self-avoiding paths of $n$ steps from the origin, except with probability at most $e^{-n/400}$. We also record which steps of the directed proof transfer, explicit configurations in which its local surgery fails for self-avoiding paths, and a reduction of the remaining gap to counting open paths in large finite regions enclosed by closed sites. The exponential count remains open for every law of the weights.
 \end{abstract}
 
 \maketitle
@@ -158,12 +159,12 @@ The three theorems fit together as follows. Theorem~\ref{thm:A} is deduced from 
 Section~\ref{sec:transfer} records the parts of \cite{DKNPS} that transfer to self-avoiding paths with routine changes: maximal paths have a positive density of turns (Propositions~\ref{prop:S1}--\ref{prop:S2}, Corollary~\ref{cor:S3}), bifurcations produce exponentially many maximal paths (Lemma~\ref{lem:S4}), the counting lemma for local maps (Lemma~\ref{lem:S7}), and the reduction of nearly saturated paths to saturated ones (Lemma~\ref{lem:raise}, Corollary~\ref{cor:S8}). Section~\ref{sec:surgery} studies the local surgery of \cite{DKNPS} at a free turn: an explicit configuration shows that it can make the original maximal path non-maximal (Example~\ref{ex:E1}); a modified surgery keeps the useful properties (Lemma~\ref{lem:S10}) but creates new maximal paths that are not switches of old ones (Example~\ref{ex:E2}), and its success depends on a global condition that local hypotheses do not guarantee (Example~\ref{ex:H1}). Section~\ref{sec:obstructions} contains two obstructions: self-avoiding paths all of whose turns are blocked are exponentially numerous (Lemma~\ref{lem:combs}), and on the non-backtracking tree the conclusion of \QQ{} fails whenever $(2d-1)q<1$ (Proposition~\ref{prop:tree}), so that any proof must use the unit squares of $\Z^d$. Section~\ref{sec:gap} reduces \Sat{} in dimension two, $q\ge0.99$, to a statement about open paths inside large finite regions (Proposition~\ref{prop:B8}) and reports small exact enumerations in which two or three closed sites force a unique longest open path.
 
 \subsection{Related work and novelty}\label{subsec:related}
-In first-passage percolation, a minimisation problem without a constraint on the number of steps, Nakajima \cite{Nak19} proved that the number of optimal paths grows exponentially when the weight distribution has an atom, using the configuration-flipping argument of van den Berg and Kesten \cite{vdBK93}; Zhang \cite{Zha19} studies the number of optimal paths between two distant points on the square lattice and shows a phase transition between the subcritical and the critical case. For Bernoulli weights, the number $Z_N$ of self-avoiding paths of $N$ steps from the origin on the infinite cluster of supercritical percolation was studied by Lacoin \cite{Lac14a,Lac14b}: the quenched connective constant $\limsup_N Z_N^{1/N}$ is almost surely non-random, and it is strictly smaller than the annealed one, $\lim_N(\E Z_N)^{1/N}$, in the planar case \cite{Lac14a} and, in high dimensions, for parameters close to the critical point \cite{Lac14b}. For oriented percolation, Garet, Gou\'er\'e and Marchand \cite{GGM17} proved that the number of open paths of length $n$ satisfies $N_n^{1/n}\to\mu>0$ almost surely on the percolation event, and Fukushima and Junk \cite{FJ22} showed that the free energy of the directed polymer in a Bernoulli environment converges to this growth rate in the zero-temperature limit, with rates of convergence that are uniform in the temperature. These works concern growth rates, or the first-passage problem; as far as we can tell, none gives a lower-tail bound for the number of open self-avoiding paths of the type of Theorem~\ref{thm:C} or \Sat{}, and none treats maximal self-avoiding paths for general weights. A companion paper \cite{Iva26} treats the other extension proposed in \cite{DKNPS}, to countable sets $\Theta$ and unbounded weights, for directed paths.
+In first-passage percolation, a minimisation problem without a constraint on the number of steps, Nakajima \cite{Nak19} proved that the number of optimal paths grows exponentially when the weight distribution has an atom, using the configuration-flipping argument of van den Berg and Kesten \cite{vdBK93}; Zhang \cite{Zha19} studies the number of optimal paths between two distant points on the square lattice and shows a phase transition between the subcritical and the critical case. For Bernoulli weights, the number $Z_N$ of self-avoiding paths of $N$ steps from the origin on the infinite cluster of supercritical percolation was studied by Lacoin \cite{Lac14a,Lac14b}: the quenched connective constant $\limsup_N Z_N^{1/N}$ is almost surely non-random, and it is strictly smaller than the annealed one, $\lim_N(\E Z_N)^{1/N}$, in the planar case \cite{Lac14a} and, in high dimensions, for parameters close to the critical point \cite{Lac14b}. For oriented percolation, Garet, Gou\'er\'e and Marchand \cite{GGM17} proved that the number of open paths of length $n$ satisfies $N_n^{1/n}\to\mu>0$ almost surely on the percolation event, and Fukushima and Junk \cite{FJ22} showed that the free energy of the directed polymer in a Bernoulli environment converges to this growth rate in the zero-temperature limit; their proof is based on rates of convergence that hold uniformly in the temperature. These works concern growth rates, or the first-passage problem; as far as we can tell, none gives a lower-tail bound for the number of open self-avoiding paths of the type of Theorem~\ref{thm:C} or \Sat{}, and none treats maximal self-avoiding paths for general weights. A companion paper \cite{Iva26} treats the other extension proposed in \cite{DKNPS}, to countable sets $\Theta$ and unbounded weights, for directed paths.
 
 The results of Section~\ref{sec:transfer} are routine transfers of \cite{DKNPS}. Theorem~\ref{thm:B}(a) is proved with the van den Berg--Kesten inequality \cite{BK85} applied to disjoint closed cutsets, a standard device; its combination with the transfer of \cite[Lemma~10]{DKNPS} gives Theorem~\ref{thm:B}(b). Theorems~\ref{thm:A} and~\ref{thm:C}, the surgery lemmas and examples of Section~\ref{sec:surgery}, and the obstructions of Section~\ref{sec:obstructions} are new as far as we can tell, but each of them is modest.
 
 \subsection{Scope}\label{subsec:scope}
-Question~\ref{q:Q1} remains open for every law $\nu$: for no $d\ge2$ and no non-degenerate law with finite support do we prove that there are $2^{\delta n}$ maximal self-avoiding paths outside an event of probability $e^{-\delta n}$. What we prove is (i) a reduction: when the top weight percolates, \QQ{} is equivalent to the percolation statement \Sat{}, which depends on the law only through $q$ (Theorem~\ref{thm:B}); (ii) a weak form of \QQ{} in dimension two for $q\ge0.99$, with $2^{c_\Theta\sqrt n/\ln n}$ maximal paths and failure probability $e^{-3c_\Theta\sqrt n/\ln n}$ (Theorem~\ref{thm:A}), based on \Sat{} on the infinite cluster and \Sat{} with the rate $e^{-2\sqrt n}$ (Theorem~\ref{thm:C}); (iii) transfers of parts of \cite{DKNPS}, examples, and obstructions to other parts. \Sat{} itself is proved only in the elementary regime $(2d-1)q<1$ (Remark~\ref{rem:subcritical}), where $\theta_d(q)=0$ and Theorem~\ref{thm:B}(b) does not apply; it is open for every $q>p_c^{\mathrm{site}}(\Z^d)$. All results concern the point-to-anywhere problem; we do not consider maximal self-avoiding paths with a prescribed endpoint.
+Question~\ref{q:Q1} remains open for every law $\nu$: for no $d\ge2$ and no non-degenerate law with finite support do we prove that there are $2^{\delta n}$ maximal self-avoiding paths outside an event of probability $e^{-\delta n}$. What we prove is (i) a reduction: when the top weight percolates, \QQ{} is equivalent to the percolation statement \Sat{}, which depends on the law only through $q$ (Theorem~\ref{thm:B}); (ii) a weak form of \QQ{} in dimension two for $q\ge0.99$, with $2^{c_\Theta\sqrt n/\ln n}$ maximal paths and failure probability $e^{-3c_\Theta\sqrt n/\ln n}$ (Theorem~\ref{thm:A}), based on \Sat{} on the infinite cluster and \Sat{} with the rate $e^{-2\sqrt n}$ (Theorem~\ref{thm:C}); (iii) transfers of parts of \cite{DKNPS}, examples, and obstructions to other parts. \Sat{} itself holds for $q<p_c^{\mathrm{site}}(\Z^d)$ (Remark~\ref{rem:subcritical}), where $\theta_d(q)=0$ and Theorem~\ref{thm:B}(b) does not apply; it is open for every $q>p_c^{\mathrm{site}}(\Z^d)$. All results concern the point-to-anywhere problem; we do not consider maximal self-avoiding paths with a prescribed endpoint.
 
 \subsection{Organisation}
 Section~\ref{sec:prelim} collects notation and tools. Section~\ref{sec:transfer} contains the transfers from \cite{DKNPS}, Section~\ref{sec:thmB} the proof of Theorem~\ref{thm:B}, Section~\ref{sec:thmC} the proof of Theorem~\ref{thm:C}, and Section~\ref{sec:thmA} the proof of Theorem~\ref{thm:A}. Sections~\ref{sec:surgery}--\ref{sec:gap} contain the supporting results described above, and Section~\ref{sec:open} lists open questions.
@@ -207,11 +208,11 @@ Let $\cT(\omega'):=\{F\in\cF:\ F\in\cS(\omega)\text{ and }T(\omega,F)=\omega'\te
 
 \begin{proof}
 We have
-\[
-\Prob(\cE)=\sum_{\omega\in\cE}\sum_{F\in\cS(\omega)}\frac{\Prob(\omega)}{|\cS(\omega)|}
-\le\frac{1}{\min|\cS|}\sum_{\omega'\in\cE'}\sum_{F\in\cT(\omega')}\Prob\big(\{\omega\in\cE:F\in\cS(\omega),\,T(\omega,F)=\omega'\}\big)
-\le\frac{1}{\eps\min|\cS|}\sum_{\omega'\in\cE'}|\cT(\omega')|\,\Prob(\omega'),
-\]
+\begin{align*}
+\Prob(\cE)&=\sum_{\omega\in\cE}\sum_{F\in\cS(\omega)}\frac{\Prob(\omega)}{|\cS(\omega)|}
+\le\frac{1}{\min|\cS|}\sum_{\omega'\in\cE'}\sum_{F\in\cT(\omega')}\Prob\big(\{\omega\in\cE:F\in\cS(\omega),\,T(\omega,F)=\omega'\}\big)\\
+&\le\frac{1}{\eps\min|\cS|}\sum_{\omega'\in\cE'}|\cT(\omega')|\,\Prob(\omega'),
+\end{align*}
 which gives \eqref{eq:principle}.
 \end{proof}
 
@@ -306,7 +307,9 @@ Fix $\pi\in\SAW_n$. For $n\ge2/(\mu-\E\omega_0)$ we have $\mu n-(n+1)\E\omega_0\
 
 \begin{corollary}\label{cor:S3}
 There is $\kappa_0>0$ such that for all sufficiently large $n$,
-$\Prob\big(\exists\,\pi\in\Pimax\text{ with fewer than }\kappa_0 n\text{ turns}\big)\le e^{-\kappa_0 n}$.
+\[
+\Prob\big(\exists\,\pi\in\Pimax\text{ with fewer than }\kappa_0 n\text{ turns}\big)\le e^{-\kappa_0 n}.
+\]
 \end{corollary}
 
 \begin{proof}
@@ -445,7 +448,7 @@ Combine Theorem~\ref{thm:Ba} with Lemma~\ref{lem:theta2}.
 \end{proof}
 
 \begin{remark}\label{rem:subcritical}
-If $(2d-1)q<1$, then \Sat{} holds for $q$ for an elementary reason: there are at most $2d(2d-1)^{n-1}$ paths in $\SAW_n$, so $\Prob(N_n\ge1)\le2d(2d-1)^{n-1}q^{n+1}$, which decays exponentially. In this regime $\theta_d(q)=0$, so Theorem~\ref{thm:B}(b) does not apply, and \QQ{} remains open there as well.
+If $(2d-1)q<1$, then \Sat{} holds for $q$ for an elementary reason: there are at most $2d(2d-1)^{n-1}$ paths in $\SAW_n$, so $\Prob(N_n\ge1)\le2d(2d-1)^{n-1}q^{n+1}$, which decays exponentially. More generally, \Sat{} holds for every $q<p_c^{\mathrm{site}}(\Z^d)$, since $\Prob(N_n\ge1)\le\Prob(|C(0)|\ge n+1)$ and the size of a subcritical cluster has an exponential tail \cite{AV08}. In this regime $\theta_d(q)=0$, so Theorem~\ref{thm:B}(b) does not apply, and \QQ{} remains open there as well.
 \end{remark}
 
 \section{Proof of Theorem~\ref{thm:C}}\label{sec:thmC}
@@ -700,7 +703,11 @@ The difference $b-a$ is even, and $b-a=2$ would make $\sigma_{a+1}$ a common nei
 \end{proof}
 
 \begin{remark}\label{rem:F3}
-In Example~\ref{ex:E2}, Lemma~\ref{lem:reservoir} applies to $\sigma$ with $\gamma=(2,0),(2,-1),(3,-1),(4,-1),(4,0),(4,1),(3,1)$, $s=2$ and $\xi=(3,4),(3,5),(3,6),(3,7)$, and gives $\tilde\sigma=\pi$. It does not explain the other $15$ paths of class (f) of Example~\ref{ex:E2}: each of them passes through $y^*$, and the subpath between its visits to $\pi_2$ and $\pi_4$ contains $y^*$ and sites of $\pi$ in its interior. Thus adding the maps $\Psi_{u,\gamma}$, whose number is bounded independently of $n$, to the switches in (L2) explains the detour competitor $\sigma$, but not the paths of class (f) that cross $V$ in other ways, nor competitors whose endpoint admits no continuation $\xi$.
+In Example~\ref{ex:E2}, Lemma~\ref{lem:reservoir} applies to $\sigma$ with $s=2$,
+\[
+\gamma=(2,0),(2,-1),(3,-1),(4,-1),(4,0),(4,1),(3,1)\qquad\text{and}\qquad\xi=(3,4),(3,5),(3,6),(3,7),
+\]
+and gives $\tilde\sigma=\pi$. It does not explain the other $15$ paths of class (f) of Example~\ref{ex:E2}: each of them passes through $y^*$, and the subpath between its visits to $\pi_2$ and $\pi_4$ contains $y^*$ and sites of $\pi$ in its interior. Thus adding the maps $\Psi_{u,\gamma}$, whose number is bounded independently of $n$, to the switches in (L2) explains the detour competitor $\sigma$, but not the paths of class (f) that cross $V$ in other ways, nor competitors whose endpoint admits no continuation $\xi$.
 \end{remark}
 
 \begin{example}\label{ex:H1}
@@ -714,6 +721,231 @@ The condition $g\ge\omega_y$ does not imply $\pi\in\Pimax(\omega')$, even when $
 By Lemma~\ref{lem:S10}(a), $W'_\sigma-W'_\pi=\omega_y=1$ for $\omega'=\Phi^N(\omega)$, so $\pi\notin\Pimax(\omega')$. Here the second maximal path $\sigma$ shares the part of the corridor that carries the deficit $g$ and leaves $V$ without visiting $y$; after the surgery it receives the bonus $g$ and does not pay $\omega_y$. For $a=3$ and $R=2,3,4$ (with $n=8,10,12$) this was confirmed by exhaustive enumeration (\texttt{code/surgery\_h1/check\_E1\_E2\_H1.py}). In particular, an attempt to complete the argument of \cite{DKNPS} for self-avoiding paths by assuming that $\Phi^N$, applied at free turns with $g\ge\omega_y$ at which $\pi\cap V$ is a single strand, keeps $\pi$ maximal, fails already for a single turn.
 \end{example}
 
-%%SECTION8%%
+\section{Obstructions}\label{sec:obstructions}
+
+\subsection{Paths all of whose turns are blocked}
+For $m\ge1$ and integers $a_1,\dots,a_m\ge1$, let $\kappa(a)$ be the path from $0$ in $\Z^2$ that makes $a_1$ steps $+e_2$, one step $+e_1$, $a_2$ steps $-e_2$, one step $+e_1$, $a_3$ steps $+e_2$, and so on, alternating the direction of the vertical runs, and that ends after the $m$-th vertical run. It has $n=a_1+\dots+a_m+m-1$ steps.
+
+\begin{lemma}\label{lem:combs}
+Every $\kappa(a)$ is self-avoiding, and every turn of $\kappa(a)$ is blocked. For every $n\ge1$, the number of sequences $a$ for which $\kappa(a)$ has $n$ steps is the Fibonacci number $F_n$ \textup{(}$F_1=F_2=1$\textup{)}, and $F_n\ge\varphi^{n-2}$ with $\varphi:=(1+\sqrt5)/2$.
+\end{lemma}
+
+\begin{proof}
+The $i$-th vertical run, together with the site at which it starts, lies in the column $\{x_1=i-1\}$ and is monotone, so $\kappa(a)$ is self-avoiding. Since every $a_i\ge1$, each horizontal step is preceded and followed by a vertical step, and the turns of $\kappa(a)$ are exactly the two endpoints of the horizontal steps. Let the $i$-th run have direction $v\in\{\pm e_2\}$ and end at $t$; the next step goes to $t':=t+e_1$, and the $(i+1)$-st run starts there with direction $-v$. At the turn $t$ the fourth corner is $(t-v)+t'-t=t'-v$, the site reached by the first step of the $(i+1)$-st run, which exists because $a_{i+1}\ge1$. At the turn $t'$ it is $t+(t'-v)-t'=t-v$, the site of $\kappa(a)$ preceding $t$. Both lie on $\kappa(a)$. For the count, encode $\kappa(a)$ by the word $V^{a_1}HV^{a_2}H\cdots HV^{a_m}$ in the letters $V$ (vertical step) and $H$ (horizontal step). This is a bijection onto the words of length $n$ that begin and end with $V$ and contain no factor $HH$. If $G_n$ denotes their number, then $G_1=G_2=1$, and for $n\ge3$ such a word ends either with $VV$ or with $HV$; deleting the last letter, respectively the last two letters, gives a bijection with the words counted by $G_{n-1}$ and $G_{n-2}$. So $G_n=F_n$, and $F_n\ge\varphi^{n-2}$ follows by induction from $\varphi^2=\varphi+1$.
+\end{proof}
+
+\begin{remark}\label{rem:combs}
+Let $S_k$ be a sum of $k$ independent copies of $\omega_0$ and let $I$ be the Cram\'er rate function of $\nu$ \cite[Section~2.2]{DZ98}. For $\mu\in(\E\omega_0,1)$, Cram\'er's theorem gives
+\[
+\E\,\#\{a:\ \kappa(a)\text{ has $n$ steps and }W_{\kappa(a)}\ge\mu n\}=F_n\,\Prob(S_{n+1}\ge\mu n)=e^{n(\ln\varphi-I(\mu))+o(n)}.
+\]
+So a union bound over self-avoiding paths that uses only the information $W_\pi\ge\mu n$ cannot exclude maximal paths all of whose turns are blocked unless $I(\mu)>\ln\varphi\approx0.4812$. For the Bernoulli law with $q=\frac12$, Proposition~\ref{prop:S1} gives $\mu=\frac{17}{32}$, and $I(\mu)=\ln2-H(\mu)$, with $H$ the binary entropy in natural units, is smaller than $\ln\varphi$ for every $\mu<0.94537$.
+\end{remark}
+
+\subsection{The non-backtracking tree}
+Let $\mathbb T$ be the rooted tree in which the root has $2d$ children and every other vertex has $b:=2d-1$ children; paths of $n$ steps from the root in $\mathbb T$ correspond to non-backtracking paths of $n$ steps from $0$ in $\Z^d$. Put i.i.d.\ weights with law $\nu$ on the vertices of $\mathbb T$, let $W(v)$ be the sum of the weights on the geodesic from the root to $v$ (with $n+1$ vertices if $v$ has depth $n$), $M_n^{\mathbb T}:=\max_{|v|=n}W(v)$, and $\Pimax^{\mathbb T,(n)}:=\{v:\ |v|=n,\ W(v)=M_n^{\mathbb T}\}$.
+
+\begin{proposition}\label{prop:tree}
+If $(2d-1)q<1$, then $\Prob\big(|\Pimax^{\mathbb T,(n)}|>2^{\delta n}\big)\to0$ as $n\to\infty$, for every $\delta>0$.
+\end{proposition}
+
+\begin{proof}
+Let $\Lambda(\theta):=\ln\E e^{\theta\omega_0}$ and $I(x):=\sup_{\theta\in\R}(\theta x-\Lambda(\theta))$, and let $S_k$ be as in Remark~\ref{rem:combs}. We use three standard facts \cite[Section~2.2]{DZ98}: (LD1) for $x\ge\E\omega_0$ and $k\ge1$, $\Prob(S_k\ge kx)\le e^{-kI(x)}$ (Chernoff); (LD2) for $x\in[\E\omega_0,1)$, $\liminf_k\frac1k\ln\Prob(S_k\ge kx)\ge-I(x)$ (Cram\'er); (LD3) $I(\E\omega_0)=0$, $I(1)=\ln(1/q)$, and $I$ is finite, continuous and strictly increasing on $[\E\omega_0,1]$.
+
+Fix $\delta>0$. Since $I(\E\omega_0)=0<\ln b<\ln(1/q)=I(1)$, there is a unique $\gamma\in(\E\omega_0,1)$ with $I(\gamma)=\ln b$. Choose $\eps\in(0,(\gamma-\E\omega_0)/2)$ with $I(\gamma)-I(\gamma-2\eps)\le(\delta\ln2)/2$.
+
+\emph{Upper bound.} Let $X_n:=\#\{v:\ |v|=n,\ W(v)\ge(\gamma-\eps)n\}$. For $|v|=n$, $W(v)$ minus the weight of the root is a sum of $n$ independent copies of $\omega_0$, and the weight of the root is at most $1$; so for $n\ge1/\eps$, (LD1) gives $\Prob(W(v)\ge(\gamma-\eps)n)\le e^{-nI(\gamma-2\eps)}$. There are $2db^{n-1}$ vertices of depth $n$, so $\E X_n\le(2d/b)\,e^{n(\ln b-I(\gamma-2\eps))}\le(2d/b)\,2^{\delta n/2}$. On $\{M_n^{\mathbb T}\ge(\gamma-\eps)n\}$ every maximal vertex is counted by $X_n$, so by Markov's inequality
+\[
+\Prob\big(|\Pimax^{\mathbb T,(n)}|>2^{\delta n}\big)\le\Prob\big(M_n^{\mathbb T}<(\gamma-\eps)n\big)+(2d/b)\,2^{-\delta n/2}.
+\]
+
+\emph{Lower bound.} Let $a:=\gamma-\eps/2$. By (LD2) and $I(a)<I(\gamma)=\ln b$, there is $L\ge1$ with $m_L:=b^L\Prob(S_L\ge aL)>1$. For a vertex $u$ other than the root, call a descendant $w$ of $u$ at distance $L$ from $u$ \emph{good for $u$} if the sum of the weights of the $L$ vertices of the geodesic from $u$ to $w$ other than $u$ is at least $aL$. Fix $j\ge1$ and a vertex $v$ of depth $j$, and let $Z_0:=\{v\}$ and $Z_{i+1}$ be the set of vertices that are good for some $u\in Z_i$. The numbers of good vertices for distinct $u$ depend on disjoint sets of weights, below the levels used before, so $(|Z_i|)_{i\ge0}$ is a Galton--Watson process with offspring mean $m_L>1$ and offspring bounded by $b^L$; it survives forever with some probability $\rho_L>0$ \cite[Chapter~I]{AN72}. On survival, for every $i$ some $w\in Z_i$ has depth $j+iL$ and $W(w)\ge iaL$. For $n\ge j+L$ write $n=j+iL+r$ with $0\le r<L$, and extend such a $w$ to a vertex of depth $n$; since the weights are nonnegative, $M_n^{\mathbb T}\ge iaL\ge a(n-j-L)$, which is at least $(\gamma-\eps)n$ when $n\ge2a(j+L)/\eps$. The $2db^{j-1}$ vertices of depth $j$ give independent processes, so $\Prob(M_n^{\mathbb T}<(\gamma-\eps)n)\le(1-\rho_L)^{2db^{j-1}}$ for $n\ge2a(j+L)/\eps$. Letting $n\to\infty$ and then $j\to\infty$ proves the proposition.
+\end{proof}
+
+\begin{remark}\label{rem:tree}
+Proposition~\ref{prop:tree} is a statement about $\mathbb T$, not about $\Z^d$; it concerns a class of arguments. An argument that uses only the number of paths of each length and the independence of the weights along a path, and never the unit squares of $\Z^d$, applies verbatim on $\mathbb T$, where the conclusion of \QQ{} fails when $(2d-1)q<1$. So a proof of \QQ{} for such laws must use the unit squares of $\Z^d$, as switches and bifurcations do; by Lemma~\ref{lem:combs}, these are not available at every turn.
+\end{remark}
+
+\subsection{Where the directed proof uses directedness}
+We list the places where the proof of \cite[Theorems~1--2]{DKNPS} uses that paths are directed.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item By \cite[Corollary~5]{DKNPS} and its transfer, Corollary~\ref{cor:S3}, maximal paths have a positive density of turns, and every turn of a directed path is free. A turn of a self-avoiding path can be blocked, and by Lemma~\ref{lem:combs} there are exponentially many paths all of whose turns are blocked; so Corollary~\ref{cor:S3} does not by itself produce free turns.
+\item The proof of \cite[Lemma~8]{DKNPS} uses that $k$ bifurcations of a maximal directed path produce at least $2^{k/2}$ maximal paths. For self-avoiding paths, switches at different turns can interfere, and Lemma~\ref{lem:S4} gives $2^{\lceil k/(2d+1)\rceil}$.
+\item In the proof of \cite[Lemma~9]{DKNPS} the weight of $y^*$ is raised to $1$ and the neighbours of $y^*$ off $\pi$ (the \emph{shield} of $y$) are lowered to $0$. For a directed path, the only neighbours of $y^*$ on $\pi$ are $\pi_{k-1}$ and $\pi_{k+1}$, so a maximal path of the new configuration through $y^*$ passes through $\pi_{k-1},y^*,\pi_{k+1}$. For a self-avoiding path $y^*$ may have further neighbours on $\pi$, and the excursion $\{y^*\}$ may then join $\pi_{k-1}$ or $\pi_{k+1}$ to a distant site of $\pi$. In the saturated case we use the local moves of Section~\ref{sec:thmC} instead.
+\item The proof of \cite[Lemma~12]{DKNPS} cuts $\Z^d_+$ into the slabs $\{(j-1)r\le\|y\|<jr\}$ and uses that a directed path crosses each slab once, between two of its sites, so that events for different slabs depend on disjoint sets of weights. A self-avoiding path can re-enter a slab any number of times, and this product structure is not available. This is also the step for which \cite{DKNPS} use point-to-point paths (see the remark following \cite[Lemma~12]{DKNPS}).
+\item In Claim~2 of the proof of \cite[Theorem~2]{DKNPS}, an excursion of a competing path away from $\pi$ is replaced by the corresponding piece of $\pi$; for directed paths both have the same length, so the result is again a directed path to the same endpoint. For self-avoiding paths of $n$ steps the two pieces can have different lengths. Example~\ref{ex:E1} shows that the surgery can then destroy the maximality of $\pi$, and Example~\ref{ex:E2} shows that the modified surgery $\Phi^N$ can create maximal paths that violate item~2 of \cite[Definition~7]{DKNPS}.
+\end{enumerate}
+
+\section{The remaining gap in dimension two}\label{sec:gap}
+
+In this section $d=2$, $q\in[0.99,1)$, $p=1-q$ and $\lambda=8ep<0.21747$. By Theorem~\ref{thm:C}(a), \Sat{} can fail only on the event that $0$ lies in a finite open cluster with at least $n+1$ sites. For a finite set $I\subset\Z^2$ with $0\in I$, let $N_n^I$ be the number of open paths in $\SAW_n$ all of whose sites lie in $I$; it depends only on the weights in $I$. For a set $\Gamma\subset\Z^2\setminus\{0\}$ let $I(\Gamma)$ be the connected component of $0$ in $\Z^2\setminus\Gamma$. Consider the following statements.
+\begin{itemize}
+\item[(Conf)] There is $\delta>0$ such that $\Prob(1\le N_n\le2^{\delta n},\ |C(0)|<\infty)\le e^{-\delta n}$ for all sufficiently large $n$.
+\item[(Fin)] There are $\delta_F>0$ and $n_F$ such that $\Prob(1\le N_n^I\le2^{\delta_Fn})\le e^{-\delta_Fn}$ for all $n\ge n_F$ and all finite $I\subset\Z^2$ with $0\in I$.
+\item[(Fat)] There are $\delta,\eta>0$ and $n_0$ such that $\Prob(1\le N_n^{I(\Gamma)}\le2^{\delta n})\le e^{-\delta n}$ for all $n\ge n_0$ and all $*$-connected $\Gamma\subset\Z^2\setminus\{0\}$ with $I(\Gamma)$ finite and $2\sqrt{n+1}\le|\Gamma|\le\eta n$.
+\end{itemize}
+
+\begin{proposition}\label{prop:B8}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \Sat{} holds for $q$ if and only if \textup{(Conf)} holds; if \textup{(Conf)} holds with $\delta$, then \Sat{} holds with $\delta_1=\min(\delta,1/400)/2$.
+\item \textup{(Fin)} implies \textup{(Conf)} with $\delta=\delta_F$.
+\item \textup{(Fat)} implies \textup{(Conf)} with $\min(\delta,\eta)/2$ in place of $\delta$, and hence \Sat{} with $\delta_1=\min(\delta,\eta,1/200)/4$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) \Sat{} with $\delta_1$ implies (Conf) with $\delta=\delta_1$. Conversely, let $\delta_1:=\min(\delta,1/400)/2$. Since $\delta_1<1/100$ and $\delta_1\le\delta$,
+\[
+\{1\le N_n\le2^{\delta_1n}\}\subset\{|C(0)|=\infty,\ N_n<2^{n/100}\}\cup\{1\le N_n\le2^{\delta n},\ |C(0)|<\infty\},
+\]
+so by Theorem~\ref{thm:C}(a) and (Conf), $\Prob(1\le N_n\le2^{\delta_1n})\le e^{-n/400}+e^{-\delta n}\le2e^{-2\delta_1n}\le e^{-\delta_1n}$ for large $n$.
+
+(b) Let $n\ge n_F$. On $\{N_n\ge1,\ |C(0)|<\infty\}$ the cluster $C(0)$ is finite, connected, contains $0$ and has at least $n+1$ sites. By Lemma~\ref{lem:outer}, $\Gamma_0:=\partial^{\mathrm{out}}C(0)$ consists of closed sites, is $*$-connected, $I(\Gamma_0)$ is finite and contains $C(0)$, $|\Gamma_0|\ge2\sqrt{n+1}$, and $\Gamma_0$ is a $*$-connected set of some size $\ell\ge4$ containing a site $(-j,0)$ with $1\le j\le\ell-2$. Fix a possible value $\Gamma$ of $\Gamma_0$. On $\{\Gamma_0=\Gamma\}$ every open path from $0$ lies in $C(0)\subset I(\Gamma)$, so $N_n=N_n^{I(\Gamma)}$, and all sites of $\Gamma$ are closed. Since $N_n^{I(\Gamma)}$ depends only on the weights in $I(\Gamma)$, which is disjoint from $\Gamma$,
+\[
+\Prob\big(\Gamma_0=\Gamma,\ 1\le N_n\le2^{\delta_Fn}\big)\le p^{|\Gamma|}\,\Prob\big(1\le N_n^{I(\Gamma)}\le2^{\delta_Fn}\big)\le p^{|\Gamma|}e^{-\delta_Fn}.
+\]
+There are at most $(\ell-2)a(\ell)$ possible values of $\Gamma_0$ of size $\ell$, and $a(\ell)p^\ell\le\lambda^\ell/8$ by Lemma~\ref{lem:animals}; so
+\[
+\sum_\Gamma p^{|\Gamma|}\le\frac18\sum_{\ell\ge4}(\ell-2)\lambda^\ell=\frac{\lambda^4}8\Big(\frac2{1-\lambda}+\frac\lambda{(1-\lambda)^2}\Big)\le0.00082,
+\]
+and $\Prob(1\le N_n\le2^{\delta_Fn},\ |C(0)|<\infty)\le e^{-\delta_Fn}$.
+
+(c) Decompose as in (b). Since $0\in C(0)$, $\Gamma_0\subset\Z^2\setminus\{0\}$, and $|\Gamma_0|\ge2\sqrt{n+1}$; so the values $\Gamma$ with $|\Gamma|\le\eta n$ contribute at most $0.00082\,e^{-\delta n}$, by (Fat). The values with $|\Gamma|>\eta n$ contribute at most $\sum_{\ell>\eta n}\ell\lambda^\ell\le e^{-\eta n}$ for large $n$, as in Corollary~\ref{cor:finite}, because $\ln(1/\lambda)>1.5$. So $\Prob(1\le N_n\le2^{\delta n},\ |C(0)|<\infty)\le e^{-\delta n}+e^{-\eta n}\le e^{-\min(\delta,\eta)n/2}$ for large $n$, which gives (Conf) with $\min(\delta,\eta)/2\le\delta$ in place of $\delta$. The last claim follows from (a).
+\end{proof}
+
+\begin{remark}\label{rem:fin}
+Two simple regions show what (Fin) can and cannot give. If the subgraph of $\Z^2$ induced by $I$ is a tree, then a path in $\SAW_n$ inside $I$ is determined by its endpoint, so $N_n^I\le(2n+1)^2$ and $\Prob(N_n^I\ge1)\le(2n+1)^2q^{n+1}$; thus the bound in (Fin) holds for such $I$, for every $\delta_F<\ln(1/q)$ and $n$ large. If $I=\{0,e_1,\dots,ne_1\}$, then $N_n^I\in\{0,1\}$ and $\Prob(N_n^I=1)=q^{n+1}$; so (Fin) can hold only with $\delta_F\le\ln(1/q)$, which is at most $0.0101$ for $q\ge0.99$.
+\end{remark}
+
+\subsection{Slack}
+For a finite $I\ni0$ let $L^I$ be the largest number of steps of an open self-avoiding path from $0$ with all sites in $I$ (and $L^I:=-1$ if $0$ is closed), so that $N_n^I\ge1$ if and only if $L^I\ge n$. If $L^I\ge n+\eps n$, Lemma~\ref{lem:uturn} turns linearly many well-separated U-turns among the first $n$ steps of a longest open path in $I$ into exponentially many open paths of $n$ steps; to use this for (Fat) one would have to produce such paths, except with probability $e^{-\delta n}$, and we have not done so. The case of small slack is the core of the problem:
+\begin{itemize}
+\item[(NM)] There are $\delta,\eps,\eta>0$ such that for all sufficiently large $n$ and all $\Gamma$ as in (Fat),
+\[
+\Prob\big(N_n^{I(\Gamma)}\le2^{\delta n},\ n\le L^{I(\Gamma)}<n+\eps n\big)\le e^{-\delta n}.
+\]
+\end{itemize}
+This is a statement about the number of near-longest open paths from a fixed site in a large region whose closed sites have density at most $0.01$. We do not know how to prove it. A proof has to select good near-longest paths: in a box without closed sites, the path that traverses the rows alternately from left to right and from right to left visits every site of the box, so it admits no switch and no bump inside the box, and its only U-turns are the $m-1$ changes of row in an $m\times m$ box.
+
+\subsection{Exact enumerations}
+The following computations are evidence only. For the box $\{0,\dots,m-1\}^2$, a source $s$ in it and a set $H$ of $h$ closed sites (\emph{holes}) in the box other than $s$, let $L_{\max}$ be the largest number of steps of a self-avoiding path from $s$ in the box minus $H$, and let $N_{L_{\max}}$ be the number of such paths with $L_{\max}$ steps. Table~\ref{tab:enum} lists the minimum of $N_{L_{\max}}$ over all $H$ with $|H|=h$ and $L_{\max}\ge8$; for $h=0$ it is the number of Hamiltonian paths of the box starting at $s$. The values were computed by an exact enumeration with pruning (\texttt{code/enumeration/nham.c}, \texttt{code/enumeration/run\_all.sh}) and rechecked by an unpruned depth-first enumeration (\texttt{code/enumeration/recheck/}).
+
+\begin{table}[ht]
+\caption{Minimum of $N_{L_{\max}}$ over all sets of $h$ holes with $L_{\max}\ge8$.}\label{tab:enum}
+\begin{tabular}{lrrrr}
+\hline
+box, source & $h=0$ & $h=1$ & $h=2$ & $h=3$\\
+\hline
+$5\times5$, $(0,0)$ & $824$ & $40$ & $1$ & $1$\\
+$5\times5$, $(2,2)$ & $456$ & $90$ & $4$ & $1$\\
+$6\times6$, $(0,0)$ & $22144$ & $590$ & $40$ & $1$\\
+$6\times6$, $(2,2)$ & $12088$ & $396$ & $36$ & $1$\\
+$7\times7$, $(0,0)$ & $1510446$ & $24648$ & & \\
+\hline
+\end{tabular}
+\end{table}
+
+Two or three holes can thus force a unique longest path. For the $5\times5$ box with source $(0,0)$ and holes $(2,0),(1,4)$ we get $L_{\max}=22$, one less than the number of sites of the cluster of the source, and $N_{22},N_{21},N_{20}=1,14,140$: the site $(0,4)$ has only one neighbour in the region, so it must be the last site, and the constraints propagate through sites with two neighbours. For the $6\times6$ box, the source $(0,0)$ with holes $(2,0),(2,3),(5,4)$, and the source $(2,2)$ with holes $(0,2),(5,2),(1,0)$, give $L_{\max}=32$ and $N_{32}=1$. In the ladder $\{0,\dots,L-1\}\times\{0,1\}$ with source $(0,0)$ and no holes, $N_{L_{\max}}=L$ for $L=4,8,12$, with $N_{L_{\max}-1}=7,29,67$ and $N_{L_{\max}-2}=10,70,242$; regions of width two are rigid, and (Fat) excludes them through the condition $|\Gamma|\le\eta n$. On the other hand, at a fixed number of holes the minimum in Table~\ref{tab:enum} grows with the box. Boxes this small say nothing about exponentially small probabilities.
+
+\section{Open questions}\label{sec:open}
+
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item Question~\ref{q:Q1} is open for all $\nu$ and $d\ge2$; by Theorem~\ref{thm:B} it is equivalent to \Sat{} if $\theta_d(q)>0$.
+\item \Sat{} is open for every $q>p_c^{\mathrm{site}}(\Z^d)$ and every $d\ge2$; for $q<p_c^{\mathrm{site}}(\Z^d)$ it holds (Remark~\ref{rem:subcritical}). In dimension two and for $q\ge0.99$ it is equivalent to (Conf), and it would follow from (Fat) (Proposition~\ref{prop:B8}); the core case is (NM).
+\item Can the rate $e^{-2\sqrt n}$ in Theorem~\ref{thm:C}(c) be improved to an exponential rate? This is \Sat{} for $q\ge0.99$, and it would give \QQ{} for every law with $q\ge0.99$ in dimension two.
+\item We have not considered maximal self-avoiding paths with a prescribed endpoint.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{DKNPS}
+
+\bibitem[AV08]{AV08}
+T.~Antunovi\'c and I.~Veseli\'c,
+\emph{Sharpness of the phase transition and exponential decay of the subcritical cluster size for percolation on quasi-transitive graphs},
+J. Stat. Phys. \textbf{130} (2008), no.~5, 983--1009.
+
+\bibitem[AN72]{AN72}
+K.~B. Athreya and P.~E. Ney,
+\emph{Branching Processes},
+Grundlehren Math. Wiss. 196, Springer-Verlag, Berlin, 1972.
+
+\bibitem[BK85]{BK85}
+J.~van den Berg and H.~Kesten,
+\emph{Inequalities with applications to percolation and reliability},
+J. Appl. Probab. \textbf{22} (1985), no.~3, 556--569.
+
+\bibitem[BK93]{vdBK93}
+J.~van den Berg and H.~Kesten,
+\emph{Inequalities for the time constant in first-passage percolation},
+Ann. Appl. Probab. \textbf{3} (1993), no.~1, 56--80.
+
+\bibitem[DZ98]{DZ98}
+A.~Dembo and O.~Zeitouni,
+\emph{Large Deviations Techniques and Applications}, 2nd ed.,
+Applications of Mathematics 38, Springer-Verlag, New York, 1998.
+
+\bibitem[DKNPS]{DKNPS}
+H.~Duminil-Copin, H.~Kesten, F.~Nazarov, Y.~Peres, and V.~Sidoravicius,
+\emph{On the number of maximal paths in directed last-passage percolation},
+Ann. Probab. \textbf{48} (2020), no.~5, 2176--2188; arXiv:1801.05777.
+
+\bibitem[FJ22]{FJ22}
+R.~Fukushima and S.~Junk,
+\emph{Number of paths in oriented percolation as zero temperature limit of directed polymer},
+Probab. Theory Related Fields \textbf{183} (2022), no.~3-4, 1119--1151.
+
+\bibitem[GK94]{GK94}
+A.~Gandolfi and H.~Kesten,
+\emph{Greedy lattice animals II: linear growth},
+Ann. Appl. Probab. \textbf{4} (1994), no.~1, 76--107.
+
+\bibitem[GGM17]{GGM17}
+O.~Garet, J.-B. Gou\'er\'e, and R.~Marchand,
+\emph{The number of open paths in oriented percolation},
+Ann. Probab. \textbf{45} (2017), no.~6A, 4071--4100.
+
+\bibitem[Gri99]{Gri99}
+G.~Grimmett,
+\emph{Percolation}, 2nd ed.,
+Grundlehren Math. Wiss. 321, Springer-Verlag, Berlin, 1999.
+
+\bibitem[Hoe63]{Hoe63}
+W.~Hoeffding,
+\emph{Probability inequalities for sums of bounded random variables},
+J. Amer. Statist. Assoc. \textbf{58} (1963), no.~301, 13--30.
+
+\bibitem[Iva26]{Iva26}
+Curated by Paata Ivanisvili,
+\emph{Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights},
+companion preprint, 2026.
+
+\bibitem[Lac14a]{Lac14a}
+H.~Lacoin,
+\emph{Non-coincidence of quenched and annealed connective constants on the supercritical planar percolation cluster},
+Probab. Theory Related Fields \textbf{159} (2014), no.~3-4, 777--808.
+
+\bibitem[Lac14b]{Lac14b}
+H.~Lacoin,
+\emph{Existence of a non-averaging regime for the self-avoiding walk on a high-dimensional infinite percolation cluster},
+J. Stat. Phys. \textbf{154} (2014), no.~6, 1461--1482.
+
+\bibitem[Nak19]{Nak19}
+S.~Nakajima,
+\emph{On properties of optimal paths in first-passage percolation},
+J. Stat. Phys. \textbf{174} (2019), no.~2, 259--275.
+
+\bibitem[Tim13]{Tim13}
+\'A.~Tim\'ar,
+\emph{Boundary-connectivity via graph theory},
+Proc. Amer. Math. Soc. \textbf{141} (2013), no.~2, 475--480; arXiv:0711.1713.
+
+\bibitem[Zha19]{Zha19}
+Y.~Zhang,
+\emph{A phase transformation for the number of optimal paths in first passage percolation},
+preprint, arXiv:1905.12819 (2019).
+
+\end{thebibliography}
 
 \end{document}

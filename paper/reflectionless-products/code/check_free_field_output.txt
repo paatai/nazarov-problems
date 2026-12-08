@@ -1,0 +1,9 @@
+(1) Lemma 8.2 and (2) the singular integral in its proof
+   beta=0.2: max|F(x) - C_beta x| over 5 points = 2.0e-31;  singular integral - pi/sin(pi beta/2) at y=0.3, -0.7: 0.0e+00, -1.6e-30
+   beta=0.5: max|F(x) - C_beta x| over 5 points = 3.9e-31;  singular integral - pi/sin(pi beta/2) at y=0.3, -0.7: -7.9e-31, 0.0e+00
+   beta=0.8: max|F(x) - C_beta x| over 5 points = 3.9e-31;  singular integral - pi/sin(pi beta/2) at y=0.3, -0.7: 0.0e+00, 0.0e+00
+   beta=0.95: max|F(x) - C_beta x| over 5 points = 2.9e-30;  singular integral - pi/sin(pi beta/2) at y=0.3, -0.7: -3.9e-31, 3.9e-31
+   beta=0.99: max|F(x) - C_beta x| over 5 points = 1.1e-24;  singular integral - pi/sin(pi beta/2) at y=0.3, -0.7: -3.9e-31, 0.0e+00
+(3) Proposition G(ii): logarithmic integral vs closed form of Theta
+   beta=0.1: log-integral=400.112823504851  closed form=400.112823504851  difference=5.6e-28
+   beta=0.3: log-integral=44.749992169813  closed form=44.749992169813  difference=1.9e-29

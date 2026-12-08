@@ -1,0 +1,17 @@
+s= 1.20 a=0.0500 log10 tau=      60.5 log10 lambda=     127.5 b=a/(1+s-a)=0.0233  [limit (s-1)/(s+3)=0.0476]
+s= 1.20 a=0.0800 log10 tau=     151.3 log10 lambda=     318.1 b=a/(1+s-a)=0.0377  [limit (s-1)/(s+3)=0.0476]
+s= 1.20 a=0.0950 log10 tau=     605.1 log10 lambda=    1271.1 b=a/(1+s-a)=0.0451  [limit (s-1)/(s+3)=0.0476]
+s= 1.50 a=0.1250 log10 tau=      27.2 log10 lambda=      61.6 b=a/(1+s-a)=0.0526  [limit (s-1)/(s+3)=0.1111]
+s= 1.50 a=0.2000 log10 tau=      68.0 log10 lambda=     153.4 b=a/(1+s-a)=0.0870  [limit (s-1)/(s+3)=0.1111]
+s= 1.50 a=0.2375 log10 tau=     272.0 log10 lambda=     612.3 b=a/(1+s-a)=0.1050  [limit (s-1)/(s+3)=0.1111]
+s= 1.80 a=0.2000 log10 tau=      20.3 log10 lambda=      48.8 b=a/(1+s-a)=0.0769  [limit (s-1)/(s+3)=0.1667]
+s= 1.80 a=0.3200 log10 tau=      50.8 log10 lambda=     121.9 b=a/(1+s-a)=0.1290  [limit (s-1)/(s+3)=0.1667]
+s= 1.80 a=0.3800 log10 tau=     203.2 log10 lambda=     487.8 b=a/(1+s-a)=0.1570  [limit (s-1)/(s+3)=0.1667]
+s= 1.95 a=0.2375 log10 tau=      21.1 log10 lambda=      51.3 b=a/(1+s-a)=0.0876  [limit (s-1)/(s+3)=0.1919]
+s= 1.95 a=0.3800 log10 tau=      52.7 log10 lambda=     129.5 b=a/(1+s-a)=0.1479  [limit (s-1)/(s+3)=0.1919]
+s= 1.95 a=0.4512 log10 tau=     210.6 log10 lambda=     520.5 b=a/(1+s-a)=0.1806  [limit (s-1)/(s+3)=0.1919]
+s = 2: b -> 1/5 (a -> 1/2), tau polylogarithmic in Lambda/D
+s= 2.5 a*=0.4000 best a=0.2428 q=   9.698 b=a/q=0.02504 log10 tau_bar=    32.3
+s= 3.0 a*=0.3333 best a=0.1863 q=  17.763 b=a/q=0.01049 log10 tau_bar=    36.6
+s= 4.0 a*=0.2500 best a=0.1318 q=  39.736 b=a/q=0.00332 log10 tau_bar=    52.1
+s= 6.0 a*=0.1667 best a=0.0852 q= 107.802 b=a/q=0.00079 log10 tau_bar=    95.9

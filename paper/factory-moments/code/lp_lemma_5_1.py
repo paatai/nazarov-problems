@@ -1,4 +1,4 @@
-"""Numerical check (evidence only, Section 8 of main.tex) of Lemma 5.1: if P = sum_k c_k p_{m,k}, c_k >= 0, and
+"""Numerical check (evidence only, Section 6 of main.tex) of Lemma 5.1: if P = sum_k c_k p_{m,k}, c_k >= 0, and
 P <= 1 on [1/8, 7/8], then |P''(x0)| <= K m for x0 in [1/4, 3/4], with the proven constant
 K = 2 (16/3)^2 8 e^{1/4} ~ 584.
 
