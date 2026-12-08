@@ -427,20 +427,155 @@ For s < 2 the same computation gives ∫_w^L h^{1−s}dh ≈ L^{2−s}/(2−s) (
 filament length), i.e. a cost ≈ σ²L^{2−s}ρ = (σL)²L^{−s}ρ controlled by the filament mass: this is
 the mechanism behind Lemma 2.1.
 
-## 8. Exponents: why the method stays far from s/2
+## 8. Far cut and slow profile: a power for every s > 1
 
-The heavy alternative of Theorem 4.1 is "mass factor ≥ 1 + η₀ over the ratio λ/2", and η₀ must be
-small for two independent reasons: (a) the mixed core–annulus term (7/2)η in Proposition 3.1(ii) is
-linear in η (annulus mass just outside the cut interacts with the core at distance ≍ ρ); (b) the
-annulus mass inside the cut adds T₂²m_A to the moment of inertia in (iii). Moving the transition to
-radius T ≫ ρ weakens (a) (the factor becomes ≍ η(T/ρ)^{1−s}) but strengthens (b) (≍ ηT²/ρ²), so
-η ≲ 1 is the best this mechanism can tolerate; then a₀ ≲ log 2/log(λ/2) with λ > C_* ≍ s²4^s, i.e.
-a₀ ≤ 0.1 at best and in fact ≍ 10^{−4} with our constants. JN's exponent s/2 + ε would need the
-heavy alternative with mass factor (λ/2)^{s/2+ε}, i.e. control of annuli carrying much more mass
-than the core; nothing in the present argument is sensitive to s/2 (as constructor_A.md §11.1 also
-observed). Remark: Theorem 4.1 excludes homogeneous cones µ(tE) = t^aµ(E) with vertex p and a < a₀
-(for them the annulus is light and D(p,·) decreases); this is consistent with NOTE F6, which only
-says that dilation-invariant single-scale identities cannot exclude exponents of order 1.
+In §§3–7 the transition sits at T ≍ ρ and the hypothesis is a light annulus. Here the transition
+sits at T = τρ with τ ≫ 1, and the hypothesis is a *slow mass profile* on the whole range
+[2ρ, λρ/2]. Mass near the transition is then at most (3τ)^aM and is seen with the decaying weight
+T^{1−s}; the price, a moment of inertia ≍ τ^{2+a}ρ²M, is paid by taking λ ≍ τ^{2+a}. The heavy
+alternative has the fixed exponent a whatever τ, λ are, so a D-dependent τ (needed for s ≥ 2) only
+moves the location of the steps, which is controlled as in §6. This supersedes the growth parts of
+§§4–7 (they remain correct, with smaller exponents).
+
+Constants. a*(s) := min{(s−1)/2, 1/s} (= (s−1)/2 for s ≤ 2, = 1/s for s ≥ 2);
+Q_s := 13·2^{2s+1} + 13·2^{s+3} = 2^{2+s}(13·2^{s−1} + 26). For T > 0 and 0 < m' ≤ ΛT^s put
+
+  Y_c(s,m',T) := A_s m'² T^{−s}                                   (1 < s < 2),
+                 (13056 + 12800 log₂(ΛT²/m')) m'² T^{−2}            (s = 2),
+                 A'_s m'^{s/(s−1)} Λ^{(s−2)/(s−1)} T^{−s/(s−1)}       (s > 2).
+
+Each is non-decreasing in m' ∈ (0, ΛT^s] (for s = 2: d/dm'[m'²(c₀ + c₁log₂(X/m'))] =
+m'(2c₀ + 2c₁log₂(X/m') − c₁/ln 2) > 0 for m' ≤ X, as 2·13056 > 12800/ln 2). By Lemmas 2.1, 7.1, 7.4
+(for s = 2: K ≤ 1 + log₂(ΛL²/m) when m ≤ ΛL², as ⌈x⌉ ≤ x + 1, so A₂ ≤ 13056 + 12800 log₂(ΛL²/m)),
+every finite ν with ν(B(x,r)) ≤ Λr^s for all balls and 0 < m' := ν(R^d) ≤ ΛL^s satisfies
+Y_ν ≤ Y_c(s,m',L) on a subset of measure ≥ L/2 of any interval [T₁, T₁+L].
+
+**Proposition 8.1 (far-cut virial inequality) [proved].** Let s > 1, µ Λ-nice and reflectionless
+for R^s, p ∈ R^d, ρ > 0, M := µ(B̄(p,ρ)) > 0, D := D(p,ρ), 0 < a < a*(s), τ ≥ 2, T := τρ,
+λ ≥ 8τ, A := B̄(p,λρ/2)∖B̄(p,ρ), h(r) := µ(A ∩ B̄(p,r)). Assume
+
+  (H_a)  µ(B̄(p,r)) < (r/ρ)^a M  for every r ∈ [2ρ, λρ/2].
+
+Then there is a Borel set G ⊂ [T,2T] with |G| ≥ T/2 such that, with Ψ, ψ, m, F built from G as in
+Proposition 3.1 and Lemma 1.1 applied with R₀ := 3T, R_Ω := λρ/2:
+ (i)   main term of (1.1) ≥ 2^{−s}ρ^{1−s}M²;
+ (ii)  |cross term| ≤ (9/2)T·Y_c(s,(3τ)^aM,T) + (13·2^{s−1} + 26)τ^{2a}T^{1−s}M²;
+ (iii) |right side| ≤ s2^{s+1}(1 + 6τ^{2+a})ρ²M·I_>(p,λρ/2).
+
+*Proof.* Profile. h(r) = 0 for r ≤ ρ; for ρ < r < 2ρ, h(r) ≤ h(2ρ) < (2^a−1)M ≤ (r/ρ)^aM; for
+2ρ ≤ r ≤ λρ/2, h(r) = µ(B̄(p,r)) − M < (r/ρ)^aM; for r > λρ/2, h(r) = h(λρ/2). Hence
+
+  h(r) ≤ (r/ρ)^a M  for all r > 0.                                                    (8.1)
+
+With κ := (s−1)/(s−1−a) ≤ 2 (as a < (s−1)/2), Tonelli (∫_{(u,∞)}r^{1−s}dh(r) =
+∫_u^∞(s−1)v^{−s}(h(v)−h(u))dv) and (8.1) give, for u > 0,
+
+  ∫_{(u,∞)} r^{1−s} dh(r) ≤ (s−1)∫_u^∞ v^{−s}(v/ρ)^a M dv = κ ρ^{−a} u^{a+1−s} M.           (8.2)
+
+Choice of G. Let ν' := µ|_{A∩B̄(p,3T)} and m' := h(3T) ≤ (3τ)^aM. If s ≥ 2 then a < 1/2 and
+M ≤ Λρ^s give m' ≤ 3^aτ^{a−s}ΛT^s ≤ ΛT^s (τ^{s−a} ≥ 2^{3/2} > 3^a). If m' = 0 put G := [T,2T];
+otherwise the statement after the definition of Y_c (L = T, interval [T,2T]) gives G with |G| ≥ T/2
+and, by monotonicity, Y_{ν'}(t) ≤ Y_c(s,(3τ)^aM,T) =: Y_c for all t ∈ G.
+
+Then ψ = 1 on B̄(p,T) ⊃ B̄(p,ρ), supp ψ ⊂ B̄(p,2T), ψ ∈ Lip_0, and m ∈ B̄(p,2T) (barycentre of a
+measure carried by the convex set B̄(p,2T)), so |m−p| ≤ 2T; Lemma 1.1 applies as 3T < 4T ≤ λρ/2.
+(i) is proved as Proposition 3.1(i).
+
+(ii) The cross-term integrand c(x,y) is symmetric and vanishes unless ψ_x ≠ ψ_y; we use (1.2).
+ * Mixed pairs, x ∈ B̄(p,ρ), y ∈ A (and the reverse order): c ≠ 0 forces r_y > T ≥ 2ρ, so
+   |x−y| ≥ r_y − ρ ≥ r_y/2 and |x−m| ≤ ρ + 2T ≤ 3r_y; (1.2) gives
+   |c| ≤ ¼(r_y/2)^{1−s} + (3/2)r_y(r_y/2)^{−s} = (13/4)2^{s−1}r_y^{1−s}. By (8.2) with u = T, both orders
+   together contribute ≤ (13/2)2^{s−1}M·κρ^{−a}T^{a+1−s}M ≤ 13·2^{s−1}τ^aT^{1−s}M².
+ * Pairs in A² with r_x < r_y and c ≠ 0 (the A²-integral is twice theirs; c = 0 if r_x = r_y).
+   Then r_x < 2T (else ψ_x = ψ_y = 0) and r_y > T (else ψ_x = ψ_y = 1).
+   Near pairs, |x−y| < T: r_y < r_x + T < 3T, so x, y ∈ supp ν'. With |x−y|^{1−s} ≤ T|x−y|^{−s},
+   |ψ_x−ψ_y| = |G|^{−1}∫_G 1{r_x ≤ t < r_y}dt and |x−m| ≤ r_x + 2T ≤ t + 2T ≤ 4T on that event, (1.2)
+   gives |c| ≤ (9/4)T|x−y|^{−s}|G|^{−1}∫_G 1{r_x ≤ t < r_y}dt; integrating (Tonelli), near pairs
+   contribute ≤ (9/4)T|G|^{−1}∫_G Y_{ν'}(t)dt ≤ (9/4)T·Y_c.
+   Far pairs, |x−y| ≥ T: |x−m| ≤ r_x + 2T < 4T ≤ 4|x−y|, so |c| ≤ (¼ + 2)|x−y|^{1−s}; moreover
+   |x−y|^{1−s} ≤ T^{1−s} if r_y ≤ 4T, and ≤ 2^{s−1}r_y^{1−s} if r_y > 4T (then |x−y| ≥ r_y − 2T ≥ r_y/2).
+   By (8.1), (8.2) with u = 4T, 4^a ≤ 2 and κ2^{s−1}4^{a+1−s} = κ2^{2a+1−s} ≤ 2, far pairs contribute
+   ≤ (9/4)h(2T)[T^{1−s}h(4T) + 2^{s−1}∫_{(4T,∞)}r^{1−s}dh] ≤ (9/4)(2τ)^aM·4τ^aT^{1−s}M ≤ 13τ^{2a}T^{1−s}M².
+ Doubling the A² contributions and using τ^a ≤ τ^{2a} gives (ii).
+
+(iii) For |x−p| > λρ/2 ≥ 4T, (M3) with T replaced by 2T applies (y, m ∈ B̄(p,2T)), and
+∫|y−m|²ψdµ ≤ ∫|y−p|²ψdµ ≤ ρ²M + (2T)²h(2T) ≤ (1 + 4·2^aτ^{2+a})ρ²M ≤ (1 + 6τ^{2+a})ρ²M. ∎
+
+**Theorem 8.2 (dichotomy with a fixed exponent) [proved].** Let s > 1, 0 < a < a*(s), µ Λ-nice
+and reflectionless for R^s, p ∈ R^d, ρ > 0, M := µ(B̄(p,ρ)) > 0, D := D(p,ρ). Let τ ≥ 2 satisfy
+
+  (8.3)  τ^{s−1−2a} ≥ Q_s   and   (9/2)τρ·Y_c(s,(3τ)^aM,τρ) ≤ 2^{−2−s}ρ^{1−s}M²,
+
+and put λ := (3s+4)s2^{2s+3}(1 + 6τ^{2+a}). Then there is t ∈ [2ρ, λρΛ/D] with
+µ(B̄(p,t)) ≥ (t/ρ)^a M. Admissible τ (with ℓ := log₂(Λ/D) ≥ 0):
+ * 1 < s < 2: τ = τ_{s,a} := max{2, (Q_s + 27·2^{s+1}A_s)^{1/(s−1−2a)}}, independent of D and Λ;
+ * s = 2: any τ ≥ 2 with τ^{1−2a} ≥ Q₂ + 216(13056 + 12800ℓ + 25600 log₂τ); one may take
+   τ = C_a(1+ℓ)^{1/(1−2a)} with C_a depending only on a;
+ * s > 2: τ = max{2, Q_s^{1/(s−1−2a)}, (27·2^{s+1}A'_s)^{(s−1)/(1−as)}(Λ/D)^{(s−2)/(1−as)}}.
+
+*Proof.* λ ≥ 8τ. If (H_a) fails, some r ∈ [2ρ, λρ/2] has µ(B̄(p,r)) ≥ (r/ρ)^aM; take t := r
+(≤ λρ/2 ≤ λρΛ/D). If (H_a) holds, Proposition 8.1 and (8.3) give |cross| ≤ 2^{−2−s}ρ^{1−s}M² +
+(13·2^{s−1}+26)τ^{2a+1−s}ρ^{1−s}M² ≤ 2^{−1−s}ρ^{1−s}M² (T^{1−s} = τ^{1−s}ρ^{1−s} and
+(13·2^{s−1}+26)2^{2+s} = Q_s). So the left side of (1.1) is ≥ 2^{−1−s}ρ^{1−s}M², and (iii) gives
+I_>(p,λρ/2) ≥ D/(s2^{2s+2}(1+6τ^{2+a})ρ) = 2(3s+4)D/(λρ). The layer-cake computation in the proof
+of Lemma 6.1 (it uses only Λ-niceness) shows that D(p,r) ≤ D for all r ∈ [λρ/2, λρΛ/D] would force
+I_>(p,λρ/2) ≤ (3s+4)D/(λρ). Hence D(p,t) > D for some t in that interval, i.e.
+µ(B̄(p,t)) > (t/ρ)^sM ≥ (t/ρ)^aM.
+Admissible τ. 1 < s < 2: 3^{2a} ≤ 3 gives (9/2)T·Y_c ≤ (27/2)A_sτ^{2a+1−s}ρ^{1−s}M².
+s = 2: (3τ)^aM ≥ M gives log₂(ΛT²/((3τ)^aM)) ≤ ℓ + 2log₂τ, so (9/2)T·Y_c ≤
+(27/2)(13056 + 12800ℓ + 25600log₂τ)τ^{2a−1}ρ^{−1}M², and the condition with 2^{−4} is the stated one.
+For τ = C(1+ℓ)^{1/(1−2a)}, C ≥ 2: log₂τ ≤ log₂C + (1+ℓ)/(1−2a), so the right side is
+≤ (1+ℓ)[K₀ + K₁log₂C] with K₀ := Q₂ + 216(25856 + 25600/(1−2a)), K₁ := 216·25600, while
+τ^{1−2a} = C^{1−2a}(1+ℓ); choose C = C_a with C_a^{1−2a} ≥ K₀ + K₁log₂C_a.
+s > 2: with M = Dρ^s, (9/2)T·Y_c = (9/2)A'_s 3^{as/(s−1)}(Λ/D)^{(s−2)/(s−1)}τ^{−(1−as)/(s−1)}ρ^{1−s}M²
+and 3^{as/(s−1)} ≤ 3 (as < 1 < s−1). In each case also τ^{s−1−2a} ≥ Q_s. ∎
+
+**Corollary 8.3 (power growth for every s > 1) [proved].** Let s > 1, µ ≠ 0 Λ-nice and
+reflectionless for R^s, p ∈ R^d, ρ₀ > 0, M₀ := µ(B̄(p,ρ₀)) > 0, D₀ := D(p,ρ₀).
+ (a) For every a ∈ (0, a*(s)) there are t_i → ∞ with µ(B̄(p,t_i)) ≥ (t_i/ρ₀)^a M₀; so (P'_a).
+ (b) 1 < s < 2, a ∈ (0,(s−1)/2), λ = λ(s,a) from τ_{s,a}, b := a/(1+s−a): for all R ≥ ρ₀,
+     µ(B̄(p,R)) ≥ (D₀/(λΛ))^b (R/ρ₀)^b M₀. Hence (P_b) and (U) for every b < (s−1)/(s+3).
+ (c) s = 2: for every b < 1/5 there is c = c(b,Λ,ρ₀,M₀,D₀) > 0 with µ(B̄(p,R)) ≥ cR^b for R ≥ ρ₀.
+ (d) s > 2, a ∈ (0,1/s), e := (s−2)/(1−as), q := 1 + (s−a)(1 + (2+a)e): there is
+     c = c(s,a,Λ,ρ₀,M₀) > 0 with µ(B̄(p,R)) ≥ cR^{a/q} for all R ≥ ρ₀.
+ In (c), (d), with p = 0, ρ₀ = 1 and µ(B(0,1)) ≥ 1, c depends only on (s, a or b, Λ): (U) holds.
+ So (P_b) and (U) hold for every s ∈ (1, d−1), with b = b(s) > 0 explicit.
+
+*Proof.* (a) Iterate Theorem 8.2 from t₀ := ρ₀, with an admissible τ for D = D(p,t_i): t_{i+1} ∈
+[2t_i, λ_iΛt_i/D(p,t_i)] and M_{i+1} ≥ (t_{i+1}/t_i)^aM_i, where M_i := µ(B̄(p,t_i)); so
+M_i ≥ (t_i/ρ₀)^aM₀ and t_i ≥ 2^iρ₀.
+(b) λ does not depend on D, and the proof of Theorem 6.2 applies verbatim with (a₀, λ(s)) replaced
+by (a, λ(s,a)) (it uses only t_{i+1} ∈ [2t_i, λΛt_i/D(p,t_i)] and the mass bound); a/(1+s−a) increases
+to (s−1)/(s+3) as a ↑ (s−1)/2.
+(c), (d) Along the sequence D(p,t_i) ≥ M₀ρ₀^{−a}t_i^{a−s}, so Λ/D(p,t_i) ≤ κ₀t_i^{s−a} with
+κ₀ := Λρ₀^a/M₀. For s > 2, Λ/D ≥ 1 gives τ ≤ τ̄(Λ/D)^e with τ̄ := max{2, Q_s^{1/(s−1−2a)},
+(27·2^{s+1}A'_s)^{(s−1)/(1−as)}}, hence λ_i ≤ 7(3s+4)s2^{2s+3}τ̄^{2+a}(Λ/D(p,t_i))^{(2+a)e} and
+t_{i+1} ≤ λ_iΛt_i/D(p,t_i) ≤ Ct_i^q, C = C(s,a,Λ,ρ₀,M₀). For R ≥ ρ₀ pick i with t_i ≤ R < t_{i+1};
+then t_i > (R/C)^{1/q} and µ(B̄(p,R)) ≥ M_i ≥ M₀ρ₀^{−a}(R/C)^{a/q}. For s = 2,
+λ_i ≤ 7·2560·C_a^{2+a}(1 + log₂(κ₀t_i^{2−a}))^{(2+a)/(1−2a)} (λ = 2560(1+6τ^{2+a}) at s = 2), so
+t_{i+1} ≤ λ_iκ₀t_i^{3−a} ≤ C_εt_i^{3−a+ε} for every
+ε > 0, and the same argument gives the exponent a/(3−a+ε); choose a < 1/2 and ε with
+a/(3−a+ε) > b. (U): p = 0, ρ₀ = 1, µ(B̄(0,1)) ≥ µ(B(0,1)) ≥ 1 gives M₀, D₀ ≥ 1 and Λ ≥ 1, so all
+constants depend only on (s, a, b, Λ); pass from B̄(0,R') to B(0,R) as in Corollary 6.3. ∎
+
+Numerical size (code_B/farcut_constants.py, output farcut_constants.out): the constants are
+astronomical (s = 1.5, a = 0.2: log₁₀τ ≈ 68, log₁₀λ ≈ 153), but finite. All-R exponents:
+b → (s−1)/(s+3) for 1 < s < 2 (0.111 at s = 1.5, 0.167 at s = 1.8), b → 1/5 at s = 2, and for s > 2
+the best a/q is ≈ 0.025 (s = 2.5), 0.010 (s = 3), 0.0033 (s = 4), 0.0008 (s = 6).
+
+### 8.4 Exponents and what limits them
+
+Along sequences the method gives every a < a*(s) = min{(s−1)/2, 1/s} < s/2, so it does not reach
+JN's s/2 + ε. Two terms set a*: (1) far pairs and the cut of the slow profile cost ≍ (τ^aM)²T^{1−s},
+to be compared with the core energy ρ^{1−s}M², which requires 2a < s−1. Heuristically this is a
+scaling limit of a single radial cut: for a regular profile h(T) ≍ τ^aM, the cross term and the
+self-energy of B̄(p,T) are both of order (τ^aM)²T^{1−s}, so the comparison must be won against the
+core energy; (2) for s > 2, the Λ-nice cut lemma (filaments, §7.4) costs ≍ τ^{(as−1)/(s−1)}(Λ/D)^{(s−2)/(s−1)},
+which requires a < 1/s. For all large R the stall control loses a further factor: b = a/(1+s−a)
+for s < 2 and b = a/q for s > 2. Remark: the heavy alternative of Theorem 4.1 excludes homogeneous
+cones µ(tE) = t^aµ(E) with vertex p and a < a₀, and Theorem 8.2 those with a < a*(s), consistent with
+NOTE F6, which only says that dilation-invariant single-scale identities cannot by themselves give
+the flat exponent.
 
 ## 9. Numerics (evidence only)
 

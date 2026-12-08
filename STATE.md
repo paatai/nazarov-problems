@@ -296,7 +296,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   VERIFIED (05:09 PT, blind C): any d, top weight percolates ⇒ Q1 ⟺ (Sat). Decision on a paper after constructor B.
   Constructor B (05:24 PT; unaudited): (ML-Sat) on {0 ↔ ∂B_{n/136}} (B1); P(1 ≤ N_n ≤ 2^{δn}) ≤ e^{−2√n} (B2); **weak Q1 (B10): ≥ 2^{c√n/ln n}
   maximal SAWs except with probability e^{−3c√n/ln n}, every law with ν({max}) ≥ 0.99, d = 2**; gap (ML-NM). Hostile B (05:52 PT): no fatal error
-  (cosmetic F1–F3), B1, B2, B10 new AFAWCT (modest). Blind D (07:53 PT): C1–C4 VALID. **VERIFIED → N210 PARTIAL** (weak Q1). Paper writer next. If B10 is verified → N210 PARTIAL + paper.
+  (cosmetic F1–F3), B1, B2, B10 new AFAWCT (modest). Blind D (07:53 PT): C1–C4 VALID. **VERIFIED → N210 PARTIAL** (weak Q1). Paper writer (bc-3028769a…) running. If B10 is verified → N210 PARTIAL + paper.
 - phi-symmetric-measures (P110-Q4 / N059): constructor A done (05:04 PT; unaudited): Q YES for d = 1 (complete list, every φ ∈ 𝔉, no growth);
   Q NO for every d ≥ 2 (honeycomb / three-coset lattices are φ-symmetric for every φ, not in 𝒥_2; non-discrete for d ≥ 3); growth s < 2 ⇒ 𝒥_d (sharp);
   Theorem P (planar Gaussian growth ⇒ Mattila-symmetric). Blind A (05:27 PT): Theorem 1, Lemma T/Cor. T.2, Prop. H (+ higher d), Lemma 2.2 all

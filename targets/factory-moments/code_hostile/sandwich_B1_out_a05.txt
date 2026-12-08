@@ -1,0 +1,44 @@
+alpha=0.5 w=1/16 xi=0.5: N_b=256, degrees 2..4096, D_needed=17.437, D=21.796, A=105.18, c0=3.143
+  (S1) min over n,p of (b-G_n, H_n-b)/a = 4.106e-06   (>= 0 required, up to roundoff)
+  (S2) min over consecutive n of coefficient margins /a = 1.232e-05   (>= 0 required)
+  (S3) max |coefficient| / (eps w^alpha) = 74.376
+    delta/w=   0.0  sum n^a tau_n(p) = 6.6765e+02   / (eps*min(1,(w/delta)^a)) = 667.654
+    delta/w=   0.5  sum n^a tau_n(p) = 6.5628e+02   / (eps*min(1,(w/delta)^a)) = 656.278
+    delta/w=   1.0  sum n^a tau_n(p) = 6.4074e+02   / (eps*min(1,(w/delta)^a)) = 640.738
+    delta/w=   2.0  sum n^a tau_n(p) = 6.0572e+02   / (eps*min(1,(w/delta)^a)) = 856.611
+    delta/w=   4.0  sum n^a tau_n(p) = 5.2019e+02   / (eps*min(1,(w/delta)^a)) = 1040.385
+    delta/w=   8.0  sum n^a tau_n(p) = 3.7259e+02   / (eps*min(1,(w/delta)^a)) = 1053.837
+alpha=0.5 w=1/32 xi=0.5: N_b=1024, degrees 2..16384, D_needed=17.388, D=21.735, A=104.94, c0=3.143
+  (S1) min over n,p of (b-G_n, H_n-b)/a = 2.869e-07   (>= 0 required, up to roundoff)
+  (S2) min over consecutive n of coefficient margins /a = 8.607e-07   (>= 0 required)
+  (S3) max |coefficient| / (eps w^alpha) = 74.204
+    delta/w=   0.0  sum n^a tau_n(p) = 7.4531e+02   / (eps*min(1,(w/delta)^a)) = 745.307
+    delta/w=   0.5  sum n^a tau_n(p) = 7.3399e+02   / (eps*min(1,(w/delta)^a)) = 733.989
+    delta/w=   1.0  sum n^a tau_n(p) = 7.1848e+02   / (eps*min(1,(w/delta)^a)) = 718.482
+    delta/w=   2.0  sum n^a tau_n(p) = 6.8334e+02   / (eps*min(1,(w/delta)^a)) = 966.393
+    delta/w=   4.0  sum n^a tau_n(p) = 5.9761e+02   / (eps*min(1,(w/delta)^a)) = 1195.210
+    delta/w=   8.0  sum n^a tau_n(p) = 4.4998e+02   / (eps*min(1,(w/delta)^a)) = 1272.744
+    delta/w=  16.0  sum n^a tau_n(p) = 2.9016e+02   / (eps*min(1,(w/delta)^a)) = 1160.644
+alpha=0.5 w=1/64 xi=0.5: N_b=4096, degrees 2..65536, D_needed=17.376, D=21.720, A=104.88, c0=3.143
+  (S1) min over n,p of (b-G_n, H_n-b)/a = 1.902e-08   (>= 0 required, up to roundoff)
+  (S2) min over consecutive n of coefficient margins /a = 5.706e-08   (>= 0 required)
+  (S3) max |coefficient| / (eps w^alpha) = 74.162
+    delta/w=   0.0  sum n^a tau_n(p) = 8.0092e+02   / (eps*min(1,(w/delta)^a)) = 800.918
+    delta/w=   0.5  sum n^a tau_n(p) = 7.8961e+02   / (eps*min(1,(w/delta)^a)) = 789.614
+    delta/w=   1.0  sum n^a tau_n(p) = 7.7411e+02   / (eps*min(1,(w/delta)^a)) = 774.113
+    delta/w=   2.0  sum n^a tau_n(p) = 7.3893e+02   / (eps*min(1,(w/delta)^a)) = 1045.011
+    delta/w=   4.0  sum n^a tau_n(p) = 6.5311e+02   / (eps*min(1,(w/delta)^a)) = 1306.224
+    delta/w=   8.0  sum n^a tau_n(p) = 5.0539e+02   / (eps*min(1,(w/delta)^a)) = 1429.453
+    delta/w=  16.0  sum n^a tau_n(p) = 3.4530e+02   / (eps*min(1,(w/delta)^a)) = 1381.212
+    delta/w=  32.0  sum n^a tau_n(p) = 2.1250e+02   / (eps*min(1,(w/delta)^a)) = 1202.080
+alpha=0.5 w=1/32 xi=0.3: N_b=1024, degrees 2..16384, D_needed=18.921, D=23.651, A=112.61, c0=3.143
+  (S1) min over n,p of (b-G_n, H_n-b)/a = 1.648e-07   (>= 0 required, up to roundoff)
+  (S2) min over consecutive n of coefficient margins /a = 4.943e-07   (>= 0 required)
+  (S3) max |coefficient| / (eps w^alpha) = 78.985
+    delta/w=   0.0  sum n^a tau_n(p) = 7.9901e+02   / (eps*min(1,(w/delta)^a)) = 799.013
+    delta/w=   0.5  sum n^a tau_n(p) = 7.8760e+02   / (eps*min(1,(w/delta)^a)) = 787.603
+    delta/w=   1.0  sum n^a tau_n(p) = 7.7162e+02   / (eps*min(1,(w/delta)^a)) = 771.615
+    delta/w=   2.0  sum n^a tau_n(p) = 7.3390e+02   / (eps*min(1,(w/delta)^a)) = 1037.894
+    delta/w=   4.0  sum n^a tau_n(p) = 6.4122e+02   / (eps*min(1,(w/delta)^a)) = 1282.439
+    delta/w=   8.0  sum n^a tau_n(p) = 4.8254e+02   / (eps*min(1,(w/delta)^a)) = 1364.841
+    delta/w=  16.0  sum n^a tau_n(p) = 3.1124e+02   / (eps*min(1,(w/delta)^a)) = 1244.963
