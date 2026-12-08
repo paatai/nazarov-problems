@@ -1,0 +1,26 @@
+task lpath: P(L-shaped path (0,0)->(a,0)->(a,a) is maximal among paths (0,0)->(a,a))
+heavy15  a=  2 samples=400000  P(L-path maximal)=0.395520  -ln(p)/a=0.4638
+heavy15  a=  4 samples=400000  P(L-path maximal)=0.110265  -ln(p)/a=0.5512
+heavy15  a=  6 samples=400000  P(L-path maximal)=0.029290  -ln(p)/a=0.5884
+heavy15  a=  8 samples=400000  P(L-path maximal)=0.007732  -ln(p)/a=0.6078
+heavy15  a= 10 samples=400000  P(L-path maximal)=0.001863  -ln(p)/a=0.6286
+heavy15  a= 12 samples=400000  P(L-path maximal)=0.000490  -ln(p)/a=0.6351
+heavy15  a= 14 samples=400000  P(L-path maximal)=0.000120  -ln(p)/a=0.6449
+heavy15  a= 16 samples=400000  P(L-path maximal)=0.000023  -ln(p)/a=0.6689
+heavy11  a=  2 samples=400000  P(L-path maximal)=0.394373  -ln(p)/a=0.4652
+heavy11  a=  4 samples=400000  P(L-path maximal)=0.109552  -ln(p)/a=0.5528
+heavy11  a=  6 samples=400000  P(L-path maximal)=0.028635  -ln(p)/a=0.5922
+heavy11  a=  8 samples=400000  P(L-path maximal)=0.007332  -ln(p)/a=0.6144
+heavy11  a= 10 samples=400000  P(L-path maximal)=0.001890  -ln(p)/a=0.6271
+heavy11  a= 12 samples=400000  P(L-path maximal)=0.000467  -ln(p)/a=0.6390
+heavy11  a= 14 samples=400000  P(L-path maximal)=0.000125  -ln(p)/a=0.6419
+heavy11  a= 16 samples=400000  P(L-path maximal)=0.000040  -ln(p)/a=0.6329
+bern     a=  2 samples=400000  P(L-path maximal)=0.452892  -ln(p)/a=0.3961
+bern     a=  4 samples=400000  P(L-path maximal)=0.141572  -ln(p)/a=0.4887
+bern     a=  6 samples=400000  P(L-path maximal)=0.040665  -ln(p)/a=0.5337
+bern     a=  8 samples=400000  P(L-path maximal)=0.011145  -ln(p)/a=0.5621
+bern     a= 10 samples=400000  P(L-path maximal)=0.003105  -ln(p)/a=0.5775
+bern     a= 12 samples=400000  P(L-path maximal)=0.000807  -ln(p)/a=0.5935
+bern     a= 14 samples=400000  P(L-path maximal)=0.000240  -ln(p)/a=0.5953
+bern     a= 16 samples=400000  P(L-path maximal)=0.000063  -ln(p)/a=0.6050
+LPATH_DONE
