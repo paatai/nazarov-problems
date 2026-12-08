@@ -301,3 +301,8 @@ Do not edit STATE.md with scripted find-next-bullet slicing (that is what trunca
 Commits authored "Paata Ivanishvili <ivanishvili.paata@gmail.com>", no Co-authored-by trailer: `/home/ubuntu/bin/nzcommit "msg" [nopush]`
 (runs `/home/ubuntu/bin/nzsanitize.py`, hooks dir `/home/ubuntu/nz-hooks` with only the secret scanners). `.gitignore` keeps target logs
 (`!targets/**/*.log`, `!targets/**/*.out`); paper outputs must be `.txt`.
+
+- 2026-12-07 22:05 PT: the owner added a "How to contribute" note directly on the remote (commit c298eef; README.md and scripts/build_index.py,
+  so README rebuilds keep it). Integrated by rebase. That manual rebase gave commit 3eb2a3e a committer field other than Paata (author is Paata);
+  it was not rewritten (that would need a force push on main). The helper nzcommit now integrates remote changes itself with Paata as author AND
+  committer, and push failures are retried after a rebase.
