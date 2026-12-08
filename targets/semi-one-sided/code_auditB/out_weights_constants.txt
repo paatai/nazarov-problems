@@ -1,0 +1,109 @@
+PASS  Re(1+e^{i phi})^2 = 2 cos phi (1+cos phi) (sympy): 0
+PASS  Re(1+w)^2 on |w|=1/2 equals 3/4+c+c^2/2: 
+PASS  its minimum over c in [-1,1] is 1/4 (at c=-1): 
+PASS  sum_{k<m} k(1-k/m) = (m^2-1)/6: m**2/6 - 1/6
+PASS  Thm1 boundary M=1 alpha=0.000: min on comb -0.500000 (claim >= -0.5), min off comb 1.9e-33 (claim >= 0)
+PASS  Thm1 sup|Phi'| M=1 alpha=0.000: max on |z|=1 (= sup on closed disc) 0.500000 vs mu M/2 = 0.5
+PASS  Thm1 centre M=1 alpha=0.000: sup Re Phi on |z|<=r0: -0.03125000 vs -mu/32 = -0.03125000
+PASS  Thm1 boundary M=1 alpha=0.137: min on comb -0.500000 (claim >= -0.5), min off comb 2.3e-32 (claim >= 0)
+PASS  Thm1 sup|Phi'| M=1 alpha=0.137: max on |z|=1 (= sup on closed disc) 0.500000 vs mu M/2 = 0.5
+PASS  Thm1 centre M=1 alpha=0.137: sup Re Phi on |z|<=r0: -0.03125000 vs -mu/32 = -0.03125000
+PASS  Thm1 boundary M=1 alpha=0.512: min on comb -0.500000 (claim >= -0.5), min off comb 3.8e-12 (claim >= 0)
+PASS  Thm1 sup|Phi'| M=1 alpha=0.512: max on |z|=1 (= sup on closed disc) 0.500000 vs mu M/2 = 0.5
+PASS  Thm1 centre M=1 alpha=0.512: sup Re Phi on |z|<=r0: -0.03125000 vs -mu/32 = -0.03125000
+PASS  Thm1 boundary M=2 alpha=0.000: min on comb -0.500000 (claim >= -0.5), min off comb 1.9e-33 (claim >= 0)
+PASS  Thm1 sup|Phi'| M=2 alpha=0.000: max on |z|=1 (= sup on closed disc) 1.000000 vs mu M/2 = 1.0
+PASS  Thm1 centre M=2 alpha=0.000: sup Re Phi on |z|<=r0: -0.03125000 vs -mu/32 = -0.03125000
+PASS  Thm1 boundary M=2 alpha=0.137: min on comb -0.500000 (claim >= -0.5), min off comb 2.3e-32 (claim >= 0)
+PASS  Thm1 sup|Phi'| M=2 alpha=0.137: max on |z|=1 (= sup on closed disc) 1.000000 vs mu M/2 = 1.0
+PASS  Thm1 centre M=2 alpha=0.137: sup Re Phi on |z|<=r0: -0.03125000 vs -mu/32 = -0.03125000
+PASS  Thm1 boundary M=2 alpha=0.950: min on comb -0.500000 (claim >= -0.5), min off comb 8.4e-12 (claim >= 0)
+PASS  Thm1 sup|Phi'| M=2 alpha=0.950: max on |z|=1 (= sup on closed disc) 1.000000 vs mu M/2 = 1.0
+PASS  Thm1 centre M=2 alpha=0.950: sup Re Phi on |z|<=r0: -0.03125000 vs -mu/32 = -0.03125000
+PASS  Thm1 boundary M=3 alpha=0.000: min on comb -0.500000 (claim >= -0.5), min off comb 1.7e-32 (claim >= 0)
+PASS  Thm1 sup|Phi'| M=3 alpha=0.000: max on |z|=1 (= sup on closed disc) 1.500000 vs mu M/2 = 1.5
+PASS  Thm1 centre M=3 alpha=0.000: sup Re Phi on |z|<=r0: -0.03125000 vs -mu/32 = -0.03125000
+PASS  Thm1 boundary M=3 alpha=0.137: min on comb -0.500000 (claim >= -0.5), min off comb 8.3e-31 (claim >= 0)
+PASS  Thm1 sup|Phi'| M=3 alpha=0.137: max on |z|=1 (= sup on closed disc) 1.500000 vs mu M/2 = 1.5
+PASS  Thm1 centre M=3 alpha=0.137: sup Re Phi on |z|<=r0: -0.03125000 vs -mu/32 = -0.03125000
+PASS  Thm1 boundary M=3 alpha=0.144: min on comb -0.500000 (claim >= -0.5), min off comb 7.4e-13 (claim >= 0)
+PASS  Thm1 sup|Phi'| M=3 alpha=0.144: max on |z|=1 (= sup on closed disc) 1.500000 vs mu M/2 = 1.5
+PASS  Thm1 centre M=3 alpha=0.144: sup Re Phi on |z|<=r0: -0.03125000 vs -mu/32 = -0.03125000
+PASS  Thm1 boundary M=5 alpha=0.000: min on comb -0.500000 (claim >= -0.5), min off comb -3.3e-16 (claim >= 0)
+PASS  Thm1 sup|Phi'| M=5 alpha=0.000: max on |z|=1 (= sup on closed disc) 2.500000 vs mu M/2 = 2.5
+PASS  Thm1 centre M=5 alpha=0.000: sup Re Phi on |z|<=r0: -0.03125000 vs -mu/32 = -0.03125000
+PASS  Thm1 boundary M=5 alpha=0.137: min on comb -0.500000 (claim >= -0.5), min off comb -5.0e-16 (claim >= 0)
+PASS  Thm1 sup|Phi'| M=5 alpha=0.137: max on |z|=1 (= sup on closed disc) 2.500000 vs mu M/2 = 2.5
+PASS  Thm1 centre M=5 alpha=0.137: sup Re Phi on |z|<=r0: -0.03125000 vs -mu/32 = -0.03125000
+PASS  Thm1 boundary M=5 alpha=0.949: min on comb -0.500000 (claim >= -0.5), min off comb 1.5e-12 (claim >= 0)
+PASS  Thm1 sup|Phi'| M=5 alpha=0.949: max on |z|=1 (= sup on closed disc) 2.500000 vs mu M/2 = 2.5
+PASS  Thm1 centre M=5 alpha=0.949: sup Re Phi on |z|<=r0: -0.03125000 vs -mu/32 = -0.03125000
+PASS  Thm1 boundary M=8 alpha=0.000: min on comb -0.500000 (claim >= -0.5), min off comb -2.5e-32 (claim >= 0)
+PASS  Thm1 sup|Phi'| M=8 alpha=0.000: max on |z|=1 (= sup on closed disc) 4.000000 vs mu M/2 = 4.0
+PASS  Thm1 centre M=8 alpha=0.000: sup Re Phi on |z|<=r0: -0.03125000 vs -mu/32 = -0.03125000
+PASS  Thm1 boundary M=8 alpha=0.137: min on comb -0.500000 (claim >= -0.5), min off comb -1.0e-15 (claim >= 0)
+PASS  Thm1 sup|Phi'| M=8 alpha=0.137: max on |z|=1 (= sup on closed disc) 4.000000 vs mu M/2 = 4.0
+PASS  Thm1 centre M=8 alpha=0.137: sup Re Phi on |z|<=r0: -0.03125000 vs -mu/32 = -0.03125000
+PASS  Thm1 boundary M=8 alpha=0.312: min on comb -0.500000 (claim >= -0.5), min off comb 3.6e-10 (claim >= 0)
+PASS  Thm1 sup|Phi'| M=8 alpha=0.312: max on |z|=1 (= sup on closed disc) 4.000000 vs mu M/2 = 4.0
+PASS  Thm1 centre M=8 alpha=0.312: sup Re Phi on |z|<=r0: -0.03125000 vs -mu/32 = -0.03125000
+PASS  Cor4.3 l=1.0000: gamma>=l^2 and m*gamma>=6: gamma=1.00000, l^2=1.00000, m=6, m*gamma=6.0000
+PASS  Cor4.3 l=1.0000: psi<=0 off I, psi<=1/2: max off I -1.39e-02, max 0.486111
+PASS  Cor4.3 l=1.0000: Re Psi >= 1/(12m) on |z|=1/2: min 1.9965e-02 vs 1.3889e-02
+PASS  Cor4.3 l=1.0000: sup|Psi'| <= m/6: 0.9722 vs 1.0000
+PASS  Cor4.3 l=0.9000: gamma>=l^2 and m*gamma>=6: gamma=0.97553, l^2=0.81000, m=8, m*gamma=7.8042
+PASS  Cor4.3 l=0.9000: psi<=0 off I, psi<=1/2: max off I -7.65e-04, max 0.491992
+PASS  Cor4.3 l=0.9000: Re Psi >= 1/(12m) on |z|=1/2: min 1.6284e-02 vs 1.0417e-02
+PASS  Cor4.3 l=0.9000: sup|Psi'| <= m/6: 1.3125 vs 1.3333
+PASS  Cor4.3 l=0.7700: gamma>=l^2 and m*gamma>=6: gamma=0.87506, l^2=0.59290, m=11, m*gamma=9.6256
+PASS  Cor4.3 l=0.7700: psi<=0 off I, psi<=1/2: max off I -2.31e-04, max 0.495278
+PASS  Cor4.3 l=0.7700: Re Psi >= 1/(12m) on |z|=1/2: min 1.2267e-02 vs 7.5758e-03
+PASS  Cor4.3 l=0.7700: sup|Psi'| <= m/6: 1.8182 vs 1.8333
+PASS  Cor4.3 l=0.5000: gamma>=l^2 and m*gamma>=6: gamma=0.50000, l^2=0.25000, m=24, m*gamma=12.0000
+PASS  Cor4.3 l=0.5000: psi<=0 off I, psi<=1/2: max off I -1.98e-04, max 0.498264
+PASS  Cor4.3 l=0.5000: Re Psi >= 1/(12m) on |z|=1/2: min 5.5941e-03 vs 3.4722e-03
+PASS  Cor4.3 l=0.5000: sup|Psi'| <= m/6: 3.9931 vs 4.0000
+PASS  Cor4.3 l=0.3333: gamma>=l^2 and m*gamma>=6: gamma=0.25000, l^2=0.11111, m=54, m*gamma=13.5000
+PASS  Cor4.3 l=0.3333: psi<=0 off I, psi<=1/2: max off I -6.31e-05, max 0.499314
+PASS  Cor4.3 l=0.3333: Re Psi >= 1/(12m) on |z|=1/2: min 2.4768e-03 vs 1.5432e-03
+PASS  Cor4.3 l=0.3333: sup|Psi'| <= m/6: 8.9969 vs 9.0000
+PASS  Cor4.3 l=0.3000: gamma>=l^2 and m*gamma>=6: gamma=0.20611, l^2=0.09000, m=67, m*gamma=13.8092
+PASS  Cor4.3 l=0.3000: psi<=0 off I, psi<=1/2: max off I -4.15e-05, max 0.499460
+PASS  Cor4.3 l=0.3000: Re Psi >= 1/(12m) on |z|=1/2: min 1.9967e-03 vs 1.2438e-03
+PASS  Cor4.3 l=0.3000: sup|Psi'| <= m/6: 11.1642 vs 11.1667
+PASS  Cor4.3 l=0.2500: gamma>=l^2 and m*gamma>=6: gamma=0.14645, l^2=0.06250, m=96, m*gamma=14.0589
+PASS  Cor4.3 l=0.2500: psi<=0 off I, psi<=1/2: max off I -2.73e-05, max 0.499630
+PASS  Cor4.3 l=0.2500: Re Psi >= 1/(12m) on |z|=1/2: min 1.3898e-03 vs 8.6806e-04
+PASS  Cor4.3 l=0.2500: sup|Psi'| <= m/6: 15.9983 vs 16.0000
+PASS  Cor4.3 l=0.2000: gamma>=l^2 and m*gamma>=6: gamma=0.09549, l^2=0.04000, m=150, m*gamma=14.3237
+PASS  Cor4.3 l=0.2000: psi<=0 off I, psi<=1/2: max off I -1.42e-05, max 0.499767
+PASS  Cor4.3 l=0.2000: Re Psi >= 1/(12m) on |z|=1/2: min 8.8827e-04 vs 5.5556e-04
+PASS  Cor4.3 l=0.2000: sup|Psi'| <= m/6: 24.9989 vs 25.0000
+PASS  Cor4.3 l=0.1500: gamma>=l^2 and m*gamma>=6: gamma=0.05450, l^2=0.02250, m=267, m*gamma=14.5506
+PASS  Cor4.3 l=0.1500: psi<=0 off I, psi<=1/2: max off I -5.76e-06, max 0.499871
+PASS  Cor4.3 l=0.1500: Re Psi >= 1/(12m) on |z|=1/2: min 4.9864e-04 vs 3.1211e-04
+PASS  Cor4.3 l=0.1500: sup|Psi'| <= m/6: 44.4994 vs 44.5000
+PASS  Cor4.3 l=0.1250: gamma>=l^2 and m*gamma>=6: gamma=0.03806, l^2=0.01562, m=384, m*gamma=14.6151
+PASS  Cor4.3 l=0.1250: psi<=0 off I, psi<=1/2: max off I -3.54e-06, max 0.499911
+PASS  Cor4.3 l=0.1250: Re Psi >= 1/(12m) on |z|=1/2: min 3.4644e-04 vs 2.1701e-04
+PASS  Cor4.3 l=0.1250: sup|Psi'| <= m/6: 63.9996 vs 64.0000
+PASS  Cor4.3 l=0.1000: gamma>=l^2 and m*gamma>=6: gamma=0.02447, l^2=0.01000, m=600, m*gamma=14.6830
+PASS  Cor4.3 l=0.1000: psi<=0 off I, psi<=1/2: max off I -1.82e-06, max 0.499943
+PASS  Cor4.3 l=0.1000: Re Psi >= 1/(12m) on |z|=1/2: min 2.2164e-04 vs 1.3889e-04
+PASS  Cor4.3 l=0.1000: sup|Psi'| <= m/6: 99.9997 vs 100.0000
+PASS  Lemma2.1: (e^d-1)/d <= 1.07 for d<=1/8: 1.06518762453461053463205782249
+PASS  Lemma2.1: tau <= 0.366: tau=0.365187713310580204778156996587
+PASS  Lemma2.1: (1+tau)/(1-tau) <= 2.16: 2.15457413249211356466876971609
+PASS  Lemma2.1: sqrt(2.16) < 1.47: 1.46969384566990685891837044482
+PASS  Prop3.1: 1.47*68 < 100: 99.96
+PASS  Prop3.1: 1.07*kappa = 0.2675 <= 0.27: 
+PASS  Prop3.1: 1-s >= 4^{-s} on [0,1/2]: 
+PASS  Thm1: 2^9*100 = 51200: 
+PASS  Thm1: 1/16 - 0.27/9 >= 1/32: 0.0325
+PASS  Cor4.3: 0.27*(1/3)/3 = 0.03 and 1/6-0.03 >= 1/8 (exact rationals): 1/6-0.03 = 0.13667
+PASS  Thm1: sqrt2*51200 < 7.25e4: 72407.7343935024664986464626795
+PASS  Thm2 q=1: 1024 log 51200 ~ 1.11e4 and < 1.12e4: 11103.7386864922615324580577306
+PASS  Thm2: m = ceil(6/l^2) = 24 q^2 for l = 1/(2q), and 6144 q^2 log(100*8^{576 q^4}) < 7.4e6 q^6 (q<=200): max ratio 7387321.33290131611263598441752
+PASS  Thm2: 32 log C0 / theta with theta = 1/(192 q^2) gives 6144 q^2 log C0: 
+PASS  Thm2: large-q limit 6144*576*log 8 < 7.4e6: 7359027.16727860527927077133852
+ALL PASS

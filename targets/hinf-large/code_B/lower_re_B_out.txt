@@ -1,0 +1,7 @@
+min_a d(a) = 0.8660254680304329  sqrt(3)/2 = 0.8660254037844386
+n=   2  r_min=1.000000  1/(sqrt2 sin(pi/2n))=1.000000  sqrt2 n/pi=0.900316  r_min*beta_n^2=0.750000  (3/(sqrt2 pi)=0.675237)
+n=   3  r_min=1.414214  1/(sqrt2 sin(pi/2n))=1.414214  sqrt2 n/pi=1.350474  r_min*beta_n^2=0.707107  (3/(sqrt2 pi)=0.675237)
+n=   6  r_min=2.732051  1/(sqrt2 sin(pi/2n))=2.732051  sqrt2 n/pi=2.700949  r_min*beta_n^2=0.683013  (3/(sqrt2 pi)=0.675237)
+n=  10  r_min=4.520147  1/(sqrt2 sin(pi/2n))=4.520147  sqrt2 n/pi=4.501582  r_min*beta_n^2=0.678022  (3/(sqrt2 pi)=0.675237)
+n=  50  r_min=22.511611  1/(sqrt2 sin(pi/2n))=22.511611  sqrt2 n/pi=22.507908  r_min*beta_n^2=0.675348  (3/(sqrt2 pi)=0.675237)
+n= 200  r_min=90.032557  1/(sqrt2 sin(pi/2n))=90.032557  sqrt2 n/pi=90.031632  r_min*beta_n^2=0.675244  (3/(sqrt2 pi)=0.675237)

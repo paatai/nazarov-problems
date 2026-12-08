@@ -1,0 +1,9 @@
+/workspace/targets/hinf-large/code_B/constants_check_B.py:9: IntegrationWarning: The integral is probably divergent, or slowly convergent.
+  p = lambda x: quad(w, 0, x, limit=200)[0] if x <= 4 else m - quad(w, x, np.inf, limit=200)[0]
+/workspace/targets/hinf-large/code_B/constants_check_B.py:9: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  p = lambda x: quad(w, 0, x, limit=200)[0] if x <= 4 else m - quad(w, x, np.inf, limit=200)[0]
+alpha=0.75: m=2.622058 q(1)=0.452482 A1=1.105016 B1=19.916860 int=11.943720 sigma=13.337526 s_opt=5.164790 C=27.08475
+alpha=0.84067: m=2.069405 q(1)=0.447416 A1=1.117529 B1=12.930964 int=15.385342 sigma=17.067826 s_opt=5.842572 C=24.18130

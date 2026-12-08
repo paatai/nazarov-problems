@@ -1,0 +1,134 @@
+=== (A) Lemma 2.1: ||T|| on polynomials of degree < L versus the claimed bound ===
+ M    mu     s            roots    L      ||T||_L        bound     ratio
+ 1    10  0.50              [0]  240   1.4289e+00   2.2953e+01  6.23e-02   (L=60,120: 1.4289e+00, 1.4289e+00)
+ 1    10  0.25           [0, 3]  240   8.9027e+00   2.5158e+03  3.54e-03   (L=60,120: 8.9027e+00, 8.9027e+00)
+ 1    40  0.10              [2]  240   1.4856e+01   1.0542e+02  1.41e-01   (L=60,120: 1.4856e+01, 1.4856e+01)
+ 2    40  0.10        [0, 1, 5]  240   1.4735e+04   8.3703e+06  1.76e-03   (L=60,120: 1.4735e+04, 1.4735e+04)
+ 3    20  0.05              [7]  240   2.1634e+01   1.9103e+02  1.13e-01   (L=60,120: 2.1634e+01, 2.1634e+01)
+ 1    80  0.20           [0, 2]  240   5.9543e+02   2.2040e+04  2.70e-02   (L=60,120: 5.9543e+02, 5.9543e+02)
+ 4    30  0.25              [1]  240   1.0008e+01   1.3816e+03  7.24e-03   (L=60,120: 1.0008e+01, 1.0008e+01)
+ 2    60  0.50     [0, 1, 2, 3]  240   3.1073e+03   6.7422e+09  4.61e-07   (L=60,120: 3.1073e+03, 3.1073e+03)
+max ratio ||T||_L / bound = 1.409e-01  -> PASS
+
+=== (B) Proposition 3.1: exact best constant X versus min over (T_0, r_0) of the bound ===
+M=1 mu=   8 n=1 N= 40         lacunary N-2^j: log X =    -0.485, log bound =     0.500 (T0=2, r0=1.000), log(X/bound) =   -0.985
+M=1 mu=   8 n=1 N= 40         dense N-1..N-n: log X =    -0.195, log bound =     0.347 (T0=1, r0=0.710), log(X/bound) =   -0.542
+M=1 mu=   8 n=1 N=130         lacunary N-2^j: log X =    -0.485, log bound =     0.500 (T0=2, r0=1.000), log(X/bound) =   -0.985
+M=1 mu=   8 n=1 N=130         dense N-1..N-n: log X =    -0.195, log bound =     0.347 (T0=1, r0=0.710), log(X/bound) =   -0.542
+M=1 mu=   8 n=1 N=400         lacunary N-2^j: log X =    -0.485, log bound =     0.500 (T0=2, r0=1.000), log(X/bound) =   -0.985
+M=1 mu=   8 n=1 N=400         dense N-1..N-n: log X =    -0.195, log bound =     0.347 (T0=1, r0=0.710), log(X/bound) =   -0.542
+M=1 mu=   8 n=2 N= 40         lacunary N-2^j: log X =    -0.322, log bound =     0.500 (T0=4, r0=1.000), log(X/bound) =   -0.822
+M=1 mu=   8 n=2 N= 40         dense N-1..N-n: log X =    -0.104, log bound =     0.500 (T0=2, r0=1.000), log(X/bound) =   -0.604
+M=1 mu=   8 n=2 N= 40   mixed dense+lacunary: log X =    -0.193, log bound =     0.501 (T0=9, r0=1.000), log(X/bound) =   -0.693
+M=1 mu=   8 n=2 N=130         lacunary N-2^j: log X =    -0.322, log bound =     0.500 (T0=4, r0=1.000), log(X/bound) =   -0.822
+M=1 mu=   8 n=2 N=130         dense N-1..N-n: log X =    -0.104, log bound =     0.500 (T0=2, r0=1.000), log(X/bound) =   -0.604
+M=1 mu=   8 n=2 N=130        one-scale [0,n): log X =    -1.000, log bound =     0.513 (T0=130, r0=1.000), log(X/bound) =   -1.513
+M=1 mu=   8 n=2 N=130   mixed dense+lacunary: log X =    -0.193, log bound =     0.501 (T0=9, r0=1.000), log(X/bound) =   -0.693
+M=1 mu=   8 n=2 N=400         lacunary N-2^j: log X =    -0.322, log bound =     0.500 (T0=4, r0=1.000), log(X/bound) =   -0.822
+M=1 mu=   8 n=2 N=400         dense N-1..N-n: log X =    -0.104, log bound =     0.500 (T0=2, r0=1.000), log(X/bound) =   -0.604
+M=1 mu=   8 n=2 N=400   mixed dense+lacunary: log X =    -0.193, log bound =     0.501 (T0=9, r0=1.000), log(X/bound) =   -0.693
+M=1 mu=   8 n=3 N= 40         lacunary N-2^j: log X =    -0.303, log bound =     0.501 (T0=8, r0=1.000), log(X/bound) =   -0.803
+M=1 mu=   8 n=3 N= 40         dense N-1..N-n: log X =    -0.068, log bound =     0.500 (T0=3, r0=1.000), log(X/bound) =   -0.568
+M=1 mu=   8 n=3 N= 40   mixed dense+lacunary: log X =    -0.193, log bound =     0.503 (T0=27, r0=1.000), log(X/bound) =   -0.695
+M=1 mu=   8 n=3 N=130         lacunary N-2^j: log X =    -0.303, log bound =     0.501 (T0=8, r0=1.000), log(X/bound) =   -0.803
+M=1 mu=   8 n=3 N=130         dense N-1..N-n: log X =    -0.068, log bound =     0.500 (T0=3, r0=1.000), log(X/bound) =   -0.568
+M=1 mu=   8 n=3 N=130   mixed dense+lacunary: log X =    -0.193, log bound =     0.503 (T0=27, r0=1.000), log(X/bound) =   -0.695
+M=1 mu=   8 n=3 N=400         lacunary N-2^j: log X =    -0.303, log bound =     0.501 (T0=8, r0=1.000), log(X/bound) =   -0.803
+M=1 mu=   8 n=3 N=400         dense N-1..N-n: log X =    -0.068, log bound =     0.500 (T0=3, r0=1.000), log(X/bound) =   -0.568
+M=1 mu=   8 n=3 N=400   mixed dense+lacunary: log X =    -0.193, log bound =     0.503 (T0=27, r0=1.000), log(X/bound) =   -0.695
+M=1 mu=   8 n=4 N= 40         lacunary N-2^j: log X =    -0.303, log bound =     0.501 (T0=16, r0=1.000), log(X/bound) =   -0.804
+M=1 mu=   8 n=4 N= 40         dense N-1..N-n: log X =    -0.017, log bound =     0.500 (T0=4, r0=1.000), log(X/bound) =   -0.517
+M=1 mu=   8 n=4 N= 40   mixed dense+lacunary: log X =    -0.104, log bound =     0.503 (T0=27, r0=1.000), log(X/bound) =   -0.607
+M=1 mu=   8 n=4 N=130         lacunary N-2^j: log X =    -0.303, log bound =     0.501 (T0=16, r0=1.000), log(X/bound) =   -0.804
+M=1 mu=   8 n=4 N=130         dense N-1..N-n: log X =    -0.017, log bound =     0.500 (T0=4, r0=1.000), log(X/bound) =   -0.517
+M=1 mu=   8 n=4 N=130   mixed dense+lacunary: log X =    -0.104, log bound =     0.503 (T0=27, r0=1.000), log(X/bound) =   -0.607
+M=1 mu=   8 n=4 N=400         lacunary N-2^j: log X =    -0.303, log bound =     0.501 (T0=16, r0=1.000), log(X/bound) =   -0.804
+M=1 mu=   8 n=4 N=400         dense N-1..N-n: log X =    -0.017, log bound =     0.500 (T0=4, r0=1.000), log(X/bound) =   -0.517
+M=1 mu=   8 n=4 N=400   mixed dense+lacunary: log X =    -0.104, log bound =     0.503 (T0=27, r0=1.000), log(X/bound) =   -0.607
+M=1 mu=   8 n=6 N= 40         dense N-1..N-n: log X =    -0.012, log bound =     0.500 (T0=6, r0=1.000), log(X/bound) =   -0.513
+M=1 mu=   8 n=6 N= 40                 random: log X =    -0.485, log bound =     0.504 (T0=39, r0=1.000), log(X/bound) =   -0.989
+M=1 mu=   8 n=5 N= 40   mixed dense+lacunary: log X =    -0.065, log bound =     0.503 (T0=27, r0=1.000), log(X/bound) =   -0.567
+M=1 mu=   8 n=6 N=130         lacunary N-2^j: log X =    -0.303, log bound =     0.506 (T0=64, r0=1.000), log(X/bound) =   -0.809
+M=1 mu=   8 n=6 N=130         dense N-1..N-n: log X =    -0.012, log bound =     0.500 (T0=6, r0=1.000), log(X/bound) =   -0.513
+M=1 mu=   8 n=6 N=130   mixed dense+lacunary: log X =    -0.065, log bound =     0.508 (T0=81, r0=1.000), log(X/bound) =   -0.573
+M=1 mu=   8 n=6 N=400         lacunary N-2^j: log X =    -0.303, log bound =     0.506 (T0=64, r0=1.000), log(X/bound) =   -0.809
+M=1 mu=   8 n=6 N=400         dense N-1..N-n: log X =    -0.012, log bound =     0.500 (T0=6, r0=1.000), log(X/bound) =   -0.513
+M=1 mu=   8 n=6 N=400   mixed dense+lacunary: log X =    -0.065, log bound =     0.508 (T0=81, r0=1.000), log(X/bound) =   -0.573
+M=1 mu=  24 n=1 N= 40         dense N-1..N-n: log X =    -1.195, log bound =    -0.312 (T0=1, r0=0.210), log(X/bound) =   -0.883
+M=1 mu=  24 n=1 N=130         dense N-1..N-n: log X =    -1.195, log bound =    -0.312 (T0=1, r0=0.210), log(X/bound) =   -0.883
+M=1 mu=  24 n=1 N=400         dense N-1..N-n: log X =    -1.195, log bound =    -0.312 (T0=1, r0=0.210), log(X/bound) =   -0.883
+M=1 mu=  24 n=2 N= 40         dense N-1..N-n: log X =    -0.216, log bound =     0.599 (T0=2, r0=0.580), log(X/bound) =   -0.814
+M=1 mu=  24 n=2 N= 40        one-scale [0,n): log X =    -3.000, log bound =     1.503 (T0=40, r0=1.000), log(X/bound) =   -4.503
+M=1 mu=  24 n=2 N=130         dense N-1..N-n: log X =    -0.216, log bound =     0.599 (T0=2, r0=0.580), log(X/bound) =   -0.814
+M=1 mu=  24 n=2 N=400         dense N-1..N-n: log X =    -0.216, log bound =     0.599 (T0=2, r0=0.580), log(X/bound) =   -0.814
+M=1 mu=  24 n=3 N= 40         dense N-1..N-n: log X =     0.187, log bound =     1.040 (T0=3, r0=0.710), log(X/bound) =   -0.853
+M=1 mu=  24 n=3 N=130         dense N-1..N-n: log X =     0.187, log bound =     1.040 (T0=3, r0=0.710), log(X/bound) =   -0.853
+M=1 mu=  24 n=3 N=400         lacunary N-2^j: log X =    -0.734, log bound =     1.500 (T0=8, r0=1.000), log(X/bound) =   -2.234
+M=1 mu=  24 n=3 N=400         dense N-1..N-n: log X =     0.187, log bound =     1.040 (T0=3, r0=0.710), log(X/bound) =   -0.853
+M=1 mu=  24 n=6 N= 40         dense N-1..N-n: log X =     0.584, log bound =     1.500 (T0=6, r0=1.000), log(X/bound) =   -0.916
+M=1 mu=  24 n=5 N= 40   mixed dense+lacunary: log X =     0.231, log bound =     1.502 (T0=27, r0=1.000), log(X/bound) =   -1.271
+M=1 mu=  24 n=6 N=130         dense N-1..N-n: log X =     0.584, log bound =     1.500 (T0=6, r0=1.000), log(X/bound) =   -0.916
+M=1 mu=  24 n=6 N=400         dense N-1..N-n: log X =     0.584, log bound =     1.500 (T0=6, r0=1.000), log(X/bound) =   -0.916
+M=1 mu=  48 n=1 N= 40         dense N-1..N-n: log X =    -3.512, log bound =    -2.561 (T0=1, r0=0.090), log(X/bound) =   -0.951
+M=1 mu=  48 n=1 N=130         dense N-1..N-n: log X =    -3.512, log bound =    -2.561 (T0=1, r0=0.090), log(X/bound) =   -0.951
+M=1 mu=  48 n=1 N=400         dense N-1..N-n: log X =    -3.512, log bound =    -2.561 (T0=1, r0=0.090), log(X/bound) =   -0.951
+M=1 mu=  48 n=1 N=400        one-scale [0,n): log X =    -6.000, log bound =    -1.379 (T0=0, r0=0.000), log(X/bound) =   -4.621
+M=1 mu=  48 n=3 N=130         lacunary N-2^j: log X =    -2.206, log bound =     2.622 (T0=8, r0=0.820), log(X/bound) =   -4.828
+M=1 mu=  48 n=4 N= 40         dense N-1..N-n: log X =     0.222, log bound =     1.197 (T0=4, r0=0.580), log(X/bound) =   -0.975
+M=1 mu=  48 n=4 N=130         dense N-1..N-n: log X =     0.222, log bound =     1.197 (T0=4, r0=0.580), log(X/bound) =   -0.975
+M=1 mu=  48 n=4 N=400         dense N-1..N-n: log X =     0.222, log bound =     1.197 (T0=4, r0=0.580), log(X/bound) =   -0.975
+M=1 mu=  48 n=4 N=400                 random: log X =    -6.000, log bound =     3.037 (T0=382, r0=1.000), log(X/bound) =   -9.037
+M=2 mu=  24 n=1 N= 40         lacunary N-2^j: log X =    -1.195, log bound =    -0.312 (T0=2, r0=0.460), log(X/bound) =   -0.883
+M=2 mu=  24 n=1 N=130         lacunary N-2^j: log X =    -1.195, log bound =    -0.312 (T0=2, r0=0.460), log(X/bound) =   -0.883
+M=2 mu=  24 n=1 N=130        one-scale [0,n): log X =    -3.000, log bound =     1.512 (T0=130, r0=1.000), log(X/bound) =   -4.512
+M=2 mu=  24 n=1 N=400         lacunary N-2^j: log X =    -1.195, log bound =    -0.312 (T0=2, r0=0.460), log(X/bound) =   -0.883
+M=2 mu=  24 n=2 N= 40         lacunary N-2^j: log X =    -0.216, log bound =     0.599 (T0=4, r0=0.760), log(X/bound) =   -0.814
+M=2 mu=  24 n=2 N= 40         dense N-1..N-n: log X =    -1.195, log bound =    -0.312 (T0=2, r0=0.460), log(X/bound) =   -0.883
+M=2 mu=  24 n=2 N= 40                 random: log X =    -0.216, log bound =     0.599 (T0=4, r0=0.760), log(X/bound) =   -0.814
+M=2 mu=  24 n=2 N=130         lacunary N-2^j: log X =    -0.216, log bound =     0.599 (T0=4, r0=0.760), log(X/bound) =   -0.814
+M=2 mu=  24 n=2 N=130         dense N-1..N-n: log X =    -1.195, log bound =    -0.312 (T0=2, r0=0.460), log(X/bound) =   -0.883
+M=2 mu=  24 n=2 N=400         lacunary N-2^j: log X =    -0.216, log bound =     0.599 (T0=4, r0=0.760), log(X/bound) =   -0.814
+M=2 mu=  24 n=2 N=400         dense N-1..N-n: log X =    -1.195, log bound =    -0.312 (T0=2, r0=0.460), log(X/bound) =   -0.883
+M=2 mu=  24 n=3 N= 40         lacunary N-2^j: log X =     0.156, log bound =     1.311 (T0=8, r0=0.900), log(X/bound) =   -1.155
+M=2 mu=  24 n=4 N= 40         dense N-1..N-n: log X =    -0.216, log bound =     0.599 (T0=4, r0=0.760), log(X/bound) =   -0.814
+M=2 mu=  24 n=4 N=130         dense N-1..N-n: log X =    -0.216, log bound =     0.599 (T0=4, r0=0.760), log(X/bound) =   -0.814
+M=2 mu=  24 n=4 N=130                 random: log X =    -3.000, log bound =     1.508 (T0=88, r0=1.000), log(X/bound) =   -4.508
+M=2 mu=  24 n=4 N=400         dense N-1..N-n: log X =    -0.216, log bound =     0.599 (T0=4, r0=0.760), log(X/bound) =   -0.814
+M=2 mu=  24 n=6 N= 40         dense N-1..N-n: log X =     0.187, log bound =     1.040 (T0=6, r0=0.840), log(X/bound) =   -0.853
+M=2 mu=  24 n=6 N=130         dense N-1..N-n: log X =     0.187, log bound =     1.040 (T0=6, r0=0.840), log(X/bound) =   -0.853
+M=2 mu=  24 n=6 N=400         dense N-1..N-n: log X =     0.187, log bound =     1.040 (T0=6, r0=0.840), log(X/bound) =   -0.853
+M=3 mu=  24 n=1 N= 40        one-scale [0,n): log X =    -3.000, log bound =     1.502 (T0=40, r0=1.000), log(X/bound) =   -4.502
+M=3 mu=  24 n=2 N=400         lacunary N-2^j: log X =    -3.000, log bound =     0.132 (T0=4, r0=0.690), log(X/bound) =   -3.132
+M=3 mu=  24 n=3 N= 40         dense N-1..N-n: log X =    -1.195, log bound =    -0.311 (T0=3, r0=0.600), log(X/bound) =   -0.883
+M=3 mu=  24 n=3 N=130         dense N-1..N-n: log X =    -1.195, log bound =    -0.311 (T0=3, r0=0.600), log(X/bound) =   -0.883
+M=3 mu=  24 n=3 N=400         dense N-1..N-n: log X =    -1.195, log bound =    -0.311 (T0=3, r0=0.600), log(X/bound) =   -0.883
+M=3 mu=  24 n=4 N= 40                 random: log X =    -3.000, log bound =     1.502 (T0=37, r0=1.000), log(X/bound) =   -4.502
+M=3 mu=  24 n=6 N= 40         dense N-1..N-n: log X =    -0.216, log bound =     0.599 (T0=6, r0=0.830), log(X/bound) =   -0.815
+M=3 mu=  24 n=6 N=130         dense N-1..N-n: log X =    -0.216, log bound =     0.599 (T0=6, r0=0.830), log(X/bound) =   -0.815
+M=3 mu=  24 n=6 N=400         dense N-1..N-n: log X =    -0.216, log bound =     0.599 (T0=6, r0=0.830), log(X/bound) =   -0.815
+M=3 mu=  24 n=6 N=400        one-scale [0,n): log X =    -3.000, log bound =     1.538 (T0=400, r0=1.000), log(X/bound) =   -4.538
+M=5 mu=  16 n=1 N= 40         dense N-1..N-n: log X =    -2.000, log bound =    -1.206 (T0=1, r0=0.560), log(X/bound) =   -0.794
+M=5 mu=  16 n=1 N= 40                 random: log X =    -2.000, log bound =    -1.206 (T0=1, r0=0.560), log(X/bound) =   -0.794
+M=5 mu=  16 n=1 N=130         dense N-1..N-n: log X =    -2.000, log bound =    -1.206 (T0=1, r0=0.560), log(X/bound) =   -0.794
+M=5 mu=  16 n=1 N=400         dense N-1..N-n: log X =    -2.000, log bound =    -1.206 (T0=1, r0=0.560), log(X/bound) =   -0.794
+M=5 mu=  16 n=2 N=130         lacunary N-2^j: log X =    -2.000, log bound =    -0.018 (T0=4, r0=0.770), log(X/bound) =   -1.982
+M=5 mu=  16 n=3 N=400                 random: log X =    -1.491, log bound =     1.029 (T0=310, r0=1.000), log(X/bound) =   -2.520
+M=5 mu=  16 n=6 N= 40         dense N-1..N-n: log X =    -0.583, log bound =     0.323 (T0=6, r0=0.890), log(X/bound) =   -0.906
+M=5 mu=  16 n=6 N=130         dense N-1..N-n: log X =    -0.583, log bound =     0.323 (T0=6, r0=0.890), log(X/bound) =   -0.906
+M=5 mu=  16 n=6 N=130        one-scale [0,n): log X =    -2.000, log bound =     1.011 (T0=130, r0=1.000), log(X/bound) =   -3.011
+M=5 mu=  16 n=6 N=400         dense N-1..N-n: log X =    -0.583, log bound =     0.323 (T0=6, r0=0.890), log(X/bound) =   -0.906
+444 (weight, head) pairs; max log(X / bound) = -0.513 -> PASS
+
+=== cross-check of X (double precision vs 60-digit Gram-Schmidt) ===
+M=1 mu=24.0 head=[112, 120, 124, 126] N=128: X(double) = 5.0642469961e-01, X(mp) = 5.0642469961e-01, rel.diff = 8.8e-16
+M=2 mu=48.0 head=[0, 5, 30] N=64: X(double) = 3.3251491060e-03, X(mp) = 3.3251491060e-03, rel.diff = 0.0e+00
+M=1 mu=48.0 head=[60, 61, 62, 63] N=64: X(double) = 1.2484079753e+00, X(mp) = 1.2484079753e+00, rel.diff = 9.2e-15
+
+=== (B') random polynomial weights Phi (degree <= 6), random and structured heads ===
+trial   0: deg=3 scale=  12 Lambda1=  61.37 n=4 N= 70   mixed dense+lacunary: log(X/bound) =  -11.293
+trial  20: deg=4 scale=   4 Lambda1=  15.96 n=2 N= 20                 random: log(X/bound) =   -5.745
+trial  40: deg=2 scale=   1 Lambda1=   4.11 n=4 N= 20         lacunary N-2^j: log(X/bound) =   -2.601
+trial  60: deg=2 scale=  12 Lambda1=  16.74 n=4 N= 70         lacunary N-2^j: log(X/bound) =   -5.915
+trial  80: deg=1 scale=  12 Lambda1=  14.25 n=3 N= 20         lacunary N-2^j: log(X/bound) =   -8.672
+trial 100: deg=2 scale=  12 Lambda1=  13.75 n=3 N= 20         dense N-1..N-n: log(X/bound) =   -1.679
+max log(X / bound) over random weights = -0.663 -> PASS

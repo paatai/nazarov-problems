@@ -1,5 +1,6 @@
-STATUS (2026-12-08 10:10 UTC): pass 1 IN PROGRESS. §0–§5 written: **C_*(β) ≤ 27.1β^{−2}** (exponent 2), proof complete
-but UNAUDITED. Numerics for Lemma B.1 done (§8.1). Still to do: pipeline numerics, lower-bound section, ledger entry.
+STATUS (2026-12-08 10:25 UTC): pass 1 COMPLETE, all UNAUDITED. **C_*(β) ≤ 27.1β^{−2}** (exponent 2; §5). **For the
+real-part form the order is exactly β^{−2}**: C_*^{Re}(β) ≥ 0.675β^{−2} − 0.451 (§7, elementary). So no real-sign argument can
+beat β^{−2}. For the modulus form the exponent is in [1,2]. Numerics in §8; claims appended to NOTE §6 as B1–B12.
 
 # Constructor B — the exponent of C_*(β) for "H^∞ is large in H²" (N140 / P014-Q2)
 
@@ -20,18 +21,18 @@ for u ≥ 0 and R > 0.
 
 | # | Claim | Tag | Where |
 |---|---|---|---|
-| B1 | **A priori estimate for the partial minimizers:** for g = f + k_λ(f), every O ∈ H^∞ with ‖O‖_∞ ≤ 1 gives ∫\|g\|φ'(\|g\|)(1 − Re O) ≤ M_φ‖f‖₂‖1 − O‖₂ + 4√λ‖f‖₂²; hence X_R(\|g\|) ≤ 2M_φ²‖f‖₂²/(φ'(R)²R) + 8√λ‖f‖₂²/φ'(R) for all R > 0 (weak-L² tails, uniformly as λ → 0) | [proved] | §3, Lemma B.1 |
-| B2 | Moment bound for the new functional Φ_{α,s}: ∫Ψ_α(min(\|g\|,Y)/s) ≤ s^{−2}(σ_α + e(λ,Y)), e → 0 as λ → 0 | [proved] | §4, Cor. B.2 |
-| B3 | **Main theorem: C_*(β) ≤ s m_α(1 + 2σ_α/s²) β^{−2} for every α ∈ (½,1), s > 0; with α = ¾, s = 5.1648: C_*(β) ≤ 27.09 β^{−2}; with α = 0.8407: C_*(β) ≤ 24.19 β^{−2}.** Real-part form. So the exponent of 1/β is between 1 and 2 | [proved] — UNAUDITED; constants [numerical evaluation of explicit integrals, 25 digits] | §5, Thm. B.3 |
+| B1 | **A priori estimate for the partial minimizers:** for g = f + k_λ(f), every O ∈ H^∞ with ‖O‖_∞ ≤ 1 gives ∫\|g\|φ'(\|g\|)(1 − Re O) ≤ M_φ‖f‖₂‖1 − O‖₂ + 4√λ‖f‖₂²; hence X_R(\|g\|) ≤ 2M_φ²‖f‖₂²/(φ'(R)²R) + 8√λ‖f‖₂²/φ'(R) for all R > 0 (weak-L² tails, uniformly as λ → 0) | [proved] — UNAUDITED | §3, Lemma B.1 |
+| B2 | Moment bound for the new functional Φ_{α,s}: ∫Ψ_α(min(\|g\|,Y)/s) ≤ s^{−2}(σ_α + e(λ,Y)), e → 0 as λ → 0 | [proved] — UNAUDITED | §4, Cor. B.2 |
+| B3 | **Main theorem: C_*(β) ≤ s m_α(1 + 2σ_α/s²) β^{−2} for every α ∈ (½,1), s > 0; with α = ¾, s = 5.1648: C_*(β) ≤ 27.09 β^{−2}; with α = 0.8407: C_*(β) ≤ 24.19 β^{−2}.** Real-part form. So the exponent of 1/β is between 1 and 2 | [proved] — UNAUDITED; constants [numerical evaluation of explicit integrals, 25 digits; independent check to 5 digits, §8.4] | §5, Thm. B.3 |
 | B4 | Non-uniform version: ‖F‖_∞ ≤ 13.55 and \|Re⟨F,ψ_j⟩\| ≥ a_j‖ψ_j‖_*²/2 for every (B_ℝ) system (no lower bound on ‖ψ_j‖_*) | [proved] — UNAUDITED | §6, Cor. B.4 |
 | B5 | Disc algebra: A is large with every C > 27.09 β^{−2} | [proved] — UNAUDITED (the paper's Thm. 5.1 argument with the new key estimate) | §6, Cor. B.5 |
 | B6 | The paper's own functional (φ' = arctan) together with Lemma B.1 already gives C_*(β) ≤ (222 + 202 log(16/β))β^{−2} | [proved] — UNAUDITED | §6, Remark B.6 |
-| B7 | Rescaling alone (Φ_s(z) = s²Φ(z/s), no Lemma B.1) gives C_*(β) ≲ β^{−5/2} | [proved] (elementary; superseded by B3) | §6, Remark B.7 |
+| B7 | Rescaling alone (Φ_s(z) = s²Φ(z/s), no Lemma B.1) gives C_*(β) ≲ β^{−5/2} | [sketch; superseded by B3, not used] | §6, Remark B.7 |
 | B8 | The extremal weight of the paper's Remark 9.2 cannot come from minimizers (it violates Lemma B.1) | [proved] | §6, Remark B.8 |
 | B9 | Hypothesis of the paper's Remark 9.3 (uniform L² bound on minimizers) | [open], but no longer needed: Lemma B.1 gives the weak-L² version, which suffices with α < 1 | §6 |
-| B10 | Limits: the architecture (Bang inequality + test-function bound + ‖∇Φ‖_∞) cannot certify an order better than β^{−2} | [heuristic, with a precise sub-statement proved] | §7 |
-| B11 | Lower bound: nothing better than 1.144/β; exponent κ ∈ [1, 2] | [open] | §7 |
-| B12 | Numerics: Lemma B.1 on 11 adversarial inputs × 3 functionals (max ratio to the bound 0.16); full pipeline | [numerical] | §8 |
+| B10 | **The real-part form is exactly of order β^{−2}:** C_*^{Re}(β) ≥ 1/(√2 sin(π/(2n))) ≥ 0.675β^{−2} − 0.451, n = ⌊3/(2β²)⌋, for all F ∈ H^∞ (Nazarov's two-dimensional system). Hence no argument that proves the real-part form (every real-sign maximization) can beat β^{−2}, and B3 is optimal up to the constant for what it proves | [proved] (elementary) | §7, Prop. B.10 |
+| B11 | Modulus form: lower bound still 1.144/β (paper Prop. 1.7(a)), so κ ∈ [1, 2]. Local certificates (one-coordinate phase or sign comparisons + test-function bounds) give at most r_j ≥ a_j‖ψ_j‖₂², which is ≍ a_jβ² on Nazarov's system [proved]; κ < 2 needs a non-local estimate such as (ME_γ) | [open] | §7 |
+| B12 | Numerics: Lemma B.1 on 11 adversarial inputs × 3 functionals (max ratio to the bound 0.16); full pipeline on 5 families, all sign patterns (every inequality of the chain holds, final ratio ≥ 1.97 against a prediction ≥ 1); check of B.10 | [numerical] | §8 |
 
 Constants (`code_B/constants_B.py`, output `code_B/constants_B_out.txt`): for α = ¾,
 m_α = 2.622058, p_α(1) = 0.830896, q_α(1) = 0.452482, A₁ = 1.105016, B₁ = 19.916860, ∫ = 11.943737, **σ_α = 13.337543**,
@@ -221,3 +222,196 @@ and Re⟨F,ψ_j⟩ is the limit of Re⟨F_θ,ψ_j⟩, so |Re⟨F,ψ_j⟩| ≥ a_
 
 *Where each hypothesis enters.* (B_ℝ) gives ‖f‖, ‖f'_j‖, ‖ψ_j‖ ≤ 1, used in I(g) ≤ ½ (Cor. B.2(i)), in Lemma B.1 (through
 ‖f‖₂ only) and in the defect bound. (N_β) is used only through b_j ≥ β. Positivity of a_j is not used.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## §6. Consequences and side results
+
+**Corollary B.4 (non-uniform version; replaces paper Theorem 1.6).** [proved — UNAUDITED] Let J be countable, let ψ_j ∈ H²
+satisfy (B_ℝ), let a_j ≥ 0 with Σa_j² ≤ 1, ½ < α < 1 and s > 0. There is F ∈ H^∞ with ‖F‖_∞ ≤ s m_α and
+  |Re⟨F,ψ_j⟩| ≥ a_j‖ψ_j‖_*² / (1 + 2σ_α/s²)  for every j.
+For α = ¾ and s = √(2σ_α): ‖F‖_∞ ≤ m_α√(2σ_α) = 13.543 and |Re⟨F,ψ_j⟩| ≥ a_j‖ψ_j‖_*²/2 (paper: π/2 and a_j‖ψ_j‖_*⁴/K₀).
+
+*Proof.* Finite J: there is nothing to prove for a j with a_j = 0 or ‖ψ_j‖_* = 0. Fix θ ∈ (0,1). For each other j apply
+Lemma B.4 with b₀ := ‖ψ_j‖_* (≤ ‖ψ_j‖₂ ≤ 1); this gives Y_j and λ₀(j), and we take λ ≤ min_j λ₀(j). The finite case of the
+proof of Theorem B.3 gives ε̄_jRe⟨F_λ,ψ_j⟩ ≥ a_j(1−θ)²‖ψ_j‖_*²/D_λ(j), where D_λ(j) = 1 + 2s^{−2}(σ_α + e(λ, Y_j/s)) tends to
+1 + 2σ_α/s² as λ → 0 (finitely many j). (H1) holds because Σa_j² ≤ 1. Let λ → 0 and then θ → 0 as there. Countable J: the
+lower bounds c_j = a_j‖ψ_j‖_*²/(1 + 2σ_α/s²) and the bound s m_α do not depend on the finite subsystem, so paper Lemma 4.9
+applies as in the paper's derivation of Theorem 1.6. ∎
+
+**Corollary B.5 (disc algebra).** [proved — UNAUDITED] Under the hypotheses of Theorem B.3 the following holds for every
+C > s m_α(1 + 2σ_α/s²)β^{−2}, in particular every C > 27.09β^{−2} (α = ¾) or C > 24.19β^{−2} (α = 0.8407): for every (a_j)
+with Σa_j² = 1 there is F ∈ A with ‖F‖_∞ ≤ C and |Re⟨F,ψ_j⟩| ≥ a_j for all j.
+
+*Proof.* Use the paper's proof of Theorem 5.1 with three changes. Write θ_w for the paper's weight exponent θ ∈ (0,½) and θ
+for the parameter of Lemma B.4.
+(1) Replace π/2 by M_φ = s m_α throughout: the Lipschitz constant of I and Ψ_λ, and the bounds for |G^{(k)}| and ‖H‖_∞.
+(2) In Step 2, replace Lemma 4.8 by Lemma B.4 with b₀ := (1−η)β; then Y and λ₀ depend only on α, s, θ and (1−η)β, not on
+j or k. For λ ≤ λ₀ and k ≥ k(j), Lemma B.4 applies to D_{r_k}f, D_{r_k}f'_j and ψ = D_{r_k}ψ_j: D_{r_k} is a contraction of
+H², so all three have norm ≤ 1, and ‖D_{r_k}ψ_j‖_* ≥ (1−η)β. This gives
+Br(g'^{(k)}_j, g^{(k)}) ≥ 2ã_j²(1−θ)²(1−η)²β²/D_λ with D_λ = 1 + 2s^{−2}(σ_α + e(λ,Y/s)), so the paper's (5.2) becomes
+  ε̄_jRe⟨H_λ,ψ_j⟩ ≥ (1−2θ_w)^{1/2}(1−θ)²(1−η)²β² a_j / D_λ.
+(3) In Step 3, take λ_i := min(1/i, λ₀). Then D_{λ_i} → 1 + 2σ_α/s², H ∈ A with ‖H‖_∞ ≤ s m_α, and
+|Re⟨H,ψ_j⟩| ≥ (1−2θ_w)^{1/2}(1−θ)²(1−η)²β²a_j/(1 + 2σ_α/s²).
+Rescale H and choose θ_w, θ, η small enough for the given C. ∎
+
+**Remark B.6 (the paper's functional plus Lemma B.1: a logarithmic loss).** [proved — UNAUDITED; superseded by B3]
+For φ' = arctan, Lemma B.1 gives X_x ≤ 8/x + 32√λ/π for x ≥ 1, since arctan x ≥ π/4. In the paper's Lemma 4.8, take the
+cutoff R := 16/β in the outer test function. Then:
+(i) ‖1−O‖₂² ≤ 2Σ_i(√2/R)X_{R/√2}(u_i) ≤ 64/R² + o_λ(1), so ‖1−O‖₂ ≤ β/2 + o_λ(1);
+(ii) |τ|²(1+V²) ≤ 1 + min(V,R)² ≤ 1 + Σ_i min(u_i,R)², and the layer-cake computation of §4 gives
+  ∫min(u,R)² ≤ [∫_{u≤1}u² + N(1) + X_1] + X_1 + 2∫_1^R X_x dx ≤ c₂ + 16 + 16 log R + o_λ(1).
+Hence Br ≥ (t²/2)(b/2)²/(1 + 2c₂ + 32 + 32 log(16/β)) − o_λ(1). The rest of the proof gives
+  C_*(β) ≤ 2π(33 + 2c₂ + 32 log(16/β))β^{−2} ≤ (222 + 202 log(16/β))β^{−2}.
+So Lemma B.1 alone gives exponent 2 up to a logarithm with the paper's functional. The logarithm is genuine for this route:
+when X_x ≍ 1/x, ∫min(u,R)² ≍ log R. This is the reason for α < 1.
+
+**Remark B.7 (rescaling alone).** [sketch; superseded by B3, not used] With Φ_s(z) = s²Φ(z/s) and only the paper's
+information I ≤ ½, optimizing s gives a bound of order β^{−5/2} (about 23.8β^{−5/2} for β ≲ 0.83). The details are omitted
+because Theorem B.3 is better.
+
+**Remark B.8 (the extremal weight of the paper's Remark 9.2 cannot come from minimizers).** [proved] In Remark 9.2,
+u = H1_E with m(E) = ℓ and ℓφ(H) = ½, so H ≥ 1/(πℓ) and X_R(u) = ℓ(H − R)_+ ≥ 1/π − Rℓ. Suppose u = |g| for a paper
+minimizer g = f + k_λ(f) with ‖f‖₂ ≤ 1. Then Lemma B.1(b) at R = 20 gives
+X_20(u) ≤ π²/(40 arctan²20) + 8√λ/arctan 20 ≤ 0.10668 + 5.261√λ.
+For ℓ ≤ 0.0105 and λ ≤ 9·10^{−8} this contradicts X_20(u) ≥ 1/π − 0.21 = 0.10831. Remark 9.2 needs ℓ → 0, so its
+configuration (u₁ = u₂ = u) is excluded in the regime it is about. This is the "more information about the minimizers"
+that Remark 9.2 asks for.
+
+**Remark B.9 (the hypothesis of the paper's Remark 9.3).** [open; not needed] The uniform bound ‖g‖₂² + ‖g'_j‖₂² ≤ S is
+neither proved nor disproved. Lemma B.1 is a weak-L² bound and gives only ∫min(|g|,R)² ≤ C log R. In §8.1 the tails behave
+like X_R ∝ R^{−1.02} over the accessible range of R, but ‖g‖₂ ≤ 1.2 in every tested case [numerical, inconclusive].
+Theorem B.3 obtains the conclusion of Remark 9.3 (order β^{−2}) unconditionally, by changing the functional.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## §7. Limits: the real-part form is exactly of order β^{−2}
+
+Let C_*^{Re}(β) be defined as C_*(β) (paper, before Prop. 1.7), with |Re⟨F,ψ_j⟩| ≥ a_j in place of |⟨F,ψ_j⟩| ≥ a_j. Then
+C_*(β) ≤ C_*^{Re}(β). Theorem B.3 proves the real-part form. So does every argument based on maximization over real signs:
+Nazarov's, the paper's Theorems 4.1 and 5.1, and Theorem B.3.
+
+**Proposition B.10.** [proved] Let 0 < β ≤ √3/2 and n := ⌊3/(2β²)⌋ (so n ≥ 2). Then
+  C_*^{Re}(β) ≥ 1/(√2 sin(π/(2n))) ≥ √2n/π ≥ (3/(√2π))β^{−2} − √2/π = 0.6752β^{−2} − 0.4502.
+Together with Theorem B.3, 0.675β^{−2} − 0.451 ≤ C_*^{Re}(β) ≤ 27.09β^{−2}. **So the real-part form has exponent exactly 2.**
+The upper bound is UNAUDITED.
+
+*Proof.* Take the system of the paper's Prop. 1.7(b): ψ_j = (2/n)^{1/2}(cos α_j + z sin α_j), α_j = πj/n, 1 ≤ j ≤ n, and
+let a_j = n^{−1/2}.
+*(B_ℝ).* Let e_j = (cos α_j, sin α_j) ∈ ℝ². Since Σ_j cos 2α_j = Σ_j sin 2α_j = 0 (n ≥ 2), Σ_j e_je_j^T = (n/2)I. So for
+real c, ‖Σc_jψ_j‖₂² = (2/n)|Σc_je_j|² ≤ (2/n)(n/2)|c|² = |c|².
+*(N_β).* For x ∈ [0,1) and σ₁, σ₂ ∈ {±1}, the Möbius function h(z) = σ₁(x + σ₁σ₂z)/(1 + xσ₁σ₂z) has ‖h‖_∞ = 1,
+h(0) = σ₁x and h'(0) = σ₂(1 − x²). Since ψ_j has real Taylor coefficients, ⟨h,ψ_j⟩ = (2/n)^{1/2}(h(0)cos α_j +
+h'(0)sin α_j). Choosing the signs gives ‖ψ_j‖_* ≥ (2/n)^{1/2} sup_{0≤x<1}(x|cos α_j| + (1−x²)|sin α_j|).
+- If |sin α| ≥ |cos α|/2, take x = |cos α|/(2|sin α|), or let x ↑ 1 if this equals 1. The value is (3/4)u + 1/(4u) ≥ √3/2,
+  where u = |sin α|.
+- Otherwise cos²α > 4/5, and x ↑ 1 gives |cos α| > 2/√5 > √3/2.
+So ‖ψ_j‖_* ≥ (3/(2n))^{1/2} ≥ β.
+*Lower bound.* Let F ∈ H^∞ with |Re⟨F,ψ_j⟩| ≥ n^{−1/2} for all j, and write (Re F̂(0), Re F̂(1)) = ρ(cos ϑ, sin ϑ). Then
+Re⟨F,ψ_j⟩ = (2/n)^{1/2}ρ cos(α_j − ϑ). The α_j are spaced π/n apart modulo π, so some α_j lies within π/(2n) of ϑ + π/2
+modulo π, and for it |cos(α_j − ϑ)| ≤ sin(π/(2n)). Hence ρ ≥ 1/(√2 sin(π/(2n))), and
+‖F‖_∞ ≥ ‖F‖₂ ≥ (|F̂(0)|² + |F̂(1)|²)^{1/2} ≥ ρ. Finally use sin x ≤ x and n ≥ 3/(2β²) − 1. ∎
+
+`code_B/lower_re_B.py` confirms that min_α d(α) = √3/2 and that ρ_min = 1/(√2 sin(π/(2n))) exactly, with
+ρ_min·(3/(2n)) → 0.67524. This is the computation in the paper's Prop. 1.7(b), which is stated for the modulus and for F in
+span{1,z} with real coefficients. The only new point is that the real-part form needs no restriction on F, because
+Re⟨F,ψ_j⟩ depends only on (Re F̂(0), Re F̂(1)).
+
+**Consequences.**
+
+(a) [proved] No argument that proves the real-part form gives an order better than β^{−2}. This covers every variant of
+real sign maximization, with any functional, any test functions and any a priori estimates. **So Theorem B.3 is optimal, up
+to the constant, for what it proves.** The question of the exponent is now exactly the question for the modulus form.
+
+(b) [proved] For the modulus form, an improvement must produce genuinely complex solutions. On the system of B.10, every F
+with ‖F‖_∞ < √2n/π has some j with |Re⟨F,ψ_j⟩| < a_j. Yet F = (1+iz)/√2 solves the modulus problem with ‖F‖_∞ = √2
+(paper Prop. 1.7(b)).
+
+(c) [proved, except the last sentence] Local certificates are quadratic. Consider the method with complex phases
+ε ∈ 𝕋^n: maximize Ψ_λ(f_ε) with f_ε = Σε_ja_jψ_j; by (B_ℝ), ‖f_ε‖₂ ≤ √2. Fix j and compare with ε_j ↦ ηε_j for η ∈ 𝕋.
+Write w := ε̄_j⟨F_λ,ψ_j⟩ and t = a_j(1−η)ε_j. The splitting identity (paper Lemma 4.3) and maximality give
+a_j Re((1−η̄)w) ≥ Br(g_η, g) ≥ 0 for every η. Letting η → 1 from both sides gives Im w = 0; then η = −1 gives w =: r_j ≥ 0.
+The weighted Cauchy–Schwarz argument of paper Lemma 4.5, which also works for complex t, gives Br(g_η,g) ≥ (|t|²/2)Q_ω(ψ_j,V_η)
+with Q_ω(ψ,V) := sup_{τ∈H^∞}|⟨τ,ψ⟩|²/∫|τ|²ω(V)^{−1}. Together these give r_j ≥ a_jQ_ω(ψ_j,V_η). Since ω ≤ 1, Cauchy–Schwarz gives
+**Q_ω(ψ,V) ≤ ‖P_+ψ‖₂² ≤ ‖ψ‖₂².**
+On the system of B.10, ‖ψ_j‖₂² = 2/n ≤ (4/3)·(3/(2n)), which is ≍ β² when β is taken as (3/(2n))^{1/2}. So certificates of
+this kind (one-coordinate comparisons plus a test-function bound for the Bregman or Hessian term) prove at most r_j ≳ a_jβ²,
+and with ‖F‖_∞ ≤ M_φ at best C ≍ β^{−2}.
+The complex-phase maximizer itself is good on this system [heuristic, not computed]: for large s, Ψ_λ ≈ ½‖·‖² on these
+small inputs, the maximizing phases are ε_j ∝ e^{∓iα_j}, f = (1 ∓ iz)/√2, and r_j ≈ a_j.
+
+**The precise missing estimate.** [open] An exponent γ < 2 for the modulus form needs a *non-local* lower bound for the
+coefficients of a selected bounded analytic function. For example, consider the scale-invariant estimate for the
+complex-phase maximizer (λ → 0)
+  (ME_γ)  |⟨F,ψ_j⟩| ≥ c a_j‖ψ_j‖_*^γ ‖F‖_∞  for every j,
+which would give C_*(β) ≤ c^{−1}β^{−γ}. Its status on the known cases:
+- On the two extremal examples, (ME_γ) holds with γ = 1. For ψ = β·1, ⟨G,ψ⟩ = βφ'(β) = β‖G‖_∞. On the system of B.10 with
+  complex phases it holds even with γ = 0 (heuristic above).
+- For real signs it fails for every γ < 2, by B.10.
+- The local (Bang-type) certificate cannot give it, by (c).
+Proving (ME_γ) for some γ < 2 would be the next step, even only for systems with ‖ψ_j‖₂ ≍ ‖ψ_j‖_*.
+
+**Lower bounds for the modulus form.** [open] Nothing better than the paper's 1.144β^{−1} (Prop. 1.7(a)). By the paper's
+Prop. 1.7(c), systems in a fixed span{1,…,z^{k−1}} give at most √k/β, and the two-dimensional block of B.10 is defeated by
+phase rotation as in (b). A lower bound of order β^{−κ} with κ > 1 would need infinitely many blocks for which H^∞ cannot
+rotate phases cheaply and simultaneously; I have no candidate [heuristic]. So 1 ≤ κ ≤ 2 for C_*(β), and κ_Re = 2.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## §8. Numerics (evidence only; single-threaded, files < 1 MB)
+
+**§8.1 Lemma B.1** (`code_B/apriori_B.py`; outputs `apriori_B_out_atan.txt`, `apriori_B_out_pow.txt`).
+*Setup.* Grid M = 4096 (analytic frequencies 0..M/2), λ = 10^{−6}, L-BFGS-B with an analytic gradient.
+*Inputs.* 11 adversarial inputs with ‖f‖₂ = 1: Szegő kernels (r up to 0.995), P₊ of spikes of width 2–32, multiscale kernels
+and spikes with phases, and a random degree-40 polynomial.
+*Functionals.* arctan; (α,s) = (¾,1); (¾,5.165).
+*Results.*
+- max_R X_R / (bound of Lemma B.1(b)) = 0.163 (arctan; P₊ spike of width 2), 0.106 (s = 1) and 0.042 (s = 5.165);
+- the tail slope is X_R ∝ R^{−1.02} for spikes;
+- the Euler–Lagrange residual is ≤ 6·10^{−8}.
+So the bound holds with a margin of at least 6, and its 1/R shape is attained.
+
+**§8.2 Full pipeline** (`code_B/pipeline_B.py`, output `pipeline_B_out.txt`; about 4 minutes on one core).
+*Setup.* M = 512, λ = 10^{−4}, n = 6, all 64 sign patterns, α = ¾, s ∈ {1, 5.165}. Discrete dual norms by CLARABEL; the
+test function of Lemma B.4 is projected onto the analytic frequencies, with the outer cutoff at ¾ of max V.
+*Families.* Random degree-12 polynomials, nearby Szegő kernels, P₊ spikes, Nazarov's system of B.10, and clustered nested
+spikes (β = 0.04).
+*Results over 18 runs.*
+- splitting-identity error ≤ 1.1·10^{−10}; Euler–Lagrange residual ≤ 1.5·10^{−8};
+- Bang ratio 2a_jε_jRe⟨F,ψ_j⟩/Br ≥ 1.000, with equality on Nazarov's system;
+- Br/(right side of Lemma B.4 with the actual weight) ≥ 1.013;
+- ε_jRe⟨G,ψ_j⟩/(a_jb_j²/(1 + 2σ/s²)) ≥ 1.97 (prediction ≥ 1). The minimum occurs on Nazarov's system at s = s_opt, where
+  the actual weight integral is ≈ 1 against the bound 1 + 2σ/s² = 2. So the chain is tight there except for the worst-case
+  weight bound;
+- ∫Ψ(|g|/s)/(σ/s²) ≤ 0.05, so Cor. B.2 is far from tight on these inputs;
+- with C_meth := ‖G‖_∞/min_j(|⟨G,ψ_j⟩|/a_j): C_meth·β ∈ [0.42, 1.81] and C_meth·β² ∈ [0.017, 0.92].
+On Nazarov's system C_meth = 3.36–3.59 ≥ 2.732 = 1/(√2 sin(π/12)), as B.10 forces at n = 6: real signs give real
+coefficients, and the argument of B.10 is valid on the grid.
+
+**§8.3 Proposition B.10** (`code_B/lower_re_B.py`, output `lower_re_B_out.txt`): see §7.
+
+**§8.4 Independent check of the constants** (`code_B/constants_check_B.py`, output `constants_check_B_out.txt`). It uses
+scipy quadrature of the defining integrals, with no hypergeometric closed form, and agrees with `constants_B.py` to about
+5 digits: for α = ¾, σ = 13.33753 and C = 27.08475 (against 13.337543 and 27.08477); for α = 0.84067, σ = 17.06783 and
+C = 24.18130 (against 17.06775 and 24.18133). The rounded-up values 27.09 and 24.19 used above are therefore safe.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## §9. Open problems and what to audit
+
+1. [open] The exponent κ of C_*(β): 1 ≤ κ ≤ 2 (B3 and paper Prop. 1.7(a)). For the real-part form, κ_Re = 2 (B3 and B.10).
+2. [open] The missing estimate (ME_γ) of §7, a non-local coefficient bound for complex-phase maximizers. It is the smallest
+   statement I can isolate that would give κ < 2.
+3. [open] Lower bounds of order β^{−κ}, κ > 1, for the modulus form. These need systems that are not in a fixed
+   finite-dimensional polynomial space and that defeat phase rotation.
+4. [open; not needed] The uniform L² bound of the paper's Remark 9.3.
+5. [open, minor] The constant. 2m_α√(2σ_α) is the value of a variational problem over the profile ω = φ''; only the family
+   (1 + r²/s²)^{−α} was tried (best 24.18 at α ≈ 0.8407).
+6. **Audit targets, in order of risk:**
+   - (i) Lemma B.1(a): the test function F_λ(O − 1) ∈ H² and the identity (3.1);
+   - (ii) Lemma B.4: the defect bound with R = Y/√2, the pointwise weight bound for V > Y, and subadditivity;
+   - (iii) Corollary B.2: the layer cake and integration by parts, and the role of min(A₁,B₁);
+   - (iv) the transfer of paper Lemmas 3.2, 4.2–4.6, 4.9 and §4.8 from arctan to Φ_{α,s} (§1);
+   - (v) the constants: an independent recomputation of σ_{3/4} = 13.3375 and m_{3/4} = 2.62206;
+   - (vi) the parameter bookkeeping in Corollaries B.4 and B.5;
+   - (vii) Proposition B.10 (elementary).

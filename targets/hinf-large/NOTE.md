@@ -171,3 +171,29 @@ Main remaining gaps:
 
 If L7 survives the audit, the "Our progress" line of `problems/N140-*/problem.tex` would change; that is the coordinator's
 decision (not edited here).
+
+### §6 addendum — constructor_B pass (2026-12-08 10:30 UTC; nothing here is audited yet)
+
+Paper numbering as in `paper/hinf-large/main.tex`. Here σ_α, m_α are explicit integrals (constructor_B §1, §4); for α = ¾,
+m = 2.622058 and σ = 13.337543 (two independent computations, `code_B/constants_B.py` and `code_B/constants_check_B.py`).
+
+| # | Claim | Tag | Pointer |
+|---|---|---|---|
+| B1 | A priori estimate for partial minimizers (Euler–Lagrange equation tested against F_λ(O−1)): weak-L² tails X_R(\|g\|) ≤ 2M_φ²‖f‖²/(φ'(R)²R) + 8√λ‖f‖²/φ'(R) | [proved] — UNAUDITED | constructor_B §3, Lemma B.1 |
+| B2 | Moment bound for Φ_{α,s} (φ'' = (1+r²/s²)^{−α}, ½<α<1): ∫Ψ_α(min(\|g\|/s,Y')) ≤ s^{−2}(σ_α + o_λ(1)) | [proved] — UNAUDITED | constructor_B §4, Cor. B.2 |
+| B3 | **C_*(β) ≤ 27.09β^{−2}** (α = ¾, s = √(2σ)); ≤ 24.19β^{−2} (α = 0.8407); real-part form; answers Problem 9.1 ("is C_*(β) ≤ Cβ^{−2}?") affirmatively if it survives audit; supersedes L10 (no Hyp. 4.3 needed) | [proved] — UNAUDITED; constants [numerical, two independent quadratures] | constructor_B §5, Thm. B.3, Lemma B.4 |
+| B4 | Non-uniform version: ‖F‖ ≤ 13.55, \|Re⟨F,ψ_j⟩\| ≥ a_j‖ψ_j‖_*²/2 for every (B_ℝ) system | [proved] — UNAUDITED | constructor_B §6, Cor. B.4 |
+| B5 | Disc algebra: any C > 27.09β^{−2} (paper Thm. 5.1 proof with Lemma B.4 per scale) | [proved] — UNAUDITED | constructor_B §6, Cor. B.5 |
+| B6 | Paper's functional + Lemma B.1: C_*(β) ≤ (222 + 202 log(16/β))β^{−2} | [proved] — UNAUDITED; superseded by B3 | constructor_B Remark B.6 |
+| B7 | Rescaling alone gives order β^{−5/2} | [sketch]; superseded | constructor_B Remark B.7 |
+| B8 | The extremal weight of the paper's Remark 9.2 violates Lemma B.1 for ℓ ≤ 0.0105, so it cannot come from minimizers | [proved] | constructor_B Remark B.8 |
+| B9 | Hyp. 4.3 / Remark 9.3 (uniform L² bound on minimizers) | [open]; no longer needed | constructor_B Remark B.9 |
+| B10 | **Real-part form is exactly of order β^{−2}:** C_*^{Re}(β) ≥ 1/(√2 sin(π/(2n))) ≥ 0.675β^{−2} − 0.451, n = ⌊3/(2β²)⌋, for every F ∈ H^∞ (Nazarov's 2-dim system; the paper's Prop. 1.7(b) computation without its restriction on F). Hence no real-sign argument can beat β^{−2}; B3 is optimal for what it proves | [proved] (elementary) | constructor_B §7, Prop. B.10 |
+| B11 | Modulus form: still 1.144β^{−1} ≤ C_*(β) ≤ 27.09β^{−2}. Local certificates (one-coordinate sign or phase comparisons + test-function bounds) give at most \|⟨F,ψ_j⟩\| ≥ a_j‖ψ_j‖₂², which is ≍ a_jβ² on Nazarov's system [proved]. Improving κ < 2 needs a non-local estimate, e.g. (ME_γ): \|⟨F,ψ_j⟩\| ≥ c a_j‖ψ_j‖_*^γ‖F‖_∞ for complex-phase maximizers | [open] | constructor_B §7 |
+| B12 | Numerics: Lemma B.1 (11 inputs × 3 functionals, ratio ≤ 0.163); full pipeline (5 families, all sign patterns; every inequality of the chain holds, final ratio ≥ 1.97 against a prediction ≥ 1); B.10 check | [numerical] | constructor_B §8 |
+
+Main remaining gaps after constructor_B:
+- (i) audit of B1–B5, ranked in constructor_B §9.6;
+- (ii) the exponent for the modulus form, 1 ≤ κ ≤ 2 (κ_Re = 2 by B3 + B10). It needs either a non-local coefficient estimate
+  for complex-phase solutions (κ < 2), or a lower-bound system outside fixed polynomial spaces that defeats phase
+  rotation (κ > 1).

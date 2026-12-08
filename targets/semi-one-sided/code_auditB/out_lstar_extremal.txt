@@ -1,0 +1,25 @@
+/workspace/targets/semi-one-sided/code_auditB/lstar_extremal.py:52: RuntimeWarning: divide by zero encountered in divide
+  return float(np.sum(w / ((1 - t) + (t / rho**2) * g)))
+Theorem 1 bound is trivial (>= 1) unless log(1/rho) > 32 n log 51200 = 347.0 n
+
+=== convergence in the truncation T (half circle, lacunary head n=4, N=64, rho=e^-10) ===
+T=100: V = 5.64352396e-02
+T=200: V = 6.01074613e-02
+T=400: V = 6.20603923e-02
+T=800: V = 6.30678835e-02
+
+=== dependence on the comb frequency M (T=400); Theorem 1's bound is uniform in M ===
+lacunary n=3, N=16, rho=e^-10: V(M=1,2,3,4,6,8,16) = 6.191e-02, 3.250e-01, 8.827e-03, 1.790e-01, 8.165e-03, 4.992e-02, 6.148e-03
+lacunary n=5, N=64, rho=e^-12: V(M=1,2,3,4,6,8,16) = 3.443e-02, 2.401e-01, 3.141e-03, 2.223e-01, 2.812e-03, 1.636e-01, 5.930e-02
+dense n=3, N=40, rho=e^-10: V(M=1,2,3,4,6,8,16) = 3.943e-01, 5.791e-02, 5.653e-02, 8.606e-03, 8.165e-03, 7.727e-03, 6.148e-03
+dense n=5, N=40, rho=e^-12: V(M=1,2,3,4,6,8,16) = 5.704e-01, 9.654e-02, 2.411e-02, 2.326e-02, 2.812e-03, 2.604e-03, 1.854e-03
+
+=== critical window: -log V / n at rho = e^(-A n), lacunary heads N = 2^(n+1), T=400 (only A n <= 12) ===
+ half circle (M=1), A=1: n=1: 0.180, n=2: 0.266, n=3: 0.267, n=4: 0.264, n=5: 0.264, n=6: 0.267
+ half circle (M=1), A=2: n=1: 0.566, n=2: 0.541, n=3: 0.537, n=4: 0.548, n=5: 0.556, n=6: 0.561
+          comb M=2, A=1: n=1: 0.098, n=2: 0.131, n=3: 0.118, n=4: 0.099, n=5: 0.084, n=6: 0.079
+          comb M=2, A=2: n=1: 0.287, n=2: 0.205, n=3: 0.158, n=4: 0.175, n=5: 0.204, n=6: 0.237
+          comb M=3, A=1: n=1: 0.190, n=2: 0.331, n=3: 0.387, n=4: 0.416, n=5: 0.434, n=6: 0.447
+          comb M=3, A=2: n=1: 0.661, n=2: 0.833, n=3: 0.894, n=4: 0.926, n=5: 0.946, n=6: 0.961
+         arc l=1/4, A=1: n=1: 0.017, n=2: 0.063, n=3: 0.066, n=4: 0.059, n=5: 0.051, n=6: 0.044
+         arc l=1/4, A=2: n=1: 0.127, n=2: 0.118, n=3: 0.087, n=4: 0.077, n=5: 0.083, n=6: 0.092

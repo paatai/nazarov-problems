@@ -39,3 +39,13 @@ BMOA solutions (≤ πβ^{−2}) and H^p solutions with p-dependent constants; t
 analyticity of the gradient at λ = 0 (or prove a minimizer exists); withdraw the exponent-2 reading of §6.2; the Kislyakov reference. **N140 = SOLVED in
 repo.** Open: the sharp exponent of 1/β (between 1 and 4). Paper next.
 
+## Constructor B (bc-079d3cad…, `constructor_B.md`, finished 2026-12-08 02:10 PT) — claims under audit
+Theorem B.3: C_*(β) ≤ C_*^{Re}(β) ≤ 27.09β^{−2} (24.19β^{−2} optimized) — exponent 2 (paper: β^{−4}); new weak-L² tail bound for the partial minimizers
+(Lemma B.1: test the Euler–Lagrange equation against F_λ(O − 1)); new functional φ″ = (1 + r²/s²)^{−α}, ½ < α < 1 (Lemma B.4 replaces paper Lemma 4.8);
+Corollary B.4 (non-uniform: ‖F‖_∞ ≤ 13.543, |Re⟨F, ψ_j⟩| ≥ a_j‖ψ_j‖_*²/2); Corollary B.5 (disc algebra); Proposition B.10 (C_*^{Re}(β) ≥ 0.675β^{−2} − 0.451:
+the real-part form is exactly of order β^{−2}). Modulus form: exponent in [1, 2]. Main gap: a non-local estimate for complex-phase solutions.
+
+## Launched (2026-12-08 02:10 PT)
+- Hostile audit B (maximally skeptical; every lemma + literature): bc-6a0eb8ed… → `audit_hostile_B.md`.
+- Blind reconstruction B, level 1 (`blind_statements_B.md`: E1 = Thm B.3, E2 = Cor B.4, E3 = Cor B.5, E4 = Prop B.10): bc-addc7101… → `blind_reconstruction_B.md`.
+

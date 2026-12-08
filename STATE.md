@@ -151,7 +151,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - semi-one-sided (N134): constructor B done (01:52 PT; unaudited): (L*) for every head when F contains an arc of length ½ or a comb; Q5 log-free
   for interval concentration sets / radially decreasing majorants of |f|; general F open. Hostile B (bc-ba051e7d…), blind B (bc-3783e331…): running.
 - quasisymmetry-scale (N083): question (a) beyond j_{0,1} (non-sign-definite backgrounds; growing scales; obstructions) (bc-44cf173a…).
-- hinf-large (N140): the sharp exponent of 1/β (γ < 4; lower bounds) (bc-079d3cad…).
+- hinf-large (N140): constructor B done (02:10 PT; unaudited): exponent 2, C_*(β) ≤ 27.1β^{−2}; real-part form exactly of order β^{−2}
+  (lower bound 0.675β^{−2} − 0.451). Hostile B (bc-6a0eb8ed…), blind B (bc-addc7101…): running.
 
 ## Sixteenth wave (launched 20:36 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - semi-one-sided (P005-Q5 / N134, semi-one-sided uniqueness without the logarithmic factor): constructor A (22:07 PT; unaudited): Q5 open;
