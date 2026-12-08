@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:06 PT (= 23:06 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:07 PT (= 23:07 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -482,8 +482,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   even degree) DISPROVED for n ∈ 28ℕ, n ≥ 2128 → N089 PARTIAL (substantial)** (b222755f; problems.yaml, sheet, openness block, README updated).
   Paper drafted (14:41 PT; 22 pp.; md5 0f062806… / 48c6e199…; Thm 1.1, Cor 1.2 (liminf form), Cor 1.3 (n ≥ 2128; Leydold 1993 disproved), Thm 1.4,
   Prop 1.5; flagged: rewritten octagon proof §§5–7 and the 2128 argument unseen by verifiers; condition ratios checked in floating point (tightest
-  0.992); Remark 8.2 code-only); commit 634bdbc9; paper audits 1 (bc-3d035f49…) and 2 (bc-19ec249a…) running (both told to redo the tightest
-  conditions in interval arithmetic and to check the octagon proof and the 2128 argument).
+  0.992); Remark 8.2 code-only); commit 634bdbc9; paper audit 2 (bc-19ec249a…) running. Paper audit 1 (15:07 PT; AUDIT_paper_1.md): PASS WITH FIXES,
+  4 required (state rigorous verification and ship a certifying script — its interval check confirms every condition; label Remark 8.2 numerical; one false
+  sentence in the proof of Prop 7.5; undefined internal names in three proposition titles); all main results hold.
 - barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Constructor A done (12:54 PT; unaudited; commit f8c0757, md5 36d60ad3…):
   Thm A (first-variation kernel trivial for irrational / odd-denominator rotation numbers), Prop 2 (reproof of Barker–Larman Lemma 2: equal rotation
   numbers p/N, N even ≥ 4), Thm C (uniqueness near discs with q odd in finite-dimensional classes; ≤ 3 intersection components ⇒ K₁ = K₂), Prop 4

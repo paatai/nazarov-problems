@@ -1,0 +1,70 @@
+BJ26   10.5802/ahl.266
+       title: On the number of nodal domains of homogeneous caloric polynomials
+       authors: Matthew Badger, Cole Jeznach
+       journal: Annales Henri Lebesgue  vol 9  issue None  pages 261-298  date [2026, 5, 6]
+BH16   10.1007/s00605-015-0788-6
+       title: A. Stern’s analysis of the nodal sets of some families of spherical harmonics revisited
+       authors: P. Bérard, B. Helffer
+       journal: Monatshefte für Mathematik  vol 180  issue 3  pages 435-468  date [2016, 7]
+Bou15  10.1093/imrn/rnt241
+       title: On Pleijel's Nodal Domain Theorem
+       authors: J. Bourgain
+       journal: International Mathematics Research Notices  vol None  issue None  pages None  date [2013, 12, 18]
+Don14  10.1007/s10455-013-9408-7
+       title: Counting nodal domains in Riemannian manifolds
+       authors: Harold Donnelly
+       journal: Annals of Global Analysis and Geometry  vol 46  issue 1  pages 57-61  date [2014, 6]
+EJN07  10.5802/aif.2335
+       title: On nodal sets and nodal domains on
+                    <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                      <mml:msup>
+                        <mml:mi mathvariant="bold">S</mml:mi>
+                        <mml:mn mathvariant="bold">2</mml:mn>
+                      </mml:msup>
+                    </mml:math>
+                    and
+                    <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                      <mml:msup>
+                        <mml:mrow>
+                          <mml:mi>ℝ</mml:mi>
+                        </mml:mrow>
+                        <mml:mn mathvariant="bold">2</mml:mn>
+                      </mml:msup>
+                    </mml:math>
+       authors: Alexandre Eremenko, Dmitry Jakobson, Nikolai Nadirashvili
+       journal: Annales de l'Institut Fourier  vol 57  issue 7  pages 2345-2360  date [2007]
+Lew77  10.1080/03605307708820059
+       title: On the mininum number of domains in which the nodal lines of spherical harmonics divide the sphere
+       authors: Hans Lewy
+       journal: Communications in Partial Differential Equations  vol 2  issue 12  pages 1233-1244  date [1977, 1]
+Ley96  10.1016/0040-9383(95)00028-3
+       title: On the number of nodal domains of spherical harmonics
+       authors: Josef Leydold
+       journal: Topology  vol 35  issue 2  pages 301-321  date [1996, 4]
+Mae84  10.2307/2323369
+       title: The Jordan Curve Theorem Via the Brouwer Fixed Point Theorem
+       authors: Ryuji Maehara
+       journal: The American Mathematical Monthly  vol 91  issue 10  pages 641-643  date [1984, 12]
+Mil64  10.1090/S0002-9939-1964-0161339-9
+       title: On the Betti numbers of real varieties
+       authors: J. Milnor
+       journal: Proceedings of the American Mathematical Society  vol 15  issue 2  pages 275-280  date [1964, 4]
+NS10   10.1142/9789814324359_0106
+       title: Random Complex Zeroes and Random Nodal Lines
+       authors: Fedor Nazarov, Mikhail Sodin
+       journal: Proceedings of the International Congress of Mathematicians 2010 (ICM 2010)  vol None  issue None  pages 1450-1484  date [2011, 6]
+Ple56  10.1002/cpa.3160090324
+       title: Remarks on courant's nodal line theorem
+       authors: Arke Pleijel
+       journal: Communications on Pure and Applied Mathematics  vol 9  issue 3  pages 543-550  date [1956, 8]
+Ste14  10.1007/s00023-013-0310-4
+       title: A Geometric Uncertainty Principle with an Application to Pleijel’s Estimate
+       authors: Stefan Steinerberger
+       journal: Annales Henri Poincaré  vol 15  issue 12  pages 2299-2319  date [2014, 12]
+
+BJ26   arXiv:2401.07268  title: On the number of nodal domains of homogeneous caloric polynomials
+BH16   arXiv:1407.5564  title: A. Stern's analysis of the nodal sets of some families of spherical harmonics revisited
+Bou15  arXiv:1308.4422  title: On Pleijel's nodal domain theorem
+EJN07  arXiv:math/0611627  title: On nodal sets and nodal domains on S^2 and R^2
+NS10   arXiv:1003.4237  title: Random Complex Zeroes and Random Nodal Lines
+Ste14  arXiv:1306.3103  title: A geometric uncertainty principle with an application to Pleijel's estimate

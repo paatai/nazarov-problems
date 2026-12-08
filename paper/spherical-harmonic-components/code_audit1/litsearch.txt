@@ -1,0 +1,72 @@
+arXiv query: abs:"nodal" AND abs:"spherical harmonics" AND abs:"components"  (6 shown)
+   2022-08-08  2208.04208v1  On the universality of the Nazarov-Sodin constant
+   2020-12-18  2012.10302v1  Concentration for nodal component count of Gaussian Laplace eigenfunctions
+   2020-06-13  2006.07730v1  Fluctuations in the number of nodal domains
+   2019-08-02  1908.00979v1  Topology of the nodal set of random equivariant spherical harmonics on $S^3$
+   2018-03-26  1803.09716v1  Random Nodal Lengths and Wiener Chaos
+   2006-11-21  math/0611627v2  On nodal sets and nodal domains on S^2 and R^2
+arXiv query: abs:"nodal domains" AND abs:"spherical harmonics"  (5 shown)
+   2022-08-08  2208.04208v1  On the universality of the Nazarov-Sodin constant
+   2015-10-01  1510.00339v1  Fluctuations of the total number of critical points of random spherical harmonics
+   2014-07-21  1407.5564v3  A. Stern's analysis of the nodal sets of some families of spherical harmonics revisited
+   2007-06-18  0706.2409v1  On the Number of Nodal Domains of Random Spherical Harmonics
+   2006-11-21  math/0611627v2  On nodal sets and nodal domains on S^2 and R^2
+arXiv query: all:Leydold AND all:conjecture  (2 shown)
+   2026-09-18  2609.21978v1  Hypercube eigenfunctions with two strong nodal domains
+   2025-02-20  2502.14543v1  On strong nodal domains for eigenfunctions of Hamming graphs
+arXiv query: abs:"nodal set" AND abs:"spherical harmonic" AND abs:"ovals"  (0 shown)
+arXiv query: abs:"number of nodal" AND abs:"spherical harmonics" AND abs:"maximal"  (0 shown)
+arXiv query: all:Eremenko AND all:Jakobson AND all:Nadirashvili  (1 shown)
+   2006-11-21  math/0611627v2  On nodal sets and nodal domains on S^2 and R^2
+arXiv query: abs:"nodal components" AND abs:"lower bound"  (1 shown)
+   2026-10-16  2610.23836v1  Uniform restriction lower bounds and nongeodesic common nodal curves in integrable systems
+arXiv query: abs:"Nazarov" AND abs:"Sodin" AND abs:"spherical harmonics" AND abs:"maximal"  (0 shown)
+
+OpenAlex works citing EJN 2007 (W2656397757): 36 total; newest 15:
+   2026-12-02  Many critical points for eigenfunctions on closed surfaces
+   2026-05-06  On the number of nodal domains of homogeneous caloric polynomials
+   2025-12-01  Constructing Riemannian Metrics With Prescribed Nodal Sets for Laplacian Eigenfunctions
+   2022-09-02  Hidden symmetries of the Grothendieck--Teichmüller group
+   2021-11-08  Laplace–Beltrami spectrum of ellipsoids that are close to spheres and analytic perturbation theory
+   2020-07-03  Cech cover of the complement of the discriminant variety. Part II: Deformations of Gauss-skizze
+   2018-11-23  Statistical mechanics of Gaussian fields
+   2018-08-25  The Gauss--skizze decomposition is a Goresky-MacPherson stratification
+   2018-05-04  Extremal and typical results in Real Algebraic Geometry
+   2018-01-31  A problem of Berry and knotted zeros in the eigenfunctions of the harmonic oscillator
+   2018-01-01  DISCRIMINATION BETWEEN ALZHEIMER'S DISEASE AND AMYOTROPHIC LATERAL SCLEROSIS VIA AFFINE INVARIANT SPHERICAL HARMONICS ANALYSIS OF SPECT IMAGES
+   2018-01-01  Review of Yau’s conjecture on zero sets of Laplace eigenfunctions
+   2017-01-01  Some nodal properties of the quantum harmonic oscillator and other Schrödinger operators in ℝ²
+   2016-12-01  Ondes planes tordues et diffusion chaotique
+   2016-09-27  On the geometry of random lemniscates
+OpenAlex works citing Leydold 1996 (W1964276313): 41 total; newest 15:
+   2026-05-06  On the number of nodal domains of homogeneous caloric polynomials
+   2024-10-21  Higher Cheeger ratios of features in Laplace-Beltrami eigenfunctions
+   2023-12-08  Mathematical and numerical modeling of bilipid membrane electroporation : A phase ordering kinetics approach
+   2023-06-28  Phase-field model of bilipid membrane electroporation
+   2022-05-30  Stratospheric Planetary Flows from the Perspective of the Euler Equation on a Rotating Sphere
+   2021-12-31  Non-boundedness of the number of super level domains of eigenfunctions
+   2021-10-26  Level sets of certain Neumann eigenfunctions under deformation of Lipschitz domains Application to the Extended Courant Property
+   2021-10-25  Courant-sharp eigenvalues of compact flat surfaces: Klein bottles and cylinders
+   2021-06-02  Courant-sharp property for Dirichlet eigenfunctions on the Möbius strip
+   2020-07-17  Courant-sharp property for eigenfunctions of the Klein bottle
+   2020-07-17  Courant-sharp eigenvalues of compact flat surfaces: Klein bottles and cylinders
+   2020-07-17  Courant-sharp eigenvalues of compact flat surfaces: Klein bottles and cylinders
+   2020-06-01  Domaines nodaux et points critiques de fonctions propres d’opérateurs de Schrödinger
+   2020-05-26  An Euler-type formula for partitions of the Möbius strip
+   2019-10-01  Bornes sur les nombres de Betti pour les fonctions propres du Laplacien
+OpenAlex works citing Nazarov-Sodin ICM 2010 (W2158396684): 37 total; newest 15:
+   2026-05-17  Zero correlations and averaged fields of orthonormal Gaussian functions
+   2025-08-28  Sampling properties of the zeroes of the Gaussian entire function
+   2025-03-10  On universality for the kinetic wave equation
+   2025-02-11  Littlewood-type theorems for random Dirichlet multipliers
+   2025-01-01  Variations of the Hardy Z-Function and the Montgomery Pair Correlation Conjecture
+   2023-10-02  The forbidden region for random zeros: Appearance of quadrature domains
+   2023-04-14  Gaussian analytic functions of bounded mean oscillation
+   2022-11-18  Local Maxima of White Noise Spectrograms and Gaussian Entire Functions
+   2022-01-01  Signal Analysis via the Stochastic Geometry of Spectrogram Level Sets
+   2021-11-05  Rigidity Hierarchy in Random Point Fields: Random Polynomials and Determinantal Processes
+   2021-05-13  Local weak limits of Laplace eigenfunctions
+   2021-05-04  Fluctuations for zeros of Gaussian Taylor series
+   2019-09-07  Linear response and moderate deviations: hierarchical approach. V
+   2019-01-01  A lower bound for the Bogomolny–Schmit constant for random monochromatic plane waves
+   2019-01-01  Tangent nodal sets for random spherical harmonics

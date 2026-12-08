@@ -1,0 +1,2 @@
+lower bound for c_0(1/28): 0.00108206901439
+upper bound for c_0(1/28): 0.00108207549699

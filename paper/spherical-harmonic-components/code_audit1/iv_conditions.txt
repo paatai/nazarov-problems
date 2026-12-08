@@ -1,0 +1,53 @@
+theta_1 in [0.09706324851341022881845192, 0.09706324851341022881845192]
+sigma_1 in [5.0615392251009269434, 5.0615392251009269434]
+arcsin(1/28) in [0.035721882398078795418, 0.035721882398078795418]
+
+== band, n = 1008 (upper ends of interval enclosures) ==
+  beta_star in [65.9333641, 65.9333641]
+  r_b       in [3.61219536e-8, 3.61219536e-8]
+  beta_2    in [6.37444778e-7, 6.37444778e-7]
+  pi1b      in [9.53315836e-19, 9.53315836e-19]
+  g_b       in [2.0411106, 2.0411106]
+  sin_thc   in [0.499751861, 0.499751861]
+  ratio B0 <= 4.64058e-5   (< 1: True)
+  ratio B1 <= 9.84342e-10   (< 1: True)
+  ratio B2 <= 5.55146e-16   (< 1: True)
+  ratio B3 <= 6.97707e-8   (< 1: True)
+  ratio B4 <= 1.29036e-7   (< 1: True)
+  sin theta_c(m) >= 0.4997: True ; g_b <= 2.042: True
+
+== caps at n = N_0(eta) (upper ends of interval enclosures) ==
+n = 1008, eta = 0.005: kappa_h in [0.308758237055, 0.308758237055]; s_low > mu: True
+   C0<=5.982e-5  C1<=0.61752  C2<=0.62108  C3<=0.00019213  C4<=6.6212e-34  C5<=3.7662e-29  C6<=1.1435e-28
+   all (C0)-(C6) < 1 rigorously: True
+n = 2268, eta = 0.002: kappa_h in [0.49606141972, 0.49606141972]; s_low > mu: True
+   C0<=2.9658e-5  C1<=0.99212  C2<=0.49591  C3<=8.5682e-5  C4<=7.2154e-65  C5<=1.7858e-59  C6<=7.6391e-59
+   all (C0)-(C6) < 1 rigorously: True
+n = 6188, eta = 0.001: kappa_h in [0.498681443351, 0.498681443351]; s_low > mu: True
+   C0<=9.4956e-6  C1<=0.99736  C2<=0.43535  C3<=3.7413e-5  C4<=2.3143e-128  C5<=2.8577e-122  C6<=1.2409e-121
+   all (C0)-(C6) < 1 rigorously: True
+
+== failure one step below N_0 (lower ends) ==
+n = 2240, eta = 0.002: ratio C1 >= 1.0045244 (fails: True)
+n = 6160, eta = 0.001: ratio C1 >= 1.0018964 (fails: True)
+
+== I(eta): closed form (interval) and Riemann sums (independent) ==
+eta = 0.005: closed form in [0.045930202429304, 0.045930202429304]; Riemann sums in [0.04592956909, 0.04593083571]
+eta = 0.002: closed form in [0.047156773180178, 0.047156773180178]; Riemann sums in [0.04715587055, 0.0471576757]
+eta = 0.001: closed form in [0.047436261431988, 0.047436261431988]; Riemann sums in [0.04743520856, 0.04743731413]
+
+== rho_n^- (interval) ==
+n =  2100, eta = 0.005: rho^- in [14.9983947, 14.9983947]
+n =  2128, eta = 0.005: rho^- in [15.31083348, 15.31083348]
+n =  2240, eta = 0.005: rho^- in [16.5668227, 16.5668227]
+n =  2268, eta = 0.002: rho^- in [17.7038914, 17.7038914]
+n =  1008, eta = 0.005: rho^- in [3.513997592, 3.513997592]
+n =  2016, eta = 0.005: rho^- in [14.06502143, 14.06502143]
+n =  6188, eta = 0.001: rho^- in [67.16306144, 67.16306144]
+rho^-_2128 > 15 rigorously: True
+rho^-_2268 > 17 rigorously: True
+
+== Remark 8.2 instances (eta adapted to n): interval check ==
+n = 2044, eta = 0.00214: C1 in [0.99885856, 0.99885856]; max other ratio <= 0.5052; rho^- >= 15.081931
+n = 2072, eta = 0.00212: C1 in [0.99872904, 0.99872904]; max other ratio <= 0.5039; rho^- >= 15.407214
+n = 2100, eta = 0.0021: C1 in [0.99891509, 0.99891509]; max other ratio <= 0.5027; rho^- >= 15.73325
