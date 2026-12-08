@@ -722,3 +722,4 @@
 - 2026-12-08 14:49 PT — boundary-doubling-cones (N099): both confirmations of revision 1 PASS → paper FINAL (13 pp.). 80 final papers.
 - 2026-12-08 14:52 PT — **N123 second pass VERIFIED** (hostile B + blind B): Problem local of the flotation-homothety paper answered positively (C⁹-close symmetric solutions with D ∈ (23/50, ½) are ellipses; uniform neighbourhood on [D_0, ½) with ANRSY). N123 partial (stronger); paper v2.
 - 2026-12-08 14:52 PT — **N231 SOLVED** (hostile + blind): the natural bounded (Bohr) version of almost periodicity at the centre holds; sharp log⁺ size condition; bounded Weyl/Besicovitch versions. Standalone paper writer launched.
+- 2026-12-08 15:10 PT — boundary-doubling-lipschitz (N099) constructor B: Problem 2 of the paper (conical almost monotonicity, the first pass's smallest missing lemma) answered positively, and S(h) < ∞ for stratified uniformly Dini-conical domains; unaudited; hostile audit and blind reconstruction launched.

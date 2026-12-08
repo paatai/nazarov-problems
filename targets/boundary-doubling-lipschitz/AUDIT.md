@@ -47,3 +47,17 @@ of D.4, and Theorem A as written (folklore-level).
 **N099 PARTIAL (modest).** The question remains open for general Lipschitz, even C¹, boundaries in d ≥ 3; the smallest missing lemma is ML1
 (conical almost-monotonicity, N(ρ) ≤ (1 + Cβ)N(2ρ) for (1+β)-bi-Lipschitz perturbations of cones); ML2 (self-similar vertices) also open.
 Catalogue: the polytope result of Cai–Zhuge is added to the known results of P132-Q1 (`catalog/openness/C2_nodal.md`).
+
+## Second pass (constructor B, finished 2026-12-08 15:11 PT; `constructor_B.md`, md5 b036598258fc2d1542795346d85337d3)
+Prompted by paper audit 1 of `paper/boundary-doubling-cones/` (fix R3: the heuristic that the proof of Prop 4.3 cannot reach Problem 2 = ML1 is false).
+Claims: **Theorem F** (ML1 = Problem 2, positive answer): T = {y_d > g(y′)} with g positively homogeneous and L-Lipschitz (any orthonormal frame),
+Θ(0) = 0, Lip(Θ − id) ≤ β ≤ β_0(L) = 1/(68(1+L²)), D ∩ B(0,17ρ) = Θ(T) ∩ B(0,17ρ), u harmonic in D vanishing on ∂D ∩ B(0,17ρ) ⇒ N_u(0,ρ) ≤
+(1 + 34(1+L²)β)N_u(0,2ρ); constants depend only on L (not on d; no compactness of the cone family). New ingredient: the one-sided Euler defect bound
+|F − y′·∇F| ≤ 2.1(1+L²)β|y′| for perturbed cones, up to the vertex. **Theorem F′** (Euler-defect form; mechanism known in substance: LMNN Lemma 4,
+Zhu–Zhuge Prop 3.1, Felli–Ferrero). Pointwise **Cor. F.1** (Dini sequence of conical approximations ⇒ bounded N_h(p,·), factor exp(49(1+L²)∫β dt/t)),
+**Cor. F.2** (Dini one-sided Euler defect suffices), **Example F.3** (twisting cones). **Theorem G**: S(h) < ∞ for stratified uniformly Dini-conical
+domains (with a compactness Lemma K uniform over L-Lipschitz epigraphs); examples G.1 (the paper's Theorem A), G.2 (twisting cones with Dini rate),
+G.3 (curved perturbations of polyhedral cones, any d, L; modulo Hoffman's classical error bound), G.4 (cones in ℝ³ over curvilinear polygons with
+C^{1,Dini} sides), G.5 [sketch]. Constructor A's star-shapedness heuristic [failed]: paper audit 1 is right. Novelty claimed: F, F.2 and G (m ≥ 1) new as
+far as we can tell (modest); F′ and G (m = 0) known in substance. Open: general Lipschitz/C¹ domains in d ≥ 3; ML2 (log-spirals); quantitative version.
+Launched: hostile audit B (`audit_hostile_B.md`) and blind reconstruction B, level 1 (`blind_reconstruction_B.md`).

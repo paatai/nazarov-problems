@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:09 PT (= 23:09 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:11 PT (= 23:11 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -436,7 +436,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   R3 at l. 514, 520, 144; optional items except audit 1 O1–O2 and audit 2 O6; REVISIONS.md); confirmations: auditor 1 PASS (14:43 PT; the new
   Remark 4.9 proof airtight), auditor 2 PASS (14:49 PT) → **paper FINAL** (13 pp.; 80 final papers). In parallel,
   constructor B on ML1 = Problem 2 in full
-  (targets/boundary-doubling-lipschitz/constructor_B.md; bc-0566d05d…) running; if ML1 is verified, paper v2.
+  (targets/boundary-doubling-lipschitz/constructor_B.md; bc-0566d05d…; done 15:10 PT: Theorem F = ML1 positive, N(ρ) ≤ (1 + 34(1+L²)β)N(2ρ) for
+  β ≤ 1/(68(1+L²)), constants depending only on L; Theorem G: S(h) < ∞ for stratified uniformly Dini-conical domains (twisting cones, curved
+  polyhedral cones, ℝ³ cones over curvilinear polygons); hostile B and blind B launched); if verified, paper v2.
 - The remaining untargeted open problems are rated low tractability or are verification tasks of claimed 2026 preprints (UNCLEAR: N084,
   N097, N098, N143, N145, N153), which are not targets. (Written before the deadline extension; the 12:45 PT time box stands, and promising
   results can get a constructor B.)
