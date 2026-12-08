@@ -26,3 +26,20 @@ From `blind_statements.md`, NOTE §§1–5 and the literature only, own proofs; 
 Numerics (`code_blind/`, evidence only) agree, including an exact Laguerre closed form.
 Status: blind passed; hostile audit (bc-4a2beaf7…) running.
 
+## Hostile audit (bc-4a2beaf7…, `audit_hostile.md`), finished 2026-12-07 18:31 PT — recorded by the coordinator
+No fatal error. **Main Theorem VALID** (λ_0 ≪ m for every non-rotation; WAT and Shapiro's question hold); document VALID WITH FIXES. Main chain valid: §1 /
+Theorem 1, Lemmas 2.1–2.4, Theorem 2, Lemmas 3.1–3.2, Theorem 3, the covering argument. Julia–Carathéodory gives angular limits of φ′ at every point with
+β < ∞; Lusin–Privalov applies (most cleanly to the holomorphic zφ′ − φ); the Lemma 3.2 steps hold. Minor fixes (none touching the logic): Remark 3.3's
+reasoning is a non sequitur (conclusion true); "locally bounded density" (Theorem 3 / NOTE C5) false if read on the target circle — only the per-arc bound
+ψ_*(m|_{E∩K}) ≤ C_K m is proved; the §6 / NOTE N1 "bounded densities" are histogram averages; give Remark 2.5 its two-line proofs.
+Counterexample attempts and numerics (evidence only): no step broken; exact densities match; the sharp local Löwner inequality holds (ratio ≤ 0.82, incl. a
+non-inner case) and fails only in a negative control.
+Literature: still open per Shapiro (2007, 2010, 2012), Shayya (2011), Abi-Khuzam (2019); none of the 21 works citing Nazarov–Shapiro claims a resolution — new
+as far as we can tell.
+
+## Coordinator's verdict (2026-12-07 18:31 PT)
+**VERIFIED (passed hostile audit and blind reconstruction): the WAT conjecture holds — for every holomorphic φ: 𝔻 → 𝔻 that is not a rotation, λ_0 =
+ψ_*(m|_E) ≪ m, so \widehat{φ^n}(n − k) → 0 for every k; in particular Shapiro's question [z^n]φ^n → 0 has a positive answer.** N166 = SOLVED in repo;
+N228 = SOLVED in repo (case k = 0). Apply the wording fixes (per-arc bound, not "locally bounded density"; Remark 3.3; histogram averages; Remark 2.5
+proofs) in the paper. Open: rates of decay for general φ. Paper next.
+

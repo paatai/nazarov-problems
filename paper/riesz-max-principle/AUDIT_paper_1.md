@@ -261,3 +261,59 @@ Other statements stated without proof:
     so "largest found" is accurate).
   - A.5 and A.6: match `blind_reconstruction.md` §9.
   - Rounding direction: see P1.
+
+---
+
+## Re-review of revision 1
+
+**VERDICT: PASS** (re-review completed 2026-12-08 02:35 UTC). All six of my required fixes are correctly applied, the other
+changes introduce no error, and no fix remains.
+
+**What was re-reviewed.**
+- Revision 1 has `main.tex` md5 807c0c3001c0b8861150e3a6298f39e8 and `main.pdf` md5 50c9254de1c53559aa8ea8d6282094e8.
+  These match `STATUS.md` and `REVISIONS.md`.
+- I diffed it word by word against my own copy of the audited source (md5 2e8b4739a99a7aaa50421ce0750112ed). Exactly 16
+  places changed: l. 43, 61, 64, 71, 126, 142, 325, 518, 656, 687–689, 697, 699, 701, 703, 705 and 725. Each is listed in
+  `REVISIONS.md`, and nothing else changed.
+- As before, I did not read `AUDIT_paper_2.md`, did not edit the paper and ran no git write command.
+
+**My required fixes.**
+
+| Fix | Status |
+|---|---|
+| M1 (converse of Prop. 8.2) | Applied, merged with the other audit's text. The hypothesis is now the reflectionless-limit form of the compactness step: every weak limit of ν_n = r_n^{−1}μ_n(x_n + r_n·) at balls with μ_n(B(x_n,r_n)) ≥ ½r_n is 1-reflectionless. The text says this is stronger than (C_1) as stated, and the flatness input is named. The added details are correct. A weak limit ν satisfies ν(B̄(0,1)) ≥ ½ and, by lower semicontinuity on open balls, θ_ν ≤ 1; so ν = λH¹\|_L forces ¼ ≤ λ ≤ ½ and L ∩ B̄(0,1) ≠ ∅. Translating by a point of L ∩ B̄(0,1) gives a line through 0, and λ lies in [⅛, ½] as Problem 3 requires. The passage is labelled "This is a sketch, not a proof, and we have verified neither input." |
+| M2 (positivity) | Applied verbatim: "Steps 1 and 2 do not use the sign of f; Steps 3 and 4 use f ≥ 0." |
+| S1 (abstract item (1)) | Applied: "on an m-plane in ℝ^d, where 2 ≤ m < d, and m−1 ≤ s < m". |
+| S2 (abstract, last sentence) | Applied, merged. The new sentence makes the settlement of d = 3 conditional on the compactness step (unverified for s ≥ 1) and, for s = 1, on flatness in ℝ³. |
+| S3 (§1.4) | Applied verbatim. |
+| C1 ([Jay17]) | Applied: "Real Analysis, Harmonic Analysis, and Applications". |
+| P1 (appendix decimals) | Applied. All 13 values are exactly the truncations I gave: eight in A.2, three in A.4 (1.546, 2.303, 1.8357), one in A.5 (1.035) and one in A.6 (1.050). "(rounded to six decimals)" follows the A.3 list. `code/check_constants.py` changed only in its §4 printing (truncation, 7 decimals in brackets). Re-run in /tmp it reproduces `code/check_constants.txt` exactly, its A.2 lines equal the revised table, and its 7-decimal values agree with `code_audit1/a2_table.txt`. |
+
+**The other changes (no error).**
+- **Proof of Theorem 3.8.** The text now restricts to "x ∉ L with R^sμ(x) ≠ 0" and adds "(a,b) ≠ 0 because
+  e·R^sμ(x) = \|R^sμ(x)\| > 0". This is correct: (a,b) = 0 would make e·R^sμ(x) = ∫P_t(v)(a+bv/t)·F(x′+v)dv vanish. The
+  restriction loses nothing, because the attained supremum is at least A > 0, so a maximizer off L has R^sμ ≠ 0.
+- **Theorem D, thin-shell sentence.** The new statement (the shell's ratio tends to the ratio of μ; it is below 19.2 once the
+  thickness is small, depending on f) is what the proof shows. The convergence R¹μ_δ → R¹μ is uniform, independently of the
+  radial profile g_δ, and the supports converge. The ratio of μ is at most 19.16 < 19.2, so a threshold exists. The statement
+  is consistent with the sentence after the proof ("nothing is proved at a fixed positive thickness").
+- **EN18 tag.** The source (`data/src/P118/main.tex`) uses `\numberwithin{equation}{section}`, and the conjecture's display
+  (label `f2`) is the first numbered equation of §1, so the printed tag is (1.1). The added sentence "We refer to this
+  inequality as (f2)." keeps the later references to (f2) consistent.
+- **Tolsa label.** The arXiv source of [Tol26] cites `NazarovTolsaVolberg1`. In its numeric (siamplain) bibliography of 111
+  items this is item 90: Nazarov–Tolsa–Volberg, Acta Math. 213 (2014), 237–321, i.e. [NToV14]. The new parenthetical note is
+  accurate. My first report called this quote verbatim, but the bracketed label "[NToV]" there was the paper's own and not the
+  printed one; the revision now marks the substitution explicitly.
+
+**Nothing else changed.**
+- No theorem, lemma or proposition statement changed except the listed thin-shell sentence of Theorem D. All constants are
+  unchanged: Table 1, ρ_m(s), C_1, c_2, 19.2, 8300 and g(6/5).
+
+**Build and hygiene.**
+- A /tmp copy of the revised `main.tex` compiles with three pdflatex passes: 0 LaTeX or package warnings, no undefined
+  references, no over- or underfull boxes, 16 pages. Its text is identical to the committed `main.pdf`.
+- The PDF Author is "Curated by Paata Ivanisvili", Creator and Producer are empty, and the acknowledgment is unchanged.
+- The md5 values in `STATUS.md` match the files. `STATUS.md` also updates the "§8.2, converse" row and BEYOND item 11, as fix
+  M1 asked.
+
+**Optional suggestions.** O1, O2, O4, O5, O6 and O8 were not applied; they remain optional and none is required.

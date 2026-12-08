@@ -526,3 +526,5 @@
 - 2026-12-07 18:24 PT — hinf-large paper audit 2: PASS WITH FIXES (no mathematical gap; the real-part form is proved; fixes: a conjugation slip, unproved constants reworded, λ = 0 wording, bibliographic ids). Waiting for audit 1.
 - 2026-12-07 18:27 PT — riesz-max-principle paper revision 1 (all 15 required fixes of both audits; 16 pp.). Sent to both auditors for confirmation.
 - 2026-12-07 18:30 PT — sphere-skeletons v2 paper audit 1: PASS WITH FIXES (§8 correct, all second-pass fixes applied, new references verified; fixes: a proof for Theorem 1.10(c), one wording, the Kidambi count, a step reference, one justification). Waiting for v2 audit 2.
+- 2026-12-07 18:31 PT — wat-conjecture VERIFIED (hostile audit: Main Theorem valid, minor wording fixes, new as far as we can tell; blind: all valid): the WAT conjecture of Nazarov–Shapiro holds and Shapiro's question [z^n]φ^n → 0 has a positive answer. N166 and N228 → SOLVED in repo.
+- 2026-12-07 18:31 PT — hinf-large paper audit 1: PASS WITH FIXES (main theorems correct; local fixes). Revision 1 delegated to the paper writer (both audits merged).
