@@ -91,7 +91,7 @@ $\langle Z_{x,s}^{y,t}\rangle$ instead. Shear invariance fails: the sheared fiel
   preprint found by web search; book not read), and used by HKNL (line 494 above) for slopes $b\ne0$.
 
 ## 4. Case split
-- (W-a) model (W), σ ≤ 1/2 (diffusive): Vargas-type; with rate: our Prop. F.
+- (W-a) model (W), σ ≤ 1/2 (diffusive): Vargas-type; with rate: ledger items F and T2 below.
 - (W-b) model (W), 1/2 < σ < 1, and the sub-ballistic form (F_sb): main target of constructor A.
 - (W-c) model (W), tilted/ballistic form: $Z^{y,t}_{x,s}/p_{t-s}(y-x)\approx Z^{\infty,(v)}_{x,s}Z^{y,t,(v)}_{-\infty}$,
   $v=(y-x)/(t-s)$, for all $y$.
@@ -106,8 +106,8 @@ $\langle Z_{x,s}^{y,t}\rangle$ instead. Shear invariance fails: the sheared fiel
 2. Do not import the discrete exponential-tilt / ratio estimates (HKLN Lemmas 3.2–3.4) into model (W): unnecessary,
    shear invariance is exact there. In discrete space shear invariance fails (lattice), which is why HKLN need them.
 3. Do not claim (F_σ) with the untilted limits for $|y-x|\asymp t-s$: the correct ballistic statement uses tilted
-   limits; the untilted one fails when $Z^{\infty,(v)}\neq Z^\infty$ (they differ in L² by a quantity bounded below
-   for fixed $v\ne0$).
+   limits; the untilted one fails along every ray $y-x=v(t-s)$, $v\ne0$ (ledger item N below:
+   $\langle|\delta|\rangle\to c_\infty(v)>0$).
 4. Hölder/Cauchy–Schwarz with $e^{2\beta^2I_\infty}$ requires $2\beta^2$ in the L² region; use exponents $p$ close to 1.
 5. Shear invariance and the proofs below use white-in-time noise; they do not transfer to model (C) as they stand.
 
@@ -122,6 +122,10 @@ Tags: [proved] = full written proof (audit pending), [conditional on X], [numeri
 - D [proved, Prop. 7]: drift continuity $\|Z^{\infty,(a)}-Z^\infty\|_{L^2}\le C_D|a|^{(d-2)/(2(d-1))}$, $|a|\le1$.
 - T2 [proved, Thm 2]: (F_σ) for every σ<1 and (F_sb) in model (W) in the whole L² region, with
   $\langle|\delta|\rangle\le C_F(t-s)^{-(d-2)/(d+2)}+C'(|y-x|/(t-s))^{(d-2)/(2(d-1))}$.
-- G1 [open]: weak disorder beyond L² in model (W); model (C); model (P) (expected to follow the same route);
-  sharp exponents.
-All [proved] entries are pending hostile audit and blind reconstruction (AUDIT.md).
+- N [proved, Prop. 8]: sharpness of the untilted form: for fixed $v\ne0$ and $y-x=v(t-s)$,
+  $\langle|\delta^{y,t}_{x,s}|\rangle\to c_\infty(v)>0$.
+- Num [numerical, §7]: identities of Lemmas 1–2 to machine precision; d=3 first-order and Monte Carlo evidence that
+  $\|Z^{\infty,(a)}-Z^\infty\|_2^2\asymp|a|^{d-2}$ (better than the proved exponent in D).
+- G1 [open]: weak disorder beyond L² in model (W); model (C) (smallest missing lemma (M1), constructor_A.md §6.3);
+  model (P) [conditional; expected to follow the same route]; sharp exponents.
+All [proved] entries are pending hostile audit and blind reconstruction (per `targets/ROLES.md`).

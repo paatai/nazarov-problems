@@ -38,3 +38,15 @@ Build: four pdflatex passes, each with exit code 0. No warnings, no undefined re
 boxes, 13 pp. The PDF metadata are unchanged (Title, Author "Curated by Paata Ivanisvili", Creator and Producer empty). The
 author line and the acknowledgment line are unchanged. The build was done in /tmp, and no auxiliary files are in this
 directory.
+
+## Version 2
+2026-12-08, 17:28 UTC. This is a new version with a new main result (the power lower bound, Theorem 1), not a revision in
+response to paper audits. It follows the coordinator's verdict on the second pass in `targets/reflectionless-growth/AUDIT.md`
+("Paper version 2: make Corollary 8.3 the headline").
+- Before (version 1, revision 1): `main.tex` md5 00953388ee6fb597b30dcfd38bf2bc40, `main.pdf` md5
+  d2919194a3e6cec8b537f4f8e3b6e2ad, 13 pp.
+- After (version 2): `main.tex` md5 197bbc325e48643e7dba015c0ccb0772, `main.pdf` md5 e88870248c097b67c08643f2d0941833,
+  25 pp.
+- The new title, the numbering map, the sources, the new results and their verification status, the fixes of hostile audit B,
+  the flagged items and the changes in §§1–8 are recorded in `STATUS.md`, section "# Version 2". In §§2–8 only three passages
+  changed: the variable in (M2), Remark 8.1(d) and the last sentence of Remark 8.2(c).

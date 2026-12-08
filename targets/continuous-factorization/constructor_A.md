@@ -19,6 +19,8 @@ Khasminskii region $\beta^2K<1$.
   $\lim_{\varepsilon\to0}\limsup_{t-s\to\infty}\sup_{|x-y|\le\varepsilon(t-s)}\langle|\delta|\rangle=0$ (HKLN remark 1).
 - Prop. 6 (zero-displacement factorization with rate, plus an L² statement for the truncated product) [proved].
 - Prop. 7 (continuity of the limiting partition function in the drift) [proved].
+- Prop. 8 (sharpness: along every ballistic ray $y-x=v(t-s)$, $v\ne0$, $\langle|\delta|\rangle\to c_\infty(v)>0$, so
+  the untilted form holds exactly in the sub-ballistic range) [proved].
 - Lemma 2 (shear identities) [proved; the shear invariance itself is known/standard].
 - Lemma 4 (finite exponential moment at 0 ⇒ uniform in the starting point) [proved].
 - §6: model (C) (time-correlated fields), weak disorder beyond L², Poissonian model: [open]/[conditional]; the smallest
@@ -255,9 +257,38 @@ $\big\langle\big(Z^{y,t}_{x,s}/p_{t-s}(y-x)-Z^{s+\tau,(v)}_{x,s}Z^{y,t,(v)}_{t-\
 (t-s)^{-2(d-2)/(d+2)}$ (Prop. 6 + Lemma 2 with finite $T,S$); the two factors are independent. This is the
 quantitative analogue of Vargas' L² statement (his Thm 2.9), valid for every endpoint.
 
+**Proposition 8 (the tilt is necessary at ballistic scale)** [proved]. Assume (A), fix $v\ne0$ and let
+$y-x=v(t-s)$. Then $\lim_{t-s\to\infty}\langle|\delta^{y,t}_{x,s}|\rangle=c_\infty(v):=\langle|\hat A\hat B-\hat A'\hat
+B'|\rangle>0$, where $(\hat A,\hat A')\overset d=(Z^{\infty,(v)}_{0,0},Z^\infty_{0,0})$, $(\hat B,\hat B')\overset d=
+(Z^{0,0,(v)}_{-\infty},Z^{0,0}_{-\infty})$, and the two pairs are independent. So the untilted (HKLN) form fails
+along every ballistic ray; with Theorem 2, the sub-ballistic range of HKLN remark 1 is sharp for it.
+*Proof.* Put $A=Z^{\infty,(v)}_{x,s}$, $A'=Z^\infty_{x,s}$, $B=Z^{y,t,(v)}_{-\infty}$, $B'=Z^{y,t}_{-\infty}$; then
+$\delta=\tilde\delta+(AB-A'B')$ and $\langle|\tilde\delta|\rangle\to0$ (Theorem 1). Let $\tau=(t-s)/3$ and let
+$A_\tau,A'_\tau$ (resp. $B_\tau,B'_\tau$) be the truncations at $s+\tau$ (resp. $t-\tau$). The pairs $(A_\tau,A'_\tau)$
+and $(B_\tau,B'_\tau)$ depend on the noise in disjoint time windows, so they are independent (§1.1), and by
+translation invariance their joint law depends only on τ. Realize $(\hat A,\hat A',\hat A_\tau,\hat A'_\tau)$ and
+$(\hat B,\hat B',\hat B_\tau,\hat B'_\tau)$ from two independent copies of the noise. Then
+$\langle|A_\tau B_\tau-A'_\tau B'_\tau|\rangle=\langle|\hat A_\tau\hat B_\tau-\hat A'_\tau\hat B'_\tau|\rangle$, and by
+Cor. 5′ and Cauchy–Schwarz each of the two truncations changes the $L^1$ norm by at most
+$4(\mathfrak mC_A)^{1/2}\tau^{(2-d)/4}$. Hence $|\langle|\delta|\rangle-c_\infty(v)|\le\langle|\tilde\delta|\rangle+
+8(\mathfrak mC_A)^{1/2}\tau^{(2-d)/4}\to0$.
+Positivity: if $c_\infty=0$ then $\hat A\hat B=\hat A'\hat B'$ a.s.; by Fubini, for a.e. value $(b,b')$ of
+$(\hat B,\hat B')$, $\hat Ab=\hat A'b'$ a.s., and taking means ($\langle\hat A\rangle=\langle\hat A'\rangle=1$) gives
+$b=b'$; since $P(\hat B>0)>0$, $\hat A=\hat A'$ a.s. But by Lemma 1 (let $T\to\infty$ with Cor. 5′ and monotone
+convergence), $\langle(\hat A-\hat A')^2\rangle=2\sum_{n\ge1}\beta^{2n}(J_n(0)-J_n(v))$ with
+$J_n(v):=E_0\int_{\Delta_n(0,\infty)}\prod_jR(X_{r_j}+r_jv)dr$. Write $R(z)=(2\pi)^{-d}\int\hat R(k)e^{ik\cdot z}dk$,
+$\hat R=|\hat\phi|^2\in L^1$, $\hat R\ge0$. With $K_l=k_l+\dots+k_n$ and $E_0e^{i\sum_jk_j\cdot X_{r_j}}=
+e^{-\sum_l|K_l|^2(r_l-r_{l-1})}$, Fubini gives $J_n(v)=(2\pi)^{-dn}\int dk\prod\hat R(k_j)\int_{\Delta_n}dr\,
+e^{-\sum_l|K_l|^2\Delta r_l}e^{i\sum_jr_jk_j\cdot v}$. The absolute integrand is the integrand for $v=0$, which is
+integrable by Tonelli with integral $J_n(0)<\infty$. So $J_n(v)\le J_n(0)$, and for $n=1$, $J_1(v)=(2\pi)^{-d}\int
+\hat R(k)\frac{|k|^2}{|k|^4+(k\cdot v)^2}dk<(2\pi)^{-d}\int\hat R(k)|k|^{-2}dk=J_1(0)$. The inequality is strict
+because $\hat\phi$ is real-analytic and $\not\equiv0$ ($\phi$ has compact support), so $\hat R>0$ a.e. Hence
+$\langle(\hat A-\hat A')^2\rangle\ge2\beta^2(J_1(0)-J_1(v))>0$, a contradiction. ∎
+
 ## 6. Discussion, scope, gaps
 ### 6.1 What is new, what is known (for the literature check)
-- Shear invariance of white-in-time models is known (Comets' Saint-Flour notes eq. (4.1.5) for the Poissonian model;
+- Shear invariance of white-in-time models is known (Comets' Saint-Flour notes, LNM 2175, eq. (4.1.5), for the
+  Poissonian model, quoted secondhand, book not read;
   HKNL arXiv:2605.23222, remark 2 after Thm 2, for slopes). Diffusive-scale continuum local limit theorems without
   rate: Kifer 1997, Vargas 2006.
 - Not found in the sources we read: (F_σ) for σ>1/2 in a fully continuous model (the openness block lists P131-Q2 as

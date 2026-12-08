@@ -634,7 +634,7 @@ For $\alpha\ge1$ the proof of Proposition~\ref{prop:C}(b) breaks down: the secon
 \end{remark}
 
 \section{Numerical evidence}\label{sec:num}
-The five scripts named below and their outputs accompany this paper in the directory \texttt{code}. The first uses exact rational arithmetic; the others use floating-point arithmetic and linear programming, in Python with NumPy and SciPy. They are evidence only and are not used in the proofs.
+The five scripts named below and their outputs accompany this paper in the directory \texttt{code}. The first uses exact rational arithmetic; the others use floating-point arithmetic and linear programming, in Python. They are evidence only and are not used in the proofs.
 
 \emph{Lemma~\ref{lem:K}} (\texttt{check\_lemma\_2\_9.py}). Let $P(x)=T_m(2x-1)$, where $T_m$ is the Chebyshev polynomial of degree $m$, so that $\|P\|=1$. For $1\le m\le12$ and $n=4m^2$ the exact Bernstein coefficients satisfy $\max_k|c^{(n)}_k(P)|\le1.134$ and $\max_k|c^{(n)}_k(P)-P(k/n)|\le0.142$, against the bounds $2$ and $1$ of the lemma. For $40$ random polynomials of degrees $2$ to $9$ with integer coefficients, the largest ratio $\max_k|c^{(n)}_k(P)|/\|P\|$ at $n=4m^2$ is $1.018$.
 

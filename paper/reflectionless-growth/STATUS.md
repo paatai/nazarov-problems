@@ -232,3 +232,263 @@ from the Jaye–Nazarov virial mechanism); N055 PARTIAL (modest); Question 10.4 
 (History) **awaiting confirmation of revision 1 by both paper auditors**
 
 (History) Revision 0 was awaiting two independent paper audits; both returned PASS WITH FIXES.
+
+# Version 2
+
+**Version 2: awaiting two independent paper audits.**
+
+## Paper
+- Date: 2026-12-08 (built 17:28 UTC). `main.tex` was edited in place from version 1.
+- Title: "Power growth of reflectionless measures for Riesz transforms" (short title "Power growth of reflectionless measures");
+  `pdftitle` changed accordingly. Version 1 was "Isolated clusters and gaps in reflectionless measures for Riesz transforms". The
+  title does not say "non-integer dimension", because Theorem 1 holds for every real s ∈ (1, d), integers included.
+- `main.tex` md5 **197bbc325e48643e7dba015c0ccb0772**, `main.pdf` md5 **e88870248c097b67c08643f2d0941833**, **25 pp.**
+  Version 1 had 13 pp., with the md5 values recorded above; copies of the version-1 files are kept in /tmp only.
+- Unchanged:
+  - the author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor`;
+  - the acknowledgment line, which is the only mention of companies or software agents;
+  - the bibliography (three items).
+
+  The preamble changed only in the title and five notation macros (`\cG`, `\Main`, `\Cross`, `\Far`, `\Ups`). PDF metadata:
+  Title is the new title, Author is "Curated by Paata Ivanisvili", and Creator and Producer are empty.
+- Build, in /tmp: pdflatex, four passes plus a fifth to confirm that the `.aux` file is stable. Passes 4 and 5 have no warnings,
+  no undefined references or citations, and no over- or underfull boxes. There are no auxiliary files in this directory.
+- A search of `main.tex`, the PDF text, `STATUS.md`, `REVISIONS.md` and `code/` for company, product and lab names finds only the
+  acknowledgment line of the paper.
+- Answer, within the scope of `AUDIT.md` (coordinator's verdict on the second pass, 2026-12-08 08:33 PT): **N055 PARTIAL (much
+  stronger)**.
+  - The paper proves the first power lower bound, as far as we can tell, for every s ∈ (1, d−1), with exponents below s/2.
+  - Question 10.4 (exponent s/2 + ε) and (Q_s) remain open. This is stated in the abstract, §1.1 (last paragraph), §1.4 (after
+    Theorem 1), §1.7 (Scope) and §13 (first sentence).
+
+## Main results
+- **Theorem 1** (power growth; stated in §1.4, proved at the end of §12). Let d ≥ 2, 1 < s < d, and let µ ≠ 0 be Λ-nice and
+  reflectionless. Put a_*(s) = min{(s−1)/2, 1/s}. Define b_*(s) = (s−1)/(s+3) for 1 < s ≤ 2, and
+  b_*(s) = max_{0<a<1/s} a/(1+(s−a)(1+(2+a)(s−2)/(1−as))) for s > 2. Then:
+  - (i) limsup R^{−a}µ(B(0,R)) > 0 for every a < a_*(s);
+  - (ii) µ(B(0,R)) ≥ cR^b for all large R, for every b < b_*(s);
+  - (iii) the same holds for all R ≥ 1 with c = c(s, b, Λ) if µ(B(0,1)) ≥ 1; this is (U), new in §1.3;
+  - for 1 < s < 2, also µ(B̄(p,R)) ≥ (D(p,ρ₀)/(λΛ))^b(R/ρ₀)^bµ(B̄(p,ρ₀)) for R ≥ ρ₀, with λ = λ(s,b).
+- **Theorem 2** (light annulus lemma for 1 < s < 2; stated in §1.4, proved in §10). (LAL) holds with η_*, c₁ = 1/(s2^{2s+3}) and
+  C_* = s(s+1)2^{2s+4}, all depending only on s. The density statement needs λ ≥ 8, the far-field statement λ ≥ 16.
+- Unchanged from version 1: Proposition A, Theorems B and C, Corollary D and Theorem E (§1.5, proved in §§3–6 and 8). The
+  hypothesis (LAL) of Theorem E is now proved for 1 < s < 2 (Remark 8.1(d), Remark 10.10(b)).
+
+## Numbering map (version 1 → version 2)
+- Title and abstract: rewritten; the headline is Theorem 1.
+- §§1.1–1.3 keep their numbers. The last paragraphs of §1.1 and §1.3 now say what is proved, and (U) is added in §1.3.
+- §1.4 "Main results" is new: a_*(s), b_*(s), Theorems 1 and 2, the cut energy and the test functions.
+- Version 1 §1.4 "Results" → §1.5 "Gaps and isolated clusters". Its letters and the equation numbers (1.1)–(1.4) are unchanged;
+  its last paragraph is updated.
+- §1.5 Method → §1.6: a paragraph on the cut-lemma method is added and the credits are extended.
+- §1.6 Scope → §1.7 (rewritten); §1.7 Organization → §1.8.
+- §§2–8: numbering unchanged. A diff against version 1 shows three changes and nothing else:
+  - in (M2), the integration variable τ is renamed u, because τ is a ratio of radii in §12;
+  - Remark 8.1(d) is added;
+  - one sentence is added at the end of Remark 8.2(c).
+- §§9–12 are new (below).
+- Version 1 §9 "Open problems" → §13:
+  - Problem 1 ((LAL)) → Problem 1 "(LAL) for s ≥ 2", since Theorem 2 proves (LAL) for 1 < s < 2;
+  - version 1 Problem 2 (growth along a sequence) is answered by Theorem 1(i) and replaced by Problem 2 "larger exponents"
+    (some a ≥ a_*(s)? some a > s/2?);
+  - the comments after the problems are rewritten;
+  - §9.1 → §13.1, with (d) "Averaged cuts" added;
+  - §9.2 → §13.2, with (d)–(h) added.
+- New labels in §§9–12:
+  - §9: (9.1) Y_ν, Lemma 9.2, (9.3) n_k, Lemma 9.4 with (9.5) and (9.6), Remark 9.7, Lemmas 9.8 and 9.9, Remark 9.10, (9.11) Υ_s,
+    Corollary 9.12;
+  - §10: Lemma 10.1 with (10.2) and (10.3), Remark 10.4, (10.5) ψ_𝒢, (10.6), Propositions 10.7 and 10.8, (10.9), Remark 10.10;
+  - §11: Lemma 11.1, Corollary 11.2, Remark 11.3;
+  - §12: Proposition 12.1, (12.2) (H_a), (12.3), (12.4), Theorem 12.5, (12.6), (12.7), (12.8), Remark 12.9.
+
+## Sources
+Written from `targets/reflectionless-growth/`; md5 values at the time of writing:
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_B.md` | 2762f20b12b4c7e837be518addc80bcc | constructor B (finished 07:57 PT); main result Corollary 8.3 |
+| `audit_hostile_B.md` | ddd70f60923e41a35f544d06f9ffbe6a | hostile audit B (08:23 PT): every claim VALID; overall VALID WITH FIXES (B1–B4 cosmetic, O1–O2 optional); literature and novelty check |
+| `blind_reconstruction_B1.md` | 146c0b6ba1c629674f2dd79e31ec53d1 | blind B1 (08:24 PT): J1 cut lemma, J2 (LAL) for 1 < s < 2, J3 growth for all large R, 1 < s < 2; all VALID |
+| `blind_reconstruction_B2.md` | c031fabe952226998bc800d057817b0d | blind B2 (08:33 PT): K1 cut lemmas for s ≥ 2 and their sharpness, K2 dichotomy, K3 power growth for every s > 1; all VALID |
+| `AUDIT.md` | a98524957c2f35d62fecb91813b525d5 | coordinator's verdict on the second pass (08:33 PT): VERIFIED; "Paper version 2: make Corollary 8.3 the headline" |
+| `NOTE.md` | 783bd574e529e9ccff13fe6dae70b5dd | target note (statements (P), (P′), (U), (Q_JN), (Q_s)) |
+
+- Code: from `code_B/` and `code_hostileB/`, scripts were adapted into `code/`. `code_blindB1/` and `code_blindB2/` were read but
+  not copied.
+- The version-1 sources are unchanged: `constructor_A.md` 3f07fc3b2de81db8cdfb507afb20a60a, `audit_hostile.md`
+  7ab47bef55961b5d1e1859104d1e8ad1, `blind_reconstruction.md` 44023c142cd3033f31af381c6228bf59.
+
+## Constructor B → paper
+- Lemma 1.1 and (1.2) → Lemma 10.1, with (10.2) and (10.3); Remark 10.4 relates it to (7.2). The profile ψ_𝒢 → (10.5), (10.6).
+- Lemma 2.1 → Lemma 9.2. The dyadic step common to Lemmas 2.1, 7.1 and 7.4 is isolated as Lemma 9.4, with (9.3), (9.5) and (9.6).
+  Remarks 2(a)–(c) → Remark 9.7(a), (b).
+- Proposition 3.1 → Proposition 10.7. Its part (ii) is given in both forms: s ≤ 2, and all s, which is the constructor's (7.1).
+- Theorem 4.1 → Theorem 2, proved in §10 after Proposition 10.7; η₀ is renamed η_*.
+- Theorem 5.1 → Remark 10.10(b), via Theorem E.
+- Lemma 6.1 → Lemma 11.1 (stall lemma, stated separately) plus the first paragraph of the proof of Corollary 11.2.
+- Theorem 6.2 and Corollary 6.3 → Corollary 11.2, with a₁ renamed b₀ and λ(s) renamed λ₀(s). (U) for 1 < s < 2 is part of
+  Theorem 1(iii).
+- §7.1 → Proposition 10.7(ii), second form, and Remark 10.10(a).
+- Lemma 7.1 → Lemma 9.8; Theorem 7.2 → Proposition 10.8 for s = 2; Theorem 7.3 → not included (see below).
+- Lemma 7.4 → Lemma 9.9; Theorem 7.5 → Proposition 10.8 for s > 2, with c₂ explicit (fix B4).
+- The sharpness remarks after Lemmas 7.1 and 7.4 → Remark 9.10. §7.4 (filament heuristic) → not included.
+- The constants and the cut threshold Y_c of §8 → (9.11) Υ_s and Corollary 9.12. The constant Q_s → Z_s.
+- Proposition 8.1 → Proposition 12.1, with (12.2)–(12.4).
+- Theorem 8.2 → Theorem 12.5, with the choices (a)–(c) of τ.
+- Corollary 8.3 → Theorem 1, proved at the end of §12, with (12.7) and (12.8).
+- §8.4 → Remark 12.9, without the cone remark (fix B3).
+- §9 (numerics) → §13.2(d)–(h).
+- §10.3 → §13.1(d), with an explicit example. §§10.1, 10.2 and 10.4 → not included; the mechanism of §10.4 is that of
+  Corollary 11.2.
+- §11 → the first paragraph of §13, and Problem 2 with the paragraph after it.
+
+## New results and their verification status
+"VERIFIED" means that the item is in the coordinator's verified list of the second pass in `AUDIT.md` (hostile audit B and
+blind reconstructions B1 and B2).
+
+| Item | Statement | Source (constructor B) | Checked in | Status |
+|---|---|---|---|---|
+| Theorem 1 | power growth (i)–(iii) and the explicit bound for 1 < s < 2 | Cor. 8.3, §11 | hostile B §3; blind B2 K3 (exponents exactly as claimed) | **VERIFIED**; new as far as we can tell (hostile B §6) |
+| Theorem 2 | (LAL) for 1 < s < 2, constants depending only on s | Thm 4.1 | hostile B §1; blind B1 J2 | **VERIFIED**; the case 8 ≤ λ < 16 is the paper's two-line comparison (blind B1 notes that λ ≥ 8 suffices, by another argument) |
+| Lemma 9.2 | cut lemma for 0 < s < 2, no density bound, A_s = 1 + 2^{s+4}/((1−2^{−γ})(1−2^{−γ/2})²), γ = 1 − s/2 | Lemma 2.1 | hostile B §1; blind B1 J1; blind B2 (reproved, other constant) | **VERIFIED**; routine (maximal-function type) |
+| Lemma 9.4 | dyadic bounds (9.5), (9.6) for every t | inside the proofs of Lemmas 2.1, 7.1, 7.4 | same | VERIFIED in substance; stated separately (flagged) |
+| Remark 9.7 | (a) A_{1.5} ≈ 4.1·10⁴, order (2−s)^{−3}, improvable to (2−s)^{−1}, lower bound 1/(2(2−s)) for 15/8 ≤ s < 2; (b) the form ‖ν‖²L^{−s} is sharp, and the lemma fails for s ≥ 2 | Remark 2(a)–(c) | hostile B §1 (improvement, O1), §7 (Remark 2(b),(c) VALID) | (b) VERIFIED; in (a) the improved constant and the lower bound are the paper's (flagged) |
+| Lemma 9.8 | cut lemma for s = 2: threshold (256 + 12800k_*)‖ν‖²L^{−2} | Lemma 7.1 | hostile B §2; blind B2 K1(a) (C = 1153, other route) | **VERIFIED** |
+| Lemma 9.9 | cut lemma for s > 2: threshold A′_s‖ν‖^{s/(s−1)}Λ^{(s−2)/(s−1)}L^{−s/(s−1)} | Lemma 7.4 | hostile B §2; blind B2 K1(b) | **VERIFIED** |
+| Remark 9.10 | sharpness: (a) thin planar sector (s = 2, logarithm), (b) chain of dense k-discs (s > 2) | remarks after Lemmas 7.1, 7.4 | hostile B §2, §5 (sharpness confirmed numerically); blind B2 K1 (the sector of (a), with the same constant 2/9; staggered clusters for s > 2) | (a) as in blind B2; (b) the paper's example (flagged) |
+| (9.11), Cor. 9.12 | Υ_s, its monotonicity in m, and the cut lemma for all s > 1 | Y_c (§8) | hostile B §3 ("Constants / Y_c — VALID") | VERIFIED in substance; the packaging is the paper's (flagged) |
+| Lemma 10.1 | radial virial identity Main + Cross = Far, bound (10.3) | Lemma 1.1, (1.2) | hostile B §1, §5 (numerics); used in blind B1, B2 | **VERIFIED** |
+| Prop. 10.7 | virial inequality with a selected transition set 𝒢 ⊂ [2ρ,4ρ] | Prop. 3.1, (7.1) | hostile B §1, §2; blind B1 J2 | **VERIFIED** |
+| Prop. 10.8 | (LAL) for s ≥ 2 with thresholds 10⁻⁴(1+ℓ)^{−1/2} (s = 2) and c₂(D/Λ)^{(s−2)/s} (s > 2) | Thms 7.2, 7.5 (B4) | hostile B §2 only | VALID by hostile B and in the coordinator's list as part of "§7"; **not blind-reconstructed (flagged)**; not used in the proofs of Theorems 1 and 2 |
+| Remark 10.10 | (a) where s < 2 is used; (b) growth along a sequence for 1 < s < 2 via Theorem E | Thm 5.1, §7.1 | hostile B §1 | Thm 5.1 VERIFIED; (a) a reading of the proofs |
+| Lemma 11.1 | stall lemma: I_>(p,R) ≤ (3s+4)D/(2R) | Lemma 6.1 | hostile B §1; blind B1 J3 (own route) | **VERIFIED** |
+| Cor. 11.2 | all large R for 1 < s < 2 with exponent b₀ | Lemma 6.1, Thm 6.2, Cor. 6.3 | hostile B §1; blind B1 J3 | **VERIFIED** |
+| Remark 11.3 | λ₀, a₀, b₀ for s = 1.5 | §6, `code_B/constants.py` | — | numerical values (`code/constants.py`) |
+| Prop. 12.1 | far-cut virial inequality under (12.2) | Prop. 8.1 | hostile B §3; blind B2 K2 | **VERIFIED**; the paper states (3τ)^aM ≤ ΛT^s for all s, as Corollary 9.12 requires (one line) |
+| Thm 12.5 | dichotomy for a < a_*(s), admissible τ in (a)–(c) | Thm 8.2 | hostile B §3; blind B2 K2 | **VERIFIED** |
+| Remark 12.9 | why a < a_*(s) (heuristic) | §8.4 | — | labelled heuristic, not used |
+| §13 | Problems 1 and 2 with comments; §13.1(d) | §11, §10.3 | — | open problems; §13.1(d) is the paper's example (flagged) |
+| §13.2(d)–(h) | numerical checks | §9; hostile B §5 | — | evidence only |
+
+## Fixes of hostile audit B and where they are applied
+- B1 (the summary-table row cites a non-existent "Lemma 2.3"). The paper has no such lemma. The sharpness facts are Remark 9.7(b)
+  and Remark 9.10, cited in §1.4, after Lemma 9.2 and in the discussion after Problem 1.
+- B2 (notation clashes).
+  - ℓ = log₂(Λ/D) throughout, in Proposition 10.8 and Theorem 12.5.
+  - κ is not used in §§9–12 (version 1's κ remains in §7 only).
+  - The tail term of Lemmas 9.8 and 9.9 is H′; T is only the radius τρ in §12.
+  - The annulus is 𝒜, and the constants are A_s and A′_s.
+  - Q_s is Z_s. The constructor's η₀ of Theorem 4.1 is η_*, because η₀ is the threshold of Corollary 7.9 in version 1.
+- B3 (the cone remark of §8.4 is vacuous). It is omitted. Remark 12.9 keeps only the heuristic on the exponents and is labelled
+  heuristic; the remark's last sentence says that other test functions are not excluded.
+- B4 (c₂ explicit). Proposition 10.8 uses c₂(s) = min{2^{1−s}/42, (2^{1−s+s/(s−1)}/(84A′_s))^{(s−1)/s}}, the formula of B4. Part (b)
+  of the proof checks that each of the three terms is at most (1/12)2^{1−s}ρ^{1−s}M².
+- O1 (optional; better constant for s < 2).
+  - Recorded in Remark 9.7(a): the order (2−s)^{−1}, with the constant 1 + 9·2^{s+4}/(1−2^{s−2}). This constant comes from the
+    pointwise bound by the maximal function of the radial image of ν and the weak (1,1) bound with constant 3 (Vitali).
+  - The hostile auditor's 1 + 2^{s+6}/(1−2^{s−2}) uses the constant 2, which is also valid for the centred maximal function on ℝ.
+  - Not used in §§10–12, so all constants for s < 2 are those of Lemma 9.2, as in the three audit files.
+- O2 (optional; the dependence of C_ε). In the proof of Theorem 1 for s = 2, C_ε is defined as an explicit supremum. Its dependence
+  on ε, a, C_a, C₀ and ρ₀ is visible, and that dependence is used in (iii).
+
+## Changes with respect to the sources (each proved in full in the paper)
+1. Theorem 2 for 8 ≤ λ < 16: D(p,ρ) ≤ 8^sS(p,λρ/2) ≤ (2^{3s+4}/λ)S(p,λρ/2), and 2^{3s+4} ≤ C_*.
+2. Lemma 9.4: the dyadic decomposition is stated once, for every t, with the two bounds (9.5) and (9.6). Lemmas 9.2, 9.8 and 9.9
+   use it.
+3. Corollary 9.12: one threshold Υ_s(m,L) for all s > 1. For s = 2, 13056 + 12800 log₂(ΛL²/m) follows from Lemma 9.8 via
+   k_* ≤ 1 + log₂(ΛL²/‖ν‖). The proof checks the monotonicity in m, which Proposition 12.1 needs because it uses the bound
+   ‖ν′‖ ≤ (3τ)^aM.
+4. Remark 9.7(a): the lower bound 1/(2(2−s)) for the constant (uniform measure on a radial segment, 15/8 ≤ s < 2). Remark 9.7(b)
+   also covers s = 2: equally spaced atoms give Y ≥ log(N/8)‖ν‖²L^{−2} on a set of measure > L/2.
+5. Remark 9.10: explicit computations. The sector example (a) is that of blind B2. The chain of discs Δ_j = V ∩ B̄(c_j,w) in a
+   ⌈s⌉-dimensional subspace (b) is the paper's; the constructor uses a radial chain of dense balls, blind B2 staggered clusters.
+6. Theorem 1(iii) for all R ≥ 1. Blind B2 has R > 1; the case R = 1 follows from µ(B(0,1)) ≥ 1 after replacing c′ by min{c′,1}.
+   The uniformity of c′ is obtained from the monotonicity of the bounds in M₀, D₀ and C₀.
+7. Theorem 1 is stated for d ≥ 2 and 1 < s < d. The proofs use only s > 1, as the constructor notes; Question 10.4 concerns
+   d ≥ 3, 1 < s < d−1.
+8. Notation ‖ν‖ = ν(ℝ^d) (the constructor writes m). Main, Cross and Far denote the three terms of Lemma 10.1.
+
+## Not included
+- Constructor Theorem 7.3 (s = 2: growth at least exp(c√log R)), which Theorem 1 supersedes (b < 1/5 at s = 2), as hostile B also
+  notes.
+- Constructor §7.4 (filament heuristic); only one sentence of Remark 12.9 reflects it. Constructor §§10.1, 10.2 and 10.4 (routes
+  that failed or were not needed).
+- The cone remark of constructor §8.4 (fix B3).
+- Blind B1's alternative route for J3 (first-passage radii; exponent ≈ 10⁻⁷).
+- Blind B2's alternative constants: A_s = 1/4 + 144·2^s/(1−2^{s−2}); C = 1153 for s = 2 off a set of measure ≤ L/4;
+  A′_s = 1/4 + 24·2^s·6^{1/(s−1)}(2 + (1−2^{2−s})^{−1}).
+- The scripts of `code_blindB1/` and `code_blindB2/`.
+
+## Items flagged for the paper auditors
+1. **Proposition 10.8** ((LAL) for s ≥ 2 with thresholds depending on D(p,ρ)/Λ; constructor Theorems 7.2 and 7.5, with B4). It was
+   checked by hostile B only; the blind reconstructions cover the s ≥ 2 cut lemmas but not this proposition. It is used only in
+   Remark 8.1(d), Problem 1 and the comments after it, and not in the proofs of Theorems 1 and 2.
+2. **Remark 9.10(b)**: the chain of k-discs and its density bound are the paper's. The order of the bound was confirmed
+   numerically by hostile B and with other examples by the constructor and by blind B2. **Remark 9.10(a)**: the sector of blind
+   B2, computation written out in the paper.
+3. **Remark 9.7(a)**: the constant 1 + 9·2^{s+4}/(1−2^{s−2}), with Vitali constant 3 (hostile O1 has 1 + 2^{s+6}/(1−2^{s−2})), and
+   the lower bound 1/(2(2−s)) from the uniform segment. **Remark 9.7(b)** for s = 2: the harmonic-sum example.
+4. Theorem 2 for 8 ≤ λ < 16 (the paper's comparison D(p,ρ) ≤ 8^sS(p,λρ/2) ≤ (2^{3s+4}/λ)S(p,λρ/2)). Remark 8.1(d) uses it, so
+   that (LAL), which §1.5 states for every λ ≥ 8, holds for 1 < s < 2.
+5. **Lemma 9.4** (the unified dyadic decomposition, for every t) and **Corollary 9.12** (Υ_s and its monotonicity).
+6. §13.1(d) (averaged cuts): the paper's example of a small ball at distance ≥ 2ε from p, with the loss factor of order
+   (L/ε)^{s−1}. It illustrates constructor §10.3 and is not used.
+7. Remark 12.9: heuristic, labelled as such and not used.
+8. The values b_*(2.5) ≈ 0.025, b_*(3) ≈ 0.0105 and b_*(4) ≈ 0.0033 (§1.4, abstract) come from a grid search over a
+   (`code/farcut_constants.py`) and are lower bounds for the maxima. Blind B2 gives 0.025 and 0.0105.
+9. Text in §§1–8 that changed and was covered by the version-1 paper audits in its earlier form: the abstract, §1.1 (last
+   paragraph), §1.3 ((U) and the last paragraph), §1.5 (last paragraph), §1.6 (cut-lemma paragraph and credits), §1.7, §1.8,
+   (M2) (variable renamed), Remark 8.1(d), Remark 8.2(c).
+10. The version-1 flagged items 1–8 above are unchanged; both version-1 paper audits checked items 1–5.
+
+## Credits (as printed in §1.6)
+The credits for version-1 results are unchanged. The following matches hostile B §6 and `AUDIT.md`:
+- Theorems 1 and 2, Corollary 11.2, Propositions 10.7, 10.8 and 12.1 and Theorem 12.5 are new as far as we can tell.
+- They are built on the radial virial identity (Lemma 10.1), the identity (7.2) for general radial profiles; like Proposition A,
+  it is a localization of the mechanism of [JN2, Proposition 10.2].
+- The cut lemmas (Lemmas 9.2, 9.8, 9.9) are routine estimates of maximal-function type (Remark 9.7). What is new, as far as we can
+  tell, is their use to choose the transition set of the test functions.
+- Lemma 11.1 is an elementary layer-cake estimate.
+- "Apart from µ(ℝ^d) = ∞, we found no lower bound for the growth of reflectionless measures in the literature, and no work on
+  Question 10.4 itself." This rests on hostile §N (version 1) and hostile B §6 (searches of 2026-12-08: the works citing JN2,
+  recent surveys, the preprint [CLL], which assumes a lower bound).
+
+## Reproducibility (`code/`)
+numpy and scipy, single-threaded, 112 KB in total; each output file is next to its script. Evidence only. The scripts only print;
+the output files were written by a wrapper kept in /tmp. Runtimes are wall-clock.
+
+| Script (output `<name>_output.txt`) | Runtime | Paper | Origin |
+|---|---|---|---|
+| `check_virial_discrete.py` | 0.7 s | §13.2(a) | version 1 |
+| `check_identity_flat.py` | 2.7 s | §13.2(b) | version 1 |
+| `check_kernel_facts.py` | 8.9 s | §13.2(c) | version 1 |
+| `cut_lemma_tests.py` | 8.5 s | §13.2(d) | `code_hostileB/cut_lemma_tests.py` |
+| `virial_bounds_tests.py` | 1.5 s | §13.2(e) | `code_hostileB/virial_bounds_tests.py` |
+| `identity_G_profile_plane.py` | 25.9 s | §13.2(f) | `code_hostileB/identity_G_profile_plane.py` |
+| `sharpness_tubes.py` | 28.5 s | §13.2(g) | `code_hostileB/sharpness_tubes.py` |
+| `constants.py` | < 0.1 s | §13.2(h), Remark 11.3 | `code_B/constants.py`, rewritten |
+| `farcut_constants.py` | < 0.1 s | §13.2(h), §1.4 | `code_B/farcut_constants.py`, rewritten |
+
+- Version-1 scripts. Only the paper title in the docstrings changed, and their outputs are byte-identical to version 1.
+- Scripts from `code_hostileB/`.
+  - Docstrings and comments use the paper numbering.
+  - Printed labels changed: "Proposition 3.1" → "Proposition 10.7", "Proposition 8.1" → "Proposition 12.1", "relative" → "relative
+    to main".
+  - In `cut_lemma_tests.py`, the printed comparison constant "auditor A′_s" = 1 + 2^{s+6}/(1−2^{s−2}) was replaced by the constant
+    1 + 9·2^{s+4}/(1−2^{s−2}) of Remark 9.7(a), with that label.
+  - All test results are identical to the audit runs in `code_hostileB/*.out`.
+- Scripts from `code_B/`. They were rewritten in the paper notation (A_s, η_*, C_*, λ₀, a₀, b₀; Z_s instead of Q_s). The printed
+  numbers are identical to the constructor's (`farcut_constants.out`; `constants.py` re-run).
+- Numbers quoted in §13.2:
+  - (d): the median ratio is at most 6.9 for all test measures (Cantor ratio 0.45, s = 1.95); the uniform measure gives 19.3 at
+    s = 1.95; the pointwise maximal-function bound holds with ratio at most 0.048.
+  - (e): all contribution-to-bound ratios are below 0.41.
+  - (f): the two sides are both ≈ 67.35 and differ by 1.3·10⁻⁴ after Richardson extrapolation; Main ≈ 721.48, Cross ≈ −654.13.
+  - (g): the normalized cut energies lie between 1.08 and 3.1.
+  - (h): A_{1.5} ≈ 4.1·10⁴, η_*(1.5) ≈ 1.0·10⁻³, λ₀(1.5) = 1344, a₀ ≈ 1.5·10⁻⁴, b₀ ≈ 6.2·10⁻⁵. For s = 1.5 and a = 0.2,
+    log₁₀τ ≈ 68 and log₁₀λ ≈ 153.
+- The version-1 auditors' directories `code_audit1/` and `code_audit2/` and the files `AUDIT_paper_1.md` and `AUDIT_paper_2.md`
+  were not changed.
+
+## Status
+**Version 2: awaiting two independent paper audits.**

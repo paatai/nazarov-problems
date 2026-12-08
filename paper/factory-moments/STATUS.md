@@ -1,0 +1,174 @@
+# Paper status: factory-moments (P047-Q2, problem N186)
+
+**Status: awaiting two independent paper audits.**
+
+- Title: *Finite moments of the number of tosses in Bernoulli factories: the Besov condition is
+  sufficient but not necessary*
+- Author line: Curated by Paata Ivanisvili (amsart, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`;
+  PDF author set, empty Creator/Producer; no affiliation, address or e-mail). `\NoCaseChange` is the
+  LaTeX kernel command; the companion paper does not define it either.
+- `main.tex`: 788 lines, md5 `d7664c69673134439cd2e4ec64d5e8df`.
+- `main.pdf`: 18 pages, md5 `486e39e7a9869f47c0602cbccaa877f8`. Compiled with pdflatex, four passes
+  after the last edit, in a scratch directory; only `main.pdf` was copied here, so this directory
+  holds no auxiliary files. The log has no warnings, no undefined references or citations and no
+  overfull or underfull boxes.
+
+## Target
+
+- Problem N186, catalogue P047-Q2. Holtz, Nazarov and Peres, *New coins from old, smoothly*,
+  Constr. Approx. 33 (2011), no. 3, 331-363, arXiv:0808.1936: characterize the f that admit a
+  Bernoulli factory whose number of tosses has a finite alpha-th moment.
+- The question is quoted verbatim in Section 1 from Section 7 ("Further questions and remarks"),
+  last paragraph, p. 28 of arXiv:0808.1936v3. Page and result numbers of [HNP] refer to v3.
+- Reading (Section 1). N counts rounds; each round has one toss of the p-coin and one fair toss,
+  as in [BF, Proposition 2.4]. HNP's parenthetical identity E_p(N^alpha) = sum_n n^alpha P_p(N > n)
+  is off by one power: the right side is finite iff E_p N^(alpha+1) < infinity. The question is read
+  as one about E_p(N^alpha). It is studied in two forms: uniform, (U_alpha): sup_p E_p N^alpha < infinity,
+  and pointwise, (P_alpha): E_p N^alpha < infinity for every p. The Besov condition is
+  (B_alpha): sum_k k^(2 alpha - 1) E_k(f) < infinity.
+
+## Source
+
+- `targets/factory-moments/NOTE.md`; `constructor_A.md` (all statements and proofs);
+  `audit_hostile.md` (overall VALID WITH FIXES, fixes F1-F8, Lemma C0, literature);
+  `blind_reconstruction.md` (I1-I4 all VALID; its route I1 is used for Theorem A); `AUDIT.md`
+  (coordinator's verdict of 2026-12-08 08:24 PT: Theorem A, Theorem B, Proposition C and Corollary C1
+  VERIFIED by hostile audit and blind reconstruction; N186 PARTIAL).
+- Companion paper [BF] = `paper/bernoulli-factory/`, *New coins from old at integer smoothness: a
+  conjecture of Holtz, Nazarov and Peres*. Its Lemmas 2.1-2.3, Proposition 2.4, Definition 5.1,
+  Lemma 5.2, Lemma 6.1 with display (6.1), Lemmas 7.2-7.3 and Theorem 1.1 are cited by these numbers,
+  checked against its compiled PDF.
+
+## Scope
+
+The paper does not answer the question: it characterizes neither (U_alpha) nor (P_alpha). It proves
+that (B_alpha) implies (U_alpha) (Theorem A), that (B_alpha) is not necessary for (U_alpha) for any
+alpha > 0 (Theorem B), and, for 0 < alpha < 1, that no monotone or asymptotically invariant condition
+on (E_k(f)) characterizes (U_alpha) (Proposition C, Corollary C1). The following are stated as open
+in the abstract, in the Scope paragraph of Section 1 and in Section 7 (7.3 and 7.4):
+- Conjecture D (local characterization);
+- the cusp for alpha >= 1, and Corollary C1 for alpha >= 1;
+- the pointwise version (P_alpha), about which nothing is proved beyond Section 7.1;
+- a summable form of Taylor's necessity theorem (Problem 4 in 7.4).
+
+The numerics of Section 6 are evidence only.
+
+## Results
+
+| Result (paper) | Statement | Source | Verification status |
+|---|---|---|---|
+| Theorem A (Sec. 3; (1.3), (1.4)) | (B_alpha) implies (U_alpha), with the explicit uniform tail sup_p P_p(N > n) <= 8 T_j + 2^(1-n) for K 4^j <= n < K 4^(j+1), and an explicit moment bound | constructor_A §2; proof by blind_reconstruction I1 (Lemma 2.9, constant gaps at levels K 4^j) | VERIFIED (hostile audit + blind reconstruction). Credited in the abstract, in Sec. 1 and in Remark 3.1 as a routine consequence of Taylor's mixture construction, in his counting and in HNP's |
+| Lemma 2.9 | Bernstein coefficients at degree n >= 4m^2: max_k \|c_k^(n)(P)\| <= 2 \|\|P\|\| and max_k \|c_k^(n)(P) - P(k/n)\| <= \|\|P\|\| | blind_reconstruction I1; the one-coin case of [Ta, Lemma 3.1] | VALID (blind); proof re-derived by the writer; numerical check in Sec. 6 |
+| Theorem B (Sec. 4.3) | for every alpha > 0, a sum f_eps of separated bumps satisfies (U_alpha) when eps <= eps_0, and E_k(f_eps) is of exact order k^(-2 alpha), so (B_alpha) fails. Main new result | constructor_A §4 (Lemma B1, Theorem B) | VERIFIED (hostile audit, fixes F1 and F4; blind I2). Some constants re-derived by the writer, see the points for the auditors |
+| Lemma 4.1 (Sec. 4.2) | one-bump consistent sandwich (S1)-(S5) with per-bump moment K_5 eps min{1, (w/delta)^alpha} | constructor_A §4 (Lemma B1) | VALID WITH FIXES (hostile audit, F1); every step re-derived by the writer |
+| Proposition C (Sec. 5) | for 0 < alpha < 1, the cusp f_0 = 1/2 + c\|x - 1/2\|^(2 alpha) has E_k of exact order k^(-2 alpha); a tail bound M n^(-alpha) on [1/8, 7/8] forces E_(1/2) N^alpha = infinity; f_0 fails (U_alpha) | constructor_A §5, with Lemma C0 of audit_hostile §6 in place of HNP Result 11 (F5) | VERIFIED (hostile audit, fixes F5 and F6; blind I3, elementary route) |
+| Lemma 5.1 (Sec. 5) | P = sum_k c_k p_(m,k) with c_k >= 0 and P <= Omega on [1/8, 7/8] gives \|P''\| <= K_0 m Omega on [1/4, 3/4], where K_0 = 2 (16/3)^2 8 e^(1/4) < 600 | audit_hostile §6 (Lemma C0) | proved in the hostile audit and checked there by linear programming; re-derived by the writer; numerical check in Sec. 6 |
+| Corollary C1 (Sec. 5) | for 0 < alpha < 1, no monotone or asymptotically invariant property of (E_k(f)) characterizes (U_alpha) | constructor_A §5 | VERIFIED (hostile audit; blind I4, even at k = 0) |
+| Proposition 2.5 (Sec. 2.2) | (U_alpha) and (P_alpha) in terms of consistent sandwiches | constructor_A §1 | VALID WITH FIXES (hostile audit, F2) |
+| Proposition 7.1 (Sec. 7.2) | local approximation numbers are bounded by best approximation numbers | constructor_A, Lemma A1 | VALID (hostile audit) |
+| Proposition 7.2 (Sec. 7.2) | consistency of Conjecture D with Theorems A, B and Proposition C | constructor_A §7 | VALID WITH FIXES (hostile audit, F8); not blind-reconstructed |
+| Conjecture D (Sec. 7.3) | (U_alpha) iff (L_alpha), with weight exponent 2q+2 | constructor_A §7 | conjecture, not claimed; plans (D1), (D2) and Remark 7.3 are heuristic |
+| Remarks 3.1, 3.2, 3.3, 4.2, 4.3, 5.2, 5.3, 5.4 | remarks | constructor_A, audit_hostile §§3, 5, 6 | remark level; Remark 3.1 is a sketch |
+
+## Fixes F1-F8 of the hostile audit and where they are applied
+
+- F1 (two constant families called C_s). C_s is reserved for the moment constants of
+  [BF, Lemma 2.3], condition (M) in Sec. 2.1. The Bernstein-inequality constants are Gamma_s and
+  Gamma'_s (Lemma 2.7); the constant of Proposition 7.1 is C'' = 2^(q+1) Gamma'_(q+1)/(q+1)!. The
+  constants C_I (Lemma 2.8) and C_U (proof of Theorem B(b)) are named separately.
+- F2 (monotonicity in the reformulation). Proof of Proposition 2.5: (iv) makes T_n(p) nonincreasing
+  in n, so restricting to dyadic n costs only a constant factor. Also stated in the sentence after
+  Proposition 2.5.
+- F3 (credit for Theorem A). Abstract; the paragraph after Theorem A in Sec. 1 ("a routine
+  consequence of the mixture construction of Taylor ... both in Taylor's counting ... and in the
+  counting of [HNP]"); Remark 3.1 (alpha_j := E_(2^j)(f) in [Ta, Proposition 3.3], branch digits
+  with tail O((1+t) 2^(-t)), geometric fair tosses); the Novelty paragraph of Sec. 1.
+- F4 (citation for the Besov and Zygmund-type classes). Sec. 1 after (1.2) and Remark 4.2 cite the
+  Ditzian-Totik direct theorem [DT, Theorem 7.2.1] and its weak converse [DT, Theorem 7.2.4].
+- F5 (optional, adopted). Lemma 5.1 (Lemma C0, with full proof) replaces Lorentz's inequality
+  ([Lo, Theorem 3] = [HNP, Result 11], mentioned at the start of Sec. 5). Proposition C(b) is stated
+  with hypotheses only on [1/8, 7/8].
+- F6. Remark 5.3: "a uniform hypothesis on a neighbourhood of 1/2".
+- F7. Sec. 7.1: "the sufficient Hoelder thresholds from [HNP, Theorem 8] for the endpoints and for
+  the whole interval differ by a factor 2".
+- F8. Sec. 7.2: weight exponent fixed at 2q+2 in e_n(f;p), in (L_alpha) and in Conjecture D; the
+  shift inequality (7.1) holds with exponent 2q+2 exactly, by [BF, Lemma 2.2(b)]; (D1) uses
+  M = 2q+2 exactly.
+- The audit's recommended note. For alpha >= 1, nothing proved here excludes that (U_alpha) is
+  equivalent to E_k(f) = O(k^(-2 alpha)): stated after Corollary C1 in Sec. 1. Conjecture D
+  predicts that this equivalence fails: stated in Sec. 7.3.
+
+## Contents
+
+1. Introduction: model, verbatim quote, reading of the question, (U_alpha), (P_alpha), (B_alpha),
+   Theorems A and B, Proposition C, Corollary C1, Context, Novelty, Scope, Organization.
+2. Preliminaries: Bernstein form (Lemma 2.1); moments (Lemma 2.2); fair-coin Result 3
+   (Proposition 2.3 = [BF, Proposition 2.4]); filling and rounding (Lemma 2.4); reformulation
+   (Proposition 2.5); polynomial inequalities (Lemmas 2.6-2.9); local quasi-interpolant
+   (Lemma 2.10).
+3. Proof of Theorem A; Remarks 3.1-3.3.
+4. Separated bumps: parameters, one bump (Lemma 4.1), proof of Theorem B; Remarks 4.2, 4.3.
+5. The cusp: Lemma 5.1, proofs of Proposition C and Corollary C1; Remarks 5.2-5.4.
+6. Numerical evidence.
+7. Towards a characterization: the pointwise condition (7.1), local approximation numbers and
+   Propositions 7.1-7.2 (7.2), Conjecture D with (D1), (D2) (7.3), open problems (7.4).
+
+Section numbering differs from the notes: the numerics are Section 6 and the conjecture Section 7.
+
+## Code (`code/`; evidence only, not used in the proofs)
+
+Scripts were copied from the target directory and renamed after the paper's numbering; each output
+file was regenerated from the copy. The first script uses exact rational arithmetic; the others use
+Python 3 with the numerical and linear-programming libraries imported at the top of each script.
+Total run time is about 3.6 minutes.
+- `check_lemma_2_9.py` -> `check_lemma_2_9_out.txt` (about 24 s): Lemma 2.9 for Chebyshev and random
+  integer polynomials.
+- `check_lemma_4_1_barriers.py` -> `check_lemma_4_1_barriers_out.txt`: the two barrier inequalities
+  of Lemma 4.1 (Steps 2(a) and 4).
+- `sandwich_lemma_4_1.py 0.5` -> `sandwich_lemma_4_1_out_a05.txt`: the whole one-bump construction
+  with practical constants (theta = 1, c_* = 1).
+- `lp_lemma_5_1.py` -> `lp_lemma_5_1_out.txt`: the sharp constant of Lemma 5.1 by linear programming.
+- `lp_prop_C.py 0.5` -> `lp_prop_C_out_a05.txt`; `lp_prop_C.py 0.25 1,4 1 9 0` -> `lp_prop_C_out_a025.txt`;
+  `lp_prop_C.py 0.5 4,16 6 10 0` -> `lp_prop_C_out_a05_large.txt`: the linear program of Sec. 6 for
+  Proposition C(b).
+
+## Points for the auditors
+
+- Title. It differs from the example title in the task, because non-determinacy by (E_k) is proved
+  only for 0 < alpha < 1, while the Besov statements hold for every alpha > 0.
+- Reading of the question (Sec. 1): HNP's parenthetical identity, and counting by rounds.
+- Theorem A is credited plainly to Taylor's construction. Remark 3.1, the transfer to HNP's
+  counting, is a sketch. Theorem A itself is proved independently in Sec. 3.
+- Constants re-derived by the writer that differ from `constructor_A.md`:
+  - K_3 = 2^(2 beta) D (theta+1)(1 + C_(2 beta)) in Lemma 4.1 (S4); the constructor has
+    2^(beta+1) D (theta+1)(1 + C_(2 beta)^(1/2)).
+  - c_0 includes the term 1/c_*.
+  - In Theorem B(a) the centres are separated by more than 2^(-j/2)/14 ((4.6)), and "close" means
+    delta_j < 2^(-j/2)/28. This gives the bound K_5 eps (1 + (1 - 2^(-alpha/2))^(-1)); the constructor
+    has a threshold 2^(-j/2)/64 and a factor 64^alpha.
+  - The lower bound in Theorem B(b) uses the shift m = j - sigma >= 0, as in the constructor's notes.
+- Remark 5.3 on [NP, Question 3] for k = 1: the cusp result "bears on the 'if' direction". On [0,1]
+  this also follows from Taylor's necessity theorem.
+- Citations to check against the books and papers:
+  - [DL, Chapter 4] for the Bernstein and Markov inequalities, and [DL, Chapters 7 and 8] for
+    Jackson's theorem for algebraic polynomials. These are chapter-level citations; the chapter
+    titles were checked against the book's table of contents.
+  - [DT, Theorems 7.2.1 and 7.2.4]; [Ho, (4.16)]; [Lo, Theorem 3].
+  - [NP, Propositions 22, 23 and Question 3].
+  - [Ta, Lemmas 3.1, 3.2, Propositions 3.3, 4.3 and Theorem 1.1].
+  - [HNP, Theorem 8, Theorem 13, Result 3, Result 11, Lemma 9, Definition 2, (47), pp. 3-4, p. 4].
+- Bibliography. The DOIs were checked; publisher names are omitted, as in the companion paper. The
+  [DT] entry omits its series, whose name contains a publisher's name. [Ta] is an unrefereed 2026
+  preprint, and [Oc] is online notes in their version of 5 December 2026.
+- The novelty statement rests on a literature search up to December 2026, by the hostile audit and
+  the writer.
+- `hypertexnames=false` is set so that the lettered results (A, B, C, C1, D) get unique anchors;
+  the companion paper does not need this.
+- Numerics: the one-bump test uses theta = 1, outside the hypothesis of [BF, Lemma 6.1], so it tests
+  the structure of the construction and not its constants. The linear program for M = 16 has not
+  converged in the computed range; the paper says so.
+- Proposition 7.2(b) for general q relies on Step 1 of the proof of Lemma 4.1.
+
+## Audits
+
+- (none yet) Status: awaiting two independent paper audits.
