@@ -4,8 +4,9 @@
 \usepackage{enumitem}
 \setlist{itemsep=1pt,topsep=3pt}
 \usepackage{booktabs}
+\usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights},pdfauthor={Curated by Paata Ivanisvili}}
+\hypersetup{pdftitle={Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -26,11 +27,15 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\1}{\mathbf{1}}
+\newcommand{\cC}{\mathcal{C}}
 \newcommand{\cE}{\mathcal{E}}
 \newcommand{\cF}{\mathcal{F}}
+\newcommand{\cR}{\mathcal{R}}
 \newcommand{\cS}{\mathcal{S}}
 \newcommand{\cT}{\mathcal{T}}
+\newcommand{\cW}{\mathcal{W}}
 \newcommand{\cX}{\mathcal{X}}
+\newcommand{\cZ}{\mathcal{Z}}
 \newcommand{\turn}{\mathbf{turn}}
 \newcommand{\bif}{\mathbf{bif}}
 \newcommand{\shield}{\mathbf{shield}}
@@ -43,14 +48,14 @@
 \newcommand{\dist}{\mathrm{dist}}
 
 \title{Exponentially many maximal paths in directed last-passage\\ percolation with countable or unbounded weights}
-\author{Curated by Paata Ivanisvili}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
 \date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius proved that in directed last-passage percolation on $\Z^d$, $d\ge2$, with i.i.d.\ weights taking finitely many values, the number of maximal paths of length $n$, and the number of maximal paths from the origin to a point $x$ of a cone, are exponentially large outside an event of exponentially small probability. They remarked that the argument may extend to countable sets of values, and to unbounded weights under mild moment assumptions. We prove both statements when the law of the weights is purely atomic, non-degenerate, and satisfies $\E e^{t|\omega_0|}<\infty$ for some $t>0$. The proof splits according to whether the top of the support is an atom. If it is not (in particular, if the weights are unbounded above), a single local surgery with monotone operations suffices, and the lemmas of the original proof on nearly saturated paths are not needed. If it is, these lemmas are adapted, and a chain-counting bound replaces the gap between the two largest values. Conversely, if $\E|\omega_0|<\infty$ but $\E e^{t\omega_0^+}=\infty$ for every $t>0$, both statements fail for every rate: a few large weights (one for paths of length $n$, and $d-1$ for paths from the origin to a point) force a unique maximal path with probability $e^{-o(n)}$ along a subsequence. Hence polynomial moment assumptions do not suffice if the exponential rate is kept. Whether the lower exponential moment is needed remains open; we isolate the missing lemma.
+Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius proved that in directed last-passage percolation on $\Z^d$, $d\ge2$, with i.i.d.\ weights taking finitely many values, the number of maximal paths of length $n$, and the number of maximal paths from the origin to a point $x$ of a cone, are exponentially large outside an event of exponentially small probability. They remarked that the argument may extend to countable sets of values, and to unbounded weights under mild moment assumptions. We show that, for weights with a purely atomic, non-degenerate law and $\E|\omega_0|<\infty$, both statements hold if and only if $\E e^{t\omega_0^+}<\infty$ for some $t>0$. We first prove them under $\E e^{t|\omega_0|}<\infty$. The proof splits according to whether the top of the support is an atom. If it is not (in particular, if the weights are unbounded above), a single local surgery with monotone operations suffices, and the lemmas of the original proof on nearly saturated paths are not needed. If it is, these lemmas are adapted, and a chain-counting bound replaces the gap between the two largest values. To remove the lower exponential moment, we show, for non-degenerate laws that need not be atomic, that if $\E e^{t\omega_0^+}<\infty$ and $\E\omega_0^-<\infty$, then every maximal path from the origin to a point of a cone has linearly many turns outside an event of exponentially small probability. The proof compares a path with few turns with disjoint families of zigzag paths attached to the chords of its profile, and uses the lower tail only through its integrability. Conversely, if $\E e^{t\omega_0^+}=\infty$ for every $t>0$, a few large weights (one for paths of length $n$, and $d-1$ for paths from the origin to a point) force a unique maximal path with probability $e^{-o(n)}$ along a subsequence, so both statements fail for every rate.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -66,7 +71,7 @@ Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius proved \cite[Theorems~1 a
 
 Counting maximal paths is natural for directed polymers at zero temperature and in oriented percolation, where the number of open paths, and of paths with a prescribed density of open sites, in Bernoulli environments has been studied in \cite{GGM,Lac} and \cite{CPV,KS}; see \cite{Mar06} for a survey of last-passage percolation with general weights.
 
-\subsection{The problem}
+\subsection{The problem}\label{ss:problem}
 
 After the outline of their proof, the authors of \cite{DKNPS} write, in Section~1 on p.~2:\footnote{We quote from, and use the numbering of results of, the arXiv version arXiv:1801.05777v1: Theorems~1--2, Propositions~3--4, Corollary~5, Lemma~6, Definition~7, Lemma~8, Lemmas~9--10, Definition~11, Lemma~12, and Claims~1--2 in the proofs of Lemma~9 and Theorem~2.}
 \begin{quote}
@@ -77,6 +82,14 @@ The next sentence reads: ``In order to highlight as much as possible the ideas i
 We interpret ``countable sets $\Theta$'' as follows: the law $\nu$ is \emph{purely atomic}, that is, $\nu(\Theta)=1$ for the countable set $\Theta=\{\theta\in\R:\ \nu(\{\theta\})>0\}$ of its atoms. We write $p_\theta=\nu(\{\theta\})$ for $\theta\in\Theta$. No assumption is made on the shape of $\Theta$: it may be unbounded, dense, or accumulate at its supremum. The law is \emph{non-degenerate} if it is not a point mass (for a point mass every directed path is maximal, and both conclusions are trivial).
 
 \subsection{Results}
+
+Our main result answers the question for purely atomic laws with integrable weights.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge2$ and let the weights be i.i.d.\ with a purely atomic, non-degenerate law such that $\E|\omega_0|<\infty$. Then each of \textup{(T1)} and \textup{(T2)} holds if and only if $\E e^{t\omega_0^+}<\infty$ for some $t>0$.
+\end{theorem}
+
+Thus, for integrable weights and with the exponential rate kept, the ``mild moment assumptions'' of the quoted remark amount exactly to an exponential moment of the positive part, and the lower tail only needs to be integrable. Theorem~\ref{thm:main} follows from the three results below. The first one assumes two-sided exponential moments.
 
 \begin{mainthm}\label{thm:A}
 Let $d\ge2$ and let the weights be i.i.d.\ with a purely atomic, non-degenerate law such that $\E e^{t_0|\omega_0|}<\infty$ for some $t_0>0$. Then \textup{(T1)} and \textup{(T2)} hold.
@@ -99,23 +112,27 @@ Let $d\ge2$ and let the weights be i.i.d.\ with $\E|\omega_0|<\infty$ and $\E e^
 In particular \textup{(T1)} fails, and the conclusion of \textup{(T2)} fails for every $\beta\in(0,1-1/d)$.
 \end{mainprop}
 
-The mechanism is a bounded number of large weights: one at the end of a straight path for~(i), and one at each of the $d-1$ corners of a staircase path for~(ii). Weights larger than the total weight of the competing paths force a unique maximal path. That total weight is of order $n$ when $\int_0^\infty\Prob(\omega_0^+>s)^{1/d}\,ds<\infty$, and otherwise its mean is at most of order $n^d$; such weights are not exponentially unlikely along a sequence of scales, in the first case because there is no exponential upper moment, and in the second because the integral is infinite. For example, the law $\Prob(\omega_0\ge k)=e^{-\sqrt k}$, $k\in\Z_+$, has finite moments of all orders (so the above integral is finite, and weights of order $n$ suffice), yet (T1) and (T2) fail for it. Thus, if the exponential rate is kept, the ``mild moment assumptions'' of the quoted remark cannot be polynomial moments. Theorem~\ref{thm:A} and Proposition~\ref{prop:B} together give a dichotomy for laws with a light lower tail.
+The mechanism is a bounded number of large weights: one at the end of a straight path for~(i), and one at each of the $d-1$ corners of a staircase path for~(ii). Weights larger than the total weight of the competing paths force a unique maximal path. That total weight is of order $n$ when $\int_0^\infty\Prob(\omega_0^+>s)^{1/d}\,ds<\infty$, and otherwise its mean is at most of order $n^d$; such weights are not exponentially unlikely along a sequence of scales, in the first case because there is no exponential upper moment, and in the second because the integral is infinite. For example, the law $\Prob(\omega_0\ge k)=e^{-\sqrt k}$, $k\in\Z_+$, has finite moments of all orders (so the above integral is finite, and weights of order $n$ suffice), yet (T1) and (T2) fail for it. Thus, if the exponential rate is kept, the ``mild moment assumptions'' of the quoted remark cannot be polynomial moments.
 
-\begin{corollary}\label{cor:iff}
-Let the law of $\omega_0$ be purely atomic and non-degenerate, with $\E|\omega_0|<\infty$ and $\E e^{t\omega_0^-}<\infty$ for some $t>0$. Then each of \textup{(T1)} and \textup{(T2)} holds if and only if $\E e^{t\omega_0^+}<\infty$ for some $t>0$.
-\end{corollary}
+The third result shows that the lower exponential moment in Theorem~\ref{thm:A} is not needed.
 
-\begin{proof}
-Since $e^{s|\omega_0|}\le e^{s\omega_0^+}+e^{s\omega_0^-}$ for $s>0$, the `if' part follows from Theorem~\ref{thm:A}, applied with the smaller of the two exponents, and the `only if' part follows from Proposition~\ref{prop:B}.
+\begin{mainthm}\label{thm:C}
+Let $d\ge2$ and let the weights be i.i.d.\ with a purely atomic, non-degenerate law such that $\E e^{t_0\omega_0^+}<\infty$ for some $t_0>0$ and $\E\omega_0^-<\infty$. Then \textup{(T1)} and \textup{(T2)} hold.
+\end{mainthm}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $\E e^{t\omega_0^+}<\infty$ for some $t>0$, then Theorem~\ref{thm:C} applies, since $\E\omega_0^-\le\E|\omega_0|<\infty$. Otherwise (T1) and (T2) fail by Proposition~\ref{prop:B}.
 \end{proof}
 
-The remaining case, an exponential upper tail with a heavy lower tail, is open (Question~\ref{q:lower}). The lower exponential moment is used in our proof only through Proposition~\ref{prop:mu}, that is, in Corollary~\ref{cor:turns} (every maximal path has a positive density of turns) and, for (T1), in Section~\ref{sec:T1}; by Remark~\ref{rem:reduction}, for purely atomic, non-degenerate laws with $\E e^{t_0\omega_0^+}<\infty$ the conclusion of Corollary~\ref{cor:turns} alone implies (T2).
+Theorem~\ref{thm:A} is the special case of Theorem~\ref{thm:C} in which, in addition, $\E e^{t\omega_0^-}<\infty$ for some $t>0$. We prove it first (Sections~\ref{sec:turns}--\ref{sec:T1}), since its proof contains all the constructions except those of Section~\ref{sec:lower}.
+
+\emph{The lower tail.} In the proof of Theorem~\ref{thm:A} the lower exponential moment enters only through Proposition~\ref{prop:mu}, a lower bound $\Wmax{x}\ge\mu\|x\|$ with $\mu>\E\omega_0$, from which we derive that every maximal path has a positive density of turns (Corollary~\ref{cor:turns}) and that (T2) implies (T1) (Proposition~\ref{prop:T1}). Proposition~\ref{prop:mu} is false under heavy lower tails, since $\omega_0$ lies on every path, although it does not affect $\Pimax{x}$. Sections~\ref{sec:caseI} and~\ref{sec:caseII} use the moment assumption only through the conclusion~\ref{M} of Corollary~\ref{cor:turns}, and (T1) follows from (T2) and the property~\ref{Mp} that maximal paths of length $n$ end in a cone (Remark~\ref{rem:reduction}). In Section~\ref{sec:lower} we prove~\ref{M} and~\ref{Mp} assuming only $\E e^{t_0\omega_0^+}<\infty$ and $\E\omega_0^-<\infty$, for laws that need not be atomic (Theorems~\ref{thm:M} and~\ref{thm:Mprime}), by a relative comparison. A path $\pi$ from $0$ to $x$ with few turns has linearly many long \emph{chords}, that is, excursions of its profile $k\mapsto2(\pi_k)_i-k$ strictly above or strictly below some level between two visits of that level, where $x_i=\max_lx_l$. Along each chord, the corresponding portion of $\pi$ competes with a family of zigzag paths that avoid $\pi$ and choose the larger of two weights at every other site, so that the best of them has a mean advantage of order $\Delta=\frac12\E|\omega_0-\omega_0'|$ per site, where $\omega_0'$ is an independent copy of $\omega_0$. Families attached to chords whose heights are congruent modulo $3$ are disjoint. Given the weights on $\pi$, each family beats a typical portion of $\pi$ with probability at least $1-e^{-1}$, and this uses the lower tail only through Markov's inequality for the deficits $(-K-\omega_z)^+$ below a level $-K$; portions that are not typical are rare. Hence a fixed path with fewer than $\kappa\|x\|$ turns is maximal with probability at most $2e^{-c(\|x\|-1)}$, with $c$ independent of $\kappa$, and a union bound over these paths gives~\ref{M}.
 
 \subsection{Where the finiteness of \texorpdfstring{$\Theta$}{Theta} is used, and how each use is replaced}\label{ss:uses}
 
 The authors of \cite{DKNPS} normalise $\min\Theta=0$ and $\max\Theta=1$ and put $p=\min\{\Prob(\omega_0=0),\Prob(\omega_0=1)\}>0$. The finiteness of $\Theta$ enters their proof at the following places.
 \begin{enumerate}[label=(U\arabic*),leftmargin=3.2em]
-\item\label{U1} \emph{Large deviations for bounded variables}, in the proofs of \cite[Propositions~3 and~4]{DKNPS}, hence in Corollary~5 and Section~2.2 there. Replacement: Chernoff bounds under $\E e^{t_0|\omega_0|}<\infty$ (Lemma~\ref{lem:chernoff}, Propositions~\ref{prop:mu} and~\ref{prop:fewturns}). The lower exponential moment enters only in Proposition~\ref{prop:mu}.
+\item\label{U1} \emph{Large deviations for bounded variables}, in the proofs of \cite[Propositions~3 and~4]{DKNPS}, hence in Corollary~5 and Section~2.2 there. Replacement: Chernoff bounds under $\E e^{t_0|\omega_0|}<\infty$ (Lemma~\ref{lem:chernoff}, Propositions~\ref{prop:mu} and~\ref{prop:fewturns}). The lower exponential moment enters only in Proposition~\ref{prop:mu}; Section~\ref{sec:lower} replaces it by $\E\omega_0^-<\infty$ (Theorems~\ref{thm:M} and~\ref{thm:Mprime}).
 \item\label{U2} \emph{Setting weights to $0=\min\Theta$ or to $1=\max\Theta$}, in the transformations of \cite[Lemma~9]{DKNPS} ($y^*\mapsto1$, shield sites $\mapsto0$), of \cite[Lemma~10]{DKNPS} (sites of a maximal path $\mapsto1$) and of the proof of \cite[Theorem~2]{DKNPS} (sites near $y$ $\mapsto0$ or $1$). This gives monotonicity (setting to $0$ never increases a weight, setting to $1$ never decreases it) and the constant $\varepsilon=p^{\#\text{modified sites}}$ in the hypothesis of \cite[Lemma~6]{DKNPS}. Replacement: the monotone operations $\min(\cdot,a)$, $\max(\cdot,b)$ and ``set to $b$'' for arbitrary atoms $a,b$, whose cost is controlled by Lemma~\ref{lem:cost}. In Case~II the maximum exists but the minimum need not; shield sites are then lowered by $\min(\cdot,a)$ for an atom $a<\max\Theta$ (Lemma~\ref{lem:9}).
 \item\label{U3} \emph{The percolation regime of \cite[Lemma~9]{DKNPS}}, in which some maximal path has all its weights equal to $\max\Theta$, requires $\max\Theta$ to be attained. Replacement: Lemma~\ref{lem:9} in Case~II; in Case~I this regime does not occur, and Lemma~\ref{lem:goodI} shows directly that good turns are abundant.
 \item\label{U4} \emph{The gap $c>0$ between $\max\Theta$ and the second largest value}, in both parts of the proof of \cite[Lemma~10]{DKNPS}: a path of weight at least $(1-\delta)n$ has at most $\delta n/c+1$ sites of weight below $1$, which bounds the probability of such a path when $x$ lies outside a cone and the number of modified sites when $x$ lies inside it. This fails when atoms accumulate at $\max\Theta$. Replacement (Lemma~\ref{lem:10}): for $x$ outside a cone $C_{\beta_*}$, a level $1-\eta_0$ with $\Prob(\omega_0>1-\eta_0)<1$ replaces the gap; for $x\in C_{\beta_*}$, with probability at least $1-e^{-s_1n}$ every directed path from $0$ to $x$ has at most $s_1n$ sites with weight in $(1-\eta,1)$, by the chain bound (Lemma~\ref{lem:chain}).
@@ -125,13 +142,17 @@ The authors of \cite{DKNPS} normalise $\min\Theta=0$ and $\max\Theta=1$ and put 
 \end{enumerate}
 In addition, our final surgery lowers weights in $\ell^1$-balls of radius $R+2$ rather than $R$ (Remark~\ref{rem:radius}): in \cite[Claim~2]{DKNPS} a detour starting within distance $R$ of $y_0$ may contain a site at distance $R+1$ from $y_0$, which is harmless for weights in $[0,1]$ but not for weights unbounded above.
 
-\subsection{Related work and novelty}
+\subsection{Credits, related work and novelty}\label{ss:related}
 
-In supercritical oriented percolation the number of open paths of length $n$ grows exponentially, with a deterministic rate, on the percolation event \cite{GGM}; see \cite{Lac} for an intermediate phase, in spread-out models of high dimension, in which this number is exponentially smaller than its mean, and \cite{CPV,KS} for paths with a prescribed density of open sites. In first-passage percolation, Nakajima \cite{Nak} proved that the number of optimal paths grows exponentially when the law of the passage times has an atom, by a resampling argument, and Zhang \cite{Zha} studied the number of optimal paths on $\Z^2$ in the critical case, where a passage time vanishes with probability $p_c=\frac12$. In first-passage percolation large passage times repel optimal paths, while in last passage large weights attract maximal paths, which is the mechanism of Proposition~\ref{prop:B}. Greedy lattice animals and paths grow linearly under moment conditions \cite{CGGK,GK}, and in particular under $\int_0^\infty\Prob(\omega_0^+>s)^{1/d}\,ds<\infty$ \cite{Mar02}; we only need the easy upper bound for directed paths, which follows from a direct chain count (Corollary~\ref{cor:greedy}). As far as we can tell, Theorem~\ref{thm:A} and Proposition~\ref{prop:B} are new: we found no written extension of \cite{DKNPS} to countable or unbounded weights, and no statement of the type of Proposition~\ref{prop:B}, whose proof is elementary.
+The question comes from the remark of \cite{DKNPS} quoted in Section~\ref{ss:problem}. Theorem~\ref{thm:A}, Proposition~\ref{prop:B}, Theorem~\ref{thm:main} under the additional assumption $\E e^{t\omega_0^-}<\infty$, and, in a slightly weaker form, the reduction of Remark~\ref{rem:reduction} appeared in the first version of this paper, which left open whether the lower exponential moment is needed and identified~\ref{M} under $\E e^{t_0\omega_0^+}<\infty$ and $\E\omega_0^-<\infty$ as the missing step. Theorem~\ref{thm:C} answers this question; its new ingredients are Theorems~\ref{thm:M} and~\ref{thm:Mprime}.
+
+In supercritical oriented percolation the number of open paths of length $n$ grows exponentially, with a deterministic rate, on the percolation event \cite{GGM}; see \cite{Lac} for an intermediate phase, in spread-out models of high dimension, in which this number is exponentially smaller than its mean, and \cite{CPV,KS} for paths with a prescribed density of open sites. In first-passage percolation the closest result we know of is due to Nakajima \cite[Theorem~1]{Nak}: on $\Z^d$, $d\ge2$, if the law of the passage times has an atom and is useful (it has a finite mean, and its mass at the bottom of the support is below a percolation threshold), then the number of self-avoiding optimal paths from $0$ to $Ne_1$ grows exponentially in $N$, almost surely. The proof is a resampling argument. In \cite[Theorem~1]{Nak} and in Theorem~\ref{thm:C}, the tail that repels optimal paths, large passage times there and very negative weights here, is only assumed to be integrable. The models and the methods differ, however, and \cite{Nak} gives no bound on the probability of the exceptional event, while (T1) and (T2) require an exponential rate. Zhang \cite{Zha} studied the number of optimal paths on $\Z^2$ in the critical case, where a passage time vanishes with probability $p_c=\frac12$. In last passage, large weights attract maximal paths, which is the mechanism of Proposition~\ref{prop:B}. Greedy lattice animals and paths grow linearly under moment conditions \cite{CGGK,GK}, and in particular under $\int_0^\infty\Prob(\omega_0^+>s)^{1/d}\,ds<\infty$ \cite{Mar02}; we only need the easy upper bound for directed paths, which follows from a direct chain count (Corollary~\ref{cor:greedy}).
+
+As far as we can tell, Theorems~\ref{thm:main}, \ref{thm:A} and~\ref{thm:C}, Proposition~\ref{prop:B}, and Theorems~\ref{thm:M} and~\ref{thm:Mprime} are new. We found no written extension of \cite{DKNPS} to countable or unbounded weights, no statement of the type of Proposition~\ref{prop:B}, whose proof is elementary, and no proof that maximal paths have a positive density of turns which avoids an absolute lower bound for $\Wmax{x}$ such as Proposition~\ref{prop:mu} or \cite[Proposition~3]{DKNPS}.
 
 \subsection{Organization}
 
-Section~\ref{sec:prelim} contains the chain bound, Chernoff bounds, the multi-valued map principle on countable spaces, the cost of monotone operations, and the notion of local transformations. Section~\ref{sec:turns} shows that maximal paths have many turns. Section~\ref{sec:surgery} proves the surgery lemma used in both cases, and Sections~\ref{sec:caseI} and~\ref{sec:caseII} treat Cases~I and~II. Section~\ref{sec:T1} derives (T1) and completes the proof of Theorem~\ref{thm:A}. Section~\ref{sec:B} proves Proposition~\ref{prop:B}. Section~\ref{sec:numerics} reports numerical evidence in dimension $2$, and Section~\ref{sec:open} discusses open questions.
+Section~\ref{sec:prelim} contains the chain bound, Chernoff bounds, the multi-valued map principle on countable spaces, the cost of monotone operations, and the notion of local transformations. Section~\ref{sec:turns} shows that maximal paths have many turns under two-sided exponential moments, and introduces the properties~\ref{M} and~\ref{Mp}. Section~\ref{sec:surgery} proves the surgery lemma used in both cases, and Sections~\ref{sec:caseI} and~\ref{sec:caseII} treat Cases~I and~II under~\ref{M}. Section~\ref{sec:T1} derives (T1), completes the proof of Theorem~\ref{thm:A}, and contains the reduction to~\ref{M} and~\ref{Mp}. Section~\ref{sec:B} proves Proposition~\ref{prop:B}. Section~\ref{sec:lower} proves~\ref{M} and~\ref{Mp} under an exponential upper tail and an integrable lower tail, and completes the proof of Theorem~\ref{thm:C}. Section~\ref{sec:numerics} reports numerical evidence in dimension $2$, and Section~\ref{sec:open} discusses open questions.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -316,8 +337,18 @@ Let $\mu,c$ be given by Proposition~\ref{prop:mu} and $\kappa_0$ by Proposition~
 \end{proof}
 
 \begin{remark}\label{rem:lowertail}
-Proposition~\ref{prop:fewturns} uses only the upper tail. The lower exponential moment is used only in Proposition~\ref{prop:mu}, hence in Corollary~\ref{cor:turns} and in Section~\ref{sec:T1}. Proposition~\ref{prop:mu} itself is false for heavy lower tails, because $\omega_0$ belongs to every path; but $\omega_0$ does not affect $\Pimax{x}$. See Question~\ref{q:lower}.
+Proposition~\ref{prop:fewturns} uses only the upper tail. The lower exponential moment is used only in Proposition~\ref{prop:mu}, hence in Corollary~\ref{cor:turns} and in Proposition~\ref{prop:T1}. Proposition~\ref{prop:mu} itself is false for heavy lower tails, because $\omega_0$ belongs to every path; but $\omega_0$ does not affect $\Pimax{x}$. The conclusion of Corollary~\ref{cor:turns} remains true when the lower exponential moment is replaced by $\E\omega_0^-<\infty$, by a relative comparison (Theorem~\ref{thm:M}).
 \end{remark}
+
+Sections~\ref{sec:caseI} and~\ref{sec:caseII} use the moment assumption only through the conclusion of Corollary~\ref{cor:turns}, which we state as a property of the law:
+\begin{enumerate}[label=(M),leftmargin=3.2em]
+\item\label{M} for every $\beta>0$ there is $\kappa=\kappa(\beta)\in(0,\frac12]$ such that $\Prob(\exists\,\pi\in\Pimax{x}:|\turn_\pi|<\kappa\|x\|)\le e^{-\kappa\|x\|}$ for all $x\in C_\beta$ with $\|x\|$ large.
+\end{enumerate}
+By Corollary~\ref{cor:turns}, every non-degenerate law with $\E e^{t_0|\omega_0|}<\infty$ satisfies~\ref{M}. To pass from (T2) to (T1) without Proposition~\ref{prop:mu} we shall also use
+\begin{enumerate}[label=(M$'$),leftmargin=3.2em]
+\item\label{Mp} there is $\beta>0$ such that $\Prob(\text{some }\pi\in\Pimax{n}\text{ ends outside }C_\beta)\le e^{-\beta n}$ for all large $n$.
+\end{enumerate}
+By Theorems~\ref{thm:M} and~\ref{thm:Mprime}, every non-degenerate law with $\E e^{t_0\omega_0^+}<\infty$ and $\E\omega_0^-<\infty$ satisfies~\ref{M} and~\ref{Mp}.
 
 \section{The surgery lemma}\label{sec:surgery}
 
@@ -405,10 +436,10 @@ In the case $\|z_0-y_0\|\le R$ of \cite[Claim~2]{DKNPS} it is asserted that $\pi
 
 \section{Case I: the top of the support is not an atom}\label{sec:caseI}
 
-Throughout this section the law of $\omega_0$ is purely atomic and non-degenerate, $\E e^{t_0|\omega_0|}<\infty$, and $s^*=\sup\Theta\in(-\infty,+\infty]$ is not an atom. Then $\nu((-\infty,s^*))=1$, every interval $(s',s^*)$ with $s'<s^*$ contains atoms, and $\Prob(\omega_0>s)\to0$ as $s\uparrow s^*$.
+Throughout this section the law of $\omega_0$ is purely atomic and non-degenerate, satisfies~\ref{M}, and $s^*=\sup\Theta\in(-\infty,+\infty]$ is not an atom. (By Corollary~\ref{cor:turns}, \ref{M} holds if $\E e^{t_0|\omega_0|}<\infty$, and by Theorem~\ref{thm:M} it holds if $\E e^{t_0\omega_0^+}<\infty$ and $\E\omega_0^-<\infty$; no moment assumption is used in this section.) Then $\nu((-\infty,s^*))=1$, every interval $(s',s^*)$ with $s'<s^*$ contains atoms, and $\Prob(\omega_0>s)\to0$ as $s\uparrow s^*$.
 
 \begin{lemma}[good turns are abundant]\label{lem:goodI}
-Fix $\beta>0$, let $\kappa=\kappa(\beta)$ be given by Corollary~\ref{cor:turns}, and put $\varepsilon=\min(\kappa/20,1/(4d))$. Choose $K\ge0$ with $\Prob(\omega_0<-K)\le(\varepsilon/(2c_d))^d$. Then $s^*>-K$: if $s^*\le-K$, then, $s^*$ not being an atom, $\Prob(\omega_0<-K)\ge\Prob(\omega_0<s^*)=1>(\varepsilon/(2c_d))^d$, a contradiction. Choose $a_0\in[-K,s^*)$ with $\Prob(\omega_0>a_0)\le(\varepsilon/c_d)^d$, an atom $a\in(a_0,s^*)$ and an atom $b\in(a,s^*)$. Put $D_0=a+K\ge0$, $m=\lfloor D_0/(b-a)\rfloor+1$ \textup{(}so that $m(b-a)>D_0$\textup{)} and $R=2m$, and define good turns by Definition~\ref{def:good} with these $a,b,D_0,R$. Then for all $x\in C_\beta$ with $n=\|x\|$ large,
+Fix $\beta>0$, let $\kappa=\kappa(\beta)$ be given by~\ref{M}, and put $\varepsilon=\min(\kappa/20,1/(4d))$. Choose $K\ge0$ with $\Prob(\omega_0<-K)\le(\varepsilon/(2c_d))^d$. Then $s^*>-K$: if $s^*\le-K$, then, $s^*$ not being an atom, $\Prob(\omega_0<-K)\ge\Prob(\omega_0<s^*)=1>(\varepsilon/(2c_d))^d$, a contradiction. Choose $a_0\in[-K,s^*)$ with $\Prob(\omega_0>a_0)\le(\varepsilon/c_d)^d$, an atom $a\in(a_0,s^*)$ and an atom $b\in(a,s^*)$. Put $D_0=a+K\ge0$, $m=\lfloor D_0/(b-a)\rfloor+1$ \textup{(}so that $m(b-a)>D_0$\textup{)} and $R=2m$, and define good turns by Definition~\ref{def:good} with these $a,b,D_0,R$. Then for all $x\in C_\beta$ with $n=\|x\|$ large,
 \[
 \Prob\bigl(\text{some }\pi\in\Pimax{x}\text{ has fewer than }\kappa n/2\text{ good turns}\bigr)\le e^{-\kappa n}+e^{-\varepsilon n}+e^{-\varepsilon n/2}.
 \]
@@ -417,7 +448,7 @@ Fix $\beta>0$, let $\kappa=\kappa(\beta)$ be given by Corollary~\ref{cor:turns},
 \begin{proof}
 Consider the events
 \begin{itemize}
-\item $G_1$: every $\pi\in\Pimax{x}$ has at least $\kappa n$ turns; $\Prob(G_1^c)\le e^{-\kappa n}$ by Corollary~\ref{cor:turns};
+\item $G_1$: every $\pi\in\Pimax{x}$ has at least $\kappa n$ turns; $\Prob(G_1^c)\le e^{-\kappa n}$ by~\ref{M};
 \item $G_2$: every directed path from $0$ to $x$ has at most $\varepsilon n$ sites $z$ with $\omega_z>a$. Paths from $0$ to $x$ lie in $\Lambda_n$, so Lemma~\ref{lem:chain}(a) with $\xi_z=\1\{\omega_z>a\}$, $q=\Prob(\omega_0>a)\le(\varepsilon/c_d)^d$ and $s=\varepsilon\le1/(2d)$ gives $\Prob(G_2^c)\le e^{-\varepsilon n}$;
 \item $G_3$: every directed path $\pi$ from $0$ to $x$ has at most $\varepsilon n$ turns $y$ with $\omega_{y^*}<-K$. If $\pi$ has more than $\varepsilon n$ such turns, more than $\varepsilon n/2$ of them lie on levels of the same parity. For two of them, $y=\pi_k$ and $y'=\pi_l$ with $l\ge k+2$, we have $y^*\le\pi_{k+1}\le\pi_{l-1}\le y'^*$ and $y^*\ne y'^*$, so their partners form a chain in $\Lambda_n$ of more than $\varepsilon n/2$ sites with $\omega<-K$. Lemma~\ref{lem:chain}(a) with $s=\varepsilon/2$ and $q\le(\varepsilon/(2c_d))^d$ gives $\Prob(G_3^c)\le e^{-\varepsilon n/2}$.
 \end{itemize}
@@ -431,7 +462,7 @@ A remaining turn $y=\pi_k$ satisfies \ref{g1}, $\omega_y\le a<b$, and $\omega_y-
 \end{proof}
 
 \begin{theorem}\label{thm:caseI}
-In Case~I, \textup{(T2)} holds.
+Let the law of $\omega_0$ be purely atomic and non-degenerate, satisfy~\ref{M}, and let $s^*=\sup\Theta$ not be an atom. Then \textup{(T2)} holds.
 \end{theorem}
 
 \begin{proof}
@@ -447,7 +478,7 @@ In Case~I the regime of \cite[Lemmas~9, 10 and~12]{DKNPS}, maximal paths whose w
 
 \section{Case II: the top of the support is an atom}\label{sec:caseII}
 
-Throughout this section the law of $\omega_0$ is purely atomic and non-degenerate, $\E e^{t_0|\omega_0|}<\infty$, and $s^*=\max\Theta$ is an atom. By affine invariance we assume $\max\Theta=1$, so that $\omega\le1$ and $p_1\in(0,1)$. We fix an atom $a<1$, which exists since $p_1<1$, and put $p_*=\min(p_a,p_1)$. In Lemmas~\ref{lem:9} and~\ref{lem:10} we use Lemma~\ref{lem:principle} with the set $V$ of Section~\ref{sec:surgery} for $R:=1$, i.e.\ $V=\{z:\dist_1(z,[0,x])\le4\}$; it contains every site modified below, since shield sites lie within $\ell^1$-distance $1$ of $[0,x]$ (because $y^*\in[\pi_{k-1},\pi_{k+1}]\subset[0,x]$) and Lemma~\ref{lem:10} modifies only sites of $\pi$.
+Throughout this section the law of $\omega_0$ is purely atomic and non-degenerate, satisfies~\ref{M}, and $s^*=\max\Theta$ is an atom; no moment assumption is used. By affine invariance, which preserves~\ref{M} since it changes neither $\Pimax{x}$ nor the cones, we assume $\max\Theta=1$, so that $\omega\le1$ and $p_1\in(0,1)$. We fix an atom $a<1$, which exists since $p_1<1$, and put $p_*=\min(p_a,p_1)$. In Lemmas~\ref{lem:9} and~\ref{lem:10} we use Lemma~\ref{lem:principle} with the set $V$ of Section~\ref{sec:surgery} for $R:=1$, i.e.\ $V=\{z:\dist_1(z,[0,x])\le4\}$; it contains every site modified below, since shield sites lie within $\ell^1$-distance $1$ of $[0,x]$ (because $y^*\in[\pi_{k-1},\pi_{k+1}]\subset[0,x]$) and Lemma~\ref{lem:10} modifies only sites of $\pi$.
 
 For a turn $y=\pi_k$ of a path $\pi$ let $\shield_\pi(y)=\{w\in\Z^d\setminus\pi:\|w-y^*\|=1\}$ be the set of neighbours of $y^*$ off $\pi$. Since $\pi_{k-1}$ and $\pi_{k+1}$ are neighbours of $y^*$ on $\pi$, $|\shield_\pi(y)|\le2d-2$; and $\shield_\pi(y)$ lies on the levels $k\pm1$.
 
@@ -459,7 +490,7 @@ For every $\beta>0$ there is $\delta_1>0$ such that for all $x\in C_\beta$ with 
 \end{lemma}
 
 \begin{proof}
-Let $\kappa=\kappa(\beta)$ be given by Corollary~\ref{cor:turns}, $\delta=\kappa p_*^{2d-1}/(64e^2)$ and $k_n=\lfloor\delta n\rfloor$. We apply Lemma~\ref{lem:principle} with $\cE'=\Omega_V$, $\cE$ the event that some path from $0$ to $x$ has all its weights equal to $1$, $|\Pimax{x}|\le2^{\delta n}$, and every $\pi\in\Pimax{x}$ has at least $\kappa n$ turns, $\cS(\omega)$ the set of pairs $(\pi,S)$ with $\pi\in\Pimax{x}(\omega)$, $S\subset\turn_\pi$, $|S|=k_n$ and $\|y-y'\|\ge2$ for distinct $y,y'\in S$, and $T(\omega,\pi,S)=\omega'$ given by $\omega'_{y^*}=1$ for $y\in S$, $\omega'_z=\min(\omega_z,a)$ for $z\in\shield_\pi(y)$, $y\in S$, and $\omega'_z=\omega_z$ elsewhere. For $\omega\in\cE$ we have $\Wmax{x}=n+1$, so every maximal path has all its weights equal to $1$.
+Let $\kappa=\kappa(\beta)$ be given by~\ref{M}, $\delta=\kappa p_*^{2d-1}/(64e^2)$ and $k_n=\lfloor\delta n\rfloor$. We apply Lemma~\ref{lem:principle} with $\cE'=\Omega_V$, $\cE$ the event that some path from $0$ to $x$ has all its weights equal to $1$, $|\Pimax{x}|\le2^{\delta n}$, and every $\pi\in\Pimax{x}$ has at least $\kappa n$ turns, $\cS(\omega)$ the set of pairs $(\pi,S)$ with $\pi\in\Pimax{x}(\omega)$, $S\subset\turn_\pi$, $|S|=k_n$ and $\|y-y'\|\ge2$ for distinct $y,y'\in S$, and $T(\omega,\pi,S)=\omega'$ given by $\omega'_{y^*}=1$ for $y\in S$, $\omega'_z=\min(\omega_z,a)$ for $z\in\shield_\pi(y)$, $y\in S$, and $\omega'_z=\omega_z$ elsewhere. For $\omega\in\cE$ we have $\Wmax{x}=n+1$, so every maximal path has all its weights equal to $1$.
 
 \emph{Consistency.} A shield site of $y'\in S$ lies on a level $\|y'\|\pm1$, which differs from the level of every $y\in S$ by the separation; so no partner $y^*$, $y\in S$, is a shield site. Shield sites and partners lie off $\pi$, so $\omega'=\omega$ on $\pi$, and $\pi$ has all its $\omega'$-weights equal to $1$. As $\omega'\le1$, $\Pimax{x}(\omega')$ is the set of paths all of whose $\omega'$-weights equal $1$, and $\pi\in\Pimax{x}(\omega')$.
 
@@ -469,7 +500,7 @@ Let $\kappa=\kappa(\beta)$ be given by Corollary~\ref{cor:turns}, $\delta=\kappa
 \[
 \Prob(\text{all-$1$ path exists},\ |\Pimax{x}|\le2^{\delta n})\le\Prob(\cE)+\Prob(\exists\,\pi\in\Pimax{x}:|\turn_\pi|<\kappa n)\le e^{-\delta n}+e^{-\kappa n}\le e^{-\delta n/2}
 \]
-for $n$ large. The lemma holds with $\delta_1=\delta/2$.
+for $n$ large, by~\ref{M}. The lemma holds with $\delta_1=\delta/2$.
 \end{proof}
 
 \begin{lemma}[cf.\ {\cite[Lemma~10]{DKNPS}}; no gap needed]\label{lem:10}
@@ -516,7 +547,7 @@ For every $\beta>0$ there are $K\ge0$, an integer $R\ge1$ and $\delta_3>0$ such 
 Here \ref{g2} reads $\omega_y-\omega_{y^*}\le1+K$, which is implied by $\omega_{y^*}\ge-K$ since $\omega_y\le1$, and \ref{g3} reads $\sum(1-\omega_{\pi_i})>D_0$ over each window.
 
 \begin{proof}
-\emph{Constants.} Let $\kappa=\kappa(\beta)$ be given by Corollary~\ref{cor:turns} and $\delta_2,n_0$ by Lemma~\ref{lem:10}; put $\varepsilon=\min(\kappa/8,1/(4d))$, choose $K\ge0$ with $\Prob(\omega_0<-K)\le(\varepsilon/(2c_d))^d$, put $D_0=1+K$, choose an integer $r\ge\max(D_0/\delta_2,n_0)$ with $2(r+1)^{d-1}e^{-\delta_2r\kappa/4}\le e^{-1}$, and put $R=2r$ and $\delta_3=\min(\kappa/8,\delta_2\kappa/32,1/(4r),\varepsilon/4)$.
+\emph{Constants.} Let $\kappa=\kappa(\beta)$ be given by~\ref{M} and $\delta_2,n_0$ by Lemma~\ref{lem:10}; put $\varepsilon=\min(\kappa/8,1/(4d))$, choose $K\ge0$ with $\Prob(\omega_0<-K)\le(\varepsilon/(2c_d))^d$, put $D_0=1+K$, choose an integer $r\ge\max(D_0/\delta_2,n_0)$ with $2(r+1)^{d-1}e^{-\delta_2r\kappa/4}\le e^{-1}$, and put $R=2r$ and $\delta_3=\min(\kappa/8,\delta_2\kappa/32,1/(4r),\varepsilon/4)$.
 
 \emph{Slab event.} Let $m=\lfloor n/r\rfloor$, and for $1\le j\le m$ call the levels $(j-1)r,\dots,jr-1$ the $j$-th slab. Let $\cX$ be the set of sequences $(x_0,\dots,x_m)$ with $x_0=0$, $x_j-x_{j-1}\in\Z_+^d$ and $\|x_j-x_{j-1}\|=r$; then $|\cX|\le(r+1)^{(d-1)m}$. For $y\le y'$ with $\|y'-y\|=r$ let
 \[
@@ -534,7 +565,7 @@ Let $y=\pi_k$ be a turn in the $j$-th slab satisfying \ref{g1}, such that the sl
 \end{proof}
 
 \begin{theorem}\label{thm:caseII}
-In Case~II, \textup{(T2)} holds.
+Let the law of $\omega_0$ be purely atomic and non-degenerate, satisfy~\ref{M}, and let $s^*=\max\Theta$ be an atom. Then \textup{(T2)} holds.
 \end{theorem}
 
 \begin{proof}
@@ -562,8 +593,18 @@ Indeed, if (a) fails, the endpoint $x$ of any $\pi\in\Pimax{n}$ satisfies $\Wmax
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:A}]
-By Theorems~\ref{thm:caseI} and~\ref{thm:caseII}, (T2) holds in both cases, and Proposition~\ref{prop:T1} gives (T1).
+By Corollary~\ref{cor:turns} the law satisfies~\ref{M}. By Theorems~\ref{thm:caseI} and~\ref{thm:caseII}, (T2) holds in both cases, and Proposition~\ref{prop:T1} gives (T1).
 \end{proof}
+
+Theorem~\ref{thm:A} is also a special case of Theorem~\ref{thm:C}, whose proof replaces Corollary~\ref{cor:turns} and Proposition~\ref{prop:T1} by the following reduction.
+
+\begin{remark}[reduction to~\ref{M} and~\ref{Mp}]\label{rem:reduction}
+Let the law of $\omega_0$ be purely atomic and non-degenerate.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If the law satisfies~\ref{M}, then (T2) holds, by Theorems~\ref{thm:caseI} and~\ref{thm:caseII}. No moment assumption is needed: besides~\ref{M} and the hypothesis of the respective case, Sections~\ref{sec:surgery}--\ref{sec:caseII} use only properties that hold for every law, namely $\Prob(\omega_0<-K)\to0$ as $K\to\infty$; $\Prob(\omega_0>s)\to0$ as $s\uparrow s^*$ in Case~I; and $\Prob(1-\eta<\omega_0<1)\to0$ and $\Prob(\omega_0>1-\eta)\to p_1<1$ as $\eta\downarrow0$ in Case~II.
+\item If (T2) holds and the law satisfies~\ref{Mp}, then (T1) holds. Indeed, let $\beta$ be given by~\ref{Mp} and $\delta'=\delta(\beta)$ by (T2), and suppose that $|\Pimax{n}|\le2^{\delta n}$ with $\delta\le\delta'/2$, and that every $\pi\in\Pimax{n}$ ends in $C_\beta$. The endpoint $x$ of some $\pi\in\Pimax{n}$ then lies in $C_\beta$ and satisfies $\|x\|=n-1$ and $\Wmax{x}=\Wmax{n}$, so $\Pimax{x}\subset\Pimax{n}$ and $|\Pimax{x}|\le2^{\delta n}\le2^{\delta'(n-1)}$ for $n\ge2$. There are at most $n^{d-1}$ sites at level $n-1$, so $\Prob(|\Pimax{n}|\le2^{\delta n})\le e^{-\beta n}+n^{d-1}e^{-\delta'(n-1)}$ for $n$ large, and (T1) holds with $\delta=\frac12\min(\beta,\delta')$.
+\end{enumerate}
+\end{remark}
 
 \section{Proof of Proposition~\ref{prop:B}}\label{sec:B}
 
@@ -608,9 +649,217 @@ Let $c=(n-1)e_1$ and let $L=(0,e_1,\dots,(n-1)e_1)$ be the straight path of leng
 (3) Proposition~\ref{prop:B} does not need atoms. For continuous laws $|\Pimax{x}|=1$ almost surely, so atoms are necessary for exponentially many maximal paths in any case.
 \end{remark}
 
+\section{Proof of Theorem~\ref{thm:C}: many turns under an integrable lower tail}\label{sec:lower}
+
+In Sections~\ref{ss:chords}--\ref{ss:Mprime} we assume
+\begin{enumerate}[label=(H),leftmargin=3.2em]
+\item\label{H} the law of $\omega_0$ is non-degenerate, $\E e^{t_0\omega_0^+}<\infty$ for some $t_0>0$, and $\E\omega_0^-<\infty$;
+\end{enumerate}
+the law need not be atomic. Then $\E|\omega_0|<\infty$. As in the proof of Proposition~\ref{prop:mu} we put $\Delta=\E\max(\omega_0,\omega_0')-\E\omega_0=\frac12\E|\omega_0-\omega_0'|$, where $\omega_0'$ is an independent copy of $\omega_0$, so that $0<\Delta<\infty$, and we put $\tau=\Delta/24$. Let $c_+>0$ be the constant $c(\tau)$ of the last statement of Lemma~\ref{lem:chernoff} for this $\tau$.
+
+\emph{Strategy.} Proposition~\ref{prop:mu} fails under heavy lower tails, so we compare a fixed path $\pi$ with paths that coincide with $\pi$ outside a portion of it; then only the weights off $\pi$ and the upper deviations of the weights on $\pi$ matter. The competitors are zigzag paths attached to the chords of a profile of $\pi$ (Section~\ref{ss:chords}). The best path of such a family chooses the larger of two independent weights at every other site, which gives it a mean advantage of order $\Delta$ per site. Given the weights on $\pi$, it beats a typical portion of $\pi$ with probability at least $1-e^{-1}$, and this uses only $\E\omega_0^-<\infty$ (Lemma~\ref{lem:family}). A path with few turns has linearly many long chords, the families attached to chords whose heights are congruent modulo $3$ are pairwise disjoint and avoid $\pi$, and few portions of $\pi$ are atypical (Lemma~\ref{lem:sparse}). Hence a fixed path with few turns is maximal with exponentially small probability, at a rate that does not depend on its number of turns, and a union bound gives~\ref{M} (Theorem~\ref{thm:M}). The same comparison, with families attached to final portions of the path, gives~\ref{Mp} (Theorem~\ref{thm:Mprime}).
+
+\subsection{Profiles, chords and zigzag families}\label{ss:chords}
+
+In this subsection $\pi=(\pi_0,\dots,\pi_N)$ is a fixed directed path with $\pi_0=0$, so that $\|\pi_h\|=h$, and $i\in\{1,\dots,d\}$ is a fixed direction. We write $u_h=\pi_h-\pi_{h-1}$ ($1\le h\le N$) for the steps of $\pi$. A step is an \emph{$i$-step} if it equals $e_i$ and \emph{transverse} otherwise, and $a$ and $b$ denote the numbers of $i$-steps and of transverse steps of $\pi$, so that $a+b=N$. Let
+\[
+\phi(z)=2z_i-\|z\|\quad(z\in\Z^d),\qquad g(h)=\phi(\pi_h)\quad(0\le h\le N).
+\]
+Then $\phi(e_i)=1$, $\phi(e_l)=-1$ for $l\neq i$, $g(0)=0$, and $g(h)-g(h-1)$ equals $1$ if $u_h$ is an $i$-step and $-1$ otherwise. We call $g$ the \emph{profile} of $\pi$ (with respect to $i$). Sites on different levels, or with different values of $\phi$, are distinct.
+
+\begin{definition}[chords]\label{def:chord}
+A \emph{lower chord} of $\pi$ is a pair $(s,t)$ of integers with $0\le s<t\le N$, $g(s)=g(t)$ and $g(h)>g(s)$ for $s<h<t$; an \emph{upper chord} is defined in the same way with $g(h)<g(s)$. The integer $w=g(s)$ is the \emph{height} of the chord, $L=t-s$ is its \emph{length}, and $I(s,t)=\{s+1,\dots,t-1\}$ is its set of \emph{inner indices}.
+\end{definition}
+
+Since $g$ moves by $\pm1$, the length of a chord is even and at least $2$. For a lower chord, $u_{s+1}$ is an $i$-step and $u_t$ is transverse; for an upper chord it is the other way round.
+
+\begin{lemma}\label{lem:chords}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Distinct chords have distinct right ends $t$.
+\item Two distinct chords of the same type \textup{(}lower or upper\textup{)} and the same height have disjoint sets of inner indices.
+\item The number of chords of $\pi$ is $N-(\max g-\min g)\ge\min(a,b)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $(s,t)$ is a chord, its type is determined by $u_t$, its height is $w=g(t)$, and $s=\max\{h<t:g(h)=w\}$, since $g\neq w$ on $I(s,t)$.
+
+(b) Let $(s,t)\neq(s',t')$ be lower chords of height $w$ with $s\le s'$, and suppose that some $h$ lies in $I(s,t)\cap I(s',t')$. If $s<s'$, then $s'\in I(s,t)$, since $s'<h<t$, so $g(s')>w$, which is false. Hence $s=s'$, and then $t=t'=\min\{h>s:g(h)=w\}$, a contradiction. Upper chords are treated in the same way.
+
+(c) Let $1\le t\le N$ with $u_t$ transverse, and put $w=g(t)$, so that $g(t-1)=w+1$. If $w\ge\min_{h<t}g(h)$, then $g$ takes the value $w$ on $\{0,\dots,t-1\}$, since it moves by $\pm1$; let $s$ be the largest $h<t$ with $g(h)=w$. If $g(h)<w$ for some $h\in I(s,t)$, then $g$ takes the value $w$ between $h$ and $t-1$, which contradicts the choice of $s$; so $(s,t)$ is a lower chord. If $w<\min_{h<t}g(h)$, then $t$ is not the right end of a lower chord. The indices $t$ of the second kind are those at which the running minimum $\min_{h\le t}g(h)$ decreases; it decreases by $1$ each time, from $0$ to $\min g$, so there are $-\min g$ of them. By~(a), $\pi$ has $b+\min g$ lower chords, and symmetrically $a-\max g$ upper chords. Finally, let $\min g$ and $\max g$ be attained at $h_1$ and $h_2$. If $h_1<h_2$, then $\max g-\min g$ is at most the number of $i$-steps among $u_{h_1+1},\dots,u_{h_2}$, hence at most $a$; if $h_2<h_1$, it is at most the number of transverse steps among $u_{h_2+1},\dots,u_{h_1}$, hence at most $b$. So $N-(\max g-\min g)\ge N-\max(a,b)=\min(a,b)$.
+\end{proof}
+
+\begin{lemma}[short chords]\label{lem:short}
+For every integer $m\ge2$, at most $\lfloor(m-1)/2\rfloor\,|\turn_\pi|$ chords of $\pi$ have length less than $m$.
+\end{lemma}
+
+\begin{proof}
+Let $(s,t)$ be a lower chord of height $w$ and length $L<m$, and let $h$ be the smallest index in $\{s,\dots,t\}$ at which $g$ attains its maximum over this set. Then $s<h<t$, since $g(s)=g(t)=w<g(s+1)$, and $g(h-1)<g(h)>g(h+1)$, so $u_h$ is an $i$-step and $u_{h+1}$ is transverse. Thus $\pi_h$ is a turn of $\pi$ at which $g$ has a strict local maximum, and we assign $(s,t)$ to it. The lower chords assigned to $\pi_h$ all have $h$ as an inner index, so by Lemma~\ref{lem:chords}(b) they have distinct heights $w$; and $1\le g(h)-w\le\min(h-s,t-h)\le L/2\le(m-1)/2$. So at most $\lfloor(m-1)/2\rfloor$ lower chords of length less than $m$ are assigned to $\pi_h$. In the same way each upper chord of length less than $m$ is assigned to a turn at which $g$ has a strict local minimum, at most $\lfloor(m-1)/2\rfloor$ to each turn. No turn is of both kinds.
+\end{proof}
+
+\begin{definition}[zigzag families]\label{def:zigzag}
+Let $(s,t)$ be a lower chord of length $L$, and let $\gamma_1,\dots,\gamma_{L/2}$ be the transverse steps among $u_{s+1},\dots,u_t$, in this order (there are $L/2$ of them, since $g(s)=g(t)$). Put $\sigma_0=\pi_s$ and, for $1\le k\le L$, $\sigma_k=\sigma_{k-1}+\gamma_{(k+1)/2}$ if $k$ is odd and $\sigma_k=\sigma_{k-1}+e_i$ if $k$ is even. Thus the steps of $(\sigma_0,\dots,\sigma_L)$ are $\gamma_1,e_i,\gamma_2,e_i,\dots,\gamma_{L/2},e_i$, and $\sigma_L=\pi_t$. Let $J=\{2,4,\dots,L-2\}$ and, for $k\in J$, $\sigma^*_k=\sigma_{k-1}+\sigma_{k+1}-\sigma_k=\sigma_{k-1}+\gamma_{k/2+1}$. The \emph{zigzag family} $\cZ(s,t)$ is the set of the $2^{|J|}$ sequences obtained from $(\sigma_0,\dots,\sigma_L)$ by replacing $\sigma_k$ by $\sigma^*_k$ for all $k$ in a subset of $J$, and its \emph{site set} is
+\[
+Z(s,t)=\{\sigma_1,\dots,\sigma_{L-1}\}\cup\{\sigma^*_k:k\in J\}.
+\]
+For an upper chord the definitions are the same with the roles of $e_i$ and of the transverse steps exchanged: the steps of $(\sigma_0,\dots,\sigma_L)$ are $e_i,\gamma_1,e_i,\gamma_2,\dots,e_i,\gamma_{L/2}$, where $\gamma_1,\dots,\gamma_{L/2}$ are again the transverse steps among $u_{s+1},\dots,u_t$, and $\sigma^*_k=\sigma_{k-1}+e_i$ for $k\in J$.
+\end{definition}
+
+\begin{lemma}\label{lem:zigzag}
+Let $(s,t)$ be a chord of height $w$ and length $L$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every member of $\cZ(s,t)$ is a directed path from $\pi_s$ to $\pi_t$. If $(\sigma'_0,\dots,\sigma'_L)\in\cZ(s,t)$, then replacing $\pi_{s+k}$ by $\sigma'_k$ in $\pi$ for $1\le k\le L-1$ gives a directed path with the same endpoints as $\pi$.
+\item The sites $\sigma_k$ and $\sigma^*_k$ lie on the level $s+k$. For a lower chord, $\phi(\sigma_k)$ equals $w-1$ for odd $k$ and $w$ for even $k$, and $\phi(\sigma^*_k)=w-2$; for an upper chord, $\phi(\sigma_k)$ equals $w+1$ for odd $k$ and $w$ for even $k$, and $\phi(\sigma^*_k)=w+2$. Hence the $3L/2-2$ sites listed in the definition of $Z(s,t)$ are distinct, and $Z(s,t)\cap\pi=\emptyset$.
+\item If $(s',t')\neq(s,t)$ is another chord of $\pi$ whose height $w'$ satisfies $w'\equiv w\pmod 3$, then $Z(s,t)\cap Z(s',t')=\emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $k\in J$, the differences $\sigma^*_k-\sigma_{k-1}=\sigma_{k+1}-\sigma_k$ and $\sigma_{k+1}-\sigma^*_k=\sigma_k-\sigma_{k-1}$ are unit vectors $e_l$. The elements of $J$ are even, so the neighbours $\sigma_{k\pm1}$ of a replaced site are never replaced, and every member is a directed path from $\sigma_0=\pi_s$ to $\sigma_L=\pi_t$ with $L$ steps. The second statement follows, since $\|\pi_s\|=s$ and $\|\pi_t\|=t$.
+
+(b) The levels follow from $\|\sigma_0\|=s$, and the values of $\phi$ from $\phi(\sigma_0)=g(s)=w$, $\phi(e_i)=1$ and $\phi(\gamma)=-1$ for transverse steps $\gamma$. The sites $\sigma_1,\dots,\sigma_{L-1}$ lie on distinct levels, and for $k\in J$ the sites $\sigma_k$ and $\sigma^*_k$ have different values of $\phi$. For $s<h<t$ the only site of $\pi$ on the level $h$ is $\pi_h$, and $\phi(\pi_h)=g(h)$ is larger than $w$ for a lower chord and smaller than $w$ for an upper chord, while the sites of $Z(s,t)$ on this level have $\phi\le w$, respectively $\phi\ge w$.
+
+(c) The sites of $Z(s,t)$ lie on the levels in $I(s,t)$, and their values of $\phi$ lie in $V=\{w-2,w-1,w\}$ for a lower chord and in $V=\{w,w+1,w+2\}$ for an upper chord; define $V'$ in the same way for $(s',t')$. If $I(s,t)\cap I(s',t')=\emptyset$, the two site sets lie on disjoint sets of levels. Let $h\in I(s,t)\cap I(s',t')$. If the two chords have the same type, then $w\neq w'$ by Lemma~\ref{lem:chords}(b), so $|w-w'|\ge3$ and $V\cap V'=\emptyset$. If $(s,t)$ is lower and $(s',t')$ is upper, then $w+1\le g(h)\le w'-1$, so $\max V=w<w'=\min V'$; the case where $(s,t)$ is upper and $(s',t')$ is lower is symmetric. In all cases $Z(s,t)\cap Z(s',t')=\emptyset$.
+\end{proof}
+
+\begin{definition}[final families]\label{def:final}
+Assume that $g(N)\ge1$, and fix a direction $j\neq i$. For an integer $w$ with $0\le w\le g(N)-1$ let $s_w=\max\{h\le N:g(h)=w\}$, which exists since $g(0)=0\le w<g(N)$, and put $L_w=N-s_w$. Let $\sigma_0=\pi_{s_w}$ and, for $1\le k\le L_w$, $\sigma_k=\sigma_{k-1}+e_j$ if $k$ is odd and $\sigma_k=\sigma_{k-1}+e_i$ if $k$ is even. Let $J_w=\{k\text{ even}:2\le k\le L_w-1\}$, and $\sigma^*_k=\sigma_{k-1}+e_j$ for $k\in J_w$. The family $\cZ_w$ is the set of the $2^{|J_w|}$ sequences obtained from $(\sigma_0,\dots,\sigma_{L_w})$ by replacing $\sigma_k$ by $\sigma^*_k$ for all $k$ in a subset of $J_w$, and $Z_w=\{\sigma_1,\dots,\sigma_{L_w}\}\cup\{\sigma^*_k:k\in J_w\}$.
+\end{definition}
+
+\begin{lemma}\label{lem:final}
+In the setting of Definition~\ref{def:final}:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $g(h)>w$ for $s_w<h\le N$, $L_w\ge g(N)-w$, and $w\mapsto s_w$ is injective;
+\item every member of $\cZ_w$ is a directed path with $L_w$ steps starting at $\pi_{s_w}$, and if $(\sigma'_0,\dots,\sigma'_{L_w})\in\cZ_w$, then $(\pi_0,\dots,\pi_{s_w},\sigma'_1,\dots,\sigma'_{L_w})$ is a directed path from $0$ with $N+1$ sites;
+\item the $L_w+|J_w|\le\frac32L_w$ sites listed in the definition of $Z_w$ are distinct, $Z_w\cap\pi=\emptyset$, and $Z_w\cap Z_{w'}=\emptyset$ whenever $w\neq w'$ and $w\equiv w'\pmod3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $g(h)\le w$ for some $h\in\{s_w+1,\dots,N\}$, then $g(h)<w$ by the choice of $s_w$, and $g$ takes the value $w$ between $h$ and $N$, since $g(N)>w$; this contradicts the choice of $s_w$. Since $g$ is $1$-Lipschitz, $L_w=N-s_w\ge g(N)-g(s_w)=g(N)-w$. Finally, $g(s_w)=w$.
+
+(b) As in Lemma~\ref{lem:zigzag}(a): for $k\in J_w$, $\sigma^*_k-\sigma_{k-1}=e_j$ and $\sigma_{k+1}-\sigma^*_k=e_i$, and the replaced indices are even and at most $L_w-1$.
+
+(c) The sites $\sigma_k$ and $\sigma^*_k$ lie on the level $s_w+k$; $\phi(\sigma_k)$ equals $w-1$ for odd $k$ and $w$ for even $k$, and $\phi(\sigma^*_k)=w-2$. So the listed sites are distinct, and they lie on the levels $h\in\{s_w+1,\dots,N\}$, where the site $\pi_h$ of $\pi$ has $\phi(\pi_h)=g(h)\ge w+1$ by~(a). If $w\neq w'$ and $w\equiv w'\pmod 3$, then $|w-w'|\ge3$, and the sets $\{w-2,w-1,w\}$ and $\{w'-2,w'-1,w'\}$ of values of $\phi$ on $Z_w$ and on $Z_{w'}$ are disjoint.
+\end{proof}
+
+\subsection{Two probabilistic lemmas}\label{ss:prob}
+
+\begin{lemma}[sparse atypical intervals]\label{lem:sparse}
+Assume~\ref{H}, and let $\xi_1,\dots,\xi_M$ be independent copies of $\omega_0$. Call a non-empty integer interval $I\subset\{1,\dots,M\}$ \emph{atypical} if $\sum_{h\in I}\xi_h\ge(\E\omega_0+\tau)|I|$. Let $\varepsilon\in(0,1]$, let $m\ge2$ be an integer with $H(1/m)\le c_+\varepsilon/8$, and let $U$ be the union of all atypical intervals of length at least $m$. Then $\Prob(|U|\ge\varepsilon M)\le e^{-c_+\varepsilon M/4}$ for every $M\ge1$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $U\neq\emptyset$, and choose atypical intervals $I_1,\dots,I_r$ of length at least $m$ whose union is $U$, with $r$ minimal. By minimality no $I_k$ contains another, so we may order them so that both their left and their right endpoints increase. If $I_k\cap I_{k+2}\neq\emptyset$ for some $k$, then $I_{k+1}\subset I_k\cup I_{k+2}$, which contradicts minimality. Hence the intervals with odd indices are pairwise disjoint, and so are those with even indices, and one of these two subfamilies has total length at least $|U|/2$. So, if $|U|\ge\varepsilon M$, there are pairwise disjoint atypical intervals of length at least $m$ with total length at least $\varepsilon M/2$. For fixed pairwise disjoint intervals $I'_1,\dots,I'_q$ with total length $\ell$, the sums of the $\xi_h$ over the $I'_p$ are independent, and the last statement of Lemma~\ref{lem:chernoff} gives $\Prob(I'_p\text{ is atypical})\le e^{-c_+|I'_p|}$; so all of them are atypical with probability at most $e^{-c_+\ell}$. A family of $q$ pairwise disjoint intervals is determined by the set of its left endpoints and the set of its right endpoints, that is, by a subset of $\{1,\dots,M\}\times\{\mathrm{left},\mathrm{right}\}$ with $2q$ elements, and $q\le M/m$ if the intervals have length at least $m$. Since $1/m\le\frac12$, there are at most $\sum_{k\le2M/m}\binom{2M}{k}\le e^{2MH(1/m)}\le e^{c_+\varepsilon M/4}$ such families, and the union bound gives $\Prob(|U|\ge\varepsilon M)\le e^{c_+\varepsilon M/4}e^{-c_+\varepsilon M/2}$.
+\end{proof}
+
+\begin{lemma}[one family]\label{lem:family}
+Assume~\ref{H}. For every $\eta\in(0,1)$ there is an integer $m_2\ge4$, depending only on $\eta$ and on the law of $\omega_0$, with the following property. Let $\pi$, $i$ and $g$ be as in Section~\ref{ss:chords}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every chord $(s,t)$ of $\pi$ of length $L\ge m_2$, the variable $Y(s,t)=\max\sum_{k=1}^{L-1}\omega_{\sigma'_k}$, the maximum being over $(\sigma'_0,\dots,\sigma'_L)\in\cZ(s,t)$, satisfies $\Prob\bigl(Y(s,t)\le(\E\omega_0+\tau)(L-1)\bigr)\le\eta$.
+\item If $g(N)\ge1$, then for every $j\ne i$ and every $w$ as in Definition~\ref{def:final} with $L_w\ge m_2$, the variable $Y_w=\max\sum_{k=1}^{L_w}\omega_{\sigma'_k}$, the maximum being over $(\sigma'_0,\dots,\sigma'_{L_w})\in\cZ_w$, satisfies $\Prob\bigl(Y_w\le(\E\omega_0+\tau)L_w\bigr)\le\eta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $K\ge0$ let $\tilde\omega_z=\max(\omega_z,-K)$ and $D_z=\tilde\omega_z-\omega_z=(-K-\omega_z)^+\ge0$, and put $\varepsilon_K=\E D_0=\int_K^\infty\Prob(\omega_0<-u)\,du$ and $\tilde\Delta_K=\frac12\E|\tilde\omega_0-\tilde\omega_0'|$, where $\tilde\omega_0'=\max(\omega_0',-K)$. Since $\E\omega_0^-=\int_0^\infty\Prob(\omega_0<-u)\,du<\infty$, we have $\varepsilon_K\to0$ as $K\to\infty$. Since $u\mapsto\max(u,-K)$ is $1$-Lipschitz, $|\tilde\omega_0-\tilde\omega_0'|\le|\omega_0-\omega_0'|$, and dominated convergence gives $\tilde\Delta_K\to\Delta$. Fix $K$ with $\tilde\Delta_K\ge\Delta/2$ and $3\varepsilon_K/(2\tau)\le\eta/2$. As $\E e^{t_0|\tilde\omega_0|}\le e^{t_0K}+\E e^{t_0\omega_0^+}<\infty$, Lemma~\ref{lem:chernoff} applies to the law of $\tilde\omega_0$ and gives a constant $\tilde c=\tilde c(\tau)>0$; choose an integer $m_2\ge4$ with $e^{-\tilde c(m_2-1)}\le\eta/2$.
+
+(a) A member of $\cZ(s,t)$ is obtained by choosing, independently for each $k\in J$, the site $\sigma_k$ or the site $\sigma^*_k$, the sites $\sigma_k$ with $1\le k\le L-1$ and $k\notin J$ being common to all members. Hence
+\[
+Y(s,t)=\sum_{1\le k\le L-1,\ k\notin J}\omega_{\sigma_k}+\sum_{k\in J}\max(\omega_{\sigma_k},\omega_{\sigma^*_k})\ \ge\ \tilde Y-\sum_{z\in Z(s,t)}D_z,
+\]
+where $\tilde Y$ is the same expression with $\tilde\omega$ in place of $\omega$; we used $\max(p-q,r-v)\ge\max(p,r)-q-v$ for $q,v\ge0$. By Lemma~\ref{lem:zigzag}(b) the sites involved are distinct, so $\tilde Y$ is a sum of $L-1$ independent terms, $L/2-1$ of them distributed as $\max(\tilde\omega_0,\tilde\omega_0')$ and the others as $\tilde\omega_0$. Since $\E\max(\tilde\omega_0,\tilde\omega'_0)=\E\tilde\omega_0+\tilde\Delta_K$, $\E\tilde\omega_0\ge\E\omega_0$ and $L\ge4$,
+\[
+\E\tilde Y=(L-1)\E\tilde\omega_0+(L/2-1)\tilde\Delta_K\ge(L-1)\E\omega_0+(L-2)\Delta/4\ge(L-1)(\E\omega_0+3\tau).
+\]
+By Lemma~\ref{lem:chernoff} for the law of $\tilde\omega_0$, $\Prob(\tilde Y\le\E\tilde Y-\tau(L-1))\le e^{-\tilde c(L-1)}\le\eta/2$. By Markov's inequality and $|Z(s,t)|=3L/2-2\le\frac32(L-1)$, $\Prob\bigl(\sum_{z\in Z(s,t)}D_z\ge\tau(L-1)\bigr)\le3\varepsilon_K/(2\tau)\le\eta/2$. Outside these two events, $Y(s,t)>(L-1)(\E\omega_0+3\tau)-2\tau(L-1)=(\E\omega_0+\tau)(L-1)$.
+
+(b) In the same way $Y_w\ge\tilde Y_w-\sum_{z\in Z_w}D_z$, where $\tilde Y_w$ is a sum of $L_w$ independent terms, $|J_w|=\lfloor(L_w-1)/2\rfloor\ge(L_w-2)/2$ of them distributed as $\max(\tilde\omega_0,\tilde\omega'_0)$ and the others as $\tilde\omega_0$ (Lemma~\ref{lem:final}(c)). Hence $\E\tilde Y_w\ge L_w\E\omega_0+(L_w-2)\Delta/4\ge L_w(\E\omega_0+3\tau)$, as $L_w\ge4$, and, with $|Z_w|\le\frac32L_w$, $\Prob(Y_w\le(\E\omega_0+\tau)L_w)\le e^{-\tilde cL_w}+3\varepsilon_K/(2\tau)\le\eta$.
+\end{proof}
+
+\begin{remark}\label{rem:family}
+Lemma~\ref{lem:family} is the only place where the lower tail enters beyond the integrability $\E|\omega_0|<\infty$, which is also used in Lemma~\ref{lem:sparse}, through the last statement of Lemma~\ref{lem:chernoff}, and for the finiteness of $\E\omega_0$ and $\Delta$; it enters only through $\varepsilon_K\to0$. The bound $3\varepsilon_K/(2\tau)$ does not improve with $L$, and under a heavy lower tail the probabilities in Lemma~\ref{lem:family} cannot be expected to decay exponentially in $L$: a single very negative weight at a site common to all members of the family makes the family lose. The exponential bounds below come from the number of families, which is linear in $\|x\|$, not from their lengths.
+\end{remark}
+
+\subsection{Many turns}\label{ss:M}
+
+\begin{theorem}\label{thm:M}
+Assume~\ref{H}. Then the law of $\omega_0$ satisfies~\ref{M}: for every $\beta>0$ there is $\kappa=\kappa(\beta)\in(0,\frac12]$ such that $\Prob(\exists\,\pi\in\Pimax{x}:|\turn_\pi|<\kappa\|x\|)\le e^{-\kappa\|x\|}$ for all $x\in C_\beta$ with $\|x\|$ large.
+\end{theorem}
+
+\begin{proof}
+\emph{Constants}, chosen in this order: $\beta'=\min(\beta,1/d)$ and $\varepsilon=\beta'/4$; an integer $m_1\ge2$ with $H(1/m_1)\le c_+\varepsilon/8$; $m_2$ given by Lemma~\ref{lem:family} for $\eta=e^{-1}$; $m=\max(m_1+1,m_2)$; $c_*=\min(c_+\varepsilon/4,\beta'/6)$; and $\kappa\in(0,\frac12]$ with
+\[
+\kappa\le\beta'/(2m),\qquad\kappa\le c_*/4,\qquad H(\kappa)+\kappa\ln(d-1)\le c_*/2.
+\]
+None of them depends on $x$, and $c_*$ does not depend on $\kappa$.
+
+\emph{Step 1: one path.} Let $x\in C_\beta$ with $n=\|x\|\ge2$, and let $\pi=(\pi_0,\dots,\pi_n)$ be a directed path from $0$ to $x$ with $|\turn_\pi|<\kappa n$. We show that
+\begin{equation}\label{eq:onepath}
+\Prob(\pi\in\Pimax{x})\le e^{-c_+\varepsilon(n-1)/4}+e^{-\beta'n/6}.
+\end{equation}
+
+(i) \emph{Many long chords.} Let $x_i=\max_lx_l$, and use the profile of $\pi$ with respect to $i$. Then $a=x_i\ge n/d$ and $b=n-x_i\ge\beta n$, as $x\in C_\beta$, so $\pi$ has at least $\min(a,b)\ge\beta'n$ chords by Lemma~\ref{lem:chords}(c). By Lemma~\ref{lem:short}, fewer than $\frac m2\kappa n\le\beta'n/4$ of them have length less than $m$. So the set $\cC$ of chords of length at least $m$ has more than $3\beta'n/4$ elements.
+
+(ii) \emph{Typical chords.} Put $\xi_h=\omega_{\pi_h}$ for $1\le h\le n-1$; these are independent copies of $\omega_0$. Let $U$ be the union of the atypical intervals of length at least $m_1$ in $\{1,\dots,n-1\}$ (Lemma~\ref{lem:sparse} with $M=n-1$), and let $\cR=\{|U|<\varepsilon n\}$; by Lemma~\ref{lem:sparse}, $\Prob(\cR^c)\le e^{-c_+\varepsilon(n-1)/4}$. For a chord $(s,t)$ of length $L$ let $P(s,t)=\{\pi_h:h\in I(s,t)\}$, and call $(s,t)\in\cC$ \emph{typical} if $I(s,t)$ is not atypical, that is, if $W_{P(s,t)}<(\E\omega_0+\tau)(L-1)$. If $(s,t)\in\cC$ is not typical, then $I(s,t)$ is an atypical interval of length $L-1\ge m-1\ge m_1$, so $t-1\in U$. As $(s,t)\mapsto t-1$ is injective (Lemma~\ref{lem:chords}(a)), on $\cR$ fewer than $\varepsilon n=\beta'n/4$ chords of $\cC$ are not typical, and more than $\beta'n/2$ are typical. Let $r\in\{0,1,2\}$ be the smallest residue that maximizes the number of typical chords in $\cC$ whose height is congruent to $r$ modulo $3$, and let $\cC^*$ be the set of these chords; on $\cR$, $|\cC^*|\ge\beta'n/6$. The set $\cC$ depends only on the fixed path $\pi$, so $\cR$ and $\cC^*$ are determined by the weights on $\pi$.
+
+(iii) \emph{Competitors.} Let $(s,t)$ be a chord of length $L$ and $(\sigma'_0,\dots,\sigma'_L)\in\cZ(s,t)$. By Lemma~\ref{lem:zigzag}(a), replacing $P(s,t)$ by $\{\sigma'_1,\dots,\sigma'_{L-1}\}$ in $\pi$ gives a directed path from $0$ to $x$, of weight $W_\pi-W_{P(s,t)}+\sum_{k=1}^{L-1}\omega_{\sigma'_k}$. Hence, if $\pi\in\Pimax{x}$, then $Y(s,t)\le W_{P(s,t)}$ for every chord, and $Y(s,t)<(\E\omega_0+\tau)(L-1)$ for every $(s,t)\in\cC^*$.
+
+(iv) \emph{Independence.} Let $Q$ be a set of chords in $\cC$ whose heights are congruent modulo $3$. By Lemma~\ref{lem:zigzag}(b),(c), the sets $Z(s,t)$, $(s,t)\in Q$, are pairwise disjoint and disjoint from $\pi$, so the variables $Y(s,t)$, $(s,t)\in Q$, are independent of each other and of the weights on $\pi$. Since $\cR\cap\{\cC^*=Q\}$ is determined by the weights on $\pi$, (iii) and Lemma~\ref{lem:family}(a) give
+\begin{align*}
+\Prob\bigl(\{\pi\in\Pimax{x}\}\cap\cR\cap\{\cC^*=Q\}\bigr)&\le\Prob\bigl(\cR\cap\{\cC^*=Q\}\bigr)\prod_{(s,t)\in Q}\Prob\bigl(Y(s,t)\le(\E\omega_0+\tau)(t-s-1)\bigr)\\
+&\le\Prob\bigl(\cR\cap\{\cC^*=Q\}\bigr)\,e^{-|Q|}.
+\end{align*}
+On $\cR$ we have $|\cC^*|\ge\beta'n/6$. Summing over the sets $Q$ with $|Q|\ge\beta'n/6$ gives $\Prob(\{\pi\in\Pimax{x}\}\cap\cR)\le e^{-\beta'n/6}$, which together with the bound on $\Prob(\cR^c)$ proves~\eqref{eq:onepath}.
+
+\emph{Step 2: union bound.} A directed path from $0$ to $x$ with $j$ turns is determined by its first step and by the indices and new directions of its turns, so there are at most $d(d-1)^j\binom{n-1}{j}$ such paths. Since $\sum_{j<\kappa n}\binom{n-1}{j}\le\sum_{j\le\kappa n}\binom nj\le e^{nH(\kappa)}$ for $\kappa\le\frac12$, there are at most $d(d-1)^{\kappa n}e^{nH(\kappa)}$ directed paths from $0$ to $x$ with fewer than $\kappa n$ turns, and by~\eqref{eq:onepath} each of them is maximal with probability at most $2e^{-c_*(n-1)}$. Hence
+\[
+\Prob(\exists\,\pi\in\Pimax{x}:|\turn_\pi|<\kappa n)\le2de^{c_*}e^{n(H(\kappa)+\kappa\ln(d-1))-c_*n}\le2de^{c_*}e^{-c_*n/2}\le e^{-\kappa n}
+\]
+for $n\ge(4/c_*)\ln(2de^{c_*})$, since $\kappa\le c_*/4$.
+\end{proof}
+
+\begin{remark}\label{rem:M}
+(1) Atoms are not used in Sections~\ref{ss:chords}--\ref{ss:M}, nor in Section~\ref{ss:Mprime} below, and $\kappa$ depends only on $\beta$, $d$ and the law of $\omega_0$.
+
+(2) By~\eqref{eq:onepath}, if $x\in C_\beta$ and $\|x\|$ is large, every fixed directed path from $0$ to $x$ with fewer than $\kappa\|x\|$ turns is maximal with probability at most $2e^{-c_*(\|x\|-1)}$, where $c_*$ does not depend on the number of turns. For instance, for $d=2$ and $\beta=\frac12$, the path from $0$ to $(a,a)$ through $(a,0)$, which has one turn, is maximal with probability at most $2e^{-c_*(2a-1)}$ for $a$ large. This is a statement about whole paths with few turns, not about single straight runs inside arbitrary paths.
+\end{remark}
+
+\subsection{Maximal paths end in a cone}\label{ss:Mprime}
+
+\begin{theorem}\label{thm:Mprime}
+Assume~\ref{H}. Then the law of $\omega_0$ satisfies~\ref{Mp}: there is $\beta\in(0,\frac18]$ such that $\Prob(\text{some }\pi\in\Pimax{n}\text{ ends outside }C_\beta)\le e^{-\beta n}$ for all large $n$.
+\end{theorem}
+
+\begin{proof}
+\emph{Constants}, chosen in this order: an integer $m_1\ge2$ with $H(1/m_1)\le c_+/64$; $m_2$ given by Lemma~\ref{lem:family} for $\eta=e^{-1}$; $m=\max(m_1,m_2)$; $c_\sharp=\min(c_+/32,1/6)$; and $\beta\in(0,\frac18]$ with $\beta\le c_\sharp/4$ and $H(\beta)+\beta\ln(d-1)\le c_\sharp/2$.
+
+\emph{Step 1: one path.} Let $N=n-1\ge8m$, and let $\pi=(\pi_0,\dots,\pi_N)$ be a directed path with $\pi_0=0$ whose endpoint $x=\pi_N$ is not in $C_\beta$, so that $x_i>(1-\beta)N$ for some $i$. We show that
+\begin{equation}\label{eq:onepathprime}
+\Prob(\pi\in\Pimax{n})\le e^{-c_+N/32}+e^{-N/6}.
+\end{equation}
+Use the profile of $\pi$ with respect to $i$, and fix $j\neq i$. Then $g(N)=2x_i-N>(1-2\beta)N\ge3N/4$, and for each of the more than $3N/4-m$ integers $w$ with $0\le w\le g(N)-m$, Lemma~\ref{lem:final}(a) gives $L_w\ge g(N)-w\ge m$. Put $\xi_h=\omega_{\pi_h}$ for $1\le h\le N$, let $U$ be the union of the atypical intervals of length at least $m_1$ in $\{1,\dots,N\}$ (Lemma~\ref{lem:sparse} with $M=N$), and let $\cR=\{|U|<N/8\}$; by Lemma~\ref{lem:sparse} with $\varepsilon=\frac18$, $\Prob(\cR^c)\le e^{-c_+N/32}$. Call $w$ \emph{typical} if the interval $I_w=\{s_w+1,\dots,N\}$ is not atypical, that is, if $W_{P_w}<(\E\omega_0+\tau)L_w$, where $P_w=\{\pi_h:h\in I_w\}$. If $w\le g(N)-m$ is not typical, then $s_w+1\in U$, since $|I_w|=L_w\ge m_1$; as $w\mapsto s_w$ is injective, on $\cR$ more than $3N/4-m-N/8\ge N/2$ integers $w\in[0,g(N)-m]$ are typical. Let $\cW$ be the set of the typical $w\in[0,g(N)-m]$ in the smallest residue class modulo $3$ that contains the largest number of them; on $\cR$, $|\cW|\ge N/6$, and $\cR$ and $\cW$ are determined by the weights on $\pi$. If $\pi\in\Pimax{n}$, then by Lemma~\ref{lem:final}(b) every member of $\cZ_w$ yields a path of length $n$ from $0$ of weight $W_\pi-W_{P_w}+\sum_{k=1}^{L_w}\omega_{\sigma'_k}\le W_\pi$, so $Y_w\le W_{P_w}<(\E\omega_0+\tau)L_w$ for $w\in\cW$. By Lemma~\ref{lem:final}(c) the sets $Z_w$, $w\in\cW$, are pairwise disjoint and disjoint from $\pi$, and Lemma~\ref{lem:family}(b) applies, as $L_w\ge m\ge m_2$. As in Step~1(iv) of the proof of Theorem~\ref{thm:M}, $\Prob(\{\pi\in\Pimax{n}\}\cap\cR)\le e^{-N/6}$, and~\eqref{eq:onepathprime} follows.
+
+\emph{Step 2: union bound.} A path of length $n$ from $0$ whose endpoint $x$ has $x_i>(1-\beta)N$ has fewer than $\beta N$ steps different from $e_i$. Hence there are at most $d\sum_{k<\beta N}\binom Nk(d-1)^k\le d(d-1)^{\beta N}e^{NH(\beta)}$ paths of length $n$ from $0$ that end outside $C_\beta$, and by~\eqref{eq:onepathprime},
+\[
+\Prob(\text{some }\pi\in\Pimax{n}\text{ ends outside }C_\beta)\le2de^{N(H(\beta)+\beta\ln(d-1))-c_\sharp N}\le2de^{-c_\sharp N/2}\le e^{-\beta n}
+\]
+for $n$ large, since $\beta\le c_\sharp/4$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:C}}\label{ss:proofC}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+The law satisfies~\ref{H}, hence~\ref{M} and~\ref{Mp} by Theorems~\ref{thm:M} and~\ref{thm:Mprime}. Since it is purely atomic and non-degenerate, (T2) holds by Remark~\ref{rem:reduction}(a), and then (T1) holds by Remark~\ref{rem:reduction}(b).
+\end{proof}
+
+\begin{remark}[a variant]\label{rem:variant}
+Theorems~\ref{thm:M} and~\ref{thm:Mprime} can also be proved without truncation and without Lemma~\ref{lem:sparse}, using only chords whose heights are multiples of $4$, along the following lines. Two chords of the same type whose heights are distinct elements of $4\Z$ have nested or disjoint sets of inner indices, and their heights differ by at least $4$; with Lemma~\ref{lem:chords}(b) and the argument of Lemma~\ref{lem:zigzag}(c), all the corresponding families are pairwise disjoint. By the weak law of large numbers, the best member of a long family beats the replaced portion of $\pi$ with probability at least $\frac12$, unless the sum of the weights on that portion is atypically large. A union bound over the antichains of the laminar family formed by the replaced portions then shows that, outside an event of exponentially small probability, at most half of a suitable set of long chords have atypically large sums. We do not give the details.
+\end{remark}
+
 \section{Numerical evidence (\texorpdfstring{$d=2$}{d=2})}\label{sec:numerics}
 
-This section is numerical evidence only; no proof uses it. All weights are integers, so ties are exact. The three tables below were produced by the scripts \texttt{count\_paths.py}, \texttt{surgery\_check.py} and \texttt{propB\_mechanism.py}, respectively, which accompany the source of this paper together with their outputs.
+This section is numerical evidence only; no proof uses it. All weights are integers, so ties are exact. The four tables below were produced by the scripts \texttt{count\_paths.py}, \texttt{surgery\_check.py}, \texttt{propB\_mechanism.py} and \texttt{lower\_tail.py}, respectively, which accompany the source of this paper together with their outputs.
 
 \emph{Numbers of maximal paths.} For $x=(n/2,n/2)$ and $B=4000$ independent environments for each law and each $n$, we computed $C=|\Pimax{x}|$ by dynamic programming over $[0,x]$: the number of maximal paths to $z$ is the sum of the numbers for those predecessors of $z$ that attain the maximal weight. The program agrees with brute-force enumeration on $2100$ random boxes with sides at most $6$. The laws are: \texttt{bern}, fair on $\{0,1\}$ (the setting of \cite{DKNPS}); \texttt{geom}, $\Prob(\omega_0=k)=2^{-k-1}$, $k\ge0$ (Case~I, unbounded above); \texttt{twosided}, the difference of two independent geometric variables on $\{1,2,\dots\}$ with parameter $0.4$ (Case~I, unbounded in both directions); \texttt{nonatomsup}, $\omega_0=2^{40}-2^{40-k}$ with $\Prob(k)=2^{-k}$, $k\ge1$ (Case~I, bounded, supremum not an atom); \texttt{acc}$p$, $\omega_0=2^{40}$ with probability $p$ and otherwise distributed as in \texttt{nonatomsup} (Case~II, with atoms accumulating at the attained maximum, where the gap used in \cite[Lemma~10]{DKNPS} is absent); \texttt{sqrtexp}, $\Prob(\omega_0\ge k)=e^{-\sqrt k}$, and \texttt{poly3}, $\Prob(\omega_0\ge k)=(k+1)^{-3}$, $k\ge0$, which have no exponential moment (Proposition~\ref{prop:B}). In \texttt{nonatomsup} and \texttt{acc}$p$ the variable $k$ is truncated at $40$; since this truncation has probability $2^{-39}$ per site, its expected number of occurrences in the whole run is below $10^{-3}$. Table~\ref{tab:counts} shows the results.
 
@@ -696,33 +945,60 @@ law & $n=50$ & $n=100$ & $n=200$ & $n=400$ & $n=800$ & median of $A_n/n$, $n=800
 
 For the two laws without exponential moment, $-\ln(LB_n)/n$ decreases towards $0$, roughly like $\sqrt{6/n}$ and $3\ln n/n$ respectively, consistently with $A_n\approx6n$ and $A_n\approx n$; for the geometric law it increases. Already at $n=400$, $LB_n\approx e^{-49}$ for \texttt{sqrtexp}, which explains why Table~\ref{tab:counts} does not show the effect.
 
+\emph{Heavy lower tails.} For Theorem~\ref{thm:C} we took the laws \texttt{heavy15} and \texttt{heavy11}: $\omega_0=1$ and $\omega_0=0$ with probability $0.45$ each, and $\omega_0=-k$ with probability $0.1$, where $\Prob(k\ge j)=j^{-\alpha}$ for integers $j\ge1$, with $\alpha=1.5$ and $\alpha=1.1$ respectively. Then $\E\omega_0^-<\infty$ but $\E(\omega_0^-)^2=\infty$, so Theorem~\ref{thm:A} does not apply, while Theorem~\ref{thm:C} does. For $x=(n/2,n/2)$ and $B=4000$ environments for each law and each $n$, a dynamic program computes, besides $C=|\Pimax{x}|$, the minimal number $MT$ of turns of a maximal path from $0$ to $x$; it agrees with brute-force enumeration on $900$ random boxes with sides at most $6$. Table~\ref{tab:lower} shows the results, with fair Bernoulli weights for comparison.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llcccc}
+\toprule
+law & quantity & $n=50$ & $n=100$ & $n=200$ & $n=400$\\
+\midrule
+\texttt{heavy15} & mean of $MT/n$ & $0.2993$ & $0.3001$ & $0.3031$ & $0.3051$\\
+ & $1\%$ quantile of $MT/n$ & $0.1600$ & $0.2000$ & $0.2300$ & $0.2550$\\
+ & minimum of $MT/n$ & $0.1000$ & $0.1600$ & $0.1950$ & $0.2275$\\
+ & mean of $\log_2C/n$ & $0.2101$ & $0.2064$ & $0.2027$ & $0.2009$\\
+ & $1\%$ quantile of $\log_2C/n$ & $0.0664$ & $0.0991$ & $0.1273$ & $0.1469$\\
+\midrule
+\texttt{heavy11} & mean of $MT/n$ & $0.2975$ & $0.3002$ & $0.3030$ & $0.3058$\\
+ & $1\%$ quantile of $MT/n$ & $0.1600$ & $0.2000$ & $0.2350$ & $0.2550$\\
+ & minimum of $MT/n$ & $0.1000$ & $0.1400$ & $0.2000$ & $0.2200$\\
+ & mean of $\log_2C/n$ & $0.2102$ & $0.2051$ & $0.2034$ & $0.1997$\\
+ & $1\%$ quantile of $\log_2C/n$ & $0.0600$ & $0.0991$ & $0.1282$ & $0.1446$\\
+\midrule
+\texttt{bern} & mean of $MT/n$ & $0.2776$ & $0.2808$ & $0.2837$ & $0.2872$\\
+ & $1\%$ quantile of $MT/n$ & $0.1400$ & $0.1900$ & $0.2150$ & $0.2375$\\
+ & minimum of $MT/n$ & $0.0800$ & $0.1600$ & $0.1850$ & $0.2100$\\
+ & mean of $\log_2C/n$ & $0.2465$ & $0.2419$ & $0.2376$ & $0.2331$\\
+ & $1\%$ quantile of $\log_2C/n$ & $0.0917$ & $0.1251$ & $0.1535$ & $0.1753$\\
+\bottomrule
+\end{tabular}
+\caption{Minimal number $MT$ of turns of a maximal path and number $C=|\Pimax{x}|$ of maximal paths for two laws with heavy lower tails and for fair Bernoulli weights, $d=2$, $x=(n/2,n/2)$, $B=4000$ samples per entry (numerical evidence only).}
+\label{tab:lower}
+\end{table}
+
+For both heavy laws the minimal density of turns of maximal paths stays near $0.3$, and its $1\%$ quantile and its minimum over the samples increase with $n$, as for Bernoulli weights; the counts behave as in Table~\ref{tab:counts}. This is consistent with Theorems~\ref{thm:M} and~\ref{thm:C}. The proof of Theorem~\ref{thm:M} gives a much smaller~$\kappa$.
+
+\FloatBarrier
+
 \section{Open questions}\label{sec:open}
 
-\begin{question}[the lower tail]\label{q:lower}
-Let the law of $\omega_0$ be purely atomic and non-degenerate, with $\E e^{t_0\omega_0^+}<\infty$ for some $t_0>0$ and $\E\omega_0^-<\infty$. Do \textup{(T1)} and \textup{(T2)} hold?
+The question of the first version of this paper, whether (T1) and (T2) hold under $\E e^{t_0\omega_0^+}<\infty$ and $\E\omega_0^-<\infty$, is answered by Theorem~\ref{thm:C}. The following questions remain.
+
+\begin{question}[a non-integrable lower tail]\label{q:nonint}
+Let the law of $\omega_0$ be purely atomic and non-degenerate, with $\E e^{t_0\omega_0^+}<\infty$ for some $t_0>0$ and $\E\omega_0^-=\infty$. Do \textup{(T1)} and \textup{(T2)} hold?
 \end{question}
 
-\begin{remark}[what is missing]\label{rem:reduction}
-Consider the conclusion of Corollary~\ref{cor:turns}:
-\begin{enumerate}[label=(M),leftmargin=3.2em]
-\item\label{M} for every $\beta>0$ there is $\kappa>0$ such that $\Prob(\exists\,\pi\in\Pimax{x}:|\turn_\pi|<\kappa\|x\|)\le e^{-\kappa\|x\|}$ for all $x\in C_\beta$ with $\|x\|$ large.
-\end{enumerate}
-\emph{For every purely atomic, non-degenerate law with $\E e^{t_0\omega_0^+}<\infty$ for some $t_0>0$, \textup{(M)} implies \textup{(T2)}.} Indeed, Lemma~\ref{lem:surgery} uses no moment assumption, and Lemmas~\ref{lem:goodI}, \ref{lem:9}, \ref{lem:10}, \ref{lem:12} and Theorems~\ref{thm:caseI}, \ref{thm:caseII} use the hypothesis $\E e^{t_0|\omega_0|}<\infty$ only through Corollary~\ref{cor:turns}; the other properties of the law that they use ($\Prob(\omega_0<-K)\to0$ as $K\to\infty$; $\Prob(\omega_0>s)\to0$ as $s\uparrow s^*$ in Case~I; $\Prob(1-\eta<\omega_0<1)\to0$ and $\Prob(\omega_0>1-\eta)\to p_1<1$ as $\eta\downarrow0$ in Case~II) hold for every law. Similarly, if in addition
-\begin{enumerate}[label=(M$'$),leftmargin=3.2em]
-\item\label{Mp} there is $\beta>0$ such that $\Prob(\text{some }\pi\in\Pimax{n}\text{ ends outside }C_\beta)\le e^{-\beta n}$ for all large $n$,
-\end{enumerate}
-then (T1) follows from (T2): outside the event in (M$'$), if $|\Pimax{n}|\le2^{\delta n}$ then the endpoint $x$ of a maximal path lies in $C_\beta$ and $|\Pimax{x}|\le|\Pimax{n}|$, so $\Prob(|\Pimax{n}|\le2^{\delta n})\le e^{-\beta n}+n^{d-1}e^{-\delta'(n-1)}$ for $\delta\le\delta'/2$, as in the proof of Proposition~\ref{prop:T1}.
-
-So the smallest missing lemma for Question~\ref{q:lower} is (M) under $\E e^{t_0\omega_0^+}<\infty$ and $\E\omega_0^-<\infty$: \emph{maximal paths have at least $\kappa\|x\|$ turns with probability at least $1-e^{-\kappa\|x\|}$}; it gives (T2), and together with (M$'$) also (T1). Absolute statements such as Proposition~\ref{prop:mu} are false under heavy lower tails, since a single very negative weight at the origin lowers $\Wmax{x}$ without changing $\Pimax{x}$; a relative comparison is needed. A purely local comparison, of a straight run of length $\ell$ ending at a turn with its $\ell$ parallel shifted detours, seems to give only a cost of order $\ell^{-1/2}$ per run, which does not beat the number of paths with $\kappa n$ turns; we do not know how to close this gap.
-\end{remark}
+By Remark~\ref{rem:reduction}, it suffices to prove~\ref{M} and~\ref{Mp} for such laws. Our proofs of them use $\E\omega_0^-<\infty$ in Lemma~\ref{lem:family}, and through the finiteness of $\E\omega_0$ and $\Delta$ (Remark~\ref{rem:family}). A positive answer to Question~\ref{q:nonint}, together with an extension of Proposition~\ref{prop:B} to non-integrable laws (Remark~\ref{rem:Bremarks}(2)), would remove the assumption $\E|\omega_0|<\infty$ from Theorem~\ref{thm:main}.
 
 \begin{question}[polynomial moments without a rate]
 Let the law of $\omega_0$ be purely atomic and non-degenerate, with $\E|\omega_0|^q<\infty$ for every $q<\infty$. Is there $\delta>0$ such that $\Prob(|\Pimax{x}|\le2^{\delta\|x\|})\to0$ as $\|x\|\to\infty$ in $C_\beta$? By Remark~\ref{rem:Bremarks}(1), along balanced points this probability is at least $\frac12\Prob(\omega_0>2C_1(\|x\|+1))^{d-1}$, so it cannot decay faster than the upper tail of $\omega_0$ allows.
 \end{question}
 
 \begin{question}[laws with a continuous part]
-Our arguments use atoms at the top of the support (Case~II) or arbitrarily close to it (Case~I). If the law has a non-trivial continuous part and atoms only lower in the support, for instance $\nu=\frac12\delta_0+\frac12\,\mathrm{Unif}[1,2]$, is the number of maximal paths exponentially large with high probability?
+Our proofs of (T1) and (T2) use atoms at the top of the support (Case~II) or arbitrarily close to it (Case~I). If the law has a non-trivial continuous part and atoms only lower in the support, for instance $\nu=\frac12\delta_0+\frac12\,\mathrm{Unif}[1,2]$, is the number of maximal paths exponentially large with high probability?
 \end{question}
+
+Theorems~\ref{thm:M} and~\ref{thm:Mprime} do not use atoms, so~\ref{M} and~\ref{Mp} hold for such laws under~\ref{H}, in particular for the example above. What is missing is a substitute for the surgery of Sections~\ref{sec:surgery}--\ref{sec:caseII}, which creates bifurcations with the help of atoms at or near the top of the support.
 
 \section*{Acknowledgments}
 
@@ -779,7 +1055,7 @@ Markov Process. Related Fields \textbf{12} (2006), no.~2, 273--299.
 \bibitem[Nak]{Nak}
 S.~Nakajima,
 \emph{On properties of optimal paths in first-passage percolation},
-J. Stat. Phys. \textbf{174} (2019), no.~2, 259--275.
+J. Stat. Phys. \textbf{174} (2019), no.~2, 259--275; arXiv:1709.03647.
 
 \bibitem[Zha]{Zha}
 Y.~Zhang,

@@ -17,3 +17,10 @@ python3 surgery_check.py sep2 2000 2026 >> surgery_output.txt
 python3 surgery_check.py boxR 5000 2026 >> surgery_output.txt
     (N_PER_LAW = 5000 for none and boxR, 2000 for nog3 and sep2, seed 2026;
      each run uses a pool of 6 processes, one per law)
+
+python3 lower_tail.py validate > lower_tail_validate.txt
+    (seed 11, the default of validate(); 900 random boxes; added in version 2)
+
+python3 lower_tail.py heavy15,heavy11,bern 50,100,200,400 4000 2027 > lower_tail_output.txt
+    (x = (n/2, n/2), B = 4000 samples per law and n, seed 2027; one process,
+     about 45 seconds; added in version 2)
