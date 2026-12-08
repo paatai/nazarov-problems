@@ -124,20 +124,23 @@ def lemma6_exact():
                 tot += I1(*iv[k[0]], *iv[kp[0]]) * I1(*iv[k[1]], *iv[kp[1]])
         bound = len(ks) * 8 * math.pi * L * math.exp(-w * w / 2) / w
         print("  L=%5.1f w=%4.1f |B|=%3d : cross integral=%.4e  bound=%.4e  ratio=%.3f" % (L, w, len(ks), tot, bound, tot / bound))
-    # check the lattice counts of Lemma 6 for random translates
+    # lattice counts of Lemma 6 (general 0<w<L, ell<=L); N_ell is a sup over translates, the count is ell-periodic in y
     worst = 0.0
-    for _ in range(2000):
-        L = rng.uniform(4, 30)
-        ell = rng.uniform(3, L / 4)
-        w = 2 * ell
-        y = rng.uniform(0, ell, 2)
+    for _ in range(400):
+        L = rng.uniform(1, 40)
+        w = rng.uniform(0, L)
+        ell = rng.uniform(0.3, L)
         n = int(L / ell) + 3
-        g = np.array([(y[0] + ell * i, y[1] + ell * j) for i in range(-n, n + 1) for j in range(-n, n + 1)])
-        inQ = (g[:, 0] >= 0) & (g[:, 0] < L) & (g[:, 1] >= 0) & (g[:, 1] < L)
-        inQp = (g[:, 0] >= w / 2) & (g[:, 0] <= L - w / 2) & (g[:, 1] >= w / 2) & (g[:, 1] <= L - w / 2)
-        frame = np.sum(inQ & ~inQp)
-        worst = max(worst, frame / (4 * L * (w + 2 * ell) / ell**2), np.sum(inQp) / (4 * L * L / ell**2))
-    print("  lattice counts: max count/bound over 2000 random (L, ell, translate) = %.3f (<=1)" % worst)
+        ii, jj = np.meshgrid(np.arange(-n, n + 1), np.arange(-n, n + 1))
+        for y0 in np.linspace(0, ell, 13, endpoint=False):
+            for y1 in np.linspace(0, ell, 13, endpoint=False):
+                gx = y0 + ell * ii.ravel()
+                gy = y1 + ell * jj.ravel()
+                inQ = (gx >= 0) & (gx < L) & (gy >= 0) & (gy < L)
+                inQp = (gx >= w / 2) & (gx <= L - w / 2) & (gy >= w / 2) & (gy <= L - w / 2)
+                frame = np.sum(inQ & ~inQp)
+                worst = max(worst, frame / (4 * L * (w + 2 * ell) / ell**2), np.sum(inQp) / (4 * L * L / ell**2))
+    print("  lattice counts: max count/bound over 400 random (L, w, ell) x 169 translates = %.3f (<=1)" % worst)
 
 
 if __name__ == "__main__":

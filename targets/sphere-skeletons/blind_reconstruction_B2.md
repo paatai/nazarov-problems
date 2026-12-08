@@ -1,6 +1,6 @@
 # Blind reconstruction B2 (level 2) — target sphere-skeletons, N = 3: lemmas L1–L4, claims K3, K4, K2
 
-**Status line (2026-12-08, draft 2 — proofs written, numerics partly in).** Level 2 (statements of L1–L4 given, no proofs).
+**Status line (2026-12-08, final).** Level 2 (statements of L1–L4 given, no proofs).
 Read: `targets/ROLES.md`, `blind_statements_B2.md`, `blind_statements_B.md`, my own `blind_reconstruction_B.md` and
 `code_blindB/`, `NOTE.md` §§1–3, `paper/sphere-skeletons/main.tex`. No forbidden file was opened (no constructor file, no
 audit, no other blind file, no `AUDIT.md`, no `code_A/`, `code_B/`). Verdicts: **L1 VALID WITH FIXES, L2 VALID, L3 VALID WITH
@@ -312,7 +312,9 @@ replaced by `Ω_K`, where the labels `s2, s5, s′` are defined).
 `A_{c_0}` is the dipole configuration `{rω_3^k}`: it is Morse–Smale with `M = 2` (paper, Thm 1.9(a): each saddle lies on a
 half-meridian carrying its ascending separatrices, and the invariant sectors between consecutive half-meridians contain one
 zero each). By Prop. 1.6 a neighbourhood `N_0` of `c_0` in `B³` consists of MS parameters, and `N_0 ∩ K ≠ ∅` (points
-`(ε cos π/6, ε sin π/6, τ)`), `N_0 ∩ K ⊂ Ω` for `N_0` small. So `N_0 ∩ K ⊂ Ω_K ∖ E`, `V ≠ Ω_K`, hence `V = ∅`.
+`(ε cos π/6, ε sin π/6, τ)`). For `N_0` small, every `c ∈ N_0` has two nondegenerate maxima, because the maxima at `0, ∞`
+of `c_0` persist, so `N_0 ∩ K ⊂ Ω_K`. Hence `N_0 ∩ K ⊂ Ω_K ∖ E`, `V ≠ Ω_K`, and `V = ∅`. (`N_0` must be taken small: `Ω_K` is
+thin near the axis when `c_3` is close to `−1`, §7.)
 The given argument (reflection `w ↦ ωw̄` exchanging the descending separatrices of the saddle on the 60° ray, so the
 endpoints are `{1, ω}` or `{ω², ω²}`, the latter excluded by the rotation `w ↦ ωw` and connectedness of `G_A`) is also
 correct: the axis configuration has no saddle connection, because every saddle lies on a mirror line which carries its
@@ -382,11 +384,11 @@ Comments.
 - Anchor: on the axis the saddles lie on the rays at `60°, 180°, 300°` with descending endpoints `{1,ω}`, `{ω,ω²}`, `{1,ω²}`.
   The root finder misses the second maximum `w = ∞` there (`z_c = 0`); it exists by Lemma 6.1(b). Perturbed into `K`
   (direction `π/6`), `M = 2` and the same endpoints (theta), except `(τ, ε) = (−0.8, 10^{−2})`, which already lies outside `Ω_K`
-  (`M = 1`). This agrees with the `(w, ν)` chart: near the axis `Ω_K` has width `O((1+c_3)^2)` as `c_3 → −1`, about `0.009` in
-  direction `π/6` at `c_3 = −0.8`.
+  (`M = 1`). This agrees with the `(w, ν)` chart, by which `Ω_K` has width `O((1+c_3)^2)` near the axis as `c_3 → −1`.
+  Bisection on `M` in direction `π/6` gives widths `0.0066` at `c_3 = −0.8` and `0.049` at `c_3 = −0.5`.
 - **On Conjecture C (evidence only).** All 3 100 two-maxima samples, including those next to the fold surface, have type (2).
-  `Ω_K` is connected, the type is locally constant on `Ω_K ∖ E`, and `E` is a locally finite union of analytic hypersurfaces
-  (§5). Where some `Δ_k` changes sign the type changes: if `δ_k(s′)` passes `s5`, its endpoint switches between `1` and `ω²`,
+  `Ω_K` is connected, the type is locally constant on `Ω_K ∖ E`, and `E` is locally the union of the zero sets of at most two
+  non-trivial analytic functions `Δ_k` (§5). Where some `Δ_k` changes sign the type changes: if `δ_k(s′)` passes `s5`, its endpoint switches between `1` and `ω²`,
   giving type (3). So a second type would fill an open region of `Ω_K` bounded by `E`, and none was met. This is consistent
   with `𝒯₃ = {(1),(2)}` (Conjecture C for N = 3) but is not a proof; the proofs above exclude only the dumbbell.
 
@@ -399,7 +401,7 @@ Comments.
 3. **L3**: orientation — the statement is for `Ch0 = τ_0(K)`; in the level-1 chamber `K` the flow crosses `C_0` outwards and
    `T0 ⊂ {|w| ≥ 1}`. `T0` is best defined as a component of `int(E_out) ∖ (α_2 ∪ α_5)`; the dumbbell exclusion needs the
    connectedness argument of L3(d) and Thm 1.4(f).
-4. **L4**: run the open–closed argument on `Ω ∩ Ch0` (connected by K5(d)); step (2) needs only Lemma O; step (3) needs
+4. **L4**: run the open–closed argument on `Ω ∩ Ch0 = τ_0(Ω_K)` (connected by K5(d)); step (2) needs only Lemma O; step (3) needs
    Lemma H, available at every point of `E` because of L2 (no double connections in the open chamber); step (5) needs
    Prop. 1.6, since the anchor lies on the boundary of the chamber.
 5. **K2**: no fold point for `w ∈ {0, ∞}` (confirmed).

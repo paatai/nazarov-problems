@@ -36,10 +36,12 @@
   int k dm = 0.944093284041 ; pi zeta(3)/4 = 0.944093284041
   max Li2(x)/(x Li2(1)) on (0,1]: 1.000000 (<=1)
 == Lemma 7 adversarial search (20000 random discrete laws)
-Traceback (most recent call last):
-  File "/workspace/targets/tsirelson-moderate/code_audit/check_lemmas.py", line 144, in <module>
-    lemma7_adversarial()
-  File "/workspace/targets/tsirelson-moderate/code_audit/check_lemmas.py", line 83, in lemma7_adversarial
-    bound = 4.3 * math.exp(1.25 * logc) * (abs(mu) / a) ** 3
-                  ^^^^^^^^^^^^^^^^^^^^^
-OverflowError: math range error
+  max err/bound = 0.0316 (must be <= 1); arg: ([7.415, -5.358, 11.668, 12.209, 2.028], [0.013, 0.898, 0.087, 0.001, 0.0], 0.34901129835295014, 0.08725282458823753)
+  two-point family {0,x}: max err/bound = 0.0260
+== Lemma 6 exact cross-block integrals vs |B| 8 pi L e^{-w^2/2}/w
+  L=  4.0 w= 2.0 |B|= 25 : cross integral=5.2231e+00  bound=1.7007e+02  ratio=0.031
+  L=  8.0 w= 3.0 |B|= 25 : cross integral=8.0725e-01  bound=1.8613e+01  ratio=0.043
+  L= 10.0 w= 4.0 |B|= 36 : cross integral=2.8026e-02  bound=7.5880e-01  ratio=0.037
+  L=  6.0 w= 1.0 |B|= 16 : cross integral=1.0716e+02  bound=1.4634e+03  ratio=0.073
+  L= 20.0 w= 6.0 |B|= 16 : cross integral=6.2256e-07  bound=2.0414e-05  ratio=0.030
+  lattice counts: max count/bound over 400 random (L, w, ell) x 169 translates = 0.856 (<=1)
