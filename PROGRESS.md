@@ -680,3 +680,4 @@
 - 2026-12-08 12:33 PT — bilipschitz-factorization hostile audit: no fatal error (fixes: φ bounded above and below; L² holomorphy); the NPS-map result new as far as we can tell; the one-sided Lipschitz route stays open.
 - 2026-12-08 12:38 PT — bilipschitz-factorization (N082): VERIFIED → N082 partial (modest): the quasiconformal factorization map of Nazarov–Polterovich–Sodin is not uniformly bi-Lipschitz, already for constant potentials.
 - 2026-12-08 12:36 PT — smooth-backward-uniqueness (N181) constructor B: backward uniqueness extended from analytic to quasi-analytic Denjoy–Carleman nonlinearities (composition condition M_l/l! log-convex); time regularity with Gevrey bonus (unaudited). Hostile audit B and blind reconstruction B launched.
+- 2026-12-08 12:43 PT — gef-deviations blind reconstruction B (level 1): the uniform huge-deviation asymptotics, the polynomial-scale corollary and the t = cr³ large-c asymptotics all valid. Hostile audit B pending.

@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 12:45 PT (= 20:45 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
+Last updated: 2026-12-08 12:46 PT (= 20:46 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -462,7 +462,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - gef-deviations / N078: sharp log-asymptotics of huge deviations at polynomial scales t = r^β, β > 2 (lower bound by re-centred overcrowding);
   constructor B done (12:25 PT; unaudited; commit ab95bb4, md5 090cfd3f…): Thm B1 (uniform in r ≥ 1 as λ/r² → ∞, continuous h), Thm B4 (rate
   log log Q/log Q), Cor B2 (the target), Cor B3 (t = cr³: (c²/2M²) log c as c → ∞); Lemma U (overcrowding upper bound proved from scratch;
-  Krishnapur's arXiv text omits it), Lemma R (Rouché lower bound). Hostile B (bc-0bc164cc…) and blind B level 1, H1–H3 (bc-60cef946…) running.
+  Krishnapur's arXiv text omits it), Lemma R (Rouché lower bound). Blind B level 1 (12:43 PT): H1–H3 all VALID (own uniform overcrowding bound via
+  Hermite interpolation; re-centred Rouché; H3 via the first pass's lattice-cell bound). Hostile B (bc-0bc164cc…) running.
 - smooth-backward-uniqueness / N181: Theorem A and Corollary B for quasi-analytic Denjoy–Carleman nonlinearities; constructor B done (12:36 PT;
   unaudited; commit 4415d4b, md5 a45e60b8…): Lemma W (weighted Faà di Bruno), Thm A_M (time regularity for M_l/l! log-convex, no quasi-analyticity;
   Gevrey bonus), Cor B_M/B′_M/C_M (backward uniqueness for quasi-analytic such M; half-line Denjoy–Carleman identity theorem via Rudin 19.11);
