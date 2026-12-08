@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:50 PT (= 21:50 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 13:51 PT (= 21:51 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -524,7 +524,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (log⁺ majorant suffices and is sharp on the Orlicz scale), Cor C (bounded Weyl/Besicovitch versions); hostile (audit_hostile_N231.md; bc-61f8c386…)
   and blind level 1 (blind_reconstruction_N231.md; bc-2e8d7228…) running); N123 Problem local
   (flotation-homothety constructor_B.md; bc-69661e7b…; done 13:50 PT: Theorem B — Problem local answered POSITIVELY with m = 9, ε = 1/25, absolute γ
-  (normalised threshold 2·10⁻⁶); corollaries C1 (C^{9,α} classes) and C2 (uniform neighbourhood on [D_0, ½)); m = 2 open; hostile B and blind B launched);
+  (normalised threshold 2·10⁻⁶); corollaries C1 (C^{9,α} classes) and C2 (uniform neighbourhood on [D_0, ½)); m = 2 open; commit 9e47c29f; hostile B
+  (bc-6726f3f0…) and blind B level 1 (bc-9d68efbc…) running);
   N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…); N210 (NM)
   (saw-maximal-paths constructor_C.md; bc-3bc2e83c…). Still queued: N069 Statement B on a subregion; N080 Problem DL.
 - Problem-sheet sync for N078 (second pass), N082, N089, N099, N146 (solved), N187: bc-f3de021a… running.
