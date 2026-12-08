@@ -1,0 +1,39 @@
+C1' = 1.3397   (bound used: 1.4)
+C2' = 2.7676   (bound used: 2.8)
+C3' = 3.6458   (bound used: 3.7)
+min |J0| over |y|<=1/2: sqrt(2pi) e^(-1/8) = 2.21209
+-log prod_(k>=2) (1 - e^(-(1+log k)^2)) = 0.07608
+max G = 3.6350;  sum_(n>=1) G(n) = 6.5394;  sum_(n>=1) (n+1) G(n) = 16.7374
+numerical C_a = 11.006 (crude analytic bound 28),  C_b = 14.918 (crude analytic bound 77)
+
+At L0 = 1e+12:
+  g = 10.513
+  rin = 1000
+  rout = 1.82932e+06
+  v = 3.08415e-07
+  kbar = 0.001
+  kpbar = 1.67322e-09
+  eps2 = 0.000647368
+  eps1 = 1.93817e-06
+  logPhibar = -31.9833
+  log_v20 = -17.9876
+  logS1 = -36.7482
+  logS2 = -135.791
+  a = 15.7696
+  th_in = 597.656
+  A1 g>=10: True
+  A2 kbar<=0.002: True
+  A3 eps2<=0.01: True
+  A4 v<=0.01: True
+  A5 g/rin<=0.3, g^3<=16 rin^2, d0>=g-1: True
+  A6 th_in>=10: True
+  A7 eps1<=0.01: True
+  A8 1.28 kpbar<=v/40: True
+  A9 Phibar<=v/20: True
+  A10 eta S1+S2<=v/20: True
+  A11 T0<=1e-40: True
+  A12 (a+1/4)/rout<=1e-4: True
+  A13 K0+1<=1.001 rout^2: True
+
+All conditions hold on the grid L = 10^12 ... 10^300 (step 10^0.1): True
+Asymptotic constant of Corollary 5.3': 4 (6 + 1/pi) = 25.2732

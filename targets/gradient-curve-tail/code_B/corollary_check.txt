@@ -1,0 +1,9 @@
+lambda(2R+2sqrt R) > R on the grid R in [5e11, 1e300]: True
+max over the grid of B(2R+2sqrt R) / (R^1.5 (log R)^0.25) = 25.4348  (claimed <= 26)
+  R = 5e+11: ratio = 25.4348
+  R = 1e+13: ratio = 25.4184
+  R = 1e+20: ratio = 25.3678
+  R = 1e+50: ratio = 25.3112
+  R = 1e+100: ratio = 25.2922
+  R = 1e+300: ratio = 25.2796
+limit 4 (6 + 1/pi) = 25.2732
