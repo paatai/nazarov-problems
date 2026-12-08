@@ -1,0 +1,4 @@
+trial 0: Re<T'h,k> = +3.674208   Re<h,T'k> = +2.518009   rel.asym = 3.147e-01   (anti-analytic leakage of T'h: 2.6e-04)
+trial 1: Re<T'h,k> = -2.415067   Re<h,T'k> = -1.150221   rel.asym = 5.237e-01   (anti-analytic leakage of T'h: 1.8e-04)
+trial 2: Re<T'h,k> = +2.098174   Re<h,T'k> = +1.237597   rel.asym = 4.102e-01   (anti-analytic leakage of T'h: 1.1e-04)
+trial 3: Re<T'h,k> = +0.983545   Re<h,T'k> = +1.446436   rel.asym = 3.200e-01   (anti-analytic leakage of T'h: 1.8e-04)

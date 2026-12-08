@@ -37,43 +37,51 @@ def F_arc(t, K):
     return Fb + lo.imag, dFb + dO, lo.real
 
 
+def preimages(K, thetas):
+    """All t in C (minus 1e-11-neighbourhoods of the endpoints) with arg psi(t) = theta mod 2 pi."""
+    out = []
+    maxres, max_logmod = 0.0, 0.0
+    for (al, be) in ARCS:
+        p = np.linspace(6, 11, 2000)
+        core = np.linspace(al + 1e-6, be - 1e-6, int((be - al) * 2e6))
+        tg = np.unique(np.concatenate([al + 10.0 ** (-p), core, be - 10.0 ** (-p)]))
+        Fg, dFg, lm = F_arc(tg, K)
+        max_logmod = max(max_logmod, np.abs(lm[(tg - al > 1e-9) & (be - tg > 1e-9)]).max())
+        assert np.all(np.diff(Fg) > 0) and dFg.min() > 0
+        lo, hi = Fg[0], Fg[-1]
+        j0 = int(np.floor((lo - thetas.max()) / TWO_PI))
+        j1 = int(np.ceil((hi - thetas.min()) / TWO_PI))
+        V = thetas[:, None] + TWO_PI * np.arange(j0, j1 + 1)[None, :]
+        mask = (V > lo) & (V < hi)
+        Vc = np.clip(V, lo, hi - 1e-12)
+        idx = np.clip(np.searchsorted(Fg, Vc) - 1, 0, len(tg) - 2)
+        tl, tr = tg[idx], tg[idx + 1]
+        t = tl + (Vc - Fg[idx]) * (tr - tl) / (Fg[idx + 1] - Fg[idx])
+        for _ in range(6):
+            Fv, dFv, _ = F_arc(t, K)
+            t = np.clip(t - (Fv - Vc) / dFv, tl, tr)
+        Fv, dFv, _ = F_arc(t, K)
+        maxres = max(maxres, np.max(np.abs(np.where(mask, Fv - V, 0))))
+        out.append((t, dFv, mask))
+    return out, maxres, max_logmod
+
+
 def main():
     r0 = 0.8
     thetas = np.linspace(0, TWO_PI, 720, endpoint=False)
     for K in (4, 6, 8):
+        pre, maxres, max_logmod = preimages(K, thetas)
+        rho = sum(np.sum(np.where(mask, 1.0 / dF, 0.0), axis=1) for (t, dF, mask) in pre)
+        print(f"K={K}: Newton res={maxres:.1e}, max|log|O_C|| on C (1e-9 away from endpoints)={max_logmod:.1e}, "
+              f"mass of psi_*(m|_C)={rho.mean():.6f} (m(C)={1 - 2.1 / TWO_PI:.6f}), density max={rho.max():.3f}")
         for z0 in (0.9, 0.9 * np.exp(1.4j), 0.88 * np.exp(3.0j), 0.9 * np.exp(5.5j)):
             c = B_lac(np.array([z0]), K)[0] * np.exp(logO(np.array([z0]))[0]) / z0
             rho_w = np.zeros_like(thetas)
-            rho = np.zeros_like(thetas)
-            maxres, max_logmod = 0.0, 0.0
-            for (al, be) in ARCS:
-                p = np.linspace(1, 12, 4000)
-                core = np.linspace(al + 0.1, be - 0.1, 400 * 2 ** K)
-                tg = np.unique(np.concatenate([al + 10.0 ** (-p), core, be - 10.0 ** (-p)]))
-                Fg, dFg, lm = F_arc(tg, K)
-                max_logmod = max(max_logmod, np.abs(lm).max())
-                assert np.all(np.diff(Fg) > 0) and dFg.min() > 0
-                lo, hi = Fg[0], Fg[-1]
-                j0 = int(np.floor((lo - thetas.max()) / TWO_PI))
-                j1 = int(np.ceil((hi - thetas.min()) / TWO_PI))
-                V = thetas[:, None] + TWO_PI * np.arange(j0, j1 + 1)[None, :]
-                mask = (V > lo) & (V < hi)
-                Vc = np.clip(V, lo, hi - 1e-12)
-                idx = np.clip(np.searchsorted(Fg, Vc) - 1, 0, len(tg) - 2)
-                tl, tr = tg[idx], tg[idx + 1]
-                t = tl + (Vc - Fg[idx]) * (tr - tl) / (Fg[idx + 1] - Fg[idx])
-                for _ in range(8):
-                    Fv, dFv, _ = F_arc(t, K)
-                    t = np.clip(t - (Fv - Vc) / dFv, tl, tr)
-                Fv, dFv, _ = F_arc(t, K)
-                maxres = max(maxres, np.max(np.abs(np.where(mask, Fv - V, 0))))
+            for (t, dF, mask) in pre:
                 PA = P_annulus_fast(z0, t.ravel(), r0).reshape(t.shape)
-                rho_w += np.sum(np.where(mask, PA / dFv, 0.0), axis=1)
-                rho += np.sum(np.where(mask, 1.0 / dFv, 0.0), axis=1)
+                rho_w += np.sum(np.where(mask, PA / dF, 0.0), axis=1)
             ratio = np.max(rho_w / P_disc(c, thetas))
-            print(f"K={K} z0={z0:.3f} |psi(z0)|={abs(c):.3f} max|log|O_C|| on C={max_logmod:.1e} "
-                  f"Newton res={maxres:.1e} mass of psi_*(m|_C)={rho.mean():.4f} (m(C)={1 - 2.1 / TWO_PI:.4f}) "
-                  f"density max={rho.max():.3f} | max rho_z0/P_D = {ratio:.4f} (<=1 predicted)")
+            print(f"   z0={z0:.3f} |psi(z0)|={abs(c):.3f}: max rho_z0/P_D = {ratio:.4f} (<=1 predicted)")
 
 
 if __name__ == "__main__":

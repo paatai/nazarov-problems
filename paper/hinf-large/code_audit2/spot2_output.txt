@@ -1,0 +1,70 @@
+/workspace/paper/hinf-large/code_audit2/spot2.py:126: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob2.solve()
+A. constants
+   c1 = 0.438824573117  c2 = 1.13940747768  K0 = 90.4547016075  (pi/2)K0 = 142.085913026
+  [ok]   c1 = phi(1)
+  [ok]   K0 approx 90.455 and (pi/2)K0 < 143
+  [ok]   K0 < 91 (abstract)
+  [ok]   16 sqrt2 c2/e > 9  9.48461
+  [ok]   (1+sqrt5)/(2sqrt2) > 1.144  1.1441228
+  [ok]   2 e^2 pi^2 < 146  145.85412
+  [ok]   pi/arcsin(1/3) approx 9.24
+B. Lemma 3.1 / Lemma 4.7
+  [ok]   three formulas for phi agree (adaptive quadrature)  max rel. err = 2.9e-16
+  [ok]   phi(r) >= c1 min(r, r^2)
+  [ok]   gradient formula (finite differences)
+  [ok]   |grad Phi| < pi/2 and <= |z|
+  [ok]   1/(1+|z|^2) <= Hessian[v,v] <= 1 (|v| = 1)
+  [ok]   Bregman two-sided bound
+  [ok]   min(x^2,R^2) <= R min(x,x^2) for R >= 1
+  [ok]   log y <= y/e
+C. Lemma 2.1(a): discrete primal (dist_{L1}(conj psi, H^1_0)) vs dual (sup over polynomial tau, |tau| <= 1)
+   trial 0: ||psi||_2 = 0.7728  upper = 0.623676  lower = 0.623001  rel.gap = 1.08e-03
+   trial 1: ||psi||_2 = 1.2015  upper = 1.065217  lower = 1.065213  rel.gap = 3.13e-06
+   trial 2: ||psi||_2 = 1.2298  upper = 1.025773  lower = 1.024266  rel.gap = 1.47e-03
+   trial 3: ||psi||_2 = 1.0557  upper = 0.994303  lower = 0.994281  rel.gap = 2.16e-05
+  [ok]   primal and dual values of the dual norm agree (rel. gap < 2e-2)
+   r, ||D_r psi||_* (upper, lower): 0.30:(0.1054,0.1054), 0.50:(0.1963,0.1963), 0.70:(0.3520,0.3520), 0.85:(0.5197,0.5180), 0.95:(0.7038,0.7026), 1.00:(0.8310,0.8295)
+  [ok]   r -> ||D_r psi||_* nondecreasing (lower(r') >= upper(r) - 1e-3 is not required; compare midpoints)
+D. pipeline at lambda > 0 (grid M = 512, all discrete negative frequencies as the anti-analytic part)
+   trial 0: b_j upper bounds = [0.5787 0.7342 0.6802 0.778  0.7734]
+   trial 1: b_j upper bounds = [0.691  0.6747 0.6508 0.601  0.6073]
+   trial 2: b_j upper bounds = [0.5078 0.5224 0.517  0.603  0.526 ]
+   worst relative first-order residual       : 8.99e-09
+   worst ||P_-G||_2 / (sqrt(lam)||f||_2)      : 0.021
+   worst |splitting identity error|           : 7.54e-12
+   min Bregman / (Lemma 4.5 bound, tau = discrete norming polynomial): 1.625
+   min Bregman / (t^2 b_up^4 / (2K0))         : 130.7
+   min eps_j Re<F_lam,psi_j> / (a_j b_up^4/K0): 155.4
+  [ok]   first-order condition P_-G = -lam k (rel. residual < 1e-6)
+  [ok]   ||P_-G|| <= sqrt(lam) ||f||
+  [ok]   splitting identity (abs. error < 1e-8)
+  [ok]   Lemma 4.5 inequality
+  [ok]   key estimate (conservative, b replaced by an upper bound)
+  [ok]   coefficient bound of Theorem 4.1 at fixed lambda (conservative)
+E. Remark 9.2 (normalized Szego kernel at r; V = sqrt2 H 1_E, |E| = ell = eps log(1/eps), ell phi(H) = 1/2)
+   eps=0.1: omega=0.91200 1-omega=0.0880 < 1/L=0.4343; Q_N(N=400)=8.40660e-02  (1+2H^2)^-omega=8.40982e-02  bound1=1.9333e+00  bound2=7.2935e+00
+  [ok]   Remark 9.2 at eps=0.1: Q_N <= formula <= bound1 <= bound2, 1-omega < 1/L
+  [ok]     Q_N close to the formula (rel. diff < 3e-2)  rel.diff=3.83e-04
+   eps=0.05: omega=0.93216 1-omega=0.0678 < 1/L=0.3338; Q_N(N=400)=4.68327e-02  (1+2H^2)^-omega=4.68623e-02  bound1=8.1810e-01  bound2=3.1636e+00
+  [ok]   Remark 9.2 at eps=0.05: Q_N <= formula <= bound1 <= bound2, 1-omega < 1/L
+  [ok]     Q_N close to the formula (rel. diff < 3e-2)  rel.diff=6.31e-04
+   eps=0.02: omega=0.94806 1-omega=0.0519 < 1/L=0.2556; Q_N(N=400)=1.80336e-02  (1+2H^2)^-omega=1.80606e-02  bound1=2.2321e-01  bound2=8.7959e-01
+  [ok]   Remark 9.2 at eps=0.02: Q_N <= formula <= bound1 <= bound2, 1-omega < 1/L
+  [ok]     Q_N close to the formula (rel. diff < 3e-2)  rel.diff=1.49e-03
+F. Proposition 1.7, Remark 6.2, Remark 7.2
+  [ok]   (a) sharpness: a = 1 - a^2 for a = (sqrt5-1)/2, so F(0) = F'(0)/1 with M = x/a = (1+sqrt5)/2 x
+  [ok]   Schwarz-Pick |F'(0)| <= 1 - |F(0)|^2 on random products of two Mobius maps
+   n=2: min|x| = 1.00000  >=  sqrt2 n/pi = 0.90032
+   n=3: min|x| = 1.41421  >=  sqrt2 n/pi = 1.35047
+   n=5: min|x| = 2.28825  >=  sqrt2 n/pi = 2.25079
+   n=8: min|x| = 3.62451  >=  sqrt2 n/pi = 3.60127
+   n=13: min|x| = 5.86632  >=  sqrt2 n/pi = 5.85206
+   n=21: min|x| = 9.46214  >=  sqrt2 n/pi = 9.45332
+   n=50: min|x| = 22.51161  >=  sqrt2 n/pi = 22.50791
+  [ok]   (b) frame identity and |x| >= sqrt2 n/pi
+  [ok]   (b) (1+iz)/sqrt2 gives |<F,psi_j>| = n^{-1/2}
+  [ok]   Remark 6.2: int_0^inf min(1, k/s, 1/s^2) ds = 2k(1+log(1/k))
+  [ok]   Remark 6.2 inversion: kappa >= 0.05 beta/log(e/beta)
+
+35 checks passed, 0 failed
