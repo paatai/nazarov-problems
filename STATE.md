@@ -23,8 +23,9 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - density-zero-spectrum (N161): paper drafted (23:48 PT; 14 pp.); paper audit 2 (00:26 PT): PASS WITH FIXES (no error; SCOPE: periodization
   also excludes fast Riesz/lattice skeletons, so Theorem 1 is new only where every periodization has full measure — none known; the density-zero
-  skeletons of Cor. 1.1 lie in 4Wℤ and are excluded for all functions by Cor. 3.4(a); Problem 2 restricted; two wording fixes); audit 1 running.
-  → problems.yaml N161 wording to be toned down after audit 1.
+  skeletons of Cor. 1.1 lie in 4Wℤ and are excluded for all functions by Cor. 3.4(a); Problem 2 restricted; two wording fixes); audit 1 (00:31 PT):
+  PASS WITH FIXES (same scope point via Nazarov's partition condition (3.4); norm balls; citation). problems.yaml N161 wording toned down (00:32 PT).
+  Revision 1 by the writer (bc-280a08a5…): running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
