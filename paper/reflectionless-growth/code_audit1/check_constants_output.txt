@@ -1,0 +1,14 @@
+PASS Thm B
+PASS Thm C
+PASS Rem 5.1
+PASS (7.3)
+PASS Cor 7.6
+PASS Cor 7.6 X
+PASS Cor 7.7
+PASS c7 dominates
+PASS Cor 7.9 threshold
+PASS Rem 7.10(a)
+PASS Rem 7.4 (s=2) lower bound 9.870*rho2 <= MC 69.0*rho2
+PASS (K2) ratio max 0.999949 <= 1
+PASS Ex 6.1
+PASS Thm E a0<=1/2

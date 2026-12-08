@@ -1,5 +1,5 @@
-"""Single-point example: H_mu(0,t) = 0 for all t but rho_0 != 0 (evidence that the hypothesis
-'rho_x vanishes on (0,eps)' in A2 cannot simply be dropped for general phi in F).
+"""Remark 4.6 of the paper: H_mu(0,t) = 0 for all t but rho_0 != 0 (evidence that the hypothesis
+on (0,eps] in Proposition 4.3 cannot be dropped for general phi in F).
 
 phi = 1_[0,1) + (1/4) 1_[0,2)  (phi in F with b = 2; not admissible).  Mellin transform
 M(s) = int_0^2 phi(u) u^{s-1} du = (1 + 2^{s-2})/s, zero at s = 2 + i*gamma, gamma = pi/ln 2.

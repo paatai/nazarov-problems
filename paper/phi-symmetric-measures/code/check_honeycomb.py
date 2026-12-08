@@ -1,10 +1,10 @@
-"""Sanity checks for constructor_A.md (evidence only, not proofs).
+"""Floating-point checks for Section 5 and Theorem A of the paper (evidence only, not proofs).
 
-1. Three-coset triangular configurations mu_w (Proposition H) are phi-symmetric for a smooth admissible phi:
+1. Three-coset measures mu_w (Proposition 5.2) are phi-symmetric for a smooth admissible phi:
    H(x,t) = sum_y (x-y) phi(|x-y|/t) w_y vanishes to rounding error at every tested x and t.
 2. Controls that must NOT be symmetric: Z^2 with weights depending on x mod 3; the honeycomb with one atom removed;
-   Z (1D) with 3-periodic weights.
-3. Combinatorics: the honeycomb support is not point-symmetric (2v is not in A u (A+v)).
+   Z (1D) with 3-periodic weights. Z with 2-periodic weights is form (iii) of Theorem A and must be symmetric.
+3. Combinatorics: the honeycomb support is not point-symmetric (2v is not in A u (A+v)), cf. Proposition 5.6.
 """
 import numpy as np
 
@@ -62,7 +62,7 @@ def worst_ratio(points, weights, centers, ts):
 def main():
     ts = np.geomspace(0.3, 8.0, 41)  # windows up to radius B*8 = 14.4
     R = 40.0
-    print("Proposition H: three-coset triangular configurations")
+    print("Proposition 5.2: three-coset measures mu_w")
     for w in [(1, 1, 0), (1, 2, 0), (1, 2, 3), (5, 1, 1), (1, 1, 1)]:
         pts, wts, v = triangular(R, w)
         centers = pts[np.linalg.norm(pts, axis=1) < 6]
@@ -84,7 +84,7 @@ def main():
     wz1 = 1.0 + (z[:, 0] % 3)
     print(f"  Z with 3-periodic weights: max ratio = {worst_ratio(z, wz1, z[np.abs(z[:, 0]) < 5], ts):.2e}")
     wz2 = 1.0 + 2 * (z[:, 0] % 2)
-    print(f"  Z with 2-periodic weights (Theorem 1, symmetric): max ratio = "
+    print(f"  Z with 2-periodic weights (Theorem A (iii), symmetric): max ratio = "
           f"{worst_ratio(z, wz2, z[np.abs(z[:, 0]) < 5], ts):.2e}")
 
     print("Combinatorics: honeycomb support A u (A+v) and the point 2v = 2*v - 0")

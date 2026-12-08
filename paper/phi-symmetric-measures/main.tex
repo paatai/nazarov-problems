@@ -49,7 +49,7 @@
 \keywords{symmetric measures, $\varphi$-symmetric measures, square functions, reflectionless measures, honeycomb, theorem of supports}
 
 \begin{abstract}
-Jaye, Nazarov and Tolsa call a measure $\mu$ on $\R^d$ $\varphi$-symmetric if $\int(x-y)\varphi(|x-y|/t)\dd\mu(y)=0$ for every $x$ in the support of $\mu$ and every $t>0$, where $\varphi$ is a smooth radial cut-off. They expect that, for reasonably non-degenerate $\varphi$, every $\varphi$-symmetric measure with $0$ in its support is of the form $\sum_{x\in E}f(x)\cH^k|_{V+x}$, where $V$ is a $k$-dimensional subspace and $E$ is a uniformly discrete set that is symmetric about each of its points. We show that this is true on the line and false in every dimension $d\ge2$. On $\R$, for every bounded Borel function $\varphi\ge0$ that is positive on some interval $[0,b)$ and vanishes on $(b,\infty)$, the non-zero $\varphi$-symmetric measures are exactly the single atoms, the multiples of Lebesgue measure, and the measures $\sum_{n\in\Z}w_n\delta_{p+nh}$ with $w_{n+2}=w_n>0$; no growth condition is needed, and for $\varphi=\mathbf 1_{[0,1)}$ this is Mattila's description of symmetric measures on the line. In the plane, the counting measure on the vertices of the regular hexagonal tiling, and more generally a triangular lattice with weights that are constant on the three cosets of a sublattice of index three, is $\varphi$-symmetric for every $\varphi$, but its support is not symmetric about each of its points. Products with $\Z^{d-2}$ and with Lebesgue measure on $\R^{d-2}$ give counterexamples in every dimension $d\ge2$, without atoms when $d\ge3$. Behind the examples is a rotation by $2\pi/3$ about every point of the support. We also show that at an isolated point of the support $\varphi$-symmetry implies symmetry in Mattila's sense, so that for discrete measures the two notions coincide. Finally, a $\varphi$-symmetric measure with $\mu(B(x,R))=O(R^s)$, $s<2$, is of the expected form, which is sharp by the honeycomb, and every $\varphi$-symmetric measure on $\R^2$ with $\mu(B(0,R))\le Ce^{AR^2}$ is symmetric in Mattila's sense; by Mattila's description of symmetric measures in the plane, the non-atomic ones are then of the expected form. We propose a corrected question and list open problems.
+Jaye, Nazarov and Tolsa call a measure $\mu$ on $\R^d$ $\varphi$-symmetric if $\int(x-y)\varphi(|x-y|/t)\dd\mu(y)=0$ for every $x$ in the support of $\mu$ and every $t>0$, where $\varphi$ is a smooth radial cut-off. They expect that, for reasonably non-degenerate $\varphi$, every $\varphi$-symmetric measure with $0$ in its support is of the form $\sum_{x\in E}f(x)\cH^k|_{V+x}$, where $V$ is a $k$-dimensional subspace and $E$ is a uniformly discrete set that is symmetric about each of its points. We show that this is true on the line and false in every dimension $d\ge2$. On $\R$, for every bounded Borel function $\varphi\ge0$ that is positive on an interval $[0,b)$ and vanishes on $(b,\infty)$, the non-zero $\varphi$-symmetric measures are the single atoms, the multiples of Lebesgue measure, and the measures $\sum_{n\in\Z}w_n\delta_{p+nh}$ with $w_{n+2}=w_n>0$; no growth condition is needed, and for $\varphi=\mathbf 1_{[0,1)}$ this is an exercise in Mattila's book. In the plane, the counting measure on the vertices of the hexagonal tiling, and more generally a triangular lattice with weights that are constant on the three cosets of a sublattice of index three, is $\varphi$-symmetric for every $\varphi$, but its support is not symmetric about each of its points; the reason is a rotation by $2\pi/3$ about every point of the support. Products give counterexamples in every dimension $d\ge3$, with or without atoms. At an isolated point of the support, $\varphi$-symmetry implies symmetry in Mattila's sense, so for discrete measures the two notions coincide. Finally, a $\varphi$-symmetric measure with $\mu(B(x,R))=O(R^s)$, $s<2$, is of the expected form, which is sharp by the honeycomb, and every $\varphi$-symmetric measure on $\R^2$ with $\mu(B(0,R))\le Ce^{AR^2}$ is symmetric in Mattila's sense; by Mattila's description of symmetric measures in the plane, the non-atomic ones are then of the expected form. We propose a corrected question and list open problems.
 \end{abstract}
 
 \maketitle
@@ -57,7 +57,7 @@ Jaye, Nazarov and Tolsa call a measure $\mu$ on $\R^d$ $\varphi$-symmetric if $\
 \section{Introduction}\label{sec:intro}
 
 \subsection{The question}
-Throughout, a \emph{measure} on $\R^d$ is a non-negative, locally finite Borel measure, as in \cite[\S2.1]{JNT}. Jaye, Nazarov and Tolsa \cite{JNT} characterized the measures $\mu$ for which a square function operator built from a radial cut-off is bounded in $L^2(\mu)$. Following \cite[\S1.3]{JNT}, we call a function $\varphi$ \emph{admissible} if $\varphi\in C^\infty([0,\infty))$ is non-negative and non-increasing, $\supp\varphi\subset[0,2)$ and $\varphi\equiv1$ on $[0,1)$. The measures for which every constituent of this square function vanishes are the subject of Section~4 of \cite{JNT} (p.~15 of arXiv:1612.04754v1), which begins as follows:
+Throughout, a \emph{measure} on $\R^d$ is a non-negative, locally finite Borel measure, as in \cite[\S2.1]{JNT}. Jaye, Nazarov and Tolsa \cite{JNT} characterized the measures $\mu$ for which a square function operator built from a radial cut-off is bounded in $L^2(\mu)$. Following \cite[\S1.3]{JNT}, we call a function $\varphi$ \emph{admissible} if $\varphi\in C^\infty([0,\infty))$ is non-negative and non-increasing, $\supp\varphi\subset[0,2)$ and $\varphi\equiv1$ on $[0,1)$. Section~4 of \cite{JNT} (p.~15 of arXiv:1612.04754v1) begins as follows:
 \begin{quote}
 A measure $\mu$ is called \emph{$\varphi$-symmetric} if
 \[
@@ -150,11 +150,13 @@ Let $\varphi$ and $\mu$ be as in Theorem~\textup{\ref{thm:E}}, and assume Mattil
 So, for planar measures with Gaussian growth, the failure of the expectation is confined to purely atomic measures. Theorem~\ref{thm:D} rests on the maximal growth lemma of \cite{JNT}, whose proof needs no growth hypothesis. Theorem~\ref{thm:E} starts from the real-analytic function of \cite[Lemma~4.6]{JNT}, which needs power growth there; under Gaussian growth we replace its Fourier step by a dilation argument, and then combine Theorem~\ref{thm:C}, a Baire category argument and a supporting half-plane at points of non-zero curvature. We do not know whether every $\varphi$-symmetric measure on $\R^2$ has Gaussian growth.
 
 \subsection{Relation to earlier work}
-For $\varphi=\one_{[0,1)}$, that is, for symmetric measures, Theorem~\ref{thm:A} is due to Mattila: it is Exercise~2 of Chapter~20 of \cite{Ma1}, and it is obtained in the proof of \cite[Lemma~3.6]{Ma2}. For general $\varphi\in\fF$ we did not find it in the literature, but the proof is routine; we give an elementary one, without Fourier analysis or growth conditions. Mattila \cite{Ma2} described the non-atomic symmetric measures in the plane, and Mattila and Preiss \cite{MP} showed that symmetric measures in $\R^n$ with comparable lower and upper density bounds are flat; see \cite[Theorem~20.9]{Ma1}. Villa \cite{Vi} studied measures in the plane that are symmetric with respect to more general kernels. Jaye and Nazarov \cite[Proposition~9.1 and the remark after it]{JN} showed that the measures in $\cJ_d$, written without the condition $E\cap V=\{0\}$, are exactly the measures $\mu$ for which $\int\psi(x-y)\dd\mu(y)$ is constant on $\supp\mu$ for every odd Lipschitz function $\psi$ with compact support. The kernels $(x-y)\varphi(|x-y|/t)$ are odd, which makes the expectation of \cite{JNT} natural; Theorem~\ref{thm:B} shows that the radial ones do not suffice.
+For $\varphi=\one_{[0,1)}$, that is, for symmetric measures, Theorem~\ref{thm:A} is known: it is Exercise~2 of Chapter~20 of Mattila's book \cite{Ma1}, and it is obtained in the proof of \cite[Lemma~3.6]{Ma2}. For general $\varphi\in\fF$, with no growth hypothesis, it is new as far as we can tell, but routine: the steps for supports with a gap are sign arguments, and the only further ingredient is the case $\supp\mu=\R$ (Proposition~\ref{prop:full}, a one-dimensional case of Lemma~\ref{lem:open}), which under power growth also follows from \cite[Lemma~4.6]{JNT}. Our proof is elementary and uses neither Fourier analysis nor growth conditions. Mattila \cite{Ma2} described the non-atomic symmetric measures in the plane, and Mattila and Preiss \cite{MP} showed that the Ahlfors--David regular symmetric measures in $\R^n$ are flat; see \cite[Theorem~20.9]{Ma1} and \cite[\S11]{Ma3}. Villa \cite{Vi} studied measures in the plane that are symmetric with respect to more general kernels. Jaye and Nazarov \cite[Proposition~9.1 and the remark after it]{JN} showed that the measures of the form in the quotation, written without the condition $E\cap V=\{0\}$, are exactly the measures $\mu$ for which $\int\psi(x-y)\dd\mu(y)$ is constant on $\supp\mu$ for every odd Lipschitz function $\psi$ with compact support. The coordinates of the kernels $(x-y)\varphi(|x-y|/t)$ are odd functions, which makes the expectation of \cite{JNT} natural; Theorem~\ref{thm:B} shows that these radial kernels do not suffice.
 
-Theorem~\ref{thm:C} is, as far as we know, new; it is a short consequence of Titchmarsh's convolution theorem \cite{Ti}, in the form of the theorem of supports \cite[Theorem~4.3.3]{Ho}. The planar examples behind Theorem~\ref{thm:B} are elementary and, as far as we can tell, new: we found no statement connecting the honeycomb or the three-coset lattices with symmetric measures. That every vertex of the honeycomb is in equilibrium under every radial pair interaction is folklore. In odd dimensions $n\ge3$, the periodic set $\mathsf D_n^+$ studied by Coulangeon and Schürmann \cite{CS} in connection with energy-critical periodic sets (the diamond structure for $n=3$) gives further discrete examples outside $\cJ_n$: its shells about each of its points are balanced, indeed spherical $3$-designs \cite[Proposition~6.1]{CS}, and its counting measure is not in $\cJ_n$ (Remark~\ref{rem:CS}). Symmetric measures are not discussed in \cite{CS}. The examples without atoms for $d\ge3$ are products of the planar ones with Lebesgue measure.
+Discrete symmetric measures outside $\cJ_n$ were already known in every odd dimension $n\ge3$: for the periodic set $\mathsf D_n^+$ of Coulangeon and Schürmann (the diamond structure for $n=3$), the shells about each of its points are balanced by \cite[Proposition~6.1 with Theorem~4.3]{CS}, and its counting measure is not in $\cJ_n$ (Remark~\ref{rem:CS}). The planar examples behind Theorem~\ref{thm:B}, namely the honeycomb and the three-coset measures $\mu_w$, their products, including the examples without atoms in dimensions $d\ge3$, and the resulting negative answers to the question of \cite{JNT} and to its unprinted version for symmetric measures, are new as far as we can tell, but elementary; we found no statement connecting the honeycomb or the three-coset lattices with symmetric measures. That every vertex of the honeycomb is in equilibrium under every radial pair interaction is folklore.
 
-Lemma~\ref{lem:open} (open pieces of the support carry a multiple of Lebesgue measure) is, as far as we know, new but routine. For symmetric measures the global case $R=\infty$ of Lemma~\ref{lem:halfspace} is \cite[Chapter~20, Exercise~3]{Ma1}, and Lemma~\ref{lem:bounded} follows from it; for $\varphi\in\fF$ these lemmas are routine, as are Lemma~\ref{lem:segment} (compare \cite[Chapter~20, Exercise~4]{Ma1}) and Lemma~\ref{lem:product}. Theorem~\ref{thm:D} is a routine consequence of \cite[Lemma~4.4]{JNT}, and Corollary~\ref{cor:AD} is known in substance for symmetric measures \cite{MP}, \cite[Theorem~20.9]{Ma1}. Theorem~\ref{thm:E} is, as far as we know, new; it is our main new technical result.
+Theorem~\ref{thm:C} is new as far as we can tell; its proof is short and uses Titchmarsh's convolution theorem \cite{Ti} in the form of the theorem of supports \cite[Theorem~4.3.3]{Ho}. Mattila's \cite[Lemma~20.6]{Ma1} is the analogous equivalence for a whole class of radial kernels rather than for a single $\varphi$; compare Lemma~\ref{lem:shell}(d).
+
+Lemma~\ref{lem:open} (open pieces of the support carry a multiple of Lebesgue measure) is new as far as we can tell, but routine. For symmetric measures, the global case $R=\infty$ of Lemma~\ref{lem:halfspace} is \cite[Chapter~20, Exercise~3]{Ma1}, and Lemma~\ref{lem:bounded} follows from it; for $\varphi\in\fF$ both lemmas are routine, as are Lemma~\ref{lem:segment} (compare \cite[Chapter~20, Exercise~4]{Ma1}) and Lemma~\ref{lem:product}. Theorem~\ref{thm:D} is a routine consequence of \cite[Lemma~4.4]{JNT}, together with the observation that this lemma needs no growth hypothesis. Corollary~\ref{cor:AD} is known in substance for symmetric measures \cite{MP}, \cite[Theorem~20.9]{Ma1}, and routine for $\varphi$-symmetric measures, from \cite[Lemmas~4.4 and~4.6]{JNT}. Theorem~\ref{thm:E} is new as far as we can tell, and it is our main new technical result. It adapts \cite[Lemma~4.6]{JNT}; the dilation argument under Gaussian growth that replaces the Fourier step, and the Baire category and curvature argument, use standard techniques. Corollary~\ref{cor:F} is a conditional, routine consequence of Theorem~\ref{thm:E} and Mattila's description \cite{Ma2}.
 
 \subsection{Scope}
 We answer the question of \cite[\S4]{JNT} as it is posed: the expectation is true on the line, for every $\varphi\in\fF$ and without growth conditions, and false in every dimension $d\ge2$, for every admissible $\varphi$ and under power growth. We do not determine all $\varphi$-symmetric measures in any dimension $d\ge2$. In the plane, our results on measures with an accumulation point in their support assume Gaussian growth, and the identification of the non-atomic ones with members of $\cJ_2$ relies on Mattila's description of symmetric measures in the plane, used as stated in \cite[p.~283]{Ma1} and \cite[\S1]{Vi}. Whether every $\varphi$-symmetric measure on $\R^2$ has Gaussian growth, the description of discrete symmetric measures in the plane, and the non-discrete case in dimensions $d\ge3$ remain open; Section~\ref{sec:open} formulates a corrected question and lists open problems.
@@ -529,7 +531,7 @@ Let $d\ge3$, $n=d-2$, and write $\R^d=\R^2\times\R^n$. For $w\in[0,\infty)^3\set
 \end{proposition}
 
 \begin{proof}
-(a) Let $x=(x',x'')\in\supp\nu_i$, so $x'\in S_w$, and $x''\in\Z^n$ if $i=1$. The isometry $(y',y'')\mapsto(\Theta_{x'}(y'),2x''-y'')$ fixes $x$, preserves $\nu_i$ by Lemma~\ref{lem:rot}(b), and has linear part $R\oplus(-I_n)$, which has no non-zero fixed vector. Lemma~\ref{lem:group}, applied to the group generated by these isometries, gives the first assertion. The growth bound follows from Proposition~\ref{prop:Hsym}.
+(a) Let $x=(x',x'')\in\supp\nu_i$, so $x'\in S_w$, and $x''\in\Z^n$ if $i=1$. The isometry $(y',y'')\mapsto(\Theta_{x'}(y'),2x''-y'')$ fixes $x$; it preserves $\nu_i$ by Lemma~\ref{lem:rot}(b), because $y''\mapsto2x''-y''$ preserves $m_n$ and, for $x''\in\Z^n$, also $\Z^n$; and it has linear part $R\oplus(-I_n)$, which has no non-zero fixed vector. Lemma~\ref{lem:group}, applied to the group generated by these isometries, gives the first assertion. The growth bound follows from Proposition~\ref{prop:Hsym}.
 
 (b) Let $\nu$ be the translate of $\nu_1$ by $p=(p',p'')$, and suppose it has a representation as in Proposition~\ref{prop:Hnot}. By Lemma~\ref{lem:countable}, $k=0$, and by Lemma~\ref{lem:atoms} the atom set $P=(S_w+p')\times(\Z^n+p'')$ satisfies $2y-x\in P$ and $\nu(\{2y-x\})=\nu(\{x\})$ for $x,y\in P$. Applying this to $x=(x'+p',p'')$ and $y=(y'+p',p'')$ with $x',y'\in S_w$, and noting that $\nu(\{(s+p',p'')\})=\mu_w(\{s\})$, we obtain the property of Lemma~\ref{lem:cosets} for $\mu_w$, so $w$ is exceptional.
 
@@ -545,7 +547,7 @@ For $d=2$ take $\mu=\mu_H=\mu_{(1,1,0)}$; then $0\in A=C_0\subset\supp\mu$, and 
 \end{proof}
 
 \begin{remark}[the periodic set $\mathsf D_n^+$]\label{rem:CS}
-For $n\ge3$ let $\mathsf D_n=\{x\in\Z^n:x_1+\dots+x_n\text{ even}\}$, let $\mathbb 1=(1,\dots,1)$, and let $\mathsf D_n^+=\mathsf D_n\cup(\mathsf D_n+\frac12\mathbb 1)$, as in \cite[\S6]{CS}. For $n=3$ this is the vertex set of the diamond structure: $\mathsf D_3$ is the face-centred cubic lattice with cubic cell $[0,2]^3$, and $\frac12\mathbb 1$ is a quarter of the cell diagonal. Let $W$ be the group of linear maps that permute the coordinates and change an even number of signs (the Weyl group $W(\mathsf D_n)$ of \cite[\S6]{CS}). For $g\in W$ we have $g(\mathsf D_n)=\mathsf D_n$ and $g(\frac12\mathbb 1)-\frac12\mathbb 1\in\mathsf D_n$. Hence, for every $x\in\mathsf D_n^+$, the isometry $y\mapsto x+g(y-x)$ maps $\mathsf D_n^+$ onto itself: if $x\in\mathsf D_n$, then $\mathsf D_n^+-x=\mathsf D_n^+$, and if $x\in\mathsf D_n+\frac12\mathbb 1$, then $\mathsf D_n^+-x=\mathsf D_n\cup(\mathsf D_n-\frac12\mathbb 1)$, and both sets are $g$-invariant. Since $W$ has no non-zero fixed vector, Lemma~\ref{lem:group} shows that the counting measure on $\mathsf D_n^+$ is symmetric and $\varphi$-symmetric for every bounded Borel function $\varphi$ with bounded support. Equivalently (Corollary~\ref{cor:discrete}), all shells $\{y-x:y\in\mathsf D_n^+,\,|y-x|=r\}$, $x\in\mathsf D_n^+$, are balanced; Coulangeon and Schürmann show that they are even spherical $3$-designs \cite[Proposition~6.1]{CS}, and balanced shells are one of the two conditions in their characterization of periodic sets that are critical for all Gaussian energies \cite[Theorem~4.3]{CS}. If $n$ is odd, then $0,\frac12\mathbb 1\in\mathsf D_n^+$ but $\mathbb 1\notin\mathsf D_n^+$, and the same holds for every translate; so, by Lemmas~\ref{lem:atoms} and~\ref{lem:countable}, no translate of the counting measure on $\mathsf D_n^+$ can be written as in Proposition~\textup{\ref{prop:Hnot}}, and none belongs to $\cJ_n$. If $n$ is even, $\mathsf D_n^+$ is a lattice \cite[\S6]{CS}, and its counting measure belongs to $\cJ_n$.
+For $n\ge3$ let $\mathsf D_n=\{x\in\Z^n:x_1+\dots+x_n\text{ even}\}$, let $q=\frac12(1,\dots,1)\in\R^n$, and let $\mathsf D_n^+=\mathsf D_n\cup(\mathsf D_n+q)$, as in \cite[\S6]{CS}. For $n=3$ this is the vertex set of the diamond structure: $\mathsf D_3$ is the face-centred cubic lattice with cubic cell $[0,2]^3$, and $q$ is a quarter of the cell diagonal. Let $W$ be the group of linear maps that permute the coordinates and change an even number of signs (the Weyl group $W(\mathsf D_n)$ of \cite[\S6]{CS}). For $g\in W$ we have $g(\mathsf D_n)=\mathsf D_n$ and $g(q)-q\in\mathsf D_n$. Hence, for every $x\in\mathsf D_n^+$, the isometry $y\mapsto x+g(y-x)$ maps $\mathsf D_n^+$ onto itself: if $x\in\mathsf D_n$, then $\mathsf D_n^+-x=\mathsf D_n^+$, and if $x\in\mathsf D_n+q$, then $\mathsf D_n^+-x=\mathsf D_n\cup(\mathsf D_n-q)$, and both sets are $g$-invariant. Since $W$ has no non-zero fixed vector, Lemma~\ref{lem:group} shows that the counting measure on $\mathsf D_n^+$ is symmetric and $\varphi$-symmetric for every bounded Borel function $\varphi$ with bounded support. Equivalently (Corollary~\ref{cor:discrete}), all shells $\{y-x:y\in\mathsf D_n^+,\,|y-x|=r\}$, $x\in\mathsf D_n^+$, are balanced; Coulangeon and Schürmann show that they are even spherical $3$-designs \cite[Proposition~6.1]{CS}, and balanced shells are one of the two conditions in their characterization of periodic sets that are critical for all Gaussian energies \cite[Theorem~4.3]{CS}. If $n$ is odd, then $0,q\in\mathsf D_n^+$ but $2q-0=(1,\dots,1)\notin\mathsf D_n^+$, and the same holds for every translate; so, by Lemmas~\ref{lem:atoms} and~\ref{lem:countable}, no translate of the counting measure on $\mathsf D_n^+$ can be written as in Proposition~\textup{\ref{prop:Hnot}}, and none belongs to $\cJ_n$. If $n$ is even, $\mathsf D_n^+$ is a lattice \cite[\S6]{CS}, and its counting measure belongs to $\cJ_n$.
 \end{remark}
 
 \section{Growth and the plane}\label{sec:growth}
@@ -578,7 +580,7 @@ The integrand is bounded by $\|\varphi\|_\infty bt|e|$ and vanishes unless $|\ga
 
 \emph{Step 2: scaling.} With $\Psi_{(t)}(z)=t^{-d}\Psi(z/t)$ we have $F_t=t^{d+2}\,\Psi_{(t)}*\mu$. So there are constants $c(t)$ with $(\Psi_{(t)}*\mu)(x)=c(t)$ for $x\in B(x_0,r)$ and $t<t_0$.
 
-\emph{Step 3: differentiation.} Let $\mu=f\,m_d+\mu_s$ be the Lebesgue decomposition, and let $D(x)=\lim_{\rho\to0}\mu(B(x,\rho))/(\omega_d\rho^d)$ where the limit exists. By \cite[Theorem~2.12 and Lemma~2.13]{Ma1} (stated there for closed balls; the limits for open balls are the same), $D(x)=f(x)$ for $m_d$-almost every $x$, and $D(x)=\infty$ for $\mu_s$-almost every $x$.
+\emph{Step 3: differentiation.} Let $\mu=f\,m_d+\mu_s$ be the Lebesgue decomposition, and let $D(x)$ be the limit of $\mu(B(x,\rho))/(\omega_d\rho^d)$ as $\rho\to0$, where it exists. By \cite[Theorem~2.12 and Lemma~2.13]{Ma1} (stated there for closed balls; the limits for open balls are the same), $D(x)=f(x)$ for $m_d$-almost every $x$, and $D(x)=\infty$ for $\mu_s$-almost every $x$.
 
 (a$'$) If $D(x)=\infty$, then $(\Psi_{(t)}*\mu)(x)\ge G(b/2)\,t^{-d}\mu(B(x,bt/2))\to\infty$ as $t\to0$, since $G$ is non-increasing and $G(b/2)>0$.
 
@@ -722,7 +724,7 @@ for some $\xi_s$ between $s_1$ and $s$, and this is positive for $0<|s-s_1|$ sma
 \subsection{Consequences}
 
 \begin{proof}[Proof of Corollary~\textup{\ref{cor:F}}]
-By Theorem~\ref{thm:E}, $\mu$ is symmetric. Mattila's book states, as a result of \cite{Ma2}, that the only symmetric measures in $\R^2$ without atoms are $c\,m_2$, $c\,\cH^1|_L$ for a line $L$, and $\sum_{m\in\Z}(a\,\cH^1|_{L+2mv}+b\,\cH^1|_{L+(2m+1)v})$ with $v\perp L$ and $a,b>0$ \cite[p.~283]{Ma1}; Villa states, also as a result of \cite{Ma2}, that every symmetric measure in the plane is either discrete or continuous \cite[\S1]{Vi}. If $\mu$ has no atoms, the first statement applies. If, moreover, $0\in\supp\mu$, then $\mu\in\cJ_2$: for $c\,m_2$ take $k=2$ and $E=\{0\}$; for $c\,\cH^1|_L$, where now $0\in L$, take $V=L$ and $E=\{0\}$; in the third case $0\in L+jv$ for some $j$, and after replacing $L$ by $L+jv$ and exchanging $a$ and $b$ if $j$ is odd we may assume $0\in L$, and we take $V=L$, $E=\Z v$, $f(mv)=a$ for even $m$ and $f(mv)=b$ for odd $m$. If $\mu$ has an atom, it is not continuous, hence discrete, and in particular purely atomic: $\mu=\sum_{s\in P}\mu(\{s\})\delta_s$ for the countable set $P$ of its atoms. For $x\in S$ and $r>0$, symmetry gives $0=\rho_x(\{r\})=\sum_{s\in P,\,|s-x|=r}\mu(\{s\})(x-s)$, which is the stated identity because $\mu(\{s\})=0$ for $s\in S\setminus P$.
+By Theorem~\ref{thm:E}, $\mu$ is symmetric. Mattila's book states, as a result of \cite{Ma2}, that the only symmetric measures in $\R^2$ without atoms are $c\,m_2$, $c\,\cH^1|_L$, and $\sum_{m\in\Z}(a\,\cH^1|_{L+2mv}+b\,\cH^1|_{L+(2m+1)v})$, where $c>0$, $L$ is a line, $v\ne0$ is orthogonal to $L$, and $a,b>0$ \cite[p.~283]{Ma1}; Villa states, also as a result of \cite{Ma2}, that every symmetric measure in the plane is either discrete or continuous \cite[\S1]{Vi}. If $\mu$ has no atoms, the first statement applies. If, moreover, $0\in\supp\mu$, then $\mu\in\cJ_2$: for $c\,m_2$ take $k=2$ and $E=\{0\}$; for $c\,\cH^1|_L$, where now $0\in L$, take $V=L$ and $E=\{0\}$; in the third case $0\in L+jv$ for some $j$, and after replacing $L$ by $L+jv$ and exchanging $a$ and $b$ if $j$ is odd we may assume $0\in L$, and we take $V=L$, $E=\Z v$, $f(mv)=a$ for even $m$ and $f(mv)=b$ for odd $m$. If $\mu$ has an atom, it is not continuous, hence discrete, and in particular purely atomic: $\mu=\sum_{s\in P}\mu(\{s\})\delta_s$ for the countable set $P$ of its atoms. For $x\in S$ and $r>0$, symmetry gives $0=\rho_x(\{r\})=\sum_{s\in P,\,|s-x|=r}\mu(\{s\})(x-s)$, which is the stated identity because $\mu(\{s\})=0$ for $s\in S\setminus P$.
 \end{proof}
 
 Conversely, every purely atomic measure with $\sum_{s\in S,\,|s-x|=r}\mu(\{s\})(x-s)=0$ for all $x\in S$ and $r>0$ has $\rho_x=0$ for $x\in S$ (because $\rho_x$ is then purely atomic as well), so it is symmetric and $\varphi$-symmetric for every $\varphi$. This class contains the measures $\mu_w$ of Section~\ref{sec:honeycomb}, so it is strictly larger than the purely atomic part of $\cJ_2$.
@@ -734,4 +736,117 @@ Let $\varphi$ be admissible, and let $\mu$ be a $\varphi$-symmetric measure on $
 \begin{proof}
 We may assume $\mu\ne0$. Since $\mu(B(x_0,R))\le\mu(B(0,R+|x_0|))$, Theorem~\ref{thm:D} puts $\supp\mu$ in an affine subspace $P$ of dimension $k\le2$. If $k\le1$, then $\mu$ is a single atom or one of the measures of Theorem~\ref{thm:A} on a line, and these are symmetric. If $k=2$, identify $P$ with $\R^2$ by an affine isometry as in the proof of Lemma~\ref{lem:open}(b); the resulting measure on $\R^2$ is $\varphi$-symmetric and has power growth, hence Gaussian growth, so it is symmetric by Theorem~\ref{thm:E}, and so is $\mu$.
 \end{proof}
+
+\section{A corrected question and open problems}\label{sec:open}
+
+The members of $\cJ_d$ and all the examples above are products of a flat measure with a purely atomic symmetric measure in the orthogonal directions. This suggests the following class and question.
+
+\begin{definition}\label{def:Jprime}
+$\cJ'_d$ is the class of measures $\nu\otimes\cH^k|_V$ on $\R^d$, where $V$ is a linear subspace of dimension $k\in\{0,\dots,d\}$ and $\nu$ is a non-zero, purely atomic, symmetric measure on $V^\perp$; for $k=0$ this means $\mu=\nu$, and for $k=d$ it means $\nu=c\,\delta_0$ and $\mu=c\,m_d$ with $c>0$.
+\end{definition}
+
+\begin{question}\label{q:corrected}
+Let $\varphi$ be admissible and $d\ge2$. Does every non-zero $\varphi$-symmetric measure on $\R^d$ belong to $\cJ'_d$?
+\end{question}
+
+\begin{proposition}\label{prop:corrected}
+\begin{enumerate}
+\item[(a)] Every member of $\cJ'_d$ is symmetric and $\varphi$-symmetric for every bounded Borel function $\varphi$ with bounded support.
+\item[(b)] Every non-zero member of $\cJ_d$ belongs to $\cJ'_d$.
+\item[(c)] For every $\varphi\in\fF$, every non-zero $\varphi$-symmetric measure on $\R$ belongs to $\cJ'_1$.
+\item[(d)] The measures $\mu_w$, $\nu_1$ and $\nu_2$ of Section~\textup{\ref{sec:honeycomb}} and the counting measure on $\mathsf D_n^+$ belong to $\cJ'_2$, $\cJ'_d$, $\cJ'_d$ and $\cJ'_n$, respectively.
+\item[(e)] Assume Mattila's description of symmetric measures in the plane as in Corollary~\textup{\ref{cor:F}}. Then every non-zero $\varphi$-symmetric measure on $\R^2$ with $\mu(B(0,R))\le Ce^{AR^2}$ for $R\ge1$ belongs to $\cJ'_2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) For $k=0$ use Lemma~\ref{lem:shell}, for $1\le k\le d-1$ Lemma~\ref{lem:product}(d), and for $k=d$ note that $c\,m_d$ is symmetric.
+
+(b) Let $\mu=\sum_{e\in E}f(e)\cH^k|_{V+e}\ne0$ be in $\cJ_d$. If $k=d$, then $E=\{0\}$ and $\mu=f(0)m_d$. Let $k<d$, let $\pi$ be the orthogonal projection onto $V^\perp$, and $E_+=\{e\in E:f(e)>0\}$. As in the proof of Proposition~\ref{prop:Hhigher}, $\pi$ is injective on $E$, and $\mu=\nu\otimes\cH^k|_V$ with $\nu=\sum_{e\in E_+}f(e)\delta_{\pi(e)}$. By the proof of Lemma~\ref{lem:JNTform}(b), only finitely many planes $V+e$ with $e\in E_+$ meet each bounded set, so $\pi(E_+)$ is locally finite, $\nu$ is a purely atomic measure, and $\supp\nu=\pi(E_+)$. For $x=\pi(e_0)$ with $e_0\in E_+$, the point reflection $\sigma_x$ of $V^\perp$ maps $\pi(e)$ to $\pi(2e_0-e)$, and $f(2e_0-e)=f(e)$; since $e\mapsto2e_0-e$ is a bijection of $E_+$, $(\sigma_x)_\#\nu=\nu$. By Lemma~\ref{lem:group}, $\nu$ is symmetric.
+
+(c) By Theorem~\ref{thm:A}: $c\,\delta_p$ and the measures (iii) are purely atomic and symmetric ($k=0$), and $c\,m_1$ has $k=1$.
+
+(d) $\mu_w$ and $\nu_1$ are purely atomic and symmetric (Propositions~\ref{prop:Hsym} and~\ref{prop:Hhigher}), so $k=0$; $\nu_2=\mu_w\otimes m_n$ has $k=n$ and $V=\{0\}\times\R^n$; and the counting measure on $\mathsf D_n^+$ is purely atomic and symmetric (Remark~\ref{rem:CS}).
+
+(e) By Theorem~\ref{thm:E}, $\mu$ is symmetric. If $\mu$ has an atom, it is purely atomic by Corollary~\ref{cor:F}, so $\mu\in\cJ'_2$ with $k=0$. Otherwise, by Corollary~\ref{cor:F}, $\mu$ is $c\,m_2$ ($k=2$), or $c\,\cH^1|_{L}=c\,\delta_p\otimes\cH^1|_{L-p}$, where $p$ is the point of $L$ closest to $0$ ($k=1$), or $\nu\otimes\cH^1|_{V}$, where $V$ is the line through $0$ parallel to $L$ and $\nu$ is a measure of the form (iii) of Theorem~\ref{thm:A} on the line $V^\perp$, which is symmetric ($k=1$).
+\end{proof}
+
+So the analogue of Question~\ref{q:corrected} for $d=1$ has a positive answer (part (c)), the question is consistent with every example known to us, and for $d=2$ and measures with Gaussian growth it has a positive answer, conditionally on Mattila's description (part (e)). Since every purely atomic symmetric measure belongs to $\cJ'_d$ by definition, Question~\ref{q:corrected} does not ask for a description of the discrete symmetric measures; for $d=2$, given Mattila's description, it asks whether every $\varphi$-symmetric measure is symmetric. We formulate the main gaps as problems.
+
+\begin{problem}[growth in the plane]\label{prob:growth}
+Let $\varphi$ be admissible. Does every $\varphi$-symmetric measure $\mu$ on $\R^2$ satisfy $\mu(B(0,R))\le Ce^{AR^2}$ for some constants $C$ and $A$? Is every $\varphi$-symmetric measure on $\R^2$ symmetric?
+\end{problem}
+
+By Theorem~\ref{thm:E}, a positive answer to the first question gives a positive answer to the second. On the line all $\varphi$-symmetric measures have linear growth (Theorem~\ref{thm:A}), and Lemma~\ref{lem:bounded} and Theorem~\ref{thm:D} exclude bounded supports and supports that are too thin at infinity.
+
+\begin{problem}[discrete symmetric measures in the plane]\label{prob:discrete}
+Describe the purely atomic symmetric measures in $\R^2$ \textup{(}compare \cite[p.~283]{Ma1}\textup{)}. In particular, if $\mu$ is such a measure, is there, for every $x\in\supp\mu$, a rotation $g\ne\mathrm{id}$ about $x$ with $g_\#\mu=\mu$?
+\end{problem}
+
+Every example in this paper has this property: the members of $\cJ_2$ are invariant under the rotation by $\pi$ about each point of their support (Lemma~\ref{lem:JNTform}(c)), and the measures $\mu_w$ under the rotation by $2\pi/3$ (Lemma~\ref{lem:rot}). By Lemma~\ref{lem:group}, the property implies symmetry. Known constraints are Lemma~\ref{lem:bounded} (no finite configurations other than single atoms), Theorem~\ref{thm:A} (configurations on a line) and Theorem~\ref{thm:D} (no growth exponent below $2$, except on a line).
+
+\begin{problem}[higher dimensions]\label{prob:higher}
+Let $d\ge3$ and let $\varphi$ be admissible. Is every non-zero $\varphi$-symmetric measure on $\R^d$ with power growth in $\cJ'_d$? Is every $\varphi$-symmetric measure on $\R^d$ symmetric?
+\end{problem}
+
+Lemmas~\ref{lem:open}, \ref{lem:halfspace} and~\ref{lem:segment}, Proposition~\ref{prop:T} and the Baire category step of the proof of Theorem~\ref{thm:E} hold in every dimension. The planar argument also uses that a real-analytic curve is either straight or has a supporting half-plane near its points of non-zero curvature; in $\R^3$, a real-analytic surface of negative curvature has no supporting half-space at any point, so a new idea is needed. For symmetric measures without atoms in $\R^n$, $n\ge3$, no description is known either \cite[p.~283]{Ma1}.
+
+\begin{problem}[large scales on the line]\label{prob:large}
+Let $\varphi$ be admissible and $T>0$. Is every measure $\mu$ on $\R$ with $H_\mu(x,t)=0$ for all $x\in\supp\mu$ and all $t\ge T$ one of the measures of Theorem~\textup{\ref{thm:A}}?
+\end{problem}
+
+By Remark~\ref{rem:scales}, the analogous statement for small scales is false.
+
+\appendix
+\section{Numerical evidence}\label{app:numerics}
+
+The directory \texttt{code/} accompanying this paper contains three short scripts (Python~3 with NumPy and mpmath) and their outputs. They are evidence only; no proof uses them.
+
+\emph{Exact shell sums} (\texttt{check\_exact.py}, under one second). The points of $A^\sharp$ are written as $(m\omega_1+n\omega_2)/3$ with integers $m\equiv n\pmod3$, so that $9|x-y|^2$ is an integer and all shell sums are integral. For each of the weight vectors $w=(1,1,0)$, $(1,2,0)$, $(1,2,3)$, $(5,1,1)$, $(7,0,0)$, $(1,1,1)$ and $(2,3,0)$, the script computes the shell sums $\sum_{y:\,|y-x|=r}\mu_w(\{y\})(x-y)$ about every support point $x$ with $|m|,|n|\le6$ (between $25$ and $57$ points) and every radius $r\le\sqrt{2000}/3\approx14.9$ (between $1775$ and $10830$ shells). All of them vanish, as Proposition~\ref{prop:Hsym} and Corollary~\ref{cor:discrete} require. For the honeycomb with the weight of one atom doubled, some shell sum is non-zero. For $\mathsf D_3^+$ (Remark~\ref{rem:CS}), in doubled integer coordinates, all shell sums about four points from both cosets and with radius at most $\sqrt{50}$ vanish, and $2q-0=(1,1,1)\notin\mathsf D_3^+$.
+
+\emph{Floating-point evaluation of $H_\mu$} (\texttt{check\_honeycomb.py}, under one minute). The admissible function $\varphi$ equals $1$ on $[0,1]$ and $0$ on $[1.8,\infty)$, with a $C^\infty$ non-increasing transition. For the measures $\mu_w$ with $w=(1,1,0)$, $(1,2,0)$, $(1,2,3)$, $(5,1,1)$ and $(1,1,1)$, restricted to $B(0,40)$, the script evaluates $H_\mu(x,t)$ at the support points $x$ with $|x|<6$ and $41$ values of $t$ in $[0.3,8]$, so that no window $\bar B(x,1.8t)$ reaches the truncation. The ratio $|H_\mu(x,t)|/\sum_y|x-y|\varphi(|x-y|/t)\mu(\{y\})$ is at most $1.1\cdot10^{-12}$. For controls, $\Z^2$ with weights $1+((x_1+2x_2)\bmod3)$, the honeycomb with one atom removed and $\Z$ with $3$-periodic weights give ratios $0.35$, $0.5$ and $0.5$, while $\Z$ with $2$-periodic weights (form (iii) of Theorem~\ref{thm:A}) gives $9\cdot10^{-17}$.
+
+\emph{The example of Remark~\ref{rem:eps}} (\texttt{mellin\_single\_point.py}, under one second). With $30$-digit arithmetic, $|H_\mu(0,t)|<10^{-29}$ for $t\in\{0.37,1,2.9,11.3\}$, while $\int_{B(0,t)}(0-y)\dd\mu(y)$ takes the values $0.0225$, $0.0815$, $-1.47$ and $-23.6$.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{JNT}
+
+\bibitem[CS]{CS}
+R.~Coulangeon and A.~Sch\"urmann, \emph{Local energy optimality of periodic sets}, Commun. Number Theory Phys. \textbf{15} (2021), no.~3, 489--516, \href{https://doi.org/10.4310/CNTP.2021.v15.n3.a2}{doi:10.4310/CNTP.2021.v15.n3.a2}; arXiv:1802.02072v1 (the section, theorem and proposition numbers cited in this paper refer to this version).
+
+\bibitem[H\"o]{Ho}
+L.~H\"ormander, \emph{The analysis of linear partial differential operators {I}. {D}istribution theory and {F}ourier analysis}, reprint of the second (1990) edition, Classics in Mathematics, Springer-Verlag, Berlin, 2003, \href{https://doi.org/10.1007/978-3-642-61497-2}{doi:10.1007/978-3-642-61497-2}.
+
+\bibitem[JN]{JN}
+B.~Jaye and F.~Nazarov, \emph{On the boundedness of non-integer dimension {C}alder\'on--{Z}ygmund operators with antisymmetric kernels}, preprint, 2016, arXiv:1604.02014v1.
+
+\bibitem[JNT]{JNT}
+B.~Jaye, F.~Nazarov and X.~Tolsa, \emph{The measures with an associated square function operator bounded in {$L^2$}}, Adv. Math. \textbf{339} (2018), 60--112, \href{https://doi.org/10.1016/j.aim.2018.09.025}{doi:10.1016/j.aim.2018.09.025}; arXiv:1612.04754v1 (the section, lemma, equation and page numbers cited in this paper refer to this version).
+
+\bibitem[KP]{KP}
+S.~G.~Krantz and H.~R.~Parks, \emph{A primer of real analytic functions}, 2nd ed., Birkh\"auser Advanced Texts, Birkh\"auser, Boston, MA, 2002, \href{https://doi.org/10.1007/978-0-8176-8134-0}{doi:10.1007/978-0-8176-8134-0}.
+
+\bibitem[Ma1]{Ma1}
+P.~Mattila, \emph{Geometry of sets and measures in {E}uclidean spaces. {F}ractals and rectifiability}, Cambridge Studies in Advanced Mathematics 44, Cambridge University Press, Cambridge, 1995, \href{https://doi.org/10.1017/CBO9780511623813}{doi:10.1017/CBO9780511623813}.
+
+\bibitem[Ma2]{Ma2}
+P.~Mattila, \emph{Cauchy singular integrals and rectifiability of measures in the plane}, Adv. Math. \textbf{115} (1995), no.~1, 1--34, \href{https://doi.org/10.1006/aima.1995.1047}{doi:10.1006/aima.1995.1047}.
+
+\bibitem[Ma3]{Ma3}
+P.~Mattila, \emph{Rectifiability: a survey}, London Mathematical Society Lecture Note Series 483, Cambridge University Press, Cambridge, 2023, \href{https://doi.org/10.1017/9781009288057}{doi:10.1017/9781009288057}; arXiv:2112.00540v3 (the section numbers cited in this paper refer to this version).
+
+\bibitem[MP]{MP}
+P.~Mattila and D.~Preiss, \emph{Rectifiable measures in {$\mathbb R^n$} and existence of principal values for singular integrals}, J. London Math. Soc. (2) \textbf{52} (1995), no.~3, 482--496, \href{https://doi.org/10.1112/jlms/52.3.482}{doi:10.1112/jlms/52.3.482}.
+
+\bibitem[Ti]{Ti}
+E.~C.~Titchmarsh, \emph{The zeros of certain integral functions}, Proc. London Math. Soc. (2) \textbf{25} (1926), 283--302, \href{https://doi.org/10.1112/plms/s2-25.1.283}{doi:10.1112/plms/s2-25.1.283}.
+
+\bibitem[Vi]{Vi}
+M.~Villa, \emph{{$\Omega$}-symmetric measures and related singular integrals}, Rev. Mat. Iberoam. \textbf{37} (2021), no.~5, 1669--1715, \href{https://doi.org/10.4171/rmi/1245}{doi:10.4171/rmi/1245}; arXiv:1906.10866v2 (the section numbers cited in this paper refer to this version).
+
+\end{thebibliography}
+
+\end{document}
 

@@ -1,11 +1,11 @@
-"""Hostile-audit sanity checks in exact integer arithmetic (evidence only, not proofs).
+"""Exact integer checks for Section 5 of the paper (evidence only, not proofs).
 
-A. Three-coset configurations mu_w (Proposition H). Points of A' = A + Zv are written as (m*w1 + n*w2)/3 with integers
-   m = n (mod 3); the coset index is j = m mod 3, and |(m*w1+n*w2)/3|^2 = (m^2+m*n+n^2)/9. A sphere around x is balanced
-   (Corollary T.2(d)) iff the weighted sum of the integer vectors (m,n) of x - y over the shell vanishes.
-B. Controls: a perturbed honeycomb, the triangular lattice A' with weights depending on a non-invariant function.
-C. Prior art: D_3^+ = D_3 u (1/2 + D_3) (diamond). Coordinates doubled to stay integral.
-D. The honeycomb is not point-symmetric: 2v - 0 = 2v lies in the coset A + 2v.
+A. Three-coset measures mu_w (Proposition 5.2). Points of A# = A + Zv are written as (m*w1 + n*w2)/3 with integers
+   m = n (mod 3); the coset index is j = m mod 3, and |(m*w1+n*w2)/3|^2 = (m^2+m*n+n^2)/9. A shell around x is balanced
+   (Corollary 4.5(d)) iff the weighted sum of the integer vectors (m,n) of x - y over the shell vanishes.
+B. Control: the honeycomb with the weight of one atom doubled.
+C. D_3^+ = D_3 u (q + D_3), q = (1/2,1/2,1/2), the diamond structure (Remark 5.8). Coordinates doubled to stay integral.
+D. The honeycomb is not point-symmetric: 2v - 0 = 2v lies in the coset A + 2v (Proposition 5.6).
 """
 from collections import defaultdict
 import itertools
@@ -99,13 +99,13 @@ def check_D3plus(R2max=200, box=20):
 
 
 def main():
-    print("A. Proposition H, exact shell sums (max |sum| over shells; 0 means balanced)")
+    print("A. Proposition 5.2, exact shell sums (max |sum| over shells; 0 means balanced)")
     for w in [(1, 1, 0), (1, 2, 0), (1, 2, 3), (5, 1, 1), (7, 0, 0), (1, 1, 1), (2, 3, 0)]:
         nc, ns, worst = check_A(w)
         print(f"  w={w}: {nc} centres, {ns} shells, worst |shell sum| = {worst}")
     print("B. Control: honeycomb with one atom doubled; worst |shell sum| =", check_perturbed_honeycomb())
     worst, ps = check_D3plus()
-    print(f"C. D_3^+ (diamond, doubled coordinates): worst |shell sum| = {worst}; "
+    print(f"C. D_3^+ (Remark 5.8, diamond, doubled coordinates): worst |shell sum| = {worst}; "
           f"2y - x in set for x=0, y=(1,1,1)/2: {ps}")
     m, n = 2, 2
     print(f"D. 2v has (m,n)=({m},{n}); coset index {m % 3} (the honeycomb uses cosets 0 and 1)")
