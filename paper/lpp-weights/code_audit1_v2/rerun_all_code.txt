@@ -1,0 +1,10 @@
+Rerun of code/ (copy in /tmp, taskset -c 0,1, nice 10, timeout 600 per command), commands as in code/RUNS.txt
+validate_output.txt: identical to stored (8 lines, md5 8a80c0018f38c60f051468f033e11af0)
+counts_output.txt: identical to stored (32 lines, md5 5bca5fbde6eac6da1d7bb257093e3032)
+propB_output.txt: identical to stored (26 lines, md5 810d22270c114f5aefb7da5be26ea19e)
+surgery_output.txt: identical to stored (28 lines, md5 19416a89bf5d52c07a06be2d3206542d)
+time validate: 0m0.716s
+time propB: 0m4.897s
+time counts: 1m29.560s
+time surgery: 3m26.934s
+lower_tail_validate.txt and lower_tail_output.txt: see rerun_lower_tail_*.txt (identical to stored)

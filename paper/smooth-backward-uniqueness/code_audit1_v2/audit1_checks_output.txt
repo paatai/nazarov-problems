@@ -1,0 +1,61 @@
+== 1. Lemma 7.2, exact (Fractions), all compositions j <= 13, all maximal i* ==
+lambda = 1 (M = l!): max (a) ratio, max (b)^2 ratio, #(a,i*) cases, equality at (1..1): (1.0, 1.0, 11824, True)   [OK]
+lambda_k = k+1 (Gevrey 2): max (a) ratio, max (b)^2 ratio, #(a,i*) cases, equality at (1..1): (1.0, 1.0, 11824, True)   [OK]
+late jump: 1,1,1,1,50,50,...: max (a) ratio, max (b)^2 ratio, #(a,i*) cases, equality at (1..1): (1.0, 1.0, 11824, True)   [OK]
+early jump: 1,7,7,7,...: max (a) ratio, max (b)^2 ratio, #(a,i*) cases, equality at (1..1): (1.0, 1.0, 11824, True)   [OK]
+staircase 1,2,2,3,3,5,5,8,...: max (a) ratio, max (b)^2 ratio, #(a,i*) cases, equality at (1..1): (1.0, 1.0, 11824, True)   [OK]
+random rational nondecreasing, trial 1: max (a) ratio, max (b)^2 ratio, #(a,i*) cases, equality at (1..1): (1.0, 1.0, 11824, True)   [OK]
+random rational nondecreasing, trial 2: max (a) ratio, max (b)^2 ratio, #(a,i*) cases, equality at (1..1): (1.0, 1.0, 11824, True)   [OK]
+random rational nondecreasing, trial 3: max (a) ratio, max (b)^2 ratio, #(a,i*) cases, equality at (1..1): (1.0, 1.0, 11824, True)   [OK]
+random rational nondecreasing, trial 4: max (a) ratio, max (b)^2 ratio, #(a,i*) cases, equality at (1..1): (1.0, 1.0, 11824, True)   [OK]
+control (non-monotone lambda): a violation is detected: (729.0, 81.0)   [OK]
+
+== 2. Lemma 7.3 saturated (Q chosen with theta_M = 1/16), j <= 13 ==
+analytic d=0: max_j saturated r_j/(eta_M b_j), theta_M=0.0625: 0.17923   [OK]
+Denjoy p=1 normalized: max_j saturated r_j/(eta_M b_j), theta_M=0.0625: 0.10827   [OK]
+early kink d_k=4 (k>=1): max_j saturated r_j/(eta_M b_j), theta_M=0.0625: 0.17923   [OK]
+late kink d_k=0 (k<6), 9 after: max_j saturated r_j/(eta_M b_j), theta_M=0.0625: 0.16177   [OK]
+d_k = k/2: max_j saturated r_j/(eta_M b_j), theta_M=0.0625: 0.10827   [OK]
+
+== 3. Constants (Lemma 7.4, k=2, k>=3) ==
+6400 zeta^2 > 43000 > 128*16/9: ('43676.83176', '227.55556')   [OK]
+k>=3 bracket e^2[2eta^2+32((1+g)^2+eta^2)/Q^2] at extremes < 9/16: 0.4641250862   [OK]
+bracket <= its value at (1/4, 1/8, 40) on a grid: True   [OK]
+max_{k>=3} (k/(k-1))^(2k-1) <= 2e^2 and sup (k/(k-1))^(2k-3) <= e^2 (k<=10^5): (7.59375, 7.388908318614505)   [OK]
+k=2: root of (1-g)^2Y^2 = alpha Y + beta is <= b_2 = eps K Q_M/4 on a grid: True   [OK]
+Theorem A_M: (k!(k+1)!)^(1/2)/(k(k+1)) = k!/(k sqrt(k+1)) for k<=30: True   [OK]
+
+== 4. (l!)^(1/2): log-convex, quasi-analytic, but (1.9) fails for G = 0 (Remark 3.4) ==
+(l!)^(1/2) is log-convex (l < 2000); M_{l-1}/M_l = l^(-1/2) (sum diverges): True   [OK]
+smallest k with (k/(e t))^k > RHS of (1.9) at t = 1, Q_M = 40: 4322   [OK]
+also fails for rho = eps = 1 (Q_M = 61808.4) at k = 31153746909: 17112944636.7   [OK]
+
+== 5. Example 7.11 ==
+M_1, hat M_2: ('1.313261688', '2.791258474')   [OK]
+(b) M_{l-1}/M_l >= 1/(e(l+e)log(l+e)), l <= 3000: True   [OK]
+(c) M_{l+1}/M_l <= e(l+1)log(l+1+e), l < 3000: True   [OK]
+(e) M_n <= |g^(n)(0)| <= 2^(n+1) M_n for even n <= 24 (80 terms): True   [OK]
+(e) rho_{k+1}^(n-k) <= M_n/M_k for n,k < 120 (both n >= k and n < k): True   [OK]
+
+== 6. Example 7.12 ==
+sum_{r<i} e^-r + e^-(i-1) < 1.951 for 2 <= i < 30: True   [OK]
+F_i'' > 0 at sample y for i = 1..4 (and F_i via log1p chain = direct formula for i <= 3): True   [OK]
+p=1: (log_(p+1)(y+c_p))' = Phi_p(y), log_(p+1)(c_p) = 0: 5.74e-42   [OK]
+p=2: (log_(p+1)(y+c_p))' = Phi_p(y), log_(p+1)(c_p) = 0: 3.59e-43   [OK]
+p=3: (log_(p+1)(y+c_p))' = Phi_p(y), log_(p+1)(c_p) = 0: 8.55e-50   [OK]
+p=4: (log_(p+1)(y+c_p))' = Phi_p(y), log_(p+1)(c_p) = 0: 2.73e-1656529   [OK]
+
+== 7. Example 7.17 ==
+(c),(d): i <= varrho_i <= max(4, i^2) <= 4 i^2 for i <= 2^17 (integers): True   [OK]
+(e) log m_{2k_n} - k_n log(k_n/(4e)) >= 0, n = 1..4: [10.03, 39.8, 714.06, 195131.72]   [OK]
+(g) log m_{k_{n+1}} <= k_{n+1}, n = 1..3: [-7.86, -53.6, -1475.94]   [OK]
+(f) partial sum of 1/(k G_k) up to 2^17 and the bound of the proof: (1.661938, 11.14296)   [OK]
+M^sharp_l <= 4^l (l!)^2 (domination by a strongly log-convex, non-quasi-analytic sequence), l <= 2^17: True   [OK]
+Lemma 7.19: sum_{k<2^16} 1/(k xi_k) (beta=kappa=1) and the analogue of the bound of 7.17(f): (8.7611, 13.5914)   [OK]
+
+== 8. Lemma 7.1(c), Remark 7.5(b), Corollary 7.9 ==
+Lemma 7.1(c): N log-convex, N_0 = 1, N_k/k! nondecreasing, N_{k-1}/N_k >= M_k/M_{k+1} (50 random M): True   [OK]
+Remark 7.5(b): N_k = (k!)^s (k+1)^(s/2) <= 2^(sk/2) (k!)^s: True   [OK]
+Corollary 7.9: (2/r)(1/2)(2r)^2 + (2r) = 6r: 6.0   [OK]
+
+All checks passed.

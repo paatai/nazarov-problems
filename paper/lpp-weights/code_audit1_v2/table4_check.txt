@@ -1,0 +1,2 @@
+header/unrecognised: ['\\begin{tabular}{llcccc}\n\\toprule\nlaw', 'quantity']
+Table 4 (tab:lower) entries compared with rerun: 60  mismatches: 0

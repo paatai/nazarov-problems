@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 14:56 PT (= 22:56 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 14:57 PT (= 22:57 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -547,7 +547,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   rescaling M_l/M_1^l). Hostile B (13:12 PT): VALID WITH FIXES (wording/attribution); Thm A_M, Cor B_M, Lemma W, Lemma 6.4 new AFAWCT.
   **VERIFIED (second pass; 13:12 PT): Thm A_M, Cor B_M, example class. N181 stays PARTIAL (stronger).** Paper v2 drafted (14:13 PT; 26 pp., v1 16 pp.;
   md5 c6982b9c… / c382699e…; commit c4d1b191; new §1.3 and Section 7; flagged: Q_M exponent in Lemma 7.2(b), the t = e^s proof, the Bang example,
-  hostile-only items, Remark 7.20, Denjoy pages, Rudin locators); paper audit v2 1 (bc-aa50e55d…) running; paper audit v2 2 (14:45 PT;
+  hostile-only items, Remark 7.20, Denjoy pages, Rudin locators); paper audit v2 1 (14:56 PT; AUDIT_paper_1_v2.md): PASS WITH FIXES, 3 required
+  (wording: Remark 3.4's open question fails trivially for M_l = (l!)^{1/2}; Theorem A_M applies to M♯ after domination; the use of strong
+  log-convexity misdescribed in one sentence); v2 revision 1 launched; paper audit v2 2 (14:45 PT;
   AUDIT_paper_2_v2.md): PASS, 0 required fixes, 6 optional (every new result of §1.3 and Section 7 re-derived; 98 numerical checks).
 - lpp-weights / N211: Lemma (M) (linearly many turns) under heavy lower tails; constructor B done (13:09 PT; unaudited; commit c45cae75, md5
   56aec431…): Thm 5.1 = Lemma (M), Thm 6.1 = (M′) under (H) (E e^{t₀ω⁺} < ∞, E ω⁻ < ∞, non-degenerate; atomicity not needed) via zigzag detour
@@ -559,7 +561,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   **VERIFIED (second pass; 13:40 PT) → N211 SOLVED** (for purely atomic integrable laws: (T1) ⇔ (T2) ⇔ E e^{tω⁺} < ∞; not covered: E ω⁻ = ∞, mixed
   laws). Recorded 13:40 PT (29a7028); README: 40 solved in repo. Paper v2 drafted (14:27 PT; 29 pp., v1 21 pp.; md5 3161a089… / d6f6046e…;
   commit 195c487c; Theorem 1.1 = iff exponential upper tail; Theorem C; Section 9 = (M), (M′); flagged: Remark 7.2(a) without moment assumption,
-  7.2(b), Section 9 write-up, Remark 9.14 sketch, Nakajima/novelty wording, Table 4); v2 paper audits 1 (bc-4912f5d4…) and 2 (bc-7d84d3f2…) running.
+  7.2(b), Section 9 write-up, Remark 9.14 sketch, Nakajima/novelty wording, Table 4); v2 paper audit 2 (bc-7d84d3f2…) running; v2 paper audit 1
+  (14:56 PT; AUDIT_paper_1_v2.md): PASS, 0 required fixes (4 optional; Table 4's 60 entries reproduced).
 - Tier B launched 13:10 PT (~3 h, all STILL OPEN): N231 natural uniformly bounded version (constructor_B_N231.md; bc-fe5374ab…; done 13:44 PT, commit
   80a14858: ANSWER YES — Thm 1 boundary spectra a.e. in one countable set (squares + fibrewise F. and M. Riesz), Thm A (AP at every z ∈ 𝔻), Thm A′/B
   (log⁺ majorant suffices and is sharp on the Orlicz scale), Cor C (bounded Weyl/Besicovitch versions); hostile (audit_hostile_N231.md; bc-61f8c386…)

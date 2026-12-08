@@ -1,0 +1,4 @@
+validate law=heavy15  trials=300 mismatches so far=0
+validate law=heavy11  trials=300 mismatches so far=0
+validate law=bern     trials=300 mismatches so far=0
+validation: 900 random boxes with sides 1..6, mismatches (C or MT) = 0

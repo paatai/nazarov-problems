@@ -1,0 +1,5 @@
+random  law=heavy15  boxes=120 sides 1..8  mismatches so far=0
+random  law=heavy11  boxes=120 sides 1..8  mismatches so far=0
+random  law=bern     boxes=120 sides 1..8  mismatches so far=0
+planted boxes (very negative weights off one column) = 150, mismatches so far=0
+total boxes = 510, mismatches (C or MT) = 0

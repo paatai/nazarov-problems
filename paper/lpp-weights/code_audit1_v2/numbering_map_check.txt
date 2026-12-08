@@ -1,0 +1,8 @@
+Label numbers, version 1 (commit 724d6d11) vs version 2 (commit 195c487c), from fresh builds in /tmp
+v1 labels 48 v2 labels 74 common 46
+common labels with the same number: 43
+  changed rem:reduction 10.2 -> 7.2
+  changed sec:numerics 9 -> 10
+  changed sec:open 10 -> 11
+only in v1: [('cor:iff', '1.1'), ('q:lower', '10.1')]
+only in v2: [('def:chord', '9.1'), ('def:final', '9.6'), ('def:zigzag', '9.4'), ('eq:onepath', '5'), ('eq:onepathprime', '6'), ('lem:chords', '9.2'), ('lem:family', '9.9'), ('lem:final', '9.7'), ('lem:short', '9.3'), ('lem:sparse', '9.8'), ('lem:zigzag', '9.5'), ('q:nonint', '11.1'), ('rem:M', '9.12'), ('rem:family', '9.10'), ('rem:variant', '9.14'), ('sec:lower', '9'), ('ss:M', '9.3'), ('ss:Mprime', '9.4'), ('ss:chords', '9.1'), ('ss:prob', '9.2'), ('ss:problem', '1.2'), ('ss:proofC', '9.5'), ('ss:related', '1.5'), ('tab:lower', '4'), ('thm:C', 'C'), ('thm:M', '9.11'), ('thm:Mprime', '9.13'), ('thm:main', '1.1')]
