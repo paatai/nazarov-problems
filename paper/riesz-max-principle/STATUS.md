@@ -231,4 +231,6 @@ the entries, except where noted.
   line, metadata and acknowledgment unchanged; auxiliary files removed.
 
 ## Status
-**Awaiting confirmation of revision 1 by both paper auditors.**
+**FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on main.tex md5 807c0c30…, main.pdf md5 50c9254d…, 16 pp.).
+Credit as recorded in `targets/riesz-max-principle/AUDIT.md`: Theorems A–C new as far as we can tell; the Menger identity at s = 1 known (Melnikov–Verdera);
+the sphere result partly known; the maximum principle for 1 ≤ s < d − 1 remains open (N047 PARTIAL). Marked final 2026-12-07 18:35 PT.

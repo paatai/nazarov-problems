@@ -12,8 +12,8 @@
 - Paper: `main.tex` / `main.pdf`, **15 pp.**, "On the largeness of $H^\infty$ in $H^2$: an answer to a question of Nazarov".
   - Author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`), with no affiliation, address or email.
   - PDF Author "Curated by Paata Ivanisvili"; Creator and Producer empty.
-  - Built with `hyperref` options `hidelinks,hypertexnames=false`. Three pdflatex passes give no warnings, no undefined
-    references and no over- or underfull boxes. Auxiliary files removed.
+  - Built with `hyperref` options `hidelinks,hypertexnames=false`. For revision 1, four pdflatex passes give no warnings, no
+    undefined references and no over- or underfull boxes, and the paper is still 15 pp. Auxiliary files removed.
   - The last line before the bibliography is the required acknowledgment line, verbatim. It is the only mention of companies
     or software agents in the paper and the code; this file does not repeat it.
 - Sources: written from `targets/hinf-large/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`,

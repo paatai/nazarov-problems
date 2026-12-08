@@ -34,7 +34,19 @@ None.
 |---|---|---|---|
 | P1 | §1.2, l. 122 | The sentence calls all three constants "very large". In the worked example λ₀ = 5.6·10⁻⁵ is small and r₁ = 38 is moderate; only C ≈ 3.9·10⁶ is very large. | Replace `The constants $\lambda_0$, $r_1$ and $C$ are explicit (Section~\ref{sec:proof1}), but very large (Remark~\ref{rem:constants}).` by `The constants $\lambda_0$, $r_1$ and $C$ are explicit (Section~\ref{sec:proof1}); $C$ is very large and $\lambda_0$ is small (Remark~\ref{rem:constants}).` |
 | P2 | Remark 8.1, l. 680, first sentence | Same problem as P1. | Replace `All constants in the proof are explicit, and they are very large.` by `All constants in the proof are explicit; the constant $C$ is very large and $\lambda_0$ is small.` |
-| P3 | Remark 8.1, l. 680 | "Only for \|λ\| ≤ 5.6·10⁻²⁵" is inaccurate. η_I is increasing, η_I(5.6·10⁻²⁵) = 0.0277, and max(η_I, η_II) ≤ 0.03 holds up to λ ≈ 7.0·10⁻²⁵ (first violation at 7.04·10⁻²⁵). The value 5.6·10⁻²⁵ comes from the coarse grid 10^{−k/8} in `code/constants_budget.py` ("(grid)" in its output). The sufficient statement is true; the word "only" is not. | Replace `So for this $h$ the written proof certifies a relative error of at most $3\%$ in Theorem~\ref{thm:main} only for $|\lambda|\le5.6\cdot10^{-25}$ (and all $r\ge38$).` by `So for this $h$ the written proof certifies a relative error of at most $3\%$ in Theorem~\ref{thm:main} for $|\lambda|\le5.6\cdot10^{-25}$ (and all $r\ge38$), but not for $|\lambda|\ge7.1\cdot10^{-25}$.` |
+| P3 | Remark 8.1, l. 680 | "Only for \|λ\| ≤ 5.6·10⁻²⁵" is inaccurate. η_I is increasing, η_I(5.6·10⁻²⁵) = 0.0277, and max(η_I, η_II) ≤ 0.03 holds up to λ ≈ 7.0·10⁻²⁵ (first violation at 7.04·10⁻²⁵). The value 5.6·10⁻²⁵ comes from the coarse grid 10^{−k/8} in `code/constants_budget.py` ("(grid)" in its output). The sufficient statement is true; the word "only" is not. | Delete "only" before "for" and append ", but not for \|λ\| ≥ 7.1·10⁻²⁵" before the final full stop. The exact old and new LaTeX is in the block below. |
+
+P3, exact text. Old:
+
+```latex
+So for this $h$ the written proof certifies a relative error of at most $3\%$ in Theorem~\ref{thm:main} only for $|\lambda|\le5.6\cdot10^{-25}$ (and all $r\ge38$).
+```
+
+New:
+
+```latex
+So for this $h$ the written proof certifies a relative error of at most $3\%$ in Theorem~\ref{thm:main} for $|\lambda|\le5.6\cdot10^{-25}$ (and all $r\ge38$), but not for $|\lambda|\ge7.1\cdot10^{-25}$.
+```
 
 After these fixes, update `STATUS.md` item 7 (the 3% range) and item 11 (the tool credits) to match.
 
@@ -121,13 +133,13 @@ The scope statements in the paper and in STATUS.md are correct and consistent wi
   example, and the paper says so (Remark 8.1, after P3).
 - Companion problems: Problem 7.2 ("Small κ") is answered by Corollary 3, Problem 7.4 ("The intermediate range") by Theorem 2,
   and Problems 7.1 and 7.3 remain open, as stated.
-- Remark 8.3 and §9 correctly limit the claims to the GEF and list the open questions.
+- Remark 8.3 states which properties of F are used, and §9 lists the open questions. No claim goes beyond the GEF.
 
 ## 5. Comparison with the verified scope (done last)
 
 - `AUDIT.md` verified T1 with the error C_h(λ^{1/8} + r⁻¹log^{3/2}r) (constructor) and |λ|^{1/16}log^{3/2}(e/|λ|) uniformly
-  (blind reconstruction). The paper's uniform C|λ|^{1/8} is stronger than both. It comes from the Regime II conversion in §2
-  above, which neither earlier text made, and it is proved.
+  (blind reconstruction). The paper's uniform C|λ|^{1/8} is stronger than both. It combines the constructor's r-free λ^{1/8}
+  bound in Regime I with an r-free bound in Regime II (the conversion in §2 above), and it is proved.
 - `constructor_A.md` §4.2–4.3 has η_II(r) = 138c₅^{5/4}(6 log r)^{3/2}/(s_h²r) and the factor 8/s_h². The paper keeps the
   r-form as a side bound in (5.6) and tightens 8 to 4 correctly.
 - `blind_reconstruction.md` T4′ has the same constant 1/16, from the Wirtinger bound |∂ψ_ε| ≤ 1/(4ε), which is the same as the
