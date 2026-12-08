@@ -161,7 +161,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   error, VALID WITH FIXES (F1: n > c/√6 in Lemma 5.2 / Prop. 5.3; F2: one step of Cor. D; F3: S odd; F4: Cor. 5.4(ii) gaps > π; F5–F8 wording,
   code comment); main results new AFAWCT, Lemma 5.1 = Barta (known). **VERIFIED (second pass).** Paper version 2 drafted (05:37 PT;
   28 pp.; md5 8980155f… / 62a90388…; v1 = commit 44ccab1); v2 paper audit 2 (05:59 PT): PASS WITH FIXES (appendix A(h) wording about j_{1,1}; Remark 10.10 wording); audit 1 (06:03 PT): PASS
-  (two optional notes). Revision 1 (writer bc-f88bad74…) running. Sheet sync for the second passes of N069, N083, N134, N140: DONE (04:33 PT; PDFs rebuilt).
+  (two optional notes). Revision 1 done (06:11 PT; md5 ba78288b… / 8592ac02…; audited draft = commit d746bf2); confirmations by both v2
+  auditors running. Sheet sync for the second passes of N069, N083, N134, N140: DONE (04:33 PT; PDFs rebuilt).
 - hinf-large (N140): constructor B done (02:10 PT; unaudited): exponent 2, C_*(β) ≤ 27.1β^{−2}; real-part form exactly of order β^{−2}
   (lower bound 0.675β^{−2} − 0.451). Blind B (02:38 PT): E1–E4 VALID, even K = π√6 ≈ 7.7 (Euler–Lagrange L² identity; constructor's
   27.09 not reproduced). Hostile B (02:45 PT): Thm B.3 VALID (27.0848 recomputed; credits to Nazarov's L^p functional); exponent 2 new
