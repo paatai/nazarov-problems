@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:23 PT (= 23:23 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:25 PT (= 23:25 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -528,8 +528,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (13:43 PT): sharp order |E|^c(log 1/|E|)^{−2(1−c)}.** Paper drafted (14:43 PT; standalone, paper/sublevel-logarithmic-potentials; 12 pp.; md5
   1707fb6e… / bfc007c3…; flagged: Lemma 2.4 (writer's replacement for the capacity bound), the Thm 1.1(b) constant, Remarks 6.1–6.2 sketches,
   Ransford theorem numbers); problems.yaml gets an optional `paper` field (N146 → sublevel-logarithmic-potentials; build_index/report/combined honour
-  it); commit 44485466; paper audit 1 (bc-c7bbeec0…) running; paper audit 2 (15:12 PT): PASS WITH FIXES, 2 wording (Remark 6.2 a
-  sketch; "for ε < 1−c" in the abstract's δ₀ claim); Lemma 2.4 and the Thm 1.1(b) constant re-derived independently.
+  it); commit 44485466; paper audit 2 (15:12 PT): PASS WITH FIXES, 2 wording (Remark 6.2 a sketch; "for ε < 1−c" in the abstract's δ₀
+  claim); Lemma 2.4 and the Thm 1.1(b) constant re-derived independently. Paper audit 1 (15:24 PT): PASS WITH FIXES, 1 required (Remark 6.2 a sketch);
+  Ransford numbers via secondary citations (book inaccessible); 9 optional. Revision 1 (bc-33b91105…) running, then confirmations.
 - gradient-curve-tail / N064: Lemma RS (robust spiral) ⇒ Λ(R) ≤ CR^{3/2}(log R)^{1/4}; constructor B done (12:48 PT; unaudited; commit 290a911,
   md5 4a2c83a4…): A's Lemma RS is FALSE as stated (cut-off end gives a fixed tangential error while v → 0); corrected Theorem RS′ proved (s_a = 2g,
   no taper, η = L^{−2}, L ≥ 10¹²); Cor 5.3′: Λ(R) ≤ 26R^{3/2}(log R)^{1/4} for R ≥ 5·10¹¹ (chain uses A's Lemma 5.1 + Prop 5.2, hostile-audited
