@@ -4,3 +4,4 @@ Q3 test: f = -P_n(cos theta), s = (1+delta) theta_{n,1}; eps = ratio(f, B(north,
   n=  50 delta=0.01: s*sqrt(lam) = 2.429, eps = 0.0199, 4 eps = 0.0796, min_x ratio(f, B(x, 2s)) = 0.4923  ->  Q3 FAILS
   n=  50 delta=0.05: s*sqrt(lam) = 2.525, eps = 0.0927, 4 eps = 0.3709, min_x ratio(f, B(x, 2s)) = 0.4985  ->  Q3 FAILS
   n= 200 delta=0.01: s*sqrt(lam) = 2.429, eps = 0.0199, 4 eps = 0.0796, min_x ratio(f, B(x, 2s)) = 0.4922  ->  Q3 FAILS
+  n= 200 delta=0.05: s*sqrt(lam) = 2.525, eps = 0.0927, 4 eps = 0.3710, min_x ratio(f, B(x, 2s)) = 0.4984  ->  Q3 FAILS

@@ -286,3 +286,53 @@ premise"). The paper uses the correct arXiv numbering.
 - the Γ and log-power bounds of Cor 1.2(c), the Lemma 2.8(b) integral, and log(15/x) ≤ 2 log(12/x).
 
 Result: 26/26 PASS. The numerics are evidence only; every item above was also checked by hand.
+
+## Re-review of revision 1
+
+**Verdict: PASS** (2026-12-08). All four required fixes are applied correctly. The two added scope sentences are correct.
+The paper builds cleanly from `main.tex`, and every md5 value matches. No required fix remains.
+
+I read `REVISIONS.md`, `STATUS.md` and the revised `main.tex`/`main.pdf` (commit ac22af1, which equals the working tree). I did
+not open `AUDIT_paper_1.md`.
+
+### Required fixes of this audit
+
+| Fix | Location in revised `main.tex` | Check |
+|---|---|---|
+| M1 | §1.5, l. 136; Remark 7.6(iii), l. 725–729 | **New text.** f_N = Σ_{\|n\|≤N} a_n φ_{2n} = Σ ξ_{2n} a_n e(2nθ), with the note "(in [NNS] the sign at the frequency 2n is written ξ_n)". X_N is the event ξ_{2n} = 1 for all \|n\| ≤ N. **Why it is right.** f_N is now in L²_RF, and f_N = g_N on X_N × T. P(X_N) = 2^{−(2N+1)}, since the indices 2n are 2N + 1 distinct integers. So μ(E_N) ≥ e^{−C′N}, ‖f_N‖² = ∫\|g_N\|², and the ratio are unchanged. **Remark 7.6(iii)** uses only f_N = g_N on X_N × T and μ(X_N × [−s, s]) = 2^{−2N−1}·2s. Both still hold, so the remark remains consistent. ✓ |
+| S1 | §1.3, last sentence, l. 130 | The suggested wording is used verbatim: "the bad subspace for the threshold ½μ(E) cannot in general be taken smaller, and within this scheme a further improvement has to come from a larger gain per step or a cheaper step". This is now consistent with the end of §7 (l. 743) and with Proposition 7.5(c). ✓ |
+| C1 | §1.5 "Tools", l. 138; Remark 3.6, l. 376 | **§1.5.** It cites [TV, Lemma 2.2] and says "for real subspaces". Talagrand's convex-distance inequality is cited as "see [Ta]". "Appear, for example, in" makes no priority claim, and "projection lemma" is gone. **Remark 3.6.** It now reads "For real subspaces, concentration of the norm of such projections around √d (equivalently, of the distance to the orthogonal complement) is proved in [TV, Lemma 2.2] … and in [RV, Corollary 3.1]". The equivalence ‖P_V ξ‖ = dist(ξ, V^⊥) is correct. [TV, Lemma 2.2] with W = V^⊥ gives concentration near √d. Its hypothesis 1 ≤ dim W ≤ n − 4, i.e. d ≥ 4, is harmless in a credit remark. ✓ |
+| P1 | After Lemma 7.3, l. 686 | Now reads "need not be preserved by the step, so the lemma cannot be iterated as it stands". ✓ |
+
+### Other changes
+
+- **Abstract.** "Thus the optimal power κ* in this inequality satisfies 2 ≤ κ* ≤ 4; its exact value remains open." This is
+  correct. The lower bound is the NNS remark quoted in the preceding sentence, and the upper bound is Theorem 1.1.
+  - Note (not a required fix): "this inequality" is the version with random constants, while §1.1 defines κ* through (DI_κ)
+    with b = 0.
+  - b = 0 is admissible, and Theorem 1.1 covers every admissible b. So both optimal powers lie in [2, 4] and both are open, and
+    the sentence is true under either reading.
+- **§1.2.** "The exact value of κ* remains open; see Section 8." This is correct. `\ref{sec:open}` resolves to Section 8
+  ("Open problems").
+- **Nothing else changed.** The diff d5460f6..ac22af1 of `main.tex` consists of exactly these seven edits (14 changed lines).
+  The optional suggestions O1–O5 were not taken. They remain optional and do not affect the verdict.
+
+### Build, hygiene and md5
+
+- **Build.** I ran `pdflatex` three times on a fresh copy in `/tmp/audit2_rev1`.
+  - Each pass exits 0, giving 16 pages and 529,783 bytes.
+  - `main.log` has no LaTeX warnings, no undefined references or citations, and no overfull or underfull boxes. The only grep
+    hit for "warning" is the description line of the `infwarerr` package.
+  - `pdftotext` of the fresh PDF is identical to that of the committed `main.pdf`.
+- **Hygiene.**
+  - PDF Author is "Curated by Paata Ivanisvili", and `\author` and `pdfauthor` are unchanged.
+  - The acknowledgment (l. 760) is unchanged and is still the only company or product name in the paper.
+  - No auxiliary files are left in the folder.
+- **md5.**
+  - `main.tex` c574e09b60128e598950c026fe1cf650 and `main.pdf` 79d41c836bcb14544c94456786dc4ac1 match `STATUS.md`,
+    `REVISIONS.md` and commit ac22af1.
+  - The first-draft values recorded in `STATUS.md` (75375672d5fe631c98704b7c693df767 and cd1cfc0d919a9a687c49dddf1a798265)
+    match commit d5460f6.
+  - `STATUS.md`'s summary of this audit (M1, S1, C1, P1) is accurate.
+
+**Remaining required fixes: none.**

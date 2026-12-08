@@ -123,7 +123,7 @@ Let $f\in\cH_n$, $f\not\equiv0$, $x\in\Sph$, $\vartheta_{n,1}<s\le\pi$ and $\del
 The harmonics of Theorem~\ref{thm:A} are, off a thin half-strip, close to the zonal harmonic $-P_n(\cos\vartheta)\approx-J_0(n\vartheta)$, which is negative on $B(\npole,c/n)$ exactly when $c<\jo$, asymptotically. Proposition~\ref{prop:B} shows that no nonzero spherical harmonic at all can play the role of this negative background on a cap of radius larger than $\vartheta_{n,1}$, and Section~\ref{sec:beyond} shows that the construction indeed fails for every $c>\jo$. Lemma~\ref{lem:C} shows that for caps of radius larger than $2\vartheta_{n,1}$ the condition that the cap be centred at a zero is not a serious restriction. Proposition~\ref{prop:B} also yields an obstruction to sign patterns in which the positivity set is confined to a strip around one diameter (Corollary~\ref{cor:Bp}).
 
 \subsection{Method and relation to earlier work}
-Nazarov, Polterovich and Sodin \cite[\S6]{NPS} first construct harmonic polynomials of degree $N$ in the plane whose positivity set occupies a fraction $O(1/\log N)$ of the unit disc. They use an entire function $E$ that is bounded outside the half-strip $\Pi_+=\{\Re w\ge0,\ |\Im w|\le\pi/2\}$ and close to $\exp(e^w)$ inside it, and take rescaled Taylor polynomials of $E(w+R)-E(R)$. Then they transplant these polynomials to $\Sph$ by replacing each monomial $z^j$ by a spherical harmonic that behaves like $z^j$ near the north pole. For this they need a cap so small that every one of these harmonics is uniformly close to its leading term. Since the coefficients of their polynomials are of size up to $\exp(N^{c'})$, this forces radii of order $\exp(-N^{c'})$ or smaller (Remark~\ref{rem:NPS}). On caps of radius comparable to $1/n$, the harmonics differ from their leading terms by factors of order one, and a termwise comparison is hopeless.
+Nazarov, Polterovich and Sodin \cite[\S6]{NPS} first construct harmonic polynomials of degree $N$ in the plane whose positivity set occupies a fraction $O(1/\log N)$ of the unit disc. They use an entire function $E$ that is bounded outside the half-strip $\Pi_+=\{\Re w\ge0,\ |\Im w|\le\pi/2\}$ and close to $\exp(e^w)$ inside it, and take rescaled Taylor polynomials of $E(w+R)-E(R)$. Then they transplant these polynomials to $\Sph$ by replacing each monomial $z^j$ by a spherical harmonic that behaves like $z^j$ near the north pole. For this they need a cap so small that every one of these harmonics is uniformly close to its leading term. Since the moduli of the coefficients of their polynomials add up to at least $\exp(N^{c'})$ for some $c'>0$, their argument requires radii of order $\exp(-N^{c'})$ or smaller (Remark~\ref{rem:NPS}). On caps of radius comparable to $1/n$, the harmonics differ from their leading terms by factors of order one, and a termwise comparison is hopeless.
 
 We use the same harmonics but estimate them differently. The basis of the argument is an exact formula (Lemma~\ref{lem:integral}): for every polynomial $p$ with $p(0)\in\R$, the transplanted harmonic $T_n[p]$ satisfies
 \[
@@ -181,7 +181,7 @@ Let $J_0(y)=\sum_{k\ge0}(-1)^k(y/2)^{2k}/(k!)^2$ and $I_0(y)=\sum_{k\ge0}(y/2)^{
 \begin{definition}\label{def:T}
 For integers $n\ge1$ and $j\ge0$ let
 \[
-F_{n,j}(x)=F(-n,n+1;1+j;x)=\sum_{k=0}^n\frac{(-n)_k(n+1)_k}{k!\,(1+j)_k}\,x^k ,
+F_{n,j}(\xi)=F(-n,n+1;1+j;\xi)=\sum_{k=0}^n\frac{(-n)_k(n+1)_k}{k!\,(1+j)_k}\,\xi^k ,
 \]
 a polynomial of degree $n$. For a complex polynomial $p(t)=\sum_{j=0}^mp_jt^j$ with $p_0=p(0)\in\R$ define the real function
 \begin{equation}\label{eq:T}
@@ -192,7 +192,7 @@ T_n[p](z)=p_0\,P_n(\cos\vartheta)+2\Re\sum_{j=1}^mp_j\,z^j\,F_{n,j}\Bigl(\frac{|
 By \eqref{eq:stereo2} and \eqref{eq:Pn}, $F_{n,0}(|z|^2/(1+|z|^2))=P_n(\cos\vartheta)$. So $T_n[p]$ is obtained from the harmonic function $2\Re p(z)-p(0)$ by multiplying its $j$-th Fourier mode by $F_{n,j}(|z|^2/(1+|z|^2))$, for every $j\ge0$. The map $T_n$ is $\R$-linear and $T_n[p](0)=p(0)$.
 
 \begin{lemma}\label{lem:closed}
-Let $n\ge1$ and $0\le j\le n$. For $x\in\Sph\setminus\{\spole\}$ with stereographic coordinate $z$,
+Let $n\ge1$ and $0\le j\le n$. At a point $(x_1,x_2,x_3)\in\Sph\setminus\{\spole\}$ with stereographic coordinate $z$,
 \begin{equation}\label{eq:closed}
 z^jF_{n,j}\Bigl(\frac{|z|^2}{1+|z|^2}\Bigr)=\frac{j!\,(n-j)!}{(n+j)!}\,P_n^{(j)}(x_3)\,(x_1+ix_2)^j .
 \end{equation}
@@ -200,13 +200,13 @@ The right side is a smooth function $g$ on $\Sph$ with $\Delta g+\lambda_ng=0$, 
 \end{lemma}
 
 \begin{proof}
-Put $x=|z|^2/(1+|z|^2)=(1-x_3)/2$; by \eqref{eq:stereo2}, $((1-x_3)/(1+x_3))^{1/2}e^{i\varphi}=z$ and $(1-x_3^2)^{1/2}e^{i\varphi}=x_1+ix_2$. For the Ferrers functions $\mathsf P^{\pm j}_n$, the formulas \cite[14.6.1, 14.9.3, 14.3.1]{DLMF} give
+By \eqref{eq:stereo2}, $|z|^2/(1+|z|^2)=(1-x_3)/2$, $((1-x_3)/(1+x_3))^{1/2}e^{i\varphi}=z$ and $(1-x_3^2)^{1/2}e^{i\varphi}=x_1+ix_2$. For the Ferrers functions $\mathsf P^{\pm j}_n$, the formulas \cite[14.6.1, 14.9.3, 14.3.1]{DLMF} give
 \[
 (1-x_3^2)^{j/2}P_n^{(j)}(x_3)=(-1)^j\mathsf P^{j}_n(x_3)=\frac{(n+j)!}{(n-j)!}\,\mathsf P^{-j}_n(x_3)=\frac{(n+j)!}{j!\,(n-j)!}\Bigl(\frac{1-x_3}{1+x_3}\Bigr)^{j/2}F\Bigl(n+1,-n;1+j;\frac{1-x_3}2\Bigr).
 \]
-Multiplying by $e^{ij\varphi}$ and using $F(n+1,-n;1+j;x)=F_{n,j}(x)$ gives \eqref{eq:closed}. The right side of \eqref{eq:closed} is the restriction of a polynomial on $\R^3$, hence smooth on $\Sph$. To verify the eigenvalue equation it suffices to do so on $\Sph\setminus\{\spole\}$ for the left side $U=z^jh(|z|^2)$, $h(s)=F_{n,j}(s/(1+s))$. With $s=|z|^2$ we have $\partial_z\partial_{\bar z}U=z^j\bigl((j+1)h'(s)+sh''(s)\bigr)$. Writing $x=s/(1+s)$ and $F=F_{n,j}$, so that $h'=(1-x)^2F'$, $h''=(1-x)^4F''-2(1-x)^3F'$, $1+s=(1-x)^{-1}$ and $s=x(1-x)^{-1}$, we get
+Multiplying by $e^{ij\varphi}$ and using $F(n+1,-n;1+j;\xi)=F_{n,j}(\xi)$ gives \eqref{eq:closed}. The right side of \eqref{eq:closed} is the restriction of a polynomial on $\R^3$, hence smooth on $\Sph$. To verify the eigenvalue equation it suffices to do so on $\Sph\setminus\{\spole\}$ for the left side $U=z^jh(|z|^2)$, $h(q)=F_{n,j}(q/(1+q))$. With $q=|z|^2$ we have $\partial_z\partial_{\bar z}U=z^j\bigl((j+1)h'(q)+qh''(q)\bigr)$. Writing $\xi=q/(1+q)$ and $F=F_{n,j}$, so that $h'=(1-\xi)^2F'$, $h''=(1-\xi)^4F''-2(1-\xi)^3F'$, $1+q=(1-\xi)^{-1}$ and $q=\xi(1-\xi)^{-1}$, we get
 \[
-\Delta U+\lambda_nU=z^j\bigl[x(1-x)F''(x)+(j+1-2x)F'(x)+n(n+1)F(x)\bigr]=0,
+\Delta U+\lambda_nU=z^j\bigl[\xi(1-\xi)F''(\xi)+(j+1-2\xi)F'(\xi)+n(n+1)F(\xi)\bigr]=0,
 \]
 which is the hypergeometric equation with parameters $(-n,n+1;1+j)$ \cite[15.10.1]{DLMF}. A smooth function $g$ on $\Sph$ with $\Delta g+\lambda_ng=0$ has real and imaginary parts in $\cH_n$, because the eigenspace of $\Delta$ for the eigenvalue $-\lambda_n$ consists of spherical harmonics of degree $n$. The last statement follows from \eqref{eq:T}, \eqref{eq:closed} and the case $j=0$, in which the right side of \eqref{eq:closed} is $P_n(x_3)=P_n(\cos\vartheta)$.
 \end{proof}
@@ -223,19 +223,19 @@ T_n[p](z)=2\Re p(z)-p(0)\,P_n(\cos\vartheta)-2\Re\int_\gamma R_z'(t)\,p(t)\dd t 
 \end{lemma}
 
 \begin{proof}
-The values of $R_z$ at $0$ and $z$ follow from \eqref{eq:stereo2} and $P_n(1)=1$. The integrand is a polynomial in $t$, so by Cauchy's theorem the integral does not depend on $\gamma$, and we may take $\gamma(s)=sz$, $0\le s\le1$. Put $x=|z|^2/(1+|z|^2)$. Since $(1-|z|^2+2s|z|^2)/(1+|z|^2)=1-2x(1-s)$, we have $R_z(sz)=P_n(1-2x(1-s))$, and for every $j\ge0$
+The values of $R_z$ at $0$ and $z$ follow from \eqref{eq:stereo2} and $P_n(1)=1$. The integrand is a polynomial in $t$, so by Cauchy's theorem the integral does not depend on $\gamma$, and we may take $\gamma(s)=sz$, $0\le s\le1$. Put $\xi=|z|^2/(1+|z|^2)$. Since $(1-|z|^2+2s|z|^2)/(1+|z|^2)=1-2\xi(1-s)$, we have $R_z(sz)=P_n(1-2\xi(1-s))$, and for every $j\ge0$
 \[
-\int_\gamma R_z'(t)\,t^j\dd t=z^j\int_0^1\frac{d}{ds}\bigl[P_n(1-2x(1-s))\bigr]s^j\dd s .
+\int_\gamma R_z'(t)\,t^j\dd t=z^j\int_0^1\frac{d}{ds}\bigl[P_n(1-2\xi(1-s))\bigr]s^j\dd s .
 \]
-For $j=0$ this equals $1-P_n(1-2x)=1-P_n(\cos\vartheta)$. For $j\ge1$ we integrate by parts and use \eqref{eq:Pn} and $j\int_0^1(1-s)^ks^{j-1}\dd s=j!\,k!/(j+k)!=k!/(1+j)_k$:
+For $j=0$ this equals $1-P_n(1-2\xi)=1-P_n(\cos\vartheta)$. For $j\ge1$ we integrate by parts and use \eqref{eq:Pn} and $j\int_0^1(1-s)^ks^{j-1}\dd s=j!\,k!/(j+k)!=k!/(1+j)_k$:
 \[
-\int_0^1\frac{d}{ds}\bigl[P_n(1-2x(1-s))\bigr]s^j\dd s=1-j\int_0^1P_n(1-2x(1-s))\,s^{j-1}\dd s=1-\sum_{k=0}^n\frac{(-n)_k(n+1)_k}{k!\,(1+j)_k}x^k=1-F_{n,j}(x).
+\int_0^1\frac{d}{ds}\bigl[P_n(1-2\xi(1-s))\bigr]s^j\dd s=1-j\int_0^1P_n(1-2\xi(1-s))\,s^{j-1}\dd s=1-\sum_{k=0}^n\frac{(-n)_k(n+1)_k}{k!\,(1+j)_k}\xi^k=1-F_{n,j}(\xi).
 \]
 Hence, for $p(t)=\sum_jp_jt^j$,
-\[
-2\Re\int_\gamma R_z'(t)p(t)\dd t=2p_0\bigl(1-P_n(\cos\vartheta)\bigr)+2\Re\sum_{j\ge1}p_jz^j-2\Re\sum_{j\ge1}p_jz^jF_{n,j}(x)
-=2\Re p(z)-p_0P_n(\cos\vartheta)-T_n[p](z),
-\]
+\begin{align*}
+2\Re\int_\gamma R_z'(t)p(t)\dd t&=2p_0\bigl(1-P_n(\cos\vartheta)\bigr)+2\Re\sum_{j\ge1}p_jz^j-2\Re\sum_{j\ge1}p_jz^jF_{n,j}(\xi)\\
+&=2\Re p(z)-p_0P_n(\cos\vartheta)-T_n[p](z),
+\end{align*}
 which is \eqref{eq:integral}.
 \end{proof}
 
@@ -278,9 +278,10 @@ There are an entire function $E$ and a constant $c_4\ge1$ such that $|E(w)|\le c
 In \cite[\S6.1]{NPS}, $E=\chi\exp(e^w)-v$, where $\chi$ is a smooth cut-off function with bounded $\bar\partial\chi$ that equals $1$ on $\{\Re w>0,\ |\Im w|\le2\pi/3\}$ and vanishes outside $\{\Re w>-1,\ |\Im w|\le4\pi/3\}$, and $v$ is the Cauchy transform of $\exp(e^w)\,\bar\partial\chi$. The function $v$ is bounded because $|\exp(e^w)|=\exp(e^{\Re w}\cos\Im w)$ decays very rapidly on the support of $\bar\partial\chi$. Increasing $c_4$ if necessary, we may assume $c_4\ge1$.
 
 For $R\ge1$ define the entire function $F_R$, the number $\kappa_R$ and the function $b_R\ge0$ by
-\[
-F_R(\zeta)=1+e^{-e^R}\bigl(E(\zeta+R)-E(R)\bigr),\qquad \kappa_R=2c_4e^{-e^R},\qquad b_R(\zeta)=\mathbf 1[\zeta+R\in\Pi_+]\,\exp\bigl(e^R(e^{\Re\zeta}\cos\Im\zeta-1)\bigr).
-\]
+\begin{gather*}
+F_R(\zeta)=1+e^{-e^R}\bigl(E(\zeta+R)-E(R)\bigr),\qquad \kappa_R=2c_4e^{-e^R},\\
+b_R(\zeta)=\mathbf 1[\zeta+R\in\Pi_+]\,\exp\bigl(e^R(e^{\Re\zeta}\cos\Im\zeta-1)\bigr).
+\end{gather*}
 Then $F_R(0)=1$.
 
 \begin{lemma}\label{lem:FR}
@@ -292,7 +293,10 @@ Write $F_R(\zeta)=e^{-e^R}E(\zeta+R)+e^{-e^R}\bigl(e^{e^R}-E(R)\bigr)$. Since $R
 \end{proof}
 
 \begin{lemma}[Taylor coefficients]\label{lem:taylor}
-Write $F_R(\zeta)=\sum_{j\ge0}\phi_j\zeta^j$. There is $j_0(R)$ such that $|\phi_j|\le3\bigl(27/(16\log j)\bigr)^j$ for all $j\ge j_0(R)$.
+Write $F_R(\zeta)=\sum_{j\ge0}\phi_j\zeta^j$. There is $j_0(R)$ such that
+\[
+|\phi_j|\le3\Bigl(\frac{27}{16\log j}\Bigr)^j\qquad\text{for all }j\ge j_0(R).
+\]
 \end{lemma}
 
 \begin{proof}
@@ -412,7 +416,7 @@ In \eqref{eq:master}, the constant term $\frac12$ of $h$, that is, the constant 
 \end{remark}
 
 \begin{remark}[size of $u_n$; heuristic, not used]\label{rem:size}
-The following is a heuristic and is not proved here. Inside the rescaled half-strip, $|F_R(\zeta)|$ is of size about $\exp(e^{R+\Re\zeta})$, so by \eqref{eq:master} the maximum of $|u_n|$ on $B(\npole,c/n)$ should be of size about $\exp(e^Rn^{1/8})$ when $\rho=\frac18\log n$, whereas $|u_n|\le2$ at the points of $B(\npole,c/n)$ covered by Proposition~\ref{prop:sign} (by \eqref{eq:step1}, \eqref{eq:step3} and $|P_n|\le1$). The function $u_n$ is therefore the small remainder of a huge cancellation outside the half-strip. In the numerical experiments of Appendix~\ref{app:numerics} the cancellation is by a factor of about $10^{21}$ to $10^{37}$.
+The following is a heuristic and is not proved here. Inside the rescaled half-strip, $|F_R(\zeta)|$ is of size about $\exp(e^{R+\Re\zeta})$, so by \eqref{eq:master} the maximum of $|u_n|$ on $B(\npole,c/n)$ should be of size about $\exp(e^Rn^{1/8})$ when $\rho=\frac18\log n$, whereas $|u_n|\le2$ at the points of $B(\npole,c/n)$ covered by Proposition~\ref{prop:sign} (by Step~1 of its proof, \eqref{eq:step3} and $|P_n|\le1$). The function $u_n$ is therefore the small remainder of a huge cancellation outside the half-strip. In the numerical experiments of Appendix~\ref{app:numerics} the cancellation is by a factor of about $10^{21}$ to $10^{37}$.
 \end{remark}
 
 \section{The per-radius version}\label{sec:perradius}
@@ -441,11 +445,197 @@ Let $u\in\cH_n$, $u\not\equiv0$, $u(\npole)=0$. Then $\ratio(u,B(\npole,r))\to\f
 
 \begin{proof}
 The function $u$ is real-analytic and not identically zero, so in the coordinate $z$ we have $u(z)=P(z)+O(|z|^{k+1})$ as $z\to0$, where $P\not\equiv0$ is a real homogeneous polynomial of degree $k\ge1$ in $(\Re z,\Im z)$. Comparing the homogeneous terms of degree $k-2$ in $(1+|z|^2)^2\partial_z\partial_{\bar z}u=-\lambda_nu$ gives $\partial_z\partial_{\bar z}P=0$, so $P(z)=\Re(\alpha z^k)$ with $\alpha\ne0$. Let $\delta=\tan(r/2)$. For $|w|\le1$ we have $u(\delta w)=\delta^k\bigl(\Re(\alpha w^k)+O(\delta)\bigr)$, so $\mathbf 1[u(\delta w)>0]\to\mathbf 1[\Re(\alpha w^k)>0]$ as $\delta\to0$ for every $w$ off the $2k$ rays where $\Re(\alpha w^k)=0$. By dominated convergence,
-\[
-\frac{\Area(\{u>0\}\cap B(\npole,r))}{\Area B(\npole,r)}=\frac{1+\delta^2}{4\pi}\int_{|w|\le1}\mathbf 1[u(\delta w)>0]\,\frac{4\dd m(w)}{(1+\delta^2|w|^2)^2}\longrightarrow\frac1\pi\,m\bigl(\{|w|\le1:\Re(\alpha w^k)>0\}\bigr)=\frac12 .\qedhere
-\]
+\begin{align*}
+\frac{\Area(\{u>0\}\cap B(\npole,r))}{\Area B(\npole,r)}&=\frac{1+\delta^2}{4\pi}\int_{|w|\le1}\mathbf 1[u(\delta w)>0]\,\frac{4\dd m(w)}{(1+\delta^2|w|^2)^2}\\
+&\longrightarrow\frac1\pi\,m\bigl(\{|w|\le1:\Re(\alpha w^k)>0\}\bigr)=\frac12 .\qedhere
+\end{align*}
 \end{proof}
 
-%%% CONTINUE-HERE %%%
+\section{Sign-definite caps and the centring lemma}\label{sec:propB}
+
+\begin{proof}[Proof of Proposition~\ref{prop:B}]
+(i) The second statement holds because $P_n(\cos\vartheta)\ge0$ for $0\le\vartheta\le\vartheta_{n,1}$. For the first, suppose that $f\in\cH_n$, $f\not\equiv0$, and $f\le0$ on $B(x,s)$ with $s>\vartheta_{n,1}$; after a rotation, $x=\npole$. On the open cap $U=\{y:d(\npole,y)<s\}$ we have $\Delta f=-\lambda_nf\ge0$, so $f$ is subharmonic and nonpositive there. If $f$ vanished at a point of $U$, the strong maximum principle would give $f\equiv0$ on $U$, and then $f\equiv0$ on $\Sph$ because $f$ is real-analytic. Hence $f<0$ on $U$, and in particular on the closure of $\Omega=\{y:d(\npole,y)<\vartheta_{n,1}\}$. Let $Z(y)=P_n(\langle\npole,y\rangle)=P_n(\cos\vartheta)$. Then $\Delta Z+\lambda_nZ=0$, $Z=0$ on $\partial\Omega$, and the outward normal derivative of $Z$ on $\partial\Omega$ is $\partial_\nu Z=-\sin\vartheta_{n,1}\,P_n'(\cos\vartheta_{n,1})<0$. Green's second identity on $\Omega$ gives
+\[
+0=\int_\Omega(Z\Delta f-f\Delta Z)\dd A=\int_{\partial\Omega}(Z\,\partial_\nu f-f\,\partial_\nu Z)\dd s=-\int_{\partial\Omega}f\,\partial_\nu Z\dd s<0,
+\]
+because $f<0$ and $\partial_\nu Z<0$ on $\partial\Omega$. This contradiction proves (i).
+
+(ii) Let $v(\vartheta)=(\sin\vartheta)^{1/2}P_n(\cos\vartheta)$ and $w(\vartheta)=\vartheta^{1/2}J_0((n+\frac12)\vartheta)$. Legendre's equation $Z''+\cot\vartheta\,Z'+\lambda_nZ=0$ for $Z(\vartheta)=P_n(\cos\vartheta)$ and Bessel's equation give, on $(0,\pi)$,
+\[
+v''+\Bigl(\bigl(n+\tfrac12\bigr)^2+\frac1{4\sin^2\vartheta}\Bigr)v=0,\qquad w''+\Bigl(\bigl(n+\tfrac12\bigr)^2+\frac1{4\vartheta^2}\Bigr)w=0 .
+\]
+Let $\vartheta_*=\jo/(n+\frac12)$, the first positive zero of $w$; note $\vartheta_*<\pi$. Suppose that $v>0$ on $(0,\vartheta_*)$. The Wronskian $W=v'w-vw'$ satisfies $W'=-\bigl(\frac1{4\sin^2\vartheta}-\frac1{4\vartheta^2}\bigr)vw<0$ on $(0,\vartheta_*)$, and $W(\vartheta)\to0$ as $\vartheta\to0$, because $v$ and $w$ are both of the form $\vartheta^{1/2}(1+O(\vartheta^2))$ with real-analytic factors. Hence $W(\vartheta_*)<0$. On the other hand $W(\vartheta_*)=-v(\vartheta_*)w'(\vartheta_*)\ge0$, because $v(\vartheta_*)\ge0$ and $w'(\vartheta_*)=-\vartheta_*^{1/2}(n+\frac12)J_1(\jo)<0$. This contradiction shows that $v$, and hence $P_n(\cos\vartheta)$, vanishes somewhere in $(0,\vartheta_*)$, so $\vartheta_{n,1}<\vartheta_*$. Finally, $(n+\frac12)^2=\lambda_n+\frac14>\lambda_n$.
+\end{proof}
+
+Bounds of this kind for the zeros of Legendre polynomials are classical; we included the short proof for completeness. Proposition~\ref{prop:B} implies that a positivity set confined to a neighbourhood of one diameter is impossible on caps that are large compared with the wavelength.
+
+\begin{corL}{B$'$}\label{cor:Bp}
+Let $f\in\cH_n$, $x\in\Sph$, $0<r\le\pi/2$ and $w\ge0$. Let $\ell$ be a diameter of $B(x,r)$, that is, the arc of length $2r$, centred at $x$, of a great circle $C$ through $x$, and let $S=\{y\in\Sph:d(y,\ell)<w/2\}$. If $\{f>0\}\cap B(x,r)\subset S$ and $\frac12(r-\frac w2)>\vartheta_{n,1}$, then $f\equiv0$. In particular, $f\equiv0$ if $\{f>0\}\cap B(x,r)\subset S$, $w\le r$ and $r\ge4\jo/(n+\frac12)$.
+\end{corL}
+
+\begin{proof}
+Put $d_0=\frac12(r+\frac w2)$ and $s=\frac12(r-\frac w2)>\vartheta_{n,1}$, and let $y_0$ be the point at distance $d_0$ from $x$ on one of the two half great circles that start at $x$ perpendicularly to $C$. Since $s>0$ we have $w/2<r$, so $d_0<r\le\pi/2$, and therefore the distance from $y_0$ to $C$ equals $d_0$. For $y\in B(y_0,s)$ we get $d(x,y)\le d_0+s=r$ and $d(y,\ell)\ge d(y,C)\ge d_0-s=w/2$, so $y\in B(x,r)\setminus S$. Hence $f\le0$ on $B(y_0,s)$, and Proposition~\ref{prop:B}(i) gives $f\equiv0$. For the last statement note that $\frac12(r-\frac w2)\ge\frac r4\ge\jo/(n+\frac12)>\vartheta_{n,1}$ by Proposition~\ref{prop:B}(ii).
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:C}]
+By Proposition~\ref{prop:B}(i), applied to $f$ and to $-f$, the function $f$ takes both signs in $B(x,s)$. Since $B(x,s)$ is connected, $f(y)=0$ for some $y\in B(x,s)$. By the triangle inequality $B(y,s)\subset B(x,2s)$, so
+\[
+\ratio\bigl(f,B(y,s)\bigr)\le\frac{\Area(\{f>0\}\cap B(x,2s))}{\Area B(y,s)}\le\delta\,\frac{\Area B(x,2s)}{\Area B(y,s)} .
+\]
+If $2s\le\pi$, the last quotient equals $\sin^2s/\sin^2(s/2)=4\cos^2(s/2)\le4$ by \eqref{eq:caparea}. If $2s>\pi$, then $B(x,2s)=\Sph$ and the quotient equals $1/\sin^2(s/2)<2$.
+\end{proof}
+
+\begin{remark}\label{rem:centring}
+Since $\vartheta_{n,1}<\jo/(n+\frac12)$, Lemma~\ref{lem:C} applies to every $s\ge\jo/(n+\frac12)$. Thus for caps of radius at least $2\jo/(n+\frac12)$, a cap on which $f$ has positivity ratio at most $\delta$ yields a cap of half the radius, centred at a zero of $f$, with ratio at most $4\delta$. For caps of radius at most $\vartheta_{n,1}$ the requirement that the centre be a zero is essential, since $-P_n(\langle x,\cdot\rangle)$ has no positivity set in $B(x,\vartheta_{n,1})$ at all.
+\end{remark}
+
+\section{What happens beyond \texorpdfstring{$\jo$}{j01}}\label{sec:beyond}
+
+We first record what we can prove about the range $c\ge\jo$, and then, separately, some heuristics.
+
+\subsection{The construction fails for \texorpdfstring{$c>\jo$}{c > j01}}
+In Section~\ref{sec:proofA} the parameters $a$ and $R$ were tied to $\mu=J_0(c)$. For $c>\jo$ we let $a\ge1$ be a free parameter, choose $R\ge1$ satisfying (R2), and define $F_R$, $H$, $f$, $f_n$ and $u$ by the same formulas, with $r=c/n$ and $\eps_n=\tan(c/(2n))$.
+
+\begin{proposition}\label{prop:fail}
+Let $c>\jo$ and $\jo<y_1<y_2<\min\{c,j_{0,2}\}$. There are $a_1\ge1$ and, for every $a\ge a_1$, a number $R_1(a)\ge1$ with the following property. Let $a\ge a_1$ and $R\ge R_1(a)$, let $\rho_n$ satisfy $1<\rho_n\le\frac12\log n$ and $\rho_n\to\infty$, and let $u_n$ be the function \eqref{eq:construction} built with $r=c/n$ and $\rho=\rho_n$. Then, for all large $n$, $u_n(z)>0$ at every point $z$ of the annulus $\{y_1/n\le\vartheta\le y_2/n\}$ with $\rho_nz/\eps_n\notin H$, and
+\[
+\liminf_{n\to\infty}\ratio\bigl(u_n,B(\npole,c/n)\bigr)\ge\frac{y_2^2-y_1^2}{c^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $m_0=\min_{[y_1,y_2]}(-J_0)>0$ and $A=I_0(2c)$. Steps 1--3 of the proof of Proposition~\ref{prop:sign} did not use (R1), (R3), (N3), (N4) or the sign of $J_0(c)$; they used (R2), the conditions $n\ge j_0(R)$ and $\lambda_n\eps_n^2\le c^2/2$, which hold for large $n$, and $1<\rho\le\frac12\log n$. They show that for large $n$ and every $z$ with $|z|\le\eps_n$ and $\rho_nz/\eps_n\notin H$,
+\[
+|u_n(z)+P_n(\cos\vartheta)|\le\kappa_R+2e^{-a}+\frac{c^2A}2\Bigl((1+\pi)\kappa_R+5e^{-R/2}+e^{-e^R/2}\Bigr)+\bigl(2+c^2A(1+\pi)\bigr)\tau_n .
+\]
+Choose $a_1\ge1$ with $2e^{-a_1}\le m_0/8$ and, for $a\ge a_1$, choose $R_1(a)$ such that (R2) holds and $\kappa_R+\frac{c^2A}2((1+\pi)\kappa_R+5e^{-R/2}+e^{-e^R/2})\le m_0/8$ for $R\ge R_1(a)$. Then the right side is less than $m_0/2$ for large $n$. By \eqref{eq:MH}, $-P_n(\cos(y/n))\ge3m_0/4$ for $y\in[y_1,y_2]$ and large $n$, so $u_n(z)>m_0/4$ at the points in question. By the proof of Corollary~\ref{cor:area}, the set of $z\in B(\npole,c/n)$ with $\rho_nz/\eps_n\in H$ has relative area at most $(1+\eps_n^2)(\rho_n+1)/\rho_n^2\to0$, while the annulus has relative area $(\cos(y_1/n)-\cos(y_2/n))/(1-\cos(c/n))\to(y_2^2-y_1^2)/c^2$.
+\end{proof}
+
+Thus the threshold $\jo$ is sharp for the construction of Section~\ref{sec:proofA}. The numerical experiments of Appendix~\ref{app:numerics} show the transition near $c=\jo$ already for $n=480$.
+
+\subsection{Obstructions for all spherical harmonics}
+Proposition~\ref{prop:B}, Corollary~\ref{cor:Bp} and Lemma~\ref{lem:C} apply to every spherical harmonic. By Proposition~\ref{prop:B}, the positivity set of a nonzero $f\in\cH_n$ meets every cap of radius larger than $\vartheta_{n,1}$, where $n\vartheta_{n,1}<\jo$; so on a cap of radius $K/n$ with $K$ large it must reach every part of the cap at the scale of the wavelength. By Corollary~\ref{cor:Bp}, it cannot be confined to a strip of width at most $r$ around one diameter of a cap of radius $r\ge4\jo/(n+\frac12)$. The next proposition makes precise a further constraint: a ``smooth background plus thin exceptional set'' structure with a background solving the limit equation $\Delta b+b=0$ is impossible beyond $\jo$, unless the background vanishes.
+
+For $K>0$ and $n>K/\pi$ let $\Psi_n(y)=\exp_{\npole}(y/n)$ for $y$ in the disc $B_K=\{y\in\R^2:|y|<K\}$, where $\exp_{\npole}$ is the exponential map of $\Sph$ at $\npole$ and the tangent plane at $\npole$ is identified with $\R^2$. Thus $\Psi_n$ is a diffeomorphism of $B_K$ onto the open cap of radius $K/n$ about $\npole$.
+
+\begin{proposition}\label{prop:limit}
+Let $K>\jo$, and let $V\subset B_K$ be relatively closed with Lebesgue measure zero. Let $\mathcal N$ be an infinite set of degrees, and for $n\in\mathcal N$ let $f_n\in\cH_n$ and $M_n>0$. Put $F_n=M_n^{-1}f_n\circ\Psi_n$ on $B_K$. Suppose that the Lebesgue measure of $\{y\in B_K:F_n(y)>0\}$ tends to $0$ as $n\to\infty$ in $\mathcal N$, and that $F_n\to b$ locally uniformly on $B_K\setminus V$, where $b\in C^2(B_K)$ satisfies $\Delta b+b=0$ on $B_K$. Then $b\equiv0$.
+\end{proposition}
+
+\begin{proof}
+If $b(y_0)>0$ for some $y_0\in B_K\setminus V$, then $F_n>b(y_0)/2$ on a fixed disc around $y_0$ for all large $n\in\mathcal N$, which contradicts the hypothesis. So $b\le0$ on $B_K\setminus V$, and hence on $B_K$, because $V$ has empty interior. Suppose that $b\not\equiv0$. Since $\Delta b=-b\ge0$, the strong maximum principle gives $b<0$ on $B_K$. Let $\Omega=\{|y|<\jo\}$, whose closure lies in $B_K$, and $Z(y)=J_0(|y|)$. Then $\Delta Z+Z=0$, $Z=0$ on $\partial\Omega$ and $\partial_\nu Z=-J_1(\jo)<0$ on $\partial\Omega$. As in the proof of Proposition~\ref{prop:B}(i), Green's identity gives $0=\int_\Omega(Z\Delta b-b\Delta Z)\dd m=-\int_{\partial\Omega}b\,\partial_\nu Z\dd s<0$, a contradiction.
+\end{proof}
+
+The construction of Section~\ref{sec:proofA} has this structure approximately: off the rescaled half-strip, $u_n$ equals $-P_n(\cos\vartheta)$ up to errors that are small when $R$ is large (Proposition~\ref{prop:sign} and the proof of Proposition~\ref{prop:fail}), and $-P_n(\cos(|y|/n))\to-J_0(|y|)$, a solution of $\Delta b+b=0$ on $\R^2$. For $K>\jo$, Proposition~\ref{prop:limit} excludes such a structure with a nonzero limit $b$ that extends to a solution of $\Delta b+b=0$ across the exceptional set $V$. It does not say that a nonzero limit must fail to be smooth across $V$: the conclusion $b\equiv0$ is allowed by the statement, for instance when $M_n$ is the maximum of $|f_n|$ on the cap, this maximum is attained near $V$, and $f_n$ is much smaller elsewhere. Nor does Proposition~\ref{prop:limit} say anything about harmonics whose rescalings have no limit off a null set.
+
+\subsection{Heuristics}
+Nothing in this subsection is proved. Proposition~\ref{prop:limit} suggests that an example on a cap of radius $K/n$ with $K>\jo$ should look, after rescaling, like a negative background that solves $\Delta b+b=0$ off a few thin veins and has a jump of its normal derivative across them, compensated on the veins by a function that is large and positive there. For one radial vein, a natural background is $b(y)=-J_{1/2}(|y|)\sin(\varphi/2)$, $0<\varphi<2\pi$, the Dirichlet ground state of the slit disc; it is negative off the slit for $|y|<\pi$. This suggests that one vein might suffice for every $K<\pi$. For a star of $m$ equally spaced radial veins, the sector ground states suggest the range $K<j_{m/2,1}$, where $j_{m/2,1}$ is the first positive zero of $J_{m/2}$; since each vein costs an area fraction of order $1/\log n$, this would give ratios of order $m/\log n$, which is useful for each fixed $K$ but not for $K\to\infty$. A construction along these lines would require entire functions of the type of $F_R$ that approximate, outside a half-strip around the vein, a function that is holomorphic in the slit disc and has a square-root singularity at the inner end of the vein, instead of the constant $1$; we have not been able to construct them. For radii much larger than the wavelength, Proposition~\ref{prop:B} forces the positivity set to meet every cap of radius $\vartheta_{n,1}$, and superpositions of rotated copies of the harmonics of Theorem~\ref{thm:A} do not obviously work, because each copy is very large away from its own cap (Remark~\ref{rem:size}). We have no candidate construction in that regime.
+
+\section{Open questions}\label{sec:open}
+
+Our answer to the question of \cite[\S7.2]{NPS} is partial. Question~(b) is answered affirmatively, with caps of radius $c/n$ for every $c\in(0,\jo)$, but Question~(a), the optimal rate of decay of the radii, remains open. We list the problems that we consider most natural.
+
+\begin{problem}[radii $c\lambda^{-1/2}$ with $c\ge\jo$]\label{prob:K}
+Is there $K\ge\jo$, together with $C(K)<\infty$, such that for infinitely many $n$ there are $f_n\in\cH_n$, $f_n\not\equiv0$, and zeros $x_n$ of $f_n$ with $\ratio(f_n,B(x_n,K/n))\le C(K)/\log n$? Is this true for every $K<\pi$, or for every $K$?
+\end{problem}
+
+By Lemma~\ref{lem:C}, which applies because $K/n>\vartheta_{n,1}$ for $K\ge\jo$, it suffices to find caps of radius $2K/n$, not necessarily centred at zeros, with ratio at most $C(K)/(4\log n)$. By Proposition~\ref{prop:fail} the construction of Section~\ref{sec:proofA} does not give this.
+
+\begin{problem}[radii much larger than the wavelength]\label{prob:large}
+Is there $C<\infty$ such that, for some radii $r_n$ with $nr_n\to\infty$ and for infinitely many $n$, there are $f_n\in\cH_n$, $f_n\not\equiv0$, and zeros $x_n$ of $f_n$ with $\ratio(f_n,B(x_n,r_n))\le C/\log n$? Is $r_n=n^{-\gamma}$ possible for some $\gamma<1$?
+\end{problem}
+
+\begin{problem}[a matching lower bound at the wavelength scale]\label{prob:lower}
+Given $c>0$, is there $a(c)>0$ such that $\ratio(f,B(x,c/n))\ge a(c)/\log n$ for all large $n$, every $f\in\cH_n$ with $f\not\equiv0$, and every zero $x$ of $f$?
+\end{problem}
+
+By Theorem~\ref{thm:Ap}, such a bound would be sharp up to the constant. The footnote of \cite{NPS} quoted in the introduction gives the bound $a/\log\lambda$ for radii below $(\lambda\log\log\lambda)^{-1/2}$, which is smaller than the wavelength by the factor $(\log\log\lambda)^{-1/2}$; for general discs \cite[Theorem~1.4]{NPS} has the extra factor $(\log\log\lambda)^{-1/2}$, and \cite[\S7.1]{NPS} relates its removal to the regularity of a quasiconformal change of variables.
+
+\appendix
+\section{Numerical evidence}\label{app:numerics}
+
+The computations below are evidence only; no statement of this paper depends on them. The scripts and their outputs are in the directory \texttt{code/} next to this file. They are single-threaded and use \texttt{mpmath}, \texttt{python-flint} (ball arithmetic), \texttt{numpy}, \texttt{scipy} and \texttt{sympy}.
+
+\subsection*{Identities and inequalities}
+(a) Lemma~\ref{lem:closed}: \texttt{independent\_checks.py lemma21} verifies symbolically, for six pairs $(n,j)$, that $|x|^{n-j}P_n^{(j)}(x_3/|x|)(x_1+ix_2)^j$ is a harmonic polynomial on $\R^3$, homogeneous of degree $n$, and compares \eqref{eq:closed} at $96$ points with $n\le40$ and $\vartheta\le\pi-0.05$; the largest relative discrepancy is $9\times10^{-59}$. \texttt{check\_transmutation.py} compares $T_n[at^j]$ with the Ferrers function expression and checks the eigenvalue equation by finite differences (relative residual at most $10^{-13}$).
+(b) Lemma~\ref{lem:integral}: \texttt{independent\_checks.py lemma22} evaluates both sides of \eqref{eq:integral} for random polynomials of full degree $n\in\{3,10,25,40\}$ with coefficients up to $10^6$, along straight and deformed paths; the largest discrepancy, divided by $\sum_j|p_j|(1+|z|)^n$, is $4\times10^{-43}$.
+(c) Lemma~\ref{lem:kernel}: \texttt{lemma23} maximizes $|P_n'(1+w)|/((\lambda_n/2)I_0(2\sqrt{\lambda_n|w|/2}))$ over a grid of complex $w$ for $n\le300$; the ratio stays below $1$ and approaches $1$ only as $w\to0$. The consequence $|R_z'(t)|\le\lambda_n\eps\,I_0(2\sqrt{2\lambda_n}\,\eps)$ for $|t|\le|z|\le\eps=\tan(c/(2n))$ holds on random samples with ratio at most $0.873$.
+(d) Property (P3): \texttt{p3} computes $\int_\Gamma b_R|d\zeta|$ for many endpoints $\zeta_1\notin H$, with $R\in[0,8]$ and $\rho\in\{2,10,50\}$; its ratio to $5e^{-R/2}+\rho e^{-e^R/2}$ is at most $0.26$.
+(e) Formula \eqref{eq:master}: \texttt{terms} evaluates its three terms, with the path integral along the contour of Step~2, at eight points for $n=400$ (with the surrogate described below); their sum agrees with the directly computed $u$ to within $4\times10^{-45}$.
+
+\subsection*{The sign pattern}
+The function $E$ of Lemma~\ref{lem:E} is not explicit, so we replaced $F_R$ by the surrogate $F(\zeta)=\exp(e^R(e^\zeta-1))$. It satisfies $F(0)=1$ and, on the strip $|\Im\zeta|<3\pi/2$, the bound of Lemma~\ref{lem:FR} with $\kappa_R$ replaced by $e^{1-e^R}$; the discs $|\zeta|\le\rho$ used below lie in this strip. We took $R=1.5$, $a=3$ and a fixed $\rho$, truncated the Taylor series of $F$ at a degree $N\le n$ beyond which the tail on $|\zeta|\le\rho$ is negligible, and evaluated $u=T_n[\frac12(F_N(\rho\,\cdot/\eps)-1)]$, $\eps=\tan(c/(2n))$, directly from Definition~\ref{def:T}, on a polar midpoint grid of $B(\npole,c/n)$ ($24\times240$ points for $n=480$, computed by \texttt{demo\_sign\_pattern.py} with $70$ digits; $20\times180$ points for $n=600$ and $n=1000$, computed by \texttt{independent\_checks.py sign} in ball arithmetic, which certified the sign of $u$ at every grid point). Table~\ref{tab:sign} lists the maximum of $u$ over the grid points with $\rho z/\eps\notin H$, the area fraction of $\{u>0\}$, and the area fraction of the rescaled half-strip.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrrr}
+$n$ & $\rho$ & $N$ & $c$ & $J_0(c)$ & $\max u$ off $H$ & fraction $\{u>0\}$ & fraction $H$\\
+\hline
+480 & 2.5 & 470 & 0.50 & $0.938$ & $-0.887$ & 0.1257 & 0.4788\\
+480 & 2.5 & 470 & 1.00 & $0.765$ & $-0.756$ & 0.1257 & 0.4788\\
+480 & 2.5 & 470 & 1.50 & $0.512$ & $-0.493$ & 0.1274 & 0.4788\\
+480 & 2.5 & 470 & 2.00 & $0.224$ & $-0.196$ & 0.1295 & 0.4788\\
+480 & 2.5 & 470 & 2.30 & $0.056$ & $-0.024$ & 0.1315 & 0.4788\\
+480 & 2.5 & 470 & 2.70 & $-0.142$ & $+0.176$ & 0.2716 & 0.4788\\
+480 & 2.5 & 470 & 3.20 & $-0.320$ & $+0.350$ & 0.4603 & 0.4788\\
+\hline
+600 & 2.5 & 504 & 1.00 & $0.765$ & $-0.758$ & 0.1259 & 0.4811\\
+600 & 2.5 & 504 & 2.30 & $0.056$ & $-0.029$ & 0.1325 & 0.4811\\
+600 & 2.5 & 504 & 2.50 & $-0.048$ & $+0.076$ & 0.1778 & 0.4811\\
+600 & 2.5 & 504 & 2.70 & $-0.142$ & $+0.171$ & 0.2743 & 0.4811\\
+\hline
+1000 & 3.0 & 921 & 1.00 & $0.765$ & $-0.759$ & 0.1135 & 0.3919\\
+1000 & 3.0 & 921 & 2.00 & $0.224$ & $-0.206$ & 0.1155 & 0.3919\\
+1000 & 3.0 & 921 & 2.35 & $0.029$ & $-0.008$ & 0.1171 & 0.3919\\
+1000 & 3.0 & 921 & 2.45 & $-0.023$ & $+0.044$ & 0.1481 & 0.3919\\
+\end{tabular}
+\medskip
+\caption{The surrogate construction on $B(\npole,c/n)$ (evidence only).}\label{tab:sign}
+\end{table}
+
+For $c<\jo$ the maximum of $u$ off the half-strip is negative and close to $-J_0(c)$, the maximum of $-P_n(\cos\vartheta)$ on the cap, as \eqref{eq:master} predicts, although the surrogate reaches about $6\times10^{21}$ ($\rho=2.5$) and $10^{37}$ ($\rho=3$) on $|\zeta|\le\rho$. For $c>\jo$ the function $u$ is positive at some grid points off the half-strip, and the positivity fraction grows; the transition lies between $c=2.30$ and $c=2.50$ for $n=600$ and between $c=2.35$ and $c=2.45$ for $n=1000$, consistent with $\jo\approx2.405$. The parameters are far from the regime of the proofs: (R3) alone requires $R>16$ for $c=2$, and $\rho$ is fixed rather than of order $\log n$. Consequently the half-strip occupies $39$ to $48$ per cent of the cap, and these experiments do not test the constants $17$ and $3$; they test only the sign mechanism of Proposition~\ref{prop:sign} and its failure beyond $\jo$.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{DLMF}
+
+\bibitem[Ba1]{Ba1}
+K.~W.~Bauer, \emph{\"Uber eine der Differentialgleichung $(1\pm z\bar z)^2w_{z\bar z}\pm n(n+1)w=0$ zugeordnete Funktionentheorie}, Bonner Math. Schriften 23, Universit\"at Bonn, Bonn, 1965.
+
+\bibitem[Ba2]{Ba2}
+K.~W.~Bauer, \emph{\"Uber die L\"osungen der elliptischen Differentialgleichung $(1\pm z\bar z)^2w_{z\bar z}+\lambda w=0$. {I}, {II}}, J. Reine Angew. Math. \textbf{221} (1966), 48--84 and 176--196.
+
+\bibitem[BP]{BP}
+K.~W.~Bauer and E.~Peschl, \emph{Ein allgemeiner Entwicklungssatz f\"ur die L\"osungen der Differentialgleichung $(1+\epsilon z\bar z)^2w_{z\bar z}+\epsilon n(n+1)w=0$ in der N\"ahe isolierter Singularit\"aten}, Bayer. Akad. Wiss. Math.-Natur. Kl. Sitzungsber. 1965 (1966), 113--146.
+
+\bibitem[BR]{BR}
+K.~W.~Bauer and S.~Ruscheweyh, \emph{Differential operators for partial differential equations and function theoretic applications}, Lecture Notes in Mathematics 791, Springer-Verlag, Berlin, 1980, \href{https://doi.org/10.1007/BFb0103468}{doi:10.1007/BFb0103468}.
+
+\bibitem[DLMF]{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov/}, Release 1.2.8 of 2026-09-15.
+
+\bibitem[DF]{DF}
+H.~Donnelly and C.~Fefferman, \emph{Nodal sets of eigenfunctions on {R}iemannian manifolds}, Invent. Math. \textbf{93} (1988), no.~1, 161--183, \href{https://doi.org/10.1007/BF01393691}{doi:10.1007/BF01393691}.
+
+\bibitem[MW]{MW}
+S.~Muirhead and I.~Wigman, \emph{Sign-balance of random {L}aplace eigenfunctions}, preprint, 2026, arXiv:2604.22567v2.
+
+\bibitem[Na]{Na}
+N.~Nadirashvili, \emph{Metric properties of eigenfunctions of the {L}aplace operator on manifolds}, Ann. Inst. Fourier (Grenoble) \textbf{41} (1991), no.~1, 259--265, \href{https://doi.org/10.5802/aif.1256}{doi:10.5802/aif.1256}.
+
+\bibitem[NPS]{NPS}
+F.~Nazarov, L.~Polterovich and M.~Sodin, \emph{Sign and area in nodal geometry of {L}aplace eigenfunctions}, Amer. J. Math. \textbf{127} (2005), no.~4, 879--910, \href{https://doi.org/10.1353/ajm.2005.0030}{doi:10.1353/ajm.2005.0030}; arXiv:math/0402412.
+
+\bibitem[Sz]{Sz}
+G.~Szeg\H{o}, \emph{Orthogonal polynomials}, 4th ed., American Mathematical Society Colloquium Publications 23, American Mathematical Society, Providence, RI, 1975.
+
+\bibitem[Ve]{Ve}
+I.~N.~Vekua, \emph{New methods for solving elliptic equations}, North-Holland Series in Applied Mathematics and Mechanics 1, North-Holland, Amsterdam, 1967.
+
+\bibitem[Wa]{Wa}
+Z.~Wang, \emph{Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions}, preprint, 2026, arXiv:2609.11444v2.
+
+\end{thebibliography}
 
 \end{document}

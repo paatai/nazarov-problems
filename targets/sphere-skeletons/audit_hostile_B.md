@@ -22,7 +22,7 @@ points; (F2) = trapping discs, [paper, Lemma trap]). My required fixes are calle
 | Proposition 2 (h = φ∘h₀∘φ⁻¹, h₀ = 1/w²) | VALID | Fix 6 (attribution) |
 | Proposition 2′ (potential in w-coordinates) | VALID | — |
 | Moduli ≅ H³; D3h of order 12; walls; chamber Ch0 | VALID | — |
-| Lemma 4.1 (critical points ⇔ geodesics γ_w; |R′| = h₀^#(w)e^{2τ}; fold point c*(w)) | VALID | — |
+| Lemma 4.1 (critical points ⇔ geodesics γ_w; the modulus of R′ is h₀^#(w)e^{2τ}; fold point c*(w)) | VALID | — |
 | Key Lemma 4.2 (c*(w) ∈ Ch0 ⇔ w ∈ S_0^in) and Σ0 = c*(S_0^in) | VALID | — |
 | Barrier Lemma 5.1, Corollary 5.2, Remark (direct check) | VALID | — |
 | Lemma 6.1 (exclusion; 150° < arg s₂ < 180°) | VALID | — |

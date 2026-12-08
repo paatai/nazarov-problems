@@ -173,7 +173,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   κ* ≤ 4 (from 6; new AFAWCT) via the dimension lemma (bad subspace O(log 1/μ), Hanson–Wright; sharp); 2 ≤ κ* ≤ 4; open: sharp value (DL ⇒ 3).
   Paper drafted (15:53 PT; paper/rademacher-exponent/, 16 pp.; 14 items beyond the verified list, numbered in STATUS.md).
   Paper audits 1 and 2 (16:23 PT): both PASS WITH FIXES (wording only; f_N uses ξ_{2n}). Revision 1 applied by the coordinator
-  (REVISIONS.md; 16 pp.); confirmation by both auditors: running.
+  (REVISIONS.md; 16 pp.); re-review: audit 2 PASS (16:28 PT); audit 1 running.
 - quasisymmetry-scale (P034-Q3 / N083, local asymmetry of spherical harmonics at the wavelength scale): constructor A (15:07 PT;
   unaudited): question (b) YES for every c < j_{0,1} (ratio ≤ 35/log λ on caps of radius c/n at a zero); obstruction beyond j_{0,1} for sign-definite
   backgrounds; open: (a) beyond j_{0,1}. Blind (15:46 PT): (b) YES confirmed (u depending on r; ratio ≤ 3/log n); Q3 transcription
