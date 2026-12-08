@@ -4872,7 +4872,7 @@ None found. Checked: abstract, Introduction (pp. 1–3), the full proof of Theor
   - of restricted growth at infinity, \(\int_{|x|\ge1}|x|^{-s-1}d\mu<\infty\);
   - reflectionless in \(\mathbb R^d\): \(\langle R^s(f\mu),1\rangle_\mu=0\) for all \(f\in\operatorname{Lip}_0\) with \(\int f\,d\mu=0\).
 
-  Classify all such \(\mu\); the conjectural list is \(c\,m_d\) and (periodic) families of parallel hyperplanes.
+  Classify all such \(\mu\); JNRT give as examples \(m_d\), one hyperplane and equally spaced parallel hyperplanes (equal weights), without conjecturing that the list is complete (corrected 2026-12-08; see `targets/reflectionless-products/`).
   - Equivalently, the potential \(u=k_\alpha*\mu\), suitably renormalised, has \(\nabla u\) constant on \(\operatorname{supp}\mu\), and \(u\) is \(\alpha\)-harmonic off \(\operatorname{supp}\mu\).
   - No AD-regularity or upper growth bound is assumed. With the upper bound \(\mu(B(x,r))\le Cr^s\) the answer is \(\mu=0\) (P104, Prop. 3.5).
 - Known in the paper: two non-existence results suffice for the proof.
