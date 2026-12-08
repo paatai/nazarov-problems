@@ -1,5 +1,8 @@
 # Status — paper/semi-one-sided
 
+`main.tex` and `main.pdf` are now **version 2** (21 pp.); see the part "Version 2" at the end of this file. Everything before that
+part is the unchanged record of version 1 (FINAL, 16 pp.).
+
 - Target: semi-one-sided (P005-Q5; problem N134). The question is whether the factor log ab in Nazarov's semi-one-sided uniqueness
   theorem can be removed, i.e. whether e^{Cab} suffices. Source: F. L. Nazarov, *Local estimates of exponential polynomials and their
   applications to inequalities of the uncertainty principle type*, Algebra i Analiz 5 (1993), no. 4, 3–66; St. Petersburg Math. J. 5
@@ -236,3 +239,131 @@ Both audits are of the first draft: `main.tex` md5 284332af827ab2a2163b243e76404
 - **FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on main.tex md5 df86c054…, main.pdf md5 7057deef…, 16 pp.).
 Credit as recorded in `targets/semi-one-sided/AUDIT.md`: Theorem A new as stated but of low novelty (classical one-sided analogues credited); Theorems C, D and
 Corollaries D.1–D.2 new as far as we can tell; Q5 open, reduced to (L*) for n ≥ 1 (N134 PARTIAL). Marked final 2026-12-08 00:28 PT.
+
+# Version 2
+
+**Version 2: awaiting two independent paper audits.**
+
+- Files: `main.tex` md5 1d83ab3d4714d534e0fc1d85f93cc9db (912 lines); `main.pdf` md5 74098e9a249de70b89de21c2c4fddfc6; **21 pp.**
+  (version 1: 16 pp.).
+- Build: three pdflatex passes in a fresh /tmp directory, with the PDF copied back. There are no warnings, no undefined references
+  or citations, no over- or underfull boxes and no rerun request, and there are no auxiliary files in the paper directory. `pdfinfo`
+  gives Author "Curated by Paata Ivanisvili", with Creator and Producer empty. The title, the author line and the acknowledgment line
+  are unchanged. A grep over `main.tex`, `STATUS.md`, `REVISIONS.md`, `code/check_v2.py` and `code/check_v2_output.txt` for names of
+  companies or software agents finds only the mandated acknowledgment line.
+- Sources: `targets/semi-one-sided/constructor_B.md` (constructor B), `audit_hostile_B.md` (hostile audit B),
+  `blind_reconstruction_B.md` (blind reconstruction B), and the coordinator's verdict "on the second pass" at the end of
+  `targets/semi-one-sided/AUDIT.md` (2026-12-08 02:27 PT).
+- Answer: still **PARTIAL; Q5 is open.** Version 2 adds:
+  - (L\*) for every head, the lacunary head included, when F contains an arc or a comb (Theorem E);
+  - Q5 without the logarithm, for every spectral set, when the concentration set of f is a union of at most q intervals (Theorem F),
+    and its corollary for a radially non-increasing majorant of |f| (Corollary F.1);
+  - the statement of the remaining case (end of §9.4 and §10): heads spread over unboundedly many scales together with sets F that
+    contain neither a comb nor an arc of length bounded below, for example nowhere dense sets of measure ½, which are not thick by
+    arcs at any scale.
+  - The abstract, §1.6 and §10 still say that the paper is a partial answer and that Problem Q is open.
+
+## Version 2: new results (Section 9 "Arcs and combs: Theorems E and F")
+Numbering is as in the compiled paper. "Verified" refers to the coordinator's verdict on the second pass, which lists constructor B's
+Theorem 1, Corollary 4.3, Theorem 2, Corollary 5.2 (with f ∈ L²) and Proposition 6.1 (with ρ > 0). "BEYOND" means beyond this
+double-verified list; every BEYOND item is flagged for the paper audits.
+
+| Item | Statement | Source | Status |
+|---|---|---|---|
+| Lemma 9.1 | Annihilating measure μ = μ₁ ∗ … ∗ μₙ, μ_j = ½(δ₀ − e^{−2πik_jε_j}δ_{ε_j}), ε_j = min(1/(2m_j), ℓ/(2n)): at most 2ⁿ atoms, all in [0, ℓ/2], ‖μ‖ ≤ 1, μ̂(k_j) = 0, \|μ̂(N)\| ≥ (ℓ/e)ⁿ | blind Lemma 1 (there with the angle Δ = πℓ) | BEYOND (single-verified); complete proof in the paper |
+| Thm E(i) | F contains an open arc of length ℓ ∈ (0, 1]: \|ĥ(N)\| ≤ √2(e/ℓ)ⁿρ^{ℓ/2}, for every head and every n ≥ 0 | blind Theorem 1; implies constructor Corollary 4.3 (verified) | BEYOND (stronger constants); complete proof in the paper; NEW as far as we can tell |
+| Thm E(ii) | F contains a comb A_{M,α}: \|ĥ(N)\| ≤ √2(2e)ⁿρ^{1/4}, independent of M | blind Lemma 2 and Corollary 3; implies constructor Theorem 1 (verified: √2·51200ⁿρ^{1/32}), since 2e < 51200 and ρ^{1/4} ≤ ρ^{1/32} | BEYOND (stronger constants); complete proof in the paper; NEW as far as we can tell |
+| Remark 9.2 | No logarithm per head term; head terms at distance ≥ n/ℓ cost nothing; the exponent ¼ for a half circle is consistent with Remark 8.3 (ϑ < ½) | blind §2.1 | informal |
+| Thm F | Q5 without the logarithm when E is a union of at most q intervals, every C > 128q log(2eq) (≈ 216.7 for q = 1) | blind Theorem 5; implies constructor Theorem 2 (verified: C > 1024 log 51200 for q = 1, C > 6144q² log(100·8^{576q⁴}) in general) | BEYOND (stronger constant); complete proof in the paper; q = 1 PARTLY KNOWN, q ≥ 2 NEW as far as we can tell |
+| Cor F.1 | f ∈ L²(ℝ), \|f(x)\| ≤ Φ(\|x − x₀\|) with Φ non-increasing; every C > 128 log(2e) | constructor Corollary 5.2 (verified, with f ∈ L²), with the constant of Theorem F | statement verified; the constant BEYOND; PARTLY KNOWN |
+| Remark 9.3 | Σ an interval: Theorem A for Σ_k = [−b_k, 0) (C > 48 log 2); Theorem C with κ = 2, η = ½ for any interval (C > 192 log 2 + 384 log 384 ≈ 2418.1) | hostile audit B §2.7 (fix 2) | BEYOND (hostile audit only); proof in the remark |
+| Remark 9.4 | Classical route for q = 1: Paley–Wiener and [Ko, Lemma 1] give Theorem F for q = 1 with every C > 24π(1 + κ), κ = log₂(6c_K); κ = 2 log₂ 72 with the constants of [EV, Theorem 4.1] | hostile audit B §2.8 (the auditor's completed argument, which replaces constructor Remark 5.3; fix 3), with J = [−2b, \|λ\|] | BEYOND (hostile audit only; the auditor calls it "self-checked once"); the auditor's constant 432 is not stated, see item 4 below |
+| Prop 9.5 | Half-line Remez inequality for Paley–Wiener functions with the kernel K(σ) = (π²σ)⁻¹ log\|(1 + σ)/(1 − σ)\|; Theorem F for q = 1 and Corollary F.1 with every C > 512/π² ≈ 51.9 | blind Proposition 7 and the explicit route of Corollary 8 (Cauchy–Schwarz with ‖K‖₂² = 2/π²) | BEYOND (single-verified); complete proof in the paper |
+| §9.4, first paragraph | Fixed weights continuous on the closed disc; the half-circle weight W = −¼ log(1/ρ)(1 + e^{−2πiα}z)²: Re W ≥ −log(1/ρ) on the arc, Re W ≥ 0 off it, Re W ≤ −(1/16) log(1/ρ) on \|z\| ≤ ½ | constructor B §§2–4 (entire weights); the facts are rechecked in `code/check_v2.py` | BEYOND (motivation; elementary) |
+| Prop 9.6 | Weights continuous on the closed disc and independent of h give sup_h e^{sup_{\|z\|≤r₀} Re W}‖e^{−W}h‖₂ ≥ 1 when int(𝕋∖F) is dense; 0 < ρ ≤ 1; false for ρ = 0 | statement: constructor Proposition 6.1 (verified with ρ > 0; hostile fixes 4 and 5), in the formulation of blind Proposition 6; proof: blind Proposition 6 (normalized Poisson kernels) | statement verified; the proof BEYOND (single-verified) |
+| §9.4, end; §10 | The remaining case; open questions (1) (L\*) for F without a comb or a long arc, (2) F thick by arcs at one scale, (3) the best constant in Theorem F for q = 1 lies in [π, 512/π²] | constructor B §6.2; blind §3 and §5 | open |
+
+## Version 2: credits
+As in the coordinator's verdict and `audit_hostile_B.md` §4:
+- Theorem E (constructor Theorem 1 and Corollary 4.3, in the stronger form of the blind file) is new as far as we can tell. §1.5 says
+  that the statement is natural and that the case of an arc may be known to experts. It names the closest results: Nazarov's Turán
+  lemma [Na, Theorem 1.5, l. 1237–1246] (finite exponential sums), Kovrijkine's local Remez inequality [Ko, Lemma 1] (no head), and the
+  two-constants theorem (n = 0). The averaging over rotations is called an elementary device that is not claimed as new.
+- Theorem F for q ≥ 2 is new as far as we can tell.
+- Theorem F for q = 1 and Corollary F.1 are PARTLY KNOWN: not found stated, but they follow in a few lines from the Paley–Wiener theorem
+  [PW] and Kovrijkine's Lemma 1 [Ko] (O. Kovrijkine, Proc. Amer. Math. Soc. 129 (2001), no. 10, 3037–3047). This is said in §1.3,
+  §1.5 and Remark 9.4, and Proposition 9.5 gives the same route with an explicit constant. Their pointwise analogue is classical, as
+  recalled in §1.5.
+
+## Version 2: items beyond the double-verified list (flagged for the paper audits)
+1. Theorem E, both parts, with the stronger constants of the blind file, and Lemma 9.1. The proofs in the paper are complete and
+   follow blind Lemma 1, Theorem 1, Lemma 2 and Corollary 3. Theorem E is stated for n ≥ 0, so the empty head needs no special
+   treatment in the proof of Theorem F (version 1 used n = max(s, 1) in Proposition 8.1(c), which is unchanged).
+2. The threshold C > 128q log(2eq) in Theorem F (blind Theorem 5) and C > 128 log(2e) in Corollary F.1. The proof of Theorem F uses
+   Lemma 2.6 exactly as the proof of Proposition 8.1(c) does, and the fact that F contains an open arc of length 1/(2q), which follows
+   from the proofs of Lemmas 2.2(b) and 2.6 (F = {g = 0}, and {g ≠ 0} lies in the image of ωE in 𝕋).
+3. Proposition 9.5 (blind Proposition 7) and its consequence with C > 512/π² (the explicit route of blind Corollary 8). The blind
+   file's numerical constant 22.263 is not stated.
+4. Remark 9.4, the auditor's completed classical argument, rewritten with J = [−2b, |λ|] (the auditor's L = 2 and ε = 1). The paper
+   bounds |J| by 3b and κ/(1 + κ) by 1, so its threshold 24π(1 + κ) is cruder than the auditor's 8πLκ. The auditor's constant
+   C > 16π log₂ 384 ≈ 432 is not stated. It rests on the constant 96 that the auditor read
+   off Kovrijkine's proof, and Egidi and Veselić [EV, Remark 4.2(3)] say that they could reproduce Kovrijkine's lemma only with the
+   exponent 2 log M/log 2 in place of log M/log 2. The paper states the threshold as 24π(1 + κ) with κ = log₂(6c_K), and gives the
+   explicit value κ = 2 log₂ 72 from [EV, Theorem 4.1]; this gives C > 24π(1 + 2 log₂ 72) ≈ 1005.8, which is not written as a number.
+5. Proposition 9.6: the verified statement, proved as in blind Proposition 6. The sentence after it says why ρ > 0 is needed and that
+   neither the head nor |F| ≥ ½ is used.
+6. §9.4, first paragraph: the facts about the half-circle weight, and the description of the bounds that weight arguments give.
+7. Remark 9.3: the case split for Σ an interval from hostile audit B §2.7.
+8. §10, open questions (2) and (3). The lower bound π in (3) holds because, for the Gaussian of Proposition 1.1, the sets that attain
+   α_f(a) are the intervals [−a/2, a/2], so α_f^{(1)} = α_f.
+9. Remark 9.2 and the sentences in §1.3 and §1.4 that describe the mechanism.
+
+## Version 2: hostile-audit fixes (`audit_hostile_B.md` §6)
+1. Corollary 5.2 with f ∈ L²: Corollary F.1 begins "Let f ∈ L²(ℝ)". Applied.
+2. Σ an interval: Remark 9.3 cites Theorems A and C (κ = 2, η = ½), not Corollary A.1. Applied.
+3. Remark 5.3: replaced by the auditor's completed argument (Remark 9.4), with the smallness set S = [−2b, 0)∖Σ inside ℝ₋ and with E
+   first translated into [−a/2, a/2]. Applied.
+4. Proposition 6.1 with ρ > 0: Proposition 9.6 assumes 0 < ρ ≤ 1, and the text after it explains why. Applied.
+5. "Independent of h": said in Proposition 9.6 (the weight W is fixed before the supremum over h) and in the paragraph before it.
+   Applied.
+6. One constant for q = 1: the paper states 128 log(2e) (Theorem F, Corollary F.1) and 512/π² (Proposition 9.5); the constructor's
+   1024 log 51200 is not used. Applied.
+7. §7 of the constructor (spectral avoidance): not in the paper, so not needed.
+8. Credit for q = 1: §1.3, §1.5 and Remark 9.4. Applied, with the constant handled as in item 4 above.
+9. Optional strengthening of Proposition 6.1 (F contains no arc up to a null set): not taken. The paper keeps the verified hypothesis
+   that the interior of 𝕋∖F is dense.
+
+## Version 2: references
+Fourteen items; [EV], [Ko] and [PW] are new.
+- [EV] M. Egidi and I. Veselić, Ann. Henri Poincaré 21 (2020), no. 12, 3757–3790, doi:10.1007/s00023-020-00957-7. The bibliographic
+  data were checked on Crossref. The text (arXiv version, read in /tmp only) was used for Theorem 4.1 (Kovrijkine's lemma with
+  12/|A| and the exponent 2 log M/log 2) and Remark 4.2(3) (Kovrijkine's exponent is log M/log 2). Their reference [21] is
+  Kovrijkine's paper.
+- [Ko] O. Kovrijkine, *Some results related to the Logvinenko–Sereda theorem*, Proc. Amer. Math. Soc. 129 (2001), no. 10, 3037–3047,
+  doi:10.1090/S0002-9939-01-05926-3. The bibliographic data were checked on Crossref. The text was not accessible from this
+  environment; the form of Lemma 1 stated in Remark 9.4 is taken from [EV, Theorem 4.1 and Remark 4.2] and `audit_hostile_B.md` §2.8,
+  and the paper leaves its constant c_K unspecified.
+- [PW] R. E. A. C. Paley and N. Wiener, *Fourier Transforms in the Complex Domain*, Amer. Math. Soc. Colloq. Publ. 19, 1934,
+  doi:10.1090/coll/019. Title, authors, publisher and year were checked on Crossref.
+- [Na]: one new pointer, Theorem 1.5 (the Turán lemma) at l. 1237–1246 of `data/pdf/arch_paper.tex` (checked; this file has the same
+  md5 as the copy used for the line numbers of version 1).
+
+## Version 2: reproducibility (`code/`)
+- `code/check_v2.py` is new. It runs single-threaded in under 1 s, using only the standard library, and its output is
+  `code/check_v2_output.txt`: 28 checks, all pass. It checks:
+  - Lemma 9.1 on 1440 random head patterns (number and position of the atoms, ‖μ‖ ≤ 1, μ̂(k_j) = 0, |μ̂(N)| ≥ (ℓ/e)ⁿ);
+  - the multiplier identity for T_μ, the entropy bound used in Theorem E(i), the residue-class identity of Theorem E(ii), and the comb
+    as the preimage of a half circle;
+  - the comparisons with constructor B's constants, 128 log(2e) ≈ 216.72, the constant of Remark 9.3 and κ = 2 log₂ 72;
+  - the integrals of Proposition 9.5 (2/π, −log 2, the two integral formulas for K, ∫K = 1, ‖K‖₂² = 2/π², the averaging identity on two
+    test sets, 512/π² ≈ 51.88);
+  - the facts about the half-circle weight in §9.4.
+- `code/check_constants.py` is unchanged; rerun from a /tmp copy, it passes 44/44 with output identical to
+  `code/check_constants_output.txt`.
+
+## Version 2: status
+- **Version 2: awaiting two independent paper audits.**
+- `main.tex` md5 1d83ab3d4714d534e0fc1d85f93cc9db, `main.pdf` md5 74098e9a249de70b89de21c2c4fddfc6, 21 pp.
+- Version 1 (FINAL): `main.tex` md5 df86c0547260a22048075401f5919e22, `main.pdf` md5 7057deef818de5d876541f81bdec5947, 16 pp.
+- Weakened relative to the sources: the auditor's C > 432 for q = 1 is replaced by an absolute constant 24π(1 + κ) (item 4 above);
+  Corollary F.1 assumes f ∈ L²; Proposition 9.6 assumes ρ > 0.

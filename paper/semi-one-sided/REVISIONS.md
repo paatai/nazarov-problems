@@ -66,3 +66,86 @@ Revised version: `main.tex` md5 df86c0547260a22048075401f5919e22, `main.pdf` md5
 - The PDF text differs from that of the first draft only at the passages listed above (word-level `pdftotext` diff).
 - A grep over `main.tex`, `STATUS.md`, `REVISIONS.md` and `code/` for names of companies or software agents finds only the mandated
   acknowledgment line.
+
+## Version 2
+
+Version 2 adds the results of the second pass, which the coordinator's verdict at the end of `targets/semi-one-sided/AUDIT.md` lists as
+verified: constructor B's Theorem 1, Corollary 4.3, Theorem 2, Corollary 5.2 (with f ∈ L²) and Proposition 6.1 (with ρ > 0). The paper
+states the stronger constants of `blind_reconstruction_B.md`, with complete proofs taken from that file; `STATUS.md` flags them as
+beyond the double-verified list. The hostile-audit fixes of `audit_hostile_B.md` §6 are applied; `STATUS.md` ("Version 2: hostile-audit
+fixes") lists them one by one.
+
+Base: version 1 (FINAL), `main.tex` md5 df86c0547260a22048075401f5919e22, `main.pdf` md5 7057deef818de5d876541f81bdec5947, 16 pp.
+New: `main.tex` md5 1d83ab3d4714d534e0fc1d85f93cc9db (912 lines), `main.pdf` md5 74098e9a249de70b89de21c2c4fddfc6, 21 pp.
+
+### New material
+
+- Preamble: three unnumbered environments, `thmE` (Theorem E), `thmF` (Theorem F) and `corF1` (Corollary F.1).
+- §1.3, after the paragraph that follows (L\*): a paragraph "Arcs and combs" that defines the comb A_{M,α} and the phrase "F contains
+  A"; Theorem E (arcs and combs) and a paragraph on its constants and its mechanism; a paragraph on the sets F that occur in the
+  reduction and the definition of α_f^{(q)}; Theorem F (C > 128q log(2eq)) with a paragraph on it; Corollary F.1 (radial majorant,
+  f ∈ L²); a paragraph on the classical route for q = 1 (Remark 9.4, Proposition 9.5, C > 512/π²).
+- §1.5, new last paragraph: credit for Theorems E and F (Theorem E and Theorem F for q ≥ 2 new as far as we can tell; q = 1 and
+  Corollary F.1 partly known, from Paley–Wiener and [Ko, Lemma 1]); closest results [Na, Theorem 1.5, l. 1237–1246], [Ko, Lemma 1]
+  and the two-constants theorem; the averaging device is not claimed as new.
+- New Section 9, "Arcs and combs: Theorems E and F":
+  - §9.1 Averaging over rotations: notation for finite measures and the operator T_μ; Lemma 9.1 (annihilating measure); proof of
+    Theorem E; Remark 9.2.
+  - §9.2 Concentration sets made of intervals: proofs of Theorem F and Corollary F.1; Remark 9.3 (Σ an interval, via Theorems A and C).
+  - §9.3 The case q = 1 by classical tools: Remark 9.4 (Paley–Wiener and Kovrijkine's lemma; this replaces constructor Remark 5.3 by
+    the auditor's completed argument); Proposition 9.5 (half-line Remez inequality, C > 512/π²).
+  - §9.4 Continuous weights and the remaining case: the weight paragraph; Proposition 9.6 (with 0 < ρ ≤ 1) and the sentence on ρ = 0;
+    the paragraph "The remaining case".
+- Bibliography: [EV] Egidi–Veselić (2020), [Ko] Kovrijkine (2001) and [PW] Paley–Wiener (1934), in alphabetical position.
+
+### Changes to version-1 text (for consistency only)
+
+| Location | Version 1 | Version 2 |
+|---|---|---|
+| Abstract, sentence 3 | "… small on half of the circle …" | "… small on a set F of at least half of the circle …" |
+| Abstract, sentence 6 | "The main new tool removes all earlier coefficients …" | "The main tool for these results removes all earlier coefficients …" |
+| Abstract, end | "We also prove Nazarov's theorem with 64 + ε in place of 97, show that no constant C ≤ π works, and reduce the question to an explicit Turán-type lemma for H² functions." | Two new sentences: the question is reduced to an explicit Turán-type lemma, which is proved for every pattern of earlier coefficients when F contains an arc or a comb, by averaging over small rotations; hence the logarithm can be removed, for every spectral set, when the large values of f lie in boundedly many intervals up to an L²-small error, and for one interval this also follows from classical tools. Then "We also prove Nazarov's theorem with 64 + ε in place of 97 and show that no constant C ≤ π works." |
+| §1.3, paragraph after (L\*), last two sentences | "Statement (L\*) holds for fixed n …, for heads in one block next to N, and for heads in boundedly many distance scales (Section 8). The first open case is the lacunary head {N − 2^j : 1 ≤ j ≤ n}." | "For every F, Statement (L\*) holds for fixed n …, and for heads in boundedly many distance scales (Section 8). For heads spread over many scales, such as the lacunary head {N − 2^j : 1 ≤ j ≤ n}, it is open for general F." |
+| §1.4, last sentence | "A head with one term in each of n scales, such as {N − 2^j}, is not covered." | "… is not covered by these operators." and a new sentence: Theorem E removes every head without a logarithm when F contains an arc or a comb. |
+| §1.6 | "Problem Q is reduced to Statement (L\*), which remains open." | "… which remains open in general; we prove it when F contains an arc or a comb." |
+| §1.6, last sentence | "… Section 8 discusses Statement (L\*), and Section 9 summarizes the open questions." | "… Section 8 discusses Statement (L\*), Section 9 proves Theorems E and F, and Section 10 summarizes the open questions." |
+| §8, sentence before the list | "… with constants that depend on the structure of the head." | "… with constants that depend on the structure of the head or of F." |
+| §8, list | four items | a fifth item: every head, if F contains an arc of length ℓ or a comb (Theorem E, Section 9) |
+| Remark 8.2, first sentence | "The first open case is h = …" | "For sets F that contain neither a comb nor an arc of length bounded below, the first open case is h = …" |
+| Remark 8.2, end | "… This shows that the method fails, not that (L\*) fails." | The same, followed by "Theorem E covers this head when F contains an arc or a comb." |
+| Summary section (now §10, was §9), first paragraph | the logarithm is needed only for spectral mass spread over many distance scales | needed only when the spectral mass is spread over many scales and, at the same time, the large values of f do not lie in boundedly many intervals; Theorem F and Proposition 9.5 added to the list; the last sentence adds that (L\*) holds for every head when F contains an arc or a comb (Theorem E) |
+| §10, open question (1) | "Prove or disprove Statement (L\*). The first open case is the lacunary head of Remark 8.2." | The same first sentence; then the remaining case after Theorem E and Section 8, and the lacunary head with a nowhere dense F as the first open case. |
+| §10, new open question (2) | — | (L\*) with constants independent of M for sets F that are thick by arcs at one scale; Theorem E(ii) covers combs. |
+| §10, open question (3) (was (2)) | "Determine the best constant in Theorem A. It lies in [π, 32]." | The best constants in Theorem A and in Theorem F for q = 1, in [π, 32] and [π, 512/π²]; for the Gaussian of Proposition 1.1 the sets that attain α_f(a) are intervals. |
+
+Open questions (4) and (5) are the former (3) and (4), unchanged.
+
+### Not changed
+
+- The title, the author line and the acknowledgment line.
+- Every theorem, proposition, lemma, corollary and proof of version 1. The only edits inside version-1 passages are those in the
+  table above; the only one inside a numbered environment is in Remark 8.2, whose computation is unchanged.
+- The numbering of the results, equations and references of version 1; only the summary section moves from §9 to §10.
+- `code/check_constants.py` and `code/check_constants_output.txt`; rerun from a /tmp copy, the script passes 44/44 with identical
+  output.
+
+### Code
+
+- New `code/check_v2.py` (standard library only, under 1 s) with output `code/check_v2_output.txt`: 28 checks of the constants and
+  identities of Section 9, all pass.
+
+### Weakened relative to the sources
+
+- Remark 9.4 does not state the auditor's constant C > 432 for q = 1. It states C > 24π(1 + κ), with κ = log₂(6c_K) for Kovrijkine's
+  absolute constant c_K, or κ = 2 log₂ 72 with the constants of [EV]. Reason: the value 96 for Kovrijkine's constant was read off his
+  proof by the auditor, and [EV, Remark 4.2(3)] reports that the exponent of Kovrijkine's lemma could be reproduced only up to a
+  factor 2.
+- Corollary F.1 assumes f ∈ L²(ℝ), and Proposition 9.6 assumes ρ > 0 (hostile fixes 1 and 4).
+
+### Build
+
+- Three pdflatex passes in a fresh /tmp directory, with the PDF copied back. No warnings, no undefined references or citations, no
+  over- or underfull boxes and no rerun request. No auxiliary files are in the paper directory.
+- 21 pp. `pdfinfo` gives Author "Curated by Paata Ivanisvili", with Creator and Producer empty.
+- A grep over `main.tex`, `STATUS.md`, `REVISIONS.md` and `code/check_v2.py` with its output for names of companies or software agents
+  finds only the mandated acknowledgment line.

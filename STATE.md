@@ -22,7 +22,8 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - hinf-large version 2 (N140 second pass: exponent 2, C ≤ 27.1β^{−2}; real-part sharpness): writer running (bc-8dfd76fd…).
-- semi-one-sided version 2 (N134 second pass: (L*) for arcs/combs; Q5 for interval concentration sets): writer running (bc-2db4f51e…).
+- semi-one-sided version 2 (N134 second pass): v2 drafted (03:01 PT; 21 pp.; v1 = commit e1a545c); v2 paper audits 1 (bc-bc17d106…),
+  2 (bc-013d1c00…) running.
 - Problem-sheet sync: DONE (01:26 PT) for N047, N077, N083, N133, N134, N140, N161, N166, N167, N228; all 80 verified problems' sheets current.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
@@ -153,7 +154,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - semi-one-sided (N134): constructor B done (01:52 PT; unaudited): (L*) for every head when F contains an arc of length ½ or a comb; Q5 log-free
   for interval concentration sets / radially decreasing majorants of |f|; general F open. Blind B (02:25 PT): S1–S5 VALID with much better
   constants (S4 also classical: Paley–Wiener + two-constants). Hostile B (02:27 PT): no fatal error; Thm 1, Cor 4.3, Thm 2 valid; q = 1 and
-  Cor 5.2 partly known (Kovrijkine). **VERIFIED (second pass).** Paper version 2 writer (bc-2db4f51e…): running.
+  Cor 5.2 partly known (Kovrijkine). **VERIFIED (second pass).** Paper v2 drafted (03:01 PT; 21 pp.); v2 paper audits running.
 - quasisymmetry-scale (N083): question (a) beyond j_{0,1} (non-sign-definite backgrounds; growing scales; obstructions) (bc-44cf173a…).
 - hinf-large (N140): constructor B done (02:10 PT; unaudited): exponent 2, C_*(β) ≤ 27.1β^{−2}; real-part form exactly of order β^{−2}
   (lower bound 0.675β^{−2} − 0.451). Blind B (02:38 PT): E1–E4 VALID, even K = π√6 ≈ 7.7 (Euler–Lagrange L² identity; constructor's

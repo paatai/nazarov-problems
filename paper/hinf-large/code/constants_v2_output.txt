@@ -1,0 +1,38 @@
+Section 9, Route 1 (functional Phi_{alpha,s}, phi'' = (1+r^2/s^2)^(-alpha)):
+  alpha=3/4  m         = 2.62205755429212
+  alpha=3/4  m_beta    = 2.62205755429212
+  alpha=3/4  p1        = 0.830896216180937
+  alpha=3/4  p1_quad   = 0.830896216180937
+  alpha=3/4  q1        = 0.452481986175495
+  alpha=3/4  A1        = 1.10501636590252
+  alpha=3/4  B1        = 19.9168601397606
+  alpha=3/4  integral  = 11.9437368654151
+  alpha=3/4  tail      = 4.30505758389865e-65
+  alpha=3/4  sigma     = 13.3375433167413
+  alpha=3/4  s_opt     = 5.16479299038041
+  alpha=3/4  C         = 27.0847689535639
+  alpha=3/4  nonunif   = 13.5423844767819
+  alpha=3/4  monotone Riemann sums: sigma <= 13.337685913, C <= 27.084914, C/2 <= 13.542457
+  optimum alpha = 0.84066881, C = 24.1813254;  alpha = 0.8407: C = 24.18132575
+  alpha = 1: m = 1.57079632679 (= pi/2 = 1.57079632679)
+
+Section 9, Route 2 (functional of Section 3) and Remark 10.3:
+  pi sqrt6 = 7.695298981, pi sqrt6/2 = 3.84764949, 2 sqrt6 = 4.898979486
+  crude L2 bound 8 + c2 = 9.139407478;  S = 16 + 2 c2 = 18.27881496;  (pi/2)(17 + 2 c2) = 30.28309172;  7 pi/2 = 10.99557429
+  min gamma(r)/min(r^3, 1) over r in [1e-4, 1e6] (grid) = 0.19455311
+  sqrt(1+1.43^2) = 1.7449642 < 1/(pi/2-1) = 1.7519384
+  G(1/1.43) = 0.025798456 > 0
+  min over the grid of 2 phi(r) + (4/pi^2)(r arctan r)^2 - r^2 = 2.38618e-17 (>= 0)
+
+Remark 10.2: the configuration u = H 1_E, ell phi(H) = 1/2, versus int (u arctan u)^2 <= pi^2/2:
+  ell = 0.04  : H = 10.0654   int v^2 = 8.77821   >= 5.2948 > pi^2/2 = 4.9348: True
+  ell = 0.03  : H = 12.8743   int v^2 = 11.0879   >= 7.3661 > pi^2/2 = 4.9348: True
+  ell = 0.01  : H = 34.7261   int v^2 = 28.6738   >= 24.0103 > pi^2/2 = 4.9348: True
+  ell = 0.001 : H = 322.624   int v^2 = 255.81    >= 249.001 > pi^2/2 = 4.9348: True
+  ell = eps log(1/eps) <= 1/25 for eps <= 0.00836087
+
+Proposition 1.10: n = floor(3/(2 beta^2)), rho_min = 1/(sqrt2 sin(pi/(2n))):
+  3/(sqrt2 pi) = 0.6752372371, sqrt2/pi = 0.4501581581
+  min over a beta-grid of rho_min - (0.675 beta^-2 - 0.451) = 0.0125134 (>= 0)
+  min_alpha max_x (x|cos alpha| + (1-x^2)|sin alpha|) on grids = 0.86602543 (sqrt3/2 = 0.86602540)
+all checks passed

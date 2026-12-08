@@ -1,0 +1,34 @@
+PASS  Lemma 9.1: at most 2^n atoms, all in [0, l/2] (1440 random cases)  
+PASS  Lemma 9.1: ||mu|| <= 1  
+PASS  Lemma 9.1: mu^(k_j) = 0  
+PASS  Lemma 9.1: |mu^(N)| >= (l/e)^n  min |mu^(N)|/(l/e)^n = 2.7183
+PASS  Section 9.1: (T_mu h)^(k) = mu^(k) h^(k)  max error 3.11e-15
+PASS  Theorem E(i): nu log(1/nu) + (1-nu) log(1/(1-nu)) <= log 2  max 0.693147
+PASS  Theorem E(ii): z^r h#(z^M) = M^{-1} sum_zeta zeta^{-r} h(zeta z)  max error 5.03e-14
+PASS  Theorem E(ii): A_{M,alpha} is the preimage of A_{1,alpha} under z -> z^M (grid)  
+PASS  Theorem E(ii) implies the bound sqrt2 51200^n rho^{1/32}: 2e < 51200  
+PASS  Theorem E(i), l = 1/m: e/l <= 100 8^{m^2} and l/2 >= 1/(8m), 1 <= m < 50  
+PASS  Theorem F, q = 1: 128 log(2e) < 216.8  216.7228
+PASS  Theorem F, q = 1: 128 log(2e) < 1024 log 51200  11103.7
+PASS  Theorem F: 128 q log(2eq) < 6144 q^2 log(100 8^{576 q^4}), 1 <= q < 30  
+      Theorem F threshold 128 q log(2eq) for q = 2: 610.89
+      Theorem F threshold 128 q log(2eq) for q = 3: 1072.04
+      Theorem F threshold 128 q log(2eq) for q = 5: 2113.65
+PASS  Remark 9.3: Theorem C with kappa = 2, eta = 1/2 gives 192 log 2 + 384 log 384  2418.13
+      Remark 9.4: kappa = 2 log2 72 = 12.3399, 24 pi (1 + kappa) = 1005.8
+PASS  Prop 9.5: (1/2pi) int |sin t| dt = 2/pi  0.6366197724
+PASS  Prop 9.5: (1/2pi) int log|sin t| dt = -log 2  -0.693144
+PASS  Prop 9.5: the two integral formulas for K agree with the closed form  max error 5.85e-08
+PASS  Prop 9.5: int_0^1 K = int_1^infty K = 1/4, so int_R K = 1  0.2500000000
+PASS  Prop 9.5: int_0^infty x^2/sinh^2 = pi^2/6  1.6449340668
+PASS  Prop 9.5: int_0^infty x^2/cosh^2 = pi^2/12  0.8224670334
+PASS  Prop 9.5: ||K||_2^2 = 2/pi^2  0.2026423673
+PASS  Prop 9.5: ||K||_2^2 by direct quadrature  0.20264237
+PASS  Prop 9.5: Fubini identity for w-bar (S = [-1.5,-0.5], lambda = 0.3, R = 2)  0.1253102 vs 0.1253102
+PASS  Prop 9.5: Fubini identity for w-bar (S = [-8.0,-4.0], lambda = 0.3, R = 2)  0.0475654 vs 0.0475654
+PASS  Prop 9.5: (1/pi)(2b/R)^{1/2} = 1/4 for R = 32b/pi^2  
+PASS  Prop 9.5: threshold 512/pi^2 < 51.9  51.8764
+PASS  Section 9.4: Re(1+e^{it})^2 = 2 cos t (1 + cos t)  
+PASS  Section 9.4: min of Re(1+w)^2 over |w| <= 1/2 is 1/4 (grid)  0.2500000000
+
+28 of 28 checks passed.
