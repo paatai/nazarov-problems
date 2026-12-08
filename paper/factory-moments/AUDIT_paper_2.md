@@ -377,3 +377,52 @@ Corollary C1, and Sec. 7 were re-derived without finding an error, and independe
 Sec. 6. The build is clean, and the author line, metadata and acknowledgment follow the writing rule. Credit
 to [Ta] is accurate. Required: R1 (l. 151, neutral reference to the author of [Ta]) and R2 (abstract l. 53 and
 l. 144: the cusp question is open only for alpha >= 1 with 2 alpha not in 2N). Optional: O1, O2.
+
+## Re-review of revision 1
+
+**PASS.**
+
+Revision audited: `main.tex` md5 `9ea6c89d47e929bfbb3892bbfb89e915` (788 lines), `main.pdf` md5
+`6412808d4fa19d5398e09af09c14db3b` (18 pages), both verified. Base: commit ed90c9b, whose `main.tex` has md5
+`d7664c69...` (the version audited above). `REVISIONS.md` read; `AUDIT_paper_1.md` not read.
+
+- **Scope of the diff** (`git diff ed90c9b -- paper/factory-moments/main.tex`, compared token by token):
+  9 lines changed, none added or removed: l. 53 (abstract), 109, 144, 151 (Sec. 1, outside any environment),
+  384-385 (Remark 3.1), 625 (Remark 5.2), 641, 647 (Sec. 6). No changed line lies inside a theorem, lemma,
+  proposition, corollary, conjecture or proof environment. No statement, proof or constant changed. The title,
+  author line (l. 6, 47), acknowledgment (l. 751-752) and bibliography are unchanged.
+- **My fixes, applied exactly as specified:**
+  - R1, l. 151: "In Taylor's counting ... Taylor's necessity part": exact.
+  - R2(a), l. 53: "the cusp for $\alpha\ge1$ with $2\alpha\notin2\N$,": exact.
+  - R2(b), l. 144: exact, including the parenthesis "(for $2\alpha\in2\N$ it is a polynomial and satisfies
+    \Ucond{} by Theorem~\ref{thm:A})"; the rest of the sentence is unchanged.
+  - O1, l. 53: "uniformly for $p\in[\frac18,\frac78]$": exact.
+  - O2, l. 641: "minimal margins ..., measured as (left side minus right side) divided by
+    $\cK((x-\xi)\sqrt{2n}/c_0)$,": exact.
+- **The other auditor's changes: no error introduced.**
+  - Remark 3.1 (l. 384-385): the title is now "Taylor's construction; a sketch", and the opening reads "We sketch how
+    Theorem A also follows from Taylor's construction [Ta, Section 3]. The sketch is not used elsewhere in this
+    paper; Theorem A is proved in full above." True: the proof of Theorem A precedes it (l. 358), and the only
+    reference to the remark is l. 109, which now says "(sketched in Remark 3.1)". The abstract's "routine
+    consequence" credit is consistent with this.
+  - Sec. 6, l. 647: the new sentence says every value is still decreasing at the largest J computed, by about
+    1% per step (M = 1), 3% and 6% (M = 4; alpha = 1/2, 1/4) and 30% (M = 16). Recomputed from the shipped
+    `code/lp_prop_C_out_*.txt` via min_{J}/min_{J-1} * 2^alpha: -0.98% and -0.95% (M = 1), -2.8% and -5.9% (M = 4),
+    -29.4% (M = 16). Correct.
+  - Its optional R2, l. 625 (Remark 5.2): "decays at the fastest power rate permitted for $f_0$ by
+    [Ta, Theorem 1.1]". Correct: by that theorem a uniform tail O(n^{-q}) needs E_k(f_0) = O(k^{-2q}), and
+    E_k(f_0) is of exact order k^{-2 alpha}, so q <= alpha.
+  - Its optional R3, l. 641: "(for Step 2(a), $n\ge16$)". Correct: the shipped `check_lemma_4_1_barriers.py`
+    calls the Step 2(a) check with n in {16, 64, 256, 1024}. My own `width_threshold.py`, which also includes
+    n = 4, gives the same thresholds c = 4, 4, 2 and 1.
+- **Build.** I compiled a fresh copy of the revised `main.tex` in `/tmp/audit2_rev1/` with four `pdflatex` passes, all
+  exit 0. The log has no warning, no overfull or underfull box, and no undefined reference or citation; the only
+  matches are informational lines of the `infwarerr` and `rerunfilecheck` packages. The rebuilt PDF has 18 pages,
+  the same byte size (482076) as the shipped `main.pdf`, and identical `pdftotext -layout` output. Metadata:
+  Author `Curated by Paata Ivanisvili`; Creator and Producer empty.
+- **STATUS.md.** Both md5 values (`9ea6c89d...`, `6412808d...`), 788 lines and 18 pages match. My section F
+  notes are corrected there: the Scope list says "with 2 alpha not in 2N", the Theorem A row says "in Taylor's
+  counting" (the only remaining "his counting", l. 202, is a quotation of the old text), and the source of
+  the [DL] check is stated precisely.
+- **Name scan.** In `main.tex` the restricted names occur only in the unchanged acknowledgment sentence (l. 752).
+  There are none in `REVISIONS.md`, `STATUS.md`, this report or `code_audit2/`.

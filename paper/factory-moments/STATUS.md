@@ -1,6 +1,9 @@
 # Paper status: factory-moments (P047-Q2, problem N186)
 
-**Status: awaiting confirmation of revision 1 by both paper auditors.**
+**Status: FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on `main.tex` md5 9ea6c89d…,
+`main.pdf` md5 6412808d…, 18 pp.). Credit as recorded in `targets/factory-moments/AUDIT.md`: Theorem A a routine consequence
+of Taylor's mixture construction; Theorem B, Proposition C and Corollary C1 new as far as we can tell; Conjecture D and the
+cusp for α ≥ 1 with 2α ∉ 2ℕ open (N186 PARTIAL). Marked final 2026-12-08 10:26 PT.
 
 - Title: *Finite moments of the number of tosses in Bernoulli factories: the Besov condition is
   sufficient but not necessary*
@@ -207,4 +210,11 @@ from timing lines.
   - Declined: audit 1 R1, which adds an argument to Remark 3.1 rather than rewording it.
   - No statement, proof or constant changed.
   - Clean four-pass build: main.tex md5 9ea6c89d…, main.pdf md5 6412808d…, 18 pages.
-  - Status: awaiting confirmation of revision 1 by both paper auditors.
+  - Status (then): awaiting confirmation of revision 1 by both paper auditors.
+- 2026-12-08 10:22 PT: both re-reviews of revision 1 (appendices of `AUDIT_paper_1.md` and `AUDIT_paper_2.md`): **PASS**.
+  - Audit 1: exactly nine lines changed (53, 109, 144, 151, 384, 385, 625, 641, 647); Fixes 1–2, R2 and R3 verbatim;
+    declining R1 is acceptable; the other auditor's changes are correct; rebuild identical to `main.pdf` after blanking /ID,
+    with the creation date pinned.
+  - Audit 2: R1, R2, O1 and O2 exact; the other auditor's changes introduce no error (the Section 6 percentages recomputed
+    from the shipped outputs); clean build with identical PDF text.
+  - No statement, proof or constant changed. **FINAL** on main.tex md5 9ea6c89d…, main.pdf md5 6412808d…, 18 pp.

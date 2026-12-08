@@ -338,3 +338,73 @@ shipped ones.
   K_5, C_U, c_7 and K_0.
 - Chapter-level book citations: acceptable (item 5).
 - Numerics: Fix 2.
+
+## Re-review of revision 1
+
+**Verdict: PASS.**
+
+Versions:
+
+- The audited version is `main.tex` md5 `d7664c69…`, as in commit ed90c9b.
+- The revision is `main.tex` md5 `9ea6c89d47e929bfbb3892bbfb89e915` and `main.pdf` md5
+  `6412808d4fa19d5398e09af09c14db3b`, 18 pages. Both match the files and the values in `STATUS.md`.
+
+Scratch: `/tmp/audit1_fm_r1/`. I did not read the second audit; I checked its fixes, as described in
+`REVISIONS.md`, for correctness only.
+
+### Scope of the changes
+
+`git diff ed90c9b -- paper/factory-moments/main.tex` changes exactly nine lines: 53, 109, 144, 151,
+384, 385, 625, 641 and 647. No line is added or removed. Each change is one of the eleven listed in
+`REVISIONS.md`, and nothing else changed. In particular:
+
+- no theorem, proposition, lemma, corollary or conjecture statement, proof or constant is touched;
+- the author line (l. 47) and the acknowledgment (l. 752) are unchanged;
+- `code/` is unchanged.
+
+### My fixes
+
+- Fix 1 was applied with my exact texts:
+  - the title of Remark 3.1 is now "[Taylor's construction; a sketch]";
+  - its first sentence and the inserted sentence are as specified;
+  - "(sketched in Remark 3.1)" follows Theorem A.
+
+  My report gave the lines as 383, 384 and 108; the correct lines are 384, 385 and 109, because I
+  miscounted by one. The reviser applied the texts by exact string match, so the result is as intended.
+- Fix 2 (l. 647) was applied with my exact text. The percentages agree with the shipped outputs:
+  −1.0% and −0.9% for M = 1, −2.8% and −5.9% for M = 4, and −29% for M = 16.
+- R2 (l. 625) and R3 (l. 641) were applied with my exact texts. R3 is correct: the Step 2(a) check uses
+  n ∈ {16, 64, 256, 1024}.
+- Declining R1 is acceptable. It adds an argument, Remark 3.1 is now labelled a sketch, and nothing
+  uses the remark.
+
+### The other auditor's fixes
+
+- l. 151: "his"/"His" became "Taylor's" (twice). This is correct and neutral, and no gendered pronoun
+  remains in `main.tex`.
+- l. 53 (abstract) and l. 144: "the cusp for α ≥ 1 with 2α ∉ 2ℕ". This is correct. For 2α ∈ 2ℕ the cusp
+  1/2 + c(x − 1/2)^{2α} is a polynomial with values in (0, 1), so E_k = 0 for large k, and Theorem A
+  (any continuous f : [0,1] → (0,1) with the Besov sum finite) gives (U_α). The new parenthesis at
+  l. 144 says exactly this. All mentions of the cusp for α ≥ 1 now agree: l. 53, 144, 158 and
+  632–633.
+- O1 (abstract): "whose tails are O(n^{−α}) uniformly for p ∈ [1/8, 7/8]" is exactly the hypothesis of
+  Proposition C(b) (l. 133). This is correct, and more precise than "near 1/2".
+- O2 (l. 641): "minimal margins …, measured as (left side minus right side) divided by
+  𝒦((x−ξ)√(2n)/c_0)". This is exactly the quantity computed by `check_U` in
+  `check_lemma_4_1_barriers.py`, (lhs − 2^{−α/2}K2n)/K2n. Correct.
+
+### Build
+
+- `main.tex` was copied to `/tmp/audit1_fm_r1/` and compiled with pdflatex, four passes, each exiting 0.
+  `main.log` (436 lines) has no `Warning`, no overfull or underfull box and no undefined reference or
+  citation; the only match of "warning" is the infwarerr package banner.
+- With `SOURCE_DATE_EPOCH=1796753660` (2026-12-08 18:14:20 UTC, the shipped `CreationDate`) and
+  `FORCE_SOURCE_DATE=1`, the fresh PDF has the shipped size of 482076 bytes. It is identical to the
+  shipped `main.pdf` after blanking the trailer `/ID`, and the `pdftotext` outputs are identical. All
+  the revised passages appear in the PDF text.
+- `pdfinfo` gives the paper title as Title, `Curated by Paata Ivanisvili` as Author, empty Creator and
+  Producer, and 18 pages.
+
+### STATUS.md
+
+The md5 values of revision 1 match. Its record of this audit (verdict, Fixes 1–2 and R1–R3) is accurate.
