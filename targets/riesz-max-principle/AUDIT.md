@@ -11,3 +11,14 @@ Open: (ML_s) = N052(a) in ℝ³ for non-integer s (+ compactness), (ML_1) instab
 - Blind reconstruction, level 1 (`blind_statements.md`: R1 = L19, R2 = L14/L17, R3 = L20, R4 = L12, R5 = L1–L3, R6 = L15): bc-f3961d04… →
   `blind_reconstruction.md`.
 
+## Hostile audit (bc-12c0dcc5…, `audit_hostile.md`), finished 2026-12-07 16:29 PT — recorded by the coordinator
+No fatal error; every [proved] claim holds. VALID: L1–L7, L13, L17; L15 valid but known (Melnikov–Verdera 1995; Farag 2000). VALID WITH FIXES:
+L19/Theorem 2.6 (ρ_m(s) is a supremum, approached but never attained); L14 and L20 (decimal lower bounds rounded the wrong way, e.g. 1.8621 → 1.8620;
+Remark (b) of Theorem 4.7 unproved); L12/Theorem 4.1 (the thickening profile must be continuous); L16 (1.1997 → 1.19967). L9 (conditional) and L11 (open)
+correctly tagged; L10, L18 support no proof; NOTE §5 states two numerical/heuristic claims without tags.
+Independent numerics (evidence only): all planar constants match the closed forms to 12 digits; a direct ℝ³ computation of Theorem 4.7 at s = 1 gives
+ratio 1.862025 (limit 1.862096).
+Literature: sharp planar constant (Thm 2.6), blow-up lower bounds (Thm 4.5) and curvature boost (Thm 4.7) new as far as we can tell (EN18 has no citing
+works); L15 known; the sphere result partly known.
+Status: hostile passed; blind reconstruction (bc-f3961d04…) running.
+
