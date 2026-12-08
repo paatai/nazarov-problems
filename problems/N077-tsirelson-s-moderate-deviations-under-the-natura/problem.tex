@@ -36,7 +36,9 @@
 DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~1.4.4 ``Moderate deviations for smooth linear statistics'', Theorem~1.4
 and the paragraph after it (p.~9 of the arXiv v1 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes: for both signs,
+$\log\P\{\pm r\,\bar n(r,h)>t\sigma\|\Delta h\|_{L^2}\}=(1+o(1))\log\bar\Phi(t)$ whenever $t/r\to0$, and Tsirelson's linear response formula holds
+uniformly in $r$, with no logarithmic condition; paper final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -98,14 +100,67 @@ $t\to\infty$, the question is whether the Gaussian moderate deviation principle 
 \item \emph{Window $r/\log^2r\lesssim t\ll r$:} no asymptotics are known. Sodin's general Offord-type estimate
   \cite[Theorem~3]{So00}, $\P\{|\bar n(r,h)|\ge\lambda\}\le3e^{-2\pi\lambda/\|\Delta h\|_{L^1}}$, gives only $\exp(-ct/r)$ in
   the present normalization ($\lambda=t\sigma\|\Delta h\|_{L^2}/r$), which is trivial when $t/r\to0$. The JLM law \cite[Theorem~1.3]{NS10} concerns
-  $n(r)$, i.e.\ indicator functions, not $h\in C^2_0$.
+  $n(r)$, i.e.\ indicator functions, not $h\in C^2_0$. The verified result of this project now gives the Gaussian asymptotics in this window (see the
+  section \emph{Our progress}).
 \item \emph{Most recent confirmation of openness:} Tsirelson V \cite{Ts19} (2019), the latest paper of the series, still assumes
   $(c\log^2r)/r\to0$. No later moderate-deviation result for smooth linear statistics of GEF zeros was found (OpenAlex full-text,
   arXiv and web searches, 2026-12-06).
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- the question is answered.
+
+\begin{quote}
+\textbf{Answer: yes.} Let $h\in C^2_0$ be real-valued and not identically zero, and put $X_r=2\pi r^2\,\bar n(r,h)$, $V_r=\operatorname{Var}X_r$ and
+$s_h^2=\frac{\pi\zeta(3)}4\|\Delta h\|_{L^2}^2$, so that $V_r/r^2\to s_h^2$.
+\begin{itemize}
+\item[(1)] \emph{Linear response without logarithms.} There are $\lambda_0>0$, $r_1<\infty$ and $C<\infty$, depending only on $h$, such that for all
+$r\ge r_1$ and all real $\lambda$ with $0<|\lambda|\le\lambda_0$ we have $\E e^{\lambda X_r}<\infty$ and
+\[
+\Bigl|\log\E e^{\lambda X_r}-\frac{\lambda^2}2V_r\Bigr|\le C|\lambda|^{1/8}\,\frac{\lambda^2}2V_r .
+\]
+In particular $(\lambda r)^{-2}\log\E e^{\lambda X_r}\to s_h^2/2$ as $r\to\infty$ and $\lambda\to0$, with no relation between $\lambda$ and $r$. This
+is the linear response formula \cite[(1.5)]{Ts19} without the condition $\theta\log^2r\to0$ imposed there ($\theta=2\pi\lambda$).
+\item[(2)] \emph{Moderate deviations for $t=o(r)$.} If $t=t(r)>0$ and $t(r)/r\to0$ as $r\to\infty$, then
+\begin{gather*}
+\log\P\bigl\{r\,\bar n(r,h)>t\sigma\|\Delta h\|_{L^2}\bigr\}=(1+o(1))\log\bar\Phi(t),\\
+\log\P\bigl\{r\,\bar n(r,h)<-t\sigma\|\Delta h\|_{L^2}\bigr\}=(1+o(1))\log\bar\Phi(t).
+\end{gather*}
+Equivalently, with $Z_r=r\,\bar n(r,h)/(\sigma\|\Delta h\|_{L^2})$: for every $\varepsilon>0$ there are $\kappa_\varepsilon>0$ and
+$r_\varepsilon<\infty$ such that $|\log\P\{\pm Z_r>t\}/\log\bar\Phi(t)-1|\le\varepsilon$ for all $r\ge r_\varepsilon$ and $0<t\le\kappa_\varepsilon r$.
+\item[(3)] \emph{The boundary regime $t=\kappa r$.} Let $c_\pm(\kappa)$ and $C_\pm(\kappa)$ be the lower and upper limits, as $r\to\infty$, of
+$-r^{-2}\log\P\{\pm Z_r>\kappa r\}$. Then $c_\pm(\kappa)/\kappa^2\to\frac12$ and $C_\pm(\kappa)/\kappa^2\to\frac12$ as $\kappa\to0$; for the events
+$\{\pm r\,\bar n(r,h)>\kappa r\}$ the corresponding constants are asymptotic to $8\pi\kappa^2/(\zeta(3)\|\Delta h\|_{L^2}^2)$.
+\end{itemize}
+The constants in (1) are explicit, but $C$ is very large and $\lambda_0$ is very small. (3) and (2) answer Problems~7.2 and~7.4 of the companion
+paper on large deviations of these statistics (problem N078).
+
+\emph{Proof in brief.} By Green's formula, $X_r=\int_{\C}g_r(z)\,(\log|\hat F(z)|+\frac12\gamma_{\rm Euler})\,dm(z)$, where $m$ is Lebesgue
+measure, $g_r=(\Delta h)(\cdot/r)$ and
+$\hat F(z)=F(z)e^{-|z|^2/2}$, a Gaussian field with $|\E\hat F(z)\overline{\hat F(w)}|=e^{-|z-w|^2/2}$. For small $\lambda$ the support of $g_r$
+is covered by squares of side $\lambda^{-1/2}$ separated by corridors of width $2\sqrt{6\log(1/\lambda)}$, and on the squares $\log|v|$ is
+replaced by $\frac12\log(|v|^2+\lambda^2)$. Gaussian interpolation with a field whose restrictions to different squares are independent shows
+that the exponential moment factorizes up to a negligible factor. The contribution of each square is expanded to second order with a cubic
+error, and the corridors and the regularization error are controlled by H\"older's inequality with exponent $1+\lambda^{1/8}$ and by a-priori
+bounds from Jensen's inequality over the cells of a lattice. Every error term is $\lambda^2r^2$ times a quantity depending on $\lambda$ alone, so
+no relation between $\lambda$ and $r$ is needed. (2) and (3) follow from (1) by exponential tilting (for bounded $t$, by the central limit
+theorem).
+
+\emph{Credit.} As far as we can tell, (1)--(3) are new: no work up to 2026 answers the question. The tools are standard; Gaussian interpolation is
+classical (Kahane \cite{Ka86}, Talagrand \cite{Ta11}), and its use for the zeros of the Gaussian entire function appears to be new (a known
+technique in a new application).
+
+\noindent\emph{Still open:} bounds $|\kappa_m(X_r)|\le m!\,c^{-m}r^2$ for the cumulants (equivalently, analyticity of the cumulant generating
+function in a fixed complex disc), which would give asymptotics of the ratios $\P\{\pm Z_r>t\}/\bar\Phi(t)$ themselves; whether the relative error
+in (1) is of order $|\lambda|$; the rate function at speed $r^2$ for fixed $\kappa$ (Problem~7.1 of the companion paper; its Problem~7.3 is also
+open); linear response without a condition of the form $\lambda\log^dr\to0$ for general stationary splittable random fields; analogues for other
+ensembles.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/tsirelson-moderate/AUDIT.md}.\\
+Paper: \emph{Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range $t=o(r)$},
+\texttt{paper/tsirelson-moderate/main.pdf} (Curated by Paata Ivanisvili).\par}
 
 \begin{thebibliography}{99}
 \bibitem{FH99} P.~J.~Forrester and G.~Honner, \emph{Exact statistical properties of the zeros of complex random polynomials},
@@ -128,5 +183,8 @@ arXiv:1711.05247.
 arXiv:1810.05673.
 \bibitem{Ts19} B.~Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach.\ V}, preprint (2019);
 arXiv:1909.03238.
+\bibitem{Ka86} J.-P.~Kahane, \emph{Une in\'egalit\'e du type de Slepian et Gordon sur les processus gaussiens}, Israel J.\ Math.\
+\textbf{55} (1986), no.~1, 109--110.
+\bibitem{Ta11} M.~Talagrand, \emph{Mean field models for spin glasses. Volume I: Basic examples}, Springer, Berlin, 2011.
 \end{thebibliography}
 \end{document}

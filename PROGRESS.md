@@ -579,3 +579,4 @@
 - 2026-12-08 00:48 PT — density-zero-spectrum paper revision 1 (all required fixes of both audits; one consistent scope statement; 15 pp.). Sent to both auditors for confirmation.
 - 2026-12-08 00:58 PT — density-zero-spectrum paper FINAL (paper 69; both paper auditors PASS on revision 1; 15 pp.; "Spectra on separated skeletons and a question of Nazarov and Olevskii"). README and REPORT updated.
 - 2026-12-08 00:59 PT — problem-sheet sync launched for the ten verified problems whose sheets still said "No progress yet." (N047, N077, N083, N133, N134, N140, N161, N166, N167, N228).
+- 2026-12-08 01:27 PT — problem sheets synced: the ten verified problems whose sheets said "No progress yet." now have full "Our progress" sections (answer, proof in brief, credit, still open, audit record, final paper); PDFs rebuilt (author metadata checked).

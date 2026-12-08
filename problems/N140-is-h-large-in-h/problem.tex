@@ -27,7 +27,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: coefficient problems and plank-type arguments).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419; no arXiv version \cite{N97}. Part~5, ``Concluding remarks (written a year later)'', last sentence of the first paragraph.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes: under the Bessel inequality (even with real coefficients only) and $\|\psi_j\|_{(H^\infty)^*}\ge\beta$, there is always $F\in H^\infty(\D)$ with $\|F\|_\infty<143\beta^{-4}$ and $|(F,\psi_j)_{H^2}|\ge a_j$ for all $j$, and $F$ can be taken in the disc algebra; the best constant lies between $1.144\beta^{-1}$ and $143\beta^{-4}$; paper final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -50,15 +50,67 @@ for all $j$. Is it true that for every positive $(a_j)$ with $\sum_ja_j^2=1$ the
 \begin{itemize}
 \item \textbf{The real-variable analogue is solved} \cite{N97}: $L^\infty(T)$ (indeed $L^p(T)$, $2\le p\le\infty$) is large in $L^2(T)$ for every Bessel system with $\int|\psi_j|\ge\beta$ (resp.\ $\|\psi_j\|_q\ge\beta$), with $\|F\|_p\le5\beta^{-2}$, and $C(T)$ is large as well. The proof maximizes Bang's functional over random-sign sums $\sum_j\varepsilon_ja_j\psi_j$ and uses the metric projection of $L^2$ onto the ball $sB_{L^\infty}$, which is explicit (truncation).
 \item \textbf{Obstruction.} For $H^\infty(\D)\subset H^2(\D)$ there is no comparably explicit projection onto the ball, and the source records no partial result for $H^\infty$ (catalog assessment of \cite{N97}).
-\item \textbf{Related open question.} N139 asks the same for $U(\T)$; there a weaker statement with a logarithmic loss is proved in \cite[Part~3]{N97}. No analogous partial result for $H^\infty$ is known to us.
+\item \textbf{Related open question.} N139 asks the same for $U(\T)$; there a weaker statement with a logarithmic loss is proved in \cite[Part~3]{N97}. No analogous partial result for $H^\infty$ is known to us. The verified result of this project answers the question for $H^\infty$ affirmatively (see the section \emph{Our progress}).
 \item \textbf{Most recent confirmation of openness.} No work on the coefficient problem in $H^\infty$ for general Bessel systems was found; Verreault's survey \cite{Ver} (\S5.3) discusses \cite{N97} without reporting progress (openness check of 6 December 2026).
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- the question is answered.
+
+\begin{quote}
+\textbf{Answer: yes}, with a constant that depends only on $\beta$. Let $m$ be the normalized arc length on $\T$, write
+$\langle F,\psi\rangle=(F,\psi)_{H^2}=\int_\T F\bar\psi\,dm$ and $\|\psi\|_*=\|\psi\|_{(H^\infty)^*}$, and assume only the Bessel inequality with real
+coefficients,
+\[
+(B_\R)\qquad\Bigl\|\sum_jc_j\psi_j\Bigr\|_{H^2}\le\Bigl(\sum_jc_j^2\Bigr)^{1/2}\quad\text{for all finitely supported real }(c_j),
+\]
+which follows from the inequality with complex coefficients in the problem. Let $c_1=\frac\pi4-\frac12\log2\approx0.43882$, $c_2=1/(2c_1)$ and
+$K_0=4(1+32\sqrt2\,c_2^2/e)\approx90.455$, so that $\frac\pi2K_0\approx142.09$. Let $J$ be a countable index set.
+\begin{itemize}
+\item[(1)] If $\{\psi_j\}_{j\in J}\subset H^2$ satisfies $(B_\R)$ and $\|\psi_j\|_*\ge\beta$ for all $j$, where $0<\beta\le1$, then for every family of
+positive numbers $a_j$ with $\sum_ja_j^2=1$ there is $F\in H^\infty(\D)$ with $\|F\|_\infty\le\frac\pi2K_0\beta^{-4}<143\beta^{-4}$ and
+$|\langle F,\psi_j\rangle|\ge a_j$ for every $j$.
+\item[(2)] Under the same hypotheses, for every $C>\frac\pi2K_0\beta^{-4}$ such an $F$ exists in the disc algebra with $\|F\|_\infty\le C$.
+\item[(3)] If $\{\psi_j\}_{j\in J}$ satisfies only $(B_\R)$, then for every family of nonnegative numbers $a_j$ with $\sum_ja_j^2\le1$ there is
+$F\in H^\infty$ with $\|F\|_\infty\le\frac\pi2$ and $|\langle F,\psi_j\rangle|\ge a_j\|\psi_j\|_*^4/K_0$ for every $j$. Consequently, for a system
+satisfying $(B_\R)$, $H^\infty$ is large if and only if the disc algebra is large, and if and only if $\inf_j\|\psi_j\|_*>0$.
+\item[(4)] Under the hypotheses of (1) there is also $F\in H^2$ with $|\langle F,\psi_j\rangle|\ge a_j$ for every $j$, $|F(0)|\le\pi\beta^{-2}$ and
+Garsia norm $\sup_{z\in\D}(\int_\T|F-F(z)|^2P_z\,dm)^{1/2}\le\pi\beta^{-2}$, where $P_z$ is the Poisson kernel (so $F\in\mathrm{BMOA}$), and
+$\|F\|_{H^p}\le\pi\beta^{-2}/\sin(\pi/p)$ for $2\le p<\infty$; these $H^p$ bounds are not uniform in $p$.
+\item[(5)] The best constant $C_*(\beta)$ in (1) satisfies $C_*(\beta)\ge\frac{1+\sqrt5}{2\sqrt2}\,\beta^{-1}>1.144\,\beta^{-1}$. If all $\psi_j$ are
+polynomials of degree less than $k$ and $\|\psi_j\|_*\ge\beta$ (no Bessel condition), there is a polynomial solution of degree less than $k$ with
+$\|F\|_\infty\le\sqrt k\,\beta^{-1}$.
+\end{itemize}
+The proofs give (1)--(3) with $|\operatorname{Re}\langle F,\psi_j\rangle|$ in place of $|\langle F,\psi_j\rangle|$.
+
+\emph{Proof in brief.} Nazarov's proof for $L^\infty$ maximizes $\int\Phi(f)$ over the sums $f=\sum_j\varepsilon_ja_j\psi_j$, $\varepsilon_j=\pm1$,
+with $\Phi''(x)=(1+x^2)^{-1}$, and takes $F$ proportional to $\Phi'(f)$; for $H^\infty$ this gradient is bounded but not analytic. Here
+$I(f)=\int_\T\Phi(f)\,dm$, with the radial function $\Phi(z)=\varphi(|z|)$, $\varphi'=\arctan$, is replaced by its partial minimization
+$\Psi_\lambda(f)=\min_k\bigl(I(f+k)+\frac\lambda2\|k\|_2^2\bigr)$ over anti-analytic $k\in L^2\ominus H^2$, $\lambda>0$. At the minimizer the gradient
+$G=\nabla\Phi(f+k)$ is bounded by $\frac\pi2$ and its anti-analytic part has norm at most $\sqrt\lambda$, so its weak limits as $\lambda\to0$ lie in
+the ball of radius $\frac\pi2$ of $H^\infty$. An exact identity splits the change of $\Psi_\lambda$ under a sign flip into a first-order term, which
+involves only the analytic part of $G$, and a Bregman term. The Bregman term is bounded below by testing against the bounded analytic function
+$\nu_\psi O$, where $\nu_\psi$ is a norming function of $\psi=\psi_j$ in the unit ball of $H^\infty$ and $O$ is an outer function that cuts off the
+values above a height of order $\beta^{-2}$; this cutoff is the source of the exponent $4$. For the disc algebra Nazarov's multi-scale argument for
+$C(T)$ is used, with the dilations $F(rz)$ as the scales.
+
+\emph{Credit.} For the standard system $\psi_j=z^j$ the conclusion of (2) is classical (Kislyakov \cite{Ki1}). The survey \cite[\S5.3]{Ver} presents
+Nazarov's theorem and does not mention Hardy spaces, and no later work on the question was found. (4) is known in substance (it follows from
+Nazarov's theorem and the boundedness of the Riesz projection); the direct argument improves the constant from $3\pi$ to $\pi$. The ingredients of the
+proofs are classical: Nazarov's sign maximization, the duality between $H^\infty$ and $L^1/H^1_0$, and outer functions with prescribed modulus. As far
+as we can tell, (1)--(3) and the combination of ingredients in their proofs are new.
+
+\noindent\emph{Still open:} the order of growth of $C_*(\beta)$ as $\beta\to0$, which lies between $\beta^{-1}$ and $\beta^{-4}$ (in particular,
+whether $C_*(\beta)\le C\beta^{-2}$, as for real $L^\infty$). Nazarov's question about $U(\T)$ in the same passage (problem N139) is not addressed.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/hinf-large/AUDIT.md}.\\
+Paper: \emph{On the largeness of $H^\infty$ in $H^2$: an answer to a question of Nazarov}, \texttt{paper/hinf-large/main.pdf} (Curated by Paata Ivanisvili).\par}
 
 \begin{thebibliography}{99}
 \bibitem{N97} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419.
 \bibitem{Ver} W.~Verreault, \emph{Plank theorems and their applications: a survey}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{58} (2026), no.~1, e70230 (published online 2025), DOI 10.1112/blms.70230, arXiv:2203.05540.
+\bibitem{Ki1} S.~V.~Kislyakov, \emph{Fourier coefficients of boundary values of functions analytic in a disk and in a bidisk}, Trudy Mat.\ Inst.\ Steklov.\ \textbf{155} (1981), 77--94 (Russian).
 \end{thebibliography}
 \end{document}

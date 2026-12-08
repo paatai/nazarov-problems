@@ -25,7 +25,7 @@
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} F.~Nazarov, A.~Olevskii, \emph{A function with support of finite measure and ``small'' spectrum}, in: \emph{50 Years with Hardy Spaces} (a tribute to V.~P.~Havin), Oper.\ Theory Adv.\ Appl.\ \textbf{261}, Birkh\"auser, 2018, 389--393; arXiv:1701.09114, DOI 10.1007/978-3-319-59078-3\_19 \cite{NO}. Location: Remark at the end of \S2 ``Proof'', p.~4 of the arXiv version.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- if $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated, no indicator function of a set of finite positive measure has its spectrum in $\Lambda+[-W,W]$, and such sets $\Lambda+[-W,W]$ can have uniform density zero; for skeletons $\Lambda$ of Riesz type, a product of two functions with spectra in $\Lambda+[-W,W]$ vanishes only if one factor does, so the support of such a function is recurrent; the question itself remains open; paper final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -60,7 +60,63 @@ Is there a nonzero $F\in L^2(\R)$ supported on a set of finite measure whose spe
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Answer (partial).} Write $\operatorname{spec}F$ for the closed support of $\widehat F$, and let
+\[
+D^*(Q)=\lim_{R\to\infty}\sup_{x\in\R}\frac{|Q\cap(x-R,x+R)|}{2R}
+\]
+be the uniform density of a closed set $Q\subset\R$; an \emph{example} is a nonzero $F\in L^2(\R)$ vanishing off a set of finite measure with
+$D^*(\operatorname{spec}F)=0$. Let $W>0$. A set $\Lambda\subset\R$ is $\rho$-separated if distinct points of $\Lambda$ are more than $\rho$ apart. A
+\emph{Riesz skeleton} is a set
+\[
+\Lambda=\Bigl\{\sum_jm_jk_j:\ m_j\in\Z,\ |m_j|\le A_j,\ m_j=0\text{ for all but finitely many }j\Bigr\}
+\]
+with positive integers $A_j$ and positive numbers $k_j$. With $r_J=\sum_{j<J}A_jk_j$ and $C_J=\prod_{j<J}(2A_j+1)$, consider the conditions (S1)
+$k_J>4(r_J+W)$ for all $J\ge1$, and (S2) $C_J/k_J\to0$ as $J\to\infty$. Under (S1) the set $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated, and under
+(S1) and (S2) the set $\Lambda+[-W,W]$ has uniform density zero.
+\begin{itemize}
+\item[(1)] If $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated, $S\subset\R$ is measurable, $|S|<\infty$, and $\operatorname{spec}1_S\subset\Lambda+[-W,W]$,
+then $|S|=0$. For every $W>0$ and every sequence $(A_j)$ there are Riesz skeletons satisfying (S1) and (S2); for each of them
+$D^*(\Lambda+[-W,W])=0$ and no indicator function of a set of finite positive measure has its spectrum in $\Lambda+[-W,W]$, and $(k_j)$ can be chosen so
+that $\Lambda+[-W,W]$ also contains the support of the Fourier transform of a nonzero finite positive measure concentrated on a Lebesgue null set.
+Under stronger separation hypotheses, (1) extends to functions with finitely many values.
+\item[(2)] Let $\Lambda$ be a Riesz skeleton satisfying (S1), and let $H_{\Lambda,W}=\{F\in L^2(\R):\operatorname{spec}F\subset\Lambda+[-W,W]\}$. If
+$F,G\in H_{\Lambda,W}$ and $FG=0$ almost everywhere, then $F=0$ or $G=0$. Consequently, if $F\in H_{\Lambda,W}$ is nonzero and vanishes almost
+everywhere off a measurable set $S$, then $|S\cap(S-s)|>0$ and $|S\cap(s-S)|>0$ for every $s\in\R$. No arithmetic independence of the $k_j$ is
+needed.
+\item[(3)] Known exclusions, which the paper records with proofs. By the periodization argument of Benedicks \cite{Be}, the spectrum $Q$ of an example satisfies
+$|\R\setminus(Q+c\Z)|=0$ for every $c>0$; this excludes skeletons in a lattice $c\Z$ with $c>2W$ (among them the skeletons carrying singular measures
+in (1)) and fast-growing skeletons. Nazarov's extension of Zygmund's theorem on lacunary series to the line \cite[\S3.5]{Na} excludes spectra in sets
+satisfying his partition condition, for instance $\{0,\pm k_1,\pm k_2,\dots\}+[-W,W]$ with $\inf_jk_{j+1}/k_j>1$; Riesz skeletons satisfying (S1)
+violate this condition.
+\end{itemize}
+Hence (1) gives information beyond these known exclusions only for skeletons such that $\Lambda+[-W,W]+c\Z$ has full measure for every $c>0$ and
+$\Lambda+[-W,W]$ violates Nazarov's condition; no such Riesz skeleton is known.
+
+\emph{Proof in brief.} A function with spectrum in $\Lambda+[-W,W]$ is a sum $\sum_\lambda e^{2\pi i\lambda x}f_\lambda(x)$ with amplitudes $f_\lambda$
+of spectrum in $[-W,W]$. When $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated, the pieces of $\widehat{FG}$ near the points of $\Lambda+\Lambda$ are
+disjoint, so products are computed blockwise from the amplitudes. For $F=1_S$ the identity $F^2=F$ says that, for every $x$, the function
+$\Phi_x=\sum_\gamma f_\gamma(x)\chi_\gamma$ on the compact dual group of the group generated by $\Lambda$ is idempotent, so it takes only the values $0$
+and $1$. Then $\|\Phi_x-\Phi_y\|_{L^1}=\|\Phi_x-\Phi_y\|_{L^2}^2\le C|x-y|^2$, so $x\mapsto\Phi_x$ is constant and all amplitudes vanish. For (2) the
+amplitudes are lifted to $L^2(\mathbb T^\N)$, $\mathbb T=\R/\Z$, through the coordinates $m_j$ of the Riesz skeleton; $FG=0$ gives $\Phi_x\Psi_x=0$, and a zero-one law
+for the zero set of $\Phi_x$, together with the analyticity of the amplitudes, gives $F=0$ or $G=0$.
+
+\emph{Credit.} As far as we can tell, (1) and (2) and their corollaries are new; for (1) this refers to the statement in its generality, since besides
+the separation of $\Lambda\cup(\Lambda+\Lambda)$ it needs no growth or arithmetic hypotheses. The exclusions in (3) are known or known in substance
+(Benedicks \cite{Be}, Nazarov \cite[\S3.5]{Na}), and the further observations of the paper, among them a minor variant of the theorem of Amit and
+Olevskii \cite{AmO}, use known methods.
+
+\noindent\emph{Still open:} the question itself; whether some Riesz skeleton satisfying (S1) and (S2), with $\Lambda+[-W,W]+c\Z$ of full measure for
+every $c>0$, carries the spectrum of a nonzero function vanishing off a set of finite measure (this would answer the question, and by (1) such a
+function is not an indicator function); whether such Riesz skeletons exist; and whether some set $S$ with $0<|S|<\infty$ has
+$D^*(\operatorname{spec}1_S)<1$.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/density-zero-spectrum/AUDIT.md}.\\
+Paper: \emph{Spectra on separated skeletons and a question of Nazarov and Olevskii}, \texttt{paper/density-zero-spectrum/main.pdf} (Curated by Paata Ivanisvili).\par}
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
@@ -71,5 +127,6 @@ No progress yet.
 \bibitem{KV} P.~P.~Kargaev, A.~L.~Volberg, \emph{Three results concerning the support of functions and their Fourier transforms}, Indiana Univ.\ Math.\ J.\ \textbf{41} (1992), 1143--1164.
 \bibitem{AmO} T.~Amit, A.~Olevskii, \emph{On the annihilation of thin sets}, arXiv:1711.04131 (2017).
 \bibitem{KP} S.~V.~Kislyakov, P.~S.~Perstneva, \emph{Indicator functions with uniformly bounded Fourier sums and large gaps in the spectrum}, J.\ Fourier Anal.\ Appl.\ (2021); arXiv:2006.02561.
+\bibitem{Na} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
 \end{thebibliography}
 \end{document}

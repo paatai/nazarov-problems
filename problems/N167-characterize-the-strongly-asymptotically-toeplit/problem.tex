@@ -26,7 +26,7 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} F.~Nazarov, J.~H.~Shapiro, \emph{On the Toeplitzness of composition operators}, Complex Var.\ Elliptic Equ.\ \textbf{52} (2007), no.~2--3, 193--210; DOI 10.1080/17476930601065342 (no arXiv version) \cite{NS}. Location (pages of the author preprint dated December 1, 2005): Introduction, outline paragraph, p.~2; \S3 ``Strong Asymptotic Toeplitzness'', paragraph before Theorem~3.3, p.~13.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- for $\varphi\ne\mathrm{id}$, $C_\varphi$ is strongly asymptotically Toeplitz if and only if $\beta<1$ a.e.\ on $E=\{|\varphi|=1\}$, where $\beta$ is the unrestricted lower limit of $(1-|\varphi(z)|)/(1-|z|)$ at the boundary, equivalently if and only if $\varphi$ has a finite angular derivative of modulus less than $1$ at a.e.\ point of $E$; for every $\varphi$ that is not a rotation, $\lim_n\|S^{*n}C_\varphi S^nf\|^2=\int_{E\cap\{\beta>1\}}|f\circ\varphi|^2\,dm$; paper final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -53,7 +53,58 @@ For $\varphi(0)=0$, $\varphi\ne\mathrm{id}$, the answer is known: $C_\varphi$ is
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- the question is answered.
+
+\begin{quote}
+\textbf{Answer.} Let $m$ be normalized arc length on $\T=\partial U$, let $E$ be the set of $\zeta\in\T$ at which the radial limit $\varphi(\zeta)$
+exists and has modulus $1$, and put $\psi(\zeta)=\bar\zeta\varphi(\zeta)$ on $\T$. For $\zeta\in\T$ let
+\[
+\beta(\zeta)=\liminf_{z\to\zeta,\ z\in U}\frac{1-|\varphi(z)|}{1-|z|}\in(0,\infty],
+\]
+the lower limit being taken over all $z\in U$ tending to $\zeta$, not only nontangentially, and let $O_>=\{\zeta\in\T:\beta(\zeta)>1\}$, an open set.
+Let $P_+$ be the orthogonal projection of $L^2(m)$ onto $H^2$. A rotation is a map $z\mapsto\omega z$ with $|\omega|=1$.
+\begin{itemize}
+\item[(A)] If $\varphi$ is not a rotation, then $\|P_+(\psi^ng)-\mathbf 1_{E\cap O_>}\psi^ng\|_{L^2(m)}\to0$ for every $g\in L^2(m)$. In particular, for
+every $f\in H^2$, $\|S^{*n}C_\varphi S^nf-\mathbf 1_{E\cap O_>}\psi^n\,(f\circ\varphi)\|\to0$ and
+$\lim_n\|S^{*n}C_\varphi S^nf\|^2=\int_{E\cap O_>}|f\circ\varphi|^2\,dm$.
+\item[(B)] Let $\varphi\ne\mathrm{id}$. The following are equivalent: (a) $C_\varphi$ is strongly asymptotically Toeplitz; (b) $S^{*n}C_\varphi S^n\to0$
+in the strong operator topology; (c) $\beta<1$ a.e.\ on $E$; (d) at a.e.\ $\zeta\in E$, $\varphi$ has a finite angular derivative with
+$|\varphi'(\zeta)|<1$; (e) at a.e.\ $\zeta\in E$, the radial limit of $\varphi'$ exists and has modulus less than $1$. If $\varphi$ is not a rotation and
+these conditions fail, then $\lim_n\|S^{*n}C_\varphi S^n1\|^2=m(E\cap O_>)>0$.
+\item[(C)] Consequences. If $\varphi(0)=0$ and $\varphi$ is not a rotation, then $\beta>1$ on $\T$, so $C_\varphi$ is strongly asymptotically Toeplitz if
+and only if $m(E)=0$. If $V\subset\T$ is open and $\varphi$, not a rotation, extends continuously to $U\cup V$ with $|\varphi|=1$ on $V$ and $|\varphi|<1$
+a.e.\ on $\T\setminus V$, then $\lim_n\|S^{*n}C_\varphi S^nf\|^2=\int_{V\cap\{|\varphi'|>1\}}|f\circ\varphi|^2\,dm$, so $C_\varphi$ is strongly
+asymptotically Toeplitz if and only if $|\varphi'|\le1$ at every point of $V$; this sharpens \cite[Thm.~3.4]{NS}, whose hypothesis
+$\sup_U|\varphi'|<1$ is not necessary. If $\varphi$ is inner and not a rotation, then
+$\lim_n\sum_{k\ge n}|\widehat{\varphi^n}(k)|^2=m(O_>)\ge\arccos|\varphi(0)|/\pi$, with equality for automorphisms. If $\varphi$ fails to have a finite
+angular derivative on a subset of $E$ of positive measure, then $C_\varphi$ is not strongly asymptotically Toeplitz. For an explicit family of outer
+functions $\varphi_w$, $w>0$, with $m(E)=\frac12$, $C_{\varphi_w}$ is strongly asymptotically Toeplitz if and only if $w\le2$.
+\end{itemize}
+
+\emph{Proof in brief.} An identity gives $S^{*n}C_\varphi S^nf=P_+(\psi^ng)$ with $g=f\circ\varphi$, so the question is how much of $\psi^ng$ remains
+in $H^2$. Where $\beta>1$, the Julia quotient exceeds $1$ on a full neighbourhood in $U$, so $|\varphi(z)|<|z|$ there and $\psi=\varphi/z$ is holomorphic
+with modulus less than $1$ on a region next to the arc; Cauchy's theorem moves the negative Fourier coefficients of $\mathbf 1_K\psi^ng$ onto curves
+inside $U$, where $|\psi|^n\to0$, and Carleson's embedding theorem controls the resulting integrals, so this part of the mass stays in $H^2$. Where
+$\beta<1$, on compact sets chosen by Egorov's theorem the Julia quotient stays below $1-\eta$ on a sawtooth region, $z/\varphi$ maps that region into
+$U$, and the same Cauchy--Carleson argument removes the nonnegative Fourier coefficients, so this part of the mass leaves $H^2$. The set $\{\beta=1\}$ is
+null unless $\varphi$ is a rotation, by a lemma of the companion paper on the WAT conjecture (problems N166 and N228).
+
+\emph{Credit.} As far as we can tell, (A) and (B) are new: no work citing \cite{NS} that we found characterizes the strongly asymptotically Toeplitz
+composition operators when $\varphi(0)\ne0$; of \cite{LMMN}, which also investigates strong asymptotic Toeplitzness of weighted composition operators,
+only the abstract could be read. The case $\varphi(0)=0$ is due to Nazarov and Shapiro \cite[Props.~3.1--3.2]{NS}. For inner functions, the failure of
+strong asymptotic Toeplitzness is \cite[Thm.~3.3]{NS} and the inequality behind the lower bound is \cite[(17)]{NS}, while the value of the limit and
+the bound $\arccos|\varphi(0)|/\pi$ are new as far as we know. The ``if'' half of the statement on arcs can also be obtained by the method of proof of
+\cite[Thm.~3.4]{NS}; its ``only if'' half and the value of the limit are new as far as we know.
+
+\noindent\emph{Still open:} rates of convergence (for instance, under what conditions is
+$\|S^{*n}C_\varphi S^n1\|^2-m(E\cap O_>)=O(n^{-1/2})$?); whether the characterization holds on $H^p$, $1<p<\infty$, and for the weighted composition
+operators and Banach spaces of \cite{LMMN}; and the corresponding question for the adjoints $C_\varphi^*$ \cite{CN}, which these methods do not
+address.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/sat-composition/AUDIT.md}.\\
+Paper: \emph{Strongly asymptotically Toeplitz composition operators}, \texttt{paper/sat-composition/main.pdf} (Curated by Paata Ivanisvili).\par}
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

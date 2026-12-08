@@ -33,7 +33,10 @@
 Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412, DOI~10.1353/\allowbreak ajm.2005.0030.
 Section~7.2 ``At which scale does quasisymmetry break?'' (p.~31 of the arXiv v2 PDF). Theorem numbers follow arXiv v2.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- question (b) is answered yes: for every
+$0<c<j_{0,1}\approx2.4048$ and every large $n$ there is a nonzero spherical harmonic of degree $n$ vanishing at the north pole whose positivity set
+occupies at most a fraction $17/\log n\le35/\log\lambda_n$ of the cap of radius $c/n$ about it; question (a), the slowest admissible rate of decay,
+remains open; paper final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -99,7 +102,53 @@ of the examples would have to survive this distortion.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Answer: (b) yes; (a) open.} Let $\mathcal H_n$ be the space of real spherical harmonics of degree $n$, $\lambda_n=n(n+1)$, $\mathbf n$ the
+north pole, $B(x,r)$ the closed geodesic cap of radius $r$ about $x$, and
+$\operatorname{ratio}(f,D)=\operatorname{Area}(\{f>0\}\cap D)/\operatorname{Area}(D)$. Let $j_{0,1}\approx2.4048$ be the first positive zero of $J_0$,
+and $\vartheta_{n,1}$ the smallest positive zero of $\vartheta\mapsto P_n(\cos\vartheta)$.
+\begin{itemize}
+\item[(A)] Let $0<c<j_{0,1}$. There is $n_0(c)$ such that for every $n\ge n_0(c)$ there is $u_n\in\mathcal H_n$ with $u_n\not\equiv0$,
+$u_n(\mathbf n)=0$ and $\operatorname{ratio}(u_n,B(\mathbf n,c/n))\le17/\log n\le35/\log\lambda_n$. Since $(c/n)\sqrt{\lambda_n}\to c$, this answers
+(b) with $C=35$ and $K=\max\{1/c,\sqrt2\,c\}$; the constants $17$ and $35$ do not depend on $c$.
+\item[(A$'$)] Let $0<c<j_{0,1}$. There is $n_0'(c)$ such that for every $n\ge n_0'(c)$ and every $r\in(0,c/n]$ there is $u\in\mathcal H_n$, depending
+on $n$ and $r$, with $u\not\equiv0$, $u(\mathbf n)=0$ and $\operatorname{ratio}(u,B(\mathbf n,r))\le3/\log n\le7/\log\lambda_n$. Hence the lower
+bound $a/\log\lambda$ of \cite{NPS} for radii below $(\lambda\log\log\lambda)^{-1/2}$ is sharp up to the constant. The dependence on $r$ cannot be
+removed: for a fixed nonzero $u\in\mathcal H_n$ with $u(\mathbf n)=0$ the ratio tends to $\frac12$ as $r\to0$.
+\item[(B)] Let $n\ge1$. (i) No $f\in\mathcal H_n$ with $f\not\equiv0$ is $\le0$ on a cap $B(x,s)$ with $s>\vartheta_{n,1}$, and the radius
+$\vartheta_{n,1}$ is optimal. (ii) $\vartheta_{n,1}<j_{0,1}/(n+\frac12)<j_{0,1}\lambda_n^{-1/2}$. Consequently, for
+$4j_{0,1}/(n+\frac12)\le r\le\pi/2$, the positivity set of a nonzero $f\in\mathcal H_n$ in a cap of radius $r$ is not contained in a strip of width
+at most $r$ around a diameter of the cap.
+\item[(C)] Let $f\in\mathcal H_n$, $f\not\equiv0$, $\vartheta_{n,1}<s\le\pi$ and $\delta\ge0$. If $\operatorname{ratio}(f,B(x,2s))\le\delta$, then
+there is $y\in B(x,s)$ with $f(y)=0$ and $\operatorname{ratio}(f,B(y,s))\le4\delta$.
+\end{itemize}
+
+\emph{Proof in brief.} The harmonics are those of \cite[\S6.2]{NPS}, built from an entire function that is close to $\exp(e^w)$ in the half-strip
+$\{\operatorname{Re}w\ge0,\ |\operatorname{Im}w|\le\pi/2\}$ and bounded outside it, but transplanted to caps of radius comparable to $1/n$
+instead of extremely small caps. They are estimated through an exact formula: in a stereographic coordinate $z$, the harmonic transplanted from a
+polynomial $p$ with $p(0)\in\R$ equals $2\operatorname{Re}p(z)-p(0)P_n(\cos\vartheta)-2\operatorname{Re}\int_\gamma R_z'(t)\,p(t)\,dt$, where
+$R_z(t)$ is a polynomial in $t$, so the path $\gamma$ from $0$ to $z$ can be chosen to avoid the half-strip. The only distortion of order one is the
+term $-p(0)P_n(\cos\vartheta)\approx-J_0(n\vartheta)$, which is harmless when $c<j_{0,1}$. (B)(i) follows from Green's identity with the zonal
+harmonic $P_n(\cos\vartheta)$ on the cap of radius $\vartheta_{n,1}$, (B)(ii) from a Sturm comparison with $J_0$, and (C) from (B)(i).
+
+\emph{Credit.} As far as we can tell, (A) and (A$'$) are new; the harmonics are those of \cite[\S6.2]{NPS}, and the new part is the estimate. The
+closest known result is a deterministic statement of Muirhead--Wigman \cite[Proposition~5.4(b)]{MW26}: a fixed sign imbalance, on caps that need
+not be centred at a zero, at radii from $C\lambda^{-1/2}$ to $\lambda^{-1/4}/C$; it neither implies (A) nor follows from it. The integral formula is
+classical in substance (Bauer--Peschl; Vekua's representation of solutions of elliptic equations with analytic coefficients), and the idea of
+moving the contour away from the half-strip also appears, in another setting, in an unrefereed 2026 preprint. (B) is folklore, and (C) is an
+elementary consequence of it.
+
+\noindent\emph{Still open:} question (a), i.e.\ whether a bound $C/\log\lambda$ is possible on caps of radius $K/n$ centred at zeros for some
+$K\ge j_{0,1}$ (the construction fails for $c>j_{0,1}$), on caps of radius $r_n$ with $nr_n\to\infty$, or with $r_n=n^{-\gamma}$ for some
+$\gamma<1$; and whether there is a matching lower bound $a(c)/\log n$ on caps $B(x,c/n)$ centred at zeros.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/quasisymmetry-scale/AUDIT.md}.\\
+Paper: \emph{Logarithmic sign asymmetry of spherical harmonics at the wavelength scale}, \texttt{paper/quasisymmetry-scale/main.pdf}
+(Curated by Paata Ivanisvili).\par}
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},

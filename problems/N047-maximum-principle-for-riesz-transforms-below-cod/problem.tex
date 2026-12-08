@@ -37,7 +37,11 @@
 (3) B.~Jaye, F.~Nazarov, A.~Volberg, St.~Petersburg Math.~J.\ \textbf{24} (2013), 903--938, DOI~10.1090/S1061-0022-2013-01272-6; arXiv:1204.2135; Introduction, p.~3 (with Proposition~6.8) \cite{JNV13}.
 (4) Attribution: B.~Jaye (joint work with F.~Nazarov), talk abstract \emph{Reflectionless measures and the $s$-Riesz transform}, Oberwolfach Report 34/2017, Question \cite{Jay17}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the best constant $C^*(d,s)$ satisfies
+$C^*(d,s)\ge(1+\rho_m(s)^2)^{1/2}$ for every integer $1\le m\le d-1$ and $0<s<m$, where $\rho_m(s)$ is an explicit ratio of Gamma functions that
+tends to $\infty$ as $s\uparrow m$ (so $C^*(3,1)>1.8620$, and the constant of Eiderman--Nazarov for $0<s<1$ blows up as $s\uparrow1$), and
+$\rho_m(s)$ is the sharp constant for measures on $m$-planes when $m-1\le s<m$; whether $C^*(d,s)<\infty$ for $1\le s<d-1$ remains open; paper
+final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -76,7 +80,62 @@ Let $1\le s<d-1$. Is there $C=C(d,s)$ such that $\sup_{\R^d}|R^s\mu|\le C\sup_{\
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Answer (partial).} Let $C^*(d,s)\in[1,\infty]$ be the best constant in the problem, that is, the supremum of
+$\sup_{\R^d}|R^s\mu|/\sup_{\operatorname{supp}\mu}|R^s\mu|$ over all $\mu=\rho\,dm_d$ with $\rho\ge0$ continuous, compactly supported and
+$\rho\not\equiv0$; let $\theta_\mu=\sup_{x\in\R^d,\,r>0}\mu(B(x,r))/r^s$, and
+\[
+\rho_m(s)=\frac{\Gamma(\frac{m-s}2)\,\Gamma(\frac{m+1}2)}{\Gamma(\frac m2)\,\Gamma(\frac{m+1-s}2)}\qquad(m\ge1,\ 0<s<m),
+\]
+which increases from $1$ to $+\infty$ as $s$ runs over $(0,m)$; $\rho_2(1)=\pi/2$.
+\begin{itemize}
+\item[(A)] \emph{Sharp planar constant.} Let $2\le m<d$ and $m-1\le s<m$. Every planar measure $\mu=f\,dH^m|_L$ on an affine $m$-plane $L$, with
+$f\in C_c(L)$ real-valued (no sign condition), satisfies $\sup_{\R^d}|R^s\mu|\le\rho_m(s)\sup_{\operatorname{supp}\mu}|R^s\mu|$, with strict
+inequality when the right-hand side is positive. For $f\ge0$, $f\not\equiv0$, the supremum of the ratio equals $\rho_m(s)$; it is approached by
+truncations of the profile $|y|^{s-m}$ and is not attained. In $\R^3$ the best constant for measures with continuous density on a plane is
+$\rho_2(s)$ for every $s\in[1,2)$, and $\pi/2$ at $s=1$.
+\item[(B)] \emph{Lower bounds and blow-up.} Let $d\ge2$, let $1\le m\le d-1$ be an integer and $0<s<m$. Then $C^*(d,s)\ge\rho_m(s)$, so
+$C^*(d,s)\to\infty$ as $s\uparrow m$. In particular, for $0<s<1$ every admissible constant in \cite[Theorem~2.3]{EN18} is at least
+$\rho_1(s)\sim\frac2{\pi(1-s)}$ as $s\uparrow1$, and $C^*(d,s)\ge\rho_{d-1}(s)\to\infty$ as $s\uparrow d-1$, whereas $C^*(d,s)=1$ for
+$d-1\le s<d$.
+\item[(C)] \emph{Curvature boost.} Under the hypotheses of (B), $C^*(d,s)\ge(1+\rho_m(s)^2)^{1/2}$. In particular
+$C^*(3,1)\ge(1+\pi^2/4)^{1/2}=1.86209\ldots$, and planar measures are not extremal.
+\item[(D)] \emph{Round spheres, $s=1$.} Let $S\subset\R^3$ be a round sphere, $f\ge0$ continuous on $S$, $f\not\equiv0$, and $\mu=f\,d\sigma$,
+where $\sigma$ is surface measure. Then $\sup_{\R^3}|R^1\mu|\le19.2\,\sup_{\operatorname{supp}\mu}|R^1\mu|$. Moreover, the normal component of
+$R^1\mu$ on $S$ is constant and $\theta_\mu\le4\sup_{\operatorname{supp}\mu}|R^1\mu|$.
+\item[(E)] \emph{Density form.} For $0<s<d$ and $\mu$ as in the problem,
+$\sup_{\R^d}|R^s\mu|\le\sup_{\operatorname{supp}\mu}|R^s\mu|+C_1\theta_\mu$ with
+$C_1=\frac73\,4^s+8\max(1,s)\,4^{d+1}+(s+1)\max(1,s)\,2^s$; for $0<s<d-1$, $\theta_\mu\le c_2\sup_{\R^d}|R^s\mu|$ with $c_2=d\,2^{s+1}/(d-s-1)$.
+Hence, for $0<s<d-1$, $C^*(d,s)<\infty$ if and only if $\theta_\mu\le C'\sup_{\operatorname{supp}\mu}|R^s\mu|$ for all such $\mu$, for some
+$C'<\infty$.
+\end{itemize}
+
+\emph{Proof in brief.} For a planar measure, the field at a point off the plane is an average, against a positive kernel (the Poisson kernel of the
+Caffarelli--Silvestre extension \cite{CS07}), of the field in the plane, and the field in the plane satisfies the maximum principle with constant
+$1$ (for $m-1<s<m$ this is the theorem of Eiderman--Nazarov--Volberg \cite{ENV14}); this gives the upper bound in (A). Truncations of $|y|^{s-m}$ on
+logarithmic scales give sharpness, and thickening the planar extremals into continuous densities in $\R^d$ gives (B). For (C), the scaled extremal
+profile is placed at the pole of a round $m$-sphere carrying its uniform measure, whose field is normal to the sphere: on the support the two fields
+are orthogonal, while just above the pole they are parallel. (D) combines the constancy of the normal component with a direct estimate; (E) is a
+Cotlar-type inequality together with a flux estimate.
+
+\emph{Credit.} As far as we can tell, (A), (B) and (C) are new; their ingredients are classical. The sphere result (D) is partly known: the constancy
+of the normal component is elementary and classical, while we did not find the maximum principle on spheres in the literature. (E) is known in
+essence (a Cotlar-type inequality, and one half of the flux estimate \cite[Lemma~2.2]{EN18}); the explicit constants are a routine variant. The
+identity $\int|R^1\mu|^2\,d\mu=c^2(\mu)/6$ with the Menger curvature $c^2(\mu)$, used in the discussion of $s=1$, is known \cite{MV95,Far00}.
+
+\noindent\emph{Still open:} the problem itself, i.e.\ whether $C^*(d,s)<\infty$ for $1\le s<d-1$; the first open case is $d=3$, $1\le s<2$. Two
+missing lemmas are isolated: for non-integer $s\in(1,d-1)$, that every $s$-reflectionless measure $\nu$ with $\nu(B(x,r))\le Cr^s$ is zero; and, for
+$s=1$, a stability statement for lines. Either would give the maximum principle in $\R^3$ only together with a compactness step that has not been
+verified for $s\ge1$ and, for $s=1$, the flatness of $1$-reflectionless measures in $\R^3$. Also open: whether $(2-s)C^*(3,s)$ stays bounded as
+$s\uparrow2$; whether $C^*(3,1)>(1+\pi^2/4)^{1/2}$; and the maximum principle on round spheres for $1<s<2$.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/riesz-max-principle/AUDIT.md}.\\
+Paper: \emph{The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds},
+\texttt{paper/riesz-max-principle/main.pdf} (Curated by Paata Ivanisvili).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{EN18} V.~Eiderman, F.~Nazarov, \emph{On the maximum principle for the Riesz transform}, in: 50 Years with Hardy Spaces, Oper.\ Theory Adv.\ Appl.\ \textbf{261}, Birkh\"auser, Cham, 2018, 257--266; arXiv:1701.04500.
@@ -87,5 +146,8 @@ No progress yet.
 \bibitem{PT15} L.~Prat, X.~Tolsa, \emph{Non-existence of reflectionless measures for the $s$-Riesz transform when $0<s<1$}, Ann.\ Acad.\ Sci.\ Fenn.\ Math.\ \textbf{40} (2015), 957--968.
 \bibitem{VE13} A.~L.~Volberg, V.~Ya.~Eiderman, \emph{Nonhomogeneous harmonic analysis: 16 years of development}, Uspekhi Mat.\ Nauk \textbf{68} (2013), no.~6, 3--58; English transl.\ Russian Math.\ Surveys \textbf{68} (2013), no.~6, 973--1026.
 \bibitem{Tol26} X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proc.\ Int.\ Congr.\ Math.\ 2026, Vol.~2, 313--340. DOI~10.1137/25M1804054; arXiv:2607.16457.
+\bibitem{CS07} L.~Caffarelli, L.~Silvestre, \emph{An extension problem related to the fractional Laplacian}, Comm.\ Partial Differential Equations \textbf{32} (2007), no.~8, 1245--1260. DOI~10.1080/03605300600987306.
+\bibitem{MV95} M.~Melnikov, J.~Verdera, \emph{A geometric proof of the $L^2$ boundedness of the Cauchy integral on Lipschitz graphs}, Internat.\ Math.\ Res.\ Notices 1995, no.~7, 325--331. DOI~10.1155/S1073792895000249.
+\bibitem{Far00} H.~M.~Farag, \emph{Curvatures of the Melnikov type, Hausdorff dimension, rectifiability, and singular integrals on $\R^n$}, Pacific J.\ Math.\ \textbf{196} (2000), no.~2, 317--339. DOI~10.2140/pjm.2000.196.317.
 \end{thebibliography}
 \end{document}

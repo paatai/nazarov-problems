@@ -37,7 +37,10 @@ case $k=0$ of the WAT conjecture of F.~Nazarov and J.~H.~Shapiro, \emph{On the T
 Complex Var.\ Elliptic Equ.\ \textbf{52} (2007), no.~2--3, 193--210, DOI~10.1080/17476930601065342, \S2, statement after
 Proposition~2.1 (catalog id P044-Q1; problem N166 of this collection).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes: $c_n(f)=[z^n]\,f(z)^n\to0$ for every analytic
+$f:\mathbb D\to\overline{\mathbb D}$ that is not a rotation, so the rotations $z\mapsto\omega z$ with $\omega\ne1$ are the only exceptions to the question
+as literally stated; this is the case $k=0$ of the WAT conjecture, which holds for every $k$ (problem N166); paper final --- see the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -103,11 +106,48 @@ push-forward $\psi_*(m|_E)$ whose Fourier coefficients do not tend to $0$.
 one-dimensional conjecture as open. A recheck in December 2026 of the 21 works citing \cite{NS} (OpenAlex) found no proof
 and no counterexample, for $k=0$ or in general.
 \item \emph{Best known results now:} the special cases and the mean versions above; the strongest quantitative statement
-is the decay of order $1/(\log N\log\log N)$ of the averages of $|b_{n,n-k}|^2$, uniformly in $k$ \cite{AK18,AK19}.
+is the decay of order $1/(\log N\log\log N)$ of the averages of $|b_{n,n-k}|^2$, uniformly in $k$ \cite{AK18,AK19}. The verified
+result of this project now answers the question (see the section \emph{Our progress}).
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- the question is answered.
+
+\begin{quote}
+\textbf{Answer: yes}, for every $f$ that is not a rotation. Let $f$ be analytic in $\mathbb D$ with $|f|\le1$. Then
+\[
+c_n(f)=\int_{\mathbb T}f(\zeta)^n\,\bar\zeta^{\,n}\,dm(\zeta)\longrightarrow0\qquad(n\to\infty)
+\]
+if and only if $f$ is not a rotation $z\mapsto\omega z$, $|\omega|=1$. Read literally (with only the identity excluded), the question therefore has a
+negative answer exactly for the rotations with $\omega\ne1$, for which $c_n(f)=\omega^n$.
+
+This is the case $k=0$ of the following theorem, which proves the WAT conjecture (problem N166). Let $E$ be the set of $\zeta\in\mathbb T$ at which the
+radial limit $f(\zeta)$ exists and has modulus $1$, put $\psi(\zeta)=\bar\zeta f(\zeta)$ on $E$, and let $\lambda_0=\psi_*(m|_E)$. If
+$f:\mathbb D\to\mathbb D$ is holomorphic and not a rotation, then $\lambda_0$ is absolutely continuous with respect to $m$; consequently
+$\int_{\mathbb T}f(\zeta)^n\bar\zeta^{\,n}g(\zeta)\,dm(\zeta)\to0$ for every $g\in L^1(m)$, and $\widehat{f^n}(n-k)\to0$ for every $k\in\Z$. In terms of the
+reformulation in Section~\ref{sec:prev}, the numbers $c_n(f)$, $n\ge1$, are the Fourier coefficients of the Clark measure at $1$ of
+$\Theta(w)=wf'(z(w))$, and this measure is absolutely continuous when $f$ is not a rotation.
+
+\emph{Proof in brief.} By the remark of Nazarov and Shapiro \cite[\S2]{NS} and the Riemann--Lebesgue lemma it suffices to prove $\lambda_0\ll m$. Let
+$\beta(\zeta)\in(0,\infty]$ be the lower limit of $(1-|f(z)|)/(1-|z|)$ as $z\to\zeta$ in $\mathbb D$ without restriction; then $E$ is covered by
+$\{\beta<\infty\}$ and $E\cap\{\beta>1\}$. Where $\beta<\infty$, the Julia--Carath\'eodory theorem gives an angular derivative of modulus $\beta$, the set
+$\{\beta=1\}$ is null by the Lusin--Privalov theorem applied to $z^2(f/z)'$ unless $f$ is a rotation, and the theorems of Lusin and Egorov justify the
+change of variables. The set $\{\beta>1\}$ is open, and near each of its points $|f(z)|<|z|$; so $f/z$ maps a lens-shaped domain into $\mathbb D$ with
+boundary values $\psi$ on the arc, and a local form of L\"owner's lemma bounds the image measure of compact parts of $E\cap\{\beta>1\}$ by multiples of
+$m$.
+
+\emph{Credit.} The reduction to absolute continuity is due to Nazarov and Shapiro \cite{NS}, and all ingredients are classical. As far as we can tell,
+the result is new: no work citing \cite{NS} that we found claims the conjecture or the case $k=0$, and \cite{AK19} describes it as open.
+
+\noindent\emph{Still open:} rates of decay of $c_n(f)$, which the theorem does not give (they are exponential when $\beta>1$ everywhere on $\mathbb T$);
+whether for every sequence $\varepsilon_n\to0$ there is a non-rotation $f$ with $|c_n(f)|\ge\varepsilon_n$ for infinitely many $n$; conditions on $f$
+near $\{\beta\le1\}$ that imply $|c_n(f)|=O(n^{-\gamma})$ for some $\gamma>0$; and whether $\sup\{|c_n(f)|:f(0)=a\}\to0$ for each fixed
+$a\in\mathbb D\setminus\{0\}$ (no rate is uniform over the maps with $f(0)=0$: for $f(z)=z(z+t)/(1+tz)$, $0<t<1$, one has $c_n(f)=t^n$).
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/wat-conjecture/AUDIT.md}.\\
+Paper: \emph{The WAT conjecture for composition operators}, \texttt{paper/wat-conjecture/main.pdf} (Curated by Paata Ivanisvili).\par}
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of

@@ -26,7 +26,7 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} F.~Nazarov, J.~H.~Shapiro, \emph{On the Toeplitzness of composition operators}, Complex Var.\ Elliptic Equ.\ \textbf{52} (2007), no.~2--3, 193--210; DOI 10.1080/17476930601065342 (no arXiv version) \cite{NS}. Location (pages of the author preprint dated December 1, 2005): Abstract, p.~1; Introduction, p.~2; \S2 ``Weak Asymptotic Toeplitzness'', WAT Conjecture after Proposition~2.1, p.~8; remark after the proof of Theorem~2.2, p.~10. Also recorded as Shapiro's question (problem~10) on Nazarov's ``Unsolved problems'' web page \cite{Nweb}, and studied by Shayya \cite{Sh} and Abi-Khuzam \cite{AK1,AK2}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes: if $\varphi$ is not a rotation, the image of $\mathbf 1_E\,dm$ under $\zeta\mapsto\bar\zeta\varphi(\zeta)$ is absolutely continuous with respect to $m$, so $\widehat{\varphi^n}(n-k)\to0$ for every $k\in\Z$ and $C_\varphi$ is weakly asymptotically Toeplitz with asymptotic symbol $0$; no rate of decay is obtained for general $\varphi$; paper final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -62,7 +62,48 @@ Equivalently, with $E=\{|\varphi|=1\}\subset\T$ and $b_{n,n-k}=\int_E\varphi^n\z
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- the question is answered.
+
+\begin{quote}
+\textbf{Answer: the WAT conjecture is true.} For a holomorphic $\varphi:U\to U$ let $E$ be the set of $\zeta\in\T$ at which the radial limit
+$\varphi(\zeta)$ exists and has modulus $1$, put $\psi(\zeta)=\bar\zeta\varphi(\zeta)$ for $\zeta\in E$, and let $\lambda_k$ be the image under $\psi$ of
+the measure $\zeta^k\mathbf 1_E\,dm$ (in the notation of the source, $\nu\psi^{-1}=\lambda_{\alpha-\beta}$).
+\begin{itemize}
+\item[(A)] Let $\varphi:U\to U$ be holomorphic and not a rotation. Then $\lambda_0$ is absolutely continuous with respect to $m$. Consequently, (a)
+$\int_\T\varphi(\zeta)^n\bar\zeta^{\,n}g(\zeta)\,dm(\zeta)\to0$ as $n\to\infty$ for every $g\in L^1(m)$; (b) $\widehat{\varphi^n}(n-k)\to0$ for every
+$k\in\Z$, that is, $C_\varphi$ is weakly asymptotically Toeplitz with asymptotic symbol $0$.
+\item[(B)] Let $f$ be holomorphic in $U$ with $|f|\le1$. Then $\int_\T f(\zeta)^n\bar\zeta^{\,n}\,dm(\zeta)\to0$ if and only if $f$ is not a rotation.
+This answers Shapiro's question (problem N228); read literally, that question has a negative answer exactly for the rotations $z\mapsto\omega z$ with
+$\omega\ne1$.
+\item[(C)] Let $\beta(\zeta)\in(0,\infty]$ be the lower limit of the Julia quotient $(1-|\varphi(z)|)/(1-|z|)$ as $z\to\zeta$ in $U$ without restriction.
+If $\beta>1$ everywhere on $\T$, then the coefficients decay exponentially: there are $r_0<1$ and, for each $r\in(r_0,1)$, a number $q<1$ with
+$|\widehat{\varphi^n}(n-k)|\le r^kq^n$ for $n\ge0$ and $k\le n$. The main diagonal $[z^n]\varphi^n$, $n\ge1$, consists of the Fourier coefficients of the
+Clark measure at $1$ of $\Theta(w)=w\varphi'(z(w))$, where $z(w)$ is the solution of $z=w\varphi(z)$ in $U$; this measure is absolutely continuous when
+$\varphi$ is not a rotation.
+\end{itemize}
+
+\emph{Proof in brief.} By the remark of Nazarov and Shapiro quoted above it suffices to prove $\lambda_0\ll m$. Let $E_{\rm fin}=\{\beta<\infty\}$ and
+$O_>=\{\beta>1\}$; then $E\subset E_{\rm fin}\cup(E\cap O_>)$. On $E_{\rm fin}$ the Julia--Carath\'eodory theorem gives an angular derivative
+$\varphi'(\zeta)=\beta(\zeta)\bar\zeta\varphi(\zeta)$; the set $\{\beta=1\}$ is null by the Lusin--Privalov theorem applied to $z\varphi'-\varphi=z^2(\varphi/z)'$,
+unless $\varphi$ is a rotation, and the theorems of Lusin and Egorov make the change of variables rigorous on large compact sets. The set $O_>$ is open,
+since $\beta$ is lower semicontinuous, and near each of its points $|\varphi(z)|<|z|$; so $\varphi/z$ maps a lens-shaped domain into the disc with boundary
+values $\psi$ on the arc, and a local form of L\"owner's lemma gives $\psi_*(m|_{E\cap K})\le C_Km$ for every compact $K\subset O_>$. No regularity of
+$\varphi$ on $\T$ is used. The Riemann--Lebesgue lemma then gives (a) and (b).
+
+\emph{Credit.} The reduction to absolute continuity is due to Nazarov and Shapiro \cite{NS}. All ingredients are classical: L\"owner's lemma and
+the theorems of Julia--Carath\'eodory, Lusin--Privalov, Lusin, Egorov and Riemann--Lebesgue. As far as we can tell, (A) and (B)
+are new: no work citing \cite{NS} that we found claims the conjecture or the case $k=0$, and \cite{AK1} describes the problem as open.
+
+\noindent\emph{Still open:} rates of decay for general $\varphi$; whether for every sequence $\varepsilon_n\to0$ there is a non-rotation $\varphi$ with
+$|[z^n]\varphi^n|\ge\varepsilon_n$ for infinitely many $n$; conditions on $\varphi$ near the set $\{\beta\le1\}$ that imply $|[z^n]\varphi^n|=O(n^{-\gamma})$
+for some $\gamma>0$; whether $\sup\{|[z^n]\varphi^n|:\varphi(0)=a\}\to0$ for each fixed $a\ne0$ (no rate is uniform over the maps with $\varphi(0)=0$); and
+the analogue on the torus $\T^d$ formulated by Shayya \cite{Sh} for $d\ge2$ (the case $d=1$ follows from a variant of (A)). Strong asymptotic
+Toeplitzness is not addressed here; it is the subject of problem N167.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/wat-conjecture/AUDIT.md}.\\
+Paper: \emph{The WAT conjecture for composition operators}, \texttt{paper/wat-conjecture/main.pdf} (Curated by Paata Ivanisvili).\par}
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

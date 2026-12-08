@@ -25,7 +25,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: uncertainty principles for decay in distribution).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. End of Chapter~2, \S2.3 (``The Morgan theorem''), Theorem~2.4 and the remark after it.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the logarithm is not needed when the large values of $\hat f$ on $\R_-$ lie, up to their $L^2$ tail, in a window of length $O(b)$ (in particular for decreasing pointwise majorants of $|\hat f|$ on $\R_-$) or in boundedly many scales, it can be replaced by $\log\log ab$ when they stay polynomially close to the origin, and Theorem~2.4 holds with every constant $C>64$; no constant $C\le\pi$ can work, and the general question, which reduces to an explicit Tur\'an-type lemma for $H^2$, remains open; paper final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -58,12 +58,65 @@ then $f\equiv0$? More modestly: can $e^{(1+\varepsilon)ab\log ab}$ be replaced b
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Answer (partial).} Throughout, $\Phi$ majorizes the distribution of $|f|$ on $\R$, $\Phi_a^2=\int_a^{+\infty}\Phi^2$,
+$\Psi_b^2=\int_b^{+\infty}\Psi^2$ and $\tau(\Lambda)=\int_{-\infty}^{-\Lambda}|\hat f|^2$. Let $\alpha_f(a)=\inf_{|E|\le a}\int_{\R\setminus E}|f|^2$ and
+$\beta_f(b)=\inf\{\int_{\R_-\setminus\Sigma}|\hat f|^2:\Sigma\subset\R_-,\ |\Sigma|\le b\}$; the hypothesis of the problem depends only on these
+functions, and the problem is equivalent to asking whether $\liminf_{a,b\to\infty}e^{Cab}(\alpha_f(a)+\beta_f(b))=0$ forces $f\equiv0$.
+\begin{itemize}
+\item[(0)] \emph{Gaussian threshold.} For $f(x)=e^{-\pi x^2}$, $\liminf_{a,b\to\infty}e^{\pi ab}(\alpha_f(a)+\beta_f(b))=0$; so every admissible
+constant is larger than $\pi$, also in (1) below.
+\item[(1)] \emph{The near window.} If $\liminf_{a,\Lambda\to\infty}e^{Ca\Lambda}(\Phi_a^2+\tau(\Lambda))=0$ for some $C>48\log2$ ($\approx33.3$), then
+$f\equiv0$. Consequently, if $\Psi\colon(0,\infty)\to[0,\infty]$ is decreasing with $|\hat f(\xi)|\le\Psi(|\xi|)$ for almost every $\xi<0$ and
+$\liminf_{a,b\to\infty}e^{Cab}(\Phi_a^2+\Psi_b^2)=0$ for some $C>48\log2$, then $f\equiv0$: for pointwise majorants of $\hat f$ the logarithm can be
+removed. More generally, if $\tau(\kappa b)\le K\beta_f(b)$ for all large $b$, the condition
+$\liminf_{a,b\to\infty}e^{Cab}(\alpha_f(a)+\beta_f(b))=0$ with $C>48\kappa\log2$ forces $f\equiv0$.
+\item[(2)] \emph{The far part.} \cite[Theorem~2.4]{N93} holds with every constant $C>64$ in place of $97$; the logarithm is paid only for the part of
+the large values of $\hat f$ on $\R_-$ that lies far from the origin.
+\item[(3)] \emph{Several scales.} Suppose there are $a_k,b_k\to\infty$ and measurable $\Sigma_k\subset\R_-$ with $|\Sigma_k|\le b_k$. If
+$\Sigma_k\subset[-b_k(a_kb_k)^K,0)$ for some $K\ge0$ and
+$\exp(C_0a_kb_k\log\log(a_kb_k))\bigl(\Phi_{a_k}^2+\int_{\R_-\setminus\Sigma_k}|\hat f|^2\bigr)\to0$ for some $C_0>1600$, then $f\equiv0$. If
+$\Lambda_k\in[b_k,\kappa b_k]$ ($\kappa\ge1$) and $\Sigma_k\cap(-\infty,-\Lambda_k)$ has positive measure in at most $q_0$ of the intervals
+$[-\eta^{-i}\Lambda_k,-\eta^{1-i}\Lambda_k)$, $i\ge1$ ($0<\eta<1$), then the same conclusion holds with the factor $e^{Ca_kb_k}$ for some
+$C>64\kappa\log2+784\log(19600\,q_0^2/\eta)$; in particular no logarithm is needed when the far part lies in one scale $[-T,-\eta T]$.
+\item[(4)] \emph{The missing lemma.} Suppose that there are absolute constants $C\ge1$ and $\vartheta>0$ such that $|\hat h(N)|\le C^n\rho^\vartheta$
+whenever $h\in H^2(\mathbb D)$, $\|h\|_2\le1$, at most $n\ge1$ of the Taylor coefficients $\hat h(k)$, $0\le k<N$, are nonzero, and
+$\int_F|h|^2\le\rho^2$ ($0<\rho\le1$) on a set $F\subset\mathbb T$ with $|F|\ge\frac12$. Then the problem has a positive answer, with every constant
+larger than $32\log C/\vartheta$. Calling the set of $k<N$ with $\hat h(k)\ne0$ the head, this statement holds for fixed $n$ (by
+\cite[Lemma~2.5]{N93}), for heads in one block next to $N$, and for heads in boundedly many distance scales; the first open case is the lacunary
+head $\{N-2^j:1\le j\le n\}$.
+\end{itemize}
+The verified statements carry the constants above. The final paper also proves, outside the verified record but with complete proofs checked by
+both paper audits, that $48\log2$ can be lowered to $32$ in (1) and $64$ to $16$ in (2).
+
+\emph{Proof in brief.} Nazarov's proof periodizes $f\chi_E$ at a random scale of order $1/a$. This gives $h\in H^2$ with $\|h\|_2\le1$, small in
+$L^2(F)$ for a set $F$ with $|F|\ge\frac12$, whose coefficient at some position $N$ is of order $a^{-1/2}\int_Ef$ and whose coefficients below $N$
+vanish except at $O(ab)$ positions (the head). \cite[Lemma~2.5]{N93} removes the head terms one at a time at a cost $1+\log\frac1G$ each, which
+produces the factor $\log ab$. If the head is a block of at most $4a\Lambda$ positions just below $N$, Cauchy's estimate on the circle of radius
+$\frac12$ removes it at the cost $2^{4a\Lambda}$; this gives (1). If the head lies in $[0,(1-\eta)N]$, one polynomial $\prod_j(\theta-k_j)$ in the
+Euler operator $\theta=z\frac d{dz}$, conjugated by an outer function, removes $d$ head terms at once at the cost $(C/\eta)^d$; iterating over the
+scales costs about $n\log q$ for $n$ terms in $q$ scales, which gives (3).
+
+\emph{Credit.} (1) and its consequences are new as stated but of low novelty: pointwise one-sided analogues are classical (part (B) of Morgan's
+theorem \cite{Mor}, Dzhrbashyan's one-sided theorems \cite[\S2.2]{Hv}, and Demange \cite{Dem}), and the proofs are short modifications of Nazarov's
+argument. (2) only makes the constant of \cite[Theorem~2.4]{N93} explicit and smaller. The Euler-operator lemma and the results that depend on it,
+including (3), are new as far as we can tell. No published improvement of the logarithmic factor is known.
+
+\noindent\emph{Still open:} the problem itself; the missing lemma (4); the best constant in (1), which lies in $[\pi,32]$; Nazarov's claim that
+Theorem~2.4 holds with every constant $C>1$; and the removal of the factor $\log\log ab$ in (3).
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/semi-one-sided/AUDIT.md}.\\
+Paper: \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem}, \texttt{paper/semi-one-sided/main.pdf} (Curated by Paata Ivanisvili).\par}
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
 \bibitem{Mor} G.~W.~Morgan, \emph{A note on Fourier transforms}, J.\ London Math.\ Soc.\ \textbf{9} (1934), no.~3, 187--192, DOI 10.1112/jlms/s1-9.3.187.
 \bibitem{BD} A.~Bonami, B.~Demange, \emph{A survey on uncertainty principles related to quadratic forms}, Collect.\ Math.\ \textbf{2006}, Vol.\ Extra, 1--36.
 \bibitem{Dem} B.~Demange, \emph{Uncertainty principles associated to non-degenerate quadratic forms}, M\'em.\ Soc.\ Math.\ Fr.\ (N.S.) \textbf{119} (2009), DOI 10.24033/msmf.431.
+\bibitem{Hv} V.~P.~Havin, \emph{On the uncertainty principle in harmonic analysis}, in: Twentieth Century Harmonic Analysis---A Celebration, NATO Sci.\ Ser.\ II Math.\ Phys.\ Chem.\ \textbf{33}, Kluwer, Dordrecht, 2001, 3--29, DOI 10.1007/978-94-010-0662-0\_1.
 \end{thebibliography}
 \end{document}

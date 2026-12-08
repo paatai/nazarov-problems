@@ -25,7 +25,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: lacunary spectra and quantitative uniqueness on the circle).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. Chapter~3, \S3.4, Corollary~3.7 and the remark after it; Chapter~4, \S4.3 (``The Mandelbrojt theorem'').\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the power $1$ of $1/\mu(E)$, up to a logarithmic factor, holds for unions of $K$ arcs (factor $\log K$), for every measurable $E$ when $\Lambda$ lies in an interval of length $N$ (factor $\log N$), and uniformly on periodic Swiss-cheese sets, while the exceptional subspace in Nazarov's scheme cannot be made smaller; whether $\beta^*<2$ remains open; paper final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -54,7 +54,57 @@ The source shows $1\le\beta^*\le2$. Determine $\beta^*$; in particular, is $\bet
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Answer (partial).} Let $R\ge1$ be an integer with $R(\Lambda)\le R$, let $E\subset\mathbb T$ be measurable with $0<\mu=\mu(E)<1$, and put
+$n=[8R/\mu]$, $E_t=\bigcap_{k=0}^n(E-kt)$ and $\tau_E=\sup\{\tau\in(0,1]:\mu(E_t)\ge\frac\mu2\text{ for all }t\in(0,\tau)\}$ (the finest scale of $E$
+seen by Nazarov's argument). The absolute constants are $A''=5.3\cdot10^6$ and $A_1=1024A''$.
+\begin{itemize}
+\item[(1)] \emph{Nazarov's periodic estimate.} Let $n\ge1$ and $0<\tau\le1$. If every family of $n+1$ shifts $f(\cdot+kt)$, $0\le k\le n$,
+$0<t<\tau$, of $f\in L^2(\mathbb T)$ has a normalized linear combination of norm at most $\kappa$, and $\int_G|f|^2\le\tilde\kappa^2$ on a set
+$G$ of measure $\gamma>0$, then $\|f\|_2^2\le(A''n^2/(\tau\gamma))^{2n}(\tilde\kappa^2+\kappa^2)$.
+\item[(2)] \emph{One step.} $\log C(E,\Lambda)\le2n\log\frac{A''n^2}{\tau_E\,\mu}+\log\bigl(1+\frac{4(n+1)}{\mu}\bigr)$.
+\item[(3)] \emph{Unions of arcs and spectra of bounded span.} If $E$ is a union of at most $K$ arcs, then
+\[
+\log C(E,\Lambda)\le\frac{16R}{\mu}\log\frac{A_1KR^3}{\mu^5}+\log\frac{A_1R}{\mu^2};
+\]
+if $\Lambda$ lies in an interval of length $N\ge1$, the same bound with $N$ in place of $K$ holds for every measurable $E$.
+\item[(4)] \emph{Periodic Swiss cheese.} If $E$ is an arc with $L\le n$ levels of periodic holes of relative size $\rho\le\frac1{n+1}$, the scales
+decreasing by a factor $Q$ (under the side conditions stated in the paper), then
+$\log C(E,\Lambda)\le\frac{30R}{\mu}\log\frac{5A_1R^3}{\mu^5}+\log\frac{18A_1R}{\mu^3}$, uniformly in $Q$. For these sets $\tau_E$ can be
+arbitrarily small at fixed $\mu$, so (2) gives nothing uniform there.
+\item[(5)] \emph{Lower bound and the exceptional subspace.} For the Erd\H{o}s--Tur\'an sets $S_p$, which are $B_2$ sets ($R(S_p)=1$), and arcs
+$J_p$ of length $\frac2{3\pi e^2p}$, $C(J_p,S_p)\ge\frac{3\pi}2e^{2p}$; hence the supremum of $C(E,\Lambda)$ over $R(\Lambda)\le1$ and $\mu(E)\ge m$ is
+at least $\exp(c_1/m)$ for $0<m\le\frac1{9\pi e^2}$, with $c_1=\frac2{3\pi e^2}$. On arcs $J$ of length $\mu=\frac1{12\pi ep}$ the compression of
+multiplication by $\chi_J$ to the functions with spectrum in $S_p$ has at least $\frac1{24\pi e\mu}$ eigenvalues $\le\frac\mu4$, so the
+exceptional subspace, of dimension about $4R/\mu$, in Nazarov's argument cannot be made smaller.
+\item[(6)] \emph{Implications.} Let $D_R(m)$ be the supremum of $C(E,\Lambda)$ over $R(\Lambda)\le R$ and $\mu(E)\ge m$. A doubling inequality
+$D_R(\mu)\le\exp\{A\frac R\mu\log\frac{AR}\mu\}D_R((1+c)\mu)$ for every $R$ would give $\beta^*=1$; a gain of measure $c\mu(\mu/R)^\alpha$ per step
+at cost $\exp\{A\frac R\mu\log\frac{AR}\mu\}$ would give $\beta^*\le1+\alpha$.
+\end{itemize}
+
+\emph{Proof in brief.} Nazarov's proof of \cite[Theorem~3.6]{N93} enlarges $E$ step by step: one step gains measure about $\mu^2/(32R)$ at a cost
+$\exp(O(n\log\frac n\mu))$, where $n=[8R/\mu]$ is the dimension of an exceptional subspace, and about $n$ steps are needed, which produces the
+power $2$. Here the periodic estimate (1) is used once, at the scale $\tau_E$, instead of iterating; this gives (2). A union of $K$ arcs has
+$\tau_E\ge\mu/(2Kn)$, which gives (3) for arcs; for spectra in an interval of length $N$, a bathtub argument replaces $E$ by a sublevel set of
+$|f|^2$ of the same measure, which is a union of at most $N$ arcs. For the Swiss-cheese sets, lattice shifts leave the finer holes invariant, and
+the holes are filled from coarse to fine scales. The lower bound in (5) is elementary.
+
+\emph{Credit.} (1) is Nazarov's statement, in substance in \cite{N93}; what is new is a complete proof with an explicit constant. (2) is implicit in
+\cite{N93}. For a single arc the bound $\exp(B(R)/\mu)$, without the logarithm, is classical (Mandelbrojt's theorem \cite{Man}, which \cite{N95}
+calls the Mandelbrojt--Belov--Mikheev theorem), so arcs are known in a stronger form. As far as we can tell, the bounds for $K\ge2$ arcs, for spectra
+of bounded span and for the Swiss-cheese sets are new. The lower bound $\beta^*\ge1$ for $B_2$ spectra on arcs is partly known (it is Nazarov's
+sharpness remark); (5) gives it with $R=1$ and an explicit constant. That the exceptional subspace cannot be made smaller is an instance of a known
+phenomenon for concentration operators.
+
+\noindent\emph{Still open:} whether $\beta^*<2$; the doubling lemma and the gain lemma of (6); sets with structure at many scales and no
+periodicity (``multi-scale dust''), for which a bound $\log C(E,\Lambda)=o(n^2)$ is necessary for $\beta^*<2$; and whether $\beta^*>1$.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/zygmund-exponent/AUDIT.md}.\\
+Paper: \emph{On the optimal exponent in Nazarov's quantitative Zygmund theorem}, \texttt{paper/zygmund-exponent/main.pdf} (Curated by Paata Ivanisvili).\par}
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
