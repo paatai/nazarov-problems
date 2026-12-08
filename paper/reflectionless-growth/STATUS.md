@@ -29,19 +29,23 @@
   - Proved unconditionally: statements about isolated clusters (empty annuli) and light annuli. Theorem E is conditional on
     the light annulus lemma (LAL), which is stated as Problem 1 and not proved; even under (LAL) it gives growth only along a
     sequence and with an exponent a₀ ≤ 1/2 < s/2.
-- Paper: `main.tex` / `main.pdf`, revision 0, **13 pp.**, titled "Isolated clusters and gaps in reflectionless measures for
+- Paper: `main.tex` / `main.pdf`, revision 1, **13 pp.**, titled "Isolated clusters and gaps in reflectionless measures for
   Riesz transforms" (short title "Isolated clusters in reflectionless measures").
-  - `main.tex` md5 **6e4c3e22eac31e30c8460d3b9045794f**, `main.pdf` md5 **864eec0e054cf1ddd17f3717bf3d01a9**.
+  - `main.tex` md5 **00953388ee6fb597b30dcfd38bf2bc40**, `main.pdf` md5 **d2919194a3e6cec8b537f4f8e3b6e2ad**.
+  - Revision 0 had `main.tex` md5 6e4c3e22eac31e30c8460d3b9045794f and `main.pdf` md5 864eec0e054cf1ddd17f3717bf3d01a9,
+    also 13 pp. Revision 1 applies the five required fixes of the two paper audits (abstract, two sentences of §1.5, the proof
+    of Corollary D(ii), Remark 8.2(a)); `REVISIONS.md` lists them with their locations. No statement, proof step or constant
+    changed otherwise, and the numbering is unchanged.
   - The author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (amsart), with no affiliation, address or email.
     `\NoCaseChange` is the LaTeX kernel command; none of the existing papers defines it, and neither does this one. The PDF
     Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty; Title is the paper title. hyperref is loaded with
     `hidelinks` and `hypertexnames=false`. The preamble is that of `paper/quasisymmetry-scale/main.tex`, plus an `example`
     environment and notation macros, minus the unused lettered-lemma environment.
-  - Built with four pdflatex passes: no warnings, no undefined references, no over- or underfull boxes. Auxiliary files
-    removed.
+  - Built with four pdflatex passes (revision 1 as well): no warnings, no undefined references, no over- or underfull boxes.
+    Auxiliary files removed.
   - The only mention of companies or software agents is the required last line before the bibliography (unnumbered
-    Acknowledgments subsection), in the required wording. A search of `main.tex`, the PDF text and `code/` for company,
-    product and lab names finds nothing else.
+    Acknowledgments subsection), in the required wording; revision 1 left it, the author line and the PDF metadata unchanged.
+    A search of `main.tex`, the PDF text and `code/` for company, product and lab names finds nothing else.
   - Numbering: the main results are lettered (Proposition A, Theorems B, C, Corollary D, Theorem E; stated in §1.4, proved
     in §§3–6 and 8). Everything else is numbered by section with one shared counter (equations included).
   - Structure:
@@ -111,23 +115,25 @@ coordinator's verdict). "BEYOND" means beyond that verified list.
 | Thm C | λ_k ≤ c₅(s,k)(ρ₁/ρ₂)ρ₁²µ(C), c₅ = s(s+1)2^{s+2}(3/2)^{s+1}/(k−s−1); summed form (F1) | constructor 5.1; blind W5 (smaller c₅); hostile §7 (F1) | verified; NEW as far as we can tell; **constant from the blind reconstruction (flagged)** |
 | Remark 5.1 | λ_k ≤ k c₅(s,k)²(ρ₁/ρ₂)²ρ₁²µ(C) | blind W5 "sharper form" | BEYOND (blind only; flagged) |
 | Remark 5.2 | k = d: hyperplane; planes of dimension < s carry no mass | — | elementary |
-| Cor. D | (i) S(p,Γρ) ≥ (Γ/c₄)D(p,ρ); (ii) lacunary shells ⇒ µ = 0 (F2) | constructor 6.1, 6.2; blind W6; hostile §§8–9 | verified; NEW as far as we can tell |
+| Cor. D | (i) S(p,Γρ) ≥ (Γ/c₄)D(p,ρ); (ii) lacunary shells ⇒ µ = 0 (F2) | constructor 6.1, 6.2; blind W6; hostile §§8–9 | verified; NEW as far as we can tell. Revision 1: "D(p,t) < D_j" corrected to "≤" in the proof of (ii) (audit 1 R3, audit 2 Fix 4) |
 | Example 6.1 | lacunary sphere measures are nice, any growth R^a (0 < a ≤ s) | constructor 6.2 Example; hostile §9 ("The Example is correct") | verified; the explicit Λ = c_d + (1−Θ^{−s})^{−1} and the variant m_k = 1 (growth ≍ log R) are BEYOND, elementary |
 | Prop. 7.1 | identity (7.2), inequality (7.3) with s(s+1)2^{s+4} | constructor 7.1; blind W7 (2^{s+4}); hostile §10 | verified; routine; **constant 2^{s+4} from the blind reconstruction (flagged)** |
 | Remark 7.4 | flat measures: X ≥ (3/2)^{1−s} s ω_s²(2^s−1)ρ^sρ₂/4 (ρ₂ ≥ 16ρ) vs ½𝓔 ≤ sω_s²ρ^{s+1} | hostile F3 (order ρ^sρ₂ and numerics) | F3 applied; the explicit lower bound is the paper's polar-coordinate computation (BEYOND, elementary; flagged) |
 | Cor. 7.6 | weak threshold ⇒ D ≤ (289/108)s(s+1)2^{2s+3}(ρ/ρ₂)S′ ≤ c₇(ρ/ρ₂)S′ | constructor 7.2; blind W7; hostile §11 | verified; routine; constants from the blind reconstruction (flagged) |
 | Cor. 7.7 | diffuse annuli ⇒ D ≤ (19/18)s(s+1)2^{2s+5}(ρ/ρ₂)S′ ≤ c₇(ρ/ρ₂)S′ | constructor 7.3; blind W7; hostile §12 | verified; routine; constants from the blind reconstruction (flagged) |
 | Remark 7.8 | κ ≥ 3^{1−s} (F4) | hostile F4 | F4 applied |
-| Cor. 7.9 | µ(𝒜) ≤ η₀µ₁, η₀ = 2^{−s}/(9(sΛ/D+3)) ⇒ D ≤ c₇(ρ/ρ₂)S′, c₇ = s(s+1)2^{2s+6} | hostile S1; coordinator (AUDIT.md) | **checked by hostile auditor and coordinator, not blind-reconstructed (flagged)**; constant c₇ via Cor. 7.7 with the blind constant |
+| Cor. 7.9 | µ(𝒜) ≤ η₀µ₁, η₀ = 2^{−s}/(9(sΛ/D+3)) ⇒ D ≤ c₇(ρ/ρ₂)S′, c₇ = s(s+1)2^{2s+6} | hostile S1; coordinator (AUDIT.md) | **checked by hostile auditor and coordinator, not blind-reconstructed (flagged)**; constant c₇ via Cor. 7.7 with the blind constant. Both paper audits: correct (audit 1 reconstructed it independently). Revision 1: the abstract calls the light-annulus version "a similar conclusion, with a larger constant" (audit 1 R5, audit 2 Fix 1) |
 | Remark 7.10 | Cor. 7.9 contains Cor. 7.6; it gives no growth via §8 | hostile S1 remark | (a) elementary comparison of thresholds (144s ≥ 9(s+3)); (b) as in hostile S1 |
 | Remark 8.1 | known cases of (LAL): η = 0 with C_* = 2c₄; threshold η₀ with C_* = c₇; diffuse and weak versions | constructor §8; hostile S1 | immediate from Thm B, Cor. 7.6, 7.7, 7.9 |
 | Thm E | (LAL), λ ≥ 8, λ > C_* ⇒ µ(B̄(p,t_i)) ≥ (t_i/ρ₀)^{a₀}µ(B̄(p,ρ₀)), a₀ = log(1+η)/log(λ/2) ≤ 1/2 | constructor 8.1; blind W8; hostile §13 (F5) | verified as an implication from (LAL); routine conditional iteration |
-| Remark 8.2 | (a) F5; (b) (LAL) consistent with flat measures; (c) sequence only | hostile F5; constructor §8 | (a) F5; (b) elementary computation; (c) interpretive |
+| Remark 8.2 | (a) F5; (b) (LAL) consistent with flat measures; (c) sequence only | hostile F5; constructor §8 | (a) F5; since revision 1 "at most ½, which is less than s/2 for s > 1" (audit 1 R4; §8 allows s = 1); (b) elementary computation; (c) interpretive |
 | §9, Problems 1–2 | (LAL); growth along a sequence; comments | constructor §10; hostile S1 | open; the heuristic after Problem 1 is labelled heuristic |
 | §9.1 | first moments; 𝓔(µ\|_{B(0,R)}) ≤ 2sΛRµ(B(0,R)); blow-downs | constructor §9; NOTE §5 | elementary one-line facts; not used; the description of [JN1, §8] checked against arXiv:1409.8556v1 |
 | §9.2 | numerical checks | `code_hostile/`, `code_blind/` → `code/` | evidence only |
 
 ## Items flagged for the paper auditors
+Both paper audits checked items 1–5 and found each correct (audit 1 §§(1)–(2); audit 2 §2, "flagged items 1–5"); audit 1
+reconstructed Corollary 7.9 independently.
 1. **Corollary 7.9 (S1, threshold proportional to the density).** Proposed by the hostile auditor and checked by the coordinator,
    but not blind-reconstructed. Its two-line proof is in the paper: for x ∈ 𝒜, (M1) with r = ρ gives
    ∫_Ω|x−y|^{1−s}dµ(y) ≤ sΛρ + ρ^{1−s}µ(Ω) = ρD(sΛ/D + 1 + µ(𝒜)/µ₁), so Corollary 7.7 applies with κ = sΛ/D + 2, whose
@@ -154,7 +160,7 @@ coordinator's verdict). "BEYOND" means beyond that verified list.
    (§1.5). The description of [CLL, Theorem 1.1] was checked against the preprint (arXiv v1: Theorem 1.1, hypotheses
    (1.2)–(1.4), and the sentence "The proof uses the coordinate tests and normalized cutoff functions of [7, Section 10]",
    where [7] is JN2), kept in /tmp only. Their notion of reflectionless includes a standing L²-boundedness condition
-   (their Definition 2.1); the paper's summary does not repeat it.
+   (their Definition 2.1, p. 6); since revision 1 the paper says so in §1.5 (audit 1 R2, audit 2 Fix 3).
 8. Not included: the blind reconstruction's alternative proof of Theorem 8.1 (record radius, weaker condition on λ); the
    hostile audit's folklore pointer for moment identities of odd kernels (not needed; reference not checked). Constructor B
    on (LAL) (launched according to `AUDIT.md`, "running" according to `NOTE.md`) had not delivered `constructor_B.md` when
@@ -166,13 +172,24 @@ the trace identity 𝓔(µ) = 0 for finite-energy reflectionless measures is [JN
 version follows from the same argument; Proposition A, Theorems B and C and Corollary D are new as far as we can tell and are
 short derivations from the virial mechanism of [JN2, §10]; Lemmas 2.1 and 3.1, Proposition 7.1 and its corollaries, and
 Theorem E are routine; the closest related work is the unrefereed preprint [CLL] (Theorem 1.1, described neutrally; it assumes a
-lower growth bound and finite orthogonal energy; not checked, not used). The rank-k divergence positivity behind Theorem C is
-related to [JN2, Lemma 9.3], as in hostile §N.
+lower growth bound and finite orthogonal energy, and, since revision 1, the paper also states that their reflectionless measures
+are required to have uniformly L²(µ)-bounded truncated Riesz transforms [CLL, Definition 2.1]; not checked, not used). The
+rank-k divergence positivity behind Theorem C is related to [JN2, Lemma 9.3], as in hostile §N. Since revision 1, the first
+paragraph of §1.5 says that a nonzero nice reflectionless measure has infinite mass (Lemma 2.4) and infinite energy
+[JN2, §1.3, p. 5] (audit 1 R1, audit 2 Fix 2).
 
 ## Audit record
 - Before the paper: `targets/reflectionless-growth/AUDIT.md` (hostile audit with fixes F1–F5 and strengthening S1, blind
   reconstruction level 1 with smaller constants, coordinator's verdict 2026-12-08 05:19 PT): N055 PARTIAL (modest).
-- Paper audits: none yet.
+- Paper audits and revision 1:
+
+| Item | File (md5) | Version | Verdict / result | Required fixes | Optional suggestions |
+|---|---|---|---|---|---|
+| Paper audit 1 | `AUDIT_paper_1.md` (6172f2c28adb23bcfd6efe59061fcbf6) | revision 0: `main.tex` 6e4c3e22…, `main.pdf` 864eec0e… | **PASS WITH FIXES**: no mathematical error affects a result; every statement, proof and constant checked; PDF reproduced byte for byte; `code/` outputs reproduced | 5: R1 (false sentence in §1.5), R2 (CLL summary), R3 (Cor. D(ii) proof, "<" → "≤"), R4 (Remark 8.2(a), s = 1), R5 (abstract) | O1–O3 |
+| Paper audit 2 | `AUDIT_paper_2.md` (8fca69463c754c1ee408c8eab3e964b4) | revision 0: `main.tex` 6e4c3e22…, `main.pdf` 864eec0e… | **PASS WITH FIXES**: every result correct and its proof complete, re-derived independently; rebuild identical up to dates; `code/` outputs reproduced | 4 (§6): Fix 1 (abstract) = R5, Fix 2 (§1.5) = R1, Fix 3 (CLL) = R2, Fix 4 (Cor. D(ii)) = R3 | §7, 1–3 |
+| Revision 1 | `REVISIONS.md` | `main.tex` 00953388…, `main.pdf` d2919194…, 13 pp. | all five distinct required fixes applied, with the auditors' texts; where they differ, audit 1's text for the abstract and audit 2's texts for the two §1.5 sentences (reasons in `REVISIONS.md`) | R1–R5 = Fixes 1–4 + R4 | none applied |
+
+- Pending: confirmation of revision 1 by both paper auditors.
 
 ## References
 Three items, each checked against a primary source.
@@ -200,7 +217,10 @@ numpy and scipy, single-threaded; each output file is next to its script; the di
   `code_hostile/check_identity_71_flat.py` and `code_blind/checks.py`. Changed: docstrings and comments (paper numbering),
   two printed labels ("(7.2)" → "(7.3)" in part B; "tr(XAM)" → "tr(YAM)"), and in part B of `check_virial_discrete.py` the
   constant of the printed right side of (7.3), 2^{s+6} → 2^{s+4}, to match the paper. All other printed numbers are identical
-  to the audit runs.
+  to the audit runs. Revision 1 did not change `code/`.
+- The paper auditors' scripts are in `code_audit1/` and `code_audit2/`; they were not changed.
 
 ## Status
-**awaiting two independent paper audits**
+**awaiting confirmation of revision 1 by both paper auditors**
+
+(History) Revision 0 was awaiting two independent paper audits; both returned PASS WITH FIXES.

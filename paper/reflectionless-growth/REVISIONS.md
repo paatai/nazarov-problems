@@ -1,0 +1,40 @@
+# Revisions — paper/reflectionless-growth
+
+## Revision 1
+2026-12-08, 14:35 UTC, after paper audits 1 and 2, both PASS WITH FIXES.
+- Audit files: `AUDIT_paper_1.md` (md5 6172f2c28adb23bcfd6efe59061fcbf6) and `AUDIT_paper_2.md`
+  (md5 8fca69463c754c1ee408c8eab3e964b4).
+- Before (revision 0): `main.tex` md5 6e4c3e22eac31e30c8460d3b9045794f, `main.pdf` md5 864eec0e054cf1ddd17f3717bf3d01a9,
+  13 pp.
+- After (revision 1): `main.tex` md5 00953388ee6fb597b30dcfd38bf2bc40, `main.pdf` md5 d2919194a3e6cec8b537f4f8e3b6e2ad,
+  13 pp.
+
+Every required fix of both audits is applied: audit 1 R1–R5 and audit 2 §6 Fixes 1–4. Audit 2's Fixes 1–4 address the
+same passages as audit 1's R5, R1, R2 and R3; R4 is requested by audit 1 only. Where the two replacement texts differ, the
+more precise one was taken verbatim, and the "Request" column says which and why. Line numbers refer to revision 0, as in
+both audits; the other locations use the numbering of the compiled paper.
+
+No statement of a theorem, proposition, lemma or corollary changed, no constant changed, and no other text changed: a word
+diff against revision 0 shows exactly the five edits below. The numbering is unchanged. The §1.5 paragraph grows by about two
+lines, which is absorbed on p. 5; pages 6–13 begin as before.
+
+| Request | Location | Change |
+|---|---|---|
+| Audit 1 R5 = audit 2 Fix 1 (required; audit 1's text) | abstract, second-to-last sentence (l. 61) | "the same conclusion holds" → "a similar conclusion, with a larger constant, holds". Audit 2 proposed "with a worse constant". Audit 1's wording is the more precise one: it says how the explicit constant s(s+1)2^{2s+1} of the preceding sentence changes (Corollary 7.9 gives the factor Γ/(s(s+1)2^{2s+5}), for Γ ≥ 4, in place of Γ/(s(s+1)2^{2s+1})). |
+| Audit 1 R1 = audit 2 Fix 2 (required; audit 2's text) | §1.5, first paragraph, fourth sentence (l. 200) | "A nice measure has infinite energy unless it is zero, and the coordinate functions cannot be used globally." → "A nonzero nice reflectionless measure has infinite mass (Lemma~\ref{lem:infinite}) and infinite energy \cite[\S1.3, p.~5]{JN2}, so the coordinate functions cannot be used globally." Audit 1 proposed "A nice reflectionless measure has infinite energy unless it is zero, and the coordinate functions cannot be used globally." Audit 2's text is the more precise one: it gives a source for each fact and names both properties that the argument of [JN2, Prop. 10.2], described in the preceding sentence, requires (a finite measure with finite energy). Checked: [JN2, (1.1)] is µ(B(x,r)) ≤ r^s, and reflectionlessness is invariant under µ ↦ cµ, so the statement of [JN2, §1.3, p. 5] covers every nonzero Λ-nice reflectionless measure. |
+| Audit 1 R2 = audit 2 Fix 3 (required; audit 2's text) | §1.5, second paragraph, after the sentence on the proof of [CLL, Theorem 1.1] (l. 202) | inserted: "In \cite{CLL}, reflectionless measures are in addition required to have uniformly $L^2(\mu)$-bounded truncated Riesz transforms \cite[Definition~2.1]{CLL}, a condition not assumed here." Audit 1 proposed a parenthesis with the same content after "is supported in a translate of $P$". Audit 2's text is the more precise one: it cites the exact place of the condition, [CLL, Definition 2.1] (arXiv v1, p. 6; checked). |
+| Audit 1 R3 = audit 2 Fix 4 (required; identical texts) | §6, proof of Corollary D(ii) (l. 417) | "$D(p,t)<D_j$" → "$D(p,t)\le D_j$". The strict inequality fails when D_j = 0; the proof uses only "≤". |
+| Audit 1 R4 (required; audit 1 only) | Remark 8.2(a) (l. 548) | "is at most $\frac12<\frac s2$." → "is at most $\frac12$, which is less than $\frac s2$ for $s>1$." Section 8 allows s = 1, where ½ = s/2. |
+
+Outside the paper: `STATUS.md` updated (md5 values, the CLL item and the credits paragraph to match the new §1.5 text, the
+table rows of Corollary D, Corollary 7.9 and Remark 8.2, the audit record, the status line).
+
+Not applied: the optional suggestions, because this revision is restricted to the required fixes. These are audit 1 O1
+("comparable to" instead of "proportional to"), O2 (growth rates in §1.4), O3 ("All the main proofs"), and audit 2 §7
+suggestions 1 (growth rates in §1.4), 2 (a direct proof of infinite energy via Proposition 7.1) and 3 (the exact values of
+X/ρ₂ in §9.2(a)).
+
+Build: four pdflatex passes, each with exit code 0. No warnings, no undefined references or citations, no over- or underfull
+boxes, 13 pp. The PDF metadata are unchanged (Title, Author "Curated by Paata Ivanisvili", Creator and Producer empty). The
+author line and the acknowledgment line are unchanged. The build was done in /tmp, and no auxiliary files are in this
+directory.

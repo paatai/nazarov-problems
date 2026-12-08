@@ -74,8 +74,8 @@ For integer $s$ the flat measures $c\,\mathcal H^s|_L$ are reflectionless and ha
 verified (passed hostile audit and blind reconstruction) --- partial (modest).
 
 \begin{quote}
-\textbf{Answer (partial): Question~10.4 remains open; no power lower bound for $\mu(B(0,R))$ is proved, neither for all large $R$ nor along a
-sequence of radii. The results restrict the configurations that slow growth would require, namely clusters surrounded by empty or light annuli.}
+\textbf{Answer (partial): Question~10.4 remains open.} No power lower bound for $\mu(B(0,R))$ is proved, neither for all large $R$ nor along a
+sequence of radii; the results restrict the configurations that slow growth would require, namely clusters surrounded by empty or light annuli.
 Let $\mu$ be a $\Lambda$-nice reflectionless measure for $R^s$, $1<s<d-1$; except for the second half of (3) and the example in (5), every
 statement below holds for all $1\le s<d$. For $p\in\R^d$ and $t>0$ put $D(p,t)=\mu(\bar B(p,t))/t^s$ and $S(p,t)=\sup_{\tau\ge t}D(p,\tau)\le\Lambda$. Say that $\mu$ has a \emph{gap}
 between $\rho_1$ and $\rho_2$ around $p$ if $\mu(\{\rho_1<|x-p|<\rho_2\})=0$, and put $c_4=s(s+1)2^{2s+1}$.
@@ -83,10 +83,10 @@ between $\rho_1$ and $\rho_2$ around $p$ if $\mu(\{\rho_1<|x-p|<\rho_2\})=0$, an
 \item[(1)] \emph{Matrix virial identity.} Let $\mu$ have a gap between $\rho_1$ and $\rho_2\ge2\rho_1$ around $p$, let $C=\bar B(p,\rho_1)$ with
 $\mu(C)>0$, and let $m$ be the barycentre of $\mu|_C$. Then
 \[
-\iint_{C\times C}\frac{(x-y)(x-y)^{\mathsf T}}{|x-y|^{s+1}}\,d\mu(x)\,d\mu(y)=-2\int_CG(y)\,(y-m)^{\mathsf T}\,d\mu(y),\qquad
-G(y)=\int_{\{|x-p|\ge\rho_2\}}\bigl(K(y-x)-K(m-x)\bigr)\,d\mu(x):
+\iint_{C\times C}\frac{(x-y)(x-y)^{\mathsf T}}{|x-y|^{s+1}}\,d\mu(x)\,d\mu(y)=-2\int_CG(y)\,(y-m)^{\mathsf T}\,d\mu(y),
 \]
-the energy tensor of the cluster $\mu|_C$ is balanced by the tidal field of the far mass. The trace of the left side is the energy
+where $G(y)=\int_{\{|x-p|\ge\rho_2\}}\bigl(K(y-x)-K(m-x)\bigr)\,d\mu(x)$: the energy tensor of the cluster $\mu|_C$ is balanced by the tidal field
+of the far mass. The trace of the left side is the energy
 $\iint_{C\times C}|x-y|^{1-s}\,d\mu\,d\mu$.
 \item[(2)] \emph{Isolated clusters are light.} In the situation of (1), $D(p,\rho_1)\le c_4(\rho_1/\rho_2)\,S(p,\rho_2)$; in particular
 $\mu(\bar B(p,\rho_1))\le c_4\Lambda\rho_1^{s+1}/\rho_2$.
