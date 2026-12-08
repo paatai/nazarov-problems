@@ -532,7 +532,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Ransford theorem numbers); problems.yaml gets an optional `paper` field (N146 → sublevel-logarithmic-potentials; build_index/report/combined honour
   it); commit 44485466; paper audit 2 (15:12 PT): PASS WITH FIXES, 2 wording (Remark 6.2 a sketch; "for ε < 1−c" in the abstract's δ₀
   claim); Lemma 2.4 and the Thm 1.1(b) constant re-derived independently. Paper audit 1 (15:24 PT): PASS WITH FIXES, 1 required (Remark 6.2 a sketch);
-  Ransford numbers via secondary citations (book inaccessible); 9 optional. Revision 1 (bc-33b91105…) running, then confirmations.
+  Ransford numbers via secondary citations (book inaccessible); 9 optional. Revision 1 done (15:45 PT; md5 c20309c0… / 546ed67c…; 12 pp.;
+  Ransford Thm 3.1.2 verified, the other four by section); confirmations by both paper auditors running.
 - gradient-curve-tail / N064: Lemma RS (robust spiral) ⇒ Λ(R) ≤ CR^{3/2}(log R)^{1/4}; constructor B done (12:48 PT; unaudited; commit 290a911,
   md5 4a2c83a4…): A's Lemma RS is FALSE as stated (cut-off end gives a fixed tangential error while v → 0); corrected Theorem RS′ proved (s_a = 2g,
   no taper, η = L^{−2}, L ≥ 10¹²); Cor 5.3′: Λ(R) ≤ 26R^{3/2}(log R)^{1/4} for R ≥ 5·10¹¹ (chain uses A's Lemma 5.1 + Prop 5.2, hostile-audited
