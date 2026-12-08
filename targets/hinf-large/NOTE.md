@@ -1,5 +1,5 @@
-STATUS (2026-12-08 00:45 UTC): locked note v1 (note-writer = constructor A). §1–§5 final. §6 ledger is provisional and will be
-updated at the end of the constructor_A pass. Nothing in this target has been audited yet.
+STATUS (2026-12-08 01:40 UTC): locked note v1 (note-writer = constructor A). §1–§5 final (F7 annotated); §6 ledger updated at
+the end of the constructor_A pass. Nothing in this target has been audited yet.
 
 # NOTE — Is H^∞(𝔻) large in H²(𝔻)? (catalogue P014-Q2 / problem N140)
 
@@ -117,8 +117,9 @@ Is it true that for every (a_j) with a_j > 0 and Σ a_j² = 1 there is F ∈ H^�
 - **(C3) General case, uniform constant** C(β) = c·β^{−κ}: the target.
 - **(C4) Sharp exponent.** Real case: κ = 2 sharp. Complex/analytic case: the real lower-bound example does not transfer
   (constructor_A §4); the trivial lower bound is C(β) ≥ 1/β.
-- **(C5) Continuity.** Is the disc algebra A large? (Finite systems follow from H^∞ by dilation; infinite systems are the
-  Q4-type issue of `targets/large-spaces/`, since B_A is not closed in L².)
+- **(C5) Continuity.** Is the disc algebra A large? Finite systems follow from H^∞ by dilation. Infinite systems are the
+  Q4-type issue of `targets/large-spaces/`, since B_A is not closed in L². A direct argument is in constructor_A Theorem 4.4
+  (unaudited).
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -136,15 +137,37 @@ Is it true that for every (a_j) with a_j > 0 and Σ a_j² = 1 there is F ∈ H^�
   self-adjoint), so the Bang Property (src L524–528) is lost. The outer function is useful only inside a **test function**
   (constructor_A Lemma 3.5).
 - **(F6)** Small-dimensional numerics: evidence only.
-- **(F7)** Passing from finite to infinite systems is free for H^∞ (L²-closed ball) but **not** for A.
+- **(F7)** Passing from finite to infinite systems is free for H^∞ (L²-closed ball) but **not** for A: a weak limit of
+  disc-algebra solutions need not be continuous. A needs a direct argument (constructor_A Theorem 4.4).
 
 ---------------------------------------------------------------------------------------------------------------------
 
-## §6. Claim ledger (provisional; updated at the end of the constructor_A pass)
+## §6. Claim ledger (updated 2026-12-08 01:40 UTC, end of the constructor_A pass; nothing here is audited yet)
+
+Constants: c₁ = π/4 − ½log 2, c₂ = 1/(2c₁), K₀ = 4(1 + 32√2c₂²/e) ≈ 90.46, (π/2)K₀ ≈ 142.1.
 
 | # | Claim | Tag | Pointer |
 |---|---|---|---|
-| L1 | Dual-norm facts (A3) | [proved] (standard) | constructor_A Lemma 1.1 |
-| L2 | Complex L^∞ large, ‖G‖_∞ ≤ 3πβ^{−2}; BMOA / H^p weak conclusions | [proved] (from Nazarov + Riesz projection; known in substance) | constructor_A Prop. 1.3 |
-| L3 | MAIN: H^∞ is large in H², ‖F‖_∞ ≤ 143β^{−4}, under (B_ℝ)+(N_β) | [proved] — UNAUDITED | constructor_A §3 |
-| L4 | Further items | to be filled | — |
+| L1 | Dual-norm facts (A3): ‖ψ‖_* = dist_{L¹}(\barψ,H¹_0), attained norming function, same sup over A, ‖ψ‖_* ≤ ‖ψ‖_1 | [proved] (standard) | constructor_A Lemma 1.1 |
+| L2 | Reductions: ψ_j ∈ L² → P_+ψ_j; finite systems suffice for H^∞ (L²-closed ball) | [proved] | constructor_A Lemma 1.2, Cor. 3.8 |
+| L3 | Complex L^∞ large with ‖G‖_∞ ≤ 3πβ^{−2} under ‖ψ_j‖_1 ≥ β; weak conclusions F = P_+G ∈ BMOA, ‖F‖_p ≤ (3π/2)pβ^{−2} | [proved] (from Nazarov's theorem + Riesz projection; known in substance) | constructor_A Prop. 1.3 |
+| L4 | Properties of φ(z) = Φ₀(\|z\|), Φ₀' = arctan; Bregman bound D_φ ≥ \|z'−z\|²/(2(1+\|z\|²+\|z'\|²)) | [proved] | constructor_A Lemmas 2.1–2.2 |
+| L5 | Regularized inf-projection Φ_λ(f) = min_{k∈K}[I(f+k)+(λ/2)‖k‖²]: gradient F_λ = P_+∇φ(g) ∈ H², exact splitting identity | [proved] — UNAUDITED; [numerical] identity error ≤ 1e−11 | constructor_A Lemmas 3.2–3.3, §6.1 |
+| L6 | **MAIN (finite systems):** under (B_ℝ)+(N_β) there is F ∈ H^∞, ‖F‖_∞ ≤ (π/2)K₀β^{−4} < 143β^{−4}, \|⟨F,ψ_j⟩\| ≥ a_j | [proved] — UNAUDITED (needs hostile audit + blind reconstruction) | constructor_A Thm. 3.1 |
+| L7 | **MAIN (countable systems):** H^∞(𝔻) is large in H²(𝔻) w.r.t. every such system, uniform C(β) < 143β^{−4}; this would answer N140 affirmatively | [proved] — UNAUDITED | constructor_A Cor. 3.8 |
+| L8 | Special classes: normalized kernels (C = 1/β, trivial); bounded systems (C ≤ 143M⁴b^{−8}); z^j (C ≤ 143) | [proved] | constructor_A §4.1 |
+| L9 | Lower bound C(β) ≥ 1/β; the real extremal example (src L336–370) does not transfer (F = 1+iz works) | [proved] | constructor_A §4.2 |
+| L10 | Exponent 2: C(β) ≤ (π/2)(1+S)β^{−2} if the optimizers satisfy ‖g‖²+‖g'_j‖² ≤ S (Hyp. 4.3) | [conditional on Hyp. 4.3]; [numerical] weak evidence for Hyp. 4.3 | constructor_A §4.3, §6.3 |
+| L11 | **Disc algebra A is large in H²** (countable systems) with any uniform C > (π/2)K₀β^{−4}: Nazarov's multi-scale trick (src L638–709) with dilations D_r | [proved] — UNAUDITED | constructor_A Thm. 4.4 |
+| L11b | Non-uniform version: ‖F‖_∞ ≤ π/2, \|⟨F,ψ_j⟩\| ≥ a_j‖ψ_j‖_*⁴/K₀ for any (B_ℝ) system | [proved] — UNAUDITED | constructor_A Cor. 3.10 |
+| L12 | Hard truncation (Bang functional of sB_{H^∞}) | [failed] as a route to uniform C(β) (only √log-type bounds, not written rigorously) | constructor_A §5; F4 |
+| L13 | Catalogue angle "analytic truncation inside Bang's functional" | [failed] as stated (not a gradient / projection); the outer function works only inside test functions | constructor_A §5; F5 |
+| L14 | Numerics: analyticity of F, \|F\| < π/2, observed constants ≥ 190× the proved ones; weighted lemma stress test | [numerical] | constructor_A §6 |
+
+Main remaining gaps:
+- (i) audit of L5–L7, L11 and L11b;
+- (ii) the sharp exponent: 1 ≤ κ ≤ 4 is known, and κ = 2 would follow from Hyp. 4.3;
+- (iii) U(𝕋) (N139), which this mechanism does not reach.
+
+If L7 survives the audit, the "Our progress" line of `problems/N140-*/problem.tex` would change; that is the coordinator's
+decision (not edited here).

@@ -164,8 +164,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - tsirelson-moderate (P067-Q7 / N077, moderate deviations of smooth linear statistics of GEF zeros under t/r → 0): constructor A (16:40 PT;
   unaudited) claims the full answer YES (Theorem 1: linear response uniform in r, no logs; Theorem 2: MDP under t/r → 0; Corollary 3: t = κr,
   κ → 0). Hostile (bc-5b3dff41…), blind (bc-0b08037a…): running.
-- hinf-large (P014-Q2 / N140, is H^∞ large in H²?): analytic truncation in Bang's functional, special Bessel systems or weaker conclusions
-  (bc-42549e28…).
+- hinf-large (P014-Q2 / N140, is H^∞ large in H²?): constructor A (16:55 PT; unaudited) claims the full answer YES (‖F‖_∞ < 143β^{−4};
+  disc algebra large too; via anti-analytic partial minimization of Nazarov's functional). Hostile (bc-386102df…), blind (bc-21a79c42…): running.
 
 ## Thirteenth wave (launched 14:08 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h; plus one follow-up constructor B)
 - riesz-max-principle (P118-Q1 / N047, maximum principle for s-Riesz transforms, 1 ≤ s < d − 1): constructor A (15:58 PT; unaudited): not refuted;

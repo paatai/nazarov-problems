@@ -501,3 +501,4 @@
 - 2026-12-07 16:30 PT — rademacher-exponent paper FINAL (paper 59; both paper auditors PASS on revision 1; 16 pp.; "An improved exponent in the distributional inequality for Rademacher Fourier series"). README links it as final.
 - 2026-12-07 16:38 PT — quasisymmetry-scale paper drafted (paper/quasisymmetry-scale/, 14 pp., "Logarithmic sign asymmetry of spherical harmonics at the wavelength scale"); two independent paper audits launched.
 - 2026-12-07 16:40 PT — tsirelson-moderate constructor A claims a full YES to P067-Q7 (Gaussian moderate deviations of smooth linear statistics of GEF zeros under t/r → 0, via block decoupling by Gaussian interpolation; unaudited). Hostile audit and blind reconstruction (T1–T4) launched.
+- 2026-12-07 16:55 PT — hinf-large constructor A claims a full YES to P014-Q2 (H^∞ is large in H², ‖F‖_∞ < 143β^{−4}; the disc algebra too; unaudited). Hostile audit and blind reconstruction (H1–H5) launched.

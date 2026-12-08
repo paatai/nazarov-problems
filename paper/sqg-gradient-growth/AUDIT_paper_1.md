@@ -1,4 +1,4 @@
-STATUS (2026-12-08 00:21 UTC): paper audit 1 IN PROGRESS (draft). Duties 1, 2, 3, 5 and 6 done; duty 4 nearly done (still running: saddle at $M=96$, saddle at $M=64$ with $N=1024$, and the inviscid saddle run). Audited: `main.tex` (md5 c5b944eee0203f953c19267737d83d73), `main.pdf`, `STATUS.md`, `code/`.
+STATUS (2026-12-08 00:41 UTC): paper audit 1 IN PROGRESS (draft). Duties 1, 2, 3, 5 and 6 done; duty 4 nearly done (still running: saddle at $M=64$ with $N=1024$, and the inviscid saddle run). Audited: `main.tex` (md5 c5b944eee0203f953c19267737d83d73), `main.pdf`, `STATUS.md`, `code/`.
 
 # Paper audit 1 — "Lower bounds for gradient growth in the critical surface quasi-geostrophic equation"
 
@@ -138,8 +138,9 @@ The docstring says it runs in "about 10 seconds"; this is harmless (O11).
 | saddle, 32, 512, 30 | 1.34831 (8.81) | 1.3483 |
 | saddle, 48, 768, 26 | 1.93284 (9.93) | 1.9328 |
 | saddle, 64, 768, 24 | 2.73856 (18.49) | 2.7387 (constructor: 2.73865 at $N=1024$, 2.73856 at $N=768$) |
+| saddle, 96, 1536, 14 | 4.09076 (11.25) | 4.0908 (constructor 4.09076 at 11.25) |
 
-So all eight datum-A entries and the inviscid datum-A claim are reproduced, and so are the saddle entries at $M=16,32,48$. At $M=64$ and $N=768$ three independently written solvers (the constructor's, the hostile audit's and this one) all give $2.73856$ at $s=18.49$. The table shows the constructor's $N=1024$ value. Pending runs: saddle at $M=64$ with $N=1024$, saddle at $M=96$, and the inviscid saddle run.
+So all eight datum-A entries and the inviscid datum-A claim are reproduced, and so are the saddle entries at $M=16,32,48,96$. At $M=64$ and $N=768$ three independently written solvers (the constructor's, the hostile audit's and this one) all give $2.73856$ at $s=18.49$. The table shows the constructor's $N=1024$ value. Pending runs: saddle at $M=64$ with $N=1024$, and the inviscid saddle run.
 
 The §7 text checks out:
 - $\cR_{\max}/M=0.042,0.040,0.043,0.043$ follows from the table entries.

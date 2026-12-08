@@ -1,5 +1,10 @@
-STATUS: IN PROGRESS (2026-12-08 00:25 UTC; final numerics pending). Hostile auditor B (with literature check) of `constructor_B.md`.
-Interim verdict: no fatal error. Every [proved] claim is VALID or VALID WITH FIXES (Fix 1–3: minor, fully specified below).
+STATUS: FINAL (2026-12-08 01:00 UTC). Hostile audit B (with literature check) of `constructor_B.md` (FINAL 2026-12-07 23:50 UTC).
+Verdict: no fatal error. Every [proved] claim is VALID or VALID WITH FIXES (Fix 1: "Statement B equivalent to Conjecture C" is
+an overclaim; Fix 2: meaning of M on Σ0 in Theorem A; Fix 3: labelled separatrix in Theorem P3, Step 3). Statement B is correctly
+[open]; no numerics are used in proofs. Literature: Propositions 1 and 2 are classical in substance (Laguerre's centre of mass
+of the zeros, Bôcher 1904); the 3-or-5 count is known (Kidambi 1999); Theorem A, Theorem 8.3, Theorem P3 and Proposition 10.1
+are new as far as we can tell. Independent numerics (8000 sampled configurations, each computed by two methods, and 22,500
+symmetric configurations on the wall Π_60) agree with every claim and found no counterexample to Statement B.
 
 # Hostile audit B — sphere-skeletons (N069), second pass: N = 3
 
@@ -9,9 +14,10 @@ Audited version: `targets/sphere-skeletons/constructor_B.md` with STATUS line "F
 Context read: `targets/ROLES.md`, `NOTE.md`, `AUDIT.md`, `blind_statements_B.md`, `paper/sphere-skeletons/main.tex`
 (Theorem crit, Lemma trap, Lemma limits, Lemma sym, Lemma arc, Remark rem:general, Conjecture P, Corollary cor:conditional,
 Theorem small(c), Figure fig:six). Own code: `code_auditB/` (written from scratch; it does not import `code_B/`).
-Labels: "(F1)", "(F2)" are the constructor's labels for facts quoted from the paper ((F1) = [paper, Remark rem:general(a)]: for
-N = 3 at most 3 nondegenerate saddles, at most 2 critical points that are degenerate or nondegenerate maxima, at most 5 critical
-points; (F2) = trapping discs, [paper, Lemma trap]). My required fixes are called Fix 1, Fix 2, … (Section 5).
+Labels: "(F1)", "(F2)" are the constructor's labels for facts quoted from the paper ((F1): for N = 3 at most 5 critical points
+and at most 2 that are degenerate or nondegenerate maxima, [paper, Remark rem:general(a)]; the same remark also gives at most
+3N − 6 = 3 nondegenerate saddles, quoted below as "rem:general(a)"; (F2) = trapping discs, [paper, Lemma trap]). My required
+fixes are called Fix 1, Fix 2, … (Section 5).
 
 ## 1. Verdict table
 
@@ -147,7 +153,8 @@ none changes a statement that is used later.
   reading by an argument that is not written: for c ∈ Σ0, S_0^in contains the degenerate point d = φ(w_d) and at most one
   other critical point x. A maximum x, or a degenerate x, is excluded by (F1) (with m₀ and d that would be three points that
   are degenerate or maxima). A nondegenerate saddle x is excluded too: at c′ = X_{w_d}(τ*(w_d) + ε) ∈ Ch0 (ε small) the point
-  w_d is a nondegenerate saddle (Lemma 4.1(b),(c)), so w_d, x(c′), s₂, s₅ would be four nondegenerate saddles, against (F1).
+  w_d is a nondegenerate saddle (Lemma 4.1(b),(c)), so w_d, x(c′), s₂, s₅ would be four nondegenerate saddles, against
+  rem:general(a) (equivalently: with m₀ the index sum would be −3, not 2 − N = −1).
   So S_0^in = {d}, ind(d) = n(S_0^in) = 0, and an isolated critical point of index 0 is not a local maximum; M = 1 on Σ0.
 
 ### §8 Tube Lemma 8.1 — VALID
@@ -239,7 +246,10 @@ Code in `code_auditB/` (single-threaded numpy/scipy/mpmath, written independentl
     passing within 1e−2 to 1e−1 of s₂ and then ending at ω², as expected near Π_0 (on Π_0 with M = 1, δ(s₅) runs along the real
     axis into s₂).
   - uniform, 4000 samples: identical M-split (3821/179), no failure, δ(s′) = {1, ω} in all 179.
-  - samples in Ω, 2000: [pending]
+  - samples in Ω, 2000 (run with the integrator's step cap floored at 2e−3; the cap 0.1 × distance made near-fold samples
+    very slow): all with exactly five critical points in the regions of Theorem A, δ(s₂) = {ω, ω²}, δ(s₅) = {1, ω²}, and
+    δ(s′) = {1, ω} in all 2000. One sample was flagged by my absolute degeneracy threshold (|det Hess| < 1e−25): it is m₀ at
+    w ≈ 5343 + 7028i, where the w-chart shrinks lengths; the scale-free ratio det/|H|² there is 0.5 (isotropic maximum).
 * `t4_wall60.py`: the wall Π_60 (Proposition 10.1(c), the only wall where the alternative theta / map (5) is not decided):
   w_c = t e^{iπ/3}, t² + ρ² > 1. Coarse grid 60 × 60 (t ∈ [0.01, 30], ρ ∈ [0.005, 30]): 147 points with five critical points,
   all in t < 0.26, 1.0 < ρ < 4.42; order m′, s′, m₀ on the ray at 60° in all; δ(s′) = {1, ω} (theta) in all 147, never
@@ -273,8 +283,9 @@ relaxed Newton method); point vortices on the sphere (Kidambi, PhD thesis 1999; 
   Conjecture C)" by: "Statement B ⇔ B′ (no saddle connection on Ω) ⇒ Conjecture C; Conjecture C ⇔ Statement B on Ω \ E".
 * **Fix 2 (Theorem A; required).** Either define M as the number of nondegenerate local maxima, or add after (iv): "For
   c ∈ Σ0, S_0^in contains only the degenerate point d: a second point that is a maximum or degenerate contradicts (F1); a
-  nondegenerate saddle x contradicts (F1) at c′ = X_{w_d}(τ*(w_d) + ε), where w_d, x, s₂, s₅ would be four nondegenerate
-  saddles. Hence ind(d) = n(S_0^in) = 0, d is not a local maximum, and M = 1 on Σ0."
+  nondegenerate saddle x is impossible because at c′ = X_{w_d}(τ*(w_d) + ε) the points w_d, x, s₂, s₅ would be four
+  nondegenerate saddles (at most 3 by [paper, Remark rem:general(a)]; also the index sum would be −3 ≠ −1). Hence
+  ind(d) = n(S_0^in) = 0, d is not a local maximum, and M = 1 on Σ0."
 * **Fix 3 (Theorem P3, Step 3; required).** Attach Δ to the pair (b, σ) with σ the ascending separatrix of s_k along which b
   converges at c, and add: "for c′ near c, b(c′) can converge to s_k only along the continuation of σ, because it enters a
   linearising neighbourhood of s_k next to σ and otherwise leaves along a branch of δ(s_k), which ends at a zero

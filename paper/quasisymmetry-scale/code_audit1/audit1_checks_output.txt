@@ -1,0 +1,25 @@
+1. Lemma 3.3 closed form: max relative error over random samples
+   max rel error = 4.18e-36
+2. Lemma 3.5 integral formula along a bent path (two segments): max abs error
+   max abs error = 1.31e-28
+3. Remark 3.9: Riemann function solves (1+zw)^2 G_zw + n(n+1) G = 0, equals 1 on characteristics
+   n=1: residual = 0, on characteristics = (1, 1), R_z(t) - Rcal(t,0;z,zbar) = 0
+   n=2: residual = 0, on characteristics = (1, 1), R_z(t) - Rcal(t,0;z,zbar) = 0
+   n=3: residual = 0, on characteristics = (1, 1), R_z(t) - Rcal(t,0;z,zbar) = 0
+   n=4: residual = 0, on characteristics = (1, 1), R_z(t) - Rcal(t,0;z,zbar) = 0
+   n=5: residual = 0, on characteristics = (1, 1), R_z(t) - Rcal(t,0;z,zbar) = 0
+4. Proposition B(ii): theta_{n,1} < j01/(n+1/2) for n = 1..400 (min margin)
+   min of j01/(n+1/2) - theta_{n,1} = 1.5598e-9 at n = 400 (positive)
+5. Remark 6.1: ratio(-P_n, B(north, s)) = (cos th1 - cos s)/(1 - cos s) at s = 1.01 th1
+   n=20: theta_n1*sqrt(lam) = 2.40387, ratio = 0.019681
+   n=50: theta_n1*sqrt(lam) = 2.40467, ratio = 0.0197
+   n=200: theta_n1*sqrt(lam) = 2.40482, ratio = 0.019704
+6. Constants
+   pi^(3/2) 2^(-3/2) = 1.9687 (< 1.97);  pi^(3/2)/4 = 1.39208 (< 1.4)
+   Theorem A: 8*1.01*2 = 16.16 (<= 17);  Theorem A': 2*1.01*1.25 = 2.525 (<= 3)
+   17 log(lam_n) <= 35 log n for 8 <= n < 5000: True ;  3 log(lam_n) <= 7 log n for 4 <= n < 5000: True
+   e^8 = 2980.96  (log n > 8 needed for rho = log(n)/8 > 1)
+7. Lemma 5.3 sanity: u = P_n(cos th) - P_n(<y,x>)/P_n(<y,north>), ratio on B(north, r) as r -> 0
+   r=0.2: ratio ~ 0.4642
+   r=0.05: ratio ~ 0.4904
+   r=0.005: ratio ~ 0.5

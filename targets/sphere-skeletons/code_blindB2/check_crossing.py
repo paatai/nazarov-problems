@@ -64,16 +64,18 @@ for trial in range(400):
             w = param(s)
             if not np.isfinite(w) or min(abs(w - z) for z in ZETA) < 1e-3 or abs(w) > 1e4 or abs(w) < 1e-4:
                 continue
-            x = chart_to_s2((w - zc) / t)
+            zx = (w - zc) / t
+            x = chart_to_s2(zx)
             v = XA(x, A)
-            # direction in the chart at phi_c(w), equal to the direction in the w-plane (phi_c' = 1/t > 0)
-            h = 1e-7
-            dz = (s2_to_chart((x + h * v) / np.linalg.norm(x + h * v)) - s2_to_chart(x)) / h
-            comp = (np.conj(nw(w)) * dz).real
+            # push the w-plane normal forward: phi_c' = 1/t > 0, then the (conformal) chart-to-sphere map;
+            # the central difference is taken in the chart, where the map is smooth.
+            h = 1e-6 / (1 + abs(zx))
+            nvec = (chart_to_s2(zx + h * nw(w)) - chart_to_s2(zx - h * nw(w))) / (2 * h)
+            comp = v @ nvec
             tested += 1
-            minratio = min(minratio, abs(comp) / (abs(dz) + 1e-300))
+            minratio = min(minratio, abs(comp) / (np.linalg.norm(v) * np.linalg.norm(nvec) + 1e-300))
             if np.sign(comp) != side:
                 viol += 1
 print('max spread of U_A(phi_c(w)) - U_c(W(w)) over w (should be ~0):', worst_const)
 print('crossing tests:', tested, ' violations of the predicted side:', viol,
-      ' min |normal component|/|X| =', minratio)
+      ' min |cos(angle between X_A and the normal)| =', minratio)

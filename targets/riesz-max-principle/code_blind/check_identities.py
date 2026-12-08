@@ -73,7 +73,6 @@ def melnikov(rng):
         for (i, j, k) in [(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)]:
             tot += K(x[i] - x[j]) @ K(x[i] - x[k])
         a = np.linalg.norm(x[1] - x[2]); b = np.linalg.norm(x[0] - x[2]); c = np.linalg.norm(x[0] - x[1])
-        area = 0.5 * np.linalg.norm(np.cross(x[1, :3] - x[0, :3], x[2, :3] - x[0, :3])) if False else None
         # circumradius via Gram determinant (works in R^5)
         u = x[1] - x[0]; v = x[2] - x[0]
         area = 0.5 * math.sqrt(max((u @ u) * (v @ v) - (u @ v) ** 2, 0.0))

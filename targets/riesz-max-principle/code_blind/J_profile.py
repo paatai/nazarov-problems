@@ -56,7 +56,8 @@ if __name__ == "__main__":
     cases = [(1, 0.3), (1, 0.7), (1, 0.95), (2, 1.0), (2, 1.3), (2, 1.6), (2, 1.9), (3, 2.0), (3, 2.5), (3, 2.9),
              (2, 0.5), (3, 1.0), (5, 4.0), (5, 4.7)]
     for (m, s) in cases:
-        phis = np.linspace(0, math.pi / 2, 19)
+        phis = np.unique(np.concatenate([np.linspace(0, math.pi / 2, 19),
+                                         math.pi / 2 - np.array([0.2, 0.1, 0.05, 0.02, 0.01, 0.005])]))
         vals = [J(m, s, p) for p in phis]
         imax = int(np.argmax(vals))
         print(f"m={m} s={s}: rho={rho(m, s):.6f}  J(pi/2)={vals[-1]:.6f}  J(0)={vals[0]:.6f}  "

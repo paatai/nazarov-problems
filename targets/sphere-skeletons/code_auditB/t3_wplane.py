@@ -174,7 +174,7 @@ def desc_seps(s, crit_all, wc, rho):
             ev2.terminal = True
             evs.append(ev2)
         sol = solve_ivp(rhs, (0, 40.0), x0, method="DOP853", events=evs, rtol=1e-11, atol=1e-13,
-                        max_step=min(0.02, 0.1 * dmin))
+                        max_step=min(0.02, max(0.1 * dmin, 2e-3)))
         lab = "none"
         for k in range(3):
             if len(sol.t_events[k]) > 0:
@@ -196,6 +196,8 @@ def main():
     fails = []
     rho_min, ncrit = 1.0, {}
     for it in range(n):
+        if it % 200 == 0:
+            print("progress", it, file=sys.stderr, flush=True)
         if mode == "uniform":
             A = unif_sphere(rng, 3)
         elif mode == "cluster":
