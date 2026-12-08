@@ -17,7 +17,12 @@
     (l. 207–217), Theorem 2.2, §3, Theorem 3.2, Lemma 3.3 (1 − c₁‖q‖ ≤ φ ≤ 1), Lemma 3.4 and its proof (the factorization
     and the coefficient m(u_x + iu_y)/(u_x − iu_y)), (3.7) (Mori's inequality with the constants 1/16 and 16, TeX l. 781,
     citing Ahlfors §III.C), Lemma 3.9 (where Astala's theorem enters), Theorem 4.1 (Donnelly–Fefferman), §5, Lemma 5.3,
-    §7.1. PDF page numbers equal printed page numbers.
+    §7.1, and p. 4 (TeX l. 249–259, "Reduction to harmonic functions … This idea is borrowed from Nadirashvili's paper
+    [N]"; cited in §1.5 since revision 1). PDF page numbers equal printed page numbers.
+  - Since revision 1 (paper audit 2, R1 and O6), the paper's (S6) states only Mori's upper bound
+    |h(z₁) − h(z₂)| ≤ 16|z₁ − z₂|^{1/K} (cited from [Ah, Ch. III], "cf. [NPS, (3.7)]"). The lower bound
+    16^{−K}|z₁ − z₂|^K is derived by applying the upper bound to h^{−1}. The ¹⁄₁₆ form of the lower bound in NPS (3.7)
+    holds only for K near 1, which is the only case NPS use; it fails for K > 5 (h(z) = z|z|^{K−1}, z₁,₂ = ±½).
   - Other quotations, checked in the arXiv sources (kept in /tmp only): [LM] arXiv:1908.01639v1, TeX l. 465 ("The extra
     factor of log log λ is the price payed for using quasiconformal mappings") and l. 442 ("it depends on the auxiliary
     function"; LM's f plays the role of our φ); [MOV, §1] arXiv:0802.1185v2, TeX l. 100–102; [MY, §1] arXiv:2607.04051v1,
@@ -40,22 +45,29 @@
     holds; it remains open, and so does (C¹). We also do not know whether the NPS map satisfies the one-sided bound (Lip)
     … Theorem A does not show that the double logarithm in [NPS, Theorems 1.4 and 3.2] is necessary.") and in §8 ("We
     stress that neither (BL) nor (Lip) is known."; Problems 1 and 2; Remark 8.2: "We have not proved this lower bound.").
-- Paper: `main.tex` / `main.pdf`, revision 0, **14 pp.**, titled "The quasiconformal factorization of
+- Paper: `main.tex` / `main.pdf`, revision 1, **14 pp.**, titled "The quasiconformal factorization of
   Nazarov–Polterovich–Sodin is not uniformly bi-Lipschitz" (short title "The NPS factorization is not uniformly
   bi-Lipschitz"). MSC 2020: Primary 30C62; Secondary 35J15, 58J50, 42B20.
-  - `main.tex` md5 **57bb93b9808f4afaab1162b701f81289**, `main.pdf` md5 **74c974fa5ed82e2c4b7bc7e498464573**.
+  - `main.tex` md5 **bb57264343313c659bc6147d7f6b4f2d**, `main.pdf` md5 **44f71c04b8b846f7b684dd492b1e0486**.
+  - Revision 0 (commit c57f9973) had `main.tex` md5 57bb93b9808f4afaab1162b701f81289 and `main.pdf` md5
+    74c974fa5ed82e2c4b7bc7e498464573, also 14 pp. `REVISIONS.md` lists every change from revision 0 to revision 1,
+    with the audit item, the line numbers and the exact old and new text.
   - The author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (amsart), with no affiliation, address or
     email; `\NoCaseChange` is the LaTeX kernel command and is not defined in the file. The PDF Author is "Curated by Paata
     Ivanisvili"; Creator and Producer are empty; Title is the paper title (with hyphens: "Nazarov-Polterovich-Sodin").
     hyperref is loaded with `hidelinks` and `hypertexnames=false`. The preamble follows `paper/reflectionless-products/`
     (amsart, one shared counter, lettered environments `thmL` and `propL`), plus a separately numbered `problem`
     environment.
-  - Built in /tmp with four pdflatex passes (pdfTeX 1.40.25, TeX Live 2023): no warnings, no undefined references, no
-    over- or underfull boxes. Only `main.pdf` was copied back; there are no auxiliary files in the directory. A second
-    build from the same `main.tex` gives a PDF that differs only in /CreationDate, /ModDate and /ID.
+  - Revision 1 was built in /tmp with four pdflatex passes (pdfTeX 1.40.25, TeX Live 2023), at `nice -n 10` with
+    `timeout 600`.
+    - The log has no warnings, no undefined references or citations, no over- or underfull boxes and no rerun request.
+    - The log reports "Output written on main.pdf (14 pages, 447820 bytes)".
+    - Only `main.pdf` was copied back; there are no auxiliary files in the directory.
+    - A second build from the same `main.tex` gives a PDF that differs only in /CreationDate, /ModDate and /ID.
+    - All 48 `\newlabel` numbers are the same as in revision 0; only page positions moved.
   - The only mention of companies or software agents is the required last line before the bibliography (unnumbered
-    Acknowledgments subsection), in the required wording. A search of `main.tex`, the PDF text, `code/` and this file for
-    company, product and lab names and for e-mail addresses finds nothing else.
+    Acknowledgments subsection), in the required wording. A search for company, product and lab names and for e-mail
+    addresses finds nothing else in `main.tex`, the PDF text, `code/`, `REVISIONS.md` or this file.
   - Numbering: the main results are lettered (Theorems A–D, Propositions E, F; stated in §1.3, proved in §§3–7).
     Everything else is numbered by section with one shared counter (equations and Definitions 1.2, 1.3 included);
     Problems 1–2 are numbered separately. Subsection numbers can coincide with item numbers: §1.4 and (1.4), §7.2 and
@@ -75,7 +87,7 @@
     - §7: (7.1) Helmholtz polynomials, Lemma 7.2, Lemma 7.3 (blow-up); §7.2 first proof of Theorem A, Remark 7.4;
       §7.3 Lemma 7.5 (Runge), second proof of Theorem A, Remark 7.6;
     - §8: the doubling exponent, Proposition 8.1 ((Lip) suffices), Problems 1, 2, Remark 8.2 (missing lemma);
-    - §9: numerical checks (a)–(d) with a table.
+    - §9: numerical checks (a)–(d) with a table (since revision 1, (d) also states the grid dependence of the table).
 - Written from `targets/bilipschitz-factorization/`: `NOTE.md`, `AUDIT.md`, `constructor_A.md` (md5
   8aac2c0ff06299c61d2ae9a23db10fd4), `audit_hostile.md` (md5 974f7deb43e296c96733826b5b7845ef), `blind_reconstruction.md`
   (md5 e8d83d6a8f60d7037a2af4e61c721f63); methods of the scripts in `code_A/`, `code_hostile/`, `code_blind/`. Numbering
@@ -85,7 +97,8 @@
   - Cited facts F1, F2 → (S1), (S2); F4, F5 → proof of Lemma 3.1(b); F3 → (S6) and (S2); F6 → (S4) and Lemma 2.3 (local
     version); F7 → Lemma 2.2 (with the hostile fix); F8 → (S5) and Lemma 2.1.
   - Lemma 1.1(a), (b) → Lemma 3.1; Lemma 1.1(c) (gradient bound for log φ) → not included. Theorem 1 → Theorem D (proof in
-    §3). Remark 1.2 → the paragraph after Theorem D (the phase statement "for a fixed φ"). Corollary 1.3 → Remark 3.3(b).
+    §3). Remark 1.2 → the paragraph after Theorem D (for a fixed φ, μ_h = κ·conj(u_z)/u_z with κ complex in general;
+    reworded in revision 1, paper audit 1 R2). Corollary 1.3 → Remark 3.3(b).
     Remark 1.4 → replaced by Remark 3.3(c) and Remark 7.6.
   - Lemma 2.1, Proposition 2.2 → not included. Corollary 2.3 → Proposition F.
   - Theorem 3 → Proposition E(a), with (e) as Proposition E(c) and Lemma 4.1. Remark 3.1 → not included. Proposition 3.4 →
@@ -102,8 +115,11 @@
     after it, Problem 2, Remark 8.2.
 
 ## Audit fixes and where they are applied
-- Hostile §1, Theorem 1, "for fixed φ": the paragraph after Theorem D ("So for a fixed φ the Beltrami coefficient of every
-  admissible quasiconformal map has the phase conj(u_z)/u_z … The phase depends on φ through u = F/φ."), §1.4, Remark 7.6.
+- Hostile §1, Theorem 1, "for fixed φ": the paragraph after Theorem D, §1.4 and Remark 7.6. In revision 1 that paragraph
+  reads "So for a fixed φ the Beltrami coefficient of every admissible quasiconformal map has the form κ·conj(u_z)/u_z,
+  where the amplitude κ is complex in general (Remark 3.3(a)) and is constrained only by |κ| ≤ k and by condition (b),
+  which is linear in c. …" This is paper audit 1, R2, which reconciles the hostile "for fixed φ" fix with blind H1
+  §1.3. The "forced phase" wording of revision 0 is removed there and in the abstract (R1).
   The blind H1 hypothesis "F is not a constant multiple of φ" is in Theorem D and Definition 1.3 ("u = F/φ is not
   constant").
 - Hostile §1, Lemma 1.1(c), the factor 1/(2π) (cosmetic): not needed, since Lemma 1.1(c) is not included.
@@ -136,7 +152,33 @@
   [MY, §1].
 - Writer's corrections in this revision, before any paper audit: the abstract and §1.4 say "not a C¹ diffeomorphism",
   matching Proposition F (which excludes C¹ maps with invertible differential; a C¹ quasiconformal map with a degenerate
-  differential, such as z|z|^α, is not excluded by its proof); [AM] is cited only for its subject.
+  differential, such as z|z|^α, is not excluded by its proof); [AM] is cited only for its subject. Since revision 1,
+  [AM] is also cited as an example of the classical reduction (paper audit 1, R3).
+
+## Paper-audit fixes (revision 1)
+Both paper audits of revision 0 (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`) passed the paper with fixes. Revision 1
+applies all six required fixes and the optional suggestions listed below. `REVISIONS.md` gives, for each item, the
+lines and the exact old and new text.
+- **Required, applied verbatim:**
+  - A1-R1: abstract, "(they are parametrized by a complex amplitude subject to a pointwise bound and a linear
+    condition)".
+  - A1-R2: the paragraph after Theorem D.
+  - A1-R4: Remark 8.2; λ_δ ≥ c₀ for all N ≥ 2, all γ and all small δ, with c₀ independent of N and γ.
+  - A2-R1: (S6), Mori's upper bound, and the lower bound 16^{−K} via h^{−1}.
+  - A2-R2: §1.2; the condition ‖q‖ < ε₀ is used only in the results quoted from NPS, (BL), (BL_NPS), (Lip), (C¹),
+    Proposition 8.1 and Problems 1, 2, and is dropped in Definitions 1.2, 1.3 and §§3–7.
+- **Required, merged:** A1-R3 (§1.5). The reduction is called classical with all words of the R3 text kept, and the
+  parenthesis is expanded by A1-O2: Bers–Nirenberg [BN] and Bojarski [Bo] are cited, the two citations of [AM] are
+  merged, and the attribution by NPS to Nadirashvili [Na] ([NPS, p. 4]) is added.
+- **Optional, adopted:**
+  - A1-O1: "The first of our two proofs rests on …".
+  - A1-O3: Remark 8.2; H̃ is K-quasiconformal on ℂ, so dist(0, ∂H̃(D(0,4))) ≥ c(K).
+  - A1-O4 and A2-O4, merged: Lemma 2.2(a), with L²-convergence of the Neumann series for all |b| < 1 directly.
+  - A1-O5 and A2-O3: Remark 3.3(b), k < 1 if ε < (1 − k_φ)/2.
+  - A2-O5: §9(d), grid dependence of the table, from the new script `code/beltrami_fft_grid.py`.
+  - A2-O6: this file (see "Target and sources").
+- **Not adopted:** the forced-phase clause of A2-O1, which contradicts A1-R1. A2-O1's other points and all of A2-O2
+  are contained in the A1-R1 and A1-R2 texts.
 
 ## Contents and status of the results
 Numbering is as in the compiled paper. "Verified" refers to `AUDIT.md` (hostile audit + blind reconstruction H1–H5 +
@@ -150,10 +192,10 @@ the blind reconstruction and not audited by the hostile audit.
 | Thm A | (BL_NPS) fails: λ ≠ 0, every φ with 0 < inf φ ≤ sup φ < ∞, every z* with φ(z*) ≠ 1, every s, L; F a finite combination of Re 𝓔_j, Im 𝓔_j | constructor Cor. 5.1; blind H5; hostile §7 | verified (fix applied); new as far as we can tell |
 | Thm B | constant amplitude β e^{iγ} ν_N: under (1.4) some γ admits no solution that is L-bi-Lipschitz on D(0, 2) | constructor Thm 5; hostile §6 | hostile only (item 1); new as far as we can tell |
 | Thm C | residue formula (1.5) for every disc containing Z(G) ∪ {z₀}; ring values (1.6) | constructor Thm 4, Prop. 4.3(b); blind H4; hostile §4 (60 digits, non-concentric discs) | verified; new as far as we can tell (technique standard) |
-| Thm D | (i) forced phase, constraints (a), (b); (ii) converse; (iii) c ↔ κ, NPS c = φ² | constructor Thm 1, Lemma 1.1; blind H1; hostile §1 | verified (AUDIT); blind H1 covers the forced phase only (item 1); parametrization elementary, not found in the literature |
+| Thm D | (i) μ_h = κ·conj(u_z)/u_z with κ complex in general, constraints (a), (b); (ii) converse; (iii) c ↔ κ, NPS c = φ² | constructor Thm 1, Lemma 1.1; blind H1; hostile §1 | verified (AUDIT); blind H1 covers only the form of μ_h (item 1); re-derived in both paper audits; parametrization elementary, not found in the literature |
 | Prop. E | (a) z(1 + b(z̄/z)^n)^{1/n}, L_b-bi-Lipschitz uniformly in n, uniqueness; (b) plane waves, uniformly in Λ; (c) disc versions for \|b\| < 1/3, \|b\| < 1/7 | constructor Thm 3, Prop. 3.4; blind H2, H3; hostile §3 | verified; known in substance ([Str]; one-variable examples); (c) with Lemma 4.1 (item 3) |
 | Prop. F | no NPS-type map is C¹ with invertible differential near a critical point of u where φ ≠ 1; existence of such F, z₀ | constructor Cor. 2.3; hostile §2 | hostile only (item 1), fix applied; elementary |
-| (S1)–(S6) | standard facts | constructor §0 F1–F6, F8; hostile §5 | cited (item 5) |
+| (S1)–(S6) | standard facts; in (S6) Mori's upper bound, and the lower bound 16^{−K} via h^{−1} (revision 1) | constructor §0 F1–F6, F8; hostile §5 | cited (item 5) |
 | Lemma 2.1 | \|log\|g′(H(1))\| − log\|g′(H(0))\|\| ≤ C_K | constructor F8; hostile §5 (F8) | hostile; written out with the explicit constant (item 3) |
 | Lemma 2.2 | (a) L²-holomorphy in \|b\| < 1; (b) localization, C^∞, ∂_zΦ_b ≠ 0, C¹ bounds; (c) pointwise holomorphy, derivative Bν(z_*) | constructor F7; hostile §5 fix (i), (ii)(a)–(c), `fft_holo.py` | hostile fix, written out by the writer (item 2) |
 | Lemma 2.3 | locally uniform limits of solutions solve the limit equation | hostile §5 (local F6) | hostile sketch, written out (item 3) |
@@ -169,16 +211,27 @@ the blind reconstruction and not audited by the hostile audit.
 | Remark 7.6 | the obstruction is removed at z* by φ/φ(z*); amplitude freedom | constructor §7 (A10); blind H5 §5.6(3); hostile §8 | remark, not a theorem |
 | Prop. 8.1 | (Lip) ⇒ Area({F > 0}) ≥ c/log β*(F) | NOTE §2; hostile §8 | hostile only; constants by the writer (items 1, 3) |
 | Problems 1, 2 | (BL), (C¹); (Lip) for the NPS map | AUDIT ("remains open"); hostile §8 | open |
-| Remark 8.2 | a lower bound λ_δ ≥ c₀ would answer Problem 2 negatively | hostile §8 (l. 263–286) | sketch, explicitly not proved |
-| §9 | numerical checks (a)–(d) | `code/` | evidence only |
+| Remark 8.2 | a lower bound λ_δ ≥ c₀, with c₀ independent of N and γ, would answer Problem 2 negatively | hostile §8 (l. 263–286) | sketch, explicitly not proved |
+| §9 | numerical checks (a)–(d); grid dependence of the table in (d) | `code/` | evidence only |
 
 ## Items flagged for the paper auditors
+For the confirmation of revision 1, `REVISIONS.md` lists every change.
+- Not verbatim from the audits:
+  - A1-R3: the parenthesis after "classical" is expanded by A1-O2; all words of the R3 text are kept.
+  - A1-O1: "The first of our two proofs rests on …".
+  - Lemma 2.2(a): A1-O4 and A2-O4 are merged into one rewrite.
+  - The A1-O3 sentence in Remark 8.2 and the A2-O5 sentence in §9(d) are in the writer's wording, since the audits give
+    no text.
+- The new references [BN], [Bo] and [Na] were not accessed (item 5).
+- Items 1–8 below were written for the audits of revision 0. They are updated only where revision 1 changed them.
+
 1. **Not covered by both pre-paper audits.**
    - Hostile only: Theorem B (constructor Theorem 5), Proposition F (constructor Corollary 2.3, with the fix), Proposition
      8.1 and the statement after it that the derivation of [NPS, §5] then gives [NPS, Theorem 1.4] with a/log λ (hostile
      §8 checked NPS TeX l. 1231–1265; the paper does not repeat that derivation).
-   - Theorem D: `AUDIT.md` lists Theorem 1 as VERIFIED, but the blind H1 is the forced phase only ("nearly a tautology");
-     the constraint (b) and the converse (ii) were checked by the hostile audit only.
+   - Theorem D: `AUDIT.md` lists Theorem 1 as VERIFIED, but the blind H1 covers only the form μ_h = κ·conj(u_z)/u_z
+     ("nearly a tautology"). The constraint (b) and the converse (ii) were checked by the hostile audit only, and later
+     by both paper audits.
    - Blind only: the second proof of Theorem A (§7.3, Lemma 7.5). It is the route of blind H5, rewritten with Lemma 7.3(b),
      (S1), (S2), (S4) and Remark 4.2. Theorem A does not depend on it.
 2. **Lemma 2.2** (holomorphic dependence and localization) is the most technical write-up. It follows the hostile fix of F7:
@@ -201,28 +254,46 @@ the blind reconstruction and not audited by the hostile audit.
      [Pom, Ch. 1] (Bieberbach) from works citing them. Not accessed.
    - [Ah, Chs. II, III, V], [LV], [Ru, Ch. 13] (Runge), [Str], [Ve], [AB], [Ast] are cited for standard facts by chapter
      or without locator; [GM] is cited through the account in [Sh] (arXiv:1802.09137v2, accessed); [AM] (not accessed)
-     only for its subject, critical points of solutions of divergence-form equations in the plane.
+     only for its subject, critical points of solutions of divergence-form equations in the plane, which uses the
+     classical reduction (paper audit 1, R3).
+   - Added in revision 1 for the classical reduction in §1.5 (paper audit 1, O2); none was accessed:
+     - [BN] (Bers–Nirenberg, Trieste 1954) and [Bo] (Bojarski, Mat. Sb. 1957) are cited without locator, for the
+       reduction of divergence-form equations in the plane to Beltrami equations, as the audit indicates.
+     - [Na] (Nadirashvili 1991) is cited only through the attribution in [NPS, p. 4] ("This idea is borrowed from
+       Nadirashvili's paper [N]"; the NPS TeX, accessed).
+     - Their bibliographic data were checked as listed under "References".
 6. **Literature statements** rest on hostile §9 (54 works citing NPS screened, the TeX of the 16 available on arXiv
    grepped, about 30 arXiv queries with control queries, 7 web searches): "Theorems A–C are new as far as we can tell; we
    found no work that addresses the question of [NPS, §7.1], and the later works that we checked, among them [LM] and
    [LMNN], use the factorization as it is" (§1.5); "we did not find it in the literature" (the parametrization in
-   Theorem D); "we did not find it stated" (uniform constants in Proposition E). The hostile audit's pointers to
-   Bers–Nirenberg, Alessandrini–Nesi, Kalaj–Melentijević–Zhu and Bishop are not cited.
+   Theorem D); "we did not find it stated" (uniform constants in Proposition E). Of the hostile audit's pointers,
+   Bers–Nirenberg is cited since revision 1 ([BN], with Bojarski [Bo], paper audit 1 O2). Alessandrini–Nesi,
+   Kalaj–Melentijević–Zhu and Bishop are not cited.
 7. **Not included:** constructor Lemma 1.1(c), Remark 1.2 (c ≡ 1 iff Δu = 0), Remark 1.4, Lemma 2.1, Proposition 2.2
    (differentiable admissible maps are conformal at critical points of order ≥ 2), Remark 3.1, Corollary 4.2 (hostile
    only, unused), §7 smallest open test case, Route B and the weighted reformulation, A11 (numerical: the ring with a gap
    maximizes |Bν(z₀)|), A12 (heuristic exponent, wrong per the hostile audit).
-8. **Numerical scripts:** the four scripts in `code/` were written for the paper; their methods follow
+8. **Numerical scripts:** the four revision-0 scripts in `code/` were written for the paper; their methods follow
    `code_hostile/fft_beltrami.py`, `code_hostile/check_residue.py`, `code_hostile/check_models.py` and `code_A/`. The table
    in §9(d) reproduces the hostile audit's table (hostile §6) to three decimals. The docstring of `beltrami_fft.py` was
    corrected after its run (the annulus term vanishes by Theorem C; it is not O(3^{−2N})), which does not change its
    output. Cross-references in `residue_formula.py`, `pv_quadrature.py` and `exact_models.py` were corrected to the
    compiled numbering (Remark 5.2, Lemma 7.2, 𝓔_j), and these three scripts were rerun; their outputs changed only in
    these labels and in the printed runtimes.
+   - Revision 1 adds `beltrami_fft_grid.py` (paper audit 2, O5), which reruns the solver of `beltrami_fft.py` on 1024²,
+     2048² and 4096² points. Its result is the new last sentence of §9(d); the table itself is unchanged.
+   - The four revision-0 scripts were rerun unchanged for revision 1. Their outputs agree with the stored ones except
+     for the printed runtimes.
 
 ## Credits (as printed in §1.5)
-As in `audit_hostile.md` §§9–10 and `AUDIT.md`: the stream-function step and the coefficient m·conj(u_z)/u_z are those of
-[NPS, proof of Lemma 3.4] (see also [LMNN]); the similarity principle is Bers–Vekua [Ve]; the parametrization by c is
+As in `audit_hostile.md` §§9–10 and `AUDIT.md`, with the changes of paper audit 1 (R3, O2) made in revision 1.
+- The reduction is classical: solutions of div(φ²∇u) = 0 give solutions of a Beltrami equation with coefficient
+  m·conj(u_z)/u_z (Bers–Nirenberg [BN], Bojarski [Bo]; see, e.g., [AM], where it is used to study critical points).
+- It is used in [NPS, proof of Lemma 3.4] (see also [LMNN]).
+- NPS attribute the idea of reducing to harmonic functions by a quasiconformal homeomorphism to Nadirashvili [Na]
+  ([NPS, p. 4]).
+
+The remaining credits are unchanged: the similarity principle is Bers–Vekua [Ve]; the parametrization by c is
 elementary and not found in the literature; Proposition E(a) is the local form of a Teichmüller map with quadratic
 differential z^{2(n−1)}dz² [Str], E(b) a one-variable example, both known in substance, with uniform constants not found
 stated; Proposition F is the analogue of the Teichmüller fact quoted from [MY, §1]; Theorem C uses Green's formula and
@@ -236,17 +307,29 @@ quoted; neither applies to μ_F.
 - Before the paper: `targets/bilipschitz-factorization/AUDIT.md` (constructor A finished 2026-12-08 11:48 PT; blind
   reconstruction H1–H5 finished 12:12 PT; hostile audit finished 12:33 PT; coordinator's verdict 12:38 PT): N082 PARTIAL
   (modest).
-- Paper audits: none yet.
+- Paper audits of revision 0, independent of each other:
+  - `AUDIT_paper_1.md`: PASS WITH FIXES, required R1–R4, optional O1–O5.
+  - `AUDIT_paper_2.md`: PASS WITH FIXES, required R1–R2, optional O1–O6.
+- Revision 1 (this version) applies all required fixes and the optional suggestions listed in `REVISIONS.md` (see
+  "Paper-audit fixes (revision 1)" above). It awaits confirmation by both paper auditors.
 
 ## References
-Eighteen items. Each of the fifteen DOIs was checked against its Crossref record (2026-12-08): title, authors, journal,
-volume, issue, pages and year. Each of the six arXiv identifiers and versions was checked against the arXiv API.
+Twenty-one items: the eighteen of revision 0, and [BN], [Bo], [Na], added in revision 1 (paper audit 1, O2). Each of the
+sixteen DOIs was checked against its Crossref record (2026-12-08): title, authors, journal, volume, issue, pages and
+year. Each of the six arXiv identifiers and versions was checked against the arXiv API.
 - [Ah] University Lecture Series 38, AMS, 2nd ed. 2006, doi:10.1090/ulect/038.
 - [AB] Ann. of Math. (2) 72 (1960), no. 2, 385–404, doi:10.2307/1970141.
 - [AIM] Princeton Mathematical Series 48, 2009, doi:10.1515/9781400830114 (Crossref gives 2008-12-31 for the electronic
   edition; the print edition is dated 2009).
 - [AM] SIAM J. Math. Anal. 25 (1994), no. 5, 1259–1268, doi:10.1137/S0036141093249080.
 - [Ast] Acta Math. 173 (1994), no. 1, 37–60, doi:10.1007/BF02392568.
+- [BN] Convegno Internazionale sulle Equazioni Lineari alle Derivate Parziali (Trieste, 1954), Edizioni Cremonese,
+  Roma, 1955, 111–140 (no DOI). Checked against zbMATH Zbl 0067.32503 (title, authors, conference, pages, year) and
+  MR0076981 (publisher).
+- [Bo] Mat. Sb. (N.S.) 43(85) (1957), no. 4, 451–503 (Russian; no DOI); English translation, Report 118, Department of
+  Mathematics and Statistics, University of Jyväskylä, 2009. Checked against Math-Net.ru (1957, vol. 43(85), no. 4,
+  pp. 451–503; zbMATH Zbl 0084.30401 dates it 1958) and zbMATH Zbl 1173.35403 (the translation, "Translated from the
+  1957 Russian original").
 - [GM] J. Anal. Math. 91 (2003), 179–192, doi:10.1007/BF02788786.
 - [GO] J. Analyse Math. 36 (1979), 50–74, doi:10.1007/BF02798768.
 - [LM] Current Developments in Mathematics 2018, 179–212, doi:10.4310/CDM.2018.v2018.n1.a4; arXiv:1908.01639v1.
@@ -254,6 +337,7 @@ volume, issue, pages and year. Each of the six arXiv identifiers and versions wa
 - [LV] Grundlehren 126, Springer, 2nd ed. 1973, doi:10.1007/978-3-642-65513-5.
 - [MOV] J. Math. Pures Appl. (9) 91 (2009), no. 4, 402–431, doi:10.1016/j.matpur.2009.01.010; arXiv:0802.1185v2.
 - [MY] preprint, 2026, arXiv:2607.04051v1 (no DOI).
+- [Na] Ann. Inst. Fourier (Grenoble) 41 (1991), no. 1, 259–265, doi:10.5802/aif.1256.
 - [NPS] Amer. J. Math. 127 (2005), no. 4, 879–910, doi:10.1353/ajm.2005.0030; arXiv:math/0402412v2 (cited numbers refer to
   this version, as the entry says).
 - [Pom] Grundlehren 299, Springer, 1992, doi:10.1007/978-3-662-02770-7.
@@ -264,8 +348,10 @@ volume, issue, pages and year. Each of the six arXiv identifiers and versions wa
 
 ## Reproducibility (`code/`)
 Python 3.12.3 with mpmath 1.3.0, numpy 2.5.5 and scipy 1.18.1; the output of each script `X.py` is `X_output.txt` next to
-it; the directory is 56 KB. Evidence only; no proof uses it. All runs at `nice -n 10` with at most two threads; runtimes
-are those printed at the end of each output (wall clock).
+it; the directory is 64 KB. Evidence only; no proof uses it. All runs at `nice -n 10` with at most two threads; runtimes
+are those printed at the end of each output (wall clock). For revision 1 the four revision-0 scripts below were rerun
+unchanged (copies in /tmp, under `timeout 600`). Their outputs agree with the stored ones line by line, except for the
+printed runtimes, so the stored outputs were kept.
 - `residue_formula.py` (5.5 s; §9(a), Theorem C, Remark 5.2): the right-hand side of (1.5) at 50 digits, residues as
   Cauchy integrals (trapezoidal rule); ring values for N ∈ {2, …, 6, 8, 10, 16, 32, 64}, max deviation 1.6e−50 (N = 64);
   six two-level cases, max deviation 5.6e−50.
@@ -279,7 +365,16 @@ are those printed at the end of each output (wall clock).
 - `beltrami_fft.py` (70.4 s; §9(d), Theorem B): periodic spectral solver on [−8, 8)² (and [−12, 12)²), multiplier ξ̄/ξ,
   Neumann iteration; first-order coefficients reproduced to 1.3e−4 (N ≤ 16) and 1.3e−3 (N = 32) on the 2048² grid;
   annulus terms ≤ 4.3e−17; the table of D(b) for N ∈ {4, 8, 16, 32}, b ∈ {±0.3, ±0.6} (and b = 0.3i).
+- `beltrami_fft_grid.py` (revision 1, paper audit 2 O5; 193.4 s + 194.0 s; §9(d), last sentence): the table entries of
+  `beltrami_fft.py` on 1024², 2048² and 4096² points (same box [−8, 8)², same solver).
+  - The 2048² values are those of the table.
+  - Changes on 4096² points: at most 5.1e−4 for N ≤ 16 (N = 4, b = −0.6), and up to 3.0e−3 for N = 32 (b = 0.3). The
+    printed N = 32 entries −0.880, 0.959, 1.998 would read −0.877, 0.960, 2.000 on the finer grid; the table was not
+    changed.
+  - Changes on 1024² points: up to 6.1e−2 (N = 32, b = 0.6).
+  - The stored output comes from two runs (N ∈ {4, 8} and N ∈ {16, 32}), so that each stays below ten minutes. A
+    4096² solve takes about 41 s and 1.8 GB.
 
 ## Status
-**Revision 0, awaiting two independent paper audits.** N082 PARTIAL (modest): the NPS map is not uniformly bi-Lipschitz
+**Revision 1 — awaiting confirmation by both paper auditors.** N082 PARTIAL (modest): the NPS map is not uniformly bi-Lipschitz
 (Theorem A); the question as posed, (BL) and (C¹), and the one-sided bound (Lip) for the NPS map remain open.
