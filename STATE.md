@@ -315,7 +315,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Problem sheet N055 to sync (batch with N059/N191 when verified).
   Constructor B (07:59 PT; unaudited): LAL for 1 < s < 2; **first power lower bound: (P_b), (U) for every s > 1** (b < (s−1)/(s+3), s < 2; < 1/5 at s = 2;
   b(s) > 0 for s > 2). Hostile B (08:23 PT): no gap (cosmetic fixes), power bound new AFAWCT. Blind B1 (bc-bc39f16d…), blind B2 (bc-a8a119e7…):
-  running. Blind B1 (08:24 PT): J1–J3 VALID ⇒ the 1 < s < 2 power bound VERIFIED. Paper v2 writer next (all-s part pending blind B2). If verified → paper version 2.
+  running. Blind B1 (08:24 PT): J1–J3 VALID ⇒ the 1 < s < 2 power bound VERIFIED. Paper v2 writer (bc-fa3f053b…) running (all-s part pending blind B2). If verified → paper version 2.
 - homogeneous-czo-wolff (P108-Q2 / N056): first pass done (04:53 PT; unaudited): not solved; structural lemmas + no-go facts; RH_hom ⇒ 𝕎_p
   [conditional]; missing lemma ML and base case BC. No claim worth auditing (nothing answers Q2 or a sub-case); **target paused**.
 - packing-cantor-sums (P058-Q4 / N191): constructor A done (05:13 PT; unaudited): Theorem A — P^s(C_a + C_b) > 0 for a.e. pair (d_a + d_b < 1);
@@ -341,7 +341,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Balestro–Martini–Teixeira). Blind (07:48 PT): G1–G6 VALID. **VERIFIED → N123 PARTIAL.** Paper writer (bc-c11c07cc…) running.
 - factory-moments (P047-Q2 / N186): constructor A done (07:37 PT; unaudited): (B_α) ⇒ (U_α) (Thm A, modest); separated bumps in (U_α) with E_k ≍ k^{−2α}
   (Thm B: (B_α) not necessary); cusp ∉ (U_α) for 0 < α < 1 (Prop. C) ⇒ no characterisation by (E_k) alone. Hostile (08:18 PT): all valid (8 minor
-  fixes); Thm A routine (Taylor), Thm B, Prop. C, Cor. C1 new AFAWCT. Blind (08:24 PT): I1–I4 VALID. **VERIFIED → N186 PARTIAL.** Paper writer next.
+  fixes); Thm A routine (Taylor), Thm B, Prop. C, Cor. C1 new AFAWCT. Blind (08:24 PT): I1–I4 VALID. **VERIFIED → N186 PARTIAL.** Paper writer (bc-d5df1b5e…) running.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
