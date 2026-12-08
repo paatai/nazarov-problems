@@ -56,7 +56,7 @@ Every displayed inequality was re-derived by hand. Only points with content are 
 - **§2.** The Green identity X_r = ∫ g_r(u + γ/2) dm and E X_r = 0 are cited from [Iva26, Lemma 2.2]. The covariance
   k(y) = ¼Li₂(e^{−|y|²}) comes from [NS11, Lemma 2.2] with ρ = |K| = e^{−|y|²/2}. The bound k ≤ (π²/24)e^{−|y|²} holds because
   Li₂(x)/x is increasing, and ∫k = πζ(3)/4. The substitution in Lemma 2.2(c) is correct, and s_h > 0. Lemma 2.3 (Gershgorin) and
-  Lemma 2.4 (density ratio (ν₊/ν₋)^N, log((1+x)/(1−x)) ≤ 3x for x ≤ 0.045) are correct. In Lemma 2.8 the derivative formula
+  Lemma 2.4 (density ratio (ν₊/ν₋)^N, log((1+x)/(1−x)) ≤ 3x for x ≤ 0.045) are correct. In Lemma 2.7 the derivative formula
   follows from Gaussian integration by parts with the stated polynomial bounds; it is [Ta11, Lemma 1.3.1].
 - **§3.** Lemma 3.1(a)–(c) were checked line by line: the constants are 1.913 ≤ 2, 4.867 ≤ 5 and 2.0634 ≤ 2.07, and
   e^{−a} ≤ 1 − 0.875a for a ≤ ¼. Parts (d) and (e) hold. In Lemma 3.2 (Jensen over a cell), S(y) is finite off a countable set,
@@ -182,7 +182,7 @@ The scope statements in the paper and in STATUS.md are correct and consistent wi
   out after the manuscript was written. The paper's sentence is therefore right for [RV19] and wrong for [BG17].
 - **[Ta11, Lemma 1.3.1]** (author's online copy of Volume I, §1.3 "Gaussian Interpolation and the Smart Path method"): for
   u(t) = √t u + √(1−t) v with u, v independent, φ′(t) = ½Σ(E u_iu_j − E v_iv_j) E ∂²F/∂x_i∂x_j(u(t)), for F smooth with
-  derivatives of moderate growth. This is Lemma 2.8 of the paper. The paper states Lemma 2.8 for C² functions with polynomial
+  derivatives of moderate growth. This is Lemma 2.7 of the paper. The paper states Lemma 2.7 for C² functions with polynomial
   bounds and proves it; its application (Proposition 4.1) uses a C^∞ function with polynomially bounded derivatives, which
   Talagrand's hypotheses also cover. **[DZ98, Theorem 2.3.6]** is the Gärtner–Ellis theorem. Its ε-family formulation covers the
   speed t_n² used in the remark after the proof of Theorem 2.
@@ -206,7 +206,7 @@ The scope statements in the paper and in STATUS.md are correct and consistent wi
       grid-dependent; in (a) the ratio tends to 1 as ε → 0, which the analytic proof covers. The intermediate step of 3.1(c)
       holds (ratio 0.996), and E₁(1) = 0.21938.
     - Lemma 2.3: ε₃ = 0.044930 and max ε_ℓe^{ℓ²/2} = 4.0444 on [3, 10], by a direct 2D lattice sum.
-    - Lemma 2.6: max ratio 0.690. Lemma 3.5: 8(4/e)³ = 25.491.
+    - Lemma 2.5 (φ ≤ ζ(2)x² on |x| ≤ ½): max ratio 0.690. Lemma 3.5: 8(4/e)³ = 25.491.
     - Lemma 6.1: the three algebraic identities hold exactly in rational arithmetic, and the worst coefficients on the parameter
       region are −0.433, −1.424 and 2.536 (claimed ≤ −0.4, ≤ −1.4 and ≤ 3).
     - Lemma 4.2(a): exact double sums over 5×5 block arrays are 0.05–0.07 of the bound.

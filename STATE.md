@@ -21,9 +21,9 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), sqg-gradient-growth (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
-- hinf-large (N140): paper drafted (18:01 PT; 15 pp.); paper audit 2 (18:24 PT): PASS WITH FIXES (no mathematical gap; the real-part form
-  is what is proved; fixes: Remark 6.2 conjugation slip, unproved constants 77.47 / 121.7β^{−4} reworded, λ = 0 wording, four bibliographic ids,
-  one sentence after Thm 1.4); audit 1 (bc-728a05de…) running.
+- wat-conjecture (N166, N228): writer running (bc-026c4c7a…).
+- hinf-large (N140): paper drafted (18:01 PT; 15 pp.); paper audits 1 (18:30 PT) and 2 (18:24 PT): both PASS WITH FIXES (no mathematical
+  gap; local fixes); revision 1 by the writer (bc-f2f627c6…): running.
 - tsirelson-moderate (N077): paper drafted (18:05 PT; 15 pp.; strengthened uniform Theorem 1 and other items beyond-list); paper audits
   1 (bc-bcef1ec4…), 2 (bc-49bcbd1e…) running.
 - riesz-max-principle (N047): paper drafted (17:43 PT; 16 pp.); paper audit 1 (18:10 PT): PASS WITH FIXES (all proofs correct incl. the 19.2
@@ -163,7 +163,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - wat-conjecture (P044-Q1 / N166 + W001-Q10 / N228, the WAT conjecture of Nazarov–Shapiro; k = 0 is Shapiro's question): constructor A
   (17:43 PT; unaudited) claims a complete proof (λ_0 = ψ_*(m|_E) ≪ m for every non-rotation: Julia–Carathéodory + Lusin–Privalov on {β < ∞},
   local Löwner lemma on {β > 1}). Blind (18:12 PT): W1–W3 VALID, W4 VALID WITH FIXES (wording). Hostile (18:31 PT): Main Theorem VALID,
-  minor wording fixes; new AFAWCT. **VERIFIED → N166 and N228 SOLVED in repo.** Paper writer: launching (paper/wat-conjecture/).
+  minor wording fixes; new AFAWCT. **VERIFIED → N166 and N228 SOLVED in repo.** Paper writer (paper/wat-conjecture/): bc-026c4c7a… running.
 - tsirelson-moderate (P067-Q7 / N077, moderate deviations of smooth linear statistics of GEF zeros under t/r → 0): constructor A (16:40 PT;
   unaudited) claims the full answer YES (Theorem 1: linear response uniform in r, no logs; Theorem 2: MDP under t/r → 0; Corollary 3: t = κr,
   κ → 0). Blind (17:09 PT): T1–T4 all VALID (independent proofs; T1 with error |λ|^{1/16}log^{3/2}). Hostile (17:17 PT): VALID, no fixes;
