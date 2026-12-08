@@ -21,3 +21,18 @@ Numbering below is that of the compiled paper (checked from the `.aux` of a /tmp
 - Theorem 3.8 proof: "|a+bv/t| > 0 a.e." needs (a,b) ≠ 0 (true because e·R^sμ(x) = |R^sμ(x)| > 0).
 - Build: three pdflatex passes in /tmp, no warnings, no undefined references, no over/underfull boxes; PDF Author
   "Curated by Paata Ivanisvili", 16 pages; the shipped PDF text equals the rebuilt one.
+
+## Independent numerics so far (`code_audit2/`, evidence only)
+- `audit2_constants.py`: every decimal of Table 1, of §1 and of A.5 (ρ_2(1.8) = 5.66154…) is a correct round-down of the
+  40-digit value; ρ_m(s) also recomputed from the definition of P_1 (moment quadrature) to 15 digits, N_0 by quadrature,
+  c_F for m = 1 by an independent tail-subtracted quadrature; monotonicity and the asymptotics of Lemma 2.6;
+  C_1(3,1) = 2061.33…, 1 + 4C_1 = 8246.3 < 8300, the 19.1521… total, g(6/5), and max g = R* with R* tanh R* = 1.
+- `audit2_theta.py`: Θ_m(s) = ρ_m(s), maximum at (a,b) = (0,1), for m = 2, s ∈ {1, 1.5, 1.9}; also (outside the proved
+  range) for m = 2, s ∈ {0.5, 0.8} and for m = 1, s ∈ {0.3, 0.5, 0.9}. So abstract item (1) for m = 1 is plausible but
+  unproved (the paper's route needs the divergent moment ∫P_1|u|^{-1} when m = 1).
+- `audit2_curvature_sphere.py` (ring formula for s = 1): Theorem C construction at (d,s) = (3,1) with λ = π/2:
+  ratio 1.7233, 1.7952, 1.8297, 1.8429, 1.8494 for ε = 0.2, 0.1, 0.05, 0.03, 0.02, increasing towards 1.86209…; sup on the
+  support → (A² + λ²c_F²)^{1/2} = 11.6999 and the axis maximum → A + λN_0 = 21.7863, as in the proof.
+  Theorem D on four axisymmetric densities: normal component = −M/2 to 8 digits on S; sup_S = sup_supp; (6.1) and
+  θ_μ ≤ 4A hold; ratios 1.00–1.14.
+- `audit2_capA6.py`: the A.6 cap ratio is 1.05086 (paper: 1.051).

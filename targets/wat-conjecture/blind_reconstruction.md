@@ -1,10 +1,22 @@
 # Blind reconstruction (level 1) — wat-conjecture, claims W1–W4
 
-STATUS (2026-12-08 02:15 UTC, blind reconstructor, level 1; IN PROGRESS — §§0–3 written, §§4–9 being written).
+STATUS (2026-12-08 02:40 UTC, blind reconstructor, level 1; proofs §§0–7 written, numerics §9 and self-check §8 in progress).
 Read: `ROLES.md`, `blind_statements.md`, `NOTE.md` §§1–5, published literature (statements of classical theorems only).
 Not read: `constructor_A.md`, `code_A/`, NOTE §6, any audit file.
 
-Working verdicts (provisional until the final pass): W1 VALID, W2 VALID, W3 VALID, W4 VALID WITH FIXES (wording only).
+## Verdict table (level 1, statements only; proofs below are my own)
+
+| Claim | Verdict | Key idea of the reconstruction |
+|---|---|---|
+| W2 (critical set null) | **VALID** | Julia–Carathéodory gives at EVERY ζ ∈ E_fin the angular limit φ′(ζ) = ζ̄φ(ζ)β(ζ), so g = zφ′ − φ = z²(φ/z)′ has angular limit φ(ζ)(β(ζ) − 1). If m{β = 1} > 0, Lusin–Privalov gives g ≡ 0, so φ = cz with \|c\| = 1. |
+| W3 (ψ_*(m\|_{E_fin}) ≪ m) | **VALID** | Egorov + Lusin give compacta K ⊂ E_fin (exhausting E_fin up to a null set) on which φ′ → φ′(ζ) uniformly in Stolz angles and φ′\|_K is continuous. A three-piece path (radius, circle of radius 1 − s, radius) shows ψ\|_K is differentiable RELATIVE TO K with \|derivative\| = \|β − 1\|. Off {β = 1} (null by W2) this gives inverse-Lipschitz pieces, hence the inverse null-set property. |
+| W4 (part where β > 1) | **VALID WITH FIXES** (wording only) | β (unrestricted lim inf) is lower semicontinuous, so J > c > 1 on a lens G = 𝔻 ∩ D(ζ_0, δ) at each ζ_0 ∈ O_>; there \|φ(z)\| < \|z\|, so ψ = φ/z maps G into 𝔻. Löwner's lemma for ψ∘Λ (Λ: 𝔻 → G an explicit conformal map, analytic across the arc), proved with open sets + outer regularity, gives ψ_*(m\|_{E∩K}) ≤ C_K m for compact K ⊂ O_>. Fix: "locally bounded density" must mean this (local in the SOURCE); the density of ψ_*(m\|_{E∩O_>}) itself can be unbounded near points of 𝕋 (automorphism example, Remark 6.4). |
+| W1 (main theorem) | **VALID** | E ⊂ E_fin ∪ (E ∩ O_>) because E ∖ E_fin ⊂ {β = ∞}; W3 + W4 give λ_0 ≪ m; \|λ_k\| ≤ λ_0; Riemann–Lebesgue; the part 𝕋 ∖ E contributes o(1) by dominated convergence; Rajchman's lemma makes WAT(k) ⟺ λ_k Rajchman. |
+
+Consequence (if the audit agrees): the WAT conjecture of Nazarov–Shapiro and Shapiro's question hold for every holomorphic self-map of 𝔻
+that is not a rotation. Level 1 sufficed (no lemma statements were requested). Comparison with the constructor's written proof is not
+possible for me (forbidden file); the mechanisms agree with the outline in NOTE §4 (allowed reading): J–C + Lusin–Privalov on E_fin with
+{β = 1} null; \|φ\| < \|z\| on a full neighbourhood where β > 1 and Löwner after a conformal map (NOTE: "polar box"; here: a lens — immaterial).
 
 ---
 
@@ -221,3 +233,95 @@ Hence ψ_*(m|_{E_fin})(N) = m(E_fin ∩ ψ^{−1}(N)) = 0. ∎
 *Remarks.* (a) W3 uses neither Löwner's lemma nor W4; it covers the orientation-reversing part {β < 1} and the part 1 < β < ∞ at once.
 (b) Without W2 the argument would break exactly as it should: if F is differentiable relative to K with derivative 0 at every point of
 K, then m*(F(K)) = 0, so m(C) > 0 would produce a singular part of λ_0 (as for rotations, λ_0 = δ_ω).
+
+## 6. W4 (the part where β > 1) — VALID WITH FIXES (wording of "locally bounded density")
+
+**Lemma 6.1 (a lens on which ψ is a self-map).** Let ζ_0 ∈ O_>. There are c > 1 and δ ∈ (0, 1/2] such that J(z) > c for all
+z ∈ G := 𝔻 ∩ D(ζ_0, δ). On G: |z| > 1/2 and |φ(z)| < 1 − c(1 − |z|) < |z|; hence ψ(z) := φ(z)/z is holomorphic on G and |ψ| < 1 on G.
+
+*Proof.* Lemma 3.1 with any c ∈ (1, β(ζ_0)) gives δ; shrink it to δ ≤ 1/2 (then |z| > 1 − δ ≥ 1/2 on G). For z ∈ G,
+1 − |φ(z)| > c(1 − |z|) > 1 − |z|. ∎
+
+This is where the UNRESTRICTED lim inf matters: it controls J on a full neighbourhood 𝔻 ∩ D(ζ_0, δ), including the tangential directions
+at every boundary point of the arc 𝕋 ∩ D(ζ_0, δ). (A lower bound for J along radii, or in Stolz angles, would not give |φ| < |z| on an
+open set whose boundary contains an arc.)
+
+**Lemma 6.2 (explicit conformal map of the lens).** Let G = 𝔻 ∩ D(ζ_0, δ) with 0 < δ ≤ 1/2, L := 𝕋 ∩ D(ζ_0, δ) (open arc) and
+L′ := 𝕋 ∩ \bar D(ζ_0, δ/2) (compact subarc of L). There are a biholomorphic map Λ: 𝔻 → G and an open arc J ⊂ 𝕋 such that Λ extends
+holomorphically and injectively to a neighbourhood of J, Λ(J) = L and Λ′ ≠ 0 on J. Consequently:
+(a) Λ|_J is a real-analytic diffeomorphism J → L; M := max_{Λ^{−1}(L′)} |Λ′| < ∞; and m(S) = ∫_{Λ^{−1}(S)} |Λ′| dm ≤ M m(Λ^{−1}(S)) for
+every measurable S ⊂ L′ (normalized measure on both circles);
+(b) for every t ∈ J the curve r ↦ Λ(rt) tends to Λ(t) nontangentially (it lies in Γ_2(Λ(t)) for r close to 1).
+
+*Proof.* The circles 𝕋 and ∂D(ζ_0, δ) are distinct and meet at two points p, q, crossing transversally; G is convex, bounded by two
+circular arcs with corners at p, q of interior angle α ∈ (0, π). The Möbius map M_0(z) = (z − p)/(z − q) sends both circles (they pass
+through its pole q) to lines through 0 = M_0(p), each of the two open discs onto an open half-plane, so G onto an open sector
+S = {θ_1 < arg w < θ_1 + α}, and L onto one boundary ray of S (without 0, ∞); points just outside 𝔻 near L go to points just outside S
+across that ray. The branch w ↦ (e^{−iθ_1} w)^{π/α} is holomorphic and injective on {θ_1 − ε < arg w < θ_1 + α + ε} (ε > 0 small), maps
+S onto the upper half-plane ℍ, the boundary rays onto (0, ∞) and (−∞, 0), and the points just outside S into the lower half-plane
+(the image arguments lie in (−επ/α, π + επ/α), an interval of length < 2π, which gives injectivity). The Cayley map
+s ↦ (s − i)/(s + i) maps ℍ onto 𝔻, ℝ ∪ {∞} onto 𝕋 and the lower half-plane outside 𝔻̄. Let h be the composite, W the M_0-preimage of
+{w ≠ 0 : θ_1 − ε < arg w < θ_1 + α + ε}, and U := W ∩ D(ζ_0, δ). Then h is holomorphic and injective on W ⊃ G ∪ L, h(G) = 𝔻, U is an open
+neighbourhood of L with U ∩ 𝔻 ⊂ G and U ∩ 𝕋 ⊂ L, h(U ∖ 𝔻̄) ⊂ ℂ̂ ∖ 𝔻̄, and J := h(L) is an open arc (the image of a half-line under the
+Cayley map). Define Λ := h^{−1} on 𝔻 and Λ := (h|_U)^{−1} on h(U); the two agree on h(U) ∩ 𝔻 = h(U ∩ 𝔻). By injectivity Λ′ ≠ 0 on J.
+(a) is the change-of-variables formula for the C¹ diffeomorphism Λ|_J.
+(b) Write Λ(e^{iτ}) = e^{iΘ_Λ(τ)} near τ_0, t = e^{iτ_0}, ζ = Λ(t). Differentiating, Λ′(t)t = Θ_Λ′(τ_0) ζ with Θ_Λ′(τ_0) real and ≠ 0. By
+Taylor's formula Λ(rt) = ζ − Θ_Λ′(τ_0) ζ (1 − r) + O((1 − r)²); since |Λ(rt)| < 1 for r < 1, κ := Θ_Λ′(τ_0) = |Λ′(t)| > 0. Hence
+|Λ(rt) − ζ| = κ(1 − r) + O((1 − r)²) and 1 − |Λ(rt)| = κ(1 − r) + O((1 − r)²), so |Λ(rt) − ζ|/(1 − |Λ(rt)|) → 1 < 2. ∎
+
+(Equivalently one may take any Riemann map 𝔻 → G: Carathéodory's theorem for Jordan domains plus the Schwarz reflection principle across
+the analytic arc L give the same properties. The explicit map avoids citing either.)
+
+**Lemma 6.3 (local Löwner bound).** Let ζ_0 ∈ O_>, let c, δ, G be as in Lemma 6.1 and L, L′, Λ, M as in Lemma 6.2, and g := ψ∘Λ. Then
+g: 𝔻 → 𝔻 is holomorphic and, for every Borel B ⊂ 𝕋,
+
+  m(E ∩ L′ ∩ ψ^{−1}(B)) ≤ M · (1 + |g(0)|)/(1 − |g(0)|) · m(B).
+
+*Proof.* |g| < 1 by Lemma 6.1. Let ζ ∈ E^♮ ∩ L. A Stolz angle at ζ, truncated near ζ, lies in G (as |ζ − ζ_0| < δ), so ψ = φ/z has
+nontangential limit ζ̄φ(ζ) = ψ(ζ) at ζ within G. For t := Λ^{−1}(ζ) ∈ J, Lemma 6.2(b) gives g(rt) = ψ(Λ(rt)) → ψ(ζ) as r → 1. Therefore
+Λ^{−1}(E^♮ ∩ L′ ∩ ψ^{−1}(B)) ⊂ g^{−1}(B) (notation of (Lö)). By Lemma 6.2(a) and (Lö),
+m(E^♮ ∩ L′ ∩ ψ^{−1}(B)) ≤ M m(g^{−1}(B)) ≤ M P_{g(0)}(B) ≤ M (1 + |g(0)|)/(1 − |g(0)|) m(B).
+Finally m(E ∖ E^♮) = 0 (Fatou). ∎
+
+*Where tangential approach and Borel sets are handled.* (1) Inside (Lö): g(rt) → g*(t) possibly tangentially, harmless for open B, and
+outer regularity passes to Borel B (§1.1). (2) In Lemma 6.2(b): radial approach at t ∈ J corresponds to nontangential approach at Λ(t),
+so only Fatou's nontangential limits of φ are used at points of L. (3) The values of ψ on the inner boundary arc ∂D(ζ_0, δ) ∩ 𝔻 are
+irrelevant: Löwner only uses u∘g ≥ 0 there.
+
+**Theorem W4.** For every holomorphic φ: 𝔻 → 𝔻:
+(a) for every compact K ⊂ O_> there is C_K < ∞ with ψ_*(m|_{E∩K}) ≤ C_K · m (bounded density, local in the SOURCE);
+(b) ψ_*(m|_{E∩O_>}) ≪ m.
+
+*Proof.* (a) Every ζ_0 ∈ K has the open arc 𝕋 ∩ D(ζ_0, δ_{ζ_0}/2) ⊂ L′_{ζ_0} around it; finitely many of these cover K; add the bounds of
+Lemma 6.3. (b) O_> is open (Cor. 3.2), hence a countable union of compact arcs K_i; if m(B) = 0 then
+m(E ∩ O_> ∩ ψ^{−1}(B)) ≤ Σ_i m(E ∩ K_i ∩ ψ^{−1}(B)) = 0 by (a). ∎
+
+No hypothesis on φ is needed: for a rotation O_> = ∅. Sanity check against the classical case: if φ(0) = 0 and φ is not a rotation, then
+ψ = φ/z is a self-map of 𝔻, J_φ(z) = 1 + |z| J_ψ(z) (because 1 − |z||ψ| = (1 − |z|) + |z|(1 − |ψ|)), so β = 1 + β_ψ ≥ 1 + (1 − |ψ(0)|)/(1 + |ψ(0)|)
+> 1 everywhere (Schwarz–Pick: 1 − |ψ(z)| ≥ (1 − |z|)(1 − |ψ(0)|)/(1 + |ψ(0)|)). Thus O_> = 𝕋, and one may take G = 𝔻 in Lemma 6.3 — this is
+the argument of Nazarov–Shapiro Prop. 2.1.
+
+**Remark 6.4 (the fix: what "locally bounded density" can mean).** Statement (a) is the correct content. The stronger reading — "the
+density of ψ_*(m|_{E∩O_>}) is bounded near every point of 𝕋" — is FALSE. Example: φ(z) = (z − a)/(1 − az), 0 < a < 1 (not a rotation;
+analytic across 𝕋 with |φ| = 1 there, so E = 𝕋 and β(ζ) = |φ′(ζ)| = (1 − a²)/|1 − aζ|²). Then O_> = {Re ζ > a}, an open arc
+θ ∈ (−θ_+, θ_+), θ_+ = arccos a, with β = 1 at its endpoints. With ψ(e^{iθ}) = e^{iΘ(θ)}, Θ′(θ) = β(e^{iθ}) − 1, and
+d/dθ β(e^{iθ}) = −2a(1 − a²) sin θ/(1 − 2a cos θ + a²)², which is < 0 at θ_+ (sin θ_+ = (1 − a²)^{1/2} > 0). So for θ ↑ θ_+,
+Θ′(θ) = κ(θ_+ − θ) + O((θ_+ − θ)²) with κ > 0, Θ(θ_+) − Θ(θ) ≈ (κ/2)(θ_+ − θ)², and the density of ψ_*(m|_{O_>}) at e^{iΘ} is at least
+1/Θ′(θ) ≈ (2κ(Θ(θ_+) − Θ))^{−1/2} → ∞ as Θ ↑ Θ(θ_+). The density is integrable (as it must be) but unbounded near ψ(e^{iθ_+}). So
+"locally bounded" must be read as in (a): local in the source variable. This does not affect W1. (Numerical confirmation: §9.)
+
+## 7. W1 (main theorem) — VALID
+
+**Theorem W1.** If φ is not a rotation, then λ_0 = ψ_*(m|_E) ≪ m. Consequently every λ_k ≪ m, every λ_k is Rajchman, and
+\widehat{φ^n}(n − k) → 0 as n → ∞ for every fixed k ∈ ℤ (WAT conjecture; k = 0 is Shapiro's question). Equivalently S^{*n}C_φS^n → 0 in the
+weak operator topology.
+
+*Proof.* E = E_fin ∪ (E ∖ E_fin) and E ∖ E_fin ⊂ E ∩ O_> (Cor. 3.2). For a Borel N with m(N) = 0,
+λ_0(N) = m(E ∩ ψ^{−1}(N)) ≤ m(E_fin ∩ ψ^{−1}(N)) + m(E ∩ O_> ∩ ψ^{−1}(N)) = 0 + 0
+by W3 and W4(b). The consequences are §2: |λ_k| ≤ λ_0 gives λ_k ≪ m, (RL) gives Rajchman, (R1) gives WAT(k) — the part 𝕋 ∖ E
+contributes o(1) by dominated convergence — and boundedness of S^{*n}C_φS^n gives the operator statement. ∎
+
+**Dependency graph.** W1 ⟸ W3 + W4(b) + §2. W3 ⟸ W2 + Lemmas 5.1–5.3 + (JC) + (Eg) + (Lu). W2 ⟸ (JC) + (LP). W4 ⟸ Lemma 3.1 +
+Lemmas 6.1–6.3 + (Lö) + (F). "φ is not a rotation" enters only through W2. A counterexample to W1 would have to break one of these; in
+particular "Cantor-staircase" constructions in which ψ collapses a set of positive measure to a null set are excluded on E_fin by
+W2 + Lemma 5.3 and on O_> by Lemma 6.3.

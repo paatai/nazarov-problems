@@ -1,0 +1,1 @@
+cap of A.6: M = 0.25908591; sup over supp = 0.64924514; max off S = 0.68226304 at |x| = 1.11879, polar angle = -0.00000; ratio = 1.05086  (paper A.6: 1.051)

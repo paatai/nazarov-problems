@@ -19,21 +19,7 @@ import math
 import numpy as np
 from scipy.integrate import quad
 
-PI = math.pi
-
-
-def ring_kernel(r, P, Z):
-    """(E_rho, E_z) per unit lam for a ring of radius r at height 0, point at (P, Z)."""
-    if P == 0.0:
-        return 0.0, -2 * PI * Z / (r * r + Z * Z)
-    N = r * r - P * P + Z * Z
-    Q = ((r - P) ** 2 + Z * Z) * ((r + P) ** 2 + Z * Z)
-    sq = math.sqrt(Q)
-    if N >= 0:
-        er = -4 * PI * P * Z * Z / (sq * (N + sq))
-    else:
-        er = PI / P * (N / sq - 1)
-    return er, -2 * PI * Z / sq
+from audit2_ring import PI, ring_kernel
 
 
 def g_out(t):

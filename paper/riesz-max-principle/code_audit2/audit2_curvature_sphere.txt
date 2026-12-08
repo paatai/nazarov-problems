@@ -1,15 +1,15 @@
-/workspace/paper/riesz-max-principle/code_audit2/audit2_curvature_sphere.py:71: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+/workspace/paper/riesz-max-principle/code_audit2/audit2_curvature_sphere.py:57: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
   in the extrapolation table.  It is assumed that the requested tolerance
   cannot be achieved, and that the returned result (if full_output = 1) is 
   the best which can be obtained.
   tot += quad(integrand, lo, hi, args=(comp,), limit=400, epsabs=0, epsrel=1e-10)[0]
-/workspace/paper/riesz-max-principle/code_audit2/audit2_curvature_sphere.py:71: IntegrationWarning: The integral is probably divergent, or slowly convergent.
+/workspace/paper/riesz-max-principle/code_audit2/audit2_curvature_sphere.py:57: IntegrationWarning: The integral is probably divergent, or slowly convergent.
   tot += quad(integrand, lo, hi, args=(comp,), limit=400, epsabs=0, epsrel=1e-10)[0]
-/workspace/paper/riesz-max-principle/code_audit2/audit2_curvature_sphere.py:71: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+/workspace/paper/riesz-max-principle/code_audit2/audit2_curvature_sphere.py:57: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
   the requested tolerance from being achieved.  The error may be 
   underestimated.
   tot += quad(integrand, lo, hi, args=(comp,), limit=400, epsabs=0, epsrel=1e-10)[0]
-/workspace/paper/riesz-max-principle/code_audit2/audit2_curvature_sphere.py:71: IntegrationWarning: Extremely bad integrand behavior occurs at some points of the
+/workspace/paper/riesz-max-principle/code_audit2/audit2_curvature_sphere.py:57: IntegrationWarning: Extremely bad integrand behavior occurs at some points of the
   integration interval.
   tot += quad(integrand, lo, hi, args=(comp,), limit=400, epsabs=0, epsrel=1e-10)[0]
 == Part 1: curvature boost at (d,s) = (3,1); limit (1+pi^2/4)^1/2 = 1.8620958891185866
@@ -25,6 +25,6 @@ narrow cap (1-(th/0.1)^2)_+: M = 0.015699; normal component on S: min -0.0078496
 two caps (N strong, S weak): M = 0.473800; normal component on S: min -0.23690001 max -0.23690001 (-M/2 = -0.23690001); sup_S|R| = 0.693301, sup_supp|R| = 0.693301; sup off S (grid) = 0.788351; ratio >= 1.1371 (bound 19.2); max[mu(B)-(tau r+M r^2/4)] = -1.18e-02 (should be <= 0); theta est 0.6228 <= 4A = 2.7732
 band 0.8<th<1.6: M = 3.073605; normal component on S: min -1.53680249 max -1.53680249 (-M/2 = -1.53680249); sup_S|R| = 2.169263, sup_supp|R| = 2.169263; sup off S (grid) = 2.407944; ratio >= 1.1100 (bound 19.2); max[mu(B)-(tau r+M r^2/4)] = -3.08e-02 (should be <= 0); theta est 1.9210 <= 4A = 8.6771
 
-real	0m8.240s
-user	0m8.159s
-sys	0m0.080s
+real	0m8.316s
+user	0m8.275s
+sys	0m0.040s
