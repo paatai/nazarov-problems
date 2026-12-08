@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 
 ## Papers in progress
+- semi-one-sided version 2 (N134 second pass: (L*) for arcs/combs; Q5 for interval concentration sets): writer running (bc-2db4f51e…).
 - Problem-sheet sync: DONE (01:26 PT) for N047, N077, N083, N133, N134, N140, N161, N166, N167, N228; all 80 verified problems' sheets current.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
@@ -151,7 +152,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - semi-one-sided (N134): constructor B done (01:52 PT; unaudited): (L*) for every head when F contains an arc of length ½ or a comb; Q5 log-free
   for interval concentration sets / radially decreasing majorants of |f|; general F open. Blind B (02:25 PT): S1–S5 VALID with much better
   constants (S4 also classical: Paley–Wiener + two-constants). Hostile B (02:27 PT): no fatal error; Thm 1, Cor 4.3, Thm 2 valid; q = 1 and
-  Cor 5.2 partly known (Kovrijkine). **VERIFIED (second pass).** Paper version 2 writer: launching.
+  Cor 5.2 partly known (Kovrijkine). **VERIFIED (second pass).** Paper version 2 writer (bc-2db4f51e…): running.
 - quasisymmetry-scale (N083): question (a) beyond j_{0,1} (non-sign-definite backgrounds; growing scales; obstructions) (bc-44cf173a…).
 - hinf-large (N140): constructor B done (02:10 PT; unaudited): exponent 2, C_*(β) ≤ 27.1β^{−2}; real-part form exactly of order β^{−2}
   (lower bound 0.675β^{−2} − 0.451). Hostile B (bc-6a0eb8ed…), blind B (bc-addc7101…): running.

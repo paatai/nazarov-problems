@@ -1,0 +1,3 @@
+alpha = 0.75: m = 2.622057554292, q1 >= 0.452481736175, A1 <= 1.105016976435
+h decreasing on the grid: False; int_1^X h <= 11.943878611; tail(X=1e+16) <= 6.000e-08
+sigma <= 13.337685893;  C = 2 m sqrt(2 sigma) <= 27.084914;  non-uniform m sqrt(2 sigma) <= 13.542457
