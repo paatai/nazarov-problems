@@ -198,7 +198,7 @@ $J=\max\{j:k_j\le\ell\}$.
    measure $\le2WC_J$. Hence $|(\Lambda+[-W,W])\cap I|\le8WC_J\ell/k_J$.
 5. As $\ell\to\infty$, $J\to\infty$ and $C_J/k_J\to0$ by (S2). ∎
 
-**Proposition C (measure version) [proved, citing (C5); folklore level].** Let $0<W<1/2$ and let $k_j\in\mathbb N$ satisfy
+**Proposition C (measure version) [proved, citing (C5); probably folklore].** Let $0<W<1/2$ and let $k_j\in\mathbb N$ satisfy
 (S1)–(S2) with all $A_j=1$ (e.g. $k_j=45^j$). Let $\mu$ be the Riesz product $\prod_j(1+\cos2\pi k_jt)$ on $\mathbb T$,
 $\mu_{\rm per}$ its $1$-periodic extension to $\mathbb R$, and $F_0=|\psi|^2$ with $\psi=\check\varphi$,
 $\varphi\in C_c^\infty(-W/2,W/2)\setminus\{0\}$. Then $\nu=F_0\,\mu_{\rm per}$ is a nonzero finite positive measure,
@@ -306,7 +306,7 @@ B with $W=W'+W''$.)
   frequency. The band-limited, square-integrable slices $t\mapsto\Psi(t,\theta)$ give the contradiction, so this is a
   genuinely "line" phenomenon: on $\mathbb T$ the slices are constants and nothing follows.
 - Prop A does not cover Theorem B: for $\mathbb Q$-independent generators $k_j$ the projections of $\Lambda+[-W,W]$ modulo
-  every $c$ should have full measure ($\Lambda$ is infinite and generically equidistributed modulo $c$) [heuristic].
+  every $c$ should have full measure ($\Lambda$ is infinite and generically equidistributed modulo $c$) [open] (heuristic).
   Theorem B also covers lattice skeletons $\Lambda\subset c\mathbb Z$ with $c>4W$, but only for indicators; Corollary A.3
   covers those for all $F$ when $c>2W$.
 - Every closed $Q$ lies in $\Lambda+[-W,W]$ for a maximal $W$-separated $\Lambda\subset Q$, so the content of Theorem B is the
@@ -351,6 +351,108 @@ side $2W$, separation in any norm, same proof; a continuous $\{0,1\}$-valued $L^
 gives $\{\widehat F\ne0\}\subset Q+Q$, so $Q\subset\overline{Q+Q}$ (and $Q\subset\overline{nQ}$ for all $n$). Riesz skeletons
 with $0\in\Lambda$ satisfy this (as $\Lambda\subset\Lambda+\Lambda$). So Theorem B uses the *values* of $\widehat F$ (the
 convolution identity of Step 2), not only supports.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §5A. General $F$ on lacunary skeletons: Theorem L (fourth moments + Nazarov)
+
+**Theorem L [proved; new as far as I know].** Let $W>0$ and $k_0=0<k_1<k_2<\cdots$ satisfy
+- (L1) $k_{j+1}\ge32\big(\sum_{i\le j}k_i+W\big)$ for all $j\ge0$;
+- (L2) $\sup_J k_J\,W_J^{-2}e^{-TW_J}=\infty$ for every $T>0$, where $W_J:=k_{J-1}+W$ (e.g. $k_J\ge\exp(k_{J-1}^2)$ and (L1)).
+
+Let $\Lambda=\{0\}\cup\{\pm k_j:j\ge1\}$. Then (i) $D^*(\Lambda+[-W,W])=0$, and (ii) no $F\in L^2\setminus\{0\}$ vanishing a.e. off a set
+of finite measure has $\operatorname{spec}F\subset\Lambda+[-W,W]$. Quantitatively, with absolute constants $C_N$ (Nazarov's
+inequality, NOTE K1) and $C_0$ (below): if (L1) holds and some $J\ge1$ has
+$$k_J>224\,C_0C_N\,|S|\,W_J^2\,e^{448C_N|S|W_J},$$
+then every $F$ vanishing off $S$ with spectrum in $\Lambda+[-W,W]$ is $0$. (L1) alone already excludes all $S$ with
+$|S|$ small compared to the skeleton, e.g. via $J=1$.
+
+*Proof of (i).* By (L1) $k_{j+1}\ge32k_j$, so an interval of length $L$ contains at most one $k_j>L/31$ and at most
+$O(\log L)$ points of $\Lambda$ overall. So $|(\Lambda+[-W,W])\cap I|\le2W\cdot O(\log|I|)=o(|I|)$.
+
+*Proof of (ii).* Fix $J\ge1$ (to be chosen) and write $w=k_J/4$.
+
+*Step 0 (regrouping).* Write $F=\sum_{x\in\Lambda}b_xe_x$ with pieces $b_x\in PW_W$, as in Theorem B Step 1 (the intervals
+$x+[-W,W]$ are disjoint by (L1)). Put $B=\sum_{|x|<k_J}b_xe_x\in PW_{W_J}$ and $\Lambda_J=\{0\}\cup\{\pm k_j:j\ge J\}$. So
+$F=B+\sum_{|x|\ge k_J}b_xe_x$; all pieces, demodulated, lie in $PW_{W_J}$, and the spectra $[-W_J,W_J]$ and $x+[-W,W]$
+($|x|\ge k_J$) are disjoint since $k_J\ge32W_J$. Let $\sigma^2=|B|^2+\sum_{|x|\ge k_J}|b_x|^2$. Then $\int\sigma^2=\|F\|_2^2$,
+$\operatorname{spec}\sigma^2\subset[-2W_J,2W_J]$, $\operatorname{spec}\sigma^4\subset[-4W_J,4W_J]$, and
+$0\le\sigma^2\le2W_J\|F\|^2$ (each piece $f$ has $|f|^2\le|\operatorname{supp}\widehat f|\,\|f\|^2$).
+
+*Step 1 (lacunarity).* Each $x\in\Lambda_J$ is $n\cdot k$ with $n\in\mathbb Z^{[J,\infty)}$, $|n|_1\le1$. If $n\ne0$ is supported in
+$[J,\infty)$ with $|n|_1\le4$ and $j_0=\max\{j:n_j\ne0\}$, then by (L1)
+$|n\cdot k|\ge k_{j_0}-4\sum_{j<j_0}k_j\ge\frac78k_{j_0}\ge\frac78k_J$.
+
+*Step 2 (random model).* Let $\varphi_j$ ($j\ge J$) be i.i.d. uniform on $[0,1)$ and
+$X_t=B(t)+\sum_{j\ge J}\big(b_{k_j}(t)e^{2\pi i\varphi_j}+b_{-k_j}(t)e^{-2\pi i\varphi_j}\big)$. Then $\mathbb E|X_t|^2=\sigma(t)^2$
+and $\mathbb E|X_t|^4\le56\,\sigma(t)^4$.
+*Proof:* the $Y_j=b_{k_j}e^{2\pi i\varphi_j}+b_{-k_j}e^{-2\pi i\varphi_j}$ are independent and mean zero, with
+$\mathbb E|Y_j|^2=|b_{k_j}|^2+|b_{-k_j}|^2$ and $\mathbb E|Y_j|^4\le4(\mathbb E|Y_j|^2)^2$. Expanding $\mathbb E|\sum Y_j|^4$, only
+index patterns with every index repeated survive, so $\mathbb E|\sum Y_j|^4\le\sum\mathbb E|Y_j|^4+3(\sum\mathbb E|Y_j|^2)^2\le7(\sum\mathbb E|Y_j|^2)^2$.
+Finally $|B+\sum Y_j|^4\le8|B|^4+8|\sum Y_j|^4$. (Finite sums first; then monotone limits.)
+
+*Step 3 (local moment identities).* Let $K_1=|\check\chi|^2/\|\chi\|_2^2$ with $\chi\in C_c^\infty(-\frac12,\frac12)$ real, even,
+$\ne0$. So $K_1\ge0$ is even and Schwartz, $\int K_1=1$, $\widehat K_1$ is supported in $[-1,1]$, and $c_2:=\int u^2K_1(u)du<\infty$.
+Put $K(s)=wK_1(ws)$ and $\psi_x=K(\cdot-x)$, so that $\widehat{\psi_x}$ is supported in $[-w,w]$. Then for every $x$:
+- (a) $\int\psi_x|F|^2=\int\psi_x\sigma^2$;
+- (b) $\int\psi_x|F|^4\le56\int\psi_x\sigma^4$, and also $\int|F|^4\le56\int\sigma^4$.
+
+*Proof.* (a) $\widehat{|F|^2}=\widehat F*\widetilde{\widehat F}$. The diagonal pairs of pieces give $\widehat{\sigma^2}$. An off-diagonal
+pair $x\ne y$ contributes a function with spectrum in $(x-y)+[-2W_J,2W_J]$, and $|x-y|-2W_J\ge\frac78k_J-\frac1{16}k_J>w$
+(Step 1, $|n|_1\le2$). So $\widehat{|F|^2}=\widehat{\sigma^2}$ on $[-w,w]$, and $\int\psi g=\int\widehat\psi(-\xi)\widehat g(\xi)d\xi$
+for $g\in L^1$. (b) For the finite truncations $F_N=B+\sum_{k_J\le|x|\le k_N}b_xe_x$, $|F_N|^4$ is a finite sum of products
+of four pieces. A product with net index $n=n^1-n^2+n^3-n^4\ne0$ has spectrum in $n\cdot k+[-4W_J,4W_J]$, at distance
+$\ge\frac78k_J-\frac18k_J>w$ from $0$, so it is invisible to $\psi_x$ (and integrates to $0$). The products with $n=0$ sum
+exactly to $\mathbb E|X^{(N)}_t|^4$. Hence $\int\psi_x|F_N|^4=\int\psi_x\mathbb E|X_t^{(N)}|^4\le56\int\psi_x\sigma^4$
+(Step 2, and the truncated $\sigma_N\le\sigma$). Now $F_N\to F$ in $L^2$, hence a.e. along a subsequence; apply Fatou. The
+global bound is the same without $\psi_x$.
+
+*Step 4 (local Hölder).* Let $a=\sigma^2*K$, $b=\sigma^4*K$, $c=1_S*K$ ($0\le c\le1$, $\int c=|S|$). Since $F=0$ off $S$:
+$a(x)^2=(\int\psi_x|F|^21_S)^2\le\int\psi_x|F|^4\cdot\int\psi_x1_S\le56\,b(x)c(x)$.
+
+*Step 5 (the local energy is small where $S$ is sparse).* Taylor's formula with the even kernel and Bernstein's inequality
+($\|g''\|_\infty\le(2\pi\Omega)^2\|g\|_\infty$ if $\operatorname{spec}g\subset[-\Omega,\Omega]$) give
+$\delta_1:=\|a-\sigma^2\|_\infty\le\frac12(4\pi W_J)^2\cdot2W_J\|F\|^2\cdot\frac{c_2}{w^2}$ and
+$\delta_2:=\|b-\sigma^4\|_\infty\le\frac12(8\pi W_J)^2\cdot4W_J^2\|F\|^4\cdot\frac{c_2}{w^2}$.
+On $\{c\le1/112\}$ Step 4 gives $a^2\le b/2$. Either $\sigma^2\le\delta_1$, or
+$(\sigma^2-\delta_1)^2\le(\sigma^4+\delta_2)/2$, i.e. $\sigma^4-4\delta_1\sigma^2+2\delta_1^2-\delta_2\le0$. In both cases
+$\sigma^2\le4\delta_1+\sqrt{\delta_2}=:\eta_0$. Since $w=k_J/4\ge8W_J$:
+$\eta_0\le C_0W_J^2\|F\|^2/w$ with $C_0=8\pi^2c_2+8\pi\sqrt{2c_2}$.
+
+*Step 6 (Nazarov for the local energy).* Let $E_0=\{c>1/112\}$, so $|E_0|\le112|S|$. Nazarov's inequality (NOTE K1, with
+the set $E_0$ and $\Sigma=[-2W_J,2W_J]$, $\widehat{\sigma^2}=0$ off $\Sigma$) gives
+$\int\sigma^4\le C_Ne^{C_N|E_0|\cdot4W_J}\int_{\mathbb R\setminus E_0}\sigma^4\le C_Ne^{448C_N|S|W_J}\,\eta_0\,\|F\|^2$.
+
+*Step 7 (conclusion).* By Cauchy–Schwarz on $S$ and Step 3(b):
+$\|F\|_2^4\le|S|\int|F|^4\le56|S|\int\sigma^4\le56|S|\,C_Ne^{448C_N|S|W_J}\,C_0\frac{W_J^2}{k_J/4}\,\|F\|_2^4$.
+If $k_J>224C_0C_N|S|W_J^2e^{448C_N|S|W_J}$, this forces $F=0$. By (L2) such a $J$ exists for every finite $|S|$. ∎
+
+**Corollary L$_d$ (bounded total degree) [proved, citing (C6) below].** Fix $d\ge1$ and let
+$\Lambda^{[d]}=\{\sum_jm_jk_j:\ m\in\mathbb Z^{(\mathbb N)},\ \sum_j|m_j|\le d\}$ with $k_{j+1}\ge32d(\sum_{i\le j}k_i+W)$ and (L2) for
+$W_J:=d\sum_{i<J}k_i+W$. Then $D^*(\Lambda^{[d]}+[-W,W])=0$ and no $F\in L^2\setminus\{0\}$ vanishing off a set of finite
+measure has spectrum in $\Lambda^{[d]}+[-W,W]$.
+
+*Proof (changes only).* Density: Lemma S(b) with $A_j=d$ ((S1) holds; $C_J/k_J\le((2d+1)/(32d))^{J-1}/k_1\to0$). Regroup
+by the high part of the index: $F=\sum_nB_n(t)e_{n\cdot k}(t)$ over $n\in\mathbb Z^{[J,\infty)}$ with $|n|_1\le d$, where
+$B_n=\sum_{m:\,m_{\ge J}=n}a_me_{m_{<J}\cdot k}\in PW_{W_J}$. Step 1 holds for $|n|_1\le4d$ with the same bound $\frac78k_J$. In Step 2,
+$X_t=\sum_nB_n(t)e^{2\pi in\cdot\varphi}$ has Fourier support in $\{|n|_1\le d\}$. By (C6) applied to $\operatorname{Re}X_t$
+and $\operatorname{Im}X_t$, $\mathbb E|X_t|^4\le16\cdot9^d(\mathbb E|X_t|^2)^2$. Steps 3–7 then go through with $56$
+replaced by $16\cdot9^d$. ∎
+
+- **(C6) Hypercontractivity on the circle** (F. B. Weissler, J. Funct. Anal. 37 (1980) 218–234; tensorised to
+  $\mathbb T^{\mathbb N}$ in the standard way). For real-valued $f\in L^2(\mathbb T^{\mathbb N})$ with Fourier support in
+  $\{|n|_1\le d\}$: $\|f\|_4\le3^{d/2}\|f\|_2$ (the Poisson semigroup $P_r$ is a contraction $L^2\to L^4$ for $r\le1/\sqrt3$).
+
+**Remark L.1 (where the method stops).** The proof needs a fourth-moment bound $\mathbb E|X_t|^4\le C(\mathbb E|X_t|^2)^2$ for
+the random model of the skeleton, i.e. no concentration. For Riesz skeletons (unbounded total degree) this fails:
+$\prod_{j\le J}(1+\cos2\pi\theta_j)$ has $\|\cdot\|_4^4/\|\cdot\|_2^4=(35/18)^J\to\infty$, which is the concentration of §8.2.
+So the frontier is now precise:
+- bounded total degree: no examples at all (Theorem L, Corollary L$_d$);
+- unbounded degree (Riesz skeletons): no indicators (Theorem B), no zero divisors (Theorem H); general $F$ open
+  (Q$_{\rm sep}$, §9).
+
+The growth condition (L2) comes from Nazarov's constant $e^{C|S|W_J}$ for the regrouped local energy. Merely Hadamard
+$k_j$ (e.g. $k_j=3^j$) are not covered.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -424,7 +526,7 @@ satisfies, for every $R\in\mathbb N$: $\#\{j:|j|\le X,\ K\cap[jR,(j+1)R)\ne\empt
 So a negative answer cannot come from a circle uniqueness theorem applied to one fibre at a time with block statistics. It must
 use the coherence of the family $(g_\alpha)$ (as Lemma 2.2 does) or finer properties of $Q$.
 
-### 7.2 Doubling (NO-type iterations) [heuristic, with a trivial rigorous core]
+### 7.2 Doubling (NO-type iterations): Lemma 7.2 [proved]; its use as an obstruction [open] (heuristic)
 
 **Lemma 7.2 [proved].** If $x_0,x_1\in X$ and $x_i+[-W,W]\subset X$, then the $m$-fold sumset $mX$ contains
 $\{(m-i)x_0+ix_1:0\le i\le m\}+[-mW,mW]$, which contains an interval of length $\ge2mW$. In particular any set that contains
@@ -435,7 +537,7 @@ $2^{n-j}$-fold sumsets of $\operatorname{spec}F_j\supset[-W,W]$, so by Lemma 7.2
 $\ge2^{n-j+1}W$. This bounds the true spectrum only from above, so it is an obstruction to the *bookkeeping*, not a theorem.
 Every polynomial $P$ with $P(0)=P(1)=0$ has degree $\ge2$, so the smear at least doubles at every step in any scheme of this kind.
 
-### 7.3 Feedback and products [heuristic, with a rigorous norm identity]
+### 7.3 Feedback and products: norm identity [proved]; the obstructions [open] (heuristic)
 
 - *Feedback principle.* In the martingale reading of NO (NOTE K3) the step $x_{n-1}(1-x_{n-1})\cos k_nt$ must see the exact
   current value $x_{n-1}=F_{n-1}(t)$ for the walk to be absorbed at $\{0,1\}$. Replacing $F_{n-1}(1-F_{n-1})$ by a band-limited
@@ -450,8 +552,8 @@ Every polynomial $P$ with $P(0)=P(1)=0$ has degree $\ge2$, so the smear at least
   non-constant term is $e_{\pm m\cdot k}$ with $m\in\{-2,\dots,2\}^J\setminus\{0\}$ times a function with spectrum in
   $[-2W',2W']$, and $|m\cdot k|\ge k_{j_0}-2r_{j_0}>4W'$ ($j_0$ the top index), so it integrates to $0$. ∎
   Hence $\sup_J\|F_J\|<\infty$ forces $\sum_ja_j(t)^2<\infty$ for a.e. $t$ (as $F_0\ne0$ a.e.). Where $\sum a_j^2<\infty$
-  the product should converge to a nonzero limit [heuristic: needs a.e. convergence of lacunary products with variable
-  coefficients]. So multiplicative constructions over separated skeletons should not vanish on sets of positive measure, the
+  the product should converge to a nonzero limit [open] (heuristic: needs a.e. convergence of lacunary products with variable
+  coefficients). So multiplicative constructions over separated skeletons should not vanish on sets of positive measure, the
   $L^2$ face of the Kakutani dichotomy behind Prop C.
 
 ### 7.4 The lifted picture: exact zeros are impossible in the lift, small values are not
@@ -479,6 +581,55 @@ Equidistribution only compares $|\{t\in I:|F(t)|<\varepsilon\}|$ with $m\{|\Psi(
 can be close to $1$ for bounded-degree functions. So the passage "no exact zeros in the lift $\Rightarrow$ no exact zeros on
 the curve" is exactly the missing step in Q$_{\rm sep}$ [open].
 
+### 7.5 General $F$ over $\mathbb Q$-independent Riesz skeletons: no zero divisors
+
+Setting. $k_j>0$ linearly independent over $\mathbb Q$, $A_j\in\mathbb N$, $\Lambda=\{\sum_jm_jk_j:|m_j|\le A_j\}$, $W>0$ with
+$\Lambda+\Lambda$ $4W$-separated (e.g. (S1)). $H_{\Lambda,W}=\{F\in L^2(\mathbb R):\operatorname{spec}F\subset\Lambda+[-W,W]\}$.
+Here $G=\bigoplus_j\mathbb Zk_j\cong\mathbb Z^{(\mathbb N)}$, $K=\mathbb T^{\mathbb N}$, $\chi_{m\cdot k}(\theta)=e^{2\pi im\cdot\theta}$, and
+for $s\in\mathbb R$ let $\theta_s=(k_js)_j\in K$. For $F\in H_{\Lambda,W}$ write (as in Step 1 of Theorem B; only the
+disjointness of the intervals $\lambda+[-W,W]$ is needed there) $F=\sum_\lambda a_\lambda e_\lambda$, $a_\lambda\in PW_W$, and
+$\Phi_t=\sum_\lambda a_\lambda(t)\chi_\lambda\in L^2(K)$.
+
+**Theorem H (no zero divisors) [proved; new as far as I know].** If $F,G\in H_{\Lambda,W}$ and $FG=0$ a.e., then $F=0$ or $G=0$.
+
+*Proof.*
+1. Write $G=\sum_\lambda b_\lambda e_\lambda$ with lift $\Gamma_t$. As in Theorem B Step 2 (with $\widehat F*\widehat G$ in place of
+   $\widehat F*\widehat F$, finite truncations, uniform convergence of the convolutions), on each $J_\delta=\delta+[-2W,2W]$,
+   $\delta\in\Lambda+\Lambda$ (pairwise disjoint), $\widehat{FG}=\widehat c_\delta(\cdot-\delta)$ with
+   $c_\delta=\sum_{\lambda+\lambda'=\delta}a_\lambda b_{\lambda'}$ (absolutely and uniformly convergent, Cauchy–Schwarz), and
+   $\widehat{FG}=0$ off $\bigcup_\delta J_\delta$. If $FG=0$ then every $c_\delta\equiv0$.
+2. By (C4), $\widehat{\Phi_t\Gamma_t}(\gamma)=c_\gamma(t)=0$ for all $\gamma\in G$, so $\Phi_t\Gamma_t=0$ $m$-a.e., for every $t$.
+3. $\Phi_t$ and $\Gamma_t$ have Fourier support in $\{|m_j|\le A_j\}$. By Lemma 7.4 each is either $0$ a.e. or $\ne0$ a.e. on
+   $K$. Hence for every $t$: $\Phi_t=0$ or $\Gamma_t=0$, i.e. $a_\lambda(t)=0$ for all $\lambda$ or $b_\lambda(t)=0$ for all $\lambda$.
+4. If $F\ne0$ and $G\ne0$, pick $a_{\lambda_0}\not\equiv0$, $b_{\lambda_1}\not\equiv0$. These are entire functions (restricted
+   to $\mathbb R$), so their real zeros are discrete, and step 3 fails for all $t$ outside a countable set. Contradiction. ∎
+
+**Corollary H.1 (recurrence of the support) [proved].** If $F\in H_{\Lambda,W}\setminus\{0\}$ vanishes a.e. off $S$, then
+$|S\cap(S-s)|>0$ and $|S\cap(s-S)|>0$ for every $s\in\mathbb R$. In particular this holds for every example of Q (and of
+Q$_{\rm sep}$) with spectrum in such a skeleton. No finiteness of $|S|$ is used.
+
+*Proof.* $F(\cdot+s)=\sum_\lambda[a_\lambda(\cdot+s)e^{2\pi i\lambda s}]e_\lambda\in H_{\Lambda,W}$, and $F(s-\cdot)\in H_{\Lambda,W}$
+since $\Lambda=-\Lambda$. If $|S\cap(S-s)|=0$ then $F\cdot F(\cdot+s)=0$ a.e., so $F=0$ by Theorem H; similarly for $s-S$. ∎
+
+**Corollary H.2 (the example sits on an exceptional curve) [proved].** For $F\in H_{\Lambda,W}\setminus\{0\}$ and $\theta\in K$ put
+$F_\theta=\sum_\lambda\theta(\lambda)a_\lambda e_\lambda\in H_{\Lambda,W}$ (so $F_1=F$). Then for $m$-a.e. $\theta$, $F_\theta\ne0$
+a.e. on $\mathbb R$; in particular $F_\theta$ vanishes on no set of positive measure. The map $\theta\mapsto F_\theta\in L^2$ is
+continuous, so $\{\theta:F_\theta\text{ vanishes off }S\}$ is a closed $m$-null set containing $1$ for any example.
+
+*Proof.* Let $\Psi(t,\theta)=\sum_\lambda a_\lambda(t)\chi_\lambda(\theta)\in L^2(\mathbb R\times K)$ (Theorem B Step 4). Then
+$F_\theta(t)=\Psi(t,\theta\theta_t)$ a.e., and $(t,\theta)\mapsto(t,\theta\theta_t)$ preserves $dt\,dm$. For a.e. $t$,
+$\Psi(t,\cdot)=\Phi_t\not\equiv0$ (step 4 above), so $\Phi_t\ne0$ a.e. by Lemma 7.4. By Tonelli, $\{(t,\theta):F_\theta(t)=0\}$ is
+null, hence its $\theta$-sections are null for a.e. $\theta$. Continuity: $\|F_\theta-F_{\theta'}\|_2^2=\sum_\lambda|\theta(\lambda)-\theta'(\lambda)|^2\|a_\lambda\|_2^2$.
+∎
+
+*Remarks.* (1) Corollary H.1 is a genuine constraint, but not a contradiction: finite-measure sets $S$ with $|S\cap(S-s)|>0$
+for all $s$ exist (unions of short intervals whose pairwise differences are dense at the right scales) [open] (heuristic
+construction, not written). (2) For bounded $F$ and $\bigcup_{i\le n+1}i\Lambda$ suitably separated, the same argument with
+$n$-fold products should give $|S\cap\bigcap_{i\le n}(S-s_i)|>0$ for all $(s_i)\in\mathbb R^n$ [open] (outline only: iterate
+step 1 with one new factor at a time, which keeps all partial products in $L^2$; not written in full). Volume counting
+suggests such sets also exist [open] (heuristic). (3) Theorem H uses only exact vanishing of a *product*. The support condition itself ($F\cdot1_{S^c}=0$,
+with $1_{S^c}\notin H_{\Lambda,W}$) is still out of reach; that is Q$_{\rm sep}$.
+
 ---------------------------------------------------------------------------------------------------------------------------------
 
 ## §8. Failed routes (recorded so they are not retried)
@@ -496,7 +647,7 @@ the curve" is exactly the missing step in Q$_{\rm sep}$ [open].
   fraction $1-o(1)$ of its $L^2$ mass on a set of Haar measure $\le e^{-\kappa J/2}$. (The log-density $\sum_j\log\rho(\theta_j)$
   is an i.i.d. sum with mean $\kappa$ under $\prod\rho(\theta_j)d\theta_j$; apply the weak law of large numbers, and
   $\operatorname{Haar}(\{\sum\log\rho\ge\kappa J/2\})\le e^{-\kappa J/2}$.) Numerically $\kappa\approx0.5416$ (code_A).
-  *Transfer to the line [heuristic]:* $F_J(t)=\varphi(t/L)\prod_{j\le J}(1+\cos2\pi k_jt)$ with $L=Me^{\kappa J/2}$ and
+  *Transfer to the line [open] (heuristic):* $F_J(t)=\varphi(t/L)\prod_{j\le J}(1+\cos2\pi k_jt)$ with $L=Me^{\kappa J/2}$ and
   equidistribution of $(k_1t,\dots,k_Jt)$ on windows gives mass fraction $\to1$ on sets of measure $\approx M$. This is the
   skeleton analogue of Prop D.
 - **8.3 Bohr lift for general $F$ [failed].** See Remark B.4: the support condition lives on a null curve of $\mathbb R\times K$.
@@ -549,12 +700,15 @@ Riesz skeleton; (ii) the value of $\kappa$ in §8.2. These are sanity checks onl
 | D | Amit–Olevskii's $Q$ has $D^*=0$; approximate Q holds | [proved, given their Lemma 5] |
 | S | Riesz skeleton separation and $D^*(\Lambda+[-W,W])=0$ | [proved] |
 | C | measure version Q$_{\rm meas}$ | [proved, citing (C5)] |
-| B | Theorem B and Cor B.1, B.2; Remark B.5 | [proved] (new as far as I know) |
+| B | Theorem B; Cor B.1, B.2, B.6 (finitely-valued $F$), B.7 ($|F|$ finitely valued); Remarks B.5, B.8 | [proved] (new as far as I know) |
 | E | Prop E (lower density $<\varepsilon_E(\sigma)$ + periodic gap $\Rightarrow F=0$) | [proved] |
 | F | Prop F (block-sparse spectrum, indicator on $\mathbb T$) | [proved] |
-| 7.2 | doubling of NO-type bookkeeping | [proved] (Lemma 7.2) / [heuristic] (application) |
-| 7.3 | norm identity for products | [proved]; nonvanishing of limits [heuristic] |
-| 8.2 | torus-model concentration | [proved]; line transfer [heuristic]; $\kappa\approx0.5416$ [numerical] |
+| 7.2 | Lemma 7.2 (sumsets contain long intervals); its use against NO-type bookkeeping | [proved]; application [open] (heuristic) |
+| 7.3 | norm identity for products; nonvanishing of their limits | [proved]; nonvanishing [open] (heuristic) |
+| 7.4 | tail lemma (bounded per-coordinate degree on $\mathbb T^{\mathbb N}$) | [proved] |
+| H | Theorem H (no zero divisors in $H_{\Lambda,W}$, $\mathbb Q$-independent Riesz skeleton); Cor H.1 (recurrence $|S\cap(S\pm s)|>0$), Cor H.2 | [proved] (new as far as I know) |
+| H-rem | $n$-fold recurrence for bounded $F$; existence of recurrent finite-measure $S$ | [open] (outline / heuristic) |
+| 8.2 | torus-model concentration; line transfer; $\kappa$ | [proved]; transfer [open] (heuristic); $\kappa\approx0.5416$ [numerical] |
 | 8.1, 8.3–8.5 | routes | [failed] |
 | M1 | Q$_{\rm sep}$ | [open] |
 | M2, M3 | negative-direction lemma; Q$_{<1}$ for indicators | [open] |

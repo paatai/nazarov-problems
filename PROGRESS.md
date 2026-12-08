@@ -553,3 +553,4 @@
 - 2026-12-07 21:13 PT — sat-composition paper revision 1 (all required fixes of both audits; 13 pp.). Sent to both auditors for confirmation.
 - 2026-12-07 21:19 PT — sat-composition paper FINAL (paper 66; both paper auditors PASS on revision 1; 13 pp.; "Strongly asymptotically Toeplitz composition operators"). README links it as final.
 - 2026-12-07 21:32 PT — zygmund-exponent hostile audit: no fatal error; all main claims valid (14 wording/bookkeeping fixes); new as far as we can tell: the K-arc and bounded-span bounds and the Swiss-cheese theorem (the arc case is known in stronger form). Blind reconstruction pending.
+- 2026-12-07 21:46 PT — zygmund-exponent blind reconstruction: the one-step bound, exponent 1 (up to logs) for unions of K arcs and for bounded-span spectra, the B₂ lower bound, the failure of the dimension route and the implications all valid; the Swiss-cheese theorem inconclusive → level-2 blind launched. N133 → PARTIAL in repo (verified parts).

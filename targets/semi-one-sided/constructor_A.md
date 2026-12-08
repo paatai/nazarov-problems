@@ -277,7 +277,8 @@ $\Sigma_{\rm far}\subset[-T,-\eta T]\cap(-\infty,-\Lambda)$, $\delta:=\delta_E+\
 \le\frac12$. Then
 $$|\hat f_E(0)|\le150\sqrt a\;2^{4a\Lambda}\Bigl(\frac{96}\eta\Bigr)^{16a|\Sigma_{\rm far}|}\delta^{1/24}.$$
 *Proof.* As in Proposition 4.2 (same three events, same $h=z^Dp/\sqrt{9.6}$, $\rho^2=\frac53\delta$). If $M_{\rm far}=\emptyset$
-use Proposition 3.0. Otherwise $D=\max_{M_{\rm far}}|m|$; every $m\in M_{\rm far}$ has $|m|\omega\in[\eta T,T]$, hence
+for the chosen $v$, then every $m<-L$ lies in $M_{\rm sm}$ and the proof of Proposition 3.0 (Lemma 1.3(ii) for $h=z^Lp/\sqrt{9.6}$)
+gives $12\sqrt a\,2^{4a\Lambda}\delta^{1/12}$, which is smaller than the claimed bound. Otherwise $D=\max_{M_{\rm far}}|m|$; every $m\in M_{\rm far}$ has $|m|\omega\in[\eta T,T]$, hence
 $|m|\ge\eta T/\omega\ge\eta D$, i.e. the head positions $k=D+m=D-|m|$ satisfy $k\le(1-\eta)D$; the target position is $N=D$ and
 the block $z^{D-L}B$ starts above the head ($|m|>L$). Lemma 5.1(ii) with $d=s\le16a|\Sigma_{\rm far}|$ and
 $|\hat f_E(0)|\le2\sqrt a\sqrt{9.6}|\hat B(L)|$ ($2\cdot3.099\cdot23.6\cdot(5/3)^{1/24}<150$). ∎
@@ -318,7 +319,7 @@ of $k-1-\log(e^k+x)<0$), so Jensen gives $\|\log^+|\tilde\Psi|\|_k\le\log(e^k+\|
 values of $\phi_r$ are $P_r*\phi_1$, which does not increase $L^k$ norms, keeps the mean, and satisfies
 $(P_r*\phi_1)^+\le P_r*\phi_1^+$. ∎
 
-**Proposition 6.2 (iteration over $q$ scales) [proved; bookkeeping not yet audited].** Let $h\in H^2$, $\|h\|\le1$, $|F|\ge\frac12$,
+**Proposition 6.2 (iteration over $q$ scales) [proved; bookkeeping self-checked once, 05:50].** Let $h\in H^2$, $\|h\|\le1$, $|F|\ge\frac12$,
 $\int_F|h|^2\le\rho^2\le1$, and $h=\sum_{i=1}^q\sum_{j\in J_i}a_jz^{k_j}+z^{N-L}B$, where the groups $J_1,\dots,J_q$ (sizes
 $d_i\ge1$, $\sum d_i=n$) occupy successive position ranges from below, all below $N-L$, and each group lies in one $\eta$-scale
 with respect to the target: $N-k_j\ge\eta D_i$ for $j\in J_i$, $D_i:=N-\min_{J_i}k_j$. Then
@@ -335,7 +336,7 @@ Hence $\lambda_i\le e^{1/100}(\lambda_1+S)$, $S=\sum c_i\le n\log(1800e\,q^2/\et
 $3\sum\log(1+R_i)\le3S+\frac3{100}e^{1/100}(\lambda_1+S)\le3.05S+0.031\lambda_1$. Since $\frac16-0.031>\frac18$ and
 $1.634\cdot3^{1/6}<2$, the claim follows ($1800e<4900$). ∎
 
-**Theorem D [proved; bookkeeping not yet audited].** Let $\|f\|=1$, $|E|\le a$, $\Lambda>0$, $0<\eta<1$,
+**Theorem D [proved; bookkeeping self-checked once].** Let $\|f\|=1$, $|E|\le a$, $\Lambda>0$, $0<\eta<1$,
 $\Sigma_{\rm far}\subset(-\infty,-\Lambda)$, $\delta=\delta_E+\int_{(-\infty,-\Lambda)\setminus\Sigma_{\rm far}}|\hat f|^2\le\frac12$, and let
 $q=q_\eta(\Sigma_{\rm far})$ be the number of $i\ge1$ with $|\Sigma_{\rm far}\cap[-\eta^{-i}\Lambda,-\eta^{1-i}\Lambda)|>0$. Then
 $$|\hat f_E(0)|\le13\sqrt a\;2^{4a\Lambda}\Bigl(\frac{4900\,q^2}\eta\Bigr)^{49\,a|\Sigma_{\rm far}|}\delta^{1/16}.$$
@@ -344,10 +345,12 @@ interval $[\eta^{1-i}\Lambda,\eta^{-i}\Lambda)$ containing $|m|\omega$; within a
 factor $<1/\eta$, so $N-k_j=|m|\ge\eta D_i$; at most $q$ groups are non-empty (a.s.); $n=s\le16a|\Sigma_{\rm far}|$. Proposition 6.2
 and $|\hat f_E(0)|\le2\sqrt{9.6a}\,|\hat B(L)|$, $\rho=((5/3)\delta)^{1/2}$ ($2\cdot3.1\cdot2\cdot(5/3)^{1/16}<13$; $3.05\cdot16<49$). ∎
 
-**Corollary D.1 (log log) [proved; not audited].** Suppose $a_k,b_k\to\infty$, $\Sigma_k\subset[-b_k(a_kb_k)^K,0)$, $|\Sigma_k|\le b_k$
+**Corollary D.1 (log log) [proved; self-checked once].** Suppose $a_k,b_k\to\infty$, $\Sigma_k\subset[-b_k(a_kb_k)^K,0)$, $|\Sigma_k|\le b_k$
 ($K$ fixed), and $e^{\omega_k}\bigl(\Phi_{a_k}^2+\int_{\mathbb R_-\setminus\Sigma_k}|\hat f|^2\bigr)\to0$ with
 $\omega_k=C_0a_kb_k\log\log(a_kb_k)$, $C_0>1600$. Then $f\equiv0$. (Take $\Lambda=b$, $\eta=\frac12$: $q\le K\log_2(ab)+2$, the
-loss is $\exp((97.6+o(1))ab\log\log ab)$ against the gain $\omega/16$; shifts as in Theorem B.) This is Q5′ with
+loss is $\exp((97.6+o(1))ab\log\log ab)$ against the gain $\omega/16$; shifts as in Theorem B: a modulation by fixed $\lambda$ adds
+at most $|\lambda|$ to $|\Sigma_{\rm far}|$ and to the window, an extra loss $O(a|\lambda|\log\log ab)=o(ab\log\log ab)$; the proof of
+Lemma 1.4 applies verbatim with $e^{Ca_kb_k}$ replaced by $e^{\omega_k}$.) This is Q5′ with
 $\omega=O(ab\log\log ab)$ for the class where the large part of $\hat f$ on $\mathbb R_-$ stays polynomially close to the origin.
 
 Where the iteration loses (and why it does not give Q5). (a) *Entropy/absorption:* every stage contains the factor

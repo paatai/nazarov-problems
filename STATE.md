@@ -162,7 +162,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   bounded-span spectra, conditional on (N93-P) inside Nazarov's proof. Constructor B (20:53 PT; unaudited): (N93-P) proved ⇒ Theorem A and
   Corollaries A1–A5 unconditional; Theorem B9: exponent 1 on periodic Swiss cheese. Hostile (21:32 PT): no fatal error, all main claims
   VALID (14 wording fixes; "Sidon" = B₂); new AFAWCT: K-arc and span-N bounds, Swiss cheese; arcs known (Mandelbrojt–Belov–Mikheev). Blind
-  (bc-fa4d15ad…): running.
+  (21:46 PT): Z1, Z2, Z4–Z6 VALID; Z3 (Swiss cheese) inconclusive → level 2 (bc-379589eb…) running. **VERIFIED (Z1, Z2, Z4–Z6) → N133 PARTIAL
+  in repo.** Paper after level 2.
 
 ## Fourteenth wave (launched 16:02 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - wat-conjecture (P044-Q1 / N166 + W001-Q10 / N228, the WAT conjecture of Nazarov–Shapiro; k = 0 is Shapiro's question): constructor A

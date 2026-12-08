@@ -32,3 +32,17 @@ Literature: Theorem B and Lemma B0 are in N93 (not new); the arc bound and β*_a
 Theorem A and the B₂ lower bound partly known; the K-arc and span-N bounds (log K, log N) and the Swiss-cheese theorem appear new; β* < 2 open.
 Status: hostile passed; blind reconstruction (bc-fa4d15ad…) running.
 
+## Blind reconstruction, level 1 (bc-fa4d15ad…, `blind_reconstruction.md`), finished 2026-12-07 21:46 PT — recorded by the coordinator
+Own proofs. Z1 VALID (shift step + own full proof of the periodic one-period estimate, A″ = 1.6·10⁵A₃); Z2 VALID (arcs τ = μ/(2n); K arcs τ = μ/(2Kn), 16 suffices
+for 32; bounded span reduces to ≤ N arcs by a bathtub argument); Z3 INCONCLUSIVE (proved when nLρ ≤ 1/(4e), with a lower bound log C ≥ 2/(3πe³μ); for ρ =
+1/(n+1) no subset of E_SC satisfies (C_τ) beyond τ = d_L/(n+1), so Z1/Z2 cannot give bounds uniform in Q; missing: a one-period estimate for lattice-restricted
+shifts — a discrete averaging lemma and a discrete L² Turán inequality); Z4 VALID (test vector with vanishing moments: C ≥ (3π/2)e^{2p}); Z5 VALID (⌈p/2⌉
+eigenvalues ≤ μ/4 by min–max); Z6 VALID.
+
+## Coordinator's verdict (2026-12-07 21:46 PT)
+**VERIFIED (passed hostile audit and blind reconstruction): Z1 (Theorem A with Theorem B = (N93-P), the latter in substance in N93), Z2 (Corollaries A1–A4:
+exponent 1 up to log K for unions of K arcs and up to log N for every E when Λ ⊂ [a, a+N] — new as far as we can tell; arcs known in a stronger form),
+Z4 (β* ≥ 1 for B₂ spectra on arcs; partly known), Z5 (the dimension route fails), Z6 (implications).** **N133 = PARTIAL in repo.** Z3 (Theorem B9, periodic
+Swiss cheese) passed the hostile audit but was inconclusive at blind level 1 → blind level 2 (bc-379589eb…, `blind_statements_L2.md`) running; Z3 enters
+the paper only if level 2 confirms it. Apply the 14 hostile fixes ("Sidon" = B₂; NOTE updates; N93 l. 3138–3140 is correct by Bernstein–Walsh).
+

@@ -1,4 +1,6 @@
-STATUS (2026-12-08, blind reconstructor, level 1): IN PROGRESS — §0–§1 (Z1) written; Z2–Z6 being written.
+STATUS (2026-12-08, blind reconstructor, level 1): COMPLETE. Z1, Z2, Z4, Z5, Z6 VALID with complete own proofs; Z3 INCONCLUSIVE (proved:
+the claim when $nL\rho\le1/(4e)$, a lower bound matching it up to the logarithm, the obstruction for $\rho=1/(n+1)$, and the reduction to the
+missing lemma (ML) of §3.3).
 
 # Blind reconstruction (level 1) — target zygmund-exponent, claims Z1–Z6
 
@@ -8,16 +10,16 @@ Level: 1 (statements only). Read: `blind_statements.md`, `NOTE.md` §§1–5 onl
 1105–1260, 1695–1735, 2905–4262). Not read: `constructor_A.md`, `constructor_B.md`, `code_A/`, `code_B/`, NOTE §6, `AUDIT.md`,
 any audit file. All proofs below are my own; N93 is cited only through numbered results whose statements are quoted in §0.
 
-## Verdict table (provisional)
+## Verdict table
 
 | Claim | Verdict | Key idea |
 |---|---|---|
-| Z1 | VALID (provisional) | Lemma 1.2 (shift step) + Prop. 1.3 (own proof of the one-period estimate: periodic Lemma 3.1, essential spectrum, Lemma 3.2 on the whole period, Lemma 3.3) |
-| Z2 | (in progress) | |
-| Z3 | (in progress) | |
-| Z4 | (in progress) | |
-| Z5 | (in progress) | |
-| Z6 | (in progress) | |
+| Z1 | VALID | Lemma 1.1 (bad subspace, Hilbert–Schmidt bound) + Lemma 1.2 (shift step, $\kappa^2=\frac{4(n+1)}\mu\int_E\lvert f\rvert^2$) + Prop. 1.3, an own proof of the periodic one-period estimate (Lindelöf selection; periodic Lemma 3.1 with threshold $(\delta/14)^n$; essential spectrum via a good $t_0$; Lemma 3.2 on the whole period, uniform error; Lemma 3.3 extended to $\ker D$). $A''=1.6\cdot10^5A_3$. |
+| Z2 | VALID | Arcs: $\tau=\mu/(2n)$. $K$ arcs: $\mu(E\setminus E_t)\le Knt$, $\tau=\mu/(2Kn)$ (gives 16 in place of 32). Span $N$: bathtub, since a sublevel set of $\lvert f\rvert^2$ is $\le N$ arcs. Exponent exactly 1 on arcs (with Z4). |
+| Z3 | INCONCLUSIVE | Proved: the claim when $nL\rho\le1/(4e)$ (then $(C_{\mu/4n})$ holds); $\log C\ge2/(3\pi e^3\mu)$ (Z4); for $\rho=1/(n+1)$ no subset of $E_{SC}$ has $(C_\tau)$ for any $\tau>d_L/(n+1)$, on admissible families with $Q\to\infty$, so Z1/Z2 cannot give uniformity in $Q$; periodization lemma, reducing Z3 to the $I$-cut lemma (ML). Missing: a lattice-shift version of Prop. 1.3, i.e. averaging over integer multiples (no analogue of [L2.1]) and a discrete $L^2$ Turán inequality. |
+| Z4 | VALID | $S_p$ is Sidon ($R=1$); test vector with $p-1$ vanishing moments about the midpoint; Taylor remainder $\le\lvert y\rvert^m/m!$, $m!\ge(m/e)^m$; gives $C\ge\frac{3\pi}2e^{2p}$. |
+| Z5 | VALID | The subspace $W$ with $(p-1)/2$ vanishing moments has $\dim W\ge\lceil p/2\rceil$ and $\int_J\lvert f\rvert^2\le\frac\mu4\lVert f\rVert^2$ on it (Taylor bound); min–max gives $\ge\lceil p/2\rceil$ eigenvalues $\le\mu/4$. So every admissible bad subspace has dimension $\ge1/(24\pi e\mu)$, and Lemma 1.1's $N(J)\asymp1/\mu$ is optimal in $\mathcal Z_1$ (the Rademacher comparison was not checked). |
+| Z6 | VALID | (a) geometric sum over $\mu_k=(1+c)^k\mu$; (b) difference inequality $\psi(\mu)\le w(\mu)+\psi(\mu+d(\mu))$ compared with $\int_\mu^1x^{-2-\alpha}\log\frac{AR}x\,dx$. |
 
 ---
 
@@ -171,8 +173,9 @@ and $(A_3/\mu(e))^{n-1/2}\ge1$: $\|f\|_2\le(A_3/\mu(e))^{n-\frac12}(\|f\|_{L^2(e
 $\|f\|_2^2\le2(A_3/\mu(e))^{2n-1}(\int_e|f|^2+4\|\Phi\|_2^2)$, which is the first inequality (with $\kappa_\varepsilon$; let $\varepsilon\to0$).
 
 **Step 5 (constants).** $c_n^2\le9(n+1)14^{2n}(8n(n+1))^{2n}\le9(n+1)(224n^2)^{2n}$ and $4(n+1)^2\cdot9(n+1)=36(n+1)^3\le6^{2n}8^n\le18^{2n}$
-($n\ge1$). So $4\|\Phi\|^2\le(18\cdot6\pi\cdot224\,n^2/\tau)^{2n}\kappa^2\le(7.6\cdot10^4n^2/\tau)^{2n}\kappa^2$, and with $2\le2^{2n}$,
-$(A_3/\mu(e))^{2n-1}\le(A_3/\mu(e))^{2n}$, $\tau\le1$, $n\ge1$ we get (1.1). $\square$
+($n\ge1$). So $4\|\Phi\|^2\le(18\cdot6\pi\cdot224\,n^2/\tau)^{2n}\kappa^2\le(7.7\cdot10^4n^2/\tau)^{2n}\kappa^2$ ($18\cdot6\pi\cdot224<7.61\cdot10^4$). With
+$2\le2^{2n}$, $(A_3/\mu(e))^{2n-1}\le(A_3/\mu(e))^{2n}$, $\tau\le1$, $n\ge1$: $\|f\|_2^2\le(2\cdot7.7\cdot10^4A_3n^2/(\tau\mu(e)))^{2n}(\int_e|f|^2+\kappa^2)$,
+and $2\cdot7.7\cdot10^4\le1.6\cdot10^5$ gives (1.1). $\square$
 
 ### Lemma 1.5 (Lemma 3.3 for quasi-polynomials)
 Let $\lambda_1,\dots,\lambda_N\in\mathbb R$ (repetitions allowed), $D=\prod_j(\frac d{dx}-2\pi i\lambda_j)$, $Dp=0$ on $\mathbb R$, $I$ a bounded interval,
@@ -232,6 +235,105 @@ $\log C(G,\Lambda)\le\frac{32R}\mu\log\frac{A_1R^3N}{\mu^5}+\log\frac{A_1R}{\mu^
 
 ---
 
+## 3. Z3 (Swiss cheese) — INCONCLUSIVE
+
+**Notation.** $q_j:=1/d_j=Q^{j-1}/d_1\in\mathbb N$. $P_j:=\{x\in\mathbb T: x\bmod d_j\notin[\frac{(1-\rho)d_j}2,\frac{(1+\rho)d_j}2)\}$ (well defined on $\mathbb T$ because
+$q_j\in\mathbb N$), $P_{\ge\ell}:=\bigcap_{\ell\le j\le L}P_j$, so $E_{SC}=I\cap P_{\ge1}$. Since $(1\mp\rho)Q/2\in\mathbb N$, the endpoints of the level-$j$ holes
+are multiples of $d_{j+1}$, so $I\cap P_1\cap\dots\cap P_j$ (and $P_\ell\cap\dots\cap P_j$) is a union of $d_{j+1}$-cells $[md_{j+1},(m+1)d_{j+1})$, and $P_{j+1}$
+occupies the fraction $1-\rho$ of each such cell; this gives $\mu(E_{SC})=Md_1(1-\rho)^L$ and $\mu(P_{\ge\ell})=(1-\rho)^{L-\ell+1}\ge1/e$. Write $|I|=Md_1$;
+then $\mu\le|I|=\mu(1-\rho)^{-L}\le e\mu$. (The hypothesis $d_1<\mu/2$ is implied by the others: $d_1=|I|/M\le e\mu/8$.) As in §2 we may assume
+$\mu\le\frac{4R}{4R+1}$ (otherwise $C\le2/\mu$).
+
+### 3.1 The claim holds when $nL\rho\le1/(4e)$ (proved)
+
+**Proposition 3.1.** *If moreover $nL\rho\le\frac1{4e}$, then $E_{SC}$ satisfies $(C_\tau)$ with $\tau=\mu/(4n)$, and for every $\Lambda\in\mathcal Z_R$*
+$$\log C(E_{SC},\Lambda)\le\frac{16R}\mu\log\frac{2A_1R^3}{\mu^5}+\log\frac{A_1R}{\mu^2},$$
+*uniformly in $Q,M,d_1,L$ (and without using $Q\ge16n^2$, $L\le n$, $M\ge8$, $4\mid\rho Q$).*
+
+*Proof.* Let $E=E_{SC}$, $t\in(0,\tau)$. If $x\in E\setminus E_t$ then $x\in E$ and $x+kt\notin E$ for some $1\le k\le n$, so either $x+kt\notin I$ or
+$x+kt\in\mathbb T\setminus P_j$ for some $j$. (i) $\{x\in I:\exists s\in(0,nt],\,x+s\notin I\}\subset[\max(0,|I|-nt),|I|)$ (if $0\le x<|I|-nt$ then
+$x+s\in(x,|I|)\subset I$ for all $s\in(0,nt]$), a set of measure $\le nt$. (ii) For fixed $j,k$: $(\mathbb T\setminus P_j)-kt$ is $d_j$-periodic of density $\rho$, and
+$I$ is a union of $|I|/d_j\in\mathbb N$ whole periods, so $\mu(I\cap((\mathbb T\setminus P_j)-kt))=\rho|I|$. Summing over $1\le k\le n$, $1\le j\le L$:
+$$\mu(E\setminus E_t)\le nt+nL\rho|I|\le nt+e\mu nL\rho<\frac\mu4+\frac\mu4 .$$
+So $\mu(E_t)>\mu/2$. Z1 with $\tau=\mu/(4n)\le1$: $\log C\le2n\log\frac{4A''n^3}{\mu^2}+\log\frac{37R}{\mu^2}$, and $4A''n^3/\mu^2\le2048A''R^3/\mu^5=2A_1R^3/\mu^5$,
+$2n\le16R/\mu$. $\square$
+
+### 3.2 For $\rho=1/(n+1)$ the route through Z1/Z2 is closed (proved)
+
+**Proposition 3.2.** *Let $\rho=\frac1{n+1}$ and $t^*=\frac{d_L}{n+1}$. For every measurable $E'\subset E_{SC}$ and every integer $n'\ge n$,
+$\bigcap_{k=0}^{n'}(E'-kt^*)=\emptyset$. Hence no $E'\subset E_{SC}$ satisfies $(C_\tau)$ (with its own $n'=[8R/\mu(E')]\ge n$) for any $\tau>t^*$.*
+
+*Proof.* Put $u=\frac{d_L}{2(n+1)}$; then $t^*=2u$, $d_L=2(n+1)u$, and the level-$L$ hole residues are $[\frac{(1-\rho)d_L}2,\frac{(1+\rho)d_L}2)=[nu,(n+2)u)$.
+For $x\in[0,1)$ let $y_k=x+2ku\in\mathbb R$, $0\le k\le n$. The residues $y_k\bmod d_L$ form a coset of the subgroup $2u\mathbb Z/2(n+1)u\mathbb Z$, which has
+exactly $n+1$ elements, and a half-open interval of length $2u$ contains exactly one element of each such coset; so $y_k\bmod d_L\in[nu,(n+2)u)$ for
+some $k\le n$. As $q_L\in\mathbb N$, $(y_k\bmod1)\bmod d_L=y_k\bmod d_L$, so $y_k\bmod1\notin P_L\supset E_{SC}\supset E'$, i.e. $x\notin E'-kt^*$. $\square$
+
+**Admissible families.** Let $R\ge1$, $n\ge22R$, $1\le L\le n$, $s\ge4n$ be integers, $\rho=\frac1{n+1}$, $Q=4(n+1)s$. Then $\rho Q=4s$, $(1-\rho)Q/2=2ns\in\mathbb N$,
+$Q\ge16n^2$, $(1-\rho)^{-L}=(1+\frac1n)^L\le e$, $\rho\le\frac19$. Put $a=8R(1+\frac1n)^L/(n+1)\le8eR/(22R+1)<1$ and $b=\min\{8R(1+\frac1n)^L/n,1\}>a$. Choose
+$N_1\in\mathbb N$ with $N_1(b-a)\ge1$, $N_1a\ge8$, and $M=\lfloor bN_1\rfloor$, $d_1=1/N_1$: then $M>bN_1-1\ge aN_1\ge8$ and $Md_1\in(a,b]$, so $Md_1\le1$ and
+$\mu=Md_1(1-\rho)^L\in(\frac{8R}{n+1},\frac{8R}n]$, i.e. $[8R/\mu]=n$, and $\mu\le\frac8{22}<\frac{4R}{4R+1}$. All hypotheses of Z3 hold, and $Q$ is arbitrarily large.
+
+**Consequences.** On these families: (a) Z1 can be applied to $E'\subset E_{SC}$ (and $C(E_{SC})\le C(E')$) only with $\tau\le t^*$, and then its bound
+is at least $2n\log\frac1{t^*}=2n[(L-1)\log Q+\log\frac1{d_1}+\log(n+1)]\to\infty$ as $s\to\infty$ ($L\ge2$). (b) Each component of $E_{SC}$ lies in a level-$L$
+white interval of length $(1-\rho)d_L<d_L$, so $E_{SC}$ has $K\ge\mu/d_L$ components and the Z2(b) bound is $\ge\frac{32R}\mu(L-1)\log Q$. (c) Z2(c) does not
+apply ($\Lambda\in\mathcal Z_R$ is arbitrary). These are statements about *upper bounds*: they do not show that $C(E_{SC},\Lambda)$ is large, only that Z3
+needs an ingredient beyond Z1/Z2 (consistent with NOTE (E3)). For general $\rho\in(\frac{1-1/(2e)}{n+1},\frac1{n+1}]$, $E_{SC}$ itself fails $(C_\tau)$ for
+$\tau>\rho d_L$: at $t=\rho d_L$ the translates by $-kt$ ($0\le k\le n$) of the level-$L$ hole residues tile an interval of length $(n+1)\rho d_L\le d_L$,
+so $\mu((E_{SC})_t)\le|I|(1-(n+1)\rho)\le e\mu(1-(n+1)\rho)<\mu/2$.
+
+**Lower bound (proved; Z3 would be sharp up to the logarithm).** If $|I|\le\frac1{6\pi e^2}$, Bertrand gives a prime $p\in(x,2x]$, $x=\frac1{3\pi e^2|I|}\ge2$,
+so $p\ge3$ and $|J_p|=\frac2{3\pi e^2p}\ge|I|$. Translations act unitarily on $L^2_\Lambda$ and $C(\cdot,\Lambda)$ is decreasing for inclusion, so by Z4
+$C(E_{SC},S_p)\ge C(I,S_p)\ge C(J_p,S_p)\ge\frac{3\pi}2e^{2p}$ and $\log C(E_{SC},S_p)\ge2p\ge\frac2{3\pi e^2|I|}\ge\frac2{3\pi e^3\mu}$ (here $R(S_p)=1$).
+
+### 3.3 Reduction to the "$I$-cut" (proved) and the missing step
+
+**Lemma 3.3 (periodization).** *Let $q=1/d\in\mathbb N$ and $F\subset\mathbb T$ measurable with $F+d=F$. Then $C(F,\Lambda)\le D_R(\mu(F))$ for $\Lambda\in\mathcal Z_R$.*
+
+*Proof.* For $f=\sum a_\lambda e_\lambda\in L^2_\Lambda$ and $c\in\{0,\dots,q-1\}$ let $f_c=\sum_{\lambda\equiv c\,(q)}a_\lambda e_\lambda$. Then $f_c(x)=e^{2\pi icx}g_c(qx)$ with
+$g_c=\sum_{\lambda\equiv c}a_\lambda e_{(\lambda-c)/q}\in L^2_{\Lambda'_c}$, $\Lambda'_c=(\Lambda\cap(c+q\mathbb Z)-c)/q\subset\mathbb Z$, and $N_{\Lambda'_c}(r)\le N_\Lambda(qr)\le R$, so $\Lambda'_c\in\mathcal Z_R$.
+Since $f_c(y+jd)=e^{2\pi icj/q}f_c(y)$, for $c\ne c'$: $\int_Ff_c\overline{f_{c'}}=\int_{F\cap[0,d)}f_c\overline{f_{c'}}\sum_{j=0}^{q-1}e^{2\pi i(c-c')j/q}=0$. With
+$F'=\{z\in[0,1):z/q\in F\}$ we have $x\in F\iff qx\bmod1\in F'$, $\mu(F')=\mu(F)$, and $\int_F|g_c(qx)|^2dx=\int_{F'}|g_c|^2$. Hence
+$\int_F|f|^2=\sum_c\int_{F'}|g_c|^2\ge D_R(\mu(F))^{-1}\sum_c\|g_c\|^2=D_R(\mu(F))^{-1}\|f\|^2$. $\square$
+
+Since $P_{\ge1}$ is $d_1$-periodic with $\mu(P_{\ge1})\ge1/e$, $C(P_{\ge1},\Lambda)\le D_R(1/e)<\infty$ ([T3.6]); $E_{SC}=I\cap P_{\ge1}$ and
+$C(E_{SC},\Lambda)\le K\cdot D_R(1/e)$, where $K=K(E_{SC},\Lambda):=\sup_f\int_{P_{\ge1}}|f|^2/\int_{E_{SC}}|f|^2\le C(E_{SC},\Lambda)$. So, up to the constant
+$\log D_R(1/e)$ (depending on $R$ only), **Z3 is equivalent to the missing lemma**
+
+> **(ML)** $\log K(E_{SC},\Lambda)\le B(R)\frac R\mu\log\frac R\mu$ for all admissible Swiss cheeses and $\Lambda\in\mathcal Z_R$,
+
+i.e. cutting the periodic set $P_{\ge1}$ down to the arc $I$ costs only $e^{O(n\log n)}$. (Reading "O" in Z3 with a constant depending on $R$; with an
+absolute constant one would also need $\log D_R(1/e)=O(R\log R)$, which I cannot show.)
+
+**Lattice shifts are good (proved).** (i) If $M\ge2n$ and $t=jd_1$, $1\le j\le M/(2n)$: $P_{\ge1}$ is $t$-invariant and $[0,|I|-nt)$ is a union of
+$d_1$-cells, so $(E_{SC})_t\supset[0,|I|-nt)\cap P_{\ge1}$ has measure $\ge(|I|-nt)(1-\rho)^L\ge\mu/2$. (ii) For any $M$ and $t=jd_2$,
+$1\le j\le\frac{M(1-\rho)Q}{2(M+1)n}$ (at least $6n$ values, by $M\ge8$, $\rho\le\frac19$, $Q\ge16n^2$): $A:=I\cap P_1$ consists of $M+1$ intervals
+$[a_i,b_i)$ with endpoints in $d_2\mathbb Z$ and total length $M(1-\rho)d_1$; $P_{\ge2}$ is $t$-invariant; so $(E_{SC})_t\supset\bigcup_i[a_i,b_i-nt)\cap P_{\ge2}$,
+of measure $\ge(\mu(A)-(M+1)nt)(1-\rho)^{L-1}\ge\mu/2$. In both cases Lemma 1.2 applies verbatim (its proof uses only $\mu(E_t)\ge\mu/2$ for the given
+$t$): for each such $t$ some unit $a(t)$ has $\|\sum_ka_k(t)S_{kt}f\|^2\le\frac{4(n+1)}\mu\int_{E_{SC}}|f|^2$. (This is presumably the role of
+$Q\ge16n^2$ and $M\ge8$.) With $d=d_1$, $J=\lfloor M/(2n)\rfloor$ in case (i) and $d=d_2$, $J\ge6n$ in case (ii, used when $M<2n$, so $d_1>\mu/(2n)$), one has
+$q/J\le Cn^2/\mu$ in both cases.
+
+**The missing step.** What would close (ML) is a *lattice version of Proposition 1.3*: if $q=1/d\in\mathbb N$, $J\ge2n$, and for every
+$j\in\{1,\dots,J\}$ a unit $a^{(j)}\in\mathbb C^{n+1}$ satisfies $\|\sum_ka^{(j)}_kS_{kjd}f\|\le\kappa$, then for $F$ $d$-periodic and $A$ a union of $d$-cells,
+$\int_F|f|^2\le(Cnq/(J\mu(A)))^{Cn}(\int_{A\cap F}|f|^2+\kappa^2)$. With the bound $q/J\le Cn^2/\mu$ above this gives (ML) and hence Z3. I could not prove
+it. The proof of Proposition 1.3 breaks at two places:
+
+- (α) Steps (1b) and (2a) average over $t\in(\tau/2,\tau)$ and use [L2.1] to show that a fixed frequency difference $\Delta$ satisfies $\|t\Delta\|>\delta$ for
+  most $t$. For $t=jd$ only $\Delta\bmod q$ matters, and if $\Delta\equiv qa/b\pmod q$ with $b\ge2$ small, then $\|jd\Delta\|=0$ for every $j\in b\mathbb Z$: a
+  proportion about $1/b$ of the shifts cannot separate this pair. With $n(n+1)/2$ pairs the union bound in (1b) and the choice of $t_0$ in (2a) fail, and
+  I know no replacement with polynomial losses.
+- (β) Step 4 would need, on each fibre $\{y+md:m\in\mathbb Z_q\}$, an $L^2$ Turán inequality for $n$-term (quasi-)exponential sums in $m$, from the index set of
+  $A$ (a union of at most $M+1$ blocks of density $\mu(A)$) to all of $\mathbb Z_q$, with constant $e^{O(n\log(1/\mu))}$. [L3.3] is continuous and does
+  not give this directly.
+
+(The fibrewise use is legitimate: the essential set and $t_0$ in Proposition 1.3 depend only on the coefficient choices, not on $f$.) Heuristically
+the multiscale holes should not create bad functions: for $\rho\le1/(n+1)\le1/(4R+1)$, Lemma 1.1 gives $C(P_j,\Lambda)\le2/(1-\rho)$, so no
+single-scale component can concentrate on the holes. But I have neither a proof of (ML) nor a counterexample. **Verdict: INCONCLUSIVE.** Proved here:
+Proposition 3.1 (the claim when $nL\rho\le1/(4e)$), Proposition 3.2 with the admissible families, the lower bound $\log C\ge2/(3\pi e^3\mu)$, and the
+reduction Z3 $\Leftrightarrow$ (ML). Missing: the lattice version of Proposition 1.3 (items (α), (β)).
+
+---
+
 ## 4. Z4 (lower bound on arcs for Sidon spectra) — VALID
 
 Let $p\ge3$ be prime, $r_k=k^2\bmod p\in[0,p-1]$, $a_k=2pk+r_k$ ($0\le k<p$), $S_p=\{a_k\}$ (distinct: $a_k\in[2pk,2pk+p-1]$).
@@ -252,7 +354,7 @@ $(p-1)!\ge((p-1)/e)^{p-1}$, so $|f(x)|\le e^{-(p-1)}\sum_k|c_k|\le e^{-(p-1)}\sq
 $\int_{J_p}|f|^2\le\mu(J_p)\,p\,e^{-2(p-1)}\|f\|_2^2$ and
 $$C(J_p,S_p)\ge\frac{e^{2p-2}}{p\,\mu(J_p)}=\frac{e^{2p-2}\cdot3\pi e^2p}{2p}=\frac{3\pi}2e^{2p}.\qquad\square$$
 Consequence: $\log C(J_p,S_p)\ge2p=\frac4{3\pi e^2}\mu(J_p)^{-1}$ with $\mu(J_p)\to0$, so for $\beta<1$ no $B$ works even for $R=1$ and arcs:
-$\beta^*\ge\beta^*_{1,\rm arc}\ge1$. (Numerically the true $C(J_p,S_p)$ is much larger; see §8.)
+$\beta^*\ge\beta^*_{1,\rm arc}\ge1$. (Numerically the true $C(J_p,S_p)$ is much larger; see §7.)
 
 ---
 
@@ -303,3 +405,21 @@ $P=2^{3+\alpha}$, and $d(\mu_k)F(\mu_k)\le P\,d(\mu_k)F(\mu_{k+1})\le P\int_{\mu
 $$\psi(\mu)\le\frac{PAR^{1+\alpha}}c\int_\mu^1F(x)dx+\log\frac2{\mu_*}\le\frac{PAR^{1+\alpha}}{c(1+\alpha)}\mu^{-1-\alpha}\log\frac{AR}\mu+\log\frac2{\mu_*}.$$
 Hence for every $\beta>1+\alpha$ some $B=B(R,\beta)$ gives $C(E,\Lambda)\le\exp(B\mu(E)^{-\beta})$: $\beta^*\le1+\alpha$. $\square$
 (Sanity check: N93's step has $\alpha=1$, $c=1/32$ and gives $\beta^*\le2$.)
+
+---
+
+## 7. Numerics (evidence only)
+
+`code_blind/check_blind.py` is single-threaded and runs in about 1 s. It uses mpmath with 80–120 digits for the ill-conditioned Gram matrices
+$\langle T_Je_b,e_a\rangle=\sin(\pi(a-b)\mu)/(\pi(a-b))$. Its output is in `code_blind/output.txt`.
+
+- **Z4** ($|J_p|=2/(3\pi e^2p)$). For $p=3,5,7,11,13$: $\log C(J_p,S_p)=15.40,\ 27.89,\ 40.71,\ 65.85,\ 78.13$, against the claimed lower bound
+  $\log(\frac{3\pi}2e^{2p})=7.55,\ 11.55,\ 15.55,\ 23.55,\ 27.55$. The moment-vanishing test vector of §4 alone gives
+  $\log(1/\text{Rayleigh quotient})=14.60,\ 24.95,\ 35.39,\ 55.50,\ 65.19$, which is above the bound in every case.
+- **Z5** ($\mu=1/(12\pi ep)$). For $p=3,5,7,11,13,17,19,23,29,31$ the number of eigenvalues $\le\mu/4$ is $2,4,6,10,12,15,17,21,27,29$ (that is,
+  $p-1$ or $p-2$), against the claimed $\lceil p/2\rceil$.
+- **Z3** (exact grid model). Parameters: $n=8$, $\rho=1/9$, $Q=1152$, $L=2$, $M=8$, $d_1=1/64$, grid unit $u=d_L/18$, $\mu=0.098765$ (matching
+  the formula). The ratio $\mu(E_t)/\mu$ is $0.4995$ at $t=u$, exactly $0$ at $t=2u=t^*$ (Proposition 3.2), $0.37$ at $3u$, $0.12$ at $5u$ and $0.87$ at $9u$.
+  For lattice shifts $t=jd_2$ it is $0.99, 0.93, 0.86, 0.84, 0.68$ at $j=1, 8, 16, 18, 36$; §3.3(ii) guarantees $\ge\frac12$ for $j\le56$, and the
+  value at $j=72$ is $0.38$. In the regime of Proposition 3.1 ($\rho=1/192$, $nL\rho=0.083\le1/(4e)$, $\mu=0.495$), the minimum of the ratio over
+  13 shifts in $(0,\mu/(4n))$ is $0.70\ge\frac12$.
