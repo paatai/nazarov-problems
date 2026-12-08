@@ -447,3 +447,40 @@ Optional and pre-existing (not introduced by revision 1, and not affecting the v
   names as in Section 7.
 - In this round I wrote only this section. No git write command was run, the other paper audit was not read, and
   third-party sources stayed in /tmp.
+
+---------------------------------------------------------------------------------------------------------------------------
+
+## Confirmation of revision 2
+
+**Verdict: PASS.** (2026-12-08.)
+
+- **Diff.** I ran `git diff f95166f -- paper/wat-conjecture/main.tex`. Commit f95166f holds revision 1 (`main.tex` md5
+  6513adb26ac2bb355ad99d88e55bae03).
+  - The diff changes one line, l. 312, in the proof of Lemma 5.2.
+  - A character-level comparison shows exactly three insertions: `, since $\eps\pi/\alpha<\pi/2$,` after "and", and
+    `\cup\{-i\}` after each of the two occurrences of `minus $[0,\infty)$`.
+  - Together they are my two clause replacements from the re-review of revision 1, verbatim.
+  - Nothing else changed. The line count is the same, and all cross-reference labels keep their numbers and pages.
+- **Argument.**
+  - On the rest of the sector (\(-\varepsilon<\arg w<0\) or \(\alpha\le\arg w<\alpha+\varepsilon\)) the power map takes
+    arguments in \((-\varepsilon\pi/\alpha,0)\cup[\pi,\pi+\varepsilon\pi/\alpha)\).
+  - That set lies in the closed lower half-plane and misses \([0,\infty)\). Since \(\varepsilon<\alpha/2\) gives
+    \(\varepsilon\pi/\alpha<\pi/2\), it also misses the ray through \(-i\). So the first amended clause holds, for the
+    reason stated.
+  - The Cayley map \(C(s)=(s-i)/(s+i)\) is finite off \(-i\). It sends the open lower half-plane minus \(-i\) outside the
+    closed disc, and \((-\infty,0)\) onto the open arc \(\mathbb T\setminus\overline I\). So the second clause holds.
+  - "h is holomorphic and injective on W" is now fully justified.
+  - A sampling check (200000 random choices of α, ε and points) agrees.
+- **Build.** pdflatex was run three times on a /tmp copy of `main.tex`:
+  - there are no errors, warnings, undefined references or overfull boxes;
+  - the PDF has 12 pages, and its Author field is exactly "Curated by Paata Ivanisvili";
+  - the only box messages are the three pre-existing underfull boxes in the bibliography (badness 1117, 2035 and 1242);
+  - the amended clauses render correctly.
+- **Reproducibility.** The text of the rebuilt PDF equals that of the committed `main.pdf`. A rebuild with the timestamp
+  pinned to the committed file's creation date reproduces `main.pdf` byte for byte.
+- **md5 values.** `main.tex` cca3860f5ae7031871596cc5811f6983 and `main.pdf` 899052b98d2a2cdb37ce8d7ff8375924 match the
+  revision-2 values in `STATUS.md` (Status section) and in `REVISIONS.md`.
+  - Bookkeeping only, not a paper issue: the header entry of `STATUS.md` ("Paper: ... revision 1", lines 17–18) still lists
+    the revision-1 values. It is correctly labelled, but it could be updated to revision 2.
+- **Hygiene.** This section names no company, product or AI lab. I wrote only this section, and ran only read-only git
+  commands (`git diff`, `git show`).

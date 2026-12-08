@@ -327,3 +327,34 @@ Notes on the four items that are not verbatim:
 - The acknowledgment block is unchanged from the audited version.
 - A search of the 15 changed lines for a list of company, product and AI-lab names found nothing.
 - My optional suggestions O-2, O-4 and O-5 were not taken. That is acceptable: none of them was required.
+
+## Confirmation of revision 2
+
+**VERDICT: PASS** (paper auditor 1, 2026-12-08). The paper was not edited, and `AUDIT_paper_2.md` was not read.
+
+- **Changes.** `git diff f95166f -- paper/wat-conjecture/main.tex` shows a single changed line, l. 312 in the proof of
+  Lemma 5.2, with exactly the three edits listed in `REVISIONS.md`:
+  - "and" became "and, since $\eps\pi/\alpha<\pi/2$,";
+  - "$[0,\infty)$" became "$[0,\infty)\cup\{-i\}$", at both places.
+
+  Nothing else changed. The rendered text differs from revision 1 only in this paragraph, and all labels and page numbers
+  are as in revision 1.
+- **The amended argument is correct.**
+  - The rest of the sector is {−ε < arg w < 0} ∪ {α ≤ arg w < α + ε}. On it, the power map gives arguments in
+    (−επ/α, 0) ∪ [π, π + επ/α).
+  - Since ε < α/2, επ/α < π/2, so no image point has argument −π/2 or 3π/2. The image therefore avoids the negative imaginary
+    axis, in particular the pole −i of C(s) = (s − i)/(s + i), and it lies in the closed lower half-plane minus [0, ∞).
+  - On that set minus {−i}, C is holomorphic. It satisfies |C(s)| > 1 where Im s < 0, and it maps (−∞, 0) onto the open
+    upper semicircle, which is disjoint from I = C((0, ∞)), the open lower semicircle.
+  - So h is finite-valued, holomorphic and injective on W, as stated. Revision 1 left in −i, where C has a pole; the new
+    wording removes that gap.
+- **Build.** I ran three pdflatex passes on a /tmp copy of `main.tex` (md5 cca3860f5ae7031871596cc5811f6983):
+  - exit 0 and 12 pages;
+  - zero warnings, zero undefined references and zero overfull boxes;
+  - only the three pre-existing underfull boxes in bibliography entries (badness 1117, 2035, 1242).
+
+  The text of my PDF is identical to that of the committed `main.pdf`.
+- **Records.** The revision-2 md5 values in `STATUS.md` (section "Status") and in `REVISIONS.md` are `main.tex`
+  cca3860f5ae7031871596cc5811f6983 and `main.pdf` 899052b98d2a2cdb37ce8d7ff8375924. Both match the files. One non-blocking
+  point remains: the "Paper:" item near the top of `STATUS.md` still says "revision 1" and gives the revision-1 md5 values, so
+  it should be updated to revision 2.

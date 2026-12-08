@@ -14,7 +14,7 @@
     only the identity) has a negative answer for the rotations ωz with ω ≠ 1. The paper says this in §1.1, and that rotations are
     the only exceptions.
   - No rate of decay is claimed in general. Rates are listed as open (§9).
-- Paper: `main.tex` / `main.pdf`, **revision 1, 12 pp.**, titled "The WAT conjecture for composition operators".
+- Paper: `main.tex` / `main.pdf`, **revision 2, 12 pp.**, titled "The WAT conjecture for composition operators" (md5 as in "Status").
   - `main.tex` md5 6513adb26ac2bb355ad99d88e55bae03, `main.pdf` md5 24e420ded2d86535b487fb813b14fa59.
   - The audited original was `main.tex` md5 c045b9bd289e06dec322ae5cc7604024 and `main.pdf` md5
     d29c7ab1d52c2e3bf102b13ecca8d554. The changes are listed fix by fix in `REVISIONS.md`.
