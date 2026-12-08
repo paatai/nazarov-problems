@@ -331,8 +331,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - flotation-homothety (P144-Q1 / N123): constructor A done (07:18 PT; unaudited): no counterexample; Theorem 9 — C² limits (C²_+) of symmetric solutions
   with D → 1/2 are ellipses, so the continuation route fails (obstruction k(x) = k(x*), k(x)k(x*) = c^{−4}); gap: Lemma L* (local rigidity uniform in D).
   Hostile (bc-44fc5471…), blind (bc-df539bbb…): running.
-- factory-moments (P047-Q2 / N186): note + constructor A (bc-f0b00e37…): Besov-type sufficient (and necessary) conditions for finite α-th moments of the
-  number of tosses (builds on N185).
+- factory-moments (P047-Q2 / N186): constructor A done (07:37 PT; unaudited): (B_α) ⇒ (U_α) (Thm A, modest); separated bumps in (U_α) with E_k ≍ k^{−2α}
+  (Thm B: (B_α) not necessary); cusp ∉ (U_α) for 0 < α < 1 (Prop. C) ⇒ no characterisation by (E_k) alone. Hostile (bc-9d4779be…), blind (bc-f48238bb…): running.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

@@ -56,8 +56,10 @@ Mat. return 403 to scripts.
   Theorem 2.1 they apply Fatou to ∫_I∫(2r)^{-1}(η*σ_λ)[B_r(x)] d(η*σ_λ)(x) dλ. So the paper's pointers "transversality
   method of [PSo]" and "the device of [PSo, §2], where the natural measure is restricted to a deep cylinder" are accurate,
   and "routine" is the right word. **But the paper never says what [PSo] proves**, and in particular that [PSo, Theorem
-  1.1(a)] already gives dim_H(C_a+C_b) = d_a+d_b for every a and a.e. b with d_a+d_b < 1. Theorem A is the packing-measure
-  strengthening of exactly that statement. This is a credit omission (Fix 1 below).
+  1.1(a)] already gives dim_H(C_a+C_b) = d_a+d_b for every a and a.e. b with d_a+d_b < 1 (their words: "Theorem 1.1(a)
+  says that in this region for a.e. point on each horizontal line, (and so by symmetry, every vertical line),
+  dim_H(K_γ+K_λ) = dim_H K_γ + dim_H K_λ"). Theorem A is the packing-measure analogue of exactly that statement (not a
+  strengthening: P^s > 0 does not imply dim_H ≥ s). This is a credit omission (Fix 1 below).
 - **[PSS] (Peres–Simon–Solomyak 2000).** Published abstract: self-similar sets of zero Hausdorff and positive finite packing
   measure, e.g. sums Σ a_n4^{-n}, a_n ∈ {0,1,u}, for a.e. u ∈ [3,6]; "the Hausdorff measure result [is established] using
   special properties of self-similar sets, but the result on packing measure is obtained from a general complement to

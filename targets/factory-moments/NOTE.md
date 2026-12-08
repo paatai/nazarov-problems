@@ -122,22 +122,30 @@ For $\alpha>0$ and continuous $f:[0,1]\to(0,1)$:
 
 ## 6. Claims ledger
 All [proved] items are written by constructor A in `constructor_A.md`; none is audited or blind-reconstructed yet.
-- FM1 (S1) **Theorem A**: (B$_\alpha$) ⇒ (U$_\alpha$) in HNP's model, with $\sup_p\P_p(N>n)\le C\sum_{m\in\mathcal L,\,m\ge n/2}\varepsilon_m(f)+2^{1-n}$
-  ($\varepsilon_m$ = a weighted local approximation number, bounded by best-approximation errors) — [proved, pending audit]
-  constructor_A.md §2–3. Novelty: weak (in Taylor's convention it follows from his Prop. 3.3 mechanism with summable budgets);
+- FM1 (S1) **Theorem A**: (B$_\alpha$) ⇒ (U$_\alpha$) in HNP's model, with $\sup_p\P_p(N>n)\le C\sum_{m\in\mathcal L,\,m>n/2}\varepsilon_m(f)+2^{1-n}$
+  ($\varepsilon_m$ = a weighted local approximation number, bounded by best-approximation errors in Lemma A1) — [proved, pending
+  audit] constructor_A.md §2. Novelty: weak (in Taylor's convention it follows from his Prop. 3.3 mechanism with summable budgets);
   the HNP-model statement and the sandwich proof appear new.
 - FM2 (S2) **Theorem B**: for every $\alpha>0$ there is $f:[0,1]\to(0,1)$ (a series of separated smooth bumps of width
   $w_j=2^{-j}$ and height $\varepsilon w_j^{2\alpha}$) with (U$_\alpha$), but $E_k(f)\ge ck^{-2\alpha}$ for all $k$; hence
   $\sum k^{2\alpha-1}E_k(f)=\infty$. **The "only if" half of (S$_\alpha$) is false.** — [proved, pending audit]
-  constructor_A.md §4 (localized-barrier sandwiches, Lemma 4.3; Stechkin-type lower bound, Lemma 4.6).
+  constructor_A.md §4 (localized one-bump sandwich, Lemma B1; Stechkin-type lower bound, Theorem B(b)).
 - FM3 (S3) **Proposition C** ($0<\alpha<1$): $f_0=\frac12+c|x-\frac12|^{2\alpha}$ has $E_k(f_0)\asymp k^{-2\alpha}$ and fails
   (U$_\alpha$) (indeed every factory with $\sup_p\P_p(N>n)=O(n^{-\alpha})$ has $\mathbf E_{1/2}N^\alpha=\infty$); with FM2 (whose $f$ also has
   $E_k\asymp k^{-2\alpha}$), **(U$_\alpha$) is not determined by $(E_k(f))_k$** — [proved, pending audit] constructor_A.md §5
   (uses HNP Result 11 = Lorentz 1963 Thm 3).
-- FM4 Weighted Bernstein bound $|Q^{(s)}(u)|\le C_s\|Q\|\Delta_{d^2}(u)^{-s}$ for $Q\in\Pi_d$ — [proved] constructor_A.md Lemma 2.1
+- FM4 Weighted Bernstein bound $|Q^{(s)}(u)|\le C'_s\|Q\|\Delta_{d^2}(u)^{-s}$ for $Q\in\Pi_d$ — [proved] constructor_A.md Lemma 0.1
   (from Bernstein's inequality on intervals and Markov's inequality).
-- FM5 Conjecture D (S4): (U$_\alpha$) ⟺ a uniformly-local (sup-outside) Besov condition — [conjectural]; evidence FM1–FM3;
-  smallest missing lemmas listed in constructor_A.md §7.
-- FM6 Prop. C for $\alpha\ge1$ (cusp $|x-\frac12|^{2\alpha}$, $2\alpha\notin2\mathbb N$, fails (U$_\alpha$)) — [to prove]; the
-  argument of FM3 only sees second differences; a $\sqrt{\log n}$-lossy localization gives it for $\alpha\le1$ only.
-- FM7 Barrier inequalities of Lemma 4.3 for explicit parameters — [numerical] constructor_A.md §8, `code_A/`.
+- FM5 Conjecture D (S4): (U$_\alpha$) ⟺ (L$_\alpha$): $\sup_p\sum_\ell2^{\ell\alpha}e_{2^\ell}(f;p)<\infty$, where $e_n(f;p)$ is the local
+  polynomial approximation error at $p$ at scale $\Delta_n(p)$ with polynomial weight — [conjectural]. Proved facts: (B$_\alpha$) ⇒
+  (L$_\alpha$); Theorem B's $f$ satisfies (L$_\alpha$); cusps fail it (constructor_A.md §7). Caution: our barrier pays
+  $(w/\delta)^\alpha$ where (L$_\alpha$) charges $(w/\delta)^{2\alpha}$, so a log-type correction is possible. Missing lemmas D1
+  (localized consistent barrier) and D2 (localized inverse inequality), constructor_A.md §7.
+- FM6 Prop. C for $\alpha\ge1$ (cusp $|x-\frac12|^{2\alpha}$, $2\alpha\notin2\mathbb N$, fails (U$_\alpha$)) — [open]. The FM3 argument
+  needs the sign pattern of the second difference and the growth $\sum_i2^{i(1-\alpha)}$. The route via $\sqrt{\log n}$-localization
+  of Bernstein-positive polynomials is [failed]: it loses $e^{C\sqrt{\log n}}$, fatal at the borderline (constructor_A.md §5 Rem. 1).
+- FM7 Barrier inequalities of Lemma B1 for explicit parameters — [numerical] constructor_A.md §8, `code_A/check_B1.py`.
+- FM8 Summable form of Taylor's necessity: $\sum_mm^{\alpha-1}\sup_p\P_p(N>m)<\infty$ for some factory ⇒ (B$_\alpha$) — [open]; the
+  converse is Theorem A. If true, Theorem B says exactly that $\sup_p$ and $\sum_n$ cannot be interchanged.
+- FM9 (P$_\alpha$): Hölder $C^\beta$ gives finite moments at $p\in\{0,1\}$ for $\beta>\alpha$ and at all $p$ for $\beta>2\alpha$ (HNP Thm 8 /
+  [BF] Thm 1.1) — [proved, by citation]; whether the cusp $f_0$ is in (P$_\alpha$) — [open].

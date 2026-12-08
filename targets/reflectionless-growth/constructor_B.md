@@ -6,7 +6,8 @@ Mechanism of this file: Constructor A's cut-off virial identity (constructor_A.m
 *selected* transition set (random/pigeonholed cut), plus an elementary "cut lemma" on radial
 cut energies of finite measures, valid for s < 2.
 
-Status: WORK IN PROGRESS (saved incrementally). All claims audit pending.
+Status: complete draft, all claims audit pending. Section numbers below refer to this file unless
+"A" (= constructor_A.md) is said.
 
 ## 0. Summary
 
@@ -20,9 +21,16 @@ Status: WORK IN PROGRESS (saved incrementally). All claims audit pending.
 | 5.1 | **(P'_{a₀}) for s ∈ (1,2)**: limsup µ(B(0,R))/R^{a₀} > 0, a₀ = a₀(s) > 0 | [proved] (4.1 + A's Thm 8.1) |
 | 6.1 | Stall bound: in the light case the density jump occurs before radius λρΛ/D(p,ρ) | [proved] |
 | 6.2 | **(P_{a₁}) and (U) for s ∈ (1,2)**: µ(B̄(p,R)) ≥ (D(p,ρ₀)/(λΛ))^{a₁}(R/ρ₀)^{a₁}µ(B̄(p,ρ₀)) for all R ≥ ρ₀, a₁ = a₀/(1+s−a₀) | [proved] |
+| 7.1 | s = 2 cut lemma for Λ-nice ν, constant ≍ log(ΛL²/m) (log necessary) | [proved] |
+| 7.2 | LAL at s = 2 with threshold η₂(D) ≍ (1+log₂(Λ/D))^{−1/2} | [proved] |
+| 7.3 | s = 2: µ(B̄(p,R)) ≥ M₀ exp(κ[√(B+ln(R/ρ₀)−ln(λΛ/D₀)) − √B]) for R ≥ ρ₀λΛ/D₀, i.e. growth ≥ exp(c√log R); no power | [proved] |
+| 7.4 | s > 2 cut lemma for Λ-nice ν with bound ≍ m^{s/(s−1)}Λ^{(s−2)/(s−1)}L^{−s/(s−1)} (sharp) | [proved] |
+| 7.5 | s > 2: LAL with threshold c₂(D/Λ)^{(s−2)/s} (improves A's Cor. 7.2), gives no growth | [proved]; growth [failed] |
+| 11 | Uniform Cut Energy Lemma (UCE) for reflectionless µ, s ≥ 2 ⇒ (P_a), (U) for all s ∈ (1,d−1) | missing lemma (open) |
 
 For d = 3 the range s ∈ (1,2) is the whole range (1,d−1) of the question. The exponents are tiny
-(a₀ ≈ 10^{−4}·…, see §5) and far from JN's s/2 + ε. The case s ∈ [2,d−1) is not closed (§7).
+(a₀(1.5) ≈ 1.5·10^{−4}, a₁(1.5) ≈ 6·10^{−5}, §5, §9) and far from JN's s/2 + ε. The case s ∈ [2,d−1) is
+not closed (§7, §11).
 
 ## 1. Setting, conventions, the identity used
 
@@ -285,3 +293,216 @@ R > 2|p|. (U): apply Theorem 6.2 with p = 0, ρ₀ = 1: M₀ = D₀ = µ(B̄(0,1
 
 Numerical size (code_B/constants.py): for s = 1.5, λ = 1344, η₀ ≈ 1.0·10^{−3}, a₀ ≈ 1.5·10^{−4},
 a₁ ≈ 6·10^{−5}. The method gives no exponent close to s/2 (§8).
+
+## 7. The case s ≥ 2
+
+### 7.1 What breaks
+
+In the proof of Theorem 4.1, s < 2 is used twice: in Proposition 3.1(ii) (first part of (1.2),
+u^{1−s}min(1,u/g) ≤ g^{1−s}, true for s ≤ 2) and in the cut lemma (convergence of Σ_k 2^{−kβ/2},
+β = 1−s/2). The first use is inessential: for every s ≥ 1, since |ψ_x−ψ_y| = |G|^{−1}∫_G 1{sep_t}dt
+and |x−y|^{1−s} ≤ L|x−y|^{−s} for |x−y| < L,
+
+  ¼∬_{A²}|x−y|^{1−s}|ψ_x−ψ_y| ≤ ¼|G|^{−1}∫_G [2L·Y_ν(t) + L^{1−s}m_A²] dt ≤ ρY* + ¼(2ρ)^{1−s}η²M²   (7.1)
+
+(L = 2ρ). So for all s ≥ 1 Proposition 3.1(ii) holds in the form
+|cross term| ≤ ρ^{1−s}M²(7/2)η + ¼(2ρ)^{1−s}η²M² + 7ρY*  [proved]. Everything reduces to the cut
+energy Y*. The second use is essential: by Remark 2(c), for s > 2 the cut energy of a light annulus
+can be large at every radius, and for s = 2 it can be logarithmically large.
+
+### 7.2 s = 2: a logarithmic cut lemma and growth faster than every power of log R
+
+**Lemma 7.1 (cut lemma, s = 2) [proved].** Let s = 2, ν a finite measure with ν(B(x,r)) ≤ Λr² for all
+balls, m := ν(R^d) > 0, p ∈ R^d, T₁ < T₂, L := T₂−T₁, K := max(1, ⌈log₂(ΛL²/m)⌉) and
+A₂ := 256 + 12800K. Then |{t ∈ [T₁,T₂] : Y_ν(t) > A₂m²L^{−2}}| ≤ L/2.
+
+*Proof.* Notation of Lemma 2.1. Refining (2.1) with niceness (pairs with |x−y| < δ_k, x ∈ S_k(t),
+have ν×ν-measure ≤ ∫_{S_k(t)}ν(B(x,δ_k))dν ≤ Λδ_k²ν(S_k(t))):
+  Y(t) ≤ m²L^{−2} + H(t) + T(t),  H := 4Σ_{k<K}δ_k^{−2}ν(S_k(t))²,  T := 4ΛΣ_{k≥K}ν(S_k(t)).
+Since 2^K ≥ ΛL²/m, δ_K ≤ m/(ΛL) and ∫T dt = 4ΛΣ_{k≥K}2δ_km = 16Λδ_Km ≤ 16m²/L, so by Chebyshev
+|{T > A₂m²L^{−2}/4}| ≤ 64L/A₂ ≤ L/4. If Y(t) > A₂m²L^{−2} and T(t) ≤ A₂m²L^{−2}/4, then
+H(t) > A₂m²L^{−2}/2 (A₂ ≥ 4), so some k = k(t) < K has ν(S_k(t)) > (A₂/(8K))^{1/2}mL^{−1}δ_k. The
+intervals I_t := (t−δ_{k(t)}, t+δ_{k(t)}) have length ≤ 2L; by the Vitali covering lemma there are
+disjoint I_{t_j} with ⋃_t I_t ⊂ ⋃_j 5I_{t_j}. The shells {z : r_z ∈ I_{t_j}} are disjoint, so
+m ≥ Σ_j ν(S_{k(t_j)}(t_j)) > (A₂/(8K))^{1/2}mL^{−1}Σ_jδ_{k(t_j)}, while the set of such t has outer
+measure ≤ 10Σ_jδ_{k(t_j)} < 10L(8K/A₂)^{1/2} ≤ L/4 because A₂ ≥ 12800K. ∎
+
+(The logarithm is necessary: a radial segment of linear density σ, thickened to width ≈ σ/Λ,
+has Y ≈ σ²log(ΛL/σ) at every interior radius; numerically, code_B/cut_lemma_check.py, the
+normalised median for s = 2 chains of N atoms grows like log N: 2.7, 4.1, 5.4, 6.8 for
+N = 16, 64, 256, 1024 [numerical].)
+
+**Theorem 7.2 (LAL at s = 2 with a logarithmic threshold) [proved].** Let s = 2, µ Λ-nice
+reflectionless for R², p ∈ R^d, ρ > 0, λ ≥ 16, M := µ(B̄(p,ρ)) > 0, D := D(p,ρ), ℓ := 1 + log₂(Λ/D)
+(≥ 1), and
+  η₂(D) := 10^{−4} ℓ^{−1/2}.
+If µ(B̄(p,λρ/2)∖B̄(p,ρ)) ≤ η₂(D)M, then I_>(p,λρ/2) ≥ D/(256ρ) and D ≤ (1536/λ)S(p,λρ/2).
+
+*Proof.* Proposition 3.1 holds for s = 2. Let m_A := µ(A) and η_a := m_A/M ≤ η₂(D) (the actual
+ratio). If m_A = 0 all A²-terms vanish. Otherwise apply Lemma 7.1 to ν = µ|_A, L = 2ρ: it gives
+G with |G| ≥ ρ and Y* ≤ A₂m_A²/(4ρ²), where K is computed from ΛL²/m_A = 4Λ/(η_aD). As ⌈x⌉ ≤ x+1,
+  K ≤ 1 + log₂(4Λ/(η_aD)) = 2 + ℓ + log₂(1/η_a),   A₂ ≤ 256 + 12800(2 + ℓ + log₂(1/η_a)).
+Proposition 3.1(ii) gives |cross| ≤ (M²/ρ)[(7/2)η_a + ¼η_a² + (3/2)A₂η_a²]. The function
+η ↦ η²(a + b log₂(1/η)) (a, b ≥ 0) is increasing on (0, 0.6) (derivative
+η(2a + 2b log₂(1/η) − b/ln 2) > 0 there), and η_a ≤ η₂(D) ≤ 10^{−4}; hence
+  (3/2)A₂η_a² ≤ (3/2)η₂²[256 + 12800(2 + ℓ + log₂(1/η₂))].
+Since log₂(1/η₂) = log₂(10⁴) + ½log₂ℓ ≤ 13.3 + ½ℓ, we get 2 + ℓ + log₂(1/η₂) ≤ 16.8ℓ and
+(3/2)A₂η_a² ≤ (3/2)·10^{−8}ℓ^{−1}(256 + 215040ℓ) ≤ 3.3·10^{−3}. With (7/2)η_a + ¼η_a² ≤ 4·10^{−4},
+|cross| ≤ 4·10^{−3}M²/ρ ≤ M²/(8ρ) = ¼(2ρ)^{−1}M². So the left side of (1.1) is ≥ 2^{−3}ρ^{−1}M², and
+Proposition 3.1(iii) (1+16η_a ≤ 2) gives 2^{−3}ρ^{−1}M² ≤ 2^5ρ²M·I_>(p,λρ/2), i.e.
+I_>(p,λρ/2) ≥ M/(256ρ³) = D/(256ρ). With (M2), D ≤ 2·3·256·S(p,λρ/2)/λ = 1536S(p,λρ/2)/λ. ∎
+
+**Theorem 7.3 (s = 2: growth faster than every power of log R) [proved].** Let s = 2, µ ≠ 0 Λ-nice
+reflectionless for R², p ∈ R^d, ρ₀ > 0, M₀ := µ(B̄(p,ρ₀)) > 0, D₀ := D(p,ρ₀), λ := 4096,
+B := 1 + log₂(Λ/D₀), κ := 10^{−4}/(3 ln 2048). Then for all R ≥ ρ₀,
+
+  µ(B̄(p,R)) ≥ M₀ exp( κ[ (B + max(0, ln(R/ρ₀) − ln(λΛ/D₀)))^{1/2} − B^{1/2} ] ).
+
+In particular µ(B̄(p,R)) ≥ exp(c√(ln R)) for all large R (any c < κ); no power is obtained.
+
+*Proof.* One move. For ρ with M := µ(B̄(p,ρ)) > 0, D := D(p,ρ): if the annulus
+B̄(p,λρ/2)∖B̄(p,ρ) carries mass > η₂(D)M, put t := λρ/2; then µ(B̄(p,t)) > (1+η₂(D))M. Otherwise
+Theorem 7.2 gives I_>(p,λρ/2) ≥ D/(256ρ), and the proof of Lemma 6.1 (with s = 2, c₁ = 1/256,
+(3s+4)/c₁ = 2560 < λ) gives τ ∈ [λρ/2, λρΛ/D] with D(p,τ) > D, i.e. µ(B̄(p,τ)) > (τ/ρ)²M.
+Iterate from t₀ := ρ₀; put u_i := ln(t_i/ρ₀) and v_i := ln(M_i/M₀), M_i := µ(B̄(p,t_i)) ≥ M₀. Since
+D(p,t_i) ≥ M₀t_i^{−2} = D₀e^{−2u_i}, 1 + log₂(Λ/D(p,t_i)) ≤ B + 3u_i, so η₂(D(p,t_i)) ≥ 10^{−4}(B+3u_i)^{−1/2}.
+Heavy move: u_{i+1} = u_i + ln 2048 and v_{i+1} ≥ v_i + ln(1+η₂) ≥ v_i + ½·10^{−4}(B+3u_i)^{−1/2}.
+Light move: u_{i+1} = u_i + Δ with Δ ≥ ln 2048, and v_{i+1} ≥ v_i + 2Δ. Let φ(u) := κ(B+3u)^{1/2}
+(concave, φ'(u) = (3κ/2)(B+3u)^{−1/2} ≤ 3κ/2). By induction v_i ≥ φ(u_i) − φ(0): a heavy move raises
+φ by ≤ ln2048·φ'(u_i) = ½·10^{−4}(B+3u_i)^{−1/2}, a light move by ≤ Δ·3κ/2 ≤ 2Δ. Stall control
+(Lemma 6.1): t_{i+1} ≤ λΛt_i/D(p,t_i) ≤ (λΛ/D₀)t_i³/ρ₀², i.e. u_{i+1} ≤ 3u_i + ln(λΛ/D₀). For R ≥ ρ₀
+choose i with t_i ≤ R < t_{i+1}; then 3u_i ≥ ln(R/ρ₀) − ln(λΛ/D₀), and µ(B̄(p,R)) ≥ M_i ≥ M₀e^{φ(u_i)−φ(0)}. ∎
+
+### 7.3 s > 2: what the method gives
+
+**Lemma 7.4 (cut lemma, s > 2, Λ-nice) [proved].** Let s > 2, γ := s/2 − 1, ν a finite measure with
+ν(B(x,r)) ≤ Λr^s, 0 < m := ν(R^d) ≤ ΛL^s, δ_* := (m/(ΛL))^{1/(s−1)} (≤ L), and
+A'_s := max{2^{s+6}, 2^{2s+5}(1−2^{−γ})^{−1}(1−2^{−γ/2})^{−2}}. Then
+
+  |{t ∈ [T₁,T₂] : Y_ν(t) > A'_s m^{s/(s−1)}Λ^{(s−2)/(s−1)}L^{−s/(s−1)}}| ≤ L/2.
+
+*Proof.* Put y := A'_s m²δ_*^{2−s}L^{−2}. From Λδ_*^{s−1} = m/L: m²δ_*^{2−s}L^{−2} =
+m^{s/(s−1)}Λ^{(s−2)/(s−1)}L^{−s/(s−1)} and Λδ_*m/L = m²δ_*^{2−s}L^{−2}; also m²L^{−s} ≤ y/A'_s (δ_* ≤ L).
+Let K ≥ 0 with δ_K = 2^{−K}L ∈ (δ_*/2, δ_*]. As in Lemma 7.1, Y ≤ m²L^{−s} + H + T with
+H := 2^sΣ_{k<K}δ_k^{−s}ν(S_k)², T := 2^sΛΣ_{k≥K}ν(S_k), and ∫T dt = 2^{s+2}Λδ_Km ≤ 2^{s+2}yL/A'_s, so
+|{T > y/4}| ≤ 2^{s+4}L/A'_s ≤ L/4. If Y(t) > y and T(t) ≤ y/4 then H(t) > y/2, so some k < K has
+2^sδ_k^{−s}ν(S_k(t))² > c_ky/2, c_k := (1−2^{−γ})2^{−γ(K−1−k)} (Σ_{k<K}c_k ≤ 1). By Chebyshev that set of t
+has measure ≤ 2δ_km(2^{−s−1}c_ky)^{−1/2}δ_k^{−s/2}; with δ_k = δ_K2^{K−k} this is
+≤ 2^{(s+3)/2}(1−2^{−γ})^{−1/2}my^{−1/2}δ_K^{−γ}2^{−γ(K−k)/2}. Summing over k < K and using
+δ_K^{−γ} ≤ 2^γδ_*^{−γ} and my^{−1/2}δ_*^{−γ} = LA'_s^{−1/2}, the total is
+≤ 2^{s+1/2}(1−2^{−γ})^{−1/2}(1−2^{−γ/2})^{−1}LA'_s^{−1/2} ≤ L/4. ∎
+
+The radial chain of n Λ-dense balls (Remark 2(c)) shows that the exponents in Lemma 7.4 are sharp.
+
+**Theorem 7.5 (D-dependent LAL for s > 2) [proved].** Let s > 2, µ Λ-nice reflectionless for R^s,
+λ ≥ 16, M = µ(B̄(p,ρ)) > 0, D = D(p,ρ). There is c₂(s) > 0 such that if
+µ(B̄(p,λρ/2)∖B̄(p,ρ)) ≤ c₂(s)(D/Λ)^{(s−2)/s}M, then I_>(p,λρ/2) ≥ c₁D/ρ and D ≤ (C_*/λ)S(p,λρ/2).
+
+*Proof.* Proposition 3.1 with (7.1): |cross| ≤ ρ^{1−s}M²[(7/2)η + ¼2^{1−s}η²] + 7ρY*. Lemma 7.4 for
+ν = µ|_A, L = 2ρ (m_A ≤ ηM ≤ Λρ^s ≤ ΛL^s; its bound is increasing in m_A) gives G with |G| ≥ ρ and
+7ρY* ≤ 7A'_s2^{−s/(s−1)}η^{s/(s−1)}(Λ/D)^{(s−2)/(s−1)}ρ^{1−s}M². For η ≤ c₂(D/Λ)^{(s−2)/s},
+η^{s/(s−1)}(Λ/D)^{(s−2)/(s−1)} ≤ c₂^{s/(s−1)}; choose c₂ so that each of the three terms is
+≤ (1/12)(2ρ)^{1−s}M², and conclude as in Theorem 4.1. ∎
+
+This improves constructor_A.md Cor. 7.2 (threshold c(ρ/ρ₂)(D/Λ)) to c(D/Λ)^{(s−2)/s}, but gives no
+growth [failed]: in the iteration of §5 a heavy step only multiplies the mass by
+1 + c₂(D(p,t_i)/Λ)^{(s−2)/s}, and if µ(B̄(p,t)) ≲ t^a with a < s these factors have a convergent product.
+
+### 7.4 The obstruction for s > 2: dense radial filaments (heuristic, no claim)
+
+The configurations defeating Lemma 7.4-type bounds are radial filaments: chains of Λ-dense balls of
+radius w along a ray, linear density σ ≈ Λw^{s−1}. Their cost is intrinsic to the virial method, not
+to the cut: let F be any Lipschitz field with F = x − m on the core and F = 0 far away, and let
+f(r) := e·F(p+re) along a straight uniform filament in direction e, with f going from ≈ ρ to 0. For
+filament pairs, |x−y|^{−s−1}(x−y)·(F(x)−F(y)) ≈ |u−v|^{−s−1}(u−v)(f(u)−f(v)) (u, v radial coordinates),
+and writing f(u) − f(v) = ∫_v^u f',
+  ∬_{filament², |u−v|>w} ≈ 2σ²∫ f'(z) [∬_{v<z<u, u−v>w}(u−v)^{−s}du dv] dz = (2σ²w^{2−s}/(s−2)) ∫f' ≈ −2σ²w^{2−s}ρ/(s−2),
+independently of how f decreases (sharp or smooth cut, any position). With σ ≈ Λw^{s−1} this is
+≍ −σ^{s/(s−1)}Λ^{(s−2)/(s−1)}ρ: a fixed negative contribution to the left side of every identity of
+type (1.1), which exceeds the main term ρ^{1−s}M² when D(p,ρ) ≪ Λ even if the filament mass is ≤ ηM.
+For s < 2 the same computation gives ∫_w^L h^{1−s}dh ≈ L^{2−s}/(2−s) (long range dominates, L the
+filament length), i.e. a cost ≈ σ²L^{2−s}ρ = (σL)²L^{−s}ρ controlled by the filament mass: this is
+the mechanism behind Lemma 2.1.
+
+## 8. Exponents: why the method stays far from s/2
+
+The heavy alternative of Theorem 4.1 is "mass factor ≥ 1 + η₀ over the ratio λ/2", and η₀ must be
+small for two independent reasons: (a) the mixed core–annulus term (7/2)η in Proposition 3.1(ii) is
+linear in η (annulus mass just outside the cut interacts with the core at distance ≍ ρ); (b) the
+annulus mass inside the cut adds T₂²m_A to the moment of inertia in (iii). Moving the transition to
+radius T ≫ ρ weakens (a) (the factor becomes ≍ η(T/ρ)^{1−s}) but strengthens (b) (≍ ηT²/ρ²), so
+η ≲ 1 is the best this mechanism can tolerate; then a₀ ≲ log 2/log(λ/2) with λ > C_* ≍ s²4^s, i.e.
+a₀ ≤ 0.1 at best and in fact ≍ 10^{−4} with our constants. JN's exponent s/2 + ε would need the
+heavy alternative with mass factor (λ/2)^{s/2+ε}, i.e. control of annuli carrying much more mass
+than the core; nothing in the present argument is sensitive to s/2 (as constructor_A.md §11.1 also
+observed). Remark: Theorem 4.1 excludes homogeneous cones µ(tE) = t^aµ(E) with vertex p and a < a₀
+(for them the annulus is light and D(p,·) decreases); this is consistent with NOTE F6, which only
+says that dilation-invariant single-scale identities cannot exclude exponents of order 1.
+
+## 9. Numerics (evidence only)
+
+* code_B/constants.py: explicit constants. s = 1.5: A_s ≈ 4.1·10⁴, η₀ ≈ 1.0·10^{−3}, C_* = 480,
+  λ = 1344, a₀ ≈ 1.5·10^{−4}, a₁ ≈ 6.2·10^{−5}. As s → 2: η₀ ≈ 2.6·10^{−6} at s = 1.99.
+* code_B/cut_lemma_check.py (output in code_B/cut_lemma_check.out): exact computation of the
+  piecewise constant Y_ν(t) for discrete measures in R³, median over t ∈ [2,4] normalised by m²L^{−s}.
+  For s ∈ {1.2, 1.5, 1.8} and configurations (uniform annulus, radial chains of 2–1024 atoms, single
+  dense blob, 20 and 200 dense blobs at random radii, a covering chain of blobs, a jittered tube)
+  the normalised median is at most 3.3 (radial chains), far below A_s, consistent with Lemma 2.1
+  and with the sharpness Remark 2(b). For s = 2 the normalised median of chains grows like log N
+  (2.68, 4.06, 5.45, 6.84 for N = 16, 64, 256, 1024; increments ≈ ln 4); for s = 2.5 like N^{1/2}
+  (7.6, 18.0, 38.9, 80.7), consistent with Lemma 7.1, Remark 2(c) and Lemma 7.4's sharpness.
+
+## 10. Routes tried that fail or were not needed
+
+10.1 [failed] Gradient test fields F = ∇Φ, Φ radial, slow transition. For close pairs the
+integrand is ≈ |x−y|^{1−s}D²Φ[e,e]; the tangential eigenvalue Φ'/r is ≥ 0 and can dominate the radial
+one Φ'' on most of the transition, so round dense blobs contribute positively. But radially aligned
+pairs see Φ'' < 0, near the outer end of the transition Φ'/r → 0 while Φ'' stays negative, and the
+filament computation of §7.4 shows the total radial cost is independent of the profile. Also a
+gradient field must be mean-zero, which requires the centre to be a critical point of
+p ↦ ∫(Φ(|x−p|) − Φ(∞))dµ, not available near a prescribed point. Not pursued.
+10.2 [not needed for s < 2] Multiscale/stopping-time treatment of dense light pieces (idea 3):
+for s < 2 the cut lemma makes it unnecessary; for s ≥ 2 the dense pieces that matter are radial
+filaments, which are heavy around their own points (1-dimensional growth), so LAL at their scale
+says nothing about them; a successful induction would need a statement about filaments (§11).
+10.3 [failed] Averaging the cut uniformly over [T₁,T₂] (idea 1 literally). This equals the fixed
+smooth profile with transition [T₁,T₂] and bounds the sharp-cut term by (T₂/L)×(energy of the
+transition region), which reproduces A's obstruction (threshold ≍ (D/Λ)^{(s−1)/(s+1)}). The gain
+comes only from restricting the transition to the good set G (pigeonhole, idea 2), i.e. from the
+minimum, not the average, of the cut energy.
+10.4 [resolved] "All large R from a sequence" (A §9.5): the stall ratio is bounded by Λ/D(p,t_i),
+which is polynomial in t_i along the sequence; this suffices (Theorem 6.2), at the price of the
+exponent a₁ = a₀/(1+s−a₀) instead of a₀.
+
+## 11. Strongest proved statement and the remaining gap
+
+**Strongest proved statement (audit pending).** Let d ≥ 3, 1 < s < 2, Λ > 0. There are
+a₁ = a₁(s) > 0 and λ = λ(s) < ∞ (explicit, §§4–6) such that every Λ-nice reflectionless measure µ for
+the s-Riesz transform in R^d satisfies, for all p ∈ R^d, ρ₀ > 0 and R ≥ ρ₀,
+
+  µ(B̄(p,R)) ≥ (D(p,ρ₀)/(λΛ))^{a₁} (R/ρ₀)^{a₁} µ(B̄(p,ρ₀)).
+
+Hence (P_{a₁}) and (U) hold for s ∈ (1,2); for d = 3 this covers the whole range s ∈ (1,d−1) of
+Question 10.4, with a tiny exponent instead of s/2 + ε. The core new ingredient is the cut lemma
+(Lemma 2.1), which proves constructor_A.md's Light Annulus Lemma for s ∈ (1,2) with η₀, C_* depending
+only on s. For s = 2: growth ≥ exp(c√log R) for all large R (Theorem 7.3). For s > 2: only a
+D-dependent LAL (Theorem 7.5), which gives no growth.
+
+**Smallest missing lemma for s ≥ 2 (Uniform Cut Energy Lemma, UCE).** There are η, c, C > 0
+depending on (d, s, Λ) such that for every Λ-nice reflectionless µ for R^s, p ∈ R^d, ρ > 0, λ ≥ 16
+with µ(A) ≤ ηµ(B̄(p,ρ)), A := B̄(p,λρ/2)∖B̄(p,ρ), the set
+  {t ∈ [2ρ,4ρ] : Y_{µ|A}(t) ≤ C ρ^{−s} µ(B̄(p,ρ))²}
+has measure ≥ cρ. UCE + Proposition 3.1 (with (7.1) for s ≥ 2; the set G is then taken inside the
+good set, as in §4) gives LAL with η₀ = η₀(η, c, C, s), and then §§5–6 apply verbatim: (P_a) and (U)
+for all s ∈ (1, d−1). (For s = 2 Lemma 7.1 gives UCE with C ≍ log(Λ/D), which is what produces
+Theorem 7.3; a power needs C uniform.)
+ Evidence for: UCE holds for every finite measure when s < 2 (Lemma 2.1), and for s ≥ 2 the only
+ counterexamples among general Λ-nice measures are radially filamentary (sharpness examples of
+ Lemmas 7.1, 7.4; §7.4). A finite filament cannot be in equilibrium on its own (its two halves
+ repel with force ≍ σ²w^{2−s}, so its outer end must be capped by mass further out), and an infinite
+ radial filament already gives linear growth µ(B(p,R)) ≳ σR. Flat measures satisfy UCE vacuously.
+ Evidence against / difficulty: the filament cost is intrinsic to every test field equal to x − m on
+ the core (§7.4), so UCE needs input from the reflectionless condition at the filament scale (a
+ statement that dense 1-dimensional structures of a reflectionless measure must spread out); weak
+ porosity [JN2, Prop. 9.2] and the isolated-cluster results (constructor_A.md §§4–5) do not give this,
+ since filaments are heavy around their own points.

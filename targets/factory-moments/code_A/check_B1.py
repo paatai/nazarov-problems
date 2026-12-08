@@ -10,13 +10,24 @@
 Evidence only ([numerical]).
 """
 import numpy as np
-from scipy.stats import hypergeom
+from scipy.special import gammaln
+
+_CACHE = {}
+
+
+def _lnC(a, b):
+    with np.errstate(invalid="ignore"):
+        out = gammaln(a + 1) - gammaln(b + 1) - gammaln(a - b + 1)
+    return np.where((b < 0) | (b > a), -np.inf, out)
 
 
 def hyp_matrix(n):
-    k = np.arange(2 * n + 1)[:, None]
-    j = np.arange(n + 1)[None, :]
-    return hypergeom.pmf(j, 2 * n, k, n)  # rows: k, cols: j
+    """H[k, j] = C(k, j) C(2n-k, n-j) / C(2n, n), the law H_{2n,n}(k, .) of [BF, Lemma 2.1]."""
+    if n not in _CACHE:
+        k = np.arange(2 * n + 1, dtype=float)[:, None]
+        j = np.arange(n + 1, dtype=float)[None, :]
+        _CACHE[n] = np.exp(_lnC(k, j) + _lnC(2 * n - k, n - j) - _lnC(np.float64(2 * n), np.float64(n)))
+    return _CACHE[n]
 
 
 def check_U(alpha, L, c0, ns, xis):
@@ -71,20 +82,20 @@ if __name__ == "__main__":
         c0 = max(L / 2, L / (4 * (1 - 2 ** (-alpha / 2))))
         m = check_U(alpha, L, c0, ns, xis)
         lo, hi = 0.05, c0
-        for _ in range(30):
+        for _ in range(22):
             mid = (lo + hi) / 2
             if check_U(alpha, L, mid, ns, xis) >= 0:
                 hi = mid
             else:
                 lo = mid
-        print(f"  alpha={alpha:4.2f} L={L} c0(formula)={c0:7.3f} margin={m:8.4f}   smallest working c0 ~ {hi:6.3f}")
+        print(flush=True); print(f"  alpha={alpha:4.2f} L={L} c0(formula)={c0:7.3f} margin={m:8.4f}   smallest working c0 ~ {hi:6.3f}")
     print("(R) resolved barrier with margin: largest grid c with min ratio - (1+gamma/2) >= 0")
     for beta in [2, 3, 4]:
         L = beta
         th0, gamma = theta0(beta)
         for theta in [th0, 1.0]:
             best = None
-            for c in [0.5, 0.2, 0.1, 0.05, 0.02, 0.01]:
+            for c in [16, 8, 4, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01]:
                 if check_R(beta, L, theta, gamma, [16, 64, 256, 1024], c, [0.5, 0.3, 0.05]) >= 0:
                     best = c
                     break

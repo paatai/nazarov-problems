@@ -1,0 +1,23 @@
+square     D=0.050: max_j max_phi(<m_j,e(phi)> - t(phi)) = +2.22e-16;  max_j (t - h_Kdelta)(theta_j) = 1.11e-16
+hexagon    D=0.050: max_j max_phi(<m_j,e(phi)> - t(phi)) = +1.11e-16;  max_j (t - h_Kdelta)(theta_j) = 1.11e-16
+sym.hexagon D=0.050: max_j max_phi(<m_j,e(phi)> - t(phi)) = +2.22e-16;  max_j (t - h_Kdelta)(theta_j) = 2.22e-16
+triangle   D=0.050: max_j max_phi(<m_j,e(phi)> - t(phi)) = +1.30e-03;  max_j (t - h_Kdelta)(theta_j) = 3.36e-04
+square     D=0.200: max_j max_phi(<m_j,e(phi)> - t(phi)) = +4.44e-16;  max_j (t - h_Kdelta)(theta_j) = 2.22e-16
+hexagon    D=0.200: max_j max_phi(<m_j,e(phi)> - t(phi)) = +1.67e-16;  max_j (t - h_Kdelta)(theta_j) = 1.67e-16
+sym.hexagon D=0.200: max_j max_phi(<m_j,e(phi)> - t(phi)) = +3.33e-16;  max_j (t - h_Kdelta)(theta_j) = 1.11e-16
+triangle   D=0.200: max_j max_phi(<m_j,e(phi)> - t(phi)) = +2.59e-02;  max_j (t - h_Kdelta)(theta_j) = 7.13e-03
+square     D=0.400: max_j max_phi(<m_j,e(phi)> - t(phi)) = +3.89e-16;  max_j (t - h_Kdelta)(theta_j) = 1.11e-16
+hexagon    D=0.400: max_j max_phi(<m_j,e(phi)> - t(phi)) = +3.33e-16;  max_j (t - h_Kdelta)(theta_j) = 2.22e-16
+sym.hexagon D=0.400: max_j max_phi(<m_j,e(phi)> - t(phi)) = +5.27e-16;  max_j (t - h_Kdelta)(theta_j) = 2.78e-16
+triangle   D=0.400: max_j max_phi(<m_j,e(phi)> - t(phi)) = +1.49e-01;  max_j (t - h_Kdelta)(theta_j) = 5.24e-02
+square     D=0.490: max_j max_phi(<m_j,e(phi)> - t(phi)) = +4.06e-16;  max_j (t - h_Kdelta)(theta_j) = 1.25e-16
+hexagon    D=0.490: max_j max_phi(<m_j,e(phi)> - t(phi)) = +3.11e-16;  max_j (t - h_Kdelta)(theta_j) = 2.38e-16
+sym.hexagon D=0.490: max_j max_phi(<m_j,e(phi)> - t(phi)) = +5.27e-16;  max_j (t - h_Kdelta)(theta_j) = 2.39e-16
+Traceback (most recent call last):
+  File "/workspace/targets/flotation-homothety/code_hostile/test_lemma1_polygon.py", line 77, in <module>
+    test(tri, frac, name="triangle")
+  File "/workspace/targets/flotation-homothety/code_hostile/test_lemma1_polygon.py", line 64, in test
+    worst_lp = max(worst_lp, T[j] - (-res.fun))           # t - h_{K_delta} (grid relaxation)
+                                     ^^^^^^^^
+TypeError: bad operand type for unary -: 'NoneType'
+triangle   D=0.490: K_delta empty (LP infeasible)

@@ -380,3 +380,35 @@ $\sum_j(w_j/\delta_j)^{2\alpha}<\infty=\sum_j(w_j/\delta_j)^{2\alpha-}$, Conject
 - (D2, necessity: localized inverse inequality.) For a consistent sandwich with $\sup_p\sum_nn^{\alpha-1}T_n(p)<\infty$ (so also
   $T_n\le Mn^{-\alpha}$ uniformly), bound $e_n(f;p)$ by a rapidly decaying average of $T_m$, $m\ge n$, over a $\Delta_n(p)$-neighbourhood of
   $p$, without $e^{C\sqrt{\log n}}$ losses. Proposition C is the second-order case at a cusp with $\alpha<1$.
+
+## 8. Numerics [numerical] (`code_A/check_B1.py`, output `code_A/check_B1_out.txt`)
+
+Exact hypergeometric laws $H_{2n,n}(k,\cdot)$ (log-gamma), $n\in\{4,16,64,256,1024\}$, all $k$, centres $\xi\in\{0.5,0.3,0.05\}$.
+- (U) Unresolved consistency $\mathbf E\mathcal K((J/n-\xi)\sqrt n/c_0)\ge2^{-\alpha/2}\mathcal K((x-\xi)\sqrt{2n}/c_0)$ with
+  $c_0=\max\{L/2,L/(4(1-2^{-\alpha/2}))\}$: minimal relative margin $0.079,0.145,0.231,0.363,0.608$ for $\alpha=0.25,0.5,0.9,1.5,3$.
+  It already holds for $c_0\approx1.17,0.75,0.47,0.47,0.32$, so the proven choice is conservative by a factor of about 5.
+- (R) Step 2(a) "barrier with margin" ($\beta=2,3,4$; $\theta=\theta_0(\beta)$ of [BF, Lemma 6.1] and also $\theta=1$, outside that lemma's
+  hypothesis): holds whenever $n^{-1/2}\le c\,w$ with $c=4,4,2$ (for $\theta_0$) and $c=1$ (for $\theta=1$). So the bump may be as narrow as a
+  fraction of the Bernstein scale, versus the tiny proven $c_*$.
+No end-to-end simulation of the full sandwich was run; the proof does not rely on numerics.
+
+## 9. Claims ledger (constructor A)
+
+| id | claim | tag | where |
+|---|---|---|---|
+| A0 | Constant-barrier sandwich: $\sum_\ell2^{\ell\alpha}\varepsilon_{2^\ell}<\infty$ ⇒ factory with explicit uniform tail and $\sup_p\mathbf E_pN^\alpha<\infty$ | [proved] | §2 |
+| A1 | $\varepsilon^{(q,2q+2)}_n\le E_{2^J}+2C''\sum_{i\le J}E_{2^{i-1}}(2^i/\sqrt n)^{q+1}$ | [proved] | §2 |
+| 0.1 | Weighted Bernstein $\lvert Q^{(s)}\rvert\le C'_s\|Q\|\Delta_{d^2}^{-s}$ | [proved] | §0 |
+| A | (B$_\alpha$) ⇒ (U$_\alpha$) (HNP model); power tails $E_k=O(k^{-2s})$ ⇒ $\sup_p\P_p(N>m)=O(m^{-s})$ with fair tosses counted | [proved] | §2 |
+| B1 | One-bump localized sandwich, per-bump moment $\le K_5\varepsilon\min\{1,(w/\delta)^\alpha\}$ | [proved] | §4 |
+| B | $\exists f\in$(U$_\alpha$) with $E_k(f)\asymp k^{-2\alpha}$; "only if" of (S$_\alpha$) false, all $\alpha>0$ | [proved] | §4 |
+| C | $0<\alpha<1$: cusp $f_0$ has $E_k\asymp k^{-2\alpha}$; any factory with uniform tail $O(n^{-\alpha})$ has $\mathbf E_{1/2}N^\alpha=\infty$; $f_0\notin$(U$_\alpha$) | [proved] (uses HNP Result 11) | §5 |
+| C1 | (U$_\alpha$) not determined by $(E_k)$ under monotone or $\asymp$-invariant rules ($0<\alpha<1$) | [proved] | §5 |
+| C′ | Same as C for $\alpha\ge1$, $2\alpha\notin2\mathbb N$ | [open] | §5 Rem. 1 |
+| C″ | $\sqrt{\log n}$-localization route to C′ | [failed] | §5 Rem. 1 |
+| P | Endpoint vs interior smoothness for (P$_\alpha$) ($\beta>\alpha$ vs $\beta>2\alpha$ for Hölder classes) | [proved, by citation] | §6 |
+| L | (B$_\alpha$) ⇒ (L$_\alpha$); Theorem B's $f$ ∈ (L$_\alpha$); cusp ∉ (L$_\alpha$) | [proved] | §7 |
+| D | (U$_\alpha$) ⟺ (L$_\alpha$) | [conjectural] | §7 |
+| D1, D2 | Localized barrier (sufficiency); localized inverse inequality (necessity) | [missing lemmas] | §7 |
+| S | Summable Taylor necessity: $\sum m^{\alpha-1}\sup_p\P_p(N>m)<\infty$ ⇒ (B$_\alpha$) | [open] | §4 Rem. 2 |
+| N | Barrier inequalities with practical constants | [numerical] | §8 |
