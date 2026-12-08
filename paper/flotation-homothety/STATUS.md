@@ -1,6 +1,6 @@
 # Status — paper/flotation-homothety
 
-Written 2026-12-08. Version 1 was finished at 17:07 UTC and revision 1 at 17:50 UTC, by the system clock (see
+Written 2026-12-08. Version 1 was finished at 17:07 UTC and revision 1 at 17:46 UTC, by the system clock (see
 `REVISIONS.md`). The writer performed no git write operations; only the read-only `status`, `log`, `show`, `diff`,
 `ls-files` and `check-ignore` were used.
 
@@ -306,6 +306,9 @@ beyond that list; these items are flagged in the next section.
     - the paragraph after Theorem 1.1 (Hausdorff limits of linear images exist along subsequences and are Radon bodies);
     - the "idea of proof" (§1.4);
     - the open-problem paragraphs of §6.5.
+    - Since revision 1, some passages are in the auditors' words: the second sentence of the last paragraph of §1.2
+      (audit 2, Fix 2), the regularity sentences of §6.4 (audit 1, Fix B), and the proof after Problem 6.3 and two phrases
+      of the last paragraph of §6.5 (audit 1, Fixes C–E, and audit 2, Fix 3).
 
 ## Weakened or not included
 - Nothing verified is weakened.
@@ -371,18 +374,38 @@ repository page), or copied verbatim from the audited companion.
 - `code/geom.py`, `code/test_radon.py` and `code/test_radon_output.txt` are byte-identical copies of
   `targets/flotation-homothety/code_hostile/`:
   - md5 134ba50aa0dd1f943d4fa2a287f128b9 (`geom.py`), c0e551444312a193b81b0858eae70233 (`test_radon.py`) and
-    261cb2823850c5972aba6899c0dee9c5 (`test_radon.out`);
-  - `python3 test_radon.py` (numpy, scipy and sympy; about one second) reproduces `test_radon.out` byte for byte; the
-    writer re-ran it in /tmp;
+    261cb2823850c5972aba6899c0dee9c5 (`test_radon_output.txt`; in `code_hostile/` the same file is `test_radon.out`);
+  - `python3 test_radon.py` (numpy, scipy and sympy; about one second) prints, byte for byte, the content of
+    `test_radon_output.txt`. The writer re-ran it in /tmp, and both auditors did too;
   - the folder is 20 KB.
-- Evidence only; §6.4 is the only place that refers to it.
-- For the coordinator (git):
-  - `code/geom.py` and `code/test_radon.py` are already tracked (included in commit 44078797) and unchanged since.
-  - `code/test_radon_output.txt`, which §6.4 cites, matches the `*.out` rule of `.gitignore`; the exception `!targets/**/*.out`
-    does not cover `paper/`. So it is untracked and needs `git add -f` (or an exception for `paper/**/code/*.out`).
-  - `main.tex`, `main.pdf` and `STATUS.md` are untracked. The writer ran only read-only git commands.
+- Evidence only; §6.4 is the only place that refers to it, and since revision 1 it names `code/test_radon_output.txt`.
+- All three files are tracked in git. The coordinator renamed the output file, so the `*.out` rule of `.gitignore` no
+  longer applies.
+
+## Paper audits and revision 1
+Both audits covered version 1 (`main.tex` 4e5ed65a…, `main.pdf` 487fa726…). Neither found a mathematical error; each
+rebuilt the PDF byte for byte and checked every flagged item.
+
+- **Paper audit 1** (`AUDIT_paper_1.md`, 17:06–17:39 UTC; scratch `code_audit1/`): PASS WITH FIXES.
+  - Required fixes A–E: the file name in §6.4 (A); the regularity of the numerical body in §6.4 (B); the overstatement on
+    non-C² limits in §6.5 (C); "with m = 2" in §6.5 (D); a proof of the implication after Problem 6.3 (E).
+  - Optional suggestions: O1 (the §1.2 sentence on [ANRSY]) and O2 (citations of standard results).
+  - Audit 1 also resolved the Radon 1916 page conflict in favour of the paper's entry (flagged item 14).
+- **Paper audit 2** (`AUDIT_paper_2.md`, 17:06–17:33 UTC; independent numerics in `code_audit2/`): PASS WITH FIXES.
+  - Required fixes 1–3: the file name in §6.4 (1); the §1.2 sentence on [ANRSY] (2); "with m = 2" in §6.5 (3).
+  - One optional suggestion: a C³ sentence in §6.4.
+  - Audit 2 also noted the stale `test_radon.out` references in this file, now corrected.
+- **Revision 1** (writer, finished 17:46 UTC; details in `REVISIONS.md`):
+  - Every required fix was applied with the auditor's exact text. The changes are on §1.2 line 90 (audit 2, Fix 2), §6.4
+    line 536 (A = 1 and B), §6.5 line 545 (E) and §6.5 line 547 (C, and D = 3).
+  - Where both audits fixed the same passage (A and 1, D and 3), their texts are identical and were applied once.
+  - O1 and audit 2's optional sentence are covered by Fix 2 and Fix B respectively. O2 was not adopted.
+  - No other statement, proof or constant changed; a word diff against version 1 shows changes on those four lines only.
+  - New md5 values: `main.tex` fc13e059a9ea1c62dd4c1ab99892e919, `main.pdf` 0e79ef47eaa0e0cfceb559ba99c8df5d; 13 pp.
 
 ## Status
-**Version 1: awaiting two independent paper audits.**
+(History) Version 1: awaiting two independent paper audits (finished 17:07 UTC). Both audits returned PASS WITH FIXES.
 
 (Coordinator, 2026-12-08: `code/test_radon.out` renamed `code/test_radon_output.txt` so that it is tracked (project rule: paper outputs are .txt); content unchanged.)
+
+**Revision 1: awaiting confirmation of revision 1 by both paper auditors.**

@@ -31,11 +31,12 @@ def S_pair(a, b, P, beta, M=200):
 
 
 def S_pair_nsum(a, b, P, beta):
+    """same sum, tails by Levin-accelerated nsum instead of Hurwitz zeta"""
     a, b, P = mp.mpf(a), mp.mpf(b), mp.mpf(P)
     f = lambda m: k(a - m * P, beta) - k(b - m * P, beta)
     core = sum(f(m) for m in range(-5, 6))
-    right = mp.nsum(lambda m: f(m), [6, mp.inf])
-    left = mp.nsum(lambda n: f(-n), [6, mp.inf])
+    right = mp.nsum(lambda m: f(m), [6, mp.inf], method="levin")
+    left = mp.nsum(lambda n: f(-n), [6, mp.inf], method="levin")
     return core + right + left
 
 
@@ -87,14 +88,23 @@ for (d, s) in [(2, 1.3), (2, 1.95), (3, 2.5), (4, 3.9), (5, 4.05)]:
 section("(2) Theorem C: A1>0>A2 on a grid; equilibrium of nu_delta by direct field differences")
 
 
+def em_series(a, b, beta, M=2000):
+    """sum_{n>=0} [(3n+a)^-beta - (3n+b)^-beta]: partial sum to M-1 plus an Euler-Maclaurin tail
+    (independent of the Hurwitz-zeta form; mpmath's default nsum acceleration is unreliable here)."""
+    f = lambda n: (3 * n + a) ** (-beta) - (3 * n + b) ** (-beta)
+    ps = mp.fsum(f(n) for n in range(M))
+    integral = -((3 * M + a) ** (1 - beta) - (3 * M + b) ** (1 - beta)) / (3 * (1 - beta))
+    return ps + integral + f(M) / 2 - mp.diff(f, M, 1) / 12 + mp.diff(f, M, 3) / 720
+
+
 def A1(d_, beta):
     d_ = mp.mpf(d_)
-    return mp.nsum(lambda n: (3 * n + 1 + d_) ** (-beta) - (3 * n + 2 - d_) ** (-beta), [0, mp.inf])
+    return em_series(1 + d_, 2 - d_, beta)
 
 
 def A2(d_, beta):
     d_ = mp.mpf(d_)
-    return mp.nsum(lambda n: (3 * n + 2 + 2 * d_) ** (-beta) - (3 * n + 1 - 2 * d_) ** (-beta), [0, mp.inf])
+    return em_series(2 + 2 * d_, 1 - 2 * d_, beta)
 
 
 bad = 0
