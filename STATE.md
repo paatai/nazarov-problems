@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 12:29 PT (= 20:29 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled.
+Last updated: 2026-12-08 12:32 PT (= 20:32 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -446,7 +446,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 
 ## Twenty-second wave: second passes (launched 2026-12-08 11:58 PT; ~3 h; ranked list `targets/SECOND_PASS_CANDIDATES.md`, all STILL OPEN)
 - mini-observations / N146: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin via equal-mass atomisation + BNS comparison lemma;
-  constructor_B_N146.md (bc-1adf1869…).
+  constructor B done (12:27 PT; unaudited; commit d81ee89, md5 fef02414…): Thm 1 the |E|^{c+ε} bound (degree-free BNS lemmas re-proved;
+  atomisation + descent); Thm 2 s_0 must depend on δ_0; Thm 3 the log-corrected form κ|E|^c(log(e/|E|))^{c−1} is false (endpoint atom; loss
+  exponent doubled). Open: whether κ|E|^c(log(e/|E|))^{−2(1−c)} is sharp. Hostile (bc-23db5b24…) and blind level 1, H1–H3 (bc-01b35876…) running.
 - gradient-curve-tail / N064: Lemma RS (robust spiral) ⇒ Λ(R) ≤ CR^{3/2}(log R)^{1/4}; constructor_B.md (bc-c76cfca5…).
 - gef-deviations / N078: sharp log-asymptotics of huge deviations at polynomial scales t = r^β, β > 2 (lower bound by re-centred overcrowding);
   constructor B done (12:25 PT; unaudited; commit ab95bb4, md5 090cfd3f…): Thm B1 (uniform in r ≥ 1 as λ/r² → ∞, continuous h), Thm B4 (rate

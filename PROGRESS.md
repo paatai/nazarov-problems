@@ -674,3 +674,4 @@
 - 2026-12-08 12:16 PT — bounded-onb-exponentials (N187): VERIFIED → N187 partial: bounded orthonormal bases of exponentials, after a bounded change of density, for every arithmetic progression (uniform constant).
 - 2026-12-08 12:19 PT — spherical-harmonic-components blind reconstruction (level 1): nonsingular maximisers and the near-separable bound m(n−m+1) both valid. Hostile audit and Lemma T pending.
 - 2026-12-08 12:25 PT — gef-deviations (N078) constructor B: sharp log-asymptotics of huge deviations of smooth linear statistics of GEF zeros at polynomial scales, uniform version with a rate, and large-c asymptotics at t = cr³ (unaudited). Hostile audit B and blind reconstruction B launched.
+- 2026-12-08 12:27 PT — mini-observations (N146) constructor B: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin proved; the dependence on δ_0 is necessary; the log-corrected form is false (unaudited). Hostile audit and blind reconstruction launched.
