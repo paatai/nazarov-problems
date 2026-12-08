@@ -1,5 +1,5 @@
-STATUS (2026-12-08, constructor A, first pass; audit pending): claims a complete proof of the WAT conjecture and of
-Shapiro's question. Main Theorem (§4): for every holomorphic self-map φ of 𝔻 that is not a rotation, the push-forward
+STATUS (2026-12-08 01:45 UTC, constructor A, complete first pass §0–§8; audit pending): claims a complete proof of the
+WAT conjecture and of Shapiro's question. Main Theorem (§4): for every holomorphic self-map φ of 𝔻 that is not a rotation, the push-forward
 λ_0 = ψ_*(m|_E), with ψ = ζ̄φ, is absolutely continuous. Every claim is tagged; "[proved]" means a complete written proof
 here, with hostile audit and blind reconstruction pending (ROLES.md).
 
@@ -327,4 +327,215 @@ The mechanism by regions of E:
   a bounded density.
 - The critical set is null by Lusin–Privalov applied to zφ'/φ − 1.
 
-<!-- APPEND-MARKER -->
+---------------------------------------------------------------------------------------------------------------------------
+
+## §5. Side results
+
+These are not needed for the Main Theorem. They give rates or reformulations.
+
+**Proposition 5.1 (lacunary products; quantitative) [proved].** Assumptions:
+- 1 ≤ N_1 < N_2 < … are integers with N_k | N_{k+1};
+- G_k: 𝔻 → 𝔻 are holomorphic with G_k(0) ∈ (0, 1) and Σ_k (1 − G_k(0)) < ∞.
+
+Then the following hold.
+- φ := Π_k G_k(z^{N_k}) converges locally uniformly on 𝔻.
+- For N_K ≤ n < N_{K+1},
+
+    |c_n| = |[z^n]φ^n| ≤ Π_{k>K} G_k(0)^n ≤ exp(−N_K τ_K),   τ_K := Σ_{k>K} (1 − G_k(0)).
+
+- Hence c_n → 0 if N_Kτ_K → ∞. For a fixed φ the Main Theorem gives c_n → 0 anyway; the point here is the rate.
+
+*Proof.*
+- **Convergence.**
+  - N_{k+1} ≥ 2N_k, so N_k ≥ 2^{k−1}.
+  - For |z| ≤ r < 1 and w = z^{N_k}: |w| ≤ r^{N_k}. Schwarz's lemma for (G_k − G_k(0))/2, a self-map of 𝔻 vanishing at
+    0, gives |G_k(w) − G_k(0)| ≤ 2|w|.
+  - Hence |1 − G_k(w)| ≤ (1 − G_k(0)) + 2r^{N_k}, which is summable. So the product converges locally uniformly.
+- **Splitting.** Fix K and n with N_K ≤ n < N_{K+1}. Write φ^n = P·Q, where:
+  - P := Π_{k≤K} G_k(z^{N_k})^n, with |P| ≤ 1;
+  - Q := Π_{k>K} G_k(z^{N_k})^n. Since N_{K+1} | N_k for k > K, Q(z) = q(z^{N_{K+1}}) for a bounded holomorphic q with
+    q(0) = Π_{k>K} G_k(0)^n.
+- **The coefficient.**
+  - [z^n](PQ) = Σ_{j≥0} [z^{n − jN_{K+1}}]P · [w^j]q.
+  - For j ≥ 1 the index n − jN_{K+1} is negative, so only j = 0 survives: c_n = [z^n]P · q(0).
+  - |[z^n]P| ≤ ‖P‖_{H²} ≤ 1.
+  - Finally Π_{k>K} G_k(0)^n = exp(n Σ_{k>K} log G_k(0)) ≤ exp(−nτ_K) ≤ exp(−N_Kτ_K), using log x ≤ x − 1. ∎
+
+*Example 5.1′ [proved].* Take N_k = 2^k, G_k = M_{s_k} with M_s(w) = (s−w)/(1−sw) and s_k = 1 − 1/k², for k ≥ 2.
+- B := Π_k M_{s_k}(z^{2^k}) is an inner Blaschke product. It is a convergent product of inner functions with
+  Π s_k > 0. If R_K is the tail product, then ∫ log|R_K| dm ≥ log R_K(0) → 0, so |B| = |R_K| → 1 in measure on 𝕋.
+- Its zeros are the 2^k-th roots of s_k for k ≥ 2. They lie on the circles |z| = s_k^{2^{−k}} → 1, equally spaced, so every
+  point of 𝕋 is an accumulation point. The singular set is 𝕋, and NS Cor. 2.4 does not apply.
+- β ≡ ∞ on 𝕋, so Theorem 2 does not apply either:
+  - |B(z)| ≤ |M_{s_k}(z^{2^k})| for every k.
+  - 1 − |M_s(w)| ≥ (1 − |M_s(w)|²)/2 = (1−s²)(1−|w|²)/(2|1−sw|²) ≥ (1−s)(1−|w|²)/(2(1+s)).
+  - 1 − |z|^{2N} ≥ 2N|z|^{2N−1}(1−|z|).
+  - Hence β(ζ) ≥ 2^k(1−s_k)/(1+s_k) ≥ 2^{k−1}/k² for every k, i.e. β(ζ) = ∞ for every ζ ∈ 𝕋.
+- Prop 5.1: τ_K ≥ Σ_{k>K} 1/k² ≥ 1/(K+1). So |c_n| ≤ exp(−2^K/(K+1)) for 2^K ≤ n < 2^{K+1}, i.e.
+  |c_n| ≤ exp(−n/(2 log_2(2n))).
+- The Main Theorem (through Theorem 3, since O_> = 𝕋) gives more: λ_0 has a bounded density. See §6.
+
+**Proposition 5.2 (generating function and Clark measure) [proved].** Let φ: 𝔻 → 𝔻 be holomorphic, and c_n := [z^n]φ^n,
+c_0 = 1.
+- (a) For |w| < 1 the map z ↦ wφ(z) has a unique fixed point z(w) ∈ 𝔻. Then w ↦ z(w) is holomorphic with z(0) = 0, and
+  Θ(w) := wφ'(z(w)) is a holomorphic self-map of 𝔻 with Θ(0) = 0.
+- (b) Σ_{n≥0} c_n w^n = 1/(1 − Θ(w)) for |w| < 1.
+- (c) Let σ be the Clark measure of Θ at 1, i.e. the probability measure with Re((1+Θ)/(1−Θ)) = P[σ]. Then σ̂(n) = c_n for
+  n ≥ 1, and σ = conj_*λ_0 + ρ with ρ ≪ m. Here conj(ξ) = ξ̄, and ρ is the conjugate of the balayage of
+  ψ_*(m|_{𝕋∖E}) ⊂ 𝔻.
+- (d) Shapiro(φ) ⟺ σ is Rajchman. The Main Theorem gives σ ≪ m for every non-rotation φ.
+
+*Proof.*
+- **(a)**
+  - Existence and uniqueness. For |w| < r < 1, |wφ(z)| ≤ |w| < r = |z| on |z| = r. By Rouché, z − wφ(z) has exactly
+    one zero in |z| < r. Every fixed point lies in |z| ≤ |w|, so the fixed point z(w) ∈ 𝔻 is unique.
+  - |Θ(w)| = |(wφ)'(z(w))| < 1. Schwarz–Pick at an interior fixed point gives |g'(z_0)| ≤ 1, with equality only for
+    automorphisms, and wφ is not onto 𝔻.
+  - Since 1 − wφ'(z(w)) ≠ 0, the implicit function theorem makes z(w), and hence Θ, holomorphic.
+- **(b)**
+  - Fix |w| < r < 1. Cauchy's formula on |z| = r and |wφ(z)| ≤ |w| < r = |z| give
+    Σ_n c_n w^n = (1/2πi)∮_{|z|=r} Σ_n w^nφ(z)^n z^{−n−1} dz = (1/2πi)∮_{|z|=r} dz/(z − wφ(z)).
+  - By Rouché, z − wφ(z) has exactly one zero in |z| < r, namely z(w). It is simple, with derivative
+    1 − wφ'(z(w)) ≠ 0. The residue theorem gives 1/(1 − Θ(w)).
+- **(c)**
+  - Since Θ(0) = 0, (1+Θ)/(1−Θ) = ∫(ξ+w)/(ξ−w) dσ(ξ) = 1 + 2Σ_{n≥1} σ̂(n)w^n.
+  - Hence 1/(1−Θ) = ½(1 + (1+Θ)/(1−Θ)) = 1 + Σ_{n≥1} σ̂(n)w^n, and σ̂(n) = c_n by (b).
+  - On the other hand, by §1.1, c_n = ∫ w^n dλ_0(w) + ∫_𝔻 w^n dν(w), with ν := ψ_*(m|_{𝕋∖E}) carried by 𝔻.
+  - For w ∈ 𝔻 and n ≥ 0, w^n = ∫ ξ^n P(w, ξ) dm(ξ). So ∫_𝔻 w^n dν = ∫ ξ^n ν̃ dm with ν̃(ξ) := ∫ P(w, ξ) dν(w) ∈ L¹(m).
+  - Thus σ and conj_*(λ_0 + ν̃ m) are positive measures with the same Fourier coefficients for n ≥ 0, hence for all n.
+    So they are equal, and ρ := conj_*(ν̃ m) ≪ m.
+- **(d)** By (c), σ is Rajchman ⟺ c_n → 0. By the Main Theorem, λ_0 ≪ m, so σ ≪ m. ∎
+
+*Remark 5.2′.*
+- By (d), the Main Theorem implies that the Clark measure at 1 of the multiplier function Θ(w) = (wφ)'(z(w)) is
+  absolutely continuous, i.e. its singular part vanishes, for every non-rotation φ.
+- By (c), the converse statement (σ ≪ m) implies λ_0 ≪ m. So the two are equivalent.
+- This Clark form was the original line of attack. It is recorded because it turns the theorem into a statement about
+  one self-map Θ of 𝔻, which may be useful for rates.
+
+**Remark 5.3 (φ(0) = 0) [proved].** If φ(0) = 0 and φ is not a rotation, then:
+- g := φ/z is a holomorphic self-map of 𝔻 by Schwarz's lemma (|g| ≤ 1, and |g| < 1 since g is not a unimodular
+  constant);
+- λ_0 ≤ ((1+|φ'(0)|)/(1−|φ'(0)|))·m.
+
+*Proof.* This is Lemma 3.2 with R = 𝔻, F = id, z_0 = 0, I' = 𝕋, c = 1 and ψ = g, ψ(0) = g(0) = φ'(0). The box step is
+not needed because g is holomorphic on all of 𝔻. ∎
+- This recovers NS Prop. 2.1 (c_n = φ'(0)^n there) with an explicit density bound.
+
+---------------------------------------------------------------------------------------------------------------------------
+
+## §6. Numerics (evidence only) [numerical]
+
+The script is `code_A/lowner_check.py`, with output in `code_A/lowner_check_out.txt`. It is single-threaded and runs in
+about 1 minute.
+
+**Method.**
+- **Densities.** Histogram of arg ψ(e^{it}) over N = 2^23 equispaced t (lacunary) or N = 2^20 (random zeros), with 512
+  bins. Normalized so that the uniform density is 1.
+- **Coefficients.** c_n = r^{−n}·mean_t φ(re^{it})^n e^{−int}, with r = 1 − 30/N and N = 2^18 (2^16 for random zeros).
+  Every Fourier coefficient of φ^n has modulus ≤ 1, so the aliasing error is ≤ r^N/(1−r^N) ≈ e^{−30}, independent of
+  the smoothness of φ.
+- A first run sampled ψ^n on 𝕋 itself. That is badly aliased for large n, because the phase of ψ^n moves by up to
+  n·max|ψ'| per unit t. It produced spurious "violations" of Prop 5.1 and is discarded.
+
+**(1) Truncated lacunary products** B_K = Π_{k=2}^K M_{s_k}(z^{2^k}), s_k = 1 − 1/k²:
+
+| K | B_K(0) | density max | density min | max_n \|c_n\|/(Prop 5.1 bound) | max \|c_n\| on [2^3,2^4) | on [2^5,2^6) | on [2^7,2^8) |
+|---|--------|-------------|-------------|-------------------------------|--------------------------|--------------|--------------|
+| 6 | 0.583 | 1.588 | 0.569 | 0.738 | 5.5e−2 | 4.5e−4 | — |
+| 8 | 0.563 | 1.504 | 0.615 | 0.738 | 4.1e−2 | 1.2e−4 | 1.1e−12 |
+| 10 | 0.550 | 1.463 | 0.642 | 0.738 | 3.5e−2 | 5.4e−5 | 6.4e−14 |
+| 12 | 0.542 | 1.438 | 0.659 | 0.738 | 3.1e−2 | 3.1e−5 | 1.1e−14 |
+
+- The density stays bounded, and in fact decreases slightly, as K grows. This is what Lemma 3.2 predicts: see
+  Remark 6.1 for uniformity in K.
+- Prop 5.1 holds at every sampled n (ratio ≤ 0.738 < 1).
+- c_n decays super-exponentially in the band index, as Prop 5.1 predicts.
+
+**(2) Non-lacunary test.** 2^k zeros at uniformly random angles on |z| = 1 − 2^{−k}/k², for k = 2..K, two seeds each:
+- K = 6: density max 3.60 and 3.43; max |c_n| on [2^6, 2^7) is 1.8e−3 and 1.4e−4.
+- K = 8: density max 2.84 and 2.93; max |c_n| on [2^8, 2^9) is 8.7e−10 and 6.7e−12.
+- Here ψ can have critical points on 𝕋 (where |B'| = 1). There the density has integrable fold singularities, which the
+  histogram smooths. The theorem predicts absolute continuity, not boundedness, near such points.
+
+**Remark 6.1 (uniformity in K) [proved].**
+- Let G := M_{s_2}(z^4)M_{s_3}(z^8)M_{s_4}(z^{16}), a finite Blaschke product.
+- On 𝕋, |G'(ζ)| = Σ_{k=2}^4 2^k(1−s_k²)/|1−s_kζ^{2^k}|² ≥ Σ_{k=2}^4 2^k(1−s_k)/(1+s_k) = 4/7 + 8/17 + 16/31 > 1.55.
+- G is analytic across 𝕋, so 1 − |G(rζ)| = |G'(ζ)|(1−r) + O((1−r)²) uniformly in ζ. Hence |G(z)| < |z| on an annulus
+  A = {1−δ < |z| < 1}.
+- For K ≥ 4, |B_K| ≤ |G| on 𝔻, and the same holds for the infinite product B. So one fixed finite family of boxes in A,
+  with fixed z_0's and fixed I''s covering 𝕋, serves in Lemma 3.2 for every K, with |ψ_K(z_0)| ≤ |G(z_0)|/|z_0| < 1.
+- Therefore the densities of (ψ_K)_*m are bounded uniformly in K ≥ 4, and so is the density for B itself.
+
+---------------------------------------------------------------------------------------------------------------------------
+
+## §7. Checklist for the hostile audit, and an abandoned route
+
+**Delicate points**, in order of risk:
+1. **(F3) Lusin–Privalov.** Used for the meromorphic function zφ'/φ − 1 with nontangential limit 0 on Z.
+   - Check the exact statement: meromorphic functions, angular limits, a set of positive measure.
+   - At ζ ∈ Z, φ → φ(ζ) ≠ 0 nontangentially, so zφ'/φ has no poles in a truncated Stolz angle. The limit is therefore a
+     genuine angular limit of a function holomorphic there.
+2. **Lemma 3.1 uses the unrestricted liminf.**
+   - β as defined in §0 must be the quantity in the Julia–Carathéodory theorem (F2). It is: Julia's lemma and
+     Carathéodory's theorem are stated with the unrestricted liminf, which then equals the nontangential limit of the
+     quotient.
+   - In fact β_rad := liminf_{r→1} J(rζ) equals β at every ζ ∈ 𝕋, so nothing depends on this choice.
+     - If β < ∞, then (F2)(b) along the radius gives φ(rζ) = φ(ζ)(1 − β(1−r)) + o(1−r). Hence J(rζ) → β.
+     - If β = ∞, then β_rad ≥ β = ∞.
+3. **Lemma 3.2.**
+   - Schwarz reflection of F^{−1} across the analytic arc I, so that F is conformal near γ and F' ≠ 0.
+   - F(rη) → F(η) nontangentially.
+   - The change of variables on γ.
+   - The identity V(0) = ∫V* dm for bounded harmonic V.
+   - The Fatou exceptional set N_0 is handled by mapping it back with the diffeomorphism F|_γ.
+4. **Lemma 2.3.**
+   - The test point z = (1−h)ζ lies in Γ_3(ζ_0) because h = |t−t_0| ≥ |ζ−ζ_0|.
+   - The integral formula along [1−h, 1)ζ needs only that φ' be bounded on that radius, which holds since its radial limit
+     exists.
+   - The uniformity Ω(h) → 0 comes from Egorov on K.
+5. **Measurability.**
+   - β, E, E_fin, φ|_{E_fin}, φ'|_{E_fin} are Borel (Lemma 2.1).
+   - E ∩ I' ∩ ψ^{−1}(A) is Borel for Borel A.
+6. **Where "not a rotation" enters.** Only Lemma 2.2. Theorem 3 is valid for all φ; for rotations O_> = ∅.
+7. **No circularity.** Nothing from NS is used beyond the identity §1.1, which is elementary.
+
+**Abandoned route [failed].**
+- Attempt: get absolute continuity on E_∞ from the local constancy of ζ̄ on arcs of length ≪ 1/n, combined with Clark
+  measures of φ.
+- This reproduces the Clark identity and is circular.
+- It was superseded by the local Löwner lemma, which needs no information about the fibres of φ.
+
+**Open after this note [open].**
+- Rates.
+  - For automorphisms, arg ψ has two nondegenerate critical points on 𝕋 (where |φ'| = 1). Stationary phase then
+    suggests c_n = O(n^{−1/2}), with that order attained along a subsequence. This heuristic is not written out.
+  - For general φ the Main Theorem gives no rate.
+- Smallest concrete next question: is ‖dλ_0/dm‖_{L^p} ≤ C(p, |φ(0)|) for some p > 1, uniformly over non-rotations φ?
+  A yes would give a uniform averaged rate Σ_n |λ̂_0(n)|^{p'} ≤ C^{p'} via Hausdorff–Young. The off-E part of c_n,
+  ∫_{𝕋∖E} ψ^n dm, would need a separate bound.
+
+---------------------------------------------------------------------------------------------------------------------------
+
+## §8. Claim ledger (constructor A)
+
+"[proved]" means a complete written proof above. Hostile audit and blind reconstruction are pending (ROLES.md).
+
+| # | Claim | Tag | Where |
+|---|-------|-----|-------|
+| A1 | Shapiro(φ) ⟺ λ_0 Rajchman ⟺ WAT(φ), map by map (k = 0 implies all k) | [proved] | Thm 1 |
+| A2 | β is Borel, E_fin ⊂ E, φ and φ' are Borel on E_fin | [proved] | Lemma 2.1 |
+| A3 | m{ζ ∈ E_fin : β(ζ) = 1} = 0 for non-rotations | [proved] (uses F3) | Lemma 2.2 |
+| A4 | Lusin sets with relative differentiability; lower-Lipschitz criterion | [proved] | Lemmas 2.3, 2.4 |
+| A5 | ψ_*(m\|_{E_fin}) ≪ m for non-rotations | [proved] | Thm 2 |
+| A6 | Box lemma: β(ζ_1) > 1 ⇒ \|φ(z)\| < \|z\| on a polar box at ζ_1 | [proved] | Lemma 3.1 |
+| A7 | Local Löwner lemma: ψ_*(m\|_{E∩I'}) ≤ C·m, C = (1+\|ψ(z_0)\|)/(c(1−\|ψ(z_0)\|)) | [proved] | Lemma 3.2 |
+| A8 | ψ_*(m\|_{E∩{β>1}}) ≪ m for every φ; in particular on E_∞ | [proved] | Thm 3 |
+| **A9** | **Main Theorem: λ_0 ≪ m for every non-rotation φ; hence the WAT conjecture (N166) and Shapiro's question (N228) hold** | **[proved]** | §4 |
+| A10 | Lacunary rate \|c_n\| ≤ exp(−N_Kτ_K); explicit inner example with singular set 𝕋 and β ≡ ∞ | [proved] | Prop 5.1, Ex. 5.1′ |
+| A11 | Σc_nw^n = 1/(1−Θ(w)); Clark measure σ of Θ at 1 equals conj_*λ_0 + (a.c.); Shapiro(φ) ⟺ σ Rajchman | [proved] | Prop 5.2 |
+| A12 | φ(0) = 0: λ_0 ≤ ((1+\|φ'(0)\|)/(1−\|φ'(0)\|))m | [proved] | Remark 5.3 |
+| A13 | Uniform-in-K density bound for truncated lacunary products | [proved] | Remark 6.1 |
+| A14 | Bounded densities and decay of c_n for lacunary and random-zero Blaschke products | [numerical] | §6 |
+| A15 | Local constancy / Clark-fibre route to E_∞ | [failed] | §7 |
+| A16 | Rates of decay of c_n; uniform L^p bounds for dλ_0/dm | [open] | §7 |

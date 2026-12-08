@@ -1,8 +1,9 @@
-STATUS (2026-12-08, note-writer + constructor A; audit pending): conjecture OPEN. Constructor A claims, audit pending:
-(i) Shapiro's question (k = 0) is equivalent to the full WAT conjecture, map by map;
-(ii) WAT holds whenever the angular derivative of φ is finite at a.e. point of E = {|φ| = 1};
-(iii) a lacunary class of inner φ with infinite angular derivative everywhere satisfies WAT.
-The conjecture is thereby reduced to the part of E where the angular derivative is infinite. See §6.
+STATUS (2026-12-08 01:50 UTC, note-writer + constructor A; AUDIT PENDING): open in the literature. Constructor A claims a
+complete proof (`constructor_A.md`, Main Theorem §4). For every holomorphic self-map φ of 𝔻 that is not a rotation,
+λ_0 = ψ_*(m|_E) ≪ m. Hence the WAT conjecture (N166, every k) and Shapiro's question (N228, k = 0) hold. Two mechanisms:
+- Julia–Carathéodory plus Lusin–Privalov where the angular derivative is finite;
+- a local Löwner lemma where the Julia quotient exceeds 1 near the point, which covers infinite angular derivative.
+Nothing is final until a hostile audit and a blind reconstruction both rate it VALID (ROLES.md). See §6.
 
 # wat-conjecture — the WAT conjecture of Nazarov–Shapiro (N166 = P044-Q1) and Shapiro's question (N228 = W001-Q10)
 
@@ -116,20 +117,22 @@ The following quantities are used throughout:
    **The only open case is φ(0) ≠ 0 and m(E) > 0.**
 2. **Inner vs. non-inner.**
    - Inner: E = 𝕋 a.e.; λ_0 = ψ_* m; Aleksandrov–Clark/Löwner structure is available (φ_* m = P_{φ(0)} m).
-   - Non-inner: only E matters. If m(𝕋∖E) > 0, then modulo the off-E part λ_0 is the boundary measure of a Clark-type
-     object (see constructor A, Prop. 4).
+   - Non-inner: only E matters. Modulo an absolutely continuous off-E part, λ_0 is (after conjugation) the Clark
+     measure at 1 of Θ(w) = (wφ)'(z(w)) (constructor A, Prop. 5.2).
 3. **Regularity of φ on E.**
    - (a) Analytic across E except a closed null set: Prop. 2.3 / Cor. 2.4.
    - (b) φ' ∈ H^1, C^{1+ε}, φ' in the Nevanlinna class N, etc.
    - (c) Only measurable boundary behaviour.
    Constructor A shows that only the angular derivative matters, not smoothness of φ on 𝕋.
-4. **The angular derivative.** Split E = E_fin ∪ E_∞.
-   - On E_fin the push-forward is absolutely continuous (constructor A, Thm 2, audit pending).
-   - The open core is φ(0) ≠ 0 and m(E_∞) > 0. Via Clark theory this means the singular continuous parts of the Clark
-     measures μ_α of φ are nonzero for a set of α of positive measure (constructor A, Remark 2.6).
-   - Within this core, the lacunary case is settled (constructor A, Prop. 3).
-   - Natural open test class: Blaschke products with B(0) ≠ 0 whose zeros are dense near every point of 𝕋 at a rate making
-     β ≡ ∞, without lacunary structure (e.g. non-equally-spaced or random zero sets per level).
+4. **The angular derivative.** Split E = E_fin ∪ E_∞, with β the unrestricted liminf of the Julia quotient J.
+   - On E_fin the push-forward is absolutely continuous (constructor A, Thm 2). The critical set {β = 1} is null
+     (Lemma 2.2).
+   - On E ∩ {β > 1}, which contains E_∞, the push-forward has locally bounded density (constructor A, Thm 3).
+     - β(ζ_1) > 1 forces |φ(z)| < |z| on a full polar box at ζ_1.
+     - There ψ = φ/z is a holomorphic self-map of the box, and Löwner's argument applies after a Riemann map.
+   - The former open core, φ(0) ≠ 0 and m(E_∞) > 0, is thereby closed, if the audit confirms (constructor A, §4).
+   - The lacunary case also has an explicit rate (Prop. 5.1). Non-lacunary random-zero tests behave as predicted
+     (numerics, §6 of constructor A).
 
 ## 5. Forbidden / false routes
 
@@ -146,6 +149,14 @@ The following quantities are used throughout:
   needs no continuity of the boundary map.
 - **SAT-type quantitative mean bounds do not give pointwise decay.** Shayya/Abi-Khuzam bounds of order 1/(log N log log N)
   on averages of |b|² cannot exclude a sparse sequence of n with |b_{n,n}| ≥ c.
+- **Counterexample searches.**
+  - Lacunary products are not counterexamples (constructor A, Prop. 5.1).
+  - Constructions in which ψ collapses a set of positive measure onto a null set ("Cantor-staircase" type) are excluded:
+    on E_fin by Lemma 2.2 with Theorem 2, and on {β > 1} by Lemma 3.2.
+  - If the Main Theorem survives audit, no counterexample exists. A purported one must break Lemma 2.2, Theorem 2 or
+    Lemma 3.2 of constructor A.
+- **The radial liminf is not the issue.** liminf_{r→1} J(rζ) = β(ζ) at every ζ (Julia–Carathéodory). The box lemma
+  uses the unrestricted liminf, and the two agree.
 
 ## 6. Claim ledger
 
@@ -156,11 +167,19 @@ reconstruction are pending, so no claim is final. Other tags: [conditional on X]
 |---|-------|-----|---------|
 | K1 | Known cases of §3 (φ(0) = 0; m(E) = 0; Prop. 2.3 with continuity on V; Cor. 2.4; MWAT; (C,α)) | literature | §3 |
 | C1 | For every φ: Shapiro(φ) ⟺ λ_0 Rajchman ⟺ WAT(φ). k = 0 implies all k because λ_k ≪ λ_0 and Rajchman measures form a band. So N228 ⟺ N166, map by map. | [proved] | constructor_A §1, Thm 1 |
-| C2 | Critical set is null: for φ not a rotation, m{ζ ∈ E_fin : β(ζ) = 1} = 0 (Julia–Carathéodory + Lusin–Privalov applied to zφ'/φ − 1). | [proved] | constructor_A Lemma 2.1 |
-| C3 | Angular-derivative criterion: ψ_*(m\|_{E_fin}) ≪ m for every non-rotation φ. Hence WAT(φ) holds whenever β < ∞ a.e. on E, and in general WAT(φ) ⟺ ψ_*(m\|_{E_∞}) Rajchman. | [proved] | constructor_A Thm 2 |
-| C4 | Corollaries of C3: WAT holds if φ' ∈ N (in particular φ' ∈ H^p for some p > 0, φ ∈ A^1, φ Lipschitz on 𝕋); for E a fat Cantor set with φ smooth; for Blaschke/inner B·S_σ with Σ(1−\|z_n\|)^α < ∞ (some α < 1/2) and σ = Σc_jδ_{ξ_j}, Σc_j^p < ∞ (some p < 1/2), including singular set = 𝕋. | [proved] | constructor_A Cor 2.4–2.5 |
-| C5 | Lacunary products φ = Π G_k(z^{N_k}) (N_k \| N_{k+1}, G_k(0) ∈ (0,1), Σ(1−G_k(0)) < ∞): \|c_n\| ≤ exp(−N_Kτ_K) for N_K ≤ n < N_{K+1}, τ_K = Σ_{k>K}(1−G_k(0)). Hence WAT if N_Kτ_K → ∞. Explicit inner example with singular set 𝕋 and β ≡ ∞ (not covered by NS or C3). | [proved] | constructor_A Prop 3 |
-| C6 | Generating function: Σ_n c_n w^n = 1/(1−Θ(w)), Θ(w) = wφ'(z(w)), z(w) = fixed point of wφ. Shapiro(φ) ⟺ the Clark measure σ of Θ at 1 is Rajchman; σ = conj_*λ_0 + (a.c.). | [proved] | constructor_A Prop 4 |
-| C7 | Clark-measure form of the open core: m(E_∞) = ∫ ‖(μ_α)_{sc}‖ dm(α), so β < ∞ a.e. on E ⟺ (μ_α)_s purely atomic for a.e. α. | [proved modulo cited Aleksandrov disintegration] | constructor_A Remark 2.6 |
-| M1 | Missing lemma: φ(0) ≠ 0, m(E_∞) > 0 ⇒ ψ_*(m\|_{E_∞}) Rajchman. By C3 this is equivalent to the conjecture. Heuristic support: β = ∞ is "transversal" (fibres of φ move infinitely slowly relative to α). | [open] | constructor_A §4 |
-| F1 | Attempt to get absolute continuity on E_∞ by local constancy of ζ̄ on arcs of length ≪ 1/n: circular (reproduces the Clark identity). | [failed] | constructor_A §5 |
+| C2 | Critical set is null: for φ not a rotation, m{ζ ∈ E_fin : β(ζ) = 1} = 0 (Julia–Carathéodory + Lusin–Privalov applied to zφ'/φ − 1). | [proved] | constructor_A Lemma 2.2 |
+| C3 | Finite angular derivative: ψ_*(m\|_{E_fin}) ≪ m for every non-rotation φ (Julia–Carathéodory differentiability on Lusin sets + lower-Lipschitz criterion). Corollaries such as φ' in the Nevanlinna class or sparse Blaschke products are listed in Remark 2.5, not written out, and superseded by C6. | [proved] | constructor_A Lemmas 2.1, 2.3, 2.4, Thm 2 |
+| C4 | Box lemma and local Löwner lemma: if β(ζ_1) > 1 then \|φ(z)\| < \|z\| on a polar box R at ζ_1. For a compact subarc I' of the outer side of R, ψ_*(m\|_{E∩I'}) ≤ C·m with C = (1+\|ψ(z_0)\|)/(c(1−\|ψ(z_0)\|)), c = min_{I'}\|(F^{−1})'\|, F a Riemann map of R. | [proved] | constructor_A Lemmas 3.1, 3.2 |
+| C5 | For every φ, ψ_*(m\|_{E∩{β>1}}) ≪ m with locally bounded density; in particular on E_∞ ⊂ {β > 1}. | [proved] | constructor_A Thm 3 |
+| **C6** | **Main Theorem: for every holomorphic φ: 𝔻 → 𝔻 that is not a rotation, λ_0 = ψ_*(m\|_E) ≪ m. Hence \widehat{φ^n}(n−k) → 0 for every k (WAT conjecture, N166) and [z^n]φ^n → 0 (Shapiro's question, N228).** | **[proved]** | constructor_A §4 |
+| C7 | Lacunary products φ = Π G_k(z^{N_k}) (N_k \| N_{k+1}, G_k(0) ∈ (0,1), Σ(1−G_k(0)) < ∞): \|c_n\| ≤ exp(−N_Kτ_K) for N_K ≤ n < N_{K+1}, τ_K = Σ_{k>K}(1−G_k(0)). Explicit inner example with singular set 𝕋 and β ≡ ∞: \|c_n\| ≤ exp(−n/(2 log_2(2n))). | [proved] | constructor_A Prop 5.1, Ex. 5.1′ |
+| C8 | Generating function: Σ_n c_n w^n = 1/(1−Θ(w)), Θ(w) = wφ'(z(w)), z(w) = fixed point of wφ. The Clark measure σ of Θ at 1 satisfies σ = conj_*λ_0 + (a.c.); Shapiro(φ) ⟺ σ Rajchman. With C6, σ ≪ m. | [proved] | constructor_A Prop 5.2 |
+| C9 | φ(0) = 0: λ_0 ≤ ((1+\|φ'(0)\|)/(1−\|φ'(0)\|))·m. Truncated lacunary products: density bounded uniformly in K. | [proved] | constructor_A Remarks 5.3, 6.1 |
+| N1 | Histogram densities of arg ψ bounded (≈1.44–1.59 lacunary, K = 6..12; ≈2.8–3.6 random zeros); Prop 5.1 bound respected (ratio ≤ 0.738); c_n decays. | [numerical] | constructor_A §6, `code_A/` |
+| M1 | Former missing lemma (ψ_*(m\|_{E_∞}) Rajchman when φ(0) ≠ 0, m(E_∞) > 0). Resolved by C5: in fact ≪ m. | [proved] (via C5) | constructor_A Thm 3 |
+| F1 | Absolute continuity on E_∞ from local constancy of ζ̄ on arcs of length ≪ 1/n plus Clark fibres: circular (reproduces the Clark identity). | [failed] | constructor_A §7 |
+| O1 | Rates: no rate for general φ. Next question: is ‖dλ_0/dm‖_{L^p} ≤ C(p, \|φ(0)\|) for some p > 1? For automorphisms, stationary phase suggests c_n = O(n^{−1/2}), sharp along a subsequence (heuristic only). | [open] | constructor_A §7 |
+
+Audit priorities, from constructor_A §7: (1) the exact form of the Lusin–Privalov theorem for meromorphic functions with
+angular limits; (2) Lemma 3.2 (Schwarz reflection of the Riemann map of the polar box, nontangential approach of F(rη),
+change of variables on the arc); (3) the Egorov/Lusin uniformity in Lemma 2.3.

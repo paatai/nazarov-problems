@@ -49,7 +49,7 @@ def ratio(x, lam):
 
 if __name__ == "__main__":
     rng = np.random.default_rng(20261208)
-    for r, ns in [(2, 60000), (3, 60000), (5, 20000)]:
+    for r, ns in [(2, 100000), (3, 100000), (5, 40000), (8, 20000), (10, 20000)]:
         x = simulate(r, ns, rng)
         g = np.array_split(x, 10)
         m, k2, k3 = cum(x)

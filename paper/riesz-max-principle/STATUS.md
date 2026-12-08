@@ -1,0 +1,205 @@
+# Status — paper/riesz-max-principle
+
+- Target: riesz-max-principle (problem N047).
+  - The question is Conjecture 1.1 of Eiderman and Nazarov, *On the maximum principle for the Riesz transform* (arXiv:1701.04500;
+    Oper. Theory Adv. Appl. 261 (2018)). The paper quotes it verbatim from `data/src/P118/main.tex`, lines 102–108, together with
+    the convention on constants (line 100) and the abstract (line 75).
+  - Further verbatim quotes in §1.1, §2.1 and §8:
+    - [EN18]: lines 121 ("this method does not work for s<d−1"), 129 (the obstacle sentence), 133 (the Melnikov sentence) and 252
+      (the Prat–Tolsa sentence).
+    - Jaye's formulation of the question: Oberwolfach Report 34/2017, p. 2124 (PDF text kept in /tmp only).
+    - [JNV13]: `data/src/P083/JNVJul2012.tex`, line 135.
+    - [NToV14]: `data/src/P082/main.tex`, line 196.
+    - [Tol26]: §4 of the arXiv:2607.16457 source (kept in /tmp only), lines 856–857.
+- Answer, with the scope of `targets/riesz-max-principle/AUDIT.md` (coordinator's verdict, 2026-12-07 16:57 PT): **N047 is
+  PARTIAL.**
+  - Open: MP(d,s) for 1 ≤ s < d−1, with main instance d = 3, s ∈ [1, 2). The missing lemmas (ML_s) and (ML_1) are stated as
+    Problems 2 and 3.
+  - Proved:
+    - Theorem A: on m-planes with m−1 ≤ s < m the best constant is ρ_m(s). It is a supremum, not attained, and the upper bound
+      also holds for signed densities. In ℝ³ at s = 1 it is π/2. New as far as we can tell.
+    - Theorem B: C*(d,s) ≥ ρ_m(s) for every integer 1 ≤ m ≤ d−1 and every 0 < s < m. So C*(d,s) → ∞ as s ↑ m, including the
+      constant of [EN18, Theorem 2.3] as s ↑ 1 (ρ_1(s) ~ 2/(π(1−s))). New as far as we can tell.
+    - Theorem C: C*(d,s) ≥ (1+ρ_m(s)²)^{1/2}, and C*(3,1) ≥ (1+π²/4)^{1/2} > 1.8620. New as far as we can tell.
+    - Theorem D: s = 1, measures with continuous density on a round sphere in ℝ³; constant 19.2. Partly known (the constant
+      normal component is classical).
+    - Theorem E: (V3) with coefficient 1 and an explicit C_1; for 0 < s < d−1, MP ⟺ the density form. Known in essence.
+  - The abstract, §1.4 ("Scope and credit") and §8 (first paragraph and "Summary") all say that the result is partial.
+- Paper: `main.tex` / `main.pdf`, **16 pp.**, titled "The maximum principle for Riesz transforms below codimension one: sharp
+  planar constants and lower bounds" (`main.tex` md5 2e8b4739a99a7aaa50421ce0750112ed, `main.pdf` md5
+  dd28b36a0971e0d237389baede185a2f).
+  - The author line is "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`). The PDF Author is "Curated by Paata Ivanisvili",
+    and Creator and Producer are empty. hyperref is loaded with `hidelinks,hypertexnames=false`.
+  - Built with three pdflatex passes: no warnings, no undefined references, no over- or underfull boxes. Auxiliary files removed.
+  - The only mention of companies or software agents is the required last line before the bibliography (unnumbered
+    Acknowledgments subsection): "This work was done with Grok Bot and Cursor agents."
+  - Structure:
+    - §1: the question (verbatim), the precise question (Problem 1), Theorems A–E, scope and credit, numerical checks;
+    - §2: known results (K1)–(K7) and preliminaries (kernel estimates, continuity, thickening, heredity, ρ_m);
+    - §3: the planar extension identity, the representation formula, the duality bound, the in-plane principle, the upper bound of
+      Theorem A;
+    - §4: the homogeneous flat field, log-scale truncation, sharpness, Theorems A and B;
+    - §5: Theorem C and Table 1;
+    - §6: Theorem D;
+    - §7: Theorem E and the constraints on counterexample sequences;
+    - §8: open problems, the missing lemmas, Questions 4–6;
+    - Appendix A: numerical evidence (labelled evidence only; [numerical] tags).
+- Written from `targets/riesz-max-principle/`: `NOTE.md` (§§1–3 for the quotes), `constructor_A.md`, `audit_hostile.md`,
+  `blind_reconstruction.md`, `AUDIT.md`, and the outputs in `code_A/`, `code_audit/` and `code_blind/` (evidence only).
+  - The proofs of Theorems A, B, C, D and E are those of the blind reconstruction:
+    - Theorem A: §§0–3;
+    - Theorem B: §4;
+    - Theorem C: §5, the tangent-plane construction for all 0 < s < m;
+    - Theorem D: §6;
+    - Theorem E: §7.
+  - The proof of Proposition 3.2 (identities (I0)–(I2)) is the blind's §1, Steps 1–3: Gaussian subordination, analytic
+    continuation in the exponent, then differentiation in w and t, and s = 1 by continuity.
+  - Exception: Corollary 3.6 (Θ_m(s) = ρ_m(s) for m ≥ 2, s ≥ 1) has a new short proof by the Cauchy–Schwarz inequality with
+    weight |u|. It replaces the blind's concavity argument.
+  - **Theorem D, constant 19.2.** The argument is that of `blind_reconstruction.md` §6 (cap flux θ_μ ≤ 4A, then cap averaging
+    with a near/far split). It is **not the constructor's argument**: the constructor's constant 2121 comes from (V3) with
+    θ_μ ≤ 4A. The 19.2 argument is given in full and was rechecked line by line while writing, but it was **not hostile-audited**.
+    The hostile audit covered the 2121 version. The paper also notes, after the proof, that Steps 1–3 with Theorem E(a) give the
+    cruder constant 1 + 4C_1(3,1) < 8300.
+  - From the constructor (statements as verified by the hostile audit):
+    - Lemma 7.3 (two-point diametral bound, L13), Lemma 7.4 (far-field bound, L4), Proposition 7.5 (isolated clusters, L13);
+    - Proposition 8.2 (MP(3,1) ⟹ (ML_1), L11);
+    - the formulations of (ML_s) and (ML_1) (constructor §5.3).
+  - The hostile fixes:
+    - F1: every decimal lower bound is rounded down (1.5707, 1.9279, 10.676, 1.8620, 2.1718, 2.8062, 4.7605, 10.723; for m = 1,
+      1.6692, 2.9630, 6.7970, 64.102 and 1.9458, 3.1272, 6.8701, 64.109; 1.19967; ρ_2(1.8) = 5.6615). The decimals were
+      recomputed with 30-digit arithmetic by `code/check_constants.py`.
+    - F2: Theorem A and its proof say "supremum ... not attained", with the reason (equality forces |F| ≡ A a.e.).
+    - F3: the thin shells of Theorem D use g_δ continuous on ℝ with support in [1, 1+δ], so μ_δ has a continuous density.
+    - F4: the numerical claims of NOTE §5 that the paper uses (the plane is best among homogeneous cones; no cone has vanishing
+      radial component) are in Appendix A.4 with [numerical] tags. The heuristic "curvature at a fixed larger scale helps only
+      by a bounded factor" is omitted.
+    - F5: the sentence after the proof of Theorem D says that thin shells are treated only as δ → 0 with a fixed angular
+      profile, and that nothing is proved at a fixed positive thickness. Lemma 2.3 treats thickenings likewise.
+    - F6: Remark (b) of the constructor's Theorem 4.7 is Question 5, not a claim.
+    - F7: (8.1) is cited as known [Mel95, MV95, Far00].
+    - F8: Proposition 7.5 uses the strict inequality A_n < 2^{−s−3}c.
+    - F10: §8.1 contains the sentence "This is an inference: we have not re-verified the hypotheses of [JN18, Lemma 8.4] and of
+      [Vih96, Lemma 2] for s ≥ 1", so (C_s) is conditional.
+    - F9 (optional; the constructor's Step 1(i) integration by parts) does not apply: the paper uses the blind's proof.
+- Not claimed:
+  - the constructor's L8 (line × cross-section infinite model) and the heuristics of NOTE §5;
+  - any lower bound for the sphere class near 1.862: the sphere-carried variant of Theorem C is numerical only (Appendix A.3);
+  - (C_s) for s ≥ 1 and the converse (ML_1) ⟹ MP(3,1): both are stated as conditional, with the missing inputs named.
+
+## Contents and status of the results
+Numbering is as in the compiled paper. "Verified" refers to `AUDIT.md`, that is, the hostile audit together with the blind
+reconstruction R1–R6. "BEYOND" means beyond the verified list: these items need a blind check by the paper audits.
+
+| Item | Statement | Status |
+|---|---|---|
+| §1.1 | Verbatim quotes of [EN18] (Conjecture 1.1, constants, abstract), [Jay17], [JNV13], [NToV14], [Tol26] | from the sources (line numbers above) |
+| §1.2, Problem 1 | 𝒜_d, C*(d,s), θ_μ; Problem 1 = [EN18, Conjecture 1.1] for d ≥ 3, 1 ≤ s < d−1 | as in `NOTE.md` §1. The remark that Jaye's smooth densities give the same C* is Remark 2.4 (BEYOND) |
+| (K1)–(K7) | Known results: s = d−1; d−1 < s < d [ENV14]; 0 < s < 1 [EN18, Thm 2.3] via [PT15]; radial densities [EN18, Prop. 3.1]; componentwise failure [EN18, Prop. 2.1]; signed counterexample [EN18, §4] against [VE13, Conj. 7.3]; flux estimate [EN18, Lemma 2.2] | checked against `data/src/P118/main.tex` (lines 104–137, 143, 173, 230–300, 304, 340ff). The sentence "Proposition 3.7 with m = d gives the same conclusion for continuous densities of any sign" is from the blind (§2) |
+| Lemma 2.1 | C_K = max(1,s)2^{s+1}; tail bound (s+1)θ/t; ∫_{B(w,t)}\|y−w\|^{1−s}dμ ≤ max(1,s)θt | from the blind (§7, R5); verified |
+| Lemma 2.2 | Continuity and boundedness of R^sν under ν(B(x,r)) ≤ Λr^β, β > s | blind Lemma 0.1; verified |
+| Lemma 2.3 | Thickening with continuous φ; ratio inequality | blind Lemma 0.2 with continuous φ (F3); verified. The last statement (φ > 0 near 0 ⟹ supp ν ⊂ supp ν_δ and the ratios converge) is BEYOND |
+| Remark 2.4 | C* is unchanged under C^∞ densities; (K2) for continuous densities from [ENV14] | BEYOND |
+| Cor. 2.5 | Heredity C*(m,s) ≤ C*(d,s) | verified (L5); folklore (hostile §4) |
+| Lemma 2.6 | Monotonicity and asymptotics of ρ_m; special values | elementary; values recomputed by the script |
+| Lemma 3.1, Prop. 3.2, Thm 3.4 | Moments of P_1; identities (I0)–(I2); representation formula | blind (0.1)–(0.2), Thm 1.1, Thm 1.2; verified (R1). P_t is the Caffarelli–Silvestre kernel for m−1 < s < m [CS07] |
+| Cor. 3.6 | Duality bound; Θ_m(s) = ρ_m(s) for m ≥ 2, s ≥ 1 | statement verified (blind Cor. 1.3, Thm 1.4). The Cauchy–Schwarz proof is BEYOND |
+| Prop. 3.7 | In-plane principle, m−1 ≤ s < m, signed f | blind Prop. 2.1; verified. For m−1 < s < m it is the componentwise principle of [ENV14], credited in the text |
+| Thm 3.8 | Upper bound of Theorem A for signed f, with strict inequality | verified (blind §3; hostile F2) |
+| Remark 3.9 | For m ≥ 2, 1 ≤ s < m, f ≥ 0: the best constant on m-planes lies in [C*(m,s), ρ_m(s)C*(m,s)] | BEYOND |
+| Lemmas 4.1, 4.2, Prop. 4.3 | Homogeneous field H; log-scale truncation (Dini); c_F = N_0/ρ_m(s) and the sharpness ratio | blind Lemma 3.2, Lemma 3.3, Thm 3.4; verified (R1). c_F also checked by direct quadrature (Appendix A.1) |
+| Remark 4.4 | Gauss's law at (m,s) = (2,1): c_F = 2π, N_0 = π² | elementary; BEYOND (minor) |
+| Thm A | Sharp planar constant ρ_m(s), m−1 ≤ s < m, supremum not attained; π/2 in ℝ³ at s = 1 | NEW as far as we can tell; verified (L19 with F2; blind R1, also for signed f) |
+| Thm B | C*(d,s) ≥ ρ_m(s) for all 0 < s < m ≤ d−1; blow-up as s ↑ m; (1) the [EN18] constant ≥ ρ_1(s) ~ 2/(π(1−s)); (2) blow-up as s ↑ d−1 | NEW as far as we can tell; verified (L14 with F1, L17; blind R2, which removes s ≥ 1) |
+| Remark 4.5 | (a) any proof near s = d−1 loses a factor ≍ (d−1−s)^{−1}; (b) nothing at s = m; (c) no analogue of Thm A on lines for s ≥ 1 | (a), (b) direct consequences of Thm B; (c) BEYOND |
+| Thm C, Table 1 | C*(d,s) ≥ (1+ρ_m(s)²)^{1/2}; C*(3,1) ≥ 1.8620; planar measures are not extremal for m−1 ≤ s < m | NEW as far as we can tell; verified (L20 with F1, F6; blind R3, whose tangent-plane proof is used). Table decimals rounded down (script) |
+| Thm D | s = 1, continuous density on a round sphere in ℝ³: constant 19.2; normal component −M/(2a); sup over S = sup over supp μ; θ_μ ≤ 4A; thin shells as δ → 0 | PARTLY KNOWN / new as far as we can tell (hostile §4). Verified: L12 (constant 2121, with F3) and blind R4 (constant < 19.2). The 19.2 proof is the blind's and was not hostile-audited (BEYOND item 1) |
+| Remark after Thm D | Nothing at fixed thickness; Steps 1–2 hold for signed f; Steps 1–3 with Thm E(a) give 1 + 4C_1(3,1) < 8300 | F5; the signed-f remark is from the blind (§10); the last sentence is BEYOND |
+| Remark 6.2 | Uniform sphere: g(6/5) = 5/6 + (11/72) log 11 = 1.199678…; class constant in [1.19967, 19.2] | L16 with F1. The closed-form evaluation at R = 6/5 is BEYOND (checked by the script) |
+| Thm E(a) | sup_{ℝ^d}\|R^sμ\| ≤ sup_{supp μ}\|R^sμ\| + C_1θ_μ, C_1 = (7/3)4^s + 8 max(1,s)4^{d+1} + (s+1) max(1,s)2^s, all 0 < s < d | KNOWN in essence ([EN18, proof of Thm 2.3], [NTV98, Thm 7.1]); verified (L1; blind R5, whose C_1 is used: C_1(3,1) = 2061.33, against 530 in the constructor's version) |
+| Lemma 7.1, Thm E(b), (c) | Flux bound c_2 = d2^{s+1}/(d−s−1); MP ⟺ density form, with C′ ≤ c_2C* and C* ≤ 1 + C_1C′ | verified (L2, L3; R5). Easy half of [EN18, Lemma 2.2] |
+| (7.2) | Counterexample sequences: θ = 1, A_n → 0, c_2^{−1} ≤ sup\|R^sμ_n\| ≤ C_1 + A_n | direct consequence of Thm E (as in the constructor §1) |
+| Lemmas 7.3, 7.4, Prop. 7.5 | Two-point bound ν(ℝ^d)/(4D^s); far-field bound μ(ℝ^d)/(2D^s), s ≥ 1; isolated clusters with Λ_0 = 2^{s+3}C_K(s+1)/c (strict) | verified (L13, L4; F8) |
+| §8.1, (C_s) | Compactness statement; the ingredients of [EN18]; the inference sentence | L9, conditional (F10) |
+| Problem 2 (ML_s) | Non-existence of nonzero s-reflectionless measures with growth Cr^s, s ∈ (1, d−1) non-integer | open (constructor §5.3; AUDIT) |
+| (8.1) | ∫\|R^1μ\|²dμ = c²(μ)/6 for μ ∈ 𝒜_d, and c²(μ_n) = o(μ_n(ℝ^d)) along counterexample sequences | KNOWN [Mel95, MV95, Far00] (F7); verified (L15; blind R6) |
+| Problem 3 (ML_1), Prop. 8.2 | Stability of lines; MP(3,1) ⟹ (ML_1) with ε_0 ≤ 1/40, ε_0 < (120C*)^{−1} | open; the implication is verified (L11) |
+| §8.2, converse | (ML_1) ⟹ MP(3,1) if (C_1) holds and 1-reflectionless measures with linear growth in ℝ³ are flat | conditional, as in the constructor; "flatness in ℝ³ is not known to us" ([Tol26, §4] covers the Cauchy transform in the plane) |
+| Questions 4–6 | Rate (2−s)C*(3,s); C*(3,1) > (1+π²/4)^{1/2} and general surfaces; spheres for 1 < s < 2 | Question 5 is the former Remark (b) of Thm 4.7 (F6). The formulations of Questions 4 and 6 are BEYOND (questions only) |
+| Appendix A | Numerical evidence A.1–A.6 | evidence only; sources below |
+
+## Statements beyond the verified list (each needs a blind check by the paper audits)
+1. Theorem D with the constant 19.2. The argument is `blind_reconstruction.md` §6, not the constructor's (2121 via (V3)). It was
+   checked by the blind reconstruction itself, and again line by line while writing, but not by the hostile audit. Particular
+   points:
+   - the cap-flux identity on S² and the bound μ(B(x_0,r)) ≤ τr + Mr²/4 (6.1);
+   - θ_μ ≤ 4A;
+   - the near part ≤ 9A (via ⟨\|y−·\|^{−1}⟩ ≤ 2/δ, the cap maximizing ∫\|y−z\|^{−1});
+   - the far part ≤ √2(5+4/e)A < 9.16A (via \|K(b)−K(c)\| = \|b−c\|/(\|b\|\|c\|) and the layer-cake bound);
+   - the total 19.1521… < 19.2.
+2. Corollary 3.6: the Cauchy–Schwarz proof of Θ_m(s) = ρ_m(s) (weight \|u\|; uses ∫P_1\|u\|^{−1} = ρ_m(s)(m−s)/(m−1) ≤ ρ_m(s)).
+   The statement is verified; this proof is new.
+3. Lemma 2.3, last statement (φ > 0 near 0 ⟹ supp ν ⊂ supp ν_δ and the ratio of ν_δ converges to that of ν), and Remark 2.4
+   (C*(d,s) is unchanged if continuous densities are replaced by C^∞ ones; (K2) then holds for continuous densities).
+4. Remark 3.9: for m ≥ 2, 1 ≤ s < m and f ≥ 0, the best constant over planar measures on m-planes lies between C*(m,s) and
+   ρ_m(s)C*(m,s).
+5. Remark 4.5(c): for s ≥ 1 the field of f dH¹ on a line is discontinuous (s = 1) or unbounded (s > 1) across the line, so
+   Theorem A has no analogue for m = 1.
+6. Remark 4.4: c_F = 2π and N_0 = π² at (m,s) = (2,1) by Gauss's law (a consistency check of Proposition 4.3(a)).
+7. The sentence after the proof of Theorem D: Steps 1–3 with Theorem E(a), applied to thin shells, give the constant
+   1 + 4C_1(3,1) < 8300.
+8. Remark 6.2: g(6/5) = 5/6 + (11/72) log 11 = 1.1996784… (the hostile audit verified 1.19967 and the maximum 1.1996786).
+9. Theorem C, last sentence: for m ≥ 2 and m−1 ≤ s < m, planar measures on m-planes have ratios below ρ_m(s) < (1+ρ_m(s)²)^{1/2},
+   so they are not extremal. This is immediate from Theorems 3.8 and C.
+10. The formulations of Questions 4 and 6, and the inequality liminf_{s↑2} (2−s)C*(3,s) ≥ 1 before Question 4 (from Theorem B
+    and Lemma 2.6).
+11. §8.2: the description of the conditional converse of Proposition 8.2 (blow-up limits at dense balls would be lines) and the
+    statement that flatness of 1-reflectionless measures in ℝ³ is not known to us.
+12. Appendix A.1: the direct quadrature of c_F (new in `code/check_constants.py`; relative agreement 4·10^{−10} or better).
+
+## References
+Sixteen items. Every DOI was resolved on Crossref while writing; authors, titles, journals, volumes, issues, pages and years match
+the entries, except where noted.
+- [EN18]: the content (Conjecture 1.1, Theorem 2.3, Lemma 2.2, Propositions 2.1 and 3.1, §4) was checked against
+  `data/src/P118/main.tex`. Crossref: Oper. Theory Adv. Appl., pp. 257–266, 2018. The volume number 261 and the book title "50
+  Years with Hardy Spaces" are as in `NOTE.md` (lines 10–11); Crossref gives the series but not the volume.
+- [Jay17]: the title of Jaye's abstract is "Reflectionless measures for Calderón–Zygmund operators" (joint work with F. Nazarov),
+  Oberwolfach Report 34/2017, pp. 2123–2124, checked against the report PDF (kept in /tmp). `NOTE.md` gives a different title,
+  which is wrong. The quoted question is on p. 2124. Crossref gives the whole report (vol. 14, no. 3, pp. 2101–2164).
+- [Tol26]: Crossref gives "Proceedings of the International Congress of Mathematicians 2026 – Volume 2: Plenary Lectures",
+  pp. 313–340, doi:10.1137/25M1804054. The DOI was first taken from the arXiv metadata of 2607.16457. The quoted sentences (§4)
+  and the reflectionless passage were checked against the arXiv source.
+- [JNV13], [NToV14]: the quoted sentences were checked against `data/src/P083/JNVJul2012.tex` (line 135) and
+  `data/src/P082/main.tex` (line 196). Bibliographic data from Crossref.
+- [PT15]: Crossref and the journal's volume index give vol. 40 (2015), pp. 957–968. No issue number is cited because neither
+  source gives one.
+- [MV95], [NTV98]: Crossref lists no title for these IMRN articles, only the first page (325 and 463). The titles and last pages
+  are the standard ones and agree with `blind_reconstruction.md` §8 (MV95) and with the bibliography of [EN18],
+  `data/src/P118/main.tex` line 392 (NTV98).
+- [Mel95], [Far00], [CS07], [ENV14], [JN18], [NTV03], [VE13], [Vih96]: Crossref, all fields matching.
+- Theorem and lemma numbers inside references:
+  - [EN18, Thm 2.3, Lemma 2.2, Props 2.1, 3.1] and [VE13, Conj. 7.3] were checked against the [EN18] source.
+  - [NTV98, Thm 7.1], [JN18, Lemma 8.4] and [Vih96, Lemma 2] are as cited in [EN18] (source lines 230–300). They were not
+    checked against those papers.
+  - [PT15, Thm 1.1] is as in `NOTE.md` and the hostile audit.
+
+## Reproducibility (`code/`)
+- `code/check_constants.py` (single-threaded; numpy, scipy, mpmath; about 6 s). Its output is `code/check_constants.txt`. It
+  computes:
+  - the closed forms ρ_m(s), (1+ρ_m(s)²)^{1/2}, N_0 and c_F = N_0/ρ_m(s), with every decimal of Table 1 and §1 rounded down from
+    30-digit values;
+  - c_F by direct quadrature of the in-plane field of \|w\|^{s−m} at e_1 for seven (m,s), agreeing with N_0/ρ_m(s) to a relative
+    error of 4·10^{−10} or better;
+  - the identities (I0)–(I2) at m = 2 by quadrature, to 10 digits;
+  - the moments of P_1, to about 10^{−11};
+  - the sharpness table Q(ε) of A.2;
+  - the sphere constant 1 + 9 + √2(5+4/e) = 19.1521…;
+  - C_1 and c_2 (C_1(3,1) = 2061.33…, c_2(3,1) = 12);
+  - g(6/5) and max g = 1.1996786 (Remark 6.2, A.6).
+- Appendix A.3 (ratios 1.572471 … 1.862025) is the hostile auditor's computation, `targets/riesz-max-principle/code_audit/
+  audit_curvature_s1.py` and `.txt`. A.4 is the constructor's LP search (`code_A/`, `constructor_A.md` §3). A.5 and A.6
+  (except max g) are from `code_blind/` (`blind_reconstruction.md` §9). These are not copied into `code/`. All are evidence
+  only and carry [numerical] tags in the paper.
+
+## Status
+**Awaiting paper audits.**

@@ -1,10 +1,10 @@
 == (1) lacunary B_K, s_k = 1 - 1/k^2 ==
-K= 6 |B(0)|=0.5833 density max=1.589 min=0.569 max_{n>=8}|c_n|=5.55e-02 at n=8 |c_n| for n=8,64,512,4096: 5.55e-02 5.52e-06 0.00e+00 4.83e-05 Prop5.1-violations=0
-K= 8 |B(0)|=0.5625 density max=1.505 min=0.615 max_{n>=8}|c_n|=4.15e-02 at n=8 |c_n| for n=8,64,512,4096: 4.15e-02 5.38e-07 0.00e+00 1.39e-04 Prop5.1-violations=0
-K=10 |B(0)|=0.5500 density max=1.465 min=0.642 max_{n>=8}|c_n|=3.47e-02 at n=8 |c_n| for n=8,64,512,4096: 3.47e-02 3.56e-04 0.00e+00 5.64e-04 Prop5.1-violations=3
-K=12 |B(0)|=0.5417 density max=1.440 min=0.658 max_{n>=8}|c_n|=3.08e-02 at n=8 |c_n| for n=8,64,512,4096: 3.08e-02 2.10e-04 0.00e+00 2.37e-04 Prop5.1-violations=9
+K= 6 |B(0)|=0.5833 density max=1.588 min=0.569 Prop5.1 violations=0 max|c_n|/bound=0.738 | max|c_n| on [2^j,2^(j+1)): j=3:5.5e-02 j=4:1.8e-02 j=5:4.5e-04 j=6:5.5e-06
+K= 8 |B(0)|=0.5625 density max=1.504 min=0.615 Prop5.1 violations=0 max|c_n|/bound=0.738 | max|c_n| on [2^j,2^(j+1)): j=3:4.1e-02 j=4:1.0e-02 j=5:1.2e-04 j=6:5.4e-07 j=7:1.1e-12 j=8:2.2e-15
+K=10 |B(0)|=0.5500 density max=1.463 min=0.642 Prop5.1 violations=0 max|c_n|/bound=0.738 | max|c_n| on [2^j,2^(j+1)): j=3:3.5e-02 j=4:7.1e-03 j=5:5.4e-05 j=6:1.3e-07 j=7:6.4e-14 j=8:2.5e-15 j=9:1.4e-15 j=10:2.3e-16
+K=12 |B(0)|=0.5417 density max=1.438 min=0.659 Prop5.1 violations=0 max|c_n|/bound=0.738 | max|c_n| on [2^j,2^(j+1)): j=3:3.1e-02 j=4:5.5e-03 j=5:3.1e-05 j=6:4.8e-08 j=7:1.1e-14 j=8:8.3e-16 j=9:7.5e-17 j=10:9.1e-17 j=11:8.5e-17 j=12:3.0e-17
 == (2) random-angle zeros, 2^k zeros at radius 1 - 2^-k/k^2 ==
-K=6 seed=0 zeros=124 |B(0)|=0.6062 density max=3.600 min=0.377 max_{n>=8}|c_n|=7.02e-02 at n=11 |c_n| n=8,64,512,2048: 6.73e-02 1.80e-03 0.00e+00 4.81e-04
-K=6 seed=1 zeros=124 |B(0)|=0.6062 density max=3.429 min=0.399 max_{n>=8}|c_n|=7.56e-02 at n=10 |c_n| n=8,64,512,2048: 4.25e-02 1.44e-04 0.00e+00 2.60e-04
-K=8 seed=0 zeros=508 |B(0)|=0.5848 density max=2.842 min=0.406 max_{n>=8}|c_n|=5.23e-02 at n=8 |c_n| n=8,64,512,2048: 5.23e-02 3.91e-04 0.00e+00 3.77e-04
-K=8 seed=1 zeros=508 |B(0)|=0.5848 density max=2.926 min=0.436 max_{n>=8}|c_n|=5.64e-02 at n=9 |c_n| n=8,64,512,2048: 3.51e-02 4.98e-05 0.00e+00 3.74e-04
+K=6 seed=0 zeros=124 |B(0)|=0.6062 density max=3.598 min=0.378 |c_8|=6.73e-02 | max|c_n| on [2^j,2^(j+1)): j=3:7.0e-02 j=4:5.5e-02 j=5:1.3e-02 j=6:1.8e-03
+K=6 seed=1 zeros=124 |B(0)|=0.6062 density max=3.428 min=0.396 |c_8|=4.25e-02 | max|c_n| on [2^j,2^(j+1)): j=3:7.6e-02 j=4:2.5e-02 j=5:6.2e-03 j=6:1.4e-04
+K=8 seed=0 zeros=508 |B(0)|=0.5848 density max=2.842 min=0.406 |c_8|=5.23e-02 | max|c_n| on [2^j,2^(j+1)): j=3:5.2e-02 j=4:3.4e-02 j=5:5.0e-03 j=6:2.9e-04 j=7:3.9e-06 j=8:8.7e-10
+K=8 seed=1 zeros=508 |B(0)|=0.5848 density max=2.926 min=0.436 |c_8|=3.51e-02 | max|c_n| on [2^j,2^(j+1)): j=3:5.6e-02 j=4:1.4e-02 j=5:2.6e-03 j=6:4.4e-05 j=7:5.1e-07 j=8:6.7e-12

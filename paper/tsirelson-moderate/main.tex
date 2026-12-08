@@ -1,0 +1,163 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range t=o(r)},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{mainthm}{Theorem}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\nbar}{\bar n}
+\newcommand{\Fh}{\widehat F}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Phibar}{\bar\Phi}
+\newcommand{\Li}{\operatorname{Li}_2}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\raggedbottom
+
+\begin{document}
+
+\title[Moderate deviations for GEF zeros in the range $t=o(r)$]{Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range $t=o(r)$}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60G55, 60F10; Secondary 30B20, 60G15}
+\keywords{Gaussian entire function, random zeros, linear statistics, moderate deviations, cumulant generating function, Gaussian interpolation}
+
+\begin{abstract}
+Let $F(z)=\sum_{n\ge0}\zeta_nz^n/\sqrt{n!}$ be the Gaussian entire function, let $h\in C^2_0(\C)$ be real and not identically zero, and let $\nbar(r,h)=\sum_{F(a)=0}h(a/r)-\frac{r^2}\pi\int h\dd m$. Tsirelson proved that $\log\Prob\{\pm r\,\nbar(r,h)>t\sigma\|\Delta h\|_{L^2}\}=(1+o(1))\log\Phibar(t)$ as $r\to\infty$ when $t\log^2r/r\to0$, where $\sigma^2=\zeta(3)/(16\pi)$ and $\Phibar$ is the standard Gaussian tail. In their 2010 ICM survey Nazarov and Sodin wrote that it is not clear whether this assumption can be replaced by $t/r\to0$. We show that it can. The proof rests on a bound for the cumulant generating function of $X_r=2\pi r^2\,\nbar(r,h)$: there are $\lambda_0>0$ and $r_1,C<\infty$, depending only on $h$, such that
+\[
+\Bigl|\log\E e^{\lambda X_r}-\frac{\lambda^2}2\Var X_r\Bigr|\le C|\lambda|^{1/8}\,\frac{\lambda^2}2\Var X_r\qquad\text{for all }r\ge r_1\text{ and }0<|\lambda|\le\lambda_0 ,
+\]
+with no relation between $\lambda$ and $r$. For $t=\kappa r$ it follows that the $\liminf$ and the $\limsup$ of $-r^{-2}\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\sigma\|\Delta h\|_{L^2}\}$ as $r\to\infty$ are both $(\frac12+o(1))\kappa^2$ as $\kappa\to0$. This answers two problems posed in a companion paper. The proof uses Bernstein blocks of the single scale $|\lambda|^{-1/2}$, a regularization of $\log|\cdot|$ at level $|\lambda|$, a decoupling inequality obtained by Gaussian interpolation, and a-priori exponential moment bounds obtained from Jensen's inequality over the cells of a lattice. All constants are effective, but they are very large.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:question}
+Let $\zeta_0,\zeta_1,\dots$ be independent standard complex Gaussian random variables, with density $\pi^{-1}e^{-|w|^2}$ with respect to the Lebesgue measure $m$ on $\C$, and let
+\[
+F(z)=\sum_{n\ge0}\zeta_n\frac{z^n}{\sqrt{n!}}
+\]
+be the Gaussian entire function. Its zero set $\cZ$ is almost surely a discrete subset of $\C$ whose distribution is invariant under the isometries of the plane \cite{HKPV09,NS10}. For a real function $h\in C^2_0(\C)$ (of class $C^2$ with compact support) and $r>0$ let
+\[
+n(r,h)=\sum_{a\in\cZ}h\Bigl(\frac ar\Bigr),\qquad\nbar(r,h)=n(r,h)-\E n(r,h),\qquad \E n(r,h)=\frac{r^2}\pi\int_\C h\dd m,
+\]
+with zeros counted with multiplicity. Then
+\begin{equation}\label{eq:variance}
+\Var n(r,h)=\frac{\zeta(3)+o(1)}{16\pi r^2}\,\|\Delta h\|_{L^2}^2,\qquad r\to\infty,
+\end{equation}
+see \cite[(1.1)]{NS10} and \cite{FH99}, and $r\,\nbar(r,h)$ is asymptotically normal \cite{ST04}, \cite[\S1]{Ts19}. Write
+\[
+\Phibar(t)=\frac1{\sqrt{2\pi}}\int_t^\infty e^{-x^2/2}\dd x,\qquad\text{so that}\quad\log\Phibar(t)=-\Bigl(\frac12+o(1)\Bigr)t^2\quad(t\to\infty).
+\]
+In \S1.4.4 of their ICM survey Nazarov and Sodin state a theorem of Tsirelson and ask a question. We quote the passage from page~9 of the arXiv version of \cite{NS10}; only the citation label and the reference to the variance formula, which is \eqref{eq:variance} here, are adapted.
+
+\begin{quote}
+Here is a recent result of Tsirelson \cite{Ts08}:
+
+\textbf{Theorem 1.4.} \emph{Let $h\in C^2_0$. Then
+\[
+\log \Prob \bigl\{ rn(r, h) > t \sigma \|\Delta h\|_{L^2} \bigr\}
+=(1+o(1)) \log \Bigl( \frac1{\sqrt{2\pi}} \int_t^\infty e^{-x^2/2}\, {\rm d}x \Bigr)
+\]
+and
+\[
+\log \Prob \bigl\{ rn(r, h) <- t \sigma \|\Delta h\|_{L^2} \bigr\}
+=(1+o(1)) \log \Bigl( \frac1{\sqrt{2\pi}} \int_t^\infty e^{-x^2/2}\, {\rm d}x \Bigr)\,,
+\]
+as $r\to\infty$, $t>0$, and $t \tfrac{\log^2 r}{r}\to 0$. Here, $\sigma^2 = \frac{\zeta (3)}{16\pi}$ (cf.~\eqref{eq:variance}).}
+\end{quote}
+A few lines later \cite[\S1.4.4, p.~9]{NS10}:
+\begin{quote}
+It is not clear whether the assumption $t \tfrac{\log^2 r}{r}\to 0$ can be replaced by a more natural one $ \tfrac{t}{r} \to 0 $.
+\end{quote}
+The survey writes $n(r,h)$ where the centred statistic $\nbar(r,h)$ is meant, as Tsirelson points out in \cite[\S1]{Ts19}. The event $\{r\,\nbar(r,h)>t\sigma\|\Delta h\|_{L^2}\}$ is a deviation of $\nbar(r,h)$ by $t\sigma\|\Delta h\|_{L^2}/r$, that is, by about $t$ standard deviations. So $t/r\to0$ is the full range of deviations of $\nbar(r,h)$ that tend to $0$, while $t\asymp r$ corresponds to deviations of fixed size, which are large deviations \cite{Iva26}.
+
+\subsection{Results}\label{sec:results}
+Throughout, $h\in C^2_0(\C)$ is real-valued and not identically zero, $R_0>0$ is such that $\supp h\subset D(0,R_0)$, and $G=\|\Delta h\|_\infty$. We put
+\[
+X_r=2\pi r^2\,\nbar(r,h),\qquad V_r=\Var X_r,\qquad\sigma_X^2=\frac{\pi\zeta(3)}4,\qquad s_h=\sigma_X\|\Delta h\|_{L^2},\qquad Z_r=\frac{X_r}{s_hr}=\frac{r\,\nbar(r,h)}{\sigma\|\Delta h\|_{L^2}},
+\]
+where $\sigma^2=\zeta(3)/(16\pi)$, so that $\sigma_X=2\pi\sigma$. By \eqref{eq:variance}, or by Lemma~\ref{lem:cov} below, $V_r/r^2\to s_h^2>0$. The two events in Theorem~1.4 of \cite{NS10} are $\{Z_r>t\}$ and $\{Z_r<-t\}$.
+
+\begin{mainthm}[Linear response without logarithms]\label{thm:main}
+There are $\lambda_0>0$, $r_1<\infty$ and $C<\infty$, depending only on $h$, such that for all $r\ge r_1$ and all real $\lambda$ with $0<|\lambda|\le\lambda_0$ we have $\E e^{\lambda X_r}<\infty$ and
+\[
+\Bigl|\log\E e^{\lambda X_r}-\frac{\lambda^2}2V_r\Bigr|\le C|\lambda|^{1/8}\,\frac{\lambda^2}2V_r .
+\]
+In particular $\frac1{\lambda^2r^2}\log\E e^{\lambda X_r}\to\frac{s_h^2}2$ as $r\to\infty$ and $\lambda\to0$, with no relation between $\lambda$ and $r$.
+\end{mainthm}
+
+In Tsirelson's normalization, with $\theta=2\pi\lambda$, the last statement reads
+\[
+\lim_{r\to\infty,\ \theta\to0}\frac1{r^2\theta^2}\log\E\exp\bigl(\theta r^2\,\nbar(r,h)\bigr)=\frac{\sigma^2}2\|\Delta h\|_{L^2}^2 ;
+\]
+this is the linear response formula \cite[(1.5)]{Ts19} without the condition $\theta\log^2r\to0$ imposed there. The constants $\lambda_0$, $r_1$ and $C$ are explicit (Section~\ref{sec:proof1}), but very large (Remark~\ref{rem:constants}).
+
+\begin{mainthm}[Moderate deviations for $t=o(r)$]\label{thm:mdp}
+Let $t=t(r)>0$ satisfy $t(r)/r\to0$ as $r\to\infty$. Then, as $r\to\infty$,
+\[
+\log\Prob\bigl\{r\,\nbar(r,h)>t\sigma\|\Delta h\|_{L^2}\bigr\}=(1+o(1))\log\Phibar(t),\qquad
+\log\Prob\bigl\{r\,\nbar(r,h)<-t\sigma\|\Delta h\|_{L^2}\bigr\}=(1+o(1))\log\Phibar(t).
+\]
+Equivalently, for every $\eps>0$ there are $\kappa_\eps>0$ and $r_\eps<\infty$ such that $|\log\Prob\{\pm Z_r>t\}/\log\Phibar(t)-1|\le\eps$ for all $r\ge r_\eps$ and $0<t\le\kappa_\eps r$.
+\end{mainthm}
+
+So in Theorem~1.4 of \cite{NS10} the assumption $t\log^2r/r\to0$ can be replaced by $t/r\to0$. No growth of $t$ is assumed; for bounded $t$ the statement follows from the central limit theorem, and the new content is the range $r/\log^2r\lesssim t\ll r$.
+
+\begin{maincor}[The boundary regime $t=\kappa r$]\label{cor:kappa}
+For $\kappa>0$ let
+\[
+c_\pm(\kappa)=\liminf_{r\to\infty}\frac{-\log\Prob\{\pm Z_r>\kappa r\}}{r^2},\qquad C_\pm(\kappa)=\limsup_{r\to\infty}\frac{-\log\Prob\{\pm Z_r>\kappa r\}}{r^2}.
+\]
+Then $c_\pm(\kappa)/\kappa^2\to\frac12$ and $C_\pm(\kappa)/\kappa^2\to\frac12$ as $\kappa\to0$. Equivalently, the $\liminf$ and the $\limsup$ of $r^{-2}(-\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\})$ as $r\to\infty$ are both
+\[
+(1+o(1))\frac{\kappa^2}{2\sigma^2\|\Delta h\|_{L^2}^2}=(1+o(1))\frac{8\pi\kappa^2}{\zeta(3)\|\Delta h\|_{L^2}^2}\qquad(\kappa\to0).
+\]
+\end{maincor}
+
+A quantitative form, with an explicit dependence of the error on $\kappa$, is given in Section~\ref{sec:cor}.
+
+\subsection{Known results and the companion paper}\label{sec:known}
+Tsirelson announced Theorem~1.4 of \cite{NS10} in \cite{Ts08}; detailed proofs are in \cite{Ts19}. There he shows that the stationary random field $\log|F(z)|-\frac12|z|^2+\frac\gamma2$ is splittable \cite[\S\S4--5]{Ts19} and applies his general theorem on linear response for stationary splittable random fields \cite[Theorem~1.5]{Ts18} and its consequence for moderate deviations \cite[Corollary~1.6]{Ts18}; the general theory is developed in the series \cite{Ts16,Ts17a,Ts17b,Ts18,Ts19}. These general results are stated for fields on $\R^d$ under conditions of the form $\lambda\log^dr\to0$, which give $t\log^2r/r\to0$ in Theorem~1.4 of \cite{NS10}. In the first paper of the series Tsirelson remarks that such a condition ``leaves a small gap'' between moderate and large deviations \cite[\S1]{Ts16}. Theorems~\ref{thm:main} and~\ref{thm:mdp} close this gap for the Gaussian entire function.
+
+The companion paper \cite{Iva26} (Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function}) studies $t\gtrsim r$. For $t=\kappa r$ it proves that $-\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\}\asymp r^2$, with constants of order $\kappa^2/\log(e/\kappa)$ from below and $\kappa^2$ from above as $\kappa\to0$, and asymptotic to $4\kappa/A_\pm$ as $\kappa\to\infty$, where $A_+=\max(-\Delta h)$ and $A_-=\max\Delta h$ \cite[Theorem~1.1]{Iva26}. It also shows that the Gaussian asymptotics of Theorem~1.4 of \cite{NS10} fail at $t=Kr$ for $K>8\sigma\|\Delta h\|_{L^2}/A_+$ \cite[Corollary~1.4]{Iva26}, and it gives the upper bound $\log\Prob\{\pm r\,\nbar(r,h)>t\}\le-c't^2/\log(er/t)$ for $1\le t\le r$ \cite[Remark~3.8]{Iva26}. Its Problem~7.2 (``Small $\kappa$'') asks whether the constants at $t=\kappa r$ are asymptotic to $\kappa^2/(2\sigma^2\|\Delta h\|_{L^2}^2)$ as $\kappa\to0$, and its Problem~7.4 (``The intermediate range'') asks whether the Gaussian asymptotics hold for $r/\log^2r\lesssim t\ll r$. Corollary~\ref{cor:kappa} answers Problem~7.2 and Theorem~\ref{thm:mdp} answers Problem~7.4, both affirmatively. Together with \cite{Iva26}: at the scale $t\asymp r$ the Gaussian asymptotics hold for $t=o(r)$, persist to leading order at $t=\kappa r$ as $\kappa\to0$, and fail at $t=Kr$ for large $K$. Problems~7.1 and~7.3 of \cite{Iva26} (the rate function for fixed $\kappa$, and macroscopic deviations) remain open.
+
+As far as we can tell, Theorems~\ref{thm:main}, \ref{thm:mdp} and Corollary~\ref{cor:kappa} are new. The tools are standard. Gaussian interpolation is classical; see Kahane \cite{Ka86} and Talagrand \cite[Lemma~1.3.1]{Ta11}, whose form we use. It has been used to compare nodal sets of Gaussian fields with nodal sets of fields with independent parts, for example by Beffara and Gayet \cite{BG17} and by Rivera and Vanneuville \cite{RV19}. Jensen's inequality over a lattice cell, the Gaussian density bound and the Gershgorin bound for lattice Gram matrices are taken from \cite{Iva26}.
+
+\subsection{The method}\label{sec:method}
+By Green's formula, $X_r=\int g_r\,(\log|\Fh|+\frac\gamma2)\dd m$, where $g_r=(\Delta h)(\cdot/r)$ and $\Fh(z)=F(z)e^{-|z|^2/2}$ is a Gaussian field with $|\E\Fh(z)\overline{\Fh(w)}|=e^{-|z-w|^2/2}$. Fix a small $\lambda>0$. We cover the support of $g_r$ by squares of side $L=\lambda^{-1/2}$ and remove corridors of width $w=2\sqrt{6\log(1/\lambda)}$ between them. On the shrunken squares we replace $\log|v|$ by $\psi_\eps(v)=\frac12\log(|v|^2+\eps^2)$ with $\eps=\lambda$; the gradient of $\psi_\eps$ is bounded by $1/(2\eps)$. Gaussian interpolation between $\Fh$ and a field whose restrictions to different squares are independent shows that the exponential moment of $\lambda$ times the sum over the squares factorizes up to a factor $\exp(O(\lambda^2\eps^{-2}e^{-w^2/2}r^2))$, which is negligible (Proposition~\ref{prop:decoupling}). Each square then contributes $\frac{\mu^2}2$ times its variance plus a cubic error, and the corridors and the regularization error are controlled by Hölder's inequality with exponent $1+\lambda^{1/8}$ and by a-priori exponential moment bounds, obtained from Jensen's inequality over the cells of a lattice of spacing $\sqrt{6\log(1/\lambda)}$ (Lemma~\ref{lem:apriori}). Every error term is $\lambda^2r^2$ times a quantity that depends on $\lambda$ only, so no relation between $\lambda$ and $r$ is needed. When $r<\lambda^{-1/2}$ a single block suffices. The logarithmic condition in Tsirelson's theorem comes from his general scheme for splittable fields; the argument here uses the Gaussian structure of $\Fh$ directly and works at the single scale $\lambda^{-1/2}$.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects notation and standard facts with their exact hypotheses. Section~\ref{sec:apriori} proves the a-priori bounds, Section~\ref{sec:decoupling} the decoupling inequality and a geometric lemma. Theorem~\ref{thm:main} is proved in Section~\ref{sec:proof1}, Theorem~\ref{thm:mdp} in Section~\ref{sec:proof2} and Corollary~\ref{cor:kappa} in Section~\ref{sec:cor}. Section~\ref{sec:remarks} contains remarks on the constants and possible improvements, Section~\ref{sec:open} open questions, and Appendix~\ref{sec:numerics} numerical evidence, which is not used in any proof.
+
+%%SECTION2%%
+
+\end{document}

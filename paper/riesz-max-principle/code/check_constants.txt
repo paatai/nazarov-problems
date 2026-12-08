@@ -19,6 +19,14 @@ N0(2,1) - pi^2 = 0.0 ;  c_F(2,1) - 2pi = 7.89e-31
 m=1: (m-s) rho_m(s) at m-s=1e-6: 0.6366202136; predicted 0.6366197724
 m=2: (m-s) rho_m(s) at m-s=1e-6: 1.000000693; predicted 1.0
 m=3: (m-s) rho_m(s) at m-s=1e-6: 1.273240427; predicted 1.273239545
+c_F by direct quadrature of the in-plane field vs the closed form N0/rho:
+  m=1 s=0.5  quadrature 3.1415926549273  closed form 3.1415926535898  rel. diff 4.3e-10
+  m=1 s=0.9  quadrature 0.4975793941671  closed form 0.4975793941665  rel. diff 1.2e-12
+  m=2 s=1.0  quadrature 6.2831853071703  closed form 6.2831853071796  rel. diff 1.5e-12
+  m=2 s=1.5  quadrature 2.8710800441845  closed form 2.8710800441845  rel. diff 3.4e-15
+  m=2 s=1.9  quadrature 0.6073913955217  closed form 0.6073913955217  rel. diff 7.3e-16
+  m=3 s=1.0  quadrature 15.5031383401978  closed form 15.5031383401499  rel. diff 3.1e-12
+  m=3 s=2.5  quadrature 3.2898681336965  closed form 3.2898681336965  rel. diff 4.0e-16
 
 == 2. kernel identities (I0)-(I2), m = 2, polar coordinates about v = w ==
 s=1.0 w=(0.7, 0.2) t=0.5: I0 1.000000000000 vs 1.000000000000; I1 (0.8974358974,0.2564102564) vs (0.8974358974,0.2564102564); I2 -0.3205128205 vs -0.3205128205

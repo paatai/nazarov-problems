@@ -2,7 +2,8 @@
 
 Single-threaded; needs numpy, scipy, mpmath.  Run:  python3 check_constants.py > check_constants.txt
 
-1. Closed forms rho_m(s), (1 + rho_m(s)^2)^{1/2}, N_0, c_F = N_0/rho_m(s); decimals rounded DOWN.
+1. Closed forms rho_m(s), (1 + rho_m(s)^2)^{1/2}, N_0, c_F = N_0/rho_m(s); decimals rounded DOWN;
+   c_F also by direct quadrature of the in-plane field of |w|^{s-m}.
 2. Kernel identities (I0)-(I2) for m = 2 by direct quadrature in polar coordinates about the singularity.
 3. Moments of P_1 (Lemma on moments) by radial quadrature.
 4. Sharpness curve Q(eps) at m = 2, s = 1 for f_eps(y) = |y|^{-1} g(eps log|y|), g(tau) = (1-|tau|)_+.
@@ -52,6 +53,35 @@ for m in (1, 2, 3):
     coef = 2 * mp.gamma(mp.mpf(m + 1) / 2) / (mp.sqrt(mp.pi) * mp.gamma(mp.mpf(m) / 2))
     eps = mp.mpf("1e-6")
     print(f"m={m}: (m-s) rho_m(s) at m-s=1e-6: {mp.nstr(eps * rho(m, m - eps), 10)}; predicted {mp.nstr(coef, 10)}")
+
+
+def cF_quad(m, s):
+    """c_F = -e_1 . H(e_1, 0), the field at e_1 of |w|^{s-m} dw on R^m, in polar coordinates w = e_1 + r*xi.
+
+    After the angular integration the radial integrand is O(r^{-2}) at infinity, so the integral converges
+    absolutely and agrees with the limit over balls about 0 used in the paper."""
+    def dens(r, c):
+        q = 1 + 2 * r * c + r * r
+        return q ** ((s - m) / 2) if q > 0 else 0.0
+    if m == 1:
+        def J(r):
+            return dens(r, 1.0) - dens(r, -1.0)
+    else:
+        area = 2 * math.pi ** ((m - 1) / 2) / math.gamma((m - 1) / 2)
+
+        def J(r):
+            def f(p):
+                return math.cos(p) * math.sin(p) ** (m - 2) * dens(r, math.cos(p))
+            return area * quad(f, 0, math.pi, epsabs=0, epsrel=1e-13, limit=500)[0]
+    return -sum(quad(lambda r: r ** (m - 1 - s) * J(r), a, b, epsabs=0, epsrel=1e-12, limit=500)[0]
+                for a, b in [(0, 1), (1, 2), (2, math.inf)])
+
+
+print("c_F by direct quadrature of the in-plane field vs the closed form N0/rho:")
+for m, s in [(1, 0.5), (1, 0.9), (2, 1.0), (2, 1.5), (2, 1.9), (3, 1.0), (3, 2.5)]:
+    q = cF_quad(m, s)
+    c = float(N0(m, mp.mpf(s)) / rho(m, mp.mpf(s)))
+    print(f"  m={m} s={s:<4} quadrature {q:.13f}  closed form {c:.13f}  rel. diff {abs(q - c) / c:.1e}")
 
 
 def P(v, t, m, s):
