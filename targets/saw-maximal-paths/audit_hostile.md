@@ -158,3 +158,145 @@ y is one of the six ones). After Φ^N: M_10(ω') = 6, |Π_max(ω')| = 364; π, �
 avoids y and y*; for it, P has 6 = 2 + 2·2 steps, P° ⊂ B∖(π∪{y*}) and σ̃ (S11) = π. All claims of E2 confirmed. Fix F3:
 E2 has 15 further non-switch ties that S11 does not explain.
 
+## S13 (C6, tree no-go) — **VALID**
+
+- γ := sup{x : I(x) ≤ log b}: I is finite, convex and lower semicontinuous on [0,1] = [min Θ, max Θ], hence continuous
+  there; I(Eω) = 0 < log b (b = 2d−1 ≥ 3) < log(1/q) = I(1) when bq < 1; I is strictly increasing on [Eω, 1]. So
+  γ ∈ (Eω, 1) and I(γ) = log b. Correct.
+- BRW law of large numbers. Each of the 2d subtrees of the root is a branching random walk with deterministic offspring
+  b ≥ 3 (no extinction) whose children receive i.i.d. displacements of law ν (bounded, so E Σ e^{θX} < ∞ for all θ).
+  Hammersley (1974), Kingman (1975), Biggins (1977, J. Appl. Probab. 14, "Chernoff's theorem in the branching random walk")
+  give max_{|v|=n} S_v / n → γ' := inf_{θ>0} (log b + Λ(θ))/θ a.s. The root weight is a common shift and the maximum of 2d
+  independent copies has the same limit, so M^𝕋_n/n → γ' a.s. The note identifies γ' with γ without comment; this is the
+  standard duality and is correct here: if I(x) ≤ log b then x ≤ (log b + Λ(θ))/θ for all θ > 0, so γ ≤ γ'; if x ∈ (γ, 1]
+  then I(x) > log b and, since I(x) = sup_{θ≥0}(θx − Λ(θ)) for x ≥ Eω, some θ > 0 has x > (log b + Λ(θ))/θ ≥ γ'. Hypotheses
+  of the cited theorem: satisfied.
+- Chernoff + union bound: #paths = 2d b^{n−1}; for n ≥ γ/ε, (γ−ε)n/(n+1) ≥ γ − 2ε ≥ Eω, so
+  P(S_{n+1} ≥ (γ−ε)n) ≤ e^{−(n+1)I(γ−2ε)}; η(ε) = log b − I(γ − 2ε) ↓ 0 by continuity. On {M^𝕋_n ≥ (γ−ε)n} every maximal path
+  is counted by N, so P(|Π^𝕋_max| > 2^{δn}) ≤ P(M^𝕋_n < (γ−ε)n) + EN·2^{−δn} → 0 once η(ε) < (δ ln 2)/2. Correct.
+- Optional precision (no fix needed): the "Meaning" paragraph is a meta-statement about a class of arguments and is worded
+  as such.
+
+## S14 (C7a): d = 2, ε ≤ 1/100 — **VALID** (with a recommended strengthening that also simplifies the proof)
+
+Line-by-line.
+- W_π ≥ n + 1 − #closed(π) and {M_n ≤ n+1−m} ⊂ G_m: correct (real-valued M_n is fine).
+- Step 1 (loop erasure, first n steps): correct; dimension-free.
+- Step 2: every site of a minimising path to x has T ≤ T(x), so A_j is nearest-neighbour connected; contains 0 iff j ≥ T(0);
+  on G_m, A_j ⊂ {‖x‖_1 ≤ n−1} for j ≤ m−1. Correct.
+- Step 3. Outer-boundary lemma: Timár (Proc. AMS 141 (2013) 475–480), Lemma 2, last paragraph: "any finite connected subset
+  of ℤ^d has a *-connected exterior ℤ^d-boundary", where the exterior boundary of C is {y : y adjacent to C, and there is a
+  path from y to ∞ disjoint from C}. This is exactly Γ_j with C = A_j (finite, nearest-neighbour connected). Deuschel–
+  Pisztora (PTRF 104 (1996)) prove it for finite *-connected C, which also covers A_j. Hypotheses satisfied.
+  Separation (first site after the last visit to the finite set A_j ∋ 0): correct. z ∈ Γ_j ⇒ z ∉ A_j and z ~ u ∈ A_j ⇒
+  j+1 ≤ T(z) ≤ T(u) + 1{z closed} ≤ j + 1{z closed} ⇒ z closed, T(z) = j+1 ⇒ disjointness. Number of sets: m − T(0) ≥ m − 1;
+  all inside {‖x‖_1 ≤ n}. Correct.
+- Step 4. A *-connected set not containing 0 that meets every nearest-neighbour path from 0 to ∞ meets both half-axes at
+  (t,0), (−t',0) with t, t' ≥ 1, so ℓ ≥ t + t' + 1 (ℓ^∞-distance) and 1 ≤ t ≤ ℓ − 2 ≤ ℓ; it also meets the
+  four half-axes in four distinct points, so ℓ ≥ 4. Lattice animals: every connected set of size ℓ containing v in a graph of
+  maximal degree Δ lifts injectively to a subtree of size ℓ of the rooted tree with ≤ Δ children per vertex, and there are
+  ≤ C(Δℓ, ℓ)/((Δ−1)ℓ+1) ≤ (eΔ)^ℓ of those; Δ = 8 gives (8e)^ℓ. Numerics (mpmath): x = 8e/100 = 0.217463,
+  Σ_{ℓ≥4} ℓx^ℓ = x⁴(4−3x)/(1−x)² = 0.012225 < 1/40. Correct.
+- BK: H := {∃ closed *-connected set in {‖x‖_1 ≤ n} separating 0 from ∞} is increasing in the closed-indicators, depends on
+  finitely many i.i.d. Bernoulli(ε) variables, and a closed separating set is a witness; m − 1 disjoint witnesses give
+  H^{□(m−1)}, and van den Berg–Kesten (J. Appl. Probab. 22 (1985)) gives P ≤ P(H)^{m−1} ≤ 40^{−(m−1)}. Correct.
+- (b): "⇒" trivial; "⇐": m = ⌊δ₂n⌋ + 1 gives n + 1 − m = n − ⌊δ₂n⌋ ≥ (1−δ₂)n, so
+  P(|Π_max| ≤ 2^{δ₂n}) ≤ e^{−δ₂n} + 40^{−⌊δ₂n⌋} ≤ e^{−δ₂n/2} for large n. Correct.
+
+**Recommended strengthening (audit; full proof, checked).** The outer-boundary lemma, the lattice-animal count, the
+threshold 1/100 and the restriction d = 2 are all unnecessary:
+
+> **S14'.** For every d ≥ 2, every finite Θ with q := ν({max Θ}), and all n, m ≥ 1,
+> P(M_n ≤ n + 1 − m) ≤ (1 − θ_d(q))^{m−1}, where θ_d is the site-percolation probability of ℤ^d.
+> Consequently, Q1 ⟺ (Sat) for every law with θ_d(q) > 0, in particular for every q > p_c^{site}(ℤ^d), in every d ≥ 2.
+
+*Proof.* Steps 1–2 of S14 are dimension-free. Replace Γ_j by the full outer vertex boundary ∂A_j := {z ∉ A_j : z ~ A_j}.
+The argument of Step 3 shows that every z ∈ ∂A_j is closed with T(z) = j+1, so the sets ∂A_j, T(0) ≤ j ≤ m−1, are pairwise
+disjoint, lie in Λ_n := {‖x‖_1 ≤ n}, and each meets every nearest-neighbour path from 0 to S_n := {‖x‖_1 = n} (such a path
+starts in A_j ∋ 0 and ends outside A_j ⊂ {‖x‖_1 ≤ n−1}; its first site outside A_j is in ∂A_j). Let
+H_n := {no open path from 0 to S_n} — an increasing event in the closed-indicators of the finitely many sites of Λ_n; a set
+of closed sites meeting every path from 0 to S_n is a witness for H_n. Hence G_m ⊂ H_n^{□(m−1)}, and BK gives
+P(G_m) ≤ P(H_n)^{m−1}. Finally H_n ⊂ {0 ↮ ∞ in open sites}, so P(H_n) ≤ 1 − θ_d(q). Part (b) follows verbatim with
+40^{−⌊δ₂n⌋} replaced by (1 − θ_d(q))^{⌊δ₂n⌋}. ∎
+
+(Monte Carlo consistency check of P(G_m) ≤ P(H_n)^{m−1} for d = 2, n = 10, q ∈ {0.6, 0.7, 0.8}, exact M_n:
+`code_hostile/numerics_S12_S14.py`; e.g. q = 0.7: P(M_n ≤ n−1) ≈ 0.0043 ≤ P(H_n) ≈ 0.318. Evidence only.)
+
+Consequences for the note: Remark 1 of §5.1 ("should hold … via exponential decay / Grimmett–Marstrand; neither checked")
+can be replaced by S14'; ledger C7a can be upgraded to "any d ≥ 2, θ_d(ν({max Θ})) > 0"; and (ML-Sat) can be stated for
+every q > p_c^{site}(ℤ^d), any d. S14 as written remains correct.
+
+## S15 (C7b): (Sat) + (ML-A) + (ML-B) ⇒ Q1 — implication **VALID (with minor fixes)**, but hypothesis **(ML-B) is FALSE** (counterexample H1), so C7b is vacuous as stated
+
+### The implication
+Checked step by step; correct as an implication.
+1. For π as in (ML-A): clean free turns are bifurcations or have ω_y > ω_{y*} (maximality); ≤ (2d+1)δn bifurcations by S4;
+   so ≥ cn/2 with ω_y > ω_{y*} if δ ≤ c/(2(2d+1)). Greedy separation at ℓ^∞-distance > 2R+2 keeps
+   c'n, c' = c/(2(4R+5)^d).
+2. |𝒮(ω)| ≥ C(c'n, δn) ≥ (c'/δ)^{δn} (δ < c').
+3. Preimages of (ω', (π,S)) agree with ω' off ∪_{y∈S}B_R(y), on which ω' takes the values 0 and 1, so
+   ε = p_min^{|B_R|δn} works.
+4. (ML-B) + S7 (|Π_max| ≤ 2^{δn} on ℰ, |S| = δn) give |𝒯(ω')| ≤ 2^{(2d+3+log₂K)δn}.
+5. S5 with ℰ' = Θ^Λ: P(ℰ) ≤ [2^{2d+3}K p_min^{−|B_R|} δ/c']^{δn} ≤ e^{−δn} for δ small.
+The unconditional part of (L1) is correct *given* π ∈ Π_max(ω'): for a free turn z ∉ S, if z ∈ C_y then ω'_z = 1 and
+ω'_{z*} = 0 when z* ∈ B_y (z* ∉ π; z* cannot lie in another box by the separation), and when z* ∉ ∪B equality forces
+ω_{z*} = 1 hence ω_z = 1 by maximality; if z ∉ ∪B and z* ∈ B_y then ω'_{z*} = 0 forces ω_z = 0 ≥ ω_{z*}; otherwise
+nothing changes. (Also confirmed numerically: 0 failures in all random single-box runs.)
+
+Minor fixes to the implication (fully specified):
+- F4. State the quantifiers of (ML-A) explicitly: "There is R ≥ 2 such that for every δ₂ > 0 there are c > 0 and n₀ with
+  P({M_n ≤ (1−δ₂)n} ∖ 𝒢_n) ≤ e^{−cn} for n ≥ n₀, where 𝒢_n := {some π ∈ Π_max has ≥ cn R-clean free turns y with
+  g_y ≥ ω_y}." (The current wording "with probability ≥ 1 − e^{−cn}, on {…}" leaves R and n implicit.)
+- F5. End of the proof of S15: add "Hence, for δ ≤ min(δ₂, c/(2(2d+1)), c'/2) small enough,
+  P(|Π_max| ≤ 2^{δn}) ≤ P(M_n > (1−δ₂)n, |Π_max| ≤ 2^{δ₂n}) + P(ℰ) + P({M_n ≤ (1−δ₂)n} ∖ 𝒢_n)
+  ≤ e^{−δ₂n} + e^{−δn} + e^{−cn} ≤ e^{−δn/2} for large n, which is Q1 with δ/2." and fix a measurable choice of π in 𝒮(ω).
+
+### Hypothesis (ML-B) is false — counterexample H1 (audit; proof + brute force)
+Fix R ≥ 2, a ≥ 1 (a ≥ R+1 if one wants π_0 ∉ B), n ≥ a + 2R + 1, d = 2, Θ = {0,1}.
+- π: a steps +e₁ from 0 to (a,0), then R steps −e₂ to y := (a, −R) = π_k (k = a+R), then −e₁ until n steps.
+- σ: the same a steps to (a,0), then +e₂ until n steps.
+- ω := 1 on (π ∪ σ) ∖ {u}, u := (a−1, 0); ω := 0 elsewhere.
+
+Claims. (i) M_n(ω) = n and π, σ ∈ Π_max(ω): W_π = W_σ = n, and no SAW is all-ones, since the ones-cluster of 0 is
+{(0,0),…,(a−2,0)} (its other neighbours (x, ±1), x ≤ a−1, are zeros because R ≥ 2). (ii) y is a free turn,
+y* = (a−1, 1−R) ∉ π, ω_y = 1 > 0 = ω_{y*}. (iii) y is R-clean: B_R(y) = [a−R, a+R] × [−2R, 0] and π ∩ B_R(y) =
+{π_{a−R∨0}, …, π_{a+2R}} is one strand; R < k = a+R < n − R. (iv) g_y = Σ_{z∈C}(1−ω_z) = 1 − ω_u = 1 ≥ ω_y (u ∈ B_R(y)).
+(v) σ ∩ B_R(y) ⊂ {(x,0) : a−R ≤ x ≤ a} ⊂ π (σ's column {(a,j) : j ≥ 1} lies in rows ≥ 1, outside the box). Hence
+ℒ(σ) = Σ_{C∖σ}(1−ω_z) = 0 (all corridor sites off σ have weight 1), D(σ) = 0, and S10(a) gives
+W'_σ − W'_π = −0 − 0 + ω_y = 1 > 0. So π ∉ Π_max(ω') after Φ^N at S = {y}: (L1) fails, for every R ≥ 2 and every K. ∎
+Brute force (own enumerator, `code_hostile/check_E1_E2_H1.py`, a = 3): R = 2, n = 8: M_8(ω) = 8, |Π_max(ω)| = 4,
+π, σ ∈ Π_max(ω); after Φ^N, M_8(ω') = 9 = W'_σ > W'_π = 8. Same for R = 3 (n = 10) and R = 4 (n = 12; 324,932 SAWs).
+
+The mechanism is not exotic. In random fields (`code_hostile/random_S10_S11_MLB.py`) the hypotheses of (ML-B) with
+S = {y} held in 3,421 cases and π ∉ Π_max(ω') in 178 of them (Bern(½), R = 2: 64/713; Bern(0.3): 12/1413; Bern(0.8): 13/18;
+uniform{0,½,1}: 46/901; Bern(½), n = 11, R = 3: 43/376). Mechanism: another ω-maximal walk shares the part of the
+corridor that carries the deficit g_y and then leaves the box without visiting y; after Φ^N it receives the full corridor
+bonus g_y and does not pay ω_y. Since (ML-B) quantifies over *every* admissible S, any configuration containing one such
+turn violates it, so (ML-B) cannot be rescued by (ML-A)'s "some π" either.
+
+Consequences (required changes; not minor):
+- S15 remains a true implication but is vacuous; ledger C7b must say "(ML-B) is refuted as stated (audit H1)" and (ML-B)
+  must not be listed as a missing lemma. The note's statement that (ML-B) "is proved in S10 and S11 for the competitors
+  that pass through y …" is misleading: the competitors in H1 do not pass through y and break (L1), not only (L2).
+- NOTE §5, third bullet: "The neutralising surgery (…) keeps the good properties but creates …" is false. Replacement:
+  "The neutralising surgery keeps π maximal only under the global condition S10(b), which can fail at R-clean free turns
+  with g_y ≥ ω_y > ω_{y*} (audit H1: a second maximal walk shares the deficit-carrying part of the corridor and leaves the
+  box avoiding y); when π stays maximal it can still create non-switch ties (E2)."
+- A repaired conditional statement would have to build "π ∈ Π_max(Φ^N_S(ω)) for all S ⊂ (chosen turns)" into the abundance
+  hypothesis (or change the surgery); whether any such version is plausible is open. Requiring the deficit on *both*
+  sides of y (as in DKNPS's R-good turns) does not obviously suffice: a competitor may leave the box after the first side
+  and re-enter the second side from outside.
+
+## §5.2 ((Sat) when (2d−1)q < 1 or q < p_c) — **VALID WITH FIXES** (citation precision only)
+
+- (i) P(𝒜_n) ≤ |SAW_n| q^{n+1} ≤ 2d(2d−1)^{n−1}q^{n+1}: correct, exponentially small iff (2d−1)q < 1.
+- (ii) 𝒜_n ⊂ {|C(0)| ≥ n+1} (the n+1 sites of an open SAW are in the open cluster of 0): correct.
+- Citation. The needed fact is P_q(|C(0)| ≥ N) ≤ e^{−c(q)N} for q < p_c^{site}(ℤ^d). Aizenman–Newman (J. Stat. Phys. 36
+  (1984)) give the exponential tail of |C| from χ(q) < ∞, and Menshikov (1986) / Aizenman–Barsky (1987) give χ < ∞ below
+  p_c. These are usually stated for bond percolation; the site case is standard but should be cited explicitly.
+  F6 (replacement text): "…by (ii) and the exponential tail of subcritical cluster sizes for site percolation: χ(q) < ∞
+  for q < p_c^{site} (Menshikov 1986; Aizenman–Barsky 1987; Duminil-Copin–Tassion, Comm. Math. Phys. 343 (2016) and
+  Enseign. Math. 62 (2016), whose proof covers site percolation), and χ < ∞ ⇒ P(|C| ≥ N) ≤ e^{−cN} (Aizenman–Newman 1984;
+  the BK-based proof, e.g. Grimmett, *Percolation*, 2nd ed., Thm 6.75, applies verbatim to site percolation)."
+- The closing remark ("gives nothing new for Q1") is correct: S14/S14' needs θ(q) > 0, i.e. the opposite regime.
+

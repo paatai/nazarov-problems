@@ -14,7 +14,7 @@ Scratch code: `code_blindB/` (brute force; evidence only, except for B5, which i
 | B3 | **VALID** |
 | B4 | **VALID** |
 | B5 | **INVALID as stated.** Every numerical fact holds, but the sub-claim "σ is not a switch at y of any ω-maximal walk" is **false** (verified): σ = τ^y for three ω-maximal walks τ. Corrected wording in §B5 |
-| B6 | **VALID**: the implication (Sat)+(ML-A)+(ML-B) ⇒ Q1, and the unconditional bifurcation claim. (ML-A), (ML-B), (Sat) themselves are hypotheses and are *not* verified here |
+| B6 | **VALID**: the implication (Sat)+(ML-A)+(ML-B) ⇒ Q1, and the unconditional bifurcation claim. **But the hypothesis (ML-B) is false as stated** (verified counterexamples in §B6.4, already for S = {y}), so the implication currently proves nothing. (ML-A) and (Sat) are not checked |
 
 ## 0. Conventions and elementary facts
 `d ≥ 2`; ν is a law on the finite set Θ ⊂ [0,1], min Θ = 0, max Θ = 1, p_min = min_θ ν({θ}) > 0 (Θ is the support of ν).
@@ -331,8 +331,48 @@ so there is no circularity. ∎
 ### What B6 does *not* establish
 (Sat), (ML-A) and (ML-B) are assumptions. By B6.1, the content of (ML-B) is: π ∈ Π_max(ω') (part of (L1)), plus the K^{|S|}-map
 representation (L2) of *all* of Π_max(ω'). E2 and B2 show that (L2) must handle class-(f) walks (detours inside the box, compensated
-at the end of the walk), which are neither ω-maximal nor switches σ̃^y. Whether a bounded family of maps always suffices, and whether
-g_y ≥ ω_y suffices for π ∈ Π_max(ω'), were not examined here.
+at the end of the walk), which are neither ω-maximal nor switches σ̃^y. Whether a bounded family of maps always suffices was not
+examined. The first part, π ∈ Π_max(ω'), is **false** in general under the stated hypotheses (B6.4).
+
+### B6.4 (ML-B) is false as stated: verified counterexamples
+This goes beyond the claims I was asked to check, but it decides the route. With S = {y}, (L1) demands π ∈ Π_max(ω'). By B1(b) this
+fails iff some σ ∌ y has D(σ) + ℒ(σ) < ω_y. The hypothesis g_y ≥ ω_y controls only the competitors that miss the whole corridor
+(for those, ℒ(σ) ≥ g_y). A competitor that passes through the deficit sites of the corridor gets those deficits refilled too, and it
+does not pay the loss ω_y at y.
+
+**Counterexample 1** (`counterexample_MLB.py`; d = 2, R = 2, n = 10, Θ = {0,1}).
+* π = (0,0),(1,0),(2,0),(3,0),(4,0),(4,1),…,(4,6).
+* ω = 1 exactly on (0,0),(1,0),(3,0),(4,0),(4,1),(4,2),(2,−5),(2,−6),(2,−7),(2,−8).
+* y = π_4 = (4,0), y* = (3,1), B_2(y) = [2,6]×[−2,2].
+
+Checks:
+* π ∩ B_2(y) = {π_2, …, π_6} is a single strand that contains neither π_0 nor π_n, and 2 < k = 4 < n − 2. So y is a 2-clean free
+  turn.
+* g_y = (1 − ω_{(2,0)}) + 0 + 0 + 0 = 1 ≥ ω_y = 1 > ω_{y*} = 0.
+* M_10(ω) = 6 = W_π, by exhaustive search with both enumerations; |Π_max(ω)| = 269.
+* σ = (0,0),(1,0),(2,0),(2,−1),(2,−2),…,(2,−8) has W_σ = 6 and avoids y. It passes through the only deficit site (2,0) of the
+  corridor, and its other box vertices (2,−1),(2,−2) carry ω = 0. Hence D(σ) = 0 and ℒ(σ) = 0 < ω_y.
+* After the surgery, W'_π = 6 + 1 − 1 = 6 while W'_σ = 7 = M_10(ω'). So π ∉ Π_max(ω'), and (L1) fails for S = {y}.
+
+**Counterexample 2: the two-sided repair also fails.** Files: `uturn_example.json`, checked by `verify_dump.py` (pure Python); found
+by `search_MLB_L1.py 13 10 2 1500 twosided_inner`.
+* The natural repair, in the spirit of the paper's R-good turns, requires a deficit ≥ ω_y on *each* side of y within the strand,
+  and a strand avoiding π_0 and π_n.
+* In the random search this lowers the failure rate (plain conditions: 291 of 16,153 qualifying turns; two-sided: 1 of 8,732;
+  two-sided and inner: 1 of 3,023; n = 12, two-sided and inner: 0 of 1,268), but not to zero.
+* Example: π = (0,0),(1,0),(1,−1),(2,−1),(3,−1),(3,0),(3,1),(2,1),(1,1),(0,1),(−1,1), y = π_6 = (3,1), R = 2. The strand is π_1…π_8,
+  with deficit 1 before and 1 after y; ω is a random {0,1} configuration stored in the JSON file.
+* M_10(ω) = 9 = W_π, and M_10(ω') = 11 > 10 = W'_π.
+* The ω'-maximal walk (0,0),(0,1),(1,1),(1,0),(1,−1),(2,−1),(3,−1),(3,−2),(4,−2),(5,−2),(6,−2) is ω-maximal and avoids y. It enters
+  the strand at its far end π_8 = (1,1), hops across to the geometrically adjacent π_1 = (1,0), and follows the first half (a
+  "U-turn"), so it collects both deficits.
+* With π and σ fixed, there is no instance where ω is supported on π ∪ σ, ω_y = 1 and the deficits sit at (1,0) and (1,1).
+  `counterexample_MLB_twosided.py` checks all 4,096 such configurations. So this failure relies on ω-structure off π ∪ σ, which
+  fits how rare it is in the search.
+
+**Consequence.** (ML-B) as stated is false, already for |S| = 1. The implication in B6.2 is still correct, but as formulated it
+rests on a false hypothesis. The smallest missing lemma is a cleanliness condition (deterministic, or holding for the turns
+selected by (ML-A)) that guarantees D(σ) + ℒ(σ) ≥ ω_y for every σ ∌ y. Neither g_y ≥ ω_y nor two-sided deficits is enough.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 ## Issues found (for the coordinator)
@@ -341,9 +381,13 @@ g_y ≥ ω_y suffices for π ∈ Π_max(ω'), were not examined here.
    switch σ̃^y of an ω-maximal σ̃ passing through (π_2, y, π_4) (it avoids y*), and is not ω-maximal (every ω-maximal walk visits y)". If
    E2 is used anywhere as evidence that the neutralising surgery is "not local", note that this σ *is* the image of an ω-maximal walk
    under the single map "switch at the vertex y". What survives is the failure of DKNPS-type locality (excursion of weight 0 ≠ 1).
-2. B2 (cosmetic): Ψ must be extended to a total map SAW_n → SAW_n (e.g. by the identity) to fit (L2).
-3. B6: (L1) reduces to π ∈ Π_max(ω') (B6.1). The separation > 2R+2 is only needed to make ω' well defined.
-4. No issue with B1, B3, B4. B4 needs only bq < 1 and the finiteness of Θ (through Cramér's theorem).
+2. **(ML-B) is false as stated** (§B6.4; verified by exhaustive enumeration with two independent codes). An R-clean free turn with
+   g_y ≥ ω_y > ω_{y*} can have π ∉ Π_max(ω') after the surgery, because an ω-maximal competitor that avoids y but passes through the
+   corridor's deficit sites gains from the refill. The two-sided-deficit variant also fails (U-turn example). B6's implication is
+   therefore conditional on a false lemma; the smallest missing lemma is stated at the end of §B6.4.
+3. B2 (cosmetic): Ψ must be extended to a total map SAW_n → SAW_n (e.g. by the identity) to fit (L2).
+4. B6: (L1) reduces to π ∈ Π_max(ω') (B6.1). The separation > 2R+2 is only needed to make ω' well defined.
+5. No issue with B1, B3, B4. B4 needs only bq < 1 and the finiteness of Θ (through Cramér's theorem).
 
 ## Reproduction
 ```
@@ -352,4 +396,6 @@ python3 check_B5.py; python3 recount_B5.py; python3 check_B5_classf.py
 python3 check_B1_B2_random.py 1 8 400; python3 check_B1_B2_random.py 5 10 1500 onpi; python3 check_B1_B2_random.py 3 10 1500 sparse
 python3 check_B6_multibox.py 7 12 1 1500; python3 check_B6_multibox.py 8 10 2 1500
 python3 check_B3_B4.py
+python3 counterexample_MLB.py; python3 search_MLB_L1.py 11 10 2 1500
+python3 search_MLB_L1.py 13 10 2 1500 twosided_inner uturn_example.json; python3 verify_dump.py uturn_example.json
 ```

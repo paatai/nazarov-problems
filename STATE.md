@@ -287,6 +287,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   hostile (bc-35020d9b…, `audit_hostile.md`), blind A level 1 (bc-7ecd5acc…: S1–S8, S14), blind B level 1 (bc-82d4d21b…: S10–S13, E1, E2,
   S15); constructor B (bc-c4196916…) on the missing lemma (ML-Sat) (d = 2, open-site density ≥ 0.99).
   Blind A (04:30 PT): A1–A5 (S1–S8, S14) all VALID (state 𝒮 ≠ ∅, ε > 0, K ≥ 1 in S5–S7; S14(a) even with 92^{−m}).
+  Blind B (04:40 PT): S10, S11 (cosmetic), S12, S13 VALID; E2 sub-claim FALSE (σ is a switch at y of three ω-maximal walks); S15 valid as an
+  implication but (ML-B) FALSE as stated (exhaustive counterexample n = 10, R = 2; two-sided repair fails too). S14 unaffected.
 - phi-symmetric-measures (P110-Q4 / N059): note + constructor A (bc-3cc232f0…): d = 1 classification for all admissible φ; d = 2 partial.
 - reflectionless-growth (P104-Q3 / N055): note + constructor A (bc-f2e063b2…): power lower bound for μ(B(0,R)).
 - homogeneous-czo-wolff (P108-Q2 / N056): note + constructor A (bc-227ae3b2…): homogeneous odd CZOs ⇒ Wolff energy?
