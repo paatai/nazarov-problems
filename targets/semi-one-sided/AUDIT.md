@@ -22,3 +22,15 @@ Literature: no earlier statement of Theorem A, Corollary A.1, the 64 of Corollar
 classical (Morgan, Dzhrbashyan, Demange), so Theorem A is new as stated but of low novelty; the genuinely new part is Lemma 5.1 onward.
 Status: hostile passed; blind reconstruction (bc-787862ed…) running.
 
+## Blind reconstruction, level 1 (bc-787862ed…, `blind_reconstruction.md`), finished 2026-12-07 22:55 PT — recorded by the coordinator
+Own proofs, complete. P1 VALID (Gaussian with a = 2b: e^{πab}(α + β) ≤ 3/(4πb) → 0); P2 VALID (Σ = [−Λ, 0): the terms to remove form a block right below the
+target; Lemma A removes them at cost r^{−M}; every C > 32 works); P3 VALID (Nazarov's Lemma 2.5 applied to the geometric mean directly: every C > 16);
+P4 VALID (a new multi-scale Lemma M, cost (CS)^n with S = O(log ab) scales: every C₀ > 16); P5 VALID ((L*) in place of Lemma 2.5 gives Q5 with any
+constant above 8 log C/ϑ). Lemma M and the improved constants have NOT had a hostile audit.
+
+## Coordinator's verdict (2026-12-07 22:55 PT)
+**VERIFIED (passed hostile audit and blind reconstruction), with the constructor's constants:** Proposition 2.1 (C > π necessary); Theorem A and Corollaries
+A.1–A.2 (C > 48 log 2; low novelty); Corollary B.1 (64 + ε); Theorem D and Corollaries D.1–D.2 (log log; boundedly many scales log-free) — new as far as we can
+tell; Proposition 6.3 ((L*) ⇒ Q5, with (L*) stated for n ≥ 1). **N134 = PARTIAL in repo.** The blind's better constants (C > 32, 16, C₀ > 16) are not
+double-verified: they may appear in the paper only with complete proofs, flagged for the paper audits. The auditor's π² sketch is not claimed.
+

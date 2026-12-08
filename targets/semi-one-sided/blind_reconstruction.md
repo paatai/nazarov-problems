@@ -2,7 +2,9 @@
 
 Author: Curated by Paata Ivanisvili.
 
-STATUS (2026-12-08, in progress, saved incrementally): level 1 (statements only). Sources read: `ROLES.md`,
+STATUS (2026-12-08 06:55 UTC): COMPLETE, level 1 (statements only). Verdicts: P1 VALID, P2 VALID, P3 VALID, P4 VALID,
+P5 VALID — all reconstructed independently, with constants at least as good as stated (P2: $C>32$; P3, P4: $C>16$; P5:
+$C_Q>8\log\max(C,1)/\vartheta$). New ingredient needing audit: Lemma M (§0.3 T5). Sources read: `ROLES.md`,
 `blind_statements.md`, `NOTE.md` §§1–5, Nazarov's 1992 draft `paper.tex` (Ch. 2: Lemma 2.1, Proposition 2.2, Theorem 2.2,
 Lemma 2.5 with its proof, corollary and final remark, proof of Theorem 2.4). NOT read: `constructor_A.md`, `code_A/`, NOTE §6,
 any audit file. Hence no line-by-line comparison with the constructor's proofs is made here (forbidden); the verdicts concern
@@ -15,7 +17,7 @@ the claims P1–P5 exactly as stated in `blind_statements.md`.
 | P1 (Gaussian threshold $C>\pi$) | **VALID** | $f=e^{-\pi x^2}$: $f^*(t)=e^{-\pi t^2/4}$, so $\alpha_f(a)\le e^{-\pi a^2/2}/(\pi a)$, $\beta_f(b)\le e^{-2\pi b^2}/(4\pi b)$; on the ray $a=2b$ both are $e^{-\pi ab}\cdot O(1/b)$. |
 | P2 (log-free, actual tail $\tau$) | **VALID** | $\Sigma=[-\Lambda,0)$ makes the periodized "head" a *full block* of $M\le 4a\Lambda$ positions directly below the target; Lemma A (Cauchy on $\lvert z\rvert=r$ + harmonic-measure/Jensen bound) costs only $r^{-M}$, no $n^n$. Threshold $16\log\frac1r\cdot\frac{1+r}{1-r}$: equals $48\log2$ at $r=\frac12$, tends to $32$ as $r\to1$ (and $16$ with $v$ restricted near $2$, Remark 2.3). |
 | P3 (Thm 2.4 with $64+\varepsilon$) | **VALID** | Nazarov's proof, but Lemma 2.5 used in its $G$-form with $G(h)\le\sqrt2\rho^{\mu(F)}$ (not its corollary $(4en)^n\sqrt G$): threshold $2n/(ab\,\mu(F))$, i.e. $48$ with Nazarov's events ($n\le12ab$), every $C>16$ with the sharp Markov event $n\le4(1+\eta')ab$. |
-| P4 (polynomially close spectra, $\log\log$) | **VALID** | New multi-scale lemma (Lemma M, §0.6): kill the head scale by scale with Euler operators $\prod(\theta-k_j)$, carrying one outer factor $e^{\varphi}$ along; scale $i$ costs $(C/\kappa_i)^{d_i}e^{1.6\kappa_i\log(1/\rho)}$; with $\sum\kappa_i\asymp\vartheta$ the total loss is $(CS/\vartheta)^n\rho^{-\vartheta}$, $S\le1+\log_2N$ = number of dyadic scales. Here $N\le4(ab)^{K+1}$, so $S=O(\log ab)$ and the loss is $e^{n\log\log(ab)(1+o(1))}$; every $C_0>16$ works. |
+| P4 (polynomially close spectra, $\log\log$) | **VALID** | New multi-scale lemma (Lemma M, §0.3 (T5)): kill the head scale by scale with Euler operators $\prod(\theta-k_j)$, carrying one outer factor $e^{\varphi}$ along; scale $i$ costs $(C/\kappa_i)^{d_i}e^{1.6\kappa_i\log(1/\rho)}$; with $\sum\kappa_i\asymp\vartheta$ the total loss is $(CS/\vartheta)^n\rho^{-\vartheta}$, $S\le1+\log_2N$ = number of dyadic scales. Here $N\le8(ab)^{K+1}$, so $S=O(\log ab)$ and the loss is $e^{n\log\log(ab)(1+o(1))}$; every $C_0>16$ works. |
 | P5 ((L\*) ⇒ Q5) | **VALID** | Same periodization with (L\*) in place of Lemma 2.5: $\lvert\hat f_E(0)\rvert\le A\sqrt a\,C^{n}\delta^{\vartheta/2}$, $n\le4(1+\eta')ab$; Q5 holds with every constant $>8\log\max(C,1)/\vartheta$. (With P1 this also forces $C\ge e^{\pi\vartheta/8}$ in (L\*).) |
 
 All five claims: independent reconstruction succeeded. The constants obtained here are **better** than the stated ones for
@@ -60,12 +62,12 @@ with $\Sigma=[-\Lambda,0)$ in P2, $\Sigma$ arbitrary of measure $\le b$ in P3/P5
 
 Normalize $\|f\|_2=1$. Let $\lvert E\rvert\le a$, $\varepsilon=\frac1{4a}$, $v$ uniform on $(1,2)$,
 $g(t)=(\varepsilon v)^{-1/2}\sum_{k\in\mathbb Z}f_E\big(\frac{k+t}{\varepsilon v}\big)$ (1-periodic, in $L^1(0,1)$).
-- (P0) $\hat g_m=(\varepsilon v)^{1/2}\hat f_E(m\varepsilon v)$ (substitution $s=k+t$). If $\sum\lvert\hat g_m\rvert^2<\infty$
-  (true a.s. by (PB)), then $g\in L^2(0,1)$ and $\|g\|_2^2=\sum\lvert\hat g_m\rvert^2$ (an $L^1$ function is determined by its
-  Fourier coefficients).
+- (P0) $\hat g_m=(\varepsilon v)^{1/2}\hat f_E(m\varepsilon v)$ (substitution $s=k+t$).
 - (PA) $\mu\{g\ne0\}\le\lvert\varepsilon vE\rvert\le\frac v4<\frac12$; so $F:=\{g=0\}$ has $\mu(F)\ge1-\frac v4>\frac12$.
-- (PB) $\mathbb E\|g\|_2^2\le2\varepsilon\lvert\hat f_E(0)\rvert^2+2\|f_E\|^2\le2\varepsilon a+2=\frac52$
-  (using $\lvert\hat f_E(0)\rvert^2\le\lvert E\rvert\|f_E\|^2$).
+- (PB) $\mathbb E\sum_m\lvert\hat g_m\rvert^2\le2\varepsilon\lvert\hat f_E(0)\rvert^2+2\|f_E\|^2\le2\varepsilon a+2=\frac52$
+  (using $\lvert\hat f_E(0)\rvert^2\le\lvert E\rvert\|f_E\|^2$). Hence a.s. $\sum\lvert\hat g_m\rvert^2<\infty$, and then
+  $g\in L^2(0,1)$ with $\|g\|_2^2=\sum\lvert\hat g_m\rvert^2$ (an $L^1$ function is determined by its Fourier coefficients);
+  only such $v$ are used below.
 - (PC) For $\Sigma\subset\mathbb R_-$ and $\mathfrak M_1:=\{m<0:m\varepsilon v\in\Sigma\}$: $\mathbb E\,\#\mathfrak M_1\le\lvert\Sigma\rvert/\varepsilon=4a\lvert\Sigma\rvert$.
 - (PD) For measurable $S\subset\mathbb R_-$: $\mathbb E\sum_{m<0,\ m\varepsilon v\in S}\lvert\hat g_m\rvert^2\le2\int_S\lvert\hat f_E\rvert^2$.
 
@@ -224,8 +226,8 @@ $e^{Cab}(\alpha_f+\beta_f)\to\infty$ for $C>\pi$. Rescaled Gaussians $e^{-\pi Ax
 $>\pi$. (iii) Combined with P5 (§5): if (L\*) holds with $(C,\vartheta)$ then $8\log\max(C,1)/\vartheta\ge\pi$, i.e.
 $C\ge e^{\pi\vartheta/8}$.
 
-Numerical check (`code_blind/check_gaussian.py`, exact `erfc`): $e^{\pi ab}(\alpha_f+\beta_f)\cdot b$ on $a=2b$ equals
-$0.2387\ldots\approx\frac3{4\pi}$ for $b=2,4,8,16$ (§7).
+Numerical check (`code_blind/check_gaussian.py`, exact `erfc`): $b\cdot e^{\pi ab}(\alpha_f+\beta_f)$ on $a=2b$ is
+$0.2231,\,0.2342,\,0.2376,\,0.2384,\,0.2387,\,0.2387$ for $b=1,2,4,8,16,32$, converging to $\frac3{4\pi}=0.23873$ (§7).
 
 ---
 
@@ -279,7 +281,7 @@ $\delta_k:=\alpha_f(a_k)+\beta_f(b_k)$. Apply Lemma R to $f^{\langle\eta\rangle}
 $h_1:=h/\sqrt{K_1}$ has $\|h_1\|\le1$, $\int_F\lvert h_1\rvert^2\le\rho_k^2:=K_2\delta_k/K_1$, $\mu(F)\ge\frac12$, at most
 $n_k\le4(1+\eta')a_k(b_k+\eta^+)$ head positions below $D$, and $c_D(h_1)=(\varepsilon v/K_1)^{1/2}\hat f_{E_k}(\eta)$. By (T1),
 $G(h_1)\le\sqrt2\rho_k^{1/2}=:G_k\le1$ (large $k$). Apply (T3) with the list "head positions, then $D,D+1,\dots$": the target
-has list index $n_k$, so $\lvert c_D(h_1)\rvert\le e^{n_k}(1+L_k)^{n_k}e^{-L_k}$, $L_k:=\log\frac1{G_k}=\frac14\log\frac1{\delta_k}+O(1)$.
+has list index $\#\mathfrak M_1\le n_k$ (and the bound of (T3) increases with the index), so $\lvert c_D(h_1)\rvert\le e^{n_k}(1+L_k)^{n_k}e^{-L_k}$, $L_k:=\log\frac1{G_k}=\frac14\log\frac1{\delta_k}+O(1)$.
 For large $k$, $L_k\ge L_k^0:=\frac C4a_kb_k\log(a_kb_k)-O(1)\ge n_k-1$, and $x\mapsto n\log(1+x)-x$ decreases on $[n-1,\infty)$, so
 $$\log\lvert c_D(h_1)\rvert\le n_k+n_k\log(1+L_k^0)-L_k^0\le a_kb_k\log(a_kb_k)\Big[4(1+\eta')(1+o(1))-\frac C4\Big]\to-\infty ,$$
 using $n_k\le4(1+\eta')a_kb_k(1+\eta^+/b_k)$ and $\log(1+L_k^0)=\log(a_kb_k)+O(\log\log(a_kb_k))$. Then
@@ -360,7 +362,8 @@ Lemma U gives $f=0$. $\square$
 $n\le4(1+\eta')ab$ head positions anywhere below the target); the $G$-form (L\*$_G$) also suffices, via (T1)
 ($G(h_1)\le\sqrt2\rho_k^{1/2}$), with threshold $16(1+\eta')\log C/\vartheta$. (ii) With P1: (L\*) can hold only if
 $8\log\max(C,1)/\vartheta\ge\pi$. (iii) Necessarily $\vartheta\le\frac12$ in (L\*) ($n=0$, $h$ outer with $\lvert h\rvert=\rho$ on
-an arc $F$ of measure $\frac12$ and $\lvert h\rvert=1$ elsewhere, normalized: $\lvert h(0)\rvert=G(h)\asymp\rho^{1/2}$).
+an arc $F$ of measure $\frac12$ and $\lvert h\rvert=1$ elsewhere has $\|h\|\le1$, $\int_F\lvert h\rvert^2\le\rho^2$ and
+$\lvert h(0)\rvert=G(h)=\rho^{1/2}$).
 (iv) In Lemma-M language, (L\*) says that the factor $S^n$ (scale count) can be replaced by $C^n$ uniformly in the head
 geometry; P2 (adjacent block, Lemma A) and P4 ($S=O(\log ab)$) are the two cases settled here.
 
@@ -382,4 +385,43 @@ The passage from distribution hypotheses to sets uses only (R1)–(R3); the rand
 and Markov's inequality (Lemma R); the only place where the geometry of $\Sigma$ matters is the position set
 $\{D+m:m\in\mathfrak M_1\}$ of the head, and the logarithm is exactly the cost of a head spread over many scales.
 
-<!-- APPEND -->
+---
+
+## 7. Numerics (evidence only; `code_blind/`, single-threaded, total < 40 kB)
+
+- `check_gaussian.py` → `out_gaussian.txt`: P1 as quoted in §1; also, for $C=1.05\pi$, $\min_ae^{Cab}(\alpha_f+\beta_f)$ grows
+  ($0.39,\ 8.8,\ 1.6\cdot10^7$ for $b=2,4,8$), consistent with Remark 1(i).
+- `extremal_head.py` → `out_extremal.txt`: exact maximum of $\lvert c_N(h)\rvert$ over $h\in\operatorname{span}\{z^k:k\in\text{head}\cup[N,N+160]\}$
+  with $\|h\|\le1$, $\int_F\lvert h\rvert^2\le\rho^2$ (two-constraint Hermitian problem; dual value by the S-procedure and a
+  certified feasible point, with relative difference $\le3\cdot10^{-4}$ in all 48 cases), for dense blocks (P2 geometry), dyadic heads $N-k_j=2^j$
+  (one point per scale), single-scale heads ($k_j\le N/2$) and random sparse heads, $F$ = an arc or 8 arcs of total measure
+  $\frac12$, $\rho\in\{10^{-3},10^{-6}\}$. In every case the value is below the Lemma A, Lemma 2.5+(T1) and Lemma M bounds.
+  Qualitatively (arc, $\rho=10^{-6}$): single-scale heads do not raise the extremal value above the empty-head level
+  ($1.25\cdot10^{-3}\approx\rho^{1/2}$), dyadic heads raise it to $1.8\cdot10^{-2}$, dense blocks $[0,16)$ to $0.65$ — in line with
+  "the loss is governed by how many scales near the target the head occupies". The truncation makes these lower bounds for
+  the $H^2$ suprema; they test the inequalities, not their sharpness.
+- `check_lemmaE.py` → `out_lemmaE.txt`: direct computation of $\|Tv\|/\|v\|$ in Lemma E for $\Phi$ = Herglotz transform of a
+  step function with values $\pm\lambda/2$, $\lambda\in\{2,10,40\}$, $d\le5$, $K\le80$, $s\in\{0.05,0.2\}$, random $v$ and
+  $v=e^{-\Phi}\cdot$polynomial: the ratio to the Lemma E bound (optimized over $\kappa$) is at most $2.6\cdot10^{-2}$.
+
+---
+
+## 8. Notes for the coordinator / auditors
+
+1. **Verdicts.** P1–P5 VALID (level 1 reconstruction succeeded for all five). No step is missing. The proofs above are
+   self-contained except for Nazarov's Lemma 2.1 (lattice averaging) and Lemma 2.5, whose proofs I re-checked in the draft
+   (lines 1703–1757 and 2399–2511).
+2. **Constants.** The reconstruction proves stronger constants than stated: P2 every $C>32$ (Lemma A with $r\to1$; $48\log2$ is
+   exactly $r=\frac12$), and every $C>16$ with $v$ restricted near $2$; P3 every $C>16$ (Lemma 2.5 in $G$-form + sharp Markov
+   event); P4 every $C_0>16$; P5 every Q5-constant $>8\log\max(C,1)/\vartheta$. If the ledger records $48\log2$, $64$, $1600$,
+   these are correct but not optimal for the method. The improvement of Nazarov's written constant $97$ to $16+\varepsilon$
+   (P3) and the $\log\log$ theorem with $C_0>16$ (P4) should get a novelty check (Nazarov states without proof that $97$ can be
+   replaced by $1+\varepsilon$).
+3. **New lemma.** Lemma M (§0.3, T5) — a Turán-type estimate for $H^2$ functions with a sparse head,
+   $\lvert c_N\rvert\le\sqrt2(44S/(\eta\vartheta))^n\rho^{(1-\sigma)(\nu-\rho^{2\sigma})-\vartheta}$ with $S$ the number of
+   $\eta$-adic scales — is the engine of P4 and quantifies NOTE §4 C2/C3: the logarithm in Theorem 2.4 is $\log S$ per head
+   point. It needs a hostile audit (key points: Lemma E's Harnack/Cauchy constants; the single outer factor $e^{\varphi}$ carried
+   through all stages, so that the Hölder exponent is lost only once, additively, $\sum\kappa_i\asymp\vartheta$; the bookkeeping
+   $\sum d_i=n$, $N_{i+1}<\eta N_i$).
+4. **Consistency checks.** P1 forces every threshold in P2–P5 to exceed $\pi$; P1 + P5 force $C\ge e^{\pi\vartheta/8}$ in (L\*);
+   the $n=0$ case forces $\vartheta\le\frac12$ in (L\*). None of the proved thresholds ($16,32$) is below $\pi$.

@@ -141,7 +141,7 @@ start the nesting inside $(0,1/(8(r_{j_0}+W))]$. Then the terms with $j<j_0$ con
    these statements.
 2. Remark L.1's example ($k_j=64^j$, $W\le1$, "[open]") is excluded by Cor A.3 directly, because $\Lambda\subset64\mathbb Z$ and $1<32$.
    Cor A.3 itself states that "a spectrum organised on a lattice skeleton $\Lambda\subset c\mathbb Z$ with smear $<c/2$ is impossible".
-   Remark L.1 therefore contradicts §2 of the same file.
+   Remark L.1 therefore contradicts §2 of constructor_A.md itself.
 3. Remark B.3, bullet 2, is false as stated. It says that for $\mathbb Q$-independent generators the projections modulo every $c$
    "should have full measure" and that Prop A does not cover Theorem B. Case (c) gives $\mathbb Q$-independent Riesz skeletons
    satisfying (S1)–(S2) whose projection modulo $1/P$ has measure at most half the period. On them Cor A.3 excludes every $F$,
@@ -209,7 +209,7 @@ under translations and dilations; components of length $\le2R$ when $D^*<1$) are
   The series $\sum2/(nN_n)$ converges. This gives $D^*(Q)\le1/n_0$ for every $n_0$.
 - Step 5: modulation keeps the support, and the transformed $Q$ under other Fourier normalisations is a dilate. Correct.
 - The conclusion "no strong-annihilation inequality can give a negative answer" is correct for the class of all pairs
-  ($|S|<\infty$, $D^*(Q)=0$). It does not contradict §2 of this audit: Nazarov's inequality holds only for the much smaller class
+  ($|S|<\infty$, $D^*(Q)=0$). It does not contradict §2.1 of this audit: Nazarov's inequality holds only for the much smaller class
   $D(\Sigma)<\infty$, and AO's $Q$ has $D(Q)=\infty$.
 
 ### 3.5 Lemma S and Prop C
@@ -239,6 +239,7 @@ under translations and dilations; components of length $\le2R$ when $D^*<1$) are
   Cor B.7: $|F|^2$ is bounded with spectrum in $(\Lambda-\Lambda)+[-2W,2W]$; then B.6 applies with $d=r+1$ and
   $4(d-1)\cdot2W=8rW$. Correct.
 - The Riesz-skeleton sufficient condition $k_J>4nr_J+\rho$: correct.
+- Remark B.3, bullet 2: false in the fast-growth regime (§2.2, item 3). The other bullets are correct.
 - Cor B.1: the indicator clause holds for every $W$ by Lemma S and Theorem B. The singular-measure clause is proved (Prop C)
   only for $W<1/2$, integer $k_j$ and the sub-skeleton with $A_j=1$, which is contained in any skeleton with $A_j\ge1$. For
   $W\ge1/2$ one must dilate: replace $k_j$ by $k_j/s$ and $W_{\rm Prop\,C}$ by $W_{\rm Prop\,C}/s$; (S1) and (S2) are dilation-invariant up to
@@ -247,7 +248,7 @@ under translations and dilations; components of length $\le2R$ when $D^*<1$) are
   cubes ($\ell^\infty$ balls) and Euclidean separation $4W$, two $J_\delta$ cubes can overlap. So "any norm" is wrong as stated; the
   result is fine with the matching norm (fix 6).
 
-### 3.7 Theorem L (the proof is correct; the result is known, §2)
+### 3.7 Theorem L (the proof is correct; the result is known, §2.1, and follows from Cor A.3, §2.2)
 - Step 0: the pieces are disjoint by (L1). Each piece satisfies $\|b_x\|_\infty^2\le2W\|b_x\|_2^2$, and Cauchy–Schwarz gives $V_J=2W(2J-1)$.
   $\Sigma_J$ is a union of $(2J-1)^2$ intervals of length $4W$. Correct.
 - Step 1: for $|n|_1\le4$, $|n\cdot k|\ge k_{j_0}-4\sum_{j<j_0}k_j\ge\frac78k_{j_0}$ by (L1). Correct.
@@ -272,6 +273,7 @@ under translations and dilations; components of length $\le2R$ when $D^*<1$) are
 - Part (i): correct.
 
 ### 3.8 Cor L$_d$ and (C6)
+- The conclusion follows from Cor A.3 by §2.2(b), with no growth condition. The proof below is nevertheless correct.
 - The density claim: Lemma S(b) with $A_j=d$ applies; (S1) and (S2) hold with $C_J/k_J\le((2d+1)/(32d))^{J-1}/k_1$. Correct.
 - Step 1 extends to $|n|_1\le4d$ with growth $32d$. $W_J=d\sum_{i<J}k_i+W\le k_J/32$. Correct.
 - $X_t$ has Fourier support in $\{|n|_1\le d\}$, a symmetric set, so $\operatorname{Re}X_t$ and $\operatorname{Im}X_t$ do too. (C6) gives
@@ -283,10 +285,11 @@ under translations and dilations; components of length $\le2R$ when $D^*<1$) are
 ### 3.9 Cor L.2 and Remark L.1
 - Cor L.2: Step 1 with $|n_j|\le4A_j$. The truncation is a conditional expectation, so conditional Jensen gives
   $\mathbb E|X^{(J,N)}|^4\le M_J$ (trivially when $M_J=\infty$). The "consequently" clause uses that the limit is $\to\infty$ for all large $J$,
-  not just along a subsequence; as stated, with "$\to\infty$ for every $T$", it is correct. Minor: the ratio $M_J/\sigma_J^4$ is $0/0$
-  where $\sigma_J=0$; use the convention $0$.
+  not just along a subsequence; as stated, with "$\to\infty$ for every $T$", it is logically correct. It is vacuous, however:
+  under its hypotheses the skeleton has periodic gaps (§2.2, item 4), so there are no examples. The conditional main statement,
+  with (⋆) at a single $J$, is not vacuous. Minor: the ratio $M_J/\sigma_J^4$ is $0/0$ where $\sigma_J=0$; use the convention $0$.
 - Remark L.1: $\mathbb E(1+\cos)^2=\frac32$ and $\mathbb E(1+\cos)^4=\frac{35}8$, so the ratio is $35/18$ per level (exact, check 1). Correct.
-  The frontier bullets and the final sentence are wrong for $d=1$; see §2 and fixes 2–3.
+  The frontier bullets and the final sentence are wrong; see §2.1–2.2 and fixes 2–3.
 
 ### 3.10 Prop E
 - $c_N=4^N/\binom{2N}N\le2\sqrt N$; the spectrum of $\cos^{2N}(\pi x)$ lies in $[-N,N]$; and $\log\cos y\le-y^2/2$. Correct.
@@ -323,9 +326,20 @@ consistent with the proof, which only claims $o(X)$.
   every $J$, so $Z$ is independent of every $\sigma(\theta_{\le J})$, hence of itself, and $m(Z)\in\{0,1\}$. Correct.
 - Theorem H, step 1: only $\Lambda+\Lambda$ being $4W$-separated is needed, and it implies $\Lambda$ is $2W$-separated, so the pieces exist.
   $\widehat{FG}=\widehat F*\widehat G$ for $F,G\in L^2$. The $c_\delta$ are uniformly convergent and continuous, so $c_\delta\equiv0$ everywhere.
-  Step 2 holds for every $t$. Step 3 uses $\mathbb Q$-independence through $K=\mathbb T^{\mathbb N}$ and the box Fourier support; this hypothesis is
-  essential, since for integer skeletons $K=\mathbb T$ and Lemma 7.4 is not available. Step 4: the real zeros of nonzero $PW_W$
-  functions are discrete. Correct.
+  Step 2 holds for every $t$. Step 3 uses $\mathbb Q$-independence through $K=\mathbb T^{\mathbb N}$ and the box Fourier support. Step 4: the real zeros
+  of nonzero $PW_W$ functions are discrete. Correct.
+- Theorem H does not need $\mathbb Q$-independence if (S1) holds. This was raised by the blind reconstruction (D4) and verified
+  here.
+  - Lift through box coordinates instead of the dual of $\langle\Lambda\rangle$: put $\tilde\Phi_t=\sum_{m\in\mathrm{Box}_A}a_{m\cdot k}(t)e_m$ on
+    $\mathbb T^{\mathbb N}$, and define $\tilde\Gamma_t$ in the same way.
+  - By Lemma S(a), (S1) gives $|d\cdot k|>4W$ for every nonzero $d$ with $|d_j|\le4A_j$. So $n\mapsto n\cdot k$ is injective on
+    $\mathrm{Box}_{2A}$.
+  - Hence the coefficient $\sum_{m+m'=n}a_{m\cdot k}b_{m'\cdot k}$ of $\tilde\Phi_t\tilde\Gamma_t$ equals $c_{n\cdot k}(t)=0$.
+  - Steps 3–4 then run unchanged on $\mathbb T^{\mathbb N}$, for integer skeletons too.
+
+  Under the bare hypothesis "$\Lambda+\Lambda$ is $4W$-separated", without (S1), the box lift can fail (e.g. if $k_3=k_1+k_2$), and
+  then the $\mathbb Q$-independence is used. I withdraw the claim in the first version of this audit that the hypothesis is
+  essential.
 - Cor H.1: translation preserves the spectrum; reflection needs $\Lambda=-\Lambda$, which holds for box skeletons. Correct.
 - Cor H.2: $(t,\theta)\mapsto(t,\theta\theta_t)$ preserves $dt\,dm$. The identity $F_\theta(t)=\Psi(t,\theta\theta_t)$ a.e. follows from the
   truncations, since $\|(F_\theta)_N-F_\theta\|^2=\sum_{n>N}\|a_{\lambda_n}\|^2$ uniformly in $\theta$. Continuity in $\theta$ follows by dominated
@@ -340,16 +354,19 @@ consistent with the proof, which only claims $o(X)$.
 3. **Prop F constants.** The $R=1$ off-by-one above.
 4. **Amit–Olevskii Lemma 5 constant.** Their stated $|I|/n$ is not attained by the explicit sets (about $4|I|/n$). This is
    immaterial.
-5. **"Hadamard skeletons are open."** Trying to refute this led to Nazarov's theorem (§2).
-6. **Theorem H for integer skeletons.** Not claimed, and the proof indeed needs $\mathbb Q$-independence (see 3.13).
-7. **Cor L$_d$ through Nazarov's §3.5.** It cannot be derived that way, because (3.3) and (3.4) both fail for $d\ge2$ (§2,
-   item 4; check 9).
+5. **"Hadamard skeletons are open."** Trying to refute this led to Nazarov's theorem (§2.1). The stated example $k_j=64^j$ is
+   already excluded by Cor A.3 (§2.2), which I missed in the first version.
+6. **Theorem H for integer skeletons.** Not claimed. It holds under (S1) by the box lift (see 3.13).
+7. **Cor L$_d$ through Nazarov's §3.5.** It cannot be derived that way, because (3.3) and (3.4) both fail for $d\ge2$ (§2.1,
+   item 4; check 9). It follows instead from Cor A.3 (§2.2(b); check 10).
+8. **Remark B.3, bullet 2, and §9 M1.** A counterexample to the full-projection heuristic is §2.2(c), checked in exact
+   arithmetic (check 10).
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
 ## 4. Independent numerics (evidence only)
 
-Code: `code_audit/audit_checks.py`; output: `code_audit/audit_checks_out.txt`. Single-threaded, about 12 s, output 7 KB.
+Code: `code_audit/audit_checks.py`; output: `code_audit/audit_checks_out.txt`. Single-threaded, about 11 s, output 8 KB.
 
 | # | Check | Result |
 |---|---|---|
@@ -362,6 +379,7 @@ Code: `code_audit/audit_checks.py`; output: `code_audit/audit_checks_out.txt`. S
 | 7 | torus concentration §8.2 (Monte Carlo) | mass fraction 0.979, 0.998, 1.000 for $J=25,50,100$ on sets of Haar measure $\le e^{-\kappa J/2}$ |
 | 8 | Theorem L Step 3 identities, $J=2$, $k=(32,1056,34848)$, $W=1$ | (a) and (b) agree to relative $10^{-13}$ at 4 centres (trapezoid rule is exact for these band-limited integrands) |
 | 9 | Nazarov's $D(\Sigma)$ | $\{0,\pm64^j\}+[-1,1]$: $D=1$; $\Lambda^{[2]}+[-1,1]$: block measure near $k_J$ is $2,6,10,\dots,30$ (grows, so (3.3) fails) |
+| 10 | nested-interval lemma (§2.2), exact rationals, $W=1$, non-integer $k_j$ | (a) ratio 5, $J=40$: $\sup_Q\|Pq\|\le0.231$; (b) $d=2$, ratio 9, $J=20$: $\le0.234$; (c) $A_j=1$, $k_{j+1}=(2^{j+2}+1)k_j+r_j$, all $3^9$ points: $\le0.119$. All $<\frac12$, so Cor A.3 applies |
 
 None of these supports any claim beyond the specific finite computations.
 
@@ -376,18 +394,17 @@ None of these supports any claim beyond the specific finite computations.
 | Prop D | new but trivial | an observation on Amit–Olevskii's own set (arXiv:1711.04131), who state only centred density zero; already recorded in NOTE K4 |
 | Lemma S | known method | standard counting for dissociate (Riesz) skeletons |
 | Prop C | folklore | Riesz product singularity (Zygmund; Peyrière, Ann. Inst. Fourier 25 (1975)) times a band-limited bump |
-| Theorem B, Cor B.1, B.2, B.6, B.7 | new as far as we can tell | nothing found in the indicator-spectrum literature (Kargaev 1982; Kargaev–Volberg 1992; Nazarov–Olevskii 2018; Kislyakov 2018; Kislyakov–Perstneva 2021; Amit–Olevskii 2017). Cohen's idempotent theorem does not apply: $\widehat{1_S}$ is idempotent under convolution but is not a measure |
-| Theorem L | **known** | special case of Nazarov 1993 §3.5 (§2 above), which needs only $D(\Sigma)<\infty$; constructor A's proof (local fourth moments plus the Amrein–Berthier inequality for $\sigma^2$) is different and new as a proof |
-| Cor L$_d$, $d=1$ | known | same as Theorem L |
-| Cor L$_d$, $d\ge2$ | partly known | the circle analogue is classical: $\Lambda^{[d]}$ is a $\Lambda(p)$ set for all $p$ (Bonami's inequality, Ann. Inst. Fourier 20 (1970)), hence a Zygmund-uniqueness spectrum by Mikheev's theorem (1975, quoted in Nazarov 1993 §3.4). The line version with $|S|<\infty$ was not found and is outside Nazarov's (3.3)–(3.4): new as far as we can tell |
+| Theorem B, Cor B.1, B.2, B.6, B.7 | new as far as we can tell | nothing found in the indicator-spectrum literature (Kargaev 1982; Kargaev–Volberg 1992; Nazarov–Olevskii 2018; Kislyakov 2018; Kislyakov–Perstneva 2021; Amit–Olevskii 2017). Cohen's idempotent theorem does not apply: $\widehat{1_S}$ is idempotent under convolution but is not a measure. The new content is confined to skeletons without periodic gaps (§2.2): for fast growth, Cor A.3 already excludes all $F$ |
+| Theorem L | **known** | follows from Benedicks' periodization (Cor A.3, folklore) plus the nested-interval lemma (§2.2), and is a special case of Nazarov 1993 §3.5 (§2.1). Constructor A's proof (local fourth moments plus the Amrein–Berthier inequality for $\sigma^2$) is different, and is new only as a proof |
+| Cor L$_d$, all $d$ | **known method; not new in substance** | Cor A.3 plus the nested-interval lemma (§2.2(b)). For comparison, on the circle $\Lambda^{[d]}$ is a $\Lambda(p)$ set for all $p$ (Bonami's inequality, Ann. Inst. Fourier 20 (1970)), hence a Zygmund-uniqueness spectrum by Mikheev's theorem (1975, quoted in Nazarov 1993 §3.4). For $d\ge2$ it is outside Nazarov's (3.3)–(3.4), but that is irrelevant given §2.2 |
 | (C6) | known | Weissler, J. Funct. Anal. 37 (1980); the degree-$d$ form is Bonami's inequality |
-| Cor L.2 | new, minor | a reformulation of the method |
+| Cor L.2 | new, minor | a reformulation of the method; its "consequently" clause is vacuous (§2.2) |
 | Remark L.1, $(35/18)^J$; §8.2 | classical | $L^p$ concentration of Riesz products; Kakutani dichotomy |
 | Prop E | partly known | Amit–Olevskii Theorem 1 with a different proof (Turán–Nazarov instead of Beurling–Malliavin) and lower centred density; minor strengthening |
 | Prop F | known construction | the circle version of the Nazarov–Olevskii iteration (arXiv:1701.09114) |
 | Lemma 7.2, §7.3 identity | trivial / classical | |
 | Lemma 7.4 | folklore | Kolmogorov 0–1 argument |
-| Theorem H, Cor H.1, Cor H.2 | new as far as we can tell | not found; the line transfer (entire pieces, null curve) is the new part |
+| Theorem H, Cor H.1, Cor H.2 | new as far as we can tell | not found; the line transfer (entire pieces, null curve) is the new part. Valid without $\mathbb Q$-independence under (S1) (§3.13) |
 
 Other sources checked, with nothing relevant to Theorems B, H or Cor L$_d$:
 - Logvinenko–Sereda and Kovrijkine (Proc. AMS 2001; JMAA 2004; his 2000 thesis);
@@ -402,25 +419,40 @@ Other sources checked, with nothing relevant to Theorems B, H or Cor L$_d$:
 
 ## 6. Required fixes
 
-Major (literature; they change what is claimed):
-1. **Theorem L novelty.** In the Summary, in the §5A heading line and in §11 row L, replace "new as far as I know" by "known: a
-   special case of Nazarov 1993, §3.5 (Algebra i Analiz 5:4, pp. 53–57; St. Petersburg Math. J. 5 (1994) 663–717), which needs only
-   $\sup_k|\Sigma\cap I_k|<\infty$ over dyadic blocks; the proof here is different". Keep the proof: it is correct, and its quantitative
-   form and moment structure feed Cor L$_d$ and Cor L.2.
-2. **Remark L.1.** Delete "Whether examples exist for such Hadamard skeletons is [open]". Replace it with: settled negatively by
-   Nazarov 1993 §3.5 for every $\Lambda$ with a bounded number of points per dyadic block (any Hadamard ratio $q>1$, any $W$, any
-   $|S|<\infty$). Rewrite the frontier bullets as follows:
-   - bounded dyadic measure, in particular $d=1$ for any Hadamard ratio: no examples (Nazarov);
-   - bounded total degree $d\ge2$ with fast growth: no examples (Cor L$_d$);
-   - Riesz skeletons: no indicators (Theorem B) and no zero divisors (Theorem H);
-   - general $F$ on Riesz skeletons: open.
-3. **§9 M1 and §11 row M1.** "bounded total degree with fast growth is settled by Theorem L" should read "$d=1$ is settled by Nazarov
-   1993 §3.5 without growth conditions; $d\ge2$ with fast growth by Cor L$_d$". Add Nazarov §3.5 to the evidence for "no". Note that
-   Nazarov's condition (3.4) fails for Riesz skeletons and for $\Lambda^{[d]}$, $d\ge2$ (§2, item 4), so Q$_{\rm sep}$ is genuinely beyond
-   it. The natural next question in Nazarov's framework is whether (3.4) can be weakened enough to reach Riesz skeletons.
-4. **For the note-keeper (not written by the auditor):** NOTE.md §3 should gain an entry for Nazarov 1993 §3.5, stated as in §2
-   above, with the remark that $D(\Sigma)<\infty$ implies $D^*(\Sigma)=0$. That makes it a known partial negative result on Q. Ledger
-   rows that call Theorem L new should be updated.
+Major (novelty and frontier; they change what is claimed):
+1. **Theorem L and Cor L$_d$ novelty.**
+   - In the Summary, the §5A heading line, §11 row L and the Cor L$_d$ line, replace "new as far as I know" by "known".
+   - Give both derivations. First, the result follows from Cor A.3 by the nested-interval lemma (§2.2): ratio $\ge4d+1$ and
+     $k_1\ge9W$ suffice, with no growth condition and for every $|S|$. Second, for $d=1$ it is a special case of Nazarov 1993
+     §3.5 (Algebra i Analiz 5:4, pp. 53–57; St. Petersburg Math. J. 5 (1994) 663–717), which needs only
+     $\sup_k|\Sigma\cap I_k|<\infty$ over dyadic blocks.
+   - Drop (L2) and the growth condition of Cor L$_d$ from the statements of the conclusions.
+   - The fourth-moment proof may be kept as an alternative proof. Its only remaining use is the conditional statement of Cor L.2.
+2. **Remark L.1.**
+   - Delete "Whether examples exist for such Hadamard skeletons is [open]". The example given there ($k_j=64^j$, $W\le1$) is
+     excluded by Cor A.3 itself, because $\Lambda\subset64\mathbb Z$. Every Hadamard skeleton is excluded: by §2.2 for ratio $\ge5$ and
+     $k_1\ge9W$, and by Nazarov §3.5 for every ratio $q>1$, every $W$ and every $|S|$.
+   - Rewrite the frontier bullets as follows:
+     - bounded dyadic measure, in particular $d=1$ for any Hadamard ratio: no examples (Nazarov);
+     - bounded total degree $d$ with ratio $\ge4d+1$: no examples (Cor A.3 and §2.2);
+     - box skeletons with $k_{j+1}\ge(2^{j+2}+1)A_jk_j$ eventually: no examples (Cor A.3 and §2.2(c));
+     - other Riesz skeletons: no indicators (Theorem B) and no zero divisors (Theorem H);
+     - general $F$ on Riesz skeletons without periodic gaps: open.
+3. **§9 M1 and §11 row M1.**
+   - Restrict Q$_{\rm sep}$ to skeletons with $\Lambda+[-W,W]+c\mathbb Z$ of full measure for every $c>0$. This is necessary for an
+     example by (A1), and it fails under fast growth (§2.2, item 5).
+   - Replace "bounded total degree with fast growth is settled by Theorem L" by "bounded total degree is settled by Cor A.3 and
+     the nested-interval lemma (and, for $d=1$ and any ratio, by Nazarov 1993 §3.5)".
+   - Add §2.2 and Nazarov §3.5 to the evidence for "no". Nazarov's (3.4) fails for Riesz skeletons and for $\Lambda^{[d]}$ with $d\ge2$
+     (§2.1, item 4).
+   - The open core is skeletons of moderate growth, which have no periodic gap. Whether every (S1)–(S2) skeleton with bounded
+     ratios has full projections modulo every $c$ is itself an open Diophantine question worth recording.
+4. **For the note-keeper (not written by the auditor).**
+   - NOTE.md §3 should gain an entry for Nazarov 1993 §3.5, stated as in §2.1, with the remark that $D(\Sigma)<\infty$ implies
+     $D^*(\Sigma)=0$. That makes it a known partial negative result on Q.
+   - NOTE §5 already records the periodic-gap exclusion; it should add the nested-interval lemma, which shows that lacunary
+     skeletons with fast growth have periodic gaps.
+   - Ledger rows that call Theorem L or Cor L$_d$ new should be updated.
 
 Minor:
 
@@ -436,3 +468,34 @@ Minor:
 10. Constants (optional): Step 2's $56$ can be $3$ (sharp). Cor L$_d$'s $16\cdot9^d$ can be $9^d$, because $P_r$ is positivity
     preserving. Both only improve the thresholds.
 11. Lemma 7.4: label as folklore (standard 0–1 argument).
+12. Remark B.3, bullet 2.
+    - Delete "Prop A does not cover Theorem B", together with the heuristic that projections modulo every $c$ "should have full
+      measure" for $\mathbb Q$-independent generators. Both are false for fast growth (§2.2(c)).
+    - Replace them with: Prop A covers all $F$ when $k_{j+1}\ge(2^{j+2}+1)A_jk_j$ eventually; Theorem B is new only for skeletons
+      without periodic gaps.
+13. Cor L.2: remove the "consequently" clause, or replace it by a growth range that does not force periodic gaps. As written, its
+    hypothesis implies that no examples exist (§2.2, item 4).
+14. §9, "Integer $k_j$ (lattice skeletons) are already excluded by Corollary A.3": this needs $2W<\gcd(k_j)$, or more generally
+    $\Lambda\subset c\mathbb Z$ with $2W<c$. Integer skeletons with $\gcd=1$ and $W\ge\frac12$ are not covered by Cor A.3 with $c=1$. They
+    are covered by §2.2 under fast growth.
+15. Theorem H (optional strengthening): replace "$k_j$ linearly independent over $\mathbb Q$" by (S1), using the box-coordinate lift of
+    §3.13. Cor H.1 and Cor H.2 carry over, with $\theta\in\mathbb T^{\mathbb N}$ and $\theta_t=(k_jt)_j$.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## 7. Cross-check with `blind_reconstruction.md`
+
+Order of work: I read this file only after the first complete version of §§1–6 (06:42 UTC). Sections 1–6 of the first version
+were therefore independent of it. The points below were then verified independently and merged into §§1–6.
+- **D2–D3 (Theorem L, Cor L$_d$).**
+  - The blind reconstruction proves uniqueness from periodic gaps: a nested-interval lemma with $\eta=\frac1{8d}$, $k_1\ge9W$ and
+    ratio $\ge4d+1$, plus Benedicks' argument. This is §2.2(a)–(b) here. I agree, and it makes (L2) and the growth condition of
+    Cor L$_d$ superfluous.
+  - The blind reconstruction does not mention Nazarov §3.5 (§2.1).
+  - It also does not draw the consequences for Riesz skeletons, Remark B.3, Cor L.2 and §9 M1 (§2.2(c) and items 3–5). Those
+    are this audit's.
+- **D4 (Theorem H).** The blind reconstruction drops $\mathbb Q$-independence by lifting through box coordinates under (S1). I agree
+  (§3.13), and I withdraw my first-version remark that the hypothesis is essential.
+- **D1 (Theorem B).** The blind reconstruction gives a different proof (a Lipschitz map into indicators of $L^2(K)$, plus
+  $\|\Phi_x-\Phi_y\|_{L^1}=\|\Phi_x-\Phi_y\|_{L^2}^2$). It does not affect the verdict here.
+- No point of the blind reconstruction contradicts a VALID verdict above.

@@ -2768,8 +2768,20 @@ problems:
   year: 1993
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question (can the factor log(ab) in the exponent of Nazarov''s semi-one-sided uniqueness theorem be removed?) remains open, but: any admissible constant must exceed pi (Gaussian example); the logarithm is not needed when the far part of the Fourier transform on the negative half-line is controlled by its actual L2 tail, in particular for decreasing pointwise majorants (low novelty: pointwise one-sided analogues are classical); the logarithm is only paid on the far part, and Nazarov''s theorem holds with constant 64 + epsilon in place of 97; when the large part of the Fourier transform stays polynomially close to the origin, the exponent ab log log(ab) suffices, and with boundedly many dyadic scales no logarithm is needed (new as far as we can tell); the full question reduces to an explicit Turán-type lemma for H2 functions with few low coefficients that are small on a set of measure at least 1/2.'
   openness_file: catalog/openness/E1_uncertainty.md
+  target: semi-one-sided
+  progress: partial
+  result: partial
+  short_title: 'Semi-one-sided uniqueness: removing the logarithm in special cases'
+  keywords:
+  - uncertainty principle
+  - Fourier transform
+  - semi-one-sided uniqueness
+  - Hardy spaces
+  - Turán lemma
+  - distribution majorants
+  - Morgan theorem
 - id: N135
   slug: can-l-log-converge-for-a-polygon-with-an-irratio
   title: Can L_λ/log²λ converge for a polygon with an irrational slope?
