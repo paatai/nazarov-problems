@@ -9,15 +9,26 @@ my own `code_blind/`, PROGRESS/STATE/REPORT, problems entries. Literature used o
 entropy bound, Hoeffding's inequality, Cameron–Martin, Steiner's formula. Because of blindness no line-by-line comparison with the
 constructor's written proof is made here; the coordinator should do the comparison.
 
-STATUS: in progress (file saved incrementally).
+STATUS: complete.
 
-## 0. Verdicts (filled in at the end)
+## 0. Verdicts
 
 | claim | verdict |
 |---|---|
-| L1 (lower tail, speed vol S(R), class (WN), β > 2) | (pending) |
-| L2 (P{N_S(R;F)=0} ≥ p₀^{vol S(R)+√2 R per S+2π} for BF) | (pending) |
-| L3 (upper tail at speed R² ⇒ exponential tail of unit-box count, finite range) | (pending) |
+| L1 (lower tail, speed vol S(R), class (WN), β > 2) | **VALID** — complete independent proof in §2 |
+| L2 (P{N_S(R;F)=0} ≥ p₀^{vol S(R)+√2 R per S+2π} for BF; speed R² optimal) | **VALID** — proof in §3 |
+| L3 (upper tail at speed vol S(R) ⇒ exponential tail of unit-box count, finite range) | **VALID** — proof in §4 |
+
+What had to be made precise (none changes a statement):
+- L1: c = c(ε, q) and R₀ = R₀(ε, q, S). The order of choices L → M → δ → r → m matters; it is legitimate because the
+  instability bound (Lemma P) is uniform in the truncation radius r. The remainder $G_r=(q-q_r)*W$ only needs to be sup-small on a
+  box (no gradient control needed); β > 2 enters only through a Schur bound for the Lipschitz constant of the
+  $\ell^2$-of-sups functional in the Borell–TIS step (Lemma G).
+- L2: $p_0=\mathbb P(\min_{[0,1]^2}F>0)$ ($\approx0.204$ numerically); the exponent is the Steiner bound for the number of closed unit
+  lattice squares meeting $\bar S(R)$. "Speed optimal" requires 0 < ε < ν (ν > 0 for BF). The argument works for every (WN) field
+  with $K\ge0$.
+- L3: $N(F;\Lambda(0,1))$ read as components contained in the box (the convention of $N_S$); the hypothesis is needed for one
+  ε only (ε = 1 gives c = c(1)/(ν+1)); only finite range and stationarity are used.
 
 ## 1. Conventions and standard facts used
 
@@ -37,6 +48,13 @@ containing $C$; $\tilde C$ is a connected subset of $K$ containing $C$, so $\til
 
 **(N2) Superadditivity.** If $U_1,\dots,U_m\subset U$ are pairwise disjoint open sets then $N(f;U)\ge\sum_iN(f;U_i)$
 (components contained in disjoint sets are distinct, and all are contained in $U$).
+
+**(N3) Measurability.** On the set $\mathcal G_U$ of $f\in C^2$ for which $0$ is a regular value on $\bar U$, each component of $Z(f)$
+in $U$ has a thin gradient-flow collar inside $U$ (as in Lemma S below), so $N(g;U)\ge N(f;U)$ for $g$ sup-close to $f$ on $\bar U$:
+$N(\cdot;U)$ is lower semicontinuous at points of $\mathcal G_U$, hence Borel on $\mathcal G_U$. All fields below lie in
+$\mathcal G_U$ a.s. (Lemma P with $r=\infty$, resp. its truncated version), so every count used is a random variable. Events
+such as (Stab$_\delta$) below are measurable because minima of continuous random functions over compact sets are infima over
+rational points.
 
 **White noise.** $W$ is the isonormal Gaussian process on $L^2(\mathbb R^2)$; for $h\in L^2$, $(h*W)(x):=W(h(x-\cdot))$, a
 centered stationary Gaussian process with $\mathbb E[(h*W)(x)(h*W)(y)]=\int h(x-z)h(y-z)\,dz$.
@@ -231,8 +249,8 @@ Let $F$ be BF, covariance $K(x-y)=e^{-|x-y|^2/2}>0$; $F$ has $C^2$ (indeed real-
 $p_0:=\mathbb P(\min_{Q_0}F>0)$.
 
 **Step 1: $p_0>0$.** The law μ of $F|_{Q_0}$ is a centered Gaussian measure on the separable Banach space $C(Q_0)$; its
-Cameron–Martin space is the RKHS of $K$ restricted to $Q_0$, which contains $k_0=K(\cdot-0)|_{Q_0}$ with norm $\le K(0)^{1/2}=1$. Let
-$h=2e\,k_0$; since $|x|^2\le2$ on $Q_0$, $h\ge2$ on $Q_0$, and $\|h\|_{CM}\le2e$. Then $\{\|F-h\|_\infty<1\}\subset\{\min_{Q_0}F>1\}$,
+Cameron–Martin space is the RKHS of $K$ restricted to $Q_0$, which contains $\kappa_0=K(\cdot-0)|_{Q_0}$ with norm $\le K(0)^{1/2}=1$. Let
+$h=2e\,\kappa_0$; since $|x|^2\le2$ on $Q_0$, $h\ge2$ on $Q_0$, and $\|h\|_{CM}\le2e$. Then $\{\|F-h\|_\infty<1\}\subset\{\min_{Q_0}F>1\}$,
 and the Cameron–Martin shift inequality for the symmetric convex set $B=\{\|\varphi\|_\infty<1\}$ gives
 $\mu(h+B)\ge e^{-\|h\|_{CM}^2/2}\mu(B)\ge e^{-2e^2}\mu(B)$, and $\mu(B)>0$ because $0$ lies in the topological support of a centered
 Gaussian measure. So $p_0\ge e^{-2e^2}\mathbb P(\sup_{Q_0}|F|<1)>0$. Also $p_0\le\mathbb P(F(0)>0)=1/2$.
@@ -288,3 +306,28 @@ Remarks. (i) Only finite range, stationarity and locality (N1) are used; (W1)–
 (ii) Equivalently: upper concentration at speed $R^2$ requires $\mathbb Ee^{\theta X}<\infty$ for some θ > 0 — the Cramér obstruction
 noted by Rivera–Vanneuville, made rigorous here for finite-range fields. (iii) If instead $N(F;\Lambda(0,1))$ meant components *meeting* the box, the variables would no longer be
 local and the proof above would not apply as written; the claim as stated uses the "contained in" convention.
+
+## 5. Numerical evidence (evidence only; `code_blind/p0_bf.py`, output `code_blind/p0_bf.out`)
+BF sampled through the exact series $F(x)=e^{-|x|^2/2}\sum_{j,k\le J}a_{jk}x_1^jx_2^k/\sqrt{j!k!}$ on squares centred at 0
+(truncation error < 1e-12 for the J used), minimum taken over a grid.
+- $p_0=\mathbb P(\min_{[0,1]^2}F>0)\approx0.204\pm0.001$ (2·10⁵ samples, 41×41 grid; 81×81 grid gives 0.205 ± 0.002). So the L2 bound
+  reads $\mathbb P\{N_S(R;F)=0\}\ge e^{-1.59(\operatorname{vol}S(R)+\sqrt2R\operatorname{per}S+2\pi)}$ numerically.
+- Association (L2 Step 2): $\mathbb P(F>0\text{ on }[0,2]^2)\approx0.046\ge p_0^4\approx0.0017$;
+  $\mathbb P(F>0\text{ on }[0,3]^2)\approx0.0063\ge p_0^9\approx6\cdot10^{-7}$ (consistent; the product bound is far from tight).
+- Steiner count (L2 Step 3): for discs of radius 0.3…55.5 (two centres) the number of closed unit lattice squares meeting the disc
+  is always below $\pi R^2+2\sqrt2\pi R+2\pi$ (max excess −5.2).
+No numerics were attempted for the speed in L1 (speed $R$ versus $R^2$ cannot be distinguished at simulable sizes).
+
+## 6. Notes for the coordinator
+- Blindness: the constructor's proof was not read, so no comparison is recorded; the reconstruction above is self-contained
+  modulo the standard tools listed in §1 and Theorem (T1) of NS 2016.
+- Points a hostile auditor should check against the written proof (where an error would most likely hide):
+  1. **Order of quantifiers in L1**: δ must be chosen before the truncation radius r, which needs the instability bound to be
+     uniform in r (Lemma P: uses $\sup_r\|\partial^\alpha q_r\|_2$ for $|\alpha|\le3$ and $\sigma_r,\det\Sigma_r$ bounded below).
+  2. **The far field is not finite range**: the count of boxes with $\sup|G_r|\ge\delta$ is controlled by Borell–TIS for the
+     $\ell^2$-of-sups norm $\Psi$, whose Lipschitz constant $\sigma_*$ is bounded by a Schur test needing β > 2 (Lemma G). Per-box
+     bounds combined by a union bound cannot give $e^{-cR^2}$, because the far fields of different boxes are correlated.
+  3. **Stability transfer**: only the truncated field $F_r$ needs the gradient condition; the perturbation $G_r$ only needs to be
+     sup-small (Lemma S), so no control of $\nabla G_r$ is needed (the hint's "or its gradient" is not required).
+  4. Unbounded box counts are handled by truncating at M; the M·#(bad boxes) loss is absorbed by θ = εL²/(8M).
+- L3 is elementary (independence over separated unit boxes) and uses only ε = 1; L2 uses only $K\ge0$ (Pitt) plus $p_0>0$.
