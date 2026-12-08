@@ -16,4 +16,5 @@ The first run of constructor A (bc-ae712ec8…) hit its time limit at 14:00 PT w
 - §8: the missing lemma (QN) (for every η there are Ω₁ ≥ P_ε*Ω − C in L¹(P) and Lipschitz g with ‖g′‖ ≤ η such that hΩ₁ − g ∈ πℤ) implies the
   p = ∞ theorem; the converse rests on MNH §3.5.4 (not re-verified). **Proposition F** [proved]: a first local form of (QN) with absolute constants is
   false; a corrected form is conjectured.
-Launched: hostile audit (`audit_hostile.md`) and blind reconstruction, level 1 (`blind_reconstruction.md`).
+Launched 15:15 PT: hostile audit (bc-0b0ce3cc…, `audit_hostile.md`) and blind reconstruction, level 1 (bc-0f276f63…, `blind_reconstruction.md`;
+H1 = Theorem A, H2 = Proposition B).

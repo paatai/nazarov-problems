@@ -503,7 +503,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (NOTE.md within 20 min; constructor_A.md incrementally; full theorem or a clean new class beyond V_β, or a precise missing lemma; timeouts on commands).
   Done 15:12 PT: Theorem A (one-sided class V_β^→ ⊋ V_β gives full admissibility), Proposition B (the two-step method cannot prove the energy theorem),
   Theorem D (quantized test handles log-spike finite-energy weights), missing lemma (QN), Proposition F (a naive local (QN) is false); AUDIT.md created;
-  hostile and blind launched.
+  hostile (bc-0b0ce3cc…) and blind level 1 (bc-0f276f63…) running.
 - Remaining never-attempted STILL OPEN problems (37, all rated low or unassessed): N010 N027 N029 N038 N041 N045 N050 N051 N053 N054 N062 N073
   N081 N086 N088 N091 N108 N109 N110 N112 N113 N114 N115 N118 N122 N155 N156 N160 N164 N169 N174 N183 N189 N190 N205 N213 N219. Candidates for
   later waves (precise, plausible partial results): N205, N139 (attempted? check), N189, N190, N109, N110, N174; plus constructor B passes on
