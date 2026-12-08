@@ -2,7 +2,7 @@ c1          = 0.4388245731
 c2          = 1.139407478
 K0          = 90.45470161
 (pi/2) K0   = 142.085913 (< 143)
-16 sqrt2 c2/e (smallest R in Step 1) = 9.48461
+16 sqrt2 c2/e (smallest R in Lemma 4.8) = 9.48461
 dual variant: K = 77.465305  (pi/2) K = 121.68222
 (1+sqrt5)/(2 sqrt2) = 1.1441228
 p with 1/sin(pi/p) = 3: 9.24441

@@ -53,7 +53,7 @@ Let $F(z)=\sum_{n\ge0}\zeta_nz^n/\sqrt{n!}$ be the Gaussian entire function, let
 \[
 \Bigl|\log\E e^{\lambda X_r}-\frac{\lambda^2}2\Var X_r\Bigr|\le C|\lambda|^{1/8}\,\frac{\lambda^2}2\Var X_r\qquad\text{for all }r\ge r_1\text{ and }0<|\lambda|\le\lambda_0 ,
 \]
-with no relation between $\lambda$ and $r$. For $t=\kappa r$ it follows that the $\liminf$ and the $\limsup$ of $-r^{-2}\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\sigma\|\Delta h\|_{L^2}\}$ as $r\to\infty$ are both $(\frac12+o(1))\kappa^2$ as $\kappa\to0$. This answers two problems posed in a companion paper. The proof uses Bernstein blocks of the single scale $|\lambda|^{-1/2}$, a regularization of $\log|\cdot|$ at level $|\lambda|$, a decoupling inequality obtained by Gaussian interpolation, and a-priori exponential moment bounds obtained from Jensen's inequality over the cells of a lattice. All constants are effective, but they are very large.
+with no relation between $\lambda$ and $r$. Put $Z_r=r\,\nbar(r,h)/(\sigma\|\Delta h\|_{L^2})$. For $t=\kappa r$ it follows that the $\liminf$ and the $\limsup$ of $-r^{-2}\log\Prob\{\pm Z_r>\kappa r\}$ as $r\to\infty$ are both $(\frac12+o(1))\kappa^2$ as $\kappa\to0$. This answers two problems posed in a companion paper. The proof uses Bernstein blocks of the single scale $|\lambda|^{-1/2}$, a regularization of $\log|\cdot|$ at level $|\lambda|$, a decoupling inequality obtained by Gaussian interpolation, and a-priori exponential moment bounds obtained from Jensen's inequality over the cells of a lattice. All constants are effective, but they are very large.
 \end{abstract}
 
 \maketitle
@@ -137,23 +137,23 @@ For $\kappa>0$ let
 \[
 c_\pm(\kappa)=\liminf_{r\to\infty}\frac{-\log\Prob\{\pm Z_r>\kappa r\}}{r^2},\qquad C_\pm(\kappa)=\limsup_{r\to\infty}\frac{-\log\Prob\{\pm Z_r>\kappa r\}}{r^2}.
 \]
-Then $c_\pm(\kappa)/\kappa^2\to\frac12$ and $C_\pm(\kappa)/\kappa^2\to\frac12$ as $\kappa\to0$. Equivalently, the $\liminf$ and the $\limsup$ of $r^{-2}(-\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\})$ as $r\to\infty$ are both
+Then $c_\pm(\kappa)/\kappa^2\to\frac12$ and $C_\pm(\kappa)/\kappa^2\to\frac12$ as $\kappa\to0$. Equivalently, if $c'_\pm(\kappa)$ and $C'_\pm(\kappa)$ are defined in the same way with the events $\{\pm r\,\nbar(r,h)>\kappa r\}$, as in \cite{Iva26}, then
 \[
-(1+o(1))\frac{\kappa^2}{2\sigma^2\|\Delta h\|_{L^2}^2}=(1+o(1))\frac{8\pi\kappa^2}{\zeta(3)\|\Delta h\|_{L^2}^2}\qquad(\kappa\to0).
+c'_\pm(\kappa)\sim C'_\pm(\kappa)\sim\frac{\kappa^2}{2\sigma^2\|\Delta h\|_{L^2}^2}=\frac{8\pi\kappa^2}{\zeta(3)\|\Delta h\|_{L^2}^2}\qquad(\kappa\to0).
 \]
 \end{maincor}
 
 A quantitative form, with an explicit dependence of the error on $\kappa$, is given in Section~\ref{sec:cor}.
 
 \subsection{Known results and the companion paper}\label{sec:known}
-Tsirelson announced Theorem~1.4 of \cite{NS10} in \cite{Ts08}; detailed proofs are in \cite{Ts19}. There he shows that the stationary random field $\log|F(z)|-\frac12|z|^2+\frac\gamma2$ is splittable \cite[\S\S4--5]{Ts19} and applies his general theorem on linear response for stationary splittable random fields \cite[Theorem~1.5]{Ts18} and its consequence for moderate deviations \cite[Corollary~1.6]{Ts18}; the general theory is developed in the series \cite{Ts16,Ts17a,Ts17b,Ts18,Ts19}. These general results are stated for fields on $\R^d$ under conditions of the form $\lambda\log^dr\to0$, which give $t\log^2r/r\to0$ in Theorem~1.4 of \cite{NS10}. In the first paper of the series Tsirelson remarks that such a condition ``leaves a small gap'' between moderate and large deviations \cite[\S1]{Ts16}. Theorems~\ref{thm:main} and~\ref{thm:mdp} close this gap for the Gaussian entire function.
+Tsirelson announced Theorem~1.4 of \cite{NS10} in \cite{Ts08}; detailed proofs are in \cite{Ts19}. There he shows that the stationary random field $\log|F(z)|-\frac12|z|^2+\frac\gamma2$ is splittable \cite[\S\S4--5]{Ts19} and applies his general theorem on linear response for stationary splittable random fields \cite[Theorem~1.5]{Ts18} and its consequence for moderate deviations \cite[Corollary~1.6]{Ts18}; the general theory is developed in the series \cite{Ts16,Ts17a,Ts17b,Ts18,Ts19}. These general results are stated for fields on $\R^d$ under conditions of the form $\lambda\log^dr\to0$, which give $t\log^2r/r\to0$ in Theorem~1.4 of \cite{NS10}. In the first paper of the series, which treats fields on $\R$, Tsirelson remarks that such a condition ``leaves a small gap'' between moderate and large deviations \cite[\S1]{Ts16}. Theorems~\ref{thm:main} and~\ref{thm:mdp} close this gap for the Gaussian entire function.
 
-The companion paper \cite{Iva26} (Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function}) studies $t\gtrsim r$. For $t=\kappa r$ it proves that $-\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\}\asymp r^2$, with constants of order $\kappa^2/\log(e/\kappa)$ from below and $\kappa^2$ from above as $\kappa\to0$, and asymptotic to $4\kappa/A_\pm$ as $\kappa\to\infty$, where $A_+=\max(-\Delta h)$ and $A_-=\max\Delta h$ \cite[Theorem~1.1]{Iva26}. It also shows that the Gaussian asymptotics of Theorem~1.4 of \cite{NS10} fail at $t=Kr$ for $K>8\sigma\|\Delta h\|_{L^2}/A_+$ \cite[Corollary~1.4]{Iva26}, and it gives the upper bound $\log\Prob\{\pm r\,\nbar(r,h)>t\}\le-c't^2/\log(er/t)$ for $1\le t\le r$ \cite[Remark~3.8]{Iva26}. Its Problem~7.2 (``Small $\kappa$'') asks whether the constants at $t=\kappa r$ are asymptotic to $\kappa^2/(2\sigma^2\|\Delta h\|_{L^2}^2)$ as $\kappa\to0$, and its Problem~7.4 (``The intermediate range'') asks whether the Gaussian asymptotics hold for $r/\log^2r\lesssim t\ll r$. Corollary~\ref{cor:kappa} answers Problem~7.2 and Theorem~\ref{thm:mdp} answers Problem~7.4, both affirmatively. Together with \cite{Iva26}: at the scale $t\asymp r$ the Gaussian asymptotics hold for $t=o(r)$, persist to leading order at $t=\kappa r$ as $\kappa\to0$, and fail at $t=Kr$ for large $K$. Problems~7.1 and~7.3 of \cite{Iva26} (the rate function for fixed $\kappa$, and macroscopic deviations) remain open.
+The companion paper \cite{Iva26} (Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function}) studies $t\gtrsim r$. For $t=\kappa r$ it proves that $-\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\}\asymp r^2$, with constants of order $\kappa^2/\log(e/\kappa)$ from below and $\kappa^2$ from above as $\kappa\to0$, and asymptotic to $4\kappa/A_\pm$ as $\kappa\to\infty$, where $A_+=\max(-\Delta h)$ and $A_-=\max\Delta h$ \cite[Theorem~1.1]{Iva26}. It also shows that the Gaussian asymptotics of Theorem~1.4 of \cite{NS10} fail at $t=Kr$ for $K>8\sigma\|\Delta h\|_{L^2}/A_+$ \cite[Corollary~1.4]{Iva26}, and it gives the upper bound $\log\Prob\{\pm r\,\nbar(r,h)>t\}\le-c't^2/\log(er/t)$ for $1\le t\le r$ \cite[Remark~3.8]{Iva26}. Its Problem~7.2 (``Small $\kappa$'') asks whether the constants at $t=\kappa r$ are asymptotic to $\kappa^2/(2\sigma^2\|\Delta h\|_{L^2}^2)$ as $\kappa\to0$, and its Problem~7.4 (``The intermediate range'') asks whether the Gaussian asymptotics hold for $r/\log^2r\lesssim t\ll r$. Corollary~\ref{cor:kappa} answers Problem~7.2 and Theorem~\ref{thm:mdp} answers Problem~7.4, both affirmatively. Together with \cite{Iva26}: at the scale $t\asymp r$ the Gaussian asymptotics hold for $t=o(r)$, persist to leading order at $t=\kappa r$ as $\kappa\to0$, and fail at $t=Kr$ for large $K$. Problems~7.1 and~7.3 of \cite{Iva26} (the rate function for fixed $\kappa$, and macroscopic and larger deviations) remain open.
 
 As far as we can tell, Theorems~\ref{thm:main}, \ref{thm:mdp} and Corollary~\ref{cor:kappa} are new. The tools are standard. Gaussian interpolation is classical; see Kahane \cite{Ka86} and Talagrand \cite[Lemma~1.3.1]{Ta11}, whose form we use. It has been used to compare nodal sets of Gaussian fields with nodal sets of fields with independent parts, for example by Beffara and Gayet \cite{BG17} and by Rivera and Vanneuville \cite{RV19}. Jensen's inequality over a lattice cell, the Gaussian density bound and the Gershgorin bound for lattice Gram matrices are taken from \cite{Iva26}.
 
 \subsection{The method}\label{sec:method}
-By Green's formula, $X_r=\int g_r\,(\log|\Fh|+\frac\gamma2)\dd m$, where $g_r=(\Delta h)(\cdot/r)$ and $\Fh(z)=F(z)e^{-|z|^2/2}$ is a Gaussian field with $|\E\Fh(z)\overline{\Fh(w)}|=e^{-|z-w|^2/2}$. Fix a small $\lambda>0$. We cover the support of $g_r$ by squares of side $L=\lambda^{-1/2}$ and remove corridors of width $w=2\sqrt{6\log(1/\lambda)}$ between them. On the shrunken squares we replace $\log|v|$ by $\psi_\eps(v)=\frac12\log(|v|^2+\eps^2)$ with $\eps=\lambda$; the gradient of $\psi_\eps$ is bounded by $1/(2\eps)$. Gaussian interpolation between $\Fh$ and a field whose restrictions to different squares are independent shows that the exponential moment of $\lambda$ times the sum over the squares factorizes up to a factor $\exp(O(\lambda^2\eps^{-2}e^{-w^2/2}r^2))$, which is negligible (Proposition~\ref{prop:decoupling}). Each square then contributes $\frac{\mu^2}2$ times its variance plus a cubic error, and the corridors and the regularization error are controlled by Hölder's inequality with exponent $1+\lambda^{1/8}$ and by a-priori exponential moment bounds, obtained from Jensen's inequality over the cells of a lattice of spacing $\sqrt{6\log(1/\lambda)}$ (Lemma~\ref{lem:apriori}). Every error term is $\lambda^2r^2$ times a quantity that depends on $\lambda$ only, so no relation between $\lambda$ and $r$ is needed. When $r<\lambda^{-1/2}$ a single block suffices. The logarithmic condition in Tsirelson's theorem comes from his general scheme for splittable fields; the argument here uses the Gaussian structure of $\Fh$ directly and works at the single scale $\lambda^{-1/2}$.
+By Green's formula, $X_r=\int g_r\,(\log|\Fh|+\frac\gamma2)\dd m$, where $g_r=(\Delta h)(\cdot/r)$ and $\Fh(z)=F(z)e^{-|z|^2/2}$ is a Gaussian field with $|\E\Fh(z)\overline{\Fh(w)}|=e^{-|z-w|^2/2}$. Fix a small $\lambda>0$. We cover the support of $g_r$ by squares of side $L=\lambda^{-1/2}$ and remove corridors of width $w=2\sqrt{6\log(1/\lambda)}$ between them. On the shrunken squares we replace $\log|v|$ by $\psi_\eps(v)=\frac12\log(|v|^2+\eps^2)$ with $\eps=\lambda$; the gradient of $\psi_\eps$ is bounded by $1/(2\eps)$. Gaussian interpolation between $\Fh$ and a field whose restrictions to different squares are independent shows that the exponential moment of $\lambda$ times the sum over the squares factorizes up to a factor $\exp(O(\lambda^2\eps^{-2}e^{-w^2/2}r^2))$, which is negligible (Proposition~\ref{prop:decoupling}). The cumulant generating function of each square is then expanded to second order, with a cubic error, and the corridors and the regularization error are controlled by Hölder's inequality with exponent $1+\lambda^{1/8}$ and by a-priori exponential moment bounds, obtained from Jensen's inequality over the cells of a lattice of spacing $\sqrt{6\log(1/\lambda)}$ (Lemma~\ref{lem:apriori}). Every error term is $\lambda^2r^2$ times a quantity that depends on $\lambda$ only, so no relation between $\lambda$ and $r$ is needed. When $r<\lambda^{-1/2}$ a single block suffices. The logarithmic condition in Tsirelson's theorem comes from his general scheme for splittable fields; the argument here uses the Gaussian structure of $\Fh$ directly and works at the single scale $\lambda^{-1/2}$.
 
 \subsection{Organization}
 Section~\ref{sec:prelim} collects notation and standard facts with their exact hypotheses. Section~\ref{sec:apriori} proves the a-priori bounds, Section~\ref{sec:decoupling} the decoupling inequality and a geometric lemma. Theorem~\ref{thm:main} is proved in Section~\ref{sec:proof1}, Theorem~\ref{thm:mdp} in Section~\ref{sec:proof2} and Corollary~\ref{cor:kappa} in Section~\ref{sec:cor}. Section~\ref{sec:remarks} contains remarks on the constants and possible improvements, Section~\ref{sec:open} open questions, and Appendix~\ref{sec:numerics} numerical evidence, which is not used in any proof.
@@ -193,7 +193,11 @@ By (a), the law of $\Fh(z)$ does not depend on $z$; hence $\E\Psi(\Fh(z))$ does 
 \begin{lemma}[Covariance and variance]\label{lem:cov}
 \begin{enumerate}
 \item[(a)] $\Cov(u(z),u(w))=k(z-w)$ for $z,w\in\C$, where $k(y)=\frac14\Li(e^{-|y|^2})=\frac14\sum_{n\ge1}n^{-2}e^{-n|y|^2}$. Moreover $0\le k(y)\le\frac{\pi^2}{24}e^{-|y|^2}$ and $\int_\C k\dd m=\frac{\pi\zeta(3)}4=\sigma_X^2$.
-\item[(b)] For bounded Borel functions $f,f'$ with compact support put $X_f=\int f\,(u+\frac\gamma2)\dd m$. Then $\Cov(X_f,X_{f'})=\iint f(z)f'(w)k(z-w)\dd m(z)\dd m(w)$. If $|f|\le M$ and $f=0$ outside a Borel set $A$ of finite measure, then $\Var X_f\le M^2m(A)\sigma_X^2$.
+\item[(b)] For bounded Borel functions $f,f'$ with compact support put $X_f=\int f\,(u+\frac\gamma2)\dd m$. Then
+\[
+\Cov(X_f,X_{f'})=\iint f(z)f'(w)k(z-w)\dd m(z)\dd m(w).
+\]
+If $|f|\le M$ and $f=0$ outside a Borel set $A$ of finite measure, then $\Var X_f\le M^2m(A)\sigma_X^2$.
 \item[(c)] $V_r=r^2\iint\Delta h(x)\Delta h(x+y/r)k(y)\dd m(x)\dd m(y)$, and $V_r/r^2\to s_h^2>0$ as $r\to\infty$.
 \end{enumerate}
 \end{lemma}
@@ -331,7 +335,11 @@ Let $f$ be a Borel function with $|f|\le M$ that vanishes outside a bounded Bore
 \]
 By Lemma~\ref{lem:phi}, $\phi(\beta_j/2)\le\frac{\zeta(2)}4\beta_j^2\le\frac{\zeta(2)}4\theta^2\ell^4M^2$, and $\frac{\beta_j}2\log\nu_+\le\frac{|\beta_j|}2\eps_\ell$. Since the bracket in (a) is non-negative and $n\le N$, (a) follows.
 
-(b) Apply Lemma~\ref{lem:jensen} with $\Psi=-\frac12\rho_\eps$. With $b_j=-\theta\ell^2f(z_j)/2\in[-\frac12,\frac12]$, Lemma~\ref{lem:density} gives $\E\exp\sum_jb_j\rho_\eps(V_j)\le e^{3\eps_\ell n}\prod_j\E e^{b_j\rho_\eps(\sqrt{\nu_+}\zeta)}$. If $b_j\le0$ the factor is at most $1$. Let $0<b_j\le\frac12$. The function $b\mapsto\log\E e^{b\rho}$ is convex and vanishes at $0$, so $\log\E e^{b_j\rho}\le2b_j\log\E e^{\rho/2}$. Moreover $\rho_\eps(\sqrt{\nu_+}\zeta)=\log(1+a/|\zeta|^2)$ with $a=\eps^2/\nu_+\le\eps^2\le\frac14$. By Lemma~\ref{lem:onesite}(c), and since $a\log\frac1a$ is increasing on $(0,e^{-1})$,
+(b) Apply Lemma~\ref{lem:jensen} with $\Psi=-\frac12\rho_\eps$. With $b_j=-\theta\ell^2f(z_j)/2\in[-\frac12,\frac12]$, Lemma~\ref{lem:density} gives
+\[
+\E\exp\sum_jb_j\rho_\eps(V_j)\le e^{3\eps_\ell n}\prod_j\E e^{b_j\rho_\eps(\sqrt{\nu_+}\zeta)} .
+\]
+If $b_j\le0$ the factor is at most $1$. Let $0<b_j\le\frac12$. The function $b\mapsto\log\E e^{b\rho}$ is convex and vanishes at $0$, so $\log\E e^{b_j\rho}\le2b_j\log\E e^{\rho/2}$. Moreover $\rho_\eps(\sqrt{\nu_+}\zeta)=\log(1+a/|\zeta|^2)$ with $a=\eps^2/\nu_+\le\eps^2\le\frac14$. By Lemma~\ref{lem:onesite}(c), and since $a\log\frac1a$ is increasing on $(0,e^{-1})$,
 \[
 \log\E e^{b_j\rho_\eps(\sqrt{\nu_+}\zeta)}\le b_j\Bigl(a\log\frac1a+4.14a\Bigr)\le2b_j\eps^2\Bigl(\log\frac1\eps+2.07\Bigr)\le|\theta|\ell^2M\eps^2\Bigl(\log\frac1\eps+2.07\Bigr).\qedhere
 \]
@@ -347,7 +355,11 @@ Let $f$ be a Borel function with $|f|\le M$ that vanishes outside a bounded Bore
 \end{lemma}
 
 \begin{proof}
-(a) is Lemma~\ref{lem:cov}(b) and Lemma~\ref{lem:gef}(a). (b) $\Var R^\eps_f=\frac14\iint f(z)f(w)\Cov(\rho_\eps(\Fh(z)),\rho_\eps(\Fh(w)))\dd m(z)\dd m(w)$. By Lemma~\ref{lem:KR} and Lemma~\ref{lem:onesite}(b) the covariance is at most $5\eps^2e^{-|z-w|^2/2}$ in absolute value, and $\int e^{-|y|^2/2}\dd m(y)=2\pi$. (c) follows from Fubini's theorem.
+(a) is Lemma~\ref{lem:cov}(b) and Lemma~\ref{lem:gef}(a). (b) By Fubini's theorem,
+\[
+\Var R^\eps_f=\frac14\iint f(z)f(w)\Cov\bigl(\rho_\eps(\Fh(z)),\rho_\eps(\Fh(w))\bigr)\dd m(z)\dd m(w).
+\]
+By Lemma~\ref{lem:KR} and Lemma~\ref{lem:onesite}(b), the covariance is at most $5\eps^2e^{-|z-w|^2/2}$ in absolute value; moreover $\int e^{-|y|^2/2}\dd m(y)=2\pi$. (c) follows from Fubini's theorem.
 \end{proof}
 
 \begin{lemma}[Cubic Taylor remainder]\label{lem:taylor}
@@ -361,6 +373,429 @@ Let $Y$ be a real random variable with $\E e^{a|Y|}\le c$ for some $a>0$, so tha
 $\Lambda$ is smooth on $(-a,a)$, and $\Lambda'''(\mu)$ is the third central moment of $Y$ under the tilted law $\Prob_\mu$, $d\Prob_\mu\propto e^{\mu Y}d\Prob$; hence $|\Lambda'''(\mu)|\le8\,\E_\mu|Y|^3$. For $|\mu|\le a/4$ we have $\E|Y|^3e^{\mu Y}\le\sup_{x\ge0}x^3e^{-3ax/4}\cdot\E e^{a|Y|}\le(\frac4{ae})^3c$ and, by Jensen's inequality twice, $\E e^{\mu Y}\ge e^{\mu\E Y}\ge e^{-\frac a4\E|Y|}\ge c^{-1/4}$. So $|\Lambda'''|\le8(\frac4e)^3c^{5/4}a^{-3}\le25.5\,c^{5/4}a^{-3}$ on $[-\frac a4,\frac a4]$. Taylor's formula with $\Lambda(0)=0$, $\Lambda'(0)=\E Y$, $\Lambda''(0)=\Var Y$ and Lagrange remainder gives the claim, since $25.5/6\le4.3$.
 \end{proof}
 
-%%SECTION4%%
+\section{The decoupling lemma}\label{sec:decoupling}
+
+\begin{proposition}[Decoupling]\label{prop:decoupling}
+Let $Q'_1,\dots,Q'_n$ be pairwise disjoint compact squares in $\C$, let $f_k:Q'_k\to\R$ be continuous functions with $|f_k|\le M$, let $\eps>0$, and put
+\[
+Y_k=\int_{Q'_k}f_k\Bigl(\psi_\eps(\Fh)+\frac\gamma2\Bigr)\dd m,\qquad k=1,\dots,n .
+\]
+Then $\E\exp(c\sum_k|Y_k|)<\infty$ for every $c>0$, and for every $\mu\in\R$
+\[
+\Bigl|\log\E e^{\mu\sum_kY_k}-\sum_{k=1}^n\log\E e^{\mu Y_k}\Bigr|\le\frac{\mu^2}{16\eps^2}\sum_{k\ne k'}\int_{Q'_k}\int_{Q'_{k'}}|f_k(z)||f_{k'}(z')|\,e^{-|z-z'|^2/2}\dd m(z')\dd m(z).
+\]
+\end{proposition}
+
+No smallness of $\mu$, $M$ or $\eps$ is required. The factor $\eps^{-2}$ comes from the bound $|\nabla\psi_\eps|\le1/(2\eps)$; this is why $\log|\cdot|$ is regularized.
+
+\begin{proof}
+\emph{Integrability.} Let $U=\bigcup_kQ'_k$ and $W=m(U)$. By Lemma~\ref{lem:onesite}(e), $\sum_k|Y_k|\le M\int_U(|\psi_\eps(\Fh)|+\frac\gamma2)\dd m$. Jensen's inequality for the probability measure $W^{-1}m|_U$ and Tonelli's theorem give
+\[
+\E e^{c\sum_k|Y_k|}\le\frac1W\int_U\E\exp\Bigl(cMW\Bigl(|\psi_\eps(\Fh(z))|+\frac\gamma2\Bigr)\Bigr)\dd m(z)\le e^{cMW(|\log\eps|+\gamma/2)}\,\E(1+|\zeta|^2)^{cMW/2}<\infty,
+\]
+where $\zeta$ is standard complex Gaussian.
+
+\emph{Discretization.} For $j\in\N$ divide each $Q'_k$ into $j^2$ congruent squares, with centres $z_p$ and areas $a_p$, $p\in P_k$; let $P=\bigcup_kP_k$, $w_p=a_pf_k(z_p)$ for $p\in P_k$, and
+\[
+T_k=T_k^{(j)}=\sum_{p\in P_k}w_p\Bigl(\psi_\eps(\Fh(z_p))+\frac\gamma2\Bigr).
+\]
+Since $z\mapsto f_k(z)(\psi_\eps(\Fh(z))+\frac\gamma2)$ is continuous on $Q'_k$, $T_k^{(j)}\to Y_k$ almost surely as $j\to\infty$. The argument above, with the weights $a_p/W$ in place of $W^{-1}m|_U$, gives $\sup_j\E\exp(c\sum_k|T_k^{(j)}|)<\infty$ for every $c>0$. With $c=2|\mu|$, the families $e^{\mu\sum_kT^{(j)}_k}$ and $e^{\mu T^{(j)}_k}$, $j\in\N$, are bounded in $L^2$, hence uniformly integrable, so $\E e^{\mu\sum_kT^{(j)}_k}\to\E e^{\mu\sum_kY_k}$ and $\E e^{\mu T^{(j)}_k}\to\E e^{\mu Y_k}$.
+
+\emph{Interpolation.} Fix $j$. Let $Y^1\in\R^{2|P|}$ be the vector $(\Re\Fh(z_p),\Im\Fh(z_p))_{p\in P}$ and $C^1$ its covariance matrix. Let $Y^0$ be independent of $Y^1$, with independent sub-vectors $(Y^0_p)_{p\in P_k}$, $k=1,\dots,n$, each distributed as $(Y^1_p)_{p\in P_k}$; for example, $Y^0$ can be built from $n$ independent copies of $F$. Its covariance matrix $C^0$ is obtained from $C^1$ by replacing by $0$ the entries between coordinates of points in different squares. For $y=(y_p)_{p\in P}$, $y_p\in\R^2$, let
+\[
+f(y)=\exp\Bigl(\mu\sum_{p\in P}w_p\Bigl(\psi_\eps(y_p)+\frac\gamma2\Bigr)\Bigr)=e^{\mu\gamma\sum_pw_p/2}\prod_{p\in P}(|y_p|^2+\eps^2)^{\mu w_p/2}.
+\]
+Then $f$ is smooth and positive, and $f$ and its derivatives are bounded by polynomials. By Lemma~\ref{lem:interp}, $\varphi(s)=\E f(Y_s)$ is continuous on $[0,1]$ and $\varphi'(s)=\frac12\sum_{a,b}(C^1_{ab}-C^0_{ab})\E\,\partial_a\partial_bf(Y_s)$ on $(0,1)$. If $C^1_{ab}\ne C^0_{ab}$, then $a$ and $b$ are coordinates of points $z_p,z_q$ in different squares; in particular $p\ne q$ and $\partial_a\partial_bf=\mu^2w_pw_q\,\partial_a\psi_\eps(y_p)\,\partial_b\psi_\eps(y_q)\,f$. For such $p,q$ let $K=K(z_p,z_q)$. Since $(\Fh(z_p),\Fh(z_q))$ is circular, the $2\times2$ block of $C^1$ between the coordinates of $z_p$ and those of $z_q$ is
+\[
+B_{pq}=\frac12\begin{pmatrix}\Re K&-\Im K\\ \Im K&\Re K\end{pmatrix},
+\]
+which is $|K|/2$ times a rotation. Hence, by Lemma~\ref{lem:onesite}(d), the terms of $\varphi'(s)$ with $a$ a coordinate of $z_p$ and $b$ a coordinate of $z_q$ add up to
+\[
+\frac{\mu^2w_pw_q}2\,\E\Bigl[f(Y_s)\,\nabla\psi_\eps(Y_{s,p})^TB_{pq}\nabla\psi_\eps(Y_{s,q})\Bigr],\qquad\text{which is at most}\quad\frac{\mu^2|w_pw_q|}2\cdot\frac{|K|}2\cdot\frac1{4\eps^2}\,\varphi(s)
+\]
+in absolute value. Summing over ordered pairs $(p,q)$ of points in different squares,
+\[
+\bigl|(\log\varphi)'(s)\bigr|\le\frac{\mu^2}{16\eps^2}\,I_j,\qquad I_j=\sum_{(p,q)}|w_p||w_q|\,e^{-|z_p-z_q|^2/2}.
+\]
+Integrating over $s\in[0,1]$ and using $\varphi(1)=\E e^{\mu\sum_kT_k^{(j)}}$ and $\varphi(0)=\prod_k\E e^{\mu T_k^{(j)}}$, we get $|\log\E e^{\mu\sum_kT^{(j)}_k}-\sum_k\log\E e^{\mu T^{(j)}_k}|\le\mu^2I_j/(16\eps^2)$.
+
+\emph{Limit.} As $j\to\infty$, $I_j$ converges to the double integral in the statement, being a Riemann sum of a continuous function on each $Q'_k\times Q'_{k'}$, and the left side converges by the discretization step.
+\end{proof}
+
+\begin{lemma}[Geometry of blocks]\label{lem:geometry}
+Let $0<w<L$, $Q_k=Lk+[0,L)^2$ and $Q'_k=Lk+[\frac w2,L-\frac w2]^2$ for $k\in\Z^2$, and let $\cB\subset\Z^2$ be finite. Then:
+\begin{enumerate}
+\item[(a)] $\sum_{k\ne k'\in\cB}\int_{Q'_k}\int_{Q'_{k'}}e^{-|z-z'|^2/2}\dd m(z')\dd m(z)\le|\cB|\cdot8\pi L\,e^{-w^2/2}/w$, and the same bound holds with $e^{-|z-z'|^2}$ in place of $e^{-|z-z'|^2/2}$;
+\item[(b)] $m(Q_k\setminus Q'_k)\le2Lw$;
+\item[(c)] if $0<\ell\le L$, then $N_\ell(Q_k\setminus Q'_k)\le4L(w+2\ell)/\ell^2$ and $N_\ell(Q'_k)\le4L^2/\ell^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $z\in Q'_k$ let $d(z)$ be the distance from $z$ to $\partial Q_k$, so $d(z)\ge\frac w2$. Let $z'\in Q'_{k'}$ with $k'\ne k$, and let $p'$ be the first point of the segment $[z,z']$ that lies in the closure of $Q_{k'}$. Then $p'\in\partial Q_{k'}$, so $|p'-z'|\ge\frac w2$; and $p'$ is not in the interior of $Q_k$, so $[z,p']$ meets $\partial Q_k$ and $|z-p'|\ge d(z)$. Hence $|z-z'|\ge d(z)+\frac w2$, and the inner integrals, summed over $k'\ne k$, are at most $\int_{|y|\ge d(z)+w/2}e^{-|y|^2/2}\dd m(y)=2\pi e^{-(d(z)+w/2)^2/2}$. The measure of $\{z\in Q_k:d(z)\le x\}$ is $L^2-(L-2x)^2$ for $0\le x\le L/2$, with derivative $4(L-2x)\le4L$. Therefore
+\[
+\int_{Q'_k}2\pi e^{-(d(z)+w/2)^2/2}\dd m(z)\le8\pi L\int_{w/2}^\infty e^{-(x+w/2)^2/2}\dd x=8\pi L\int_w^\infty e^{-x^2/2}\dd x\le\frac{8\pi L\,e^{-w^2/2}}w .
+\]
+Sum over $k\in\cB$. For $e^{-|y|^2}$ use $\int_{|y|\ge\rho}e^{-|y|^2}\dd m(y)=\pi e^{-\rho^2}\le2\pi e^{-\rho^2/2}$.
+
+(b) $m(Q_k\setminus Q'_k)=L^2-(L-w)^2\le2Lw$.
+
+(c) The frame $Q_k\setminus Q'_k$ is the union of four rectangles with sides $L$ and $\frac w2$. Each meets a translate of $\ell\Z^2$ in at most $(\frac L\ell+1)(\frac w{2\ell}+1)\le\frac{2L}\ell\cdot\frac{w+2\ell}{2\ell}$ points. The square $Q'_k$ has side at most $L$, so it contains at most $(\frac L\ell+1)^2\le4L^2/\ell^2$ points of a translate of $\ell\Z^2$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof1}
+
+\subsection{Parameters}\label{sec:parameters}
+Replacing $h$ by $-h$ changes $X_r$ into $-X_r$ and leaves $V_r$, $s_h$, $G$ and $R_0$ unchanged. Hence it suffices to consider $\lambda>0$. We use the constants
+\[
+C_1=\pi(R_0+\sqrt2)^2,\qquad c_4=2\exp\Bigl(\frac{\zeta(2)G^2+1}2\Bigr),\qquad c_5=2\exp\Bigl(\frac{\zeta(2)}8C_1G^2+\frac12\Bigr),
+\]
+and $r_0$ from \eqref{eq:r0}. For $0<\lambda<1$ let
+\begin{equation}\label{eq:parameters}
+\eps=\lambda,\qquad\ell=\sqrt{6\log(1/\lambda)},\qquad w=2\ell,\qquad L=\lambda^{-1/2},\qquad\delta=\lambda^{1/8},\qquad p=1+\delta,\qquad q=\frac{1+\delta}\delta .
+\end{equation}
+Then $\frac1p+\frac1q=1$, $p\le2$, $\frac1\delta\le q\le2\lambda^{-1/8}$, $e^{-w^2/2}=\lambda^{12}$, and $\eps_\ell\le4.05\lambda^3$ if $\ell\ge3$ (Lemma~\ref{lem:gram}). Fix $\lambda_0\in(0,e^{-2}]$, depending only on $G$, such that for every $\lambda\in(0,\lambda_0]$ we have $\ell\ge3$ and
+\begin{enumerate}
+\item[(V1)] $2q\lambda\ell^2G\le\frac12$;
+\item[(V2)] $\ell G/L\le\frac12$;
+\item[(V3)] $16\lambda^{1/2}\ell\le1$;
+\item[(V4)] $12\eps_\ell L^2/\ell^2+2\eps_\ell LG/\ell\le\frac12$ and $12\eps_\ell L^2/\ell^2+4LG\lambda^2(\log\frac1\lambda+2.1)/\ell\le\frac12$.
+\end{enumerate}
+This is possible because, as $\lambda\to0$, the left sides are $O(\lambda^{7/8}\log\frac1\lambda)$, $O(\lambda^{1/2}\log^{1/2}\frac1\lambda)$, $O(\lambda^{1/2}\log^{1/2}\frac1\lambda)$ and $O(\lambda^{3/2}\log^{1/2}\frac1\lambda)$. By (V3), $\ell\le L/16$; in particular $w<L$.
+
+\subsection{Regime I: \texorpdfstring{$r\ge\max(r_0,\lambda^{-1/2})$}{r at least max(r0, lambda to the -1/2)}}\label{sec:regime1}
+Let $0<\lambda\le\lambda_0$ and $r\ge\max(r_0,L)$, and write $g=g_r$.
+
+\emph{Blocks.} Let $Q_k=Lk+[0,L)^2$, $Q'_k=Lk+[\frac w2,L-\frac w2]^2$, $\cB=\{k\in\Z^2:Q_k\cap D(0,R_0r)\ne\emptyset\}$ and $n_\cB=|\cB|$. A square of diameter $\sqrt2L$ that meets $D(0,R_0r)$ lies in $D(0,R_0r+\sqrt2L)$, so $n_\cB\le\pi(R_0r+\sqrt2L)^2/L^2\le C_1r^2/L^2$, because $L\le r$. Let $U=\bigcup_{k\in\cB}Q'_k$, $A_C=\bigcup_{k\in\cB}(Q_k\setminus Q'_k)$, and
+\[
+X_k=X_{g\one_{Q'_k}},\quad R_k=R^\eps_{g\one_{Q'_k}},\quad X^\eps_k=X_k-R_k=\int_{Q'_k}g\Bigl(\psi_\eps(\Fh)+\frac\gamma2\Bigr)\dd m,\quad X_C=X_{g\one_{A_C}},\quad R_U=\sum_{k\in\cB}R_k .
+\]
+Since $\supp g\subset D(0,R_0r)$ and $\bigcup_{k\in\cB}Q_k$ is the disjoint union of $U$ and $A_C$, we have
+\[
+X_r=\cA+\cR,\qquad\cA=\sum_{k\in\cB}X^\eps_k,\qquad\cR=X_C+R_U .
+\]
+Let $\Lambda_k(\mu)=\log\E e^{\mu X^\eps_k}$, $m_k=\E X^\eps_k$ and $v_k=\Var X^\eps_k$. By Lemma~\ref{lem:geometry}, \eqref{eq:Nell}, $\ell\le L\le r$ and $w=2\ell$,
+\begin{equation}\label{eq:counting}
+N_\ell(A_C)\le\frac{16C_1r^2}{L\ell},\qquad N_\ell(D(0,R_0r))\le\frac{C_1r^2}{\ell^2},\qquad N_\ell(Q'_k)\le\frac{4L^2}{\ell^2},\qquad m(A_C)\le\frac{2C_1r^2w}L .
+\end{equation}
+
+\emph{Hölder splitting.} Since $\frac1p+\frac1q=1$, $p/q=\delta$ and $q/p=1/\delta$,
+\begin{equation}\label{eq:holder}
+\Lambda_r(\lambda)\le\frac1p\log\E e^{p\lambda\cA}+\frac1q\log\E e^{q\lambda\cR},\qquad
+\Lambda_r(\lambda)\ge p\log\E e^{(\lambda/p)\cA}-\delta\log\E e^{-(\lambda/\delta)\cR}.
+\end{equation}
+For the second inequality, Hölder's inequality gives
+\[
+\E e^{(\lambda/p)\cA}=\E\bigl[e^{(\lambda/p)X_r}e^{-(\lambda/p)\cR}\bigr]\le\bigl(\E e^{\lambda X_r}\bigr)^{1/p}\bigl(\E e^{-(q\lambda/p)\cR}\bigr)^{1/q};
+\]
+take logarithms and multiply by $p$.
+
+\emph{(E1) The remainder $\cR$.} By the Cauchy--Schwarz inequality, $\frac1q\log\E e^{q\lambda\cR}\le\frac1{2q}[\log\E e^{2q\lambda X_C}+\log\E e^{2q\lambda R_U}]$. Lemma~\ref{lem:apriori}(a) with $\theta=2q\lambda$, $f=g\one_{A_C}$ and $M=G$, which applies by (V1), and \eqref{eq:counting} give
+\begin{gather*}
+\frac1{2q}\log\E e^{2q\lambda X_C}\le\frac{8C_1r^2}{L\ell}\Bigl[\frac{3\eps_\ell}q+\zeta(2)q\lambda^2\ell^4G^2+\eps_\ell\lambda\ell^2G\Bigr]\le\lambda^2r^2\eta_1,\\
+\eta_1=8C_1\Bigl[\frac{12.15\lambda^{3/2}}\ell+2\zeta(2)G^2\lambda^{3/8}\ell^3+4.05\lambda^{5/2}\ell G\Bigr],
+\end{gather*}
+where we used $1/L=\lambda^{1/2}$, $1/q\le1$, $q\le2\lambda^{-1/8}$ and $\eps_\ell\le4.05\lambda^3$. Lemma~\ref{lem:apriori}(b) with $\theta=2q\lambda$, $f=g\one_U$, $A=D(0,R_0r)$, $M=G$ and $\eps=\lambda$, which applies by (V1), gives
+\[
+\frac1{2q}\log\E e^{2q\lambda R_U}\le\frac{C_1r^2}{2q\ell^2}\Bigl[3\eps_\ell+2q\lambda^3\ell^2G\Bigl(\log\frac1\lambda+2.1\Bigr)\Bigr]\le\lambda^2r^2\eta_2,\qquad
+\eta_2=C_1\Bigl[\frac{6.1\lambda}{\ell^2}+G\lambda\Bigl(\log\frac1\lambda+2.1\Bigr)\Bigr].
+\]
+For the lower bound, $\delta\log\E e^{-(\lambda/\delta)\cR}\le\frac\delta2[\log\E e^{-(2\lambda/\delta)X_C}+\log\E e^{-(2\lambda/\delta)R_U}]$. Lemma~\ref{lem:apriori} with $\theta=-2\lambda/\delta$ applies because $2\lambda/\delta\le2q\lambda$, and it bounds $\frac\delta2\log\E e^{-(2\lambda/\delta)X_C}$ by $\frac12N_\ell(A_C)[3\delta\eps_\ell+\zeta(2)\lambda^2\ell^4G^2/\delta+\eps_\ell\lambda\ell^2G]$. Since $\delta\le1$ and $1/\delta\le q$, this is at most the bound obtained above, in which $1/q\le1$ was used; the same holds for $R_U$. Hence
+\begin{equation}\label{eq:E1}
+\frac1q\log\E e^{q\lambda\cR}\le\lambda^2r^2(\eta_1+\eta_2),\qquad\delta\log\E e^{-(\lambda/\delta)\cR}\le\lambda^2r^2(\eta_1+\eta_2).
+\end{equation}
+
+\emph{(E2) Decoupling.} Proposition~\ref{prop:decoupling} with the squares $Q'_k$, $k\in\cB$, $f_k=g|_{Q'_k}$, $M=G$ and $\eps=\lambda$, together with Lemma~\ref{lem:geometry}(a) and $e^{-w^2/2}=\lambda^{12}$, gives for every $\mu\in\R$
+\[
+\Bigl|\log\E e^{\mu\cA}-\sum_{k\in\cB}\Lambda_k(\mu)\Bigr|\le\frac{\mu^2G^2}{16\lambda^2}\cdot n_\cB\,\frac{8\pi L\lambda^{12}}w\le\frac{\mu^2\pi G^2C_1r^2\lambda^{10}}{2Lw}.
+\]
+With $\mu=p\lambda$ and $\mu=\lambda/p$, and $p\le2$,
+\[
+\frac1p\Bigl|\log\E e^{p\lambda\cA}-\sum_k\Lambda_k(p\lambda)\Bigr|\le\lambda^2r^2\eta_3,\qquad p\Bigl|\log\E e^{(\lambda/p)\cA}-\sum_k\Lambda_k(\lambda/p)\Bigr|\le\lambda^2r^2\eta_3,\qquad\eta_3=\frac{\pi G^2C_1\lambda^{10}}{Lw}.
+\]
+
+\emph{(E3) Cubic terms.} Let $a=1/(2L\ell)$. By the Cauchy--Schwarz inequality,
+\[
+\E e^{\pm aX^\eps_k}\le\bigl(\E e^{\pm2aX_k}\bigr)^{1/2}\bigl(\E e^{\mp2aR_k}\bigr)^{1/2}.
+\]
+Lemma~\ref{lem:apriori} with $\theta=\pm1/(L\ell)$, $A=Q'_k$ and $N\le4L^2/\ell^2$, which applies by (V2), and (V4) give
+\begin{gather*}
+\log\E e^{\pm2aX_k}\le\frac{12\eps_\ell L^2}{\ell^2}+\zeta(2)G^2+\frac{2\eps_\ell LG}\ell\le\zeta(2)G^2+\frac12,\\
+\log\E e^{\mp2aR_k}\le\frac{12\eps_\ell L^2}{\ell^2}+\frac{4LG\lambda^2}\ell\Bigl(\log\frac1\lambda+2.1\Bigr)\le\frac12 .
+\end{gather*}
+Hence $\E e^{a|X^\eps_k|}\le\E e^{aX^\eps_k}+\E e^{-aX^\eps_k}\le c_4$. For $\mu\in\{p\lambda,\lambda/p\}$ we have $|\mu|\le2\lambda\le a/4$ by (V3), and Lemma~\ref{lem:taylor} gives $|\Lambda_k(\mu)-\mu m_k-\frac{\mu^2}2v_k|\le4.3c_4^{5/4}(2|\mu|L\ell)^3$. Summing over the $n_\cB\le C_1r^2/L^2$ blocks and using $L=\lambda^{-1/2}$,
+\[
+\frac1p\sum_k\Bigl|\Lambda_k(p\lambda)-p\lambda m_k-\frac{p^2\lambda^2}2v_k\Bigr|\le\lambda^2r^2\eta_4,\quad
+p\sum_k\Bigl|\Lambda_k\Bigl(\frac\lambda p\Bigr)-\frac\lambda pm_k-\frac{\lambda^2}{2p^2}v_k\Bigr|\le\lambda^2r^2\eta_4,\quad
+\eta_4=138\,c_4^{5/4}C_1\lambda^{1/2}\ell^3 .
+\]
+
+\emph{(E4) Means.} By Lemma~\ref{lem:var}(a),(c), $m_k=\E X_k-\E R_k=\frac{c_\eps}2\int_{Q'_k}g\dd m$. Since $\int g\dd m=0$, $\sum_km_k=\frac{c_\eps}2\int_Ug\dd m=-\frac{c_\eps}2\int_{A_C}g\dd m$, and by Lemma~\ref{lem:onesite}(a) and \eqref{eq:counting}
+\[
+\Bigl|\lambda\sum_km_k\Bigr|\le\lambda\frac{c_\eps}2G\,m(A_C)\le\lambda^2r^2\eta_5,\qquad\eta_5=\Bigl(2\log\frac1\lambda+2\Bigr)GC_1w\lambda^{3/2}.
+\]
+
+\emph{(E5) Variances.} Let $X_U=\sum_kX_k=X_{g\one_U}$, so that $X_r=X_U+X_C$. By Lemma~\ref{lem:var}(a), $\Var X_U\le G^2\sigma_X^2\pi R_0^2r^2$ and $\Var X_C\le G^2\sigma_X^2m(A_C)$, hence
+\[
+|V_r-\Var X_U|\le2(\Var X_U\Var X_C)^{1/2}+\Var X_C\le r^2G^2\sigma_X^2\Bigl[2\Bigl(\frac{2\pi R_0^2C_1w}L\Bigr)^{1/2}+\frac{2C_1w}L\Bigr].
+\]
+By Lemma~\ref{lem:cov}(a),(b) and Lemma~\ref{lem:geometry}(a) with $e^{-|z-z'|^2}$,
+\[
+\Bigl|\Var X_U-\sum_k\Var X_k\Bigr|=\Bigl|\sum_{k\ne k'}\Cov(X_k,X_{k'})\Bigr|\le G^2\frac{\pi^2}{24}\sum_{k\ne k'}\iint_{Q'_k\times Q'_{k'}}e^{-|z-z'|^2}\dd m\dd m\le r^2\,\frac{\pi^3G^2C_1\lambda^{12}}{3Lw}.
+\]
+By Lemma~\ref{lem:var}(a),(b) and $m(Q'_k)\le L^2$, $|v_k-\Var X_k|\le2(\Var X_k\Var R_k)^{1/2}+\Var R_k\le G^2L^2(2\sqrt8\,\sigma_X\lambda+8\lambda^2)$. Altogether, with $n_\cB L^2\le C_1r^2$ and $2\sqrt8\le6$,
+\[
+\Bigl|\sum_kv_k-V_r\Bigr|\le r^2\eta_6,\qquad\eta_6=G^2\sigma_X^2\Bigl[2\Bigl(\frac{2\pi R_0^2C_1w}L\Bigr)^{1/2}+\frac{2C_1w}L\Bigr]+\frac{\pi^3G^2C_1\lambda^{12}}{3Lw}+C_1G^2(6\sigma_X\lambda+8\lambda^2).
+\]
+
+\emph{Assembly.} By \eqref{eq:holder}, \eqref{eq:E1} and (E2)--(E5),
+\begin{align*}
+\Lambda_r(\lambda)&\le\lambda\sum_km_k+\frac{p\lambda^2}2\sum_kv_k+\lambda^2r^2(\eta_1+\dots+\eta_4)\le\frac{p\lambda^2}2V_r+\lambda^2r^2(\eta_1+\dots+\eta_6),\\
+\Lambda_r(\lambda)&\ge\lambda\sum_km_k+\frac{\lambda^2}{2p}\sum_kv_k-\lambda^2r^2(\eta_1+\dots+\eta_4)\ge\frac{\lambda^2}{2p}V_r-\lambda^2r^2(\eta_1+\dots+\eta_6).
+\end{align*}
+In particular $\E e^{\lambda X_r}<\infty$. Divide by $\frac{\lambda^2}2V_r\ge\frac{\lambda^2}4s_h^2r^2$ (by \eqref{eq:r0}) and use $p-1=\delta$ and $1-\frac1p\le\delta$:
+\begin{equation}\label{eq:regime1}
+\Bigl|\frac{\Lambda_r(\lambda)}{\frac{\lambda^2}2V_r}-1\Bigr|\le\eta_I(\lambda):=\lambda^{1/8}+\frac4{s_h^2}\sum_{i=1}^6\eta_i(\lambda)\qquad(0<\lambda\le\lambda_0,\ r\ge\max(r_0,\lambda^{-1/2})).
+\end{equation}
+As $\lambda\to0$,
+\begin{gather*}
+\eta_1=O\bigl(\lambda^{3/8}\log^{3/2}\tfrac1\lambda\bigr),\qquad\eta_2=O\bigl(\lambda\log\tfrac1\lambda\bigr),\qquad\eta_3=O\bigl(\lambda^{21/2}\bigr),\\
+\eta_4=O\bigl(\lambda^{1/2}\log^{3/2}\tfrac1\lambda\bigr),\qquad\eta_5=O\bigl(\lambda^{3/2}\log^{3/2}\tfrac1\lambda\bigr),\qquad\eta_6=O\bigl(\lambda^{1/4}\log^{1/4}\tfrac1\lambda\bigr).
+\end{gather*}
+
+\subsection{Regime II: \texorpdfstring{$r<\lambda^{-1/2}$}{r less than lambda to the -1/2}}\label{sec:regime2}
+Let $\ell'=\sqrt{6\log r}$ and $a'=1/(2r\ell')$. Let $r_0'\ge r_0$, depending only on $h$, be such that for every $r\ge r_0'$
+\[
+\ell'\ge3,\qquad r\ge8\ell',\qquad\ell'G/r\le\tfrac12,\qquad3C_1\eps_{\ell'}r^2/\ell'^2+C_1\eps_{\ell'}Gr/(2\ell')\le1 ;
+\]
+this is possible since $\eps_{\ell'}\le4.05r^{-3}$ when $\ell'\ge3$. Let $r\ge r_0'$. Lemma~\ref{lem:apriori}(a) with $\theta=\pm1/(r\ell')$, $f=g_r$, $A=D(0,R_0r)$, $M=G$ and spacing $\ell'$, which applies because $\ell'G/r\le\frac12$, and $N_{\ell'}(D(0,R_0r))\le C_1r^2/\ell'^2$ (by \eqref{eq:Nell}, as $\ell'\le r$) give
+\[
+\log\E e^{\pm X_r/(r\ell')}\le\frac{3C_1\eps_{\ell'}r^2}{\ell'^2}+\frac{\zeta(2)}4C_1G^2+\frac{C_1\eps_{\ell'}Gr}{2\ell'}\le\frac{\zeta(2)}4C_1G^2+1 .
+\]
+Since $\E e^{\pm a'X_r}\le(\E e^{\pm2a'X_r})^{1/2}$, we get $\E e^{a'|X_r|}\le c_5$. Now let $0<\lambda<r^{-2}$, that is, $r<\lambda^{-1/2}$. Then $\lambda<r^{-2}\le a'/4$, as $r\ge8\ell'$, and Lemma~\ref{lem:taylor} with $\E X_r=0$, together with \eqref{eq:r0}, gives
+\begin{equation}\label{eq:regime2}
+\Bigl|\frac{\Lambda_r(\lambda)}{\frac{\lambda^2}2V_r}-1\Bigr|\le\frac{4.3c_5^{5/4}(2\lambda r\ell')^3}{\frac{\lambda^2}4s_h^2r^2}\le\frac{138\,c_5^{5/4}\lambda r\ell'^3}{s_h^2}.
+\end{equation}
+Since $r<\lambda^{-1/2}$, we have $\lambda r<\lambda^{1/2}$ and $\ell'^3=(6\log r)^{3/2}<(3\log\frac1\lambda)^{3/2}$, and also $\lambda r<1/r$. Hence the right side of \eqref{eq:regime2} is at most
+\[
+\eta_{II}(\lambda):=\frac{138\,c_5^{5/4}}{s_h^2}\Bigl(3\log\frac1\lambda\Bigr)^{3/2}\lambda^{1/2},\qquad\text{and at most}\qquad\frac{138\,c_5^{5/4}(6\log r)^{3/2}}{s_h^2\,r}.
+\]
+
+\subsection{Conclusion}\label{sec:conclusion1}
+Let $r_1=r_0'$, $0<\lambda\le\lambda_0$ and $r\ge r_1$. If $r\ge\lambda^{-1/2}$, then \eqref{eq:regime1} applies, since $r\ge r_0$; otherwise \eqref{eq:regime2} applies. In both cases
+\[
+\Bigl|\frac{\Lambda_r(\lambda)}{\frac{\lambda^2}2V_r}-1\Bigr|\le\max\bigl(\eta_I(\lambda),\eta_{II}(\lambda)\bigr)\le C\lambda^{1/8},\qquad C:=\sup_{0<\lambda\le\lambda_0}\frac{\max(\eta_I(\lambda),\eta_{II}(\lambda))}{\lambda^{1/8}} .
+\]
+$C$ is finite because the functions $\eta_I(\lambda)/\lambda^{1/8}$ and $\eta_{II}(\lambda)/\lambda^{1/8}$ are continuous on $(0,\lambda_0]$ and have finite limits as $\lambda\to0$, by the rates listed after \eqref{eq:regime1}; it depends only on $h$. This proves the inequality of Theorem~\ref{thm:main} for $\lambda>0$, and for $\lambda<0$ by the reduction in \S\ref{sec:parameters}. The limit statement follows from $V_r/r^2\to s_h^2$. \qed
+
+\emph{Uniformity in $r$.} In Regime~I the radius $r$ enters only through $n_\cB\le C_1r^2/L^2$, through the bounds \eqref{eq:counting}, and through $\Var X_U\le G^2\sigma_X^2\pi R_0^2r^2$. Each of these is $r^2$ times a quantity that depends only on $\lambda$ and $h$, and the only constraints on $r$ are $r\ge\lambda^{-1/2}$ and $r\ge r_0$. Consequently every error term is $\lambda^2r^2\eta_i(\lambda)$, and the relative error \eqref{eq:regime1} does not depend on $r$; no logarithm of $r$ appears. In Regime~II, $\log r$ enters through the lattice spacing $\ell'$, but there $\log r<\frac12\log\frac1\lambda$. This is why no relation between $\lambda$ and $r$, such as the condition $\lambda\log^2r\to0$ in \cite[(1.5)]{Ts19}, is needed.
+
+\section{Proof of Theorem~\ref{thm:mdp}}\label{sec:proof2}
+
+\subsection{A tilting lemma}
+The following lemma turns approximately quadratic cumulant generating functions into approximately Gaussian tails. It is used with $\eta=0$ for Theorem~\ref{thm:mdp} and with $\eta>0$ for Corollary~\ref{cor:kappa}.
+
+\begin{lemma}\label{lem:tilt}
+Let $W_n$ be real random variables, $a_n\to\infty$, and $\Lambda^\circ_n(\theta)=a_n^{-1}\log\E e^{\theta a_nW_n}\in(-\infty,+\infty]$. Let $x>0$, $0<\tau\le\frac1{15}$ and $0\le\eta\le\tau^2/16$, and assume that
+\begin{equation}\label{eq:tilt-hyp}
+(1-\eta)\frac{\theta^2}2\le\liminf_{n\to\infty}\Lambda^\circ_n(\theta)\le\limsup_{n\to\infty}\Lambda^\circ_n(\theta)\le(1+\eta)\frac{\theta^2}2\qquad\text{for }\theta\in\{x,(1+\tau)x,(1+2\tau)x\}.
+\end{equation}
+Then
+\[
+-\Bigl(\frac12+3\tau+3\tau^2\Bigr)x^2\le\liminf_{n\to\infty}\frac{\log\Prob\{W_n>x\}}{a_n}\le\limsup_{n\to\infty}\frac{\log\Prob\{W_n>x\}}{a_n}\le-(1-\eta)\frac{x^2}2 .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Upper bound.} By Chebyshev's inequality, $\Prob\{W_n>x\}\le e^{-a_nx^2}\E e^{xa_nW_n}$, so $a_n^{-1}\log\Prob\{W_n>x\}\le-x^2+\Lambda^\circ_n(x)$, and the $\limsup$ is at most $-x^2+(1+\eta)\frac{x^2}2$.
+
+\emph{Lower bound.} Let $\theta=(1+\tau)x$ and $\mu=\tau x$. By \eqref{eq:tilt-hyp}, $\Lambda^\circ_n$ is finite at $x,\theta,\theta+\mu$ for large $n$; for such $n$ let $d\Q_n=e^{\theta a_nW_n-a_n\Lambda^\circ_n(\theta)}d\Prob$. By Chebyshev's inequality under $\Q_n$,
+\[
+\Q_n\{W_n\le x\}\le e^{a_n[\mu x+\Lambda^\circ_n(\theta-\mu)-\Lambda^\circ_n(\theta)]},\qquad
+\Q_n\{W_n>(1+3\tau)x\}\le e^{a_n[-\mu(1+3\tau)x+\Lambda^\circ_n(\theta+\mu)-\Lambda^\circ_n(\theta)]}.
+\]
+Since $\theta-\mu=x$ and $\theta+\mu=(1+2\tau)x$, \eqref{eq:tilt-hyp} gives for the $\limsup$ of the exponents divided by $a_nx^2$ the bounds
+\[
+\tau+\frac{1+\eta}2-\frac{(1-\eta)(1+\tau)^2}2=-\frac{\tau^2}2+\frac\eta2\bigl(1+(1+\tau)^2\bigr)\le-0.4\,\tau^2,
+\]
+\[
+-\tau(1+3\tau)+\frac{(1+\eta)(1+2\tau)^2}2-\frac{(1-\eta)(1+\tau)^2}2=-\frac{3\tau^2}2+\frac\eta2\bigl((1+2\tau)^2+(1+\tau)^2\bigr)\le-1.4\,\tau^2,
+\]
+where we used $\eta\le\tau^2/16$ and $\tau\le\frac1{15}$. Hence $\Q_n\{x<W_n\le(1+3\tau)x\}\to1$. Now
+\[
+\Prob\{W_n>x\}\ge\E\bigl[e^{\theta a_nW_n}e^{-\theta a_nW_n};\,x<W_n\le(1+3\tau)x\bigr]\ge e^{a_n[\Lambda^\circ_n(\theta)-\theta(1+3\tau)x]}\,\Q_n\{x<W_n\le(1+3\tau)x\},
+\]
+so the $\liminf$ of $a_n^{-1}\log\Prob\{W_n>x\}$ is at least $(1-\eta)\frac{(1+\tau)^2x^2}2-(1+\tau)(1+3\tau)x^2=-x^2\bigl[\frac12+3\tau+\frac52\tau^2+\frac\eta2(1+\tau)^2\bigr]\ge-x^2(\frac12+3\tau+3\tau^2)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:mdp}}
+We use two classical facts. By Curtiss's theorem \cite{Cu42}, if $\E e^{\theta W_n}\to\E e^{\theta W}<\infty$ for all $\theta$ in an open interval containing $0$, then $W_n\to W$ in distribution. By P\'olya's theorem, if $W_n\to W$ in distribution and the distribution function of $W$ is continuous, then $\Prob\{W_n>s\}\to\Prob\{W>s\}$ uniformly in $s\in\R$.
+
+Applying the statement for the upper tail to $-h$ gives the statement for the lower tail, since $Z_r$ changes sign and $s_h$ does not change. Let $t(r)>0$ with $t(r)/r\to0$. It suffices to show that every sequence $r_n\to\infty$ has a subsequence along which $\log\Prob\{Z_{r_n}>t_n\}/\log\Phibar(t_n)\to1$, where $t_n=t(r_n)$. Passing to a subsequence we may assume that $t_n\to T\in[0,\infty)$ or $t_n\to\infty$.
+
+\emph{Case $t_n\to T<\infty$.} For fixed $\theta\in\R$ and $r\to\infty$, Theorem~\ref{thm:main} with $\lambda=\theta/(s_hr)$ and $V_r/(s_h^2r^2)\to1$ give $\log\E e^{\theta Z_r}=\Lambda_r(\theta/(s_hr))\to\theta^2/2$. By Curtiss's theorem $Z_r$ converges in distribution to a standard Gaussian variable, and by P\'olya's theorem $\Prob\{Z_{r_n}>t_n\}-\Phibar(t_n)\to0$. Since $\Phibar(t_n)\to\Phibar(T)\in(0,\frac12]$, the ratio of the logarithms tends to $1$.
+
+\emph{Case $t_n\to\infty$.} Let $a_n=t_n^2$ and $W_n=Z_{r_n}/t_n$, so that $\Prob\{Z_{r_n}>t_n\}=\Prob\{W_n>1\}$. For fixed $\theta>0$, $\lambda_n=\theta t_n/(s_hr_n)\to0$, and
+\[
+\Lambda^\circ_n(\theta)=\frac1{t_n^2}\log\E e^{\theta t_nZ_{r_n}}=\frac{\Lambda_{r_n}(\lambda_n)}{t_n^2},\qquad\frac1{t_n^2}\cdot\frac{\lambda_n^2}2V_{r_n}=\frac{\theta^2}2\cdot\frac{V_{r_n}}{s_h^2r_n^2}\to\frac{\theta^2}2 .
+\]
+By Theorem~\ref{thm:main}, $|\Lambda_{r_n}(\lambda_n)-\frac{\lambda_n^2}2V_{r_n}|\le C\lambda_n^{1/8}\frac{\lambda_n^2}2V_{r_n}$ for large $n$, so $\Lambda^\circ_n(\theta)\to\theta^2/2$. Lemma~\ref{lem:tilt} with $x=1$ and $\eta=0$ gives $-(\frac12+3\tau+3\tau^2)\le\liminf t_n^{-2}\log\Prob\{W_n>1\}\le\limsup t_n^{-2}\log\Prob\{W_n>1\}\le-\frac12$ for every $\tau\in(0,\frac1{15}]$. Letting $\tau\to0$, $t_n^{-2}\log\Prob\{Z_{r_n}>t_n\}\to-\frac12$, and the claim follows from $\log\Phibar(t)\sim-t^2/2$.
+
+\emph{The uniform version.} If it failed, there would be $\eps>0$, signs and pairs $(r_n,t_n)$ with $r_n\ge n$, $r_{n+1}>r_n$, $0<t_n\le r_n/n$ and $|\log\Prob\{\pm Z_{r_n}>t_n\}/\log\Phibar(t_n)-1|>\eps$; passing to a subsequence, we may fix the sign. A function $t(r)$ with $t(r_n)=t_n$ and $t(r)=1$ for $r\notin\{r_n\}$ satisfies $t(r)/r\to0$, and the first part of the theorem, along the sequence $r_n$, gives a contradiction. \qed
+
+\smallskip
+For $t_n\to\infty$ one can also apply the G\"artner--Ellis theorem \cite[Theorem~2.3.6]{DZ98} to $W_n$ at speed $t_n^2$, since $\Lambda^\circ_n(\theta)\to\theta^2/2$ for every real $\theta$. Lemma~\ref{lem:tilt} has the advantage of giving explicit bounds when the limit of $\Lambda^\circ_n$ is only known up to a factor $1\pm\eta$, which we use next.
+
+\section{Proof of Corollary~\ref{cor:kappa}}\label{sec:cor}
+
+\begin{proposition}\label{prop:kappa}
+Let $\lambda_0$ and $C$ be as in Theorem~\ref{thm:main}, let $0<\tau\le\frac1{15}$, and let
+\[
+0<\kappa\le\kappa_0(\tau):=\frac{s_h}{1+2\tau}\min\Bigl\{\lambda_0,\Bigl(\frac{\tau^2}{16C}\Bigr)^8\Bigr\}.
+\]
+Then $\bigl(1-\frac{\tau^2}{16}\bigr)\frac{\kappa^2}2\le c_\pm(\kappa)\le C_\pm(\kappa)\le\bigl(\frac12+3\tau+3\tau^2\bigr)\kappa^2$.
+\end{proposition}
+
+\begin{proof}
+We prove the bounds for the upper tail; for the lower tail apply them to $-h$. Let $r_n\to\infty$ be any sequence, $a_n=r_n^2$, $W_n=Z_{r_n}/r_n=X_{r_n}/(s_hr_n^2)$, $x=\kappa$ and $\eta=\tau^2/16$. For $\theta\in[\kappa,(1+2\tau)\kappa]$ let $\lambda=\theta/s_h$; then $\lambda\le\lambda_0$ and $C\lambda^{1/8}\le\eta$. By Theorem~\ref{thm:main}, for $r_n\ge r_1$,
+\[
+\Bigl|\Lambda^\circ_n(\theta)-\frac{\theta^2}2\cdot\frac{V_{r_n}}{s_h^2r_n^2}\Bigr|=\frac1{r_n^2}\Bigl|\Lambda_{r_n}(\lambda)-\frac{\lambda^2}2V_{r_n}\Bigr|\le\eta\,\frac{\theta^2}2\cdot\frac{V_{r_n}}{s_h^2r_n^2},
+\]
+and $V_{r_n}/(s_h^2r_n^2)\to1$. So \eqref{eq:tilt-hyp} holds, and Lemma~\ref{lem:tilt} gives $-(\frac12+3\tau+3\tau^2)\kappa^2\le\liminf r_n^{-2}\log\Prob\{Z_{r_n}>\kappa r_n\}\le\limsup r_n^{-2}\log\Prob\{Z_{r_n}>\kappa r_n\}\le-(1-\eta)\frac{\kappa^2}2$. As the sequence $r_n$ is arbitrary, the bounds hold for $\liminf_{r\to\infty}$ and $\limsup_{r\to\infty}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:kappa}]
+Given $\tau\in(0,\frac1{15}]$, Proposition~\ref{prop:kappa} gives $\frac12-\frac{\tau^2}{32}\le c_\pm(\kappa)/\kappa^2\le C_\pm(\kappa)/\kappa^2\le\frac12+3\tau+3\tau^2$ for $0<\kappa\le\kappa_0(\tau)$; let $\kappa\to0$ and then $\tau\to0$. For the second formulation note that $\Prob\{\pm r\,\nbar(r,h)>\kappa r\}=\Prob\{\pm Z_r>\kappa'r\}$ with $\kappa'=\kappa/(\sigma\|\Delta h\|_{L^2})$, and $1/(2\sigma^2)=8\pi/\zeta(3)$.
+\end{proof}
+
+The choice $\tau=4C^{1/2}(2\kappa/s_h)^{1/16}$ in Proposition~\ref{prop:kappa}, which is admissible when $\kappa$ is small enough (then $\tau\le\frac1{15}$, $2\kappa\le s_h\lambda_0$ and $\kappa_0(\tau)=2\kappa/(1+2\tau)\ge\kappa$), gives
+\[
+\frac12-C'\kappa^{1/8}\le\frac{c_\pm(\kappa)}{\kappa^2}\le\frac{C_\pm(\kappa)}{\kappa^2}\le\frac12+C'\kappa^{1/16}
+\]
+for all sufficiently small $\kappa$, with $C'$ depending only on $h$. In the notation of \cite{Iva26}, where the constants are defined with the events $\{\pm r\,\nbar(r,h)>\kappa r\}$, Corollary~\ref{cor:kappa} replaces the lower bound $c_h\kappa^2/\log(e/\kappa)$ of \cite[Theorem~1.1(b)]{Iva26} by the asymptotics $(1+o(1))\kappa^2/(2\sigma^2\|\Delta h\|_{L^2}^2)$.
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[The constants]\label{rem:constants}
+All constants in the proof are explicit, and they are very large. Take $h(z)=\frac1{12}(1-|z|^2)_+^3$, so that $\Delta h(z)=(1-|z|^2)(3|z|^2-1)$ for $|z|<1$, $G=1$, $\|\Delta h\|_{L^2}^2=2\pi/15$ and $s_h^2=\pi^2\zeta(3)/30\approx0.395$. With $R_0=1.01$ we get $C_1\approx18.5$, $c_4\approx7.5$ and $c_5\approx147$. The quadrature values of $V_r/(s_h^2r^2)$ at $r=2.6,3,5,8,10,30$ are $0.507$, $0.588$, $0.807$, $0.914$, $0.942$, $0.993$, so \eqref{eq:r0} appears to hold with $r_0=2.6$; only $r_0\le r_0'$ matters below. A numerical evaluation of the explicit formulas of Section~\ref{sec:proof1} (Appendix~\ref{sec:numerics}) gives: the conditions (V1)--(V4) hold for $\lambda\le\lambda_0=5.6\cdot10^{-5}$; the conditions of \S\ref{sec:regime2} hold for $r\ge r_0'=38$; $\eta_I(10^{-20})\approx0.88$, $\eta_I(10^{-25})\approx0.015$ and $\eta_{II}(10^{-25})\approx1.3\cdot10^{-4}$; and $C\approx3.9\cdot10^6$. So for this $h$ the written proof certifies a relative error of at most $3\%$ in Theorem~\ref{thm:main} only for $|\lambda|\le5.6\cdot10^{-25}$ (and all $r\ge38$). Correspondingly, the explicit bounds behind Theorem~\ref{thm:mdp} and Corollary~\ref{cor:kappa} become informative only for astronomically large $r$. The main losses are the factor $\lambda^{1/8}$ from Hölder's inequality, the a-priori bound for the corridors ($\eta_1$), and the constant $c_4^{5/4}$ in the cubic terms ($\eta_4$). The simulations in Appendix~\ref{sec:numerics} suggest that the true relative error is much smaller: about $2.6\%$ at $\lambda=0.1$ and $r=10$.
+\end{remark}
+
+\begin{remark}[The exponent $1/8$]\label{rem:exponent}
+The exponent $1/8$ in Theorem~\ref{thm:main} is not optimal, and we have not tried to optimize it. For instance, with $\delta=\lambda^{1/4}$ in \eqref{eq:parameters} the proof goes through unchanged: (V1) holds for small $\lambda$, $\eta_1$ becomes $O(\lambda^{1/4}\log^{3/2}\frac1\lambda)$, the other $\eta_i$ do not change, and the error becomes $O(\lambda^{1/4}\log^{3/2}\frac1\lambda)$. More generally, $\delta=\lambda^\alpha$ with any $0<\alpha<\frac12$ works. To go further one would have to improve the bound $\eta_6=O(\lambda^{1/4}\log^{1/4}\frac1\lambda)$ for the variance of the corridors, which comes from the Cauchy--Schwarz inequality, and the lattice bound for their exponential moments, which loses a factor of order $\ell^2$ compared with their variance.
+\end{remark}
+
+\begin{remark}[What is used about $F$]\label{rem:used}
+The proof uses the following properties: $\Fh$ is a continuous centred circular Gaussian field with $|K(z,w)|=e^{-|z-w|^2/2}$ (in Lemmas~\ref{lem:gram} and~\ref{lem:KR}, Proposition~\ref{prop:decoupling} and Lemma~\ref{lem:geometry}); the one-point law of $\Fh(z)$ does not depend on $z$; the covariance formula of Lemma~\ref{lem:cov}, which gives $V_r/r^2\to s_h^2$ and the bound $\Var X_f\le M^2m(A)\sigma_X^2$; and the identity of Lemma~\ref{lem:gef}(b). The decoupling inequality, Proposition~\ref{prop:decoupling}, holds for every $\mu\in\R$ and $\eps>0$; the smallness of $\lambda$ is needed only in the a-priori bounds and the cubic terms. The regularization at level $\eps=\lambda$ is needed because $\nabla\log|v|$ is unbounded near $v=0$; its cost is the term $R_U$, which is controlled by Lemma~\ref{lem:apriori}(b), and the shift of the means in (E4).
+\end{remark}
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}[Cumulants]
+Is there $c>0$ such that $|\kappa_m(X_r)|\le m!\,c^{-m}r^2$ for all $m\ge2$ and $r\ge1$, where $\kappa_m$ denotes the $m$-th cumulant? Up to the values of the constants, this is equivalent to the analyticity of $\Lambda_r$ in a fixed complex disc around $0$ with $|\Lambda_r(\lambda)|\le C'r^2|\lambda|^2$ there. Theorem~\ref{thm:main} concerns real $\lambda$ only. Bounds of this type would be one route to asymptotics of the ratios $\Prob\{\pm Z_r>t\}/\Phibar(t)$ themselves, rather than of their logarithms.
+\end{question}
+
+\begin{question}[The optimal error]
+Is the relative error in Theorem~\ref{thm:main} of order $|\lambda|$, uniformly in $r\ge1$? The simulations in Appendix~\ref{sec:numerics} suggest that $\kappa_3(X_r)$ is of order $r^2$; if so, the order $|\lambda|$ cannot be improved.
+\end{question}
+
+\begin{question}[The rate function at speed $r^2$]
+Do the limits $\lim_{r\to\infty}r^{-2}\log\Prob\{\pm Z_r>\kappa r\}$ exist for fixed $\kappa>0$, and what are they? This is Problem~7.1 of \cite{Iva26}. Corollary~\ref{cor:kappa} and \cite[Theorem~1.1(c)]{Iva26} describe the constants as $\kappa\to0$ and as $\kappa\to\infty$.
+\end{question}
+
+\begin{question}[Splittable fields]
+Does the linear response formula of \cite[Theorem~1.5]{Ts18} hold without a condition of the form $\lambda\log^dr\to0$ for every stationary splittable random field on $\R^d$? The argument of this paper uses the Gaussian structure of $\Fh$ and does not address this.
+\end{question}
+
+\begin{question}[Other ensembles]
+Do analogues of Theorems~\ref{thm:main} and~\ref{thm:mdp} hold for the zeros of the Gaussian analytic functions on the sphere and on the hyperbolic plane \cite{HKPV09}, for Gaussian entire functions whose covariance decays more slowly than $e^{-|z-w|^2/2}$, or for smooth linear statistics of nodal sets of smooth Gaussian fields? In each case one needs a substitute for the decay of $K$ in Proposition~\ref{prop:decoupling} and Lemma~\ref{lem:geometry}, and for the a-priori bounds of Section~\ref{sec:apriori}.
+\end{question}
+
+\appendix
+\section{Numerical evidence}\label{sec:numerics}
+The computations below illustrate the results; no proof depends on them. Three single-threaded Python scripts accompany the paper.
+
+\emph{Constants and error budget} (\texttt{constants\_budget.py}, about $3$ seconds). It checks the numerical constants used in the proofs: the largest ratios of the left to the right sides in Lemma~\ref{lem:onesite}(a)--(c) over grids of $\eps\in[10^{-8},\frac12]$ and $a\in[10^{-10},\frac14]$ are $0.959$, $0.658$ and $0.914$; $\max\eps_\ell e^{\ell^2/2}=4.0444$ for $\ell\in[3,12]$ and $\eps_3=0.04493$ (Lemma~\ref{lem:gram}); $\max\phi(x)/(\zeta(2)x^2)=0.690$ for $|x|\le\frac12$ (Lemma~\ref{lem:phi}); $\int k\dd m=0.944093284041$, which agrees with $\pi\zeta(3)/4$ to $12$ digits (Lemma~\ref{lem:cov}); and $8(4/e)^3/6=4.2485$ (Lemma~\ref{lem:taylor}). It then evaluates the budget of Remark~\ref{rem:constants} for $h(z)=\frac1{12}(1-|z|^2)_+^3$, including $V_r/r^2$ by quadrature from Lemma~\ref{lem:cov}(c).
+
+\emph{Two-point test of the decoupling inequality} (\texttt{decoupling\_two\_point.py}, about $50$ seconds). For two one-point blocks $z_1,z_2$ with $\rho=|K(z_1,z_2)|$ the pair $(|\Fh(z_1)|^2,|\Fh(z_2)|^2)$ has the bivariate exponential density $(1-\rho^2)^{-1}e^{-(x+y)/(1-\rho^2)}I_0(2\rho\sqrt{xy}/(1-\rho^2))$, and the interpolation step of the proof of Proposition~\ref{prop:decoupling}, applied to these two points with weights $w_1,w_2$, gives $|\log\E[(X+\eps^2)^{\alpha_1}(Y+\eps^2)^{\alpha_2}]-\log\E(X+\eps^2)^{\alpha_1}-\log\E(Y+\eps^2)^{\alpha_2}|\le|\alpha_1\alpha_2|\rho/(2\eps^2)$, where $\alpha_j=\mu w_j/2$. By two-dimensional quadrature over $\rho\in\{0.05,0.3,0.6,0.9,0.99\}$, $\eps\in\{0.01,0.1,0.3,0.5,1,2\}$ and seven pairs $(\alpha_1,\alpha_2)$ with $|\alpha_j|\le2$, the largest ratio of the left to the right side is $0.476$, attained at $\rho=0.99$, $\eps=1$, $\alpha_1=\alpha_2=2$.
+
+\emph{Simulation of $X_r$} (\texttt{gef\_sim.py}, about $50$ seconds). For the same $h$, $X_r$ is approximated by a midpoint sum on a square grid of spacing $0.1$, with $F$ replaced by its Taylor polynomial of degree $(r+8)^2+9$; $N$ independent samples are drawn. Table~\ref{tab:sim} lists the sample variance, the sample third cumulant, and the ratio $\log\E e^{\lambda(X_r-\E X_r)}/(\frac{\lambda^2}2\Var X_r)$ at $\lambda=0.1$ with the expectation and the variance replaced by sample averages, together with standard errors from ten batches and the value of $V_r/r^2$ computed by quadrature.
+
+\begin{table}[ht]
+\caption{Simulation of $X_r$ for $h(z)=\frac1{12}(1-|z|^2)_+^3$ (evidence only). Standard errors in parentheses.}\label{tab:sim}
+\begin{tabular}{rrcccc}
+$r$ & $N$ & $\Var X_r/r^2$ (sample) & $V_r/r^2$ (quadrature) & $\kappa_3(X_r)/r^2$ & ratio at $\lambda=0.1$\\ \hline
+$2$ & $100000$ & $0.1382\ (0.0006)$ & $0.1388$ & $0.019\ (0.001)$ & $1.0046\ (0.0002)$\\
+$3$ & $100000$ & $0.2327\ (0.0010)$ & $0.2324$ & $0.072\ (0.002)$ & $1.0105\ (0.0003)$\\
+$5$ & $40000$ & $0.3187\ (0.0025)$ & $0.3190$ & $0.180\ (0.014)$ & $1.0196\ (0.0017)$\\
+$8$ & $20000$ & $0.3568\ (0.0026)$ & $0.3613$ & $0.235\ (0.024)$ & $1.0236\ (0.0026)$\\
+$10$ & $20000$ & $0.3718\ (0.0041)$ & $0.3726$ & $0.290\ (0.032)$ & $1.0260\ (0.0032)$\\
+\end{tabular}
+\end{table}
+
+The sample variances agree with the quadrature values within two standard errors. The ratio at $\lambda=0.1$ exceeds $1$ by $0.5$--$2.6\%$, increasing with $r$ in this range; $\kappa_3(X_r)/r^2$ also increases with $r$ in this range, and whether it converges cannot be decided from these data. For comparison, $s_h^2=0.3955$ is the limit of $V_r/r^2$.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{HKPV09}
+
+\bibitem[BG17]{BG17}
+V. Beffara and D. Gayet, \emph{Percolation of random nodal lines}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{126} (2017), 131--176; arXiv:1605.08605.
+
+\bibitem[Cu42]{Cu42}
+J.~H. Curtiss, \emph{A note on the theory of moment generating functions}, Ann. Math. Statist. \textbf{13} (1942), no.~4, 430--433.
+
+\bibitem[DZ98]{DZ98}
+A. Dembo and O. Zeitouni, \emph{Large deviations techniques and applications}, 2nd ed., Springer, New York, 1998.
+
+\bibitem[FH99]{FH99}
+P.~J. Forrester and G. Honner, \emph{Exact statistical properties of the zeros of complex random polynomials}, J. Phys. A \textbf{32} (1999), no.~16, 2961--2981.
+
+\bibitem[HKPV09]{HKPV09}
+J.~B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag, \emph{Zeros of Gaussian analytic functions and determinantal point processes}, Univ. Lecture Ser., vol.~51, Amer. Math. Soc., Providence, RI, 2009.
+
+\bibitem[Iva26]{Iva26}
+Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function}, preprint (2026).
+
+\bibitem[Ka86]{Ka86}
+J.-P. Kahane, \emph{Une in\'egalit\'e du type de Slepian et Gordon sur les processus gaussiens}, Israel J. Math. \textbf{55} (1986), no.~1, 109--110.
+
+\bibitem[KR60]{KR60}
+A.~N. Kolmogorov and Yu.~A. Rozanov, \emph{On strong mixing conditions for stationary Gaussian processes}, Theory Probab. Appl. \textbf{5} (1960), no.~2, 204--208.
+
+\bibitem[NS10]{NS10}
+F. Nazarov and M. Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+
+\bibitem[NS11]{NS11}
+F. Nazarov and M. Sodin, \emph{Fluctuations in random complex zeroes: asymptotic normality revisited}, Int. Math. Res. Not. IMRN \textbf{2011}, no.~24, 5720--5759; arXiv:1003.4251.
+
+\bibitem[RV19]{RV19}
+A. Rivera and H. Vanneuville, \emph{Quasi-independence for nodal lines}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{55} (2019), no.~3, 1679--1711; arXiv:1711.05009.
+
+\bibitem[ST04]{ST04}
+M. Sodin and B. Tsirelson, \emph{Random complex zeroes. I. Asymptotic normality}, Israel J. Math. \textbf{144} (2004), 125--149; arXiv:math/0210090.
+
+\bibitem[Ta11]{Ta11}
+M. Talagrand, \emph{Mean field models for spin glasses. Volume I: Basic examples}, Springer, Berlin, 2011.
+
+\bibitem[Ts08]{Ts08}
+B. Tsirelson, \emph{Moderate deviations for random fields and random complex zeroes}, preprint (2008), arXiv:0801.1050.
+
+\bibitem[Ts16]{Ts16}
+B. Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach.~I}, preprint (2016), arXiv:1612.08396.
+
+\bibitem[Ts17a]{Ts17a}
+B. Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach.~II}, preprint (2017), arXiv:1706.00991.
+
+\bibitem[Ts17b]{Ts17b}
+B. Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach.~III}, preprint (2017), arXiv:1711.05247.
+
+\bibitem[Ts18]{Ts18}
+B. Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach.~IV}, preprint (2018), arXiv:1810.05673.
+
+\bibitem[Ts19]{Ts19}
+B. Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach.~V}, preprint (2019), arXiv:1909.03238.
+
+\end{thebibliography}
 
 \end{document}

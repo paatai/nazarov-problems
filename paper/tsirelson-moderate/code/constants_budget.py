@@ -1,4 +1,4 @@
-# Evidence only. (1) Numerical checks of the elementary constants used in the paper (Lemmas 2.3, 2.4, 3.1, 3.4).
+# Evidence only. (1) Numerical checks of the elementary constants used in the paper (Lemmas 2.2, 2.3, 2.5, 3.1, 3.5).
 # (2) The explicit error budget of Section 5 for the test function h(z) = (1-|z|^2)_+^3/12:
 #     Delta h = (1-s)(3s-1), s = |z|^2, G = 1, R_0 = 1.01, ||Delta h||_2^2 = 2 pi/15.
 # Single-threaded; run:  python3 constants_budget.py   (needs numpy, mpmath)
@@ -35,10 +35,10 @@ def checks():
     xs = np.linspace(-0.5, 0.5, 2001)
     xs = xs[xs != 0]
     phi = np.array([math.lgamma(1 + x) + EG * x for x in xs])
-    print("  Lemma 2.4: max phi(x)/(zeta(2) x^2) on |x|<=1/2 = %.3f  (<= 1)" % max(phi / (Z2 * xs**2)))
+    print("  Lemma 2.5: max phi(x)/(zeta(2) x^2) on |x|<=1/2 = %.3f  (<= 1)" % max(phi / (Z2 * xs**2)))
     ik = math.pi / 4 * float(mp.quad(lambda s: mp.polylog(2, mp.e ** (-s)), [0, 1, mp.inf]))
     print("  Lemma 2.2: int k dm = %.12f,  pi zeta(3)/4 = %.12f" % (ik, math.pi * Z3 / 4))
-    print("  Lemma 3.4: 8 (4/e)^3 / 6 = %.4f  (<= 4.3)" % (8 * (4 / math.e) ** 3 / 6))
+    print("  Lemma 3.5: 8 (4/e)^3 / 6 = %.4f  (<= 4.3)" % (8 * (4 / math.e) ** 3 / 6))
 
 
 G, R0 = 1.0, 1.01
@@ -120,6 +120,7 @@ def budget():
     a0, vr = variance_ratio(rs)
     print("  ||Dh||^2 by quadrature = %.5f" % a0)
     print("  V_r/(s_h^2 r^2): " + "  ".join("r=%g: %.3f" % (r, v) for r, v in zip(rs, vr)))
+    print("  V_r/r^2:         " + "  ".join("r=%g: %.4f" % (r, v * SH2) for r, v in zip(rs, vr)))
     grid = [10.0 ** (-k / 8) for k in range(8, 8 * 80)]
     lam0 = None
     for lam in grid:

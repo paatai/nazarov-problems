@@ -7,7 +7,7 @@ import mpmath as mp
 mp.mp.dps = 30
 pi, e = mp.pi, mp.e
 
-# Section 3: c1 = Phi_0(1), c2 = 1/(2 c1); Theorem 1.1: K0 = 4(1 + 32 sqrt2 c2^2 / e)
+# Lemma 3.1(v): c1 = varphi(1), c2 = 1/(2 c1); Theorem 1.2: K0 = 4(1 + 32 sqrt2 c2^2 / e)
 c1 = pi / 4 - mp.log(2) / 2
 c2 = 1 / (2 * c1)
 K0 = 4 * (1 + 32 * mp.sqrt(2) * c2**2 / e)
@@ -15,18 +15,19 @@ print("c1          =", mp.nstr(c1, 10))
 print("c2          =", mp.nstr(c2, 10))
 print("K0          =", mp.nstr(K0, 10))
 print("(pi/2) K0   =", mp.nstr(pi / 2 * K0, 10), "(< 143)")
-print("16 sqrt2 c2/e (smallest R in Step 1) =", mp.nstr(16 * mp.sqrt(2) * c2 / e, 6))
-# Remark 4.10: the constant of the dual variant (not proved in the paper)
+print("16 sqrt2 c2/e (smallest R in Lemma 4.8) =", mp.nstr(16 * mp.sqrt(2) * c2 / e, 6))
+# Remark 4.11: the constant of the variant (not proved in the paper)
 theta = mp.tan(e / (32 * c2**2)) ** 2
 K = 16 * (1 + 8 * c2**2 / e) / (1 - theta)
 print("dual variant: K =", mp.nstr(K, 8), " (pi/2) K =", mp.nstr(pi / 2 * K, 8))
-# Proposition 8.1(b)
+# Proposition 1.7(a)
 print("(1+sqrt5)/(2 sqrt2) =", mp.nstr((1 + mp.sqrt(5)) / (2 * mp.sqrt(2)), 8))
-# Corollary 7.2: P_+G is within 3 pi beta^{-2}... only for 1/sin(pi/p) <= 3
+# Remark 7.2: pi beta^{-2}/sin(pi/p) <= 3 pi beta^{-2} exactly when 1/sin(pi/p) <= 3
 print("p with 1/sin(pi/p) = 3:", mp.nstr(pi / mp.asin(mp.mpf(1) / 3), 6))
 
 
 def Phi0(r):
+    """varphi of Section 3."""
     return r * mp.atan(r) - mp.log(1 + r**2) / 2
 
 

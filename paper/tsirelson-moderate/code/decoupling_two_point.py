@@ -1,7 +1,7 @@
-# Evidence only: exact two-point test of the decoupling inequality (Lemma 4.2).
+# Evidence only: exact two-point test of the decoupling inequality (interpolation step of the proof of Proposition 4.1).
 # Two one-point blocks z_1, z_2 with rho = |K(z_1,z_2)|.  (|V_1|^2, |V_2|^2) has the Kibble bivariate exponential law:
 #   density (1-rho^2)^{-1} exp(-(x+y)/(1-rho^2)) I_0(2 rho sqrt(xy)/(1-rho^2)),  x, y > 0.
-# With exponents al_j = mu w_j / 2, Lemma 4.2 reads
+# With exponents al_j = mu w_j / 2, that step gives
 #   |log E[(X+e^2)^al1 (Y+e^2)^al2] - log E(X+e^2)^al1 - log E(Y+e^2)^al2| <= |al1 al2| rho / (2 e^2).
 # The script prints the largest ratio (left side)/(right side) over a grid; weights far outside the range used in the paper
 # are included as a stress test.  Single-threaded; run:  python3 decoupling_two_point.py   (needs numpy, scipy)

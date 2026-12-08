@@ -1,0 +1,30 @@
+/workspace/paper/riesz-max-principle/code_audit2/audit2_curvature_sphere.py:71: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  tot += quad(integrand, lo, hi, args=(comp,), limit=400, epsabs=0, epsrel=1e-10)[0]
+/workspace/paper/riesz-max-principle/code_audit2/audit2_curvature_sphere.py:71: IntegrationWarning: The integral is probably divergent, or slowly convergent.
+  tot += quad(integrand, lo, hi, args=(comp,), limit=400, epsabs=0, epsrel=1e-10)[0]
+/workspace/paper/riesz-max-principle/code_audit2/audit2_curvature_sphere.py:71: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  tot += quad(integrand, lo, hi, args=(comp,), limit=400, epsabs=0, epsrel=1e-10)[0]
+/workspace/paper/riesz-max-principle/code_audit2/audit2_curvature_sphere.py:71: IntegrationWarning: Extremely bad integrand behavior occurs at some points of the
+  integration interval.
+  tot += quad(integrand, lo, hi, args=(comp,), limit=400, epsabs=0, epsrel=1e-10)[0]
+== Part 1: curvature boost at (d,s) = (3,1); limit (1+pi^2/4)^1/2 = 1.8620958891185866
+eps=0.2   r0=1.348e-03  sup on plane part 10.590432  sup on sphere 10.537883  (limit sqrt(A^2+lam^2 c_F^2) = 11.699894)  max on axis 18.250536 (limit A + lam N0 = 21.786324)  ratio 1.723304
+eps=0.1   r0=4.540e-06  sup on plane part 11.128917  sup on sphere 11.128571  (limit sqrt(A^2+lam^2 c_F^2) = 11.699894)  max on axis 19.978686 (limit A + lam N0 = 21.786324)  ratio 1.795205
+eps=0.05  r0=1.031e-10  sup on plane part 11.412818  sup on sphere 11.412785  (limit sqrt(A^2+lam^2 c_F^2) = 11.699894)  max on axis 20.882288 (limit A + lam N0 = 21.786324)  ratio 1.829722
+eps=0.03  r0=1.001e-16  sup on plane part 11.527206  sup on sphere 11.527285  (limit sqrt(A^2+lam^2 c_F^2) = 11.699894)  max on axis 21.243841 (limit A + lam N0 = 21.786324)  ratio 1.842918
+eps=0.02  r0=3.857e-24  sup on plane part 11.584446  sup on sphere 11.584497  (limit sqrt(A^2+lam^2 c_F^2) = 11.699894)  max on axis 21.424610 (limit A + lam N0 = 21.786324)  ratio 1.849421
+
+== Part 2: axisymmetric densities on the unit sphere (Theorem D) ==
+cap (1-(th/0.5)^2)_+^2: M = 0.259086; normal component on S: min -0.12954295 max -0.12954295 (-M/2 = -0.12954295); sup_S|R| = 0.649243, sup_supp|R| = 0.649243; sup off S (grid) = 0.681363; ratio >= 1.0495 (bound 19.2); max[mu(B)-(tau r+M r^2/4)] = -1.15e-02 (should be <= 0); theta est 0.6202 <= 4A = 2.5970
+narrow cap (1-(th/0.1)^2)_+: M = 0.015699; normal component on S: min -0.00784962 max -0.00784962 (-M/2 = -0.00784962); sup_S|R| = 0.169691, sup_supp|R| = 0.169691; sup off S (grid) = 0.168358; ratio >= 1.0000 (bound 19.2); max[mu(B)-(tau r+M r^2/4)] = -1.29e-03 (should be <= 0); theta est 0.1570 <= 4A = 0.6788
+two caps (N strong, S weak): M = 0.473800; normal component on S: min -0.23690001 max -0.23690001 (-M/2 = -0.23690001); sup_S|R| = 0.693301, sup_supp|R| = 0.693301; sup off S (grid) = 0.788351; ratio >= 1.1371 (bound 19.2); max[mu(B)-(tau r+M r^2/4)] = -1.18e-02 (should be <= 0); theta est 0.6228 <= 4A = 2.7732
+band 0.8<th<1.6: M = 3.073605; normal component on S: min -1.53680249 max -1.53680249 (-M/2 = -1.53680249); sup_S|R| = 2.169263, sup_supp|R| = 2.169263; sup off S (grid) = 2.407944; ratio >= 1.1100 (bound 19.2); max[mu(B)-(tau r+M r^2/4)] = -3.08e-02 (should be <= 0); theta est 1.9210 <= 4A = 8.6771
+
+real	0m8.240s
+user	0m8.159s
+sys	0m0.080s

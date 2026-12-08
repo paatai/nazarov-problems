@@ -1,0 +1,91 @@
+== Table 1 (main.tex l. 452-470): rho_m(s) and (1+rho^2)^(1/2), rounded down ==
+OK  rho_2(1)                           true=1.5707963267949      printed=1.5707     truncated=1.5707
+OK  (1+rho_2(1)^2)^1/2                 true=1.86209588911859     printed=1.8620     truncated=1.862
+OK  rho_2(1.25)                        true=1.92790329630075     printed=1.9279     truncated=1.9279
+OK  (1+rho_2(1.25)^2)^1/2              true=2.17182207371767     printed=2.1718     truncated=2.1718
+OK  rho_2(1.5)                         true=2.62205755429212     printed=2.6220     truncated=2.622
+OK  (1+rho_2(1.5)^2)^1/2               true=2.80627614785508     printed=2.8062     truncated=2.8062
+OK  rho_2(1.75)                        true=4.65437028487308     printed=4.6543     truncated=4.6543
+OK  (1+rho_2(1.75)^2)^1/2              true=4.76058428648307     printed=4.7605     truncated=4.7605
+OK  rho_2(1.9)                         true=10.67672466624       printed=10.676     truncated=10.676
+OK  (1+rho_2(1.9)^2)^1/2               true=10.7234532497092     printed=10.723     truncated=10.723
+OK  rho_3(2)                           true=2.0                  printed=2          truncated=2.0
+OK  (1+rho_3(2)^2)^1/2                 true=2.23606797749979     printed=2.2360     truncated=2.236
+OK  rho_1(0.5)                         true=1.66925368334815     printed=1.6692     truncated=1.6692
+OK  (1+rho_1(0.5)^2)^1/2               true=1.9458694353351      printed=1.9458     truncated=1.9458
+OK  rho_1(0.75)                        true=2.96306415127033     printed=2.9630     truncated=2.963
+OK  (1+rho_1(0.75)^2)^1/2              true=3.12725904979798     printed=3.1272     truncated=3.1272
+OK  rho_1(0.9)                         true=6.79701402665306     printed=6.7970     truncated=6.797
+OK  (1+rho_1(0.9)^2)^1/2               true=6.87018192470319     printed=6.8701     truncated=6.8701
+OK  rho_1(0.99)                        true=64.1021642699548     printed=64.102     truncated=64.102
+OK  (1+rho_1(0.99)^2)^1/2              true=64.1099638441036     printed=64.109     truncated=64.109
+exact checks: rho_2(1)-pi/2 = 0.0 ; rho_3(2)-2 = 0.0 ; rho_3(1)-4/pi = 0.0
+pi/2 exact: 1.57079632679  sqrt5: 2.2360679775
+
+== Constants quoted with '...' ==
+OK  (1+pi^2/4)^1/2 (Thm C, l. 116)     true=1.86209588911859     printed=1.86209...
+OK  (1+pi^2/4)^1/2 (Table caption)     true=1.86209588911859     printed=1.86209588...
+OK  (1+pi^2/4)^1/2 (A.3)               true=1.86209588911859     printed=1.8620958...
+OK  abstract: (1+pi^2/4)^1/2 > 1.8620  true=1.86209588911859     printed=1.8620     truncated=1.862
+OK  rho_2(1) (A.5)                     true=1.5707963267949      printed=1.5707...
+OK  rho_2(1.5) (A.5)                   true=2.62205755429212     printed=2.6220...
+OK  rho_2(1.8) (A.5)                   true=5.66154348760788     printed=5.6615...
+OK  2 pi (A.2)                         true=6.28318530717959     printed=6.2831...
+OK  pi^2 (A.2)                         true=9.86960440108936     printed=9.8696...
+OK  pi/2 (A.2)                         true=1.5707963267949      printed=1.5707...
+
+== Lemma 2.6 asymptotics: (m-s) rho_m(s) at m-s = 1e-12 vs 2 Gamma((m+1)/2)/(sqrt(pi) Gamma(m/2)) ==
+m=1: 0.636619772368 vs 0.636619772368   (m=1: 2/pi=0.636619772368; m=2: 1)
+m=2: 1.0 vs 1.0   (m=1: 2/pi=0.636619772368; m=2: 1)
+m=3: 1.27323954474 vs 1.27323954474   (m=1: 2/pi=0.636619772368; m=2: 1)
+
+== N_0 and c_F (Lemma 4.1(d), Prop 4.4(a), Remark 4.5): N_0(2,1)=pi^2, c_F(2,1)=2 pi ==
+N0(2,1)-pi^2 = 0.0 ; N0(2,1)/rho_2(1) - 2pi = 0.0
+N0(1,0.5): closed 5.24411510858424  polar quadrature 5.24411510858424
+N0(2,1.5): closed 7.52813711883137  polar quadrature 7.52813711883137
+N0(3,2.5): closed 10.983248999805  polar quadrature 10.983248999805
+
+== Moments of P_1 (Lemma 3.1) and kernel identity (I0) at m=1 by quadrature ==
+m=1 s=0.5: int P_1|v| = 1.66925368334815  rho_1 = 1.66925368334815
+   w=0.7 t=0.3: (I0) -2.3e-41  (I1) 1.58e-23  (I2) 1.1e-23
+   w=2.0 t=1.5: (I0) -2.3e-41  (I1) -4.5e-24  (I2) -9.01e-24
+m=1 s=0.9: int P_1|v| = 6.7967619121355  rho_1 = 6.79701402665306
+   w=0.7 t=0.3: (I0) 0.0  (I1) 2.08e-6  (I2) 1.46e-6
+   w=2.0 t=1.5: (I0) 0.0  (I1) -2.06e-6  (I2) -4.12e-6
+
+== Corollary 3.6 (m=1 contrast): Theta_1(s) > rho_1(s)? sup over (a,b) on the unit circle ==
+s=0.3: max_(a,b) int P_1|a+bu| = 1.291263463  rho_1(s) = 1.291263463
+s=0.5: max_(a,b) int P_1|a+bu| = 1.669253683  rho_1(s) = 1.669253683
+
+== Remark 6.2 and A.6: the uniform sphere ==
+g(6/5) - (5/6 + 11/72 log 11) = 2.3e-41
+g(6/5) from the integral definition minus closed form: 0.0
+OK  g(6/5)                             true=1.19967844445531     printed=1.199678...
+OK  g(6/5) >= 1.19967                  true=1.19967844445531     printed=1.19967    truncated=1.19967
+argmax g = 1.19967864025773  max g = 1.19967864025773  root of R tanh R = 1: 1.19967864025773
+OK  max g (Rem 6.2, A.6)               true=1.19967864025773     printed=1.1996786...
+OK  argmax g (A.6)                     true=1.19967864025773     printed=1.1996786...
+g(1+) = 1.0 ; g(R)->1 as R->1 (field M/2 on S).
+
+== Theorem D, Step 4 numbers ==
+far part constant sqrt2(5+4/e) = 9.152108192 < 9.16: True
+4 sqrt2 + 4 sqrt2/e + sqrt2 = 9.152108192
+total 1 + 9 + far = 19.15210819 ; 1 + 9 + 9.16 = 19.16 < 19.2
+max of d log(1/d) on (0,1/2): 0.367879 = 1/e; value 0.36787944
+layer cake (far part): int_{2d}^2 2r^-3 (tau r + M r^2/4) dr + int_2^inf 2M r^-3 dr, d=0.1, tau=M=1:
+   exact 10.40129255  bound tau/d + (M/2)log(1/d) + M/4 = 11.40129255
+near-part cap integral: int over cap of radius d about y of |y-z|^-1 = 2 pi d (sigma{|z-y|<r} = pi r^2)
+
+== Section 7 constants ==
+OK  C_1(3,1)                           true=2061.33333333333     printed=2061.33...
+c_2(3,1) = 12.0 ; 1 + 4 C_1(3,1) = 8246.333333 < 8300: True
+4^s/D < 1/4 for s<d (D=4^(d+1)): 4^(s-d-1) < 4^-1 iff s < d.  Geometric sum 1/(1-1/4)+1 = 7/3.
+Prop 8.2: eps_0<=1/40, lambda>=1/8: lambda - eps_0 >= 0.1 = 1/10;  10*c_2 = 120
+
+== Appendix A.2: Q(eps) at (m,s)=(2,1), g(tau)=(1-|tau|)_+ ==
+eps=1.0   max|F|=3.2051777 (printed 3.2052)  max N=2.9158054 (printed 2.9158)  Q=0.90971723 (printed 0.9097)
+eps=0.5   max|F|=4.3257178 (printed 4.3257)  max N=4.9630403 (printed 4.9630)  Q=1.1473334 (printed 1.1473)
+eps=0.25  max|F|=5.2088436 (printed 5.2088)  max N=7.0495518 (printed 7.0496)  Q=1.3533813 (printed 1.3534)
+eps=0.1   max|F|=5.8476824 (printed 5.8477)  max N=8.7186251 (printed 8.7186)  Q=1.490954 (printed 1.4910)
+
+FAILURES: 0

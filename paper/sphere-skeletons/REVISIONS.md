@@ -28,3 +28,27 @@ Not applied (optional): audit 1 O4, O8; audit 2 O1–O9. Build: three pdflatex p
 |---|---|---|
 | Audit 1 re-review (required) | §1.4 | "when no zero has $|r'|=1$" → "when no zero has $|r'|=1$ and $r(\infty)\ne\infty$" (Khavinson–Neumann's proof gives 3n − 3 only when deg q ≥ deg p) |
 
+## Version 2 (2026-12-08)
+Version 2 adds the results on three points from `targets/sphere-skeletons/` (`constructor_B.md`, `audit_hostile_B.md` with Fixes
+1–6, `blind_reconstruction_B.md`, `blind_reconstruction_B2.md`, `AUDIT.md`).
+- The source before this version is v1 (`main.tex` md5 7f1e0d2d97ff5b2b4bcfe9795b0962e6, copied to /tmp/ss_v2/main_v1.tex).
+- After: `main.tex` md5 b4731d9b65e4a6b82fa95e8f0de60fef and `main.pdf` md5 2e18083d472d602b970d77b0c07ca3f4, 33 pp.
+- Build: three pdflatex passes, 0 warnings, no over- or underfull boxes; the metadata is unchanged.
+- No v1 statement or proof was changed, except the sentences listed below that describe what is open. No claim was weakened.
+
+| Location | Change |
+|---|---|
+| Abstract | "one of six explicit maps" → "one of five explicit maps". New sentences for N = 3: the centre-of-mass map is conjugate to 1/w²; the critical points are located on a parameter ball; the dumbbell never occurs; a.e. configuration is Morse–Smale; the remaining question is reduced to the absence of saddle connections. The last sentence now says "almost every configuration of N ≥ 4 points". |
+| §1.1, last paragraph | One sentence on the N = 3 results, before "We do not obtain a complete description." |
+| Remark 1.3(b) | "which we can only prove conditionally" → "which we prove for N ≤ 3 (Theorems 1.8 and 1.10) and only conditionally for N ≥ 4". |
+| Figure 1, caption | Theorem 1.10 excludes the dumbbell (4); Conjecture 10.1 asserts that none of the maps (3)–(6) is realised. |
+| §1.3, after Theorem 1.9 | New Theorem 1.10 (three points), parts (a)–(c), and a paragraph on the method and the reduction. |
+| §1.4 | New paragraph on attributions for §8: Laguerre's centre of mass [Mar66, Pra04]; Proposition 8.1 known in substance through Bôcher [Boc04]; Lemma 8.3 by Möbius covariance; three or five critical points [Kid99, Prop. 4.3]; [KiN00] is about streamline topologies. Novelty "as far as we can tell" for Theorems 8.14, 8.19, 8.21 and Proposition 8.23. |
+| §1.5 | The first open question is now for N ≥ 4, with Conjecture 3.1 proved for N = 3. For Conjecture 10.1, maps (3), (5), (6) remain, and their exclusion would follow from the absence of saddle connections on an explicit connected open set. |
+| §1.6 | Section 8 added. |
+| §3, "Saddle connections" | "We do not know whether …" → "For N ≥ 4 we do not know whether …". After the proof of Corollary 3.2: for N = 3, Conjecture 3.1 and the conclusion of Corollary 3.2 hold (Theorem 8.21); "For N ≥ 4 we do not know how to prove Conjecture 3.1." |
+| New §8, "Three points" | §8.1: the centre-of-mass map, Möbius covariance (8.1), Proposition 8.1 (gradient formula), Lemma 8.2 (barrier). §8.2: Lemma 8.3 (conjugacy to 1/w²), Proposition 8.4 (the parameter ball, U_c, submersion), formula (8.5) for ν_c, Remark 8.5 (Klein model, not used), the group 𝒟 and the chamber Ch, Lemma 8.6, Remark 8.7 (walls), sectors. §8.3: Lemma 8.8 (chords, fold point, none at 0 and ∞), Lemma 8.9 (crossing) and (8.7), Figure 2, Lemma 8.10 (fold points, Σ0), Lemma 8.11 (exclusion), Lemma 8.12 (index counts), Lemma 8.13 (ridge lemma), Theorem 8.14 (Theorem A, with M counting degenerate maxima and M = 1 on Σ0: Fix 2). §8.4: Lemma 8.15 (forward invariance), Lemma 8.16 (Tube Lemma, B2's hypotheses), Corollary 8.17, Lemma 8.18 (T₀, type table, no dumbbell), Theorem 8.19. §8.5: Lemma 8.20 (passage), Theorem 8.21 (Conjecture 3.1 for N = 3; Δ_k tied to the labelled ascending separatrix: Fix 3). §8.6: statements (B), (B′), Proposition 8.22 (B ⇔ B′ ⇒ Conjecture 10.1; Conjecture 10.1 ⇔ B on Ω \ E; the converse on E not known: Fix 1), Proposition 8.23 (walls Π_C, Π_0, Π_60), Remark 8.24 (numerics, evidence only). |
+| §9 (old §8) | One sentence pointing to Remark 8.24. |
+| §10 (old §9) | First paragraph: N ≥ 4, and Conjecture 3.1 holds for N = 3. After Conjecture 10.1: the dumbbell is excluded, maps (3), (5), (6) remain; the reduction (Proposition 8.22, statement (B′)); the walls (Proposition 8.23); the evidence (Remark 8.24); what a proof by continuation would need. |
+| Bibliography | Added [Boc04], [Mar66], [Pra04]. |
+

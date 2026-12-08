@@ -1,5 +1,11 @@
 # Status — paper/sphere-skeletons
 
+Version 2: awaiting two independent paper audits.
+
+The text from here down to the section "Version 2" is the record of version 1 (final on 2026-12-07; 21 pp.; md5s in "Status"
+below), kept unchanged. Its section and theorem numbers are those of version 1. The record of version 2 is the section "Version 2"
+at the end.
+
 - Target: sphere-skeletons (P037-Q7; problem N069; ATT-nsv-allocation-maxima-graph). The target is Question 12.6 of Nazarov, Sodin
   and Volberg, *Transportation to random zeroes by the gradient flow* (Geom. Funct. Anal. 17 (2007), no. 3, 887–935;
   arXiv:math/0510654v3), §12.4 "The skeleton topology". It asks for all skeletons of the gradient flow on Ĉ of
@@ -206,3 +212,129 @@ Both scripts are single-threaded; all checks pass.
 round-2 change it asked for (r(∞) ≠ ∞ in the Khavinson–Neumann sentence), applied verbatim; main.tex md5 7f1e0d2d…, main.pdf md5 9057780d…,
 21 pp.). All required changes of both audits are applied (see `REVISIONS.md`). Kidambi's thesis (Proposition 4.3) could be checked by audit 1
 only. Marked final 2026-12-07 13:08 PT.
+
+## Version 2 (2026-12-08)
+Version 2: awaiting two independent paper audits.
+
+- Files:
+  - `main.tex` md5 b4731d9b65e4a6b82fa95e8f0de60fef;
+  - `main.pdf` md5 2e18083d472d602b970d77b0c07ca3f4;
+  - **33 pp.** The target was about 26–32 pp., so this is one page over; v1 had 21 pp.
+  - Copies of v1 are in /tmp/ss_v2/main_v1.tex and /tmp/ss_v2/main_v1.pdf (v1 md5s as in "Status" above).
+- Build: three pdflatex passes in /tmp/ss_v2/build. There are no warnings, no undefined references and no over- or underfull
+  boxes, and there are no auxiliary files in the paper folder.
+- Author-line check:
+  - the source has `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`;
+  - `pdfinfo main.pdf` reports Author "Curated by Paata Ivanisvili", with Creator and Producer empty;
+  - there is no affiliation, address or e-mail;
+  - the only mention of companies or software agents is the required last line before the bibliography, unchanged from v1.
+- What is new. Version 2 adds §8, "Three points", and Theorem 1.10 in the introduction, which summarises it:
+  - (a) for N = 3, one local maximum gives the figure-eight; the dumbbell is never a skeleton; 𝒯₃ ⊆ {(1), (2), (3), (5), (6)};
+  - (b) almost every configuration of three points is Morse–Smale, and Conjecture 3.1 holds for N = 3;
+  - (c) if no configuration of three points with two maxima, three distinct mutual distances and not on a great circle has a
+    saddle connection, then Conjecture 10.1 holds.
+- What stays open. The answer is still **partial**:
+  - Conjecture 10.1 (= Conjecture C, the old Conjecture 9.1) is open; the paper never writes "B ⇔ C";
+  - almost-every Morse–Smale for N ≥ 4 is open (Conjecture 3.1 for N ≥ 4; Corollary 3.2 is still conditional there);
+  - 𝒯_N for N ≥ 4 is open.
+- Sources. All in `targets/sphere-skeletons/`:
+  - `AUDIT.md`: the coordinator's verdict VERIFIED for the N = 3 package, with Conjecture C open;
+  - `constructor_B.md`;
+  - `audit_hostile_B.md`, whose Fixes 1–6 are applied;
+  - `blind_reconstruction_B.md`;
+  - `blind_reconstruction_B2.md`, for Lemmas C, FI, L1 (the Tube Lemma), L2, L3 (T₀ and the dumbbell), L4 Steps 1–5, and
+    Lemmas A, O, H.
+- Numbering from `constructor_B.md` to the paper:
+  - Proposition 1 → Proposition 8.1;
+  - Barrier Lemma 5.1 → Lemma 8.2;
+  - Proposition 2 → Lemma 8.3;
+  - Proposition 2′ and the moduli space H³ → Proposition 8.4 and Remark 8.5;
+  - the group D_{3h}, its walls and the chamber Ch0 → the group 𝒟, the chamber Ch, Lemma 8.6 and Remark 8.7;
+  - Lemma 4.1 → Lemma 8.8;
+  - Corollary 5.2 → Lemma 8.9 and (8.7);
+  - Key Lemma 4.2 and Σ0 → Lemma 8.10;
+  - Lemma 6.1 → Lemma 8.11;
+  - Lemma 6.2 → Lemma 8.12;
+  - Theorem A → Theorem 8.14 (with Fix 2 and the new Lemma 8.13);
+  - B2 Lemma FI → Lemma 8.15;
+  - the Tube Lemma, in B2's form → Lemma 8.16;
+  - Corollary 8.2 → Corollary 8.17;
+  - B2 Lemma L3 (T₀ and the dumbbell) → Lemma 8.18;
+  - Theorem 8.3 → Theorem 8.19;
+  - B2 Lemma H → Lemma 8.20;
+  - Theorem P3 → Theorem 8.21 (with Fix 3);
+  - Statement B, B′ and the reduction → (B), (B′) and Proposition 8.22 (with Fix 1);
+  - Proposition 10.1 → Proposition 8.23;
+  - the numerics of §11 → Remark 8.24.
+  - The old §8 and §9 become §9 and §10: Conjecture 9.1, Remark 9.2 and Questions 9.3, 9.4 become 10.1, 10.2, 10.3 and 10.4.
+- Orientation. The paper uses the chamber Ch = {c₃ > 0, c₂ > 0, √3c₁ − c₂ > 0}, as `constructor_B.md` does: C₀ is crossed from
+  outside to inside, and T₀ lies in the unit disc. B2's chamber K = τ₀(Ch) is not used.
+- Literature. The tags follow `audit_hostile_B.md` §4 and Fix 6:
+  - Proposition 8.1 is known in substance (Laguerre's centre of mass [Mar66 §13, Pra04 Thm 1.1.6]; Bôcher [Boc04, Theorems I
+    and II]); the paper says the formula was not found stated;
+  - Lemma 8.3 is a direct consequence of Möbius covariance;
+  - the count of three or five critical points is [Kid99, Proposition 4.3];
+  - [KiN00] classifies streamline topologies, not skeletons;
+  - "new as far as we can tell": Theorem 8.14, Theorem 8.19, Theorem 8.21 and Proposition 8.23.
+  - The three new references were not re-read for v2:
+    - [Boc04], Proc. Amer. Acad. Arts Sci. 40 (1904), no. 11, 469–484;
+    - [Mar66], 2nd ed., Math. Surveys 3, AMS, 1966;
+    - [Pra04], Algorithms Comput. Math. 11, Springer, 2004.
+    The section and theorem numbers come from `audit_hostile_B.md` §4, and the volume and page data from the drafting notes.
+    The paper audits should check them.
+- Claims weakened: none.
+  - The v1 statements and proofs are unchanged, except for sentences that only describe what is open: the abstract, §1.1,
+    Remark 1.3(b), the caption of Figure 1, §1.5, §3 and §10. In these, "we do not know whether a.e. configuration is
+    Morse–Smale" is now said for N ≥ 4, and the N = 3 results are added.
+  - The abstract now says that every realised skeleton for N = 3 is one of five maps; this is a consequence of Theorem 1.10(a).
+- Numerics. Remark 8.24 quotes the computations of constructor_B §11, audit_hostile_B §3, blind B and blind B2 §7. They are
+  evidence only and were not re-run for the paper.
+  - A scratch script in /tmp (not in the repository) re-checked the formulas: Proposition 8.1, the identity of Proposition
+    8.4(b), Lemma 8.9, the chord criterion with ν, and Lemma 8.10.
+  - No `code/` file was added for v2.
+
+### Version 2: statements beyond the verified lists (each needs a check by the paper audits)
+1. Lemma 8.13 (ridge lemma): an isolated critical point with Hessian eigenvalues 0 and −κ < 0 that is a local maximum has
+   index 1. Theorem 8.14(b) uses it to show that the degenerate point on Σ0 is not a maximum, so M = 1 on Σ0 (Fix 2). The index
+   0 itself comes from Lemma 8.12.
+2. Proposition 8.1. The proof is new: rotate to x = −e₃ and compute in the chart. The constructor used a different computation;
+   Bôcher's route is only cited.
+3. Lemma 8.3. It is proved only from the Möbius covariance (8.1) of the centre of mass. The constructor used multipliers
+   (Lemma 3.1).
+4. Proposition 8.4. The proof is new:
+   - the parameter c(μ) comes from M*M, with Q(w) = X₀(1 + |w|²)(1 − c·w);
+   - the identity |μξ − μη|² = μ^#(ξ)μ^#(η)|ξ − η|² and the formula for U_c;
+   - the bijection Conf₃/SO(3) → B³ by polar decomposition;
+   - the submersion property via the section c ↦ H_c^{1/2}(Z);
+   - formula (8.5) for ν_c.
+5. Formula (8.6), X_c(ξ) = (3/2)(F_ξ(h₀ξ) − F_ξ(c)), and the proofs derived from it:
+   - of Lemma 8.8 (the chord criterion, ν = kλ/(1 − λ), the fold point, and no fold point for w ∈ {0, ∞});
+   - of Lemma 8.9 (the exact normal component on mirror circles), which replaces the cap/barrier route of Corollary 5.2.
+6. The proof of Lemma 8.2 (barrier): n·P_x(y) ≥ κ(1 − x·y).
+7. Lemma 8.6 (the conjugate of a symmetry fixing c is an isometry), and Remark 8.7 in both directions: the walls are exactly
+   great-circle or isosceles configurations, and the vertical axis is the equilateral ones.
+8. Lemma 8.11 (exclusion), proved by convexity of half-spaces instead of the constructor's barrier argument.
+9. Lemma 8.12, as written: Poincaré–Hopf for −Y_c on enlarged down-sets D′, including points of Z in the interior (Fix 5).
+10. Theorem 8.14 as written:
+    - (i) local constancy of the region counts on the convex chamber;
+    - (ii) the reference values from the dipole on the axis;
+    - (iii) Fix 2 via Remark 5.6(a), moving c along the chord past the fold, and Lemma 8.13;
+    - (iv) connectedness of Ω via the open set D₂ with interval fibres.
+11. Lemma 8.18(b): the type table derived from Theorem 1.4(d) and the proof of Theorem 1.8(c), including the distinction between
+    maps (5) and (6) through the basin of ω².
+12. Theorem 8.21 restructured. Step 3 shows directly that int E is open and closed in Ω; Step 4 anchors it at the dipole; then
+    E is null and Conjecture 3.1 for N = 3 is deduced. Fix 3 is applied: Δ_k is tied to the labelled ascending separatrix
+    σ_{j(k)} through Lemma 8.20. B2's gap at the null set Σ0 does not arise, because Ω ∩ Σ0 = ∅.
+13. Proposition 8.22:
+    - the proof that B′ ⇒ B, by the anchor at the dipole's saddle on the ray at 60°;
+    - the equivalence of Conjecture C with B on Ω \ E;
+    - the remark that C is not known to imply B (Fix 1).
+14. Proposition 8.23 rewritten in the orientation of Ch:
+    - the preliminary paragraph on points of the closure of Ω with nondegenerate critical points;
+    - the transfer of endpoints from nearby parameters;
+    - (b), the alternation argument on R̂ \ {1};
+    - (c), the order m′, s′, m₀ on the ray at 60°.
+    The closing paragraph on where a non-theta open set could approach ∂Ω is also beyond the lists.
+15. Theorem 1.10(c), phrased through configurations with three distinct mutual distances that are not on a great circle (via
+    Remark 8.7).
+16. Remark 8.24: the counts were compiled from the four sources and were not re-run.

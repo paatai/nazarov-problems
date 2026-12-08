@@ -1,0 +1,65 @@
+[CS07] doi=10.1080/03605300600987306
+   authors: Luis Caffarelli; Luis Silvestre
+   title: ['An Extension Problem Related to the Fractional Laplacian']
+   container: ['Communications in Partial Differential Equations'] | series/vol: 32 | issue: 8 | pages: 1245-1260 | year: [2007, 8, 8]
+[EN18] doi=10.1007/978-3-319-59078-3_12
+   authors: Vladimir Eiderman; Fedor Nazarov
+   title: ['On the Maximum Principle for the Riesz Transform']
+   container: ['Operator Theory: Advances and Applications', '50 Years with Hardy Spaces'] | series/vol: None | issue: None | pages: 257-266 | year: [2018]
+   ISBN: ['9783319590776', '9783319590783']
+[ENV14] doi=10.1007/s11854-014-0001-1
+   authors: Vladimir Eiderman; Fedor Nazarov; Alexander Volberg
+   title: ['The s-Riesz transform of an s-dimensional measure in ℝ2 is unbounded for 1 &lt; s &lt; 2']
+   container: ["Journal d'Analyse Mathématique"] | series/vol: 122 | issue: 1 | pages: 1-23 | year: [2014, 4]
+[Far00] doi=10.2140/pjm.2000.196.317
+   authors: Hany M. Farag
+   title: ['Curvatures of the Melnikov type, Hausdorff dimension, rectifiability, and singular integrals on R<sup>n</sup>']
+   container: ['Pacific Journal of Mathematics'] | series/vol: 196 | issue: 2 | pages: 317-339 | year: [2000, 12, 1]
+[Jay17] doi=10.4171/OWR/2017/34
+   authors: Michael Christ; Detlef Müller; Christoph Thiele
+   title: ['Real Analysis, Harmonic Analysis, and Applications']
+   container: ['Oberwolfach Reports'] | series/vol: 14 | issue: 3 | pages: 2101-2164 | year: [2018, 7, 4]
+[JN18] doi=10.1007/s11854-018-0047-6
+   authors: Benjamin Jaye; Fedor Nazarov
+   title: ['Reflectionless measures for Calderón-Zygmund operators I: general theory']
+   container: ["Journal d'Analyse Mathématique"] | series/vol: 135 | issue: 2 | pages: 599-638 | year: [2018, 6]
+[JNV13] doi=10.1090/S1061-0022-2013-01272-6
+   authors: B. Jaye; F. Nazarov; A. Volberg
+   title: ['The fractional Riesz transform and an exponential potential']
+   container: ['St. Petersburg Mathematical Journal'] | series/vol: 24 | issue: 6 | pages: 903-938 | year: [2013, 9, 23]
+[Mel95] doi=10.1070/SM1995v186n06ABEH000045
+   authors: M S Mel'nikov
+   title: ['Analytic capacity: discrete approach and curvature of measure']
+   container: ['Sbornik: Mathematics'] | series/vol: 186 | issue: 6 | pages: 827-846 | year: [1995, 6, 30]
+[MV95] doi=10.1155/S1073792895000249
+   authors: Mark Melnikov; Joan Verdera
+   title: []
+   container: ['International Mathematics Research Notices'] | series/vol: 1995 | issue: 7 | pages: 325 | year: [1995]
+[NToV14] doi=10.1007/s11511-014-0120-7
+   authors: Fedor Nazarov; Alexander Volberg; Xavier Tolsa
+   title: ['On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension 1']
+   container: ['Acta Mathematica'] | series/vol: 213 | issue: 2 | pages: 237-321 | year: [2014]
+[NTV98] doi=10.1155/S1073792898000312
+   authors: F. Nazarov; S. Treil; A. Volberg
+   title: []
+   container: ['International Mathematics Research Notices'] | series/vol: 1998 | issue: 9 | pages: 463 | year: [1998]
+[NTV03] doi=10.1007/BF02392690
+   authors: F. Nazarov; S. Treil; A. Volberg
+   title: ['The Tb-theorem on non-homogeneous spaces']
+   container: ['Acta Mathematica'] | series/vol: 190 | issue: 2 | pages: 151-239 | year: [2003]
+[PT15] doi=10.5186/aasfm.2015.4055
+   authors: Laura Prat; Xavier Tolsa
+   title: ['Non-existence of reflectionless measures for the s-Riesz transform when 0 &lt; s &lt; 1']
+   container: ['Annales Academiae Scientiarum Fennicae Mathematica'] | series/vol: 40 | issue: None | pages: 957-968 | year: [2015]
+[Tol26] doi=10.1137/25M1804054
+   authors: Xavier Tolsa
+   title: ['Interactions between Quantitative Rectifiability, Singular Integrals, and Boundary Value Problems for Harmonic Functions']
+   container: ['Proceedings of the International Congress of Mathematicians 2026 - Volume 2: Plenary Lectures'] | series/vol: None | issue: None | pages: 313-340 | year: [2026, 7]
+[VE13] doi=10.1070/RM2013v068n06ABEH004868
+   authors: A L Volberg; V Ya Èiderman
+   title: ['Non-homogeneous harmonic analysis: 16 years of development']
+   container: ['Russian Mathematical Surveys'] | series/vol: 68 | issue: 6 | pages: 973-1026 | year: [2013, 12, 31]
+[Vih96] doi=10.1090/S0002-9939-96-03522-8
+   authors: Merja Vihtilä
+   title: ['The boundedness of Riesz 𝑠-transforms of measures in ℝⁿ']
+   container: ['Proceedings of the American Mathematical Society'] | series/vol: 124 | issue: 12 | pages: 3797-3804 | year: [1996, 12]
