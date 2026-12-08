@@ -21,6 +21,8 @@
   evidence only. The companion paper `paper/large-spaces/main.tex` is cited as [CP], and its conventions are reused (quotation
   by part and line of `coe.tex`; preamble; bibliography entries [Ba2], [Bg], [dLKK], [Ki2], [Na] and [Ve], copied verbatim).
 - md5 (revision 1): `main.tex` 35372423875ff14f355fbd6e0308062b (679 lines); `main.pdf` 8abef5bca30b4ecd47936b904e8122f9.
+- md5 (revision 2, cosmetic: a paragraph break restored in the proof of Proposition 1.7; "gives" → "would give" twice in Remark 4.11):
+  `main.tex` df07c301bc917646a219f4cb878d718e; `main.pdf` 7eb603f0c08e91eb52ebacb10092415d.
   The audited version 0 was `main.tex` 27a3b64ef478e2bf1ef8c52288ccc326 (680 lines) and `main.pdf`
   4edc9258bd2255a510e5d24b8c6a179f. The changes are listed fix by fix in `REVISIONS.md`.
 
@@ -153,5 +155,10 @@ audit 2); only Appendix A refers to it.
 - Optional items declined because they change content: O1, O3, O5 and O6 of audit 2. The reasons are in `REVISIONS.md`.
 
 ## Status
-**Awaiting confirmation of revision 1 by both paper auditors** (revision 1 written 2026-12-08 02:36 UTC by the system clock; draft
+- Re-reviews of revision 1: audit 1 PASS (cosmetic note: a blank line lost in the proof of Proposition 1.7); audit 2 PASS (optional polish
+  "gives" → "would give" in Remark 4.11).
+- Revision 2 (cosmetic only; no mathematical text changed) applies these two points.
+- **Awaiting confirmation of revision 2 by both paper auditors.**
+
+(History) **Awaiting confirmation of revision 1 by both paper auditors** (revision 1 written 2026-12-08 02:36 UTC by the system clock; draft
 written 02:00 UTC; no git operations performed). The paper is not final.

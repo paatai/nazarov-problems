@@ -58,3 +58,12 @@ These add or change content, so they are declined as instructed.
 | 2-O3 | It would replace the proof in Remark 2.3. |
 | 2-O5 | It would add a formula to Remark 6.2. |
 | 2-O6 | It would add a new mathematical claim (equality in the weighted infimum). |
+
+## Revision 2 (cosmetic, after both re-reviews of revision 1 passed)
+
+| Point | Location | Change |
+|---|---|---|
+| Audit 1 re-review note | Proof of Proposition 1.7 | blank line restored between parts (a) and (b) (paragraph break; no text change) |
+| Audit 2 re-review optional polish | Remark 4.11 | "gives" → "would give" (twice), for the unverified constants 77.47 and 121.7β^{−4} |
+
+`main.tex` md5 df07c301bc917646a219f4cb878d718e; `main.pdf` md5 7eb603f0c08e91eb52ebacb10092415d (15 pp.; clean build).
