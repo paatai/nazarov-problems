@@ -9,8 +9,8 @@ This report summarizes a 72-hour research hunt (December 6–8, 2026) for still-
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 43 (citations in the README).
 - **Solved in this repository:** 37 (29 answered positively or constructively, 8 disproved).
-- **Partially solved in this repository:** 40 (the question itself remains open).
-- **Open, with no verified result of this project:** 117 (57 still open in the literature, 25 partially solved by others, 35 of unclear status).
+- **Partially solved in this repository:** 42 (the question itself remains open).
+- **Open, with no verified result of this project:** 115 (55 still open in the literature, 25 partially solved by others, 35 of unclear status).
 - **Papers:** 66 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
@@ -21,8 +21,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 43 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
 | SOLVED IN THIS REPO | 37 | answered by this project (29 solved, 8 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="56" height="56" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 40 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="56" height="56" alt="partial"> |
-| OPEN — literature status STILL OPEN | 57 | no verified result of this project | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
+| PARTIALLY SOLVED IN THIS REPO | 42 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="56" height="56" alt="partial"> |
+| OPEN — literature status STILL OPEN | 55 | no verified result of this project | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 25 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 | OPEN — literature status UNCLEAR | 35 | no verified result of this project | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 | **Total** | **237** | | |
@@ -73,6 +73,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N131 | partial | Sharp exponent in the Amrein–Berthier–Nazarov uncertainty principle | partial: sharp exponent π when one set is an interval (corollary of Tikhonov–Yuditskii 2020); the π/2 conjecture fails for intervals (essentially known: Reznikov 2010) | [On the exponent in the Amrein–Berthier–Nazarov uncertainty inequality](paper/abn-constant/main.pdf) |
 | N132 | partial | Quantitative Zygmund theorem for a union of two spectra | partial: the weak and strong forms are equivalent; a bound depending only on μ(E) for Λ2 ⊂ Λ1 + r uniformly in r (fixed r was known) and for finitely many translates of one Zygmund set, for anchored unions including any two lacunary sequences, and, for every … | [On Nazarov's question about unions of two Zygmund spectra](paper/zygmund-union/main.pdf) |
 | N133 | partial | Exponent 1 in the quantitative Zygmund theorem for finite unions of arcs and bounded spectra | partial: the optimal exponent beta* in the quantitative Zygmund theorem still lies in [1, 2], but the exponent 1 (up to a logarithm) is proved for natural classes. A one-step bound depending on the finest scale of E (using the periodic estimate inside the … | [On the optimal exponent in Nazarov's quantitative Zygmund theorem](paper/zygmund-exponent/main.pdf) (in preparation) |
+| N134 | partial | Semi-one-sided uniqueness: removing the logarithm in special cases | partial: the question (can the factor log(ab) in the exponent of Nazarov's semi-one-sided uniqueness theorem be removed?) remains open, but: any admissible constant must exceed pi (Gaussian example); the logarithm is not needed when the far part of the … | — |
 | N135 | solved | Lebesgue constants of polygonal Fourier sums with an irrational slope | answer YES: for the triangle W_α with α of irrationality exponent 2 (e.g. the golden ratio), L_λ(W_α)/log²λ → 8/π³ (the irrational side counts twice); equivalently lim I_λ(α)/log²λ = 2/π³, and for irrational α this limit exists iff the exponent is 2; polygons … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N136 | solved | Almost-sure liminf and limsup of I_λ(α)/log²λ coincide | answer YES: ω = Ω = 2/π³; indeed for every irrational α of irrationality exponent 2 (almost every α, e.g. the golden ratio) lim I_λ(α)/log²λ = 2/π³, and for irrational α the limit exists iff the exponent is 2; paper final | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N137 | solved | Discrete versus continuous Lebesgue constants for convex domains | answer NO: there are no absolute constants. For the axis-parallel ellipses E_{a,b} = {x²/a² + y²/b² ≤ 1} the limits of λ^{−1/2}L_λ and λ^{−1/2}L̃_λ exist (an exact random-phase formula), and max{1, 0.0864 log(a/2b)} ≤ lim L_λ/L̃_λ ≤ 3.12 + 0.434 log⁺(a/2b), … | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) |
@@ -83,6 +84,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N146 | partial | Level sets of logarithmic potentials and the ideal bound \|E\|^c | the ideal bound fails even up to constants (κ(c)=0); the exponent c+ε version remains open | [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf) |
 | N147 | partial | Capacity of sublevel sets of logarithmic potentials in the disc | partial (modest): the question is made precise (open form: for logarithmic potentials of mass at most 1 that are nonpositive on the disc, and delta bounded below, is cap{u <= -c delta} >= (cap E)^(c+epsilon) once cap E is small?); relative to the disc (Green … | [Capacity of sublevel sets of logarithmic potentials in the disc: an exact Green-capacity bound and Möbius obstructions](paper/disc-capacity/main.pdf) |
 | N152 | solved | Respectable matrix functions have empty interior in L^p | answer NO: weird matrix functions are dense in L^p(M_{m,n}) for every 2 ≤ p < ∞ and m, n ≥ 2 (a Möbius-concentrated copy of a weird function added to any Φ stays weird), so the respectable set has empty interior and diag(z̄, 0) is not an interior point; BNP's … | [Weird matrix functions are dense in L^p: on a question of Baratchart, Nazarov and Peller](paper/respectable-interior/main.pdf) |
+| N161 | partial | Sparse spectra excluded for functions supported on sets of finite measure | partial: the question (is there a nonzero function supported on a set of finite measure whose spectrum has uniform density zero?) remains open, but the natural sparse spectra are excluded in part. No indicator function of a set of finite positive measure has … | — |
 | N162 | partial | Polynomial Lebesgue constants of Leja points on circles and discs | partial: the Andrievskii–Nazarov ratio transforms under Möbius maps with a one-signed factor, so putting the pole at the antipode maps a circle to a line without loss and the real Key Lemma applies; hence the Lebesgue constants of tau-Leja sequences grow … | [Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer](paper/leja-complex/main.pdf) |
 | N163 | solved | Schwartz-convergent Fourier interpolation for supercritical pairs | verified (passed hostile audit and blind reconstruction; blind at level 2) — answer YES: for every supercritical pair (Λ, M) there are functions a_λ, b_μ in the Schwartz class, independent of s, such that f = Σ f(λ)a_λ + Σ f̂(μ)b_μ converges absolutely in 𝒮 … | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) |
 | N165 | partial | Lower bounds for gradient growth in the critical SQG equation | partial: the first lower bound beyond the trivial one: for an explicit datum of size M the gradient starts to grow at the exact rate M/8 - 4/3, so G(M) > 1 for M > 32/3 (on the torus and on the plane); for M below 0.0608 nothing grows (known in substance); … | [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) |
@@ -113,9 +115,9 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-57 problems are still open in the literature as of December 2026 and have no verified result here; 25 are partially solved by others; 35 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+55 problems are still open in the literature as of December 2026 and have no verified result here; 25 are partially solved by others; 35 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
-- **Still open:** N010, N027, N029, N038, N041, N045, N050, N051, N053, N054, N055, N056, N059, N060, N062, N073, N081, N082, N086, N088, N089, N091, N099, N108, N109, N110, N112, N113, N114, N115, N116, N118, N122, N123, N127, N130, N134, N139, N151, N155, N156, N160, N161, N164, N169, N174, N183, N187, N189, N190, N191, N205, N210, N213, N215, N219, N230
+- **Still open:** N010, N027, N029, N038, N041, N045, N050, N051, N053, N054, N055, N056, N059, N060, N062, N073, N081, N082, N086, N088, N089, N091, N099, N108, N109, N110, N112, N113, N114, N115, N116, N118, N122, N123, N127, N130, N139, N151, N155, N156, N160, N164, N169, N174, N183, N187, N189, N190, N191, N205, N210, N213, N215, N219, N230
 - **Partially solved:** N017, N023, N026, N037, N049, N052, N063, N093, N094, N095, N100, N128, N157, N159, N186, N188, N193, N196, N197, N200, N201, N203, N207, N214, N225
 - **Unclear:** N002, N012, N013, N015, N016, N019, N020, N021, N028, N040, N044, N046, N058, N079, N084, N092, N097, N098, N101, N106, N143, N144, N145, N148, N149, N150, N153, N158, N177, N194, N199, N202, N206, N212, N227
 
@@ -123,10 +125,8 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 These targets were attacked (a locked note and at least one constructor pass) without a verified answer. The attack records, including refuted claims and the smallest missing lemmas, are in `targets/<slug>/` (`NOTE.md`, `constructor_*.md`, `AUDIT.md`). In addition, many verified results are partial: the open part of each is stated in its paper and in the table above.
 
-- `targets/density-zero-spectrum/` — N161: Spectrum of uniform density zero for a function supported on a set of finite measure
 - `targets/salem-lp/` — N232: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
 - `targets/saw-maximal-paths/` — N210: Exponentially many maximal self-avoiding paths (non-directed case)
-- `targets/semi-one-sided/` — N134: Semi-one-sided uniqueness without the logarithmic factor
 - `targets/triangle-dissection/` — N230: Dividing an equilateral triangle into n congruent (possibly disconnected) polygons
 
 ## 5. Papers
