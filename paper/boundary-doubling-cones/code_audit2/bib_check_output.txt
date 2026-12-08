@@ -1,0 +1,107 @@
+DOI 10.1002/(SICI)1097-0312(199710)50:10<935::AID-CPA1>3.0.CO;2-H
+  authors: Adolfsson, Escauriaza
+  title: C1,? domains and unique continuation at the boundary
+  container: Communications on Pure and Applied Mathematics
+  volume 50 issue 10 page 935-969 article None
+  issued [[1997, 10]] published-print [[1997, 10]]
+DOI 10.4171/RMI/182
+  authors: Adolfsson, Escauriaza, Kenig
+  title: Convex domains and unique continuation at the boundary
+  container: Revista Matemática Iberoamericana
+  volume 11 issue 3 page 513-525 article None
+  issued [[1995, 12, 31]] published-print [[1995, 12, 31]]
+DOI 10.1515/9781400830114
+  authors: Astala, Iwaniec, Martin
+  title: Elliptic Partial Differential Equations and Quasiconformal Mappings in the Plane (PMS-48)
+  container: 
+  volume None issue None page None article None
+  issued [[2008, 12, 31]] published-print [[2008, 12, 31]]
+DOI 10.1017/S0308210511001314
+  authors: Felli, Ferrero
+  title: Almgren-type monotonicity methods for the classification of behaviour at corners of solutions to semilinear elliptic equations
+  container: Proceedings of the Royal Society of Edinburgh: Section A Mathematics
+  volume 143 issue 5 page 957-1019 article None
+  issued [[2013, 9, 25]] published-print [[2013, 10]]
+DOI 10.1007/978-3-642-61798-0
+  authors: Gilbarg, Trudinger
+  title: Elliptic Partial Differential Equations of Second Order
+  container: Classics in Mathematics
+  volume None issue None page None article None
+  issued [[2001]] published-print [[2001]]
+DOI 10.4171/RMI/1513
+  authors: Kriventsov, Li
+  title: Asymptotic expansions for harmonic functions at conical boundary points
+  container: Revista Matemática Iberoamericana
+  volume 41 issue 3 page 837-866 article None
+  issued [[2024, 12, 17]] published-print [[2024, 12, 17]]
+DOI 10.1090/S0002-9939-98-04065-9
+  authors: Kukavica, Nyström
+  title: Unique continuation on the boundary for Dini domains
+  container: Proceedings of the American Mathematical Society
+  volume 126 issue 2 page 441-446 article None
+  issued [[1998, 2]] published-print None
+DOI 10.1090/tran/9418
+  authors: Kenig, Zhao
+  title: A note on the critical set of harmonic functions near the boundary
+  container: Transactions of the American Mathematical Society
+  volume 378 issue 5 page 3721-3754 article None
+  issued [[2025, 3, 4]] published-print None
+DOI 10.1007/s00039-021-00581-5
+  authors: Logunov, Malinnikova, Nadirashvili, Nazarov
+  title: The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions
+  container: Geometric and Functional Analysis
+  volume 31 issue 5 page 1219-1244 article None
+  issued [[2021, 10]] published-print [[2021, 10]]
+DOI 10.1007/978-3-662-02770-7
+  authors: Pommerenke
+  title: Boundary Behaviour of Conformal Maps
+  container: Grundlehren der mathematischen Wissenschaften
+  volume None issue None page None article None
+  issued [[1992]] published-print [[1992]]
+DOI 10.1112/blms.70356
+  authors: Vita
+  title: Boundary unique continuation in planar domains by conformal mapping
+  container: Bulletin of the London Mathematical Society
+  volume 58 issue 5 page None article e70356
+  issued [[2026, 4, 17]] published-print [[2026, 5]]
+DOI 10.1016/j.aim.2026.111150
+  authors: Zhu, Zhuge
+  title: Nodal sets of Dirichlet eigenfunctions in quasiconvex Lipschitz domains
+  container: Advances in Mathematics
+  volume 502 issue None page 111150 article 111150
+  issued [[2026, 10]] published-print [[2026, 10]]
+arXiv 2303.02046v1
+  authors: Jiuyi Zhu, Jinping Zhuge
+  title: Nodal sets of Dirichlet eigenfunctions in quasiconvex Lipschitz domains
+  journal_ref: None
+  doi: None
+arXiv 2402.08881v1
+  authors: Carlos Kenig, Zihui Zhao
+  title: A note on the critical set of harmonic functions near the boundary
+  journal_ref: None
+  doi: None
+arXiv 2104.09012v1
+  authors: A. Logunov, E. Malinnikova, N. Nadirashvili, F. Nazarov
+  title: The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions
+  journal_ref: None
+  doi: None
+arXiv 1107.4518v1
+  authors: Veronica Felli, Alberto Ferrero
+  title: Almgren-type monotonicity methods for the classification of behavior at corners of solutions to semilinear elliptic equations
+  journal_ref: None
+  doi: None
+arXiv 2403.00279v1
+  authors: Yingying Cai, Jinping Zhuge
+  title: The sharp estimate of nodal sets for Dirichlet Laplace eigenfunctions in polytopes
+  journal_ref: None
+  doi: None
+arXiv 2307.10517v1
+  authors: Dennis Kriventsov, Zongyuan Li
+  title: Asymptotic expansions for harmonic functions at conical boundary points
+  journal_ref: None
+  doi: None
+arXiv 2405.04388v4
+  authors: Stefano Vita
+  title: Boundary unique continuation in planar domains by conformal mapping
+  journal_ref: Bull. Lond. Math. Soc. 58-5 (2026), 1-13
+  doi: 10.1112/blms.70356
