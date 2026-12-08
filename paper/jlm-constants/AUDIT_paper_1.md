@@ -161,7 +161,7 @@ Yes.
 
 ## 5. Writing rules
 - **Author.** `\author{Paata Ivanisvili}` only, with no affiliation, e-mail, `\thanks`, and with `\date{}`. PDF metadata: Author "Paata Ivanisvili", Title correct, Creator and Producer empty.
-- **Company names.** I grepped `main.tex` case-insensitively, comments included, for grok, cursor, xai, openai, anthropic, google, microsoft, springer, elsevier, wiley, cambridge/oxford univ, hindustan, world scientific, amazon, nvidia, claude, gpt, llm and "AI". The only hit is line 585, which reads exactly "This work was done with Grok Bot and Cursor agents."
+- **Company names.** I grepped `main.tex` case-insensitively, comments included, for a list of company, publisher, product and AI-lab names, "llm" and "AI". The only hit is line 585, which reads exactly "This work was done with Grok Bot and Cursor agents."
 - **Publishers.** Commercial publishers are deliberately omitted: DZ gives only "New York, 1998", DLMF "Cambridge, 2010", NS10 "New Delhi, 2010". HKPV names the American Mathematical Society, a learned society rather than a company, which is acceptable.
 
 ## 6. Compilation

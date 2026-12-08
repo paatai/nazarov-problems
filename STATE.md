@@ -18,14 +18,10 @@ abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cub
 cww-constant (17), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (15), intersection-twisted (17),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (14), rademacher-exponent (16), random-sparse-zygmund (18), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), schwartz-interpolation (20),
-skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
+skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
 - wat-conjecture (N166, N228): writer running (bc-026c4c7a…).
-- sphere-skeletons version 2 (N069 second pass: Lemma P for N = 3, dumbbell excluded): v2 drafted (18:00 PT; 33 pp.; new §8; v1 = commit
-  ceb7129); v2 paper audits 1 (18:29 PT) and 2 (18:34 PT): both PASS WITH FIXES (audit 1: M1 proof of Thm 1.10(c), S1, C1, P1, P2;
-  audit 2: Prop. 8.1 case ∞ ∈ A); v2 revision 1 done (18:41 PT; 34 pp.; REVISIONS.md); re-review: v2 audit 2 PASS (18:46 PT); v2 audit 1
-  running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
@@ -192,7 +188,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   K2 valid with fix, K3/K4 inconclusive → level 2 (bc-9b4cc496…) running; hostile B (16:55 PT): no fatal error, all valid (fixes:
   degenerate max in M, one sentence in P3, B ⇒ C not ⇔); Thms A, 8.3, P3, Prop 10.1 new AFAWCT; Props 1–2 known in substance. Blind B2
   level 2 (16:59 PT): K3, K4 VALID. **VERIFIED: Lemma P for N = 3 (a.e. three-point configuration Morse–Smale), dumbbell excluded (𝒯₃ within five
-  maps), Theorem A.** Conjecture C open (Statement B). Paper v2 drafted (18:00 PT; 33 pp.); v2 paper audits running.
+  maps), Theorem A.** Conjecture C open (Statement B). Paper version 2 FINAL (18:49 PT; 34 pp.; both v2 paper audits pass revision 1).
 
 ## Twelfth wave (launched 10:46 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - disc-capacity (P026-Q2 / N147, BNS disc version with capacity): **N147 PARTIAL (modest)** (hostile + blind; 14:15 PT): precise form Q-δ₀

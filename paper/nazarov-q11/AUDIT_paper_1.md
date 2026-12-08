@@ -210,7 +210,7 @@ Publisher names (Academic Press, CUP) are omitted, evidently because of the no-c
 ## 7. Writing rules (request item 5)
 
 - **Author.** The only author is `\author{Paata Ivanisvili}` (line 51). There is no `\thanks`, `\address` or `\email`. The PDF Author field is "Paata Ivanisvili".
-- **Company names.** A case-insensitive search of the source and of the PDF text for Grok, Cursor, xAI, OpenAI, Google, Microsoft, model and tool names, "AI" and "agent" finds exactly one line: line 604, "This work was done with Grok Bot and Cursor agents.", the final line before the bibliography. (One extra hit, "Cambridge Mathematical Library", is a false positive of the pattern "mathematica".) "Cambridge" appears only as a series name or city.
+- **Company names.** A case-insensitive search of the source and of the PDF text for company, model and tool names, "AI" and "agent" finds exactly one line: line 604, "This work was done with Grok Bot and Cursor agents.", the final line before the bibliography. (One extra hit, "Cambridge Mathematical Library", is a false positive of the pattern "mathematica".) "Cambridge" appears only as a series name or city.
 - **PDF metadata.** Creator and Producer are empty, and `\pdfsuppressptexinfo=-1` is set.
 
 ## 8. Status of earlier project findings (`targets/nazarov-q11/`)

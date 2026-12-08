@@ -187,7 +187,7 @@ All eight are correct and all are cited:
 
 ## 5. Writing rules
 - The author is "Paata Ivanisvili" only, in both the TeX and the PDF metadata. pdfcreator and pdfproducer are empty; the shipped PDF also shows empty Creator and Producer.
-- I searched the TeX and the PDF text, case-insensitively, for company and tool names (an AI assistant, an AI assistant, an AI lab, an unrefereed 2026 preprint, an AI lab, a web search engine, an AI tool, GPT, an AI tool, an industrial research lab, Springer, Elsevier, Wiley, Python, MATLAB, a public code repository, …).
+- I searched the TeX and the PDF text, case-insensitively, for a list of company, publisher, product, tool and AI-lab names.
 - The only hit is the final acknowledgment line, exactly "This work was done with Grok Bot and Cursor agents." (l. 612).
 - "American Mathematical Society" appears as the publisher in BKRS. It is a learned society, not a company, so this is acceptable.
 

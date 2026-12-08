@@ -189,7 +189,7 @@ Missing but recommended: Donoho–Stark 1989 and 1993 (revision 3) and Jaming 20
 ## 6. Writing rules
 
 - The only author is "Paata Ivanisvili", in both `\author` and the PDF metadata (`pdfauthor`). Creator and producer metadata are empty. ✓
-- Company names appear only in the final acknowledgment line, which reads exactly "This work was done with Grok Bot and Cursor agents." (line 278). I grepped for Cursor, Grok, xAI, OpenAI, Google, Microsoft, Meta, DeepMind, Springer, Elsevier, McGraw, Wiley and AMS. Publisher names are deliberately omitted from [Ga] and [Ru]. ✓
+- Company names appear only in the final acknowledgment line, which reads exactly "This work was done with Grok Bot and Cursor agents." (line 278). I grepped for a list of company, publisher and AI-lab names. Publisher names are deliberately omitted from [Ga] and [Ru]. ✓
 
 ## 7. Compilation
 

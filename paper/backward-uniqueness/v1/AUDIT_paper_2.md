@@ -194,7 +194,7 @@ The paper is well organized and complete for the main result. The idea section (
 ## 5. Writing rules
 
 - **Author.** Only "Paata Ivanisvili" appears, in both `\author` and `pdfauthor`. There is no address, email or thanks. ✓
-- **Company names.** I scanned the TeX and the PDF text for grok, cursor, xai, openai, anthropic, claude, gpt, gemini, google, deepmind, microsoft, springer, elsevier, wiley, nvidia, amazon, apple and ibm. The only hits are "Grok" and "Cursor", both in line 438, the acknowledgment. Its text is exactly "This work was done with Grok Bot and Cursor agents." and it is the last text before the references. ✓
+- **Company names.** I scanned the TeX and the PDF text for a list of company, publisher, product and AI-lab names. The only hits are "Grok" and "Cursor", both in line 438, the acknowledgment. Its text is exactly "This work was done with Grok Bot and Cursor agents." and it is the last text before the references. ✓
 - **Publisher names.** "Amer. Math. Soc." appears as the publisher in [BL] and inside journal titles. It is a learned society, and this is standard bibliographic data, not a company.
 - **PDF metadata.** Creator and Producer are empty. The internal `PTEX.Fullbanner` string, which is not visible, names pdfTeX and TeX Live.
 

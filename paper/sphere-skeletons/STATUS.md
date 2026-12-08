@@ -1,6 +1,8 @@
 # Status — paper/sphere-skeletons
 
-Version 2: awaiting confirmation of revision 1 by both paper auditors.
+**Version 2: FINAL** (passed two independent version-2 paper audits; both re-reviews of revision 1 PASS on main.tex md5 60028d5b…,
+main.pdf md5 5022f862…, 34 pp.). Version 2 supersedes version 1 (commit ceb7129). Credit as recorded in `targets/sphere-skeletons/AUDIT.md`:
+Theorems 8.14, 8.19, 8.21 and Proposition 8.23 new as far as we can tell; Conjecture C and N ≥ 4 open (N069 PARTIAL). Marked final 2026-12-07 18:49 PT.
 
 The text from here down to the section "Version 2" is the record of version 1 (final on 2026-12-07; 21 pp.; md5s in "Status"
 below), kept unchanged. Its section and theorem numbers are those of version 1. The record of version 2 is the section "Version 2"

@@ -208,7 +208,7 @@ The paper is well organised. The main line of proof runs through Sections 2–7.
 ## 5. Writing rules
 
 - **Author:** "Paata Ivanisvili" only, in both `\author` and `pdfauthor`. There is no `\address`, `\email` or `\thanks`.
-- **Company names:** a case-insensitive search of `main.tex` and the PDF text for Cursor, Grok, xAI, OpenAI, GPT, Google, Microsoft and "agent" finds only line 557: "This work was done with Grok Bot and Cursor agents." This is the final line of the acknowledgments, as required. The only other organisation name is "Princeton Univ. Press", which is standard bibliographic data in [Wh].
+- **Company names:** a case-insensitive search of `main.tex` and the PDF text for a list of company, product and AI-lab names and the word "agent" finds only line 557: "This work was done with Grok Bot and Cursor agents." This is the final line of the acknowledgments, as required. The only other organisation name is "Princeton Univ. Press", which is standard bibliographic data in [Wh].
 - **PDF metadata:** Creator and Producer are empty, and the PTEX info is suppressed.
 
 ## 6. Compilation

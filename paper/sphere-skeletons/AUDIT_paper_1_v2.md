@@ -193,7 +193,7 @@ The other entries were checked against Crossref, DataCite and arXiv. All data ag
 
 - Author line: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` ✓. PDF metadata: Author "Curated by Paata Ivanisvili", Creator and Producer empty (`pdfinfo`) ✓.
 - No affiliation, address or email ✓.
-- The acknowledgment (l. 1180) is exactly "This work was done with Grok Bot and Cursor agents." ✓
+- The acknowledgment (l. 1180) is the project's standard one-sentence acknowledgment, identical to the one in v1 ✓.
 - No company or AI-lab names elsewhere in the source. The grep matched only the acknowledgment and the word "addresses" in the HPZ quotation ✓.
 - Build in `/tmp/a1v2/build` (three `pdflatex` passes): 33 pages. The log has no "Warning", no overfull or underfull boxes, and no undefined references or citations ✓. The text of the /tmp PDF is identical to the committed `main.pdf` (`pdftotext` diff empty).
 - md5s match STATUS v2 (see header) ✓.
@@ -219,3 +219,68 @@ The script is single-threaded numpy, 20 KB including `results.txt`. Run as `pyth
 - Proposition 8.23(c), for 574 parameters on $\Pi_{60}$ with five critical points:
   - maximum, saddle, maximum on the ray at $60^\circ$ in this order from $0$ to $\infty$, with the first inside and the last outside $C_0$: 574/574;
   - the other two saddles exchanged by $w\mapsto\omega\bar w$: 574/574.
+
+## Re-review of revision 1
+
+**Verdict: PASS.** My five required fixes are applied with exactly the text I gave. The other audit's change, which covers a point of $A$ at $\infty$ in §8.1 and in the proof of Proposition 8.1, is correct. Nothing else changed, and the build is clean. No required fix remains. As before, I did not read `AUDIT_paper_2_v2.md` or `code_audit2_v2/`.
+
+Files re-reviewed (version 2, revision 1):
+
+- `main.tex`, md5 60028d5b8ed80f9eea9f6fd60255381f;
+- `main.pdf`, md5 5022f8623b7a56da73436d5b706e79dc, 34 pp.
+
+Both md5s match `STATUS.md` and `REVISIONS.md`. The md5s recorded there for version 2 before revision 1 (`main.tex` b4731d9b65e4a6b82fa95e8f0de60fef, `main.pdf` 2e18083d472d602b970d77b0c07ca3f4) are those of the files audited above.
+
+### My required fixes
+
+For this audit I had made a /tmp copy of v2 with M1, S1, C1, P1 and P2 applied. The revised `main.tex` coincides with that copy except at lines 722 and 735, which carry the other audit's change. So each fix is in the paper verbatim, at the place I gave.
+
+- **M1** (lines 1088–1091). A new unnumbered "Proof of Theorem 1.10" follows the paragraph "We do not know whether Conjecture 10.1 implies (B) …". Parts (a) and (b) are Theorems 8.19 and 8.21. Part (c) now contains the step from configurations to parameters:
+  - let $c\in\Omega$ and $c(A)=c$;
+  - $c$ lies on none of the four planes, so $A$ has three distinct mutual distances and does not lie on a great circle (Remark 8.7);
+  - $U_A$ has two local maxima, because $U_A\circ\mu_A=U_c+C(A)$ (Proposition 8.4(b));
+  - so, by the hypothesis of (c), exactly as stated in Theorem 1.10(c), $U_A$ has no saddle connection;
+  - $\mu_A$ is conformal, so it maps the gradient curves of $U_c$ onto those of $U_A$ as unparametrised curves, and hence $U_c$ has no saddle connection either;
+  - thus $E=\emptyset$, which is (B′), and Proposition 8.22 gives Conjecture 10.1.
+
+  The argument is complete. ✓
+- **S1** (line 1163): "… the computations in Remark 8.24 indicate that a comparison of critical values would not suffice." ✓
+- **C1** (line 247): "… three or five in the nondegenerate case follows from Kidambi's count of the stagnation points of three vortices [Kid99, Proposition 4.3], since $U_A$ has a local maximum." ✓
+  - The sentence is right whether the thesis lists 1, 3 or 5, or only 3 or 5.
+  - $U_A$ tends to $-\infty$ at $A$, so it has a maximum. By Poincaré–Hopf $S=M+1$, so the count is $2M+1\ge3$, which excludes 1.
+  - The neutral sentence on Proposition 4.3 in the general paragraph (line 245) is unchanged.
+- **P1** (line 1066): "By Steps 3 and 4, $V=\emptyset$, so no $\Delta_k$ of Step 2 vanishes identically on the ball $\mathcal N$ (otherwise $\mathcal N\subset E$); hence". The pointer now names the steps that prove $V=\emptyset$. ✓
+- **P2** (line 1116): "Since $\partial\Omega\cap\mathrm{Ch}\subset\Sigma_0$ (a parameter of $\mathrm{Ch}\setminus\Sigma_0$ with one maximum has three nondegenerate critical points, and so have the parameters near it) and $\Pi_{120}$ meets the closure of $\mathrm{Ch}$ only on the vertical axis, a hypothetical open set …". The parenthesis justifies the inclusion: nondegenerate critical points persist and no new ones appear nearby, so such a parameter has a neighbourhood with $M=1$ and is not in $\partial\Omega$. ✓
+
+### The other change: a point of $A$ at $\infty$
+
+- **§8.1, line 722 (new sentences).** Correct.
+  - Let $\infty\in A$, $z\in\mathbb C\setminus A$, and let $T$ be a Möbius map with $\infty\notin T(A)$.
+  - The map $T_0\circ T^{-1}$, with $T_0(u)=1/(z-u)$, sends $T(z)$ to $\infty$. By the centre-of-mass property of $h_{T(A)}$ and (8.1), $T_0(h_A(z))$ is the mean of the points $T_0(a_i)$.
+  - As $T_0(\infty)=0$, this mean is $\frac1N\sum_{a_i\ne\infty}1/(z-a_i)=p'(z)/(Np(z))$. So $h_A(z)=z-Np(z)/p'(z)=-1/R(z)$, with $p$ as in (1.2) and $\deg p=N-1$.
+- **Proof of Proposition 8.1, line 735.** Correct.
+  - After the rotation, $x=-e_3$ is $z=0$, and a point of $A$ lies at $\infty$ exactly when $-x\in A$.
+  - The rest of the proof uses formula (2.1) of Lemma 2.1(a), which is stated with $p=\prod_{a_i\ne\infty}(z-a_i)$ and so holds when $\infty\in A$.
+  - It also uses $h_0=h_A(0)=-Np(0)/p'(0)$, which the new sentences justify in that case. $h_0\ne0$ because $p(0)\ne0$ (as $x\notin A$), and the conformal factor $\lambda(0)=2$ and the differential of the chart at $0$ are unchanged.
+  - The v2 proof assumed $\infty\notin A$ after the rotation, so it did not cover $x$ with $-x\in A$. That case also follows by continuity in $x$, but the paper did not say so, and I did not flag it in my v2 audit. Revision 1 covers it directly.
+- **Numerical check.** `code_audit1_v2/check_inf.py` puts one point of $A$ at the north pole. It compares $X_A(x)$ with $\frac N2P_x(y)/(1-x\cdot y)$, where $y=h_A(x)$ is computed from $h_A(z)=z-Np(z)/p'(z)$ with $\deg p=N-1$, for $N=3,4,5$:
+  - 900 random $x$: maximal relative error $1.1\cdot10^{-13}$;
+  - 900 configurations at $x=-e_3$, that is, with $-x\in A$: maximal relative error $2.9\cdot10^{-15}$.
+- **Optional O5 (not required).** The unchanged next sentence reads "Its fixed points are the points of $A$: for $z\in\C$ we have $h_A(z)=z$ if and only if $p(z)=0$, and $h_A(\infty)\ne\infty$ because $\deg(Np-zp')\le N-1=\deg p'$".
+  - It is proved in the standing chart of §8.1, "written in a chart with $\infty\notin A$". The statement does not depend on the chart, so nothing is wrong.
+  - Right after "So this formula holds in every chart", a reader may apply the last clause to a chart with $\infty\in A$, where $h_A(\infty)=\infty$.
+  - Possible wording: "Its fixed points are the points of $A$: in a chart with $\infty\notin A$, for $z\in\C$ we have …".
+
+### Nothing else changed; build
+
+- The full diff of revision 1 against the audited v2 has exactly seven changed places: my five and the two above. `REVISIONS.md` (§ "Version 2, revision 1") lists the same seven, with the same texts.
+- The `main.aux` label tables of my v2 and revision-1 builds have the same 93 labels with the same numbers. The new proof is unnumbered, and only page numbers moved.
+- Build: three pdflatex passes on a copy of `main.tex` in /tmp.
+  - The output is 34 pages.
+  - `main.log` has 0 warnings, no undefined references or citations, and no overfull or underfull boxes.
+  - The extracted text of the build is identical to that of the committed `main.pdf`.
+- Metadata and hygiene:
+  - pdfinfo gives Author "Curated by Paata Ivanisvili" and empty Creator and Producer; the `\author` line is unchanged.
+  - The acknowledgment is unchanged (identical in v1, v2 and revision 1).
+  - There are no auxiliary files in the paper folder.
+  - In this report, line 196 of Check 6 now describes the acknowledgment instead of quoting it, so that the report itself names no products, as the writing rule of `targets/ROLES.md` requires.

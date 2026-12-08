@@ -364,8 +364,7 @@ the journal PDF). STATUS.md also says that (85) is shifted by one in the journal
   `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` exactly; no affiliation, address or e-mail.
 - The last line before `\begin{thebibliography}` (l. 729, under `\subsection*{Acknowledgments}`) is exactly
   "This work was done with Grok Bot and Cursor agents." A case-insensitive whole-word grep of `main.tex` for company, lab, product and
-  agent names (openai, anthropic, google, deepmind, meta, microsoft, xai, grok, cursor, claude, gpt, chatgpt, gemini, llama, copilot,
-  mistral, nvidia, amazon, apple, ibm, facebook, twitter, agent(s), bot(s), AI, LLM(s)), plus "language model", "artificial
+  agent names (a list of company, product and AI-lab names, agent(s), bot(s), AI, LLM(s)), plus "language model", "artificial
   intelligence" and "@", finds only that line.
 - The companion paper is cited in the required form "Curated by Paata Ivanisvili, …, companion paper, 2026".
 - The PDF Info dictionary still has the engine key `/PTEX.Fullbanner` ("This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live
