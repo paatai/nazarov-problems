@@ -1,0 +1,7 @@
+== /tmp/t03.npy  (M=32, s=4, dps=40, grid 2048 + 128 random thetas)
+   max_grid |ell(t)-ell(t+2pi/s)| = 1.87058e-14;  max_random = 1.86699e-14
+   defect spectrum, largest modes: m=54:5.26e-15, m=58:5.24e-15, m=66:5.00e-15, m=94:4.62e-15, m=90:4.38e-15, m=98:3.92e-15
+   ell range [2.0000000000, 2.0615973237]
+   max|rho_K - rho_gK| = 0.5900;  Hausdorff(K, gK) = 0.5900
+   min rho (grid) = 1.168684, certified > 1.168648;  min k (grid) = 0.4870, certified > 0.4861 (Lip 18.9, h 9.59e-05)
+   #common boundary pts = 4; their radii: 1.4142135624, 1.4142135624, 1.4142135624, 1.4142135624   (sqrt2 = 1.4142135624, 2/sqrt3 = 1.1547005384)

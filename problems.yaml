@@ -2486,8 +2486,20 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): two distinct bodies with equal tangent chords have equal rotation numbers p/N with N even and at least 4, and their boundaries meet in at least four components; near a disc of radius sec(pi p/q) with q odd, two distinct such bodies must have many boundary intersections, so uniqueness holds there in finite-dimensional classes; the first-variation kernel is trivial for irrational or odd-denominator rotation numbers (new as far as we can tell). Numerical evidence for a counterexample near the disc of radius sqrt 2: convex pairs K and its quarter rotation (or K and -K) with tangent-chord defect below 1e-13 while the bodies differ by up to 0.78, confirmed independently at 40 digits; an exact solution is not yet proved. Open: the question itself'
   openness_file: catalog/openness/D_convex.md
+  target: barker-larman-planar
+  progress: partial
+  result: partial
+  short_title: Planar Barker-Larman problem - rigidity near odd discs, near-counterexamples near the disc of radius sqrt 2
+  keywords:
+  - Barker-Larman problem
+  - convex bodies
+  - tangent chords
+  - Poncelet map
+  - rotation number
+  - circle diffeomorphisms
+  - uniqueness
 - id: N117
   slug: lutwak-s-question-ik-ck
   title: Lutwak's question IK = cK
@@ -4061,7 +4073,7 @@ problems:
   year: 2009
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every arithmetic progression of frequencies, of any step and any length, there is an admissible weight and an orthonormal basis bounded on I by an absolute constant (about 1.35, and about 1.03 with a better parameter), built from orthogonal polynomials on the unit circle with constant Verblunsky coefficients (Geronimus polynomials) transplanted to 3I (new as far as we can tell). The source covers progressions only in its separated and localized cases. Also: separated frequencies with explicit constants (the source case), subsets of coarse lattices and polynomials (constant 1), stability under limits of frequency sets, and clusters of polynomial type separated by gaps of order n^2 (new, modest). Open: the general case; the smallest open test case is two polynomial clusters at distance comparable to their size'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every arithmetic progression of frequencies, of any step and any length, there is an admissible weight and an orthonormal basis bounded on I by an absolute constant (about 1.35, and about 1.03 with a better parameter), built from orthogonal polynomials on the unit circle with constant Verblunsky coefficients (Geronimus polynomials) transplanted to 3I (new as far as we can tell). The source covers progressions only in its separated and localized cases. Also: separated frequencies with explicit constants (the source case), subsets of coarse lattices and polynomials (constant 1), stability under limits of frequency sets, and clusters of polynomial type separated by gaps of order n^(9/4) (new, modest; gaps of order n^2 by two separate arguments, each checked once). Open: the general case; the smallest open test case is two polynomial clusters at distance comparable to their size'
   openness_file: catalog/openness/G_prob_comb.md
   target: bounded-onb-exponentials
   progress: partial

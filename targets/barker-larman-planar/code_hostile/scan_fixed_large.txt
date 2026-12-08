@@ -1,0 +1,7 @@
+FIXEDW M=48 RES=3 delta=0.3 WP=3: its=3 max|L_m|(m=2 mod 4,<= 144)=5.700e-05 max|D|=2.352e-04 [low m<=M 5.70e-05, high m>M 1.42e-05] min rho=1.1648 min k=0.275 max|c_(4k+2),k>=1|=0.00e+00 |c_M|=1.2e-06
+FIXEDW M=48 RES=3 delta=0.35 WP=3: its=3 max|L_m|(m=2 mod 4,<= 144)=3.777e-04 max|D|=1.520e-03 [low m<=M 3.78e-04, high m>M 8.43e-05] min rho=1.1317 min k=0.017 max|c_(4k+2),k>=1|=0.00e+00 |c_M|=3.5e-05
+FIXEDW M=48 RES=3 delta=0.4 WP=3: its=16 max|L_m|(m=2 mod 4,<= 144)=1.229e-03 max|D|=5.663e-03 [low m<=M 1.23e-03, high m>M 2.92e-04] min rho=1.1007 min k=-0.370 max|c_(4k+2),k>=1|=0.00e+00 |c_M|=1.2e-04
+FIXEDW M=64 RES=3 delta=0.3 WP=3: its=3 max|L_m|(m=2 mod 4,<= 192)=5.489e-05 max|D|=2.439e-04 [low m<=M 5.49e-05, high m>M 1.58e-05] min rho=1.1648 min k=0.247 max|c_(4k+2),k>=1|=0.00e+00 |c_M|=8.3e-06
+FIXEDW M=64 RES=3 delta=0.35 WP=3: its=3 max|L_m|(m=2 mod 4,<= 192)=3.665e-04 max|D|=1.383e-03 [low m<=M 3.66e-04, high m>M 7.70e-05] min rho=1.1316 min k=-0.058 max|c_(4k+2),k>=1|=0.00e+00 |c_M|=2.1e-05
+FIXEDW M=64 RES=3 delta=0.4 WP=3: its=15 max|L_m|(m=2 mod 4,<= 192)=1.224e-03 max|D|=5.496e-03 [low m<=M 1.22e-03, high m>M 2.09e-04] min rho=1.1007 min k=-0.466 max|c_(4k+2),k>=1|=0.00e+00 |c_M|=3.3e-05
+DONE

@@ -25,7 +25,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Remez-type inequalities for logarithmic potentials).\\
 \textbf{Source:} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217 \cite{BNS}. \S6 (``Remarks and questions''), 6.2 ``Potential theory approach'', p.~15 of arXiv v2.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved, in the form recorded as open --- for every $c\in(0,1)$, every $\varepsilon>0$ and every $\delta_0>0$ there is $s_0>0$ such that $|\{u\le-c\delta\}|\ge|E|^{c+\varepsilon}$ whenever $\delta\ge\delta_0$ and $0<|E|\le s_0$, the asymptotic bound expected by Borichev, Nazarov and Sodin (new as far as we can tell); the ideal bound $\kappa(c)|E|^c$ fails for every $\kappa(c)>0$, $s_0$ must depend on $\delta_0$, and the logarithmically corrected bound $\kappa(c)|E|^c(\log(e/|E|))^{c-1}$ also fails; a sharp lower bound of order $|E|^c(\log(1/|E|))^{-2(1-c)}$, which would match the counterexample, is claimed and under audit; first pass: paper final; the new results: paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -47,21 +47,50 @@ For $0<c<1$, find the optimal lower bound for $|\{x\in[0,1]:u(x)\le-c\delta\}|$ 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \textbf{Polynomial case} \cite[\S3, Comparison Lemma]{BNS}. For $P\in\mathcal P_n$ put $\mathcal E_P(\delta)=\{x\in[-1,1]:|P(x)|\le e^{-\delta n}\|P\|_{[-1,1]}\}$. If $\delta\ge\delta_0>0$, $0<t_0\le t<1$, $0<\gamma<1-t$, and $|\mathcal E_P(\delta)|$ is $(\delta_0,\gamma,t_0)$-sufficiently small, then $|\mathcal E_P(t\delta)|\ge|\mathcal E_P(\delta)|^{t+\gamma}$. This is the problem for $u=\frac1n\log(|P|/\|P\|)$ (on $[-1,1]$), with the bound $|E|^{c+\gamma}$; the authors expect the same for general $\mu$ via atomization. The cases $c=0$ and $c=1$ are trivial \cite{BNS}.
-\item \textbf{Constant factors} (observation of this project, verified; see Section~3). For $u(x)=\frac12\log(4x(1-x))$ (masses $\frac12$ at $0$ and $1$, $\max_{[0,1]}u=0$), $|\{u\le-\delta\}|=\frac12e^{-2\delta}(1+o(1))$. Hence $|\{u\le-c\delta\}|/|\{u\le-\delta\}|^c\to2^{c-1}<1$ as $\delta\to\infty$, so the literal ``ideal'' bound $|E|^c$ fails by a constant factor. Numerically, unequal masses give $\kappa(\frac12)\le0.49$. The form $\kappa(c)|E|^c$, and the authors' $|E|^{c+\varepsilon}$ for general potentials, remain open.
+\item \textbf{Constant factors} (observation of this project, verified; see Section~3). For $u(x)=\frac12\log(4x(1-x))$ (masses $\frac12$ at $0$ and $1$, $\max_{[0,1]}u=0$), $|\{u\le-\delta\}|=\frac12e^{-2\delta}(1+o(1))$. Hence $|\{u\le-c\delta\}|/|\{u\le-\delta\}|^c\to2^{c-1}<1$ as $\delta\to\infty$, so the literal ``ideal'' bound $|E|^c$ fails by a constant factor. Section~3 shows more: no bound $\kappa(c)|E|^c$ holds, while the authors' $|E|^{c+\varepsilon}$ does.
+\item \textbf{Related work.} Remez-type inequalities for logarithmic potentials, which bound the supremum over an interval by the supremum over a subset of prescribed measure (Erd\'elyi--Li--Saff \cite{ELS94}), and local inequalities of Remez type for plurisubharmonic functions (Brudnyi \cite{Bru99}) are related; neither contains a two-level comparison of sublevel sets of the type asked for here.
 \item \textbf{Most recent confirmation of openness.} None found. The four citing works of \cite{BNS} listed by OpenAlex do not concern level sets of potentials, and no other work on the problem was found (openness check of 6 December 2026). Best known: the polynomial comparison lemma above.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial (negative) result.
+verified (passed hostile audit and blind reconstruction) --- solved, in the form recorded as open.
 
-The ``ideal'' bound $|\{u\le-c\delta\}\cap[0,1]|\ge|\{u\le-\delta\}\cap[0,1]|^c$ fails, and not only by a constant factor: there is no bound of
-the form $\kappa(c)\,|E|^c$ with $\kappa(c)>0$, for any $c\in(0,1)$. The potentials $u=m\log|z|+(1-m)\log|z-2|+\mathrm{const}$ with $m\to0$ give
-ratios tending to $0$. The question with exponent $c+\varepsilon$ (which the paper's polynomial comparison lemma suggests) remains open.
+\begin{quote}
+\textbf{Answer: the bound $|E|^{c+\varepsilon}$ holds for small $|E|$, as Borichev, Nazarov and Sodin expected; the exponent $c$ itself fails, even with a constant factor or with the factor $(\log(e/|E|))^{c-1}$.} Let $u=U^\mu+C$, $U^\mu(z)=\int\log|z-\zeta|\,d\mu(\zeta)$, with $\mu\ge0$ compactly supported, $\mu(\C)\le1$ and $C\in\R$, such that $u\le0$ on $[0,1]$ (we call such $u$ \emph{admissible}); for $\delta>0$ let $E=\{x\in[0,1]:u(x)\le-\delta\}$, and let $|\{u\le-t\}|$ denote the length of $\{x\in[0,1]:u(x)\le-t\}$.
+\begin{itemize}
+\item[(1)] \emph{The bound $|E|^{c+\varepsilon}$} (Theorem~1). For all $c\in(0,1)$, $\varepsilon\in(0,1-c)$ and $\delta_0>0$ there is $s_0=s_0(c,\varepsilon,\delta_0)>0$ such that
+\[
+|\{u\le-c\delta\}|\ge|E|^{c+\varepsilon}\qquad\text{whenever }\delta\ge\delta_0\text{ and }0<|E|\le s_0 .
+\]
+The same holds for every measurable $E'\subset\{u\le-\delta\}$ in place of $E$, with $0<|E'|\le s_0^{1/(c+\varepsilon)}$. (For $\varepsilon\ge1-c$ the bound is trivial, since $E\subset\{u\le-c\delta\}$.)
+\item[(2)] \emph{No bound $\kappa(c)|E|^c$} (first pass). For every $c\in(0,1)$ and $\kappa>0$ the bound $|\{u\le-c\delta\}|\ge\kappa|E|^c$ fails: the potentials $u=m\log|z|+(1-m)\log|z-2|+\mathrm{const}$ give ratios $|\{u\le-c\delta\}|/|E|^c$ tending to $0$ as $m\to0$.
+\item[(3)] \emph{$s_0$ must depend on $\delta_0$} (Theorem~2). For every $c\in(0,1)$ and $a\in(0,\frac12]$ there are an admissible $u$, with $\mu$ a probability measure, and $\delta>0$ such that $a\le|E|\le|\{u\le-c\delta\}|\le2a$. Hence no bound $|E|^p$ with $p<1$ holds uniformly in $\delta>0$.
+\item[(4)] \emph{No logarithmically corrected bound} (Theorem~3). For every $c\in(0,1)$ and $\delta>0$ there are admissible $u_m$, $m\to0$, with $|E|\to0$ and
+\[
+|\{u_m\le-c\delta\}|\le1200\Bigl(\frac{\delta}{\log(1/|E|)}\Bigr)^{2(1-c)}|E|^c .
+\]
+So $\kappa|E|^c(\log(e/|E|))^{-p}$ is not a lower bound for any $\kappa>0$ and $p<2(1-c)$; the case $p=1-c$ is the log-corrected form $\kappa(c)|E|^c(\log(e/|E|))^{c-1}$.
+\item[(5)] \emph{Claimed, under audit (not verified): the sharp order} (Theorem~S). For all $c\in(0,1)$, $\delta_0>0$, $\delta\ge\delta_0$ and $0<|E|\le e^{-2}$,
+\[
+|\{u\le-c\delta\}|\ge\kappa_2\,|E|^c(\log(1/|E|))^{-2(1-c)},\qquad\kappa_2=4^{-c}e^{-2/\delta_0}/32 .
+\]
+With (4) this would determine the sharp order $|E|^c(\log(1/|E|))^{-2(1-c)}$ at fixed $\delta$. It has one proof, found by the blind reconstruction, and is under audit (a hostile audit and an independent blind reconstruction).
+\end{itemize}
 
-Audit record: \texttt{targets/mini-observations/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and
-coauthors} (\texttt{paper/mini-observations/main.pdf}; passed two independent paper audits).
+\emph{Proof in brief.} (1): after normalizing $\max_{[0,1]}u=0$, the Riesz measure is approximated by $n$ equal atoms, so that $u$ is approximated by $\frac1n\log|P_n|$ for polynomials $P_n$ of degree $n$; the spreading and comparison lemmas of \cite[\S\S2--3]{BNS} hold with thresholds that do not depend on the degree, and the bound passes to the limit by $L^1$ convergence of the potentials and the principle of descent. The blind reconstruction proved (1) by a different route, without atomization: the Bernstein--Walsh bound $u\le2\sqrt{\operatorname{dist}(z,[0,1])}$, a two-constants comparison with the equilibrium measure of a compact subset of $E$, and an $8$-adic stopping time; this route gives (5). (2): explicit sublevel sets near the small atom. (3): if $p$ is a polynomial of degree $d$ close to a continuous function equal to $-\frac32$ on $[0,a]$ and to $-\frac c2$ on $[2a,1]$, then for large $L$ the potential $u=\frac1d\log|1+p/L|$ differs on $[0,1]$ from $\delta p$, $\delta=1/(Ld)$, by at most $c\delta/8$, which gives $[0,a]\subset E\subset\{u\le-c\delta\}\subset[0,2a)$. (4): $\mu_m$ is an atom of mass $m$ at the endpoint $0$ plus $(1-m)$ times the extremal measure of Lorentz's incomplete polynomials with parameter $m$, which is supported on $[m^2,1]$; then $u_m=0$ on $[m^2,1]$, and $[0,m^2e^{-4-t/m}]\subset\{u_m\le-t\}\subset[0,\frac{16}3m^2e^{-t/m}]$ for every $t>0$.
+
+\emph{Credit.} (1) is new as far as we can tell: Borichev, Nazarov and Sodin expected it and indicated this route, and their spreading and comparison lemmas are known \cite{BNS}; the proof carries out that route with thresholds that do not depend on the degree. (2) is an elementary example, and (3) is new but elementary. In (4) the measure is known, as the extremal measure of Lorentz's incomplete polynomials (Saff--Varga, Trans.\ Amer.\ Math.\ Soc.\ \textbf{249} (1979); Mhaskar--Saff, Constr.\ Approx.\ \textbf{1} (1985)); its use, the sublevel-set estimate and the refutation of the log-corrected bound, is new as far as we can tell.
+
+\noindent\emph{Still open:} pending the audit of (5), the sharp order of $\inf|\{u\le-c\delta\}|$ in terms of $|E|$ at fixed $\delta$, which (4) and (5) would pin down to $|E|^c(\log(1/|E|))^{-2(1-c)}$.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/mini-observations/AUDIT.md} (first pass, and ``Second pass on N146'').\\
+Paper: for the first pass, Curated by Paata Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and coauthors} (\texttt{paper/mini-observations/main.pdf}, 9~pp.; final, passed two independent paper audits); for the second pass (items (1), (3) and (4)): in preparation.\par}
 
 \begin{thebibliography}{99}
 \bibitem{BNS} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217.
+\bibitem{ELS94} T.~Erd\'elyi, X.~Li, E.~B.~Saff, \emph{Remez- and Nikolskii-type inequalities for logarithmic potentials}, SIAM J.\ Math.\ Anal.\ \textbf{25} (1994), 365--383.
+\bibitem{Bru99} A.~Brudnyi, \emph{Local inequalities for plurisubharmonic functions}, Ann.\ of Math.\ (2) \textbf{149} (1999), 511--533.
 \end{thebibliography}
 \end{document}

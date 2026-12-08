@@ -36,8 +36,17 @@
 DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~1.4.4 ``Moderate deviations for smooth linear statistics'', last sentence
 (p.~9 of the arXiv v1 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: order $r^2$ for $t\asymp r$; exact asymptotics
-$-(1+o(1))4rt/A_\pm$ for $r\ll t\ll r^3$ --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- for $t\asymp r$ the
+log-probability that $\pm r\,\bar n(r,h)$ exceeds $t$ is of order $-r^2$, with two-sided bounds on the rate constants that are
+sharp as $t/r\to\infty$ and, by the follow-up in problem N077, as $t/r\to0$; for $r\ll t\ll r^3$ it equals $-(1+o(1))4rt/A_\pm$,
+$A_+=\max(-\Delta h)$, $A_-=\max\Delta h$ (the sharp constant uses the Seip--Wallst\'en interpolation theorem); at $t=cr^3$ it is of
+order $r^4$ for every $c>0$, with the asymptotics as $c\to0$ and as $c\to\infty$; for $\lambda=t/r\gg r^2$,
+$\log\P\{\pm\bar n(r,h)>\lambda\}=-(1+o(1))(\lambda/M_\pm)^2\log(\sqrt\lambda/r)$ uniformly in $r\ge1$, $M_+=\max h$, $M_-=\max(-h)$,
+with a complete proof of the uniform overcrowding bound it needs; the exponential moments at speed $r^2$ have the threshold
+$4/A_+$, so Tsirelson's Gaussian asymptotics fail at $t=Kr$ for large $K$; part of the results for $t\gtrsim r^3$ follows from
+Krishnapur (2006) (polynomial scales) and from Ghosh--Nishry (2019) (large $c$ at $t=cr^3$); open: the exact rate function for
+$t\asymp r$ and the limit at $t=cr^3$ for fixed $c$; paper: version~1 final, version~2 in preparation --- see the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -102,55 +111,65 @@ as $r\to\infty$, (a) when $t\asymp r$ (large deviations) and (b) when $t/r\to\in
   at $\lambda=cr^2$ (i.e.\ $t=cr^3$) this is an upper bound of order $e^{-c'r^4}$ for the probabilities. (This remark was found
   by a paper audit on 2026-12-07; the openness check had missed it.)
 \item \emph{Indicator statistics.} For $n(r)$ (i.e.\ $h=\mathbf 1_{\mathbb D}$, not smooth) the exponents of large and huge
-  deviations are known: the Jancovici--Lebowitz--Manificat law \cite{NSV08}, \cite[Theorem~1.3]{NS10}. They do not transfer to
-  $h\in C^2_0$, whose fluctuations are of order $1/r$ rather than $\sqrt r$.
-\item \emph{What remains:} everything for $t\gtrsim r$: no unconditional lower bounds, and no upper bounds beyond the
-  Offord-type estimate and the remark of \cite[\S8.5]{GN19}, stated without proof.
+  deviations are known: the Jancovici--Lebowitz--Manificat law \cite{NSV08}, \cite[Theorem~1.3]{NS10}. Sharp constants are known
+  for overcrowding, $\log\P\{n(r)\ge r^2+\gamma r^\alpha\}=-(\frac\alpha2-1+o(1))\gamma^2r^{2\alpha}\log r$ for fixed $\alpha>2$ and
+  $\gamma>0$ (Krishnapur \cite[Theorem~3]{Kri06}; the proof of the upper bound for the probability is omitted in the arXiv text),
+  and for $\P\{n(r)=\lfloor pr^2\rfloor\}=\exp(-Z_pr^4+O(r^2\log^2r))$, $p\ge0$, $p\ne1$, with explicit $Z_p$
+  \cite[Theorem~6]{GN19} (theorem numbers of the arXiv versions). These results do not transfer to $h\in C^2_0$, whose
+  fluctuations are of order $1/r$ rather than $\sqrt r$, except in the regime $t\gtrsim r^3$, where they imply part of the
+  second-pass results of Section~3 (see the credit there).
+\item \emph{What remained before our work:} sharp results for every $t\gtrsim r$. No lower bounds for the probabilities were
+  stated in the literature, and the only upper bounds were the Offord-type estimate and the remark of \cite[\S8.5]{GN19},
+  stated without proof; for $t\gtrsim r^3$ the indicator results above imply some bounds, which are not stated in the
+  literature.
 \item \emph{Most recent confirmation of openness:} the survey sentence quoted above. No later unconditional large or huge
   deviation result for smooth linear statistics of GEF zeros was found (GN 2019, the Ghosh--Nishry survey \cite{GN18}, OpenAlex,
   arXiv, zbMATH and web searches, 2026-12-06).
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial
+verified (passed hostile audit and blind reconstruction) --- partial result.
 
 \begin{quote}
-Let $h\in C^2_0$ be real, $h\not\equiv0$, and put $A_+=\max(-\Delta h)$, $A_-=\max\Delta h$.
-
-\textbf{(a) Large deviations, $t\asymp r$.} $\log\P\{\pm r\,\bar n(r,h)>t\}\asymp-r^2$. More precisely, for $t=\kappa r$,
+\textbf{Answer (partial): the order of magnitude in every regime $t\gtrsim r$; the exact first-order asymptotics for $r\ll t\ll r^3$ and, uniformly in $r$, for $t\gg r^3$; open: the rate function for $t\asymp r$ and the limit at $t=cr^3$ for fixed $c$.} Let $h\in C^2_0$ be real, $h\not\equiv0$, and put $A_+=\max(-\Delta h)$, $A_-=\max\Delta h$, $M_+=\max h$, $M_-=\max(-h)$. In this section $t$ is the threshold for $r\,\bar n(r,h)$ itself, i.e.\ $\sigma\|\Delta h\|_{L^2}$ times the $t$ of the Problem (this changes no order of magnitude), and $\lambda=t/r$ is the corresponding deviation of $\bar n(r,h)$.
+\begin{itemize}
+\item[(a)] \emph{Large deviations, $t\asymp r$.} $\log\P\{\pm r\,\bar n(r,h)>t\}\asymp-r^2$. More precisely, let $\ell_\pm(\kappa)$ and $L_\pm(\kappa)$ be the lower and upper limits as $r\to\infty$ of $r^{-2}\bigl(-\log\P\{\pm r\,\bar n(r,h)>\kappa r\}\bigr)$. Then
 \[
-c_\pm(\kappa)\le\liminf_{r\to\infty}\frac{-\log\P\{\pm r\bar n(r,h)>\kappa r\}}{r^2}\le\limsup_{r\to\infty}\frac{-\log\P\{\pm r\bar n(r,h)>\kappa r\}}{r^2}
-\le\min\Bigl(\frac{4\kappa}{A_\pm},C_h\kappa^2\Bigr),
+c_\pm(\kappa)\le\ell_\pm(\kappa)\le L_\pm(\kappa)\le\min\Bigl(\frac{4\kappa}{A_\pm},C_h\kappa^2\Bigr),
 \]
-with $c_\pm(\kappa)\gtrsim\kappa^2/\log(e/\kappa)$ for small $\kappa$ and $c_\pm(\kappa)\sim4\kappa/A_\pm$ as $\kappa\to\infty$.
-
-\textbf{(b) Huge deviations, $r\ll t\ll r^3$.}
+with $c_\pm(\kappa)\gtrsim\kappa^2/\log(e/\kappa)$ for small $\kappa$ and $c_\pm(\kappa)\sim4\kappa/A_\pm$ as $\kappa\to\infty$. By the follow-up in problem N077, $\ell_\pm(\kappa)$ and $L_\pm(\kappa)$ are both asymptotic to $\kappa^2/(2\sigma^2\|\Delta h\|_{L^2}^2)$ as $\kappa\to0$, and Tsirelson's Gaussian asymptotics hold for all $t$ with $t/r\to0$.
+\item[(b)] \emph{Huge deviations, $r\ll t\ll r^3$.}
+\begin{gather*}
+\log\P\{\pm r\,\bar n(r,h)>t\}=-(1+o(1))\,\frac{4rt}{A_\pm},\\
+\log\P\{r|\bar n(r,h)|>t\}=-(1+o(1))\,\frac{4rt}{\|\Delta h\|_\infty}.
+\end{gather*}
+The exponential moments $\log\E e^{\theta r^2\bar n(r,h)}$ are $O(r^2)$ for $0<\theta<4/A_+$ and at least of order $r^4$ for $\theta>4/A_+$; in particular Tsirelson's Gaussian asymptotics (Theorem~1.4) fail at $t=Kr$ for large $K$.
+\item[(c)] \emph{Macroscopic deviations, $t=cr^3$.} Let $M_\pm>0$. The lower and upper limits as $r\to\infty$ of $r^{-4}\bigl(-\log\P\{\pm r\,\bar n(r,h)>cr^3\}\bigr)$ are positive and finite for every $c>0$; for $c\le c_0(h,\delta)$ they lie in $[(4/A_\pm-\delta)c,(4/A_\pm+\delta)c]$, and as $c\to\infty$ both are asymptotic to $\frac{c^2}{2M_\pm^2}\log c$ (Corollary~B3 of the second pass).
+\item[(d)] \emph{Huge deviations, $t\gg r^3$} (Theorem~B1 and Corollary~B2 of the second pass). If $M_\pm>0$, then, as $\lambda/r^2\to\infty$, uniformly in $r\ge1$,
 \[
-\log\P\{\pm r\,\bar n(r,h)>t\}=-(1+o(1))\,\frac{4rt}{A_\pm},\qquad \log\P\{r|\bar n(r,h)|>t\}=-(1+o(1))\,\frac{4rt}{\|\Delta h\|_\infty},
+\log\P\{\pm\bar n(r,h)>\lambda\}=-(1+o(1))\Bigl(\frac{\lambda}{M_\pm}\Bigr)^2\log\frac{\sqrt\lambda}r ;
 \]
-and at $t=cr^3$ with $c$ small the order is $r^4$, with the same constants up to $\pm\delta$. The exponential moments
-$\log\E e^{\theta r^2\bar n(r,h)}$ are $O(r^2)$ for $0<\theta<4/A_+$ and at least of order $r^4$ for $\theta>4/A_+$; in particular Tsirelson's
-Gaussian asymptotics (Theorem~1.4) fail at $t=Kr$ for large $K$.
+in $t$-units, $\log\P\{\pm r\,\bar n(r,h)>t\}=-(1+o(1))\frac{t^2}{2M_\pm^2r^2}\log\frac t{r^3}$ as $t/r^3\to\infty$. If $M_\pm=0$, the probability vanishes once $\lambda\ge\frac{r^2}\pi\|h\|_{L^1}$. Two-sided: $\log\P\{|\bar n(r,h)|>\lambda\}=-(1+o(1))(\lambda/\|h\|_\infty)^2\log(\sqrt\lambda/r)$. For example, for fixed $\beta>2$ and $\tau>0$, $\log\P\{\pm\bar n(r,h)>\tau r^\beta\}=-(\frac\beta2-1)(\tau/M_\pm)^2r^{2\beta}\log r\,(1+o(1))$. All of (d) holds for every real continuous compactly supported $h$; for $h\in C^2_0$ the relative error is $O(\log\log Q/\log Q)$, $Q=\lambda/r^2$, uniformly in $r\ge1$ (Theorem~B4; checked by the hostile audit only).
+\end{itemize}
 
-\emph{Methods.} Upper bounds on probabilities: Jensen's inequality over a cell of a lattice $y+L\Z^2$, which reduces the exponential moment to
-moments of $|F|$ at the lattice points, and Gaussian density bounds; the sharp constant needs lattices with $L^2\downarrow\pi$, i.e.\ the
-Seip--Wallst\'en interpolation theorem for the Fock space (with the elementary choice $L^2=3.17$ the constants are within the factor $0.991$).
-Lower bounds: a ``well'' --- suppressing the first Taylor coefficients of the recentred function near a maximum of $-\Delta h$ --- with a
-change of measure, and a Gaussian tilt for small deviations.
+\emph{Proof in brief.} For $t\lesssim r^3$, upper bounds on probabilities: Jensen's inequality over a cell of a lattice $y+L\Z^2$, which reduces the exponential moment to moments of $|F|$ at the lattice points, and Gaussian density bounds; the sharp constant needs lattices with $L^2\downarrow\pi$, i.e.\ the Seip--Wallst\'en interpolation theorem for the Fock space (with the elementary choice $L^2=3.17$ the constants are within the factor $0.991$). Lower bounds: a ``well'' --- suppressing the first Taylor coefficients of the recentred function near a maximum of $-\Delta h$ --- with a change of measure, and a Gaussian tilt for small deviations. For $t\gg r^3$ the cheapest strategy is overcrowding. Lower bound: about $\lambda/M_\pm$ zeros are placed near $rx_0$, where $\pm h(x_0)=M_\pm$, by letting one Taylor coefficient of the recentred function dominate all the others on every circle between two radii (Rouch\'e's theorem); then no other zero meets the support of $h(\cdot/r)$, which matters for signed $h$. Upper bound: $n(r,h)\le M_+\,n(R_0r)$ if $\operatorname{supp}h\subset D(0,R_0)$, and an overcrowding bound for discs, uniform in the ratio of the number of zeros to the area, proved from Jensen's and the Poisson--Jensen formulas, Parseval's identity, Cauchy's estimates and a small-ball bound. The large-$c$ part of (c) uses the same two estimates with $\lambda=cr^2$.
 
-\noindent\emph{Still open:} the exact rate function for $t\asymp r$ (and the factor $\log(1/\kappa)$ for small $\kappa$); lower bounds for
-$t=cr^3$ with large $c$ and for $t\gg r^3$.
+\emph{Credit.} (a) and (b) are new as far as we can tell, apart from the standard tools and the cited interpolation theorem. At $t=cr^3$ an upper bound of order $e^{-c'r^4}$ for the probabilities is stated without proof in \cite[\S8.5]{GN19}; the matching lower bound and the constants $(4/A_\pm\pm\delta)c$ for small $c$ are new as far as we can tell. In the second pass, the upper bound for the probabilities in the polynomial-scale case $\lambda=\tau r^\beta$ follows in one line from the statement of Krishnapur's overcrowding theorem \cite[Theorem~3]{Kri06}, whose proof of that half is omitted in the arXiv text, and for $h\ge0$ the whole polynomial-scale case follows from that theorem; the large-$c$ asymptotics in (c) follow from Ghosh--Nishry \cite{GN19} in a few lines. New as far as we can tell: the uniform theorem (d) with a complete proof, including the uniform overcrowding bound, the two-circle event for signed $h$, and the rate.
+
+\noindent\emph{Still open:} the exact rate function for $t\asymp r$, and the existence and value of the limit of $r^{-4}\log\P\{\pm r\,\bar n(r,h)>cr^3\}$ for fixed $c$.
 \end{quote}
 
-Audit record: \texttt{targets/gef-deviations/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire
-function} (\texttt{paper/gef-deviations/main.pdf}; paper final, passed two independent paper audits).
+{\raggedright
+Audit record: \texttt{targets/gef-deviations/AUDIT.md} (first pass, and ``Second pass'').\\
+Paper: Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function} (\texttt{paper/gef-deviations/main.pdf}, 17~pp.; version~1 final, passed two independent paper audits); version~2, with the second pass: in preparation.\par}
 
 \begin{thebibliography}{99}
 \bibitem{GN18} S.~Ghosh and A.~Nishry, \emph{Point processes, hole events, and large deviations: random complex zeros and Coulomb
 gases}, Constr.\ Approx.\ \textbf{48} (2018), 101--136; arXiv:1810.03268.
 \bibitem{GN19} S.~Ghosh and A.~Nishry, \emph{Gaussian complex zeros on the hole event: the emergence of a forbidden region},
 Comm.\ Pure Appl.\ Math.\ \textbf{72} (2019), 3--62; arXiv:1609.00084.
+\bibitem{Kri06} M.~Krishnapur, \emph{Overcrowding estimates for zeroes of planar and hyperbolic Gaussian analytic functions},
+J.\ Stat.\ Phys.\ \textbf{124} (2006), 1399--1423; arXiv:math/0510588.
 \bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
 Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
 \bibitem{NSV08} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The Jancovici--Lebowitz--Manificat law for large fluctuations of random

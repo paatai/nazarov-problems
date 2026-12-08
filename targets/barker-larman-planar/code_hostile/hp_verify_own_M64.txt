@@ -1,0 +1,22 @@
+== coeffs_hostile_free_M64_d0.3.npy  (M=64, s=4, dps=40, grid 2048 + 128 random thetas)
+   max_grid |ell(t)-ell(t+2pi/s)| = 7.96371e-16;  max_random = 7.67465e-16
+   defect spectrum, largest modes: m=14:2.07e-16, m=62:1.84e-16, m=2:1.63e-16, m=34:1.18e-16, m=6:1.00e-16, m=58:9.71e-17
+   ell range [2.0000000000, 2.0641364639]
+   max|rho_K - rho_gK| = 0.5979;  Hausdorff(K, gK) = 0.5979
+   min rho (grid) = 1.165625, certified > 1.165590;  min k (grid) = 0.3399, certified > 0.3391 (Lip 17.2, h 9.59e-05)
+   #common boundary pts = 4; their radii: 1.4142135624, 1.4142135624, 1.4142135624, 1.4142135624   (sqrt2 = 1.4142135624, 2/sqrt3 = 1.1547005384)
+== coeffs_hostile_free_M64_d0.35.npy  (M=64, s=4, dps=40, grid 2048 + 128 random thetas)
+   max_grid |ell(t)-ell(t+2pi/s)| = 5.79143e-15;  max_random = 5.78039e-15
+   defect spectrum, largest modes: m=34:9.65e-16, m=22:9.25e-16, m=18:8.50e-16, m=2:6.87e-16, m=6:6.65e-16, m=122:5.57e-16
+   ell range [2.0000000000, 2.0888956738]
+   max|rho_K - rho_gK| = 0.6940;  Hausdorff(K, gK) = 0.6940
+   min rho (grid) = 1.134132, certified > 1.134089;  min k (grid) = 0.1933, certified > 0.1920 (Lip 27.7, h 9.59e-05)
+   #common boundary pts = 4; their radii: 1.4142135624, 1.4142135624, 1.4142135624, 1.4142135624   (sqrt2 = 1.4142135624, 2/sqrt3 = 1.1547005384)
+== coeffs_hostile_free_M64_d0.4.npy  (M=64, s=4, dps=40, grid 2048 + 128 random thetas)
+   max_grid |ell(t)-ell(t+2pi/s)| = 3.62546e-14;  max_random = 3.56502e-14
+   defect spectrum, largest modes: m=210:3.33e-15, m=206:3.32e-15, m=10:3.21e-15, m=214:3.20e-15, m=86:3.19e-15, m=202:3.13e-15
+   ell range [2.0000000000, 2.1157736784]
+   max|rho_K - rho_gK| = 0.7819;  Hausdorff(K, gK) = 0.7819
+   min rho (grid) = 1.107361, certified > 1.107309;  min k (grid) = 0.1315, certified > 0.1295 (Lip 40.2, h 9.59e-05)
+   #common boundary pts = 4; their radii: 1.4142135624, 1.4142135624, 1.4142135624, 1.4142135624   (sqrt2 = 1.4142135624, 2/sqrt3 = 1.1547005384)
+DONE

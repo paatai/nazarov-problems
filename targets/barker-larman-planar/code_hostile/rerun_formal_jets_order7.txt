@@ -1,0 +1,12 @@
+order delta^3: remainder mod W0 = 0
+  v_2 = differential polynomial with 2 terms; max derivative order 1
+    W0*(W0 - 3*W1)/6
+   sup|v_2| for w1 = sin(2 theta): 5.9021e-01
+order delta^5: remainder mod W0 = 0
+  v_4 = differential polynomial with 7 terms; max derivative order 3
+    -W0*(W0**3 - 4*W0**2*W1 + 4*W0**2*W2 - 3*W0**2*W3 + 7*W0*W1**2 - 18*W0*W1*W2 - 9*W1**3)/72
+   sup|v_4| for w1 = sin(2 theta): 7.2201e-01
+order delta^7: remainder mod W0 = 0
+  v_6 = differential polynomial with 19 terms; max derivative order 5
+   sup|v_6| for w1 = sin(2 theta): 3.7110e+00
+DONE

@@ -33,7 +33,7 @@
 (Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237, DOI~10.1142/9789814324359\_0106; \S5.2
 ``The number of connected components'', after Theorem~5.6 (p.~23 of the arXiv v1 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- near every separable harmonic $Y_{n,m}=P_n^m(\cos\theta)\cos m\varphi$ (and its rotations), every harmonic in a neighbourhood, which is not quantified, has at most $m(n-m+1)$ nodal components; for $n=2m$ this is the count $m(m+1)$ of the constructions of Leydold and of Eremenko--Jakobson--Nadirashvili, which is therefore exactly optimal there (new as far as we can tell); the maximum of $N(g)$ is attained by nonsingular harmonics (folklore); claimed and under audit, not yet verified: a two-scale construction giving $\kappa_N\ge\frac14+0.00108$, which would disprove, for large even degree, Leydold's 1993 conjecture that his count is the maximum for nonsingular harmonics of even degree; open: the value of $\kappa_N$, and any upper bound for $\kappa_N$ better than the Pleijel-type bound $0.691-\delta$ for nodal domains; paper in preparation (after the audit of the two-scale construction) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -78,11 +78,16 @@ bounds apply to $D(g)$, hence to $N(g)$.
 \item \emph{Lower bound for nodal domains}: the separable harmonics $P_n^m(\cos\theta)\cos m\varphi$ with $m\approx n/2$
 have $\frac12n^2+O(n)$ nodal domains (but a connected nodal set). Leydold's conjecture \cite{Ley96}: the maximum of
 $D(g)$ is $\frac12(n+1)^2$ for odd $n$ and $\frac12n(n+2)$ for even $n$; it is verified only for $n\le6$.
-\item \emph{Lower bound for nodal components}: Eremenko--Jakobson--Nadirashvili \cite{EJN07} perturb separable harmonics
+\item \emph{Lower bound for nodal components}: Leydold's thesis \cite[Theorem~1, p.~63]{Ley93} constructs nonsingular
+harmonics of degree $2k$ with $k^2+k+1$ nodal domains, i.e.\ $k^2+k$ nodal components, and conjectures
+\cite[Remark, p.~66]{Ley93} that this is the maximal number of nodal domains of nonsingular harmonics of even degree,
+i.e.\ that $\frac14$ is optimal there. Eremenko--Jakobson--Nadirashvili \cite{EJN07} perturb separable harmonics
 to obtain harmonics of degree $n$ whose nodal sets have $\sim n^2/4$ components (ovals), and write: ``It seems difficult
 to determine the largest possible number of components of the nodal set of a spherical harmonic of given degree.'' A
-count recorded in the catalog (checker's own, unverified) indicates that perturbing separable harmonics cannot give
-more than about $n^2/4$ ovals.
+count recorded in the catalog (checker's own) indicates that perturbing separable harmonics cannot give
+more than about $n^2/4$ ovals; this holds only for small perturbations (Section~3, item (2), in a neighbourhood
+that is not quantified), and a larger, two-scale perturbation is claimed to beat $n^2/4$ (Section~3, item (3), under
+audit).
 \item \emph{Best known now}: $\kappa_D\in[\frac12,\,0.691-\delta]$ and $\kappa_N\in[\frac14,\,0.691-\delta]$, with a
 tiny absolute $\delta>0$. Lewy \cite{Lew77}: no nontrivial lower bound for $N(g)$ itself.
 \item \emph{Most recent confirmation of openness}: Badger--Jeznach, Ann.\ Henri Lebesgue (2026) \cite{BJ26}: ``Except
@@ -92,7 +97,30 @@ statement newer than \cite{EJN07} was found. Searches of Dec.~6, 2026 (arXiv, Op
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result (modest).
+
+\begin{quote}
+\textbf{Answer (partial): the $\frac14$ construction cannot be improved by small perturbations of separable harmonics; an improvement of $\kappa_N$ beyond $\frac14$ by a two-scale perturbation is claimed but not yet verified.} Notation as in the Precise restatement; $Y_{n,m}=P_n^m(\cos\theta)\cos m\varphi$, $1\le m\le n$, are the separable harmonics, and $g$ is \emph{nonsingular} if $\nabla g\ne0$ on $Z(g)$.
+\begin{itemize}
+\item[(1)] \emph{Maximisers are nonsingular} (Proposition~1; folklore). Every $g\in\mathcal H_n\setminus\{0\}$ has a neighbourhood on which $N\ge N(g)$; consequently $\max_{\mathcal H_n}N=\max\{D(g)-1:\ g\in\mathcal H_n\text{ nonsingular}\}$.
+\item[(2)] \emph{Local optimality of the $\frac14$ construction} (Theorem~3). For $1\le m\le n$ there is a neighbourhood $U$ of $Y_{n,m}$ in $\mathcal H_n$ such that $N(g)\le m(n-m+1)$ for every $g\in U$. Hence every harmonic close enough to a separable harmonic (of any order $m$, after any rotation) has at most $\max_mm(n-m+1)=\lfloor(n+1)^2/4\rfloor$ nodal components; for $n=2m$ this is $m(m+1)$, exactly the count of the constructions of \cite{Ley93} and \cite{EJN07}. The neighbourhood $U$ is not quantified.
+\item[(3)] \emph{Claimed, under audit (not verified): $\kappa_N\ge\frac14+0.00108$} (Theorem~4). For $n\equiv0\pmod{28}$ large, the harmonic
+\[
+g=Y_{n,n/2}-n^{-6}\sin^n\theta\cos n\varphi+2^{-n}n^{-10}\,Y_{n,n/28}
+\]
+is claimed to have at least $(\frac14+c_0-o(1))n^2$ nodal components, where the constant $c_0=0.0010820\ldots$ is an explicit integral. Its proof rests on a tube lemma (Lemma~T), which is under audit together with the theorem. If verified, this would disprove, for large even degree, the conjecture in \cite[Remark, p.~66]{Ley93}.
+\end{itemize}
+
+\emph{Proof in brief.} (1): $g$ changes sign near each component of $Z(g)$, so components persist under small perturbations; nonsingular harmonics are dense, and $D=N+1$ for them. (2): $Z(Y_{n,m})$ is a grid of $n-m$ parallels and $2m$ half-meridians, with $2m(n-m)$ nondegenerate crossings and two poles. A nearby nonsingular $g$ resolves every crossing, and counting how the $m(n-m+1)$ positive faces of the grid can merge through crossings and at the poles gives $D(g)\le1+m(n-m+1)$; singular $g$ are handled by (1). The blind reconstruction gave an independent count: each component uses at least two of the $2m(n-m)$ arcs of parallels, except at most $2m$ components, which use exactly one. (3), as claimed: the middle term resolves the crossings in the band $|\cos\theta|<\frac{\sqrt3}2$ as in \cite{EJN07}; in the polar caps, where $Y_{n,n/2}$ is exponentially small, the last term dominates and draws its own grid, which $Y_{n,n/2}$ resolves; the extra ovals in the caps give $c_0n^2$.
+
+\emph{Credit.} (1) is folklore. (2) is new as far as we can tell: a local, sharp confirmation of Leydold's conjecture near every separable harmonic. No improvement over $\frac14$ was found in the literature, so (3) would be new.
+
+\noindent\emph{Still open:} the value of $\kappa_N$ (and of $\kappa_D$); any upper bound for $\kappa_N$ better than the Pleijel-type bound $0.691-\delta$ for nodal domains; the size of the neighbourhood in (2); and, pending the audit of (3), Leydold's conjecture for nonsingular harmonics of even degree.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/spherical-harmonic-components/AUDIT.md}.\\
+Paper: in preparation (after the audit of Theorem~4).\par}
 
 \begin{thebibliography}{99}
 \bibitem{NS10} F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proc.\ ICM 2010, Vol.~III,
@@ -106,6 +134,7 @@ the sphere}, Comm.\ Partial Differential Equations \textbf{2} (1977), 1233--1244
 Ann.\ Henri Poincar\'e \textbf{15} (2014).
 \bibitem{Don14} H.~Donnelly, \emph{Counting nodal domains in Riemannian manifolds}, Ann.\ Global Anal.\ Geom.\
 \textbf{46} (2014), 57--61.
+\bibitem{Ley93} J.~Leydold, \emph{Nodal properties of spherical harmonics}, PhD thesis, Vienna, 1993.
 \bibitem{Ley96} J.~Leydold, \emph{On the number of nodal domains of spherical harmonics}, Topology \textbf{35} (1996),
 301--321.
 \bibitem{EJN07} A.~Eremenko, D.~Jakobson, N.~Nadirashvili, \emph{On nodal sets and nodal domains on $\mathbb S^2$ and

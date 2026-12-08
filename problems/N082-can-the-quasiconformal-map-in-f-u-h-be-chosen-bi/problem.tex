@@ -34,7 +34,7 @@ Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412, DOI~
 Section~7.1 ``Quasi-conformal or $C^1$-smooth?'' (p.~30 of the arXiv v2 PDF). Theorem and lemma numbers follow arXiv
 v2.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest), negative for the natural construction --- the quasiconformal map $h$ of \cite[Lemma~3.4]{NPS} is not uniformly bi-Lipschitz on $\frac12\mathbb D$, already for constant potentials $q\equiv\lambda\ne0$ and for every positive solution $\varphi$ bounded above and below, so no bound $C(\|q\|)$ holds for that map (new as far as we can tell); every admissible map has the same, forced, Beltrami phase $\overline{u_z}/u_z$, $u=F/\varphi$, and only the amplitude is free; exact models (one critical point of any order, plane waves) are uniformly bi-Lipschitz (known in substance); a residue formula shows that the first-order term of the distortion is unbounded (it grows like $\log N$ for $N-1$ critical points on a ring with a gap); open: whether some other admissible map is uniformly bi-Lipschitz, and the one-sided Lipschitz bound for the map of \cite{NPS}, which would already remove the factor $\sqrt{\log\log\lambda}$; paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -101,7 +101,35 @@ differential) would not by itself decide N081.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result (modest).
+
+\begin{quote}
+\textbf{Answer (partial): no for the map constructed in \cite{NPS}, already for constant $q$; whether another admissible map works remains open.} Let $\|q\|\le\varepsilon_0$, let $F\not\equiv0$ be a real solution of $\Delta F+qF=0$ in $\mathbb D$ and $\varphi>0$ a solution of the same equation, and put $u=F/\varphi$ (nonconstant). A triple $(\varphi,U,h)$ is \emph{admissible} if $h$ is a homeomorphism of $\mathbb D$ onto a domain, $U$ is harmonic on $h(\mathbb D)$ and $F=\varphi\,(U\circ h)$. The \emph{NPS map} is the map $h\colon\mathbb D\to\mathbb D$, $h(0)=0$, of \cite[Lemma~3.4]{NPS}, with Beltrami coefficient $\mu_h=m\,\overline{u_z}/u_z$, $m=(1-\varphi^2)/(1+\varphi^2)$ (the $\mu$ of Section~\ref{sec:prev}). We distinguish two readings of the Question: (Q2-int) some admissible $h$ with $h(\mathbb D)=\mathbb D$, $h(0)=0$, $K\le1+C\|q\|$ and $|\varphi-1|\le C\|q\|$ is $L$-bi-Lipschitz on $\frac12\mathbb D$, with $L$ absolute; (Q2-Lip) the one-sided version: $h$ is $K_0$-quasiconformal, $c\le\varphi\le C$, and $\sup_{\frac12\mathbb D}|Dh|\le L$ (for quasiconformal $h$ equivalently $J_h\le C'$).
+\begin{itemize}
+\item[(1)] \emph{The NPS map} (Corollary~5.1). Let $q\equiv\lambda$ with $\lambda\in\R\setminus\{0\}$, $|\lambda|$ small, and let $\varphi$ be any positive solution of $\Delta\varphi+\lambda\varphi=0$ in $\mathbb D$ that is bounded above and below by positive constants (for instance the solution of \cite[Lemma~3.3]{NPS}). For every $L<\infty$ there is a solution $F$ of $\Delta F+\lambda F=0$ in $\mathbb D$ whose NPS map is not $L$-bi-Lipschitz on $\frac12\mathbb D$. So no bound $C(\|q\|)$ as in the Question holds for the map constructed in \cite{NPS}.
+\item[(2)] \emph{All admissible maps} (Theorem~1). Let $k\in[0,1)$. If $(\varphi,U,h)$ is admissible with $h$ an orientation-preserving quasiconformal homeomorphism, $|\mu_h|\le k$, then
+\[
+\mu_h=\kappa\,\frac{\overline{u_z}}{u_z}\ \text{a.e.},\qquad\kappa=\frac{1-c}{1+\bar c},
+\]
+for a measurable $c$ with $|1-c|\le k|1+c|$ a.e.\ and $\operatorname{Re}\partial_z(c\,\overline{u_z})=0$ in $\mathcal D'(\mathbb D)$; conversely, every such $c$ gives an admissible triple with $h\colon\mathbb D\to\mathbb D$, $h(0)=0$, and $h$ is unique up to post-composition with a rotation. The NPS map is $c=\varphi^2$. Thus the phase $\overline{u_z}/u_z$ of $\mu_h$, which jumps at every critical point of $u$, is forced; only the amplitude $\kappa$ is free.
+\item[(3)] \emph{Exact models} (Theorem~3, Proposition~3.4). For $|b|<1$ and $k\ge0$ the map $h(z)=z\,(1+b(\bar z/z)^{k+1})^{1/(k+1)}$ solves $h_{\bar z}=b(\bar z/z)^kh_z$ (one critical point of order $k$) and is $\frac{1+|b|}{1-|b|}$-bi-Lipschitz on $\C$, uniformly in $k$. For $u_z=e^{\lambda z}$ (no critical points, oscillating phase) the equation $h_{\bar z}=b\,e^{-2i\operatorname{Im}(\lambda z)}h_z$ has a $\frac{1+|b|}{1-|b|}$-bi-Lipschitz solution on $\C$, uniformly in $\lambda$.
+\item[(4)] \emph{Residue formula} (Theorem~4, Proposition~4.3). Let $G$ be a polynomial, $P'=G$ and $\nu=\overline G/G$. For every disc $D$ containing the zeros $Z(G)$ and $z_0$, the Beurling transform of $\nu\mathbf 1_D$ at $z_0$ exists, does not depend on $D$, and equals
+\[
+B\nu(z_0)=\sum_{a\in Z(G)\setminus\{z_0\}}\overline{\bigl(P(a)-P(z_0)\bigr)}\,\operatorname*{Res}_{w=a}\frac1{G(w)(w-z_0)^2};
+\]
+it is the first-order term in $b$ of $\partial_zh$ for the principal solution of $h_{\bar z}=b\,\nu\mathbf 1_D\,h_z$. For the ring with a gap, $G_N(w)=(w^N-1)/(w-1)$ and $\nu_N=\overline{G_N}/G_N$, one gets $B\nu_N(1)=1-H_N$ and $B\nu_N(0)=\frac1N-\frac1{N-1}$, $H_N=\sum_{j\le N}1/j$; so the first-order distortion is unbounded and grows like $\log N$.
+\end{itemize}
+
+\emph{Proof in brief.} (2): write $U=\operatorname{Re}W$ with $W$ holomorphic; then $W\circ h=u+i\tilde v$ with $\tilde v_{\bar z}=ic\,\overline{u_z}$, and the Beltrami equation of $W\circ h$ reads $(1-c)\,\overline{u_z}=\mu_h(1+\bar c)\,u_z$; the converse uses the Poincar\'e lemma and the measurable Riemann mapping theorem. (3): explicit formulas; for instance $h^{k+1}=z^{k+1}+b\bar z^{k+1}$ gives $h_z=(z/h)^k$, and the plane-wave solution is a shear $z+\eta(\operatorname{Im}z)$ after a rotation. (4): Green's formula and residues; the ring values are sums over roots of unity. (1): blow up at a point $z^*$ with $\varphi(z^*)\ne1$: explicit solutions of $\Delta F+\lambda F=0$ whose rescalings $F(z^*+\delta\zeta)$ tend to $\operatorname{Re}\sum_{j\le N}e^{i\alpha}\zeta^j/j$ turn uniformly bi-Lipschitz NPS maps into uniformly bi-Lipschitz solutions of $h_{\bar z}=\beta e^{i\gamma}\nu_N\,h_z$ with $\beta=|m(z^*)|\ne0$, for every $\gamma$; the holomorphic dependence on the amplitude and Schwarz's lemma bound the first-order term $B\nu_N(1)-B\nu_N(0)$ by a constant depending on $L$ and $\beta$, which contradicts (4) for large $N$. The blind reconstruction proved (1) independently by a soft argument (Runge polynomials approximating $1/(1-w)$ force a radial stretch, which is not bi-Lipschitz).
+
+\emph{Credit.} The similarity principle behind (2) and the models (3) are known in substance (the first model is the local Teichm\"uller map). New as far as we can tell: the parametrization (2) of all admissible maps, the residue formula and the ring computation (4), and the failure (1) for the NPS map.
+
+\noindent\emph{Still open:} (Q2-int), i.e.\ whether a different choice of the free amplitude in (2) gives a uniformly bi-Lipschitz map; and (Q2-Lip) for the NPS map, which would already remove the factor $\sqrt{\log\log\lambda}$ in \cite[Theorems~1.4 and 3.2]{NPS}. A single blow-up as in (1) cannot disprove (Q2-int), since the amplitude can be made to vanish at any one point; the smallest missing lemma is a lower bound on the local scale factor of the blow-ups.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/bilipschitz-factorization/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/bilipschitz-factorization/}).\par}
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},

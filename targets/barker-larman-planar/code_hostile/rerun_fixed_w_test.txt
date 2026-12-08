@@ -1,0 +1,5 @@
+K=12 FREE=0 delta=0.1 its=4 max|ell_m| (m=2 mod 4,<152) = 6.523e-11  |v_top3|=1.99e-10 |w_top3|=0.00e+00
+K=12 FREE=0 delta=0.15 its=40 max|ell_m| (m=2 mod 4,<152) = 1.881e-07  |v_top3|=2.30e-07 |w_top3|=0.00e+00
+K=12 FREE=0 delta=0.2 its=40 max|ell_m| (m=2 mod 4,<152) = 1.211e-05  |v_top3|=7.72e-06 |w_top3|=0.00e+00
+K=12 FREE=0 delta=0.25 its=40 max|ell_m| (m=2 mod 4,<152) = 1.313e-04  |v_top3|=7.20e-05 |w_top3|=0.00e+00
+DONE (the K=20 runs were stopped by the auditor before producing output; only the K=12 lines above are results)

@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:35 PT (= 21:35 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 13:36 PT (= 21:36 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -459,7 +459,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   defect ≤ 2·10⁻¹³, bodies differing by up to 0.5. Missing: Lemma L* (an exact solution; one counterexample suffices). Phase 2 (constructor A resumed,
   computer-assisted Newton–Kantorovich or analytic Newton scheme; constructor_A_phase2.md; bc-ca9da313…), hostile audit incl. independent high-
   precision check of the near-counterexample (bc-a00223de…) running; blind level 1 (13:14 PT): Thm A, Prop 2, Thm C all VALID (unique ergodicity of
-  σ² for irrational ρ; sign alternation; at least 4 intersection components; bonus: area-identity reproof of Barker–Larman Lemma 2).
+  σ² for irrational ρ; sign alternation; at least 4 intersection components; bonus: area-identity reproof of Barker–Larman Lemma 2). Hostile (13:35
+  PT): no fatal error; near-counterexample confirmed at 40 digits; auditor's own pairs: (K, R_{π/2}K) differing by 0.78 with defect 3.6e−14, (K, −K)
+  with 5e−15; Thm A(ii)–(iii), C(b)–(c), Props 3–6 new AFAWCT. **Interim verdict (13:38 PT): VERIFIED Thm A, Prop 2, Thm C(b)–(d) → N116 PARTIAL
+  (modest)**; Props 3–6 hostile only; L* open (phase 2 running).
 - bm-energy-real-variable (P038-Q2 / N151): real-variable proof of the Beurling–Malliavin energy theorem. Note-writer + constructor A (bc-ae712ec8…).
 - Remaining never-attempted STILL OPEN problems (37, all rated low or unassessed): N010 N027 N029 N038 N041 N045 N050 N051 N053 N054 N062 N073
   N081 N086 N088 N091 N108 N109 N110 N112 N113 N114 N115 N118 N122 N155 N156 N160 N164 N169 N174 N183 N189 N190 N205 N213 N219. Candidates for

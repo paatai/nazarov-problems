@@ -52,3 +52,8 @@ Theorem 3 (the log-corrected bound κ(c)|E|^c(log(e/|E|))^{c−1} fails), with t
 version, left open by the first pass, is proved; with the first pass, the exponent c is optimal and the ideal bound κ(c)|E|^c fails).
 **One proof only:** Theorem S (the sharp lower bound κ_2|E|^c(log(1/|E|))^{−2(1−c)}, which with Theorem 3 would determine the sharp order). Launched:
 hostile audit of Theorem S and an independent level-1 blind reconstruction of it.
+- Theorem S, hostile audit (bc-0d15d540…, `audit_hostile_N146_S.md`, md5 1b0c4b64…), finished 2026-12-08 13:27 PT: Lemma 1.2 and Theorem S VALID (every
+  inequality, constant and quantifier checked); the sharpness claim VALID WITH FIXES (at every fixed δ the endpoint example gives |F|/φ(|E|) →
+  (2δ/e)^{2(1−c)}; write out the general-δ computation or cite constructor B's Theorem 3(b); one sentence on continuity of m ↦ |E_m|; the upper constant
+  depends on δ; Ransford citation to be checked). Novelty: new as far as we can tell (the method is classical). The auditor sketches a uniform-in-δ
+  Theorem S′ (unaudited). Independent blind reconstruction of Theorem S (bc-b90e80c8…) pending.

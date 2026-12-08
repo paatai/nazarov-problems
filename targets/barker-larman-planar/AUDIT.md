@@ -1,0 +1,46 @@
+# AUDIT — barker-larman-planar (P137-Q5 / N116)
+
+Question (Alfonseca–Nazarov–Ryabogin–Yaskin, Problem 5; Barker–Larman): if convex bodies K₁, K₂ contain the closed unit disc B in their interiors and
+every line tangent to the unit circle cuts chords of equal length from K₁ and K₂, must K₁ = K₂? STILL OPEN (even in the plane). Notation of NOTE §2:
+𝒦 = {K : B ⊂ int K}, chord lengths ℓ_K, Poncelet map σ_K, rotation number ρ(σ_K); (BL) = uniqueness; (CE_{p/q}) = counterexamples near sec(πp/q)·B.
+
+## Claims under audit (constructor A, finished 2026-12-08 12:54 PT; `constructor_A.md`, md5 36d60ad3911f1fd401ecaacb9572b392, commit f8c0757)
+Proposition 1 (coordinates, Poncelet map, chord map); Theorem A (first variation L_σh = h + (h∘σ)σ′; kernel trivial for irrational or odd-denominator
+rotation number; for even N nontrivial iff σ^N = id on an open arc; the disc case); Proposition 2 (two bodies with equal chords: Z ≠ ∅, invariance,
+sign alternation, equal rotation numbers — reproving Barker–Larman's Lemma 2); Theorem C ((a) rotation number near discs; (b) at least π/(qη)
+intersection components near discs with q odd; (c) uniqueness in finite-dimensional classes near discs with q odd; (d) at most 3 intersection
+components ⇒ K₁ = K₂); Propositions 3–4 (exact identities near a disc; the reduction ℓ_K = ℓ_{R_{π/2}K} ⇔ P(v+w) = P(v−w)); Propositions 5–6 (formal
+solutions to all orders; the obstruction for fixed w); numerics (§7: convex pairs K ≠ R_{π/2}K near √2·B with chord defect ≤ 2·10⁻¹³). Missing: Lemma
+L* (an exact solution), being attacked in phase 2 (`constructor_A_phase2.md`).
+
+## Launched (2026-12-08 12:58 PT)
+- Constructor A phase 2 on Lemma L* (computer-assisted Newton–Kantorovich or analytic Newton scheme): bc-ca9da313… → `constructor_A_phase2.md`.
+- Hostile audit of the frozen file, with an independent high-precision check of the near-counterexample: bc-a00223de… → `audit_hostile.md`.
+- Blind reconstruction, level 1 (H1 = Theorem A, H2 = Proposition 2, H3 = Theorem C(b), (d)): bc-8303ae02… → `blind_reconstruction.md`.
+
+## Blind reconstruction, level 1 (bc-8303ae02…, `blind_reconstruction.md`, md5 27d3e335…), finished 2026-12-08 13:14 PT — recorded by the coordinator
+All three statements **VALID** with independent proofs: H1 (implicit differentiation of σ_t^{−1} = id − 2 arctan r_t; L_σh = 0 means μ = h dθ satisfies
+μ∘σ = −μ; unique ergodicity of σ² for irrational ρ; for ρ = p/N, |μ| lives on Fix σ^N where μ = (−1)^N μ; a twisted bump for even N); H2 (sgn(r₁ − r₂)(σ_iθ)
+= sgn(r̃₁ − r̃₂)(θ) for any two bodies, so equal chords give sign alternation); H3 (Z ≅ ∂K₁ ∩ ∂K₂; σ₁ rotates the m gaps of Z, sign alternation forces an
+even orbit length n with ρ = c′/n, ρ ∈ (0, ½) excludes n = 2, so m ≥ 4; near sec β·B, 1/(nq) ≤ |ρ − p/q| ≤ η/π). Bonus: an area identity reproves
+Barker–Larman's Lemma 2.
+
+## Hostile audit (bc-a00223de…, `audit_hostile.md`, md5 9962d4a7…), finished 2026-12-08 13:35 PT — recorded by the coordinator
+No fatal error. VALID: Proposition 1, Theorem A, Proposition 2, Theorem C, Propositions 3, 4 and 6. VALID WITH FIXES: Proposition 5 (state that g is
+R-odd; quantify "small" in 5(d)). Numerics: the near-counterexample is confirmed at 40 digits; every row of the §7 table reproduces, with convexity and
+B ⊂ int K certified; the auditor's own solver finds pairs (K, R_{π/2}K) differing by 0.78 with defect 3.6·10⁻¹⁴ and pairs (K, −K) differing by 0.24 with
+defect 5·10⁻¹⁵ — in the same symmetry class 10⁸ to 10^{11.5} times below the fixed-w floor. Reporting issues: δ is normalised two ways (δ_r ≈ √2·δ_ρ);
+the fixed-w law depends on the family (about 23·e^{−π²/(2δ_r)} in the class the candidates use); two stored runs unreported; minor citation and
+attribution fixes. Novelty: Proposition 1 and Theorem C(d) known in substance; the parity part of Proposition 2 is Barker–Larman's Lemma 2; Theorem A(ii)–
+(iii), Theorem C(b)–(c), Propositions 3–6 and the planar near-counterexamples NEW AS FAR AS WE CAN TELL. Added: a compactness reformulation — a
+counterexample exists iff the minimum of the chord defect over a compact class of bodies is zero. Lemma L* is unproved; the problem remains open.
+
+## Coordinator's verdict (interim, 2026-12-08 13:38 PT)
+**VERIFIED (hostile audit + blind reconstruction):** Theorem A (first-variation kernel: trivial for irrational or odd-denominator rotation numbers;
+the even case; the disc case), Proposition 2 (equal rotation numbers and sign alternation; parity = Barker–Larman Lemma 2), Theorem C(b) (near a
+disc sec β·B with β/π = p/q, q odd, two distinct bodies with equal chords have at least π/(qη) boundary-intersection components) and its consequence
+C(c) (uniqueness near such discs in finite-dimensional classes), C(d) (at most 3 components ⇒ K₁ = K₂; known in substance). **Hostile only:**
+Propositions 3–6 (the exact reduction near √2·B and the formal solutions). **Numerical (evidence only):** convex pairs K ≠ R_{π/2}K and K ≠ −K with
+chord defects down to 10⁻¹⁴–10⁻¹⁵, confirmed independently at 40 digits.
+**N116 PARTIAL (modest).** Open: Lemma L* — an exact counterexample (phase 2 running); a positive answer would be a counterexample to (BL), i.e. the
+answer to Problem 5 would be negative.

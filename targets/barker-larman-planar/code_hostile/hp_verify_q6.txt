@@ -1,0 +1,22 @@
+== ../code_A/coeffs_p1_q6_s2_M30_R3_d0.01.npy  (M=30, s=2, dps=40, grid 2048 + 256 random thetas)
+   max_grid |ell(t)-ell(t+2pi/s)| = 5.97154e-14;  max_random = 5.97029e-14
+   defect spectrum, largest modes: m=11:1.93e-14, m=19:1.82e-14, m=23:1.44e-14, m=3:1.36e-14, m=25:9.86e-15, m=7:2.95e-15
+   ell range [1.1546810649, 1.1548443890]
+   max|rho_K - rho_gK| = 0.0200;  Hausdorff(K, gK) = 0.0200
+   min rho (grid) = 1.144846, certified > 1.144845;  min k (grid) = 1.2107, certified > 1.2107 (Lip 0.417, h 9.59e-05)
+   #common boundary pts = 6; their radii: 1.1546956700, 1.1547102754, 1.1546956700, 1.1546956700, 1.1547102754, 1.1546956700   (sqrt2 = 1.4142135624, 2/sqrt3 = 1.1547005384)
+== ../code_A/coeffs_p1_q6_s2_M30_R3_d0.02.npy  (M=30, s=2, dps=40, grid 2048 + 256 random thetas)
+   max_grid |ell(t)-ell(t+2pi/s)| = 3.80291e-14;  max_random = 3.80263e-14
+   defect spectrum, largest modes: m=11:1.99e-14, m=3:1.85e-14, m=9:2.62e-15, m=5:2.27e-15, m=7:1.22e-15, m=23:8.83e-16
+   ell range [1.1543814870, 1.1553767426]
+   max|rho_K - rho_gK| = 0.0400;  Hausdorff(K, gK) = 0.0400
+   min rho (grid) = 1.135273, certified > 1.135270;  min k (grid) = 1.0967, certified > 1.0967 (Lip 0.926, h 9.59e-05)
+   #common boundary pts = 6; their radii: 1.1546207838, 1.1548601302, 1.1546207838, 1.1546207838, 1.1548601302, 1.1546207838   (sqrt2 = 1.4142135624, 2/sqrt3 = 1.1547005384)
+== ../code_A/coeffs_p1_q6_s2_M30_R3_d0.04.npy  (M=30, s=2, dps=40, grid 2048 + 256 random thetas)
+   max_grid |ell(t)-ell(t+2pi/s)| = 3.01999e-12;  max_random = 3.02021e-12
+   defect spectrum, largest modes: m=11:1.44e-12, m=3:1.43e-12, m=5:5.93e-13, m=19:2.62e-13, m=1:2.36e-13, m=9:1.60e-13
+   ell range [1.1544836376, 1.1570786655]
+   max|rho_K - rho_gK| = 0.0801;  Hausdorff(K, gK) = 0.0801
+   min rho (grid) = 1.117012, certified > 1.117005;  min k (grid) = 0.8941, certified > 0.8940 (Lip 2.17, h 9.59e-05)
+   #common boundary pts = 6; their radii: 1.1547782558, 1.1545451821, 1.1547782558, 1.1547782558, 1.1545451821, 1.1547782558   (sqrt2 = 1.4142135624, 2/sqrt3 = 1.1547005384)
+DONE

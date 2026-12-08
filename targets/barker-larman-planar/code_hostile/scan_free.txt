@@ -1,0 +1,15 @@
+FREE M=32 RES=3 delta=0.25 WP=3: its=2 max|L_m|(m=2 mod 4,<= 96)=3.685e-14 max|D|=2.167e-13 [low m<=M 3.69e-14, high m>M 2.30e-14] min rho=1.2001 min k=0.524 max|c_(4k+2),k>=1|=3.80e-04 |c_M|=1.1e-09
+FREE M=32 RES=3 delta=0.3 WP=3: its=60 max|L_m|(m=2 mod 4,<= 96)=2.670e-15 max|D|=2.220e-14 [low m<=M 1.54e-15, high m>M 2.67e-15] min rho=1.1687 min k=0.487 max|c_(4k+2),k>=1|=5.04e-03 |c_M|=5.0e-10
+FREE M=32 RES=3 delta=0.35 WP=3: its=19 max|L_m|(m=2 mod 4,<= 96)=1.043e-12 max|D|=5.513e-12 [low m<=M 1.85e-13, high m>M 1.04e-12] min rho=1.1381 min k=0.375 max|c_(4k+2),k>=1|=8.35e-03 |c_M|=6.8e-09
+FREE M=32 RES=3 delta=0.4 WP=3: its=33 max|L_m|(m=2 mod 4,<= 96)=7.152e-11 max|D|=3.247e-09 [low m<=M 4.71e-13, high m>M 1.80e-10] min rho=1.1100 min k=0.264 max|c_(4k+2),k>=1|=1.24e-02 |c_M|=1.1e-07
+FREE M=32 RES=3 delta=0.45 WP=3: its=35 max|L_m|(m=2 mod 4,<= 96)=4.660e-08 max|D|=1.110e-05 [low m<=M 1.91e-08, high m>M 2.76e-07] min rho=1.0828 min k=-0.048 max|c_(4k+2),k>=1|=1.78e-02 |c_M|=2.2e-06
+FREE M=48 RES=3 delta=0.25 WP=3: its=14 max|L_m|(m=2 mod 4,<= 144)=3.598e-14 max|D|=2.007e-13 [low m<=M 3.60e-14, high m>M 2.11e-14] min rho=1.2001 min k=0.524 max|c_(4k+2),k>=1|=3.80e-04 |c_M|=2.0e-14
+FREE M=48 RES=3 delta=0.3 WP=3: its=6 max|L_m|(m=2 mod 4,<= 144)=2.463e-16 max|D|=4.441e-15 [low m<=M 1.73e-16, high m>M 2.46e-16] min rho=1.1655 min k=0.337 max|c_(4k+2),k>=1|=6.46e-04 |c_M|=6.6e-13
+FREE M=48 RES=3 delta=0.35 WP=3: its=60 max|L_m|(m=2 mod 4,<= 144)=3.698e-07 max|D|=1.884e-06 [low m<=M 3.70e-07, high m>M 1.26e-07] min rho=1.1298 min k=0.070 max|c_(4k+2),k>=1|=6.65e-03 |c_M|=9.9e-10
+FREE M=48 RES=3 delta=0.4 WP=3: its=60 max|L_m|(m=2 mod 4,<= 144)=1.307e-07 max|D|=1.711e-06 [low m<=M 1.31e-07, high m>M 9.08e-08] min rho=1.1170 min k=-0.076 max|c_(4k+2),k>=1|=1.95e-02 |c_M|=2.8e-08
+FREE M=48 RES=3 delta=0.45 WP=3: its=60 max|L_m|(m=2 mod 4,<= 144)=3.334e-06 max|D|=6.311e-05 [low m<=M 3.33e-06, high m>M 2.21e-06] min rho=1.0743 min k=-0.372 max|c_(4k+2),k>=1|=7.17e-03 |c_M|=2.8e-07
+FREE M=64 RES=3 delta=0.25 WP=3: its=2 max|L_m|(m=2 mod 4,<= 192)=1.158e-16 max|D|=3.553e-15 [low m<=M 1.16e-16, high m>M 1.29e-16] min rho=1.2001 min k=0.524 max|c_(4k+2),k>=1|=3.80e-04 |c_M|=2.0e-14
+FREE M=64 RES=3 delta=0.3 WP=3: its=5 max|L_m|(m=2 mod 4,<= 192)=1.191e-16 max|D|=3.997e-15 [low m<=M 1.19e-16, high m>M 1.31e-16] min rho=1.1656 min k=0.340 max|c_(4k+2),k>=1|=8.66e-04 |c_M|=9.0e-15
+FREE M=64 RES=3 delta=0.35 WP=3: its=16 max|L_m|(m=2 mod 4,<= 192)=4.505e-16 max|D|=8.882e-15 [low m<=M 4.50e-16, high m>M 3.07e-16] min rho=1.1341 min k=0.193 max|c_(4k+2),k>=1|=2.25e-03 |c_M|=1.6e-11
+FREE M=64 RES=3 delta=0.4 WP=3: its=58 max|L_m|(m=2 mod 4,<= 192)=1.565e-15 max|D|=3.508e-14 [low m<=M 1.52e-15, high m>M 1.69e-15] min rho=1.1074 min k=0.131 max|c_(4k+2),k>=1|=8.45e-03 |c_M|=2.0e-12
+FREE M=64 RES=3 delta=0.45 WP=3: its=60 max|L_m|(m=2 mod 4,<= 192)=6.407e-08 max|D|=3.085e-06 [low m<=M 6.41e-08, high m>M 3.23e-08] min rho=1.0944 min k=-1.245 max|c_(4k+2),k>=1|=3.70e-02 |c_M|=1.8e-09
