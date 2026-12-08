@@ -30,9 +30,9 @@ Written 2026-12-08, finished about 15:55 UTC by the system clock; the writer ran
   audit 1's sentence with "with $s<1$" replaced by "with $d_a+d_b<1$", as explained in change 1. `diff` against revision
   0 shows changes only on lines 132 and 645 and the three new lines 690–692 of the bibliography.
 - [So23], bibliographic data, checked on Crossref (doi:10.3390/mca28030065): "Notes on the Transversality Method for
-  Iterated Function Systems—A Survey", Boris Solomyak, Mathematical and Computational Applications (MCA) 28, issue 3,
-  article 65, MDPI, published 2023-05-04. This agrees with the entry.
-- [So23], content of the cited sections, checked on the open-access MDPI PDF (kept in /tmp only):
+  Iterated Function Systems—A Survey", Boris Solomyak, Mathematical and Computational Applications 28, issue 3,
+  article 65, published 2023-05-04. This agrees with the entry.
+- [So23], content of the cited sections, checked on the journal's open-access PDF (kept in /tmp only):
   - §4.1: Λ_λ = {Σ_{n≥0} a_nλ^n : a_n ∈ {0,1,3}}, s_λ = log 3/|log λ|, and subcritical λ ∈ (1/4, 1/3). The survey says:
     "It was shown by Y. Peres, K. Simon, and the author [29], using another version of transversality, that for
     Lebesgue-a.e. λ in this range the Hausdorff measure is zero, whereas the packing measure is positive and finite."

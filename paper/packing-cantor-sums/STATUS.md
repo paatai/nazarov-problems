@@ -54,8 +54,8 @@ that write.
 - Build: four pdflatex passes, in /tmp and then in place. There are no warnings, no undefined references and no over- or
   underfull boxes, and the auxiliary files are removed.
 - The only mention of companies or software agents is the required last line before the bibliography, in the unnumbered
-  "Acknowledgments" subsection and in the required wording. There is no other mention in the paper, this file or `code/`,
-  which were all grepped.
+  "Acknowledgments" subsection and in the required wording. There is no other mention in the paper, this file,
+  `REVISIONS.md` or `code/`, which were all grepped.
 - **Removal switch for the fixed-pair material.** Lines 46–48 of `main.tex` define `\newif\iffixedpair` and set `\fixedpairtrue`.
   - With `\fixedpairfalse` the following are omitted:
     - the keyword "Liouville numbers";
@@ -300,7 +300,7 @@ Crossref (DOI, title, authors, volume, issue, pages, year).
   - The discussion of Figure 1 says that, by Theorem 1.1(a), dim_H(K_γ + K_λ) = dim_H K_γ + dim_H K_λ for almost every
     point on each horizontal line, and by symmetry on every vertical line.
   - §2 restricts the measure µ to a fixed cylinder set of order N_I.
-- [So23]: doi:10.3390/mca28030065, Math. Comput. Appl. 28 (2023), no. 3, Paper No. 65 (MDPI, published 2023-05-04),
+- [So23]: doi:10.3390/mca28030065, Math. Comput. Appl. 28 (2023), no. 3, Paper No. 65 (published 2023-05-04),
   B. Solomyak, "Notes on the transversality method for iterated function systems—a survey". It was added in revision 1 in
   paper audit 2's text. The bibliographic data were checked on Crossref, and §§4.1, 4.2 and 5 on the open-access PDF, kept
   in /tmp only.
