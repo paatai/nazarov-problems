@@ -259,3 +259,92 @@ Script `code_audit2/spot2.py` (single-threaded, ~13 s), output `code_audit2/spot
 - Clean build in a `/tmp` copy: 3 passes, 0 warnings, 15 pages.
 - `STATUS.md` md5 values match the audited files. They must be recomputed after the fixes.
 - Third-party downloads are only in `/tmp/audit2_cites`. `code_audit2/` is 4 small files, under 40 KB.
+
+## Re-review of revision 1
+
+**Verdict: PASS.** No required fix remains.
+
+- **Version re-reviewed:** `main.tex` md5 35372423875ff14f355fbd6e0308062b (679 lines); `main.pdf` md5
+  8abef5bca30b4ecd47936b904e8122f9 (15 pp.).
+- **Method:**
+  - I took the audited version (md5 27a3b64e…) from commit 0240282 with a read-only `git show`.
+  - I diffed it word by word against revision 1 and checked every changed passage, both in the source and in a fresh
+    `/tmp` build.
+  - I read `REVISIONS.md`, `STATUS.md` and the revised paper. I did not read `AUDIT_paper_1.md`.
+
+### My required fixes
+
+| Item | Location in revision 1 | Result |
+|---|---|---|
+| M1 | Remark 6.2 | Applied verbatim: the conjugation bar, "for all $n\ge0$, that is, $\psi=0$". |
+| S1 | Remark 4.11 | Applied as a merged text (see below). 77.47 and 121.7β⁻⁴ are worded as unproved. |
+| S2 | Appendix A, "The variant of Remark 4.11" | Applied verbatim: "An implementation of the variant, which is not proved in this paper, gave …". |
+| S3 | Abstract | Applied verbatim. The abstract no longer speaks of "best" corrections, so no λ = 0 minimizer is presupposed. |
+| S4 | Appendix A, "Pipeline at λ = 0 (discrete model only)" | Applied verbatim. The pointer goes to Remark 4.10, the λ = 0 remark. |
+| C1–C4 | [dLKK], [Ki2], [Na], [Ba2] | All applied: Zbl 0372.42004, doi:10.5802/aif.1138, Zbl 0908.42002 and doi:10.1016/S1874-5849(01)80006-1. These are the identifiers I verified. |
+| P1 | §1.3, after Theorem 1.4 | Applied verbatim. In the PDF it reads "Theorems 1.2–1.4 … (Theorems 4.1 and 5.1); … Remark 9.5". The next sentence, "Together with the necessity of $(N_\beta)$, Theorems 1.2 and 1.3 give a characterization", is correct. |
+| STATUS.md | Rows "Thm. 1.4" and "Remark 4.11" | Both read as required. |
+
+Remark 4.11 now says:
+- "An independent argument, not reproduced here, gives a smaller constant. … That argument gives the constant
+  $K\approx77.47$ … $\approx121.7\,\beta^{-4}$ in Theorem 1.2 and every $C>\frac\pi2K\beta^{-4}$ in Theorem 1.3."
+- It then says: "Since the argument is not reproduced and we have not verified it in full, these constants are not claimed
+  in this paper, and nothing in the paper depends on them."
+
+This meets the requirement that the constants be worded as unproved. No theorem uses them, and the Appendix calls the
+variant "not proved in this paper".
+
+Optional polish, not required: replace both occurrences of "gives" in the first two sentences by "would give", so that
+the first two sentences do not assert what the last sentence disclaims.
+
+### Other changes
+
+All are correct and introduce no error.
+
+- **Proposition 1.7(b), restricted to $n\ge2$** in the statement, with "(for $n=1$ it is obvious)" deleted from the proof.
+  - The restriction is needed. For $n=1$, $\alpha_1=\pi$ and $\psi_1=-\sqrt2$, so $\|\psi_1\|_2=\sqrt2>1$ and $(B_\R)$ fails.
+  - For $n\ge2$ the frame identity $\sum_ju_ju_j^{\mathsf T}=\frac n2I$ holds. The rest of the proof is unchanged.
+  - My first pass accepted the false parenthetical; this fix corrects a slip I missed.
+- **(4.2), restricted to $a_jb_j>0$**, with the case $a_jb_j=0$ handled by the trivial bound $|\Re\ip{F_\lambda}{\psi_j}|\ge0$.
+  - The old claim that (4.2) "is trivial if $a_jb_j=0$" was inaccurate when $a_j=0<b_j$. In that case $f_\eps$ does not
+    depend on $\eps_j$, so the sign $\bar\eps_j$ is arbitrary.
+  - The conclusion of Theorem 4.1 was never affected. The revised proof is complete: (4.2) covers $a_jb_j>0$, the trivial
+    bound covers $a_jb_j=0$, and both pass to the weak limit. I also missed this in my first pass.
+- **Corollary 1.5, with $J$ countable.** The restriction is needed. For uncountable $J$ no admissible sequence $(a_j)$
+  exists, so largeness holds vacuously and the "only if" fails, for example for $\psi_j=0$.
+- **§1.5, items (2) and (3).**
+  - Item (2): the Lagrange multiplier is now labelled "formally", and the estimates are labelled "the estimates we tried,
+    which are not included here".
+  - Item (3): the non-self-adjointness is labelled as a numerical check, not reproduced. My own check
+    (`code_audit2/analytic_truncation.py`) agrees, with an asymmetry of 30–50%.
+  - The added mathematical statement is correct. For a closed convex set $B$, $\frac12\|f\|^2-\frac12\operatorname{dist}(f,B)^2=\sup_{g\in B}(\Re\ip fg-\frac12\|g\|^2)$
+    is convex with gradient $P_Bf$.
+  - The deduction is also correct. A map with a non-self-adjoint derivative at a point of differentiability is not a
+    gradient, and the metric projection is a Lipschitz gradient.
+- **Presentation and bibliography items.** All are correct:
+  - the definition of $U(\T)$, which matches Nazarov's lines 714–718 and 89–92;
+  - §1.4, with the cutoff choice pointing to Remark 9.2;
+  - §1.6, the doubled real system;
+  - §6, where $2\nst{\psi_j}^3/(\pi K_0)$ is the correct ratio;
+  - Remark 7.2, where $\pi/\arcsin(1/3)=9.2444$ is the same threshold;
+  - the renaming $b_j\to\tilde a_j$ in Theorem 5.1, which is complete: no `b_j` is left in §5, and the eight lines that
+    use $\tilde a_j$ are consistent;
+  - Remark 9.5, which points to Section 4;
+  - the deleted pointer to the code in Prop. 1.7(a);
+  - [Bg] no. 6 and [Bo] Zbl 0574.46039.
+
+### No other changes
+
+The diff contains only the passages listed in `REVISIONS.md`. Theorems 1.2, 1.3, 1.4, 4.1 and 5.1, Propositions 1.6, 7.1,
+1.7(a) and 1.7(c), all lemmas, and all constants are unchanged: $K_0$, $<143\beta^{-4}$, $\pi/2$, $1/91$, $\pi\beta^{-2}$,
+$1.144\beta^{-1}$, (9.1), 146, 73 and the 3π comparison.
+
+### Build and hygiene
+
+- **Build:** a fresh `/tmp` copy of `main.tex` (`/tmp/audit2r1_c4ab/build`), four pdflatex passes. The log has no warnings,
+  no undefined references or citations, and no over- or underfull boxes. The PDF has 15 pages, and its text is identical
+  to the repository `main.pdf` (pdftotext diff).
+- **Author:** the author line and the PDF Author field are "Curated by Paata Ivanisvili"; Creator and Producer are empty.
+- **Acknowledgment:** exactly "This work was done with Grok Bot and Cursor agents.", and it is the only such name in
+  `main.tex`, `STATUS.md` and `REVISIONS.md`.
+- **md5:** the values in `STATUS.md` (35372423…, 8abef5bc…) match the files.

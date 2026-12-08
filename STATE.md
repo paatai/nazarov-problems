@@ -23,7 +23,8 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - wat-conjecture (N166, N228): writer running (bc-026c4c7a…).
 - hinf-large (N140): paper drafted (18:01 PT; 15 pp.); paper audits 1 (18:30 PT) and 2 (18:24 PT): both PASS WITH FIXES (no mathematical
-  gap; local fixes); revision 1 done (18:37 PT; 15 pp.; REVISIONS.md); confirmation by both auditors: running.
+  gap; local fixes); revision 1 done (18:37 PT; 15 pp.; REVISIONS.md); re-review: audit 1 PASS (18:41 PT; cosmetic: restore a blank line in
+  the proof of Prop. 1.7, after audit 2); audit 2 running.
 - sphere-skeletons version 2 (N069 second pass: Lemma P for N = 3, dumbbell excluded): v2 drafted (18:00 PT; 33 pp.; new §8; v1 = commit
   ceb7129); v2 paper audits 1 (18:29 PT) and 2 (18:34 PT): both PASS WITH FIXES (audit 1: M1 proof of Thm 1.10(c), S1, C1, P1, P2;
   audit 2: Prop. 8.1 case ∞ ∈ A); v2 revision 1 done (18:41 PT; 34 pp.; REVISIONS.md); confirmation by both v2 auditors: running.
