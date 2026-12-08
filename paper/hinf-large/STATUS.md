@@ -285,12 +285,16 @@ files byte for byte. md5: `constants_v2.py` 0d38ea22… (version 2: dd9a6d21…)
 | Version | Files | Paper audit 1 | Paper audit 2 | Status |
 |---|---|---|---|---|
 | Version 2 | `main.tex` de8f3292…, `main.pdf` cd0c7e0d…, 22 pp. | PASS WITH FIXES (`AUDIT_paper_1_v2.md`): presentation fixes P1–P3; no mathematical, scope or citation fix; items 1–9 above checked completely, no error | PASS WITH FIXES (`AUDIT_paper_2_v2.md`): presentation fixes P1–P3; no mathematical, scope or citation fix; all new mathematics re-derived; items 1–9 above confirmed | required fixes applied in revision 1 |
-| Version 2, revision 1 (`REVISIONS.md`) | `main.tex` e86566b1…, `main.pdf` 0f1474f1…, 22 pp. | — | — | awaiting confirmation |
+| Version 2, revision 1 (`REVISIONS.md`) | `main.tex` e86566b1…, `main.pdf` 0f1474f1…, 22 pp. | PASS (re-review appended to `AUDIT_paper_1_v2.md`: only the 12 listed lines changed; P1–P3 verbatim; clean /tmp build; md5 match) | PASS (re-review appended to `AUDIT_paper_2_v2.md`: only the listed passages changed; P1–P3 exact; the other audit's truncated constants correct a rounding it had missed) | **FINAL** |
 
 The optional suggestions O1–O7 of audit 2 are not applied; revision 1 applies the required fixes only (see `REVISIONS.md`).
 
 ## Version 2: status
-**Version 2: awaiting confirmation of revision 1 by both paper auditors**
+**Version 2 FINAL** (passed two independent paper audits; both confirmations of revision 1 PASS on `main.tex` md5 e86566b1…, `main.pdf`
+md5 0f1474f1…, 22 pp.). Credit as recorded in `targets/hinf-large/AUDIT.md` (second pass): exponent 2 new as far as we can tell; N140 stays
+SOLVED; the order of the modulus form (between β⁻¹ and β⁻²) open. Marked final 2026-12-08 04:13 PT. Version 2 replaces version 1 as the paper of N140.
+
+(History) **Version 2: awaiting confirmation of revision 1 by both paper auditors**
 
 (History) Version 2: awaiting two independent paper audits (version 2 finished 11:32 UTC); both audits returned PASS WITH FIXES.
 Revision 1 written 2026-12-08, finished 11:59 UTC by the system clock; the writer performed no git operations.

@@ -1,4 +1,4 @@
-STATUS: v3 (2026-12-07 15:49 PT) — Theorem A VERIFIED (hostile audit + blind reconstruction): (b) YES for every $c<j_{0,1}$; (a) open beyond $j_{0,1}\lambda^{-1/2}$. N083 PARTIAL. Paper next. Claim tags: [proved], [conditional on X], [numerical], [failed], [open].
+STATUS: v4 (2026-12-08 04:13 PT) — second pass VERIFIED (hostile audit B + blind reconstruction B): (b_c) YES for EVERY c > 0 (C = 8.1k(c), k(c) = least k with $j_{k,1}>c$); radii $c_n/n$, $c_n\to\infty$, with ratio → 0 (log log loss); star obstructions sharp. First pass (v3): Theorem A, (b) YES for every $c<j_{0,1}$. Open: (a) with a fixed C beyond the wavelength scale. N083 PARTIAL. Claim tags: [proved], [conditional on X], [numerical], [failed], [open].
 
 # Target quasisymmetry-scale — N083 (catalog P034-Q3): at which scale does local quasisymmetry break?
 

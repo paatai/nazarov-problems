@@ -65,5 +65,25 @@ width π; background −2F_{n,1}|Im z| negative on the whole cap since c < j_{1,
 c²/ρ²; the 8.1/log λ_n form needs n ≥ 51, covered by n₀); W3 (diagonal argument over W2); W4 (Barta's inequality on a shifted sector; stronger explicit bound
 c·sinc(c/n) < w/sin(α/2) + j_{π/α,1}); W5 (the L¹ limit solves Δb + b = 0 and is ≤ 0; Green's identity against J₀). Numerics: actual harmonics change sign exactly at
 j_{1,1} and j_{2,1}.
-Status: blind B passed; hostile audit B (bc-60badcb4…) running.
+Status: blind B passed.
+
+## Hostile audit B (bc-60badcb4…, `audit_hostile_B.md`, audited `constructor_B.md` v2 and `code_B/`), finished 2026-12-08 04:13 PT — recorded by the coordinator
+No fatal error; **overall VALID WITH FIXES**. Correct as written: Lemmas 1.1, 1.2, 4.1, Proposition 3.1, Theorem B, Theorem B_k (every constant and condition,
+uniform in r ≤ c/n), Corollary C, Lemma 5.1, the statement of Proposition 5.5. Required fixes (all minor, fully specified in `audit_hostile_B.md` §5; none affects
+a main result): F1 Lemma 5.2 and Proposition 5.3 are false as stated (counterexample n = 2, c = 6): replace n > c/π by n > c/√6 (or use a_n = (n/c) sin(c/n));
+F2 Corollary D: replace the step "≤ 4.04(c_n+1)/log n ≤ 4.04 log log n/log n" by "≤ 4.04k_n/log n ≤ 4.04 max(1, log log n)/log n"; F3 Lemma 2.1 must state that S
+is odd (used in §4), and the gluing-length remark is corrected; F4 Corollary 5.4(ii) misses the case where the largest gap between rays exceeds π (add it or
+restrict); F5 the `code_B` docstring (the ∂̄ correction is ≈ 10⁻⁵, not < 10⁻¹⁰; the code uses the surrogate s); F6 §3 Remark (2) wording; F7 Proposition 5.5:
+the regularity hypothesis is automatic and the "kinked limit" alternative cannot occur (replacement sentence given); F8 numerics are evidence for k = 1, 2 only
+(n₀(k, c) at least doubly exponential for k ≥ 3); cosmetic: list n log n ≥ 202 among the conditions defining n₀(c). Numerics: independent recomputation with
+certified signs reproduces the k = 1, 2 tables; sign transitions at j_{1,1} and j_{2,1}. Literature (54 citing works of NPS screened; targeted searches):
+Theorems B, B_k, Corollaries C, D NEW AS FAR AS WE CAN TELL; jump function / ∂̄-gluing / transplantation partly known (NPS §6.1–6.2, first pass); Lemma 5.1
+KNOWN (Barta 1937); Proposition 5.3, Corollary 5.4 new AFAWCT but routine (Barta + sector eigenvalues); Proposition 5.5 partly known (standard ingredients).
+
+## Coordinator's verdict on the second pass (2026-12-08 04:13 PT)
+**VERIFIED (passed hostile audit B and blind reconstruction B): Theorem B** (every c < j_{1,1}: for each r ≤ c/n a nonzero u ∈ 𝓗_n with u(𝐧) = 0 and ratio
+≤ 4.04/log n ≤ 8.1/log λ_n), **Theorem B_k / Corollary C** ((b_c) for EVERY c > 0, with C = 8.1k(c), k(c) = least k with j_{k,1} > c, so C ≍ c), **Corollary D**
+(with F2: radii c_n/n with c_n → ∞, ratio ≤ 4.04 max(1, log log n)/log n → 0; not a fixed C), the obstructions **Proposition 5.3 / Corollary 5.4** (with F1, F4;
+each j_{k,1} sharp for its star pattern) and **Proposition 5.5** (with F7). N083 stays PARTIAL: question (a) with a fixed C at radii ≫ 1/n, and the slowest
+admissible decay, remain open. Apply F1–F8 and the cosmetic item in paper version 2.
 
