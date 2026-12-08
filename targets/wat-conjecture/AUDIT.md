@@ -13,3 +13,16 @@ statement, the reflection step in Lemma 3.2, the uniformity in Lemma 2.3. Coordi
 - Hostile audit (maximally skeptical; every lemma + literature since 2007): bc-4a2beaf7… → `audit_hostile.md`.
 - Blind reconstruction, level 1 (`blind_statements.md`: W1 = Main Theorem, W2 = Lemma 2.2, W3 = Theorem 2, W4 = Theorem 3): bc-8b9b69f3… →
   `blind_reconstruction.md`.
+
+## Blind reconstruction, level 1 (bc-8b9b69f3…, `blind_reconstruction.md`), finished 2026-12-07 18:12 PT — recorded by the coordinator
+From `blind_statements.md`, NOTE §§1–5 and the literature only, own proofs; no gap found.
+- W2 VALID: Julia–Carathéodory gives φ′(ζ) = ζ̄φ(ζ)β(ζ) (angular limit) at every point of E_fin, so zφ′ − φ has angular limit 0 where β = 1; Lusin–Privalov
+  forces φ = cz, |c| = 1.
+- W3 VALID: on Egorov–Lusin compacta ψ is differentiable relative to the set with |derivative| = |β − 1|; off {β = 1} (null by W2) null sets pull back to null
+  sets.
+- W4 VALID WITH FIXES (wording): β is lower semicontinuous, so J > c > 1 on a lens where ψ maps into the disc, and Löwner's lemma applies; the bound
+  ψ_*(m|_{E∩K}) ≤ C_K m holds for compact K ⊂ O_>; "locally bounded density" read in the target variable is false (an automorphism shows it) — reword.
+- W1 VALID: E ⊂ E_fin ∪ O_>, so λ_0 ≪ m; the part off E is o(1); Rajchman's lemma gives WAT(k) ⟺ λ_k Rajchman.
+Numerics (`code_blind/`, evidence only) agree, including an exact Laguerre closed form.
+Status: blind passed; hostile audit (bc-4a2beaf7…) running.
+

@@ -2,8 +2,8 @@
 
 STATUS (2026-12-08 02:15 UTC, blind reconstructor, level 1; COMPLETE). Independent reconstruction from the statements succeeded for
 all four claims: W1 VALID, W2 VALID, W3 VALID, W4 VALID WITH FIXES (wording only: "locally bounded density" holds locally in the
-source, ψ_*(m|_{E∩K}) ≤ C_K m for compact K ⊂ O_>, and fails locally in the target). No counterexample exists to W1 by the proof
-below. Numerics (§9) are consistency evidence only.
+source, ψ_*(m|_{E∩K}) ≤ C_K m for compact K ⊂ O_>, and fails locally in the target). By the proof below W1 has no counterexample.
+Numerics (§9) are consistency evidence only.
 Read: `ROLES.md`, `blind_statements.md`, `NOTE.md` §§1–5, published literature (statements of classical theorems only).
 Not read: `constructor_A.md`, `code_A/`, NOTE §6, any audit file (`AUDIT.md`, `audit_hostile.md`, `code_audit/` exist; not opened).
 
@@ -15,6 +15,13 @@ Not read: `constructor_A.md`, `code_A/`, NOTE §6, any audit file (`AUDIT.md`, `
 | W3 (ψ_*(m\|_{E_fin}) ≪ m) | **VALID** | Egorov + Lusin give compacta K ⊂ E_fin (exhausting E_fin up to a null set) on which φ′ → φ′(ζ) uniformly in Stolz angles and φ′\|_K is continuous. A three-piece path (radius, circle of radius 1 − s, radius) shows ψ\|_K is differentiable RELATIVE TO K with \|derivative\| = \|β − 1\|. Off {β = 1} (null by W2) this gives inverse-Lipschitz pieces, hence the inverse null-set property. |
 | W4 (part where β > 1) | **VALID WITH FIXES** (wording only) | β (unrestricted lim inf) is lower semicontinuous, so J > c > 1 on a lens G = 𝔻 ∩ D(ζ_0, δ) at each ζ_0 ∈ O_>; there \|φ(z)\| < \|z\|, so ψ = φ/z maps G into 𝔻. Löwner's lemma for ψ∘Λ (Λ: 𝔻 → G an explicit conformal map, analytic across the arc), proved with open sets + outer regularity, gives ψ_*(m\|_{E∩K}) ≤ C_K m for compact K ⊂ O_>. Fix: "locally bounded density" must mean this (local in the SOURCE); the density of ψ_*(m\|_{E∩O_>}) itself can be unbounded near points of 𝕋 (automorphism example, Remark 6.4). |
 | W1 (main theorem) | **VALID** | E ⊂ E_fin ∪ (E ∩ O_>) because E ∖ E_fin ⊂ {β = ∞}; W3 + W4 give λ_0 ≪ m; \|λ_k\| ≤ λ_0; Riemann–Lebesgue; the part 𝕋 ∖ E contributes o(1) by dominated convergence; Rajchman's lemma makes WAT(k) ⟺ λ_k Rajchman. |
+
+**Proof in brief.** β (unrestricted lim inf of J) is lower semicontinuous, so 𝕋 = {β ≤ 1} ⊔ O_> with {β ≤ 1} closed and O_> open, and
+every point with β < ∞ (in particular every point of {β ≤ 1}) is a Julia–Carathéodory point. (1) On E_fin the boundary map ψ has, relative
+to large compacta, derivative of modulus |β − 1| (formally Θ′ = β − 1); this is ≠ 0 off the null set {β = 1} (Lusin–Privalov), and a map
+with nonzero relative derivative pulls null sets back to null sets. (2) Near each point of O_>, J > c > 1 on a whole lens, so |φ| < |z|
+there and ψ = φ/z is a holomorphic self-map of the lens; Löwner's lemma bounds the push-forward by harmonic measure. Every point of E
+with β = ∞ lies in O_>, so (1) and (2) cover E.
 
 Consequence (if the audit agrees): the WAT conjecture of Nazarov–Shapiro and Shapiro's question hold for every holomorphic self-map of 𝔻
 that is not a rotation. Level 1 sufficed (no lemma statements were requested). Comparison with the constructor's written proof is not

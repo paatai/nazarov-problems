@@ -158,7 +158,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Fourteenth wave (launched 16:02 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - wat-conjecture (P044-Q1 / N166 + W001-Q10 / N228, the WAT conjecture of Nazarov–Shapiro; k = 0 is Shapiro's question): constructor A
   (17:43 PT; unaudited) claims a complete proof (λ_0 = ψ_*(m|_E) ≪ m for every non-rotation: Julia–Carathéodory + Lusin–Privalov on {β < ∞},
-  local Löwner lemma on {β > 1}). Hostile (bc-4a2beaf7…), blind (bc-8b9b69f3…): running.
+  local Löwner lemma on {β > 1}). Blind (18:12 PT): W1–W3 VALID, W4 VALID WITH FIXES (wording). Hostile (bc-4a2beaf7…): running.
 - tsirelson-moderate (P067-Q7 / N077, moderate deviations of smooth linear statistics of GEF zeros under t/r → 0): constructor A (16:40 PT;
   unaudited) claims the full answer YES (Theorem 1: linear response uniform in r, no logs; Theorem 2: MDP under t/r → 0; Corollary 3: t = κr,
   κ → 0). Blind (17:09 PT): T1–T4 all VALID (independent proofs; T1 with error |λ|^{1/16}log^{3/2}). Hostile (17:17 PT): VALID, no fixes;
