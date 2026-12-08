@@ -1,0 +1,31 @@
+Outputs of remez_gap.py (seed 2026, Q=64) and remez_gap_large.py (seed 7, Q=128); 2026-12-08, single-threaded,
+about 25 s and 65 s. LP values carry the 32-gon factor: true sup on the grid is between V*cos(pi/32) and V.
+
+remez_gap.py
+Q=64, 1/cos(pi/32)=1.0048
+ kind      n   rho     poly(exact)   best exp-sum LP   ratio   e^{n rho}   e^{2(n-1)sqrt(rho/(1-rho))}
+interior   2  0.333        1.0000          1.5040    1.5040    1.9477      4.1133   theta*=[0.638 0.661]
+interior   3  0.250        1.1565          2.2452    1.9413    2.1170     10.0684   theta*=[0.024 0.049 0.999]
+interior   4  0.200        1.1040          3.0885    2.7975    2.2255     20.0855   theta*=[0.906 0.932 0.958 0.983]
+interior   5  0.167        1.3021          3.5338    2.7138    2.3010     35.7914   theta*=[0.189 0.217 0.244 0.268 0.324]
+interior   6  0.143        1.2573          5.1384    4.0869    2.3564     59.2925   theta*=[0.016 0.044 0.071 0.095 0.129 0.993]
+endpoint   2  0.333        2.0732          2.0831    1.0048    1.9477      4.1133   theta*=[0.002 0.002]
+endpoint   3  0.250        4.6522          4.6681    1.0034    2.1170     10.0684   theta*=[0.004 0.004 0.004]
+endpoint   4  0.200        9.5000          9.5289    1.0030    2.2255     20.0855   theta*=[0.005 0.005 0.005 0.005]
+endpoint   5  0.167       17.6372         17.6907    1.0030    2.3010     35.7914   theta*=[0.006 0.006 0.006 0.006 0.007]
+endpoint   6  0.143       33.9626         34.0491    1.0025    2.3564     59.2925   theta*=[0.006 0.006 0.007 0.008 0.008 0.008]
+
+remez_gap_large.py
+Q=128, interior gap, rho=1/(n+1); 1/cos(pi/32)=1.0048
+ n   g   a+g   poly(exact)  best wrapped (T)    after NM   random(40)   e^{pi(n-1)rho/(1+rho)}
+ 4  26    77       1.0945      2.9511 ( 77.0)      2.9511      1.3679       4.8105
+ 6  19    73       1.2087      4.4239 ( 74.8)      4.5481      1.8486       7.1242
+ 8  15    71       1.3034      5.9520 ( 72.8)      6.1198      2.0606       9.0170
+10  12    70       1.3554      7.2597 ( 70.0)      7.2597      2.4547      10.5507
+12  10    69       1.3979      8.0831 ( 69.0)      8.0831      2.4751      11.8035
+
+Reading. Endpoint gap: exponential sums do not beat the polynomial value (ratio <= 1.0048, the 32-gon factor).
+Interior gap: exponential sums beat polynomials; the maximizers are arithmetic progressions theta_k = k/T with
+T ~ a+g ("wrapped" polynomials p(N) = P(e^{2 pi i N/T}), which fold both good sides onto one arc of the circle).
+Growth in n at rho = 1/(n+1) slows down (2.95, 4.55, 6.12, 7.26, 8.08); the Bernstein-Walsh value for the wrapped
+family, cot(pi(1-s)/4)^{n-1} with s = g/(a+g), tends to e^pi = 23.1 as n -> infinity.

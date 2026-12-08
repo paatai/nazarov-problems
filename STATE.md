@@ -21,7 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
-- sat-composition (N167): writer running (bc-5cf1ee06…).
+- sat-composition (N167): paper drafted (20:34 PT; 13 pp.; nine beyond-list items); paper audits 1 (bc-7249a18d…), 2 (bc-ea3fd745…) running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
@@ -151,7 +151,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - sat-composition (P044-Q2 / N167, SAT composition operators when φ(0) ≠ 0): constructor A (19:21 PT; unaudited) claims the
   characterization SAT ⟺ β < 1 a.e. on E, with the limit formula lim‖S^{*n}C_φS^n f‖² = ∫_{E∩O_>}|f∘φ|². Blind (19:54 PT): S1–S3 VALID,
   S4 VALID WITH FIXES (exclude rotations). Hostile (19:55 PT): no fatal error, Theorems A, B VALID (4 wording fixes); new AFAWCT.
-  **VERIFIED → N167 SOLVED in repo.** Paper writer (paper/sat-composition/): bc-5cf1ee06… running.
+  **VERIFIED → N167 SOLVED in repo.** Paper drafted (20:34 PT; 13 pp.); paper audits running.
 - zygmund-exponent (P005-Q4 / N133, optimal exponent β* in the quantitative Zygmund theorem, 1 ≤ β* ≤ 2): constructor A (19:26 PT;
   unaudited): no β* < 2 in general; exponent 2 = 1 + 1 explained; the dimension route fails; exponent 1 (up to logs) for unions of K arcs and
   bounded-span spectra, conditional on (N93-P) inside Nazarov's proof. Constructor B (bc-d43afc56…): proving (N93-P); Swiss-cheese gain.

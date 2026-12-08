@@ -1,5 +1,6 @@
-STATUS (2026-12-08 03:59 UTC, constructor B): Task 1 written (§§0–2: (N93-P) proved with explicit constant, Theorem A and
-Corollaries A1–A5 unconditional). Task 2 numerics done (`code_B/`); in progress: §3 (Task 2 write-up), ledger. Not audited.
+STATUS (2026-12-08 04:36 UTC, constructor B): §§0–2 complete and proofread (Task 1: (N93-P) proved with explicit constant;
+Theorem A and Corollaries A1–A5 unconditional). §3 being revised: a new jump lemma (Lemma B8) removes the need for (ML4), so
+Theorem B9 now depends on (ML5) only. Not audited.
 
 # Constructor B — zygmund-exponent (N133 / P005-Q4): making Theorem A unconditional; gain per step on multi-scale sets
 
@@ -259,3 +260,246 @@ union of arcs of length $\ge\ell$ with $\log\frac1\ell\le c\mu^{1-\beta}$, in pa
 $\tau_E<e^{-c\mu^{1-\beta}}$. (Each bound above is $\le\frac12\mu^{-\beta}+O(\frac R\mu\log\frac R\mu)$ under the respective hypothesis.)
 
 So the ledger entries A3, A3a–A3d of NOTE §6 lose the condition (N93-P); they now rest on N93 Theorems 1.4, 1.5 and Lemma 2.1 only.
+
+## 3. Task 2: multi-scale (Swiss-cheese) sets
+
+**Summary.** For the periodic Swiss cheese, smallness can be propagated level by level against the *original* set $E$.
+- The shift steps at level $j$ are restricted to the lattice $d_{j+1}\mathbb Z$, which makes the finer levels of $E$ invisible (Lemma B6).
+  So the EP-approximation loss enters once, not once per level (Lemma B7).
+- The cost that multiplies over the levels is a discrete Remez constant. The jump lemma (Lemma B8 [proved]) bounds it by $1+8n^2$
+  for $n$-term exponential sums. A progression of step $\frac Q{n+1}$ through a hole jumps over every hole, and the recurrence of the
+  sum is solved for its largest coefficient.
+- Theorem B9 [conditional on (ML5)]: for $L\le n$ levels, $\log C(E_{\rm SC},\Lambda)\le O(\frac R\mu\log\frac R\mu)+2\log K_5$. Here (ML5) is a discrete (lattice)
+  version of Lemmas B1–B4 [open]. So (ML5) with $\log K_5=o(n^2)$ gives (ML3) on this family, for centred holes and for constructor_A's
+  left-aligned holes. (ML5) as conjectured, $\log K_5=O(n\log n)$, gives exponent 1 on this family.
+
+The method does not reach random-dust Swiss cheese or general $E$ (§3.7); (ML1)/(ML2) remain open.
+
+### 3.1 The model
+
+Fix integers $M\ge1$, $L\ge1$, $Q$, and $\rho\in(0,\frac19]$ with $\rho Q\in\mathbb N$, $\frac{(1-\rho)Q}2\in\mathbb N$; let $\frac1{d_1}\in\mathbb N$, $Md_1\le1$,
+$d_{j+1}=d_j/Q$, $I=[0,Md_1)\subset\mathbb T$. *Centred holes:* $H_j=\{x\in I:x\bmod d_j\in[\frac{1-\rho}2d_j,\frac{1+\rho}2d_j)\}$, and
+$E=E_{\rm SC}=I\setminus\bigcup_{j\le L}H_j$. Writing $x/d_1=m+\sum_{i\ge1}\delta_iQ^{-i}$ ($0\le m<M$, base-$Q$ digits $\delta_i$), $x\in H_j$ iff
+$\delta_j\in\mathcal G:=\{\frac{(1-\rho)Q}2,\dots,\frac{(1+\rho)Q}2-1\}$, so $\mu(E)=Md_1(1-\rho)^L$. Constructor_A's Lemma 5.1 holds verbatim for
+centred holes: its proof only uses that every level-$j$ period contains a hole of length $\rho d_j\ge\frac{d_j}{n+1}$. So for $\rho\ge\frac1{n+1}$,
+$\tau_E\le\frac{d_L}{n+1}$. So when $L\asymp n$, Theorem A gives $\log C\lesssim n^2\log Q$ and N93's iteration gives $\lesssim n^2\log\frac n\mu$, and
+neither is better on this set (constructor_A §5.2).
+
+*Standing assumptions (S):* $\Lambda\in\mathcal Z_R$; $\mu:=\mu(E)$; $n:=[8R/\mu]$; $\rho\le\frac19$; $(1-\rho)^{-L}\le e$; $d_1<\frac\mu2$; $Q\ge16n^2$.
+(Constructor_A's (ML3) regime $\rho=\frac1{n+1}$, $L\le n$, $Q\ge16n^2/\mu$ satisfies (S) once $n\ge8$ and $M$ is large.)
+
+### 3.2 Lattice admissibility, with one κ for all levels
+
+**Lemma B6 [proved].** Assume (S). Let $1\le j\le L$ and $t\in d_{j+1}\mathbb Z\cap(0,\frac{d_j}{4n}]$. Then $\mu(E_t)>\frac\mu2$, where
+$E_t=\bigcap_{k=0}^n(E-kt)$. Hence (Lemma B0(ii) at this single $t$) every $f\in L^2_\Lambda$ has a unit $a(t)\in\mathbb C^{n+1}$ with
+$$\Bigl\|\sum_{k=0}^na_k(t)f(\cdot+kt)\Bigr\|^2\le\kappa^2:=\frac{4(n+1)}\mu\int_E|f|^2 ,$$
+with the *same* $\kappa$ at every level $j$.
+
+*Proof* (constructor_A §8 item 6 does this count for left-aligned holes; here it is for centred holes). Call the intervals
+$[cd_{j+1},(c+1)d_{j+1})$ *cells*. Let $x\in E\setminus E_t$, so $x+kt\notin E$ for some $1\le k\le n$.
+- *Exit.* Either $x+nt\ge Md_1$, a set of measure $\le nt\le d_1/4$.
+- *Finer levels.* For $i>j$, $d_i\mid t$, so $x+kt\equiv x\pmod{d_i}$ and $x+kt\notin H_i$.
+- *Coarser levels.* So $x+kt\in H_i$ for some $i\le j$. As $nt\le\frac{d_i}4<(1-\rho)d_i$, the segment $(x,x+kt]$ contains the left end $b$ of
+  a level-$i$ hole, i.e. $x\in V_i:=\bigcup_b[b-nt,b)$. The points $b\in\frac{1-\rho}2d_i+d_i\mathbb Z$ are multiples of $d_{i+1}$, hence of
+  $d_{j+1}$, and so is $nt$; so $V_i$ is a union of cells.
+- *Measure of $E$ in a cell.* On each cell, every level $i'\le j$ is constant (its hole boundaries are multiples of $d_{i'+1}$). The
+  levels $>j$ have density exactly $(1-\rho)^{L-j}$. So $\mu(E\cap\text{cell})\in\{0,(1-\rho)^{L-j}d_{j+1}\}$.
+- *$i=j$.* The cells of $V_j$ lie in the good part of their level-$j$ period, which is good at all levels $<j$ for exactly
+  $(1-\rho)^{j-1}\frac{Md_1}{d_j}$ periods. So $\mu(E\cap V_j)\le(1-\rho)^{L-j}\,nt\,(1-\rho)^{j-1}\frac{Md_1}{d_j}=\frac{nt}{(1-\rho)d_j}\mu\le\frac{\mu}{4(1-\rho)}$.
+- *$i<j$.* Similarly $\mu(E\cap V_i)\le(1-\rho)^{L-j}\,nt\,(1-\rho)^{i-1}\frac{Md_1}{d_i}\le\frac{d_j}{4d_i}(1-\rho)^{-L}\mu\le\frac e4Q^{-(j-i)}\mu$.
+- *Total.* $\mu(E\setminus E_t)\le\bigl(\frac9{32}+\frac e{4(Q-1)}\bigr)\mu+\frac{d_1}4<(0.2813+0.0850+0.125)\mu<\frac\mu2$.
+
+Lemma B0(ii) needs only $\mu(E_t)\ge\mu/2$ at the given $t$ (then $n(E_t)\le n$). ∎
+
+The point of Lemma B6 is what it is used for, not the count. If each level used Lemma B0 for the *current* set, as an
+N93-type iteration does, then $\kappa_j^2\propto\int_{A_{j-1}}|f|^2$ and the EP-approximation loss would multiply at every level. That is the
+source of the $e^{\Theta(n^2\log n)}$ in constructor_A §8 item 6.
+
+### 3.3 Propagation algebra
+
+**Lemma B7 [proved].** If $S_0,\dots,S_L\ge0$, $X>1$, $Y\ge0$ and $S_j\le XS_{j-1}+Y$ for $1\le j\le L$, then
+$$S_L\le X^L\Bigl(S_0+\frac Y{X-1}\Bigr).$$
+*Proof.* $S_L\le X^LS_0+Y\sum_{i<L}X^i\le X^LS_0+\frac{YX^L}{X-1}$. ∎
+
+It is applied to $S_j=\int_{A_j}|f|^2$ for an increasing chain $E=A_0\subset\dots\subset A_L$. The point is that $Y$ involves only the
+$\kappa$ of the *original* set (Lemma B6), so the approximation loss is additive and only the Remez factor $X$ multiplies.
+
+### 3.4 Fibres, the jump lemma, and the lattice lemma
+
+*Filling order.* Put $\sigma_0=0$, $\sigma_j=d_1+\dots+d_j$, and let $C_j=[\sigma_j,Md_1-\sigma_j)$, so $C_0=I$, $C_j+(-d_j,d_j)\subset C_{j-1}$,
+and $C_L\supset[2d_1,(M-2)d_1)$. Let
+$$A_0=E,\qquad A_j=A_{j-1}\cup\{x\in C_j:\delta_i(x)\notin\mathcal G\text{ for }j<i\le L\}\quad(1\le j\le L).$$
+Then $A_0\subset\dots\subset A_L\supset C_L$. If $y\in C_{j-1}$ and $\delta_i(y)\notin\mathcal G$ for all $i\ge j$, then $y\in A_{j-1}$ (for $j=1$,
+$y\in E$). Since $C_j\subset C_{j-1}$, it follows that
+$$A_j\setminus A_{j-1}\subset\Gamma_j:=\{x\in C_j:\delta_j(x)\in\mathcal G,\ \delta_i(x)\notin\mathcal G\ (j<i\le L)\}.$$
+(The arcs $C_j$ shrink so that the nodes used in §3.5, which lie within distance $d_j$ of a point of $\Gamma_j$, stay in $C_{j-1}$.
+This avoids windows at the ends of $I$.)
+
+*Fibres.* Write $h=d_{j+1}$, $H=\frac1h=\frac{Q^j}{d_1}$, and $x=h(N+u)$ with $N\in\mathbb Z_H$, $u\in[0,1)$. Then $\delta_j=N\bmod Q$, and the
+digits $\delta_{j+1},\delta_{j+2},\dots$ depend only on $u$. Let $U_j\subset[0,1)$ be the set of $u$ whose first $L-j$ base-$Q$ digits are
+$\notin\mathcal G$. So $x\in\Gamma_j$ iff $u\in U_j$, $N\bmod Q\in\mathcal G$ and $x\in C_j$. Let $\Pi_c=\{cQ,\dots,cQ+Q-1\}$ (level-$j$ periods)
+and $\omega_c=\Pi_{c-1}\cup\Pi_c\cup\Pi_{c+1}$ (triple windows), indices mod $H/Q$.
+
+$\mathrm{EXP}_n$ denotes the sequences on a window of the form $p(N)=\sum_\nu P_\nu(N)z_\nu^N$, with distinct $z_\nu\in\mathbb T$, polynomials $P_\nu$, and
+$\sum_\nu(1+\deg P_\nu)\le n$ (discrete quasi-polynomials, the discrete analogue of $\ker D$ in Lemma B3).
+
+**Lemma B8 (jump lemma) [proved].**
+- (a) Let $s\in\mathbb N$ and let $p\in\mathrm{EXP}_n$ on a set of integers containing $N_0+js$ for all $|j|\le n$. Then
+  $$|p(N_0)|\le n\max_{0<|j|\le n}|p(N_0+js)|,\qquad|p(N_0)|^2\le n\sum_{0<|j|\le n}|p(N_0+js)|^2 .$$
+- (b) Let $\rho\le\frac1{n+1}$, $(n+1)\mid Q$, $s=\frac Q{n+1}$, and let $\mathcal B$ be a block of $\rho Q$ consecutive residues mod $Q$ (the
+  centred $\mathcal G$, or the left-aligned $\{0,\dots,\rho Q-1\}$). If $N_0\bmod Q\in\mathcal B$ and $0<|j|\le n$, then
+  $(N_0+js)\bmod Q\notin\mathcal B$ and $|js|<Q$.
+
+*Proof.* (a) Write $p=\sum_\nu P_\nu(N)z_\nu^N$, $m_\nu=1+\deg P_\nu$, $n'=\sum_\nu m_\nu\le n$, and
+$q(w)=\prod_\nu(w-z_\nu^s)^{m_\nu}=\sum_{k=0}^{n'}b_kw^k$. Since $S^s-z^s$ lowers the degree of $P(N)z^N$ ($S$ the unit shift),
+$\sum_kb_kp(M+ks)=0$ whenever all $M+ks$ are in the domain. Choose $k_1$ with $|b_{k_1}|=\max_k|b_k|$ (which is $>0$, as $b_{n'}=1$), and take
+$M=N_0-k_1s$:
+$$p(N_0)=-\sum_{k\ne k_1}\frac{b_k}{b_{k_1}}\,p\bigl(N_0+(k-k_1)s\bigr).$$
+This is a combination of at most $n$ values at nodes $N_0+js$, $0<|j|\le n$, with coefficients of modulus $\le1$. Both bounds follow, the
+second by Cauchy–Schwarz.
+(b) Let $r\in[0,\rho Q)$ be the position of $N_0\bmod Q$ in $\mathcal B$. For $1\le j\le n$, $r+js\in[s,\rho Q+ns)\subset[\rho Q,Q)$, because
+$\rho Q\le s$ and $ns=Q-s$. For $-n\le j\le-1$, $r+js+Q\in[r+s,r+Q-s]\subset[\rho Q,Q)$. Finally $|js|\le ns<Q$. ∎
+
+So the progression of step $\frac Q{n+1}$ through a hole jumps over every hole on both sides, and the Remez cost per level is
+polynomial in $n$. Choosing which term of the recurrence to solve for is the whole trick: solving for an end term, as one does with
+one-sided nodes, costs up to $\sum_k|b_k|\le2^n$. On periodic hole patterns there is therefore no fine-Remez problem.
+Lemma B8(a) is sharp: an LP check (`code_B/jump_check.py`) finds $\max|p(N_0)|/n=1.002$–$1.004$ for $2\le n\le7$, within the
+32-gon tolerance 1.0048 [numerical].
+
+**(ML5) Discrete local EP approximation [open].** There is $K_5(n)$ with $\log K_5(n)=O(n\log n)$ such that the following holds.
+Let $h=\frac1H$, let $W,\ell\in\mathbb N$ with $\ell\mid H$ and $\ell\le16nW$, and let $f\in L^2(\mathbb T)$ satisfy: for each $s\in\{1,\dots,W\}$
+there is a unit $a(s)\in\mathbb C^{n+1}$ with $\|\sum_{k=0}^na_k(s)f(\cdot+ksh)\|\le\kappa$. Then there is a measurable $P$ on $\mathbb T$ with
+$\|f-P\|\le K_5\kappa$ such that, for a.e. $u\in[0,1)$ and every $i$, the sequence $N\mapsto P(h(N+u))$ on $\{i\ell,\dots,i\ell+\ell-1\}$ lies in
+$\mathrm{EXP}_n$. This is the lattice analogue of Lemmas B1–B4, which prove exactly this statement for real steps $t\in(0,\tau)$, with
+loss $(n+1)(6\pi M)^nK_1(n)$ on windows of length $M\tau$ (here $M=\ell/W\le16n$; see Remark (3) after Theorem B). The hypothesis is
+translation invariant, so (ML5) also applies to windows starting at $i\ell+e$ for any fixed offset $e$. It is used below with $\ell=3Q$.
+
+### 3.5 The conditional Swiss-cheese theorem
+
+**Theorem B9 [conditional on (ML5)].** Assume (S), $\rho\le\frac1{n+1}$, $(n+1)\mid Q$, $M\ge8$ and $3\mid\frac1{d_1}$. The holes may be centred (§3.1) or
+left-aligned (constructor_A's $E$, holes $[0,\rho d_j)$ mod $d_j$). Then for every $f\in L^2_\Lambda$, with $K_5=K_5(n)$,
+$$\int_{C_L}|f|^2\le(1+8n^2)^L\Bigl(1+\frac{16(n+1)K_5^2}\mu\Bigr)\int_E|f|^2,$$
+$$\log C(E_{\rm SC},\Lambda)\le\frac{32R}\mu\log\frac{32768A''R^3}{\mu^5}+\log\Bigl(1+\frac{144R}{\mu^2}\Bigr)+L\log(1+8n^2)+\log\Bigl(1+\frac{16(n+1)K_5^2}\mu\Bigr).$$
+Consequences, for $L\le n$ (constructor_A's (ML3) regime is $\rho=\frac1{n+1}$, $L\le n$, $n\asymp R/\mu$):
+- (i) if (ML5) holds with $\log K_5=o(n^2)$, then $\log C(E_{\rm SC},\Lambda)=o(n^2)$ uniformly in $\Lambda\in\mathcal Z_R$ and $Q$, i.e. **(ML3) for
+  the periodic Swiss cheese** (both variants);
+- (ii) if (ML5) holds as stated ($\log K_5=O(n\log n)$), then $\log C(E_{\rm SC},\Lambda)=O(\frac R\mu\log\frac R\mu)$ uniformly in $Q$, i.e.
+  **exponent 1 on this family**.
+
+The Remez part costs only $L\log(1+8n^2)=O(n\log n)$ [proved]; (ML5) is the sole missing ingredient. In the language of
+constructor_A §6, this is a one-step relative Zygmund–Remez inequality from $E$ to the arc $C_L$. For $\rho=\frac1{n+1}$, $L=n$ and
+$M\ge16$, $\mu(C_L)\ge(1-\frac4M)(1+\frac1n)^n\mu\ge\frac32\mu$, so the gain is of order $\mu$ rather than $\mu/n$ (the local form of
+(ML1) on this family).
+
+*Proof.* Let $S_j=\int_{A_j}|f|^2$. Fix $1\le j\le L$, and let $h=d_{j+1}$, $H=\frac{Q^j}{d_1}$, $s=\frac Q{n+1}$, $W=\lfloor\frac Q{4n}\rfloor$.
+- *Approximants.* For $1\le m\le W$, $mh\le\frac{d_j}{4n}$, so by Lemma B6 the hypothesis of (ML5) holds at the step $mh$ with
+  $\kappa^2=\frac{4(n+1)}\mu S_0$. For left-aligned holes, Lemma B6 is constructor_A §8 item 6: the same count, with hole left ends in
+  $d_i\mathbb Z$. Also $3Q\le16nW$ (as $W\ge\frac Q{4n}-1$ and $Q\ge16n$), and $3Q\mid H$ (as $3\mid\frac1{d_1}$). So (ML5) with $\ell=3Q$ and
+  offsets $(\pi-1)Q$, $\pi\in\{0,1,2\}$, gives $P^\pi$ with $\|f-P^\pi\|\le K_5\kappa$ that is $\mathrm{EXP}_n$ along a.e. fibre on every triple
+  window $\omega_c$ with $c\equiv\pi\pmod3$.
+- *Nodes.* Let $x=h(N_0+u)\in\Gamma_j$ with $N_0\in\Pi_c$, put $P=P^{c\bmod3}$ and $y_k=x+ksh$ for $0<|k|\le n$. By Lemma B8(b),
+  $N_0+ks\in\omega_c$ and $\delta_j(y_k)\notin\mathcal G$. The digits $\delta_i$, $i>j$, of $y_k$ are those of $x$ (they depend only on $u$). Also
+  $|y_k-x|<Qh=d_j$, so $y_k\in C_{j-1}$. Hence $y_k\in A_{j-1}$ by §3.4.
+- *Pointwise bound.* Lemma B8(a), applied to $N\mapsto P(h(N+u))$ on $\omega_c$, gives
+  $$|f(x)|^2\le2|P(x)|^2+2|f-P|^2(x)\le4n\sum_{0<|k|\le n}\bigl(|f(y_k)|^2+|f-P|^2(y_k)\bigr)+2|f-P|^2(x).$$
+- *Integration over $\Gamma_j$.* For fixed $k$, $x\mapsto y_k$ is a translation into $A_{j-1}$, so the terms $|f(y_k)|^2$ contribute
+  $\le4n\cdot2n\,S_{j-1}$. Splitting $\Gamma_j$ by $c\bmod3$, the error terms contribute $\le(4n\cdot2n+2)\sum_\pi\|f-P^\pi\|^2\le(24n^2+6)K_5^2\kappa^2$.
+  As $A_j\setminus A_{j-1}\subset\Gamma_j$, $S_j\le(1+8n^2)S_{j-1}+(24n^2+6)K_5^2\kappa^2$.
+- *Conclusion.* Lemma B7 with $X=1+8n^2$, using $\frac{24n^2+6}{8n^2}\le4$, gives $S_L\le(1+8n^2)^L(S_0+4K_5^2\kappa^2)$. This is the first
+  display, since $C_L\subset A_L$ and $4\kappa^2=\frac{16(n+1)}\mu S_0$. For the second, use $\|f\|^2\le C(C_L,\Lambda)\int_{C_L}|f|^2$ and
+  Corollary A1 for the arc $C_L$. Its measure is $\mu'>(M-4)d_1\ge\frac{Md_1}2\ge\frac\mu2$, because $\sigma_L<2d_1$ and $M\ge8$. If
+  $\mu'>\frac{4R}{4R+1}$, use $C(C_L,\Lambda)\le\frac2{\mu'}\le\frac4\mu$ instead. The consequences follow from $L\log(1+8n^2)=O(n\log n)$ and
+  $n\le\frac{8R}\mu$. ∎
+
+**Remark B9a (what is no longer needed).** An earlier draft of this section needed a fine single-window Remez inequality, called (ML4):
+$n$-term exponential sums with one small centred gap in a single period, with constant $n^{O(1)}$ or $e^{o(n)}$. With one-sided
+nodes it could only get the crude bound $2^n$ per level, which leaves $\log C=O(n^2)$. The jump lemma removes the issue. Its nodes
+reach into the neighbouring periods, which carry good points of the same level, and solving the recurrence for its largest
+coefficient costs only a factor $n$. Single-window constants remain of independent interest for non-periodic gap patterns; the
+numerics are in §3.6.
+
+**Remark B9b (where the gain comes from).** Two features of the periodic Swiss cheese are used, and both are essential.
+1. Lattice steps make the finer levels invisible, so one $\kappa$ serves all levels and the approximation loss enters once (Lemma B6).
+2. The holes of one level are periodic, with period $Q\ge(n+1)\times$(hole length), so one progression jumps over all of them
+   (Lemma B8(b)).
+
+Random dust has neither feature (§3.7).
+
+### 3.6 Supplementary numerics: single-window Remez constants [numerical]
+
+These concern the single-window question of Remark B9a, which Theorem B9 no longer needs, plus the check of Lemma B8.
+All scripts are in `code_B/`, single-threaded, with outputs in `remez_ep_output.txt`, `remez_gap_output.txt` and
+`jump_check_output.txt`. Each maximizes
+$|p(N_0)|$ subject to $|p|\le1$ on the good set, by linear programming over the coefficients with a circumscribed 32-gon, so values are
+accurate to the factor $1/\cos(\pi/32)=1.0048$. The frequencies are then searched (random, clustered, Nelder–Mead).
+
+1. *Continuous, endpoint gap $[0,\rho)$ in $[0,1]$, $n\le6$* (`remez_ep.py`). The best value is within the factor 1.0048 of the
+   Chebyshev value $T_{n-1}(\frac{1+\rho}{1-\rho})$ in all 10 cases, and local search drifts to clustered frequencies (the polynomial
+   limit).
+2. *Discrete, $Q=64$, $\rho=\frac1{n+1}$, $n\le6$* (`remez_gap.py`).
+   - Endpoint gap: polynomials are again extremal (ratio $\le1.0048$).
+   - Centred gap: exponential sums beat polynomials (1.50 vs 1.00 at $n=2$; 5.14 vs 1.26 at $n=6$). The maximizers are "wrapped"
+     progressions $\theta_k=k/T$ with $T\approx a+g$, where $a=\frac{(1-\rho)Q}2$ and $g=\rho Q$. That is,
+     $p(N)=P(e^{2\pi iN/T})$, which folds both good sides of the window onto one arc of the circle, of normalized length $1-s$
+     with $s=\frac g{a+g}\approx\frac{2\rho}{1+\rho}$.
+3. *Discrete, $Q=128$, centred gap, $\rho=\frac1{n+1}$* (`remez_gap_large.py`).
+   - Best values: 2.95, 4.55, 6.12, 7.26, 8.08 for $n=4,6,8,10,12$, always wrapped progressions.
+   - Random frequency sets reach at most 2.5.
+   - The increments decrease.
+4. *Jump lemma* (`jump_check.py`): with $|p|\le1$ only at the $2n$ nodes $N_0+js$, $0<|j|\le n$, the maximum of $|p(N_0)|/n$ is
+   1.004, 1.004, 1.004, 1.002, 0.959 for $n=2,3,5,7,9$. So Lemma B8(a) is attained up to the 32-gon tolerance; at $n=9$ the search
+   did not reach the maximum.
+
+*The wrapped family, exactly [proved, classical].* For an arc $A=\{e^{i\varphi}:|\varphi|\le\alpha\}$, the Cayley map $z\mapsto i\frac{1+z}{1-z}$ followed by
+$\zeta\mapsto\sqrt{(c+\zeta)/(c-\zeta)}$, $c=\cot\frac\alpha2$, maps $\hat{\mathbb C}\setminus A$ onto the right half-plane, with $-1\mapsto1$ and
+$\infty\mapsto e^{-i\alpha/2}$. So the Green function is $g_A(-1)=\log\cot\frac\alpha4$, and Bernstein–Walsh gives $|P(-1)|\le(\cot\frac\alpha4)^{n-1}\sup_A|P|$ for
+$\deg P\le n-1$. With $\alpha=\pi(1-s)$ and $s\approx\frac2{n+2}$, this tends to $e^\pi\approx23.1$ as $n\to\infty$. The observed values lie below it
+($8.08\le12.4$ at $n=12$). (Passing from the sampled points of $A$ to all of $A$ is not proved here; it costs $1+O(n^2/T)$ heuristically.)
+
+*Reading [heuristic].* With one centred gap of relative size $\frac1{n+1}$ in a *single* period, the sup-norm constant appears to stay
+bounded. The extremal configurations are wrapped polynomials, for which the bound tends to $e^\pi$. So a single period seems to
+suffice as well; Lemma B8 proves a polynomial bound using three periods. Evidence only; $n\le12$.
+
+### 3.7 Limits of the method, and what remains
+
+- **Why (ML5) is not routine [heuristic].** Along $h\mathbb Z$ a frequency $m$ becomes $\vartheta=mh\bmod1$, and the step-$s$ hypothesis reads
+  $\sum_\vartheta\nu(\vartheta)|q_{a(s)}(e^{2\pi is\vartheta})|^2\le\kappa^2$ for $s=1,\dots,W$, with $\nu(\vartheta)=\sum_{mh\equiv\vartheta}|\hat f(m)|^2$.
+  - Step 2 of Lemma B1 needs: for $n+1$ separated points, most steps keep all the points $s\vartheta_j$ pairwise $\delta$-apart. For real $t$
+    this is Lemma 2.1. For integer $s$ it fails for differences near $a/b$ with small $b$, which are bad for every $s\equiv0\pmod b$.
+  - With differences near $1/p$ for all primes $p\le B$, the proportion of good $s$ drops to $\prod_{p\le B}(1-\frac1p)\asymp1/\log B$.
+  - The hypothesis still forces $n$-term structure, because steps coprime to the denominators separate aliased frequencies.
+    ($n=1$, $\nu=\delta_\vartheta+\delta_{\vartheta+1/2}$: every odd $s$ costs $\kappa^2\ge1$.)
+  - So the missing ingredient is a sieve version of Lemma 2.1: good steps of density $\gtrsim1/\log n$ after shrinking $\delta$ by a
+    log factor. That would cost only $e^{O(n\log n)}$. Lemmas B2–B4 have direct lattice analogues (summation instead of $R_\lambda$).
+- **Random dust [heuristic, standard; method fails].** With holes at independent random positions there is no lattice on which the
+  finer levels are invisible. Any $(n+1)$-tuple of spread $\gg d_i$ meets independent holes at every level $\ge i$, so
+  $\mu(\bigcap_k(E-s_k))\approx\mu e^{-(L-i)}$, and Lemma B6 fails below the finest scale. Lemma B8(b) fails too: a progression of $2n$
+  nodes meets independently placed holes. The random-dust Swiss cheese is now the smallest open case of (ML3).
+- **General $E$ [open].** The method uses the product (digit) structure in an essential way: windows, fibres, and the invisibility of
+  finer levels. Nothing here gives a gain $\gg\mu/n$ per step for general $E$, so (ML1), (ML2) and $\beta^*<2$ remain open.
+- **N93-type steps on $E_{\rm SC}$ [heuristic; quantifies constructor_A §5.2].** A Corollary-3.5′ step at scale $\tau\le\tau_E\le\frac{d_L}{n+1}$ with
+  white intervals of length $M'\tau$ can fill only holes of size $\le M'\tau$, i.e. $\lesssim1+\frac{\log M'}{\log Q}$ levels. So it gains
+  $\lesssim\frac\mu n(1+\frac{\log M'}{\log Q})$ at cost $\gtrsim M'^{2n}$, consistent with $n^2\log Q$.
+
+**Main remaining gap.**
+- For this family, only (ML5): the lattice version of N93's EP approximation, whose obstacle is a sieve version of N93 Lemma 2.1
+  for integer steps. The Remez part is settled by Lemma B8.
+- Beyond it: any mechanism for sets without lattice structure (random dust first), which is what $\beta^*<2$ needs.
+
+## Ledger (constructor B)
+
+Per `targets/ROLES.md`, "[proved]" means a complete proof written here. Nothing below has been through the hostile audit or the
+blind reconstruction (`AUDIT.md`).
+
+| # | Claim | Tag | Where |
+|---|---|---|---|
+| CB1 | Theorem B = (N93-P): $\int_{\mathbb T}\lvert f\rvert^2\le(\frac{A''n^2}{\tau\gamma})^{2n}(\tilde\kappa^2+\kappa^2)$, $A''=5.3\cdot10^6$, from N93 Thm 1.4, Thm 1.5, Lemma 2.1 only | [proved] | §0–§1 |
+| CB1r | N93 repairs: arc length at l. 3138–3140 (threshold lowered to $\eta^n$, $\eta=\frac{\pi\delta}{16e}$); typos l. 3313, 3322, 3401, 3474, 3595; measurable choice of $a(t)$ | [proved] (reading) | §1, Remarks |
+| CB2 | Theorem A unconditional (shift step Lemma B0 re-proved; the restriction $\mu\le\frac{4R}{4R+1}$ is not needed) | [proved] | §2 |
+| CB3 | Corollaries A1–A5 unconditional, with $A''=5.3\cdot10^6$, $A_1=32768A''\le1.8\cdot10^{11}$, $c=\frac1{64R}$ | [proved] | §2.1 |
+| CB4 | Periodic Swiss cheese, centred or left-aligned holes: lattice admissibility with one $\kappa$ for all levels (Lemma B6); propagation algebra (Lemma B7); jump lemma: $\lvert p(N_0)\rvert\le n\max_{0<\lvert j\rvert\le n}\lvert p(N_0+js)\rvert$ for $p\in\mathrm{EXP}_n$, and a step-$\frac Q{n+1}$ progression through a hole avoids all holes (Lemma B8) | [proved] | §3.2–§3.4 |
+| CB5 | (ML5): lattice analogue of Lemmas B1–B4, with $\log K_5=O(n\log n)$ | [open] | §3.4 |
+| CB6 | Theorem B9: per-level Remez factor $1+8n^2$ [proved]; for $L\le n$, (ML5) ⇒ $\log C(E_{\rm SC},\Lambda)=O(\frac R\mu\log\frac R\mu)$ (exponent 1 on this family), and (ML5) with $\log K_5=o(n^2)$ ⇒ (ML3) on this family | [conditional on (ML5)] | §3.5 |
+| CB7 | Obstacle to (ML5) is aliasing at integer steps; a sieve form of N93 Lemma 2.1 would suffice | [heuristic] | §3.7 |
+| CB8 | Random-dust Swiss cheese: the method fails (no lattice on which finer levels are invisible); general $E$, (ML1), (ML2), $\beta^*<2$ | [heuristic] (failure); [open] | §3.7 |
+| NB1 | Single-window Remez numerics (not needed for Theorem B9). Endpoint gap: polynomial extremal (ratio $\le1.0048$). Centred gap: wrapped polynomials extremal, values 2.95–8.08 for $n=4,\dots,12$ at $\rho=\frac1{n+1}$, below the wrapped Bernstein–Walsh value $(\cot\frac{\pi(1-s)}4)^{n-1}\to e^\pi$ (that formula [proved, classical]). Jump lemma: the bound $n$ is attained up to 1.0048 for $n\le7$ | [numerical] | §3.6, `code_B/` |

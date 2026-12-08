@@ -545,3 +545,4 @@
 - 2026-12-07 19:54 PT — sat-composition blind reconstruction: the limit formula, the characterization (SAT ⟺ β < 1 a.e. on {|φ| = 1}) and the inner-function bound valid with independent proofs; the arc corollary valid once rotations are excluded. Hostile audit pending.
 - 2026-12-07 19:55 PT — sat-composition VERIFIED (hostile: Theorems A, B valid, wording fixes, new as far as we can tell; blind: valid): strongly asymptotically Toeplitz composition operators characterized — for φ ≠ id, SAT ⟺ β < 1 a.e. on {|φ| = 1}. N167 → SOLVED in repo.
 - 2026-12-07 20:11 PT — wat-conjecture paper FINAL (paper 65; both paper auditors PASS on revision 1 and confirm revision 2; 12 pp.; "The WAT conjecture for composition operators"; covers N166 and N228). README links it as final.
+- 2026-12-07 20:35 PT — sat-composition paper drafted (paper/sat-composition/, 13 pp., "Strongly asymptotically Toeplitz composition operators"); two independent paper audits launched.

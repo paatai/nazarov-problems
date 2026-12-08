@@ -1,0 +1,11 @@
+max g = 3.1415863291 (pi = 3.1415926536); g < pi on grid: True
+g strictly decreasing on (0, pi/2] on the grid: True; min g = 0.8584073464 at x = 1.570796 (4 - pi = 0.8584073464)
+w =  1.00: m(E0 cap {beta>1}) = 0.00000
+w =  2.00: m(E0 cap {beta>1}) = 0.00000
+w =  2.20: m(E0 cap {beta>1}) = 0.00621
+w =  3.00: m(E0 cap {beta>1}) = 0.04569
+w =  4.00: m(E0 cap {beta>1}) = 0.10652
+w =  5.00: m(E0 cap {beta>1}) = 0.17620
+w =  7.30: m(E0 cap {beta>1}) = 0.47132
+w =  7.33: m(E0 cap {beta>1}) = 0.50000
+w = 10.00: m(E0 cap {beta>1}) = 0.50000

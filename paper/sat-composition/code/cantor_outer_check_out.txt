@@ -1,0 +1,17 @@
+SVC gaps: 63, smallest 1.53e-03, m(E) = 0.507813, KAPPA = 0.80
+
+w = 0.50: phi(0) = 0.9087, beta on E in [0.069, 1.015], quadrature check 6.3e-05; P(w) = m(E cap {beta>1}) = 0.00006; components: E cap O 8, E minus O 63
+   n=  256: S_n=0.00863 (S_n-P=+0.0086; off-E mass 0.0422)  (i) 1.86e-05  (ii) 1.67e-02  ||P+(1_E psi^n)||^2-P=+0.0166
+   n= 1024: S_n=0.00489 (S_n-P=+0.0048; off-E mass 0.0209)  (i) 1.86e-05  (ii) 6.73e-03  ||P+(1_E psi^n)||^2-P=+0.0067
+   n= 4096: S_n=0.00221 (S_n-P=+0.0021; off-E mass 0.0098)  (i) 1.85e-05  (ii) 2.00e-03  ||P+(1_E psi^n)||^2-P=+0.0019
+   n=16384: S_n=0.00103 (S_n-P=+0.0010; off-E mass 0.0047)  (i) 1.85e-05  (ii) 7.13e-04  ||P+(1_E psi^n)||^2-P=+0.0007
+
+w = 1.00: phi(0) = 0.8257, beta on E in [0.137, 2.030], quadrature check 1.3e-04; P(w) = m(E cap {beta>1}) = 0.04367; components: E cap O 124, E minus O 61
+   n=  256: S_n=0.06139 (S_n-P=+0.0177; off-E mass 0.0300)  (i) 1.67e-02  (ii) 2.78e-02  ||P+(1_E psi^n)||^2-P=+0.0024
+   n= 1024: S_n=0.05429 (S_n-P=+0.0106; off-E mass 0.0143)  (i) 1.04e-02  (ii) 1.29e-02  ||P+(1_E psi^n)||^2-P=-0.0016
+   n= 4096: S_n=0.04866 (S_n-P=+0.0050; off-E mass 0.0068)  (i) 5.93e-03  (ii) 5.09e-03  ||P+(1_E psi^n)||^2-P=-0.0025
+   n=16384: S_n=0.04660 (S_n-P=+0.0029; off-E mass 0.0033)  (i) 2.91e-03  (ii) 2.45e-03  ||P+(1_E psi^n)||^2-P=-0.0008
+
+real	0m8.360s
+user	0m6.613s
+sys	0m1.739s

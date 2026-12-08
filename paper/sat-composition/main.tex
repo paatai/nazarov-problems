@@ -1,0 +1,618 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Strongly asymptotically Toeplitz composition operators},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{problem}{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+\newtheorem{example}[equation]{Example}
+
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\Efin}{E_{\mathrm{fin}}}
+\newcommand{\Og}{O_{>}}
+\newcommand{\wh}{\widehat}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\one}{\mathbf{1}}
+\providecommand{\doi}[1]{doi:\href{https://doi.org/#1}{#1}}
+\raggedbottom
+
+\begin{document}
+
+\title[SAT composition operators]{Strongly asymptotically Toeplitz composition operators}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 47B33; Secondary 47B35, 30H10, 30D40}
+\keywords{composition operator, asymptotically Toeplitz operator, Hardy space, angular derivative, Julia--Carath\'eodory theorem, Carleson measure, sawtooth region}
+
+\begin{abstract}
+Let $\varphi$ be a holomorphic self-map of the unit disc, $C_\varphi$ the composition operator on the Hardy space $H^2$, and $S$ the shift. Following Barr\'ia and Halmos, $C_\varphi$ is strongly asymptotically Toeplitz if $S^{*n}C_\varphi S^n$ converges in the strong operator topology. Nazarov and Shapiro characterized these operators when $\varphi(0)=0$, showed that the natural guess fails when $\varphi(0)\ne0$, and wrote that they had no simple alternative to offer. Let $E$ be the set of points of the unit circle at which the radial limit of $\varphi$ has modulus $1$, and let $\beta(\zeta)$ be the lower limit of the Julia quotient $(1-|\varphi(z)|)/(1-|z|)$ as $z\to\zeta$. We prove that, for $\varphi$ other than the identity, $C_\varphi$ is strongly asymptotically Toeplitz if and only if $\beta<1$ almost everywhere on $E$; equivalently, at almost every point of $E$ the map $\varphi$ has a finite angular derivative of modulus less than $1$. This follows from a limit formula: if $\varphi$ is not a rotation, then $\|S^{*n}C_\varphi S^nf\|^2$ converges to the integral of $|f\circ\varphi|^2$ over the part of $E$ where $\beta>1$. The proof combines Cauchy's theorem on sawtooth regions with Carleson's embedding theorem, and uses the fact, proved in a companion paper, that the set $\{\beta=1\}$ is null unless $\varphi$ is a rotation. As consequences we obtain, for maps that extend continuously to an open set $V$ of the circle on which they are unimodular, the criterion $|\varphi'|\le1$ on $V$, which sharpens a sufficient condition of Nazarov and Shapiro; and, for inner functions $\varphi$ that are not rotations, the value of $\lim\|S^{*n}C_\varphi S^n1\|^2$ together with the lower bound $\arccos|\varphi(0)|/\pi$ for it, attained by automorphisms. No rate of convergence is obtained.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{ssec:question}
+Let $\D$ be the open unit disc, $\T=\partial\D$, and $m$ the normalized arc length measure on $\T$. For a holomorphic map $\varphi:\D\to\D$ the composition operator $C_\varphi f=f\circ\varphi$ is bounded on the Hardy space $H^2$ by Littlewood's subordination theorem \cite[Ch.~1]{Sh93}. Let $S$ be the forward shift, $(Sf)(z)=zf(z)$. Barr\'ia and Halmos \cite{BH} call a bounded operator $T$ on $H^2$ \emph{asymptotically Toeplitz} if the sequence $S^{*n}TS^n$ converges in the strong operator topology; following Nazarov and Shapiro \cite{NS} we say \emph{strongly asymptotically Toeplitz} (SAT). The limit $A$ then satisfies $S^*AS=A$, so it is a Toeplitz operator, and its symbol is called the \emph{asymptotic symbol} of $T$. If the sequence converges only in the weak operator topology, $T$ is \emph{weakly asymptotically Toeplitz} (WAT).
+
+Nazarov and Shapiro studied the SAT composition operators in \cite[\S3]{NS}. In the outline of their paper they write \cite[\S1; p.~2 of the authors' preprint dated December~1, 2005]{NS} (here $U$ is the unit disc):
+\begin{quote}
+Strong asymptotic toeplitzness, the original concept introduced by Barr\'ia and Halmos, is the subject of Section~3. Here initial results, proved under the hypothesis $\varphi(0)=0$, suggest that the requirement ``$|\varphi|<1$ a.e.\ on $\partial U$'' might characterize the strongly asymptotically Toeplitz composition operators. The extreme case (inner functions) provides further support (Theorem~3.3), but, somewhat to our surprise, the conjecture turns out to be false in general (Theorem~3.4), and we have no simple alternative to offer.
+\end{quote}
+Shapiro later wrote \cite[p.~137]{Sh10}: ``The problem of characterizing those holomorphic selfmaps $\varphi$ for which $C_\varphi$ is asymptotically Toeplitz is, as far as I know, still open.'' In \cite[p.~136]{Sh10} ``asymptotically Toeplitz'' means strong convergence of $S^{*n}TS^n$, as above.
+
+We give such a characterization. It is not a condition on $|\varphi|$ alone: it involves the angular derivative of $\varphi$ at the points where $|\varphi|=1$.
+
+\subsection{Known results}\label{ssec:known}
+Let $E$ be the set of $\zeta\in\T$ at which the radial limit $\varphi(\zeta)$ exists and has modulus $1$. Nazarov and Shapiro proved the following.
+\begin{itemize}
+\item If $m(E)=0$, then $S^{*n}C_\varphi S^n\to0$ strongly, so $C_\varphi$ is SAT with asymptotic symbol $0$ \cite[Proposition~3.1]{NS}.
+\item If $\varphi(0)=0$, $\varphi$ is not the identity, and $C_\varphi$ is SAT, then $m(E)=0$ \cite[Proposition~3.2]{NS}.
+\item If $\varphi$ is an inner function other than the identity, then $C_\varphi$ is not SAT \cite[Theorem~3.3]{NS}.
+\item If $\varphi$ extends continuously to a nontrivial closed arc $J\subset\T$ which it maps into $\T$, $|\varphi|<1$ a.e.\ on $\T\setminus J$, and $\|\varphi'\|_\infty<1$, then $C_\varphi$ is SAT \cite[Theorem~3.4]{NS}. Here $\|\varphi'\|_\infty$ is the supremum of $|\varphi'|$ over $\D$ \cite[p.~15]{NS}.
+\end{itemize}
+They also proved that the Ces\`aro means of $S^{*n}C_\varphi S^n$ converge in the weak operator topology for every $\varphi$, to $0$ unless $\varphi$ is the identity \cite[Theorem~2.2]{NS}; hence the asymptotic symbol of an SAT composition operator other than the identity is $0$ (Lemma~\ref{lem:SATzero}). Rotations other than the identity are not WAT \cite[\S2, Remark~(c)]{NS}. Nazarov and Shapiro conjectured that $C_\varphi$ is WAT with asymptotic symbol $0$ whenever $\varphi$ is not a rotation; this is proved in the companion paper \cite{WAT}. We use two lemmas from \cite{WAT}, but not its main theorem. Later work on asymptotic Toeplitzness of composition operators treats the adjoints $C_\varphi^*$ \cite{CN} (for example, $C_\varphi^*$ is not SAT when $\varphi$ is an automorphism other than the identity; see \cite[Theorem~1.3]{CL}), the unit ball of $\C^n$ \cite{CL}, and weighted composition operators on Banach spaces of holomorphic functions \cite{LMMN}.
+
+\subsection{Results}\label{ssec:results}
+For $z\in\D$ let
+\[
+J(z)=\frac{1-|\varphi(z)|}{1-|z|},\qquad \beta(\zeta)=\liminf_{z\to\zeta,\ z\in\D}J(z)\in(0,\infty]\quad(\zeta\in\T),
+\]
+the lower limit being taken over all $z\in\D$ tending to $\zeta$, not only nontangentially. Let $\Og=\{\zeta\in\T:\beta(\zeta)>1\}$; this set is open (Lemma~\ref{lem:beta}). On $\T$ let $\psi(\zeta)=\bar\zeta\varphi(\zeta)$, so that $|\psi|=1$ on $E$ and $|\psi|<1$ a.e.\ on $\T\setminus E$. We write $\one_A$ for the indicator function of a set $A$, $P_+$ for the orthogonal projection of $L^2(m)$ onto $H^2$, and $\|\cdot\|$ for the norm of $L^2(m)$.
+
+\begin{thmL}{A}\label{thm:A}
+Let $\varphi$ be a holomorphic self-map of $\D$ that is not a rotation. Then for every $g\in L^2(m)$
+\begin{equation}\label{eq:A}
+\lim_{n\to\infty}\big\|P_+(\psi^ng)-\one_{E\cap\Og}\,\psi^ng\big\|=0.
+\end{equation}
+In particular, for every $f\in H^2$,
+\begin{equation}\label{eq:Af}
+\lim_{n\to\infty}\big\|S^{*n}C_\varphi S^nf-\one_{E\cap\Og}\,\psi^n\,(f\circ\varphi)\big\|=0
+\quad\text{and}\quad
+\lim_{n\to\infty}\|S^{*n}C_\varphi S^nf\|^2=\int_{E\cap\Og}|f\circ\varphi|^2\dd m.
+\end{equation}
+\end{thmL}
+
+Here $f\circ\varphi$ stands for the boundary function of $f\circ\varphi\in H^2$. Thus, asymptotically, $S^{*n}C_\varphi S^n$ keeps the part of $\psi^n(f\circ\varphi)$ that lives on $E\cap\Og$. The part on $\T\setminus E$ decays because $|\psi|<1$ there; the part on $E\setminus\Og$ does not decay, but it leaves $H^2$. Theorem~\ref{thm:A} is false for rotations: for the identity map, $E=\T$, $\beta\equiv1$ and $\Og=\emptyset$, while $S^{*n}C_\varphi S^n=I$.
+
+A holomorphic self-map $\varphi$ has a \emph{finite angular derivative} at $\zeta\in\T$ if it has a nontangential limit $\varphi(\zeta)\in\T$ at $\zeta$ and the difference quotient $(\varphi(z)-\varphi(\zeta))/(z-\zeta)$ has a finite nontangential limit $\varphi'(\zeta)$ at $\zeta$.
+
+\begin{thmL}{B}\label{thm:B}
+Let $\varphi$ be a holomorphic self-map of $\D$ other than the identity. The following are equivalent.
+\begin{enumerate}
+\item[(a)] $C_\varphi$ is strongly asymptotically Toeplitz.
+\item[(b)] $S^{*n}C_\varphi S^n\to0$ in the strong operator topology.
+\item[(c)] $\beta<1$ a.e.\ on $E$.
+\item[(d)] At a.e.\ $\zeta\in E$, $\varphi$ has a finite angular derivative with $|\varphi'(\zeta)|<1$.
+\item[(e)] At a.e.\ $\zeta\in E$, the radial limit of $\varphi'$ exists and has modulus less than $1$.
+\end{enumerate}
+If $\varphi$ is not a rotation and these conditions fail, then $\lim_n\|S^{*n}C_\varphi S^n1\|^2=m(E\cap\Og)>0$.
+\end{thmL}
+
+For a rotation $\varphi(z)=\omega z$ with $\omega\ne1$ we have $S^{*n}C_\varphi S^n=\omega^nC_\varphi$, which does not converge; here $E=\T$ and $\beta\equiv|\varphi'|\equiv1$, so (c)--(e) fail as well. Whether $C_\varphi$ is SAT depends only on $E$ and on $\beta$ restricted to $E$. Since $\beta\ge(1-|\varphi(0)|)/(1+|\varphi(0)|)$ (see \eqref{eq:SP}), condition~(c) can hold with $m(E)>0$ only if $\varphi(0)\ne0$; this explains why the case $\varphi(0)=0$ looks different (Corollary~\ref{cor:origin}).
+
+In Section~\ref{sec:cor} we derive the following consequences.
+\begin{itemize}
+\item Let $V\subset\T$ be open. If $\varphi$ is not a rotation, extends continuously to $\D\cup V$ with $|\varphi|=1$ on $V$, and satisfies $|\varphi|<1$ a.e.\ on $\T\setminus V$, then $C_\varphi$ is SAT if and only if $|\varphi'|\le1$ at every point of $V$ (Corollary~\ref{cor:arcs}). In the setting of \cite[Theorem~3.4]{NS} (take $V$ the interior of the arc $J$), the hypothesis $\sup_\D|\varphi'|<1$ can thus be replaced by $|\varphi'|\le1$ on the open arc, and this condition is also necessary (Remark~\ref{rem:arcs}).
+\item If $\varphi$ is inner and not a rotation, then $\lim_n\|S^{*n}C_\varphi S^n1\|^2=\lim_n\sum_{k\ge n}|\wh{\varphi^n}(k)|^2=m(\Og)\ge\arccos|\varphi(0)|/\pi$, with equality for automorphisms (Corollary~\ref{cor:inner} and Proposition~\ref{prop:innerdirect}).
+\item If $\varphi$ fails to have a finite angular derivative on a subset of $E$ of positive measure, then $C_\varphi$ is not SAT (Corollary~\ref{cor:infinite}).
+\item For an explicit family of outer functions $\varphi_w$, $w>0$, with $m(E)=1/2$, $C_{\varphi_w}$ is SAT if and only if $w\le2$ (Example~\ref{ex:outer}).
+\end{itemize}
+
+\subsection{Method}\label{ssec:method}
+By an elementary identity (Lemma~\ref{lem:formula}), $S^{*n}C_\varphi S^nf=P_+(\psi^ng)$ with $g=f\circ\varphi$, so the question is how much of $\psi^ng$ remains in $H^2$. Two mechanisms decide this. Where $\beta>1$, the Julia quotient exceeds $1$ on a full neighbourhood in $\D$ (since $\beta$ is an unrestricted lower limit), so $|\varphi(z)|<|z|$ there and $\psi=\varphi/z$ is a bounded holomorphic function of modulus less than $1$ on a region adjacent to the arc. Cauchy's theorem moves the negative Fourier coefficients of $\one_K\psi^ng$ onto curves inside $\D$, where $|\psi|^n\to0$, and Carleson's embedding theorem controls the resulting integrals; this part of the mass stays in $H^2$. Where $\beta<1$, only nontangential information is available (from the Julia--Carath\'eodory theorem), and only on a set that may have empty interior. On compact sets $K\subset\{\beta\le1-2\eta\}$ chosen by Egorov's theorem, the Julia quotient stays below $1-\eta$ on a sawtooth region over $K$; there $z/\varphi$ maps the region into $\D$, and its boundary values on $K$ are $\bar\psi$. The same Cauchy--Carleson argument now kills the nonnegative Fourier coefficients of $\one_K\psi^ng$: this part of the mass leaves $H^2$. The remaining set $\{\beta=1\}$ is null unless $\varphi$ is a rotation \cite[Lemma~4.1]{WAT}. Heuristically, on an arc where $\varphi(e^{it})=e^{i\Theta(t)}$ is smooth, $\psi^n=e^{in(\Theta(t)-t)}$ has local frequency $n(\Theta'(t)-1)=n(\beta(e^{it})-1)$, which is positive where $\beta>1$ and negative where $\beta<1$.
+
+\subsection{Novelty and credits}\label{ssec:credits}
+As far as we can tell, Theorems~\ref{thm:A} and~\ref{thm:B} are new. In a search of the works citing \cite{NS} we found none that characterizes the SAT composition operators when $\varphi(0)\ne0$. The paper \cite{LMMN} investigates strong asymptotic Toeplitzness of weighted composition operators; we could read only its abstract. Corollary~\ref{cor:origin} is due to Nazarov and Shapiro \cite[Propositions~3.1 and~3.2]{NS}. In Corollary~\ref{cor:inner}, the fact that $C_\varphi$ is not SAT is \cite[Theorem~3.3]{NS}, and inequality~\eqref{eq:NS17} is \cite[(17)]{NS}; the value of the limit and the lower bound $\arccos|\varphi(0)|/\pi$ are new as far as we know. The ``if'' half of Corollary~\ref{cor:arcs} can also be obtained by the method of proof of \cite[Theorem~3.4]{NS}, localized to compact subarcs of $V$ (Remark~\ref{rem:arcs}); the ``only if'' half and the value of the limit are new as far as we know. Lemmas~\ref{lem:beta} and~\ref{lem:critical} are taken from \cite{WAT}, and Lemma~\ref{lem:boxes} is a variant of \cite[Lemma~5.1]{WAT}. The sawtooth regions of Section~\ref{sec:cc} are those of Privalov \cite{Pr}.
+
+Section~\ref{sec:prelim} collects the preliminaries, Section~\ref{sec:formula} the operator identities, and Section~\ref{sec:cc} the Cauchy--Carleson lemma. Sections~\ref{sec:forward} and~\ref{sec:backward} treat the sets where $\beta>1$ and $\beta<1$. Theorems~\ref{thm:A} and~\ref{thm:B} are proved in Section~\ref{sec:proofs}, the corollaries and examples are in Section~\ref{sec:cor}, and Section~\ref{sec:open} lists open questions. Appendix~\ref{app:num} reports numerical checks; they are evidence only and are not used in the proofs.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+$D(a,r)$ is the open disc of centre $a$ and radius $r$; distances between points of $\T$ are chordal unless stated otherwise. We identify $\T$ with $\R/2\pi\Z$ via $t\mapsto e^{it}$ when convenient, and for $s,t\in\R/2\pi\Z$ we write $|s-t|$ for their distance in $\R/2\pi\Z$; then $|e^{is}-e^{it}|\le|s-t|$. For $\zeta\in\T$ and $M>1$ the Stolz angle is $\Gamma_M(\zeta)=\{z\in\D:|z-\zeta|<M(1-|z|)\}$; a function on $\D$ has \emph{nontangential limit} $L$ at $\zeta$ if it tends to $L$ as $z\to\zeta$ within every $\Gamma_M(\zeta)$. We write $L^2=L^2(m)$, $\langle u,v\rangle=\int_\T u\bar v\dd m$, $\wh u(k)=\int_\T u\bar\zeta^k\dd m(\zeta)$, and identify $H^2$ with the closed subspace $\{u\in L^2:\wh u(k)=0\text{ for }k<0\}$; $P_+$ is the orthogonal projection onto $H^2$ and $P_-=I-P_+$. $\cP$ is the set of polynomials and $z\cP=\{zp:p\in\cP\}$. A \emph{rotation} is a map $z\mapsto\omega z$ with $|\omega|=1$; the identity is a rotation.
+
+\subsection{Boundary values}\label{ssec:bv}
+Let $\varphi:\D\to\D$ be holomorphic. The set of $\zeta\in\T$ at which the radial limit exists is Borel, and the radial limit is a Borel function on it \cite[\S2.2]{WAT}. Hence $E$ is a Borel set. By Fatou's theorem (F1) the radial limit exists a.e., and $|\psi|=|\varphi|<1$ a.e.\ on $\T\setminus E$. We use the same letters for $\varphi,\psi$ on $\D$ and for their radial limits on $\T$; on $\D\setminus\{0\}$, $\psi(z)=\varphi(z)/z$. Every $u\in H^2$ has a radial limit at a.e.\ point of $\T$, and the radial limit function is the element of $L^2$ that represents $u$ \cite[Ch.~2]{Du}. If $h\in H^\infty$ and $u\in H^2$, then the boundary function of $hu$ is the product of the boundary functions. If $u\in H^2$ is not identically zero, its boundary function is nonzero a.e.\ \cite[Theorem~2.2]{Du}.
+
+\subsection{Classical theorems}\label{ssec:classical}
+We use the following results, in the stated form.
+
+\smallskip\noindent\textbf{(F1) Fatou's theorem} \cite[Theorem~6.39]{ABR}. Every bounded holomorphic function on $\D$ has a nontangential limit at $m$-a.e.\ point of $\T$.
+
+\smallskip\noindent\textbf{(F2) Julia--Carath\'eodory theorem} \cite[Theorem~2.44]{CM}, \cite[Ch.~4]{Sh93}. Let $\zeta\in\T$ and suppose $\beta(\zeta)<\infty$. Then $\varphi$ has a nontangential limit $\varphi(\zeta)\in\T$ at $\zeta$, and both $(\varphi(z)-\varphi(\zeta))/(z-\zeta)$ and $\varphi'(z)$ have the nontangential limit $\beta(\zeta)\bar\zeta\varphi(\zeta)$ at $\zeta$.
+
+\smallskip\noindent\textbf{(F3) Egorov's theorem} \cite[Theorem~2.33]{Fo}, with inner regularity of $m$. Let $B\subset\T$ be measurable, $\eps>0$, and let $g_j:B\to[0,\infty)$ be measurable with $g_j\to0$ pointwise on $B$. Then there is a compact $K\subset B$ with $m(B\setminus K)<\eps$ on which $g_j\to0$ uniformly.
+
+\smallskip\noindent\textbf{(F4) Carleson's embedding theorem} \cite[Theorem~9.3]{Du}. Let $\sigma$ be a finite positive Borel measure on $\D$, and suppose there is $N<\infty$ with $\sigma(R)\le N\ell$ for every polar rectangle $R=\{re^{i\theta}:1-\ell\le r<1,\ \theta_0\le\theta\le\theta_0+\ell\}$ with $0<\ell<1$. Then there is $C_\sigma<\infty$ such that $\int_\D|p|^2\dd\sigma\le C_\sigma\|p\|^2$ for all $p\in H^2$.
+
+\smallskip\noindent\textbf{(F5) Cauchy's theorem} \cite[Theorem~10.35]{Ru}. Let $U\subset\C$ be open, $F$ holomorphic on $U$, and $\Gamma$ a cycle (a finite sum of closed piecewise $C^1$ paths) in $U$ with $\operatorname{Ind}_\Gamma(\alpha)=0$ for every $\alpha\notin U$. Then $\int_\Gamma F(z)\dd z=0$.
+
+\smallskip
+We also use the following consequence of the Schwarz lemma: if $g:\D\to\D$ is holomorphic and $a=g(0)$, then
+\begin{equation}\label{eq:SP}
+1-|g(z)|\ge(1-|z|)\frac{1-|a|}{1+|a|}\qquad(z\in\D);
+\end{equation}
+see \cite[(2.1)]{WAT}. In particular $\beta\ge(1-|\varphi(0)|)/(1+|\varphi(0)|)>0$ on $\T$.
+
+\subsection{The Julia quotient}\label{ssec:julia}
+Let $\Efin=\{\zeta\in\T:\beta(\zeta)<\infty\}$. The following two lemmas are \cite[Lemmas~2.2 and~4.1]{WAT}; we recall the short proofs.
+
+\begin{lemma}[{\cite[Lemma~2.2]{WAT}}]\label{lem:beta}
+\begin{enumerate}
+\item[(a)] If $\zeta_0\in\T$ and $c<\beta(\zeta_0)$, there is $\delta>0$ such that $J(z)>c$ for all $z\in\D\cap D(\zeta_0,\delta)$. In particular $\beta$ is lower semicontinuous and $\Og$ is open.
+\item[(b)] $\Efin$ is a Borel subset of $E$. For $\zeta\in\Efin$ the nontangential limits $\varphi(\zeta)$ and $\varphi'(\zeta)$ exist and $\varphi'(\zeta)=\beta(\zeta)\bar\zeta\varphi(\zeta)$.
+\item[(c)] $E\setminus\Efin\subset\Og$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If no such $\delta$ exists, there are $z_j\in\D$ with $z_j\to\zeta_0$ and $J(z_j)\le c$, so $\beta(\zeta_0)\le c$. If $\zeta_1\in\T\cap D(\zeta_0,\delta)$, every $z\in\D$ close to $\zeta_1$ lies in $D(\zeta_0,\delta)$, so $\beta(\zeta_1)\ge c$. (b) By (F2), each $\zeta\in\Efin$ has a nontangential, hence radial, limit of modulus $1$; (F2) also gives $\varphi'(\zeta)$. By (a), $\Efin=\bigcup_N\{\beta\le N\}$ is a countable union of closed sets. (c) If $\zeta\in E\setminus\Efin$, then $\beta(\zeta)=\infty>1$.
+\end{proof}
+
+\begin{lemma}[the critical set; {\cite[Lemma~4.1]{WAT}}]\label{lem:critical}
+If $\varphi$ is not a rotation, then the set $Z=\{\zeta\in\T:\beta(\zeta)=1\}$ has measure zero.
+\end{lemma}
+
+\begin{proof}
+$Z\subset\Efin$ is Borel. By Lemma~\ref{lem:beta}(b), the function $G(z)=z\varphi'(z)-\varphi(z)$ has the nontangential limit $(\beta(\zeta)-1)\varphi(\zeta)=0$ at every $\zeta\in Z$. If $m(Z)>0$, the Lusin--Privalov uniqueness theorem \cite{LP} (see also \cite{Pr}) gives $G\equiv0$; then $(\varphi(z)/z)'=G(z)/z^2=0$, so $\varphi(z)=cz$ with $|c|=|\varphi(\zeta)|=1$ for $\zeta\in Z\subset E$, and $\varphi$ is a rotation.
+\end{proof}
+
+\begin{lemma}[nontangential convergence of the Julia quotient]\label{lem:ntJ}
+If $\zeta\in\Efin$ and $M>1$, then $J(z)\to\beta(\zeta)$ as $z\to\zeta$ within $\Gamma_M(\zeta)$.
+\end{lemma}
+
+\begin{proof}
+Put $\lambda=\varphi(\zeta)\in\T$ and $b=\beta(\zeta)$, and write $z=\zeta(1-w)$, so that $|w|=|z-\zeta|<M(1-|z|)$ for $z\in\Gamma_M(\zeta)$. By (F2), $\varphi(z)=\lambda(1-x)$ with $x=bw+o(|w|)$ as $z\to\zeta$ in $\Gamma_M(\zeta)$. For $|x|\le1/2$ we have $|1-x|-(1-\operatorname{Re}x)=(\operatorname{Im}x)^2/(|1-x|+1-\operatorname{Re}x)\in[0,2|x|^2]$. Hence $1-|\varphi(z)|=b\operatorname{Re}w+o(|w|)$ and $1-|z|=\operatorname{Re}w+O(|w|^2)$. Since $|w|<M(1-|z|)$, we get $\operatorname{Re}w=(1-|z|)(1+O(|w|))$ and $J(z)=b+O(|w|)+o(1)\to b$.
+\end{proof}
+
+\section{The operators \texorpdfstring{$S^{*n}C_\varphi S^n$}{S*n C S n}}\label{sec:formula}
+
+\begin{lemma}\label{lem:formula}
+For $f\in H^2$ and $n\ge0$, $S^{*n}C_\varphi S^nf=P_+\big(\psi^n\,(f\circ\varphi)\big)$. In particular
+\[
+\|S^{*n}C_\varphi S^n1\|^2=\|P_+\psi^n\|^2=\sum_{k\ge n}|\wh{\varphi^n}(k)|^2.
+\]
+\end{lemma}
+
+\begin{proof}
+For $u\in H^2$ and $k\ge0$, the $k$-th Fourier coefficient of both $S^{*n}u$ and $P_+(\bar\zeta^nu)$ is $\wh u(k+n)$; hence $S^{*n}u=P_+(\bar\zeta^nu)$. Next, $C_\varphi S^nf=\varphi^n\,(f\circ\varphi)$, whose boundary function is the product of the boundary functions (\S\ref{ssec:bv}), and $\bar\zeta^n\varphi^n=\psi^n$ on $\T$. The last identity holds because $\wh{\psi^n}(k)=\wh{\varphi^n}(k+n)$.
+\end{proof}
+
+\begin{lemma}\label{lem:dual}
+For $u\in L^2$,
+\[
+\|P_+u\|=\sup\Big\{\Big|\int_\T u\,\bar p\dd m\Big|:p\in\cP,\ \|p\|\le1\Big\},\qquad
+\|P_-u\|=\sup\Big\{\Big|\int_\T u\,p\dd m\Big|:p\in z\cP,\ \|p\|\le1\Big\}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $p\in\cP$ we have $\int u\bar p\dd m=\sum_{k\ge0}\wh u(k)\overline{\wh p(k)}$, and for $p\in z\cP$ we have $\int up\dd m=\sum_{k\ge1}\wh u(-k)\wh p(k)$. The claims follow from the Cauchy--Schwarz inequality, with equality approached by polynomials whose coefficients are truncations of $(\wh u(k))_{k\ge0}$, respectively $(\overline{\wh u(-k)})_{k\ge1}$, suitably normalized.
+\end{proof}
+
+\begin{lemma}\label{lem:SATzero}
+If $\varphi$ is not the identity, then $C_\varphi$ is SAT if and only if $S^{*n}C_\varphi S^nf\to0$ for every $f\in H^2$.
+\end{lemma}
+
+\begin{proof}
+If $S^{*n}C_\varphi S^n\to A$ strongly, then the Ces\`aro means of this sequence converge to $A$ strongly, hence weakly. By \cite[Theorem~2.2]{NS} they converge weakly to $0$. Hence $A=0$.
+\end{proof}
+
+\section{Sawtooth regions and a Cauchy--Carleson lemma}\label{sec:cc}
+
+Throughout this section $K\subset\T$ is a nonempty compact set and $0<h\le1/2$. We regard $K$ as a subset of $\R/2\pi\Z$, and let $d_K(t)$ be the distance from $t$ to $K$ in $\R/2\pi\Z$; $d_K$ is $1$-Lipschitz. Put
+\[
+V=\{t:d_K(t)<h\},\qquad \Omega=\Omega(K,h)=\{re^{it}:0<r<1,\ d_K(t)<1-r<h\},
+\]
+and $\gamma(t)=(1-d_K(t))e^{it}$ for $t\in V\setminus K$. The curve $\gamma$ is Lipschitz, with $|\gamma'|^2=d_K'^2+(1-d_K)^2\le2$ a.e. Let $\sigma=\sigma_{K,h}$ be the measure on $\D$ defined by
+\[
+\int_\D u\dd\sigma=\int_{V\setminus K}u(\gamma(t))\,|\gamma'(t)|\dd t+\int_Vu\big((1-h)e^{it}\big)(1-h)\dd t
+\]
+for nonnegative Borel functions $u$; that is, $\sigma$ is arc length on the curve $\gamma$ and on the arcs $\{(1-h)e^{it}:t\in V\}$. The region $\Omega$ is a sawtooth region over $K$ in the sense of Privalov \cite{Pr}.
+
+\begin{lemma}\label{lem:saw}
+\begin{enumerate}
+\item[(a)] If $re^{it}\in\overline\Omega\cap\D$, then $d_K(t)\le1-r\le h$. In particular $|z|\ge1-h\ge1/2$ on $\overline\Omega\cap\D$.
+\item[(b)] For every $z\in\overline\Omega\cap\D$ there is $\zeta_0\in K$ with $|z-\zeta_0|\le2(1-|z|)\le2h$.
+\item[(c)] $\sigma$ is a finite positive measure carried by $\overline\Omega\cap\D$, and $\sigma(R)\le(1+\sqrt2)\ell$ for every polar rectangle $R$ as in (F4). Hence there is $C_\sigma<\infty$ with $\int_\D|p|^2\dd\sigma\le C_\sigma\|p\|^2$ for all $p\in H^2$.
+\item[(d)] Either $V=\R/2\pi\Z$, or every component of $V$ is an open interval of length at least $2h$. In particular $V$ has finitely many components.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The inequalities defining $\Omega$ become non-strict in the limit. (b) Let $z=re^{it}$, choose $t_0\in K$ with $|t-t_0|=d_K(t)$, and put $\zeta_0=e^{it_0}$. Then $|z-\zeta_0|\le|re^{it}-e^{it}|+|e^{it}-e^{it_0}|\le(1-r)+d_K(t)\le2(1-r)$ by (a). (c) The points $\gamma(t)$, $t\in V\setminus K$, satisfy $0<d_K(t)=1-|\gamma(t)|<h$, and the points $(1-h)e^{it}$, $t\in V$, satisfy $d_K(t)<h$; both are limits of points of $\Omega$. Also $\sigma(\D)\le2\pi(1+\sqrt2)$. If $\gamma(t)\in R$, then $t\in[\theta_0,\theta_0+\ell]$ modulo $2\pi$, so the first part of $\sigma$ gives at most $\sqrt2\,\ell$. The circle $|z|=1-h$ meets $R$ only if $\ell\ge h$, and then contributes at most $(1-h)\ell\le\ell$. The last statement is (F4). (d) If $t\in V$, there is $t_0\in K$ with $|t-t_0|<h$; the interval $(t_0-h,t_0+h)$ lies in $V$ and contains $t$.
+\end{proof}
+
+\begin{lemma}[Cauchy--Carleson]\label{lem:CC}
+Let $U$ be an open set containing $\overline\Omega\cap\D$, and let $F$ be holomorphic on $U$ and bounded on $\overline\Omega\cap\D$, with a radial limit $F(\zeta)$ at a.e.\ $\zeta\in K$. Then for every $p\in\cP$
+\begin{equation}\label{eq:CC}
+\Big|\int_KF(\zeta)\,p(\zeta)\,\zeta\dd m(\zeta)\Big|\le\frac{1}{2\pi}\int_\D|F|\,|p|\dd\sigma\le\frac{C_\sigma^{1/2}}{2\pi}\Big(\int_\D|F|^2\dd\sigma\Big)^{1/2}\|p\|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $s\in(1-h,1)$. Let $K_s=\{t:d_K(t)\le1-s\}$, a compact subset of $V$, and let $u_s=\min\{s,1-d_K\}$ on the closure $\overline V$ of $V$; thus $u_s>1-h$ on $V$ and $u_s=1-h$ on $\overline V\setminus V$.
+
+\emph{Step 1: the contour is piecewise smooth.} A point of $V\setminus K_s$ lies in a component of $(\R/2\pi\Z)\setminus K$ of length greater than $2(1-s)$. There are finitely many such components, and on each of them $d_K$ is the distance to its endpoints, which is affine on each of at most two intervals. Hence $V\setminus K_s$ is a finite union of intervals on each of which $u_s=1-d_K$ is affine, and $u_s=s$ on $K_s$, which is a finite union of closed intervals.
+
+\emph{Step 2: Cauchy's theorem.} If $V\ne\R/2\pi\Z$, for each component $(a,b)$ of $V$ let $\gamma_{a,b}$ be the closed path that runs along $t\mapsto u_s(t)e^{it}$, $a\le t\le b$, and returns along $t\mapsto(1-h)e^{it}$ from $t=b$ to $t=a$; let $\Gamma_s$ be the sum of these finitely many paths. If $V=\R/2\pi\Z$, let $\Gamma_s$ be the sum of the closed path $t\mapsto u_s(t)e^{it}$, $0\le t\le2\pi$, and the circle $|z|=1-h$ traversed clockwise. By Step~1, $\Gamma_s$ is a cycle. Its trace lies in the compact set $Q_s=\{re^{it}:t\in\overline V,\ 1-h\le r\le u_s(t)\}$. Every point $re^{it}$ with $t\in V$ and $1-h<r<u_s(t)$ lies in $\Omega$, because $1-r>1-u_s(t)\ge d_K(t)$ and $1-r<h$; hence $Q_s\subset\overline\Omega\cap\{|z|\le s\}\subset U$.
+
+For $\lambda\in[0,1]$ let $\Gamma_s^\lambda$ be defined in the same way, with $u_s$ replaced by $(1-\lambda)(1-h)+\lambda u_s$; its trace also lies in $Q_s$. For $\alpha\notin Q_s$, $\operatorname{Ind}_{\Gamma_s^\lambda}(\alpha)$ is an integer, and it depends continuously on $\lambda$: in the integral $\int_{\Gamma_s^\lambda}(z-\alpha)^{-1}\dd z$, written with the parameter $t$, the integrand depends continuously on $\lambda$, uniformly in $t$ on each of the finitely many intervals of Step~1, because $|z-\alpha|\ge\operatorname{dist}(\alpha,Q_s)>0$. For $\lambda=0$ the cycle runs along arcs of the circle $|z|=1-h$, each once in each direction, so its index at $\alpha$ is $0$. Hence $\operatorname{Ind}_{\Gamma_s}(\alpha)=0$ for every $\alpha\notin Q_s$, in particular for every $\alpha\notin U$. Since the outer part of $\Gamma_s$ is $t\mapsto se^{it}$ on $K_s$ and $\gamma$ on $V\setminus K_s$, (F5) applied to $Fp$ gives
+\begin{equation}\label{eq:cauchy}
+i\int_{K_s}F(se^{it})p(se^{it})\,se^{it}\dd t+\int_{V\setminus K_s}F(\gamma(t))p(\gamma(t))\gamma'(t)\dd t
+=i\int_VF\big((1-h)e^{it}\big)p\big((1-h)e^{it}\big)(1-h)e^{it}\dd t.
+\end{equation}
+
+\emph{Step 3: the limit $s\uparrow1$.} Let $M=\sup_{\overline\Omega\cap\D}|F|$ and $\|p\|_\infty=\max_{\overline\D}|p|$. For $t\in K_s$ we have $d_K(t)\le1-s<h$, so $se^{it}\in\overline\Omega\cap\D$, and the first integrand in \eqref{eq:cauchy} is bounded by $M\|p\|_\infty$. As $s\uparrow1$ it converges to $\one_K(t)F(e^{it})p(e^{it})e^{it}$ for a.e.\ $t$: for $t\in K$ by the hypothesis on radial limits, and for $t\notin K$ because $t\notin K_s$ once $1-s<d_K(t)$. The second integrand is bounded by $\sqrt2M\|p\|_\infty$ and converges pointwise to $\one_{V\setminus K}(t)F(\gamma(t))p(\gamma(t))\gamma'(t)$, because $K\subset K_s$ and every $t\in V\setminus K$ lies outside $K_s$ for $s$ close to $1$. By dominated convergence,
+\[
+2\pi i\int_KFp\,\zeta\dd m=-\int_{V\setminus K}F(\gamma(t))p(\gamma(t))\gamma'(t)\dd t+i\int_VF\big((1-h)e^{it}\big)p\big((1-h)e^{it}\big)(1-h)e^{it}\dd t.
+\]
+The modulus of the right side is at most $\int|F||p|\dd\sigma$. This gives the first inequality in \eqref{eq:CC}; the second follows from the Cauchy--Schwarz inequality and Lemma~\ref{lem:saw}(c).
+\end{proof}
+
+\section{Where \texorpdfstring{$\beta>1$}{beta>1}: the mass that stays in \texorpdfstring{$H^2$}{H2}}\label{sec:forward}
+
+\begin{lemma}\label{lem:boxes}
+Let $\zeta_1=e^{it_1}\in\Og$. There is $\rho\in(0,1]$ with the following property. Let $I_1=\{e^{it}:|t-t_1|\le\rho/4\}$ and $h_1=\rho/4$. Then for every nonempty compact set $K\subset I_1$ we have $|\varphi(z)|<|z|$ for all $z\in\overline{\Omega(K,h_1)}\cap\D$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:beta}(a) with $c=1$ gives $\delta>0$ such that $J>1$ on $\D\cap D(\zeta_1,\delta)$; let $\rho=\min\{\delta,1\}$. If $z\in\overline{\Omega(K,h_1)}\cap\D$, Lemma~\ref{lem:saw}(b) gives $\zeta_0=e^{it_0}\in K$ with $|z-\zeta_0|\le2h_1=\rho/2$, and $|\zeta_0-\zeta_1|\le|t_0-t_1|\le\rho/4$. Hence $|z-\zeta_1|<\rho$, so $J(z)>1$, that is, $1-|\varphi(z)|>1-|z|$.
+\end{proof}
+
+\begin{proposition}\label{prop:forward}
+Let $K\subset\T$ be a nonempty compact set and $h\in(0,1/2]$, and suppose that $|\varphi(z)|<|z|$ for all $z\in\overline{\Omega(K,h)}\cap\D$. Then $\|P_-(\one_K\psi^ng)\|\to0$ as $n\to\infty$, for every $g\in L^2$.
+\end{proposition}
+
+\begin{proof}
+Let $\sigma=\sigma_{K,h}$, and first let $g(\zeta)=\zeta^j$ with $j\in\Z$. Let $p\in z\cP$ with $\|p\|\le1$, and write $p=zq$ with $q\in\cP$, $\|q\|=\|p\|$. On $\T$ we have $\psi^n\zeta^jp=Fq\zeta$, where $F(z)=\psi(z)^nz^j=\varphi(z)^nz^{j-n}$. The function $F$ is holomorphic on $U=\{1/4<|z|<1\}$, which contains $\overline\Omega\cap\D$ by Lemma~\ref{lem:saw}(a). On $\overline\Omega\cap\D$ we have $|\psi|<1$ by hypothesis and $1/2\le|z|<1$, so $|F|\le2^{|j|}|\psi|^n\le2^{|j|}$. By (F1), $F$ has a radial limit at a.e.\ point of $K$, equal to $\psi^n\zeta^j$. Lemma~\ref{lem:CC} gives
+\[
+\Big|\int_\T\one_K\psi^n\zeta^jp\dd m\Big|=\Big|\int_KFq\,\zeta\dd m\Big|\le\frac{C_\sigma^{1/2}}{2\pi}\,2^{|j|}\Big(\int_\D|\psi|^{2n}\dd\sigma\Big)^{1/2}.
+\]
+Since $\sigma$ is finite and carried by $\overline\Omega\cap\D$, where $|\psi|<1$, the right side tends to $0$ by dominated convergence. By Lemma~\ref{lem:dual}, $\|P_-(\one_K\psi^n\zeta^j)\|\to0$. By linearity the conclusion holds for every trigonometric polynomial $g$. For general $g\in L^2$ and a trigonometric polynomial $g_0$ we have $\|P_-(\one_K\psi^ng)-P_-(\one_K\psi^ng_0)\|\le\|g-g_0\|$ for all $n$, since $|\psi|\le1$ a.e.; the conclusion follows by density.
+\end{proof}
+
+\section{Where \texorpdfstring{$\beta<1$}{beta<1}: the mass that leaves \texorpdfstring{$H^2$}{H2}}\label{sec:backward}
+
+\begin{lemma}\label{lem:good}
+Let $\eta\in(0,1/2)$ and $E_\eta=\{\zeta\in E:\beta(\zeta)\le1-2\eta\}$, and suppose $m(E_\eta)>0$. For every $\eps\in(0,m(E_\eta))$ there are a compact set $K\subset E_\eta$ with $m(E_\eta\setminus K)<\eps$ and a number $h\in(0,1/4]$ such that $J(z)<1-\eta$ for all $z\in\overline{\Omega(K,h)}\cap\D$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:beta}, $E_\eta=\{\beta\le1-2\eta\}$ is a Borel subset of $\Efin$. For $\zeta\in\Efin$ and $j\ge1$ let
+\[
+\omega_j(\zeta)=\sup\big\{|J(z)-\beta(\zeta)|:z\in\D,\ |z-\zeta|<3(1-|z|),\ |z-\zeta|<1/j\big\}.
+\]
+The set over which the supremum is taken is open and nonempty, and $J$ is continuous; so the supremum may be taken over a fixed countable dense subset of $\D$, and $\omega_j$ is a Borel function. It is finite: points $z$ of $\Gamma_3(\zeta)$ with $|z-\zeta|\ge r$ satisfy $1-|z|>r/3$, hence $J(z)\le3/r$, and $J$ is bounded on $\Gamma_3(\zeta)\cap D(\zeta,r)$ for small $r$ by Lemma~\ref{lem:ntJ}. The functions $\omega_j$ decrease in $j$, and $\omega_j\to0$ pointwise on $\Efin$ by Lemma~\ref{lem:ntJ} with $M=3$. By (F3) there is a compact set $K\subset E_\eta$ with $m(E_\eta\setminus K)<\eps$ (so $K\ne\emptyset$) on which $\omega_j\to0$ uniformly. Choose $j$ with $\sup_K\omega_j<\eta$ and put $h=1/(4j)$. If $z\in\overline{\Omega(K,h)}\cap\D$, Lemma~\ref{lem:saw}(b) gives $\zeta_0\in K$ with $|z-\zeta_0|\le2(1-|z|)<3(1-|z|)$ and $|z-\zeta_0|\le2h<1/j$. Hence $J(z)\le\beta(\zeta_0)+\omega_j(\zeta_0)<1-2\eta+\eta$.
+\end{proof}
+
+\begin{proposition}\label{prop:backward}
+Let $K\subset E$ be a nonempty compact set, $h\in(0,1/2]$ and $\eta\in(0,1)$, and suppose that $J(z)\le1-\eta$ for all $z\in\overline{\Omega(K,h)}\cap\D$. Then $\|P_+(\one_K\psi^ng)\|\to0$ as $n\to\infty$, for every $g\in L^2$.
+\end{proposition}
+
+\begin{proof}
+On $\overline\Omega\cap\D$ we have $1-|\varphi(z)|\le(1-\eta)(1-|z|)<1-|z|$, so $|\varphi(z)|>|z|\ge1/2$. Hence the open set $U=\{z:1/4<|z|<1,\ \varphi(z)\ne0\}$ contains $\overline\Omega\cap\D$, the function $G(z)=z/\varphi(z)$ is holomorphic on $U$, and $|G|<1$ on $\overline\Omega\cap\D$. At each $\zeta\in K\subset E$, $G$ has the radial limit $\zeta/\varphi(\zeta)=\overline{\psi(\zeta)}$, because $|\psi(\zeta)|=1$.
+
+Let $\sigma=\sigma_{K,h}$, and first let $g(\zeta)=\zeta^j$ with $j\in\Z$. For $p\in\cP$ with $\|p\|\le1$,
+\[
+\overline{\int_\T\one_K\psi^n\zeta^j\,\bar p\dd m}=\int_K\bar\psi^n\zeta^{-j}p\dd m=\int_KF\,p\,\zeta\dd m,\qquad F(z)=G(z)^nz^{-j-1}.
+\]
+The function $F$ is holomorphic on $U$, satisfies $|F|\le2^{|j|+1}|G|^n\le2^{|j|+1}$ on $\overline\Omega\cap\D$, and has the radial limit $\bar\psi^n\zeta^{-j-1}$ at every point of $K$. By Lemmas~\ref{lem:CC} and~\ref{lem:dual},
+\[
+\|P_+(\one_K\psi^n\zeta^j)\|\le\frac{C_\sigma^{1/2}}{2\pi}\,2^{|j|+1}\Big(\int_\D|G|^{2n}\dd\sigma\Big)^{1/2}\to0
+\]
+by dominated convergence. Linearity and density finish the proof as in Proposition~\ref{prop:forward}.
+\end{proof}
+
+\section{Proofs of Theorems \texorpdfstring{\ref{thm:A}}{A} and \texorpdfstring{\ref{thm:B}}{B}}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Fix $g\in L^2$ and $\eps>0$, and choose $\delta>0$ such that $\int_B|g|^2\dd m<\eps^2$ whenever $m(B)<\delta$.
+
+\emph{The set where $\beta>1$.} If $\Og\ne\emptyset$, choose a compact set $A_0\subset\Og$ which is a finite union of closed arcs, with $m(\Og\setminus A_0)<\delta$; this is possible because the open set $\Og$ is $\T$ or a countable disjoint union of open arcs. For each $\zeta_1\in A_0$ let $I_1(\zeta_1)$ and $h_1(\zeta_1)$ be as in Lemma~\ref{lem:boxes}. Finitely many of the interiors of the arcs $I_1(\zeta_1)$ cover $A_0$; let $\lambda>0$ be a Lebesgue number of this cover. Cut $A_0$ into finitely many closed arcs $A^{(1)},\dots,A^{(q)}$ of length less than $\lambda$ with pairwise disjoint interiors. Each $A^{(l)}$ lies in one of the arcs $I_1(\zeta_1)$, so Lemma~\ref{lem:boxes} and Proposition~\ref{prop:forward} give $\|P_-(\one_{A^{(l)}}\psi^ng)\|\to0$. Since $\one_{A_0}=\sum_l\one_{A^{(l)}}$ a.e., $\|P_-(\one_{A_0}\psi^ng)\|\to0$. (If $\Og=\emptyset$, let $A_0=\emptyset$.)
+
+\emph{The set where $\beta<1$.} Let $E_<=\{\zeta\in E:\beta(\zeta)<1\}=\bigcup_{\eta>0}E_\eta$, with $E_\eta$ as in Lemma~\ref{lem:good}. Choose $\eta\in(0,1/2)$ with $m(E_<\setminus E_\eta)<\delta/2$. If $m(E_\eta)>0$, Lemma~\ref{lem:good} with $\eps=\min\{\delta/2,m(E_\eta)/2\}$ gives a compact set $K\subset E_\eta$ with $m(E_\eta\setminus K)<\delta/2$ and $h\in(0,1/4]$ such that $J<1-\eta$ on $\overline{\Omega(K,h)}\cap\D$; then $m(E_<\setminus K)<\delta$ and $\|P_+(\one_K\psi^ng)\|\to0$ by Proposition~\ref{prop:backward}. If $m(E_\eta)=0$, let $K=\emptyset$.
+
+\emph{Conclusion.} Since $A_0\subset\Og$, we have $\one_{E\cap\Og}=\one_{A_0}-\one_{A_0\setminus E}+\one_{(E\cap\Og)\setminus A_0}$, so
+\[
+\|P_-(\one_{E\cap\Og}\psi^ng)\|\le\|P_-(\one_{A_0}\psi^ng)\|+\|\one_{A_0\setminus E}\psi^ng\|+\|\one_{\Og\setminus A_0}g\|.
+\]
+The second term tends to $0$ by dominated convergence, since $|\psi|<1$ a.e.\ off $E$, and the third is less than $\eps$. Next, $E\setminus\Og=E_<\cup(E\cap Z)$ with $Z=\{\beta=1\}$, and $m(Z)=0$ by Lemma~\ref{lem:critical}; here we use that $\varphi$ is not a rotation. Hence
+\[
+\|P_+(\one_{E\setminus\Og}\psi^ng)\|\le\|P_+(\one_K\psi^ng)\|+\|\one_{E_<\setminus K}g\|,
+\]
+and the second term is less than $\eps$. Finally $\|P_+(\one_{\T\setminus E}\psi^ng)\|\to0$ by dominated convergence. Writing $\psi^ng=\one_{E\cap\Og}\psi^ng+\one_{E\setminus\Og}\psi^ng+\one_{\T\setminus E}\psi^ng$ and applying $P_+=I-P_-$ to the first term, we get
+\[
+P_+(\psi^ng)-\one_{E\cap\Og}\psi^ng=-P_-(\one_{E\cap\Og}\psi^ng)+P_+(\one_{E\setminus\Og}\psi^ng)+P_+(\one_{\T\setminus E}\psi^ng),
+\]
+whose norm has $\limsup$ at most $2\eps$. Since $\eps$ was arbitrary, \eqref{eq:A} follows. By Lemma~\ref{lem:formula}, \eqref{eq:A} with $g=f\circ\varphi$ is the first statement in \eqref{eq:Af}; the second follows because $\|\one_{E\cap\Og}\psi^ng\|^2=\int_{E\cap\Og}|g|^2\dd m$ for every $n$, as $|\psi|=1$ on $E$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+(a)$\Leftrightarrow$(b) is Lemma~\ref{lem:SATzero}. If $\varphi(z)=\omega z$ is a rotation with $\omega\ne1$, then $S^{*n}C_\varphi S^n1=\omega^n$ does not converge, so (a) and (b) fail; and $J\equiv1$, $E=\T$, $\beta\equiv|\varphi'|\equiv1$, so (c), (d) and (e) fail. From now on $\varphi$ is not a rotation.
+
+(b)$\Leftrightarrow$(c). By Theorem~\ref{thm:A}, (b) holds if and only if $\int_{E\cap\Og}|f\circ\varphi|^2\dd m=0$ for every $f\in H^2$, that is (take $f=1$), if and only if $m(E\cap\Og)=0$. By Lemma~\ref{lem:critical}, $m(E\cap\{\beta=1\})=0$, so $m(E\cap\Og)=0$ if and only if $\beta<1$ a.e.\ on $E$. Theorem~\ref{thm:A} with $f=1$ also gives $\lim_n\|S^{*n}C_\varphi S^n1\|^2=m(E\cap\Og)$.
+
+(c)$\Rightarrow$(d) and (c)$\Rightarrow$(e). If $\zeta\in E$ and $\beta(\zeta)<1$, then by (F2) the difference quotient and $\varphi'$ both have the nontangential limit $\beta(\zeta)\bar\zeta\varphi(\zeta)$, of modulus $\beta(\zeta)<1$, at $\zeta$.
+
+(d)$\Rightarrow$(c). Let $\zeta\in E$ be a point where $\varphi$ has a finite angular derivative with $|\varphi'(\zeta)|<1$. Since $|\varphi(\zeta)|=1$, we have $1-|\varphi(r\zeta)|\le|\varphi(\zeta)-\varphi(r\zeta)|$, so $\beta(\zeta)\le\liminf_{r\to1}J(r\zeta)\le|\varphi'(\zeta)|<1$.
+
+(e)$\Rightarrow$(c). Let $\zeta\in E$ be a point where $\varphi'(r\zeta)\to L$ as $r\to1$, with $|L|<1$. Then $\varphi'$ is bounded on the segment $[r_0\zeta,\zeta)$ for some $r_0<1$, and $\varphi(\zeta)-\varphi(r\zeta)=\int_r^1\varphi'(x\zeta)\zeta\dd x$ for $r_0\le r<1$. Hence $1-|\varphi(r\zeta)|\le|\varphi(\zeta)-\varphi(r\zeta)|\le(1-r)\sup_{r\le x<1}|\varphi'(x\zeta)|$, and $\beta(\zeta)\le|L|<1$.
+\end{proof}
+
+\begin{remark}[operator form]\label{rem:operator}
+For $\theta\in L^\infty(m)$ let $T_\theta u=P_+(\theta u)$ be the Toeplitz operator on $H^2$. By Lemma~\ref{lem:formula}, $S^{*n}C_\varphi S^n=T_{\psi^n}C_\varphi$. If $\varphi$ is not a rotation, then $T_{\psi^n}^*T_{\psi^n}\to T_{\one_{E\cap\Og}}$ in the strong operator topology, and hence $(S^{*n}C_\varphi S^n)^*(S^{*n}C_\varphi S^n)\to C_\varphi^*T_{\one_{E\cap\Og}}C_\varphi$ strongly. Indeed, for $u\in H^2$, Theorem~\ref{thm:A} gives $P_+(\psi^nu)=\one_{E\cap\Og}\psi^nu+o(1)$ in $L^2$; multiplying by $\bar\psi^n$, which has modulus at most $1$ and modulus $1$ on $E$, gives $\bar\psi^nP_+(\psi^nu)=\one_{E\cap\Og}u+o(1)$, and $T_{\psi^n}^*T_{\psi^n}u=P_+(\bar\psi^nP_+(\psi^nu))\to P_+(\one_{E\cap\Og}u)$.
+\end{remark}
+
+\begin{remark}[weighted composition operators]\label{rem:weighted}
+Let $u\in H^\infty$, $u\not\equiv0$, and let $W=M_uC_\varphi$, $Wf=u\cdot(f\circ\varphi)$. If $\varphi$ is not the identity, then $W$ is SAT if and only if $C_\varphi$ is SAT. Indeed, as in Lemma~\ref{lem:formula}, $S^{*n}WS^nf=P_+(\psi^nu\,(f\circ\varphi))$. If $\varphi$ is a rotation $\omega z$ with $\omega\ne1$, this equals $\omega^nu\,(f\circ\varphi)$, which does not converge for $f=1$. If $\varphi$ is not a rotation, Theorem~\ref{thm:A} with $g=u\,(f\circ\varphi)$ gives $\lim_n\|S^{*n}WS^nf\|^2=\int_{E\cap\Og}|u|^2|f\circ\varphi|^2\dd m$. If $m(E\cap\Og)=0$, then $S^{*n}WS^n\to0$ strongly. If $m(E\cap\Og)>0$ and $S^{*n}WS^n1\to v$, then $v_n=\one_{E\cap\Og}\psi^nu$ also converges to $v$ by Theorem~\ref{thm:A}; since $v_{n+1}=\psi v_n$, we get $v=\psi v$ and $|v|=\one_{E\cap\Og}|u|$ a.e. As $u\ne0$ a.e.\ (\S\ref{ssec:bv}), this gives $\psi=1$, that is $\varphi(\zeta)=\zeta$, on a set of positive measure; then the boundary function of $\varphi(z)-z\in H^\infty$ vanishes on a set of positive measure, so $\varphi$ is the identity, a contradiction. We do not know whether this remark is contained in \cite{LMMN}.
+\end{remark}
+
+\section{Corollaries and examples}\label{sec:cor}
+
+We write $T_n=S^{*n}C_\varphi S^n$. The following observation is used several times: if $\varphi$ continues analytically to a neighbourhood of a point $\zeta\in\T$ and $|\varphi(\zeta)|=1$, then
+\begin{equation}\label{eq:analyticbeta}
+\beta(\zeta)=|\varphi'(\zeta)|.
+\end{equation}
+Indeed, $1-|\varphi(r\zeta)|\le|\varphi(\zeta)-\varphi(r\zeta)|\le(1-r)\max|\varphi'|$, the maximum being over the segment $[r\zeta,\zeta]$; so $\beta(\zeta)<\infty$, and (F2) identifies $\beta(\zeta)$ with the modulus of the angular derivative, which is $|\varphi'(\zeta)|$.
+
+\begin{corollary}[Nazarov--Shapiro]\label{cor:origin}
+Let $\varphi(0)=0$, and suppose $\varphi$ is not a rotation. Then $\beta>1$ on $\T$, and $\lim_n\|T_nf\|^2=\int_E|f\circ\varphi|^2\dd m$ for every $f\in H^2$. In particular $C_\varphi$ is SAT if and only if $m(E)=0$.
+\end{corollary}
+
+\begin{proof}
+By \cite[Remark~5.6]{WAT}, $\beta\ge1+(1-|\varphi'(0)|)/(1+|\varphi'(0)|)>1$ on $\T$: write $\varphi=zg$ with $g:\D\to\D$ holomorphic and $|g(0)|=|\varphi'(0)|<1$, and apply \eqref{eq:SP} to $g$ in $1-|\varphi(z)|=(1-|z|)+|z|(1-|g(z)|)$. Thus $\Og=\T$, and Theorem~\ref{thm:A} gives the limit. Here one can also argue directly, as in \cite[\S3]{NS}: since $\psi=g\in H^\infty$, $T_nf=g^n(f\circ\varphi)$, and $\|T_nf\|^2=\int|\varphi|^{2n}|f\circ\varphi|^2\dd m\to\int_E|f\circ\varphi|^2\dd m$ by dominated convergence.
+\end{proof}
+
+\begin{corollary}\label{cor:arcs}
+Let $V\subset\T$ be open, and let $\varphi$ be a holomorphic self-map of $\D$ which is not a rotation, extends continuously to $\D\cup V$ with $|\varphi|=1$ on $V$, and satisfies $|\varphi|<1$ a.e.\ on $\T\setminus V$. Then $\varphi$ continues analytically across $V$, and for every $f\in H^2$
+\[
+\lim_{n\to\infty}\|T_nf\|^2=\int_{V\cap\{|\varphi'|>1\}}|f\circ\varphi|^2\dd m.
+\]
+In particular $C_\varphi$ is SAT if and only if $|\varphi'(\zeta)|\le1$ for every $\zeta\in V$.
+\end{corollary}
+
+\begin{proof}
+Let $\zeta_0\in V$ and let $D$ be a disc centred at $\zeta_0$ with $D\cap\T\subset V$ and $\varphi\ne0$ on $D\cap(\D\cup\T)$ (possible by continuity, since $|\varphi(\zeta_0)|=1$). Since $D\cap(\D\cup\T)=D\cap\overline\D$ is convex, $\varphi$ has a continuous logarithm $L$ there; $L$ is holomorphic on $D\cap\D$, and $\operatorname{Re}L=\log|\varphi|=0$ on $D\cap\T$. After a M\"obius map taking $\D$ to the upper half plane, the Schwarz reflection principle \cite[Theorem~11.14]{Ru}, applied to $iL$, continues $L$, hence $\varphi=e^L$, analytically across $D\cap\T$. By \eqref{eq:analyticbeta}, $\beta=|\varphi'|$ on $V$, so $V\subset E$; and $m(E\setminus V)=0$ by hypothesis. Hence $E\cap\Og$ coincides up to a null set with $V\cap\{|\varphi'|>1\}$, and Theorem~\ref{thm:A} gives the limit. The set $V\cap\{|\varphi'|>1\}$ is open, so it is null if and only if it is empty. By Lemma~\ref{lem:SATzero} and the limit formula with $f=1$, $C_\varphi$ is SAT if and only if this set is empty.
+\end{proof}
+
+\begin{remark}\label{rem:arcs}
+(a) The hypothesis that $\varphi$ is not a rotation cannot be dropped: $\varphi(z)=-z$ with $V=\T$ satisfies the other hypotheses and $|\varphi'|\equiv1$, but $C_\varphi$ is not SAT.
+
+(b) Corollary~\ref{cor:arcs} contains the setting of \cite[Theorem~3.4]{NS}: if $\varphi$ extends continuously to a nontrivial closed arc $J\ne\T$, maps $J$ into $\T$, and $|\varphi|<1$ a.e.\ on $\T\setminus J$, then $V=\operatorname{int}J$ satisfies the hypotheses; $\varphi$ is not a rotation, because a rotation has modulus $1$ everywhere on $\T$. In that setting Corollary~\ref{cor:arcs} sharpens \cite[Theorem~3.4]{NS} as follows: the hypothesis $\|\varphi'\|_\infty=\sup_\D|\varphi'|<1$ can be replaced by $|\varphi'|\le1$ on $\operatorname{int}J$, and this weaker condition is also necessary; a single point of $\operatorname{int}J$ with $|\varphi'|>1$ rules out SAT. The literal converse of \cite[Theorem~3.4]{NS} (under its other hypotheses, SAT implies $\|\varphi'\|_\infty<1$) is false: the map $\varphi_2$ of Example~\ref{ex:outer} satisfies those hypotheses with $J=E_0$, $C_{\varphi_2}$ is SAT, and $\|\varphi_2'\|_\infty\ge1$ (Example~\ref{ex:outer}(iii)).
+
+(c) The ``if'' half of Corollary~\ref{cor:arcs} can also be proved by the method of \cite[proof of Theorem~3.4]{NS}. That proof uses the bound $|\varphi'|<1$ only on a compact subarc $J_1$ of $\operatorname{int}J$ with $m(J\setminus J_1)$ small \cite[pp.~17--18 of the preprint]{NS}. If $|\varphi'|\le1$ on $V$ and $\varphi$ is not a rotation, then on each compact subarc of $V$ there are only finitely many points with $|\varphi'|=1$: the function $q(z)=z\varphi'(z)/\varphi(z)$ is holomorphic near $V$ and equals $|\varphi'|$ on $V$ (by \eqref{eq:analyticbeta} and Lemma~\ref{lem:beta}(b)), so if $q=1$ on a set with an accumulation point in $V$ then $q\equiv1$ and $\varphi=cz$. Excising small arcs around these points, one is in the situation of that proof.
+\end{remark}
+
+For inner functions we use the following partial-sum form of Littlewood's subordination theorem; Nazarov and Shapiro derive \eqref{eq:NS17} below from an inequality of Littlewood \cite[proof of Theorem~3.3]{NS}.
+
+\begin{lemma}\label{lem:rogosinski}
+Let $\omega:\D\to\D$ be holomorphic with $\omega(0)=0$, let $F\in H^2$, and let $N\ge0$. Then $\sum_{k\le N}|\wh{F\circ\omega}(k)|^2\le\sum_{k\le N}|\wh F(k)|^2$.
+\end{lemma}
+
+\begin{proof}
+Let $F_N=\sum_{k\le N}\wh F(k)z^k$. Since $F-F_N=z^{N+1}R$ with $R\in H^2$ and $\omega(0)=0$, the function $(F-F_N)\circ\omega=\omega^{N+1}(R\circ\omega)$ vanishes to order $N+1$ at $0$. So the first $N+1$ coefficients of $F\circ\omega$ and $F_N\circ\omega$ agree, and $\sum_{k\le N}|\wh{F\circ\omega}(k)|^2\le\|F_N\circ\omega\|^2\le\|F_N\|^2$ by Littlewood's subordination theorem \cite[Ch.~1]{Sh93}.
+\end{proof}
+
+\begin{corollary}\label{cor:inner}
+Let $\varphi$ be an inner function which is not a rotation, and let $a=\varphi(0)$.
+\begin{enumerate}
+\item[(a)] $\lim_n\|T_nf\|^2=\int_{\Og}|f\circ\varphi|^2\dd m$ for every $f\in H^2$; in particular $\lim_n\sum_{k\ge n}|\wh{\varphi^n}(k)|^2=m(\Og)$.
+\item[(b)] If $\varphi$ is an automorphism, then $a\ne0$, $\Og=\{\zeta\in\T:|\varphi'(\zeta)|>1\}$, and $m(\Og)=\arccos|a|/\pi$.
+\item[(c)] $m(\Og)\ge\arccos|a|/\pi>0$. In particular $C_\varphi$ is not SAT \cite[Theorem~3.3]{NS}, and $\lim_n\|T_n1\|^2\ge\arccos|a|/\pi$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Here $m(\T\setminus E)=0$; apply Theorem~\ref{thm:A} and Lemma~\ref{lem:formula}.
+
+(b) Write $\varphi(z)=\lambda(z-b)/(1-\bar bz)$ with $|\lambda|=1$ and $b\in\D$. Then $a=-\lambda b$, and $b\ne0$ because $\varphi$ is not a rotation. The map $\varphi$ is analytic across $\T$ with $|\varphi|=1$ there, so $\beta=|\varphi'|$ on $\T$ by \eqref{eq:analyticbeta}, and $|\varphi'(\zeta)|=(1-|b|^2)/|1-\bar b\zeta|^2$. With $\zeta=e^{i(t+\arg b)}$, $|1-\bar b\zeta|^2=1-2|b|\cos t+|b|^2$, and $|\varphi'(\zeta)|>1$ if and only if $\cos t>|b|=|a|$. This set of $t$ has normalized measure $\arccos|a|/\pi$.
+
+(c) If $a=0$, then $\Og=\T$ by Corollary~\ref{cor:origin}, and $m(\Og)=1>1/2$. Let $a\ne0$, and let $\tau(z)=(a-z)/(1-\bar az)$, an automorphism with $\tau\circ\tau=\mathrm{id}$ and $\tau(0)=a$. Then $\omega=\tau\circ\varphi$ is inner with $\omega(0)=0$, and $\varphi=\tau\circ\omega$. Lemma~\ref{lem:rogosinski} with $F=\tau^n$ and $N=n-1$ gives $\sum_{k<n}|\wh{\varphi^n}(k)|^2\le\sum_{k<n}|\wh{\tau^n}(k)|^2$. Since $\|\varphi^n\|=\|\tau^n\|=1$, this is
+\begin{equation}\label{eq:NS17}
+\sum_{k\ge n}|\wh{\tau^n}(k)|^2\le\sum_{k\ge n}|\wh{\varphi^n}(k)|^2\qquad(n\ge1),
+\end{equation}
+which is \cite[(17)]{NS}. Letting $n\to\infty$ and using (a) for $\varphi$ and for $\tau$, and (b) for $\tau$, we get $m(\Og)\ge\arccos|a|/\pi$.
+\end{proof}
+
+The bound in (c) also has a direct function-theoretic proof, which shows where it comes from.
+
+\begin{proposition}\label{prop:innerdirect}
+Let $\varphi$ be inner with $a=\varphi(0)\ne0$, and let $\tau$ and $\omega=\tau\circ\varphi$ be as in the proof of Corollary~\ref{cor:inner}(c). Then, up to a null set, $\Og\supset\omega^{-1}(\{\eta\in\T:|\tau'(\eta)|>1\})$. Consequently $m(\Og)\ge\arccos|a|/\pi$.
+\end{proposition}
+
+\begin{proof}
+For $w\in\overline\D$ put $Q(w)=(1-|\tau(w)|)/(1-|w|)$ if $|w|<1$ and $Q(w)=|\tau'(w)|$ if $|w|=1$. From $1-|\tau(w)|^2=(1-|a|^2)(1-|w|^2)/|1-\bar aw|^2$,
+\[
+Q(w)=\frac{1-|a|^2}{|1-\bar aw|^2}\cdot\frac{1+|w|}{1+|\tau(w)|}\qquad(w\in\D),
+\]
+so $Q$ is continuous on $\overline\D$ (note $|\tau'(\eta)|=(1-|a|^2)/|1-\bar a\eta|^2$ on $\T$) and $Q\ge(1-|a|)/(2(1+|a|))=:q_0>0$. Let $J_\varphi$, $J_\omega$ and $\beta_\varphi$, $\beta_\omega$ be the Julia quotients and their lower limits. Then $J_\varphi(z)=Q(\omega(z))J_\omega(z)$. Let $\zeta\in\T$ be a point where $\varphi$ and $\omega$ have unimodular radial limits; this holds a.e. If $\beta_\omega(\zeta)=\infty$, then $J_\varphi\ge q_0J_\omega\to\infty$ as $z\to\zeta$, so $\beta_\varphi(\zeta)=\infty$. If $\beta_\omega(\zeta)<\infty$, then by Lemma~\ref{lem:ntJ} for $\omega$ and continuity of $Q$, $J_\varphi(r\zeta)\to|\tau'(\omega(\zeta))|\beta_\omega(\zeta)$; so $\beta_\varphi(\zeta)<\infty$, and Lemma~\ref{lem:ntJ} for $\varphi$ gives $\beta_\varphi(\zeta)=|\tau'(\omega(\zeta))|\beta_\omega(\zeta)$. By the Schwarz lemma $|\omega(z)|\le|z|$, so $J_\omega\ge1$ and $\beta_\omega\ge1$. Hence $\beta_\varphi(\zeta)>1$ whenever $|\tau'(\omega(\zeta))|>1$. Finally, $\omega_*m=m$ (L\"owner's lemma \cite{Lo}, \cite[Proposition~4.15]{Po}): the image measure $\omega_*m$ is a probability measure on $\T$ whose Fourier coefficients of index $k\ne0$ vanish, since $\int\omega^k\dd m=\omega(0)^k=0$ for $k\ge1$. So $m(\Og)\ge m(\{|\tau'|>1\})=\arccos|a|/\pi$ by the computation in Corollary~\ref{cor:inner}(b) (with $b=a$).
+\end{proof}
+
+\begin{example}\label{ex:inner}
+(a) For $c>0$ let $S_c(z)=\exp(-c(1+z)/(1-z))$, so $S_c(0)=e^{-c}$. By \cite[Example~7.2(b)]{WAT}, $\beta(\zeta)=2c/|1-\zeta|^2$ for $\zeta\in\T\setminus\{1\}$ and $\beta(1)=\infty$. Since $|1-e^{it}|^2=2-2\cos t$, we get $\Og=\{e^{it}:\cos t>1-c\}\cup\{1\}$, and Corollary~\ref{cor:inner}(a) gives $\lim_n\|T_n1\|^2=m(\Og)=\arccos(1-c)/\pi$ for $0<c<2$, and $=1$ for $c\ge2$. This is larger than the bound $\arccos(e^{-c})/\pi$ of Corollary~\ref{cor:inner}(c), since $e^{-c}>1-c$.
+
+(b) For $0<r<1$ let $\varphi=b_r^2$ with $b_r(z)=(z-r)/(1-rz)$; then $\varphi(0)=r^2$, and by \eqref{eq:analyticbeta} $\beta(e^{it})=|\varphi'(e^{it})|=2(1-r^2)/(1-2r\cos t+r^2)$. Hence $m(\Og)=\arccos(\max\{-1,(3r^2-1)/(2r)\})/\pi$, which is strictly larger than $\arccos(r^2)/\pi$ because $r^2-(3r^2-1)/(2r)=(1-r)^2(2r+1)/(2r)>0$. So equality in Corollary~\ref{cor:inner}(c) does not hold for all inner functions.
+\end{example}
+
+\begin{corollary}\label{cor:infinite}
+If $m(E\setminus\Efin)>0$, then $C_\varphi$ is not SAT, and $\lim_n\|T_n1\|^2\ge m(E\setminus\Efin)$.
+\end{corollary}
+
+\begin{proof}
+For a rotation $\Efin=\T$, so $\varphi$ is not a rotation. By Lemma~\ref{lem:beta}(c), $E\setminus\Efin\subset E\cap\Og$; apply Theorem~\ref{thm:B}.
+\end{proof}
+
+For instance, the Blaschke product $B$ of \cite[Example~7.5]{WAT}, whose zeros accumulate at every point of $\T$, satisfies $\beta\equiv\infty$. Thus $\Og=\T$ and $\lim_n\|T_nf\|=\|f\circ B\|$ for every $f\in H^2$, although $T_n\to0$ in the weak operator topology \cite{WAT}.
+
+\begin{example}[an outer family]\label{ex:outer}
+Let $\chi(e^{it})=\cos^2t$ for $|t|<\pi/2$ and $\chi=0$ on $E_0=\{e^{is}:\pi/2\le s\le3\pi/2\}$. For $w>0$ let
+\[
+H(z)=\int_\T\frac{\xi+z}{\xi-z}\,\chi(\xi)\dd m(\xi),\qquad \varphi_w=e^{-wH}.
+\]
+Then $\operatorname{Re}H=P[\chi]>0$ on $\D$, where $P[\chi]$ is the Poisson integral, so $\varphi_w$ is a self-map of $\D$, and $\varphi_w(0)=e^{-w/4}$ since $\int\chi\dd m=1/4$. Since $\chi$ is continuous, $P[\chi]$ extends continuously to $\overline\D$ with boundary values $\chi$ \cite[1.17]{ABR}, so $|\varphi_w|=e^{-w\chi}$ on $\T$, and $\varphi_w$ is outer. The function $H$ is holomorphic on $\C\setminus\{e^{it}:|t|\le\pi/2\}$, so $\varphi_w$ continues analytically across $V=\operatorname{int}E_0$, with $|\varphi_w|=1$ on $V$. Since $|\varphi_w|<1$ on $\{e^{it}:|t|<\pi/2\}$, $\varphi_w$ is not a rotation. Thus Corollary~\ref{cor:arcs} applies with this $V$, $E=E_0$ up to the two endpoints, and $m(E)=1/2$. For $\zeta\in V$, $\varphi_w'(\zeta)=-wH'(\zeta)\varphi_w(\zeta)$ and $H'(\zeta)=\int2\xi(\xi-\zeta)^{-2}\chi(\xi)\dd m(\xi)$; since $\xi\zeta/(\xi-\zeta)^2=-1/|\xi-\zeta|^2$ for distinct $\xi,\zeta\in\T$, \eqref{eq:analyticbeta} gives
+\[
+\beta(\zeta)=|\varphi_w'(\zeta)|=2w\int_\T\frac{\chi(\xi)}{|\xi-\zeta|^2}\dd m(\xi)=\frac{w}{2\pi}\int_{-\pi/2}^{\pi/2}\frac{\cos^2\tau}{1-\sin(\tau-x)}\dd\tau\qquad(\zeta=e^{i(\pi/2+x)},\ 0<x<\pi).
+\]
+With $\theta=\tau-x$ one has $\cos^2(\theta+x)/(1-\sin\theta)=(1+\sin\theta)\cos2x+\sin^2x/(1-\sin\theta)-\sin2x\,\sin\theta\cos\theta/(1-\sin\theta)$, with antiderivative $\cos2x\,(\theta-\cos\theta)+\sin^2x\cos\theta/(1-\sin\theta)+\sin2x\,(\sin\theta+\log(1-\sin\theta))$ on $-\pi/2-x<\theta<\pi/2-x$. Evaluating gives
+\begin{equation}\label{eq:g}
+\beta(e^{i(\pi/2+x)})=\frac{w}{2\pi}\,g(x),\qquad g(x)=4\sin x+\pi\cos2x+2\sin2x\,\log\tan\frac x2.
+\end{equation}
+We have $g(\pi-x)=g(x)$, $g(0+)=\pi$ and $g(\pi/2)=4-\pi$. Moreover $g<\pi$ on $(0,\pi)$. By symmetry it suffices to take $0<x\le\pi/2$. There $g(x)-\pi=2\sin x\,k(x)$ with $k(x)=2-\pi\sin x+2\cos x\log\tan(x/2)$. Using $\log y\le y-1$, $\cos x\ge0$ and $\sin x\tan(x/2)=1-\cos x$,
+\[
+\sin x\,k(x)\le2\sin x-\pi\sin^2x+2\cos x(1-\cos x)-2\sin x\cos x=4\sin^2\tfrac x2\Big[(\sin x+\cos x)-\tfrac\pi2(1+\cos x)\Big]<0,
+\]
+because $\sin x+\cos x\le\sqrt2<\pi/2$. Hence $\beta<w/2$ on $V$ and $\beta(\zeta)\to w/2$ at the endpoints of $V$. Corollary~\ref{cor:arcs} gives:
+\begin{enumerate}
+\item[(i)] $C_{\varphi_w}$ is SAT if and only if $w\le2$.
+\item[(ii)] For $w>2$, $\lim_n\|T_n1\|^2=m\{\zeta\in V:\beta(\zeta)>1\}\in(0,1/2]$. Since $g$ is continuous and positive on $[0,\pi]$, this limit equals $1/2$ for all sufficiently large $w$; numerically $\min g=g(\pi/2)=4-\pi$, so this happens exactly for $w\ge2\pi/(4-\pi)\approx7.32$.
+\item[(iii)] The Fourier coefficients of $\chi$ are $O(k^{-3})$, because $\chi'$ is absolutely continuous and $\chi''$ has bounded variation; so $H$, $H'$, and hence $\varphi_w$ and $\varphi_w'$, extend continuously to $\overline\D$, and $\|\varphi_w'\|_\infty=\max_\T|\varphi_w'|$. In particular $\varphi_w$ satisfies the hypotheses of \cite[Theorem~3.4]{NS} with $J=E_0$, except possibly $\|\varphi_w'\|_\infty<1$. Since $|\varphi_w'|=\beta\to w/2$ at the endpoints of $V$, $\|\varphi_w'\|_\infty\ge w/2$; so for $w=2$ the operator $C_{\varphi_2}$ is SAT by~(i) although $\|\varphi_2'\|_\infty\ge1$. Numerically, $\max_\T|\varphi_w'|$ is attained off $E_0$ and exceeds $1$ exactly when $w>w^*\approx1.418$; so, numerically, \cite[Theorem~3.4]{NS} does not apply as stated for any $w\in(w^*,2]$. Its proof does cover all $w\le2$, as explained in Remark~\ref{rem:arcs}(c): $|\varphi_w'|=\beta<1$ at every point of $V$ when $w\le2$, so $\max_{J_1}|\varphi_w'|<1$ on every compact subarc $J_1\subset V$. What Corollary~\ref{cor:arcs} adds for this family is that $C_{\varphi_w}$ is not SAT for $w>2$, and the value of the limit in~(ii).
+\end{enumerate}
+\end{example}
+
+\section{Open questions}\label{sec:open}
+
+\begin{problem}[rates]
+Theorem~\ref{thm:A} gives no rate of convergence. The contribution of $\T\setminus E$, which is at most $\int_{\T\setminus E}|\varphi|^{2n}|f\circ\varphi|^2\dd m$, can decay arbitrarily slowly. In the numerical experiments of Appendix~\ref{app:num} the remaining terms behave like $n^{-1/2}$; for automorphisms, both $\|P_-(\one_{\Og}\psi^n)\|^2$ and $\|P_+(\one_{\T\setminus\Og}\psi^n)\|^2$ appear to decay like $n^{-1/2}$, consistently with the heuristic of local frequency $n(\beta-1)$ near the two points where $\beta=1$. Under what conditions on $\varphi$ is $\|T_n1\|^2-m(E\cap\Og)=O(n^{-1/2})$? Is there a quantitative version of Theorem~\ref{thm:A} in terms of the distribution of $\beta$ on $E$ and of $|\varphi|$ near $E$?
+\end{problem}
+
+\begin{problem}[other spaces]
+Does the characterization of Theorem~\ref{thm:B} hold on $H^p$, $1<p<\infty$, and for the weighted composition operators and Banach spaces considered in \cite{LMMN}? The identity of Lemma~\ref{lem:formula} holds on $H^p$, $P_+$ is bounded on $L^p$ for $1<p<\infty$, and Carleson's embedding theorem holds for $H^p$; our proof uses the Hilbert space structure only through Lemma~\ref{lem:dual} and the Cauchy--Schwarz inequality in Lemma~\ref{lem:CC}. We have not carried out the details. On weighted Bergman spaces the shift is not an isometry, and we do not know the answer.
+\end{problem}
+
+\begin{problem}[adjoints]
+Nazarov and Shapiro also studied when $C_\varphi^*$ is SAT \cite[\S4]{NS}; see \cite{CN}. Our methods do not address this question.
+\end{problem}
+
+\appendix
+
+\section{Numerical checks}\label{app:num}
+
+The computations below are evidence only; they are not used in the proofs. We computed
+\[
+S_n=\|T_n1\|^2=\sum_{k\ge n}|\wh{\varphi^n}(k)|^2=\int_\T|\varphi|^{2n}\dd m-\sum_{k<n}|\wh{\varphi^n}(k)|^2,
+\]
+the coefficients of index $k<n$ being obtained by the fast Fourier transform of $N$ samples of $\varphi^n$ on the circle $|z|=1-30/N$, with $N$ between $2^{17}$ and $2^{21}$. Since every Fourier coefficient of $\varphi^n$ has modulus at most $1$, the aliasing error of each computed coefficient is of order $e^{-30}$. For the singular inner functions $S_c$ of Example~\ref{ex:inner}(a) we also used the exact formula $\wh{S_c^n}(k)=e^{-nc}L_k^{(-1)}(2nc)$, where $L_k^{(-1)}$ are Laguerre polynomials (from their generating function \cite[\S18.12]{DLMF}), evaluated by the three-term recurrence and checked against high-precision arithmetic. All computations are single-threaded.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccc}
+\hline
+map $\varphi$ & predicted $m(E\cap\Og)$ & $n$ & $S_n$ & $S_n-$prediction\\
+\hline
+automorphism, $|a|=0.2$ & $0.435906$ & $3200$ & $0.436137$ & $+2.3\cdot10^{-4}$\\
+automorphism, $|a|=0.5$ & $0.333333$ & $3200$ & $0.333352$ & $+1.8\cdot10^{-5}$\\
+automorphism, $|a|=0.8$ & $0.204833$ & $3200$ & $0.204837$ & $+4.2\cdot10^{-6}$\\
+Blaschke, zeros $0.7,\,0.6$ & $0.433826$ & $1600$ & $0.433957$ & $+1.3\cdot10^{-4}$\\
+Blaschke, zeros $0.9,\,0.3i$ & $0.583891$ & $1600$ & $0.583906$ & $+1.5\cdot10^{-5}$\\
+Blaschke, zeros $\pm0.5$ & $1$ & $1600$ & $1.000000$ & $0$\\
+$S_c$, $c=0.7$ & $0.403013$ & $25600$ & $0.403020$ & $+7.0\cdot10^{-6}$\\
+$S_c$, $c=1.5$ & $0.666667$ & $25600$ & $0.666684$ & $+1.8\cdot10^{-5}$\\
+$S_c$, $c=2.5$ & $1$ & $25600$ & $1.000000$ & $0$\\
+\hline
+\end{tabular}
+\caption{Inner functions: $S_n$ against the limit given by Corollary~\ref{cor:inner}(a). The automorphisms are $\varphi(z)=(a-z)/(1-\bar az)$; for Blaschke products of degree $2$ the prediction is $m\{|\varphi'|>1\}$.}\label{tab:inner}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccc}
+\hline
+$w$ & predicted limit & $S_{4096}$ & off-$E$ mass $\int_{\T\setminus E}|\varphi_w|^{2n}\dd m$ & $S_{4096}-$off-$E$ mass\\
+\hline
+$3$ & $0.04569$ & $0.04751$ & $0.00180$ & $0.04571$\\
+$4$ & $0.10652$ & $0.10814$ & $0.00156$ & $0.10658$\\
+$5$ & $0.17620$ & $0.17767$ & $0.00139$ & $0.17627$\\
+$10$ & $0.50000$ & $0.50099$ & $0.00099$ & $0.50000$\\
+\hline
+\end{tabular}
+\caption{The outer maps $\varphi_w$ of Example~\ref{ex:outer} at $n=4096$; the prediction is $m\{\zeta\in E_0:\beta(\zeta)>1\}$.}\label{tab:outer}
+\end{table}
+
+For the automorphisms and the Blaschke products of degree $2$ in Table~\ref{tab:inner}, $S_n$ agrees with the prediction to within $2.4\cdot10^{-4}$ at the largest $n$. For the outer maps $\varphi_w$ the convergence is slow: $S_n$ approaches the prediction at a rate of about $n^{-1/2}$, and at $n=4096$ it is still off by about $1.5\cdot10^{-3}$ (between $1.0\cdot10^{-3}$ and $1.8\cdot10^{-3}$ for the values in Table~\ref{tab:outer}). This is about the size of the off-$E$ mass, which decays like $n^{-1/2}$, and $S_n$ minus the off-$E$ mass agrees with the prediction to about $10^{-4}$. For $w=1$ (prediction $0$) we found $S_n<10^{-5}$ for $n\ge256$. At the threshold of Example~\ref{ex:outer}(i), $S_n$ is close to the off-$E$ mass and tends to $0$ for $w=2$ ($S_{16384}=0.0010$), while for $w=2.2$ (prediction about $0.006$) we found $S_{16384}=0.0073$ with off-$E$ mass $0.0011$.
+
+We also checked: the formula $\lim_n\|T_nf\|^2=\int_{\Og}|f\circ\varphi|^2\dd m$ for $f(z)=1+z$ and automorphisms with $|a|=0.3$ and $0.6$ (agreement to $4.1\cdot10^{-5}$ and $1.4\cdot10^{-5}$ at $n=16384$); products of $\varphi_w$ with a singular inner factor whose atom lies inside or outside $E$; an outer map whose set $E$ is the complement of the $63$ gaps of the first six steps of a Cantor-type construction, for which $E\cap\Og$ has $124$ components at $w=1$ ($S_{16384}$ exceeds the prediction $0.0437$ by $0.0029$, with off-$E$ mass $0.0033$); and $2000$ random Blaschke products of degrees $1$ to $5$, for which $m(\Og)\ge\arccos|\varphi(0)|/\pi$ held up to the grid error. The scripts and their outputs are in the directory \texttt{code} next to this paper.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{LMMN}
+
+\bibitem[ABR]{ABR}
+S. Axler, P. Bourdon, and W. Ramey, \emph{Harmonic Function Theory}, 2nd ed., Graduate Texts in Mathematics, vol.~137, Springer, New York, 2001. \doi{10.1007/978-1-4757-8137-3}
+
+\bibitem[BH]{BH}
+J. Barr\'ia and P.~R. Halmos, \emph{Asymptotic Toeplitz operators}, Trans. Amer. Math. Soc. \textbf{273} (1982), no.~2, 621--630. \doi{10.1090/S0002-9947-1982-0667164-X}
+
+\bibitem[CL]{CL}
+\v{Z}. \v{C}u\v{c}kovi\'c and T. Le, \emph{Toeplitzness of composition operators in several variables}, Complex Var. Elliptic Equ. \textbf{59} (2014), no.~10, 1351--1362. \doi{10.1080/17476933.2013.836189}
+
+\bibitem[CM]{CM}
+C.~C. Cowen and B.~D. MacCluer, \emph{Composition Operators on Spaces of Analytic Functions}, Studies in Advanced Mathematics, CRC Press, Boca Raton, FL, 1995.
+
+\bibitem[CN]{CN}
+\v{Z}. \v{C}u\v{c}kovi\'c and M. Nikpour, \emph{On the Toeplitzness of the adjoint of composition operators}, J. Math. Anal. Appl. \textbf{408} (2013), no.~2, 541--546. \doi{10.1016/j.jmaa.2013.06.030}
+
+\bibitem[DLMF]{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, F.~W.~J. Olver et al., eds., \url{https://dlmf.nist.gov/}, \S18.12.
+
+\bibitem[Du]{Du}
+P.~L. Duren, \emph{Theory of $H^p$ Spaces}, Pure and Applied Mathematics, vol.~38, Academic Press, New York, 1970.
+
+\bibitem[Fo]{Fo}
+G.~B. Folland, \emph{Real Analysis: Modern Techniques and Their Applications}, 2nd ed., Pure and Applied Mathematics, John Wiley \& Sons, New York, 1999.
+
+\bibitem[LMMN]{LMMN}
+M. Lindstr\"om, S. Miihkinen, P. Mleczko, and D. Norrbo, \emph{The Toeplitzness of weighted composition operators on Banach spaces of holomorphic functions}, Complex Var. Elliptic Equ. \textbf{69} (2024), no.~7, 1195--1213 (published online 2023). \doi{10.1080/17476933.2023.2196417}
+
+\bibitem[L\"o]{Lo}
+K. L\"owner, \emph{Untersuchungen \"uber schlichte konforme Abbildungen des Einheitskreises.~I}, Math. Ann. \textbf{89} (1923), 103--121. \doi{10.1007/BF01448091}
+
+\bibitem[LP]{LP}
+N. Lusin and J. Priwaloff, \emph{Sur l'unicit\'e et la multiplicit\'e des fonctions analytiques}, Ann. Sci. \'Ecole Norm. Sup. (3) \textbf{42} (1925), 143--191. \doi{10.24033/asens.763}
+
+\bibitem[NS]{NS}
+F. Nazarov and J.~H. Shapiro, \emph{On the Toeplitzness of composition operators}, Complex Var. Elliptic Equ. \textbf{52} (2007), no.~2--3, 193--210. \doi{10.1080/17476930601065342}
+
+\bibitem[Po]{Po}
+Ch. Pommerenke, \emph{Boundary Behaviour of Conformal Maps}, Grundlehren der mathematischen Wissenschaften, vol.~299, Springer, Berlin, 1992. \doi{10.1007/978-3-662-02770-7}
+
+\bibitem[Pr]{Pr}
+I.~I. Privalov, \emph{Randeigenschaften analytischer Funktionen}, 2nd ed., Deutscher Verlag der Wissenschaften, Berlin, 1956.
+
+\bibitem[Ru]{Ru}
+W. Rudin, \emph{Real and Complex Analysis}, 3rd ed., McGraw-Hill, New York, 1987.
+
+\bibitem[Sh1]{Sh93}
+J.~H. Shapiro, \emph{Composition Operators and Classical Function Theory}, Universitext: Tracts in Mathematics, Springer, New York, 1993. \doi{10.1007/978-1-4612-0887-7}
+
+\bibitem[Sh2]{Sh10}
+J.~H. Shapiro, \emph{Composition operators $\heartsuit$ Toeplitz operators}, in: Five Lectures in Complex Analysis, Contemp. Math., vol.~525, Amer. Math. Soc., Providence, RI, 2010, pp.~117--139. \doi{10.1090/conm/525/10366}
+
+\bibitem[WAT]{WAT}
+Curated by Paata Ivanisvili, \emph{The WAT conjecture for composition operators}, preprint, 2026.
+
+\end{thebibliography}
+
+\end{document}
