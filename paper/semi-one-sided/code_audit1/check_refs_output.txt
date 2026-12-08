@@ -1,0 +1,50 @@
+[Co] 10.1007/978-94-010-2196-8
+   title    : Advanced Combinatorics
+   authors  : Louis Comtet
+   container: 
+   volume=None issue=None page=None year=1974 publisher=Springer Netherlands type=book
+[De] 10.24033/msmf.431
+   title    : Uncertainty principles associated to non-degenerate quadratic forms
+   authors  : Bruno Demange
+   container: M&amp;#233;moires de la Soci&amp;#233;t&amp;#233; math&amp;#233;matique de France
+   volume=1 issue=None page=1-102 year=2009 publisher=Societe Mathematique de France type=journal-article
+[FBM] 10.1090/bull/1729
+   title    : Dynamical versions of Hardy’s uncertainty principle: A survey
+   authors  : Aingeru Fernández-Bertolin; Eugenia Malinnikova
+   container: Bulletin of the American Mathematical Society
+   volume=58 issue=3 page=357-375 year=2021 publisher=American Mathematical Society (AMS) type=journal-article
+[Ga] 10.1007/0-387-49763-3
+   title    : Bounded Analytic Functions
+   authors  : 
+   container: Graduate Texts in Mathematics
+   volume=None issue=None page=None year=2007 publisher=Springer New York type=book
+[Ha] 10.1112/jlms/s1-8.3.227
+   title    : A Theorem Concerning Fourier Transforms
+   authors  : G. H. Hardy
+   container: Journal of the London Mathematical Society
+   volume=s1-8 issue=3 page=227-231 year=1933 publisher=Wiley type=journal-article
+[HJ] 10.1007/978-3-642-78377-7
+   title    : The Uncertainty Principle in Harmonic Analysis
+   authors  : Victor Havin; Burglind Jöricke
+   container: 
+   volume=None issue=None page=None year=1994 publisher=Springer Berlin Heidelberg type=book
+[Hv] 10.1007/978-94-010-0662-0_1
+   title    : On the Uncertainty Principle in Harmonic Analysis
+   authors  : V. P. Havin
+   container: Twentieth Century Harmonic Analysis — A Celebration
+   volume=None issue=None page=3-29 year=2001 publisher=Springer Netherlands type=book-chapter
+[Ho] 10.1007/BF02384339
+   title    : A uniqueness theorem of Beurling for Fourier transform pairs
+   authors  : Lars Hörmander
+   container: Arkiv för Matematik
+   volume=29 issue=1-2 page=237-240 year=1991 publisher=International Press of Boston type=journal-article
+[Mo] 10.1112/jlms/s1-9.3.187
+   title    : A Note on Fourier Transforms
+   authors  : G. W. Morgan
+   container: Journal of the London Mathematical Society
+   volume=s1-9 issue=3 page=187-192 year=1934 publisher=Wiley type=journal-article
+[Mal] arXiv:2310.20188
+   title    : Spectral clumping for functions decreasing rapidly on a half-line
+   published: 2023-10-31T05:13:57Z
+   authors  : Bartosz Malman
+   journal_ref present: False

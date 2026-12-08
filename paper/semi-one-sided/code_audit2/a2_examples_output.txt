@@ -1,0 +1,26 @@
+(1) Gaussian threshold, ray a = 2b
+   (quadrature cross-check of alpha: rel. diff 1.18e-30)
+   b=  1: e^(pi ab)(alpha+beta) = 0.22307239  <= 3/(4 pi b) = 0.23873241: True
+   (quadrature cross-check of alpha: rel. diff 4.54e-30)
+   b=  2: e^(pi ab)(alpha+beta) = 0.1171208  <= 3/(4 pi b) = 0.11936621: True
+   (quadrature cross-check of alpha: rel. diff 1.68e-5)
+   b=  4: e^(pi ab)(alpha+beta) = 0.059390587  <= 3/(4 pi b) = 0.059683104: True
+   (quadrature cross-check of alpha: rel. diff 9.48e-5)
+   b=  8: e^(pi ab)(alpha+beta) = 0.029804584  <= 3/(4 pi b) = 0.029841552: True
+   (quadrature cross-check of alpha: rel. diff 0.000213)
+   b= 16: e^(pi ab)(alpha+beta) = 0.014916142  <= 3/(4 pi b) = 0.014920776: True
+   f*(|{|f|>y}|) = 0.3 vs y = 0.3
+(2) Remark 8.3: two-valued outer function
+   y=  1.0: ||h||^2=1.000000000000 G=7.087661e-01 |h^(1)|=5.917862e-01 formula=5.917862e-01 ratio to Nazarov bound=0.2285 (4/(pi e)=0.4684)
+   y=  3.0: ||h||^2=1.000000000000 G=2.652657e-01 |h^(1)|=5.650426e-01 formula=5.650426e-01 ratio to Nazarov bound=0.3367 (4/(pi e)=0.4684)
+   y=  8.0: ||h||^2=1.000000000000 G=2.178109e-02 |h^(1)|=1.157359e-01 formula=1.157359e-01 ratio to Nazarov bound=0.4050 (4/(pi e)=0.4684)
+   y= 20.0: ||h||^2=1.000000000000 G=5.398992e-05 |h^(1)|=6.993331e-04 formula=6.993331e-04 ratio to Nazarov bound=0.4401 (4/(pi e)=0.4684)
+(3) Remark 8.4: G of normalized Dirichlet-type polynomial
+   N=5: G(h)=0.44721239  N^(-1/2)=0.44721360
+   N=50: G(h)=0.14142140  N^(-1/2)=0.14142136
+   N=500: G(h)=0.04472149  N^(-1/2)=0.04472136
+(4) Intro example: int (1+x^2)^{-2} dx = 1.5707963267949  pi/2 = 1.5707963267949
+(5) Stirling identity sum_{pi, k blocks} prod (|B|-1)! = c(l,k)
+   identity holds for l <= 8: True
+   sum_k c(3,k) x^k = 46.953, x(x+1)...(x+2) = 46.953
+   sum_k c(6,k) x^k = 13807.140039, x(x+1)...(x+5) = 13807.140039

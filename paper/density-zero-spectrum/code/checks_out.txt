@@ -1,0 +1,12 @@
+Cor 3.6(a), d=2, J=12: max ||P lambda|| = 0.1016 <= 1/8
+Cor 3.6(b), A_j=2, J=7: max ||P lambda|| = 0.0367 <= 1/8
+Lemma 4.1(a): k = [3, 20, 219, 1230, 12015]; min gap of Lambda+Lambda = 3 > 4W
+Lemma 4.1(b): max of measure/bound over 300 random intervals = 0.311 <= 1
+Prop 7.3: identities exact for n <= 4; k_n = [5, 57, 853, 15921], q_n = [7, 71, 995, 17911]
+Prop 7.3: 0 <= F_4 <= 1 on a grid (min 6.22e-22, max 0.999832)
+Prop 7.3: R=1: count/(2X+1) for X=1e1,1e3,1e6,1e9,1e12: ['6.19e-01', '3.20e-01', '7.59e-02', '4.26e-02', '4.31e-02']
+Prop 7.3: R=3: count/(2X+1) for X=1e1,1e3,1e6,1e9,1e12: ['2.86e-01', '1.08e-01', '2.53e-02', '1.42e-02', '1.44e-02']
+Prop 7.3: R=10: count/(2X+1) for X=1e1,1e3,1e6,1e9,1e12: ['4.76e-01', '3.40e-02', '1.41e-01', '8.22e-02', '4.31e-03']
+Section 7.4: E(1+cos)^2 = 3/2, E(1+cos)^4 = 35/8, ratio = 35/18
+Section 7.1: max n|Q_n cap I|/|I| over sampled I with |I| > 1/N: 3.267 <= 6
+all checks passed

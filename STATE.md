@@ -21,7 +21,8 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 
 ## Papers in progress
-- density-zero-spectrum (N161): writer running (bc-280a08a5…).
+- density-zero-spectrum (N161): paper drafted (23:48 PT; 14 pp.; 16 beyond-list items); paper audits 1 (bc-0bec4476…), 2 (bc-195de720…)
+  running.
 - semi-one-sided (N134): paper drafted (23:34 PT; 16 pp.); paper audits 1 (bc-dc2ed960…), 2 (bc-a5834e68…) running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
@@ -158,7 +159,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   measure): constructor A (21:59 PT; unaudited): open; negative partial results (Theorem B: no indicator on separated skeletons; Theorem L: no
   function on fast lacunary spectra; Theorem H: no zero divisors). Blind (22:41 PT): D1–D4 all VALID, D2–D4 even without the growth /
   independence hypotheses (Benedicks periodization). Hostile (22:57 PT): no fatal error; Theorems B, H new AFAWCT; Theorem L / L_d known
-  (Nazarov 1993 §3.5). **VERIFIED → N161 PARTIAL in repo.** Paper writer (paper/density-zero-spectrum/): bc-280a08a5… running.
+  (Nazarov 1993 §3.5). **VERIFIED → N161 PARTIAL in repo.** Paper drafted (23:48 PT; 14 pp.); paper audits running.
 
 ## Fifteenth wave (launched 18:45 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - sat-composition (P044-Q2 / N167, SAT composition operators when φ(0) ≠ 0): constructor A (19:21 PT; unaudited) claims the
