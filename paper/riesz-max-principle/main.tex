@@ -40,7 +40,7 @@
 \keywords{Riesz transform, maximum principle, Riesz potentials, extension identity, reflectionless measures}
 
 \begin{abstract}
-For a positive measure $\mu$ on $\R^d$ with compact support and continuous density, and $0<s<d$, let $R^s\mu(x)=\int(y-x)|y-x|^{-s-1}\dd\mu(y)$. Eiderman and Nazarov considered the conjecture that $\sup_{\R^d}|R^s\mu|\le C\sup_{\supp\mu}|R^s\mu|$ with $C=C(d,s)$. It is known for $0<s<1$ and for $d-1\le s<d$, and it is open for $1\le s<d-1$; the first open case is $d=3$, $1\le s<2$. We do not settle the open range. Our results are partial and concern the size of the best constant $C^*(d,s)$ and special classes of measures. (1) For measures with continuous density on an $m$-plane and $m-1\le s<m$, the best constant is $\rho_m(s)=\Gamma(\frac{m-s}2)\Gamma(\frac{m+1}2)/(\Gamma(\frac m2)\Gamma(\frac{m+1-s}2))$; it is a supremum that is not attained, and the upper bound also holds for signed densities. In $\R^3$ at $s=1$ it equals $\pi/2$. The proof represents the field off the plane as an average of the field in the plane against an explicit positive kernel. (2) For every integer $1\le m\le d-1$ and every $0<s<m$, $C^*(d,s)\ge(1+\rho_m(s)^2)^{1/2}>\rho_m(s)$. Hence $C^*(d,s)\to\infty$ as $s$ increases to any integer $m\le d-1$; in particular any admissible constant in the theorem of Eiderman and Nazarov for $0<s<1$ is at least of order $(1-s)^{-1}$, and $C^*(d,s)\to\infty$ as $s\uparrow d-1$, although $C^*(d,s)=1$ for $d-1\le s<d$. In $\R^3$, $C^*(3,1)\ge(1+\pi^2/4)^{1/2}>1.8620$. (3) For $s=1$ and measures with continuous density on a round sphere in $\R^3$ the inequality holds with $C=19.2$. (4) For $0<s<d-1$ the conjecture is equivalent to the density bound $\sup_{x,r}\mu(B(x,r))r^{-s}\le C'\sup_{\supp\mu}|R^s\mu|$, with explicit constants in both directions. We state the missing lemmas that would settle the case $d=3$.
+For a positive measure $\mu$ on $\R^d$ with compact support and continuous density, and $0<s<d$, let $R^s\mu(x)=\int(y-x)|y-x|^{-s-1}\dd\mu(y)$. Eiderman and Nazarov considered the conjecture that $\sup_{\R^d}|R^s\mu|\le C\sup_{\supp\mu}|R^s\mu|$ with $C=C(d,s)$. It is known for $0<s<1$ and for $d-1\le s<d$, and it is open for $1\le s<d-1$; the first open case is $d=3$, $1\le s<2$. We do not settle the open range. Our results are partial and concern the size of the best constant $C^*(d,s)$ and special classes of measures. (1) For measures with continuous density on an $m$-plane and $m-1\le s<m$, the best constant is $\rho_m(s)=\Gamma(\frac{m-s}2)\Gamma(\frac{m+1}2)/(\Gamma(\frac m2)\Gamma(\frac{m+1-s}2))$; it is a supremum that is not attained, and the upper bound also holds for signed densities. In $\R^3$ at $s=1$ it equals $\pi/2$. (2) For every integer $1\le m\le d-1$ and every $0<s<m$, $C^*(d,s)\ge(1+\rho_m(s)^2)^{1/2}>\rho_m(s)$. Hence $C^*(d,s)\to\infty$ as $s$ increases to any integer $m\le d-1$; in particular any admissible constant in the theorem of Eiderman and Nazarov for $0<s<1$ is at least of order $(1-s)^{-1}$, and $C^*(d,s)\to\infty$ as $s\uparrow d-1$, although $C^*(d,s)=1$ for $d-1\le s<d$. In $\R^3$, $C^*(3,1)\ge(1+\pi^2/4)^{1/2}>1.8620$. (3) For $s=1$ and measures with continuous density on a round sphere in $\R^3$ the inequality holds with $C=19.2$. (4) For $0<s<d-1$ the conjecture is equivalent to the density bound $\sup_{x,r}\mu(B(x,r))r^{-s}\le C'\sup_{\supp\mu}|R^s\mu|$, with explicit constants in both directions. We state the missing lemmas that would settle the case $d=3$.
 \end{abstract}
 
 \maketitle
@@ -101,7 +101,7 @@ Let $2\le m<d$ and $m-1\le s<m$. For every planar measure $\mu=f\,dH^m|_L$ on an
 \[
 \sup_{\R^d}|R^s\mu|\le\rho_m(s)\sup_{\supp\mu}|R^s\mu|,
 \]
-and the inequality is strict whenever its right-hand side is positive. The supremum of $\sup_{\R^d}|R^s\mu|/\sup_{\supp\mu}|R^s\mu|$ over planar measures on $m$-planes with $f\ge0$ equals $\rho_m(s)$. It is approached by truncations of the profile $|y|^{s-m}$ and is not attained. In $\R^3$ the best constant for measures with continuous density on a plane is $\rho_2(s)$ for every $s\in[1,2)$, and $\pi/2$ at $s=1$.
+and the inequality is strict whenever its right-hand side is positive. Over planar measures on $m$-planes with $f\ge0$, the supremum of the ratio of $\sup_{\R^d}|R^s\mu|$ to $\sup_{\supp\mu}|R^s\mu|$ equals $\rho_m(s)$. It is approached by truncations of the profile $|y|^{s-m}$ and is not attained. In $\R^3$ the best constant for measures with continuous density on a plane is $\rho_2(s)$ for every $s\in[1,2)$, and $\pi/2$ at $s=1$.
 \end{thmL}
 
 \begin{thmL}{B}[lower bounds and blow-up]\label{thm:B}
@@ -123,7 +123,7 @@ Let $S\subset\R^3$ be a round sphere, $f\ge0$ continuous on $S$, $f\not\equiv0$,
 \[
 \sup_{\R^3}|R^1\mu|\le19.2\,\sup_{\supp\mu}|R^1\mu|.
 \]
-Moreover the normal component of $R^1\mu$ on $S$ is constant, $\sup_S|R^1\mu|=\sup_{\supp\mu}|R^1\mu|$, and $\theta_\mu\le4\sup_{\supp\mu}|R^1\mu|$. Thin spherical shells with a continuous angular profile and a continuous radial profile have ratio at most $19.2+o(1)$ as the thickness tends to $0$.
+Moreover, the normal component of $R^1\mu$ on $S$ is constant, the suprema of $|R^1\mu|$ over $S$ and over $\supp\mu$ coincide, and $\theta_\mu\le4\sup_{\supp\mu}|R^1\mu|$. Thin spherical shells with a continuous angular profile and a continuous radial profile have ratio at most $19.2+o(1)$ as the thickness tends to $0$.
 \end{thmL}
 
 \begin{thmL}{E}[the density form]\label{thm:E}
@@ -587,11 +587,15 @@ For $s\ge1$ this holds because both distances are at most $D$; for $s<1$ because
 \end{proof}
 
 \begin{lemma}[far-field bound]\label{lem:farfield}
-Let $s\ge1$ and $\mu\in\cA_d$ with $D=\diam\supp\mu$. Then $\sup_{\supp\mu}|R^s\mu|\ge\mu(\R^d)/(2D^s)$. Consequently, every counterexample sequence for $1\le s<d-1$ satisfies $\mu_n(\R^d)\le2A_n(\diam\supp\mu_n)^s$, so $\diam\supp\mu_n/r\to\infty$ uniformly over all balls $B(x,r)$ with $\mu_n(B(x,r))\ge\frac12r^s$.
+Let $s\ge1$ and $\mu\in\cA_d$ with $D=\diam\supp\mu$. Then $\sup_{\supp\mu}|R^s\mu|\ge\mu(\R^d)/(2D^s)$. Consequently, a counterexample sequence for $1\le s<d-1$ satisfies $\mu_n(\R^d)\le2A_nD_n^s$, where $D_n=\diam\supp\mu_n$, so $D_n/r\to\infty$ uniformly over all balls $B(x,r)$ with $\mu_n(B(x,r))\ge\frac12r^s$.
 \end{lemma}
 
 \begin{proof}
-With $z_0,z_1,e$ as in the proof of Lemma~\ref{lem:twopoint}, $e\cdot R^s\mu(z_0)\ge(2D)^{-1}\int|w-z_0|^{1-s}\dd\mu(w)\ge(2D)^{-1}D^{1-s}\mu(\R^d)$, since $|w-z_0|\le D$ and $1-s\le0$. For the consequence, $\frac12r^s\le\mu_n(\R^d)\le2A_n(\diam\supp\mu_n)^s$.
+With $z_0,z_1,e$ as in the proof of Lemma~\ref{lem:twopoint}, and since $|w-z_0|\le D$ and $1-s\le0$,
+\[
+e\cdot R^s\mu(z_0)\ge\frac1{2D}\int|w-z_0|^{1-s}\dd\mu(w)\ge\frac{D^{1-s}\mu(\R^d)}{2D}.
+\]
+For the consequence, $\frac12r^s\le\mu_n(\R^d)\le2A_nD_n^s$.
 \end{proof}
 
 \begin{proposition}[isolated clusters]\label{prop:cluster}

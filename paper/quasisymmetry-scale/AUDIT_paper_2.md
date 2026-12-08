@@ -275,3 +275,62 @@ fixed by M1.
 
 The blind reconstruction's compactness argument against the reversed Lemma C is the argument of block M3. Its remark
 that Corollary B′ fails for r > π/2 is respected by the corollary itself, but not by its paraphrase in §7.2 (M5).
+
+## Re-review of revision 1
+
+Files: `main.tex` (md5 027c8ed299e0a01dd2da715c4b7311a7), `main.pdf` (md5 07bde101451d1d5464130e435bb4b66d), `REVISIONS.md`
+(md5 d1782a64af710fe78262deadd3da79d2) and `STATUS.md` (md5 db35e4f69aaa2a7d020b0685a545843d). I did not edit the paper.
+I did not open `AUDIT_paper_1.md`; I only compared its checksum with the one recorded in `STATUS.md`.
+
+**Verdict: PASS.** No required fix remains.
+
+Method: I compared revision 1 sentence by sentence with revision 0 (md5 dca18737…). I also compared it with my own patched
+copy, made by applying this audit's replacement texts verbatim (`code_audit2/apply_fixes_check.py`). Every difference from
+that copy is a merged passage or a change listed in `REVISIONS.md`. Nothing else changed.
+
+### Required fixes of this audit
+
+All fifteen required fixes of this audit are applied correctly:
+
+| Fix | Status in revision 1 |
+|---|---|
+| M1 | Applied, merged with audit 1. The new sentence says that Proposition 7.2 does not say the limit off V is nonzero, so it does not force that limit to be singular across V. That is correct: the proposition forces singularity only for a nonzero limit. The example, with F_n → 0 locally uniformly on B_K \ V, is consistent with the statement. |
+| M2 | Applied verbatim in §7.3: "every cap of radius larger than ϑ_{n,1}". |
+| M3 | Applied, merged with audit 1. The proof is complete. It takes n ≥ 2, so that ϑ_{n,2} exists. For ϑ_{n,1} < s < ϑ_{n,2} the positivity set is the annulus, and the ratio tends to 0 as s ↓ ϑ_{n,1}. The map (y,t) ↦ ratio(f, B(y,t)) is continuous and positive on the compact set {f=0} × [2ϑ_{n,1}, 2π], which covers every s ≤ π allowed in Lemma C; for t ≥ π the ratio is constant. This gives ratio(f, B(y,2s)) ≥ m_n > 4·ratio(f, B(𝐧,s)), and likewise for any larger constant. The cited fact is in the paragraph that follows Question (a) in §1.2, so the pointer is exact. The numerical example is kept as an example. |
+| M4 | Block M4 is in Remark 3.10 verbatim. The last sentence now reads "with their parameters R and r_N replaced by our R and ρ", which is consistent with the block's use of the NPS parameter R. |
+| M5 | Corrected in both places. §7.2 uses my text verbatim. The §6 sentence uses audit 1's text, which states width at most r and 4j01/(n+½) ≤ r ≤ π/2, exactly as in Corollary B′. |
+| S1 | Applied, merged with audit 1. It adds "with c = K" and "ρ_n → ∞", which is the correct description of the hypotheses of Proposition 7.1. |
+| S2 | Applied verbatim. |
+| C1, C2 | Applied verbatim: [NPS, (6.3), (6.4)] and [NPS, Lemma 6.6]. |
+| C3 | Applied, merged: "the theorem, section, lemma, equation and page numbers cited in this paper refer to this version". `STATUS.md` now uses printed v2 numbers and no source line numbers. Its remaining "Lemma 6.1" mentions refer to the constructor's lemma, not to [NPS]. |
+| P1, P2 | Applied verbatim. |
+| P3 | Applied. Both occurrences now read 𝒫_N, and the third is replaced by block M4. No P_N denoting the NPS polynomial remains. |
+
+### Other changes (from audit 1 or for consistency)
+
+I checked each of these changes and found no error:
+
+- **Abstract, §1.1 and §1.2.** They add λ ≥ 3 and discs of radius below the injectivity radius. This is faithful to
+  [NPS, Theorem 1.4] (λ ≥ 3) and to NPS footnote 1 on p. 2, which says "The radii of all metric balls are assumed to be
+  less than the injectivity radius of the metric". The injectivity radius of S² is π, as §1.2 states.
+- **§1.3.** "Our choice of n₀(c) tends to ∞ as c → j01" is true. By (R2), R(c) ≥ log a(c) → ∞, and j₀(R) → ∞.
+- **§1.3, Remark 4.12 and §7.1.** The qualifier "in the parameter range of Proposition 7.1", or "considered there", is
+  accurate.
+- **Remark 3.9.** The new parenthesis is correct. The left side is holomorphic on the connected set
+  {(1+zw)(1+z₀w₀) ≠ 0} ⊂ C⁴. It vanishes on the maximal totally real set w = z̄, w₀ = z̄₀, because the restriction of
+  𝓡_{zw} there is ∂∂̄ of the zonal harmonic. Hence it vanishes identically.
+- **§4.1.** "As w → ∞ within the support of ∂̄χ" is correct. On that support, Re w → ∞ forces |Im w| ∈ [2π/3, 4π/3].
+- **Remark 5.1.** The completion is correct; it is my optional item O3.
+
+### Statements, constants, build and checksums
+
+- **Statements and constants.** I compared the 19 statement environments (theorems, propositions, lemmas, corollaries
+  and problems). Only the optional citation argument of Lemma 4.1 changed, which is fix C1. The only numeric literals
+  removed are 1602, 1624, 6.1 and 6.2, from P1, C1 and C2. No constant changed.
+- **Build.** A /tmp copy of `main.tex` compiled with three pdflatex passes: no warnings, no undefined references or
+  citations, no overfull or underfull boxes, 14 pages. The PDF Title and Author ("Curated by Paata Ivanisvili") are
+  unchanged, and Creator and Producer are empty. The text of the shipped `main.pdf` is identical to the rebuild. The
+  author line and the acknowledgment are unchanged.
+- **Checksums.** The md5 values in `STATUS.md` match the files: revision 1 `main.tex` and `main.pdf`, the revision 0
+  values, `AUDIT_paper_1.md` (0603600f…) and `AUDIT_paper_2.md` (ab9768ee…). The last one is the version before this
+  section was appended, so appending this section changes this file's checksum.
