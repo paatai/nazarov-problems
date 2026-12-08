@@ -7,18 +7,18 @@ conclusions W1–W8 (task message). Read: `targets/ROLES.md`; `NOTE.md` §1–§
 any constructor/audit/code file of this target, PROGRESS/STATE/REPORT, problems entries for N055.
 Scratch code: `code_blind/checks.py` (numerics = evidence only).
 
-Status: IN PROGRESS (file saved incrementally).
+Status: COMPLETE. Verdicts: W1–W8 all VALID (level 1). Details and constants: summary table at the end.
 
-| claim | verdict | constants / hypotheses |
+| claim | verdict | one-line note |
 |---|---|---|
-| W1 | VALID | as stated (quotient read for R with µ(B(0,R))>0) |
+| W1 | VALID | as stated |
 | W2 | VALID | as stated |
-| W3 | pending | |
-| W4 | pending | |
-| W5 | pending | |
-| W6 | pending | |
-| W7 | pending | |
-| W8 | pending | |
+| W3 | VALID | as stated |
+| W4 | VALID | c₄ exact |
+| W5 | VALID | smaller constant suffices |
+| W6 | VALID | (a) under standing hypotheses |
+| W7 | VALID | 2^{s+4} suffices for 2^{s+6} |
+| W8 | VALID | conditional on LAL, as stated |
 
 ---------------------------------------------------------------------------------------------
 
@@ -330,7 +330,7 @@ B̄(p,2ρ) ⊂ Ω, so µ(B̄(p,2ρ)) ≤ µ₁ + m_A.
 m_A ≤ µ₁/288 (ρ/ρ₂ ≤ 1/8, D ≤ Λ, 2^{1−s}/s ≤ 1). Hence (3/8)(2ρ)^{1−s}µ₁² ≤ c_E(289/288)ρ²µ₁S'/ρ₂, i.e.
 D ≤ (8/3)(289/288)2^{s−1}c_E(ρ/ρ₂)S' = (289/108)·2^{2s+5}s(s+1)(ρ/ρ₂)S' < s(s+1)2^{2s+7}(ρ/ρ₂)S',
 within the claimed s(s+1)2^{2s+8}(ρ/ρ₂)S'. ∎
-(ii) (K₀ ≥ 0, as forced by the hypothesis when A ≠ ∅.) X ≤ 2m_AK₀ρD, so
+(ii) (K₀ > 0 is forced: for x ∈ Ω∖B̄(p,ρ) the integral is ≥ ∫_{B̄(p,ρ)}|x−y|^{1−s}dµ > 0.) X ≤ 2m_AK₀ρD, so
 (9/4)X ≤ (9/2)K₀ρD·2^{1−s}µ₁/(18(K₀+1)) ≤ ¼(2ρ)^{1−s}µ₁², and µ(B̄(p,2ρ)) ≤ (19/18)µ₁. Hence
 ¼(2ρ)^{1−s}µ₁² ≤ c_E(19/18)ρ²µ₁S'/ρ₂, i.e. D ≤ (19/18)2^{s+1}c_E(ρ/ρ₂)S' = (19/18)s(s+1)2^{2s+7}(ρ/ρ₂)S'
 < s(s+1)2^{2s+8}(ρ/ρ₂)S'. ∎
@@ -393,7 +393,7 @@ via a record radius of R ↦ µ(B̄(0,R))R^{−a₀}.
 | W4 | VALID | c₄ = s(s+1)2^{2s+1} exactly; by-product I(p,ρ₂) > 0 |
 | W5 | VALID | holds with c₅' = s(s+1)2^{s+2}(3/2)^{s+1}/(k−s−1) < c₅; also λ_k ≤ k c₅'²(ρ₁/ρ₂)²ρ₁²µ(C) |
 | W6 | VALID | (a) needs the standing hypotheses (µ Λ-nice reflectionless, s ≥ 1), implicit in the statement |
-| W7 | VALID | inequality holds with s(s+1)2^{s+4}; (i) gives D ≤ (289/108)2^{2s+5}s(s+1)(ρ/ρ₂)S, (ii) gives D ≤ (19/18)2^{2s+7}s(s+1)(ρ/ρ₂)S, both within the claimed 2^{2s+8}; (ii) implicitly K₀ ≥ 0 |
+| W7 | VALID | inequality holds even with s(s+1)2^{s+4} (claimed 2^{s+6}); from the claimed inequality, (i) gives D ≤ (289/108)2^{2s+5}s(s+1)(ρ/ρ₂)S and (ii) gives D ≤ (19/18)2^{2s+7}s(s+1)(ρ/ρ₂)S, both within the claimed 2^{2s+8} (a further factor 4 better with 2^{s+4}) |
 | W8 | VALID | as stated (conditional on LAL); λ > C_* may be weakened to C_*(2/λ)^{s−a₀} < λ |
 
 No constant had to be enlarged and no hypothesis had to be added beyond the implicit ones listed.

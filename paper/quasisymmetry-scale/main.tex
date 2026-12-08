@@ -40,6 +40,7 @@
 \renewcommand{\Im}{\operatorname{Im}}
 \newcommand{\erf}{\operatorname{erf}}
 \newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\erfi}{\operatorname{erfi}}
 \newcommand{\sgn}{\operatorname{sgn}}
 \raggedbottom
 
@@ -223,7 +224,11 @@ Let $J_0(y)=\sum_{k\ge0}(-1)^k(y/2)^{2k}/(k!)^2$ and $I_0(y)=\sum_{k\ge0}(y/2)^{
 \end{equation}
 
 \subsection{Bessel functions of higher order and the error function}
-For integers $k\ge0$, $J_k(y)=\sum_{m\ge0}(-1)^m(y/2)^{2m+k}/(m!\,(m+k)!)$ \cite[10.2.2]{DLMF}, and for real $\nu\ge0$ we denote by $j_{\nu,1}$ the first positive zero of $J_\nu$. We use the following classical facts, valid for $\nu\ge0$: $J_\nu>0$ on $(0,j_{\nu,1})$; $\frac{d}{dy}\bigl(y^{-\nu}J_\nu(y)\bigr)=-y^{-\nu}J_{\nu+1}(y)$ \cite[10.6.6]{DLMF}; $j_{\nu,1}<j_{\nu+1,1}$ \cite[10.21.2]{DLMF}; $j_{\nu,1}>\nu$ \cite[10.21.3]{DLMF}; $\nu\mapsto j_{\nu,1}$ is continuous and increasing \cite[\S10.21(iv)]{DLMF}; and $j_{\nu,1}=\nu+1.8557571\,\nu^{1/3}+O(\nu^{-1/3})$ as $\nu\to\infty$ \cite[10.21.40]{DLMF}. For integers $j\ge0$ put
+Let $J_\nu$ be the Bessel function of the first kind of order $\nu\ge0$ \cite[10.2.2]{DLMF}; for integers $k\ge0$,
+\[
+J_k(y)=\sum_{m\ge0}\frac{(-1)^m(y/2)^{2m+k}}{m!\,(m+k)!} .
+\]
+For real $\nu\ge0$ we denote by $j_{\nu,1}$ the first positive zero of $J_\nu$. We use the following classical facts, valid for $\nu\ge0$: $J_\nu>0$ on $(0,j_{\nu,1})$; $\frac{d}{dy}\bigl(y^{-\nu}J_\nu(y)\bigr)=-y^{-\nu}J_{\nu+1}(y)$ \cite[10.6.6]{DLMF}; $j_{\nu,1}<j_{\nu+1,1}$ \cite[10.21.2]{DLMF}; $j_{\nu,1}>\nu$ \cite[10.21.3]{DLMF}; $\nu\mapsto j_{\nu,1}$ is continuous and increasing \cite[\S10.21(iv)]{DLMF}; and $j_{\nu,1}=\nu+1.8557571\,\nu^{1/3}+O(\nu^{-1/3})$ as $\nu\to\infty$ \cite[10.21.40]{DLMF}. For integers $j\ge0$ put
 \begin{equation}\label{eq:Lambda}
 \Lambda_j(y)=j!\Bigl(\frac2y\Bigr)^jJ_j(y)=\sum_{m\ge0}\frac{(-1)^m\,j!\,(y/2)^{2m}}{m!\,(j+m)!},
 \end{equation}
@@ -240,9 +245,10 @@ Let $n\ge1$, $y\in[0,c]$ and $\xi=\sin^2\frac y{2n}$. The $m$-th term of $F_{n,j
 The error functions $\erf Z=\frac2{\sqrt\pi}\int_0^Ze^{-t^2}\dd t$ and $\erfc Z=1-\erf Z$ are entire \cite[7.2.1, 7.2.2]{DLMF}; $\erf$ is odd, $\erf\bar Z=\overline{\erf Z}$, and $\erfc$ is positive and decreasing on $\R$.
 
 \begin{lemma}\label{lem:erf}
+Let $Z\in\C$.
 \begin{enumerate}
-\item[(i)] For every $Z\in\C$, $\erfc Z=\frac2{\sqrt\pi}\int_0^\infty e^{-(Z+t)^2}\dd t$. If $\Re Z>0$, then $|\erfc Z|\le e^{-\Re(Z^2)}\min\{1,(\sqrt\pi\,\Re Z)^{-1}\}$.
-\item[(ii)] For every $Z\in\C$, $|\erf Z|\le\frac2{\sqrt\pi}|Z|e^{|Z|^2}$.
+\item[(i)] $\erfc Z=\frac2{\sqrt\pi}\int_0^\infty e^{-(Z+t)^2}\dd t$, and if $\Re Z>0$, then $|\erfc Z|\le e^{-\Re(Z^2)}\min\{1,(\sqrt\pi\,\Re Z)^{-1}\}$.
+\item[(ii)] $|\erf Z|\le\frac2{\sqrt\pi}|Z|e^{|Z|^2}$.
 \item[(iii)] $\int_0^\infty y\erfc y\dd y=\frac14$.
 \end{enumerate}
 \end{lemma}
@@ -673,7 +679,7 @@ by (B2). Finally, $\log\lambda_n\le2\log n+1/n$, so $4.04\log\lambda_n\le8.08\lo
 For real $x$ we have $s(x)=-i\erfi(2A\sinh\frac x2)$, where $\erfi y=\frac2{\sqrt\pi}\int_0^ye^{t^2}\dd t$. Since $e^\rho=\sqrt n$ and $\log\erfi y=(1+o(1))y^2$ as $y\to\infty$, the function of \eqref{eq:constrB} satisfies $|f(\eps)|=\rho|S(\rho)|=\exp((1+o(1))A^2\sqrt n)$ as $n\to\infty$. For $\vartheta\le c/n$ the majorant in the proof of Lemma~\ref{lem:MHj} gives $|F_{n,j}(\xi)|\le I_0(\sqrt2c)\le I$. Together with \eqref{eq:T}, Cauchy's inequality on the circle $|\zeta|=\rho+1/\log n$ and (S3), this gives $|u|\le\exp((4+o(1))A^2\sqrt n)$ on $B(\npole,r)$. Off the strip, $|u|\le2\rho I+1$ by Proposition~\ref{prop:signB}. We expect, but have not proved, that the maximum of $|u|$ on $B(\npole,r)$ is of the size $\exp((1+o(1))A^2\sqrt n)$ of $f$, so that, as in Remark~\ref{rem:size}, $u$ is the small remainder of a huge cancellation off the strip.
 \end{remark}
 
-\section{Proofs of Theorem~\ref{thm:Bk} and Corollaries~\ref{cor:C} and~\ref{cor:D}}\label{sec:proofBk}
+\section{\texorpdfstring{Proofs of Theorem~\ref{thm:Bk} and Corollaries~\ref{cor:C} and~\ref{cor:D}}{Proofs of Theorem Bk and Corollaries C and D}}\label{sec:proofBk}
 
 \subsection{Geometry of the strips}
 Fix $k\ge1$. For $0\le l<k$ let $L_l=e^{i\pi l/k}\R$, let $\Omega_l=\{\zeta:|\Im(e^{-i\pi l/k}\zeta)|<\pi/2\}$ be the open $\frac\pi2$-neighbourhood of the line $L_l$, and let $O=\C\setminus\bigcup_l\Omega_l$. For $0\le j<2k$ let $V_j=\{re^{i\theta}:r>0,\ j\pi/k<\theta<(j+1)\pi/k\}$, an open sector of opening $\pi/k$ bounded by two of the rays that make up the lines $L_l$, and let $\overline V_j$ be its closure. Put
@@ -683,6 +689,7 @@ s_0=\frac{\pi/2}{\sin(\pi/(2k))},\qquad P_j=s_0\,e^{i(j+\frac12)\pi/k},\qquad T_
 Since $\frac2\pi x\le\sin x\le x$ for $0\le x\le\frac\pi2$, we have $k\le s_0\le\frac{\pi k}2$.
 
 \begin{lemma}\label{lem:geom}
+The sets $T_j$ have the following properties.
 \begin{enumerate}
 \item[(i)] $O=\bigcup_{j=0}^{2k-1}T_j$.
 \item[(ii)] $|\zeta|\ge s_0$ for $\zeta\in T_j$.
@@ -706,7 +713,11 @@ The function $S_k$ of \eqref{eq:Sk} is entire and $S_k(\bar\zeta)=-\overline{S_k
 \end{lemma}
 
 \begin{proof}
-Since $S$ is odd and $e^{i\pi l/k}=-e^{-i\pi(k-l)/k}$ for $1\le l\le k-1$, we have $\prod_{l=0}^{k-1}S(e^{i\pi l/k}\zeta)=(-1)^{k-1}\prod_{l=0}^{k-1}S(e^{-i\pi l/k}\zeta)$. Together with $S(\bar w)=-\overline{S(w)}$ this gives
+Since $S$ is odd and $e^{i\pi l/k}=-e^{-i\pi(k-l)/k}$ for $1\le l\le k-1$, we have
+\[
+\prod_{l=0}^{k-1}S(e^{i\pi l/k}\zeta)=(-1)^{k-1}\prod_{l=0}^{k-1}S(e^{-i\pi l/k}\zeta).
+\]
+Together with $S(\bar w)=-\overline{S(w)}$ this gives
 \[
 \prod_{l=0}^{k-1}S(e^{-i\pi l/k}\bar\zeta)=(-1)^k\,\overline{\prod_{l=0}^{k-1}S(e^{i\pi l/k}\zeta)}=-\overline{\prod_{l=0}^{k-1}S(e^{-i\pi l/k}\zeta)},
 \]
@@ -764,7 +775,7 @@ On $[0,P_j]$ we have $|(f-q)(\eps\zeta/\rho)|\le s_0^k(M_k+1)$, and the length i
 By (A$_k$), (B5$_k$), (B4$_k$) and $r_1^{k-1}\ge1$, the right side is at most $(\frac14+\frac18+\frac18)k\mu_kr_1^{k-1}$.
 \end{proof}
 
-\subsection{Proofs of Theorem~\ref{thm:Bk} and Corollaries~\ref{cor:C} and~\ref{cor:D}}
+\subsection{\texorpdfstring{Proofs of Theorem~\ref{thm:Bk} and Corollaries~\ref{cor:C} and~\ref{cor:D}}{Proofs of Theorem Bk and Corollaries C and D}}
 \begin{proof}[Proof of Theorem~\ref{thm:Bk}]
 Let $n\ge n_0(k,c)$ and $0<r\le c/n$, and let $u$ be as in \eqref{eq:constrBk}. Then $u\in\cH_n$ and $u(\npole)=0$. By (B1$_k$), $\rho e^{i\pi/(2k)}=P_0+(\rho-s_0)e^{i\pi/(2k)}\in T_0\subset O$, so $u(\eps e^{i\pi/(2k)})<0$ by Proposition~\ref{prop:signBk}, and $u\not\equiv0$. By Proposition~\ref{prop:signBk}, $\{u>0\}\cap B(\npole,r)$ is contained in $\bigcup_l\{t:|t|\le\eps,\ \rho t/\eps\in\Omega_l\}$, a union of $k$ sets, each contained in a rectangle of length $2\eps$ and width $\pi\eps/\rho$. As in the proof of Theorem~\ref{thm:B},
 \[
@@ -1119,18 +1130,24 @@ $k$ & $n$ & $A$ & $\rho$ & $c$ & $\max u$ off strips & $\max|u-b|$ off strips & 
 \caption{The kinked constructions with the surrogate $s$ on $B(\npole,c/n)$ (evidence only); $j_{1,1}\approx3.8317$, $j_{2,1}\approx5.1356$, $j_{3,1}\approx6.3802$.}\label{tab:kinked}
 \end{table}
 
-For $k=1$ and $k=2$ the maximum of $u$ off the strips is negative below the Bessel zero and positive above it, and off the strips $u$ is close to the background $b$. For $A=2.5$ the sign changes between $c=3.82$ and $c=3.83$ for $k=1$ and between $c=5.12$ and $c=5.16$ for $k=2$; these intervals contain $j_{1,1}$ and $j_{2,1}$. Near the threshold the background is small on the rim (about $-0.002$ at $c=3.83$ for $k=1$), so values of $u$ within $\max|u-b|$ of $0$ are not resolved; this applies to the entry $+0.0072$ at $c=3.82$ for $A=1.5$. When $A$ increases from $1.5$ to $2.5$, the deviation $\max|u-b|$ decreases from about $0.10$ to about $0.033$ for $k=1$, roughly like $A^{-2}$, as the term $c^2I\pi^2/(16A^2)$ in the proof of Proposition~\ref{prop:signB} suggests. The positivity fraction is not small ($0.19$ to $0.42$), because $\rho$ is far below $\frac12\log n_0$ and the strips cover most of the cap; the experiments test the sign mechanism, not the constants $4.04$ and $8.1$. For $k=3$ the predicted pattern is absent at $n=2000$: $u$ is positive off the strips and far from $b$ for every $c$ tested, in line with Remark~\ref{rem:n0}. So these experiments are evidence for $k=1$ and $k=2$ only.
+For $k=1$ and $k=2$ the maximum of $u$ off the strips is negative below the Bessel zero and positive above it, and off the strips $u$ is close to the background $b$. For $A=2.5$ the sign changes between $c=3.82$ and $c=3.83$ for $k=1$ and between $c=5.12$ and $c=5.16$ for $k=2$; these intervals contain $j_{1,1}$ and $j_{2,1}$. Near the threshold the background is small on the rim (about $-0.002$ at $c=3.83$ for $k=1$), so values of $u$ within $\max|u-b|$ of $0$ are not resolved; this applies to the entry $+0.0072$ at $c=3.82$ for $A=1.5$. For $k=1$, $\rho=3$ and $c$ near $j_{1,1}$, the deviation $\max|u-b|$ is about $0.10$ for $A=1.5$ ($n=600$) and about $0.033$ for $A=2.5$ ($n=2000$), roughly in the ratio $(2.5/1.5)^2$, as the term $c^2I\pi^2/(16A^2)$ in the proof of Proposition~\ref{prop:signB} suggests. The positivity fraction is not small ($0.19$ to $0.42$ for $k=1,2$), because $\rho$ is far below $\frac12\log n_0$ and the strips cover most of the cap; the experiments test the sign mechanism, not the constants $4.04$ and $8.1$. For $k=3$ the predicted pattern is absent at $n=2000$: $u$ is positive off the strips and far from $b$ for every $c$ tested, in line with Remark~\ref{rem:n0}. So these experiments are evidence for $k=1$ and $k=2$ only.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
 
 \begin{thebibliography}{DLMF}
 
+\bibitem[Al]{Al}
+W.~Allegretto, \emph{On the equivalence of two types of oscillation for elliptic operators}, Pacific J. Math. \textbf{55} (1974), no.~2, 319--328, \href{https://doi.org/10.2140/pjm.1974.55.319}{doi:10.2140/pjm.1974.55.319}.
+
 \bibitem[Ba1]{Ba1}
 K.~W.~Bauer, \emph{\"Uber eine der Differentialgleichung $(1\pm z\bar z)^2w_{z\bar z}\pm n(n+1)w=0$ zugeordnete Funktionentheorie}, Bonner Math. Schriften 23, Universit\"at Bonn, Bonn, 1965.
 
 \bibitem[Ba2]{Ba2}
 K.~W.~Bauer, \emph{\"Uber die L\"osungen der elliptischen Differentialgleichung $(1\pm z\bar z)^2w_{z\bar z}+\lambda w=0$. {I}, {II}}, J. Reine Angew. Math. \textbf{221} (1966), 48--84 and 176--196.
+
+\bibitem[Bar]{Bar}
+J.~Barta, \emph{Sur la vibration fondamentale d'une membrane}, C. R. Acad. Sci. Paris \textbf{204} (1937), 472--473.
 
 \bibitem[BP]{BP}
 K.~W.~Bauer and E.~Peschl, \emph{Ein allgemeiner Entwicklungssatz f\"ur die L\"osungen der Differentialgleichung $(1+\epsilon z\bar z)^2w_{z\bar z}+\epsilon n(n+1)w=0$ in der N\"ahe isolierter Singularit\"aten}, Bayer. Akad. Wiss. Math.-Natur. Kl. Sitzungsber. 1965 (1966), 113--146.
@@ -1144,6 +1161,9 @@ H.~Donnelly and C.~Fefferman, \emph{Nodal sets of eigenfunctions on {R}iemannian
 \bibitem[DLMF]{DLMF}
 \emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov/}, Release 1.2.8 of 2026-09-15.
 
+\bibitem[MP]{MP}
+W.~F.~Moss and J.~Piepenbrink, \emph{Positive solutions of elliptic equations}, Pacific J. Math. \textbf{75} (1978), no.~1, 219--226, \href{https://doi.org/10.2140/pjm.1978.75.219}{doi:10.2140/pjm.1978.75.219}.
+
 \bibitem[MW]{MW}
 S.~Muirhead and I.~Wigman, \emph{Sign-balance of random {L}aplace eigenfunctions}, preprint, 2026, arXiv:2604.22567v2.
 
@@ -1152,6 +1172,9 @@ N.~Nadirashvili, \emph{Metric properties of eigenfunctions of the {L}aplace oper
 
 \bibitem[NPS]{NPS}
 F.~Nazarov, L.~Polterovich and M.~Sodin, \emph{Sign and area in nodal geometry of {L}aplace eigenfunctions}, Amer. J. Math. \textbf{127} (2005), no.~4, 879--910, \href{https://doi.org/10.1353/ajm.2005.0030}{doi:10.1353/ajm.2005.0030}; arXiv:math/0402412v2 (the theorem, section, lemma, equation and page numbers cited in this paper refer to this version).
+
+\bibitem[Pi]{Pi}
+J.~Piepenbrink, \emph{Nonoscillatory elliptic equations}, J. Differential Equations \textbf{15} (1974), 541--550, \href{https://doi.org/10.1016/0022-0396(74)90072-2}{doi:10.1016/0022-0396(74)90072-2}.
 
 \bibitem[Sz]{Sz}
 G.~Szeg\H{o}, \emph{Orthogonal polynomials}, 4th ed., American Mathematical Society Colloquium Publications 23, American Mathematical Society, Providence, RI, 1975.

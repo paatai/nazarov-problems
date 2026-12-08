@@ -260,6 +260,23 @@ Hamiltonian traversals), and backbite moves at the free end. The boustrophedon o
 traversed in alternating directions, every 3×3 block is crossed by three strands), so these moves cannot work for
 *every* near-Hamiltonian walk; the count must come from some walks or from global counting.
 
+**Lemma B11 (U-turn shortcuts)** [proved]. Let W = (W_0 = 0, …, W_L) be an open SAW. Call i a *U-turn* of W if W_{i+3} is
+a nearest neighbour of W_i (then W_i, …, W_{i+3} are the four corners of a unit square). Let i_1 < … < i_k be U-turns with
+i_{j+1} ≥ i_j + 3 and i_k ≤ n − 1, and let t ≥ 0 with L − 2t ≥ n. Then N_n ≥ Σ_{s ≤ min(k,t)} C(k, s).
+
+*Proof.* For T ⊂ {1, …, k} with |T| ≤ t, delete W_{i_j+1}, W_{i_j+2} for every j ∈ T. The pairs deleted are disjoint and
+never contain a W_{i_j} or W_{i_j+3}. Consecutive remaining sites are adjacent (W_{i_j} ~ W_{i_j+3}), and all sites are distinct
+open sites of W. So W^T is an open SAW of L − 2|T| ≥ n steps; let τ(T) be its first n steps. For T ≠ T', let j be the least
+element of T Δ T', say j ∈ T. Before W_{i_j} the two walks coincide, and W_{i_j} has the same index
+i_j − 2|T ∩ [1, j)| ≤ n − 1 in both. The next site is W_{i_j+3} in W^T and W_{i_j+1} in W^{T'}, so τ(T) ≠ τ(T'). ∎
+
+*Use.* B11 is the slack-case counterpart of B9: it turns slack L_max − n ≥ 2t into C(k, t) walks, which is exponential once
+k ≥ c n and t ≥ c n. U-turns are abundant in near-space-filling walks built by doubling a comb-shaped spanning tree of a union
+of open 2×2 blocks: each leaf block is traversed as a U-turn. The boustrophedon has only O(√n) U-turns (one per row end). So
+in the slack case the remaining task is to *construct* a U-turn-rich open walk of length ≥ n + 2cn, with failure probability
+e^{−δn}, in every fat region I(Γ). This is a coarse-graining statement (good = fully open 2×2 blocks, density ≥ q^4 ≥ 0.96)
+that I expect to be provable but have not written [heuristic sketch, not proved]. It says nothing when L_max − n = o(n).
+
 ### 3.4 Consequence for Q1: a stretched-exponential form of Q1 [proved]
 Setting of NOTE §2 / constructor A §1: d = 2, finite Θ normalised to max Θ = 1, p_1 := ν({1}) ≥ 0.99,
 c_Θ := 1 − max(Θ ∖ {1}) > 0; a site is open iff its weight is 1 (so q = p_1, p = 1 − p_1 ≤ 0.01).
