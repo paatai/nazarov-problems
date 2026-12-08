@@ -1,0 +1,595 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The quasiconformal factorization of Nazarov-Polterovich-Sodin is not uniformly bi-Lipschitz},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{problem}{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innerprop}{Proposition}
+\newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Res}{\operatorname*{Res}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Crit}{\operatorname{Crit}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\pv}{\operatorname{p.v.}}
+\newcommand{\dA}{\,dA}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\half}{\tfrac12}
+
+\begin{document}
+
+\title[The NPS factorization is not uniformly bi-Lipschitz]{The quasiconformal factorization of Nazarov--Polterovich--Sodin is not uniformly bi-Lipschitz}
+
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 30C62; Secondary 35J15, 58J50, 42B20}
+
+\keywords{Quasiconformal mappings, Beltrami equation, bi-Lipschitz maps, Laplace eigenfunctions, nodal sets, Beurling transform}
+
+\begin{abstract}
+Let $F$ solve $\Delta F+qF=0$ in the unit disc with a small potential $q$. Nazarov, Polterovich and Sodin factor $F=\varphi\cdot(U\circ h)$, where $\varphi$ is a positive solution, $U$ is harmonic and $h$ is a quasiconformal homeomorphism with dilatation $K\le1+c\|q\|$. They ask whether $h$ can be chosen $C^1$-smooth or Lipschitz with $\|dh\|,\|dh^{-1}\|\le C(\|q\|)$, and note that this would remove the factor $\sqrt{\log\log\lambda}$ from their lower bound for the area of the positivity set of a Laplace eigenfunction. We show that the map they construct does not have this property. Already for constant potentials $q\equiv\lambda\ne0$, and for every positive solution $\varphi$ bounded above and below, there is for every $L$ a solution $F$ for which this map is not $L$-bi-Lipschitz on the half disc. The proof rests on a residue formula for the Beurling transform of $\overline G/G$, $G$ a polynomial; for $G=1+w+\dots+w^{N-1}$ its value at $w=1$ is $1-H_N$, where $H_N$ is the $N$-th harmonic number. We also describe all admissible factorizations for a fixed $\varphi$ (the phase of the Beltrami coefficient is forced, and its amplitude is constrained only by a linear condition), observe that the map is not a $C^1$ diffeomorphism near critical points of $F/\varphi$ where $\varphi\ne1$, and record exactly solvable models that are bi-Lipschitz with uniform constants. The question itself remains open, because it allows $h$ and $\varphi$ to depend on $F$. A one-sided Lipschitz bound for the map of Nazarov, Polterovich and Sodin would already suffice for the application; whether it holds is open as well.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+Let $(S,g)$ be a compact connected surface with a smooth Riemannian metric, and let $f_\lambda$ be an eigenfunction, $\Delta_gf_\lambda+\lambda f_\lambda=0$. Nazarov, Polterovich and Sodin proved that if the positivity set $\{f_\lambda>0\}$ meets $\half D$ for a metric disc $D$, then $\{f_\lambda>0\}$ covers at least the proportion $a/(\log\lambda\cdot\sqrt{\log\log\lambda})$ of $D$, $\lambda\ge3$, $a=a(g)>0$ \cite[Theorem~1.4]{NPS}, and that spherical harmonics show that this bound cannot be improved beyond $C/\log\lambda$ \cite[Theorem~1.5]{NPS}. In local conformal coordinates, after rescaling discs of radius comparable to $\lambda^{-1/2}$, they work with the equation
+\begin{equation}\label{eq:schr}
+\Delta F+qF=0\quad\text{in }\D=\{|z|<1\},\qquad \|q\|:=\sup_\D|q|<\eps_0,
+\end{equation}
+with a real smooth potential $q$ \cite[\S3]{NPS}. They show that \eqref{eq:schr} has a positive solution $\varphi$ with $1-c_1\|q\|\le\varphi\le1$ \cite[Lemma~3.3]{NPS}, and that every solution $F\not\equiv0$ can be written as $F=\varphi\cdot(U\circ h)$, where $h\colon\D\to\D$ is a $K$-quasiconformal homeomorphism with $h(0)=0$ and $K\le1+c_2\|q\|$, and $U$ is harmonic \cite[Lemma~3.4]{NPS}. In \S7.1 of \cite{NPS}, entitled ``Quasi-conformal or $C^1$-smooth?'' (p.~30 of arXiv:math/0402412v2), they write:
+\begin{quote}
+The link between harmonic functions and Laplace-Beltrami eigenfunctions on surfaces given in Lemma 3.4 above plays a crucial role in the present paper. Recall that the lemma states that, for any solution $F$ to the Schr\"odinger equation $\Delta F+qF=0$ in the disc $\D$ with small smooth potential $q$, there exist a harmonic function $U\colon\D\to\R$, a positive function $\varphi$, and a quasi-conformal homeomorphism $h$ of $\D$ such that $F=\varphi\cdot(U\circ h)$. It remains unclear to us whether $h$ can be chosen to be $C^1$-smooth (or Lipschitz) with controlled differential:
+\[
+\|dh\|,\ \|dh^{-1}\|\le C(\|q\|).
+\]
+Such a result would immediately remove the double logarithm in the area estimates presented in Theorems 1.4 and 3.2. The refined estimates would be sharp in view of Theorem 1.5.
+\end{quote}
+In the introduction of \cite{NPS} (p.~5) the double logarithm is attributed to this step: ``The double logarithm term is the price we pay for the fact that the transition from the eigenfunction $f_\lambda$ to the approximating harmonic function $u$ is given by a quasiconformal homeomorphism, which in general is only H\"older.'' The survey \cite{LM} presents the same reduction (``The extra factor of $\log\log\lambda$ is the price payed for using quasiconformal mappings''), and notes that the change of variables is not known explicitly and that ``it depends on the auxiliary function'' (our $\varphi$). The factorization is also used in later work, for instance in the proof of the Landis conjecture in the plane \cite{LMNN}.
+
+We do not answer the question. We show that the map $h$ constructed in \cite{NPS} does not have the required property, and we explain what this does and does not say about the question.
+
+\subsection{Setting and terminology}\label{subsec:setting}
+Solutions of \eqref{eq:schr} are real-valued and smooth in $\D$. For a map $h$ we write $h_z=\partial_zh$, $h_{\bar z}=\partial_{\bar z}h$, $\mu_h=h_{\bar z}/h_z$, $|Dh|=|h_z|+|h_{\bar z}|$ and $\ell(Dh)=|h_z|-|h_{\bar z}|$. A homeomorphism $h\in W^{1,2}_{\rm loc}$ of a domain onto a domain is $K$-quasiconformal if $|h_{\bar z}|\le\frac{K-1}{K+1}|h_z|$ a.e. A map $f$ is $L$-bi-Lipschitz on a set $E$ if $L^{-1}|z_1-z_2|\le|f(z_1)-f(z_2)|\le L|z_1-z_2|$ for all $z_1,z_2\in E$. $D(a,r)$ is the open disc with centre $a$ and radius $r$.
+
+\begin{definition}\label{def:admissible}
+Let $\varphi$ be a positive solution of \eqref{eq:schr} and $F$ a solution. A pair $(U,h)$ is an \emph{admissible factorization} of $F$ with respect to $\varphi$ if $h$ is a quasiconformal homeomorphism of $\D$ onto a domain $h(\D)$, $U$ is harmonic in $h(\D)$, and $F=\varphi\cdot(U\circ h)$ in $\D$.
+\end{definition}
+
+\begin{definition}\label{def:nps}
+Let $\varphi$ be a positive solution of \eqref{eq:schr} with $0<\inf_\D\varphi\le\sup_\D\varphi<\infty$, and let $F$ be a solution such that $u:=F/\varphi$ is not constant. Put
+\[
+m:=\frac{1-\varphi^2}{1+\varphi^2},\qquad k_\varphi:=\sup_\D|m|<1,\qquad \mu_F:=m\,\frac{\overline{u_z}}{u_z}
+\]
+on $\D\setminus\Crit(u)$, and $\mu_F:=0$ on the critical set $\Crit(u)$, which is discrete by Lemma~\ref{lem:similarity}. The quasiconformal homeomorphism $h_F\colon\D\to\D$ with $h_F(0)=0$ and $\partial_{\bar z}h_F=\mu_F\,\partial_zh_F$ a.e., unique up to post-composition with a rotation by (S1) below, is called the \emph{NPS map} of $F$ (with respect to $\varphi$). Every homeomorphism $h\in W^{1,2}_{\rm loc}(\D)$ of $\D$ onto a domain with $h_{\bar z}=\mu_Fh_z$ a.e.\ is called an \emph{NPS-type map} of $F$; by (S2) these are the maps $A\circ h_F$ with $A$ conformal in $\D$.
+\end{definition}
+
+Since $\mu_F=m(u_x+iu_y)/(u_x-iu_y)$, for $\varphi$ as in \cite[Lemma~3.3]{NPS} the NPS map is the map $h$ of \cite[Lemma~3.4]{NPS} and its proof, and $(U,h_F)$ is an admissible factorization for a suitable $U$ (Theorem~\ref{thm:D}(iii)). We consider the following versions of the question.
+
+\begin{itemize}
+\item[(BL)] There are $\eps_1>0$ and $C,L<\infty$ such that for every real $q\in C^\infty(\D)$ with $\|q\|\le\eps_1$ and every solution $F\not\equiv0$ of \eqref{eq:schr} there are a positive solution $\varphi$ with $|\varphi-1|\le C\|q\|$ and an admissible factorization $(U,h)$ of $F$ with respect to $\varphi$ such that $h$ maps $\D$ onto $\D$, $h(0)=0$, $h$ is $(1+C\|q\|)$-quasiconformal, and $h$ is $L$-bi-Lipschitz on $\half\D$.
+\item[(BL$_{\rm NPS}$)] The same with $\varphi$ the solution of \cite[Lemma~3.3]{NPS} and $h=h_F$.
+\item[(Lip)] There are $\eps_1>0$, $K_0,L<\infty$ and $0<c_*\le C_*<\infty$ such that for every $q$ with $\|q\|\le\eps_1$ and every solution $F\not\equiv0$ of \eqref{eq:schr} there are a function $\varphi\colon\D\to[c_*,C_*]$, a $K_0$-quasiconformal homeomorphism $h$ of $\D$ onto $\D$ with $h(0)=0$, and a harmonic function $U$ in $\D$ such that $F=\varphi\cdot(U\circ h)$ and $|Dh|\le L$ a.e.\ in $\half\D$.
+\item[(C$^1$)] As (BL), with ``$h$ is $L$-bi-Lipschitz on $\half\D$'' replaced by ``$h$ is $C^1$ in $\half\D$ and $\|dh\|,\|dh^{-1}\|\le L$ there''.
+\end{itemize}
+The quotation asks for bounds in all of $\D$; since $F$ is only assumed to solve \eqref{eq:schr} in $\D$, we use interior versions, which suffice for the application (\S\ref{sec:role}). (BL) implies (Lip) after decreasing $\eps_1$, and (BL$_{\rm NPS}$) is the statement that the construction of \cite{NPS} gives the bound.
+
+\subsection{Results}\label{subsec:results}
+The main result is that (BL$_{\rm NPS}$) fails, already for constant potentials and for every admissible choice of $\varphi$.
+
+\begin{thmL}{A}\label{thm:A}
+Let $\lambda\in\R\setminus\{0\}$ and let $\varphi$ be a positive solution of $\Delta\varphi+\lambda\varphi=0$ in $\D$ with $0<\inf_\D\varphi\le\sup_\D\varphi<\infty$. Let $z^*\in\D$ with $\varphi(z^*)\ne1$, let $s>0$ with $D(z^*,s)\subset\D$, and let $L<\infty$. Then there is a solution $F$ of $\Delta F+\lambda F=0$ in $\C$, a finite linear combination of the functions $\operatorname{Re}\cE_j$, $\operatorname{Im}\cE_j$ of \eqref{eq:helmholtz} centred at $z^*$, such that $F/\varphi$ is not constant and no NPS-type map of $F$ is $L$-bi-Lipschitz on $D(z^*,s)$.
+\end{thmL}
+
+Such points $z^*$ exist in $\half\D$, since $\varphi\equiv1$ on an open set would force $\lambda=0$. Hence, for every fixed $\lambda\ne0$, in particular every small one, and every $\varphi$ as in Theorem~\ref{thm:A}, there is no constant $C$ such that the NPS maps $h_F$ are $C$-bi-Lipschitz on $\half\D$ for all $F$; in particular the bound $\|dh_F\|,\|dh_F^{-1}\|\le C$ of the quotation fails for the NPS maps. Examples of such $\varphi$ are the solution of \cite[Lemma~3.3]{NPS} for $|\lambda|<\eps_0$, the function $I_0(\sqrt{-\lambda}\,|z|)$ for $\lambda<0$, and $J_0(\sqrt\lambda\,|z|)$ for $0<\lambda<j_{0,1}^2$. The first proof of Theorem~\ref{thm:A} (\S\ref{subsec:firstproof}) reduces it to the following statement about a single Beltrami equation with constant amplitude.
+
+\begin{thmL}{B}\label{thm:B}
+For $N\ge2$ let $G_N(w)=1+w+\dots+w^{N-1}$ and $\nu_N=\overline{G_N}/G_N$. Let $0<\beta<1$, $K=\frac{1+\beta}{1-\beta}$, $L\ge1$, and let $N$ satisfy
+\begin{equation}\label{eq:Nchoice}
+H_N-2>\frac{4}{\pi\beta}\bigl(2\log L+C_K\bigr),\qquad H_N=\sum_{j=1}^N\frac1j,
+\end{equation}
+where $C_K$ is the constant of Lemma~\ref{lem:distortion}. Then there is $\gamma\in\R$ such that no homeomorphic $W^{1,2}_{\rm loc}$ solution of $h_{\bar z}=\beta e^{i\gamma}\nu_N\,h_z$ in $D(0,4)$ is $L$-bi-Lipschitz on $D(0,2)$.
+\end{thmL}
+
+The quantitative input is an explicit first-order computation. For a polynomial $G\not\equiv0$ put $\nu=\overline G/G$ off the zero set $Z(G)$; for a disc $D$ and $z_0\in\C$ let
+\[
+B_D\nu(z_0):=-\frac1\pi\lim_{\eps\to0}\iint_{D\setminus D(z_0,\eps)}\frac{\nu(w)}{(w-z_0)^2}\dA(w)
+\]
+be the truncated Beurling transform.
+
+\begin{thmL}{C}\label{thm:C}
+Let $G$ be a polynomial of degree $n\ge1$, let $P$ be a polynomial with $P'=G$, and let $z_0\in\C$. For every disc $D$ containing $Z(G)\cup\{z_0\}$ the limit $B_D\nu(z_0)$ exists and
+\begin{equation}\label{eq:residue}
+B_D\nu(z_0)=\sum_{a\in Z(G)\setminus\{z_0\}}\overline{\bigl(P(a)-P(z_0)\bigr)}\;\Res_{w=a}\frac{1}{G(w)(w-z_0)^2}.
+\end{equation}
+In particular $B_D\nu(z_0)$ does not depend on $D$. For $G=G_N$, $N\ge2$,
+\begin{equation}\label{eq:ring}
+B_D\nu_N(1)=1-H_N,\qquad B_D\nu_N(0)=\frac1N-\frac1{N-1}.
+\end{equation}
+\end{thmL}
+
+Thus $|B_D\nu_N(1)|\sim\log N$ while $|\nu_N|=1$. The next two results concern general admissible factorizations.
+
+\begin{thmL}{D}\label{thm:D}
+Let $\varphi$ be a positive solution of \eqref{eq:schr}, let $F$ be a solution such that $u=F/\varphi$ is not constant, and let $0\le k<1$.
+\begin{itemize}
+\item[(i)] If $(U,h)$ is an admissible factorization of $F$ with respect to $\varphi$ and $h$ is $\frac{1+k}{1-k}$-quasiconformal, then there is a measurable function $c\colon\D\to\C$ such that
+ \begin{itemize}
+ \item[(a)] $|1-c|\le k|1+c|$ a.e.;
+ \item[(b)] $c\,\overline{u_z}\in L^2_{\rm loc}(\D)$ and $\operatorname{Re}\partial_z\bigl(c\,\overline{u_z}\bigr)=0$ in the sense of distributions;
+ \item[(c)] $\mu_h=\kappa\,\overline{u_z}/u_z$ a.e., where $\kappa:=(1-c)/(1+\bar c)$ satisfies $|\kappa|\le k$.
+ \end{itemize}
+\item[(ii)] Conversely, for every measurable $c$ with (a) and (b) there is an admissible factorization $(U,h)$ of $F$ with respect to $\varphi$ such that $h$ is a $\frac{1+k}{1-k}$-quasiconformal homeomorphism of $\D$ onto $\D$ with $h(0)=0$ and $\mu_h$ as in (c); $h$ is unique up to post-composition with a rotation.
+\item[(iii)] $c=(1-2\kappa+|\kappa|^2)/(1-|\kappa|^2)$. The NPS map corresponds to $c=\varphi^2$, that is, $\kappa=m$.
+\end{itemize}
+\end{thmL}
+
+So for a fixed $\varphi$ the Beltrami coefficient of every admissible quasiconformal map has the phase $\overline{u_z}/u_z$; only the amplitude $\kappa$ is free, subject to the linear condition (b). The phase depends on $\varphi$ through $u=F/\varphi$.
+
+\begin{propL}{E}\label{prop:E}
+Let $|b|<1$ and $L_b=\frac{1+|b|}{1-|b|}$.
+\begin{itemize}
+\item[(a)] For $n\ge1$ the map $h(z)=z\bigl(1+b(\bar z/z)^n\bigr)^{1/n}$ (principal branch, $h(0)=0$) is a homeomorphism of $\C$ with $h^n=z^n+b\bar z^n$ and $\mu_h=b(\bar z/z)^{n-1}$, and it is $L_b$-bi-Lipschitz on $\C$. Every homeomorphic $W^{1,2}_{\rm loc}$ solution of $f_{\bar z}=b(\bar z/z)^{n-1}f_z$ in $\C$ has the form $\alpha h+\beta$.
+\item[(b)] For $\Lambda\in\C\setminus\{0\}$ the map $h(z)=z+\Lambda^{-1}\Log\bigl(1+b(\Lambda/\bar\Lambda)e^{-2i\operatorname{Im}(\Lambda z)}\bigr)$ is an $L_b$-bi-Lipschitz homeomorphism of $\C$ with $\mu_h=b\,e^{-2i\operatorname{Im}(\Lambda z)}=b\,\overline G/G$ for $G=e^{\Lambda z}$.
+\item[(c)] If $|b|<1/3$ in (a), or $|b|<1/7$ in (b), then the solution $h_\D\colon\D\to\D$, $h_\D(0)=0$, of the same Beltrami equation in $\D$ is $L'$-bi-Lipschitz on $\half\D$ with $L'$ depending only on $|b|$, not on $n$ or $\Lambda$.
+\end{itemize}
+\end{propL}
+
+For $n=k+1$ the coefficient in (a) is $b\,\overline{u_z}/u_z$ for the harmonic function $u=\operatorname{Re}z^{k+1}$, which has a critical point of order $k$ at $0$. So a single critical point of any order, or a single oscillating phase of any frequency, does not obstruct uniform bi-Lipschitz bounds; Theorem~\ref{thm:B} uses $N-1$ critical points on a circle with a gap.
+
+\begin{propL}{F}\label{prop:F}
+Let $\varphi$ be a positive solution of \eqref{eq:schr} with $0<\inf\varphi\le\sup\varphi<\infty$, let $F$ be a solution such that $u=F/\varphi$ is not constant, and let $z_0$ be a critical point of $u$ with $\varphi(z_0)\ne1$. Then no NPS-type map of $F$ is $C^1$ with invertible differential in a neighbourhood of $z_0$. Such $F$ and $z_0\in\half\D$ exist whenever $\|q\|<j_{0,1}^2$ and $q\not\equiv0$ on $\half\D$.
+\end{propL}
+
+\subsection{What this says about the question}\label{subsec:scope}
+Theorem~\ref{thm:A} shows that the construction of \cite{NPS} does not give the bound asked for: (BL$_{\rm NPS}$) fails, for every fixed $\varphi$ bounded above and below, and by Proposition~\ref{prop:F} the NPS map is in general not a $C^1$ diffeomorphism. This does not answer the question. The question allows $\varphi$ and $h$ to depend on $F$, and the freedom is large: by Theorem~\ref{thm:D}, for a fixed $\varphi$ the admissible maps are parametrized by an amplitude $c$ subject to a linear constraint, and $\varphi$ can be changed as well. The obstruction behind Theorem~\ref{thm:A} is created at a single point $z^*$ with $\varphi(z^*)\ne1$, and replacing $\varphi$ by $\varphi/\varphi(z^*)$ removes it there (Remark~\ref{rem:single}). A counterexample to (BL) would have to defeat all admissible amplitudes and all choices of $\varphi$ at once. We do not know whether (BL) holds; it remains open, and so does (C$^1$). We also do not know whether the NPS map satisfies the one-sided bound (Lip), which would suffice for the application (Proposition~\ref{prop:lip}, Problem~\ref{prob:lip}). Theorem~\ref{thm:A} does not show that the double logarithm in \cite[Theorems~1.4 and~3.2]{NPS} is necessary.
+
+\subsection{Methods and credits}\label{subsec:credits}
+Theorem~\ref{thm:D} is a short computation with the stream function, as in the proof of \cite[Lemma~3.4]{NPS}. That solutions of $\operatorname{div}(\varphi^2\nabla u)=0$ give solutions of a Beltrami equation with coefficient $m\,\overline{u_z}/u_z$ is the observation of \cite[proof of Lemma~3.4]{NPS} (see also \cite[subsection ``Quasiconformal change of variables'']{LMNN}), and the representation $u_z=e^sG$ of Lemma~\ref{lem:similarity} is the similarity principle of Bers and Vekua \cite{Ve}; for critical points of solutions of elliptic equations in divergence form in the plane see also \cite{AM}. The parametrization of all admissible factorizations by $c$ is elementary; we did not find it in the literature. In Proposition~\ref{prop:E}(a), $h$ is the local form of a Teichm\"uller map with initial quadratic differential $z^{2(n-1)}dz^2$ at its zero \cite{Str}: in the natural parameter $\zeta=z^n/n$ it is the affine stretch $\zeta\mapsto\zeta+b\bar\zeta$. Proposition~\ref{prop:E}(b) is a one-variable example. Both are known in substance; the uniformity of the constants in $n$ and $\Lambda$ is elementary, and we did not find it stated. Proposition~\ref{prop:F} is an elementary observation, the analogue of the fact that a Teichm\"uller map is not a diffeomorphism at the zeros of its quadratic differential (``As $\mu$ cannot be smooth at such points, the extremal Teichm\"uller mapping cannot be a diffeomorphism'' \cite[\S1]{MY}).
+
+Theorem~\ref{thm:C} uses Green's formula and the relation $\bar w=\bar c+R^2/(w-c)$ on the circle $|w-c|=R$. Theorem~\ref{thm:B} combines Theorem~\ref{thm:C} with the holomorphic dependence of principal solutions on parameters (Ahlfors--Bers \cite{AB}), the quasi-invariance of the quasihyperbolic metric (Gehring--Osgood \cite{GO}) and the Koebe distortion theorem. Theorem~\ref{thm:A} follows from Theorem~\ref{thm:B} by a blow-up at $z^*$; a second proof (\S\ref{subsec:secondproof}) uses Runge's theorem and the radial stretch instead of Theorems~\ref{thm:B} and~\ref{thm:C}. Theorems~\ref{thm:A}--\ref{thm:C} are new as far as we can tell; we found no work that addresses the question of \cite[\S7.1]{NPS}, and the later works that we checked, among them \cite{LM} and \cite{LMNN}, use the factorization as it is.
+
+The first-order quantity $B\nu(z_0)$ is the one that governs the conformality of a quasiconformal map at a point, in the theorems of Teichm\"uller, Wittich and Belinski\u\i{} and of Gutlyanski\u\i{} and Martio \cite{GM}; see \cite{Sh} for an account. Those results concern coefficients that are small near the point in an integral sense, whereas here $|\mu|$ is constant. Mateu, Orobitg and Verdera \cite{MOV} prove that the map is bi-Lipschitz if $\mu$ is H\"older continuous on each of finitely many disjoint domains with $C^{1+\eps}$ boundaries and vanishes elsewhere, and note that ``it is widely accepted that the problem of characterizing in an efficient way those $\mu$ which determine bilipschitz mappings is hopeless'' \cite[\S1]{MOV}. The coefficients $\mu_F$ are discontinuous at the critical points of $u$, and such criteria do not apply.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects standard facts and three lemmas. Section~\ref{sec:admissible} proves Theorem~\ref{thm:D} and Proposition~\ref{prop:F}, Section~\ref{sec:models} Proposition~\ref{prop:E}, Section~\ref{sec:residue} Theorem~\ref{thm:C}, Section~\ref{sec:proofB} Theorem~\ref{thm:B}, and Section~\ref{sec:proofA} Theorem~\ref{thm:A}, twice. Section~\ref{sec:role} explains the role of the question for the area bound and states open problems, and Section~\ref{sec:numerics} lists numerical checks.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Standard facts}
+We use the following facts; see \cite[Chs.~II and~V]{Ah}, \cite[Chs.~4 and~5]{AIM} and \cite{LV}.
+
+\begin{itemize}
+\item[(S1)] \emph{Existence and uniqueness} \cite{AB}, \cite[Ch.~V]{Ah}, \cite[Theorem~5.3.2]{AIM}. Let $\mu$ be measurable in $\C$ with $\|\mu\|_\infty\le k<1$. There is a unique quasiconformal homeomorphism $f^\mu$ of $\C$ with $f^\mu_{\bar z}=\mu f^\mu_z$ a.e., $f^\mu(0)=0$ and $f^\mu(1)=1$. If $\mu$ has compact support, there is a unique quasiconformal homeomorphism $\Phi^\mu$ of $\C$ with $\Phi^\mu_{\bar z}=\mu\Phi^\mu_z$ a.e.\ and $\Phi^\mu(z)=z+O(1/z)$ as $z\to\infty$, the \emph{principal solution}. Both are $\frac{1+k}{1-k}$-quasiconformal. For $\mu$ measurable in $\D$ with $\|\mu\|_\infty\le k$ there is a $\frac{1+k}{1-k}$-quasiconformal homeomorphism $h\colon\D\to\D$ with $h(0)=0$ and $h_{\bar z}=\mu h_z$ a.e., unique up to post-composition with a rotation: extend $\mu$ by $0$, take $\Phi^\mu$, and compose with a Riemann map of $\Phi^\mu(\D)$; uniqueness follows from (S2) and the Schwarz lemma.
+\item[(S2)] \emph{Stoilow factorization} \cite[Theorem~5.5.1]{AIM}, \cite[Ch.~V]{Ah}. Let $h$ be a homeomorphic $W^{1,2}_{\rm loc}$ solution of $h_{\bar z}=\mu h_z$ in a domain $\Omega$, $\|\mu\|_\infty<1$, and let $w\in W^{1,2}_{\rm loc}(\Omega)$ solve $w_{\bar z}=\mu w_z$ a.e. Then $w\circ h^{-1}$ is holomorphic in $h(\Omega)$. In particular, two homeomorphic solutions differ by a conformal post-composition. Conversely, if $g$ is holomorphic in $h(\Omega)$, then $g\circ h\in W^{1,2}_{\rm loc}(\Omega)$ and $(g\circ h)_{\bar z}=\mu(g\circ h)_z$ a.e.
+\item[(S3)] \emph{Beurling transform and principal solutions} \cite[Ch.~V]{Ah}, \cite[Chs.~4 and~5]{AIM}. The Beurling transform $Bf(z)=-\frac1\pi\pv\iint f(w)(w-z)^{-2}\dA(w)$ is an isometry of $L^2(\C)$ and is bounded on $L^p(\C)$, $1<p<\infty$, with $\|B\|_p\to1$ as $p\to2$. The Cauchy transform $\cC f(z)=\frac1\pi\iint f(w)(z-w)^{-1}\dA(w)$ satisfies $\partial_{\bar z}\cC f=f$ and $\partial_z\cC f=Bf$ for compactly supported $f\in L^p$, $p>2$, and $|\cC f(z)|\le C_{p,R}\|f\|_p$ if $f$ vanishes outside $D(0,R)$. If $\mu$ vanishes outside $D(0,R)$, $\|\mu\|_\infty\le k$ and $k\|B\|_p<1$, then $\sigma:=(I-\mu B)^{-1}\mu\in L^p$ and
+ \[
+ \Phi^\mu(z)=z+\cC\sigma(z),\qquad \partial_{\bar z}\Phi^\mu=\sigma,\qquad \partial_z\Phi^\mu=1+B\sigma .
+ \]
+ In particular $|\Phi^\mu(z)-z|\le C(k,R)$ in $\C$.
+\item[(S4)] \emph{Convergence} \cite[Ch.~V]{Ah}. If $\|\mu_j\|_\infty\le k<1$ and $\mu_j\to\mu$ a.e.\ in $\C$, then $f^{\mu_j}\to f^\mu$ locally uniformly in $\C$. If moreover all $\mu_j$ vanish outside a fixed disc, then $\Phi^{\mu_j}\to\Phi^\mu$ locally uniformly, since the Neumann series in (S3) and dominated convergence give $\sigma_j\to\sigma$ in $L^p$. Then also $(\Phi^{\mu_j})^{-1}\to(\Phi^\mu)^{-1}$ locally uniformly. Indeed, if $|(\Phi^{\mu_j})^{-1}(w_j)-(\Phi^\mu)^{-1}(w_j)|\ge\eps$ with $(w_j)$ bounded, then $z_j=(\Phi^{\mu_j})^{-1}(w_j)$ is bounded by (S3); along a subsequence $z_j\to z$ and $w_j\to w$, so $\Phi^\mu(z)=w$, and both $z_j$ and $(\Phi^\mu)^{-1}(w_j)$ tend to $z$, a contradiction.
+\item[(S5)] \emph{Distortion.} Koebe: if $f$ is conformal in $\D$, then $\frac14(1-|\zeta|^2)|f'(\zeta)|\le\dist(f(\zeta),\partial f(\D))\le(1-|\zeta|^2)|f'(\zeta)|$ \cite[Corollary~1.4]{Pom}. Bieberbach: if $f(\zeta)=\zeta+a_2\zeta^2+\dots$ is univalent in $\D$, then $|a_2|\le2$ \cite[Ch.~1]{Pom}. Gehring--Osgood: for a domain $\Omega\subsetneq\C$ let $k_\Omega(z_1,z_2)=\inf_\gamma\int_\gamma|dz|/\dist(z,\partial\Omega)$ be the quasihyperbolic distance; if $f$ is a $K$-quasiconformal map of $\Omega$ onto $\Omega'\subsetneq\C$, then
+ \[
+ k_{\Omega'}(f(z_1),f(z_2))\le c(K)\max\bigl\{k_\Omega(z_1,z_2),\,k_\Omega(z_1,z_2)^{1/K}\bigr\}
+ \]
+ \cite[Theorem~3]{GO}, in the case $n=2$, where the exponent $K^{1/(1-n)}$ equals $1/K$.
+\item[(S6)] \emph{Area and H\"older bounds} \cite[Chs.~II and~III]{Ah}, \cite{LV}. If $h$ is quasiconformal and $E$ is measurable, then $\Area(h(E))=\iint_EJ_h\dA$, where $J_h=|h_z|^2-|h_{\bar z}|^2\le|Dh|^2$. Mori: a $K$-quasiconformal $h\colon\D\to\D$ with $h(0)=0$ satisfies $\frac1{16}|z_1-z_2|^K\le|h(z_1)-h(z_2)|\le16|z_1-z_2|^{1/K}$ \cite[(3.7)]{NPS}, \cite[Ch.~III]{Ah}.
+\end{itemize}
+
+\subsection{Three lemmas}
+
+\begin{lemma}[distortion]\label{lem:distortion}
+Let $H$ be a $K$-quasiconformal homeomorphism of $D(0,4)$ onto a bounded domain $\Omega$, and let $g$ be holomorphic and injective in $\Omega$. Then
+\[
+\bigl|\log|g'(H(1))|-\log|g'(H(0))|\bigr|\le C_K:=4c(K)\max\{\kappa_0,\kappa_0^{1/K}\},\qquad\kappa_0=\log\tfrac43 .
+\]
+\end{lemma}
+
+\begin{proof}
+For $w\in\Omega$ let $d(w)=\dist(w,\partial\Omega)$. Bieberbach's inequality for $\zeta\mapsto(g(w+d(w)\zeta)-g(w))/(d(w)g'(w))$ gives $|g''(w)/g'(w)|\le4/d(w)$. Since $|\nabla\log|g'||=|g''/g'|$, integration along curves gives $|\log|g'(H(1))|-\log|g'(H(0))||\le4k_\Omega(H(0),H(1))$. Along the segment $[0,1]$, $k_{D(0,4)}(0,1)\le\int_0^1\frac{dt}{4-t}=\kappa_0$, and (S5) gives $k_\Omega(H(0),H(1))\le c(K)\max\{\kappa_0,\kappa_0^{1/K}\}$.
+\end{proof}
+
+\begin{lemma}[holomorphic dependence]\label{lem:holo}
+Let $\nu$ be measurable with $|\nu|\le1$ and $\nu=0$ outside $D(0,R_0)$, and for $|b|<1$ let $\Phi_b$ be the principal solution of $\partial_{\bar z}\Phi=b\nu\,\partial_z\Phi$.
+\begin{itemize}
+\item[(a)] The map $b\mapsto\partial_z\Phi_b-1$ is holomorphic from $\{|b|<1\}$ to $L^2(\C)$, with derivative $B\nu$ at $b=0$.
+\item[(b)] If $\nu$ is $C^\infty$ in a disc $D(z_*,\rho)$, then for $|b|<1$ the map $\Phi_b$ is $C^\infty$ in $D(z_*,\rho/4)$ with $\partial_z\Phi_b\ne0$ there, and for every $r<1$ the functions $\partial_z\Phi_b$, $|b|\le r$, are bounded in $C^1(D(z_*,\rho/4))$.
+\item[(c)] Under the assumption of (b), $b\mapsto\partial_z\Phi_b(z_*)$ is holomorphic and zero-free in $\{|b|<1\}$, and its derivative at $b=0$ is $B\nu(z_*)=-\frac1\pi\pv\iint\nu(w)(w-z_*)^{-2}\dA(w)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Fix $p>2$. The series $\sigma_b=\sum_{j\ge0}b^{j+1}(\nu B)^j\nu$ converges in $L^p$ for $|b|<1/\|B\|_p$, and since all terms vanish outside $D(0,R_0)$ it converges in $L^2$ as well. So $b\mapsto\sigma_b$ is a power series with coefficients in $L^2$; letting $p\to2$, it is holomorphic in $|b|<1$, and so is $\partial_z\Phi_b-1=B\sigma_b$ by (S3). The coefficient of $b$ is $B\nu$.
+
+(b) Fix $r<1$, $p>2$ with $r\|B\|_p<1$, and $\chi\in C^\infty_c(D(z_*,\rho))$ with $0\le\chi\le1$ and $\chi=1$ on $D(z_*,\rho/2)$. For $|b|\le r$ let $\Psi_b$ be the principal solution for $\mu_1:=b\chi\nu\in C^\infty_c$, and $\sigma_1=(I-\mu_1B)^{-1}\mu_1$. Since $B$ commutes with translations $\tau_tf=f(\cdot+t)$, we have $(I-\mu_1B)(\tau_t\sigma_1-\sigma_1)=(\tau_t\mu_1-\mu_1)(1+B\tau_t\sigma_1)$, so the difference quotients of $\sigma_1$ are bounded in $L^p$; iterating, $\sigma_1\in W^{j,p}(\C)$ for all $j$, with bounds depending only on $j$, $r$ and $\chi\nu$. As $\partial_{\bar z}(\Psi_b-z)=\sigma_1$ and $\partial_z(\Psi_b-z)=B\sigma_1$, Sobolev embedding shows that $\Psi_b$ is $C^\infty$ with bounded derivatives of every order, uniformly in $|b|\le r$. Moreover $\partial_z\Psi_b=e^{\omega}$ with $\omega=\cC\tau$ and $\tau=(I-\mu_1B)^{-1}\partial_z\mu_1$: both $X=e^\omega$ and $X=\partial_z\Psi_b$ solve $\partial_{\bar z}X=\partial_z(\mu_1X)$ with $X-1\in L^p$, and the difference $Y$ of two such solutions satisfies $Y=B(\mu_1Y)$, because $Y-B(\mu_1Y)$ is entire and in $L^p$; hence $Y=0$. Since $|\omega|\le C_r$ by (S3), $|\partial_z\Psi_b|\ge e^{-C_r}$, so $\Psi_b$ is a diffeomorphism and $\Psi_b^{-1}$ is $\Lambda_r$-Lipschitz on $\C$ with $\Lambda_r=e^{C_r}/(1-r)$.
+
+By (S2), $g_b:=\Phi_b\circ\Psi_b^{-1}$ is conformal in $V:=\Psi_b(D(z_*,\rho/2))$, since $\Phi_b$ and $\Psi_b$ solve the same Beltrami equation in $D(z_*,\rho/2)$. As a map of $\C$ it is a principal quasiconformal map with dilatation at most $(\frac{1+r}{1-r})^2$, and its Beltrami coefficient vanishes outside $\Psi_b(D(0,R_1))\subset D(0,R_1+C(r))$, $R_1=R_0+|z_*|+\rho$, so $|g_b(w)-w|\le C'_r$ by (S3). The disc of radius $d_r=\rho/(4\Lambda_r)$ around each point of $\Psi_b(D(z_*,\rho/4))$ lies in $V$, and Cauchy's estimates bound $|g_b'|$ and $|g_b''|$ on $\Psi_b(D(z_*,\rho/4))$ by constants independent of $b$, $|b|\le r$; also $g_b'\ne0$. Hence $\partial_z\Phi_b=g_b'(\Psi_b)\,\partial_z\Psi_b$ is $C^\infty$ and non-zero in $D(z_*,\rho/4)$, and bounded in $C^1$ uniformly in $|b|\le r$.
+
+(c) Fix $r<1$. For $0<\eps<\rho/8$ the averages $A_\eps(b)=(\pi\eps^2)^{-1}\iint_{D(z_*,\eps)}\partial_z\Phi_b\dA$ are holomorphic in $|b|<1$ by (a), and by (b) $|A_\eps(b)-\partial_z\Phi_b(z_*)|\le C_r\eps$ for $|b|\le r$. Uniform limits of holomorphic functions are holomorphic, and their derivatives converge. By (a), $A_\eps'(0)$ is the average of $B\nu$ over $D(z_*,\eps)$; $B\nu$ is continuous near $z_*$ (write $\nu=\chi\nu+(1-\chi)\nu$) and is given there by the principal value. Zero-freeness is part of (b).
+\end{proof}
+
+\begin{lemma}[limits]\label{lem:limits}
+Let $\Omega$ be a domain, and let $\mu_j,\mu$ be measurable in $\Omega$ with $|\mu_j|,|\mu|\le k<1$ and $\mu_j\to\mu$ a.e. Let $H_j$ be homeomorphic $W^{1,2}_{\rm loc}$ solutions of $\partial_{\bar z}H_j=\mu_j\partial_zH_j$ in $\Omega$ that converge locally uniformly to a homeomorphism $H$ of $\Omega$ onto a domain. Then $H\in W^{1,2}_{\rm loc}(\Omega)$ and $\partial_{\bar z}H=\mu\,\partial_zH$ a.e.
+\end{lemma}
+
+\begin{proof}
+Let $D'$ be a disc with $\overline{D'}\subset\Omega$, and let $\Phi_j$, $\Phi$ be the principal solutions for $\mu_j\mathbf 1_{D'}$, $\mu\mathbf 1_{D'}$. By (S2), $H_j=g_j\circ\Phi_j$ in $D'$ with $g_j$ conformal in $\Phi_j(D')$. Let $K'\subset\Phi(D')$ be compact. By (S4), $\Phi_j^{-1}\to\Phi^{-1}$ uniformly on $K'$, so for large $j$ the set $\Phi_j^{-1}(K')$ lies in a fixed compact subset of $D'$, $g_j=H_j\circ\Phi_j^{-1}$ is defined on $K'$, and $g_j\to H\circ\Phi^{-1}$ uniformly on $K'$. Hence $g:=H\circ\Phi^{-1}$ is holomorphic and injective in $\Phi(D')$, and $H=g\circ\Phi$ in $D'$. By (S2), $H\in W^{1,2}_{\rm loc}(D')$ and $H_{\bar z}=\mu H_z$ a.e.\ in $D'$.
+\end{proof}
+
+\section{Admissible factorizations}\label{sec:admissible}
+
+\begin{lemma}\label{lem:similarity}
+Let $\varphi$ be a positive solution of \eqref{eq:schr}, $F$ a solution, $u=F/\varphi$ and $\psi=\log\varphi$.
+\begin{itemize}
+\item[(a)] $\operatorname{div}(\varphi^2\nabla u)=0$, and $g:=u_z$ satisfies $g_{\bar z}=-\psi_{\bar z}\,g-\psi_z\,\bar g$.
+\item[(b)] Let $u$ be non-constant. For every disc $D'=D(z_0,r')$ with $\overline{D'}\subset\D$ there are a continuous function $s$ on $\overline{D'}$ and a holomorphic function $G\not\equiv0$ in $D'$ such that $u_z=e^sG$ in $D'$. In particular $\Crit(u)$ is discrete in $\D$, and if $z_0\in\Crit(u)$, then $G(z)=(z-z_0)^jG_1(z)$ with $j\ge1$ and $G_1(z_0)\ne0$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) From $\Delta F=-qF$ and $\Delta\varphi=-q\varphi$ we get $\varphi\Delta u+2\nabla\varphi\cdot\nabla u=0$, that is, $\operatorname{div}(\varphi^2\nabla u)=0$ and $\Delta u=-2\nabla\psi\cdot\nabla u$. Since $\Delta u=4g_{\bar z}$ and $\nabla\psi\cdot\nabla u=2(\psi_zu_{\bar z}+\psi_{\bar z}u_z)$, the equation for $g$ follows.
+
+(b) Put $A=-\psi_{\bar z}-\psi_z\bar g/g$ where $g\ne0$ and $A=0$ where $g=0$. Then $g_{\bar z}=Ag$ in $\D$, and $|A|\le2|\psi_z|$ is bounded on $D'$. Let $s=-\frac1\pi\iint_{D'}A(w)(w-z)^{-1}\dA(w)$. Then $s$ is continuous, $|s|\le2r'\sup_{D'}|A|$, $s\in W^{1,p}_{\rm loc}$ for all $p<\infty$, and $s_{\bar z}=A$ in $D'$. The function $G=e^{-s}g$ satisfies $G_{\bar z}=e^{-s}(g_{\bar z}-Ag)=0$, so it is holomorphic in $D'$ by Weyl's lemma. Let $V$ be the set of points of $\D$ near which $g\equiv0$. It is open, and it is closed in $\D$: if $z_1\in\overline V\cap\D$, then on a small disc around $z_1$ the holomorphic function $G$ vanishes on an open set, hence identically. Since $u$ is real and non-constant, $g\not\equiv0$, so $V=\emptyset$, $G\not\equiv0$ on every disc, and the zeros of $g$ are isolated.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+(i) The domain $h(\D)$ is simply connected, so $U=\operatorname{Re}W$ with $W$ holomorphic in $h(\D)$. By (S2), $\tilde w:=W\circ h\in W^{1,2}_{\rm loc}(\D)$ and $\tilde w_{\bar z}=\mu_h\tilde w_z$ a.e.; moreover $\operatorname{Re}\tilde w=U\circ h=u$. Let $\tilde v=\operatorname{Im}\tilde w$. Off the null set $\Crit(u)$ (Lemma~\ref{lem:similarity}) put $c:=-i\tilde v_{\bar z}/\overline{u_z}$. As $\tilde v$ is real, $\tilde v_{\bar z}=ic\,\overline{u_z}$ and $\tilde v_z=-i\bar c\,u_z$, so
+\begin{equation}\label{eq:wtilde}
+\tilde w_z=(1+\bar c)\,u_z,\qquad \tilde w_{\bar z}=(1-c)\,\overline{u_z}.
+\end{equation}
+The Beltrami equation becomes $(1-c)\overline{u_z}=\mu_h(1+\bar c)u_z$. Taking absolute values gives $|1-c|=|\mu_h||1+c|\le k|1+c|$, which is (a); it also excludes $c=-1$, so $\mu_h=\kappa\,\overline{u_z}/u_z$ with $|\kappa|=|\mu_h|\le k$, which is (c). Finally $c\,\overline{u_z}=-i\tilde v_{\bar z}\in L^2_{\rm loc}$, and $\partial_z(c\,\overline{u_z})=-\frac i4\Delta\tilde v$ is $i$ times a real distribution, which is (b).
+
+(ii) Let $V:=2ic\,\overline{u_z}\in L^2_{\rm loc}(\D)$, viewed as the vector field $(\operatorname{Re}V,\operatorname{Im}V)$. Since $\partial_zV=\frac12(\operatorname{div}V+i\operatorname{curl}V)$, condition (b) says that $\operatorname{curl}V=2\operatorname{Im}\partial_zV=4\operatorname{Re}\partial_z(c\,\overline{u_z})=0$. By Poincar\'e's lemma for distributions in the simply connected domain $\D$ there is a real $\tilde v\in W^{1,2}_{\rm loc}(\D)$ with $\nabla\tilde v=V$, that is, $\tilde v_{\bar z}=ic\,\overline{u_z}$. Then $\tilde w:=u+i\tilde v$ satisfies \eqref{eq:wtilde}, hence $\tilde w_{\bar z}=\mu\tilde w_z$ with $\mu=\kappa\,\overline{u_z}/u_z$, and $|\mu|\le k$ by (a). Let $h\colon\D\to\D$ be the solution of (S1) with $h(0)=0$. By (S2), $\tilde w=W\circ h$ with $W$ holomorphic in $\D$, and $U=\operatorname{Re}W$ satisfies $U\circ h=u$. Uniqueness up to rotations is part of (S1).
+
+(iii) Solving $\kappa(1+\bar c)=1-c$ together with its complex conjugate gives the formula for $c$. For $c=\varphi^2$, condition (a) holds with $k=k_\varphi$ (when $\varphi$ is bounded above and below), and (b) holds because $\operatorname{Re}\partial_z(\varphi^2u_{\bar z})=\frac14\operatorname{div}(\varphi^2\nabla u)=0$. Here $\kappa=(1-\varphi^2)/(1+\varphi^2)=m$, so $\mu_h=\mu_F$ and $h$ is the NPS map; $\tilde v$ is the stream function of \cite{NPS}, $\varphi^2u_x=\tilde v_y$, $\varphi^2u_y=-\tilde v_x$.
+\end{proof}
+
+\begin{remark}\label{rem:freedom}
+(a) The amplitude $\kappa$ need not be real. For $q\equiv0$, $\varphi\equiv1$ and $F=\operatorname{Re}z$, every constant $c=1+i\alpha$ with $|\alpha|\le k|2+i\alpha|$ satisfies (a) and (b); here $\kappa=-i\alpha/(2-i\alpha)$, and $h(z)=z+\kappa\bar z$ is an admissible affine map.
+
+(b) Theorem~\ref{thm:D} holds with $\D$ replaced by any disc, with the same proof. On a disc $D'$ where $u_z=e^sG$ as in Lemma~\ref{lem:similarity}, every $c=\varphi^2+\bar Ae^{-\bar s}$ with $A$ holomorphic in $D'$ satisfies (b), since $c\,\overline{u_z}=\varphi^2u_{\bar z}+\overline{AG}$; if $|A|\le\eps\,e^{\inf\operatorname{Re}s}$, then (a) holds with $k=(k_\varphi+\eps)/(1-\eps)$.
+
+(c) The positive solutions of \eqref{eq:schr} are the functions $\varphi v$ with $v>0$ and $\operatorname{div}(\varphi^2\nabla v)=0$ (Lemma~\ref{lem:similarity}(a)), for instance $\varphi/\varphi(z^*)$.
+\end{remark}
+
+\begin{proof}[Proof of Proposition~\ref{prop:F}]
+Suppose that an NPS-type map $h$ is $C^1$ with invertible differential in a disc $V$ around $z_0$. Since $h$ is orientation-preserving, $h_z\ne0$ in $V$ and $\mu_h=h_{\bar z}/h_z$ is continuous in $V$. Shrinking $V$, by Lemma~\ref{lem:similarity}(b) we have $u_z=e^sG$ in $V$ with $s$ continuous, $G=(z-z_0)^jG_1$, $j\ge1$, $G_1\ne0$ in $V$, and $\Crit(u)\cap V=\{z_0\}$. In $V\setminus\{z_0\}$,
+\[
+\mu_F=m\,e^{-2i\operatorname{Im}s}\,\frac{\overline{G_1}}{G_1}\,e^{-2ij\arg(z-z_0)}
+\]
+is continuous and equals $\mu_h$ a.e., hence everywhere. As $z\to z_0$ the factors $m$, $e^{-2i\operatorname{Im}s}$ and $\overline{G_1}/G_1$ converge, the first to $m(z_0)\ne0$ and the other two to unimodular numbers, while $e^{-2ij\arg(z-z_0)}$ has no limit. So $\mu_h$ has no limit at $z_0$, a contradiction.
+
+For the existence statement, let $\|q\|<j_{0,1}^2$, the first Dirichlet eigenvalue of $\D$. Then $\int|\nabla f|^2-\int qf^2\ge(1-\|q\|/j_{0,1}^2)\int|\nabla f|^2$ for $f\in W^{1,2}_0(\D)$, so by the Lax--Milgram lemma the Dirichlet problem for \eqref{eq:schr} is uniquely solvable for boundary values in $C^\infty(\overline\D)$, and solutions with different traces on $\partial\D$ are different. As the traces of $\operatorname{Re}z^j$, $j\ge0$, are linearly independent, the solutions form an infinite-dimensional space. If $q\not\equiv0$ on $\half\D$, then $\varphi\not\equiv1$ on $\half\D$, and we pick $z_0\in\half\D$ with $\varphi(z_0)\ne1$. There is a non-zero solution $F$ with $F(z_0)=0$ and $\nabla F(z_0)=0$ (three linear conditions); then $u=F/\varphi$ is not constant and $\nabla u(z_0)=0$. For $q\equiv\lambda\ne0$ one can take $F=\operatorname{Re}\cE_2$, with $\cE_2$ as in \eqref{eq:helmholtz} centred at $z_0$.
+\end{proof}
+
+\section{Exact models}\label{sec:models}
+
+\begin{proof}[Proof of Proposition~\ref{prop:E}(a) and (b)]
+(a) Write $w(\theta)=be^{-2in\theta}$, so that $h(re^{i\theta})=re^{i\theta}(1+w(\theta))^{1/n}$ and $\operatorname{Re}(1+w)>0$. The argument $\Theta(\theta)=\theta+\frac1n\operatorname{Arg}(1+w(\theta))$ of $h(e^{i\theta})$ satisfies $\Theta(\theta+2\pi)=\Theta(\theta)+2\pi$ and
+\[
+\Theta'(\theta)=1-2\operatorname{Re}\frac{w}{1+w}=\operatorname{Re}\frac{1-w}{1+w}=\frac{1-|w|^2}{|1+w|^2}>0,
+\]
+and $|h(re^{i\theta})|=r|1+w(\theta)|^{1/n}$. So $h$ maps each ray from $0$ linearly onto a ray, the induced map of the circle is a homeomorphism, and $h$ is a homeomorphism of $\C$. Clearly $h^n=z^n+b\bar z^n=:\Phi$, and $|\Phi|\ge(1-|b|)|z|^n>0$ for $z\ne0$, so locally $h=\Phi^{1/n}$ and $\mu_h=\Phi_{\bar z}/\Phi_z=b(\bar z/z)^{n-1}$. From $nh^{n-1}h_z=nz^{n-1}$ we get $|h_z|=|z/h|^{n-1}=|1+w|^{-(n-1)/n}$, hence
+\[
+|Dh|=(1+|b|)|h_z|\le\frac{1+|b|}{(1-|b|)^{(n-1)/n}}\le L_b,\qquad \ell(Dh)=(1-|b|)|h_z|\ge\frac{1-|b|}{(1+|b|)^{(n-1)/n}}\ge L_b^{-1}.
+\]
+Since $h$ and $h^{-1}$ are smooth off one point and a segment meets that point at most once, integration along segments gives the $L_b$-bi-Lipschitz bounds. If $f$ is another solution, then $f\circ h^{-1}$ is a conformal homeomorphism of $\C$ by (S2), hence affine.
+
+(b) Let $E=e^{-2i\operatorname{Im}(\Lambda z)}=e^{\bar\Lambda\bar z-\Lambda z}$ and $b'=b\Lambda/\bar\Lambda$, so that $|b'E|=|b|$. Then
+\[
+h_z=1-\frac{b'E}{1+b'E}=\frac1{1+b'E},\qquad h_{\bar z}=\frac{b'\bar\Lambda E}{\Lambda(1+b'E)}=\frac{bE}{1+b'E},
+\]
+so $\mu_h=bE$, $|Dh|\le L_b$ and $\ell(Dh)\ge L_b^{-1}$. The function $h-z$ is bounded, so $h$ is proper; $J_h>0$, so $h$ is a local diffeomorphism, hence a covering map of $\C$ and a homeomorphism. As $\C$ is convex, $h$ and $h^{-1}$ are $L_b$-Lipschitz.
+\end{proof}
+
+\begin{lemma}\label{lem:planedisc}
+Let $H$ be an $L$-bi-Lipschitz homeomorphism of $\C$ with $(1-\eps)|z|\le|H(z)|\le(1+\eps)|z|$ for all $z$, where $0\le\eps<1/3$, and let $A$ be a conformal map of $H(\D)$ onto $\D$ with $A(0)=0$. Then $A\circ H$ is $L'$-bi-Lipschitz on $\half\D$, where
+\[
+L'=L\max\Bigl\{\frac2{1-3\eps},\ \frac{4(1+\eps)}{1-\rho^2}\Bigr\},\qquad \rho=\frac{1+\eps}{2(1-\eps)}<1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\Omega=H(\D)$, so that $D(0,1-\eps)\subset\Omega\subset D(0,1+\eps)$, and let $f=A^{-1}$. The disc $E=D(0,\frac{1+\eps}2)$ is convex, contains $H(\half\D)$, and $\overline E\subset D(0,1-\eps)$. For $x\in E$ we have $\dist(x,\partial\Omega)\ge\frac{1-3\eps}2$, so Koebe's theorem (S5) at $\omega=A(x)$ gives $|f'(\omega)|\ge\frac{1-3\eps}2$, that is, $|A'|\le\frac2{1-3\eps}$ on $E$. By the Schwarz lemma for $\zeta\mapsto A((1-\eps)\zeta)$, $|A(x)|\le|x|/(1-\eps)<\rho$ for $x\in E$. On $D(0,\rho)$, Koebe's theorem gives $|f'|\le4(1+\eps)/(1-\rho^2)$, since $\dist(f(\omega),\partial\Omega)\le1+\eps$. For $z_1,z_2\in\half\D$, the convexity of $E$ and of $D(0,\rho)$ gives $|A(H(z_1))-A(H(z_2))|\le\frac{2}{1-3\eps}|H(z_1)-H(z_2)|$ and $|H(z_1)-H(z_2)|\le\frac{4(1+\eps)}{1-\rho^2}|A(H(z_1))-A(H(z_2))|$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:E}(c)]
+In both cases $h_\D=e^{i\theta}A\circ H|_\D$, where $H$ is the global solution normalized by $H(0)=0$ and $A$ is a Riemann map of $H(\D)$ fixing $0$, by (S1) and (S2). In (a), $|h(z)|=|z||1+w|^{1/n}$ lies between $(1-|b|)|z|$ and $(1+|b|)|z|$, so Lemma~\ref{lem:planedisc} applies with $\eps=|b|$ and $L=L_b$. In (b), $H=h-h(0)$ satisfies $|D(H-\mathrm{id})|\le|h_z-1|+|h_{\bar z}|\le\frac{2|b|}{1-|b|}$, hence $|H(z)-z|\le\frac{2|b|}{1-|b|}|z|$, and Lemma~\ref{lem:planedisc} applies with $\eps=\frac{2|b|}{1-|b|}$, which is less than $1/3$ for $|b|<1/7$.
+\end{proof}
+
+\begin{remark}\label{rem:stretch}
+For $\alpha>-1$ the radial stretch $g_\alpha(z)=z|z|^\alpha$ is a homeomorphism of $\C$, smooth off $0$ and in $W^{1,2}_{\rm loc}$, with $(g_\alpha)_z=(1+\frac\alpha2)|z|^\alpha$ and $(g_\alpha)_{\bar z}=\frac\alpha2|z|^\alpha z/\bar z$. So $\mu_{g_\alpha}=\frac{\alpha}{2+\alpha}\,z/\bar z$, which is the phase $\overline G/G$ of $G=1/z$ times a constant of modulus less than one, and $|g_\alpha(z)|=|z|^{1+\alpha}$; for $\alpha\ne0$ the map is not bi-Lipschitz near $0$. Thus the phase of a zero gives uniformly bi-Lipschitz maps (Proposition~\ref{prop:E}(a)), and the phase of a pole does not. Inside the unit disc, $G_N(w)=(1-w^N)/(1-w)$ is close to $1/(1-w)$ where $|w|^N$ is small, so there $\nu_N$ is close to $(1-w)/(1-\bar w)$, the phase of a pole at $w=1$. Heuristically, this is the mechanism behind Theorems~\ref{thm:B} and~\ref{thm:C}: the integrand of $B_D\nu_N(1)$ is then close to $-\frac1\pi|1-w|^{-2}$, whose integral over $\{1/N<|w-1|<1,\ |w|<1\}$ is $-\log N+O(1)$. Lemma~\ref{lem:runge} uses the pole directly.
+\end{remark}
+
+\section{The residue formula}\label{sec:residue}
+
+By Lemma~\ref{lem:holo}(c), $B_D\nu(z_0)$ is the derivative at $b=0$ of $\partial_z\Phi_b(z_0)$, where $\Phi_b$ is the principal solution for the coefficient $b\nu\mathbf 1_D$ and $\nu$ is smooth near $z_0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Let $D=D(c,R)$. For small $\delta>0$ let $D_\delta$ be $D$ with the closed discs of radius $\delta$ around the points of $Z(G)\cup\{z_0\}$ removed, and put
+\[
+\Phi(w)=\frac{\overline{P(w)}-\overline{P(z_0)}}{G(w)(w-z_0)^2}.
+\]
+In $D_\delta$ we have $\partial_{\bar w}\Phi=\overline{G(w)}/(G(w)(w-z_0)^2)=\nu(w)/(w-z_0)^2$. By Green's formula $\iint_\Omega\partial_{\bar w}\Phi\dA=\frac1{2i}\oint_{\partial\Omega}\Phi\,dw$,
+\[
+\iint_{D_\delta}\frac{\nu(w)}{(w-z_0)^2}\dA(w)=\frac1{2i}\oint_{|w-c|=R}\Phi\,dw-\frac1{2i}\sum_{a\in Z(G)\cup\{z_0\}}\oint_{|w-a|=\delta}\Phi\,dw ,
+\]
+where all circles are positively oriented.
+
+\emph{The outer circle.} On $|w-c|=R$ we have $\bar w=\bar c+R^2/(w-c)$, so $\overline{P(w)}=\tilde P(w):=\bar P(\bar c+R^2/(w-c))$, where $\bar P$ is the polynomial with the conjugate coefficients; $\tilde P$ is a rational function whose only pole is $c$, and $\tilde P(w)\to\bar P(\bar c)$ as $w\to\infty$. So the outer integral equals $\oint\Psi\,dw$ for the rational function $\Psi=(\tilde P-\overline{P(z_0)})/(G(w)(w-z_0)^2)$, whose poles lie in $D$ and which is $O(|w|^{-2})$ at $\infty$. Hence the outer integral vanishes.
+
+\emph{The circle around $z_0$.} Let $z_0$ be a zero of $G$ of order $N_0\ge0$, and $G(w)=g_0(w-z_0)^{N_0}(1+O(|w-z_0|))$ with $g_0\ne0$. Then $\overline{P(w)}-\overline{P(z_0)}=\frac{\bar g_0}{N_0+1}\overline{(w-z_0)}^{\,N_0+1}+O(\delta^{N_0+2})$ on $|w-z_0|=\delta$, so
+\[
+\Phi(w)=\frac{\bar g_0}{(N_0+1)g_0}\,\frac{\overline{(w-z_0)}^{\,N_0+1}}{(w-z_0)^{N_0+2}}+O(1),\qquad \oint_{|w-z_0|=\delta}\frac{\overline{(w-z_0)}^{\,N_0+1}}{(w-z_0)^{N_0+2}}\,dw=i\int_0^{2\pi}e^{-i(2N_0+2)\theta}\,d\theta=0 .
+\]
+So this circle contributes $O(\delta)$.
+
+\emph{The circles around $a\in Z(G)\setminus\{z_0\}$.} Write $\overline{P(w)}-\overline{P(z_0)}=\overline{P(a)-P(z_0)}+\overline{P(w)-P(a)}$. The first part contributes $\overline{P(a)-P(z_0)}\cdot2\pi i\Res_{w=a}\frac1{G(w)(w-z_0)^2}$. If $a$ is a zero of order $j$ of $G$, then $|P(w)-P(a)|\le C\delta^{j+1}$ and $|G(w)|\ge c\delta^j$ on $|w-a|=\delta$, so the second part contributes $O(\delta^2)$.
+
+\emph{Conclusion.} The integrand $\nu(w)/(w-z_0)^2$ is bounded near each $a\in Z(G)\setminus\{z_0\}$, so removing the small discs around these points does not affect the limit, and the disc around $z_0$ is the one in the definition of $B_D\nu(z_0)$. Letting $\delta\to0$,
+\[
+B_D\nu(z_0)=-\frac1\pi\cdot\Bigl(-\frac1{2i}\Bigr)\sum_{a\in Z(G)\setminus\{z_0\}}\overline{P(a)-P(z_0)}\cdot2\pi i\Res_{w=a}\frac{1}{G(w)(w-z_0)^2},
+\]
+which is \eqref{eq:residue}; in particular the limit exists.
+
+\emph{The ring with a gap.} Let $G=G_N$, $P(w)=\sum_{l=1}^Nw^l/l$, and $Z=Z(G_N)=\{a:a^N=1,\ a\ne1\}$. The zeros are simple, and differentiating $(w-1)G_N(w)=w^N-1$ gives $G_N'(a)=\frac{N}{a(a-1)}$. We use the orthogonality relations
+\begin{equation}\label{eq:orth}
+\sum_{a\in Z}a^j=N\,[N\mid j]-1\qquad(j\in\mathbb Z),
+\end{equation}
+where $[N\mid j]$ is $1$ if $N$ divides $j$ and $0$ otherwise, and the identity $\frac1{a-1}=\frac1N\sum_{m=1}^{N-1}m\,a^m$ for $a\in Z$, which follows from $(a-1)\sum_{m=1}^{N-1}ma^m=(N-1)a^N-\sum_{m=1}^{N-1}a^m=N$. For $z_0=1$,
+\[
+\Res_{w=a}\frac1{G_N(w)(w-1)^2}=\frac{a}{N(a-1)}=\frac1N+\frac1{N^2}\sum_{m=1}^{N-1}m\,a^m .
+\]
+Since $\overline{P(a)}-P(1)=\sum_{l=1}^N(a^{-l}-1)/l$ for $|a|=1$, \eqref{eq:orth} gives
+\[
+B_D\nu_N(1)=\sum_{l=1}^N\frac1l\Bigl([N\mid l]-1+\frac1N\sum_{m=1}^{N-1}m\,[N\mid m-l]\Bigr).
+\]
+For $1\le l\le N-1$ the bracket equals $-1+l/N$, and for $l=N$ it equals $0$. Hence $B_D\nu_N(1)=\sum_{l=1}^{N-1}(\frac1N-\frac1l)=\frac{N-1}N-H_{N-1}=1-H_N$. For $z_0=0$ we have $P(0)=0$ and $\Res_{w=a}\frac1{G_N(w)w^2}=\frac{a(a-1)}{Na^2}=\frac{1-a^{-1}}N$, so by \eqref{eq:orth}
+\[
+B_D\nu_N(0)=\frac1N\sum_{l=1}^N\frac1l\sum_{a\in Z}\bigl(a^{-l}-a^{-l-1}\bigr)=\sum_{l=1}^N\frac1l\bigl([N\mid l]-[N\mid l+1]\bigr)=\frac1N-\frac1{N-1}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:twolevel}
+For a cluster at a single point the first variation stays bounded. Let $G(w)=w^N(w-a)^M$ with $a\ne0$, $N\ge0$, $M\ge1$. Then
+\[
+B_D\nu(0)=-\Bigl(\frac{\bar a}{a}\Bigr)^{N+M+1}\frac{M}{(N+1)(N+M+1)} .
+\]
+Indeed, $P(a)-P(0)=\int_0^at^N(t-a)^M\,dt=(-1)^Ma^{N+M+1}\frac{N!\,M!}{(N+M+1)!}$, and $\Res_{w=a}w^{-N-2}(w-a)^{-M}=\frac{1}{(M-1)!}\frac{d^{M-1}}{dw^{M-1}}w^{-N-2}\big|_{w=a}=(-1)^{M-1}\frac{(N+M)!}{(N+1)!\,(M-1)!}a^{-N-M-1}$; now apply \eqref{eq:residue}.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:B}}\label{sec:proofB}
+
+Let $\nu=\nu_N\mathbf 1_{D(0,4)}$, and for $|b|<1$ let $\Phi_b$ be the principal solution of $\partial_{\bar z}\Phi=b\nu\,\partial_z\Phi$. The zeros of $G_N$ are the $N$-th roots of unity other than $1$; the nearest ones to $1$ are at distance $2\sin(\pi/N)$. Hence $\nu$ is real-analytic in $D(0,\rho)$ and in $D(1,\rho)$, $\rho=\sin(\pi/N)$, and by Lemma~\ref{lem:holo}(c) the function
+\[
+f(b)=\log\frac{\partial_z\Phi_b(1)}{\partial_z\Phi_b(0)},\qquad f(0)=0,
+\]
+is holomorphic in $|b|<1$, with
+\[
+f'(0)=B_{D(0,4)}\nu_N(1)-B_{D(0,4)}\nu_N(0)=1-H_N+\frac1{N(N-1)}
+\]
+by Theorem~\ref{thm:C}. In particular $|f'(0)|\ge H_N-1-\frac1{N(N-1)}\ge H_N-2$.
+
+Suppose that for every $\gamma\in\R$ there is a homeomorphic $W^{1,2}_{\rm loc}$ solution $h_\gamma$ of $h_{\bar z}=\beta e^{i\gamma}\nu_Nh_z$ in $D(0,4)$ that is $L$-bi-Lipschitz on $D(0,2)$. Let $b=\beta e^{i\gamma}$. By (S2), $h_\gamma=g\circ\Phi_b$ in $D(0,4)$ with $g$ conformal in the bounded domain $\Phi_b(D(0,4))$. By Lemma~\ref{lem:holo}(b), $h_\gamma$ is $C^1$ near $0$ and near $1$, and $\partial_zh_\gamma=g'(\Phi_b)\,\partial_z\Phi_b$ there. At $z\in\{0,1\}$ we have $|\mu_{h_\gamma}(z)|=\beta$, and the bi-Lipschitz property gives $|Dh_\gamma(z)|=(1+\beta)|\partial_zh_\gamma(z)|\le L$ and $\ell(Dh_\gamma(z))=(1-\beta)|\partial_zh_\gamma(z)|\ge1/L$; hence $|\log|\partial_zh_\gamma(z)||\le\log L$. Lemma~\ref{lem:distortion}, applied to $H=\Phi_b|_{D(0,4)}$, which is $K$-quasiconformal, and to $g$, gives
+\[
+|\operatorname{Re}f(b)|\le\bigl|\log|\partial_zh_\gamma(1)|-\log|\partial_zh_\gamma(0)|\bigr|+\bigl|\log|g'(\Phi_b(1))|-\log|g'(\Phi_b(0))|\bigr|\le2\log L+C_K=:M .
+\]
+Thus $|\operatorname{Re}f|\le M$ on the circle $|b|=\beta$, hence on the disc $|b|\le\beta$ by the maximum principle. For $M'>M$ the function $T(w)=\tan(\pi w/(4M'))$ maps the strip $\{|\operatorname{Re}w|<M'\}$ conformally onto $\D$ with $T(0)=0$, and the Schwarz lemma for $\zeta\mapsto T(f(\beta\zeta))$ gives $\frac{\pi\beta}{4M'}|f'(0)|\le1$. Letting $M'\to M$, $|f'(0)|\le\frac{4M}{\pi\beta}$, so $H_N-2\le\frac{4}{\pi\beta}(2\log L+C_K)$, which contradicts \eqref{eq:Nchoice}. \qed
+
+\section{Proof of Theorem~\ref{thm:A}}\label{sec:proofA}
+
+\subsection{Helmholtz polynomials and blow-ups}
+For $\lambda\in\R$, $z^*\in\C$ and $j\ge0$ let
+\begin{equation}\label{eq:helmholtz}
+E_j(t)=\sum_{k\ge0}\frac{j!}{k!\,(j+k)!}\Bigl(-\frac{\lambda t}4\Bigr)^k,\qquad \cE_j(z)=(z-z^*)^jE_j(|z-z^*|^2).
+\end{equation}
+
+\begin{lemma}\label{lem:helmholtz}
+$\Delta\cE_j+\lambda\cE_j=0$ in $\C$, and for $0\le t\le T$,
+\[
+|E_j(t)-1|\le\frac{|\lambda|T}4e^{|\lambda|T/4},\qquad |E_j'(t)|\le\frac{|\lambda|}4e^{|\lambda|T/4}.
+\]
+For $\lambda>0$, $\cE_j(z)=j!\,(2/\sqrt\lambda)^j\,e^{ij\arg(z-z^*)}J_j(\sqrt\lambda\,|z-z^*|)$.
+\end{lemma}
+
+\begin{proof}
+With $\zeta=z-z^*$ and $t=|\zeta|^2$, $\partial_{\bar\zeta}(\zeta^jE(t))=\zeta^{j+1}E'(t)$ and $\partial_\zeta\partial_{\bar\zeta}(\zeta^jE(t))=\zeta^j((j+1)E'+tE'')$. For $E=\sum e_kt^k$, $4((j+1)E'+tE'')+\lambda E=0$ is equivalent to $4(k+1)(j+k+1)e_{k+1}=-\lambda e_k$, which the coefficients in \eqref{eq:helmholtz} satisfy. The bounds follow from $j!/(j+k)!\le1$ and $e^x-1\le xe^x$, and the Bessel form from the series of $J_j$.
+\end{proof}
+
+\begin{lemma}[blow-up]\label{lem:blowup}
+Let $\lambda$, $\varphi$, $z^*$ and $s$ be as in Theorem~\ref{thm:A}, let $P(\zeta)=\sum_{j=0}^dp_j\zeta^j$ be a non-constant polynomial, and for $0<\delta\le1$ let
+\[
+F_\delta=\operatorname{Re}\sum_{j=0}^dp_j\,\delta^{-j}\cE_j,
+\]
+a real solution of $\Delta F+\lambda F=0$ in $\C$.
+\begin{itemize}
+\item[(a)] For every $R_0>0$, $\delta\,\partial_z(F_\delta/\varphi)(z^*+\delta\zeta)\to P'(\zeta)/(2\varphi(z^*))$ uniformly for $|\zeta|\le R_0$ as $\delta\to0$. In particular $F_\delta/\varphi$ is not constant for small $\delta$, and $\mu_{F_\delta}(z^*+\delta\zeta)\to m(z^*)\,\overline{P'(\zeta)}/P'(\zeta)$ for every $\zeta\notin Z(P')$.
+\item[(b)] Let $L<\infty$, and suppose that for a sequence $\delta_i\to0$ some NPS-type map $h_i$ of $F_{\delta_i}$ is $L$-bi-Lipschitz on $D(z^*,s)$. Then there is an $L$-bi-Lipschitz homeomorphism $H$ of $\C$ onto $\C$ with $H(0)=0$, $H\in W^{1,2}_{\rm loc}(\C)$ and $H_{\bar z}=m(z^*)\,(\overline{P'}/P')\,H_z$ a.e.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) We have $F_\delta(z^*+\delta\zeta)=\operatorname{Re}\sum_jp_j\zeta^jE_j(\delta^2|\zeta|^2)=\operatorname{Re}P(\zeta)+R_\delta(\zeta)$ with $R_\delta=\operatorname{Re}\sum_jp_j\zeta^j(E_j(\delta^2|\zeta|^2)-1)$. By Lemma~\ref{lem:helmholtz}, $|R_\delta|+|\nabla R_\delta|\le C\delta^2$ for $|\zeta|\le R_0$, with $C$ depending on $P$, $R_0$ and $\lambda$, since $\partial_\zeta[\zeta^j(E_j(\delta^2\zeta\bar\zeta)-1)]=j\zeta^{j-1}(E_j-1)+\delta^2\zeta^j\bar\zeta E_j'$, and similarly for $\partial_{\bar\zeta}$. Let $U_\delta(\zeta)=(F_\delta/\varphi)(z^*+\delta\zeta)$. Since $\partial_\zeta\operatorname{Re}P=P'/2$, $1/\varphi(z^*+\delta\zeta)=1/\varphi(z^*)+O(\delta)$ and $\partial_\zeta[\varphi(z^*+\delta\zeta)]=O(\delta)$, we get $\partial_\zeta U_\delta=P'/(2\varphi(z^*))+O(\delta)$ uniformly for $|\zeta|\le R_0$; and $\partial_\zeta U_\delta(\zeta)=\delta\,\partial_z(F_\delta/\varphi)(z^*+\delta\zeta)$. As $P'\not\equiv0$, $F_\delta/\varphi$ is not constant for small $\delta$. For $\zeta\notin Z(P')$ the phase of $\partial_z(F_\delta/\varphi)$ at $z^*+\delta\zeta$ is that of $\partial_\zeta U_\delta(\zeta)$, which tends to the phase of $P'(\zeta)$, and $m(z^*+\delta\zeta)\to m(z^*)$.
+
+(b) Put $H_i(\zeta)=\delta_i^{-1}\bigl(h_i(z^*+\delta_i\zeta)-h_i(z^*)\bigr)$ for $|\zeta|<s/\delta_i$. Then $H_i(0)=0$, $H_i$ is $L$-bi-Lipschitz on $D(0,s/\delta_i)$, and $\mu_{H_i}(\zeta)=\mu_{F_{\delta_i}}(z^*+\delta_i\zeta)$ a.e., so $|\mu_{H_i}|\le k_\varphi$ and, by (a), $\mu_{H_i}\to\mu_\infty:=m(z^*)\overline{P'}/P'$ a.e. By the Arzel\`a--Ascoli theorem and a diagonal argument, a subsequence converges locally uniformly in $\C$ to a map $H$ that is $L$-bi-Lipschitz on $\C$ with $H(0)=0$. Its image is open by invariance of domain and closed because of the lower Lipschitz bound, so $H$ is a homeomorphism of $\C$ onto $\C$. By Lemma~\ref{lem:limits}, applied in the discs $D(0,T)$, $T>0$, we get $H\in W^{1,2}_{\rm loc}(\C)$ and $H_{\bar z}=\mu_\infty H_z$ a.e.
+\end{proof}
+
+\subsection{First proof of Theorem~\ref{thm:A}}\label{subsec:firstproof}
+Let $\beta=|m(z^*)|\in(0,1)$ and $K=\frac{1+\beta}{1-\beta}$, choose $N$ with \eqref{eq:Nchoice}, and let $\gamma$ be given by Theorem~\ref{thm:B}. Choose $\alpha\in\R$ with $\sgn(m(z^*))\,e^{-2i\alpha}=e^{i\gamma}$, and let $P(\zeta)=e^{i\alpha}\sum_{j=1}^N\zeta^j/j$. Then $P'=e^{i\alpha}G_N$ and $m(z^*)\overline{P'}/P'=m(z^*)e^{-2i\alpha}\nu_N=\beta e^{i\gamma}\nu_N$. If for every small $\delta$ some NPS-type map of $F_\delta$ (Lemma~\ref{lem:blowup}) were $L$-bi-Lipschitz on $D(z^*,s)$, Lemma~\ref{lem:blowup}(b) would give an $L$-bi-Lipschitz homeomorphism $H$ of $\C$ with $H_{\bar z}=\beta e^{i\gamma}\nu_NH_z$, and its restriction to $D(0,4)$ would contradict Theorem~\ref{thm:B}. Hence $F=F_\delta$ has the required properties for some small $\delta$; $F/\varphi$ is not constant by Lemma~\ref{lem:blowup}(a). \qed
+
+\begin{remark}\label{rem:quant}
+In the first proof $N$ can be any integer with \eqref{eq:Nchoice}; as $H_N=\log N+O(1)$, the smallest such $N$ is about $L^{8/(\pi\beta)}e^{4C_K/(\pi\beta)}$. The scale $\delta$ is obtained by compactness and is not effective.
+\end{remark}
+
+\subsection{Second proof of Theorem~\ref{thm:A}}\label{subsec:secondproof}
+This proof does not use Theorems~\ref{thm:B} and~\ref{thm:C}.
+
+\begin{lemma}\label{lem:runge}
+Let $b\in\R$ with $0<|b|<1$, and let $M<\infty$. There is a non-constant polynomial $Q$ such that the normalized solution $f^{b\overline Q/Q}$ of (S1) is not $M$-bi-Lipschitz on $\C$.
+\end{lemma}
+
+\begin{proof}
+For $n\ge2$ let $K_n=\{|w|\le n\}\setminus\{w:\dist(w,[1,\infty))<1/n\}$. It is compact, $\C\setminus K_n$ is connected (each point of the open $1/n$-neighbourhood of $[1,\infty)$ is joined inside it to points with $|w|>n$), and $1/(1-w)$ is holomorphic near $K_n$. By Runge's theorem \cite[Ch.~13]{Ru} there are polynomials $Q_n$ with $|Q_n-1/(1-w)|<1/n$ on $K_n$; they are non-constant for large $n$, since $\overline{D(0,\half)}\subset K_n$. Every $w\notin[1,\infty)$ lies in $K_n$ for all large $n$, so $\nu_n:=\overline{Q_n}/Q_n\to\nu_\infty:=(1-w)/(1-\bar w)$ a.e.\ in $\C$. If $f^{b\nu_n}$ were $M$-bi-Lipschitz for infinitely many $n$, then by (S4) so would be $f^{b\nu_\infty}$. Let $\alpha=2b/(1-b)$, so that $\alpha\in(-1,\infty)\setminus\{0\}$ and $\frac{\alpha}{2+\alpha}=b$, and let $f(w)=1+g_\alpha(w-1)$ with $g_\alpha$ as in Remark~\ref{rem:stretch}. Then $f$ is a quasiconformal homeomorphism of $\C$ with $f(0)=0$, $f(1)=1$ and $\mu_f=b\,(w-1)/(\bar w-1)=b\nu_\infty$, so $f=f^{b\nu_\infty}$ by (S1). But $|f(w)-f(1)|=|w-1|^{1+\alpha}$ with $\alpha\ne0$, so $f$ is not bi-Lipschitz, a contradiction.
+\end{proof}
+
+\begin{proof}[Second proof of Theorem~\ref{thm:A}]
+Let $b=m(z^*)\in(-1,1)\setminus\{0\}$, let $Q$ be given by Lemma~\ref{lem:runge} with $M=L^2$, and let $P$ be a primitive of $Q$. Suppose that for every small $\delta$ some NPS-type map of $F_\delta$ (Lemma~\ref{lem:blowup}) is $L$-bi-Lipschitz on $D(z^*,s)$. Lemma~\ref{lem:blowup}(b) gives an $L$-bi-Lipschitz homeomorphism $H$ of $\C$ with $H_{\bar z}=b(\overline Q/Q)H_z$. By (S2), $A=H\circ(f^{b\overline Q/Q})^{-1}$ is a conformal homeomorphism of $\C$, hence $A(w)=a_1w+a_0$, and $|a_1|=|H(1)-H(0)|\in[L^{-1},L]$. So $f^{b\overline Q/Q}=A^{-1}\circ H$ is $L^2$-bi-Lipschitz, a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:single}
+Both proofs use only that $\mu_F=m\,\overline{u_z}/u_z$ with a fixed continuous function $m$, independent of $F$, that is real and non-zero at $z^*$. They do not apply to (BL). For the solutions $F_\delta$, the positive solution $\varphi_1=\varphi/\varphi(z^*)$ has $m_1(z^*)=0$, so the Beltrami coefficients of the blow-ups of the NPS maps with respect to $\varphi_1$ tend to $0$ a.e., and the argument gives no contradiction; if $|\varphi-1|\le C\|q\|\le\half$, then $|\varphi_1-1|\le4C\|q\|$. More generally, the amplitude of an admissible map can be chosen subject only to Theorem~\ref{thm:D}(i)(a),(b) (Remark~\ref{rem:freedom}).
+\end{remark}
+
+\section{Lipschitz bounds and the double logarithm; open problems}\label{sec:role}
+
+The doubling exponent of \cite[Theorem~3.2]{NPS} is
+\[
+\beta(F)=\sup_{D\subset\D}\beta(D,F),\qquad \beta(D,F)=\log\frac{\max_D|F|}{\max_{\frac12D}|F|},
+\]
+the supremum being taken over all discs $D\subset\D$, and $\beta^*(F)=\max(\beta(F),3)$. The following proposition makes precise the remark of \cite[\S7.1]{NPS} and shows that a one-sided bound suffices.
+
+\begin{proposition}\label{prop:lip}
+Assume (Lip). Then there is $c>0$, depending only on $K_0$, $L$, $c_*$ and $C_*$, such that every solution $F\not\equiv0$ of \eqref{eq:schr} with $\|q\|\le\eps_1$ and $F(0)=0$ satisfies $\Area(\{F>0\})\ge c/\log\beta^*(F)$.
+\end{proposition}
+
+\begin{proof}
+Let $\varphi$, $h$, $U$ be as in (Lip), $u=F/\varphi$, $r_2=32^{-K_0}$ and $r_3=(r_2/32)^{K_0}$. By Mori's theorem (S6) for $h^{-1}$ and for $h$, $h^{-1}(D(0,r_2))\subset\half\D$, $h^{-1}(\overline{D(0,r_2)})\subset\overline{D(0,\half)}$ and $h(\overline{D(0,r_3)})\subset\overline{D(0,r_2/2)}$. By (S6) and $|Dh|\le L$ on $\half\D$, $\Area(h(E))\le L^2\Area(E)$ for measurable $E\subset\half\D$. Since $h(\{F>0\}\cap\half\D)=\{U>0\}\cap h(\half\D)\supset\{U>0\}\cap D(0,r_2)$,
+\[
+\Area(\{F>0\})\ge L^{-2}\Area(\{U>0\}\cap D(0,r_2))=L^{-2}r_2^2\Area(\{U_2>0\}),\qquad U_2(\zeta)=U(r_2\zeta).
+\]
+The function $U_2$ is harmonic near $\overline\D$, not identically zero, and $U_2(0)=u(0)=0$, so by \cite[Theorem~2.2]{NPS}
+\[
+\Area(\{U_2>0\})\ge\frac{c_0}{\log\beta^*(\D,U_2)},\qquad \beta(\D,U_2)=\log\frac{\max_{|w|\le r_2}|U|}{\max_{|w|\le r_2/2}|U|},
+\]
+where $\beta^*(\D,U_2)=\max(\beta(\D,U_2),3)$. Now
+\[
+\max_{|w|\le r_2}|U|\le\max_{|z|\le1/2}|u|\le\frac1{c_*}\max_{|z|\le1/2}|F|,\qquad \max_{|w|\le r_2/2}|U|\ge\max_{|z|\le r_3}|u|\ge\frac1{C_*}\max_{|z|\le r_3}|F|.
+\]
+With $\ell=\lceil\log_2(1/(2r_3))\rceil$, halving the radius $\ell$ times gives $\beta(\D,U_2)\le\ell\beta(F)+a$, $a=\log(C_*/c_*)$. Hence $\beta^*(\D,U_2)\le(\ell+a+3)\beta^*(F)$ and $\log\beta^*(\D,U_2)\le(1+\log(\ell+a+3))\log\beta^*(F)$, because $\log\beta^*(F)\ge\log3>1$.
+\end{proof}
+
+In \cite[\S5]{NPS}, Theorem~1.4 is derived from Theorem~3.2 through Lemma~5.3 and the Donnelly--Fefferman bound \cite[Theorem~4.1]{NPS}. With Proposition~\ref{prop:lip} in place of \cite[Theorem~3.2]{NPS}, the same derivation gives \cite[Theorem~1.4]{NPS} with the bound $a/\log\lambda$, which is sharp by \cite[Theorem~1.5]{NPS}. In \cite{NPS} the exponent $K$ in $(\log\beta^*(F))^K$ comes from Astala's area distortion theorem \cite{Ast} in the proof of \cite[Lemma~3.9]{NPS}, and it is compensated by rescaling, at the cost of the factor $\sqrt{\log\log}$. Under (Lip) the area distortion on $\half\D$ is linear, and no rescaling is needed. Since (BL) implies (Lip), the same applies to (BL). We stress that neither (BL) nor (Lip) is known.
+
+\begin{problem}\label{prob:bl}
+Does (BL) hold? Does (C$^1$) hold?
+\end{problem}
+
+By Theorem~\ref{thm:A} and Proposition~\ref{prop:F}, a positive answer cannot come from the NPS map: $\varphi$ or the amplitude of $h$ must be adapted to $F$ (Theorem~\ref{thm:D}, Remark~\ref{rem:single}).
+
+\begin{problem}\label{prob:lip}
+Let $\varphi$ be the solution of \cite[Lemma~3.3]{NPS}. Are there $\eps_1>0$ and $L<\infty$ such that $|Dh_F|\le L$ a.e.\ in $\half\D$ for every $q$ with $\|q\|\le\eps_1$ and every solution $F$ with $F/\varphi$ non-constant?
+\end{problem}
+
+By Proposition~\ref{prop:lip}, a positive answer to Problem~\ref{prob:lip} would remove the double logarithm from \cite[Theorems~1.4 and~3.2]{NPS}.
+
+\begin{remark}\label{rem:missing}
+Theorem~\ref{thm:A} does not answer Problem~\ref{prob:lip}. The proof of Theorem~\ref{thm:B} uses the two-sided bound at the points $0$ and $1$, and under a one-sided bound the blow-ups of Lemma~\ref{lem:blowup} may degenerate. We sketch what is missing. In the setting of \S\ref{subsec:firstproof}, with $\varphi$ the solution of \cite[Lemma~3.3]{NPS}, suppose that the NPS maps $h_\delta$ of $F_\delta$ satisfy $|Dh_\delta|\le L$ a.e.\ on $D(z^*,s)$, and let $\lambda_\delta=\delta^{-1}\max_{|z-z^*|\le\delta}|h_\delta(z)-h_\delta(z^*)|$ be the local scale factor at $z^*$. Suppose moreover that $\lambda_\delta\ge c_0>0$ for all small $\delta$ and all choices of $\gamma$. Then the renormalized blow-ups $\zeta\mapsto(\lambda_\delta\delta)^{-1}(h_\delta(z^*+\delta\zeta)-h_\delta(z^*))$ satisfy $|D\,\cdot\,|\le L/c_0$ and have maximum modulus $1$ on $\overline\D$, and a subsequence converges to a quasiconformal map $\tilde H$ of $\C$ with $|D\tilde H|\le L/c_0$, which equals $g\circ\Phi_b$ in $D(0,4)$, $b=\beta e^{i\gamma}$, with $g$ conformal. Koebe's theorem and the normalization bound $|g'(\Phi_b(0))|$ from below, and Lemma~\ref{lem:distortion} then bounds $|g'(\Phi_b(1))|$ from below. So $\operatorname{Re}\log\partial_z\Phi_b(1)\le M_1$ on $|b|=\beta$, with $M_1$ independent of $N$, and the Borel--Carath\'eodory inequality gives $H_N-1=|\partial_b\log\partial_z\Phi_b(1)|_{b=0}|\le2M_1/\beta$, which fails for large $N$. Thus a lower bound $\lambda_\delta\ge c_0$ would give a negative answer to Problem~\ref{prob:lip}. Heuristically $\lambda_\delta$ is bounded below: at scales $\delta\ll|z-z^*|\ll1$ the function $u_z$ is close to a multiple of $(z-z^*)^{N-1}$, whose model in Proposition~\ref{prop:E}(a) is uniformly bi-Lipschitz, with errors that are summable over dyadic scales. We have not proved this lower bound.
+\end{remark}
+
+\section{Numerical checks}\label{sec:numerics}
+
+The scripts are in the directory \texttt{code/} that accompanies this paper; they are evidence only, and no proof uses them.
+
+(a) \emph{Residue formula.} The right-hand side of \eqref{eq:residue}, with residues computed as Cauchy integrals and $50$-digit arithmetic, agrees with \eqref{eq:ring} for $N\in\{2,\dots,6,8,10,16,32,64\}$ to within $2\cdot10^{-50}$, and with the closed form of Remark~\ref{rem:twolevel} for six pairs $(N,M)$ to within $6\cdot10^{-50}$.
+
+(b) \emph{Direct quadrature.} The principal value $B_D\nu(z_0)$ was computed directly in polar coordinates about $z_0$, over discs not centred at $z_0$. For $G_N$, $N\in\{3,5,9\}$, $z_0\in\{0,1\}$ and three discs, the values agree with \eqref{eq:ring} to within $2\cdot10^{-6}$; for $N=5$ and the disc $D(1,0.9)$, which does not contain all zeros, the value is $-0.9708$ instead of $1-H_5=-1.2833$. For four two-level polynomials and for random polynomials of degrees $3$, $4$ and $6$ at random points, the values agree with Remark~\ref{rem:twolevel} and with \eqref{eq:residue} to within $10^{-6}$.
+
+(c) \emph{Exact models.} For the maps of Proposition~\ref{prop:E}(a) with $n\le50$ and of Proposition~\ref{prop:E}(b) with $|\Lambda|\le100$, $|b|\in\{0.3,0.6,0.9\}$, finite differences reproduce the Beltrami coefficients, and the ratios $|h(z_1)-h(z_2)|/|z_1-z_2|$ on $2\cdot10^5$ random pairs lie in $[L_b^{-1},L_b]$. The functions $\cE_j$ satisfy the Bessel identity of Lemma~\ref{lem:helmholtz} to within $2\cdot10^{-14}$ and $\Delta\cE_j+\lambda\cE_j=0$ to within $3\cdot10^{-9}$ (finite differences).
+
+(d) \emph{Constant-amplitude equation.} Principal solutions of $h_{\bar z}=b\nu_N\chi h_z$, $\chi$ a radial cutoff equal to $1$ on $D(0,3)$ and to $0$ off $D(0,4)$, were computed by a periodic spectral method (Beurling multiplier $\bar\xi/\xi$, Neumann iteration) on $[-8,8)^2$ with $2048^2$ points. The linear coefficients $B(\nu_N\chi)(1)$ and $B(\nu_N\chi)(0)$, which equal the values \eqref{eq:ring} because $\chi$ is radial and, by Theorem~\ref{thm:C}, $B_{D(0,r)}\nu_N(z_0)$ does not depend on $r>1$, are reproduced to within $1.3\cdot10^{-4}$ for $N\le16$ and $1.3\cdot10^{-3}$ for $N=32$. The table lists $D(b)=\log|\partial_zh(1)|-\log|\partial_zh(0)|$ and the first-order value $\operatorname{Re}(bf'(0))$ of \S\ref{sec:proofB}; $D(b)$ grows roughly like $|b|\log N$, as the first-order value does.
+\[
+\begin{array}{c|cc|cc|cc|cc}
+ & \multicolumn{2}{c|}{b=0.3} & \multicolumn{2}{c|}{b=-0.3} & \multicolumn{2}{c|}{b=0.6} & \multicolumn{2}{c}{b=-0.6}\\
+N & D(b) & \text{first order} & D(b) & \text{first order} & D(b) & \text{first order} & D(b) & \text{first order}\\ \hline
+4 & -0.272 & -0.300 & 0.313 & 0.300 & -0.433 & -0.600 & 0.610 & 0.600\\
+8 & -0.477 & -0.510 & 0.544 & 0.510 & -0.851 & -1.020 & 1.134 & 1.020\\
+16 & -0.675 & -0.713 & 0.753 & 0.713 & -1.286 & -1.426 & 1.579 & 1.426\\
+32 & -0.880 & -0.917 & 0.959 & 0.917 & -1.688 & -1.834 & 1.998 & 1.834
+\end{array}
+\]
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{LMNN}
+
+\bibitem[Ah]{Ah}
+L.~V. Ahlfors, \emph{Lectures on quasiconformal mappings}, 2nd ed., University Lecture Series~38, American Mathematical Society, Providence, RI, 2006. \href{https://doi.org/10.1090/ulect/038}{doi:10.1090/ulect/038}.
+
+\bibitem[AB]{AB}
+L.~Ahlfors and L.~Bers, \emph{Riemann's mapping theorem for variable metrics}, Ann. of Math. (2) \textbf{72} (1960), no.~2, 385--404. \href{https://doi.org/10.2307/1970141}{doi:10.2307/1970141}.
+
+\bibitem[AIM]{AIM}
+K.~Astala, T.~Iwaniec and G.~Martin, \emph{Elliptic partial differential equations and quasiconformal mappings in the plane}, Princeton Mathematical Series~48, Princeton University Press, Princeton, NJ, 2009. \href{https://doi.org/10.1515/9781400830114}{doi:10.1515/9781400830114}.
+
+\bibitem[AM]{AM}
+G.~Alessandrini and R.~Magnanini, \emph{Elliptic equations in divergence form, geometric critical points of solutions, and Stekloff eigenfunctions}, SIAM J. Math. Anal. \textbf{25} (1994), no.~5, 1259--1268. \href{https://doi.org/10.1137/S0036141093249080}{doi:10.1137/S0036141093249080}.
+
+\bibitem[Ast]{Ast}
+K.~Astala, \emph{Area distortion of quasiconformal mappings}, Acta Math. \textbf{173} (1994), no.~1, 37--60. \href{https://doi.org/10.1007/BF02392568}{doi:10.1007/BF02392568}.
+
+\bibitem[GM]{GM}
+V.~Gutlyanski\u\i{} and O.~Martio, \emph{Conformality of a quasiconformal mapping at a point}, J. Anal. Math. \textbf{91} (2003), 179--192. \href{https://doi.org/10.1007/BF02788786}{doi:10.1007/BF02788786}.
+
+\bibitem[GO]{GO}
+F.~W. Gehring and B.~G. Osgood, \emph{Uniform domains and the quasi-hyperbolic metric}, J. Analyse Math. \textbf{36} (1979), 50--74. \href{https://doi.org/10.1007/BF02798768}{doi:10.1007/BF02798768}.
+
+\bibitem[LM]{LM}
+A.~Logunov and E.~Malinnikova, \emph{Review of Yau's conjecture on zero sets of Laplace eigenfunctions}, Current Developments in Mathematics \textbf{2018} (2018), 179--212. \href{https://doi.org/10.4310/CDM.2018.v2018.n1.a4}{doi:10.4310/CDM.2018.v2018.n1.a4}; arXiv:1908.01639v1.
+
+\bibitem[LMNN]{LMNN}
+A.~Logunov, E.~Malinnikova, N.~Nadirashvili and F.~Nazarov, \emph{The Landis conjecture on exponential decay}, Invent. Math. \textbf{241} (2025), no.~2, 465--508. \href{https://doi.org/10.1007/s00222-025-01340-1}{doi:10.1007/s00222-025-01340-1}; arXiv:2007.07034v1.
+
+\bibitem[LV]{LV}
+O.~Lehto and K.~I. Virtanen, \emph{Quasiconformal mappings in the plane}, 2nd ed., Grundlehren der mathematischen Wissenschaften~126, Springer, Berlin, 1973. \href{https://doi.org/10.1007/978-3-642-65513-5}{doi:10.1007/978-3-642-65513-5}.
+
+\bibitem[MOV]{MOV}
+J.~Mateu, J.~Orobitg and J.~Verdera, \emph{Extra cancellation of even Calder\'on--Zygmund operators and quasiconformal mappings}, J. Math. Pures Appl. (9) \textbf{91} (2009), no.~4, 402--431. \href{https://doi.org/10.1016/j.matpur.2009.01.010}{doi:10.1016/j.matpur.2009.01.010}; arXiv:0802.1185v2.
+
+\bibitem[MY]{MY}
+G.~Martin and C.~Yao, \emph{$L^p$-Extremal Teichm\"uller mappings between Riemann surfaces are diffeomorphisms}, preprint, 2026, arXiv:2607.04051v1.
+
+\bibitem[NPS]{NPS}
+F.~Nazarov, L.~Polterovich and M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions}, Amer. J. Math. \textbf{127} (2005), no.~4, 879--910. \href{https://doi.org/10.1353/ajm.2005.0030}{doi:10.1353/ajm.2005.0030}; arXiv:math/0402412v2 (section, result, equation and page numbers cited refer to this version).
+
+\bibitem[Pom]{Pom}
+Ch.~Pommerenke, \emph{Boundary behaviour of conformal maps}, Grundlehren der mathematischen Wissenschaften~299, Springer, Berlin, 1992. \href{https://doi.org/10.1007/978-3-662-02770-7}{doi:10.1007/978-3-662-02770-7}.
+
+\bibitem[Ru]{Ru}
+W.~Rudin, \emph{Real and complex analysis}, 3rd ed., McGraw-Hill, New York, 1987.
+
+\bibitem[Sh]{Sh}
+M.~Shishikura, \emph{Conformality of quasiconformal mappings at a point, revisited}, Ann. Acad. Sci. Fenn. Math. \textbf{43} (2018), 981--990. \href{https://doi.org/10.5186/aasfm.2018.4359}{doi:10.5186/aasfm.2018.4359}; arXiv:1802.09137v2.
+
+\bibitem[Str]{Str}
+K.~Strebel, \emph{Quadratic differentials}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3)~5, Springer, Berlin, 1984. \href{https://doi.org/10.1007/978-3-662-02414-0}{doi:10.1007/978-3-662-02414-0}.
+
+\bibitem[Ve]{Ve}
+I.~N. Vekua, \emph{Generalized analytic functions}, Pergamon Press, London, 1962.
+
+\end{thebibliography}
+
+\end{document}
