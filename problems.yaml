@@ -1694,7 +1694,8 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for t ≍ r the log-probability of a deviation of r·n̄(r,h) beyond t is of order −r² (with two-sided bounds on the rate function, sharp as t/r → ∞); for r ≪ t ≪ r³ it equals −(1+o(1))·4rt/A, where A is the maximum of −Δh (upper deviations) or of Δh (lower deviations); at t = cr³ with small c it is of order r⁴; the exponential moments at speed r² have the threshold 4/max(−Δh), so the Gaussian asymptotics of Tsirelson fail at t = Kr for large K; the sharp constant uses the Seip–Wallstén interpolation theorem; follow-up (problem N077, verified): as t/r → κ → 0 the rate constants are asymptotic to κ²/(2σ²‖Δh‖²), and the Gaussian moderate deviations hold for all t with t/r → 0; second pass (verified): for λ = t/r ≫ r², log P{±n̄(r,h) > λ} = −(1+o(1))(λ/M)² log(√λ/r) uniformly in r ≥ 1, where M is the maximum of h (upper deviations) or of −h (lower deviations), with a complete uniform overcrowding bound and a rate (the polynomial-scale case partly follows from Krishnapur 2006, and the large-c behaviour at t = cr³ from Ghosh and Nishry 2019); open: the exact rate function for t ≍ r and the fixed-c limit at t = cr³'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for t ≍ r the log-probability of a deviation of r·n̄(r,h) beyond t is of order −r² (with two-sided bounds on the rate function, sharp as t/r → ∞); for r ≪ t ≪ r³ it equals −(1+o(1))·4rt/A, where A is the maximum of −Δh (upper deviations) or of Δh (lower deviations); at t = cr³ with small c it is of order r⁴; the exponential moments at speed r² have the threshold 4/max(−Δh), so the Gaussian asymptotics of Tsirelson fail at t = Kr for large K; the sharp constant uses the Seip–Wallstén interpolation theorem; follow-up (problem N077, verified): as t/r → κ → 0 the rate constants are asymptotic to κ²/(2σ²‖Δh‖²), and the Gaussian moderate deviations hold for all t with t/r → 0; second pass (verified): for λ = t/r ≫ r², log P{±n̄(r,h) > λ} = −(1+o(1))(λ/M)² log(√λ/r) uniformly in r ≥ 1, where M is the maximum of h (upper deviations) or of −h (lower deviations), with a complete uniform overcrowding bound and a rate
+    (the polynomial-scale case partly follows from Krishnapur 2006, and the large-c behaviour at t = cr³ from Ghosh and Nishry 2019); open: the exact rate function for t ≍ r and the fixed-c limit at t = cr³'
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-deviations
   progress: partial
@@ -3172,8 +3173,8 @@ problems:
   - counterexample
   openness_file: catalog/openness/E1_uncertainty.md
   target: mini-observations
-  recorded: 2026-12-06 01:48 PT
-  recorded_commit: 1a36a78
+  recorded: 2026-12-08 13:05 PT
+  recorded_commit: c4f4405
 - id: N147
   slug: disc-version-with-capacity
   title: Disc version with capacity
