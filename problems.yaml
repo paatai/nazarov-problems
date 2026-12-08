@@ -1622,7 +1622,8 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: the assumption t log^2 r / r -> 0 in the moderate deviation theorem of Tsirelson (Theorem 1.4 of the ICM survey) can be replaced by the natural condition t/r -> 0. For every real h in C^2_0, h not identically 0, and every t = t(r) > 0 with t/r -> 0, both tails of the standardized smooth linear statistic of the zeros of the Gaussian entire function satisfy log P = (1+o(1)) log of the Gaussian tail at t. The key step is a linear-response estimate, log E exp(lambda X_r) = (1+o(1)) lambda^2 Var(X_r)/2 as r -> infinity and lambda -> 0 with no relation between them, proved by blocks of side about lambda^(-1/2) (or lambda^(-1/8)) separated by corridors of logarithmic width, a regularization of log|F| at scale lambda, decoupling of the blocks by complex Gaussian interpolation, and a-priori bounds quadratic in lambda via Jensen over lattice cells. Consequence: at t = kappa r the large-deviation rate constants are asymptotic to kappa^2/2 (standardized units) as kappa -> 0. New as far as we can tell (Gaussian interpolation itself is classical).'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: the assumption t log^2 r / r -> 0 in the moderate deviation theorem of Tsirelson (Theorem 1.4 of the ICM survey) can be replaced by the natural condition t/r -> 0. For every real h in C^2_0, h not identically 0, and every t = t(r) > 0 with t/r -> 0, both tails of the standardized smooth linear statistic of the zeros of the Gaussian entire function satisfy log P = (1+o(1)) log of the Gaussian tail at t. The key step is a linear-response estimate, log E exp(lambda X_r) = (1+o(1)) lambda^2 Var(X_r)/2 as r -> infinity and lambda -> 0 with no relation between them, proved by blocks of side about lambda^(-1/2) (or lambda^(-1/8)) separated by corridors of logarithmic width, a regularization of log|F| at scale lambda, decoupling of the blocks by complex Gaussian interpolation, and a-priori bounds quadratic in lambda via Jensen over lattice cells. Consequence: at t = kappa r the large-deviation rate constants are
+    asymptotic to kappa^2/2 (standardized units) as kappa -> 0. New as far as we can tell (Gaussian interpolation itself is classical).'
   openness_file: catalog/openness/C1_random_zeros.md
   target: tsirelson-moderate
   progress: full
@@ -1636,6 +1637,8 @@ problems:
   - Gaussian interpolation
   - cumulant generating function
   - linear response
+  recorded: 2026-12-07 17:18 PT
+  recorded_commit: 44ccab1
 - id: N078
   slug: large-and-huge-deviations-for-smooth-linear-stat
   title: Large and huge deviations for smooth linear statistics ($t\gtrsim r$)

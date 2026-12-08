@@ -12,3 +12,12 @@ Part 2: discrete weighted least squares vs exact formula (M=2048, r=0.97)
   ell=0.020  A(u)=1.1405 (c2=1.1394)  Q_discrete=1.91752e-03  exp(-sum log W P_r)=1.91287e-03  Q_exact(cont.)=1.91764e-03  beta^4/K0=3.861e-05
   ell=0.050  A(u)=1.1461 (c2=1.1394)  Q_discrete=2.22935e-03  exp(-sum log W P_r)=2.22904e-03  Q_exact(cont.)=2.23988e-03  beta^4/K0=3.861e-05
   ell=0.100  A(u)=1.1405 (c2=1.1394)  Q_discrete=5.38563e-03  exp(-sum log W P_r)=5.38555e-03  Q_exact(cont.)=5.38736e-03  beta^4/K0=3.861e-05
+
+Part 3: as Part 1 but H fixed by ell*Phi0(H) = 1/2, i.e. I(|g|) = I(|g'|) = 1/2 exactly
+   1-r      beta     min_ell Q/beta^4   argmin ell/(1-r)   H at argmin   Q/beta^2 there   Q/(beta^4 log^2(1/beta))
+   1.0e-02  1.41e-01         4.8531             0.968     3.581e+01    9.658e-02            1.2652
+   1.0e-03  4.47e-02        12.1234             1.335     2.425e+02    2.423e-02            1.2554
+   1.0e-04  1.41e-02        22.7163             1.746     1.829e+03    4.543e-03            1.2526
+   1.0e-05  4.47e-03        36.6708             2.174     1.465e+04    7.334e-04            1.2530
+   1.0e-06  1.41e-03        54.1513             2.609     1.220e+05    1.083e-04            1.2579
+   1.0e-08  1.41e-04       100.0714             3.492     9.114e+06    2.001e-06            1.2737
