@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - density-zero-spectrum (N161): writer running (bc-280a08a5…).
-- semi-one-sided (N134): writer running (bc-ab04a407…).
+- semi-one-sided (N134): paper drafted (23:34 PT; 16 pp.); paper audits 1 (bc-dc2ed960…), 2 (bc-a5834e68…) running.
 - zygmund-exponent (N133): paper drafted (22:46 PT; 17 pp.); paper audit 2 (23:19 PT): PASS WITH FIXES (no gap; Prop. 6.5 restricted to Λ ∈ 𝒵_R;
   Remark 4.6 "exponent at most 1"; Swiss-cheese hypotheses in the abstract, §1.2(4), §8; three presentation points); audit 1 (23:20 PT):
   PASS WITH FIXES (same points + [Ma] note, τ ≤ 1). Revision 1 done (23:33 PT; 18 pp.); confirmation by both auditors: running.
@@ -156,7 +156,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   C > π necessary; log-free for actual tails / monotone pointwise majorants; 64 + ε; log log for polynomially close spectra; missing lemma (L*).
   Hostile (22:52 PT): no fatal error; all VALID (9 minor fixes; (L*) for n ≥ 1); Theorem A new as stated but low novelty; Lemma 5.1 onward
   genuinely new. Blind (22:55 PT): P1–P5 all VALID (better constants via an unaudited Lemma M). **VERIFIED → N134 PARTIAL in repo.**
-  Paper writer (paper/semi-one-sided/): bc-ab04a407… running.
+  Paper drafted (23:34 PT; 16 pp.); paper audits running.
 - density-zero-spectrum (P113-Q1 / N161, Nazarov–Olevskii: spectrum of uniform density zero for a function supported on a set of finite
   measure): constructor A (21:59 PT; unaudited): open; negative partial results (Theorem B: no indicator on separated skeletons; Theorem L: no
   function on fast lacunary spectra; Theorem H: no zero divisors). Blind (22:41 PT): D1–D4 all VALID, D2–D4 even without the growth /

@@ -566,3 +566,4 @@
 - 2026-12-07 23:19 PT — zygmund-exponent paper audit 2: PASS WITH FIXES (no gap in any proof; eight local text changes). Waiting for audit 1.
 - 2026-12-07 23:20 PT — zygmund-exponent paper audit 1: PASS WITH FIXES (all proofs correct; overlapping local fixes). Revision 1 delegated to the paper writer (both audits merged).
 - 2026-12-07 23:34 PT — zygmund-exponent paper revision 1 (all required fixes of both audits; 18 pp.). Sent to both auditors for confirmation.
+- 2026-12-07 23:35 PT — semi-one-sided paper drafted (paper/semi-one-sided/, 16 pp., "On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem"); two independent paper audits launched.
