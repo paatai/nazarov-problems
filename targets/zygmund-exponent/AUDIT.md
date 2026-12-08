@@ -46,3 +46,14 @@ Z4 (β* ≥ 1 for B₂ spectra on arcs; partly known), Z5 (the dimension route f
 Swiss cheese) passed the hostile audit but was inconclusive at blind level 1 → blind level 2 (bc-379589eb…, `blind_statements_L2.md`) running; Z3 enters
 the paper only if level 2 confirms it. Apply the 14 hostile fixes ("Sidon" = B₂; NOTE updates; N93 l. 3138–3140 is correct by Bernstein–Walsh).
 
+## Blind reconstruction, level 2 for Z3 (bc-379589eb…, `blind_reconstruction_L2.md`), finished 2026-12-07 22:05 PT — recorded by the coordinator
+Given the key-lemma statements only; own proofs (only outside input: level-1 Z2(a), arcs). L-B0 VALID (the bad subspace of E_t has dimension ≤ n, one good shift
+suffices); L-B6 VALID (lattice shifts leave the finer holes invariant: μ(E_t) ≥ 0.572μ); L-B7 VALID; L-B8 (a) FALSE as stated with n+1 frequencies (discrete
+Dirichlet kernel counterexample) but TRUE with at most n frequencies (N93's order), which is all the assembly needs; (b) VALID; L-B10 VALID (reflecting the roots of
+q into the unit disc gives |P(w^K)| ≤ (2K)^d |q(w)|); assembly VALID (holes filled coarse to fine with jump T_j = ρd_j; C_L a single arc of length ≥ 0.742|I|;
+the stated constant). **Z3 VALID**: for L ≤ n, log C ≤ (30R/μ) log(5A₁R³/μ⁵) + log(18A₁R/μ³) uniformly in Q; Q ≥ 16n² not needed.
+
+## Coordinator's verdict update (2026-12-07 22:05 PT)
+**Z3 (Theorem B9, periodic Swiss cheese, exponent 1 uniformly in Q for L ≤ n levels) VERIFIED** (hostile audit + blind level 2). Fix in the paper: Lemma B8(a) stated
+for exponential polynomials with at most n frequencies (order n). N133 PARTIAL now includes Z1–Z6. Paper next.
+
