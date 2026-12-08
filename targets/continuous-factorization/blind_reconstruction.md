@@ -328,6 +328,7 @@ $F_1G_1\ne F_2G_2$ with positive probability, i.e. $c_\infty(v)>0$. If $\beta=0$
 $\delta\equiv0$. $\square$
 
 *Consistency.* $c_\infty(v)\le(2(m^2-c_v^2))^{1/2}\le2(m(m-c_v))^{1/2}\le2(mK_5)^{1/2}|v|^{(d-2)/d}\to0$ as $v\to0$ (for
-$|v|\le1$), matching M2; for $d=3$ the remark after M2 gives $E(F_1G_1-F_2G_2)^2\gtrsim\beta^2|v|$, so the $L^2$ size of
-the limit is $\asymp|v|^{1/2}$ there up to constants (the $L^1$ size could be smaller without moment control beyond $L^2$).
+$|v|\le1$), matching M2; for $d=3$ the remark after M2 gives $E(F_1G_1-F_2G_2)^2=2(m-c_v)(m+c_v)\ge2m\beta^2(e_1-e_1^v)\gtrsim\beta^2|v|$,
+so in $d=3$ the $L^2$ size of the limit lies between $c|v|^{1/2}$ and $C|v|^{1/3}$ for small $|v|$ (the $L^1$ size
+$c_\infty(v)$ is only bounded above by it; no lower bound of the same order is claimed).
 

@@ -353,7 +353,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Nineteenth wave (launched 2026-12-08 09:08 PT; constructors time-boxed ~2.5 h because of the deadline)
 - nodal-concentration-bf (P100-Q3 / N095): constructor A done (09:34 PT; unaudited): **lower tail at the optimal speed R²** for Bargmann–Fock and white-noise
   fields q∗W (decay β > 2); optimality; upper tail conditional on Lemma U. Blind (09:54 PT): L1–L3 VALID. Hostile (09:56 PT): valid with minor fixes (Morrey repair; credit Basu–Dembo–Feldheim–Zeitouni).
-  **VERIFIED → N095 PARTIAL.** Paper writer next.
+  **VERIFIED → N095 PARTIAL.** Paper writer (bc-edc0d15c…) running.
 - continuous-factorization (P131-Q2 / N215): constructor A done (09:38 PT; unaudited): factorization for white-in-time mollified noise, d ≥ 3, open L²
   region, every σ < 1 with polynomial rate; sharp (ballistic rays); time-correlated fields open. Hostile (bc-41c45f01…), blind (bc-96fad223…): running.
 

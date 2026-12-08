@@ -4,25 +4,33 @@ Auditor: paper auditor 2 (independent; `AUDIT_paper_1.md` not read). Started 202
 Version audited: `main.tex` md5 690cad7f7e1f4907bfd15428962ac43e, `main.pdf` md5 dfa7fc120695d11d3f95f74708f55f83
 (both checked at the start). Scratch code: `paper/reflectionless-products/code_audit2/`.
 
-Status: IN PROGRESS (saved incrementally).
+Status: FINAL (2026-12-08).
 
 ## Verdict
 
-(pending)
+**PASS WITH FIXES.** One required fix: a false side remark in §1.2 (Fix 1). I found no error in any statement, proof,
+constant or numerical claim. The framing, credits and scope are accurate. The paper does not claim to disprove a
+conjecture, and the build, metadata, author line and acknowledgment are as required. Optional suggestions are in §5.
 
 ## Required fixes
 
-### Fix 1 (factual error, §1.2, last sentence of the paragraph defining "reflectionless")
-`main.tex` l. 77 (PDF p. 3, §1.2) reads: "...(which requires, among other things, $\mu(B(x,r))\le\Lambda r^s$ for all
-balls); the three examples above all violate this bound for small $r$."
-This is false for the first example: $m_d(B(x,r))=\omega_dr^d\le\omega_dr^s$ for $r\le1$ because $d>s$; the Lebesgue
-measure violates the bound only for large $r$ ($r^{d-s}\to\infty$). The hyperplane examples violate it for small $r$
-because $s>d-1$. Also, in [JN2] (TeX l. 236) "$\Lambda$-nice" is defined as exactly this bound, so "among other things"
-is inaccurate. Replace the passage from "(which requires" to the end of the sentence by:
-"(that is, $\mu(B(x,r))\le\Lambda r^s$ for all balls $B(x,r)$ and some $\Lambda>0$); the three examples above all
-violate this bound, the Lebesgue measure for large $r$ and the two hyperplane examples for small $r$."
+### Fix 1 (factual error, §1.2, last sentence of the paragraph that defines "reflectionless")
+`main.tex` l. 78 (PDF p. 2, §1.2) reads: "...the only reflectionless measure that is nice in the sense of \cite{JN2}
+(which requires, among other things, $\mu(B(x,r))\le\Lambda r^s$ for all balls); the three examples above all violate
+this bound for small $r$."
+The second clause is false for the first example. Since $d>s$, $m_d(B(x,r))=\omega_dr^d\le\omega_dr^s$ for $r\le1$, so the
+Lebesgue measure violates the bound only for large $r$ (because $r^{d-s}\to\infty$). The hyperplane examples violate it
+for small $r$, because $s>d-1$. Also, "among other things" is inaccurate: [JN2] (TeX `data/src/P104/main.tex` l. 236,
+§2 "General notation") defines "$\Lambda$-nice" as exactly this bound, and "nice" as $\Lambda$-nice for some $\Lambda>0$.
+Replace the passage from "(which requires" through the end of the sentence by:
 
-(further fixes pending)
+(that is, $\mu(B(x,r))\le\Lambda r^s$ for all balls $B(x,r)$ and some $\Lambda>0$); the three examples above all violate
+this bound, the Lebesgue measure for large $r$ and the two hyperplane examples for small $r$.
+
+(The sentence before it, "No boundedness of the Riesz transform and no upper density bound is assumed. Indeed, by
+\cite[Proposition~3.3]{JN2}, ...", stays as it is; [JN2, Proposition 3.3] is cited correctly.)
+
+No other fix is required.
 
 ## 1. Analytic core, re-derived independently
 

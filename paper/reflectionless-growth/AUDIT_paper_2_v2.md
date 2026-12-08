@@ -83,7 +83,9 @@ worst case), the exact optimal constant of Lemma 9.2 over **all** t ∈ ℝ and 
 sup_L L^s Y^*(L/2)/‖ν‖² (Y^* the decreasing rearrangement); this is stronger than the median over one interval used in the
 paper's §13.2(d), which only gives a lower bound for the needed constant. For s = 0.5, 1.2, 1.5, 1.8, 1.95: 400 random
 measures, a 16-atom hill climb, Cantor sets (ratios 1/3, 0.45, 2^11 atoms), geometric clusters, and equally spaced atoms up
-to N = 3000: the largest value is 7.8 (s = 1.95). The continuous uniform measure gives 19.34 at L = its length (the value
+to N = 3000: the largest value is 16.0 (3000 equally spaced atoms, s = 1.95; it increases with N, being 4.4, 8.6, 13.6 for
+N = 10, 100, 1000, towards the value 62.1 of the continuous measure); apart from equally spaced atoms the largest value is
+7.8 (Cantor ratio 0.45, s = 1.95). The continuous uniform measure gives 19.34 at L = its length (the value
 printed in §13.2(d)) and 62.1 when L is also optimized (s = 1.95); all far below A_s (4.8·10⁷ at s = 1.95) and below the
 constant 1.6·10⁴ of Remark 9.7(a). For s = 2, 2.5, 3, equally spaced atoms give constants 7.5, 115, 3367 at N = 2048,
 above log(N/8) and N^{s−2} as Remark 9.7(b) says. The pointwise bound (9.5) held for random atomic measures in ℝ³
@@ -276,7 +278,8 @@ Optional suggestions (not required):
   Theorem~\ref{thm:2}."
 - O2 (§13.2(d)). The median over one interval of length L gives only a lower bound for the constant of Lemma 9.2, which
   concerns all t ∈ ℝ. The exact global constant sup_L L^sY^*(L/2)/‖ν‖² can be computed just as easily (this audit's
-  `cut_lemma_global.py`; largest atomic value 7.8, continuous uniform measure 62.1 at s = 1.95, all far below A_s).
+  `cut_lemma_global.py`; largest atomic value 16.0 for 3000 equally spaced atoms, continuous uniform measure 62.1, at
+  s = 1.95, all far below A_s).
 - O3 (proof of Theorem 1, s > 2). At the maximizing a the proof gives the exponent b_*(s) itself, not only every b < b_*(s);
   a parenthesis could record this.
 
