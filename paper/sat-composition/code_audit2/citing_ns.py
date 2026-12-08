@@ -25,19 +25,17 @@ def main():
     ns = get("https://api.openalex.org/works/doi:10.1080/17476930601065342")
     wid = ns["id"].rsplit("/", 1)[1]
     print("NS OpenAlex id", wid, "cited_by_count", ns.get("cited_by_count"))
-    cursor = "*"
     n = 0
-    while cursor:
-        url = (
-            "https://api.openalex.org/works?filter=cites:" + wid + "&per-page=50&cursor=" + urllib.parse.quote(cursor)
-        )
+    page = 1
+    while True:
+        url = "https://api.openalex.org/works?filter=cites:" + urllib.parse.quote(wid) + f"&per-page=200&page={page}"
         d = get(url)
         for w in d["results"]:
             n += 1
             print(f"  [{n}] " + show_work(w))
-        cursor = d["meta"].get("next_cursor")
-        if not d["results"]:
+        if not d["results"] or n >= d["meta"].get("count", 0):
             break
+        page += 1
         time.sleep(1)
     print()
     lm = get("https://api.openalex.org/works/doi:10.1080/17476933.2023.2196417")

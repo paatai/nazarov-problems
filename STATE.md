@@ -21,7 +21,9 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
-- sat-composition (N167): paper drafted (20:34 PT; 13 pp.; nine beyond-list items); paper audits 1 (bc-7249a18d…), 2 (bc-ea3fd745…) running.
+- sat-composition (N167): paper drafted (20:34 PT; 13 pp.); paper audit 1 (21:00 PT): PASS WITH FIXES (all proofs and the nine beyond-list items
+  correct; M1–M3 missing hypotheses in the abstract/§1.3, C1 cite Salehi Sarvestani 2020, C2, P1–P2; LMMN 2023 closed access — hedge stays);
+  audit 2 (bc-ea3fd745…) running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
