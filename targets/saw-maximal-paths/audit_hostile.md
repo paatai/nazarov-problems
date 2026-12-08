@@ -140,8 +140,8 @@ Required fixes (overstatements, not errors in the lemmas):
   number of combs is exactly F_n (1, 1, 2, …, 144). For information: the number of all SAWs with all turns closed (all
   orientations) is 4, 4, 12, 20, 52, 76, 188, 284, 628, 1028, 2156, 3548 for n = 1..12, so combs are far from the only ones.
 - "Consequence" (union bound needs I(μ) > log φ): a heuristic remark about a class of arguments, correctly worded; numerics:
-  for Bern(½), μ = 17/32 is right (Δ = ¼), and log 2 − H(μ) < log φ holds for μ ≤ 0.937 (threshold computed: see S13/S14
-  numerics below), so "for every μ ≤ 0.93" is correct.
+  for Bern(½), μ = 17/32 is right (Δ = ¼), and log 2 − H(μ) < log φ holds exactly for μ < μ* = 0.94537 (root computed with
+  mpmath, `code_hostile/numerics_S12_S14.py`; value at 0.93: 0.4395 < log φ = 0.4812), so "for every μ ≤ 0.93" is correct.
 
 ## E1 — **VALID** (independently re-verified)
 
