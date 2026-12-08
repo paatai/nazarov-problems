@@ -3178,7 +3178,7 @@ problems:
   our_status: 'verified (passed hostile audit and blind reconstruction) — solved: for every c in (0,1), every epsilon > 0 and every delta_0 > 0 there is s_0 > 0 such that |{u <= -c delta}| >= |E|^{c+epsilon} whenever delta >= delta_0 and 0 < |E| <= s_0 (the bound expected by Borichev, Nazarov and Sodin; new as far as we can tell), while the ideal bound kappa(c)|E|^c fails even up to constants, the dependence of s_0 on delta_0 is necessary, and the logarithmically corrected bound kappa(c)|E|^c (log(e/|E|))^{c-1} fails. Moreover the sharp order is determined: for fixed c and delta >= delta_0 the minimal length of {u <= -c delta} is of exact order |E|^c (log(1/|E|))^{-2(1-c)} (lower constant depending on c and delta_0, upper on c and delta)'
   progress: full
   result: solved
-  short_title: Level sets of logarithmic potentials - the |E|^(c+eps) bound holds, the ideal bound fails
+  short_title: Level sets of logarithmic potentials - the sharp order |E|^c (log 1/|E|)^(-2(1-c))
   keywords:
   - logarithmic potentials
   - level sets
@@ -3188,6 +3188,7 @@ problems:
   - counterexample
   openness_file: catalog/openness/E1_uncertainty.md
   target: mini-observations
+  paper: sublevel-logarithmic-potentials
   recorded: 2026-12-08 13:05 PT
   recorded_commit: c4f4405
 - id: N147

@@ -52,7 +52,7 @@ def main():
         pdf = os.path.join(ROOT, "paper", slug, "main.pdf")
         if not os.path.isdir(os.path.join(ROOT, "paper", slug)) or not os.path.exists(pdf):
             continue
-        ids = [p["id"] for p in probs if p.get("target") == slug]
+        ids = [p["id"] for p in probs if slug in (p.get("target"), p.get("paper"))]
         papers.append((slug, bi.paper_title(slug) or slug, pages(pdf), is_final(slug), ids))
     finals = [x for x in papers if x[3]]
 

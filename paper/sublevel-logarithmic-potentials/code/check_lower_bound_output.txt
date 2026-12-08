@@ -1,0 +1,12 @@
+Lemma 3.2 algebra (20000 random (c, delta_0, Lambda in [2,1e6], l)):
+  min (log(R/2) - log l)                        = 0.0253  (must be >= 0)
+  min (theta - (M + c delta_0)/(M + delta_0))   = 6.966e-7  (must be >= 0)
+Lemma 3.1 (K = F_delta(u) = [0,k], I = [0,l], R >= 2l; 2400 evaluations):
+  min (M - (M+delta) theta - u(y))              = 0.06134  (must be >= 0)
+Theorem 1.1(a) on the examples (delta_0 = delta, kappa = kappa_1/16):
+  u_m: min log(|F_cd| / (kappa phi(|F_d|)))      = 5.022  (must be >= 0)
+  u_m: min |F_cd| / phi(|F_d|) observed          = 0.007203
+  polynomial examples: min log(|F_cd| / (kappa phi(|F_d|))) = 5.749  (must be >= 0)
+Theorem 1.1(a) on random admissible discrete potentials (grid of 400001 points, 62 cases):
+  min log(|F_cd| / (kappa phi(|F_d|)))           = 5.529  (must be >= 0)
+  min |F_cd| / phi(|F_d|) observed               = 1.239

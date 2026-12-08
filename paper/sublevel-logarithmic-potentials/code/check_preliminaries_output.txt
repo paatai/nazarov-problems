@@ -1,0 +1,11 @@
+Lemma 2.1 (400 random points off [0,1], distances 1e-6..1e2):
+  max |g - log|J^{-1}(w)||          = 4.56e-26
+  max g / (2 sqrt(dist(z,[0,1])))    = 0.999866  (must be <= 1)
+  max (log|2z-1| - g)                = -8.51e-5  (must be <= 0)
+Lemma 2.2 (random admissible discrete potentials, 30 trials x 200 points):
+  max (u - mu(C) g)                  = -4.59e-5  (must be <= 0 up to the error of max_[0,1] u)
+Lemma 2.3 (60 random intervals and points): max |quadrature - formula| = 1.58e-30
+Lemma 2.4 (pulled-back arcsine measure on K, a union of intervals):
+  1 interval(s): min (U^nu(z) - log(|K|/4)) = -1.18e-30  (must be >= 0 up to rounding);  max |U^nu - log(|K|/4)| on K = 1.18e-30  (equality expected)
+  2 interval(s): min (U^nu(z) - log(|K|/4)) = 0.00821  (must be >= 0 up to rounding)
+  4 interval(s): min (U^nu(z) - log(|K|/4)) = 0.12  (must be >= 0 up to rounding)

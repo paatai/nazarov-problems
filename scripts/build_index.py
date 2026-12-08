@@ -134,8 +134,13 @@ def tracked(path):
                           capture_output=True).returncode == 0
 
 
+def paper_slug(p):
+    """Directory under paper/ for a problem: the optional `paper` field of problems.yaml, else its target."""
+    return p.get("paper") or p.get("target")
+
+
 def paper_info(p):
-    target = p.get("target")
+    target = paper_slug(p)
     if not target or p.get("our_status", "").startswith("No progress"):
         return None
     pdf = os.path.join("paper", target, "main.pdf")
@@ -214,7 +219,7 @@ def results_section(probs):
         if info:
             title, pdf, final = info
             paper = f"[{link_label(title)}]({pdf}) ({'final' if final else 'in preparation'})"
-        elif p.get("target") and os.path.isdir(os.path.join(ROOT, "paper", p["target"])):
+        elif paper_slug(p) and os.path.isdir(os.path.join(ROOT, "paper", paper_slug(p))):
             paper = "in preparation"
         else:
             paper = "—"

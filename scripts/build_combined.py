@@ -38,7 +38,7 @@ def main():
         st, pdf = os.path.join(d, "STATUS.md"), os.path.join(d, "main.pdf")
         if not (os.path.isdir(d) and os.path.exists(st) and os.path.exists(pdf) and "FINAL" in open(st).read()):
             continue
-        ids = sorted(p["id"] for p in probs if p.get("target") == slug)
+        ids = sorted(p["id"] for p in probs if slug in (p.get("target"), p.get("paper")))
         entries.append((ids[0] if ids else "N999", slug, bi.paper_title(slug) or slug, ids, pdf, pages(pdf)))
     entries.sort()
 

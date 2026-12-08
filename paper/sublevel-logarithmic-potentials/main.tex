@@ -1,0 +1,546 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Sublevel sets of logarithmic potentials on an interval: the sharp order},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{question}{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\arccosh}{\operatorname{arccosh}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+
+\begin{document}
+
+\title[Sublevel sets of logarithmic potentials]{Sublevel sets of logarithmic potentials on an interval: the sharp order}
+
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 31A15; Secondary 31A05, 41A17}
+
+\keywords{Logarithmic potential, sublevel set, Remez-type inequality, Bernstein--Walsh inequality, incomplete polynomials}
+
+\begin{abstract}
+Let $u$ be the logarithmic potential of a positive measure of total mass at most one, plus a constant, such that $u\le0$ on $[0,1]$, and let $E\subset[0,1]$ be a set of positive length on which $u\le-\delta$. Borichev, Nazarov and Sodin asked for a lower bound for the length of $\{x\in[0,1]:u(x)\le-c\delta\}$, $0<c<1$; they called $|E|^c$ an ``ideal'' lower bound and expected the bound $|E|^{c+\varepsilon}$ for small $|E|$. We prove that if $\delta\ge\delta_0>0$ and $0<|E|\le e^{-2}$, then this length is at least $\kappa|E|^c(\log(1/|E|))^{-2(1-c)}$ with $\kappa=4^{-c}e^{-2/\delta_0}/32$, and that for every fixed $\delta$ this order is attained: the potentials of the extremal measures of Lorentz's incomplete polynomials, with an atom added at the endpoint $0$, give for all small $s>0$ examples with $|\{u\le-\delta\}|=s$ and $|\{u\le-c\delta\}|\le C(c,\delta)s^c(\log(1/s))^{-2(1-c)}$. Consequently, the bound $|E|^{c+\varepsilon}$ holds for $|E|$ small depending on $c$, $\varepsilon$ and $\delta_0$; the dependence on $\delta_0$ cannot be removed; and no bound $\kappa|E|^c(\log(1/|E|))^{-p}$ with $p<2(1-c)$ holds, in particular not the logarithmically corrected bound $\kappa|E|^c(\log(e/|E|))^{c-1}$. The proof of the lower bound combines the Bernstein--Walsh inequality, a two-constants estimate and a stopping-time argument.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem}
+Borichev, Nazarov and Sodin~\cite{BNS} proved a polynomial spreading lemma \cite[\S2, p.~46]{BNS} and a comparison lemma \cite[\S3, p.~50]{BNS} for the sublevel sets of polynomials on $[-1,1]$; we recall them in \S\ref{sec:intro-discussion} and in Remark~\ref{rem:poly}. In \S6.2 of~\cite{BNS}, ``Potential theory approach'' (p.~57 of the journal version), they write:
+\begin{quote}
+A minute's reflection suggests that there could be a natural generalization of the spreading lemma and comparison lemma for the logarithmic potentials of probability measures.
+
+Let $u$ be a subharmonic function in the complex plane $\C$ with compactly supported Riesz measure $\mu$, $\mu(\C)\le1$, and let $u\big\vert_{[0,1]}\le0$. Let $E\subset[0,1]$ be a subset of positive measure such that $u\big\vert_E\le-\delta$.
+
+\textbf{Problem.} \emph{Given $c$, $0<c<1$, estimate from below the length of the set $\{x\in[0,1]:\,u(x)\le-c\delta\}$.}
+
+An `ideal' lower bound would be $|E|^c$, which is true in the trivial limiting cases $c=0$ and $c=1$. Probably, our polynomial comparison lemma (combined with a suitable atomization of the Riesz measure $\mu$) yields an `asymptotic' lower bound $|E|^{c+\epsilon}$. However, it seems more natural to treat this problem by means of potential theory.
+\end{quote}
+The arXiv version of~\cite{BNS} has ``A minute reflection'' in the first sentence. Here and below $|A|$ denotes the Lebesgue measure of a set $A\subset\R$. Since $E\subset\{u\le-\delta\}\subset\{u\le-c\delta\}$, the length in question is at least $|E|$.
+
+\subsection{Setting and earlier results}
+The Riesz measure of a subharmonic function $u$ on $\C$ is $(2\pi)^{-1}\Delta u$, so that $\log|z-a|$ has Riesz measure $\delta_a$. For a positive Borel measure $\mu$ on $\C$ with compact support we write
+\[
+U^\mu(z)=\int\log|z-\zeta|\dd\mu(\zeta)\qquad(z\in\C).
+\]
+By the Riesz decomposition theorem, a subharmonic function on $\C$ with compactly supported Riesz measure $\mu$ is the sum of $U^\mu$ and a harmonic function on $\C$. If an arbitrary harmonic summand is allowed, then only the trivial bound survives, up to a factor $2$ (an example is given in \cite[\S2]{MO}). Following the first sentence of the quotation, we call a function $u$ \emph{admissible} if
+\[
+u=U^\mu+C,
+\]
+where $\mu$ is a positive Borel measure on $\C$ with compact support and $\mu(\C)\le1$, $C\in\R$, and $u(x)\le0$ for every $x\in[0,1]$. Admissible functions satisfy the hypotheses of the second paragraph of the quotation. All our examples are potentials of probability measures plus constants, so they are admissible under either reading of the problem.
+
+For an admissible $u$ and $t>0$ let
+\[
+F_t(u)=\{x\in[0,1]:u(x)\le-t\},
+\]
+a Borel set, since $u$ is upper semicontinuous. Given $\delta>0$, the set $E$ of the Problem is a measurable set with $u\le-\delta$ on $E$, that is, $E\subset F_\delta(u)$, and the Problem asks for a lower bound for $|F_{c\delta}(u)|$. Our lower bounds hold for every such $E$, and our examples use $E=F_\delta(u)$.
+
+In the companion paper~\cite[\S2]{MO} we showed that the ideal bound fails already for $u(x)=\frac12\log(4x(1-x))$ \cite[Proposition~2.1]{MO}, and that it fails even after multiplication by any constant $\kappa(c)>0$ \cite[Theorem~2.2]{MO}; along the examples of \cite[Theorem~2.2]{MO} the loss is at least of order $(\log(1/|E|))^{1-c}$ \cite[Corollary~2.3]{MO}. The expected bound $|E|^{c+\eps}$ was left open there, and a logarithmically corrected bound of the form $\kappa(c)|E|^c(\log(e/|E|))^{c-1}$ was not investigated.
+
+\subsection{Results}
+Our main result determines the order of the minimal length of $F_{c\delta}(u)$ for every fixed $c$ and $\delta$.
+
+\begin{theorem}\label{thm:main}
+Let $c\in(0,1)$.
+\begin{enumerate}
+\item[(a)] Let $\delta_0>0$ and $\kappa=4^{-c}e^{-2/\delta_0}/32$. If $u$ is admissible, $\delta\ge\delta_0$, and $E\subset[0,1]$ is a measurable set such that $u\le-\delta$ on $E$ and $0<|E|\le e^{-2}$, then
+\[
+|F_{c\delta}(u)|\ \ge\ \kappa\,|E|^c\Big(\log\frac1{|E|}\Big)^{-2(1-c)}.
+\]
+\item[(b)] Let $\delta>0$. For every $s\in(0,\frac4{27}e^{-2\delta}]$ there is an admissible $u$, the logarithmic potential of a probability measure on $[0,1]$ plus a constant, such that $F_\delta(u)=[0,s]$ and
+\[
+|F_{c\delta}(u)|\ \le\ \Big(\frac{e^4}4\Big)^c(\delta+3)^{2(1-c)}\,s^c\Big(\log\frac1s\Big)^{-2(1-c)}.
+\]
+Moreover, $u$ can be chosen so that, in addition,
+\[
+|F_{c\delta}(u)|=\big(1+o(1)\big)\Big(\frac{2\delta}e\Big)^{2(1-c)}s^c\Big(\log\frac1s\Big)^{-2(1-c)}\qquad(s\to0).
+\]
+\end{enumerate}
+\end{theorem}
+
+For fixed $c$ and $\delta$ let $\Phi_{c,\delta}(s)$ be the infimum of $|F_{c\delta}(u)|$ over all admissible $u$ with $|F_\delta(u)|=s$. Part~(a) with $\delta_0=\delta$ and $E=F_\delta(u)$, together with part~(b), gives
+\[
+\frac{e^{-2/\delta}}{32\cdot4^c}\ \le\ \frac{\Phi_{c,\delta}(s)}{s^c(\log(1/s))^{-2(1-c)}}\ \le\ \Big(\frac{e^4}4\Big)^c(\delta+3)^{2(1-c)}
+\qquad\text{for }0<s\le\min\Big\{e^{-2},\frac4{27}e^{-2\delta}\Big\},
+\]
+so $\Phi_{c,\delta}(s)$ is of the exact order $s^c(\log(1/s))^{-2(1-c)}$ as $s\to0$. The lower bound in~(a) is uniform in $\delta\ge\delta_0$, while the constant in~(b) depends on $\delta$; we do not know the optimal constants (Section~\ref{sec:questions}).
+
+\begin{corollary}[the `asymptotic' bound of~\cite{BNS}]\label{cor:eps}
+Let $c\in(0,1)$, $\eps>0$ and $\delta_0>0$, let $\kappa$ be as in Theorem~\ref{thm:main}(a), and put $s_0=\min\{e^{-2},(e^2\eps^2\kappa/16)^{2/\eps}\}$. If $u$ is admissible, $\delta\ge\delta_0$, and $E\subset[0,1]$ is a measurable set such that $u\le-\delta$ on $E$ and $0<|E|\le s_0$, then $|F_{c\delta}(u)|\ge|E|^{c+\eps}$.
+\end{corollary}
+
+\begin{corollary}[the power of the logarithm is optimal]\label{cor:log}
+Let $c\in(0,1)$, $\delta>0$, $p<2(1-c)$ and $\kappa'>0$. There are admissible $u$ with $|F_\delta(u)|>0$ arbitrarily small and
+\[
+|F_{c\delta}(u)|<\kappa'\,|F_\delta(u)|^c\Big(\log\frac1{|F_\delta(u)|}\Big)^{-p}.
+\]
+In particular, for no $\kappa'>0$ does the bound $|F_{c\delta}(u)|\ge\kappa'|E|^c(\log(e/|E|))^{c-1}$ hold for all admissible $u$ and all measurable $E\subset F_\delta(u)$ of sufficiently small positive measure.
+\end{corollary}
+
+For $p=0$ and $\delta>(\log2)/c$, Corollary~\ref{cor:log} is contained in \cite[Theorem~2.2]{MO}. The next result concerns the role of $\delta_0$.
+
+\begin{theorem}[dependence on $\delta_0$]\label{thm:delta0}
+Let $c\in(0,1)$.
+\begin{enumerate}
+\item[(a)] For every $a\in(0,\frac12)$ there are an admissible $u$ of the form $u=n^{-1}\log|P|$, with $P$ a polynomial of degree $n$, and a number $\delta>0$ such that $F_\delta(u)=[0,a]$ and $|F_{c\delta}(u)|\le2a$. Consequently, if $\psi:(0,1]\to(0,\infty)$ satisfies $\psi(s)/s\to\infty$ as $s\to0$, then for every $s'>0$ there are an admissible $u$ and a number $\delta>0$ such that $0<|F_\delta(u)|\le s'$ and $|F_{c\delta}(u)|<\psi(|F_\delta(u)|)$. In particular, the constant $\kappa$ in Theorem~\ref{thm:main}(a) and, if $\eps<1-c$, the threshold $s_0$ in Corollary~\ref{cor:eps} cannot be chosen independently of $\delta_0$.
+\item[(b)] Let $\delta_0>0$, and suppose that $\kappa'>0$ and $s'>0$ are such that $|F_{c\delta}(u)|\ge\kappa'|E|^c(\log(1/|E|))^{-2(1-c)}$ for every admissible $u$, every $\delta\ge\delta_0$ and every measurable $E\subset[0,1]$ with $u\le-\delta$ on $E$ and $0<|E|\le s'$. Then $\kappa'\le(2\delta_0/e)^{2(1-c)}$.
+\end{enumerate}
+\end{theorem}
+
+Thus the best constant in Theorem~\ref{thm:main}(a) is $O(\delta_0^{2(1-c)})$ as $\delta_0\to0$, and the constant $4^{-c}e^{-2/\delta_0}/32$ obtained here is much smaller. A second argument, which we only sketch (Remark~\ref{rem:second}), gives a constant of order $\delta_0^{2(1-c)}$, at the price of a smaller threshold for $|E|$.
+
+\subsection{Discussion}\label{sec:intro-discussion}
+\emph{Relation to the polynomial lemmas.} Let $P$ be a polynomial of degree at most $n$ with $\|P\|_{[-1,1]}\le1$. The spreading lemma of~\cite{BNS} says that if $|P|\le e^{-\delta n}$ on a measurable set $E\subset[-1,1]$ whose measure is small in terms of $\delta_0\le\delta$, $\eps$ and a lower bound for $c$, then $|P|\le e^{-c\delta n}$ on every interval $I\supset E$ with $|I|\le|E|^{1/(2-c)+\eps}$ \cite[p.~46]{BNS}; they note that for intervals $E$ this condition can be improved to $|I|\le|E|^{c+\eps}$. The authors call the `ideal statement', namely $\|P\|_I\le\|P\|_E^c\|P\|_{[-1,1]}^{1-c}$ for intervals $E\subset I\subset[-1,1]$ with $|I|\le|E|^c2^{1-c}$, ``too good to be true'' \cite[p.~47]{BNS}. Applied to $u(x)=n^{-1}\log|P(2x-1)|$, our spreading lemma for potentials (Lemma~\ref{lem:spread}) gives $|P|\le e^{-c\delta n}$ on $I$ for every measurable $E$ with $|E|\le2e^{-2}$, provided that $|I|<2^{1-c}\kappa_1|E|^c(\log(2/|E|))^{-2(1-c)}$, where $\kappa_1=\kappa_1(c,\delta_0)$ (Remark~\ref{rem:poly}). By Theorem~\ref{thm:main}(b), the logarithmic factor cannot be removed for potentials, even when $E$ is an interval.
+
+\emph{Method.} The proof of Theorem~\ref{thm:main}(a) (Section~\ref{sec:lower}) combines three classical ingredients: the Bernstein--Walsh inequality $u\le g\le2\sqrt{\dist(\cdot,[0,1])}$ for admissible $u$, where $g$ is the Green function of $\C\setminus[0,1]$ with pole at infinity; a two-constants estimate on discs of radius $R$ centred at the points of an interval $I$ that contains a compact set $K$ with $u\le-\delta$ on $K$, in which $u$ is compared with the potential of a probability measure on $K$ whose potential is at least $\log(|K|/4)$ everywhere (a form of the classical inequality $\operatorname{cap}(K)\ge|K|/4$); and an $8$-adic stopping time. The radius $R=(\log(1/|K|))^{-2}$ makes the error $2\sqrt R$ of the Bernstein--Walsh bound harmless, and it is responsible for the factor $(\log(1/|E|))^{-2(1-c)}$.
+
+\emph{The examples.} The examples in Theorem~\ref{thm:main}(b) are $u_m=U^{\mu_m}+C_m$ with $\mu_m=m\delta_0+\nu_m$, where $\nu_m/(1-m)$ is the extremal measure of Lorentz's incomplete polynomials of type $m$, supported on $[m^2,1]$ (Remark~\ref{rem:incomplete}). One has $u_m=0$ on $[m^2,1]$, and near $0$ the function $u_m$ is essentially the potential of the atom $m\delta_0$ (Remark~\ref{rem:mechanism}); the choice $m\approx\delta/\log(1/|E|)$ gives the upper bound.
+
+\emph{Credits.} The Problem is due to Borichev, Nazarov and Sodin~\cite{BNS}, who expected the bound $|E|^{c+\eps}$ and indicated a route to it through their comparison lemma; Corollary~\ref{cor:eps} proves this bound, and the route is outlined in Remark~\ref{rem:route}. The measures used in Theorem~\ref{thm:main}(b) are classical (Remark~\ref{rem:incomplete}). As far as we can tell, Theorem~\ref{thm:main}, Corollaries~\ref{cor:eps} and~\ref{cor:log} and Theorem~\ref{thm:delta0} are new, and so is the use of these measures for the Problem; the method of proof of Theorem~\ref{thm:main}(a) is classical, and Theorem~\ref{thm:delta0}(a) is elementary.
+
+\emph{Related work.} Remez-type inequalities for logarithmic potentials were proved by Erd\'elyi, Li and Saff~\cite{ELS}; for instance, \cite[Theorem~2.1]{ELS} gives the sharp upper bound for $\max_{[-1,1]}(U^\mu+C)$, $\mu$ a probability measure, when $U^\mu+C\le0$ on a subset of $[-1,1]$ of measure at least $2-s$. Brudnyi~\cite{Br} proved local inequalities for plurisubharmonic functions that estimate their supremum over a ball by their supremum over a measurable subset of the ball. For a Remez-type inequality in terms of capacity see~\cite{An1}, and for a survey of polynomial inequalities obtained by potential theory see~\cite{An2}. Neither~\cite{ELS} nor~\cite{Br} contains a two-level comparison of the type of the Problem, and apart from~\cite{MO} we are not aware of other work on the Problem.
+
+\emph{Scope.} We do not determine the optimal constants in Theorem~\ref{thm:main}; we do not decide whether a lower bound uniform in all $\delta>0$, such as $\kappa(c)|E|^c\min\{1,\delta/\log(1/|E|)\}^{2(1-c)}$, holds; we do not decide whether polynomials attain the order of Theorem~\ref{thm:main}(b); and we do not consider the version of the Problem for the disc suggested in~\cite[p.~58]{BNS}. See Section~\ref{sec:questions}.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects the Green function of $\C\setminus[0,1]$, the Bernstein--Walsh inequality, the arcsine distribution and a measure on a compact subset of $\R$ with a lower bound for its potential. Section~\ref{sec:lower} proves Theorem~\ref{thm:main}(a) and Corollary~\ref{cor:eps}. Section~\ref{sec:examples} constructs the examples and proves Theorem~\ref{thm:main}(b), Corollary~\ref{cor:log} and Theorem~\ref{thm:delta0}(b). Section~\ref{sec:delta0} proves Theorem~\ref{thm:delta0}(a). Section~\ref{sec:remarks} contains remarks on a second proof, on the route suggested in~\cite{BNS}, and on polynomials. Section~\ref{sec:questions} lists open questions.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, measures are positive Borel measures with compact support. We use two standard facts.
+\begin{enumerate}
+\item[(P1)] $U^\mu$ is subharmonic on $\C$ and harmonic on $\C\setminus\supp\mu$ \cite[Theorem~3.1.2]{Ra}.
+\item[(P2)] (Maximum principle.) Let $G\subset\C$ be a bounded open set, and let $s$ be subharmonic on $G$. If $\limsup_{G\ni z\to\zeta}s(z)\le0$ for every $\zeta\in\partial G$, then $s\le0$ on $G$ (apply \cite[Theorem~2.3.1]{Ra} to each component of $G$).
+\end{enumerate}
+
+\begin{lemma}[Green function]\label{lem:green}
+For $z\in\C$ put $w=2z-1$ and
+\[
+g(z)=\arccosh\frac{|w-1|+|w+1|}2 .
+\]
+Then $g$ is continuous and nonnegative on $\C$, $g=0$ exactly on $[0,1]$, $g$ is harmonic on $\C\setminus[0,1]$, and
+\[
+g(z)\ge\log|2z-1|,\qquad g(z)\le2\sqrt{\dist(z,[0,1])}\qquad(z\in\C).
+\]
+\end{lemma}
+
+\begin{proof}
+By the triangle inequality $|w-1|+|w+1|\ge2$, with equality exactly for $w\in[-1,1]$; so $g$ is well defined, continuous and nonnegative, and $g=0$ exactly on $[0,1]$. The map $J(v)=(v+v^{-1})/2$ is a conformal bijection of $\{|v|>1\}$ onto $\C\setminus[-1,1]$. If $w=J(v)$ with $|v|=r>1$, then $w\mp1=(v\mp1)^2/(2v)$, hence
+\[
+|w-1|+|w+1|=\frac{|v-1|^2+|v+1|^2}{2r}=r+\frac1r ,
+\]
+and therefore $g(z)=\log|J^{-1}(2z-1)|$ for $z\notin[0,1]$. This is the logarithm of the modulus of a nonvanishing holomorphic function, hence harmonic. Moreover $|w|\le(r+r^{-1})/2\le r$, so $g(z)\ge\log|w|$; for $z\in[0,1]$ this inequality is trivial. Finally, let $p\in[0,1]$ be a point nearest to $z$, $d=|z-p|$ and $w_p=2p-1\in[-1,1]$. Then $|w-1|+|w+1|\le|w_p-1|+|w_p+1|+2|w-w_p|=2+4d$, so $g(z)\le\arccosh(1+2d)\le2\sqrt d$, since $\cosh(2\sqrt d)\ge1+2d$.
+\end{proof}
+
+\begin{lemma}[Bernstein--Walsh inequality]\label{lem:BW}
+If $u=U^\mu+C$ is admissible, then $u\le\mu(\C)\,g\le g$ on $\C$; in particular, $u(z)\le2\sqrt{\dist(z,[0,1])}$ for every $z\in\C$.
+\end{lemma}
+
+\begin{proof}
+On $[0,1]$ the claim is $u\le0$. Put $m_0=\mu(\C)\le1$, choose $r_0>0$ with $\supp\mu\subset\{|\zeta|\le r_0\}$, and let $\eta>0$. For $r>r_0+1$ let $G_r=\{|z|<r\}\setminus[0,1]$ and $s=u-(m_0+\eta)g$, which is subharmonic on $G_r$ by (P1) and Lemma~\ref{lem:green}. If $\zeta\in[0,1]$, then $\limsup_{z\to\zeta}s(z)\le\limsup_{z\to\zeta}u(z)\le u(\zeta)\le0$, because $u$ is upper semicontinuous and $g\ge0$. If $|\zeta|=r$, then $u(\zeta)\le m_0\log(r+r_0)+C$ and $g(\zeta)\ge\log(2r-1)$, so
+\[
+\limsup_{z\to\zeta}s(z)\le s(\zeta)\le m_0\log(r+r_0)+C-(m_0+\eta)\log(2r-1),
+\]
+which is negative for all large $r$. By (P2), $s\le0$ on $G_r$ for all large $r$, that is, $u\le(m_0+\eta)g$ on $\C\setminus[0,1]$. Let $\eta\to0$ and use Lemma~\ref{lem:green}.
+\end{proof}
+
+\begin{lemma}[arcsine distribution]\label{lem:arcsine}
+For $\alpha<\beta$ let $\lambda_{[\alpha,\beta]}$ be the probability measure on $[\alpha,\beta]$ with density $1/(\pi\sqrt{(x-\alpha)(\beta-x)})$. Then for every $y\in\R$
+\[
+U^{\lambda_{[\alpha,\beta]}}(y)=\log\frac{\beta-\alpha}4+\arccosh\max\Big\{1,\frac{|2y-\alpha-\beta|}{\beta-\alpha}\Big\}.
+\]
+In particular, $U^{\lambda_{[\alpha,\beta]}}=\log((\beta-\alpha)/4)$ on $[\alpha,\beta]$.
+\end{lemma}
+
+This is classical: $\lambda_{[\alpha,\beta]}$ is the equilibrium measure of $[\alpha,\beta]$, whose capacity is $(\beta-\alpha)/4$ (cf.~\cite[Corollary~5.2.4]{Ra}). We include the short proof.
+
+\begin{proof}
+The affine map $t\mapsto((\beta-\alpha)t+\alpha+\beta)/2$ carries $\lambda_{[-1,1]}$ to $\lambda_{[\alpha,\beta]}$ and multiplies distances by $(\beta-\alpha)/2$, so it suffices to show $U^{\lambda_{[-1,1]}}(y)=-\log2+\arccosh\max\{1,|y|\}$. The measure $\lambda_{[-1,1]}$ is the image of $d\phi/(2\pi)$ on $[0,2\pi]$ under $\phi\mapsto\cos\phi$. Choose $a\in\C$ with $(a+a^{-1})/2=y$, namely $a=(\operatorname{sgn}y)\,e^{\arccosh|y|}$ if $|y|\ge1$, and $a=e^{i\psi}$ with $\cos\psi=y$ if $|y|<1$; in both cases $|a|=e^{\arccosh\max\{1,|y|\}}\ge1$ and $|a^{-1}|=|a|^{-1}$. Since $(e^{i\phi}-a)(e^{i\phi}-a^{-1})=e^{i\phi}(2\cos\phi-2y)$,
+\[
+\log|y-\cos\phi|=-\log2+\log|e^{i\phi}-a|+\log|e^{i\phi}-a^{-1}| .
+\]
+By Jensen's formula, $\frac1{2\pi}\int_0^{2\pi}\log|e^{i\phi}-b|\dd\phi=\log\max\{1,|b|\}$ for every $b\in\C$. Integrating, we get $U^{\lambda_{[-1,1]}}(y)=-\log2+\log|a|$.
+\end{proof}
+
+\begin{lemma}[a measure on a compact set]\label{lem:measure}
+Let $K\subset\R$ be a compact set with $k=|K|>0$. There is a Borel probability measure $\nu$ on $K$ such that $U^\nu(z)\ge\log(k/4)$ for every $z\in\C$.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma(x)=|K\cap(-\infty,x]|$ for $x\in\R$. Then $\sigma$ is nondecreasing, $0\le\sigma(y)-\sigma(x)\le y-x$ for $x\le y$, $\sigma=0$ on $(-\infty,\min K]$ and $\sigma=k$ on $[\max K,\infty)$. For $t\in(0,k]$ let $\tau(t)=\min\{x\in\R:\sigma(x)\ge t\}$, and let $\tau(0)=\min K$. The function $\tau$ is nondecreasing, hence Borel. Let $t\in(0,k]$. If $\sigma(\tau(t))>t$, then $\sigma>t$ on a left neighbourhood of $\tau(t)$, which contradicts minimality; hence $\sigma(\tau(t))=t$. For every $h>0$ we have $\sigma(\tau(t)-h)<t=\sigma(\tau(t))$, so $K\cap(\tau(t)-h,\tau(t)]$ has positive measure and is nonempty; since $K$ is closed, $\tau(t)\in K$. Thus $\tau$ maps $[0,k]$ into $K$ and $\sigma(\tau(t))=t$ for all $t\in[0,k]$. Let $\nu$ be the image of $\lambda_{[0,k]}$ under $\tau$. For $z\in\C$ and $t\in[0,k]$, with $x=\operatorname{Re}z$,
+\[
+|z-\tau(t)|\ge|x-\tau(t)|\ge|\sigma(x)-\sigma(\tau(t))|=|\sigma(x)-t| .
+\]
+Since $\sigma(x)\in[0,k]$, Lemma~\ref{lem:arcsine} gives
+\[
+U^\nu(z)=\int\log|z-\tau(t)|\dd\lambda_{[0,k]}(t)\ge\int\log|\sigma(x)-t|\dd\lambda_{[0,k]}(t)=U^{\lambda_{[0,k]}}(\sigma(x))=\log\frac k4 .\qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:capacity}
+Lemma~\ref{lem:measure} is a form of the classical inequality $\operatorname{cap}(K)\ge|K|/4$ for compact sets $K\subset\R$ \cite[Theorem~5.3.2(c)]{Ra}: by Frostman's theorem \cite[Theorem~3.3.4]{Ra}, the equilibrium measure $\nu_K$ of $K$ satisfies $U^{\nu_K}\ge\log\operatorname{cap}(K)\ge\log(|K|/4)$ on $\C$. The proof above avoids both results.
+\end{remark}
+
+\section{The lower bound}\label{sec:lower}
+
+\begin{lemma}[two-constants estimate]\label{lem:twoconst}
+Let $u$ be admissible and $\delta>0$. Let $K\subset[0,1]$ be a compact set with $k=|K|>0$ and $u\le-\delta$ on $K$, let $I\subset[0,1]$ be an interval of length $\ell$ with $K\subset I$, let $R\ge2\ell$, and put $M=2\sqrt R$. Then
+\[
+u(y)\le M-(M+\delta)\,\theta\quad(y\in I),\qquad\text{where}\quad\theta=\frac{\log((R-\ell)/\ell)}{\log(4(R-\ell)/k)}\in[0,1].
+\]
+\end{lemma}
+
+\begin{proof}
+Since $k\le\ell\le R-\ell$, the numerator of $\theta$ is nonnegative and the denominator is positive, and $\theta\le1$ because $k\le4\ell$. If $y\in K$, then $u(y)\le-\delta\le M-(M+\delta)\theta$. Let $y\in I\setminus K$, let $\nu$ be the measure of Lemma~\ref{lem:measure} for $K$, and put
+\[
+h(z)=\frac{\log(R-\ell)-U^\nu(z)}{\log(4(R-\ell)/k)},\qquad\Phi(z)=M-(M+\delta)h(z)\qquad(z\in\C).
+\]
+By (P1), $h$ and $\Phi$ are harmonic on $\C\setminus K$; by Lemma~\ref{lem:measure}, $h\le1$, so $\Phi\ge-\delta$ on $\C$. Let $D=\{z:|z-y|<R\}$ and $G=D\setminus K$, a bounded open set containing $y$ with $\partial G\subset\partial D\cup K$. If $|\zeta-y|=R$, then $|\zeta-t|\ge R-\ell$ for every $t\in K$ (as $|t-y|\le\ell$), so $U^\nu(\zeta)\ge\log(R-\ell)$, $h(\zeta)\le0$ and $\Phi(\zeta)\ge M$; moreover $\dist(\zeta,[0,1])\le|\zeta-y|=R$, so $u(\zeta)\le M$ by Lemma~\ref{lem:BW}. The function $s=u-\Phi$ is subharmonic on $G$. If $|\zeta-y|=R$, then $\zeta\notin K$, $\Phi$ is continuous at $\zeta$, and $\limsup_{z\to\zeta}s(z)\le u(\zeta)-\Phi(\zeta)\le0$. If $\zeta\in K$, then $\limsup_{z\to\zeta}s(z)\le\limsup_{z\to\zeta}u(z)+\delta\le u(\zeta)+\delta\le0$. By (P2), $s\le0$ on $G$; in particular $u(y)\le\Phi(y)$. Finally, $|y-t|\le\ell$ for $t\in K$, so $U^\nu(y)\le\log\ell$ and $h(y)\ge\theta$. Hence $u(y)\le M-(M+\delta)\theta$.
+\end{proof}
+
+\begin{lemma}[spreading lemma for potentials]\label{lem:spread}
+Let $c\in(0,1)$, $\delta_0>0$ and $\kappa_1=4^{-c}e^{-2/\delta_0}/2$. Let $u$ be admissible, let $\delta\ge\delta_0$, and let $K\subset[0,1]$ be a compact set with $u\le-\delta$ on $K$ and $0<k=|K|\le e^{-2}$; put $\Lambda=\log(1/k)$. If $I\subset[0,1]$ is an interval containing $K$ with
+\[
+|I|\le\kappa_1k^c\Lambda^{-2(1-c)},
+\]
+then $u\le-c\delta$ on $I$.
+\end{lemma}
+
+\begin{proof}
+Let $\ell=|I|$, $R=\Lambda^{-2}$ and $M=2\sqrt R=2/\Lambda$. Since $\Lambda\ge2$, we have $R\le\frac14$. The function $t\mapsto t\log^2(1/t)$ is increasing on $(0,e^{-2}]$, so $k\Lambda^2\le4e^{-2}<1$, and hence $\ell\le\kappa_1\Lambda^{-2}(k\Lambda^2)^c\le\kappa_1R\le R/2$. Thus Lemma~\ref{lem:twoconst} applies, and it suffices to show that $M-(M+\delta)\theta\le-c\delta$, that is, $\theta\ge(M+c\delta)/(M+\delta)$. As
+\[
+\frac{M+c\delta}{M+\delta}=c+\frac{(1-c)M}{M+\delta}\le c+\frac M{\delta_0}=c+\frac2{\Lambda\delta_0},
+\]
+it suffices to prove
+\begin{equation}\label{eq:spread}
+\log\frac{R-\ell}\ell\ \ge\ \Big(c+\frac2{\Lambda\delta_0}\Big)\log\frac{4(R-\ell)}k .
+\end{equation}
+Since $\log(4(R-\ell)/k)\le\log(4R)+\Lambda$ and $\log(4R)\le0$, the right-hand side of~\eqref{eq:spread} is at most $c\log(4R)+c\Lambda+2/\delta_0$. Since $R-\ell\ge R/2$, the left-hand side is at least $\log(R/2)+\log(1/\ell)$. Hence~\eqref{eq:spread} follows from
+\[
+\log\frac1\ell\ \ge\ c\Lambda+\frac2{\delta_0}+c\log4+\log2+(1-c)\log\frac1R=c\Lambda+2(1-c)\log\Lambda+\log\frac1{\kappa_1},
+\]
+which is the hypothesis $\ell\le\kappa_1k^c\Lambda^{-2(1-c)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+Let $\kappa_1$ be as in Lemma~\ref{lem:spread}, so that $\kappa=\kappa_1/16$, and let $\varphi(t)=t^c(\log(1/t))^{-2(1-c)}$ for $0<t\le e^{-2}$. Then $\varphi$ is continuous and increasing, and $\varphi(t)/t=(t\log^2(1/t))^{-(1-c)}$ is nonincreasing and tends to $\infty$ as $t\to0$, because $t\log^2(1/t)$ is increasing on $(0,e^{-2}]$ and tends to $0$. Consequently $\varphi$ is subadditive: if $a,b>0$ and $a+b\le e^{-2}$, then $\varphi(a)+\varphi(b)\ge(a+b)\varphi(a+b)/(a+b)=\varphi(a+b)$. By induction and continuity, $\sum_i\varphi(t_i)\ge\varphi(\sum_it_i)$ for every finite or countable family of numbers $t_i>0$ with $\sum_it_i\le e^{-2}$.
+
+Let $u$, $\delta$ and $E$ be as in the theorem, and $s=|E|$. For $n\ge0$ the $8$-adic intervals of generation $n$ are the intervals $[j8^{-n},(j+1)8^{-n}]$, $0\le j<8^n$; for $n\ge1$, the parent of such an interval is the $8$-adic interval of generation $n-1$ containing it. Call an $8$-adic interval $I$ \emph{good} if $|E\cap I|>0$ and $|I|\le\frac{\kappa_1}2\varphi(|E\cap I|)$. Since $\kappa_1<1$ and $\varphi\le1$, the interval $[0,1]$ is not good. Let $\cG$ be the family of maximal good intervals; every good interval is contained in a member of $\cG$, and distinct members of $\cG$ have disjoint interiors.
+
+(i) Let $x\in E$ be a density point of $E$ that is not an endpoint of an $8$-adic interval; almost every point of $E$ is such a point. Let $I_n$ be the $8$-adic interval of generation $n$ containing $x$ and $t_n=|E\cap I_n|$. For large $n$ we have $t_n\ge|I_n|/2$ and $\varphi(t_n)/t_n\ge4/\kappa_1$, hence $\frac{\kappa_1}2\varphi(t_n)\ge2t_n\ge|I_n|$, so $I_n$ is good. Thus almost every point of $E$ lies in a member of $\cG$, and $\sum_{I\in\cG}|E\cap I|=s$.
+
+(ii) If $I\in\cG$, then $I\ne[0,1]$, and its parent $I^*$ is not good, while $|E\cap I^*|\ge|E\cap I|>0$. Hence $8|I|=|I^*|>\frac{\kappa_1}2\varphi(|E\cap I^*|)\ge\frac{\kappa_1}2\varphi(|E\cap I|)$, that is, $|I|>\kappa\varphi(|E\cap I|)$.
+
+(iii) Let $I\in\cG$ and $t=|E\cap I|$. By inner regularity and continuity of $\varphi$ there is a compact set $K\subset E\cap I$ with $k=|K|>0$ and $\varphi(k)\ge\varphi(t)/2$. Then $u\le-\delta$ on $K$, $k\le e^{-2}$, and $|I|\le\frac{\kappa_1}2\varphi(t)\le\kappa_1\varphi(k)$. By Lemma~\ref{lem:spread}, $u\le-c\delta$ on $I$, that is, $I\subset F_{c\delta}(u)$.
+
+By (iii), (ii), subadditivity and (i),
+\[
+|F_{c\delta}(u)|\ge\sum_{I\in\cG}|I|\ge\kappa\sum_{I\in\cG}\varphi(|E\cap I|)\ge\kappa\,\varphi(s).\qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:delta0}
+The hypothesis $\delta\ge\delta_0$ enters only through the inequality $M/\delta\le2/(\Lambda\delta_0)$ in the proof of Lemma~\ref{lem:spread}: on the circle of radius $R=\Lambda^{-2}$ the Bernstein--Walsh bound $M=2\sqrt R$ has to be small compared with $\delta$. By Theorem~\ref{thm:delta0}(a), some dependence on $\delta_0$ is unavoidable. We have not tried to optimize the constant; the choice $R=\Lambda^{-2}$ keeps the threshold $|E|\le e^{-2}$ independent of $\delta_0$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:eps}]
+Let $0<s=|E|\le s_0$ and $y=\log(1/s)\ge2$. By Theorem~\ref{thm:main}(a) it suffices to show that $\kappa s^cy^{-2(1-c)}\ge s^{c+\eps}$, that is, $y^{2(1-c)}e^{-\eps y}\le\kappa$. Since $y\ge1$, we have $y^{2(1-c)}\le y^2$, and $y^2e^{-\eps y/2}\le\max_{v>0}v^2e^{-\eps v/2}=(4/(e\eps))^2$. Hence
+\[
+y^{2(1-c)}e^{-\eps y}\le\Big(\frac4{e\eps}\Big)^2s^{\eps/2}\le\Big(\frac4{e\eps}\Big)^2s_0^{\eps/2}\le\kappa .\qedhere
+\]
+\end{proof}
+
+\section{The examples}\label{sec:examples}
+
+Throughout this section $m\in(0,\frac12]$ and $R=(1+m)/(1-m)\in(1,3]$, so that $m=(R-1)/(R+1)$. We use the identities
+\begin{equation}\label{eq:identities}
+1-m^2=\frac{4R}{(R+1)^2},\qquad\frac{m^2}{1-m^2}=\frac{(R-1)^2}{4R},\qquad\frac{1+m^2}{1-m^2}=\frac{R^2+1}{2R},\qquad m(R^2-1)=(R-1)^2 .
+\end{equation}
+
+\subsection{The measures and their potentials}
+Let $\tilde\lambda_m$ be the image of $\lambda_{[1,m^{-2}]}$ under $s\mapsto1/s$, a probability measure on $[m^2,1]$, and put
+\[
+\nu_m=\lambda_{[m^2,1]}-m\tilde\lambda_m,\qquad\mu_m=m\delta_0+\nu_m,\qquad C_m=\log\frac4{1-m^2}-m\log R,\qquad u_m=U^{\mu_m}+C_m .
+\]
+
+\begin{lemma}\label{lem:family}
+\begin{enumerate}
+\item[(a)] The measure $\nu_m$ has the density $\sqrt{x-m^2}/(\pi x\sqrt{1-x})$ on $(m^2,1)$; in particular $\nu_m\ge0$, $\nu_m(\C)=1-m$, and $\mu_m$ is a probability measure on $[0,1]$.
+\item[(b)] $u_m=0$ on $[m^2,1]$, $u_m(0)=-\infty$, and for $0<x<m^2$
+\begin{equation}\label{eq:um}
+u_m(x)=\arccosh\frac{1+m^2-2x}{1-m^2}-m\arccosh\frac{2m^2/x-1-m^2}{1-m^2}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The density of $\lambda_{[1,m^{-2}]}$ is $1/(\pi\sqrt{(s-1)(m^{-2}-s)})$. Substituting $s=1/x$, $ds=dx/x^2$, we find that $\tilde\lambda_m$ has the density
+\[
+\frac1{\pi x^2\sqrt{(1/x-1)(m^{-2}-1/x)}}=\frac m{\pi x\sqrt{(1-x)(x-m^2)}}\qquad(m^2<x<1).
+\]
+Subtracting $m$ times this from the density of $\lambda_{[m^2,1]}$ gives
+\[
+\frac1{\pi\sqrt{(x-m^2)(1-x)}}\Big(1-\frac{m^2}x\Big)=\frac{\sqrt{x-m^2}}{\pi x\sqrt{1-x}}\qquad(m^2<x<1).
+\]
+The total mass of $\nu_m$ is $1-m$.
+
+(b) For $z\ne0$ and $s\ge1$ we have $\log|z-1/s|=\log|z|+\log|s-1/z|-\log s$. Integrating against $\lambda_{[1,m^{-2}]}$ gives $U^{\tilde\lambda_m}(z)=\log|z|+U^{\lambda_{[1,m^{-2}]}}(1/z)-c_2$, where, by Lemma~\ref{lem:arcsine},
+\[
+c_2=\int\log s\dd\lambda_{[1,m^{-2}]}(s)=U^{\lambda_{[1,m^{-2}]}}(0)=\log\frac{1-m^2}{4m^2}+\arccosh\frac{1+m^2}{1-m^2}=\log\frac{1-m^2}{4m^2}+\log R ;
+\]
+here $\arccosh\frac{1+m^2}{1-m^2}=\log\frac{1+m^2+2m}{1-m^2}=\log R$. Hence, for $0<x\le1$,
+\begin{equation}\label{eq:Umu}
+U^{\mu_m}(x)=U^{\lambda_{[m^2,1]}}(x)-m\,U^{\lambda_{[1,m^{-2}]}}(1/x)+m\log\frac{1-m^2}{4m^2}+m\log R .
+\end{equation}
+If $m^2\le x\le1$, then $1\le1/x\le m^{-2}$, and Lemma~\ref{lem:arcsine} gives $U^{\lambda_{[m^2,1]}}(x)=\log\frac{1-m^2}4$ and $U^{\lambda_{[1,m^{-2}]}}(1/x)=\log\frac{1-m^2}{4m^2}$; thus $U^{\mu_m}(x)=\log\frac{1-m^2}4+m\log R=-C_m$. If $0<x<m^2$, then Lemma~\ref{lem:arcsine} gives
+\[
+U^{\lambda_{[m^2,1]}}(x)=\log\frac{1-m^2}4+\arccosh\frac{1+m^2-2x}{1-m^2},\qquad
+U^{\lambda_{[1,m^{-2}]}}(1/x)=\log\frac{1-m^2}{4m^2}+\arccosh\frac{2/x-1-m^{-2}}{m^{-2}-1},
+\]
+and $(2/x-1-m^{-2})/(m^{-2}-1)=(2m^2/x-1-m^2)/(1-m^2)$; inserting this into~\eqref{eq:Umu} gives~\eqref{eq:um}. Finally $U^{\mu_m}(0)=-\infty$ because of the atom at $0$.
+\end{proof}
+
+\begin{lemma}\label{lem:shape}
+For $0<x<m^2$ let $\rho(x)=\exp\big(\arccosh\frac{1+m^2-2x}{1-m^2}\big)$. Then $\rho$ is a continuous decreasing bijection of $(0,m^2)$ onto $(1,R)$,
+\begin{equation}\label{eq:xrho}
+x=\frac{1-m^2}4\cdot\frac{(R-\rho)(R\rho-1)}{R\rho}\qquad(\rho=\rho(x)),
+\end{equation}
+and $u_m(x)=\psi(\rho(x))$, where, for $1<\rho<R$,
+\begin{equation}\label{eq:psi}
+\psi(\rho)=\log\rho+m\log(R-\rho)-m\log(R\rho-1),\qquad\psi'(\rho)=-\frac{R(\rho-1)^2}{\rho(R-\rho)(R\rho-1)} .
+\end{equation}
+Consequently, $u_m$ is admissible; it is continuous and strictly increasing on $(0,m^2]$, $u_m(x)\to-\infty$ as $x\to0$, and $u_m<0$ on $[0,m^2)$. For every $t>0$ we have $F_t(u_m)=[0,x_t(m)]$, where $x_t(m)\in(0,m^2)$ is the unique solution of $u_m(x)=-t$.
+\end{lemma}
+
+\begin{proof}
+On $[0,m^2]$ the function $x\mapsto\frac{1+m^2-2x}{1-m^2}$ decreases from $\frac{1+m^2}{1-m^2}$ to $1$, and $\arccosh\frac{1+m^2}{1-m^2}=\log R$; so $\rho$ is a continuous decreasing bijection of $(0,m^2)$ onto $(1,R)$. Since $\frac{1+m^2-2x}{1-m^2}=\frac{\rho+\rho^{-1}}2$ and $1+m^2=(1-m^2)\frac{R+R^{-1}}2$ by~\eqref{eq:identities}, we get $x=\frac{1-m^2}4(R+R^{-1}-\rho-\rho^{-1})$, which is~\eqref{eq:xrho}. Let $Q=(R-\rho)(R\rho-1)=(R^2+1)\rho-R(\rho^2+1)$. By~\eqref{eq:xrho} and~\eqref{eq:identities}, $2m^2/x=2\rho(R-1)^2/Q$, and then
+\[
+\frac{2m^2/x-1-m^2}{1-m^2}=\frac{\rho(R^2-1)^2-(R^2+1)Q}{2RQ}=\frac{(R\rho-1)^2+(R-\rho)^2}{2Q}=\frac{Y+Y^{-1}}2,\qquad Y=\frac{R\rho-1}{R-\rho},
+\]
+where we used $\rho(R^2-1)^2-(R^2+1)Q=R(R^2+1)(\rho^2+1)-4R^2\rho=R[(R\rho-1)^2+(R-\rho)^2]$. Since $(R\rho-1)-(R-\rho)=(R+1)(\rho-1)>0$, we have $Y>1$ and $\arccosh\frac{Y+Y^{-1}}2=\log Y$, and~\eqref{eq:um} becomes $u_m(x)=\psi(\rho(x))$. Differentiating and using $m(R^2-1)=(R-1)^2$,
+\[
+\psi'(\rho)=\frac1\rho-\frac{m(R^2-1)}{(R-\rho)(R\rho-1)}=\frac{Q-(R-1)^2\rho}{\rho Q}=-\frac{R(\rho-1)^2}{\rho Q}.
+\]
+Hence $\psi$ is strictly decreasing on $(1,R)$, with $\psi(\rho)\to\psi(1)=0$ as $\rho\to1$ and $\psi(\rho)\to-\infty$ as $\rho\to R$. Since $\rho$ is decreasing, $u_m=\psi\circ\rho$ is continuous and strictly increasing on $(0,m^2)$, with limits $-\infty$ at $0$ and $0$ at $m^2$. Together with Lemma~\ref{lem:family} this shows that $u_m$ is admissible and has the stated monotonicity; the description of $F_t(u_m)$ follows.
+\end{proof}
+
+\subsection{The sublevel sets}
+
+\begin{lemma}\label{lem:Theta}
+For $0<x<m^2$,
+\begin{equation}\label{eq:Theta}
+u_m(x)=m\log x+\Theta(\rho(x)),\qquad\text{where}\quad\Theta(\rho)=(1+m)\log\rho-2m\log\frac{(1+m)\rho-(1-m)}2 .
+\end{equation}
+On $[1,R]$ we have $0\le\Theta'\le1$; moreover $\Theta(1)=2m\log(1/m)$, $e^{-\Theta(R)/m}=A_m$, where
+\[
+A_m=\frac{4m^2}{(1-m)^2}R^{-(1+m)/m},
+\]
+and $\Theta(R)-\Theta(\rho(x))\le12x/m$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:xrho}, $m\log x=m\log\frac{1-m^2}4+m\log(R-\rho)+m\log(R\rho-1)-m\log(R\rho)$. Subtracting this from~\eqref{eq:psi},
+\[
+u_m(x)-m\log x=(1+m)\log\rho-2m\log(R\rho-1)+m\log\frac{4R}{1-m^2},
+\]
+and~\eqref{eq:Theta} follows from $\frac{4R}{1-m^2}=\frac4{(1-m)^2}$ and $(1-m)(R\rho-1)=(1+m)\rho-(1-m)$. Next,
+\[
+\Theta'(\rho)=\frac{1+m}\rho-\frac{2m(1+m)}{(1+m)\rho-(1-m)}=\frac{(1-m^2)(\rho-1)}{\rho\,((1+m)\rho-(1-m))},
+\]
+and $(1+m)\rho-(1-m)\ge(1+m)(\rho-1)>0$ for $\rho>1$, so $0\le\Theta'(\rho)\le(1-m)/\rho\le1$ on $[1,R]$. Clearly $\Theta(1)=-2m\log m$. Since $(1+m)R-(1-m)=4m/(1-m)$, we have $\Theta(R)=(1+m)\log R-2m\log\frac{2m}{1-m}$, that is, $e^{-\Theta(R)/m}=A_m$. Finally, by~\eqref{eq:xrho}, $\rho\le R$ and $R\rho-1\ge R-1$,
+\[
+R-\rho=\frac{4R\rho\,x}{(1-m^2)(R\rho-1)}\le\frac{4R^2x}{(1-m^2)(R-1)}=\frac{2(1+m)}{m(1-m)^2}\,x\le\frac{12x}m ,
+\]
+and $\Theta(R)-\Theta(\rho)\le R-\rho$ because $\Theta'\le1$.
+\end{proof}
+
+\begin{proposition}\label{prop:xt}
+For every $t>0$,
+\[
+A_me^{-t/m}\ \le\ x_t(m)\ \le\ \min\big\{m^2e^{-t/m},\ A_me^{-t/m}\exp(12e^{-t/m})\big\}.
+\]
+Moreover, $4e^{-4}m^2\le A_m\le16e^{-2}m^2$, $A_{1/2}=4/27$, and $A_m/m^2\to4e^{-2}$ as $m\to0$.
+\end{proposition}
+
+\begin{proof}
+Let $x_t=x_t(m)$ and $\rho_t=\rho(x_t)\in(1,R)$. By~\eqref{eq:Theta}, $-t=m\log x_t+\Theta(\rho_t)$. Since $\Theta$ is nondecreasing, $\Theta(1)\le\Theta(\rho_t)\le\Theta(R)$, which gives $A_me^{-t/m}\le x_t\le m^2e^{-t/m}$. By Lemma~\ref{lem:Theta} and the last inequality, $\Theta(\rho_t)\ge\Theta(R)-12x_t/m\ge\Theta(R)-12me^{-t/m}$, which gives the remaining upper bound. Next, $\log R=2\sum_{j\ge0}m^{2j+1}/(2j+1)$ lies in $[2m,2m/(1-m^2)]$, so $\frac{1+m}m\log R\in[2(1+m),\frac2{1-m}]\subset[2,4]$, and $\frac{1+m}m\log R\to2$ as $m\to0$; also $1\le(1-m)^{-2}\le4$. This gives the bounds for $A_m$ and its limit. For $m=\frac12$ we have $R=3$ and $A_{1/2}=4\cdot3^{-3}$.
+\end{proof}
+
+\subsection{Proofs of Theorem~\ref{thm:main}(b), Corollary~\ref{cor:log} and Theorem~\ref{thm:delta0}(b)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+Fix $c\in(0,1)$ and $\delta>0$. For $m\in(0,\frac12]$ put $s_m=x_\delta(m)$, $f_m=x_{c\delta}(m)$ and $L_m=\log(1/s_m)$. By Lemma~\ref{lem:shape}, $u_m$ is admissible, $F_\delta(u_m)=[0,s_m]$ and $F_{c\delta}(u_m)=[0,f_m]$.
+
+\emph{Step 1: a bound for every $m$.} By Proposition~\ref{prop:xt}, $f_m\le m^2e^{-c\delta/m}$ and $s_m\ge4e^{-4}m^2e^{-\delta/m}$. Hence
+\[
+\frac{f_m}{s_m^c}\le\frac{m^2e^{-c\delta/m}}{(4e^{-4})^cm^{2c}e^{-c\delta/m}}=\Big(\frac{e^4}4\Big)^cm^{2(1-c)} .
+\]
+The lower bound for $s_m$ also gives $L_m\le\delta/m+2\log(1/m)+\log(e^4/4)$, so
+\[
+mL_m\le\delta+2m\log\frac1m+m\log\frac{e^4}4\le\delta+\frac2e+\frac12\log\frac{e^4}4<\delta+3 .
+\]
+Thus $m<(\delta+3)/L_m$, and therefore
+\begin{equation}\label{eq:fm}
+f_m\le\Big(\frac{e^4}4\Big)^c(\delta+3)^{2(1-c)}s_m^cL_m^{-2(1-c)}\qquad\big(0<m\le\tfrac12\big).
+\end{equation}
+
+\emph{Step 2: every small value of $s$ occurs.} The function $(m,x)\mapsto u_m(x)$ is continuous on $\{(m,x):0<m\le\frac12,\ 0<x<m^2\}$ by~\eqref{eq:um}, and strictly increasing in $x$ by Lemma~\ref{lem:shape}. Fix $m_0\in(0,\frac12]$ and $\eta>0$ with $[s_{m_0}-\eta,s_{m_0}+\eta]\subset(0,m_0^2)$. Then $u_{m_0}(s_{m_0}-\eta)<-\delta<u_{m_0}(s_{m_0}+\eta)$, and by continuity the same inequalities hold with $m_0$ replaced by any $m\in(0,\frac12]$ close enough to $m_0$; for such $m$, $|s_m-s_{m_0}|<\eta$. Hence $m\mapsto s_m$ is continuous on $(0,\frac12]$. Moreover $s_m\le m^2e^{-\delta/m}\to0$ as $m\to0$, and $s_{1/2}\ge A_{1/2}e^{-2\delta}=\frac4{27}e^{-2\delta}$ by Proposition~\ref{prop:xt}. By the intermediate value theorem, for every $s\in(0,\frac4{27}e^{-2\delta}]$ there is $m\in(0,\frac12]$ with $s_m=s$, and then $u=u_m$ satisfies $F_\delta(u)=[0,s]$ and, by~\eqref{eq:fm}, the bound of Theorem~\ref{thm:main}(b).
+
+\emph{Step 3: the asymptotics.} For each $s$ let $m=m(s)$ be any number with $s_m=s$. Since $s_m\ge4e^{-4}m^2e^{-\delta/m}$ is bounded away from $0$ on $[m_*,\frac12]$ for every $m_*>0$, we have $m(s)\to0$ as $s\to0$. As $m\to0$, Proposition~\ref{prop:xt} gives $s_m=(1+o(1))A_me^{-\delta/m}$ and $f_m=(1+o(1))A_me^{-c\delta/m}$, with $A_m=(4e^{-2}+o(1))m^2$. Hence $L_m=\delta/m+O(\log(1/m))$, so $mL_m\to\delta$, and $f_m/s_m^c=(1+o(1))A_m^{1-c}$. Therefore
+\[
+\frac{f_m}{s_m^cL_m^{-2(1-c)}}=(1+o(1))\,\Big(\frac{A_m}{m^2}\Big)^{1-c}(mL_m)^{2(1-c)}\to(4e^{-2}\delta^2)^{1-c}=\Big(\frac{2\delta}e\Big)^{2(1-c)}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:log}]
+Let $C_1=(e^4/4)^c(\delta+3)^{2(1-c)}$ be the constant in Theorem~\ref{thm:main}(b). For small $s>0$ that theorem gives an admissible $u$ with $|F_\delta(u)|=s$ and
+\[
+|F_{c\delta}(u)|\le C_1s^c\Big(\log\frac1s\Big)^{-2(1-c)}=C_1\Big(\log\frac1s\Big)^{p-2(1-c)}s^c\Big(\log\frac1s\Big)^{-p},
+\]
+and $C_1(\log(1/s))^{p-2(1-c)}<\kappa'$ for small $s$. For the last assertion, note that $\log(e/s)\le2\log(1/s)$ for $s\le e^{-1}$, so a bound $|F_{c\delta}(u)|\ge\kappa'|E|^c(\log(e/|E|))^{c-1}$ for $E=F_\delta(u)$ would give the bound excluded above, with $p=1-c<2(1-c)$ and $\kappa'2^{c-1}$ in place of $\kappa'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:delta0}(b)]
+Apply the assumed inequality with $\delta=\delta_0$ to the functions $u$ of Theorem~\ref{thm:main}(b) and to $E=F_{\delta_0}(u)$, and let $s=|E|\to0$. The last assertion of Theorem~\ref{thm:main}(b) gives $\kappa'\le(2\delta_0/e)^{2(1-c)}$.
+\end{proof}
+
+\subsection{Remarks}
+
+\begin{remark}[incomplete polynomials]\label{rem:incomplete}
+By Lemma~\ref{lem:family}(a), $\nu_m/(1-m)$ has the density $\frac1{(1-m)\pi}\frac{\sqrt{x-m^2}}{x\sqrt{1-x}}$ on $[m^2,1]$. With $\theta=m$, this is the extremal measure that Mhaskar and Saff found for the weight $w(x)=x^{\theta/(1-\theta)}$ on $[0,1]$ \cite[Example~1, (3.4)]{MS}, the case of Lorentz's incomplete polynomials~\cite{Lo}. That the sup norm of $w^nP_n$, $\deg P_n\le n$, over $[0,1]$ is attained on $[\theta^2,1]$ is due to Kemperman and Lorentz~\cite{KL} and Saff and Varga~\cite{SV} (see \cite[p.~72]{MS}); for the general theory of weighted potentials see~\cite{ST}. In this language, with the external field $Q(x)=-\frac m{1-m}\log x$, we have $U^{\mu_m}=(1-m)\big(U^{\nu_m/(1-m)}-Q\big)$ on $(0,1]$, and the facts that $u_m\le0$ on $[0,1]$ and $u_m=0$ on $[m^2,1]$ are the variational conditions for the extremal measure in this field, written in the sign convention of the present paper; Lemmas~\ref{lem:family} and~\ref{lem:shape} prove what we need directly. One can also check, with the maximum principle, that $u_m=g_m(\cdot,\infty)-m\,g_m(\cdot,0)$ on $\C\setminus([m^2,1]\cup\{0\})$, where $g_m(\cdot,a)$ is the Green function of $\widehat\C\setminus[m^2,1]$ with pole at $a$; we do not use this.
+\end{remark}
+
+\begin{remark}[a heuristic]\label{rem:mechanism}
+By Lemma~\ref{lem:Theta}, for $0<x<m^2$ we have $u_m(x)=m\log(x/A_m)-(\Theta(R)-\Theta(\rho(x)))$ with $0\le\Theta(R)-\Theta(\rho(x))\le12x/m$. Thus on $[0,m^2]$ the function $u_m$ is, up to a small error, the potential $m\log(x/A_m)$ of the atom $m\delta_0$, normalized to vanish at $A_m\approx4e^{-2}m^2$. For this potential, $|F_{ct}|/|F_t|^c=A_m^{1-c}$ exactly: the ideal bound holds only after the interval $[0,A_m]$ is rescaled to unit length, and the rescaling costs the factor $A_m^{1-c}\asymp m^{2(1-c)}$, where $m\approx\delta/\log(1/|E|)$. In the examples of \cite[Theorem~2.2]{MO} the second atom lies outside $[0,1]$ and the corresponding interval has length of order $m$ \cite[Remark~2.4]{MO}, which leads to the smaller loss $(\log(1/|E|))^{-(1-c)}$ of \cite[Corollary~2.3]{MO}. Here the mass $1-m$ lies on $[m^2,1]$, and the length scale $m^2\approx(\delta/\log(1/|E|))^2$ agrees, up to the factor $\delta^2$, with the radius $R=(\log(1/|K|))^{-2}$ in the proof of Lemma~\ref{lem:spread}. This explanation is heuristic and is not used in the proofs.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:delta0}(a)}\label{sec:delta0}
+
+Let $a\in(0,\frac12)$, choose an integer $n\ge1$ with $((1-a)/(1-2a))^n\ge1/c$, and put
+\[
+u(z)=\frac1n\log|1-(1-z)^n| .
+\]
+The polynomial $1-(1-z)^n$ has degree $n$, leading coefficient of modulus $1$, and the zeros $1-\omega^j$, $0\le j<n$, where $\omega=e^{2\pi i/n}$; hence $u=U^\mu$ with $\mu=n^{-1}\sum_j\delta_{1-\omega^j}$, a probability measure. For $x\in[0,1]$ we have $0\le(1-x)^n\le1$, so $u(x)=n^{-1}\log(1-(1-x)^n)\le0$, and $u$ is strictly increasing on $[0,1]$ with $u(0)=-\infty$. Thus $u$ is admissible, and $F_t(u)=[0,x_t]$ with $(1-x_t)^n=1-e^{-nt}$ for $t>0$. Let $q=(1-a)^n\in(0,1)$ and $\delta=-n^{-1}\log(1-q)>0$; then $x_\delta=a$, that is, $F_\delta(u)=[0,a]$. Moreover $x_{c\delta}\le2a$ if and only if $(1-2a)^n\le1-e^{-nc\delta}=1-(1-q)^c$. By concavity of $t\mapsto t^c$ we have $(1-q)^c\le1-cq$, and $cq=c(1-a)^n\ge(1-2a)^n$ by the choice of $n$. Hence $(1-q)^c\le1-(1-2a)^n$, and $|F_{c\delta}(u)|=x_{c\delta}\le2a$.
+
+If $\psi(s)/s\to\infty$ as $s\to0$, choose $a\le s'$ so small that $\psi(a)>2a$; then the function $u$ and the number $\delta$ constructed above satisfy $0<|F_\delta(u)|=a\le s'$ and $|F_{c\delta}(u)|\le2a<\psi(a)$. For Theorem~\ref{thm:main}(a) take $\psi(s)=\kappa s^c(\log(1/s))^{-2(1-c)}$, and for Corollary~\ref{cor:eps} with $\eps<1-c$ take $\psi(s)=s^{c+\eps}$. By Theorem~\ref{thm:main}(a), the numbers $\delta$ in these examples tend to $0$ as $a\to0$. \qed
+
+\section{Further remarks}\label{sec:remarks}
+
+\begin{remark}[a second proof]\label{rem:second}
+A second proof of a lower bound of the form of Theorem~\ref{thm:main}(a) works at the scale $D=\min\{(1-c)\delta/(8L),\frac12\}^2$, where $L=\log(1/|E|)$. On $\R$ one writes $u=a-N$, where $a(y)$ is the mean of $u$ over the circle $|z-y|=D$ and $N(y)=\int\log^+(D/|y-\zeta|)\dd\mu(\zeta)\ge0$. The function $a$ is $D^{-1}$-Lipschitz, and $a\le2\sqrt D$ on $[0,1]$ by Lemma~\ref{lem:BW}. For $N$ an `ideal' bound holds at scales below $D$; its proof uses the Cartan-type estimate $|\{y\in\R:U^\nu(y)<M\log(H/e)\}|\le4H$ for measures $\nu$ of mass $M>0$ and $H>0$. A dyadic stopping time then gives the lower bound $\kappa|E|^c(\log(1/|E|))^{-2(1-c)}$ for $\delta\ge\delta_0$ and $0<|E|\le s_0(c,\delta_0)$, with
+\[
+\kappa=\frac{(1-c)\,e^{-(1-c)/2}\,\tau_0^{2(1-c)}}{32\,e\,(3-2c)},\qquad\tau_0=\min\Big\{\frac{(1-c)\delta_0}8,\frac12\Big\}.
+\]
+This constant is of order $\delta_0^{2(1-c)}$ as $\delta_0\to0$, which by Theorem~\ref{thm:delta0}(b) is the correct order. We do not give the details, and nothing in this paper depends on this remark.
+\end{remark}
+
+\begin{remark}[the route suggested in~\cite{BNS}]\label{rem:route}
+Corollary~\ref{cor:eps}, for $E=F_\delta(u)$, can also be derived from the comparison lemma of~\cite{BNS}, as its authors suggested. The thresholds in the spreading lemma and in the comparison lemma of \cite[pp.~46 and~50]{BNS} do not depend on the degree; a reading of the proofs confirms this (they contain a few harmless slips: the Taylor remainder is to be bounded on the interval $I$ rather than on $[-1,1]$, the $N$-adic children of $[-1,1]$ have length $2/N$, and a factor $2$ is missing in one estimate; none of these affects the statements). Given an admissible $u=U^\mu+C$ and $\delta\ge\delta_0$, one first reduces to $\max_{[0,1]}u=0$, at the cost of replacing $\delta$ by a number larger than $(1-c)\delta$ (if $\max_{[0,1]}u\le-c\delta$, there is nothing to prove). One then approximates $\mu$ weakly by measures $\mu_n=n^{-1}\sum_{j\le k_n}\delta_{\zeta_{n,j}}$, $k_n\le n$, supported in a fixed square; then $U^{\mu_n}\to U^\mu$ in $L^1([0,1])$, and $\limsup_nU^{\mu_n}(z_n)\le U^\mu(z)$ whenever $z_n\to z$ (principle of descent). The comparison lemma, applied to the polynomials $\prod_j(z-\zeta_{n,j})$, and inclusions between the sublevel sets of $u$ and of $u_n=U^{\mu_n}+C$ outside the exceptional sets $B_n=\{x\in[0,1]:|u_n(x)-u(x)|>\eta\}\cup\{u=-\infty\}\cup\{u_n=-\infty\}$, whose measure tends to $0$, give $|F_{c\delta}(u)|\ge2^{t+\gamma-1}|E|^{t+\gamma}$ with $t=c+\eps/3$ and $\gamma=\eps/3$, for $|E|$ small in terms of $c$, $\eps$ and $\delta_0$. Hence $|F_{c\delta}(u)|\ge|E|^{c+\eps}$ for small $|E|$. This route gives no information on the logarithmic factor.
+\end{remark}
+
+\begin{remark}[polynomials]\label{rem:poly}
+Let $P$ be a polynomial of degree at most $n\ge1$ with $\|P\|_{[-1,1]}\le1$. Then $u(x)=n^{-1}\log|P(2x-1)|$ is admissible: its Riesz measure is $n^{-1}$ times the counting measure of the zeros of $P(2z-1)$, of mass at most $1$. Since $\varphi(t)=t^c(\log(1/t))^{-2(1-c)}$ is continuous and increasing on $(0,e^{-2}]$, inner regularity and Lemma~\ref{lem:spread} give the following. \emph{If $\delta\ge\delta_0$, $E\subset[-1,1]$ is measurable with $|P|\le e^{-\delta n}$ on $E$ and $0<|E|\le2e^{-2}$, and $I\subset[-1,1]$ is an interval containing $E$ with $|I|<2^{1-c}\kappa_1|E|^c(\log(2/|E|))^{-2(1-c)}$, where $\kappa_1$ is as in Lemma~\ref{lem:spread}, then $|P|\le e^{-c\delta n}$ on $I$.} Compared with the spreading lemma of \cite[p.~46]{BNS}, recalled in~\S\ref{sec:intro-discussion}, this is a form of the `ideal statement' of \cite[p.~47]{BNS}, valid for all measurable $E$, under the conditions $\|P\|_E\le e^{-\delta_0n}\|P\|_{[-1,1]}$ and $|E|\le2e^{-2}$, and with the factor $2^{1-c}$ replaced by $2^{1-c}\kappa_1(\log(2/|E|))^{-2(1-c)}$. Similarly, for the sets $\cE_P(\delta)=\{y\in[-1,1]:|P(y)|\le e^{-\delta n}\|P\|_{[-1,1]}\}$ of \cite[\S3]{BNS}, Theorem~\ref{thm:main}(a) gives, for $0<t<1$, $\delta\ge\delta_0$ and $0<|\cE_P(\delta)|\le2e^{-2}$,
+\[
+|\cE_P(t\delta)|\ \ge\ 2\kappa\Big(\frac{|\cE_P(\delta)|}2\Big)^t\Big(\log\frac2{|\cE_P(\delta)|}\Big)^{-2(1-t)},\qquad\kappa=\kappa(t,\delta_0)=4^{-t}e^{-2/\delta_0}/32,
+\]
+which implies the comparison lemma $|\cE_P(t\delta)|\ge|\cE_P(\delta)|^{t+\gamma}$ \cite[p.~50]{BNS} when $|\cE_P(\delta)|$ is small in terms of $\delta_0$, $\gamma$ and a lower bound for $t$. We do not know whether the power $2(1-t)$ of the logarithm is optimal for polynomials. The polynomial examples of \cite[Remark~2.5]{MO} show that some loss is necessary: for fixed $t$ and $\delta>(\log2)/t$ they satisfy $|\cE_P(t\delta)|\le e(4/n)^{1-t}|\cE_P(\delta)|^t$ and $|\cE_P(\delta)|\le2e^{1-n\delta}\to0$ as $n\to\infty$.
+\end{remark}
+
+\section{Open questions}\label{sec:questions}
+
+\begin{question}[uniformity in $\delta$]
+Is there $\kappa(c)>0$ such that $|F_{c\delta}(u)|\ge\kappa(c)|E|^c\min\{1,\delta/\log(1/|E|)\}^{2(1-c)}$ for all admissible $u$, all $\delta>0$ and all measurable $E\subset F_\delta(u)$ with $0<|E|\le e^{-2}$? Such a bound would be consistent with Theorem~\ref{thm:main}(b), along whose examples the ratio of $|F_{c\delta}(u)|$ to $|E|^c(\delta/\log(1/|E|))^{2(1-c)}$ tends to $(2/e)^{2(1-c)}$ for every fixed $\delta$, and with Theorem~\ref{thm:delta0}(b).
+\end{question}
+
+\begin{question}[optimal constant]
+For fixed $c$ and $\delta$, is the limit inferior of $\Phi_{c,\delta}(s)\,s^{-c}(\log(1/s))^{2(1-c)}$ as $s\to0$ equal to $(2\delta/e)^{2(1-c)}$, the limit along the examples of Theorem~\ref{thm:main}(b)? Here $\Phi_{c,\delta}$ is the infimum defined after Theorem~\ref{thm:main}.
+\end{question}
+
+\begin{question}[polynomials]
+Are there polynomials $P$ of degrees $n\to\infty$ with $|\cE_P(\delta)|\to0$ and $|\cE_P(t\delta)|\le C(t,\delta)|\cE_P(\delta)|^t(\log(1/|\cE_P(\delta)|))^{-2(1-t)}$? By Remark~\ref{rem:poly} this would be the optimal order.
+\end{question}
+
+\begin{question}[the disc]
+Borichev, Nazarov and Sodin also suggest replacing the unit interval by the unit disc, and linear measure by capacity \cite[p.~58]{BNS}. What is the analogue of Theorem~\ref{thm:main} in that setting?
+\end{question}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{ELS}
+
+\bibitem[An1]{An1}
+V.~V.~Andrievskii, \emph{A {R}emez-type inequality in terms of capacity}, Complex Variables Theory Appl. \textbf{45} (2001), no.~1, 35--46, \href{https://doi.org/10.1080/17476930108815367}{doi:10.1080/17476930108815367}.
+
+\bibitem[An2]{An2}
+V.~V.~Andrievskii, \emph{Constructive function theory on sets of the complex plane through potential theory and geometric function theory}, Surv. Approx. Theory \textbf{2} (2006), 1--52; arXiv:math/0601680.
+
+\bibitem[BNS]{BNS}
+A.~Borichev, F.~Nazarov and M.~Sodin, \emph{Lower bounds for quasianalytic functions, {II}. {T}he {B}ernstein quasianalytic functions}, Math. Scand. \textbf{95} (2004), no.~1, 44--58, \href{https://doi.org/10.7146/math.scand.a-14448}{doi:10.7146/math.scand.a-14448}; arXiv:math/0301217 (page numbers cited refer to the journal version).
+
+\bibitem[Br]{Br}
+A.~Brudnyi, \emph{Local inequalities for plurisubharmonic functions}, Ann. of Math. (2) \textbf{149} (1999), no.~2, 511--533, \href{https://doi.org/10.2307/120973}{doi:10.2307/120973}; arXiv:math/9903199.
+
+\bibitem[ELS]{ELS}
+T.~Erd\'elyi, X.~Li and E.~B.~Saff, \emph{Remez- and {N}ikolskii-type inequalities for logarithmic potentials}, SIAM J. Math. Anal. \textbf{25} (1994), no.~2, 365--383, \href{https://doi.org/10.1137/S0036141092234888}{doi:10.1137/S0036141092234888}.
+
+\bibitem[KL]{KL}
+J.~H.~B.~Kemperman and G.~G.~Lorentz, \emph{Bounds for polynomials with applications}, Indag. Math. (Proceedings) \textbf{82} (1979), no.~1, 13--26, \href{https://doi.org/10.1016/S1385-7258(79)80004-9}{doi:10.1016/S1385-7258(79)80004-9}.
+
+\bibitem[Lo]{Lo}
+G.~G.~Lorentz, \emph{Approximation by incomplete polynomials (problems and results)}, in: Pad\'e and Rational Approximation (E.~B.~Saff and R.~S.~Varga, eds.), Academic Press, New York, 1977, pp.~289--302, \href{https://doi.org/10.1016/B978-0-12-614150-4.50031-9}{doi:10.1016/B978-0-12-614150-4.50031-9}.
+
+\bibitem[MO]{MO}
+Curated by Paata Ivanisvili, \emph{Four remarks on questions of {F}.~{N}azarov and coauthors}, companion paper, 2026.
+
+\bibitem[MS]{MS}
+H.~N.~Mhaskar and E.~B.~Saff, \emph{Where does the sup norm of a weighted polynomial live? ({A} generalization of incomplete polynomials)}, Constr. Approx. \textbf{1} (1985), no.~1, 71--91, \href{https://doi.org/10.1007/BF01890023}{doi:10.1007/BF01890023}.
+
+\bibitem[Ra]{Ra}
+T.~Ransford, \emph{Potential theory in the complex plane}, London Mathematical Society Student Texts 28, Cambridge University Press, Cambridge, 1995, \href{https://doi.org/10.1017/CBO9780511623776}{doi:10.1017/CBO9780511623776}.
+
+\bibitem[ST]{ST}
+E.~B.~Saff and V.~Totik, \emph{Logarithmic potentials with external fields}, Grundlehren der mathematischen Wissenschaften 316, Springer, Berlin, 1997, \href{https://doi.org/10.1007/978-3-662-03329-6}{doi:10.1007/978-3-662-03329-6}.
+
+\bibitem[SV]{SV}
+E.~B.~Saff and R.~S.~Varga, \emph{The sharpness of {L}orentz's theorem on incomplete polynomials}, Trans. Amer. Math. Soc. \textbf{249} (1979), no.~1, 163--186, \href{https://doi.org/10.1090/S0002-9947-1979-0526316-X}{doi:10.1090/S0002-9947-1979-0526316-X}.
+
+\end{thebibliography}
+
+\end{document}
