@@ -1,0 +1,41 @@
+### all:ovals AND all:"spherical harmonics"   (total 0)
+### all:ovals AND all:"spherical harmonic"   (total 0)
+### all:"spherical harmonics" AND all:"connected components" AND all:nodal   (total 2)
+2020-06-13 2006.07730v1 | Fluctuations in the number of nodal domains | Fedor Nazarov, Mikhail Sodin
+2022-08-08 2208.04208v1 | On the universality of the Nazarov-Sodin constant | Andrea Sartori
+### ti:"nodal domains" AND ti:"spherical harmonics"   (total 1)
+2007-06-18 0706.2409v1 | On the Number of Nodal Domains of Random Spherical Harmonics | Fedor Nazarov, Mikhail Sodin
+### all:"nodal domains" AND all:"spherical harmonics" AND all:maximal   (total 0)
+### all:"number of nodal domains" AND all:sphere   (total 4)
+2013-10-29 1310.7977v2 | Arithmetic, zeros, and nodal domains on the sphere | Michael Magee
+2021-02-06 2102.03579v1 | Laplace-Beltrami spectrum of ellipsoids that are close to spheres and analytic perturbation theory | Suresh Eswarathasan, Theodore Kolokolnikov
+2020-06-13 2006.07730v1 | Fluctuations in the number of nodal domains | Fedor Nazarov, Mikhail Sodin
+2014-09-08 1409.2333v1 | On the number of nodal domains of the 2D isotropic quantum harmonic oscillator -- an extension of results of A. Stern -- | Pierre Bérard, Bernard Helffer
+### all:Leydold AND all:nodal   (total 6)
+2000-09-12 math/0009120v1 | Discrete Nodal Domain Theorems | E. Brian Davies, Josef Leydold, Peter F. Stadler
+2022-07-04 2207.02664v2 | Nodal domain theorem of signed hypergraphs | Lei Zhang, Yaoping Hou
+2026-09-18 2609.21978v1 | Hypercube eigenfunctions with two strong nodal domains | Yize He, Qinghong Zhao
+2022-01-01 2201.00198v3 | Symmetric Matrices, Signed Graphs, and Nodal Domain Theorems | Chuanyuan Ge, Shiping Liu
+2025-02-20 2502.14543v1 | On strong nodal domains for eigenfunctions of Hamming graphs | Alexandr Valyuzhenich, Konstantin Vorob'ev
+2015-06-18 1506.05733v1 | Dirichlet eigenfunctions on the cube, sharpening the Courant nodal inequality | Bernard Helffer, Rola Kiwan
+### all:"nodal set" AND all:"spherical harmonics" AND all:components   (total 2)
+2019-08-02 1908.00979v1 | Topology of the nodal set of random equivariant spherical harmonics on $S^3$ | Junehyuk Jung, Steve Zelditch
+2006-11-21 math/0611627v2 | On nodal sets and nodal domains on S^2 and R^2 | Alexandre Eremenko, Dmitry Jakobson, Nikolai Nadirashvili
+### all:"nodal lines" AND all:"spherical harmonics" AND all:perturbation   (total 0)
+### all:"harmonic polynomials" AND all:ovals   (total 0)
+### all:"nodal domains" AND all:"separable" AND all:perturbation AND all:crossings   (total 0)
+### all:"avoided crossings" AND all:"nodal lines"   (total 3)
+2002-12-03 nlin/0212006v1 | Avoided intersections of nodal lines | Alejandro G. Monastra, Uzy Smilansky, Sven Gnutzmann
+2025-09-23 2509.19081v2 | Anharmonicity-driven phonon avoided crossing and anomalous thermal transport in nodal-line semimetal ZrSiS | Xin Jin, Qingqing Zhang, Dengfeng Li, Zhenxiang Cheng
+2024-02-02 2402.01177v1 | Symmetry-selective quasiparticle scattering and electric field tunability of the ZrSiS surface electronic structure | Michael S. Lodge, Elizabeth Marcellina, Ziming Zhu, Xiao-Ping Li
+### all:Pleijel AND all:sphere AND all:"nodal domains"   (total 0)
+### all:"Eremenko" AND all:"Jakobson" AND all:"Nadirashvili"   (total 1)
+2006-11-21 math/0611627v2 | On nodal sets and nodal domains on S^2 and R^2 | Alexandre Eremenko, Dmitry Jakobson, Nikolai Nadirashvili
+### all:"Courant" AND all:"spherical harmonics" AND all:"nodal domains"   (total 0)
+### all:"nodal components" AND all:"Laplace eigenfunctions" AND all:maximal   (total 0)
+### all:"many nodal domains"   (total 4)
+2021-09-23 2109.11532v3 | Many nodal domains in random regular graphs | Shirshendu Ganguly, Theo McKenzie, Sidhanth Mohanty, Nikhil Srivastava
+2008-07-12 0807.1979v1 | Multipulse phases in k-mixtures of Bose-Einstein condensates | Susanna Terracini, Gianmaria Verzini
+2015-06-08 1506.02374v2 | Some nodal properties of the quantum harmonic oscillator and other Schr{ö}dinger operators in $\mathbb{R}^2$ | Pierre Bérard, Bernard Helffer
+2018-11-09 1811.03835v2 | Eigenfunctions with infinitely many isolated critical points | Lev Buhovsky, Alexander Logunov, Mikhail Sodin
+### all:"nodal set" AND all:"spherical harmonic" AND all:"number of components"   (total 0)

@@ -79,8 +79,11 @@ $N=D-1$; the domain tree has $D$ vertices and $N$ edges). Looks hard: it amounts
 
 ## 5. Forbidden / false routes
 - Faber–Krahn/Pleijel-type area counting alone cannot separate $N$ from $D-1$ (equal for nonsingular $g$, which are dense).
-- Perturbing separable harmonics cannot beat $\tfrac14$: $N(g)\le m(n-m+1)\le\lfloor(n+1)^2/4\rfloor$ for all $g$ near
-  $Y_n^m$ (ledger C2). Lamé (sphero-conal) separable harmonics: same expected (balanced checkerboard), heuristic only.
+- Small perturbations of separable harmonics cannot beat $\tfrac14$: $N(g)\le m(n-m+1)\le\lfloor(n+1)^2/4\rfloor$ for all $g$ in a
+  neighbourhood of $Y_n^m$ (ledger C2, Theorem 3). (Coordinator's correction, 2026-12-08 12:34 PT, after the hostile audit: the neighbourhood is
+  not quantified and must be at most exponentially small in $n$; the two-scale perturbation of size $n^{-6}$ of Theorem 4 is claimed to beat
+  $\tfrac14$, conditional on Lemma T. So this route is closed only for very small perturbations.) Lamé (sphero-conal) separable harmonics: same
+  expected (balanced checkerboard), heuristic only.
 - Planar heuristic: a *bounded* (non-evanescent) Helmholtz perturbation has zero mean on the crossing lattice of a rectangular grid
   unless the aspect ratio is $\sqrt3$, so it cannot resolve all crossings with one sign; EJN works because the perturbation is
   evanescent in the relevant region. Any construction must use evanescent perturbations or accept sign blocks.

@@ -1,0 +1,119 @@
+=== cites:W2656397757
+count 36
+2026 | Many critical points for eigenfunctions on closed surfaces | https://doi.org/10.48550/arxiv.2612.03571
+2026 | On the number of nodal domains of homogeneous caloric polynomials | https://doi.org/10.5802/ahl.266
+2025 | Constructing Riemannian Metrics With Prescribed Nodal Sets for Laplacian Eigenfunctions | https://doi.org/10.1093/imrn/rnaf362
+2022 | Hidden symmetries of the Grothendieck--Teichmüller group | https://doi.org/10.48550/arxiv.2209.00966
+2021 | Laplace–Beltrami spectrum of ellipsoids that are close to spheres and analytic perturbation theory | https://doi.org/10.1093/imamat/hxab045
+2020 | Cech cover of the complement of the discriminant variety. Part II: Deformations of Gauss-skizze | https://doi.org/10.48550/arxiv.2007.01604
+2018 | Statistical mechanics of Gaussian fields | https://doi.org/10.70675/5cd284dazea41z4658z9aaaz867789f3c22d
+2018 | The Gauss--skizze decomposition is a Goresky-MacPherson stratification | https://doi.org/10.48550/arxiv.1808.08411
+2018 | Extremal and typical results in Real Algebraic Geometry | None
+2018 | A problem of Berry and knotted zeros in the eigenfunctions of the harmonic oscillator | https://doi.org/10.4171/jems/767
+2018 | DISCRIMINATION BETWEEN ALZHEIMER'S DISEASE AND AMYOTROPHIC LATERAL SCLEROSIS VIA AFFINE INVARIANT SPHERICAL HARMONICS ANALYSIS OF SPECT IMAGES | https://doi.org/10.14311/nnw.2018.28.002
+2018 | Review of Yau’s conjecture on zero sets of Laplace eigenfunctions | https://doi.org/10.4310/cdm.2018.v2018.n1.a4
+2017 | Some nodal properties of the quantum harmonic oscillator and other Schrödinger operators in ℝ² | https://doi.org/10.1090/conm/700/14184
+2016 | Ondes planes tordues et diffusion chaotique | https://doi.org/10.70675/7efdd0edz4698z457czb493z3f5c0260d0bf
+2016 | On the geometry of random lemniscates | https://doi.org/10.1112/plms/pdw039
+2016 | Laplace operators with eigenfunctions whose nodal set is a knot | https://doi.org/10.1016/j.jfa.2016.04.016
+2016 | An introduction to the study of critical points of solutions of elliptic and parabolic equations | https://doi.org/10.13137/2464-8728/13154
+2015 | Eigenfunctions with prescribed nodal sets | https://doi.org/10.4310/jdg/1442364650
+2015 | A. Stern’s analysis of the nodal sets of some families of spherical harmonics revisited | https://doi.org/10.1007/s00605-015-0788-6
+2015 | Some nodal properties of the quantum harmonic oscillator and other Schr{ö}dinger operators in $\mathbb{R}^2$ | https://doi.org/10.48550/arxiv.1506.02374
+2015 | The minimum numbers of nodal domains of spherical Grushin-harmonics | https://doi.org/10.1016/j.na.2015.04.011
+2015 | Nodal sets of eigenfunctions, Antonie Stern’s results revisited | https://doi.org/10.5802/tsg.302
+2014 | Sets of Unique Continuation for Heat Equation | https://doi.org/10.1007/s11118-014-9419-4
+2014 | Critical points and geometric properties of Green’s functions on open surfaces | https://doi.org/10.1007/s10231-014-0402-x
+2013 | On Pleijel's Nodal Domain Theorem | https://doi.org/10.1093/imrn/rnt241
+2013 | Submanifolds that are level sets of solutions to a second-order elliptic PDE | https://doi.org/10.1016/j.aim.2013.08.026
+2013 | Retraction Notice | https://doi.org/10.1093/imrn/rns272
+2013 | Eigenfunctions and nodal sets | https://doi.org/10.4310/sdg.2013.v18.n1.a7
+2011 | Random Complex Zeroes and Random Nodal Lines | https://doi.org/10.1142/9789814324359_0106
+2011 | Equations de réaction-diffusion et quelques applications à la biologie | None
+2010 | Building a Parameterized 4D Cardiac Model with Respiratory Motion from 2D MR Time Series | None
+2009 | On Spectral Minimal Partitions: the Case of the Sphere | https://doi.org/10.1007/978-1-4419-1345-6_6
+2009 | Some remarks on spherical harmonics | https://doi.org/10.1090/s1061-0022-09-01061-9
+2009 | Discrete Laplace–Beltrami operators for shape analysis and segmentation | https://doi.org/10.1016/j.cag.2009.03.005
+2009 | Combinatorial Cellular Decompositions for the Space of Complex Coefficient Polynomials | https://doi.org/10.48550/arxiv.0901.4030
+2008 | Geometry of nodal sets and domains for eigenfunctions of SchrÜdinger operators | https://doi.org/10.82308/22192
+=== cites:W2158396684
+count 37
+2026 | Zero correlations and averaged fields of orthonormal Gaussian functions | https://doi.org/10.48550/arxiv.2605.17296
+2025 | Sampling properties of the zeroes of the Gaussian entire function | https://doi.org/10.48550/arxiv.2508.20746
+2025 | On universality for the kinetic wave equation | https://doi.org/10.1088/1361-6544/adbaaa
+2025 | Littlewood-type theorems for random Dirichlet multipliers | https://doi.org/10.1016/j.jfa.2025.110851
+2025 | Variations of the Hardy Z-Function and the Montgomery Pair Correlation Conjecture | https://doi.org/10.13140/rg.2.2.12602.04803
+2023 | The forbidden region for random zeros: Appearance of quadrature domains | https://doi.org/10.1002/cpa.22142
+2023 | Gaussian analytic functions of bounded mean oscillation | https://doi.org/10.2140/apde.2023.16.89
+2022 | Local Maxima of White Noise Spectrograms and Gaussian Entire Functions | https://doi.org/10.1007/s00041-022-09979-7
+2022 | Signal Analysis via the Stochastic Geometry of Spectrogram Level Sets | https://doi.org/10.1109/tsp.2022.3153596
+2021 | Rigidity Hierarchy in Random Point Fields: Random Polynomials and Determinantal Processes | https://doi.org/10.1007/s00220-021-04254-0
+2021 | Local weak limits of Laplace eigenfunctions | https://doi.org/10.2140/tunis.2021.3.481
+2021 | Fluctuations for zeros of Gaussian Taylor series | https://doi.org/10.1112/jlms.12457
+2019 | Linear response and moderate deviations: hierarchical approach. V | https://doi.org/10.48550/arxiv.1909.03238
+2019 | A lower bound for the Bogomolny–Schmit constant for random monochromatic plane waves | https://doi.org/10.4310/mrl.2019.v26.n4.a9
+2019 | Tangent nodal sets for random spherical harmonics | https://doi.org/10.1090/conm/739/14892
+2019 | Rigidity for zero sets of Gaussian entire functions | https://doi.org/10.1214/19-ecp236
+2018 | Gaussian Complex Zeros on the Hole Event: The Emergence of a Forbidden Region | https://doi.org/10.1002/cpa.21800
+2018 | Roots of random polynomials with coefficients of polynomial growth | https://doi.org/10.1214/17-aop1219
+2018 | Variance of the number of zeroes of shift-invariant Gaussian analytic functions | https://doi.org/10.1007/s11856-018-1737-6
+2018 | Review of Yau’s conjecture on zero sets of Laplace eigenfunctions | https://doi.org/10.4310/cdm.2018.v2018.n1.a4
+2017 | Fluctuations, large deviations and rigidity in hyperuniform systems: A brief survey | https://doi.org/10.1007/s13226-017-0248-1
+2017 | Volume distribution of nodal domains of random band-limited functions | https://doi.org/10.1007/s00440-017-0813-x
+2017 | Hole probability for zeroes of Gaussian Taylor series with finite radii of convergence | https://doi.org/10.1007/s00440-017-0782-0
+2017 | Rigidity and tolerance in point processes: Gaussian zeros and Ginibre eigenvalues | https://doi.org/10.1215/00127094-2017-0002
+2017 | Universality of the nodal length of bivariate random trigonometric polynomials | https://doi.org/10.1090/tran/7255
+2017 | TOPOLOGIE DES HYPERSURFACES NODALES DE FONCTIONS ALÉATOIRES GAUSSIENNES [d'après Nazarov et Sodin, Gayet et Welschinger] | None
+2016 | Continuum percolation for Gaussian zeroes and Ginibre eigenvalues | https://doi.org/10.1214/15-aop1051
+2016 | Palm measures and rigidity phenomena in point processes | https://doi.org/10.1214/16-ecp4532
+2015 | A multiscale guide to Brownian motion | https://doi.org/10.1088/1751-8113/49/4/043001
+2013 | Topics in the Value Distribution of Random Analytic Functions | https://doi.org/10.48550/arxiv.1310.7542
+2013 | Anatomy of Quantum Chaotic Eigenstates | https://doi.org/10.1007/978-3-0348-0697-8_6
+2013 | On the Expected Number of Zeros of Nonlinear Equations | https://doi.org/10.1007/s10208-013-9171-y
+2013 | Random zero sets of analytic functions and traces of functions in Fock spaces | None
+2013 | Renormalized Energy Concentration in Random Matrices | https://doi.org/10.1007/s00220-013-1716-z
+2013 | Rigidity Phenomena in random point sets | None
+2012 | Rigidity and Tolerance in Gaussian zeroes and Ginibre eigenvalues: quantitative estimates | https://doi.org/10.48550/arxiv.1211.3506
+2012 | Zeroes of Gaussian analytic functions with translation-invariant distribution | https://doi.org/10.1007/s11856-012-0130-0
+count 41
+2026 | On the number of nodal domains of homogeneous caloric polynomials | https://doi.org/10.5802/ahl.266
+2024 | Higher Cheeger ratios of features in Laplace-Beltrami eigenfunctions | https://doi.org/10.1016/j.acha.2024.101710
+2023 | Mathematical and numerical modeling of bilipid membrane electroporation : A phase ordering kinetics approach | https://doi.org/10.70675/7fb22226z8d37z44f4z8430z180b9ed3319e
+2023 | Phase-field model of bilipid membrane electroporation | https://doi.org/10.1007/s00285-023-01956-y
+2022 | Stratospheric Planetary Flows from the Perspective of the Euler Equation on a Rotating Sphere | https://doi.org/10.1007/s00205-022-01791-3
+2021 | Non-boundedness of the number of super level domains of eigenfunctions | https://doi.org/10.1007/s11854-021-0189-9
+2021 | Level sets of certain Neumann eigenfunctions under deformation of Lipschitz domains Application to the Extended Courant Property | https://doi.org/10.5802/afst.1680
+2021 | Courant-sharp eigenvalues of compact flat surfaces: Klein bottles and cylinders | https://doi.org/10.1090/proc/15620
+2021 | Courant-sharp property for Dirichlet eigenfunctions on the Möbius strip | https://doi.org/10.4171/pm/2059
+2020 | Courant-sharp property for eigenfunctions of the Klein bottle | None
+2020 | Courant-sharp eigenvalues of compact flat surfaces: Klein bottles and cylinders | None
+2020 | Courant-sharp eigenvalues of compact flat surfaces: Klein bottles and cylinders | https://doi.org/10.48550/arxiv.2007.09219
+2020 | Domaines nodaux et points critiques de fonctions propres d’opérateurs de Schrödinger | https://doi.org/10.71781/15383
+2020 | An Euler-type formula for partitions of the Möbius strip | https://doi.org/10.48550/arxiv.2005.12571
+2019 | Bornes sur les nombres de Betti pour les fonctions propres du Laplacien | https://doi.org/10.71781/15425
+2018 | Extremal and typical results in Real Algebraic Geometry | None
+2018 | On Courant's Nodal Domain Property for Linear Combinations of Eigenfunctions. I | https://doi.org/10.4171/dm/652
+2017 | Nodal portraits of quantum billiards: Domains, lines, and statistics | https://doi.org/10.1103/revmodphys.89.045005
+2017 | On Courant's nodal domain property for linear combinations of eigenfunctions | None
+2017 | On Courant's nodal domain property for linear combinations of eigenfunctions, Part I | None
+2017 | Dirichlet eigenfunctions in the cube, sharpening the Courant nodal inequality | https://doi.org/10.4171/175-1/17
+2017 | Some nodal properties of the quantum harmonic oscillator and other Schrödinger operators in ℝ² | https://doi.org/10.1090/conm/700/14184
+2016 | Courant-sharp eigenvalues of Neumann 2-rep-tiles | https://doi.org/10.1007/s11005-016-0926-7
+2016 | Courant-sharp eigenvalues of the three-dimensional square torus | https://doi.org/10.1090/proc/13148
+2016 | On nodal domains in Euclidean balls | https://doi.org/10.1090/proc/13098
+2015 | Dirichlet Eigenfunctions of the Square Membrane: Courant’s Property, and A. Stern’s and Å. Pleijel’s Analyses | https://doi.org/10.1007/978-3-319-17443-3_6
+2015 | A. Stern’s analysis of the nodal sets of some families of spherical harmonics revisited | https://doi.org/10.1007/s00605-015-0788-6
+2015 | Some nodal properties of the quantum harmonic oscillator and other Schr{ö}dinger operators in $\mathbb{R}^2$ | https://doi.org/10.48550/arxiv.1506.02374
+2015 | Courant-sharp eigenvalues of a two-dimensional torus | https://doi.org/10.1016/j.crma.2015.03.014
+2015 | Nodal Domains in the Square—the Neumann Case | https://doi.org/10.17323/1609-4514-2015-15-3-455-495
+2015 | Nodal sets of eigenfunctions, Antonie Stern’s results revisited | https://doi.org/10.5802/tsg.302
+2015 | Dirichlet eigenfunctions of the square membrane: Courant's property, and A. Stern's and Å. Pleijel's analyses | None
+2014 | On the number of nodal domains of the 2D isotropic quantum harmonic oscillator -- an extension of results of A. Stern -- | https://doi.org/10.48550/arxiv.1409.2333
+2013 | Eigenfunctions and nodal sets | https://doi.org/10.4310/sdg.2013.v18.n1.a7
+2011 | Harmonic Polynomials and Free Boundary Regularity for Harmonic Measure from Two Sides | None
+2011 | Equations de réaction-diffusion et quelques applications à la biologie | None
+2009 | On Spectral Minimal Partitions: the Case of the Sphere | https://doi.org/10.1007/978-1-4419-1345-6_6
+2009 | Spherical harmonics and the icosahedron | https://doi.org/10.1090/crmp/047/14
+2007 | On nodal sets and nodal domains on S 2 and ℝ 2 | https://doi.org/10.5802/aif.2335
+2004 | Graph Laplacians, nodal domains, and hyperplane arrangements | https://doi.org/10.1016/j.laa.2004.04.024
+1999 | On the Multiplicity of Eigenvalues of the Laplacian on Surfaces | https://doi.org/10.1023/a:1006595115793

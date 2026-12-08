@@ -1,0 +1,2 @@
+f_+ = 6 squares, f_- = 8 triangles; M_+ has 12 edges, 1 component(s), cycle rank 7
+D = c + 1 + cyc = 9, N = D - 1 = 8;  min(f_+, f_-) = 6,  f/2 = 7

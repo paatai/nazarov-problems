@@ -1,0 +1,42 @@
+=== n = 56, m = n/2 = 28
+  A(ii): max_theta |p'/p| / ((n+4)/(2 sin)) on [0.005,0.1] = 0.933287 (claim <= 1)
+  A(iii): th=0.03: excess=-3.7207 vs allowance=0.58307; th=0.06: excess=-3.373 vs allowance=0.57688; th=0.09706: excess=-3.1301 vs allowance=0.57258; th=0.2: excess=-2.7546 vs allowance=0.56613; th=0.4: excess=-2.3137 vs allowance=0.55994
+  P(i): mu=28: F(pi/2) = 0.732893 (claim >= 1/pi = 0.31831)
+  P(i): mu=2: F(pi/2) = 0.636994 (claim >= 1/pi = 0.31831)
+  P(iii): theta_c=0.518406, first zero=0.62939272, z-theta_c=0.11099 >= pi/(2 sqrt Q(z))=0.051496;  Q(z)/n^(4/3) = 4.3428
+  sigma_p at first zero / n^(5/3) = 2.5176 (claim >= 0.28)
+=== n = 112, m = n/2 = 56
+  A(ii): max_theta |p'/p| / ((n+4)/(2 sin)) on [0.005,0.1] = 0.965469 (claim <= 1)
+  A(iii): th=0.03: excess=-4.0653 vs allowance=0.56619; th=0.06: excess=-3.7176 vs allowance=0.56309; th=0.09706: excess=-3.4746 vs allowance=0.56094; th=0.2: excess=-3.0987 vs allowance=0.55772; th=0.4: excess=-2.6535 vs allowance=0.55462
+  P(i): mu=56: F(pi/2) = 0.734005 (claim >= 1/pi = 0.31831)
+  P(i): mu=4: F(pi/2) = 0.637016 (claim >= 1/pi = 0.31831)
+  P(iii): theta_c=0.52101179, first zero=0.58975104, z-theta_c=0.068739 >= pi/(2 sqrt Q(z))=0.031302;  Q(z)/n^(4/3) = 4.6646
+  sigma_p at first zero / n^(5/3) = 3.1261 (claim >= 0.28)
+=== n = 224, m = n/2 = 112
+  A(ii): max_theta |p'/p| / ((n+4)/(2 sin)) on [0.005,0.1] = 0.982407 (claim <= 1)
+  A(iii): th=0.03: excess=-4.4109 vs allowance=0.55775; th=0.06: excess=-4.0632 vs allowance=0.5562; th=0.09706: excess=-3.8202 vs allowance=0.55513; th=0.2: excess=-3.4441 vs allowance=0.55351; th=0.4: excess=-2.9964 vs allowance=0.55196
+  P(i): mu=112: F(pi/2) = 0.734557 (claim >= 1/pi = 0.31831)
+  P(i): mu=8: F(pi/2) = 0.637023 (claim >= 1/pi = 0.31831)
+  P(iii): theta_c=0.52230766, first zero=0.56511601, z-theta_c=0.042808 >= pi/(2 sqrt Q(z))=0.019249;  Q(z)/n^(4/3) = 4.8953
+  sigma_p at first zero / n^(5/3) = 3.7548 (claim >= 0.28)
+=== n = 448, m = n/2 = 224
+  A(ii): max_theta |p'/p| / ((n+4)/(2 sin)) on [0.005,0.1] = 0.991101 (claim <= 1)
+  A(iii): th=0.03: excess=-4.7569 vs allowance=0.55353; th=0.06: excess=-4.4092 vs allowance=0.55275; th=0.09706: excess=-4.1662 vs allowance=0.55222; th=0.2: excess=-3.79 vs allowance=0.55141; th=0.4: excess=-3.3411 vs allowance=0.55064
+  P(i): mu=224: F(pi/2) = 0.734831 (claim >= 1/pi = 0.31831)
+  P(i): mu=16: F(pi/2) = 0.637025 (claim >= 1/pi = 0.31831)
+  P(iii): theta_c=0.52295381, first zero=0.54971679, z-theta_c=0.026763 >= pi/(2 sqrt Q(z))=0.011934;  Q(z)/n^(4/3) = 5.0538
+  sigma_p at first zero / n^(5/3) = 4.4063 (claim >= 0.28)
+=== n = 896, m = n/2 = 448
+  A(ii): max_theta |p'/p| / ((n+4)/(2 sin)) on [0.005,0.1] = 0.995506 (claim <= 1)
+  A(iii): th=0.03: excess=-5.1033 vs allowance=0.55142; th=0.06: excess=-4.7556 vs allowance=0.55103; th=0.09706: excess=-4.5125 vs allowance=0.55076; th=0.2: excess=-4.1363 vs allowance=0.55036; th=0.4: excess=-3.6867 vs allowance=0.54997
+  P(i): mu=448: F(pi/2) = 0.734968 (claim >= 1/pi = 0.31831)
+  P(i): mu=32: F(pi/2) = 0.637026 (claim >= 1/pi = 0.31831)
+  P(iii): theta_c=0.52327644, first zero=0.54005229, z-theta_c=0.016776 >= pi/(2 sqrt Q(z))=0.0074405;  Q(z)/n^(4/3) = 5.1597
+  sigma_p at first zero / n^(5/3) = 5.0906 (claim >= 0.28)
+=== n = 2016, m = n/2 = 1008
+  A(ii): max_theta |p'/p| / ((n+4)/(2 sin)) on [0.005,0.1] = 0.99797 (claim <= 1)
+  A(iii): th=0.03: excess=-5.5086 vs allowance=0.55024; th=0.06: excess=-5.1609 vs allowance=0.55007; th=0.09706: excess=-4.9178 vs allowance=0.54995; th=0.2: excess=-4.5416 vs allowance=0.54977; th=0.4: excess=-4.0917 vs allowance=0.5496
+  P(i): mu=1008: F(pi/2) = 0.735044 (claim >= 1/pi = 0.31831)
+  P(i): mu=72: F(pi/2) = 0.637026 (claim >= 1/pi = 0.31831)
+  P(iii): theta_c=0.52345555, first zero=0.53319001, z-theta_c=0.0097345 >= pi/(2 sqrt Q(z))=0.0043007;  Q(z)/n^(4/3) = 5.2381
+  sigma_p at first zero / n^(5/3) = 5.9505 (claim >= 0.28)

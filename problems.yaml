@@ -1915,8 +1915,20 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): near every separable harmonic P_n^m(cos theta) cos(m phi), every harmonic in a neighbourhood has at most m(n-m+1) nodal components, so for n = 2m the count m(m+1) of the Eremenko-Jakobson-Nadirashvili and Leydold constructions is exactly optimal there (new as far as we can tell; the neighbourhood is not quantified). Also: the maximum of the component count is attained by nonsingular harmonics (folklore). Claimed, conditional on a tube lemma under audit: a two-scale construction gives limsup at least 1/4 + 0.00108, which would disprove the conjecture of Leydold (1993) that 1/4 is optimal for nonsingular harmonics of even degree. Open: the value of the limsup; no upper bound below 0.691 for components'
   openness_file: catalog/openness/C2_nodal.md
+  target: spherical-harmonic-components
+  progress: partial
+  result: partial
+  short_title: Nodal components of spherical harmonics - the 1/4 construction is locally optimal
+  keywords:
+  - spherical harmonics
+  - nodal components
+  - nodal domains
+  - separable harmonics
+  - Leydold conjecture
+  - nonsingular nodal sets
+  - perturbation
 - id: N090
   slug: upper-excursion-sets-f-n-have-no-macroscopic-com
   title: Upper excursion sets $\{f_n>\varepsilon\}$ have no macroscopic components
