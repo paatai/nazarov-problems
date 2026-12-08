@@ -485,11 +485,91 @@ Gaussian growth (in particular, with power growth).
   part of $\mathcal J_2$ (Proposition H).
 
 *Proof.* Theorem P plus K9/K10. The members of Mattila's list are in $\mathcal J_2$: take $k=2$, $E=\{0\}$; $k=1$, $E=\{0\}$; and $k=1$,
-$V=\mathbb RL$, $E=\mathbb Zv$, $f(mv)=a$ for even $m$ and $b$ for odd $m$. $\square$
+$V$ the line through $0$ parallel to $L$, $E=\mathbb Zv$, $f(mv)=a$ for even $m$ and $b$ for odd $m$. $\square$
 
-*Without Mattila's theorem* [proved, from §1–§3 only]: under the hypotheses of Theorem P, every point of $S$ is (i) isolated, or
-(ii) a point near which $S$ is a segment carrying $c\mathcal H^1$, or (iii) a limit of points of types (i)–(ii); and all points are symmetric.
+*Without Mattila's theorem* [proved, from §1–§3 only]: under the hypotheses of Theorem P, either $\mu=c\,m_2$, or every point of $S$ is
+(i) isolated, or (ii) a point near which $S$ is a segment carrying $c\mathcal H^1$, or (iii) a limit of points of types (i)–(ii). In all cases
+every point is symmetric. (Run the Baire argument of §3.2 with $G$ replaced by $S$ minus the closure of the points of types (i)–(ii).)
 
 **Extension to $\mathbb R^d$** [proved]. If $\varphi$ is admissible, $\mu$ is $\varphi$-symmetric on $\mathbb R^d$, and $\mu(B(0,R))\le CR^s$ for large $R$ with
 $s<3$, then Proposition D puts $S$ in a 2-plane, power growth holds, and Theorem P applies in that plane. So $\mu$ is Mattila-symmetric,
 and Corollary P applies [conditional on K9–K10].
+
+---
+
+## 4. Status of P110-Q4, corrected conjecture, smallest missing lemmas
+
+**Answer to the question as posed.**
+- $d=1$: **yes**, for every admissible $\varphi$ and even every $\varphi\in\mathfrak F$, with no growth assumption (Theorem 1).
+- $d\ge2$: **no**, for every admissible $\varphi$ (Proposition H). Counterexamples: the honeycomb; the triangular lattice $A+\mathbb Zv$ with
+  unequal coset weights; and their products with $\mathbb Z^{d-2}$ and, for $d\ge3$, with $\mathcal H^{d-2}$.
+
+The failure is "only" in the discrete direction for $d=2$. Under Gaussian growth, non-atomic planar $\varphi$-symmetric measures are
+JNT measures (Corollary P, conditional on Mattila 1995), and atomic ones are exactly the discrete symmetric measures in Mattila's
+sense (Corollary T.2), independently of $\varphi$.
+
+**Corrected question Q$'(d)$** [open for $d\ge3$]. Is every $\varphi$-symmetric measure on $\mathbb R^d$ of the form $\nu\otimes\mathcal H^k|_V$, with $V$ a
+$k$-dimensional subspace and $\nu$ a discrete Mattila-symmetric measure on $V^\perp$ (for $k=d$, $\nu=c\delta_0$)? (The product is
+$\varphi$-symmetric by Lemma 2.5 and Corollary T.2.)
+- True for $d=1$ (Theorem 1).
+- True for $d=2$ under Gaussian growth [conditional on K9–K10]. The non-atomic measures are $c\delta_0\otimes\mathcal H^2$,
+  $c\delta\otimes\mathcal H^1$, and (two-weight lattice on $L^\perp$)$\otimes\mathcal H^1$.
+- Consistent with every example known to us: Fact 0.3, Proposition H and its products.
+
+**Smallest missing lemmas.**
+- **(M1) Growth.** Every $\varphi$-symmetric measure on $\mathbb R^2$ satisfies $\log\mu(B(0,R))=O(R^2)$ (or any growth for which §3.1 works;
+  see the remark there). With (M1), Theorem P and Corollary P hold for all $\varphi$-symmetric planar measures. Evidence for:
+  - In $d=1$ all $\varphi$-symmetric measures have linear growth (Theorem 1).
+  - Mattila-symmetric measures are doubling at infinity (Mattila 1995, Lemma 3.8, as recalled in a commented-out passage of the JNT
+    source, TeX l. 905–923). JNT do not use it for $\varphi$-symmetric measures; they assume power growth instead (Lemmas 4.1, 4.6).
+    The same passage contains the remark "Issue: Doubling sequences of radii not sufficient to obtain maximal growth".
+  - Lemma 2.2 and Proposition D exclude bounded and too-thin supports.
+
+  Evidence against: none found.
+- **(M2) Discrete symmetric planar measures** (Mattila's open problem, NOTE K9). Describe all locally finite $S\subset\mathbb R^2$ with weights
+  such that every circle centred at a point of $S$ is balanced (Corollary T.2(d)). Known now:
+  - point masses and finite sets: only points (Lemma 2.2);
+  - lines: Theorem 1;
+  - growth exponent $<2$: Proposition D;
+  - examples outside $\mathcal J_2$: Proposition H.
+
+  Natural question: is every such configuration invariant under a group $\Gamma$ as in Fact 0.4 (a crystallographic group whose point
+  stabilisers fix no vector)? Not attempted.
+- **(M3) $d\ge3$, non-discrete.** The planar argument uses that a curve is either straight or has a supporting half-plane at its generic
+  points (§3.2). In $\mathbb R^3$, analytic surfaces with negative curvature have no supporting half-space, so a new idea is needed. The
+  Baire step and Lemmas T, 1.5, 2.6 and 2.7 hold in every dimension.
+- **(M4) Large scales only in $d=1$** (§1.6(e)).
+
+---
+
+## 5. Numerics (evidence only)
+
+`code_A/check_honeycomb.py` (output in `code_A/check_honeycomb_output.txt`) uses a $C^\infty$ admissible cut-off ($\varphi=1$ on $[0,1]$, $\varphi=0$ on
+$[1.8,\infty)$, smooth non-increasing in between). It evaluates $H(x,t)$ directly, for $x$ in a central patch and 41 scales
+$t\in[0.3,8]$ on a lattice patch of radius 40. Relative size $|H|/\sum|x-y|\varphi w$:
+- three-coset configurations $w=(1,1,0),(1,2,0),(1,2,3),(5,1,1),(1,1,1)$: $\le1.1\times10^{-12}$ (rounding level);
+- controls: $\mathbb Z^2$ with weights $1+((x+2y)\bmod3)$: $0.35$; honeycomb minus one atom: $0.5$; $\mathbb Z$ with 3-periodic weights: $0.5$;
+  $\mathbb Z$ with 2-periodic weights (symmetric by Theorem 1): $9\times10^{-17}$;
+- the distance from $2v$ to the honeycomb is $0.577>0$, so the honeycomb support is not point-symmetric.
+
+[numerical] These agree with Proposition H, Theorem 1 and Lemma 1.4. They are not used in any proof.
+
+## 6. Ledger (constructor A; nothing audited yet)
+
+| Claim | Tag | Where |
+|---|---|---|
+| Theorem 1 (T1, $d=1$, all $\varphi\in\mathfrak F$, no growth) | [proved] | §1 |
+| Weakenings (a)–(d); small-scale classification | [proved] | §1.6 |
+| Large scales only | [open] | §1.6(e) |
+| Fact 0.3 ($\mathcal J_d$ is $\varphi$-symmetric), Fact 0.4 | [proved] | §0 |
+| Lemma T, Corollaries T.1, T.2 | [proved] | §2.1 |
+| Proposition H and products (counterexamples, all $d\ge2$) | [proved] + [numerical] | §2.2, §5 |
+| Lemma 2.2 (bounded support $\Rightarrow$ point) | [proved] | §2.2 |
+| Lemma 1.5 (open pieces) | [proved] | §1.5 |
+| Proposition D, Corollary D$'$ | [proved] (uses JNT 4.4, 4.6 re-checked) | §2.4 |
+| Lemma 2.5 (products) | [proved] | §2.5 |
+| Lemmas 2.6, 2.7 (half-space, segment) | [proved] | §2.6 |
+| Theorem P (planar, Gaussian growth $\Rightarrow$ Mattila-symmetric) | [proved] | §3 |
+| Corollary P (non-atomic planar $\Rightarrow\mathcal J_2$) | [conditional on Mattila 1995 via K9–K10] | §3.3 |
+| Doubly exponential growth version of Theorem P | [sketch] | §3.1 remark |
+| Q$'(d)$, $d\ge3$; (M1)–(M4) | [open] | §4 |

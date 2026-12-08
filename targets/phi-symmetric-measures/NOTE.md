@@ -40,8 +40,10 @@ Borel measure." Also "We denote by $\operatorname{supp}(\mu)$ the closed support
 **Unprinted precursor (TeX l. 865–871, inside a comment environment, not in the PDF).** The same question for Mattila's
 symmetric measures: "just for fun we pose the following question: Suppose that $\mu$ is a symmetric measure. Does there exist a
 linear subspace $V$ [...] and a uniformly discrete set $E$ that is symmetric about each of its points [...] such that
-$\mu=\sum_{x\in E}f(x)\mathcal H^k|_{V+x}$?" The same comment block (TeX l. 907–921) sketches Mattila's one-dimensional list:
-$c\mathcal H^1|_L$, a single Dirac mass, or $\sum_n(a_1\delta_{x+2n\ell}+a_2\delta_{x+(2n-1)\ell})$.
+$\mu=\sum_{x\in E}f(x)\mathcal H^k|_{V+x}$?" A later comment block (TeX l. 905–923) recalls Mattila's doubling-at-infinity lemma for
+symmetric measures (Lemma 3.8 of [Mat2]) and Mattila's one-dimensional list (Lemma 3.6 of [Mat2]): $c\mathcal H^1|_L$, a single Dirac mass,
+or $\sum_n(a_1\delta_{x+2n\ell}+a_2\delta_{x+(2n-1)\ell})$; it also contains the note "Issue: Doubling sequences of radii not sufficient to obtain
+maximal growth, do not know how measure behaves in the meanwhile."
 
 **Openness block** (`catalog/openness/B_riesz.md`, P110-Q4). Status STILL OPEN; most recent confirmation: P. Mattila's survey
 arXiv:2112.00540 (TeX l. 2335 of the arXiv source, about symmetric measures in $\mathbb R^n$): "We could not say very much about

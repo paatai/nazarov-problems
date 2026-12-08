@@ -60,4 +60,5 @@ switch through (π_2, y, π_4) and not ω-maximal; the configuration has 14 clas
 (d = 2, ν({max Θ}) ≥ 0.99: P(M_n ≤ n+1−m) ≤ 40^{−(m−1)} (blind A: even 92^{−m}), and Q1 ⟺ (Sat)). **Withdrawn:** S15 / C7b (its hypothesis (ML-B) is false:
 blind B §B6.4, hostile H1, H1''). **Pending:** S14' (blind check). No case of Q1 is proved: this is a reduction (Q1 ⟺ the percolation statement (Sat) when the top
 weight percolates) plus obstructions, so N210 keeps progress none (red disk) unless (ML-Sat) is proved for some regime (constructor B running).
+- Blind check of S14', level 1 (statement only): bc-125ef045… → `blind_reconstruction_C.md` (launched 05:02 PT).
 
