@@ -431,7 +431,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   md5 7227abea…): PASS WITH FIXES, 3 required: R1 (label Remark 4.9 a sketch), R2 (= audit 2's R1, Fubini), R3 (§9: the heuristic that Prop 4.3's
   proof cannot extend to Problem 2 (= ML1) is FALSE — exact Lipschitz graph cones are star-shaped about εe_d for every ε > 0, and by Euler's identity
   |F − y′·∇F| ≤ C_Lβ|y′| for Θ(T), so star-shapedness about aρe_d with a = O(β) survives; the auditor sketches N(ρ) ≤ (1 + 16C_Lβ)N(2ρ) for
-  β < 1/(33C_L), with numerics). Revision 1 launched (applies R3's neutral wording). Constructor B (ML1 = Problem 2 in full) launched in parallel.
+  β < 1/(33C_L), with numerics). Revision 1 (bc-2b8468ce…; applies R3's neutral wording) and, in parallel, constructor B on ML1 = Problem 2 in full
+  (targets/boundary-doubling-lipschitz/constructor_B.md; bc-0566d05d…) running; if ML1 is verified, paper v2.
 - The remaining untargeted open problems are rated low tractability or are verification tasks of claimed 2026 preprints (UNCLEAR: N084,
   N097, N098, N143, N145, N153), which are not targets. (Written before the deadline extension; the 12:45 PT time box stands, and promising
   results can get a constructor B.)
