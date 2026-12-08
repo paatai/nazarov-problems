@@ -76,6 +76,7 @@ M_l = l!(log l)^l: D = max G_2k/G_k (k <= 2000) = 1.6309; M_k <= D^(3k) tilde M_
 (g) log m_{k_{n+1}} <= k_{n+1} for n = 1, 2, 3: [-7.856, -53.598, -1475.936]   [OK]
 (g) m_{2k_n}^(1/(2k_n)) / m_{k_{n+1}}^(1/k_{n+1}) for n = 1, 2, 3: [1.2774, 1.9084, 7.364]   [OK]
 Remark 7.18: m_1 = 4 and m_{k+1}/m_k <= max(4, k+1) for k < 2^17: (4, True)   [OK]
+Example 7.17, after the list: varrho_i <= 4 i^2 (exact), hence M^sharp_l <= 4^l (l!)^2, for l <= 2^17: (True, True)   [OK]
 
 == Remark 7.5(b): Gevrey sequences ==
 (k+1)^s <= 2^(sk) for s in {1.5, 2, 3}, k < 300: True   [OK]

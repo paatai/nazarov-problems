@@ -306,6 +306,10 @@ ratios = [math.exp(logm[2 * kn[n]] / (2 * kn[n]) - logm[kn[n + 1]] / kn[n + 1]) 
 report("(g) m_{2k_n}^(1/(2k_n)) / m_{k_{n+1}}^(1/k_{n+1}) for n = 1, 2, 3", [round(r, 4) for r in ratios], ratios[0] < ratios[1] < ratios[2])
 ok = all(rho[k + 1] / (k + 1) <= max(4, k + 1) for k in range(0, KMAX))
 report("Remark 7.18: m_1 = 4 and m_{k+1}/m_k <= max(4, k+1) for k < 2^17", (rho[1], ok), rho[1] == 4 and ok)
+ok_exact = all(rho[i] <= 4 * i * i for i in range(1, KMAX + 1))
+ok_log = all(logM[l] <= l * math.log(4) + 2 * math.lgamma(l + 1) + TOL for l in range(KMAX + 1))
+report("Example 7.17, after the list: varrho_i <= 4 i^2 (exact), hence M^sharp_l <= 4^l (l!)^2, for l <= 2^17",
+       (ok_exact, ok_log), ok_exact and ok_log)
 
 print()
 print("== Remark 7.5(b): Gevrey sequences ==")

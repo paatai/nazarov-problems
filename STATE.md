@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:07 PT (= 23:07 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:09 PT (= 23:09 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -553,7 +553,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   md5 c6982b9c… / c382699e…; commit c4d1b191; new §1.3 and Section 7; flagged: Q_M exponent in Lemma 7.2(b), the t = e^s proof, the Bang example,
   hostile-only items, Remark 7.20, Denjoy pages, Rudin locators); paper audit v2 1 (14:56 PT; AUDIT_paper_1_v2.md): PASS WITH FIXES, 3 required
   (wording: Remark 3.4's open question fails trivially for M_l = (l!)^{1/2}; Theorem A_M applies to M♯ after domination; the use of strong
-  log-convexity misdescribed in one sentence); v2 revision 1 (bc-46c174ed…) running, then confirmations by both v2 auditors; paper audit v2 2 (14:45 PT;
+  log-convexity misdescribed in one sentence); v2 revision 1 done (15:08 PT; md5 357506b7… / 13b6e42e…; 26 pp.; R1–R3 verbatim; optional audit 1 O1–O3,
+  audit 2 O2, O4, O6); confirmations by both v2 auditors running; paper audit v2 2 (14:45 PT;
   AUDIT_paper_2_v2.md): PASS, 0 required fixes, 6 optional (every new result of §1.3 and Section 7 re-derived; 98 numerical checks).
 - lpp-weights / N211: Lemma (M) (linearly many turns) under heavy lower tails; constructor B done (13:09 PT; unaudited; commit c45cae75, md5
   56aec431…): Thm 5.1 = Lemma (M), Thm 6.1 = (M′) under (H) (E e^{t₀ω⁺} < ∞, E ω⁻ < ∞, non-degenerate; atomicity not needed) via zigzag detour

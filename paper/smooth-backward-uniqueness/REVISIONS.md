@@ -230,3 +230,208 @@ Applied; see audit 1 O6.
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+---
+
+# Version 2, revision 1
+
+Everything above this line is the unchanged record of version 1. This section records the revision of version 2 (commit c4d1b191) after its two paper audits:
+
+- `AUDIT_paper_1_v2.md` (md5 `fa2e69815552c356ca6e16a87a1258bb`): PASS WITH FIXES, with 3 required fixes (R1–R3, all wording) and 5 optional suggestions (O1–O5).
+- `AUDIT_paper_2_v2.md` (md5 `2ecaa106dc1fef4b8829d70f0d54d573`): PASS, with 0 required fixes and 6 optional suggestions (O1–O6).
+
+All three required fixes are applied with the auditor's exact texts. The adopted optional suggestions are audit 1 O1, O2 and O3 and audit 2 O2, O4 and O6. Audit 2 O3 is merged with audit 1 O2, which concerns the same phrase of the abstract. The suggestions not adopted are listed at the end with reasons.
+
+No statement of a theorem, lemma, proposition or corollary changed, and no proof changed. The changes are in the abstract, the last paragraph of §1.3, §1.5, two paragraphs of §1.6, Remark 7.7(a), the sentence after the list (a)–(g) of Example 7.17, and the paragraph "Quasi-analytic classes" of §8.
+
+## Versions
+
+| file | audited (version 2) | revised (version 2, revision 1) |
+|---|---|---|
+| `main.tex` | md5 `c6982b9c697db2234a233a57862efd14`, 1070 lines | md5 `357506b7dde78f040d73054646a4f2bc`, 1070 lines |
+| `main.pdf` | md5 `c382699ebc7bb7ba7da59c8a4b88d631`, 26 pages | md5 `13b6e42ebec0232179fd6956002371d5`, **26 pages** |
+| `code/check_v2.py` | md5 `4647cdf8936deddf8cfe53c85fec56d4` | md5 `22776a66e866f3d33253235adffd0fdc` (one check added) |
+| `code/check_v2_output.txt` | md5 `0de0ab2c9a3833367ccfc51d7d8dea4e`, 62 checks | md5 `1ef9d31d4f21842e8bf2af4247bab82d`, 63 checks |
+
+**Line numbers.** Every edit replaced text inside a paragraph that occupies a single source line, and no line was added or removed. So old and new line numbers coincide ("l. n → l. n" below). The changed lines are 45, 173, 181, 190, 192, 802, 945 and 981. Page numbers refer to the revised PDF.
+
+## Build and checks
+
+- Four `pdflatex` passes (`timeout 600 nice -n 10`) in a fresh /tmp directory, all with exit code 0; only `main.pdf` was copied back, and there are no auxiliary files in the paper directory. The final `main.log` has no warnings, no overfull or underfull boxes, no undefined references or citations and no rerun request; its only hit for these words is the banner of the package `rerunfilecheck`.
+- 26 pages, as before; the bibliography still starts on p. 25, and the mandated acknowledgment line is still the last line before it. Only the page break between pp. 23 and 24 moved.
+- `pdftotext`: no `??`. The new cross-references print as intended: Remark 3.4 (`rem:sharp`), Lemmas 7.1 and 7.2, Corollaries B_M, 7.8 and 7.9, Remark 7.5(a) and Remark 7.20.
+- `pdfinfo`: Title unchanged, Author "Curated by Paata Ivanisvili", Creator and Producer empty. The `\author` line, `pdfauthor` and the acknowledgment line are unchanged.
+- A grep over `main.tex`, the PDF text and `code/` for names of companies, labs, products or software agents and for e-mail addresses finds only the mandated acknowledgment line.
+- `code/check_v2.py` (`timeout 600 nice -n 10`, about 2 s): 63 checks, all `[OK]`, ending with "All checks passed.". The new check confirms the inequality \(M^\sharp_l\le4^l(l!)^2\) that R2 adds to Example 7.17: it checks \(\varrho_i\le4i^2\) exactly and the product inequality in logarithms, for \(l\le2^{17}\). The other 62 output lines are byte-identical to the previous output. `code/check_constants.py` is unchanged, and its rerun output is identical to `code/check_constants_output.txt`.
+
+## Required fixes (audit 1)
+
+### R1 — the open question included sequences for which Theorem A_M is false
+
+*(a) §1.3, last paragraph, l. 173 → l. 173 (p. 5).* Old:
+
+```
+We do not know whether Theorem~\ref{thm:AM} and Corollary~\ref{cor:BM} hold for every log-convex $M$ with $M_0=1$ and $C\{M\}$ quasi-analytic.
+```
+
+New (the auditor's text):
+
+```
+We do not know whether Corollary~\ref{cor:BM} holds for every log-convex $M$ with $M_0=1$ and $C\{M\}$ quasi-analytic, nor whether Theorem~\ref{thm:AM}, with a constant depending on $M$ in place of $Q_M$, holds for every such $M$ with $M_1=1$ and $M_l\ge c^l\,l!$ for some $c>0$ and all $l$; some lower bound of this kind is needed, since for $\cG=0$ Remark~\ref{rem:sharp} excludes, for instance, $M_l=(l!)^{1/2}$.
+```
+
+*(b) §8, paragraph "Quasi-analytic classes", first sentence, l. 981 → l. 981 (p. 25).* Old:
+
+```
+Do Theorem~\ref{thm:AM} and Corollary~\ref{cor:BM} hold for every log-convex sequence $M$ with $M_0=1$ and $C\{M\}$ quasi-analytic?
+```
+
+New (the auditor's text):
+
+```
+Does Corollary~\ref{cor:BM} hold for every log-convex sequence $M$ with $M_0=1$ and $C\{M\}$ quasi-analytic? Does Theorem~\ref{thm:AM}, with a constant depending on $M$ in place of $Q_M$, hold for every such $M$ with $M_1=1$ and $M_l\ge c^l\,l!$ for some $c>0$ (by Remark~\ref{rem:sharp}, some lower bound of this kind is needed)?
+```
+
+The auditor's main proposal was used, not the minimal alternative (deleting "Theorem~\ref{thm:AM} and"). The next sentence of §1.3 ("we give such a sequence $M^\sharp$") is unchanged. As the audit notes, \(M^\sharp\) satisfies the new lower bound after normalization, since \(M^\sharp_l/4^l\ge4^{-l}l!\) by Example 7.17(d). A scratch recomputation (not saved) confirms the audit's numbers for \(M_l=(l!)^{1/2}\) and \(\mathcal G=0\): with \(Q_M=40\) and \(t=1\), the lower bound of Remark 3.4 first exceeds (1.9) at \(k=4322\).
+
+### R2 — "our results do not apply" to M♯ is not true of Theorem A_M
+
+*(a) §1.3, last paragraph, l. 173 → l. 173 (p. 5).* Old:
+
+```
+so that our results do not apply to it,
+```
+
+New (the auditor's text):
+
+```
+so that our backward uniqueness results do not apply to it,
+```
+
+*(b) Example 7.17, second sentence of the paragraph after the list (a)–(g), l. 945 → l. 945 (p. 24).* Old:
+
+```
+So our results do not apply under \eqref{eq:GM} with $M=M^\sharp$, even after domination.
+```
+
+New (the auditor's text):
+
+```
+So Corollaries~\ref{cor:BM}, \ref{cor:BMprime} and~\ref{cor:CM} do not apply under \eqref{eq:GM} with $M=M^\sharp$, even after domination. Theorem~\ref{thm:AM}, which does not use quasi-analyticity, still applies after domination, for instance by $(l!)^2$, since $M^\sharp_l\le4^l(l!)^2$ by (c); but every strongly log-convex sequence that dominates $M^\sharp$ has a class that is not quasi-analytic.
+```
+
+The inequality \(M^\sharp_l\le4^l(l!)^2\) follows from (c), since \(\max\{4,i^2\}\le4i^2\) for \(i\ge1\). It is the one new numerical inequality in Section 7, and the new check in `code/check_v2.py` confirms it (see "Build and checks"). The abstract, which used the same phrase, is changed under audit 1 O2 below.
+
+### R3 — how strong log-convexity is used
+
+*§1.3, first sentence of the last paragraph, l. 173 → l. 173 (p. 4).* Old:
+
+```
+and we use it only through an inequality for weighted compositions (Lemma~\ref{lem:W}).
+```
+
+New (the auditor's text):
+
+```
+and we use it only through the elementary inequalities of Lemmas~\ref{lem:weights} and~\ref{lem:W}, the second of which is an inequality for weighted compositions.
+```
+
+## Adopted optional suggestions
+
+### Audit 1 O1 — the inequality behind the classical composition theorem
+
+*§1.5, paragraph on Theorem A_M and Corollary B_M, l. 181 → l. 181 (p. 5).* Old:
+
+```
+Without the factors $\lambda_{a_i}^{1/2}$, this is the inequality behind the classical composition theorem
+```
+
+New (the auditor's text):
+
+```
+Without the factors $\lambda_{a_i}^{1/2}$ and $m_2^{(l-1)/2}$, this is the inequality behind the classical composition theorem
+```
+
+### Audit 1 O2 and audit 2 O3, merged — the abstract
+
+*Abstract, l. 45 → l. 45 (p. 1).* Old:
+
+```
+we give such a sequence to which our results do not extend.
+```
+
+New:
+
+```
+we give such a sequence to which our uniqueness results do not apply.
+```
+
+This deviates from both auditors' texts. Audit 1 O2 proposed "our uniqueness results do not extend", for consistency with R2. Audit 2 O3 proposed "our results do not apply", to match §1.3 and Example 7.17. Audit 2's exact text would contradict R2, since Theorem A_M does apply to \(M^\sharp\) after domination. The merged text takes "uniqueness" from audit 1 and "apply" from audit 2, so the abstract now matches the corrected §1.3 ("our backward uniqueness results do not apply to it") and Example 7.17.
+
+### Audit 1 O3 — redundant clause in Remark 7.7(a)
+
+*Remark 7.7(a), l. 802 → l. 802 (p. 20).* Old:
+
+```
+(a) For $N_k=k!$, Lemma~\ref{lem:identityM}, combined with the Denjoy--Carleman theorem, gives only the special case
+```
+
+New (the auditor's deletion):
+
+```
+(a) For $N_k=k!$, Lemma~\ref{lem:identityM} gives only the special case
+```
+
+Audit 2 O5 concerns the same clause. Its concern, that the clause reads as if the theorem were an extra ingredient, is removed by the deletion.
+
+### Audit 2 O2 — heuristic status in §8
+
+*§8, paragraph "Quasi-analytic classes", l. 981 → l. 981 (p. 25).* Old:
+
+```
+By Lemma~\ref{lem:noweight} and the heuristic Remark~\ref{rem:heuristic}, a proof for $M^\sharp$ would need cancellations in the Fa\`a di Bruno sum or a mechanism other than quasi-analyticity in time.
+```
+
+New (the auditor's text):
+
+```
+Lemma~\ref{lem:noweight} and the heuristic Remark~\ref{rem:heuristic} suggest that a proof for $M^\sharp$ would need cancellations in the Fa\`a di Bruno sum or a mechanism other than quasi-analyticity in time.
+```
+
+### Audit 2 O4 — time regularity in the class of M
+
+*§1.6, paragraph "Quasi-analytic classes", l. 190 → l. 190 (p. 6).* Old:
+
+```
+The point of Theorem~\ref{thm:AM} is that regularity in time in the class of the nonlinearity persists for degenerate and indefinite $A$, with constants that do not depend on $A$.
+```
+
+New (the auditor's text):
+
+```
+The point of Theorem~\ref{thm:AM} is that regularity in time in the class of the nonlinearity persists for degenerate and indefinite $A$ (on half-lines, for derivation-closed $M$; Remark~\ref{rem:timeclass}(a)), with constants that do not depend on $A$.
+```
+
+### Audit 2 O6 — Lemma 7.19 in the novelty paragraph
+
+*§1.6, paragraph "Novelty", l. 192 → l. 192 (p. 6).* Old:
+
+```
+and for Lemma~\ref{lem:noweight} on the limits of our method.
+```
+
+New (the auditor's text):
+
+```
+and for Lemma~\ref{lem:noweight}, which concerns the limits of our method (Remark~\ref{rem:heuristic}).
+```
+
+## Suggestions not adopted
+
+- **Audit 1 O4** (Lemma 7.19, the choice \(v_i:=i\,\xi_i\)): it simplifies a proof that both audits found correct; it is not a correction, and it would change the mathematics of the proof.
+- **Audit 1 O5** (Remark 7.20, transfer to \((0,\infty)\) by \(y(t):=f(\log t)\)): it adds a new mathematical claim (the bound \(\sum_l|s(k,l)|\,l!\le C^kk!\) for Stirling numbers of the first kind) that would need its own proof, inside a remark that is labelled heuristic.
+- **Audit 2 O1** (citations of Tanabe 1967 and Kannai–Raimondo 2013 in §1.6): it adds two references known to the auditor only from abstracts and metadata, and it would renumber the bibliography; it is not a correction.
+- **Audit 2 O3, exact text** ("our results do not apply"): it would contradict R2; merged with audit 1 O2 instead (see above).
+- **Audit 2 O5** (Remark 7.7(a), "whose proof uses the Denjoy--Carleman theorem"): superseded by audit 1 O3, which deletes the same clause.
+
+Audit 2's observation on Lemma 7.2(b) asks for no change. Its note for `STATUS.md` (item 11, the Rudin locators) is taken up in `STATUS.md`, part "Version 2", which also records the version-2 audits and this revision.

@@ -56,9 +56,11 @@ after the first two paper audits, and the md5 values listed there predate the au
 
 # Version 2
 
-- Files: `main.tex` md5 c6982b9c697db2234a233a57862efd14 (1070 lines; version 1: 677 lines); `main.pdf` md5
-  c382699ebc7bb7ba7da59c8a4b88d631; **26 pp.** (version 1: 16 pp.).
-- Build: four pdflatex passes (`nice -n 10`) in a fresh /tmp directory, with only `main.pdf` copied back. There are no warnings, no
+- Files (**version 2, revision 1**): `main.tex` md5 357506b7dde78f040d73054646a4f2bc (1070 lines); `main.pdf` md5
+  13b6e42ebec0232179fd6956002371d5; **26 pp.** Version 2 as audited (commit c4d1b191): `main.tex` md5
+  c6982b9c697db2234a233a57862efd14 (1070 lines), `main.pdf` md5 c382699ebc7bb7ba7da59c8a4b88d631, 26 pp. Version 1: 677 lines,
+  16 pp. Revision 1 is described in "Version 2, revision 1" below and in `REVISIONS.md`.
+- Build (done this way for version 2 and again for revision 1): four pdflatex passes (`nice -n 10`) in a fresh /tmp directory, with only `main.pdf` copied back. There are no warnings, no
   undefined references or citations, no over- or underfull boxes and no rerun request, and there are no auxiliary files in the paper
   directory. `pdfinfo` gives Author "Curated by Paata Ivanisvili", with Creator and Producer empty. The title, the author line
   (`\author{\NoCaseChange{Curated by Paata Ivanisvili}}`) and the mandated acknowledgment line are unchanged. A grep over `main.tex`,
@@ -72,10 +74,14 @@ after the first two paper audits, and the md5 values listed there predate the au
 - Answer: still **PARTIAL; the Question is open** for general C^∞ nonlinearities (N181 stays PARTIAL, as in the coordinator's
   verdict). Version 2 adds time regularity and backward uniqueness for nonlinearities with ‖D^l𝒢‖ ≤ C M_l ρ^(−l), where M_0 = 1 and
   M_l/l! is log-convex, the uniqueness when the Denjoy–Carleman class C{M} is quasi-analytic. Open, as stated in the abstract, §1.3
-  and §8: every log-convex M with C{M} quasi-analytic (our results do not apply to the sequence M♯ of Example 7.17), and the C^∞ case.
+  and §8: backward uniqueness for every log-convex M with C{M} quasi-analytic, and the C^∞ case. Our backward uniqueness results
+  do not apply to the sequence M♯ of Example 7.17, even after domination, although Theorem A_M does apply to it after domination
+  by (l!)². Since revision 1, §1.3 and §8 ask the question for Theorem A_M only for log-convex M with M_1 = 1 and M_l ≥ c^l l!
+  (audit 1 R1 and R2).
 
 ## Version 2: what changed and where
-Line numbers refer to version 2 of `main.tex`.
+Line numbers refer to version 2 of `main.tex`; they are unchanged in revision 1, which added or removed no lines. This list
+compares the first draft of version 2 with version 1. The wording changes of revision 1 are listed in "Version 2, revision 1" below.
 - Preamble (l. 17): an `example` environment. MSC (l. 41): 26E10 added. Keywords (l. 42): "quasi-analytic classes, Denjoy–Carleman
   classes" added.
 - Abstract (l. 45): a sentence on Theorem A_M and Corollary B_M, with the example l!(log(l+e))^l. The sentence on what is open now
@@ -182,15 +188,22 @@ As in the coordinator's verdict and `audit_hostile_B.md`:
    Theorem A_M and Corollary B_M do not apply to it even after domination; for M♯, every weight with properties (A) and (B) defines a
    class without an identity theorem (Lemma 7.19); and the reading of (A) and (B) as what a term-by-term estimate of the Faà di Bruno
    sum needs is heuristic (Remark 7.20; constructor ledger B2-16). Check the abstract ("a sequence to which our results do not
-   extend"), §1.3 and §8 for overclaiming.
+   extend"), §1.3 and §8 for overclaiming. [Revision 1, audit 1 R2: "Theorem A_M ... do not apply to it even after domination"
+   was wrong. Theorem A_M does not use quasi-analyticity, and it applies after domination by (l!)², since M♯_l ≤ 4^l(l!)². What
+   fails for M♯ are Corollaries B_M, 7.8 and 7.9. The paper now says so in §1.3 and Example 7.17, and the abstract reads "our
+   uniqueness results do not apply".]
 9. §8: the formulations of the open questions (log-convex M with quasi-analytic class; whether bounded solutions are quasi-analytic
    in time for M = M♯, even for A = I; whether condition (ii) of Proposition 7.14 alone suffices for domination).
 10. [De]: the pages 1329–1331 follow zbMATH (JFM 48.0295.01) and the table of contents of vol. 173 of the Comptes Rendus; the
     bibliography of [Ra] gives 1320–1322. Denjoy's note was not read; the attribution of the quasi-analyticity of these sequences
-    to it follows [Ra] and the Encyclopedia of Mathematics (article "Quasi-analytic class").
+    to it follows [Ra] and the Encyclopedia of Mathematics (article "Quasi-analytic class"). [Version-2 audits: paper audit 1
+    confirmed 1329–1331 in a scan of the volume, and paper audit 2 with zbMATH and the table of contents; the 1320–1322 of [Ra] is
+    a slip there.]
 11. [Ru]: the locators §19.6 (the classes C{M_n}), §19.8 (quasi-analyticity) and Theorem 19.11 (Denjoy–Carleman) could not be
     re-read; hostile audit B §4.2 confirms them from the auditor's reading and from secondary sources. The paper uses the theorem only
-    for log-convex M with M_0 = 1.
+    for log-convex M with M_0 = 1. [Version-2 audits: paper audit 1 confirmed §19.6, Definition 19.8 and Theorem 19.11 in the 3rd
+    edition. Paper audit 2 confirmed Theorem 19.11, and the convention of flatness at 0 through the proof of Theorem 19.10, from a
+    scan of pp. 379–380, but did not see §19.6 itself.]
 12. §7.1: the dictionary to the conventions of [RS1, RS2] (their weight is m; "log-convex" there = strongly log-convex here when
     m_0 = 1; "weakly log-convex" there = M log-convex here), checked in [RS1, §2.1] and [RS2, §1.1].
 
@@ -227,9 +240,10 @@ Twenty-six items; [De], [Ra], [RS1], [RS2] and [Ru] are new. DOIs are not printe
   Theorem 19.11; see item 11 above.
 
 ## Version 2: reproducibility (`code/`)
-- `code/check_v2.py` (md5 4647cdf8936deddf8cfe53c85fec56d4) is new. It runs single-threaded (`nice -n 10`) in about 2 s, using the
-  standard library and mpmath. Its output is `code/check_v2_output.txt` (md5 0de0ab2c9a3833367ccfc51d7d8dea4e): 62 checks, all pass,
-  ending with "All checks passed." It checks:
+- `code/check_v2.py` is new in version 2: md5 22776a66e866f3d33253235adffd0fdc in revision 1 (4647cdf8936deddf8cfe53c85fec56d4 as
+  audited; revision 1 added one check). It runs single-threaded (`nice -n 10`) in about 2 s, using the standard library and mpmath.
+  Its output is `code/check_v2_output.txt`: md5 1ef9d31d4f21842e8bf2af4247bab82d in revision 1, with 63 checks (0de0ab2c9a3833367ccfc51d7d8dea4e
+  and 62 checks as audited). All checks pass, and the output ends with "All checks passed." It checks:
   - Lemma 7.2 (a), (b) and the second inequality of its proof, exhaustively over all compositions with j ≤ 15, for eight log-convex
     sequences with m_0 = m_1 = 1 (l!, Gevrey, Examples 7.11 and 7.12 normalized, a kinked and three random sequences), including
     equality at a = (1, …, 1);
@@ -240,7 +254,9 @@ Twenty-six items; [De], [Ra], [RS1], [RS2] and [Ru] are new. DOIs are not printe
     construction;
   - Example 7.12 for p = 1, 2, 3 (convexity, the bounds for M_{l−1}/M_l and M_{l+1}/M_l, the antiderivative of Φ_p, the constant
     1.951) and the β > 1 bound;
-  - Remark 7.13, Proposition 7.14 (on l!(log l)^l), Example 7.17 (a)–(g) for k ≤ 2^17, Remark 7.18 and Remark 7.5(b).
+  - Remark 7.13, Proposition 7.14 (on l!(log l)^l), Example 7.17 (a)–(g) for k ≤ 2^17, Remark 7.18 and Remark 7.5(b);
+  - since revision 1, the inequality M♯_l ≤ 4^l(l!)² that audit 1 R2 adds after the list in Example 7.17, for l ≤ 2^17. The check
+    is ϱ_i ≤ 4i² in exact integers, together with the product inequality in logarithms. The other 62 output lines are unchanged.
 - `code/check_constants.py` is unchanged; rerun from a /tmp copy, its output is identical to `code/check_constants_output.txt`.
 
 ## Version 2: status
@@ -248,4 +264,33 @@ Twenty-six items; [De], [Ra], [RS1], [RS2] and [Ru] are new. DOIs are not printe
   0c1ed1fd177e3448d33cf0b269a0707c, 16 pp. The version-1 audit files (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `REVISIONS.md`)
   are unchanged.
 - Version 2 (first draft): `main.tex` md5 c6982b9c697db2234a233a57862efd14, `main.pdf` md5 c382699ebc7bb7ba7da59c8a4b88d631, 26 pp.
-- **Version 2: awaiting two independent paper audits**
+- Paper audit 1, version 2 (`AUDIT_paper_1_v2.md`, md5 fa2e69815552c356ca6e16a87a1258bb): **PASS WITH FIXES**. It has three
+  required wording fixes: R1, the open question in §1.3 and §8 included sequences such as (l!)^{1/2}, for which Theorem A_M is
+  false; R2, "our results do not apply" to M♯; R3, how strong log-convexity is used. It also makes five optional suggestions.
+- Paper audit 2, version 2 (`AUDIT_paper_2_v2.md`, md5 2ecaa106dc1fef4b8829d70f0d54d573): **PASS**, with 0 required fixes and six
+  optional suggestions.
+- Version 2, revision 1: `main.tex` md5 357506b7dde78f040d73054646a4f2bc, `main.pdf` md5 13b6e42ebec0232179fd6956002371d5, 26 pp.
+  See "Version 2, revision 1" below and `REVISIONS.md`, section "Version 2, revision 1".
+- **Status: Version 2, revision 1 — awaiting confirmation by both paper auditors**
+
+## Version 2, revision 1
+- Required fixes: R1–R3 of paper audit 1 are applied with the auditor's exact texts, at l. 173 (R1(a), R2(a), R3), l. 981 (R1(b))
+  and l. 945 (R2(b)). For R1 the main proposal was used, not the minimal alternative.
+- Adopted optional suggestions:
+  - audit 1 O1 (§1.5, l. 181) and O3 (Remark 7.7(a), l. 802; this deletion also settles audit 2 O5);
+  - audit 2 O2 (§8, l. 981), O4 (§1.6, l. 190) and O6 (§1.6, l. 192);
+  - audit 1 O2 and audit 2 O3, merged (abstract, l. 45): "we give such a sequence to which our uniqueness results do not apply".
+    This takes "uniqueness" from audit 1 and "apply" from audit 2, whose exact text "our results do not apply" would contradict R2.
+- Not adopted:
+  - audit 1 O4 (a simpler proof of Lemma 7.19; the current proof is correct);
+  - audit 1 O5 (a new claim inside the heuristic Remark 7.20, which would need its own proof);
+  - audit 2 O1 (two new references, known to the auditor only from abstracts; it would renumber the bibliography);
+  - audit 2 O5 (superseded by audit 1 O3).
+- Unchanged: the statements of all theorems, lemmas, propositions and corollaries, and all proofs. The numbering of every labelled
+  item and every citation is unchanged (compared in the `.aux` files of both builds), and so is the page of every labelled item.
+  Also unchanged: the title, the author line, `pdfauthor`, the acknowledgment line and the bibliography (26 items).
+- Build: as above (four passes, exit code 0, clean log, 26 pp., bibliography from p. 25, `pdftotext` without `??`, `pdfinfo` as
+  above). The name grep was repeated over `main.tex`, the PDF text, `code/`, `STATUS.md` and `REVISIONS.md`.
+- Edited files: `main.tex` (8 lines: 45, 173, 181, 190, 192, 802, 945, 981), `main.pdf`, `code/check_v2.py` (one check),
+  `code/check_v2_output.txt`, `STATUS.md` (this part only) and `REVISIONS.md` (a section appended; the version-1 record is
+  unchanged). The audit files and the scratch directories `code_audit1_v2/` and `code_audit2_v2/` were not modified.
