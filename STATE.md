@@ -150,7 +150,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Follow-up constructors B (launched 01:28 PT 2026-12-08)
 - semi-one-sided (N134): constructor B done (01:52 PT; unaudited): (L*) for every head when F contains an arc of length ½ or a comb; Q5 log-free
   for interval concentration sets / radially decreasing majorants of |f|; general F open. Blind B (02:25 PT): S1–S5 VALID with much better
-  constants (S4 also classical: Paley–Wiener + two-constants). Hostile B (bc-ba051e7d…): running.
+  constants (S4 also classical: Paley–Wiener + two-constants). Hostile B (02:27 PT): no fatal error; Thm 1, Cor 4.3, Thm 2 valid; q = 1 and
+  Cor 5.2 partly known (Kovrijkine). **VERIFIED (second pass).** Paper version 2 writer: launching.
 - quasisymmetry-scale (N083): question (a) beyond j_{0,1} (non-sign-definite backgrounds; growing scales; obstructions) (bc-44cf173a…).
 - hinf-large (N140): constructor B done (02:10 PT; unaudited): exponent 2, C_*(β) ≤ 27.1β^{−2}; real-part form exactly of order β^{−2}
   (lower bound 0.675β^{−2} − 0.451). Hostile B (bc-6a0eb8ed…), blind B (bc-addc7101…): running.

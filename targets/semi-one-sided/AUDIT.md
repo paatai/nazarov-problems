@@ -55,3 +55,18 @@ classical route — Paley–Wiener plus the two-constants theorem averaged over 
 elementary (continuous weights only; says nothing about (L*) itself). Q5 for general sets remains open.
 Status: blind B passed; hostile audit B (bc-ba051e7d…) running.
 
+## Hostile audit B (bc-ba051e7d…, `audit_hostile_B.md`), finished 2026-12-08 02:27 PT — recorded by the coordinator
+No fatal error. VALID: Lemma 2.1, Proposition 3.1, Theorem 1 (√2·51200ⁿρ^{1/32}, independent of M and of the head), Corollary 4.3, Remark 4.4, §6.4, the
+spectral-avoidance claim of §7, Theorem 2 (uses the verified reduction correctly; the F produced always contains an arc of length ≥ 1/(2q)). VALID WITH FIXES:
+Corollary 5.2 (state f ∈ L²; the "Σ can be an interval" remark should cite constructor A's Theorems A and C); Proposition 6.1 (needs ρ > 0; false at ρ = 0).
+Remark 5.3: correctly tagged sketch with two slips; the auditor wrote out the complete classical argument. Numerics: 109 constant checks pass.
+Literature: Theorem 2 for q = 1 and Corollary 5.2 PARTLY KNOWN (a few lines from Paley–Wiener plus Kovrijkine's 2001 local Remez lemma, with C > 432);
+Theorem 1, Corollary 4.3 and Theorem 2 for q ≥ 2 new as far as we can tell.
+
+## Coordinator's verdict on the second pass (2026-12-08 02:27 PT)
+**VERIFIED (hostile audit B + blind reconstruction B):** Theorem 1 ((L*) for every head when F contains a comb / an arc of length ½), Corollary 4.3 (arcs of
+any length), Theorem 2 (Q5 log-free for concentration sets that are unions of ≤ q intervals), Corollary 5.2 (radially decreasing majorant of |f|; with f ∈ L²),
+Proposition 6.1 (with ρ > 0). Credits: q = 1 and Corollary 5.2 partly known (Paley–Wiener + Kovrijkine); Theorem 1, Corollary 4.3, Theorem 2 for q ≥ 2 new as far
+as we can tell. The blind's stronger constants (√2(2e)^n ρ^{1/4}; √2(e/ℓ)^n ρ^{ℓ/2}; C > 128q log(2eq)) are single-verified: usable in the paper only with complete
+proofs, flagged for the paper audits. N134 stays PARTIAL (stronger). Next: version 2 of paper/semi-one-sided/.
+

@@ -1,0 +1,8 @@
+n=   2: eig(sum psi psi^T) = [1. 1.], min_j ||psi_j||_* = 1.00000000 vs sqrt(3/(2n)) = 0.86602540, rho_min = 1.000000 vs 1/(sqrt2 sin(pi/2n)) = 1.000000
+n=   3: eig(sum psi psi^T) = [1. 1.], min_j ||psi_j||_* = 0.76603235 vs sqrt(3/(2n)) = 0.70710678, rho_min = 1.414214 vs 1/(sqrt2 sin(pi/2n)) = 1.414214
+n=   4: eig(sum psi psi^T) = [1. 1.], min_j ||psi_j||_* = 0.62500000 vs sqrt(3/(2n)) = 0.61237244, rho_min = 1.847759 vs 1/(sqrt2 sin(pi/2n)) = 1.847759
+n=   6: eig(sum psi psi^T) = [1. 1.], min_j ||psi_j||_* = 0.50518149 vs sqrt(3/(2n)) = 0.50000000, rho_min = 2.732051 vs 1/(sqrt2 sin(pi/2n)) = 2.732051
+n=  10: eig(sum psi psi^T) = [1. 1.], min_j ||psi_j||_* = 0.38736047 vs sqrt(3/(2n)) = 0.38729833, rho_min = 4.520147 vs 1/(sqrt2 sin(pi/2n)) = 4.520147
+n=  25: eig(sum psi psi^T) = [1. 1.], min_j ||psi_j||_* = 0.24498827 vs sqrt(3/(2n)) = 0.24494897, rho_min = 11.261362 vs 1/(sqrt2 sin(pi/2n)) = 11.261362
+n= 100: eig(sum psi psi^T) = [1. 1.], min_j ||psi_j||_* = 0.12249414 vs sqrt(3/(2n)) = 0.12247449, rho_min = 45.017667 vs 1/(sqrt2 sin(pi/2n)) = 45.017667
+min over beta grid of [1/(sqrt2 sin(pi/2n)) - (0.6752 beta^-2 - 0.4502)] = 4.393e-03 (must be >= 0); also check (3/(2n))^(1/2) >= beta: True

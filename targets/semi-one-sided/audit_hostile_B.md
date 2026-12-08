@@ -1,4 +1,4 @@
-STATUS (2026-12-08 10:35 UTC): hostile audit B (with literature check) of `constructor_B.md` — DONE. **No fatal error found.**
+STATUS (2026-12-08 10:27 UTC): hostile audit B (with literature check) of `constructor_B.md` — DONE. **No fatal error found.**
 VALID: Lemma 2.1, Proposition 3.1, Theorem 1, Corollary 4.3, Remark 4.4, Theorem 2, §6.4, the spectral-avoidance claim of §7.
 VALID WITH FIXES (all minor, listed in §6): Corollary 5.2, Proposition 6.1. Remark 5.3 is a correctly tagged sketch with two slips;
 §2.8 below completes it. Literature: Theorem 2 for q = 1 and Corollary 5.2 follow in a few lines from Paley–Wiener and Kovrijkine's
@@ -47,7 +47,7 @@ My code: `code_auditB/` (single-threaded Python scripts with their outputs `out_
 - $|1-\bar z_0\xi|=|(1-|z_0|^2)-\bar z_0(\xi-z_0)|\ge s(2-s)-1.07\kappa s\ge s(1-1.07\kappa)$, so the pseudo-hyperbolic distance is
   $\tau\le\frac{0.2675}{0.7325}=0.36519\le0.366$. Invariant Harnack: $U(\xi)\le\frac{1+\tau}{1-\tau}U(z_0)\le2.1546\le2.16$. Correct.
 - $\int_{\mathbb T}U(r\zeta)\,dm=U(0)=\|v\|_2^2$; $\sqrt{2.16}=1.4697<1.47$; $2\cdot1.07=2.14$. Correct.
-- Degenerate case $d=0$ ($P\equiv1$): $Tv=v(r\cdot)$ and the bound reads $1.47\|v\|$. Consistent.
+- Degenerate case $d=0$ ($P\equiv1$): $Tv=v(r\cdot)$ has norm $\le\|v\|$, and the bound is $1.47e^{1.07\kappa s\Lambda_1}\|v\|$. Consistent.
 
 ### 2.2 Proposition 3.1
 - *Grouping.* Group $i$ consists of the far $j\in J_i$ with $m_j\in(D_i/2,D_i]$, so (3.1) $d_i/D_i\le\sum_{g_i}1/m_j$ holds. Far
@@ -141,7 +141,7 @@ The sketch has two slips (fix 3):
 The route works, and no dichotomy is needed. Here is a complete argument (mine, self-checked once, not independently audited).
 
 **Claim.** Let $\|f\|_2=1$, $E$ an interval with $|E|\le a$ ($a\ge1$), $\Sigma\subset\mathbb R_-$ with $|\Sigma|\le b$,
-$\delta_E=\int_{\mathbb R\setminus E}|f|^2$, $\beta=\int_{\mathbb R_-\setminus\Sigma}|\hat f|^2$ and $\delta=\delta_E+\beta$. Let $L>1$, $\varepsilon>0$,
+$\delta_E=\int_{\mathbb R\setminus E}|f|^2$, $\beta=\int_{\mathbb R_-\setminus\Sigma}|\hat f|^2$ and $\delta=\delta_E+\beta$. Let $L>1$, $0<\varepsilon\le1$,
 $|\lambda|\le\varepsilon b$, $(L-1)b\ge1$, and
 $\kappa=\log_2\frac{192(L+\varepsilon)}{L-1}$. Then
 $$|\hat f_E(\lambda)|\le2\sqrt a\,\exp\Big(\frac{4\pi\kappa}{1+\kappa}\big(Lab+a|\lambda|\big)\Big)\,\delta^{\frac1{2(1+\kappa)}} .$$
@@ -222,8 +222,8 @@ ratio $6144q^2\log(100\cdot8^{576q^4})/q^6\le7.3874\cdot10^6$ for $q\le200$.
   multiprecision code, since fixed.
 
 (c) `lstar_extremal.py`: the truncated extremal value $V$ of the (L\*) problem ($\sup|B(0)|$ over admissible $h$ supported on the head
-plus $\{N,\dots,N+T-1\}$). It is computed by the Lagrange dual $V^2=\min_t e_N^*((1-t)I+\frac t{\rho^2}G_F)^{-1}e_N$ via an eigendecomposition,
-for $\lambda\le12$ only (double precision).
+plus $\{N,\dots,N+T-1\}$). It is computed by the Lagrange dual $V^2=\min_t e_N^*((1-t)I+\frac t{\rho^2}G_F)^{-1}e_N$ via an eigendecomposition
+(exact at an interior minimiser, §2.10), for $\lambda\le12$ only (double precision).
 - Truncation: $V=0.0564,0.0601,0.0621,0.0631$ for $T=100,200,400,800$. This is not converged, and truncation only lowers $V$.
 - Strong arithmetic dependence on the comb frequency. For example, lacunary $n=5$, $N=64$, $\rho=e^{-12}$ gives
   $V=0.034,0.240,0.0031,0.222$ for $M=1,2,3,4$: combs whose period divides the head distances are harder. Theorem 1 is uniform in
