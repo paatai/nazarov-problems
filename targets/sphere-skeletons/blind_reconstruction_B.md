@@ -130,7 +130,7 @@ has `|R'| ≤ 1` (if `|R'| > 1` it is a nondegenerate saddle).
 
 **(B2) At most two points with `|R'| ≤ 1`.** For every configuration of 3 points at most `2N − 4 = 2` critical points satisfy `|R'| ≤ 1`.
 *Cited:* Luce–Sète–Liesen, CMFT 15 (2015), Thm 1.1 (for rational `r` of degree `n ≥ 2`, `r(z) − z̄` has at most `2(n−1)` zeros with `|r'| ≤ 1`), applied to
-`r = R` (`n = 2`) after a rotation making `∞` neither a point of `A` nor critical (as in the paper's Remark 4.5(a)); equivalently Khavinson–Neumann,
+`r = R` (`n = 2`) after a rotation making `∞` neither a point of `A` nor critical (as in the paper's Remark 5.6(a)); equivalently Khavinson–Neumann,
 PAMS 2006, Prop. 1. *Self-contained sketch:* each fixed point with `|R'| < 1` (attracting) or `|R'| = 1` (multiplier `|R'|² = 1` for `F∘F`, parabolic) has
 an immediate (attracting or parabolic) basin for `F∘F` containing a critical point of `F∘F` (Milnor, 3rd ed., Thm 8.6; and the parabolic analogue in
 §10, Thm 10.15 as I recall the numbering); `F` maps the union of these basins of a fixed point into itself; the critical points of `F∘F` are the points
@@ -146,15 +146,15 @@ an immediate (attracting or parabolic) basin for `F∘F` containing a critical p
 
 ## 4. K4 (and the facts it needs from §5)
 
-Throughout, `K` is the open chamber of §5 and `𝒢` the open full-measure set of parameters with all critical points nondegenerate (Prop. 1.2 of the
-paper). `𝒢 = Ω ⊔ 𝒢_1` with `Ω = {M = 2}`, `𝒢_1 = {M = 1}`, both open.
+Throughout, `K` is the open chamber of §5 and `𝒢` the open full-measure set of parameters with all critical points nondegenerate (Prop. 1.5 of the
+paper; open since nondegenerate critical points persist and the number of critical points is at most 5). `𝒢 = Ω ⊔ 𝒢_1` with `Ω = {M = 2}`, `𝒢_1 = {M = 1}`, both open.
 
 ### 4.1 Propagation lemma (no chains)
 Let `V` be a connected open subset of `𝒢` on which there are exactly two saddles. Let `C' ⊂ V` be the set with a saddle connection. Then `C'` has empty
 interior or `C' = V`. *Proof.* `C'` is closed in `V`: if at a limit `c` all four descending separatrices reach `A`, this persists nearby (reaching a point
 of `A` is open: Lemma 2.3 of the paper), so some descending separatrix converges to a saddle — the other one. Near `c_0 ∈ C'`, a connection can only use a
 branch pair that connects at `c_0` (a branch reaching `A` keeps doing so; a branch entering `s'` along `σ_j` stays close to `σ_j`), and for each such pair
-the paper's construction (proof of Cor. 3.3: flow box, transversal, analytic dependence of local invariant manifolds, Cabré–Fontich–de la Llave) gives a
+the paper's construction (proof of Cor. 3.2: flow box, transversal, analytic dependence of local invariant manifolds, Cabré–Fontich–de la Llave) gives a
 real-analytic `Δ` on a connected neighbourhood with `{connection} = {Δ = 0}`. So `C'` is locally a finite union of analytic zero sets; if `int C' ≠ ∅`,
 any `c_0 ∈ V ∩ \overline{int C'}` lies in `C'` and one of its finitely many local `Δ`'s vanishes on an open set, hence identically: `c_0 ∈ int C'`. So
 `int C'` is open and closed in `V`. ∎
@@ -164,17 +164,19 @@ any `c_0 ∈ V ∩ \overline{int C'}` lies in `C'` and one of its finitely many 
 maximum in I0, would be three points with `|R'| ≤ 1`, contradicting (B2)) and proper (as `w → ∂O0`, `c*(w)` tends to a wall of `K`: `ℓ_1 = 0` for `θ → 0`,
 `ℓ_2 = 0` for `θ → π/3`, `ℓ_3 = 0` for `r → 1`, and `c* → W(0)` for `w → ∞`; see (5.1)). So `F_0` is a properly embedded topological plane in the open
 convex set `K ≅ ℝ³`; its one-point compactification is an embedded `S²` in `S³`, and by Alexander duality `K ∖ F_0` has exactly two components.
-(ii) `Ω ∩ K` is connected (§5) and closed in `K ∖ F_0` (a limit of O0-maxima `w_n` with `ν_n ∈ (ν_3, 1/2)` cannot reach a mirror circle or `∞`, which would
-put the limit parameter on a wall, nor `ν = ν_3` (wall) nor `ν = 1/2` (that is `F_0`)). Hence `Ω ∩ K` is one component and `𝒢_1 ∩ K` is the other, so
+(ii) `Ω ∩ K` is connected (§5) and closed in `K ∖ F_0`: if `c_n ∈ Ω ∩ K → c ∈ K ∖ F_0`, the O0-maxima `w_n` (with `|R'(w_n)| = 2ν_n < 1`) accumulate at a
+critical point `w` of `c` in `\bar{O0}`; `w` is not on a mirror circle (§5(a); this includes `w = ∞`), so `w ∈ O0` and `|R'(w)| ≤ 1`; `|R'(w)| = 1` would mean
+`c = c*(w) ∈ F_0`; so `w` is a nondegenerate maximum and `c ∈ Ω`. Hence `Ω ∩ K` is one component and `𝒢_1 ∩ K` is the other, so
 **`𝒢_1 ∩ K` is connected**. On it the two saddles (in O2 and O5) are globally labelled.
-(iii) Anchor: for `A_t = {t, −t, ∞}`, `t² > 2/3`, the paper (Thm 1.5(c), proof in §5) shows: critical points maximum `0`, saddles `±x_0`, all nondegenerate,
-descending separatrices along `ℝ̂` (Lemma 5.2(i)), Morse–Smale. Morse–Smale with nondegenerate critical points is open (Prop. 1.3). Some relabelling /
+(iii) Anchor: for `A_t = {t, −t, ∞}`, `t² > 2/3`, the paper (proof of Thm 1.8(c), §6) shows: one maximum, two saddles, all nondegenerate, separatrices
+determined by the mirror circles (Lemmas 6.1(c), 6.2), Morse–Smale, figure-eight. Morse–Smale configurations form an open set (Prop. 1.6). Some relabelling /
 reflection of `A_t` (the order-12 group acts transitively on chambers) lies in `\bar K`, so `𝒢_1 ∩ K` contains a nonempty open set of Morse–Smale parameters.
 (iv) If a saddle connection persisted on an open `W ⊂ 𝒢_1`, then `W` meets some chamber `gK`; by symmetry `W ∩ K ≠ ∅`; by 4.1 the connection would hold on
 all of `𝒢_1 ∩ K`, contradicting (iii). ∎ **So Conjecture P holds on open sets of one-maximum configurations.**
 
 ### 4.3 The two-maxima region: where the argument stops (smallest missing lemma)
-`Ω` is connected (§5) and contains Morse–Smale parameters (equilateral triangles, paper Thm 1.6(a)). With three saddles, 4.1 fails as stated: the
+`Ω` is connected (§5) and contains Morse–Smale parameters (equilateral triangles, the dipole `D_3` of Thm 1.9(a), §7.1). With three saddles, 4.1 fails as
+stated: the
 boundary inside `Ω` of a region `W*` where a connection `a → b` persists can consist of parameters with a *double* connection `a → x → b`
 (`U(s_a) > U(s_x) > U(s_b)`), across which `δ(s_a)` switches to the other descending branch of `s_x`. Everything else in 4.1 goes through.
 **Missing lemma (L-P2).** *There is no real-analytic hypersurface `H ⊂ Ω` along which a double connection `a → x → b` holds and on one side of which
@@ -189,8 +191,8 @@ Let `c` lie on the open face `{arg z_c = 0}` of `K` (in upper half-space; the re
 with `M = 1` and all critical points nondegenerate. Approach `c` from `K`: the saddles `s_2 ∈ O2`, `s_5 ∈ O5` converge to saddles of `c` in `\bar{O2}`,
 `\bar{O5}`. The critical set of `c` is `w ↦ w̄`-invariant; if the limit of `s_2` were off `ℝ`, it and its mirror image (in `\bar{O3}`) and the limit of `s_5`
 would be three saddles (the closures meet only at `∞`, not critical as `z_c ≠ 0`). So both saddles lie on `ℝ̂`, in `(−∞,−1)` and `(1,∞)`, and the maximum on
-`(0,1)`. The arc of `ℝ̂` from one saddle through `∞` to the other contains no critical point and no point of `A`, so (paper, Lemma 5.1(c)) it is one
-gradient curve joining two saddles: **a saddle connection**. Numerically (`code_blindB/isosceles.py`, `c = (0.5, 0.5)`): saddles at `w = 1.8019`
+`(0,1)` (it is unique, hence fixed by the reflection). The arc of `ℝ̂` from one saddle through `∞` to the other contains no critical point and no point
+of `A`, so (paper, Lemma 6.1(c)) it is one gradient curve joining two saddles: **a saddle connection**. Numerically (`code_blindB/isosceles.py`, `c = (0.5, 0.5)`): saddles at `w = 1.8019`
 (`U = 0.2347`) and `w = −1.2470` (`U = −1.0603`); the descending separatrix of the higher one enters the lower one. On the other vertical face
 (`arg z_c = π/3`, reflection `w ↦ ωw̄` swapping O2 and O5) the two saddles are a mirror pair, at equal height, so there is no saddle connection: with
 `M = 1` these configurations are Morse–Smale.

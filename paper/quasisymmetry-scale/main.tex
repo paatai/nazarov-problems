@@ -266,6 +266,186 @@ which equals $1$ on the characteristics $z=z_0$ and $w=w_0$ and solves the equat
 Let $A_j=P_n^{(j)}(1)$ and $e_j=P_n^{(j)}(x_3)(x_1+ix_2)^j$; up to notation these are the numbers $A_{jN}$ and the basis functions of \cite[Lemma~6.1]{NPS} (with $N=n$). By \eqref{eq:closed} and \eqref{eq:Pnderiv}, $e_j=2^jA_j\,z^jF_{n,j}$. The harmonic used in \cite[\S6.2]{NPS} is $f_N=\sum_{j=1}^N\alpha_j(A_j\delta^j)^{-1}e_j$, where $P_N(w)=\sum_j\alpha_jw^j$ is the polynomial of \cite[Theorem~6.1]{NPS} and $\delta=\delta_N$ is a small radius; hence $\Re f_N=\frac12T_N[P_N(2\,\cdot/\delta)]$. In \cite{NPS}, $\delta_N$ must satisfy $\delta_NM_N<\kappa_N$, where $\kappa_N$ is small and $M_N$ is at least a constant multiple of $\sum_j|\alpha_j|\ge\max_{|w|=1}|P_N(w)|$. The last maximum is at least $\exp(N^{c'})$ for some $c'>0$ and all large $N$, so in that proof the radii decay at least like $\exp(-N^{c'})$. The harmonics $u$ of Section~\ref{sec:proofA} below are, up to the positive factor $e^{-e^R}$, the functions $\Re f_N$ with $N=n$, with their scaling parameter $r_N$ replaced by our $\rho$, and with $\delta_N=2\tan(r/2)$, which is comparable to $1/n$.
 \end{remark}
 
+\section{Proof of Theorem~\ref{thm:A}}\label{sec:proofA}
+
+\subsection{The entire function}
+Let $\Pi_+=\{w\in\C:\Re w\ge0,\ |\Im w|\le\pi/2\}$.
+
+\begin{lemma}[{\cite[(6.2), (6.3)]{NPS}}]\label{lem:E}
+There are an entire function $E$ and a constant $c_4\ge1$ such that $|E(w)|\le c_4$ for $w\in\C\setminus\Pi_+$ and $|E(w)-\exp(e^w)|\le c_4$ for $w\in\Pi_+$.
+\end{lemma}
+
+In \cite[\S6.1]{NPS}, $E=\chi\exp(e^w)-v$, where $\chi$ is a smooth cut-off function with bounded $\bar\partial\chi$ that equals $1$ on $\{\Re w>0,\ |\Im w|\le2\pi/3\}$ and vanishes outside $\{\Re w>-1,\ |\Im w|\le4\pi/3\}$, and $v$ is the Cauchy transform of $\exp(e^w)\,\bar\partial\chi$. The function $v$ is bounded because $|\exp(e^w)|=\exp(e^{\Re w}\cos\Im w)$ decays very rapidly on the support of $\bar\partial\chi$. Increasing $c_4$ if necessary, we may assume $c_4\ge1$.
+
+For $R\ge1$ define the entire function $F_R$, the number $\kappa_R$ and the function $b_R\ge0$ by
+\[
+F_R(\zeta)=1+e^{-e^R}\bigl(E(\zeta+R)-E(R)\bigr),\qquad \kappa_R=2c_4e^{-e^R},\qquad b_R(\zeta)=\mathbf 1[\zeta+R\in\Pi_+]\,\exp\bigl(e^R(e^{\Re\zeta}\cos\Im\zeta-1)\bigr).
+\]
+Then $F_R(0)=1$.
+
+\begin{lemma}\label{lem:FR}
+For every $\zeta\in\C$, $|F_R(\zeta)|\le\kappa_R+b_R(\zeta)$.
+\end{lemma}
+
+\begin{proof}
+Write $F_R(\zeta)=e^{-e^R}E(\zeta+R)+e^{-e^R}\bigl(e^{e^R}-E(R)\bigr)$. Since $R\in\Pi_+$, the second term has modulus at most $c_4e^{-e^R}$. If $\zeta+R\notin\Pi_+$, then $|E(\zeta+R)|\le c_4$. Otherwise $|E(\zeta+R)|\le|\exp(e^{\zeta+R})|+c_4=\exp(e^Re^{\Re\zeta}\cos\Im\zeta)+c_4$.
+\end{proof}
+
+\begin{lemma}[Taylor coefficients]\label{lem:taylor}
+Write $F_R(\zeta)=\sum_{j\ge0}\phi_j\zeta^j$. There is $j_0(R)$ such that $|\phi_j|\le3\bigl(27/(16\log j)\bigr)^j$ for all $j\ge j_0(R)$.
+\end{lemma}
+
+\begin{proof}
+Let $r>0$. If $|w-R|\le r$, then $e^{\Re w}\cos\Im w\le e^{R+r}$, so $|E(w)|\le\exp(e^{R+r})+c_4$ by Lemma~\ref{lem:E}; also $|E(R)|\le e^{e^R}+c_4$. Hence $\max_{|\zeta|=r}|F_R(\zeta)-1|\le e^{-e^R}\bigl(\exp(e^{R+r})+e^{e^R}+2c_4\bigr)\le2\exp(e^{R+r})+2c_4$, and Cauchy's inequality gives $|\phi_j|\le\bigl(2\exp(e^{R+r})+2c_4\bigr)r^{-j}$ for $j\ge1$. Take $r=r_j=\log j-\log\log j-R$, so that $e^{R+r_j}=j/\log j$. Let $j_0(R)\ge3$ be such that for $j\ge j_0(R)$ we have $\log\log j+R\le\frac13\log j$, $2c_4\le e^{j/\log j}$ and $e^{1/\log j}\le\frac98$. Then $r_j\ge\frac23\log j$ and
+\[
+|\phi_j|\le3e^{j/\log j}\Bigl(\frac{3}{2\log j}\Bigr)^j\le3\Bigl(\frac98\cdot\frac32\cdot\frac1{\log j}\Bigr)^j=3\Bigl(\frac{27}{16\log j}\Bigr)^j.\qedhere
+\]
+\end{proof}
+
+\subsection{Parameters}\label{subsec:parameters}
+Fix $c\in(0,\jo)$ and put
+\[
+\mu=J_0(c),\qquad A=I_0(2c),\qquad a=\log(16/\mu).
+\]
+Since $J_0$ decreases on $[0,\jo]$, we have $0<\mu\le J_0(y)$ for $0\le y\le c$; also $\mu<1$, so $a>1$. Choose $R=R(c)\ge1$ so large that
+\begin{itemize}
+\item[(R1)] $\kappa_R\le\mu/16$;
+\item[(R2)] $ae^{-R}\le1$ and $\frac12a^2e^{-R}\le\log2$;
+\item[(R3)] $\frac{c^2A}{2}\bigl((1+\pi)\kappa_R+5e^{-R/2}+e^{-e^R/2}\bigr)\le\mu/8$.
+\end{itemize}
+Put $\tau_n=9(27/32)^n$ and $\eps_n=\tan(c/(2n))$, and choose $n_0(c)$ such that every $n\ge n_0(c)$ satisfies
+\begin{itemize}
+\item[(N1)] $n\ge j_0(R)$ and $\log n>8$;
+\item[(N2)] $\eps_n\le1/10$ and $\lambda_n\eps_n^2\le c^2/2$;
+\item[(N3)] $P_n(\cos\vartheta)\ge\mu/2$ for $0\le\vartheta\le c/n$;
+\item[(N4)] $2\tau_n\le\mu/16$ and $c^2A(1+\pi)\tau_n\le\mu/16$.
+\end{itemize}
+Conditions (N1), (N2) and (N4) hold for large $n$ because $\lambda_n\eps_n^2\to c^2/4$ and $\tau_n\to0$. Condition (N3) holds for large $n$ by \eqref{eq:MH}, because $J_0\ge\mu$ on $[0,c]$. The hypothesis $c<\jo$ enters only through $\mu>0$, which is needed for (N3) and for the choice of $a$.
+
+\subsection{The construction}\label{subsec:construction}
+Let $n\ge n_0(c)$ and $0<r\le c/n$, put $\eps=\tan(r/2)$, so that $\eps\le\eps_n$ and $B(\npole,r)=\{|z|\le\eps\}$, and let $\rho$ be a number with $1<\rho\le\frac12\log n$. Define
+\begin{equation}\label{eq:construction}
+f(t)=\tfrac12\bigl(F_R(\rho t/\eps)-1\bigr)=\sum_{j\ge1}\tfrac12\phi_j(\rho/\eps)^jt^j,\qquad f_n(t)=\sum_{j=1}^n\tfrac12\phi_j(\rho/\eps)^jt^j,\qquad u=T_n[f_n].
+\end{equation}
+By Lemma~\ref{lem:closed}, $u\in\cH_n$ and $u(\npole)=f_n(0)=0$.
+
+If $|t|\le\eps$ and $j>n$, then $j\ge j_0(R)$ by (N1), and $\rho\le\frac12\log n<\frac12\log j$, so Lemma~\ref{lem:taylor} gives $\frac12|\phi_j|(\rho|t|/\eps)^j\le\frac32(27\rho/(16\log j))^j\le\frac32(27/32)^j$. Summing over $j>n$,
+\begin{equation}\label{eq:tail}
+|f(t)-f_n(t)|\le\frac32\cdot\frac{(27/32)^{n+1}}{1-27/32}=8.1\,(27/32)^n\le\tau_n,\qquad |t|\le\eps .
+\end{equation}
+Let $h=f_n+\frac12$. Then $h(0)=\frac12$ and, by linearity, $T_n[h]=u+\frac12P_n(\cos\vartheta)$. Lemma~\ref{lem:integral} applied to $h$ gives, for every $z\in\C$ and every path $\gamma$ from $0$ to $z$,
+\begin{equation}\label{eq:master}
+u(z)=2\Re h(z)-P_n(\cos\vartheta)-2\Re\int_\gamma R_z'(t)\,h(t)\dd t,
+\end{equation}
+and \eqref{eq:tail} gives
+\begin{equation}\label{eq:htrunc}
+|2h(t)-F_R(\rho t/\eps)|\le2\tau_n,\qquad |t|\le\eps .
+\end{equation}
+Thus, up to the path integral, $u$ is the real part of the rescaled function $F_R$ minus the zonal harmonic $P_n(\cos\vartheta)$.
+
+\subsection{The sign of \texorpdfstring{$u$}{u} off a half-strip}
+Let
+\[
+H=\{\zeta\in\C:\ |\Im\zeta|\le\pi/2,\ \Re\zeta\ge-ae^{-R}\}.
+\]
+
+\begin{proposition}\label{prop:sign}
+Let $n$, $r$, $\eps$, $\rho$ and $u$ be as in \S\ref{subsec:construction}. If $|z|\le\eps$ and $\rho z/\eps\notin H$, then $u(z)\le-\mu/16$.
+\end{proposition}
+
+\begin{proof}
+Fix such a $z$ and put $\zeta_1=\rho z/\eps$. Then $|\zeta_1|\le\rho$ and $\vartheta=2\arctan|z|\le r\le c/n$.
+
+\emph{Step 1: the endpoint.} We show that $|F_R(\zeta_1)|\le\kappa_R+2e^{-a}$. If $\zeta_1+R\notin\Pi_+$, then $b_R(\zeta_1)=0$ and Lemma~\ref{lem:FR} gives $|F_R(\zeta_1)|\le\kappa_R$. Otherwise $|\Im\zeta_1|\le\pi/2$, and $\Re\zeta_1<-ae^{-R}$ because $\zeta_1\notin H$. Using $e^{-x}\le1-x+x^2/2$ for $x\ge0$ and (R2),
+\[
+e^R\bigl(e^{\Re\zeta_1}\cos\Im\zeta_1-1\bigr)\le e^R\bigl(e^{-ae^{-R}}-1\bigr)\le-a+\tfrac12a^2e^{-R}\le-a+\log2,
+\]
+and Lemma~\ref{lem:FR} gives $|F_R(\zeta_1)|\le\kappa_R+2e^{-a}$. Since $2e^{-a}=\mu/8$, (R1) and \eqref{eq:htrunc} give
+\begin{equation}\label{eq:step1}
+2\Re h(z)\le|F_R(\zeta_1)|+2\tau_n\le\frac{3\mu}{16}+2\tau_n .
+\end{equation}
+
+\emph{Step 2: the contour.} If $\Re\zeta_1\le0$, let $\Gamma$ be the segment $[0,\zeta_1]$. If $\Re\zeta_1>0$, then $|\Im\zeta_1|>\pi/2$ because $\zeta_1\notin H$; let $\sigma$ be the sign of $\Im\zeta_1$ and let $\Gamma$ be the polygonal path $[0,i\sigma\pi/2]\cup[i\sigma\pi/2,\zeta_1]$. In both cases $\Gamma$ runs from $0$ to $\zeta_1$, and it has the following properties.
+\begin{itemize}
+\item[(P1)] $\Gamma\subset\overline D(0,\rho)$. This is clear for $[0,\zeta_1]$. In the second case $|i\sigma\pi/2|<|\Im\zeta_1|\le|\zeta_1|\le\rho$, and both segments join points of the convex set $\overline D(0,\rho)$.
+\item[(P2)] The length of $\Gamma$ is at most $\rho+\pi$.
+\item[(P3)] $\int_\Gamma b_R(\zeta)\,|d\zeta|\le5e^{-R/2}+\rho e^{-e^R/2}$.
+\end{itemize}
+To prove (P3), suppose first that $\Re\zeta_1\le0$, and write $\zeta=se^{i\psi}$ with $\psi$ fixed, $\cos\psi\le0$ and $0\le s\le|\zeta_1|\le\rho$. Where $b_R(\zeta)\ne0$ we have $|\Im\zeta|\le\pi/2$ and $\Re\zeta\le0$, so $e^{\Re\zeta}\cos\Im\zeta\le\min\{e^{-s|\cos\psi|},\cos(s\sin\psi)\}$. If $|\sin\psi|\ge2^{-1/2}$, we use $1-\cos y\ge4y^2/\pi^2$ for $|y|\le\pi/2$ and obtain $b_R(\zeta)\le\exp(-2e^Rs^2/\pi^2)$, whose integral over $s\ge0$ equals $\pi^{3/2}2^{-3/2}e^{-R/2}<1.97\,e^{-R/2}$. If $|\cos\psi|\ge2^{-1/2}$, we use $1-e^{-x}\ge\min\{x/2,1/2\}$ for $x\ge0$ and obtain $b_R(\zeta)\le\exp(-e^Rs/(2\sqrt2))+\exp(-e^R/2)$, whose integral over $0\le s\le\rho$ is at most $2\sqrt2\,e^{-R}+\rho e^{-e^R/2}$. In either case (P3) holds. Suppose now that $\Re\zeta_1>0$. On $[0,i\sigma\pi/2]$ we have $b_R(iy)=\exp(e^R(\cos y-1))\le\exp(-4e^Ry^2/\pi^2)$, with integral at most $\frac14\pi^{3/2}e^{-R/2}<1.4\,e^{-R/2}$. On $[i\sigma\pi/2,\zeta_1]$ every point other than the initial one satisfies $|\Im\zeta|>\pi/2$, so $b_R=0$ there. This proves (P3).
+
+\emph{Step 3: the path integral.} Let $\gamma=(\eps/\rho)\Gamma$, a path from $0$ to $z$. By (P1), $|t|\le\eps$ on $\gamma$; hence $|t-z|\le2\eps$, and $\lambda_n|z|\,|t-z|\le2\lambda_n\eps^2\le c^2$ by (N2), because $\eps\le\eps_n$. Lemma~\ref{lem:kernel} gives $|R_z'(t)|\le\lambda_n\eps A$ on $\gamma$, and \eqref{eq:htrunc} and Lemma~\ref{lem:FR} give $|h(t)|\le\frac12\kappa_R+\frac12b_R(\rho t/\eps)+\tau_n$ on $\gamma$. Since $|dt|=(\eps/\rho)|d\zeta|$, the bounds (P2), (P3), $2\lambda_n\eps^2\le c^2$ and $\rho>1$ give
+\begin{align}
+\Bigl|2\int_\gamma R_z'(t)h(t)\dd t\Bigr|
+&\le\frac{2\lambda_n\eps^2A}{\rho}\int_\Gamma\Bigl(\frac{\kappa_R}2+\frac{b_R(\zeta)}2+\tau_n\Bigr)|d\zeta|
+\le\frac{c^2A}{2\rho}\Bigl((\kappa_R+2\tau_n)(\rho+\pi)+5e^{-R/2}+\rho e^{-e^R/2}\Bigr)\notag\\
+&\le\frac{c^2A}2\Bigl((1+\pi)\kappa_R+5e^{-R/2}+e^{-e^R/2}\Bigr)+c^2A(1+\pi)\tau_n\le\frac{\mu}{8}+\frac{\mu}{16},\label{eq:step3}
+\end{align}
+where the last step uses (R3) and (N4).
+
+\emph{Step 4: conclusion.} By (N3), $P_n(\cos\vartheta)\ge\mu/2$. Inserting \eqref{eq:step1} and \eqref{eq:step3} into \eqref{eq:master} and using (N4), we get $u(z)\le\frac{3\mu}{16}+2\tau_n-\frac{\mu}2+\frac{3\mu}{16}\le-\frac{\mu}{16}$.
+\end{proof}
+
+\begin{corollary}\label{cor:area}
+Under the assumptions of Proposition~\ref{prop:sign}, $u\not\equiv0$ and
+\[
+\ratio\bigl(u,B(\npole,r)\bigr)\le(1+\eps^2)\,\frac{\rho+1}{\rho^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+For $z=-\eps$ we have $\rho z/\eps=-\rho<-1\le-ae^{-R}$ by (R2); here we use $\rho>1$. So $\rho z/\eps\notin H$, and Proposition~\ref{prop:sign} gives $u(-\eps)\le-\mu/16<0$; in particular $u\not\equiv0$. By Proposition~\ref{prop:sign}, $\{u>0\}\cap B(\npole,r)$ is contained in the image of $H\cap\overline D(0,\rho)$ under $\zeta\mapsto\eps\zeta/\rho$. The set $H\cap\overline D(0,\rho)$ lies in the rectangle $[-ae^{-R},\rho]\times[-\pi/2,\pi/2]$, whose area is at most $\pi(\rho+1)$ by (R2). Since the area element is at most $4\dd m$,
+\[
+\Area\bigl(\{u>0\}\cap B(\npole,r)\bigr)\le4\Bigl(\frac\eps\rho\Bigr)^2\pi(\rho+1),
+\]
+and dividing by $\Area B(\npole,r)=4\pi\eps^2/(1+\eps^2)$ gives the claim.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:A}}
+Let $n\ge n_0(c)$, $r=c/n$ (so $\eps=\eps_n$) and $\rho=\frac18\log n$. By (N1), $1<\rho\le\frac12\log n$, so Corollary~\ref{cor:area} applies to $u_n:=u$. Thus $u_n\in\cH_n$, $u_n(\npole)=0$, $u_n\not\equiv0$, and by (N2)
+\[
+\ratio\bigl(u_n,B(\npole,c/n)\bigr)\le(1+\eps_n^2)\Bigl(1+\frac1\rho\Bigr)\frac1\rho\le\frac{1.01\cdot2}{\rho}=\frac{16.16}{\log n}\le\frac{17}{\log n}.
+\]
+Finally, $\log\lambda_n=\log n+\log(n+1)\le2\log n+1/n$, so $17\log\lambda_n\le34\log n+17/n\le35\log n$ because $\log n>8>17/n$. This gives the second inequality and proves Theorem~\ref{thm:A}. \qed
+
+\begin{remark}[the role of the hypothesis $c<\jo$]\label{rem:role}
+In \eqref{eq:master}, the constant term $\frac12$ of $h$, that is, the constant mode of $\frac12F_R(\rho t/\eps)$, becomes the zonal harmonic $-P_n(\cos\vartheta)\approx-J_0(n\vartheta)$. This is the only distortion of order one caused by the transplantation. All other terms are integrals of $F_R$ along a path that avoids the half-strip, where $|F_R|$ is small except within distance $O(e^{-R/2})$ of the origin, by (P3). The background $-P_n(\cos\vartheta)$ is negative on $B(\npole,c/n)$ if and only if $c/n<\vartheta_{n,1}$. By Proposition~\ref{prop:B}(ii) this fails for every $c\ge\jo$; and for $c<\jo$ it holds for large $n$, because $n\vartheta_{n,1}\to\jo$ by \eqref{eq:MH}. Proposition~\ref{prop:fail} below shows that the construction indeed fails for every $c>\jo$.
+\end{remark}
+
+\begin{remark}[size of $u_n$; heuristic, not used]\label{rem:size}
+The following is a heuristic and is not proved here. Inside the rescaled half-strip, $|F_R(\zeta)|$ is of size about $\exp(e^{R+\Re\zeta})$, so by \eqref{eq:master} the maximum of $|u_n|$ on $B(\npole,c/n)$ should be of size about $\exp(e^Rn^{1/8})$ when $\rho=\frac18\log n$, whereas $|u_n|\le2$ at the points of $B(\npole,c/n)$ covered by Proposition~\ref{prop:sign} (by \eqref{eq:step1}, \eqref{eq:step3} and $|P_n|\le1$). The function $u_n$ is therefore the small remainder of a huge cancellation outside the half-strip. In the numerical experiments of Appendix~\ref{app:numerics} the cancellation is by a factor of about $10^{21}$ to $10^{37}$.
+\end{remark}
+
+\section{The per-radius version}\label{sec:perradius}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Ap}]
+Let $n_0(c)$ be as in \S\ref{subsec:parameters}, let $n\ge n_0(c)$ and $r\in(0,c/n]$, and take $\rho=\frac12\log n$. By (N1), $\rho>4$, so Corollary~\ref{cor:area} applies. With $\eps=\tan(r/2)\le\eps_n\le1/10$ it gives
+\[
+\ratio\bigl(u,B(\npole,r)\bigr)\le(1+\eps^2)\Bigl(1+\frac1\rho\Bigr)\frac1\rho\le1.01\cdot1.25\cdot\frac{2}{\log n}<\frac{2.53}{\log n}\le\frac{3}{\log n}.
+\]
+As in the proof of Theorem~\ref{thm:A}, $3\log\lambda_n\le6\log n+3/n\le7\log n$.
+\end{proof}
+
+\begin{remark}[a better constant]\label{rem:constant}
+For every $\eta\in(0,1)$ there is $n_0(c,\eta)$ such that for $n\ge n_0(c,\eta)$ and $r\in(0,c/n]$ there is $u$ as in Theorem~\ref{thm:Ap} with $\ratio(u,B(\npole,r))\le(1+\eta)/((1-\eta)\log n)$. Indeed, the proof of Lemma~\ref{lem:taylor} shows that for every $\theta>1$ there is $j_0(R,\theta)$ with $|\phi_j|\le3(\theta/\log j)^j$ for $j\ge j_0(R,\theta)$, because $r_j/\log j\to1$ and $e^{1/\log j}\to1$. With $\theta=(1-\eta/2)/(1-\eta)$ and $\rho=(1-\eta)\log n$, the tail estimate \eqref{eq:tail} holds with $\tau_n$ replaced by $(3/\eta)(1-\eta/2)^n$, and the rest of the argument is unchanged. Corollary~\ref{cor:area} then gives the bound $(1+\eps^2)(1+1/\rho)/((1-\eta)\log n)\le(1+\eta)/((1-\eta)\log n)$ for large $n$.
+\end{remark}
+
+\begin{remark}[one function for a range of radii]\label{rem:range}
+Let $u$ be the function of \S\ref{subsec:construction} for the radius $r$ and $\rho=\frac12\log n$, and let $0<r'\le r$, $\eps'=\tan(r'/2)$ and $\rho'=\rho\eps'/\eps$. If $|z|\le\eps'$, then $|\rho z/\eps|\le\rho'$, so by Proposition~\ref{prop:sign} the set $\{u>0\}\cap B(\npole,r')$ is contained in the image of $H\cap\overline D(0,\rho')$ under $\zeta\mapsto\eps\zeta/\rho$. The computation in the proof of Corollary~\ref{cor:area} then gives $\ratio(u,B(\npole,r'))\le(1+\eps'^2)(\rho'+1)/\rho'^2$. Since $y\le\tan y\le y/\cos^2y$ for $0\le y<\pi/2$, we have $\eps'/\eps\ge(r'/r)\cos^2(r/2)$. Hence, if $r/K\le r'\le r$ for some $K\ge1$, then $\rho'\ge\rho\cos^2(r/2)/K$ and $\ratio(u,B(\npole,r'))\le(2K+o(1))/\log n$ as $n\to\infty$, uniformly in $r\le c/n$ and $r'\in[r/K,r]$.
+\end{remark}
+
+The following lemma shows that some dependence of the function on the radius is unavoidable.
+
+\begin{lemma}\label{lem:half}
+Let $u\in\cH_n$, $u\not\equiv0$, $u(\npole)=0$. Then $\ratio(u,B(\npole,r))\to\frac12$ as $r\to0$.
+\end{lemma}
+
+\begin{proof}
+The function $u$ is real-analytic and not identically zero, so in the coordinate $z$ we have $u(z)=P(z)+O(|z|^{k+1})$ as $z\to0$, where $P\not\equiv0$ is a real homogeneous polynomial of degree $k\ge1$ in $(\Re z,\Im z)$. Comparing the homogeneous terms of degree $k-2$ in $(1+|z|^2)^2\partial_z\partial_{\bar z}u=-\lambda_nu$ gives $\partial_z\partial_{\bar z}P=0$, so $P(z)=\Re(\alpha z^k)$ with $\alpha\ne0$. Let $\delta=\tan(r/2)$. For $|w|\le1$ we have $u(\delta w)=\delta^k\bigl(\Re(\alpha w^k)+O(\delta)\bigr)$, so $\mathbf 1[u(\delta w)>0]\to\mathbf 1[\Re(\alpha w^k)>0]$ as $\delta\to0$ for every $w$ off the $2k$ rays where $\Re(\alpha w^k)=0$. By dominated convergence,
+\[
+\frac{\Area(\{u>0\}\cap B(\npole,r))}{\Area B(\npole,r)}=\frac{1+\delta^2}{4\pi}\int_{|w|\le1}\mathbf 1[u(\delta w)>0]\,\frac{4\dd m(w)}{(1+\delta^2|w|^2)^2}\longrightarrow\frac1\pi\,m\bigl(\{|w|\le1:\Re(\alpha w^k)>0\}\bigr)=\frac12 .\qedhere
+\]
+\end{proof}
+
 %%% CONTINUE-HERE %%%
 
 \end{document}

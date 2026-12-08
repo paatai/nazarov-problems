@@ -66,3 +66,17 @@ Theorem 4 for N ≥ 5, Theorem 1(f), and the skeleton results of Theorem 5 and �
 - Blind reconstruction B, level 1 (`blind_statements_B.md`: K1 = Prop. 1 + conjugacy, K2 = Lemma 4.1, K3 = Theorem 8.3, K4 = Theorem P3, K5 = Theorem A):
   bc-ca093614… → `blind_reconstruction_B.md`.
 
+## Blind reconstruction B, level 1 (bc-ca093614…, `blind_reconstruction_B.md`), finished 2026-12-07 16:23 PT — recorded by the coordinator
+No forbidden file opened. K1 VALID (R = −1/h; X from the chordal distances to h(x) and −h(x); h_0 = 1/w² since h has fixed points a_k with multiplier −2).
+K2 VALID WITH FIXES (explicit fold point c*(w) = (kW + W′)/(1 + k) in the Klein model, k = 2|w|(1 + |w|²)/(1 + |w|⁴); false as written for w = 0, ∞, which
+are maxima along the whole axis, with no fold). K3 INCONCLUSIVE ("one maximum ⇒ figure-eight" proved for every Morse–Smale configuration; the dumbbell
+exclusion not proved; samples show only maps (1), (2)). K4 INCONCLUSIVE (proved for one-maximum configurations; for two maxima the propagation argument
+can break at double connections a → x → b; missing lemma stated in §4.3; one isosceles family always has a saddle connection — measure zero, consistent
+with K4). K5 VALID (own explicit version: one maximum in I0, one saddle each in O2 and O5, plus 0 or 2 more critical points in O0; Ω open, connected,
+nondegenerate).
+
+## Level 2 launched (2026-12-07 16:23 PT)
+Per protocol (level 1 inconclusive on K3, K4): blind reconstruction B2, level 2 (`blind_statements_B2.md`: the key lemmas L1 Tube Lemma, L2 fixed
+separatrices, L3 trapping of δ(s′) and the endpoint table, L4 the five steps of the Lemma P proof, statements only): bc-9b4cc496… →
+`blind_reconstruction_B2.md`. Hostile audit B (bc-c8e63999…) still running.
+

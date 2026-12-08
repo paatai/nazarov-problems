@@ -180,7 +180,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   error only; Cor. B′ needs r ≤ π/2. Hostile (15:48 PT): no fatal error, Theorem A VALID, new AFAWCT (closest: Muirhead–Wigman 2026).
   **VERIFIED → N083 PARTIAL in repo.** Paper writer (paper/quasisymmetry-scale/): bc-5ac209bd… running.
 - sphere-skeletons constructor B (N069 follow-up; 15:45 PT, unaudited): Conjecture C reduced to Statement B; proved: Lemma P for N = 3, dumbbell
-  excluded (𝒯₃ within five maps), M = 1 ⇒ figure-eight, positions of critical points (Theorem A). Hostile B (bc-c8e63999…), blind B (bc-ca093614…): running.
+  excluded (𝒯₃ within five maps), M = 1 ⇒ figure-eight, positions of critical points (Theorem A). Blind B level 1 (16:23 PT): K1, K5 valid,
+  K2 valid with fix, K3/K4 inconclusive → level 2 (bc-9b4cc496…) running; hostile B (bc-c8e63999…) running.
 
 ## Twelfth wave (launched 10:46 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - disc-capacity (P026-Q2 / N147, BNS disc version with capacity): **N147 PARTIAL (modest)** (hostile + blind; 14:15 PT): precise form Q-δ₀
