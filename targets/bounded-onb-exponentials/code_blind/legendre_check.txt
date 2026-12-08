@@ -1,0 +1,2 @@
+max_(n<=20000) sup_I |q_n| = 0.670938 at n = 16339
+max ratio |q_n|^2 / ((2n+1)/(sqrt2 pi n)) = 0.999970 (Bernstein-Szego predicts < 1)

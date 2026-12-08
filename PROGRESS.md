@@ -668,3 +668,4 @@
 - 2026-12-08 11:53 PT — Second-pass candidates ranked (targets/SECOND_PASS_CANDIDATES.md; 39 STILL OPEN candidates, top 12 detailed).
 - 2026-12-08 11:58 PT — twenty-second wave (second passes, ~3 h): N146 (BNS sublevel bound), N064 (Lemma RS), N078 (huge deviations), N181 (quasi-analytic nonlinearities), N211 (Lemma M).
 - 2026-12-08 12:00 PT — boundary-doubling-lipschitz hostile audit: no fatal error; Theorem C known in substance (Cai–Zhuge, polytopes), D.3 equivalent to the known C^{1,Dini} case; cones with Dini-flat sides and the log-spiral reduction new but elementary. Blind reconstruction pending.
+- 2026-12-08 12:04 PT — bounded-onb-exponentials blind reconstruction (level 1): all five statements valid, with better constants (arithmetic progressions C ≈ 1.03; clusters with gaps 8n²). Hostile audit pending.

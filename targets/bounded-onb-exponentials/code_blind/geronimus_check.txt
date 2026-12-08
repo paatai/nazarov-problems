@@ -1,0 +1,15 @@
+total mass by direct theta-integration (mpmath, tanh-sinh), should be 1:
+  a=0.1: (1.0 + 1.84515706164048e-26j)
+  a=0.5: 1.0
+  a=0.9: (1.0 + 4.34319694007388e-25j)
+  a=0.99: 1.0
+a=0.1: mass=0.999999999999684  max|Gram - I| (n<120)=3.18e-13  max|closed form - recursion|=1.33e-08
+   sup_(n<3000)|phi_n|^2 / bound: max-1=1.03e-13  (must be <= 0 up to rounding)
+a=0.5: mass=0.999999999999685  max|Gram - I| (n<120)=3.18e-13  max|closed form - recursion|=5.80e-08
+   sup_(n<3000)|phi_n|^2 / bound: max-1=9.33e-14  (must be <= 0 up to rounding)
+a=0.9: mass=0.999999999999685  max|Gram - I| (n<120)=3.40e-13  max|closed form - recursion|=8.78e-08
+   sup_(n<3000)|phi_n|^2 / bound: max-1=1.57e-13  (must be <= 0 up to rounding)
+a=0.99: mass=0.999999999999685  max|Gram - I| (n<120)=3.38e-13  max|closed form - recursion|=9.98e-08
+   sup_(n<3000)|phi_n|^2 / bound: max-1=0.00e+00  (must be <= 0 up to rounding)
+a=0.999: mass=0.999999999999685  max|Gram - I| (n<120)=1.34e-12  max|closed form - recursion|=1.02e-07
+   sup_(n<3000)|phi_n|^2 / bound: max-1=3.20e-11  (must be <= 0 up to rounding)

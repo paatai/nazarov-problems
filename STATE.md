@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 12:03 PT (= 20:03 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled.
+Last updated: 2026-12-08 12:05 PT (= 20:05 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -400,8 +400,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Thm 5.1 arithmetic progressions of every step and length, C = (π/√3)^{1/2} ≈ 1.35 (Geronimus OPUC with constant Verblunsky coefficients
   transplanted to 3I; main claim); Thm 4.3 separated frequencies (gap ≥ 3.42, C = 1.22); Prop 3.1 lattice subsets (step ≥ 2π/3, C = 1);
   Prop 2.1 polynomials (C = 1); Lemma 1.4 closure under limits; Thm 6.3 polynomial clusters with gaps ≥ 7n^{9/4} (C = 1.03, via Landau's
-  Bessel bound); 6.3′ conditional. Gap: two clusters P_{n−1} ⊕ e^{iDx}P_{n−1} with D ≈ n (numerics favour yes). Hostile audit
-  (bc-6f689991…) and blind reconstruction level 1, H1–H5 (bc-ba2680bb…) running.
+  Bessel bound); 6.3′ conditional. Gap: two clusters P_{n−1} ⊕ e^{iDx}P_{n−1} with D ≈ n (numerics favour yes). Blind level 1 (12:04 PT):
+  H1–H5 all VALID, with better constants: APs C = (9/8)^{1/4} ≈ 1.030 (Verblunsky coefficients −cos(3δ/4)); separated as claimed; lattice C = 1;
+  limits valid (ODE parametrisation + weak compactness); clusters with gaps g ≥ 8n_*² (van der Corput; no Bessel bound needed). Hostile audit
+  (bc-6f689991…) running.
 - boundary-doubling-lipschitz (P132-Q1 / N099; STILL OPEN for d ≥ 3; tractability medium-low): constructor A done (11:19 PT; unaudited; commit a072d88):
   Thm A (d = 2, any L), Thm B (vertex monotonicity for exact cones, any d), Thm C (polyhedral Lipschitz graphs, any d, any L: S(h) < ∞), Thm D
   (LMNN Lemma 4 at one scale, N(ρ) ≤ (1+84τ)N(2ρ); uniformly Dini-flat ⇒ bounded; explicit growth for C¹ moduli), Thm E (cones with Dini-flat

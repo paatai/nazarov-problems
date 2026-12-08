@@ -1,0 +1,1 @@
+gamma0 = 3.4201; worst eps = 0.2221 (bound 1/2); worst C = 1.22474 (claim sqrt(3/2) = 1.22474); sup term alone <= sqrt2*(8/27)^(1/4) = 1.0434
