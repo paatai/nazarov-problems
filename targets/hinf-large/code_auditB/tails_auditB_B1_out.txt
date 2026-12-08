@@ -1,0 +1,26 @@
+Lemma B.1 / Cor. B.2: alpha=0.75 s=1.0 Mphi=2.6221 M=2048 lam=1e-06
+  Szego r=0.9            ||f||=1.000 ||g||= 1.036 max|g|=   5.51 EL=1.5e-09 | B1(a) max LHS/RHS=0.4207  B1(b) max X_R/bound=0.0254  B2 moment/bound=0.0385
+  Szego r=0.99           ||f||=1.000 ||g||= 1.115 max|g|=  20.87 EL=1.7e-09 | B1(a) max LHS/RHS=0.5809  B1(b) max X_R/bound=0.0641  B2 moment/bound=0.0254
+  Szego r=0.998          ||f||=1.017 ||g||= 1.192 max|g|=  45.77 EL=1.7e-10 | B1(a) max LHS/RHS=0.6194  B1(b) max X_R/bound=0.0854  B2 moment/bound=0.0188
+  P+ spike w=1           ||f||=1.000 ||g||= 1.331 max|g|=  60.10 EL=2.8e-08 | B1(a) max LHS/RHS=0.6638  B1(b) max X_R/bound=0.1575  B2 moment/bound=0.0168
+  P+ spike w=4           ||f||=1.000 ||g||= 1.124 max|g|=  28.59 EL=1.3e-09 | B1(a) max LHS/RHS=0.6103  B1(b) max X_R/bound=0.0882  B2 moment/bound=0.0192
+  P+ spike w=16          ||f||=1.000 ||g||= 1.081 max|g|=  17.64 EL=1.5e-08 | B1(a) max LHS/RHS=0.5407  B1(b) max X_R/bound=0.0621  B2 moment/bound=0.0255
+  (1-rz)^-1/2, r=.995    ||f||=1.000 ||g||= 1.058 max|g|=  13.83 EL=2.6e-09 | B1(a) max LHS/RHS=0.3885  B1(b) max X_R/bound=0.0237  B2 moment/bound=0.0394
+  12 kernels r=.995      ||f||=1.000 ||g||= 1.049 max|g|=   8.07 EL=5.0e-09 | B1(a) max LHS/RHS=0.4589  B1(b) max X_R/bound=0.0333  B2 moment/bound=0.0347
+  nested spikes          ||f||=1.000 ||g||= 1.123 max|g|=  33.19 EL=7.8e-09 | B1(a) max LHS/RHS=0.4925  B1(b) max X_R/bound=0.0439  B2 moment/bound=0.0308
+  kernel+spike same pt   ||f||=1.000 ||g||= 1.143 max|g|=  31.17 EL=2.3e-08 | B1(a) max LHS/RHS=0.6188  B1(b) max X_R/bound=0.0758  B2 moment/bound=0.0220
+  ==> worst: B1(a) 0.6638, B1(b) 0.1575, B2 0.0394 (each <= 1 predicted)
+
+Lemma B.1 / Cor. B.2: alpha=0.75 s=5.16479299 Mphi=13.5424 M=2048 lam=1e-06
+  Szego r=0.9            ||f||=1.000 ||g||= 1.001 max|g|=   4.52 EL=2.4e-12 | B1(a) max LHS/RHS=0.1478  B1(b) max X_R/bound=0.0020  B2 moment/bound=0.0523
+  Szego r=0.99           ||f||=1.000 ||g||= 1.017 max|g|=  16.66 EL=4.2e-10 | B1(a) max LHS/RHS=0.3292  B1(b) max X_R/bound=0.0144  B2 moment/bound=0.0438
+  Szego r=0.998          ||f||=1.017 ||g||= 1.073 max|g|=  38.66 EL=6.1e-10 | B1(a) max LHS/RHS=0.4378  B1(b) max X_R/bound=0.0348  B2 moment/bound=0.0354
+  P+ spike w=1           ||f||=1.000 ||g||= 1.141 max|g|=  49.54 EL=3.1e-13 | B1(a) max LHS/RHS=0.5217  B1(b) max X_R/bound=0.0668  B2 moment/bound=0.0319
+  P+ spike w=4           ||f||=1.000 ||g||= 1.032 max|g|=  25.17 EL=2.1e-10 | B1(a) max LHS/RHS=0.4178  B1(b) max X_R/bound=0.0283  B2 moment/bound=0.0368
+  P+ spike w=16          ||f||=1.000 ||g||= 1.010 max|g|=  15.22 EL=1.3e-10 | B1(a) max LHS/RHS=0.3029  B1(b) max X_R/bound=0.0125  B2 moment/bound=0.0447
+  (1-rz)^-1/2, r=.995    ||f||=1.000 ||g||= 1.003 max|g|=  10.48 EL=8.5e-10 | B1(a) max LHS/RHS=0.1699  B1(b) max X_R/bound=0.0030  B2 moment/bound=0.0513
+  12 kernels r=.995      ||f||=1.000 ||g||= 1.003 max|g|=  11.06 EL=3.5e-09 | B1(a) max LHS/RHS=0.2009  B1(b) max X_R/bound=0.0037  B2 moment/bound=0.0500
+  nested spikes          ||f||=1.000 ||g||= 1.028 max|g|=  26.81 EL=3.4e-10 | B1(a) max LHS/RHS=0.2995  B1(b) max X_R/bound=0.0139  B2 moment/bound=0.0455
+  kernel+spike same pt   ||f||=1.000 ||g||= 1.032 max|g|=  25.31 EL=5.9e-10 | B1(a) max LHS/RHS=0.3943  B1(b) max X_R/bound=0.0225  B2 moment/bound=0.0397
+  ==> worst: B1(a) 0.5217, B1(b) 0.0668, B2 0.0523 (each <= 1 predicted)
+

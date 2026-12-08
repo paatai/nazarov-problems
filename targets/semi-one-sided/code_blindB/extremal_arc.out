@@ -1,0 +1,108 @@
+Half circle (ell = 1/2). Theorem 1 bound: sqrt2 (2e)^n rho^(1/4).
+Columns: head, n, D, rho, V_D, tau*, V_D/rho^(1/4), bound, V_D/bound
+lacunary n=0 D=  512 rho=1e-02 V=1.4083e-01 tau*=9.9e-05 V/rho^.25=0.4453 bound=4.472e-01 V/bound=3.15e-01
+lacunary n=0 D=  512 rho=1e-04 V=1.3907e-02 tau*=9.9e-09 V/rho^.25=0.1391 bound=1.414e-01 V/bound=9.83e-02
+lacunary n=0 D=  512 rho=1e-06 V=1.3618e-03 tau*=9.8e-13 V/rho^.25=0.0431 bound=4.472e-02 V/bound=3.05e-02
+lacunary n=0 D= 1536 rho=1e-02 V=1.4122e-01 tau*=1.0e-04 V/rho^.25=0.4466 bound=4.472e-01 V/bound=3.16e-01
+lacunary n=0 D= 1536 rho=1e-04 V=1.4063e-02 tau*=1.0e-08 V/rho^.25=0.1406 bound=1.414e-01 V/bound=9.94e-02
+lacunary n=0 D= 1536 rho=1e-06 V=1.3965e-03 tau*=9.9e-13 V/rho^.25=0.0442 bound=4.472e-02 V/bound=3.12e-02
+lacunary n=1 D=  512 rho=1e-02 V=2.3449e-01 tau*=1.9e-04 V/rho^.25=0.7415 bound=2.431e+00 V/bound=9.64e-02
+lacunary n=1 D=  512 rho=1e-04 V=4.2056e-02 tau*=1.5e-08 V/rho^.25=0.4206 bound=7.688e-01 V/bound=5.47e-02
+lacunary n=1 D=  512 rho=1e-06 V=6.0680e-03 tau*=1.3e-12 V/rho^.25=0.1919 bound=2.431e-01 V/bound=2.50e-02
+lacunary n=1 D= 1536 rho=1e-02 V=2.3525e-01 tau*=2.0e-04 V/rho^.25=0.7439 bound=2.431e+00 V/bound=9.68e-02
+lacunary n=1 D= 1536 rho=1e-04 V=4.2557e-02 tau*=1.5e-08 V/rho^.25=0.4256 bound=7.688e-01 V/bound=5.54e-02
+lacunary n=1 D= 1536 rho=1e-06 V=6.2262e-03 tau*=1.3e-12 V/rho^.25=0.1969 bound=2.431e-01 V/bound=2.56e-02
+lacunary n=2 D=  512 rho=1e-02 V=2.9050e-01 tau*=2.9e-04 V/rho^.25=0.9187 bound=1.322e+01 V/bound=2.20e-02
+lacunary n=2 D=  512 rho=1e-04 V=7.4923e-02 tau*=2.0e-08 V/rho^.25=0.7492 bound=4.180e+00 V/bound=1.79e-02
+lacunary n=2 D=  512 rho=1e-06 V=1.4686e-02 tau*=1.7e-12 V/rho^.25=0.4644 bound=1.322e+00 V/bound=1.11e-02
+lacunary n=2 D= 1536 rho=1e-02 V=2.9151e-01 tau*=2.9e-04 V/rho^.25=0.9218 bound=1.322e+01 V/bound=2.21e-02
+lacunary n=2 D= 1536 rho=1e-04 V=7.5854e-02 tau*=2.1e-08 V/rho^.25=0.7585 bound=4.180e+00 V/bound=1.81e-02
+lacunary n=2 D= 1536 rho=1e-06 V=1.5080e-02 tau*=1.7e-12 V/rho^.25=0.4769 bound=1.322e+00 V/bound=1.14e-02
+lacunary n=3 D=  512 rho=1e-02 V=2.9698e-01 tau*=2.7e-04 V/rho^.25=0.9391 bound=7.186e+01 V/bound=4.13e-03
+lacunary n=3 D=  512 rho=1e-04 V=7.8638e-02 tau*=2.4e-08 V/rho^.25=0.7864 bound=2.272e+01 V/bound=3.46e-03
+lacunary n=3 D=  512 rho=1e-06 V=1.9096e-02 tau*=2.1e-12 V/rho^.25=0.6039 bound=7.186e+00 V/bound=2.66e-03
+lacunary n=3 D= 1536 rho=1e-02 V=2.9792e-01 tau*=2.7e-04 V/rho^.25=0.9421 bound=7.186e+01 V/bound=4.15e-03
+lacunary n=3 D= 1536 rho=1e-04 V=7.9729e-02 tau*=2.5e-08 V/rho^.25=0.7973 bound=2.272e+01 V/bound=3.51e-03
+lacunary n=3 D= 1536 rho=1e-06 V=1.9665e-02 tau*=2.1e-12 V/rho^.25=0.6218 bound=7.186e+00 V/bound=2.74e-03
+lacunary n=4 D=  512 rho=1e-02 V=2.9700e-01 tau*=2.7e-04 V/rho^.25=0.9392 bound=3.907e+02 V/bound=7.60e-04
+lacunary n=4 D=  512 rho=1e-04 V=7.8639e-02 tau*=2.4e-08 V/rho^.25=0.7864 bound=1.235e+02 V/bound=6.37e-04
+lacunary n=4 D=  512 rho=1e-06 V=1.9429e-02 tau*=2.0e-12 V/rho^.25=0.6144 bound=3.907e+01 V/bound=4.97e-04
+lacunary n=4 D= 1536 rho=1e-02 V=2.9796e-01 tau*=2.7e-04 V/rho^.25=0.9422 bound=3.907e+02 V/bound=7.63e-04
+lacunary n=4 D= 1536 rho=1e-04 V=7.9734e-02 tau*=2.5e-08 V/rho^.25=0.7973 bound=1.235e+02 V/bound=6.45e-04
+lacunary n=4 D= 1536 rho=1e-06 V=1.9981e-02 tau*=2.0e-12 V/rho^.25=0.6319 bound=3.907e+01 V/bound=5.11e-04
+lacunary n=5 D=  512 rho=1e-02 V=2.9731e-01 tau*=2.7e-04 V/rho^.25=0.9402 bound=2.124e+03 V/bound=1.40e-04
+lacunary n=5 D=  512 rho=1e-04 V=7.8800e-02 tau*=2.4e-08 V/rho^.25=0.7880 bound=6.716e+02 V/bound=1.17e-04
+lacunary n=5 D=  512 rho=1e-06 V=1.9474e-02 tau*=2.0e-12 V/rho^.25=0.6158 bound=2.124e+02 V/bound=9.17e-05
+lacunary n=5 D= 1536 rho=1e-02 V=2.9828e-01 tau*=2.8e-04 V/rho^.25=0.9433 bound=2.124e+03 V/bound=1.40e-04
+lacunary n=5 D= 1536 rho=1e-04 V=7.9879e-02 tau*=2.4e-08 V/rho^.25=0.7988 bound=6.716e+02 V/bound=1.19e-04
+lacunary n=5 D= 1536 rho=1e-06 V=2.0013e-02 tau*=2.0e-12 V/rho^.25=0.6329 bound=2.124e+02 V/bound=9.42e-05
+lacunary n=6 D=  512 rho=1e-02 V=2.9739e-01 tau*=2.7e-04 V/rho^.25=0.9404 bound=1.155e+04 V/bound=2.58e-05
+lacunary n=6 D=  512 rho=1e-04 V=7.8827e-02 tau*=2.4e-08 V/rho^.25=0.7883 bound=3.651e+03 V/bound=2.16e-05
+lacunary n=6 D=  512 rho=1e-06 V=1.9485e-02 tau*=2.0e-12 V/rho^.25=0.6162 bound=1.155e+03 V/bound=1.69e-05
+lacunary n=6 D= 1536 rho=1e-02 V=2.9836e-01 tau*=2.8e-04 V/rho^.25=0.9435 bound=1.155e+04 V/bound=2.58e-05
+lacunary n=6 D= 1536 rho=1e-04 V=7.9916e-02 tau*=2.5e-08 V/rho^.25=0.7992 bound=3.651e+03 V/bound=2.19e-05
+lacunary n=6 D= 1536 rho=1e-06 V=2.0025e-02 tau*=2.0e-12 V/rho^.25=0.6332 bound=1.155e+03 V/bound=1.73e-05
+lacunary n=7 D=  512 rho=1e-02 V=2.9739e-01 tau*=2.7e-04 V/rho^.25=0.9404 bound=6.277e+04 V/bound=4.74e-06
+lacunary n=7 D=  512 rho=1e-04 V=7.8831e-02 tau*=2.4e-08 V/rho^.25=0.7883 bound=1.985e+04 V/bound=3.97e-06
+lacunary n=7 D=  512 rho=1e-06 V=1.9489e-02 tau*=2.0e-12 V/rho^.25=0.6163 bound=6.277e+03 V/bound=3.10e-06
+lacunary n=7 D= 1536 rho=1e-02 V=2.9836e-01 tau*=2.7e-04 V/rho^.25=0.9435 bound=6.277e+04 V/bound=4.75e-06
+lacunary n=7 D= 1536 rho=1e-04 V=7.9917e-02 tau*=2.5e-08 V/rho^.25=0.7992 bound=1.985e+04 V/bound=4.03e-06
+lacunary n=7 D= 1536 rho=1e-06 V=2.0026e-02 tau*=2.0e-12 V/rho^.25=0.6333 bound=6.277e+03 V/bound=3.19e-06
+   dense n=0 D=  512 rho=1e-02 V=1.4083e-01 tau*=9.9e-05 V/rho^.25=0.4453 bound=4.472e-01 V/bound=3.15e-01
+   dense n=0 D=  512 rho=1e-04 V=1.3907e-02 tau*=9.9e-09 V/rho^.25=0.1391 bound=1.414e-01 V/bound=9.83e-02
+   dense n=0 D=  512 rho=1e-06 V=1.3618e-03 tau*=9.8e-13 V/rho^.25=0.0431 bound=4.472e-02 V/bound=3.05e-02
+   dense n=0 D= 1536 rho=1e-02 V=1.4122e-01 tau*=1.0e-04 V/rho^.25=0.4466 bound=4.472e-01 V/bound=3.16e-01
+   dense n=0 D= 1536 rho=1e-04 V=1.4063e-02 tau*=1.0e-08 V/rho^.25=0.1406 bound=1.414e-01 V/bound=9.94e-02
+   dense n=0 D= 1536 rho=1e-06 V=1.3965e-03 tau*=9.9e-13 V/rho^.25=0.0442 bound=4.472e-02 V/bound=3.12e-02
+   dense n=1 D=  512 rho=1e-02 V=4.1857e-01 tau*=2.4e-04 V/rho^.25=1.3236 bound=2.431e+00 V/bound=1.72e-01
+   dense n=1 D=  512 rho=1e-04 V=8.1841e-02 tau*=1.5e-08 V/rho^.25=0.8184 bound=7.688e-01 V/bound=1.06e-01
+   dense n=1 D=  512 rho=1e-06 V=1.2001e-02 tau*=1.3e-12 V/rho^.25=0.3795 bound=2.431e-01 V/bound=4.94e-02
+   dense n=1 D= 1536 rho=1e-02 V=4.1953e-01 tau*=2.4e-04 V/rho^.25=1.3267 bound=2.431e+00 V/bound=1.73e-01
+   dense n=1 D= 1536 rho=1e-04 V=8.2718e-02 tau*=1.5e-08 V/rho^.25=0.8272 bound=7.688e-01 V/bound=1.08e-01
+   dense n=1 D= 1536 rho=1e-06 V=1.2302e-02 tau*=1.3e-12 V/rho^.25=0.3890 bound=2.431e-01 V/bound=5.06e-02
+   dense n=2 D=  512 rho=1e-02 V=6.3646e-01 tau*=9.9e-04 V/rho^.25=2.0126 bound=1.322e+01 V/bound=4.82e-02
+   dense n=2 D=  512 rho=1e-04 V=2.4254e-01 tau*=2.5e-08 V/rho^.25=2.4254 bound=4.180e+00 V/bound=5.80e-02
+   dense n=2 D=  512 rho=1e-06 V=5.3114e-02 tau*=1.8e-12 V/rho^.25=1.6796 bound=1.322e+00 V/bound=4.02e-02
+   dense n=2 D= 1536 rho=1e-02 V=6.3704e-01 tau*=1.0e-03 V/rho^.25=2.0145 bound=1.322e+01 V/bound=4.82e-02
+   dense n=2 D= 1536 rho=1e-04 V=2.4473e-01 tau*=2.5e-08 V/rho^.25=2.4473 bound=4.180e+00 V/bound=5.85e-02
+   dense n=2 D= 1536 rho=1e-06 V=5.4345e-02 tau*=1.8e-12 V/rho^.25=1.7185 bound=1.322e+00 V/bound=4.11e-02
+   dense n=3 D=  512 rho=1e-02 V=6.5242e-01 tau*=3.5e-03 V/rho^.25=2.0631 bound=7.186e+01 V/bound=9.08e-03
+   dense n=3 D=  512 rho=1e-04 V=4.5880e-01 tau*=4.8e-08 V/rho^.25=4.5880 bound=2.272e+01 V/bound=2.02e-02
+   dense n=3 D=  512 rho=1e-06 V=1.5358e-01 tau*=2.5e-12 V/rho^.25=4.8568 bound=7.186e+00 V/bound=2.14e-02
+   dense n=3 D= 1536 rho=1e-02 V=6.5265e-01 tau*=3.5e-03 V/rho^.25=2.0639 bound=7.186e+01 V/bound=9.08e-03
+   dense n=3 D= 1536 rho=1e-04 V=4.6160e-01 tau*=4.8e-08 V/rho^.25=4.6160 bound=2.272e+01 V/bound=2.03e-02
+   dense n=3 D= 1536 rho=1e-06 V=1.5666e-01 tau*=2.5e-12 V/rho^.25=4.9539 bound=7.186e+00 V/bound=2.18e-02
+   dense n=4 D=  512 rho=1e-02 V=6.7010e-01 tau*=2.3e-03 V/rho^.25=2.1190 bound=3.907e+02 V/bound=1.72e-03
+   dense n=4 D=  512 rho=1e-04 V=5.9530e-01 tau*=2.0e-07 V/rho^.25=5.9530 bound=1.235e+02 V/bound=4.82e-03
+   dense n=4 D=  512 rho=1e-06 V=3.1844e-01 tau*=3.9e-12 V/rho^.25=10.0700 bound=3.907e+01 V/bound=8.15e-03
+   dense n=4 D= 1536 rho=1e-02 V=6.7048e-01 tau*=2.3e-03 V/rho^.25=2.1203 bound=3.907e+02 V/bound=1.72e-03
+   dense n=4 D= 1536 rho=1e-04 V=5.9654e-01 tau*=2.1e-07 V/rho^.25=5.9654 bound=1.235e+02 V/bound=4.83e-03
+   dense n=4 D= 1536 rho=1e-06 V=3.2337e-01 tau*=4.0e-12 V/rho^.25=10.2257 bound=3.907e+01 V/bound=8.28e-03
+   dense n=5 D=  512 rho=1e-02 V=6.7999e-01 tau*=5.1e-03 V/rho^.25=2.1503 bound=2.124e+03 V/bound=3.20e-04
+   dense n=5 D=  512 rho=1e-04 V=6.0047e-01 tau*=6.3e-07 V/rho^.25=6.0047 bound=6.716e+02 V/bound=8.94e-04
+   dense n=5 D=  512 rho=1e-06 V=4.9099e-01 tau*=7.7e-12 V/rho^.25=15.5266 bound=2.124e+02 V/bound=2.31e-03
+   dense n=5 D= 1536 rho=1e-02 V=6.8021e-01 tau*=5.1e-03 V/rho^.25=2.1510 bound=2.124e+03 V/bound=3.20e-04
+   dense n=5 D= 1536 rho=1e-04 V=6.0109e-01 tau*=6.2e-07 V/rho^.25=6.0109 bound=6.716e+02 V/bound=8.95e-04
+   dense n=5 D= 1536 rho=1e-06 V=4.9560e-01 tau*=8.0e-12 V/rho^.25=15.6723 bound=2.124e+02 V/bound=2.33e-03
+   dense n=6 D=  512 rho=1e-02 V=6.8436e-01 tau*=3.5e-03 V/rho^.25=2.1641 bound=1.155e+04 V/bound=5.93e-05
+   dense n=6 D=  512 rho=1e-04 V=6.2172e-01 tau*=2.6e-07 V/rho^.25=6.2172 bound=3.651e+03 V/bound=1.70e-04
+   dense n=6 D=  512 rho=1e-06 V=5.7129e-01 tau*=5.5e-11 V/rho^.25=18.0659 bound=1.155e+03 V/bound=4.95e-04
+   dense n=6 D= 1536 rho=1e-02 V=6.8468e-01 tau*=3.6e-03 V/rho^.25=2.1651 bound=1.155e+04 V/bound=5.93e-05
+   dense n=6 D= 1536 rho=1e-04 V=6.2290e-01 tau*=2.7e-07 V/rho^.25=6.2290 bound=3.651e+03 V/bound=1.71e-04
+   dense n=6 D= 1536 rho=1e-06 V=5.7250e-01 tau*=6.4e-11 V/rho^.25=18.1042 bound=1.155e+03 V/bound=4.96e-04
+   dense n=7 D=  512 rho=1e-02 V=6.9042e-01 tau*=5.8e-03 V/rho^.25=2.1833 bound=6.277e+04 V/bound=1.10e-05
+   dense n=7 D=  512 rho=1e-04 V=6.4101e-01 tau*=1.3e-06 V/rho^.25=6.4101 bound=1.985e+04 V/bound=3.23e-05
+   dense n=7 D=  512 rho=1e-06 V=5.7135e-01 tau*=6.5e-11 V/rho^.25=18.0678 bound=6.277e+03 V/bound=9.10e-05
+   dense n=7 D= 1536 rho=1e-02 V=6.9065e-01 tau*=5.9e-03 V/rho^.25=2.1840 bound=6.277e+04 V/bound=1.10e-05
+   dense n=7 D= 1536 rho=1e-04 V=6.4154e-01 tau*=1.3e-06 V/rho^.25=6.4154 bound=1.985e+04 V/bound=3.23e-05
+   dense n=7 D= 1536 rho=1e-06 V=5.7251e-01 tau*=6.3e-11 V/rho^.25=18.1042 bound=6.277e+03 V/bound=9.12e-05
+
+Exponent check, no head and lacunary n=4: log V vs log rho slope (expect about ell = 1/2 for n = 0; Theorem 1 guarantees >= ell/2 = 1/4 for n >= 1).
+head=[]: V=[0.141 0.045 0.014 0.004 0.001] local slopes=[0.501 0.501 0.501 0.502]
+head=[2, 4, 8, 16]: V=[0.298 0.156 0.08  0.041 0.02 ] local slopes=[0.28  0.292 0.288 0.313]
+
+Short arcs, lacunary n=5 (Theorem 1 bound sqrt2 (e/ell)^n rho^(ell/2)):
+ell=0.1 rho=1e-03 V=9.0132e-01 tau*=1.9e-04 bound=1.486e+07 V/bound=6.07e-08
+ell=0.1 rho=1e-06 V=8.7593e-01 tau*=8.8e-11 bound=1.052e+07 V/bound=8.33e-08
+ell=0.25 rho=1e-03 V=7.6128e-01 tau*=4.8e-05 bound=9.063e+04 V/bound=8.40e-06
+ell=0.25 rho=1e-06 V=5.0134e-01 tau*=1.0e-11 bound=3.822e+04 V/bound=1.31e-05

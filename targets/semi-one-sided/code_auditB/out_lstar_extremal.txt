@@ -1,5 +1,3 @@
-/workspace/targets/semi-one-sided/code_auditB/lstar_extremal.py:52: RuntimeWarning: divide by zero encountered in divide
-  return float(np.sum(w / ((1 - t) + (t / rho**2) * g)))
 Theorem 1 bound is trivial (>= 1) unless log(1/rho) > 32 n log 51200 = 347.0 n
 
 === convergence in the truncation T (half circle, lacunary head n=4, N=64, rho=e^-10) ===

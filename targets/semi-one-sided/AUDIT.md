@@ -47,3 +47,11 @@ scales with F not thick by arcs at any scale.
 - Blind reconstruction B, level 1 (`blind_statements_B.md`: S1 = Thm 1, S2 = Cor 4.3, S3 = Thm 2, S4 = Cor 5.2, S5 = Prop 6.1): bc-3783e331… →
   `blind_reconstruction_B.md`.
 
+## Blind reconstruction B, level 1 (bc-3783e331…, `blind_reconstruction_B.md`), finished 2026-12-08 02:25 PT — recorded by the coordinator
+All five claims VALID with own proofs and much stronger constants: S1 (residue classes mod M turn the comb into a half circle: |B(0)| ≤ √2(2e)^n ρ^{1/4}, every
+M, every head); S2 (averaging over ≤ 2^n small rotations removes the head at cost (e/ℓ)^n, no logarithm per term: |B(0)| ≤ √2(e/ℓ)^n ρ^{ℓ/2}); S3 (the reduction
+needs (L*) only for F ⊃ 𝕋 ∖ π(ωE); for q intervals such F contains an arc of length ≥ 1/(2q); every C > 128q log(2eq)); S4 (= S3 with q = 1; ALSO by a
+classical route — Paley–Wiener plus the two-constants theorem averaged over a circle — for every C > 22.3, so S4 is classical in substance); S5 VALID but
+elementary (continuous weights only; says nothing about (L*) itself). Q5 for general sets remains open.
+Status: blind B passed; hostile audit B (bc-ba051e7d…) running.
+

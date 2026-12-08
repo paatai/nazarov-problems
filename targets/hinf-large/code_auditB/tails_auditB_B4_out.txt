@@ -1,0 +1,22 @@
+Lemma B.4 chain: alpha=0.75 s=1.0 M=2048 lam=1e-06
+  r=0.98 b=0.1990 t=0.5 EL=(2.9e-08,8.7e-10) ||f||=1.000 ||f'||=0.680 max V=41.24
+    theta=0.5: Y=   253.7 ||1-O||=0.00e+00 |<tau,psi>|/b=1.0000 weight int=1.3862 (bound D=28.1544) Br=3.506e-02 >= CS bound 3.571e-03 >= Lemma B.4 bound 4.395e-05: True
+    theta=0.3: Y=   422.9 ||1-O||=0.00e+00 |<tau,psi>|/b=1.0000 weight int=1.3862 (bound D=28.2883) Br=3.506e-02 >= CS bound 3.571e-03 >= Lemma B.4 bound 8.574e-05: True
+  r=0.995 b=0.0999 t=0.5 EL=(1.2e-08,2.4e-08) ||f||=1.000 ||f'||=0.578 max V=40.95
+    theta=0.5: Y=   505.5 ||1-O||=0.00e+00 |<tau,psi>|/b=1.0000 weight int=1.3169 (bound D=28.3438) Br=1.423e-02 >= CS bound 9.469e-04 >= Lemma B.4 bound 1.100e-05: True
+    theta=0.3: Y=   842.6 ||1-O||=0.00e+00 |<tau,psi>|/b=1.0000 weight int=1.3169 (bound D=28.5328) Br=1.423e-02 >= CS bound 9.469e-04 >= Lemma B.4 bound 2.141e-05: True
+  r=0.995 b=0.0999 t=1.0 EL=(1.2e-08,1.3e-09) ||f||=1.000 ||f'||=0.411 max V=37.07
+    theta=0.5: Y=   505.5 ||1-O||=0.00e+00 |<tau,psi>|/b=1.0000 weight int=1.3072 (bound D=28.3438) Br=8.591e-02 >= CS bound 3.816e-03 >= Lemma B.4 bound 4.399e-05: True
+    theta=0.3: Y=   842.6 ||1-O||=0.00e+00 |<tau,psi>|/b=1.0000 weight int=1.3072 (bound D=28.5328) Br=8.591e-02 >= CS bound 3.816e-03 >= Lemma B.4 bound 8.565e-05: True
+
+Lemma B.4 chain: alpha=0.75 s=5.16479299 M=2048 lam=1e-06
+  r=0.98 b=0.1990 t=0.5 EL=(3.2e-10,6.4e-11) ||f||=1.000 ||f'||=0.680 max V=34.89
+    theta=0.5: Y=   253.7 ||1-O||=0.00e+00 |<tau,psi>|/b=1.0000 weight int=1.0263 (bound D=2.0083) Br=8.969e-02 >= CS bound 4.823e-03 >= Lemma B.4 bound 6.162e-04: True
+    theta=0.3: Y=   422.9 ||1-O||=0.00e+00 |<tau,psi>|/b=1.0000 weight int=1.0263 (bound D=2.0105) Br=8.969e-02 >= CS bound 4.823e-03 >= Lemma B.4 bound 1.206e-03: True
+  r=0.995 b=0.0999 t=0.5 EL=(3.2e-11,2.0e-09) ||f||=1.000 ||f'||=0.578 max V=34.65
+    theta=0.5: Y=   505.5 ||1-O||=0.00e+00 |<tau,psi>|/b=1.0000 weight int=1.0228 (bound D=2.0114) Br=5.024e-02 >= CS bound 1.219e-03 >= Lemma B.4 bound 1.550e-04: True
+    theta=0.3: Y=   842.6 ||1-O||=0.00e+00 |<tau,psi>|/b=1.0000 weight int=1.0228 (bound D=2.0146) Br=5.024e-02 >= CS bound 1.219e-03 >= Lemma B.4 bound 3.033e-04: True
+  r=0.995 b=0.0999 t=1.0 EL=(3.2e-11,3.2e-12) ||f||=1.000 ||f'||=0.411 max V=31.44
+    theta=0.5: Y=   505.5 ||1-O||=0.00e+00 |<tau,psi>|/b=1.0000 weight int=1.0213 (bound D=2.0114) Br=2.401e-01 >= CS bound 4.884e-03 >= Lemma B.4 bound 6.199e-04: True
+    theta=0.3: Y=   842.6 ||1-O||=0.00e+00 |<tau,psi>|/b=1.0000 weight int=1.0213 (bound D=2.0146) Br=2.401e-01 >= CS bound 4.884e-03 >= Lemma B.4 bound 1.213e-03: True
+

@@ -49,7 +49,9 @@ def spectral_data(head, N, four, T):
 def extremal_from(g, w, rho):
     def val(x):
         t = 1 / (1 + math.exp(-x))
-        return float(np.sum(w / ((1 - t) + (t / rho**2) * g)))
+        # at t == 1.0 in floating point, clipped zero eigenvalues give +inf, which is the correct limit value
+        with np.errstate(divide="ignore"):
+            return float(np.sum(w / ((1 - t) + (t / rho**2) * g)))
 
     xs = np.linspace(-20, 40, 121)
     vs = [val(x) for x in xs]
