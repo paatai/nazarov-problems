@@ -1,0 +1,11 @@
+m=5: windows (r in [0,m-3], 1<=x<=m-4) 3, valid moves 3, disjoint family 1, formula floor((m-2)/3)*floor(m/3) = 1
+m=6: windows (r in [0,m-3], 1<=x<=m-4) 8, valid moves 8, disjoint family 2, formula floor((m-2)/3)*floor(m/3) = 2
+m=7: windows (r in [0,m-3], 1<=x<=m-4) 15, valid moves 15, disjoint family 2, formula floor((m-2)/3)*floor(m/3) = 2
+m=8: windows (r in [0,m-3], 1<=x<=m-4) 24, valid moves 24, disjoint family 4, formula floor((m-2)/3)*floor(m/3) = 4
+m=9: windows (r in [0,m-3], 1<=x<=m-4) 35, valid moves 35, disjoint family 6, formula floor((m-2)/3)*floor(m/3) = 6
+m=10: windows (r in [0,m-3], 1<=x<=m-4) 48, valid moves 48, disjoint family 6, formula floor((m-2)/3)*floor(m/3) = 6
+m=11: windows (r in [0,m-3], 1<=x<=m-4) 63, valid moves 63, disjoint family 9, formula floor((m-2)/3)*floor(m/3) = 9
+m=12: windows (r in [0,m-3], 1<=x<=m-4) 80, valid moves 80, disjoint family 12, formula floor((m-2)/3)*floor(m/3) = 12
+m=13: windows (r in [0,m-3], 1<=x<=m-4) 99, valid moves 99, disjoint family 12, formula floor((m-2)/3)*floor(m/3) = 12
+m=14: windows (r in [0,m-3], 1<=x<=m-4) 120, valid moves 120, disjoint family 16, formula floor((m-2)/3)*floor(m/3) = 16
+m=15: windows (r in [0,m-3], 1<=x<=m-4) 143, valid moves 143, disjoint family 20, formula floor((m-2)/3)*floor(m/3) = 20

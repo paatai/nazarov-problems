@@ -341,3 +341,71 @@ author line is exactly "Curated by Paata Ivanisvili". Pass.
 **PASS WITH FIXES** — two required fixes (R1, R2), both wording; no mathematical error was found. Theorem 1.1(a) with
 κ = 4^{−c}e^{−2/δ_0}/32, the writer's Lemma 2.4, Theorem 1.1(b) with the writer's constant (e⁴/4)^c(δ+3)^{2(1−c)} and threshold
 (4/27)e^{−2δ}, the limit (2δ/e)^{2(1−c)}, Corollaries 1.2–1.3 and Theorem 1.4 were re-derived independently and are correct.
+
+## Confirmation round (revision 1)
+
+- Revision 1, commit ced3116a. md5 checked: `main.tex` c20309c00fe36f407fc6477ae105fd59, `main.pdf`
+  546ed67c61ef1d2f2f2f11aa73783fb4. Both agree with the task statement and `REVISIONS.md`, and the working tree equals ced3116a.
+  `REVISIONS.md` records this report as md5 2b0a1534…, which is my final revision-0 report.
+- Read: `REVISIONS.md` and `git diff 44485466 ced3116a` of `main.tex` only (21 lines added, 17 removed). The other audit's report
+  was not read beyond the quotations in `REVISIONS.md`. The diff contains exactly the changes listed there.
+
+### (1) My required fixes
+- **R1: applied.** The title of Remark 6.2 is `[the route suggested in~\cite{BNS}; a sketch]`, my exact text. The closing
+  sentence is "We only outline this argument; the details are not given, and nothing in this paper depends on this remark."
+  This is my sentence plus the other audit's clause, which is fine.
+- **R2: applied.** My qualifier "for ε < 1−c" appears verbatim. The clause now forms its own sentence: "A polynomial example shows
+  that for ε < 1−c the dependence on δ_0 cannot be removed." This is accurate, since Theorem 1.4(a) is the example
+  n^{−1}log|1−(1−z)^n|. The preceding "Consequently" sentence now lists only consequences of Theorem 1.1 (Corollaries 1.2 and 1.3).
+
+### (2) The other changes
+Each change was checked against the revision-0 text and my re-derivations. None alters a statement, Lemma 2.4 (statement or
+proof), any computation of Section 4, or the constant (e⁴/4)^c(δ+3)^{2(1−c)} and threshold (4/27)e^{−2δ} of Theorem 1.1(b).
+Sections C.2 and C.4 of this report therefore apply unchanged.
+- **Ransford citations.** Theorem 3.1.2 is kept. The other four are replaced by §2.3 (maximum principle), Chapter 5 (capacity
+  of a segment), p. 138 (cap K ≥ |K|/4 on ℝ) and §3.3 (Frostman). These locations are coarser than the theorem numbers but
+  consistent with my B.2 evidence: Theorem 2.3.1 is in §2.3, Corollary 5.2.4 in Chapter 5, Theorem 5.3.2 on p. 138, and
+  Theorem 3.3.4 in §3.3. I did not re-open the publisher's preview pages. Of these facts, only (P1) and (P2) are used in proofs.
+- **Proof of Theorem 1.4(a).** For Theorem 1.1(a) the proof now takes s′ = e^{−2} and extends ψ by 1 on (e^{−2}, 1]. Then ψ maps
+  (0,1] to (0,∞) and ψ(s)/s → ∞. The examples have |F_δ(u)| = a ≤ e^{−2}, where ψ = κφ, so they violate the bound of
+  Theorem 1.1(a) with constant κ. The conclusion is unchanged and correct; the statement is untouched.
+- **Point masses.** The notation δ_{{a}} ("the unit point mass at a") is used at all seven occurrences (l. 59, 134 twice, 300,
+  451, 460, 475). No other Dirac subscript remains, and every remaining δ_0 is the threshold. This settles my O2.
+- **Remark 4.13.** "the radius Λ^{−2} = (log(1/|K|))^{−2}" is correct (R = Λ^{−2} in Lemma 3.2). This settles my O3.
+- **P ≢ 0** (§1.4, Remark 6.3): correct.
+- **Remark 2.5.** Both new sentences are correct. First, U^ν ≥ log(|K|/4) on ℂ and ν(K) = 1 give I(ν) ≥ log(|K|/4), hence
+  cap K ≥ |K|/4. Second, σ is 1-Lipschitz with σ(K) = [0, |K|], since σ(τ(t)) = t with τ(t) ∈ K (C.2). This settles my O4.
+- **Cartan reference for Remark 6.1.** The DOI record matches the new entry [Ca]: Henri Cartan, Ann. Sci. École Norm. Sup. (3)
+  45 (1928), 255–346, doi:10.24033/asens.786. I read Théorème III on printed p. 273 of the openly accessible scan. It says that
+  points M with MP_1 × ⋯ × MP_n ≤ hⁿ lie in at most n discs whose radii sum to 2eh, and the article credits the original
+  statement to P. Boutroux. Taking h = H/e and n equal atoms of mass M/n gives the estimate stated in Remark 6.1, so "cf." is
+  appropriate.
+- **The missing factor 2 in [BNS].** Remark 6.2 now places it "in the bound for the remainder set in the proof of the comparison
+  lemma". I confirmed this in both the arXiv source and the journal text: summing |F ∩ J_α| ≤ |J_α|ξ^{p^{−1}−1} over disjoint
+  J_α ⊂ [−1,1] gives |F| ≤ 2ξ^{p^{−1}−1}, but the 2 is not printed. This settles my O5.
+- **Range of ε for the BNS spreading lemma** (§1.4): "for 0 < ε < (1−c)/(2−c)" agrees with p. 46.
+- **Suppressing the engine banner.** The PDF now has no PTEX keys, checked in the raw bytes and in all decompressed streams.
+- **Remark 6.1 title and §1.5 wording:** my O1 texts. **§1.4 hypotheses:** my O6 text, with a comma in place of "with"; it is
+  consistent with Remark 6.3.
+- No error and no overclaim was introduced.
+
+### (3) Build and reproducibility
+- Fresh build: `main.tex` alone in an empty /tmp directory, four pdflatex passes (nice 10, timeout 600), all with exit code 0.
+- Final log: no warnings, no overfull or underfull boxes, no undefined references or citations, no errors. The only "Rerun"
+  string is the package description, and rerunfilecheck reports that `main.out` has not changed.
+- The PDF has 398211 bytes and 12 pages. It is identical to the committed `main.pdf` except for 70 bytes in /CreationDate,
+  /ModDate and /ID.
+- Metadata: Title is the paper title and Author is "Curated by Paata Ivanisvili"; Creator, Producer, Subject and Keywords are
+  empty.
+- All 36 label numbers are identical to my revision-0 build. The page shifts are exactly those in `REVISIONS.md`. The
+  bibliography has 13 entries.
+- The author line (l. 31) and the acknowledgment (l. 504–505, immediately before `\begin{thebibliography}` at l. 507) are
+  unchanged.
+- Name scan of the revised `main.tex`, the revised PDF text, `STATUS.md` and `REVISIONS.md`: the acknowledgment names occur once
+  each, only in the acknowledgment sentence. No e-mail addresses and no other such names occur.
+- The three scripts in `code/` were rerun on /tmp copies (nice 10, one thread; 9 s, 5 s and 6 s). All outputs are byte-identical
+  to the committed ones, and `code/` is unchanged between the two commits.
+
+### Verdict (revision 1)
+**PASS.** Both required fixes are correctly applied. Every other change is correct, and no statement, proof of a main result or
+constant that I re-derived has changed. The build is clean and reproducible. Nothing remains to fix.

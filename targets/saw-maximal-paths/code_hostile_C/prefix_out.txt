@@ -1,0 +1,5 @@
+{'cases': 599, 'moves': 1346, 'l32_fail': 0, 'p35_fail': 0, 'n11_fail': 0, 'l41_fail': 0, 'flexpos': 93}
+
+real	0m7.393s
+user	0m7.380s
+sys	0m0.012s

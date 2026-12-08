@@ -1,0 +1,12 @@
+== rr_frozen14_s1.txt (rerun of code_C/frozen_search.py, nice 10)
+box 14x14, steps 3000, seed 1: deep region 100 sites; min greedy disjoint flexible family 5 (flexible windows 41)
+real	4m11.828s
+user	4m11.789s
+== rr_frozen14_s2.txt (rerun of code_C/frozen_search.py, nice 10)
+box 14x14, steps 3000, seed 2: deep region 100 sites; min greedy disjoint flexible family 5 (flexible windows 26)
+real	5m12.307s
+user	4m15.252s
+== rr_frozen18_s3.txt (rerun of code_C/frozen_search.py, nice 10)
+real	10m0.871s
+user	8m48.885s
+== frozen18_s3: stopped at the 600 s cap before completion (no result line).

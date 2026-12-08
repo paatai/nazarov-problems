@@ -1,0 +1,9 @@
+|E|=4: all 65535 families: violations of |S|>=2^kmin: 0; families with |S| = 2^kmin, k>=1: 241
+   max kmin by |S|: {1: 0, 2: 1, 3: 1, 4: 2, 5: 2, 6: 2, 7: 2, 8: 3, 9: 2, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 4}
+random families |E| in {5,6,7}: 12000 tested, violations: 0
+Lemma 2.2: 4000 random (S, partition) pairs, violations: 0
+linear-independence variant, S = {0,a,b}: |S| = 3 < 4 although every element has 2 independent differences
+
+real	0m6.947s
+user	0m6.947s
+sys	0m0.000s

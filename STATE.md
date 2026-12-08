@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:50 PT (= 23:50 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:52 PT (= 23:52 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -535,7 +535,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   it); commit 44485466; paper audit 2 (15:12 PT): PASS WITH FIXES, 2 wording (Remark 6.2 a sketch; "for ε < 1−c" in the abstract's δ₀
   claim); Lemma 2.4 and the Thm 1.1(b) constant re-derived independently. Paper audit 1 (15:24 PT): PASS WITH FIXES, 1 required (Remark 6.2 a sketch);
   Ransford numbers via secondary citations (book inaccessible); 9 optional. Revision 1 done (15:45 PT; md5 c20309c0… / 546ed67c…; 12 pp.;
-  Ransford Thm 3.1.2 verified, the other four by section); confirmations by both paper auditors running.
+  Ransford Thm 3.1.2 verified, the other four by section); confirmation by auditor 2: PASS (15:51 PT); by auditor 1 running.
 - gradient-curve-tail / N064: Lemma RS (robust spiral) ⇒ Λ(R) ≤ CR^{3/2}(log R)^{1/4}; constructor B done (12:48 PT; unaudited; commit 290a911,
   md5 4a2c83a4…): A's Lemma RS is FALSE as stated (cut-off end gives a fixed tangential error while v → 0); corrected Theorem RS′ proved (s_a = 2g,
   no taper, η = L^{−2}, L ≥ 10¹²); Cor 5.3′: Λ(R) ≤ 26R^{3/2}(log R)^{1/4} for R ≥ 5·10¹¹ (chain uses A's Lemma 5.1 + Prop 5.2, hostile-audited
@@ -613,7 +613,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   arithmetic + mpmath.iv, flow-box chains, winding numbers). **VERIFIED (15:17 PT): Theorem B, Corollary B → N068 PARTIAL (stronger)**; paper v2 writer
   of skeleton-topology (bc-9626c23c…; applies the three code fixes) and sheet sync (bc-4c6f4d6d…) running); N210 (NM)
   (saw-maximal-paths constructor_C.md; bc-3bc2e83c…; done 15:18 PT: (NM) open; proved counting reductions, Theorem 5.3 (staircase obstruction),
-  (NM) for tight regions conditional on AvgFlex; hostile C (bc-5a42c90d…) and blind C (bc-fe400eb4…) running). Launched 14:35 PT (checkpoint): N069 Statement B on a subregion of Ω / certified barrier
+  (NM) for tight regions conditional on AvgFlex; hostile C (15:51 PT): VALID WITH FIXES — 2.1–2.2 and 5.3 known in substance, 3.2/3.4–3.5 new
+  (elementary); the staircase region has a unique Hamiltonian path, so δ ≤ ln(1/q) is forced in (Fat), (NM), AvgFlex; blind C (bc-fe400eb4…) running). Launched 14:35 PT (checkpoint): N069 Statement B on a subregion of Ω / certified barrier
   (sphere-skeletons constructor_C.md; bc-6e5ace54…); N080 Problem DL (rademacher-exponent constructor_B.md; bc-51bfe3e7…; done 15:26 PT: Theorem B
   κ* ≤ 3 (DL up to a log log factor; Lemma B1: losses ∝ μ(E)); exponent 2 for coarse sets and for (sign event) × G; blind B (15:49 PT): H1, H2 VALID
   (b a small random constant; max{1, log log}); hostile B (bc-3808fd3b…) running).

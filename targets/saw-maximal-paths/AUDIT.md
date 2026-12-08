@@ -115,3 +115,11 @@ window is not always re-linkable (92%, 61%, 19% rigid for K = 2, 3, 4); annealin
 Missing lemma: AvgFlex (except with probability e^{−δn}, typical longest-path prefixes are locally flexible).
 Launched 15:21 PT: hostile audit C (bc-5a42c90d…, `audit_hostile_C.md`) and blind reconstruction C, level 1 (bc-fe400eb4…, `blind_reconstruction_C.md`;
 H1 = Lemma 2.1 and its averaged form, H2 = Theorem 5.3).
+- Hostile audit C (bc-5a42c90d…, `audit_hostile_C.md`), finished 15:52 PT: overall **VALID WITH FIXES**. VALID: Lemmas 2.1, 2.2, 3.2, 5.1, Propositions
+  3.4–3.5, Theorem 5.3; Theorem 4.2 a valid implication; Corollary 5.4 needs a fix (it gives disjoint windows, Prop 3.4 needs disjoint differences);
+  AvgFlex must list all parameters with a uniform n₀ and assume δ₀ ≤ ln(1/q) (and it is stronger than the conclusion). Novelty: Lemmas 2.1–2.2 and
+  Theorem 5.3 KNOWN IN SUBSTANCE (Harper 1964; the standard entropy proof; frozen six-vertex configurations); Lemma 3.2, Props 3.4–3.5 NEW AS FAR AS WE
+  CAN TELL (elementary). **Main finding:** the staircase region has exactly one Hamiltonian path (exhaustive counts up to 306 sites and a proof), so the
+  all-open region has N_n = 1 — this refutes Remark 4.3(b)–(c) and forces δ ≤ ln(1/q) in (Fat), (NM) and AvgFlex. Numerics reproduced (two 18×18
+  annealing seeds not completed within the time cap).
+- Pending: blind reconstruction C (bc-fe400eb4…).
