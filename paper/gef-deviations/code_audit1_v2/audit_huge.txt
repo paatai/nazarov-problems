@@ -1,0 +1,35 @@
+Remark 6.5(c): log L_eta, the root of (6.6) in l = log L (brentq, double; mpmath findroot, 40 digits)
+  eta = 0.3: log L_eta = 19.037404 (mpmath 19.0374036372); f(1) = 9.46 > 0, so L_eta > e
+  eta = 0.2: log L_eta = 31.259196 (mpmath 31.2591963608); f(1) = 9.94 > 0, so L_eta > e
+  eta = 0.1: log L_eta = 71.760355 (mpmath 71.760355129); f(1) = 10.7 > 0, so L_eta > e
+  eta = 0.05: log L_eta = 162.004635 (mpmath 162.004635073); f(1) = 11.4 > 0, so L_eta > e
+  eta = 0.01: log L_eta = 1024.614897 (mpmath 1024.61489702); f(1) = 13.1 > 0, so L_eta > e
+
+Table 2: limit formulas of Appendix A; lower bound with eps = 1/(2 log L + 2) and with eps optimized numerically;
+upper bound minimized over delta numerically (bounded scalar minimization in log delta)
+  Q = 10^4: lower -0.0367802 (numerically optimal eps: -0.036780, eps = 0.0490657); upper 1.59565 at delta = 0.1077 (first-order guess 1/sqrt(6 log Q) = 0.1345)
+  Q = 10^6: lower 0.254833 (numerically optimal eps: 0.254833, eps = 0.0337938); upper 1.41772 at delta = 0.093029 (first-order guess 1/sqrt(6 log Q) = 0.1098)
+  Q = 10^10: lower 0.510863 (numerically optimal eps: 0.510863, eps = 0.0208282); upper 1.2679 at delta = 0.075988 (first-order guess 1/sqrt(6 log Q) = 0.08508)
+  Q = 10^20: lower 0.726224 (numerically optimal eps: 0.726224, eps = 0.0106311); upper 1.14679 at delta = 0.056354 (first-order guess 1/sqrt(6 log Q) = 0.06016)
+  Q = 10^100: lower 0.931411 (numerically optimal eps: 0.931411, eps = 0.00216227); upper 1.0359 at delta = 0.026452 (first-order guess 1/sqrt(6 log Q) = 0.0269)
+  Q = 10^1000: lower 0.991144 (numerically optimal eps: 0.991144, eps = 0.000217055); upper 1.00458 at delta = 0.008489 (first-order guess 1/sqrt(6 log Q) = 0.008508)
+  Q = 10^10000: lower 0.998914 (numerically optimal eps: 0.998914, eps = 2.17138e-05); upper 1.00056 at delta = 0.0026897 (first-order guess 1/sqrt(6 log Q) = 0.00269)
+
+Lemma 6.7, Lemma 6.9, Corollary 6.10, Theorems 6.1 and 6.4: hand constants
+  (1-1/12)^(-2) - 1 = 0.190082644628099, 23/121 = 0.190082644628099; 1/3 + 23/121 = 0.52341598
+  2 + 1/log 2 = 3.442695; 1 - sum_(k>=2) e^(-k^2) = 0.98156084
+  g_1(80) = 312.81159, g_1'(80) = 20.95667, g(80) = 312.87264; min over 80 <= N <= 5000 of g - g_1 = 0.0610438
+  1/(1 - 1/e) = 1.5819767; 16/(3e) = 1.9620237; 3 log 5 = 4.8283137; log 3.164 = 1.15184; 1/4 + log 2 = 0.94314718
+  Thm 6.4: at L = e^(e^2) = 1618.178, (14.33/L + 0.95/L^2) log L = 0.0654375
+  Thm 6.1 on (0,1/3): max ((1+eta)^2 - (1+3eta)) = -0.0003332 <= 0; min ((1+eta)(1-eta/4)^2 - 1) = 0.0001666 > 0
+
+Lemma 6.9, Step 5: exact Theta_0 = -2Nx + sum_{n<N} log n! - N(N-1) log(eps rho) (exact x) minus the closed form Theta
+  145 grid points (2 <= N <= 10^6, 1 <= rho <= sqrt(N/e), 0.001 <= eps <= 1/2): max(Theta_0 - Theta) = -26.3674 <= 0 (for N = 10^6 the sum of log n! is replaced by its bound (6.2))
+
+Corollary 6.10 at L = L_eta (eps = eta/8): both terms of Lemma 6.9 at most (1/2) exp(-(1/2 - eta) N^2 log L)
+  eta = 0.3: L = L_eta, N in {ceil(L), ceil(10 L), ceil(10^6 L)} (N >= L since rho >= 1); max of (log term - log target)/(N^2 log L): first -3.8, second -0.0091925 (both <= 0)
+  eta = 0.1: L = L_eta, N in {ceil(L), ceil(10 L), ceil(10^6 L)} (N >= L since rho >= 1); max of (log term - log target)/(N^2 log L): first -3.6, second -0.0031354 (both <= 0)
+  eta = 0.01: L = L_eta, N in {ceil(L), ceil(10 L), ceil(10^6 L)} (N >= L since rho >= 1); max of (log term - log target)/(N^2 log L): first -3.51, second -0.00024155 (both <= 0)
+
+Lemma 6.7(b): exact log P(E_N) = -1 + log P(iii) + sum_{n<N} log(1 - exp(-y_n^2)) versus the bound
+  rho_1 in {0.05, 0.5, 1, 2, 5} (rho_2 = rho_1), N from max(80, 144 rho_1^2) to 3000: min(exact - bound) = 546.184 >= 0; y_n <= 1/(3N) at every point

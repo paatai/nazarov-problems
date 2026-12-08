@@ -1,0 +1,6 @@
+real GEF, seeds 201..2000, R=12.0, window |z|<7.0
+degree-3 maxima ON the real axis: 449; bigon faces (0,1,2,3): [418, 30, 1, 0]
+degree-3 maxima OFF the real axis: 1197; bigon faces (0,1,2,3): [1113, 84, 0, 0]
+separatrix tracings with status != 1: 25152
+thetas (degree-3 maxima with >= 2 bigon faces): 1
+  seed 1830 v=38 at (-1.4028607043884818-3.826382057933149e-15j), far ends 1; m=43 at (0.6701876335244514+1.582576069390861e-16j): deg 11, M 10, loops 0; bigon zeros [(-0.8033196961064566-0.6635003556205377j), (-0.8033196961064565+0.6635003556205381j)]; third face [((-2.2393859584076714+1.2511998971176053e-16j), 5)]

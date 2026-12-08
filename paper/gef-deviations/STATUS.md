@@ -153,7 +153,7 @@ including the literature correction [GN19, §8.5]. Marked final 2026-12-07 11:13
 
 # Version 2
 
-**Version 2: awaiting two independent paper audits.**
+**Version 2: FINAL** (2026-12-08 14:20 PT). Both independent paper audits of version 2 passed it without required fixes: `AUDIT_paper_1_v2.md` (md5 8284e5767075e7cf0f3ea04bf8db9c39; PASS, 0 required fixes, optional S1–S5) and `AUDIT_paper_2_v2.md` (md5 59be24d68ed55c06b4b72852c4b34faa; PASS, 0 required fixes, optional O1–O2). The optional suggestions are wording clarifications and were not applied, so the audited files are final: `main.tex` md5 651452d602bd0da754ebadf5fa41aa6a, `main.pdf` md5 265c3497a206b8c226c717a07fed5b65, 25 pp., commit 8d2fbc65.
 
 - Files: `main.tex` md5 651452d602bd0da754ebadf5fa41aa6a (1153 lines); `main.pdf` md5 265c3497a206b8c226c717a07fed5b65; **25 pp.**
   (version 1: 17 pp.).
@@ -338,5 +338,5 @@ Nineteen items; [Iva26] is new. No other entry changed.
 - `code/check_constants.py` and `code/check_constants.txt` are unchanged.
 
 ## Version 2: status
-**Version 2: awaiting two independent paper audits.** Version 1 (FINAL) is commit 054bf3bf (`main.tex` md5
+**Version 2: FINAL** (2026-12-08 14:20 PT). Both independent paper audits of version 2 passed it without required fixes: `AUDIT_paper_1_v2.md` (md5 8284e5767075e7cf0f3ea04bf8db9c39; PASS, 0 required fixes, optional S1–S5) and `AUDIT_paper_2_v2.md` (md5 59be24d68ed55c06b4b72852c4b34faa; PASS, 0 required fixes, optional O1–O2). The optional suggestions are wording clarifications and were not applied, so the audited files are final: `main.tex` md5 651452d602bd0da754ebadf5fa41aa6a, `main.pdf` md5 265c3497a206b8c226c717a07fed5b65, 25 pp., commit 8d2fbc65. Version 1 (FINAL) is commit 054bf3bf (`main.tex` md5
 fb3c4b63b1cc60b17208c67b5341ffef, `main.pdf` md5 79c8dc8e4750c812f54e2cbb04007abe, 17 pp.).

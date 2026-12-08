@@ -1,0 +1,25 @@
+(A) n=  0  M(a_(k+n) a_(-k))=0.257421+0.006457j  sum a_l^2 e^(in l)=0.257421+0.006457j  diff=6.1e-08   M(a_(k+n) a_k)=1.45e-07-4.61e-08j (predicted 0)
+(A) n=  1  M(a_(k+n) a_(-k))=-0.103553-0.061894j  sum a_l^2 e^(in l)=-0.103553-0.061894j  diff=2.9e-08   M(a_(k+n) a_k)=-2.65e-07+8.09e-08j (predicted 0)
+(A) n=  3  M(a_(k+n) a_(-k))=0.050438-0.109591j  sum a_l^2 e^(in l)=0.050438-0.109591j  diff=2.9e-08   M(a_(k+n) a_k)=2.43e-07-1.29e-07j (predicted 0)
+(A) n= -5  M(a_(k+n) a_(-k))=0.091499-0.078626j  sum a_l^2 e^(in l)=0.091499-0.078627j  diff=2.9e-08   M(a_(k+n) a_k)=2.74e-07-1.60e-08j (predicted 0)
+    (a is limit-periodic: sup|a - S_P| <= max_(l>=P)|c_l| ~ 0.3^P, P = 16; symmetric means with K = 2^21)
+(B) l=1: |psi_l(w_l)|=1, |psi_l(1)|=8.776e-01 (bound e^(-l^2/8)=8.825e-01), ||psi_l||_L2=7.071e-01, |psi_l(-1)|=4.8e-01
+(B) l=2: |psi_l(w_l)|=1, |psi_l(1)|=6.033e-01 (bound e^(-l^2/8)=6.065e-01), ||psi_l||_L2=3.741e-01, |psi_l(-1)|=2.0e-10
+(B) l=3: |psi_l(w_l)|=1, |psi_l(1)|=3.230e-01 (bound e^(-l^2/8)=3.247e-01), ||psi_l||_L2=2.502e-01, |psi_l(-1)|=6.4e-64
+(B) l=4: |psi_l(w_l)|=1, |psi_l(1)|=1.346e-01 (bound e^(-l^2/8)=1.353e-01), ||psi_l||_L2=1.877e-01, |psi_l(-1)|=3.3e-232
+(B) l=6: |psi_l(w_l)|=1, |psi_l(1)|=1.105e-02 (bound e^(-l^2/8)=1.111e-02), ||psi_l||_L2=1.252e-01, |psi_l(-1)|=0.0e+00
+(B) l=8: |psi_l(w_l)|=1, |psi_l(1)|=3.337e-04 (bound e^(-l^2/8)=3.355e-04), ||psi_l||_L2=9.389e-02, |psi_l(-1)|=0.0e+00
+    => sup_k ||f_(k+2^M)-f_k||_L2 <= 2 sup_(l>M) ||psi_l||_L2 -> 0, while ||f_q - f_0||_inf = 1 for all q >= 1
+(C) s=0.000 l=1: mu_l=1.250e-01  int psi >= mu/2: True  int h dm=+0.000000 (ls=+0.000000)  max h=9.67 <= 2bl/mu=16.00  max|log|phi|-h|=7.1e-15  phi(0)=e^-0.000000 (e^(ls)=1.000000)
+(C) s=0.000 l=2: mu_l=1.562e-02  int psi >= mu/2: True  int h dm=+0.000000 (ls=+0.000000)  max h=168.67 <= 2bl/mu=256.00  max|log|phi|-h|=8.5e-14  phi(0)=e^-0.000000 (e^(ls)=1.000000)
+(C) s=0.000 l=3: mu_l=2.604e-03  int psi >= mu/2: True  int h dm=-0.000000 (ls=+0.000000)  max h=1533.00 <= 2bl/mu=2304.00  max|log|phi|-h|=9.1e-13  phi(0)=e^0.000000 (e^(ls)=1.000000)
+(C) s=0.000: int Phi(log+ max_(l<=3)|phi_l|) dm = 0.5454 <= Phi(0)+sum mu Phi(.) = 0.8750 (<= 1 - 2^-3 = 0.875); int log+ max = 5.8528 >= sum_(l<=3) (ls + l(1-mu_l)) = 5.8359
+(C) s=0.693 l=1: mu_l=7.383e-02  int psi >= mu/2: True  int h dm=+0.693147 (ls=+0.693147)  max h=29.58 <= 2bl/mu=45.87  max|log|phi|-h|=2.1e-14  phi(0)=e^0.693147 (e^(ls)=2.000000)
+(C) s=0.693 l=2: mu_l=9.228e-03  int psi >= mu/2: True  int h dm=+1.386294 (ls=+1.386294)  max h=487.26 <= 2bl/mu=733.89  max|log|phi|-h|=2.3e-13  phi(0)=e^1.386294 (e^(ls)=4.000000)
+(C) s=0.693 l=3: mu_l=1.538e-03  int psi >= mu/2: True  int h dm=+2.079442 (ls=+2.079442)  max h=4400.32 <= 2bl/mu=6604.99  max|log|phi|-h|=1.8e-12  phi(0)=e^2.079442 (e^(ls)=8.000000)
+(C) s=0.693: int Phi(log+ max_(l<=3)|phi_l|) dm = 0.5622 <= Phi(0)+sum mu Phi(.) = 0.8750 (<= 1 - 2^-3 = 0.875); int log+ max = 10.0702 >= sum_(l<=3) (ls + l(1-mu_l)) = 10.0620
+(D) w=B^3, n=0: max_(j<0) |hat(w e^(-in theta))(j)| = 1.44e-16
+(D) w=B^3, n=2: max_(j<0) |hat(w e^(-in theta))(j)| = 6.21e-17
+(D) w=B^3, n=3: max_(j<0) |hat(w e^(-in theta))(j)| = 2.91e-17
+(D) w=B^3, n=4: max_(j<0) |hat(w e^(-in theta))(j)| = 7.50e-01
+(D) w=B^3, n=5: max_(j<0) |hat(w e^(-in theta))(j)| = 7.50e-01

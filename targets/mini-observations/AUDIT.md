@@ -69,3 +69,18 @@ of {u ≤ −cδ} over admissible u with |{u ≤ −δ}| = |E| small is of exact
 on c and δ). **N146 SOLVED with the sharp order** (beyond the |E|^{c+ε} bound). Fixes for the paper: the general-δ computation (or a citation of
 constructor B's Theorem 3(b)), continuity of m ↦ |E_m|, the δ-dependence of the upper constant, the Ransford citation. The uniform-in-δ Theorem S′
 sketched by the hostile auditor is not verified. Next: a paper on N146 (standalone).
+
+## Second pass on N231 = W001-Q3 (constructor B, finished 2026-12-08 13:45 PT; `constructor_B_N231.md`, md5 14301ecfeafd2060e3cb99452caf3fb3, commit 80a14858)
+Claims: Theorem A (the natural uniformly bounded, two-sided, Bohr version of W001-Q3 has a positive answer; key ingredient: the measure
+ρ_ζ = Σ_λ a_λ(ζ)² δ_λ built from squares of the Bohr coefficients depends analytically on ζ, and a fibrewise F. and M. Riesz theorem on 𝕋² forbids
+moving atoms), Theorem A′ and Remark 6.1 (sharp size condition ∫ log⁺ sup_k |f_k*| dm < ∞), Theorem B (re-tuned O5 construction), Theorem C,
+Lemma 7.2 and Corollary C (bounded Weyl and Besicovitch versions, k ∈ ℤ and k ≥ 0, without analyticity), Proposition 3.3, Theorem 1.
+- Hostile audit (bc-61f8c386…, `audit_hostile_N231.md`, md5 2fc03fed…), finished 14:20 PT: overall **VALID WITH FIXES**, no gap. VALID WITH FIXES:
+  Lemma 3.2 (the cited disintegration theorem gives τ-measurable, not Borel, conditional measures; the proof works either way), Theorem A (the cited
+  Besicovitch chapter covers ℝ, not ℤ; the auditor gives a self-contained replacement for part (c)). VALID: 2.1–2.4, Lemmas 3.1, 7.1, 7.2,
+  Proposition 3.3, Theorems 1, A′, B, C, Corollary C, Remarks 5.1, 6.1, 8.1–8.4; other fixes wording only. Novelty: KNOWN Lemmas 2.1, 2.3, 2.4, 3.1,
+  7.1, Corollary 2.2 (Bohr's convolution theorem), Lemma 3.2 (de Leeuw–Glicksberg 1963 Thm 3.1; Forelli 1967); NEW AS FAR AS WE CAN TELL
+  Proposition 3.3, Theorems 1, A, A′, B, C (C probably folklore), Lemma 7.2, Corollary C. Numerics reproduce byte-identically. Recommendation:
+  after the blind reconstruction, N231 → progress full, result solved (literature status STILL OPEN); the mini-observations paper's abstract item (4)
+  and "Scope and novelty" need correcting (its claim that the bounded Weyl/Besicovitch versions are open is contradicted by Corollary C).
+- Pending: blind reconstruction, level 1 (bc-2e8d7228…, `blind_reconstruction_N231.md`).

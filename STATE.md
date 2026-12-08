@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 14:18 PT (= 22:18 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 14:22 PT (= 22:22 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -524,6 +524,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   v2 done (13:46 PT; 25 pp.; md5 651452d6… / 265c3497…; commit 8d2fbc65; new §6, numerics to Appendix A; title and Problems 7.1, 7.2 unchanged, so the
   companion tsirelson-moderate citations stay valid); v2 paper audit 1 (bc-235a83f6…) running. v2 paper audit 2 (14:15 PT; AUDIT_paper_2_v2.md,
   md5 59be24d6…): PASS, 0 required fixes (Section 6 re-derived independently, 12 exact-quantity checks; 2 optional notes).
+  v2 paper audit 1 (14:20 PT; AUDIT_paper_1_v2.md, md5 8284e576…): PASS, 0 required fixes (5 optional). **Paper v2 FINAL** (14:20 PT; 25 pp.;
+  8d2fbc65; optional suggestions not applied).
 - smooth-backward-uniqueness / N181: Theorem A and Corollary B for quasi-analytic Denjoy–Carleman nonlinearities; constructor B done (12:36 PT;
   unaudited; commit 4415d4b, md5 a45e60b8…): Lemma W (weighted Faà di Bruno), Thm A_M (time regularity for M_l/l! log-convex, no quasi-analyticity;
   Gevrey bonus), Cor B_M/B′_M/C_M (backward uniqueness for quasi-analytic such M; half-line Denjoy–Carleman identity theorem via Rudin 19.11);
@@ -545,11 +547,13 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - Tier B launched 13:10 PT (~3 h, all STILL OPEN): N231 natural uniformly bounded version (constructor_B_N231.md; bc-fe5374ab…; done 13:44 PT, commit
   80a14858: ANSWER YES — Thm 1 boundary spectra a.e. in one countable set (squares + fibrewise F. and M. Riesz), Thm A (AP at every z ∈ 𝔻), Thm A′/B
   (log⁺ majorant suffices and is sharp on the Orlicz scale), Cor C (bounded Weyl/Besicovitch versions); hostile (audit_hostile_N231.md; bc-61f8c386…)
-  and blind level 1 (blind_reconstruction_N231.md; bc-2e8d7228…) running); N123 Problem local
+  and blind level 1 (blind_reconstruction_N231.md; bc-2e8d7228…) running; hostile done 14:20 PT: VALID WITH FIXES, no gap, Theorem A new AFAWCT);
+  N123 Problem local
   (flotation-homothety constructor_B.md; bc-69661e7b…; done 13:50 PT: Theorem B — Problem local answered POSITIVELY with m = 9, ε = 1/25, absolute γ
   (normalised threshold 2·10⁻⁶); corollaries C1 (C^{9,α} classes) and C2 (uniform neighbourhood on [D_0, ½)); m = 2 open; commit 9e47c29f; hostile B
   (bc-6726f3f0…) and blind B level 1 (bc-9d68efbc…) running);
-  N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…); N210 (NM)
+  N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…; done 14:20 PT: Θ certified to occur with positive probability, computer-assisted
+  (Arb, degree-199 real polynomial; answers [Iva1, Q12.4] negatively; NSV Q12.5 open); hostile B and independent re-certification launched); N210 (NM)
   (saw-maximal-paths constructor_C.md; bc-3bc2e83c…). Still queued: N069 Statement B on a subregion; N080 Problem DL.
 - Problem-sheet sync for N078 (second pass), N082, N089, N099, N146 (solved), N187: bc-f3de021a… done (15ba3de0); N089 re-synced for Theorem 4 by the coordinator (13:58 PT).
 

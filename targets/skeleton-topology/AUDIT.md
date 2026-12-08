@@ -48,3 +48,15 @@ Numerics: no isthmus ever observed; 0 'theta' blobs among 3018 degree-3 maxima w
 - Hostile-only (need a blind check before use as results): §1.3(ii) (a zero-free bulb contains a degree-1 vertex), C4a forward direction (hot-spot
   lemma ⇒ no degree-1 vertices, with fixes F6–F8), C4b (radially monotone bulbs impossible, fix F11), C4d local analysis (F13), C6 ((R2) ⇒ no theta).
   Auditor's Proposition H (convex bulbs impossible): unaudited. INCOMPLETE: C4a converse (genericity, corner gap), C4d '⟺'.
+
+## Second pass (constructor B, finished 2026-12-08 14:20 PT; `constructor_B.md`, md5 0734c592be2613adfb8be051a489303c)
+Claim (computer-assisted, rigorous): **Theorem B** — the configuration Θ (a degree-3 vertex on the boundary of two two-edge faces) occurs with positive
+probability: an explicit real polynomial g of degree 199 (exact double coefficients, `code_B/g125_coeffs.txt`, from a real-coefficient GEF sample)
+satisfies (S1)–(S4) of Theorem soft at its zeros a, ā, b (b ≈ 6.273705) and its patch is exactly Θ. Certification in Arb ball arithmetic at
+128 bits (`code_B/cert_theta.py`, `cert_theta_W.py`, log `cert_theta_log.txt`, "RESULT: CERTIFIED", about 70 s): Krawczyk enclosures of all 10 critical
+points and the 3 zeros, trapping discs at the maxima, five ascending separatrices through saddle cones and 151–656 flow-tube pieces, a flood-filled
+region W ⊇ the closed triangle free of zeros and critical points; conjugation symmetry (one two-edge face at the degree-3 vertex forces the second,
+Lemma 1) and a Jordan-curve argument identify the faces. **Corollary B** (with Proposition prop:theta-intro of the paper): with positive probability K has
+a local maximum m with deg(m) − M(m) > ℓ(m), so [Iva1, Question 12.4] (the project's own earlier question) has a negative answer. NSV Question 12.5
+and Conjecture A remain open. Paper `paper/skeleton-topology/` says Θ is undecided at l. 222, 846, 860 and §10(2); Figure 1(d) needs `bend left=20`.
+Launched: hostile audit B (`audit_hostile_B.md`) and an independent re-certification with own code (`blind_reconstruction_B.md`).
