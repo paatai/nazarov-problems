@@ -34,3 +34,16 @@ A.1–A.2 (C > 48 log 2; low novelty); Corollary B.1 (64 + ε); Theorem D and Co
 tell; Proposition 6.3 ((L*) ⇒ Q5, with (L*) stated for n ≥ 1). **N134 = PARTIAL in repo.** The blind's better constants (C > 32, 16, C₀ > 16) are not
 double-verified: they may appear in the paper only with complete proofs, flagged for the paper audits. The auditor's π² sketch is not claimed.
 
+## Constructor B (bc-b8d0c192…, `constructor_B.md`, finished 2026-12-08 01:52 PT) — claims under audit
+Theorem 1: (L*) for EVERY head (lacunary N − 2^j included) when F contains a comb A_{M,α} = {cos 2π(Ms − α) > 0} (M = 1: any arc of length ½):
+|B(0)| ≤ √2·51200^n ρ^{1/32}, independent of M (explicit entire weight exp(−(μ/8)(1 + e^{−2πiα}z^M)²); Euler stages costing O(λ/T₀) in total; one Cauchy
+step for near terms). Corollary 4.3: arcs of any length ℓ (m = ⌈6/ℓ²⌉). Theorem 2: Q5 log-free when the concentration sets are unions of ≤ q intervals
+(C > 1.11·10⁴ for q = 1; C > 7.4·10⁶ q⁶). Corollary 5.2: a radially decreasing majorant of |f| suffices (mirror of the verified Corollary A.1). Proposition 6.1:
+continuous weights give nothing when 𝕋 ∖ F has dense interior. Remark 5.3: q = 1 may follow classically (Paley–Wiener + Remez) [open]. Open: heads over many
+scales with F not thick by arcs at any scale.
+
+## Launched (2026-12-08 01:52 PT)
+- Hostile audit B (every claim + literature): bc-ba051e7d… → `audit_hostile_B.md`.
+- Blind reconstruction B, level 1 (`blind_statements_B.md`: S1 = Thm 1, S2 = Cor 4.3, S3 = Thm 2, S4 = Cor 5.2, S5 = Prop 6.1): bc-3783e331… →
+  `blind_reconstruction_B.md`.
+

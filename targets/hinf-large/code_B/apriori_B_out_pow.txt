@@ -1,0 +1,32 @@
+functional pow alpha=0.75 s=1.0 Mphi=2.6221  M=4096 lam=1e-06
+  kernel r=0.9                 ||f||=1.000 ||g||=1.036 max|g|=   5.51  max_R X_R/bound=0.0255  sup_R R*X_R=0.1977  slope(logX/logR)= -4.25  EL=1.5e-09
+  kernel r=0.97                ||f||=1.000 ||g||=1.075 max|g|=  11.20  max_R X_R/bound=0.0448  sup_R R*X_R=0.2202  slope(logX/logR)= -2.89  EL=8.2e-09
+  kernel r=0.99                ||f||=1.000 ||g||=1.115 max|g|=  20.87  max_R X_R/bound=0.0646  sup_R R*X_R=0.2433  slope(logX/logR)= -2.21  EL=1.1e-08
+  kernel r=0.995               ||f||=1.000 ||g||=1.142 max|g|=  30.68  max_R X_R/bound=0.0774  sup_R R*X_R=0.2577  slope(logX/logR)= -1.93  EL=1.1e-08
+  P+spike w=2                  ||f||=0.707 ||g||=0.807 max|g|=  35.76  max_R X_R/bound=0.1059  sup_R R*X_R=0.1560  slope(logX/logR)= -1.05  EL=1.1e-09
+  P+spike w=8                  ||f||=0.708 ||g||=0.781 max|g|=  22.56  max_R X_R/bound=0.0745  sup_R R*X_R=0.1356  slope(logX/logR)= -2.10  EL=6.3e-08
+  P+spike w=32                 ||f||=0.710 ||g||=0.754 max|g|=  13.81  max_R X_R/bound=0.0498  sup_R R*X_R=0.1244  slope(logX/logR)= -3.47  EL=1.1e-08
+  multiscale kernels k=2..9    ||f||=1.000 ||g||=1.103 max|g|=  24.39  max_R X_R/bound=0.0411  sup_R R*X_R=0.1702  slope(logX/logR)= -2.46  EL=5.6e-09
+  multiscale kernels, phases   ||f||=1.000 ||g||=1.047 max|g|=  15.70  max_R X_R/bound=0.0328  sup_R R*X_R=0.1702  slope(logX/logR)= -2.92  EL=1.3e-08
+  multiscale spikes            ||f||=1.000 ||g||=1.132 max|g|=  41.20  max_R X_R/bound=0.0503  sup_R R*X_R=0.1646  slope(logX/logR)= -1.68  EL=7.1e-09
+  random deg 40                ||f||=1.000 ||g||=1.002 max|g|=   2.18  max_R X_R/bound=0.0073  sup_R R*X_R=0.1455  slope(logX/logR)=-11.54  EL=2.3e-09
+  ==> max over tests of X_R / bound = 0.1059  (Lemma B.1: <= 1 as lam -> 0)
+
+functional pow alpha=0.75 s=5.165 Mphi=13.5429  M=4096 lam=1e-06
+  kernel r=0.9                 ||f||=1.000 ||g||=1.001 max|g|=   4.52  max_R X_R/bound=0.0020  sup_R R*X_R=0.1767  slope(logX/logR)= -4.94  EL=2.9e-10
+  kernel r=0.97                ||f||=1.000 ||g||=1.005 max|g|=   8.88  max_R X_R/bound=0.0062  sup_R R*X_R=0.1785  slope(logX/logR)= -3.32  EL=1.7e-09
+  kernel r=0.99                ||f||=1.000 ||g||=1.017 max|g|=  16.66  max_R X_R/bound=0.0145  sup_R R*X_R=0.1857  slope(logX/logR)= -2.49  EL=4.4e-09
+  kernel r=0.995               ||f||=1.000 ||g||=1.031 max|g|=  24.84  max_R X_R/bound=0.0223  sup_R R*X_R=0.1943  slope(logX/logR)= -2.14  EL=1.2e-08
+  P+spike w=2                  ||f||=0.707 ||g||=0.739 max|g|=  31.41  max_R X_R/bound=0.0424  sup_R R*X_R=0.1204  slope(logX/logR)= -1.19  EL=3.1e-09
+  P+spike w=8                  ||f||=0.708 ||g||=0.721 max|g|=  19.73  max_R X_R/bound=0.0196  sup_R R*X_R=0.1107  slope(logX/logR)= -2.28  EL=2.6e-09
+  P+spike w=32                 ||f||=0.710 ||g||=0.713 max|g|=  11.68  max_R X_R/bound=0.0072  sup_R R*X_R=0.1020  slope(logX/logR)= -3.77  EL=2.4e-11
+  multiscale kernels k=2..9    ||f||=1.000 ||g||=1.013 max|g|=  19.01  max_R X_R/bound=0.0079  sup_R R*X_R=0.1334  slope(logX/logR)= -2.76  EL=6.9e-10
+  multiscale kernels, phases   ||f||=1.000 ||g||=1.004 max|g|=  13.52  max_R X_R/bound=0.0054  sup_R R*X_R=0.1462  slope(logX/logR)= -3.38  EL=4.6e-09
+  multiscale spikes            ||f||=1.000 ||g||=1.033 max|g|=  34.41  max_R X_R/bound=0.0148  sup_R R*X_R=0.1172  slope(logX/logR)= -1.76  EL=3.4e-09
+  random deg 40                ||f||=1.000 ||g||=1.000 max|g|=   2.08  max_R X_R/bound=0.0004  sup_R R*X_R=0.1402  slope(logX/logR)=-12.66  EL=1.1e-11
+  ==> max over tests of X_R / bound = 0.0424  (Lemma B.1: <= 1 as lam -> 0)
+
+
+real	0m0.776s
+user	0m0.740s
+sys	0m0.036s

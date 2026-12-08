@@ -581,3 +581,4 @@
 - 2026-12-08 00:59 PT — problem-sheet sync launched for the ten verified problems whose sheets still said "No progress yet." (N047, N077, N083, N133, N134, N140, N161, N166, N167, N228).
 - 2026-12-08 01:27 PT — problem sheets synced: the ten verified problems whose sheets said "No progress yet." now have full "Our progress" sections (answer, proof in brief, credit, still open, audit record, final paper); PDFs rebuilt (author metadata checked).
 - 2026-12-08 01:27 PT — follow-up constructors B launched: quasisymmetry-scale (N083 question (a), beyond j_{0,1}) and hinf-large (N140, the sharp exponent of 1/β); semi-one-sided (L*) still running.
+- 2026-12-08 01:52 PT — semi-one-sided constructor B: (L*) proved for every head (lacunary included) when F contains an arc of length 1/2 or a comb; consequence: Q5 log-free for interval concentration sets and for radially decreasing majorants of |f| (unaudited). Hostile audit B and blind reconstruction B (S1–S5) launched.

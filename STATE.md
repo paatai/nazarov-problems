@@ -148,7 +148,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (10:59 PT; 16 pp.; both re-reviews PASS).
 
 ## Follow-up constructors B (launched 01:28 PT 2026-12-08)
-- semi-one-sided (N134): the missing lemma (L*) (bc-b8d0c192…, launched 00:05 PT).
+- semi-one-sided (N134): constructor B done (01:52 PT; unaudited): (L*) for every head when F contains an arc of length ½ or a comb; Q5 log-free
+  for interval concentration sets / radially decreasing majorants of |f|; general F open. Hostile B (bc-ba051e7d…), blind B (bc-3783e331…): running.
 - quasisymmetry-scale (N083): question (a) beyond j_{0,1} (non-sign-definite backgrounds; growing scales; obstructions) (bc-44cf173a…).
 - hinf-large (N140): the sharp exponent of 1/β (γ < 4; lower bounds) (bc-079d3cad…).
 

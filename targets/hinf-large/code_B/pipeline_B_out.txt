@@ -1,0 +1,6 @@
+[random    seed=0 n=6 s=1.000 lam=0.0001] beta=0.539 max|G|=1.091 (bound 2.62) max|g|=1.53 EL=1.6e-09 id-err=8.0e-13
+     min 2a eps Re<F,psi>/Br=1.225  min Br/(B.4 rhs)=1.518  min eps Re<G,psi>/(a b^2/(1+2sig/s^2))=38.87  mom/(sig/s^2)=0.033  C_meth=2.44  C_meth*beta=1.316  C_meth*beta^2=0.710
+[random    seed=1 n=6 s=1.000 lam=0.0001] beta=0.539 max|G|=1.077 (bound 2.62) max|g|=1.49 EL=5.3e-10 id-err=2.5e-13
+     min 2a eps Re<F,psi>/Br=1.199  min Br/(B.4 rhs)=1.633  min eps Re<G,psi>/(a b^2/(1+2sig/s^2))=34.02  mom/(sig/s^2)=0.038  C_meth=2.47  C_meth*beta=1.331  C_meth*beta^2=0.717
+[random    seed=0 n=6 s=5.165 lam=0.0001] beta=0.539 max|G|=1.424 (bound 13.54) max|g|=1.45 EL=2.8e-09 id-err=2.0e-12
+     min 2a eps Re<F,psi>/Br=1.221  min Br/(B.4 rhs)=1.129  min eps Re<G,psi>/(a b^2/(1+2sig/s^2))=3.29  mom/(sig/s^2)=0.035  C_meth=2.73  C_meth*beta=1.471  C_meth*beta^2=0.793
