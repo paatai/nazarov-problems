@@ -344,7 +344,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile (07:47 PT): no gap; Theorem 9 valid (Lemma 8 unnecessary); fixes F1–F3; Thm 9 / Cor. 10 new AFAWCT (Prop. 2 = Zawalski 2025; cite Meyer–Reisner,
   Balestro–Martini–Teixeira). Blind (07:48 PT): G1–G6 VALID. **VERIFIED → N123 PARTIAL.** Paper drafted (09:05 PT; 13 pp.; md5 4e5ed65a… / 487fa726…); paper audit 2 (09:33 PT): PASS WITH
   FIXES (3: code file name, §1.2 wording, §6.5 'Problem 6.3 with m = 2'); audit 1 (09:38 PT): PASS WITH FIXES (A–E); revision 1
-  (writer bc-c11c07cc…) running.
+  done (09:45 PT; md5 fc13e059… / 0e79ef47…; audited draft = commit fd9acd3); confirmations by both auditors running.
 - factory-moments (P047-Q2 / N186): constructor A done (07:37 PT; unaudited): (B_α) ⇒ (U_α) (Thm A, modest); separated bumps in (U_α) with E_k ≍ k^{−2α}
   (Thm B: (B_α) not necessary); cusp ∉ (U_α) for 0 < α < 1 (Prop. C) ⇒ no characterisation by (E_k) alone. Hostile (08:18 PT): all valid (8 minor
   fixes); Thm A routine (Taylor), Thm B, Prop. C, Cor. C1 new AFAWCT. Blind (08:24 PT): I1–I4 VALID. **VERIFIED → N186 PARTIAL.** Paper drafted (09:43 PT; 18 pp.; md5 d7664c69… / 486e39e7…); paper audits 1
