@@ -241,3 +241,106 @@ The writer flagged several citations as checked only at section level (`STATUS.m
 - **Compile.** I copied the paper to `/tmp/audit1_build` and ran four LaTeX passes (nice 10, timeout 900); all exited with 0. `main.log` has no LaTeX or package warnings, no undefined references or citations, no overfull or underfull boxes and no rerun request. The only pattern matches are the `infwarerr`/`rerunfilecheck` package banners. The PDF has 22 pages and the metadata of §6.
 - **Comparison with the committed PDF.** Both files have 484 823 bytes. The only differing bytes are the /CreationDate, the /ModDate and the /ID array. `pdftotext` output is identical.
 - **Code reruns** in `/tmp/audit1_code` (nice 10, timeout 900, 2 threads). `constants.py` (5 s), `band.py` (1 s), `tradeoff.py` (< 1 s), `caps.py` (7 s) and `count.py` (< 1 s) all exit with 0 and empty stderr. Each `.txt` output is byte-identical to the committed one.
+
+## Confirmation round (revision 1)
+
+- **Checked:** revision 1, commit 836347e1.
+  - `main.tex` md5 ce328ecf0a8d1824abc97c69d980093f (matches).
+  - `main.pdf` md5 bb2f2701b1716cc2a0f94e0993d9d63c (matches), 22 pp.
+  - `code/certify_intervals.py` md5 ac3eb5370fad434c16752de6e7b75467.
+  - `code/certify_intervals.txt` md5 90b7adffb4881244a660bd1c2713d50a (matches; my rerun reproduces it byte for byte).
+- **Read:** `REVISIONS.md`, and the text diffs `git diff 634bdbc9 836347e1` of `main.tex` and `code/`. I read nothing from the other audit beyond what `REVISIONS.md` quotes.
+- **Scratch:** builds and reruns in `/tmp/audit1_r1`; no other files edited.
+
+### Verdict: FAIL
+
+All four of my required fixes are applied correctly. The certifying script is rigorous and covers the paper's verification statement. The margin statement and the 17.7038… correction are right. All other changes are correct. The fresh build and all six scripts reproduce the committed files.
+
+**One problem remains.** It was present in revision 0 and I missed it in round 1: the paper misstates the known upper bound for c_N. Pleijel's method, extended to closed surfaces by Bérard–Meyer, gives c_N ≤ 4/j₀,₁² = 0.6916603… (l. 73 itself gives this value). Bourgain, Steinerberger and Donnelly lower this constant only by a tiny or unspecified amount; the paper itself says "a small absolute amount" and "some tiny δ". So "c_N ≤ 0.69" and "c_N ≤ 0.691 − δ" are stronger than anything known. One of them is in the abstract. My round-1 statements that the bounds "0.2510820… ≤ c_N ≤ 0.691 − δ" are correctly hedged (§1.7, §3) were wrong on this point.
+
+Exact fix:
+- **l. 46 (abstract).** Old: `Pleijel's method gives $\cN\le0.69$;` New: `Pleijel's method gives $\cN\le0.6917$;`
+- **l. 73.** Old: `improves this to $N(g)\le(0.69+o(1))n^2$;` New: `improves this to $N(g)\le(0.6917+o(1))n^2$;`
+- **l. 73.** Old: `thus $\cN\le0.691-\delta$ for some tiny $\delta>0$.` New: `thus $\cN\le4/j_{0,1}^2-\delta=0.6916\ldots-\delta$ for some tiny $\delta>0$.`
+- **l. 897 (§10, item 1).** Old: `We now know $0.2510820\ldots\le\cN\le0.691-\delta$ with a tiny $\delta>0$.` New: `We now know $0.2510820\ldots\le\cN\le0.6916\ldots-\delta$ with a tiny $\delta>0$.`
+- **l. 899 (§10, item 3), for consistency.** Old: `Can one prove $\cN\le0.691-\delta$ with a reasonable $\delta$,` New: `Can one prove $\cN\le0.6916\ldots-\delta$ with a reasonable $\delta$,`
+
+The quotation at l. 63 ("improved by Pleijel [41] to $0.69n^2$") is Nazarov–Sodin's own wording and must stay as it is.
+
+### 1. My required fixes
+
+**Fix 1 (rigorous verification).**
+- **Text.** The texts at l. 619 (Lemma 6.1), l. 726 (Lemma 7.1) and l. 829 (Corollary 1.3) are mine, with the script name `certify_intervals.py`. The §9 sentence (l. 868) and the new table row (l. 881) merge both audits' texts, and their content is accurate (checked below).
+- **Method.** I read the whole script.
+  - Every quantity is an outward-rounded interval at 60 digits.
+  - Each decision converts the endpoints exactly to `Fraction` and compares them with exact rationals or integers.
+  - Decimal constants enter as strings or `Fraction`s, never as binary floats.
+  - The point values (the root for θ₁; arcsin and arctan) serve only as candidate brackets. θ₁ is confirmed by S(lower end) > log 2 > S(upper end) with S decreasing (Lemma 4.12(a)). arcsin and arctan are confirmed by interval sin and tan at the bracket ends.
+  - artanh, arccosh and cube roots are written through interval log, exp and sqrt.
+  - No decisive comparison uses a float.
+- **Formulas.** The band and cap formulas are the paper's:
+  - β\*, r_b, β₂ = c₁β\*r_b, π₁ᵇ, g_b and the ratios of (B0)–(B4) as in Lemma 6.1.
+  - q, q₂, β′\*, r_c = q^{1/2}/(40√(2π)nω), κ_h = 14/(nq₂^{3/2}), β₂ᶜ, Δₙ, Λₙ, s̲, V_c, G₁ and the ratios of (C0)–(C6) as in Lemma 7.1 and the caps.py docstring.
+  - ρ⁻ as in (eq:rhominus).
+- **Coverage.** I listed every decimal constant in §§3–8 of `main.tex`. Each one that a proof uses has a check in groups [1]–[5]:
+  - 2.16 (Lemma 3.1);
+  - 0.02, 0.1 and 1.345 (Lemma 4.4);
+  - 1.44 and 3.3446 (Lemma 4.10(1));
+  - the fractions of Lemma 5.1;
+  - 0.495 (Lemma 5.4);
+  - 0.49, 0.4997 and 10⁻⁷ (Lemma 6.3);
+  - 11.5 via (23/σ₁)² < 1008 (Lemma 7.1);
+  - 0.1, 40√(2π) > 100 (Lemma 7.3) and 0.52 (proof of Theorem 1.1);
+  - 1/(4I(0.005)²) < 1008 and the integer arithmetic (Corollary 1.3);
+  - 2⁻ⁿn⁻⁴√(n+½) < 1 (after Theorem 1.4);
+  - the brackets for θ₁, σ₁, arcsin(1/28), G and c₀;
+  - (B0)–(B4) together with g_b, sin θ_c and r_b at n = 1008;
+  - (C0)–(C6) and s̲ > 1/28 at the three (N₀(η), η);
+  - ρ⁻₂₁₂₈ > 15 and ρ⁻₂₂₆₈ > 17.
+
+  The other decimals are table entries (checked in group [6]), citation numbers, or the explicitly numerical Remarks 8.2–8.4. The reduction to n = N₀(η) is the analytic monotonicity of Lemmas 6.1 and 7.1 and of Corollary 1.3, as the script and §9 both say. So the §9 claim "every numerical inequality used in a proof is verified rigorously" is accurate.
+- **Run.** `timeout 900 nice -n 10` in a fresh `git archive` copy. Exit 0, 0.6 s, empty stderr. Output byte-identical to the committed file. 61/61 proof checks and 54/54 supplementary checks PASS.
+- **Agreement with my independent `code_audit1/iv_conditions.txt`.** All band and cap ratios, κ_h, β\*, r_b, g_b, sin θ_c, I(η) and ρ⁻ agree to the printed digits, up to the direction of the last-digit rounding. Two apparent differences are explained:
+  - (C1) at N₀ − 28: the script prints lower ends ≥ 1.0045243 and 1.0018963, and I printed 1.0045244 and 1.0018964. The script rounds lower bounds down.
+  - Remark 8.2 instances: my ρ⁻ lower bounds (15.0819, 15.4072, 15.7333) came from conservative Riemann sums for I(η). The script's closed-form enclosures (15.0848, 15.4101, 15.7362) lie above them.
+
+**Fix 2.** Remark 8.2 is titled "smaller degrees; numerical". It now begins "This remark is a numerical observation (40-digit floating point, `code/caps.txt` and `code/count.txt`) and is not used elsewhere", and says "(C0)–(C6) hold there numerically". This is correct: `caps.py` and `count.py` use 40 digits.
+
+**Fix 3.** l. 796 now reads "within distance π/(n+½) > r_c of the ϑ_i", as required.
+
+**Fix 4.** The titles at l. 672, 791 and 803 are now "the band", "the caps" and "zeros in the cap". "Lemma T" and "Proposition C" no longer occur in `main.tex`.
+
+### 2. Margin statement and the 17.7038… correction
+
+- **Margins.** The enclosures give (C1) ≤ 0.99736289 at (6188, 0.001) and ≤ 0.99212284 at (2268, 0.002). These are the two largest ratios among (B0)–(B4) and (C0)–(C6); the next is (C2) at (1008, 0.005), ≤ 0.62108033. So (6188, 0.001) is the closest to 1, and the paper is right to state both values.
+  - Lemma 7.1's "at most 0.99213" and "at most 0.99737" are valid upper bounds.
+  - §9's "0.99212…" and "0.99736…" are correct truncations (true values 0.992122839… and 0.997362886…).
+- **17.7038….** ρ⁻₂₂₆₈ ∈ [17.70389139, 17.7038914]. The paper's "…" convention is truncation (15.3108… for 15.310833…, 14.998… for 14.998394…), so "17.7038…" is right. The old "17.7039…" was a rounded value. Table 3's "17.704" is correctly rounded, in keeping with the table's rounding convention.
+
+### 3. Other changes
+
+All of the following are correct and introduce no error or overclaim.
+- **l. 46.** The abstract now says "n ≥ 1008" (Theorem 1.1 requires it).
+- **l. 56.** "pp. 22–23" is correct: in arXiv:1003.4237v1 the quoted passage starts on printed p. 22 ("There are few classical facts…") and Theorem 5.6 and the question are on p. 23.
+- **l. 73, Pleijel.** "which extends to closed surfaces" is true (Bérard–Meyer).
+- **l. 73, Donnelly.** The scope is accurate. The zbMATH review (Zbl 1296.58018) states the result for Dirichlet eigenfunctions on relatively compact domains in complete Riemannian manifolds, improving Bérard–Meyer's γ(n) to γ(n) − ε(n). A closed surface is such a domain in itself.
+- **l. 75, EJN.** `\cite[Remark~1.2]{EJN07}` is the right place.
+- **l. 75, Badger–Jeznach.** The label "[Ley96]" is what the original paper prints, so the quotation is now verbatim. My round-1 report called the old "[Leydold96]" verbatim; that overlooked the label.
+- **l. 112.** The added restriction n ∈ 28ℕ, n ≥ 1008 makes the claim weaker and safe.
+- **l. 155, Leydold credit.** This is accurate. Thesis pp. 63–64 build u = u₁ + ε₂(u₂ + ε₁u₃), with u₁ = P_ℓ^k(cos θ) sin kφ, u₂ = P_ℓ^ℓ(cos θ) cos ℓφ (the unrotated sectoral harmonic) and u₃ zonal. Rotating by φ₀ = π/(2m) turns u₁ + ε₂u₂ into P_n^m cos mφ − ε₂P_n^n cos nφ. Since m = n/2 ∈ 14ℕ and n are even, the Condon–Shortley phase does not matter, so "positive factors" holds. EJN do use a rotated sectoral harmonic.
+- **l. 364.** The proof gives (√A+1)/sin θ ≤ (n+2)/(2 sin θ) while the statement has n+4, so the added clause is right.
+- **l. 408.** For μ = 0, Q = (n+½)² + 1/(4 sin²θ) > (n+½)².
+- **l. 773.** The r_c formula matches Lemma 7.1, Table 2 and the script, and r_c < n^{−1/2} follows from 40√(2π) > 100.
+- **l. 798.** In the grid data, A > 0 and a enter (K1)–(K5) only through F = A·a, |a| and |a′| (σ_c, M, α_P, α_M). So replacing (A, a) by (−A, −a) changes neither F nor (eq:aBern), (Z) or (K1)–(K5).
+- **l. 863.** "numerically" has been added.
+- **Scripts.** The edits to `band.py`, `caps.py`, `constants.py`, `count.py` and `tradeoff.py` change only labels, comments and two printed header lines. `count.py` now describes its η loop correctly. Outputs differ from revision 0 only in those label lines.
+
+### 4. Build, metadata, scripts
+
+- **Build.** Fresh copy via `git archive 836347e1` in `/tmp/audit1_r1`; four LaTeX passes (nice 10, timeout 900), each exiting 0. `main.log` has no LaTeX or package warnings, no undefined references, no overfull or underfull boxes and no rerun request.
+- **PDF.** 22 pages, letter size. The fresh PDF and the committed `main.pdf` both have 488 568 bytes. They differ only in /CreationDate, /ModDate and /ID, and are identical once these are neutralised. `pdftotext` output is identical.
+- **Metadata.** Title in full; Author "Curated by Paata Ivanisvili"; Creator and Producer empty.
+- **Author line.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (l. 41) and `pdfauthor` (l. 8) are unchanged.
+- **Acknowledgment.** The acknowledgment line (l. 904–905) sits just before the bibliography (l. 907). It is the only mention of software tools; the other `@` hits are LaTeX column specifications.
+- **E-mail addresses and tool names.** There are none in `code/certify_intervals.py` or its output.
+- **Scripts** (nice 10, timeout 900, 2 threads). `constants.py` (4.7 s), `band.py` (0.8 s), `tradeoff.py` (0.2 s), `caps.py` (6.4 s), `count.py` (0.2 s) and `certify_intervals.py` (0.6 s) all exit 0 with empty stderr. All six outputs are byte-identical to the committed `.txt` files. Precision is as §9 states: 30 digits for `band.py`/`tradeoff.py`, 40 for `caps.py`/`count.py`.

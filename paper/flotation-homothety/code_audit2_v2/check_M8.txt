@@ -1,0 +1,4 @@
+M=7: exponent 0.8571 < 1: only a <= (Cint^2 C_F)^(1/(1-p)) Gamma^(8/(M(1-p))), no contradiction
+M=8: Cint=18.0000, exponent = 1 exactly: a <= Cint^2 C_F Gamma a, closes for Gamma < 2.1809e-06; with Gamma = 2e-6: Cint^2 * 1416 * 2e-6 = 0.9176 < 1: True
+M=9: Cint=17.6000, exponent 2(1-4/M)=1.1111 > 1: closes for Gamma < 1/(Cint^2 C_F) = 2.2812e-06
+M=10: Cint=17.3333, exponent 2(1-4/M)=1.2000 > 1: closes for Gamma < 1/(Cint^2 C_F) = 2.3519e-06

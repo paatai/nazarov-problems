@@ -33,7 +33,7 @@
 (Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237, DOI~10.1142/9789814324359\_0106; \S5.2
 ``The number of connected components'', after Theorem~5.6 (p.~23 of the arXiv v1 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (substantial) --- $\kappa_N\ge\frac14+c_0=0.25108\ldots$ with an explicit $c_0=0.0010820\ldots$ (a two-scale construction in degrees $n\in28\N$); for every $n\in28\N$ with $n\ge2128$ it gives harmonics of degree $n$ with more than $\frac n2(\frac n2+1)$ nodal components, hence nonsingular harmonics of degree $2k$ with more than $k^2+k+1$ nodal domains (e.g.\ $n=2268$: at least $1\,287\,577>1\,287\,091$), which disproves the conjecture in Leydold's 1993 thesis that $k^2+k+1$ is the maximum for nonsingular harmonics of even degree (new as far as we can tell); near every separable harmonic $Y_{n,m}=P_n^m(\cos\theta)\cos m\varphi$ (and its rotations), every harmonic in a small neighbourhood, which is not quantified, has at most $m(n-m+1)$ nodal components, so small perturbations of separable harmonics cannot beat $\frac14$ (new as far as we can tell); the maximum of $N(g)$ is attained by nonsingular harmonics (folklore); open: the value of $\kappa_N$, and any upper bound for $\kappa_N$ better than the Pleijel-type bound $0.691-\delta$ for nodal domains; paper in preparation --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (substantial) --- $\kappa_N\ge\frac14+c_0=0.25108\ldots$ with an explicit $c_0=0.0010820\ldots$ (a two-scale construction in degrees $n\in28\N$); for every $n\in28\N$ with $n\ge2128$ it gives harmonics of degree $n$ with more than $\frac n2(\frac n2+1)$ nodal components, hence nonsingular harmonics of degree $2k$ with more than $k^2+k+1$ nodal domains (e.g.\ $n=2268$: at least $1\,287\,577>1\,287\,091$), which disproves the conjecture in Leydold's 1993 thesis that $k^2+k+1$ is the maximum for nonsingular harmonics of even degree (new as far as we can tell); near every separable harmonic $Y_{n,m}=P_n^m(\cos\theta)\cos m\varphi$ (and its rotations), every harmonic in a small neighbourhood, which is not quantified, has at most $m(n-m+1)$ nodal components, so small perturbations of separable harmonics cannot beat $\frac14$ (new as far as we can tell); the maximum of $N(g)$ is attained by nonsingular harmonics (folklore); open: the value of $\kappa_N$, and any upper bound for $\kappa_N$ better than the Pleijel-type bound $4/j_{0,1}^2-\delta=0.6916\ldots-\delta$ for nodal domains; paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -71,7 +71,7 @@ harmonics, see below) concern $\kappa_D$.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Upper bounds}: Courant gives $n^2$; Pleijel \cite{Ple56} gives $(2/j_{0,1})^2\approx0.691$ ($j_{0,1}$ the
+\item \emph{Upper bounds}: Courant gives $n^2$; Pleijel \cite{Ple56} gives $(2/j_{0,1})^2=4/j_{0,1}^2\approx0.6917$ ($j_{0,1}$ the
 first zero of the Bessel function $J_0$). Bourgain \cite{Bou15} and Steinerberger \cite{Ste14} lowered Pleijel's
 constant by a tiny absolute amount for planar domains, and Donnelly \cite{Don14} carried this to closed manifolds. These
 bounds apply to $D(g)$, hence to $N(g)$.
@@ -87,7 +87,7 @@ to determine the largest possible number of components of the nodal set of a sph
 count recorded in the catalog (checker's own) indicates that perturbing separable harmonics cannot give
 more than about $n^2/4$ ovals; this holds only for small perturbations (Section~3, item (2), in a neighbourhood
 that is not quantified), and a larger, two-scale perturbation beats $n^2/4$ (Section~3, item (3), verified here).
-\item \emph{Best known now}: $\kappa_D\in[\frac12,\,0.691-\delta]$ and $\kappa_N\in[\frac14,\,0.691-\delta]$, with a
+\item \emph{Best known now}: $\kappa_D\in[\frac12,\,4/j_{0,1}^2-\delta]$ and $\kappa_N\in[\frac14,\,4/j_{0,1}^2-\delta]$ ($4/j_{0,1}^2=0.6916\ldots$), with a
 tiny absolute $\delta>0$. Lewy \cite{Lew77}: no nontrivial lower bound for $N(g)$ itself.
 \item \emph{Most recent confirmation of openness}: Badger--Jeznach, Ann.\ Henri Lebesgue (2026) \cite{BJ26}: ``Except
 for some low degrees ($d\le6$), the corresponding problem for spherical harmonics in $\R^3$ is also open
@@ -114,7 +114,7 @@ has at least $m(m-1)+2m'(\rho_n-1)^+$ nodal components, with an explicit $\rho_n
 
 \emph{Credit.} (1) is folklore. (2) is new as far as we can tell: a local, sharp confirmation of Leydold's conjecture near every separable harmonic. No lower bound $\kappa_N>\frac14$ and no counterexample to Leydold's nonsingular conjecture was found in the literature, so (3) is new as far as we can tell.
 
-\noindent\emph{Still open:} the value of $\kappa_N$ (and of $\kappa_D$); any upper bound for $\kappa_N$ better than the Pleijel-type bound $0.691-\delta$ for nodal domains; the size of the neighbourhood in (2); whether $\kappa_N\ge\frac14+c$ holds with a larger $c$ (the proof of (3) uses one ratio of orders, $28$); and the even-degree counts below $n=2128$.
+\noindent\emph{Still open:} the value of $\kappa_N$ (and of $\kappa_D$); any upper bound for $\kappa_N$ better than the Pleijel-type bound $4/j_{0,1}^2-\delta=0.6916\ldots-\delta$ for nodal domains; the size of the neighbourhood in (2); whether $\kappa_N\ge\frac14+c$ holds with a larger $c$ (the proof of (3) uses one ratio of orders, $28$); and the even-degree counts below $n=2128$.
 \end{quote}
 
 {\raggedright

@@ -1,0 +1,28 @@
+1. factorisation, big body, lam= 0.60: max|Phi_l - Phi_0 - lam^2 E_l| = 1.03e-14  (max|Phi_l-Phi_0| = 8.520e-02)
+1. factorisation, big body, lam= 0.30: max|Phi_l - Phi_0 - lam^2 E_l| = 3.61e-16  (max|Phi_l-Phi_0| = 2.447e-02)
+1. factorisation, big body, lam= 0.10: max|Phi_l - Phi_0 - lam^2 E_l| = 4.26e-16  (max|Phi_l-Phi_0| = 3.184e-03)
+1. factorisation, big body, lam= 0.01: max|Phi_l - Phi_0 - lam^2 E_l| = 4.21e-16  (max|Phi_l-Phi_0| = 3.351e-05)
+2. lam=0.20 k= 4: |dPhi - m_k cos| = 2.9e-09, |dPhi0 - (1+i^k)cos| = 4.8e-09, |dE - lam^-2(m_k-1-i^k)cos| / lam^-2 = 2.1e-09; m_k/lam^2 = 47.0302
+2. lam=0.20 k= 6: |dPhi - m_k cos| = 1.3e-08, |dPhi0 - (1+i^k)cos| = 2.3e-08, |dE - lam^-2(m_k-1-i^k)cos| / lam^-2 = 1.8e-08; m_k/lam^2 = 5.0166
+2. lam=0.20 k= 8: |dPhi - m_k cos| = 4.6e-08, |dPhi0 - (1+i^k)cos| = 7.7e-08, |dE - lam^-2(m_k-1-i^k)cos| / lam^-2 = 6.7e-08; m_k/lam^2 = 40.1074
+2. lam=0.20 k=10: |dPhi - m_k cos| = 5.9e-08, |dPhi0 - (1+i^k)cos| = 1.8e-07, |dE - lam^-2(m_k-1-i^k)cos| / lam^-2 = 1.5e-07; m_k/lam^2 = 13.2004
+2. lam=0.20 k=14: |dPhi - m_k cos| = 7.4e-08, |dPhi0 - (1+i^k)cos| = 7.1e-07, |dE - lam^-2(m_k-1-i^k)cos| / lam^-2 = 6.4e-07; m_k/lam^2 = 21.6644
+2. lam=0.05 k= 4: |dPhi - m_k cos| = 4.6e-09, |dPhi0 - (1+i^k)cos| = 4.8e-09, |dE - lam^-2(m_k-1-i^k)cos| / lam^-2 = 1.7e-10; m_k/lam^2 = 797.0019
+2. lam=0.05 k= 6: |dPhi - m_k cos| = 2.1e-08, |dPhi0 - (1+i^k)cos| = 2.3e-08, |dE - lam^-2(m_k-1-i^k)cos| / lam^-2 = 1.9e-09; m_k/lam^2 = 5.3133
+2. lam=0.05 k= 8: |dPhi - m_k cos| = 6.7e-08, |dPhi0 - (1+i^k)cos| = 7.7e-08, |dE - lam^-2(m_k-1-i^k)cos| / lam^-2 = 1.1e-08; m_k/lam^2 = 789.0717
+2. lam=0.05 k=10: |dPhi - m_k cos| = 1.5e-07, |dPhi0 - (1+i^k)cos| = 1.8e-07, |dE - lam^-2(m_k-1-i^k)cos| / lam^-2 = 4.1e-08; m_k/lam^2 = 15.8128
+2. lam=0.05 k=14: |dPhi - m_k cos| = 4.5e-07, |dPhi0 - (1+i^k)cos| = 7.1e-07, |dE - lam^-2(m_k-1-i^k)cos| / lam^-2 = 2.8e-07; m_k/lam^2 = 31.2477
+3. Lemma 4.1: min(F - F o psi) = 2.491e-09 (>= 0 expected), max = 1.000e-03
+   Lemma 5.5(a), theta0=0.0: int G psi' = 2.895082e-03, int (E-E(theta0))(1-psi') = 2.895082e-03, diff 7.8e-18
+   Lemma 5.5(a), theta0=0.7: int G psi' = 2.895082e-03, int (E-E(theta0))(1-psi') = 2.895082e-03, diff 7.8e-18
+   psi' formula b/(PS) vs finite difference: 5.4e-10; int_0^pi G = 9.485e-04, ||G||_L1 = 3.712e-02 (G changes sign: not a solution)
+4. own float recomputation: c9=359.6746 Xi2=17149.1879 cPhi=9.2584 cE=4043.5320 cE'=82.9000
+   test f (a0..a4 = 0.0001, 0.0008, 0.0038, 0.0194, 0.1000): ratio actual/bound (must be <= 1; for 'S>=3/5' and 'psi'>=9/11' must be >= 1):
+      S>=3/5 1.63, dbeta 0.438, d2beta 0.0439, db 0.614, d2b 0.13, Xi 0.21, dXi 0.00423, d2Xi 2.78e-06, d2Phi 0.07, d2E 1.87e-06, psi-id-pi/2 0.592, 1-psi' 0.294, psi'>=9/11 1.22, E' 0.00159
+   test f (a0..a4 = 0.0032, 0.0097, 0.0226, 0.0484, 0.1000): ratio actual/bound (must be <= 1; for 'S>=3/5' and 'psi'>=9/11' must be >= 1):
+      S>=3/5 1.62, dbeta 0.363, d2beta 0.0207, db 0.615, d2b 0.0897, Xi 0.212, dXi 0.00256, d2Xi 5.32e-06, d2Phi 0.048, d2E 2.2e-06, psi-id-pi/2 0.491, 1-psi' 0.212, psi'>=9/11 1.21, E' 7.86e-06
+   test f (a0..a4 = 0.0000, 0.0002, 0.0017, 0.0130, 0.1000): ratio actual/bound (must be <= 1; for 'S>=3/5' and 'psi'>=9/11' must be >= 1):
+      S>=3/5 1.63, dbeta 0.474, d2beta 0.0536, db 0.613, d2b 0.153, Xi 0.21, dXi 0.00469, d2Xi 1.65e-06, d2Phi 0.0807, d2E 1.06e-06, psi-id-pi/2 0.646, 1-psi' 0.317, psi'>=9/11 1.22, E' 0.00181
+   test f (a0..a4 = 0.0001, 0.0004, 0.0017, 0.0103, 0.1000): ratio actual/bound (must be <= 1; for 'S>=3/5' and 'psi'>=9/11' must be >= 1):
+      S>=3/5 1.63, dbeta 0.386, d2beta 0.0372, db 0.614, d2b 0.102, Xi 0.21, dXi 0.00397, d2Xi 1.74e-06, d2Phi 0.0534, d2E 1.08e-06, psi-id-pi/2 0.515, 1-psi' 0.277, psi'>=9/11 1.22, E' 0.00166
+   all bounds respected: True

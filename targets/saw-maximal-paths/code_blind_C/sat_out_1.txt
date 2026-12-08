@@ -1,0 +1,4 @@
+m=10 w=3 p=0: UNSAT after 0 cut rounds
+m=10 w=3 p=1: UNSAT after 0 cut rounds
+m=12 w=3 p=0: UNSAT after 0 cut rounds
+m=12 w=3 p=1: UNSAT after 0 cut rounds

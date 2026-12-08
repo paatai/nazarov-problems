@@ -122,4 +122,16 @@ H1 = Lemma 2.1 and its averaged form, H2 = Theorem 5.3).
   CAN TELL (elementary). **Main finding:** the staircase region has exactly one Hamiltonian path (exhaustive counts up to 306 sites and a proof), so the
   all-open region has N_n = 1 — this refutes Remark 4.3(b)–(c) and forces δ ≤ ln(1/q) in (Fat), (NM) and AvgFlex. Numerics reproduced (two 18×18
   annealing seeds not completed within the time cap).
-- Pending: blind reconstruction C (bc-fe400eb4…).
+- Blind reconstruction C, level 1 (bc-fe400eb4…, third-pass section of `blind_reconstruction_C.md`), finished 15:59 PT: H1 (Lemma 2.1) **VALID** for
+  nonempty families (split by an element of S △ S₁; each set loses at most one witness; induction on k); the averaged version INCONCLUSIVE (no
+  counterexample in exhaustive/random searches; naive induction fails). H2 INCONCLUSIVE — but the coordinator's statement asked about Hamiltonian paths
+  of the full m × m grid, whereas constructor C's Theorem 5.3 concerns the staircase region (which, by the hostile audit, has a unique Hamiltonian path);
+  the reconstructor proved that the diagonal staircase path is rigid in every window inside it, and that such a pattern cannot be followed near the
+  boundary of an m × m square for m ≥ 4w + 8 (exhaustive: H2 holds for m ≤ 7).
+
+## Coordinator's verdict, third pass (15:59 PT)
+No new verified result. Lemma 2.1 is verified (hostile + blind) but KNOWN (Harper 1964); Theorem 5.3 (staircase rigidity) is hostile-VALID and KNOWN IN
+SUBSTANCE (frozen six-vertex configurations), its blind check was posed on a different statement and is not repeated; Lemma 3.2 and Propositions 3.4–3.5
+(new, elementary) are hostile-only. Useful correction for the record: the staircase region has exactly one Hamiltonian path, so the all-open region can
+have N_n = 1 — any exponential rate in (Fat), (NM) and AvgFlex must satisfy δ ≤ ln(1/q) (Remark 4.3(b)–(c) of constructor C is false). (NM) remains
+open; the missing lemma AvgFlex (with all parameters, a uniform n₀ and δ₀ ≤ ln(1/q)) is recorded. **N210 stays PARTIAL.**

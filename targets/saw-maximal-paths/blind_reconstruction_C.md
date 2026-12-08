@@ -182,3 +182,226 @@ extremal case Θ = {0,1} where P(M_n ≤ n+1−m) = P(T_n ≥ m). Cases: (d,n) =
 If the written proof instead conditions on an exploration of the cluster of 0 and multiplies conditional probabilities, check that
 each conditional bound really is at most 1−θ. The explored region can block paths, so this is not automatic. The BK route above
 avoids that issue.
+
+---
+
+# Third pass — blind reconstruction C of H1 (disjoint-differences counting) and H2 (rigid staircase path)
+
+**Level 1.** I received only the statements of H1 and H2 (task message). Following the blindness rules, I did not read
+`constructor_C.md`, `audit_hostile_C.md`, `code_C/`, or the third-pass part of `AUDIT.md`. I read `targets/ROLES.md`, `NOTE.md`,
+the paper `paper/saw-maximal-paths/main.tex` (definitions, Section 9 "The remaining gap", condition (NM)), and the earlier part of
+this file (the second-pass reconstruction above, which concerns a different claim). Scratch code: `code_blind_C/`.
+The earlier sections of this file are kept unchanged; this section is the whole of the third-pass reconstruction.
+
+## Verdicts (level 1)
+
+| Statement | Verdict |
+|---|---|
+| H1 (uniform form) | **VALID**, with one trivial fix: 𝒮 must be nonempty (the empty family satisfies the hypothesis vacuously and has 0 < 2^k members). Complete proof in §1.1. |
+| H1, averaged form "log₂\|𝒮\| ≥ κ" | **INCONCLUSIVE.** Not proved. No counterexample in exhaustive and random searches (§1.3). The naive induction provably fails, and the exact hypercube (Harper) bound fails at N = 11. |
+| H2 (rigid Hamiltonian path for every m, every bulk window) | **INCONCLUSIVE.** True for m ≤ 7 by exhaustive search. The rigidity mechanism of the diagonal staircase packing is proved for windows of every size and shape (§2.2). But a Hamiltonian path of the m×m grid cannot follow the staircase packing up to bounded distance from the boundary: this is proved (§2.3, colour-charge obstruction). So the staircase construction cannot give H2 in the whole bulk for large m. I could neither find another construction nor refute H2. |
+
+## 1. H1
+
+**Setting.** 𝒮 is a finite family of sets. For S ∈ 𝒮, k(S) = k_𝒮(S) is the largest k such that there are S_1, …, S_k ∈ 𝒮 whose
+differences D_i = S △ S_i are nonempty and pairwise disjoint (such S_i are automatically distinct). The hypothesis of H1 is
+k_𝒮(S) ≥ k for all S ∈ 𝒮.
+
+### 1.1 Proof of H1 (for 𝒮 ≠ ∅) [proved]
+
+*Key observation.* Fix an element e. Let 𝒮_0 = {S ∈ 𝒮 : e ∉ S} and 𝒮_1 = {S ∈ 𝒮 : e ∈ S}. If S ∈ 𝒮_i, then
+k_{𝒮_i}(S) ≥ k_𝒮(S) − 1. Indeed, take witnesses S_1, …, S_k with pairwise disjoint nonempty D_j = S △ S_j. At most one D_j
+contains e, by disjointness. For every other j, e ∉ D_j, so e ∈ S_j ⟺ e ∈ S, that is S_j ∈ 𝒮_i. These k − 1 (or k) witnesses
+lie in 𝒮_i and still have pairwise disjoint nonempty differences.
+
+*Induction on k.* For k = 0 the claim is |𝒮| ≥ 1, which holds since 𝒮 ≠ ∅. Let k ≥ 1 and let 𝒮 ≠ ∅ satisfy the hypothesis with k.
+Pick S ∈ 𝒮. It has a witness S_1 with S △ S_1 ≠ ∅; pick e ∈ S △ S_1. Then one of S, S_1 lies in 𝒮_0 and the other in 𝒮_1, so
+both are nonempty. By the key observation, each 𝒮_i satisfies the hypothesis with k − 1. By induction,
+|𝒮| = |𝒮_0| + |𝒮_1| ≥ 2·2^{k−1} = 2^k. ∎
+
+*Remarks.* (i) Nothing requires the sets to be finite; only the family is finite. (ii) The bound is sharp: take 𝒮 = all subsets
+of a k-set. (iii) The same induction (on |𝒮|, splitting at any e that separates two members) proves the stronger Kraft-type
+inequality
+
+  **Σ_{S∈𝒮} 2^{−k_𝒮(S)} ≥ 1** for every finite nonempty 𝒮 [proved].
+
+Proof: if |𝒮| = 1 the sum is 2^0 = 1. Otherwise pick e separating two members. Then 2^{−k_𝒮(S)} ≥ ½·2^{−k_{𝒮_i}(S)}, and
+induction on 𝒮_0, 𝒮_1 gives a sum ≥ ½ + ½. H1 follows, since the sum is at most |𝒮|·2^{−k}. This inequality does **not**
+bound the average of k: a single member with k(S) = 0 already makes the sum ≥ 1.
+
+### 1.2 The averaged version: precise statement
+
+The natural averaged statement is
+
+  **(Avg)** Σ_{S∈𝒮} k_𝒮(S) ≤ |𝒮| log₂|𝒮|, equivalently κ := average of k_𝒮(S) ≤ log₂|𝒮|.
+
+(Avg) is the "disjoint-differences" analogue of the edge-isoperimetric inequality of the hypercube (for A ⊆ {0,1}^n,
+Σ_x deg_A(x) ≤ |A| log₂|A|). It is sharp for subcubes. Reduction used in the numerics: only the "cuts" matter, i.e. the
+partitions {𝒯, 𝒮∖𝒯} induced by single elements. Two elements inducing the same cut lie in exactly the same differences. So
+every family is equivalent, for all k-values, to a set A ⊆ {0,1}^c, where c is the number of distinct cuts and
+k_A(x) = max number of y ∈ A∖{x} whose supports supp(x ⊕ y) are pairwise disjoint.
+
+### 1.3 What I could and could not do for (Avg)
+
+- **Numerics** [numerical] (`code_blind_C/h1_check.c`, outputs `h1_exhaustive_out.txt`, `h1_climb_out.txt`):
+  - Exhaustive over all nonempty A ⊆ {0,1}^c for c ≤ 4 (65,535 families for c = 4): no failure of H1, and
+    max (Σk − N log₂N) = 0, attained by subcubes.
+  - Hill climbing for c = 5, 6 found no positive slack.
+- **The naive induction fails** [proved by computation, `h1_split.c`, `h1_bad_examples.py`, outputs `h1_split_out.txt`,
+  `h1_bad_examples_out.txt`]. Splitting at e gives Σ_𝒮 k ≤ Σ_{𝒮_0} k + Σ_{𝒮_1} k + L_e, where L_e is the number of S whose k
+  drops. Closing the induction needs some e with L_e ≤ N·h(a_e/N), where a_e = |𝒮_1| and h is the binary entropy. For 128
+  families with c = 4 no such e exists. Example: 𝒮 ≅ {0000, 0101, 0110, 1001, 1010}. All five sets have k = 2, so Σk = 10 ≤
+  5 log₂5 ≈ 11.61, yet every split loses L_e = 5 > 4.85. A proof must use slack in the subfamilies. The entropy route also falls
+  short. Chain rule plus the Madiman–Tetali packing inequality Σ_B α_B H(X_B | X_{B^c}) ≤ H(X), with minimal differences as
+  blocks (each minimal-difference pair is a fibre of size 2), would need a fractional packing with Σ_B α_B·2m_B/N ≥ Σk/N = 2.
+  Here m_B is the number of pairs with difference B. On this example the best fractional packing gives only 1.6.
+- **The exact hypercube bound fails** [numerical, `h1_harper.py`, output `h1_harper_out.txt`]. The extremal value of Σ deg over
+  N-subsets of a cube is 2Σ_{i<N} s(i) (Harper), where s(i) is the binary digit sum of i. For c ≤ 4 the maximum of Σk equals
+  this for every N ≤ 16 except **N = 11, where max Σk = 35 > 34**. (Avg) still holds there (35 ≤ 38.05). So (Avg) cannot be
+  proved by reducing to the classical hypercube statement.
+- **Useful structural facts** [proved; used in my attempts]. (a) Witnesses may be taken with inclusion-minimal differences
+  (shrinking a difference keeps disjointness). (b) Minimality is symmetric: if ∅ ≠ T △ U ⊊ T △ S, then S △ U is a nonempty
+  proper subset of S △ T. (c) If D = S △ T is minimal, the D-fibre of S, {U : U △ S ⊆ D}, is exactly {S, T}.
+- **Smallest missing lemma.** A splitting rule or potential that controls the loss on average, i.e. (Avg) itself. Equivalently:
+  E[k(X)] ≤ H(X) for X uniform on 𝒮.
+
+**Consequence for the application.** In the counting step, H1 needs a uniform lower bound k(S) ≥ k for *every* member, for
+example every near-longest path. A bound on the average of k would need (Avg), which is unproved.
+
+## 2. H2
+
+### 2.1 Definitions used
+
+G is the m×m grid graph and P a Hamiltonian path. A *window* is a sub-square W = [x_0, x_0+s−1] × [y_0, y_0+s−1]. E(G[W]) is the
+set of edges with both ends in W.
+- **Notion A** (re-linkage inside W): a Hamiltonian path P' ≠ P with E(P') ∖ E(G[W]) = E(P) ∖ E(G[W]). The path enters and
+  leaves W along the same edges; only edges inside W change.
+- **Notion B** (more permissive): only the edges with both ends outside W are kept; edges crossing ∂W may change.
+- Bulk with margin μ: windows with μ ≤ x_0, x_0+s−1 ≤ m−1−μ, and the same for y. The task leaves the margin open; I report μ = 1
+  and larger μ.
+- Optional: fixed ends (P' has the same two endpoints) or free ends.
+
+Every notion-B re-linkage of W is a notion-A re-linkage of the vertex set W ∪ N(W). So notion-A rigidity of all finite vertex
+sets inside a region R gives notion-B rigidity of every W with W ∪ N(W) ⊆ R.
+
+**Diagonal staircase packing (phase p ∈ {0,1}).** For a site v = (x, y) put c(v) = x − y + p. If c(v) is even, join v to (x+1, y)
+and (x, y−1). If c(v) is odd, join v to (x−1, y) and (x, y+1). This is consistent: (x+1, y) and (x, y−1) have odd c and point
+back to v. The edges form the vertex-disjoint staircases T_j = {c ∈ {2j, 2j+1}}, with steps right, up, right, up, …. Every turn
+is blocked, and every unit square contains exactly two packing edges, forming an "L".
+
+### 2.2 Local rigidity of the staircase packing [proved]
+
+**Theorem.** Let W ⊂ ℤ² be any finite set (not necessarily a square). Let E_pk be the packing edges, and for v ∈ W put
+r(v) = #{packing edges at v with the other end in W}. Then the only subgraph F of the grid graph on W with deg_F(v) = r(v) for
+all v ∈ W is F = E_pk ∩ E(G[W]). No acyclicity or global condition is needed.
+
+**Proof.** Order W by rows from bottom to top, and within a row from right to left. Process the sites in this order; at site v,
+decide the edges from v to its left neighbour and to its upper neighbour (when they lie in W). When v is processed, its edges to
+the right neighbour and to the lower neighbour have already been decided, at those neighbours. Induction hypothesis: all
+decisions so far agree with the packing. Let ρ(v) be r(v) minus the number of already chosen edges at v, which are packing edges
+by the hypothesis.
+- c(v) even: the packing edges at v go right and down. All of those lying in W are already decided and present, so ρ(v) = 0 and
+  both the left and up edges are forced absent. This agrees with the packing.
+- c(v) odd: the packing edges at v go left and up. The right and lower neighbours are not packing neighbours of v (their
+  packing edges go elsewhere), so no edge at v has been chosen and ρ(v) = r(v) = #({left, up} ∩ W). This equals the number of
+  available options, so all of them are forced present. This agrees with the packing.
+
+The decision at each site is therefore forced and equals the packing, and the induction closes. ∎
+
+**Corollary.** Let P be a Hamiltonian path of the m×m grid and R a set of sites of the box such that every site of R has exactly
+its two packing edges in P (so R contains no endpoint of P). Then:
+- no finite W ⊆ R, of any size or shape, admits a notion-A re-linkage, with fixed or free ends. P' keeps every degree outside
+  W, so it keeps P's two degree-1 vertices, which lie outside W; hence deg_{P'∩G[W]} = r on W, and the Theorem gives
+  P'∩G[W] = P∩G[W];
+- no W with W ∪ N(W) ⊆ R admits a notion-B re-linkage.
+
+Checks [numerical] (`window_model.c`, output `window_model_out.txt`). For the packing seen through an s×s window, s = 2, …, 24,
+both phases, the number of degree-constrained acyclic covers is 1. With the outside replaced by serpentine links between
+consecutive strands, the number of Hamiltonian completions is also 1.
+
+### 2.3 Obstruction: a staircase path cannot fill the bulk [proved]
+
+**Charge identity.** Let σ(v) = (−1)^{x+y}. Let U be a set of sites and P a Hamiltonian path. Internal edges of P have ends of
+opposite colours, so they cancel, and
+
+  Σ_{e ∈ P crossing ∂U} σ(v_e) = Σ_{v∈U} σ(v) deg_P(v) = 2Σ_{v∈U} σ(v) − Σ_{v∈U, v an end of P} σ(v),
+
+where v_e is the end of e in U. Hence |Σ_{crossing} σ(v_e)| ≤ 2|Σ_{U} σ| + 2.
+
+**Proposition.** If m ≥ 4w + 8, no Hamiltonian path of the m×m grid has every site of R = [w, m−1−w]² equipped with exactly its
+packing edges, for either phase.
+
+*Proof.* Let L = m − 2w be the side of R. Take the L-shaped part of the boundary layer
+U = ([w, m−1] × [0, w−1]) ∪ ([m−w, m−1] × [w, m−1−w]).
+- *Edges from U into R.* A site of R carries only its packing edges. So the P-edges between U and R are exactly:
+  - (x, w) – (x, w−1) for x ∈ [w, m−1−w] with c(x, w) even;
+  - (m−1−w, y) – (m−w, y) for y ∈ [w, m−1−w] with c(m−1−w, y) even.
+
+  There are at least 2⌊L/2⌋ ≥ L − 1 of them. Their ends in U all have the same colour: (x + w − 1) ≡ p + 1 for the first kind
+  and (m − w + y) ≡ p + 1 (mod 2) for the second.
+- *Other crossing edges of U.* There are at most w across the column x = w − 1 and at most w across the row y = m − w. There are
+  none across the box boundary.
+- *Colour sum of U.* U is the union of two rectangles, each with |Σσ| ≤ 1, so |Σ_U σ| ≤ 2.
+
+The charge identity gives L − 1 − 2w ≤ 2·2 + 2, i.e. m ≤ 4w + 7. ∎
+
+So any Hamiltonian path that follows the staircase packing on a centred square leaves a boundary layer of width ≥ (m − 7)/4, and
+the packed square has side ≤ (m + 7)/2. The same mechanism kills the packing near any side of the box: along a side, all strand
+ends have one colour.
+
+SAT check [numerical] (`staircase_sat.py`: degree constraints plus lazy subtour cuts; outputs `sat_out_1.txt`, `sat_out_2.txt`,
+paths `path_m*_w*_p*.txt`). The exact thresholds are even lower than the Proposition's bound:
+- completions exist for (m, w) = (8, 3), (9, 3), (12, 4), (12, 5), (14, 5), (12, 6), (14, 6), (16, 6), (17, 6), both phases;
+- even the degree constraints are UNSAT for w = 3, m ∈ {10, …, 13}; w = 4, m ∈ {14, 16, 17}; w = 5, m ∈ {16, 17};
+- a plain DFS (`staircase_search.c`, logs `sc_log_*`) proved w = 2 impossible for m = 8, 9, 10; the searches ran to completion.
+  The SAT model confirms this: even the degree constraints are UNSAT (`sat_out_w2_check.txt`).
+
+The 17×17 path with w = 6 is rigid in all 30 windows inside R under notions A and B, as the Corollary predicts. But 143 of its 509
+windows of size ≤ 4 in the margin-1 bulk are re-linkable, under notion A with fixed ends (`test_m17_out.txt`).
+
+### 2.4 Exhaustive and other tests [numerical]
+
+Code: `relink.h` (exact re-linkage test by edge-by-edge backtracking with union-find and degree pruning), `enum_all.c`,
+`test_path.c`. The enumerator reproduces the known numbers of Hamiltonian paths: 20, 276, 4,324, 229,348 and 13,535,280 for
+m = 3, …, 7.
+
+| m | bulk (margin 1) | notion | ends | rigid paths / all |
+|---|---|---|---|---|
+| 5 | windows in [1,3]², s ≤ 3 | A | fixed | 1,584 / 4,324 |
+| 6 | windows in [1,4]², s ≤ 4 | A | fixed | 10,172 / 229,348 |
+| 6 | same | A | free | 2,452 / 229,348 |
+| 6 | same | B | free | 620 / 229,348 |
+| 7 | windows in [1,5]², s ≤ 5 | B | free | 408 / 13,535,280 |
+
+Outputs: `enum6_*.txt`, `enum7_B_free_a.txt`, `enum7_B_free_b.txt`. So for m ≤ 7, H2 holds even in its strongest reading (margin
+1, notion B, free ends). The rigid 7×7 paths are not pure staircases; they mix short staircases with horizontal runs of length 3.
+
+The row boustrophedon is never rigid. For m = 8, every bulk 3×3 and 4×4 window is re-linkable (`test_path 8 serp`). The
+explicit 3×3 re-linkage (rows r, r+1, r+2, columns a, a+1, a+2, rows traversed alternately) is:
+- (a, r) – (a, r+1);
+- (a, r+2) → (a+1, r+2) → (a+1, r+1) → (a+1, r) → (a+2, r);
+- (a+2, r+1) – (a+2, r+2).
+
+Together with the outside U-turns this gives one Hamiltonian path.
+
+### 2.5 Where I am stuck on H2, and checkpoints for the comparison
+
+- H2 for large m needs a Hamiltonian path that is rigid in every window up to bounded distance from the boundary.
+  - The staircase packing gives rigidity only inside a central square of side ≤ (m + 7)/2 (§2.3).
+  - Any construction must keep the crossing edges of every boundary strip of bounded width colour-balanced up to O(width), by the
+    charge identity. The packing violates this along every side.
+  - A candidate route: mix orientations or phases, e.g. NE and NW staircases, so that colours balance along each side, and prove
+    rigidity of windows that cross the interfaces. I did not attempt it.
+  - Conversely, I have no argument that every large Hamiltonian path has a re-linkable bulk window.
+- **Checkpoints for the coordinator** (I have not seen the written proof):
+  1. If the written H2 proof uses a "staircase" path whose bulk, up to bounded distance from the boundary, is the diagonal
+     staircase packing, then it contradicts the Proposition of §2.3 for m ≥ 4w + 8.
+  2. Check which re-linkage notion (A or B), which margin, and whether endpoints are fixed.
+  3. If the written rigidity proof is a forcing argument, compare it with §2.2. There the forcing order is bottom-to-top,
+     right-to-left, and no acyclicity or global connectivity is used.
+  4. For H1, compare with §1.1, which uses one splitting element per step and induction on k. Note the empty-family fix.
+  5. If an averaged H1 is claimed as proved, check it against the N = 11 example (35 > 34). That example rules out any
+     reduction to the hypercube edge-isoperimetric bound. Check also that the argument does not rely on the naive splitting
+     induction, which fails on the 5-set example of §1.3.
+
+*(Status: complete for this pass.)*

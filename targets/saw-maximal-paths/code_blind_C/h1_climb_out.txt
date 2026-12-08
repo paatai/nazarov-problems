@@ -1,0 +1,2 @@
+c=5 climb: best (sum k - N log2 N) = 0.000000 with N=8; points: 4 6 12 14 20 22 28 30
+c=6 climb: best (sum k - N log2 N) = 0.000000 with N=2; points: 22 25

@@ -1,0 +1,5 @@
+c=2 families=11  no e with L<=2min: 0  no e with L<=N h(a/N): 0  some splitting e with L>N h: 0
+c=3 families=247  no e with L<=2min: 0  no e with L<=N h(a/N): 0  some splitting e with L>N h: 0
+c=4 families=65519  no e with L<=2min: 288  no e with L<=N h(a/N): 128  some splitting e with L>N h: 2960
+c=5 families=19773  no e with L<=2min: 6  no e with L<=N h(a/N): 3  some splitting e with L>N h: 271
+c=6 families=3000  no e with L<=2min: 0  no e with L<=N h(a/N): 0  some splitting e with L>N h: 7

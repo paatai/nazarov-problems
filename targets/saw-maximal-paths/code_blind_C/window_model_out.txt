@@ -1,0 +1,48 @@
+s= 2 phase=0: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1
+s= 2 phase=1: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1
+s= 3 phase=0: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1
+s= 3 phase=1: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1
+s= 4 phase=0: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1
+s= 4 phase=1: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1
+s= 5 phase=0: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1
+s= 5 phase=1: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1
+s= 6 phase=0: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1
+s= 6 phase=1: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1
+s= 7 phase=0: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1
+s= 7 phase=1: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1
+s= 8 phase=0: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1
+s= 8 phase=1: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1
+s= 9 phase=0: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1
+s= 9 phase=1: local covers (acyclic, packing degrees) = 1
+      linking parity q=0: global Hamiltonian completions = 1
+      linking parity q=1: global Hamiltonian completions = 1

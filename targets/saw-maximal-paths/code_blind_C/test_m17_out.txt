@@ -1,0 +1,8 @@
+== m=17 w=6 p=0 path: windows inside R=[6,10]^2, notion A and B
+TOTAL: 0 of 30 bulk windows re-linkable (m=17 margin=6 notion=A fixed_ends=1)
+TOTAL: 0 of 30 bulk windows re-linkable (m=17 margin=6 notion=B fixed_ends=0)
+== same path, all margin-1 bulk windows up to size 4, notion A
+size 2: 5 of 196 windows re-linkable
+size 3: 53 of 169 windows re-linkable
+size 4: 85 of 144 windows re-linkable
+TOTAL: 143 of 509 bulk windows re-linkable (m=17 margin=1 notion=A fixed_ends=1)

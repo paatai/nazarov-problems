@@ -1,0 +1,16 @@
+N= 1: max sum k =   0   Harper 2*sum_(i<N) s(i) =   0   equal
+N= 2: max sum k =   2   Harper 2*sum_(i<N) s(i) =   2   equal
+N= 3: max sum k =   4   Harper 2*sum_(i<N) s(i) =   4   equal
+N= 4: max sum k =   8   Harper 2*sum_(i<N) s(i) =   8   equal
+N= 5: max sum k =  10   Harper 2*sum_(i<N) s(i) =  10   equal
+N= 6: max sum k =  14   Harper 2*sum_(i<N) s(i) =  14   equal
+N= 7: max sum k =  18   Harper 2*sum_(i<N) s(i) =  18   equal
+N= 8: max sum k =  24   Harper 2*sum_(i<N) s(i) =  24   equal
+N= 9: max sum k =  26   Harper 2*sum_(i<N) s(i) =  26   equal
+N=10: max sum k =  30   Harper 2*sum_(i<N) s(i) =  30   equal
+N=11: max sum k =  35   Harper 2*sum_(i<N) s(i) =  34   DIFFERENT
+N=12: max sum k =  40   Harper 2*sum_(i<N) s(i) =  40   equal
+N=13: max sum k =  44   Harper 2*sum_(i<N) s(i) =  44   equal
+N=14: max sum k =  50   Harper 2*sum_(i<N) s(i) =  50   equal
+N=15: max sum k =  56   Harper 2*sum_(i<N) s(i) =  56   equal
+N=16: max sum k =  64   Harper 2*sum_(i<N) s(i) =  64   equal

@@ -1,0 +1,2 @@
+m=9 w=3 p=0 start=(0,0): none after 2000024 nodes
+m=9 w=3 p=0 start=(8,0): FOUND after 9677 nodes

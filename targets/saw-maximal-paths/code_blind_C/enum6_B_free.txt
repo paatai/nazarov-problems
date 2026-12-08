@@ -1,0 +1,50 @@
+rigid path #1:
+   o-o-o-o-o-o
+   |         |
+   o o-o o-o o
+   | | | | | |
+   o-o o o o-o
+       | |    
+   o-o-o o-o-E
+   |          
+   o-o-o-o-o-o
+             |
+   S-o-o-o-o-o
+rigid path #2:
+   E o-o-o-o-o
+   | |       |
+   o-o o-o-o o
+       |   | |
+   o-o o-o o-o
+   | |   |    
+   o o-o-o o-o
+   |       | |
+   o-o-o-o-o o
+             |
+   S-o-o-o-o-o
+rigid path #3:
+   E-o-o-o o-o
+         | | |
+   o-o-o o-o o
+   |   |     |
+   o o-o o-o-o
+   | |   |    
+   o o-o-o o-o
+   |       | |
+   o-o-o-o-o o
+             |
+   S-o-o-o-o-o
+rigid path #4:
+   o-o-o-o o-o
+   |     | | |
+   o o-o o-o o
+   | | |     |
+   o o o o-o-o
+   | | | |    
+   o-o o o o-o
+       | | | |
+   E-o-o o-o o
+             |
+   S-o-o-o-o-o
+m=6 margin=1 notion=B fixed_ends=0 smax=4: undirected Hamiltonian paths=229348, rigid (no re-linkable bulk window)=620
+first re-linkable window size histogram: s=2:214608 s=3:14040 s=4:80

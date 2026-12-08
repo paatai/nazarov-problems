@@ -1,0 +1,1 @@
+m=9 w=3 p=1 start=(0,0): FOUND after 290574 nodes

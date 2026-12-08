@@ -1,0 +1,170 @@
+rigid path #1:
+   E o-o-o o-o-o
+   | |   | |   |
+   o-o o-o o-o o
+       |     | |
+   S-o o o-o o o
+     | | | | | |
+   o-o o-o o-o o
+   |           |
+   o o-o o-o o-o
+   | | | | | |  
+   o o o o o o-o
+   | | | | |   |
+   o-o o-o o-o-o
+rigid path #2:
+   E o-o-o o-o-o
+   | |   | |   |
+   o-o o-o o o-o
+       |   | |  
+   S-o o o-o o-o
+     | | |     |
+   o-o o-o o-o o
+   |       | | |
+   o o-o o-o o o
+   | | | |   | |
+   o o o o o-o o
+   | | | | |   |
+   o-o o-o o-o-o
+rigid path #3:
+   o-o-o o-o-o E
+   |   | |   | |
+   o-o o o-o o-o
+     | |   |    
+   S-o o-o o-o-o
+         |     |
+   o-o-o-o o-o-o
+   |       |    
+   o o-o-o o o-o
+   | |   | | | |
+   o o-o o o-o o
+   |   | |     |
+   o-o-o o-o-o-o
+rigid path #4:
+   o-o-o o-o-o E
+   |   | |   | |
+   o-o o o-o o-o
+     | |   |    
+   S-o o-o o-o-o
+         |     |
+   o-o-o-o o-o-o
+   |       |    
+   o o-o-o o-o-o
+   | |   |     |
+   o o-o o o-o o
+   |   | | | | |
+   o-o-o o-o o-o
+rigid path #5:
+   o-o-o o-o-o E
+   |   | |   | |
+   o-o o o-o o-o
+     | |   |    
+   S-o o-o o-o-o
+         |     |
+   o-o-o-o o-o-o
+   |       |    
+   o o-o-o o-o-o
+   | |   |     |
+   o o o-o o-o o
+   | | |   | | |
+   o-o o-o-o o-o
+rigid path #6:
+   o-o-o o-o o-E
+   |   | | | |  
+   o-o o o o o-o
+     | | | |   |
+   S-o o o o-o o
+       | |   | |
+   o-o-o o-o o-o
+   |       |    
+   o-o-o-o o-o-o
+         |     |
+   o-o-o-o o-o o
+   |       | | |
+   o-o-o-o-o o-o
+rigid path #7:
+   o-o-o o-o o-E
+   |   | | | |  
+   o-o o o o o-o
+     | | | |   |
+   S-o o o o-o o
+       | |   | |
+   o-o-o o-o o-o
+   |       |    
+   o-o o-o o o-o
+     | | | | | |
+   o-o o o o-o o
+   |   | |     |
+   o-o-o o-o-o-o
+rigid path #8:
+   o-o-o o-o o-E
+   |   | | | |  
+   o-o o o o o-o
+     | | | |   |
+   S-o o o o-o o
+       | |   | |
+   o-o-o o-o o-o
+   |       |    
+   o-o o-o o-o-o
+     | | |     |
+   o-o o o o-o o
+   |   | | | | |
+   o-o-o o-o o-o
+rigid path #9:
+   o-o-o o-o o-E
+   |   | | | |  
+   o-o o o o o-o
+     | | | |   |
+   S-o o o o-o o
+       | |   | |
+   o-o-o o-o o-o
+   |       |    
+   o o-o-o o o-o
+   | |   | | | |
+   o o-o o o-o o
+   |   | |     |
+   o-o-o o-o-o-o
+rigid path #10:
+   o-o-o o-o o-E
+   |   | | | |  
+   o-o o o o o-o
+     | | | |   |
+   S-o o o o-o o
+       | |   | |
+   o-o-o o-o o-o
+   |       |    
+   o o-o-o o-o-o
+   | |   |     |
+   o o-o o o-o o
+   |   | | | | |
+   o-o-o o-o o-o
+rigid path #11:
+   o-o-o o-o o-E
+   |   | | | |  
+   o-o o o o o-o
+     | | | |   |
+   S-o o o o-o o
+       | |   | |
+   o-o-o o-o o-o
+   |       |    
+   o o-o-o o-o-o
+   | |   |     |
+   o o o-o o-o o
+   | | |   | | |
+   o-o o-o-o o-o
+rigid path #12:
+   o-o-o o-o o-E
+   |   | | | |  
+   o-o o o o o-o
+     | | | |   |
+   S-o o o o-o o
+       | |   | |
+   o-o o o-o o-o
+   | | |   |    
+   o o o-o o-o-o
+   | |   |     |
+   o o-o-o o-o o
+   |       | | |
+   o-o-o-o-o o-o
+m=7 margin=1 notion=B fixed_ends=0 smax=5 starts=[25,49): undirected Hamiltonian paths=2461600, rigid (no re-linkable bulk window)=96
+first re-linkable window size histogram: s=2:2288664 s=3:172752 s=4:88 s=5:0

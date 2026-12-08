@@ -1,0 +1,1 @@
+m=8 w=3 p=1 start=(0,0): FOUND after 74 nodes

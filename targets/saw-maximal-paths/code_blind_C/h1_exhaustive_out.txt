@@ -1,0 +1,4 @@
+c=1: subsets=3 uniform_failures=0 max(sum k - N log2 N)=0.000000 at A=1; max ratio=1.000000 at A=3
+c=2: subsets=15 uniform_failures=0 max(sum k - N log2 N)=0.000000 at A=1; max ratio=1.000000 at A=3
+c=3: subsets=255 uniform_failures=0 max(sum k - N log2 N)=0.000000 at A=1; max ratio=1.000000 at A=3
+c=4: subsets=65535 uniform_failures=0 max(sum k - N log2 N)=0.000000 at A=1; max ratio=1.000000 at A=3
