@@ -1,0 +1,21 @@
+(1) max over a of [sum_(a<k<2a) k - 4a^2] = -4e-06 (claim: <= 0)
+(2) N93 l.3138-3140: arcs of {|q| < (delta/4e)^n}, q unit-coefficient, deg <= n
+   n=1: max mu(F)/delta = 0.0414 (N93 claim <= 1; Bernstein-Walsh bound 0.1171; Thm 1.4 alone gives 1.2732); max #arcs = 1 (claim <= 1)
+   n=2: max mu(F)/delta = 0.0608 (N93 claim <= 1; Bernstein-Walsh bound 0.1171; Thm 1.4 alone gives 1.2732); max #arcs = 2 (claim <= 2)
+   n=3: max mu(F)/delta = 0.0498 (N93 claim <= 1; Bernstein-Walsh bound 0.1171; Thm 1.4 alone gives 1.2732); max #arcs = 3 (claim <= 3)
+   n=4: max mu(F)/delta = 0.0494 (N93 claim <= 1; Bernstein-Walsh bound 0.1171; Thm 1.4 alone gives 1.2732); max #arcs = 4 (claim <= 4)
+   n=6: max mu(F)/delta = 0.0526 (N93 claim <= 1; Bernstein-Walsh bound 0.1171; Thm 1.4 alone gives 1.2732); max #arcs = 6 (claim <= 6)
+   n=8: max mu(F)/delta = 0.0549 (N93 claim <= 1; Bernstein-Walsh bound 0.1171; Thm 1.4 alone gives 1.2732); max #arcs = 2 (claim <= 8)
+(3) Green function of an arc at the opposite point: log cot(alpha/4)
+   alpha=0.50, deg= 4: LP max|P(-1)| = 2028, cot(alpha/4)^deg = 4011, ratio^(1/deg) = 0.8432
+   alpha=0.50, deg= 8: LP max|P(-1)| = 8.132e+06, cot(alpha/4)^deg = 1.609e+07, ratio^(1/deg) = 0.9182
+   alpha=0.50, deg=12: LP max|P(-1)| = nan, cot(alpha/4)^deg = 6.454e+10, ratio^(1/deg) = nan
+   alpha=1.00, deg= 4: LP max|P(-1)| = 118.9, cot(alpha/4)^deg = 235.2, ratio^(1/deg) = 0.8432
+   alpha=1.00, deg= 8: LP max|P(-1)| = 2.793e+04, cot(alpha/4)^deg = 5.534e+04, ratio^(1/deg) = 0.9181
+   alpha=1.00, deg=12: LP max|P(-1)| = 6.588e+06, cot(alpha/4)^deg = 1.302e+07, ratio^(1/deg) = 0.9448
+   alpha=2.00, deg= 4: LP max|P(-1)| = 5.72, cot(alpha/4)^deg = 11.23, ratio^(1/deg) = 0.8448
+   alpha=2.00, deg= 8: LP max|P(-1)| = 63.51, cot(alpha/4)^deg = 126, ratio^(1/deg) = 0.9179
+   alpha=2.00, deg=12: LP max|P(-1)| = 712.5, cot(alpha/4)^deg = 1415, ratio^(1/deg) = 0.9444
+   alpha=2.80, deg= 4: LP max|P(-1)| = 1.262, cot(alpha/4)^deg = 1.987, ratio^(1/deg) = 0.8927
+   alpha=2.80, deg= 8: LP max|P(-1)| = 2.132, cot(alpha/4)^deg = 3.947, ratio^(1/deg) = 0.9259
+   alpha=2.80, deg=12: LP max|P(-1)| = 4.029, cot(alpha/4)^deg = 7.843, ratio^(1/deg) = 0.9460

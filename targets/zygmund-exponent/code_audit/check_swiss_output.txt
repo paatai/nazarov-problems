@@ -1,0 +1,40 @@
+(1) Lemma B8(b): 42666832 (n,Q,rhoQ,s,block,N0,j) cases, violations = 0
+(2) Lemma B10: max over trials of sup_w |Phi(w^K)|/|q(w)| / (2K)^d   (claim <= 1)
+   n=1, K=2: worst ratio = 0.7071
+   n=1, K=4: worst ratio = 0.7068
+   n=1, K=7: worst ratio = 0.7069
+   n=2, K=2: worst ratio = 0.6115
+   n=2, K=4: worst ratio = 0.5916
+   n=2, K=7: worst ratio = 0.5886
+   n=4, K=2: worst ratio = 0.4630
+   n=4, K=4: worst ratio = 0.4178
+   n=4, K=7: worst ratio = 0.1107
+   n=6, K=2: worst ratio = 0.3798
+   n=6, K=4: worst ratio = 0.1309
+   n=6, K=7: worst ratio = 0.0122
+   n=8, K=2: worst ratio = 0.0920
+   n=8, K=4: worst ratio = 0.0091
+   n=8, K=7: worst ratio = 0.0010
+(3) Lemma B6 (exact): min over lattice t of mu(E_t)/mu  (claim > 1/2)
+   n=2, rho=8/72, L=2, M=8, centred: j=1: 0.7148, j=2: 0.7451
+   n=2, rho=8/72, L=2, M=8, left: j=1: 0.7461, j=2: 0.7495
+   n=3, rho=8/144, L=2, M=8, centred: j=1: 0.7904, j=2: 0.8213
+   n=3, rho=8/144, L=2, M=8, left: j=1: 0.8125, j=2: 0.8229
+   n=2, rho=8/72, L=3, M=8, centred: j=1: 0.7148, j=2: 0.7451, j=3: 0.7455
+   n=2, rho=8/72, L=3, M=8, left: j=1: 0.7461, j=2: 0.7495, j=3: 0.7495
+   n=8, rho=116/1044, L=2, M=8, centred: j=1: 0.6897, j=2: 0.7238
+   n=8, rho=116/1044, L=2, M=8, left: j=1: 0.7241, j=2: 0.7241
+   n=4, rho=28/260, L=2, M=8, centred: j=1: 0.6897, j=2: 0.7228
+   n=4, rho=28/260, L=2, M=8, left: j=1: 0.7241, j=2: 0.7241
+(4) Theorem B9 geometry (exact): inclusions A_j\A_{j-1} c Gamma_j, Gamma_j+iT c A_{j-1}, C_L c A_L
+   n=2, rho=8/72, L=2, centred: all inclusions hold = True; mu(C_L)/mu = 0.945
+   n=2, rho=8/72, L=2, left: all inclusions hold = True; mu(C_L)/mu = 0.945
+   n=3, rho=8/144, L=2, centred: all inclusions hold = True; mu(C_L)/mu = 0.839
+   n=3, rho=8/144, L=2, left: all inclusions hold = True; mu(C_L)/mu = 0.839
+   n=2, rho=8/72, L=3, centred: all inclusions hold = True; mu(C_L)/mu = 1.063
+   n=2, rho=8/72, L=3, left: all inclusions hold = True; mu(C_L)/mu = 1.063
+   n=4, rho=28/260, L=2, centred: all inclusions hold = True; mu(C_L)/mu = 0.941
+   n=4, rho=28/260, L=2, left: all inclusions hold = True; mu(C_L)/mu = 0.941
+(5) Theorem B9 chain on the grid: max over levels/trials of LHS/RHS (claim <= 1), and ||G||/(8^d kappa)
+   n=2, rho=8/72, L=2: max S_j/RHS = 7.962e-02, max ||G||/(8^d kappa) = 4.345e-01
+   n=3, rho=8/144, L=2: max S_j/RHS = 7.948e-02, max ||G||/(8^d kappa) = 4.977e-01

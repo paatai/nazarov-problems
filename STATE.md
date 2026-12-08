@@ -23,7 +23,8 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - sat-composition (N167): paper drafted (20:34 PT; 13 pp.); paper audit 1 (21:00 PT): PASS WITH FIXES (all proofs and the nine beyond-list items
   correct; M1–M3 missing hypotheses in the abstract/§1.3, C1 cite Salehi Sarvestani 2020, C2, P1–P2; LMMN 2023 closed access — hedge stays);
-  audit 2 (21:03 PT): PASS WITH FIXES (no error; C1–C4, P1 wording/credits). Revision 1 by the writer (bc-5cf1ee06…): running.
+  audit 2 (21:03 PT): PASS WITH FIXES (no error; C1–C4, P1 wording/credits). Revision 1 done (21:12 PT; 13 pp.); confirmation by both auditors:
+  running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.

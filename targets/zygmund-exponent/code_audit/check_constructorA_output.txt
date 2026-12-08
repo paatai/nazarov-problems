@@ -1,0 +1,12 @@
+(1) Lemma 2.4: first two blocks, |Lambda| = 130, R = max_r N(r) = 1 (claim 1)
+(2) Prop 2.3 via the Lemma 2.2 test function; (3) Prop 4.1 via the subspace V
+   p= 3: (2) RQ(test f) = 4.575e-7 <= bound 0.000526: True; lambda_min > bound? False (claim False). (3) dim V = 2 >= ceil(p/2) = 2; max RQ on V = 9.578e-6 <= mu p 4^(1-p) = 0.0006099: True
+   p= 5: (2) RQ(test f) = 1.458e-11 <= bound 9.634e-6: True; lambda_min > bound? False (claim False). (3) dim V = 3 >= ceil(p/2) = 3; max RQ on V = 1.947e-8 <= mu p 4^(1-p) = 3.812e-5: True
+   p= 7: (2) RQ(test f) = 4.257e-16 <= bound 1.765e-7: True; lambda_min > bound? False (claim False). (3) dim V = 4 >= ceil(p/2) = 4; max RQ on V = 6.148e-11 <= mu p 4^(1-p) = 2.382e-6: True
+   p=11: (2) RQ(test f) = 7.877e-25 <= bound 5.919e-11: True; lambda_min > bound? False (claim False). (3) dim V = 6 >= ceil(p/2) = 6; max RQ on V = 1.133e-15 <= mu p 4^(1-p) = 9.306e-9: True
+   p=13: (2) RQ(test f) = 4.88e-29 <= bound 1.084e-12: True; lambda_min > bound? False (claim False). (3) dim V = 7 >= ceil(p/2) = 7; max RQ on V = 5.293e-18 <= mu p 4^(1-p) = 5.816e-10: True
+(4) Lemma 5.1: mu(E_t)/mu(E) at t = d_L/(n+1)  (claim < 1/2), exact grid
+   n=3, Q=8, L=2, M=16, left: d_1 < mu/2: True; mu(E_t)/mu(E) = 0.0000
+   n=3, Q=8, L=2, M=16, centred: d_1 < mu/2: True; mu(E_t)/mu(E) = 0.0000
+   n=4, Q=10, L=3, M=16, left: d_1 < mu/2: True; mu(E_t)/mu(E) = 0.0000
+   n=8, Q=18, L=2, M=12, centred: d_1 < mu/2: True; mu(E_t)/mu(E) = 0.0000
