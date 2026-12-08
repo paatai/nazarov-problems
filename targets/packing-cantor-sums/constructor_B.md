@@ -14,7 +14,7 @@ orbit; then Diophantine (badly approximable) control of those sums. Notation and
 - **Corollary B1' [proved].** For every $a,b$ with $s<1$ and irrational $\theta$, and for Lebesgue-a.e. $\lambda$, the
   logarithmic energy bound ML-E holds for $\nu^\lambda$ with a constant independent of $\lambda$ in compact sets (Birkhoff's
   theorem). This re-proves, in a sharper "energy" form, the Peres–Simon–Solomyak a.e.-$\lambda$ statement for this family.
-- **§3 Proposition B2 [proved].** $\phi$ is, up to constants, the Riesz $s$-potential of the **direction measure** $\kappa$:
+- **§3 Propositions 3.1–3.2 [proved].** $\phi$ is, up to constants, the Riesz $s$-potential of the **direction measure** $\kappa$:
   the law of $\frac1{\ell_b}\log\frac{x-x'}{y'-y}$ (mod 1) for independent points $(x,y)$, $(x',y')$ of the two off-diagonal
   first-level pieces of $C_a\times C_b$. $\phi=+\infty$ on a dense subset of $\operatorname{supp}\kappa$ (all exact
   corner coincidences), so $\phi$ is not Riemann integrable and unique ergodicity alone cannot reach $x_0=0$.
@@ -23,10 +23,20 @@ orbit; then Diophantine (badly approximable) control of those sums. Notation and
   Hence (Proposition B4) for badly approximable $\alpha$: **ML-E $\iff$ LL**, where LL is the statement that the
   fine-scale potentials of $\kappa$ at the first $N$ orbit points (scales $<1/N$) sum to $O(N)$ along a subsequence. These
   are exactly the near-coincidences whose relative precision is better than $1/N$ ("long-lived relations").
-- **§5 [proved] + [conditional on Baker–Wüstholz].** The two-term (main corner) part of LL holds for every badly
-  approximable $\alpha$ (liminf) and, for algebraic data, with an effective lifetime bound $O(\log j)$. The general LL is
-  reduced to a weighted closest-approach sum over "heavy points" of $\kappa$ (sparse signed-digit relations).
-- **Not proved:** positivity for any explicit pair, or for a Diophantine class. Main gap: LL (multi-term relations).
+- **§4 Lemma 4.2, Remark 4.3 [proved].** LL follows from LL\*. LL\* is a closest-approach condition on the fixed measure
+  $\kappa$ at the orbit points, truncated at absolute scale $a^N$.
+- **§5 [proved; Proposition 5.2 uses the Baker–Wüstholz theorem].**
+  - Lemma 5.1: for Diophantine $\alpha$, each single heavy point is harmless along its own record times.
+  - Proposition 5.2: for algebraic $a,b$, $\alpha$ is automatically Diophantine, each heavy point of depth $n+m$ obeys
+    $\|j\alpha-\omega_{u,v}\|\ge(Cj)^{-C(n+m+1)}$, and every finite family costs $O(\log N)$.
+  - Example 5.4: a measure with the same cusp structure as $\kappa$ makes the truncated LL\* quantity grow like $N^2$, for
+    every badly approximable $\alpha$. So LL\* cannot follow from soft properties.
+  - Lemma 5.5: LL is implied by the arithmetic statement **SNR**, a weighted lifetime count of sparse signed-digit
+    near-relations $a^jX\approx b^kY$.
+- **[numerical]** For golden-mean pairs, the closest-approach sums over all heavy points of depth $\le4$ stay flat for
+  $N\le2^{20}$.
+- **Not proved:** positivity for any explicit pair or any Diophantine class. Main gap: SNR (equivalently, the truncated
+  LL\*), i.e. control of long-lived sparse near-relations *uniformly in the number of nonzero digits*.
 
 ---
 
@@ -259,3 +269,187 @@ If $\kappa$ had a bounded density the left side would be $O(N^s)$; if $\kappa$ h
 uniformly at scales $<1/N$, it would be $O(N^{1+s-\gamma})$. The only way LL\* can fail is through orbit points that are very
 close to points where $\kappa$ has local dimension $s$: a single orbit point at distance $\delta$ from a heavy point
 $\omega_{u,v}$ of weight $c_{u,v}$ contributes $\asymp c_{u,v}\log^+\frac{1}{N\delta}$.
+
+**Remark 4.3 (exact coincidences; truncated LL\*) [proved].** If a heavy point lies exactly on the orbit,
+$j_0\alpha\equiv\omega_{u,v}$ (an exact relation $a^{j_0}((1-a)+au)=b^{k_0}((1-b)-bv)$), the integral in LL\* is $+\infty$
+for $N>j_0$ (Proposition 3.2(a)), while $\mathcal L(N)<\infty$. The proof of Lemma 4.2 gives more. Use
+$\int_u^{1/N}\rho^{-s-1}\mathbf 1\{|D|\le\rho\}d\rho\le\frac1s\max(|D|,u)^{-s}\mathbf 1\{|D|<1/N\}$ with $u=a^{N-j}/2\ge a^N/2$,
+then $\max(|D|,u)\ge\kappa_0^{-1}\max(|z|,\kappa_0a^N/2)$, and $\lambda_{jk}^{d_b}\le((1-2b)\sqrt b)^{-d_b}$ when $|z|<\frac12$
+(because $\lambda=We^{\ell_bz}$ with $W\le\frac1{1-2b}$). The result is
+$$\mathcal L(N)\le\frac{C_1'}{s}\mathbb E\Big[\max\big(\delta_{N+1}(\Omega),\tfrac{\kappa_0a^N}2\big)^{-s}
+\mathbf 1\{\delta_{N+1}(\Omega)<\tfrac{\kappa_0}N\}\Big]+\frac{C_1'}{s}\frac{4\kappa_0}{c_\alpha}\Big(\frac{2(N+1)}{c_\alpha}
+\Big)^s,\qquad C_1':=\kappa_0^s\big((1-2b)\sqrt b\big)^{-d_b}.$$
+From now on, **LL\*** means the condition with this truncation: $\liminf_N\frac1N$ of the expectation above is finite.
+Under it, an exact coincidence costs $O(N)$, the same as one long-lived relation.
+
+## 5. Arithmetic of the heavy points: what is controlled, and the exact obstruction
+
+**Lemma 5.1 (record times) [proved].** Assume $\|q\alpha\|\ge c_\tau q^{-\tau}$ for all $q\ge1$ (some $\tau\ge1$,
+$c_\tau>0$). Let $\omega\in\mathbb T$ with $\omega\not\equiv j\alpha$ for all $j\ge0$. Then
+$\delta_N(\omega)\ge\frac{c_\tau}2N^{-\tau}$ for infinitely many $N$. Here $\delta_N$ is as in Lemma 4.1 with $x_0=0$.
+
+*Proof.* $\delta_N(\omega)>0$ for every $N$, and $\delta_N(\omega)\to0$ because the forward orbit is dense. Let $N_1=0$ and
+let $N_{i+1}$ be the first $j>N_i$ with $\|j\alpha-\omega\|<\|N_i\alpha-\omega\|$; this is an infinite sequence, and
+$\delta_{N_{i+1}}(\omega)=\|N_i\alpha-\omega\|$. Both $N_i\alpha$ and $N_{i+1}\alpha$ lie within that distance of $\omega$,
+so $c_\tau(N_{i+1}-N_i)^{-\tau}\le\|(N_{i+1}-N_i)\alpha\|\le2\delta_{N_{i+1}}(\omega)$. ∎
+
+So a single heavy point off the orbit contributes $\log^+\frac{\kappa_0/N}{\delta_N}\le\log\frac{2\kappa_0}{c_\tau}+(\tau-1)
+\log N$ to LL\* along its own sequence of record times. For badly approximable $\alpha$ this is a constant. This covers,
+in liminf form, the main corner, i.e. the two-term relations counted in Proposition 6.3 of `constructor_A.md`. The record
+sequences of different heavy points are unrelated, so these bounds do not add up.
+
+**Proposition 5.2 (algebraic pairs) [proved, using the Baker–Wüstholz theorem as cited].**
+
+*Cited theorem* (A. Baker, G. Wüstholz, J. reine angew. Math. 442 (1993)). Let $\alpha_1,\dots,\alpha_r$ be positive real
+algebraic numbers in a number field of degree $D$, let $b_i\in\mathbb Z$, and let $B:=\max(|b_1|,\dots,|b_r|,e)$. If
+$\Lambda=\sum b_i\log\alpha_i\neq0$, then $\log|\Lambda|>-C(r,D)\,h'(\alpha_1)\cdots h'(\alpha_r)\log B$. Here $C(r,D)$ is
+effective, $h'(x)=\max(h(x),|\log x|/D,1/D)$, and $h$ is the absolute logarithmic height.
+
+Let $a,b$ be algebraic with $\theta\notin\mathbb Q$. With constants $C_4,C_5$ depending only on $a,b$:
+(i) $\|q\alpha\|\ge(C_4q)^{-C_5}$ for all $q\ge1$. So $\alpha$ is Diophantine and Lemma 5.1 applies with $\tau=C_5$.
+(ii) Let $u$, $v$ be signed-digit sums of lengths $n$, $m$, and let $j\ge1$ with $j\alpha\not\equiv\omega_{u,v}$. Then
+$\|j\alpha-\omega_{u,v}\|\ge(C_4(j+1))^{-C_5(n+m+1)}$.
+(iii) (Liouville) In the same situation, $\|j\alpha-\omega_{u,v}\|\ge e^{-C_5(j+n+m+1)}$.
+(iv) For every finite family $F$ of heavy points off the orbit,
+$\sum_{\omega\in F}\log^+\frac{\kappa_0/N}{\delta_N(\omega)}=O_F(\log N)$ for all $N$.
+
+*Proof.* (i) $\ell_b\|q\alpha\|=\min_p|q\log a-p\log b|$, attained at some $|p|\le q+1$. The form is nonzero because
+$a^q\neq b^p$ (as $\theta\notin\mathbb Q$). Apply the theorem with $r=2$.
+
+(ii) $\ell_b\|j\alpha-\omega_{u,v}\|=\min_k|{-j}\log a+k\log b-\log w_{u,v}|$, attained at some $|k|\le C(j+1)$. Here
+$w_{u,v}=\frac{(1-a)+au}{(1-b)-bv}>0$ lies in $\mathbb Q(a,b)$. Write $(1-a)+au=P(a)$ with $P\in\mathbb Z[x]$ of degree
+$\le n+1$ and absolute coefficient sum $\le2n+2$. Then $h((1-a)+au)\le(n+1)h(a)+\log(2n+2)$; similarly for $(1-b)-bv$; so
+$h'(w_{u,v})\le C(n+m+1)$. Apply the theorem with $r=3$.
+
+(iii) Let $V:=b^k((1-b)-bv)-a^j((1-a)+au)$ and suppose $V\neq0$. The product formula gives $\log|V|\ge-D\,h(V)$, and
+$h(V)\le C(j+k+n+m+1)$. Moreover $|\lambda_{jk}-w_{u,v}|=|V|/(a^j((1-b)-bv))\ge|V|$, and
+$|\log\lambda_{jk}-\log w_{u,v}|\ge|V|/C$ in the relevant range $\lambda_{jk},w_{u,v}\le C$.
+
+(iv) By (ii), each term is at most $\log^+\big(\kappa_0(C_4N)^{C_5(n+m+1)}/N\big)$. ∎
+
+**Remark 5.3 (why Proposition 5.2 does not give LL\*).** A heavy point of depth $(n,m)$ matters only at scales below its
+own size $r_{u,v}\asymp a^n$ (Proposition 3.2(a)). At that scale, (ii) is already weaker than $a^n$ once
+$C_5\log(C_4j)>\ell_a$, and (iii) is exponentially weak in $j$. So (ii) only excludes relations whose lifetime (the number
+of scales below their own size on which they persist) exceeds a constant times $\log j$ times their depth.
+
+These bounds also do not sum over heavy points. There are $\asymp\binom nt2^t$ heavy points of depth $\le n$ with $t$
+nonzero digits, each with normalised cusp weight $\asymp2^{-t}$, where normalised weight means
+$\kappa(B(\omega_{u,v},r))/r^s$ for $r\le r_{u,v}$; compare $p_up_va^{-ns}=2^{-\#u-\#v}$ in (5.1) below. Subspace-theorem
+bounds for sums of $t$ $S$-units give, for fixed $t$, relative precision at least $H^{-\epsilon}$ outside finitely many
+ineffective exceptions. Here $\log H\asymp j$, so this is again only exponential-in-$j$ precision [not used; stated as
+orientation].
+
+**Example 5.4 (LL\* is not a soft property) [proved].** Let $\alpha$ be irrational with $c_\alpha>0$ (e.g. the golden mean),
+and let $0<s<1$, $0<a<\frac12$, $\kappa_0\ge1$. For $i\ge1$ let $\tau_i$ be the probability measure with density
+proportional to $\|y-i\alpha\|^{s-1}$ on $B(i\alpha,a^i)$; then $\tau_i(B(i\alpha,r))=(r/a^i)^s$ for $r\le a^i$. Put
+$\kappa^\sharp:=\sum_{i\ge1}a^{is}\tau_i$, a finite measure. Then:
+
+(a) $\kappa^\sharp(B(i\alpha,r))\ge r^s$ for $r\le a^i$. So $\kappa^\sharp$ has an $s$-cusp of normalised weight $\ge1$ at
+every orbit point, at all scales below its size. This is the same cusp structure as $\kappa$ (Proposition 3.2(a); for
+$\kappa$ the weights are $2^{-\#u-\#v}$, up to constants). Also $\kappa^\sharp(B(y,r))\le(C+C'\log^*\frac1r)r^s$, which is
+$s$-Frostman up to $\log^*$ as for $\kappa$. Proof: cusps with $a^i<r$ contribute $\le Cr^s$, by separation of the orbit
+points; cusps with $a^i\ge r$ meeting $B(y,r)$ satisfy $\|y-i\alpha\|<2a^i$, and two of them, $i<i'$, force
+$c_\alpha/(i'-i)<4a^i$, which is a tower recursion as in §6 of `constructor_A.md`.
+
+(b) The truncated LL\* quantity for $\kappa^\sharp$ grows at least like $N^2$:
+$\int_{\{\delta_N<\kappa_0/N\}}\max(\delta_N,\frac{\kappa_0a^N}2)^{-s}d\kappa^\sharp\ge\frac s{10}\ell_aN^2$ for large $N$.
+Proof: for $i<N$ and $y\in B(i\alpha,\rho_i)$, $\rho_i:=\min(a^i,\kappa_0/N)$, we have $\delta_N(y)\le\|y-i\alpha\|<\kappa_0/N$.
+Hence, with $u:=\kappa_0a^N/2$, the integral is at least $\sum_{i<N}a^{is}\int_{u\le\|y-i\alpha\|\le\rho_i}
+\|y-i\alpha\|^{-s}d\tau_i=s\sum_{i<N}\log^+\frac{\rho_i}u$. For $1\le i\le N/2$ and $N$ large, $\rho_i\ge a^{N/2}$, so each
+term is $\ge\frac N2\ell_a-\log\kappa_0\ge\frac N4\ell_a$.
+
+So no argument that uses only the local and Frostman structure of $\kappa$ together with Diophantine properties of $\alpha$
+can prove LL\*. Where the heavy points sit relative to the orbit $\{j\alpha\}$ has to enter. For the true $\kappa$ that is
+the question of how many sparse signed-digit relations between powers of $a$ and of $b$ there are, and how long they live.
+The next lemma states this in exactly that form.
+
+**Lemma 5.5 (LL in terms of sparse near-relations) [proved].** For a signed-digit string $u=(\epsilon_0,\dots,
+\epsilon_{n-1})$ let $X_n(u):=(1-a)+a(1-a)\sum_{i<n}\epsilon_ia^i$ and $\#u:=\#\{i:\epsilon_i\ne0\}$. Define $Y_{n'}(v)$
+likewise with $b$, $-$ in place of $+$, and $n':=\lceil n\alpha\rceil$ (so that $b^{n'}\le a^n$). Put
+$$\mathcal R_j(n):=\sum_{k\ge0}\lambda_{jk}^{d_b}\sum_{u,v}2^{-\#u-\#v}\,\mathbf 1\big\{|a^jX_n(u)-b^kY_{n'}(v)|\le
+(2+\lambda_{jk})a^{j+n}\big\}\qquad(5.1)$$
+(the sum runs over all $u$ of length $n$ and $v$ of length $n'$). Then, with $n_N:=\lceil\log_{1/a}N\rceil-1$,
+$$\mathcal L(N)\ \le\ \ell_a a^{-s}\sum_{j\le N}\ \sum_{n=n_N}^{N-j}\mathcal R_j(n).$$
+
+*Proof.* $|\tilde X-X_n|\le a^{n+1}$ and $|\tilde Y-Y_{n'}|\le b^{n'+1}\le a^n$. So for $\rho\le a^n$,
+$|\tilde X-\lambda\tilde Y|\le\rho$ implies $|X_n-\lambda Y_{n'}|\le(2+\lambda)a^n$, and multiplying by $a^j$ gives the event
+in (5.1). The digit prefix $(u,v)$ has probability $p_up_v=2^{-n-n'}2^{-\#u-\#v}\le a^{ns}2^{-\#u-\#v}$, using
+$2^{-n}=a^{nd_a}$ and $2^{-n'}\le2^{-n\alpha}=a^{nd_b}$. Hence for $\rho\in[a^{n+1},a^n]$,
+$g(\lambda_{jk},\rho)\le a^{-(n+1)s}\,a^{ns}\sum_{u,v}2^{-\#u-\#v}\mathbf 1\{\cdot\}$, and
+$\int_{a^{n+1}}^{a^n}\frac{d\rho}\rho=\ell_a$. Finally, the range $[a^{N-j}/2,1/N]$ is covered by $n_N\le n\le N-j$,
+because $a<\frac12$. ∎
+
+**Missing Lemma SNR (sparse near-relations).** For the given pair,
+$$\liminf_{N\to\infty}\frac1N\sum_{j\le N}\ \sum_{n=\lceil\log_{1/a}N\rceil-1}^{N-j}\mathcal R_j(n)\ <\ \infty .$$
+[proved] SNR $\Rightarrow$ LL $\Rightarrow$ ML $\Rightarrow P^s(C_a+C_b)>0$ when $\alpha$ is badly approximable (Lemma 5.5,
+Proposition B4, Lemma 4.1 of `constructor_A.md`).
+
+In words: weight each signed-digit near-relation $a^jX\approx b^kY$ with $j\le N$ by $2^{-(\text{number of nonzero
+digits})}$, and count each scale on which it persists between relative precision $1/N$ and absolute precision $a^N$. The
+total must be $O(N)$ along a subsequence. Heuristically, averaging over a dilation $\lambda$ gives
+$\asymp a^{n(1-s)}$ per $(j,n)$, so the averaged sum is $O(N^s)$; the rigorous form of this average is Corollary B1'. SNR says that the
+multiplicative lattice $\{b^k/a^j\}$ is not atypically rich in sparse near-relations.
+
+*Evidence for SNR.*
+- (1) [proved] It holds for a.e. dilation (Corollary B1').
+- (2) [proved] Every single heavy point is harmless along its own record times if $\alpha$ is Diophantine (Lemma 5.1).
+  Every finite family is harmless at all $N$, with cost $O(\log N)$, if $a,b$ are algebraic (Proposition 5.2).
+- (3) [numerical] `code_B/heavy_approach.py`, golden-mean $\alpha$. Take $b=0.05$ ($a\approx0.1570$, $s\approx0.606$) and
+  $b=0.12$ ($a\approx0.2697$, $s\approx0.856$), with $N=2^4,\dots,2^{20}$. The weighted closest-approach sum
+  $\sum_\omega2^{-\#u-\#v}\log^+\frac{\kappa_0/N}{\delta_N(\omega)}$ over all heavy points of depth $\le d$ is flat in $N$:
+  $\approx29$–$40$ for $d=2$ (81 points), $\approx124$–$145$ for $d=3$ (729 points; $\approx156$–$168$ for $b=0.12$), and
+  $\approx503$–$558$ for $d=4$ (6561 points). The largest single term is $\le11.2$. So there is no anomalously close
+  approach up to $N\approx10^6$. The outputs are `code_B/out_*.txt`.
+- (4) [numerical] The numerics of `constructor_A.md` §7 show $E$ bounded for sample pairs.
+
+*Evidence against / difficulty.*
+- (1) Example 5.4: SNR cannot come from soft properties.
+- (2) Proposition 6.4 of `constructor_A.md`: for very Liouville $\theta$, two-term relations alone break uniform bounds. So
+  SNR needs arithmetic of $\alpha$ beyond irrationality, and may fail for Liouville-type pairs.
+- (3) Remark 5.3: the transcendence tools we know control relations of bounded depth or sparsity only. A bound uniform in
+  the number of nonzero digits is exactly what is missing.
+- (4) The numerics test only bounded depth. SNR concerns depths up to $N-j$, which numerics cannot reach.
+
+## 6. Failed routes [failed]
+
+- **Koksma–Hlawka / Denjoy–Koksma.** $\phi$ is $+\infty$ on a dense set (Proposition 3.2), so $V(\phi)=\infty$. The
+  truncations at scale $\epsilon$ have variation at least $\epsilon^{-s}$ times the number of heavy points visible at that
+  scale. Below $\epsilon=1/N$ this already exceeds $N$; above it, Theorem B3 is better.
+- **Fourier / Erdős–Turán.** Bounding $\sum_j\phi(j\alpha)$ through $\hat\phi(m)\asymp|m|^{s-1}\hat\kappa(m)$ needs
+  frequencies up to the fine scale, and estimating those Fourier sums is the same as counting near-relations (5.1). No
+  gain.
+- **Frostman bounds for $\kappa$ alone.** An $s$-Frostman bound gives $O(N)$ per orbit point, hence only $O(N^2)$.
+  Example 5.4 shows that $N^2$ is attained by a measure with the same cusp structure.
+- **NPS cocycle with Furman's theorem.** Gives only $\log E=o(\log1/r)$ (NOTE F2; `constructor_A.md` R4).
+- **"$\alpha$ fixed, a.e. $b$".** Along $a=b^\alpha$ the orbit $\{j\alpha-k\}$ does not move. The $b$-derivative of
+  $\log(b^k/a^j)$ minus $\log w_{u,v}$ is $O(1)$ on relevant pairs (where $j\alpha-k=O(1)$), so there is no transversality
+  to exploit. It would not give explicit pairs anyway.
+- **Changing the measure** (weights $f\nu$, or digit-restricted subsets of the same dimension). The heavy points come from
+  near-relations of the full digit system and survive. Restricting digits changes $s$.
+- **Baire category / full-measure statements.** Neither a category statement nor a full-measure statement (Theorem A of
+  `constructor_A.md`, Corollary B1') decides a specific pair.
+
+## 7. Status
+
+| Claim | Tag |
+|---|---|
+| Lemma 1.1, Lemma 2.1, exact $\int_0^1\phi$ | [proved] |
+| Theorem B1: energy $\le C\log\frac1\delta+$ Birkhoff sum of $\phi$ (all pairs, all $\lambda$) | [proved] |
+| Corollary B1': ML-E for a.e. $\lambda$ with a uniform constant (irrational $\theta$) | [proved] |
+| Prop. 3.1 ($\phi\asymp U_s\kappa$), Prop. 3.2 (heavy points; $\phi$ not Riemann integrable) | [proved] |
+| Lemma 4.1, Theorem B3 (coarse scales $O(N)$ for badly approximable $\alpha$, any start) | [proved] |
+| Prop. B4 (ML-E $\iff$ LL), Lemma 4.2 and Remark 4.3 (LL\* $\Rightarrow$ LL) | [proved] |
+| Lemma 5.1 (record times), Lemma 5.5 (SNR $\Rightarrow$ LL), Example 5.4 | [proved] |
+| Prop. 5.2 (algebraic pairs: Diophantine $\alpha$, single heavy points $O(\log N)$) | [proved, using Baker–Wüstholz] |
+| Boundedness of bounded-depth closest-approach sums, golden pairs, $N\le2^{20}$ | [numerical] |
+| $P^s(C_a+C_b)>0$ for an explicit irrational pair or a Diophantine class | not proved |
+
+**Strongest proved statement.** Let $\alpha=\log a/\log b$ be badly approximable and $s<1$. Then $P^s(C_a+C_b)>0$ provided
+LL holds, i.e. the long-lived part $\mathcal L(N)$ of the energy (scales finer than relative precision $1/N$) is $O(N)$
+along a subsequence. Conversely, failure of ML-E is equivalent to $\mathcal L(N)/N\to\infty$, with explicit constants
+(Proposition B4). All coarse-scale contributions are bounded uniformly in the dilation (Theorem B3). Every single heavy
+point and every finite family of them is harmless (Lemma 5.1; Proposition 5.2 for algebraic pairs).
+
+**Smallest missing lemma.** SNR (§5): the $2^{-\#\text{digits}}$-weighted lifetime count of sparse near-relations
+$a^jX\approx b^kY$, $j\le N$, below relative precision $1/N$, is $O(N)$ for infinitely many $N$. Equivalently, up to
+constants, the truncated LL\*.

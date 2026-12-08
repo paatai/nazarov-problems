@@ -53,3 +53,13 @@ Numerics: the E1 decomposition matches exact enumeration of digit-truncated vari
 **Coordinator: §6 (Lemma 6.1, Lemma 6.2, Propositions 6.3, 6.4) VERIFIED (hostile audit + blind E, level 2).** Paper: keep the fixed-pair section (with the λ ≥ 0
 fix; the better constants may be used with their proofs).
 
+## Constructor B (bc-d994035a…, `constructor_B.md`), finished 2026-12-08 06:18 PT — recorded by the coordinator (not audited)
+No positivity for an explicit pair or a Diophantine class. Claimed (unaudited): (i) for every pair and dilation λ, the δ-truncated s-energy is O(log 1/δ) plus
+an orbit average of one fixed function, infinite on a dense set (so equidistribution alone cannot reach λ = 1; gives the log-energy bound for a.e. λ);
+(ii) for badly approximable α all coarse scales are controlled at every starting point, reducing the log-energy bound to one condition on long-lived
+near-coincidences of the two Cantor scalings (missing lemma SNR: weighted lifetimes of sparse near-relations a^jX ≈ b^kY, j ≤ N, total O(N) infinitely often;
+SNR ⇒ P^s > 0 for badly approximable α); (iii) single sparse digit relations are harmless for Diophantine α, and for algebraic a, b any finite family costs
+O(log N) (Baker–Wüstholz); (iv) a model measure with the same local structure violates the condition (growth N²), so no soft argument works. Numerics:
+golden-mean pairs flat up to N = 2^{20}. Decision: not audited (no change of status; the paper uses the verified material only); the file stays as the
+attack record for the fixed-pair problem.
+

@@ -1,0 +1,152 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Packing measure of sums of Cantor sets: almost every pair, and the critical line},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{problem}{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innerprop}{Proposition}
+\newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\Leb}{\mathcal{L}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\dimH}{\dim_{\mathrm{H}}}
+\newcommand{\udimB}{\overline{\dim}_{\mathrm{B}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf{1}}
+\raggedbottom
+
+% With \fixedpairfalse, Section 6 and every passage that refers to it are omitted.
+\newif\iffixedpair
+\fixedpairtrue
+
+\begin{document}
+
+\title[Packing measure of sums of Cantor sets]{Packing measure of sums of Cantor sets: almost every pair, and the critical line}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 28A78; Secondary 28A80, 11K60}
+\keywords{Central Cantor sets, arithmetic sums, packing measure, correlation integral, transversality, Liouville numbers}
+
+\begin{abstract}
+For $0<a<\frac12$ let $C_a$ be the central Cantor set of ratio $a$ and $d_a=\log2/\log(1/a)$ its dimension. Nazarov, Peres and Shmerkin asked whether $C_a+C_b$ has positive $(d_a+d_b)$-dimensional packing measure when $\log b/\log a$ is irrational, and remarked that this measure is finite. We show that the answer is positive for almost every pair below the critical line: for every $a$ and Lebesgue-almost every $b$ with $d_a+d_b<1$, and hence for almost every pair $(a,b)$ with $d_a+d_b<1$, the packing measure $\cP^{d_a+d_b}(C_a+C_b)$ is positive. The proof is a routine combination of the transversality method of Peres and Solomyak, applied to the family of subsets $C_a+b^mC_b$ of $C_a+C_b$ with $b$ as the parameter, and the packing-measure argument of Peres, Simon and Solomyak. On the critical line $d_a+d_b=1$ the answer is negative for every pair: a theorem of Ero\v{g}lu gives $\cH^1(C_a+C_b)=0$, and $\cP^1$ is bounded by Lebesgue measure on compact sets. We also record that $\cP^{d_a+d_b}(C_a+C_b)\le4^{1+d_a+d_b}$ for every pair, and that the packing measure vanishes when $\log b/\log a$ is rational and $d_a+d_b<1$, by results of Peres and Shmerkin and of Falconer.
+\iffixedpair
+For a fixed pair we write the normalized correlation integral of $\mu_a*\mu_b$ exactly as a weighted sum along an orbit of the rotation by $\log a/\log b$, and we show that it is unbounded along the scales $a^n$ when $\log a/\log b$ is an irrational number with very good rational approximations; for such pairs any proof of positivity has to work with lower limits.
+\fi
+Our answer is partial: for a fixed pair with $d_a+d_b<1$ and $\log b/\log a$ irrational, in particular for every explicit pair, we do not know whether $\cP^{d_a+d_b}(C_a+C_b)$ is positive.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+For $0<a<\frac12$ let
+\[
+C_a=\Bigl\{(1-a)\sum_{j=0}^{\infty}\omega_ja^j:\ \omega_j\in\{0,1\}\text{ for all }j\Bigr\}
+\]
+be the central Cantor set of ratio $a$, obtained from $[0,1]$ by removing the central open interval of length $1-2a$ and continuing inductively in each remaining interval. Its natural probability measure $\mu_a$ is the distribution of $(1-a)\sum_j\omega_ja^j$ when the $\omega_j$ are independent and take the values $0$ and $1$ with probability $\frac12$; it gives mass $2^{-n}$ to each of the $2^n$ intervals of length $a^n$ of the construction. Let $d_a=\log2/\log(1/a)=\dimH C_a$. In the last section of their paper on convolutions of Cantor measures, Nazarov, Peres and Shmerkin \cite{NPS} write (\S5 ``Remarks and open questions'', paragraph ``Natural measures on $C_a+C_b$''; p.~19 of arXiv:0905.3850v1, lines 1110--1118 of the \TeX\ source of that version):
+\begin{quote}
+\textbf{Natural measures on $C_a + C_b$}. Besides $\mu_a * \mu_b$, other possible natural measures on $C_a+C_b$ are the restrictions of Hausdorff and packing measures in the appropriate dimension. However, Ero\v{g}lu \cite{Er} proved that
+\[
+\cH^{d_a+d_b}(C_a+C_b) = 0,
+\]
+for all $a,b$ such that $d_a+d_b\le 1$. We do not know whether $C_a+C_b$ has positive $d_a+d_b$-dimensional packing measure when $\log b/\log a$ is irrational (it is easy to see that it is finite).
+\end{quote}
+Here $C_a$, $\mu_a$ and $d_a$ are those of \cite[\S1]{NPS}, and the citation label has been adapted to our bibliography.
+
+\subsection{Precise form}
+Throughout, $0<a,b<\frac12$,
+\[
+s=d_a+d_b\qquad\text{and}\qquad\theta=\frac{\log b}{\log a},
+\]
+and $\cP^s$ is the $s$-dimensional packing measure on $\R$ (\S\ref{subsec:packing}); whether $\cP^s(F)$ is zero, positive or finite does not depend on the normalization. The finiteness mentioned in the quotation holds for every pair: $\cP^s(C_a+C_b)\le4^{1+s}$ (Proposition~\ref{prop:finite}). Positivity depends on the range of $s$.
+\begin{itemize}
+\item If $s>1$, then $\cP^s$ vanishes on every subset of $\R$. So the question concerns the range $d_a+d_b\le1$ printed in the preceding sentence of the quotation.
+\item If $s=1$, the answer is negative for every pair (Proposition~\ref{prop:B} below).
+\item If $s<1$ and $\theta$ is rational, then $\cP^s(C_a+C_b)=0$ (Proposition~\ref{prop:rational}). So the irrationality of $\theta$ cannot be dropped.
+\end{itemize}
+What remains is the following.
+
+\smallskip\noindent\textbf{Question.} Let $0<a,b<\frac12$ with $d_a+d_b<1$ and $\log b/\log a\notin\Q$. Is $\cP^{d_a+d_b}(C_a+C_b)>0$?
+
+\smallskip
+As printed, the question asks this for every such pair. We answer it for almost every pair.
+
+\subsection{Results}
+For $0<a<\frac12$ let $b^*(a)=2^{-1/(1-d_a)}$, so that $d_a+d_b<1$ if and only if $0<b<b^*(a)$.
+
+\begin{thmL}{A}\label{thm:A}
+\begin{enumerate}
+\item[(i)] For every $a\in(0,\frac12)$ and Lebesgue-almost every $b\in(0,b^*(a))$,
+\[
+\cP^{d_a+d_b}(C_a+C_b)>0.
+\]
+\item[(ii)] The set of pairs $(a,b)\in(0,\frac12)^2$ with $d_a+d_b<1$ and $\cP^{d_a+d_b}(C_a+C_b)=0$ is contained in a Borel set of planar Lebesgue measure zero.
+\end{enumerate}
+\end{thmL}
+
+Theorem~\ref{thm:A} does not involve $\theta$. The exceptional set in (i) contains the countable set of $b$ for which $\theta$ is rational (Proposition~\ref{prop:rational}); we do not know whether it contains any other point. Theorem~\ref{thm:A} is deduced from a quantitative estimate, Theorem~\ref{thm:quant}: if $I$ is a compact interval in $(0,b^*(a))$ and $m\ge4/(1-2\max I)$ is an integer, then the normalized correlation integrals $r^{-d_a-d_b}\int\nu(B(x,r))\dd\nu(x)$ of the natural measures $\nu$ of the subsets $C_a+b^mC_b$ of $C_a+C_b$ have averages over $b\in I$ that are bounded uniformly in $r$. A density criterion (Lemma~\ref{lem:criterion}) converts such bounds into positivity of packing measure.
+
+\begin{propL}{B}\label{prop:B}
+If $0<a,b<\frac12$ and $d_a+d_b=1$, then $\cP^1(C_a+C_b)=0$.
+\end{propL}
+
+There is no condition on $\theta$ in Proposition~\ref{prop:B}. So on the line $d_a+d_b=1$, the endpoint of the range printed in the quotation, the answer is negative, whether $\theta$ is rational or not. Proposition~\ref{prop:B} is an immediate consequence of the theorem of Ero\v{g}lu quoted above \cite[Theorem~2.13]{Er} and of the bound of $\cP^1$ by Lebesgue measure on compact sets; we did not find it stated in the literature.
+
+\iffixedpair
+\subsection{A fixed pair}
+For a fixed pair with $s<1$ and $\theta\notin\Q$ we do not answer the question; Section~\ref{sec:fixed} contains an exact formula and an obstruction. Let $\nu=\mu_a*\mu_b$ and $\cE(r)=r^{-s}\int\nu(B(x,r))\dd\nu(x)$. Lemma~\ref{lem:exact} writes $\cE(r)$ as a bounded term plus a weighted sum, over $j,k\ge0$, of normalized cross-correlations $g(\lambda_{jk},r/a^j)$ of projections of two pieces of $C_a\times C_b$ along lines of slope determined by $\lambda_{jk}=b^k/a^j$. With $\alpha=\log a/\log b$, the numbers $\log\lambda_{jk}/\log(1/b)=j\alpha-k$ run along an orbit of the rotation by $\alpha$ on the circle $\R/\Z$. The function $g(\lambda,\cdot)$ has a spike of height at least $\frac1{36}$ when $\lambda$ is very close to $\lambda_*=(1-a)/(1-b)$ (Lemma~\ref{lem:spike}), so $\cE(a^n)$ is bounded below by the number of visits of the orbit to shrinking targets around $\log\lambda_*/\log(1/b)$ (Proposition~\ref{prop:visits}). If $\alpha$ is irrational and has very good rational approximations, then $\sup_n\cE(a^n)=\infty$ (Proposition~\ref{prop:liouville}). For such pairs $\int\nu(B(x,r))\dd\nu(x)$ is not bounded by a constant times $r^s$, and a proof of positivity has to use lower limits, as Lemma~\ref{lem:criterion} does. In \S\ref{subsec:reduction} we reduce the question for a fixed pair to a bound on lower limits of sums along the orbit; we do not know whether that bound holds for any irrational $\alpha$.
+\fi
+
+\subsection{Relation to earlier work}
+For irrational $\theta$, Peres and Shmerkin \cite{PS} proved that $\dimH(C_a+\lambda C_b)=\min(d_a+d_b,1)$ for every $\lambda\ne0$ (see \cite[p.~2]{NPS}), and Nazarov, Peres and Shmerkin \cite[Theorem~1.1]{NPS} proved that the correlation dimension of $\mu_a*(\mu_b\circ S_\lambda^{-1})$, where $S_\lambda(y)=\lambda y$, equals $\min(d_a+d_b,1)$ for every $\lambda\ne0$. For rational $\theta$ and $d_a+d_b\le1$ there is a dimension drop, $\dimH(C_a+C_b)<d_a+d_b$ \cite[p.~5]{NPS}, proved in \cite{PS}. Ero\v{g}lu \cite[Theorem~2.13]{Er} proved that the sum of two homogeneous Cantor sets with convex hull $[0,1]$ and orientation-preserving maps has zero Hausdorff measure in the sum of the similarity dimensions; this includes $\cH^{d_a+d_b}(C_a+C_b)=0$ for all pairs.
+
+Peres, Simon and Solomyak \cite{PSS} proved that the orthogonal projection of a Borel set $F\subset\R^2$ with $\cH^t(F)>0$, $0<t<1$, to almost every line has positive $t$-dimensional packing measure (see \cite[\S2]{Ma04}), and that almost every set in certain natural families of self-similar sets has positive and finite packing measure in its dimension (see \cite[\S1]{Or}). Applied to $F=C_a\times C_b$, the projection theorem gives $\cP^s(C_a+\lambda C_b)>0$ for almost every $\lambda>0$ and every pair (Remark~\ref{rem:lambda}); the question concerns the single value $\lambda=1$. In Theorem~\ref{thm:A} the parameter is the contraction ratio $b$ instead. As far as we can tell, Theorem~\ref{thm:A} is new: we found no earlier statement on the packing measure of $C_a+C_b$ for almost every pair. Its proof, however, is a routine combination of the transversality method of Peres and Solomyak \cite{PSo} and the packing-measure argument of Peres, Simon and Solomyak \cite{PSS}. The subset $C_a+b^mC_b$ is the device of \cite[\S2]{PSo}, where the natural measure is restricted to a deep cylinder to make a family transversal for all pairs of digit sequences; here the cylinder is the one of the word $0^m$ in $C_b$. The one step that we did not find in those papers is the treatment of the exponent $s(b)=d_a+d_b$, which varies with the parameter (Lemmas~\ref{lem:count} and~\ref{lem:avg}). Propositions~\ref{prop:finite}, \ref{prop:B} and~\ref{prop:rational} and Lemmas~\ref{lem:criterion} and~\ref{lem:tight} are standard, or immediate consequences of the cited results.
+
+Orponen \cite{Or} constructed a self-similar set $K\subset\R$, generated by the maps $x/4$, $(x+1)/4$ and $(x+u)/4$ with $u=\sum_{j\ge1}4^{-\lambda_j}$ and $\lambda_j\in\{3^{3^j},3^{3^j}+1\}$, such that $\dimH K=\log3/\log4=:t$ (by a theorem of Hochman) and $\cP^t(K)=0$; he proves that the lower $t$-density of the natural measure is infinite almost everywhere, because of near-coincidences of cylinders forced by the very fast approximation of $u$ by rationals with denominators $4^{\lambda_j}$. This answered negatively a question of Peres and Solomyak, whether every self-similar set of Hausdorff dimension $t\in(0,1)$ has positive $t$-dimensional packing measure. It shows that, for sets with overlaps, Liouville-type phenomena can destroy positivity of packing measure.
+\iffixedpair
+Proposition~\ref{prop:liouville} is an analogue of the mechanism of \cite{Or} for $C_a+C_b$, but a weaker one: it shows that the correlation integral is not $O(r^s)$, not that the lower densities are infinite. The results of Section~\ref{sec:fixed} are new as far as we can tell, and elementary.
+\fi
+
+\subsection{Scope}
+Our answer is partial. The question is answered positively for almost every pair with $d_a+d_b<1$ (Theorem~\ref{thm:A}), and negatively for every pair on the critical line $d_a+d_b=1$ (Proposition~\ref{prop:B}); for rational $\theta$ and $d_a+d_b<1$ the packing measure vanishes (Proposition~\ref{prop:rational}), a statement that rests on results of \cite{PS} and \cite{Fa}. For a fixed pair $(a,b)$ with $d_a+d_b<1$ and $\theta$ irrational, in particular for every explicit pair, we do not know whether $\cP^{d_a+d_b}(C_a+C_b)>0$.
+\iffixedpair
+Section~\ref{sec:fixed} reduces this to a problem on sums along an orbit of a rotation and shows that bounds that are uniform in the scale fail for some irrational $\theta$, but it does not decide the question for any irrational $\theta$.
+\fi
+The numerical experiments of Appendix~\ref{app:numerics} are evidence only; no statement of this paper depends on them.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects notation, the definition of packing measure and two covering lemmas. Section~\ref{sec:standard} proves the finiteness, Proposition~\ref{prop:B} and the rational case. Section~\ref{sec:criterion} gives the density criterion and a bound for the correlation integrals of nearby measures. Section~\ref{sec:ae} proves Theorem~\ref{thm:quant} and Theorem~\ref{thm:A}.
+\iffixedpair
+Section~\ref{sec:fixed} treats a fixed pair.
+\fi
+Section~\ref{sec:open} lists open questions, and Appendix~\ref{app:numerics} describes the numerical experiments.
+

@@ -316,7 +316,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile (05:48 PT): no fatal error; Theorem A, Cor. A valid (new AFAWCT, routine: Peres–Solomyak 1998 + Peres–Simon–Solomyak 2000; cite also
   Orponen 2013); fixes in Props 6.3, 6.4. Blind (05:50 PT): V1–V4 VALID (finiteness ≤ 4^{1+s}; ν ≠ 0 in 4.1; measurability fix in Cor. A),
   V5 (Prop. 6.4) INCONCLUSIVE → level-2 check of §6. **VERIFIED → N191 PARTIAL** (Theorem A; critical line negative). Blind E (06:06 PT, level 2): §6
-  (6.1–6.4) VALID → verified. Paper writer (bc-b68b0dce…) running; constructor B (bc-d994035a…) running.
+  (6.1–6.4) VALID → verified. Paper writer (bc-b68b0dce…) running. Constructor B (06:18 PT; unaudited, not used): fixed pair not solved;
+  reduction to a sparse-near-relation lemma (SNR) for badly approximable α; no soft argument (model counterexample).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

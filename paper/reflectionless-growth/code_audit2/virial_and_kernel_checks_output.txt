@@ -1,0 +1,9 @@
+(1) pairing from definition (1.1), two cut-offs psi, versus -E/2 - N (relative max error):
+    d=3 s=1.0: 9.87e-17   (N is not symmetric for a non-reflectionless measure: 1.49e-01)
+    d=3 s=1.5: 9.40e-17   (N is not symmetric for a non-reflectionless measure: 2.99e-01)
+    d=4 s=2.0: 5.97e-17   (N is not symmetric for a non-reflectionless measure: 1.74e-01)
+    d=5 s=2.7: 2.05e-17   (N is not symmetric for a non-reflectionless measure: 3.59e-01)
+    d=7 s=4.2: 8.50e-17   (N is not symmetric for a non-reflectionless measure: 4.76e-01)
+(2) max |D2K[h,h]|/(s(s+1)|w|^(-s-2)) over random samples = 0.999973 (<= 1); min slack in (K3) = -3.77e-15 (>= 0 up to rounding)
+(3) Theorem C on random far fields: min tr(AP)/((k-s-1)(2/3)^(s+1) I) = 2.242 (>= 1); max |q|/bound = 0.050 (<= 1); max |G|/bound = 0.200 (<= 1); tr(YAM) vs tr(AP) rel. err 1.3e-12
+(4) largest ratio |psi(x)-psi(y)| ||x-m|^2-|y-m|^2| / |x-y|^2 found: 7.455 (<= 9)
