@@ -361,7 +361,12 @@ Crossref (DOI, title, authors, volume, issue, pages, year).
   `REVISIONS.md`. Neither auditor has confirmed it yet.
 
 ## Status
-**Status: awaiting confirmation of revision 1 by both paper auditors** (revision 1: `main.tex` md5
+**FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on `main.tex` md5 798c03a4…, `main.pdf` md5 8d8248f7…,
+15 pp.: audit 1 — both fixes applied, the new passages accurate, md5 reproduced; audit 2 — its three §1.5 fixes character for character, [So23] matches
+Crossref, clean build). Credit as recorded in `targets/packing-cantor-sums/AUDIT.md`: Theorem A new as far as we can tell but routine (Peres–Solomyak 1998 +
+Peres–Simon–Solomyak 2000); N191 PARTIAL; the fixed irrational pair open. Marked final 2026-12-08 08:00 PT.
+
+(History) **Status: awaiting confirmation of revision 1 by both paper auditors** (revision 1: `main.tex` md5
 798c03a416d40d40a05c5cda0304e672, `main.pdf` md5 8d8248f7ee2871610428f4fa04581902, 15 pp.).
 - History: revision 0 (`main.tex` md5 28eb6ace73920c8d8b934be1f24f0318, `main.pdf` md5 6a02727ace0f07527c1ceabfdb3d13c8,
   14 pp.) went to two independent paper audits, and both returned PASS WITH FIXES (see Audit record).

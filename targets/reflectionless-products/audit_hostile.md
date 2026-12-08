@@ -271,9 +271,21 @@ continuous there) is correctly hedged.
 ### Proposition 6.2 (mixed slab + hyperplane examples) — NUMERICAL ONLY (not audited as a theorem)
 The existence of exact solutions is not proved, and the tag [numerical] is correct. The "proved implication" (if $F\equiv0$
 on the slabs then the measure is reflectionless) is VALID: (H1) holds (bounded density, atoms at positive distance), $F$
-vanishes at the atoms by the symmetry about $\frac12$ (self-term excluded), and Lemma 2.2 applies. The statement (P) for
-$j\ge1$ is conditional or numerical. Nothing in the overall verdict depends on Prop. 6.2. Consistency check: at a slab
-face $W(l+)=c$ and at the atom $W(\frac12-)=-\infty$, as Lemma 6.1 requires.
+vanishes at the atoms by the symmetry about $\frac12$ (self-term excluded), and Lemma 2.2 applies. Nothing in the overall
+verdict depends on Prop. 6.2. Consistency check: at the atom $W(\frac12-)=-\infty$, and at the slab face $W(l+)=c$ if
+the field is continuous there, as Lemma 6.1 requires.
+
+**(P) is in the literature (upgrade, F7).** The constructor's statement (P) ("for $j\ge0$,
+$\int_{-1}^1k(x-v)(1-v^2)^{\beta/2}v^{2j}dv$ is an odd polynomial of degree $2j+1$ on $(-1,1)$"; flagged "[literature] still to
+be checked") follows from Dyda 2012. In Theorem 1 and the paragraph after it (p. 537), Dyda states that for $d=1$ and any
+polynomial $P$ of degree $n$, $(-\Delta)^{\alpha/2}(P(x)(1-x^2)_+^{\alpha/2})$ is a polynomial of degree $n$ on $(-1,1)$. Proof of (P): the
+integration by parts in Lemma 6.4 applies verbatim to $\rho_j=(1-v^2)_+^{\beta/2}v^{2j}$ ($\rho_j$ is continuous with
+$\rho_j'\in L^1$). It gives $F_j'=\beta\int(\rho_j(y)-\rho_j(v))|y-v|^{-1-\beta}dv=(\beta/C_{1,\beta/2})(-\Delta)^{\beta/2}\rho_j$, an even
+polynomial on $(-1,1)$, and $F_j$ is odd. The degree is exact: $v^{2j}=(1-(1-v^2))^j$, and the top term $(-1)^j(1-v^2)^{j+\beta/2}$
+maps to a terminating ${}_2F_1$ of exact degree $j$ in $y^2$. The prefactor $B(-\frac\beta2,j+1+\frac\beta2)$ is finite and nonzero.
+Numerically (`code_hostile/check_P.py`, 30 digits): for $\beta=0.3,0.7$ and $j=0,\dots,3$, $F_j$ coincides with an odd polynomial of
+degree $2j+1$ to $\le1.2\cdot10^{-30}$ at off-node points, with nonzero leading coefficient ($j=0$ reproduces $C_{0.3}=2.075986$).
+The small-$l$ programme for Prop. 6.2 therefore needs only the perturbation (Neumann-series) estimate.
 
 ### Lemma 6.4 (Getoor's formula) — VALID WITH FIXES (citation precision, F5)
 * Proof: $F(x)-F(0)=\int_0^xG$ is fine. Fubini holds since $\int_0^x|k|*|\rho'|<\infty$ for $|x|<1$; note that $|k|*|\rho'|=\infty$ at
@@ -288,15 +300,18 @@ face $W(l+)=c$ and at the atom $W(\frac12-)=-\infty$, as Lemma 6.1 requires.
   $\int(\rho(y)-\rho(v))|y-v|^{-1-\beta}dv=\pi/\sin(\pi\beta/2)$ holds at $y=0.3,-0.7$ to $3\cdot10^{-17}$ ($\beta=0.5$), $10^{-9}$ ($\beta=0.8$)
   and $1.4\cdot10^{-6}$ ($\beta=0.2$), and to $10^{-4}$–$10^{-3}$ for $\beta\ge0.95$. These errors are quadrature-limited, because
   the second-difference integrand is singular at $v=\pm1$; the direct check of $F$ is the sharp one.
-* Citation check. R. K. Getoor, *First passage times for symmetric stable processes in space*, Trans. Amer. Math. Soc.
-  101 (1961), 75–90, DOI 10.1090/S0002-9947-1961-0137148-5. The paper proves
-  $E_x\tau=K(\alpha,N)(r^2-|x|^2)^{\alpha/2}$ for the ball, for $0<\alpha<2$ (its formula (A), §5; in $N=1$, $0<\alpha<1$ it was
-  earlier due to Elliott). The citation is **correct in substance**, with the year and volume right. Fix F5: (i) give the
-  full reference (title, pages); (ii) note that Getoor's paper states an expected exit time, and passing to the
-  pointwise identity $(-\Delta)^\sigma(1-y^2)_+^\sigma=\mathrm{const}$ on $(-1,1)$ in the singular-integral normalisation is a
-  standard but separate step. Cite a source that states the pointwise identity, e.g. B. Dyda, *Fractional calculus for
-  power functions and eigenvalues of the fractional Laplacian*, Fract. Calc. Appl. Anal. 15 (2012), 536–555. Also
-  record the normalisation of the stable process (characteristic exponent $|\xi|^\alpha$) to make the constant traceable.
+* Citation check (text of the paper consulted through its DOI landing page; bibliographic data via OpenAlex).
+  R. K. Getoor, *First passage times for symmetric stable processes in space*, Trans. Amer. Math. Soc. 101 (1961),
+  no. 1, 75–90, DOI 10.1090/S0002-9947-1961-0137148-5. Formula (A), $E_x\tau(r)=K(\alpha,N)(r^2-|x|^2)^{\alpha/2}$ for $0<\alpha<2$
+  with $K(\alpha,N)=\Gamma(\frac N2)/(2^\alpha\Gamma(1+\frac\alpha2)\Gamma(\frac{N+\alpha}2))$, is proved in §5 as (5.5) (Thm. 5.2 with Cor. 5.1 and
+  Thm. 3.1). Getoor credits $N=1$, $\alpha=1$ to Kac–Pollard and $N=1$, $0<\alpha<1$ to Elliott. Getoor's process has transition
+  density with Fourier transform $e^{-t|\xi|^\alpha}$, so its generator is $-(-\Delta)^{\alpha/2}$ with symbol $|\xi|^\alpha$. Then
+  $1/K(2\sigma,1)=4^\sigma\Gamma(1+\sigma)\Gamma(\frac12+\sigma)/\sqrt\pi$, exactly the constructor's constant. Dyda 2012 (below) uses the same
+  $C_{1,\sigma}$ ($A_{1,-2\sigma}$ in his notation) and attributes the computation of $(-\Delta)^{\alpha/2}(1-|x|^2)_+^{\alpha/2}$ to Getoor.
+  The citation is **correct**. Fix F5 (precision only): (i) give the full reference with "(5.5), §5"; (ii) Getoor
+  states an expected exit time. Add B. Dyda, *Fractional calculus for power functions and eigenvalues of the fractional
+  Laplacian*, Fract. Calc. Appl. Anal. 15 (2012), no. 4, 536–555, DOI 10.2478/s13540-012-0038-8, Theorem 1, eq. (1.5)
+  with $d=1$, $p=\sigma$, as the source of the pointwise identity in the singular-integral normalisation.
 
 ### Proposition 6.3 — VALID WITH FIXES (one remark, F6)
 * $\Phi_N\to\Phi$ uniformly on $(0,1)$ at rate $N^{-\beta}$: pairing $\pm n$ leaves the tail $\sum_{n>N}O(n^{-1-\beta})$. Here $\Phi_N$ is

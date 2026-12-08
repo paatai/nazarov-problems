@@ -13,11 +13,11 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 71
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 72
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), density-zero-spectrum (15), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2), intersection-twisted (17),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10), phi-symmetric-measures (19),
-nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2), rademacher-exponent (16), random-sparse-zygmund (18), reflectionless-growth (13), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), schwartz-interpolation (20), semi-one-sided (21, version 2),
+nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), packing-cantor-sums (15), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2), rademacher-exponent (16), random-sparse-zygmund (18), reflectionless-growth (13), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), schwartz-interpolation (20), semi-one-sided (21, version 2),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 
 ## Papers in progress
@@ -325,7 +325,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (6.1–6.4) VALID → verified. Paper drafted (07:10 PT; 14 pp.; md5 28eb6ace… / 6a02727a…); paper audit 1 (07:39 PT): PASS WITH
   FIXES (2: §1.5 'every pair with s < 1'; Appendix A pair count); audit 2 (07:45 PT): PASS WITH FIXES (3, §1.5: Peres–Solomyak dimension result,
   'with d_a + d_b < 1', PSS packing theorem + Solomyak 2023 survey); revision 1 done (07:55 PT; 15 pp.; md5 798c03a4… /
-  8d8248f7…; audited draft = commit 86a49a7); confirmations by both auditors running. Constructor B (06:18 PT; unaudited, not used): fixed pair not solved;
+  8d8248f7…; audited draft = commit 86a49a7); both confirmations PASS → **paper FINAL** (08:00 PT; 15 pp.). Constructor B (06:18 PT; unaudited, not used): fixed pair not solved;
   reduction to a sparse-near-relation lemma (SNR) for badly approximable α; no soft argument (model counterexample).
 
 ## Eighteenth wave (launched 2026-12-08 06:45 PT; constructors time-boxed ~3 h)

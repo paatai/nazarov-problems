@@ -454,3 +454,79 @@ paragraph.
 Finished 2026-12-08 (about 1.5 h). Scratch files in `code_audit1/`:
 - `crossref_check.py` and its output;
 - `constants_check.py` and its output.
+
+## Re-review of revision 1
+
+**Verdict: PASS.** Revision 1 is `main.tex` md5 798c03a416d40d40a05c5cda0304e672 (699 lines) and `main.pdf` md5
+8d8248f7ee2871610428f4fa04581902 (15 pp.). It applies both of my required fixes correctly. The other auditor's additions
+are accurate, and nothing else changed. I re-reviewed on 2026-12-08 around 16:00 UTC; I read `REVISIONS.md` but still not
+`AUDIT_paper_2.md`. Third-party PDFs were again kept in `/tmp` only.
+
+### Scope of the changes
+`git diff 86a49a7 -- paper/packing-cantor-sums/main.tex` shows 5 insertions and 2 deletions. The audited copy in 86a49a7 has
+md5 28eb6ace…. The changes are:
+- line 132 (§1.5): fix 1, the Peres–Solomyak Theorem 1.1(a) sentence, the Peres–Simon–Solomyak contraction-ratio sentence
+  citing [So23, §§4.1, 5], and the replacement of the "did not find in those papers" sentence;
+- line 645 (Appendix A): fix 2;
+- three new lines 690–692: the bibliography entry [So23].
+
+Nothing else changed: no other statement, proof, constant, label or environment, nor the preamble, author line, abstract or
+acknowledgment. The label numbering is therefore unchanged. The extra page comes from the added text.
+
+### My two fixes
+- **Fix 1 (R1).** The sentence now reads "for almost every $\lambda>0$ and every pair with $d_a+d_b<1$
+  (Remark~\ref{rem:lambda})". Since §1.2 fixes s = d_a + d_b throughout, this is exactly my "with $s<1$", and more explicit.
+  It agrees with Remark 5.8 and with the s < 1 hypothesis of [PSS]. Correct, and at least as precise.
+- **Fix 2 (R2).** The appendix now reads "For the first four pairs of Table~\ref{tab:corr}, which are irrational with $s<0.8$,
+  …", verbatim. Correct.
+
+### The other auditor's additions
+- **[So23] bibliographic data.** Crossref gives "Notes on the Transversality Method for Iterated Function Systems—A Survey",
+  Boris Solomyak, *Mathematical and Computational Applications* 28, issue 3, article 65, published 2023-05-04 (MDPI, CC BY
+  4.0), doi:10.3390/mca28030065.
+  - The entry matches in author, title, journal abbreviation, volume, year, issue, article number and DOI.
+  - It is placed alphabetically, between [PSo] and [TT].
+- **[PSo, Theorem 1.1(a)]**, checked on the journal PDF:
+  - Theorem 1.1(a) is for compact K ⊂ ℝ and an interval J on which {C_λ} satisfies strong separation. For a.e. λ ∈ J with
+    dim_H K + dim_H C_λ < 1, it gives dim_H(K + C_λ) = dim_H K + dim_H C_λ.
+  - Their K_λ = (1−λ){Σa_nλ^n : a_n ∈ {0,1}} (their (1)) is the paper's C_λ, and strong separation holds exactly for λ < ½,
+    so J = (0,½) is allowed.
+  - In "Example: The Cantor sets K_λ" (Figure 1) they state that Theorem 1.1(a) gives dim_H(K_γ+K_λ) = dim_H K_γ + dim_H K_λ
+    for a.e. point on each horizontal (and vertical) line of the region where the dimensions sum to less than 1.
+  - So the paper's sentence is correct, including the quantifiers ("for every compact K … almost every b"), the consequence
+    for K = C_a with b ∈ (0, b*(a)), and "as they note in their discussion of the sets K_γ+K_λ".
+- **[PSS] with the contraction ratio as the parameter**, checked on the open-access PDF of [So23]:
+  - §4.1 defines Λ_λ = {Σa_nλ^n : a_n ∈ {0,1,3}} with λ "the contraction coefficient", s_λ = log 3/|log λ|, and the
+    subcritical range λ ∈ (¼,⅓). It says: "It was shown by Y. Peres, K. Simon, and the author [29] … that for Lebesgue-a.e.
+    λ in this range the Hausdorff measure is zero, whereas the packing measure is positive and finite."
+  - §4.2 defines the families {x ↦ λx + d_j}, with λ the parameter and similarity dimension log m/(−log λ), and the
+    transversality condition for them.
+  - §5 says that in [29] "under the transversality condition in the 'subcritical' parameter region, the packing measure of
+    the attractor in its dimension is positive and finite for almost every parameter".
+  - The survey's [29] is [PSS] (Israel J. Math. 117 (2000), 353–379).
+  - The publisher's abstract of [PSS] adds that this behaviour "is typical in various families of self-similar sets".
+  - The paper's sentence is a faithful summary. The family and the definition of transversality are in §4.2 rather than in
+    the cited §§4.1 and 5; this is harmless.
+- **The replaced "not found" claim.** The new sentence ("As in the families of \cite{PSS} just mentioned, the exponent
+  $s(b)=d_a+d_b$ varies with the parameter; here this is handled by …") is accurate, given the preceding sentence. The three
+  places it names are where §5 handles the varying exponent: the localization in Lemma 5.4, the identity 2^{−k} = b^{kd_b} in
+  §5.3, and Lemma 5.5.
+  - The remaining novelty claim ("we found no earlier statement on the packing measure of C_a+C_b for almost every pair") is
+    consistent with both additions. [PSo] concerns dimension, and [PSS] concerns homogeneous self-similar families, which
+    C_a + C_b with b varying is not.
+
+### Build and records
+- **Build.** A `/tmp` copy (`/tmp/audit1_rev1/`) built in four `pdflatex` passes, each with exit code 0. The log has no
+  warnings, no undefined references and no over- or underfull boxes. The result has 15 pp. and the same size as the
+  repository PDF (422821 bytes).
+  - With `SOURCE_DATE_EPOCH=1796745015` (2026-12-08 15:50:15 UTC, the PDF's CreationDate) and `FORCE_SOURCE_DATE=1`, the md5
+    is 8d8248f7ee2871610428f4fa04581902, identical to the repository PDF.
+  - The `\fixedpairfalse` variant builds cleanly to 11 pp.
+- **Records.**
+  - STATUS.md lists `main.tex` 798c03a416d40d40a05c5cda0304e672 (699 lines) and `main.pdf` 8d8248f7ee2871610428f4fa04581902,
+    15 pp. Both match the files, and the line count matches too.
+  - The md5 recorded for this report before this section (48225d1cc789482812d8305d39eadece) also matches.
+- **Author line and acknowledgment.** Both are unchanged; the required acknowledgment sentence is still the only such
+  mention in the source and the PDF text.
+
+**Re-review verdict: PASS.**
