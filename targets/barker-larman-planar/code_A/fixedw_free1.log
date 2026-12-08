@@ -1,0 +1,5 @@
+K=12 FREE=1 delta=0.05 its=40 max|ell_m| (m=2 mod 4,<152) = 1.879e-15  |v_top3|=3.25e-11 |w_top3|=6.90e-12
+K=12 FREE=1 delta=0.1 its=40 max|ell_m| (m=2 mod 4,<152) = 1.794e-13  |v_top3|=3.90e-09 |w_top3|=1.48e-09
+K=12 FREE=1 delta=0.15 its=40 max|ell_m| (m=2 mod 4,<152) = 1.314e-12  |v_top3|=1.03e-08 |w_top3|=4.34e-09
+K=12 FREE=1 delta=0.2 its=40 max|ell_m| (m=2 mod 4,<152) = 7.429e-11  |v_top3|=2.54e-07 |w_top3|=1.18e-07
+K=12 FREE=1 delta=0.25 its=40 max|ell_m| (m=2 mod 4,<152) = 3.015e-11  |v_top3|=4.17e-08 |w_top3|=1.16e-08

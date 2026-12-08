@@ -1,0 +1,40 @@
+=== delta=0.08 M=16
+it 0 residual (max |ell_m|, m=2 mod 4, m<128) = 1.1576e-9
+it 1 residual (max |ell_m|, m=2 mod 4, m<128) = 1.188e-12
+it 2 residual (max |ell_m|, m=2 mod 4, m<128) = 1.0379e-15
+it 3 residual (max |ell_m|, m=2 mod 4, m<128) = 9.1309e-16
+it 4 residual (max |ell_m|, m=2 mod 4, m<128) = 9.1308e-16
+it 5 residual (max |ell_m|, m=2 mod 4, m<128) = 9.1307e-16
+it 6 residual (max |ell_m|, m=2 mod 4, m<128) = 9.1307e-16
+it 7 residual (max |ell_m|, m=2 mod 4, m<128) = 9.1307e-16
+it 8 residual (max |ell_m|, m=2 mod 4, m<128) = 9.1306e-16
+it 9 residual (max |ell_m|, m=2 mod 4, m<128) = 9.1306e-16
+final residual = 9.1305e-16
+|c_m|: 0:1.42 2:0.08 4:0.00188 6:7.19e-6 8:8.23e-6 10:5.02e-7 12:3.33e-8 14:1.01e-9 16:1.28e-10
+=== delta=0.08 M=24
+it 0 residual (max |ell_m|, m=2 mod 4, m<128) = 4.3803e-10
+it 1 residual (max |ell_m|, m=2 mod 4, m<128) = 6.9451e-16
+it 2 residual (max |ell_m|, m=2 mod 4, m<128) = 6.0009e-17
+it 3 residual (max |ell_m|, m=2 mod 4, m<128) = 5.9826e-17
+it 4 residual (max |ell_m|, m=2 mod 4, m<128) = 5.9642e-17
+it 5 residual (max |ell_m|, m=2 mod 4, m<128) = 5.9455e-17
+it 6 residual (max |ell_m|, m=2 mod 4, m<128) = 5.9267e-17
+it 7 residual (max |ell_m|, m=2 mod 4, m<128) = 5.9078e-17
+it 8 residual (max |ell_m|, m=2 mod 4, m<128) = 5.8886e-17
+it 9 residual (max |ell_m|, m=2 mod 4, m<128) = 5.8693e-17
+final residual = 5.8499e-17
+|c_m|: 0:1.42 2:0.08 4:0.00188 6:5.46e-6 8:8.11e-6 10:1.74e-7 12:1.29e-9 14:6.95e-8 16:1.74e-9 18:2.03e-9 20:2.73e-10 22:1.43e-11 24:1.79e-12
+=== delta=0.08 M=32
+it 0 residual (max |ell_m|, m=2 mod 4, m<128) = 1.9397e-15
+it 1 residual (max |ell_m|, m=2 mod 4, m<128) = 5.9362e-16
+it 2 residual (max |ell_m|, m=2 mod 4, m<128) = 3.5118e-16
+it 3 residual (max |ell_m|, m=2 mod 4, m<128) = 2.6623e-16
+it 4 residual (max |ell_m|, m=2 mod 4, m<128) = 2.162e-16
+it 5 residual (max |ell_m|, m=2 mod 4, m<128) = 1.8277e-16
+it 6 residual (max |ell_m|, m=2 mod 4, m<128) = 1.5864e-16
+it 7 residual (max |ell_m|, m=2 mod 4, m<128) = 1.4034e-16
+it 8 residual (max |ell_m|, m=2 mod 4, m<128) = 1.2595e-16
+it 9 residual (max |ell_m|, m=2 mod 4, m<128) = 1.1431e-16
+final residual = 1.0471e-16
+|c_m|: 0:1.42 2:0.08 4:0.00188 6:5.47e-6 8:8.11e-6 10:1.82e-7 12:1.1e-9 14:6.61e-8 16:4.32e-10 18:2.81e-8 20:9.14e-10 22:9.84e-9 24:4.44e-10 26:5.19e-10 28:6.47e-11 30:1.51e-12 32:1.19e-12
+=== delta=0.08 M=40
