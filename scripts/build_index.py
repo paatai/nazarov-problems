@@ -29,10 +29,10 @@ DISK_PX = 20
 STATUS_TH = "Status"
 
 # GitHub scrolls a table sideways once the longest unbreakable strings of its columns add up to more than the README width
-# (838 px), so tables keep few columns and long formula-like tokens get <wbr> break points. Link targets, tags, entities,
-# math and code must stay intact.
+# (838 px), so tables keep few columns and long formula-like tokens get break points. GitHub strips <wbr>, so the break
+# points are zero-width spaces (&#8203;). Link targets, tags, entities, math and code must stay intact.
 WRAP_PROTECTED = re.compile(r"\]\((?:[^()\s]|\([^()\s]*\))*\)|</?[A-Za-z][^<>]*>|&#?\w+;|\$[^$]+\$|`[^`]*`|https?://\S+")
-WRAP_AFTER = re.compile(r"([/),;:=+|}→≤≥≲≳×])(?=[\w(\\√])")
+WRAP_AFTER = re.compile(r"(\)(?=[^\W\d_]|\()|/(?=\()|[,;=→≤≥≲≳×](?=[\w(√]|\\[A-Za-z])|\}(?=\(|\\[A-Za-z]))")
 
 
 def disk_img(kind):
@@ -57,9 +57,19 @@ def esc(s):
     return str(s or "").replace("|", "\\|").replace("\n", " ").strip()
 
 
-def soft_wrap(cell, longest=16):
+def github_math(cell):
+    """GitHub rejects \\operatorname and applies markdown backslash escapes inside $...$ before rendering the math, so
+    control symbols such as \\{ or \\, need a doubled backslash."""
+    def fix(m):
+        s = re.sub(r"\\operatorname\{([^{}]*)\}", r"\\mathop{\\mathrm{\1}}", m.group(0))
+        return re.sub(r"\\([{},;:!])", r"\\\\\1", s)
+
+    return re.sub(r"\$[^$]+\$", fix, cell)
+
+
+def soft_wrap(cell, longest=20):
     def words(text):
-        return re.sub(r"\S{%d,}" % (longest + 1), lambda m: WRAP_AFTER.sub(r"\1<wbr>", m.group(0)), text)
+        return re.sub(r"\S{%d,}" % (longest + 1), lambda m: WRAP_AFTER.sub(r"\1&#8203;", m.group(0)), text)
 
     out, pos = [], 0
     for m in WRAP_PROTECTED.finditer(cell):
@@ -69,7 +79,7 @@ def soft_wrap(cell, longest=16):
 
 
 def table_row(*cells):
-    return "| " + " | ".join(soft_wrap(str(c)) for c in cells) + " |"
+    return "| " + " | ".join(soft_wrap(github_math(str(c))) for c in cells) + " |"
 
 
 def link_label(s):
