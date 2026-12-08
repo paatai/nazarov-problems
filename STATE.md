@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 11:38 PT (= 19:38 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled; 8 agents running.
+Last updated: 2026-12-08 11:52 PT (= 19:52 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -413,7 +413,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   results can get a constructor B.)
 
 ## Twenty-first wave (launched 2026-12-08 11:00 PT, after the extension; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN, low-medium)
-- bilipschitz-factorization (P034-Q2 / N082): can the quasiconformal map in F = φ(U∘h) be bi-Lipschitz? Note-writer + constructor A (bc-9ca75784…).
+- bilipschitz-factorization (P034-Q2 / N082): can the quasiconformal map in F = φ(U∘h) be bi-Lipschitz? Constructor A done (11:48 PT; unaudited;
+  commit 0b78445): forced phase of every admissible h (Thm 1); NPS map not C¹ at critical points where φ ≠ 1 (Cor 2.3); exact bi-Lipschitz models
+  (one critical point of any order, plane waves; Thm 3, Prop 3.4); residue formula, B(conj(G_N)/G_N)(1) = 1 − H_N (ring with a gap); constant-
+  amplitude maps not uniformly bi-Lipschitz (Thm 5); **the NPS map is not uniformly bi-Lipschitz, already for q ≡ λ (Cor 5.1)**. Open: another
+  amplitude choice (Q2-int). Hostile audit (bc-ff80436a…) and blind reconstruction level 1, H1–H5 (bc-cd64635e…) running.
 - spherical-harmonic-components (P067-Q14 / N089): limsup n^{-2} max N(g) for nodal components of spherical harmonics (known [1/4, 0.691−δ]).
   Note-writer + constructor A (bc-c2fcd874…).
 - barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Note-writer + constructor A (bc-ca9da313…).

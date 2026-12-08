@@ -663,3 +663,4 @@
 - 2026-12-08 11:30 PT — Problem sheets N095 and N215 synced (both papers final; N215 previous results corrected for Cosco–Nakajima–Nakashima 2022; N095 reference author corrected).
 - 2026-12-08 11:28 PT — README: the other agent replaced <wbr> by zero-width spaces and adapted math for the hosting site's renderer (commit 2a347c30, README.md and scripts/build_index.py).
 - 2026-12-08 11:30 PT — bounded-onb-exponentials (N187): constructor A — bounded orthonormal bases for all arithmetic progressions (C ≈ 1.35, Geronimus polynomials), separated frequencies, coarse lattices, polynomials, clusters with large gaps (unaudited). Hostile audit and blind reconstruction launched.
+- 2026-12-08 11:48 PT — bilipschitz-factorization (N082): constructor A — the factorization map of Nazarov–Polterovich–Sodin is not uniformly bi-Lipschitz (already for constant q); exact bi-Lipschitz models; residue formula (unaudited). Hostile audit and blind reconstruction launched.
