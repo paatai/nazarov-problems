@@ -253,3 +253,66 @@ I scanned `main.tex`, the PDF text of the fresh build, the PDF metadata, `STATUS
 ## Verdict
 
 **PASS.** All new results of version 2 (Theorem A_M, Corollaries B_M, 7.8, 7.9, Proposition 7.10, Lemmas 7.1, 7.2, 7.6, 7.19, Examples 7.11, 7.12, 7.17 and the remarks) are correct as stated, by independent re-derivation and independent numerics. The build is reproducible; the bibliography and credits are accurate; the open cases are stated as open. Required fixes: 0. Optional suggestions: 6.
+
+## Confirmation round (version 2, revision 1)
+
+**Version checked.** Commit aa57b48e. `main.tex` md5 `357506b7dde78f040d73054646a4f2bc` (1070 lines) and `main.pdf` md5 `13b6e42ebec0232179fd6956002371d5` (26 pages); both agree with the files in that commit and with `REVISIONS.md`. I read `REVISIONS.md`, section "Version 2, revision 1", and `git diff c4d1b191 aa57b48e` of `main.tex` only. The diff changes exactly lines 45, 173, 181, 190, 192, 802, 945 and 981, each inside a single-line paragraph. No statement of a theorem, lemma, proposition or corollary changes, and no proof changes. I did not read the other audit beyond the quotations in `REVISIONS.md`.
+
+**Correction to my first round.** In round 1 I accepted two passages that the other audit rightly corrected:
+
+- the open question "Do Theorem A_M and Corollary B_M hold for every log-convex \(M\) with \(M_0=1\) and \(C\{M\}\) quasi-analytic?". For Theorem A_M the answer is trivially negative, by Remark 3.4 with \(\mathcal G=0\) and \(M_l=(l!)^{1/2}\);
+- "our results do not apply" to \(M^\sharp\) (abstract, §1.3, Example 7.17). This is false for Theorem A_M, which applies after domination by \((l!)^2\).
+
+So the abstract text of my optional suggestion O3 ("our results do not apply") would have been inaccurate too.
+
+### (1) Mathematical check of the changes
+
+- **R1, the restricted open question (§1.3, l. 173; §8, l. 981): correct.**
+  - Remark 3.4 has \(\mathcal G=0\), which satisfies (1.7) for every \(M\), and gives \(\sup_{\|x_0\|\le1}\|x^{(k)}(t)\|=(k/(et))^k\ge k!\,t^{-k}/(e\sqrt k)\). Since the equation is linear, \(\varepsilon\) can be normalized to 1.
+  - \(M_l=(l!)^{1/2}\) is log-convex with \(M_0=M_1=1\), and \(\sum M_{l-1}/M_l=\sum l^{-1/2}=\infty\), so \(C\{M\}\) is quasi-analytic. For this \(M\), the right-hand side of (1.9) is at most \(Q^k(k!)^{1/2}\) times polynomial factors times \(t^{-k}\). So (1.9) fails for large \(k\), whatever the constant in place of \(Q_M\).
+  - My own computation with \(Q_M=40\) and \(t=1\) finds the first failure at \(k=4322\), as stated in `REVISIONS.md`.
+  - Under the new hypothesis \(M_l\ge c^l\,l!\), analytic nonlinearities give no trivial counterexample: Theorem A gives \(t^k\|x^{(k)}\|\lesssim Q^kk!\le(Q/c)^kM_k\).
+  - The normalized sequence \((M^\sharp_l/4^l)\) lies in the restricted class: it is log-convex with quasi-analytic class, its first two terms are 1, and \(M^\sharp_l/4^l\ge4^{-l}l!\) by Example 7.17(d).
+  - No strongly log-convex sequence is equivalent to \(M^\sharp\). Such a sequence would have a quasi-analytic class and would dominate \(M^\sharp\), which contradicts (f) and Proposition 7.16. So the restricted question about Theorem A_M is not answered by the paper.
+  - "Some lower bound of this kind is needed" is stated with the right strength.
+- **R2, the wording on \(M^\sharp\) (§1.3, l. 173; Example 7.17, l. 945): correct.**
+  - \(\varrho_i\le\max\{4,i^2\}\le4i^2\) gives \(M^\sharp_l\le4^l(l!)^2\).
+  - \((l!)^2\) is strongly log-convex with \(M_1=1\). So (1.7) with \(M^\sharp\) implies (1.7) with \((l!)^2\) and \(\rho/4\), and Theorem A_M, which uses no quasi-analyticity, gives Gevrey-2 bounds in time (Remark 7.5(b) with \(s=2\)).
+  - By (f), Proposition 7.16 and Remark 7.13 (domination for \(l\ge2\) is equivalent to domination for \(l\ge1\)), every strongly log-convex sequence that dominates \(M^\sharp\) has a class that is not quasi-analytic. Corollaries B_M, 7.8 and 7.9 need such a class, so they do not apply.
+- **R3, how strong log-convexity is used (§1.3, l. 173): correct.**
+  - The proofs of Theorem A_M and Corollaries B_M, 7.8 and 7.9 use exactly:
+    - Lemma 7.1(a): the normalization;
+    - Lemma 7.1(b): \(\lambda_k\ge1\), \(M_{k+1}=(k+1)\lambda_kM_k\) and \(M_2\ge2\);
+    - Lemma 7.1(c): the properties of the sequence \(N\);
+    - Lemma 7.2(b).
+  - A note that asks for no change: Proposition 7.16 also uses the hypothesis on the dominating sequence, through the monotonicity of \((m'_k)^{1/k}\), which it proves in place. The sentence in §1.3 concerns the positive results.
+- **Audit 1 O1 (§1.5, l. 181): correct.** Removing the factors \(\lambda_{a_i}^{1/2}\) and \(m_2^{(l-1)/2}\) from Lemma 7.2(b) leaves Lemma 7.2(a), the inequality from the proof of [RS1, Lemma 2.2(1)].
+- **Audit 1 O3 (Remark 7.7(a), l. 802): correct.** After the deletion the statement still holds: \(N_k=k!\) satisfies the hypotheses of Lemma 7.6, and the bounds (1.6) imply those of the lemma. This also settles my O5.
+- **Consistency.** The abstract, §1.3, Example 7.17 and §8 now say the same thing, and no new overclaim is introduced.
+
+### (2) My optional suggestions and the abstract
+
+- O2 (§8, l. 981), O4 (§1.6, l. 190) and O6 (§1.6, l. 192) are applied with my exact texts.
+- The merged abstract wording (l. 45), "we give such a sequence to which our uniqueness results do not apply.", is acceptable. It is better than my O3: it is accurate, it matches §1.3 ("our backward uniqueness results do not apply to it") and Example 7.17, and it avoids the contradiction with R2.
+- My O1 is not adopted, and O5 is superseded; the reasons given in `REVISIONS.md` are acceptable.
+
+### (3) Build, metadata and checks
+
+- **Build.** Fresh build in /tmp with four passes of `timeout 600 nice -n 10 pdflatex`, all with exit code 0.
+  - The final log has no warnings, no overfull or underfull boxes, no undefined references or citations and no errors. The only rerun-related line is the `rerunfilecheck` note that `main.out` has not changed.
+  - 26 pages.
+  - The fresh PDF has the committed size (555964 bytes). It differs from the committed PDF in 70 bytes, all in the creation date, modification date and /ID fields, and is byte-identical after removing them.
+  - The PDF text contains no `??`.
+- **Metadata and credits.**
+  - `pdfinfo`: Title unchanged, Author "Curated by Paata Ivanisvili", Creator and Producer empty.
+  - The author line (l. 39) and the acknowledgment (l. 985–986) are unchanged. The acknowledgment line is still the only mention of software agents: the name and e-mail scan of `main.tex` and of the PDF text finds only that line.
+  - The paper directory contains no auxiliary build files.
+- **`code/check_v2.py`.** md5 `22776a66e866f3d33253235adffd0fdc`, rerun from a /tmp copy.
+  - Result: 63 `[OK]`, no failures, "All checks passed.", in 2.3 s.
+  - The output is byte-identical to `code/check_v2_output.txt` (md5 `1ef9d31d4f21842e8bf2af4247bab82d`).
+  - Compared with the version-2 output, the only new line is the check of \(\varrho_i\le4i^2\) and \(M^\sharp_l\le4^l(l!)^2\) for \(l\le2^{17}\), which is correct by the argument under R2.
+- **`code/check_constants.py`.** Unchanged, and its rerun output is identical to the committed output.
+
+### Verdict (confirmation round)
+
+**PASS.** Every change in revision 1 is mathematically correct and introduces no error or overclaim. My adopted suggestions O2, O4 and O6 are applied exactly, and the merged abstract wording is accurate. The build, metadata, author line, acknowledgment and the 63 checks are confirmed. There is no remaining problem.

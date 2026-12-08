@@ -271,7 +271,7 @@ Twenty-six items; [De], [Ra], [RS1], [RS2] and [Ru] are new. DOIs are not printe
   optional suggestions.
 - Version 2, revision 1: `main.tex` md5 357506b7dde78f040d73054646a4f2bc, `main.pdf` md5 13b6e42ebec0232179fd6956002371d5, 26 pp.
   See "Version 2, revision 1" below and `REVISIONS.md`, section "Version 2, revision 1".
-- **Status: Version 2, revision 1 — awaiting confirmation by both paper auditors**
+- **Status: Version 2: FINAL** (2026-12-08 15:15 PT; both version-2 paper audits passed — audit 1 PASS WITH FIXES, audit 2 PASS — and both confirmed version 2, revision 1 with PASS: `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`, sections "Confirmation round (version 2, revision 1)"; `main.tex` md5 357506b7dde78f040d73054646a4f2bc, `main.pdf` md5 13b6e42ebec0232179fd6956002371d5, 26 pp., commit aa57b48e). (History: version 2, revision 1 was awaiting confirmation by both paper auditors.)
 
 ## Version 2, revision 1
 - Required fixes: R1–R3 of paper audit 1 are applied with the auditor's exact texts, at l. 173 (R1(a), R2(a), R3), l. 981 (R1(b))

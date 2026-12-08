@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:15 PT (= 23:15 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:16 PT (= 23:16 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -561,7 +561,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   hostile-only items, Remark 7.20, Denjoy pages, Rudin locators); paper audit v2 1 (14:56 PT; AUDIT_paper_1_v2.md): PASS WITH FIXES, 3 required
   (wording: Remark 3.4's open question fails trivially for M_l = (l!)^{1/2}; Theorem A_M applies to M♯ after domination; the use of strong
   log-convexity misdescribed in one sentence); v2 revision 1 done (15:08 PT; md5 357506b7… / 13b6e42e…; 26 pp.; R1–R3 verbatim; optional audit 1 O1–O3,
-  audit 2 O2, O4, O6); confirmation by v2 auditor 1: PASS (15:15 PT); confirmation by v2 auditor 2 running; paper audit v2 2 (14:45 PT;
+  audit 2 O2, O4, O6); confirmations: v2 auditor 1 PASS, v2 auditor 2 PASS (15:15 PT) → **paper v2 FINAL** (26 pp.); paper audit v2 2 (14:45 PT;
   AUDIT_paper_2_v2.md): PASS, 0 required fixes, 6 optional (every new result of §1.3 and Section 7 re-derived; 98 numerical checks).
 - lpp-weights / N211: Lemma (M) (linearly many turns) under heavy lower tails; constructor B done (13:09 PT; unaudited; commit c45cae75, md5
   56aec431…): Thm 5.1 = Lemma (M), Thm 6.1 = (M′) under (H) (E e^{t₀ω⁺} < ∞, E ω⁻ < ∞, non-degenerate; atomicity not needed) via zigzag detour
