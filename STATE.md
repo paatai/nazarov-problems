@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
+- semi-one-sided (N134): writer running (bc-ab04a407…).
 - zygmund-exponent (N133): paper drafted (22:46 PT; 17 pp.); paper audits running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
@@ -152,7 +153,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   C > π necessary; log-free for actual tails / monotone pointwise majorants; 64 + ε; log log for polynomially close spectra; missing lemma (L*).
   Hostile (22:52 PT): no fatal error; all VALID (9 minor fixes; (L*) for n ≥ 1); Theorem A new as stated but low novelty; Lemma 5.1 onward
   genuinely new. Blind (22:55 PT): P1–P5 all VALID (better constants via an unaudited Lemma M). **VERIFIED → N134 PARTIAL in repo.**
-  Paper writer: launching (paper/semi-one-sided/).
+  Paper writer (paper/semi-one-sided/): bc-ab04a407… running.
 - density-zero-spectrum (P113-Q1 / N161, Nazarov–Olevskii: spectrum of uniform density zero for a function supported on a set of finite
   measure): constructor A (21:59 PT; unaudited): open; negative partial results (Theorem B: no indicator on separated skeletons; Theorem L: no
   function on fast lacunary spectra; Theorem H: no zero divisors). Blind (22:41 PT): D1–D4 all VALID, D2–D4 even without the growth /
