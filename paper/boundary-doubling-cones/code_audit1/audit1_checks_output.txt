@@ -1,0 +1,31 @@
+Part A: constants
+  sup_(0<tau<1/64) (kappa(a(tau))-1)/tau ~ 29.4441 at tau ~ 0.015625
+  (kappa(a(tau))-1)/tau at tau=1e-8: 25.9685;  18/log2 = 25.9685
+  (kappa(16 tau)-1)/tau at tau=1e-8: 51.9370;  36/log2 = 51.9370
+  max (kappa(a)-1)/a on (0,4/33]: 3.7955 (< 3.99: True)
+  log((2+a)/(1-a)) <= log2 + 95a/58 on grid: True
+  log((4-a)/(2+a)) >= log2 - 97a/128 on grid: True
+  log2 - (97/128)(4/33) = 0.601291 (>= 0.6012: True)
+  (95/58 + 97/128)/0.6012 = 3.98494 (< 3.99: True);  8*3.99 = 31.92
+  a(1/64) = 0.121212, 4/33 = 0.121212
+  32/log2 = 46.1662 (< 46.17: True);  47*4/3 = 62.6667 (< 63: True)
+  kappa(a(tau)) <= 1 + 31.92 tau on (0,1/64): True
+Part B: star-shapedness of Theta(T) cap B(x1, sigma) about x1 = a rho e3, sigma = 3.9 rho
+  cone T1 = {y3 > -|y'|}
+    beta=0.0   rho=1.0    smallest a found ~ 0.0001;  beta = 0: F = g and F - w'.gradF = 0
+    beta=0.0   rho=0.01   smallest a found ~ 0.0001;  beta = 0: F = g and F - w'.gradF = 0
+    beta=0.01  rho=1.0    smallest a found ~ 0.0019;  sup(F - w'.gradF)/rho = 0.0321, sup|F - w'.gradF|/(beta|w'|) = 0.972
+    beta=0.01  rho=0.01   smallest a found ~ 0.0048;  sup(F - w'.gradF)/rho = 0.0222, sup|F - w'.gradF|/(beta|w'|) = 0.571
+    beta=0.03  rho=1.0    smallest a found ~ 0.0135;  sup(F - w'.gradF)/rho = 0.0970, sup|F - w'.gradF|/(beta|w'|) = 0.983
+    beta=0.03  rho=0.01   smallest a found ~ 0.0190;  sup(F - w'.gradF)/rho = 0.0675, sup|F - w'.gradF|/(beta|w'|) = 0.580
+    beta=0.06  rho=1.0    smallest a found ~ 0.0497;  sup(F - w'.gradF)/rho = 0.1957, sup|F - w'.gradF|/(beta|w'|) = 1.000
+    beta=0.06  rho=0.01   smallest a found ~ 0.0374;  sup(F - w'.gradF)/rho = 0.1378, sup|F - w'.gradF|/(beta|w'|) = 0.597
+  cone T2 = {y3 > |y'| cos(3 theta)/2}
+    beta=0.0   rho=1.0    smallest a found ~ 0.0001;  beta = 0: F = g and F - w'.gradF = 0
+    beta=0.0   rho=0.01   smallest a found ~ 0.0001;  beta = 0: F = g and F - w'.gradF = 0
+    beta=0.01  rho=1.0    smallest a found ~ 0.0053;  sup(F - w'.gradF)/rho = 0.0236, sup|F - w'.gradF|/(beta|w'|) = 0.930
+    beta=0.01  rho=0.01   smallest a found ~ 0.0060;  sup(F - w'.gradF)/rho = 0.0191, sup|F - w'.gradF|/(beta|w'|) = 0.603
+    beta=0.03  rho=1.0    smallest a found ~ 0.0224;  sup(F - w'.gradF)/rho = 0.0722, sup|F - w'.gradF|/(beta|w'|) = 0.928
+    beta=0.03  rho=0.01   smallest a found ~ 0.0152;  sup(F - w'.gradF)/rho = 0.0580, sup|F - w'.gradF|/(beta|w'|) = 0.609
+    beta=0.06  rho=1.0    smallest a found ~ 0.0510;  sup(F - w'.gradF)/rho = 0.1483, sup|F - w'.gradF|/(beta|w'|) = 0.940
+    beta=0.06  rho=0.01   smallest a found ~ 0.0441;  sup(F - w'.gradF)/rho = 0.1182, sup|F - w'.gradF|/(beta|w'|) = 0.620

@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 14:17 PT (= 22:17 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 14:18 PT (= 22:18 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -425,9 +425,13 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (cones with Dini-flat sides, any d, any L) and Theorem A (planar, folklore-level); E.2 hostile only (paper audits must check it); credit B, C, D.
   Cai–Zhuge added to the P132-Q1 openness block (OPEN_STATUS.md rebuilt). Recorded 12:10 PT (e2cc818); README rebuilt (51 repo partials).
   Paper drafted (13:22 PT; 13 pp.; md5 306c8c68… / 876896ee…; commit 29dad358; flagged: spiral-cone Prop D, Lemma 4.6 hostile-only, Remark 4.9
-  sketch); paper audit 1 (bc-cf68f306…) running. Paper audit 2 (14:03 PT; AUDIT_paper_2.md): PASS WITH FIXES, 1 required fix R1 (proof of
+  sketch). Paper audit 2 (14:03 PT; AUDIT_paper_2.md): PASS WITH FIXES, 1 required fix R1 (proof of
   Theorem C, main.tex l. 462: absolute continuity of the reflected map on almost every vertical segment, by Fubini, not every); 7 optional; Theorem A,
-  Corollary B, Theorem C, Proposition D (with Lemma 8.1, Prop 8.2) and Lemma 4.6 independently re-derived. Revision after audit 1.
+  Corollary B, Theorem C, Proposition D (with Lemma 8.1, Prop 8.2) and Lemma 4.6 independently re-derived. Paper audit 1 (14:17 PT; AUDIT_paper_1.md,
+  md5 7227abea…): PASS WITH FIXES, 3 required: R1 (label Remark 4.9 a sketch), R2 (= audit 2's R1, Fubini), R3 (§9: the heuristic that Prop 4.3's
+  proof cannot extend to Problem 2 (= ML1) is FALSE — exact Lipschitz graph cones are star-shaped about εe_d for every ε > 0, and by Euler's identity
+  |F − y′·∇F| ≤ C_Lβ|y′| for Θ(T), so star-shapedness about aρe_d with a = O(β) survives; the auditor sketches N(ρ) ≤ (1 + 16C_Lβ)N(2ρ) for
+  β < 1/(33C_L), with numerics). Revision 1 launched (applies R3's neutral wording). Constructor B (ML1 = Problem 2 in full) launched in parallel.
 - The remaining untargeted open problems are rated low tractability or are verification tasks of claimed 2026 preprints (UNCLEAR: N084,
   N097, N098, N143, N145, N153), which are not targets. (Written before the deadline extension; the 12:45 PT time box stands, and promising
   results can get a constructor B.)
