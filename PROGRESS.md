@@ -547,3 +547,4 @@
 - 2026-12-07 20:11 PT — wat-conjecture paper FINAL (paper 65; both paper auditors PASS on revision 1 and confirm revision 2; 12 pp.; "The WAT conjecture for composition operators"; covers N166 and N228). README links it as final.
 - 2026-12-07 20:35 PT — sat-composition paper drafted (paper/sat-composition/, 13 pp., "Strongly asymptotically Toeplitz composition operators"); two independent paper audits launched.
 - 2026-12-07 20:36 PT — sixteenth wave launched (note-writer + constructor A each): semi-one-sided (N134) and density-zero-spectrum (N161).
+- 2026-12-07 20:53 PT — zygmund-exponent constructor B: (N93-P) proved, so exponent 1 (up to logs) for unions of K arcs and for spectra of bounded span is unconditional; exponent 1 on periodic Swiss-cheese sets (Theorem B9); β* < 2 in general open. Hostile audit and blind reconstruction (Z1–Z6) launched.
