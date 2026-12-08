@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:57 PT (= 21:57 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 13:59 PT (= 21:59 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -406,8 +406,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   no fatal error; fixes F1–F5 minor; Thm 6.3 and 6.3′ unconditional (Landau 2000; Watson §13.74 (1)); Thm 5.1 NEW AFAWCT (Lemmas 5.2–5.3 classical
   Geronimus; Lemma 5.4 not in the literature); Thm 4.3 = the source's separated case. **VERIFIED → N187 PARTIAL** (12:16 PT; AUDIT.md). Recorded
   12:14 PT (9506559); README rebuilt (52 repo partials). Paper drafted (13:25 PT; 13 pp.; md5 f2245801… / acb2bf8f…; commit 187843e7; flagged:
-  (9/8)^{1/4} constant and Lemmas 4.8(b), 4.9(iv) blind-only; Theorem C constructor + hostile only); paper audits 1 (bc-69ea3d0f…) and 2
-  (bc-c6b461a2…) running.
+  (9/8)^{1/4} constant and Lemmas 4.8(b), 4.9(iv) blind-only; Theorem C constructor + hostile only); paper audit 1 (bc-69ea3d0f…) running.
+  Paper audit 2 (13:58 PT; AUDIT_paper_2.md, md5 479790dd…): PASS WITH FIXES, 1 required fix G1 (drop "smallest open case" at main.tex l. 46,
+  119, 522: one cluster of n frequencies plus one frequency at distance ≍ n is smaller and also uncovered); optional S1–S5; Theorems A, B, C,
+  Prop 4.10 ((9/8)^{1/4}) and the flagged one-proof items independently re-derived. Revision after audit 1.
 - boundary-doubling-lipschitz (P132-Q1 / N099; STILL OPEN for d ≥ 3; tractability medium-low): constructor A done (11:19 PT; unaudited; commit a072d88):
   Thm A (d = 2, any L), Thm B (vertex monotonicity for exact cones, any d), Thm C (polyhedral Lipschitz graphs, any d, any L: S(h) < ∞), Thm D
   (LMNN Lemma 4 at one scale, N(ρ) ≤ (1+84τ)N(2ρ); uniformly Dini-flat ⇒ bounded; explicit growth for C¹ moduli), Thm E (cones with Dini-flat

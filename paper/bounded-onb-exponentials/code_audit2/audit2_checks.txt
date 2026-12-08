@@ -1,0 +1,61 @@
+audit2_checks.py -- independent spot checks (paper audit 2)
+====================================================================================================
+(1) Lemma 4.1: mass of mu_a, Verblunsky coefficients from moments (mpmath 50 digits), GNV display mass
+  delta =  0.05 (160 digits): a = 0.99929696, |mass - 1| = 2.23e-159, max_n<12 |alpha_n + a| = 5.23e-123, |Im m_1| = 8.54e-162, GNV-display mass = 0.000703042606401 vs 1 - a = 0.000703042606401
+  delta =   0.7 (50 digits): a = 0.86532394, |mass - 1| = 5.35e-51, max_n<20 |alpha_n + a| = 9.64e-29, |Im m_1| = 6.07e-52, GNV-display mass = 0.134676058377 vs 1 - a = 0.134676058377
+  delta =   1.9 (60 digits): a = 0.14528035, |mass - 1| = 2.2e-58, max_n<20 |alpha_n + a| = 6.54e-56, |Im m_1| = 5.82e-62, GNV-display mass = 0.85471964612 vs 1 - a = 0.85471964612
+
+(2) Lemma 4.5 / 4.8: formula (4.7) vs orthonormal polynomials built from the moments (Gram-Cholesky, 60 digits)
+  delta = 0.3: max deviation over n <= 16, 6 random points of the open arc = 1.09e-31
+  delta = 1.2: max deviation over n <= 16, 6 random points of the open arc = 1.98e-51
+  delta = 2.0: max deviation over n <= 16, 6 random points of the open arc = 1.25e-18
+
+(3) Lemma 4.8: |phi_n|^2 on the middle third vs (a) 1+P^2+Q^2 <= h(a) <= 7/3, (b)/(c) B_delta^2 (double, n < 4000)
+  delta =  0.001: max|phi|^2 = 1.12499990, B^2 = 1.12499997 (closed form 1.12499997), max(|phi|^2 - lambda_max) = 1.83e-10, max(1+P^2+Q^2) = 1.125000 <= h(a) = 1.333333 <= 7/3
+  delta =  0.200: max|phi|^2 = 1.12382813, B^2 = 1.12382842 (closed form 1.12382842), max(|phi|^2 - lambda_max) = 0.00e+00, max(1+P^2+Q^2) = 1.129471 <= h(a) = 1.333418 <= 7/3
+  delta =  1.000: max|phi|^2 = 1.09588607, B^2 = 1.09588607 (closed form 1.09588607), max(|phi|^2 - lambda_max) = 0.00e+00, max(1+P^2+Q^2) = 1.248756 <= h(a) = 1.385045 <= 7/3
+  delta =  1.700: max|phi|^2 = 1.04185763, B^2 = 1.04185764 (closed form 1.04185764), max(|phi|^2 - lambda_max) = 0.00e+00, max(1+P^2+Q^2) = 1.578612 <= h(a) = 1.759771 <= 7/3
+  delta =  2.090: max|phi|^2 = 1.00050947, B^2 = 1.00050947 (closed form 1.00050947), max(|phi|^2 - lambda_max) = 0.00e+00, max(1+P^2+Q^2) = 1.993436 <= h(a) = 2.324576 <= 7/3
+
+(4) Lemma 4.9, Prop. 4.10, Thm A constants on 200000 steps delta in (0, 2pi/3) (double) and mpmath spot checks
+  min m_delta = 0.333333 > 4 sqrt3/(3 pi^2) = 0.233991; max M_delta = 0.424413 < 4/(3 pi) = 0.424413
+  max (M/m)^2 = 1.125000000 < 9/8; max B^2 = 1.125000000 < 9/8; max B^2 M = 0.477465 < pi/(3 sqrt3) = 0.604600
+  max C_delta = 1.029883572 < (9/8)^(1/4) = 1.029883572; C_delta monotone decreasing on the grid: True
+  Thm A: (pi/sqrt3)^(1/2) = 1.346774; (7/3)^(1/2) (mM)^(1/4) = 0.857503
+    mpmath delta = 1.0e-8: 9/8 - (M/m)^2 = 4.688e-18, 9/8 - B^2 = 2.93e-18, 4/(3pi) - M = 1.989e-18, (9/8)^(1/4) - C_delta = 1.073e-18
+    mpmath delta = 1.0e-5: 9/8 - (M/m)^2 = 4.687e-12, 9/8 - B^2 = 2.93e-12, 4/(3pi) - M = 1.989e-12, (9/8)^(1/4) - C_delta = 1.073e-12
+    mpmath delta = 0.001: 9/8 - (M/m)^2 = 4.687e-8, 9/8 - B^2 = 2.93e-8, 4/(3pi) - M = 1.989e-8, (9/8)^(1/4) - C_delta = 1.073e-8
+    mpmath delta = 0.5: 9/8 - (M/m)^2 = 0.01153, 9/8 - B^2 = 0.007313, 4/(3pi) - M = 0.004985, (9/8)^(1/4) - C_delta = 0.00265
+    mpmath delta = 2.0943: 9/8 - (M/m)^2 = 0.125, 9/8 - B^2 = 0.125, 4/(3pi) - M = 0.09107, (9/8)^(1/4) - C_delta = 0.02988
+    mpmath delta = 2.0944: 9/8 - (M/m)^2 = 0.125, 9/8 - B^2 = 0.125, 4/(3pi) - M = 0.09108, (9/8)^(1/4) - C_delta = 0.02988
+  identities 1-a^2=(1-y)(4y-1)^2, c^2-a^2=8y(1-y)(2y-1)=sin(d)sin(d/2), c-a=4c sin^2(d/4): max error 1.08e-40
+
+(5) Theorem A end to end: Gram-Schmidt of e_{j delta} in L^2(W) by quadrature in x (mpmath 120 digits), N = 24
+  delta = 0.2: sup_I |GS basis| = 1.0587965 <= B_delta = 1.0601077; grid max W = 0.4236171 (M_delta 0.4236171), grid min_I W = 0.3997224 (m_delta 0.3997224); rescaled constant 1.029455 < (9/8)^(1/4)
+  delta = 1.0: sup_I |GS basis| = 1.0467354 <= B_delta = 1.0468458; grid max W = 0.4043298 (M_delta 0.4043298), grid min_I W = 0.3888455 (m_delta 0.3888455); rescaled constant 1.019716 < (9/8)^(1/4)
+  delta = 2.0: sup_I |GS basis| = 1.0053511 <= B_delta = 1.0053519; grid max W = 0.3416822 (M_delta 0.3416822), grid min_I W = 0.3414257 (m_delta 0.3414257); rescaled constant 1.000376 < (9/8)^(1/4)
+
+(6) Theorem B: Loewdin bases for gamma_0-separated sets (double precision)
+  progression step gamma_0, N=500: max column sum 0.2241 (<= 1/2), ||G^-1/2||_1->1 = 1.1036 (<= 2^1/2), lambda_min 0.9495, sup_I |u| = 1.0315 (<= 2^1/2); rescaled sup 0.7610
+  gaps gamma_0 or gamma_0+0.37 at random, N=400: max column sum 0.2275 (<= 1/2), ||G^-1/2||_1->1 = 1.1068 (<= 2^1/2), lambda_min 0.9404, sup_I |u| = 1.0282 (<= 2^1/2); rescaled sup 0.7586
+  gaps uniform in [gamma_0, 2 gamma_0], N=400: max column sum 0.1620 (<= 1/2), ||G^-1/2||_1->1 = 1.0815 (<= 2^1/2), lambda_min 0.9102, sup_I |u| = 1.0523 (<= 2^1/2); rescaled sup 0.7764
+
+(7) Theorem C: (5.3) vs quadrature; Watson; constants; end-to-end test with unequal clusters at gap 4.6 n_*^2
+  (5.3) vs scipy quadrature at 5 parameter triples: max deviation 1.66e-15
+  Watson (scipy): max (pi/2)(x^2-nu^2)^(1/2)(J^2+Y^2) over nu in {0.5,...,100}, x in (nu, 11 nu] = 0.999999890589; increasing: True
+  Watson (mpmath, 40 digits, x = 11, 100, 1000, 10^4 times nu): max value 1 - 1.25e-13, increasing along x
+  K_W = 0.8573827581; max over integers 1<=nu<=300, 2nu<=x<=2nu+400 of |J_nu(x)| x^(1/2)/K_W = 0.999992
+  4 K_W zeta(3/2)(2/3)^(3/2) = 4.876782932; / 4.6^(3/2) = 0.4943069057; 4 c_L zeta(4/3)(2/3)^(4/3) = 6.591282407; / 7^(4/3) = 0.4922350479
+  zeta(3/2) = 2.612375349, (2/3)^(3/2) = 0.544331054, 4.6^(3/2) = 9.865900871
+  sizes [5, 1, 3, 5, 2, 4], n_* = 5, gaps >= 4.6 n_*^2: column-sum norm 0.0366 (bound 0.4944), sup_I |u| = 1.0393 (<= 1.5), final C = 1.029884; quad check 1.1e-15
+  sizes [7, 7, 1, 7], n_* = 7, gaps >= 4.6 n_*^2: column-sum norm 0.0447 (bound 0.4944), sup_I |u| = 1.0389 (<= 1.5), final C = 1.029884; quad check 9.4e-16
+  sizes [4, 2, 4, 1, 3, 4, 4], n_* = 4, gaps >= 4.6 n_*^2: column-sum norm 0.0394 (bound 0.4944), sup_I |u| = 1.0399 (<= 1.5), final C = 1.029884; quad check 9.9e-16
+
+(8) Prop. 3.1 (Legendre on 3I): sup over n < 3000, x in I of |u_n| vs (sqrt2/pi)^(1/2)
+  sup = 0.6709381277 < (sqrt2/pi)^(1/2) = 0.6709382670 < 0.671
+
+(9) Remark 6.1 / (1.1): K_{1_{3I}}(x,x) <= N on I for random sets (mpmath 80 digits)
+  N = 6: max_I K(x,x)/N = 0.28636 (<= 1)
+  N = 12: max_I K(x,x)/N = 0.360098 (<= 1)
+
+total time 19.3 s
