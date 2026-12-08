@@ -40,7 +40,7 @@ No theorem, proposition, lemma or corollary claims more than the verified list, 
 - Lemma 5.2 is correct: energy estimate, $\|W\|\le\|w\|$, Plancherel for $\|\Lambda\Theta\|=\|\nabla\Theta\|$, the $y=(\|w\|^2+\eta^2)^{1/2}$ device, and Gronwall.
 - Lemma 5.4 is correct: $\int\chi_0=1$, $\|\nabla\chi_0\|^2=\frac{12}\pi$, $\|\partial_e\chi_0\|^2=\frac6\pi$, the scaling $r^{-2}$, and the minimum $\frac32r_\delta H=(\frac{27}4\kappa_0\delta H^2)^{1/3}$.
 - The proof of Theorem C is correct: $\Gamma\le2\pi H$ (mean-zero derivatives) and $r_\delta\le\frac23Ka/H\le\frac{2\pi}3$.
-- Corollary 5.5 is correct. Its proof is a direct argument (Lemmas 5.2 and 5.4 with $M\to\infty$ and then $r\to0$); it is *not* obtained by letting $M\to\infty$ in Theorem C, which would give only half the ratio (R5).
+- Corollary 5.5 is correct. Its proof is a direct argument (Lemmas 5.2 and 5.4 with $M\to\infty$ and then $r\to0$); it is *not* obtained by letting $M\to\infty$ in Theorem C, which would give only half the ratio (R4).
 
 **§6 (Theorem D, Corollary E).**
 - Theorem 6.1 is quoted exactly from DEJ v3, Appendix A, subsubsection "Gradient growth for SQG in $\T^2$ near $\sin(x_2)$" (checked against the arXiv source; see duty 3). There are two announced notational edits: $\omega^*=\sin(x_2)$ is inserted inline, and "SQG (eq)" becomes "(6.1)". Display (6.1) also correctly fixes a typo in the source ("$u=\nabla^\perp\psi=-(-\Delta)^{-1/2}\omega$").
@@ -138,16 +138,18 @@ The docstring says it runs in "about 10 seconds"; this is harmless (O11).
 | saddle, 32, 512, 30 | 1.34831 (8.81) | 1.3483 |
 | saddle, 48, 768, 26 | 1.93284 (9.93) | 1.9328 |
 | saddle, 64, 768, 24 | 2.73856 (18.49) | 2.7387 (constructor: 2.73865 at $N=1024$, 2.73856 at $N=768$) |
+| saddle, 64, 1024, 24 | 2.73865 (18.48) | 2.7387 (constructor 2.73865 at 18.48) |
 | saddle, 96, 1536, 14 | 4.09076 (11.25) | 4.0908 (constructor 4.09076 at 11.25) |
+| saddle, inviscid, 1536, 11 | 31.277 (11, still increasing; tail $4\cdot10^{-5}$) | "about 31" (constructor 31.265, run with $M=10^6$) |
 
-So all eight datum-A entries and the inviscid datum-A claim are reproduced, and so are the saddle entries at $M=16,32,48,96$. At $M=64$ and $N=768$ three independently written solvers (the constructor's, the hostile audit's and this one) all give $2.73856$ at $s=18.49$. The table shows the constructor's $N=1024$ value. Pending runs: saddle at $M=64$ with $N=1024$, and the inviscid saddle run.
+So every entry of Table 1 and both inviscid claims are reproduced, at the constructor's resolutions. For the saddle datum at $M=64$ the fourth decimal depends on the resolution. At $N=768$ three independently written solvers (the constructor's, the hostile audit's and this one) all give $2.73856$ at $s=18.49$; at $N=1024$ this solver gives the table's $2.73865$. The inviscid saddle run here is exactly inviscid, whereas the constructor's used $M=10^6$; the two agree to $0.04\%$. All runs are in `code_audit1/rerun_*.txt`, with $\cR$ histories.
 
 The §7 text checks out:
 - $\cR_{\max}/M=0.042,0.040,0.043,0.043$ follows from the table entries.
-- "about 3.6 at $s=16$" and "about 31 at $s=11$" agree with the stored constructor runs: 3.62623, and 31.26 at $N=1536$.
-- The slope "from 0.17 to about 0.8" is the constructor's slope on $4\le s\le10.4$; I recomputed it from the stored history. The paper omits the interval (O12).
+- "about 3.6 at $s=16$" and "about 31 at $s=11$" agree with the stored constructor runs (3.62623, and 31.26 at $N=1536$) and with this audit's runs (3.62668 and 31.277).
+- The slope "from 0.17 to about 0.8" is the slope on $4\le s\le10.4$. I recomputed it from the constructor's stored history. This audit's inviscid run gives $0.17$ averaged over $4\le s\le5$ and $0.83$ on $10.1\le s\le10.7$; near $s=0$ the slope is about $0.01$. The paper omits the interval (O12).
 
-The claim that the entries "were reproduced to the digits shown by an independently written solver" is not accurate for the saddle datum at $M=64$. The independent run (hostile audit, $N=768$) gave $2.73856$, which rounds to $2.7386$; Table 1 shows $2.7387$, the constructor's $N=1024$ value $2.73865$ (R4). This is a resolution effect of $9\cdot10^{-5}$ and harmless in substance, but the sentence should say what was done.
+The paper says the entries "were reproduced to the digits shown by an independently written solver". This refers to the hostile audit's runs. For the saddle datum at $M=64$ that run was at $N=768$ and gave $2.73856$, which rounds to $2.7386$, not $2.7387$. With this audit's $N=1024$ rerun the sentence is now true in substance, so the point is optional; the sentence could also be made more informative (O16).
 
 ## Duty 5 — build, PDF and hygiene
 
@@ -169,9 +171,8 @@ The paper is precise and in plain mathematical English. It credits prior work ca
 - One false general claim in §7 (R2).
 - One missing hypothesis (R3).
 - One misprinted identity (R1).
-- One inaccurate reproduction claim (R4).
-- One imprecise attribution in the introduction (R5).
-- Several small wording points (O-list).
+- One imprecise attribution in the introduction (R4).
+- Several small wording points (O-list), including a reproduction sentence in §7 that is true in substance but imprecise (O16).
 
 ## Required changes
 
@@ -192,14 +193,7 @@ The reason: in context ("for each datum $\cR_{\max}$ increases with $M$ …") a 
 by
 "transported by a steady divergence-free velocity field $u$ with the same symmetries"
 
-**R4 (§7, last sentence of the "Growth ratios" paragraph).** Replace
-"The entries for datum A at $M=16,32,64$ and for the saddle datum at $M=32,64$ were reproduced to the digits shown by an independently written solver."
-by
-"The entries for datum A at $M=16,32,64$ and for the saddle datum at $M=32$ were reproduced to the digits shown by an independently written solver; for the saddle datum at $M=64$ it gave $2.73856$ at $N=768$, against $2.73865$ at $N=1024$ for the entry shown."
-
-The reason: the independent run was at $N=768$ and gave $2.73856$, which rounds to $2.7386$, not $2.7387$. This audit's solver gives the same $2.73856$ at $N=768$, so the difference is one of resolution, not an error in either solver.
-
-**R5 (§1.3, after Theorem C).** Replace
+**R4 (§1.3, after Theorem C).** Replace
 "Letting $M\to\infty$ in Theorem~\ref{thm:C} we obtain (Corollary~\ref{cor:qual})"
 by
 "Letting $M\to\infty$ in the proof of Theorem~\ref{thm:C} we obtain (Corollary~\ref{cor:qual})"
@@ -224,7 +218,8 @@ The reason: the hypothesis $\Gamma\ge2Ka$ of Theorem C gives only $\lim G_\T\ge\
 - **O12 (§7).** Replace "with $d\log\cR/ds$ increasing from $0.17$ to about $0.8$" by "with $d\log\cR/ds$ increasing from $0.17$ to about $0.8$ on $4\le s\le10.4$".
 - **O13 (build).** `\pdfsuppressptexinfo=-1` would remove the pdfTeX banner from the PDF.
 - **O14 (§6.1).** In the compiled v3 the quoted result is Theorem A.9, in §A.4.2. Citing it as "\cite[v3, Theorem~A.9]{DEJ}" in the theorem label and in the sentence before it would pin it down. The paper currently identifies it only by the subsection title, which is accurate.
-- **O15 (§1.4, "The inviscid equation").** "Small-scale creation … has been proved for several norms" lists \cite[Theorem~3.10]{DEJ}, whose published proof relies on the false Theorem 2.5. The same paragraph does end by pointing to §6.1. Consider "(stated in \cite[Theorem~3.10]{DEJ} in the form ``blow-up or linear growth''; see \S\ref{sec:DEJ} for its status)".
+- **O15 (§1.4, "The inviscid equation").** "Small-scale creation … has been proved for several norms" lists \cite[Theorem~3.10]{DEJ}, whose published proof relies on the false Theorem 2.5. The same paragraph does end by pointing to §6.1. Consider replacing "(Drivas, Elgindi and Jeong \cite[Theorem~3.10]{DEJ}, in the form ``blow-up or linear growth'')" by "(stated by Drivas, Elgindi and Jeong \cite[Theorem~3.10]{DEJ} in the form ``blow-up or linear growth''; see \S\ref{sec:DEJ} for its status)".
+- **O16 (§7, last sentence of the "Growth ratios" paragraph).** The sentence refers to the hostile audit's runs, which gave $2.73856$ (that is, $2.7386$) for the saddle datum at $M=64$, because they used $N=768$. This audit's reruns reproduce every entry of Table 1 to the digits shown, including $2.73865$ at $N=1024$, so the sentence is true in substance. A more informative version: replace "The entries for datum A at $M=16,32,64$ and for the saddle datum at $M=32,64$ were reproduced to the digits shown by an independently written solver." by "All entries of the table were reproduced to the digits shown by independently written solvers at the same resolutions; for the saddle datum at $M=64$ the value at $N=768$ is $2.73856$."
 
 ## Verdict
 
