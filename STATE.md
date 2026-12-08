@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:06 PT (= 21:06 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
+Last updated: 2026-12-08 13:14 PT (= 21:14 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -444,7 +444,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (cuboctahedral pattern); c_0 = 0.0010820723 confirmed; Lemma T plausible and sufficient but unproved. MUST CITE Leydold's 1993 thesis
   (Thm 1 p. 63; Remark p. 66 conjectures k²+k+1 maximal for nonsingular even degree ⇔ c_N = 1/4): Thm 4 would disprove it.
   **Interim verdict (12:34 PT): VERIFIED Prop 1, Thm 3 → N089 PARTIAL (modest)**; Thm 4 conditional; NOTE §5 and the openness block corrected;
-  Leydold added to the openness block. Waiting for Lemma T (bc-c2fcd874…), then its audit + a blind check of Thm 4, then a paper.
+  Leydold added to the openness block. Lemma T proved in full by constructor A (13:00 PT; constructor_A_lemmaT.md, md5 eefbebd5…, commit 4380792):
+  Theorem 4 claimed unconditional, c_N ≥ 1/4 + c_0(1/28) = 0.2510821 (n ∈ 28ℕ, n ≥ 1008), which would disprove Leydold's 1993 conjecture for large
+  even degree. Checks running: hostile audit of Lemma T + Thm 4 (audit_hostile_lemmaT.md; bc-5eb96163…), blind level 1 on c_N > 1/4 from the
+  statement only (blind_reconstruction_T4_L1.md; bc-026d2016…) and, in parallel because of the stakes, blind level 2 with the statements-only file
+  blind_statements_T4.md (blind_reconstruction_T4_L2.md; bc-20de0fac…). Paper after the verdict.
 - barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Constructor A done (12:54 PT; unaudited; commit f8c0757, md5 36d60ad3…):
   Thm A (first-variation kernel trivial for irrational / odd-denominator rotation numbers), Prop 2 (reproof of Barker–Larman Lemma 2: equal rotation
   numbers p/N, N even ≥ 4), Thm C (uniqueness near discs with q odd in finite-dimensional classes; ≤ 3 intersection components ⇒ K₁ = K₂), Prop 4
