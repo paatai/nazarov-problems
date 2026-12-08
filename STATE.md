@@ -13,19 +13,14 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 68
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 69
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
-cww-constant (17), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (15), intersection-twisted (17),
+cww-constant (17), density-zero-spectrum (15), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (15), intersection-twisted (17),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (14), rademacher-exponent (16), random-sparse-zygmund (18), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), schwartz-interpolation (20), semi-one-sided (16),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 
 ## Papers in progress
-- density-zero-spectrum (N161): paper drafted (23:48 PT; 14 pp.); paper audit 2 (00:26 PT): PASS WITH FIXES (no error; SCOPE: periodization
-  also excludes fast Riesz/lattice skeletons, so Theorem 1 is new only where every periodization has full measure — none known; the density-zero
-  skeletons of Cor. 1.1 lie in 4Wℤ and are excluded for all functions by Cor. 3.4(a); Problem 2 restricted; two wording fixes); audit 1 (00:31 PT):
-  PASS WITH FIXES (same scope point via Nazarov's partition condition (3.4); norm balls; citation). problems.yaml N161 wording toned down (00:32 PT).
-  Revision 1 done (00:48 PT; 15 pp.; one scope statement; C_J renamed L_{J,0}); re-review: audit 2 PASS (00:56 PT); audit 1 running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
@@ -162,7 +157,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   measure): constructor A (21:59 PT; unaudited): open; negative partial results (Theorem B: no indicator on separated skeletons; Theorem L: no
   function on fast lacunary spectra; Theorem H: no zero divisors). Blind (22:41 PT): D1–D4 all VALID, D2–D4 even without the growth /
   independence hypotheses (Benedicks periodization). Hostile (22:57 PT): no fatal error; Theorems B, H new AFAWCT; Theorem L / L_d known
-  (Nazarov 1993 §3.5). **VERIFIED → N161 PARTIAL in repo.** Paper drafted (23:48 PT; 14 pp.); paper audits running.
+  (Nazarov 1993 §3.5). **VERIFIED → N161 PARTIAL in repo.** Paper FINAL (00:58 PT; 15 pp.; both paper audits pass revision 1).
 
 ## Fifteenth wave (launched 18:45 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - sat-composition (P044-Q2 / N167, SAT composition operators when φ(0) ≠ 0): constructor A (19:21 PT; unaudited) claims the

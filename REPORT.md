@@ -11,7 +11,7 @@ This report summarizes a 72-hour research hunt (December 6–8, 2026) for still-
 - **Solved in this repository:** 37 (29 answered positively or constructively, 8 disproved).
 - **Partially solved in this repository:** 42 (the question itself remains open).
 - **Open, with no verified result of this project:** 115 (55 still open in the literature, 25 partially solved by others, 35 of unclear status).
-- **Papers:** 68 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 69 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -84,7 +84,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N146 | partial | Level sets of logarithmic potentials and the ideal bound \|E\|^c | the ideal bound fails even up to constants (κ(c)=0); the exponent c+ε version remains open | [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf) |
 | N147 | partial | Capacity of sublevel sets of logarithmic potentials in the disc | partial (modest): the question is made precise (open form: for logarithmic potentials of mass at most 1 that are nonpositive on the disc, and delta bounded below, is cap{u <= -c delta} >= (cap E)^(c+epsilon) once cap E is small?); relative to the disc (Green … | [Capacity of sublevel sets of logarithmic potentials in the disc: an exact Green-capacity bound and Möbius obstructions](paper/disc-capacity/main.pdf) |
 | N152 | solved | Respectable matrix functions have empty interior in L^p | answer NO: weird matrix functions are dense in L^p(M_{m,n}) for every 2 ≤ p < ∞ and m, n ≥ 2 (a Möbius-concentrated copy of a weird function added to any Φ stays weird), so the respectable set has empty interior and diag(z̄, 0) is not an interior point; BNP's … | [Weird matrix functions are dense in L^p: on a question of Baratchart, Nazarov and Peller](paper/respectable-interior/main.pdf) |
-| N161 | partial | Sparse spectra excluded for functions supported on sets of finite measure | partial: the question (is there a nonzero function supported on a set of finite measure whose spectrum has uniform density zero?) remains open. Verified: no indicator function of a set of finite positive measure has its spectrum in Lambda + [-W, W] when … | [Spectra on separated skeletons and a question of Nazarov and Olevskii](paper/density-zero-spectrum/main.pdf) (in preparation) |
+| N161 | partial | Sparse spectra excluded for functions supported on sets of finite measure | partial: the question (is there a nonzero function supported on a set of finite measure whose spectrum has uniform density zero?) remains open. Verified: no indicator function of a set of finite positive measure has its spectrum in Lambda + [-W, W] when … | [Spectra on separated skeletons and a question of Nazarov and Olevskii](paper/density-zero-spectrum/main.pdf) |
 | N162 | partial | Polynomial Lebesgue constants of Leja points on circles and discs | partial: the Andrievskii–Nazarov ratio transforms under Möbius maps with a one-signed factor, so putting the pole at the antipode maps a circle to a line without loss and the real Key Lemma applies; hence the Lebesgue constants of tau-Leja sequences grow … | [Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer](paper/leja-complex/main.pdf) |
 | N163 | solved | Schwartz-convergent Fourier interpolation for supercritical pairs | verified (passed hostile audit and blind reconstruction; blind at level 2) — answer YES: for every supercritical pair (Λ, M) there are functions a_λ, b_μ in the Schwartz class, independent of s, such that f = Σ f(λ)a_λ + Σ f̂(μ)b_μ converges absolutely in 𝒮 … | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) |
 | N165 | partial | Lower bounds for gradient growth in the critical SQG equation | partial: the first lower bound beyond the trivial one: for an explicit datum of size M the gradient starts to grow at the exact rate M/8 - 4/3, so G(M) > 1 for M > 32/3 (on the torus and on the plane); for M below 0.0608 nothing grows (known in substance); … | [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) |
@@ -131,7 +131,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-68 final papers (each passed two independent paper audits), 1135 pages in total.
+69 final papers (each passed two independent paper audits), 1150 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -146,7 +146,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [On γ-uniform L^∞ bounds for a Fokker–Planck flow arising in chemotaxis-enhanced reactions](paper/chemotaxis-bound/main.pdf) | N178, N179 | 13 | final |
 | [On the dimension dependence of convex body domination](paper/convex-body-domination/main.pdf) | N032 | 17 | final |
 | [On the Gaussian constant of a Bellman function associated with the Chang–Wilson–Wolff theorem](paper/cww-constant/main.pdf) | N033, N034 | 17 | final |
-| [Spectra on separated skeletons and a question of Nazarov and Olevskii](paper/density-zero-spectrum/main.pdf) | N161 | 14 | in preparation |
+| [Spectra on separated skeletons and a question of Nazarov and Olevskii](paper/density-zero-spectrum/main.pdf) | N161 | 15 | final |
 | [Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and gap certificates](paper/dilation-lifting/main.pdf) | N104 | 21 | final |
 | [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) | N105 | 15 | final |
 | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) | N137 | 19 | final |

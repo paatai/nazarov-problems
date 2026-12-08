@@ -577,3 +577,4 @@
 - 2026-12-08 00:28 PT — semi-one-sided paper FINAL (paper 68; both paper auditors PASS on revision 1; 16 pp.; "On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem"). README and REPORT updated.
 - 2026-12-08 00:32 PT — density-zero-spectrum paper audit 1: PASS WITH FIXES (all proofs correct; the same scope correction via Nazarov's partition condition). N161 status wording toned down (Theorem 1 new only in its generality; the zero-divisor theorem new). Revision 1 delegated to the paper writer.
 - 2026-12-08 00:48 PT — density-zero-spectrum paper revision 1 (all required fixes of both audits; one consistent scope statement; 15 pp.). Sent to both auditors for confirmation.
+- 2026-12-08 00:58 PT — density-zero-spectrum paper FINAL (paper 69; both paper auditors PASS on revision 1; 15 pp.; "Spectra on separated skeletons and a question of Nazarov and Olevskii"). README and REPORT updated.

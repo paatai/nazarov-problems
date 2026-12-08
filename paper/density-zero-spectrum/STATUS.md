@@ -243,7 +243,10 @@ to standard output; run as `python3 -B checks.py`). Evidence only. It checks, mo
   12770e67d3cca47fa024aede222df18d, `main.pdf` md5 da3d1bc7ec8ff2dc6be91e27c85900c1, 15 pp.
 
 ## Status
-**Awaiting confirmation of revision 1 by both paper auditors.** The paper is not final. Credit: Theorem 1 new in its generality,
+**FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on main.tex md5 12770e67…, main.pdf md5 da3d1bc7…, 15 pp.).
+Credit as recorded in `targets/density-zero-spectrum/AUDIT.md` and the paper audits: Theorem 1 new in its generality (no known Riesz skeleton where it adds
+information beyond Nazarov's condition (3.4) or periodization); Theorem 2 (no zero divisors; recurrence) new as far as we can tell; the question open
+(N161 PARTIAL). Marked final 2026-12-08 00:58 PT. The paper is not final. Credit: Theorem 1 new in its generality,
 with information beyond Nazarov's condition (3.4) and the periodization argument only for separated sets whose periodizations
 all have full measure (no such Riesz skeleton is known); Theorem 2 (constructor's H) new as far as we can tell and not affected;
 Theorem L and Corollary L_d known (Corollary 3.6; Nazarov 1993 §3.5); Propositions 3.3, 4.2, 7.3 known methods; Proposition 7.2
