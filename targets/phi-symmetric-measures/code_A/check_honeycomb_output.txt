@@ -1,0 +1,13 @@
+Proposition H: three-coset triangular configurations
+  w=(1, 1, 0): 250 centres x 41 scales, max |H|/sum|x-y|phi w = 8.03e-13
+  w=(1, 2, 0): 250 centres x 41 scales, max |H|/sum|x-y|phi w = 8.03e-13
+  w=(1, 2, 3): 379 centres x 41 scales, max |H|/sum|x-y|phi w = 1.00e-12
+  w=(5, 1, 1): 379 centres x 41 scales, max |H|/sum|x-y|phi w = 1.05e-12
+  w=(1, 1, 1): 379 centres x 41 scales, max |H|/sum|x-y|phi w = 9.54e-13
+Controls (must be visibly non-zero)
+  Z^2 with weights 1+((x+2y) mod 3): max ratio = 3.54e-01
+  honeycomb minus one atom: max ratio = 5.00e-01
+  Z with 3-periodic weights: max ratio = 5.00e-01
+  Z with 2-periodic weights (Theorem 1, symmetric): max ratio = 8.76e-17
+Combinatorics: honeycomb support A u (A+v) and the point 2v = 2*v - 0
+  distance from 2v to the honeycomb = 0.577350 (positive => 2v not in support)

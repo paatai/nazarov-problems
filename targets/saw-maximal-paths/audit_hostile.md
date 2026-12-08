@@ -347,8 +347,8 @@ Searches (all recorded; raw arXiv output in `/tmp/arxiv_searches.txt`, not kept 
    Nakajima, J. Stat. Phys. 174 (2019) 259–275 (arXiv:1709.03647); Nakajima, divergence of shape fluctuations in FPP
    (arXiv:1706.03493); Fukushima–Junk, PTRF 183 (2022) 1119 (number of open oriented paths, zero-temperature polymer);
    Berger–Torri, directed polymers in heavy-tail environment (arXiv:1802.03355); continuum directed FPP, maximal jump
-   (arXiv:1912.11728); number of shortest paths in graphs (arXiv:2311.10014); two surveys of Kesten's work; one polymer
-   adsorption paper. None treats non-directed (self-avoiding) maximal paths.
+   (arXiv:1912.11728); number of shortest paths in graphs (arXiv:2311.10014); a survey and a publication list of Kesten's
+   work; one polymer adsorption paper. None treats non-directed (self-avoiding) maximal paths.
 2. zbMATH Open (DKNPS = Zbl 1459.60195; the cited-by query is not exposed by the API). Title search "greedy lattice paths":
    Martin (2002); Gouéré–Marchand (2008); He–Shen (2006, Gaoxiao Yingyong Shuxue Xuebao); Chang–Zheng, Acta Math. Sin.
    Engl. Ser. 40 (2024) 2213 (arXiv:2202.07558). All concern the growth or limit of M_n, not the number of maximisers.
