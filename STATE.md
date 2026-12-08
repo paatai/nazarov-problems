@@ -147,6 +147,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Junk–Lacoin 2025). New AFAWCT: Theorem D (upper bound), infinite-horizon Theorem A. Open: densities, rest of weak disorder. Paper FINAL
   (10:59 PT; 16 pp.; both re-reviews PASS).
 
+## Follow-up constructors B (launched 01:28 PT 2026-12-08)
+- semi-one-sided (N134): the missing lemma (L*) (bc-b8d0c192…, launched 00:05 PT).
+- quasisymmetry-scale (N083): question (a) beyond j_{0,1} (non-sign-definite backgrounds; growing scales; obstructions) (bc-44cf173a…).
+- hinf-large (N140): the sharp exponent of 1/β (γ < 4; lower bounds) (bc-079d3cad…).
+
 ## Sixteenth wave (launched 20:36 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - semi-one-sided (P005-Q5 / N134, semi-one-sided uniqueness without the logarithmic factor): constructor A (22:07 PT; unaudited): Q5 open;
   C > π necessary; log-free for actual tails / monotone pointwise majorants; 64 + ε; log log for polynomially close spectra; missing lemma (L*).
