@@ -1,21 +1,22 @@
-c=1.0 w=-1.00 inH=False  u=-4.58090e+5  -P_n(cos theta)=-0.764739
-c=1.0 w=-0.500 inH=False  u=-718.461  -P_n(cos theta)=-0.938344
-c=1.0 w=[0.900 +/- 1e-8]j inH=False  u=84483.3  -P_n(cos theta)=-0.807143
-c=1.0 w=[0.600 +/- 3e-8] + 0.750j inH=False  u=74961.0  -P_n(cos theta)=-0.781909
-c=1.0 w=[-0.300 +/- 3e-8] + [0.900 +/- 1e-8]j inH=False  u=-1.76089e+5  -P_n(cos theta)=-0.786926
-c=1.0 w=[0.800 +/- 1e-8] inH=True  u=1.46775e+5  -P_n(cos theta)=-0.845980
-c=1.0 w=[0.300 +/- 3e-8] + [0.200 +/- 1e-8]j inH=True  u=-104.600  -P_n(cos theta)=-0.967696
-c=2.0 w=-1.00 inH=False  u=-4.25648e+5  -P_n(cos theta)=-0.222690
-c=2.0 w=-0.500 inH=False  u=-705.523  -P_n(cos theta)=-0.764739
-c=2.0 w=[0.900 +/- 1e-8]j inH=False  u=79102.3  -P_n(cos theta)=-0.338896
-c=2.0 w=[0.600 +/- 3e-8] + 0.750j inH=False  u=68118.9  -P_n(cos theta)=-0.268495
-c=2.0 w=[-0.300 +/- 3e-8] + [0.900 +/- 1e-8]j inH=False  u=-1.64266e+5  -P_n(cos theta)=-0.282200
-c=2.0 w=[0.800 +/- 1e-8] inH=True  u=1.39245e+5  -P_n(cos theta)=-0.454452
-c=2.0 w=[0.300 +/- 3e-8] + [0.200 +/- 1e-8]j inH=True  u=-102.996  -P_n(cos theta)=-0.873911
-c=2.7 w=-1.00 inH=False  u=-3.92481e+5  -P_n(cos theta)=0.143691
-c=2.7 w=-0.500 inH=False  u=-691.587  -P_n(cos theta)=-0.592969
-c=2.7 w=[0.900 +/- 1e-8]j inH=False  u=73555.9  -P_n(cos theta)=0.0143002
-c=2.7 w=[0.600 +/- 3e-8] + 0.750j inH=False  u=61230.3  -P_n(cos theta)=0.0949044
-c=2.7 w=[-0.300 +/- 3e-8] + [0.900 +/- 1e-8]j inH=False  u=-1.52128e+5  -P_n(cos theta)=0.0797328
-c=2.7 w=[0.800 +/- 1e-8] inH=True  u=1.31395e+5  -P_n(cos theta)=-0.131447
-c=2.7 w=[0.300 +/- 3e-8] + [0.200 +/- 1e-8]j inH=True  u=-101.259  -P_n(cos theta)=-0.776306
+check: truncated series at zeta=-rho: [0.01634538735 +/- 3.13e-12]  exact: [0.01634538590 +/- 4.12e-12]
+c=1.0 w=-1.00 inH=False  u=-0.776585  -P_n(cos theta)=-0.764739
+c=1.0 w=-0.500 inH=False  u=-0.911270  -P_n(cos theta)=-0.938344
+c=1.0 w=[0.900 +/- 1e-8]j inH=False  u=-0.810294  -P_n(cos theta)=-0.807143
+c=1.0 w=[0.600 +/- 3e-8] + 0.750j inH=False  u=-0.767187  -P_n(cos theta)=-0.781909
+c=1.0 w=[-0.300 +/- 3e-8] + [0.900 +/- 1e-8]j inH=False  u=-0.798121  -P_n(cos theta)=-0.786926
+c=1.0 w=[0.800 +/- 1e-8] inH=True  u=2.71894e+12  -P_n(cos theta)=-0.845980
+c=1.0 w=[0.300 +/- 3e-8] + [0.200 +/- 1e-8]j inH=True  u=-8.38715  -P_n(cos theta)=-0.967696
+c=2.0 w=-1.00 inH=False  u=-0.287156  -P_n(cos theta)=-0.222690
+c=2.0 w=-0.500 inH=False  u=-0.775211  -P_n(cos theta)=-0.764739
+c=2.0 w=[0.900 +/- 1e-8]j inH=False  u=-0.342583  -P_n(cos theta)=-0.338896
+c=2.0 w=[0.600 +/- 3e-8] + 0.750j inH=False  u=-0.224739  -P_n(cos theta)=-0.268495
+c=2.0 w=[-0.300 +/- 3e-8] + [0.900 +/- 1e-8]j inH=False  u=-0.310706  -P_n(cos theta)=-0.282200
+c=2.0 w=[0.800 +/- 1e-8] inH=True  u=2.69864e+12  -P_n(cos theta)=-0.454452
+c=2.0 w=[0.300 +/- 3e-8] + [0.200 +/- 1e-8]j inH=True  u=-7.70121  -P_n(cos theta)=-0.873911
+c=2.7 w=-1.00 inH=False  u=0.0626795  -P_n(cos theta)=0.143691
+c=2.7 w=-0.500 inH=False  u=-0.638463  -P_n(cos theta)=-0.592969
+c=2.7 w=[0.900 +/- 1e-8]j inH=False  u=0.0181997  -P_n(cos theta)=0.0143002
+c=2.7 w=[0.600 +/- 3e-8] + 0.750j inH=False  u=0.149254  -P_n(cos theta)=0.0949044
+c=2.7 w=[-0.300 +/- 3e-8] + [0.900 +/- 1e-8]j inH=False  u=0.0517702  -P_n(cos theta)=0.0797328
+c=2.7 w=[0.800 +/- 1e-8] inH=True  u=2.67656e+12  -P_n(cos theta)=-0.131447
+c=2.7 w=[0.300 +/- 3e-8] + [0.200 +/- 1e-8]j inH=True  u=-6.96173  -P_n(cos theta)=-0.776306

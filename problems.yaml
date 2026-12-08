@@ -1005,8 +1005,20 @@ problems:
   year: 2012
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the maximum principle sup over space of |R^s mu| <= C sup over supp mu of |R^s mu| (measures with continuous density, 1 <= s < d-1) is neither proved nor refuted, but its best constant C*(d,s) is pinned down on natural subclasses. For measures with continuous density on an m-plane, m-1 <= s < m, the sharp constant is exactly rho_m(s) = Gamma((m-s)/2)Gamma((m+1)/2)/(Gamma(m/2)Gamma((m+1-s)/2)) (approached, never attained; pi/2 in R^3 at s = 1). Consequently C*(d,s) >= rho_m(s), which tends to infinity as s increases to m, for every integer m <= d-1 and all 0 < s < m: no constant is uniform near the integers, and the Eiderman–Nazarov constant for 0 < s < 1 must blow up as s increases to 1. A curvature construction (a uniformly charged sphere plus a rescaled planar profile at a pole) gives C*(d,s) >= (1 + rho_m(s)^2)^(1/2), for instance C*(3,1) >= 1.8620. Also: the principle holds at s = 1 for measures on round spheres in R^3, and for 0 < s < d-1 it is equivalent to a density form. New as far as we can tell, except the Menger-curvature identity at s = 1 (Melnikov–Verdera). Open: the principle itself, in particular d = 3 and 1 <= s < 2.'
   openness_file: catalog/openness/B_riesz.md
+  target: riesz-max-principle
+  progress: partial
+  result: partial
+  short_title: Sharp constants in the maximum principle for Riesz transforms
+  keywords:
+  - Riesz transforms
+  - maximum principle
+  - sharp constants
+  - planar measures
+  - Gamma function identities
+  - lower bounds
+  - nonhomogeneous harmonic analysis
 - id: N048
   slug: power-type-instead-of-logarithmic-dependence-on
   title: Power-type instead of logarithmic dependence on the number of large-density scales

@@ -171,7 +171,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - riesz-max-principle (P118-Q1 / N047, maximum principle for s-Riesz transforms, 1 ≤ s < d − 1): constructor A (15:58 PT; unaudited): not refuted;
   sharp planar constant ρ_m(s); C*(d,s) ≥ ρ_m(s) → ∞ as s ↑ m (every integer m ≤ d−1; EN18 constant unbounded near s = 1); C*(d,s) ≥ (1+ρ_m²)^{1/2}
   (C*(3,1) ≥ 1.862); s = 1 on spheres; open: MP(3,s), s ∈ [1,2). Hostile (16:29 PT): no fatal error, all [proved] claims hold (minor fixes:
-  supremum not attained, decimals rounded down, continuous thickening); Thms 2.6, 4.5, 4.7 new AFAWCT; L15 known. Blind (bc-f3961d04…): running.
+  supremum not attained, decimals rounded down, continuous thickening); Thms 2.6, 4.5, 4.7 new AFAWCT; L15 known. Blind (16:57 PT): all six
+  VALID. **VERIFIED → N047 PARTIAL in repo.** Paper writer: launching (paper/riesz-max-principle/).
 - rademacher-exponent (P090-Q2 / N080, sharp exponent for Rademacher Fourier series): **N080 PARTIAL** (hostile + blind; 15:10 PT):
   κ* ≤ 4 (from 6; new AFAWCT) via the dimension lemma (bad subspace O(log 1/μ), Hanson–Wright; sharp); 2 ≤ κ* ≤ 4; open: sharp value (DL ⇒ 3).
   Paper drafted (15:53 PT; paper/rademacher-exponent/, 16 pp.; 14 items beyond the verified list, numbered in STATUS.md).

@@ -298,7 +298,9 @@ E ∩ N = ⋃_{k ∈ P} {Δ_k = 0}.
 ```
 **VALID.** This is where the double-connection issue of level 1 would enter, and by the Remark of §3 it does not: the
 receiving saddle is always `s2` or `s5`, whose unstable branches reach zeros at **every** `c ∈ K` (L2), so Lemma H applies at
-every point of `E`.
+every point of `E`. With L2 only "off a null set", as stated, step (3) would have a gap at the points of `E` in that null set
+(a chain `s′ → s2 → s5` would make `E` locally larger than `⋃{Δ_k = 0}`). The everywhere-version of L2 (§3) closes this gap.
+So the issue is handled by L2 together with (3), not by (2).
 
 (4) *`V := int E` is open and closed in `Ω_K`.* Let `c_0 ∈ Ω_K ∩ cl V`. Then `c_0 ∈ E` by (2); with `N` as in (3), the
 nonempty open set `V ∩ N` lies in `⋃_{k∈P}{Δ_k = 0}`; if `{Δ_{k_1} = 0}` has empty interior, the nonempty open set
@@ -353,7 +355,40 @@ correction. **VALID WITH FIXES (the fix as at level 1).**
 
 ## 7. Numerics (evidence only; `code_blindB2/`)
 
-(being filled in)
+Method (`flow_w.py`): the flow of `U_c` on the w-sphere (round metric, formula (0.1)); critical points by the level-1
+polynomial method in upper half-space coordinates, polished by Newton's method on the sphere and classified by the
+Riemannian Hessian; separatrices integrated at unit speed (`solve_ivp`, `rtol = 1e−10`, `atol = 1e−12`, step `≤ 0.01`)
+with terminal events at trapping discs of the zeros (radius chosen so that the flow points inwards, Lemma 2.3) and at small
+discs around the other saddles. All runs single-threaded; no failure, no degenerate sample, no "L2 FAILURE" line in any log.
+
+| check | samples | result |
+|---|---|---|
+| `check_crossing.py` (Lemma C and (0.1), computed on the **configuration** sphere with the paper's field `X_A`, independent of `flow_w.U`) | 400 parameters (300 uniform in `K`, 100 uniform in `|c| < 0.99`), 4 mirror circles, 39 971 points | `U_{A_c}∘φ_c − U_c` constant to `3.0·10^{−14}`; **0** violations of the predicted crossing side; min `|cos(X_A, normal)| = 4.1·10^{−5}` (points next to zeros) |
+| `check_L2L3.py K 3000 101` (uniform in `K`) | 3000 | K5 tile pattern 3000/3000; `δ(s2) = {ω,ω²}` and `δ(s5) = {1,ω²}` 3000/3000; `δ(s2) ⊂ R_2`, `δ(s5) ⊂ R_5` 3000/3000; `M = 1`: 2915, `M = 2`: 85 |
+| `check_L2L3.py Omega 1500 102` (`Ω_K` via the `(w, ν)` chart of level-1 K5(d), `|w|−1` log-uniform in `(e^{−4}, e^{2.5})`) | 1500 | everything above 1500/1500; `δ(s′) ⊂ {|w| ≥ 1}` 1500/1500; crossings of `δ(s′)` with `α_2 ∪ α_5`: **0**; endpoints `{1, ω}` (theta) 1500/1500 |
+| `check_L2L3.py OmegaU 800 103` (uniform in `K`, kept iff `M = 2`) | 800 | as above, 800/800; theta 800/800 |
+| `check_L2L3.py OmegaF 800 104` (`ν` within `e^{−9}…e^{−2}` of the fold value `1/2`, i.e. next to `F_0`) | 800 | as above, 800/800; theta 800/800 |
+| `saddle_heights.py 7 300` | 300 in `Ω_K` | `U(s′) > U(s2)` and `U(s′) > U(s5)` in **300/300** |
+| `check_anchor.py` | axis `τ ∈ {−0.2,−0.5,−0.8}`, offsets `ε ∈ {0, 10^{−3}, 10^{−2}}` | see below |
+
+Comments.
+- Crossings were tested on polylines in the chart `v = 1/w` (in which `E_out` is the closed unit disc), ignoring the last 2 %
+  of each separatrix next to the common endpoint. The smallest chordal distance from `δ(s′)` to `{s2, s5}` was `0.054`
+  (Omega; at `c ≈ (0.9987, 0, 0)`, next to the boundary point `W(1)`, where two points of the configuration collide), `0.28`
+  (OmegaU) and `0.014` (OmegaF; at `c ≈ (0.017, 0, −0.80)`, next to the fold surface and the wall `Π_ℝ`). These are far above
+  the integration tolerances.
+- Saddle heights: energy alone never forbids a connection `s′ → s2` or `s′ → s5`. So K4 really needs the analytic
+  open–closed argument of §5; a comparison of critical values cannot replace it.
+- Anchor: on the axis the saddles lie on the rays at `60°, 180°, 300°` with descending endpoints `{1,ω}`, `{ω,ω²}`, `{1,ω²}`.
+  The root finder misses the second maximum `w = ∞` there (`z_c = 0`); it exists by Lemma 6.1(b). Perturbed into `K`
+  (direction `π/6`), `M = 2` and the same endpoints (theta), except `(τ, ε) = (−0.8, 10^{−2})`, which already lies outside `Ω_K`
+  (`M = 1`). This agrees with the `(w, ν)` chart: near the axis `Ω_K` has width `O((1+c_3)^2)` as `c_3 → −1`, about `0.009` in
+  direction `π/6` at `c_3 = −0.8`.
+- **On Conjecture C (evidence only).** All 3 100 two-maxima samples, including those next to the fold surface, have type (2).
+  `Ω_K` is connected, the type is locally constant on `Ω_K ∖ E`, and `E` is a locally finite union of analytic hypersurfaces
+  (§5). Where some `Δ_k` changes sign the type changes: if `δ_k(s′)` passes `s5`, its endpoint switches between `1` and `ω²`,
+  giving type (3). So a second type would fill an open region of `Ω_K` bounded by `E`, and none was met. This is consistent
+  with `𝒯₃ = {(1),(2)}` (Conjecture C for N = 3) but is not a proof; the proofs above exclude only the dumbbell.
 
 ---
 

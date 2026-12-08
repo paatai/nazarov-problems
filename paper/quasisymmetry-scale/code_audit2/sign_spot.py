@@ -8,10 +8,15 @@ from flint import arb, acb, arb_series
 
 flint.ctx.prec = 500
 n, N, rho, R, a = 480, 470, arb(5) / 2, arb(3) / 2, arb(3)
+flint.ctx.cap = N + 1  # default series length is 10
 
 eR = R.exp()
 inner = arb_series([0] + [eR / arb(k).fac() for k in range(1, N + 1)], prec=N + 1)
-phi = [inner.exp()[j] for j in range(N + 1)]  # Taylor coefficients of exp(e^R(e^z - 1))
+_ser = inner.exp()
+phi = [_ser[j] for j in range(N + 1)]  # Taylor coefficients of exp(e^R(e^z - 1))
+_z = -rho
+print("check: truncated series at zeta=-rho:", sum(phi[j] * _z ** j for j in range(N + 1)).str(10),
+      " exact:", (eR * (_z.exp() - 1)).exp().str(10))
 
 
 def Fnj(j, xi):

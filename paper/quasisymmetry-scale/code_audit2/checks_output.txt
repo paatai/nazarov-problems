@@ -1,0 +1,42 @@
+16.16 check: 1.01*2*8 = 16.16 ; 1.01*1.25*2 = 2.525
+tail constant (3/2)(27/32)/(5/32) = 8.1
+(9/8)(3/2) = 1.6875 = 27/16 = 1.6875
+e^{1/log j} <= 9/8 iff j >= 4866.776151718679
+c=0.50 mu=J0(c)=0.9385 A=I0(2c)=1.2661: (R3) needs R > 3.818
+c=1.00 mu=J0(c)=0.7652 A=I0(2c)=2.2796: (R3) needs R > 8.175
+c=2.00 mu=J0(c)=0.2239 A=I0(2c)=11.302: (R3) needs R > 16.61
+c=2.30 mu=J0(c)=0.05554 A=I0(2c)=19.093: (R3) needs R > 21.0
+c=2.40 mu=J0(c)=0.002508 A=I0(2c)=22.794: (R3) needs R > 27.72
+surrogate max on |zeta|<=2.5: exp(e^1.5 (e^rho - 1)) = 5.825e+21
+surrogate max on |zeta|<=3.0: exp(e^1.5 (e^rho - 1)) = 1.405e+37
+fraction of H in D(0,2.5) (a=3,R=1.5): 0.47895
+fraction of H in D(0,3.0) (a=3,R=1.5): 0.391782
+1-cos y >= 4y^2/pi^2 on (0,pi/2]: min diff = -1.1102230246251565e-16
+1-e^{-x} >= min(x/2,1/2): min diff = 0.0
+e^{-x} <= 1-x+x^2/2 (x>=0): max diff = 0.0
+Lemma C: sin^2 s/sin^2(s/2) - 4cos^2(s/2) max abs = 2.6645352591003757e-15
+Lemma C, 2s>pi: max 1/sin^2(s/2) = 1.9999999980000003 (<2 required)
+y<=tan y<=y/cos^2 y: violations = 0
+Lemma 3.3 (Gegenbauer route): worst relative discrepancy 2.27e-83
+(2.5) exact value and bound, n<=40, all m: failures = 0
+Lemma 3.8: max |P_n'(1+w)| / ((lam/2) I0(2 sqrt(lam|w|/2))) = 0.999999 at (1, '(1.0e-6 + 0.0j)')
+Remark 3.9, n=1: PDE residual = 0; R on characteristics = (1, 1); R(t,0;Z,Zb)-R_Z(t) = 0
+Remark 3.9, n=2: PDE residual = 0; R on characteristics = (1, 1); R(t,0;Z,Zb)-R_Z(t) = 0
+Remark 3.9, n=3: PDE residual = 0; R on characteristics = (1, 1); R(t,0;Z,Zb)-R_Z(t) = 0
+Remark 3.9, n=4: PDE residual = 0; R on characteristics = (1, 1); R(t,0;Z,Zb)-R_Z(t) = 0
+Remark 3.9, n=5: PDE residual = 0; R on characteristics = (1, 1); R(t,0;Z,Zb)-R_Z(t) = 0
+Lemma 3.5 (deformed polygonal paths, deg p up to n+4): worst scaled discrepancy 9.83e-57
+n=1 theta_{n,1}=1.57079632679 (n+1/2)theta/j01=0.979777715125 first-zero-check=True
+n=2 theta_{n,1}=0.955316618125 (n+1/2)theta/j01=0.993124652085 first-zero-check=True
+n=3 theta_{n,1}=0.684719203002 (n+1/2)theta/j01=0.996545135192 first-zero-check=True
+n=10 theta_{n,1}=0.228944298847 (n+1/2)theta/j01=0.999621419608 first-zero-check=True
+n=100 theta_{n,1}=0.0239285137996 (n+1/2)theta/j01=0.999995874612 first-zero-check=True
+n=1000 theta_{n,1}=0.00240362364577 (n+1/2)theta/j01=0.999999958375 first-zero-check=True
+n=3000 theta_{n,1}=0.000801474936366 (n+1/2)theta/j01=0.999999995372 first-zero-check=True
+Prop B(ii): max over tested n of (n+1/2) theta_{n,1}/j01 = 0.999999995372 (< 1 required)
+(P3): max of int_Gamma b_R |dzeta| / (5e^{-R/2}+rho e^{-e^R/2}) = 0.2512 at (R,rho,zeta1,int)=(4, 2, '(0.0 + 1.6j)', '0.17')
+  constants: pi^{3/2} 2^{-3/2} = 1.9687012 (<1.97), pi^{3/2}/4 = 1.392082 (<1.4), 2*sqrt(2) = 2.82843
+n=20 delta=0.01: ratio(f,B(N,s))=0.0197 (exact formula), min over zeros of ratio(f,B(y,2s))=0.4924
+n=20 delta=0.05: ratio(f,B(N,s))=0.0929 (exact formula), min over zeros of ratio(f,B(y,2s))=0.4986
+n=50 delta=0.01: ratio(f,B(N,s))=0.0197 (exact formula), min over zeros of ratio(f,B(y,2s))=0.4923
+n=50 delta=0.05: ratio(f,B(N,s))=0.0930 (exact formula), min over zeros of ratio(f,B(y,2s))=0.4984

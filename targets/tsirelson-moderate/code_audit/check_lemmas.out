@@ -1,0 +1,45 @@
+== Lemma 1 (X ~ Exp(1))
+  eps=0.5      c_eps=5.3181e-01 bound(a)=8.4657e-01 ratio=0.628 | E rho^2=6.9813e-01 5eps^2=1.2500e+00 ratio=0.559
+  eps=0.4      c_eps=3.9833e-01 bound(a)=6.1321e-01 ratio=0.650 | E rho^2=4.6623e-01 5eps^2=8.0000e-01 ratio=0.583
+  eps=0.3      c_eps=2.6871e-01 bound(a)=3.9672e-01 ratio=0.677 | E rho^2=2.7306e-01 5eps^2=4.5000e-01 ratio=0.607
+  eps=0.2      c_eps=1.4903e-01 bound(a)=2.0876e-01 ratio=0.714 | E rho^2=1.2586e-01 5eps^2=2.0000e-01 ratio=0.629
+  eps=0.1      c_eps=5.0557e-02 bound(a)=6.6052e-02 ratio=0.765 | E rho^2=3.2408e-02 5eps^2=5.0000e-02 ratio=0.648
+  eps=0.05     c_eps=1.6057e-02 bound(a)=1.9979e-02 ratio=0.804 | E rho^2=8.1854e-03 5eps^2=1.2500e-02 ratio=0.655
+  eps=0.01     c_eps=9.6336e-04 bound(a)=1.1210e-03 ratio=0.859 | E rho^2=3.2889e-04 5eps^2=5.0000e-04 ratio=0.658
+  eps=0.001    c_eps=1.4238e-05 bound(a)=1.5816e-05 ratio=0.900 | E rho^2=3.2899e-06 5eps^2=5.0000e-06 ratio=0.658
+  eps=0.0001   c_eps=1.8843e-07 bound(a)=2.0421e-07 ratio=0.923 | E rho^2=3.2899e-08 5eps^2=5.0000e-08 ratio=0.658
+  eps=1.0e-6   c_eps=2.8054e-11 bound(a)=2.9631e-11 ratio=0.947 | E rho^2=3.2899e-12 5eps^2=5.0000e-12 ratio=0.658
+  a=0.25     log E(1+a/X)^(1/2)=3.52035e-01 bound(c)=6.90787e-01 ratio=0.510
+  a=0.2      log E(1+a/X)^(1/2)=3.05461e-01 bound(c)=5.74944e-01 ratio=0.531
+  a=0.1      log E(1+a/X)^(1/2)=1.90801e-01 bound(c)=3.22129e-01 ratio=0.592
+  a=0.03     log E(1+a/X)^(1/2)=7.72208e-02 bound(c)=1.14698e-01 ratio=0.673
+  a=0.01     log E(1+a/X)^(1/2)=3.16395e-02 bound(c)=4.37259e-02 ratio=0.724
+  a=0.001    log E(1+a/X)^(1/2)=4.34997e-03 bound(c)=5.52388e-03 ratio=0.787
+  a=0.0001   log E(1+a/X)^(1/2)=5.50832e-04 bound(c)=6.67517e-04 ratio=0.825
+  a=1.0e-6   log E(1+a/X)^(1/2)=7.81227e-06 bound(c)=8.97776e-06 ratio=0.870
+  a=1.0e-9   log E(1+a/X)^(1/2)=1.12662e-08 bound(c)=1.24316e-08 ratio=0.906
+  (d) eps=0.01: max x/(x^2+eps^2) = 0.01 -> 50.0  1/(2eps) = 50.0
+  worst ratios (must be <=1): {'a': 0.9467714710634997, 'b': 0.6579736267337088, 'c': 0.906250392024668}
+== (F5) eps_l, (F10) phi, Schur integral
+  l=3    eps_l=4.492969e-02  eps_l*e^{l^2/2}=4.04444
+  l=3.5  eps_l=8.769105e-03  eps_l*e^{l^2/2}=4.00875
+  l=4    eps_l=1.342301e-03  eps_l*e^{l^2/2}=4.00134
+  l=5    eps_l=1.490667e-05  eps_l*e^{l^2/2}=4.00001
+  l=6    eps_l=6.091992e-08  eps_l*e^{l^2/2}=4.00000
+  l=8    eps_l=5.065666e-14  eps_l*e^{l^2/2}=4.00000
+  l=10   eps_l=7.714999e-22  eps_l*e^{l^2/2}=4.00000
+  max phi(x)/(zeta(2)x^2) on |x|<=1/2: 0.6900 ; min phi = 8.221e-07 (>=0)
+  Schur integral eta=0.299999999999999988897769753748: 8.9284 (<=9)
+  Schur integral eta=0.100000000000000005551115123126: 7.1021 (<=9)
+  Schur integral eta=0.0100000000000000002081668171172: 6.3622 (<=9)
+  Lemma 7 constant 8(4/e)^3/6 = 4.2485 (<=4.3)
+  int k dm = 0.944093284041 ; pi zeta(3)/4 = 0.944093284041
+  max Li2(x)/(x Li2(1)) on (0,1]: 1.000000 (<=1)
+== Lemma 7 adversarial search (20000 random discrete laws)
+Traceback (most recent call last):
+  File "/workspace/targets/tsirelson-moderate/code_audit/check_lemmas.py", line 144, in <module>
+    lemma7_adversarial()
+  File "/workspace/targets/tsirelson-moderate/code_audit/check_lemmas.py", line 83, in lemma7_adversarial
+    bound = 4.3 * math.exp(1.25 * logc) * (abs(mu) / a) ** 3
+                  ^^^^^^^^^^^^^^^^^^^^^
+OverflowError: math range error
