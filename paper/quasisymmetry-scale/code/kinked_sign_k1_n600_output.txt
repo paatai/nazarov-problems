@@ -1,0 +1,7 @@
+k=1 n=600 A=1.5 rho=3.0: truncation N=518 (tail < 1e-15), largest term ~1e15.7, prec=266 bits; tail check |p_n| rho^n = 8.7e-28
+  c=2.000: max u off strips = -1.9011 | max |u - background| off strips = 0.0508 | frac(u>0) = 0.1858 | frac(strips) = 0.6348 | max radius 7.6e-61, uncertified signs 0/4608 (off strips 0/1048)
+  c=3.000: max u off strips = -0.7947 | max |u - background| off strips = 0.0792 | frac(u>0) = 0.1902 | frac(strips) = 0.6348 | max radius 7.5e-61, uncertified signs 0/4608 (off strips 0/1048)
+  c=3.500: max u off strips = -0.3075 | max |u - background| off strips = 0.0952 | frac(u>0) = 0.1902 | frac(strips) = 0.6348 | max radius 7.3e-61, uncertified signs 0/4608 (off strips 0/1048)
+  c=3.750: max u off strips = -0.1001 | max |u - background| off strips = 0.1024 | frac(u>0) = 0.1914 | frac(strips) = 0.6348 | max radius 7.5e-61, uncertified signs 0/4608 (off strips 0/1048)
+  c=4.000: max u off strips = +0.0854 | max |u - background| off strips = 0.1087 | frac(u>0) = 0.2506 | frac(strips) = 0.6348 | max radius 7.4e-61, uncertified signs 0/4608 (off strips 0/1048)
+  c=4.300: max u off strips = +0.3953 | max |u - background| off strips = 0.1151 | frac(u>0) = 0.3352 | frac(strips) = 0.6348 | max radius 7.3e-61, uncertified signs 0/4608 (off strips 0/1048)

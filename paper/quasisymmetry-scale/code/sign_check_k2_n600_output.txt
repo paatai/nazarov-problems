@@ -1,0 +1,9 @@
+  truncation: tail sum_(j>N) |p_j| rho^j <= 2.9e-15 (upper bounds); max ball radius of p_j rho^j, j<=N: 1.4e-279
+k=2 n=600 A=1.5 rho=3.0: Arb series coefficients, prec=404 bits; max_j |Im p_j| rho^j = 0.0e+00 (real coefficients expected); N=520, largest term 2.91e+16
+  c= 4.000: max u off strips = -2.9082 | max |u - bg| off strips = 0.1786 | frac(u>0) (interior grid) = 0.3374 | off-strip points 200, uncertified 0
+  c= 4.500: max u off strips = -1.4002 | max |u - bg| off strips = 0.1710 | frac(u>0) (interior grid) = 0.3443 | off-strip points 200, uncertified 0
+  c= 5.000: max u off strips = -0.3004 | max |u - bg| off strips = 0.1470 | frac(u>0) (interior grid) = 0.3461 | off-strip points 200, uncertified 0
+  c= 5.100: max u off strips = -0.1252 | max |u - bg| off strips = 0.1402 | frac(u>0) (interior grid) = 0.3495 | off-strip points 200, uncertified 0
+  c= 5.200: max u off strips = +0.0450 | max |u - bg| off strips = 0.1328 | frac(u>0) (interior grid) = 0.3511 | off-strip points 200, uncertified 0
+  c= 5.400: max u off strips = +0.3330 | max |u - bg| off strips = 0.1161 | frac(u>0) (interior grid) = 0.3794 | off-strip points 200, uncertified 0
+  c= 5.800: max u off strips = +0.7136 | max |u - bg| off strips = 0.1495 | frac(u>0) (interior grid) = 0.4246 | off-strip points 200, uncertified 0

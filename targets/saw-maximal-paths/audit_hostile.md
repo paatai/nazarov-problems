@@ -82,3 +82,79 @@ the explicit constants are new but routine. S2 is Prop 4 with the SAW count (2d�
   monotonicity of the event in δ finish the proof. Correct.
 - This is the second half of DKNPS Lemma 10 (`prop:intermediate`); the cone part is not needed point-to-anywhere. Agreed.
 
+## S9–S11 (C5): comparison identity, neutralising surgery, end reservoir — **VALID WITH FIXES** (lemmas correct; two overstatements in the surrounding text must be corrected)
+
+Line-by-line check of the lemmas.
+- S9 is an identity (W'_τ = W_τ + Δ(τ)). Correct.
+- S10(a). With U = B and B = C ⊔ {y} ⊔ {y*} ⊔ (B∖(π∪{y*})):
+  Δ(σ) = Σ_{σ∩C}(1−ω_z) − ω_y1{y∈σ} − ω_{y*}1{y*∈σ} − Σ_{σ∩B∖(π∪{y*})}ω_z, Δ(π) = g − ω_y, and
+  Δ(σ) − Δ(π) = ω_y1{y∉σ} − ℒ(σ). All signs correct.
+- S10(b) follows; the "in particular" clause is correctly restricted to σ ∩ B = ∅ (then ℒ(σ) = g).
+- S10(c): y* ∉ π and ω'_y = ω'_{y*} = 0, so π^y ∈ SAW_n has the same ω'-weight. Correct (needs π ∈ Π_max(ω'), assumed).
+- S10(d): for y ∈ σ, D(σ) + ℒ(σ) = 0 with both terms ≥ 0. Correct.
+- S10(e): σ̃ := σ with y* replaced by y is in SAW_n: y ∉ σ, y is adjacent to both σ-neighbours π_{k±1} of y*, and y* is an
+  interior site of σ (it lies between π_{k−1} and π_{k+1}), so σ̃_0 = 0 and σ̃ has n steps. D(σ) = ω_y − ℒ(σ) ≤ ω_y − ω_{y*},
+  so D(σ̃) ≤ 0, i.e. σ̃ ∈ Π_max(ω); y is a free turn of σ̃ (y* ∉ σ̃) and σ = σ̃^y. Correct.
+- S10(f): definition-chasing. Correct.
+- S11: σ̃ has (n − 2s) + 2s = n steps; its sites are (σ∖P°) ∪ {y} ∪ E, pairwise distinct because y ∉ σ (σ unexplained) and E
+  avoids (σ∖P°) ∪ {y} and is self-avoiding; 0 = π_0 ∈ π so 0 ∉ P°, hence σ̃_0 = 0; the endpoint of σ is not in P°, so the
+  continuation is attached to the endpoint of the modified walk. W_σ̃ ≥ W_σ − ω(P°) + ω_y (weights ≥ 0), and by (f),
+  D(σ) = ω_y − ℒ(σ) ≤ ω_y − ω(P°) because P° ⊂ σ ∩ B∖(π∪{y*}). So W_σ̃ ≥ W_π. Correct. s ≥ 1 is automatic (|P| is even and
+  |P| = 2 is excluded for unexplained σ). The count of maps: Ψ_{P,s} is determined by P (a self-avoiding path in B between
+  π_{k−1}, π_{k+1}) and its orientation; s is determined by |P|. So ≤ 2·#{paths in B}, independent of n. The stated
+  K_B = |B|·#{paths in B} is a (generous) valid bound. Ψ must be extended arbitrarily to inputs where the operation does not
+  produce a SAW of n steps; this is harmless.
+- So "σ̃ in (e) and in S11 is a SAW with n steps": confirmed in both cases.
+
+Brute-force/random confirmation (`code_hostile/random_S10_S11_MLB.py`, own enumerator): over 14,464 surgery cases
+(laws Bern(0.3), Bern(0.5), Bern(0.8), uniform{0,½,1}; n = 10, R = 2, and n = 11, R = 3), identity (a) and criterion (b)
+hold in every case, and (c), (d), (e), (f) hold for every ω'-maximal walk whenever π ∈ Π_max(ω'). S11's construction
+returns an ω-maximal SAW of n steps whenever its hypotheses hold (checked on E2; see `s11_on_E2.py`).
+
+Required fixes (overstatements, not errors in the lemmas):
+- F2 (constructor_A §3.2, sentence after the proof of S10). Replace "So Φ^N achieves what DKNPS need from a local surgery,
+  except for the unexplained paths in (f)." by: "So, *granted* π ∈ Π_max(ω') — a global condition (S10(b)) which can fail
+  even at an R-clean free turn with g_y ≥ ω_y > ω_{y*} (audit example H1, see S15 below) — Φ^N gives (c)–(e); the walks in
+  (f) remain unexplained."
+- F3 (constructor_A §3.3, "Consequence", and §4 O3). The sentence "…and it explains the competitors of Example E2" is false.
+  In E2 there are **16** ω'-maximal walks that are not ω-maximal, avoid y, and do not contain (π_{k−1}, y*, π_{k+1})
+  consecutively; only one of them (the detour σ, the unique ω'-maximal walk avoiding y and y*) is of the form required by
+  S11. The other 15 pass through y* (entering it from π_{k−1} = (2,0)) and then traverse part of the corridor backwards,
+  e.g. (0,0),(1,0),(2,0),(2,1),(2,2),(2,3),(3,3),(3,2),(3,1),(4,1),(5,1); for them P° contains y* and π-sites, so S11 does
+  not apply (they belong to the uncovered item (i)). Replacement text: "…and it explains the detour competitor σ of
+  Example E2. It does not explain the 15 other non-switch ω'-maximal walks of E2, which pass through y* and run backwards
+  along the corridor (brute force, audit `code_hostile/check_E1_E2_H1.py`, `s11_on_E2.py`)." In O3 append to the script-output
+  sentence: "16 ω'-maximal walks are neither ω-maximal nor switches at y; 15 of them visit y*."
+- Numerical observation (evidence only): in the random runs, ω'-maximal walks of type (f) that are *not* ω-maximal are the
+  norm (e.g. 90,505 such walks over 3,747 cases for Bern(½), n = 10), and S11's hypotheses were met by **none** of them.
+  At these sizes the end reservoir explains a negligible fraction of the new ties.
+
+## S12 (C6, combs) — **VALID**
+
+- Run i lies in column i−1 and is monotone, so κ(a) is self-avoiding with Σ(a_i + 1) = n + 1 sites. Since every a_i ≥ 1,
+  each horizontal step is preceded and followed by a vertical step, so the turns are exactly the two ends of each horizontal
+  step. At t (end of run i, direction v) y* = t − v + e_1 = second site of run i+1 (exists as a_{i+1} ≥ 1); at t' = t + e_1,
+  y* = t − v, the second-to-last site of run i (= start of run i, a previous turn or the origin, if a_i = 1). Both on κ(a).
+- Count Σ_m C(n−m, m−1) = Σ_j C(n−1−j, j) = F_n; F_n ≥ φ^{n−2} by induction (F_1 = F_2 = 1, φ² = φ + 1). Correct.
+- Exhaustive check (`code_hostile/check_S4_S12.py`, n ≤ 12): every comb is a SAW of n steps with all turns closed and the
+  number of combs is exactly F_n (1, 1, 2, …, 144). For information: the number of all SAWs with all turns closed (all
+  orientations) is 4, 4, 12, 20, 52, 76, 188, 284, 628, 1028, 2156, 3548 for n = 1..12, so combs are far from the only ones.
+- "Consequence" (union bound needs I(μ) > log φ): a heuristic remark about a class of arguments, correctly worded; numerics:
+  for Bern(½), μ = 17/32 is right (Δ = ¼), and log 2 − H(μ) < log φ holds for μ ≤ 0.937 (threshold computed: see S13/S14
+  numerics below), so "for every μ ≤ 0.93" is correct.
+
+## E1 — **VALID** (independently re-verified)
+
+Own enumerator (`code_hostile/check_E1_E2_H1.py`, not `code_A`): #SAW_8 = 5916; ω: M_8 = 7, |Π_max(ω)| = 19, π ∈ Π_max(ω).
+After Φ^D (only change: ω_{y*} → 1): M_8(ω') = 8, |Π_max(ω')| = 2, π ∉ Π_max(ω'), the displayed σ is a SAW with W'_σ = 8.
+Hand check agrees (σ collects the 7 old ones and y*, pays with π_7, π_8 of weight 0). The mechanism is generic as stated:
+it needs only a free turn with ω_{y*} < 1, a two-step detour from y* back to π_{k+2} through B∖π, and two removable sites of
+total ω'-weight < 1 − ω_{y*} at the end of π (point-to-anywhere).
+
+## E2 — **VALID WITH FIXES** (numbers re-verified; one overstatement, fix F3 above)
+
+Own enumerator: #SAW_10 = 44100; ω: M_10 = 6, |Π_max(ω)| = 230, π ∈ Π_max(ω), every ω-maximal walk visits y (trivially:
+y is one of the six ones). After Φ^N: M_10(ω') = 6, |Π_max(ω')| = 364; π, π^y, σ ∈ Π_max(ω'); exactly one ω'-maximal walk
+avoids y and y*; for it, P has 6 = 2 + 2·2 steps, P° ⊂ B∖(π∪{y*}) and σ̃ (S11) = π. All claims of E2 confirmed. Fix F3:
+E2 has 15 further non-switch ties that S11 does not explain.
+

@@ -1,0 +1,11 @@
+  cross-check: max_j |p_j(series) - p_j(DFT on |z|=3.90)| rho^j = 1.7e-55
+  truncation: tail sum_(j>N) |p_j| rho^j <= 1.0e-15 (upper bounds); max ball radius of p_j rho^j, j<=N: 3.2e-275
+k=1 n=600 A=1.5 rho=3.0: Arb series coefficients, prec=339 bits; max_j |Im p_j| rho^j = 0.0e+00 (real coefficients expected); N=518, largest term 4.85e+15
+  c= 2.000: max u off strips = -1.8717 | max |u - bg| off strips = 0.0508 | frac(u>0) (interior grid) = 0.1867 | off-strip points 894, uncertified 0
+  c= 3.000: max u off strips = -0.7376 | max |u - bg| off strips = 0.0791 | frac(u>0) (interior grid) = 0.1893 | off-strip points 894, uncertified 0
+  c= 3.500: max u off strips = -0.2496 | max |u - bg| off strips = 0.0947 | frac(u>0) (interior grid) = 0.1897 | off-strip points 894, uncertified 0
+  c= 3.750: max u off strips = -0.0455 | max |u - bg| off strips = 0.1018 | frac(u>0) (interior grid) = 0.1897 | off-strip points 894, uncertified 0
+  c= 3.820: max u off strips = +0.0072 | max |u - bg| off strips = 0.1036 | frac(u>0) (interior grid) = 0.1923 | off-strip points 894, uncertified 0
+  c= 3.860: max u off strips = +0.0367 | max |u - bg| off strips = 0.1046 | frac(u>0) (interior grid) = 0.1923 | off-strip points 894, uncertified 0
+  c= 4.000: max u off strips = +0.1849 | max |u - bg| off strips = 0.1080 | frac(u>0) (interior grid) = 0.2570 | off-strip points 894, uncertified 0
+  c= 4.300: max u off strips = +0.4847 | max |u - bg| off strips = 0.1143 | frac(u>0) (interior grid) = 0.3237 | off-strip points 894, uncertified 0
