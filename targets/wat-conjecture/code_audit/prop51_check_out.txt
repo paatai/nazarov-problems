@@ -1,0 +1,2 @@
+K=6: max |c_n|/bound = 0.7383 (<=1 predicted; code_A reports 0.738); max |c_n - [z^n]P*q(0)|/bound = 1.4e-11 (0 predicted)
+K=8: max |c_n|/bound = 0.7383 (<=1 predicted; code_A reports 0.738); max |c_n - [z^n]P*q(0)|/bound = 9.1e-11 (0 predicted)

@@ -36,3 +36,23 @@ Numbering below is that of the compiled paper (checked from the `.aux` of a /tmp
   Theorem D on four axisymmetric densities: normal component = −M/2 to 8 digits on S; sup_S = sup_supp; (6.1) and
   θ_μ ≤ 4A hold; ratios 1.00–1.14.
 - `audit2_capA6.py`: the A.6 cap ratio is 1.05086 (paper: 1.051).
+
+## Citations (sources in /tmp only)
+- Quotes compared with the compiled sources: EN18 (arXiv:1701.04500), NToV14 (1212.5229), JNV13 (1204.2135), Tol26
+  (2607.16457), Jaye's Oberwolfach abstract (OWR 34/2017). All verbatim, with two presentation exceptions: the EN18
+  quote tags the inequality "(f2)" where EN18 prints "(1.1)", and the Tol26 quote prints "[NToV]" where Tol26 prints
+  "[90]" (and "[NToV]" is not a key of this paper's bibliography).
+- Content claims checked in the sources: EN18 (K1)–(K7) and the ingredient list of the proof of EN18 Thm 2.3
+  ([NTV98, Thm 7.1], [JN18, Lemma 8.4], [Vih96, Lemma 2], [NTV03], [PT15, Thm 1.1]); both EN18 Melnikov-curvature
+  quotes; PT15 Thm 1.1 (no nonzero reflectionless measures for 0 < s < 1, no growth hypothesis needed); ENV14 §"The
+  maximum principle" (componentwise, C^∞ densities); CS07 Poisson formula (a = 1 − 2σ, so 1 − a = α); Tol26 §4
+  (reflectionless measures, the Jaye–Nazarov theorem for the Cauchy transform); Farag's abstract (identities of
+  Melnikov type for the kernel x/|x|^2 in R^n). The Menger symmetrisation constant 1/6 rechecked numerically in R^3.
+- Bibliographic data: all 16 DOIs resolve on Crossref with matching authors, title, journal, volume, issue and pages;
+  Tol26 also matches the arXiv journal-ref (ICM 2026, Vol. 2, pp. 313–340); EN18's series volume 261 confirmed on
+  zbMATH; Jay17 is pp. 2123–2124 of Report 34/2017 (Oberwolfach Rep. 14, no. 3). No invented reference.
+
+## Hygiene
+- Author line and PDF Author exactly "Curated by Paata Ivanisvili"; no affiliation, address or email; final
+  acknowledgment exactly "This work was done with Grok Bot and Cursor agents."; no other company or lab name in
+  `main.tex`, `STATUS.md`, `code/` or the PDF metadata.

@@ -154,6 +154,26 @@ def run_density_automorphism(a=0.5):
     return lines
 
 
+def run_laguerre_check():
+    """S_w(z) = exp(-w(1+z)/(1-z)) = e^{-w} exp(-2wz/(1-z)), and exp(-xz/(1-z)) = sum_k L_k^{(-1)}(x) z^k, so
+    [z^n] S_w^n = e^{-nw} L_n^{(-1)}(2nw) exactly. On the circle beta(zeta) = 2w/|1-zeta|^2 >= w/2, so O_> = T iff w > 2:
+    the reconstruction predicts exponential decay for w > 2 (Remark 9.1) and power decay for w < 2."""
+    import mpmath as mp
+
+    mp.mp.dps = 60
+    lines = ["## closed form [z^n] S_w^n = e^{-nw} L_n^{(-1)}(2nw)  (mpmath, 60 digits) vs FFT"]
+    for w in [1.0, 1.9, 2.0, 2.1, 3.0]:
+        row = []
+        for n in [100, 200, 400, 800]:
+            val = mp.e ** (-n * w) * mp.laguerre(n, -1, 2 * n * w)
+            row.append(f"n={n}: {mp.nstr(abs(val), 4)}")
+        fft_val, _ = coeffs_power(log_singular_inner([1.0], [w]), 400, [0], True)
+        exact400 = mp.e ** (-400 * w) * mp.laguerre(400, -1, 800 * w)
+        lines.append(f"w={w}: " + "  ".join(row) +
+                     f"   |FFT - exact| at n=400: {abs(complex(fft_val[0]) - complex(exact400)):.1e}")
+    return lines
+
+
 if __name__ == "__main__":
-    out = run_coefficients() + [""] + run_density_automorphism()
+    out = run_coefficients() + [""] + run_density_automorphism() + [""] + run_laguerre_check()
     print("\n".join(out))

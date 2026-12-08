@@ -1,8 +1,11 @@
 # Blind reconstruction (level 1) — wat-conjecture, claims W1–W4
 
-STATUS (2026-12-08 02:40 UTC, blind reconstructor, level 1; proofs §§0–7 written, numerics §9 and self-check §8 in progress).
+STATUS (2026-12-08 02:15 UTC, blind reconstructor, level 1; COMPLETE). Independent reconstruction from the statements succeeded for
+all four claims: W1 VALID, W2 VALID, W3 VALID, W4 VALID WITH FIXES (wording only: "locally bounded density" holds locally in the
+source, ψ_*(m|_{E∩K}) ≤ C_K m for compact K ⊂ O_>, and fails locally in the target). No counterexample exists to W1 by the proof
+below. Numerics (§9) are consistency evidence only.
 Read: `ROLES.md`, `blind_statements.md`, `NOTE.md` §§1–5, published literature (statements of classical theorems only).
-Not read: `constructor_A.md`, `code_A/`, NOTE §6, any audit file.
+Not read: `constructor_A.md`, `code_A/`, NOTE §6, any audit file (`AUDIT.md`, `audit_hostile.md`, `code_audit/` exist; not opened).
 
 ## Verdict table (level 1, statements only; proofs below are my own)
 
@@ -325,3 +328,85 @@ contributes o(1) by dominated convergence — and boundedness of S^{*n}C_φS^n g
 Lemmas 6.1–6.3 + (Lö) + (F). "φ is not a rotation" enters only through W2. A counterexample to W1 would have to break one of these; in
 particular "Cantor-staircase" constructions in which ψ collapses a set of positive measure to a null set are excluded on E_fin by
 W2 + Lemma 5.3 and on O_> by Lemma 6.3.
+
+## 8. Hostile self-check (the points flagged in the task, and others)
+
+1. **Form of Julia–Carathéodory.** β is the unrestricted lim inf, which is exactly hypothesis (a) of (JC); the conclusion used is (c)
+   (angular limit of φ′ at EVERY point of E_fin) with value ζ̄φ(ζ)β(ζ). Lemma 3.1 (lower semicontinuity, J > c on a full disc
+   neighbourhood) needs the unrestricted lim inf by its very definition; a radial or nontangential lim inf would not control J
+   tangentially. (They coincide anyway, by (JC), but this is not used.)
+2. **Uniqueness theorem.** (LP) is applied to g = zφ′ − φ, holomorphic in 𝔻, on the Borel set C = {β = 1} where g has angular limit 0
+   at every point. No bounded-type hypothesis is needed for (LP), and none is available (φ′ need not be in the Nevanlinna class).
+   Radial uniqueness (false in general) is never used.
+3. **From angular information to differentiability relative to a compact set.** Lemma 5.1. Without restriction to K the boundary map
+   can be discontinuous at every point (inner functions with singular set 𝕋); this does not matter, since only a countable compact
+   exhaustion of E_fin up to a null set is needed. Both Egorov (uniform Stolz convergence, for the moving radial piece at ζ′) and Lusin
+   (continuity of φ′|_K, for the cancellation of the two radial terms) are used; I checked that dropping either leaves only an O(s) error.
+4. **Löwner on a subdomain whose boundary contains an arc of 𝕋.** Lemma 6.3: transfer to 𝔻 by the explicit conformal map Λ (analytic
+   across the arc, so radial approach at t ∈ J ↔ nontangential approach at Λ(t)); then (Lö) proved for open sets (unrestricted limit of
+   P[1_B] at points of the open set B, so the possibly tangential approach of g(rt) to g*(t) is harmless) and extended to Borel sets by
+   outer regularity of the right-hand side.
+5. **Exceptional null sets.** E ∖ E^♮ (Fatou), Z = E_fin ∖ ⋃_j K_j (Egorov/Lusin exhaustion), C (W2). All null; countably many unions.
+   Lemma 5.3 is proved for outer measure, so no measurability of the pieces K_{j,k} is needed.
+6. **The pole of ψ at 0.** Never an issue: W2 uses g = z²ψ′ (holomorphic); W3 uses only boundary values; in W4, G ⊂ {|z| > 1/2}.
+7. **Where "not a rotation" enters.** Only W2; it is sharp (rotation: C = 𝕋, λ_0 = δ_ω, \widehat{φ^n}(n) = ω^n).
+8. **Covering of E.** E = E_fin ∪ (E ∩ {β = ∞}), and {β = ∞} ⊂ O_>. The set {β ≤ 1} is closed and contained in E_fin; on it only W2/W3
+   are used. Points of E with 1 < β < ∞ are covered twice (harmless).
+9. **Consistency with known cases.** φ(0) = 0: O_> = 𝕋 and Lemma 6.3 with G = 𝔻 is NS Prop. 2.1. |φ| < 1 a.e.: E null, trivial.
+   Analytic continuation across an arc (NS Prop. 2.3, Cor. 2.4): the boundary map is real-analytic there with Θ′ = β − 1, which has
+   isolated zeros unless φ is a rotation — a special case of W2/W3.
+10. **Reading of W4.** "Locally bounded density" is true locally in the source (Theorem W4(a)) and false locally in the target
+    (Remark 6.4, confirmed numerically in §9). The a.c. statement W4(b), which is what W1 needs, is unaffected.
+11. **Things I looked for and did not find:** a positive-measure set of E on which neither (JC) nor the lens applies (impossible: a
+    point outside O_> has β ≤ 1 < ∞, so it lies in E_fin); a dependence of the constants in Lemma 6.3 on ζ_0 that would spoil
+    countable additivity (only finiteness per compact arc is used); a hidden use of continuity of φ on 𝕋 (none — only nontangential
+    limits, (JC) at points of E_fin, and the lens where β > 1).
+
+## 9. Numerics (evidence only; `code_blind/wat_numerics.py`, output in `code_blind/wat_numerics_output.txt`)
+
+Method: b_n(k) := \widehat{φ^n}(n − k) = [z^{n−k}] φ^n computed by the Cauchy integral on |z| = 1 − 1/n with an N-point FFT, N ≥ 32n.
+Because every Taylor coefficient of φ^n has modulus ≤ 1, the aliasing error is ≤ r^N/(1 − r^N) ≈ 6·10^{−15}, a rigorous bound that does
+not depend on how irregular φ is near 𝕋; only floating-point error remains. Single-threaded, about 1 minute in total.
+
+| map φ | {β ≤ 1} on 𝕋 | observed b_n(0), b_n(±3), n = 250 … 4000 |
+|---|---|---|
+| rotation e^{i}z (control) | all of 𝕋 | \|b_n(0)\| = 1.000 for all n (no decay, as it must be) |
+| automorphism (z − ½)/(1 − ½z) | arc, β = 1 at 2 points | ≈ 0.2–0.7 · n^{−1/2} (two stationary points) |
+| S(z) = e^{−(1+z)/(1−z)} | half circle | ≈ 0.03–0.7 · n^{−1/2} |
+| singular inner, 64 random atoms, w_j = 0.2/j² | m(β < 1) ≈ 0.23 | ≈ 0.2–0.8 · n^{−1/2} |
+| non-inner e^{−0.3(1+z)/(1−z)} · O, \|O\| = ½ on an arc of length 0.5 | m(β < 1) ≈ 0.60 on E | ≈ 0.1–0.6 · n^{−1/2} |
+| singular inner, 64 atoms, w_j = 1/j² | empty (min β ≈ 2.05) | ≤ 6·10^{−16} (machine zero) |
+| non-inner S · O, \|O\| = ½ on the left half circle | empty (β ≥ 2.16 on E, β = ∞ off E) | ≤ 4·10^{−16} (machine zero) |
+
+Closed-form test. For S_w(z) = exp(−w(1+z)/(1−z)) = e^{−w} exp(−2wz/(1−z)) the Laguerre generating function gives exactly
+[z^n] S_w^n = e^{−nw} L_n^{(−1)}(2nw) (checked against the FFT to ≈ 10^{−15}). On 𝕋, β = 2w/|1 − ζ|² ≥ w/2, so {β ≤ 1} = ∅ iff w > 2:
+
+| w | 1.0 | 1.9 | 2.0 | 2.1 | 3.0 |
+|---|---|---|---|---|---|
+| \|b_n(0)\|, n = 100, 200, 400, 800 | .077, .054, .0092, .027 | .127, .071, .043, .019 | .121, .096, .076, .061 | .019, .0031, 1.2e−4, 2.4e−7 | 4.9e−20, 3.3e−38, 2.0e−74, 1.1e−146 |
+
+The transition from power decay to exponential decay happens exactly at min β = 1 (the Plancherel–Rotach turning point 2w = 4 of the
+Laguerre polynomials). At w = 2, where β = 1 only at ζ = −1, the decay is ≈ n^{−1/3} (ratio 0.794 ≈ 2^{−1/3} per doubling): slower,
+but still → 0, as W1 predicts for a non-rotation.
+
+**Remark 9.1 (proved; explains the machine zeros).** If β > 1 at every point of 𝕋, then |b_n(k)| ≤ r^k q^n for some r < 1, q < 1 and all
+n ≥ max(0, k). *Proof:* by Lemma 3.1 and compactness of 𝕋 there are c > 1 and r_0 < 1 with J > c on {r_0 < |z| < 1}. Fix r ∈ (r_0, 1).
+By Cauchy's formula on |z| = r, b_n(k) = [z^{n−k}]φ^n = ∫ φ(rζ)^n (rζ)^{−(n−k)} dm(ζ) = r^k ∫ ψ(rζ)^n ζ^k dm(ζ), and
+|ψ(rζ)| ≤ (1 − c(1 − r))/r =: q < 1 because c > 1. ∎ (For φ(0) = 0 this recovers exponential decay; NS Prop. 2.1 gives b_n(0) = φ′(0)^n.)
+
+Density check for Remark 6.4 (automorphism, a = ½, κ = −β′(θ_+) = 2/√3): the average density of ψ_*(m|_{O_>}) over the window
+(Θ_+ − ε, Θ_+) times √ε equals 1.177, 1.268, 1.301, 1.311 for ε = 10^{−1}, …, 10^{−4}, converging to the predicted 2/√(2κ) ≈ 1.316.
+So the density blows up like (Θ_+ − Θ)^{−1/2}.
+
+What the numerics do NOT show: they cannot test the infinite-singularity cases on which the proof is really new (any finite truncation
+is analytic off finitely many points); they are consistency checks of the mechanism (β − 1 as the derivative of the boundary map,
+critical set {β = 1}, exponential decay when O_> = 𝕋), not evidence for the measure-theoretic steps.
+
+## 10. Comparison with the written proof
+
+At level 1 I may not read `constructor_A.md`, so a line-by-line comparison is for the coordinator/auditor. From NOTE §4 (allowed), the
+constructor's mechanisms are the same as mine: J–C + Lusin–Privalov on E_fin with the critical set {β = 1} null; on {β > 1}, |φ(z)| < |z|
+on a full neighbourhood ("polar box"), ψ = φ/z a self-map there, and Löwner after a Riemann map. Differences that a comparison should
+check in the written proof: (i) that the passage from angular limits to differentiability relative to a set uses BOTH uniform Stolz
+convergence and continuity of φ′ on the compact set (Lemma 5.1); (ii) that Löwner is proved first for open target sets (§1.1); (iii) that
+the box/lens neighbourhood comes from the unrestricted lim inf (Lemma 3.1); (iv) the wording of "locally bounded density" (Remark 6.4).

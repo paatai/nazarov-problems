@@ -25,8 +25,9 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
   2 (bc-b01561b0…) running.
 - tsirelson-moderate (N077): paper drafted (18:05 PT; 15 pp.; strengthened uniform Theorem 1 and other items beyond-list); paper audits
   1 (bc-bcef1ec4…), 2 (bc-49bcbd1e…) running.
-- riesz-max-principle (N047): paper drafted (17:43 PT; 16 pp.; the 19.2 sphere constant from the blind reconstruction flagged beyond-list);
-  paper audits 1 (bc-aa60cb6f…), 2 (bc-2b6b9da9…) running.
+- riesz-max-principle (N047): paper drafted (17:43 PT; 16 pp.); paper audit 1 (18:10 PT): PASS WITH FIXES (all proofs correct incl. the 19.2
+  sphere proof and the Cauchy–Schwarz proof; fixes: converse of Prop. 8.2 hypothesis, abstract 2 ≤ m < d, conditional scope of the missing
+  lemmas, 13 appendix decimals rounded down, one remark, one citation comma); audit 2 (bc-2b6b9da9…) running.
 - sphere-skeletons version 2 (N069 second pass: Lemma P for N = 3, dumbbell excluded): v2 drafted (18:00 PT; 33 pp.; new §8; v1 = commit
   ceb7129); v2 paper audits 1 (bc-134b41a0…), 2 (bc-1515860f…) running.
 - small-order-argument (N061): SOLVED; paper FINAL.
