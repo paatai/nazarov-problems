@@ -417,3 +417,80 @@ This confirms the identity of Lemma 6.7, the sign conventions, and the outward p
     samples (committed 0.188%), the mean depth shift is −0.353 (committed −0.352), and the depth tails agree with the
     fine grid.
 - **Independent check:** `code_audit1_v2/indep_check.py`, 4 s (see 1.17).
+
+## Confirmation round (version 2, revision 1)
+
+- **Revision checked:** version 2, revision 1, commit 9242c6e2.
+- **md5 checked** (working tree and commit agree): `main.tex` e20ec8df9d1dafe4cf089f5d8d2c8849 (matches), `main.pdf`
+  dca6fb2e08963f6475e011c4b2317c2c (matches), 23 pp.
+- **Read:** the section "Version 2, revision 1" of `REVISIONS.md`, the diff 59151efa → 9242c6e2 of `main.tex`, and the
+  diffs of the three changed scripts and of `code/check_spiral.txt`. The other audit was not read beyond what
+  `REVISIONS.md` quotes. `REVISIONS.md` cites this report with md5 35afdc14a13dec6617ff36ca70c7991e, which is the version-2
+  report as I left it.
+
+### Verdict: PASS
+
+The required fix and all five adopted suggestions of this audit are applied correctly. The other changes are correct and
+introduce no error or overclaim: the merged wording at line 974, the remark at line 970, and the three code changes. The
+build and the reruns are clean.
+
+### 1. Required fix and adopted suggestions
+
+A word-level comparison of old and new `main.tex` finds 13 changed fragments in exactly seven lines (137, 174, 596, 814,
+889, 970, 974). They are exactly the texts quoted in `REVISIONS.md`, and nothing else changed (1078 lines before and
+after).
+
+- **Line 596 (required fix 1).**
+  - "points into $S$" is now "points out of $S$".
+  - The added parenthetical, "(so that backward gradient curves cannot leave $S$ there)", is correct. It is exactly how
+    (T2) enters the proof of Lemma 6.1: d/dτ(±y) = −⟨X, ±n⟩ < 0 at y = ±ω for the backward curves.
+  - The sentence renders correctly on PDF p. 12.
+  - The Lemma 6.1 row of `STATUS.md` now reads "(T2) X points out of S across the long sides", and "points into S" no
+    longer occurs there.
+- **Line 174 (suggestion 1).** My text, verbatim. It is correct: the two costs are 6√g L^{3/2} and √g L^{3/2}/π.
+- **Line 137 (suggestion 2).** My text, verbatim.
+- **Line 814 (suggestion 3).** My text, verbatim. The clause lies inside the statement of Lemma 6.7, but only its
+  justification changed; the mathematical statement is the same.
+- **Line 889 (suggestion 4).** "≥ 13" follows from (C1): (3/2)·10 − 3/2 = 13.5. The proof uses only w_m ≥ 2.
+- **Line 970, second change (suggestion 5).** My text, verbatim. The claim stays marked as unproved.
+
+### 2. Other changes
+
+- **Line 970, "choose $L_1(C)\ge10^{12}$".** This is correct and makes an implicit assumption explicit: the remark uses
+  Lemmas 6.5–6.9 and (C1)–(C13), which assume L ≥ 10¹². The claim of the remark is unchanged.
+- **Line 974, merged wording "at most $2.23$ and at least $0.999$".** It is correct. With the bounds of Theorem 6.10,
+  κ₀ = κ̄ and ω = ½, so κ₀ω ≤ 0.001 by (C2).
+  - Exponent: ṡ ≥ 0.9v/1.001, so the crossing time is at most 1.1122(s_b − s_a)/v and the factor is 2·1.001/0.9 = 2.2244
+    ≤ 2.23.
+  - Length: |Ż| ≥ (1 − κ₀ω)|ṡ| ≥ 0.999|ṡ|.
+- **Code.**
+  - `sim_flow.py` and `check_grid.py`: the docstrings now say "Section 7", which is correct, since the numerics are §7 in
+    version 2.
+  - `check_spiral.py`, Part E: q = log L/log R is computed as before. The printed value is now rounded up to 9 decimals
+    (1.025731378, an upper bound for q = 1.02573137718…), and the paper's constant is tested in code
+    (q ≤ 1.025732: True).
+  - The old literal "(<= 1.025731)" was indeed false, since q > 1.025731. My version-2 audit checked only the paper's
+    constant 1.025732. The paper was and is correct:
+    - log L − log R − log 2 = 1.414·10⁻⁶ ≤ 1.5·10⁻⁶;
+    - (log R + log 2 + 1.5·10⁻⁶)/log R = 1.0257313804 ≤ 1.025732;
+    - 1.025732^{1/4} = 1.0063718 ≤ 1.0064.
+- **Names and addresses.** No tool or company name and no e-mail address was introduced.
+
+### 3. Build, metadata and code reruns
+
+- **Build.** Fresh copy in `/tmp/a1v2r1/build`, four LaTeX passes, all with exit status 0.
+  - The final log has zero warnings: no undefined or multiply defined references, no overfull or underfull boxes, and no
+    rerun request (`main.out` unchanged).
+  - 23 pages, letter size, 609717 bytes.
+  - Byte comparison with the committed `main.pdf`: 70 differing bytes in two clusters, /CreationDate and /ModDate, and
+    /ID. Nothing else differs.
+- **Metadata.** The Title is the paper title, the Author is "Curated by Paata Ivanisvili", and Creator and Producer are
+  empty.
+- **Author line and acknowledgment.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` is unchanged. The
+  acknowledgment (line 1039) is unchanged and is still the only mention of software tools.
+- **Code reruns** (fresh copy in `/tmp/a1v2r1/code`, 2 threads, nice 10, `timeout 600`):
+  - `check_spiral.py` (27 s): byte-identical to the committed `code/check_spiral.txt` (md5
+    0e6c3cdcc603470080140c6b762ecfec). It differs from the version-2 output only in line 88.
+  - `check_constants.py`: byte-identical (md5 a81b5d1ed08a588305664a84785ce0b1).
+  - `sim_flow.py 200000 200000` and `check_grid.py 100000`: identical to my version-2 reruns except the timing lines, so
+    the docstring edits changed nothing.

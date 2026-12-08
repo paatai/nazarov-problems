@@ -37,7 +37,17 @@ Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/97831107
 Problem~5, p.~22 (page numbers of the authors' preprint) \cite{ANRY23}. The problem is from J.~A.~Barker, D.~G.~Larman,
 Discrete Math. \textbf{241} (2001), 79--96 \cite{BL01}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- the Poncelet maps of two
+distinct bodies with equal tangent chords have equal rotation numbers $p/N$ with $N$ even and $N\ge4$, and their boundaries meet in at least
+$N$ components; near the disc of radius $\sec(\pi p/q)$ with $q$ odd, two distinct such bodies must have many boundary intersections, so
+uniqueness holds there in finite-dimensional classes; the first-variation kernel is trivial for irrational or odd-denominator rotation
+numbers. Rigorous (computer-assisted) near-counterexamples near the disc of radius $\sqrt2$: an explicit centrally symmetric strictly convex
+body $K$ with $129$ cosine coefficients, $1.3379B\subset K\subset1.498B$, at radial distance at least $0.1599$ from its quarter rotation
+$R_{\pi/2}K$, whose tangent-chord function agrees with that of $R_{\pi/2}K$ up to $2.44\cdot10^{-90}$ (independently re-certified:
+$2.73\cdot10^{-91}$), and similar bodies for five further parameters. The rigidity near odd-denominator discs, the kernel statement and the
+rigorous near-counterexamples are new as far as we can tell; the parity of $N$ is Barker--Larman's. An exact counterexample is not proved
+(the remaining step needs a tame right inverse of Nash--Moser type), and the question itself remains open; no paper yet --- see the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -105,7 +115,109 @@ following problem, posed by Barker and Larman [7], remains open even in the plan
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result (modest).
+
+\begin{quote}
+\textbf{Answer (partial): open. Distinct bodies with equal tangent chords are strongly constrained, and uniqueness holds near the discs
+$\sec(\pi p/q)B$ with $q$ odd in finite-dimensional classes; near $\sqrt2B$ there are explicit bodies $K\neq R_{\pi/2}K$ whose tangent-chord
+functions provably agree with those of $R_{\pi/2}K$ up to $2.44\cdot10^{-90}$ (computer-assisted), but an exact counterexample is not
+proved.}
+
+Let $\mathcal K$ be the set of convex bodies $K\subset\R^2$ with $B\subset\operatorname{int}K$, and put $u(\theta)=(\cos\theta,\sin\theta)$,
+$v(\theta)=(\sin\theta,-\cos\theta)$, $L_\theta=\{x:\langle x,u(\theta)\rangle=1\}$ and $\ell_K(\theta)=\ell_K(u(\theta))$. For $K\in\mathcal K$ the
+chord $K\cap L_\theta$ is $\{u(\theta)+s\,v(\theta):-\tilde r_K(\theta)\le s\le r_K(\theta)\}$, so $\ell_K=r_K+\tilde r_K$; $\rho_K(\varphi)=
+\max\{t\ge0:tu(\varphi)\in K\}$ is the radial function, and $R_{\pi/2}$ is the rotation by $\pi/2$. The endpoint
+$u(\theta)-\tilde r_K(\theta)v(\theta)$ lies on exactly one other tangent line, $L_{\sigma_K(\theta)}$ with
+$\sigma_K(\theta)=\theta+2\arctan\tilde r_K(\theta)$. This \emph{Poncelet map} $\sigma_K$ is an orientation-preserving homeomorphism of the
+circle; its rotation number $\operatorname{rot}(\sigma_K)$ lies in $(0,\frac12)$, in the normalisation in which the rotation by $2\beta$ has
+rotation number $\beta/\pi$. For the disc $\sec\beta\,B$, $0<\beta<\frac\pi2$, one has $r\equiv\tan\beta$, and $\sigma$ is the rotation by
+$2\beta$. Every item below is verified (passed hostile audit and blind reconstruction): items (1)--(3) in the first pass, item (4) in the
+second.
+\begin{itemize}
+\item[(1)] \emph{Two bodies with equal tangent chords} (this reproves and slightly extends Barker--Larman's Lemma~2). If $K_1\neq K_2$ in
+$\mathcal K$ and $\ell_{K_1}=\ell_{K_2}$, then $\operatorname{rot}(\sigma_{K_1})=\operatorname{rot}(\sigma_{K_2})=p/N$ in lowest terms with $N$
+even and $N\ge4$, the sign of $r_{K_1}-r_{K_2}$ alternates along the orbits of $\sigma_{K_1}$, and $\partial K_1\cap\partial K_2$ has at least
+$N$ components. In particular, two bodies in $\mathcal K$ with equal tangent chords whose boundaries meet in at most three components
+coincide.
+\item[(2)] \emph{Rigidity near the discs $\sec(\pi p/q)B$ with $q$ odd.} If $\|r_K-\tan\beta\|_\infty\le\eta$, then
+$|\operatorname{rot}(\sigma_K)-\beta/\pi|\le\eta/\pi$. Let $\beta/\pi=p/q$ in lowest terms with $q$ odd. If $K_1\neq K_2$,
+$\ell_{K_1}=\ell_{K_2}$ and $\|r_{K_1}-\tan\beta\|_\infty\le\eta$, then $\partial K_1\cap\partial K_2$ has at least $\pi/(q\eta)$ components.
+So uniqueness holds near $\sec(\pi p/q)B$ in every class with a bounded number of boundary intersections; for instance, if
+$\rho_{K_1}-\rho_{K_2}$ is a trigonometric polynomial of degree at most $d$ and $\|r_{K_1}-\tan\beta\|_\infty<\pi/(2dq)$, then
+$\ell_{K_1}=\ell_{K_2}$ implies $K_1=K_2$.
+\item[(3)] \emph{First variation and its kernel.} If $(t,\theta)\mapsto r_{K_t}(\theta)$ is $C^1$, $h=\partial_tr_{K_t}|_{t=0}$ and
+$\sigma=\sigma_{K_0}$, then $\partial_t\ell_{K_t}|_{t=0}=h+(h\circ\sigma)\sigma'$. For an orientation-preserving $C^1$ diffeomorphism $\sigma$
+of the circle, the kernel of $h\mapsto h+(h\circ\sigma)\sigma'$ on continuous functions is trivial if $\operatorname{rot}(\sigma)$ is
+irrational or equals $p/N$ in lowest terms with $N$ odd; if $N$ is even, it is non-trivial if and only if $\sigma^N=\mathrm{id}$ on a
+non-empty open arc. So the first variation of $K\mapsto\ell_K$ is injective at every body with $C^1$ boundary whose Poncelet map has
+irrational or odd-denominator rotation number. At the disc $\sec\beta\,B$ the kernel consists of the $h$ with $h(\theta+2\beta)=-h(\theta)$,
+as in the linearization recalled in Section~\ref{sec:prev}.
+\item[(4)] \emph{Rigorous near-counterexamples near $\sqrt2B$} (second pass; computer-assisted, rigorous; the blind reconstruction was an
+independent re-certification with its own code). Let $\rho(\varphi)=\sum_{k=0,2,\dots,256}c_k\cos k\varphi$, where $c_0,c_2,\dots,c_{256}$
+are the $129$ decimal numbers with $148$ significant digits ($c_2$ is the binary64 number nearest to $0.08$) in the file
+\texttt{hp\_gn\_coeffs\_d0.08\_M256.txt} of \texttt{targets/\allowbreak barker-larman-planar/\allowbreak code\_A/}, and let $K=\{tu(\varphi):0\le t\le\rho(\varphi)\}$.
+Then $K$ is symmetric in both axes, hence centrally symmetric, and strictly convex with analytic boundary; $1.3379B\subset K\subset1.498B$;
+$\rho(0)-\rho(\frac\pi2)\ge0.1599$, so $\|\rho_K-\rho_{R_{\pi/2}K}\|_\infty\ge0.1599$ and $K\neq R_{\pi/2}K$; and
+\[
+\sup_{\theta\in\R}|\ell_K(\theta)-\ell_{R_{\pi/2}K}(\theta)|\le2.44\cdot10^{-90}
+\]
+(the independent re-certification gives $2.73\cdot10^{-91}$, and the supremum is at least $2.717\cdot10^{-91}$). Similar bodies with $129$
+coefficients, in the analogous files for the five further parameters $\delta=c_2\in\{0.12,0.2,0.25,0.3,0.35\}$, are centrally symmetric
+and strictly convex with $1.13B\subset K\subset1.85B$; their radial distances to $R_{\pi/2}K$ are at least $0.2399$, $0.4002$, $0.4994$,
+$0.5884$, $0.6884$, and their defects $\sup_\theta|\ell_K-\ell_{R_{\pi/2}K}|$ are at most $2.79\cdot10^{-86}$, $1.80\cdot10^{-72}$,
+$1.82\cdot10^{-59}$, $2.87\cdot10^{-56}$, $9.79\cdot10^{-48}$. Consequently no stability estimate $\|\rho_{K_1}-\rho_{K_2}\|_\infty\le\omega(\|\ell_{K_1}-\ell_{K_2}\|_\infty)$ with
+nondecreasing $\omega$ and $\omega(2.44\cdot10^{-90})<0.1599$ holds in a class containing $K$ and $R_{\pi/2}K$, such as the centrally
+symmetric analytic strictly convex bodies with $1.2B\subset K_i\subset2B$; a modulus $C\varepsilon^{1/4}$ would need $C\ge4\cdot10^{21}$,
+while logarithmic moduli are not excluded.
+\end{itemize}
+
+\emph{Proofs in brief.} (1)--(2): the endpoint $u(\theta)-\tilde r_K(\theta)v(\theta)$ equals
+$u(\sigma_K\theta)+r_K(\sigma_K\theta)v(\sigma_K\theta)$, so $r_K\circ\sigma_K=\tilde r_K$. If $r_{K_1}>r_{K_2}$ at $\theta$, then
+$\tilde r_{K_1}<\tilde r_{K_2}$ there, this endpoint of the chord of $K_1$ lies in $\operatorname{int}K_2$, and $r_{K_1}<r_{K_2}$ at
+$\sigma_{K_1}\theta$. Barker--Larman's chord map $(\theta,r)\mapsto(\theta+2\arctan(\ell(\theta)-r),\ell(\theta)-r)$ preserves
+$d\theta\,dr$ and permutes the lenses between $\partial K_1$ and $\partial K_2$; they have positive measure inside a region of finite measure,
+so each lens returns to itself, after exactly $N$ steps. The alternation makes $N$ even, and $\operatorname{rot}<\frac12$ excludes $N=2$.
+Near $\sec\beta\,B$ each step of $\sigma_K$ is within $2\eta$ of $2\beta$, and a fraction $p'/N$ with $N$ even differs from $p/q$, $q$ odd,
+by at least $1/(qN)$, so $N\ge\pi/(q\eta)$; a nonzero trigonometric polynomial of degree $d$ has at most $2d$ zeros. (3):
+$h+(h\circ\sigma)\sigma'=0$ says that the measure $\mu=h\,d\theta$ satisfies $\sigma_*\mu=-\mu$. For irrational rotation number $\sigma^2$ is
+uniquely ergodic, which forces $\mu=0$; for rotation number $p/N$ the measure lives on the fixed points of $\sigma^N$, so
+$\mu=\sigma^N_*\mu=(-1)^N\mu$, which forces $\mu=0$ for odd $N$. (4): for
+centrally symmetric $K$, $\ell_{R_{\pi/2}K}(\theta)=\ell_K(\theta-\frac\pi2)$, so the pair has equal chord functions if and only if $\ell_K$
+is $\frac\pi2$-periodic; at $\sqrt2B$ the Poncelet map is the quarter turn, the kernel of the linearization consists of the frequencies
+$m\equiv2\pmod4$, and the leading term $\delta\cos2\varphi$ of the perturbation lies in it. The bodies were found by a damped least-squares
+solver in high precision. The certificate uses $512$-bit ball arithmetic: interval Newton encloses both chord endpoints at equally spaced
+nodes, a contraction argument continues them holomorphically to a strip $|\operatorname{Im}\theta|\le s$ with an explicit bound there, and a
+trigonometric interpolation estimate passes from the nodes to all real $\theta$ (for $\delta=0.08$: $1201$ nodes, $s=0.2$, Lebesgue factor
+below $9$, aliasing tail at most $2.2\cdot10^{-103}$), while interval enclosures of $\rho,\rho',\rho''$ and the bound $\rho\le\sum_k|c_k|$
+give convexity, the inclusions and the gap. The hostile audit reproduced all six certificates exactly and compared them with its own
+$220$-digit evaluator; the re-certification at $\delta=0.08$ used Taylor models in $\theta$ with Lagrange remainders on $1609$ subintervals
+of $[0,\frac\pi4]$, an exact symmetry reduction and two interval libraries.
+
+\noindent\emph{Credit.} The chord map, its area preservation and the parity of $N$ are due to Barker and Larman \cite{BL01}, who credit the
+area argument to C.~A.~Rogers; equal rotation numbers and the count of $N$ components may be implicit in their proof, and the case of at
+most three components is known in substance. The linearization at discs is the catalogue remark of Section~\ref{sec:prev}, and rational
+versus irrational dichotomies are classical in neighbouring characterizations of the disc, e.g.\ by isoptics. New as far as we can tell
+(searches of both hostile audits, December 2026): the kernel statement (3) for general bodies, the rigidity (2), and the rigorous planar
+near-counterexamples (4) with their consequence for stability. The nearest constructions compare one body with a ball in higher
+dimensions: Haddad's approximate counterexample in $\R^4$ \cite{Had26}, and an unrefereed 2026 preprint that claims an exact
+counterexample in $\R^3$. Item (4) replaces the numerical near-counterexamples of our first pass (defects of about $10^{-13}$ to $10^{-15}$
+in double precision) by certified ones.
+
+\noindent\emph{Still open:} the question itself. An exact counterexample near the certified bodies, i.e.\ a centrally symmetric $K\neq
+R_{\pi/2}K$ near $\sqrt2B$ with $\ell_K=\ell_{R_{\pi/2}K}$ (this would answer the verbatim question positively), is not proved. The smallest
+missing step is a tame right inverse, of the kind a Nash--Moser scheme requires, for the linearization of a desingularised form of the
+equation near the certified bodies, together with explicit constants for that scheme; compositions with the Poncelet map lose derivatives,
+which is why a Newton--Kantorovich argument in a fixed space does not suffice. By Blaschke selection, a pair $(K,R_{\pi/2}K)$ with equal
+chord functions and $K$ in the compact class of centrally symmetric convex bodies with $1.2B\subset K\subset2B$ and
+$\rho_K(0)-\rho_K(\frac\pi2)\ge0.1599$ exists if and only if the minimum of $\sup_\theta|\ell_K-\ell_{R_{\pi/2}K}|$ over this class is $0$; (4) shows that this minimum is at most $2.44\cdot10^{-90}$,
+and no finite list of approximate solutions can show that it vanishes. Also open: uniqueness near odd-denominator discs without a bound
+on the number of boundary intersections, uniqueness near the discs $\sec\beta\,B$ with $\beta/\pi$ irrational (small divisors), and
+certification of the numerical candidates $(K,-K)$ near $\frac2{\sqrt3}B$.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/barker-larman-planar/AUDIT.md} (first pass, and ``Phase~2'').\\
+Paper: none yet.\par}
 
 \begin{thebibliography}{FRSY26}
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit

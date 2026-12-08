@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:46 PT (= 23:46 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:47 PT (= 23:47 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -548,7 +548,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   X points "out of" the strip, not "into"); Remark 6.12's 0.52 holds rigorously; 6 optional.
   v2 paper audit 2 (15:18 PT; AUDIT_paper_2_v2.md): PASS WITH FIXES, 3 required (l. 596 "out of"; two code docstrings cite Section 6, now 7;
   check_spiral.py line 222 prints 1.025731, should be 1.025732); no mathematical error. v2 revision 1 done (15:38 PT; md5 e20ec8df… / dca6fb2e…;
-  23 pp.); confirmations by both v2 auditors running.
+  23 pp.); confirmation by v2 auditor 1: PASS (15:47 PT); by v2 auditor 2 running.
 - gef-deviations / N078: sharp log-asymptotics of huge deviations at polynomial scales t = r^β, β > 2 (lower bound by re-centred overcrowding);
   constructor B done (12:25 PT; unaudited; commit ab95bb4, md5 090cfd3f…): Thm B1 (uniform in r ≥ 1 as λ/r² → ∞, continuous h), Thm B4 (rate
   log log Q/log Q), Cor B2 (the target), Cor B3 (t = cr³: (c²/2M²) log c as c → ∞); Lemma U (overcrowding upper bound proved from scratch;
@@ -623,7 +623,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   five more δ), Prop 11 (compactness reduction), §3 (standard CAP impossible); commit ca0f9d46; hostile (15:31 PT): Theorem 3 VALID (certification
   trustworthy), Prop 11 VALID (routine), §3 VALID WITH FIXES (narrower than stated); independent re-certification (15:32 PT): M256 body VALID with
   2.73·10⁻⁹¹ (the brief had named the M128 file by mistake; that body certified at 3.763·10⁻⁵⁸, consistent with Theorem 2). **VERIFIED (15:33 PT):
-  Theorems 2, 3 (rigorous ε-counterexamples) → N116 PARTIAL (modest), record upgraded**; sheet sync launched.
+  Theorems 2, 3 (rigorous ε-counterexamples) → N116 PARTIAL (modest), record upgraded**; sheet synced (15:47 PT; it still said "No progress yet" —
+  the first-pass result had never reached it; now 6 pp.).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
