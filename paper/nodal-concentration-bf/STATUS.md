@@ -6,27 +6,34 @@
   zero sets of Gaussian random functions", arXiv:1507.02017 v1, §1.6.3 (in §1.6 "Pertinent works"), pp. 14–15
   (`data/src/P100/main.tex` lines 864–881, `data/pdf/P100.txt` lines 664–681). Quoted verbatim in §1.1 (citation keys of the
   source replaced by ours; "Theorem 1" is the source's `\ref{thm:Euclid-version}` as rendered in the arXiv PDF).
-- Result: the lower tail at the optimal speed R² for planar white-noise fields F = q∗W with (W1)–(W3), including the
-  Bargmann–Fock field (previously e^{−c₀R}, Rivera–Vanneuville Thm 1.4, and e^{−γR} for every γ, Beliaev–Muirhead–Rivera
-  Cor. 1.6); optimality of the speed for Bargmann–Fock; a necessary condition for the upper tail (finite range); the upper tail
-  conditional on Lemma U. Verified upstream in `targets/nodal-concentration-bf/AUDIT.md`: hostile audit VALID WITH FIXES (all
-  minor), blind reconstruction level 1 VALID for L1–L3; coordinator's verdict VERIFIED for Theorem 1, Propositions 5 and 6;
-  N095 PARTIAL.
+- Result: the lower tail at speed R² for planar white-noise fields F = q∗W with (W1)–(W3), including the Bargmann–Fock
+  field, for which this speed is optimal (Proposition 1.2); previously e^{−c₀R} (Rivera–Vanneuville Thm 1.4) and e^{−γR}
+  for every γ (Beliaev–Muirhead–Rivera Cor. 1.6) for Bargmann–Fock. Also a necessary condition for the upper tail (finite
+  range) and the upper tail for Bargmann–Fock conditional on Lemma U. Verified upstream in
+  `targets/nodal-concentration-bf/AUDIT.md`: hostile audit VALID WITH FIXES (all minor), blind reconstruction level 1 VALID
+  for L1–L3; coordinator's verdict VERIFIED for Theorem 1, Propositions 5 and 6; N095 PARTIAL.
 - Scope (stated in the abstract, §1.5 "Scope" and §8): only the lower tail (L) is proved. The upper tail (U) is open for every
-  planar non-eigenfunction field; Theorem 1.5 is conditional on Lemma U, which is stated as an open problem (Problem 1.4).
-  Part (b) of the question (non-eigenfunction ensembles on compact manifolds, e.g. Kostlan's ensemble) is not addressed.
-  Dimensions m ≥ 3, other levels and long-range fields are not treated; c(ε) is not explicit.
+  planar non-eigenfunction field; Theorem 1.5 is conditional on Lemma U (for the Bargmann–Fock field: joint exponential
+  moments of the numbers of components in unit boxes and of zeros on their edges), which is stated as an open problem
+  (Problem 1.4). Part (b) of the question (non-eigenfunction ensembles on compact manifolds, e.g. Kostlan's ensemble) is not
+  addressed. Dimensions m ≥ 3, other levels and long-range fields are not treated; c(ε) is not explicit.
 - Paper: `main.tex` / `main.pdf` (**15 pp.**, amsart 11pt), "The lower tail of the number of nodal components of planar Gaussian
   fields at the optimal speed". Author line "Curated by Paata Ivanisvili" (`\NoCaseChange`), pdfauthor set, Creator/Producer
   empty. The required acknowledgment line is the last line before the bibliography; it is the only place in the paper and in
   this file where such names occur. No code and no numerics in this paper.
-- Build: pdflatex run four times (stable; no rerun request); final log clean (no errors, warnings, overfull/underfull boxes or
-  undefined references); auxiliary files removed.
-- md5: `main.tex` 2386e815ca4bb25d8eefd7e793c85f60, `main.pdf` 691c5282280bad2b0f6436494ba4b394; 15 pages.
-- Status: **awaiting two independent paper audits.**
+- Build (revision 1): `main.tex` built in a scratch directory with four pdflatex passes (stable; `main.out` unchanged);
+  final log clean (no errors, warnings, overfull/underfull boxes or undefined references); only `main.pdf` copied back, no
+  auxiliary files in the paper directory.
+- md5 (revision 1): `main.tex` 9ede8b96cc6fcb7e975ad9abe65bcd42, `main.pdf` d4c7d2e15d676fcd7b5b940cf0d77aaa; 15 pages.
+- md5 of the audited draft (commit 66f34a7): `main.tex` 2386e815ca4bb25d8eefd7e793c85f60, `main.pdf`
+  691c5282280bad2b0f6436494ba4b394; 15 pages.
+- Revision 1: every change, with location, old and new text, and the declined suggestions with reasons, is listed in
+  `REVISIONS.md`. A word diff against commit 66f34a7 shows no other change.
+- Status: **awaiting confirmation of revision 1 by both paper auditors.**
 
 ## Contents (15 pages)
-1. Introduction: the question (NS16 Theorem 1 quoted; verbatim quote of §1.6.3; Question (a)/(b); split into (L) and (U));
+1. Introduction: the question (NS16 Theorem 1 quoted; verbatim quote of §1.6.3, with a note on how its references are
+   rendered; Question (a)/(b); split into (L) and (U));
    the fields (W1)–(W3), Bargmann–Fock; results (Theorem 1.1, Proposition 1.2, Proposition 1.3, Problem 1.4 = Lemma U,
    Theorem 1.5 conditional); known results and credit (BDFZ mechanism, RV19 Thm 1.4, BMR20 Cor. 1.6, McAuley, NS09, Roz17,
    LP26, the project's paper Iva26); Scope; organization.
@@ -43,7 +50,8 @@
 
 ## Results and their sources
 Constructor numbering refers to `targets/nodal-concentration-bf/constructor_A.md`; L1–L3 and Lemmas S, P, L, G to
-`blind_reconstruction.md`; F-items and §-numbers of the hostile audit to `audit_hostile.md`.
+`blind_reconstruction.md`; F-items and §-numbers of the hostile audit to `audit_hostile.md`. Both paper audits re-derived
+every statement and proof below and found no mathematical error or gap; revision 1 changes none of them.
 
 | Paper | Statement | Source | Status |
 |---|---|---|---|
@@ -51,7 +59,7 @@ Constructor numbering refers to `targets/nodal-concentration-bf/constructor_A.md
 | Proposition 1.2 | Bargmann–Fock: P{N_S(R;F) = 0} ≥ p₀^{vol S(R)+√2R per S+2π}, 0 < p₀ ≤ ½; speed R² optimal for 0 < ε < ν | Proposition 5; L2 | VERIFIED (hostile + blind) |
 | Proposition 1.3 | supp q ⊂ {\|x\| ≤ a}: an upper tail C₁e^{−c₁R²} forces P{N(F;Λ°(0,1)) ≥ k} ≤ C′e^{−c′k} | Proposition 6; L3 (route used) | VERIFIED (hostile with fix + blind) |
 | Problem 1.4 (Lemma U) | Bargmann–Fock: E exp(θ₀ Σ_{i∈I} T_i) ≤ C_U^{\|I\|} for all finite I | §7, Lemma U | OPEN (stated as an open problem) |
-| Theorem 1.5 | assuming Lemma U, Bargmann–Fock: P{N_S(R;F) > (ν+ε) vol S(R)} ≤ 7e^{−c vol S(R)} | Theorem 2 | CONDITIONAL on Lemma U; upstream only a brief check (hostile §8); proof written out in full here |
+| Theorem 1.5 | assuming Lemma U, Bargmann–Fock: P{N_S(R;F) > (ν+ε) vol S(R)} ≤ 7e^{−c vol S(R)} | Theorem 2 | CONDITIONAL on Lemma U; upstream only a brief check (hostile §8); proof written out in full here and checked in full by both paper audits |
 | Lemma 2.1 | C² versions, derivatives, locality of k∗W | §1 (standard) | standard; proof written out |
 | Lemma 2.2 | (ρ1)–(ρ4), ν > 0, Σ positive definite, no singular zeros, P{Crit_μ ≠ ∅} → 0 | §1, (F1)–(F8) | VERIFIED (hostile (F1)–(F8)); ν > 0 argument simplified (see below) |
 | Lemma 2.3 | Morrey on unit squares, C_M = 8 max{1, 2(3·2^{1/3}π)³} | hostile §3 (fix of Lemma 1) | new short proof |
@@ -64,7 +72,7 @@ Constructor numbering refers to `targets/nodal-concentration-bf/constructor_A.md
 | Lemma 4.2 | σ_H² ≤ σ_W² (needs β > 2), also for ∂_iG_r | Lemma 4 | VERIFIED; constants re-derived in the paper |
 | Proposition 5.1 | E X ≥ (ν − 3η)s² for every r ≥ r₀ (choices s → M → μ → r₀) | Proposition 1; Lemmas P, L | VERIFIED (inherits the Lemma 1 fix) |
 | Remark 5.2 | where the hypotheses are used; source of the speed R² | constructor/blind notes | remark |
-| Remark 6.1 | Proposition 1.2 extends to fields with q∗q̃ ≥ 0 | new | short argument; not audited upstream |
+| Remark 6.1 | Proposition 1.2 extends to fields with q∗q̃ ≥ 0 | new | short argument; not audited upstream; confirmed by both paper audits |
 
 ## Fixes and changes relative to the constructor's text
 - Hostile Lemma 1 fix (gradient bound applied a Sobolev fact to a C¹ function): replaced by Morrey's W^{1,4} inequality on unit
@@ -77,9 +85,9 @@ Constructor numbering refers to `targets/nodal-concentration-bf/constructor_A.md
   independence is spelled out. The proof follows the blind route L3 (many separated independent boxes) and does not use
   Theorem 1.1. Statement for the open unit square.
 - Hostile wording fixes (§9): kernel vs covariance decay ("this class overlaps those of [RV19, BMR20]", §1.4); optimality only
-  for Bargmann–Fock (abstract, Proposition 1.2, §1.3); ν > 0 automatic (§1.2, Lemma 2.2(a)); ordered pairs in the fourth
-  moment identity (Lemma 2.2(a)); the qualifier "conditional on Lemma U" is kept wherever Theorem 1.5 is mentioned (abstract,
-  §1.3, §1.5, §8).
+  for Bargmann–Fock (abstract, Proposition 1.2, §1.3; §1.5 since revision 1); ν > 0 automatic (§1.2, Lemma 2.2(a)); ordered
+  pairs in the fourth moment identity (Lemma 2.2(a)); the qualifier "conditional on Lemma U" wherever Theorem 1.5 is
+  mentioned (abstract, §1.3, §1.5, §8; since revision 1 also §1.6 and the §7.2 heading).
 - Credit to Basu–Dembo–Feldheim–Zeitouni (the mechanism is their one-dimensional lower-tail argument transferred to the plane):
   abstract and §1.4, with the three steps of their argument named and the new planar ingredients identified.
 - Blind insights: only the sup norm of the remainder enters the speed-R² step (Lemma 3.1, Lemma 4.1, the sentence after
@@ -88,23 +96,51 @@ Constructor numbering refers to `targets/nodal-concentration-bf/constructor_A.md
   P{min_{[0,1]²} F > 0}, Pitt and a Cameron–Martin shift (§6); the requirement ε < ν (Proposition 1.2, §1.3).
 - Lemma 2.2(a): ν > 0 is derived from NS16 App. C.1 using that spt ρ has positive Lebesgue measure (ρ absolutely continuous and
   nonzero), so q ∈ L¹ is not needed there; consistent with the blind finding that β > 2 is used only once.
-- Literature statements re-checked against the sources (arXiv TeX in /tmp, not saved in the repository): RV19 Theorem 1.4,
-  BMR20 Corollary 1.6, McAuley (arXiv:2601.04002) title and summary; bibliographic data checked by DOI where available
+- Literature statements re-checked against the sources (arXiv TeX in /tmp, not saved in the repository): RV19 Theorem 1.4
+  and its Conditions 1.10–1.11, BMR20 Corollary 1.6 and its Kostlan corollary, McAuley (arXiv:2601.04002) title and
+  "Superpolynomial concentration" corollary, NS16 v1 reference [YR]; bibliographic data checked by DOI where available
   (NZ24: AIHP 60 (2024), no. 2, 1077–1089).
 
-## Items flagged for the paper auditors
-1. Theorem 1.5 (conditional): the upstream audits gave it only a brief check; the proof in §7.2 (parameters (P1)–(P4),
-   displays (7.1)–(7.4), seven exceptional events) is written out here for the first time in full and should be checked.
+## Items flagged for the paper auditors (draft) and their outcome
+1. Theorem 1.5 (conditional): the proof in §7.2 ((P1)–(P4), displays (7.1)–(7.4), seven exceptional events) was written out
+   here for the first time in full. Outcome: checked in full by both audits, correct as a conditional proof.
 2. Proposition 1.3: proof route differs from the constructor's (blind L3 instead of single box + Theorem 1); stated for the
-   open unit square.
-3. Citation precision: GT01 Lemma 7.16 (potential estimate), Sch14 §4.1 (Steiner formula), AT07 Theorem 2.1.1 (Borell–TIS),
-   NS16 numbering (Theorem 1; Lemmas 2–3; Lemma 6 in §5.3; App. A.9; App. C.1, whose statement writes "b ∈ ℝ^m" for a scalar
-   b), NS09 Claim 4.2, Iva26 Lemma 3.1; the paraphrases of RV19 Theorem 1.4, BMR20 Corollary 1.6 and McAuley in §1.4.
-4. Lemma 2.6(a): the inner-parallel-set bound is proved by a coarea sketch (level sets of the distance function; monotonicity
-   of perimeter for convex sets).
-5. Lemma 2.3: the explicit Morrey constant C_M.
-6. Remark 6.1 (extension of Proposition 1.2 to q∗q̃ ≥ 0): new, not audited upstream.
-7. §7.3: heuristics about Lemma U, explicitly not used anywhere.
+   open unit square. Outcome: correct and independent of Theorem 1.1 (both audits).
+3. Citation precision: GT01 Lemma 7.16, Sch14 §4.1, AT07 Theorem 2.1.1, NS16 numbering (Theorem 1; Lemmas 2–3; Lemma 6 in
+   §5.3; App. A.9; App. C.1), NS09 Claim 4.2, Iva26 Lemma 3.1; the paraphrases of RV19, BMR20 and McAuley in §1.4. Outcome:
+   correct, except that the RV19 quotation concerns the Kostlan polynomials (fixed: R1 = audit 2's fix 2), NS16 App. A.9 does
+   not match its use (replaced by the Kolmogorov–Chentsov theorem: R4), and the Steiner locator is §4.2 of the 2nd edition
+   (changed: O3 = audit 2's optional 3).
+4. Lemma 2.6(a), coarea sketch. Outcome: correct (both audits); the suggested explicit concavity step (O2) was declined.
+5. Lemma 2.3, the Morrey constant C_M ≈ 2.68·10⁴. Outcome: correct (both audits; audit 2 also numerically).
+6. Remark 6.1. Outcome: correct (both audits).
+7. §7.3, heuristics about Lemma U. Outcome: not used anywhere (both audits); its last sentence reworded (audit 2's
+   optional 4).
+
+## Items for the confirmation of revision 1
+1. §8(2): audit 1's R2 text is used verbatim instead of audit 2's Required fix 4 (same correction; no corollary number;
+   precise scope of the BMR20 bound). See `REVISIONS.md`, item 4.
+2. Audit 1's O7 is adapted per entry ("Theorems are cited ..." for RV19, "Corollaries are cited ..." for BMR20), in the form
+   used for NS09 and NS16 (`REVISIONS.md`, item 15).
+3. Audit 1's O1 text for RV19 is applied verbatim; it does not spell out the derivative-decay part of RV19's Condition 1.11
+   (`REVISIONS.md`, item 8).
+4. Declined: audit 1 O2, O5 and the alternative text of R4; audit 2 optional 1, 2 and 5 (reasons in `REVISIONS.md`).
 
 ## Audits
-- 2026-12-08 10:20 PT: paper written (15 pp., clean build). Awaiting two independent paper audits.
+- 2026-12-08 10:20 PT: paper written (15 pp., clean build); audited draft committed in 66f34a7 (`main.tex` 2386e815…,
+  `main.pdf` 691c5282…).
+- 2026-12-08 10:53 PT: paper audit 2 (`AUDIT_paper_2.md`, md5 8796bcdb580190058835dd055aa2b7da): **PASS WITH FIXES**, no
+  mathematical error or gap; all results re-derived, Theorem 1.5 checked in full, bibliography checked against Crossref.
+  Required fixes: (1) abstract: the Lemma U reduction is for the Bargmann–Fock field and involves the zeros on the edges;
+  (2) §1.4: the RV19 quotation concerns the Kostlan polynomials; (3) §1.5: optimality only for the Bargmann–Fock field;
+  (4) §8(2): the lower tail is open only at the natural rate, credit BMR20. Optional suggestions 1–5.
+- 2026-12-08 10:55 PT: paper audit 1 (`AUDIT_paper_1.md`, md5 fc64bb2a1e4b94fec99de9d1ee1ad6b5): **PASS WITH FIXES**, no gap;
+  all constants re-derived, novelty confirmed by an own literature search, bibliography and pinpoint citations checked.
+  Required fixes: R1 (= audit 2's fix 2); R2 (§8(2), same sentence as audit 2's fix 4); R3 ("conditional on Lemma U" in §1.6
+  and in the §7.2 heading); R4 (Kolmogorov–Chentsov instead of NS16 App. A.9 in Lemma 2.1). Optional suggestions O1–O7.
+- 2026-12-08 11:00 PT: revision 1 applied (`REVISIONS.md`): all required fixes of both audits with the auditors' exact texts
+  (R1 = fix 2 applied once; for §8(2) audit 1's R2 text); optional suggestions applied: audit 1 O1, O3 (= audit 2's
+  optional 3), O4, O6, O7 (adapted per entry), audit 2's optional 4; declined: audit 1 O2, O5, R4's alternative text, audit 2's
+  optional 1, 2, 5. Wording and citations only. Rebuilt in a scratch directory: 15 pp., clean log. Word diff against
+  66f34a7: 13 lines changed, nothing else. New md5: `main.tex` 9ede8b96…, `main.pdf` d4c7d2e1…. Awaiting confirmation of
+  revision 1 by both paper auditors.
