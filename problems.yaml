@@ -1778,8 +1778,20 @@ problems:
   year: 2004
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest, negative for the natural construction): the quasiconformal map constructed by Nazarov, Polterovich and Sodin is not uniformly bi-Lipschitz on the half disc, already for constant potentials q, so no bound depending only on the norm of q holds for that map (new as far as we can tell). Also: every admissible map has a forced Beltrami phase and only its amplitude is free; exact models (one critical point of any order, plane waves) are uniformly bi-Lipschitz; a residue formula shows that the first-order term of the distortion is unbounded (it grows like log N for N zeros on a ring with a gap). Open: whether some other admissible map is uniformly bi-Lipschitz, and the one-sided Lipschitz bound for the NPS map, which would already remove the sqrt(log log lambda) loss'
   openness_file: catalog/openness/C2_nodal.md
+  target: bilipschitz-factorization
+  progress: partial
+  result: partial
+  short_title: The NPS quasiconformal factorization map is not uniformly bi-Lipschitz
+  keywords:
+  - Schrodinger equation
+  - quasiconformal maps
+  - Beltrami equation
+  - bi-Lipschitz maps
+  - nodal sets
+  - Beurling transform
+  - factorization
 - id: N083
   slug: at-which-scale-does-local-quasisymmetry-break-ca
   title: At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale?

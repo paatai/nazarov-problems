@@ -1,0 +1,51 @@
+# AUDIT — bilipschitz-factorization (P034-Q2 / N082)
+
+Question (Nazarov–Polterovich–Sodin (NPS), Amer. J. Math. 127 (2005)): for ΔF + qF = 0 in the disc with ‖q‖ small, can the factorization
+F = φ·(U∘h) (U harmonic, φ > 0 a solution, h a homeomorphism) be chosen with h bi-Lipschitz (or C¹) with constants depending only on ‖q‖? NPS
+obtain a K-quasiconformal h with K ≤ 1 + c‖q‖. STILL OPEN. Interpretation fixed in NOTE §2: (Q2-int) bi-Lipschitz on ½D; variants (Q2-glob),
+(Q2-NPS), (Q2-C¹), (Q2-weak).
+
+## Claims under audit (constructor A, finished 2026-12-08 11:48 PT; `constructor_A.md`, md5 8aac2c0ff06299c61d2ae9a23db10fd4, commit 0b78445)
+Lemma 1.1 and Theorem 1 (structure of all admissible factorizations: μ_h = κ·conj(u_z)/u_z with κ = (1−c)/(1+c̄), |1−c| ≤ k|1+c|,
+Re ∂_z(c·conj(u_z)) = 0); Corollary 1.3; Lemma 2.1, Proposition 2.2, Corollary 2.3 (differentiable admissible maps are conformal at critical points of
+order ≥ 2; the NPS map is not C¹ there when φ ≠ 1); Theorem 3 (one critical point of order k: an explicit (1+|b|)/(1−|b|)-bi-Lipschitz map, uniform
+in k); Proposition 3.4 (plane waves); Theorem 4, Corollary 4.2, Proposition 4.3 (residue formula for the Beurling transform of conj(G)/G; for the
+ring with a gap Bν_N(1) = 1 − H_N); Theorem 5 (constant amplitude: no uniform bi-Lipschitz bound); Corollary 5.1 ((Q2-NPS) is false: the NPS map is
+not uniformly bi-Lipschitz, already for q ≡ λ); numerics (§6). Open: (Q2-int) with another amplitude choice.
+
+## Launched (2026-12-08 11:50 PT)
+- Hostile audit (all claims, cited facts F1–F8, literature): bc-ff80436a… → `audit_hostile.md` (+ `code_hostile/`).
+- Blind reconstruction, level 1 (H1 forced phase, H2 = Theorem 3, H3 = Proposition 3.4, H4 = Proposition 4.3(b), H5 = Corollary 5.1):
+  bc-cd64635e… → `blind_reconstruction.md` (+ `code_blind/`).
+
+## Blind reconstruction, level 1 (bc-cd64635e…, `blind_reconstruction.md`), finished 2026-12-08 12:12 PT — recorded by the coordinator
+All five statements **VALID** with independent proofs. H1 as phrased in the task is nearly a tautology (define κ := μ_h·u_z/conj(u_z) where
+u_z ≠ 0, a full-measure set since the critical points of u are isolated) and needs the hypothesis F ≠ cφ; with κ required to be real it is false
+(the shear h = x + i(y + ε sin x) with F = x, φ = 1). The substantive content of Theorem 1 (the constraint on c) was left to the hostile audit.
+H2: h^n = z^n + b z̄^n gives h_z = (z/h)^k, h_z̄ = b(z̄/h)^k, |h|^n between (1 ∓ |b|)|z|^n, angle strictly increasing. H3: the explicit solution
+h = z + λ⁻¹Log(1 + b(λ/λ̄)e^{−2i Im λz}), a proper local diffeomorphism. H4: Stokes and residues; roots-of-unity sums give 1 − H_N and
+1/N − 1/(N−1); quadrature on two discs agrees. H5: a soft argument independent of H4 — blow-up at a point where φ ≠ 1 with explicit Bessel-type
+solutions reduces a uniform bound to maps with polynomial phases, and Runge polynomials tending to 1/(1 − w) force the radial stretch, which is not
+bi-Lipschitz (non-quantitative).
+
+## Hostile audit (bc-ff80436a…, `audit_hostile.md`, md5 974f7deb…), finished 2026-12-08 12:33 PT — recorded by the coordinator
+No fatal error. VALID: Lemma 1.1, Theorem 1, Lemma 2.1, Proposition 2.2, Theorem 3, Proposition 3.4, Theorem 4, Corollary 4.2, Proposition 4.3
+(Bν_N(1) = 1 − H_N recomputed to 60 digits for N ≤ 64), F1–F6, F8, Theorem 5. VALID WITH FIXES: Corollary 2.3 (state that a suitable F exists);
+F7 (the holomorphy holds into L², not into a fixed L^p; the "short sketch" needs a localization argument, written out and checked numerically in the
+audit); Corollary 5.1 (φ must be bounded above and below, not "any positive solution"). Remark 4.4's distortion exponent N^{2β/(1−β)} is wrong
+(numerics give about N^β); no result depends on it. NOTE's claim that (Q2-int) removes the √(log log λ) loss is correct, and only a one-sided bound
+J_h ≤ C on ½D is used, i.e. (Q2-Lip) suffices. Corollary 5.1 does not rule out (Q2-Lip) for the NPS map; the smallest missing lemma is a lower bound
+on the local scale factor λ_δ of the blow-ups (audit, lines 263–280). Novelty (54 citing works, about 30 arXiv queries, 7 web searches): Lemma 1.1,
+Theorem 3 (local Teichmüller map) and Proposition 3.4 known in substance; Theorem 1's parametrization, Theorem 4, Proposition 4.3, Theorem 5 and
+Corollary 5.1 NEW AS FAR AS WE CAN TELL; Corollary 2.3 new but elementary (its Teichmüller analogue is known).
+
+## Coordinator's verdict (2026-12-08 12:38 PT)
+**VERIFIED (hostile audit + blind reconstruction):** Theorem 1 (structure of all admissible factorizations; forced phase, free amplitude) with
+Lemma 1.1; Theorem 3 and Proposition 3.4 (exact uniformly bi-Lipschitz models; known in substance); Proposition 4.3 (ring with a gap; with
+Theorem 4, the residue formula); **Corollary 5.1** (with φ bounded above and below): the factorization map constructed by NPS is not uniformly
+bi-Lipschitz on ½D, already for constant q ≡ λ ≠ 0 small — so no bound C(‖q‖) holds for that map. **Hostile only:** Corollary 2.3 (the NPS map is
+not C¹ at critical points where φ ≠ 1; with the fix), Theorem 5 (constant amplitude: no uniform bi-Lipschitz bound; the blind proved Corollary 5.1
+by a different, soft route), Corollary 4.2.
+**N082 PARTIAL (modest).** The question (Q2-int) — whether some admissible h is uniformly bi-Lipschitz — remains open; so does the one-sided
+version (Q2-Lip) for the NPS map, which would already remove the √(log log λ) loss (smallest missing lemma: a lower bound on the local scale factor
+of the blow-ups, `audit_hostile.md` lines 263–280).

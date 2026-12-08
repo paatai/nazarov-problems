@@ -123,6 +123,10 @@ positive with $c\le\varphi\le C$ (no equation) — still suffices for the applic
   (constructor A §7).
 
 ## 6. Claims ledger
+**Coordinator's verdict (2026-12-08 12:38 PT; `AUDIT.md`):** VERIFIED (hostile + blind): Theorem 1, Theorem 3, Proposition 3.4, Proposition 4.3
+(with Theorem 4), Corollary 5.1 (with φ bounded above and below: the NPS map is not uniformly bi-Lipschitz). Hostile only: Corollary 2.3, Theorem 5.
+**N082 PARTIAL (modest).** (Q2-int) open; (Q2-Lip) for the NPS map open (it would suffice for the application). The tags below are constructor A's.
+
 Tags: [proved, unaudited] = full written proof exists (pointer), not yet audited; [numerical]; [conditional on X]; [failed]; [to prove].
 | # | Claim | Tag | Where |
 |---|---|---|---|

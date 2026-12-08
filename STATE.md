@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 12:36 PT (= 20:36 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
+Last updated: 2026-12-08 12:39 PT (= 20:39 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -428,7 +428,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (one critical point of any order, plane waves; Thm 3, Prop 3.4); residue formula, B(conj(G_N)/G_N)(1) = 1 − H_N (ring with a gap); constant-
   amplitude maps not uniformly bi-Lipschitz (Thm 5); **the NPS map is not uniformly bi-Lipschitz, already for q ≡ λ (Cor 5.1)**. Open: another
   amplitude choice (Q2-int). Blind level 1 (12:12 PT): H1–H5 all VALID (H1 as phrased is nearly tautological and needs F ≠ cφ; H5 by a soft
-  blow-up + Runge argument, independent of H4). Hostile audit (bc-ff80436a…) running.
+  blow-up + Runge argument, independent of H4). Hostile (12:33 PT): no fatal error; fixes Cor 2.3, F7 (L² holomorphy; localization written out),
+  Cor 5.1 (φ bounded above and below); Remark 4.4 exponent wrong. Novelty: Thm 3, Prop 3.4 known in substance; Thm 1 parametrization, Thm 4,
+  Prop 4.3, Thm 5, Cor 5.1 new AFAWCT. (Q2-Lip) for the NPS map would suffice for the application and is open (missing lemma: lower bound on the
+  local scale factor). **VERIFIED → N082 PARTIAL (modest)** (12:38 PT; AUDIT.md). Paper next.
 - spherical-harmonic-components (P067-Q14 / N089): limsup n^{-2} max N(g) for nodal components of spherical harmonics (known [1/4, 0.691−δ]).
   Constructor A done (11:50 PT; unaudited; commit 7d33e95, constructor_A.md md5 58db3c21…): Prop 1 (N lower semicontinuous; max N = max over
   nonsingular g of D − 1), Prop 2 (resolution formula), Thm 3 (g near Y_{n,m} has N ≤ m(n−m+1): the EJN count is exactly optimal near separable
