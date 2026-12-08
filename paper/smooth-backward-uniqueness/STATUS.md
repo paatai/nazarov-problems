@@ -1,5 +1,9 @@
 # Status — paper/smooth-backward-uniqueness
 
+`main.tex` and `main.pdf` are now **version 2** (26 pp.); see the part "Version 2" at the end of this file. Everything before that
+part is the unchanged record of version 1 (FINAL, 16 pp.; commit 724d6d11). In that record, "version 2" means the revision made
+after the first two paper audits, and the md5 values listed there predate the author-line change of commit 724d6d11.
+
 - Target: targets/smooth-backward-uniqueness (P134-Q2). Problem quoted verbatim from Nazarov–Zumbrun, Kinet. Relat. Models 15 (2022)
   729–752, arXiv:2203.14862, §5 (source lines 1785–1786). The results were verified (hostile audit and blind reconstruction;
   targets/smooth-backward-uniqueness/AUDIT.md).
@@ -49,3 +53,199 @@
 - Status: **revisions applied, awaiting confirmation by both auditors**.
 - Paper audit 2 re-review: **PASS** (2026-12-06 08:23 PT). Paper audit 1 re-review: **PASS** (2026-12-06 08:30 PT; Agmon–Nirenberg locators confirmed: [AN1, Thm 1.1] and Ch. IV, Thm 4.4).
 - Status: **FINAL** (passed two independent paper audits).
+
+# Version 2
+
+- Files: `main.tex` md5 c6982b9c697db2234a233a57862efd14 (1070 lines; version 1: 677 lines); `main.pdf` md5
+  c382699ebc7bb7ba7da59c8a4b88d631; **26 pp.** (version 1: 16 pp.).
+- Build: four pdflatex passes (`nice -n 10`) in a fresh /tmp directory, with only `main.pdf` copied back. There are no warnings, no
+  undefined references or citations, no over- or underfull boxes and no rerun request, and there are no auxiliary files in the paper
+  directory. `pdfinfo` gives Author "Curated by Paata Ivanisvili", with Creator and Producer empty. The title, the author line
+  (`\author{\NoCaseChange{Curated by Paata Ivanisvili}}`) and the mandated acknowledgment line are unchanged. A grep over `main.tex`,
+  the PDF text, `STATUS.md`, `code/check_v2.py` and `code/check_v2_output.txt` for names of companies, labs, products or software
+  agents and for e-mail addresses finds only the mandated acknowledgment line. Publisher names occur only in bibliography entries
+  (new: one, in [Ru]).
+- Sources: `targets/smooth-backward-uniqueness/AUDIT.md`, parts "Second pass" and "Coordinator's verdict, second pass" (2026-12-08
+  13:12 PT), followed as stated there; `constructor_B.md` (md5 a45e60b8f0580a344c5169ecf099725f), `audit_hostile_B.md` (md5
+  f594a2a64582c3dcb286863c017cdabb), `blind_reconstruction_B.md` (md5 bdf610c329b209a99bdc621361ddfad3). Third-party texts (the
+  arXiv sources of [Ra], [RS1], [RS2]) were read in /tmp only.
+- Answer: still **PARTIAL; the Question is open** for general C^∞ nonlinearities (N181 stays PARTIAL, as in the coordinator's
+  verdict). Version 2 adds time regularity and backward uniqueness for nonlinearities with ‖D^l𝒢‖ ≤ C M_l ρ^(−l), where M_0 = 1 and
+  M_l/l! is log-convex, the uniqueness when the Denjoy–Carleman class C{M} is quasi-analytic. Open, as stated in the abstract, §1.3
+  and §8: every log-convex M with C{M} quasi-analytic (our results do not apply to the sequence M♯ of Example 7.17), and the C^∞ case.
+
+## Version 2: what changed and where
+Line numbers refer to version 2 of `main.tex`.
+- Preamble (l. 17): an `example` environment. MSC (l. 41): 26E10 added. Keywords (l. 42): "quasi-analytic classes, Denjoy–Carleman
+  classes" added.
+- Abstract (l. 45): a sentence on Theorem A_M and Corollary B_M, with the example l!(log(l+e))^l. The sentence on what is open now
+  also names general log-convex sequences with quasi-analytic class ("we give such a sequence to which our results do not extend").
+  The sentence on counterexamples now also excludes "bounds of the above type for a quasi-analytic class" (Proposition 7.10).
+- §1.1, last paragraph (l. 81): both obstructions are now removed also "for nonlinearities in quasi-analytic Denjoy–Carleman classes
+  C{M} with (M_l/l!) log-convex".
+- New §1.3 "Quasi-analytic nonlinearities" (l. 147–173): definitions (log-convex, strongly log-convex, C{M}, quasi-analyticity, the
+  Denjoy–Carleman theorem); Theorem A_M with (1.7)–(1.9); remarks (the case l!, the normalization M_1 = 1, no quasi-analyticity used,
+  the Gevrey consequence); Corollary B_M; the examples; a paragraph on credits and on the limitation M♯.
+- §1.4 "Smooth counterexamples" (l. 176): the clause on (1.7) and Proposition 7.10.
+- §1.5 "Ideas of the proofs" (l. 181): a paragraph on Theorem A_M and Corollary B_M.
+- §1.6 "Related work" (l. 188–192): "from analyticity, or quasi-analyticity, in time"; a new paragraph "Quasi-analytic classes"
+  (credits, the case A = I); "Novelty" now includes Theorem A_M, Corollary B_M, Lemma 7.2, Corollaries 7.8–7.9 and Lemma 7.19.
+- Organization (l. 197): Section 7.
+- Remark 6.5(d) (l. 628): "Corollaries B and B_M", "or (1.7) with C{M} quasi-analytic".
+- New Section 7 "Quasi-analytic nonlinearities" (l. 631–974): §7.1 weight sequences (Lemmas 7.1, 7.2); §7.2 proof of Theorem A_M
+  (Lemmas 7.3, 7.4, the steps k = 2 and k ≥ 3, (7.1)–(7.3), Remark 7.5); §7.3 backward uniqueness (Lemma 7.6, Remark 7.7, proof of
+  Corollary B_M, Corollaries 7.8, 7.9, Proposition 7.10); §7.4 examples (Examples 7.11, 7.12, Remark 7.13, Proposition 7.14,
+  Remark 7.15); §7.5 a limitation of the method (Proposition 7.16, Example 7.17, Remark 7.18, Lemma 7.19, Remark 7.20).
+- Section 8 "Open problems" (l. 976–983): "General smooth nonlinearities" now lists Corollaries B_M and 7.8; the paragraph
+  "Quasi-analytic classes" is rewritten (log-convex M with quasi-analytic class, M♯, the doubling gap between Propositions 7.14 and
+  7.16). The paragraphs "Intermediate regularity" and "Large solutions of the bilinear model" are unchanged.
+- Bibliography: five new entries [De], [Ra], [RS1], [RS2], [Ru] (26 items).
+- No theorem, lemma, proposition, corollary or proof of version 1 was changed; inside Sections 2–6 only Remark 6.5(d) changed.
+
+## Version 2: numbering map
+Checked against `main.aux`.
+- Theorems A, L and Corollaries B, B′, C keep their letters; Theorem A_M and Corollary B_M are new lettered results in §1.3.
+- Equations (1.1)–(1.6) are unchanged; (1.7) = (G_M), (1.8) = Q_M, (1.9) = the bounds of Theorem A_M are new.
+- Subsections of §1: 1.1 and 1.2 unchanged; 1.3 is new; old 1.3 "Smooth counterexamples" → 1.4; old 1.4 "Ideas of the proofs" →
+  1.5; old 1.5 "Related work, novelty, and the range of γ" → 1.6.
+- Sections 2–6 and all numbered items in them (Theorem 2.1 through Remark 6.5, equations (2.1)–(5.4)) are unchanged.
+- Section 7 is new; old Section 7 "Open problems" → Section 8.
+- Bibliography numbers: [1]–[4] unchanged; [5] = [De] (new); old [5]–[19] → [6]–[20]; [21]–[24] = [Ra], [RS1], [RS2], [Ru] (new);
+  old [20] [SS] → [25]; old [21] [Z1] → [26].
+
+## Version 2: new results (§1.3 and Section 7)
+Numbering as in the compiled paper. "Verified" means the coordinator's verified list (hostile audit B and blind reconstruction B):
+Theorem A_M with Lemma W, Corollary B_M, and the class l!(log(l+e))^l. "Hostile only" items are those that the coordinator lists as
+hostile only and the other items that only hostile audit B checked. "BEYOND" means text not in the double-verified sources as
+written; every BEYOND item is flagged below.
+
+| Item | Statement | Source | Status |
+|---|---|---|---|
+| Lemma 7.1 | Strongly log-convex M: log-convex; rescaling M^c_l = c^lM_l; for M_1 = 1, λ_k ≥ 1 nondecreasing, M_k ≥ k!, M_2 ≥ 2, N_k = (M_kM_{k+1})^{1/2} log-convex with N_k/k! nondecreasing and N_{k−1}/N_k ≥ M_k/M_{k+1} | constructor Lemma 2.1 | hostile (VALID); elementary, "compare [Ra, Lemma 2.3]" |
+| Lemma 7.2 | (a) m_l∏m_{a_i} ≤ m_j; (b) m_l∏m_{a_i}∏_{i≠i*}λ_{a_i}^{1/2} ≤ m_2^{(l−1)/2}m_j; equality at a = (1,…,1) | constructor Lemma W (right side m_2^{l−1}); (b) as in blind Lemma C(3) | verified (Lemma W); the exponent (l−1)/2 is the blind's (BEYOND); proof complete in the paper (block decomposition, average of two bounds) |
+| Theorem A_M | (1.9) with Q_M = 40 + 6400ζ²K²M_2(ε/ρ)²(1 + C/ρ)², M strongly log-convex, M_1 = 1, every bounded self-adjoint A; no quasi-analyticity used | constructor Theorem A_M (with 12800ζ²K²Λ², Λ = M_2/2); blind H1 (with this Q_M) | **verified**; the constant is the blind's. Since M_2 ≥ 2, 6400M_2 ≤ 3200M_2² = 12800Λ², so the paper's statement implies the constructor's |
+| Lemmas 7.3, 7.4, steps k = 2, k ≥ 3 | remainder bound with η_M = 10θ_MC/ρ, θ_M = √M_2 ζεK/(ρ√Q_M); (Q1)–(Q4) | constructor Lemmas R_M, Q_M, §§3.3–3.4; blind §§2.4–2.7 | verified; written with the blind's constants ((Q4) via 6400ζ² > 43000 > 128·16/9) |
+| (7.3), Remark 7.5(a) | t^k‖x^(k)(t)‖ ≤ εKQ_M^kN_k; bounds of C{M} on half-lines for derivation-closed M | constructor Proposition 4.1 | hostile (VALID); used in the verified Corollary B_M |
+| Remark 7.5(b) | Gevrey M_l = (l!)^s, s > 1: ‖x^(k)(t)‖ ≤ εK(2^{s/2}Q_M/t)^k(k!)^s | constructor (E5), Remark 3(c) | hostile only |
+| Remark 7.5(c) | γ ≤ 1/4 is used at the same three places as in Theorem A; Remark 3.6 applies | written for the paper | BEYOND (editorial) |
+| Lemma 7.6 | identity theorem on (0, ∞) for t^k‖y^(k)(t)‖ ≤ CB^kN_k, N log-convex, N_0 = 1, N_k/k! nondecreasing, Σ N_{k−1}/N_k = ∞; via t = e^s and Stirling numbers | constructor Lemma 4.3 (t = t_1 + e^s); blind H2 (t = e^s) | verified; the t = e^s form is the blind's |
+| Remark 7.7 | (a) for N_k = k! only the half-line special case of Lemma 4.1; (b) known in substance: [Ra, Theorem 3.6 and Remark 3.1] | hostile fix F3 and its observation | hostile; locators checked in the arXiv source |
+| Corollary B_M | backward uniqueness for M strongly log-convex with Σ M_{l−1}/M_l = ∞; the normalization M_1 = 1 exempted in the statement | constructor Corollary B_M with fix F4; blind H2 | **verified** |
+| Corollary 7.8 (B′_M) | local version, T_* finite and x_1 = x_2 on (T_*, ∞) | constructor | hostile only |
+| Corollary 7.9 (C_M) | r_1 = min{r_0/2, (1/4 − ℓ_0)ρ²/(6C M_2)} | constructor | hostile only |
+| Proposition 7.10 (P_M) | in a counterexample, no (1.7) on {‖z‖ ≤ r}, r > r_*; equivalently limsup_l (𝒟_l(r)/M_l)^{1/l} = ∞ (both directions proved) | constructor; fix F5 | hostile only |
+| Example 7.11 | M_l = l!(log(l+e))^l: strongly log-convex; quasi-analytic (M_{l−1}/M_l ≥ 1/(e(l+e)log(l+e))); derivation-closed; M_1 = 1.3132…, M̂_2 = 2.7912…; strictly larger than the analytic class | constructor (E2) for p = 1; blind H3 | (a), (b), (d) **verified**; (c) hostile only. (e): the strict inclusion is verified (blind H3, by a Fourier series), but the paper proves it with Bang's construction (BEYOND) |
+| Example 7.12 | Denjoy's sequences l!∏_{i≤p}(log_i(l+c_i))^l: strongly log-convex, derivation-closed, quasi-analytic; for β > 1, l!(log(l+e))^{βl} is strongly log-convex but not quasi-analytic | constructor (E2)–(E3) | p = 1 verified; p ≥ 2 and β > 1 hostile only |
+| Remark 7.13 | domination M_l ≤ C_0B^lM′_l; l!(log l)^l and l!(log(l+c))^l are dominated | constructor (E4); fix F5 | hostile only |
+| Proposition 7.14 | (i) G_{2k} ≤ DG_k and (ii) Σ 1/(kG_k) = ∞ ⇒ M̃_k = k!∏G_i is strongly log-convex, quasi-analytic, M_k ≤ D^{3k}M̃_k | constructor Proposition 5.1 | hostile only |
+| Remark 7.15 | (a) almost increasing m_k^{1/k} and C{M} quasi-analytic ⇒ (ii); (b) the paraphrase of [RS2, Theorem 1], with its normalization 1 = m_0 ≤ m_1 and liminf m_k^{1/k} > 0 | constructor Remark 5.2; fix F2 | hostile only. The constructor's further citation [RS1, Thm 3.2] is not used |
+| Proposition 7.16 | domination for l ≥ 1 ⇒ Σ 1/(kG_k) = ∞ | constructor Proposition 6.1 | hostile only |
+| Example 7.17 | M♯ (k_n = 2^{2^n}): log-convex, quasi-analytic, derivation-closed, Σ 1/(kG_k) < ∞, m_k^{1/k} not almost increasing; not dominated | constructor Example 6.2 | **hostile only** |
+| Remark 7.18 | [RS2, Theorem 1] applies to M♯: its Roumieu class is not stable under composition, inversion or solving ODEs, and not inverse-closed | constructor Remark 6.3 | hostile only (cited theorem; hypotheses checked) |
+| Lemma 7.19 | for M♯, every weight μ with (A) and (B) admits a nonzero f vanishing on a half-line with sup|f^(k)| ≤ k!μ_k | constructor Lemma 6.4 | **hostile only** |
+| Remark 7.20 | interpretation of Lemma 7.19 | constructor §6, "Interpretation [heuristic]" | heuristic; labelled as such in the paper |
+| §8, "Quasi-analytic classes" | the open questions | constructor (O1)–(O3) | open |
+
+## Version 2: credits
+As in the coordinator's verdict and `audit_hostile_B.md`:
+- New as far as we can tell (§1.6): Theorem A_M and Corollary B_M (on which, with Theorem A and Corollaries B, B′, C, the novelty of
+  the paper rests), and Lemma 7.2, Corollaries 7.8–7.9 and Lemma 7.19. No work citing Nazarov–Zumbrun was found (constructor §0,
+  hostile audit B §8).
+- Known: Lemma 7.1 (elementary; "compare [Ra, Lemma 2.3]"); Lemma 7.6 (Remark 7.7(b): the local Denjoy–Carleman theorem [Ra,
+  Theorem 3.6 and Remark 3.1]); the case A = I is classical ODE theory (§1.6, with [RS2, Theorem 1] and the comments after it).
+- Terminology: "strongly log-convex" follows [Ra, §2.2], where it is introduced right after Definition 2.2 (fix F1).
+- Lemma 7.2(a) follows from the proof of [RS1, Lemma 2.2(1)], which gives the constant max{m_1, 1}^j. The statement there only
+  asserts the (FdB)-property with some constant, so the paper credits the proof, not the statement (§1.5, §1.6 and after Lemma 7.2).
+- The stability of Denjoy–Carleman classes under composition for log-convex M_l/l! is classical ([RS1, Introduction]).
+- Denjoy's sequences: [Ra, Example 3.10(2)] (with l^l in place of l! and δ = 1); their quasi-analyticity goes back to [De].
+- The construction in Example 7.11(e) is Bang's, as presented in [Ra, Lemma 2.4].
+
+## Version 2: items flagged for the version-2 paper audits
+1. Theorem A_M is stated with the blind file's constant Q_M = 40 + 6400ζ²K²M_2(ε/ρ)²(1 + C/ρ)², which is at most the constructor's
+   (hostile-audited) constant. Lemma 7.2(b) is stated with m_2^{(l−1)/2} (blind Lemma C(3)) instead of the constructor's m_2^{l−1};
+   Lemma 7.3 uses this form. The proofs in the paper are complete; `code/check_v2.py` checks Lemma 7.2 exhaustively for j ≤ 15 and
+   the chain of Lemma 7.3 at θ_M = 1/16 for j ≤ 14.
+2. Lemma 7.6 uses t = e^s on (0, ∞) (blind H2), not the constructor's t = t_1 + e^s with a case split.
+3. Example 7.11(e) uses Bang's construction [Ra, Lemma 2.4] and the nonlinearity 𝒢(z) = δ(g(⟨z, e_1⟩) − g(0))e_1, instead of the
+   blind file's Fourier series. Its conclusion is stronger: (1.4) fails on every ball that contains 0, and every closed ball that contains
+   the values of a bounded solution contains 0 (Lemma 2.2(a),(c)). Example 7.11(b) is the case p = 1 of the constructor's (E2).
+4. Remark 7.7(b) cites [Ra, Theorem 3.6 and Remark 3.1]; the hostile audit's observation cites Theorem 3.6 and Definition 3.7.
+   Remark 3.1 is the one that allows any point and any open connected neighbourhood (checked in the arXiv source, v2).
+5. §1.6: the sentence on A = I, which cites [RS2, Theorem 1] and the comments after it (where Komatsu's theorem on ODEs and Roumieu's
+   composition theorem are credited).
+6. Remark 7.5(c) (the range of γ) is editorial; check the "same three places" claim against Remark 3.6.
+7. Hostile-only items, as in the coordinator's verdict: Corollaries 7.8 (B′_M) and 7.9 (C_M), Proposition 7.10 (P_M), Example 7.17
+   (M♯) with Lemma 7.19, and the Gevrey remark 7.5(b). The other items that only hostile audit B checked: Example 7.12 for p ≥ 2,
+   the β > 1 remark, Remark 7.13, Proposition 7.14, Remark 7.15, Proposition 7.16 and Remark 7.18.
+8. The limitation. The coordinator's phrase "the method provably fails for M♯" is rendered as two proved statements and one heuristic
+   one: M♯ is not dominated by any strongly log-convex sequence with quasi-analytic class (Example 7.17 with Proposition 7.16), so
+   Theorem A_M and Corollary B_M do not apply to it even after domination; for M♯, every weight with properties (A) and (B) defines a
+   class without an identity theorem (Lemma 7.19); and the reading of (A) and (B) as what a term-by-term estimate of the Faà di Bruno
+   sum needs is heuristic (Remark 7.20; constructor ledger B2-16). Check the abstract ("a sequence to which our results do not
+   extend"), §1.3 and §8 for overclaiming.
+9. §8: the formulations of the open questions (log-convex M with quasi-analytic class; whether bounded solutions are quasi-analytic
+   in time for M = M♯, even for A = I; whether condition (ii) of Proposition 7.14 alone suffices for domination).
+10. [De]: the pages 1329–1331 follow zbMATH (JFM 48.0295.01) and the table of contents of vol. 173 of the Comptes Rendus; the
+    bibliography of [Ra] gives 1320–1322. Denjoy's note was not read; the attribution of the quasi-analyticity of these sequences
+    to it follows [Ra] and the Encyclopedia of Mathematics (article "Quasi-analytic class").
+11. [Ru]: the locators §19.6 (the classes C{M_n}), §19.8 (quasi-analyticity) and Theorem 19.11 (Denjoy–Carleman) could not be
+    re-read; hostile audit B §4.2 confirms them from the auditor's reading and from secondary sources. The paper uses the theorem only
+    for log-convex M with M_0 = 1.
+12. §7.1: the dictionary to the conventions of [RS1, RS2] (their weight is m; "log-convex" there = strongly log-convex here when
+    m_0 = 1; "weakly log-convex" there = M log-convex here), checked in [RS1, §2.1] and [RS2, §1.1].
+
+## Version 2: hostile-audit fixes (`audit_hostile_B.md` §7)
+- F1 (terminology): §1.3 ("Following [Ra, §2.2], we call M strongly log-convex …") and §7.1 (the term is introduced right after
+  Definition 2.2 of [Ra], for weight sequences, which in addition satisfy M_1 ≥ 1 and M_l^{1/l} → ∞). Applied; the locator was
+  checked in the arXiv source of [Ra] (the term is in the paragraph after Definition 2.2, not in it).
+- F2 (Rainer–Schindl paraphrase): Remark 7.15(b) states the standing normalization 1 = m_0 ≤ m_1 of [RS2], achieved by m_k → c^km_k,
+  and the hypotheses M log-convex, M_0 = 1, liminf m_k^{1/k} > 0 and derivation-closedness; Remark 7.18 checks the same hypotheses
+  for M♯. Applied.
+- F3 (remark on lem:identity): Remark 7.7(a) is restricted to the half-line special case of Lemma 4.1 used in the proofs of
+  Corollaries B and B′. Applied. The optional observation (local Denjoy–Carleman theorem) is Remark 7.7(b).
+- F4 (Corollary B_M): the statement exempts the normalization M_1 = 1 ("each of which satisfies the hypotheses of Theorem A_M except
+  the normalization M_1 = 1; that is, (1.7) holds on a closed ball that contains x_i(t) …"). Applied.
+- F5 (cosmetic): Remark 7.13 says that domination for l ≥ 2 and for l ≥ 1 are equivalent after enlarging C_0, and proves
+  log(l + c) ≤ max{1, log c} log(l + e); Proposition 7.10 proves both directions of "equivalently". Applied.
+
+## Version 2: references
+Twenty-six items; [De], [Ra], [RS1], [RS2] and [Ru] are new. DOIs are not printed in the bibliography (as in version 1).
+- [De] A. Denjoy, *Sur les fonctions quasi-analytiques de variable réelle*, C. R. Acad. Sci. Paris 173 (1921), 1329–1331. No DOI;
+  checked on zbMATH (JFM 48.0295.01) and against the table of contents of vol. 173 (p. 1329). See item 10 above.
+- [Ra] A. Rainer, *Ultradifferentiable extension theorems: a survey*, Expo. Math. 40 (2022), no. 3, 679–757,
+  doi:10.1016/j.exmath.2021.12.001 (Crossref: title, journal, volume, issue, pages); arXiv:2107.01061 (arXiv API: v2, with this DOI).
+  Used: §2.2 with Definition 2.2, Lemma 2.3, Lemma 2.4, Theorem 3.6, Remark 3.1, Example 3.10(2); numbering checked in the arXiv
+  source (v2).
+- [RS1] A. Rainer and G. Schindl, *Composition in ultradifferentiable classes*, Studia Math. 224 (2014), no. 2, 97–131,
+  doi:10.4064/sm224-2-1 (Crossref); arXiv:1210.5102 (arXiv API: v3, with this journal reference). Used: Introduction, §2.1, Lemma 2.2(1)
+  and its proof; numbering checked in the arXiv source (v3).
+- [RS2] A. Rainer and G. Schindl, *Equivalence of stability properties for ultradifferentiable function classes*, Rev. R. Acad. Cienc.
+  Exactas Fís. Nat. Ser. A Mat. RACSAM 110 (2016), no. 1, 17–32, doi:10.1007/s13398-014-0216-0 (Crossref; published online
+  2015-01-08); arXiv:1407.6673 (arXiv API: v2, with this journal reference). Used: §1.1 (standing assumptions) and Theorem 1 with the
+  comments after it; checked in the arXiv source (v2).
+- [Ru] W. Rudin, *Real and Complex Analysis*, 3rd ed., 1987 (ISBN 0-07-054234-1, checked on Open Library). Used: §19.6, §19.8,
+  Theorem 19.11; see item 11 above.
+
+## Version 2: reproducibility (`code/`)
+- `code/check_v2.py` (md5 4647cdf8936deddf8cfe53c85fec56d4) is new. It runs single-threaded (`nice -n 10`) in about 2 s, using the
+  standard library and mpmath. Its output is `code/check_v2_output.txt` (md5 0de0ab2c9a3833367ccfc51d7d8dea4e): 62 checks, all pass,
+  ending with "All checks passed." It checks:
+  - Lemma 7.2 (a), (b) and the second inequality of its proof, exhaustively over all compositions with j ≤ 15, for eight log-convex
+    sequences with m_0 = m_1 = 1 (l!, Gevrey, Examples 7.11 and 7.12 normalized, a kinked and three random sequences), including
+    equality at a = (1, …, 1);
+  - the constants of §7.2 (6400ζ² > 43000 > 128·16/9, 8√2·5/3 < 19 < 40, the bracket 0.46413 < 0.5625 of §3.4, √2/(2√40) < 1,
+    the identity behind the constant 6C_𝒢M_2 of Corollary 7.9), (Q1)–(Q4) for Q_M on a grid, and the full chain of Lemma 7.3 at θ_M = 1/16 for j ≤ 14 (ratio ≤ 0.181);
+  - Lemma 7.6: l!S(n, l) = number of surjections ≤ l^n, Σ_l l!S(n, l) ≤ n^{n+1}, n^{n+1}/n! ≤ (2e)^n, and the formula for g^(n);
+  - Example 7.11: F'' and its sign, the bounds in (b), (c), M_1 and M̂_2, and the inequality ϱ_{k+1}^{n−k} ≤ M_n/M_k used for Bang's
+    construction;
+  - Example 7.12 for p = 1, 2, 3 (convexity, the bounds for M_{l−1}/M_l and M_{l+1}/M_l, the antiderivative of Φ_p, the constant
+    1.951) and the β > 1 bound;
+  - Remark 7.13, Proposition 7.14 (on l!(log l)^l), Example 7.17 (a)–(g) for k ≤ 2^17, Remark 7.18 and Remark 7.5(b).
+- `code/check_constants.py` is unchanged; rerun from a /tmp copy, its output is identical to `code/check_constants_output.txt`.
+
+## Version 2: status
+- Version 1 (FINAL) = commit 724d6d11: `main.tex` md5 a6f359eb24860987ac830007664327d7, `main.pdf` md5
+  0c1ed1fd177e3448d33cf0b269a0707c, 16 pp. The version-1 audit files (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `REVISIONS.md`)
+  are unchanged.
+- Version 2 (first draft): `main.tex` md5 c6982b9c697db2234a233a57862efd14, `main.pdf` md5 c382699ebc7bb7ba7da59c8a4b88d631, 26 pp.
+- **Version 2: awaiting two independent paper audits**

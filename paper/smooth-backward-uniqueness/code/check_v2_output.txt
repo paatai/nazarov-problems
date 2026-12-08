@@ -1,0 +1,83 @@
+== Lemma 7.2 (weighted composition inequality), exhaustive for j <= 15 ==
+m=1 (M=l!): max log(LHS/RHS) for (a), (a'), (b): [0.0, 0.0, 0.0]   [OK]
+Gevrey s=2 (m=k!): max log(LHS/RHS) for (a), (a'), (b): [0.0, 0.0, 0.0]   [OK]
+Example 7.11, normalized: max log(LHS/RHS) for (a), (a'), (b): [0.0, 0.0, 0.0]   [OK]
+Example 7.12 p=2, normalized: max log(LHS/RHS) for (a), (a'), (b): [0.0, 0.0, 0.0]   [OK]
+kinked (d_k=0 for k<4, then 5): max log(LHS/RHS) for (a), (a'), (b): [0.0, 0.0, 0.0]   [OK]
+random nondecreasing d, trial 1: max log(LHS/RHS) for (a), (a'), (b): [0.0, 0.0, 0.0]   [OK]
+random nondecreasing d, trial 2: max log(LHS/RHS) for (a), (a'), (b): [0.0, 0.0, 0.0]   [OK]
+random nondecreasing d, trial 3: max log(LHS/RHS) for (a), (a'), (b): [0.0, 0.0, 0.0]   [OK]
+  (a') is the second inequality of the proof: m_l prod m_{a_i} prod_{i!=i*} lambda_{a_i} <= m_2^{l-1} m_j;
+  equality in (a) and (b) at a=(1,...,1) is checked for every j.
+
+== Lemma 7.4 and Section 7.2 (constants) ==
+6400 zeta(3/2)^2: 43676.8317595   [OK]
+  43000 > 128 * 16/9: 227.555555556   [OK]
+M_l = l!: 6400 * M_2 = 12800 (Q_M = Q of (1.5)): 12800   [OK]
+8 sqrt(2) * 5/3 < 19 < 40: 18.8561808316   [OK]
+sum_{l>=2} l^3 16^-(l-2) <= 10 (end of the proof of Lemma 3.2): 9.97167407407   [OK]
+Section 3.4 bracket at (gamma,eta,Q)=(1/4,1/8,40), used verbatim for k>=3: 0.464125086214   [OK]
+Q_M of (1.8) satisfies (Q1)-(Q4) of Lemma 7.4 on a grid (5 values of M_2): True   [OK]
+(7.3): sqrt(2)/(2 sqrt(40)) < 1: 0.111803398875   [OK]
+Corollary 7.9: (2/r)(1/2)(2r)^2 + 2r = 6r at r=1: 6.0   [OK]
+
+== Lemma 7.3, saturated: theta_M = 1/16, eps K = rho = 1, all compositions, j <= 14 ==
+m=1 (M=l!): max_j (bound for r_j / b_j) / (10 theta_M): 0.180445   [OK]
+Gevrey s=2 (m=k!): max_j (bound for r_j / b_j) / (10 theta_M): 0.10827   [OK]
+Example 7.11, normalized: max_j (bound for r_j / b_j) / (10 theta_M): 0.10827   [OK]
+kinked (d_k=0 for k<4, then 5): max_j (bound for r_j / b_j) / (10 theta_M): 0.14606   [OK]
+
+== Lemma 7.6 (Stirling numbers and the substitution t = e^s) ==
+l! S(n,l) = #surjections <= l^n for 1 <= l <= n <= 40: True   [OK]
+sum_l l! S(n,l) <= n^(n+1) for n <= 100: True   [OK]
+n^(n+1)/n! <= (2e)^n for n <= 400: True   [OK]
+g^(n)(s) = sum_l S(n,l) e^(ls) f^(l)(e^s) for f = 1/(1+t) + log(1+t), s = 0.3, n <= 7: 8.25e-39   [OK]
+
+== Example 7.11: M_l = l! (log(l+e))^l ==
+M_1 = log(1+e): 1.31326168752   [OK]
+hat M_2 = 2 (log(2+e)/log(1+e))^2: 2.79125847434   [OK]
+formula for F'' (numerical second derivative at 5 points): 2.87e-42   [OK]
+F'' > 0 at the sample points, including y = 0: True   [OK]
+M_{l-1}/M_l >= 1/(e (l+e) log(l+e)) for 1 <= l <= 5000: True   [OK]
+M_{l+1}/M_l <= e (l+1) log(l+1+e) for 0 <= l < 5000: True   [OK]
+Bang: rho_{k+1}^(n-k) <= M_n/M_k for 0 <= n, k < 200 (rho_k = M_k/M_{k-1}): True   [OK]
+  sum_{k>=0} 2^(n-k) = 2^(n+1): geometric series   [OK]
+
+== Example 7.12: Denjoy sequences ==
+e/(e-1) + 1/e < 1.951: 1.94985614804   [OK]
+p=1: log m_l is strictly convex for 1 <= l <= 1500: True   [OK]
+p=1: M_(l-1)/M_l >= e^-p Phi_p(l) for 1 <= l <= 1500: True   [OK]
+p=1: M_(l+1)/M_l <= e^p (l+1) prod_i psi_i(l+1) for 0 <= l < 1500: True   [OK]
+p=1: log_(p+1)(y+c_p) is an antiderivative of Phi_p; log_(p+1)(c_p) = 0.0: 4.93e-32   [OK]
+p=2: log m_l is strictly convex for 1 <= l <= 1500: True   [OK]
+p=2: M_(l-1)/M_l >= e^-p Phi_p(l) for 1 <= l <= 1500: True   [OK]
+p=2: M_(l+1)/M_l <= e^p (l+1) prod_i psi_i(l+1) for 0 <= l < 1500: True   [OK]
+p=2: log_(p+1)(y+c_p) is an antiderivative of Phi_p; log_(p+1)(c_p) = 0.0: 3.08e-33   [OK]
+p=3: log m_l is strictly convex for 1 <= l <= 1500: True   [OK]
+p=3: M_(l-1)/M_l >= e^-p Phi_p(l) for 1 <= l <= 1500: True   [OK]
+p=3: M_(l+1)/M_l <= e^p (l+1) prod_i psi_i(l+1) for 0 <= l < 1500: True   [OK]
+p=3: log_(p+1)(y+c_p) is an antiderivative of Phi_p; log_(p+1)(c_p) = 0.0: 1.47e-39   [OK]
+beta=1.5: M_(l-1)/M_l <= 1/(l (log(l-1+e))^beta) for 1 <= l <= 1500: True   [OK]
+beta=2.0: M_(l-1)/M_l <= 1/(l (log(l-1+e))^beta) for 1 <= l <= 1500: True   [OK]
+
+== Remark 7.13, Proposition 7.14 ==
+log(l+c) <= max(1, log c) log(l+e) for 8 values of c and 0 <= l <= 20000: True   [OK]
+1 + 1/log 2 <= 3: 2.44269504089   [OK]
+sum_{i<=k} log(k/i) = k log k - log k! <= k for k <= 20000: True   [OK]
+M_l = l!(log l)^l: D = max G_2k/G_k (k <= 2000) = 1.6309; M_k <= D^(3k) tilde M_k for k <= 4000: True   [OK]
+
+== Example 7.17 and Remark 7.18: the sequence M^sharp (k_n = 2^(2^n)) ==
+(a) varrho is nondecreasing on 1..2^17: True   [OK]
+(b) sum_{i <= k_4} 1/varrho_i = 1 + sum_{n<=3} (k_{n+1}-k_n)/k_{n+1}: 3.68359375   [OK]
+(c) varrho_i <= max(4, i^2) for i <= 2^17: True   [OK]
+(d) varrho_i >= i for i <= 2^17: True   [OK]
+(e) log m_{2k_n} >= k_n log(k_n/(4e)) for n = 1..4: [10.031, 39.8, 714.055, 195131.717]   [OK]
+(f) sum_(k <= 2^17) 1/(k G_k) = 1.661938 <= bound of the proof = 11.142960: 1.661938   [OK]
+(g) log m_{k_{n+1}} <= k_{n+1} for n = 1, 2, 3: [-7.856, -53.598, -1475.936]   [OK]
+(g) m_{2k_n}^(1/(2k_n)) / m_{k_{n+1}}^(1/k_{n+1}) for n = 1, 2, 3: [1.2774, 1.9084, 7.364]   [OK]
+Remark 7.18: m_1 = 4 and m_{k+1}/m_k <= max(4, k+1) for k < 2^17: (4, True)   [OK]
+
+== Remark 7.5(b): Gevrey sequences ==
+(k+1)^s <= 2^(sk) for s in {1.5, 2, 3}, k < 300: True   [OK]
+
+All checks passed.
