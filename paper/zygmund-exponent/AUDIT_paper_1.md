@@ -307,3 +307,63 @@ The line references l. 2916–2926, 3795–3804, 3911–4073, 3221–3335, 3346�
 8. Corollary 4.7(ii): "in particular" could read `in particular (by Corollary~\ref{cor:arcs})`.
 9. Throughout, "Theorem 3.6" (Nazarov's) sits next to the paper's own Lemma 3.6. Writing `\cite[Theorem~3.6]{Na1}` at its first use
    in each section would avoid confusion.
+
+## Re-review of revision 1
+
+Reviewed version: `main.tex` md5 60eaa1b059091b4321d0d8a51df759d4, `main.pdf` md5 a8f26972a21a278c1b62cb75ee8d7938 (18 pp.). Both match
+`STATUS.md`. I read `REVISIONS.md` and the revised paper; I did not read `AUDIT_paper_2.md`.
+
+**Verdict: PASS.** No required fix remains. Every required fix of this audit is applied correctly. The other changes introduce no
+error, and nothing else in the paper changed.
+
+**Method.** I compared revision 0 (from commit 900034c, md5 b7e697bc…) with revision 1 word by word.
+- Exactly 19 source lines changed: l. 46, 107, 130, 140, 141, 145, 148, 152, 373, 441, 449, 594, 644, 648, 695, 729, 732, 752 and 776.
+- Each of these is listed in `REVISIONS.md`. Every other line is byte-identical, and `code/` is unchanged.
+
+### Required fixes of this audit
+
+| Fix | Location | Status |
+|---|---|---|
+| M1 | Remark 4.6, l. 441 | Applied. The two-part form is correct: exponent at most 1 by Corollary 4.5, and exactly 1 if $N(\mu)\ge\frac{8}{9\pi^2e^4\mu^2}$ for small $\mu$. The bounded-$N$ caveat is included. |
+| M2 | Proposition 6.5, l. 644 and l. 648 | Applied, and correct. The bound on $\dim V$ is stated for every $\Lambda\supset S_p+N$; the eigenvalue count needs $R(\Lambda)<\infty$. In that case $T_J-\mu I$ is Hilbert–Schmidt with norm at most $(R\mu(1-\mu))^{1/2}$, so the min–max values below $\mu$ are eigenvalues, and the bound $\mu p4^{1-p}\le\frac\mu4<\mu$ gives at least $\lceil p/2\rceil$ of them. |
+| S1 | Abstract, l. 46 | Applied: the hole size is at most $\frac1{n+1}$ with $n=[8R/\mu(E)]$, plus "(under mild divisibility and size conditions)", and "nothing uniform" is restricted to holes of size exactly $\frac1{n+1}$. |
+| S2 | §8 summary, l. 732 | Applied, including the side conditions $4\mid\rho Q$, $d_1<\mu/2$, $M\ge8$. |
+| S3 | Problem 8.5, l. 729; Remark 7.2, l. 695 | Applied. Both now name the sets of Corollary 5.9 with their hypotheses. The added clause in Remark 7.2, "which (ML1) gives through Proposition 7.1(a)", is correct: Proposition 7.1(a) turns (ML1) into $D_R(\mu)\le e^{w_{A'}(\mu)}$. Corollary 5.9 gives $\log C\le153\frac R\mu\log\frac{18A_1R}\mu$, which is of that form. |
+| S4 | §1.2(4), l. 140 | Applied, with exactly the replacement text proposed. |
+| C1 | [Ma], l. 752 | Applied, with exactly the replacement text proposed. |
+| P1 | §1.2(1), l. 130 | Applied ("Let $n\ge1$ and $0<\tau\le1$."; "a set $G$ of measure $\gamma>0$"). |
+
+**The constant in M1.** It is correct, and it is exactly what the argument gives.
+- In the proof of Proposition 6.2(ii), $p\le2x$ with $x=\frac1{3\pi e^2\mu}$.
+- Hence $\max S_p\le2p^2-p-1<2p^2\le8x^2=\frac{8}{9\pi^2e^4\mu^2}$, so $S_p\subset[0,N(\mu)]$.
+- The arc $J_p$ has length $\ell_p\ge\mu$, and $\log C(J_p,S_p)\ge2x=\frac{2}{3\pi e^2\mu}$.
+- "For small $\mu$" covers the hypothesis $\mu\le\frac1{9\pi e^2}$ of Proposition 6.2(ii).
+- `code_audit1/rereview_rev1.py` (standard library, single-threaded) checks every prime $p\in(x,2x]$ on a grid of $\mu$ from
+  $\frac1{9\pi e^2}$ down to $1.4\cdot10^{-7}$: 300,169 pairs $(\mu,p)$, PASS. The largest ratio of $2p^2$ to $\frac{8}{9\pi^2e^4\mu^2}$ is
+  $1.0000$, so the threshold cannot be lowered within this argument. The output is in `code_audit1/rereview_rev1_output.txt`.
+
+### Other changes
+
+None introduces an error.
+- §1.2(5), l. 141: "for $0<m\le\frac1{9\pi e^2}$" and "arcs of length $\mu=\frac1{12\pi ep}$" match Propositions 6.2(ii) and 6.5 exactly.
+- Remark 3.8(2), l. 373: now labelled "(Sketch, not used in this paper.)", and its last sentence is shortened. The sketch is sound:
+  [Na1, Lemma 3.3] applied to the separated frequencies, then a limit by continuous dependence of the solutions on the coefficients.
+- Content-neutral edits:
+  - l. 107: the note "[the source prints $[0,\mathbb N]$ here]" is accurate; the source defines `\BN` as `{\Bbb N}` (its l. 211) and prints `[0,\BN]` at l. 5357.
+  - l. 148: "(l. 4088–4095)" is now correct.
+  - Remark 4.6, first sentence (l. 441): "the proof of Theorem 3.6 (§1.3)".
+  - Remark 5.10(1), l. 594: "$Q\ge36$, which follows from $\rho Q\ge4$ and $\rho\le\frac19$" is correct ($4\mid\rho Q$ gives $\rho Q\ge4$; $n\ge8$ gives $\rho\le\frac19$).
+  - Corollary 4.7(ii), l. 449: "by Corollary 4.3" is correct: $K\le e^{c\mu^{1-\beta}}$ gives $\log C\le\frac14\mu^{-\beta}+O(\frac R\mu\log\frac R\mu)$.
+  - §1.2 Credits (l. 145) and the end of §1.3 (l. 152): restricted to "the Swiss-cheese sets of Corollary 5.9".
+  - [Zy], l. 776: "(Zbl 0032.06301)" is right; zbMATH gives Zygmund, *On a theorem of Hadamard*, Ann. Soc. Polon. Math. 21 (1948), 52–69.
+- No other statement or constant changed. Among the theorem environments, only the extension clause of Proposition 6.5 changed (M2)
+  and the justification in Corollary 4.7(ii). The only proof change is the added last sentence of the proof of Proposition 6.5.
+
+### Build and hygiene
+
+- A clean build from a `/tmp` copy of `main.tex` (pdflatex, 3 passes) gives no warnings, no undefined references or citations, and no
+  overfull or underfull boxes. It has 18 pages and 507673 bytes, and its text (pdftotext) is identical to the repository `main.pdf`.
+- PDF Title and Author ("Curated by Paata Ivanisvili") are unchanged; Creator and Producer are empty.
+- The author line and the mandatory acknowledgment sentence are unchanged. The acknowledgment is still the only mention of any company or product.
+
+The optional items not taken (§8 items 1, 7, 9 above) remain optional. I accept the reasons given in `REVISIONS.md`.

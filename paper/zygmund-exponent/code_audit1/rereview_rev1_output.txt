@@ -1,0 +1,2 @@
+8/(9 pi^2 e^4) = 0.001650 < 1: True
+PASS: 300169 (mu, p) pairs, mu from 0.00479 down to 1.43e-07; max of 2p^2 / (8/(9 pi^2 e^4 mu^2)) = 1.0000

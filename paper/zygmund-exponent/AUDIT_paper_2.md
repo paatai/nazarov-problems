@@ -245,3 +245,67 @@ The verified claims Z1–Z6 (`AUDIT.md`: hostile audit plus blind reconstruction
 
 I found no discrepancy in substance between the paper and the verified scope. The problems found here concern only items beyond the
 verified list (M1, M2, P3) and the summaries of verified results (S1–S3, P1, P2).
+
+## Re-review of revision 1
+
+**Verdict: PASS.** No required fix remains. (Paper auditor 2, 2026-12-08, same rules as above; `AUDIT_paper_1.md` still not read.
+I read `REVISIONS.md`, `STATUS.md` and the revised paper.)
+
+Revised files: `main.tex` (md5 `60eaa1b059091b4321d0d8a51df759d4`) and `main.pdf` (md5 `a8f26972a21a278c1b62cb75ee8d7938`, 18 pp.).
+I compared them with my `/tmp` copy of revision 0 (md5 `b7e697bcd409929077dddd796171a0be`). Both versions have 780 lines, and exactly
+19 lines differ: l. 46, 107, 130, 140, 141, 145, 148, 152, 373, 441, 449, 594, 644, 648, 695, 729, 732, 752 and 776. This is exactly the
+list in `REVISIONS.md`. No environment was added or removed (172 begin/end lines in both versions), so the numbering is unchanged.
+
+### My eight required fixes
+
+| Fix | Location | Revision 1 | Check |
+|---|---|---|---|
+| M1 | Proposition 6.5: statement (l. 644) and proof (l. 648) | The bound for $\dim V$ is stated for every $\Lambda\supset S_p+N$. The eigenvalue count is stated only if moreover $\Lambda\in\mathcal Z_R$ for some $R$, i.e. $R(\Lambda)<\infty$, with my parenthesis ($T_J-\mu I$ Hilbert–Schmidt, so the spectrum in $[0,\frac\mu4]$ consists of eigenvalues of finite multiplicity). The proof adds that for $R(\Lambda)<\infty$ the spectrum of $T_J$ in $[0,\mu)$ consists of eigenvalues of finite multiplicity, so the min–max principle applies there. | Correct. The Hardy-space counterexample ($\Lambda=\{0,1,2,\dots\}$, $R=\infty$) is excluded, and $\Lambda_\infty$ ($R=1$) is still covered. |
+| M2 | Remark 4.6, last sentence (l. 441) | "grows with exponent at most $1$ (Corollary 4.5), and with exponent exactly $1$ if moreover $N(\mu)\ge\frac{8}{9\pi^2e^4\mu^2}$ for small $\mu$", with the reason, plus the new sentence "Some lower bound on $N(\mu)$ is needed: …". | Correct, and I checked the threshold. In the proof of Proposition 6.2(ii) with $m=\mu\le\frac1{9\pi e^2}$, $x=\frac1{3\pi e^2\mu}$ and $p\le2x$, one has $S_p\subset[0,2p^2)\subset[0,8x^2]=[0,\frac{8}{9\pi^2e^4\mu^2}]$, and $\ell_p\ge\mu$. So the supremum is at least $C(J_p,S_p)\ge e^{c_1/\mu}$ with $S_p\in\mathcal Z_1$. Since $\frac{8}{9\pi^2e^4}\approx0.0017<1$, the bound is $<\mu^{-2}$, as stated. The upper bound is Corollary 4.5 with $\log N(\mu)=\mu^{-o(1)}$. |
+| S1 | Abstract (l. 46) | "for a family of periodic multi-scale (``Swiss cheese'') sets with at most $n=[8R/\mu(E)]$ levels of holes of relative size at most $\frac1{n+1}$ (under mild divisibility and size conditions), uniformly in the ratio of consecutive scales; for holes of relative size exactly $\frac1{n+1}$ the one-step bound gives nothing uniform for these sets." | Correct. The last clause is now limited to $\rho=\frac1{n+1}$, where Proposition 5.3 applies, which is more accurate than before. |
+| S2 | §1.2, item (4) (l. 140) | "under the side conditions $4\mid\rho Q$, $d_1<\mu/2$ and $M\ge8$ of Theorem 5.8 and Corollary 5.9" | Correct. Taken together these are the hypotheses of Corollary 5.9; $M\ge8$ comes from the corollary. |
+| S3 | Problem 8.5 (l. 729); §8 "Summary of the scope" (l. 732) | Both now name the Swiss-cheese sets of Corollary 5.9 with the full hypotheses (at most $n$ levels, $\rho\le\frac1{n+1}$, $4\mid\rho Q$, $d_1<\mu/2$, $M\ge8$). | Correct. |
+| P1 | §1.2, item (1) (l. 130) | "Let $n\ge1$ and $0<\tau\le1$." and "on a set $G$ of measure $\gamma>0$". | Correct; matches the hypotheses of Theorem 3.1. |
+| P2 | §1.2, item (5) (l. 141) | "for $0<m\le\frac1{9\pi e^2}$" and "On arcs of length $\mu=\frac1{12\pi ep}$". | Correct; matches Propositions 6.2(ii) and 6.5. |
+| P3 | Remark 3.8(2) (l. 373) | Begins "(Sketch, not used in this paper.)". The last sentence is shortened to "This route gives Theorem 3.1 with another absolute constant." | Correct; the sketch is now labelled. |
+
+### Other changes
+
+None introduces an error.
+- **Scope consistency.** l. 145 ("for the Swiss-cheese sets of Corollary 5.9 are new"), l. 152 (end of §1.3), Remark 7.2 (l. 695),
+  Problem 8.5 and the §8 summary all name the family of Corollary 5.9 and list its hypotheses correctly.
+- **Remark 7.2 (l. 695).** "verifies the bound $C(E,\Lambda)\le e^{w_{A'}(\mu)}$, which (ML1) gives through Proposition 7.1(a), on the
+  periodic Swiss-cheese sets of that corollary (…)". This is correct: the bound of Corollary 5.9 has this form with an absolute $A'$,
+  since $R\ge1$ and $R/\mu\ge1$.
+- **[Ma] (l. 752).** "whose abstract refers to a theorem of Mandelbrojt on p. 84 of this book". This is exactly what the abstract of
+  [Be] supports.
+- **Content-neutral items, each checked:**
+  - l. 107, the note "[the source prints $[0,\mathbb N]$ here]": verified at [Na1] l. 5356–5357.
+  - l. 148, "l. 4088–4095": verified. The quoted passage runs from "Unfortunately" at [Na1] l. 4088 to "$\nu>\frac{\mu(E)}{2n}$." at
+    l. 4095; the old start, l. 4087, was off by one.
+  - l. 441, "the proof of Theorem 3.6 (§1.3), $\log C\lesssim R^2\mu^{-2}\log\frac R\mu$": correct, and more accurate than before.
+    Theorem 3.6 as stated gives $\mu^{-2-\varepsilon}$; its proof, which is Proposition 7.1(b) with $\alpha=1$, $c=\frac1{32}$, gives this bound.
+  - l. 449, Corollary 4.7(ii) "and, by Corollary 4.3,": correct. With $c=1/(64R)$, Corollary 4.3 gives
+    $\log C\le\frac14\mu^{-\beta}+O(\frac R\mu\log\frac R\mu)$.
+  - l. 594, Remark 5.10(1) "only $Q\ge36$, which follows from $\rho Q\ge4$ and $\rho\le\frac19$": correct (l. 546).
+  - l. 776, [Zy] "(Zbl 0032.06301)": correct.
+- **Nothing else changed.** Apart from the extension clause of Proposition 6.5 and the justification in Corollary 4.7(ii), no theorem,
+  lemma, corollary or constant changed. The 19 changed lines contain no displayed formula. The title, the author line and the
+  acknowledgment line are untouched.
+
+### Build, hygiene and md5
+
+- **Build.** A `/tmp` copy, three pdflatex passes, exit code 0. The log has no warnings, no undefined references or citations, no
+  overfull or underfull boxes and no rerun request. The PDF has 18 pages, and its text has no "??".
+- **Committed PDF.** The committed `main.pdf` has the same size as my build (507673 bytes) and the same extracted text, so it is the build
+  of the current `main.tex`.
+- **md5.** `main.tex` `60eaa1b059091b4321d0d8a51df759d4` and `main.pdf` `a8f26972a21a278c1b62cb75ee8d7938` match `STATUS.md`.
+- **Metadata and names.** The PDF Author is "Curated by Paata Ivanisvili", and Creator and Producer are empty. No company or AI-lab names
+  were introduced.
+- **Code.** `code/` is unchanged: same md5 as in my first audit, where it gave "25 checks, 0 failed".
+
+### Optional (not required)
+
+- **Remark 4.6, last sentence.** "Theorem 1.4 of [Na1] gives $\log C(E,\Lambda)=O(\log\frac1\mu)$" leaves the Chebyshev step implicit,
+  since Theorem 1.4 bounds the supremum. "Theorem 1.4 of [Na1], with Chebyshev's inequality as in the proof of Lemma 3.7(b), gives"
+  would be exact. The sentence is true as written.
