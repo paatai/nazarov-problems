@@ -68,3 +68,6 @@ $\mathcal G$ between Lipschitz and $C^\infty$ (C¹, C^{1,α}); (d) the Boltzmann
   - S5 → reduced to ML$_\infty$ [open] (linear, $C^\infty$ non-self-adjoint coupling, any sign of $A$). Conjecture D (Dini threshold) [conjecture]. No smooth counterexample found [failed].
 - 2026-12-06 06:19 PT — hostile audit VALID (Remark (ii) wording fix) + blind reconstruction VALID ⇒ Theorem A, Cor. B, B′, C, Theorem L
   **verified (passed hostile audit and blind reconstruction)**; novelty NEW AS FAR AS WE CAN TELL. Paper launched (paper/smooth-backward-uniqueness/).
+
+## Second pass (2026-12-08): verdict
+Constructor B: Theorem A_M, Corollary B_M and the example class VERIFIED (hostile B + blind B); B′_M, C_M, P_M, M♯ hostile only. N181 stays PARTIAL (stronger). See AUDIT.md.

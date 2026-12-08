@@ -1,0 +1,29 @@
+(1a) Stirling formula for derivatives of f(t1+e^s), n <= 7: verified
+(1b) max l!S(n,l)/l^n = 1.0000 (<= 1);  max sum_l l!S(n,l)c^l / (n e^n n! max(1,c)^n) = 3.679e-01 (<= 1), n <= 80
+(2) Example 6.2:
+    (b) sum_(i <= k_2) 1/rho_i = 1.750000  (= 1 + sum_(q<=n)(1 - 1/k_q); diverges)
+    (b) sum_(i <= k_3) 1/rho_i = 2.687500  (= 1 + sum_(q<=n)(1 - 1/k_q); diverges)
+    (b) sum_(i <= k_4) 1/rho_i = 3.683594  (= 1 + sum_(q<=n)(1 - 1/k_q); diverges)
+    (b) sum_(i <= k_5) 1/rho_i = 4.683578  (= 1 + sum_(q<=n)(1 - 1/k_q); diverges)
+    (b) sum_(i <= k_6) 1/rho_i = 5.683578  (= 1 + sum_(q<=n)(1 - 1/k_q); diverges)
+    n=1: log m_(2k_n) = 6.030929e+00 >= k_n log(k_n/(4e)) = -4.000000e+00 [(e) ok];  m_(k_(n+1))^(1/k_(n+1)) = 1.6637 <= e [(g) ok];  m_(2k_n)^(1/(2k_n)) = 2.1252e+00
+    n=2: log m_(2k_n) = 4.598112e+01 >= k_n log(k_n/(4e)) = 6.180710e+00 [(e) ok];  m_(k_(n+1))^(1/k_(n+1)) = 2.2048 <= e [(g) ok];  m_(2k_n)^(1/(2k_n)) = 4.2077e+00
+    n=3: log m_(2k_n) = 1.522729e+03 >= k_n log(k_n/(4e)) = 8.086741e+02 [(e) ok];  m_(k_(n+1))^(1/k_(n+1)) = 2.6577 <= e [(g) ok];  m_(2k_n)^(1/(2k_n)) = 1.9572e+01
+    n=4: log m_(2k_n) = 7.655610e+05 >= k_n log(k_n/(4e)) = 5.704293e+05 [(e) ok];  m_(k_(n+1))^(1/k_(n+1)) = 2.7178 <= e [(g) ok];  m_(2k_n)^(1/(2k_n)) = 3.4404e+02
+    n=5: log m_(2k_n) = 9.790054e+10 >= k_n log(k_n/(4e)) = 8.501637e+10 [(e) ok];  m_(k_(n+1))^(1/k_(n+1)) = 2.7183 <= e [(g) ok];  m_(2k_n)^(1/(2k_n)) = 8.9065e+04
+    (d) rho_i >= i for i < 70000 (integers): True (equality at i = [4, 16, 256, 65536]);  (c) rho_i <= max(4, i^2): True
+(3) Lemma 6.4 illustration (kappa = 1, mu_1 = 1, so beta = min(1, mu_1/kappa) = 1):
+    n=1: min_(2k_n <= k <= 1200) mu_k^(1/k) = 2.6017 >= (k_n/(4e))^(1/4) = 0.7788
+    n=2: min_(2k_n <= k <= 1200) mu_k^(1/k) = 4.2077 >= (k_n/(4e))^(1/4) = 1.1014
+    n=3: min_(2k_n <= k <= 1200) mu_k^(1/k) = 19.5716 >= (k_n/(4e))^(1/4) = 2.2028
+    partial sum_(k <= 1200) 1/(k mu_k^(1/k)) = 2.6645  (Lemma 6.4: the full series converges)
+(4) Denjoy sequences:
+    p=1: F(0) = 0.0, min second difference of log m_k, 1 <= k <= 60: 0.00312918 (> 0);  item-2 ratio bound log(m_k/m_(k-1)) <= p + sum log psi_i(k) for sampled k <= 3000: True
+    p=2: F(0) = 0.0, min second difference of log m_k, 1 <= k <= 60: 0.00500409 (> 0);  item-2 ratio bound log(m_k/m_(k-1)) <= p + sum log psi_i(k) for sampled k <= 3000: True
+    p=3: F(0) = 0.0, min second difference of log m_k, 1 <= k <= 60: 0.00500411 (> 0);  item-2 ratio bound log(m_k/m_(k-1)) <= p + sum log psi_i(k) for sampled k <= 3000: True
+    p=1: Lambda = (log(2+e)/log(1+e))^2 = 1.3956292
+    sharpness beta=1.5: max_k [log(M_(k-1)/M_k) - log(1/(k psi_1(k-1)^beta))] = -1.760e-01 (<= 0)
+(5) Proposition 5.1 on test sequences (finite range, D measured on the range):
+    (log(k+e))^k * random[1,2]^k     D = 1.4509; max_k [log(G_k^k/tilde m_k) - (1+1/log2) k log D, log(m_k/(D^3k tilde m_k))] = -0.9091 (<= 0)
+    k^{k/2} jagged                   D = 1.4142; max_k [log(G_k^k/tilde m_k) - (1+1/log2) k log D, log(m_k/(D^3k tilde m_k))] = -0.8466 (<= 0)
+    piecewise-constant m^(1/k)       D = 1.5000; max_k [log(G_k^k/tilde m_k) - (1+1/log2) k log D, log(m_k/(D^3k tilde m_k))] = -0.9904 (<= 0)
