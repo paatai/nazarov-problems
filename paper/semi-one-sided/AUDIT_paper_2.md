@@ -376,3 +376,78 @@ The blind file's extra claims are not claimed in the paper:
 | `a2_examples.py` | (1) The Gaussian on the ray a = 2b, with exact erfc, for b = 1, 2, 4, 8, 16. (2) Remark 8.3, with the outer function computed by FFT. (3) Remark 8.4 for N = 5, 50, 500. (4) ∫(1+x²)⁻² = π/2. (5) The Stirling identity, by enumerating set partitions (l ≤ 8). | (1) The bound 3/(4πb) holds. (2) ‖h‖² = 1, \|ĥ(1)\| equals the formula, and the ratio to Nazarov's bound is 0.229, 0.337, 0.405, 0.440 for y = 1, 3, 8, 20, increasing toward 4/(πe) = 0.468. (3) G = N^{−1/2}. (4) Correct. (5) Holds. |
 | `a3_extremal_qcqp.py` | The maximum M(ρ) of \|ĥ(N)\| over polynomials h on the head ∪ {N, …, M_max}, subject to ‖h‖ ≤ 1 and ∫_F\|h\|² ≤ ρ², computed exactly through the two-constraint dual. F is the half circle or a random union of 16 arcs, and ρ = 10⁻², 10⁻⁶. Polynomials lie in H², so any M(ρ) above a proved bound would refute it. Compared with Lemma 6.1(i), Lemma 5.2 (L = 0), Nazarov's Lemma 2.5 with G = min(1, √2ρ^{1/2}), and Prop. 7.2 (L = 0). Also random tests of Lemmas 2.4 and 4.2. | Over 24 cases the largest ratios are 0.018, 0.353, 0.482 and 1.2·10⁻¹² (all < 1). The random tests found no violations. |
 | `a4_periodization.py` | Lemma 2.2(c)–(e) by quadrature in v, for f a normalized modulated Gaussian, E = [−a/2, a/2], a = 1, 2, 4. | All pass. |
+
+## Re-review of revision 1
+
+**Verdict: PASS** (paper auditor 2, 2026-12-08). No required fix remains.
+
+Reviewed: `REVISIONS.md`; the revised `main.tex` (md5 df86c0547260a22048075401f5919e22, 747 lines), `main.pdf` (md5
+7057deef818de5d876541f81bdec5947, 16 pp.) and `STATUS.md` (md5 275a108eff57720688130cb79bb4c31a). The baseline is the audited first
+draft: my /tmp copy of its `main.tex` (md5 284332af…) and, read from the previous commit, its `main.pdf` (md5 35274c98…) and
+`STATUS.md` (md5 a034daa3…). `AUDIT_paper_1.md` was not read.
+
+### R1. My required fixes
+| Fix | Where | Finding |
+|---|---|---|
+| C1 | `main.tex` l. 197 | Now `\cite[introduction to Ch.~3, l.~2934--2945]{Na}`, merged with the text of audit 1. It contains "Ch.~3" and is more precise than my text: Chapter 3 begins at [Na, l. 2905] and its §3.1 at l. 3062, so l. 2934–2945 lie in the introduction of the chapter. Correct. |
+| C2, C3 | `STATUS.md`, "Literature tags" and "References" | My exact replacement texts. Correct. |
+| P1 | `main.tex` l. 406, 537, 610, 663 (twice), 674, 681, 685 (twice) | All nine read "Nazarov's Lemma~2.5". No bare "Lemma~2.5" is left: the 14 occurrences of "Nazarov's Lemma~2.5" are the 5 earlier ones and the 9 new ones. The paper's own Lemma 2.5 is cited only through `\ref{lem:half}`. Correct. |
+| S1, S2 | `STATUS.md`, table of results, rows "Lemma 6.1" and "Thm C" | The status cells carry my exact texts ("hostile audit VALID …; not named in the coordinator's verified list; …"). The new item 11 of the list of statements beyond the verified list explains the relabelling, consistently. Correct. |
+| md5 | `STATUS.md` | Updated; see R4. |
+
+### R2. The other changes
+- **Proposition 5.3 for δ > 0, and the paragraph after Lemma 2.6 (audit 1, M1a and M1b).** I confirm the error found by audit 1, which
+  my first report missed (§2.3 above calls the paragraph correct). The first draft said that the bounds of Propositions 4.1, 5.3, 6.3
+  and Theorem D increase with δ. For Proposition 5.3 this is false. With s = 16a|Σ_far|, the derivative in δ of the logarithm of its
+  bound is (1/δ)(1/12 − s/(6(2 + ½ log(1/δ)))), which is negative for s > 1 + ¼ log(1/δ), for example for every s > 1.75 at
+  δ = 1/20 (also checked numerically). No result was affected: Proposition 5.3 is applied only in Theorem B (l. 443) and Corollary
+  B.1 (l. 451), with δ_k > 0, since δ_k contains e^{−2Ca_kb_k}, respectively e^{−2Ca_kb_k log(a_kb_k)}. The revision is correct.
+  Proposition 5.3 now assumes δ > 0 (l. 424), and the new paragraph (l. 300) is true. In Propositions 4.1 and 6.3 and in Theorem D, a
+  hypothesis that holds with δ = 0 holds with every δ ∈ (0, ½]. The bounds 12√a 2^{4aΛ}δ^{1/12},
+  150√a 2^{4aΛ}(96/η)^{16a|Σ_far|}δ^{1/24} and 13√a 2^{4aΛ}(4900q²/η)^{49a|Σ_far|}δ^{1/16} tend to 0 as δ → 0. If Σ_far has infinite
+  measure, the bounds of Propositions 5.3 and 6.3 and of Theorem D are infinite.
+- **§9, second sentence (audit 1, S1; l. 696).** The sentence now reads "Our arguments need the logarithmic factor … only for the part
+  of the spectral mass … that is spread over many distance scales". This is accurate. It claims less than the earlier "We have shown
+  that … comes only from …", which suggested a lower bound that the paper does not prove. The next sentence, which is unchanged,
+  lists the proved cases.
+- **The range 2513–2546 (audit 1, C2; l. 663 and `STATUS.md`).** Correct. The inequality |c_n| ≤ (4en)^n eρ^{1/4} that Proposition
+  8.1(b) uses is at [Na, l. 2546]. My first report accepted 2513–2545 (§2.5 and §6 above), a range that leaves out this line.
+- **Optional items.** None of them changes content, and each is correct.
+  - Audit 1, P1 (l. 99): η is renamed ε, and the example now ends "; let ε → 0.". The letter ε is local to the example, and
+    α_f(a) ≤ (π/2)ε².
+  - Audit 1, P2 (l. 189): "for n = 0, N = 0, h ≡ 1, |F| = ½ and ρ = 2^{−1/2} the inequality fails". This is true: ∫_F |h|² = ½ = ρ²,
+    while |ĥ(0)| = 1 > C⁰ρ^ϑ for every ϑ > 0.
+  - Audit 1, P3 (l. 387): "reads:" becomes "states:".
+  - Audit 1, P4 (l. 197): the range is now 2151–2168. Line 2150 of [Na] is blank, and part (B) starts at l. 2151. The earlier range
+    2150–2168, which my §6 accepted, also contained part (B).
+  - My O2 (`STATUS.md`): applied with my texts.
+  - My O1 (Remark 7.3) was not taken. That is acceptable: the claim of the remark is true, as stated in §1.5 above.
+
+### R3. Nothing else changed
+- The two versions of `main.tex` both have 747 lines. `diff` finds exactly 14 changed lines: 99, 189, 197, 300, 387, 406, 424, 537,
+  610, 663, 674, 681, 685 and 696. All of them are listed in `REVISIONS.md`, and a word-level diff of these lines shows only the edits
+  in R1 and R2.
+- No statement of a theorem, lemma, proposition or corollary changes, and no constant changes, apart from the hypothesis δ > 0 in
+  Proposition 5.3.
+- The labels of the 28 numbered results are identical in the old and new PDF text.
+- The title, the author line, the acknowledgment line (l. 707) and `code/` are unchanged.
+- A word-level diff of the old and new PDF text shows only these passages, apart from artefacts of reflowed lines.
+
+### R4. Build, md5 and hygiene
+- **Build.** I built a fresh /tmp copy of `main.tex` with three pdflatex passes (exit code 0). The log has no warnings, no undefined
+  references or citations, no over- or underfull boxes and no rerun request. The result has 16 pp., and the text of the rebuilt PDF
+  is identical to the text of the committed `main.pdf`.
+- **PDF metadata.** pdfinfo gives Author "Curated by Paata Ivanisvili", with Creator and Producer empty.
+- **md5.** `main.tex` is df86c0547260a22048075401f5919e22 and `main.pdf` is 7057deef818de5d876541f81bdec5947. These equal the values
+  in `STATUS.md`, where each appears twice, and in `REVISIONS.md`.
+- **Names.** A case-insensitive search of `main.tex`, `STATUS.md` and `REVISIONS.md` for company and AI-lab names finds only the
+  mandated acknowledgment (l. 707), which is unchanged.
+- **Directory.** No auxiliary files are in the paper directory.
+
+### R5. Remaining required fixes
+None.
+
+One optional bookkeeping item. `STATUS.md` l. 127–128 says that both audits found every item correct "except the justification in
+the paragraph after Lemma 2.6 (item 4), which was wrong for Proposition 5.3". Only audit 1 found this. A precise version:
+"…, which was wrong for Proposition 5.3 (found by audit 1; audit 2 had accepted it and confirms the correction in its re-review); it
+is corrected in revision 1 (1-M1a, 1-M1b)."
