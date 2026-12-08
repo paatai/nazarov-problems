@@ -338,3 +338,78 @@ The 21 items carried over from version 1 are unchanged. All 26 items are cited, 
   - the failure of (1.9) for M_l = (l!)^{1/2} with G = 0 (R1);
   - Examples 7.11, 7.12 and 7.17, including M♯_l ≤ 4^l (l!)² (R2);
   - Lemma 7.19, Lemma 7.1(c), Remark 7.5(b) and Corollary 7.9.
+
+## Confirmation round (version 2, revision 1)
+
+| | |
+|---|---|
+| Revision checked | Commit aa57b48e, section "Version 2, revision 1" of `REVISIONS.md` (md5 6fea4078620617897865d9109d3de332) |
+| md5 checked | `main.tex` 357506b7dde78f040d73054646a4f2bc (1070 lines); `main.pdf` 13b6e42ebec0232179fd6956002371d5 (26 pages); `code/check_v2.py` 22776a66e866f3d33253235adffd0fdc; `code/check_v2_output.txt` 1ef9d31d4f21842e8bf2af4247bab82d. All equal the values in `REVISIONS.md`. The revision used this report as committed (md5 fa2e69815552c356ca6e16a87a1258bb, as recorded in `REVISIONS.md`) |
+| Diff | `git diff c4d1b191 aa57b48e`, `main.tex` only: 8 changed lines (45, 173, 181, 190, 192, 802, 945, 981), no lines added or removed |
+| Independence | The other audit was read only where `REVISIONS.md` quotes it |
+
+### Verdict: PASS
+
+R1–R3 are applied with the exact texts of this report. The merged abstract wording is consistent with R2, and the other
+changes are correct and introduce no error or overclaim. The fresh build is clean and reproduces the committed PDF up to dates
+and /ID. `code/check_v2.py` reruns with 63 checks passing. No remaining problem.
+
+### 1. Required fixes R1–R3
+
+- A script compared the revised `main.tex` with the code blocks of this report. Each of the five new texts, R1(a), R1(b),
+  R2(a), R2(b) and R3, occurs exactly once, character for character, and none of the old texts remains. The main proposal of
+  R1 was used, not the minimal alternative.
+- In the PDF the new references print as Remark 3.4 (R1), Corollaries B_M, 7.8 and 7.9 (R2(b)), and Lemmas 7.1 and 7.2 (R3).
+  There are no "??".
+- The unchanged next sentence of §1.3 ("such a sequence M♯") is still correct after R1, since M♯_l/4^l ≥ 4^{−l} l!.
+
+### 2. The merged abstract wording
+
+The new sentence is "we give such a sequence to which our uniqueness results do not apply." It is consistent with R2.
+
+- It concerns only the uniqueness results. These do not apply under (1.7) with M = M♯, even after domination
+  (Proposition 7.16 and Example 7.17(f)).
+- It says nothing about Theorem A_M, which applies after domination by (l!)², as Example 7.17 now states.
+- It matches §1.3 ("our backward uniqueness results do not apply to it") and Example 7.17.
+
+It is not misleading. "The question" in the same sentence is backward uniqueness, and the abstract states its regularity
+bound only for sequences with M_0 = 1 and (M_l/l!) log-convex. The rejected alternative "our results do not apply" would
+indeed have contradicted R2.
+
+### 3. Other changes
+
+- O1 (§1.5, l. 181), applied verbatim. It is correct: removing both factors leaves m_l ∏ m_{a_i} ≤ m_j, which is
+  Lemma 7.2(a).
+- O3 (Remark 7.7(a), l. 802), clause deleted. The sentence stays correct: for N_k = k!, Lemma 7.6 applies directly, since
+  Σ 1/k = ∞.
+- The other audit's O4 (§1.6, l. 190) adds "(on half-lines, for derivation-closed M; Remark 7.5(a))". This is correct.
+  For M_{k+1} ≤ C_1H^kM_k, Remark 7.5(a) gives ‖x^(k)(t)‖ ≤ εK C_1^{1/2}(H^{1/2}Q_M/t_1)^k M_k on [t_1, ∞), which are
+  the bounds defining C{M}, with constants independent of A. The parenthesis narrows the claim: without derivation-closedness,
+  the time class is that of N_k = (M_kM_{k+1})^{1/2}.
+- The other audit's O6 (§1.6, l. 192) adds a pointer to Remark 7.20. It makes no new claim.
+- The other audit's O2 (§8, l. 981) changes the wording to "suggest that". This hedges a heuristic conclusion, in line with
+  Remark 7.20 ("This explanation is heuristic").
+- `REVISIONS.md` says that no statement or proof of a theorem, lemma, proposition or corollary changed. This is correct.
+
+Optional note (not a remaining problem). The unchanged §8 sentence "Our results cover every $M$ that is dominated by a
+strongly log-convex sequence with quasi-analytic class (Remark~\ref{rem:domination})" now follows two separate questions. For
+the second one, about Theorem A_M with bounds in terms of M itself, domination gives bounds only in terms of the dominating
+sequence. So the sentence answers only the first question. Remark 7.13 makes the intended meaning clear, and the same
+sentence already followed the joint question in version 2. If the paper is revised again, "Our backward uniqueness results
+cover every $M$ …" would remove the ambiguity.
+
+### 4. Build, metadata and scripts
+
+- Build. A fresh copy of `main.tex` was built in /tmp with four pdflatex passes (`timeout 600 nice -n 10`), all with exit
+  code 0. The log has no warnings, no over- or underfull boxes, no undefined references or citations and no rerun request;
+  its only hits are banner and info lines of `infwarerr` and `rerunfilecheck`.
+- The PDF has 26 pages. The metadata give the unchanged title, the author "Curated by Paata Ivanisvili", and empty Creator
+  and Producer fields. The fresh PDF has the same size as the committed `main.pdf` (555964 bytes), and it is identical to it
+  after removing CreationDate, ModDate and /ID; the 62 differing bytes all lie in these fields.
+- Lines 5 (`pdfauthor`), 39 (`\author`), 986 (the acknowledgment line) and 1018 (the [Iv] item) are unchanged from version 2.
+  The acknowledgment is still the last line before the bibliography and the only mention of software agents. The grep for
+  names and e-mail addresses over `main.tex` and the PDF text gives the same hits as in section 5 and no e-mail addresses.
+- `code/check_v2.py` (`timeout 600 nice -n 10`) exits with code 0. Its output is byte-identical to `code/check_v2_output.txt`:
+  63 checks "[OK]" and "All checks passed.".
+- Compared with my rerun for version 2, the only new output line is the check for Example 7.17: ϱ_i ≤ 4i² exactly, hence
+  M♯_l ≤ 4^l (l!)² for l ≤ 2^17. This agrees with check 7 of `code_audit1_v2`.
