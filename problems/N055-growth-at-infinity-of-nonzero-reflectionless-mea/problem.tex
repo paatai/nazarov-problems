@@ -33,7 +33,13 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583, DOI~10.4171/JEMS/844; arXiv:1507.08329; \S10 ``Behaviour at Infinity'', Question~10.4, p.~28 (context p.~25) \cite{JN19}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial (modest): no power lower bound is proved; a ball
+separated from the rest of $\mu$ by an empty annulus $\{\rho_1<|x-p|<\rho_2\}$ has mass at most $c(s)\Lambda\rho_1^{s+1}/\rho_2$ and lies, up to a relative
+error $O(\rho_1/\rho_2)$, near an affine plane of dimension $\lfloor s\rfloor+1$; an empty annulus of ratio $\Gamma$ around a ball forces the density at
+some larger scale to be at least $\Gamma/c(s)$ times the density of the ball; lacunary thin-shell supports carry no nonzero reflectionless measure; the
+mass bound survives annuli carrying at most a fraction $\asymp D/\Lambda$ of the inner mass, $D$ the density of the inner ball, and the same bound with a
+fixed fraction would give power growth along a sequence of radii, with an exponent at most $\frac12$; Question~10.4 remains open; paper under paper
+audit --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -65,7 +71,79 @@ For integer $s$ the flat measures $c\,\mathcal H^s|_L$ are reflectionless and ha
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial (modest).
+
+\begin{quote}
+\textbf{Answer (partial): Question~10.4 remains open; no power lower bound for $\mu(B(0,R))$ is proved, neither for all large $R$ nor along a
+sequence of radii. The results restrict the configurations that slow growth would require, namely clusters surrounded by empty or light annuli.}
+Let $\mu$ be a $\Lambda$-nice reflectionless measure for $R^s$, $1<s<d-1$; except for the second half of (3) and the example in (5), every
+statement below holds for all $1\le s<d$. For $p\in\R^d$ and $t>0$ put $D(p,t)=\mu(\bar B(p,t))/t^s$ and $S(p,t)=\sup_{\tau\ge t}D(p,\tau)\le\Lambda$. Say that $\mu$ has a \emph{gap}
+between $\rho_1$ and $\rho_2$ around $p$ if $\mu(\{\rho_1<|x-p|<\rho_2\})=0$, and put $c_4=s(s+1)2^{2s+1}$.
+\begin{itemize}
+\item[(1)] \emph{Matrix virial identity.} Let $\mu$ have a gap between $\rho_1$ and $\rho_2\ge2\rho_1$ around $p$, let $C=\bar B(p,\rho_1)$ with
+$\mu(C)>0$, and let $m$ be the barycentre of $\mu|_C$. Then
+\[
+\iint_{C\times C}\frac{(x-y)(x-y)^{\mathsf T}}{|x-y|^{s+1}}\,d\mu(x)\,d\mu(y)=-2\int_CG(y)\,(y-m)^{\mathsf T}\,d\mu(y),\qquad
+G(y)=\int_{\{|x-p|\ge\rho_2\}}\bigl(K(y-x)-K(m-x)\bigr)\,d\mu(x):
+\]
+the energy tensor of the cluster $\mu|_C$ is balanced by the tidal field of the far mass. The trace of the left side is the energy
+$\iint_{C\times C}|x-y|^{1-s}\,d\mu\,d\mu$.
+\item[(2)] \emph{Isolated clusters are light.} In the situation of (1), $D(p,\rho_1)\le c_4(\rho_1/\rho_2)\,S(p,\rho_2)$; in particular
+$\mu(\bar B(p,\rho_1))\le c_4\Lambda\rho_1^{s+1}/\rho_2$.
+\item[(3)] \emph{Isolated clusters are nearly flat.} In the situation of (1), let $\lambda_1\ge\dots\ge\lambda_d\ge0$ be the eigenvalues of the
+covariance matrix $\int_C(y-m)(y-m)^{\mathsf T}\,d\mu(y)$. Then $\lambda_k\le c_5(s,k)(\rho_1/\rho_2)\,\rho_1^2\,\mu(C)$ for every integer $k$ with
+$s+1<k\le d$, where $c_5(s,k)$ depends only on $s$ and $k$. Hence, if $W$ is spanned by eigenvectors for $\lambda_1,\dots,\lambda_{\lfloor s\rfloor+1}$,
+then $\int_C\operatorname{dist}(y,m+W)^2\,d\mu(y)\le(d-\lfloor s\rfloor-1)\,c_5(s,\lfloor s\rfloor+2)\,(\rho_1/\rho_2)\,\rho_1^2\,\mu(C)$, while
+$\int_C|y-m|^2\,d\mu(y)\le\rho_1^2\mu(C)$: up to a relative error $O(\rho_1/\rho_2)$ the cluster lies near an affine plane of dimension
+$\lfloor s\rfloor+1$.
+\item[(4)] \emph{Empty annuli force density growth.} If $\mu(\bar B(p,\rho))>0$ and $\mu$ has a gap between $\rho$ and $\Gamma\rho$ around $p$,
+$\Gamma\ge2$, then $S(p,\Gamma\rho)\ge(\Gamma/c_4)\,D(p,\rho)$; in particular $\Gamma\le c_4\Lambda/D(p,\rho)$.
+\item[(5)] \emph{Lacunary thin shells are rigid.} Let $\beta\ge1$ and $\Theta>c_4\beta^s$, and let $0\le a_1\le b_1<a_2\le b_2<\cdots$ with
+$b_k\to\infty$, $b_k\le\beta a_k$ for $k\ge2$ and $a_{k+1}\ge\Theta b_k$ for $k\ge1$. If
+$\operatorname{supp}\mu\subset\bigcup_{k\ge1}\{a_k\le|x-p|\le b_k\}$, then $\mu=0$. Growth alone does not exclude such supports: for $\Theta>c_4$,
+weighted sums of the surface measures of the spheres $\{|x-p|=\Theta^k\}$ are $\Lambda'$-nice and can have any growth exponent in $(0,s]$; by (5)
+none of them is reflectionless.
+\item[(6)] \emph{Light annuli.} Let $\rho_2\ge8\rho$ and $D=D(p,\rho)>0$, and suppose that
+$\mu(\bar B(p,\rho_2/2)\setminus\bar B(p,\rho))\le\eta_0\,\mu(\bar B(p,\rho))$ with $\eta_0=2^{-s}/\bigl(9(s\Lambda/D+3)\bigr)$, a fraction of order
+$D/\Lambda$. Then $D(p,\rho)\le s(s+1)2^{2s+8}(\rho/\rho_2)\,S(p,\rho_2/2)$: the conclusion of (2) survives a light annulus.
+\item[(7)] \emph{Conditional growth along a sequence.} Suppose that a light-annulus lemma holds with a fixed fraction: there are $\eta\in(0,1]$ and
+$C_*<\infty$, depending only on $d$, $s$ and $\Lambda$, such that for every $\mu$ as above, every $p\in\R^d$, $\rho>0$ and $\lambda\ge8$,
+$\mu(\bar B(p,\lambda\rho/2)\setminus\bar B(p,\rho))\le\eta\,\mu(\bar B(p,\rho))$ implies $D(p,\rho)\le(C_*/\lambda)\,S(p,\lambda\rho/2)$ (by (2) and
+(6), this holds with $\eta=0$, and with $\eta=\eta_0$, which depends on $D$). Then for every $\mu\ne0$ and every $\lambda\ge8$ with $\lambda>C_*$,
+$\limsup_{R\to\infty}R^{-a_0}\mu(B(0,R))>0$, where $a_0=\log(1+\eta)/\log(\lambda/2)\le\frac12$. This is growth along a sequence of radii only, and
+with an exponent below the $s/2$ of Question~10.4.
+\end{itemize}
+
+\emph{Proof in brief.} As in the proof of \cite[Proposition~10.2]{JN19}, the reflectionless property is tested against coordinate functions, and
+$(x-y)\cdot K(x-y)=|x-y|^{1-s}$ turns the result into an energy identity. A nonzero nice reflectionless measure has infinite energy, so the
+coordinates cannot be used globally; but a gap localizes them: $(x-m)_k\theta(x)$, with a Lipschitz cut-off $\theta$ equal to $1$ on $C$ and
+vanishing near $\{|x-p|\ge\rho_2\}$, is an admissible test function, and (1) follows. On $C$ the tidal field satisfies $|G(y)|\lesssim|y-m|\Lambda/\rho_2$,
+while the energy of $\mu|_C$ is at least $(2\rho_1)^{1-s}\mu(C)^2$; taking traces gives (2), and (4) and (5) follow from (2), applied to each gap. For
+(3), $G$ is linearized at $m$ and (1) is tested against positive semidefinite matrices; the key inequality is
+$\operatorname{tr}(\mathbf P\,DK(w))\ge(k-s-1)|w|^{-s-1}$ for every orthogonal projection $\mathbf P$ of rank $k$, a rank-$k$ form of
+$\operatorname{div}K(w)=(d-s-1)|w|^{-s-1}$: in more than $s+1$ directions the far field pulls the cluster apart. Without a gap the cut-off produces an
+error term, the cross energy between the inner ball and the annulus; it is controlled by the potential bound
+$\int_{\bar B(p,\rho_2/2)}|x-y|^{1-s}\,d\mu(y)\le s\Lambda\rho+\rho^{1-s}\mu(\bar B(p,\rho_2/2))$ for $\rho<|x-p|\le\rho_2/2$, which gives (6).
+(7) iterates the dichotomy: either the annulus is heavy, and the mass grows by the factor $1+\eta$, or it is light, and the density grows.
+
+\emph{Credit.} That $\mu(\R^d)=\infty$ for $\mu\ne0$ is known; it follows at once from \cite[Proposition~10.2]{JN19}, whose proof (the
+trace identity for reflectionless measures of finite energy) is the model for (1). (1) for nice measures with a gap and a far field, which needs no
+energy assumption, and (2)--(5) are new as far as we can tell; they are short derivations from the virial mechanism of \cite[\S10]{JN19}, and the
+most original step is the rank-$k$ trace argument behind (3). (6) and (7) are routine. The closest related work we found, an unrefereed 2026
+preprint, states for integer dimensions that a reflectionless measure with finite energy in the directions orthogonal to a plane and with an
+\emph{assumed} lower growth bound lies in a translate of that plane; it assumes a growth bound of the kind asked for here rather than proving one,
+and we have not checked its proof. No work on Question~10.4 itself was found.
+
+\noindent\emph{Still open:} Question~10.4 itself, and any power lower bound for $\mu(B(0,R))$, for all large $R$ or along a sequence of radii (the
+only known growth is $\mu(B(0,R))\to\infty$); the light-annulus lemma of (7) with a fraction independent of $D(p,\rho)/\Lambda$, where the obstruction
+is mass in the annulus that is dense at scales much smaller than $\rho$; and, even under that lemma, growth for all large $R$ or with an exponent
+above $s/2$.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/reflectionless-growth/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, \emph{Isolated clusters and gaps in reflectionless measures for Riesz transforms}
+(\texttt{paper/reflectionless-growth/main.pdf}; under paper audit).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
