@@ -114,3 +114,7 @@ read as $n(r,h)-\mathbb E n(r,h)$.)
 - F4: the t-unit summary of Corollary 2.6 (1 ≤ t ≤ r) holds with h-dependent constants c′, C′ ≥ e and r ≥ r₂(h), via monotonicity in λ.
 - The blind statement G3 ("all θ < 4/A₊") should read 0 < θ < 4/A₊, as in Proposition 4.3.
 
+
+## Second pass (2026-12-08): verdict
+Constructor B (`constructor_B.md`): Theorem B1, Corollaries B2, B3 VERIFIED (hostile audit B + blind reconstruction B); Theorem B4 and Lemma U hostile only.
+Credit Krishnapur (upper half of B2; all of B2 for h ≥ 0) and Ghosh–Nishry 2019 (large-c asymptotics of B3). See `AUDIT.md`, second pass.

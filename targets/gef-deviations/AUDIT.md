@@ -60,3 +60,30 @@ check (and the openness check) missed it. Consequences: the upper bound of order
 our matching lower bound and the constants (4/A_± ± δ)c, and the results for t ≍ r and r ≪ t ≪ r³, remain new as far as we can tell. The N078
 sheet's "Previous results" is corrected accordingly.
 
+
+## Second pass (constructor B, finished 2026-12-08 12:25 PT; `constructor_B.md`, md5 090cfd3fb198e3623bf08670458200d0, commit ab95bb4)
+Claims: Theorem B1 (huge deviations, uniform: log P{±n̄(r,h) > λ} = −(1+o(1))(λ/M_±)² log(√λ/r) as λ/r² → ∞, uniformly in r ≥ 1, for continuous
+compactly supported h; probability 0 if M_± = 0); Theorem B4 (relative error O(log log Q/log Q), Q = λ/r², for h ∈ C²_0); Corollary B2 (t = τr^{1+β},
+β > 2: log P = −(β/2 − 1)(τ/M_±)² r^{2β} log r (1+o(1))); Corollary B3 (t = cr³: liminf and limsup of r^{−4}(−log P) both ~ (c²/(2M_±²)) log c as
+c → ∞); Lemma U (uniform overcrowding upper bound, proved from scratch; Krishnapur's arXiv text omits this proof); Lemma R / Proposition L (two-circle
+Rouché event around r·x_0 for signed h).
+- Blind reconstruction B, level 1 (bc-60cef946…, `blind_reconstruction_B.md`), finished 12:43 PT: H1 (= B1), H2 (= B2), H3 (= B3) all **VALID** with
+  independent proofs (own uniform overcrowding bound via Hermite interpolation; re-centred Rouché on two circles; H3 via the first pass's lattice-cell
+  moment bound, which needs h ∈ C²). Krishnapur's Theorem 3 is not used.
+- Hostile audit B (bc-0bc164cc…, `audit_hostile_B.md`), finished 12:52 PT: no fatal error, overall VALID WITH FIXES. VALID: Lemma R, Proposition L,
+  Lemma U, Corollary U′, Theorem B1, Theorem B4, Corollary B2. VALID WITH FIXES: Corollary B3 (positivity for small c is proved only for h ∈ C²_0:
+  state it, or add the majorant argument of audit §6). Krishnapur's Theorem 3 is quoted correctly; the proof of its upper half is omitted in the
+  arXiv text and its lower-half proof has an easily fixed slip; replacing ‖h‖_∞ by M_± is justified. Novelty: B1, B4 and Lemma U NEW AS FAR AS WE CAN
+  TELL; B2 and B3 new as stated but close to known — the upper half of B2 follows in one line from Krishnapur's statement, all of B2 for h ≥ 0 from
+  Krishnapur, and B3's large-c asymptotics from Ghosh–Nishry (2019), a few lines each. Genuinely new: the complete uniform overcrowding proof, the
+  two-circle event for signed h, uniformity in r, the rate. Fix: credit Krishnapur and Ghosh–Nishry as above (§7.2, §7.5 of constructor_B.md).
+
+## Coordinator's verdict, second pass (2026-12-08 12:56 PT)
+**VERIFIED (hostile audit B + blind reconstruction B):** Theorem B1, Corollary B2, Corollary B3 (with the fix: h ∈ C²_0 for the small-c positivity, or
+the majorant argument). **Hostile only:** Theorem B4 (the rate) and Lemma U as a standalone statement (the blind proved its own uniform overcrowding
+bound). Credit: the upper half of B2, and all of B2 for h ≥ 0, follow from Krishnapur's Theorem 3 (whose upper-half proof is omitted in the arXiv
+text); B3's large-c asymptotics follow from Ghosh–Nishry (2019); new as far as we can tell: the uniform theorem B1 with a complete proof (including the
+uniform overcrowding bound), the two-circle event for signed h, the rate B4.
+**N078 stays PARTIAL**, now stronger: the huge-deviation regime t ≫ r³ (λ ≫ r²) is settled at the level of log-asymptotics, uniformly in r; still
+open: the exact rate function for t ≍ r and the fixed-c limit at t = cr³. Next: version 2 of `paper/gef-deviations/` (new section), then two v2 paper
+audits.
