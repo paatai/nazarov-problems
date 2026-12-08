@@ -3,7 +3,7 @@
 Auditor: paper auditor 2. `AUDIT_paper_1.md` appeared during this audit and was not opened.
 Audited files (not edited): `main.tex` (md5 dca18737d18801b4c9b54360b8f1b478), `main.pdf` (md5 4cdf7bc9c38d9ebf7e6c10164b0eed8f),
 `STATUS.md` (md5 9b855f68ce438c9110b0ea3cbfe085a3). Checksums were the same at the start and at the end of the audit.
-Scripts and outputs: `code_audit2/` (single-threaded, 40 KB). Downloads went to /tmp only.
+Scripts and outputs: `code_audit2/` (single-threaded, 44 KB). Downloads went to /tmp only.
 
 **Status: PASS WITH FIXES**
 
@@ -23,11 +23,15 @@ Lemma 5.3 and Propositions 7.1–7.2. The required fixes are local text edits. N
 
 Line numbers refer to `main.tex` as audited. "Old" text must be replaced verbatim by "New" text.
 
+I tested the full set (M1–M5, S1–S2, C1–C3, P1–P3, with blocks M3 and M4) on a /tmp copy using
+`code_audit2/apply_fixes_check.py`. Each old string occurs exactly once. The patched copy compiles in three pdflatex
+passes with no warnings, no undefined references and no overfull boxes, and it still has 14 pages.
+
 ### Mathematical
 
 | # | Location | Problem | Exact replacement |
 |---|---|---|---|
-| M1 | §7.2, paragraph after Proposition 7.2 (l. 528) | The sentence says Proposition 7.2 "does not say that a nonzero limit must fail to be smooth across V", and the colon clause supports this with a remark about the zero limit, so it does not support the claim. As phrased, it denies what the proposition gives. The rescaled F_n solve the rescaled eigenvalue equation, so by interior elliptic estimates a locally uniform limit off V solves Δb + b = 0 on B_K \ V. A nonzero limit with a C² extension to B_K would therefore satisfy the hypotheses of Proposition 7.2, which is impossible. The intended point is only that the limit may vanish identically. | Old: `It does not say that a nonzero limit must fail to be smooth across $V$: the conclusion $b\equiv0$ is allowed by the statement, for instance when` New: `It does not say that the limit off $V$ is nonzero: the conclusion $b\equiv0$ is allowed by the statement, for instance when` |
+| M1 | §7.2, paragraph after Proposition 7.2 (l. 528) | The sentence says Proposition 7.2 "does not say that a nonzero limit must fail to be smooth across V". The clause after the colon concerns the zero limit, so it does not support that claim. As phrased, the sentence denies what the proposition gives. The F_n solve the rescaled eigenvalue equation, so by interior elliptic estimates a locally uniform limit off V solves Δb + b = 0 on B_K \ V. A nonzero limit with a C² extension to B_K would therefore satisfy the hypotheses of Proposition 7.2, which is impossible. The intended point is only that the limit may vanish identically. | Old: `It does not say that a nonzero limit must fail to be smooth across $V$: the conclusion $b\equiv0$ is allowed by the statement, for instance when` New: `It does not say that the limit off $V$ is nonzero: the conclusion $b\equiv0$ is allowed by the statement, for instance when` |
 | M2 | §7.3 Heuristics (l. 532) | False at radius exactly ϑ_{n,1}. Caps are closed (l. 75), and −P_n(⟨x,·⟩) ≤ 0 on B(x, ϑ_{n,1}) (Proposition B(i), second sentence; Remark 6.1). The correct statement is already in §7.2 (l. 517). | Old: `forces the positivity set to meet every cap of radius $\vartheta_{n,1}$,` New: `forces the positivity set to meet every cap of radius larger than $\vartheta_{n,1}$,` |
 | M3 | Remark 6.1, last sentence (l. 488) | "The two radii in Lemma C cannot be interchanged" is a mathematical claim, but the only support given is numerics for n ∈ {20, 50, 200}; `STATUS.md` item 10 says so as well. The claim has a short proof (block M3 below). Minimal alternative: start the sentence with "Numerically, the two radii … appear not to be interchangeable:" and keep the rest. | Replace the whole sentence "The two radii in Lemma~\ref{lem:C} cannot be interchanged: … when $n\in\{20,50,200\}$." by **block M3** below. |
 | M4 | Remark 3.10, sentences 4–5 (l. 266); §1.4 (l. 126) relies on them | The claims that "$M_N$ is at least a constant multiple of $\sum_j\lvert\alpha_j\rvert$" and that "the last maximum is at least $\exp(N^{c'})$" are stated without justification; `STATUS.md` item 2 marks them BEYOND. Both are true. A proof from the definitions in [NPS, §6.1–6.2] is in block M4 below. Minimal alternative: replace both sentences by `In \cite{NPS}, $\delta_N$ must satisfy $\delta_NM_N<\kappa_N$ for certain numbers $M_N$ and small $\kappa_N$, and the authors note that their radii decay very rapidly (see the quotation in Section~\ref{sec:intro}).` In that case also replace, in §1.4, `Since the moduli of the coefficients of their polynomials add up to at least $\exp(N^{c'})$ for some $c'>0$, their argument requires radii of order $\exp(-N^{c'})$ or smaller (Remark~\ref{rem:NPS}).` by `Their argument requires very small radii (Remark~\ref{rem:NPS}).` | Replace the two sentences "In \cite{NPS}, $\delta_N$ must satisfy … at least like $\exp(-N^{c'})$." by **block M4** below. |

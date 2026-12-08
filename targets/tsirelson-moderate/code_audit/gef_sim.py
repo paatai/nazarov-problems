@@ -9,7 +9,7 @@ from scipy.special import gammaln
 
 rng = np.random.default_rng(2026)
 EG = 0.5772156649015329
-exact = {2: 0.13877, 3: 0.23235, 5: 0.31901}
+exact = {2: 0.13877, 3: 0.23235, 5: 0.31901, 8: float("nan"), 10: 0.37261}
 
 
 def basis(z, nterms):
@@ -47,8 +47,10 @@ def cumulants(x):
 
 
 if __name__ == "__main__":
-    for r, ns in [(2, 100000), (3, 100000), (5, 40000)]:
-        x = simulate(r, ns)
+    import sys
+    runs = [(2, 100000), (3, 100000), (5, 40000)] if len(sys.argv) == 1 else [tuple(map(int, a.split(":"))) for a in sys.argv[1:]]
+    for r, ns in runs:
+        x = simulate(r, ns, batch=100 if r >= 8 else 250)
         m, k2, k3, k4 = cumulants(x)
         groups = np.array_split(x, 10)
         cg = np.array([cumulants(g) for g in groups])

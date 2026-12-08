@@ -24,7 +24,8 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 - riesz-max-principle (N047): writer running (bc-9e8aadd9…).
 - sphere-skeletons version 2 (N069 second pass: Lemma P for N = 3, dumbbell excluded): writer running (bc-21706606…).
 - quasisymmetry-scale (N083): paper drafted (16:37 PT; 14 pp.); paper audit 1 (17:02 PT): PASS WITH FIXES (no mathematical error; scope
-  sentence in §8; NPS printed numbers and hypotheses; Remark 6.1 proof; Cor. B′ only r ≤ π/2; wording); audit 2 (bc-7fd11313…) running.
+  sentence in §8; NPS printed numbers and hypotheses; Remark 6.1 proof; Cor. B′ only r ≤ π/2; wording); audit 2 (17:10 PT): PASS WITH FIXES
+  (M1–M5 local, incl. proofs for Remarks 6.1 and 3.10; S1–S2; C1–C3; P1–P3). Revision 1 by the writer (bc-5ac209bd…): running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
