@@ -43,7 +43,7 @@
 == E. Proposition 8.1(b) for phi = M_0.6(z^2 M_0.3(z))
  fixed-point residual 3.7e-16; max_(n<=80) |[w^n] 1/(1-Theta) - c_n| = 8.4e-14
  max_(|w|=0.95) |Theta| = 0.7573 (quoted 0.757); phi(0) = 0.6
-== F. Proposition 6.1 for S_3
+== F. Proposition 7.1 for S_3
  sampled min of J on 0.9 <= |z| < 1: 1.4606 (beta >= 1.5 on T)
   r=0.95, c=1.4: n=50: |c_n| = 7.17e-11 <= q^n = 3.45e-01: True
   r=0.95, c=1.4: n=200: |c_n| = 2.01e-16 <= q^n = 1.42e-02: True
@@ -51,3 +51,7 @@
   r=0.99, c=1.4: n=50: |c_n| = 7.17e-11 <= q^n = 8.17e-01: True
   r=0.99, c=1.4: n=200: |c_n| = 2.01e-16 <= q^n = 4.45e-01: True
   r=0.99, c=1.4: n=800: |c_n| = 7.99e-17 <= q^n = 3.92e-02: True
+== G. Appendix A: G = M_{3/4}(z^4) M_{8/9}(z^8) M_{15/16}(z^16) on the annulus 0.8 <= |z| < 1
+ max over |z|=0.8 of |G|: 0.7360
+ sampled max of |G(z)|/|z| on 0.8 <= |z| <= 0.999: 0.9990 (< 1 required)
+ G(0) = s_2 s_3 s_4 = 0.6250 (nonzero, so G/z has a pole at 0; only the annulus is used)

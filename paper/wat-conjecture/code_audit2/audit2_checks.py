@@ -13,7 +13,8 @@ Checks
     boundary arc mapped onto L), and the constant M(L')(1+|g(0)|)/(1-|g(0)|) of Lemma 5.3 compared with the true
     maximal density 1/(min_{L'} beta - 1) of psi_*(m|L').
  E. Proposition 8.1(b): coefficients of 1/(1 - Theta) versus c_n for phi = M_{0.6}(z^2 M_{0.3}(z)); max |Theta| on |w|=0.95.
- F. Proposition 6.1 for S_3 (beta >= 3/2 on T): sampled lower bound c of J on an annulus, the bound q^n, and |c_n|.
+ F. Proposition 7.1 for S_3 (beta >= 3/2 on T): sampled lower bound c of J on an annulus, the bound q^n, and |c_n|.
+ G. Appendix A: max of |G| on |z| = 0.8 for G = M_{3/4}(z^4) M_{8/9}(z^8) M_{15/16}(z^16), and |G(z)| < |z| on the annulus.
 FFT aliasing: with N > j sample points on |z| = r, the computed [z^j] differs from the true one by at most
 r^N/(1-r^N) because all Taylor coefficients of a self-map power have modulus <= 1.
 """
@@ -214,7 +215,7 @@ def check_E():
 
 
 def check_F():
-    print("== F. Proposition 6.1 for S_3")
+    print("== F. Proposition 7.1 for S_3")
     S3 = lambda z: np.exp(-3 * (1 + z) / (1 - z))
     r0 = 0.9
     rr = 1 - np.geomspace(1e-9, 1 - r0, 400)
@@ -231,6 +232,17 @@ def check_F():
             print(f"  r={r}, c={c_use}: n={n}: |c_n| = {cn:.2e} <= q^n = {q**n:.2e}: {cn <= q**n}")
 
 
+def check_G():
+    print("== G. Appendix A: G = M_{3/4}(z^4) M_{8/9}(z^8) M_{15/16}(z^16) on the annulus 0.8 <= |z| < 1")
+    M = lambda s, u: (s - u) / (1 - s * u)
+    G = lambda z: M(3 / 4, z**4) * M(8 / 9, z**8) * M(15 / 16, z**16)
+    th = np.linspace(-np.pi, np.pi, 2**20, endpoint=False)
+    print(f" max over |z|=0.8 of |G|: {np.abs(G(0.8 * np.exp(1j * th))).max():.4f}")
+    worst = max(np.abs(G(r * np.exp(1j * th)) / r).max() for r in np.linspace(0.8, 0.999, 200))
+    print(f" sampled max of |G(z)|/|z| on 0.8 <= |z| <= 0.999: {worst:.4f} (< 1 required)")
+    print(f" G(0) = s_2 s_3 s_4 = {G(0.0):.4f} (nonzero, so G/z has a pole at 0; only the annulus is used)")
+
+
 if __name__ == "__main__":
     check_A()
     check_B()
@@ -238,3 +250,4 @@ if __name__ == "__main__":
     check_D()
     check_E()
     check_F()
+    check_G()
