@@ -37,8 +37,11 @@ Flags (statements false or imprecise as written, with corrections):
 Charts are stereographic charts composed with rotations, so changes of chart are elements of `PSU(2)`. `σ(z) = −1/z̄` is the antipodal map.
 `U = Σ log|x − a_i|`, `X = −∇_S U`. In a chart, `U = log|p| − (N/2)log(1+|z|²) + C` and `2∂_zU = p'/p − N z̄/(1+|z|²)` (paper, Lemma 2.1(a));
 this holds whether or not `∞ ∈ A` (then `deg p = N−1`). `h(z) = z − Np/p'`. Results of the paper used below (all re-derivable from its text):
-`R = p'/(Np − zp')`, `f = \bar R`, critical points = fixed points of `f` (Lemma 4.1); a nondegenerate critical point is a maximum iff `|R'|<1`,
-a saddle iff `|R'|>1`, degenerate iff `|R'|=1`, with `det Hess = φ_0²(1−|R'|²)` (Lemma 4.2).
+`R = p'/(Np − zp')`, `f = \bar R`, critical points = fixed points of `f` (Lemma 5.1); a nondegenerate critical point is a maximum iff `|R'|<1`,
+a saddle iff `|R'|>1`, degenerate iff `|R'|=1`, with `det Hess = φ_0²(1−|R'|²)` (Lemma 5.2); `Δ_S U = −N/2` off `A` (Lemma 2.1(b)).
+Paper numbering: Prop. 1.5 = nondegeneracy a.e., Prop. 1.6 = realisation principle (Morse–Smale is open), Thm 1.8 = small `N`, Thm 1.9 = families,
+Lemma 2.3 = arrival at `A`, Conj. 3.1 = Conjecture P, Cor. 3.2 = conditional corollary, Remark 5.6 = general bounds, Lemma 6.1 = symmetries,
+Lemma 6.2 = arcs, Conj. 9.1 = Conjecture C, Figure 1 = the six maps.
 
 ---
 
@@ -71,8 +74,9 @@ maps `h` of two charts agree off a finite set, hence everywhere (both are ration
 well-defined self-map of `S²`. Also `R = p'/(Np − zp') = p'/(−h p') = −1/h`, so `f = σ ∘ h`.
 
 ### 1.2 K1(b) — proof
-`N = 3`: `h = (zp' − 3p)/p'`; the numerator has degree ≤ 2 (the `z³` terms cancel), `deg p' = 2`, and numerator and denominator have no common zero
-(it would be a multiple root of `p`). So `deg h = 2`. Its fixed points are `a_1, a_2, a_3` (and not `∞`, as `h(∞)` is finite), with multiplier
+`N = 3`. By §1.1 `h` is intrinsic, so after a rotation `∞ ∉ A`. Then `h = (zp' − 3p)/p'`; the numerator has degree ≤ 2 (the `z³` terms cancel),
+`deg p' = 2`, and numerator and denominator have no common zero (it would be a multiple root of `p`). So `deg h = 2`. Its fixed points are exactly
+`a_1, a_2, a_3` (not `∞`, as `h(∞)` is the centroid, finite), with multiplier
 `h' = 1 − N + Npp''/p'² = −2` at each `a_k`. Let `φ` be the Möbius map with `φ(ω^{k−1}) = a_k` (unique), and `g = φ^{−1}hφ`: degree 2, fixed points
 exactly `1, ω, ω²` (so not `∞`), multipliers `−2`. Write `g(w) = w + (P − wQ)/Q`; `P − wQ` has degree exactly 3 (else `∞` is fixed) and vanishes at
 the cube roots of unity, so `P − wQ = c(w³ − 1)`, `c ≠ 0`, and `Q` has degree ≤ 2. `g'(ζ) = 1 + 3cζ²/Q(ζ) = −2` gives `Q(ζ) = −cζ²` at three points,

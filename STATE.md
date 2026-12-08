@@ -22,7 +22,9 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - rademacher-exponent (N080): writer running (bc-9dec2a55…).
-- sqg-gradient-growth (N165): paper written (15 pp.; 11 beyond-the-list items); paper audits running (bc-9f4e3fad…, bc-6be27154…).
+- sqg-gradient-growth (N165): paper written (15 pp.; 11 beyond-the-list items); paper audit 1 (bc-9f4e3fad…) running; paper audit 2
+  (16:20 PT): PASS WITH MINOR REVISIONS (R1–R7: Lemma 4.1 formula; Wu 1997 re-attribution; conditional wording in §1.4/§1.5; "In particular";
+  §7 sentence; Remark 8.5 divergence-free) — revise after audit 1.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with

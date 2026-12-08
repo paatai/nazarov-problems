@@ -6,6 +6,9 @@
      directly vs. via the in-plane field E.  E is computed by Gaussian subordination (1-D integral in t).
 Single-threaded numpy/scipy/mpmath.
 """
+import os
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import numpy as np
 import mpmath as mp
 from scipy.special import gamma as G
