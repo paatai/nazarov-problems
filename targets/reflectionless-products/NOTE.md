@@ -83,8 +83,11 @@ Put $\beta:=s-d+1\in(0,1)$, $\alpha:=d-s+1=2-\beta\in(1,2)$, and $k(t):=\operato
   $\ell_\nu(g):=\langle k(g\nu),1\rangle_\nu:=B_\nu(g,\psi)+\int k(g\nu)(1-\psi)\,d\nu$ with $\psi$ as above.
 * $\nu$ is **1D-reflectionless** if $\ell_\nu(g)=0$ for all $g\in\operatorname{Lip}_0(\mathbb R)$ with $\int g\,d\nu=0$.
 * **Regularised field** (used for criteria): for $t$ with $\int_{|\tau-t|<1,\tau\ne t}|t-\tau|^{-\beta}d\nu(\tau)<\infty$,
-  $W_\nu(t):=\int_{\tau\neq t}[k(t-\tau)-k(-\tau)\chi_{|\tau|>1}]\,d\nu(\tau)$ (absolutely convergent; changing the
-  renormalisation changes $W_\nu$ by a constant only).
+  $W_\nu(t):=\int_{\tau\neq t}[k(t-\tau)-k(-\tau)\chi_{|\tau|>1}]\,d\nu(\tau)-\nu(\{t\})\,k(-t)\chi_{|t|>1}$
+  (absolutely convergent). The last term matters only at atoms: the renormalising constant
+  "$\int k(-\tau)\chi_{|\tau|>1}d\nu$" must include the atom at $t$ itself, otherwise $W_\nu$ is not the field up to a
+  $t$-independent constant. Canonical form: field differences
+  $\Delta(p,q):=W_\nu(p)-W_\nu(q)=\int_{\tau\notin\{p,q\}}[k(p-\tau)-k(q-\tau)]d\nu(\tau)+\nu(\{q\})k(p-q)-\nu(\{p\})k(q-p)$.
 
 ## 3. Precise statements
 
