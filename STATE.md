@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:09 PT (= 21:09 UTC; hour ~65 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 13:10 PT (= 21:10 UTC; hour ~65 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -492,7 +492,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   classes covered (Denjoy's l!∏log_i^l, l!(log l)^l, dominated; Rainer–Schindl); limitation example M♯; plain log-convex case [failed].
   Blind B level 1 (12:58 PT): H1–H3 all VALID (H1 with Q = 40 + 6400ζ²K²M₂(ε/ρ)²(1+C/ρ)²; H2 via t = e^s and Rudin 19.11 on ℝ; H3 needs the
   rescaling M_l/M_1^l). Hostile B (bc-77a49f3c…) running.
-- lpp-weights / N211: Lemma (M) (linearly many turns) under heavy lower tails; constructor_B.md (bc-e9017420…).
+- lpp-weights / N211: Lemma (M) (linearly many turns) under heavy lower tails; constructor B done (13:09 PT; unaudited; commit c45cae75, md5
+  56aec431…): Thm 5.1 = Lemma (M), Thm 6.1 = (M′) under (H) (E e^{t₀ω⁺} < ∞, E ω⁻ < ∞, non-degenerate; atomicity not needed) via zigzag detour
+  families over chords of the step profile (disjoint mod 3, ≥ c(β)n long chords, each family loses with probability ≤ e⁻¹ given the weights on π);
+  Cor 7.1: Question q:lower answered POSITIVELY (via the paper's Remark rem:reduction, re-checked); Cor 7.2 dichotomy without lower exponential
+  moment. Hostile B (bc-ff49fd5f…) and blind B level 1, H1–H3 (bc-75dc9b60…) running.
 - Tier B launched 13:10 PT (~3 h, all STILL OPEN): N231 natural uniformly bounded version (constructor_B_N231.md; bc-fe5374ab…); N123 Problem local
   (flotation-homothety constructor_B.md; bc-69661e7b…); N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…); N210 (NM)
   (saw-maximal-paths constructor_C.md; bc-3bc2e83c…). Still queued: N069 Statement B on a subregion; N080 Problem DL.
