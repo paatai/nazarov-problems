@@ -1,0 +1,46 @@
+
+== Proposition 4.3: one-scale constant
+a(1/64) = 4/33 (exact; expected 4/33)
+grid of 199999 values of tau in (0,1/64)
+max (kappa(a(tau))-1)/tau = 29.444040 at tau = 0.0156249
+violations of kappa(a(tau)) <= 1 + 32 tau: 0
+tau = 0.0001: (kappa(a(tau))-1)/tau = 25.988406
+tau = 1e-06: (kappa(a(tau))-1)/tau = 25.968710
+tau = 1e-08: (kappa(a(tau))-1)/tau = 25.968513
+limit 18/log 2 = 25.968511
+centre height 16 tau (as in LMNN), tau = 0.0001: (kappa(16 tau)-1)/tau = 52.037505
+centre height 16 tau (as in LMNN), tau = 1e-06: (kappa(16 tau)-1)/tau = 51.938025
+limit 36/log 2 = 51.937021
+
+== Elementary bounds used for kappa(a) - 1 <= 3.99 a on [0, 4/33]
+95/58 = 1.6379310344827587  (1/2 + 33/29 = 1.6379310344827587 )
+97/128 = 0.7578125  (33/128 + 1/2 = 0.7578125 )
+log 2 - (97/128)(4/33) = 0.6012911
+(95/58 + 97/128)/0.6012 = 3.98494 ; times 8 = 31.8795
+grid violations of the three inequalities: 0
+
+== Choice of sigma in the proof of Proposition 4.3
+cases with empty interval ((4-a), min(4, a/(2 tau'))) or B(x1,sigma) not in B(z_n,8rho): 0
+48 tau' < 3/4 for tau' < 1/64: True
+
+== Corollaries 4.5, 4.7 and Lemma 4.6
+32/log 2 = 46.16624 < 47
+47 * 4/3 = 62.6667 < 63
+17*sqrt(2) = 24.0416 < 25
+under (H): 25 * 3R/100 = 0.75 R and R/4 + 0.75 R = R; 17 * R/100 + R/4 < R: True
+
+== Corollary 4.8: closed forms of int_r^rho0 taubar(t) dt/t (rho0 = 1)
+r = 0.001: const 0.06907755 vs 0.06907755; 1/log 0.02067844 vs 0.02067844; log^-1/2 0.03624146 vs 0.03624146
+r = 1e-08: const 0.18420681 vs 0.18420681; 1/log 0.02966339 vs 0.02966339; log^-1/2 0.06813780 vs 0.06813780
+
+== Theorem C: reflection across the graph
+max relative error of |DR|^2 = (|b| + sqrt(1+b^2))^2 over 1e5 samples: 8.22e-14
+det DR = -1 (orientation reversing, Jacobian 1)
+L = 0.5: K_L = (L + sqrt(1+L^2))^2 = 2.618034
+L = 1: K_L = (L + sqrt(1+L^2))^2 = 5.828427
+L = 10: K_L = (L + sqrt(1+L^2))^2 = 401.997512
+
+== Ball inclusions in Sections 5 and 8
+Theorem A (ii): 1/4 + 1/8 + 17/512 = 0.40820 < 1
+Proposition 5.1 (B2b): 1 + 17/64 = 1.26562 < 2
+Proposition 5.1 (B2): |q_hat| + 2 r' <= 4 + 16 = 20 < 24

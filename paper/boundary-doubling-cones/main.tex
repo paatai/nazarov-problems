@@ -1,0 +1,584 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The boundary doubling index at conical points of Lipschitz domains},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{problem}{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innercor}{Corollary}
+\newenvironment{corL}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
+\newtheorem{innerprop}{Proposition}
+\newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\Hp}{\mathbb{H}}
+
+\begin{document}
+
+\title[Boundary doubling at conical points]{The boundary doubling index at conical points of Lipschitz domains}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 31B05; Secondary 31B25, 35J05}
+\keywords{Doubling index, frequency function, harmonic functions, Lipschitz domains, conical points, boundary unique continuation}
+
+\begin{abstract}
+Logunov, Malinnikova, Nadirashvili and Nazarov proved that the doubling index of a harmonic function vanishing on a Lipschitz portion of the boundary with small Lipschitz constant grows at most like a negative power of the radius, and remarked that they did not know whether it stays bounded for Lipschitz domains, as it does for $C^{1,\mathrm{Dini}}$ domains. We do not answer this question; for general Lipschitz domains in dimension $d\ge3$ it remains open, even for $C^1$ domains. We prove that the boundary doubling index is bounded when the domain coincides, near the boundary portion, with a Lipschitz graph cone whose lateral boundary is Dini-flat at scales comparable to the distance to the spine of the cone; this holds in every dimension and for every Lipschitz constant. Examples are the circular cones of every aperture, their complements, and their products with Euclidean spaces. The proof combines the monotonicity of the doubling index at the vertex of an exact cone, the almost monotonicity lemma of Logunov, Malinnikova, Nadirashvili and Nazarov at a single scale with an explicit constant, and a compactness argument at the intermediate scales. We also record that the answer is positive in the plane for every Lipschitz constant, by the standard conformal method; give an alternative proof of the polyhedral case, which is known in substance from work of Cai and Zhuge; give explicit growth bounds in terms of the flatness of the boundary; and show that for logarithmic-spiral cones in $\R^3$ the question reduces to the vertex. We state a conical almost monotonicity problem that would extend these results.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+Let $\Omega\subset\R^d$, $d\ge2$, be a domain and let $h\in C(\overline\Omega)$ be a nonzero harmonic function in $\Omega$. Following \cite[\S3.1, (3)]{LMNN}, for $y\in\overline\Omega$ and $r>0$ put
+\[
+H_h(y,r)=\int_{B(y,r)\cap\Omega}h^2,\qquad N_h(y,r)=\log\frac{H_h(y,2r)}{H_h(y,r)};
+\]
+$N_h(y,r)$ is the \emph{doubling index} of $h$ in $B(y,r)$. In their proof of the sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions in $C^1$ domains, Logunov, Malinnikova, Nadirashvili and Nazarov use an almost monotonicity property of the doubling index at the boundary \cite[Lemma~4]{LMNN}: for every $\eps>0$ there is $\tau_\eps>0$ such that, if $\tau<\tau_\eps$, $B=B(x,R)$ is a ball centred on $\partial\Omega$ with $\partial\Omega\cap B\in Lip(\tau)$ (see \S\ref{subsec:setting}) and $h=0$ on $\partial\Omega\cap B$, then
+\[
+N_h(x_0,r)\le(1+\eps)N_h(x_0,2r)\qquad\text{for all }x_0\in\overline\Omega\cap\tfrac14B\text{ and }r<R/16;
+\]
+this is inequality (8) of \cite{LMNN}. Right after the statement of this lemma, on p.~6 of arXiv:\allowbreak 2104.09012v1, they write:
+\begin{quote}
+We remark that a stronger result holds when the boundary of the domain is smooth. For example for the case of a $C^{1,Dini}$ domain the inequality (8) can be replaced by $N_h(x_0,r_1)\le (1+\varepsilon)N(x_0, r_2)$ when $r_1<r_2<R/8$, see \cite{KN}. Thus for $C^{1,Dini}$ domains, we know that the doubling index over balls centered on $\partial\Omega\cap B$ stays uniformly bounded. We do not know if this is still true for Lipschitz domains. For the case of the domains with small Lipschitz constant, we can conclude only that the doubling index $N_h(x_0,r)$ does not grow faster than $r^{-a}$ with some small positive $a$ as $r\to 0$, which is sufficient for our purposes.
+\end{quote}
+Here \cite{KN} is the paper of Kukavica and Nystr\"om, and a footnote after ``see \cite{KN}'' refers to the earlier works \cite{AEK} and \cite{AE}.
+
+This paper is about the question in the fourth sentence of the quotation. We do not answer it: for general Lipschitz domains in dimension $d\ge3$ it remains open, even for $C^1$ domains (\S\ref{subsec:scope}). We prove that the answer is positive for a class of Lipschitz domains with arbitrary Lipschitz constant that contains domains which are neither $C^1$, nor convex, nor polyhedral: domains that coincide near the boundary portion with a cone whose lateral boundary is Dini-flat (Theorem~\ref{thm:A}). We also record several related results, most of which are known.
+
+\subsection{Setting and notation}\label{subsec:setting}
+Throughout, $d\ge2$; $B(y,r)$ is the open ball in $\R^d$ and $B^{d-1}(0,r)$ the open ball in $\R^{d-1}$; points of $\R^d$ are written $y=(y',y_d)$, $e_d=(0,\dots,0,1)$, and $\log$ is the natural logarithm. Following \cite[Definition~1]{LMNN}, for a domain $\Omega$, a ball $B=B(x,r)$ with $x\in\partial\Omega$ and $L>0$, we write $\partial\Omega\cap B\in Lip(L)$ if there are an isometry $\Theta$ of $\R^d$ with $\Theta(0)=x$ and an $L$-Lipschitz function $f\colon B^{d-1}(0,r)\to\R$ with $f(0)=0$ such that
+\[
+\Omega\cap B=\Theta\bigl(\{y\in B(0,r):y_d>f(y')\}\bigr);
+\]
+in \cite{LMNN} this is used for $L=\tau\in(0,1)$. Restriction to a smaller ball centred on $\partial\Omega$ and rescaling preserve this property \cite[Remark~2]{LMNN}. Our standing hypotheses are:
+\begin{enumerate}
+\item[(H)] $\Omega\subset\R^d$ is a domain; $B=B(x,R)$ with $x\in\partial\Omega$ and $\partial\Omega\cap B\in Lip(L)$ for some $L\in(0,\infty)$; $h\in C(\overline\Omega)$ is harmonic in $\Omega$, $h\not\equiv0$, and $h=0$ on $\partial\Omega\cap B$.
+\end{enumerate}
+Write $\frac14B=B(x,R/4)$ and
+\[
+S(h)=\sup\Bigl\{N_h(x_0,r):x_0\in\partial\Omega\cap\tfrac14B,\ 0<r<\tfrac R{16}\Bigr\}.
+\]
+We read the question of \cite{LMNN} as follows.
+\begin{enumerate}
+\item[(Q)] Under (H), is $S(h)<\infty$?
+\end{enumerate}
+Here ``Lipschitz domains'' is read as ``with any Lipschitz constant'', the centres and radii are those of \cite[Lemma~4]{LMNN}, and the bound may depend on $h$. By Lemma~\ref{lem:cont}, $N_h(x_0,r)$ is finite and depends continuously on $(x_0,r)$, so only small radii matter. When convenient we use coordinates in which $\Theta$ is the identity, as in \cite[Remark~1]{LMNN}; then $x=0$, $\Omega\cap B=\{y\in B:y_d>f(y')\}$, and $\partial\Omega\cap B$ is the part of the graph of $f$ in $B$. For $L\ge1$ the set $\Omega\cap B$ may be disconnected; this plays no role, since $h$ is harmonic in the connected set $\Omega$.
+
+\emph{Flatness.} For a domain $D$, $p\in\partial D$ and $\rho>0$ let
+\[
+\tau_D(p,\rho)=\inf\{\tau\in(0,1):\partial D\cap B(p,17\rho)\in Lip(\tau)\},\qquad \inf\varnothing=1.
+\]
+By \cite[Remark~2]{LMNN}, $\tau_D(p,\cdot)$ is nondecreasing, and $\tau_{\Phi(D)}(\Phi(p),\lambda\rho)=\tau_D(p,\rho)$ for every similarity $\Phi$ of ratio $\lambda$.
+
+\emph{Cones.} A \emph{Lipschitz graph cone} is a set $T=\{y:y_d>g(y')\}$, in some orthonormal coordinates, where $g\colon\R^{d-1}\to\R$ is Lipschitz and positively homogeneous of degree one. Its \emph{spine} is $V_T=\{v\in\R^d:T+v=T\}$, a linear subspace contained in $\partial T$ (Lemma~\ref{lem:cones}). For a circular cone $\{y_d>a|y'|\}$ with $a\ne0$ the spine is $\{0\}$; for a half-space it is the boundary hyperplane.
+
+\begin{definition}\label{def:DF}
+A Lipschitz graph cone $T$ is \emph{Dini-flat off its spine} if there are $c_1\in(0,1/32]$ and a nondecreasing function $\bar\omega\colon(0,c_1]\to[0,1/64)$ with $I_T:=\int_0^{c_1}\bar\omega(u)\,du/u<\infty$ such that
+\begin{equation}\label{eq:DF}
+\tau_T(p,\rho)\le\bar\omega\Bigl(\frac{\rho}{\dist(p,V_T)}\Bigr)\quad\text{for all }p\in\partial T\setminus V_T\text{ and }0<\rho\le c_1\dist(p,V_T).
+\end{equation}
+\end{definition}
+
+Thus at a point $p$ off the spine, $\partial T$ is almost flat at scales small compared with $\dist(p,V_T)$, with a Dini rate. Since $T$ is invariant under dilations and under translations by $V_T$, \eqref{eq:DF} holds as soon as $\tau_T(p,\rho)\le\bar\omega(\rho)$ for all $p\in Z_T:=\partial T\cap V_T^\perp\cap S^{d-1}$ and $0<\rho\le c_1$.
+
+\subsection{Results}\label{subsec:results}
+
+\begin{thmL}{A}\label{thm:A}
+Let $\Omega\subset\R^d$ be a domain, $B=B(0,R)$, and suppose that $\Omega\cap B=T\cap B$ for a Lipschitz graph cone $T$ that is Dini-flat off its spine. Let $h\in C(\overline\Omega)$ be harmonic in $\Omega$, with $h\not\equiv0$ and $h=0$ on $\partial\Omega\cap B$. Then $S(h)<\infty$.
+\end{thmL}
+
+The hypotheses imply (H) with $x=0$, where $L$ is the Lipschitz constant of $g$, which is arbitrary. The vertex of $T$ is the centre of $B$, but the proof is local: under (H), the conclusion persists if $\Omega$ coincides near each point $p\in\partial\Omega\cap\overline{B(x,R/4)}$ with $p+T_p$ for such a cone $T_p$ (Remark~\ref{rem:local}).
+
+\begin{corL}{B}\label{cor:B}
+\begin{enumerate}
+\item[(a)] Let $g\colon\R^{d-1}\to\R$ be Lipschitz, positively homogeneous of degree one and $C^1$ on $\R^{d-1}\setminus\{0\}$, and suppose that $|\nabla g(\theta)-\nabla g(\theta')|\le\omega_0(|\theta-\theta'|)$ for $\theta,\theta'\in S^{d-2}$, where $\omega_0\colon[0,2]\to[0,\infty)$ is nondecreasing and $\int_0^2\omega_0(u)\,du/u<\infty$. Then $T=\{y_d>g(y')\}$ is Dini-flat off its spine.
+\item[(b)] If $T_0\subset\R^d$ is a Lipschitz graph cone that is Dini-flat off its spine, then so is $T_0\times\R^m\subset\R^{d+m}$ for every $m\ge1$.
+\end{enumerate}
+In particular, Theorem~\ref{thm:A} applies to the circular cones $\{y_d>a|y'|\}$ of every aperture, $a\in\R$, which for $a<0$ are the complements of closed convex circular cones, and to their products with $\R^m$.
+\end{corL}
+
+For $d=2$ the condition in (a) is automatic, so every planar wedge with vertex at the centre of $B$ is covered. For $d\ge3$ and $a<0$ the domain $\{y_d>a|y'|\}$ is neither convex nor $C^1$ nor polyhedral, and its Lipschitz constant $|a|$ is arbitrary.
+
+\begin{thmL}{C}\label{thm:C}
+Let $d=2$ and let (H) hold, with any $L\in(0,\infty)$. Then $S(h)<\infty$.
+\end{thmL}
+
+\begin{propL}{D}\label{prop:D}
+Let $d=3$, $\beta\in\R$, $\psi\in C^2(\R/2\pi\Z)$, and $T=\{y_3>g(y')\}$, where $g(0)=0$ and $g(y')=|y'|\,\psi(\theta-\beta\log|y'|)$ for $y'=|y'|(\cos\theta,\sin\theta)\ne0$. Let $\Omega\subset\R^3$ be a domain with $\Omega\cap B=T\cap B$, $B=B(0,R)$, and let $h\in C(\overline\Omega)$ be harmonic in $\Omega$, with $h\not\equiv0$ and $h=0$ on $\partial\Omega\cap B$. Then $S(h)<\infty$ if and only if $\limsup_{r\to0}N_h(0,r)<\infty$.
+\end{propL}
+
+The set $T$ is invariant under the spiral similarities $\Lambda_s(y)=s\,R_{\beta\log s}\,y$, $s>0$, where $R_\alpha$ is the rotation by the angle $\alpha$ about the $y_3$-axis. For $\beta\ne0$ and nonconstant $\psi$ it is not invariant under the dilations $y\mapsto sy$, and Proposition~\ref{prop:vertex} is not available at its vertex. Proposition~\ref{prop:D} reduces (Q) for these domains to the behaviour of $N_h(0,\cdot)$ at the vertex, which we cannot control (Problem~\ref{prob:ML2}).
+
+\emph{Known ingredients.} Along the way we use, and prove with explicit constants or for completeness, the following known results: the monotonicity of $N_h(0,\cdot)$ at the vertex of an exact cone (Proposition~\ref{prop:vertex}; classical, see \cite[Lemma~2.2 and Appendix~B]{KL}); \cite[Lemma~4]{LMNN} at a single scale with the explicit constant $32$, namely $N_u(p,\rho)\le(1+32\tau_D(p,\rho))N_u(p,2\rho)$ whenever $\tau_D(p,\rho)<1/64$ (Proposition~\ref{prop:onescale}); its iteration (Corollary~\ref{cor:iter}); boundedness when the flatness of the boundary is uniformly Dini, which is equivalent to the $C^{1,\mathrm{Dini}}$ case of \cite{AE,KN} (Corollary~\ref{cor:dini} and Remark~\ref{rem:equiv}); explicit growth bounds for other rates of flatness (Corollary~\ref{cor:growth}), for instance $N_h(x_0,r)\le A(\rho_0/r)^{47\tau_0}$ when all flatness constants are at most $\tau_0<1/64$, which makes the exponent $a$ in the quotation explicit; and boundedness for polyhedral boundary portions (Theorem~\ref{thm:poly}), known in substance from \cite[Lemma~4.1]{CZ}.
+
+\subsection{Method and relation to earlier work}\label{subsec:method}
+Theorem~\ref{thm:A} combines three ingredients. At points of the spine the doubling index is monotone (Proposition~\ref{prop:vertex}), because $T$ is an exact cone with respect to each of them. At a point $p$ off the spine and at scales $\rho\le c_1\dist(p,V_T)$ the boundary is almost flat, and Proposition~\ref{prop:onescale} gives $N_h(p,\rho)\le(1+32\tau)N_h(p,2\rho)$ with errors that are summable by \eqref{eq:DF}. Between these regimes there is a range of scales of bounded logarithmic length, which after rescaling by the distance to the spine becomes a fixed compact family of balls; there a soft compactness argument (Lemma~\ref{lem:compact}) bounds the doubling index in terms of the doubling index at the spine. The polyhedral case uses the same scheme, with an induction on the number of hyperplanes in place of Proposition~\ref{prop:onescale}. Theorem~\ref{thm:C} uses the standard conformal method: a Riemann map onto the epigraph of $f$, extended to the plane by reflection across the graph, is quasiconformal, hence quasisymmetric, and the odd reflection of $h$ composed with the Riemann map is harmonic across the real line.
+
+\emph{Earlier work.} Proposition~\ref{prop:onescale} is \cite[Lemma~4]{LMNN} at one scale; its proof, which we follow while tracking the constant, applies an inequality of Kukavica and Nystr\"om \cite{KN} for star-shaped smooth domains \cite[Lemma~3]{LMNN} after smoothing the boundary. For $C^{1,\alpha}$ and $C^{1,\mathrm{Dini}}$ domains the boundedness is due to Adolfsson and Escauriaza \cite{AE} and Kukavica and Nystr\"om \cite{KN} (see the quotation); for convex domains the Almgren frequency is monotone at boundary points \cite{AEK} (see also \cite[\S1]{KL}). Zhu and Zhuge \cite{ZZ} extended the nodal set bound of \cite{LMNN} to quasiconvex Lipschitz domains, a class containing $C^1$ and convex domains. Cai and Zhuge \cite{CZ} proved the sharp nodal set bound for Lipschitz polytopes with any Lipschitz constant; a key step is a uniform bound for the doubling index \cite[Lemma~4.1]{CZ}, based on the monotonicity of the doubling index in star-shaped domains \cite[Lemma~2.3]{CZ}, and they remark \cite[\S1]{CZ} that their approach may also apply to piecewise smooth/convex domains, without pursuing this. The monotonicity at the vertex of an exact cone is classical (separation of variables); Kriventsov and Li \cite[Lemma~2.2]{KL} state it for Lipschitz graph cones, with a standard proof in \cite[Appendix~B]{KL}, and prove that at a boundary point whose tangent cone is a Lipschitz graph cone a doubling index defined with spherical averages has a limit, possibly infinite \cite[Theorem~1.3]{KL}. Felli and Ferrero \cite{FF} use an Almgren-type monotonicity approach for the asymptotics of solutions near a conical boundary point. These results concern a single point, while Theorem~\ref{thm:A} requires bounds that are uniform over the points off the spine approaching it; these come from the compactness step.
+
+As far as we can tell, Theorem~\ref{thm:A}, Corollary~\ref{cor:B} for nonconvex non-polyhedral cones, and Proposition~\ref{prop:D} are new; all three are elementary combinations of known tools. Corollary~\ref{cor:dini} adds only the explicit factor $e^{47I}$ to the known $C^{1,\mathrm{Dini}}$ case, and in Corollary~\ref{cor:growth} only the explicit constants are new. Theorem~\ref{thm:C} is a folklore-level consequence of the conformal invariance of the Laplacian; we have not found it stated in this form, and its method is standard: Kenig and Zhao \cite[\S3]{KZ} map planar domains with $C^{1,\mathrm{Dini}}$ boundary conformally onto the half-plane and reflect (see \cite[Theorem~1.6]{KZ}), and Vita \cite{Vi} develops the conformal method for boundary unique continuation in planar domains.
+
+\subsection{Scope}\label{subsec:scope}
+We do not answer (Q) for general Lipschitz domains in dimension $d\ge3$, nor for $C^1$ domains, nor for Lipschitz domains with small constant; we have no counterexample. All bounds for $S(h)$ obtained here are qualitative: they depend on $h$ through doubling indices at scales comparable to $R$ and through compactness constants that are not explicit. We do not address the existence of a bound $S(h)\le\Phi_{d,L}(\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap\frac14B,\ R/64\le r<R/16\})$ with $\Phi_{d,L}$ independent of $\Omega$ and $h$, not even for $d=2$ (Problem~\ref{prob:quant}). Section~\ref{sec:open} states a missing lemma and the constraints that our results impose on a counterexample.
+
+\subsection{Organization}\label{subsec:org}
+Section~\ref{sec:prelim} collects preliminaries, including the compactness lemma. Section~\ref{sec:vertex} proves the monotonicity at the vertex of an exact cone, and Section~\ref{sec:onescale} the one-scale lemma and its consequences. Theorem~\ref{thm:A} and Corollary~\ref{cor:B} are proved in Section~\ref{sec:cones}, the polyhedral case in Section~\ref{sec:poly}, Theorem~\ref{thm:C} in Section~\ref{sec:plane}, and Proposition~\ref{prop:D} in Section~\ref{sec:spiral}. Section~\ref{sec:open} discusses the open problem.
+
+\section{Preliminaries}\label{sec:prelim}
+
+For an open set $D$ and a function $v$ that is continuous on $\overline D\cap U$ for an open set $U$, we write $H_v(y,r)=\int_{B(y,r)\cap D}v^2$, $N_v(y,r)=\log(H_v(y,2r)/H_v(y,r))$ and $M_v(y,r)=\sup_{B(y,r)\cap D}|v|$, for $y\in\overline D$ and $B(y,2r)\subset U$; we say that these quantities are \emph{computed in $D$}, and $D$ will be clear from the context. If $\Phi(y)=q+\lambda Qy$ with $\lambda>0$ and $Q$ orthogonal, then $N_{v\circ\Phi}(\Phi^{-1}(y),r/\lambda)=N_v(y,r)$, the left side computed in $\Phi^{-1}(D)$.
+
+\begin{lemma}\label{lem:cont}
+Let $D$ be a domain and $v\in C(\overline D)$ harmonic in $D$, $v\not\equiv0$. Then $0<H_v(y,r)<\infty$ for $y\in\overline D$ and $r>0$, and $(y,r)\mapsto N_v(y,r)$ is a nonnegative continuous function on $\overline D\times(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+$v$ is bounded on the compact set $\overline D\cap\overline{B(y,2r)}$, so $H_v(y,r)\le H_v(y,2r)<\infty$. The set $B(y,r)\cap D$ is open and nonempty, and $v$ is real analytic and not identically zero in the domain $D$, so $H_v(y,r)>0$. If $(y_n,r_n)\to(y,r)$, then $|H_v(y_n,r_n)-H_v(y,r)|\le\sup_{\overline D\cap B(y,r+1)}v^2\cdot|B(y_n,r_n)\triangle B(y,r)|\to0$. Finally $N_v\ge0$ since $H_v(y,\cdot)$ is nondecreasing.
+\end{proof}
+
+\begin{lemma}[localization]\label{lem:local}
+Let (H) hold and $K=\partial\Omega\cap\overline{B(x,R/4)}$. Suppose that every $p\in K$ has $\delta_p>0$ and $r_p>0$ with $\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap B(p,\delta_p),\ 0<r<r_p\}<\infty$. Then $S(h)<\infty$.
+\end{lemma}
+
+\begin{proof}
+$K$ is compact; choose $p_1,\dots,p_n$ with $K\subset\bigcup_iB(p_i,\delta_{p_i})$ and let $r_*=\min\{r_{p_1},\dots,r_{p_n},R/16\}$. For $x_0\in\partial\Omega\cap\frac14B$ and $r<r_*$ use the local bounds; for $r_*\le r\le R/16$ use the bound of the continuous function $N_h$ on the compact set $K\times[r_*,R/16]$ (Lemma~\ref{lem:cont}).
+\end{proof}
+
+\begin{lemma}[change of centre]\label{lem:shift}
+Let $v$ be as in the convention above, $y_1,y_2\in\overline D$, $|y_1-y_2|\le s$ and $r\ge2s$, with all doubling indices below defined. Then
+\[
+N_v(y_1,r)\le N_v(y_2,r/2)+N_v(y_2,r)+N_v(y_2,2r).
+\]
+\end{lemma}
+
+\begin{proof}
+$B(y_2,r/2)\subset B(y_1,r)$ and $B(y_1,2r)\subset B(y_2,4r)$, so $N_v(y_1,r)\le\log(H_v(y_2,4r)/H_v(y_2,r/2))$, which is the right side.
+\end{proof}
+
+\begin{lemma}[subharmonic extension]\label{lem:subh}
+Let $D,U$ be open, $v$ continuous on $\overline D\cap U$, harmonic in $D\cap U$, with $v=0$ on $\partial D\cap U$. Then the function equal to $v^2$ on $D\cap U$ and to $0$ on $U\setminus D$ is continuous and subharmonic in $U$. Consequently, if $B(y,2s)\subset U$, then $M_v(y,s)^2\le H_v(y,2s)/|B(0,s)|$, computed in $D\cap U$ (cf.\ \cite[(2)]{LMNN}).
+\end{lemma}
+
+\begin{proof}
+Continuity is clear. The function is $v^2$ near points of $D\cap U$, and it is $0$ near points of $U\setminus\overline D$; at a point of $\partial D\cap U$ it vanishes and is nonnegative, so the sub-mean-value inequality holds on all small spheres. The last claim is the mean value inequality on $B(z,s)\subset B(y,2s)$, $z\in B(y,s)$.
+\end{proof}
+
+\begin{lemma}[Lipschitz graph cones]\label{lem:cones}
+Let $T=\{y_d>g(y')\}$ be a Lipschitz graph cone with $L=\Lip(g)$, and $\Sigma_T=T\cap S^{d-1}$.
+\begin{enumerate}
+\item[(a)] $T$ is open and connected, $tT=T$ for $t>0$, $0\in\partial T$, and $T\cap B(0,\rho)=\{t\omega:0<t<\rho,\ \omega\in\Sigma_T\}$ is connected for every $\rho>0$. The open set $\{\omega\in S^{d-1}:\omega_d<-L|\omega'|\}$ is nonempty and disjoint from $\overline{\Sigma_T}$.
+\item[(b)] $V_T$ is a linear subspace, $V_T\subset\partial T$, $V_T\ne\R^d$, and $v+t(T-v)=T$ for $v\in V_T$ and $t>0$.
+\item[(c)] If $q\in\partial T\setminus V_T$, $v$ is the orthogonal projection of $q$ onto $V_T$ and $s=|q-v|=\dist(q,V_T)$, then $(q-v)/s$ lies in the compact set $Z_T=\partial T\cap V_T^\perp\cap S^{d-1}$, and $Z_T\cap V_T=\varnothing$.
+\item[(d)] Every $p\in\partial T$ with $|p|=1$ satisfies $|p'|\ge(1+L^2)^{-1/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The map $(y',y_d)\mapsto(y',y_d-g(y'))$ is a homeomorphism of $\R^d$ onto itself taking $T$ to a half-space; homogeneity gives $tT=T$, and $g(0)=0$ gives $0\in\partial T$. Radial projection maps $T$ continuously onto $\Sigma_T$, so $\Sigma_T$ is connected and $T\cap B(0,\rho)\cong(0,\rho)\times\Sigma_T$ is connected. If $\omega_d<-L|\omega'|$, then $\omega_d<g(\omega')$, and $\{y_d<g(y')\}$ is open and disjoint from $\overline T$.
+(b) If $T+v=T$ then $T-v=T$ and $T+tv=t(T+v)=T$ for $t>0$, so $V_T$ is a linear subspace. Since $\partial T+v=\partial T$ and $0\in\partial T$, $V_T\subset\partial T$; $V_T=\R^d$ would force $T=\R^d$. Finally $v+t(T-v)=T+(1-t)v=T$.
+(c) $\partial T$ is invariant under translations by $V_T$ and dilations, so $(q-v)/s\in\partial T$; it is a unit vector orthogonal to $V_T$. $Z_T$ is closed and bounded and contained in $V_T^\perp\setminus\{0\}$.
+(d) $p_d=g(p')$ and $|g(p')|\le L|p'|$ give $1\le(1+L^2)|p'|^2$.
+\end{proof}
+
+For an open set $T$ with $0\in\overline T$ and $A\ge0$, let $\cG_A(T)$ be the set of $g\in C(\overline T\cap B(0,32))$ that are harmonic in $T\cap B(0,32)$, vanish on $\partial T\cap B(0,32)$, and satisfy $H_g(0,1)>0$ and $N_g(0,s)\le A$ for $s\in\{1,2,4,8,16\}$, all computed in $T\cap B(0,32)$.
+
+\begin{lemma}[compactness]\label{lem:compact}
+Let $T\subset\R^d$ be open with $0\in\overline T$ and $T\cap B(0,24)$ connected, and let $\cK\subset\overline T\times(0,\infty)$ be compact with $B(z,2r)\subset B(0,24)$ for all $(z,r)\in\cK$. Then for every $A\ge0$
+\[
+\Psi_{T,\cK}(A):=\sup\{N_g(z,r):g\in\cG_A(T),\ (z,r)\in\cK\}<\infty.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $H_g(0,1)>0$, $g$ does not vanish identically on the connected open set $T\cap B(0,24)$, hence on none of its nonempty open subsets, so $H_g(z,r)>0$ for $(z,r)\in\cK$. Normalize $H_g(0,1)=1$; then $H_g(0,32)\le e^{5A}$, and by Lemma~\ref{lem:subh} (with $U=B(0,32)$), $|g|\le c_A:=(e^{5A}/|B(0,8)|)^{1/2}$ on $T\cap B(0,24)$. Suppose $g_n\in\cG_A(T)$ and $(z_n,r_n)\in\cK$ satisfy $N_{g_n}(z_n,r_n)\to\infty$. Passing to a subsequence, $(z_n,r_n)\to(z,r)\in\cK$ and, by interior estimates and the Arzel\`a--Ascoli theorem, $g_n\to g_\infty$ locally uniformly in $T\cap B(0,24)$, where $g_\infty$ is harmonic and $|g_\infty|\le c_A$. By dominated convergence $H_{g_\infty}(0,1)=1$ and $H_{g_n}(z_n,\sigma r_n)\to H_{g_\infty}(z,\sigma r)$ for $\sigma\in\{1,2\}$, using $|B(z_n,\sigma r_n)\triangle B(z,\sigma r)|\to0$. As above, $H_{g_\infty}(z,r)>0$. Hence $N_{g_n}(z_n,r_n)\to N_{g_\infty}(z,r)<\infty$, a contradiction.
+\end{proof}
+
+\section{Monotonicity at the vertex of an exact cone}\label{sec:vertex}
+
+The following is classical; for Lipschitz graph cones it is \cite[Lemma~2.2]{KL}, whose proof is described there as standard and given in \cite[Appendix~B]{KL}. We include a short proof by separation of variables.
+
+\begin{proposition}\label{prop:vertex}
+Let $\Sigma\subset S^{d-1}$ be open with $S^{d-1}\setminus\overline\Sigma\ne\varnothing$, let $T=\{t\omega:t>0,\ \omega\in\Sigma\}$ and $0<R\le\infty$. Let $h\in C(\overline T\cap B(0,R))$ be harmonic in $T\cap B(0,R)$, $h\not\equiv0$, with $h=0$ on $\partial T\cap B(0,R)$. Then, computed in $T\cap B(0,R)$, $t\mapsto\log H_h(0,e^t)$ is convex on $(-\infty,\log R)$ and $N_h(0,\cdot)$ is nondecreasing on $(0,R/2)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: energy.} Fix $r<R$ and $\chi\in C_c^\infty(B(0,R))$ with $\chi=1$ on $B(0,r)$. For $\eps>0$ the function $v_\eps=\sgn(h)(|h|-\eps)_+$ is locally Lipschitz in $T\cap B(0,R)$, and $\chi^2v_\eps$ has compact support in $T\cap B(0,R)$, because $h$ is continuous on $\overline T\cap B(0,R)$ and vanishes on $\partial T\cap B(0,R)$. Testing the equation with $\chi^2v_\eps$ gives $\int\chi^2|\nabla v_\eps|^2\le4\int|\nabla\chi|^2h^2$. Letting $\eps\to0$ (Fatou) bounds $\int_{T\cap B(0,r)\cap\{h\ne0\}}|\nabla h|^2$. On a component of $T\cap B(0,R)$ (these are the sets $(0,R)\Sigma_i$, $\Sigma_i$ the components of $\Sigma$) where $h\not\equiv0$, the set $\{h=0\}$ is null by real analyticity; on a component where $h\equiv0$, $\nabla h=0$. Hence $\nabla h\in L^2(T\cap B(0,r))$ for every $r<R$. Consequently, for every $\chi\in C_c^\infty(B(0,R))$, $\chi v_\eps\to\chi h$ in $H^1$ as $\eps\to0$, so $\chi h\in H^1_0(T\cap B(0,R))$.
+
+\emph{Step 2: spectrum.} $H^1_0(\Sigma)$ embeds compactly in $L^2(\Sigma)$, so the Dirichlet Laplacian of $\Sigma$ has an orthonormal eigenbasis $\{\varphi_k\}$ with eigenvalues $0\le\lambda_1\le\lambda_2\le\cdots$. If $\lambda_1=0$, the zero extension of a minimizer would be constant on $S^{d-1}$ and vanish on the nonempty open set $S^{d-1}\setminus\overline\Sigma$; so $\lambda_1>0$.
+
+\emph{Step 3: separation of variables.} Let $a_k(s)=\int_\Sigma h(s\omega)\varphi_k(\omega)\,d\sigma(\omega)$, $0<s<R$. Its weak derivative is $\int_\Sigma\partial_sh(s\omega)\varphi_k(\omega)\,d\sigma$. Let $\psi\in C_c^\infty((0,r))$ and let $u_j\in C_c^\infty(T\cap B(0,R))$ converge to $\chi h$ in $H^1$. Since $u_j(s\cdot)\in C_c^\infty(\Sigma)$, $\int_\Sigma\nabla_\omega u_j(s\omega)\cdot\nabla_\omega\varphi_k\,d\sigma=\lambda_k\int_\Sigma u_j(s\omega)\varphi_k\,d\sigma$; multiplying by $\psi(s)s^{d-3}$, integrating and letting $j\to\infty$, and testing the equation with $\psi(|y|)\varphi_k(y/|y|)$, we get
+\[
+(s^{d-1}a_k')'=\lambda_ks^{d-3}a_k\quad\text{in }\mathcal D'((0,R)).
+\]
+Hence $a_k(s)=A_ks^{\alpha_k}+B_ks^{-(d-2)-\alpha_k}$ with $\alpha_k=-\frac{d-2}2+\sqrt{\frac{(d-2)^2}4+\lambda_k}>0$. Since $h$ is bounded near $0$, $a_k$ is bounded near $0$, and $B_k=0$.
+
+\emph{Step 4: convexity.} By Parseval and monotone convergence, $H_h(0,\rho)=\sum_kA_k^2\rho^{2\alpha_k+d}/(2\alpha_k+d)$ for $\rho<R$; this is positive since $h\not\equiv0$. A function $t\mapsto\log\sum_kc_ke^{\mu_kt}$ with $c_k\ge0$ is convex by H\"older's inequality, so $F(t)=\log H_h(0,e^t)$ is convex and $N_h(0,e^t)=F(t+\log2)-F(t)$ is nondecreasing for $t+\log2<\log R$.
+\end{proof}
+
+\begin{corollary}\label{cor:spine}
+Let $T$ be a Lipschitz graph cone, $v\in V_T$ and $\rho>0$, and let $h\in C(\overline T\cap B(v,\rho))$ be harmonic in $T\cap B(v,\rho)$, $h\not\equiv0$, with $h=0$ on $\partial T\cap B(v,\rho)$. Then $N_h(v,\cdot)$, computed in $T\cap B(v,\rho)$, is nondecreasing on $(0,\rho/2)$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:cones}(b), $T\cap B(v,\rho)=v+(T\cap B(0,\rho))$; apply Proposition~\ref{prop:vertex} to $h(v+\cdot)$ with $\Sigma=\Sigma_T$, which is admissible by Lemma~\ref{lem:cones}(a).
+\end{proof}
+
+\section{Almost monotonicity at one scale}\label{sec:onescale}
+
+\begin{lemma}[star-shapedness]\label{lem:star}
+Let $\tau\in(0,1)$, $r'>0$, let $g$ be a $\tau$-Lipschitz function on $B^{d-1}(0,r')$, extended continuously to the closed ball, and $U=\{y\in B(0,r'):y_d>g(y')\}$. Let $x_1\in U$ and $\sigma>0$ with $x_{1,d}-g(x_1')>2\tau\sigma$. Then $[x_1,x_2)\subset U$ for every $x_2\in\overline U\cap B(x_1,\sigma)$; in particular $U\cap B(x_1,\sigma)$ is star-shaped with respect to $x_1$.
+\end{lemma}
+
+\begin{proof}
+Let $x_3=(1-\theta)x_1+\theta x_2$ with $\theta\in[0,1)$. Then $|x_3|<r'$ by convexity of the ball, and since $x_{2,d}\ge g(x_2')$ and $|x_1'-x_2'|<\sigma$,
+\[
+x_{3,d}-g(x_3')\ge(1-\theta)(x_{1,d}-g(x_1'))+\theta(x_{2,d}-g(x_2'))-\tau\theta(1-\theta)\cdot2\sigma\ge(1-\theta)(x_{1,d}-g(x_1')-2\tau\sigma)>0,
+\]
+where we used $|g(x_3')-(1-\theta)g(x_1')-\theta g(x_2')|\le2\tau\theta(1-\theta)|x_1'-x_2'|$.
+\end{proof}
+
+The following lemma is \cite[Lemma~3]{LMNN}, proved in \cite{KN}.
+
+\begin{lemma}[Kukavica--Nystr\"om]\label{lem:KN}
+Let $U$ be a domain in $\R^d$ and $B_1$ a ball centred on $\partial U$ such that $\partial U\cap B_1$ is $C^3$ smooth. Let $x\in U$ be such that $U\cap B(x,\sigma)$ is star-shaped with respect to $x$ and $B(x,\sigma)\subset B_1$. If $v\in C(\overline U)$ is a nonzero harmonic function in $U$ with $v=0$ on $\partial U\cap B_1$, then, for $0<r_1<r_2<r_3<\sigma$,
+\[
+\log\frac{H_v(x,r_2)}{H_v(x,r_1)}\le\frac{\log(r_2/r_1)}{\log(r_3/r_2)}\log\frac{H_v(x,r_3)}{H_v(x,r_2)}.
+\]
+\end{lemma}
+
+\begin{proposition}[{\cite[Lemma~4]{LMNN} at one scale}]\label{prop:onescale}
+Let $D$ be a domain, $u\in C(\overline D)$ harmonic in $D$, $u\not\equiv0$, $p\in\partial D$ and $\rho>0$. Suppose that $u=0$ on $\partial D\cap B(p,17\rho)$ and $\tau:=\tau_D(p,\rho)<1/64$. Then
+\[
+N_u(p,\rho)\le\kappa(a(\tau))\,N_u(p,2\rho)\le(1+32\tau)\,N_u(p,2\rho),
+\]
+where $a(\tau)=8\tau/(1+2\tau)$ and $\kappa(a)=\log\frac{2+a}{1-a}\big/\log\frac{4-a}{2+a}$.
+\end{proposition}
+
+\begin{proof}
+We follow the proof of \cite[Lemma~4]{LMNN}. Take coordinates with $p=0$. Fix $\tau'\in(\tau,1/64)$, so that $D\cap B(0,17\rho)=\{y\in B(0,17\rho):y_d>f(y')\}$ with $f$ $\tau'$-Lipschitz on $B^{d-1}(0,17\rho)$ and $f(0)=0$. The function $a(\cdot)$ is increasing, and $a>a(\tau')$ is equivalent to $a>2\tau'(4-a)$. Fix $a\in(a(\tau'),1/8)$ and $\sigma$ with $(4-a)\rho<\sigma<\min\{4\rho,a\rho/(2\tau')\}$, and put $x_1=a\rho e_d$; then $\overline{B(x_1,\sigma)}\subset B(0,5\rho)$.
+
+\emph{Smoothing.} Let $\eps_n\downarrow0$ with $\eps_n<\rho$, let $\phi_\eps$ be a standard mollifier on $\R^{d-1}$, and $f_n=f*\phi_{\eps_n}+\tau'\eps_n$ on a neighbourhood of $\overline{B^{d-1}(0,16\rho)}$. Then $f_n$ is smooth and $\tau'$-Lipschitz, and $f\le f_n\le f+2\tau'\eps_n$. Let $U_n=\{y\in B(0,16\rho):y_d>f_n(y')\}\subset D\cap B(0,17\rho)$ and $\Gamma_n=\{(y',f_n(y'))\}\cap B(0,16\rho)$. Since $8\rho-f_n(0)>48\tau'\rho$, Lemma~\ref{lem:star} with centre $(0,8\rho)$ and radius $24\rho$ shows that $U_n$ is star-shaped with respect to $(0,8\rho)$, hence connected.
+
+\emph{Approximation.} For $y\in\Gamma_n$ the point $\hat y=(y',f(y'))$ lies in $\partial D\cap B(0,17\rho)$ and $|y-\hat y|\le2\tau'\eps_n$; by uniform continuity of $u$ on $\overline D\cap\overline{B(0,33\rho/2)}$, $\delta_n:=\sup_{\Gamma_n}|u|\to0$. The domain $U_n$ satisfies an exterior sphere condition at every boundary point (below the smooth graph, or outside the sphere $\partial B(0,16\rho)$), so the Dirichlet problem in $U_n$ is solvable for continuous data \cite[Theorem~2.14 and (2.34)]{GT}. Let $u_n\in C(\overline{U_n})$ be harmonic in $U_n$ with boundary values $\sgn(u)(|u|-\delta_n)_+$; these vanish on $\overline{\Gamma_n}$. By the maximum principle $|u-u_n|\le\delta_n$ and $|u_n|\le M_0:=\max_{\overline D\cap\overline{B(0,17\rho)}}|u|$ on $\overline{U_n}$. Hence, for $B(y,s)\subset B(0,16\rho)$ and with $\int_{B(y,s)\cap U_n}u_n^2$ in place of $H_{u_n}(y,s)$,
+\[
+\Bigl|\int_{B(y,s)\cap U_n}u_n^2-H_u(y,s)\Bigr|\le2M_0\delta_n|B(y,s)|+M_0^2\cdot2\tau'\eps_n|B^{d-1}(0,16\rho)|\to0.
+\]
+
+\emph{Application of Lemma~\ref{lem:KN}.} For large $n$, $x_{1,d}-f_n(0)\ge a\rho-2\tau'\eps_n>2\tau'\sigma$, so $x_1\in U_n$ and $U_n\cap B(x_1,\sigma)$ is star-shaped with respect to $x_1$ (Lemma~\ref{lem:star}). With $z_n=(0,f_n(0))$ and $B_1=B(z_n,8\rho)$ we have $B(x_1,\sigma)\subset B_1\subset B(0,16\rho)$, and $\partial U_n\cap B_1=\Gamma_n\cap B_1$ is smooth. Lemma~\ref{lem:KN} applies to $u_n$ with $r_1=(1-a)\rho<r_2=(2+a)\rho<r_3=(4-a)\rho<\sigma$. Letting $n\to\infty$, all limits being positive by Lemma~\ref{lem:cont},
+\[
+\log\frac{H_u(x_1,r_2)}{H_u(x_1,r_1)}\le\kappa(a)\log\frac{H_u(x_1,r_3)}{H_u(x_1,r_2)}.
+\]
+Since $B(x_1,r_1)\subset B(0,\rho)$, $B(0,2\rho)\subset B(x_1,r_2)$ and $B(x_1,r_3)\subset B(0,4\rho)$, the left side is at least $N_u(0,\rho)$ and the logarithm on the right is at most $N_u(0,2\rho)$. Thus $N_u(0,\rho)\le\kappa(a)N_u(0,2\rho)$. Let $a\downarrow a(\tau')$ and then $\tau'\downarrow\tau$; $\kappa$ is increasing and continuous on $[0,1/8]$.
+
+\emph{The constant.} For $0\le a\le4/33$, using $\log(1+t)\le t$ and $-\log(1-t)\le t/(1-t)$,
+\[
+\log\tfrac{2+a}{1-a}\le\log2+\bigl(\tfrac12+\tfrac{33}{29}\bigr)a=\log2+\tfrac{95}{58}a,\qquad\log\tfrac{4-a}{2+a}\ge\log2-\bigl(\tfrac{33}{128}+\tfrac12\bigr)a=\log2-\tfrac{97}{128}a\ge0.6012,
+\]
+so $\kappa(a)-1\le(\frac{95}{58}+\frac{97}{128})a/0.6012<3.99a$. Since $a(\tau)\le8\tau$ and $a(\tau)<a(1/64)=4/33$, we get $\kappa(a(\tau))\le1+31.92\tau$.
+\end{proof}
+
+\begin{remark}\label{rem:const}
+The constant $32$ is not optimized. Numerically, $\sup_{0<\tau<1/64}(\kappa(a(\tau))-1)/\tau\approx29.444$ (approached as $\tau\to1/64$), and $(\kappa(a(\tau))-1)/\tau\to18/\log2\approx25.97$ as $\tau\to0$. In \cite{LMNN} the auxiliary centre is $x_0+16\tau re_d$, which corresponds to $16\tau$ in place of $a(\tau)$ and gives the ratio $36/\log2\approx51.94$ as $\tau\to0$. These values, and the elementary inequalities above, are checked by the script \texttt{code/constants\_check.py} accompanying this paper; no proof depends on it.
+\end{remark}
+
+\begin{corollary}[iteration]\label{cor:iter}
+Let $D,u,p$ be as in Proposition~\ref{prop:onescale}, and let $\rho_0>0$ be such that $u=0$ on $\partial D\cap B(p,17\rho_0)$ and $\tau_D(p,\rho_0)<1/64$. If $0<r\le\rho_0/2$ and $k\ge1$ is the integer with $2^kr\in(\rho_0/2,\rho_0]$, then
+\[
+N_u(p,r)\le\exp\Bigl(47\int_r^{\rho_0}\tau_D(p,t)\,\frac{dt}t\Bigr)N_u(p,2^kr).
+\]
+\end{corollary}
+
+\begin{proof}
+Let $\tau_j=\tau_D(p,2^jr)$, $0\le j<k$. Proposition~\ref{prop:onescale} gives $N_u(p,r)\le\prod_{j<k}(1+32\tau_j)N_u(p,2^kr)$. Since $\tau_D(p,\cdot)$ is nondecreasing, $\tau_j\log2\le\int_{2^jr}^{2^{j+1}r}\tau_D(p,t)\,dt/t$, and $2^kr\le\rho_0$; finally $32/\log2<46.17<47$.
+\end{proof}
+
+\begin{lemma}[flatness from a modulus of continuity]\label{lem:flat}
+Let $\Omega$ be a domain, $t>0$, $a'\in\R^{d-1}$, $x_0=(a',f(a'))$, and suppose that $\Omega\cap B(x_0,25t)=\{y\in B(x_0,25t):y_d>f(y')\}$, where $f\in C^1(B^{d-1}(a',25t))$ satisfies $|\nabla f(y')-\nabla f(a')|\le\omega(|y'-a'|)$ there, with $\omega$ nondecreasing and $\omega(25t)\le1/4$. Then $\tau_\Omega(x_0,t)\le\frac43\omega(25t)$. In particular, under (H), if $\partial\Omega\cap B$ is the graph of a $C^1$ function whose gradient has modulus of continuity $\omega$, then $\tau_\Omega(x_0,t)\le\frac43\omega(25t)$ for all $x_0\in\partial\Omega\cap\frac14B$ and $0<t\le3R/100$ with $\omega(25t)\le1/4$.
+\end{lemma}
+
+\begin{proof}
+Let $\nu=(-\nabla f(a'),1)/\sqrt{1+|\nabla f(a')|^2}$ and let $Q$ be a rotation with $Qe_d=\nu$. Put $F(y)=y_d-f(y')$ and $\tilde F(\eta)=F(x_0+Q\eta)$ for $\eta=(\xi,\zeta)\in\R^{d-1}\times\R$. Then $\nabla\tilde F(\eta)=Q^{\mathsf T}\nabla F(x_0+Q\eta)$ and $\nabla F(x_0+Q\eta)=(-\nabla f(y'),1)$ with $y'=(x_0+Q\eta)'$. Since $\nabla F(x_0)=\sqrt{1+|\nabla f(a')|^2}\,\nu$ and $|\nabla F(y)-\nabla F(x_0)|\le\omega_1:=\omega(25t)$, we get $\partial_\zeta\tilde F\ge1-\omega_1\ge3/4$ and $|\nabla_\xi\tilde F|\le\omega_1$ wherever $x_0+Q\eta\in B(x_0,25t)$. Let $\varrho=17t$ and $Z=B^{d-1}(0,\varrho)\times(-\varrho,\varrho)$; then $x_0+QZ\subset B(x_0,25t)$ because $17\sqrt2<25$. For $|\xi|<\varrho$ the function $\zeta\mapsto\tilde F(\xi,\zeta)$ is strictly increasing on $(-\varrho,\varrho)$, and $|\tilde F(\xi,0)|\le\omega_1|\xi|<\frac34\varrho$, so it has a unique zero $\zeta=G(\xi)\in(-\varrho,\varrho)$; by the implicit function theorem $G\in C^1$, $G(0)=0$ and $|\nabla G|\le\omega_1/(3/4)$. Moreover $\{\eta\in Z:\tilde F(\eta)>0\}=\{\eta\in Z:\zeta>G(\xi)\}$, and since $B(0,\varrho)\subset Z$, we obtain $\Omega\cap B(x_0,17t)=x_0+Q\{\eta\in B(0,17t):\zeta>G(\xi)\}$. Hence $\partial\Omega\cap B(x_0,17t)\in Lip(\frac43\omega_1)$. Under (H), $B(x_0,25t)\subset B$ for $|x_0|<R/4$ and $t\le3R/100$.
+\end{proof}
+
+\begin{corollary}[uniformly Dini-flat boundaries]\label{cor:dini}
+Assume (H), in coordinates with $x=0$, and let $K=\partial\Omega\cap\overline{B(0,R/4)}$. Let $\rho_0\in(0,R/100]$ and let $\bar\tau\colon(0,\rho_0]\to[0,1/64)$ be a measurable function (for instance the nondecreasing $\tau^*(t):=\sup\{\tau_\Omega(x_0,t):x_0\in\partial\Omega\cap\frac14B\}$, whenever $\tau^*<1/64$ on $(0,\rho_0]$) such that $\tau_\Omega(x_0,t)\le\bar\tau(t)$ for all $x_0\in\partial\Omega\cap\frac14B$ and $0<t\le\rho_0$, and suppose that $I:=\int_0^{\rho_0}\bar\tau(t)\,dt/t<\infty$. Then
+\[
+S(h)\le e^{47I}A,\qquad A:=\sup\{N_h(x_0,t):x_0\in K,\ \rho_0/2\le t\le R/16\}<\infty.
+\]
+\end{corollary}
+
+\begin{proof}
+$A<\infty$ by Lemma~\ref{lem:cont}. Let $x_0\in\partial\Omega\cap\frac14B$. Then $B(x_0,17\rho_0)\subset B$, so $h=0$ on $\partial\Omega\cap B(x_0,17\rho_0)$, and $\tau_\Omega(x_0,\rho_0)\le\bar\tau(\rho_0)<1/64$; the function $\tau_\Omega(x_0,\cdot)$ is nondecreasing, hence measurable, and $\int_r^{\rho_0}\tau_\Omega(x_0,t)\,dt/t\le I$. For $r\le\rho_0/2$, Corollary~\ref{cor:iter} gives $N_h(x_0,r)\le e^{47I}N_h(x_0,2^kr)\le e^{47I}A$, since $2^kr\in(\rho_0/2,\rho_0]$; for $\rho_0/2<r<R/16$ the bound $N_h(x_0,r)\le A$ is immediate.
+\end{proof}
+
+By Lemma~\ref{lem:flat}, if $\partial\Omega\cap B$ is the graph of a $C^1$ function whose gradient has a Dini modulus of continuity $\omega$, the hypotheses of Corollary~\ref{cor:dini} hold with $\bar\tau(t)=\frac43\omega(25t)$ for small $\rho_0$, and $47\cdot\frac43<63$. Thus Corollary~\ref{cor:dini} contains the $C^{1,\mathrm{Dini}}$ case of \cite{AE,KN} recalled in the quotation, with the explicit factor $e^{47I}$; by Remark~\ref{rem:equiv} its hypothesis is not more general.
+
+\begin{corollary}[growth bounds]\label{cor:growth}
+Under the hypotheses of Corollary~\ref{cor:dini} except $I<\infty$, for $x_0\in\partial\Omega\cap\frac14B$ and $0<r\le\rho_0/2$,
+\[
+N_h(x_0,r)\le A\exp\Bigl(47\int_r^{\rho_0}\bar\tau(t)\,\frac{dt}t\Bigr).
+\]
+In particular, with $0<c<1/64$ and $0<\gamma<1$:
+\begin{enumerate}
+\item[(i)] if $\bar\tau\equiv\tau_0\in[0,1/64)$, then $N_h(x_0,r)\le A(\rho_0/r)^{47\tau_0}$;
+\item[(ii)] if $\bar\tau(t)=c/\log(e\rho_0/t)$, then $N_h(x_0,r)\le A(\log(e\rho_0/r))^{47c}$;
+\item[(iii)] if $\bar\tau(t)=c(\log(e\rho_0/t))^{-\gamma}$, then $N_h(x_0,r)\le A\exp\bigl(\frac{47c}{1-\gamma}(\log(e\rho_0/r))^{1-\gamma}\bigr)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The first bound is the proof of Corollary~\ref{cor:dini}. The integrals are $\tau_0\log(\rho_0/r)$, $c\log\log(e\rho_0/r)$ and $\frac c{1-\gamma}((\log(e\rho_0/r))^{1-\gamma}-1)$.
+\end{proof}
+
+Case (i) applies when $\partial\Omega\cap B\in Lip(\tau_0)$ with $\tau_0<1/64$ (by restriction, $\tau_\Omega(x_0,t)\le\tau_0$ for $x_0\in\partial\Omega\cap\frac14B$ and $t\le R/100$); it makes the exponent $a$ in the quotation explicit, $a=47\tau_0$.
+
+\begin{remark}[Dini flatness and $C^{1,\mathrm{Dini}}$]\label{rem:equiv}
+The hypothesis of Corollary~\ref{cor:dini} implies that $\partial\Omega$ is $C^{1,\mathrm{Dini}}$ near $x$. Indeed, with $\tau^*$ as in Corollary~\ref{cor:dini}, the hypothesis gives $\tau^*\le\bar\tau$, so $\int_0^{\rho_0}\tau^*(t)\,dt/t<\infty$, and $\tau^*(t)\to0$ as $t\to0$ since $\tau^*$ is nondecreasing. Let $\mu=(1+L^2)^{-1/2}$ and $r_L=R\mu/4$; graph points over $B^{d-1}(0,r_L)$ lie in $\frac14B$. At points of differentiability of $f$ let $\nu=(-\nabla f,1)/\sqrt{1+|\nabla f|^2}$. If $x_0,x_1\in\partial\Omega\cap\frac14B$ are such points with $|x_0-x_1|<17t$, and $\partial\Omega\cap B(x_0,17t)$ is the graph of a $\tau'$-Lipschitz function over a hyperplane $e^\perp$, then the tangent planes at $x_0$ and $x_1$ lie in the double cone of aperture $\arctan\tau'$ around $e^\perp$; since $\nu$ and $e$ both point into $\Omega$, $|\nu(x_i)-e|\le\tau'$, and therefore $|\nu(x_0)-\nu(x_1)|\le2\tau^*(t)$. The map $\nu\mapsto-\nu'/\nu_d$ is $2(1+L^2)$-Lipschitz on $\{\nu\in S^{d-1}:\nu_d\ge\mu\}$, and $|x_0-x_1|\le\mu^{-1}|y'-z'|$ for $x_0=(y',f(y'))$, $x_1=(z',f(z'))$. Hence, for almost all $y',z'\in B^{d-1}(0,r_L)$ with $|y'-z'|$ small, $|\nabla f(y')-\nabla f(z')|\le4(1+L^2)\tau^*(|y'-z'|/(16\mu))$, a Dini modulus; so $f\in C^1(B^{d-1}(0,r_L))$ with a Dini modulus of continuity of $\nabla f$. Conversely, Lemma~\ref{lem:flat} shows that $C^{1,\mathrm{Dini}}$ graphs satisfy the hypothesis. Thus Corollary~\ref{cor:dini} is a reformulation, with an explicit constant, of the $C^{1,\mathrm{Dini}}$ case.
+\end{remark}
+
+\section{Cones that are Dini-flat off the spine}\label{sec:cones}
+
+\begin{proposition}\label{prop:unit}
+Let $T$ be a Lipschitz graph cone that is Dini-flat off its spine. There is a function $\Phi_T\colon[0,\infty)\to[0,\infty)$ with the following property. Let $h\in C(\overline T\cap B(0,32))$ be harmonic in $T\cap B(0,32)$, $h\not\equiv0$, with $h=0$ on $\partial T\cap B(0,32)$, and suppose that $N_h(0,8)\le M$, computed in $T\cap B(0,32)$. Then $N_h(q,r)\le\Phi_T(M)$ for all $q\in\partial T\cap\overline{B(0,1)}$ and $0<r\le1/4$.
+\end{proposition}
+
+\begin{proof}
+All doubling indices are computed in $T\cap B(0,32)$. By Proposition~\ref{prop:vertex}, $N_h(0,t)\le M$ for $t\le8$. Let $v\in V_T\cap\overline{B(0,1)}$. By Corollary~\ref{cor:spine} (with $\rho=31$) and Lemma~\ref{lem:shift} (with $s=1$, $r=4$),
+\begin{equation}\label{eq:spinebound}
+N_h(v,t)\le N_h(v,4)\le N_h(0,2)+N_h(0,4)+N_h(0,8)\le3M\qquad(0<t\le4).
+\end{equation}
+\emph{Case A: $q\in V_T$.} Then $N_h(q,r)\le3M$ by \eqref{eq:spinebound}.
+
+\emph{Case B: $q\notin V_T$.} Let $v$ be the projection of $q$ onto $V_T$ and $s=|q-v|\in(0,1]$; then $|v|\le1$. Let $\lambda=s/4$ and $g(y)=h(v+\lambda y)$ for $y\in\overline T\cap B(0,32)$; this is defined since $v+\lambda(\overline T\cap B(0,32))=\overline T\cap B(v,8s)\subset\overline T\cap B(0,9)$ (Lemma~\ref{lem:cones}(b)). Then $g$ is harmonic in $T\cap B(0,32)$, vanishes on $\partial T\cap B(0,32)$, and $N_g(0,t)=N_h(v,\lambda t)\le3M$ for $t\le16$, so $g\in\cG_{3M}(T)$. Put $\hat q=(q-v)/\lambda\in4Z_T$ (Lemma~\ref{lem:cones}(c)); then $N_h(q,r)=N_g(\hat q,r/\lambda)$.
+
+\emph{(B1) $2s\le r\le1/4$.} Lemma~\ref{lem:shift} and \eqref{eq:spinebound} give $N_h(q,r)\le9M$.
+
+\emph{(B2a) $c_1s/4\le r<2s$.} Then $r/\lambda\in[c_1,8)$ and $(\hat q,r/\lambda)\in\cK:=4Z_T\times[c_1,8]$, a compact set with $B(z,2r')\subset B(0,20)$ for $(z,r')\in\cK$. Since $T\cap B(0,24)$ is connected (Lemma~\ref{lem:cones}(a)), Lemma~\ref{lem:compact} gives $N_h(q,r)\le\Psi_T(3M):=\Psi_{T,\cK}(3M)$.
+
+\emph{(B2b) $r<c_1s/4$.} Let $\rho_0=c_1s/2$ and $D=T\cap B(0,31)$, a domain. Since $B(q,17\rho_0)\subset B(0,2)$, for $t\le\rho_0\le c_1\dist(q,V_T)$ we have $\tau_D(q,t)=\tau_T(q,t)\le\bar\omega(t/s)$ by \eqref{eq:DF}; in particular $\tau_D(q,\rho_0)<1/64$, and $h=0$ on $\partial D\cap B(q,17\rho_0)$. By Corollary~\ref{cor:iter},
+\[
+N_h(q,r)\le\exp\Bigl(47\int_{r/s}^{c_1/2}\bar\omega(u)\,\frac{du}u\Bigr)N_h(q,2^kr)\le e^{47I_T}\Psi_T(3M),
+\]
+because $2^kr\in(c_1s/4,c_1s/2]$ falls under (B2a). Thus $\Phi_T(M)=\max\{9M,e^{47I_T}\Psi_T(3M)\}$ works.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+We verify the hypothesis of Lemma~\ref{lem:local}; here $K=\partial\Omega\cap\overline{B(0,R/4)}=\partial T\cap\overline{B(0,R/4)}$. Let $p\in K$.
+
+\emph{(i) $p\in V_T$.} Let $\lambda=R/64$ and $g(y)=h(p+\lambda y)$ for $y\in\overline T\cap B(0,32)$; since $T-p=T$, $p+\lambda(\overline T\cap B(0,32))=\overline\Omega\cap B(p,R/2)$, and $B(p,R/2)\subset B$. Proposition~\ref{prop:unit} with $M_p=N_g(0,8)=N_h(p,R/8)$ gives $N_h(x_0,r)\le\Phi_T(M_p)$ for $x_0\in\partial\Omega\cap\overline{B(p,\lambda)}$ and $r\le\lambda/4$. Take $\delta_p=\lambda$ and $r_p=\lambda/4$.
+
+\emph{(ii) $p\notin V_T$.} Let $s_p=\dist(p,V_T)\le R/4$ and $\rho_0=c_1s_p/4$. For $x_0\in\partial\Omega\cap B(p,s_p/2)$ we have $\dist(x_0,V_T)\ge s_p/2$ and $B(x_0,17\rho_0)\subset B(0,R/4+R/8+17R/512)\subset B$, so for $t\le\rho_0$ (which is at most $c_1\dist(x_0,V_T)/2$), $\tau_\Omega(x_0,t)=\tau_T(x_0,t)\le\bar\omega(2t/s_p)$ by \eqref{eq:DF}. Corollary~\ref{cor:iter} (with $D=\Omega$) gives, for $r\le\rho_0/2$,
+\[
+N_h(x_0,r)\le e^{47I_T}A_p,\qquad A_p:=\sup\{N_h(y,t):y\in\partial\Omega\cap\overline{B(0,3R/8)},\ \rho_0/2\le t\le\rho_0\}<\infty.
+\]
+Take $\delta_p=s_p/2$ and $r_p=\rho_0/2$. Lemma~\ref{lem:local} completes the proof.
+\end{proof}
+
+\begin{remark}[localization]\label{rem:local}
+The proof uses only the local bounds of Lemma~\ref{lem:local}. Hence, under (H), $S(h)<\infty$ whenever every $p\in\partial\Omega\cap\overline{B(x,R/4)}$ has a ball $B(p,\rho_p)\subset B$ in which $\Omega$ coincides with $p+T_p$ for a Lipschitz graph cone $T_p$ that is Dini-flat off its spine: Theorem~\ref{thm:A} in $B(p,\rho_p)$ gives the local bound with $\delta_p=\rho_p/4$, $r_p=\rho_p/16$. Points near which $\partial\Omega$ is a $C^{1,\mathrm{Dini}}$ graph or is contained in finitely many hyperplanes may be included, by Corollary~\ref{cor:dini} and Theorem~\ref{thm:poly} applied in small balls.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:B}]
+(a) Let $L=\Lip(g)$, $\mu=(1+L^2)^{-1/2}$ and $p\in Z_T$; by Lemma~\ref{lem:cones}(d), $|p'|\ge\mu$. On $\{|y'|\ge\mu/2\}$ the map $y'\mapsto y'/|y'|$ is $(4/\mu)$-Lipschitz, and $\nabla g$ is homogeneous of degree $0$. Hence, for $\rho\le\mu/50$ and $y'\in B^{d-1}(p',25\rho)\subset\{|y'|\ge\mu/2\}$, we have $|\nabla g(y')-\nabla g(p')|\le\omega_g(|y'-p'|)$ with $\omega_g(u)=\omega_0(4u/\mu)$, where $4|y'-p'|/\mu<100\rho/\mu\le2$. Since $\omega_0$ is nondecreasing and Dini, $\omega_0(u)\to0$ as $u\to0$; choose $u_0>0$ with $\frac43\omega_g(25u_0)<1/64$, and let $c_1=\min\{1/32,\mu/50,u_0\}$ and $\bar\omega(u)=\frac43\omega_g(25u)$ on $(0,c_1]$. Lemma~\ref{lem:flat} gives $\tau_T(p,\rho)\le\bar\omega(\rho)$ for $p\in Z_T$ and $\rho\le c_1$, and $\int_0^{c_1}\bar\omega(u)\,du/u=\frac43\int_0^{100c_1/\mu}\omega_0(u)\,du/u<\infty$ since $100c_1/\mu\le2$. By the remark after Definition~\ref{def:DF}, $T$ is Dini-flat off its spine.
+
+(b) $T=T_0\times\R^m=\{(y,z):y_d>g_0(y')\}$ is a Lipschitz graph cone with $V_T=V_{T_0}\times\R^m$ and $\dist((p,z),V_T)=\dist(p,V_{T_0})$. If $T_0\cap B(p,17\rho)=\Theta(\{\eta\in B(0,17\rho):\eta_d>F(\eta')\})$, then $T\cap B((p,z),17\rho)=\tilde\Theta(\{(\eta,\zeta)\in B(0,17\rho):\eta_d>F(\eta')\})$ with $\tilde\Theta(\eta,\zeta)=(\Theta(\eta),z+\zeta)$, and $(\eta',\zeta)\mapsto F(\eta')$ has the same Lipschitz constant as $F$. Hence $\tau_T((p,z),\rho)\le\tau_{T_0}(p,\rho)$, and \eqref{eq:DF} holds for $T$ with the same $c_1$ and $\bar\omega$.
+
+For $g(y')=a|y'|$ and $d\ge3$, $\nabla g(\theta)=a\theta$ on $S^{d-2}$, so (a) applies with $\omega_0(u)=|a|u$; for $d=2$, (a) applies with $\omega_0=0$ on $[0,2)$. For $a<0$, $\{y_d>a|y'|\}$ is the complement of the closed convex cone $\{y_d\le a|y'|\}$.
+\end{proof}
+
+\section{Polyhedral boundaries}\label{sec:poly}
+
+A \emph{polyhedral cone} is a pair $(T,\cA)$, where $T$ is a Lipschitz graph cone and $\cA$ is a finite nonempty set of linear hyperplanes with $\partial T\subset\bigcup\cA$. Let $V_\cA=\bigcap\cA$.
+
+\begin{lemma}\label{lem:polycone}
+Let $D\subset\R^d$ be open, $\zeta\in\partial D$, $\rho>0$, and suppose that, in some orthonormal coordinates, $D\cap B(\zeta,\rho)=\{y_d>g_0(y')\}\cap B(\zeta,\rho)$ for a Lipschitz function $g_0\colon\R^{d-1}\to\R$, and that $\partial D\cap B(\zeta,\rho)\subset\bigcup_{H\in\cA'}(\zeta+H)$ for a finite set $\cA'$ of linear hyperplanes. Then $D\cap B(\zeta,\rho)=(\zeta+C)\cap B(\zeta,\rho)$, where $(C,\cA')$ is a polyhedral cone.
+\end{lemma}
+
+\begin{proof}
+Let $\zeta=0$. The components $Q_j$ of $\R^d\setminus\bigcup\cA'$ are open convex cones, and each $Q_j\cap B(0,\rho)$ is connected and disjoint from $\partial D$, so it lies in $D$ or in $\R^d\setminus\overline D$. Let $J=\{j:Q_j\cap B(0,\rho)\subset D\}$ and $C=\operatorname{int}\overline{\bigcup_{j\in J}Q_j}$, an open cone. Since $\bigcup\cA'$ is closed with empty interior and $E:=D\cap B(0,\rho)$ is open, $\overline{\bigcup_JQ_j}\cap B(0,\rho)=\overline{E\setminus\bigcup\cA'}\cap B(0,\rho)=\overline E\cap B(0,\rho)$, and taking interiors gives $C\cap B(0,\rho)=E$, because the interior of the closed epigraph of a continuous function is the open epigraph. The chambers $Q_j$, $j\notin J$, are open and disjoint from $C$, so $\partial C\subset\bigcup\cA'$. Finally, $C$ is a Lipschitz graph cone. Indeed, let $L=\Lip(g_0)$; note that $g_0(0)=0$ since $0\in\partial D$. For $0<\lambda\le1$, $\lambda(C\cap B(0,\rho))=C\cap B(0,\lambda\rho)$, so the epigraphs of $g_0$ and $\lambda g_0(\cdot/\lambda)$ agree in $B(0,\lambda\rho)$, and hence $\lambda g_0(y'/\lambda)=g_0(y')$ for $|y'|<\lambda\rho/\sqrt{1+L^2}$. Thus $\hat g(y')=g_0(\eps y')/\eps$, for any $\eps>0$ with $\eps|y'|<\rho/\sqrt{1+L^2}$, is well defined, positively homogeneous of degree one and $L$-Lipschitz; the cones $C$ and $\{y_d>\hat g(y')\}$ agree near $0$, hence everywhere.
+\end{proof}
+
+Let $(T,\cA)$ be a polyhedral cone. Every chamber of $\R^d\setminus\bigcup\cA$ is invariant under translations by $V_\cA$, and $T=\operatorname{int}\overline{T\setminus\bigcup\cA}$ is the interior of the closure of a union of chambers; hence $V_\cA\subset V_T$. For $\zeta\in\partial T\setminus V_\cA$ let $\cA_\zeta=\{H\in\cA:\zeta\in H\}$; then $\cA_\zeta\ne\varnothing$, $|\cA_\zeta|<|\cA|$, and $\rho(\zeta):=\dist(\zeta,\bigcup(\cA\setminus\cA_\zeta))>0$. In $B(\zeta,\rho(\zeta))$ we have $\partial T\subset\bigcup_{H\in\cA_\zeta}(\zeta+H)$, so by Lemma~\ref{lem:polycone}, $T\cap B(\zeta,\rho(\zeta))=(\zeta+T_\zeta)\cap B(\zeta,\rho(\zeta))$ for a polyhedral cone $(T_\zeta,\cA_\zeta)$.
+
+\begin{proposition}\label{prop:poly}
+Let $(T,\cA)$ be a polyhedral cone. There is a nondecreasing function $\Phi_T\colon[0,\infty)\to[0,\infty)$ with the following property. Let $h\in C(\overline T\cap B(0,1))$ be harmonic in $T\cap B(0,1)$, $h\not\equiv0$, with $h=0$ on $\partial T\cap B(0,1)$, and let $M=N_h(0,1/4)$, computed in $T\cap B(0,1)$. Then $N_h(z,r)\le\Phi_T(M)$ for all $z\in\partial T\cap B(0,1/128)$ and $0<r<1/128$.
+\end{proposition}
+
+\begin{proof}
+Strong induction on $|\cA|$; all doubling indices of $h$ are computed in $T\cap B(0,1)$.
+
+\emph{Step 1.} By Proposition~\ref{prop:vertex}, $N_h(0,t)\le M$ for $t\le1/4$. For $v\in V_\cA\cap\overline{B(0,1/32)}$, Corollary~\ref{cor:spine} (with $\rho=31/32$) and Lemma~\ref{lem:shift} give $N_h(v,t)\le N_h(v,1/8)\le N_h(0,1/16)+N_h(0,1/8)+N_h(0,1/4)\le3M$ for $t\le1/8$.
+
+\emph{Step 2.} Let $z\in\partial T\cap B(0,1/128)\setminus V_\cA$, let $z_0$ be its projection onto $V_\cA$ and $\delta=|z-z_0|<1/128$.
+
+(2a) If $4\delta\le r<1/128$, Lemma~\ref{lem:shift} and Step~1 give $N_h(z,r)\le9M$.
+
+(2b) Let $r<4\delta$. Put $\tilde h(y)=h(z_0+\delta y)$ for $y\in\overline T\cap B(0,32)$; this is defined since $|z_0|+32\delta<1$, and $\tilde h\in\cG_{3M}(T)$ by Step~1. Let $\hat z=(z-z_0)/\delta$, which lies in the compact set $Z_\cA=\partial T\cap V_\cA^\perp\cap S^{d-1}$, disjoint from $V_\cA$; then $N_h(z,r)=N_{\tilde h}(\hat z,r/\delta)$ with $r/\delta<4$. Cover $Z_\cA$ by finitely many balls $B(\zeta_l,\rho_l/128)$, $\zeta_l\in Z_\cA$, $\rho_l=\min\{1,\rho(\zeta_l)\}$, $l=1,\dots,m$; let $s_0=\min_l\rho_l/128$, $\cK=(Z_\cA\times[s_0,4])\cup\{(\zeta_l,\rho_l/4):l\le m\}$, a compact set with $B(z',2r')\subset B(0,9)$ for $(z',r')\in\cK$, and $\Psi=\Psi_{T,\cK}$ (Lemma~\ref{lem:compact}). If $r/\delta\ge s_0$, then $N_h(z,r)\le\Psi(3M)$. If $r/\delta<s_0$, choose $l$ with $|\hat z-\zeta_l|<\rho_l/128$ and let $T_l=T_{\zeta_l}$ and $h_l(y)=\tilde h(\zeta_l+\rho_ly)$ for $y\in\overline{T_l}\cap B(0,1)$. Then $h_l$ satisfies the hypotheses of the proposition for the polyhedral cone $(T_l,\cA_{\zeta_l})$, with $N_{h_l}(0,1/4)=N_{\tilde h}(\zeta_l,\rho_l/4)\le\Psi(3M)$. The point $w=(\hat z-\zeta_l)/\rho_l$ lies in $\partial T_l\cap B(0,1/128)$, and $r/(\delta\rho_l)<s_0/\rho_l\le1/128$. By the induction hypothesis,
+\[
+N_h(z,r)=N_{h_l}\bigl(w,r/(\delta\rho_l)\bigr)\le\Phi_{T_l}(\Psi(3M)).
+\]
+Hence $\Phi_T(M)=\max\{9M,\Psi(3M),\max_l\Phi_{T_l}(\Psi(3M))\}$ works. If $|\cA|=1$, then $\partial T\subset V_\cA$ and Step~2 does not occur.
+\end{proof}
+
+\begin{theorem}\label{thm:poly}
+Let (H) hold and suppose that $\partial\Omega\cap B$ is contained in the union of finitely many affine hyperplanes. Then $S(h)<\infty$.
+\end{theorem}
+
+Theorem~\ref{thm:poly} is known in substance from the work of Cai and Zhuge: for a Lipschitz polytope with any Lipschitz constant, \cite[Lemma~4.1]{CZ} bounds the doubling index near a point with respect to which the polytope is locally star-shaped by a multiple of the doubling index at that point, at all scales below a fixed multiple of the maximal star-shape radius. We include our proof, which uses the scheme of Theorem~\ref{thm:A}, as an alternative.
+
+\begin{proof}
+Take coordinates with $x=0$ and extend $f$ to an $L$-Lipschitz function on $\R^{d-1}$. Let $P_1,\dots,P_n$ be the hyperplanes, $K=\partial\Omega\cap\overline{B(0,R/4)}$, and for $p\in K$ let $\rho(p)=\min\{R/2,\dist(p,\bigcup\{P_i:p\notin P_i\})\}>0$. Then $\partial\Omega\cap B(p,\rho(p))\subset\bigcup_{P_i\ni p}P_i$, and Lemma~\ref{lem:polycone} gives $\Omega\cap B(p,\rho(p))=(p+T_p)\cap B(p,\rho(p))$ for a polyhedral cone $(T_p,\cA_p)$. Proposition~\ref{prop:poly}, applied to $h(p+\rho(p)\,\cdot)$, gives $N_h(x_0,r)\le\Phi_{T_p}(N_h(p,\rho(p)/4))$ for $x_0\in\partial\Omega\cap B(p,\rho(p)/128)$ and $r<\rho(p)/128$. Lemma~\ref{lem:local} with $\delta_p=r_p=\rho(p)/128$ completes the proof.
+\end{proof}
+
+\section{The plane}\label{sec:plane}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Take coordinates with $x=0$ and extend $f$ to an $L$-Lipschitz function on $\R$. Identify $\R^2$ with $\C$, and let $G=\{y_2>f(y_1)\}$, so that $\Omega\cap B=G\cap B$, and $\Hp=\{\operatorname{Im}z>0\}$.
+
+\emph{The conformal map.} Let $F\colon\Hp\to G$ be a Riemann map. Since $\partial G\cup\{\infty\}$ is a Jordan curve on the Riemann sphere, Carath\'eodory's theorem \cite[Theorem~2.6]{Po} (after M\"obius changes of variables) extends $F$ to a homeomorphism $\overline\Hp\cup\{\infty\}\to\overline G\cup\{\infty\}$, which we normalize by $F(\infty)=\infty$. Let $c(z)=\bar z$ and $\mathcal R(y_1,y_2)=(y_1,2f(y_1)-y_2)$, a bi-Lipschitz involution exchanging $G$ and $\C\setminus\overline G$ and fixing $\partial G$ pointwise. At points of differentiability, $D\mathcal R=\begin{pmatrix}1&0\\2f'&-1\end{pmatrix}$, so $|\det D\mathcal R|=1$ and $\|D\mathcal R\|^2=(|f'|+\sqrt{1+f'^2})^2\le K_L:=(L+\sqrt{1+L^2})^2$. Let $\tilde F=F$ on $\overline\Hp$ and $\tilde F=\mathcal R\circ F\circ c$ on the lower half-plane. Then $\tilde F$ is a homeomorphism of $\C$, and $|D\tilde F|^2\le K_LJ_{\tilde F}$ almost everywhere.
+
+\emph{Quasiconformality.} The function $\tilde F$ is absolutely continuous on almost every horizontal line (these lie in one half-plane) and on every vertical segment (it is absolutely continuous on each side of $\R$ and continuous across). For a square $Q$, $\int_{Q\setminus\R}|D\tilde F|^2\le K_L\int_{Q\setminus\R}J_{\tilde F}=K_L|\tilde F(Q\setminus\R)|<\infty$, by conformality on $\Hp$ and since $\mathcal R$ preserves area. Hence $\tilde F\in W^{1,2}_{\rm loc}(\C)$ is $K_L$-quasiconformal, and therefore $\eta$-quasisymmetric for some $\eta$ depending only on $K_L$ \cite[Theorem~3.5.3]{AIM}. Its inverse $g=\tilde F^{-1}$ is $\eta_1$-quasisymmetric with $\eta_1(t)=1/\eta^{-1}(1/t)$: if $|w_1-w_0|\le t|w_2-w_0|$ but $|g(w_2)-g(w_0)|<\eta^{-1}(1/t)|g(w_1)-g(w_0)|$, then $|w_2-w_0|<t^{-1}|w_1-w_0|$, a contradiction.
+
+\emph{Reflection.} Let $u=h\circ F$ on $E_+=F^{-1}(G\cap B)$; it is continuous up to $E=g(\partial G\cap B)\subset\R$, where it vanishes. Since $g(B)$ is an open neighbourhood of $E$ with $g(B)\cap\Hp=E_+$, the set $W=E_+\cup E\cup c(E_+)$ is open, and $\tilde u=u$ on $E_+\cup E$, $\tilde u=-u\circ c$ on $c(E_+)$, is harmonic in $W$ by the Schwarz reflection principle; $\tilde u$ does not vanish identically near any point of $E$. Let $K_1=g(\partial\Omega\cap\overline{B(0,R/4)})$, a compact subset of $E$; choose $S>0$ such that the closed $2S$-neighbourhood of $K_1$ lies in $W$, and let $N_0=\max_{t\in K_1}N_{\tilde u}(t,S)$, computed in $W$; it is finite by continuity. By the interior monotonicity \cite[(4)]{LMNN}, $N_{\tilde u}(t,\sigma)\le N_0$ for $t\in K_1$ and $\sigma<S$. With Lemma~\ref{lem:subh} this gives, for $\sigma<S/2$, $M_{\tilde u}(t,2\sigma)^2\le H_{\tilde u}(t,4\sigma)/|B(0,2\sigma)|\le e^{2N_0}M_{\tilde u}(t,\sigma)^2$, that is,
+\begin{equation}\label{eq:supdoubling}
+M_{\tilde u}(t,2\sigma)\le e^{N_0}M_{\tilde u}(t,\sigma)\qquad(t\in K_1,\ \sigma<S/2).
+\end{equation}
+
+\emph{Transfer.} Let $y\in\partial\Omega\cap\frac14B$, $t_0=g(y)$, $a(\rho)=\min_{|w-y|=\rho}|g(w)-t_0|$ and $b(\rho)=\max_{|w-y|=\rho}|g(w)-t_0|$. Then $D(t_0,a(\rho))\subset g(B(y,\rho))\subset D(t_0,b(\rho))$, and quasisymmetry gives $b(4\rho)\le\eta_1(4)a(\rho)$. Let $j=\lceil\log_2(2\eta_1(4))\rceil$, and let $r_0\in(0,R/16]$ be such that $2^jb(2r)<S$ for all such $y$ and all $r<r_0$ (uniform continuity of $g$). For $r<r_0$, Lemma~\ref{lem:subh} in $B$ and the oddness of $\tilde u$ give
+\[
+N_h(y,r)\le\log\frac{|B(0,2r)|\,M_h(y,2r)^2}{|B(0,r/2)|\,M_h(y,r/2)^2}\le\log16+2\log\frac{M_{\tilde u}(t_0,b(2r))}{M_{\tilde u}(t_0,a(r/2))}\le\log16+2jN_0,
+\]
+where the last step uses $b(2r)\le\eta_1(4)a(r/2)\le2^ja(r/2)$ and \eqref{eq:supdoubling} $j$ times. For $r_0\le r<R/16$ use Lemma~\ref{lem:cont}. Hence $S(h)<\infty$.
+\end{proof}
+
+\section{Logarithmic-spiral cones}\label{sec:spiral}
+
+Let $T$, $g$, $\psi$, $\beta$ be as in Proposition~\ref{prop:D}, and $\Lambda_s(y)=s\,R_{\beta\log s}\,y$.
+
+\begin{lemma}\label{lem:spiral}
+\begin{enumerate}
+\item[(a)] $g$ is Lipschitz, $C^2$ on $\R^2\setminus\{0\}$, and $\Lambda_s(T)=T$ for $s>0$.
+\item[(b)] $T\cap B(0,\rho)$ is connected for every $\rho>0$.
+\item[(c)] There are $c_1\in(0,1/32]$ and $C>0$ with $Cc_1<1/64$ such that $\tau_T(p,\rho)\le C\rho/|p|$ for $p\in\partial T\setminus\{0\}$ and $0<\rho\le c_1|p|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) In polar coordinates $g=r\psi(\theta-\beta\log r)$ is $C^2$ off $0$, and its gradient is bounded since $\partial_rg=\psi-\beta\psi'$ and $r^{-1}\partial_\theta g=\psi'$; being continuous at $0$, $g$ is Lipschitz with some constant $L$. Since $g(sR_{\beta\log s}y')=sg(y')$, $\Lambda_s(T)=T$.
+
+(b) Let $y\in T\cap B(0,\rho)$, $s_0\in(0,1/(L+3))$ and $c'\in((L+1)s_0\rho,(1-2s_0)\rho)$. The curve $s\mapsto\Lambda_sy$, $s\in[s_0,1]$, stays in $T\cap B(0,\rho)$ and ends at $y_1$ with $|y_1|<s_0\rho$. The vertical segment from $y_1$ to $(y_1',c')$ and then the horizontal segment from $(y_1',c')$ to $(0,0,c')$ stay in $T\cap B(0,\rho)$, since $c'>L|y_1'|$ and $s_0\rho+c'<\rho$. So every point is joined to the segment $\{0\}\times((L+1)s_0\rho,(1-2s_0)\rho)\subset T\cap B(0,\rho)$.
+
+(c) Since $\Lambda_s$ is a similarity of ratio $s$ preserving $T$, it suffices to take $|p|=1$; then $|p'|\ge\mu=(1+L^2)^{-1/2}$ as in Lemma~\ref{lem:cones}(d). Let $C_2>0$ bound the Hessian of $g$ on $\{\mu/2\le|y'|\le2\}$, and $c_1<\min\{1/32,\mu/50,3/(6400C_2)\}$. For $\rho\le c_1$, the disc $B^2(p',25\rho)$ lies in this annulus, so $\nabla g$ has modulus $C_2u$ there, and Lemma~\ref{lem:flat} gives $\tau_T(p,\rho)\le\frac{100}3C_2\rho$. Take $C=\frac{100}3C_2$.
+\end{proof}
+
+\begin{proposition}\label{prop:spiralunit}
+Let $c_1,C$ be as in Lemma~\ref{lem:spiral} and $I=Cc_1$. There is a function $\Phi\colon[0,\infty)\to[0,\infty)$ with the following property. Let $h\in C(\overline T\cap B(0,32))$ be harmonic in $T\cap B(0,32)$, $h\not\equiv0$, with $h=0$ on $\partial T\cap B(0,32)$ and $N_h(0,t)\le M$ for $0<t\le8$. Then $N_h(q,r)\le\Phi(M)$ for $q\in\partial T\cap\overline{B(0,1)}$ and $0<r\le1/4$.
+\end{proposition}
+
+\begin{proof}
+For $q=0$ this is the hypothesis. Let $q\ne0$, $s=|q|\le1$. If $2s\le r$, Lemma~\ref{lem:shift} with centre $0$ gives $N_h(q,r)\le3M$. If $r<2s$, let $G=h\circ\Lambda_{s/4}$ on $\overline T\cap B(0,32)$; then $G\in\cG_M(T)$, and $\hat q=\Lambda_{s/4}^{-1}q\in\partial T\cap\partial B(0,4)$ satisfies $N_h(q,r)=N_G(\hat q,4r/s)$. If $c_1s/4\le r<2s$, Lemma~\ref{lem:compact} with $\cK=(\partial T\cap\partial B(0,4))\times[c_1,8]$ (and Lemma~\ref{lem:spiral}(b)) gives $N_h(q,r)\le\Psi(M)$, $\Psi=\Psi_{T,\cK}$. If $r<c_1s/4$, let $\rho_0=c_1s/2$ and $D=T\cap B(0,31)$; as in the proof of Proposition~\ref{prop:unit}, Corollary~\ref{cor:iter} and Lemma~\ref{lem:spiral}(c) give $N_h(q,r)\le\exp(47\int_r^{\rho_0}C\,dt/s)\Psi(M)\le e^{47I}\Psi(M)$. Thus $\Phi(M)=\max\{3M,e^{47I}\Psi(M)\}$ works.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:D}]
+If $S(h)<\infty$, then $N_h(0,r)\le S(h)$ for $r<R/16$. Conversely, if the upper limit of $N_h(0,r)$ as $r\to0$ is finite, then $M_0:=\sup_{0<t\le R/8}N_h(0,t)<\infty$ by Lemma~\ref{lem:cont}. We verify the hypothesis of Lemma~\ref{lem:local}. For $p=0$, let $\lambda=R/64$ and $G=h\circ\Lambda_\lambda$ on $\overline T\cap B(0,32)$, which is mapped by $\Lambda_\lambda$ onto $\overline\Omega\cap B(0,R/2)$. Then $N_G(0,t)=N_h(0,\lambda t)\le M_0$ for $t\le8$, and Proposition~\ref{prop:spiralunit} gives $N_h(x_0,r)\le\Phi(M_0)$ for $x_0\in\partial\Omega\cap\overline{B(0,\lambda)}$ and $r\le\lambda/4$. For $p\in K\setminus\{0\}$, let $s_p=|p|$ and $\rho_0=c_1s_p/4$; for $x_0\in\partial\Omega\cap B(p,s_p/2)$ and $t\le\rho_0$, Lemma~\ref{lem:spiral}(c) gives $\tau_\Omega(x_0,t)\le2Ct/s_p$, and, exactly as in part (ii) of the proof of Theorem~\ref{thm:A}, $N_h(x_0,r)\le e^{47I}A_p$ for $r\le\rho_0/2$. Lemma~\ref{lem:local} completes the proof.
+\end{proof}
+
+\section{The remaining problem}\label{sec:open}
+
+\begin{problem}\label{prob:Q}
+Let $d\ge3$. Is $S(h)<\infty$ under (H)? In particular, is this so when $\partial\Omega\cap B$ is the graph of a $C^1$ function, or when $L$ is small?
+\end{problem}
+
+The following statement, whose two extreme cases are known, isolates what our methods lack.
+
+\begin{problem}[conical almost monotonicity]\label{prob:ML1}
+Let $\mathcal T$ be a compact family of Lipschitz graph cones, for instance $\{y_d>g(y')\}$ with $g$ ranging over a compact set of positively homogeneous $L$-Lipschitz functions. Are there $C,\beta_0>0$ such that the following holds? If $T\in\mathcal T$, $\Theta$ is a homeomorphism of $\R^d$ with $\Theta(0)=0$ and $\Lip(\Theta-\mathrm{id})\le\beta\le\beta_0$, $D$ is a domain with $D\cap B(0,17\rho)=\Theta(T)\cap B(0,17\rho)$, and $u\in C(\overline D)$ is harmonic in $D$, $u\not\equiv0$, $u=0$ on $\partial D\cap B(0,17\rho)$, then $N_u(0,\rho)\le(1+C\beta)N_u(0,2\rho)$.
+\end{problem}
+
+For $\mathcal T$ consisting of a half-space this follows from Proposition~\ref{prop:onescale}, up to the value of $C$; for $\beta=0$ it is Proposition~\ref{prop:vertex}. A positive answer, iterated as in Corollary~\ref{cor:iter}, would bound $N_h(p,\cdot)$ at every boundary point $p$ at which $\Omega$ coincides, at the scales $2^{-k}$, with images of cones of $\mathcal T$ under maps $\Theta_k$ with $\sum_k\Lip(\Theta_k-\mathrm{id})<\infty$; turning such bounds into a bound for $S(h)$ would still require uniformity in $p$, as in Section~\ref{sec:cones}. Heuristically, neither proof extends: the proof of Proposition~\ref{prop:onescale} uses star-shapedness with respect to a point slightly inside the domain, which fails near the vertex of a nonconvex cone, and the proof of Proposition~\ref{prop:vertex} uses exact separation of variables. This is a heuristic, not a proof that the problem is hard.
+
+\begin{problem}[self-similar vertices]\label{prob:ML2}
+In the setting of Proposition~\ref{prop:D} with $\beta\ne0$, or more generally for a Lipschitz graph domain $T$ with $\Lambda(T)=T$ for one similarity $\Lambda$ of ratio less than one fixing $0$, is $N_h(0,r)$ bounded for $0<r<R/16$?
+\end{problem}
+
+Formally, in the variables $t=\log|y|$, the polar angle, and the rotated azimuth $\theta-\beta t$, the log-spiral cone of Proposition~\ref{prop:D} becomes a half-cylinder with a fixed cross-section, and $|y|^2\Delta$ becomes $(\partial_t-\beta\partial_\theta)^2+(\partial_t-\beta\partial_\theta)+\Delta_{S^2}$, an operator with coefficients independent of $t$ and with the mixed (gyroscopic) term $-2\beta\partial_t\partial_\theta$. Separation of variables then leads to a quadratic eigenvalue problem on the cross-section instead of the Dirichlet spectrum used in Proposition~\ref{prop:vertex}. We have not turned this formal computation into a proof.
+
+\begin{problem}[quantitative version]\label{prob:quant}
+Is there a function $\Phi_{d,L}$ such that, under (H),
+\[
+S(h)\le\Phi_{d,L}\Bigl(\sup\bigl\{N_h(x_0,r):x_0\in\partial\Omega\cap\tfrac14B,\ R/64\le r<R/16\bigr\}\Bigr)?
+\]
+We do not know the answer even for $d=2$.
+\end{problem}
+
+\emph{Constraints on a counterexample.} If $S(h)<\infty$, then $H_h(x_0,2^{-k}r_0)\ge e^{-kS(h)}H_h(x_0,r_0)$ for $x_0\in\partial\Omega\cap\frac14B$ and $r_0<R/16$; so a harmonic function vanishing on $\partial\Omega\cap B$ and to infinite order at a point $x_0\in\partial\Omega\cap\frac14B$, in the sense that $H_h(x_0,r)=O(r^m)$ as $r\to0$ for every $m$, would give a negative answer to (Q) (cf.\ the discussion of boundary uniqueness in \cite[\S2.1]{LMNN}). Conversely, if $S(h)=\infty$, then by Lemma~\ref{lem:local} there is a point $p\in\partial\Omega\cap\overline{B(x,R/4)}$ at which no local bound holds. By Theorem~\ref{thm:C}, $d\ge3$. The point $p$ has no neighbourhood in which $\partial\Omega$ is a $C^{1,\mathrm{Dini}}$ graph (Corollary~\ref{cor:dini}), is contained in finitely many hyperplanes (Theorem~\ref{thm:poly}), or coincides with $p+T_p$ for a Lipschitz graph cone $T_p$ that is Dini-flat off its spine (Theorem~\ref{thm:A}); nor a neighbourhood $B(p,\rho)$, $\rho\le R/2$, with $\Omega\cap B(p,\rho)$ convex, since then $\Omega\cap B(x_0,3\rho/4)$ is star-shaped with respect to each $x_0\in\partial\Omega\cap B(p,\rho/4)$ and $N_h(x_0,\cdot)$ is nondecreasing on $(0,3\rho/8)$ by \cite[Lemma~2.3]{CZ}. If $\Omega\cap B$ is a log-spiral cone as in Proposition~\ref{prop:D}, then $p$ is its vertex.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{LMNN}
+
+\bibitem[AE]{AE}
+V.~Adolfsson and L.~Escauriaza, \emph{$C^{1,\alpha}$ domains and unique continuation at the boundary}, Comm. Pure Appl. Math. \textbf{50} (1997), no.~10, 935--969, \href{https://doi.org/10.1002/(SICI)1097-0312(199710)50:10\%3C935::AID-CPA1\%3E3.0.CO;2-H}{doi:10.1002/\allowbreak(SICI)1097-0312\allowbreak(199710)50:10$<$935::\allowbreak AID-CPA1$>$3.0.CO;2-H}.
+
+\bibitem[AEK]{AEK}
+V.~Adolfsson, L.~Escauriaza and C.~Kenig, \emph{Convex domains and unique continuation at the boundary}, Rev. Mat. Iberoam. \textbf{11} (1995), no.~3, 513--525, \href{https://doi.org/10.4171/RMI/182}{doi:10.4171/RMI/182}.
+
+\bibitem[AIM]{AIM}
+K.~Astala, T.~Iwaniec and G.~Martin, \emph{Elliptic Partial Differential Equations and Quasiconformal Mappings in the Plane}, Princeton Math. Ser. \textbf{48}, Princeton Univ. Press, Princeton, NJ, 2009, \href{https://doi.org/10.1515/9781400830114}{doi:10.1515/9781400830114}.
+
+\bibitem[CZ]{CZ}
+Y.~Cai and J.~Zhuge, \emph{The sharp estimate of nodal sets for Dirichlet Laplace eigenfunctions in polytopes}, arXiv:2403.00279v1 (2024); numbers cited refer to this version.
+
+\bibitem[FF]{FF}
+V.~Felli and A.~Ferrero, \emph{Almgren-type monotonicity methods for the classification of behaviour at corners of solutions to semilinear elliptic equations}, Proc. Roy. Soc. Edinburgh Sect. A \textbf{143} (2013), no.~5, 957--1019, \href{https://doi.org/10.1017/S0308210511001314}{doi:10.1017/S0308210511001314}; arXiv:1107.4518v1.
+
+\bibitem[GT]{GT}
+D.~Gilbarg and N.~S.~Trudinger, \emph{Elliptic Partial Differential Equations of Second Order}, Classics in Mathematics, Springer, Berlin, 2001, \href{https://doi.org/10.1007/978-3-642-61798-0}{doi:10.1007/978-3-642-61798-0}.
+
+\bibitem[KL]{KL}
+D.~Kriventsov and Z.~Li, \emph{Asymptotic expansions for harmonic functions at conical boundary points}, Rev. Mat. Iberoam. \textbf{41} (2025), no.~3, 837--866, \href{https://doi.org/10.4171/RMI/1513}{doi:10.4171/RMI/1513}; arXiv:2307.10517v1; numbers cited refer to this version.
+
+\bibitem[KN]{KN}
+I.~Kukavica and K.~Nystr\"om, \emph{Unique continuation on the boundary for Dini domains}, Proc. Amer. Math. Soc. \textbf{126} (1998), no.~2, 441--446, \href{https://doi.org/10.1090/S0002-9939-98-04065-9}{doi:10.1090/S0002-9939-98-04065-9}.
+
+\bibitem[KZ]{KZ}
+C.~Kenig and Z.~Zhao, \emph{A note on the critical set of harmonic functions near the boundary}, Trans. Amer. Math. Soc. \textbf{378} (2025), no.~5, 3721--3754, \href{https://doi.org/10.1090/tran/9418}{doi:10.1090/tran/9418}; arXiv:2402.08881v1; numbers cited refer to this version.
+
+\bibitem[LMNN]{LMNN}
+A.~Logunov, E.~Malinnikova, N.~Nadirashvili and F.~Nazarov, \emph{The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions}, Geom. Funct. Anal. \textbf{31} (2021), no.~5, 1219--1244, \href{https://doi.org/10.1007/s00039-021-00581-5}{doi:10.1007/s00039-021-00581-5}; arXiv:2104.09012v1; numbers cited refer to this version.
+
+\bibitem[Po]{Po}
+Ch.~Pommerenke, \emph{Boundary Behaviour of Conformal Maps}, Grundlehren der mathematischen Wissenschaften, Springer, Berlin, 1992, \href{https://doi.org/10.1007/978-3-662-02770-7}{doi:10.1007/978-3-662-02770-7}.
+
+\bibitem[Vi]{Vi}
+S.~Vita, \emph{Boundary unique continuation in planar domains by conformal mapping}, Bull. Lond. Math. Soc. \textbf{58} (2026), no.~5, Paper No. e70356, \href{https://doi.org/10.1112/blms.70356}{doi:10.1112/blms.70356}; arXiv:2405.04388v4.
+
+\bibitem[ZZ]{ZZ}
+J.~Zhu and J.~Zhuge, \emph{Nodal sets of Dirichlet eigenfunctions in quasiconvex Lipschitz domains}, Adv. Math. \textbf{502} (2026), Paper No. 111150, \href{https://doi.org/10.1016/j.aim.2026.111150}{doi:10.1016/j.aim.2026.111150}; arXiv:2303.02046v1.
+
+\end{thebibliography}
+
+\end{document}

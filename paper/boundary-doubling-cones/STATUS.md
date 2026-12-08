@@ -1,0 +1,262 @@
+# Status — paper/boundary-doubling-cones
+
+- Target: boundary-doubling-lipschitz (P132-Q1; problem N099).
+  - The source is A. Logunov, E. Malinnikova, N. Nadirashvili and F. Nazarov, *The sharp upper bound for the area of the
+    nodal sets of Dirichlet Laplace eigenfunctions*, Geom. Funct. Anal. 31 (2021), no. 5, 1219–1244
+    (doi:10.1007/s00039-021-00581-5), arXiv:2104.09012v1. The passage is the remark right after Lemma 4, in §3.2 "The
+    doubling index on the boundary", p. 6 of arXiv v1 (TeX source `data/src/P132/DnodalArxiv.tex`, git-ignored,
+    l. 256–259, footnote on l. 256; PDF text `data/pdf/P132.txt`, l. 246–254).
+  - §1.1 quotes the passage verbatim, from "We remark that a stronger result holds when the boundary of the domain is
+    smooth." to "… which is sufficient for our purposes." (checked against both files). The original's citation "[10]" is
+    printed with the paper's label [KN] (the same work of Kukavica and Nyström), and the footnote after it (pointing to
+    [AEK] and [AE]) is described in the sentence after the quotation. Before the quotation, §1.1 paraphrases
+    [LMNN, Lemma 4] with its inequality (8) (TeX l. 249–254, p. 6).
+  - Every number cited from [LMNN] is a printed number of arXiv:2104.09012v1, and the bibliography entry says so: §2.1
+    (pp. 2–3, boundary uniqueness), Definition 1 and Remarks 1, 2 (p. 3), (2) (p. 4), §3.1 with (3) and (4) (p. 5),
+    Lemma 3 (Kukavica–Nyström, inequality (7), p. 5), Lemma 4 with (8), the remark after it and its proof (auxiliary
+    centre x₀ + 16τr e_d, p. 6). PDF page numbers equal printed page numbers.
+- Answer, with the scope of `targets/boundary-doubling-lipschitz/AUDIT.md` (coordinator's verdict, 2026-12-08 12:12 PT):
+  **N099 PARTIAL (modest).**
+  - Not answered: (Q) for general Lipschitz domains in d ≥ 3, also for C¹ boundaries and for small Lipschitz constant; no
+    counterexample. The paper says so in the abstract ("We do not answer this question; for general Lipschitz domains in
+    dimension d ≥ 3 it remains open, even for C¹ domains."), in §1.1 ("We do not answer it: …"), in §1.5 Scope ("We do
+    not answer (Q) for general Lipschitz domains in dimension d ≥ 3, nor for C¹ domains, nor for Lipschitz domains with
+    small constant; we have no counterexample.") and in §9 (Problem 1).
+  - Proved and new as far as we can tell, but elementary combinations of known tools: Theorem A (Lipschitz graph cones that
+    are Dini-flat off the spine; any d, any L) with Proposition 5.1; the examples of Corollary B (circular cones of every
+    aperture, their complements, their products with ℝ^m); Proposition D (log-spiral cones in ℝ³ reduce to the vertex;
+    hostile only, flagged item 1).
+  - Proved, folklore-level: Theorem C (d = 2, any L), by the standard conformal method ([KZ, §3 and Theorem 1.6], [Vi]).
+  - Proved and known, with credit: Proposition 3.1 and Corollary 3.2 (classical; [KL, Lemma 2.2 and Appendix B]);
+    Proposition 4.3 ([LMNN, Lemma 4] at one scale, explicit constant 32); Corollary 4.5 (iteration); Corollary 4.7
+    (equivalent to the C^{1,Dini} case of [AE, KN] by Remark 4.9; only the factor e^{47I} is new); Corollary 4.8 (only
+    the explicit constants are new); Theorem 6.3 (known in substance from [CZ, Lemma 4.1]; our proof is an alternative).
+  - All bounds for S(h) are qualitative (§1.5); the quantitative version is Problem 4, open even for d = 2.
+- Paper: `main.tex` / `main.pdf`, revision 0, **13 pp.**, titled "The boundary doubling index at conical points of
+  Lipschitz domains" (short title "Boundary doubling at conical points").
+  - `main.tex` md5 **306c8c68d86b2753c0f0ac86295a2d9d**, `main.pdf` md5 **876896eea68214efafd912d762515f38**.
+  - The author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (amsart), with no affiliation, address or
+    e-mail. Checked with pdfinfo: Author "Curated by Paata Ivanisvili", Title the paper title, Creator and Producer empty
+    (`\hypersetup{…, pdfcreator={}, pdfproducer={}}`). hyperref is loaded with `hidelinks` and `hypertexnames=false`.
+    The preamble follows `paper/reflectionless-products/main.tex` (amsart, one shared counter numbered within sections,
+    lettered environments `thmL`, `corL`, `propL`), with a `definition` environment, a `problem` environment with its own
+    counter, and its own notation macros.
+  - Built in /tmp with four pdflatex passes (each exit status 0): the final log has no warnings, no undefined references
+    and no over- or underfull boxes. Only `main.pdf` was copied back; no auxiliary file is in the repository. A second
+    four-pass build of the same `main.tex` in another /tmp directory gives a PDF identical to `main.pdf` after masking
+    /CreationDate, /ModDate and /ID.
+  - The only mention of software agents is the required unnumbered acknowledgment line before the bibliography, in the
+    required wording. A search of `main.tex`, the PDF text, `code/` and this file for company, lab and product names and
+    for e-mail addresses finds nothing else.
+  - Third-party sources (the arXiv sources of [CZ], [KL], [KZ], [Vi], a scan of [GT], the API records) were kept in /tmp
+    only. The LMNN source `data/src/P132/DnodalArxiv.tex` was read in place.
+  - Numbering: the main results are lettered (Theorem A, Corollary B, Theorem C, Proposition D; stated in §1.3, proved in
+    §§5, 5, 7 and 8). Everything else is numbered by section with one shared counter (equations included); Problems 1–4
+    are numbered separately.
+  - Structure:
+    - §1 (pp. 1–4): §1.1 the question (paraphrase of [LMNN, Lemma 4], verbatim quotation); §1.2 setting ([LMNN,
+      Definition 1], (H), S(h), (Q), the flatness τ_D(p,ρ), Lipschitz graph cones, spine V_T, Definition 1.1 with (1.2),
+      the link Z_T); §1.3 results (Theorem A, Corollary B, Theorem C, Proposition D, the paragraph "Known ingredients");
+      §1.4 method and earlier work (credits); §1.5 scope; §1.6 organization;
+    - §2 (pp. 4–5): conventions; Lemmas 2.1 (continuity), 2.2 (localization), 2.3 (change of centre), 2.4 (subharmonic
+      extension), 2.5 (Lipschitz graph cones, (a)–(d)); the class 𝒢_A(T); Lemma 2.6 (compactness);
+    - §3 (pp. 5–6): Proposition 3.1 (vertex monotonicity, Steps 1–4), Corollary 3.2 (spine points);
+    - §4 (pp. 6–8): Lemma 4.1 (star-shapedness), Lemma 4.2 ([LMNN, Lemma 3]), Proposition 4.3 (one scale, 1 + 32τ),
+      Remark 4.4 (constants), Corollary 4.5 (iteration, factor 47), Lemma 4.6 (flatness from a modulus), Corollary 4.7
+      (uniformly Dini-flat boundaries) and the C^{1,Dini} paragraph, Corollary 4.8 (growth bounds) and the paragraph on
+      case (i), Remark 4.9 (Dini flatness and C^{1,Dini});
+    - §5 (pp. 8–9): Proposition 5.1 with (5.2), proof of Theorem A, Remark 5.3 (localization), proof of Corollary B;
+    - §6 (pp. 9–10): polyhedral cones, Lemma 6.1, the local cones (T_ζ, 𝒜_ζ), Proposition 6.2, Theorem 6.3 with the
+      [CZ] credit paragraph, its proof;
+    - §7 (p. 11): proof of Theorem C, with the sup-doubling (7.1);
+    - §8 (pp. 11–12): Lemma 8.1, Proposition 8.2, proof of Proposition D;
+    - §9 (pp. 12–13): Problems 1–4, the formal gyroscopic paragraph, constraints on a counterexample; acknowledgment;
+      references (13 items).
+- Written from `targets/boundary-doubling-lipschitz/`: `AUDIT.md` (md5 5618fb828f789f7e0cfdf739d4cb7158), `NOTE.md`
+  (54fbb714afc20f2da55a06d2558eaf61), `constructor_A.md` (b2ed59bd3e00b20650e399dd6b5685fc), `audit_hostile.md`
+  (296fba6dbca8765269bba2bef463522f), `blind_reconstruction.md` (bcd761cdd924970365cf4b4f75f5c270). Numbering map
+  (constructor → paper):
+  - Lemmas 1.1–1.3 → Lemmas 2.1–2.3. Fact 1.4 (LMNN (2)) → Lemma 2.4. Fact 1.5 (LMNN (4)) → cited in §7 as [LMNN, (4)].
+  - Theorem E → Theorem A. Proposition E.1 → Proposition 5.1. Definition (DF) → Definition 1.1, (1.2). Examples E-ex →
+    Corollary B (proof in §5). Lemma G → Lemma 4.6.
+  - Theorem A (d = 2) → Theorem C (§7), with the proof of blind H1 (reflection across the graph) in place of the
+    constructor's quasidisk construction.
+  - Proposition E.2 → Proposition D, with Lemma 8.1 and Proposition 8.2.
+  - Theorem B → Proposition 3.1; Corollary B.1 → Corollary 3.2 (and Lemma 2.5(b)).
+  - Theorem D: Lemma D.1 → Proposition 4.3 (constant 32 in place of 84, centring of blind H4); Corollary D.2 →
+    Corollary 4.5 (47 in place of 122); Corollary D.3 → Corollary 4.7 (e^{47I} in place of e^{122I}); Corollary D.4 →
+    Corollary 4.8 (exponent 47τ₀ etc.). Hostile Proposition H → Remark 4.9.
+  - Theorem C → Theorem 6.3; Lemma C.1 → Lemma 6.1; Lemma C.2 → the paragraph after Lemma 6.1; Lemma C.3 and its
+    boundary Hölder citation [BH] → replaced by Lemma 2.6 (blind Lemma 0.4, interior convergence only); Proposition C.4 →
+    Proposition 6.2 (in the form of blind H3).
+  - Blind Lemma 0.1 → Lemma 2.4; blind Lemmas 0.2, 0.3 → Lemmas 2.1–2.3; blind Lemma 0.4 → Lemma 2.6; blind Lemma 0.5 →
+    the graph-cone part of Lemma 6.1; blind Lemma S → Lemma 4.1; blind H1 → §7; blind H3 → Lemma 6.1, Proposition 6.2,
+    Theorem 6.3.
+  - §7 of the constructor: ML1 → Problem 2; ML2 → Problem 3; evidence item 1 → first sentence of "Constraints on a
+    counterexample"; item 2 (formal part) → the gyroscopic paragraph of §9; item 4 → "Constraints on a counterexample".
+    Items 2 (Kondrat'ev-type expansion), 3 (adiabatic twisting) and 5 are not included.
+
+## Hostile-audit fixes and where they are applied
+- Theorem B wording (hostile §3): Proposition 3.1, Step 1 — "On a component of T ∩ B(0,R) (these are the sets (0,R)Σ_i,
+  Σ_i the components of Σ) where h ≢ 0, the set {h = 0} is null by real analyticity; on a component where h ≡ 0, ∇h = 0."
+- Measurability of τ̄ in D.3/D.4 (hostile §5.3): Corollary 4.7, statement ("a measurable function (for instance the
+  nondecreasing τ*(t) := sup{…}, whenever τ* < 1/64 on (0,ρ₀]) such that …") and proof ("the function τ_Ω(x₀,·) is
+  nondecreasing, hence measurable"); Corollary 4.8 inherits it ("Under the hypotheses of Corollary 4.7 except I < ∞").
+- Lemma G (hostile §6): Lemma 4.6, statement and full proof as supplied by the auditor (with the "in particular" clause
+  under (H)); used in the paragraph after Corollary 4.7, in the proof of Corollary B and in Lemma 8.1(c).
+- Theorem E, δ_p and r_p (hostile §7.2): proof of Theorem A, case (i) "Take δ_p = λ and r_p = λ/4", case (ii) "Take
+  δ_p = s_p/2 and r_p = ρ₀/2".
+- Examples E-ex (hostile §7.3): proof of Corollary B, (a), (b) and the last paragraph (circular cones; ω₀(u) = |a|u for
+  d ≥ 3, ω₀ = 0 for d = 2; a < 0 is the complement of a closed convex cone).
+- Proposition E.2, rescaling at the vertex (hostile §7.4): proof of Proposition D ("For p = 0, let λ = R/64 and
+  G = h∘Λ_λ …", with M₀ := sup_{0<t≤R/8} N_h(0,t), finite by Lemma 2.1), and Proposition 8.2, which assumes
+  N_h(0,t) ≤ M for 0 < t ≤ 8 instead of using vertex monotonicity.
+- Novelty of the polyhedral case (hostile §8.3): the paragraph after Theorem 6.3, §1.3 ("Known ingredients") and §1.4
+  ([CZ, Lemma 4.1], [CZ, Lemma 2.3]); the polyhedral case is not claimed as new.
+- Cai–Zhuge's remark on piecewise smooth/convex domains (hostile §8.5): §1.4.
+- Credits (hostile §9): Theorem C as "not found stated", credited to the standard conformal method ([KZ, §3],
+  [KZ, Theorem 1.6], [Vi]) in §1.4; Theorem B, D.1–D.3 not new (§1.3, §1.4, first sentence of §3, title of
+  Proposition 4.3); D.3 "equivalent to C^{1,Dini}" (§1.3, paragraph after Corollary 4.7, Remark 4.9); [FF] and
+  [KL, Theorem 1.3] for single conical points (§1.4).
+- Proposition H (hostile §5.3): Remark 4.9, as a sketch (flagged item 3).
+- Labels required by `AUDIT.md`: the ML1 heuristic is labelled in §9 ("This is a heuristic, not a proof that the problem
+  is hard."), and the gyroscopic computation is labelled formal ("We have not turned this formal computation into a
+  proof.").
+- Not used: the hostile pointer to Tao (Studia Math. 2002) for the form of D.4, its remark that the complement of a convex
+  cone is not quasiconvex at the vertex, and the survey arXiv:2305.00612 (none checked; none cited).
+
+## Contents and status of the results
+Numbering is as in the compiled paper. "Verified" refers to `AUDIT.md` (hostile audit + blind reconstruction H1–H5 +
+coordinator's verdict). "Hostile only" means VALID (with fixes) in the hostile audit but not in the blind list.
+
+| Item | Statement | Source in target files | Status |
+|---|---|---|---|
+| §1.1 | verbatim quotation; paraphrase of [LMNN, Lemma 4], (8) | `data/src/P132/DnodalArxiv.tex` l. 249–259; `data/pdf/P132.txt` l. 239–254 | checked against the source |
+| §1.2, Def. 1.1 | (H), S(h), (Q); τ_D; Lipschitz graph cones, V_T, Z_T; Dini-flat off the spine, (1.2) | [LMNN, Definition 1, Remarks 1–2]; constructor §§1, 4, 6; hostile §7.1 | definitions; (DF) as in the constructor |
+| Lemmas 2.1–2.3 | continuity; localization; change of centre | constructor Lemmas 1.1–1.3; blind Lemmas 0.2, 0.3 | verified |
+| Lemma 2.4 | subharmonic extension; sup vs. L² | constructor Fact 1.4; blind Lemma 0.1 | known, elementary (proved) |
+| Lemma 2.5 | Lipschitz graph cones (a)–(d) | constructor §4, Cor. B.1; blind Lemma 0.5; hostile §§7.1, 7.3 | elementary; assembled by the writer |
+| Lemma 2.6 | compactness, Ψ_{T,𝒦}(A) < ∞ | blind Lemma 0.4 | verified (blind) for cones; stated for open T with T ∩ B(0,24) connected, same proof (item 4) |
+| Prop. 3.1, Cor. 3.2 | log-convexity of H_h(0,e^t); monotonicity at the vertex and at spine points | constructor Thm B, Cor. B.1; blind H2; hostile §3 | verified; known (classical; [KL, Lemma 2.2, Appendix B]) |
+| Lemma 4.1 | star-shapedness when x_{1,d} − g(x₁′) > 2τσ | blind Lemma S | verified (blind); elementary |
+| Lemma 4.2 | Kukavica–Nyström inequality | [LMNN, Lemma 3], (7); [KN] | known (cited) |
+| Prop. 4.3 | N_u(p,ρ) ≤ κ(a(τ))N_u(p,2ρ) ≤ (1+32τ)N_u(p,2ρ) for τ < 1/64 | constructor Lemma D.1; blind H4 | verified; known ([LMNN, Lemma 4] at one scale); constant 32 from blind H4 (item 7) |
+| Remark 4.4 | sup ≈ 29.444; limits 18/log 2 and 36/log 2 (LMNN's centre) | blind `code_blind/h4_constant.py`; `code/` | evidence only; the comparison with LMNN's centre is the writer's (item 4) |
+| Cor. 4.5 | iteration, factor exp(47∫τ_D dt/t) | constructor Cor. D.2; blind §4.4 | verified; form known |
+| Lemma 4.6 | τ_Ω(x₀,t) ≤ (4/3)ω(25t) | constructor Lemma G (sketch); hostile §6 | hostile proof; standard; not in the blind list (item 2) |
+| Cor. 4.7 + paragraph | uniformly Dini-flat ⇒ S(h) ≤ e^{47I}A; C^{1,Dini} graphs qualify, 47·4/3 < 63 | constructor D.3; blind §4.4; hostile §§5.3, 6 | verified; known (C^{1,Dini} case of [AE, KN]); only e^{47I} new |
+| Cor. 4.8 + paragraph | growth bounds (i)–(iii); a = 47τ₀ | constructor D.4; hostile §5.3 | verified; form known, explicit constants new |
+| Remark 4.9 | uniformly Dini-flat ⇔ C^{1,Dini} | hostile Proposition H | hostile only; sketch; not used in any proof (item 3) |
+| Prop. 5.1 | unit-scale bound, Φ_T(M) = max{9M, e^{47I_T}Ψ_T(3M)} | constructor E.1; blind H5; hostile §7.1 | verified; 3M form of (5.2) by the writer (item 4) |
+| Thm A | cones Dini-flat off the spine: S(h) < ∞ (any d, any L) | constructor Thm E; blind H5; hostile §7.2 | verified; new as far as we can tell, elementary |
+| Remark 5.3 | localization | — | writer's addition (item 4) |
+| Cor. B | (a) homogeneous g, C¹ off 0, Dini modulus of ∇g on S^{d−2}; (b) products; circular cones and complements | constructor E-ex; hostile §§6, 7.3 | verified (examples listed in the coordinator's verdict); proof via Lemma 4.6; (b) for every Dini-flat T₀ by the writer |
+| Lemma 6.1, Prop. 6.2, Thm 6.3 | local polyhedral cones; induction on the number of hyperplanes; S(h) < ∞ | constructor Lemmas C.1–C.3, Prop. C.4, Thm C; blind H3; hostile §§4, 8.3 | verified; known in substance ([CZ, Lemma 4.1]); alternative proof |
+| Thm C (§7) | d = 2, any L: S(h) < ∞ | constructor Thm A; blind H1 (followed); hostile §2 | verified; folklore-level; transfer details by the writer (item 4) |
+| Lemma 8.1, Prop. 8.2, Prop. D | log-spiral cones: S(h) < ∞ ⇔ lim sup_{r→0} N_h(0,r) < ∞ | constructor E.2; hostile §7.4 | hostile only (item 1) |
+| Problems 1–4 | (Q) in d ≥ 3; conical almost monotonicity (ML1); self-similar vertices (ML2); quantitative version | constructor §7; `AUDIT.md`; `NOTE.md` | open; Problem 4 formulated by the writer |
+| §9, last paragraphs | formal gyroscopic computation; constraints on a counterexample | constructor §7, items 1, 2, 4 | labelled formal; convex constraint via [CZ, Lemma 2.3] by the writer (item 4) |
+
+## Items flagged for the paper auditors
+1. **Proposition D (constructor E.2), with Lemma 8.1 and Proposition 8.2:**
+   **beyond the double-verified list; needs a check by the paper audits.**
+   It is VALID WITH FIXES in the hostile audit, was not part of the blind reconstruction, and is
+   listed as "hostile only" in the coordinator's verdict. The paper applies the hostile vertex fix and uses Lemma 4.6.
+   Written by the writer: the connectedness argument of Lemma 8.1(b) (spiral orbit, then a vertical and a horizontal
+   segment, following the check in hostile §7.4); the explicit constants of Lemma 8.1(c) (C = (100/3)C₂ and
+   c₁ < min{1/32, µ/50, 3/(6400C₂)}, so that Cc₁ < 1/64 and ω(25ρ) ≤ 1/4); the case split of Proposition 8.2, which
+   applies Lemma 2.6 to the non-conical domain T (item 4) and Corollary 4.5 with D = T ∩ B(0,31). To check: Lemma 8.1(a)–(c);
+   that Proposition 8.2 never uses invariance under dilations; the vertex step in the proof of Proposition D.
+2. **Lemma 4.6 (Lemma G)**: proof as supplied in hostile §6 (a quantitative implicit function theorem); not in the blind
+   list. Corollary B, the paragraph after Corollary 4.7 and §8 depend on it. `AUDIT.md` refers to "Lemma G as proved in
+   the audit".
+3. **Remark 4.9 (hostile Proposition H)** is a sketch: the step "the tangent planes at x₀ and x₁ lie in the double cone of
+   aperture arctan τ′ around e^⊥" is stated without the blow-up and Arzelà–Ascoli details of hostile §5.3, step 3. It is
+   used only for credit statements (§1.3, the paragraph after Corollary 4.7), not in any proof.
+4. **Writer's additions**, each proved in the paper or labelled:
+   - Remark 5.3 (localization).
+   - The convex constraint in §9: for ρ ≤ R/2, Ω ∩ B(x₀,3ρ/4) is star-shaped about x₀, and [CZ, Lemma 2.3] applies. CZ
+     define the doubling index with log₂; monotonicity is unaffected.
+   - Problem 4, and the remark in Problem 2 that a positive answer would still need uniformity in p.
+   - The numerics of Remark 4.4: the limit 18/log 2, and 36/log 2 for LMNN's centre 16τ.
+   - The details of the transfer in Theorem C: the inverse is η₁-quasisymmetric with η₁(t) = 1/η^{−1}(1/t), in place of
+     the blind's direct appeal to the quasiconformality of g; the radii b(2r) and a(r/2); j = ⌈log₂(2η₁(4))⌉; the
+     condition 2^j b(2r) < S.
+   - The 3M form of (5.2), via Lemma 2.3 at the spine point v with centre 0, and hence Φ_T(M) = max{9M, e^{47I_T}Ψ_T(3M)}.
+   - Lemma 2.6 for every open T with 0 ∈ T̄ and T ∩ B(0,24) connected. The blind proof uses only interior convergence;
+     §8 needs this form.
+   - Corollary B(b) for every Dini-flat T₀, and Corollary B(a) formulated with a Dini modulus of ∇g on S^{d−2}.
+   - Proposition 3.1 under the hypothesis S^{d−1} \ Σ̄ ≠ ∅; Step 2 deduces λ₁ > 0.
+   - Lemma 2.5, assembled from the constructor and the hostile audit.
+5. **Citations checked only partly:**
+   - [AIM, Theorem 3.5.3] (quasiconformal self-maps of ℂ are η-quasisymmetric, η depending only on K): the number was
+     checked only via citing papers; the book was not accessed.
+   - [GT, Theorem 2.14 and (2.34)] (solvability of the Dirichlet problem under an exterior sphere condition): checked in a
+     scan kept in /tmp only.
+   - [Po, Theorem 2.6] (Carathéodory's extension theorem): checked only via citing sources.
+   - [AEK]: its content (monotone Almgren frequency at boundary points of convex domains) was checked via the abstract and
+     [KL, §1] only.
+   - [KN]: cited without internal numbers; content as recalled in [LMNN, Lemma 3] and in the quotation.
+   - [CZ]: no journal version found. The hostile audit's "to appear in Math. Res. Lett." was not confirmed and is not in
+     the paper. Lemma 2.3, Lemma 4.1 and the remark in §1 were checked in the arXiv v1 source.
+   - [KL]: Theorem 1.3, Lemma 2.2, Appendix B and §1 were checked in the arXiv v1 source; the journal numbering was not
+     checked, and the bibliography says "numbers cited refer to this version". [KZ]: §3 and Theorem 1.6 were checked in
+     the arXiv v1 source; the entry says the same.
+   - [Po]: the Grundlehren volume number is omitted (Crossref gives none).
+6. **LMNN numbering in the target files** differs from the printed numbering of arXiv v1. `constructor_A.md` l. 263 and
+   `audit_hostile.md` l. 131 call the Kukavica–Nyström lemma "Lemma 2", and `constructor_A.md` l. 170 calls its inequality
+   "(6)"; `NOTE.md` l. 91 and `blind_reconstruction.md` l. 277 call the star-shapedness lemma "Lemma 3". In print, the
+   star-shapedness lemma is Lemma 1, the Kukavica–Nyström lemma is Lemma 3 with (7), and (6) is the three-ball inequality.
+   The paper uses the printed numbers.
+7. **Constants.** Proposition 4.3 uses the centring of blind H4 (x₁ = aρe_d with a ∈ (a(τ′), 1/8)), which gives 32. The
+   hostile audit checked the constructor's 84 (centre at height 17τρ) for the same method. The paper carries 32 through
+   to 47 > 32/log 2 and to 63 > 47·4/3. The constructor's 122 and e^{122I} do not appear.
+8. **Literature statements**: "new as far as we can tell" (Theorem A, Corollary B for nonconvex non-polyhedral cones,
+   Proposition D) and "we have not found it stated in this form" (Theorem C) rest on hostile §8 and `AUDIT.md`.
+
+## Credits (as printed in §§1.3, 1.4, 3, 4 and 6)
+Theorem A, Corollary B for nonconvex non-polyhedral cones and Proposition D: new as far as we can tell, elementary
+combinations of known tools. Theorem C: folklore-level, not found stated in this form; the method is standard
+([KZ, §3], which maps planar C^{1,Dini} domains onto the half-plane and reflects, see [KZ, Theorem 1.6]; [Vi]).
+Proposition 3.1: classical (separation of variables); [KL, Lemma 2.2] for Lipschitz graph cones, proof in
+[KL, Appendix B]. Proposition 4.3: [LMNN, Lemma 4] at one scale; its proof applies [KN] in the form [LMNN, Lemma 3]
+after smoothing. Corollary 4.7: the C^{1,Dini} case of [AE, KN]; only e^{47I} is new. Corollary 4.8: only the explicit
+constants are new. Theorem 6.3: known in substance from [CZ, Lemma 4.1] (via [CZ, Lemma 2.3]); our proof is an
+alternative. Context: [AEK] for convex domains (see also [KL, §1]); [ZZ] for quasiconvex Lipschitz domains; the remark of
+[CZ, §1] on piecewise smooth/convex domains; [KL, Theorem 1.3] and [FF] at single conical points.
+
+## References
+Thirteen items. Each DOI was checked against its Crossref record (2026-12-08), and each arXiv identifier against the
+arXiv API, which lists the cited version as the latest one in every case.
+- [AE] Comm. Pure Appl. Math. 50 (1997), no. 10, 935–969, doi:10.1002/(SICI)1097-0312(199710)50:10<935::AID-CPA1>3.0.CO;2-H
+  (cited without numbers).
+- [AEK] Rev. Mat. Iberoam. 11 (1995), no. 3, 513–525, doi:10.4171/RMI/182.
+- [AIM] Princeton Math. Ser. 48, Princeton Univ. Press, 2009, doi:10.1515/9781400830114 (Crossref record dated
+  2008-12-31; the imprint year 2009 is used).
+- [CZ] arXiv:2403.00279v1 (2024); cited numbers refer to this version.
+- [FF] Proc. Roy. Soc. Edinburgh Sect. A 143 (2013), no. 5, 957–1019, doi:10.1017/S0308210511001314; arXiv:1107.4518v1.
+- [GT] Classics in Mathematics, Springer, 2001, doi:10.1007/978-3-642-61798-0.
+- [KL] Rev. Mat. Iberoam. 41 (2025), no. 3, 837–866, doi:10.4171/RMI/1513 (Crossref's print date is 2024-12-17;
+  volume 41 is the 2025 volume); arXiv:2307.10517v1, cited numbers refer to this version.
+- [KN] Proc. Amer. Math. Soc. 126 (1998), no. 2, 441–446, doi:10.1090/S0002-9939-98-04065-9.
+- [KZ] Trans. Amer. Math. Soc. 378 (2025), no. 5, 3721–3754, doi:10.1090/tran/9418; arXiv:2402.08881v1, cited numbers
+  refer to this version.
+- [LMNN] Geom. Funct. Anal. 31 (2021), no. 5, 1219–1244, doi:10.1007/s00039-021-00581-5; arXiv:2104.09012v1, cited
+  numbers refer to this version.
+- [Po] Grundlehren der mathematischen Wissenschaften, Springer, 1992, doi:10.1007/978-3-662-02770-7.
+- [Vi] Bull. Lond. Math. Soc. 58 (2026), no. 5, Paper No. e70356, doi:10.1112/blms.70356; arXiv:2405.04388v4 (the arXiv
+  record carries this journal reference and DOI).
+- [ZZ] Adv. Math. 502 (2026), Paper No. 111150, doi:10.1016/j.aim.2026.111150; arXiv:2303.02046v1.
+
+## Reproducibility (`code/`)
+- `constants_check.py` (md5 35e6280ae780de647a356df71af5eafc; Python 3.12, standard library only, single core at
+  `nice -n 10`, under one second) → `constants_check_output.txt` (md5 7f9aff7989f2554a7d965c3684b2569b); a rerun gives a
+  byte-identical output. Evidence only; no proof depends on it, as Remark 4.4 and the docstring say.
+- It checks: a(1/64) = 4/33; max of (κ(a(τ)) − 1)/τ on a grid of 199999 points in (0, 1/64) is 29.444040, with no
+  violation of κ(a(τ)) ≤ 1 + 32τ; the limits 18/log 2 = 25.968511 and 36/log 2 = 51.937021 (LMNN's centre); the elementary
+  bounds 95/58, 97/128, 0.6012911 and 3.98494 (×8 = 31.8795) of the proof of Proposition 4.3; the choice of σ there;
+  32/log 2 = 46.16624 < 47, 47·4/3 = 62.67 < 63, 17√2 = 24.04 < 25; the closed forms of the integrals in Corollary 4.8;
+  ‖DR‖² = (|f′| + √(1+f′²))² (relative error 8.2e−14) and K_L for L = 0.5, 1, 10; the ball inclusions of Sections 5 and 8.
+
+## Status
+Status: awaiting two independent paper audits.
