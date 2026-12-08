@@ -274,7 +274,7 @@ Best approximations exist because $\Pi_k$ is finite-dimensional. The functional 
 There are constants $J$ and, for each integer $s\ge1$, $J_s$, such that for all $k\ge1$: $E_k(g)\le J\,\omega(g,1/k)$ for $g\in C[0,1]$; $E_k(g)\le Jk^{-1}\omega(g',1/k)$ for $g\in C^1[0,1]$; and $E_k(g)\le J_sk^{-s}\|g^{(s)}\|$ for $g\in C^s[0,1]$ and $k\ge s$. Here $\omega(g,t)=\sup\{|g(x)-g(y)|:|x-y|\le t\}$.
 \end{lemma}
 
-This is \cite[Chapter~7]{DL}, stated there on $[-1,1]$; an affine change of variable gives $[0,1]$.
+This is Jackson's theorem for algebraic polynomials \cite[Chapters~7 and~8]{DL}, stated there on $[-1,1]$; an affine change of variable gives $[0,1]$.
 
 \begin{lemma}[weighted Bernstein inequality]\label{lem:wB}
 Let $\Gamma_1:=1$, $\Gamma_{s+1}:=\sqrt8\,(8/3)^{s/2}\,\Gamma_s$ and $\Gamma'_s:=\max\{\Gamma_s,2^s\}$ for integers $s\ge1$. For $d\ge1$, $Q\in\Pi_d$ and $s\ge1$,
@@ -720,7 +720,7 @@ with $\tilde P(t):=P(\frac12+Dt)-\frac12\in\Pi_q$. For $\ell\ge2$ we have $\Delt
 Let $\alpha>0$ and let $q\ge1$ be an integer with $q+1>2\alpha$. A continuous function $f\colon[0,1]\to(0,1)$ satisfies \Ucond{} if and only if it satisfies \Lcond.
 \end{conjL}
 
-The conjecture is consistent with everything proved here. By Theorem~\ref{thm:A} and Proposition~\ref{prop:D}(a), functions satisfying \Bcond{} satisfy both conditions. By Theorem~\ref{thm:B} and Proposition~\ref{prop:D}(b), the functions $f_\eps$ with $\eps\le\eps_0$ satisfy both. By Propositions~\ref{prop:C} and~\ref{prop:D}(c), for $0<\alpha<1$ the cusp satisfies neither. For $\alpha\ge1$ with $2\alpha\notin2\N$ the conjecture predicts that the cusp fails \Ucond, although $E_k(f_0)=O(k^{-2\alpha})$ by Jackson's theorem \cite[Chapter~7]{DL}. In particular it predicts that, for no $\alpha>0$ with $2\alpha\notin2\N$, \Ucond{} is equivalent to $E_k(f)=O(k^{-2\alpha})$; for $0<\alpha<1$ this is Proposition~\ref{prop:C}.
+The conjecture is consistent with everything proved here. By Theorem~\ref{thm:A} and Proposition~\ref{prop:D}(a), functions satisfying \Bcond{} satisfy both conditions. By Theorem~\ref{thm:B} and Proposition~\ref{prop:D}(b), the functions $f_\eps$ with $\eps\le\eps_0$ satisfy both. By Propositions~\ref{prop:C} and~\ref{prop:D}(c), for $0<\alpha<1$ the cusp satisfies neither. For $\alpha\ge1$ with $2\alpha\notin2\N$ the conjecture predicts that the cusp fails \Ucond, although $E_k(f_0)=O(k^{-2\alpha})$ by Jackson's theorem \cite[Chapters~7 and~8]{DL}. In particular it predicts that, for no $\alpha>0$ with $2\alpha\notin2\N$, \Ucond{} is equivalent to $E_k(f)=O(k^{-2\alpha})$; for $0<\alpha<1$ this is Proposition~\ref{prop:C}.
 
 \begin{remark}[a caution]\label{rem:caution}
 The evidence for the ``if'' direction of Conjecture~\ref{conj:D} is limited. For a bump of width $w$ and height $\eps w^{2\alpha}$ at distance $\delta\gg w$ from $p$, Lemma~\ref{lem:B1} pays $\eps(w/\delta)^\alpha$ in the moment at $p$, whereas, by the proof of Proposition~\ref{prop:D}(b), \Lcond{} charges only $\eps(w/\delta)^{2\alpha}$. The loss comes from the decrease of the heights needed for consistency (Remark~\ref{rem:heights}). For bumps of widths $w_j$ and heights $\eps w_j^{2\alpha}$ at well separated centres $\xi_j$, the proof of Theorem~\ref{thm:B}(a) needs $\sup_p\sum_j\min\{1,(w_j/|p-\xi_j|)^\alpha\}<\infty$, whereas \Lcond{} needs only $\sup_p\sum_j\min\{1,(w_j/|p-\xi_j|)^{2\alpha}\}<\infty$. For configurations between these two conditions Conjecture~\ref{conj:D} is untested, and a logarithmic correction to \Lcond{} may be needed.

@@ -5,7 +5,7 @@ Version audited: `main.tex` md5 4e5ed65a249a6401f3552b3717a6ce6a (607 lines), `m
 Scratch: `paper/flotation-homothety/code_audit2/` (own code, written from scratch). No git write commands; no file other than this
 report and the scratch folder was written.
 
-Status: FINAL, 2026-12-08 17:55 UTC.
+Status: FINAL, 2026-12-08 17:33 UTC.
 
 **Verdict: PASS WITH FIXES.** Three fixes are required, all small and fully specified in §7: a stale file name in §6.4, one sentence
 in §1.2 that says more about [ANRSY] than is proved, and a missing "with m = 2" in §6.5. The mathematics is correct. I re-derived
@@ -280,8 +280,8 @@ Notation as in the paper: h = h_K, ρ = ρ_K, ℓ(θ, u) is the chord length at 
 
 STATUS.md itself is not part of the paper. After the coordinator's rename it is internally inconsistent:
 - line 231 cites `code/test_radon_output.txt`;
-- lines 359–361 still give the md5 and the reproduction for `test_radon.out`;
-- lines 365–366 say that `test_radon_output.txt` "matches the `*.out` rule".
+- lines 359–360 still give the md5 and the reproduction for `test_radon.out`;
+- lines 366–367 say that `test_radon_output.txt` "matches the `*.out` rule".
 
 This is for the coordinator to tidy. It does not affect the verdict.
 
