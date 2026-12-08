@@ -1,0 +1,26 @@
+(4) J_1(0) Fourier = 0.05235987646757351  real-space K = int_0^1 s R(s) ds = pi/60 = 0.05235987755982988
+    v=0.05: D1 Fourier=5.407729e-04  D1 real-space=5.407743e-04
+    v=0.2: D1 Fourier=2.108988e-03  D1 real-space=2.108989e-03
+    v=1.0: D1 Fourier=9.279925e-03  D1 real-space=9.279926e-03
+    v=3.0: D1 Fourier=2.117570e-02  D1 real-space=2.117570e-02
+(1) tilted Q(t,y): y-independence and decay (expect ~ t^{-1/2})
+    t=     100  Q_tilt=3.49991e-03  Q_tilt*sqrt(t)=0.03500  untilted(y=0)=3.49991e-03
+    t=    1000  Q_tilt=1.10907e-03  Q_tilt*sqrt(t)=0.03507  untilted(y=0)=1.10907e-03
+    t=   10000  Q_tilt=3.51037e-04  Q_tilt*sqrt(t)=0.03510  untilted(y=0)=3.51037e-04
+    t=  100000  Q_tilt=1.11094e-04  Q_tilt*sqrt(t)=0.03513  untilted(y=0)=1.11094e-04
+(2) untilted along rays y = v t: expect -> 4 D_1(v)
+    v=0.2 t=    100  Q=6.95645e-03   4D_1(v)=8.43596e-03
+    v=0.2 t=   1000  Q=8.27636e-03   4D_1(v)=8.43596e-03
+    v=0.2 t=  10000  Q=8.43493e-03   4D_1(v)=8.43596e-03
+    v=1.0 t=    100  Q=3.67997e-02   4D_1(v)=3.71197e-02
+    v=1.0 t=   1000  Q=3.71306e-02   4D_1(v)=3.71197e-02
+    v=1.0 t=  10000  Q=3.71357e-02   4D_1(v)=3.71197e-02
+(3) untilted at |y| = t^sigma: expect -> 0, approx 4 D_1(t^(sigma-1)) + Q_tilt
+    sigma=0.75 t=     100  Q=1.18418e-02  approx=1.65831e-02
+    sigma=0.75 t=    1000  Q=7.34171e-03  approx=8.63774e-03
+    sigma=0.75 t=   10000  Q=4.26682e-03  approx=4.64064e-03
+    sigma=0.75 t=  100000  Q=2.42969e-03  approx=2.54131e-03
+    sigma=0.9 t=     100  Q=2.42484e-02  approx=2.83063e-02
+    sigma=0.9 t=    1000  Q=2.00885e-02  approx=2.12277e-02
+    sigma=0.9 t=   10000  Q=1.62604e-02  approx=1.66017e-02
+    sigma=0.9 t=  100000  Q=1.30890e-02  approx=1.31943e-02

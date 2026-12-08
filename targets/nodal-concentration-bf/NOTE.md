@@ -1,3 +1,5 @@
+STATUS (2026-12-08 09:56 PT): VERIFIED (hostile + blind): lower tail of the nodal component count at the optimal speed R² for Bargmann–Fock and white-noise fields q∗W (β > 2); optimality; upper-tail obstruction. Upper tail open (Lemma U). N095 PARTIAL.
+
 # Target nodal-concentration-bf — exponential concentration of the nodal component count for non-eigenfunction fields (P100-Q3 / N095)
 
 Status: literature verdict PARTIALLY SOLVED (catalog/openness/C2_nodal.md, block "P100-Q3"). Locked note (note-writer = constructor A,

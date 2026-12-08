@@ -14,5 +14,19 @@ All three claims **VALID** with complete own proofs; no statement changed. L1 (T
 because the instability bound is uniform in r; only the sup norm of the remainder is needed; β > 2 is used once, in the Borell–TIS step bounding the number of
 boxes where the remainder is large). L2 (Proposition 5): VALID (Pitt's association + a Steiner-formula count; p₀ ≈ 0.204 numerically; "speed R² optimal"
 needs ε < ν). L3 (Proposition 6): VALID (components contained in the box; the hypothesis is needed for one ε only).
-Status: blind passed; hostile audit (bc-7fdc70af…) running.
+Status: blind passed.
+
+## Hostile audit (bc-7fdc70af…, `audit_hostile.md`), finished 2026-12-08 09:56 PT — recorded by the coordinator
+**Overall VALID WITH FIXES** (minor; none changes a statement). Lemma 2 (tube/stability) VALID (injectivity, hypotheses (a)/(b), containment); Lemma 4 VALID — no
+independence is used or needed: Borell–TIS for a single Gaussian supremum, using only summable covariance decay (β > 2); Lemma 1 needs a fix (the gradient bound
+applies a Sobolev fact to a function only C¹ under (W1); repaired by Morrey's W^{1,4} inequality); Theorem 1 VALID WITH FIXES (Lemma 1; one measurability line) —
+no hidden dependence between tiles, no mismatch with the NS constant (ν(F_r) never used); Proposition 5 VALID (Pitt's hypothesis holds; Cameron–Martin
+correct); Proposition 6 VALID WITH FIX; Theorem 2 correctly labelled conditional. Novelty: NEW AS FAR AS WE CAN TELL; credit Basu–Dembo–Feldheim–Zeitouni: the
+mechanism is their one-dimensional lower-tail argument transferred to the plane.
+
+## Coordinator's verdict (2026-12-08 09:56 PT)
+**VERIFIED (hostile audit + blind reconstruction): Theorem 1** (lower tail at speed R² for the planar nodal component count of F = q∗W with (W1)–(W3), incl.
+Bargmann–Fock; with the Lemma 1 repair), **Proposition 5** (speed R² optimal for Bargmann–Fock, ε < ν), **Proposition 6** (finite-range fields: an upper tail at
+speed R² forces an exponential one-box tail). Theorem 2 (upper tail) conditional on Lemma U. Credit Basu–Dembo–Feldheim–Zeitouni for the mechanism. **N095 PARTIAL**:
+the upper tail (Lemma U) and the tame non-eigenfunction ensembles on manifolds remain open.
 

@@ -2,10 +2,34 @@
 
 Auditor role: hostile auditor (2026-12-08). Version audited: `NOTE.md` (locked note, first pass) and `constructor_A.md`
 (first pass, 2026-12-08), as committed in `fc82b603`. Scratch code: `code_hostile/`.
-Status: IN PROGRESS (saved incrementally).
+Status: COMPLETE (2026-12-08).
 
-## 0. Summary of verdicts (filled in at the end)
-(pending)
+## 0. Summary of verdicts
+| item | verdict |
+|---|---|
+| (F1)–(F6), (F8) standard facts, hypotheses checked against sources | VALID |
+| (F7) Sobolev H²⊂C⁰ | VALID as stated; misapplied once (Lemma 1, gradient part) |
+| Lemma 1 (remainder uniformly small) | VALID WITH FIX: gradient part applies (F7) to ∂_iG_r, only C¹ under (W1); replace by Morrey W^{1,4}⊂C⁰ (§3) |
+| **Lemma 2 (deterministic tube/stability lemma)** | **VALID** (flow box, escape argument, A=A_Γ, injectivity via disjoint A_Γ, containment in the region; only sup|g|<μ needed) |
+| Lemma 3 (Hölder–Hoeffding over residue classes) | VALID |
+| **Lemma 4 (few tiles with large remainder)** | **VALID — uses no independence**: Borell–TIS for the single supremum (Σ_j sup_{Q_j}G_r²)^{1/2}, variance proxy bounded by a Schur row-sum, needs only summable decay of K_{G_r} (β>2), uniform in r |
+| Measurability of the box variables | VALID WITH FIX (one line: closed-square count = limit of open-square counts) |
+| Proposition 1 (mean of stable truncated count; order s→M→μ→r₀→r) | VALID (inherits the Lemma 1 fix); no use of ν(F_r) |
+| **Theorem 1 (lower tail ≤2e^{−c vol S(R)})** | **VALID WITH FIXES** (only the minor fixes above); no hidden inter-tile dependence, no NS-constant mismatch, all constants re-derived |
+| **Proposition 5 (P{N_S=0} ≥ p₀^{vol S(R)+√2R per S+2π}, BF)** | **VALID** (Pitt's hypothesis K>0 holds; p₀>0 via Cameron–Martin correct) |
+| Proposition 6 (finite range: speed-R² upper tail ⇒ exponential one-box tail) | VALID WITH FIX (locality set for the closed unit square; spell out the Theorem 1 step) |
+| Theorem 2 | correctly stated as CONDITIONAL on Lemma U everywhere (not audited further) |
+| NOTE wording | minor fixes (§9): kernel vs covariance decay in "improves", optimality only for BF, ν>0 automatic |
+
+**Overall verdict: VALID WITH FIXES** (all fixes minor and fully specified in §§3, 7, 9; none affects the statement of
+Theorem 1, its constants' structure, or Propositions 5–6). Per protocol, the [proved] tag for A4 additionally requires the
+independent blind reconstruction.
+
+**Novelty verdict: NEW AS FAR AS WE CAN TELL** for Theorem 1 (speed R² lower tail for BF and all (W1)–(W3) white-noise
+fields in the plane); no prior statement found (searches in §10). **Required attribution:** the probabilistic scheme is the
+planar transplant of the 1D lower-tail proof of Basu–Dembo–Feldheim–Zeitouni (finite-range moving-average approximation +
+Hoeffding over residue classes + exponential bound on the number of sites where the remainder is non-negligible); the new
+planar ingredients are the stability Lemma 2 and the Borell–TIS control of the sup-norm remainder. Props. 5–6 are elementary.
 
 ## 1. Sources re-checked by the auditor (not taken from the note)
 - NS 2016, arXiv v1 TeX `data/src/P100/main.tex`, lines 203–244: Theorem 1 exactly as quoted in (F3): hypotheses (ρ1) ∫|λ|⁴dρ<∞,
@@ -182,3 +206,59 @@ Checked every inequality:
 - Not audited in full (per instructions). A cursory pass found no inconsistency (the 4-fold overlap is absorbed by
   θ₁=θ₀/8: 2θ₁·4=θ₀; Lemma 4 for ∂_iG_r uses the BF derivative decay, as stated). The phrase "Combined with Theorem 1 this
   is P100-Q3(a) for BF" must keep the qualifier "conditional on Lemma U" wherever it is repeated.
+
+## 9. Note-level statements (NOTE.md) — wording fixes (minor)
+- NOTE §6 A4 / A §0: "Improves RV19/BMR20 (... polynomial for |x|^{−β} decay)" conflates **covariance** decay (RV19 Thm 1.4(2):
+  |κ|≲|x|^{−α}, α>4; BMR20: α>2d) with **kernel** decay (Theorem 1: |q|≲(1+|x|)^{−β}, β>2). The classes overlap but neither
+  contains the other (a field with fast-decaying κ need not have a C³ kernel q with power decay, e.g. if √(spectral density)
+  is not smooth). Suggested wording: "for BF: from e^{−γR} (all γ) to e^{−cR²}; more generally, speed R² for every
+  white-noise field with (W1)–(W2), a class overlapping those of RV19/BMR20".
+- NOTE §6 A4 "to the optimal speed": optimality is proved (Prop. 5) only for BF/positively correlated fields; say so.
+- NOTE §2 "ν>0 holds e.g. if q̂≠0 on an open set": under (W1)–(W3) this always holds (q∈L¹ ⇒ q̂ continuous, ≢0), so ν>0
+  automatically by NS App. C; can be stated as a fact.
+- (F3) "∫|λ|⁴|q̂|²=cΣ_{|α|=2}‖∂^αq‖₂²": equality holds for the sum over ordered pairs (i,j); otherwise "≍". Trivial.
+- Measurability pointer "NS 2016 §5.1.2": in the arXiv v1 TeX the relevant text is the "Checking measurability" paragraph of
+  the proof of Theorem 1 (lines 1771–1798); add the closed-square limit argument of §3 item M.
+
+## 10. Novelty (literature) check
+**Verdict: Theorem 1 is NEW AS FAR AS WE CAN TELL (as a statement), with one attribution that must be added.**
+- Nothing found giving a lower tail exp(−cR²) (speed = area) for the nodal component count of BF or of any non-eigenfunction
+  stationary field in dimension ≥2. Best published/preprint bounds: RV19 Thm 1.4 (e^{−c₀s} for BF), BMR20 Cor. 1.6
+  (exp(−γs^{dα/(d+α)}) ∀γ, i.e. speed s for BF), McAuley 2026 (O(R^{−N}) two-sided; its intro restates RV19/BMR20 as the
+  state of the art for lower concentration). BMW (Adv. Math. 2020, arXiv:1901.09000) only uses "nodal lower concentration"
+  = o(R^{−d}) and calls the general case plausible. Exponential concentration is known only for eigenfunction ensembles
+  (NS09, Rozenshein, Priya — the latter now AIHP 2026).
+- **Attribution (important for honest framing):** the probabilistic mechanism of Theorem 1 is the **planar transplant of the
+  1D lower-tail argument of Basu–Dembo–Feldheim–Zeitouni** (IMRN 2020, arXiv:1709.06760, proof of Thm 1.4 ⇒ Prop. 1.3):
+  there Y=W^{(m)}+Z^{(m)} with W^{(m)} an (m−1)-dependent moving average obtained by Fejér-truncating the Fourier coefficients
+  of √p_Y (the discrete analogue of q↦qχ_r), Hoeffding over residue classes mod m for the m-dependent part, and an
+  exponential bound on #{k: |Z_k|≥δ} (via E exp(θΣ|Z_k|) and the smallness of the remainder's spectral density) — exactly the
+  roles of Lemma 3, F_r, and Lemma 4/D here. In 1D the count of zeros reduces to lattice sign changes (a local functional);
+  the genuinely new planar ingredients are (i) the deterministic stability Lemma 2, which makes the non-local component count
+  locally comparable between F_r and F using only sup|G_r|, and (ii) the sup-norm control of the remainder on a
+  δ-fraction of tiles by Borell–TIS (bounded variance proxy, small mean). The note/constructor should cite BDFZ for the
+  mechanism, not only for the 1D result. The white-noise finite-range approximation itself is standard in planar Gaussian
+  percolation (Muirhead–Vanneuville 2020; Muirhead–Severo 2024; the 2025 PTRF giant-component paper arXiv:2406.09659, which
+  uses finite-range approximation + sprinkled decoupling for volume-order deviations of the giant's area — a different
+  functional). A referee may therefore view Theorem 1 as a natural consequence of known tools; it is nonetheless not written
+  anywhere we could find.
+- Prop. 5: elementary (positive association + Cameron–Martin); likely folklore, no novelty claim advised.
+  Prop. 6: elementary; RV19 (TeX line ~1007) already anticipated the Cramér obstruction.
+- **Search record (2026-12-08):**
+  (a) Local TeX: NS 2016 (`data/src/P100/main.tex`), RV19, BMR20, McAuley 2026 (`/tmp/nbf/…`), statements verified (§1).
+  (b) OpenAlex `filter=cites:W2770808707` (RV19; 34 citing works) and `cites:W2900881716` (BMR20; 23 citing works): all titles
+      inspected; none concerns lower concentration/large deviations of planar component counts (the 2025 "zero overcrowding and
+      undercrowding" paper is 1D; "Smooth Gaussian fields and percolation" (Probab. Surveys 2023) is a survey).
+  (c) arXiv API, math.PR abstracts: nodal∧concentration (7 hits: NS09, Rozenshein, RV19, Priya, McAuley 2026, two unrelated);
+      "number of components"∧deviation (1, random graphs); "nodal domains"∧deviation (0); excursion∧concentration∧components
+      (5: McAuley 2026, giant-component 2406.09659, BMR20, two unrelated); Bargmann∧concentration (0); "white noise"∧nodal
+      (3, unrelated); title "spectral universality"∧excursion (2606.15630, excursion-volume fluctuations, unrelated).
+  (d) Web searches: "lower concentration number of nodal components Bargmann-Fock exponential volume order exp(-cR^2)";
+      "large deviations number of nodal domains stationary Gaussian field 2025 2026"; "white noise finite range truncation
+      concentration number of connected components excursion sets lower tail volume order"; "exponential concentration nodal
+      components Bargmann-Fock OR Kostlan lower deviation 2024 2025 2026"; "Nazarov-Sodin constant exponential concentration open
+      problem non-eigenfunction ... 2026". Hits: RV19, BMM 2018/2022/2024, BMW 2020, McAuley 2026, cumulant papers
+      2501.10226/2501.07356, Priya (AIHP 2026), Aguirre–Nguyen–Wang 2402.08773 (real roots, 1D), giant component (PTRF 2025),
+      universality of the NS constant (EJP 2023). **Warning:** one search engine summary asserted that RV19 proves
+      exp(−c₀R²) for BF; this is false (RV19 TeX line 340: C₀exp(−c₀s)). Do not cite search summaries.
+  (e) BDFZ arXiv:1709.06760 read for the method (abstract, Thm 1.1–1.4, proof of Thm 1.4).

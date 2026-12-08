@@ -2026,7 +2026,7 @@ problems:
   year: 2015
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the lower tail at the optimal speed. For the planar Bargmann–Fock field, and more generally for every white-noise field q∗W on the plane with q of class C^3 decaying faster than |x|^(−2), the number of nodal components in RS falls below (nu − epsilon) area(RS) with probability at most 2 exp(−c area(RS)); previously the best bounds for Bargmann–Fock were exp(−c R) for every c. The speed R^2 cannot be improved (the probability of having no nodal component in RS is at least exp(−C R^2)). The proof transfers the one-dimensional lower-tail argument of Basu–Dembo–Feldheim–Zeitouni to the plane (truncation to a finite-range field, Hoeffding over separated boxes, a Gaussian supremum bound for the remainder, and a stability lemma for components); new as far as we can tell. Open: the upper tail (reduced to joint exponential moments of unit-box counts) and non-eigenfunction ensembles on compact manifolds'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: 'R. Basu, A. Dembo, N. Feldheim, O. Zeitouni, Int. Math. Res. Not. IMRN 2020 — m = 1: exponential concentration for zeros of stationary Gaussian processes (under spectral conditions)'
@@ -2038,6 +2038,18 @@ problems:
   - label: 'M. E. Lakshmi Priya, Ann. Inst. Henri Poincaré Probab. Stat. 62 (2026) — planar monochromatic waves: concentration at rate e^{−cR} on growing balls, sharp in R'
     url: https://doi.org/10.1214/25-AIHP1574
     locator: 'Thm 1.6 (sharpness: Thm 1.8)'
+  target: nodal-concentration-bf
+  progress: partial
+  result: partial
+  short_title: Lower tail of the nodal component count at the optimal speed
+  keywords:
+  - nodal components
+  - Gaussian random fields
+  - Bargmann-Fock field
+  - large deviations
+  - Nazarov-Sodin constant
+  - white-noise representation
+  - concentration
 - id: N096
   slug: order-of-growth-of-var-n-f-n-bogomolny-schmit-n
   title: 'Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$)'

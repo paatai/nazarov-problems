@@ -32,34 +32,35 @@ Constructor B's original statement covered only h = 1 and h = 2.
 - by `On the other hand, for $h\le2$ and a fixed source the minimum in Table~\ref{tab:enum} grows with the box, while for $h=3$ it equals $1$ in both box sizes.`
 
 ### Optional suggestions (not required)
-- O1. §1.1, first sentence: "whose common law ν is supported on a finite set Θ ⊂ ℝ with at least two elements" → "whose
-  common law ν has a finite support Θ ⊂ ℝ with at least two elements". The normalisation q = ν({1}) ∈ (0,1) and the
-  meaning of c_Θ ("the gap between the two largest values") already assume Θ = supp ν.
-- O2. Lemma 3.4, last sentence: "equivalently, if |Π_max| ≤ 2^{δn}, …" → "consequently, if |Π_max| ≤ 2^{δn}, …". The
-  second form follows from the first, but the two are not equivalent.
+- O1. §1.1, line 67: "whose common law $\nu$ is supported on a finite set $\Theta\subset\R$ with at least two elements"
+  → "whose common law $\nu$ has a finite support $\Theta\subset\R$ with at least two elements". The normalisation
+  q := ν({1}) ∈ (0,1) on line 80 is automatic only when Θ = supp ν; otherwise it is an extra assumption. The definition
+  c_Θ := 1 − max(Θ∖{1}) also refers to Θ.
+- O2. Lemma 3.4, line 323: "; equivalently, if $|\Pimax|\le2^{\delta n}$" → "; in particular, if
+  $|\Pimax|\le2^{\delta n}$". The second statement follows from the first, but the converse loses the ceiling, so the
+  two are not equivalent.
 - O3. Remark 6.1: one could add that the sharper bound Σ_{j≤K} C(n+1, j) ≤ (e(n+1)/K)^K gives a cost of only
   e^{(1/2+o(1))√n} for the positions, so any exponent larger than ½ in Theorem C(c) would suffice. As written, the remark
   is correct for the argument actually given.
 - O4. §6, first line: "n ≥ 3" could be "n ≥ 4", because the step (√n/ln n)·(2/n) ≤ 1 hidden in the display fails at
   n = 3 (it equals 1.051 there). This is harmless, because the display is used only for n ≥ n_2, which is above 3·10⁵.
-- O5. §1.4: Nakajima's Theorem 1 also assumes that the passage-time distribution is "useful". One could write "when the
-  distribution is useful and has an atom".
+- O5. §1.4, line 162: Nakajima's result also assumes that the passage-time distribution is "useful". One could replace
+  "when the weight distribution has an atom" by "when the weight distribution is useful and has an atom".
 
 ## 0. Build, metadata, writing rule
 
 - A copy of `main.tex` was compiled in `/tmp/audit2_build` with four `pdflatex` passes, and each pass exited with code 0.
   The log has no LaTeX or package warnings, no undefined references or citations, and no over- or underfull boxes (the
   only match for "warning" is the `infwarerr` package banner). The result has 19 pages and 499555 bytes, like `main.pdf`.
-  `pdftotext -layout` gives identical text for the two PDFs; the md5 differs only through the creation date. This agrees
-  with STATUS.md ("Build" and "Paper").
+  `pdftotext -layout` gives identical text for the two PDFs, while the binary md5 differs, as expected from embedded
+  timestamps. This agrees with STATUS.md ("Build" and "Paper").
 - PDF metadata of `main.pdf`: Title is the paper's title, Author is "Curated by Paata Ivanisvili", Creator and Producer are
   empty, and the file contains no engine banner string. The tex has `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
   and `pdfauthor={Curated by Paata Ivanisvili}`. The running heads show the same mixed-case line. There is no
   affiliation, address or e-mail.
 - The required acknowledgment sentence appears exactly once (`main.tex` line 860, in the unnumbered section
-  "Acknowledgments"), verbatim in the required wording. It is the only mention of companies, products or software agents:
-  a case-insensitive grep of `main.tex`, the PDF text, `STATUS.md` and `code/` for company, product and AI-lab names finds
-  nothing else.
+  "Acknowledgments"), verbatim in the required wording. It is the only such mention: a case-insensitive grep of `main.tex`,
+  the PDF text, `STATUS.md` and `code/` for company, product and AI-lab names finds nothing else.
 - The self-citation [Iva26] has the author line "Curated by Paata Ivanisvili" and the exact title of
   `paper/lpp-weights/main.tex`.
 
@@ -199,8 +200,9 @@ Every proof in §§2–9 was read line by line and re-derived independently.
     examples, both reproduced: L_max = 32 and N_32 = 1.
   - The 5×5 example gives L_max = 22 and N_22, N_21, N_20 = 1, 14, 140.
   - Ladders L = 4, 8, 12: N_{L_max} = 4, 8, 12; N_{L_max−1} = 7, 29, 67; N_{L_max−2} = 10, 70, 242.
-  - The 7×7 row (1510446, 24648) was not finished by my unpruned enumerator within the time box; the writer's recheck
-    covers it (STATUS item 5).
+  - The 7×7 row is reproduced: h = 0 gives 1510446 (L_max = 48), and the hole (1,1) gives L_max = 47 and
+    N_47 = 24648. I did not recheck that (1,1) minimises over the other 47 single holes; that minimality rests on the
+    writer's recheck (STATUS item 5).
   - The sentence about growth with the box is false for h = 3; see F2.
 
 ## 2. Literature, scope and credit
@@ -244,9 +246,15 @@ Every proof in §§2–9 was read line by line and re-derived independently.
   - [BK85], [Hoe63, Theorem 2], [DZ98, §2.2], [AN72, Chapter I] and [Gri99] are used for standard facts, correctly.
   - The novelty claims are hedged ("new as far as we can tell, but each of them is modest"), and the transfers are
     credited to DKNPS.
-- **Bibliography.** I checked volume, issue, pages and year for [AV08], [BK85], [vdBK93], [DKNPS] (Ann. Probab. 48 (2020),
-  no. 5, 2176–2188), [FJ22], [GK94], [GGM17], [Lac14a], [Lac14b], [Nak19] and [Tim13]; all are correct as far as I could
-  verify. [Iva26] carries the companion's exact title.
+- **Bibliography.**
+  - Confirmed against the publisher or the authors' pages: [DKNPS] (Ann. Probab. 48 (2020), no. 5, 2176–2188), [Nak19],
+    [FJ22] and [AV08].
+  - Confirmed against arXiv: [Tim13] (arXiv:0711.1713), [Zha19] (arXiv:1905.12819) and [Lac14b] (arXiv:1212.4641, title).
+  - [GGM17]: its DOI 10.1214/16-AOP1158 is an Annals of Probability DOI, consistent with Ann. Probab. 45 (2017).
+  - Not re-verified online: the page ranges of [BK85], [vdBK93], [GK94], [GGM17], [Lac14a], [Lac14b] and [Hoe63], and the
+    book series numbers of [AN72], [DZ98] and [Gri99]. They agree with the standard references as I know them.
+  - [Iva26] carries the companion's exact title.
+  - Every \cite key resolves, and the build log has no undefined citations.
 
 ## 3. STATUS.md flagged items
 
@@ -266,5 +274,6 @@ Every proof in §§2–9 was read line by line and re-derived independently.
    - Remark 9.2: correct.
    - Remark 8.2: the threshold must be rounded down (F1).
 4. Citations: all checked (§2).
-5. Numerics: rechecked independently except the 7×7 row; one sentence must be corrected (F2).
+5. Numerics: every Table 1 entry and every §9.2 example was rechecked independently. The one exception is the minimality
+   of the hole (1,1) in the 7×7, h = 1 entry; its value is reproduced. One sentence must be corrected (F2).
 6. Example 7.5 and Remark 7.7 wording about the class-(f) paths: verified exactly by enumeration.

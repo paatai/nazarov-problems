@@ -638,3 +638,4 @@
 - 2026-12-08 09:40 PT — continuous-factorization (N215): constructor A — the factorization formula for Brownian polymers in white-in-time mollified noise (d ≥ 3, L² region) for every σ < 1 with a polynomial rate, sharp along ballistic rays (unaudited); audits launched. flotation-homothety: paper audit 1 PASS WITH FIXES; revision 1 launched.
 - 2026-12-08 09:51 PT — flotation-homothety (N123): both confirmations of revision 1 PASS → paper FINAL (13 pp.). 73 final papers.
 - 2026-12-08 09:54 PT — nodal-concentration-bf blind reconstruction: the lower tail at speed R², its optimality and the upper-tail obstruction all valid. Hostile audit pending.
+- 2026-12-08 09:56 PT — nodal-concentration-bf (N095): hostile audit — valid with minor fixes. VERIFIED → N095 partial: the lower tail of the planar nodal component count at the optimal speed R² (Bargmann–Fock and white-noise fields).
