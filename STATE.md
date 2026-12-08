@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:24 PT (= 21:24 UTC; hour ~65 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 13:25 PT (= 21:25 UTC; hour ~65 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -479,7 +479,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - gradient-curve-tail / N064: Lemma RS (robust spiral) ⇒ Λ(R) ≤ CR^{3/2}(log R)^{1/4}; constructor B done (12:48 PT; unaudited; commit 290a911,
   md5 4a2c83a4…): A's Lemma RS is FALSE as stated (cut-off end gives a fixed tangential error while v → 0); corrected Theorem RS′ proved (s_a = 2g,
   no taper, η = L^{−2}, L ≥ 10¹²); Cor 5.3′: Λ(R) ≤ 26R^{3/2}(log R)^{1/4} for R ≥ 5·10¹¹ (chain uses A's Lemma 5.1 + Prop 5.2, hostile-audited
-  but never blind-reconstructed). Hostile B (bc-bbee7abe…) and blind B level 1, H1–H4 incl. Lemma 5.1 and Prop 5.2 (bc-f5c9f885…) running.
+  but never blind-reconstructed). Hostile B (13:25 PT): VALID WITH FIXES (minor): RS′, Lemma C (40 digits), Prop A, Lemma P, Lemma 7.1 VALID;
+  Cor 5.3′ valid (one rounding step fixed; constants 25.44 and 26 stand); A's Lemma 5.1 and Prop 5.2 re-derived VALID; Remark 6.1 'A's RS is false'
+  proved only for the untapered amplitude (for A's taper heuristic) — reword. Novelty: RS′ and Cor 5.3′ NEW AFAWCT (71 NSV citers screened).
+  Blind B level 1 (bc-f5c9f885…) running.
 - gef-deviations / N078: sharp log-asymptotics of huge deviations at polynomial scales t = r^β, β > 2 (lower bound by re-centred overcrowding);
   constructor B done (12:25 PT; unaudited; commit ab95bb4, md5 090cfd3f…): Thm B1 (uniform in r ≥ 1 as λ/r² → ∞, continuous h), Thm B4 (rate
   log log Q/log Q), Cor B2 (the target), Cor B3 (t = cr³: (c²/2M²) log c as c → ∞); Lemma U (overcrowding upper bound proved from scratch;
