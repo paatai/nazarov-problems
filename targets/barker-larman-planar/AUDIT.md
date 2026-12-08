@@ -55,4 +55,5 @@ the linearisation; §3 [proved] a standard radii-polynomial / Newton–Kantorovi
 analyticity width is lost at every step). Remaining gap L*₁: a tame right inverse for the desingularised map G = Q(wg, w)/w² and an explicit Nash–Moser
 theorem; the linear tail behaves like a Fourier integral operator, numerically with smallest singular value ≈ 2.5δ in H¹–H². Evidence: geometric decay
 of the coefficients up to M = 256.
-Launched: hostile audit of phase 2 (`audit_hostile_phase2.md`) and an independent re-certification of Theorem 3 with own code (`blind_reconstruction_phase2.md`).
+Launched 14:58 PT: hostile audit of phase 2 (bc-0275b37f…, `audit_hostile_phase2.md`) and an independent re-certification of Theorem 3 with own code,
+blind to the constructor's scripts (bc-ad39adac…, `blind_reconstruction_phase2.md`).
