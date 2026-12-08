@@ -1,0 +1,12 @@
+max over 6 random bodies x 200 random (theta,u), |u| <= 0.22, ||f||_{C^4} = 0.1:
+  formula beta_s (rel)             5.908e-10  (FD error, should be small)
+  formula beta_ss (rel)            1.557e-04  (FD error, should be small)
+  formula b_s = f(beta)/S (rel)    1.725e-09  (FD error, should be small)
+  formula b_ss=-om^2/(PS^3) (rel)  5.565e-04  (FD error, should be small)
+  formula beta_theta = b/(rS)      4.697e-11  (FD error, should be small)
+  ratio |beta_s|/(c1 a1)           4.929e-01  (must be <= 1)
+  ratio |beta_ss|/(c2 a1 a2)       5.749e-02  (must be <= 1)
+  ratio |Xi_s|/(Xi1 a2)            4.898e-03  (must be <= 1)
+  ratio |Xi_ss|/(Xi2 a3^2)         1.673e-06  (must be <= 1)
+  ratio |beta_th-1|/(c8 a2)        2.456e-01  (must be <= 1)
+  ratio |Xi_th|/(c9 a3)            2.663e-03  (must be <= 1)

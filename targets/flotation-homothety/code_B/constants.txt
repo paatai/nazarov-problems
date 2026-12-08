@@ -1,0 +1,32 @@
+sigma0 (exact lower bound)   = 0.618182   (exact 34/55)
+sigma0 used                  = 0.6   (exact 3/5)
+sigma_*                      = 0.818182   (exact 9/11)
+Q_-                          = 0.1944   (exact 243/1250)
+c1                           = 1.85185   (exact 50/27)
+c2                           = 14.4795   (exact 95000/6561)
+c3                           = 1.18519   (exact 32/27)
+c4                           = 5.49459   (exact 36050/6561)
+c5                           = 17.9089   (exact 117500/6561)
+c6                           = 7.2963   (exact 197/27)
+c7                           = 100.396   (exact 658700/6561)
+Xi0                          = 5.14403   (exact 1250/243)
+Xi1                          = 193.068
+Xi2                          = 17149.2
+c8                           = 3.7037   (exact 100/27)
+c9                           = 359.675
+cot bound                    = 1.33333
+cPhi                         = 9.25844
+cE                           = 4043.53
+cE'                          = 82.9
+cpsi0                        = 1.35802   (exact 110/81)
+cpsi1                        = 2.71605   (exact 220/81)
+psi' min                     = 0.818182   (exact 9/11)
+c0 (k=0 mod 4)               = 0.532692
+cm (k=2 mod 4)               = 1.62114
+Step A constant              = 8.69023
+||G||_L1 constant            = 1358.04
+Step B rhs constant          = 4588.39
+Step B constant              = 1415.17
+C_all                        = 1415.17
+C_int (M=9)                  = 17.6   (exact 88/5)
+Gamma0 = 1/(C_int^2 C_all)   = 2.28121e-06

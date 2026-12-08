@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:49 PT (= 21:49 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 13:50 PT (= 21:50 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -452,7 +452,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   even degree. Checks running: hostile audit of Lemma T + Thm 4 (audit_hostile_lemmaT.md; bc-5eb96163…), blind level 1 on c_N > 1/4 from the
   statement only (blind_reconstruction_T4_L1.md; bc-026d2016…) and, in parallel because of the stakes, blind level 2 with the statements-only file
   blind_statements_T4.md (blind_reconstruction_T4_L2.md; bc-20de0fac…). Blind L1 (13:42 PT): VALID — independent construction, c_N ≥ 0.2510820…,
-  certified ≥ 0.2510807. Waiting for the hostile audit of Lemma T (and blind L2). Paper after the verdict.
+  certified ≥ 0.2510807. Blind L2 (13:50 PT): Lemma T, Prop C, Thm 4 all VALID, no constant corrected (gain only for n > 1008; paper needs an explicit
+  degree from which N(g) > n²/4 + n/2). Waiting for the hostile audit of Lemma T. Paper after the verdict.
 - barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Constructor A done (12:54 PT; unaudited; commit f8c0757, md5 36d60ad3…):
   Thm A (first-variation kernel trivial for irrational / odd-denominator rotation numbers), Prop 2 (reproof of Barker–Larman Lemma 2: equal rotation
   numbers p/N, N even ≥ 4), Thm C (uniqueness near discs with q odd in finite-dimensional classes; ≤ 3 intersection components ⇒ K₁ = K₂), Prop 4
@@ -522,7 +523,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   80a14858: ANSWER YES — Thm 1 boundary spectra a.e. in one countable set (squares + fibrewise F. and M. Riesz), Thm A (AP at every z ∈ 𝔻), Thm A′/B
   (log⁺ majorant suffices and is sharp on the Orlicz scale), Cor C (bounded Weyl/Besicovitch versions); hostile (audit_hostile_N231.md; bc-61f8c386…)
   and blind level 1 (blind_reconstruction_N231.md; bc-2e8d7228…) running); N123 Problem local
-  (flotation-homothety constructor_B.md; bc-69661e7b…); N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…); N210 (NM)
+  (flotation-homothety constructor_B.md; bc-69661e7b…; done 13:50 PT: Theorem B — Problem local answered POSITIVELY with m = 9, ε = 1/25, absolute γ
+  (normalised threshold 2·10⁻⁶); corollaries C1 (C^{9,α} classes) and C2 (uniform neighbourhood on [D_0, ½)); m = 2 open; hostile B and blind B launched);
+  N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…); N210 (NM)
   (saw-maximal-paths constructor_C.md; bc-3bc2e83c…). Still queued: N069 Statement B on a subregion; N080 Problem DL.
 - Problem-sheet sync for N078 (second pass), N082, N089, N099, N146 (solved), N187: bc-f3de021a… running.
 

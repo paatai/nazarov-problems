@@ -56,4 +56,12 @@ Corrections made by the coordinator: NOTE §5 ("perturbing separable harmonics c
   negative at its crossings (m/k = 14 = twice an odd number); amplitude bounds by Prüfer and energy arguments only; components counted with
   octagonal Jordan discs. Result c_N ≥ 1/4 + c_0 = 0.2510820…, certified c_N ≥ 0.2510807 by a rigorous one-sided quadrature; numerically the count
   exceeds m(m+1) from n = 2240.
-- Pending: hostile audit of Lemma T and Theorem 4 (bc-5eb96163…, `audit_hostile_lemmaT.md`); blind reconstruction, level 2 (bc-20de0fac…).
+- Blind reconstruction, level 2 (bc-20de0fac…, `blind_reconstruction_T4_L2.md`, md5 0e468198…), finished 13:50 PT, from `blind_statements_T4.md`:
+  Lemma T(a) (band, every n ∈ 28ℕ, n ≥ 1008; at band crossings (D4) of Lemma D needs the local gradient bound γ ≤ 2.1εnE(p_ij), the global bound being
+  about 2ⁿ too weak), Lemma T(b) (caps, n ≥ N_0(η); the stated N_0 = 1008, 1008, 2268, 6188 are correct, κ_h ≤ ½ binding), item 5 (each certified
+  curve is a connected component of Z(g); distinct faces give disjoint components; via a general certification lemma), Proposition C (including the
+  ρ_n bound) and Theorem 4 all **VALID**; no constant or threshold corrected. c_0(1/28) = 0.00108207226, c_N ≥ 0.25108207. Notes: at n = 1008 the
+  certified count is 0.2498n², below n²/4 — the gain appears only for larger n (the paper must state an explicit degree from which the count exceeds
+  n²/4 + n/2, i.e. from which Leydold's conjecture fails); for m′ odd the southern-cap ovals come from cells with h < 0 (cosmetic). The classical 1D
+  facts (Lemmas A, P) were taken as given after a check against the literature.
+- Pending: hostile audit of Lemma T and Theorem 4 (bc-5eb96163…, `audit_hostile_lemmaT.md`).

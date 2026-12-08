@@ -706,3 +706,5 @@
 - 2026-12-08 13:42 PT — N089 Theorem 4: blind reconstruction (level 1, statement only) VALID with an independent construction; c_N ≥ 0.2510807 certified. Hostile audit of Lemma T pending.
 - 2026-12-08 13:44 PT — mini-observations N231 constructor B: the natural bounded version of Nazarov's almost-periodicity question answered yes (boundary spectra a.e. in one countable set; sharp log⁺ majorant; Weyl and Besicovitch versions), unaudited. Hostile audit and blind reconstruction launched.
 - 2026-12-08 13:46 PT — gef-deviations (N078): paper version 2 (25 pp., new section on huge deviations); two version-2 paper audits launched.
+- 2026-12-08 13:50 PT — N089 Theorem 4: blind reconstruction level 2 VALID (Lemma T, count, c_N ≥ 0.25108207); hostile audit of Lemma T pending.
+- 2026-12-08 13:50 PT — flotation-homothety (N123) constructor B: Problem local of the paper answered positively (C⁹-close symmetric solutions with D near ½ are ellipses), unaudited. Hostile audit B and blind reconstruction B launched.
