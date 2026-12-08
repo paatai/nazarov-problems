@@ -1,0 +1,20 @@
+/workspace/paper/factory-moments/code_audit2/barriers_check.py:38: RuntimeWarning: overflow encountered in scalar multiply
+  sd = np.sqrt(k * (2 * n - k) * n * n / ((2 * n) ** 2 * (2 * n - 1)))
+/workspace/paper/factory-moments/code_audit2/barriers_check.py:38: RuntimeWarning: invalid value encountered in sqrt
+  sd = np.sqrt(k * (2 * n - k) * n * n / ((2 * n) ** 2 * (2 * n - 1)))
+Step 2(a)/(b), resolved barrier, theta = theta_0(beta), w = n^{-1/2}/c_* (smallest allowed w)
+Traceback (most recent call last):
+  File "/workspace/paper/factory-moments/code_audit2/barriers_check.py", line 126, in <module>
+    th, gam, C1, Cb1, cstar, wa, wb = check_resolved(beta, ns + [2 ** 14, 2 ** 17])
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/paper/factory-moments/code_audit2/barriers_check.py", line 82, in check_resolved
+    j, pm = hyp_law(n, k)
+            ^^^^^^^^^^^^^
+  File "/workspace/paper/factory-moments/code_audit2/barriers_check.py", line 39, in hyp_law
+    lo, hi = max(lo, int(k / 2 - 40 * sd - 10)), min(hi, int(k / 2 + 40 * sd + 10))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer
+
+real	2m8.086s
+user	2m9.341s
+sys	0m0.032s
