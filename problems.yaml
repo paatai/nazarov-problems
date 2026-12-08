@@ -2559,6 +2559,8 @@ problems:
   - floating bodies
   - ellipse characterization
   - planar convex geometry
+  recorded: 2026-12-08 07:48 PT
+  recorded_commit: e7c7828
 - id: N124
   slug: a-continuum-of-affinely-inequivalent-non-ellipti
   title: a continuum of affinely inequivalent non-elliptic solutions

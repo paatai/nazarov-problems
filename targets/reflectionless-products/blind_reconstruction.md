@@ -248,3 +248,67 @@ growth), and $\ell_\nu$ is undefined.
 **Verdict H1: VALID.** All parts were reconstructed, including the constant $c_{d,s}$ (numerically confirmed for
 $d=2,3$, `code_blind/checks.py`). Nothing needed to change.
 
+## 3. H2 (examples) — reconstruction
+
+Scaling: for $c>0$ the admissible $g$ for $c\nu$ and $\nu$ coincide and $\ell_{c\nu}(g)=c^2\ell_\nu(g)$ (each of $B_\nu$
+and $\int k(g\nu)(1-\psi)d\nu$ is quadratic in $\nu$); $c=0$ is trivial. So take $c=1$.
+
+**$m_1$.** $m_1$ has restricted growth, finite local $\beta$-energy ($\iint_{[-A,A]^2}|t-\tau|^{-\beta}dt\,d\tau<\infty$ as
+$\beta<1$) and $\Lambda=1$. At every $\tau$, $E_R(\tau)=\int k(\tau-t)\Psi((t-\tau)/R)dt=\int k(-u)\Psi(u/R)du=0$ (odd,
+integrable). By Lemma 4, $W_{m_1}(p)-W_{m_1}(q)=0$ for all $p,q$; by Lemma 3(c), $m_1$ is 1D-reflectionless.
+
+**$\delta_p$.** $\nu\times\nu$ is carried by the diagonal, so $B_\nu\equiv0$. If $g$ is admissible then $g(p)=0$, so
+$g=0$ $\nu$-a.e. and $k(g\nu)\equiv0$. Hence $\ell_\nu(g)=0$.
+
+**Two-weight lattices.** $\nu=\sum_jw_j\delta_{p+jh}$, $h>0$, $w_j\ge0$, $w_{j+2}=w_j$. If all $w_j=0$ there is
+nothing to prove; otherwise Lemma 6 applies to the atoms (those $j$ with $w_j>0$). For an atom $q=p+j_0h$,
+$$E_R(q)=\sum_{m\ne0}w_{j_0+m}k(-mh)\Psi(mh/R)=\sum_{m\ge1}k(mh)\Psi(mh/R)\,[w_{j_0-m}-w_{j_0+m}]=0,$$
+because $(j_0+m)-(j_0-m)=2m$ is even. So $E_R\equiv0$ on the atoms for every $R$, and $\nu$ is 1D-reflectionless.
+
+**Hyperplane families.** *Rigid motions preserve reflectionlessness:* for $Tx=Ox+b$ ($O$ orthogonal) and
+$\mu'=T_\#\mu$: diffuseness is preserved ($|Tx-Ty|=|x-y|$); restricted growth is equivalent (for locally finite
+measures) to $\int(1+|x|)^{-s-1}d\mu<\infty$, which is preserved since $1+|Tx|\asymp1+|x|$. For $f'$ admissible for
+$\mu'$, $f:=f'\circ T$ is admissible for $\mu$; with $\psi:=\psi'\circ T$ and $K(Oz)=OK(z)$ one gets
+$\langle\mathcal R(f'\mu'),\psi'\rangle_{\mu'}=O\langle\mathcal R(f\mu),\psi\rangle_\mu$ and
+$\mathcal R(f'\mu')(Tx)=O\,\mathcal R(f\mu)(x)$, hence $\langle\mathcal R(f'\mu'),1\rangle_{\mu'}=O\langle\mathcal R(f\mu),1\rangle_\mu$.
+*Application:* $L=q_0+v^\perp$ with $v\ne0$, $q_0\in L\cap\mathbb Rv$. Choose $O$ with $Oe_d=v/|v|$ (so
+$O(\mathbb R^{d-1}\times\{0\})=v^\perp$) and $T(x',t):=O(x',t)+q_0$. Then $T$ maps $\mathbb R^{d-1}\times\{t\}$ isometrically
+onto $L+tv/|v|$, so $T_\#(m_{d-1}\otimes\delta_t)=\mathcal H^{d-1}|_{L+tv/|v|}$ and
+$$\sum_j\big(a\mathcal H^{d-1}|_{L+2jhv}+b\mathcal H^{d-1}|_{L+(2j+1)hv}\big)=T_\#\big(m_{d-1}\otimes\nu\big),\qquad
+\nu=\sum_iw_i\delta_{ih|v|},\ w_{2j}=a,\ w_{2j+1}=b .$$
+$\nu$ is 1D-reflectionless (spacing $h|v|$) with 1D restricted growth, so by H1 $m_{d-1}\otimes\nu$ is reflectionless,
+and so is its image under $T$.
+
+**Verdict H2: VALID.** Nothing needed to change. (If $v$ is not a unit vector the spacing is $h|v|$; the
+statement is unaffected.)
+
+## 4. H3 (non-equally-spaced 3-periodic family) — reconstruction
+
+**Signs.** For $\delta<\frac12$: $3n+1+\delta<3n+2-\delta$, so every term of $A_1$ is $>0$. For $\delta>-\frac14$:
+$3n+2+2\delta>3n+1-2\delta$, so every term of $A_2$ is $<0$. All bases are positive for $\delta\in(-1,\frac12)$. The
+series converge absolutely (Lemma 5(i)). Hence $A_1(\delta)>0>A_2(\delta)$ on $(-\frac14,\frac12)$, and
+$a=-A_2>0$, $b=A_1>0$. In the notation of Lemma 5: $A_1(\delta)=S_3(1+\delta)$ (here $y_0=1+\delta\in(\frac34,\frac32)$) and
+$A_2(\delta)=S_3(2+2\delta)$ (here $y_0=2+2\delta\in(\frac32,3)$).
+
+**Structure.** Since $3m-1-\delta=3(m-1)+2-\delta$,
+$\nu_\delta=\sum_{\sigma=0}^2c_\sigma\sum_{m\in\mathbb Z}\delta_{q_\sigma+3m}$ with $q_0=0$, $q_1=1+\delta$, $q_2=2-\delta$,
+$c_0=a$, $c_1=c_2=b$, and $0<q_1<q_2<3$, so the atoms are distinct and $\Lambda<\infty$. For an atom $p$, $E_R(p)$ is a
+finite sum over the three sublattices, and Lemma 5(ii) applied to each gives
+$$E(p):=\lim_{R\to\infty}E_R(p)=\sum_{\sigma=0}^2c_\sigma S_3(p-q_\sigma),$$
+which is 3-periodic in $p$. Using oddness and 3-periodicity of $S_3$:
+* $E(q_0)=aS_3(0)+bS_3(-1-\delta)+bS_3(-2+\delta)=b[-S_3(1+\delta)+S_3(1+\delta)]=0$, since $S_3(-2+\delta)=S_3(1+\delta)$.
+* $E(q_1)=aS_3(1+\delta)+bS_3(0)+bS_3(2\delta-1)=aA_1+bS_3(2+2\delta)=aA_1+bA_2=-A_2A_1+A_1A_2=0$.
+* $E(q_2)=aS_3(2-\delta)+bS_3(1-2\delta)+bS_3(0)=-aS_3(1+\delta)-bS_3(2+2\delta)=-(aA_1+bA_2)=0$, using
+  $S_3(2-\delta)=S_3(-1-\delta)=-S_3(1+\delta)$ and $S_3(1-2\delta)=-S_3(2\delta-1)=-S_3(2+2\delta)$.
+
+So $\lim_R[E_R(p)-E_R(p')]=0$ for all atoms, and by Lemma 6 $\nu_\delta$ is 1D-reflectionless. Its support
+$3\mathbb Z\cup(3\mathbb Z+1+\delta)\cup(3\mathbb Z+2-\delta)$ has consecutive gaps $1+\delta,\,1-2\delta,\,1+\delta$, so it is
+not an arithmetic progression for $\delta\ne0$. At $\delta=0$, $a=b$ and $\nu_0=a\sum_{j\in\mathbb Z}\delta_j$; as
+$\delta\downarrow-\frac14$, $a\to0$ and the limit is an equally spaced lattice of spacing $\frac32$, as expected.
+
+Numerics (`code_blind/checks.py`, `checks2.py`): for $\beta\in\{0.15,0.5,0.85\}$ and
+$\delta\in\{-0.24,-0.1,0,0.2,0.45\}$ the three values $E(q_\sigma)$ are $O(10^{-16})$, and the Hurwitz-zeta values of
+$A_1,A_2$ agree with directly summed series (12 digits at $\beta=0.5$).
+
+**Verdict H3: VALID.** Nothing needed to change.
+
