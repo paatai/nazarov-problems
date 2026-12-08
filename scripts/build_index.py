@@ -5,7 +5,7 @@ Links: `solution_refs` (SOLVED entries) and `status_refs` (PARTIALLY SOLVED / UN
 {label, url, locator?}; every url must have been checked to resolve to the right paper (DOI preferred, else arXiv).
 Our own papers are linked automatically from `target` when `paper/<target>/main.pdf` exists.
 
-Status disks (last column, 56x56 px; the header is padded so that the hosting site's table layout cannot compress them): yellow if the literature status is SOLVED; otherwise green or half red/half green only when
+Status disks (20x20 px, last column; in the results table next to the result word): yellow if the literature status is SOLVED; otherwise green or half red/half green only when
 `our_status` starts with "verified" (passed hostile audit and blind reconstruction) and `progress` is `full` resp. `partial`;
 red in every other case (no progress, `progress: none`, or claims still under audit).
 
@@ -23,13 +23,20 @@ DISK_TEXT = {"solved": "solved by this project", "partial": "partial progress by
              "known": "already solved in the literature"}
 
 
-# The header is padded with non-breaking spaces so the disk column is never narrower than the disk; the hosting site lets table
-# cells compress images (max-width: 100%), which would otherwise give disks of different sizes.
-STATUS_TH = "&nbsp;&nbsp;&nbsp;&nbsp;Status&nbsp;&nbsp;&nbsp;&nbsp;"
+# GitHub lets table cells compress images (max-width: 100%), so every disk column needs a header word wider than DISK_PX;
+# otherwise disks would come out in different sizes.
+DISK_PX = 20
+STATUS_TH = "Status"
+
+# GitHub scrolls a table sideways once the longest unbreakable strings of its columns add up to more than the README width
+# (838 px), so tables keep few columns and long formula-like tokens get <wbr> break points. Link targets, tags, entities,
+# math and code must stay intact.
+WRAP_PROTECTED = re.compile(r"\]\((?:[^()\s]|\([^()\s]*\))*\)|</?[A-Za-z][^<>]*>|&#?\w+;|\$[^$]+\$|`[^`]*`|https?://\S+")
+WRAP_AFTER = re.compile(r"([/),;:=+|}→≤≥≲≳×])(?=[\w(\\√])")
 
 
 def disk_img(kind):
-    return f'<img src="assets/status/{kind}.svg" width="56" height="56" alt="{kind}">'
+    return f'<img src="assets/status/{kind}.svg" width="{DISK_PX}" height="{DISK_PX}" alt="{kind}">'
 
 
 def disk(p):
@@ -48,6 +55,21 @@ def disk(p):
 
 def esc(s):
     return str(s or "").replace("|", "\\|").replace("\n", " ").strip()
+
+
+def soft_wrap(cell, longest=16):
+    def words(text):
+        return re.sub(r"\S{%d,}" % (longest + 1), lambda m: WRAP_AFTER.sub(r"\1<wbr>", m.group(0)), text)
+
+    out, pos = [], 0
+    for m in WRAP_PROTECTED.finditer(cell):
+        out += [words(cell[pos:m.start()]), m.group(0)]
+        pos = m.end()
+    return "".join(out) + words(cell[pos:])
+
+
+def table_row(*cells):
+    return "| " + " | ".join(soft_wrap(str(c)) for c in cells) + " |"
 
 
 def link_label(s):
@@ -113,7 +135,7 @@ def our_paper_link(p):
         return ""
     title, pdf, final = info
     tag = "paper (final)" if final else "paper (in preparation)"
-    return f" — {tag}: [{link_label(title)}]({pdf}) (Curated by Paata Ivanisvili)"
+    return f" — {tag}: [{link_label(title)}]({pdf})"
 
 
 def counts_section(probs):
@@ -144,7 +166,7 @@ def counts_section(probs):
         raise SystemExit(f"counts table: rows sum to {total}, not {len(probs)}")
     out = [f"## Counts by status ({len(probs)} problems)", "",
            f"| Category | Problems | Definition | {STATUS_TH} |", "|---|--:|---|:-:|"]
-    out += [f"| {name} | {n} | {text} | {disk_img(kind)} |" for name, n, kind, text in rows]
+    out += [table_row(name, n, text, disk_img(kind)) for name, n, kind, text in rows]
     out += [f"| **Total** | **{total}** | | |", "",
             f"The rows partition all {total} problems and match the disks: *Results of this project* lists the "
             f"{len(by['solved']) + len(by['partial'])} problems of the green and half rows, *Open, partially solved and unclear "
@@ -169,7 +191,7 @@ def results_section(probs):
            "solved, disproved or partial. Newest first by the date found; *Found (verified)* is the time of the first commit that "
            "records the result as verified (git history of `problems.yaml` or of the target's `AUDIT.md`; filled by "
            "`scripts/record_dates.py`).", "",
-           f"| Found (verified) | ID | Problem | Keywords | Result | Paper | {STATUS_TH} |", "|---|---|---|---|---|---|:-:|"]
+           "| Found (verified) | ID | Problem | Keywords | Paper | Result |", "|---|---|---|---|---|---|"]
     for p in rows:
         info = paper_info(p)
         if info:
@@ -179,8 +201,8 @@ def results_section(probs):
             paper = "in preparation"
         else:
             paper = "—"
-        out.append(f"| {esc(p.get('recorded'))} | {p['id']} | {esc(p.get('short_title') or p['title'])} | "
-                   f"{esc('; '.join(p.get('keywords') or []))} | {esc(p.get('result'))} | {paper} | {disk_img(disk(p))} |")
+        out.append(table_row(esc(p.get("recorded")), p["id"], esc(p.get("short_title") or p["title"]),
+                             esc("; ".join(p.get("keywords") or [])), paper, f"{disk_img(disk(p))}&nbsp;{esc(p.get('result'))}"))
     return out + [""]
 
 
@@ -191,9 +213,10 @@ def main():
     lines = [
         "# Open problems from Fedor Nazarov's papers",
         "",
-        "Private collection of open problems, questions and conjectures stated in Fedor Nazarov's papers",
-        "(and problems attributed to him in later papers), with a literature check of their status as of",
-        "December 2026 and the progress made in the NAZAROV72 project. Built from `problems.yaml` by",
+        "A public collection of open problems found in Fedor Nazarov's papers, assembled by Grok Bot.",
+        "",
+        "It also includes problems attributed to Nazarov in later papers, with a literature check of the status of every",
+        "problem as of December 2026 and the progress made in the NAZAROV72 project. Built from `problems.yaml` by",
         "`scripts/build.sh`; each problem has a PDF with the verbatim statement, a precise restatement,",
         "previous results and our progress.",
         "",
@@ -218,8 +241,8 @@ def main():
         if not group:
             continue
         lines += [f"### {area}", "",
-                  f"| ID | Problem | Source (year) | Literature status | Our progress | PDF | {STATUS_TH} |",
-                  "|---|---|---|---|---|---|:-:|"]
+                  f"| ID | Problem | Source (year) | Literature status | Our progress | {STATUS_TH} |",
+                  "|---|---|---|---|---|:-:|"]
         for p in sorted(group, key=lambda q: q["id"]):
             d = f"problems/{p['id']}-{p['slug']}"
             pdf = f"[PDF]({d}/problem.pdf)" if os.path.exists(os.path.join(ROOT, d, "problem.pdf")) else "(pending)"
@@ -231,8 +254,8 @@ def main():
             link = our_paper_link(p)
             if link:
                 ours = re.sub(r";?\s*paper (final|in preparation)\s*$", "", ours) + link
-            lines.append(f"| {p['id']} | {esc(p['title'])} | {esc(p['source_short'])} ({p['year']}) | "
-                         f"{lit} | {ours} | {pdf} | {disk_img(disk(p))} |")
+            lines.append(table_row(f"{p['id']}<br>{pdf}", esc(p["title"]), f"{esc(p['source_short'])} ({p['year']})", lit, ours,
+                                   disk_img(disk(p))))
         lines.append("")
     lines += [f"## Solved problems ({len(solved)})", "",
               "Problems stated in Nazarov's papers that have since been solved (no PDF; details in OPEN_STATUS.md). "
@@ -240,8 +263,7 @@ def main():
               f"| ID | Problem | Source (year) | Solution | {STATUS_TH} |", "|---|---|---|---|:-:|"]
     for p in sorted(solved, key=lambda q: q["id"]):
         sol = render_refs(p.get("solution_refs")) or esc(p.get("solution_citation"))
-        lines.append(f"| {p['id']} | {esc(p['title'])} | {esc(p['source_short'])} ({p['year']}) | {sol} | "
-                     f"{disk_img(disk(p))} |")
+        lines.append(table_row(p["id"], esc(p["title"]), f"{esc(p['source_short'])} ({p['year']})", sol, disk_img(disk(p))))
     lines.append("")
     lines.append("## How to contribute")
     lines.append("")
