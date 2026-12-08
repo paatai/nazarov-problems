@@ -171,4 +171,6 @@ numbers in the scripts are the paper's.
   Paper audit 2 (`AUDIT_paper_2.md`): PASS WITH FIXES (C1 pages 8–9; C2 [BG17] credit; P1–P2 "very large" only for C; P3 the 3% range).
   Both confirm every proof, including the uniform Theorem 1 and the decoupling constant 1/16.
 - Revision 1 applies every required fix (`REVISIONS.md`); 15 pp., clean build.
-- **Awaiting confirmation of revision 1 by both paper auditors.**
+- **FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on main.tex md5 94f51e1b…, main.pdf md5 c94f4001…,
+  15 pp.). Credit as recorded in `targets/tsirelson-moderate/AUDIT.md`: Theorems 1–2 and Corollary 3 new as far as we can tell; Gaussian
+  interpolation classical; N077 SOLVED. Marked final 2026-12-07 18:41 PT.

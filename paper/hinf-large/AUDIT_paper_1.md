@@ -355,3 +355,77 @@ No invented references were found.
   - Setup: T(f) = f·O_f with \|O_f\| = min(1, s/\|f\|), on a 4096-point grid, at f = 1.2 + 0.9z + 0.4iz² with s = 1 (\|f\| > s on 76% of 𝕋).
   - Result: for random analytic polynomials h and k, Re⟨DT h, k⟩ and Re⟨h, DT k⟩ differ by up to 154% in relative terms (sometimes with opposite signs).
   - Control: where \|f\| < s everywhere, the asymmetry is 1.6·10⁻¹³.
+
+---
+
+## Re-review of revision 1
+
+**VERDICT: PASS** (paper auditor 1, 2026-12-08, 02:45 UTC). No required fix remains.
+
+One typographical regression was introduced; it is non-blocking (see "Other changes" below).
+
+What was reviewed:
+- `main.tex`, md5 35372423875ff14f355fbd6e0308062b, 679 lines;
+- `main.pdf`, md5 8abef5bca30b4ecd47936b904e8122f9, 15 pp.;
+- `REVISIONS.md`.
+
+Method:
+- I diffed the revised source, line by line and word by word, against my saved copy of the audited version (md5 27a3b64e…, re-verified).
+- 32 lines differ. Every change is listed in `REVISIONS.md`, except the one regression noted below.
+- `AUDIT_paper_2.md` was not opened.
+- Work files are in `/tmp/hinf_paper1_rereview_RNRYjf`. That is a fresh directory, because another process reused the name `/tmp/audit1_rev1`.
+
+### Required fixes of this audit: all correctly applied
+
+| Fix | Revised text | Check |
+|---|---|---|
+| M1 | Prop. 1.7(b) reads "…, $1\le j\le n$, with $n\ge2$, satisfies $(B_\R)$ …". In the proof, "(for $n=1$ it is obvious)" is deleted. | ✓ The proof already uses n ≥ 2 for Σu_ju_jᵀ = (n/2)I. |
+| M2 | (4.2) now carries "(1≤j≤n, a_jb_j>0)." and is followed by "For $j$ with $a_jb_j=0$ we use only the trivial inequality $\lvert\Re\ip{F_\lambda}{\psi_j}\rvert\ge0=a_jb_j^4/K_0$." | ✓ The final limit sentence (\|Re⟨F*,ψ_j⟩\| ≥ a_jb_j⁴/K₀) is now justified for every j. |
+| M3 | Remark 6.2 reads "$\overline{\hat\psi(n)}=\ip{z^n}\psi=0$ for all $n\ge0$, that is, $\psi=0$". | ✓ Correct, since ψ ∈ H²; and ψ ≠ 0 because ‖ψ‖₁ ≥ β. |
+| M4 | Corollary 1.5 begins "Let $J$ be a countable set and let $\{\psi_j\}_{j\in J}$ …". | ✓ |
+| S1 | Remark 4.11 has my text, with the final sentence strengthened to "Since the argument is not reproduced and we have not verified it in full, these constants are not claimed in this paper, and nothing in the paper depends on them." The Appendix paragraph on the variant adds "which is not proved in this paper". | ✓ The constants 77.47 and 121.7 are worded as unproved, and Theorem 1.3 has "every C > …". |
+| S2 | §1.5 item (2) now has both of my replacement texts. | ✓ |
+| S3 | §1.5 item (3) has my text. | ✓ The characterization of P_B as the gradient of ½‖f‖² − ½dist(f,B)² is correct. |
+
+### Other changes: no error introduced
+
+- **Abstract.** It now speaks of "corrections by anti-analytic functions obtained from a regularized partial minimization, so that the gradient stays bounded and becomes analytic in the limit as the regularization is removed".
+  - This matches §4: \|G\| ≤ π/2 for every λ > 0, and the weak limits as λ → 0 lie in H^∞.
+  - No λ = 0 minimizer is presupposed.
+  - The numbers 143, 91 and 1.144 are unchanged.
+- **Appendix A, "Pipeline at λ = 0 (discrete model only)".** It is correctly labelled. "No negative discrete frequencies" is the discrete first-order condition, and the paragraph points to Remark 4.10. All numbers are unchanged.
+- **Real-part sentence after Theorem 1.4.** The sentence is "The proofs give Theorems 1.2–1.4 in a stronger real-part form … (Theorems 4.1 and 5.1); this form is used in Remark 9.5." It is true:
+  - for Theorems 1.2 and 1.4, by line 432 (Theorem 4.1 together with Lemma 4.9);
+  - for Theorem 1.3, by Theorem 5.1.
+  The next sentence, "Together with the necessity of (N_β), Theorems 1.2 and 1.3 give a characterization", is also correct.
+- **Bibliographic identifiers.** All are correct, and the links compile:
+  - [Ba2]: doi:10.1016/S1874-5849(01)80006-1, checked against DOI metadata (pp. 161–194, 2001);
+  - [Bg]: no. 6;
+  - [Bo]: Zbl 0574.46039, checked now on zbMATH (Bourgain, Acta Math. 152, 1–48);
+  - [dLKK]: Zbl 0372.42004;
+  - [Ki2]: doi:10.5802/aif.1138;
+  - [Na]: Zbl 0908.42002.
+- **Optional items taken.**
+  - These are correct as worded: P1 (the U(𝕋) definition, after the quotation), P2, P3, P5, P6.
+  - P4: the rename b_j → ã_j is complete in Steps 0–2 of the proof of Theorem 5.1 (lines 463–480). No stale b_j is left, and every inequality is unchanged after the rename (e.g. ã_jT_{k(j)} = (1−2θ)^{1/2}a_j).
+  - §1.6: the realification (√2 Re ψ_j, √2 Im ψ_j) on 𝕋×{1,2} is correct. With the uniform probability measure on {1,2} it preserves (B_ℝ), has L¹ norms ≥ β/√2, and gives 3πβ⁻². This agrees with the verified record.
+  - Prop. 1.7(a): the pointer to `code/constants.py` is deleted.
+- **Typographical regression (non-blocking).** The deletion in the proof of Prop. 1.7(a) also removed the blank line that separated parts (a) and (b), so "(b) Let $u_j=\dots$" now runs on in the same paragraph as (a) in the PDF. No content changes.
+  - Fix: insert an empty line between lines 561 and 562 of revision 1, before `(b) Let $u_j=(\cos\alpha_j,\sin\alpha_j)\in\R^2$.`.
+
+### Nothing else changed
+
+- No theorem, lemma or proposition statement changed outside M1 and M4.
+- No constant changed.
+- The theorem and section numbering is unchanged.
+- The author line, `\hypersetup` (PDF metadata) and the acknowledgment line are byte-identical to the audited version, and no names were introduced.
+
+### Build and md5
+
+- **Build.** A /tmp copy of the revised `main.tex` was compiled with four pdflatex passes:
+  - no LaTeX or package warnings;
+  - no undefined references or citations;
+  - no overfull or underfull boxes;
+  - 15 pp., PDF Author "Curated by Paata Ivanisvili".
+- **Shipped PDF.** Its extracted text is identical to that of this build, so `main.pdf` was built from this `main.tex`.
+- **md5.** The values for revision 1 in `STATUS.md` (line 23) and in `REVISIONS.md` match the files.

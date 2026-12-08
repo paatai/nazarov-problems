@@ -13,21 +13,17 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 62
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 63
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), intersection-twisted (17),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (14), rademacher-exponent (16), random-sparse-zygmund (18), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), schwartz-interpolation (20),
-skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), sqg-gradient-growth (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
+skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
 - wat-conjecture (N166, N228): writer running (bc-026c4c7a…).
 - hinf-large (N140): paper drafted (18:01 PT; 15 pp.); paper audits 1 (18:30 PT) and 2 (18:24 PT): both PASS WITH FIXES (no mathematical
   gap; local fixes); revision 1 done (18:37 PT; 15 pp.; REVISIONS.md); confirmation by both auditors: running.
-- tsirelson-moderate (N077): paper drafted (18:05 PT; 15 pp.); paper audit 1 (18:34 PT): PASS WITH FIXES (all proofs incl. the strengthened
-  uniform Theorem 1 and decoupling constant 1/16 check out; fixes: 3% threshold ≈ 7e−25, [BG17] credit, page range, λ_0 small); audit 2
-  (18:35 PT): PASS WITH FIXES (same points); revision 1 applied by the coordinator (REVISIONS.md; 15 pp.); re-review: audit 1 PASS (18:40 PT);
-  audit 2 running.
 - sphere-skeletons version 2 (N069 second pass: Lemma P for N = 3, dumbbell excluded): v2 drafted (18:00 PT; 33 pp.; new §8; v1 = commit
   ceb7129); v2 paper audits 1 (18:29 PT) and 2 (18:34 PT): both PASS WITH FIXES (audit 1: M1 proof of Thm 1.10(c), S1, C1, P1, P2;
   audit 2: Prop. 8.1 case ∞ ∈ A); v2 revision 1 by the writer (bc-21706606…): running.
@@ -164,7 +160,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - tsirelson-moderate (P067-Q7 / N077, moderate deviations of smooth linear statistics of GEF zeros under t/r → 0): constructor A (16:40 PT;
   unaudited) claims the full answer YES (Theorem 1: linear response uniform in r, no logs; Theorem 2: MDP under t/r → 0; Corollary 3: t = κr,
   κ → 0). Blind (17:09 PT): T1–T4 all VALID (independent proofs; T1 with error |λ|^{1/16}log^{3/2}). Hostile (17:17 PT): VALID, no fixes;
-  new AFAWCT. **VERIFIED → N077 SOLVED in repo.** Paper drafted (18:05 PT; 15 pp.); paper audits running.
+  new AFAWCT. **VERIFIED → N077 SOLVED in repo.** Paper FINAL (18:41 PT; 15 pp.; both paper audits pass revision 1).
 - hinf-large (P014-Q2 / N140, is H^∞ large in H²?): constructor A (16:55 PT; unaudited) claims the full answer YES (‖F‖_∞ < 143β^{−4};
   disc algebra large too; via anti-analytic partial minimization of Nazarov's functional). Hostile (17:24 PT): no fatal error; main
   theorems VALID (fixes expository; the conditional exponent-2 reading of §6.2 is wrong); new AFAWCT (ψ_j = z^j: Kislyakov 1981). Blind
