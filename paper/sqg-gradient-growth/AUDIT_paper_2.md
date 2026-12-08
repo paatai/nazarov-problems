@@ -248,3 +248,39 @@ After R1–R7, rebuild (three passes) and update `STATUS.md` (its claim that §1
 - **O10** If the writing rule is to be read as covering every company, drop the publisher's name from [KN12] (keep "Heidelberg").
 
 VERDICT: PASS WITH MINOR REVISIONS (required R1–R7; optional O1–O10).
+
+## Re-review of revision 1
+
+Done 2026-12-08, 01:05–01:08 UTC. Revised version: `main.tex` md5 789568179059fe732748b9a504e182c2 (699 lines), `main.pdf` md5
+bfac5afdbcd44bb65dc91663e45a762c (15 pp.). Read: `REVISIONS.md`, the revised `main.tex` and `STATUS.md`. `AUDIT_paper_1.md` not
+read.
+
+- **Method.** I diffed revision 1 against my scratch copy of the audited `main.tex` with R1–R7 applied (`/tmp/sqgaud2/rtest`, see
+  "Required changes"). Exactly two lines differ: 148 and 599. So R1, R2, R3, R4, R5 and R7 are applied verbatim (lines 399, 210 and
+  214, 184, 181, 172, 632), and nothing else in the paper changed.
+- **§7, line 599 (my R6, merged with the other audit's replacement of the same sentence).** New text: "By the proof of
+  Corollary~\ref{cor:qual}, $\cR(M\Theta_0)\to\infty$ as $M\to\infty$ whenever the inviscid solution from $\Theta_0$ has unbounded
+  Lipschitz norm; computations with two data and $M\le96$ cannot decide this and say nothing about the limit of $G$. The numbers
+  show …". CORRECT. ℛ(θ_0) is the growth ratio of a datum (line 85). For a fixed datum, normalised by Lemma 5.1, the proof of
+  Corollary 5.5 gives ℛ(MΘ_0) ≥ ‖∇Θ^{1/M}(S)‖_∞/a ≥ (‖∇Θ(S)‖_∞ − r‖∇²Θ(S)‖_∞ − κ_0SPe^L/(Mr²))/a for every S < T* and
+  r ∈ (0, π]. Hence lim inf_{M→∞} ℛ(MΘ_0) ≥ sup_{S<T*} ‖∇Θ(S)‖_∞/a, and this is ∞ when the Lipschitz norm is unbounded on [0, T*),
+  whether T* < ∞ or T* = ∞. The converse is not claimed. My R6 text is kept, and the false sentence "A fixed datum cannot give
+  $G\to\infty$" is gone.
+- **§1.3, line 148 (the other audit's change).** "Letting $M\to\infty$ in the proof of Theorem~\ref{thm:C} we obtain
+  (Corollary~\ref{cor:qual})". CORRECT, and more accurate than before. With M → ∞, the statement of Theorem C alone gives only
+  lim G_𝕋 ≥ ‖∇Θ(S)‖_∞/(2a), because of the hypothesis Γ ≥ 2Ka. The full bound (1.4) needs Lemmas 5.2 and 5.4 with δ → 0, which is
+  exactly the proof of Corollary 5.5. No error is introduced.
+- **Build.** I ran three pdflatex passes on a copy in `/tmp/sqgaud2/rev1`. There are no warnings, no undefined references or
+  citations and no over- or underfull boxes; the output is 15 pages, 462727 bytes. The text is identical to the committed `main.pdf`
+  (pdftotext). All 64 differing bytes lie in the creation and modification dates and the document ID, so the committed PDF was
+  built from revision 1. The committed PDF has Author "Curated by Paata Ivanisvili", with Creator and Producer empty.
+- **md5.** Both values above equal those recorded in `STATUS.md` and in `REVISIONS.md`.
+- **Names.** The required acknowledgment line is still line 636, directly before `\begin{thebibliography}` (line 638; line 637 is
+  blank). No other company, lab, product or agent name occurs in `main.tex`, `STATUS.md` or `REVISIONS.md`.
+- **`STATUS.md`** is now consistent with the paper on every point of this audit: §1.5 states the conditional status, the [Wu97]
+  note is updated, and the audit record is added. One optional point remains unchanged: `STATUS.md` says the script runs in
+  "under 1 s", while the docstring of `code/check_constants.py` still says "about 10 seconds" (O7).
+
+Remaining required changes: none.
+
+RE-REVIEW VERDICT: PASS.

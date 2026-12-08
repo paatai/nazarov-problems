@@ -1,19 +1,22 @@
 # Blind reconstruction (level 1) — target tsirelson-moderate (N077)
 
-**Status (2026-12-08, blind reconstructor, level 1): IN PROGRESS — §§0–3 (lemmas, T4, a-priori bounds, T1) written; §§4–6 (T2, T3, numerics, final table) being written.**
+**Status (2026-12-08, blind reconstructor, level 1): COMPLETE. Independent proofs written for all four claims: T1 VALID, T2 VALID, T3 VALID,
+T4 VALID (holds with constant $1/(16\varepsilon^2)$ instead of $1/(4\varepsilon^2)$, without the hypotheses $|\lambda|M\le1/16$, $\varepsilon\le1/2$). T1 is proved in the
+quantitative form $|\log\mathbb Ee^{\lambda X_r}/(\lambda^2V_r/2)-1|\le C_h|\lambda|^{1/16}\log^{3/2}(e/|\lambda|)$ for $r\ge r_*(h)$, $0<|\lambda|\le\lambda_*(h)$. No step is missing.
+Comparison with the constructor's written proof not done (forbidden at level 1).**
 
 Reading log. Read: `targets/ROLES.md`, `targets/tsirelson-moderate/blind_statements.md`, `NOTE.md` §§1–5 only (stopped before §6),
 `paper/gef-deviations/main.tex` (whole). Not read: `constructor_A.md`, `code_A/`, NOTE §6, `AUDIT.md`, `audit_hostile.md`, any other audit file.
 Level 1: only the hypotheses and the claimed statements T1–T4 were used.
 
-## Verdict table (preliminary, final table at the end of the file once §§3–5 are written)
+## Verdict table (details and a longer version in §6)
 
 | Claim | Verdict | Key idea |
 |---|---|---|
-| T4 | VALID (with the better constant 1/16; hypotheses \|λ\|M ≤ 1/16 and ε ≤ 1/2 not needed) | finite-dimensional complex Gaussian interpolation between the true covariance and its block-diagonal part; bounded gradient of ψ_ε; Riemann sums |
-| T1 | (being written) | |
-| T2 | (being written) | |
-| T3 | (being written) | |
+| T1 | VALID | one level of Bernstein blocks of side $L=\|\lambda\|^{-1/8}$ with corridors $3\sqrt{\log(1/\|\lambda\|)}$ and regularization $\varepsilon=\|\lambda\|$; blocks decoupled by T4 (error quadratic in $\lambda$); per-block third-order Taylor expansion; corridors and $\log\|\hat F\|\to\psi_\varepsilon(\hat F)$ bounded by Jensen-over-a-lattice-cell estimates that are quadratic in the exponent and extensive in area (cell side $\asymp\sqrt{\log(1/\|s\|)}$); Hölder; small $r$ by direct expansion (§3) |
+| T2 | VALID | T1 ⇒ CLT for bounded $t$; T1 ⇒ $t^{-2}\log\mathbb Ee^{\theta tZ_r}\to\theta^2/2$ for $t\to\infty$, then Chernoff + tilting at speed $t^2$; subsequences (§4) |
+| T3 | VALID | T1 at fixed small $\lambda$ + an approximate Gärtner–Ellis lemma at speed $r^2$ (§4) |
+| T4 | VALID (constant $1/16$ suffices; hypotheses $\|\lambda\|M\le1/16$, $\varepsilon\le1/2$ unnecessary) | complex Gaussian interpolation between the covariance and its block-diagonal part; $\|\partial\psi_\varepsilon\|_\infty=1/(4\varepsilon)$; Riemann sums (§1) |
 
 ---
 
@@ -304,3 +307,94 @@ error $\varepsilon_b(\lambda)$). Both are $\le C_h|\lambda|^{1/16}\log^{3/2}(e/|
   $N_b\,O(|\lambda|^3L^6)=\lambda^2r^2\,O(|\lambda|L^4)=\lambda^2r^2\,O(|\lambda|^{1/2})$. The blocks are small on the scale $|\lambda|^{-1/4}$ of the cgf, so no cumulant bounds are needed.
 - *(iv) Why there is no $\log^2r$.* The Gaussian decoupling error (T4′) is quadratic in $\lambda$, with prefactor $e^{-w^2/2}/\varepsilon^2$ made small by corridors of
   width only $3\sqrt{\log(1/|\lambda|)}$; the block size depends on $\lambda$ only, and there is a single level of blocks, so nothing is paid per dyadic scale.
+
+---
+
+## 4. From the cgf to the tails: T2 and T3 — VALID
+
+**Lemma 4.1 (approximately quadratic cgf ⇒ approximately Gaussian tail).** Let $W_j$ be real random variables, $a_j\to\infty$,
+$\Lambda_j(\theta):=a_j^{-1}\log\mathbb Ee^{\theta a_jW_j}\in(-\infty,\infty]$. Let $x>0$, $\rho\in(0,\frac14]$, $0\le\eta\le\rho^2/7$, and assume that for every
+$\theta\in[x,2x]$: $(1-\eta)\frac{\theta^2}2-o(1)\le\Lambda_j(\theta)\le(1+\eta)\frac{\theta^2}2+o(1)$ as $j\to\infty$. Then
+$$-(1+2\rho)\big(\tfrac12+2\rho+\eta\big)x^2\le\liminf_j\frac{\log\mathbb P\{W_j>x\}}{a_j}\le\limsup_j\frac{\log\mathbb P\{W_j>x\}}{a_j}\le-(1-\eta)\frac{x^2}2.$$
+
+*Proof.* Upper bound (Chernoff, $\theta=x$): $\mathbb P\{W_j>x\}\le e^{-a_jx^2}\mathbb Ee^{xa_jW_j}$, so $a_j^{-1}\log\mathbb P\le-x^2+(1+\eta)\frac{x^2}2+o(1)$.
+Lower bound (tilting): put $\theta=x(1+2\rho)$, $\mu=\rho x$; for large $j$, $\mathbb Ee^{\theta a_jW_j}<\infty$; let $d\mathbb Q_j=e^{\theta a_jW_j}d\mathbb P/\mathbb Ee^{\theta a_jW_j}$. Then
+$\mathbb Q_j\{W_j\ge\theta+\mu\}\le\mathbb E_{\mathbb Q_j}e^{\mu a_j(W_j-\theta-\mu)}=\exp\big(a_j[\Lambda_j(\theta+\mu)-\Lambda_j(\theta)-\mu(\theta+\mu)]\big)$ and, by the hypothesis at
+$\theta+\mu=x(1+3\rho)$ and $\theta$, the bracket is $\le\frac{(\theta+\mu)^2-\theta^2}2-\mu(\theta+\mu)+\eta\frac{(\theta+\mu)^2+\theta^2}2+o(1)=-\frac{\mu^2}2+\eta\frac{(\theta+\mu)^2+\theta^2}2+o(1)
+\le-\frac{\rho^2x^2}2+2.66\,\eta x^2+o(1)\le-0.12\rho^2x^2+o(1)$. Similarly $\mathbb Q_j\{W_j\le\theta-\mu\}\le\exp(a_j[\Lambda_j(\theta-\mu)-\Lambda_j(\theta)+\mu(\theta-\mu)])$
+with bracket $\le-\frac{\mu^2}2+\eta\frac{(\theta-\mu)^2+\theta^2}2+o(1)\le-0.22\rho^2x^2+o(1)$ (hypothesis at $\theta-\mu=x(1+\rho)$). So $\mathbb Q_j\{\theta-\mu<W_j<\theta+\mu\}\to1$,
+and since $\theta-\mu=x(1+\rho)>x$,
+$$\mathbb P\{W_j>x\}\ge\mathbb E e^{\theta a_jW_j}\,\mathbb E_{\mathbb Q_j}\big[e^{-\theta a_jW_j};\theta-\mu<W_j<\theta+\mu\big]\ge e^{a_j[\Lambda_j(\theta)-\theta(\theta+\mu)]}\,\mathbb Q_j\{\theta-\mu<W_j<\theta+\mu\}.$$
+Hence $\liminf a_j^{-1}\log\mathbb P\{W_j>x\}\ge(1-\eta)\frac{\theta^2}2-\theta(\theta+\mu)=-x^2(1+2\rho)\big[\frac12+2\rho+\frac{\eta(1+2\rho)}2\big]$. ∎
+
+**4.2 CLT (from T1).** Fix $\mu\ne0$ and put $\lambda_r=\mu/(ar)\to0$. For every $\eta>0$, T1 gives, for $r$ large,
+$|\log\mathbb Ee^{\mu Z_r}-\frac12\lambda_r^2V_r|\le\eta\cdot\frac12\lambda_r^2V_r$, and $\frac12\lambda_r^2V_r=\frac{\mu^2}2\frac{V_r}{a^2r^2}\to\frac{\mu^2}2$. So $\mathbb Ee^{\mu Z_r}\to e^{\mu^2/2}$ for all real $\mu$;
+by Curtiss's theorem (convergence of moment generating functions on a neighbourhood of $0$ implies convergence in law) $Z_r\Rightarrow N(0,1)$,
+and by Pólya's theorem (continuous limit) $\sup_x|\mathbb P\{Z_r>x\}-\bar\Phi(x)|\to0$ and $\sup_x|\mathbb P\{Z_r<-x\}-\bar\Phi(x)|\to0$.
+
+**4.3 Proof of T2.** Let $t(r)>0$ with $t/r\to0$, and suppose the upper-tail statement fails. Then there are $\delta_0>0$ and $r_j\to\infty$ with
+$|\log\mathbb P\{Z_{r_j}>t_j\}/\log\bar\Phi(t_j)-1|\ge\delta_0$, $t_j=t(r_j)$ (note $\log\bar\Phi(t)<-\log2$ for $t>0$). Pass to a subsequence with $t_j\to t_\infty\in[0,\infty]$.
+- $t_\infty<\infty$: by 4.2, $\mathbb P\{Z_{r_j}>t_j\}-\bar\Phi(t_j)\to0$, while $\bar\Phi(t_j)\ge\bar\Phi(t_\infty+1)>0$ eventually; so $\log\mathbb P\{Z_{r_j}>t_j\}-\log\bar\Phi(t_j)\to0$ and,
+  as $|\log\bar\Phi(t_j)|\ge\log2$, the ratio tends to $1$: contradiction.
+- $t_\infty=\infty$: put $W_j=Z_{r_j}/t_j$, $a_j=t_j^2$. For fixed $\theta$, $\Lambda_j(\theta)=t_j^{-2}\log\mathbb Ee^{\lambda_jX_{r_j}}$ with $\lambda_j=\theta t_j/(ar_j)\to0$ (here $t/r\to0$
+  is used), so by T1 and $V_r/(a^2r^2)\to1$, $\Lambda_j(\theta)\to\theta^2/2$. Lemma 4.1 with $x=1$, $\eta=0$ and any $\rho\in(0,\frac14]$, then $\rho\to0$, gives
+  $t_j^{-2}\log\mathbb P\{Z_{r_j}>t_j\}\to-\frac12$. By the Mills-ratio bounds $\frac t{1+t^2}\varphi(t)\le\bar\Phi(t)\le\frac{\varphi(t)}t$, $t_j^{-2}\log\bar\Phi(t_j)\to-\frac12$; the ratio tends to $1$: contradiction.
+
+The lower tail is the same statement for $-Z_r$ (T1 covers $\lambda<0$; equivalently replace $h$ by $-h$). ∎
+
+*Remark.* This answers the question quoted in NOTE §1 (with the centred statistic $\bar n$, as corrected by Tsirelson): Theorem 1.4 of the ICM survey
+holds under $t/r\to0$. By paper Corollary `cor:tsirelson` it fails at $t=Kr$ for large $K$, and T3 describes $t=\kappa r$ with small $\kappa$.
+
+**4.4 Proof of T3.** $\{\pm Z_r>\kappa r\}=\{\pm X_r>\kappa ar^2\}$. Put $W_r=X_r/(ar^2)$, $a_r=r^2$, so $\Lambda_r(\theta)=r^{-2}\log\mathbb Ee^{(\theta/a)X_r}$. Fix $\rho\in(0,\frac14]$
+and $\eta=\rho^2/7$. By T1 (with $\eta/3$) there is $\theta_0(\rho)>0$ such that for $0<|\theta|\le\theta_0$ and $r\ge r_1$:
+$\log\mathbb Ee^{(\theta/a)X_r}\in[(1-\frac\eta3),(1+\frac\eta3)]\cdot\frac{\theta^2}2\frac{V_r}{a^2}$; as $V_r/(a^2r^2)\to1$, $(1-\eta)\frac{\theta^2}2-o(1)\le\Lambda_r(\theta)\le(1+\eta)\frac{\theta^2}2+o(1)$.
+For $0<\kappa\le\theta_0/2$ all $\theta\in[\kappa,2\kappa]$ qualify, and Lemma 4.1 with $x=\kappa$, applied along arbitrary sequences $r_j\to\infty$, gives
+$$(1-\eta)\frac{\kappa^2}2\le c_+(\kappa)\le C_+(\kappa)\le(1+2\rho)\Big(\frac12+2\rho+\eta\Big)\kappa^2\qquad(0<\kappa\le\theta_0(\rho)/2).$$
+Letting $\kappa\downarrow0$ and then $\rho\downarrow0$: $\lim_{\kappa\downarrow0}c_+(\kappa)/\kappa^2=\lim_{\kappa\downarrow0}C_+(\kappa)/\kappa^2=\frac12$. For $c_-,C_-$ apply the same to $-X_r$ (negative $\lambda$ in T1). ∎
+
+(Consistency: paper Theorem `thm:large` gives $c_h\kappa^2/\log(e/\kappa)\lesssim c_\pm(\kappa)\le C_\pm(\kappa)\lesssim\kappa^2$ in the unstandardized normalization; T3 is
+the answer to its Problem "Small $\kappa$", $c_\pm\sim C_\pm\sim\kappa^2/(2\sigma^2\|\Delta h\|_2^2)$ in that normalization.)
+
+---
+
+## 5. Numerics (evidence only; `code_blind/`, single-threaded, a few seconds to a minute)
+
+- `constants.py`: the values quoted in §0.3: $c(\frac12)=0.265903<\gamma/2$; $C_2=4.57100$ and $m_2(\varepsilon)/\varepsilon^2$ increasing to $C_2$ as $\varepsilon\downarrow0$
+  ($4.397$ at $\varepsilon=\frac12$, $4.5710$ at $\varepsilon=10^{-3}$); $\mathbb E|\bar u_\varepsilon|^6=6.357,\,4.833,\,0.836,\,0.0178$ for $\varepsilon=0,\,0.01,\,0.1,\,0.5$ (Monte Carlo with
+  $4\cdot10^6$ samples: $6.370,\ -,\ 0.838,\ 0.0178$); $e_1(\varepsilon)=1.328,\,1.221,\,1.070$ for $\varepsilon=0,\,0.1,\,0.5$; $\operatorname{Var}\log|\zeta|=\pi^2/24$ to 12 digits.
+- `t4_two_point.py`: two circular standard Gaussians with correlation $c$, $\rho=|c|^2\in\{0.01,0.1,0.4,0.8\}$, functional
+  $\exp(\lambda a_1\psi_\varepsilon(V_1)+\lambda a_2\psi_\varepsilon(V_2))$ with exponents $\alpha_k=\lambda a_k/2\in\{\pm0.05,\pm0.5,\pm2,(-3,1)\}$, $\varepsilon\in\{0.5,0.2,0.05\}$,
+  computed by quadrature against Kibble's bivariate exponential density (mass error $4\cdot10^{-13}$). The ratio of
+  $|\log\mathbb E\Phi-\sum\log\mathbb E\Phi_k|$ to the T4′ bound $|\alpha_1\alpha_2||c|/(2\varepsilon^2)$ (constant $1/16$) is at most $0.240$ (at $\varepsilon=0.5$, $\rho=0.8$,
+  $\alpha_1=\alpha_2=0.5$); with the claimed constant $1/4$ it is at most $0.06$.
+- Not shown by numerics: anything about T1–T3 (exponential moments of $X_r$ at speed $r^2$ are not accessible by simulation).
+
+---
+
+## 6. Final verdicts, dependencies, and what an auditor should check
+
+| Claim | Verdict | Key idea |
+|---|---|---|
+| **T1** | **VALID** (even quantitative: relative error $\le C_h\|\lambda\|^{1/16}\log^{3/2}(e/\|\lambda\|)$ for all $r\ge r_*(h)$, and $r_1$ can be taken independent of $\eta$) | single level of blocks of side $L=\|\lambda\|^{-1/8}$, corridors $3\sqrt{\log(1/\|\lambda\|)}$, regularization $\varepsilon=\|\lambda\|$; T4′ decouples (error $\lambda^2r^2O(\|\lambda\|^{5/2})$); third-order Taylor per block (error $\lambda^2r^2O(\|\lambda\|^{1/2})$); corridors and regularization by Jensen-over-a-lattice-cell bounds quadratic in the exponent and extensive in area, cell side $\ell\asymp\sqrt{\log(1/\|s\|)}$; Hölder with $q=\|\lambda\|^{-1/16}$; small $r$ ($r<3\|\lambda\|^{-1/8}/R_0$) by a direct Taylor expansion of the whole cgf |
+| **T2** | **VALID** | T1 ⇒ convergence of $\mathbb Ee^{\mu Z_r}$ ⇒ CLT, uniform by Pólya (bounded $t$); for $t\to\infty$, $t^{-2}\log\mathbb Ee^{\theta tZ_r}\to\theta^2/2$ because $\lambda=\theta t/(ar)\to0$, then Chernoff + exponential tilting (Lemma 4.1) at speed $t^2$; arbitrary $t(r)$ by subsequences; both tails by $\lambda\mapsto-\lambda$ |
+| **T3** | **VALID** | T1 at fixed small $\lambda$ gives the cgf at speed $r^2$ up to a relative error $\eta$; Lemma 4.1 with $\eta\le\rho^2/7$ gives $(1-\eta)\kappa^2/2\le c_\pm\le C_\pm\le(1+2\rho)(\frac12+2\rho+\eta)\kappa^2$ for small $\kappa$ |
+| **T4** | **VALID**, with the better constant $\lambda^2M^2/(16\varepsilon^2)$; the hypotheses $\|\lambda\|M\le\frac1{16}$ and $\varepsilon\le\frac12$ are not needed | complex Gaussian interpolation $V_t=\sqrt t\hat F+\sqrt{1-t}\tilde F$ ($\tilde F$ = independent copies on the squares) for Riemann sums; $\frac d{dt}\log\mathbb E\Phi(V_t)=\sum_{\text{different squares}}K\,\lambda^2a_\alpha a_\beta\,\mathbb E^{\Phi}[\partial\psi_\varepsilon\bar\partial\psi_\varepsilon]$ and $\|\partial\psi_\varepsilon\|_\infty=\frac1{4\varepsilon}$ |
+
+**Logical structure.** T4′ (§1) + Props. 2.1–2.2 (§2) + Lemma 0.5 ⇒ T1′ (§3) ⇒ CLT, T2, T3 (§4). External inputs: (P1)–(P6) from the paper
+(hypotheses checked in §0.2), the given variance asymptotics (used only as $V_r\ge\frac12a^2r^2$ for $r\ge r_*$ and $V_r/(a^2r^2)\to1$), Gaussian integration by
+parts, Curtiss's and Pólya's theorems, and the Mills-ratio bounds. Not used: the Seip–Wallstén theorem, Theorems 1.1–1.3 of the paper, cumulant bounds,
+Tsirelson's hierarchical results, the exact covariance kernel.
+
+**Issues found in the claimed statements.** None affecting validity. T4 is stated with a constant 4 times larger than necessary and with two
+superfluous hypotheses. T1 holds in a stronger, quantitative form.
+
+**Where an auditor should look first.** (a) Lemma 1.1: the passage from the real interpolation formula to $\sum(C-C')_{jl}\partial_j\bar\partial_l$ uses that
+both $U$ and $U'$ are circular (zero pseudo-covariance); if either were not, terms $\partial_j\partial_l$ would appear. (b) Lemma 0.3 and Prop. 2.2: the
+linear term $\frac12|\beta|\log\nu_+\le\frac12\varepsilon_\ell$ coming from the variance inflation $\nu_+$ in Lemma 0.1 is absorbed only because $\varepsilon_\ell\le4.05\tau s^2$,
+i.e. because the cell side $\ell_B$ depends on $s$. (c) §3.2: every exponent fed into Props. 2.1–2.2 satisfies $|\lambda|\le|s|\le2|\lambda|^{15/16}$, which gives
+$\ell\le\bar\ell$ and $|s|\ell^2G\le1$ (condition (C3)); every $\mu$ fed into (M) satisfies $\frac12|\lambda|\le|\mu|\le2|\lambda|$. (d) The split into regimes (a) and (b)
+covers every $r\ge r_*$ for every $|\lambda|\le\lambda_*$.
+
+**Comparison with the written proof.** Not performed: at level 1 the constructor's file may not be read. The mechanism reconstructed here is the
+one listed in NOTE §4(ii) (Bernstein blocks of side $L(\lambda)$ with corridors $w(\lambda)$, using the Gaussian structure); the coordinator can compare the
+two proofs step by step against §§1–4 above.
