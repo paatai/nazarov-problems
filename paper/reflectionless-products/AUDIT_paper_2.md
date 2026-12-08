@@ -226,12 +226,88 @@ Checked so far:
 
 ## 3. STATUS.md flagged items
 
-(pending)
+1. **Items found only by the hostile audit (Lemma 8.1, Lemma 8.2, Remark 8.3, Lemma 8.4).** I re-derived all four and
+   they are correct.
+   - Lemma 8.1: see Problem 3 in §2.
+   - Lemma 8.2: the integration by parts and its sign, and the Dyda constant, were rechecked, with numerics in §1.
+   - Remark 8.3: $F_j'$ is a constant multiple of the fractional Laplacian of $\rho_j=(1-v^2)_+^{\beta/2}v^{2j}$, so by Dyda it is a
+     polynomial of degree $2j$. Since $\rho_j$ is even and $k$ is odd, $F_j$ is odd with $F_j(0)=0$. The nonvanishing of the
+     leading coefficient is taken from Dyda's "of degree $n$" (and seen numerically, §8.3(f)).
+   - Lemma 8.4: (H1) holds; $F_\nu=0$ a.e. on the slabs by hypothesis; $F_\nu(\frac12)=0$ because $\sigma\mapsto1-\sigma$ preserves
+     $\nu|_{[0,1)}$ up to a null set and $\Phi_1$ is odd; then Lemmas 3.4 and 3.6(v) apply.
+2. **Proposition 4.3 and Theorem D(iii).** Rechecked (§1): $G(j)$, the discrete Fourier step, and $S(2\pi r/N)\ne0$ unless
+   $2r=N$, with Lemma 4.2 proved.
+3. **Additions made when the paper was written.** Each one was rechecked and is correct.
+   - The convention $k(0)=0$ and the periodic kernel: Lemma 3.6 and Corollary 3.7; Remark 3.8 is homogeneity,
+     $\sum_mk(t-mP)=P^{-\beta}\sum_mk(t/P-m)$.
+   - Remark 2.9(b), (c).
+   - Remark 4.1(a)–(c). In (a), for $\delta\in(-1,-\frac14]$ we have $A_1>0$ and $A_2\ge0$, so $aA_1+bA_2>0$ for positive weights, and
+     $\delta=\frac12$ is a collision.
+   - Corollary E and its proof by Hausdorff measure; Remark 4.4(a); Lemma 5.1 in the clamp form.
+   - Remark 6.1(a): $B(\lambda+1,1-\beta)+B(\beta-\lambda-1,1-\beta)$ with $\lambda+1=\beta-\lambda-1=\frac\beta2$, checked numerically.
+   - Remark 7.1(b); the paragraph after Lemma 8.1; Problems 1–5; the small-$l$ heuristic, which is labelled.
+4. **Remark 4.4(b).** Explicitly "not claimed", supported only by the numerics of §8.3(c), which I reproduced (item 9).
+   Neither the uncited physical description in §1.4 nor the convexity remark claims novelty. A pointer to the
+   one-dimensional periodic-crystallization literature is optional (§5(b)).
+5. **Citations.**
+   - [JN2, Proposition 3.3]: correct as cited (checked in `data/src/P104/main.tex` l. 383 and in the PDF text, p. 10).
+     The hostile audit's alternative attribution is not used.
+   - [Dy] and [Ge]: checked by me in the sources (§2).
+   - [Ma, p. 283]: excerpt only (§2).
+   - [KP]: cited without a theorem number for the real-analytic implicit function theorem, which is acceptable.
+6. **Companion papers.** The [RG] and [SM] titles match the current `main.tex` files (rechecked during this audit), and
+   the single [RG] sentence is accurate (§2). As STATUS says, the [RG] title should be rechecked when that paper is
+   final.
+7. **Literature statements.** Hedged and consistent with the cited works (§2).
+8. **Material not included.** Nothing in the paper depends on hostile F8(ii), F8(iii) or constructor Lemma 2.5.
+9. **Numerical scripts.** I reran all nine scripts of `code/` in a fresh /tmp copy. Every output file is identical to the
+   committed `*_output.txt`. Every number quoted in §8.2 and §8.3 appears in these outputs, including:
+   - $35$ sample points, $4.85\cdot10^{-11}$, $6.4\cdot10^{-12}$, $9.1\cdot10^{-13}$, $0.0131$–$0.1266$;
+   - $7.19\cdot10^{-8}$, $|G|\le3.7\cdot10^{-13}$, spread $1.0\cdot10^{-11}$, gaps $1.031067$, $1.007622$, $0.961312$, $3.5\cdot10^{-12}$,
+     $-2.9422$, $-4.1807$, $1.7\cdot10^{-21}$;
+   - $6.6\cdot10^{-13}$, $3.2\cdot10^{-12}$, $2.5\cdot10^{-10}$;
+   - $5.5\cdot10^{-30}$, $6.3\cdot10^{-30}$, $16.474873$, $6.980081$;
+   - $2.9\cdot10^{-30}$, $1.1\cdot10^{-24}$, $1.6\cdot10^{-30}$, $1.2\cdot10^{-30}$;
+   - the slab residuals and masses (for example $2.03$–$2.24\cdot10^{-15}$, $0.065036$, $0.527887$, $2.018616$, $1.446285$), and
+     $|F_\nu|\le6.327\cdot10^{-11}$ against an atom field of $0.906879$.
+
+   The tail-order docstring correction does not affect any quoted number. My own checks (§1) do not use these scripts and
+   agree with them.
 
 ## 4. Build, metadata, author line, acknowledgment
 
-(pending)
+- **Build.** I compiled `main.tex` (same md5) in a fresh /tmp directory with four pdflatex passes. There were no
+  warnings, no undefined references or citations, and no overfull or underfull boxes; the only log line containing
+  "warning" is a package name. The output has 20 pages. The committed and rebuilt PDFs differ only in /CreationDate,
+  /ModDate and /ID, and their extracted texts are identical. The md5 sums match STATUS.md.
+- **Author line and metadata.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` has no affiliation, address or
+  email. In the PDF metadata, Author is "Curated by Paata Ivanisvili", Title is the paper title, and Creator and Producer
+  are empty.
+- **Acknowledgment.** An unnumbered subsection "Acknowledgments" immediately before the bibliography (l. 802–803)
+  consists of exactly the prescribed sentence. This is the only mention of companies, products or agents in `main.tex`
+  and in the PDF text (one occurrence each). There is none in `code/` or `STATUS.md`.
+- **Bibliography.** Nine items.
+  - Every DOI matches its Crossref record (title, journal, volume, issue, pages, year): [Dy] FCAA 15(4) 536–555 (2012);
+    [Ge] TAMS 101(1) 75–90 (1961); [JN1] JAM 135(2) 599–638; [JN2] JEMS 21(2) 549–583; [JNRT] Memoirs 266, no. 1293;
+    [KP]; [Ma].
+  - arXiv identifiers and versions match the arXiv API: 1103.3387v2, 1409.8556v1, 1507.08329v1, 1602.02821v2.
+  - [JN1] uses the journal title ("general theory"); the arXiv title says "Basic Theory", which is fine.
+  - [RG] and [SM] are as in §2.
 
-## 5. Minor remarks (optional)
+## 5. Minor remarks (optional, not required)
 
-(pending)
+(a) **Priority for the case used here.** Getoor notes that for $N=1$ and $0<\alpha<1$, the case $\alpha=\beta$ of Lemma 8.2, the
+formula was first obtained by J. Elliott. Optionally, in §1.4 after "\cite[Theorem~5.2 and (5.5)]{Ge}", add "; for $N=1$
+and $0<\alpha<1$ it is due to Elliott \cite{El}, as Getoor notes", with the entry "J. Elliott, \emph{Absorbing barrier
+processes connected with the symmetric stable densities}, Illinois J. Math. \textbf{3} (1959), 200--216." This is the
+reference as printed in [Ge], ref. 4; its DOI would still need to be checked.
+
+(b) **Periodic-crystallization literature.** The physical description in §1.4 ("equilibrium equations of a
+one-dimensional periodic system of weighted particles with the pair interaction $-|t|^{1-\beta}$") and Remark 4.4(b)
+could point to the classical one-dimensional crystallization results for convex interactions (the hostile audit's
+pointers). The paper claims nothing there, so this is optional. I checked that the description is right: for a periodic
+configuration with symmetric summation, $\sum_rw_rE(q_r)=0$ by oddness of $\Phi_P$, so "equal field at all atoms" is
+"zero force".
+
+(c) **Abstract.** "an explicit one-parameter family of reflectionless periodic configurations of hyperplanes that are not
+equally spaced": the family of Theorem C contains the equally spaced case $\delta=0$. This is harmless.

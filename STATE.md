@@ -356,7 +356,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   fields q∗W (decay β > 2); optimality; upper tail conditional on Lemma U. Blind (09:54 PT): L1–L3 VALID. Hostile (09:56 PT): valid with minor fixes (Morrey repair; credit Basu–Dembo–Feldheim–Zeitouni).
   **VERIFIED → N095 PARTIAL.** Paper writer (bc-edc0d15c…) running.
 - continuous-factorization (P131-Q2 / N215): constructor A done (09:38 PT; unaudited): factorization for white-in-time mollified noise, d ≥ 3, open L²
-  region, every σ < 1 with polynomial rate; sharp (ballistic rays); time-correlated fields open. Hostile (bc-41c45f01…), blind (bc-96fad223…): running.
+  region, every σ < 1 with polynomial rate; sharp (ballistic rays); time-correlated fields open. Blind (09:59 PT): M1–M3 VALID (M2 even with exponent
+  (d−2)/d; M3 needs β > 0). Hostile (bc-41c45f01…): running.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

@@ -114,7 +114,8 @@ $\sup_xE_xe^{\gamma I}\le S_\gamma$ (expand and use $E_x[I^k/k!]\le a_k$), and u
 $$m\le S_{\beta^2}\le \frac{M}{1-\varrho},\qquad S:=S_{p\beta^2}\le \sum_kM(p\varrho)^k=\frac{2M}{1-\varrho}$$
 (since $p\varrho=(1+\varrho)/2$). By Jensen, $E_xe^{\beta^2 I}\le S^{1/p}$. $\square$
 
-**Lemma 7 (tail of the replica overlap).** For $m\ge1$, $\ell>0$:
+**Lemma 7 (tail of the replica overlap).** (In Lemmas 7–8, $m,n,j,k$ are summation indices; elsewhere $m:=E_0e^{\beta^2I}$.)
+For $m\ge1$, $\ell>0$:
 $$b_m(\ell)\le c_1\Big(\frac m\ell\Big)^{\frac{d-2}2}\sum_{j=1}^me_{j-1}a_{m-j},\qquad c_1:=\frac{2\|R\|_1}{(d-2)(4\pi)^{d/2}} .$$
 Consequently, under (A),
 $$\tau(\ell):=\sum_m\beta^{2m}b_m(\ell)=E_0\big[e^{\beta^2I}-e^{\beta^2I(0,\ell)}\big]\le K_1\,\ell^{-\frac{d-2}2},
@@ -205,7 +206,7 @@ middle factor and the denominator), $\mathrm{Br}|_{J_\ell}=\psi\,P_\ell$ with
 $$\psi=\psi(B_\ell,B_{T-\ell}),\qquad \psi(a,b)=\frac{p_{T-2\ell}(b-a)}{p_T(0)}=\Big(\frac T{T-2\ell}\Big)^{d/2}e^{-|b-a|^2/2(T-2\ell)} .$$
 So $\widetilde{\mathcal W}-AB=\Xi((\psi-1)P_\ell)$ and, by Lemma 1 (its integrability condition is the bound proved now),
 $$\|\widetilde{\mathcal W}-AB\|_2^2=E^{P_\ell\otimes P_\ell}\big[(\psi-1)(\psi'-1)e^{\beta^2I_1}e^{\beta^2I_2}\big],$$
-where $B,B'$ are independent with law $P_\ell$, $\psi'=\psi(B'_\ell,B'_{T-\ell})$, $I_1=\int_0^\ell R(B_r-B'_r)dr$,
+where $B,B'$ are independent paths with law $P_\ell$ (not the variable $B$ of Step 2), $\psi'=\psi(B'_\ell,B'_{T-\ell})$, $I_1=\int_0^\ell R(B_r-B'_r)dr$,
 $I_2=\int_{T-\ell}^TR(B_r-B'_r)dr$. For $T\ge4\ell$: $(T/(T-2\ell))^{d/2}\le2^{d/2}$, $(1-x)^{-d/2}-1\le d2^{d/2}x$ for
 $x=2\ell/T\le1/2$, and $1-e^{-y}\le y$ with $y\le|b-a|^2/T\le2(|a|^2+|b|^2)/T$, so
 $$|\psi(a,b)-1|\le2^{d/2+1}\big(d\ell+|a|^2+|b|^2\big)/T .$$
@@ -236,7 +237,7 @@ give the exponent $(d-2)/d$; I did not carry this out. The claimed exponent is w
 
 Recall $\delta^{y,t}_{x,s}=\mathcal W^{y,t}_{x,s}-Z^\infty_{x,s}Z^{y,t}_{-\infty}$.
 
-**Lemma 9 (slope correction of the point-to-line limits).** Under (A), for $|v|\le1$:
+**Lemma 9 (slope correction of the point-to-line limits).** Under (A), for $0<|v|\le1$ ($v=0$ is trivial):
 $$0\le m-c_v\le K_5\,|v|^{\frac{2(d-2)}d},\qquad\text{hence}\qquad
 \|Z^{\infty,(v)}_{x,s}-Z^\infty_{x,s}\|_2=\|Z^{y,t,(v)}_{-\infty}-Z^{y,t}_{-\infty}\|_2\le(2K_5)^{1/2}|v|^{\frac{d-2}d},$$
 with $K_5:=\tfrac12S^{1/p}c_q+K_1$, $c_q:=\tfrac12\,2^{1/(2q)}e^{q}\,(1+\|N_1^2\|_{2q})$, $N_1$ a standard normal.
