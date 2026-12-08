@@ -1,5 +1,5 @@
-STATUS (2026-12-08 03:58 UTC, constructor B): Task 1 written (§§0–3: (N93-P) proved with explicit constant, Theorem A and
-Corollaries A1–A5 unconditional). In progress: §4 (Task 2), ledger. Not audited.
+STATUS (2026-12-08 03:59 UTC, constructor B): Task 1 written (§§0–2: (N93-P) proved with explicit constant, Theorem A and
+Corollaries A1–A5 unconditional). Task 2 numerics done (`code_B/`); in progress: §3 (Task 2 write-up), ledger. Not audited.
 
 # Constructor B — zygmund-exponent (N133 / P005-Q4): making Theorem A unconditional; gain per step on multi-scale sets
 

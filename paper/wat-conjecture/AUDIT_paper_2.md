@@ -318,3 +318,132 @@ N228 SOLVED (case k = 0), and rates open. The verified audits required wording f
   the local subordination, which were re-derived here.
 - No step depends on numerics.
 - The novelty claim is hedged appropriately. A literature search cannot exclude an unindexed resolution.
+
+---------------------------------------------------------------------------------------------------------------------------
+
+## Re-review of revision 1
+
+**Verdict: PASS.** No required fix remains. (Re-review of 2026-12-08.)
+
+The re-reviewed files are revision 1: `main.tex` md5 6513adb26ac2bb355ad99d88e55bae03 and `main.pdf` md5
+24e420ded2d86535b487fb813b14fa59. I compared them with the audited original (see the header of this report) and read
+`REVISIONS.md` and the revised paper. I did not read the other paper audit.
+
+### R1. My required fixes
+
+- **M1 (Example 7.5, l. 435): applied verbatim.** "This is a Blaschke product" is kept. My sentence on the singular inner
+  factor of \(R_K=B/P_K\) is inserted before "The zeros of \(B\) are the \(2^k\)-th roots of \(s_k\)". The claim is now
+  proved.
+- **C1 (§1.2, l. 91, and Remark 4.6(a), l. 286): applied.** Both places now say "open set \(V\subset\mathbb T\)".
+  - In §1.2 the fix is merged with the other audit's fix of the hypothesis. The text now reads: "\(\lvert\varphi\rvert=1\) on
+    an open set \(V\subset\mathbb T\) across which \(\varphi\) continues analytically and \(\lvert\varphi\rvert<1\) a.e. on
+    \(\mathbb T\setminus V\)". This matches the hypotheses of [NS, Proposition 2.3] more closely than my replacement did.
+  - The "in particular" step to [NS, Corollary 2.4] is now valid. Take for \(V\) the complement of the singular set: there
+    \(\varphi\) continues analytically with \(\lvert\varphi\rvert=1\), and \(\mathbb T\setminus V\) is null.
+  - The local argument of Remark 4.6(a) works on any open set.
+- **C2 (§1.2, l. 91): applied, reworded.**
+  - [NS, §2, Remark (c)] now supports only "Rotations other than the identity are not WAT".
+  - The identity is treated separately: "trivially WAT with symbol 1, since \(S^{*n}S^n=I\)". This is correct because
+    \(S\) is an isometry.
+- **C3 (l. 91, l. 363, l. 411): applied in all three places.**
+  - At l. 91, [NS, Proposition 2.1] is attached to "WAT with symbol 0", and the formula is justified by
+    \(\varphi^n=z^n(\varphi/z)^n\).
+  - At l. 411 the text is my replacement, verbatim.
+  - At l. 363 the formula reads \(\widehat{\varphi^n}(n)=g(0)^n=\varphi'(0)^n\), after "compare [NS, Proposition 2.1]; here".
+    This is correct, because the first sentence of Remark 5.6 defines \(g=\varphi/z\).
+- **C4 (§1.2, l. 91): applied, with two correct additions from the other audit.**
+  - The Cesàro mean-square statement is now credited to the proof of [NS, Theorem 2.2]. [Sh2] is credited only with the
+    strong convergence of the \((C,\alpha)\) means.
+  - Addition 1: "for a non-rotation the diagonals tend to 0 in the Cesàro \((C,\alpha)\) sense (see [Shy, §1])". This
+    follows from [Sh2, Theorem 4]: for \(\varphi\) other than the identity, the \((C,\alpha)\) means of
+    \(S^{*n}C_\varphi S^n\) tend strongly to 0. Up to an index shift, each diagonal is a sequence of matrix entries of these
+    operators. Shayya's introduction states the same fact and credits it to [Sh2].
+  - Addition 2: "[Shy, (2)]" is placed next to "[AK2, (1.2)]". Shayya's display (2) is the mean-square statement, and he
+    credits it to [NS], consistent with the new wording.
+  - Pinpoint caveat: the copies of Shayya's paper available to me do not show section numbers. The cited sentence is in the
+    Introduction, which is the paper's first section. So "§1" is right if the sections are numbered and harmless if they
+    are not.
+
+### R2. The other changes
+
+I checked each change against its source or re-derived it. None introduces an error.
+
+- **§1.4, l. 118.** "Lemma 3.1 and Corollary 3.2 only recall it" replaces "our Section 3 only recalls it". Lemma 3.1 is the
+  Nazarov–Shapiro identity, and Corollary 3.2 is their sufficient condition \(\lambda_0\ll m\). The narrower wording is
+  accurate.
+- **(F5), l. 146 (Folland parenthesis).**
+  - [Fo, Theorem 2.33] (Egorov) holds for any finite measure.
+  - [Fo, Exercise 2.44] (Lusin) is stated for functions on an interval.
+  - Parametrizing \(\mathbb T\) by \([0,2\pi)\) and using the inner regularity of \(m\) transfers it to the circle.
+- **[Sh3] (LaTeX key `Sh10`).** The text is unchanged. Section 4 of this report already verified it, including the pinpoint
+  p. 137.
+- **Appendix heading, l. 506 (\texorpdfstring).** The original build gave three hyperref warnings "Token not allowed in a PDF
+  string"; the revised build gives none. The printed heading is unchanged.
+- **Lemma 5.2, l. 312 (power branch).**
+  - The branch \(w^{\pi/\alpha}=\lvert w\rvert^{\pi/\alpha}e^{i\pi\arg w/\alpha}\), \(-\varepsilon<\arg w<\alpha+\varepsilon\),
+    is well defined and holomorphic, since the sector has opening \(\alpha+2\varepsilon<2\pi\).
+  - It agrees with the principal power when \(\alpha+\varepsilon\le\pi\).
+  - When \(\alpha+\varepsilon>\pi\), which \(0<\varepsilon<\alpha/2\) allows, the old "principal power" jumps across the
+    negative axis inside the sector. So the fix is a real gain in precision.
+  - The rest of the proof is unchanged and correct.
+- **Remark 5.5(i), l. 353.** "compact subset" matches Theorem 5.4(a), which is stated for compact \(K\subset O_>\).
+- **Rate sentences, l. 416 (§7) and l. 474 (§9).**
+  - The new wording is "the decay is exponential unless the closed set \(\{\beta\le1\}\) is nonempty". This is the
+    contrapositive of Proposition 7.1, which gives exponential decay when \(\beta>1\) on \(\mathbb T\).
+  - The old wording, "slow decay can only come from ...", suggested more localization than the paper proves.
+- **Optional wording fixes.**
+  - l. 469: Gessel's \(\psi\) is renamed \(H\), with a note. The displayed identity is [Ge, (2.1.4)] with \(H\) for \(\psi\).
+    Elsewhere \(H\) occurs only in the Hardy-space notation \(H^2\) and \(H^\infty\), so the symbols do not clash.
+  - l. 482 (my P2) and l. 413 (my P3): my texts, verbatim.
+  - l. 416: see the rate sentences above.
+
+Optional and pre-existing (not introduced by revision 1, and not affecting the verdict):
+
+- **The problem.** In the proof of Lemma 5.2, the clause "C maps ... the closed lower half-plane minus \([0,\infty)\) into
+  \(\mathbb C\setminus(\mathbb D\cup I)\)" fails at the pole \(s=-i\) of the Cayley map.
+- **Why the conclusion still holds.** On the rest of the sector the power map takes arguments in
+  \((-\varepsilon\pi/\alpha,0)\cup[\pi,\pi+\varepsilon\pi/\alpha)\). Since \(\varepsilon\pi/\alpha<\pi/2\), its image misses
+  \(-i\).
+- **Possible wording:**
+  - replace `and it maps the rest of the sector into the closed lower half-plane minus $[0,\infty)$;` with
+    `and, since $\eps\pi/\alpha<\pi/2$, it maps the rest of the sector into the closed lower half-plane minus $[0,\infty)\cup\{-i\}$;`
+  - replace `and the closed lower half-plane minus $[0,\infty)$ into` with
+    `and the closed lower half-plane minus $[0,\infty)\cup\{-i\}$ into`.
+
+### R3. Nothing else changed
+
+- **Changed lines.** A line-by-line comparison with the audited original shows the same number of lines and exactly 15
+  changed lines: 91, 118, 146, 286, 312, 353, 363, 411, 413, 416, 435, 469, 474, 482 and 506. All of them are listed in
+  `REVISIONS.md`.
+- **Location.** None of these lines lies inside a theorem, lemma, proposition, corollary or definition environment. They are
+  in:
+  - prose (§1.2, §1.4, §7, §8, §9 and the appendix heading);
+  - the list of classical facts in §2 ((F5));
+  - Remarks 4.6, 5.5 and 5.6;
+  - Examples 7.2 and 7.5;
+  - the proof of Lemma 5.2.
+- **Constants.** A character-level diff shows no changed number, constant or estimate. Every insertion is wording, a
+  citation pointer or a short justification. The justifications are \(\varphi^n=z^n(\varphi/z)^n\), \(g(0)^n\),
+  \(S^{*n}S^n=I\), the branch formula, and Gessel's identity written with \(H\).
+- **Numbering.** All 55 cross-reference labels have the same numbers in the original and revised builds.
+
+### R4. Build and md5
+
+- **Clean build.** pdflatex was run three times on a /tmp copy of `main.tex`:
+  - there are no errors, warnings, undefined references or citations, and no overfull boxes;
+  - the PDF has 12 pages, and its Author field is exactly "Curated by Paata Ivanisvili";
+  - the only box messages are three underfull boxes in bibliography entries (badness 1117, 2035 and 1242), as `STATUS.md`
+    and `REVISIONS.md` state.
+- **Reproducibility.** The text of the rebuilt PDF is identical to that of the committed `main.pdf`. A second rebuild, with
+  the timestamp pinned to the committed file's creation date (SOURCE_DATE_EPOCH with FORCE_SOURCE_DATE=1), reproduces
+  `main.pdf` byte for byte.
+- **md5 values.** `main.tex` is 6513adb26ac2bb355ad99d88e55bae03 and `main.pdf` is 24e420ded2d86535b487fb813b14fa59, as
+  recorded in `STATUS.md` and `REVISIONS.md`. `STATUS.md` also records the audited original (c045b9bd289e06dec322ae5cc7604024
+  and d29c7ab1d52c2e3bf102b13ecca8d554), matching the header of this report.
+
+### R5. Hygiene
+
+- This section names no company, product or AI lab. I checked it against the same list of company, product and AI-lab
+  names as in Section 7.
+- In this round I wrote only this section. No git write command was run, the other paper audit was not read, and
+  third-party sources stayed in /tmp.

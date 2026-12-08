@@ -1,0 +1,18 @@
+Output of remez_ep.py (seed 12345, GRID=600, NANG=32), run 2026-12-08, about 3 minutes single-threaded.
+LP value V satisfies cos(pi/32) V <= K_grid <= V, cos(pi/32) = 0.99518.
+
+cos(pi/nang) = 0.9951847266721969
+ n   rho    Cheb T_{n-1}   LP(eps=0.2)   best LP found   best/Cheb   e^{2(n-1)sqrt(rho/(1-rho))}
+ 2  0.500        3.0000        3.0097          3.0129     1.0043        7.3891   lam*=[-2.62 -2.61]
+ 2  0.100        1.2222        1.2236          1.2281     1.0048        1.9477   lam*=[-3.04 -3.03]
+ 3  0.333        7.0000        7.0171          7.0290     1.0041       16.9188   lam*=[-0.16 -0.15 -0.14]
+ 3  0.100        1.9877        1.9915          1.9959     1.0041        3.7937   lam*=[1.15 1.16 1.17]
+ 4  0.250       13.5185       13.5551         13.5682     1.0037       31.9477   lam*=[-1.28 -1.27 -1.23 -1.22]
+ 4  0.100        3.6365        3.6458          3.6474     1.0030        7.3891   lam*=[0.   0.44 0.45 0.46]
+ 5  0.200       23.5000       23.5500         23.5807     1.0034       54.5982   lam*=[-0.    0.26  0.38  0.4   0.41]
+ 5  0.100        6.9015        6.9177          6.9228     1.0031       14.3919   lam*=[0.   0.31 0.37 0.38 0.39]
+ 6  0.167       38.1718       38.2505         38.2697     1.0026       87.5435   lam*=[0.   0.23 0.45 0.66 0.67 0.8 ]
+ 6  0.100       13.2339       13.2639         13.2696     1.0027       28.0316   lam*=[0.   0.25 0.48 0.49 0.71 0.74]
+
+Reading: best/Cheb <= 1.0048 = 1/cos(pi/32) in every row, i.e. no configuration found beats the polynomial
+(Chebyshev) value beyond the polygon discretization error; Nelder-Mead drifts to clustered frequencies.
