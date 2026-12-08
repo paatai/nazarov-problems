@@ -456,7 +456,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper audit 2 (14:34 PT; AUDIT_paper_2.md): PASS WITH FIXES, 2 required: (S6) lower Mori bound with 1/16 false for K > 5 → 16^{−K} (unused in
   proofs); the condition ‖q‖ < ε₀ in (1.1) excludes most of the range of Theorem A and Proposition F → one added sentence. All main results re-derived.
   Paper audit 1 (relaunch; 14:58 PT; AUDIT_paper_1.md): PASS WITH FIXES, 4 required ("forced phase" wording in the abstract and after Theorem D;
-  the stream-function/Beltrami reduction is classical, not NPS's; a uniformity-in-N quantifier in Remark 8.2). Revision 1 launched.
+  the stream-function/Beltrami reduction is classical, not NPS's; a uniformity-in-N quantifier in Remark 8.2). Revision 1 (bc-aea52574…) running, then
+  confirmations by both paper auditors.
 - spherical-harmonic-components (P067-Q14 / N089): limsup n^{-2} max N(g) for nodal components of spherical harmonics (known [1/4, 0.691−δ]).
   Constructor A done (11:50 PT; unaudited; commit 7d33e95, constructor_A.md md5 58db3c21…): Prop 1 (N lower semicontinuous; max N = max over
   nonsingular g of D − 1), Prop 2 (resolution formula), Thm 3 (g near Y_{n,m} has N ≤ m(n−m+1): the EJN count is exactly optimal near separable
