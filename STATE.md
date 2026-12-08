@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:53 PT (= 21:53 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 13:57 PT (= 21:57 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -453,7 +453,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   statement only (blind_reconstruction_T4_L1.md; bc-026d2016…) and, in parallel because of the stakes, blind level 2 with the statements-only file
   blind_statements_T4.md (blind_reconstruction_T4_L2.md; bc-20de0fac…). Blind L1 (13:42 PT): VALID — independent construction, c_N ≥ 0.2510820…,
   certified ≥ 0.2510807. Blind L2 (13:50 PT): Lemma T, Prop C, Thm 4 all VALID, no constant corrected (gain only for n > 1008; paper needs an explicit
-  degree from which N(g) > n²/4 + n/2). Waiting for the hostile audit of Lemma T. Paper after the verdict.
+  degree from which N(g) > n²/4 + n/2). Hostile audit of Lemma T (13:53 PT; audit_hostile_lemmaT.md, md5 e62cfb37…): no gap; Lemma T VALID WITH FIXES
+  (F1 Fact Z only for μ ≥ 1; F2 one line in Lemma T0; cosmetic C1–C3); Prop C, Thm 4 VALID; explicit: proved count > m(m+1) for every n ∈ 28ℕ, n ≥ 2128;
+  n = 2268: nonsingular harmonic with ≥ 1 287 577 > 1 287 091 = k²+k+1 nodal domains; NEW AFAWCT.
+  **VERDICT (13:58 PT): VERIFIED Theorem 4 — c_N ≥ 1/4 + c_0(1/28) = 0.2510820723…; Leydold's 1993 thesis conjecture (Remark p. 66; nonsingular,
+  even degree) DISPROVED for n ∈ 28ℕ, n ≥ 2128 → N089 PARTIAL (substantial)** (problems.yaml, sheet, openness block, README updated). Paper writer
+  (paper/spherical-harmonic-components/) launched.
 - barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Constructor A done (12:54 PT; unaudited; commit f8c0757, md5 36d60ad3…):
   Thm A (first-variation kernel trivial for irrational / odd-denominator rotation numbers), Prop 2 (reproof of Barker–Larman Lemma 2: equal rotation
   numbers p/N, N even ≥ 4), Thm C (uniqueness near discs with q odd in finite-dimensional classes; ≤ 3 intersection components ⇒ K₁ = K₂), Prop 4
@@ -528,7 +533,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (bc-6726f3f0…) and blind B level 1 (bc-9d68efbc…) running);
   N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…); N210 (NM)
   (saw-maximal-paths constructor_C.md; bc-3bc2e83c…). Still queued: N069 Statement B on a subregion; N080 Problem DL.
-- Problem-sheet sync for N078 (second pass), N082, N089, N099, N146 (solved), N187: bc-f3de021a… running.
+- Problem-sheet sync for N078 (second pass), N082, N089, N099, N146 (solved), N187: bc-f3de021a… done (15ba3de0); N089 re-synced for Theorem 4 by the coordinator (13:58 PT).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

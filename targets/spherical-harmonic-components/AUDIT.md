@@ -64,4 +64,32 @@ Corrections made by the coordinator: NOTE §5 ("perturbing separable harmonics c
   certified count is 0.2498n², below n²/4 — the gain appears only for larger n (the paper must state an explicit degree from which the count exceeds
   n²/4 + n/2, i.e. from which Leydold's conjecture fails); for m′ odd the southern-cap ovals come from cells with h < 0 (cosmetic). The classical 1D
   facts (Lemmas A, P) were taken as given after a check against the literature.
-- Pending: hostile audit of Lemma T and Theorem 4 (bc-5eb96163…, `audit_hostile_lemmaT.md`).
+- Hostile audit of Lemma T and Theorem 4 (bc-5eb96163…, `audit_hostile_lemmaT.md`, md5 e62cfb37…), finished 13:53 PT: no gap. Frozen inputs, Lemma B,
+  Lemmas A*, A″, P*, P_h, part (a) (band, all n ∈ 28ℕ, n ≥ 1008), part (b) (caps; N_0(η) = 1008, 1008, 2268, 6188 for η = 0.01, 0.005, 0.002, 0.001),
+  Proposition C (N(g) ≥ m(m−1) + 2m′(ρ_n − 1)⁺ with the bound on ρ_n) and Theorem 4 **VALID**; Fact Z and Lemma T0 **VALID WITH FIXES**:
+  F1 (Fact Z only for μ ≥ 1; false for μ = 0, never used), F2 (Lemma T0 (e4): extend the estimate of (e3) to the full ball width, one line; Step 5
+  does not need it); cosmetic C1 (Lemma P*.2: "n even" → "m even"), C2 (rename s_c in §5.2), C3 (one rounding convention for ρ_n). No hidden o(1)
+  terms; monotonicity in n proved factor by factor and checked for every n ∈ 28ℕ up to 2·10⁶. Numerics (independent scripts): all 1D bounds hold for
+  the actual Ferrers functions (Lemmas A(ii), A″ within 0.6% of sharp; proofs correct); at n = 1008 and 2268 the predicted saddles, signs, boundary
+  zeros and tube crossings at the hardest band and cap crossings confirmed in high precision; a full nodal count is infeasible (gaps ~10⁻¹⁵⁸).
+  Explicit instances: n = 2128, η = 0.005: N(g) ≥ 1 133 312 > m(m+1) = 1 133 160 (smallest n ∈ 28ℕ found with a proved count above m(m+1); with
+  η = 0.005 the proved count exceeds m(m+1) for every n ∈ 28ℕ from 2128 on); n = 2268, η = 0.002: N(g) ≥ 1 287 576. Certified curves are regular,
+  hence stable, and nonsingular harmonics are dense, so there is a nonsingular harmonic of degree 2268 with at least 1 287 577 nodal domains
+  > k² + k + 1 = 1 287 091 (k = 1134). Novelty: NEW AS FAR AS WE CAN TELL (arXiv; OpenAlex citing works of EJN (38), Nazarov–Sodin 2011 (37),
+  Leydold 1996 (43); web; Leydold's thesis read: Theorem 1 p. 63, Remark p. 66) — no lower bound c_N > 1/4 and no counterexample to Leydold's
+  nonsingular conjecture anywhere. The auditor's recommended blind checks of Lemma T0 and of Lemma D at the cap crossings were already done by the
+  level-2 reconstruction (Lemma T(a), T(b), certification lemma), and the level-1 reconstruction reached c_N > 1/4 with its own construction.
+
+## Coordinator's verdict on Theorem 4 (2026-12-08 13:58 PT)
+**VERIFIED (hostile audit + two blind reconstructions, levels 1 and 2):** **Theorem 4** — c_N ≥ 1/4 + c_0(1/28) = 0.2510820723…, where
+g = p_n^{n/2}(θ)cos(nφ/2) − n^{−6} sinⁿθ cos nφ + 2^{−n}n^{−10} p_n^{n/28}(θ)cos(nφ/28) (L²-normalised Ferrers functions), n ∈ 28ℕ, has
+N(g) ≥ m(m−1) + 2m′(ρ_n − 1)⁺ nodal components (m = n/2, m′ = n/28, ρ_n explicit), which exceeds m(m+1) for every n ∈ 28ℕ with n ≥ 2128.
+Consequently, for these degrees n = 2k there are nonsingular spherical harmonics with more than k² + k + 1 nodal domains (e.g. n = 2268: at least
+1 287 577 > 1 287 091), which **disproves the conjecture in Leydold's 1993 thesis (Remark, p. 66)** that k² + k + 1 is the maximal number of nodal
+domains of a nonsingular harmonic of even degree 2k. (Leydold's published conjecture for all harmonics, ½n(n+2) nodal domains for even n, is not
+affected.) NEW AS FAR AS WE CAN TELL. Fixes for the write-up: F1, F2, C1–C3 above; the first hostile audit's fixes (tube widths in Lemma 3.1 /
+Proposition 2; Theorem 3 wording for m = 1 and the unquantified neighbourhood; drop Remark 4(b) and §7 item 2, which are false; Remark 5.4(2) off by
+3.6·10⁻⁷); the level-2 notes (state the explicit degree 2128; southern-cap ovals for m′ odd come from cells with h < 0).
+**N089 PARTIAL (substantial)** in the repository: Theorem 4 (the conjectured value c_N = 1/4 is false) together with Theorem 3 (no small perturbation
+of a separable harmonic beats 1/4) and Proposition 1 (folklore). Open: the value of c_N; any upper bound for c_N below the Pleijel-type 0.691 − δ.
+Paper writer launched: `paper/spherical-harmonic-components/`.

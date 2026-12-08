@@ -1,0 +1,82 @@
+
+=========== n = 1008, m = 504, m' = 36 ===========
+  validation mu=m: int p^2 sin = 0.9999999999986;  |p(pi/2)/closed form - 1| = 5.3e-13;  ODE residual (p'' identity vs finite differences)/(n^2 max|p|) = 3.9e-04
+  validation mu=m': int p^2 sin = 1.0000000000002;  |p(pi/2)/closed form - 1| = 1.5e-13;  ODE residual (p'' identity vs finite differences)/(n^2 max|p|) = 8.1e-04
+  zeros of p_n^m in (0,pi): 504 (= m: True); tau_1 = 0.538811 (theta_c = 0.523312, pi/4 = 0.785398); tau_m - (pi - tau_1) = 0.0e+00
+  min spacing 3.596430e-03 vs pi/(n+1/2) = 3.115114e-03  (Fact Z)
+  min |p'(tau_i)| = 537.6241 at i = 1 vs beta_* = 65.9334  (ratio 8.15)
+  Q(tau_1)^(3/2) / (pi/2 (n^2-1)) = 7.492  (>= 1 claimed)
+  min |p| on meridian-tube theta-ranges = 9.7100e-06 vs beta_2 = 6.3744e-07 (ratio 15.23)
+  F(pi/2), mu = m: 0.73498 (>= 1/pi = 0.31831)
+  F(pi/2), mu = m': 0.63703 (>= 1/pi = 0.31831)
+  Lemma A*: max_theta [log p - log bound] on [arcsin mu', theta_c] = -3.909 (<= 0 claimed)
+  Lemma A(ii): max |p'/p| / ((n+4)/(2 sin)) on [0.001,0.1] = 0.99605;  with (n+2): 0.99802  (<= 1)
+  Lemma A'':   max |p''/p| / ((n+2)^2/(4 sin^2)) on [0.001,0.1] = 0.99406  (<= 1)
+  cap eta=0.01: I_n = [0.04572,0.06557]  actual rho_n = 5  (proved lower bound 2.66)
+     min |p_h'| at zeros = 2902.23 vs beta'_* = 354.89; min spacing 0.00382 vs pi/(n+1/2) = 0.00312
+     min |p_h| on [z_i + r_c/2, z_(i+1) - r_c/2] = 2.8214e-04 vs beta_2^c = 1.4772e-05 (ratio 19.10)
+     max over Omega_c of log10(|P_cap| bound actual / t) = -54.93;  proved log10(pi1^c / t) = -37.44
+  cap eta=0.005: I_n = [0.04072,0.06557]  actual rho_n = 6  (proved lower bound 3.51)
+     min |p_h'| at zeros = 2868.86 vs beta'_* = 272.97; min spacing 0.00382 vs pi/(n+1/2) = 0.00312
+     min |p_h| on [z_i + r_c/2, z_(i+1) - r_c/2] = 2.1452e-04 vs beta_2^c = 6.6553e-06 (ratio 32.23)
+     max over Omega_c of log10(|P_cap| bound actual / t) = -54.93;  proved log10(pi1^c / t) = -37.44
+  cap eta=0.002: I_n = [0.03772,0.06557]  actual rho_n = 6  (proved lower bound 3.84)
+     min |p_h'| at zeros = 2868.86 vs beta'_* = 182.68; min spacing 0.00382 vs pi/(n+1/2) = 0.00312
+     min |p_h| on [z_i + r_c/2, z_(i+1) - r_c/2] = 1.4356e-04 vs beta_2^c = -4.8759e-07 (ratio -294.43)
+     max over Omega_c of log10(|P_cap| bound actual / t) = -54.93;  proved log10(pi1^c / t) = -37.44
+
+=========== n = 2016, m = 1008, m' = 72 ===========
+  validation mu=m: int p^2 sin = 0.9999999999999;  |p(pi/2)/closed form - 1| = 1.9e-12;  ODE residual (p'' identity vs finite differences)/(n^2 max|p|) = 1.4e-03
+  validation mu=m': int p^2 sin = 1.0000000000003;  |p(pi/2)/closed form - 1| = 3.2e-13;  ODE residual (p'' identity vs finite differences)/(n^2 max|p|) = 3.2e-03
+  zeros of p_n^m in (0,pi): 1008 (= m: True); tau_1 = 0.533190 (theta_c = 0.523456, pi/4 = 0.785398); tau_m - (pi - tau_1) = 0.0e+00
+  min spacing 1.798809e-03 vs pi/(n+1/2) = 1.557943e-03  (Fact Z)
+  min |p'(tau_i)| = 965.3481 at i = 1 vs beta_* = 104.6627  (ratio 9.22)
+  Q(tau_1)^(3/2) / (pi/2 (n^2-1)) = 7.632  (>= 1 claimed)
+  min |p| on meridian-tube theta-ranges = 4.8932e-06 vs beta_2 = 2.8398e-07 (ratio 17.23)
+  F(pi/2), mu = m: 0.73504 (>= 1/pi = 0.31831)
+  F(pi/2), mu = m': 0.63703 (>= 1/pi = 0.31831)
+  Lemma A*: max_theta [log p - log bound] on [arcsin mu', theta_c] = -4.246 (<= 0 claimed)
+  Lemma A(ii): max |p'/p| / ((n+4)/(2 sin)) on [0.001,0.1] = 0.99802;  with (n+2): 0.99901  (<= 1)
+  Lemma A'':   max |p''/p| / ((n+2)^2/(4 sin^2)) on [0.001,0.1] = 0.99702  (<= 1)
+  cap eta=0.01: I_n = [0.04572,0.07479]  actual rho_n = 14  (proved lower bound 12.31)
+     min |p_h'| at zeros = 5555.01 vs beta'_* = 709.79; min spacing 0.00179 vs pi/(n+1/2) = 0.00156
+     min |p_h| on [z_i + r_c/2, z_(i+1) - r_c/2] = 1.9095e-04 vs beta_2^c = 1.1197e-05 (ratio 17.05)
+     max over Omega_c of log10(|P_cap| bound actual / t) = -79.64;  proved log10(pi1^c / t) = -63.19
+  cap eta=0.005: I_n = [0.04072,0.07479]  actual rho_n = 16  (proved lower bound 14.07)
+     min |p_h'| at zeros = 5555.01 vs beta'_* = 545.95; min spacing 0.00179 vs pi/(n+1/2) = 0.00156
+     min |p_h| on [z_i + r_c/2, z_(i+1) - r_c/2] = 1.4688e-04 vs beta_2^c = 5.7578e-06 (ratio 25.51)
+     max over Omega_c of log10(|P_cap| bound actual / t) = -79.64;  proved log10(pi1^c / t) = -63.19
+  cap eta=0.002: I_n = [0.03772,0.07479]  actual rho_n = 17  (proved lower bound 14.79)
+     min |p_h'| at zeros = 5356.37 vs beta'_* = 365.36; min spacing 0.00179 vs pi/(n+1/2) = 0.00156
+     min |p_h| on [z_i + r_c/2, z_(i+1) - r_c/2] = 9.4778e-05 vs beta_2^c = 1.3121e-06 (ratio 72.23)
+     max over Omega_c of log10(|P_cap| bound actual / t) = -79.64;  proved log10(pi1^c / t) = -63.19
+
+=========== n = 2268, m = 1134, m' = 81 ===========
+  validation mu=m: int p^2 sin = 1.0000000000031;  |p(pi/2)/closed form - 1| = 7.5e-13;  ODE residual (p'' identity vs finite differences)/(n^2 max|p|) = 2.1e-03
+  validation mu=m': int p^2 sin = 0.9999999999993;  |p(pi/2)/closed form - 1| = nan;  ODE residual (p'' identity vs finite differences)/(n^2 max|p|) = 4.0e-03
+  zeros of p_n^m in (0,pi): 1134 (= m: True); tau_1 = 0.532467 (theta_c = 0.523471, pi/4 = 0.785398); tau_m - (pi - tau_1) = 0.0e+00
+  min spacing 1.599000e-03 vs pi/(n+1/2) = 1.384877e-03  (Fact Z)
+  min |p'(tau_i)| = 1065.9723 at i = 1134 vs beta_* = 113.2123  (ratio 9.42)
+  Q(tau_1)^(3/2) / (pi/2 (n^2-1)) = 7.651  (>= 1 claimed)
+  min |p| on meridian-tube theta-ranges = 4.3539e-06 vs beta_2 = 2.4753e-07 (ratio 17.59)
+  F(pi/2), mu = m: 0.73505 (>= 1/pi = 0.31831)
+  F(pi/2), mu = m': 0.63703 (>= 1/pi = 0.31831)
+  Lemma A*: max_theta [log p - log bound] on [arcsin mu', theta_c] = -4.304 (<= 0 claimed)
+  Lemma A(ii): max |p'/p| / ((n+4)/(2 sin)) on [0.001,0.1] = 0.99824;  with (n+2): 0.99912  (<= 1)
+  Lemma A'':   max |p''/p| / ((n+2)^2/(4 sin^2)) on [0.001,0.1] = 0.99735  (<= 1)
+  cap eta=0.01: I_n = [0.04572,0.07607]  actual rho_n = 17  (proved lower bound 14.91)
+     min |p_h'| at zeros = 6207.23 vs beta'_* = 798.51; min spacing 0.00158 vs pi/(n+1/2) = 0.00138
+     min |p_h| on [z_i + r_c/2, z_(i+1) - r_c/2] = 1.7882e-04 vs beta_2^c = 1.0636e-05 (ratio 16.81)
+     max over Omega_c of log10(|P_cap| bound actual / t) = -84.97;  proved log10(pi1^c / t) = -68.64
+  cap eta=0.005: I_n = [0.04072,0.07607]  actual rho_n = 19  (proved lower bound 16.88)
+     min |p_h'| at zeros = 6207.23 vs beta'_* = 614.19; min spacing 0.00158 vs pi/(n+1/2) = 0.00138
+     min |p_h| on [z_i + r_c/2, z_(i+1) - r_c/2] = 1.3754e-04 vs beta_2^c = 5.5387e-06 (ratio 24.83)
+     max over Omega_c of log10(|P_cap| bound actual / t) = -84.97;  proved log10(pi1^c / t) = -68.64
+  cap eta=0.002: I_n = [0.03772,0.07607]  actual rho_n = 20  (proved lower bound 17.70)
+     min |p_h'| at zeros = 5945.05 vs beta'_* = 411.03; min spacing 0.00158 vs pi/(n+1/2) = 0.00138
+     min |p_h| on [z_i + r_c/2, z_(i+1) - r_c/2] = 8.8160e-05 vs beta_2^c = 1.4107e-06 (ratio 62.50)
+     max over Omega_c of log10(|P_cap| bound actual / t) = -84.97;  proved log10(pi1^c / t) = -68.64
+
+real	8m39.681s
+user	7m55.642s
+sys	0m0.168s

@@ -1,0 +1,145 @@
+/workspace/targets/spherical-harmonic-components/code_hostile_lemmaT/constants_indep.py:132: RuntimeWarning: invalid value encountered in log
+  out["M1c"] = (np.log(2) + L_piph) - (A_L + np.log(nu * beta2 / 2))
+/workspace/targets/spherical-harmonic-components/code_hostile_lemmaT/constants_indep.py:133: RuntimeWarning: invalid value encountered in log
+  out["M2c"] = L_pi1 - (A_L + np.log(beta2 * n * r / np.pi))
+/workspace/targets/spherical-harmonic-components/code_hostile_lemmaT/constants_indep.py:134: RuntimeWarning: invalid value encountered in log
+  out["M3c"] = np.log(4) + np.logaddexp(np.log(n * om / beta2) + L_pi1, L_pith) - (np.log(n * beta2) + A_L)
+/workspace/targets/spherical-harmonic-components/code_hostile_lemmaT/constants_indep.py:134: RuntimeWarning: invalid value encountered in logaddexp
+  out["M3c"] = np.log(4) + np.logaddexp(np.log(n * om / beta2) + L_pi1, L_pith) - (np.log(n * beta2) + A_L)
+theta1 = 0.0970632485134102   sin theta1 = 0.0969109103787   sigma1 = 5.0615392251
+arcsin(1/28) = 0.0357218823981   c0(1/28) = 0.00108207226169433   1/4 + c0 = 0.251082072262
+closed-form check  int_0^{pi/6} dt/sigma = 0.549306144334055  vs log sqrt3 = 0.549306144334055
+closed-form check  int_0.05^{pi/6} dt/(4 sin^2 sigma) = 1.56842802365652 vs (1/2)arccosh(cot/sqrt3) = 1.56842802365652
+
+BAND: all n in 28N, 1008 <= n <= 2000000 (71393 values).  max over n of log(LHS/RHS) (must be < 0), and value at n = 1008:
+   H0  r_b <= pi/(4(n+1))         max =    -9.978  (ratio 4.641e-05)   at 1008: ratio 4.641e-05   argmax n = 1008
+   S1  t om <= eps E(p)/8         max =   -21.125  (ratio 6.693e-10)   at 1008: ratio 6.693e-10   argmax n = 1008
+   S1b (1-1/n)^n >= 1/4           max =    -0.386  (ratio 6.799e-01)   at 1008: ratio 6.799e-01   argmax n = 1008
+   D1  M r <= sig/20              max =     0.000  (ratio 1.000e+00)   at 1008: ratio 1.000e+00   argmax n = 23296
+   D2  rho <= sig/20              max =   -34.162  (ratio 1.457e-15)   at 1008: ratio 1.457e-15   argmax n = 1008
+   D3  gamma <= sig r/20          max =   -24.857  (ratio 1.603e-11)   at 1008: ratio 1.603e-11   argmax n = 1008
+   D4  pi0 <= sig r^2/20          max =   -15.212  (ratio 2.473e-07)   at 1008: ratio 2.473e-07   argmax n = 1008
+   D5  8 gamma^2/sig <= pi0       max =   -35.166  (ratio 5.342e-16)   at 1008: ratio 5.342e-16   argmax n = 1008
+   P1                             max =   -26.016  (ratio 5.030e-12)   at 1008: ratio 5.030e-12   argmax n = 1008
+   P2                             max =   -16.478  (ratio 6.977e-08)   at 1008: ratio 6.977e-08   argmax n = 1008
+   P3                             max =   -14.650  (ratio 4.340e-07)   at 1008: ratio 4.340e-07   argmax n = 1008
+   M1                             max =   -25.149  (ratio 1.196e-11)   at 1008: ratio 1.196e-11   argmax n = 1008
+   M2                             max =   -15.863  (ratio 1.290e-07)   at 1008: ratio 1.290e-07   argmax n = 1008
+   M3                             max =    -8.118  (ratio 2.980e-04)   at 1008: ratio 2.980e-04   argmax n = 1008
+   n=1008: beta_* = 65.9334  r_b = 3.6122e-08  beta_2 = 6.3744e-07  pi1 = 9.5332e-19  g_b = 2.0023  V_b = 1.00006315
+   r_b n^(11/6) at n = 1e3, 1e5, 1e7: ['0.01159', '0.01159', '0.01159']
+   n = 1e+08: max log ratio excluding the identity (D1) = -0.39
+   n = 1e+12: max log ratio excluding the identity (D1) = -0.39
+
+Delta_n(arcsin 1/28): n=1008 0.56027, 2268 0.55620, 6188 0.55328;  monotone decreasing on 4..1e6: True
+   third term monotone decreasing on 4..1e6: True
+
+CAP eta = 0.01: c0(1/28,eta) = 0.0009807  q = 0.3894  q2 = 0.2304  first ok n = 1008, N0 (ok for all n in [N0,2000000]) = 1008
+   at N0: r_c = 1.944e-07  kappa_h = 0.1256  Delta = 0.5603
+   C0  r_c <= eta/2                 ratio at N0 = 3.889e-05   max over [N0,NMAX] = 3.889e-05
+   C1  kappa_h <= 1/2               ratio at N0 = 2.512e-01   max over [N0,NMAX] = 2.512e-01
+   C1' kappa_h < 1                  ratio at N0 = 1.256e-01   max over [N0,NMAX] = 1.256e-01
+   C2  theta_a < theta1 - n^-1/2    ratio at N0 = 6.973e-01   max over [N0,NMAX] = 6.973e-01
+   H0c r_c <= pi/(4(n+1))           ratio at N0 = 2.498e-04   max over [N0,NMAX] = 2.498e-04
+   top theta1-n^-1/2+r_c < 0.1      ratio at N0 = 6.557e-01   max over [N0,NMAX] = 9.636e-01
+   1/s_c <= 28                      ratio at N0 = 7.814e-01   max over [N0,NMAX] = 7.814e-01
+   D1c M r <= sig/20                ratio at N0 = 1.000e+00   max over [N0,NMAX] = 1.000e+00
+   D2c                              ratio at N0 = 3.281e-33   max over [N0,NMAX] = 3.281e-33
+   D3c                              ratio at N0 = 2.343e-31   max over [N0,NMAX] = 2.343e-31
+   D4c                              ratio at N0 = 5.402e-29   max over [N0,NMAX] = 5.402e-29
+   D5c                              ratio at N0 = 4.064e-34   max over [N0,NMAX] = 4.064e-34
+   P1c                              ratio at N0 = 9.359e-32   max over [N0,NMAX] = 9.359e-32
+   P2c                              ratio at N0 = 1.714e-29   max over [N0,NMAX] = 1.714e-29
+   P3c                              ratio at N0 = 1.068e-28   max over [N0,NMAX] = 1.068e-28
+   M1c                              ratio at N0 = 2.769e-31   max over [N0,NMAX] = 2.769e-31
+   M2c                              ratio at N0 = 3.964e-29   max over [N0,NMAX] = 3.964e-29
+   M3c                              ratio at N0 = 2.126e-26   max over [N0,NMAX] = 2.126e-26
+   n = 1e+08: max log ratio excluding the identity (D1c) = -0.03
+   n = 1e+12: max log ratio excluding the identity (D1c) = -0.03
+   n = 1008: rho_n >= 2.66 -> rho_n >= 3;  N(g) >= 253656 = 0.249646 n^2;  EJN m(m+1) = 254520;  excess over EJN = -864
+   n = 2016: rho_n >= 12.31 -> rho_n >= 13;  N(g) >= 1016784 = 0.250177 n^2;  EJN m(m+1) = 1017072;  excess over EJN = -288
+   n = 10080: rho_n >= 105.36 -> rho_n >= 106;  N(g) >= 25472160 = 0.250694 n^2;  EJN m(m+1) = 25406640;  excess over EJN = 65520
+
+CAP eta = 0.005: c0(1/28,eta) = 0.0010443  q = 0.2304  q2 = 0.1265  first ok n = 1008, N0 (ok for all n in [N0,2000000]) = 1008
+   at N0: r_c = 1.496e-07  kappa_h = 0.3088  Delta = 0.5603
+   C0  r_c <= eta/2                 ratio at N0 = 5.982e-05   max over [N0,NMAX] = 5.982e-05
+   C1  kappa_h <= 1/2               ratio at N0 = 6.175e-01   max over [N0,NMAX] = 6.175e-01
+   C1' kappa_h < 1                  ratio at N0 = 3.088e-01   max over [N0,NMAX] = 3.088e-01
+   C2  theta_a < theta1 - n^-1/2    ratio at N0 = 6.211e-01   max over [N0,NMAX] = 6.211e-01
+   H0c r_c <= pi/(4(n+1))           ratio at N0 = 1.921e-04   max over [N0,NMAX] = 1.921e-04
+   top theta1-n^-1/2+r_c < 0.1      ratio at N0 = 6.557e-01   max over [N0,NMAX] = 9.636e-01
+   1/s_c <= 28                      ratio at N0 = 8.773e-01   max over [N0,NMAX] = 8.773e-01
+   D1c M r <= sig/20                ratio at N0 = 1.000e+00   max over [N0,NMAX] = 1.000e+00
+   D2c                              ratio at N0 = 4.262e-33   max over [N0,NMAX] = 4.262e-33
+   D3c                              ratio at N0 = 4.432e-31   max over [N0,NMAX] = 4.432e-31
+   D4c                              ratio at N0 = 1.187e-28   max over [N0,NMAX] = 1.187e-28
+   D5c                              ratio at N0 = 6.621e-34   max over [N0,NMAX] = 6.621e-34
+   P1c                              ratio at N0 = 1.582e-31   max over [N0,NMAX] = 1.582e-31
+   P2c                              ratio at N0 = 3.766e-29   max over [N0,NMAX] = 3.766e-29
+   P3c                              ratio at N0 = 2.346e-28   max over [N0,NMAX] = 2.346e-28
+   M1c                              ratio at N0 = 6.146e-31   max over [N0,NMAX] = 6.146e-31
+   M2c                              ratio at N0 = 1.144e-28   max over [N0,NMAX] = 1.144e-28
+   M3c                              ratio at N0 = 1.047e-25   max over [N0,NMAX] = 1.047e-25
+   n = 1e+08: max log ratio excluding the identity (D1c) = -0.03
+   n = 1e+12: max log ratio excluding the identity (D1c) = -0.03
+   n = 1008: rho_n >= 3.51 -> rho_n >= 4;  N(g) >= 253728 = 0.249717 n^2;  EJN m(m+1) = 254520;  excess over EJN = -792
+   n = 2016: rho_n >= 14.07 -> rho_n >= 15;  N(g) >= 1017072 = 0.250248 n^2;  EJN m(m+1) = 1017072;  excess over EJN = 0
+   n = 10080: rho_n >= 114.30 -> rho_n >= 115;  N(g) >= 25478640 = 0.250758 n^2;  EJN m(m+1) = 25406640;  excess over EJN = 72000
+
+CAP eta = 0.002: c0(1/28,eta) = 0.0010722  q = 0.1032  q2 = 0.0537  first ok n = 2268, N0 (ok for all n in [N0,2000000]) = 2268
+   at N0: r_c = 2.966e-08  kappa_h = 0.4961  Delta = 0.5562
+   C0  r_c <= eta/2                 ratio at N0 = 2.966e-05   max over [N0,NMAX] = 2.966e-05
+   C1  kappa_h <= 1/2               ratio at N0 = 9.921e-01   max over [N0,NMAX] = 9.921e-01
+   C1' kappa_h < 1                  ratio at N0 = 4.961e-01   max over [N0,NMAX] = 4.961e-01
+   C2  theta_a < theta1 - n^-1/2    ratio at N0 = 4.959e-01   max over [N0,NMAX] = 4.959e-01
+   H0c r_c <= pi/(4(n+1))           ratio at N0 = 8.568e-05   max over [N0,NMAX] = 8.568e-05
+   top theta1-n^-1/2+r_c < 0.1      ratio at N0 = 7.607e-01   max over [N0,NMAX] = 9.636e-01
+   1/s_c <= 28                      ratio at N0 = 9.470e-01   max over [N0,NMAX] = 9.470e-01
+   D1c M r <= sig/20                ratio at N0 = 1.000e+00   max over [N0,NMAX] = 1.000e+00
+   D2c                              ratio at N0 = 4.007e-64   max over [N0,NMAX] = 4.007e-64
+   D3c                              ratio at N0 = 1.008e-61   max over [N0,NMAX] = 1.008e-61
+   D4c                              ratio at N0 = 5.628e-59   max over [N0,NMAX] = 5.628e-59
+   D5c                              ratio at N0 = 7.215e-65   max over [N0,NMAX] = 7.215e-65
+   P1c                              ratio at N0 = 3.337e-62   max over [N0,NMAX] = 3.337e-62
+   P2c                              ratio at N0 = 1.786e-59   max over [N0,NMAX] = 1.786e-59
+   P3c                              ratio at N0 = 1.112e-58   max over [N0,NMAX] = 1.112e-58
+   M1c                              ratio at N0 = 1.832e-61   max over [N0,NMAX] = 1.832e-61
+   M2c                              ratio at N0 = 7.639e-59   max over [N0,NMAX] = 7.639e-59
+   M3c                              ratio at N0 = 2.209e-55   max over [N0,NMAX] = 2.209e-55
+   n = 1e+08: max log ratio excluding the identity (D1c) = -0.03
+   n = 1e+12: max log ratio excluding the identity (D1c) = -0.03
+   n = 2268: rho_n >= 17.70 -> rho_n >= 18;  N(g) >= 1287576 = 0.250315 n^2;  EJN m(m+1) = 1287090;  excess over EJN = 486
+   n = 4536: rho_n >= 45.47 -> rho_n >= 46;  N(g) >= 5156136 = 0.250598 n^2;  EJN m(m+1) = 5146092;  excess over EJN = 10044
+   n = 22680: rho_n >= 291.32 -> rho_n >= 292;  N(g) >= 129055680 = 0.250894 n^2;  EJN m(m+1) = 128606940;  excess over EJN = 448740
+
+CAP eta = 0.001: c0(1/28,eta) = 0.0010785  q = 0.0537  q2 = 0.0274  first ok n = 6188, N0 (ok for all n in [N0,2000000]) = 6188
+   at N0: r_c = 4.748e-09  kappa_h = 0.4987  Delta = 0.5533
+   C0  r_c <= eta/2                 ratio at N0 = 9.496e-06   max over [N0,NMAX] = 9.496e-06
+   C1  kappa_h <= 1/2               ratio at N0 = 9.974e-01   max over [N0,NMAX] = 9.974e-01
+   C1' kappa_h < 1                  ratio at N0 = 4.987e-01   max over [N0,NMAX] = 4.987e-01
+   C2  theta_a < theta1 - n^-1/2    ratio at N0 = 4.353e-01   max over [N0,NMAX] = 4.353e-01
+   H0c r_c <= pi/(4(n+1))           ratio at N0 = 3.741e-05   max over [N0,NMAX] = 3.741e-05
+   top theta1-n^-1/2+r_c < 0.1      ratio at N0 = 8.435e-01   max over [N0,NMAX] = 9.636e-01
+   1/s_c <= 28                      ratio at N0 = 9.728e-01   max over [N0,NMAX] = 9.728e-01
+   D1c M r <= sig/20                ratio at N0 = 1.000e+00   max over [N0,NMAX] = 1.000e+00
+   D2c                              ratio at N0 = 1.221e-127   max over [N0,NMAX] = 1.221e-127
+   D3c                              ratio at N0 = 7.218e-125   max over [N0,NMAX] = 7.218e-125
+   D4c                              ratio at N0 = 9.006e-122   max over [N0,NMAX] = 9.006e-122
+   D5c                              ratio at N0 = 2.314e-128   max over [N0,NMAX] = 2.314e-128
+   P1c                              ratio at N0 = 2.329e-125   max over [N0,NMAX] = 2.329e-125
+   P2c                              ratio at N0 = 2.858e-122   max over [N0,NMAX] = 2.858e-122
+   P3c                              ratio at N0 = 1.778e-121   max over [N0,NMAX] = 1.778e-121
+   M1c                              ratio at N0 = 1.300e-124   max over [N0,NMAX] = 1.300e-124
+   M2c                              ratio at N0 = 1.241e-121   max over [N0,NMAX] = 1.241e-121
+   M3c                              ratio at N0 = 8.339e-118   max over [N0,NMAX] = 8.339e-118
+   n = 1e+08: max log ratio excluding the identity (D1c) = -0.03
+   n = 1e+12: max log ratio excluding the identity (D1c) = -0.03
+   n = 6188: rho_n >= 67.16 -> rho_n >= 68;  N(g) >= 9599356 = 0.250693 n^2;  EJN m(m+1) = 9575930;  excess over EJN = 23426
+   n = 12376: rho_n >= 150.23 -> rho_n >= 151;  N(g) >= 38417756 = 0.250825 n^2;  EJN m(m+1) = 38297532;  excess over EJN = 120224
+   n = 61880: rho_n >= 853.94 -> rho_n >= 854;  N(g) >= 961022920 = 0.250977 n^2;  EJN m(m+1) = 957314540;  excess over EJN = 3708380
+
+Explicit instance n=2268, eta=0.002: rho_n >= 17.704; m(m-1)+2m'(ceil-1) = 1287576 vs m(m+1) = 1287090
+   eta = 0.01: first n in 28N (n <= 2e5, all conditions hold) with proved count > m(m+1): n = 2296
+   eta = 0.005: first n in 28N (n <= 2e5, all conditions hold) with proved count > m(m+1): n = 2128
+   eta = 0.002: first n in 28N (n <= 2e5, all conditions hold) with proved count > m(m+1): n = 2268
+   eta = 0.001: first n in 28N (n <= 2e5, all conditions hold) with proved count > m(m+1): n = 6188

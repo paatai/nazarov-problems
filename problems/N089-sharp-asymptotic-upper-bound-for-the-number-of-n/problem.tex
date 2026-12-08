@@ -33,7 +33,7 @@
 (Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237, DOI~10.1142/9789814324359\_0106; \S5.2
 ``The number of connected components'', after Theorem~5.6 (p.~23 of the arXiv v1 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- near every separable harmonic $Y_{n,m}=P_n^m(\cos\theta)\cos m\varphi$ (and its rotations), every harmonic in a neighbourhood, which is not quantified, has at most $m(n-m+1)$ nodal components; for $n=2m$ this is the count $m(m+1)$ of the constructions of Leydold and of Eremenko--Jakobson--Nadirashvili, which is therefore exactly optimal there (new as far as we can tell); the maximum of $N(g)$ is attained by nonsingular harmonics (folklore); claimed and under audit, not yet verified: a two-scale construction giving $\kappa_N\ge\frac14+0.00108$, which would disprove, for large even degree, Leydold's 1993 conjecture that his count is the maximum for nonsingular harmonics of even degree; open: the value of $\kappa_N$, and any upper bound for $\kappa_N$ better than the Pleijel-type bound $0.691-\delta$ for nodal domains; paper in preparation (after the audit of the two-scale construction) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (substantial) --- $\kappa_N\ge\frac14+c_0=0.25108\ldots$ with an explicit $c_0=0.0010820\ldots$ (a two-scale construction in degrees $n\in28\N$); for every $n\in28\N$ with $n\ge2128$ it gives harmonics of degree $n$ with more than $\frac n2(\frac n2+1)$ nodal components, hence nonsingular harmonics of degree $2k$ with more than $k^2+k+1$ nodal domains (e.g.\ $n=2268$: at least $1\,287\,577>1\,287\,091$), which disproves the conjecture in Leydold's 1993 thesis that $k^2+k+1$ is the maximum for nonsingular harmonics of even degree (new as far as we can tell); near every separable harmonic $Y_{n,m}=P_n^m(\cos\theta)\cos m\varphi$ (and its rotations), every harmonic in a small neighbourhood, which is not quantified, has at most $m(n-m+1)$ nodal components, so small perturbations of separable harmonics cannot beat $\frac14$ (new as far as we can tell); the maximum of $N(g)$ is attained by nonsingular harmonics (folklore); open: the value of $\kappa_N$, and any upper bound for $\kappa_N$ better than the Pleijel-type bound $0.691-\delta$ for nodal domains; paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -86,8 +86,7 @@ to obtain harmonics of degree $n$ whose nodal sets have $\sim n^2/4$ components 
 to determine the largest possible number of components of the nodal set of a spherical harmonic of given degree.'' A
 count recorded in the catalog (checker's own) indicates that perturbing separable harmonics cannot give
 more than about $n^2/4$ ovals; this holds only for small perturbations (Section~3, item (2), in a neighbourhood
-that is not quantified), and a larger, two-scale perturbation is claimed to beat $n^2/4$ (Section~3, item (3), under
-audit).
+that is not quantified), and a larger, two-scale perturbation beats $n^2/4$ (Section~3, item (3), verified here).
 \item \emph{Best known now}: $\kappa_D\in[\frac12,\,0.691-\delta]$ and $\kappa_N\in[\frac14,\,0.691-\delta]$, with a
 tiny absolute $\delta>0$. Lewy \cite{Lew77}: no nontrivial lower bound for $N(g)$ itself.
 \item \emph{Most recent confirmation of openness}: Badger--Jeznach, Ann.\ Henri Lebesgue (2026) \cite{BJ26}: ``Except
@@ -97,30 +96,30 @@ statement newer than \cite{EJN07} was found. Searches of Dec.~6, 2026 (arXiv, Op
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result (modest).
+verified (passed hostile audit and blind reconstruction) --- partial result (substantial).
 
 \begin{quote}
-\textbf{Answer (partial): the $\frac14$ construction cannot be improved by small perturbations of separable harmonics; an improvement of $\kappa_N$ beyond $\frac14$ by a two-scale perturbation is claimed but not yet verified.} Notation as in the Precise restatement; $Y_{n,m}=P_n^m(\cos\theta)\cos m\varphi$, $1\le m\le n$, are the separable harmonics, and $g$ is \emph{nonsingular} if $\nabla g\ne0$ on $Z(g)$.
+\textbf{Answer (partial): $\kappa_N\ge\frac14+0.00108>\frac14$, so the $\frac14$ constructions are not optimal and Leydold's conjecture for nonsingular harmonics of even degree fails; small perturbations of separable harmonics cannot beat $\frac14$.} Notation as in the Precise restatement; $Y_{n,m}=P_n^m(\cos\theta)\cos m\varphi$, $1\le m\le n$, are the separable harmonics, and $g$ is \emph{nonsingular} if $\nabla g\ne0$ on $Z(g)$.
 \begin{itemize}
 \item[(1)] \emph{Maximisers are nonsingular} (Proposition~1; folklore). Every $g\in\mathcal H_n\setminus\{0\}$ has a neighbourhood on which $N\ge N(g)$; consequently $\max_{\mathcal H_n}N=\max\{D(g)-1:\ g\in\mathcal H_n\text{ nonsingular}\}$.
 \item[(2)] \emph{Local optimality of the $\frac14$ construction} (Theorem~3). For $1\le m\le n$ there is a neighbourhood $U$ of $Y_{n,m}$ in $\mathcal H_n$ such that $N(g)\le m(n-m+1)$ for every $g\in U$. Hence every harmonic close enough to a separable harmonic (of any order $m$, after any rotation) has at most $\max_mm(n-m+1)=\lfloor(n+1)^2/4\rfloor$ nodal components; for $n=2m$ this is $m(m+1)$, exactly the count of the constructions of \cite{Ley93} and \cite{EJN07}. The neighbourhood $U$ is not quantified.
-\item[(3)] \emph{Claimed, under audit (not verified): $\kappa_N\ge\frac14+0.00108$} (Theorem~4). For $n\equiv0\pmod{28}$ large, the harmonic
+\item[(3)] \emph{$\kappa_N\ge\frac14+c_0$} (Theorem~4). Let $n\in28\N$, $m=\frac n2$, $m'=\frac n{28}$, and let $p_n^\mu$ be the $L^2$-normalised Ferrers functions. The harmonic
 \[
-g=Y_{n,n/2}-n^{-6}\sin^n\theta\cos n\varphi+2^{-n}n^{-10}\,Y_{n,n/28}
+g=p_n^{m}(\theta)\cos m\varphi-n^{-6}\sin^n\theta\cos n\varphi+2^{-n}n^{-10}\,p_n^{m'}(\theta)\cos m'\varphi
 \]
-is claimed to have at least $(\frac14+c_0-o(1))n^2$ nodal components, where the constant $c_0=0.0010820\ldots$ is an explicit integral. Its proof rests on a tube lemma (Lemma~T), which is under audit together with the theorem. If verified, this would disprove, for large even degree, the conjecture in \cite[Remark, p.~66]{Ley93}.
+has at least $m(m-1)+2m'(\rho_n-1)^+$ nodal components, with an explicit $\rho_n$, and this is $(\frac14+c_0-o(1))n^2$, where $c_0=0.00108207\ldots$ is an explicit integral; hence $\kappa_N\ge0.2510820$. The count exceeds $m(m+1)$ for every $n\in28\N$ with $n\ge2128$. The certified nodal curves are regular, hence stable under small perturbations, and nonsingular harmonics are dense; so for these $n=2k$ there are nonsingular harmonics with more than $k^2+k+1$ nodal domains (for $n=2268$, at least $1\,287\,577>1\,287\,091$). This disproves the conjecture in \cite[Remark, p.~66]{Ley93} for these degrees. (Leydold's conjecture for all harmonics \cite{Ley96}, about $\frac12n^2$ nodal domains, is not affected.)
 \end{itemize}
 
-\emph{Proof in brief.} (1): $g$ changes sign near each component of $Z(g)$, so components persist under small perturbations; nonsingular harmonics are dense, and $D=N+1$ for them. (2): $Z(Y_{n,m})$ is a grid of $n-m$ parallels and $2m$ half-meridians, with $2m(n-m)$ nondegenerate crossings and two poles. A nearby nonsingular $g$ resolves every crossing, and counting how the $m(n-m+1)$ positive faces of the grid can merge through crossings and at the poles gives $D(g)\le1+m(n-m+1)$; singular $g$ are handled by (1). The blind reconstruction gave an independent count: each component uses at least two of the $2m(n-m)$ arcs of parallels, except at most $2m$ components, which use exactly one. (3), as claimed: the middle term resolves the crossings in the band $|\cos\theta|<\frac{\sqrt3}2$ as in \cite{EJN07}; in the polar caps, where $Y_{n,n/2}$ is exponentially small, the last term dominates and draws its own grid, which $Y_{n,n/2}$ resolves; the extra ovals in the caps give $c_0n^2$.
+\emph{Proof in brief.} (1): $g$ changes sign near each component of $Z(g)$, so components persist under small perturbations; nonsingular harmonics are dense, and $D=N+1$ for them. (2): $Z(Y_{n,m})$ is a grid of $n-m$ parallels and $2m$ half-meridians, with $2m(n-m)$ nondegenerate crossings and two poles. A nearby nonsingular $g$ resolves every crossing, and counting how the $m(n-m+1)$ positive faces of the grid can merge through crossings and at the poles gives $D(g)\le1+m(n-m+1)$; singular $g$ are handled by (1). The blind reconstruction gave an independent count: each component uses at least two of the $2m(n-m)$ arcs of parallels, except at most $2m$ components, which use exactly one. (3): the middle term resolves the crossings in the band $|\cos\theta|<\frac{\sqrt3}2$ as in \cite{EJN07}; in the polar caps, where $Y_{n,n/2}$ is exponentially small, the last term dominates and draws its own grid, which $Y_{n,n/2}$ resolves; the extra ovals in the caps give $c_0n^2$. A tube lemma (Lemma~T) certifies, with explicit constants, that each resolved cell carries exactly one nodal curve and that distinct cells give distinct components.
 
-\emph{Credit.} (1) is folklore. (2) is new as far as we can tell: a local, sharp confirmation of Leydold's conjecture near every separable harmonic. No improvement over $\frac14$ was found in the literature, so (3) would be new.
+\emph{Credit.} (1) is folklore. (2) is new as far as we can tell: a local, sharp confirmation of Leydold's conjecture near every separable harmonic. No lower bound $\kappa_N>\frac14$ and no counterexample to Leydold's nonsingular conjecture was found in the literature, so (3) is new as far as we can tell.
 
-\noindent\emph{Still open:} the value of $\kappa_N$ (and of $\kappa_D$); any upper bound for $\kappa_N$ better than the Pleijel-type bound $0.691-\delta$ for nodal domains; the size of the neighbourhood in (2); and, pending the audit of (3), Leydold's conjecture for nonsingular harmonics of even degree.
+\noindent\emph{Still open:} the value of $\kappa_N$ (and of $\kappa_D$); any upper bound for $\kappa_N$ better than the Pleijel-type bound $0.691-\delta$ for nodal domains; the size of the neighbourhood in (2); whether $\kappa_N\ge\frac14+c$ holds with a larger $c$ (the proof of (3) uses one ratio of orders, $28$); and the even-degree counts below $n=2128$.
 \end{quote}
 
 {\raggedright
 Audit record: \texttt{targets/spherical-harmonic-components/AUDIT.md}.\\
-Paper: in preparation (after the audit of Theorem~4).\par}
+Paper: in preparation (\texttt{paper/spherical-harmonic-components/}).\par}
 
 \begin{thebibliography}{99}
 \bibitem{NS10} F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proc.\ ICM 2010, Vol.~III,
