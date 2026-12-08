@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 12:00 PT (= 20:00 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled.
+Last updated: 2026-12-08 12:03 PT (= 20:03 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -406,8 +406,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Thm A (d = 2, any L), Thm B (vertex monotonicity for exact cones, any d), Thm C (polyhedral Lipschitz graphs, any d, any L: S(h) < ∞), Thm D
   (LMNN Lemma 4 at one scale, N(ρ) ≤ (1+84τ)N(2ρ); uniformly Dini-flat ⇒ bounded; explicit growth for C¹ moduli), Thm E (cones with Dini-flat
   sides; log-spiral cones reduce to the vertex, modulo a sketched Lemma G). Gap: general Lipschitz/C¹ in d ≥ 3 (ML1: conical almost-monotonicity).
-  Novelty doubts: A ≈ Vita's conformal method; B likely classical; D.3 likely equivalent to C^{1,Dini} (known). Hostile audit (bc-1d4886b5…) and
-  blind reconstruction level 1, H1–H5 (bc-53753834…) running.
+  Hostile (12:00 PT; audit of md5 b2ed59bd…): no fatal error, all VALID or VALID WITH FIXES (B wording; D.3/D.4 measurability; Theorem E δ_p at
+  spine points; E.2 rescaling by Λ_λ and sup_t N_h(0,t)); Lemma G fully proved by the auditor. Novelty: C KNOWN in substance (Cai–Zhuge,
+  arXiv:2403.00279, Lemma 4.1: polytopes, any Lipschitz constant); B classical (Kriventsov–Li); D.1 = LMNN Lemma 4; uniformly Dini-flat ⇔ C^{1,Dini}
+  (so D.3 known; D.4 explicit constants only); A new AFAWCT but folklore-level; E.1, E, E.2 new AFAWCT, elementary. Blind level 1 (bc-53753834…)
+  running. To do at verdict: add Cai–Zhuge to the N099 known results (openness block / problems.yaml).
 - The remaining untargeted open problems are rated low tractability or are verification tasks of claimed 2026 preprints (UNCLEAR: N084,
   N097, N098, N143, N145, N153), which are not targets. (Written before the deadline extension; the 12:45 PT time box stands, and promising
   results can get a constructor B.)

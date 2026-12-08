@@ -1,0 +1,11 @@
+D.1: max_{0<tau<=1/64} (kappa-1)/tau = 73.6422 at tau = 0.015625 (claimed bound 84)
+D.1: limit tau->0 of (kappa-1)/tau = 36/log 2 = 51.9370
+D.1(iv): log((2+u)/(1-u)) <= log2 + 11u/6 on (0,1/4]: True
+D.1(iv): log((4-u)/(2+u)) >= log2 - 23u/30 >= 1/2 on (0,1/4]: True True
+D.1(iv): 2(11/6+23/30) = 5.2000, times 16 = 83.2000
+D.2: 84/log 2 = 121.1864 (< 122)
+D.4: int_r^rho0 tau(t) dt/t, c=0.010 gamma=None r=1e-06: numeric 0.02695675 closed form 0.02695675
+D.4: int_r^rho0 tau(t) dt/t, c=0.010 gamma=0.5 r=1e-06: numeric 0.05698184 closed form 0.05698184
+Theorem A (c): distortion factors at |xi|=1/2: (1-x)/(1+x)^3 = 0.148148 (4/27 = 0.148148), (1+x)/(1-x)^3 = 12.0
+Theorem A: L=1 c0=0.17678 additive constant log(4(27/(4c0))^2) = 8.671; 24*kappa_A = 0.35355 = 2c0
+Theorem A: L=10 c0=0.02488 additive constant log(4(27/(4c0))^2) = 12.593; 24*kappa_A = 0.04975 = 2c0
