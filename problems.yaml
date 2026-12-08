@@ -3914,7 +3914,7 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: backward uniqueness for real-analytic 𝒢 (any bounded self-adjoint A, incl. indefinite; bilinear Boltzmann-type 𝒢 = B(x,x) for solutions below 1/(48‖B‖)) via analyticity in time of bounded solutions; linear 𝒢 with ‖L‖ < 1, any A; general C^∞ case open; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: backward uniqueness for real-analytic 𝒢 (any bounded self-adjoint A, incl. indefinite; bilinear Boltzmann-type 𝒢 = B(x,x) for solutions below 1/(48‖B‖)) via analyticity in time of bounded solutions; linear 𝒢 with ‖L‖ < 1, any A; second pass (verified): backward uniqueness also for nonlinearities in quasi-analytic Denjoy–Carleman classes C{M} with M_l/l! log-convex (for example l!(log(l+e))^l, strictly larger than the analytic class), with time regularity of bounded solutions in the corresponding class (Gevrey bounds as a by-product); general C^∞ case and general log-convex quasi-analytic classes open; paper final (version 2 in preparation)'
   progress: partial
   result: partial
   short_title: Backward uniqueness for (Ax)′ = −x + 𝒢(x) with smooth 𝒢
