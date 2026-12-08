@@ -49,3 +49,11 @@ the real-part form is exactly of order β^{−2}). Modulus form: exponent in [1,
 - Hostile audit B (maximally skeptical; every lemma + literature): bc-6a0eb8ed… → `audit_hostile_B.md`.
 - Blind reconstruction B, level 1 (`blind_statements_B.md`: E1 = Thm B.3, E2 = Cor B.4, E3 = Cor B.5, E4 = Prop B.10): bc-addc7101… → `blind_reconstruction_B.md`.
 
+## Blind reconstruction B, level 1 (bc-addc7101…, `blind_reconstruction_B.md`), finished 2026-12-08 02:38 PT — recorded by the coordinator
+Own proofs. E1 VALID with K = π√6 ≈ 7.70 (better than 27.09 / 24.19): an exact identity from the Euler–Lagrange equation bounds the partial minimizers in L²
+uniformly in λ (‖g‖² ≤ 3‖f‖²), so the plain norming function gives b² instead of the paper's b⁴. E2 VALID (K′ = π√6/2 ≈ 3.85, c = ½). E3 VALID for every
+C > π√6·β^{−2} (the paper's multi-scale disc-algebra proof with the improved Bregman lemma). E4 VALID (dual norm ≥ (2/n)^{1/2}·√3/2 ≥ β; n equally spaced
+directions force ‖F‖_∞ ≥ 1/(√2 sin(π/2n))). Note: the reconstructor could not reproduce 27.09 / 24.19 along the constructor's route (its estimates for that route
+are about 21–42) — the hostile audit should check these constants.
+Status: blind B passed (exponent 2 confirmed with K = π√6); hostile audit B (bc-6a0eb8ed…) running.
+

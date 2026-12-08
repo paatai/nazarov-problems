@@ -155,7 +155,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Cor 5.2 partly known (Kovrijkine). **VERIFIED (second pass).** Paper version 2 writer (bc-2db4f51e…): running.
 - quasisymmetry-scale (N083): question (a) beyond j_{0,1} (non-sign-definite backgrounds; growing scales; obstructions) (bc-44cf173a…).
 - hinf-large (N140): constructor B done (02:10 PT; unaudited): exponent 2, C_*(β) ≤ 27.1β^{−2}; real-part form exactly of order β^{−2}
-  (lower bound 0.675β^{−2} − 0.451). Hostile B (bc-6a0eb8ed…), blind B (bc-addc7101…): running.
+  (lower bound 0.675β^{−2} − 0.451). Blind B (02:38 PT): E1–E4 VALID, even K = π√6 ≈ 7.7 (Euler–Lagrange L² identity; constructor's
+  27.09 not reproduced). Hostile B (bc-6a0eb8ed…): running.
 
 ## Sixteenth wave (launched 20:36 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - semi-one-sided (P005-Q5 / N134, semi-one-sided uniqueness without the logarithmic factor): constructor A (22:07 PT; unaudited): Q5 open;

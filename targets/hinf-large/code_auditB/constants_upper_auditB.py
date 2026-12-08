@@ -5,7 +5,8 @@ sigma = alpha 2^alpha A1 + int_1^oo h(x) dx,  A1 = 1/(2 q1),  q1 = int_0^1 (1-t)
 h(x) = Psi''(x) b(x),  b(x) = 2 m^2/(p(x)^2 x)       [(2^a-1)A1 + (1-(1-a)2^a) min(A1,B1) = a 2^a A1 since B1 > A1].
  * q1: the integrand is decreasing on [0,1], so the right Riemann sum is a LOWER bound for q1 (upper bound for A1).
  * h is decreasing on [1, oo) for alpha = 3/4 (checked on the grid); the left Riemann sum is an UPPER bound.
- * p(x) = m I_u(1/2, a-1/2) (scipy betainc, rel. error ~1e-15); we use p(x)(1 - 1e-9) to be safe (upper bound for b).
+ * p(x) = m I_u(1/2, a-1/2) = m (1 - I_{1-u}(a-1/2, 1/2)), u = x^2/(1+x^2) (scipy betainc, rel. error ~1e-15);
+   we use p(x)(1 - 1e-9) to be safe (upper bound for b).
  * tail: for x >= X, Psi''(x) <= 2a (1+x^2)^(a-1) <= 2a x^(2a-2) (since 1 + (2a-1)x^2 <= 1 + x^2 and a < 1), and
    b(x) <= 2 m^2/(p(X)^2 x), so int_X^oo h <= (2 m^2/p(X)^2) 2a X^(2a-2)/(2-2a).
 """
@@ -17,7 +18,8 @@ m = 0.5 * Beta(0.5, a - 0.5)
 
 
 def p(x):
-    return m * betainc(0.5, a - 0.5, x * x / (1 + x * x))
+    # I_u(1/2, a-1/2) = 1 - I_{1-u}(a-1/2, 1/2) with 1-u = 1/(1+x^2): no cancellation in u for large x
+    return m * (1 - betainc(a - 0.5, 0.5, 1 / (1 + x * x)))
 
 
 def Psi2(x):
