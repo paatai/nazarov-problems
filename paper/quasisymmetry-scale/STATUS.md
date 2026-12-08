@@ -158,9 +158,9 @@ reconstruction. "BEYOND" means beyond that verified list. Both paper audits chec
 ## Audit record
 - Before the paper: `targets/quasisymmetry-scale/AUDIT.md` (hostile audit, blind reconstruction, coordinator's verdict
   2026-12-07 15:49 PT): PARTIAL.
-- Paper audit 1 (`AUDIT_paper_1.md`, md5 0603600fb7bf11befb0df6c78f16ec23, 2026-12-08): **PASS WITH FIXES**. No mathematical
+- Paper audit 1 (`AUDIT_paper_1.md`, first-round md5 0603600fb7bf11befb0df6c78f16ec23; with the re-review section md5 f6c302e95c6d0b080cadf89e15b35ca2; 2026-12-08): **PASS WITH FIXES**. No mathematical
   error. 10 required fixes: S1 (scope), C1–C4 (citation), P1–P5 (presentation). 9 optional suggestions, O1–O9.
-- Paper audit 2 (`AUDIT_paper_2.md`, md5 ab9768ee2005e41f1f714e92e1c13396, 2026-12-08): **PASS WITH FIXES**. The main results
+- Paper audit 2 (`AUDIT_paper_2.md`, first-round md5 ab9768ee2005e41f1f714e92e1c13396; with the re-review section md5 03518322528fbe0b0e3c59459e8f6867; 2026-12-08): **PASS WITH FIXES**. The main results
   are correct, and every proof and constant was re-derived. 13 required fixes: M1–M5 (mathematical statements in remarks and
   paraphrases), S1–S2 (scope), C1–C3 (citation), P1–P3 (presentation). 3 optional suggestions, O1–O3.
 - Revision 1 (2026-12-07 17:20 PT): all 23 required fixes applied, with the auditors' texts. Where both audits address the
@@ -217,7 +217,11 @@ directory is 76 KB.
 - The auditors' scripts are in `code_audit1/` and `code_audit2/`; they were not changed.
 
 ## Status
-**Awaiting confirmation of revision 1 by both paper auditors**
+**FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on main.tex md5 027c8ed2…, main.pdf md5 07bde101…,
+14 pp.). Credit as recorded in `targets/quasisymmetry-scale/AUDIT.md`: Theorems A and A′ new as far as we can tell; Proposition B folklore; question (a)
+of NPS §7.2 remains open (N083 PARTIAL). Marked final 2026-12-07 17:30 PT.
+
+(History) Revision 1 was awaiting confirmation of both paper auditors
 
 Revision 1 (14 pp.) applies every required fix of both paper audits (PASS WITH FIXES), merged into one text where they
 address the same passage; it builds cleanly, and the author line, the PDF metadata and the acknowledgment line are unchanged.
