@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:57 PT (= 23:57 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:58 PT (= 23:58 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -621,7 +621,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (elementary); the staircase region has a unique Hamiltonian path, so δ ≤ ln(1/q) is forced in (Fat), (NM), AvgFlex; blind C (bc-fe400eb4…) running). Launched 14:35 PT (checkpoint): N069 Statement B on a subregion of Ω / certified barrier
   (sphere-skeletons constructor_C.md; bc-6e5ace54…); N080 Problem DL (rademacher-exponent constructor_B.md; bc-51bfe3e7…; done 15:26 PT: Theorem B
   κ* ≤ 3 (DL up to a log log factor; Lemma B1: losses ∝ μ(E)); exponent 2 for coarse sets and for (sign event) × G; blind B (15:49 PT): H1, H2 VALID
-  (b a small random constant; max{1, log log}); hostile B (bc-3808fd3b…) running).
+  (b a small random constant; max{1, log log}); hostile B (15:56 PT): VALID WITH FIXES, new AFAWCT, answers paper Problem 8.1. **VERIFIED (15:58 PT):
+  Theorem B (κ* ≤ 3), Lemma B1, Theorem B4 → N080 PARTIAL (stronger): 2 ≤ κ* ≤ 3**; paper v2 and sheet sync launched).
 - Problem-sheet sync for N078 (second pass), N082, N089, N099, N146 (solved), N187: bc-f3de021a… done (15ba3de0); N089 re-synced for Theorem 4 by the coordinator (13:58 PT).
 
 - Checkpoint 14:32 PT: no external commits; README intro and disks already ours; a runaway sed (13 GB, a paper auditor's word-diff of a PDF) killed

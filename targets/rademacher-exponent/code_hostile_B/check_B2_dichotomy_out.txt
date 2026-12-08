@@ -1,0 +1,3 @@
+n=6, P=4 atoms, K=131072 cells, 400 random sets: case C 1, case S 399 (with x<=1/(32n): 388), N=1 branch 11, violations 0, min gain/(x/4n) in C = 3889.522, min gain/x in S = 90.601, max Delta_s0/RHS(B1) = 0.492
+n=7, P=3 atoms, K=262144 cells, 200 random sets: case C 10, case S 190 (with x<=1/(32n): 181), N=1 branch 12, violations 0, min gain/(x/4n) in C = 1798.521, min gain/x in S = 149.254, max Delta_s0/RHS(B1) = 0.497
+n=3, P=4 atoms, K=32768 cells, 400 random sets: case C 0, case S 400 (with x<=1/(32n): 399), N=1 branch 0, violations 0, min gain/(x/4n) in C = inf, min gain/x in S = 48.902, max Delta_s0/RHS(B1) = 0.493

@@ -1,0 +1,13 @@
+B = 2000; x_* = 4.5733e-07 (64 B x log(12/x) = 1), L_* = log(12/x_*) = 17.0828 (>= 2e = 5.4366)
+C_W=1, C_2=1: empirical C_5 = 1.5104e+05 (K_C part 1.5104e+05, K_S part 2.4597e+04); C_6 = B C_5/0.29 = 1.0417e+09; min over grid of [F(x)-F(psi x)]/log K_C = 2.890, [F(x)-F(2x)]/log K_S = 266391.7 (both must be >= 1); smallest C_6 that works on the grid = 3.6045e+08
+C_W=10, C_2=10: empirical C_5 = 1.6078e+05 (K_C part 1.6078e+05, K_S part 2.6214e+04); C_6 = B C_5/0.29 = 1.1088e+09; min over grid of [F(x)-F(psi x)]/log K_C = 2.890, [F(x)-F(2x)]/log K_S = 266066.4 (both must be >= 1); smallest C_6 that works on the grid = 3.8368e+08
+C_W=1000, C_2=1000: empirical C_5 = 1.8025e+05 (K_C part 1.8025e+05, K_S part 2.9449e+04); C_6 = B C_5/0.29 = 1.2431e+09; min over grid of [F(x)-F(psi x)]/log K_C = 2.890, [F(x)-F(2x)]/log K_S = 265522.9 (both must be >= 1); smallest C_6 that works on the grid = 4.3015e+08
+All-cheap chain (C_W=C_2=10) from L=80 down to L_*: 24432876 steps, total log-cost 6.8321e+14
+chain cost from L down to L_*, sampled at the top end of the chain (cost(L) = total - cost below L):
+  L= 25.000: cost=1.3203e+13, cost/(L^3 log L)=2.6251e+08, cost/L^3=8.4499e+08
+  L= 30.000: cost=2.7627e+13, cost/(L^3 log L)=3.0084e+08, cost/L^3=1.0232e+09
+  L= 40.000: cost=7.5518e+13, cost/(L^3 log L)=3.1987e+08, cost/L^3=1.1800e+09
+  L= 50.000: cost=1.5608e+14, cost/(L^3 log L)=3.1919e+08, cost/L^3=1.2487e+09
+  L= 60.000: cost=2.7820e+14, cost/(L^3 log L)=3.1457e+08, cost/L^3=1.2880e+09
+  L= 70.000: cost=4.5087e+14, cost/(L^3 log L)=3.0940e+08, cost/L^3=1.3145e+09
+  L= 79.999: cost=6.8320e+14, cost/(L^3 log L)=3.0452e+08, cost/L^3=1.3344e+09

@@ -1741,12 +1741,12 @@ problems:
   year: 2013
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the exponent improves from 6 to 4, so 2 <= kappa* <= 4 (also with random constants, and with exponent 4 in the log-integrability corollaries); the new step shows that the Rademacher Fourier series which are small on a set E form a space of dimension O(log(1/mu(E))) instead of O(log^2), by a trace argument and the Hanson-Wright inequality, and this is sharp; open: the sharp value (a doubling lemma would give 3)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the exponent improves from 6 to 3, so 2 <= kappa* <= 3 (with random constants). First step (exponent 4): the Rademacher Fourier series which are small on a set E form a space of dimension O(log(1/mu(E))) instead of O(log^2), by a trace argument and the Hanson-Wright inequality, and this is sharp. Second step (exponent 3, answering whether kappa* <= 3): in the spreading step the measure lost on black intervals is proportional to mu(E), so every step is either cheap or doubles the measure, giving log D(nu) <= C log^3(2/nu) log log(2/nu); exponent 2 for sets made of long arcs (all new as far as we can tell). Open: the sharp value, and the inequality with exponent exactly 3'
   openness_file: catalog/openness/C1_random_zeros.md
   target: rademacher-exponent
   progress: partial
   result: partial
-  short_title: The exponent in the distributional inequality for Rademacher Fourier series
+  short_title: The exponent in the distributional inequality for Rademacher Fourier series - 2 <= kappa* <= 3
   keywords:
   - Rademacher Fourier series
   - random analytic functions

@@ -55,4 +55,18 @@ H1 = κ* ≤ 3, H2 = exponent 2 for coarse sets).
   black intervals cost measure proportional to μ(E); filling their densest dyadic subintervals at least doubles that part, so every step gains
   ≥ 3μ/(8n) at cost exp(O(n log n))); exact-arithmetic check of the counting lemma on 2686 random sets. H2 **VALID** (exponent 2): arcs of length ≥ ℓ give
   the progression condition at scale ℓ/(2n), and one step over whole sections gives exp(cL(L + log(1/ℓ))), L = log(12/μ).
-- Pending: hostile audit B (bc-3808fd3b…).
+- Hostile audit B (bc-3808fd3b…, `audit_hostile_B.md`, md5 f9e43a3d…), finished 15:58 PT: overall **VALID WITH FIXES**, no mathematical gap. VALID:
+  Lemma B1 (sharp — equality attained; an exhaustive check of 329 million small cases found no violation), Lemma B2, Proposition B3, **Theorem B**
+  (κ* ≤ 3 exactly, κ* being an infimum; log D ≤ C log³ log log with random constants; constants and recursion re-checked numerically; the log log factor
+  is built into this recursion), Corollaries B3′, B5, Theorem B4, the reduction remark. VALID WITH FIXES: Corollary B4′ complements but does not
+  generalise paper Lemma 7.3 (which allows arbitrarily short arcs); Remark B6's conclusions hold only for b = 0. Wording: §7.2 "superseded" →
+  "sidestepped"; §7.4(d) the small-exceptional-set Turán lemma is known only for integer frequencies. Novelty: Theorem B, Lemma B1 (the dual of
+  Nazarov's 1993 Lemma 3.4), Theorem B4 NEW AS FAR AS WE CAN TELL; Theorem B answers paper Problem 8.1 ("Is κ* ≤ 3?").
+
+## Coordinator's verdict, second pass (15:58 PT)
+**VERIFIED (hostile audit + blind reconstruction):** **Theorem B** — κ* ≤ 3: for every Rademacher Fourier series f, small random constant b and
+measurable E with μ(E) = μ, ∫_Q|f|² ≤ exp(C log³(2/μ) max{1, log log(2/μ)}) ∫_E|f − b|², hence (DI_κ) for every κ > 3 (answering paper Problem 8.1);
+**Lemma B1** (sharp gain count: black-interval losses proportional to μ(E)); **Theorem B4** (exponent 2 for sets whose sections are unions of arcs of
+length ≥ μ^C). Fixes: Corollary B4′ scope, Remark B6 (b = 0 only), two wording fixes; the statement needs b a small random constant and max{1, log log}
+(blind reconstruction). NEW AS FAR AS WE CAN TELL. **N080 PARTIAL (stronger): 2 ≤ κ* ≤ 3**; open: the sharp value, (DI₃) exactly, Problem DL without
+the log log factor. Paper: version 2 of `paper/rademacher-exponent/`.

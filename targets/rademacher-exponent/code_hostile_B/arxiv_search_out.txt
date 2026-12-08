@@ -1,0 +1,118 @@
+=== all:Rademacher AND all:Fourier AND all:series  (24 entries)
+2026-08-27 2608.26617v1 | The k-Rank Taylor Family: Canonical Harmonic Lifts, Principal Parts, and Rademacher Series
+2026-08-26 2608.25765v1 | Frequency Domain Bootstrap for Functional Time Series
+2025-04-02 2504.01384v3 | On the efficient computation of Fourier coefficients of eta-quotients
+2024-09-26 2409.17818v2 | Precision Asymptotics for Partitions Featuring False-Indefinite Theta Functions
+2023-12-04 2312.02129v2 | Meromorphic CFTs have central charges c = 8$\mathbb{N}$: a proof based on the MLDE approach and Rademacher series
+2023-04-25 2304.13025v2 | The limiting distribution of Legendre paths
+2022-02-03 2202.01561v1 | Some problems of convergence of general Fourier series
+2021-03-17 2103.09594v1 | Some applications of the Menshov-Rademacher theorem
+2020-06-23 2006.13323v1 | Reciprocity formulas for Hall-Wilson-Zagier type Hardy-Berndt sums
+=== abs:"random signs" AND abs:"Fourier series" AND abs:logarithm  (2 entries)
+=== abs:"log-integrability"  (21 entries)
+2026-12-01 2612.02128v1 | Coherent Amortized Evidence Synthesis for Hierarchical Bayesian Models
+2026-07-09 2607.08666v1 | TRM-Raft: A Byzantine-Resistant Raft Consensus via Integrated Trust and Reputation Model
+2026-02-25 2602.21524v2 | Quantum Attacks Targeting Nuclear Power Plants: Threat Analysis, Defense and Mitigation Strategies
+2025-10-07 2510.06161v3 | Distribution of mixed character sums and extremal problems for Littlewood polynomials
+2025-04-02 2504.02021v1 | Odomutants and flexibility results for quantitative orbit equivalence
+2025-03-29 2503.23244v1 | CAWAL: A novel unified analytics framework for enterprise web applications and multi-server environments
+2025-03-06 2503.04612v2 | On the distribution of the angle between Oseledets spaces
+2025-02-24 2502.17018v3 | Notes on a special order on $\mathbb{Z}^\infty$
+2024-01-04 2401.02470v1 | Combinatorial sums, series and integrals involving odd harmonic numbers
+2021-11-08 2111.04267v1 | Exponential GARCH-Ito Volatility Models
+2021-02-18 2102.09653v1 | Real zeros of random trigonometric polynomials with dependent coefficients
+2020-12-30 2012.15042v3 | Feynman Integrals and Scattering Amplitudes from Wilson Loops
+2020-12-24 2012.13094v3 | The Wilson-loop $d \log$ representation for Feynman integrals
+2020-10-15 2010.07586v1 | Survive the Schema Changes: Integration of Unmanaged Data Using Deep Learning
+2020-09-24 2009.11486v1 | Isomorphisms and isometries of $F$-spaces of $log$-integrable measurable functions
+2020-07-11 2007.05726v1 | Statistical characteristics on SEPs, radio-loud CMEs, low frequency type II and type III radio bursts associated wi
+2019-09-26 1909.11876v1 | Isometric $F$-spaces of $log$-integrable function
+=== abs:"logarithmic integrability"  (60 entries)
+2026-12-01 2612.00674v1 | Leading Digits of Primes: Closed Forms to All Orders, Divergence and the Riemann Hypothesis
+2026-11-28 2611.38829v1 | Center-uniform uncertainty for the Dunkl transform and a fractal uncertainty principle
+2026-11-25 2611.34001v1 | Fixed-level profiles and fluctuations in age-dependent recursive trees
+2026-11-17 2611.23461v1 | Beyond Area: Perimeter Optimization in the Planar Skorokhod Embedding Problem
+2026-11-12 2611.16891v4 | Margin-Inducing Optimal Guidance and Control for Atmospheric Entry
+2026-11-09 2611.13288v1 | A Counterexample to Polynomial Approximation for Monotone Weights
+2026-11-08 2611.11546v1 | Universal Critical Relations and Nonuniversal Scaling in Inverse-Square Ising Chains
+2026-11-05 2611.07479v1 | Disproof of a conjecture of Ruscheweyh et al. on universal convexity of Ramanujan generating function
+2026-11-03 2611.05644v1 | On the Theory of Multidimensional Stationary Random Processes (1941): Translation and Commentary
+2026-10-23 2610.32873v1 | Lacunary maximal operators on convex boundaries
+2026-10-06 2610.10584v1 | Finite-radius Jensen and relative-entropy formulations of the Balazard--Saias--Yor criterion
+2026-10-02 2610.02719v1 | Performance Limits and Tradeoffs of Power Systems Synchronization Recovery in Complex-Frequency Representation
+2026-09-23 2609.31748v1 | Exact Integration and Invertibility Completeness of the Nonlinear Relaxation Equation
+2026-08-14 2608.14834v1 | Christoffel functions of measures on the real line with divergent logarithmic integral
+2026-08-08 2608.07878v2 | Analytic Integration of the Lambert W Cosmic Fluid Model H(z) Formula
+2026-07-09 2607.08277v1 | Optimal Weak-Type Estimates and Their Applications of Lifted Rough Maximal Operators
+2026-07-05 2607.04366v3 | Complete Asymptotic Expansion of the Additive Mertens Sum $S_k(x)$
+2026-06-08 2606.09031v2 | The measure of maximal entropy for random skew products on compact complex surfaces
+2026-05-30 2606.00525v2 | Polylogarithmic Analogues of Euler's Constant
+2026-05-29 2605.30964v1 | Quenched limit theorems via mixing of all orders for random dynamical systems
+2026-04-27 2604.24900v1 | The Uncertainty Principle in Harmonic Analysis -- Lecture Notes on Selected Topics
+2026-04-10 2604.09381v2 | Fermionic Casimir effect in an axial Lorentz-violating background
+2026-04-07 2604.06136v2 | When a meromorphic function that omits three values is of bounded type
+2026-03-22 2603.21252v1 | A sharp logarithmic condition for the Hardy operator on $L^{1}(0,\infty)$ and $\ell^1$
+2026-02-03 2602.03592v3 | Complete Reduction for Derivatives in a Transcendental Liouvillian Extension
+2025-10-15 2510.13456v1 | Complete Reduction for Derivatives in a Primitive Tower
+2025-08-25 2508.18143v3 | The circular law for non-Hermitian random band matrices up to bandwidth $N^{2/3+c}$
+2025-06-07 2506.06911v1 | A critical majorant for the Khinchin-Ostrowski property
+2025-05-12 2505.07907v4 | A Boolean analogue of Shannon's entropy and monotonicity problem
+2025-03-31 2503.23987v1 | Revisiting cyclic elements in growth spaces
+2025-02-07 2502.04859v1 | Effective multipliers for weights whose log are Hölder continuous. Application to the cost of fast boundary control
+2025-01-08 2501.04488v2 | New bounds in R.S. Lehman's estimates for the difference $π\left( x\right) -li\left( x\right) $
+2024-12-31 2501.00580v3 | Partition-theoretic model of prime distribution
+2024-07-25 2407.17820v4 | Analytic Number Theory and Algebraic Asymptotic Analysis
+2024-07-08 2407.05634v3 | Infinite quantum signal processing for arbitrary Szegő functions
+2024-06-17 2406.12152v4 | On the Stieltjes Approximation Error to the Logarithmic Integral
+2024-06-02 2406.00736v2 | On the estimate $M(x)=o(x)$ for Beurling generalized numbers
+2024-02-21 2402.13705v4 | Hyperuniformity and optimal transport of point processes
+2024-02-13 2402.08206v12 | A calculus of scalar maximally monotone operators for aggregation and tail control
+2024-01-25 2401.14154v2 | On Abel's Problem about Logarithmic Integrals in Positive Characteristic
+2023-12-09 2312.06688v2 | Prime orbit theorems for expanding Thurston maps: Lattès maps and split Ruelle operators
+2023-12-09 2312.06687v2 | Prime orbit theorems for expanding Thurston maps: Genericity of strong non-integrability condition
+2023-12-09 2312.05514v2 | Prime orbit theorems for expanding Thurston maps: Dirichlet series and orbifolds
+2023-07-18 2307.09290v2 | On Some Doubly Logarithmic Integrals
+2023-06-23 2306.13722v1 | On rate of convergence for universality limits
+2022-11-08 2211.04537v1 | The integrals in Gradshteyn and Ryzhik. Part 1: An Addendum
+2022-08-08 2208.03978v2 | Weak solutions for the Stokes system for compressible non-Newtonian fluids with unbounded divergence
+2022-05-16 2205.07564v1 | El Logaritmo Integral: Números primos y algo más
+2022-03-14 2203.07132v2 | Szego condition, scattering, and vibration of Krein strings
+2022-01-17 2201.06184v2 | On the average value of $π(t)-\text{li}(t)$
+2021-11-26 2112.01495v2 | Mass distributions for the Kepler problem
+2020-11-10 2011.06410v2 | Fonctions spéciales et polynômes orthogonaux: cours et exercices corrigés
+2020-07-14 2007.07402v1 | Krein condition and the Hilbert transform
+2020-05-10 2005.04568v2 | The Distribution of the Nontrivial Zeros of Riemann Zeta Function
+2020-02-24 2002.10087v2 | Fluctuation and Entropy in Spectrally Constrained random fields
+2020-02-08 2002.03250v1 | Logarithmic Integrals: A Review from Gradshteyn and Ryzhik to Recent Times
+2020-02-06 2002.02355v1 | An Additive Decomposition in S-Primitive Towers
+2020-02-06 2002.02188v3 | Harmonic numbers and the prime counting function
+2019-11-27 1911.12155v13 | On logarithmic integrals, harmonic sums and variations
+2019-07-24 1907.12373v1 | Useful review on the Exponential-Integral special function
+=== abs:"distributional inequality"  (24 entries)
+2026-11-03 2611.04177v1 | Poisson area and non-tangential maximal functions on manifolds with ends and applications
+2026-08-27 2608.27120v1 | The Wasserstein Distance for Mortality Comparisons: Absolute versus Net Differences in Survival
+2026-08-24 2608.23735v1 | A Fefferman--Stein inequality for the Dunkl Poisson semigroup and its chamber-lifted formulation
+2026-04-30 2604.27839v2 | Uncentred maximal operators with respect to half balls on Damek--Ricci spaces
+2026-04-01 2604.00345v2 | Maximal functions with twisted structures, distribution inequality and applications
+2026-02-27 2602.24186v1 | Endpoint Estimates for Bergman Commutators and New Characterizations of the Bloch Space and $H^\infty$
+2025-12-22 2512.19882v1 | A Branch-and-Price Algorithm for Fast and Equitable Last-Mile Relief Aid Distribution
+2025-10-20 2510.17420v2 | Exploring the impact of multi-agent wealth exchange model on inequality reduction
+2024-11-25 2411.16893v1 | The Economics of Climate Adaptation: An Assessment
+2024-06-24 2406.16820v2 | EFECT: A Method to Quantify the Reproducibility of Stochastic Simulations
+2023-07-27 2307.14986v3 | Pointwise bounds on confined states in non-relativistic QED
+2022-05-18 2205.08801v1 | Entanglement polygon inequality in qudit systems
+2022-04-06 2204.02879v1 | Combinatorics of Integer Partitions With Prescribed Perimeter
+2022-02-07 2202.02962v1 | Coordinately Assisted Distillation of Quantum Coherence in Multipartite System
+2022-02-03 2202.01615v1 | Measuring Disparate Outcomes of Content Recommendation Algorithms with Distributional Inequality Metrics
+2021-09-02 2109.01182v1 | COVID-19 Vaccine Hesitancy and Information Diffusion: An Agent-based Modeling Approach
+=== abs:"small shifts" AND abs:"exponential"  (7 entries)
+2026-10-04 2610.04834v1 | Quantum codes in the Lee metric
+2026-07-29 2607.26447v1 | Phantom-divide crossing and suppressed structure growth in kinetically braided dark energy with momentum exchange
+2022-05-31 2205.15947v4 | Evaluating Robustness to Dataset Shift via Parametric Robustness Sets
+=== abs:Turan AND abs:"random signs"  (0 entries)
+=== abs:"Rademacher" AND abs:"small ball" AND abs:"Fourier"  (1 entries)
+2026-08-30 2608.29703v1 | A Sharp Small-Coefficient Variant of Khintchine's Inequality and the Sharp $π/2$ Theorem
+=== abs:"Nazarov" AND abs:"spreading"  (0 entries)
+=== abs:"Rademacher Taylor series"  (1 entries)
+=== abs:"random analytic functions" AND abs:"Kahane" AND abs:"range"  (2 entries)
+2024-03-28 2403.19380v2 | The image of random analytic functions: coverage of the complex plane via branching processes
