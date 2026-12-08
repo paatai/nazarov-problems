@@ -348,3 +348,19 @@ $1.144\beta^{-1}$, (9.1), 146, 73 and the 3π comparison.
 - **Acknowledgment:** exactly "This work was done with Grok Bot and Cursor agents.", and it is the only such name in
   `main.tex`, `STATUS.md` and `REVISIONS.md`.
 - **md5:** the values in `STATUS.md` (35372423…, 8abef5bc…) match the files.
+
+## Confirmation of revision 2
+
+**Verdict: PASS.**
+
+- **Diff:** `git diff 55bfce5 -- paper/hinf-large/main.tex` shows 2 insertions and 1 deletion. Commit 55bfce5 holds revision 1,
+  md5 35372423…. These are the only changes:
+  - Remark 4.11: "gives" → "would give", twice, in "would give a smaller constant" and "That argument would give the
+    constant". This is my optional polish from the re-review. The disclaimer sentence and the constants are unchanged.
+  - Proof of Proposition 1.7: one blank line between parts (a) and (b), a paragraph break with no text change.
+- **Build:** a fresh `/tmp` copy (`/tmp/audit2r2_c4ab`), four pdflatex passes. The log has no warnings, no undefined
+  references and no over- or underfull boxes; the only grep hit is the package-info line of `infwarerr`. The PDF has 15
+  pages, its text is identical to the repository `main.pdf`, the PDF Author is "Curated by Paata Ivanisvili", and the
+  acknowledgment line is unchanged.
+- **md5:** the revision-2 values in `STATUS.md` and `REVISIONS.md`, `main.tex` df07c301bc917646a219f4cb878d718e (680 lines)
+  and `main.pdf` 7eb603f0c08e91eb52ebacb10092415d, match the files.

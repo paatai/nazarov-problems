@@ -429,3 +429,25 @@ Method:
   - 15 pp., PDF Author "Curated by Paata Ivanisvili".
 - **Shipped PDF.** Its extracted text is identical to that of this build, so `main.pdf` was built from this `main.tex`.
 - **md5.** The values for revision 1 in `STATUS.md` (line 23) and in `REVISIONS.md` match the files.
+
+---
+
+## Confirmation of revision 2
+
+**VERDICT: PASS** (paper auditor 1, 2026-12-08, 02:46 UTC).
+
+**Only the two declared changes.** `git diff 55bfce5 -- paper/hinf-large/main.tex` was run read-only; commit 55bfce5 holds revision 1, with `main.tex` md5 35372423…. It shows exactly two hunks:
+1. The proof of Proposition 1.7 gets an empty line before "(b) Let $u_j=\dots$". This restores the paragraph break; the text is unchanged.
+2. In Remark 4.11, a word-level diff shows only "gives" → "would give", twice: "would give a smaller constant" and "That argument would give the constant". Nothing else in the remark changed.
+
+No other line differs, so no statement, proof or constant changed.
+
+**Build.** A copy in `/tmp/hinf_paper1_rev2_WSNIfs` (`main.tex` md5 df07c301…) was compiled with four pdflatex passes:
+- no warnings;
+- no undefined references;
+- no overfull or underfull boxes;
+- 15 pp., PDF Author "Curated by Paata Ivanisvili".
+
+The shipped `main.pdf` has extracted text identical to this build. Part (b) now starts its own paragraph.
+
+**md5.** The revision-2 values in `STATUS.md` (lines 24–25) and `REVISIONS.md` match the files: `main.tex` df07c301bc917646a219f4cb878d718e (680 lines) and `main.pdf` 7eb603f0c08e91eb52ebacb10092415d.
