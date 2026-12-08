@@ -306,3 +306,167 @@ So for every finite law with ν({max Θ}) ≥ 0.99 in d = 2, the number of maxim
 except with probability exp(−c√n/ln n) (c = c_Θ ln 2 resp. 3c_Θ). This is a weak form of Q1, with 2^{δn} replaced by
 2^{c√n/ln n} and e^{−δn} by e^{−3c√n/ln n}. Q1 itself does not follow: with failure probability e^{−2√n} in B2, the
 S8 losses e^{s ln(en/s)} force s = O(√n/ln n). Any exponential rate in (ML-Conf) gives Q1 by S14(b).
+
+## 4. Numerics on the confined, near-Hamiltonian case [numerical]
+Code in `code_B/`:
+- `nham.c`: exact DFS enumeration of open SAWs from a source in a rectangle with ≤ 64 sites and a given hole set (sites
+  outside the rectangle closed). It prunes by the chessboard bound: from v, at most min(2B_opp, 2B_same + 1) further steps,
+  where B_opp, B_same are the opposite- and same-colour sites in v's component of the unvisited open sites.
+- `run_all.sh`: the runs. `summarize.py`: aggregation, output in `summary_B.txt`. Raw outputs are not kept.
+
+Validation: the corner-start Hamiltonian path counts of the m×m grid, m = 2..7, come out as 2, 8, 52, 824, 22144, 1510446
+(the known values). One 5×5 pattern (below) was rechecked by an independent unpruned brute force, with identical counts.
+Notation: L_max is the longest open SAW from the source; N_k is the number of open k-step SAWs from the source;
+r_j := log₂ N_{L_max−j} / (L_max − j).
+
+### 4.1 Hole-free regions (N_{L_max} = number of Hamiltonian paths from the source)
+| region, source | N_{L_max} | r_0 |
+|---|---|---|
+| m×m box, corner, m = 3, 4, 5, 6, 7 | 8, 52, 824, 22144, 1510446 | 0.375, 0.380, 0.404, 0.412, 0.428 |
+| m×m box, centre, m = 5, 7 | 456, 946672 | 0.368, 0.414 |
+| 2×L ladder, corner, L = 4, 8, 16, 24, 32 | L (exactly) | → 0 |
+| 3×L strip, corner, L = 4, 8, 12, 16, 20 | 17, 332, 5552, 89792, 1440512 | 0.347 at L = 20 |
+| 4×L strip, corner, L = 4, 8, 12 | 52, 3750, 204996 | 0.375 at L = 12 |
+
+On the ladder, N_{L_max−1} = 7, 29, 121, 277, 497 and N_{L_max−2} = 10, 70, 590, 2070, 5022 are also polynomial. So width-2
+regions are rigid, and fatness (|Γ| ≤ ηn, Proposition B8(iii)) is essential.
+
+### 4.2 All hole sets of size h (exhaustive)
+Minimum of N_{L_max} over all hole sets of size h (r_0 in brackets). "Centre" means (2,2) for m = 5, 6 and (3,3) for m = 7.
+| box, source | h = 1 | h = 2 | h = 3 | h = 4 |
+|---|---|---|---|---|
+| 5×5 corner | 40 (0.23) | **1** | **1** | **1** |
+| 5×5 centre | 90 (0.28) | 4 (0.09) | **1** | **1** |
+| 6×6 corner | 590 (0.27) | 40 (0.16) | **1** | — |
+| 6×6 centre | 396 (0.25) | 36 (0.16) | **1** | — |
+| 7×7 corner | 24648 (0.31) | 439 (0.19) | — | — |
+| 7×7 centre | 73308 (0.34) | — | — | — |
+
+Medians of r_0: 6×6 corner, h = 1, 2, 3: 0.38, 0.34, 0.28; 7×7 corner, h = 1, 2: 0.41, 0.36. With two steps of slack, the
+minima of r_2 are 0.24 for every 6×6 pattern with h = 3 and 0.41 for every 7×7 pattern with h = 2.
+
+**Forcing examples (unique longest walk).** For the 5×5 box with source (0,0) and holes (2,0), (1,4), we get
+L_max = 22 = |C(0)| − 1 and N_22, N_21, N_20 = 1, 14, 140. Rows top to bottom (S = source, # = hole):
+`.#... / ..... / ..... / ..... / S.#..`
+The site (0,4) has degree 1, so it is the last site. The site (1,0) has degree 2 and is not last, so S → (1,0) → (1,1) is
+forced, and the forcing propagates through degree-2 constraints. The unique walk is
+(0,0),(1,0),(1,1),(0,1),(0,2),(1,2),(2,2),(2,1),(3,1),(3,0),(4,0),(4,1),(4,2),(3,2),(3,3),(4,3),(4,4),(3,4),(2,4),(2,3),(1,3),
+(0,3),(0,4).
+6×6 examples with N_{L_max} = 1:
+- source (0,0), holes (2,0), (2,3), (5,4);
+- source (2,2), holes (0,2), (5,2), (1,0).
+For a fixed number of holes, the minimum grows with the box: with h = 2 it is 1, 40, 439 for m = 5, 6, 7, and with h = 1 it is
+40, 590, 24648.
+
+### 4.3 Random holes (i.i.d. with density ρ)
+r_0 lower decile / median, and median r_2. Samples: 400 (6×6), 60 (7×7), 200 (3×16 strip, corner source).
+| region, source | ρ = 0.05 | ρ = 0.1 | ρ = 0.2 |
+|---|---|---|---|
+| 6×6 corner | 0.21 / 0.37; 0.50 | 0.13 / 0.27; 0.43 | 0.05 / 0.16; 0.33 |
+| 6×6 centre | 0.22 / 0.33; 0.48 | 0.10 / 0.25; 0.42 | 0.04 / 0.15; 0.32 |
+| 7×7 corner | 0.24 / 0.38; 0.49 | 0.13 / 0.29; 0.43 | 0.07 / 0.19; 0.33 |
+| 7×7 centre | 0.24 / 0.33; 0.45 | 0.15 / 0.23; 0.38 | 0.06 / 0.16; 0.30 |
+| 3×16 strip, corner (ρ = 0.02, 0.05, 0.1) | 0.19 / 0.34; 0.44 | 0.16 / 0.26; 0.38 | 0.12 / 0.20; 0.33 |
+
+Share of samples with N_{L_max} = 1 (among those with L_max ≥ 8):
+- 6×6: 0/398 and 1/400 at ρ = 0.05; 2/395 and 7/400 at ρ = 0.1; 26/373 and 36/399 at ρ = 0.2 (corner and centre);
+- 7×7: 0/120 at ρ = 0.05 and 0.1; 4/115 at ρ = 0.2;
+- 3×16 strip: 0, 0, 1 of about 200 at ρ = 0.02, 0.05, 0.1.
+At ρ = 0.05, 40–51% of the samples have a Hamiltonian path of C(0); the rest lose sites to the chessboard imbalance.
+
+### 4.4 Reading
+1. The forcing examples show that no deterministic statement "few holes ⇒ many longest walks" holds at these sizes. Two or
+   three holes next to the boundary create degree-1 and degree-2 sites, and the forced edges propagate through a 5×5 or 6×6
+   box. In a proof, the confining boundary Γ plays the same role, since every site of I(Γ) next to Γ has reduced degree.
+2. The forcing weakens as the box grows at fixed h (§4.2). With i.i.d. holes, the lower decile of r_0 stays at 0.2–0.24 for
+   ρ = 0.05, with no visible downward trend from 6×6 to 7×7, and medians are close to the hole-free values. This is
+   consistent with (ML-Fat) below with δ ≈ 0.1 at small density. At n ≤ 48, however, exponentially small failure
+   probabilities cannot be tested.
+3. Slack helps a lot (r_2 ≫ r_0 throughout), in line with Lemma B11. The hard case is n within o(n) of L_max.
+
+## 5. The remaining gap: the smallest missing lemma
+**Exact remaining statement.** (ML-Conf) (§3.2). By B8(i) it is equivalent to (ML-Sat), and by S14(b) to Q1 for every
+finite law with ν({max Θ}) ≥ 0.99 in d = 2. It concerns only clusters enclosed by a closed *-circuit Γ_0 of length
+between 2√(n+1) and ηn.
+
+**Smallest sufficient finite-volume form.**
+(ML-Fat) There are δ, η > 0 such that for all large n and every *-connected Γ ⊂ ℤ² ∖ {0} surrounding 0 with |Γ| ≤ ηn,
+P(1 ≤ N^{I(Γ)}_n ≤ 2^{δn}) ≤ e^{−δn}, where I(Γ) is the nn-component of 0 in ℤ² ∖ Γ.
+
+[proved] (ML-Fat) ⇒ (ML-Conf) ⇒ (ML-Sat), with rate min(δ, η)/2: this is the proof of B8(ii)–(iii).
+Write s := L_max(C_{I}(0)) − n for the slack (C_I(0) is the open cluster of 0 in I). Then:
+- **Slack case s ≥ εn.** By B11 it suffices to build, except with probability e^{−δn}, an open SAW from 0 of length
+  ≥ n + εn with ≥ cn disjoint U-turns among its first n steps. [open; plausible via fully open 2×2 blocks and comb doubling,
+  §3.3]
+- **Near-maximal case s < εn: the core.**
+  (ML-NM) There are δ, ε, η > 0 such that for Γ as above,
+  P(N^{I(Γ)}_n ≤ 2^{δn}, n ≤ L_max(C_{I(Γ)}(0)) < n + εn) ≤ e^{−δn}.
+  This is a statement about the number of near-longest paths from a fixed vertex in a random induced subgraph (holes of
+  density ≤ 0.01) of a fat planar domain. It is the percolation analogue of Q1 restricted to space-filling walks.
+
+**Evidence for (ML-NM).**
+1. [numerical, §4.3] With i.i.d. holes of density 0.05 in 6×6 and 7×7 boxes, the lower decile of log₂N_{L_max}/L_max is
+   about 0.2, and the median 0.33–0.38, close to the hole-free 0.40–0.43. Among the 120 7×7 samples at ρ ≤ 0.1, none
+   has N_{L_max} = 1.
+2. [numerical, §4.2] The worst case over all h-hole sets improves with box size at fixed h (h = 2: N_{L_max} ≥ 1, 40, 439
+   for m = 5, 6, 7).
+3. [heuristic] Given Γ, a violating family must have conditional probability e^{−o(n)}, so it must contain configurations
+   whose holes have density ≈ p at all scales ≫ 1. Forcing in the bulk needs two holes next to a common site (density
+   ≈ 6p² per site), so in a fat region forcing propagates only from the boundary layer along Γ, which has O(ηn) sites. The
+   remaining bulk is a fully open region up to a sparse set of defects, and fully open boxes have ~2^{0.4n} Hamiltonian
+   paths (§4.1).
+4. [proved] The directed analogue (DKNPS Thm 1) and the unconfined case (B1) hold.
+
+**Evidence against / obstacles.**
+1. [numerical] Unique longest walks exist with only 2 holes (5×5) or 3 holes (6×6) (§4.2). So no deterministic "few
+   holes" lemma exists at small sizes, and a proof must use that the holes are random and spread out, and must cope with
+   the forced layer along Γ.
+2. [numerical / proved] Rigid regions exist. Width-2 ladders have N_{L_max} = L (checked for L ≤ 32), and tree-like
+   regions have polynomially many walks (§3.2(a)). They are excluded only through |Γ| ≤ ηn and the cost p^{Θ(length)} of thin
+   interior parts.
+3. [proved] The boustrophedon of a box is a Hamiltonian walk with no switch, no bump, no 2×2 reversal and only O(√n)
+   U-turns. So a proof must select a good near-longest walk; it cannot argue for all of them.
+4. [heuristic computation] The multi-valued map principle with "opening" maps (open s closed sites next to a walk to
+   create switches) gives P(ℰ) ≤ 2^{δn+O(s)} C(O(n), s) (p/q)^s / C(#candidate closed sites, s). Typically there are ≍ pn
+   candidate closed sites, so this is ≥ e^{−O(s)}: the information cost balances and gives no decay. A DKNPS-type argument
+   alone does not close (ML-NM).
+
+## 6. Ledger
+| Claim | Where | Status |
+|---|---|---|
+| A0: lattice animals a(k) ≤ (8e)^k (nn/*-adjacency) | §1 | [proved] |
+| B3: DKNPS input for directed open paths | §2.1 | [proved] from DKNPS Thm 1 |
+| B4, B5: gluing; half-plane loop erasure | §2.2 | [proved] |
+| B6: open path of length < 17R to the axis at distance ≥ R | §2.3 | [proved] (cites T13 Thm 4) |
+| B7: oriented contour bound, p < 1/81 | §2.4 | [proved] (cites unicoherence, Euler) |
+| **B1: (ML-Sat) on {0 ↔ ∂B_{⌊n/136⌋}}** | §2.5 | [proved] |
+| **B2: P(1 ≤ N_n ≤ 2^{δ_1 n}) ≤ e^{−2√n}** | §3.1 | [proved] (cites T13 Lemma 2) |
+| B8: (ML-Sat) ⟺ (ML-Conf); (ML-Fin) ⇒ (ML-Conf); reduction to I(Γ), \|Γ\| ≤ ηn | §3.2 | [proved] |
+| Tree-like I: (ML-Fin) holds; the exponent in (ML-Fin) is at most of order p | §3.2 | [proved] |
+| B9: k disjoint switches/bumps ⇒ N_n ≥ 2^{min(k, ⌊n/4⌋)} | §3.3 | [proved] |
+| B11: U-turn shortcuts ⇒ N_n ≥ Σ_{s≤t} C(k, s) | §3.3 | [proved] |
+| U-turn-rich long walks in fat regions (slack case of ML-Fat) | §3.3, §5 | [heuristic sketch] |
+| **B10: d = 2, ν({max Θ}) ≥ 0.99: P(\|Π_max\| ≤ 2^{c_Θ√n/ln n}) ≤ e^{−3c_Θ√n/ln n}** | §3.4 | [proved] (uses S5, the S8 map, S14(a)) |
+| Enumeration: boxes, ladders, strips, exhaustive and random holes | §4 | [numerical] |
+| (ML-Fat), (ML-NM), (ML-Conf) ⟺ (ML-Sat) ⟺ Q1 (dominant top, d = 2) | §5 | open |
+
+## 7. Summary
+1. **[proved] Theorem B1.** (ML-Sat) holds with an exponential rate on {0 ↔ ∂B_{⌊n/136⌋}}. The ingredients are:
+   - DKNPS Thm 1 for directed open paths;
+   - an oriented-contour Peierls bound showing that the forward-reachable set of a large open set is infinite;
+   - chemical-distance detours around closed *-clusters;
+   - gluing a short SAW to a directed path in a half-plane.
+2. **[proved] Corollary B2.** P(1 ≤ N_n ≤ 2^{δ_1 n}) ≤ e^{−2√n}, i.e. (ML-Sat) with a stretched-exponential rate. The
+   whole remaining difficulty is the confined event {C(0) finite, |C(0)| > n}, of probability e^{−Θ(√n)}.
+3. **[proved] Theorem B10 (weak Q1).** For every finite law with ν({max Θ}) ≥ 0.99 in d = 2,
+   |Π^{(n)}_max| ≥ 2^{c_Θ√n/ln n} except with probability e^{−3c_Θ√n/ln n}. Q1 itself (exponential count and rate) does not
+   follow for any class of laws.
+4. **[proved] Proposition B8.** (ML-Sat) ⟺ (ML-Conf), and (ML-Fat) ⇒ (ML-Sat).
+5. **[proved] Lemmas B9 and B11.** Local moves give exponentially many walks once there are linearly many disjoint
+   switches/bumps, or linearly many U-turns together with linear slack.
+6. **Smallest missing lemma: (ML-NM).** Near-longest open walks in a fat confined region (enclosing circuit of length
+   ≤ ηn, slack < εn) are exponentially many, except with probability e^{−δn}.
+7. **[numerical] Evidence.** For random holes the count is exponential in all boxes tested: the lower decile of
+   log₂N/n is about 0.2 at density 0.05, and the worst case at fixed hole number improves with box size. Against: 2–3
+   holes can force a unique longest walk in 5×5 and 6×6 boxes, ladders are rigid, and the multi-valued-map entropy balances
+   exactly.

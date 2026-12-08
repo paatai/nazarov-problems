@@ -1,3 +1,5 @@
+STATUS (2026-12-08 05:19 PT): constructor A VERIFIED (hostile audit + blind reconstruction, fixes F1–F5): virial identity for isolated clusters, isolated clusters are light and nearly (⌊s⌋+1)-flat, empty annuli force density growth, lacunary thin shells are rigid; LAL ⇒ growth along a sequence (exponent ≤ 1/2) [conditional]. No power lower bound; N055 PARTIAL (modest). Constructor B on LAL running.
+
 # NOTE — reflectionless-growth (P104-Q3 / N055)
 
 Status: LOCKED NOTE (written by NOTE-WRITER, 2026-12-08). Claims ledger at the end is

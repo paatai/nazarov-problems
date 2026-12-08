@@ -1147,8 +1147,20 @@ problems:
   year: 2015
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): no power lower bound, but the reflectionless identity tested with coordinate fields gives an exact matrix virial identity for any part of the measure separated from the rest by an empty annulus; consequently such an isolated cluster of radius r1 inside an empty annulus out to r2 has mass at most a constant times r1^(s+1)/r2 and lies close to an affine plane of dimension floor(s)+1, an empty annulus of ratio G forces the density at some larger scale to exceed G/c times the density inside, and measures supported on lacunary thin spherical shells (natural slow-growth candidates of any growth exponent) cannot be nonzero and reflectionless (new as far as we can tell; short derivations from the virial mechanism of Jaye and Nazarov). A light-annulus lemma would give power growth along a sequence; it holds when the annulus is empty or carries mass below a threshold proportional to the inner density. Open: any power lower bound, along a sequence or for all large R'
   openness_file: catalog/openness/B_riesz.md
+  target: reflectionless-growth
+  progress: partial
+  result: partial
+  short_title: No long gaps for reflectionless measures of non-integer dimension
+  keywords:
+  - reflectionless measures
+  - Riesz transform
+  - non-integer dimension
+  - virial identity
+  - growth at infinity
+  - isolated clusters
+  - Calderon-Zygmund operators
 - id: N056
   slug: does-boundedness-of-all-homogeneous-odd-czos-imp
   title: Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?
