@@ -292,7 +292,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile (04:59 PT): no fatal error; S1–S14 valid (fixes F1–F6), S15 vacuous ((ML-B) false); S14' (any d, θ_d(q) > 0) proposed with proof.
   **VERIFIED: transfers S1–S8, surgery S9–S11, S12, S13, E1, E2 (reworded), reduction S14; S15 withdrawn.** No case of Q1 ⇒ progress none (red); blind
   check of S14' next; decision on a paper after constructor B.
-- phi-symmetric-measures (P110-Q4 / N059): note + constructor A (bc-3cc232f0…): d = 1 classification for all admissible φ; d = 2 partial.
+- phi-symmetric-measures (P110-Q4 / N059): constructor A done (05:04 PT; unaudited): Q YES for d = 1 (complete list, every φ ∈ 𝔉, no growth);
+  Q NO for every d ≥ 2 (honeycomb / three-coset lattices are φ-symmetric for every φ, not in 𝒥_2; non-discrete for d ≥ 3); growth s < 2 ⇒ 𝒥_d (sharp);
+  Theorem P (planar Gaussian growth ⇒ Mattila-symmetric). Hostile (bc-943fcc10…), blind A (bc-b222d590…), blind B (bc-6049c6e9…): running.
 - reflectionless-growth (P104-Q3 / N055): constructor A done (04:57 PT; unaudited): no power bound; isolated clusters light (Thm 4.1) and nearly
   (⌊s⌋+1)-flat (Thm 5.1); lacunary thin shells rigid (Cor 6.2); LAL ⇒ power growth along a sequence [conditional]. Hostile (bc-dda2ac3d…), blind level 1
   (bc-5b7acb35…), constructor B on LAL (bc-c29513f1…): running.

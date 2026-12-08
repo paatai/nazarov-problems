@@ -37,7 +37,7 @@ Borel measure." Also "We denote by $\operatorname{supp}(\mu)$ the closed support
 > $\varphi$-symmetric. Provided that $\varphi$ is reasonably 'non-degenerate', we expect that every $\varphi$-symmetric measure
 > (with $0\in\operatorname{supp}(\mu)$) takes the above form, but we do not explore this too much here.
 
-**Unprinted precursor (TeX l. 865–871, inside a comment environment, not in the PDF).** The same question for Mattila's
+**Unprinted earlier version (TeX l. 865–871, inside a comment environment, not in the PDF).** The same question for Mattila's
 symmetric measures: "just for fun we pose the following question: Suppose that $\mu$ is a symmetric measure. Does there exist a
 linear subspace $V$ [...] and a uniformly discrete set $E$ that is symmetric about each of its points [...] such that
 $\mu=\sum_{x\in E}f(x)\mathcal H^k|_{V+x}$?" A later comment block (TeX l. 905–923) recalls Mattila's doubling-at-infinity lemma for
@@ -116,7 +116,7 @@ assume $\varphi$ admissible.
   "description"; checked in `data/src/P108/main.tex` l. 514–571).** A measure is *smoothly reflectionless* if $\psi*\mu$ is constant on
   $\operatorname{supp}\mu$ for every compactly supported odd Lipschitz $\psi$ (not only radial ones). Such measures are exactly $\mathcal J_d$.
   This is a much stronger hypothesis than $\varphi$-symmetry (all odd kernels).
-- **K9 (P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, CUP 1995, §20.5–20.9, pp. 283–285).** Def. 20.5
+- **K9 (P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, 1995, §20.5–20.9, pp. 283–285).** Def. 20.5
   (symmetric measures). Text after 20.5, verbatim: the obvious examples in $\mathbb R^2$ are $cL^2$, $c\mathcal H^1\llcorner L$, and
   $\sum_m(a\mathcal H^1\llcorner(L+2mv)+b\mathcal H^1\llcorner(L+(2m+1)v))$; "It was shown by Mattila [16] that in $\mathbb R^2$ there are no
   other continuous (i.e. measures $\nu$ with $\nu(\{x\})=0$ for $x\in\mathbb R^2$) symmetric measures. The corresponding result in
@@ -143,7 +143,7 @@ assume $\varphi$ admissible.
   $\mu=f\,m_d+\mu_s$ ($\mu_s\perp m_d$): $\lim_{r\to0}\mu(B(x,r))/(\omega_dr^d)=f(x)$ for $m_d$-a.e. $x$ and $=\infty$ for $\mu_s$-a.e. $x$.
 
 **Converse direction** (every $\mu\in\mathcal J_d$ is $\varphi$-symmetric): stated in JNT without proof; it holds for every $\varphi\in\mathfrak F$
-(reproved in `constructor_A.md` §1.0).
+(reproved in `constructor_A.md` §0, Fact 0.3).
 
 ## 4. Case split / sub-questions
 
@@ -177,8 +177,9 @@ T2 ($d\ge2$):
 - **F3.** "Discrete $\varphi$-symmetric $\Rightarrow$ $S$ is symmetric about each of its points": false for $d\ge2$ (see §7, honeycomb).
 - **F4.** Making the $t$-quantifier local: a measure whose support is $bT$-separated satisfies $H_\mu(x,t)=0$ for all $t\le T$ with
   arbitrary weights, so no small-scale version of the problem can be right.
-- **F5.** Wiener–Tauberian arguments on the multiplicative group to pass from $\varphi$ to $\chi_{[0,1)}$: the relevant transform can have
-  real zeros. Not a route.
+- **F5.** Wiener–Tauberian arguments on the multiplicative group, to pass from one cut-off to all cut-offs (e.g. to $\chi_{[0,1)}$),
+  would need the Mellin transform of the kernel to have no zeros on the relevant line. That is not known for general admissible $\varphi$,
+  so we do not use this route. (For discrete measures the passage is done instead by Lemma T, which needs no zero-free condition.)
 
 ## 6. Claims ledger (initial, before the attack)
 
@@ -201,13 +202,20 @@ Pointers are to `constructor_A.md`.
 - C1: written proof, §1 (Theorem 1). **The JNT expectation holds in $d=1$** for every $\varphi\in\mathfrak F$, with no growth hypothesis.
 - C2: written, §1.6: (a) $\mathfrak F$ suffices; (b) $\mu$-a.e. $x$ and a dense set of $t$ suffice for continuous $\varphi$; (c) complete
   classification of the small-scale version ($t\le T$): one more family (all $bT$-separated configurations); (d) a single $t$ does not
-  suffice; (e) large scales only: **open** (smallest missing lemma stated there).
+  suffice; (e) large scales only: **open** (§1.6(e) explains why both steps of the $d=1$ proof use small scales).
 - C3: written, §2.1 (Lemma T, Corollaries T.1–T.2).
 - C4: **disproved** (§2.2): the honeycomb $A_2\cup(A_2+v)$, and more generally the triangular lattice $A_2+\mathbb Zv$ with arbitrary
   weights on the three cosets of $A_2$, are $\varphi$-symmetric for every $\varphi$ (indeed Mattila-symmetric) and are not in $\mathcal J_2$
   unless the weights are equal or exactly two of them vanish. Products with $\mathbb Z^{d-2}$ (discrete) or $\mathcal H^{d-2}$
   (non-discrete) give counterexamples in every $d\ge3$. So $Q(d,\varphi)$ is false for every $d\ge2$ and every admissible $\varphi$, and
   the unprinted Mattila-version question is false as well.
-- C5: written, §2.3. C6: written, §2.4 (with the threshold $s<2$ sharp, by the honeycomb). C7: written, §2.5.
-- C8: written, §3 (Theorem P; uses the proof of K6, hence power growth). C9: §3.3, [conditional on K10].
-- C10: open; it is the main missing lemma for $d=2$ (§4).
+- C5: written, Lemma 1.5 (§1.5, §2.3). C6: written, §2.4 (Proposition D; the threshold $s<2$ is sharp, by the honeycomb), with
+  Corollary D$'$ (AD-regular $\Rightarrow$ flat). C7: written, §2.5.
+- Additional: Lemma 2.2 (bounded support $\Rightarrow$ point mass, any $d$); Lemmas 2.6–2.7 (half-space, segment).
+- C8: written, §3 (Theorem P), under a **weaker** hypothesis than planned: Gaussian growth $\log\mu(B(0,R))=O(R^2)$ suffices. JNT's
+  Fourier step (which needs temperedness) is replaced by a dilation/differentiation argument. A doubly exponential growth version is
+  sketched only. C9: §3.3, [conditional on K9–K10].
+- C10: open, in the form (M1) "a growth bound for $\varphi$-symmetric planar measures"; it is the main missing lemma for $d=2$ (§4). The
+  other main gaps are (M2), the classification of discrete symmetric planar measures (Mattila's open problem; now known to contain
+  non-$\mathcal J$ examples), and (M3), non-discrete measures for $d\ge3$. Corrected conjecture Q$'(d)$: $\mu=\nu\otimes\mathcal H^k|_V$ with $\nu$
+  discrete symmetric. True for $d=1$; true for $d=2$ under Gaussian growth [conditional on K9–K10].

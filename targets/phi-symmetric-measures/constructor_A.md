@@ -18,11 +18,12 @@ written here; not yet audited"; nothing below has been audited or blind-reconstr
 - **Lemma 1.5** [proved]: open pieces of the support carry $c\,m_d$ (no growth hypothesis). **Proposition D** [proved]: if
   $\liminf_R\mu(B(0,R))/R^s<\infty$ with $s<2$ then $\mu\in\mathcal J_d$ (explicit list). The threshold is sharp (honeycomb, $s=2$).
 - **Product lemma** [proved]; **half-space and segment lemmas** [proved].
-- **Theorem P** [proved, uses the proof of JNT Lemma 4.6, hence power growth]: for $d=2$, admissible $\varphi$ and power growth,
-  every $\varphi$-symmetric measure is Mattila-symmetric. **Corollary P** [conditional on Mattila 1995 as restated, NOTE K9–K10]:
-  the non-atomic ones are exactly the non-atomic members of $\mathcal J_2$.
-- Main gaps: power growth for $\varphi$-symmetric measures in $\mathbb R^2$; the classification of discrete symmetric planar measures
-  (Mattila's open problem, now known to contain non-$\mathcal J$ examples); $d\ge3$.
+- **Theorem P** [proved; adapts the analytic function of JNT Lemma 4.6 and replaces its Fourier step]: for $d=2$, admissible $\varphi$
+  and Gaussian growth ($\log\mu(B(0,R))=O(R^2)$, weaker than JNT's power growth), every $\varphi$-symmetric measure is
+  Mattila-symmetric. **Corollary P** [conditional on Mattila 1995 as restated, NOTE K9–K10]: the non-atomic ones are exactly the
+  non-atomic members of $\mathcal J_2$.
+- Main gaps: (M1) a growth bound for $\varphi$-symmetric measures in $\mathbb R^2$; (M2) the classification of discrete symmetric planar
+  measures (Mattila's open problem, now known to contain non-$\mathcal J$ examples); (M3) $d\ge3$.
 
 ---
 
@@ -170,7 +171,7 @@ involves $\mu$ on $P$; identifying $P$ with $\mathbb R^k$, $\mu$ is a $\varphi$-
 
 (a) **Cut-off** [proved]. The proof of Theorem 1 only uses $\varphi\in\mathfrak F$. Smoothness, monotonicity, $\varphi\equiv1$ on $[0,1)$ and
 $\operatorname{supp}\varphi\subset[0,2)$ are irrelevant; so is the value $\varphi(b)$. What is used is positivity on $[0,b)$ (sign lemma) and vanishing
-on $(b,\infty)$ (windows). For $\varphi=\chi_{[0,1)}$, Theorem 1 is Mattila's one-dimensional "exercise" (NOTE K9; JNT TeX l. 907–921).
+on $(b,\infty)$ (windows). For $\varphi=\chi_{[0,1)}$, Theorem 1 is Mattila's one-dimensional "exercise" (NOTE K9; JNT TeX l. 905–923).
 
 (b) **Exceptional sets** [proved]. For continuous $\varphi\in\mathfrak F$ (e.g. admissible $\varphi$) it suffices that $H_\mu(x,t)=0$ for $\mu$-a.e. $x$ and
 for $t$ in a dense subset $D\subset(0,\infty)$. Indeed $(x,t)\mapsto H_\mu(x,t)$ is continuous (dominated convergence: the integrand is
@@ -210,7 +211,8 @@ unequal weights satisfy the condition for all $t\le T$.
 argument works for any $t\to\infty$. Whether $\{H_\mu(x,t)=0\ \forall x\in S,\ t\ge T\}$ forces the list of Theorem 1 is open. Heuristic
 evidence for "yes": moving one atom of a lattice, or moving two atoms symmetrically, changes $H(N,t)$ at distant lattice points $N$ by
 about $\varepsilon\,\partial_N[N\varphi(N/t)]$, respectively $\varepsilon^2\partial_N^2[\cdot]$, and these are non-zero for suitable $t\ge T$ with $t\asymp N$.
-Smallest missing lemma: *(L$_\infty$) under large-scale symmetry, $S$ is either $\mathbb R$ or uniformly discrete with all gaps equal.* Not pursued.
+Both steps of the proof of Theorem 1 use small scales: the gap lemma uses windows inside a gap, and Lemma 1.4 uses
+$t\in(h/b,2h/b)$, which may lie below $T$. So the large-scale version needs new ideas for both the support and the weights. Not pursued.
 
 ### 1.7 Identification with $\mathcal J_1$
 
@@ -274,10 +276,10 @@ The honeycomb (the vertex set of the regular hexagonal tiling) is $\mu_H=\mu_{(1
 **Proposition H** [proved].
 1. $\mu_w$ is $\varphi$-symmetric for every bounded Borel $\varphi$ with bounded support (in particular for every admissible $\varphi$ and every
    $\varphi\in\mathfrak F$), and it is Mattila-symmetric.
-2. No translate of $\mu_w$ with a support point at $0$ is of the form $\sum_{e\in E}f(e)\mathcal H^k|_{V+e}$ with $E$ point-symmetric
-   ($2y-x\in E$ for $x,y\in E$) and $f$ symmetric. This holds unless $w_0=w_1=w_2$ or exactly two of the $w_j$ vanish; in those cases
-   $\mu_w$ is a translate of a member of $\mathcal J_2$. Here uniform discreteness of $E$ is not even needed. In particular
-   $\mu_H\notin\mathcal J_2$, and $Q(2,\varphi)$ is **false for every admissible $\varphi$**.
+2. If $w_0=w_1=w_2$, or exactly two of the $w_j$ vanish, then $\mu_w$ is a translate of a member of $\mathcal J_2$. In every other case no
+   translate of $\mu_w$ with a support point at $0$ can be written as $\sum_{e\in E}f(e)\mathcal H^k|_{V+e}$ with $E$ point-symmetric ($2y-x\in E$
+   for $x,y\in E$) and $f$ symmetric, even without requiring $E$ to be uniformly discrete. In particular $\mu_H\notin\mathcal J_2$, and
+   $Q(2,\varphi)$ is **false for every admissible $\varphi$**.
 
 *Proof of 1.* $RA=A$ because $R\omega_1=\omega_2-\omega_1$ and $R\omega_2=-\omega_1$. Also $Rv=v-\omega_1$: indeed
 $Rv=(-\tfrac14-\tfrac14,\ \tfrac{\sqrt3}4-\tfrac{\sqrt3}{12})=(-\tfrac12,\tfrac{\sqrt3}6)$. For $x=a+jv\in A'$ let $g_x(y)=x+R(y-x)$. For $y=a'+iv$,
@@ -390,8 +392,9 @@ cannot contain $0\in S'$, so $\min(\ell_j,\delta/2)\le\alpha_j<\delta/2$, whence
 $(\alpha_j-\ell_j,\alpha_j)$. Then $0\le\alpha_{j+1}\le\alpha_j-\ell_j$, $\alpha_{j+1}\in S'$, and its length is $\ell_{j+1}\ge\ell_j$. As before $\alpha_{j+1}\ne0$. So
 $\alpha_0>\alpha_1>\dots>0$ with $\alpha_j-\alpha_{j+1}\ge\ell_0>0$ for all $j$, which is impossible. Symmetrically $(-\delta/2,0)\subset S'$.
 
-(3) Apply Lemma 1.5 in dimension one to $\mu'$ extended by $0$, with $x_0=0$, $r=\delta/4$, $t_0=\delta/(4b)$. For $|x|<\delta/4$ and $t<t_0$ the window
-lies in $(-\delta/2,\delta/2)\subset S'$, where the condition holds. So $\mu'=c\,m_1$ on $(-\delta/4,\delta/4)$, with $c>0$.
+(3) Apply Lemma 1.5 in dimension one to $\mu'$ extended by $0$, with $x_0=0$, $r=\delta/4$, $t_0=\delta/(4b)$. For $|x|<\delta/4$ and $t<t_0$ we have
+$x\in S'$ by (2), and the window $(x-bt,x+bt)$ lies in $(-\delta/2,\delta/2)$. So $H_{\mu'}(x,t)=\langle H_\mu(y+xe,t),e\rangle=0$. Hence $\mu'=c\,m_1$ on
+$(-\delta/4,\delta/4)$, with $c>0$.
 
 (4) Then $\mu$ is symmetric about $y$ inside $B(y,\delta/4)$, so $\rho_y|_{(0,\delta/4)}=0$, and Lemma T gives $\rho_y=0$. $\square$
 
@@ -480,9 +483,10 @@ from Villa 2021); the original paper was not accessed]. Let $\varphi$ be admissi
 Gaussian growth (in particular, with power growth).
 - If $\mu$ has no atoms, then $\mu$ is $c\,m_2$, or $c\mathcal H^1|_L$, or $\sum_m(a\mathcal H^1|_{L+2mv}+b\mathcal H^1|_{L+(2m+1)v})$ ($v\perp L$, $a,b>0$). These are
   exactly the non-atomic members of $\mathcal J_2$ (up to translation). So **$Q(2,\varphi)$ holds for non-atomic measures with Gaussian growth.**
-- If $\mu$ has an atom, then by the dichotomy $\mu$ is discrete. By Corollary T.2 it is then a discrete Mattila-symmetric measure, and
-  conversely every discrete Mattila-symmetric measure is $\varphi$-symmetric for every $\varphi$. This class strictly contains the discrete
-  part of $\mathcal J_2$ (Proposition H).
+- If $\mu$ has an atom, then by the dichotomy $\mu$ is discrete, in particular purely atomic: $\mu=\sum_sw_s\delta_s$. By Theorem P,
+  $\rho_x=\sum_{s\ne x}w_s(x-s)\delta_{|x-s|}=0$ for every $x\in S$, i.e. every circle centred at a point of $S$ is balanced (Corollary T.2(d); this
+  step does not need $S$ to be locally finite). Conversely every such measure is $\varphi$-symmetric for every $\varphi$. This class strictly
+  contains the discrete part of $\mathcal J_2$ (Proposition H).
 
 *Proof.* Theorem P plus K9/K10. The members of Mattila's list are in $\mathcal J_2$: take $k=2$, $E=\{0\}$; $k=1$, $E=\{0\}$; and $k=1$,
 $V$ the line through $0$ parallel to $L$, $E=\mathbb Zv$, $f(mv)=a$ for even $m$ and $b$ for odd $m$. $\square$

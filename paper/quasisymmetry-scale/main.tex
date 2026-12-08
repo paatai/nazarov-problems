@@ -528,9 +528,282 @@ The function $u$ is real-analytic and not identically zero, so in the coordinate
 \end{align*}
 \end{proof}
 
+\section{The jump function}\label{sec:jump}
+
+Fix $A\ge1$. For $\zeta=x+iy\in\C$ put
+\begin{equation}\label{eq:sdef}
+Z(\zeta)=-2iA\sinh\frac\zeta2,\qquad s(\zeta)=\erf Z(\zeta).
+\end{equation}
+Expanding $\sinh\frac\zeta2=\sinh\frac x2\cos\frac y2+i\cosh\frac x2\sin\frac y2$ and using $Z^2=-2A^2(\cosh\zeta-1)$, we get
+\begin{equation}\label{eq:ReZ}
+\Re Z=2A\cosh\frac x2\,\sin\frac y2,\qquad \Re(Z^2)=2A^2(1-\cosh x\cos y).
+\end{equation}
+Since $Z(\bar\zeta)=-\overline{Z(\zeta)}$, $Z(-\zeta)=-Z(\zeta)$, and $\erf$ is odd with $\erf\bar Z=\overline{\erf Z}$, the entire function $s$ is odd and satisfies $s(\bar\zeta)=-\overline{s(\zeta)}$; moreover $s(iy)=\erf(2A\sin\frac y2)$ for real $y$. Where $\cos y\le0$ and $\sin\frac y2>0$, we have $\Re(Z^2)\ge2A^2$ and $\Re Z>0$, so $s$ is close to $1$ by Lemma~\ref{lem:erf}(i), and by symmetry $s$ is close to $-1$ where $\cos y\le0$ and $\sin\frac y2<0$. In particular, $s$ is close to $\sgn y$ for $\frac\pi2\le|y|\le\frac{3\pi}2$. On the other hand, $|e^{-Z^2}|=e^{2A^2(\cosh x\cos y-1)}$ is huge where $\cosh x\cos y>1$. This region lies in the strips $|y-2\pi m|<\frac\pi2$, $m\in\mathbb Z$; in the strip $|y|<\frac\pi2$ it avoids the imaginary axis, on which $|s|\le1$. The strip $|y|<\frac\pi2$ is where we allow our function to be large, and the strips with $m\ne0$ are removed by the $\bar\partial$-gluing of \cite[\S6.1]{NPS}, as follows.
+
+Let $\chi\in C^\infty(\R)$ be even, with $0\le\chi\le1$, $\chi=1$ on $[-\frac{2\pi}3,\frac{2\pi}3]$, $\chi=0$ off $(-\frac{4\pi}3,\frac{4\pi}3)$ and $|\chi'|\le1$. Such a function exists because the transition interval $[\frac{2\pi}3,\frac{4\pi}3]$ has length $\frac{2\pi}3>1$: for instance, mollify, with an even mollifier supported in $[-0.1,0.1]$, the even piecewise linear function that equals $1$ on $[0,\frac{2\pi}3+0.1]$, equals $0$ on $[\frac{4\pi}3-0.1,\infty)$ and is linear in between, with slope of modulus $(\frac{2\pi}3-0.2)^{-1}<0.53$. Put
+\begin{equation}\label{eq:gv}
+g(w)=\frac i2\,\chi'(\Im w)\bigl(s(w)-\sgn\Im w\bigr),\qquad v(\zeta)=\frac1\pi\int_\C\frac{g(w)}{\zeta-w}\dd m(w),
+\end{equation}
+\begin{equation}\label{eq:Sdef}
+S(\zeta)=\chi(\Im\zeta)\,s(\zeta)+\bigl(1-\chi(\Im\zeta)\bigr)\sgn(\Im\zeta)-v(\zeta).
+\end{equation}
+The function $g$ is smooth and supported in the layer $\mathcal L=\{w:\frac{2\pi}3\le|\Im w|\le\frac{4\pi}3\}$, and the sum of the first two terms in \eqref{eq:Sdef} is smooth, because $1-\chi(\Im\zeta)=0$ for $|\Im\zeta|\le\frac{2\pi}3$. For $k\ge1$ let
+\begin{equation}\label{eq:Sk}
+S_k(\zeta)=(-1)^{k-1}\prod_{l=0}^{k-1}S\bigl(e^{-i\pi l/k}\zeta\bigr)=\sum_{j\ge0}S_{k,j}\,\zeta^j ,
+\end{equation}
+so that $S_1=S$, and put
+\begin{equation}\label{eq:etaA}
+\eta_A=\frac{2.2\,e^{-2A^2}+4.9\,e^{-3A^2}}{A}.
+\end{equation}
+
+\begin{lemma}[the jump function]\label{lem:S}
+The function $S$ is entire and odd, and $S(\bar\zeta)=-\overline{S(\zeta)}$; in particular, its Taylor coefficients are purely imaginary. Moreover:
+\begin{enumerate}
+\item[(S1)] $|\zeta|\,|S(\zeta)-\sgn\Im\zeta|\le\eta_A$ whenever $|\Im\zeta|\ge\pi/2$;
+\item[(S2)] $|S(i\sigma y)-\sigma|\le\erfc(2Ay/\pi)+0.9\,e^{-3A^2}/A$ for $0\le y\le\pi/2$ and $\sigma\in\{1,-1\}$;
+\item[(S3)] $|S(\zeta)|\le5A\,e^{|\zeta|/2}\exp(4A^2e^{|\zeta|})$ for every $\zeta\in\C$;
+\item[(S4)] for every $k\ge1$ there is an integer $j_1(k,A)\ge3$ such that $|S_{k,j}|\le(27/(16\log j))^j$ for every $j\ge j_1(k,A)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Bounds for $g$.} Let $w=x+iy\in\mathcal L$ with $y>0$. Then $\cos y\le-\frac12$ and $\sin\frac y2\ge\frac{\sqrt3}2$, so by \eqref{eq:ReZ} $\Re Z(w)\ge\sqrt3A\cosh\frac x2>0$ and $\Re(Z(w)^2)\ge2A^2+A^2\cosh x$. By Lemma~\ref{lem:erf}(i), $|s(w)-1|=|\erfc Z(w)|\le e^{-2A^2-A^2\cosh x}/(\sqrt{3\pi}A)$. For $y<0$ the same bound holds for $|s(w)+1|=|s(\bar w)-1|$. Since $|\chi'|\le1$ and $\cosh x\ge1+\frac{x^2}2$,
+\[
+|g(w)|\le\frac{e^{-3A^2}}{2\sqrt{3\pi}\,A}\,e^{-A^2x^2/2}\qquad(w=x+iy\in\C),
+\]
+and $g=0$ off $\mathcal L$. We have $1/(2\sqrt{3\pi})<0.16288$, $\int_\R e^{-A^2x^2/2}\dd x=\sqrt{2\pi}/A$, $\int_\R|x|e^{-A^2x^2/2}\dd x=2/A^2$ and $\max_x|x|e^{-A^2x^2/2}=1/(A\sqrt e)$. The set $\mathcal L$ consists of two layers of width $\frac{2\pi}3$, and $|w|\le|x|+\frac{4\pi}3$ on $\mathcal L$. Using $A\ge1$, we obtain
+\begin{equation}\label{eq:gnorms}
+\|g\|_\infty\le\frac{0.163\,e^{-3A^2}}A,\quad \|g\|_1\le\frac{1.72\,e^{-3A^2}}{A^2},\quad \|wg\|_\infty\le\frac{0.782\,e^{-3A^2}}A,\quad \|wg\|_1\le\frac{8.53\,e^{-3A^2}}{A^2};
+\end{equation}
+for instance, $\|g\|_1\le\frac{4\pi}3\cdot0.16288\cdot\sqrt{2\pi}\,e^{-3A^2}/A^2$ and $\|wg\|_1\le\frac{4\pi}3\cdot0.16288\,(2+\frac{4\pi}3\sqrt{2\pi})\,e^{-3A^2}/A^2$.
+
+\emph{Bounds for $v$.} Splitting the integral in \eqref{eq:gv} into the parts $|w-\zeta|<1$ and $|w-\zeta|\ge1$ gives $|v(\zeta)|\le2\|g\|_\infty+\|g\|_1/\pi$. Writing $\zeta/(\zeta-w)=1+w/(\zeta-w)$ and splitting in the same way gives $|\zeta v(\zeta)|\le\|g\|_1/\pi+2\|wg\|_\infty+\|wg\|_1/\pi$. By \eqref{eq:gnorms} and $A\ge1$,
+\begin{equation}\label{eq:vbounds}
+|v(\zeta)|\le\frac{0.88\,e^{-3A^2}}A,\qquad|\zeta v(\zeta)|\le\frac{4.9\,e^{-3A^2}}A\qquad(\zeta\in\C).
+\end{equation}
+
+\emph{Holomorphy.} Let $G(\zeta)=\chi(\Im\zeta)s(\zeta)+(1-\chi(\Im\zeta))\sgn\Im\zeta$. On $\{\Im\zeta\ne0\}$ we have $G=\sgn\Im\zeta+\chi(\Im\zeta)(s-\sgn\Im\zeta)$, with $s$ holomorphic and $\sgn\Im\zeta$ locally constant, and $\partial_{\bar\zeta}[\chi(\Im\zeta)]=\frac i2\chi'(\Im\zeta)$; hence $\partial_{\bar\zeta}G=g$ there, and also on $\{|\Im\zeta|<\frac{2\pi}3\}$, where $G=s$ and $g=0$. The function $v$ is continuous, because the kernel $1/(\pi\zeta)$ is the sum of a function in $L^1(\C)$ and a bounded function, and $g\in L^1\cap L^\infty$. For $\phi\in C_c^\infty(\C)$, Fubini's theorem and the Cauchy--Pompeiu formula $\phi(w)=-\frac1\pi\int_\C\frac{\partial_{\bar\zeta}\phi(\zeta)}{\zeta-w}\dd m(\zeta)$ give $-\int_\C v\,\partial_{\bar\zeta}\phi\dd m=\int_\C g\phi\dd m$, that is, $\partial_{\bar\zeta}v=g$ in the sense of distributions. Hence the continuous function $S=G-v$ satisfies $\partial_{\bar\zeta}S=0$ in the sense of distributions, so it is entire (Weyl's lemma: its mollifications are holomorphic and converge to $S$ locally uniformly).
+
+\emph{Symmetries.} Since $\chi$ is even, $\chi'$ is odd. Together with $s(\bar w)=-\overline{s(w)}$ and $s(-w)=-s(w)$ this gives $g(\bar w)=-\overline{g(w)}$ and $g(-w)=g(w)$. The substitutions $w\mapsto\bar w$ and $w\mapsto-w$ in \eqref{eq:gv} give $v(\bar\zeta)=-\overline{v(\zeta)}$ and $v(-\zeta)=-v(\zeta)$. Since also $G(\bar\zeta)=-\overline{G(\zeta)}$ and $G(-\zeta)=-G(\zeta)$, we get $S(\bar\zeta)=-\overline{S(\zeta)}$ and $S(-\zeta)=-S(\zeta)$. The first identity means that the Taylor coefficients of $S$ are purely imaginary.
+
+(S1) By the symmetry $S(\bar\zeta)=-\overline{S(\zeta)}$ it suffices to consider $y=\Im\zeta\ge\frac\pi2$. If $y\ge\frac{4\pi}3$, then $S-1=-v$, and \eqref{eq:vbounds} gives $|\zeta||S-1|\le4.9e^{-3A^2}/A$. If $\frac\pi2\le y\le\frac{4\pi}3$, then $S-1=\chi(y)(s-1)-v$, and $\cos y\le0$, $\sin\frac y2\ge\sin\frac\pi4$; by \eqref{eq:ReZ}, $\Re(Z^2)\ge2A^2$ and $\Re Z\ge\sqrt2A\cosh\frac x2$, so Lemma~\ref{lem:erf}(i) gives $|s-1|\le e^{-2A^2}/(\sqrt{2\pi}A\cosh\frac x2)$. Since $|\zeta|\le|x|+\frac{4\pi}3$ and $|x|/\cosh\frac x2\le2\max_{u\ge0}u/\cosh u<1.3255$,
+\[
+|\zeta|\,|s(\zeta)-1|\le\frac{1.3255+4\pi/3}{\sqrt{2\pi}}\cdot\frac{e^{-2A^2}}A\le\frac{2.2\,e^{-2A^2}}A .
+\]
+Adding the bound for $|\zeta v|$ gives (S1).
+
+(S2) For $0\le y\le\frac\pi2$ we have $\chi(y)=1$, so $S(iy)=\erf(2A\sin\frac y2)-v(iy)$, and $0\le1-\erf(2A\sin\frac y2)=\erfc(2A\sin\frac y2)\le\erfc(2Ay/\pi)$, because $\sin\frac y2\ge\frac y\pi$ on $[0,\pi]$ and $\erfc$ is decreasing. With \eqref{eq:vbounds} this gives (S2) for $\sigma=1$; the case $\sigma=-1$ follows because $S$ is odd.
+
+(S3) We have $|\sinh\frac\zeta2|^2=\sinh^2\frac x2+\sin^2\frac y2\le\cosh^2\frac x2$, so $|Z|\le2A\cosh\frac x2\le2Ae^{|\zeta|/2}$, and Lemma~\ref{lem:erf}(ii) gives $|s(\zeta)|\le\frac{4A}{\sqrt\pi}e^{|\zeta|/2}\exp(4A^2e^{|\zeta|})$. Since $|S|\le|s|+1+|v|\le|s|+1.05$ by \eqref{eq:vbounds}, and $\frac{4A}{\sqrt\pi}+1.05\le5A$, (S3) follows.
+
+(S4) By (S3), $|S_k(\zeta)|\le(5A)^ke^{kr/2}\exp(4kA^2e^r)$ on $|\zeta|=r$. For $j\ge3$ let $r_j=\log j-\log\log j-\log(4kA^2)$, so that $4kA^2e^{r_j}=j/\log j$ and $e^{r_j}\le j$. If $r_j>0$, Cauchy's inequality on the circle $|\zeta|=r_j$ gives $|S_{k,j}|\le(5A)^kj^{k/2}e^{j/\log j}r_j^{-j}$. As $j\to\infty$, $r_j/\log j\to1$ and $((5A)^kj^{k/2})^{1/j}e^{1/\log j}\to1$. Let $j_1(k,A)\ge3$ be an integer such that $r_j\ge\frac23\log j$ and $((5A)^kj^{k/2})^{1/j}e^{1/\log j}\le\frac98$ for every $j\ge j_1(k,A)$. For such $j$ we get $|S_{k,j}|\le(\frac98\cdot\frac3{2\log j})^j=(\frac{27}{16\log j})^j$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:B}}\label{sec:proofB}
+
+\subsection{Parameters}\label{subsec:paramB}
+Let $0<c<j_{1,1}$, and put $\mu_1=\Lambda_1(c)=2J_1(c)/c$, which is positive by Lemma~\ref{lem:MHj}, and $I=I_0(2c)$. Choose $A=A(c)\ge1$ so large that
+\begin{enumerate}
+\item[(A1)] $\bigl(2+(1+\frac\pi2)c^2I\bigr)\eta_A\le\pi\mu_1/8$, and
+\item[(A2)] $c^2I\,X_A\le\pi\mu_1/8$, where $X_A=\dfrac{\pi^2}{16A^2}+\dfrac{0.9\,\pi^2e^{-3A^2}}{8A}$.
+\end{enumerate}
+Let $j_1(1,A)$ be as in Lemma~\ref{lem:S}(S4), and put
+\[
+\rho_n=\tfrac12\log n,\qquad\eps_n=\tan\frac c{2n},\qquad\omega_n=6.4\,\rho_n\Bigl(\frac{27}{32}\Bigr)^n .
+\]
+Let $n_0(c)$ be the least integer such that every $n\ge n_0(c)$ satisfies the following conditions.
+\begin{enumerate}
+\item[(B1)] $n\ge j_1(1,A)$, $\log n\ge\pi$ and $n\log n\ge202$.
+\item[(B2)] $\eps_n\le1/10$ and $2\lambda_n\eps_n^2\le c^2$.
+\item[(B3)] $F_{n,1}(\sin^2\frac\vartheta2)\ge\mu_1/2$ for $0\le\vartheta\le c/n$.
+\item[(B4)] $\bigl(2+(1+\pi)c^2I\bigr)\omega_n\le\pi\mu_1/16$.
+\end{enumerate}
+Such an integer exists: (B1) and (B4) hold for large $n$, (B2) holds for large $n$ because $\eps_n\to0$ and $\lambda_n\eps_n^2\to c^2/4$, and (B3) holds for large $n$ by Lemma~\ref{lem:MHj}, with $y=n\vartheta\in[0,c]$, because $\Lambda_1\ge\Lambda_1(c)=\mu_1$ on $[0,c]$. By (B1), $\rho_n\ge\pi/2>1$.
+
+\subsection{The construction}
+Let $n\ge n_0(c)$ and $0<r\le c/n$, and put $\eps=\tan\frac r2\le\eps_n$ and $\rho=\rho_n$. Let $S_j=S_{1,j}$ be the Taylor coefficients of $S$, and define
+\begin{equation}\label{eq:constrB}
+f(t)=i\zeta S(\zeta)\big|_{\zeta=\rho t/\eps}=\sum_{j\ge1}iS_{j-1}\Bigl(\frac\rho\eps\Bigr)^jt^j,\qquad f_n(t)=\sum_{j=1}^niS_{j-1}\Bigl(\frac\rho\eps\Bigr)^jt^j,\qquad u=T_n[f_n].
+\end{equation}
+By Lemma~\ref{lem:S} the coefficients of $f_n$ are real. Since $f_n(0)=0$ and $\deg f_n\le n$, Lemma~\ref{lem:closed} gives $u\in\cH_n$ and $u(\npole)=0$. For $|t|\le\eps$, by (S4), (B1) and $\rho=\frac12\log n\le\frac12\log m$ for $m\ge n$,
+\begin{equation}\label{eq:tailB}
+|f(t)-f_n(t)|\le\sum_{j>n}|S_{j-1}|\rho^j=\rho\sum_{m\ge n}|S_m|\rho^m\le\rho\sum_{m\ge n}\Bigl(\frac{27\rho}{16\log m}\Bigr)^m\le\rho\sum_{m\ge n}\Bigl(\frac{27}{32}\Bigr)^m=\omega_n .
+\end{equation}
+
+\subsection{The sign of \texorpdfstring{$u$}{u} off a strip}
+
+\begin{proposition}\label{prop:signB}
+Let $|z|\le\eps$, $\zeta_1=\rho z/\eps$ and $\xi=|z|^2/(1+|z|^2)$, and suppose that $|\Im\zeta_1|\ge\pi/2$. Then
+\[
+\bigl|u(z)+2|\Im\zeta_1|\,F_{n,1}(\xi)\bigr|\le\frac{5\pi\mu_1}{16}\qquad\text{and}\qquad u(z)\le-\frac{3\pi\mu_1}{16}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\sigma=\sgn\Im\zeta_1$ and $q(t)=i\sigma\rho t/\eps$. By \eqref{eq:T}, $T_n[q](z)=2\Re(i\sigma\zeta_1)F_{n,1}(\xi)=-2|\Im\zeta_1|F_{n,1}(\xi)$. Since $\vartheta=2\arctan|z|\le r\le c/n$ and $\xi=\sin^2\frac\vartheta2$ by \eqref{eq:stereo2}, (B3) gives $T_n[q](z)\le-2\cdot\frac\pi2\cdot\frac{\mu_1}2=-\frac{\pi\mu_1}2$. So both claims follow once we show that
+\begin{equation}\label{eq:errB}
+|u(z)-T_n[q](z)|\le\frac{5\pi\mu_1}{16}.
+\end{equation}
+The polynomial $f_n-q$ vanishes at $0$, so by Lemma~\ref{lem:integral}, for every path $\gamma$ from $0$ to $z$,
+\[
+u(z)-T_n[q](z)=T_n[f_n-q](z)=2\Re(f_n-q)(z)-2\Re\int_\gamma R_z'(t)\,(f_n-q)(t)\dd t .
+\]
+For $t=\eps\zeta/\rho$ we have $(f-q)(t)=i\zeta(S(\zeta)-\sigma)$. At $t=z$, (S1) gives $|f(z)-q(z)|=|\zeta_1||S(\zeta_1)-\sigma|\le\eta_A$, so by \eqref{eq:tailB} $|2\Re(f_n-q)(z)|\le2\eta_A+2\omega_n$.
+
+For the path we take $\gamma=\frac\eps\rho\Gamma$, where $\Gamma=[0,i\sigma\frac\pi2]\cup[i\sigma\frac\pi2,\zeta_1]$. Since $\frac\pi2\le|\Im\zeta_1|\le|\zeta_1|$, the three vertices of $\Gamma$ lie in $\overline D(0,|\zeta_1|)$, so $\Gamma\subset\overline D(0,|\zeta_1|)$, and $|t|\le|z|\le\eps$ and $|t-z|\le2\eps$ on $\gamma$. By Lemma~\ref{lem:kernel}, (B2) and the monotonicity of $I_0$, $|R_z'(t)|\le\lambda_n\eps\,I_0(2\sqrt{2\lambda_n\eps^2})\le\lambda_n\eps I$ on $\gamma$. On the first segment of $\Gamma$ we have $\zeta=i\sigma y$ with $0\le y\le\frac\pi2$, and (S2) and Lemma~\ref{lem:erf}(iii) give
+\[
+\int_0^{\pi/2}y\,|S(i\sigma y)-\sigma|\dd y\le\int_0^\infty y\erfc\frac{2Ay}\pi\dd y+\frac{0.9\,e^{-3A^2}}A\int_0^{\pi/2}y\dd y=X_A .
+\]
+On the second segment, $\Im\zeta$ moves monotonically from $\sigma\frac\pi2$ to $\Im\zeta_1$, so $\sigma\Im\zeta\ge\frac\pi2$, and (S1) gives $|\zeta||S(\zeta)-\sigma|\le\eta_A$; the length of this segment is at most $|\zeta_1|+\frac\pi2\le\rho+\frac\pi2$. The length of $\Gamma$ is at most $\rho+\pi$. With $|\dd t|=\frac\eps\rho|\dd\zeta|$, \eqref{eq:tailB}, $2\lambda_n\eps^2\le c^2$ and $\rho>1$ we obtain
+\begin{align*}
+\Bigl|2\int_\gamma R_z'(t)(f_n-q)(t)\dd t\Bigr|&\le\frac{2\lambda_n\eps^2I}{\rho}\Bigl(X_A+\bigl(\rho+\tfrac\pi2\bigr)\eta_A+(\rho+\pi)\,\omega_n\Bigr)\\
+&\le c^2I\,X_A+\bigl(1+\tfrac\pi2\bigr)c^2I\,\eta_A+(1+\pi)c^2I\,\omega_n .
+\end{align*}
+Adding the bound at the endpoint and using (A1), (A2) and (B4), we get $|u(z)-T_n[q](z)|\le\frac{\pi\mu_1}8+\frac{\pi\mu_1}8+\frac{\pi\mu_1}{16}$, which is \eqref{eq:errB}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:B}}
+Let $n\ge n_0(c)$ and $0<r\le c/n$, and let $u$ be as in \eqref{eq:constrB}. Then $u\in\cH_n$ and $u(\npole)=0$. At $z=i\eps$ we have $\zeta_1=i\rho$ and $|\Im\zeta_1|=\rho\ge\pi/2$, so $u(i\eps)<0$ by Proposition~\ref{prop:signB}; in particular, $u\not\equiv0$. By Proposition~\ref{prop:signB}, $\{u>0\}\cap B(\npole,r)$ is contained in the set $\{|z|\le\eps,\ |\Im z|<\pi\eps/(2\rho)\}$, whose Euclidean area is at most $2\eps\cdot\pi\eps/\rho$. Since the area element is at most $4\dd m$ and $\Area B(\npole,r)=4\pi\eps^2/(1+\eps^2)$ by \eqref{eq:caparea},
+\[
+\ratio\bigl(u,B(\npole,r)\bigr)\le\frac{4\cdot2\pi\eps^2/\rho}{4\pi\eps^2/(1+\eps^2)}=\frac{2(1+\eps^2)}{\rho}=\frac{4(1+\eps^2)}{\log n}\le\frac{4.04}{\log n},
+\]
+by (B2). Finally, $\log\lambda_n\le2\log n+1/n$, so $4.04\log\lambda_n\le8.08\log n+4.04/n\le8.1\log n$, because $n\log n\ge202$ by (B1). \qed
+
+\begin{remark}[size of $u$]\label{rem:sizeB}
+For real $x$ we have $s(x)=-i\erfi(2A\sinh\frac x2)$, where $\erfi y=\frac2{\sqrt\pi}\int_0^ye^{t^2}\dd t$. Since $e^\rho=\sqrt n$ and $\log\erfi y=(1+o(1))y^2$ as $y\to\infty$, the function of \eqref{eq:constrB} satisfies $|f(\eps)|=\rho|S(\rho)|=\exp((1+o(1))A^2\sqrt n)$ as $n\to\infty$. For $\vartheta\le c/n$ the majorant in the proof of Lemma~\ref{lem:MHj} gives $|F_{n,j}(\xi)|\le I_0(\sqrt2c)\le I$. Together with \eqref{eq:T}, Cauchy's inequality on the circle $|\zeta|=\rho+1/\log n$ and (S3), this gives $|u|\le\exp((4+o(1))A^2\sqrt n)$ on $B(\npole,r)$. Off the strip, $|u|\le2\rho I+1$ by Proposition~\ref{prop:signB}. We expect, but have not proved, that the maximum of $|u|$ on $B(\npole,r)$ is of the size $\exp((1+o(1))A^2\sqrt n)$ of $f$, so that, as in Remark~\ref{rem:size}, $u$ is the small remainder of a huge cancellation off the strip.
+\end{remark}
+
+\section{Proofs of Theorem~\ref{thm:Bk} and Corollaries~\ref{cor:C} and~\ref{cor:D}}\label{sec:proofBk}
+
+\subsection{Geometry of the strips}
+Fix $k\ge1$. For $0\le l<k$ let $L_l=e^{i\pi l/k}\R$, let $\Omega_l=\{\zeta:|\Im(e^{-i\pi l/k}\zeta)|<\pi/2\}$ be the open $\frac\pi2$-neighbourhood of the line $L_l$, and let $O=\C\setminus\bigcup_l\Omega_l$. For $0\le j<2k$ let $V_j=\{re^{i\theta}:r>0,\ j\pi/k<\theta<(j+1)\pi/k\}$, an open sector of opening $\pi/k$ bounded by two of the rays that make up the lines $L_l$, and let $\overline V_j$ be its closure. Put
+\[
+s_0=\frac{\pi/2}{\sin(\pi/(2k))},\qquad P_j=s_0\,e^{i(j+\frac12)\pi/k},\qquad T_j=P_j+\overline V_j .
+\]
+Since $\frac2\pi x\le\sin x\le x$ for $0\le x\le\frac\pi2$, we have $k\le s_0\le\frac{\pi k}2$.
+
+\begin{lemma}\label{lem:geom}
+\begin{enumerate}
+\item[(i)] $O=\bigcup_{j=0}^{2k-1}T_j$.
+\item[(ii)] $|\zeta|\ge s_0$ for $\zeta\in T_j$.
+\item[(iii)] If $\zeta=re^{i\theta}\in T_j$, then $r\ge s_0\ge1$, $|\Im\zeta^k|\ge kr^{k-1}$, and the sign of $\Im\zeta^k$ is $\sigma_j=(-1)^j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $\ell$ and $\ell'$ be the lines that contain the two bounding rays of $V_j$ (they coincide if $k=1$), and let $H$ and $H'$ be the sets of points on the side of $V_j$ of $\ell$, respectively $\ell'$, at distance at least $\frac\pi2$ from that line. The point $P_j$ lies on the bisector of $V_j$ at distance $s_0\sin\frac\pi{2k}=\frac\pi2$ from $\ell$ and from $\ell'$, so $H\cap H'=P_j+\overline V_j=T_j$. In particular, $T_j\subset V_j$, because $P_j\in V_j$ and $V_j$ is a convex cone. Now let $\zeta=re^{i\theta}\in V_j$. The distance from $\zeta$ to $L_l$ is $r\sin\delta_l$, where $\delta_l\in[0,\frac\pi2]$ is the angle between the ray through $\zeta$ and $L_l$. Since the lines are equally spaced, $\min_l\delta_l$ is attained at a bounding line of $V_j$. Hence $\zeta\in O$ if and only if the distances from $\zeta$ to $\ell$ and to $\ell'$ are at least $\frac\pi2$, that is, if and only if $\zeta\in H\cap H'=T_j$. Every point of $O$ lies on none of the lines $L_l$, hence in some $V_j$, and (i) follows.
+
+(ii) For $w\in\overline V_j$ the angle between $w$ and $e^{i(j+\frac12)\pi/k}$ is at most $\frac\pi{2k}$, so $\Re(e^{-i(j+\frac12)\pi/k}w)\ge|w|\cos\frac\pi{2k}\ge0$, and therefore $|P_j+w|\ge\Re(e^{-i(j+\frac12)\pi/k}(P_j+w))\ge s_0$.
+
+(iii) We have $r\ge s_0$ by (ii), and $s_0\ge k\ge1$. Let $\alpha\in(0,\frac\pi{2k}]$ be the angle between the ray through $\zeta$ and the nearer bounding line of $V_j$. By the proof of (i), $r\sin\alpha\ge\frac\pi2$, so $\alpha\ge\sin\alpha\ge\frac\pi{2r}$. Since $k\theta-j\pi\in(0,\pi)$ and $\min\{k\theta-j\pi,(j+1)\pi-k\theta\}=k\alpha\in(0,\frac\pi2]$, we get $\sin k\theta=(-1)^j\sin(k\theta-j\pi)=(-1)^j\sin k\alpha$ with $\sin k\alpha\ge\frac2\pi k\alpha\ge\frac kr$. Hence the sign of $\Im\zeta^k=r^k\sin k\theta$ is $(-1)^j$, and $|\Im\zeta^k|\ge kr^{k-1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:Sk}
+The function $S_k$ of \eqref{eq:Sk} is entire and $S_k(\bar\zeta)=-\overline{S_k(\zeta)}$; in particular, its Taylor coefficients $S_{k,j}$ are purely imaginary. For $0\le j<2k$ and $\zeta\in T_j$,
+\begin{equation}\label{eq:Skest}
+|\zeta|^k\,|S_k(\zeta)-\sigma_j|\le k|\zeta|^{k-1}\eta'_A,\qquad\text{where }\eta'_A=\eta_A(1+\eta_A)^{k-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $S$ is odd and $e^{i\pi l/k}=-e^{-i\pi(k-l)/k}$ for $1\le l\le k-1$, we have $\prod_{l=0}^{k-1}S(e^{i\pi l/k}\zeta)=(-1)^{k-1}\prod_{l=0}^{k-1}S(e^{-i\pi l/k}\zeta)$. Together with $S(\bar w)=-\overline{S(w)}$ this gives
+\[
+\prod_{l=0}^{k-1}S(e^{-i\pi l/k}\bar\zeta)=(-1)^k\,\overline{\prod_{l=0}^{k-1}S(e^{i\pi l/k}\zeta)}=-\overline{\prod_{l=0}^{k-1}S(e^{-i\pi l/k}\zeta)},
+\]
+and hence $S_k(\bar\zeta)=-\overline{S_k(\zeta)}$. Next, let $\zeta=re^{i\theta}\in T_j$ and $w_l=e^{-i\pi l/k}\zeta$. Then $\Im w_l=r\sin(\theta-\pi l/k)$, and $|\Im w_l|$ is the distance from $\zeta$ to $L_l$, which is at least $\frac\pi2$ because $\zeta\in O$. Let $\omega=e^{2\pi i/k}$. Evaluating $\prod_{l=0}^{k-1}(w-\omega^l)=w^k-1$ at $w=e^{2i\theta}$ and using $e^{2i\theta}-\omega^l=2i\,e^{i(\theta+\pi l/k)}\sin(\theta-\pi l/k)$, we get
+\[
+\prod_{l=0}^{k-1}\sin\Bigl(\theta-\frac{\pi l}k\Bigr)=(-1)^{k-1}2^{1-k}\sin k\theta .
+\]
+Hence, by Lemma~\ref{lem:geom}(iii), $(-1)^{k-1}\prod_l\sgn\Im w_l=\sgn\sin k\theta=\sigma_j$. By (S1), the numbers $a_l=S(w_l)$ and $b_l=\sgn\Im w_l$ satisfy $|b_l|=1$ and $|a_l-b_l|\le\eta_A/r\le\eta_A$, since $r\ge1$. Writing $\prod_la_l-\prod_lb_l=\sum_l(\prod_{m<l}a_m)(a_l-b_l)(\prod_{m>l}b_m)$, we get $|S_k(\zeta)-\sigma_j|=|\prod_la_l-\prod_lb_l|\le k(\eta_A/r)(1+\eta_A)^{k-1}$, and \eqref{eq:Skest} follows on multiplying by $r^k$.
+\end{proof}
+
+\subsection{Parameters and construction}
+Let $k\ge1$ and $0<c<j_{k,1}$, and put $\mu_k=\Lambda_k(c)=k!\,(2/c)^kJ_k(c)$, which is positive by Lemma~\ref{lem:MHj}, and $I=I_0(2c)$. Choose $A=A(k,c)\ge1$ with
+\begin{enumerate}
+\item[(A$_k$)] $2(1+c^2I)\,\eta'_A\le\mu_k/4$,
+\end{enumerate}
+and let $M_k$ be the maximum of $|S_k|$ on the union of the segments $[0,P_j]$, $0\le j<2k$. Put $\rho_n=\frac12\log n$, $\eps_n=\tan\frac c{2n}$ and $\omega_{k,n}=7\rho_n^k(0.85)^{n-k+1}$, and let $n_0(k,c)$ be the least integer such that every $n\ge n_0(k,c)$ satisfies the following conditions.
+\begin{enumerate}
+\item[(B1$_k$)] $\rho_n\ge s_0$, $n-k+1\ge j_1(k,A)$, $\log n\le1.0074\log(n-k+1)$ and $n\log n\ge202$.
+\item[(B2)] $\eps_n\le1/10$ and $2\lambda_n\eps_n^2\le c^2$.
+\item[(B3$_k$)] $F_{n,k}(\sin^2\frac\vartheta2)\ge\mu_k/2$ for $0\le\vartheta\le c/n$.
+\item[(B4$_k$)] $(2+3c^2I)\,\omega_{k,n}\le k\mu_k/8$.
+\item[(B5$_k$)] $c^2I\,s_0^{k+1}(M_k+1)\le k\mu_k\rho_n/8$.
+\end{enumerate}
+As in \S\ref{subsec:paramB}, such an integer exists, by Lemma~\ref{lem:MHj} and because $\rho_n\to\infty$ and $\omega_{k,n}\to0$.
+
+Let $n\ge n_0(k,c)$ and $0<r\le c/n$, and put $\eps=\tan\frac r2\le\eps_n$ and $\rho=\rho_n$. Define
+\begin{equation}\label{eq:constrBk}
+f(t)=i\zeta^kS_k(\zeta)\big|_{\zeta=\rho t/\eps}=\sum_{j\ge k}iS_{k,j-k}\Bigl(\frac\rho\eps\Bigr)^jt^j,\qquad f_n(t)=\sum_{j=k}^niS_{k,j-k}\Bigl(\frac\rho\eps\Bigr)^jt^j,\qquad u=T_n[f_n].
+\end{equation}
+By Lemma~\ref{lem:Sk} the coefficients of $f_n$ are real; since $f_n(0)=0$ and $\deg f_n\le n$, Lemma~\ref{lem:closed} gives $u\in\cH_n$ and $u(\npole)=0$. For $m\ge n-k+1$, (B1$_k$) gives $\rho\le\frac12\cdot1.0074\log m$, and $27\cdot1.0074/32<0.85$; so for $|t|\le\eps$, by (S4),
+\begin{equation}\label{eq:tailBk}
+|f(t)-f_n(t)|\le\rho^k\sum_{m\ge n-k+1}|S_{k,m}|\rho^m\le\rho^k\sum_{m\ge n-k+1}(0.85)^m\le\omega_{k,n}.
+\end{equation}
+
+\begin{proposition}\label{prop:signBk}
+Let $|z|\le\eps$, $\zeta_1=\rho z/\eps$, $r_1=|\zeta_1|$ and $\xi=|z|^2/(1+|z|^2)$, and suppose that $\zeta_1\in O$. Then
+\[
+\bigl|u(z)+2|\Im\zeta_1^k|\,F_{n,k}(\xi)\bigr|\le\frac k2\mu_kr_1^{k-1}\qquad\text{and}\qquad u(z)\le-\frac k2\mu_kr_1^{k-1}.
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:geom}, $\zeta_1\in T_j$ for some $j$, and $s_0\le r_1\le\rho$. Let $q(t)=i\sigma_j(\rho t/\eps)^k$. By \eqref{eq:T} and Lemma~\ref{lem:geom}(iii), $T_n[q](z)=2\Re(i\sigma_j\zeta_1^k)F_{n,k}(\xi)=-2|\Im\zeta_1^k|F_{n,k}(\xi)$, and by (B3$_k$) this is at most $-k\mu_kr_1^{k-1}$. So it suffices to show that $|u(z)-T_n[q](z)|\le\frac k2\mu_kr_1^{k-1}$. As in the proof of Proposition~\ref{prop:signB}, for every path $\gamma$ from $0$ to $z$,
+\[
+u(z)-T_n[q](z)=2\Re(f_n-q)(z)-2\Re\int_\gamma R_z'(t)(f_n-q)(t)\dd t,
+\]
+and $(f-q)(\eps\zeta/\rho)=i\zeta^k(S_k(\zeta)-\sigma_j)$. By \eqref{eq:Skest} and \eqref{eq:tailBk}, $|2\Re(f_n-q)(z)|\le2kr_1^{k-1}\eta'_A+2\omega_{k,n}$. Let $\Gamma=[0,P_j]\cup[P_j,\zeta_1]$ and $\gamma=\frac\eps\rho\Gamma$. Since $|P_j|=s_0\le r_1$, we have $\Gamma\subset\overline D(0,r_1)$, so $|R_z'(t)|\le\lambda_n\eps I$ on $\gamma$ as before, and
+\[
+\Bigl|2\int_\gamma R_z'(t)(f_n-q)(t)\dd t\Bigr|\le\frac{c^2I}{\rho}\int_\Gamma\bigl|(f_n-q)(\eps\zeta/\rho)\bigr|\,|\dd\zeta| .
+\]
+On $[0,P_j]$ we have $|(f-q)(\eps\zeta/\rho)|\le s_0^k(M_k+1)$, and the length is $s_0$. The segment $[P_j,\zeta_1]$ lies in the convex set $T_j$ and in $\overline D(0,r_1)$, so \eqref{eq:Skest} gives $|(f-q)(\eps\zeta/\rho)|\le kr_1^{k-1}\eta'_A$ there; its length is at most $2r_1$. The truncation error is at most $\omega_{k,n}$ times the length of $\Gamma$, which is at most $s_0+2r_1\le3\rho$. Since $r_1\le\rho$, we obtain
+\[
+|u(z)-T_n[q](z)|\le2(1+c^2I)\,kr_1^{k-1}\eta'_A+\frac{c^2I}\rho\,s_0^{k+1}(M_k+1)+(2+3c^2I)\,\omega_{k,n}.
+\]
+By (A$_k$), (B5$_k$), (B4$_k$) and $r_1^{k-1}\ge1$, the right side is at most $(\frac14+\frac18+\frac18)k\mu_kr_1^{k-1}$.
+\end{proof}
+
+\subsection{Proofs of Theorem~\ref{thm:Bk} and Corollaries~\ref{cor:C} and~\ref{cor:D}}
+\begin{proof}[Proof of Theorem~\ref{thm:Bk}]
+Let $n\ge n_0(k,c)$ and $0<r\le c/n$, and let $u$ be as in \eqref{eq:constrBk}. Then $u\in\cH_n$ and $u(\npole)=0$. By (B1$_k$), $\rho e^{i\pi/(2k)}=P_0+(\rho-s_0)e^{i\pi/(2k)}\in T_0\subset O$, so $u(\eps e^{i\pi/(2k)})<0$ by Proposition~\ref{prop:signBk}, and $u\not\equiv0$. By Proposition~\ref{prop:signBk}, $\{u>0\}\cap B(\npole,r)$ is contained in $\bigcup_l\{t:|t|\le\eps,\ \rho t/\eps\in\Omega_l\}$, a union of $k$ sets, each contained in a rectangle of length $2\eps$ and width $\pi\eps/\rho$. As in the proof of Theorem~\ref{thm:B},
+\[
+\ratio\bigl(u,B(\npole,r)\bigr)\le\frac{4k\cdot2\pi\eps^2/\rho}{4\pi\eps^2/(1+\eps^2)}=\frac{4k(1+\eps^2)}{\log n}\le\frac{4.04\,k}{\log n}\le\frac{8.1\,k}{\log\lambda_n}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:C}]
+Let $c>0$ and $k=\max\{1,\lceil c\rceil\}$. Since $j_{k,1}>k\ge c$ \cite[10.21.3]{DLMF}, we have $k(c)\le\max\{1,\lceil c\rceil\}$. Since $c<j_{k(c),1}$, Theorem~\ref{thm:Bk} with $k=k(c)$ gives the inequality for $n\ge n_0(k(c),c)$ and every $r\in(0,c/n]$. For Question~(b$_c$) take $r=c\lambda_n^{-1/2}<c/n$, so that $r\sqrt{\lambda_n}=c$; the caps $B(\npole,r)$ are centred at the zero $\npole$ of $u$, and Question~(b) holds with $C=8.1\,k(c)$ and $K=\max\{c,1/c\}$.
+\end{proof}
+
+\begin{remark}[growth of $k(c)$]\label{rem:kc}
+By \cite[10.21.40]{DLMF}, $j_{k,1}=k+ak^{1/3}+O(k^{-1/3})$ with $a=1.8557571\ldots$. If $k=k(c)\ge2$, then $j_{k-1,1}\le c<j_{k,1}$ and $j_{k,1}-j_{k-1,1}=O(1)$. Hence $c=k+ak^{1/3}+O(1)$, and therefore $k(c)=c-ac^{1/3}+O(1)=c-(a+o(1))c^{1/3}$ as $c\to\infty$. So the constant $8.1\,k(c)$ of Corollary~\ref{cor:C} grows linearly in $c$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:D}]
+For $k\ge1$ put $c'_k=j_{k,1}-1$, which lies in $(0,j_{k,1})$ because $j_{k,1}\ge j_{1,1}>1$, and $N_k=\max_{1\le k'\le k}n_0(k',c'_{k'})$; thus $N_k$ is nondecreasing in $k$. For $n\ge N_1$ let $k_n$ be the largest integer $k$ with $1\le k\le\max\{1,\log\log n\}$ and $N_k\le n$; it exists because $k=1$ qualifies. If $K\ge1$, $n\ge N_K$ and $\log\log n\ge K$, then $k_n\ge K$; hence $k_n\to\infty$, and $c_n=c'_{k_n}=j_{k_n,1}-1>k_n-1\to\infty$. Since $n\ge N_{k_n}\ge n_0(k_n,c_n)$, Theorem~\ref{thm:Bk} with $k=k_n$, $c=c_n$ and $r=c_n/n$ gives $u_n\in\cH_n$ with $u_n\not\equiv0$, $u_n(\npole)=0$ and
+\[
+\ratio\bigl(u_n,B(\npole,c_n/n)\bigr)\le\frac{4.04\,k_n}{\log n}\le\frac{4.04\max\{1,\log\log n\}}{\log n}.\qedhere
+\]
+\end{proof}
+
+\begin{remark}[the size of $n_0(k,c)$; partly heuristic]\label{rem:n0}
+Our $n_0(k,c)$ is explicit in principle but very large, and the numbers $c_n$ of Corollary~\ref{cor:D} grow extremely slowly. Already the threshold $j_1(k,A)$ of (S4) is large, since $r_j\ge\frac23\log j$ requires $\frac13\log j\ge\log\log j+\log(4kA^2)$. The constant $M_k$ in (B5$_k$) measures the cost of crossing the strips near the origin. For $k=1$ and $k=2$ it is bounded independently of $A$. Indeed, on the segments $[0,P_j]$ the arguments of the factors of $S_k$ are of the form $\pm iy$ with $0\le y\le\frac\pi2$ if $k=1$, and of the form $\pm x\pm ix$ with $0\le x\le\frac\pi2$ if $k=2$. In the first case $|S|\le1+|v|$, because $s(iy)$ is real with $|s(iy)|\le1$. In the second case, by the symmetries of $S$ it suffices to consider $w=x+ix$, where $\chi(\Im w)=1$, $\Re Z(w)\ge0$ and, since $\cosh x\cos x\le1$ on $[0,\frac\pi2]$ (its derivative is $\cosh x\cos x\,(\tanh x-\tan x)\le0$), $\Re(Z(w)^2)\ge0$; Lemma~\ref{lem:erf}(i) gives $|\erfc Z(w)|\le1$ if $x>0$, so $|S(w)|\le2+|v|$. By \eqref{eq:vbounds}, $M_1\le1.05$ and $M_2\le2.05^2<4.3$. For $k\ge3$ the situation is different: every direction makes an angle at most $\frac\pi{2k}<\frac\pi4$ with one of the lines $L_l$, and the segment $[0,P_j]$ enters the region where $\cosh x'\cos y'>1$ for the argument $x'+iy'=e^{-i\pi l/k}\zeta$ of one of the factors; there $|e^{-Z^2}|=e^{2A^2(\cosh x'\cos y'-1)}$ is exponentially large in $A^2$ (for $k=3$ the maximum of $2(\cosh x'\cos y'-1)$ along $[0,P_0]$ is about $1.15$). We expect, but have not proved, that $M_k$ is then also exponentially large in $A^2$, in which case (B5$_k$) forces $\log n$ to be exponentially large in $A^2$, and our $n_0(k,c)$ is at least doubly exponential in $A^2$. This is consistent with the numerical experiments of Appendix~\ref{app:numerics}, which show the predicted sign pattern for $k=1,2$ at degrees $n\le2000$, but not for $k=3$.
+\end{remark}
+
 \section{Sign-definite caps and the centring lemma}\label{sec:propB}
 
-\begin{proof}[Proof of Proposition~\ref{prop:B}]
+Let $\vartheta_{n,1}$ be the smallest positive zero of $\vartheta\mapsto P_n(\cos\vartheta)$, as in \S\ref{sec:prelim}.
+
+\begin{proposition}\label{prop:B}
+Let $n\ge1$.
+\begin{enumerate}
+\item[(i)] If $f\in\cH_n$, $f\not\equiv0$, $x\in\Sph$ and $s>\vartheta_{n,1}$, then $f$ is not $\le0$ on $B(x,s)$. The radius $\vartheta_{n,1}$ is optimal: $-P_n(\langle x,\cdot\rangle)\le0$ on $B(x,\vartheta_{n,1})$.
+\item[(ii)] $\vartheta_{n,1}<\jo/(n+\frac12)<\jo\lambda_n^{-1/2}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
 (i) The second statement holds because $P_n(\cos\vartheta)\ge0$ for $0\le\vartheta\le\vartheta_{n,1}$. For the first, suppose that $f\in\cH_n$, $f\not\equiv0$, and $f\le0$ on $B(x,s)$ with $s>\vartheta_{n,1}$; after a rotation, $x=\npole$. On the open cap $U=\{y:d(\npole,y)<s\}$ we have $\Delta f=-\lambda_nf\ge0$, so $f$ is subharmonic and nonpositive there. If $f$ vanished at a point of $U$, the strong maximum principle would give $f\equiv0$ on $U$, and then $f\equiv0$ on $\Sph$ because $f$ is real-analytic. Hence $f<0$ on $U$, and in particular on the closure of $\Omega=\{y:d(\npole,y)<\vartheta_{n,1}\}$. Let $Z(y)=P_n(\langle\npole,y\rangle)=P_n(\cos\vartheta)$. Then $\Delta Z+\lambda_nZ=0$, $Z=0$ on $\partial\Omega$, and the outward normal derivative of $Z$ on $\partial\Omega$ is $\partial_\nu Z=-\sin\vartheta_{n,1}\,P_n'(\cos\vartheta_{n,1})<0$. Green's second identity on $\Omega$ gives
 \[
 0=\int_\Omega(Z\Delta f-f\Delta Z)\dd A=\int_{\partial\Omega}(Z\,\partial_\nu f-f\,\partial_\nu Z)\dd s=-\int_{\partial\Omega}f\,\partial_\nu Z\dd s<0,
@@ -546,15 +819,19 @@ Let $\vartheta_*=\jo/(n+\frac12)$, the first positive zero of $w$; note $\varthe
 
 Bounds of this kind for the zeros of Legendre polynomials are classical; we included the short proof for completeness. Proposition~\ref{prop:B} implies that the positivity set of a nonzero harmonic cannot be confined to a strip of width at most $r$ around one diameter of a cap of radius $r$, if $4\jo/(n+\frac12)\le r\le\pi/2$.
 
-\begin{corL}{B$'$}\label{cor:Bp}
+\begin{corollary}\label{cor:Bp}
 Let $f\in\cH_n$, $x\in\Sph$, $0<r\le\pi/2$ and $w\ge0$. Let $\ell$ be a diameter of $B(x,r)$, that is, the arc of length $2r$, centred at $x$, of a great circle $C$ through $x$, and let $S=\{y\in\Sph:d(y,\ell)<w/2\}$. If $\{f>0\}\cap B(x,r)\subset S$ and $\frac12(r-\frac w2)>\vartheta_{n,1}$, then $f\equiv0$. In particular, $f\equiv0$ if $\{f>0\}\cap B(x,r)\subset S$, $w\le r$ and $r\ge4\jo/(n+\frac12)$.
-\end{corL}
+\end{corollary}
 
 \begin{proof}
 Put $d_0=\frac12(r+\frac w2)$ and $s=\frac12(r-\frac w2)>\vartheta_{n,1}$, and let $y_0$ be the point at distance $d_0$ from $x$ on one of the two half great circles that start at $x$ perpendicularly to $C$. Since $s>0$ we have $w/2<r$, so $d_0<r\le\pi/2$, and therefore the distance from $y_0$ to $C$ equals $d_0$. For $y\in B(y_0,s)$ we get $d(x,y)\le d_0+s=r$ and $d(y,\ell)\ge d(y,C)\ge d_0-s=w/2$, so $y\in B(x,r)\setminus S$. Hence $f\le0$ on $B(y_0,s)$, and Proposition~\ref{prop:B}(i) gives $f\equiv0$. For the last statement note that $\frac12(r-\frac w2)\ge\frac r4\ge\jo/(n+\frac12)>\vartheta_{n,1}$ by Proposition~\ref{prop:B}(ii).
 \end{proof}
 
-\begin{proof}[Proof of Lemma~\ref{lem:C}]
+\begin{lemma}\label{lem:C}
+Let $f\in\cH_n$, $f\not\equiv0$, $x\in\Sph$, $\vartheta_{n,1}<s\le\pi$ and $\delta\ge0$. If $\ratio(f,B(x,2s))\le\delta$, then there is $y\in B(x,s)$ with $f(y)=0$ and $\ratio(f,B(y,s))\le4\delta$.
+\end{lemma}
+
+\begin{proof}
 By Proposition~\ref{prop:B}(i), applied to $f$ and to $-f$, the function $f$ takes both signs in $B(x,s)$. Since $B(x,s)$ is connected, $f(y)=0$ for some $y\in B(x,s)$. By the triangle inequality $B(y,s)\subset B(x,2s)$, so
 \[
 \ratio\bigl(f,B(y,s)\bigr)\le\frac{\Area(\{f>0\}\cap B(x,2s))}{\Area B(y,s)}\le\delta\,\frac{\Area B(x,2s)}{\Area B(y,s)} .
