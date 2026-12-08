@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 11:05 PT (= 19:05 UTC; hour ~63 of 135).
+Last updated: 2026-12-08 11:07 PT (= 19:07 UTC; hour ~63 of 135).
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -387,7 +387,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   corrected to PARTIALLY SOLVED. Paper drafted (10:28 PT; 11 pp.; md5 2c03e970… / 8129ee87…; commit 57eda8f); paper audit 2 (10:49 PT):
   PASS WITH FIXES (no mathematical error; all proofs, constants and BEYOND items re-derived; 5 wording/citation fixes: CNN Rem. B.2 qualified,
   since the bound of CNN Thm B.1 vanishes only for |y−x| = o((t−s)^{3/4}); [Sh26] described in full and its Theorem 1.5 added to Problem 7.3;
-  four uses of δ-correlation in time; Remark 5.3 retitled); paper audit 1 (bc-52ea8a81…) running.
+  four uses of δ-correlation in time; Remark 5.3 retitled); paper audit 1 (11:03 PT): PASS WITH FIXES (5 fixes, none affecting a theorem:
+  CNN22 asserted the sub-ballistic range (abstract, §1.5), Problem 7.3 beyond L², §1.3 wording, Remark 5.3 title, Lemma 2.2 at β = 0).
+  Revision 1 (writer bc-37db8723…) running, one text per passage where the audits overlap (choices listed in the request and in REVISIONS.md).
 
 ## Twentieth wave (launched 2026-12-08 10:35 PT; constructors time-boxed ~2 h, to 12:45 PT, because of the deadline)
 - bounded-onb-exponentials (P054-Q1 / N187; STILL OPEN; tractability low-medium): note-writer + constructor A (bc-e897c99e…) running.
@@ -396,7 +398,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N097, N098, N143, N145, N153), which are not targets. (Written before the deadline extension; the 12:45 PT time box stands, and promising
   results can get a constructor B.)
 
-## Twenty-first wave (launched 2026-12-08 11:08 PT, after the extension; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN, low-medium)
+## Twenty-first wave (launched 2026-12-08 11:00 PT, after the extension; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN, low-medium)
 - bilipschitz-factorization (P034-Q2 / N082): can the quasiconformal map in F = φ(U∘h) be bi-Lipschitz? Note-writer + constructor A (bc-9ca75784…).
 - spherical-harmonic-components (P067-Q14 / N089): limsup n^{-2} max N(g) for nodal components of spherical harmonics (known [1/4, 0.691−δ]).
   Note-writer + constructor A (bc-c2fcd874…).

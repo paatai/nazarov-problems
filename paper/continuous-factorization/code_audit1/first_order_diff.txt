@@ -1,0 +1,1 @@
+diff of rerun output (python3 3.12.3, numpy/scipy as installed) against code/first_order_out.txt: identical; runtime 2.6 s
