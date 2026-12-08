@@ -409,6 +409,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (9/8)^{1/4} constant and Lemmas 4.8(b), 4.9(iv) blind-only; Theorem C constructor + hostile only). Paper audit 1 (14:06 PT; AUDIT_paper_1.md,
   md5 38be2e03…): PASS WITH FIXES, 2 required fixes: R1 (Remark 6.1, l. 519: "asks whether" → "has a positive answer if"; converse needs
   inf λ > 0, unproved; (1.1) bounds the barrier by 1), R2 (§6 l. 530: gluing-scale numbers off in the 3rd digit; fix check_clusters.py part (6)).
+  Revision 1 (both audits' required fixes + cheap optional ones; REVISIONS.md): bc-1fc46e73… running; then confirmations by both paper auditors.
   Paper audit 2 (13:58 PT; AUDIT_paper_2.md, md5 479790dd…): PASS WITH FIXES, 1 required fix G1 (drop "smallest open case" at main.tex l. 46,
   119, 522: one cluster of n frequencies plus one frequency at distance ≍ n is smaller and also uncovered); optional S1–S5; Theorems A, B, C,
   Prop 4.10 ((9/8)^{1/4}) and the flagged one-proof items independently re-derived. Revision 1 launched (see below).
