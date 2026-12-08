@@ -80,3 +80,15 @@ Per protocol (level 1 inconclusive on K3, K4): blind reconstruction B2, level 2 
 separatrices, L3 trapping of δ(s′) and the endpoint table, L4 the five steps of the Lemma P proof, statements only): bc-9b4cc496… →
 `blind_reconstruction_B2.md`. Hostile audit B (bc-c8e63999…) still running.
 
+## Hostile audit B (bc-c8e63999…, `audit_hostile_B.md`), finished 2026-12-07 16:55 PT — recorded by the coordinator
+No fatal error; every [proved] claim VALID or VALID WITH FIXES (no fix changes a statement used later). VALID: Propositions 1, 2, 2′; Lemma 3.1; moduli ≅ H³,
+D_3h, Ch0; Lemma 4.1 and Key Lemma 4.2; the barrier lemma and Corollary 5.2; Lemmas 6.1–6.2; the Tube Lemma; Corollary 8.2; Theorem 8.3 (dumbbell excluded);
+Proposition 10.1; the §10 crossing criteria. VALID WITH FIXES: Theorem A (whether a degenerate maximum counts in M — the auditor supplies the three-line
+argument that M = 1 on Σ0); Theorem P3 (tie the splitting function to one labelled ascending separatrix; one sentence); §10 ("Statement B ⇔ Conjecture C" is
+an overclaim: proved are B ⇔ B′ ⇒ C, and C ⇔ B on Ω ∖ E). Statement B correctly [open]; no proof uses §11 numerics.
+Independent numerics (evidence only): 8000 configurations with two solvers (tolerance flags disappear in 50-digit arithmetic); on the wall Π_60, 17,678 grid
+points with five critical points all give theta (never map (5)); Statement B held in every case.
+Literature: h is Laguerre's centre of mass of the zeros; Proposition 1 follows from Bôcher (1904), Proposition 2 from Möbius covariance (known in substance);
+the 3-or-5 count is known (Kidambi 1999); Theorem A, Theorem 8.3, Theorem P3 and Proposition 10.1 new as far as we can tell.
+Status: hostile B passed; blind B level 2 (bc-9b4cc496…) running for K3 (Theorem 8.3) and K4 (Theorem P3).
+

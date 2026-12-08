@@ -1,6 +1,11 @@
 STATUS: blind reconstruction, LEVEL 1, complete (2026-12-08, started 00:10 UTC). Read: `targets/ROLES.md`, `blind_statements.md`,
 `NOTE.md` §§1–5 only, plus published literature for the novelty question in R6. Not read: NOTE §6, `constructor_A.md`, `code_A/`,
 `AUDIT.md`, `audit_hostile.md`. All proofs below are my own. Numerics (§9, `code_blind/`) are evidence only.
+**Disclosure (blindness).** At the very end of the session, after the whole document (§§0–10, all proofs, verdicts and numerics) had
+been written and proofread, a whole-file keyword search of `NOTE.md` for the label "Thm 2.3" also displayed five lines of the NOTE §6
+ledger: rows L6, L7, L9, L17, L19. I did not read §6 otherwise, and I changed no proof, verdict or constant afterwards. The only later
+edits are this paragraph and the one-line credit to [EN18, Lemma 2.2] after Lemma 7.2, which I checked against
+`data/src/P118/main.tex`. The coordinator should weigh this exposure when comparing.
 
 **Result.** All six claims reconstructed: R1–R5 VALID, R6 VALID and KNOWN (classical). No claim is false as written. The precisions
 I would add are in §10. Two of them strengthen the claims. First, R2 and R3 hold for every 0 < s < m ≤ d−1, not only for s ≥ 1.
@@ -421,6 +426,7 @@ Hence |R^sμ(x)| ≤ A + C₁θ. The coefficient of A is exactly 1. For x ∈ su
 K through |w| = ε is O(ε^{d−1−s}) → 0. So R^sμ = (−K)∗ρ is C¹, with
 div R^sμ(x) = −(d−s−1)∫|x−y|^{−s−1}dμ(y), because div K(w) = (d−s−1)|w|^{−s−1}. By the divergence theorem,
 (d−s−1)(2r)^{−s−1}ω_dr^dμ(B) ≤ |∫_{∂B}R^sμ·n dσ| ≤ dω_dr^{d−1}sup|R^sμ|. ∎
+(This is the easy half, with an explicit constant, of the two-sided flux estimate [EN18, Lemma 2.2].)
 
 **Theorem 7.3 (equivalence; 0 < s < d−1).** MP(d,s) holds if and only if there is C′ < ∞ with θ_μ ≤ C′ sup_{supp μ}|R^sμ| for all
 μ ∈ 𝒜_d. Quantitatively:
