@@ -516,7 +516,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (13:43 PT): sharp order |E|^c(log 1/|E|)^{−2(1−c)}.** Paper drafted (14:43 PT; standalone, paper/sublevel-logarithmic-potentials; 12 pp.; md5
   1707fb6e… / bfc007c3…; flagged: Lemma 2.4 (writer's replacement for the capacity bound), the Thm 1.1(b) constant, Remarks 6.1–6.2 sketches,
   Ransford theorem numbers); problems.yaml gets an optional `paper` field (N146 → sublevel-logarithmic-potentials; build_index/report/combined honour
-  it); paper audits 1 and 2 launched.
+  it); commit 44485466; paper audits 1 (bc-c7bbeec0…) and 2 (bc-0e7d7fb4…) running.
 - gradient-curve-tail / N064: Lemma RS (robust spiral) ⇒ Λ(R) ≤ CR^{3/2}(log R)^{1/4}; constructor B done (12:48 PT; unaudited; commit 290a911,
   md5 4a2c83a4…): A's Lemma RS is FALSE as stated (cut-off end gives a fixed tangential error while v → 0); corrected Theorem RS′ proved (s_a = 2g,
   no taper, η = L^{−2}, L ≥ 10¹²); Cor 5.3′: Λ(R) ≤ 26R^{3/2}(log R)^{1/4} for R ≥ 5·10¹¹ (chain uses A's Lemma 5.1 + Prop 5.2, hostile-audited
