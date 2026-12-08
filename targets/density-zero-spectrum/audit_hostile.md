@@ -1,4 +1,4 @@
-STATUS (2026-12-08 07:05 UTC, hostile auditor): COMPLETE (second version). No fatal error in any proof. Errors with consequences are all in novelty and frontier statements:
+STATUS (2026-12-08 06:55 UTC, hostile auditor): COMPLETE (second version; first version 06:42). No fatal error in any proof. Errors with consequences are all in novelty and frontier statements:
 (1) Theorem L and Cor L$_d$ are not new. Both follow in a few lines from the constructor's own Cor A.3 (periodic gaps, via a nested-interval lemma; §2.2). Theorem L is also a special case of Nazarov 1993 §3.5 (§2.1).
 (2) The "[open]" labels are false: Remark L.1's example $k_j=64^j$ is excluded by Cor A.3 itself.
 (3) Remark B.3's heuristic is false for fast-growing skeletons, the "consequently" clause of Cor L.2 is vacuous, and §9 M1 as stated contains trivially settled cases.
@@ -390,7 +390,7 @@ None of these supports any claim beyond the specific finite computations.
 | Claim | Status | Notes |
 |---|---|---|
 | Lemma 1.1 | known | Fekete's lemma |
-| Lemmas 2.1–2.2, Prop A, Cor A.3 | known method | Benedicks' periodization (J. Math. Anal. Appl. 106 (1985)) in dual form, plus Privalov; the statements (A1)–(A2) are routine |
+| Lemmas 2.1–2.2, Prop A, Cor A.3 | known method | Benedicks' periodization (J. Math. Anal. Appl. 106 (1985)) in dual form, plus Privalov; the statements (A1)–(A2) are routine. The nested-interval lemma of §2.2 is a standard argument for lacunary sequences |
 | Prop D | new but trivial | an observation on Amit–Olevskii's own set (arXiv:1711.04131), who state only centred density zero; already recorded in NOTE K4 |
 | Lemma S | known method | standard counting for dissociate (Riesz) skeletons |
 | Prop C | folklore | Riesz product singularity (Zygmund; Peyrière, Ann. Inst. Fourier 25 (1975)) times a band-limited bump |
