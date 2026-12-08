@@ -11,13 +11,14 @@ match `STATUS.md` and did not change during the audit. Verified scope: `targets/
 
 ## 1. Required fixes
 
-In table cells, `\|` stands for a literal `|`.
+In the prose of table cells, `\|` stands for a literal `|`. No replacement text contains a `|`, so all of them can be
+copied verbatim into LaTeX.
 
 ### 1.1 Mathematical
 
 | # | Location | Problem | Exact replacement text |
 |---|---|---|---|
-| M1 | `main.tex` l. 680 (Remark 8.1), the sentence beginning "So for this $h$ the written proof certifies"; `STATUS.md` l. 19 and l. 114 | The value 5.6·10⁻²⁵ is the last point of the script's grid λ = 10^(−k/8) below the threshold, not the threshold itself. The formulas of §5 give max(η_I, η_II) ≤ 0.03 exactly for λ ≤ 7.03·10⁻²⁵: η_I(5.6·10⁻²⁵) = 0.0277, η_I(7.0·10⁻²⁵) = 0.0300 and η_I(7.5·10⁻²⁵) = 0.0307, with η_II ≤ 3.3·10⁻⁴ there. So the claim that the proof certifies 3% "only for \|λ\| ≤ 5.6·10⁻²⁵" is false, because it also certifies 3% on (5.6·10⁻²⁵, 7·10⁻²⁵]. No theorem is affected. | `main.tex`: `So for this $h$ the written proof certifies a relative error of at most $3\%$ in Theorem~\ref{thm:main} only for $\|\lambda\|\le7\cdot10^{-25}$ (and all $r\ge38$).` In `STATUS.md` l. 19: `written proof certifies 3% accuracy in Theorem 1 only for \|λ\| ≤ 7·10⁻²⁵.` In l. 114: `and 3% accuracy for \|λ\| ≤ 7·10⁻²⁵ and all r ≥ 38.` |
+| M1 | `main.tex` l. 680 (Remark 8.1), the sentence beginning "So for this $h$ the written proof certifies"; `STATUS.md` l. 19 and l. 114 | The value 5.6·10⁻²⁵ is the last point of the script's grid λ = 10^(−k/8) below the threshold, not the threshold itself. The formulas of §5 give max(η_I, η_II) ≤ 0.03 exactly for λ ≤ 7.03·10⁻²⁵: η_I(5.6·10⁻²⁵) = 0.0277, η_I(7.0·10⁻²⁵) = 0.0300 and η_I(7.5·10⁻²⁵) = 0.0307, with η_II ≤ 3.3·10⁻⁴ there. So the claim that the proof certifies 3% "only for \|λ\| ≤ 5.6·10⁻²⁵" is false, because it also certifies 3% on (5.6·10⁻²⁵, 7·10⁻²⁵]. No theorem is affected. | In `main.tex` l. 680, replace `5.6\cdot10^{-25}` by `7\cdot10^{-25}`. This is the only change in that sentence. In `STATUS.md` l. 19 and l. 114, replace `5.6·10⁻²⁵` by `7·10⁻²⁵`. |
 
 ### 1.2 Scope
 
@@ -34,7 +35,7 @@ None. The scope matches `AUDIT.md` (§3.4).
 
 | # | Location | Problem | Exact replacement text |
 |---|---|---|---|
-| P1 | `main.tex` l. 56 (abstract, last sentence) and l. 122 (§1.2, after the display) | Both sentences call all the constants "very large", but λ₀ is small (5.6·10⁻⁵ for the test function of Remark 8.1) and r₁ is moderate (38 there). What is large is C ≈ 3.9·10⁶, so the bound is informative only for astronomically small \|λ\|. Remark 8.1 states this correctly. The scope check asks for an accurate statement of how bad the constants are. | Abstract: `All constants are effective, but the error bound is informative only for astronomically small $\|\lambda\|$.` In l. 122: `The constants $\lambda_0$, $r_1$ and $C$ are explicit (Section~\ref{sec:proof1}); $C$ is very large and $\lambda_0$ is small (Remark~\ref{rem:constants}).` |
+| P1 | `main.tex` l. 56 (abstract, last sentence) and l. 122 (§1.2, after the display) | Both sentences call all the constants "very large", but λ₀ is small (5.6·10⁻⁵ for the test function of Remark 8.1) and r₁ is moderate (38 there). What is large is C ≈ 3.9·10⁶, so the bound is informative only for astronomically small \|λ\|. Remark 8.1 states this correctly. The scope check asks for an accurate statement of how bad the constants are. | Abstract: `All constants are effective, but the error bound is informative only for $\lambda$ astronomically close to $0$.` In l. 122: `The constants $\lambda_0$, $r_1$ and $C$ are explicit (Section~\ref{sec:proof1}); $C$ is very large and $\lambda_0$ is small (Remark~\ref{rem:constants}).` |
 
 ## 2. Optional remarks (not required)
 
@@ -71,8 +72,9 @@ None. The scope matches `AUDIT.md` (§3.4).
   citations, and no overfull or underfull boxes; the PDF has 15 pages.
 - The PDF Author is "Curated by Paata Ivanisvili", and Creator and Producer are empty. The author line is exactly "Curated by
   Paata Ivanisvili", with no affiliation, address or e-mail.
-- The acknowledgment is exactly the required sentence. No company, AI-lab or product name occurs anywhere in `main.tex`,
-  `STATUS.md`, `code/` or the PDF text, except in that required acknowledgment.
+- The acknowledgment is exactly the required sentence. No technology-company, AI-lab or product name occurs anywhere in
+  `main.tex`, `STATUS.md`, `code/` or the PDF text, except in that required acknowledgment. Publisher names in bibliography
+  entries are standard and are not affected by the rule.
 - The citation of the companion paper uses the required form "Curated by Paata Ivanisvili, *Large and huge deviations ...*,
   preprint (2026)".
 
@@ -118,8 +120,8 @@ Numbering is as in the compiled paper. Constants were re-derived by hand, and th
   - The counting bounds hold: N_ℓ(A_C) ≤ n_B·4L(4ℓ)/ℓ² = 16C₁r²/(Lℓ).
   - η₁ through η₆ were each re-derived from Lemmas 3.3–3.5, 4.1 and 4.2 with the stated substitutions (1/L = λ^{1/2},
     q ≤ 2λ^{−1/8}, ε_ℓ ≤ 4.05λ³, p ≤ 2).
-  - Lemma 3.3(a) needs |θ|ℓ²M ≤ ½ for E2/E4 and (b) needs |θ|ℓ²M ≤ 1, and the uses with θ = ±1/(Lℓ) and θ = 2qλ satisfy
-    these by (V1) and (V2).
+  - Lemma 3.3(a) needs |θ|ℓ²M ≤ ½ and (b) needs |θ|ℓ²M ≤ 1. Its uses with θ = 2qλ and θ = −2λ/δ in (E1) satisfy these
+    by (V1), and its uses with θ = ±1/(Lℓ) in (E3) satisfy them by (V2).
   - The Taylor step needs |μ| ≤ 2λ ≤ a/4, which is (V3).
   - The bound c₄ = 2exp((ζ(2)G² + 1)/2) follows by Cauchy–Schwarz from the two bounds ζ(2)G² + ½ and ½ given by (V4).
   - In the assembly, p − 1 = δ and 1 − 1/p ≤ δ, and the division uses V_r ≥ s_h²r²/2.
@@ -189,8 +191,9 @@ Numbering is as in the compiled paper. Constants were re-derived by hand, and th
   - Talagrand's book itself traces the interpolation method to Slepian (1962) and attributes the proof of its Proposition
     1.3.3 to Kahane [Ka86], so the credit is fair.
   - An arXiv search ("moderate deviations" with "entire function", "linear statistics" with "Gaussian entire",
-    "splittable") found no competing result. arXiv:1606.03988 needs volume-order variance, which smooth linear statistics
-    do not have. arXiv:2406.20003 concerns deviations of zero counts of spectrograms.
+    "splittable") found no competing result. arXiv:1606.03988 proves central limit theorems for geometric statistics, and
+    arXiv:2406.20003 treats deviations of zero counts of spectrograms; neither addresses moderate deviations of smooth
+    linear statistics.
 
 ### 3.5 References (pass after C1, C2)
 

@@ -266,3 +266,64 @@ Optional (not required):
   $0<s<m$, and signed $f$ in Theorem A's upper bound) are what the paper states.
 - **New in this audit.** M1, M2, S1, S2, C1, C2, P1 and P2 are not in the earlier audits. Most concern text written after
   them: the abstract, the quotations and the statement of Theorem D. None changes a mathematical conclusion.
+
+## Re-review of revision 1
+
+**Verdict: PASS.** All eight required fixes are correctly applied, the other changes introduce no error, and no further fix is
+required.
+
+- **Version.** Revised `main.tex` md5 807c0c3001c0b8861150e3a6298f39e8, `main.pdf` md5 50c9254de1c53559aa8ea8d6282094e8
+  (16 pp.).
+- **Method.**
+  - I compared the revised source word by word with the audited source (my /tmp copy, md5 2e8b4739…).
+  - I read `REVISIONS.md`. `AUDIT_paper_1.md` was still not opened.
+
+### Required fixes of this audit
+
+| Fix | Applied | Check |
+|---|---|---|
+| M1, §8.2 converse | Yes | The paragraph now states the converse "under two further inputs". The first input is the compactness step in the form that the proof of [EN18, Thm 2.3] gives for $0<s<1$: every weak limit of $\nu_n=r_n^{-1}\mu_n(x_n+r_n\,\cdot)$ at balls with $\mu_n(B(x_n,r_n))\ge\frac12r_n$ is 1-reflectionless, and the text says explicitly that this is stronger than $(\mathrm C_1)$ as stated. The second input is flatness. The text then gives $\frac14\le\lambda\le\frac12$, $L\cap\overline{B(0,1)}\ne\emptyset$ and the translation, and ends with "This is a sketch, not a proof, and we have verified neither input." The sketch is correct. The attribution is faithful: EN18's properties (a)–(c) hold for any weak limit. |
+| M2, proof of Thm 3.8 | Yes | "$(a,b)\ne0$ because $e\cdot R^s\mu(x)=\vert R^s\mu(x)\vert>0$" is added. The new restriction to points with $R^s\mu(x)\ne0$ loses nothing: at the other points the value is $0<\rho_m(s)A$. The strictness argument is complete. |
+| S1, abstract (1) | Yes, verbatim | "on an $m$-plane in $\R^d$, where $2\le m<d$, and $m-1\le s<m$" |
+| S2, abstract, last sentence | Yes | It is now conditional on the compactness step for $s\ge1$ and, for $s=1$, on flatness in $\R^3$. |
+| C1, EN18 quotation | Yes | The display tag is "(1.1)", as printed, followed directly by "We refer to this inequality as (f2)." |
+| C2, Tol26 quotation | Yes | The quotation now uses `\cite{NToV14}`, with a note that it replaces "[90]". Checked: item [90] of the compiled bibliography of Tol26 is the Acta Math. 213 (2014) paper. |
+| P1, Theorem D, last sentence | Yes, verbatim | It is consistent with the last sentence of the proof. |
+| P2, remark after Theorem D | Yes | "Steps 1 and 2 do not use the sign of $f$; Steps 3 and 4 use $f\ge0$." |
+
+### Other changes
+
+- **§1.4.** The new sentence ("Either would give $\MP(3,s)$ only together with a compactness step that we have not verified for
+  $s\ge1$, and for $s=1$ also with the flatness …") agrees with §8.1, where $(\mathrm C_s)$ is conditional for $s\ge1$, and
+  with §8.2. It introduces no error.
+- **[Jay17].** "Real Analysis, Harmonic Analysis, and Applications" now matches the Crossref container title.
+- **Appendix decimals.** I checked every changed value against an independent computation or the raw output:
+  - A.2: all 18 entries were recomputed independently at 30 digits (`code_audit2/audit2_rev1_A2.py`, output `.txt`), and
+    each is the four-decimal truncation of its value. The paper's `code/check_constants.py`, re-run in /tmp, reproduces the
+    regenerated `code/check_constants.txt` byte for byte.
+  - A.3: the six values are the hostile audit's printed six-decimal ratios, so the new label "(rounded to six decimals)" is
+    accurate.
+  - A.4: all eight values are truncations of the raw LP maxima in `targets/riesz-max-principle/code_A/scan_*.txt`. The discs
+    give 1.546913…, 1.845363…, 2.303541… and 2.984472…; the 60° cap gives 1.813709…, 1.835779…, 1.841715… and 1.843810….
+  - A.5: the blind reconstruction's table gives 1.035940…, 1.113294… and 1.383248…, which truncate to 1.035, 1.113 and 1.383.
+  - A.6: my earlier value 1.05086 truncates to 1.050.
+- **Nothing else changed.** The word diff shows no other edit. Every theorem statement is unchanged except the required last
+  sentence of Theorem D. Every constant is unchanged: $\rho_m(s)$, Table 1, 1.8620, 19.2, $C_1$, $c_2$ and 8300.
+
+### Build, md5 values and hygiene
+
+- **Build.** Three `pdflatex` passes on a /tmp copy of the revised `main.tex` gave:
+  - no warnings;
+  - no undefined or multiply defined references;
+  - no overfull or underfull boxes;
+  - 16 pages.
+- **Shipped PDF.** The text of the shipped `main.pdf` is identical to that of the rebuilt PDF.
+- **md5 values.** Those in `STATUS.md` (807c0c3001c0b8861150e3a6298f39e8 and 50c9254de1c53559aa8ea8d6282094e8) match the files.
+- **Hygiene.** The author line and the PDF metadata are unchanged (Author "Curated by Paata Ivanisvili", empty Creator and
+  Producer). The acknowledgment is unchanged, and no other company or lab name appears.
+
+### Optional note (not required)
+
+The header of section 4 of the script's output says "rounded down, 7 decimals in brackets". The bracketed values are rounded
+to nearest, e.g. 1.4909540 for 1.49095396…. Writing "7 decimals (rounded) in brackets" would remove the ambiguity. This
+affects only the code output, not the paper.

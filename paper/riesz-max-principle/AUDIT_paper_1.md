@@ -272,9 +272,9 @@ changes introduce no error, and no fix remains.
 **What was re-reviewed.**
 - Revision 1 has `main.tex` md5 807c0c3001c0b8861150e3a6298f39e8 and `main.pdf` md5 50c9254de1c53559aa8ea8d6282094e8.
   These match `STATUS.md` and `REVISIONS.md`.
-- I diffed it word by word against my own copy of the audited source (md5 2e8b4739a99a7aaa50421ce0750112ed). Exactly 16
-  places changed: l. 43, 61, 64, 71, 126, 142, 325, 518, 656, 687–689, 697, 699, 701, 703, 705 and 725. Each is listed in
-  `REVISIONS.md`, and nothing else changed.
+- I diffed it line by line against my own copy of the audited source (md5 2e8b4739a99a7aaa50421ce0750112ed) and read every
+  changed line in full. Exactly 16 places changed, with no lines added or removed: l. 43, 61, 64, 71, 126, 142, 325, 518,
+  656, 687–689, 697, 699, 701, 703, 705 and 725. Each is listed in `REVISIONS.md`, and nothing else changed.
 - As before, I did not read `AUDIT_paper_2.md`, did not edit the paper and ran no git write command.
 
 **My required fixes.**
@@ -316,4 +316,7 @@ changes introduce no error, and no fix remains.
 - The md5 values in `STATUS.md` match the files. `STATUS.md` also updates the "§8.2, converse" row and BEYOND item 11, as fix
   M1 asked.
 
-**Optional suggestions.** O1, O2, O4, O5, O6 and O8 were not applied; they remain optional and none is required.
+**Optional suggestions.**
+- O3 is resolved by the new (a,b) ≠ 0 sentence in the proof of Theorem 3.8.
+- O7 is done: the md5 values and `code/check_constants.txt` are updated.
+- O1, O2, O4, O5, O6 and O8 were not applied. They remain optional, and none is required.
