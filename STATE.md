@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 11:07 PT (= 19:07 UTC; hour ~63 of 135).
+Last updated: 2026-12-08 11:12 PT (= 19:12 UTC; hour ~63 of 135).
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -27,11 +27,11 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces). Sheets of N055, N060, N123, N186, N210 synced at 10:22 PT (Dec 8); N060, N186, N210 marked paper final at 10:26 PT.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 76
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 77
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), density-zero-spectrum (15), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), factory-moments (18), five-conditions (15), flotation-continuum (12), flotation-homothety (13), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2), intersection-twisted (17),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10), phi-symmetric-measures (19),
-nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), packing-cantor-sums (15), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2), rademacher-exponent (16), random-sparse-zygmund (18), reflectionless-growth (25, version 2), reflectionless-products (20), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20), semi-one-sided (21, version 2),
+nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), packing-cantor-sums (15), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2), rademacher-exponent (16), random-sparse-zygmund (18), reflectionless-growth (25, version 2), reflectionless-products (20), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20), semi-one-sided (21, version 2),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 
 ## Papers in progress
@@ -379,7 +379,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   BMR20 Cor. 2.18); paper audit 1 (10:54 PT): PASS WITH FIXES (all results correct, no gap, incl. conditional Theorem 1.5; 4 fixes: the
   RV19 quote (= audit 2's fix), §8(2) BMR20 bound (same sentence as audit 2's fix 4), 'conditional on Lemma U' in §1.6 and the §7.2 heading,
   Kolmogorov–Chentsov in place of NS16 App. A.9 in Lemma 2.1); revision 1 done (11:02 PT; 15 pp.; md5 9ede8b96… / d4c7d2e1…; commit 0a3e59a;
-  audited draft = commit 66f34a7; optional O1, O3, O4, O6, O7 (adapted) and audit 2's optional 4 applied); confirmations by both auditors running.
+  audited draft = commit 66f34a7; optional O1, O3, O4, O6, O7 (adapted) and audit 2's optional 4 applied); both confirmations PASS → **paper FINAL**
+  (11:11 PT; 15 pp.). Sheet sync for N095 and N215 (bc-392f5c10…; sheets only, no README rebuild) running. README row still says "in preparation"
+  until the next README rebuild (after the public README format is ported into build_index.py).
 - continuous-factorization (P131-Q2 / N215): constructor A done (09:38 PT; unaudited): factorization for white-in-time mollified noise, d ≥ 3, open L²
   region, every σ < 1 with polynomial rate; sharp (ballistic rays); time-correlated fields open. Blind (09:59 PT): M1–M3 VALID (M2 even with exponent
   (d−2)/d; M3 needs β > 0). Hostile (10:03 PT): valid (β ≠ 0 fix); scope faithful; INCREMENTAL — σ < 3/4 known (Cosco–

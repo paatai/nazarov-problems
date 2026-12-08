@@ -426,3 +426,106 @@ corrections:
 2. §1.4, line 155: the RV19 quotation is about Kostlan polynomials.
 3. §1.5, line 162: optimality is proved only for the Bargmann–Fock field.
 4. §8(2), line 546: "even the lower tail is open" needs "at this rate" and credit to BMR20.
+
+---
+
+## Re-review of revision 1
+
+- Revision: commit 0a3e59a. md5 checked 2026-12-08 19:02–19:08 UTC: `main.tex` 9ede8b96cc6fcb7e975ad9abe65bcd42, `main.pdf`
+  d4c7d2e15d676fcd7b5b940cf0d77aaa, 15 pp. The working tree equals 0a3e59a. Compared with the audited draft (66f34a7,
+  `main.tex` 2386e815…).
+- I read `REVISIONS.md`, as permitted. `AUDIT_paper_1.md` was still not read.
+- **Verdict: PASS.** There are no remaining required fixes.
+
+### 1. Only the listed passages changed
+- `git diff 66f34a7 0a3e59a -- …/main.tex` changes exactly 13 lines: 48, 70, 155, 162, 165, 184, 279, 326, 472, 540, 546,
+  563 and 605. That is 13 insertions and 13 deletions; the line count is still 618.
+- A word-level diff of those lines shows only the edits of `REVISIONS.md` items 1–15.
+- Stronger check: I applied the 16 old→new replacements of items 1–15 (item 15 has two) to the 66f34a7 file. Each old string
+  occurs exactly once, and the result is **byte-identical** to the revision. So nothing else changed. No statement
+  environment, displayed formula, proof step or constant was touched; all edits are prose or citations.
+
+### 2. My required fixes
+- Fix 1 (abstract, line 48) and fix 3 (§1.5, line 162) are applied with my texts verbatim.
+- Fix 2 (§1.4, line 155) is applied with the identical text, once.
+
+### 3. §8(2): the other auditor's text instead of my fix 4
+The new text says the lower tail at the natural rate is open, and that BMR20 prove the lower-tail bound
+\(c_1e^{-c_2n^{m/(m+2)}}\) for Kostlan's ensemble "for super-additive topological counts, among them the number of nodal
+components".
+
+This is **correct.** It matches BMR20 (arXiv:1811.08169), Corollary 2.18, "Lower concentration for topological counts of the
+Kostlan ensemble": the bound is \(c_1e^{-c_2n^{d/(d+2)}}\) on \(\mathbb S^d\), with \(d=m\). The sentence after the corollary says it
+applies to the number of components of \(\{f_n=0\}\) on the sphere.
+
+It is **at least as accurate as my fix 4**:
+- It makes the same correction (open only at the natural rate, with credit to BMR20).
+- It also states which counts the bound covers.
+- It avoids the corollary-number question.
+
+The corollary assumes, in addition, a law of large numbers. It is implicit in "lower-tail bound" (the tail below the limit
+\(c_N\)), and the nodal component count satisfies it (NS16), so the sentence is correct as written. A non-blocking option, for
+symmetry with item 9, is to add "that satisfy a law of large numbers" after "super-additive topological counts".
+
+### 4. Optional suggestions applied (items 8–15, including the adapted item 15)
+I checked each against the sources. None introduces an error, and none changes a statement, proof or constant.
+
+**Item 8 (RV19 Theorem 1.4 hypotheses, line 155).**
+- "normalized non-degenerate", "\(\kappa\in C^8\)", "the spectral conditions of [NS16]" and \(|\kappa(x)|\le Ce^{-c|x|^2}\) are all hypotheses of RV19 Theorem 1.4 (arXiv TeX).
+- The derivative-decay part of RV19's differentiability condition (\(\partial^\beta\kappa\to0\), \(|\beta|\le2\)) is not spelled out, but it follows from the listed hypotheses:
+  - Gaussian decay gives \(\kappa\in L^1\), so the spectral measure has an \(L^1\) density.
+  - \(\kappa\in C^8\) gives a finite 8th spectral moment.
+  - Then \(\partial^\beta\kappa\) is the Fourier transform of an \(L^1\) function and tends to 0 (Riemann–Lebesgue).
+- Nothing is missing in substance.
+- Bookkeeping only (not in the paper): RV19 numbers its environments with one counter per section. The differentiability condition is therefore Condition 1.10 and the NS16 spectral condition is Condition 1.11. `REVISIONS.md` item 8 and STATUS.md ("Items for the confirmation of revision 1", item 3) swap these two numbers.
+
+**Item 9 (BMR20 Corollary 1.6).** It assumes a law of large numbers with \(c_N>0\). Correct.
+
+**Item 10 (McAuley).** His superpolynomial corollary assumes CovDecay-Pol(\(\beta\)) for every \(\beta>d\): \(K\) and its first derivatives
+are \(O(|x|^{-\beta})\). "Covariances decaying faster than every power" is a fair summary.
+
+**Item 11 (line 70, the Rozenshein note).**
+- NS16's [YR] is Rozenshein's Master Thesis, Tel Aviv University, May 2015, with the same title (`data/src/P100/main.tex` lines 3997–3999). Source line 872, inside the quoted passage, cites [YR]; the paper's quote has `\cite{Roz17}`.
+- Roz17 (arXiv:1604.00638) says it is based on that thesis.
+- The note sits after the quotation, so the quote itself is unchanged.
+- Correct.
+
+**Item 12 (Sch14 §4.2).** §4.2 of the 2nd edition is "Steiner formula and support measures". Correct (= my optional suggestion 3).
+
+**Item 13 (line 326).**
+- The proof of Corollary 3.2(d) works verbatim with \(\Omega'\) replaced by the measurable event \(\{\mathrm{Crit}_\mu(F_r;Q)=\varnothing\}\), on which \(|F_r|+|\nabla F_r|>0\) on the closed square. So \(\mathbf 1_E\cdot N(F_r;\cdot)\) is measurable.
+- This covers \(Y\) (§5) and \(\tilde X_j\) (§7.2).
+- Correct. "The event below" refers forward, within the same sentence, to "an event on which …"; slightly unusual, but clear.
+
+**Item 14 (§7.3, last sentence).** My optional suggestion 4, verbatim. Correct.
+
+**Item 15 (adapted: bibliography notes for BMR20 and RV19).** In the revised text RV19 is cited with a number only as Theorem
+1.4, and BMR20 only as Corollary 1.6. Both are the arXiv numbers. So "Theorems are cited …" for RV19 and "Corollaries are
+cited …" for BMR20 are accurate and complete.
+
+**Declined suggestions.** The declined optional suggestions 1, 2 and 5 of mine were optional, and the reasons given are sound.
+For 5, §2.2 does define \(\mathcal F(V)\) as completed σ-algebras.
+
+### 5. The other auditor's remaining changes
+- "(conditional on Lemma~U)" is added in §1.6 (line 165) and in the §7.2 heading (line 472). Correct; it renders as "7.2. Proof of Theorem 1.5 (conditional on Lemma U).", and the log has no PDF-string warnings.
+- The proof of Lemma 2.1 (line 184) now uses the Kolmogorov–Chentsov continuity theorem. Correct: \(\mathbb E|Z_\alpha(x)-Z_\alpha(y)|^4\le C|x-y|^{2+2}\) on \(\mathbb R^2\), so the criterion applies with excess exponent 2 > 0 and gives (locally Hölder) continuous modifications.
+
+### 6. Build, PDF identity, metadata, names
+- **Build:** `main.tex` alone copied to `/tmp/audit2_rr1`; pdflatex run 4 times.
+  - The final log is clean: no warnings, no overfull or underfull boxes, no undefined references and no rerun request. The only pattern hits are informational package lines; `rerunfilecheck` reports `main.out` unchanged.
+  - 15 pages, the same as the draft.
+  - After masking `/CreationDate`, `/ModDate` and `/ID`, the rebuilt PDF is **byte-identical** to the committed `main.pdf`.
+- **Metadata:** unchanged. Title as before, Author "Curated by Paata Ivanisvili", Creator and Producer empty.
+- **Names:** the author line (lines 7, 43) and the acknowledgment line (line 552) are unchanged. A name scan of `main.tex`, the PDF text, STATUS.md and `REVISIONS.md` finds such names only in the acknowledgment line (in `main.tex` and the PDF); STATUS.md and `REVISIONS.md` contain none.
+
+### 7. STATUS.md
+- The md5 values for revision 1 (9ede8b96…, d4c7d2e1…; 15 pages) and for the audited draft (2386e815…, 691c5282…) match the files.
+- The md5 it records for this report before the re-review (8796bcdb…) matches the committed version.
+- Its "Result" line now states optimality only for the Bargmann–Fock field, consistent with fix 3.
+- Its summary of this audit is accurate.
+
+### Re-review verdict
+**PASS.** All required fixes of the audit are correctly applied: 1–3 verbatim, and 4 via the other auditor's equivalent,
+correct text. The applied optional changes and the other auditor's changes are correct and change no statement, proof or
+constant. The build is clean and reproduces the committed PDF, and the md5 values in STATUS.md match. No remaining required
+fix.

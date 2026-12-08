@@ -654,3 +654,4 @@
 - 2026-12-08 11:00 PT — twenty-first wave launched (~3 h): bilipschitz-factorization (N082), spherical-harmonic-components (N089), barker-larman-planar (N116), bm-energy-real-variable (N151); all STILL OPEN.
 - 2026-12-08 11:02 PT — nodal-concentration-bf (N095): revision 1 applied (15 pp.); confirmations by both paper auditors launched.
 - 2026-12-08 11:03 PT — continuous-factorization paper audit 1: PASS WITH FIXES (5 wording/credit fixes, none affecting a theorem). Revision 1 launched.
+- 2026-12-08 11:11 PT — nodal-concentration-bf (N095): both confirmations of revision 1 PASS → paper FINAL (15 pp.). 77 final papers. Sheet sync for N095 and N215 launched.

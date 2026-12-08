@@ -29,7 +29,11 @@
   691c5282280bad2b0f6436494ba4b394; 15 pages.
 - Revision 1: every change, with location, old and new text, and the declined suggestions with reasons, is listed in
   `REVISIONS.md`. A word diff against commit 66f34a7 shows no other change.
-- Status: **awaiting confirmation of revision 1 by both paper auditors.**
+- Status: **FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on `main.tex` md5 9ede8b96…, `main.pdf`
+  md5 d4c7d2e1…, 15 pp.). Credit as recorded in `targets/nodal-concentration-bf/AUDIT.md`: Theorem 1.1 (lower tail at speed R²) new as far
+  as we can tell, by the mechanism of Basu–Dembo–Feldheim–Zeitouni transferred to the plane; Proposition 1.2 (optimality of the speed for
+  Bargmann–Fock) and Proposition 1.3 verified; Theorem 1.5 conditional on Lemma U (Problem 1.4, open); N095 PARTIAL. Marked final
+  2026-12-08 11:11 PT. (History: revision 1 was awaiting confirmation by both paper auditors; both re-reviews returned PASS.)
 
 ## Contents (15 pages)
 1. Introduction: the question (NS16 Theorem 1 quoted; verbatim quote of §1.6.3, with a note on how its references are
@@ -142,5 +146,11 @@ every statement and proof below and found no mathematical error or gap; revision
   (R1 = fix 2 applied once; for §8(2) audit 1's R2 text); optional suggestions applied: audit 1 O1, O3 (= audit 2's
   optional 3), O4, O6, O7 (adapted per entry), audit 2's optional 4; declined: audit 1 O2, O5, R4's alternative text, audit 2's
   optional 1, 2, 5. Wording and citations only. Rebuilt in a scratch directory: 15 pp., clean log. Word diff against
-  66f34a7: 13 lines changed, nothing else. New md5: `main.tex` 9ede8b96…, `main.pdf` d4c7d2e1…. Awaiting confirmation of
-  revision 1 by both paper auditors.
+  66f34a7: 13 lines changed, nothing else. New md5: `main.tex` 9ede8b96…, `main.pdf` d4c7d2e1…. (Then awaiting confirmation of
+  revision 1 by both paper auditors.)
+- 2026-12-08 11:09 PT: re-review of revision 1 by paper audit 2 (appendix of `AUDIT_paper_2.md`, file md5 now 9ebd1acd…): **PASS**. All
+  four required fixes applied correctly (fix 4 through audit 1's R2 text); the other changes correct; clean build reproducing the committed
+  PDF; md5 values match; no remaining required fix.
+- 2026-12-08 11:10 PT: re-review of revision 1 by paper audit 1 (appendix of `AUDIT_paper_1.md`, file md5 now 0ec21f51…): **PASS**. All
+  fixes of both audits correct; the applied optional texts accurate; nothing else changed; the build reproduces the committed PDF; md5
+  values match; no remaining required fix. **FINAL.**

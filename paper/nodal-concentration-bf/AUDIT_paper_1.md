@@ -451,3 +451,134 @@ Pinpoint citations:
   - 15 pages, letter size, PDF 1.5.
 - All fonts are embedded Type 1 subsets.
 - No findings.
+
+## Re-review of revision 1
+
+### Verdict: PASS
+
+No required fix remains.
+- The required fixes of both audits are applied correctly.
+- The applied optional suggestions are accurate.
+- Nothing else in `main.tex` changed.
+- The build is clean and reproduces the committed PDF.
+- The md5 values in `STATUS.md` are correct.
+
+- Revision checked: commit 0a3e59a, `main.tex` md5 9ede8b96cc6fcb7e975ad9abe65bcd42, `main.pdf` md5
+  d4c7d2e15d676fcd7b5b940cf0d77aaa, 15 pages. The working-tree files equal the 0a3e59a blobs.
+- Baseline: the audited draft in commit 66f34a7 (`main.tex` 2386e815ca4bb25d8eefd7e793c85f60).
+- `REVISIONS.md` was read; `AUDIT_paper_2.md` was not. No paper file was modified. Scratch files and the build are in /tmp.
+- Status: COMPLETE (19:10 UTC).
+
+### R.1 Only the passages listed in `REVISIONS.md` changed
+
+- `git diff 66f34a7 -- main.tex`: 13 lines replaced, none added or removed (618 lines in both versions).
+  - The changed lines are 48, 70, 155, 162, 165, 184, 279, 326, 472, 540, 546, 563 and 605, as listed.
+- Word diff (`--word-diff=porcelain --word-diff-regex='[^[:space:]]+'`): 13 removed and 23 inserted word runs, each inside
+  one of items 1–15.
+- Stronger check:
+  - each "Old" text of items 1–15 occurs exactly once in the 66f34a7 `main.tex`;
+  - applying the 15 replacements to that file gives a file byte-identical to the revision.
+  - Hence nothing outside the listed passages changed.
+
+### R.2 My required fixes R1–R4
+
+| Fix | Line | Result |
+|---|---|---|
+| R1: quote attributed to the Kostlan polynomials | 155 | my text, verbatim |
+| R2: §8(2), lower tail open only at the natural rate | 546 | my text, verbatim, used instead of audit 2's fix 4 |
+| R3(a): "(conditional on Lemma~U)" in the Organization paragraph | 165 | my text, verbatim |
+| R3(b): §7.2 heading | 472 | my text, verbatim |
+| R4: Kolmogorov–Chentsov theorem in Lemma 2.1 | 184 | primary text, verbatim; alternative text not used |
+
+- Each new text occurs exactly once in the revision, and each old text is gone.
+- In the PDF, the §7.2 heading and its bookmark read "7.2. Proof of Theorem 1.5 (conditional on Lemma U)".
+- Every mention of Theorem 1.5 is now labelled conditional or sits in text that assumes Lemma U (lines 162, 165, 243, 472,
+  535, 545).
+- R2 makes the same correction as audit 2's fix 4: BMR20 is credited, and the lower tail is said to be open only at the
+  natural rate e^{−cn^{m/2}}. It needs no corollary number, so using it instead is fine.
+
+### R.3 The other audit's required fixes
+
+- **Abstract, line 48: correct.**
+  - Problem 1.4 (Lemma U) is stated for the Bargmann–Fock field.
+  - It bounds joint exponential moments of T_i = N(F; int U_i) + #(Z(F) ∩ ∂U_i) (line 134). These are the components in the
+    open unit boxes together with the zeros on their edges.
+  - Theorem 1.5 is likewise stated for the Bargmann–Fock field.
+  - The new sentence says exactly this.
+- **§1.5, line 162: correct.**
+  - Theorem 1.1 gives speed R² for all q∗W with (W1)–(W3), and Proposition 1.2 proves optimality for the Bargmann–Fock
+    field only. The new sentence claims exactly these two facts.
+  - It agrees with the abstract, with §1.3 ("cannot be improved in general", line 80) and with the title of
+    Proposition 1.2.
+- Audit 2's fix 2 is identical to my R1 and is applied once.
+
+### R.4 Optional suggestions applied (items 8–15)
+
+None of them introduces an error, and none changes a statement, proof or constant. Items 12 and 13 touch proofs, but only a
+locator and a cross-reference; no step or constant changes.
+
+- **Item 8 (my O1, RV19): accurate.**
+  - RV19 Theorem 1.4 assumes their Condition 1.10 (κ ∈ C⁸, ∂^βκ → 0 for |β| ≤ 2) and Condition 1.11 (the NS16 spectral
+    conditions).
+  - The new text omits the derivative decay, but the stated hypotheses imply it:
+    - since κ is integrable, the spectral measure has a density p;
+    - condition (i) of 1.11 gives ∫|λ|⁴p(λ)dλ < ∞;
+    - hence each ∂^βκ with |β| ≤ 2 is the Fourier transform of an integrable function, and tends to 0 by Riemann–Lebesgue.
+  - This answers item 3 of the confirmation list in `STATUS.md`: the omission is harmless.
+- **Item 9 (my O1, BMR20): accurate.** Their Corollary 1.6 assumes a law of large numbers with c_N > 0.
+- **Item 10 (my O1, McAuley): accurate as a summary.** His superpolynomial corollary assumes CovDecay-Pol(β) for every
+  β > d. That assumption requires the covariance and its first derivatives to be O(|x|^{−β}).
+- **Item 11 (my O6): accurate.** Reference [YR] in NS16 arXiv v1 is Rozenshein's Tel Aviv Master's thesis of May 2015, which
+  has the same title as Roz17.
+- **Item 12 (my O3, also audit 2's optional 3): accurate.** In the 2nd edition of Sch14, §4.2 is "Steiner formula and support
+  measures".
+- **Item 13 (my O4): accurate.**
+  - "The event below" is the event named later in the same sentence, on which |F_r| + |∇F_r| > 0 on the closed square.
+  - The measurability argument is unchanged; only its reference is made precise.
+- **Item 14 (audit 2's optional 4): accurate.** It removes the implication I flagged in O5 and only says that the question is
+  open. This is consistent with Proposition 1.3 and makes no new claim.
+- **Item 15 (my O7, applied in adapted wording): accurate.**
+  - The paper cites only Theorem 1.4 from RV19 and only Corollary 1.6 from BMR20; my R2 text cites BMR20 without a number.
+  - Both numbers are the arXiv numbers I checked.
+  - So the adapted wording is correct: "Theorems are cited …" for RV19 and "Corollaries are cited …" for BMR20.
+- Declining my O2, my O5 and R4's alternative text is fine; none of them was needed for correctness.
+- The title still reads "at the optimal speed". This is acceptable:
+  - §1.3 says that the speed R² cannot be improved in general;
+  - the abstract, Proposition 1.2 and §1.5 state that optimality is proved for the Bargmann–Fock field.
+
+### R.5 Build, PDF and metadata
+
+- Build: a fresh `mktemp` directory under /tmp, with `main.tex` taken from 0a3e59a. pdflatex (TeX Live 2023) was run four
+  times, each with exit code 0.
+- The final log has no errors, warnings, overfull or underfull boxes, or undefined references. `rerunfilecheck` reports
+  `main.out` unchanged.
+- The PDF has 15 pages, the same as before.
+- pdfinfo:
+  - Title as before;
+  - Author "Curated by Paata Ivanisvili";
+  - Creator, Producer, Subject and Keywords empty.
+- The built PDF has 431606 bytes, like the committed one. After masking /CreationDate, /ModDate and /ID, it is
+  byte-identical to the committed `main.pdf`.
+
+### R.6 `STATUS.md` and the naming rule
+
+- `STATUS.md` line 27 gives `main.tex` 9ede8b96cc6fcb7e975ad9abe65bcd42, `main.pdf` d4c7d2e15d676fcd7b5b940cf0d77aaa and
+  15 pages. Both values match `md5sum` of the files.
+- Lines 28–29 give the audited draft's values, which match my first audit.
+- The author line and `pdfauthor` are unchanged.
+- The acknowledgment, line 552, is unchanged and is still the only mention of software agents in `main.tex` and in the PDF
+  text.
+- `STATUS.md` and `REVISIONS.md` contain no company or product names.
+
+### R.7 Note on the log files (not a fix to the paper)
+
+- `REVISIONS.md` item 8 (lines 62–64) and `STATUS.md` line 125 swap RV19's condition numbers.
+  - In arXiv v3, conditions share the theorem counter: Theorem 1.4, Remarks 1.5–1.6, Conditions 1.7–1.11.
+  - So Condition 1.10 is "κ ∈ C⁸ and ∂^βκ → 0", and Condition 1.11 is the NS16 spectral conditions.
+- `main.tex` cites no condition number and is unaffected.
+- If the log files are edited again, make these replacements:
+  - in `REVISIONS.md`, replace `(their Condition 1.10)` by `(their Condition 1.11)`;
+  - in `REVISIONS.md`, replace `Condition 1.11 (κ ∈ C⁸` by `Condition 1.10 (κ ∈ C⁸`;
+  - in `REVISIONS.md`, replace `derivative-decay part of Condition 1.11` by `derivative-decay part of Condition 1.10`;
+  - in `STATUS.md`, replace `derivative-decay part of RV19's Condition 1.11` by
+    `derivative-decay part of RV19's Condition 1.10`.
